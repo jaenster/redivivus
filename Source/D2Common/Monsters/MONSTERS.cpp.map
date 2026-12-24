@@ -47,7 +47,7 @@
         "OnInitMonster"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "cb0ff94e",
       "paramStorage": [
@@ -75,7 +75,7 @@
         "OnInitMonster2"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "e4bbf333",
       "paramStorage": [
@@ -105,7 +105,7 @@
         "GetEventFrameInfo"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2MonsterAnimMode",
         "eMissilesId",
         "int32_t"
@@ -243,7 +243,7 @@
         "strcpy"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "WCHAR",
         "int32_t"
       ],
@@ -273,7 +273,7 @@
         "CanBeInTown"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "3de516f2",
@@ -298,7 +298,7 @@
         "IsSandLeaper"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "38b991f1",
@@ -327,7 +327,7 @@
         "IsDemon"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "994cb58f",
@@ -352,7 +352,7 @@
         "IsMonsterUndead"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "ee1f5ec8",
@@ -378,7 +378,7 @@
       ],
       "usedTypes": [
         "D2MonStatsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "336f40a6",
@@ -407,7 +407,7 @@
         "CheckIfMonsterIsDead"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "31890c44",
       "paramStorage": [
@@ -435,7 +435,7 @@
       "usedTypes": [
         "D2MonStatsTxt",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "4d587ddb",
@@ -484,7 +484,7 @@
         "OnInitMonster3"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "4ac05f1c",
       "paramStorage": [
@@ -515,7 +515,7 @@
       ],
       "usedTypes": [
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t",
         "uint8_t"
       ],
@@ -546,7 +546,7 @@
       "usedTypes": [
         "D2LevelsTxt",
         "D2MonStatsTxt",
-        "D2RoomStrc",
+        "ROOM",
         "eD2LevelId",
         "int32_t",
         "uint32_t",
@@ -578,7 +578,7 @@
         "CheckMonStatFlag0xcBit7"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "87352efd",
@@ -607,14 +607,14 @@
         "exit"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
       "dh": "1c656f7e",
       "paramStorage": [
         [
-          "pUnit",
+          "pMonster",
           "Stack[0x4]:4"
         ],
         [
@@ -641,7 +641,7 @@
         "GetMercType"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "98c6a40e",
@@ -671,7 +671,7 @@
       ],
       "usedTypes": [
         "D2MonStatsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint8_t"
       ],
@@ -721,12 +721,12 @@
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2MonsterAnimMode",
         "eD2MonsterClassId",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "pfnMonsterSpawnClassIdCb",
         "uint32_t"
@@ -758,7 +758,7 @@
           "Stack[0x18]:4"
         ],
         [
-          "pfnCallback",
+          "pfnSpawnClass",
           "Stack[0x1c]:4"
         ]
       ]

@@ -29,7 +29,7 @@
       "dh": "d7ab6c43",
       "paramStorage": [
         [
-          "pBitBuffer",
+          "pQuestRecord",
           "Stack[0x4]:4"
         ],
         [
@@ -68,7 +68,7 @@
       "dh": "15b3d6cf",
       "paramStorage": [
         [
-          "pBitBuffer",
+          "pQuestRecord",
           "Stack[0x4]:4"
         ],
         [
@@ -107,7 +107,7 @@
       "dh": "14b3bd34",
       "paramStorage": [
         [
-          "pBitBuffer",
+          "pQuestRecord",
           "Stack[0x4]:4"
         ],
         [
@@ -145,7 +145,7 @@
       "dh": "60ef1779",
       "paramStorage": [
         [
-          "pBitBuffer",
+          "pQuestRecord",
           "Stack[0x4]:4"
         ],
         [
@@ -249,7 +249,7 @@
           "Stack[0x8]:4"
         ],
         [
-          "nSize",
+          "wBufSize",
           "Stack[0xc]:2"
         ],
         [
@@ -292,7 +292,7 @@
           "Stack[0x8]:4"
         ],
         [
-          "nLength",
+          "wBufSize",
           "Stack[0xc]:2"
         ],
         [

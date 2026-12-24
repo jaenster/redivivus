@@ -122,7 +122,7 @@
         "GetObjectControlSeed"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2SeedStrc",
         "SGAMEDATA"
       ],
@@ -206,7 +206,7 @@
         "SendChatStart"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "char *"
       ],
       "dh": "bb779a05",
@@ -300,10 +300,10 @@
       "usedTypes": [
         "D2ObjectControlStrc",
         "D2ObjectControlSub0x1110",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "3e339757",
@@ -345,8 +345,8 @@
         "D2ObjectControlSub0x1110",
         "D2ObjectInitFnArg",
         "D2ObjectsTxt",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "int32_t"
       ],
       "dh": "48f280f8",
@@ -643,7 +643,7 @@
         "GetTrapMonsterClassId",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "ReturnMonsterRegionEntryForLevel"
       ],
       "usedTypes": [
@@ -651,7 +651,7 @@
         "D2MonsterRegionStrc",
         "D2ObjectModeArg",
         "D2ObjectRngStrc",
-        "D2RoomStrc",
+        "ROOM",
         "eAct",
         "eD2LevelId",
         "int32_t"

@@ -45,11 +45,11 @@ TEST_CASE("ai3 umod: a promoted monster is a champion exactly when its first rol
     for (uint32_t nSeed = 0; nSeed < 48; nSeed++) {
         CAPTURE(nSeed);
         UnitScope tScope;
-        D2UnitStrc * pMon = f.Spawn(kFallen, 3 + (int)(nSeed % 3), (int)(nSeed % 5) - 2, 0x7100 + nSeed * 0x3f);
+        UNIT * pMon = f.Spawn(kFallen, 3 + (int)(nSeed % 3), (int)(nSeed % 5) - 2, 0x7100 + nSeed * 0x3f);
         if (!pMon) {
             continue;
         }
-        D2UnitDataMonsterStrc * pData = pMon->pUnitData.pUnitDataMonster;
+        D2UnitDataMonsterStrc * pData = pMon->uTypeData.pUnitDataMonster;
         REQUIRE(pData != nullptr);
         if (CountMods(pData) != 0 || (pData->eMonsterType & (MONTYPE_CHAMPION | MONTYPE_UNIQUE))) {
             f.Free(pMon);
@@ -83,9 +83,9 @@ TEST_CASE("ai3 umod: a promoted monster is a champion exactly when its first rol
         nChampions += bChampion ? 1 : 0;
         nUniques += bChampion ? 0 : 1;
         // The promoted monster dies like any other, to the player on odd seeds.
-        const uint32_t nGuid = pMon->nUnitGUID;
+        const uint32_t nGuid = pMon->dwId;
         D2Game::UNIT::SUnitDmg::KillMonster(f.Game(), pMon, (nSeed & 1) ? f.Player() : nullptr, 1);
-        if (D2UnitStrc * p = FindMonster(nGuid)) {
+        if (UNIT * p = FindMonster(nGuid)) {
             CHECK((Mode(p) == kModeDeath || Mode(p) == kModeDead));
         }
         f.Run(30);

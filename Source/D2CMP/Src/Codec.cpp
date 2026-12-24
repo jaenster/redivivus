@@ -10,7 +10,7 @@
 #include "Source/D2CMP/Src/Codec.data.h"
 
 static_assert(sizeof(void*) != 4 || offsetof(D2CelFileCacheEntryStrc, adwDirectionOffsets) == 0x1c, "D2CelFileCacheEntryStrc: the direction offsets sit at 0x1c in 1.14d");
-static_assert(sizeof(void*) != 4 || offsetof(D2CelDecodeStateStrc, aDirOffsets) == 0xc, "D2CelDecodeStateStrc: the direction offsets sit at 0xc in 1.14d");
+static_assert(sizeof(void*) != 4 || offsetof(D2CelDecodeStateStrc, nOffsets) == 0xc, "D2CelDecodeStateStrc: the direction offsets sit at 0xc in 1.14d");
 static_assert(sizeof(void*) != 4 || offsetof(D2CodecFrameIterStrc, nBlockWidth) - offsetof(D2CodecFrameIterStrc, nColumnPos) == 0x10, "D2CodecFrameIterStrc: the per-row cursor is the four ints 1.14d clears");
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
@@ -612,7 +612,7 @@ int __fastcall LoadPaletteFromFile(char * szText, D2CelFileCacheEntryStrc * pCel
     uint32_t nOffsetsSize;
     D2DccFileHeaderStrc sDccHeader;
     uint32_t nBytesRead;
-    D2MPQFileStrc* pArchive;
+    FILEREC* pArchive;
     Fog::Source::SFile::SFileOpenFileThunk(szText, &pArchive);
     if (!pArchive) {
       return 0;
@@ -739,7 +739,7 @@ void * __fastcall DecompressAllFrames(uint32_t * pdwCompressedData, D2PoolManage
     const uint8_t* pDirData = (const uint8_t*)pdwCompressedData;
     for (int i = nStartFrame; i < nEndFrame; ++i) {
       const uint32_t nDirSize = *(const uint32_t*)(pDirData + (pCelEntry->adwDirectionOffsets[i] - pCelEntry->adwDirectionOffsets[nStartFrame]));
-      pDecodeState->aDirOffsets[i] = (int32_t)*pnSize;
+      pDecodeState->nOffsets[i] = (int32_t)*pnSize;
 #if D2_ARCH_X86
       *pnSize += nDirSize;
 #elif D2_ARCH_X64 || D2_ARCH_ARM64

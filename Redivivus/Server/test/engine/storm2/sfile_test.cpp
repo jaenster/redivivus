@@ -16,7 +16,7 @@
 #include "Source/Storm/Source/SFile.h"
 #include "Source/Storm/Source/SMem.h"
 #include "Source/Storm/Source/SSignature.h"
-#include "Source/Storm/WindowHandle.h"
+#include "Source/Storm/Source/SMsg.h"
 #include "Source/Storm/3rdparty/zlib/crc32.h"
 #include "Redivivus/Server/test/engine/engine_test.h"
 
@@ -101,7 +101,7 @@ void RemoveDir(const std::string & sPath) {
 // An archive opened for one case and closed at its end. Priority 1 puts it below every game
 // archive (1000 and up), so a global lookup still finds the game's files first.
 struct Archive {
-    D2ArchiveStrc * p = nullptr;
+    ARCHIVEREC * p = nullptr;
     Archive(const char * szName, uint32_t nFlags) {
         std::string s = DataPath(szName);
         F::SFileOpenArchive((char *)s.c_str(), 1, nFlags, &p);
@@ -113,15 +113,15 @@ struct Archive {
     }
 };
 
-D2MPQFileStrc * Open(D2ArchiveStrc * pArchive, const char * szName, uint32_t dwFlags = 0) {
+FILEREC * Open(ARCHIVEREC * pArchive, const char * szName, uint32_t dwFlags = 0) {
     void * h = nullptr;
     if (!F::SFileOpenFileEx(pArchive, (char *)szName, dwFlags, &h)) {
         return nullptr;
     }
-    return (D2MPQFileStrc *)h;
+    return (FILEREC *)h;
 }
 
-std::vector<uint8_t> ReadAll(D2MPQFileStrc * h) {
+std::vector<uint8_t> ReadAll(FILEREC * h) {
     uint32_t nSize = F::SFileGetFileSize(h, nullptr);
     std::vector<uint8_t> v(nSize);
     uint32_t nRead = 0;
@@ -190,7 +190,7 @@ const uint8_t kPatchSigHead[16] = {0x59, 0x65, 0xb1, 0xf0, 0x09, 0x92, 0xe6, 0x5
 
 // Seeks and partial reads of one open file against its whole contents, read first from its start.
 // The file spans more than seven sectors of 4096 bytes and is at least 25000 + 300 * 37 bytes long.
-void CheckSeeksAndPartialReads(D2MPQFileStrc * h, uint32_t nSize) {
+void CheckSeeksAndPartialReads(FILEREC * h, uint32_t nSize) {
     REQUIRE(F::SFileSetFilePointer(h, 0, nullptr, 0) == 0);
     std::vector<uint8_t> vAll = ReadAll(h);
     REQUIRE(vAll.size() == nSize);
@@ -219,7 +219,7 @@ void CheckSeeksAndPartialReads(D2MPQFileStrc * h, uint32_t nSize) {
     uint8_t aTail[32];
     CHECK(!F::SFileReadFile(h, aTail, sizeof(aTail), &nRead, nullptr));
     CHECK(nRead == 16);
-    CHECK(Storm::WindowHandle::SErrGetLastError() == 0x26u);
+    CHECK(Storm::Source::SMsg::SErrGetLastError() == 0x26u);
     CHECK(memcmp(aTail, vAll.data() + vAll.size() - 16, 16) == 0);
     CHECK(F::SFileSetFilePointer(h, -1000000, nullptr, 2) == 0);
     // A non-zero high dword is refused.
@@ -229,7 +229,7 @@ void CheckSeeksAndPartialReads(D2MPQFileStrc * h, uint32_t nSize) {
     CHECK(F::SFileReadFile(h, aTail, 0, &nRead, nullptr));
     CHECK(nRead == 0);
     CHECK(!F::SFileReadFile(h, nullptr, 4, &nRead, nullptr));
-    CHECK(Storm::WindowHandle::SErrGetLastError() == 0x57u);
+    CHECK(Storm::Source::SMsg::SErrGetLastError() == 0x57u);
     // Reading the last sector on its own, from 100 bytes into it to the end of the file.
     const uint32_t nLastStart = (nSize - 1) / 4096 * 4096 + 100;
     REQUIRE(nLastStart < nSize);
@@ -246,7 +246,7 @@ void CheckCdThreadAndOverlapped(const char * szArchive, const char * szFile, uin
     // Flag 2 marks the archive as removable media: reads are queued for the CD thread.
     Archive a(szArchive, 2);
     REQUIRE(a.p != nullptr);
-    D2MPQFileStrc * h = Open(a.p, szFile);
+    FILEREC * h = Open(a.p, szFile);
     REQUIRE(h != nullptr);
     std::vector<uint8_t> vAll = ReadAll(h);
     CHECK(Crc(vAll) == nCrc);
@@ -296,7 +296,7 @@ TEST_CASE("storm: SFile reads encrypted fix-key files from d2sfx.mpq") {
     REQUIRE(a.p != nullptr);
     for (const Expect & e : kSfx) {
         CAPTURE(e.szName);
-        D2MPQFileStrc * h = Open(a.p, e.szName);
+        FILEREC * h = Open(a.p, e.szName);
         REQUIRE(h != nullptr);
         DWORD nHigh = 7;
         CHECK(F::SFileGetFileSize(h, &nHigh) == e.nSize);
@@ -307,7 +307,7 @@ TEST_CASE("storm: SFile reads encrypted fix-key files from d2sfx.mpq") {
         CHECK(F::SFileCloseFile(h));
     }
     // The two DLLs decode to PE images: "MZ" and e_lfanew 0xb8 or later.
-    D2MPQFileStrc * h = Open(a.p, "D2.LNG");
+    FILEREC * h = Open(a.p, "D2.LNG");
     REQUIRE(h != nullptr);
     std::vector<uint8_t> v = ReadAll(h);
     CHECK(v[0] == 'M');
@@ -322,7 +322,7 @@ TEST_CASE("storm: SFile reads d2data.mpq's fix-key encrypted (listfile) and find
     ENGINE_TEST_REQUIRE_DATA();
     Archive a("d2data.mpq", 0);
     REQUIRE(a.p != nullptr);
-    D2MPQFileStrc * h = Open(a.p, "(listfile)");
+    FILEREC * h = Open(a.p, "(listfile)");
     REQUIRE(h != nullptr);
     const uint32_t nSize = F::SFileGetFileSize(h, nullptr);
     CHECK((uint32_t)F::SFileGetFileCompressedSize(h, nullptr) < nSize);
@@ -363,7 +363,7 @@ TEST_CASE("storm: SFile reads imploded files and a 1.1 MB encrypted file from d2
     REQUIRE(a.p != nullptr);
     for (const Expect & e : kChar) {
         CAPTURE(e.szName);
-        D2MPQFileStrc * h = Open(a.p, e.szName);
+        FILEREC * h = Open(a.p, e.szName);
         REQUIRE(h != nullptr);
         CHECK(F::SFileGetFileSize(h, nullptr) == e.nSize);
         CHECK((uint32_t)F::SFileGetFileCompressedSize(h, nullptr) == e.nPacked);
@@ -372,7 +372,7 @@ TEST_CASE("storm: SFile reads imploded files and a 1.1 MB encrypted file from d2
         F::SFileCloseFile(h);
     }
     // MPQ name hashes fold case: the lower-case name finds the same file.
-    D2MPQFileStrc * h = Open(a.p, "data\\global\\chars\\am\\cof\\ama21ht.cof");
+    FILEREC * h = Open(a.p, "data\\global\\chars\\am\\cof\\ama21ht.cof");
     REQUIRE(h != nullptr);
     std::vector<uint8_t> v = ReadAll(h);
     CHECK(Crc(v) == 0x4dcfd0c2u);
@@ -389,7 +389,7 @@ TEST_CASE("storm: SFile reads the imploded entries of Patch_D2.mpq") {
     REQUIRE(a.p != nullptr);
     for (const Expect & e : kPatch) {
         CAPTURE(e.szName);
-        D2MPQFileStrc * h = Open(a.p, e.szName);
+        FILEREC * h = Open(a.p, e.szName);
         REQUIRE(h != nullptr);
         DWORD nHigh = 7;
         CHECK(F::SFileGetFileSize(h, &nHigh) == e.nSize);
@@ -400,7 +400,7 @@ TEST_CASE("storm: SFile reads the imploded entries of Patch_D2.mpq") {
         CHECK(F::SFileCloseFile(h));
     }
     // MPQ name hashes fold case: the upper-case name finds the same file.
-    D2MPQFileStrc * h = Open(a.p, "DATA\\GLOBAL\\EXCEL\\MONSTATS.TXT");
+    FILEREC * h = Open(a.p, "DATA\\GLOBAL\\EXCEL\\MONSTATS.TXT");
     REQUIRE(h != nullptr);
     std::vector<uint8_t> v = ReadAll(h);
     CHECK(Crc(v) == 0x4b69d030u);
@@ -417,7 +417,7 @@ TEST_CASE("storm: SFileSetFilePointer and partial reads match the whole file") {
     SUBCASE("Patch_D2.mpq monstats.txt") {
         Archive a(kPatchMpq, 0);
         REQUIRE(a.p != nullptr);
-        D2MPQFileStrc * h = Open(a.p, kPatch[1].szName);
+        FILEREC * h = Open(a.p, kPatch[1].szName);
         REQUIRE(h != nullptr);
         CheckSeeksAndPartialReads(h, kPatch[1].nSize);
         F::SFileCloseFile(h);
@@ -426,7 +426,7 @@ TEST_CASE("storm: SFileSetFilePointer and partial reads match the whole file") {
         SFILE_REQUIRE_ARCHIVE("d2sfx.mpq");
         Archive a("d2sfx.mpq", 0);
         REQUIRE(a.p != nullptr);
-        D2MPQFileStrc * h = Open(a.p, "Bnclient.dll");
+        FILEREC * h = Open(a.p, "Bnclient.dll");
         REQUIRE(h != nullptr);
         CheckSeeksAndPartialReads(h, 159744);
         F::SFileCloseFile(h);
@@ -441,7 +441,7 @@ TEST_CASE("storm: SFile takes per-file CRC, MD5 and time from the archive's (att
     REQUIRE(a.p != nullptr);
     // d2sfx's (attributes) has all three tables (flags 7). curindx.wav's CRC entry is ef692489,
     // which the independent reader also computes over the decoded file; its MD5 and time are zero.
-    D2MPQFileStrc * h = Open(a.p, "data\\global\\sfx\\cursor\\curindx.wav");
+    FILEREC * h = Open(a.p, "data\\global\\sfx\\cursor\\curindx.wav");
     REQUIRE(h != nullptr);
     CHECK((uint32_t)F::GetFileCrc(h) == 0xef692489u);
     CHECK((uint32_t)F::GetFileCrc(h) == Crc(ReadAll(h)));
@@ -469,18 +469,18 @@ TEST_CASE("storm: SFile takes per-file CRC, MD5 and time from the archive's (att
 
 TEST_CASE("storm: SFileOpenFileEx and SFileOpenArchive refuse what does not exist") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2ArchiveStrc * p = (D2ArchiveStrc *)1;
+    ARCHIVEREC * p = (ARCHIVEREC *)1;
     // An empty name is an invalid parameter (a null one is read before it is tested, as in 1.14d).
     CHECK(!F::SFileOpenArchive((char *)"", 1, 0, &p));
     CHECK(p == nullptr);
-    CHECK(Storm::WindowHandle::SErrGetLastError() == 0x57u);
+    CHECK(Storm::Source::SMsg::SErrGetLastError() == 0x57u);
     std::string sMissing = DataPath("no-such-archive.mpq");
     CHECK(!F::SFileOpenArchive((char *)sMissing.c_str(), 1, 0, &p));
     CHECK(p == nullptr);
     // Flag 1 asks for a CD-ROM archive; a hard-disk file is refused with ERROR_INVALID_DRIVE.
     std::string sPatch = DataPath(kPatchMpq);
     CHECK(!F::SFileOpenArchive((char *)sPatch.c_str(), 1, 1, &p));
-    CHECK(Storm::WindowHandle::SErrGetLastError() == 0xfu);
+    CHECK(Storm::Source::SMsg::SErrGetLastError() == 0xfu);
 
     Archive a(kPatchMpq, 0);
     REQUIRE(a.p != nullptr);
@@ -488,21 +488,21 @@ TEST_CASE("storm: SFileOpenFileEx and SFileOpenArchive refuse what does not exis
     void * h = (void *)1;
     CHECK(!F::SFileOpenFileEx(a.p, "data\\no\\such\\file.txt", 0, &h));
     CHECK(h == nullptr);
-    CHECK(Storm::WindowHandle::SErrGetLastError() == 2u);
+    CHECK(Storm::Source::SMsg::SErrGetLastError() == 2u);
     CHECK(!F::SFileOpenFileEx(a.p, "", 0, &h));
-    CHECK(Storm::WindowHandle::SErrGetLastError() == 0x57u);
+    CHECK(Storm::Source::SMsg::SErrGetLastError() == 0x57u);
     // Flag 4 refuses compressed entries (any of 0x1ff00, here the implode bit; ERROR 0x3ee) and
     // opens the raw handle otherwise.
     CHECK(!F::SFileOpenFileEx(a.p, (char *)szPacked, 4, &h));
-    CHECK(Storm::WindowHandle::SErrGetLastError() == 0x3eeu);
+    CHECK(Storm::Source::SMsg::SErrGetLastError() == 0x3eeu);
     CHECK(F::SFileFileExistsEx(a.p, (char *)szPacked, 0) == 1);
     CHECK(F::SFileFileExistsEx(a.p, (char *)szPacked, 4) == 0);
     CHECK(F::SFileFileExistsEx(a.p, "data\\no\\such\\file.txt", 0) == 0);
     CHECK(F::SFileFileExistsEx(a.p, "", 0) == 0);
     // An MPQ inside an MPQ must be stored uncompressed: a compressed entry is refused with 0x3ee.
-    D2ArchiveStrc * pInner = nullptr;
+    ARCHIVEREC * pInner = nullptr;
     CHECK(!F::SFileOpenFileAsArchive(a.p, (char *)szPacked, 1, 0, &pInner));
-    CHECK(Storm::WindowHandle::SErrGetLastError() == 0x3eeu);
+    CHECK(Storm::Source::SMsg::SErrGetLastError() == 0x3eeu);
 }
 
 TEST_CASE("storm: SFileLoadFileEx2 loads a whole file and zeroes the padding") {
@@ -529,11 +529,11 @@ TEST_CASE("storm: EnumFilesInternal opens a prefixed view of an archive") {
     ENGINE_TEST_REQUIRE_DATA();
     Archive a(kPatchMpq, 0);
     REQUIRE(a.p != nullptr);
-    D2ArchiveStrc * pView = nullptr;
+    ARCHIVEREC * pView = nullptr;
     REQUIRE(F::EnumFilesInternal(a.p, (char *)kPatchExcel, 1, 0, &pView));
     REQUIRE(pView != nullptr);
     // The view prepends its prefix and a backslash to every lookup.
-    D2MPQFileStrc * h = Open(pView, "books.bin");
+    FILEREC * h = Open(pView, "books.bin");
     REQUIRE(h != nullptr);
     CHECK(F::SFileGetFileSize(h, nullptr) == 100);
     CHECK(Crc(ReadAll(h)) == 0x766b3d3au);
@@ -543,7 +543,7 @@ TEST_CASE("storm: EnumFilesInternal opens a prefixed view of an archive") {
     CHECK(F::SFileCloseArchive(pView));
     // A null base archive or an empty prefix is an invalid parameter.
     CHECK(!F::EnumFilesInternal(nullptr, "x", 1, 0, &pView));
-    CHECK(Storm::WindowHandle::SErrGetLastError() == 0x57u);
+    CHECK(Storm::Source::SMsg::SErrGetLastError() == 0x57u);
     CHECK(!F::EnumFilesInternal(a.p, "x", 1, 0, nullptr));
 }
 
@@ -582,7 +582,7 @@ TEST_CASE("storm: SFile opens a loose disk file in place of an archive entry") {
         // Flag 1 looks on disk under the base path before the archive.
         void * hv = nullptr;
         CHECK(F::SFileOpenFileEx(a.p, (char *)szName, 1, &hv) == 2);
-        D2MPQFileStrc * h = (D2MPQFileStrc *)hv;
+        FILEREC * h = (FILEREC *)hv;
         REQUIRE(h != nullptr);
         CHECK(F::SFileGetFileSize(h, nullptr) == vDisk.size());
         // Disk files have no archive entry: no stored size, no (attributes) values.
@@ -650,7 +650,7 @@ TEST_CASE("storm: SFileGetArchiveName copies the path the archive was opened wit
     char szName[MAX_PATH];
     CHECK(F::SFileGetArchiveName(a.p, szName, sizeof(szName)));
     CHECK(strcmp(szName, sPath.c_str()) == 0);
-    D2MPQFileStrc * h = Open(a.p, kPatch[0].szName);
+    FILEREC * h = Open(a.p, kPatch[0].szName);
     REQUIRE(h != nullptr);
     CHECK(F::SFileGetFileName(h, szName, sizeof(szName)));
     CHECK(strcmp(szName, kPatch[0].szName) == 0);
@@ -658,7 +658,7 @@ TEST_CASE("storm: SFileGetArchiveName copies the path the archive was opened wit
 }
 
 TEST_CASE("storm: SFileGetArchiveInfo reports the open priority and the CD-ROM type" * doctest::may_fail()) {
-    // 64-bit divergence: SFileGetArchiveInfo (00415fa0) reads dword 0x46 (+0x118, nArchivePriority) and
+    // 64-bit divergence: SFileGetArchiveInfo (00415fa0) reads dword 0x46 (+0x118, priority) and
     // dword 0x44 (+0x110, nArchiveType == 3) of the record; with 8-byte links and handle those move.
     ENGINE_TEST_REQUIRE_DATA();
     Archive a(kPatchMpq, 0);
@@ -698,7 +698,7 @@ TEST_CASE("storm: SSignatureGenerate appends NGIS and an RSA signature that SSig
     CHECK(memcmp(v.data() + sizeof(kMessage) - 1 + 4, kMessageSig, 64) == 0);
     CHECK(S::SSignatureVerify(v.data(), nLen, (void *)kModulus, 64, (void *)kPublic, 4));
     // Fed in pieces through the stream API, the same data verifies.
-    D2SsigContextStrc * pCtx = nullptr;
+    SSignatureData * pCtx = nullptr;
     S::VerifyStreamBegin(&pCtx, 64, 4);
     CHECK(S::VerifyStreamGetSignatureLength(pCtx) == 68);
     for (uint32_t i = 0; i < nLen; i += 7) {
@@ -737,7 +737,7 @@ TEST_CASE("storm: AuthenticateArchiveEx checks a strong signature appended to an
         nResult = 99;
         CHECK(!F::SFileAuthenticateArchive(a.p, &nResult));
         CHECK(nResult == 1);
-        CHECK(Storm::WindowHandle::SErrGetLastError() == 0x4dcu);
+        CHECK(Storm::Source::SMsg::SErrGetLastError() == 0x4dcu);
     }
     // Sign the archive with the test key: archive || "NGIS" || signature, as Storm lays it out.
     size_t nArchive = vMpq.size();
@@ -752,7 +752,7 @@ TEST_CASE("storm: AuthenticateArchiveEx checks a strong signature appended to an
     CHECK(fwrite(vMpq.data(), 1, vMpq.size(), f) == vMpq.size());
     fclose(f);
     {
-        D2ArchiveStrc * p = nullptr;
+        ARCHIVEREC * p = nullptr;
         REQUIRE(F::SFileOpenArchive((char *)szSigned, 1, 0, &p));
         uint32_t nResult = 0;
         // Result 5 is a good strong signature.
@@ -762,7 +762,7 @@ TEST_CASE("storm: AuthenticateArchiveEx checks a strong signature appended to an
         CHECK(!F::AuthenticateArchiveEx(p, &nResult, nullptr, 0, nullptr, 0));
         CHECK(nResult == 1);
         // The archive still reads normally.
-        D2MPQFileStrc * h = Open(p, kPatch[0].szName);
+        FILEREC * h = Open(p, kPatch[0].szName);
         REQUIRE(h != nullptr);
         CHECK(Crc(ReadAll(h)) == kPatch[0].nCrc);
         F::SFileCloseFile(h);
@@ -800,7 +800,7 @@ TEST_CASE("storm: AuthenticateArchiveEx checks a strong signature appended to ve
     CHECK(fwrite(vMpq.data(), 1, vMpq.size(), f) == vMpq.size());
     fclose(f);
     {
-        D2ArchiveStrc * p = nullptr;
+        ARCHIVEREC * p = nullptr;
         REQUIRE(F::SFileOpenArchive((char *)szSigned, 1, 0, &p));
         uint32_t nResult = 0;
         CHECK(F::AuthenticateArchiveEx(p, &nResult, (void *)kModulus, 64, (void *)kPublic, 4));

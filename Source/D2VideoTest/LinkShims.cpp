@@ -55,7 +55,7 @@ void StaticInitGStormErrorCallbackList();
 namespace Storm::Source::SComp {
 void StaticInitSCompCriticalSection();
 }
-namespace Storm::WindowHandle {
+namespace Storm::Source::SMsg {
 void StaticInitGWndTrackingList();
 }
 namespace Storm::Source::SEVT {
@@ -88,7 +88,7 @@ extern "C" __attribute__((constructor(200))) void D2VideoTestRunStaticInitialize
     Storm::Source::SSystem::StaticInitSSystem();
     Storm::Source::SErr::StaticInitGStormErrorCallbackList();
     Storm::Source::SComp::StaticInitSCompCriticalSection();
-    Storm::WindowHandle::StaticInitGWndTrackingList();
+    Storm::Source::SMsg::StaticInitGWndTrackingList();
     Storm::Source::SEVT::StaticInitGSevtBreakCmdList();
     Storm::Source::SEVT::StaticInitSEvtCriticalSection();
     D2Hell::StaticInitGFaultHandlerList();

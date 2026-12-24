@@ -52,7 +52,7 @@ body:
       description: >-
         Address the target, never name it. For a local or parameter: the function address plus
         the storage (stack offset or register). For a type: the type path.
-      placeholder: "0x00464a60, local at EBP-0x4  |  0x0073ca18  |  /D2Structs/D2UnitStrc field at 0x1e"
+      placeholder: "0x00464a60, local at EBP-0x4  |  0x0073ca18  |  /UNIT field at 0x1e"
     validations:
       required: true
 

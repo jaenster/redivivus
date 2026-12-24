@@ -15,7 +15,7 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Forward declarations
-struct D2UnitStrc;
+struct UNIT;
 
 // Data types
 #ifndef D2_DEFINED_D2QuestDataA1Q4SubStrc
@@ -67,7 +67,7 @@ struct D2QuestDataA1Q4SubStrc {
     /* 0x59 */ uint8_t field_0x59;
     /* 0x5A */ uint8_t field_0x5A;
     /* 0x5B */ uint8_t field_0x5B;
-    /* 0x5C */ struct D2UnitStrc * pUnit;
+    /* 0x5C */ struct UNIT * pUnit;
     /* 0x60 */ uint8_t bScrollOfInifussFound;
     /* 0x61 */ uint8_t field_0x61;
     /* 0x62 */ uint8_t field_0x62;

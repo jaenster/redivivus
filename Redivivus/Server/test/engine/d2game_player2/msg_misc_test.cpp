@@ -18,7 +18,7 @@ TEST_CASE("d2game player: 0x58 greys out a seen quest box below QUEST_ActIntrodu
     ENGINE_TEST_REQUIRE_DATA();
     TestPlayer tPlayer(4, "MsgQuestSeen");
     REQUIRE(tPlayer.Ok());
-    D2BitBufferStrc * pRecord = D2Common::Units::GetPlayerData(tPlayer.pUnit)->pQuestRecord[tPlayer.pGame->nDifficulty];
+    D2BitBufferStrc * pRecord = D2Common::Units::UnitGetPlayerInfo(tPlayer.pUnit)->pQuestRecord[tPlayer.pGame->nDifficulty];
     REQUIRE(pRecord != nullptr);
     // [op][quest:u16]: ReceiveMarkQuestDone sets QUESTSTATE_BoxGrayed (12) on the quest.
     CHECK(D2Common::QuestRecord::GetQuestState(pRecord, QUEST_DenOfEvil, QUESTSTATE_BoxGrayed) == 0);
@@ -32,7 +32,7 @@ TEST_CASE("d2game player: 0x4D clears the NPC's second welcome bit for a MonStat
     ENGINE_TEST_REQUIRE_DATA();
     TestPlayer tPlayer(4, "MsgWelcome");
     REQUIRE(tPlayer.Ok());
-    D2UnitDataPlayerInteractedNPCStrc * pNpcs = D2Common::Units::GetPlayerData(tPlayer.pUnit)->pInteractedNPCs[tPlayer.pGame->nDifficulty];
+    D2UnitDataPlayerInteractedNPCStrc * pNpcs = D2Common::Units::UnitGetPlayerInfo(tPlayer.pUnit)->pInteractedNPCs[tPlayer.pGame->nDifficulty];
     REQUIRE(pNpcs != nullptr);
     namespace Intro = D2Game::PLAYER::PlayerIntro;
     Intro::IntroNPCSetSpokenWithNPCIntro2(pNpcs, d2game_items::kAkara);
@@ -48,13 +48,13 @@ TEST_CASE("d2game player: 0x48 ends a pending cutscene only") {
     ENGINE_TEST_REQUIRE_DATA();
     TestPlayer tPlayer(4, "MsgCutscene");
     REQUIRE(tPlayer.Ok());
-    D2UnitDataPlayerStrc * pData = D2Common::Units::GetPlayerData(tPlayer.pUnit);
+    D2UnitDataPlayerStrc * pData = D2Common::Units::UnitGetPlayerInfo(tPlayer.pUnit);
     // No cutscene pending: bad data. Pending: ClearCutsceneFlag clears it.
-    pData->bCutscenePending = 0;
+    pData->bBusy = 0;
     CHECK(Send(tPlayer, Pkt(0x48)) == kBadData);
-    pData->bCutscenePending = 1;
+    pData->bBusy = 1;
     CHECK(Send(tPlayer, Pkt(0x48)) == kOk);
-    CHECK(pData->bCutscenePending == 0);
+    CHECK(pData->bBusy == 0);
 }
 
 TEST_CASE("d2game player: 0x4B refreshes a unit near the player and marks it teleported") {
@@ -63,7 +63,7 @@ TEST_CASE("d2game player: 0x4B refreshes a unit near the player and marks it tel
     REQUIRE(tPlayer.Ok());
     TestPlayer tOther(1, "MsgRefreshed", tPlayer);
     REQUIRE(tOther.Ok());
-    D2UnitStrc * pUnit = tPlayer.pUnit;
+    UNIT * pUnit = tPlayer.pUnit;
     // [op][unit type][guid]: type 6 is bad data, another player bad params, an unknown monster a bad target.
     CHECK(Send(tPlayer, Pkt(0x4b).U32(6).U32(1)) == kBadData);
     CHECK(Send(tPlayer, Pkt(0x4b).U32(UNIT_PLAYER).U32(UnitGetId(tOther.pUnit))) == kBadParams);
@@ -72,7 +72,7 @@ TEST_CASE("d2game player: 0x4B refreshes a unit near the player and marks it tel
     CHECK(Send(tPlayer, Pkt(0x4b).U32(UNIT_PLAYER).U32(UnitGetId(pUnit))) == kOk);
     CHECK((pUnit->eUnitFlagsEx & UNITFLAGEX_TELEPORTED) != 0);
     // An item of its own inventory has no room: AreUnitsInNeighboredRooms fails, bad target.
-    D2UnitStrc * pIsc = FindCarried(pUnit, "isc");
+    UNIT * pIsc = FindCarried(pUnit, "isc");
     REQUIRE(pIsc != nullptr);
     CHECK(Send(tPlayer, Pkt(0x4b).U32(UNIT_ITEM).U32(UnitGetId(pIsc))) == kBadTarget);
     pUnit->eUnitFlagsEx &= ~UNITFLAGEX_TELEPORTED;
@@ -113,13 +113,13 @@ TEST_CASE("d2game player: 0x3E reads a carried item at once and a ground item on
     ENGINE_TEST_REQUIRE_DATA();
     TestPlayer tPlayer(4, "MsgQuestItem");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pUnit = tPlayer.pUnit;
+    UNIT * pUnit = tPlayer.pUnit;
     D2Game::Quests::QUESTS::OnPlayerJoinGame(tPlayer.pGame, pUnit, 0);
     CHECK(Send(tPlayer, Pkt(0x3e).U32(0x7fffff00)) == kBadTarget);
     // A carried item skips the range check (AlreadyHoldingItem) and goes to HandleClientQuestMessage.
     CHECK(Send(tPlayer, Pkt(0x3e).U32(UnitGetId(FindCarried(pUnit, "isc")))) == kOk);
     // A ground item more than 10 tiles away is out of range: bad target.
-    D2UnitStrc * pFar = d2game_items::OnGround(d2game_items::NewItem("isc"), 16, 0);
+    UNIT * pFar = d2game_items::OnGround(d2game_items::NewItem("isc"), 16, 0);
     REQUIRE(pFar != nullptr);
     POINT tAt;
     D2Common::Units::GetCoords(pUnit, &tAt);

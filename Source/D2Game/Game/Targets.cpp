@@ -29,8 +29,8 @@ namespace D2Game::GAME::Targets {
 
 // @sourcefile .\GAME\Targets.cpp
 // 1.14d mac: 001b483f
-void __fastcall AddTargetToTrackingList(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2NodeUnkownStrc * pNodeUnknown) {
-    if (!(pGame && pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->nNodeTableIndex == D2_UNIT_NODES_NONE)) {
+void __fastcall AddTargetToTrackingList(::SGAMEDATA * pGame, ::UNIT * pUnit, D2NodeUnkownStrc * pNodeUnknown) {
+    if (!(pGame && pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->nListNo == TARGET_LISTNO_NULL)) {
       return;
     }
 
@@ -55,21 +55,21 @@ void __fastcall AddTargetToTrackingList(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
     }
 
     memset(pTrackingNode, 0, sizeof(*pTrackingNode));
-    pTrackingNode->pUnit = pUnit;
+    pTrackingNode->hUnit = pUnit;
     pTrackingNode->pUnknown = pNodeUnknown;
     *pFreeSlot = pTrackingNode;
-    pUnit->nNodeTableIndex = nSlotIndex;
+    pUnit->nListNo = nSlotIndex;
 }
 
 // @sourcefile .\GAME\Targets.cpp
 // 1.14d mac: 001b4900
-void __fastcall CreateUnitNode(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2NodeUnkownStrc * pUnknown, int32_t nTableIndex) {
-    if (!(pGame && pUnit && pUnit->nNodeTableIndex == D2_UNIT_NODES_NONE && nTableIndex < D2_MAX_PLAYERS && (UnitGetType(pUnit) == UNIT_PLAYER || UnitGetType(pUnit) == UNIT_MONSTER))) {
+void __fastcall CreateUnitNode(::SGAMEDATA * pGame, ::UNIT * pUnit, D2NodeUnkownStrc * pUnknown, int32_t nTableIndex) {
+    if (!(pGame && pUnit && pUnit->nListNo == TARGET_LISTNO_NULL && nTableIndex < D2_MAX_PLAYERS && (UnitGetType(pUnit) == UNIT_PLAYER || UnitGetType(pUnit) == UNIT_MONSTER))) {
       return;
     }
 
     D2UnitNodeStrc* pHeadNode = pGame->pUnitNodes[nTableIndex];
-    if (!(pHeadNode && pHeadNode->pUnit)) {
+    if (!(pHeadNode && pHeadNode->hUnit)) {
       return;
     }
 
@@ -79,7 +79,7 @@ void __fastcall CreateUnitNode(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2NodeUn
     }
 
     memset(pNode, 0, sizeof(*pNode));
-    pNode->pUnit = pUnit;
+    pNode->hUnit = pUnit;
     pNode->pUnknown = pUnknown;
     pNode->pPrev = pHeadNode->pPrev;
     pNode->pNext = pHeadNode;
@@ -88,13 +88,13 @@ void __fastcall CreateUnitNode(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2NodeUn
     }
 
     pHeadNode->pPrev = pNode;
-    pUnit->nNodeTableIndex = nTableIndex;
+    pUnit->nListNo = nTableIndex;
 }
 
 // @sourcefile .\GAME\Targets.cpp
 // 1.14d mac: 001b49d2
-void __fastcall AddNodeToTable(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2NodeUnkownStrc * pNodeUnknown, int32_t nNodeTableIndex) {
-    if (!(pGame && pUnit && pUnit->nNodeTableIndex == D2_UNIT_NODES_NONE && nNodeTableIndex - (unsigned)D2_UNIT_NODES_GOOD <= 1 && (UnitGetType(pUnit) == UNIT_PLAYER || UnitGetType(pUnit) == UNIT_MONSTER))) {
+void __fastcall AddNodeToTable(::SGAMEDATA * pGame, ::UNIT * pUnit, D2NodeUnkownStrc * pNodeUnknown, int32_t nNodeTableIndex) {
+    if (!(pGame && pUnit && pUnit->nListNo == TARGET_LISTNO_NULL && nNodeTableIndex - (unsigned)D2_UNIT_NODES_GOOD <= 1 && (UnitGetType(pUnit) == UNIT_PLAYER || UnitGetType(pUnit) == UNIT_MONSTER))) {
       return;
     }
 
@@ -105,7 +105,7 @@ void __fastcall AddNodeToTable(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2NodeUn
     }
 
     memset(pNode, 0, sizeof(*pNode));
-    pNode->pUnit = pUnit;
+    pNode->hUnit = pUnit;
     pNode->pUnknown = pNodeUnknown;
     pGame->pUnitNodes[nNodeTableIndex] = pNode;
     if (pPrevHead) {
@@ -113,18 +113,18 @@ void __fastcall AddNodeToTable(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2NodeUn
       pPrevHead->pNext = pNode;
     }
 
-    pUnit->nNodeTableIndex = nNodeTableIndex;
+    pUnit->nListNo = nNodeTableIndex;
 }
 
 // @sourcefile .\GAME\Targets.cpp
 // 1.14d mac: 001b4a91
-void __fastcall UnitFreeUnitNodes(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void __fastcall UnitFreeUnitNodes(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     if (!(pGame && pUnit && (UnitGetType(pUnit) == UNIT_PLAYER || UnitGetType(pUnit) == UNIT_MONSTER))) {
       return;
     }
 
-    int nNodeTableIndex = pUnit->nNodeTableIndex;
-    if (nNodeTableIndex == D2_UNIT_NODES_NONE) {
+    int nNodeTableIndex = pUnit->nListNo;
+    if (nNodeTableIndex == TARGET_LISTNO_NULL) {
       return;
     }
 
@@ -132,8 +132,8 @@ void __fastcall UnitFreeUnitNodes(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     while (pMemoryToFree) {
       D2UnitNodeStrc* pPrev;
       pPrev = pMemoryToFree->pPrev;
-      if (pMemoryToFree->pUnit) {
-        pMemoryToFree->pUnit->nNodeTableIndex = D2_UNIT_NODES_NONE;
+      if (pMemoryToFree->hUnit) {
+        pMemoryToFree->hUnit->nListNo = TARGET_LISTNO_NULL;
       }
 
       D2_FREE_POOL_AT(pGame->pMemoryPool, pMemoryToFree, ".\\GAME\\Targets.cpp", 0xe8);
@@ -146,13 +146,13 @@ void __fastcall UnitFreeUnitNodes(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 // Unlinks and frees the D2UnitNodeStrc entry for pUnit from the game's pUnitNodes target table. Walks the doubly-linked node list for the unit's current nNodeTableIndex, patches predecessor/successor pointers (and updates the list head for tail-anchored tables, index >= 8), frees the node via FogServerMemory, then sets nNodeTableIndex to 0xB (sentinel = not in table). No-ops if pGame/pUnit is null, the unit type is not PLAYER or MONSTER, or index is already 0xB.
 // @sourcefile .\GAME\Targets.cpp
 // 1.14d mac: 001b4b24
-void __fastcall MonsterFreeUnitNodes(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void __fastcall MonsterFreeUnitNodes(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     if (!pGame || !pUnit || UnitGetType(pUnit) != UNIT_PLAYER && UnitGetType(pUnit) != UNIT_MONSTER) {
       return;
     }
 
-    int nNodeTableIndex = pUnit->nNodeTableIndex;
-    if (nNodeTableIndex == D2_UNIT_NODES_NONE) {
+    int nNodeTableIndex = pUnit->nListNo;
+    if (nNodeTableIndex == TARGET_LISTNO_NULL) {
       return;
     }
 
@@ -163,12 +163,12 @@ void __fastcall MonsterFreeUnitNodes(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 
     if (nNodeTableIndex < D2_MAX_PLAYERS) {
       for (pNode = pNode->pPrev; pNode; pNode = pNode->pPrev) {
-        if (pNode->pUnit == pUnit) {
+        if (pNode->hUnit == pUnit) {
           break;
         }
       }
       if (!pNode) {
-        pUnit->nNodeTableIndex = D2_UNIT_NODES_NONE;
+        pUnit->nListNo = TARGET_LISTNO_NULL;
         return;
       }
 
@@ -179,12 +179,12 @@ void __fastcall MonsterFreeUnitNodes(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     } else {
       D2UnitNodeStrc* pHeadNode = pNode;
       for (; pNode; pNode = pNode->pPrev) {
-        if (pNode->pUnit == pUnit) {
+        if (pNode->hUnit == pUnit) {
           break;
         }
       }
       if (!pNode) {
-        pUnit->nNodeTableIndex = D2_UNIT_NODES_NONE;
+        pUnit->nListNo = TARGET_LISTNO_NULL;
         return;
       }
 
@@ -202,7 +202,7 @@ void __fastcall MonsterFreeUnitNodes(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     }
 
     D2_FREE_POOL_AT(pGame->pMemoryPool, pNode, ".\\GAME\\Targets.cpp", 0x142);
-    pUnit->nNodeTableIndex = D2_UNIT_NODES_NONE;
+    pUnit->nListNo = TARGET_LISTNO_NULL;
 }
 
 void __fastcall FreeAllUnitNodes(::SGAMEDATA * pGame) {
@@ -213,8 +213,8 @@ void __fastcall FreeAllUnitNodes(::SGAMEDATA * pGame) {
     D2UnitNodeStrc** ppNodeSlot = pGame->pUnitNodes;
     D2UnitNodeStrc* pNode = *ppNodeSlot;
     for (int i = 0; i < D2_UNIT_NODE_LISTS; i++) {
-      if (pNode && pNode->pUnit) {
-        UnitFreeUnitNodes(pGame, pNode->pUnit);
+      if (pNode && pNode->hUnit) {
+        UnitFreeUnitNodes(pGame, pNode->hUnit);
       }
 
       ppNodeSlot++;

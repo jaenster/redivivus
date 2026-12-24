@@ -24,7 +24,7 @@
       ],
       "usedTypes": [
         "D2PathTypeArg",
-        "D2RoomStrc",
+        "ROOM",
         "eCollisionFlags",
         "int32_t",
         "uint32_t"
@@ -69,7 +69,7 @@
       "dh": "6b137d94",
       "paramStorage": [
         [
-          "pDynamicPath",
+          "pPath",
           "ECX:4"
         ]
       ]
@@ -97,8 +97,8 @@
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
-        "D2UnitStrc",
-        "eD2UnitType",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -110,7 +110,7 @@
           "ECX:4"
         ],
         [
-          "pDynamicPath",
+          "pPath",
           "EDX:4"
         ]
       ]
@@ -163,7 +163,7 @@
       ],
       "usedTypes": [
         "D2PathTypeArg",
-        "D2RoomStrc",
+        "ROOM",
         "eCollisionFlags",
         "int32_t",
         "uint32_t"
@@ -175,7 +175,7 @@
           "Stack[0x4]:4"
         ],
         [
-          "pnDirTriplet",
+          "pnTestDir",
           "Stack[0x8]:4"
         ],
         [
@@ -183,7 +183,7 @@
           "Stack[0xc]:4"
         ],
         [
-          "pPathTypeArg",
+          "pPathInfo",
           "EAX:4"
         ]
       ]
@@ -208,7 +208,7 @@
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
-        "D2RoomStrc",
+        "ROOM",
         "eCollisionFlags",
         "eD2CollisionShapeType",
         "int32_t",
@@ -251,7 +251,7 @@
       "usedTypes": [
         "D2DynamicPathStrc",
         "D2PathPointStrc",
-        "D2RoomStrc",
+        "ROOM",
         "eCollisionFlags",
         "int32_t",
         "uint16_t",
@@ -293,18 +293,18 @@
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
       "dh": "adb7f43b",
       "paramStorage": [
         [
-          "pTargetPos",
+          "pGameCoord",
           "EDI:4"
         ],
         [
-          "pDynamicPath",
+          "pPath",
           "ESI:4"
         ]
       ]
@@ -533,8 +533,8 @@
         "D2DynamicPathStrc",
         "D2PathPointStrc",
         "D2PathTypeArg",
-        "D2UnitStrc",
-        "eD2UnitType",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t",
         "uint16_t"
       ],
@@ -709,7 +709,7 @@
         "D2DynamicPathStrc",
         "D2PathPointStrc",
         "D2PathTypeArg",
-        "D2RoomStrc",
+        "ROOM",
         "int32_t"
       ],
       "dh": "9d639f2b",

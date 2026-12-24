@@ -645,7 +645,7 @@ uint32_t gbGlideIsDebugBuild = 0; D2_GLOBAL_GUARD(gbGlideIsDebugBuild, "gbGlideI
 FxI32 gnGlideTextureMemoryMask = 0; D2_GLOBAL_GUARD(gnGlideTextureMemoryMask, "gnGlideTextureMemoryMask");
 int gnGlideSecondaryTMUCount[2] = {}; D2_GLOBAL_GUARD(gnGlideSecondaryTMUCount, "gnGlideSecondaryTMUCount");
 uint32_t ghGlideWindow = 0; D2_GLOBAL_GUARD(ghGlideWindow, "ghGlideWindow");
-uint32_t gbGlideInitialized = 0; D2_GLOBAL_GUARD(gbGlideInitialized, "gbGlideInitialized");
+uint32_t sgfInitialized = 0; D2_GLOBAL_GUARD(sgfInitialized, "sgfInitialized");
 uint32_t gbPlayingCutScene = 0; D2_GLOBAL_GUARD(gbPlayingCutScene, "gbPlayingCutScene");
 int gbWINDOWED = 0; D2_GLOBAL_GUARD(gbWINDOWED, "gbWINDOWED");
 uint32_t gnGlideColorCombineMode = 0; D2_GLOBAL_GUARD(gnGlideColorCombineMode, "gnGlideColorCombineMode");
@@ -656,13 +656,13 @@ uint32_t gbGlidePerspectiveMode = 0; D2_GLOBAL_GUARD(gbGlidePerspectiveMode, "gb
 uint32_t gnGlideSpriteSecondaryTMUEnabled = 0; D2_GLOBAL_GUARD(gnGlideSpriteSecondaryTMUEnabled, "gnGlideSpriteSecondaryTMUEnabled");
 uint32_t gnGlideTMUIndex = 0; D2_GLOBAL_GUARD(gnGlideTMUIndex, "gnGlideTMUIndex");
 D2GlideVertexTexCacheBlockStrc gGlideVertex0 = {}; D2_GLOBAL_GUARD(gGlideVertex0, "gGlideVertex0");
-uint8_t * gpGlideSpriteBuffer = 0; D2_GLOBAL_GUARD(gpGlideSpriteBuffer, "gpGlideSpriteBuffer");
-void * gpGlideSpritePixelBuffer = 0; D2_GLOBAL_GUARD(gpGlideSpritePixelBuffer, "gpGlideSpritePixelBuffer");
+uint8_t * sgpbDecompressionBuffer = 0; D2_GLOBAL_GUARD(sgpbDecompressionBuffer, "sgpbDecompressionBuffer");
+void * sgpbHighlightBuffer = 0; D2_GLOBAL_GUARD(sgpbHighlightBuffer, "sgpbHighlightBuffer");
 uint32_t gaGlideColorDebugGradientIndices[1024] = {}; D2_GLOBAL_GUARD(gaGlideColorDebugGradientIndices, "gaGlideColorDebugGradientIndices");
 namespace D2Glide::Renderer::Glide {
 uint32_t gaGlideDebugFontTexStartAddrs[96] = {}; D2_GLOBAL_GUARD(gaGlideDebugFontTexStartAddrs, "D2Glide::Renderer::Glide::gaGlideDebugFontTexStartAddrs");
 int gaGlideDebugFontCharWidths[96] = {}; D2_GLOBAL_GUARD(gaGlideDebugFontCharWidths, "D2Glide::Renderer::Glide::gaGlideDebugFontCharWidths");
-void * gpGlideDebugFontTexture = 0; D2_GLOBAL_GUARD(gpGlideDebugFontTexture, "D2Glide::Renderer::Glide::gpGlideDebugFontTexture");
+void * sgpbCharMapBase = 0; D2_GLOBAL_GUARD(sgpbCharMapBase, "D2Glide::Renderer::Glide::sgpbCharMapBase");
 uint8_t * * gpnLightmapRowPointers = 0; D2_GLOBAL_GUARD(gpnLightmapRowPointers, "D2Glide::Renderer::Glide::gpnLightmapRowPointers");
 void * gapGlideGroundStripVertexPtrs[60] = {}; D2_GLOBAL_GUARD(gapGlideGroundStripVertexPtrs, "D2Glide::Renderer::Glide::gapGlideGroundStripVertexPtrs");
 uint8_t gbGlideGlobalLightGreen = 0; D2_GLOBAL_GUARD(gbGlideGlobalLightGreen, "D2Glide::Renderer::Glide::gbGlideGlobalLightGreen");
@@ -678,7 +678,7 @@ uint8_t (*gpGlideSmackerTexBuf0)[32768] = 0; D2_GLOBAL_GUARD(gpGlideSmackerTexBu
 uint8_t (*gpGlideSmackerTexBuf1)[32768] = 0; D2_GLOBAL_GUARD(gpGlideSmackerTexBuf1, "D2Glide::Renderer::Glide::gpGlideSmackerTexBuf1");
 uint32_t gnGlideSmackTex1StartAddr = 0; D2_GLOBAL_GUARD(gnGlideSmackTex1StartAddr, "D2Glide::Renderer::Glide::gnGlideSmackTex1StartAddr");
 uint32_t gnGlideSmackTex2StartAddr = 0; D2_GLOBAL_GUARD(gnGlideSmackTex2StartAddr, "D2Glide::Renderer::Glide::gnGlideSmackTex2StartAddr");
-uint8_t (*gpGlideSmackerTexBuf2)[32768] = 0; D2_GLOBAL_GUARD(gpGlideSmackerTexBuf2, "D2Glide::Renderer::Glide::gpGlideSmackerTexBuf2");
+uint8_t (*sgbSmack8BitBuffer)[32768] = 0; D2_GLOBAL_GUARD(sgbSmack8BitBuffer, "D2Glide::Renderer::Glide::sgbSmack8BitBuffer");
 uint32_t gnGlideTMUHandle = 0; D2_GLOBAL_GUARD(gnGlideTMUHandle, "D2Glide::Renderer::Glide::gnGlideTMUHandle");
 } // namespace D2Glide::Renderer::Glide
 
@@ -1130,40 +1130,40 @@ void __fastcall ClearScreen(BOOL bPartial) {
     (*GLIDEDLL_grBufferClear_12)(0, '\0', 0);
 }
 
-static inline void __stdcall sCalcScreenBounds(int32_t nViewportMode, int32_t nScreenPanels, RECT * pnBounds, int * pnXOffset) {
-    if (!pnBounds) {
+static inline void __stdcall sCalcScreenBounds(int32_t nViewportMode, int32_t nScreenPanels, RECT * prClip, int * pnXScrollOffset) {
+    if (!prClip) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x54);
         exit(-1);
     }
 
-    pnBounds->left = 0;
-    pnBounds->right = RENDERER_nWindowWidth;
-    pnBounds->top = 0;
-    pnBounds->bottom = RENDERER_nWindowHeight - 0x2f;
+    prClip->left = 0;
+    prClip->right = RENDERER_nWindowWidth;
+    prClip->top = 0;
+    prClip->bottom = RENDERER_nWindowHeight - 0x2f;
     if (!nViewportMode) {
-        pnBounds->left = -0x20;
-        pnBounds->bottom += 0x20;
+        prClip->left = -0x20;
+        prClip->bottom += 0x20;
         if (nScreenPanels == 1) {
-            pnBounds->right += -(RENDERER_nWindowWidth / 2);
+            prClip->right += -(RENDERER_nWindowWidth / 2);
         } else if (nScreenPanels == 2) {
-            pnBounds->left = RENDERER_nWindowWidth / 2 - 0x20;
+            prClip->left = RENDERER_nWindowWidth / 2 - 0x20;
         }
     } else {
-        if (!pnXOffset) {
+        if (!pnXScrollOffset) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x68);
             exit(-1);
         }
 
         int nQuarterWidth = RENDERER_nWindowWidth / 4;
         if (nScreenPanels == 1) {
-            *pnXOffset = -nQuarterWidth;
+            *pnXScrollOffset = -nQuarterWidth;
         } else if (nScreenPanels == 2) {
-            *pnXOffset = nQuarterWidth;
+            *pnXScrollOffset = nQuarterWidth;
         } else {
             return;
         }
-        pnBounds->right -= nQuarterWidth;
-        pnBounds->left += nQuarterWidth;
+        prClip->right -= nQuarterWidth;
+        prClip->left += nQuarterWidth;
     }
 }
 
@@ -1229,14 +1229,14 @@ BOOL __fastcall DrawShadowTileSimple(D2TileLibraryEntryStrc * pTile, int32_t nPo
     }
 
     nPosY += 32;
-    for (int i = 0; i < pTile->nSubTiles; ++i) {
-      const int nLeft = pTile->pSubTiles[i].nOffsetX + nPosX;
-      const int nBottom = pTile->pSubTiles[i].nOffsetY + nPosY;
+    for (int i = 0; i < pTile->nCompCount; ++i) {
+      const int nLeft = pTile->ptCompArray[i].nOffsetX + nPosX;
+      const int nBottom = pTile->ptCompArray[i].nOffsetY + nPosY;
       if (nLeft >= tClip.left && nLeft < tClip.right && nBottom >= tClip.top && nBottom < tClip.bottom) {
         const int nTop = nBottom - 32;
         bDrawn = 1;
         const int nRight = nLeft + 32;
-        glBlocks::LoadWallSubtileTexture(&pTile->pSubTiles[i]);
+        glBlocks::LoadWallSubtileTexture(&pTile->ptCompArray[i]);
         gGlidePerspectiveVertexBuffer[0].fX = (float)nLeft;
         gGlidePerspectiveVertexBuffer[0].fY = (float)nTop;
         gGlidePerspectiveVertexBuffer[1].fX = (float)nLeft;
@@ -1269,9 +1269,9 @@ BOOL __fastcall DrawShadowTilePerspective(D2TileLibraryEntryStrc * pTile, int32_
     sCalcScreenBounds(1, nScreenPanels, &tBounds, &nScreenXOffset);
     nPosX <<= 13;
     nPosY <<= 13;
-    for (int nSubtileIdx = 0; nSubtileIdx < pTile->nSubTiles; ++nSubtileIdx) {
-      const int nSubtileCol = pTile->pSubTiles[nSubtileIdx].nOffsetX >> 5;
-      const int nSubtileRow = (pTile->pSubTiles[nSubtileIdx].nOffsetY + 0x60) >> 5;
+    for (int nSubtileIdx = 0; nSubtileIdx < pTile->nCompCount; ++nSubtileIdx) {
+      const int nSubtileCol = pTile->ptCompArray[nSubtileIdx].nOffsetX >> 5;
+      const int nSubtileRow = (pTile->ptCompArray[nSubtileIdx].nOffsetY + 0x60) >> 5;
       const int nCornerX = ((nSubtileCol + nSubtileRow * 2) << 16) - 0x38000;
       const int nCornerY = (((nSubtileRow << nOne) - nSubtileCol) << 16) + 0x18000;
       const int nStartY = nPosY + nCornerY;
@@ -1294,7 +1294,7 @@ BOOL __fastcall DrawShadowTilePerspective(D2TileLibraryEntryStrc * pTile, int32_
 
       if (GLIDE_VERTEX_IN_BOUNDS(gaGlidePerspectiveVertices[0], tBounds)) {
 draw_subtile:
-        glBlocks::LoadWallSubtileTexture(&pTile->pSubTiles[nSubtileIdx]);
+        glBlocks::LoadWallSubtileTexture(&pTile->ptCompArray[nSubtileIdx]);
         const float fScreenXOffset = (float)nScreenXOffset;
         D2GlideVertexStrc* pVertex = gaGlidePerspectiveVertices;
         int nRowY = nStartY;
@@ -1356,10 +1356,10 @@ static BOOL __thiscall sDrawWallTileSimple(int32_t nScreenPanels, D2TileLibraryE
     RECT tBounds;
     sCalcScreenBounds(0, nScreenPanels, &tBounds, nullptr);
     nPosY += 0x20;
-    for (int i = 0; i < pTile->nSubTiles; i++) {
-      int nSubtileX = pTile->pSubTiles[i].nOffsetX;
+    for (int i = 0; i < pTile->nCompCount; i++) {
+      int nSubtileX = pTile->ptCompArray[i].nOffsetX;
       int nScreenX = nPosX + nSubtileX;
-      int nScreenY = pTile->pSubTiles[i].nOffsetY + nPosY;
+      int nScreenY = pTile->ptCompArray[i].nOffsetY + nPosY;
       if (nScreenX >= tBounds.left && nScreenX < tBounds.right && nScreenY >= tBounds.top && nScreenY < tBounds.bottom) {
         int nColumn = nSubtileX >> 5;
         D2GfxLightStrc dwColor0 = pColorTable[nColumn];
@@ -1367,7 +1367,7 @@ static BOOL __thiscall sDrawWallTileSimple(int32_t nScreenPanels, D2TileLibraryE
         int nTopY = nScreenY - 0x20;
         int nRightX = nScreenX + 0x20;
         bDrawn = 1;
-        glBlocks::LoadWallSubtileTexture(&pTile->pSubTiles[i]);
+        glBlocks::LoadWallSubtileTexture(&pTile->ptCompArray[i]);
         gGlidePerspectiveVertexBuffer[0].fX = (float)nScreenX;
         gGlidePerspectiveVertexBuffer[0].fY = (float)nTopY;
         gGlidePerspectiveVertexBuffer[1].fX = (float)nScreenX;
@@ -1396,26 +1396,26 @@ static int32_t __stdcall DrawWallTilePerspective(D2TileLibraryEntryStrc * pTile,
 
     nPosY <<= 13;
     nPosX <<= 13;
-    int nDirection = pTile->nDirection;
-    if (nDirection < 0 || nDirection > 9) {
+    int nType = pTile->nDirection;
+    if (nType < 0 || nType >= NUMBER_OF_SUPPORTED_TILE_TYPES) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1b4);
         exit(-1);
     }
 
-    for (int i = 0; i < pTile->nSubTiles; ++i) {
-        int nCol = pTile->pSubTiles[i].nOffsetX >> 5;
-        int nHeight = pTile->pSubTiles[i].nOffsetY;
-        if (nCol < 0 || nCol > 4) {
+    for (int i = 0; i < pTile->nCompCount; ++i) {
+        int nOffsetX = pTile->ptCompArray[i].nOffsetX >> 5;
+        int nHeight = pTile->ptCompArray[i].nOffsetY;
+        if (nOffsetX < 0 || nOffsetX > 4) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1bc);
             exit(-1);
         }
 
-        int nX0 = gaGlideWallCornerTable[nDirection][nCol].nX + nPosX;
-        int nY0 = gaGlideWallCornerTable[nDirection][nCol].nY + nPosY;
-        int nZ0 = gaGlideWallCornerTable[nDirection][nCol].nZ - nHeight;
-        int nX1 = gaGlideWallCornerTable[nDirection][nCol + 1].nX + nPosX;
-        int nY1 = gaGlideWallCornerTable[nDirection][nCol + 1].nY + nPosY;
-        int nZ1 = gaGlideWallCornerTable[nDirection][nCol + 1].nZ - nHeight;
+        int nX0 = gaGlideWallCornerTable[nType][nOffsetX].nX + nPosX;
+        int nY0 = gaGlideWallCornerTable[nType][nOffsetX].nY + nPosY;
+        int nZ0 = gaGlideWallCornerTable[nType][nOffsetX].nZ - nHeight;
+        int nX1 = gaGlideWallCornerTable[nType][nOffsetX + 1].nX + nPosX;
+        int nY1 = gaGlideWallCornerTable[nType][nOffsetX + 1].nY + nPosY;
+        int nZ1 = gaGlideWallCornerTable[nType][nOffsetX + 1].nZ - nHeight;
         int nScreenX;
         int nScreenY;
 
@@ -1440,14 +1440,14 @@ static int32_t __stdcall DrawWallTilePerspective(D2TileLibraryEntryStrc * pTile,
             int nMidY = (nY0 + nY1) >> 1;
             int nMidZ = (nZ0 + nZ1) >> 1;
             uint32_t aColors[3];
-            aColors[0] = pLight[nCol];
-            aColors[2] = pLight[nCol + 1];
+            aColors[0] = pLight[nOffsetX];
+            aColors[2] = pLight[nOffsetX + 1];
             int nMixA = (uint8_t)(((uint8_t)(aColors[2] >> 24) + (uint8_t)(aColors[0] >> 24)) >> 1);
             int nMixR = (uint8_t)(((uint8_t)(aColors[2] >> 16) + (uint8_t)(aColors[0] >> 16)) >> 1);
             int nMixG = (uint8_t)(((uint8_t)(aColors[2] >> 8) + (uint8_t)(aColors[0] >> 8)) >> 1);
             int nMixB = (uint8_t)(((uint8_t)aColors[2] + (uint8_t)aColors[0]) >> 1);
             aColors[1] = (((((nMixA << 8) + nMixR) << 8) + nMixG) << 8) + nMixB;
-            glBlocks::LoadWallSubtileTexture(&pTile->pSubTiles[i]);
+            glBlocks::LoadWallSubtileTexture(&pTile->ptCompArray[i]);
 
             float fXOffset = (float)nScreenXOffset;
             for (int nRow = 0; nRow < 5; ++nRow) {

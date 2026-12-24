@@ -16,7 +16,7 @@
 
 // Forward declarations
 struct D2RoomCoordListStrc;
-struct D2RoomStrc;
+struct ROOM;
 struct SGAMEDATA;
 typedef uint32_t eD2MonsterAnimMode;
 
@@ -25,7 +25,7 @@ typedef uint32_t eD2MonsterAnimMode;
 #define D2_DEFINED_D2UnknownCreateMonsterStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2UnknownCreateMonsterStrc {
     /* 0x00 */ struct SGAMEDATA * pGame;
-    /* 0x04 */ struct D2RoomStrc * pRoom;
+    /* 0x04 */ struct ROOM * pRoom;
     /* 0x08 */ struct D2RoomCoordListStrc * pCoordList;
     /* 0x0C */ int32_t nClassId;
     /* 0x10 */ eD2MonsterAnimMode eMode;

@@ -24,9 +24,9 @@
       ],
       "usedTypes": [
         "D2DrlgRoomCoordsStrc",
-        "D2RoomStrc",
-        "D2UnitStrc",
-        "eD2UnitType",
+        "ROOM",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "b60a2f53",
@@ -65,9 +65,9 @@
         "DrlgRoomGetUnitUpdateListFromRoom"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2UnitStrc",
-        "D2UnitStrc *",
+        "ROOM",
+        "UNIT",
+        "UNIT *",
         "int32_t"
       ],
       "dh": "09e3bd33",
@@ -94,9 +94,9 @@
         "GetScreenY"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2UnitStrc",
-        "D2UnitStrc *",
+        "ROOM",
+        "UNIT",
+        "UNIT *",
         "int32_t"
       ],
       "dh": "765b6825",
@@ -122,9 +122,9 @@
         "DrlgRoomGetUnitUpdateListFromRoom"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2UnitStrc",
-        "D2UnitStrc *"
+        "ROOM",
+        "UNIT",
+        "UNIT *"
       ],
       "dh": "90267eaf",
       "paramStorage": [
@@ -153,9 +153,9 @@
         "DrlgRoomGetUnitUpdateListFromRoom"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2UnitStrc",
-        "D2UnitStrc *",
+        "ROOM",
+        "UNIT",
+        "UNIT *",
         "int32_t"
       ],
       "dh": "74808607",
@@ -184,9 +184,9 @@
         "DrlgRoomGetUnitListFromRoom"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2UnitStrc",
-        "D2UnitStrc *",
+        "ROOM",
+        "UNIT",
+        "UNIT *",
         "int32_t"
       ],
       "dh": "a10c0041",
@@ -223,10 +223,10 @@
         "exit"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2UnitStrc",
-        "D2UnitStrc *",
-        "eD2UnitType",
+        "ROOM",
+        "UNIT",
+        "UNIT *",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "a2de4b1b",
@@ -260,8 +260,8 @@
         "DrlgRoomAddUnitToRoomList"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2UnitStrc"
+        "ROOM",
+        "UNIT"
       ],
       "dh": "5fcf49d0",
       "paramStorage": [
@@ -298,9 +298,9 @@
         "ResetRoom"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2UnitStrc",
-        "D2UnitStrc *",
+        "ROOM",
+        "UNIT",
+        "UNIT *",
         "int32_t"
       ],
       "dh": "1ae48c8c",
@@ -331,8 +331,8 @@
       ],
       "usedTypes": [
         "D2StaticPathStrc",
-        "D2UnitStrc",
-        "eD2UnitType",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "37f94b97",

@@ -21,7 +21,7 @@ namespace D2Common::DATATBLS::ItemTbls {
 #ifndef D2_DEFINED_INLINE_00483410
 #define D2_DEFINED_INLINE_00483410
 __attribute__((noinline)) inline D2SetsTxt * __fastcall GetSetsLine(int32_t nSetId) {
-    if (nSetId >= 0 && nSetId < ITEMS::Items::sgptDataTable->nTxtSetsSize) {
+    if (nSetId >= 0 && nSetId < ITEMS::Items::sgptDataTable->nNumSets) {
       return ITEMS::Items::sgptDataTable->pTxtSets + nSetId;
     }
 
@@ -32,7 +32,7 @@ __attribute__((noinline)) inline D2SetsTxt * __fastcall GetSetsLine(int32_t nSet
 #ifndef D2_DEFINED_INLINE_00483440
 #define D2_DEFINED_INLINE_00483440
 __attribute__((noinline)) inline D2SetItemsTxt * __fastcall GetSetItemsLine(int32_t nSetItemId) {
-    if (nSetItemId >= 0 && nSetItemId < ITEMS::Items::sgptDataTable->nTxtSetItemsSize) {
+    if (nSetItemId >= 0 && nSetItemId < ITEMS::Items::sgptDataTable->nNumSetItems) {
       return ITEMS::Items::sgptDataTable->pTxtSetItems + nSetItemId;
     }
 
@@ -43,7 +43,7 @@ __attribute__((noinline)) inline D2SetItemsTxt * __fastcall GetSetItemsLine(int3
 #ifndef D2_DEFINED_INLINE_00483470
 #define D2_DEFINED_INLINE_00483470
 inline D2UniqueItemsTxt * __fastcall InvGetUniqueItemsTxtLine(int32_t nFileIndex) {
-    if (nFileIndex >= 0 && nFileIndex < ITEMS::Items::sgptDataTable->nTxtUniqueItemsSize) {
+    if (nFileIndex >= 0 && nFileIndex < ITEMS::Items::sgptDataTable->nNumUniqueItems) {
       return ITEMS::Items::sgptDataTable->pTxtUniqueItems + nFileIndex;
     }
 

@@ -27,7 +27,7 @@ typedef uint8_t (__stdcall *pfnRGBToPaletteIndex)(uint8_t nRed, uint8_t nGreen, 
 struct D2GroundSubTileStrc {
     /* 0x00 */ short nOffsetX; // Sub-tile screen X offset
     /* 0x02 */ short nOffsetY; // Sub-tile screen Y offset
-    /* 0x04 */ short nTextureCacheIndex; // 1-based index of this subtile's texture-cache node, 0 = not cached; read/written as a signed word (0050fbd3, 0050fce3, 006bba09, 006bbbc3)
+    /* 0x04 */ short sCacheIndex; // 1-based index of this subtile's texture-cache node, 0 = not cached; read/written as a signed word (0050fbd3, 0050fce3, 006bba09, 006bbbc3)
     /* 0x06 */ uint8_t nSubIdxLo; // Sub-tile index low byte (pSubTile[3])
     /* 0x07 */ uint8_t nSubIdxHi; // Sub-tile index high byte
     /* 0x08 */ uint16_t wFormat; // DT1 sub-block format word; renderers read it as a word (DrawTileSubBlocks, DrawTileComponentsToPixelBuffer) and test bit 0 and bit 2 (bit 2 clear = isometric block)
@@ -35,7 +35,7 @@ struct D2GroundSubTileStrc {
     /* 0x0C */ uint8_t field_0xc;
     /* 0x0D */ uint8_t field_0xd;
     /* 0x0E */ uint16_t wField0E; // Unknown (no reader found)
-    /* 0x10 */ uint8_t * pPixelData; // Pointer to tile pixel/palette data
+    /* 0x10 */ uint8_t * ptData; // Pointer to tile pixel/palette data
 };
 
 #endif // D2_DEFINED_D2GroundSubTileStrc
@@ -44,10 +44,10 @@ namespace D2CMP::SRC::SubTile {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2CMP)
-int __fastcall CountRunLength(char byRunValue, char * pCur, char * pEnd, int32_t nMaxRunLen, BOOL * pbAtEnd, uint32_t * pbExactMatch);
+int __fastcall CountRunLength(char byRunValue, char * pSrc, char * pEnd, int32_t nMaxRunLen, BOOL * pbAtEnd, uint32_t * pbExactMatch);
 char * __fastcall CompressToRLE(char * pDataStart, uint32_t * ppCompressedEnd);
 void __fastcall AllocAndCompress(uint32_t * pRawData, int bIsRaw);
-void __fastcall ConvertToIndexed(struct D2GroundSubTileStrc * pDstFrame, struct D2GroundSubTileStrc * pSrcFrame, uint32_t dwColorKey, pfnRGBToPaletteIndex pfnGetPaletteIndex);
+void __fastcall ConvertToIndexed(struct D2GroundSubTileStrc * pComp8, struct D2GroundSubTileStrc * pComp24, uint32_t dwColorKey, pfnRGBToPaletteIndex pfnGetPaletteIndex);
 int __fastcall IsBlockEmpty(uint8_t * pData);
 void __stdcall ExtractIsometricPixels(struct D2GroundSubTileStrc * pSubTileEntry, uint8_t * pSrcPixelData);
 void __fastcall RecompressExisting(struct D2GroundSubTileStrc * pSubTileEntry);

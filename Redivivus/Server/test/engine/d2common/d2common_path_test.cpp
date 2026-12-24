@@ -28,8 +28,8 @@ struct PathFixture {
 
 // A zeroed unit of a type, for a path's owner.
 struct UnitFixture {
-    D2UnitStrc * p;
-    explicit UnitFixture(eD2UnitType eType) : p((D2UnitStrc *)calloc(1, sizeof(D2UnitStrc))) { p->eUnitType = eType; }
+    UNIT * p;
+    explicit UnitFixture(UNIT_TYPE eType) : p((UNIT *)calloc(1, sizeof(UNIT))) { p->eType = eType; }
     ~UnitFixture() { free(p); }
 };
 
@@ -241,9 +241,9 @@ TEST_CASE("d2common: dynamic path flags, coordinates and targets read back") {
 
     // SetUnsetFlags0x40 is inverted: a false argument sets the bit.
     DynPath::SetUnsetFlags0x40(p, FALSE);
-    CHECK((p->nFlags & 0x40) == 0x40);
+    CHECK((p->dwFlags & 0x40) == 0x40);
     DynPath::SetUnsetFlags0x40(p, TRUE);
-    CHECK((p->nFlags & 0x40) == 0);
+    CHECK((p->dwFlags & 0x40) == 0);
     DynPath::SetUnset0x02Flag(p, TRUE);
     CHECK(DynPath::Get0x02Flag(p) == 2);
     DynPath::SetUnset0x02Flag(p, FALSE);
@@ -252,7 +252,7 @@ TEST_CASE("d2common: dynamic path flags, coordinates and targets read back") {
     CHECK(DynPath::Get0x04Flag(p) == 4);
     DynPath::SetUnset0x04Flag(p, FALSE);
     CHECK(DynPath::Get0x04Flag(p) == 0);
-    p->nFlags = 8 | 1;
+    p->dwFlags = 8 | 1;
     CHECK(Path::Get8FlagsFromDynamicPath(p) == 8);
     CHECK(Path::Get8FlagsFromDynamicPath(nullptr) == 0);
 
@@ -295,7 +295,7 @@ TEST_CASE("d2common: dynamic path flags, coordinates and targets read back") {
     CHECK(DynPath::GetPathPointIndex(p) == 1);
 
     // Rooms are plain pointers here.
-    D2RoomStrc * pFakeRoom = (D2RoomStrc *)&f;
+    ROOM * pFakeRoom = (ROOM *)&f;
     DynPath::SetRoom(p, pFakeRoom);
     CHECK(DynPath::GetRoom(p) == pFakeRoom);
     p->pRoomNext = pFakeRoom;
@@ -305,10 +305,10 @@ TEST_CASE("d2common: dynamic path flags, coordinates and targets read back") {
 
     // The target unit keeps its type and GUID; SetSP1 drops it.
     UnitFixture target(UNIT_MONSTER);
-    target.p->nUnitGUID = 0x1234;
+    target.p->dwId = 0x1234;
     DynPath::SetTarget(p, target.p);
     CHECK(DynPath::GetTargetUnit(p) == target.p);
-    eD2UnitType eType = UNIT_COUNT;
+    UNIT_TYPE eType = NUM_UNITTYPE;
     int nGUID = 0;
     DynPath::GetTargetTypeAndGUID(p, &eType, &nGUID);
     CHECK(eType == UNIT_MONSTER);
@@ -407,7 +407,7 @@ TEST_CASE("d2common: an ownerless path turns towards its new direction in table 
     // Flag 0x40 freezes the turn.
     DynPath::SetDirectionAndNewDirection(p, 0);
     DynPath::SetNewDirection(p, 10);
-    p->nFlags |= 0x40;
+    p->dwFlags |= 0x40;
     DynPath::InterpolateDirection(p);
     CHECK(DynPath::GetDirection(p) == 0);
 }
@@ -435,15 +435,15 @@ TEST_CASE("d2common: every turn between two directions ends on the goal") {
 TEST_CASE("d2common: items and objects face a new direction at once, frozen missiles not at all") {
     PathFixture f;
     UnitFixture item(UNIT_ITEM);
-    f.p->pOwner = item.p;
+    f.p->hUnit = item.p;
     DynPath::SetNewDirection(f.p, 40);
     CHECK(DynPath::GetDirection(f.p) == 40);
 
     UnitFixture missile(UNIT_MISSILE);
-    f.p->pOwner = missile.p;
+    f.p->hUnit = missile.p;
     DynPath::SetNewDirection(f.p, 12);
     CHECK(DynPath::GetDirection(f.p) == 12);
-    f.p->nFlags |= 0x40;
+    f.p->dwFlags |= 0x40;
     DynPath::SetNewDirection(f.p, 30);
     CHECK(DynPath::GetDirection(f.p) == 12);
 }
@@ -453,21 +453,21 @@ TEST_CASE("d2common: SetPathType merges the type's flags and saves the previous 
     PathFixture f;
     UnitFixture monster(UNIT_MONSTER);
     D2DynamicPathStrc * p = f.p;
-    p->pOwner = monster.p;
-    p->nFlags = 0xff | 0x80000;   // bits outside 0x0007ff00 survive
+    p->hUnit = monster.p;
+    p->dwFlags = 0xff | 0x80000;   // bits outside 0x0007ff00 survive
 
     DynPath::SetPathType(p, 7);
     CHECK(DynPath::GetPathType(p) == 7);
-    CHECK(p->nFlags == (0xff | 0x80000 | 0x21900));
+    CHECK(p->dwFlags == (0xff | 0x80000 | 0x21900));
     CHECK(p->nDirOffset == 0);
 
     // Type 8 (0x1e600) saves the previous type (0x2000) and the velocity (0x8000).
     p->dwVelocity = 0x900;
     DynPath::SetPathType(p, 8);
     CHECK(DynPath::GetPathType(p) == 8);
-    CHECK(p->dwPrevPathType == 7);
+    CHECK(p->ePrevType == 7);
     CHECK(p->nCurrentVelocity == 0x900);
-    CHECK(p->nFlags == (0xff | 0x80000 | 0x1e600));
+    CHECK(p->dwFlags == (0xff | 0x80000 | 0x1e600));
 
     // Restoring brings the velocity and the previous type back.
     p->dwVelocity = 0x100;
@@ -483,13 +483,13 @@ TEST_CASE("d2common: SetPathType merges the type's flags and saves the previous 
     DynPath::SetPathType(p, 12);
     CHECK(p->nDirOffset == -4);
     DynPath::SetPathType(p, 15);
-    CHECK((p->nFlags & 0x7ff00) == 0x800);
+    CHECK((p->dwFlags & 0x7ff00) == 0x800);
 }
 
 TEST_CASE("d2common: a player's path restores to type 7") {
     PathFixture f;
     UnitFixture player(UNIT_PLAYER);
-    f.p->pOwner = player.p;
+    f.p->hUnit = player.p;
     DynPath::SetPathType(f.p, 13);
     CHECK(DynPath::GetPathType(f.p) == 13);
     DynPath::RestoreVelocityAndPathType(f.p);
@@ -558,7 +558,7 @@ TEST_CASE("d2common: CheckPathCollision depends on the owner type and flag 0x10"
     CHECK(Path::CheckPathCollision(monster.p, f.p) == 1);
     CHECK(Path::CheckPathCollision(missile.p, f.p) == 1);
     CHECK(Path::CheckPathCollision(nullptr, f.p) == 1);
-    f.p->nFlags = 0x10;
+    f.p->dwFlags = 0x10;
     CHECK(Path::CheckPathCollision(player.p, f.p) == 1);
     CHECK(Path::CheckPathCollision(monster.p, f.p) == 0);
     monster.p->eUnitFlags = (eD2UnitFlags)(1u << 21);
@@ -574,7 +574,7 @@ TEST_CASE("d2common: an idle path stops at the centre of its tile") {
     p->Coords.tFixed.y = (41 << 16) | 0xfedc;
     p->dwPathPoints = 4;
     p->nPathPointIndex = 2;
-    p->nFlags = 0x20 | 8;
+    p->dwFlags = 0x20 | 8;
     p->nVelocityX = 77;
     // No velocity: the path is reset and snapped to the centre (0x8000) of tile (40,41).
     CHECK(Path::GetMovingDynamicPath(unit.p) == nullptr);
@@ -582,11 +582,11 @@ TEST_CASE("d2common: an idle path stops at the centre of its tile") {
     CHECK(p->Coords.tFixed.y == ((41 << 16) | 0x8000));
     CHECK(p->dwPathPoints == 0);
     CHECK(p->nPathPointIndex == 0);
-    CHECK((p->nFlags & (0x20 | 8)) == 0);
+    CHECK((p->dwFlags & (0x20 | 8)) == 0);
     CHECK(p->nVelocityX == 0);
 
     // With points, velocity and flag 0x20 the path is the moving one.
-    p->nFlags = 0x20;
+    p->dwFlags = 0x20;
     p->dwPathPoints = 2;
     p->dwVelocity = 0x800;
     CHECK(Path::GetMovingDynamicPath(unit.p) == p);
@@ -626,7 +626,7 @@ TEST_CASE("d2common: advancing along path points aims at the next point") {
     Path::DrlgPathAdvanceAlongPathPoints(p, FALSE, TRUE);
     CHECK(p->nNewDirection == 5);
     // Flag 0x200 walks backwards: the direction is turned by 32.
-    p->nFlags |= 0x200;
+    p->dwFlags |= 0x200;
     Path::DrlgPathAdvanceAlongPathPoints(p, FALSE, TRUE);
     CHECK(p->nNewDirection == 37);
 
@@ -649,7 +649,7 @@ TEST_CASE("d2common: clearing a roomless path position zeroes it") {
     CHECK(f.p->Coords.tFixed.y == 0);
     CHECK(f.p->ScreenPos.x == 0);
     CHECK(f.p->dwPathPoints == 0);
-    CHECK((f.p->nFlags & 2) == 0);
+    CHECK((f.p->dwFlags & 2) == 0);
 }
 
 TEST_CASE("d2common: a path in no room moves onto another unit's position") {
@@ -664,7 +664,7 @@ TEST_CASE("d2common: a path in no room moves onto another unit's position") {
     Path::MoveUnitToUnitPosition(a.p, b.p);
     CHECK(DynPath::GetXPos(src.p) == 100);
     CHECK(DynPath::GetYPos(src.p) == 200);
-    CHECK((src.p->nFlags & 8) == 8);   // it moved
+    CHECK((src.p->dwFlags & 8) == 8);   // it moved
     Path::MoveUnitToUnitPosition(a.p, b.p);
-    CHECK((src.p->nFlags & 8) == 0);   // already there
+    CHECK((src.p->dwFlags & 8) == 0);   // already there
 }

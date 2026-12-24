@@ -13,4 +13,4 @@
 
 #include "Source/D2Headers/d2_platform.h"
 
-extern int nTxtCharTemplateSize;
+extern int sgnCharTemplates;

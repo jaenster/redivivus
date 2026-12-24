@@ -17,7 +17,7 @@
         "DrlgRoomExSetFlagsFromNearCount"
       ],
       "usedTypes": [
-        "D2RoomExStrc"
+        "DRLG_ROOM"
       ],
       "dh": "3f775f02",
       "paramStorage": [
@@ -121,7 +121,7 @@
         "RandomRandomNumberSelector"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "2b568e62",
       "paramStorage": [

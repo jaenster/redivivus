@@ -25,13 +25,13 @@ bool NeedsQuestsOrPlayer(int nClass) {
 constexpr uint8_t kAlignGood = 2;
 
 struct Duel {
-    D2UnitStrc * pMonster = nullptr;
-    D2UnitStrc * pTarget = nullptr;
+    UNIT * pMonster = nullptr;
+    UNIT * pTarget = nullptr;
     uint32_t nMonsterGuid = 0;
     uint32_t nTargetGuid = 0;
 };
 
-D2UnitStrc * Find(uint32_t nGuid) {
+UNIT * Find(uint32_t nGuid) {
     return D2Game::UNIT::SUnit::FindUnitFromTable(GetWorld()->pGame, UNIT_MONSTER, nGuid);
 }
 
@@ -39,17 +39,17 @@ D2UnitStrc * Find(uint32_t nGuid) {
 Duel MakeDuel(int nClass, int nDistance, int nTargetClass = 0) {
     World * pWorld = GetWorld();
     Duel t;
-    t.pMonster = D2Game::Monsters::Spawn::SpawnMonster(pWorld->pGame, pWorld->pRoom, nClass, pWorld->nX, pWorld->nY, 1);
+    t.pMonster = D2Game::Monsters::Spawn::SpawnMonster(pWorld->pGame, pWorld->pRoom, nClass, pWorld->nX, pWorld->nY, MMODE_NEUTRAL);
     if (!t.pMonster) {
         return t;
     }
-    t.pTarget = D2Game::Monsters::Spawn::SpawnMonster(pWorld->pGame, pWorld->pRoom, nTargetClass, pWorld->nX + nDistance, pWorld->nY, 1);
+    t.pTarget = D2Game::Monsters::Spawn::SpawnMonster(pWorld->pGame, pWorld->pRoom, nTargetClass, pWorld->nX + nDistance, pWorld->nY, MMODE_NEUTRAL);
     if (!t.pTarget) {
         return t;
     }
     D2Game::UNIT::SUnit::SetAlignment(t.pTarget, kAlignGood, 0);
-    t.nMonsterGuid = t.pMonster->nUnitGUID;
-    t.nTargetGuid = t.pTarget->nUnitGUID;
+    t.nMonsterGuid = t.pMonster->dwId;
+    t.nTargetGuid = t.pTarget->dwId;
     return t;
 }
 
@@ -63,20 +63,20 @@ bool Think(Duel & t) {
     if (!t.pMonster || !t.pTarget) {
         return false;
     }
-    if (t.pMonster->eAnimMode.eMonsterMode != eD2MonsterAnimMode_ns::Neutral ||
-        D2Common::DATATBLS::ItemStats::StatsGetState(t.pMonster, STATE_uninterruptable)) {
+    if (t.pMonster->eAnimMode.eMonsterMode != MMODE_NEUTRAL ||
+        D2Common::DATATBLS::ItemStats::StatsGetState(t.pMonster, UNIT_STATE_UNINTERRUPTABLE)) {
         return true;
     }
     D2AiParamStrc tParam;
     memset(&tParam, 0, sizeof(tParam));
-    tParam.pMonsterAiGeneral = D2Game::Ai::AiGeneral::GetAiGeneralFromUnitInline(t.pMonster);
+    tParam.ptAi = D2Game::Ai::AiGeneral::GetAiGeneralFromUnitInline(t.pMonster);
     tParam.pMonStats = MonStats(t.pMonster->nClassId);
     tParam.pMonStats2 = D2Game::Monster::MonsterRegion::GetMonStats2TxtFromUnitInline(t.pMonster);
     tParam.pTarget = t.pTarget;
     tParam.nDistanceToTarget = D2Game::Monster::AI::GetDistance(t.pMonster, t.pTarget);
     tParam.bEngagedInCombat = 1;
     D2AiListStrc * pAi = D2Game::Monster::AI::GetAiFuncFromTable(t.pMonster, 0);
-    if (!tParam.pMonsterAiGeneral || !tParam.pMonStats2 || !pAi || !pAi->fpMain) {
+    if (!tParam.ptAi || !tParam.pMonStats2 || !pAi || !pAi->fpMain) {
         return false;
     }
     pAi->fpMain(GetWorld()->pGame, t.pMonster, &tParam);
@@ -86,23 +86,23 @@ bool Think(Duel & t) {
 // The unit is where a live or dying monster must be: in a room, with 0 <= hit points <= max, and
 // in its death or dead mode once its hit points are gone (rows without hit points, gorgon1's,
 // spawn with none and live on).
-void CheckSound(D2UnitStrc * pUnit) {
+void CheckSound(UNIT * pUnit) {
     if (!pUnit) {
         return;
     }
     CHECK(D2Common::Units::UnitGetRoom(pUnit) != nullptr);
-    const int nHp = Stat(pUnit, UNITSTAT_hitpoints);
+    const int nHp = Stat(pUnit, STATS_HITPOINTS);
     CHECK(nHp >= 0);
-    CHECK(nHp <= Stat(pUnit, UNITSTAT_maxhp));
-    if (nHp == 0 && Stat(pUnit, UNITSTAT_maxhp) > 0) {
+    CHECK(nHp <= Stat(pUnit, STATS_MAXHP));
+    if (nHp == 0 && Stat(pUnit, STATS_MAXHP) > 0) {
         const uint32_t eMode = pUnit->eAnimMode.eMonsterMode;
-        CHECK((eMode == eD2MonsterAnimMode_ns::Death || eMode == eD2MonsterAnimMode_ns::Dead));
+        CHECK((eMode == MMODE_DEATH || eMode == MMODE_DEAD));
     }
 }
 
 int CountMissilesOf(uint32_t nOwnerGuid, int nMissileClass) {
     int n = 0;
-    for (D2UnitStrc * p : UnitsOfType(UNIT_MISSILE)) {
+    for (UNIT * p : UnitsOfType(UNIT_MISSILE)) {
         if (p->eOwnerType == UNIT_MONSTER && p->nOwnerGUID == nOwnerGuid && p->nClassId == nMissileClass) {
             n++;
         }
@@ -122,15 +122,15 @@ TEST_CASE("units: a skeleton beside a hostile target attacks and wounds it") {
     // (SUnit.cpp), so the to-hit and damage rolls would differ per run: seed both units fixed.
     D2Common::Seed::InitSeedParam666(&t.pMonster->sSeed, 0x2007);
     D2Common::Seed::InitSeedParam666(&t.pTarget->sSeed, 0x2008);
-    const int nFullHp = Stat(t.pTarget, UNITSTAT_maxhp);
+    const int nFullHp = Stat(t.pTarget, STATS_MAXHP);
     bool bWounded = false;
     for (int i = 0; i < 400 && !bWounded; i++) {
         if (!Think(t)) {
             break;
         }
         Tick();
-        D2UnitStrc * pTarget = Find(t.nTargetGuid);
-        bWounded = !pTarget || Stat(pTarget, UNITSTAT_hitpoints) < nFullHp;
+        UNIT * pTarget = Find(t.nTargetGuid);
+        bWounded = !pTarget || Stat(pTarget, STATS_HITPOINTS) < nFullHp;
     }
     // ThinkSkeleton walks to and swings at a target in melee range (monstats.txt skeleton1: isMelee,
     // A1 damage 1-2 at level 2); over 400 frames it lands a hit.
@@ -164,7 +164,7 @@ TEST_CASE("units: archers shoot their monstats.txt missile at a target out of me
 
 TEST_CASE("units: every monster's AI against a hostile target keeps both units sound") {
     UNITS_TEST_REQUIRE_WORLD();
-    const int nRows = D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize;
+    const int nRows = D2Common::ITEMS::Items::sgptDataTable->nMonsterStats;
     int nDuels = 0;
     for (int nClass = 0; nClass < nRows; nClass++) {
         if (NeedsQuestsOrPlayer(nClass)) {
@@ -190,8 +190,8 @@ TEST_CASE("units: every monster's AI against a hostile target keeps both units s
         }
         // Every missile the duel made has an owner: the monster, the target or one of their spawns.
         const std::set<std::pair<int, uint32_t>> tNow = AllUnits();
-        for (D2UnitStrc * p : UnitsOfType(UNIT_MISSILE)) {
-            if (tScope.tBefore.count(std::make_pair((int)UNIT_MISSILE, p->nUnitGUID))) {
+        for (UNIT * p : UnitsOfType(UNIT_MISSILE)) {
+            if (tScope.tBefore.count(std::make_pair((int)UNIT_MISSILE, p->dwId))) {
                 continue;
             }
             const bool bOwned = tNow.count(std::make_pair((int)p->eOwnerType, p->nOwnerGUID)) &&

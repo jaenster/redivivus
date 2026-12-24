@@ -22,7 +22,7 @@
       "usedTypes": [
         "D2BitBufferStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "07738cb4",
@@ -60,8 +60,8 @@
         "CreateUnit"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "POINT",
         "SGAMEDATA",
         "eD2LevelId"
@@ -129,16 +129,16 @@
         "GetQuestState",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "GetQuestDataByQuestNoInternal",
         "SetQuestState"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
         "D2QuestDataStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eAct",
         "eD2LevelId"
@@ -249,17 +249,17 @@
         "GetQuestState",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "SetQuestState",
         "UnitGetClient",
         "SetClientStatus"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
-        "D2ClientStrc",
-        "D2RoomStrc",
+        "SCLIENT",
+        "ROOM",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eAct",
         "eD2LevelId",
@@ -331,9 +331,9 @@
       ],
       "usedTypes": [
         "D2BitBufferStrc",
-        "D2ClientStrc",
+        "SCLIENT",
         "D2QuestDataStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t"
@@ -372,7 +372,7 @@
         "GetPartyId"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "e3ede8fa",
@@ -410,7 +410,7 @@
       ],
       "usedTypes": [
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "808a5d44",
@@ -448,10 +448,10 @@
         "InitUpdateEventAttachEventSound"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SCmdQuestAlertStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "d09210e9",
@@ -490,9 +490,9 @@
       ],
       "usedTypes": [
         "D2BitBufferStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2LevelId"
       ],
@@ -548,12 +548,12 @@
         "D2QuestArgStrc",
         "D2QuestDataA5Q6Strc",
         "D2QuestDataStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SeedStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -587,10 +587,10 @@
         "__security_check_cookie"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2GSPacketSrv0x",
         "D2QuestDataStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "6d845d3a",
@@ -620,7 +620,7 @@
         "SendQuestSpecialPacketCallback"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "efa69a3e",
@@ -697,7 +697,7 @@
       "usedTypes": [
         "D2BitBufferStrc",
         "D2QuestDataStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2MonsterClassId",
         "eD2QuestState"
       ],
@@ -807,7 +807,7 @@
       ],
       "usedTypes": [
         "D2BitBufferStrc",
-        "D2ClientStrc",
+        "SCLIENT",
         "D2QuestArgStrc",
         "D2QuestDataStrc",
         "D2UnitDataPlayerStrc",
@@ -956,7 +956,7 @@
       "usedTypes": [
         "D2ObjectOperateFnArg",
         "D2QuestDataStrc",
-        "D2RoomStrc",
+        "ROOM",
         "eD2LevelId"
       ],
       "dh": "09f3fb83",
@@ -1021,7 +1021,7 @@
       ],
       "usedTypes": [
         "D2BitBufferStrc",
-        "D2ClientStrc",
+        "SCLIENT",
         "D2ObjectOperateFnArg",
         "D2QuestDataStrc",
         "D2UnitDataPlayerStrc",
@@ -1085,8 +1085,8 @@
         "SpawnMonsterAtRoomPos"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "POINT",
         "SGAMEDATA"
       ],

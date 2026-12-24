@@ -57,7 +57,7 @@ struct Server {
         gnFreed = 0;
         gnSpSends = 0;
         gnLineHook = 0;
-        p = Q::QSInit(CONNECTIONTYPE_SINGLEPLAYER, 3, 0, GAMETYPE_SINGLEPLAYER, Classify, nullptr, OnFreed, OnSpSend);
+        p = Q::QSInit(CONNECTIONTYPE_SINGLEPLAYER, 3, 0, GT_SINGLE_PLAYER, Classify, nullptr, OnFreed, OnSpSend);
     }
     ~Server() {
         if (p) {

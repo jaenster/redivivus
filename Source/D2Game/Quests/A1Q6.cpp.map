@@ -52,7 +52,7 @@
       ],
       "usedTypes": [
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "eb5b91f3",
@@ -120,7 +120,7 @@
         "SetQuestState"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "53f7ae1b",
@@ -279,7 +279,7 @@
       ],
       "usedTypes": [
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "fd46924e",
@@ -347,7 +347,7 @@
       ],
       "usedTypes": [
         "D2BitBufferStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "e2c42a58",
@@ -389,7 +389,7 @@
       "usedTypes": [
         "D2QuestDataStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2LevelId",
         "int32_t"
@@ -426,7 +426,7 @@
         "GetQuestState",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "GetQuestDataByQuestNoInternal",
         "AddPlayerToList",
         "SetQuestCompletedAndReward"
@@ -434,7 +434,7 @@
       "usedTypes": [
         "D2QuestDataStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eAct"
       ],
@@ -473,7 +473,7 @@
       ],
       "usedTypes": [
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "35fdcb35",
@@ -511,7 +511,7 @@
       ],
       "usedTypes": [
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "16cb4a1a",
@@ -548,7 +548,7 @@
         "SpawnPortal"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "POINT",
         "SGAMEDATA",
         "eD2LevelId"
@@ -695,7 +695,7 @@
       "usedTypes": [
         "D2BitBufferStrc",
         "D2QuestDataStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "4ebfda9e",

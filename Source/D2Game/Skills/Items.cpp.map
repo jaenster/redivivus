@@ -130,9 +130,9 @@
         "D2PoolManagerStrc",
         "D2SeedStrc",
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -179,8 +179,8 @@
         "D2PoolManagerStrc",
         "D2SeedStrc",
         "D2StatListExStrc",
-        "D2UnitStrc",
-        "eD2UnitType",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t",
         "uint16_t",
         "uint32_t"
@@ -226,7 +226,7 @@
       ],
       "usedTypes": [
         "D2ItemGenContextStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "int32_t",
         "uint16_t"
@@ -267,7 +267,7 @@
         "D2MagicAffixCandidateStrc",
         "D2MagicAffixTableStrc",
         "D2SeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint16_t",
         "uint32_t"
@@ -318,7 +318,7 @@
       ],
       "usedTypes": [
         "D2MagicAffixTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint16_t"
       ],
@@ -366,7 +366,7 @@
         "D2MagicAffixTableStrc",
         "D2MagicAffixTxt",
         "D2SeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint16_t",
         "uint32_t",
@@ -421,7 +421,7 @@
         "GetItemDataItemVersion"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int16_t",
         "int32_t",
         "uint16_t"
@@ -471,7 +471,7 @@
         "GetItemDataItemVersion"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint16_t"
       ],
@@ -529,7 +529,7 @@
         "D2RareAffixTableStrc",
         "D2RareAffixTxt",
         "D2SeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint16_t",
         "uint32_t"
@@ -568,7 +568,7 @@
         "D2RareAffixTableStrc",
         "D2RareAffixTxt",
         "D2SeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint16_t",
         "uint32_t"
@@ -602,7 +602,7 @@
         "GetMaxAffixGroupClassic"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint16_t"
       ],
@@ -636,7 +636,7 @@
         "SetRarePrefix",
         "SetRareSuffix",
         "GetItemSeed",
-        "GetItemDataType",
+        "ITEMSGetType",
         "RollBetweenMinAndMax",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -655,7 +655,7 @@
         "D2ItemGenContextStrc",
         "D2MagicAffixTxt",
         "D2SeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2ItemTypes",
         "int32_t",
         "uint16_t"
@@ -690,7 +690,7 @@
         "SetRarePrefix",
         "SetRareSuffix",
         "GetItemSeed",
-        "GetItemDataType",
+        "ITEMSGetType",
         "RollBetweenMinAndMax",
         "RollMagicAffixLegacy",
         "RollMagicAffix",
@@ -707,7 +707,7 @@
         "D2ItemGenContextStrc",
         "D2MagicAffixTxt",
         "D2SeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2ItemTypes",
         "uint16_t",
         "uint32_t"
@@ -743,7 +743,7 @@
       ],
       "usedTypes": [
         "D2ItemGenContextStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint16_t",
         "uint32_t"
       ],
@@ -792,7 +792,7 @@
         "D2ItemGenContextStrc",
         "D2MagicAffixTxt",
         "D2SeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint16_t",
         "uint32_t"
@@ -827,7 +827,7 @@
       "usedTypes": [
         "D2BooksTableStrc",
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -868,7 +868,7 @@
         "D2ItemGenContextStrc",
         "D2ItemsTxt",
         "D2SeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint16_t",
         "uint32_t"
@@ -911,7 +911,7 @@
       ],
       "usedTypes": [
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint16_t",
         "uint32_t"
@@ -942,7 +942,7 @@
       ],
       "usedTypes": [
         "D2ItemGenContextStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint16_t"
       ],
       "dh": "b9215f0b",
@@ -986,7 +986,7 @@
         "D2MagicAffixTxt",
         "D2QualityItemsTableStrc",
         "D2SeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "d67d4b10",
@@ -1018,7 +1018,7 @@
       ],
       "usedTypes": [
         "D2ItemGenContextStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "1c5c8dd5",
       "paramStorage": [
@@ -1062,7 +1062,7 @@
         "D2ItemsTxt",
         "D2LowQualityItemsTableStrc",
         "D2SeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitStat",
         "int32_t",
         "uint32_t"
@@ -1107,7 +1107,7 @@
         "D2ItemsTxt",
         "D2LowQualityItemsTableStrc",
         "D2SeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitStat",
         "int32_t",
         "uint32_t"
@@ -1142,7 +1142,7 @@
       ],
       "usedTypes": [
         "D2ItemGenContextStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint16_t"
       ],
       "dh": "6b7f203d",

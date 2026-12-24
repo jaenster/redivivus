@@ -167,21 +167,21 @@ TEST_CASE("quests: A3Q1 Alkor accepts, then the tome hand-in credits Act III pla
     // 0x234 with the tome: taken, hand-in sound armed on slot 2, completion over all players.
     REQUIRE(GiveQuestItem(tPlayer, kTome) != nullptr);
     pBlock->bCanComplete = 1;
-    const int32_t nStatPts = StatOf(tPlayer.pUnit, UNITSTAT_statpts);
+    const int32_t nStatPts = StatOf(tPlayer.pUnit, STATS_STATPTS);
     D2QuestArgStrc tHandIn = MakeMessageArg(tPlayer.pGame, tPlayer.pUnit, kAlkor, 0x234);
     tHandIn.pTarget = tAlkor.Get();
     A3Q1::ScrollMessageCallback(pQuest, &tHandIn);
     CHECK_FALSE(Holds(tPlayer, kTome));
     CHECK(pBlock->bTomePickedUp == 1);
     CHECK(pBlock->nTomePickerGUID == (int32_t)UnitGetId(tPlayer.pUnit));
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[2] == A3Q1::StateHandlerPlayTomeHandInSound);
+    CHECK(pQuest->sStateFunctions.pCallback[2] == A3Q1::StateHandlerPlayTomeHandInSound);
     CHECK(pBlock->bCanComplete == 0);
     // CompleteQuestStates: the Act III player gets JustCompleted + Completed + RewardAwaits;
     // RewardStatPoints: +5 stat points (docs/quests.md) and RewardAwaits consumed.
     CHECK(Has(pRecord, QUEST_LamEsensTome, QUESTSTATE_Completed));
     CHECK(Has(pRecord, QUEST_LamEsensTome, QUESTSTATE_JustCompleted));
     CHECK_FALSE(Has(pRecord, QUEST_LamEsensTome, QUESTSTATE_RewardAwaits));
-    CHECK(StatOf(tPlayer.pUnit, UNITSTAT_statpts) == nStatPts + 5);
+    CHECK(StatOf(tPlayer.pUnit, STATS_STATPTS) == nStatPts + 5);
     // The Act I player: not credited, locked out for this game.
     CHECK_FALSE(Has(pAway, QUEST_LamEsensTome, QUESTSTATE_Completed));
     CHECK(Has(pAway, QUEST_LamEsensTome, QUESTSTATE_CannotCompleteQuestInGame));
@@ -247,9 +247,9 @@ TEST_CASE("quests: A3Q1 per-player writers and the completion notify") {
     A3Q1::CompleteQuestStates(tPlayer.pGame, tPlayer.pUnit, nullptr);
     CHECK_FALSE(Has(pRecord, QUEST_LamEsensTome, QUESTSTATE_Completed));
     Unset(pRecord, QUEST_LamEsensTome, QUESTSTATE_RewardAwaits);
-    const int32_t nStatPts = StatOf(tPlayer.pUnit, UNITSTAT_statpts);
+    const int32_t nStatPts = StatOf(tPlayer.pUnit, STATS_STATPTS);
     A3Q1::RewardStatPoints(tPlayer.pGame, tPlayer.pUnit, nullptr);
-    CHECK(StatOf(tPlayer.pUnit, UNITSTAT_statpts) == nStatPts);
+    CHECK(StatOf(tPlayer.pUnit, STATS_STATPTS) == nStatPts);
     // LockCompletingQuest leaves a player with RewardAwaits alone.
     Set(pRecord, QUEST_LamEsensTome, QUESTSTATE_RewardAwaits);
     A3Q1::LockCompletingQuest(tPlayer.pGame, tPlayer.pUnit, nullptr);
@@ -413,13 +413,13 @@ TEST_CASE("quests: A3Q1 sequence filter and InitData") {
     CHECK(A3Q1::SequenceFilter(pQuest));
 
     A3Q1::InitData(pQuest);
-    CHECK(pQuest->nQuestIdReal == QUEST_LamEsensTome);
+    CHECK(pQuest->eFilter == QUEST_LamEsensTome);
     CHECK(pQuest->nSequenceQuestId == QUEST_BladeOfTheOldReligion);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[4] == A3Q1::ItemPickedUpCallback);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[5] == A3Q1::ItemDroppedCallback);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[9] == A3Q1::PlayerDroppedWithQuestItemCallback);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[0xe] == A3Q1::PlayerJoinedGameCallback);
-    CHECK(pQuest->fpStatusFilter == A3Q1::StatusFilter);
+    CHECK(pQuest->sStateFunctions.pCallback[4] == A3Q1::ItemPickedUpCallback);
+    CHECK(pQuest->sStateFunctions.pCallback[5] == A3Q1::ItemDroppedCallback);
+    CHECK(pQuest->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERDROPPEDWITHQUESTITEM] == A3Q1::PlayerDroppedWithQuestItemCallback);
+    CHECK(pQuest->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERJOINEDGAME] == A3Q1::PlayerJoinedGameCallback);
+    CHECK(pQuest->pStatusFilter == A3Q1::StatusFilter);
     REQUIRE(pQuest->pQuestSpecificData.pA3Q1 != nullptr);
     CHECK(pQuest->pQuestSpecificData.pA3Q1->bCanComplete == 1);
     CHECK(pQuest->pQuestSpecificData.pA3Q1->nPlayersInArea == 0);
@@ -435,7 +435,7 @@ TEST_CASE("quests: A3Q1 the tome object drops the tome once and opens the hand-i
     D2QuestDataA3Q1Strc * pBlock = pQuest->pQuestSpecificData.pA3Q1;
     D2BitBufferStrc * pRecord = Record(tPlayer);
     const std::vector<uint32_t> aItems = D2GamePlayersTest::UnitGuids(tPlayer.pGame, UNIT_ITEM);
-    // objects.txt row 193 LamTome: OperateFn 28, InitFn 23.
+    // objects.txt row 193 LamTome: bOperateFunction 28, bInitFunction 23.
     ScopedObject tTome(tPlayer, 193);
     REQUIRE(tTome.Get() != nullptr);
     pQuest->bIsNotIntroduction = 1;
@@ -443,7 +443,7 @@ TEST_CASE("quests: A3Q1 the tome object drops the tome once and opens the hand-i
     pBlock->nTomeObjectMode = 0;
     D2ObjectInitFnArg tInit = MakeInitArg(tPlayer, tTome.Get());
     A3Q1::InitObjectMode(pQuest, &tInit);
-    CHECK(UnitGetMode(tTome.Get()) == 0);
+    CHECK(UnitGetMode(tTome.Get()) == OBJECT_MODE_NEUTRAL);
     A3Q1::InitObjectMode(nullptr, &tInit);  // no quest: nothing, no crash
     // Completed: only a sound, no drop.
     D2ObjectOperateFnArg tOp = MakeOperateArg(tPlayer, tTome.Get());
@@ -456,14 +456,14 @@ TEST_CASE("quests: A3Q1 the tome object drops the tome once and opens the hand-i
     pQuest->nStateFlagPrev = 0;
     pBlock->nPlayersInArea = 0;
     CHECK(A3Q1::OperateFuncActivateLamEsensTome(&tOp) == 0);
-    CHECK(UnitGetMode(tTome.Get()) == 2);
+    CHECK(UnitGetMode(tTome.Get()) == OBJECT_MODE_OPENED);
     CHECK(pBlock->nPlayersInArea == 1);
     CHECK(pBlock->bNotifiedPlayers == 1);
     CHECK(bool(pBlock->bCheckPartyForTome));
     CHECK(pBlock->nTomeObjectMode == 2);
     CHECK(pBlock->nTomeObjectGUID == (int32_t)UnitGetId(tTome.Get()));
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[0] == A3Q1::NpcActivateCallback);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[0xb] == A3Q1::ScrollMessageCallback);
+    CHECK(pQuest->sStateFunctions.pCallback[0] == A3Q1::NpcActivateCallback);
+    CHECK(pQuest->sStateFunctions.pCallback[0xb] == A3Q1::ScrollMessageCallback);
     CHECK(pQuest->nStateFlag == 3);
     CHECK(pQuest->nStateFlagPrev == 1);
     // A second operate on the opened object (mode 2, not neutral) drops nothing.
@@ -475,7 +475,7 @@ TEST_CASE("quests: A3Q1 the tome object drops the tome once and opens the hand-i
     pBlock->nTomeObjectMode = 0;
     pQuest->bIsNotIntroduction = 0;
     A3Q1::InitObjectMode(pQuest, &tInit);
-    CHECK(UnitGetMode(tTome.Get()) == 2);
+    CHECK(UnitGetMode(tTome.Get()) == OBJECT_MODE_OPENED);
     // Not introduced: the operate function returns at once.
     CHECK(A3Q1::OperateFuncActivateLamEsensTome(&tOp) == 0);
 }
@@ -499,7 +499,7 @@ TEST_CASE("quests: A3Q1 Hratli's start and end object inits spawn him once") {
     CHECK(pBlock->nHratliX == tInit.nX);
     CHECK(pBlock->nHratliY == tInit.nY);
     CHECK(bool(pBlock->bHratliMapAiSet));
-    D2UnitStrc * pHratli = D2Game::UNIT::SUnit::FindUnitFromTable(tPlayer.pGame, UNIT_MONSTER, pBlock->nHratliGUID);
+    UNIT * pHratli = D2Game::UNIT::SUnit::FindUnitFromTable(tPlayer.pGame, UNIT_MONSTER, pBlock->nHratliGUID);
     REQUIRE(pHratli != nullptr);
     CHECK(UnitGetClass(pHratli) == kHratli);
     // InitHratliMapAi with no map: stores it and stops there.

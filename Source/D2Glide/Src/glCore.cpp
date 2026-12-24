@@ -758,14 +758,14 @@ static BOOL sInitWindow(int32_t nResolutionMode, HWND hWnd) {
 }
 
 BOOL Release() {
-    if (gbGlideInitialized) {
+    if (sgfInitialized) {
       GlSmackFreeBuffers();
       GlideDestroyWindow();
       (*GLIDEDLL_grGlideShutdown_0)();
       glBlocks::FreeBlockBuffers();
       FreePerspectiveLUT();
       FreeLightingTable();
-      gbGlideInitialized = 0;
+      sgfInitialized = 0;
     }
     if (RENDERER_SelectedRendererCore) {
       /* LPCRITICAL_SECTION lpCriticalSection for DeleteCriticalSection */ DeleteCriticalSection(&RENDERER_SelectedRendererCore->sLock);
@@ -857,7 +857,7 @@ BOOL __stdcall BeginCutScene() {
 }
 
 BOOL __fastcall InitPerspective(D2GfxSettingsStrc * pSettings, ::D2GfxHelperStrc * pHelpers) {
-    if (gbGlideInitialized) {
+    if (sgfInitialized) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2a6);
       exit(-1);
     }
@@ -868,7 +868,7 @@ BOOL __fastcall InitPerspective(D2GfxSettingsStrc * pSettings, ::D2GfxHelperStrc
     AllocPerspectiveLUT();
     AllocLightingTable();
     (*GLIDEDLL_grGlideInit_0)();
-    gbGlideInitialized = 1;
+    sgfInitialized = 1;
     (*GLIDEDLL_grSstSelect_4)(0);
     atexit((void (__cdecl *)())(BOOL (*)())Glide::ReleaseThunk);
     BuildLightingTable();

@@ -56,7 +56,7 @@
       "dh": "e0b488d6",
       "paramStorage": [
         [
-          "nClassId",
+          "nIndex",
           "Stack[0x4]:4"
         ]
       ]
@@ -193,7 +193,7 @@
       "dh": "aa3fd962",
       "paramStorage": [
         [
-          "nShrineId",
+          "nIndex",
           "Stack[0x4]:4"
         ]
       ]

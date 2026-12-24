@@ -16,28 +16,28 @@
 
 // Forward declarations
 struct D2StatListExStrc;
-struct D2UnitStrc;
+struct UNIT;
 typedef uint32_t eD2Skills;
 typedef uint32_t eD2States;
 typedef uint32_t eD2UnitStat;
 #ifndef RECON_FPTD_PFN_StatExpireCallback
 #define RECON_FPTD_PFN_StatExpireCallback
-typedef void (__fastcall *PFN_StatExpireCallback)(struct D2UnitStrc * pUnit, eD2States eState, struct D2StatListExStrc * pStatList);
+typedef void (__fastcall *PFN_StatExpireCallback)(struct UNIT * pUnit, eD2States eState, struct D2StatListExStrc * pStatList);
 #endif
 
 // Data types
 #ifndef D2_DEFINED_D2StateExArgStrc
 #define D2_DEFINED_D2StateExArgStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2StateExArgStrc {
-    /* 0x00 */ struct D2UnitStrc * pUnit;
-    /* 0x04 */ struct D2UnitStrc * pTarget;
+    /* 0x00 */ struct UNIT * pUnit;
+    /* 0x04 */ struct UNIT * pTarget;
     /* 0x08 */ eD2Skills eSkill;
     /* 0x0C */ int32_t nSkillLvl;
     /* 0x10 */ int32_t nDurationInFrames;
     /* 0x14 */ eD2UnitStat eStat;
     /* 0x18 */ int32_t nSkillCalc;
     /* 0x1C */ eD2States eAuraState;
-    /* 0x20 */ void (__fastcall *pFunction)(struct D2UnitStrc *, eD2States, struct D2StatListExStrc *);
+    /* 0x20 */ void (__fastcall *pFunction)(struct UNIT *, eD2States, struct D2StatListExStrc *);
 }; D2_PACKED_END
 
 #endif // D2_DEFINED_D2StateExArgStrc

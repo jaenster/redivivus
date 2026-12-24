@@ -53,11 +53,11 @@ TEST_CASE("d2game players: quests Den of Evil accepting from Akara moves to stat
     CHECK(pQuest->nStateFlag == 1);
 
     // NpcDeactivateCallback (00218027): only with Akara as the target; the player is not Akara.
-    pQuest->sStateFunctions.fpQuestStateHandler[2] = A1Q1::NpcDeactivateCallback;
+    pQuest->sStateFunctions.pCallback[2] = A1Q1::NpcDeactivateCallback;
     D2QuestArgStrc tDeact = MakeArg(tPlayer.pGame, 2, tPlayer.pUnit, tPlayer.pUnit);
     A1Q1::NpcDeactivateCallback(pQuest, &tDeact);
     CHECK(pQuest->pQuestSpecificData.pA1Q1->bAcceptedQuest == 1);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[2] == A1Q1::NpcDeactivateCallback);
+    CHECK(pQuest->sStateFunctions.pCallback[2] == A1Q1::NpcDeactivateCallback);
 }
 
 TEST_CASE("d2game players: quests Den of Evil reward from Akara completes the quest and grants a skill point") {
@@ -68,13 +68,13 @@ TEST_CASE("d2game players: quests Den of Evil reward from Akara completes the qu
     D2QuestDataStrc * pQuest = Quest(tPlayer.pGame, QUESTINT_DenOfEvil);
     REQUIRE(pQuest != nullptr);
     D2BitBufferStrc * pRecord = Record(tPlayer);
-    const int32_t nSkillsBefore = D2Common::Stats::StatsEx::GetUnitStat(tPlayer.pUnit, UNITSTAT_newskills, 0);
+    const int32_t nSkillsBefore = D2Common::Stats::StatsEx::GetUnitStat(tPlayer.pUnit, STATS_NEWSKILLS, 0);
 
     // Message 0x4c without RewardAwaits does nothing.
     D2QuestArgStrc tArg = MakeMessageArg(tPlayer.pGame, tPlayer.pUnit, kAkara, 0x4c);
     A1Q1::ScrollMessageCallback(pQuest, &tArg);
     CHECK_FALSE(Has(pRecord, QUEST_DenOfEvil, QUESTSTATE_Completed));
-    CHECK(D2Common::Stats::StatsEx::GetUnitStat(tPlayer.pUnit, UNITSTAT_newskills, 0) == nSkillsBefore);
+    CHECK(D2Common::Stats::StatsEx::GetUnitStat(tPlayer.pUnit, STATS_NEWSKILLS, 0) == nSkillsBefore);
 
     // With RewardAwaits and JustCompleted: state 5, Completed, RewardAwaits cleared, the Respec
     // sub-quest gets JustCompleted and RewardAwaits, the step states go, newskills + 1 (0021809f).
@@ -90,10 +90,10 @@ TEST_CASE("d2game players: quests Den of Evil reward from Akara completes the qu
     CHECK_FALSE(Has(pRecord, QUEST_DenOfEvil, QUESTSTATE_Step0x04));
     CHECK(Has(pRecord, QUEST_Respec, QUESTSTATE_JustCompleted));
     CHECK(Has(pRecord, QUEST_Respec, QUESTSTATE_RewardAwaits));
-    CHECK(D2Common::Stats::StatsEx::GetUnitStat(tPlayer.pUnit, UNITSTAT_newskills, 0) == nSkillsBefore + 1);
+    CHECK(D2Common::Stats::StatsEx::GetUnitStat(tPlayer.pUnit, STATS_NEWSKILLS, 0) == nSkillsBefore + 1);
     CHECK(Q::HasPlayerParticipated(pQuest, UnitGetId(tPlayer.pUnit)));
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[2] == nullptr);
-    D2Common::Stats::StatsEx::SetUnitStat(tPlayer.pUnit, UNITSTAT_newskills, nSkillsBefore, 0);
+    CHECK(pQuest->sStateFunctions.pCallback[2] == nullptr);
+    D2Common::Stats::StatsEx::SetUnitStat(tPlayer.pUnit, STATS_NEWSKILLS, nSkillsBefore, 0);
 
     // The respec sub-quest helpers (00217633, 00217686).
     A1Q1::DeactivateRespecQuest(tPlayer.pGame, tPlayer.pUnit);
@@ -238,7 +238,7 @@ TEST_CASE("d2game players: quests Den of Evil gossip picks the reward line when 
     D2QuestDataStrc * pQuest = Quest(tPlayer.pGame, QUESTINT_DenOfEvil);
     D2BitBufferStrc * pRecord = Record(tPlayer);
     ScopedNpc tAkara(tPlayer, kAkara);
-    D2UnitStrc * pAkara = tAkara.Get();
+    UNIT * pAkara = tAkara.Get();
     REQUIRE(pAkara != nullptr);
     REQUIRE(UnitGetClass(pAkara) == kAkara);
     D2SCmdPresetTalkMessageListStrc * pList = D2Common::Text::AllocTxtMessageForPacket0x27(tPlayer.pGame->pMemoryPool);

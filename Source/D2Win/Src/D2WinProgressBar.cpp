@@ -41,7 +41,7 @@ BOOL __fastcall Draw(::D2WinProgressBar * pProgressBar) {
     int32_t pFloatToLongHighWord;
     int32_t nBarWidth64;
     DWORD dwColor;
-    if (pProgressBar->sControl.neD2FormType != FORM_ProgressBar) {
+    if (pProgressBar->sControl.eType != D2WIN_PROGRESSBAR) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4f);
       exit(-1);
     }
@@ -65,7 +65,7 @@ BOOL __fastcall Draw(::D2WinProgressBar * pProgressBar) {
     uint32_t dwState;
     ::D2WinProgressBar* pNewBar = D2_NEW_AT(::D2WinProgressBar, ".\\Src\\D2WinProgressBar.cpp", 0x1a);
     memset(pNewBar, 0, sizeof(*pNewBar));
-    pNewBar->sControl.neD2FormType = FORM_ProgressBar;
+    pNewBar->sControl.eType = D2WIN_PROGRESSBAR;
     pNewBar->sControl.dwState |= Fog::BitBuffer::gadwBitMasks[0];
     dwState = pNewBar->sControl.dwState | Fog::BitBuffer::gadwBitMasks[2];
     pNewBar->fCurrentProgress = 0.0;

@@ -53,7 +53,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2CharTemplateTxt {
     /* 0x20 */ char act;
     /* 0x21 */ char str;
     /* 0x22 */ char dex;
-    /* 0x23 */ char _int; // CharTemplate.txt column 'int' - the stat D2 displays as Energy (UNITSTAT_energy); a Diablo 1 Magic/Intelligence holdover. Underscore-prefixed: 'int' is a C++ keyword.
+    /* 0x23 */ char _int; // CharTemplate.txt column 'int' - the stat D2 displays as Energy (STATS_ENERGY); a Diablo 1 Magic/Intelligence holdover. Underscore-prefixed: 'int' is a C++ keyword.
     /* 0x24 */ char vit;
     /* 0x25 */ char Mana;
     /* 0x26 */ char Hitpoints;
@@ -82,7 +82,7 @@ void __stdcall FreeArenaTxt();
 // Arena preset-fighter roster loader (= beta D2Common ARENA_LoadCharTemplatesTxt, DATATBLS\Arena.cpp). LIVE in 1.14d: called by InitTxtFiles at game init, compiles chartemplate.txt into the level-indexed ArenaCharTemplate[] (0xF8-byte records: Name, class->index, level, str/int/Hitpoints/Mana/ManaRegenBonus/Velocity/AttackRate/OtherRate, RightSkill, Skill1-9+SkillLevel1-9, item1-15 (code/loc/count)). Retail ships no chartemplate.txt so it loads 0 rows. Provide the data file to populate the arena roster for arena mode; spawn via the GetCharTemplateRecord(level,n) accessors. Arena GAMEPLAY (rounds/combat) was the part actually cut.
 void __fastcall LoadCharTemplateTxt(struct D2PoolManagerStrc * pMemory);
 void __stdcall FreeCharTemplateTxt();
-// Returns sgpTxtCharTemplate[sgCharTemplateLevelIndex[nLevelIndex] + nTemplate - 1]; halts (Arena.cpp line 245, nTemplate > 0) when nTemplate < 1 and (line 248) past nTxtCharTemplateSize.
+// Returns sgpTxtCharTemplate[sgCharTemplateLevelIndex[nLevelIndex] + nTemplate - 1]; halts (Arena.cpp line 245, nTemplate > 0) when nTemplate < 1 and (line 248) past sgnCharTemplates.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 struct D2CharTemplateTxt * __fastcall CharTemplateGetLine(int nTemplate, int nLevelIndex);
 #endif // D2_MODULE_D2Common

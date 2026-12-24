@@ -32,7 +32,7 @@ namespace Intro = D2Game::PLAYER::PlayerIntro;
 uint8_t gnFilterStatus = 0;
 bool gbFilterAnswer = false;
 
-bool __fastcall SpyStatusFilter(D2QuestDataStrc *, D2UnitStrc *, D2BitBufferStrc *, D2BitBufferStrc *, BYTE * pStatus) {
+bool __fastcall SpyStatusFilter(D2QuestDataStrc *, UNIT *, D2BitBufferStrc *, D2BitBufferStrc *, BYTE * pStatus) {
     *pStatus = gnFilterStatus;
     return gbFilterAnswer;
 }
@@ -113,13 +113,13 @@ TEST_CASE("quests: framework RefreshQuestDataForUnit sends 0x28, the 0x52 log by
     D2QuestDataStrc * pTools = Quest(pGame, QUESTINT_ToolsOfTheTrade);
     D2QuestDataStrc * pRescue = Quest(pGame, QUESTINT_RescueOnMountArreat);
     pDen->nStateFlagPrev = 2;
-    pDen->fpStatusFilter = SpyStatusFilter;
+    pDen->pStatusFilter = SpyStatusFilter;
     pTools->nStateFlagPrev = 2;
-    pTools->fpStatusFilter = SpyStatusFilter;
+    pTools->pStatusFilter = SpyStatusFilter;
     gnFilterStatus = 9;
     gbFilterAnswer = true;
     pBurial->nStateFlagPrev = 3;
-    pBurial->fpStatusFilter = nullptr;
+    pBurial->pStatusFilter = nullptr;
     pBurial->nStateFlag = 0;
     REQUIRE(pBurial->nInitNo > 0);
     pDen->pQuestSpecificData.pA1Q1->nDenMonstersLeftToKillCount = 17;
@@ -150,10 +150,10 @@ TEST_CASE("quests: framework RefreshQuestDataForUnit sends 0x28, the 0x52 log by
     // Rescue on Mount Arreat shown: the third payload word is the prisoners left (A5Q2: 5 per
     // group not all freed, plus total - freed - killed).
     gbFilterAnswer = true;
-    pDen->fpStatusFilter = nullptr;
+    pDen->pStatusFilter = nullptr;
     pDen->nStateFlagPrev = 0;
     pRescue->nStateFlagPrev = 2;
-    pRescue->fpStatusFilter = SpyStatusFilter;
+    pRescue->pStatusFilter = SpyStatusFilter;
     D2QuestDataA5Q2Strc * pA5Q2 = pRescue->pQuestSpecificData.pA5Q2;
     pA5Q2->abGroupAllFreed[0] = 1;
     pA5Q2->abGroupAllFreed[1] = 0;
@@ -192,7 +192,7 @@ TEST_CASE("quests: framework SendQuestUpdateToPlayer uses the status filter and 
     ::SGAMEDATA * pGame = tPlayer.pGame;
     QuestScope tScope(pGame);
     D2QuestDataStrc * pDen = Quest(pGame, QUESTINT_DenOfEvil);
-    pDen->fpStatusFilter = SpyStatusFilter;
+    pDen->pStatusFilter = SpyStatusFilter;
     pDen->nQuestPacketFlags = 0x10;
     pDen->pQuestSpecificData.pA1Q1->nDenMonstersLeftToKillCount = 23;
     // SendQuestUpdateToPlayer @00544190: {0x5d, internal id, flags, filter byte, u16 extra}.
@@ -239,7 +239,7 @@ TEST_CASE("quests: framework SendQuestUpdateToPlayer uses the status filter and 
     CHECK(a[3] == 0xc);
 
     // SendNpcInfoPacket @005456a0: 0x27 for a monster unit with one message, the npc class.
-    D2UnitStrc * pKashya = MonsterNear(tPlayer, 0x96);
+    UNIT * pKashya = MonsterNear(tPlayer, 0x96);
     REQUIRE(pKashya != nullptr);
     tPlayer.Drain();
     Q::SendNpcInfoPacket(tPlayer.pUnit, pKashya, 0x96);
@@ -282,8 +282,8 @@ TEST_CASE("quests: framework OnPlayerJoinGame later joiner gets event 14 and the
     D2QuestDataStrc * pDen = Quest(pGame, QUESTINT_DenOfEvil);
     UnhookAll(pGame, 13);
     UnhookAll(pGame, 14);
-    pDen->sStateFunctions.fpQuestStateHandler[13] = SpyHandler;
-    pDen->sStateFunctions.fpQuestStateHandler[14] = SpyHandler;
+    pDen->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERSTARTEDGAME] = SpyHandler;
+    pDen->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERJOINEDGAME] = SpyHandler;
     SpyCalls().clear();
     // Den of Evil below state 4: QuestDataBool is false, no 0x89.
     pDen->bIsNotIntroduction = 1;
@@ -296,9 +296,9 @@ TEST_CASE("quests: framework OnPlayerJoinGame later joiner gets event 14 and the
     std::vector<uint8_t> a = tPlayer.Drain();
     REQUIRE(a.size() == 0x26 + 0x67 + 0x61);
     CHECK(a[0] == 0x5e);
-    // 0x5E: bIsNotIntroduction of each aQuestInitDataExtended row's quest, in table order.
+    // 0x5E: bIsNotIntroduction of each sgQuestInit row's quest, in table order.
     for (int i = 0; i < 37; i++) {
-        CHECK(a[1 + i] == Quest(pGame, Q::aQuestInitDataExtended[i].nQuestNoInternal)->bIsNotIntroduction);
+        CHECK(a[1 + i] == Quest(pGame, Q::sgQuestInit[i].nQuestNoInternal)->bIsNotIntroduction);
     }
     CHECK(a[0x26] == 0x28);
     CHECK(SameBytes(a, 0x26 + 7, RecordBytes(Record(tPlayer))));
@@ -327,15 +327,15 @@ TEST_CASE("quests: framework OnPlayerJoinGame first joiner picks the set, closes
     static const eD2QuestsInternal aHeads[5] = {QUESTINT_DenOfEvil, QUESTINT_RadamentsLair, QUESTINT_TheGoldenBird,
                                                 QUESTINT_TheFallenAngel, QUESTINT_SiegeOnHaggorath};
     for (eD2QuestsInternal nQuest : aHeads) {
-        Quest(pGame, nQuest)->fpSequenceFilter = SpySequence;
+        Quest(pGame, nQuest)->pSequence = SpySequence;
     }
     D2QuestDataStrc * pDen = Quest(pGame, QUESTINT_DenOfEvil);
     D2QuestDataStrc * pBurial = Quest(pGame, QUESTINT_SistersBurialGrounds);
     D2QuestDataStrc * pWarriv = Quest(pGame, QUESTINT_SpokeToWarriv);
     UnhookAll(pGame, 13);
     UnhookAll(pGame, 14);
-    pBurial->sStateFunctions.fpQuestStateHandler[13] = SpyHandler;
-    pBurial->sStateFunctions.fpQuestStateHandler[14] = SpyHandler;
+    pBurial->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERSTARTEDGAME] = SpyHandler;
+    pBurial->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERJOINEDGAME] = SpyHandler;
 
     // A new character (nExperienceFrame 1): bPickedSet set, no close pass, no event 13, then the
     // five act-head sequence filters in order (docs/quests.md, "The sequence chain").
@@ -407,8 +407,8 @@ TEST_CASE("quests: framework Warriv opens Act II once, introduces Act I and repl
     d2game_units::UnitScope tUnits;
     QuestScope tScope(pGame);
     D2BitBufferStrc * pRecord = Record(tPlayer);
-    D2UnitDataPlayerStrc * pData = D2Common::Units::GetPlayerData(tPlayer.pUnit);
-    D2UnitStrc * pWarriv = MonsterNear(tPlayer, MonsterUnitWarrivAct1);
+    D2UnitDataPlayerStrc * pData = D2Common::Units::UnitGetPlayerInfo(tPlayer.pUnit);
+    UNIT * pWarriv = MonsterNear(tPlayer, MONSTERCLASS_WARRIV);
     REQUIRE(pWarriv != nullptr);
     // The Search for Cain done keeps A1Q4::ForceStartQuest out of the way.
     Set(pRecord, QUEST_TheSearchForCain, QUESTSTATE_Completed);
@@ -423,12 +423,12 @@ TEST_CASE("quests: framework Warriv opens Act II once, introduces Act I and repl
     // No intro npc met yet in Act I: no 0x91.
     CHECK(Welcome(tPlayer, ACT_I).empty());
 
-    pData->bCutscenePending = 0;
+    pData->bBusy = 0;
     tPlayer.Drain();
     Q::ProcessActTransition(pGame, tPlayer.pUnit, pWarriv, 1, 0);
     CHECK(Has(pRecord, QUEST_AbleGoToAct2, QUESTSTATE_Completed));
     CHECK(Has(pRecord, QUEST_AbleGoToAct2, QUESTSTATE_JustCompleted));
-    CHECK(pData->bCutscenePending == 1);
+    CHECK(pData->bBusy == 1);
     std::vector<uint8_t> a = tPlayer.Drain();
     REQUIRE(a.size() == 0x67 + 2);
     CHECK(a[0] == 0x28);
@@ -454,7 +454,7 @@ TEST_CASE("quests: framework Warriv opens Act II once, introduces Act I and repl
     D2QuestDataStrc * pAndy = Quest(pGame, QUESTINT_SistersToTheSlaughter);
     Set(pRecord, QUEST_SistersToTheSlaughter, QUESTSTATE_JustCompleted);
     Set(pRecord, QUEST_SistersToTheSlaughter, QUESTSTATE_Completed);
-    pAndy->sStateFunctions.fpQuestStateHandler[3] = SpyHandler;
+    pAndy->sStateFunctions.pCallback[QUESTCALLBACK_CHANGEDLEVEL] = SpyHandler;
     pAndy->bIsNotIntroduction = 1;
     SpyCalls().clear();
     Q::ProcessActTransition(pGame, tPlayer.pUnit, pWarriv, 1, 0);
@@ -472,7 +472,7 @@ TEST_CASE("quests: framework Warriv opens Act II once, introduces Act I and repl
     Q::ProcessActTransition(pGame, tPlayer.pUnit, pWarriv, 1, 0);
     CHECK(SpyCalls().empty());
     // Another monster class does nothing.
-    D2UnitStrc * pOther = MonsterNear(tPlayer, 0, -3, 3);
+    UNIT * pOther = MonsterNear(tPlayer, 0, -3, 3);
     REQUIRE(pOther != nullptr);
     tPlayer.Drain();
     Q::ProcessActTransition(pGame, tPlayer.pUnit, pOther, 1, 0);
@@ -489,16 +489,16 @@ TEST_CASE("quests: framework Meshif completes the Horadric Staff and opens Act I
     d2game_units::UnitScope tUnits;
     QuestScope tScope(pGame);
     D2BitBufferStrc * pRecord = Record(tPlayer);
-    D2UnitDataPlayerStrc * pData = D2Common::Units::GetPlayerData(tPlayer.pUnit);
-    D2UnitStrc * pMeshif = MonsterNear(tPlayer, MonsterUnitMeshif);
+    D2UnitDataPlayerStrc * pData = D2Common::Units::UnitGetPlayerInfo(tPlayer.pUnit);
+    UNIT * pMeshif = MonsterNear(tPlayer, MONSTERCLASS_MESHIF);
     REQUIRE(pMeshif != nullptr);
-    D2UnitStrc * pAmulet = d2game_items::GiveItem(tPlayer.pUnit, "vip", 0, 0, true);
+    UNIT * pAmulet = d2game_items::GiveItem(tPlayer.pUnit, "vip", 0, 0, true);
     REQUIRE(pAmulet != nullptr);
     const int nItems = d2game_items::CountItems(tPlayer.pUnit);
 
     // Meshif: The Horadric Staff not done is completed here and its items ("msf ", "vip ") taken;
     // then Able to go to Act III, the Act II intros, 0x28 and CanGoToAct(3).
-    pData->bCutscenePending = 0;
+    pData->bBusy = 0;
     tPlayer.Drain();
     Q::ProcessActTransition(pGame, tPlayer.pUnit, pMeshif, 2, 0);
     CHECK(Has(pRecord, QUEST_TheHoradricStaff, QUESTSTATE_Completed));
@@ -511,20 +511,20 @@ TEST_CASE("quests: framework Meshif completes the Horadric Staff and opens Act I
     std::vector<uint8_t> aGo = FindGoToAct(a);
     REQUIRE(aGo.size() == 2);
     CHECK(aGo[1] == 3);
-    CHECK(pData->bCutscenePending == 1);
+    CHECK(pData->bBusy == 1);
     std::vector<uint8_t> aWelcome = Welcome(tPlayer, ACT_II);
     REQUIRE(aWelcome.size() == 0x1a);
     const std::vector<int> aAct2 = {0xaf, 0xb0, 0xb1, 0xb2, 0xca, 0xc8, 0xd2, 0xc9, 0xc6, 0xc7, 0xf4};
     CHECK(WelcomeIds(aWelcome) == aAct2);
     // Done: nothing more.
-    pData->bCutscenePending = 0;
+    pData->bBusy = 0;
     Q::ProcessActTransition(pGame, tPlayer.pUnit, pMeshif, 2, 0);
     CHECK(tPlayer.Drain().empty());
     // Staff already done but Act III not yet: only the Act III bits; the staff's JustCompleted
     // stays as it was.
     QR::UnsetQuestState(pRecord, QUEST_AbleGoToAct3, QUESTSTATE_Completed);
     QR::UnsetQuestState(pRecord, QUEST_TheHoradricStaff, QUESTSTATE_JustCompleted);
-    pData->bCutscenePending = 1;
+    pData->bBusy = 1;
     Q::ProcessActTransition(pGame, tPlayer.pUnit, pMeshif, 2, 0);
     CHECK(Has(pRecord, QUEST_AbleGoToAct3, QUESTSTATE_Completed));
     CHECK(!Has(pRecord, QUEST_TheHoradricStaff, QUESTSTATE_JustCompleted));
@@ -535,9 +535,9 @@ TEST_CASE("quests: framework Meshif completes the Horadric Staff and opens Act I
     // Tyrael in an expansion game: Able to go to Act V, then 0x28, 0x5D {0x17, flags 2} and
     // CanGoToAct(5). It introduces Act II's npcs (ACT_II, @0054686c, docs/quests.md O52).
     REQUIRE(pGame->bExpansion);
-    D2UnitStrc * pTyrael = MonsterNear(tPlayer, MonsterUnitTyrael, -3, 3);
+    UNIT * pTyrael = MonsterNear(tPlayer, MONSTERCLASS_TYRAELACT4, -3, 3);
     REQUIRE(pTyrael != nullptr);
-    pData->bCutscenePending = 0;
+    pData->bBusy = 0;
     tPlayer.Drain();
     Q::ProcessActTransition(pGame, tPlayer.pUnit, pTyrael, 4, 0);
     CHECK(Has(pRecord, QUEST_AbleGoToAct5, QUESTSTATE_Completed));
@@ -561,12 +561,12 @@ TEST_CASE("quests: framework the Durance portal completes Khalim's Will, takes h
     ::SGAMEDATA * pGame = tPlayer.pGame;
     QuestScope tScope(pGame);
     D2BitBufferStrc * pRecord = Record(tPlayer);
-    D2UnitDataPlayerStrc * pData = D2Common::Units::GetPlayerData(tPlayer.pUnit);
+    D2UnitDataPlayerStrc * pData = D2Common::Units::UnitGetPlayerInfo(tPlayer.pUnit);
     REQUIRE(d2game_items::GiveItem(tPlayer.pUnit, "qey", 0, 0, true) != nullptr);
     REQUIRE(d2game_items::GiveItem(tPlayer.pUnit, "qhr", 0, 0, true) != nullptr);
     REQUIRE(d2game_items::GiveItem(tPlayer.pUnit, "qbr", 0, 0, true) != nullptr);
     // The flail on the cursor: sRemoveItemFromInventory clears the cursor.
-    D2UnitStrc * pFlail = d2game_items::GroundItem("qf1");
+    UNIT * pFlail = d2game_items::GroundItem("qf1");
     REQUIRE(pFlail != nullptr);
     const bool bOnCursor = d2game_items::PickUp(tPlayer.pUnit, pFlail);
     if (!bOnCursor) {
@@ -574,7 +574,7 @@ TEST_CASE("quests: framework the Durance portal completes Khalim's Will, takes h
     }
     const int nItems = d2game_items::CountItems(tPlayer.pUnit);
 
-    pData->bCutscenePending = 0;
+    pData->bBusy = 0;
     tPlayer.Drain();
     Q::HellPortalActChange(pGame, tPlayer.pUnit, LEVEL_DuranceOfHateLevel3, nullptr);
     CHECK(Has(pRecord, QUEST_KhalimsWill, QUESTSTATE_Completed));
@@ -598,14 +598,14 @@ TEST_CASE("quests: framework the Durance portal completes Khalim's Will, takes h
     const std::vector<int> aAct3 = {0xf5, 0xfc, 0xfd, 0xfe, 0xff, 0x108, 0x129};
     CHECK(WelcomeIds(aWelcome) == aAct3);
     // Done: nothing more.
-    pData->bCutscenePending = 0;
+    pData->bBusy = 0;
     Q::HellPortalActChange(pGame, tPlayer.pUnit, LEVEL_DuranceOfHateLevel3, nullptr);
     CHECK(tPlayer.Drain().empty());
     // Khalim's Will done before, Act IV not yet: only the Act IV bits; bCutscenePending set keeps
     // CanGoToAct back.
     QR::UnsetQuestState(pRecord, QUEST_AbleGoToAct4, QUESTSTATE_Completed);
     QR::UnsetQuestState(pRecord, QUEST_KhalimsWill, QUESTSTATE_JustCompleted);
-    pData->bCutscenePending = 1;
+    pData->bBusy = 1;
     Q::HellPortalActChange(pGame, tPlayer.pUnit, LEVEL_DuranceOfHateLevel3, nullptr);
     CHECK(Has(pRecord, QUEST_AbleGoToAct4, QUESTSTATE_Completed));
     CHECK(!Has(pRecord, QUEST_KhalimsWill, QUESTSTATE_JustCompleted));
@@ -632,22 +632,22 @@ TEST_CASE("quests: framework ItemRewardItemInInventory gives identified full-dur
     // An unknown code gives nothing (@005466b0).
     CHECK(Q::ItemRewardItemInInventory(pGame, tPlayer.pUnit, 0x7a7a7a7a, 0, QUALITY_NORMAL, 1) == nullptr);
     // A magic ring goes into the inventory identified, at the given item level.
-    D2UnitStrc * pRing = Q::ItemRewardItemInInventory(pGame, tPlayer.pUnit, 0x206e6972, 12, QUALITY_MAGIC, 0);  // "rin "
+    UNIT * pRing = Q::ItemRewardItemInInventory(pGame, tPlayer.pUnit, 0x206e6972, 12, QUALITY_MAGIC, 0);  // "rin "
     REQUIRE(pRing != nullptr);
-    CHECK(D2Common::ITEMS::Items::CheckItemFlag(pRing, ITEMFLAG_IDENTIFIED, 0, (char *)"") != 0);
+    CHECK(D2Common::ITEMS::Items::CheckItemFlag(pRing, ITEM_FLAG_IDENTIFIED, 0, (char *)"") != 0);
     CHECK(D2Common::ITEMS::Items::GetItemDataItemLevel(pRing) == 12);
     CHECK(D2Common::INVENTORY::Inventory::GetFirstItem(tPlayer.pUnit->pInventory) != nullptr);
-    CHECK(UnitGetMode(pRing) == eD2ItemAnimMode_ns::Container);
+    CHECK(UnitGetMode(pRing) == ITEM_MODE_INVGRID);
     // A hand axe at full durability.
-    D2UnitStrc * pAxe = Q::ItemRewardItemInInventory(pGame, tPlayer.pUnit, 0x20786168, 0, QUALITY_NORMAL, 0);  // "hax "
+    UNIT * pAxe = Q::ItemRewardItemInInventory(pGame, tPlayer.pUnit, 0x20786168, 0, QUALITY_NORMAL, 0);  // "hax "
     REQUIRE(pAxe != nullptr);
     const int32_t nMax = D2Common::Stats::StatsEx::GetMaxDurabilityFromUnit(pAxe);
     CHECK(nMax > 0);
-    CHECK(D2Common::Stats::StatsEx::GetUnitStat(pAxe, UNITSTAT_durability, 0) == nMax);
+    CHECK(D2Common::Stats::StatsEx::GetUnitStat(pAxe, STATS_DURABILITY, 0) == nMax);
 
     // Fill the grid with rings; the first one that does not fit is deleted (null) without bMustDrop.
     int nGiven = 0;
-    D2UnitStrc * pLast = nullptr;
+    UNIT * pLast = nullptr;
     for (int i = 0; i < 48; i++) {
         pLast = Q::ItemRewardItemInInventory(pGame, tPlayer.pUnit, 0x206e6972, 1, QUALITY_NORMAL, 0);
         if (!pLast) {
@@ -662,7 +662,7 @@ TEST_CASE("quests: framework ItemRewardItemInInventory gives identified full-dur
     CHECK(Q::ItemRewardItemInInventory(pGame, tPlayer.pUnit, 0x206e6972, 1, QUALITY_NORMAL, 0) == nullptr);
     CHECK(D2GamePlayersTest::UnitGuids(pGame, UNIT_ITEM).size() == nUnits);  // the refused ring was freed
     // With bMustDrop it lands on the floor near the player instead.
-    D2UnitStrc * pDropped = Q::ItemRewardItemInInventory(pGame, tPlayer.pUnit, 0x206e6972, 1, QUALITY_NORMAL, 1);
+    UNIT * pDropped = Q::ItemRewardItemInInventory(pGame, tPlayer.pUnit, 0x206e6972, 1, QUALITY_NORMAL, 1);
     REQUIRE(pDropped != nullptr);
     CHECK(d2game_items::CountItems(tPlayer.pUnit) == nItems);
     CHECK(D2Common::Units::UnitGetRoom(pDropped) != nullptr);
@@ -725,7 +725,7 @@ TEST_CASE("quests: framework party credit, the client quest-item message and the
     int16_t * pStones = (int16_t *)pA1Q4;  // D2QuestDataA1Q4StonesStrc aStones[5] at +0 (A1Q4.cpp)
     const int16_t aOrder[5] = {0x13, 0x11, 0x15, 0x12, 0x14};
     memcpy(pStones, aOrder, sizeof(aOrder));
-    D2UnitStrc * pScroll = d2game_items::GiveItem(tPlayer.pUnit, "bkd", 0, 0, true);
+    UNIT * pScroll = d2game_items::GiveItem(tPlayer.pUnit, "bkd", 0, 0, true);
     REQUIRE(pScroll != nullptr);
     tPlayer.Drain();
     Q::HandleClientQuestMessage(pGame, tPlayer.pUnit, UnitGetId(pScroll));
@@ -740,7 +740,7 @@ TEST_CASE("quests: framework party credit, the client quest-item message and the
     tOther.Drain();
     Q::HandleClientQuestMessage(pGame, tOther.pUnit, UnitGetId(pScroll));  // not tOther's
     Q::HandleClientQuestMessage(pGame, tPlayer.pUnit, 0x7ffffff0);
-    for (D2UnitStrc * pItem = D2Common::INVENTORY::Inventory::GetFirstItem(tPlayer.pUnit->pInventory); pItem;
+    for (UNIT * pItem = D2Common::INVENTORY::Inventory::GetFirstItem(tPlayer.pUnit->pInventory); pItem;
          pItem = D2Common::INVENTORY::Inventory::GetNextItem(pItem)) {
         if (pItem != pScroll) {
             Q::HandleClientQuestMessage(pGame, tPlayer.pUnit, UnitGetId(pItem));  // a starting item
@@ -754,9 +754,9 @@ TEST_CASE("quests: framework party credit, the client quest-item message and the
 
     // Unknown2 @005451b0: 1 when an inventory item's ItemsTxt dwBitfield1 has bit 2.
     uint32_t nExpected = 0;
-    for (D2UnitStrc * pItem = D2Common::INVENTORY::Inventory::GetFirstItem(tPlayer.pUnit->pInventory); pItem;
+    for (UNIT * pItem = D2Common::INVENTORY::Inventory::GetFirstItem(tPlayer.pUnit->pInventory); pItem;
          pItem = D2Common::INVENTORY::Inventory::GetNextItem(pItem)) {
-        D2UnitStrc * pCarried = D2Common::INVENTORY::Inventory::GetCarriedItem(pItem);
+        UNIT * pCarried = D2Common::INVENTORY::Inventory::GetCarriedItem(pItem);
         if (pCarried && (D2Common::DATATBLS::ItemTbls::ItemsGetLine(pCarried->nClassId)->dwBitfield1 & 2)) {
             nExpected = 1;
         }
@@ -767,17 +767,17 @@ TEST_CASE("quests: framework party credit, the client quest-item message and the
     D2QuestDataStrc * pTombs = Quest(pGame, QUESTINT_TheSevenTombs);
     pTombs->bIsNotIntroduction = 1;
     pTombs->pQuestSpecificData.pA2Q6->bPortalCreated = 0;
-    CHECK(Q::CheckSpecialLevelCondition(pGame, tPlayer.pUnit, LEVEL_None, LEVEL_DurielsLair) == 1);
+    CHECK(Q::CheckSpecialLevelCondition(pGame, tPlayer.pUnit, LEVEL_ID_NONE, LEVEL_ID_ACT2_DURIELS_LAIR) == 1);
     pTombs->pQuestSpecificData.pA2Q6->bPortalCreated = 1;
-    CHECK(Q::CheckSpecialLevelCondition(pGame, tPlayer.pUnit, LEVEL_None, LEVEL_DurielsLair) == 0);
+    CHECK(Q::CheckSpecialLevelCondition(pGame, tPlayer.pUnit, LEVEL_ID_NONE, LEVEL_ID_ACT2_DURIELS_LAIR) == 0);
     pTombs->bIsNotIntroduction = 0;
     pTombs->pQuestSpecificData.pA2Q6->bPortalCreated = 0;
-    CHECK(Q::CheckSpecialLevelCondition(pGame, tPlayer.pUnit, LEVEL_None, LEVEL_DurielsLair) == 0);
+    CHECK(Q::CheckSpecialLevelCondition(pGame, tPlayer.pUnit, LEVEL_ID_NONE, LEVEL_ID_ACT2_DURIELS_LAIR) == 0);
     D2QuestDataStrc * pTemple = Quest(pGame, QUESTINT_TheBlackenedTemple);
     pTemple->pQuestSpecificData.pA3Q5->bOrbSmashed = 0;
-    CHECK(Q::CheckSpecialLevelCondition(pGame, tPlayer.pUnit, LEVEL_None, LEVEL_DuranceOfHateLevel1) == 1);
+    CHECK(Q::CheckSpecialLevelCondition(pGame, tPlayer.pUnit, LEVEL_ID_NONE, LEVEL_DuranceOfHateLevel1) == 1);
     pTemple->pQuestSpecificData.pA3Q5->bOrbSmashed = 1;
-    CHECK(Q::CheckSpecialLevelCondition(pGame, tPlayer.pUnit, LEVEL_None, LEVEL_DuranceOfHateLevel1) == 0);
+    CHECK(Q::CheckSpecialLevelCondition(pGame, tPlayer.pUnit, LEVEL_ID_NONE, LEVEL_DuranceOfHateLevel1) == 0);
     D2QuestDataStrc * pRite = Quest(pGame, QUESTINT_RiteOfPassage);
     pRite->bIsNotIntroduction = 1;
     pRite->pQuestSpecificData.pA5Q5->bAncientsDefeated = 0;
@@ -791,15 +791,15 @@ TEST_CASE("quests: framework party credit, the client quest-item message and the
     CHECK(Q::CheckSpecialLevelCondition(pGame, tPlayer.pUnit, LEVEL_ArreatSummit, LEVEL_TheWorldstoneKeepLevel1) == 0);
     D2QuestDataA5Q6Strc * pA5Q6 = Quest(pGame, QUESTINT_EveOfDestruction)->pQuestSpecificData.pA5Q6;
     pA5Q6->bAcceptedQuest = 1;
-    CHECK(Q::CheckSpecialLevelCondition(pGame, tPlayer.pUnit, LEVEL_None, LEVEL_TheWorldstoneChamber) == 0);
+    CHECK(Q::CheckSpecialLevelCondition(pGame, tPlayer.pUnit, LEVEL_ID_NONE, LEVEL_TheWorldstoneChamber) == 0);
     pA5Q6->bAcceptedQuest = 0;
-    CHECK(Q::CheckSpecialLevelCondition(pGame, tPlayer.pUnit, LEVEL_None, LEVEL_TheWorldstoneChamber) == 1);
-    CHECK(Q::CheckSpecialLevelCondition(pGame, tPlayer.pUnit, LEVEL_None, LEVEL_BloodMoor) == 0);
+    CHECK(Q::CheckSpecialLevelCondition(pGame, tPlayer.pUnit, LEVEL_ID_NONE, LEVEL_TheWorldstoneChamber) == 1);
+    CHECK(Q::CheckSpecialLevelCondition(pGame, tPlayer.pUnit, LEVEL_ID_NONE, LEVEL_BloodMoor) == 0);
     // IsPortalFromDuriel @00545830: only Duriel's Lair asks A2Q7; nothing in progress gives 0.
     POINT tPoint = {0, 0};
-    D2RoomStrc * pRoom = nullptr;
+    ROOM * pRoom = nullptr;
     pTombs->pQuestSpecificData.pA2Q6->bPortalSpawnInProgress = 0;
-    CHECK(Q::IsPortalFromDuriel(pGame, &tPoint, LEVEL_DurielsLair, &pRoom) == 0);
+    CHECK(Q::IsPortalFromDuriel(pGame, &tPoint, LEVEL_ID_ACT2_DURIELS_LAIR, &pRoom) == 0);
     CHECK(Q::IsPortalFromDuriel(pGame, &tPoint, LEVEL_BloodMoor, &pRoom) == 0);
 }
 
@@ -811,16 +811,16 @@ TEST_CASE("quests: framework CheckNearbyPrisoners finds a dead prisoner in the r
     d2game_units::UnitScope tUnits;
     // @00588e10: a monster of class 0x1b2 in mode Dead in the player's room or an adjacent one.
     CHECK(Q::CheckNearbyPrisoners(pGame, tPlayer.pUnit, nullptr) == 0);
-    D2UnitStrc * pPrisoner = MonsterNear(tPlayer, 0x1b2);
+    UNIT * pPrisoner = MonsterNear(tPlayer, 0x1b2);
     REQUIRE(pPrisoner != nullptr);
     CHECK(Q::CheckNearbyPrisoners(pGame, tPlayer.pUnit, nullptr) == 0);  // alive
     const uD2UnitMode tWas = pPrisoner->eAnimMode;
-    pPrisoner->eAnimMode.eMonsterMode = eD2MonsterAnimMode_ns::Dead;
+    pPrisoner->eAnimMode.eMonsterMode = MMODE_DEAD;
     CHECK(Q::CheckNearbyPrisoners(pGame, tPlayer.pUnit, nullptr) == 1);
     // No unit: the single-player first client, else the fallback unit.
-    D2UnitStrc * pExpected = tPlayer.pUnit;
+    UNIT * pExpected = tPlayer.pUnit;
     if (pGame->nGameType == SGAMETYPE_SINGLEPLAYER) {
-        D2ClientStrc * pFirst = D2Game::GAME::Clients::GetFirstClientOfGame(pGame);
+        SCLIENT * pFirst = D2Game::GAME::Clients::GetFirstClientOfGame(pGame);
         if (pFirst && D2Game::GAME::Clients::ClientGetControlUnit(pFirst, 0)) {
             pExpected = D2Game::GAME::Clients::ClientGetControlUnit(pFirst, 0);
         }

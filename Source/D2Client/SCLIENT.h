@@ -16,9 +16,9 @@
 
 // Forward declarations
 struct D2PacketListStrc;
-struct D2RoomStrc;
+struct ROOM;
 struct D2SaveFileHeaderStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct SGAMEDATA;
 
 // Data types
@@ -83,9 +83,9 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2ClientVisibilityBufferStrc {
 }; D2_PACKED_END
 
 #endif // D2_DEFINED_D2ClientVisibilityBufferStrc
-#ifndef D2_DEFINED_D2ClientStrc
-#define D2_DEFINED_D2ClientStrc
-D2_PACKED_BEGIN struct __attribute__((packed)) D2ClientStrc {
+#ifndef D2_DEFINED_SCLIENT
+#define D2_DEFINED_SCLIENT
+D2_PACKED_BEGIN struct __attribute__((packed)) SCLIENT {
     /* 0x000 */ int nClientNo; // Unique client identifier
     /* 0x004 */ int ConnectionState; // 0=init,3=loading,4=inGame,5=actChange
     /* 0x008 */ uint8_t nClass; // Player class ID
@@ -105,10 +105,10 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2ClientStrc {
     /* 0x07C */ uint8_t nSaveAppearanceBuffer[240]; // Rest of save appearance buffer used by LeaveGame/CleanUp
     /* 0x16C */ int nPlayerType; // Unit type of player (always UNIT_PLAYER)
     /* 0x170 */ int dwPlayerGUID;
-    /* 0x174 */ struct D2UnitStrc * pPlayer;
+    /* 0x174 */ struct UNIT * pPlayer;
     /* 0x178 */ int dwSave; // Save type flags
     /* 0x17C */ struct D2SaveFileHeaderStrc * pSaveGame;
-    /* 0x180 */ int nSaveOpenSize; // Bytes received so far
+    /* 0x180 */ int nOpenSize; // Bytes received so far
     /* 0x184 */ int nSaveCurrentSize;
     /* 0x188 */ int nFileSize;
     /* 0x18C */ int32_t nSaveChecksum;
@@ -118,11 +118,11 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2ClientStrc {
     /* 0x1A0 */ int unk0x1A0;
     /* 0x1A4 */ int unk0x1A4;
     /* 0x1A8 */ struct SGAMEDATA * pGame;
-    /* 0x1AC */ uint8_t nAct; // every access is a byte (GetAct, SetAct, WarpToAct, SrvJoinGame)
+    /* 0x1AC */ uint8_t bAct; // every access is a byte (GetAct, SetAct, WarpToAct, SrvJoinGame)
     /* 0x1AD */ uint8_t unk0x1AD; // read/written only by GetUnk0x1AD/SetUnk0x1AD
     /* 0x1AE */ uint8_t nPad1AE[2];
     /* 0x1B0 */ int dwRoomTicker; // Incremented each game loop
-    /* 0x1B4 */ struct D2RoomStrc * pRoom; // Current room of player
+    /* 0x1B4 */ struct ROOM * hRoom; // Current room of player
     /* 0x1B8 */ struct D2PacketListStrc * pDispatchList;
     /* 0x1BC */ struct D2PacketListStrc * pPacketList;
     /* 0x1C0 */ struct D2PacketListStrc * pEmpty; // Free packet list pool
@@ -142,9 +142,9 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2ClientStrc {
     /* 0x484 */ int dwGolemGUID; // Iron Golem item GUID
     /* 0x488 */ int dwCreateTime; // Character creation timestamp
     /* 0x48C */ D2PlayerBasicsData tPlayerBasics; // held in place: GetPlayerBasicsData returns pClient + 0x48C (LEA 0x539353); 0x1C bytes, pNext follows
-    /* 0x4A8 */ struct D2ClientStrc * pNext; // Next in game client list
-    /* 0x4AC */ struct D2ClientStrc * pServerNext; // Next in server bucket by ID
-    /* 0x4B0 */ struct D2ClientStrc * pNextInListByName; // Next in server bucket by name hash
+    /* 0x4A8 */ struct SCLIENT * pNext; // Next in game client list
+    /* 0x4AC */ struct SCLIENT * ptSrvNext; // Next in server bucket by ID
+    /* 0x4B0 */ struct SCLIENT * ptSrvByNameNext; // Next in server bucket by name hash
     /* 0x4B4 */ D2QServerClientStrcExt tQServerExt; // QSERVER-only runtime heartbeat/ping extension block
     /* 0x508 */ int nExpLoss;
     /* 0x50C */ int dwLangId;
@@ -152,4 +152,4 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2ClientStrc {
     /* 0x514 */ int unk0x514;
 }; D2_PACKED_END
 
-#endif // D2_DEFINED_D2ClientStrc
+#endif // D2_DEFINED_SCLIENT

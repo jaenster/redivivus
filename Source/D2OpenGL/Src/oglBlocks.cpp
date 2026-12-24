@@ -135,11 +135,11 @@ BOOL OGL_PrepareGroundTileTexture(D2TileLibraryEntryStrc * pTile) {
       return bResult;
     }
 
-    short int nTextureId = pTile->nTextureCacheIndex;
+    short int nTextureId = pTile->sCacheIndex;
     if (nTextureId < 0) {
       void* pErrorAddr = Fog::Src::ErrorManager::GetInstructionPointer();
       fp_fatal("Unrecoverable internal error %08x line %d", pErrorAddr, 0x17d);
-      nTextureId = pTile->nTextureCacheIndex;
+      nTextureId = pTile->sCacheIndex;
     }
 
     if (!nTextureId) {
@@ -152,7 +152,7 @@ BOOL OGL_PrepareGroundTileTexture(D2TileLibraryEntryStrc * pTile) {
       }
 
       OGL_SetTextureFilter(2);
-      nTextureId = pTile->nTextureCacheIndex;
+      nTextureId = pTile->sCacheIndex;
     }
 
     CD2Textures::CD2TEXTURES_TouchEntry(gpTextures, (int)nTextureId);
@@ -165,18 +165,18 @@ BOOL OGL_PrepareGroundTileTexture(D2TileLibraryEntryStrc * pTile) {
 // 1.14d mac: 002df0d1
 static void OGL_DecodeGroundTileBlocks(D2TileLibraryEntryStrc * pTile, BYTE * pDst, int nPitch) {
     Storm::Source::SMem::SMemZero(pDst, nPitch << 7);
-    if (pTile->nSubTiles <= 0) {
+    if (pTile->nCompCount <= 0) {
       return;
     }
 
     int nBlock = 0;
     do {
-      D2GroundSubTileStrc* pSubTile = &pTile->pSubTiles[nBlock];
+      D2GroundSubTileStrc* pSubTile = &pTile->ptCompArray[nBlock];
       if (pSubTile->wFormat & 1) {
         int nOffset = pSubTile->nOffsetY * nPitch + pSubTile->nOffsetX;
         if (!(pSubTile->wFormat & 4)) {
           BYTE* pDest = pDst + nOffset + 0xe;
-          BYTE* pSrc = pSubTile->pPixelData;
+          BYTE* pSrc = pSubTile->ptData;
           int nSize = 4;
           int nRow = 0;
           do {
@@ -191,7 +191,7 @@ static void OGL_DecodeGroundTileBlocks(D2TileLibraryEntryStrc * pTile, BYTE * pD
         } else {
           BYTE* pLine = pDst + nOffset;
           BYTE* pDest = pLine;
-          BYTE* pSrc = pSubTile->pPixelData;
+          BYTE* pSrc = pSubTile->ptData;
           int nLines = 0xf;
           do {
             while (true) {
@@ -224,7 +224,7 @@ static void OGL_DecodeGroundTileBlocks(D2TileLibraryEntryStrc * pTile, BYTE * pD
       }
 
       nBlock++;
-    } while (nBlock < pTile->nSubTiles);
+    } while (nBlock < pTile->nCompCount);
 }
 
 // If the block has no texture yet, decodes its run-length data into a 32x32 scratch buffer, uploads it through the texture manager and sets the texture filter. Then marks its texture entry as recently used.
@@ -242,17 +242,17 @@ void OGL_BindWallBlockTexture(D2GroundSubTileStrc * pBlock) {
     uint8_t* pRunStart;
     uint8_t* pRun;
     uint32_t nPacked;
-    short int nTextureId = pBlock->nTextureCacheIndex;
+    short int nTextureId = pBlock->sCacheIndex;
     if (nTextureId < 0) {
       pErrorAddr = Fog::Src::ErrorManager::GetInstructionPointer();
       fp_fatal("Unrecoverable internal error %08x line %d", pErrorAddr, 0x1bc);
-      nTextureId = pBlock->nTextureCacheIndex;
+      nTextureId = pBlock->sCacheIndex;
     }
 
     uint8_t* pRowDst = (uint8_t*)gpWallBlockBuffer;
     if (!nTextureId) {
       uint8_t nCount;
-      pRunStart = pBlock->pPixelData;
+      pRunStart = pBlock->ptData;
       Storm::Source::SMem::SMemZero((void*)gpWallBlockBuffer, 0x400);
       nRows = 0x20;
       do {
@@ -292,7 +292,7 @@ void OGL_BindWallBlockTexture(D2GroundSubTileStrc * pBlock) {
 
       gpTextures->vptr->CreateTexture(gpTextures, (void*)gpWallBlockBuffer, 0x20, 0x20, 2, pBlock, 0, 0);
       OGL_SetTextureFilter(1);
-      nTextureId = pBlock->nTextureCacheIndex;
+      nTextureId = pBlock->sCacheIndex;
     }
 
     CD2Textures::CD2TEXTURES_TouchEntry(gpTextures, (int)nTextureId);
@@ -303,11 +303,11 @@ void OGL_BindWallBlockTexture(D2GroundSubTileStrc * pBlock) {
 // 1.14d mac: 002df347
 // Windows: D2CMP calls this callback __fastcall (argument in ECX); the Mac build has no fastcall.
 void __fastcall OGL_ReleaseTileTextures(D2TileLibraryEntryStrc * pTile) {
-    if (0 < pTile->nTextureCacheIndex) {
-      CD2Textures::CD2TEXTURES_ReleaseById(gpTextures, (int)pTile->nTextureCacheIndex);
+    if (0 < pTile->sCacheIndex) {
+      CD2Textures::CD2TEXTURES_ReleaseById(gpTextures, (int)pTile->sCacheIndex);
     }
 
-    int nSubTiles = pTile->nSubTiles;
+    int nSubTiles = pTile->nCompCount;
     if (0 >= nSubTiles) {
       return;
     }
@@ -315,10 +315,10 @@ void __fastcall OGL_ReleaseTileTextures(D2TileLibraryEntryStrc * pTile) {
     int nSubTile = 0;
     do {
       int nTextureId;
-      nTextureId = (int)pTile->pSubTiles[nSubTile].nTextureCacheIndex;
+      nTextureId = (int)pTile->ptCompArray[nSubTile].sCacheIndex;
       if (0 < nTextureId) {
         CD2Textures::CD2TEXTURES_ReleaseById(gpTextures, nTextureId);
-        nSubTiles = pTile->nSubTiles;
+        nSubTiles = pTile->nCompCount;
       }
 
       nSubTile++;

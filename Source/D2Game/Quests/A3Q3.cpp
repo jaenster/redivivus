@@ -30,7 +30,7 @@ static_assert(sizeof(void*) != 4 || sizeof(::D2QuestDataA3Q3Strc) == 0x30, "D2_N
 
 #ifndef RECON_FPTD_fpExecuteOnUnitFunction
 #define RECON_FPTD_fpExecuteOnUnitFunction
-typedef BOOL (__fastcall *fpExecuteOnUnitFunction)(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg);
+typedef BOOL (__fastcall *fpExecuteOnUnitFunction)(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg);
 #endif
 
 namespace D2Game::Quests::QUESTS::A3Q3 {
@@ -44,8 +44,8 @@ namespace D2Game::Quests::QUESTS::A3Q3 {
 //  - boss killed -> Step0x04, and if Step0x03 not yet set also set Step0x02.
 // States: 2/3/4 = log sub-steps shown to player; 5 = has quest item; 6 = Will done.
 // 1.14d mac: 00234b6b
-BOOL __fastcall PlayerUpdateBladeState(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+BOOL __fastcall PlayerUpdateBladeState(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_BladeOfTheOldReligion, QUESTSTATE_Completed);
     if (bQuestState == 1) {
@@ -62,7 +62,7 @@ BOOL __fastcall PlayerUpdateBladeState(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
       return 0;
     }
 
-    D2UnitStrc* pQuestItem = ITEMS::Items::Drop::HasQuestItem(pGame, pUnit, 0x20333367);
+    ::UNIT* pQuestItem = ITEMS::Items::Drop::HasQuestItem(pGame, pUnit, 0x20333367);
     if (pQuestItem) {
       /* SetQuestState Step0x05: player holds Khalim's Will item (has the parts/Will)
                           */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_BladeOfTheOldReligion, QUESTSTATE_Step0x05);
@@ -91,8 +91,8 @@ BOOL __fastcall PlayerUpdateBladeState(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
 // sends quest-update packet 0x11 to the player (refresh quest UI / play completion). Used as the
 // broadcast callback passed to SetStateAndBroadcast.
 // 1.14d mac: 00234c76
-BOOL __fastcall PlayerNotifyCompleted(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+BOOL __fastcall PlayerNotifyCompleted(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_BladeOfTheOldReligion, QUESTSTATE_Completed);
     if (bQuestState || (bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_BladeOfTheOldReligion, QUESTSTATE_FinishedInPreviousGame) , bQuestState != 0)) {
@@ -141,7 +141,7 @@ void __fastcall NpcDeactivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
 // Step0x06 set branch (Will assembled, smashing orb): not Step0x08 ->6, not Step0x07 ->5.
 // The Step0x07/0x08 pair tracks the two outcomes after smashing the Compelling Orb.
 // 1.14d mac: 0022e75b
-bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode) {
+bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, ::UNIT * pUnit, D2BitBufferStrc * pBitBuffer, D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode) {
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBufferEx, QUEST_AbleGoToAct3, QUESTSTATE_Completed);
     if (!bQuestState) {
       *pbyStatusCode = '\0';
@@ -158,7 +158,7 @@ bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit, D
 
     D2QuestDataA3Q3Strc* pQuestSpecific = pQuestData->pQuestSpecificData.pA3Q3;
     *pbyStatusCode = '\0';
-    D2UnitStrc* pQuestItem = ITEMS::Items::Drop::HasQuestItem(pQuestData->pGame, pUnit, 0x20333367);
+    ::UNIT* pQuestItem = ITEMS::Items::Drop::HasQuestItem(pQuestData->pGame, pUnit, 0x20333367);
     if (pQuestItem) {
       *pbyStatusCode = '\x04';
       return true;
@@ -209,7 +209,7 @@ bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit, D
 //  - 0xfc (merc/NPC): active if Step0x06 set and Step0x07 NOT yet set.
 // Step0x06 = Khalim's Will assembled; Step0x07/0x08 = post-orb-smash outcomes still pending.
 // 1.14d mac: 0022e8ef
-bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx) {
+bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, ::UNIT * pUnit, D2BitBufferStrc * pBitBuffer, ::UNIT * pUnitEx) {
     if (!D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_BladeOfTheOldReligion, QUESTSTATE_Completed)) {
       if (nTargetClassId == 0xfd) {
         if (!ITEMS::Items::Drop::HasQuestItem(pQuestData->pGame, pUnit, 0x20333367) && pQuestData->nStateFlag == 1) {
@@ -247,7 +247,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
 
     int nNPCClassId;
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_BladeOfTheOldReligion, QUESTSTATE_Completed);
     if (!pQuestArgs->pTarget) {
@@ -262,7 +262,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
       return;
     }
 
-    D2UnitStrc* pGidbinnItem = ITEMS::Items::Drop::HasQuestItem(pQuestArgs->pGame, pQuestArgs->pPlayer, 0x20333367);
+    ::UNIT* pGidbinnItem = ITEMS::Items::Drop::HasQuestItem(pQuestArgs->pGame, pQuestArgs->pPlayer, 0x20333367);
     if (pGidbinnItem && D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_BladeOfTheOldReligion, QUESTSTATE_Step0x05) && !D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_BladeOfTheOldReligion, QUESTSTATE_Step0x08)) {
       AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNPCClassId, 3);
       return;
@@ -331,15 +331,15 @@ void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
     RemovePlayerFromQuest(pQuestData, pQuestArgs);
     if (pQuestData->nStateFlag == 2) {
       D2BitBufferStrc* pBitBuffer;
-      D2UnitStrc* t2_c0 = pQuestArgs->pPlayer;
+      ::UNIT* t2_c0 = pQuestArgs->pPlayer;
       pGame = pQuestArgs->pGame;
-      pPlayerData = D2Common::Units::GetPlayerData(t2_c0);
+      pPlayerData = D2Common::Units::UnitGetPlayerInfo(t2_c0);
       pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
       /* GetQuestState Completed(0) keyed by dynamic nQuestIdReal (this quest): skip
-                         advancing if already done */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Completed);
+                         advancing if already done */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_Completed);
       if (bQuestState != 1) {
         /* GetQuestState FinishedInPreviousGame(0xf) keyed by nQuestIdReal: don't
-                         re-advance if carried over */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_FinishedInPreviousGame);
+                         re-advance if carried over */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_FinishedInPreviousGame);
         if (bQuestState != 1) {
           SetStateFlag(pQuestData, 3, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q3.cpp", 0x1e2);
           UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)PlayerUpdateBladeState);
@@ -356,12 +356,12 @@ void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
 // (0x20333367), sets CannotCompleteQuestInGame(0xe). Run after the item is consumed elsewhere so a
 // player who never collected the Will can't finish in the current game. Used as an iteration callback.
 // 1.14d mac: 00234d23
-BOOL __fastcall PlayerCheckBladeQuestCannotComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+BOOL __fastcall PlayerCheckBladeQuestCannotComplete(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_BladeOfTheOldReligion, QUESTSTATE_Completed);
     if (!bQuestState) {
-      D2UnitStrc* pBladeItem;
+      ::UNIT* pBladeItem;
       bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_BladeOfTheOldReligion, QUESTSTATE_Step0x06);
       if (!bQuestState) {
         bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_BladeOfTheOldReligion, QUESTSTATE_Step0x08);
@@ -383,13 +383,13 @@ BOOL __fastcall PlayerCheckBladeQuestCannotComplete(::SGAMEDATA * pGame, D2UnitS
 
 // A3Q3 \"Khalim's Will\" — per-player Act III entry gate. Called when a player joins or changes area. If the quest is not Completed, Step0x06, Step0x07, or Step0x08, checks whether the player is currently in an Act III level; if so, sets QUESTSTATE_Step0x06 (Khalim's Will assembled / orb-ready marker) in the player's bit buffer. No broadcast; pure record write.
 // 1.14d mac: 0022ea07
-void __fastcall PlayerCheckInAct3SetStep06(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+void __fastcall PlayerCheckInAct3SetStep06(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     D2QuestDataStrc* pPlayerData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_BladeOfTheOldReligion);
     if (!pPlayerData) {
       return;
     }
 
-    D2UnitDataPlayerStrc* pQuestData = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pQuestData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     D2BitBufferStrc* pBitBuffer = pQuestData->pQuestRecord[pGame->nDifficulty];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_BladeOfTheOldReligion, QUESTSTATE_Completed);
     if (bQuestState) {
@@ -411,13 +411,13 @@ void __fastcall PlayerCheckInAct3SetStep06(::SGAMEDATA * pGame, D2UnitStrc * pUn
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return;
     }
 
     eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-    eAct neAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
+    eAct neAct = D2Common::Drlg::DrlgGetActNum(eLevel);
     if (neAct != ACT_III) {
       return;
     }
@@ -441,7 +441,7 @@ void __fastcall PlayerCheckInAct3SetStep06(::SGAMEDATA * pGame, D2UnitStrc * pUn
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a3q3.cpp
 // 1.14d mac: 0022f0a1
 void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
-    D2UnitStrc* pPlayerData;
+    ::UNIT* pPlayerData;
     int nDifficulty;
     int32_t nRewardLevel;
     uint16_t nNPCId = pQuestArgs->sQuestArgs.sNpcMessage.nNPCNo;
@@ -488,13 +488,13 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
         }
 
         SetStateFlag(pQuestData, 5, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q3.cpp", 0x26d);
-        /* FARPROC lpfn for IsBadCodePtr */ bQuestState = IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter);
+        /* FARPROC lpfn for IsBadCodePtr */ bQuestState = IsBadCodePtr((FARPROC)pQuestData->pSequence);
         if (bQuestState) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x26e);
           exit(-1);
         }
 
-        pQuestData->fpSequenceFilter(pQuestData);
+        pQuestData->pSequence(pQuestData);
         return;
       }
       if (nNPCNo != 0x251) {
@@ -605,7 +605,7 @@ void __fastcall ItemPickedUpCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
       pQuestData->nQuestPacketFlags = '\0';
       SetStateAndBroadcast(pQuestData, 4, nullptr, (::fpExecuteOnUnitFunction)PlayerNotifyCompleted, 1);
       pGameData = pQuestArgs->pGame;
-      pPlayerData = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer);
+      pPlayerData = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer);
       pBitBuffer = pPlayerData->pQuestRecord[pGameData->nDifficulty];
       /* GetQuestState Step0x09: first-pickup flag for the Will item (one-shot "item
                          acquired" sound) */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_BladeOfTheOldReligion, QUESTSTATE_Step0x09);
@@ -623,7 +623,7 @@ void __fastcall ItemPickedUpCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
     UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)PlayerUpdateBladeState);
 }
 
-// A3Q3 "Khalim's Will" — sequence filter (fpSequenceFilter). If not yet at nStateFlag 5 and during
+// A3Q3 "Khalim's Will" — sequence filter (pSequence). If not yet at nStateFlag 5 and during
 // real play: bump nStateFlag 0->1 and return. Once at step 5 (Will used), it looks up the chained
 // prerequisite quest (nSequenceQuestId = QUEST_AbleGoToAct3) and invokes that quest's own sequence
 // filter, propagating the completion forward in the quest chain.
@@ -639,13 +639,13 @@ bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
 
     D2QuestDataStrc* pSeqQuestData = GetQuestDataByQuestNoInternal(pQuestData->pGame, pQuestData->nSequenceQuestId);
     if (pSeqQuestData) {
-      BOOL bBadPtr = IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter);
+      BOOL bBadPtr = IsBadCodePtr((FARPROC)pQuestData->pSequence);
       if (bBadPtr) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2dc);
         exit(-1);
       }
 
-      bool bResult = pSeqQuestData->fpSequenceFilter(pSeqQuestData);
+      bool bResult = pSeqQuestData->pSequence(pSeqQuestData);
       return bResult;
     }
 
@@ -659,7 +659,7 @@ bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
 // 1.14d mac: 0022f894
 void __fastcall PlayerJoinedGameCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     D2QuestDataA3Q3Strc* pA3Q3Data = pQuestData->pQuestSpecificData.pA3Q3;
-    D2UnitStrc* pQuestItem = ITEMS::Items::Drop::HasQuestItem(pQuestArgs->pGame, pQuestArgs->pPlayer, 0x20333367);
+    ::UNIT* pQuestItem = ITEMS::Items::Drop::HasQuestItem(pQuestArgs->pGame, pQuestArgs->pPlayer, 0x20333367);
     if (pQuestItem) {
       pA3Q3Data->nBladeItemCount++;
     }
@@ -695,9 +695,9 @@ void __fastcall PlayerDroppedWithQuestItemCallback(D2QuestDataStrc * pQuestData,
 // 1.14d mac: 0022f6b8
 void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
-    D2UnitStrc* pQuestItemUnit = ITEMS::Items::Drop::HasQuestItem(pQuestArgs->pGame, pQuestArgs->pPlayer, 0x20333367);
+    ::UNIT* pQuestItemUnit = ITEMS::Items::Drop::HasQuestItem(pQuestArgs->pGame, pQuestArgs->pPlayer, 0x20333367);
     D2QuestDataA3Q3Strc* pQuestSpecificData = pQuestData->pQuestSpecificData.pA3Q3;
     if (pQuestItemUnit) {
       pQuestSpecificData->nBladeItemCount++;
@@ -778,20 +778,20 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     pQuestData->pNpcMessages = A3Q3::aNpcGossipData;
     pQuestData->bIsActive = '\x01';
     pQuestData->nStateFlag = 0;
-    pQuestData->nQuestIdReal = QUEST_BladeOfTheOldReligion;
-    pQuestData->fpActiveFilter = ActiveFilter;
+    pQuestData->eFilter = QUEST_BladeOfTheOldReligion;
+    pQuestData->pActiveFilter = ActiveFilter;
     pQuestData->nInitNo = 4;
-    pQuestData->fpStatusFilter = StatusFilter;
-    pQuestData->fpSequenceFilter = SequenceFilter;
+    pQuestData->pStatusFilter = StatusFilter;
+    pQuestData->pSequence = SequenceFilter;
     pQuestData->nSequenceQuestId = QUEST_AbleGoToAct3;
-    pQuestData->sStateFunctions.fpQuestStateHandler[4] = ItemPickedUpCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0] = NpcActivateCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xb] = ScrollMessageCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[3] = ChangedLevelCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[2] = NpcDeactivateCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xd] = PlayerStartedGameCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xe] = PlayerJoinedGameCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[9] = PlayerDroppedWithQuestItemCallback;
+    pQuestData->sStateFunctions.pCallback[4] = ItemPickedUpCallback;
+    pQuestData->sStateFunctions.pCallback[0] = NpcActivateCallback;
+    pQuestData->sStateFunctions.pCallback[0xb] = ScrollMessageCallback;
+    pQuestData->sStateFunctions.pCallback[QUESTCALLBACK_CHANGEDLEVEL] = ChangedLevelCallback;
+    pQuestData->sStateFunctions.pCallback[2] = NpcDeactivateCallback;
+    pQuestData->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERSTARTEDGAME] = PlayerStartedGameCallback;
+    pQuestData->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERJOINEDGAME] = PlayerJoinedGameCallback;
+    pQuestData->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERDROPPEDWITHQUESTITEM] = PlayerDroppedWithQuestItemCallback;
     D2QuestDataA3Q3Strc* pQuestSpecificData = D2_NEW_POOL_AT(pGameData->pMemoryPool, D2QuestDataA3Q3Strc, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q3.cpp", 0x394);
     pQuestData->pQuestSpecificData.pA3Q3 = pQuestSpecificData;
     memset(pQuestSpecificData, 0, sizeof(*pQuestSpecificData));
@@ -802,9 +802,9 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
 // carries the quest item. Sets in-progress guard at +4 around the spawn; on success records spawned,
 // clears the "pending" flag (+3) and stores the spawned unit's GUID at +0x24. No quest-state writes.
 // 1.14d mac: 0022f98c
-static void sSpawnUniqueSerpent(::SGAMEDATA * pGame, D2RoomStrc * pRoom, D2QuestDataA3Q3Strc * pA3Q3Data) {
+static void sSpawnUniqueSerpent(::SGAMEDATA * pGame, ROOM * pRoom, D2QuestDataA3Q3Strc * pA3Q3Data) {
     pA3Q3Data->nBladeGivenFlag = '\x01';
-    D2UnitStrc* pSerpentUnit = Monsters::SpawnUniquePack(pGame, pRoom, nullptr, 0x197, 1, 0, 0, 1);
+    ::UNIT* pSerpentUnit = Monsters::SpawnUniquePack(pGame, pRoom, nullptr, 0x197, 1, 0, 0, 1);
     if (pSerpentUnit) {
       pA3Q3Data->bSerpentArrived = false;
       pA3Q3Data->bCanDropBlade = true;
@@ -849,11 +849,11 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     }
 
     pQuestArgs->pTarget->dwDropItemCode = 0x20333367;
-    D2UnitStrc* pDroppedItem = ITEMS::Items::Drop::RewardItemToDrop(pQuestData->pGame, pQuestArgs->pTarget, QUALITY_NORMAL, &nDropItemLevel, nullptr, -1, 0);
+    ::UNIT* pDroppedItem = ITEMS::Items::Drop::RewardItemToDrop(pQuestData->pGame, pQuestArgs->pTarget, QUALITY_NORMAL, &nDropItemLevel, nullptr, -1, 0);
     if (pDroppedItem) {
       pA3Q3Data->bSerpentItemDropped = '\x01';
       UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)PlayerUpdateBladeState);
-      pQuestData->sStateFunctions.fpQuestStateHandler[8] = (QUESTCALLBACKFN)0x0;
+      pQuestData->sStateFunctions.pCallback[8] = (QUESTCALLBACKFN)0x0;
       return;
     }
 
@@ -871,16 +871,16 @@ uint8_t __fastcall QuestUpdate(::SGAMEDATA * pGame, D2QuestDataStrc * pQuestData
     pQuestSpecific->bSpawnTimerStarted = 0;
     if (CanSpawnSerpentInline(pQuestSpecific)) {
       if (pGame->pAct[2]) {
-        D2RoomStrc* pSpawnRoom = D2Common::DUNGEON::Dungeon::FindRoomBySubtileCoordinates(pGame->pAct[2], pQuestSpecific->nGidbinnX, pQuestSpecific->nGidbinnY);
+        ROOM* pSpawnRoom = D2Common::DUNGEON::Dungeon::FindRoomBySubtileCoordinates(pGame->pAct[2], pQuestSpecific->nGidbinnX, pQuestSpecific->nGidbinnY);
         if (pSpawnRoom) {
-          D2RoomStrc** ppAdjacentRooms;
+          ROOM** ppAdjacentRooms;
           uint32_t nAdjacentCount;
           D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pSpawnRoom, &ppAdjacentRooms, (int*)&nAdjacentCount);
           for (uint32_t nRoomIdx = 0; nRoomIdx < nAdjacentCount; ++nRoomIdx) {
-            for (D2UnitStrc* pIterUnit = ppAdjacentRooms[nRoomIdx]->pUnitList; pIterUnit; pIterUnit = pIterUnit->pRoomNext) {
+            for (::UNIT* pIterUnit = ppAdjacentRooms[nRoomIdx]->pUnitList; pIterUnit; pIterUnit = pIterUnit->ptRoomNext) {
               if (GetTypeInline(pIterUnit) == UNIT_PLAYER) {
                 sSpawnUniqueSerpent(pGame, pSpawnRoom, pQuestSpecific);
-                pQuestData->sStateFunctions.fpQuestStateHandler[8] = MonsterKilledCallback;
+                pQuestData->sStateFunctions.pCallback[8] = MonsterKilledCallback;
                 return 1;
               }
             }
@@ -914,34 +914,34 @@ void __fastcall InitFuncGidbinn(D2ObjectInitFnArg * pInitArg) {
         return;
       }
 
-      D2Common::Units::ChangeAnimMode(pInitArg->pObject, 2);
+      D2Common::Units::ChangeAnimMode(pInitArg->pObject, OBJECT_MODE_OPENED);
       return;
     }
 
-    D2Common::Units::ChangeAnimMode(pInitArg->pObject, 2);
+    D2Common::Units::ChangeAnimMode(pInitArg->pObject, OBJECT_MODE_OPENED);
     return;
 }
 
-// A3Q3 Gidbinn object operate fn (OperateFn 31, The Blade of the Old Religion). Fires when the object's victim is null/dead and the attacker's quest is not completed nor at steps 7/8: bumps the state flag 0->1, schedules the object's open event, sets the pending flag and on first use installs the QuestUpdate timer.
-// Slot from objects.txt OperateFn 31.
+// A3Q3 Gidbinn object operate fn (bOperateFunction 31, The Blade of the Old Religion). Fires when the object's victim is null/dead and the attacker's quest is not completed nor at steps 7/8: bumps the state flag 0->1, schedules the object's open event, sets the pending flag and on first use installs the QuestUpdate timer.
+// Slot from objects.txt bOperateFunction 31.
 // 1.14d mac: 0022f9f0
 BOOL __fastcall OperateFuncActivateGidbinn(D2ObjectOperateFnArg * pOperation) {
     D2ObjectsTxt* pObjTxt;
     D2QuestDataA2Q3Strc* pA2Q3Data;
-    D2UnitStrc* pVictim = pOperation->sArg.pVictim;
-    if (!(!pVictim || UnitGetMode(pVictim) == Death)) {
+    ::UNIT* pVictim = pOperation->sArg.hObject;
+    if (!(!pVictim || UnitGetMode(pVictim) == OBJECT_MODE_NEUTRAL)) {
       return 0;
     }
 
     ::SGAMEDATA* pGame = pOperation->sArg.pGame;
-    BOOL bQuestState = D2Common::QuestRecord::GetQuestState(GetQuestBitBuffer(pGame, pOperation->pAttacker), QUEST_BladeOfTheOldReligion, QUESTSTATE_Completed);
+    BOOL bQuestState = D2Common::QuestRecord::GetQuestState(GetQuestBitBuffer(pGame, pOperation->hPlayer), QUEST_BladeOfTheOldReligion, QUESTSTATE_Completed);
     if (!bQuestState) {
       D2QuestDataStrc* pQuestData;
       pGame = pOperation->sArg.pGame;
-      bQuestState = D2Common::QuestRecord::GetQuestState(GetQuestBitBuffer(pGame, pOperation->pAttacker), QUEST_BladeOfTheOldReligion, QUESTSTATE_Step0x07);
+      bQuestState = D2Common::QuestRecord::GetQuestState(GetQuestBitBuffer(pGame, pOperation->hPlayer), QUEST_BladeOfTheOldReligion, QUESTSTATE_Step0x07);
       if (!bQuestState) {
         pGame = pOperation->sArg.pGame;
-        bQuestState = D2Common::QuestRecord::GetQuestState(GetQuestBitBuffer(pGame, pOperation->pAttacker), QUEST_BladeOfTheOldReligion, QUESTSTATE_Step0x08);
+        bQuestState = D2Common::QuestRecord::GetQuestState(GetQuestBitBuffer(pGame, pOperation->hPlayer), QUEST_BladeOfTheOldReligion, QUESTSTATE_Step0x08);
         if (!bQuestState) {
           pQuestData = GetQuestDataByQuestNoInternal(pOperation->sArg.pGame, QUESTINT_BladeOfTheOldReligion);
           if (pQuestData && pQuestData->bIsNotIntroduction != '\0') {
@@ -950,10 +950,10 @@ BOOL __fastcall OperateFuncActivateGidbinn(D2ObjectOperateFnArg * pOperation) {
             }
 
             pA2Q3Data = (D2QuestDataA2Q3Strc*)pQuestData->pQuestSpecificData.pA2Q3;
-            D2Common::Units::ChangeAnimMode(pOperation->sArg.pVictim, 1);
+            D2Common::Units::ChangeAnimMode(pOperation->sArg.hObject, OBJECT_MODE_OPERATING);
             pObjTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(pOperation->nObjectClassId);
             pGame = pOperation->sArg.pGame;
-            GAME::Event::SetEvent(pGame, pOperation->sArg.pVictim, 1, (pObjTxt->FrameCnt[1] >> 8) + pGame->dwGameFrame, 0, 0);
+            GAME::Event::SetEvent(pGame, pOperation->sArg.hObject, 1, (pObjTxt->FrameCnt[1] >> 8) + pGame->dwGameFrame, 0, 0);
             pA2Q3Data->bViperAmuletInitPending = '\x01';
             if (!pA2Q3Data->bViperAmuletInitialized) {
               pA2Q3Data->bViperAmuletInitialized = true;
@@ -966,7 +966,7 @@ BOOL __fastcall OperateFuncActivateGidbinn(D2ObjectOperateFnArg * pOperation) {
       }
     }
 
-    UNIT::SUnit::InitUpdateEventAttachEventSound(pOperation->pAttacker, 0x13, pOperation->pAttacker);
+    UNIT::SUnit::InitUpdateEventAttachEventSound(pOperation->hPlayer, 0x13, pOperation->hPlayer);
     return 0;
 }
 
@@ -982,7 +982,7 @@ bool __fastcall GetSerpentKillerGUID(::SGAMEDATA * pGame, int * pnPlayerGUID) {
     return false;
 }
 
-void __fastcall Unknown1(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit) {
+void __fastcall Unknown1(D2QuestDataStrc * pQuestData, ::UNIT * pUnit) {
     int nUnitGuid;
     D2QuestDataA1Q3Strc* pA1Q3Data = pQuestData->pQuestSpecificData.pA1Q3;
     if (pA1Q3Data->bCharsiNotified != 1) {
@@ -1029,12 +1029,12 @@ void __fastcall ActivateSerpentObject(::SGAMEDATA * pGame) {
 
     D2QuestDataA3Q3Strc* pA2Q3Data = pQuestData->pQuestSpecificData.pA3Q3;
     pA2Q3Data->bAltarCanBeActivated = 0;
-    D2UnitStrc* pSerpentObj = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_OBJECT, pA2Q3Data->nSerpentObjectGUID);
+    ::UNIT* pSerpentObj = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_OBJECT, pA2Q3Data->nSerpentObjectGUID);
     if (!pSerpentObj) {
       return;
     }
 
-    D2Common::Units::ChangeAnimMode(pSerpentObj, 1);
+    D2Common::Units::ChangeAnimMode(pSerpentObj, OBJECT_MODE_OPERATING);
     int t2_c0 = UnitGetClass(pSerpentObj);
     D2ObjectsTxt* pObjTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(t2_c0);
     GAME::Event::SetEvent(pGame, pSerpentObj, 1, (pObjTxt->FrameCnt[1] >> 8) + 1 + pGame->dwGameFrame, 0, 0);

@@ -15,13 +15,13 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Forward declarations
-struct D2ClientStrc;
+struct SCLIENT;
 struct D2ObjectInitFnArg;
 struct D2ObjectModeArg;
 struct D2ObjectRngShrines;
-struct D2RoomStrc;
+struct ROOM;
 struct D2SeedStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct SGAMEDATA;
 typedef uint32_t eD2LevelId;
 
@@ -49,7 +49,7 @@ union AllocObjectControl_Slotmc {
 #ifndef D2_DEFINED_D2ObjectControlSub0x1110
 #define D2_DEFINED_D2ObjectControlSub0x1110
 D2_PACKED_BEGIN struct __attribute__((packed)) D2ObjectControlSub0x1110 {
-    /* 0x00 */ struct D2RoomStrc * pRoom;
+    /* 0x00 */ struct ROOM * pRoom;
     /* 0x04 */ POINT sCoords;
     /* 0x0C */ struct D2ObjectControlSub0x1110 * pPrev;
 }; D2_PACKED_END
@@ -85,13 +85,13 @@ int32_t __fastcall AllocObjectControl(::SGAMEDATA * pGame);
 // @sourcefile .\OBJECTS\objrgn.cpp
 void __fastcall FreeObjectControl(::SGAMEDATA * pGame);
 struct D2ObjectRngStrc * __fastcall GetObjectLevelRng(::SGAMEDATA * pGame, eD2LevelId eLevelId);
-struct D2SeedStrc * __fastcall GetObjectControlSeed(::SGAMEDATA * pGame, struct D2RoomStrc * pRoom);
+struct D2SeedStrc * __fastcall GetObjectControlSeed(::SGAMEDATA * pGame, struct ROOM * pRoom);
 struct D2ObjectRngShrines * __fastcall GetShrinesRng(::SGAMEDATA * pGame);
 void __fastcall IncrementObjectTypeCount(::SGAMEDATA * pGame, uint32_t nObjectType);
-void __fastcall SendChat(struct D2ClientStrc * pClient, char * * ppMessage);
+void __fastcall SendChat(struct SCLIENT * pClient, char * * ppMessage);
 void __thiscall SendDebugMessageToEveryone(::SGAMEDATA * pThis, char * pMessage);
 // @sourcefile .\OBJECTS\objrgn.cpp
-void __fastcall AllocObjectControlSub0x1110(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2RoomStrc * pRoom);
+void __fastcall AllocObjectControlSub0x1110(::SGAMEDATA * pGame, struct UNIT * pUnit, struct ROOM * pRoom);
 // Object initializer for region-based objects (objrgn.cpp). Walks the pSub0x1110 linked list looking for an entry whose room matches pInitArg->pRoom (or whose coords fall inside that room). If found and the object is absent or dead, schedules a game event using the object's FrameCnt animation timing, then frees the entry. If not found and the room is a town room, calls SetupUpdateFlag(obj, 2).
 // @sourcefile .\OBJECTS\objrgn.cpp
 void __fastcall InitFuncWaypoint(struct D2ObjectInitFnArg * pInitArg);

@@ -540,7 +540,7 @@
       "dh": "0bda8b80",
       "paramStorage": [
         [
-          "pLogRecord",
+          "printMsg",
           "ECX:4"
         ]
       ]
@@ -856,7 +856,7 @@
       "dh": "f1928571",
       "paramStorage": [
         [
-          "pLogRecord",
+          "printMsg",
           "ECX:4"
         ]
       ]

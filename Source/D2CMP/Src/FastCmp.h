@@ -32,7 +32,7 @@ void __stdcall DrawDebugFillRect(uint8_t * nRowStart, int32_t nRowStride);
 // Remap the palette indices of one already-decoded DC6 frame in place, walking the frame's RLE stream from +0x20 for nHeight rows and translating each pixel byte through the caller-supplied 256-byte remap table
 void __fastcall RemapFramePaletteIndices(struct DC6Block * pFrame, BYTE * pPaletteRemap);
 // Convert a DC6 sprite from RGB pixel data to palette-indexed RLE format using a caller-supplied colour-mapping callback
-void __fastcall ConvertDCCWithPaletteRemap(struct DC6 * pDCC, struct DC6 * pDCCDest, pfnRGBToPaletteIndex pfnPaletteRemap, uint32_t dwColorKey);
+void __fastcall ConvertDCCWithPaletteRemap(struct DC6 * pSrc, struct DC6 * pDCCDest, pfnRGBToPaletteIndex pfnPaletteRemap, uint32_t dwColorKey);
 // EAX is loaded from pbRLEData at entry and advanced through the whole RLE-skip loop; RET leaves the advanced pointer in EAX, matching the caller's own extraout variable name pbRLEData.
 uint8_t * __fastcall SkipRLERows(uint8_t * pbRLEData, int32_t nRowsToSkip);
 void __fastcall DecompressRLE(uint8_t * pImageHeader, uint8_t * pbDstBuffer, int32_t nRowCount, int32_t nDstPitch);
@@ -51,12 +51,12 @@ void __fastcall DecompressRLEWithBlend3(uint8_t * pbSrcStream, uint8_t * pbDst, 
 void __fastcall DecompressRLEWithBlend3AndClip(uint8_t * pbSrcStream, uint8_t * pDstBuffer, int32_t nRowCount, int32_t nDstPitch, int32_t nDrawX, int32_t nClipLeft, int32_t nClipRight, uint8_t * pBlendTable);
 BOOL __stdcall ToggleLowQuality();
 // Decompress RLE image data - dispatcher to choose optimal decompression path
-void __fastcall DecompressRLEDispatcher(uint8_t * pImageHeader, uint8_t * pbDecompressedOutput, int32_t nDrawX, int32_t nClipLeft, int32_t nClipRight, uint32_t nDstPitch, int32_t nStartRow, int32_t nRowCount, uint8_t * pLookupTable1, uint8_t * pBlendTable, uint8_t * pLookupTable2);
+void __fastcall DecompressRLEDispatcher(uint8_t * pImageHeader, uint8_t * pbDecompressedOutput, int32_t nDrawX, int32_t nClipLeft, int32_t nClipRight, uint32_t nDstPitch, int32_t nLinesToSkip, int32_t nLinesToDraw, uint8_t * pLookupTable1, uint8_t * pBlendTable, uint8_t * pLookupTable2);
 // Decompresses RLE-compressed image data with radial effect mapping for circular/radial patterns
 void __fastcall DecompressRLEWithEffect(int32_t nStride);
 void __fastcall DecompressRLEWithAlpha(struct DC6Block * pFrameBlock, BYTE * pDst, int32_t nDrawX, int32_t nClipLeft, int32_t nClipRight, uint32_t nDstPitch, int32_t nSkipRows, int32_t nRowCount, BYTE * pBlendTable, uint8_t byBlendColor);
 // Decompress indexed RLE frames from a source DCC linked-list and write palette-converted DC6Block frames into a destination DC6 sprite
-void __fastcall DecompressRLEWithPaletteConversion(::CELLIST * pDCCSrc, struct DC6 * pDCCDest);
+void __fastcall DecompressRLEWithPaletteConversion(::CELLIST * pList, struct DC6 * pDCCDest);
 #endif // D2_MODULE_D2CMP
 // 1 internal function (defined in .cpp)
 

@@ -23,7 +23,7 @@ namespace {
 
 // The global pool system is made by the first allocation; a case's own needs it first.
 inline void FogEnsureGlobalPoolSystem() {
-    if (!Fog::Memory::pGlobalPoolSystem.bInit) {
+    if (!Fog::Memory::sgtMemorySystem.bInit) {
         const uint32_t kAnyBytes = 16;
         void * p = Fog::Memory::AllocClientMemory(kAnyBytes, (char *)"fog_fixtures.h", __LINE__, 0);
         Fog::Memory::FreeClientMemory(p, (char *)"fog_fixtures.h", __LINE__, 0);
@@ -33,7 +33,7 @@ inline void FogEnsureGlobalPoolSystem() {
 // A pool system whose largest pooled block is nMaxBlockSize, or null when all 8 are taken.
 inline D2PoolManagerStrc * FogNewPoolSystem(const char * szName, int32_t nMaxBlockSize) {
     FogEnsureGlobalPoolSystem();
-    if (Fog::Memory::pGlobalPoolSystem.nManagers >= 8 && !Fog::Memory::pGlobalPoolSystem.nFreeManagerIndex) {
+    if (Fog::Memory::sgtMemorySystem.nPoolSystems >= 8 && !Fog::Memory::sgtMemorySystem.nFreeManagerIndex) {
         return nullptr;
     }
     D2PoolManagerStrc * pManager = nullptr;

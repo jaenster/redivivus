@@ -107,8 +107,8 @@
       ],
       "usedTypes": [
         "D2ItemsTxt",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t"
@@ -149,7 +149,7 @@
         "GetFreeCoordinatesWithFieldCoords"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "POINT",
         "uint32_t",
         "uint8_t"
@@ -191,7 +191,7 @@
       "calledFunctions": [
         "RandomRandomNumberSelector",
         "sIsItemClassEligible",
-        "GetActNoFromLevelNumber"
+        "DrlgGetActNum"
       ],
       "usedTypes": [
         "D2ItemsTxt",
@@ -420,7 +420,7 @@
           "Stack[0x14]:4"
         ],
         [
-          "nItemLevel",
+          "nLevelId",
           "EDI:4"
         ]
       ]
@@ -446,7 +446,7 @@
       ],
       "usedTypes": [
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -478,7 +478,7 @@
       ],
       "usedTypes": [
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -535,7 +535,7 @@
         "GetItemDataFileIndex"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint32_t"
       ],
@@ -569,7 +569,7 @@
       ],
       "usedTypes": [
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint32_t"
       ],
@@ -605,7 +605,7 @@
       ],
       "usedTypes": [
         "D2ItemGenContextStrc",
-        "D2UnitStrc *",
+        "UNIT *",
         "int16_t"
       ],
       "dh": "a0fb69cc",
@@ -654,7 +654,7 @@
         "D2ItemsTxt",
         "D2SeedStrc",
         "D2UniqueItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint16_t",
@@ -700,7 +700,7 @@
       ],
       "usedTypes": [
         "D2ItemGenContextStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int16_t",
         "int32_t"
       ],
@@ -742,7 +742,7 @@
       "usedTypes": [
         "D2ItemGenContextStrc",
         "D2SeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int16_t",
         "int32_t",
@@ -792,7 +792,7 @@
       "usedTypes": [
         "D2ItemGenContextStrc",
         "D2SeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -820,7 +820,7 @@
       "namespace": "D2Game::ITEMS::Items::Drop",
       "calledFunctions": [
         "sApplySpecialTypeProperties",
-        "GetItemDataType",
+        "ITEMSGetType",
         "SetItemDataFileIndex",
         "EditItemDataItemFlag",
         "sRollForcedMagicAffix",
@@ -831,7 +831,7 @@
       ],
       "usedTypes": [
         "D2ItemGenContextStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2ItemTypes",
         "int32_t",
@@ -875,7 +875,7 @@
       ],
       "usedTypes": [
         "D2ItemGenContextStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -909,7 +909,7 @@
       ],
       "usedTypes": [
         "D2ItemGenContextStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint16_t"
       ],
@@ -957,7 +957,7 @@
         "D2ItemRatioTxt",
         "D2ItemsTxt",
         "D2SeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int16_t",
         "int32_t",
@@ -995,7 +995,7 @@
         "SetItemDataFileIndex"
       ],
       "usedTypes": [
-        "D2UnitStrc *"
+        "UNIT *"
       ],
       "dh": "0b2170a0",
       "paramStorage": [
@@ -1030,8 +1030,8 @@
       "usedTypes": [
         "D2ItemGenContextStrc",
         "D2SeedStrc",
-        "D2UnitStrc",
-        "D2UnitStrc *",
+        "UNIT",
+        "UNIT *",
         "SGAMEDATA",
         "int16_t",
         "int32_t"
@@ -1080,7 +1080,7 @@
       "usedTypes": [
         "D2ItemGenContextStrc",
         "D2SeedStrc",
-        "D2UnitStrc *",
+        "UNIT *",
         "int32_t"
       ],
       "dh": "233c8897",
@@ -1123,7 +1123,7 @@
       "usedTypes": [
         "D2ItemGenContextStrc",
         "D2SeedStrc",
-        "D2UnitStrc *",
+        "UNIT *",
         "uint32_t"
       ],
       "dh": "d227e442",
@@ -1166,7 +1166,7 @@
       "usedTypes": [
         "D2ItemGenContextStrc",
         "D2SeedStrc",
-        "D2UnitStrc *",
+        "UNIT *",
         "uint32_t"
       ],
       "dh": "0795c2e7",
@@ -1244,8 +1244,8 @@
         "D2ItemsTxt",
         "D2MagicAffixTxt",
         "D2SeedStrc",
-        "D2UnitStrc",
-        "D2UnitStrc *",
+        "UNIT",
+        "UNIT *",
         "SGAMEDATA",
         "eD2ItemQuality",
         "uint16_t",
@@ -1284,7 +1284,7 @@
         "SetItemDataVariant"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint8_t"
       ],
@@ -1308,7 +1308,7 @@
       "namespace": "D2Game::ITEMS::Items::Drop",
       "calledFunctions": [
         "InitItemBaseStats",
-        "GetItemDataType",
+        "ITEMSGetType",
         "UnitGetModuloFromSeed",
         "SetUnitStat",
         "GetInventoryGoldLimit",
@@ -1342,8 +1342,8 @@
         "D2ItemsTxt",
         "D2PoolManagerStrc",
         "D2StatListExStrc",
-        "D2UnitStrc",
-        "D2UnitStrc *",
+        "UNIT",
+        "UNIT *",
         "SGAMEDATA",
         "eD2ItemTypes",
         "int32_t",
@@ -1388,7 +1388,7 @@
         "FreeAllTimersForUnit"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "fc7b3fcb",
@@ -1424,7 +1424,7 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "733d5026",
       "paramStorage": [
@@ -1453,7 +1453,7 @@
         "sInventoryRemoveItemFromOwner"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "c8938df4",
@@ -1518,7 +1518,7 @@
         "FreeServerUnit"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "98f39959",
@@ -1555,7 +1555,7 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "fe1d1194",
@@ -1622,7 +1622,7 @@
       "usedTypes": [
         "D2InventoryStrc",
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eInventoryPage",
         "uint32_t"
@@ -1663,8 +1663,8 @@
         "LevelsGetMonLvlForDifficulty"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "SGAMEDATA",
         "eD2LevelId",
         "int32_t"
@@ -1699,7 +1699,7 @@
         "GetItemQuality",
         "GetXPos",
         "GetYPos",
-        "GetItemDataType",
+        "ITEMSGetType",
         "StatsGetCurrentStat",
         "IsStackable",
         "GetInstructionPointer",
@@ -1715,12 +1715,12 @@
       ],
       "usedTypes": [
         "D2ItemGenContextStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2ItemFlag",
         "eD2ItemQuality",
         "eD2ItemTypes",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uD2UnitMode",
         "uint16_t",
@@ -1759,12 +1759,12 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "GetGamePointer"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "SGAMEDATA",
         "eAct",
         "eD2LevelId",
@@ -1796,12 +1796,12 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "GetGamePointer"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "SGAMEDATA",
         "eAct",
         "eD2LevelId",
@@ -1833,7 +1833,7 @@
         "SetEvent"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -1866,7 +1866,7 @@
         "SetEvent"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -1898,7 +1898,7 @@
         "GetOwnerUnit"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "ca7fd640",
@@ -1967,7 +1967,7 @@
         "D2ItemRatioTxt",
         "D2ItemTypesTxt",
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2ItemTypes",
         "int32_t",
@@ -2014,14 +2014,14 @@
       "namespace": "D2Game::ITEMS::Items::Drop",
       "calledFunctions": [
         "sApplyGoldBonus",
-        "GetItemDataType",
+        "ITEMSGetType",
         "UnitGetStatValueUnchecked",
         "GetOwnerUnit",
         "StatsGetCurrentStat",
         "SetStat"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2ItemTypes",
         "int32_t"
       ],
@@ -2051,12 +2051,12 @@
         "CalcDespawnTimer",
         "IsQuestItem",
         "GetItemQuality",
-        "GetItemDataType",
+        "ITEMSGetType",
         "StatsGetCurrentStat",
         "IsSocketable"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2ItemTypes",
         "int32_t"
@@ -2094,8 +2094,8 @@
         "OnItemDropped"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -2172,8 +2172,8 @@
         "FreeServerUnit"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -2210,7 +2210,7 @@
       ],
       "usedTypes": [
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2ItemFlag"
       ],
@@ -2248,9 +2248,9 @@
       ],
       "usedTypes": [
         "D2ItemsTableStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitDataItemDetailsStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t",
@@ -2323,7 +2323,7 @@
         "GetMaxSockCount",
         "GetModSeed",
         "RollSocketCount",
-        "GetItemDataType",
+        "ITEMSGetType",
         "SetStat",
         "SetUnitStat",
         "GetPlayerData",
@@ -2339,13 +2339,13 @@
         "RefreshQuantity"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2ItemGenContextStrc",
         "D2ItemsTableStrc",
         "D2ItemsTxt",
         "D2SeedStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2ItemFlag",
         "eD2ItemTypes",
@@ -2393,9 +2393,9 @@
       ],
       "usedTypes": [
         "D2ItemGenContextStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SeedStrc",
-        "D2UnitStrc *",
+        "UNIT *",
         "POINT",
         "SGAMEDATA",
         "eD2LevelId",
@@ -2446,9 +2446,9 @@
       ],
       "usedTypes": [
         "D2ItemGenContextStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "POINT",
         "SGAMEDATA",
         "eD2LevelId",
@@ -2492,9 +2492,9 @@
       ],
       "usedTypes": [
         "D2ItemGenContextStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "POINT",
         "SGAMEDATA",
         "eD2LevelId",
@@ -2552,9 +2552,9 @@
       ],
       "usedTypes": [
         "D2ItemGenContextStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "POINT",
         "SGAMEDATA",
         "eD2LevelId",
@@ -2613,9 +2613,9 @@
       ],
       "usedTypes": [
         "D2ItemGenContextStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "POINT",
         "SGAMEDATA",
         "eD2LevelId",
@@ -2683,9 +2683,9 @@
       "usedTypes": [
         "D2ItemGenContextStrc",
         "D2ItemsTxt",
-        "D2RoomStrc",
-        "D2UnitStrc",
-        "D2UnitStrc *",
+        "ROOM",
+        "UNIT",
+        "UNIT *",
         "POINT",
         "SGAMEDATA",
         "eD2ItemQuality",
@@ -2750,8 +2750,8 @@
       ],
       "usedTypes": [
         "D2ItemGenContextStrc",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "SGAMEDATA",
         "eD2ItemQuality",
         "eD2LevelId",
@@ -2833,9 +2833,9 @@
         "RefreshDurability"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint16_t",
@@ -2881,9 +2881,9 @@
       ],
       "usedTypes": [
         "D2ItemsTxt",
-        "D2RoomStrc",
-        "D2UnitStrc",
-        "D2UnitStrc *",
+        "ROOM",
+        "UNIT",
+        "UNIT *",
         "POINT",
         "SGAMEDATA",
         "int32_t",
@@ -2939,8 +2939,8 @@
       ],
       "usedTypes": [
         "D2ItemsTxt",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "POINT",
         "SGAMEDATA",
         "int32_t",
@@ -2989,9 +2989,9 @@
         "__security_check_cookie"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitDataItemDetailsStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t",
@@ -3043,8 +3043,8 @@
       ],
       "usedTypes": [
         "D2ItemGenContextStrc",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "POINT",
         "SGAMEDATA",
         "eD2ItemQuality",
@@ -3118,12 +3118,12 @@
         "D2ParsedTreasureClassStrc",
         "D2SeedStrc",
         "D2TCStackEntryStrc",
-        "D2UnitStrc",
-        "D2UnitStrc *",
+        "UNIT",
+        "UNIT *",
         "SGAMEDATA",
         "eD2ItemQuality",
         "eD2ItemTypes",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int16_t",
         "int32_t",
         "uint16_t",
@@ -3169,7 +3169,7 @@
           "Stack[0x1c]:4"
         ],
         [
-          "nItemsCountToGenerate",
+          "nMaxItems",
           "Stack[0x20]:4"
         ]
       ]
@@ -3194,8 +3194,8 @@
       "usedTypes": [
         "D2MonStatsTxt",
         "D2ParsedTreasureClassStrc",
-        "D2UnitStrc",
-        "D2UnitStrc *",
+        "UNIT",
+        "UNIT *",
         "SGAMEDATA",
         "eD2ItemQuality",
         "int32_t",
@@ -3260,7 +3260,7 @@
         "SpawnGoldPiles"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -3298,7 +3298,7 @@
         "ChangeGoldForPlayer"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t"

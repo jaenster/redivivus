@@ -15,8 +15,8 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Forward declarations
-struct D2UIMouseMsgStrc;
-struct D2UnitStrc;
+struct PARAMS;
+struct UNIT;
 
 namespace D2Client::Engine {
 
@@ -41,21 +41,21 @@ void __stdcall DrawOkCancel(int32_t nFrameNumber);
 void __stdcall LoaderDrawInsertDiscMessage();
 uint32_t __stdcall DrawIsCharScreenOkPressed();
 void __fastcall LoaderDrawInsertDiscScreen(int32_t nUnused);
-void __stdcall InputCharScreenOkDown(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall InputCharScreenOkUp(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall InputCharScreenOkForce(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InputCharScreenOkDown(struct PARAMS * pMsg);
+void __stdcall InputCharScreenOkUp(struct PARAMS * pMsg);
+void __stdcall InputCharScreenOkForce(struct PARAMS * pMsg);
 // Escape handler for the char-screen OK dialog: clears gbCharScreenOkPressed.
-void __stdcall InputCharScreenOkCancel(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InputCharScreenOkCancel(struct PARAMS * pMsg);
 void __stdcall LoaderDrawConnectionLostMessage();
 void __stdcall LoaderDrawOkCancelButtons(int32_t nOkFrame, int32_t nCancelFrame);
 void __stdcall DrawUIOkCancel();
 int IsOkOrCancelPressed();
 void __fastcall LoaderDrawConnectionLostScreen(int32_t nUnused);
-void __stdcall InputCharScreenDualButtonDown(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall InputCharScreenDualButtonUp(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall InputCharScreenDualButtonForce(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InputCharScreenDualButtonDown(struct PARAMS * pMsg);
+void __stdcall InputCharScreenDualButtonUp(struct PARAMS * pMsg);
+void __stdcall InputCharScreenDualButtonForce(struct PARAMS * pMsg);
 // Escape handler for the char-screen dual-button dialog: sets gbCharScreenCancelPressed.
-void __stdcall InputCharScreenDualButtonCancel(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InputCharScreenDualButtonCancel(struct PARAMS * pMsg);
 void __stdcall LoaderFreePopupImages();
 void __fastcall LoaderSetConnectionLostFlag(BOOL bConnectionLost);
 BOOL __stdcall LoaderRunInsertDiscPopup();
@@ -63,14 +63,14 @@ uint32_t __stdcall LoaderPopupGameLoopCallback(uint32_t nUnused);
 BOOL __stdcall UIShowPopupDialog();
 // Sets draw function mode, registers event handlers, runs game loop with custom fpGameLoopFunction, then cleans up
 BOOL __fastcall RunDrawModeGameLoop(int32_t nDrawMode);
-void __fastcall SetUnitFlag(struct D2UnitStrc * pUnit, uint16_t wFlag, BOOL bSet);
-void __fastcall SetPlayerPendingInteract(struct D2UnitStrc * pUnit, int bPendingInteract);
-int __fastcall GetPlayerQueuedSkill(struct D2UnitStrc * pUnit);
-int __fastcall GetPlayerTargetUnitType(struct D2UnitStrc * pUnit);
-int __fastcall GetPlayerTargetUnitGUID(struct D2UnitStrc * pUnit);
+void __fastcall SetUnitFlag(struct UNIT * pUnit, uint16_t wFlag, BOOL bSet);
+void __fastcall SetPlayerPendingInteract(struct UNIT * pUnit, int bPendingInteract);
+int __fastcall GetPlayerQueuedSkill(struct UNIT * pUnit);
+int __fastcall GetPlayerTargetUnitType(struct UNIT * pUnit);
+int __fastcall GetPlayerTargetUnitGUID(struct UNIT * pUnit);
 void __stdcall PreloadMonsterCofsInAdjacentRooms();
-void __fastcall UpdateUnitLightRadius(struct D2UnitStrc * pUnit, int32_t nRadiusBonus);
-void __fastcall SetUnitLightColor(struct D2UnitStrc * pUnit, int32_t dwRGB);
+void __fastcall UpdateUnitLightRadius(struct UNIT * pUnit, int32_t nRadiusBonus);
+void __fastcall SetUnitLightColor(struct UNIT * pUnit, int32_t dwRGB);
 void __fastcall CursorSetInitialized(BOOL bConnectionLost);
 #endif // D2_MODULE_D2Client
 // 2 internal functions (defined in .cpp)

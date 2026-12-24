@@ -1152,7 +1152,7 @@
       "dh": "3375d265",
       "paramStorage": [
         [
-          "szText1",
+          "szEmail",
           "ECX:4"
         ],
         [
@@ -1574,7 +1574,7 @@
       "dh": "cda5e862",
       "paramStorage": [
         [
-          "pdwOutState",
+          "pState",
           "ECX:4"
         ]
       ]
@@ -2333,7 +2333,7 @@
         "__security_check_cookie"
       ],
       "usedTypes": [
-        "D2Sha1ContextStrc",
+        "Sha1",
         "uint32_t"
       ],
       "dh": "ed6ba967",

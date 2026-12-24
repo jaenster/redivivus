@@ -15,16 +15,16 @@ namespace Drop = D2Game::ITEMS::Items::Drop;
 
 namespace {
 
-int32_t Stat(D2UnitStrc * pUnit, eD2UnitStat eStat) {
+int32_t Stat(UNIT * pUnit, eD2UnitStat eStat) {
     return StatsEx::GetUnitStat(pUnit, eStat, 0);
 }
 
-void SetStat(D2UnitStrc * pUnit, eD2UnitStat eStat, int32_t nValue) {
+void SetStat(UNIT * pUnit, eD2UnitStat eStat, int32_t nValue) {
     StatsEx::SetUnitStat(pUnit, eStat, nValue, 0);
 }
 
-bool Broken(D2UnitStrc * pItem) {
-    return CItems::CheckItemFlag(pItem, ITEMFLAG_BROKEN, __LINE__, (char *)__FILE__) != 0;
+bool Broken(UNIT * pItem) {
+    return CItems::CheckItemFlag(pItem, ITEM_FLAG_BROKEN, __LINE__, (char *)__FILE__) != 0;
 }
 
 // The shared game as a classic game for the scope's lifetime: no expansion, item format 0.
@@ -43,19 +43,19 @@ struct ClassicGame {
 };
 
 // ReduceDurability calls until the item's durability or quantity changes; the number of calls.
-int RollUntilChanged(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pItem, int nLimit = 4000) {
-    const int32_t nDur = Stat(pItem, UNITSTAT_durability);
-    const int32_t nQty = Stat(pItem, UNITSTAT_quantity);
+int RollUntilChanged(::SGAMEDATA * pGame, UNIT * pUnit, UNIT * pItem, int nLimit = 4000) {
+    const int32_t nDur = Stat(pItem, STATS_DURABILITY);
+    const int32_t nQty = Stat(pItem, STATS_QUANTITY);
     for (int i = 1; i <= nLimit; i++) {
         Drop::ReduceDurability(pGame, pUnit, pItem);
-        if (Stat(pItem, UNITSTAT_durability) != nDur || Stat(pItem, UNITSTAT_quantity) != nQty || Broken(pItem)) {
+        if (Stat(pItem, STATS_DURABILITY) != nDur || Stat(pItem, STATS_QUANTITY) != nQty || Broken(pItem)) {
             return i;
         }
     }
     return -1;
 }
 
-D2UnitStrc * Make(const char * szCode, eD2ItemQuality eQuality, int nSeed) {
+UNIT * Make(const char * szCode, eD2ItemQuality eQuality, int nSeed) {
     const int32_t nClassId = d2game_items::ClassIdOf(szCode);
     if (nClassId < 0) {
         return nullptr;
@@ -71,10 +71,10 @@ TEST_CASE("d2game items3: armour wears at 10 in 100 hits, weapons at 4, from the
     TestPlayer tPlayer(4, "I3Wear");
     REQUIRE(tPlayer.Ok());
     ::SGAMEDATA * pGame = tPlayer.pGame;
-    D2UnitStrc * pUnit = tPlayer.pUnit;
-    D2UnitStrc * pAxe = Inv::GetItemByGridOffset(pUnit->pInventory, BODYLOC_R_ARM);
+    UNIT * pUnit = tPlayer.pUnit;
+    UNIT * pAxe = Inv::INVENTORYGetBodyItemByLocation(pUnit->pInventory, INVBODYLOC_RARM);
     REQUIRE(pAxe != nullptr);
-    D2UnitStrc * pCap = d2game_items::NewItem("cap");
+    UNIT * pCap = d2game_items::NewItem("cap");
     REQUIRE(pCap != nullptr);
     D2Common::Seed::InitSeedParam666(&pUnit->sSeed, 0x1234567);
 
@@ -88,14 +88,14 @@ TEST_CASE("d2game items3: armour wears at 10 in 100 hits, weapons at 4, from the
     REQUIRE(nAxeMax > 1);
     REQUIRE(nCapMax > 1);
     for (int i = 0; i < kRolls; i++) {
-        SetStat(pAxe, UNITSTAT_durability, nAxeMax);
+        SetStat(pAxe, STATS_DURABILITY, nAxeMax);
         Drop::ReduceDurability(pGame, pUnit, pAxe);
-        const int32_t nAxe = Stat(pAxe, UNITSTAT_durability);
+        const int32_t nAxe = Stat(pAxe, STATS_DURABILITY);
         CHECK((nAxe == nAxeMax || nAxe == nAxeMax - 1));
         nAxeHits += nAxe != nAxeMax ? 1 : 0;
-        SetStat(pCap, UNITSTAT_durability, nCapMax);
+        SetStat(pCap, STATS_DURABILITY, nCapMax);
         Drop::ReduceDurability(pGame, pUnit, pCap);
-        const int32_t nCap = Stat(pCap, UNITSTAT_durability);
+        const int32_t nCap = Stat(pCap, STATS_DURABILITY);
         CHECK((nCap == nCapMax || nCap == nCapMax - 1));
         nCapHits += nCap != nCapMax ? 1 : 0;
     }
@@ -105,25 +105,25 @@ TEST_CASE("d2game items3: armour wears at 10 in 100 hits, weapons at 4, from the
     CHECK(nCapHits < kRolls * 13 / 100);
 
     // A ring is neither: nothing happens.
-    D2UnitStrc * pRing = d2game_items::NewItem("rin");
+    UNIT * pRing = d2game_items::NewItem("rin");
     REQUIRE(pRing != nullptr);
     CHECK(RollUntilChanged(pGame, pUnit, pRing, 300) == -1);
     d2game_items::FreeItem(pRing);
 
     // Armour at its last point breaks (BreakItem: broken flag, durability 0).
-    SetStat(pCap, UNITSTAT_durability, 1);
+    SetStat(pCap, STATS_DURABILITY, 1);
     CHECK(RollUntilChanged(pGame, pUnit, pCap) > 0);
     CHECK(Broken(pCap));
-    CHECK(Stat(pCap, UNITSTAT_durability) == 0);
+    CHECK(Stat(pCap, STATS_DURABILITY) == 0);
     d2game_items::FreeItem(pCap);
 
     // A weapon at its last point is not broken here: durability and quantity go to 0.
-    SetStat(pAxe, UNITSTAT_durability, 1);
+    SetStat(pAxe, STATS_DURABILITY, 1);
     CHECK(RollUntilChanged(pGame, pUnit, pAxe) > 0);
     CHECK_FALSE(Broken(pAxe));
-    CHECK(Stat(pAxe, UNITSTAT_durability) == 0);
-    CHECK(Stat(pAxe, UNITSTAT_quantity) == 0);
-    SetStat(pAxe, UNITSTAT_durability, nAxeMax);
+    CHECK(Stat(pAxe, STATS_DURABILITY) == 0);
+    CHECK(Stat(pAxe, STATS_QUANTITY) == 0);
+    SetStat(pAxe, STATS_DURABILITY, nAxeMax);
 }
 
 TEST_CASE("d2game items3: a throwing weapon at its last point gives up one of its stack instead") {
@@ -131,9 +131,9 @@ TEST_CASE("d2game items3: a throwing weapon at its last point gives up one of it
     TestPlayer tPlayer(0, "I3Throw");
     REQUIRE(tPlayer.Ok());
     ::SGAMEDATA * pGame = tPlayer.pGame;
-    D2UnitStrc * pUnit = tPlayer.pUnit;
+    UNIT * pUnit = tPlayer.pUnit;
     // The amazon's starting javelins (CharStats.txt), throwable and stackable, in the right hand.
-    D2UnitStrc * pJav = Inv::GetItemByGridOffset(pUnit->pInventory, BODYLOC_R_ARM);
+    UNIT * pJav = Inv::INVENTORYGetBodyItemByLocation(pUnit->pInventory, INVBODYLOC_RARM);
     REQUIRE(pJav != nullptr);
     REQUIRE(CItems::GetTxtItemTypesThrowable(pJav));
     REQUIRE(CItems::IsStackable(pJav));
@@ -142,23 +142,23 @@ TEST_CASE("d2game items3: a throwing weapon at its last point gives up one of it
     D2Common::Seed::InitSeedParam666(&pUnit->sSeed, 0x7654321);
 
     // Quantity 5 at durability 1: one fewer in the stack and the durability back to the maximum.
-    SetStat(pJav, UNITSTAT_quantity, 5);
-    SetStat(pJav, UNITSTAT_durability, 1);
+    SetStat(pJav, STATS_QUANTITY, 5);
+    SetStat(pJav, STATS_DURABILITY, 1);
     CHECK(RollUntilChanged(pGame, pUnit, pJav) > 0);
-    CHECK(Stat(pJav, UNITSTAT_quantity) == 4);
-    CHECK(Stat(pJav, UNITSTAT_durability) == nMax);
+    CHECK(Stat(pJav, STATS_QUANTITY) == 4);
+    CHECK(Stat(pJav, STATS_DURABILITY) == nMax);
     // The last one: durability and quantity 0.
-    SetStat(pJav, UNITSTAT_quantity, 1);
-    SetStat(pJav, UNITSTAT_durability, 1);
+    SetStat(pJav, STATS_QUANTITY, 1);
+    SetStat(pJav, STATS_DURABILITY, 1);
     CHECK(RollUntilChanged(pGame, pUnit, pJav) > 0);
-    CHECK(Stat(pJav, UNITSTAT_quantity) == 0);
-    CHECK(Stat(pJav, UNITSTAT_durability) == 0);
+    CHECK(Stat(pJav, STATS_QUANTITY) == 0);
+    CHECK(Stat(pJav, STATS_DURABILITY) == 0);
     CHECK_FALSE(Broken(pJav));
     // A classic game never wears a throwing weapon (the bExpansion test returns first).
     {
         ClassicGame tClassic(pGame);
-        SetStat(pJav, UNITSTAT_quantity, 5);
-        SetStat(pJav, UNITSTAT_durability, 1);
+        SetStat(pJav, STATS_QUANTITY, 5);
+        SetStat(pJav, STATS_DURABILITY, 1);
         CHECK(RollUntilChanged(pGame, pUnit, pJav, 400) == -1);
     }
 }
@@ -171,9 +171,9 @@ TEST_CASE("d2game items3: a normal charm is given a magic affix") {
         for (int nSeed = 0; nSeed < 4; nSeed++) {
             CAPTURE(szCode);
             CAPTURE(nSeed);
-            D2UnitStrc * pCharm = Make(szCode, QUALITY_NORMAL, nSeed);
+            UNIT * pCharm = Make(szCode, QUALITY_NORMAL, nSeed);
             REQUIRE(pCharm != nullptr);
-            CHECK(CItems::ITEMSIsA(pCharm, ITEMTYPE_Charm));
+            CHECK(CItems::ITEMSIsA(pCharm, ITEMTYPE_CHARM));
             CHECK((CItems::GetMagicPrefix(pCharm, 0) != 0 || CItems::GetMagicSuffix(pCharm, 0) != 0));
             d2game_items::FreeItem(pCharm);
         }
@@ -194,7 +194,7 @@ TEST_CASE("d2game items3: a classic game makes version-0 items and refuses expan
     const int aRows[4] = {0, 0, 1, 1};
     for (int i = 0; i < 4; i++) {
         CAPTURE(aCodes[i]);
-        D2UnitStrc * pItem = Make(aCodes[i], QUALITY_NORMAL, i);
+        UNIT * pItem = Make(aCodes[i], QUALITY_NORMAL, i);
         REQUIRE(pItem != nullptr);
         CHECK(CItems::GetItemDataItemVersion(pItem) == 0);
         CHECK(CItems::GetMagicSuffix(pItem, 0) == aRows[i]);
@@ -203,7 +203,7 @@ TEST_CASE("d2game items3: a classic game makes version-0 items and refuses expan
 
     // A classic weapon: version 0 and one of the qualities RollItemQuality can give.
     for (int nSeed = 0; nSeed < 8; nSeed++) {
-        D2UnitStrc * pAxe = Make("hax", QUALITY_INVALID, nSeed);
+        UNIT * pAxe = Make("hax", QUALITY_INVALID, nSeed);
         REQUIRE(pAxe != nullptr);
         CHECK(CItems::GetItemDataItemVersion(pAxe) == 0);
         const int nQuality = CItems::GetItemQuality(pAxe);
@@ -224,7 +224,7 @@ TEST_CASE("d2game items3: a classic unique hand axe is The Gnasher, uniqueitems.
     pGame->fUniqueSpawn[0] &= ~1u;
     {
         ClassicGame tClassic(pGame);
-        D2UnitStrc * pAxe = Make("hax", QUALITY_UNIQUE, 3);
+        UNIT * pAxe = Make("hax", QUALITY_UNIQUE, 3);
         REQUIRE(pAxe != nullptr);
         CHECK(CItems::GetItemQuality(pAxe) == QUALITY_UNIQUE);
         CHECK(CItems::GetItemDataFileIndex(pAxe) == 0);

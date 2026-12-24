@@ -99,9 +99,9 @@
       ],
       "usedTypes": [
         "D2ItemsTxt",
-        "D2RoomStrc",
-        "D2RoomStrc *",
-        "D2UnitStrc",
+        "ROOM",
+        "ROOM *",
+        "UNIT",
         "int32_t",
         "uint32_t",
         "uint8_t"

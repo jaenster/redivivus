@@ -218,8 +218,8 @@ TEST_CASE("d2common: the item affix and gem tables give their rows in range only
     CHECK(IT::RareAffixesGetLine(0) == nullptr);
     CHECK(IT::RareAffixesGetLine(-1) == nullptr);
     CHECK(IT::RareAffixesGetLine(pRare->nSize + 1) == nullptr);
-    CHECK(IT::RareAffixesGetLine(1) == pRare->pTable);
-    CHECK(IT::RareAffixesGetLine(pRare->nSize) == pRare->pTable + pRare->nSize - 1);
+    CHECK(IT::RareAffixesGetLine(1) == pRare->ptItemMods);
+    CHECK(IT::RareAffixesGetLine(pRare->nSize) == pRare->ptItemMods + pRare->nSize - 1);
 
     // lowqualityitems.txt: Crude, Cracked, Damaged, Low Quality.
     D2LowQualityItemsTableStrc * pLow = IT::LowQualityItemsGetTableInfo();
@@ -242,7 +242,7 @@ TEST_CASE("d2common: the item affix and gem tables give their rows in range only
     const int nBooks = IT::BooksGetTableInfo()->nSize;
     CHECK(IT::BooksGetLine(-1) == nullptr);
     CHECK(IT::BooksGetLine(nBooks) == nullptr);
-    CHECK(IT::BooksGetLine(0) == IT::BooksGetTableInfo()->pTable);
+    CHECK(IT::BooksGetLine(0) == IT::BooksGetTableInfo()->ptItemMods);
 
     void * pRatio = IT::GetItemRatioDataTables();
     REQUIRE(pRatio != nullptr);
@@ -268,7 +268,7 @@ TEST_CASE("d2common: monitempercent rows in range and hirelings below id 256") {
 // past the end, grows the table (zeroing the rows between) and the count. The table is put back.
 TEST_CASE("d2common: runeword records are read and copied in place or past the end") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2RunesTxtTableStrc & tRunes = IT::nTxtRunesSize;
+    D2RunesTxtTableStrc & tRunes = IT::sgtRuneWordsTblDesc;
     const int nRunes = tRunes.nSize;
     REQUIRE(nRunes > 3);
     CHECK(IT::GetRunewordTxtRecord(1) == tRunes.pTable + 1);

@@ -59,7 +59,7 @@ public:
     bool Ok() const { return mpMove->Moved() && d2game_quests_a1::LevelOf(mpPlayer) == meLevel; }
 
 private:
-    D2UnitStrc * mpPlayer;
+    UNIT * mpPlayer;
     eD2LevelId meLevel;
     d2game_quests_a1::ScopedMove * mpMove = nullptr;
 };
@@ -85,7 +85,7 @@ TEST_CASE("quests: A2Q2 losing the last staff piece in single player sets status
 
     pBlock->bHasViperAmulet = true;
     pBlock->nMsfCount = 1;
-    D2UnitStrc * pItem = d2game_items::NewItem("msf");
+    UNIT * pItem = d2game_items::NewItem("msf");
     REQUIRE(pItem != nullptr);
     D2QuestArgStrc tArg = d2game_quests_a2::MakeArg(pGame, 9, tPlayer.pUnit, pItem);
     A2Q2::PlayerDroppedWithQuestItemCallback(pQuest, &tArg);
@@ -117,7 +117,7 @@ TEST_CASE("quests: A2Q2 a piece picked up inside Act II gives the same journal s
 
     // In the quest's act the staff-state check runs (its result unused); vip before Step0x03 -> 6,
     // after -> 2, also with the staff Completed.
-    D2UnitStrc * pItem = d2game_items::NewItem("vip");
+    UNIT * pItem = d2game_items::NewItem("vip");
     REQUIRE(pItem != nullptr);
     D2QuestArgStrc tArg = d2game_quests_a2::MakeArg(pGame, 4, tPlayer.pUnit, pItem);
     pQuest->nStateFlagPrev = 0x22;
@@ -148,7 +148,7 @@ TEST_CASE("quests: A2Q7 Tyrael's spawn spot is found in Lut Gholein only while t
     REQUIRE(d2game_quests_a2::Act2Spot(pGame, LEVEL_LutGholein, tSpot));
 
     POINT tPoint = {0, 0};
-    D2RoomStrc * pRoom = nullptr;
+    ROOM * pRoom = nullptr;
     pTombsBlock->bPortalSpawnInProgress = 0;
     CHECK(A2Q7::GetTyraelSpawnCoords(pGame, &tPoint, &pRoom) == 0);
     CHECK(pRoom == nullptr);
@@ -157,7 +157,7 @@ TEST_CASE("quests: A2Q7 Tyrael's spawn spot is found in Lut Gholein only while t
     // spot searched from the caller's point, and the point overwritten with the preset's coords.
     int32_t nSpawnX = 0;
     int32_t nSpawnY = 0;
-    D2RoomStrc * pPreset = D2Common::DUNGEON::Dungeon::SpawnUnit(pGame->pAct[1], LEVEL_LutGholein, 0xc, (int *)&nSpawnX, (int *)&nSpawnY, 3);
+    ROOM * pPreset = D2Common::DUNGEON::Dungeon::SpawnUnit(pGame->pAct[1], LEVEL_LutGholein, 0xc, (int *)&nSpawnX, (int *)&nSpawnY, 3);
     REQUIRE(pPreset != nullptr);
     tPoint.x = nSpawnX;
     tPoint.y = nSpawnY;

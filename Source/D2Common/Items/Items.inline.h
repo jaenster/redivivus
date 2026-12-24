@@ -30,8 +30,8 @@
 namespace D2Common::ITEMS::Items {
 
 // GetItemsTxtWidthAndHeight (006286c0) as the game inlines it: SetSocketCount 0062be00.
-static inline void ITEM_GetItemsTxt_nWidthAndHeightInline(D2UnitStrc * pUnit, uint8_t * pWidth, uint8_t * pHeight) {
-    if (!(pUnit && pUnit->eUnitType == UNIT_ITEM)) {
+static inline void ITEM_GetItemsTxt_nWidthAndHeightInline(UNIT * pUnit, uint8_t * pWidth, uint8_t * pHeight) {
+    if (!(pUnit && pUnit->eType == UNIT_ITEM)) {
       return;
     }
 
@@ -45,9 +45,9 @@ static inline void ITEM_GetItemsTxt_nWidthAndHeightInline(D2UnitStrc * pUnit, ui
     *pHeight = pItemsTxt->bInvHeight;
 }
 
-static D2_FORCEINLINE eD2ItemFlag ITEM_GetItemData_eD2ItemFlagInline(D2UnitStrc * pUnit) {
-    if (pUnit && pUnit->eUnitType == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
-      return pUnit->pUnitData.pUnitDataItem->dwItemFlags;
+static D2_FORCEINLINE eD2ItemFlag ITEM_GetItemData_eD2ItemFlagInline(UNIT * pUnit) {
+    if (pUnit && pUnit->eType == UNIT_ITEM && pUnit->uTypeData.pUnitDataItem) {
+      return pUnit->uTypeData.pUnitDataItem->dwItemFlags;
     }
 
     return 0;
@@ -55,16 +55,16 @@ static D2_FORCEINLINE eD2ItemFlag ITEM_GetItemData_eD2ItemFlagInline(D2UnitStrc 
 
 // An item-data flag test as the game inlines it: CalcTransactionCost 0062efb0 reads the
 // flags without a null check on the unit.
-static inline uint32_t ITEM_CheckItemDataFlagInline(D2UnitStrc * pItem, eD2ItemFlag eItemFlag) {
-    if (pItem->eUnitType == UNIT_ITEM && pItem->pUnitData.pUnitDataItem) {
-      return pItem->pUnitData.pUnitDataItem->dwItemFlags & eItemFlag;
+static inline uint32_t ITEM_CheckItemDataFlagInline(UNIT * pItem, eD2ItemFlag eItemFlag) {
+    if (pItem->eType == UNIT_ITEM && pItem->uTypeData.pUnitDataItem) {
+      return pItem->uTypeData.pUnitDataItem->dwItemFlags & eItemFlag;
     }
 
     return 0;
 }
 
 static inline D2ItemStatCostTxt * TXT_ItemStatCost_GetLineInline(eD2UnitStat eUnitStat) {
-    if ((int)eUnitStat >= 0 && (int)eUnitStat < sgptDataTable->nTxtItemStatCostSize) {
+    if ((int)eUnitStat >= 0 && (int)eUnitStat < sgptDataTable->nNumStats) {
       return sgptDataTable->pTxtItemStatCost + eUnitStat;
     }
 
@@ -75,7 +75,7 @@ static inline D2ItemStatCostTxt * TXT_ItemStatCost_GetLineInline(eD2UnitStat eUn
 // its own bounds-test order (the asm tells the three apart). The reader halts, so VC8 refuses a
 // plain inline there.
 static D2_FORCEINLINE D2ItemStatCostTxt * ITEMS_GetStatCostRecordInline(eD2UnitStat eUnitStat) {
-    if ((int)eUnitStat < sgptDataTable->nTxtItemStatCostSize && (int)eUnitStat >= 0) {
+    if ((int)eUnitStat < sgptDataTable->nNumStats && (int)eUnitStat >= 0) {
       return sgptDataTable->pTxtItemStatCost + eUnitStat;
     }
 
@@ -83,7 +83,7 @@ static D2_FORCEINLINE D2ItemStatCostTxt * ITEMS_GetStatCostRecordInline(eD2UnitS
 }
 
 static D2_FORCEINLINE D2ItemStatCostTxt * ITEMS_GetItemStatCostTxtInline(eD2UnitStat eUnitStat) {
-    if ((int)eUnitStat < 0 || (int)eUnitStat >= sgptDataTable->nTxtItemStatCostSize) {
+    if ((int)eUnitStat < 0 || (int)eUnitStat >= sgptDataTable->nNumStats) {
       return nullptr;
     }
 
@@ -95,15 +95,15 @@ static inline uint32_t BitManipReadInline(D2BitBufferStrc * pBitBuffer, int32_t 
     return Fog::BitBuffer::ReadUnsigned(pBitBuffer, nBits);
 }
 
-static inline void SetMagixPrefixInline(D2UnitStrc * pUnit, int32_t wMagicPrefix, int32_t nIndex) {
-    if (pUnit && pUnit->eUnitType == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
-      pUnit->pUnitData.pUnitDataItem->wMagicPrefix[nIndex] = wMagicPrefix;
+static inline void SetMagixPrefixInline(UNIT * pUnit, int32_t wMagicPrefix, int32_t nIndex) {
+    if (pUnit && pUnit->eType == UNIT_ITEM && pUnit->uTypeData.pUnitDataItem) {
+      pUnit->uTypeData.pUnitDataItem->wMagicPrefix[nIndex] = wMagicPrefix;
     }
 }
 
 // Whether an item lies on the floor (on the ground or still dropping).
-static inline BOOL ITEMS_IsOnGroundInline(D2UnitStrc * pItem) {
-    if (pItem && (pItem->eAnimMode.eItemMode == Ground || pItem->eAnimMode.eItemMode == Dropped)) {
+static inline BOOL ITEMS_IsOnGroundInline(UNIT * pItem) {
+    if (pItem && (pItem->eAnimMode.eItemMode == ITEM_MODE_GROUND || pItem->eAnimMode.eItemMode == ITEM_MODE_FLIPPY)) {
       return TRUE;
     }
 

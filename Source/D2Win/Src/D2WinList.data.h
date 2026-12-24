@@ -16,4 +16,4 @@
 // Forward declarations
 struct DC6;
 
-extern DC6 * gpPentSpinCursorDC6;
+extern DC6 * sghPentagram;

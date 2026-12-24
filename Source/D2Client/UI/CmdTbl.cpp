@@ -333,293 +333,293 @@ static int gaKeyBindingsDefault[285] = {
     -0x10000,
     0x0
 }; D2_STATIC_GUARD(gaKeyBindingsDefault, "gaKeyBindingsDefault");
-D2CmdBindingStrc gaCmdBindings[57] = {
+D2CmdBindingStrc sgtKeyFunctions[57] = {
     {
         /* .pfnHandler = */ &D2Client::CmdToggleCharScreen,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::CmdToggleInventory,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::CmdTogglePartyScreen,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::CmdToggleMsgLog,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::CmdToggleQuestLog,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::CmdToggleChatBox,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x1
     },
     {
         /* .pfnHandler = */ &D2Client::UI::ui::ToggleHelpScreen,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::CmdToggleAutomap,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::CmdAutomapCenterOnPlayer2,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::CmdAutomapCycleFade,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::CmdAutomapToggleParty,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::CmdAutomapTogglePartyNames,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::CmdToggleSkillTree,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::CmdToggleSkillSelect,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::CmdActivateSkillSlotF1,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::CmdActivateSkillSlotF2,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::CmdActivateSkillSlotF3,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::CmdActivateSkillSlotF4,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::CmdActivateSkillSlotF5,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::CmdActivateSkillSlotF6,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::CmdActivateSkillSlotF7,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::CmdActivateSkillSlotF8,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::UI::ui::ToggleBeltRows,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x1
     },
     {
         /* .pfnHandler = */ &D2Client::UI::Panel::CmdUseBeltSlot1Thunk,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::UI::Panel::CmdUseBeltSlot2Thunk,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::UI::Panel::CmdUseBeltSlot3Thunk,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::UI::Panel::CmdUseBeltSlot4Thunk,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::D2GSSendShortWalkThunk,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x1
     },
     {
         /* .pfnHandler = */ &D2Client::GAME::Msg::SendPacket0x3f0x1a,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x1
     },
     {
         /* .pfnHandler = */ &D2Client::D2GSSendShortWalkToEntityThunk,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x1
     },
     {
         /* .pfnHandler = */ &D2Client::D2GSSendShortRunThunk,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x1
     },
     {
         /* .pfnHandler = */ &D2Client::D2GSSendShortRunToEntityThunk,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x1
     },
     {
         /* .pfnHandler = */ &D2Client::D2GSSendShortLeftSkillOnLocThunk,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x1
     },
     {
         /* .pfnHandler = */ &D2Client::D2GSSendShortLeftSkillOnEntityThunk,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x1
     },
     {
         /* .pfnHandler = */ &D2Client::UI::CmdTbl::ToggleRunMode,
-        /* .pfnAltHandler = */ &D2Client::CmdStopRun,
+        /* .FKeyLift = */ &D2Client::CmdStopRun,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::UI::CmdTbl::ToggleAlwaysRun,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::UI::CmdTbl::SetClickModifier,
-        /* .pfnAltHandler = */ &D2Client::CmdClearClickModifier,
+        /* .FKeyLift = */ &D2Client::CmdClearClickModifier,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::CmdSetHoldAlt,
-        /* .pfnAltHandler = */ &D2Client::CmdReleaseHoldAltAndClearSelection,
+        /* .FKeyLift = */ &D2Client::CmdReleaseHoldAltAndClearSelection,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::GAME::Game::CheckAutomapCenterOnLoadThunk,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::UI::CmdTbl::CyclePrevSkill,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::UI::CmdTbl::CycleNextSkill,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::UI::Text::ClearChatMessagesThunk,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x1
     },
     {
         /* .pfnHandler = */ nullptr,
-        /* .pfnAltHandler = */ &D2Win::Src::D2WinMain::TakeScreenshot,
+        /* .FKeyLift = */ &D2Win::Src::D2WinMain::TakeScreenshot,
         /* .nHasParam = */ 0x1
     },
     {
         /* .pfnHandler = */ &D2Client::UI::Hireables::ToggleHirelingIconsVisibility,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::UI::CmdTbl::SwapWeaponSet,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x1
     },
     {
         /* .pfnHandler = */ &D2Client::CmdAutomapToggleLeft,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x1
     },
     {
         /* .pfnHandler = */ &D2Client::CmdActivateSkillSlotF9,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::CmdActivateSkillSlotF10,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::CmdActivateSkillSlotF11,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::CmdActivateSkillSlotF12,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::CmdActivateSkillSlotF13,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::CmdActivateSkillSlotF14,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::CmdActivateSkillSlotF15,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::CmdActivateSkillSlotF16,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::UI::CmdTbl::ToggleMercInventory,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     },
     {
         /* .pfnHandler = */ &D2Client::D2GSSendShortLeftSkillOnLocExThunk,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x1
     },
     {
         /* .pfnHandler = */ &D2Client::UI::CmdTbl::ShowEscMenu,
-        /* .pfnAltHandler = */ nullptr,
+        /* .FKeyLift = */ nullptr,
         /* .nHasParam = */ 0x0
     }
-}; D2_GLOBAL_GUARD(gaCmdBindings, "gaCmdBindings");
+}; D2_GLOBAL_GUARD(sgtKeyFunctions, "sgtKeyFunctions");
 static D2CmdBindingStrc gaCmdHandlerTable[57] = { {} }; D2_STATIC_GUARD(gaCmdHandlerTable, "gaCmdHandlerTable");
 static D2CmdBindingStrc gnCmdTableMax[57] = { {} }; D2_STATIC_GUARD(gnCmdTableMax, "gnCmdTableMax");
 static D2UIFlagInitStrc gsUICmdTblFlagInit[4] = {
@@ -644,17 +644,17 @@ static D2UIFlagInitStrc gsUICmdTblFlagInit[4] = {
         /* .pfHandler = */ &D2Client::UI::CmdTbl::InputDispatchKeyCommand
     }
 }; D2_STATIC_GUARD(gsUICmdTblFlagInit, "gsUICmdTblFlagInit");
-static pfnVoidNoArgCallback gpfnMouseLeftButtonHandler = (pfnVoidNoArgCallback)0; D2_STATIC_GUARD(gpfnMouseLeftButtonHandler, "gpfnMouseLeftButtonHandler");
-static pfnVoidNoArgCallback gpfnMouseRightButtonHandler = (pfnVoidNoArgCallback)0; D2_STATIC_GUARD(gpfnMouseRightButtonHandler, "gpfnMouseRightButtonHandler");
+static pfnVoidNoArgCallback sgpfnMouse3DownFn = (pfnVoidNoArgCallback)0; D2_STATIC_GUARD(sgpfnMouse3DownFn, "sgpfnMouse3DownFn");
+static pfnVoidNoArgCallback sgpfnMouse4LiftFn = (pfnVoidNoArgCallback)0; D2_STATIC_GUARD(sgpfnMouse4LiftFn, "sgpfnMouse4LiftFn");
 static D2KeyBindStrc gaKeyBindingsBackup[114] = {}; D2_STATIC_GUARD(gaKeyBindingsBackup, "gaKeyBindingsBackup");
-static pfnVoidNoArgCallback gpfnMouseMiddleButtonHandler = (pfnVoidNoArgCallback)0; D2_STATIC_GUARD(gpfnMouseMiddleButtonHandler, "gpfnMouseMiddleButtonHandler");
-static D2KeyBindStrc g_KeyBindingsTable[114] = {}; D2_STATIC_GUARD(g_KeyBindingsTable, "g_KeyBindingsTable");
-static pfnVoidNoArgCallback gpfnScrollUpButtonHandler = (pfnVoidNoArgCallback)0; D2_STATIC_GUARD(gpfnScrollUpButtonHandler, "gpfnScrollUpButtonHandler");
-static pfnVoidNoArgCallback gpfnScrollDownButtonHandler = (pfnVoidNoArgCallback)0; D2_STATIC_GUARD(gpfnScrollDownButtonHandler, "gpfnScrollDownButtonHandler");
+static pfnVoidNoArgCallback sgpfnMouse5LiftFn = (pfnVoidNoArgCallback)0; D2_STATIC_GUARD(sgpfnMouse5LiftFn, "sgpfnMouse5LiftFn");
+static D2KeyBindStrc sgCurrCmdMapping[114] = {}; D2_STATIC_GUARD(sgCurrCmdMapping, "sgCurrCmdMapping");
+static pfnVoidNoArgCallback sgpfnMouseWheelUpFn = (pfnVoidNoArgCallback)0; D2_STATIC_GUARD(sgpfnMouseWheelUpFn, "sgpfnMouseWheelUpFn");
+static pfnVoidNoArgCallback sgpfnMouseWheelDownFn = (pfnVoidNoArgCallback)0; D2_STATIC_GUARD(sgpfnMouseWheelDownFn, "sgpfnMouseWheelDownFn");
 static pfnVoidNoArgCallback gpKeyBindingsTableEnd = (pfnVoidNoArgCallback)0; D2_STATIC_GUARD(gpKeyBindingsTableEnd, "gpKeyBindingsTableEnd");
-static pfnVoidNoArgCallback gpfnMouseLeftButtonAltHandler = (pfnVoidNoArgCallback)0; D2_STATIC_GUARD(gpfnMouseLeftButtonAltHandler, "gpfnMouseLeftButtonAltHandler");
-static pfnVoidNoArgCallback gpfnMouseRightButtonAltHandler = (pfnVoidNoArgCallback)0; D2_STATIC_GUARD(gpfnMouseRightButtonAltHandler, "gpfnMouseRightButtonAltHandler");
-static pfnVoidNoArgCallback gpfnMouseMiddleButtonAltHandler = (pfnVoidNoArgCallback)0; D2_STATIC_GUARD(gpfnMouseMiddleButtonAltHandler, "gpfnMouseMiddleButtonAltHandler");
+static pfnVoidNoArgCallback sgpfnMouse3LiftFn = (pfnVoidNoArgCallback)0; D2_STATIC_GUARD(sgpfnMouse3LiftFn, "sgpfnMouse3LiftFn");
+static pfnVoidNoArgCallback sgpfnMouse5DownFn = (pfnVoidNoArgCallback)0; D2_STATIC_GUARD(sgpfnMouse5DownFn, "sgpfnMouse5DownFn");
+static pfnVoidNoArgCallback sgpfnMouse4DownFn = (pfnVoidNoArgCallback)0; D2_STATIC_GUARD(sgpfnMouse4DownFn, "sgpfnMouse4DownFn");
 static unsigned int gbKeyBindingsEnabled = {}; D2_STATIC_GUARD(gbKeyBindingsEnabled, "gbKeyBindingsEnabled");
 static uint16_t gwKeyNameBuffer[4] = {}; D2_STATIC_GUARD(gwKeyNameBuffer, "gwKeyNameBuffer");
 static unsigned int gbKeyConfigModeActive = {}; D2_STATIC_GUARD(gbKeyConfigModeActive, "gbKeyConfigModeActive");
@@ -664,7 +664,7 @@ namespace D2Client::UI::CmdTbl {
 // 1.14d mac: 000a0c45
 void __stdcall ToggleRunMode() {
     GAME::Game::SetRunKeyDown(1);
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pUnit = UNIT::Player::GetPlayerUnitUI();
     if (!pUnit) {
       return;
     }
@@ -675,16 +675,16 @@ void __stdcall ToggleRunMode() {
     }
 
     uint32_t bIsDead = UNIT::Player::IsPlayerDead();
-    if (!(!bIsDead && UnitGetType(pUnit) == UNIT_PLAYER && UnitGetMode(pUnit) == Walk)) {
+    if (!(!bIsDead && UnitGetType(pUnit) == UNIT_PLAYER && UnitGetMode(pUnit) == PMODE_WALK)) {
       return;
     }
 
-    int nStamina = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_stamina, 0);
+    int nStamina = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_STAMINA, 0);
     if (!nStamina) {
       return;
     }
 
-    UNIT::UnitMode::SetAnimMode(pUnit, eD2PlayerAnimMode_ns::Run);
+    UNIT::UnitMode::SetAnimMode(pUnit, PMODE_RUN);
     GAME::Msg::D2GSSendCmd(0x53);
 }
 
@@ -798,125 +798,125 @@ void __stdcall ToggleMercInventory() {
 
 // 1.14d mac: 000a0fcb
 void __stdcall InvokeMouseLeftButtonHandler() {
-    if (!gpfnMouseLeftButtonHandler) {
+    if (!sgpfnMouse3DownFn) {
       return;
     }
 
-    BOOL bIsBadPtr = IsBadCodePtr((FARPROC)gpfnMouseLeftButtonHandler);
+    BOOL bIsBadPtr = IsBadCodePtr((FARPROC)sgpfnMouse3DownFn);
     if (bIsBadPtr) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x339);
       exit(-1);
     }
 
-    (*gpfnMouseLeftButtonHandler)();
+    (*sgpfnMouse3DownFn)();
 }
 
 // 1.14d mac: 000a1020
 void __stdcall InvokeCallback0x1144() {
-    if (!gpfnMouseLeftButtonAltHandler) {
+    if (!sgpfnMouse3LiftFn) {
       return;
     }
 
-    BOOL bIsBadPtr = IsBadCodePtr((FARPROC)gpfnMouseLeftButtonAltHandler);
+    BOOL bIsBadPtr = IsBadCodePtr((FARPROC)sgpfnMouse3LiftFn);
     if (bIsBadPtr) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x345);
       exit(-1);
     }
 
-    (*gpfnMouseLeftButtonAltHandler)();
+    (*sgpfnMouse3LiftFn)();
 }
 
 // 1.14d mac: 000a1075
 void __stdcall InvokeCallback0x1152() {
-    if (!gpfnMouseMiddleButtonAltHandler) {
+    if (!sgpfnMouse4DownFn) {
       return;
     }
 
-    BOOL bIsBadPtr = IsBadCodePtr((FARPROC)gpfnMouseMiddleButtonAltHandler);
+    BOOL bIsBadPtr = IsBadCodePtr((FARPROC)sgpfnMouse4DownFn);
     if (bIsBadPtr) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x350);
       exit(-1);
     }
 
-    (*gpfnMouseMiddleButtonAltHandler)();
+    (*sgpfnMouse4DownFn)();
 }
 
 // 1.14d mac: 000a10ca
 void __stdcall InvokeMouseRightButtonHandler() {
-    if (!gpfnMouseRightButtonHandler) {
+    if (!sgpfnMouse4LiftFn) {
       return;
     }
 
-    BOOL bIsBadPtr = IsBadCodePtr((FARPROC)gpfnMouseRightButtonHandler);
+    BOOL bIsBadPtr = IsBadCodePtr((FARPROC)sgpfnMouse4LiftFn);
     if (bIsBadPtr) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x35d);
       exit(-1);
     }
 
-    (*gpfnMouseRightButtonHandler)();
+    (*sgpfnMouse4LiftFn)();
 }
 
 // 1.14d mac: 000a111f
 void __stdcall InvokeCallback0x1148() {
-    if (!gpfnMouseRightButtonAltHandler) {
+    if (!sgpfnMouse5DownFn) {
       return;
     }
 
-    BOOL bIsBadPtr = IsBadCodePtr((FARPROC)gpfnMouseRightButtonAltHandler);
+    BOOL bIsBadPtr = IsBadCodePtr((FARPROC)sgpfnMouse5DownFn);
     if (bIsBadPtr) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x369);
       exit(-1);
     }
 
-    (*gpfnMouseRightButtonAltHandler)();
+    (*sgpfnMouse5DownFn)();
 }
 
 // 1.14d mac: 000a1174
 void __stdcall InvokeMouseMiddleButtonHandler() {
-    if (!gpfnMouseMiddleButtonHandler) {
+    if (!sgpfnMouse5LiftFn) {
       return;
     }
 
-    BOOL bIsBadPtr = IsBadCodePtr((FARPROC)gpfnMouseMiddleButtonHandler);
+    BOOL bIsBadPtr = IsBadCodePtr((FARPROC)sgpfnMouse5LiftFn);
     if (bIsBadPtr) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x375);
       exit(-1);
     }
 
-    (*gpfnMouseMiddleButtonHandler)();
+    (*sgpfnMouse5LiftFn)();
 }
 
 // 1.14d mac: 000a11c9
 void __fastcall InvokeCallbackByParam(int32_t nScrollDirection) {
     BOOL bIsBadPtr;
     if (nScrollDirection > 0) {
-      if (!gpfnScrollUpButtonHandler) {
+      if (!sgpfnMouseWheelUpFn) {
         return;
       }
 
-      /* FARPROC lpfn for IsBadCodePtr */ bIsBadPtr = IsBadCodePtr((FARPROC)gpfnScrollUpButtonHandler);
+      /* FARPROC lpfn for IsBadCodePtr */ bIsBadPtr = IsBadCodePtr((FARPROC)sgpfnMouseWheelUpFn);
       if (bIsBadPtr) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 899);
         exit(-1);
       }
 
-      (*gpfnScrollUpButtonHandler)();
+      (*sgpfnMouseWheelUpFn)();
       return;
     } else {
       if (nScrollDirection >= 0) {
         return;
       }
-      if (!gpfnScrollDownButtonHandler) {
+      if (!sgpfnMouseWheelDownFn) {
         return;
       }
 
-      /* FARPROC lpfn for IsBadCodePtr */ bIsBadPtr = IsBadCodePtr((FARPROC)gpfnScrollDownButtonHandler);
+      /* FARPROC lpfn for IsBadCodePtr */ bIsBadPtr = IsBadCodePtr((FARPROC)sgpfnMouseWheelDownFn);
       if (bIsBadPtr) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x38b);
         exit(-1);
       }
 
-      (*gpfnScrollDownButtonHandler)();
+      (*sgpfnMouseWheelDownFn)();
       return;
     }
 }
@@ -926,7 +926,7 @@ static inline BOOL sCheckMouseButtonBinding(int32_t nCmdIndex, uint16_t nMouseBu
     switch (nMouseButton) {
       case 0x103:
       case 0x104:
-        if (gaCmdBindings[nCmdIndex].pfnAltHandler) {
+        if (sgtKeyFunctions[nCmdIndex].FKeyLift) {
           if (pErrorCode) {
             *pErrorCode = 0xf8a;
           }
@@ -940,10 +940,10 @@ static inline BOOL sCheckMouseButtonBinding(int32_t nCmdIndex, uint16_t nMouseBu
 }
 
 int32_t SortCompareInts(D2KeyBindStrc * pA, D2KeyBindStrc * pB) {
-    if (pA->nCmdIndex < pB->nCmdIndex) {
+    if (pA->eCmd < pB->eCmd) {
       return -1;
     }
-    if (pA->nCmdIndex > pB->nCmdIndex) {
+    if (pA->eCmd > pB->eCmd) {
       return 1;
     }
     if (pA->nSlot) {
@@ -956,54 +956,54 @@ int32_t SortCompareInts(D2KeyBindStrc * pA, D2KeyBindStrc * pB) {
 // Rebuilds derived mouse button bindings (0x100-0x104) from command table. Scans all key bindings and populates gKeyBindingTable slots for left/right/middle/scroll/forward mouse buttons. Invalidates bindings (sets 0xFFFF) if command has no handler or conflicts with mouse-specific restrictions.
 // 1.14d mac: 000a1800
 void __stdcall RebuildDerivedBindings() {
-    gpfnScrollUpButtonHandler = 0;
-    gpfnScrollDownButtonHandler = 0;
-    gpfnMouseLeftButtonHandler = 0;
-    gpfnMouseLeftButtonAltHandler = 0;
-    gpfnMouseMiddleButtonAltHandler = 0;
-    gpfnMouseRightButtonHandler = 0;
-    gpfnMouseRightButtonAltHandler = 0;
-    gpfnMouseMiddleButtonHandler = 0;
-    for (int i = 0; i < (int)(sizeof(g_KeyBindingsTable) / sizeof(g_KeyBindingsTable[0])); i++) {
-      if (g_KeyBindingsTable[i].wKeyCode > 0xdf && g_KeyBindingsTable[i].nCmdIndex < 0x39) {
-        switch (g_KeyBindingsTable[i].wKeyCode) {
+    sgpfnMouseWheelUpFn = 0;
+    sgpfnMouseWheelDownFn = 0;
+    sgpfnMouse3DownFn = 0;
+    sgpfnMouse3LiftFn = 0;
+    sgpfnMouse4DownFn = 0;
+    sgpfnMouse4LiftFn = 0;
+    sgpfnMouse5DownFn = 0;
+    sgpfnMouse5LiftFn = 0;
+    for (int i = 0; i < (int)(sizeof(sgCurrCmdMapping) / sizeof(sgCurrCmdMapping[0])); i++) {
+      if (sgCurrCmdMapping[i].wKeyCode > 0xdf && sgCurrCmdMapping[i].eCmd < 0x39) {
+        switch (sgCurrCmdMapping[i].wKeyCode) {
           case 0x100:
-            if (sCheckMouseButtonBinding(g_KeyBindingsTable[i].nCmdIndex, g_KeyBindingsTable[i].wKeyCode, nullptr)) {
-              gpfnMouseLeftButtonHandler = gaCmdBindings[g_KeyBindingsTable[i].nCmdIndex].pfnHandler;
-              gpfnMouseLeftButtonAltHandler = gaCmdBindings[g_KeyBindingsTable[i].nCmdIndex].pfnAltHandler;
+            if (sCheckMouseButtonBinding(sgCurrCmdMapping[i].eCmd, sgCurrCmdMapping[i].wKeyCode, nullptr)) {
+              sgpfnMouse3DownFn = sgtKeyFunctions[sgCurrCmdMapping[i].eCmd].FKeyDown;
+              sgpfnMouse3LiftFn = sgtKeyFunctions[sgCurrCmdMapping[i].eCmd].FKeyLift;
               break;
             }
-            g_KeyBindingsTable[i].wKeyCode = 0xffff;
+            sgCurrCmdMapping[i].wKeyCode = 0xffff;
             break;
           case 0x101:
-            if (sCheckMouseButtonBinding(g_KeyBindingsTable[i].nCmdIndex, g_KeyBindingsTable[i].wKeyCode, nullptr)) {
-              gpfnMouseMiddleButtonAltHandler = gaCmdBindings[g_KeyBindingsTable[i].nCmdIndex].pfnHandler;
-              gpfnMouseRightButtonHandler = gaCmdBindings[g_KeyBindingsTable[i].nCmdIndex].pfnAltHandler;
+            if (sCheckMouseButtonBinding(sgCurrCmdMapping[i].eCmd, sgCurrCmdMapping[i].wKeyCode, nullptr)) {
+              sgpfnMouse4DownFn = sgtKeyFunctions[sgCurrCmdMapping[i].eCmd].FKeyDown;
+              sgpfnMouse4LiftFn = sgtKeyFunctions[sgCurrCmdMapping[i].eCmd].FKeyLift;
               break;
             }
-            g_KeyBindingsTable[i].wKeyCode = 0xffff;
+            sgCurrCmdMapping[i].wKeyCode = 0xffff;
             break;
           case 0x102:
-            if (sCheckMouseButtonBinding(g_KeyBindingsTable[i].nCmdIndex, g_KeyBindingsTable[i].wKeyCode, nullptr)) {
-              gpfnMouseRightButtonAltHandler = gaCmdBindings[g_KeyBindingsTable[i].nCmdIndex].pfnHandler;
-              gpfnMouseMiddleButtonHandler = gaCmdBindings[g_KeyBindingsTable[i].nCmdIndex].pfnAltHandler;
+            if (sCheckMouseButtonBinding(sgCurrCmdMapping[i].eCmd, sgCurrCmdMapping[i].wKeyCode, nullptr)) {
+              sgpfnMouse5DownFn = sgtKeyFunctions[sgCurrCmdMapping[i].eCmd].FKeyDown;
+              sgpfnMouse5LiftFn = sgtKeyFunctions[sgCurrCmdMapping[i].eCmd].FKeyLift;
               break;
             }
-            g_KeyBindingsTable[i].wKeyCode = 0xffff;
+            sgCurrCmdMapping[i].wKeyCode = 0xffff;
             break;
           case 0x103:
-            if (sCheckMouseButtonBinding(g_KeyBindingsTable[i].nCmdIndex, g_KeyBindingsTable[i].wKeyCode, nullptr)) {
-              gpfnScrollUpButtonHandler = gaCmdBindings[g_KeyBindingsTable[i].nCmdIndex].pfnHandler;
+            if (sCheckMouseButtonBinding(sgCurrCmdMapping[i].eCmd, sgCurrCmdMapping[i].wKeyCode, nullptr)) {
+              sgpfnMouseWheelUpFn = sgtKeyFunctions[sgCurrCmdMapping[i].eCmd].FKeyDown;
               break;
             }
-            g_KeyBindingsTable[i].wKeyCode = 0xffff;
+            sgCurrCmdMapping[i].wKeyCode = 0xffff;
             break;
           case 0x104:
-            if (sCheckMouseButtonBinding(g_KeyBindingsTable[i].nCmdIndex, g_KeyBindingsTable[i].wKeyCode, nullptr)) {
-              gpfnScrollDownButtonHandler = gaCmdBindings[g_KeyBindingsTable[i].nCmdIndex].pfnHandler;
+            if (sCheckMouseButtonBinding(sgCurrCmdMapping[i].eCmd, sgCurrCmdMapping[i].wKeyCode, nullptr)) {
+              sgpfnMouseWheelDownFn = sgtKeyFunctions[sgCurrCmdMapping[i].eCmd].FKeyDown;
               break;
             }
-            g_KeyBindingsTable[i].wKeyCode = 0xffff;
+            sgCurrCmdMapping[i].wKeyCode = 0xffff;
             break;
         }
       }
@@ -1027,19 +1027,19 @@ static HANDLE sGetKeyFileHandle(DWORD dwDesiredAccess, DWORD dwCreationDispositi
     if (RealmName[0] != '\0') {
       Storm::Source::SSTR::SStrPrintf(szRealmDir, sizeof(szRealmDir), "%s%s\\", szPath, RealmName);
       Fog::Source::SFile::SafeCreateDirectoryTree(szRealmDir);
-      Storm::Source::SSTR::SStrPrintf(szKeyFilePath, sizeof(szKeyFilePath), "%s%s.key", szRealmDir, D2Game::Save::szSaveCharacterName);
+      Storm::Source::SSTR::SStrPrintf(szKeyFilePath, sizeof(szKeyFilePath), "%s%s.key", szRealmDir, D2Game::Save::gszPlrName);
       hFile = Fog::Source::SFile::CreateFileAThunk(szKeyFilePath, dwDesiredAccess, 0, (LPSECURITY_ATTRIBUTES)0x0, dwCreationDisposition, 0x80, (HANDLE)0x0);
       if (hFile != (HANDLE)-1) {
         return hFile;
       }
     }
 
-    Storm::Source::SSTR::SStrPrintf(szKeyFilePath, sizeof(szKeyFilePath), "%s%s.key", szPath, D2Game::Save::szSaveCharacterName);
+    Storm::Source::SSTR::SStrPrintf(szKeyFilePath, sizeof(szKeyFilePath), "%s%s.key", szPath, D2Game::Save::gszPlrName);
     hFile = Fog::Source::SFile::CreateFileAThunk(szKeyFilePath, dwDesiredAccess, 0, (LPSECURITY_ATTRIBUTES)0x0, dwCreationDisposition, 0x80, (HANDLE)0x0);
     return hFile;
 }
 
-// Serializes the global key-bindings table (g_KeyBindingsTable, 0x474 bytes, 0x11d entries) to two files: the user's active key file (via GetKeyFileHandle) and the install-directory "default.key" fallback. Writes a header with signature 0x5357 and version 0x25 before the binding data.
+// Serializes the global key-bindings table (sgCurrCmdMapping, 0x474 bytes, 0x11d entries) to two files: the user's active key file (via GetKeyFileHandle) and the install-directory "default.key" fallback. Writes a header with signature 0x5357 and version 0x25 before the binding data.
 // 1.14d mac: 000a1f1e
 void __stdcall WriteKeyFile() {
     D2KeyFileStrc sKeyFile;
@@ -1057,7 +1057,7 @@ void __stdcall WriteKeyFile() {
       sKeyFile.aBindings[i].wKeyCode = 0xffff;
     }
 
-    memcpy(sKeyFile.aBindings, g_KeyBindingsTable, sizeof(sKeyFile.aBindings));
+    memcpy(sKeyFile.aBindings, sgCurrCmdMapping, sizeof(sKeyFile.aBindings));
     Fog::Source::SFile::WriteFileThunk(hFile, &sKeyFile, 0x476, &nWritten, nullptr);
     Fog::Source::SFile::Win32CloseHandle(hFile);
     Fog::Source::SFile::GetInstallPath(szInstallPath, 0xdc);
@@ -1075,7 +1075,7 @@ void __stdcall WriteKeyFile() {
     sKeyFileHeader.wVersion = 0x25;
     sKeyFileHeader.wDataSize = 0x47a;
     Fog::Source::SFile::WriteFileThunk(hFile, &sKeyFileHeader, 6, &nWritten, nullptr);
-    Fog::Source::SFile::WriteFileThunk(hFile, g_KeyBindingsTable, 0x474, &nWritten, nullptr);
+    Fog::Source::SFile::WriteFileThunk(hFile, sgCurrCmdMapping, 0x474, &nWritten, nullptr);
     Fog::Source::SFile::Win32CloseHandle(hFile);
 }
 
@@ -1134,31 +1134,31 @@ static void LoadDefaultKeyBindingsOnly(DWORD bUseInstallDir) {
 void __fastcall ResetKeyBindingsToDefaults(DWORD bUseInstallDir) {
     int nCount;
     LoadDefaultKeyBindings(bUseInstallDir);
-    uint16_t* pWKeyCode = &g_KeyBindingsTable[0].wKeyCode;
+    uint16_t* pWKeyCode = &sgCurrCmdMapping[0].wKeyCode;
     do {
       *pWKeyCode = 0xffff;
       pWKeyCode += 5;
-    } while ((intptr_t)pWKeyCode < (intptr_t)((char*)&g_KeyBindingsTable + sizeof(g_KeyBindingsTable) + 4));
+    } while ((intptr_t)pWKeyCode < (intptr_t)((char*)&sgCurrCmdMapping + sizeof(sgCurrCmdMapping) + 4));
 
     int* pSrcDefault = gaKeyBindingsDefault;
-    D2KeyBindStrc* pDstBinding = g_KeyBindingsTable;
-    memcpy(pDstBinding, pSrcDefault, sizeof(g_KeyBindingsTable));
+    D2KeyBindStrc* pDstBinding = sgCurrCmdMapping;
+    memcpy(pDstBinding, pSrcDefault, sizeof(sgCurrCmdMapping));
     RebuildDerivedBindings();
 }
 
 // 1.14d mac: 000a1960
 uint16_t __fastcall GetKeyForCommand(int32_t nCmdIndex, int32_t nSlot) {
     int nIndex = 0;
-    PD2KeyBindSlot pBinding = &g_KeyBindingsTable[0].nSlot;
-    while (((D2KeyBindStrc*)((char*)pBinding - offsetof(D2KeyBindStrc, nSlot)))->nCmdIndex != nCmdIndex || ((D2KeyBindStrc*)((char*)pBinding - offsetof(D2KeyBindStrc, nSlot)))->nSlot != nSlot) {
+    PD2KeyBindSlot pBinding = &sgCurrCmdMapping[0].nSlot;
+    while (((D2KeyBindStrc*)((char*)pBinding - offsetof(D2KeyBindStrc, nSlot)))->eCmd != nCmdIndex || ((D2KeyBindStrc*)((char*)pBinding - offsetof(D2KeyBindStrc, nSlot)))->nSlot != nSlot) {
       pBinding = (PD2KeyBindSlot)((char*)pBinding + 10);
       nIndex++;
-      if ((intptr_t)pBinding >= (intptr_t)((char*)&g_KeyBindingsTable + sizeof(g_KeyBindingsTable) + 6)) {
+      if ((intptr_t)pBinding >= (intptr_t)((char*)&sgCurrCmdMapping + sizeof(sgCurrCmdMapping) + 6)) {
         return 0xffff;
       }
     }
 
-    return g_KeyBindingsTable[nIndex].wKeyCode;
+    return sgCurrCmdMapping[nIndex].wKeyCode;
 }
 
 // 1.14d mac: 000a199c
@@ -1384,7 +1384,7 @@ BOOL __fastcall SetKeyBinding(int32_t nCmdIndex, int32_t nSlot, uint32_t nKeyCod
       if (!sCheckMouseButtonBinding(nCmdIndex, wKeyCode, pErrorCode)) {
         return 0;
       }
-      bError = wKeyCode == 0x2c && gaCmdBindings[nCmdIndex].pfnHandler;
+      bError = wKeyCode == 0x2c && sgtKeyFunctions[nCmdIndex].FKeyDown;
     }
     if (bError) {
       if (pErrorCode) {
@@ -1393,22 +1393,22 @@ BOOL __fastcall SetKeyBinding(int32_t nCmdIndex, int32_t nSlot, uint32_t nKeyCod
       return 0;
     }
 
-    int nClearedIndex = (int)_countof(g_KeyBindingsTable);
-    for (int i = 0; i < (int)_countof(g_KeyBindingsTable); i++) {
-      if (g_KeyBindingsTable[i].wKeyCode == wKeyCode) {
-        g_KeyBindingsTable[i].wKeyCode = 0xffff;
+    int nClearedIndex = (int)_countof(sgCurrCmdMapping);
+    for (int i = 0; i < (int)_countof(sgCurrCmdMapping); i++) {
+      if (sgCurrCmdMapping[i].wKeyCode == wKeyCode) {
+        sgCurrCmdMapping[i].wKeyCode = 0xffff;
         nClearedIndex = i;
         break;
       }
     }
-    for (int i = 0; i < (int)_countof(g_KeyBindingsTable); i++) {
-      if (g_KeyBindingsTable[i].nCmdIndex == nCmdIndex && g_KeyBindingsTable[i].nSlot == nSlot) {
-        g_KeyBindingsTable[i].wKeyCode = wKeyCode;
+    for (int i = 0; i < (int)_countof(sgCurrCmdMapping); i++) {
+      if (sgCurrCmdMapping[i].eCmd == nCmdIndex && sgCurrCmdMapping[i].nSlot == nSlot) {
+        sgCurrCmdMapping[i].wKeyCode = wKeyCode;
         return 1;
       }
     }
-    if (nClearedIndex != (int)_countof(g_KeyBindingsTable)) {
-      g_KeyBindingsTable[nClearedIndex].wKeyCode = wKeyCode;
+    if (nClearedIndex != (int)_countof(sgCurrCmdMapping)) {
+      sgCurrCmdMapping[nClearedIndex].wKeyCode = wKeyCode;
     }
     return 0;
 }
@@ -1416,7 +1416,7 @@ BOOL __fastcall SetKeyBinding(int32_t nCmdIndex, int32_t nSlot, uint32_t nKeyCod
 // 1.14d mac: 000a1ec1
 void __stdcall AcceptKeyBindings() {
     int nCount;
-    D2KeyBindStrc* pSrc = g_KeyBindingsTable;
+    D2KeyBindStrc* pSrc = sgCurrCmdMapping;
     D2KeyBindStrc* pDst = gaKeyBindingsBackup;
     memcpy(pDst, pSrc, sizeof(gaKeyBindingsBackup));
     RebuildDerivedBindings();
@@ -1432,37 +1432,37 @@ void __stdcall SaveKeyBindings() {
 void __stdcall RevertKeyBindings() {
     int nCount;
     uint32_t* pSrc = (uint32_t*)gaKeyBindingsBackup;
-    uint32_t* pDst = (uint32_t*)g_KeyBindingsTable;
-    memcpy(pDst, pSrc, sizeof(g_KeyBindingsTable));
+    uint32_t* pDst = (uint32_t*)sgCurrCmdMapping;
+    memcpy(pDst, pSrc, sizeof(sgCurrCmdMapping));
     RebuildDerivedBindings();
 }
 
 // 1.14d mac: 000a2198
 void __fastcall UnbindCommand(int32_t nCmdIndex, int32_t nSlot) {
-    PD2KeyBindSlot pBinding = &g_KeyBindingsTable[0].nSlot;
+    PD2KeyBindSlot pBinding = &sgCurrCmdMapping[0].nSlot;
     do {
-      if (nCmdIndex == ((D2KeyBindStrc*)((char*)pBinding - offsetof(D2KeyBindStrc, nSlot)))->nCmdIndex && nSlot == ((D2KeyBindStrc*)((char*)pBinding - offsetof(D2KeyBindStrc, nSlot)))->nSlot) {
+      if (nCmdIndex == ((D2KeyBindStrc*)((char*)pBinding - offsetof(D2KeyBindStrc, nSlot)))->eCmd && nSlot == ((D2KeyBindStrc*)((char*)pBinding - offsetof(D2KeyBindStrc, nSlot)))->nSlot) {
         ((D2KeyBindStrc*)((char*)pBinding - offsetof(D2KeyBindStrc, nSlot)))->wKeyCode = 0xffff;
       }
 
       pBinding = (PD2KeyBindSlot)((char*)pBinding + 10);
-    } while ((intptr_t)pBinding < (intptr_t)((char*)&g_KeyBindingsTable + sizeof(g_KeyBindingsTable) + 6));
+    } while ((intptr_t)pBinding < (intptr_t)((char*)&sgCurrCmdMapping + sizeof(sgCurrCmdMapping) + 6));
 }
 
 // 1.14d mac: 000a21cb
 uint32_t __fastcall IsCommandBound(int32_t nCmdIndex, int32_t nSlot) {
     uint16_t wKeyCode;
     int nIndex = 0;
-    PD2KeyBindSlot pBinding = &g_KeyBindingsTable[0].nSlot;
-    while (((D2KeyBindStrc*)((char*)pBinding - offsetof(D2KeyBindStrc, nSlot)))->nCmdIndex != nCmdIndex || *pBinding != nSlot) {
+    PD2KeyBindSlot pBinding = &sgCurrCmdMapping[0].nSlot;
+    while (((D2KeyBindStrc*)((char*)pBinding - offsetof(D2KeyBindStrc, nSlot)))->eCmd != nCmdIndex || *pBinding != nSlot) {
       pBinding = (PD2KeyBindSlot)((char*)pBinding + sizeof(D2KeyBindStrc));
       nIndex++;
-      if ((intptr_t)pBinding >= (intptr_t)((char*)&g_KeyBindingsTable + sizeof(g_KeyBindingsTable) + offsetof(D2KeyBindStrc, nSlot))) {
+      if ((intptr_t)pBinding >= (intptr_t)((char*)&sgCurrCmdMapping + sizeof(sgCurrCmdMapping) + offsetof(D2KeyBindStrc, nSlot))) {
         wKeyCode = 0xffff;
         goto test_binding;
       }
     }
-    wKeyCode = g_KeyBindingsTable[nIndex].wKeyCode;
+    wKeyCode = sgCurrCmdMapping[nIndex].wKeyCode;
     test_binding:
     return wKeyCode != 0xffff;
 }
@@ -1471,322 +1471,322 @@ uint32_t __fastcall IsCommandBound(int32_t nCmdIndex, int32_t nSlot) {
 uint16_t * __fastcall GetKeyNameForCommand(int32_t nCmdIndex, int32_t nSlot) {
     uint16_t* pName;
     int nIndex = 0;
-    PD2KeyBindSlot pBinding = &g_KeyBindingsTable[0].nSlot;
-    while (((D2KeyBindStrc*)((char*)pBinding - offsetof(D2KeyBindStrc, nSlot)))->nCmdIndex != nCmdIndex || ((D2KeyBindStrc*)((char*)pBinding - offsetof(D2KeyBindStrc, nSlot)))->nSlot != nSlot) {
+    PD2KeyBindSlot pBinding = &sgCurrCmdMapping[0].nSlot;
+    while (((D2KeyBindStrc*)((char*)pBinding - offsetof(D2KeyBindStrc, nSlot)))->eCmd != nCmdIndex || ((D2KeyBindStrc*)((char*)pBinding - offsetof(D2KeyBindStrc, nSlot)))->nSlot != nSlot) {
       pBinding = (PD2KeyBindSlot)((char*)pBinding + 10);
       nIndex++;
-      if ((intptr_t)pBinding >= (intptr_t)((char*)&g_KeyBindingsTable + sizeof(g_KeyBindingsTable) + 6)) {
-        pName = D2Lang::StrTable::strtable::GetLocaleString(0xeb2);
+      if ((intptr_t)pBinding >= (intptr_t)((char*)&sgCurrCmdMapping + sizeof(sgCurrCmdMapping) + 6)) {
+        pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xeb2);
         return pName;
       }
     }
 
-    uint16_t wKeyLookup = g_KeyBindingsTable[nIndex].wKeyCode;
+    uint16_t wKeyLookup = sgCurrCmdMapping[nIndex].wKeyCode;
     if (wKeyLookup == 0xffff) {
-      pName = D2Lang::StrTable::strtable::GetLocaleString(0xeb2);
+      pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xeb2);
       return pName;
     }
     if (wKeyLookup > 0xdf) {
       switch (wKeyLookup) {
         case 0x103:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xeb9);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xeb9);
         return pName;
         case 0x104:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xeba);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xeba);
         return pName;
         case 0x100:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xeb6);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xeb6);
         return pName;
         case 0x101:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xeb7);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xeb7);
         return pName;
         case 0x102:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xeb8);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xeb8);
         return pName;
       }
     } else {
       switch (wKeyLookup) {
         case 1:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xeb3);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xeb3);
         return pName;
         case 2:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xeb4);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xeb4);
         return pName;
         case 3:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xeb5);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xeb5);
         return pName;
         case 4:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xeb6);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xeb6);
         return pName;
         case 0x15:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xebb);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xebb);
         return pName;
         case 0x17:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xebc);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xebc);
         return pName;
         case 0x18:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xebd);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xebd);
         return pName;
         case 0x19:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xebe);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xebe);
         return pName;
         case 0x1b:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xebf);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xebf);
         return pName;
         case 0x1c:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xec0);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xec0);
         return pName;
         case 0x1d:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xec1);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xec1);
         return pName;
         case 0x1e:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xec2);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xec2);
         return pName;
         case 0x1f:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xec3);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xec3);
         return pName;
         case 0x25:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xec4);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xec4);
         return pName;
         case 0x26:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xec5);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xec5);
         return pName;
         case 0x27:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xec6);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xec6);
         return pName;
         case 0x28:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xec7);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xec7);
         return pName;
         case 0x29:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xec8);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xec8);
         return pName;
         case 0x2b:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xec9);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xec9);
         return pName;
         case 0x5b:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xeca);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xeca);
         return pName;
         case 0x5c:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xecb);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xecb);
         return pName;
         case 0x5d:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xecc);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xecc);
         return pName;
         case 0x90:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xecd);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xecd);
         return pName;
         case 8:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xece);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xece);
         return pName;
         case 9:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xecf);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xecf);
         return pName;
         case 0xc:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xed0);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xed0);
         return pName;
         case 0xd:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xed1);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xed1);
         return pName;
         case 0x10:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xed2);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xed2);
         return pName;
         case 0x11:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xed3);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xed3);
         return pName;
         case 0x12:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xed4);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xed4);
         return pName;
         case 0x13:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xed5);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xed5);
         return pName;
         case 0x14:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xed6);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xed6);
         return pName;
         case 0x20:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xed7);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xed7);
         return pName;
         case 0x21:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xed8);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xed8);
         return pName;
         case 0x22:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xed9);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xed9);
         return pName;
         case 0x23:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xeda);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xeda);
         return pName;
         case 0x24:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xedb);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xedb);
         return pName;
         case 0x2a:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xedc);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xedc);
         return pName;
         case 0x2c:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xedd);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xedd);
         return pName;
         case 0x2d:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xede);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xede);
         return pName;
         case 0x2e:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xedf);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xedf);
         return pName;
         case 0x2f:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xee0);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xee0);
         return pName;
         case 0x60:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xee1);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xee1);
         return pName;
         case 0x61:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xee2);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xee2);
         return pName;
         case 0x62:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xee3);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xee3);
         return pName;
         case 99:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xee4);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xee4);
         return pName;
         case 100:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xee5);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xee5);
         return pName;
         case 0x65:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xee6);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xee6);
         return pName;
         case 0x66:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xee7);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xee7);
         return pName;
         case 0x67:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xee8);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xee8);
         return pName;
         case 0x68:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xee9);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xee9);
         return pName;
         case 0x69:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xeea);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xeea);
         return pName;
         case 0x6a:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xeeb);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xeeb);
         return pName;
         case 0x6b:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xeec);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xeec);
         return pName;
         case 0x6c:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xeed);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xeed);
         return pName;
         case 0x6d:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xeee);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xeee);
         return pName;
         case 0x6e:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xeef);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xeef);
         return pName;
         case 0x6f:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xef0);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xef0);
         return pName;
         case 0x70:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xef1);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xef1);
         return pName;
         case 0x71:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xef2);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xef2);
         return pName;
         case 0x72:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xef3);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xef3);
         return pName;
         case 0x73:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xef4);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xef4);
         return pName;
         case 0x74:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xef5);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xef5);
         return pName;
         case 0x75:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xef6);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xef6);
         return pName;
         case 0x76:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xef7);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xef7);
         return pName;
         case 0x77:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xef8);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xef8);
         return pName;
         case 0x78:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xef9);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xef9);
         return pName;
         case 0x79:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xefa);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xefa);
         return pName;
         case 0x7a:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xefb);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xefb);
         return pName;
         case 0x7b:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xefc);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xefc);
         return pName;
         case 0x7c:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xefd);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xefd);
         return pName;
         case 0x7d:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xefe);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xefe);
         return pName;
         case 0x7e:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xeff);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xeff);
         return pName;
         case 0x7f:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xf00);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf00);
         return pName;
         case 0x80:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xf01);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf01);
         return pName;
         case 0x81:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xf02);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf02);
         return pName;
         case 0x82:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xf03);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf03);
         return pName;
         case 0x83:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xf04);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf04);
         return pName;
         case 0x84:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xf05);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf05);
         return pName;
         case 0x85:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xf06);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf06);
         return pName;
         case 0x86:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xf07);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf07);
         return pName;
         case 0x87:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xf08);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf08);
         return pName;
         case 0x91:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xf09);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf09);
         return pName;
         case 0xba:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xf0a);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf0a);
         return pName;
         case 0xbb:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xf0b);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf0b);
         return pName;
         case 0xbc:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xf0c);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf0c);
         return pName;
         case 0xbd:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xf0d);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf0d);
         return pName;
         case 0xbe:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xf0e);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf0e);
         return pName;
         case 0xbf:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xf0f);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf0f);
         return pName;
         case 0xc0:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xf10);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf10);
         return pName;
         case 0xdb:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xf11);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf11);
         return pName;
         case 0xdc:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xf12);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf12);
         return pName;
         case 0xdd:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xf13);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf13);
         return pName;
         case 0xde:
-          pName = D2Lang::StrTable::strtable::GetLocaleString(0xf14);
+          pName = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf14);
         return pName;
       }
     }
@@ -1803,107 +1803,107 @@ uint16_t * __fastcall GetKeyDescForCommand(int32_t nCmdIndex, int32_t nSlot) {
     int nIndex;
     nIndex = 0;
     PD2KeyBindSlot pBinding;
-    pBinding = &g_KeyBindingsTable[0].nSlot;
-    while (((D2KeyBindStrc*)((char*)pBinding - offsetof(D2KeyBindStrc, nSlot)))->nCmdIndex != nCmdIndex || ((D2KeyBindStrc*)((char*)pBinding - offsetof(D2KeyBindStrc, nSlot)))->nSlot != nSlot) {
+    pBinding = &sgCurrCmdMapping[0].nSlot;
+    while (((D2KeyBindStrc*)((char*)pBinding - offsetof(D2KeyBindStrc, nSlot)))->eCmd != nCmdIndex || ((D2KeyBindStrc*)((char*)pBinding - offsetof(D2KeyBindStrc, nSlot)))->nSlot != nSlot) {
       pBinding = (PD2KeyBindSlot)((char*)pBinding + 10);
       nIndex++;
-      if ((intptr_t)pBinding >= (intptr_t)((char*)&g_KeyBindingsTable + sizeof(g_KeyBindingsTable) + 6)) {
+      if ((intptr_t)pBinding >= (intptr_t)((char*)&sgCurrCmdMapping + sizeof(sgCurrCmdMapping) + 6)) {
         wKeyCode = 0xffff;
         describe_key:
         {
           switch (wKeyCode) {
             case 0x100:
-              pwszKeyDesc = D2Lang::StrTable::strtable::GetLocaleString(0xf15);
+              pwszKeyDesc = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf15);
             return pwszKeyDesc;
             case 0x101:
-              pwszKeyDesc = D2Lang::StrTable::strtable::GetLocaleString(0xf16);
+              pwszKeyDesc = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf16);
             return pwszKeyDesc;
             case 0x102:
-              pwszKeyDesc = D2Lang::StrTable::strtable::GetLocaleString(0xf17);
+              pwszKeyDesc = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf17);
             return pwszKeyDesc;
             case 0x103:
-              pwszKeyDesc = D2Lang::StrTable::strtable::GetLocaleString(0xf18);
+              pwszKeyDesc = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf18);
             return pwszKeyDesc;
             case 0x104:
-              pwszKeyDesc = D2Lang::StrTable::strtable::GetLocaleString(0xf19);
+              pwszKeyDesc = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf19);
             return pwszKeyDesc;
             case 0x11:
-              pwszKeyDesc = D2Lang::StrTable::strtable::GetLocaleString(0xf30);
+              pwszKeyDesc = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf30);
             return pwszKeyDesc;
             case 0x21:
-              pwszKeyDesc = D2Lang::StrTable::strtable::GetLocaleString(0xf34);
+              pwszKeyDesc = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf34);
             return pwszKeyDesc;
             case 0x22:
-              pwszKeyDesc = D2Lang::StrTable::strtable::GetLocaleString(0xf35);
+              pwszKeyDesc = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf35);
             return pwszKeyDesc;
             case 0x1b:
-              pwszKeyDesc = D2Lang::StrTable::strtable::GetLocaleString(0xf1e);
+              pwszKeyDesc = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf1e);
             return pwszKeyDesc;
             case 0x90:
-              pwszKeyDesc = D2Lang::StrTable::strtable::GetLocaleString(0xf2b);
+              pwszKeyDesc = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf2b);
             return pwszKeyDesc;
             case 8:
-              pwszKeyDesc = D2Lang::StrTable::strtable::GetLocaleString(0xf2c);
+              pwszKeyDesc = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf2c);
             return pwszKeyDesc;
             case 0x10:
-              pwszKeyDesc = D2Lang::StrTable::strtable::GetLocaleString(0xf2f);
+              pwszKeyDesc = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf2f);
             return pwszKeyDesc;
             case 0x60:
-              pwszKeyDesc = D2Lang::StrTable::strtable::GetLocaleString(0xf3b);
+              pwszKeyDesc = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf3b);
             return pwszKeyDesc;
             case 0x61:
-              pwszKeyDesc = D2Lang::StrTable::strtable::GetLocaleString(0xf3c);
+              pwszKeyDesc = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf3c);
             return pwszKeyDesc;
             case 0x62:
-              pwszKeyDesc = D2Lang::StrTable::strtable::GetLocaleString(0xf3d);
+              pwszKeyDesc = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf3d);
             return pwszKeyDesc;
             case 99:
-              pwszKeyDesc = D2Lang::StrTable::strtable::GetLocaleString(0xf3e);
+              pwszKeyDesc = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf3e);
             return pwszKeyDesc;
             case 100:
-              pwszKeyDesc = D2Lang::StrTable::strtable::GetLocaleString(0xf3f);
+              pwszKeyDesc = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf3f);
             return pwszKeyDesc;
             case 0x65:
-              pwszKeyDesc = D2Lang::StrTable::strtable::GetLocaleString(0xf40);
+              pwszKeyDesc = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf40);
             return pwszKeyDesc;
             case 0x66:
-              pwszKeyDesc = D2Lang::StrTable::strtable::GetLocaleString(0xf41);
+              pwszKeyDesc = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf41);
             return pwszKeyDesc;
             case 0x67:
-              pwszKeyDesc = D2Lang::StrTable::strtable::GetLocaleString(0xf42);
+              pwszKeyDesc = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf42);
             return pwszKeyDesc;
             case 0x68:
-              pwszKeyDesc = D2Lang::StrTable::strtable::GetLocaleString(0xf43);
+              pwszKeyDesc = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf43);
             return pwszKeyDesc;
             case 0x69:
-              pwszKeyDesc = D2Lang::StrTable::strtable::GetLocaleString(0xf44);
+              pwszKeyDesc = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf44);
             return pwszKeyDesc;
             case 0x6a:
-              pwszKeyDesc = D2Lang::StrTable::strtable::GetLocaleString(0xf45);
+              pwszKeyDesc = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf45);
             return pwszKeyDesc;
             case 0x6b:
-              pwszKeyDesc = D2Lang::StrTable::strtable::GetLocaleString(0xf46);
+              pwszKeyDesc = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf46);
             return pwszKeyDesc;
             case 0x6c:
-              pwszKeyDesc = D2Lang::StrTable::strtable::GetLocaleString(0xf48);
+              pwszKeyDesc = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf48);
             return pwszKeyDesc;
             case 0x6d:
-              pwszKeyDesc = D2Lang::StrTable::strtable::GetLocaleString(0xf47);
+              pwszKeyDesc = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf47);
             return pwszKeyDesc;
             case 0x6f:
-              pwszKeyDesc = D2Lang::StrTable::strtable::GetLocaleString(0xf49);
+              pwszKeyDesc = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf49);
             return pwszKeyDesc;
             case 0x91:
-              pwszKeyDesc = D2Lang::StrTable::strtable::GetLocaleString(0xf4a);
+              pwszKeyDesc = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf4a);
             return pwszKeyDesc;
             case 0x2c:
-              pwszKeyDesc = D2Lang::StrTable::strtable::GetLocaleString(0xf37);
+              pwszKeyDesc = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf37);
             return pwszKeyDesc;
             case 0x2d:
-              pwszKeyDesc = D2Lang::StrTable::strtable::GetLocaleString(0xf38);
+              pwszKeyDesc = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf38);
             return pwszKeyDesc;
             case 0x2e:
-              pwszKeyDesc = D2Lang::StrTable::strtable::GetLocaleString(0xf39);
+              pwszKeyDesc = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf39);
             return pwszKeyDesc;
           }
         }
@@ -1912,22 +1912,22 @@ uint16_t * __fastcall GetKeyDescForCommand(int32_t nCmdIndex, int32_t nSlot) {
       }
     }
 
-    wKeyCode = g_KeyBindingsTable[nIndex].wKeyCode;
+    wKeyCode = sgCurrCmdMapping[nIndex].wKeyCode;
     goto describe_key;
 }
 
 // 1.14d mac: 000a2d94
-void __stdcall WindowsKeyPressedEvent(D2UIMouseMsgStrc * pMsg) {
+void __stdcall WindowsKeyPressedEvent(PARAMS * pMsg) {
     SHORT sKeyState;
     int nCmdIndex;
-    if (pMsg->uLParam.nLParam & 0x40000000U) {
+    if (pMsg->lparam.nLParam & 0x40000000U) {
       return;
     }
 
     int nIndex = 0;
-    const D2KeyBindStrc* pBinding = g_KeyBindingsTable;
-    const D2KeyBindStrc* pEnd = g_KeyBindingsTable + sizeof(g_KeyBindingsTable) / sizeof(g_KeyBindingsTable[0]);
-    while ((uint32_t)pBinding->wKeyCode != pMsg->nWParam || (nCmdIndex = pBinding->nCmdIndex , nCmdIndex == 0xffff) || nCmdIndex >= 0x39 || nCmdIndex > 0xdf || !gaCmdBindings[nCmdIndex].pfnHandler) {
+    const D2KeyBindStrc* pBinding = sgCurrCmdMapping;
+    const D2KeyBindStrc* pEnd = sgCurrCmdMapping + sizeof(sgCurrCmdMapping) / sizeof(sgCurrCmdMapping[0]);
+    while ((uint32_t)pBinding->wKeyCode != pMsg->wparam || (nCmdIndex = pBinding->eCmd , nCmdIndex == 0xffff) || nCmdIndex >= 0x39 || nCmdIndex > 0xdf || !sgtKeyFunctions[nCmdIndex].FKeyDown) {
       ++pBinding;
       ++nIndex;
       if (reinterpret_cast<intptr_t>(pBinding) >= reinterpret_cast<intptr_t>(pEnd)) {
@@ -1935,30 +1935,30 @@ void __stdcall WindowsKeyPressedEvent(D2UIMouseMsgStrc * pMsg) {
       }
     }
 
-    /* int nVirtKey for GetKeyState */ if (!((g_KeyBindingsTable[nIndex].wKeyCode != 0x73 || (sKeyState = GetKeyState(0x12) , !(sKeyState & 0x8000))) && (gbKeyBindingsEnabled != 2 || gaCmdBindings[g_KeyBindingsTable[nIndex].nCmdIndex].nHasParam))) {
+    /* int nVirtKey for GetKeyState */ if (!((sgCurrCmdMapping[nIndex].wKeyCode != 0x73 || (sKeyState = GetKeyState(0x12) , !(sKeyState & 0x8000))) && (gbKeyBindingsEnabled != 2 || sgtKeyFunctions[sgCurrCmdMapping[nIndex].eCmd].nHasParam))) {
       return;
     }
 
-    BOOL bIsBadPtr = IsBadCodePtr((FARPROC)gaCmdBindings[g_KeyBindingsTable[nIndex].nCmdIndex].pfnHandler);
+    BOOL bIsBadPtr = IsBadCodePtr((FARPROC)sgtKeyFunctions[sgCurrCmdMapping[nIndex].eCmd].FKeyDown);
     if (bIsBadPtr) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7f6);
       exit(-1);
     }
 
-    gaCmdBindings[g_KeyBindingsTable[nIndex].nCmdIndex].pfnHandler();
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    sgtKeyFunctions[sgCurrCmdMapping[nIndex].eCmd].FKeyDown();
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
-// Dispatches key command by scanning g_KeyBindingsTable for matching target and valid command index (0-56). Validates function pointer via IsBadCodePtr, invokes handler from gCmdHandlerTable, then queues the command and clears skill selection. Skips execution if gKeyBindingTable._1156_4_ is 2 and command has no parameter.
+// Dispatches key command by scanning sgCurrCmdMapping for matching target and valid command index (0-56). Validates function pointer via IsBadCodePtr, invokes handler from gCmdHandlerTable, then queues the command and clears skill selection. Skips execution if gKeyBindingTable._1156_4_ is 2 and command has no parameter.
 // 1.14d mac: 000a2e86
-void __stdcall InputDispatchKeyCommand(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputDispatchKeyCommand(PARAMS * pMsg) {
     int nCmdIndex;
     int nBindingIndex = 0;
-    const D2KeyBindStrc* pBinding = g_KeyBindingsTable;
-    const D2KeyBindStrc* pEnd = g_KeyBindingsTable + sizeof(g_KeyBindingsTable) / sizeof(g_KeyBindingsTable[0]);
-    while ((uint32_t)pBinding->wKeyCode != pMsg->nWParam || (nCmdIndex = pBinding->nCmdIndex , nCmdIndex == 0xffff) || nCmdIndex >= 0x39 || nCmdIndex > 0xdf || !gaCmdBindings[nCmdIndex].pfnAltHandler) {
+    const D2KeyBindStrc* pBinding = sgCurrCmdMapping;
+    const D2KeyBindStrc* pEnd = sgCurrCmdMapping + sizeof(sgCurrCmdMapping) / sizeof(sgCurrCmdMapping[0]);
+    while ((uint32_t)pBinding->wKeyCode != pMsg->wparam || (nCmdIndex = pBinding->eCmd , nCmdIndex == 0xffff) || nCmdIndex >= 0x39 || nCmdIndex > 0xdf || !sgtKeyFunctions[nCmdIndex].FKeyLift) {
       ++pBinding;
       ++nBindingIndex;
       if (reinterpret_cast<intptr_t>(pBinding) >= reinterpret_cast<intptr_t>(pEnd)) {
@@ -1966,19 +1966,19 @@ void __stdcall InputDispatchKeyCommand(D2UIMouseMsgStrc * pMsg) {
       }
     }
 
-    if (!(gbKeyBindingsEnabled != 2 || gaCmdBindings[g_KeyBindingsTable[nBindingIndex].nCmdIndex].nHasParam)) {
+    if (!(gbKeyBindingsEnabled != 2 || sgtKeyFunctions[sgCurrCmdMapping[nBindingIndex].eCmd].nHasParam)) {
       return;
     }
 
-    BOOL bIsBadCode = IsBadCodePtr((FARPROC)gaCmdBindings[g_KeyBindingsTable[nBindingIndex].nCmdIndex].pfnAltHandler);
+    BOOL bIsBadCode = IsBadCodePtr((FARPROC)sgtKeyFunctions[sgCurrCmdMapping[nBindingIndex].eCmd].FKeyLift);
     if (bIsBadCode) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x81c);
       exit(-1);
     }
 
-    gaCmdBindings[g_KeyBindingsTable[nBindingIndex].nCmdIndex].pfnAltHandler();
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    sgtKeyFunctions[sgCurrCmdMapping[nBindingIndex].eCmd].FKeyLift();
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
@@ -2050,10 +2050,10 @@ void __stdcall LoadUserKeyBindings() {
           bFound = 0;
           nInnerIndex = 0;
           do {
-            if (bFound || wFileMagic.aBindings[nInnerIndex].nCmdIndex == nCmdIndex || wFileMagic.aBindings[nInnerIndex + 1].nCmdIndex == nCmdIndex || wFileMagic.aBindings[nInnerIndex + 2].nCmdIndex == nCmdIndex || wFileMagic.aBindings[nInnerIndex + 3].nCmdIndex == nCmdIndex || wFileMagic.aBindings[nInnerIndex + 4].nCmdIndex == nCmdIndex) {
+            if (bFound || wFileMagic.aBindings[nInnerIndex].eCmd == nCmdIndex || wFileMagic.aBindings[nInnerIndex + 1].eCmd == nCmdIndex || wFileMagic.aBindings[nInnerIndex + 2].eCmd == nCmdIndex || wFileMagic.aBindings[nInnerIndex + 3].eCmd == nCmdIndex || wFileMagic.aBindings[nInnerIndex + 4].eCmd == nCmdIndex) {
               goto next_command;
             }
-            if (wFileMagic.aBindings[nInnerIndex + 5].nCmdIndex == nCmdIndex) {
+            if (wFileMagic.aBindings[nInnerIndex + 5].eCmd == nCmdIndex) {
               bFound = 1;
             }
 
@@ -2084,15 +2084,15 @@ void __stdcall LoadUserKeyBindings() {
               nCmdIndex++;
               pDstTable += 5;
               if (nCmdIndex >= 0x72) {
-                pDstTable = &g_KeyBindingsTable[0].wKeyCode;
+                pDstTable = &sgCurrCmdMapping[0].wKeyCode;
                 do {
                   *pDstTable = 0xffff;
                   pDstTable += 5;
-                } while ((intptr_t)pDstTable < (intptr_t)&g_KeyBindingsTable + 1144);
+                } while ((intptr_t)pDstTable < (intptr_t)&sgCurrCmdMapping + 1144);
 
                 pBindingRow = wFileMagic.aBindings;
-                pDstCopy = g_KeyBindingsTable;
-                memcpy(pDstCopy, pBindingRow, sizeof(g_KeyBindingsTable));
+                pDstCopy = sgCurrCmdMapping;
+                memcpy(pDstCopy, pBindingRow, sizeof(sgCurrCmdMapping));
                 RebuildDerivedBindings();
                 return;
               }
@@ -2104,14 +2104,14 @@ void __stdcall LoadUserKeyBindings() {
 
     use_default_bindings:
     LoadDefaultKeyBindings(1);
-    pDstTable = &g_KeyBindingsTable[0].wKeyCode;
+    pDstTable = &sgCurrCmdMapping[0].wKeyCode;
     do {
       *pDstTable = 0xffff;
       pDstTable += 5;
-    } while ((intptr_t)pDstTable < (intptr_t)&g_KeyBindingsTable + 1144);
+    } while ((intptr_t)pDstTable < (intptr_t)&sgCurrCmdMapping + 1144);
 
-    pBindingRow = g_KeyBindingsTable;
-    memcpy(pBindingRow, gaKeyBindingsDefault, sizeof(g_KeyBindingsTable));
+    pBindingRow = sgCurrCmdMapping;
+    memcpy(pBindingRow, gaKeyBindingsDefault, sizeof(sgCurrCmdMapping));
     RebuildDerivedBindings();
     WriteKeyFile();
 }

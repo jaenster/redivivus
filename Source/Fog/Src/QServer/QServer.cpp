@@ -484,8 +484,8 @@ int __stdcall DequeueModePacket(D2QServerStrc * pQServer, int nMode, char * pByt
     if (nMode >= pQServer->nModeCount) {
       return -1;
     }
-    if (nSize > 0x5b4) {
-      nSize = 0x5b4;
+    if (nSize > READ_BUFFER_SIZE) {
+      nSize = READ_BUFFER_SIZE;
     }
 
     EnterCriticalSection(&pQServer->csClientLifecycle);
@@ -1118,7 +1118,7 @@ D2QServerStrc * __stdcall QSInit(eD2GSConnectionType neD2GSConnectionType, int n
     pQServer->nClientBucketCount = TokenHashMapBucketSize;
     pQServer->nClientHashMask = nTokenBucketMask;
     pQServer->nIpConnCountModulo = gnQServerIpConnCountModulo;
-    pQServer->bUseDedicatedIoWorkers = gbQServerUseDedicatedIoWorkers;
+    pQServer->readInThread = gbQServerUseDedicatedIoWorkers;
     pQServer->nClientBucketCountForScan = TokenHashMapBucketSize;
     pQServer->pQServerClientList = (D2QServerClientConnectionStrc**)D2_ALLOC_AT(TokenHashMapBucketSize * sizeof(D2QServerClientConnectionStrc*), ".\\Src\\QServer\\QServer.cpp", 0x9f);
     memset(pQServer->pQServerClientList, 0, TokenHashMapBucketSize * sizeof(D2QServerClientConnectionStrc*));
@@ -1169,7 +1169,7 @@ D2QServerStrc * __stdcall QSInit(eD2GSConnectionType neD2GSConnectionType, int n
     pQServer->pModePacketFreeList = 0;
     pQServer->pHacklistEntryFreeList = 0;
     InitializeCriticalSection(&pQServer->csClientLifecycle);
-    if (LogManager::IsWindowsNT() && eD2GameType == GAMETYPE_SINGLEPLAYER) {
+    if (LogManager::IsWindowsNT() && eD2GameType == GT_SINGLE_PLAYER) {
       pQServer->bUseNtLocalMode = 1;
     } else {
       pQServer->bUseNtLocalMode = 0;
@@ -1751,7 +1751,7 @@ void __fastcall QSrvProcessMsg(D2QServerStrc * pQServer, D2QServerClientConnecti
     int nSpamCharge = 0;
     while (pQServer->pfnPacketClassifier) {
       EnterCriticalSection(&pClient->clientLock);
-      uint32_t nByteCount = pClient->nBytesRead;
+      uint32_t nByteCount = pClient->nMsgBuffSize;
       LeaveCriticalSection(&pClient->clientLock);
       int32_t nClassifyResult = pQServer->pfnPacketClassifier((uint8_t*)pClient->aRecvBuffer, nByteCount, &nPacketEnd, &nPayloadStart, &nQueueModeIdx, &nSpamCharge, pClient->nClientToken, pClient->nServerToken, pClient->ipAddress.S_un.S_addr);
       switch (nClassifyResult) {
@@ -1816,13 +1816,13 @@ void __fastcall QSrvProcessMsg(D2QServerStrc * pQServer, D2QServerClientConnecti
       }
 
       EnterCriticalSection(&pClient->clientLock);
-      pClient->nBytesRead -= nPacketEnd;
-      if ((int)(pClient->nBytesRead + nPacketEnd) > 0x5b4) {
+      pClient->nMsgBuffSize -= nPacketEnd;
+      if ((int)(pClient->nMsgBuffSize + nPacketEnd) > READ_BUFFER_SIZE) {
         ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x6ad);
         exit(-1);
       }
 
-      memmove(pClient->aRecvBuffer, pClient->aRecvBuffer + nPacketEnd, pClient->nBytesRead);
+      memmove(pClient->aRecvBuffer, pClient->aRecvBuffer + nPacketEnd, pClient->nMsgBuffSize);
       LeaveCriticalSection(&pClient->clientLock);
       nPayloadStart = 0;
       nPacketEnd = 0;

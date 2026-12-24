@@ -430,35 +430,35 @@ void __fastcall ClearScreen(BOOL bPartial) {
     g_pD3DViewport->Clear2(1, &nViewportLeft, 1, -16777216, 0.0, 0);
 }
 
-// Calculates viewport rectangle based on screen panel layout. nScreenPanels=0: full screen. nScreenPanels=1: left half. nScreenPanels=2: right half. When bUsePanelOffset=0, adds 32-pixel border and adjusts for status bar (47 pixels). When bUsePanelOffset=1, applies quarter-width offset for panel centering (stored in pOffset).
-static void __thiscall CalcViewportRect(int nScreenPanels, RECT * pRect, int * pOffset, int bUsePanelOffset) {
-    if (!pRect) {
+// Calculates viewport rectangle based on screen panel layout. nScreenPanels=0: full screen. nScreenPanels=1: left half. nScreenPanels=2: right half. When bUsePanelOffset=0, adds 32-pixel border and adjusts for status bar (47 pixels). When bUsePanelOffset=1, applies quarter-width offset for panel centering (stored in pnXScrollOffset).
+static void __thiscall CalcViewportRect(int nScreenPanels, RECT * prClip, int * pnXScrollOffset, int bUsePanelOffset) {
+    if (!prClip) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x53);
       exit(-1);
     }
 
-    pRect->left = 0;
-    pRect->right = RENDERER_nWindowWidth;
-    pRect->top = 0;
-    pRect->bottom = RENDERER_nWindowHeight - 0x2f;
+    prClip->left = 0;
+    prClip->right = RENDERER_nWindowWidth;
+    prClip->top = 0;
+    prClip->bottom = RENDERER_nWindowHeight - 0x2f;
     if (!bUsePanelOffset) {
-      pRect->left = -0x20;
-      pRect->bottom += 0x20;
+      prClip->left = -0x20;
+      prClip->bottom += 0x20;
       switch (nScreenPanels) {
         case 1:
           {
-            pRect->right -= RENDERER_nWindowWidth / 2;
+            prClip->right -= RENDERER_nWindowWidth / 2;
             return;
           }
         case 2:
           {
-            pRect->left = RENDERER_nWindowWidth / 2 - 0x20;
+            prClip->left = RENDERER_nWindowWidth / 2 - 0x20;
             return;
           }
       }
     } else {
       int nQuarterWidth;
-      if (!pOffset) {
+      if (!pnXScrollOffset) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x69);
         exit(-1);
       }
@@ -467,16 +467,16 @@ static void __thiscall CalcViewportRect(int nScreenPanels, RECT * pRect, int * p
       switch (nScreenPanels) {
         case 1:
           {
-            *pOffset = -nQuarterWidth;
-            pRect->right -= nQuarterWidth;
-            pRect->left += nQuarterWidth;
+            *pnXScrollOffset = -nQuarterWidth;
+            prClip->right -= nQuarterWidth;
+            prClip->left += nQuarterWidth;
             break;
           }
         case 2:
           {
-            *pOffset = nQuarterWidth;
-            pRect->right -= nQuarterWidth;
-            pRect->left += nQuarterWidth;
+            *pnXScrollOffset = nQuarterWidth;
+            prClip->right -= nQuarterWidth;
+            prClip->left += nQuarterWidth;
             return;
           }
       }
@@ -549,14 +549,14 @@ int32_t __fastcall BuildShadowTileVertices(D2TileLibraryEntryStrc * pTileLibrary
     }
 
     nTilePosY += 32;
-    for (int i = 0; i < pTileLibraryEntryStrc->nSubTiles; ++i) {
-      const int nLeft = pTileLibraryEntryStrc->pSubTiles[i].nOffsetX + nTilePosX;
-      const int nBottom = pTileLibraryEntryStrc->pSubTiles[i].nOffsetY + nTilePosY;
+    for (int i = 0; i < pTileLibraryEntryStrc->nCompCount; ++i) {
+      const int nLeft = pTileLibraryEntryStrc->ptCompArray[i].nOffsetX + nTilePosX;
+      const int nBottom = pTileLibraryEntryStrc->ptCompArray[i].nOffsetY + nTilePosY;
       if (nLeft >= tClip.left && nLeft < tClip.right && nBottom >= tClip.top && nBottom < tClip.bottom) {
         const int nTop = nBottom - 32;
         bRendered = 1;
         const int nRight = nLeft + 32;
-        d3dFloorCache::DrawSubtileToTexture(&pTileLibraryEntryStrc->pSubTiles[i]);
+        d3dFloorCache::DrawSubtileToTexture(&pTileLibraryEntryStrc->ptCompArray[i]);
         gaD3DPerspectiveVertices[0].fX = (float)nLeft;
         gaD3DPerspectiveVertices[0].fY = (float)nTop;
         gaD3DPerspectiveVertices[1].fX = (float)nLeft;
@@ -589,9 +589,9 @@ int __fastcall DrawShadowTileWithPerspective(D2TileLibraryEntryStrc * pTileEntry
     CalcViewportRect(nScreenSplitIndex, &tViewport, &nPanelXOffset, 1);
     nTilePosX <<= 13;
     nTilePosY <<= 13;
-    for (int nSubtileIndex = 0; nSubtileIndex < pTileEntry->nSubTiles; ++nSubtileIndex) {
-      const int nSubtileCol = pTileEntry->pSubTiles[nSubtileIndex].nOffsetX >> 5;
-      const int nSubtileRow = (pTileEntry->pSubTiles[nSubtileIndex].nOffsetY + 0x60) >> 5;
+    for (int nSubtileIndex = 0; nSubtileIndex < pTileEntry->nCompCount; ++nSubtileIndex) {
+      const int nSubtileCol = pTileEntry->ptCompArray[nSubtileIndex].nOffsetX >> 5;
+      const int nSubtileRow = (pTileEntry->ptCompArray[nSubtileIndex].nOffsetY + 0x60) >> 5;
       const int nCornerX = ((nSubtileCol + 2 * nSubtileRow) << 16) - 0x38000;
       const int nCornerY = (((nSubtileRow << nOne) - nSubtileCol) << 16) + 0x18000;
       int nStartY = nCornerY + nTilePosY;
@@ -611,7 +611,7 @@ int __fastcall DrawShadowTileWithPerspective(D2TileLibraryEntryStrc * pTileEntry
       gaD3DPerspectiveStripVertices[2].fY = (float)nScreenSplitIndex;
       if (D3D_VERTEX_IN_VIEWPORT(gaD3DPerspectiveStripVertices[0], tViewport)) {
 draw_subtile:
-        d3dFloorCache::DrawSubtileToTexture(&pTileEntry->pSubTiles[nSubtileIndex]);
+        d3dFloorCache::DrawSubtileToTexture(&pTileEntry->ptCompArray[nSubtileIndex]);
         const float fPanelXOffset = (float)nPanelXOffset;
         D2D3DVertexStrc* pfVertex = gaD3DPerspectiveStripVertices;
         int nRowY = nStartY;
@@ -692,12 +692,12 @@ static BOOL __stdcall BuildWallTileVerticesNoPerspective(D2TileLibraryEntryStrc 
     // The original walks pSubTiles by a byte offset with its own stack slot, zeroed only once the loop is
     // known to run. Indexing pSubTiles[i] lets VC8 keep i * sizeof in a register across the back edge.
     int i = 0;
-    if (pTile->nSubTiles > 0) {
+    if (pTile->nCompCount > 0) {
       int nSubTileOffset = 0;
       do {
-        const int nOffsetX = ((D2GroundSubTileStrc*)((char*)pTile->pSubTiles + nSubTileOffset))->nOffsetX;
+        const int nOffsetX = ((D2GroundSubTileStrc*)((char*)pTile->ptCompArray + nSubTileOffset))->nOffsetX;
         const int nX = nPosX + nOffsetX;
-        const int nY = nPosY + ((D2GroundSubTileStrc*)((char*)pTile->pSubTiles + nSubTileOffset))->nOffsetY;
+        const int nY = nPosY + ((D2GroundSubTileStrc*)((char*)pTile->ptCompArray + nSubTileOffset))->nOffsetY;
         if (nX >= tClip.left && nX < tClip.right && nY >= tClip.top && nY < tClip.bottom) {
           const int nColumn = nOffsetX >> 5;
           const uint32_t nLeftLight = pLight[nColumn];
@@ -705,7 +705,7 @@ static BOOL __stdcall BuildWallTileVerticesNoPerspective(D2TileLibraryEntryStrc 
           const int nTop = nY - 32;
           const int nRight = nX + 32;
           bRendered = 1;
-          d3dFloorCache::DrawSubtileToTexture((D2GroundSubTileStrc*)((char*)pTile->pSubTiles + nSubTileOffset));
+          d3dFloorCache::DrawSubtileToTexture((D2GroundSubTileStrc*)((char*)pTile->ptCompArray + nSubTileOffset));
           gaD3DPerspectiveVertices[0].fX = (float)nX;
           gaD3DPerspectiveVertices[0].fY = (float)nTop;
           gaD3DPerspectiveVertices[1].fX = (float)nX;
@@ -722,7 +722,7 @@ static BOOL __stdcall BuildWallTileVerticesNoPerspective(D2TileLibraryEntryStrc 
         }
         nSubTileOffset += sizeof(D2GroundSubTileStrc);
         ++i;
-      } while (i < pTile->nSubTiles);
+      } while (i < pTile->nCompCount);
     }
 
     return bRendered;
@@ -743,9 +743,9 @@ static BOOL __stdcall DrawWallTileWithPerspective(D2TileLibraryEntryStrc * pTile
         exit(-1);
     }
 
-    for (int i = 0; i < pTile->nSubTiles; ++i) {
-        int nCol = pTile->pSubTiles[i].nOffsetX >> 5;
-        int nHeight = pTile->pSubTiles[i].nOffsetY;
+    for (int i = 0; i < pTile->nCompCount; ++i) {
+        int nCol = pTile->ptCompArray[i].nOffsetX >> 5;
+        int nHeight = pTile->ptCompArray[i].nOffsetY;
         if (nCol < 0 || nCol > 4) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x21b);
             exit(-1);
@@ -788,7 +788,7 @@ static BOOL __stdcall DrawWallTileWithPerspective(D2TileLibraryEntryStrc * pTile
             int nMixG = (uint8_t)(((uint8_t)(aColors[2] >> 8) + (uint8_t)(aColors[0] >> 8)) >> 1);
             int nMixB = (uint8_t)(((uint8_t)aColors[2] + (uint8_t)aColors[0]) >> 1);
             aColors[1] = (((((nMixA << 8) + nMixR) << 8) + nMixG) << 8) + nMixB;
-            d3dFloorCache::DrawSubtileToTexture(&pTile->pSubTiles[i]);
+            d3dFloorCache::DrawSubtileToTexture(&pTile->ptCompArray[i]);
 
             for (int nRow = 0; nRow < 5; ++nRow) {
                 int nDepth = nRow << 3;

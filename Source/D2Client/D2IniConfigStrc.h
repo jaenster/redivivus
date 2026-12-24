@@ -17,7 +17,7 @@
 // Forward declarations
 typedef uint32_t eD2ArenaFlags;
 typedef uint32_t eD2GSGameType;
-typedef uint8_t eD2PlayerClassID;
+typedef uint8_t PLAYER_CLASS;
 struct D2IniConfigStrc;
 #ifndef RECON_FPTD_fnApplyPrepatch
 #define RECON_FPTD_fnApplyPrepatch
@@ -354,7 +354,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2IniConfigStrc {
     /* 0x0D5 */ char szREALM[24];
     /* 0x0ED */ D2CharSelSaveDataStrc CharSelSaveDataStrc;
     /* 0x1ED */ char nCTEMP_MaybePlayerClass;
-    /* 0x1EE */ eD2PlayerClassID eCTEMP_eD2PlayerClassID;
+    /* 0x1EE */ PLAYER_CLASS eCTEMP_eD2PlayerClassID;
     /* 0x1EF */ eD2PlayerStatus eCTEMP_eD2PlayerStatus;
     /* 0x1F1 */ bool bNOMONSTERS;
     /* 0x1F2 */ int nMONSTERCLASS;
@@ -395,7 +395,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2IniConfigStrc {
     /* 0x25D */ char szGameDescription[256];
     /* 0x35D */ bool bSKIPTOBNET;
     /* 0x35E */ uint8_t nScreenToShow;
-    /* 0x35F */ bool bMainMenuEntered; // set once the main menu has been entered (after the intro, or on SKIPTOBNET); MainMenus halts if already set
+    /* 0x35F */ bool bShownLogo; // set once the main menu has been entered (after the intro, or on SKIPTOBNET); MainMenus halts if already set
     /* 0x360 */ uint8_t padding_0x360;
     /* 0x361 */ char szChannel[32]; // current chat channel
     /* 0x381 */ char szFirstChannel[32]; // first channel joined; listed first in the channel dialog

@@ -93,12 +93,12 @@ typedef void (__fastcall *fpFlagOperations)(int * pFlag, int nFlag);
 #define D2_DEFINED_D2GemsTableStrc
 struct D2GemsTableStrc {
     /* 0x00 */ int nSize;
-    /* 0x04 */ D2GemsTxt * pTable;
+    /* 0x04 */ D2GemsTxt * ptItemMods;
 };
 #endif // D2_DEFINED_D2GemsTableStrc
 
 namespace D2Common::DATATBLS::ItemTbls {
-extern D2RunesTxtTableStrc nTxtRunesSize;
+extern D2RunesTxtTableStrc sgtRuneWordsTblDesc;
 } // namespace D2Common::DATATBLS::ItemTbls
 namespace D2Common::ITEMS::Items {
 extern D2DataTableTxtStrc * sgptDataTable;
@@ -127,35 +127,41 @@ namespace D2Common::Chat::Ignorelist::StringEntryNode {
 extern char gszTypeNameStringEntryNode[24];
 } // namespace D2Common::Chat::Ignorelist::StringEntryNode
 namespace D2Common::DATATBLS::BeltsTbls {
-extern D2BeltsTxt * pTxtBelts;
+extern D2BeltsTxt * sgptBeltInitStats;
 } // namespace D2Common::DATATBLS::BeltsTbls
 namespace D2Common::DATATBLS::ItemTbls {
-extern D2MagicAffixTableStrc gsMagicAffixTable;
+extern D2MagicAffixTableStrc sgtMagicItemModsDataTblDesc;
 extern D2MagicAffixTableStrc pTxtMagicAffixes;
-extern D2GemsTableStrc nTxtGemsSize;
+extern D2GemsTableStrc sgtGemItemModsDataTblDesc;
 } // namespace D2Common::DATATBLS::ItemTbls
 namespace D2Common::DATATBLS::LvlTbls {
 extern int nTxtLvlTypesSize;
-extern D2LvlWarpTxt * pTxtLvlWarp;
+extern D2LvlWarpTxt * sgptWarpDefs;
 extern int nTxtLvlWarpSize;
-extern D2LvlMazeTxt * sgpTxtLvlMaze;
-extern int nTxtLvlMazeSize;
-extern D2LvlSubTxt * sgpTxtLvlSub;
+extern D2LvlMazeTxt * sgptMazeDefs;
+extern int sgnMazeDefs;
+extern D2LvlSubTxt * sgptTileSubs;
 extern int nTxtLvlSubSize;
 } // namespace D2Common::DATATBLS::LvlTbls
 namespace D2Common::DATATBLS::MonsterTbls {
-extern D2DataTableTxtStrc sgtDataTable;
-extern unsigned int gnMonItemPercentTxtRecordCount;
+extern D2DataTableTxtStrc sgtDataTables;
+struct D2MonItemPercentTableStrc {
+    unsigned int nSize;
+    D2MonItemPercentTxt * ptPercent;
+};
+extern D2MonItemPercentTableStrc sgtMonItemPercentDataTblDesc;
 } // namespace D2Common::DATATBLS::MonsterTbls
 namespace D2Common::DATATBLS::ObjectTbls {
-extern D2ObjectsTxt * sgpTxtObjects;
-extern int nTxtObjectsSize;
+struct D2ObjectDataTableStrc {
+    D2ObjectsTxt * pTxtObjects;
+    int nObjectCount;
+};
+extern D2ObjectDataTableStrc sgtObjectDataTable;
 } // namespace D2Common::DATATBLS::ObjectTbls
 namespace D2Common::DATATBLS::OverlayTbls {
 extern uint32_t gaOverlayVariantCodes[43];
 } // namespace D2Common::DATATBLS::OverlayTbls
 namespace D2Common::DATATBLS::TokTbls {
-extern unsigned int nTxtMonModeSize;
 } // namespace D2Common::DATATBLS::TokTbls
 namespace D2Common::Drlg {
 extern uint8_t gaWallNeighborOrientTable[256];
@@ -215,6 +221,6 @@ extern D2MonSeqMonsterTbls gaPlayerSeqTblsShapeshift[14];
 extern D2MonSeqMonsterTbls gaPlayerSeqTblsBladeFury[14];
 } // namespace D2Common::Merc
 namespace D2Common::Txt::Cube {
-extern int nTxtCubeMainSize;
+extern int sgnNumCubeRecipes;
 } // namespace D2Common::Txt::Cube
 #endif // D2_MODULE_D2Common

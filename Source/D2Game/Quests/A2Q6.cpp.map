@@ -46,7 +46,7 @@
       ],
       "usedTypes": [
         "D2QuestDataStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "700782d8",
@@ -119,7 +119,7 @@
         "SendQuestUpdateToPlayer"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "6addd251",
@@ -181,7 +181,7 @@
       "usedTypes": [
         "D2QuestDataStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "e143dd69",
@@ -217,7 +217,7 @@
         "InitUpdateEventAttachEventSound"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "67f03910",
@@ -311,7 +311,7 @@
       ],
       "usedTypes": [
         "D2BitBufferStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "12081f19",
@@ -355,7 +355,7 @@
       "usedTypes": [
         "D2QuestDataStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2LevelId",
         "int32_t"
@@ -393,13 +393,13 @@
         "GetQuestState",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "SetDurielComplete"
       ],
       "usedTypes": [
         "D2QuestDataStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eAct"
       ],
@@ -437,7 +437,7 @@
         "ExecuteFuncForEveryPartyMember"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "be99f971",
@@ -474,7 +474,7 @@
         "SendQuestStatePacket"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "e85eede8",
@@ -510,7 +510,7 @@
       "usedTypes": [
         "D2BitBufferStrc",
         "D2QuestDataStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "6cbc03c9",
       "paramStorage": [
@@ -574,7 +574,7 @@
         "D2QuestDataA2Q6Strc",
         "D2QuestDataStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc *",
+        "UNIT *",
         "SGAMEDATA",
         "int32_t",
         "uint16_t"
@@ -640,13 +640,13 @@
         "GetQuestState",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "SetQuestState"
       ],
       "usedTypes": [
         "D2QuestDataStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eAct"
       ],
@@ -689,7 +689,7 @@
       ],
       "usedTypes": [
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2LevelId"
       ],
@@ -743,7 +743,7 @@
         "D2QuestArgStrc",
         "D2QuestDataA2Q6Strc",
         "D2QuestDataStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitDataPlayerStrc",
         "SGAMEDATA"
       ],
@@ -813,7 +813,7 @@
       "usedTypes": [
         "D2BitBufferStrc",
         "D2QuestDataStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2MonsterClassId"
       ],
       "dh": "b5a958a1",
@@ -985,7 +985,7 @@
       "usedTypes": [
         "D2GSPacketSrv0x",
         "D2QuestDataStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2LevelId"
       ],
@@ -1084,7 +1084,7 @@
         "D2ObjectsTxt",
         "D2QuestDataA2Q6Strc",
         "D2QuestDataStrc",
-        "D2RoomStrc",
+        "ROOM",
         "SGAMEDATA",
         "int32_t",
         "uint8_t"
@@ -1276,14 +1276,14 @@
         "GetQuestState",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "SetQuestState",
         "IsInteractingWithPlayer",
         "RemoveQuestItemFromPlayer"
       ],
       "usedTypes": [
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eAct"
       ],
@@ -1330,7 +1330,7 @@
         "D2GSPacketSrv0x",
         "D2ObjectOperateFnArg",
         "D2QuestDataStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2ObjectAnimMode",
         "int32_t",
         "uint32_t"
@@ -1378,9 +1378,9 @@
         "D2MissilesTxt",
         "D2QuestDataA2Q6Strc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
-        "eD2UnitType"
+        "UNIT_TYPE"
       ],
       "dh": "9a16cc3a",
       "paramStorage": [

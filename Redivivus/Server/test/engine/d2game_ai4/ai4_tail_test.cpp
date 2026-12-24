@@ -33,20 +33,20 @@ constexpr int kCorpseExplosion = 74;
 constexpr int kBoneSpirit = 93;
 
 struct Out {
-    eD2UnitType eType = (eD2UnitType)0x55;
+    UNIT_TYPE eType = (UNIT_TYPE)0x55;
     int nGuid = 0x55;
     uint32_t nX = 0x55;
     uint32_t nY = 0x55;
 };
 
-int32_t Cast(::SGAMEDATA * pGame, D2UnitStrc * pMon, int nSkill, D2UnitStrc * pTarget, Out & t) {
+int32_t Cast(::SGAMEDATA * pGame, UNIT * pMon, int nSkill, UNIT * pTarget, Out & t) {
     return AI::MonsterCastItemEffectSkill(pGame, pMon, (eD2Skills)nSkill, 1, pTarget, 0, 0, &t.eType, &t.nGuid, &t.nX, &t.nY, 0);
 }
 
-uint32_t Sp1X(D2UnitStrc * p) {
+uint32_t Sp1X(UNIT * p) {
     return D2Common::PATH::DynamicPath::GetXSP1(p->pPath.pDynamicPath);
 }
-uint32_t Sp1Y(D2UnitStrc * p) {
+uint32_t Sp1Y(UNIT * p) {
     return D2Common::PATH::DynamicPath::GetYSP1(p->pPath.pDynamicPath);
 }
 
@@ -58,20 +58,20 @@ TEST_CASE("ai4 tail: an item-effect cast needs an ItemEffect skill and puts the 
     Field f(1, "ai4tal1");
     REQUIRE(f.Ok());
     ::SGAMEDATA * pGame = f.Game();
-    D2UnitStrc * pMon = f.Spawn(kZombie, 4, 0, 0x4701);
+    UNIT * pMon = f.Spawn(kZombie, 4, 0, 0x4701);
     REQUIRE(pMon != nullptr);
     Out t;
     // Attack and a skill without ItemEffect return 0 before touching anything.
     CHECK(Cast(pGame, pMon, kAttack, f.Player(), t) == 0);
     CHECK(Cast(pGame, pMon, kJab, f.Player(), t) == 0);
     CHECK(t.nGuid == 0x55);
-    // Fire Bolt has no ItemTarget: the out values are UNIT_COUNT / -1 / 0, 0 and the missile spawns.
+    // Fire Bolt has no ItemTarget: the out values are NUM_UNITTYPE / -1 / 0, 0 and the missile spawns.
     // With no old target the SP1 the cast set is put back to what it was, and the SKSRVDOFUNC bit too.
     const uint32_t nX = Sp1X(pMon);
     const uint32_t nY = Sp1Y(pMon);
     pMon->eUnitFlags &= ~UNITFLAG_SKSRVDOFUNC;
     CHECK(Cast(pGame, pMon, kFireBolt, f.Player(), t) != 0);
-    CHECK(t.eType == UNIT_COUNT);
+    CHECK(t.eType == NUM_UNITTYPE);
     CHECK(t.nGuid == -1);
     CHECK(t.nX == 0);
     CHECK(t.nY == 0);
@@ -94,7 +94,7 @@ TEST_CASE("ai4 tail: the walk-point cast picks a free spot within 20 from the se
     Field f(1, "ai4tal2");
     REQUIRE(f.Ok());
     ::SGAMEDATA * pGame = f.Game();
-    D2UnitStrc * pMon = f.Spawn(kZombie, 3, 2, 0x4702);
+    UNIT * pMon = f.Spawn(kZombie, 3, 2, 0x4702);
     REQUIRE(pMon != nullptr);
     for (uint32_t nSeed = 1; nSeed <= 8; nSeed++) {
         CAPTURE(nSeed);
@@ -135,16 +135,16 @@ TEST_CASE("ai4 tail: the corpse cast targets a corpse in range and gives up with
     Field f(1, "ai4tal3");
     REQUIRE(f.Ok());
     ::SGAMEDATA * pGame = f.Game();
-    D2UnitStrc * pMon = f.Spawn(kZombie, -4, 0, 0x4703);
+    UNIT * pMon = f.Spawn(kZombie, -4, 0, 0x4703);
     REQUIRE(pMon != nullptr);
     Out t;
     // No corpse about: FindAndTargetCorpse fails and the cast returns 0 (the out values reset).
     CHECK(Cast(pGame, pMon, kCorpseExplosion, nullptr, t) == 0);
-    CHECK(t.eType == UNIT_COUNT);
+    CHECK(t.eType == NUM_UNITTYPE);
     CHECK(t.nGuid == -1);
-    D2UnitStrc * pCorpse = Corpse(f, kFallen, -3, 2, 0x4704);
+    UNIT * pCorpse = Corpse(f, kFallen, -3, 2, 0x4704);
     REQUIRE(pCorpse != nullptr);
-    eD2UnitType eType = UNIT_COUNT;
+    UNIT_TYPE eType = NUM_UNITTYPE;
     int nGuid = -1;
     if (AI::FindAndTargetCorpse(pGame, pMon, kCorpseExplosion, 1, &eType, &nGuid)) {
         CHECK(eType == UNIT_MONSTER);
@@ -162,20 +162,20 @@ TEST_CASE("ai4 tail: the killer cast keeps a target the caster has") {
     Field f(1, "ai4tal4");
     REQUIRE(f.Ok());
     ::SGAMEDATA * pGame = f.Game();
-    D2UnitStrc * pMon = f.Spawn(kZombie, 4, -2, 0x4705);
+    UNIT * pMon = f.Spawn(kZombie, 4, -2, 0x4705);
     REQUIRE(pMon != nullptr);
     // AcquireKillerAsTarget (mac 0025c7c7) only looks for the killer when there is no target: with
     // the player set as the target it returns 1 and writes nothing.
     D2Common::Units::SetTargetUnitForDynamicUnit(pMon, f.Player());
-    eD2UnitType eType = (eD2UnitType)0x55;
+    UNIT_TYPE eType = (UNIT_TYPE)0x55;
     int nGuid = 0x55;
     CHECK(AI::AcquireKillerAsTarget(pGame, pMon, 0, 0, &eType, &nGuid) == 1);
-    CHECK(eType == (eD2UnitType)0x55);
+    CHECK(eType == (UNIT_TYPE)0x55);
     CHECK(nGuid == 0x55);
-    // Through Bone Spirit (ItemTarget 4) with the player as pUnit2 the out values stay UNIT_COUNT.
+    // Through Bone Spirit (ItemTarget 4) with the player as pUnit2 the out values stay NUM_UNITTYPE.
     Out t;
     CHECK(Cast(pGame, pMon, kBoneSpirit, f.Player(), t) != 0);
-    CHECK(t.eType == UNIT_COUNT);
+    CHECK(t.eType == NUM_UNITTYPE);
     CHECK(t.nGuid == -1);
     f.Free(pMon);
 }
@@ -185,11 +185,11 @@ TEST_CASE("ai4 tail: casting on a unit or a point refuses an uninterruptable cas
     UnitScope tScope;
     Field f(1, "ai4tal5");
     REQUIRE(f.Ok());
-    D2UnitStrc * pMon = f.Spawn(kZombie, 5, 1, 0x4706);
+    UNIT * pMon = f.Spawn(kZombie, 5, 1, 0x4706);
     REQUIRE(pMon != nullptr);
     const POINT tPl = Coords(f.Player());
     // SkillCastOnTargetUnit (mac 0025caf0) and CastItemEffectSkill (mac 0025cc00): 1 when the cast
-    // spawned something, 0 for no unit, no ItemEffect, or STATE_uninterruptable.
+    // spawned something, 0 for no unit, no ItemEffect, or UNIT_STATE_UNINTERRUPTABLE.
     CHECK(AI::SkillCastOnTargetUnit(pMon, (eD2Skills)kFireBolt, 1, f.Player(), 0) == 1);
     CHECK(AI::SkillCastOnTargetUnit(pMon, (eD2Skills)kJab, 1, f.Player(), 0) == 0);
     CHECK(AI::SkillCastOnTargetUnit(pMon, (eD2Skills)kFireBolt, 1, nullptr, 0) == 0);
@@ -198,10 +198,10 @@ TEST_CASE("ai4 tail: casting on a unit or a point refuses an uninterruptable cas
     CHECK(AI::CastItemEffectSkill(pMon, (eD2Skills)kTeleport, 1, (uint32_t)tPl.x, (uint32_t)tPl.y, 0) == 1);
     CHECK(AI::CastItemEffectSkill(pMon, (eD2Skills)kJab, 1, (uint32_t)tPl.x, (uint32_t)tPl.y, 0) == 0);
     CHECK(AI::CastItemEffectSkill(nullptr, (eD2Skills)kFireBolt, 1, 0, 0, 0) == 0);
-    D2Common::DATATBLS::ItemStats::SetState(pMon, STATE_uninterruptable, 1);
+    D2Common::DATATBLS::ItemStats::SetState(pMon, UNIT_STATE_UNINTERRUPTABLE, 1);
     CHECK(AI::SkillCastOnTargetUnit(pMon, (eD2Skills)kFireBolt, 1, f.Player(), 0) == 0);
     CHECK(AI::CastItemEffectSkill(pMon, (eD2Skills)kFireBolt, 1, (uint32_t)tPl.x, (uint32_t)tPl.y, 0) == 0);
-    D2Common::DATATBLS::ItemStats::SetState(pMon, STATE_uninterruptable, 0);
+    D2Common::DATATBLS::ItemStats::SetState(pMon, UNIT_STATE_UNINTERRUPTABLE, 0);
     f.Free(pMon);
 }
 
@@ -215,11 +215,11 @@ TEST_CASE("ai4 tail: a trap's retaliation hits for a share of the victim's life 
     // with 0x804 finds nothing between it and the victim): the "trap" whose seed and Damage column
     // CalcCounterAttackDamage reads.
     const POINT tPl = Coords(f.Player());
-    D2UnitStrc * pTrap = nullptr;
+    UNIT * pTrap = nullptr;
     for (int dx = 2; dx <= 4 && !pTrap; dx++) {
-        D2RoomStrc * pRoom = D2Common::Collision::DungeonFindRoomGame(f.Room(), tPl.x + dx, tPl.y);
+        ROOM * pRoom = D2Common::Collision::DungeonFindRoomGame(f.Room(), tPl.x + dx, tPl.y);
         if (pRoom) {
-            pTrap = D2Game::UNIT::SUnit::CreateUnit(UNIT_OBJECT, 61, tPl.x + dx, tPl.y, pGame, pRoom, 1, 0, 0);
+            pTrap = D2Game::UNIT::SUnit::CreateUnit(UNIT_OBJECT, 61, tPl.x + dx, tPl.y, pGame, pRoom, 1, OBJECT_MODE_NEUTRAL, 0);
         }
     }
     REQUIRE(pTrap != nullptr);
@@ -228,7 +228,7 @@ TEST_CASE("ai4 tail: a trap's retaliation hits for a share of the victim's life 
     // least 0x41 percent.
     // The victim is the player: DamageApplyDamageToUnit drops a hit the attacker could not make
     // (CheckIfCanAttackTarget), and a trap object attacks players.
-    D2UnitStrc * pVictim = f.Player();
+    UNIT * pVictim = f.Player();
     const int32_t nLife = 40000;
     const int32_t nMin = nLife >> 5;
     const int32_t nMax = (nLife >> 3) + 0xff;
@@ -237,11 +237,11 @@ TEST_CASE("ai4 tail: a trap's retaliation hits for a share of the victim's life 
         for (uint32_t nSeed = 1; nSeed <= 10; nSeed++) {
             CAPTURE(nType);
             CAPTURE(nSeed);
-            D2Common::Stats::StatsEx::SetUnitStat(pVictim, UNITSTAT_maxhp, nLife, 0);
-            D2Common::Stats::StatsEx::SetUnitStat(pVictim, UNITSTAT_hitpoints, nLife, 0);
+            D2Common::Stats::StatsEx::SetUnitStat(pVictim, STATS_MAXHP, nLife, 0);
+            D2Common::Stats::StatsEx::SetUnitStat(pVictim, STATS_HITPOINTS, nLife, 0);
             D2Common::Seed::InitSeedParam666(&pTrap->sSeed, (int32_t)nSeed);
             AI::CalcCounterAttackDamage(pGame, pTrap, pVictim, nType);
-            const int32_t nLoss = nLife - Stat(pVictim, UNITSTAT_hitpoints);
+            const int32_t nLoss = nLife - Stat(pVictim, STATS_HITPOINTS);
             CHECK(nLoss >= 0);
             CHECK(nLoss <= nMax);
             if (nLoss > 0) {

@@ -16,11 +16,11 @@
 #include "Source/D2Common/D2Common.h"
 
 // Forward declarations
-struct D2ClientStrc;
+struct SCLIENT;
 struct D2InventoryStrc;
-struct D2RoomStrc;
+struct ROOM;
 struct D2SaveFileHeaderStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct D2UnknownItemRelatedStruct;
 struct SGAMEDATA;
 typedef uint32_t eD2Skills;
@@ -30,7 +30,7 @@ typedef uint32_t eD2Skills;
 union _oldSaveGameLoadingPart7_part1_Slotm8 {
     operator uint32_t() const { return *reinterpret_cast<const uint32_t*>(this); }
 
-    /* 0x00 */ struct D2ClientStrc * pClientLocal;
+    /* 0x00 */ struct SCLIENT * pClientLocal;
     /* 0x00 */ uint32_t nItemBytesRead;
 };
 
@@ -123,56 +123,56 @@ namespace D2Game::PLAYER::PlayerSave {
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
 // Restores a single item from player save data into the live game. Calls sPlrSaveCreateItemFromSaveData to instantiate the item unit, then dispatches on its eAnimMode (repurposed as storage-location enum): Death=inventory grid placement, Neutral=body-location equip, Walk=belt slot, GetHit=quest-reward copy, TownWalk=socketed-inside-item placement. Sets *ppItemOut on success and writes the storage type to *pnStorageTypeOut. Returns 0 on success, 0xC on failure.
 // @sourcefile .\PLAYER\PlrSave.cpp
-int __fastcall PlrSaveRestoreItemFromSaveData(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnknownItemRelatedStruct * pItemUnknownStructure, struct D2UnitStrc * * ppItemOut, uint32_t * pnStorageTypeOut);
+int __fastcall PlrSaveRestoreItemFromSaveData(::SGAMEDATA * pGame, struct UNIT * pUnit, struct D2UnknownItemRelatedStruct * pItemUnknownStructure, struct UNIT * * ppItemOut, uint32_t * pnStorageTypeOut);
 // Server-side: restores one saved item onto a player by its saved animMode (storage location), dispatching: Death/default=drop to ground at the item's path position (ItemToInventory); Neutral=equip to its body-loc (EquipItemToBodyLoc); Walk=place in belt (TryPlaceInBelt at the item's X); GetHit=copy into player inventory and apply as a quest reward (ITEMMODE_ApplyQuestReward); TownWalk=nest into the container item identified by eBodyLocation (PutItemInItem, container GUID at +0xc). Run/TownNeutral and any mode > TownWalk fail. Returns 0 on success, 0xc on failure. Used during character load to repopulate a player's items.
 // @sourcefile .\PLAYER\PlrSave.cpp
-int __fastcall PlrSaveRestoreItemToUnit(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pSourceItem, struct D2UnitStrc * eBodyLocation);
+int __fastcall PlrSaveRestoreItemToUnit(::SGAMEDATA * pGame, struct UNIT * pUnit, struct UNIT * pSourceItem, struct UNIT * eBodyLocation);
 // Registers: pGame (ECX) and pUnit (EDX) are passed by the callers but not read.
-int32_t __fastcall SaveSerializeItemIfValid(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pItem, char * szText, size_t nSize, int32_t bUseTradeCopy, int32_t bCheckCanSave, int32_t bSizingPass);
+int32_t __fastcall SaveSerializeItemIfValid(::SGAMEDATA * pGame, struct UNIT * pUnit, struct UNIT * pItem, char * szText, size_t nSize, int32_t bUseTradeCopy, int32_t bCheckCanSave, int32_t bSizingPass);
 // Serializes a player's inventory into the save buffer pData (cap nBufSize). Writes magic 'JM' (0x4d4a), then a 16-bit carried-item count (GetCarriedItemsCount), then each item via SerializeItem/SaveSerializeItemIfValid into an 8KB scratch buffer. Handles equipped weapons and L/R-arm items specially (weapon-swap aware), skips arm items already counted in the equipped set, then iterates all carried items and finally the cursor item (only if UNIT_ITEM). Decrements the count for items that serialize to 0 bytes. Returns the total bytes written via the GuardStack tail (stdcall frame). Out: pBuffer filled; the count field is back-patched at the end.
 // Registers: pGame (ECX) and pUnit (EDX) are forwarded to SaveSerializeItemIfValid.
-int __fastcall SaveSerializeInventoryItems(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2InventoryStrc * pInventory, uint8_t * pData, int32_t nBufSize, int32_t bUseTradeCopy, int32_t bCheckCanSave, int32_t bSizingPass);
-int32_t __fastcall GetCopyInventory(::SGAMEDATA * pGameStrc, struct D2UnitStrc * pUnit, uint16_t * pBuffer, int32_t nBufSize, int32_t bUseTradeCopy, int32_t bCheckCanSave, int32_t bSizingPass);
+int __fastcall SaveSerializeInventoryItems(::SGAMEDATA * pGame, struct UNIT * pUnit, struct D2InventoryStrc * pInventory, uint8_t * pData, int32_t nBufSize, int32_t bUseTradeCopy, int32_t bCheckCanSave, int32_t bSizingPass);
+int32_t __fastcall GetCopyInventory(::SGAMEDATA * pGameStrc, struct UNIT * pUnit, uint16_t * pBuffer, int32_t nBufSize, int32_t bUseTradeCopy, int32_t bCheckCanSave, int32_t bSizingPass);
 // Serializes a player's corpse into the save buffer. Writes magic word 0x4D4A then a has-corpse flag (uint16). If no live corpse unit exists, returns 4 (header-only bytes). Otherwise writes the corpse's world position (X/Y) and delegates to SaveSerializeInventoryItems to append the corpse inventory. Returns total bytes written (inventory size + 16) or halts with fatal error 0x97a/0x984 on buffer-overflow or inventory serialization failure.
-int32_t __fastcall PlrSaveSerializeCorpseData(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint8_t * pData, uint32_t nSize, int32_t bCheckCanSave);
+int32_t __fastcall PlrSaveSerializeCorpseData(::SGAMEDATA * pGame, struct UNIT * pUnit, uint8_t * pData, uint32_t nSize, int32_t bCheckCanSave);
 void __fastcall ByteToHexChar(char * pszHexOut, uint8_t nByteValue);
 char * __fastcall ByteArrayToHexString(char * szOut, uint8_t * pbyData, int32_t nLength);
 // Computes a CRC32 over a D2MissilesTxt row for save-file integrity. For rows with packed flags > 0x5B, temporarily zeros out server-side function IDs (pSrvDoFunc/pSrvHitFunc), sub-missiles, sounds, and extra hit flags before hashing, then restores them — ensuring the CRC covers only data that is stable across patches.
 uint32_t __fastcall CalcChecksum(struct D2SaveFileHeaderStrc * pSaveHeader, int32_t nSize);
-// Top-level player save dispatcher. Clears UNITFLAGEX_UPDATEINV, detects if the player is currently trading (interact with another UNIT_PLAYER), then routes to SaveToBuffer (OBNet/LAN), SaveToFile (SP without BNet service), or SaveToFileBnet (BNet) based on game type and BattleNetServerService pointer.
+// Top-level player save dispatcher. Clears UNITFLAGEX_UPDATEINV, detects if the player is currently trading (interact with another UNIT_PLAYER), then routes to SaveToBuffer (OBNet/LAN), SaveToFile (SP without BNet service), or SaveToFileBnet (BNet) based on game type and pEventCallbackTable pointer.
 // @sourcefile .\PLAYER\PlrSave.cpp
-BOOL __fastcall SaveGameAllGameTypes(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, char * pCharName, BOOL bUnknown);
+BOOL __fastcall SaveGameAllGameTypes(::SGAMEDATA * pGame, struct UNIT * pUnit, char * pCharName, BOOL bUnknown);
 // Parses and validates a legacy/single-player save-game character block when a client loads into the game, then instantiates the player unit. Copies the 0x82-byte save header from pnSaveFile, checks the magic (0xAA55AA55) and size, validates the char name matches the client's, and enforces expansion/hardcore/difficulty-progression rules (calling GuardStack with a distinct error code on each rejection). On success it applies guild tag/name/info and weapon-swap/class flags to the client, sets the act, restores the single-player init seed when applicable, creates the UNIT_PLAYER unit (CreateUnit + sInitPlayer) and sends the init-unit packet, then writes out skill-tab/skill-list counts, remaps the 8 hotkey + left/right skill-hotkey entries, and reports the skill list size via the out-params. *pbCreateNew signals a Battle.net redirect/abort path. Stack-guarded.
-int __fastcall OldSaveGameLoadingPart(::SGAMEDATA * pGame, struct D2ClientStrc * pClient, int * pnSaveFile, struct D2UnitStrc * * ppPlayer, uint32_t * pbCreateNew, uint32_t * pnSaveVersion, uint32_t * pnSkillTabCount, uint32_t * pnSkillCount, uint32_t * pnLeftSkillId, uint32_t * pnRightSkillId, uint32_t * pnSkillListSize);
-int __fastcall OldSaveGameLoadingPart2(struct D2UnitStrc * pUnit, int * pnSaveData, uint32_t dwUnused, uint32_t * pnBytesConsumed);
-int __fastcall OldSaveGameLoadingPart3(struct D2UnitStrc * pUnit, uint32_t * pdwSaveData, uint32_t dwUnused, uint32_t * pnBytesConsumed);
-int __fastcall OldSaveGameLoadingPart4(struct D2UnitStrc * pUnit, uint32_t * pdwSaveCursor, uint32_t dwUnused, uint32_t * pnBytesConsumed);
-int __fastcall OldSaveGameLoadingPart5(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint8_t * pwStatData, int32_t nStatCount, uint32_t dwUnused, int * pnBytesConsumed);
-void __stdcall RestoreSkillLevel(struct D2UnitStrc * pUnit, eD2Skills eSkill, uint8_t byLevel);
+int __fastcall OldSaveGameLoadingPart(::SGAMEDATA * pGame, struct SCLIENT * pClient, int * pnSaveFile, struct UNIT * * ppPlayer, uint32_t * pbCreateNew, uint32_t * pnSaveVersion, uint32_t * pnSkillTabCount, uint32_t * pnSkillCount, uint32_t * pnLeftSkillId, uint32_t * pnRightSkillId, uint32_t * pnSkillListSize);
+int __fastcall OldSaveGameLoadingPart2(struct UNIT * pUnit, int * pnSaveData, uint32_t dwUnused, uint32_t * pnBytesConsumed);
+int __fastcall OldSaveGameLoadingPart3(struct UNIT * pUnit, uint32_t * pdwSaveData, uint32_t dwUnused, uint32_t * pnBytesConsumed);
+int __fastcall OldSaveGameLoadingPart4(struct UNIT * pUnit, uint32_t * pdwSaveCursor, uint32_t dwUnused, uint32_t * pnBytesConsumed);
+int __fastcall OldSaveGameLoadingPart5(::SGAMEDATA * pGame, struct UNIT * pUnit, uint8_t * pwStatData, int32_t nStatCount, uint32_t dwUnused, int * pnBytesConsumed);
+void __stdcall RestoreSkillLevel(struct UNIT * pUnit, eD2Skills eSkill, uint8_t byLevel);
 // Body continues at 00532eb7, the JZ target of 00532eaa - a branch, not a call. Ghidra had a CALL_RETURN flow override there and a separate function named '_oldSaveGameLoadingPart6_part1'; that made EBP look like a parameter and turned this frame's locals into wild pointers.
 // Retired notes from '_oldSaveGameLoadingPart6_part1':
-int __fastcall OldSaveGameLoadingPart6(::SGAMEDATA * pGame, struct D2ClientStrc * pClient, struct D2UnitStrc * pUnit, uint8_t * pSkillSection, uint32_t dwUnused, uint32_t nFormat, uint32_t * pnBytesConsumed);
-// Deserializes one item from a bit-packed save/network buffer into the item struct. Zeroes 0x48 bytes, inits a BitBuffer over szText (0x40 bytes), reads the 32-bit item flags first. Branches on ITEMFLAG_100000 (new format) vs legacy: new format reads full bit fields (format ver, 4-char code, equip loc, storage, ilvl, mode, quality, price, durability, position, fileIndex, init/mod seeds, page) with a COMPACT sub-path and a BODYPART ("ear ") sub-path that reads a 7-bit-per-char name. Legacy path is similar but resolves the item code via ItemsGetLine, also handling the "ear " body-part case. Resolves nItemClassid via ItemsConvertItemCodeToItemClassId. Returns the consumed bit count (new format) or constant 0x19 (legacy). Output: fully populated pItemUnknownStructure.
+int __fastcall OldSaveGameLoadingPart6(::SGAMEDATA * pGame, struct SCLIENT * pClient, struct UNIT * pUnit, uint8_t * pSkillSection, uint32_t dwUnused, uint32_t nFormat, uint32_t * pnBytesConsumed);
+// Deserializes one item from a bit-packed save/network buffer into the item struct. Zeroes 0x48 bytes, inits a BitBuffer over szText (0x40 bytes), reads the 32-bit item flags first. Branches on ITEM_FLAG_100000 (new format) vs legacy: new format reads full bit fields (format ver, 4-char code, equip loc, storage, ilvl, mode, quality, price, durability, position, fileIndex, init/mod seeds, page) with a COMPACT sub-path and a BODYPART ("ear ") sub-path that reads a 7-bit-per-char name. Legacy path is similar but resolves the item code via ItemsGetLine, also handling the "ear " body-part case. Resolves nItemClassid via ItemsConvertItemCodeToItemClassId. Returns the consumed bit count (new format) or constant 0x19 (legacy). Output: fully populated pItemUnknownStructure.
 int32_t __fastcall ParseItemFromBuffer(struct D2UnknownItemRelatedStruct * pItemUnknownStructure, char * szText);
 // Restores a player's item list from a save-game byte stream during load. Expects a "JM" (0x4D4A) section header followed by a uint16 item count; for each item validates the per-item "JM" tag, parses the record via ParseItemFromBuffer into a temp item struct, then instantiates it through PlrSaveRestoreItemFromSaveData (nItemMode==0, inventory items) or sPlrSaveRestoreEquippedItem (equipped items). Maintains a large on-stack uniqueness cache (5119 ints, 5 fields/entry: render flags, armor token, class, weapon class, filename ptr) to dedupe identical gfx records, and recurses into socketed/nested sub-items. Writes total bytes consumed back through pBytesRead. Bails (GuardStack 0xe) on any missing JM header. Server-side __fastcall.
-int __fastcall PlrSaveRestoreItemsFromStream(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, short * pStreamData, uint32_t nUnused4, uint32_t nStreamSize, int32_t nItemMode, int * pBytesRead);
+int __fastcall PlrSaveRestoreItemsFromStream(::SGAMEDATA * pGame, struct UNIT * pUnit, short * pStreamData, uint32_t nUnused4, uint32_t nStreamSize, int32_t nItemMode, int * pBytesRead);
 // Deserializes a save-file item list from the bit stream and rebuilds the units. pItem must be the 'JM' list header (count follows); iterates nItemCount items, parsing each with ReadInfoFromStreamVersioned + ITEMSCreateEx (format eItemFormat), then attaching it to pUnit via PlrSaveRestoreItemToUnit or, when bUsePageHandler set, SetPageAndQuestHandler. For each item also reads its socketed/contained items (usedSockets) and attaches them to the parent. Frees units that fail to restore, and strips items whose runeword no longer validates. Writes bytes-consumed back through ppnShort. Returns 0 on success, 0xe on a parse/format error.
-int __fastcall PlrSaveLoadItemListFromStream(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint8_t * pItem, uint32_t eItemFormat, int32_t nStreamEnd, int32_t bUsePageHandler, uint32_t * ppnBytesConsumed);
-int __fastcall PlrSaveDispatchItemLoadByFormat(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pItemData, uint32_t eFormat, int32_t nStreamEnd, int32_t bUsePageHandler, uint32_t * ppnShort);
-int32_t __fastcall OldSaveGameLoadingPart7(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint8_t * pSection, uint32_t nFormat, int32_t nRemainingSize, uint32_t * pnBytesConsumed);
+int __fastcall PlrSaveLoadItemListFromStream(::SGAMEDATA * pGame, struct UNIT * pUnit, uint8_t * pItem, uint32_t eItemFormat, int32_t nStreamEnd, int32_t bUsePageHandler, uint32_t * ppnBytesConsumed);
+int __fastcall PlrSaveDispatchItemLoadByFormat(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pItemData, uint32_t eFormat, int32_t nStreamEnd, int32_t bUsePageHandler, uint32_t * ppnShort);
+int32_t __fastcall OldSaveGameLoadingPart7(::SGAMEDATA * pGame, struct UNIT * pUnit, uint8_t * pSection, uint32_t nFormat, int32_t nRemainingSize, uint32_t * pnBytesConsumed);
 int __fastcall Unknown2(int nBase, int nMultiplier);
 // Lookup table function: given a character class index (wHirelingId, 0x00–0x1b) and a character level (nLevel), returns the base experience-point threshold (or similar save-load scalar) for that class/level bracket. All paths return a constant or one of two bracket constants selected by level comparison. Part of the old save-game loading path (PlayerSave), used when reconstructing character progression data from .d2s files.
 int32_t __fastcall OldSaveGameLoadingPart8Part1Part1(uint16_t wHirelingId, int32_t nLevel);
 uint32_t __fastcall OldSaveGameLoadingPart8Part1(::SGAMEDATA * pGame, uint16_t wHirelingId, uint32_t dwExperience);
 // Restores skill hotkeys and active left/right skill assignments from a legacy save stream. Reads up to 8 hotkey entries (indices 8-15) from pData, remapping raw skill byte values (0x9C-0xD8 range shifted +0x41, 0xFF → -1) via SetGotkeyInfo. If stream is long enough also restores shift-left/right skill slots. Outputs bytes consumed in *pnBytesConsumed.
 // @sourcefile .\PLAYER\PlrSave.cpp
-int __stdcall OldSaveGameLoadingPart9(struct D2UnitStrc * pUnit, uint8_t * pData, uint32_t nDataSize, int * pnBytesConsumed);
-// Loads a player from a legacy/old-format save file (D2SaveFileHeaderStrc) and creates/restores the player unit. Validates min size (0x82), parses the header via OldSaveGameLoadingPart, then walks the file sequentially through OldSaveGameLoadingPart2..9 (stats, then skills, items, corpse, waypoints), advancing a cursor by the byte count each part writes back through ppUnit. Clamps gold/goldbank to inventory/stash limits, restores hp/mana and re-selects left/right skills, recomputes next-level exp (TXT_Experience), and sends a weapon-switch packet (0x97) if the client had weapons swapped. Out: *ppUnit = the loaded D2UnitStrc. Returns 0 on success or a nonzero error code. NOTE: nLoadResult/nNewCharFlags are read before assignment in the decompile — likely set via the out-params of OldSaveGameLoadingPart (stale-snapshot artifact).
-int32_t __fastcall SeverLoadFromOldSavegame(::SGAMEDATA * pGame, struct D2ClientStrc * pClient, struct D2SaveFileHeaderStrc * pSavefile, uint32_t nSavefileSize, struct D2UnitStrc * * ppUnit, struct D2RoomStrc * pRoom, uint32_t nSpawnX, uint32_t nSpawnY);
-int32_t __fastcall LoadPlayerFromSaveFile(::SGAMEDATA * pGame, struct D2ClientStrc * pClient, struct D2SaveFileHeaderStrc * pSavefile, uint32_t nSavefileSize, struct D2UnitStrc * * ppUnit, struct D2RoomStrc * pRoom, uint32_t nSpawnX, uint32_t nSpawnY);
+int __stdcall OldSaveGameLoadingPart9(struct UNIT * pUnit, uint8_t * pData, uint32_t nDataSize, int * pnBytesConsumed);
+// Loads a player from a legacy/old-format save file (D2SaveFileHeaderStrc) and creates/restores the player unit. Validates min size (0x82), parses the header via OldSaveGameLoadingPart, then walks the file sequentially through OldSaveGameLoadingPart2..9 (stats, then skills, items, corpse, waypoints), advancing a cursor by the byte count each part writes back through ppUnit. Clamps gold/goldbank to inventory/stash limits, restores hp/mana and re-selects left/right skills, recomputes next-level exp (TXT_Experience), and sends a weapon-switch packet (0x97) if the client had weapons swapped. Out: *ppUnit = the loaded UNIT. Returns 0 on success or a nonzero error code. NOTE: nLoadResult/nNewCharFlags are read before assignment in the decompile — likely set via the out-params of OldSaveGameLoadingPart (stale-snapshot artifact).
+int32_t __fastcall SeverLoadFromOldSavegame(::SGAMEDATA * pGame, struct SCLIENT * pClient, struct D2SaveFileHeaderStrc * pSavefile, uint32_t nSavefileSize, struct UNIT * * ppUnit, struct ROOM * pRoom, uint32_t nSpawnX, uint32_t nSpawnY);
+int32_t __fastcall LoadPlayerFromSaveFile(::SGAMEDATA * pGame, struct SCLIENT * pClient, struct D2SaveFileHeaderStrc * pSavefile, uint32_t nSavefileSize, struct UNIT * * ppUnit, struct ROOM * pRoom, uint32_t nSpawnX, uint32_t nSpawnY);
 // Loads player from save or creates new character. Dispatches to disk loader (SP/LAN), network loader (BNet), or fresh character creator based on game type and bLoadFromSave. After unit creation, updates passive skills and returns status. Called during join flow before placing unit in world.
-BOOL __fastcall LoadOrCreatePlayerUnit(::SGAMEDATA * pGame, struct D2ClientStrc * pClient, char * pClientCharName, BOOL bLoadFromSave, struct D2UnitStrc * * ppUnitOut, struct D2RoomStrc * pRoomOrNull, uint32_t nX, uint32_t nY);
-void __stdcall WapperSaveGameAllGameTypes(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, char * szText);
+BOOL __fastcall LoadOrCreatePlayerUnit(::SGAMEDATA * pGame, struct SCLIENT * pClient, char * pClientCharName, BOOL bLoadFromSave, struct UNIT * * ppUnitOut, struct ROOM * pRoomOrNull, uint32_t nX, uint32_t nY);
+void __stdcall WapperSaveGameAllGameTypes(::SGAMEDATA * pGame, struct UNIT * pUnit, char * szText);
 #endif // D2_MODULE_D2Game
 // 14 internal functions (defined in .cpp)
 

@@ -30,15 +30,17 @@
 // Storm's global operator delete (an SMemFree).
 void operator delete(void* pMem) throw();
 
-#define SMEM_FLAG_ZEROMEMORY 0x08
 #define SMEM_FLAG_NOMOVE 0x10
 
 // The value a list's link offset holds until its owner sets it.
 #define STORM_LIST_OFFSET_UNSET ((int)0xDDDDDDDD)
 
 // Where LinkNode puts a node relative to the reference node (or the list's end).
-#define STORM_LIST_LINK_AFTER 1
-#define STORM_LIST_LINK_BEFORE 2
+enum : int {
+    LIST_UNLINKED = 0,
+    LIST_LINK_AFTER = 1,
+    LIST_LINK_BEFORE = 2,
+};
 
 // The original's copies of these templates are hidden: a static initialiser reaches their
 // destructors by address, not through a non-lazy pointer.
@@ -60,20 +62,20 @@ public:
     // Both tests are evaluated: the end test is a bitwise or.
     static bool IsTerminator(T* pNext) { return (pNext == NULL) | ((intptr_t)pNext & 1); }
     T* Next() { return IsTerminator(m_next) ? NULL : m_next; }
-    TSLink<T>* NextLink(int nLinkOffset);
+    TSLink<T>* NextLink(int linkoffset);
     void Unlink();
 };
 
 template<class T>
-TSLink<T>* TSLink<T>::NextLink(int nLinkOffset) {
+TSLink<T>* TSLink<T>::NextLink(int linkoffset) {
     T* pNext = m_next;
     if (IsTerminator(pNext)) {
         return (TSLink<T>*)((intptr_t)pNext & ~1);
     }
-    if (nLinkOffset < 0) {
-        nLinkOffset = (intptr_t)this - (intptr_t)m_prevlink->m_next;
+    if (linkoffset < 0) {
+        linkoffset = (intptr_t)this - (intptr_t)m_prevlink->m_next;
     }
-    return (TSLink<T>*)((intptr_t)pNext + nLinkOffset);
+    return (TSLink<T>*)((intptr_t)pNext + linkoffset);
 }
 
 template<class T>
@@ -138,12 +140,12 @@ public:
     void UnlinkNode(T* pNode) { Link(pNode)->Unlink(); }
     void UnlinkAll();
     void LinkNode(T* pNode, uint32_t nLinkType, T* pExisting);
-    T* NewNode(uint32_t nLinkType, uint32_t nExtraBytes, uint32_t dwFlags);
+    T* NewNode(uint32_t location, uint32_t extrabytes, uint32_t flags);
     // Destroys the node (its destructor unlinks it), frees it, and returns the node after it.
     T* DeleteNode(T* pNode) {
         T* pNext = Next(pNode);
         pNode->~T();
-        SMemFree(pNode, "", -2, 0);
+        SMemFree(pNode, "", SERR_LINECODE_OBJECT, 0);
         return pNext;
     }
     void DeleteAll();
@@ -154,7 +156,7 @@ void TSExplicitList<T, OFFSET>::DeleteAll() {
     T* pNode;
     while ((pNode = Head()) != NULL) {
         pNode->~T();
-        SMemFree(pNode, "", -2, 0);
+        SMemFree(pNode, "", SERR_LINECODE_OBJECT, 0);
     }
 }
 
@@ -174,13 +176,13 @@ void TSExplicitList<T, OFFSET>::LinkNode(T* pNode, uint32_t nLinkType, T* pExist
     }
     TSLink<T>* pExistingLink = Link(pExisting);
     switch (nLinkType) {
-    case STORM_LIST_LINK_AFTER:
+    case LIST_LINK_AFTER:
         pLink->m_prevlink = pExistingLink;
         pLink->m_next = pExistingLink->m_next;
         pExistingLink->NextLink(m_linkoffset)->m_prevlink = pLink;
         pExistingLink->m_next = pNode;
         break;
-    case STORM_LIST_LINK_BEFORE: {
+    case LIST_LINK_BEFORE: {
         TSLink<T>* pPrev = pExistingLink->m_prevlink;
         pLink->m_prevlink = pPrev;
         pLink->m_next = pPrev->m_next;
@@ -192,11 +194,11 @@ void TSExplicitList<T, OFFSET>::LinkNode(T* pNode, uint32_t nLinkType, T* pExist
 }
 
 template<class T, int OFFSET>
-T* TSExplicitList<T, OFFSET>::NewNode(uint32_t nLinkType, uint32_t nExtraBytes, uint32_t dwFlags) {
-    void* pMem = SMemAlloc(sizeof(T) + nExtraBytes, "", -2, dwFlags | SMEM_FLAG_ZEROMEMORY);
+T* TSExplicitList<T, OFFSET>::NewNode(uint32_t location, uint32_t extrabytes, uint32_t flags) {
+    void* pMem = SMemAlloc(sizeof(T) + extrabytes, "", SERR_LINECODE_OBJECT, flags | SMEM_FLAG_ZEROMEMORY);
     T* pNode = pMem ? new (pMem) T : NULL;
-    if (nLinkType) {
-        LinkNode(pNode, nLinkType, NULL);
+    if (location) {
+        LinkNode(pNode, location, NULL);
     }
     return pNode;
 }
@@ -224,13 +226,13 @@ public:
     void UnlinkNode(T* pNode) { Link(pNode)->Unlink(); }
     void UnlinkAll();
     void LinkNode(T* pNode, uint32_t nLinkType, T* pExisting);
-    T* NewNode(uint32_t nLinkType, uint32_t nExtraBytes, uint32_t dwFlags);
+    T* NewNode(uint32_t location, uint32_t extrabytes, uint32_t flags);
     // Unlinks the node, frees it, and returns the node after it.
     T* DeleteNode(T* pNode) {
         T* pNext = Next(pNode);
         UnlinkNode(pNode);
         pNode->~T();
-        SMemFree(pNode, "", -2, 0);
+        SMemFree(pNode, "", SERR_LINECODE_OBJECT, 0);
         return pNext;
     }
 };
@@ -251,13 +253,13 @@ void TSLinkList<T>::LinkNode(T* pNode, uint32_t nLinkType, T* pExisting) {
     }
     TSLink<T>* pExistingLink = pExisting ? (TSLink<T>*)pExisting : &m_terminator;
     switch (nLinkType) {
-    case STORM_LIST_LINK_AFTER:
+    case LIST_LINK_AFTER:
         pLink->m_prevlink = pExistingLink;
         pLink->m_next = pExistingLink->m_next;
         pExistingLink->NextLink(m_linkoffset)->m_prevlink = pLink;
         pExistingLink->m_next = pNode;
         break;
-    case STORM_LIST_LINK_BEFORE: {
+    case LIST_LINK_BEFORE: {
         TSLink<T>* pPrev = pExistingLink->m_prevlink;
         pLink->m_prevlink = pPrev;
         pLink->m_next = pPrev->m_next;
@@ -269,11 +271,11 @@ void TSLinkList<T>::LinkNode(T* pNode, uint32_t nLinkType, T* pExisting) {
 }
 
 template<class T>
-T* TSLinkList<T>::NewNode(uint32_t nLinkType, uint32_t nExtraBytes, uint32_t dwFlags) {
-    void* pMem = SMemAlloc(sizeof(T) + nExtraBytes, "", -2, dwFlags | SMEM_FLAG_ZEROMEMORY);
+T* TSLinkList<T>::NewNode(uint32_t location, uint32_t extrabytes, uint32_t flags) {
+    void* pMem = SMemAlloc(sizeof(T) + extrabytes, "", SERR_LINECODE_OBJECT, flags | SMEM_FLAG_ZEROMEMORY);
     T* pNode = pMem ? new (pMem) T : NULL;
-    if (nLinkType) {
-        LinkNode(pNode, nLinkType, NULL);
+    if (location) {
+        LinkNode(pNode, location, NULL);
     }
     return pNode;
 }
@@ -293,16 +295,16 @@ public:
 
     uint32_t Count() { return m_count; }
     T& operator[](uint32_t nIndex) { return m_data[nIndex]; }
-    uint32_t CalcChunkSize(uint32_t nCount);
+    uint32_t CalcChunkSize(uint32_t count);
     static uint32_t RoundToMultiple(uint32_t nValue, uint32_t nMultiple) {
         if (nValue % nMultiple) {
             nValue = nValue + nMultiple - nValue % nMultiple;
         }
         return nValue;
     }
-    void ReallocData(uint32_t nAlloc);
-    void Reserve(uint32_t nCount, int bRound);
-    void SetCount(uint32_t nCount);
+    void ReallocData(uint32_t count);
+    void Reserve(uint32_t count, int round);
+    void SetCount(uint32_t count);
     T* New();
     void Clear() {
         this->~TSGrowableArray();
@@ -318,21 +320,21 @@ TSGrowableArray<T>::~TSGrowableArray() {
         m_data[i].~T();
     }
     if (m_data) {
-        SMemFree(m_data, "nothing", -2, 0);
+        SMemFree(m_data, "nothing", SERR_LINECODE_OBJECT, 0);
     }
 }
 
 template<class T>
-uint32_t TSGrowableArray<T>::CalcChunkSize(uint32_t nCount) {
+uint32_t TSGrowableArray<T>::CalcChunkSize(uint32_t count) {
     if (m_chunk) {
         return m_chunk;
     }
-    if (nCount < 256 / sizeof(T)) {
+    if (count < 256 / sizeof(T)) {
         uint32_t nTop;
         do {
-            nTop = nCount;
-            nCount &= nCount - 1;
-        } while (nCount);
+            nTop = count;
+            count &= count - 1;
+        } while (count);
         return nTop > 1 ? nTop : 1;
     }
     m_chunk = 256 / sizeof(T);
@@ -340,33 +342,33 @@ uint32_t TSGrowableArray<T>::CalcChunkSize(uint32_t nCount) {
 }
 
 template<class T>
-void TSGrowableArray<T>::ReallocData(uint32_t nAlloc) {
+void TSGrowableArray<T>::ReallocData(uint32_t count) {
     T* pOldData = m_data;
-    if (nAlloc < m_count) {
-        for (uint32_t i = nAlloc; i < m_count; i++) {
+    if (count < m_count) {
+        for (uint32_t i = count; i < m_count; i++) {
             pOldData[i].~T();
         }
     }
-    m_alloc = nAlloc;
-    m_data = (T*)SMemReAlloc(pOldData, nAlloc * sizeof(T), "nothing", -2, SMEM_FLAG_NOMOVE);
+    m_alloc = count;
+    m_data = (T*)SMemReAlloc(pOldData, count * sizeof(T), "nothing", SERR_LINECODE_OBJECT, SMEM_FLAG_NOMOVE);
     if (m_data == NULL) {
-        m_data = (T*)SMemAlloc(nAlloc * sizeof(T), "nothing", -2, 0);
+        m_data = (T*)SMemAlloc(count * sizeof(T), "nothing", SERR_LINECODE_OBJECT, 0);
         if (pOldData) {
-            uint32_t nCopy = m_count < nAlloc ? m_count : nAlloc;
+            uint32_t nCopy = m_count < count ? m_count : count;
             for (uint32_t i = 0; i < nCopy; i++) {
                 new (&m_data[i]) T(pOldData[i]);
                 pOldData[i].~T();
             }
-            SMemFree(pOldData, "nothing", -2, 0);
+            SMemFree(pOldData, "nothing", SERR_LINECODE_OBJECT, 0);
         }
     }
 }
 
 template<class T>
-void TSGrowableArray<T>::Reserve(uint32_t nCount, int bRound) {
-    uint32_t nAlloc = m_count + nCount;
+void TSGrowableArray<T>::Reserve(uint32_t count, int round) {
+    uint32_t nAlloc = m_count + count;
     if (nAlloc > m_alloc) {
-        if (bRound) {
+        if (round) {
             nAlloc = RoundToMultiple(nAlloc, CalcChunkSize(nAlloc));
         }
         ReallocData(nAlloc);
@@ -374,18 +376,18 @@ void TSGrowableArray<T>::Reserve(uint32_t nCount, int bRound) {
 }
 
 template<class T>
-void TSGrowableArray<T>::SetCount(uint32_t nCount) {
-    if (nCount > m_count) {
-        Reserve(nCount - m_count, 1);
-        for (uint32_t i = m_count; i < nCount; i++) {
+void TSGrowableArray<T>::SetCount(uint32_t count) {
+    if (count > m_count) {
+        Reserve(count - m_count, 1);
+        for (uint32_t i = m_count; i < count; i++) {
             new (&m_data[i]) T;
         }
-    } else if (nCount < m_count) {
-        for (uint32_t i = nCount; i < m_count; i++) {
+    } else if (count < m_count) {
+        for (uint32_t i = count; i < m_count; i++) {
             m_data[i].~T();
         }
     }
-    m_count = nCount;
+    m_count = count;
 }
 
 template<class T>
@@ -450,16 +452,16 @@ public:
     virtual ~TSHashTable();
     virtual void Destroy();
 
-    void InternalClear(int bUnlinkOnly);
+    void InternalClear(int warn);
     // Takes a node out of both lists; the node's own storage stays.
     void Unlink(T* pNode);
     // Unlinks and deletes a node and returns the one after it in the full list.
     T* DeleteNode(T* pNode);
     void InitializeTableSlots();
-    int MonitorFullness(uint32_t nSlot);
-    void GrowListArray(uint32_t nNewSize);
-    T* InternalNewNode(uint32_t nHashVal, uint32_t nExtraBytes, uint32_t dwFlags);
-    T* Ptr(const char* szKey);
+    int MonitorFullness(uint32_t slot);
+    void GrowListArray(uint32_t newarraysize);
+    T* InternalNewNode(uint32_t hashval, uint32_t extrabytes, uint32_t flags);
+    T* Ptr(const char* str);
     T* New(const char* szKey, uint32_t nExtraBytes, uint32_t dwFlags) {
         uint32_t nHashVal = SStrHashHT((uint8_t*)szKey);
         T* pNode = InternalNewNode(nHashVal, nExtraBytes, dwFlags);
@@ -472,12 +474,12 @@ public:
 template<class T, class TKey>
 void TSHashTable<T, TKey>::InternalDelete(T* pNode) {
     pNode->~T();
-    SMemFree(pNode, "", -2, 0);
+    SMemFree(pNode, "", SERR_LINECODE_OBJECT, 0);
 }
 
 template<class T, class TKey>
 T* TSHashTable<T, TKey>::InternalNew(List* pList, uint32_t nExtraBytes, uint32_t dwFlags) {
-    return pList->NewNode(STORM_LIST_LINK_AFTER, nExtraBytes, dwFlags);
+    return pList->NewNode(LIST_LINK_AFTER, nExtraBytes, dwFlags);
 }
 
 template<class T, class TKey>
@@ -494,14 +496,14 @@ void TSHashTable<T, TKey>::Destroy() {
 }
 
 template<class T, class TKey>
-void TSHashTable<T, TKey>::InternalClear(int bUnlinkOnly) {
+void TSHashTable<T, TKey>::InternalClear(int warn) {
     m_fullnessIndicator = 0;
     m_fulllist.UnlinkAll();
     for (uint32_t i = 0; i < m_slotlistarray.Count(); i++) {
         List* pList = &m_slotlistarray[i];
         T* pNode;
         while ((pNode = pList->Head()) != NULL) {
-            if (bUnlinkOnly) {
+            if (warn) {
                 pList->UnlinkNode(pNode);
             } else {
                 InternalDelete(pNode);
@@ -536,12 +538,12 @@ void TSHashTable<T, TKey>::InitializeTableSlots() {
 }
 
 template<class T, class TKey>
-int TSHashTable<T, TKey>::MonitorFullness(uint32_t nSlot) {
+int TSHashTable<T, TKey>::MonitorFullness(uint32_t slot) {
     if (m_slotmask >= 0x1FFF) {
         return 0;
     }
     m_fullnessIndicator = m_fullnessIndicator > 3 ? m_fullnessIndicator - 3 : 0;
-    List* pList = &m_slotlistarray[nSlot];
+    List* pList = &m_slotlistarray[slot];
     for (T* pNode = pList->Head(); pNode; pNode = pList->Next(pNode)) {
         if (++m_fullnessIndicator > 13) {
             m_fullnessIndicator = 0;
@@ -553,7 +555,7 @@ int TSHashTable<T, TKey>::MonitorFullness(uint32_t nSlot) {
 }
 
 template<class T, class TKey>
-void TSHashTable<T, TKey>::GrowListArray(uint32_t nNewSize) {
+void TSHashTable<T, TKey>::GrowListArray(uint32_t newarraysize) {
     uint32_t nOldMask = m_slotmask;
     List tTempList;
     tTempList.SetLinkOffset(offsetof(T, m_linktoslot));
@@ -561,44 +563,44 @@ void TSHashTable<T, TKey>::GrowListArray(uint32_t nNewSize) {
         for (uint32_t i = 0; i != nOldMask + 1; i++) {
             T* pNode;
             while ((pNode = m_slotlistarray[i].Head()) != NULL) {
-                tTempList.LinkNode(pNode, STORM_LIST_LINK_BEFORE, NULL);
+                tTempList.LinkNode(pNode, LIST_LINK_BEFORE, NULL);
             }
         }
     }
-    m_slotlistarray.SetCount(nNewSize);
-    for (uint32_t i = 0; i < nNewSize; i++) {
+    m_slotlistarray.SetCount(newarraysize);
+    for (uint32_t i = 0; i < newarraysize; i++) {
         m_slotlistarray[i].ChangeLinkOffset(offsetof(T, m_linktoslot));
     }
-    m_slotmask = nNewSize - 1;
+    m_slotmask = newarraysize - 1;
     T* pNode;
     while ((pNode = tTempList.Head()) != NULL) {
-        m_slotlistarray[pNode->m_hashval & m_slotmask].LinkNode(pNode, STORM_LIST_LINK_BEFORE, NULL);
+        m_slotlistarray[pNode->m_hashval & m_slotmask].LinkNode(pNode, LIST_LINK_BEFORE, NULL);
     }
 }
 
 template<class T, class TKey>
-T* TSHashTable<T, TKey>::InternalNewNode(uint32_t nHashVal, uint32_t nExtraBytes, uint32_t dwFlags) {
+T* TSHashTable<T, TKey>::InternalNewNode(uint32_t hashval, uint32_t extrabytes, uint32_t flags) {
     if (m_slotmask == (uint32_t)-1) {
         InitializeTableSlots();
     }
-    uint32_t nSlot = nHashVal & m_slotmask;
+    uint32_t nSlot = hashval & m_slotmask;
     if (MonitorFullness(nSlot)) {
-        nSlot = nHashVal & m_slotmask;
+        nSlot = hashval & m_slotmask;
     }
-    T* pNode = InternalNew(&m_slotlistarray[nSlot], nExtraBytes, dwFlags);
-    m_fulllist.LinkNode(pNode, STORM_LIST_LINK_BEFORE, NULL);
+    T* pNode = InternalNew(&m_slotlistarray[nSlot], extrabytes, flags);
+    m_fulllist.LinkNode(pNode, LIST_LINK_BEFORE, NULL);
     return pNode;
 }
 
 template<class T, class TKey>
-T* TSHashTable<T, TKey>::Ptr(const char* szKey) {
+T* TSHashTable<T, TKey>::Ptr(const char* str) {
     if (m_slotmask == (uint32_t)-1) {
         return NULL;
     }
-    uint32_t nHashVal = SStrHashHT((uint8_t*)szKey);
+    uint32_t nHashVal = SStrHashHT((uint8_t*)str);
     List* pList = &m_slotlistarray[nHashVal & m_slotmask];
     for (T* pNode = pList->Head(); pNode; pNode = m_slotlistarray[nHashVal & m_slotmask].Next(pNode)) {
-        if (pNode->m_hashval == nHashVal && pNode->m_key == szKey) {
+        if (pNode->m_hashval == nHashVal && pNode->m_key == str) {
             return pNode;
         }
     }

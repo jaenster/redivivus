@@ -43,14 +43,14 @@
         "GetInstance"
       ],
       "usedTypes": [
-        "D2SErrMessageSourceStrc",
-        "D2SErrMessageSourceStrc *",
+        "MSGSRC",
+        "MSGSRC *",
         "uint16_t"
       ],
       "dh": "d8bfd66b",
       "paramStorage": [
         [
-          "wModuleId",
+          "facility",
           "Stack[0x4]:2"
         ]
       ]
@@ -209,21 +209,21 @@
         "InternalLeaveCriticalSection"
       ],
       "usedTypes": [
-        "D2SErrMessageSourceStrc",
+        "MSGSRC",
         "uint16_t"
       ],
       "dh": "e9eb5269",
       "paramStorage": [
         [
-          "wModuleId",
+          "facility",
           "Stack[0x4]:2"
         ],
         [
-          "dwModuleBase",
+          "module",
           "Stack[0x8]:4"
         ],
         [
-          "dwUnused",
+          "reserved",
           "Stack[0xc]:4"
         ]
       ]
@@ -244,7 +244,7 @@
       "dh": "f23d876f",
       "paramStorage": [
         [
-          "dwErrCode",
+          "errorcode",
           "Stack[0x4]:4"
         ]
       ]
@@ -327,15 +327,15 @@
       "dh": "94a293d7",
       "paramStorage": [
         [
-          "dwMessageId",
+          "errorcode",
           "Stack[0x4]:4"
         ],
         [
-          "szText",
+          "buffer",
           "Stack[0x8]:4"
         ],
         [
-          "nBufferSize",
+          "bufferchars",
           "Stack[0xc]:4"
         ]
       ]
@@ -777,7 +777,7 @@
       "dh": "4cb49bac",
       "paramStorage": [
         [
-          "pfnCallback",
+          "handler",
           "Stack[0x4]:4"
         ]
       ]
@@ -876,7 +876,7 @@
         "UndecorateObjectName",
         "SStrLen",
         "SStrPrintf",
-        "WndGetActiveWindow",
+        "SMsgGetDefaultWindow",
         "InternalLeaveCriticalSection",
         "__break",
         "SetShutdownFlag"
@@ -891,27 +891,27 @@
       "dh": "b0c3ba90",
       "paramStorage": [
         [
-          "nErrorCode",
+          "errorcode",
           "Stack[0x4]:4"
         ],
         [
-          "pStackTrace",
+          "filename",
           "Stack[0x8]:4"
         ],
         [
-          "nTraceFlags",
+          "linenumber",
           "Stack[0xc]:4"
         ],
         [
-          "pCustomMsg",
+          "description",
           "Stack[0x10]:4"
         ],
         [
-          "nMessageFlags",
+          "recoverable",
           "Stack[0x14]:4"
         ],
         [
-          "nExitCode",
+          "exitcode",
           "Stack[0x18]:4"
         ]
       ]
@@ -958,11 +958,11 @@
       "dh": "f1a942fb",
       "paramStorage": [
         [
-          "szMessage",
+          "handlename",
           "Stack[0x4]:4"
         ],
         [
-          "szText",
+          "resourcename",
           "Stack[0x8]:4"
         ]
       ]
@@ -990,7 +990,7 @@
       "dh": "61de90bb",
       "paramStorage": [
         [
-          "nCallbackId",
+          "handler",
           "Stack[0x4]:4"
         ]
       ]
@@ -1035,7 +1035,7 @@
       "dh": "1eaefab2",
       "paramStorage": [
         [
-          "szMessage",
+          "handlename",
           "Stack[0x4]:4"
         ]
       ]

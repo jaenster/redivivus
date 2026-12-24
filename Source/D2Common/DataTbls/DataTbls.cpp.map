@@ -865,7 +865,7 @@
         "printf"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "6459873a",
       "paramStorage": [
@@ -903,7 +903,7 @@
         "printf"
       ],
       "usedTypes": [
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int16_t"
       ],
       "dh": "13d3a569",
@@ -983,7 +983,7 @@
         "__security_check_cookie"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
+        "ARCHIVEREC",
         "D2PoolManagerStrc",
         "int32_t",
         "uint32_t"
@@ -1044,8 +1044,8 @@
         "exit"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
-        "D2ArchiveStrc *",
+        "ARCHIVEREC",
+        "ARCHIVEREC *",
         "D2BinFieldExcelStrc",
         "D2BinFieldInputStrc",
         "D2PoolManagerStrc",
@@ -1337,8 +1337,8 @@
         "__security_check_cookie"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
-        "D2ArchiveStrc *",
+        "ARCHIVEREC",
+        "ARCHIVEREC *",
         "D2PoolManagerStrc",
         "FILE",
         "uint32_t"

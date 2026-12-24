@@ -24,7 +24,7 @@ namespace D2Client::GAME::Game {
     pThis->m_linktoslot.m_next = 0;
     pThis->m_linktofull.m_prevlink = 0;
     pThis->m_linktofull.m_next = 0;
-    pThis->lpCriticalSection = pSource->lpCriticalSection;
+    pThis->_ptLock = pSource->_ptLock;
     pThis->pMemoryPool = pSource->pMemoryPool;
     pThis->pBnetGameData = pSource->pBnetGameData;
     pThis->bGameIsSetup = pSource->bGameIsSetup;
@@ -90,7 +90,7 @@ namespace D2Client::GAME::Game {
     memcpy(pDstArray, pSrcArray, sizeof(pThis->fUniqueSpawn));
     pThis->pNpcControl = pSource->pNpcControl;
     pThis->pArenaCtrl = pSource->pArenaCtrl;
-    pThis->pPartyControl = pSource->pPartyControl;
+    pThis->hParty = pSource->hParty;
     memcpy(pThis->nBossFlagList, pSource->nBossFlagList, sizeof(pThis->nBossFlagList));
     pSrcArray = pSource->nPathCount;
     pDstArray = pThis->nPathCount;

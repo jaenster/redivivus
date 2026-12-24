@@ -50,15 +50,15 @@ int32_t * Field(D2DamageStrc & t, int e) {
 
 // The damage stats CreateMissileFromUnit may copy from the owner, cleared before each case.
 const eD2UnitStat kDamageStats[] = {
-    UNITSTAT_mindamage, UNITSTAT_maxdamage, UNITSTAT_firemindam, UNITSTAT_firemaxdam, UNITSTAT_lightmindam,
-    UNITSTAT_lightmaxdam, UNITSTAT_magicmindam, UNITSTAT_magicmaxdam, UNITSTAT_coldmindam, UNITSTAT_coldmaxdam,
-    UNITSTAT_coldlength, UNITSTAT_poisonmindam, UNITSTAT_poisonmaxdam, UNITSTAT_poisonlength, UNITSTAT_poison_count,
-    UNITSTAT_lifedrainmindam, UNITSTAT_manadrainmindam, UNITSTAT_stamdrainmindam, UNITSTAT_stunlength,
-    UNITSTAT_burningmin, UNITSTAT_burningmax, UNITSTAT_firelength, UNITSTAT_damagepercent,
-    UNITSTAT_item_demondamage_percent, UNITSTAT_item_undeaddamage_percent, UNITSTAT_item_deadlystrike,
-    UNITSTAT_skill_bypass_undead, UNITSTAT_skill_bypass_demons, UNITSTAT_skill_bypass_beasts,
-    UNITSTAT_passive_fire_mastery, UNITSTAT_passive_ltng_mastery, UNITSTAT_passive_cold_mastery,
-    UNITSTAT_passive_pois_mastery, UNITSTAT_passive_mag_mastery,
+    STATS_MINDAMAGE, STATS_MAXDAMAGE, STATS_FIREMINDAM, STATS_FIREMAXDAM, STATS_LIGHTMINDAM,
+    STATS_LIGHTMAXDAM, STATS_MAGICMINDAM, STATS_MAGICMAXDAM, STATS_COLDMINDAM, STATS_COLDMAXDAM,
+    STATS_COLDLENGTH, STATS_POISONMINDAM, STATS_POISONMAXDAM, STATS_POISONLENGTH, STATS_POISON_COUNT,
+    STATS_LIFEDRAINMINDAM, STATS_MANADRAINMINDAM, STATS_STAMDRAINMINDAM, STATS_STUNLENGTH,
+    STATS_BURNINGMIN, STATS_BURNINGMAX, STATS_FIRELENGTH, STATS_DAMAGEPERCENT,
+    STATS_ITEM_DEMONDAMAGE_PERCENT, STATS_ITEM_UNDEADDAMAGE_PERCENT, STATS_ITEM_DEADLYSTRIKE,
+    STATS_SKILL_BYPASS_UNDEAD, STATS_SKILL_BYPASS_DEMONS, STATS_SKILL_BYPASS_BEASTS,
+    STATS_PASSIVE_FIRE_MASTERY, STATS_PASSIVE_LTNG_MASTERY, STATS_PASSIVE_COLD_MASTERY,
+    STATS_PASSIVE_POIS_MASTERY, STATS_PASSIVE_MAG_MASTERY,
 };
 
 // missiles.txt 0 (arrow), a missile of the player's whose row's EType each case sets.
@@ -68,12 +68,12 @@ struct MissileFixture {
     FieldPlayer tPlayer;
     d2game_units::UnitScope tScope;
     EngineTest::TxtRowScope<D2MissilesTxt> tRow;
-    D2UnitStrc * pMissile = nullptr;
+    UNIT * pMissile = nullptr;
     explicit MissileFixture(const char * szName) : tPlayer(0, szName), tRow(EngineTest::MissilesRow(kArrow)) {
         if (!tPlayer.Ok() || !tRow.Ok()) {
             return;
         }
-        D2UnitStrc * p = tPlayer.Unit();
+        UNIT * p = tPlayer.Unit();
         pMissile = SkSrv::CreateMissileFromUnit(Game(), (eMissilesId)kArrow, p, (eD2Skills)0, 1, 0, 0, X(p) + 4, Y(p), 0);
         if (pMissile) {
             for (eD2UnitStat e : kDamageStats) {
@@ -153,35 +153,35 @@ TEST_CASE("skills4: CalcElementalDamage rolls the missile's own element from its
     SKILLS_TEST_REQUIRE_WORLD();
     MissileFixture f("Sk4MDmgC");
     REQUIRE(f.pMissile != nullptr);
-    D2UnitStrc * pUnit = f.tPlayer.Unit();
+    UNIT * pUnit = f.tPlayer.Unit();
     // monstats 0 skeleton (lUndead), 19 fallen (demon).
-    D2UnitStrc * pSkeleton = SpawnNear(pUnit, 0, 4, 0);
-    D2UnitStrc * pFallen = SpawnNear(pUnit, 19, 4, 2);
+    UNIT * pSkeleton = SpawnNear(pUnit, 0, 4, 0);
+    UNIT * pFallen = SpawnNear(pUnit, 19, 4, 2);
     REQUIRE(pSkeleton != nullptr);
     REQUIRE(pFallen != nullptr);
-    f.Set(UNITSTAT_mindamage, 40);
-    f.Set(UNITSTAT_maxdamage, 40);
-    f.Set(UNITSTAT_firemindam, 40);
-    f.Set(UNITSTAT_firemaxdam, 40);
-    f.Set(UNITSTAT_passive_fire_mastery, 50);
-    f.Set(UNITSTAT_lightmindam, 30);
-    f.Set(UNITSTAT_lightmaxdam, 30);
-    f.Set(UNITSTAT_magicmindam, 20);
-    f.Set(UNITSTAT_magicmaxdam, 20);
-    f.Set(UNITSTAT_coldmindam, 12);
-    f.Set(UNITSTAT_coldmaxdam, 12);
-    f.Set(UNITSTAT_coldlength, 50);
-    f.Set(UNITSTAT_poisonmindam, 8);
-    f.Set(UNITSTAT_poisonmaxdam, 8);
-    f.Set(UNITSTAT_poisonlength, 100);
-    f.Set(UNITSTAT_poison_count, 4);
-    f.Set(UNITSTAT_lifedrainmindam, 6);
-    f.Set(UNITSTAT_manadrainmindam, 7);
-    f.Set(UNITSTAT_stamdrainmindam, 3);
-    f.Set(UNITSTAT_stunlength, 11);
-    f.Set(UNITSTAT_burningmin, 4);
-    f.Set(UNITSTAT_burningmax, 4);
-    f.Set(UNITSTAT_firelength, 25);
+    f.Set(STATS_MINDAMAGE, 40);
+    f.Set(STATS_MAXDAMAGE, 40);
+    f.Set(STATS_FIREMINDAM, 40);
+    f.Set(STATS_FIREMAXDAM, 40);
+    f.Set(STATS_PASSIVE_FIRE_MASTERY, 50);
+    f.Set(STATS_LIGHTMINDAM, 30);
+    f.Set(STATS_LIGHTMAXDAM, 30);
+    f.Set(STATS_MAGICMINDAM, 20);
+    f.Set(STATS_MAGICMAXDAM, 20);
+    f.Set(STATS_COLDMINDAM, 12);
+    f.Set(STATS_COLDMAXDAM, 12);
+    f.Set(STATS_COLDLENGTH, 50);
+    f.Set(STATS_POISONMINDAM, 8);
+    f.Set(STATS_POISONMAXDAM, 8);
+    f.Set(STATS_POISONLENGTH, 100);
+    f.Set(STATS_POISON_COUNT, 4);
+    f.Set(STATS_LIFEDRAINMINDAM, 6);
+    f.Set(STATS_MANADRAINMINDAM, 7);
+    f.Set(STATS_STAMDRAINMINDAM, 3);
+    f.Set(STATS_STUNLENGTH, 11);
+    f.Set(STATS_BURNINGMIN, 4);
+    f.Set(STATS_BURNINGMAX, 4);
+    f.Set(STATS_FIRELENGTH, 25);
     struct Expect {
         int e;
         int32_t nResult;
@@ -211,19 +211,19 @@ TEST_CASE("skills4: CalcElementalDamage rolls the missile's own element from its
     }
     // Physical against a target: damagepercent plus the demon and undead bonuses, floored at -90.
     f.Type(ELEMENTAL_NONE);
-    f.Set(UNITSTAT_damagepercent, 50);
-    f.Set(UNITSTAT_item_demondamage_percent, 50);
-    f.Set(UNITSTAT_item_undeaddamage_percent, 25);
+    f.Set(STATS_DAMAGEPERCENT, 50);
+    f.Set(STATS_ITEM_DEMONDAMAGE_PERCENT, 50);
+    f.Set(STATS_ITEM_UNDEADDAMAGE_PERCENT, 25);
     D2DamageStrc t = Zero();
     CHECK(MMode::CalcElementalDamage(Game(), f.pMissile, pFallen, &t) == 40 + 40 * 100 / 100);
     t = Zero();
     CHECK(MMode::CalcElementalDamage(Game(), f.pMissile, pSkeleton, &t) == 40 + 40 * 75 / 100);
-    f.Set(UNITSTAT_damagepercent, -300);
+    f.Set(STATS_DAMAGEPERCENT, -300);
     t = Zero();
     CHECK(MMode::CalcElementalDamage(Game(), f.pMissile, pSkeleton, &t) == 40 + 40 * -90 / 100);
     // Deadly strike doubles it and flags the result 0x2000.
-    f.Set(UNITSTAT_damagepercent, 0);
-    f.Set(UNITSTAT_item_deadlystrike, 1);
+    f.Set(STATS_DAMAGEPERCENT, 0);
+    f.Set(STATS_ITEM_DEADLYSTRIKE, 1);
     t = Zero();
     CHECK(MMode::CalcElementalDamage(Game(), f.pMissile, nullptr, &t) == 80);
     CHECK((t.wResultFlags & 0x2000) != 0);
@@ -233,35 +233,35 @@ TEST_CASE("skills4: SetDamage fills every field from the missile's stats and app
     SKILLS_TEST_REQUIRE_WORLD();
     MissileFixture f("Sk4MDmgS");
     REQUIRE(f.pMissile != nullptr);
-    D2UnitStrc * pUnit = f.tPlayer.Unit();
-    D2UnitStrc * pFallen = SpawnNear(pUnit, 19, 4, 2);
+    UNIT * pUnit = f.tPlayer.Unit();
+    UNIT * pFallen = SpawnNear(pUnit, 19, 4, 2);
     REQUIRE(pFallen != nullptr);
     // No max damage: no physical part.
     D2DamageStrc t = Zero();
     MMode::SetDamage(Game(), pUnit, f.pMissile, nullptr, &t);
     CHECK(t.dwPhysDamage == 0);
     // Min above max is swapped: 100..120.
-    f.Set(UNITSTAT_mindamage, 120);
-    f.Set(UNITSTAT_maxdamage, 100);
+    f.Set(STATS_MINDAMAGE, 120);
+    f.Set(STATS_MAXDAMAGE, 100);
     MMode::SetDamage(Game(), pUnit, f.pMissile, nullptr, &t);
     CHECK(t.dwPhysDamage >= 100);
     CHECK(t.dwPhysDamage < 120);
-    f.Set(UNITSTAT_mindamage, 100);
-    f.Set(UNITSTAT_coldmindam, 9);
-    f.Set(UNITSTAT_coldmaxdam, 9);
-    f.Set(UNITSTAT_coldlength, 40);
-    f.Set(UNITSTAT_poisonmindam, 8);
-    f.Set(UNITSTAT_poisonmaxdam, 8);
-    f.Set(UNITSTAT_poisonlength, 90);
-    f.Set(UNITSTAT_poison_count, 3);
-    f.Set(UNITSTAT_lifedrainmindam, 5);
-    f.Set(UNITSTAT_stunlength, 6);
-    f.Set(UNITSTAT_burningmin, 2);
-    f.Set(UNITSTAT_burningmax, 2);
-    f.Set(UNITSTAT_firelength, 30);
-    f.Set(UNITSTAT_skill_bypass_undead, 1);
-    f.Set(UNITSTAT_skill_bypass_demons, 1);
-    f.Set(UNITSTAT_skill_bypass_beasts, 1);
+    f.Set(STATS_MINDAMAGE, 100);
+    f.Set(STATS_COLDMINDAM, 9);
+    f.Set(STATS_COLDMAXDAM, 9);
+    f.Set(STATS_COLDLENGTH, 40);
+    f.Set(STATS_POISONMINDAM, 8);
+    f.Set(STATS_POISONMAXDAM, 8);
+    f.Set(STATS_POISONLENGTH, 90);
+    f.Set(STATS_POISON_COUNT, 3);
+    f.Set(STATS_LIFEDRAINMINDAM, 5);
+    f.Set(STATS_STUNLENGTH, 6);
+    f.Set(STATS_BURNINGMIN, 2);
+    f.Set(STATS_BURNINGMAX, 2);
+    f.Set(STATS_FIRELENGTH, 30);
+    f.Set(STATS_SKILL_BYPASS_UNDEAD, 1);
+    f.Set(STATS_SKILL_BYPASS_DEMONS, 1);
+    f.Set(STATS_SKILL_BYPASS_BEASTS, 1);
     MMode::SetDamage(Game(), pUnit, f.pMissile, nullptr, &t);
     CHECK(t.dwPhysDamage == 100);
     CHECK(t.dwColdDmg == 9);
@@ -274,17 +274,17 @@ TEST_CASE("skills4: SetDamage fills every field from the missile's stats and app
     CHECK(t.dwBurnLen == 30);
     CHECK((t.dwHitFlags & 0x700) == 0x700);
     // A demon target: damagepercent 20 + demon 30 = 50%; floored at -90.
-    f.Set(UNITSTAT_damagepercent, 20);
-    f.Set(UNITSTAT_item_demondamage_percent, 30);
+    f.Set(STATS_DAMAGEPERCENT, 20);
+    f.Set(STATS_ITEM_DEMONDAMAGE_PERCENT, 30);
     MMode::SetDamage(Game(), pUnit, f.pMissile, pFallen, &t);
     CHECK(t.dwPhysDamage == 150);
-    f.Set(UNITSTAT_damagepercent, -500);
+    f.Set(STATS_DAMAGEPERCENT, -500);
     MMode::SetDamage(Game(), pUnit, f.pMissile, pFallen, &t);
     CHECK(t.dwPhysDamage == 10);
     // Deadly strike doubles the physical part and flags 0x2000.
-    f.Set(UNITSTAT_damagepercent, 0);
-    f.Set(UNITSTAT_item_demondamage_percent, 0);
-    f.Set(UNITSTAT_item_deadlystrike, 1);
+    f.Set(STATS_DAMAGEPERCENT, 0);
+    f.Set(STATS_ITEM_DEMONDAMAGE_PERCENT, 0);
+    f.Set(STATS_ITEM_DEADLYSTRIKE, 1);
     MMode::SetDamage(Game(), pUnit, f.pMissile, nullptr, &t);
     CHECK(t.dwPhysDamage == 200);
     CHECK((t.wResultFlags & 0x2000) != 0);

@@ -135,7 +135,7 @@ BOOL __fastcall DrawImage(D2GfxDataStrc * pData, int32_t nPosX, int32_t nPosY, D
       return 0;
     }
 
-    if (sRendererIsDC6OffScreen(nPosX, nPosY, 0, pData->pDC6Block)) {
+    if (sRendererIsDC6OffScreen(nPosX, nPosY, 0, pData->hCel)) {
       return 0;
     }
 
@@ -159,7 +159,7 @@ BOOL __fastcall DrawShiftedImage(D2GfxDataStrc * pData, int32_t nPosX, int32_t n
       return 0;
     }
 
-    if (sRendererIsDC6OffScreen(nPosX, nPosY, 0, pData->pDC6Block)) {
+    if (sRendererIsDC6OffScreen(nPosX, nPosY, 0, pData->hCel)) {
       return 0;
     }
 
@@ -188,7 +188,7 @@ void __fastcall DrawVerticalCropImage(D2GfxDataStrc * pData, int32_t nPosX, int3
       return;
     }
 
-    if (sRendererIsDC6OffScreen(nPosX, nPosY, 0, pData->pDC6Block)) {
+    if (sRendererIsDC6OffScreen(nPosX, nPosY, 0, pData->hCel)) {
       return;
     }
 
@@ -216,7 +216,7 @@ void __fastcall DrawClippedImage(D2GfxDataStrc * pData, int32_t nPosX, int32_t n
       return;
     }
 
-    BOOL bClipResult = sRendererCalcDC6ClipRect(pData->pDC6Block, nPosY, nPosX, &__frame0.nClipLeft, (uint32_t*)pCropRect);
+    BOOL bClipResult = sRendererCalcDC6ClipRect(pData->hCel, nPosY, nPosX, &__frame0.nClipLeft, (uint32_t*)pCropRect);
     if (bClipResult) {
       return;
     }
@@ -233,7 +233,7 @@ void __fastcall DrawShadow(D2GfxDataStrc * pData, int32_t nPosX, int32_t nPosY) 
       return;
     }
 
-    if (sRendererIsDC6OffScreen(nPosX, nPosY, 1, pData->pDC6Block)) {
+    if (sRendererIsDC6OffScreen(nPosX, nPosY, 1, pData->hCel)) {
       return;
     }
 

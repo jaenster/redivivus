@@ -97,11 +97,11 @@ extern DC6 * gpDC6D2LogoBnet;
 extern uint32_t gnNotifyEnabled;
 extern uint32_t gbIsChannelScreen;
 extern uint32_t gnMCPConnectionRestoreResult;
-// Initial item list of FORM_List record gaPredefinedForms_b[30] (pTypeData -> D2WinList pnItemArray): zero-terminated
+// Initial item list of D2WIN_LIST record gaPredefinedForms_b[30] (pTypeData -> D2WinList pnItemArray): zero-terminated
 // locale string ids. .bss and never written, so the list starts empty. Neither record is referenced by address in 1.14d.
 // Provenance: D2WinList 005075e0 reads *pnItemArray until 0; size = extent to the next symbol (0077bd74 / 0077bd84).
 extern int gaFormList30InitialItems[4];
-// Initial item list of FORM_List record gaPredefinedForms_b[32] (pTypeData -> D2WinList pnItemArray): zero-terminated
+// Initial item list of D2WIN_LIST record gaPredefinedForms_b[32] (pTypeData -> D2WinList pnItemArray): zero-terminated
 // locale string ids. .bss and never written, so the list starts empty. Neither record is referenced by address in 1.14d.
 // Provenance: D2WinList 005075e0 reads *pnItemArray until 0; size = extent to the next symbol (0077bd74 / 0077bd84).
 extern int gaFormList32InitialItems[4];
@@ -118,7 +118,7 @@ extern int32_t gaMultiFormFontParamsFont1[2];
 extern int32_t gaMultiTextBoxScrollbarGeom6[3];
 // Form records read by FormsCreateAnyForm (48 bytes each). pTypeData/pFontOrCallback (+0x24/+0x28) are constructor arguments whose meaning depends on neD2FormType: code, data or a small integer (the Button initial image index 0/2/4/6, e.g. gaPredefinedForms_b[12..14]); the struct field comments list each case. Typed void* for that reason.
 // Provenance: FormsCreateAnyForm 004f93c0 and a census of every record.
-// Index 0x80 (0070e650, FORM_Timer -> OnTimerRequestLadderData) is the last record: UIMenuLadderBoardPrintClassesAndTableHeaders 00440887 calls sFormsCreateAnyFormFromListEx(0x80).
+// Index 0x80 (0070e650, D2WIN_TIMER -> OnTimerRequestLadderData) is the last record: UIMenuLadderBoardPrintClassesAndTableHeaders 00440887 calls sFormsCreateAnyFormFromListEx(0x80).
 extern FORMS_PredefinedFormStrc gaPredefinedForms_b[129];
 } // namespace D2Multi::OOGUtilities
 

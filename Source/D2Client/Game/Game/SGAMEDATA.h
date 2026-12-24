@@ -19,8 +19,8 @@
 
 // Forward declarations
 struct D2BitBufferStrc;
-struct D2ClientStrc;
-struct D2DrlgActStrc;
+struct SCLIENT;
+struct ACT;
 struct D2InactiveUnitListStrc;
 struct D2ObjectControlSub0x1110;
 struct D2ObjectRngStrc;
@@ -31,7 +31,7 @@ struct D2TimerListStrc;
 struct D2TimerStrc;
 struct D2UnitNodeStrc;
 struct D2UnitPartyControlSub;
-struct D2UnitStrc;
+struct UNIT;
 typedef uint32_t eD2ArenaFlags;
 typedef uint32_t eD2GSGameType;
 typedef uint32_t eD2LevelId;
@@ -145,9 +145,9 @@ struct D2UnitPartyControl {
 
 #endif // D2_DEFINED_D2UnitPartyControl
 struct SGAMEDATA : public TSHashObject<SGAMEDATA, HASHKEY_NONE> {
-    /* 0x0018 */ LPCRITICAL_SECTION lpCriticalSection;
+    /* 0x0018 */ LPCRITICAL_SECTION _ptLock;
     /* 0x001C */ struct D2PoolManagerStrc * pMemoryPool;
-    /* 0x0020 */ uint32_t pBnetGameData; // Battle.net game data ptr from BattleNetServerService->fpSetGameData()
+    /* 0x0020 */ uint32_t pBnetGameData; // Battle.net game data ptr from pEventCallbackTable->fpSetGameData()
     /* 0x0024 */ int32_t bGameIsSetup; // Set to 1 when game is initialized in both InitializeD2Game and InitializeBnetD2Game
     /* 0x0028 */ uint16_t nServerToken;
     /* 0x002A */ char szGameName[16]; // 16 chars max
@@ -165,7 +165,7 @@ struct SGAMEDATA : public TSHashObject<SGAMEDATA, HASHKEY_NONE> {
     /* 0x007A */ uint16_t pad_0x7A; // Alignment padding after wItemFormat
     /* 0x007C */ D2SeedStrc pInitSeed; // LoSeed set when GameSeed is created, HiSeed set when ObjectRegion is created
     /* 0x0084 */ int32_t bInitSeed; // 1 if GameSeed forced, 0 if random
-    /* 0x0088 */ struct D2ClientStrc * pClient; // ptClientLastJoined
+    /* 0x0088 */ struct SCLIENT * pClient; // ptClientLastJoined
     /* 0x008C */ int nClientsCount;
     /* 0x0090 */ uint32_t anUnitGuidCounters[6];
     /* 0x00A8 */ int dwGameFrame; // Current Frame (FrameCounter)
@@ -173,7 +173,7 @@ struct SGAMEDATA : public TSHashObject<SGAMEDATA, HASHKEY_NONE> {
     /* 0x00B0 */ int dwCycleCount;
     /* 0x00B4 */ int dwTickCount;
     /* 0x00B8 */ struct D2TimerQueueStrc * pTimerQueue;
-    /* 0x00BC */ struct D2DrlgActStrc * pAct[5];
+    /* 0x00BC */ struct ACT * pAct[5];
     /* 0x00D0 */ D2SeedStrc pGameSeed;
     /* 0x00D8 */ struct D2InactiveUnitListStrc * pInactiveUnitList[5];
     /* 0x00EC */ uint32_t dwMonSeed;
@@ -181,12 +181,12 @@ struct SGAMEDATA : public TSHashObject<SGAMEDATA, HASHKEY_NONE> {
     /* 0x10F0 */ struct D2ObjectControlStrc * pObjectControl;
     /* 0x10F4 */ struct D2QuestControlStrc * pQuestControl;
     /* 0x10F8 */ struct D2UnitNodeStrc * pUnitNodes[D2_UNIT_NODE_LISTS]; // the players' lists, then the good and the neutral units' (D2MaxPlayers.h); the offsets after it are those of D2_MAX_PLAYERS 8
-    /* 0x1120 */ struct D2UnitStrc * pUnitList[5][128]; // per unit type (player, monster, object, missile, item), 128 GUID hash buckets each; asm: memset/lea per type at +0x1120+type*0x200
-    /* 0x1B20 */ struct D2UnitStrc * pWarpTileList;
+    /* 0x1120 */ struct UNIT * pUnitList[5][128]; // per unit type (player, monster, object, missile, item), 128 GUID hash buckets each; asm: memset/lea per type at +0x1120+type*0x200
+    /* 0x1B20 */ struct UNIT * pWarpTileList;
     /* 0x1B24 */ uint32_t fUniqueSpawn[128];
     /* 0x1D24 */ struct D2GameNpcControlStrc * pNpcControl;
     /* 0x1D28 */ struct D2ArenaControlStrc * pArenaCtrl;
-    /* 0x1D2C */ struct D2UnitPartyControl * pPartyControl;
+    /* 0x1D2C */ struct D2UnitPartyControl * hParty;
     /* 0x1D30 */ uint8_t nBossFlagList[64];
     /* 0x1D70 */ uint32_t nPathCount[17];
     /* 0x1DB4 */ int nPathCountCount;

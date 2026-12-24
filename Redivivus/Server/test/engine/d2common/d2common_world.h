@@ -12,10 +12,10 @@
 #include "Source/D2Client/Game/Game/SGAMEDATA.h"
 #include "Source/D2Common/D2Common.h"
 #include "Source/D2Common/D2UnitStrc.h"
-#include "Source/D2Common/D2RoomStrc.h"
+#include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/D2MonStatsTxt.h"
 #include "Source/D2Common/D2MissilesTxt.h"
-#include "Source/D2Common/Drlg/D2DrlgActStrc.h"
+#include "Source/D2Common/Drlg/ACT.h"
 #include "Source/D2Common/Collision.h"
 #include "Source/D2Common/Seed.h"
 #include "Source/D2Common/Dungeon/Dungeon.h"
@@ -36,7 +36,7 @@ namespace {
 
 struct D2cWorld {
     ::SGAMEDATA * pGame;
-    D2RoomStrc * pRoom;
+    ROOM * pRoom;
     int nX;
     int nY;
 };
@@ -60,7 +60,7 @@ inline D2cWorld * D2cGetWorld() {
     for (int i = 0; i < 2; i++) {
         int nX = 0;
         int nY = 0;
-        D2RoomStrc * pRoom = D2Common::DUNGEON::Dungeon::SpawnUnit(pGame->pAct[0], aLevels[i], 0, &nX, &nY, 1);
+        ROOM * pRoom = D2Common::DUNGEON::Dungeon::SpawnUnit(pGame->pAct[0], aLevels[i], 0, &nX, &nY, 1);
         if (pRoom) {
             tWorld.pGame = pGame;
             tWorld.pRoom = pRoom;
@@ -73,24 +73,24 @@ inline D2cWorld * D2cGetWorld() {
 }
 
 // The act's rooms, in list order.
-inline std::vector<D2RoomStrc *> D2cActRooms() {
-    std::vector<D2RoomStrc *> t;
-    for (D2RoomStrc * p = D2cGetWorld()->pRoom->pDrlgAct->pRoom; p; p = p->pDrlgRoomNext) {
+inline std::vector<ROOM *> D2cActRooms() {
+    std::vector<ROOM *> t;
+    for (ROOM * p = D2cGetWorld()->pRoom->pDrlgAct->pRoom; p; p = p->pDrlgRoomNext) {
         t.push_back(p);
     }
     return t;
 }
 
-inline bool D2cInside(D2RoomStrc * pRoom, int nX, int nY) {
-    return nX >= pRoom->sCoords.dwXStart && nX < pRoom->sCoords.dwXStart + pRoom->sCoords.dwXSize && nY >= pRoom->sCoords.dwYStart
-        && nY < pRoom->sCoords.dwYStart + pRoom->sCoords.dwYSize;
+inline bool D2cInside(ROOM * pRoom, int nX, int nY) {
+    return nX >= pRoom->tCoords.nBackCornerGameX && nX < pRoom->tCoords.nBackCornerGameX + pRoom->tCoords.nSizeGameX && nY >= pRoom->tCoords.nBackCornerGameY
+        && nY < pRoom->tCoords.nBackCornerGameY + pRoom->tCoords.nSizeGameY;
 }
 
 // The loaded room near the world's room that holds subtile (nX, nY), or null.
-inline D2RoomStrc * D2cRoomAt(int nX, int nY) {
-    D2RoomStrc * pNear = D2cGetWorld()->pRoom;
+inline ROOM * D2cRoomAt(int nX, int nY) {
+    ROOM * pNear = D2cGetWorld()->pRoom;
     for (uint32_t i = 0; i < pNear->nRoomListCount; ++i) {
-        D2RoomStrc * p = pNear->ppRoomList[i];
+        ROOM * p = pNear->ppRoomList[i];
         if (p && p->pCollisionGrid && D2cInside(p, nX, nY)) {
             return p;
         }
@@ -104,12 +104,12 @@ inline D2RoomStrc * D2cRoomAt(int nX, int nY) {
 constexpr int kD2cIgnoredBits = COLBIT_VISIBLE | COLBIT_PRESET | COLBIT_BLANK;
 
 inline bool D2cCellFree(int nX, int nY) {
-    D2RoomStrc * p = D2cRoomAt(nX, nY);
+    ROOM * p = D2cRoomAt(nX, nY);
     if (!p) {
         return false;
     }
     eCollisionFlags * pMap = p->pCollisionGrid->pMapStart;
-    const int n = pMap[(nY - p->sCoords.dwYStart) * p->sCoords.dwXSize + (nX - p->sCoords.dwXStart)];
+    const int n = pMap[(nY - p->tCoords.nBackCornerGameY) * p->tCoords.nSizeGameX + (nX - p->tCoords.nBackCornerGameX)];
     return (n & ~kD2cIgnoredBits & 0xffff) == 0;
 }
 
@@ -129,16 +129,16 @@ inline bool D2cAreaFree(int nX, int nY, int nW, int nH, int nMargin) {
 // pRects[i] = {dx, dy, w, h} rectangle offset from it, with a margin of 2, is free: ground where
 // units put on those rectangles stand where they are put. False if there is none.
 inline bool D2cClearRects(const int (*pRects)[4], int nRects, int * pX, int * pY) {
-    D2RoomStrc * pNear = D2cGetWorld()->pRoom;
+    ROOM * pNear = D2cGetWorld()->pRoom;
     for (uint32_t r = 0; r < pNear->nRoomListCount; ++r) {
-        D2RoomStrc * pRoom = pNear->ppRoomList[r];
+        ROOM * pRoom = pNear->ppRoomList[r];
         if (!pRoom || !pRoom->pCollisionGrid) {
             continue;
         }
-        const int nX0 = pRoom->sCoords.dwXStart;
-        const int nY0 = pRoom->sCoords.dwYStart;
-        for (int y = nY0; y < nY0 + pRoom->sCoords.dwYSize; y++) {
-            for (int x = nX0; x < nX0 + pRoom->sCoords.dwXSize; x++) {
+        const int nX0 = pRoom->tCoords.nBackCornerGameX;
+        const int nY0 = pRoom->tCoords.nBackCornerGameY;
+        for (int y = nY0; y < nY0 + pRoom->tCoords.nSizeGameY; y++) {
+            for (int x = nX0; x < nX0 + pRoom->tCoords.nSizeGameX; x++) {
                 bool bFree = true;
                 for (int i = 0; bFree && i < nRects; i++) {
                     bFree = D2cAreaFree(x + pRects[i][0], y + pRects[i][1], pRects[i][2], pRects[i][3], 2);
@@ -166,8 +166,8 @@ inline std::set<std::pair<int, uint32_t>> D2cAllUnits() {
     ::SGAMEDATA * pGame = D2cGetWorld()->pGame;
     for (int t = 0; t < 5; t++) {
         for (int i = 0; i < 128; i++) {
-            for (D2UnitStrc * p = pGame->pUnitList[t][i]; p; p = p->pListNext) {
-                tUnits.insert(std::make_pair((int)p->eUnitType, p->nUnitGUID));
+            for (UNIT * p = pGame->pUnitList[t][i]; p; p = p->pListNext) {
+                tUnits.insert(std::make_pair((int)p->eType, p->dwId));
             }
         }
     }
@@ -191,7 +191,7 @@ inline D2cBase & D2cSpawnBase() {
 // items last), removes the rooms the case loaded and restores the game seed and every act room's seed.
 struct D2cScope {
     std::set<std::pair<int, uint32_t>> tBefore;
-    std::vector<D2RoomStrc *> tRooms;
+    std::vector<ROOM *> tRooms;
     D2SeedStrc tSeed;
     // Every act room's sSeed: a spawn advances its room's seed. Destroyed after the body below.
     EngineTest::RoomSeedScope tRoomSeeds;
@@ -218,16 +218,16 @@ struct D2cScope {
                 break;
             }
             for (const auto & k : tNew) {
-                D2UnitStrc * p = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, (eD2UnitType)k.first, k.second);
+                UNIT * p = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, (UNIT_TYPE)k.first, k.second);
                 if (p) {
                     D2Game::UNIT::SUnit::FreeServerUnit(pGame, p);
                 }
             }
         }
         // The rooms loaded during the case, removed as the server removes an idle room.
-        D2DrlgActStrc * pAct = D2cGetWorld()->pRoom->pDrlgAct;
-        const std::set<D2RoomStrc *> tOld(tRooms.begin(), tRooms.end());
-        const std::vector<D2RoomStrc *> tNow = D2cActRooms();
+        ACT * pAct = D2cGetWorld()->pRoom->pDrlgAct;
+        const std::set<ROOM *> tOld(tRooms.begin(), tRooms.end());
+        const std::vector<ROOM *> tNow = D2cActRooms();
         for (size_t i = tNow.size(); i-- > 0;) {
             if (!tOld.count(tNow[i]) && !tNow[i]->pUnitList) {
                 D2Common::DUNGEON::Dungeon::DrlgRoomRemoveRoomFromAct(pAct, tNow[i]);
@@ -240,16 +240,16 @@ struct D2cScope {
 };
 
 // A monster of monstats.txt row nClass at (nX, nY), in the loaded room that holds it, neutral.
-inline D2UnitStrc * D2cSpawnMonsterAt(int nClass, int nX, int nY) {
-    D2RoomStrc * pRoom = D2cRoomAt(nX, nY);
+inline UNIT * D2cSpawnMonsterAt(int nClass, int nX, int nY) {
+    ROOM * pRoom = D2cRoomAt(nX, nY);
     if (!pRoom) {
         return nullptr;
     }
-    return D2Game::Monsters::Spawn::SpawnMonster(D2cGetWorld()->pGame, pRoom, nClass, nX, nY, 1);
+    return D2Game::Monsters::Spawn::SpawnMonster(D2cGetWorld()->pGame, pRoom, nClass, nX, nY, MMODE_NEUTRAL);
 }
 
 // A monster of monstats.txt row nClass nDx/nDy tiles (0..7, 0..4) into the scope's free ground.
-inline D2UnitStrc * D2cSpawnMonster(int nClass, int nDx, int nDy) {
+inline UNIT * D2cSpawnMonster(int nClass, int nDx, int nDy) {
     const D2cBase & tBase = D2cSpawnBase();
     if (!tBase.bFound) {
         return nullptr;
@@ -258,19 +258,19 @@ inline D2UnitStrc * D2cSpawnMonster(int nClass, int nDx, int nDy) {
 }
 
 // A missile of missiles.txt row nMissile fired by pShooter at (nTargetX, nTargetY), at skill level nLevel.
-inline D2UnitStrc * D2cFire(D2UnitStrc * pShooter, int nMissile, int nLevel, int nTargetX, int nTargetY) {
+inline UNIT * D2cFire(UNIT * pShooter, int nMissile, int nLevel, int nTargetX, int nTargetY) {
     return D2Game::SKILLS::SkillsServer::CreateMissileFromUnit(D2cGetWorld()->pGame, nMissile, pShooter, 0, nLevel, 0, 0, nTargetX, nTargetY, 0);
 }
 
-inline int32_t D2cX(D2UnitStrc * pUnit) {
+inline int32_t D2cX(UNIT * pUnit) {
     return D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
 }
 
-inline int32_t D2cY(D2UnitStrc * pUnit) {
+inline int32_t D2cY(UNIT * pUnit) {
     return D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
 }
 
-inline int32_t D2cStat(D2UnitStrc * pUnit, eD2UnitStat eStat) {
+inline int32_t D2cStat(UNIT * pUnit, eD2UnitStat eStat) {
     return D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, eStat, 0);
 }
 

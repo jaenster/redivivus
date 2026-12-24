@@ -68,8 +68,8 @@
       "usedTypes": [
         "D2MonStats2Txt",
         "D2MonStatsTxt",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "eD2LevelId",
         "int32_t",
         "uint32_t"
@@ -132,7 +132,7 @@
         "SetSyncTickCount"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -231,8 +231,8 @@
         "sSetSelectedUnitI"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "eD2LevelId",
         "uint32_t"
       ],
@@ -267,7 +267,7 @@
       "usedTypes": [
         "D2CoordUnsignedStrc",
         "D2ObjectsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "fa52e95c",
@@ -300,7 +300,7 @@
       ],
       "usedTypes": [
         "D2ObjectsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "POINT",
         "uint32_t"
       ],
@@ -332,7 +332,7 @@
         "GetScreenY"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "2ceccb3b",
@@ -378,7 +378,7 @@
       ],
       "usedTypes": [
         "D2RosterPetSeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "11429490",
@@ -448,15 +448,15 @@
         "FreeUnitFindData"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillStrc",
         "D2SkillsTxt",
         "D2UnitFindArgStrc",
         "D2UnitFindDataStrc",
-        "D2UnitStrc",
+        "UNIT",
         "UNITFINDTEST",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -498,7 +498,7 @@
         "UnitIsOfTypeMonster"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "2ec1a0bf",
@@ -536,11 +536,11 @@
         "SetTargetUnitForDynamicUnit"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eCollisionFlags",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "uint32_t"
       ],
       "dh": "aa2aca65",
@@ -574,11 +574,11 @@
         "CheckCollisionBlockPlayerMissile"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "POINT",
         "eCollisionFlags",
-        "eD2UnitType"
+        "UNIT_TYPE"
       ],
       "dh": "3ce0e8e7",
       "paramStorage": [
@@ -626,8 +626,8 @@
       "usedTypes": [
         "D2SkillStrc",
         "D2SkillsTxt",
-        "D2UnitStrc",
-        "eD2UnitType",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -691,7 +691,7 @@
         "HitTestScreen"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "d9955e41"
@@ -712,7 +712,7 @@
         "sSetSelectedUnitI"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "080d8ed7",
@@ -758,10 +758,10 @@
         "sGetDistanceSquared"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2RoomStrc *",
-        "D2UnitStrc",
-        "eD2UnitType",
+        "ROOM",
+        "ROOM *",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],

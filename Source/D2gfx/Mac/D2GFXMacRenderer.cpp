@@ -27,7 +27,7 @@ using D2gfx::D2GFX::SetPalette;
 void ReapplyPaletteTable(void);
 
 // 1.14d mac: 005cbb80
-MacRendererFunctions* RENDERER_CurrentRenderedFunctions;
+MacRendererFunctions* gpfnGraphics;
 // 1.14d mac: 005cbb84
 int g_nRendererInitOption;
 // 1.14d mac: 005cbb8c
@@ -42,7 +42,7 @@ int g_nMacWindow;
 int g_nMacScreenSide;
 // 1.14d mac: 003c8144
 // Defined by the shared D2GFX.cpp (initialised there).
-extern int D2GFXRenderedData[];
+extern int gtGfxOptions[];
 // 1.14d mac: 003c8148
 int g_bMacHardware;
 namespace D2OpenGL {
@@ -84,7 +84,7 @@ int D2GFX_SwitchModule(int eMode, int bWindowed, int nStep) {
     const char* szFormat;
     BOOL bResult;
     if (nStep == 2) {
-        bResult = RENDERER_CurrentRenderedFunctions->pfnCreateWindow(g_nMacWindow, nResolutionMode);
+        bResult = gpfnGraphics->pfnCreateWindow(g_nMacWindow, nResolutionMode);
         if (bResult != 0) {
             InitWindowSize();
             SetPalette(0);
@@ -93,30 +93,30 @@ int D2GFX_SwitchModule(int eMode, int bWindowed, int nStep) {
         }
         szFormat = "D2GfxSwitchModule: *** GFXCreateSurface failed.";
     } else if (nStep == 1) {
-        if (RENDERER_CurrentRenderedFunctions->pfnDestroyWindow() == 0) {
+        if (gpfnGraphics->pfnDestroyWindow() == 0) {
             szFormat = "D2GfxSwitchModule: *** GFXCloseSurface failed.";
-        } else if (RENDERER_CurrentRenderedFunctions->pfnRelease() == 0) {
+        } else if (gpfnGraphics->pfnRelease() == 0) {
             szFormat = "D2GfxSwitchModule: *** GFXClose failed.";
         } else {
-            RENDERER_CurrentRenderedFunctions = 0;
+            gpfnGraphics = 0;
             MacRendererFunctions* pRenderer = g_apMacRenderers[eMode];
             if (pRenderer == 0) {
                 LogFileWriteStringToFile((char*)"Unsupported video mode - %d", eMode);
                 szFormat = "D2GfxSwitchModule: *** sLoadGfxDLLFromType failed.";
             } else {
-                RENDERER_CurrentRenderedFunctions = pRenderer;
+                gpfnGraphics = pRenderer;
                 if (pRenderer->pfnInitialize(g_nRendererInitOption) == 0) {
                     szFormat = "D2GfxSwitchModule: *** GFXDetect failed.";
                 } else {
                     g_bMacWindowed = bWindowed;
                     eRendererMode = eMode;
-                    RENDERER_CurrentRenderedFunctions->pfnCheckCutScene(8, bWindowed == 1);
+                    gpfnGraphics->pfnCheckCutScene(8, bWindowed == 1);
                     int bHardware = eMode > 3;
                     if (eRendererMode <= 3) {
                         bHardware = 0;
                     }
                     g_bMacHardware = bHardware;
-                    bResult = RENDERER_CurrentRenderedFunctions->pfnInitPerspective(D2GFXRenderedData, g_apMacHelperTable);
+                    bResult = gpfnGraphics->pfnInitPerspective(gtGfxOptions, g_apMacHelperTable);
                     if (bResult != 0) {
                         return bResult;
                     }

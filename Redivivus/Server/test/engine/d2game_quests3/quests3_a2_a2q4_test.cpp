@@ -42,7 +42,7 @@ public:
     bool Ok() const { return mpMove->Moved() && d2game_quests_a1::LevelOf(mpPlayer) == meLevel; }
 
 private:
-    D2UnitStrc * mpPlayer;
+    UNIT * mpPlayer;
     eD2LevelId meLevel;
     d2game_quests_a1::ScopedMove * mpMove = nullptr;
 };
@@ -93,17 +93,17 @@ TEST_CASE("quests: A2Q4 opening the journal opens the harem blocker when it is s
     pQuest->bIsNotIntroduction = 0;
 
     // Blocker spawned but its GUID unknown: the hook stops after the record pass.
-    D2Common::Units::ChangeAnimMode(tBlocker.Get(), 0);
+    D2Common::Units::ChangeAnimMode(tBlocker.Get(), OBJECT_MODE_NEUTRAL);
     pBlock->bPortalJerhynSpawned = 1;
     pBlock->nJerhynObjectGUID = 0x7ffffff0;
     pBlock->nPortalPlacedState = 2;
     A2Q4::OnHoradricStaffAssembled(pGame);
     CHECK(pBlock->nPortalPlacedState == 2);
-    CHECK(UnitGetMode(tBlocker.Get()) == 0);
+    CHECK(UnitGetMode(tBlocker.Get()) == OBJECT_MODE_NEUTRAL);
     // Found: mode 2.
     pBlock->nJerhynObjectGUID = (int32_t)UnitGetId(tBlocker.Get());
     A2Q4::OnHoradricStaffAssembled(pGame);
-    CHECK(UnitGetMode(tBlocker.Get()) == 2);
+    CHECK(UnitGetMode(tBlocker.Get()) == OBJECT_MODE_OPENED);
 }
 
 TEST_CASE("quests: A2Q4 the record mirror skips a pending reward and the filter tolerates no successor") {

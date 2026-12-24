@@ -24,8 +24,8 @@ constexpr int16_t kTyrael = 0x16f;      // tyrael2
 constexpr int16_t kIzualGhost = 0x196;  // izualghost
 constexpr int16_t kCain = 0xf6;         // cain4
 
-int32_t NewSkills(D2UnitStrc * pUnit) {
-    return D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_newskills, 0);
+int32_t NewSkills(UNIT * pUnit) {
+    return D2Common::Stats::StatsEx::GetUnitStat(pUnit, STATS_NEWSKILLS, 0);
 }
 
 void ClearFallenAngel(D2BitBufferStrc * pRecord) {
@@ -47,20 +47,20 @@ TEST_CASE("quests: A4Q1 InitData wires the Fallen Angel slot") {
     A4Q1::InitData(&tQuest);
     CHECK(tQuest.bIsActive == 1);
     CHECK(tQuest.nStateFlag == 1);
-    CHECK(tQuest.nQuestIdReal == QUEST_TheFallenAngel);
+    CHECK(tQuest.eFilter == QUEST_TheFallenAngel);
     CHECK(tQuest.nInitNo == 4);
-    CHECK(tQuest.fpStatusFilter == nullptr);
-    CHECK(tQuest.fpActiveFilter == A4Q1::ActiveFilter);
-    CHECK(tQuest.fpSequenceFilter == A4Q1::SequenceFilter);
+    CHECK(tQuest.pStatusFilter == nullptr);
+    CHECK(tQuest.pActiveFilter == A4Q1::ActiveFilter);
+    CHECK(tQuest.pSequence == A4Q1::SequenceFilter);
     // Printed QUEST_SpokeToTyrael (24) is consumed as the internal slot 24, Hell's Forge (docs/quests.md).
     CHECK((int)tQuest.nSequenceQuestId == 24);
-    CHECK(tQuest.sStateFunctions.fpQuestStateHandler[0] == A4Q1::NpcActivateCallback);
-    CHECK(tQuest.sStateFunctions.fpQuestStateHandler[2] == A4Q1::NpcDeactivateCallback);
-    CHECK(tQuest.sStateFunctions.fpQuestStateHandler[3] == A4Q1::ChangedLevelCallback);
-    CHECK(tQuest.sStateFunctions.fpQuestStateHandler[8] == A4Q1::MonsterKilledCallback);
-    CHECK(tQuest.sStateFunctions.fpQuestStateHandler[10] == A4Q1::PlayerLeavesGameCallback);
-    CHECK(tQuest.sStateFunctions.fpQuestStateHandler[0xb] == A4Q1::ScrollMessageCallback);
-    CHECK(tQuest.sStateFunctions.fpQuestStateHandler[0xd] == A4Q1::PlayerStartedGameCallback);
+    CHECK(tQuest.sStateFunctions.pCallback[0] == A4Q1::NpcActivateCallback);
+    CHECK(tQuest.sStateFunctions.pCallback[2] == A4Q1::NpcDeactivateCallback);
+    CHECK(tQuest.sStateFunctions.pCallback[QUESTCALLBACK_CHANGEDLEVEL] == A4Q1::ChangedLevelCallback);
+    CHECK(tQuest.sStateFunctions.pCallback[8] == A4Q1::MonsterKilledCallback);
+    CHECK(tQuest.sStateFunctions.pCallback[10] == A4Q1::PlayerLeavesGameCallback);
+    CHECK(tQuest.sStateFunctions.pCallback[0xb] == A4Q1::ScrollMessageCallback);
+    CHECK(tQuest.sStateFunctions.pCallback[QUESTCALLBACK_PLAYERSTARTEDGAME] == A4Q1::PlayerStartedGameCallback);
     REQUIRE(tQuest.pQuestSpecificData.pA4Q1 != nullptr);
     CHECK(tQuest.pQuestSpecificData.pA4Q1->pIzualUnit == nullptr);
     CHECK(tQuest.pQuestSpecificData.pA4Q1->bSpawnTimerAdded == 0);
@@ -79,8 +79,8 @@ TEST_CASE("quests: A4Q1 Tyrael's accept line moves to state 2 and the closing di
     D2QuestDataStrc * pQuest = Quest(pGame, QUESTINT_TheFallenAngel);
     D2QuestDataA4Q1Strc * pBlock = pQuest->pQuestSpecificData.pA4Q1;
     D2BitBufferStrc * pRecord = tPlayer.Record();
-    D2UnitStrc * pTyrael = SpawnNear(pGame, tPlayer.pUnit, kTyrael);
-    D2UnitStrc * pCain = SpawnNear(pGame, tPlayer.pUnit, kCain, -3, 3);
+    UNIT * pTyrael = SpawnNear(pGame, tPlayer.pUnit, kTyrael);
+    UNIT * pCain = SpawnNear(pGame, tPlayer.pUnit, kCain, -3, 3);
     REQUIRE(pTyrael != nullptr);
     REQUIRE(pCain != nullptr);
     ClearFallenAngel(pRecord);
@@ -101,7 +101,7 @@ TEST_CASE("quests: A4Q1 Tyrael's accept line moves to state 2 and the closing di
 
     // NpcDeactivateCallback: another npc changes nothing; Tyrael with the latch broadcasts journal 1,
     // clears the latch and unhooks slot 2.
-    pQuest->sStateFunctions.fpQuestStateHandler[2] = A4Q1::NpcDeactivateCallback;
+    pQuest->sStateFunctions.pCallback[2] = A4Q1::NpcDeactivateCallback;
     D2QuestArgStrc tOther = MakeArg(pGame, 2, tPlayer.pUnit, pCain);
     A4Q1::NpcDeactivateCallback(pQuest, &tOther);
     CHECK(pBlock->bTalkedToTyrael == 1);
@@ -110,7 +110,7 @@ TEST_CASE("quests: A4Q1 Tyrael's accept line moves to state 2 and the closing di
     A4Q1::NpcDeactivateCallback(pQuest, &tClose);
     CHECK(pQuest->nStateFlagPrev == 1);
     CHECK(pBlock->bTalkedToTyrael == 0);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[2] == nullptr);
+    CHECK(pQuest->sStateFunctions.pCallback[2] == nullptr);
     // Without the latch a second close does nothing.
     pQuest->nStateFlagPrev = 0;
     A4Q1::NpcDeactivateCallback(pQuest, &tClose);
@@ -196,7 +196,7 @@ TEST_CASE("quests: A4Q1 Izual's death credits the killer, locks out others and a
     ClearFallenAngel(pRecord);
     ClearFallenAngel(pAway);
     // The dying Izual: any monster beside the killer (the callback reads only its room and coords).
-    D2UnitStrc * pIzual = SpawnNear(pGame, tKiller.pUnit, kCain);
+    UNIT * pIzual = SpawnNear(pGame, tKiller.pUnit, kCain);
     REQUIRE(pIzual != nullptr);
     Set(pRecord, QUEST_TheFallenAngel, QUESTSTATE_Step0x03);
     pQuest->bIsNotIntroduction = 1;
@@ -208,8 +208,8 @@ TEST_CASE("quests: A4Q1 Izual's death credits the killer, locks out others and a
     D2QuestArgStrc tKill = MakeArg(pGame, 8, tKiller.pUnit, pIzual);
     A4Q1::MonsterKilledCallback(pQuest, &tKill);
     // a4q1.cpp:0x1ff..: slots 2 and 8 unhooked, state 4, the unit and its coords stored.
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[2] == nullptr);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[8] == nullptr);
+    CHECK(pQuest->sStateFunctions.pCallback[2] == nullptr);
+    CHECK(pQuest->sStateFunctions.pCallback[8] == nullptr);
     CHECK(pQuest->nStateFlag == 4);
     CHECK(pBlock->pIzualUnit == pIzual);
     CHECK(pBlock->bIzualLocationSet == 1);
@@ -285,7 +285,7 @@ TEST_CASE("quests: A4Q1 Tyrael's turn-in finishes the quest and grants two skill
     D2QuestDataStrc * pQuest = Quest(pGame, QUESTINT_TheFallenAngel);
     D2QuestDataStrc * pForge = Quest(pGame, QUESTINT_HellsForge);
     D2BitBufferStrc * pRecord = tPlayer.Record();
-    D2UnitStrc * pTyrael = SpawnNear(pGame, tPlayer.pUnit, kTyrael);
+    UNIT * pTyrael = SpawnNear(pGame, tPlayer.pUnit, kTyrael);
     REQUIRE(pTyrael != nullptr);
     ClearFallenAngel(pRecord);
     pQuest->sQuestGUID.nPlayerCount = 0;
@@ -307,13 +307,13 @@ TEST_CASE("quests: A4Q1 Tyrael's turn-in finishes the quest and grants two skill
     Set(pRecord, QUEST_TheFallenAngel, QUESTSTATE_RewardAwaits);
     Set(pRecord, QUEST_TheFallenAngel, QUESTSTATE_JustCompleted);
     Set(pRecord, QUEST_TheFallenAngel, QUESTSTATE_Step0x04);
-    pQuest->sStateFunctions.fpQuestStateHandler[2] = A4Q1::NpcDeactivateCallback;
+    pQuest->sStateFunctions.pCallback[2] = A4Q1::NpcDeactivateCallback;
     tPlayer.Drain();
     A4Q1::ScrollMessageCallback(pQuest, &tReward);
     CHECK(pQuest->nStateFlag == 5);
     CHECK(pForge->nStateFlag == 1);
     CHECK(pQuest->nStateFlagPrev == 0xd);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[2] == nullptr);
+    CHECK(pQuest->sStateFunctions.pCallback[2] == nullptr);
     CHECK(GameFlag(pGame, QUEST_TheFallenAngel, QUESTSTATE_JustCompleted));
     CHECK(Has(pRecord, QUEST_TheFallenAngel, QUESTSTATE_Completed));
     CHECK_FALSE(Has(pRecord, QUEST_TheFallenAngel, QUESTSTATE_RewardAwaits));
@@ -367,15 +367,15 @@ TEST_CASE("quests: A4Q1 gossip picks Tyrael's and the ghost's lines from the sta
     ::SGAMEDATA * pGame = tPlayer.pGame;
     D2QuestDataStrc * pQuest = Quest(pGame, QUESTINT_TheFallenAngel);
     D2BitBufferStrc * pRecord = tPlayer.Record();
-    D2UnitStrc * pTyrael = SpawnNear(pGame, tPlayer.pUnit, kTyrael);
-    D2UnitStrc * pGhost = SpawnNear(pGame, tPlayer.pUnit, kIzualGhost, -3, 3);
+    UNIT * pTyrael = SpawnNear(pGame, tPlayer.pUnit, kTyrael);
+    UNIT * pGhost = SpawnNear(pGame, tPlayer.pUnit, kIzualGhost, -3, 3);
     REQUIRE(pTyrael != nullptr);
     REQUIRE(pGhost != nullptr);
     ClearFallenAngel(pRecord);
     pQuest->sQuestGUID.nPlayerCount = 0;
     pQuest->bIsNotIntroduction = 1;
     pQuest->nStateFlag = 1;
-    auto Says = [&](D2UnitStrc * pNpc) { return Gossip(A4Q1::NpcActivateCallback, pQuest, pGame, tPlayer.pUnit, pNpc); };
+    auto Says = [&](UNIT * pNpc) { return Gossip(A4Q1::NpcActivateCallback, pQuest, pGame, tPlayer.pUnit, pNpc); };
 
     // The ghost before Step0x05: row 3 for 0x196 (0x2a3).
     CHECK(Says(pGhost) == std::vector<int>{0x2a3});
@@ -559,7 +559,7 @@ TEST_CASE("quests: A4Q1 the Izual helpers in A4Q2.cpp broadcast journal 2 and te
 
     // CheckIzualNearPlayer: 0 before the ghost was spoken to; afterwards true only when no unit is
     // within collision distance 5 of Izual. A unit beside the player: the player is near it.
-    D2UnitStrc * pNear = SpawnNear(pGame, tPlayer.pUnit, kCain, 1, 0);
+    UNIT * pNear = SpawnNear(pGame, tPlayer.pUnit, kCain, 1, 0);
     REQUIRE(pNear != nullptr);
     pBlock->bTalkedToIzualNpc = 0;
     CHECK(A4Q2::CheckIzualNearPlayer(pGame, pNear) == 0);

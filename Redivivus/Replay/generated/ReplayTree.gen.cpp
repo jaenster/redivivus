@@ -8,7 +8,7 @@
 #include "Source/D2Client/Game/Game/SGAMEDATA.h"
 #include "Source/D2Game/D2Game.h"
 #include "Source/D2Common/D2Common.h"
-#include "Source/D2Client/D2ClientStrc.h"
+#include "Source/D2Client/SCLIENT.h"
 #include "Source/D2Common/D2UnitStrc.h"
 #include "Source/D2Game/Unit/SUnitInactive.h"
 #include "Source/D2Client/D2UnitPartyControlSub.h"
@@ -120,10 +120,10 @@ namespace Replay {
 bool TreeTxtRange(uint32_t nTable, const void ** ppBase, uint32_t * pnCount) {
     switch (nTable) {
     case 0: {
-        const void * pBase = (const void *)(D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats);
+        const void * pBase = (const void *)(D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats);
         if (!pBase) return false;
         *ppBase = pBase;
-        *pnCount = (uint32_t)(D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize);
+        *pnCount = (uint32_t)(D2Common::ITEMS::Items::sgptDataTable->nMonsterStats);
         return true;
     }
     case 1: {
@@ -137,14 +137,14 @@ bool TreeTxtRange(uint32_t nTable, const void ** ppBase, uint32_t * pnCount) {
         const void * pBase = (const void *)(D2Common::ITEMS::Items::sgptDataTable->pTxtSkills);
         if (!pBase) return false;
         *ppBase = pBase;
-        *pnCount = (uint32_t)(D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount);
+        *pnCount = (uint32_t)(D2Common::ITEMS::Items::sgptDataTable->nNumSkills);
         return true;
     }
     case 3: {
-        const void * pBase = (const void *)(D2Common::DATATBLS::ObjectTbls::sgpTxtObjects);
+        const void * pBase = (const void *)(D2Common::DATATBLS::ObjectTbls::sgtObjectDataTable.pTxtObjects);
         if (!pBase) return false;
         *ppBase = pBase;
-        *pnCount = (uint32_t)(D2Common::DATATBLS::ObjectTbls::nTxtObjectsSize);
+        *pnCount = (uint32_t)(D2Common::DATATBLS::ObjectTbls::sgtObjectDataTable.nObjectCount);
         return true;
     }
     case 4: {
@@ -162,14 +162,14 @@ bool TreeTxtRange(uint32_t nTable, const void ** ppBase, uint32_t * pnCount) {
         return true;
     }
     case 6: {
-        const void * pBase = (const void *)(D2Common::DATATBLS::LvlTbls::sgpTxtLvlMaze);
+        const void * pBase = (const void *)(D2Common::DATATBLS::LvlTbls::sgptMazeDefs);
         if (!pBase) return false;
         *ppBase = pBase;
-        *pnCount = (uint32_t)(D2Common::DATATBLS::LvlTbls::nTxtLvlMazeSize);
+        *pnCount = (uint32_t)(D2Common::DATATBLS::LvlTbls::sgnMazeDefs);
         return true;
     }
     case 7: {
-        const void * pBase = (const void *)(D2Common::DATATBLS::LvlTbls::pTxtLvlWarp);
+        const void * pBase = (const void *)(D2Common::DATATBLS::LvlTbls::sgptWarpDefs);
         if (!pBase) return false;
         *ppBase = pBase;
         *pnCount = (uint32_t)(D2Common::DATATBLS::LvlTbls::nTxtLvlWarpSize);

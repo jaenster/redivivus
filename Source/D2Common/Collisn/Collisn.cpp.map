@@ -235,7 +235,7 @@
       "usedTypes": [
         "D2DrlgTileDataStrc",
         "D2RoomCollisionGridStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2TileLibraryEntryStrc",
         "int32_t",
         "uint32_t"
@@ -284,8 +284,8 @@
         "D2DrlgTileDataStrc",
         "D2PoolManagerStrc",
         "D2RoomCollisionGridStrc",
-        "D2RoomStrc",
-        "D2RoomStrc *",
+        "ROOM",
+        "ROOM *",
         "int32_t"
       ],
       "dh": "d1ab081e",
@@ -319,7 +319,7 @@
       "usedTypes": [
         "D2PoolManagerStrc",
         "D2RoomCollisionGridStrc",
-        "D2RoomStrc"
+        "ROOM"
       ],
       "dh": "41dded66",
       "paramStorage": [
@@ -350,7 +350,7 @@
       ],
       "usedTypes": [
         "D2RoomCollisionGridStrc",
-        "D2RoomStrc",
+        "ROOM",
         "eCollisionFlags",
         "int32_t"
       ],
@@ -391,7 +391,7 @@
       ],
       "usedTypes": [
         "D2RoomCollisionGridStrc",
-        "D2RoomStrc",
+        "ROOM",
         "eCollisionFlags",
         "int32_t"
       ],
@@ -432,7 +432,7 @@
       ],
       "usedTypes": [
         "D2RoomCollisionGridStrc",
-        "D2RoomStrc",
+        "ROOM",
         "eCollisionFlags",
         "int32_t"
       ],
@@ -473,7 +473,7 @@
       ],
       "usedTypes": [
         "D2RoomCollisionGridStrc",
-        "D2RoomStrc",
+        "ROOM",
         "eCollisionFlags",
         "int32_t"
       ],
@@ -514,7 +514,7 @@
       ],
       "usedTypes": [
         "D2RoomCollisionGridStrc",
-        "D2RoomStrc",
+        "ROOM",
         "eCollisionFlags",
         "int32_t"
       ],
@@ -555,7 +555,7 @@
       ],
       "usedTypes": [
         "D2RoomCollisionGridStrc",
-        "D2RoomStrc",
+        "ROOM",
         "eCollisionFlags",
         "int32_t"
       ],
@@ -700,7 +700,7 @@
       "usedTypes": [
         "D2BoundingBoxStrc",
         "D2RoomCollisionGridStrc",
-        "D2RoomStrc",
+        "ROOM",
         "int32_t"
       ],
       "dh": "d0cb22e5",
@@ -739,7 +739,7 @@
       "usedTypes": [
         "D2BoundingBoxStrc",
         "D2RoomCollisionGridStrc",
-        "D2RoomStrc",
+        "ROOM",
         "int16_t",
         "int32_t",
         "uint16_t"
@@ -780,7 +780,7 @@
       ],
       "usedTypes": [
         "D2BoundingBoxStrc",
-        "D2RoomStrc",
+        "ROOM",
         "eCollisionFlags",
         "int32_t"
       ],
@@ -820,7 +820,7 @@
       "usedTypes": [
         "D2BoundingBoxStrc",
         "D2RoomCollisionGridStrc",
-        "D2RoomStrc",
+        "ROOM",
         "int32_t"
       ],
       "dh": "68420bf1",
@@ -859,7 +859,7 @@
       "usedTypes": [
         "D2BoundingBoxStrc",
         "D2RoomCollisionGridStrc",
-        "D2RoomStrc",
+        "ROOM",
         "int32_t"
       ],
       "dh": "354d80a7",
@@ -938,7 +938,7 @@
       ],
       "usedTypes": [
         "D2RoomCollisionGridStrc",
-        "D2RoomStrc",
+        "ROOM",
         "eCollisionFlags",
         "int32_t",
         "uint8_t"
@@ -980,7 +980,7 @@
       ],
       "usedTypes": [
         "D2RoomCollisionGridStrc",
-        "D2RoomStrc",
+        "ROOM",
         "eCollisionFlags",
         "int32_t"
       ],
@@ -1020,7 +1020,7 @@
       ],
       "usedTypes": [
         "D2BoundingBoxStrc",
-        "D2RoomStrc",
+        "ROOM",
         "eCollisionFlags",
         "int32_t"
       ],
@@ -1062,7 +1062,7 @@
       ],
       "usedTypes": [
         "D2RoomCollisionGridStrc",
-        "D2RoomStrc",
+        "ROOM",
         "eCollisionFlags",
         "int32_t"
       ],
@@ -1102,7 +1102,7 @@
       ],
       "usedTypes": [
         "D2BoundingBoxStrc",
-        "D2RoomStrc",
+        "ROOM",
         "int32_t"
       ],
       "dh": "b455d984",
@@ -1142,7 +1142,7 @@
       ],
       "usedTypes": [
         "D2BoundingBoxStrc",
-        "D2RoomStrc",
+        "ROOM",
         "eCollisionFlags",
         "int32_t",
         "uint32_t"
@@ -1192,7 +1192,7 @@
         "sCheckCollisionBoundingBox1"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "eCollisionFlags",
         "eD2CollisionShapeType",
         "int32_t"
@@ -1238,7 +1238,7 @@
         "sCheckCollisionBlockPlayerBoundingBox1"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "eCollisionFlags",
         "eD2CollisionShapeType",
         "int32_t",
@@ -1285,7 +1285,7 @@
         "sCheckCollisionBoundingBox1"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "eCollisionFlags",
         "eD2CollisionUnitSize",
         "int32_t"
@@ -1331,7 +1331,7 @@
       ],
       "usedTypes": [
         "D2RoomCollisionGridStrc",
-        "D2RoomStrc",
+        "ROOM",
         "eCollisionFlags",
         "int32_t",
         "uint16_t"
@@ -1373,7 +1373,7 @@
       ],
       "usedTypes": [
         "D2RoomCollisionGridStrc",
-        "D2RoomStrc",
+        "ROOM",
         "eCollisionFlags",
         "int32_t"
       ],
@@ -1413,7 +1413,7 @@
       ],
       "usedTypes": [
         "D2BoundingBoxStrc",
-        "D2RoomStrc",
+        "ROOM",
         "int32_t"
       ],
       "dh": "a3211c2c",
@@ -1453,7 +1453,7 @@
       ],
       "usedTypes": [
         "D2BoundingBoxStrc",
-        "D2RoomStrc",
+        "ROOM",
         "int32_t",
         "uint32_t"
       ],
@@ -1502,7 +1502,7 @@
       ],
       "usedTypes": [
         "D2RoomCollisionGridStrc",
-        "D2RoomStrc",
+        "ROOM",
         "eCollisionFlags",
         "int32_t"
       ],
@@ -1543,7 +1543,7 @@
       ],
       "usedTypes": [
         "D2RoomCollisionGridStrc",
-        "D2RoomStrc",
+        "ROOM",
         "eCollisionFlags",
         "int32_t"
       ],
@@ -1583,7 +1583,7 @@
       ],
       "usedTypes": [
         "D2BoundingBoxStrc",
-        "D2RoomStrc",
+        "ROOM",
         "int32_t"
       ],
       "dh": "b59f45fc",
@@ -1623,7 +1623,7 @@
       ],
       "usedTypes": [
         "D2BoundingBoxStrc",
-        "D2RoomStrc",
+        "ROOM",
         "int32_t",
         "uint32_t"
       ],
@@ -1679,7 +1679,7 @@
         "FreePoint"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "POINT",
         "eCollisionFlags",
         "int32_t"
@@ -1691,7 +1691,7 @@
           "Stack[0x4]:4"
         ],
         [
-          "pPoint",
+          "pSpawnPoint",
           "Stack[0x8]:4"
         ],
         [
@@ -1741,7 +1741,7 @@
       ],
       "usedTypes": [
         "D2RoomCollisionGridStrc",
-        "D2RoomStrc",
+        "ROOM",
         "POINT",
         "eCollisionFlags",
         "int32_t"
@@ -1781,7 +1781,7 @@
         "GetFreeCoordinates"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "POINT",
         "int32_t"
       ],
@@ -1828,7 +1828,7 @@
         "GetFreeCoordinates"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "POINT",
         "int32_t"
       ],
@@ -1871,7 +1871,7 @@
         "GetFreeCoordinates"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "POINT",
         "int32_t"
       ],
@@ -1914,7 +1914,7 @@
         "GetFreeCoordinates"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "POINT",
         "int32_t"
       ],
@@ -1971,8 +1971,8 @@
         "D2BoundingBoxStrc",
         "D2DrlgRoomCoordsStrc",
         "D2RoomCollisionGridStrc",
-        "D2RoomStrc",
-        "D2RoomStrc *",
+        "ROOM",
+        "ROOM *",
         "POINT",
         "eCollisionFlags",
         "int32_t",
@@ -2020,7 +2020,7 @@
       ],
       "usedTypes": [
         "D2BoundingBoxStrc",
-        "D2RoomStrc",
+        "ROOM",
         "eD2CollisionUnitSize",
         "int32_t"
       ],
@@ -2065,7 +2065,7 @@
         "sAddCollisionBoundingBox1"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "eD2CollisionShapeType",
         "int32_t"
       ],
@@ -2110,7 +2110,7 @@
         "sRemoveCollisionBoundingBox1"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "eD2CollisionUnitSize",
         "int32_t"
       ],
@@ -2155,7 +2155,7 @@
         "sRemoveCollisionBoundingBox1"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "eD2CollisionShapeType",
         "int32_t"
       ],
@@ -2200,7 +2200,7 @@
         "AddCollisionWidth"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "eCollisionFlags",
         "eD2CollisionUnitSize",
         "int32_t"
@@ -2258,7 +2258,7 @@
         "AddCollisionType"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "eCollisionFlags",
         "int32_t"
       ],
@@ -2315,7 +2315,7 @@
         "AddCollisionType"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "eCollisionFlags",
         "int32_t"
       ],
@@ -2372,7 +2372,7 @@
         "AddCollisionWidth"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "eCollisionFlags",
         "eD2CollisionUnitSize",
         "int32_t"
@@ -2433,7 +2433,7 @@
         "AddCollisionWidth"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "eD2CollisionUnitSize",
         "int32_t",
         "uint16_t"
@@ -2491,7 +2491,7 @@
         "AddCollisionType"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "eCollisionFlags",
         "int32_t"
       ],
@@ -2551,7 +2551,7 @@
         "AddCollisionType"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "int32_t"
       ],
       "dh": "4fbea2f3",

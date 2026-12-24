@@ -113,7 +113,7 @@
         "D2FileCloseFile"
       ],
       "usedTypes": [
-        "D2MPQFileStrc"
+        "FILEREC"
       ],
       "dh": "00698595",
       "paramStorage": [
@@ -429,7 +429,7 @@
       ],
       "usedTypes": [
         "D2GfxDataStrc",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint8_t"
       ],
@@ -519,7 +519,7 @@
         "D2CelDecodeStateStrc",
         "D2GfxDataStrc",
         "DC6Block",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "uint32_t",
         "uint8_t"
       ],
@@ -609,11 +609,11 @@
           "Stack[0x4]:4"
         ],
         [
-          "pGfxData",
+          "pCelContext",
           "Stack[0x8]:4"
         ],
         [
-          "pCacheBlock",
+          "pGfxNode",
           "EDI:4"
         ]
       ]
@@ -922,7 +922,7 @@
           "ECX:4"
         ],
         [
-          "pEntry",
+          "pBlock",
           "EAX:4"
         ]
       ]
@@ -971,7 +971,7 @@
       ],
       "usedTypes": [
         "D2CelCacheBlockStrc",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -1118,7 +1118,7 @@
           "ECX:4"
         ],
         [
-          "pEntry",
+          "pBlock",
           "EDX:4"
         ]
       ]
@@ -1154,7 +1154,7 @@
           "ECX:4"
         ],
         [
-          "pCacheEntry",
+          "pBlock",
           "EDX:4"
         ],
         [
@@ -1232,7 +1232,7 @@
         "D2CelFileCacheEntryStrc",
         "D2GfxDataStrc",
         "D2SpriteDecodeRequestStrc",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -1247,7 +1247,7 @@
           "EDX:4"
         ],
         [
-          "pCacheEntry",
+          "pGfxNode",
           "EDI:4"
         ],
         [
@@ -1293,7 +1293,7 @@
       "dh": "dd0d09bf",
       "paramStorage": [
         [
-          "pGfxData",
+          "pCelContext",
           "EAX:4"
         ],
         [
@@ -1301,11 +1301,11 @@
           "EDX:4"
         ],
         [
-          "pCacheEntry",
+          "pGfxNode",
           "ESI:4"
         ],
         [
-          "pCelEntry",
+          "pCelData",
           "Stack[0x4]:4"
         ],
         [
@@ -1622,7 +1622,7 @@
           "EDX:4"
         ],
         [
-          "nFrameGroupIndex",
+          "dwDirBlock",
           "Stack[0x4]:4"
         ],
         [
@@ -1728,7 +1728,7 @@
       "dh": "6b4136e1",
       "paramStorage": [
         [
-          "pGfxData",
+          "pCelContext",
           "Stack[0x4]:4"
         ]
       ]

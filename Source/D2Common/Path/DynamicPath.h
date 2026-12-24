@@ -19,10 +19,10 @@ struct D2DynamicPathStrc;
 struct D2PathPointStrc;
 struct D2PathTypeArg;
 struct D2PoolManagerStrc;
-struct D2RoomStrc;
-struct D2UnitStrc;
+struct ROOM;
+struct UNIT;
 typedef uint16_t eCollisionFlags;
-typedef uint32_t eD2UnitType;
+typedef uint32_t UNIT_TYPE;
 
 // Data types
 #ifndef D2_DEFINED_D2DynamicPathCoordsStrc
@@ -54,10 +54,10 @@ void __stdcall SetPathPointsSize(struct D2DynamicPathStrc * pDynamicPath, int32_
 int32_t __stdcall GetPathPoint(struct D2DynamicPathStrc * pDynamicPath, struct D2PathPointStrc * * pPathPoint);
 uint8_t __stdcall GetDirection(struct D2DynamicPathStrc * pDynamicPath);
 uint8_t __stdcall UpdateDirection(struct D2DynamicPathStrc * pDynamicPath);
-void __stdcall SetNewDirection(struct D2DynamicPathStrc * pDynamicPath, uint8_t bRawDirection);
+void __stdcall SetNewDirection(struct D2DynamicPathStrc * pDynamicPath, uint8_t bDir);
 void __stdcall SetDirectionAndNewDirection(struct D2DynamicPathStrc * pDynamicPath, uint8_t nDirection);
-int32_t __stdcall GetXPos(struct D2DynamicPathStrc * pDynamicPath);
-int32_t __stdcall GetYPos(struct D2DynamicPathStrc * pDynamicPath);
+int32_t __stdcall GetXPos(struct D2DynamicPathStrc * pPath);
+int32_t __stdcall GetYPos(struct D2DynamicPathStrc * pPath);
 void __stdcall SetPrecisionX(struct D2DynamicPathStrc * pDynamicPath, int32_t nX);
 void __stdcall SetPrecisionY(struct D2DynamicPathStrc * pDynamicPath, int32_t nY);
 uint32_t __stdcall GetXSP1(struct D2DynamicPathStrc * pDynamicPath);
@@ -66,19 +66,19 @@ uint32_t __stdcall GetXSP3(struct D2DynamicPathStrc * pDynamicPath);
 uint32_t __stdcall GetYSP3(struct D2DynamicPathStrc * pDynamicPath);
 int32_t __stdcall GetLastPathPointX(struct D2DynamicPathStrc * pDynamicPath);
 int32_t __stdcall GetLastPathPointY(struct D2DynamicPathStrc * pDynamicPath);
-struct D2RoomStrc * __stdcall GetNextRoom(struct D2DynamicPathStrc * pDynamicPath);
+struct ROOM * __stdcall GetNextRoom(struct D2DynamicPathStrc * pDynamicPath);
 void __stdcall ResetNextRoom(struct D2DynamicPathStrc * pDynamicPath);
 void __stdcall SetSP1(struct D2DynamicPathStrc * pDynamicPath, int nX, int nY);
 void __stdcall SetUnset0x02Flag(struct D2DynamicPathStrc * pDynamicPath, BOOL bSetUnset);
-void __stdcall SetTarget(struct D2DynamicPathStrc * pDynamicPath, struct D2UnitStrc * pUnit);
-void __stdcall GetTargetTypeAndGUID(struct D2DynamicPathStrc * pDynamicPath, eD2UnitType * pUnitType, int * pTargetGUID);
-struct D2UnitStrc * __stdcall GetTargetUnit(struct D2DynamicPathStrc * pDynamicPath);
+void __stdcall SetTarget(struct D2DynamicPathStrc * pDynamicPath, struct UNIT * pUnit);
+void __stdcall GetTargetTypeAndGUID(struct D2DynamicPathStrc * pPath, UNIT_TYPE * pUnitType, int * pTargetGUID);
+struct UNIT * __stdcall GetTargetUnit(struct D2DynamicPathStrc * pDynamicPath);
 int32_t __stdcall GetCollisionType(struct D2DynamicPathStrc * pDynamicPath);
 void __stdcall ChangeCollisionType(struct D2DynamicPathStrc * pDynamicPath, int32_t eCollisionFlag);
 int32_t __stdcall GetMoveTestCollisionMask(struct D2DynamicPathStrc * pDynamicPath);
 void __stdcall SetMoveTestCollisionMask(struct D2DynamicPathStrc * pDynamicPath, int32_t nCollisionMask);
 // Sets the dynamic-path movement mode (ePathType) on a unit's D2DynamicPathStrc. Looks up the type's flag bits in PATHTYPEFLAGS: saves the previous path type when flag 0x2000 is set, snapshots current velocity when flag 0x8000 is set, merges the flag bits into nFlags (clearing the 0xfff800ff mask), stores ePathType and its PATHTYPEPOINTS direction offset. Halts fatally (ERROR_Unrecoverable) on invalid combinations: players using path type 2, a prev path type of 8/0xb, or path type 4 with nDistMax >= 0x4e. No return.
-void __stdcall SetPathType(struct D2DynamicPathStrc * pDynamicPath, int ePathType);
+void __stdcall SetPathType(struct D2DynamicPathStrc * pPath, int ePathType);
 void __stdcall RestoreVelocityAndPathType(struct D2DynamicPathStrc * pDynamicPath);
 int __stdcall GetPathType(struct D2DynamicPathStrc * pDynamicPath);
 void __stdcall SetDistance(struct D2DynamicPathStrc * pDynamicPath, uint8_t nDistance);
@@ -97,46 +97,46 @@ void __stdcall ResetSP2(struct D2DynamicPathStrc * pDynamicPath);
 void __stdcall SetStepNum(struct D2DynamicPathStrc * pDynamicPath, uint8_t nStepNum);
 int32_t __stdcall GetStepNum(struct D2DynamicPathStrc * pDynamicPath);
 void __stdcall SetDistanceWithChecks(struct D2DynamicPathStrc * pDynamicPath, uint32_t nDistance);
-int32_t __stdcall GetUnitCollisionPattern(struct D2UnitStrc * pUnit);
-void __stdcall SetUnitCollisionPattern(struct D2UnitStrc * pUnit, int32_t nCollisionPattern);
-void __stdcall SetOrClearFlag0x2000(struct D2UnitStrc * pUnit, int32_t bSet);
-void __stdcall PeriodicPathRecalc(struct D2UnitStrc * pUnit);
+int32_t __stdcall GetUnitCollisionPattern(struct UNIT * pUnit);
+void __stdcall SetUnitCollisionPattern(struct UNIT * pUnit, int32_t nCollisionPattern);
+void __stdcall SetOrClearFlag0x2000(struct UNIT * pUnit, int32_t bSet);
+void __stdcall PeriodicPathRecalc(struct UNIT * pUnit);
 // @wasnamed GetDistance - one name on two different functions.
 // @evidence Takes four coordinates and returns (y2-y1)^2 + (x2-x1)^2 - a SQUARED distance, so callers
 // that treat it as a distance are wrong by a square root. 00648e60, which keeps the name GetDistance,
 // is the pDynamicPath->nDist getter and takes the path, not coordinates.
 int32_t __stdcall GetDistanceSquaredXY(int32_t x1, int32_t y1, int32_t x2, int32_t y2);
 // Registers a unit's collision footprint into the room's collision map. Dispatches to AddCollisionType (players/monsters using dynamic path width), AddCollisionVector (objects using full size X/Y), or AddCollisionWidth (all other unit types) depending on eUnitType and path type.
-void __stdcall AddUnitCollision(struct D2UnitStrc * pUnit);
+void __stdcall AddUnitCollision(struct UNIT * pUnit);
 // Removes a unit's collision footprint from its room's collision grid, choosing the removal method by unit type. For players (Dead anim) and monsters (Kick/Death anim), and any unit when forced via bForce, it removes using the dynamic path's target coords + nUnitWidth (RemoveCollisionType). For objects it removes a size-X box at the unit's position (RemoveCollisionWidth). For other unit types it removes a full sizeX-by-sizeY rectangle (RemoveCollisionVector). Objects/monsters that have no collision and aren't forced (bForce==0) return 0 without acting. Position is read from the static path (objects/types 4-5) or dynamic path Get X/YPos. Returns 1 if collision was removed, 0 if skipped. Called before moving a unit so its old footprint is cleared.
-BOOL __stdcall RemoveUnitCollision(struct D2UnitStrc * pUnit, int32_t bForce);
-// Computes a movement path for a unit's dynamic path toward its target, populating pDynamicPath->PathPoints. Asserts the path's owner matches pUnit (Fog halt otherwise). For missile paths (flag 0x40000) delegates to sCalcMissilePath. Otherwise: requires a valid current and target position; resolves the target via sResolveTargetPosition; bounds-checks the delta (<100 tiles) and finds the destination room. Calls sCanMonsterPathInArea (proceeds anyway if bIgnoreAreaCheck set), temporarily removes the unit's (and optionally the target unit's, flag 0x800) collision, optionally routes around a blocking obstacle (flag 0x1000), then dispatches to the path-type function in PATHTYPEFUNC[ePathType] (guarded by IsBadCodePtr) to fill the point list. Re-adds collisions, advances one step along the points, sets/clears the 0x20 (path-active) flag and updates target X/Y. Returns the number of path points found, or 0 if no path (clearing dwPathPoints and the 0x20 flag). Server-side monster/unit pathfinding entry.
-uint32_t __stdcall CalcPath(struct D2DynamicPathStrc * pDynamicPath, struct D2UnitStrc * pUnit, int32_t bIgnoreAreaCheck);
-void __stdcall UpdateCollisionWidth(struct D2UnitStrc * pUnit);
+BOOL __stdcall RemoveUnitCollision(struct UNIT * pUnit, int32_t bForce);
+// Computes a movement path for a unit's dynamic path toward its target, populating pPath->PathPoints. Asserts the path's owner matches pUnit (Fog halt otherwise). For missile paths (flag 0x40000) delegates to sCalcMissilePath. Otherwise: requires a valid current and target position; resolves the target via sResolveTargetPosition; bounds-checks the delta (<100 tiles) and finds the destination room. Calls sCanMonsterPathInArea (proceeds anyway if bIgnoreAreaCheck set), temporarily removes the unit's (and optionally the target unit's, flag 0x800) collision, optionally routes around a blocking obstacle (flag 0x1000), then dispatches to the path-type function in scpfnPathFunction[ePathType] (guarded by IsBadCodePtr) to fill the point list. Re-adds collisions, advances one step along the points, sets/clears the 0x20 (path-active) flag and updates target X/Y. Returns the number of path points found, or 0 if no path (clearing dwPathPoints and the 0x20 flag). Server-side monster/unit pathfinding entry.
+uint32_t __stdcall CalcPath(struct D2DynamicPathStrc * pPath, struct UNIT * pUnit, int32_t bIgnoreAreaCheck);
+void __stdcall UpdateCollisionWidth(struct UNIT * pUnit);
 // Allocates and initializes the dynamic path structure for a unit. Allocates a 0x200-byte D2DynamicPathStrc from the server memory pool, zeroes it, links it to pUnit->pPath.pDynamicPath and sets pOwner, unit size/interact width, sub-tile world coords (centered at +0x8000) for (nX,nY), velocity 0x800 and the seed SaveCoords entry. Configures collision flags/pattern, path type and search params per eUnitType (PLAYER, MONSTER, MISSILE); monster branch derives the collision pattern from MonStats and halts via ErrorManager on invalid pet-path states. If pRoom is set, adds the unit's collision and registers it to the room; computes the screen position via MapWorldToScreenCoords; sets flag 0x10 when bClient!=0.
-void __stdcall AllocDynamicPath(struct D2PoolManagerStrc * pMemory, struct D2RoomStrc * pRoom, int32_t nX, int32_t nY, struct D2UnitStrc * pUnit, int32_t bClient);
+void __stdcall AllocDynamicPath(struct D2PoolManagerStrc * pMemory, struct ROOM * pRoom, int32_t nX, int32_t nY, struct UNIT * pUnit, int32_t bClient);
 void __stdcall SetDirectionToTarget(struct D2DynamicPathStrc * pDynamicPath, int32_t nTargetX, int32_t nTargetY, int32_t bImmediate);
-void __stdcall RemoveCollision(struct D2UnitStrc * pUnit);
-void __stdcall SetCorpseCollision(struct D2UnitStrc * pUnit, int32_t bServer);
+void __stdcall RemoveCollision(struct UNIT * pUnit);
+void __stdcall SetCorpseCollision(struct UNIT * pUnit, int32_t bServer);
 // Restores a monster's collision footprint after it was temporarily suppressed (nCollisionFlag==0x8000). Recomputes the effective unit width via GetUnitSizeX/GetInteractSize, then overrides it to 5 for specific large-body monster classes (base IDs 0x26, 0x9D, 0x9E, 0x13F). Removes the old collision cell, updates nUnitWidth, changes the collision type back to COLLIDE_MONSTER, and re-adds the unit. No-ops if bSkip!=0, unit is not a monster, or path is missing.
-void __stdcall RestoreMonsterCollision(struct D2UnitStrc * pUnit, int32_t bSkip);
-void __stdcall AddUnitCollisionThunk(struct D2UnitStrc * pUnit);
+void __stdcall RestoreMonsterCollision(struct UNIT * pUnit, int32_t bSkip);
+void __stdcall AddUnitCollisionThunk(struct UNIT * pUnit);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
 int32_t __stdcall GetDynamicPathField(int32_t nMonStatsIdx);
-int32_t __stdcall GetInteractSize(struct D2UnitStrc * pUnit, int32_t nSizeX);
+int32_t __stdcall GetInteractSize(struct UNIT * pUnit, int32_t nSizeX);
 void __fastcall SetDirection(struct D2DynamicPathStrc * pDynamicPath, uint8_t bRawDirection);
 int32_t __stdcall GetMaxVelocity(struct D2DynamicPathStrc * pDynamicPath);
 int32_t __stdcall GetAcceleration(struct D2DynamicPathStrc * pDynamicPath);
 int32_t __stdcall GetPathPointIndex(struct D2DynamicPathStrc * pDynamicPath);
-int32_t __stdcall GetPrecisionX(struct D2DynamicPathStrc * pDynamicPath);
-int32_t __stdcall GetPrecisionY(struct D2DynamicPathStrc * pDynamicPath);
+int32_t __stdcall GetPrecisionX(struct D2DynamicPathStrc * pPath);
+int32_t __stdcall GetPrecisionY(struct D2DynamicPathStrc * pPath);
 LONG __stdcall GetScreenX(struct D2DynamicPathStrc * pDynamicPath);
 int32_t __stdcall GetScreenY(struct D2DynamicPathStrc * pDynamicPath);
 void __fastcall SetScreenX(struct D2DynamicPathStrc * pDynamicPath, LONG nScreenX);
 void __fastcall SetScreenY(struct D2DynamicPathStrc * pDynamicPath, LONG nScreenY);
-struct D2RoomStrc * __stdcall GetRoom(struct D2DynamicPathStrc * pDynamicPath);
-void __stdcall SetRoom(struct D2DynamicPathStrc * pDynamicPath, struct D2RoomStrc * pRoom);
+struct ROOM * __stdcall GetRoom(struct D2DynamicPathStrc * pDynamicPath);
+void __stdcall SetRoom(struct D2DynamicPathStrc * pDynamicPath, struct ROOM * pRoom);
 void __stdcall SetSP1Shifted(struct D2DynamicPathStrc * pDynamicPath, int32_t nX, int32_t nY);
 uint32_t __stdcall Get0x02Flag(struct D2DynamicPathStrc * pDynamicPath);
 void __stdcall SetUnset0x04Flag(struct D2DynamicPathStrc * pDynamicPath, BOOL bSetUnset);

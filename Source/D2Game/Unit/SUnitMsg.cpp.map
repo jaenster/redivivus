@@ -18,7 +18,7 @@
         "DamageSetUnitToLevel"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint8_t"
       ],
@@ -57,7 +57,7 @@
       ],
       "usedTypes": [
         "D2CharStatsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint8_t"
       ],
@@ -92,7 +92,7 @@
         "SendUpdateRoster"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "f1b08943",
@@ -165,7 +165,7 @@
       ],
       "usedTypes": [
         "D2CharStatsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "fnUpdateGameInformation *",
         "int32_t",
@@ -226,7 +226,7 @@
       ],
       "usedTypes": [
         "D2CharStatsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "9ecb91fd",
@@ -283,7 +283,7 @@
       ],
       "usedTypes": [
         "D2CharStatsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "549e166a",
@@ -318,7 +318,7 @@
       ],
       "usedTypes": [
         "D2CharStatsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -353,7 +353,7 @@
         "sPlayerAddVitalityStatPoints"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "ce63de91",
@@ -407,13 +407,13 @@
       ],
       "usedTypes": [
         "D2BitBufferStrc",
-        "D2ClientStrc",
+        "SCLIENT",
         "D2DataTableTxtStrc",
         "D2SCmdUnitStateAllExStrc",
         "D2ItemStatCostTxt",
         "D2StatListExStrc",
         "D2StatStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2States",
         "int32_t",
         "uint32_t",
@@ -459,15 +459,15 @@
       ],
       "usedTypes": [
         "D2BitBufferStrc",
-        "D2ClientStrc",
+        "SCLIENT",
         "D2DataTableTxtStrc",
         "D2GSPacketSrv0xA",
         "D2ItemStatCostTxt",
         "D2StatListExStrc",
         "D2StatStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2States",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -500,8 +500,8 @@
         "PlayerSendStateDeltaToClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
-        "D2UnitStrc",
+        "SCLIENT",
+        "UNIT",
         "int32_t"
       ],
       "dh": "f914471a",
@@ -537,9 +537,9 @@
         "SendUnitDoOverlay"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "151e1c22",
@@ -569,8 +569,8 @@
         "SendRemoveUnit"
       ],
       "usedTypes": [
-        "D2ClientStrc",
-        "D2UnitStrc"
+        "SCLIENT",
+        "UNIT"
       ],
       "dh": "64bda70d",
       "paramStorage": [
@@ -607,10 +607,10 @@
         "SendCmdByteInt"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2GSPacketSrv0x",
         "D2HoverTextStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -643,9 +643,9 @@
         "SendPlaySound"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SCmdPlaySoundStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "73236ad6",
       "paramStorage": [
@@ -702,7 +702,7 @@
         "D2PoolManagerStrc",
         "D2SUnitMsgStrc",
         "D2SUnitMsgStrc *",
-        "D2UnitStrc",
+        "UNIT",
         "uint16_t",
         "uint32_t",
         "uint8_t"
@@ -754,7 +754,7 @@
         "D2PoolManagerStrc",
         "D2SUnitMsgStrc",
         "D2SUnitMsgStrc *",
-        "D2UnitStrc",
+        "UNIT",
         "uint16_t",
         "uint8_t"
       ],
@@ -807,7 +807,7 @@
       "usedTypes": [
         "D2PoolManagerStrc",
         "D2SUnitMsgStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint16_t",
         "uint32_t"
@@ -849,7 +849,7 @@
       "usedTypes": [
         "D2PoolManagerStrc",
         "D2SUnitMsgStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint16_t"
       ],
@@ -891,7 +891,7 @@
       "usedTypes": [
         "D2PoolManagerStrc",
         "D2SUnitMsgStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint8_t"
       ],
@@ -925,8 +925,8 @@
       "usedTypes": [
         "D2PoolManagerStrc",
         "D2SUnitMsgStrc",
-        "D2UnitStrc",
-        "eD2UnitType",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t",
         "uint16_t",
         "uint32_t",
@@ -983,7 +983,7 @@
       "usedTypes": [
         "D2PoolManagerStrc",
         "D2SUnitMsgStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint16_t",
         "uint8_t"
       ],
@@ -1017,7 +1017,7 @@
       "usedTypes": [
         "D2PoolManagerStrc",
         "D2SUnitMsgStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int16_t"
       ],
       "dh": "9680a00a",
@@ -1050,7 +1050,7 @@
       "usedTypes": [
         "D2PoolManagerStrc",
         "D2SUnitMsgStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint16_t",
         "uint32_t"
       ],
@@ -1103,11 +1103,11 @@
         "SendHealthUpdate"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SUnitMsgStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint16_t",
         "uint32_t",
@@ -1143,7 +1143,7 @@
       "usedTypes": [
         "D2PoolManagerStrc",
         "D2SUnitMsgStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "75b1d1c1",
@@ -1207,10 +1207,10 @@
         "SendDropItemPacket"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2MonStatsTxt",
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "POINT",
         "SGAMEDATA",
         "int32_t",

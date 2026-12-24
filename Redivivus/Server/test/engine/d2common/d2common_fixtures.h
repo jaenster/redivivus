@@ -28,7 +28,7 @@
 namespace {
 
 struct D2cTestUnit {
-    D2UnitStrc u;
+    UNIT u;
     D2DynamicPathStrc dyn;
     D2StaticPathStrc stat;
     D2UnitDataPlayerStrc player;
@@ -37,35 +37,35 @@ struct D2cTestUnit {
     D2AnimDataRecordStrc anim;
 };
 
-inline bool D2cHasDynamicPath(eD2UnitType eType) {
+inline bool D2cHasDynamicPath(UNIT_TYPE eType) {
     return eType == UNIT_PLAYER || eType == UNIT_MONSTER || eType == UNIT_MISSILE;
 }
 
 // A zeroed unit of this type and class with its path and unit data wired up. Free it with free()
 // or D2cFreeUnit.
-inline D2cTestUnit * D2cMakeUnit(eD2UnitType eType, int nClass = 0, uint32_t nGUID = 0) {
+inline D2cTestUnit * D2cMakeUnit(UNIT_TYPE eType, int nClass = 0, uint32_t nGUID = 0) {
     D2cTestUnit * t = (D2cTestUnit *)calloc(1, sizeof(D2cTestUnit));
-    t->u.eUnitType = eType;
+    t->u.eType = eType;
     t->u.nClassId = nClass;
-    t->u.nUnitGUID = nGUID;
+    t->u.dwId = nGUID;
     if (D2cHasDynamicPath(eType)) {
         t->u.pPath.pDynamicPath = &t->dyn;
-        t->dyn.pOwner = &t->u;
+        t->dyn.hUnit = &t->u;
     } else {
         t->u.pPath.pStaticPath = &t->stat;
     }
     if (eType == UNIT_PLAYER) {
-        t->u.pUnitData.pUnitDataPlayer = &t->player;
+        t->u.uTypeData.ptPlrInfo = &t->player;
     }
     if (eType == UNIT_OBJECT) {
-        t->u.pUnitData.pUnitDataObject = &t->obj;
+        t->u.uTypeData.pUnitDataObject = &t->obj;
         t->obj.pTxtObjectsLine = &t->objTxt;
     }
     return t;
 }
 
 // The same, standing at the centre of tile (nX, nY).
-inline D2cTestUnit * D2cMakeUnitAt(eD2UnitType eType, int nX, int nY) {
+inline D2cTestUnit * D2cMakeUnitAt(UNIT_TYPE eType, int nX, int nY) {
     D2cTestUnit * t = D2cMakeUnit(eType);
     if (D2cHasDynamicPath(eType)) {
         t->dyn.Coords.tFixed.x = (nX << 16) | 0x8000;
@@ -77,7 +77,7 @@ inline D2cTestUnit * D2cMakeUnitAt(eD2UnitType eType, int nX, int nY) {
     return t;
 }
 
-inline D2cTestUnit * D2cTestUnitOf(D2UnitStrc * pUnit) {
+inline D2cTestUnit * D2cTestUnitOf(UNIT * pUnit) {
     return reinterpret_cast<D2cTestUnit *>(pUnit);
 }
 
@@ -87,7 +87,7 @@ const uint32_t kD2cInventory = 2;
 
 // A unit with a root stat list (AllocStatListEx, with this change callback) and, as fParts asks,
 // an empty skill list and a player inventory. These need the tables. Free it with D2cFreeUnit.
-inline D2UnitStrc * D2cNewUnit(eD2UnitType eType, int nClass, uint32_t nGUID = 1, uint32_t fParts = 0,
+inline UNIT * D2cNewUnit(UNIT_TYPE eType, int nClass, uint32_t nGUID = 1, uint32_t fParts = 0,
                                fpStatListExChangeCb pfnCb = nullptr) {
     D2cTestUnit * t = D2cMakeUnit(eType, nClass, nGUID);
     D2Common::Stats::StatsEx::AllocStatListEx(&t->u, 0, pfnCb, nullptr);
@@ -101,7 +101,7 @@ inline D2UnitStrc * D2cNewUnit(eD2UnitType eType, int nClass, uint32_t nGUID = 1
 }
 
 // Frees the inventory, skill list and stat list the unit has, then the unit.
-inline void D2cFreeUnit(D2UnitStrc * pUnit) {
+inline void D2cFreeUnit(UNIT * pUnit) {
     if (pUnit->pInventory) {
         D2Common::INVENTORY::Inventory::FreeInventory(pUnit->pInventory);
     }
@@ -120,7 +120,7 @@ inline int32_t D2cItemClassOfCode(uint32_t nCode) {
 // A bare item: a zeroed unit, item data and static path in one block, the item data its own (not
 // CreateDataItem's) with an owner GUID set. Free it with free().
 struct D2cTestItem {
-    D2UnitStrc u;
+    UNIT u;
     D2UnitDataItemStrc data;
     D2StaticPathStrc path;
 };
@@ -129,10 +129,10 @@ const int32_t kD2cItemOwnerGUID = 12345;
 
 inline D2cTestItem * D2cMakeItem(int32_t nClass, uint32_t nGUID) {
     D2cTestItem * t = (D2cTestItem *)calloc(1, sizeof(D2cTestItem));
-    t->u.eUnitType = UNIT_ITEM;
+    t->u.eType = UNIT_ITEM;
     t->u.nClassId = nClass;
-    t->u.nUnitGUID = nGUID;
-    t->u.pUnitData.pUnitDataItem = &t->data;
+    t->u.dwId = nGUID;
+    t->u.uTypeData.pUnitDataItem = &t->data;
     t->u.pPath.pStaticPath = &t->path;
     t->data.nPlayerGUID = kD2cItemOwnerGUID;
     return t;
@@ -144,7 +144,7 @@ inline D2cTestItem * D2cMakeItemByCode(uint32_t nCode, uint32_t nGUID) {
 
 // An item as the game has it: a D2cMakeUnit item with CreateDataItem's item data, of this quality,
 // and, with bStatList, a root stat list. Free it with D2cFreeItem.
-inline D2UnitStrc * D2cNewItem(int32_t nClass, uint32_t nGUID = 1, eD2ItemQuality eQuality = QUALITY_NORMAL,
+inline UNIT * D2cNewItem(int32_t nClass, uint32_t nGUID = 1, eD2ItemQuality eQuality = QUALITY_NORMAL,
                                bool bStatList = false) {
     D2cTestUnit * t = D2cMakeUnit(UNIT_ITEM, nClass, nGUID);
     D2Common::ITEMS::Items::CreateDataItem(nullptr, &t->u);
@@ -155,14 +155,14 @@ inline D2UnitStrc * D2cNewItem(int32_t nClass, uint32_t nGUID = 1, eD2ItemQualit
     return &t->u;
 }
 
-inline D2UnitStrc * D2cNewItemByCode(uint32_t nCode, uint32_t nGUID, eD2ItemQuality eQuality = QUALITY_NORMAL,
+inline UNIT * D2cNewItemByCode(uint32_t nCode, uint32_t nGUID, eD2ItemQuality eQuality = QUALITY_NORMAL,
                                      bool bStatList = false) {
     return D2cNewItem(D2cItemClassOfCode(nCode), nGUID, eQuality, bStatList);
 }
 
 // Frees a D2cNewItem item: its socket inventory (free the socketed items first), its stat list,
 // its item data (out of any inventory it is in), then the unit.
-inline void D2cFreeItem(D2UnitStrc * pItem) {
+inline void D2cFreeItem(UNIT * pItem) {
     if (pItem->pInventory) {
         D2Common::INVENTORY::Inventory::FreeInventory(pItem->pInventory);
         pItem->pInventory = nullptr;
@@ -175,9 +175,9 @@ inline void D2cFreeItem(D2UnitStrc * pItem) {
 }
 
 // Worn at a body location in equipment mode (itemmodes.txt 1), as the game records it.
-inline void D2cWear(D2UnitStrc * pPlayer, D2UnitStrc * pItem, int nLoc) {
-    pItem->pUnitData.pUnitDataItem->eBodyLoc = (eD2BodyLoc)nLoc;
-    pItem->eAnimMode.ePlayerMode = (eD2PlayerAnimMode)1;
+inline void D2cWear(UNIT * pPlayer, UNIT * pItem, int nLoc) {
+    pItem->uTypeData.pUnitDataItem->eBodyLoc = (EINVBODYLOC)nLoc;
+    pItem->eAnimMode.eItemMode = ITEM_MODE_INVBODY;
     REQUIRE(D2Common::INVENTORY::Inventory::GetItemAtBodyLoc(pPlayer->pInventory, pItem, nLoc) == 1);
 }
 

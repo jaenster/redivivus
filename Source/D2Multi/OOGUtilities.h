@@ -149,21 +149,21 @@ void __stdcall SetJoinGameError();
 int __stdcall EnterChatPumpCallback(int nFrameIndex);
 int __stdcall UIMenuTitleClickCallback(void * pUnused);
 int __stdcall PollMCPJoinD2GSPump(int nFrameIndex);
-// OnPress handler of the wait-in-line dialog button (form record 0070eb30, FORM_Button, string 0x13ef, created by UIMenuWaitInLine): restores the lobby buttons (UpdateButtonVisibility), sends MCP 0x13 CancelGameCreate (CancelGameCreate) and destroys the create-game/wait forms (UpdateGameListFilter); returns 1.
+// OnPress handler of the wait-in-line dialog button (form record 0070eb30, D2WIN_BUTTON, string 0x13ef, created by UIMenuWaitInLine): restores the lobby buttons (UpdateButtonVisibility), sends MCP 0x13 CancelGameCreate (CancelGameCreate) and destroys the create-game/wait forms (UpdateGameListFilter); returns 1.
 // Provenance: 1.14d asm 004438c0..004438d4, RET 4.
 BOOL __stdcall OnPressWaitInLineCancel(struct D2ControlMsg * pControlMsg);
 int32_t __fastcall HandleGameListEntry(char * szText1, char * szText2, struct D2LanGameEntryStrc * pEntry);
 int __stdcall ProcessGameListEntry(struct D2ControlStrc * pControl);
 // OnPress handler that does nothing and returns 1.
-// Provenance: asm 00443c10 (MOV EAX,1; RET 4); fpOnPressCallback of the four 15x16 FORM_Button records 0070d7e0, 0070d810, 0070d840, 0070d870 (gaPredefinedForms_b).
+// Provenance: asm 00443c10 (MOV EAX,1; RET 4); fpOnPressCallback of the four 15x16 D2WIN_BUTTON records 0070d7e0, 0070d810, 0070d840, 0070d870 (gaPredefinedForms_b).
 BOOL __stdcall OnPressNoAction(struct D2ControlMsg * pControlMsg);
-// OnPress handler of the create-game Normal difficulty button gUIGameListDifficultyNormalButton (FORM_Button, toggle flag 0x2): presses it and releases the Nightmare and Hell buttons with SetPressed, then sets CreateGameDifflevel and D2IniData_multiplayer->nDifficulty (+0x210) to 0; returns 1.
+// OnPress handler of the create-game Normal difficulty button gUIGameListDifficultyNormalButton (D2WIN_BUTTON, toggle flag 0x2): presses it and releases the Nightmare and Hell buttons with SetPressed, then sets CreateGameDifflevel and D2IniData_multiplayer->nDifficulty (+0x210) to 0; returns 1.
 // Provenance: asm 00443c20..00443c62 (RET 4); fpOnPressCallback of form record 0070dd50, which had no function.
 BOOL __stdcall OnPressDifficultyNormal(struct D2ControlMsg * pControlMsg);
-// OnPress handler of the create-game Nightmare difficulty button gUIGameListDifficultyNightmareButton (FORM_Button, toggle flag 0x2): presses it and releases the Normal and Hell buttons with SetPressed, then sets CreateGameDifflevel and D2IniData_multiplayer->nDifficulty (+0x210) to 1; returns 1.
+// OnPress handler of the create-game Nightmare difficulty button gUIGameListDifficultyNightmareButton (D2WIN_BUTTON, toggle flag 0x2): presses it and releases the Normal and Hell buttons with SetPressed, then sets CreateGameDifflevel and D2IniData_multiplayer->nDifficulty (+0x210) to 1; returns 1.
 // Provenance: asm 00443c70..00443cb5 (RET 4); fpOnPressCallback of form record 0070dd80, which had no function.
 BOOL __stdcall OnPressDifficultyNightmare(struct D2ControlMsg * pControlMsg);
-// OnPress handler of the create-game Hell difficulty button gUIGameListDifficultyHellButton (FORM_Button, toggle flag 0x2): presses it and releases the Normal and Nightmare buttons with SetPressed, then sets CreateGameDifflevel and D2IniData_multiplayer->nDifficulty (+0x210) to 2; returns 1.
+// OnPress handler of the create-game Hell difficulty button gUIGameListDifficultyHellButton (D2WIN_BUTTON, toggle flag 0x2): presses it and releases the Normal and Nightmare buttons with SetPressed, then sets CreateGameDifflevel and D2IniData_multiplayer->nDifficulty (+0x210) to 2; returns 1.
 // Provenance: asm 00443cc0..00443d05 (RET 4); fpOnPressCallback of form record 0070ddb0, which had no function.
 BOOL __stdcall OnPressDifficultyHell(struct D2ControlMsg * pControlMsg);
 void __stdcall UIMenuPlayerProfileLabels();
@@ -202,10 +202,10 @@ void __stdcall UpdateLevelRestrictionControls();
 void __stdcall LoadLevelRestrictionSetting();
 // Creates the "waiting in queue" dialog when creating a game on Battle.net. Retrieves the user's queue position from the MCP join timestamp, formats a localized message showing their position in line (locale 11026 "Your position in line is:"), and displays it in a textbox. Uses a 400-byte wide-char buffer to construct the final message by concatenating locale strings and the numeric position.
 void __stdcall UIMenuWaitInLine();
-// Callback of the FORM_Timer record 0070eb60 (created by UIMenuWaitInLine): destroys all chat forms (FreeAllForms) and rebuilds the wait-in-line dialog (UIMenuWaitInLine), refreshing the queue position; returns 1.
+// Callback of the D2WIN_TIMER record 0070eb60 (created by UIMenuWaitInLine): destroys all chat forms (FreeAllForms) and rebuilds the wait-in-line dialog (UIMenuWaitInLine), refreshing the queue position; returns 1.
 // Provenance: 1.14d asm 00445530..0044553f, RET 4.
 BOOL __stdcall OnTimerRefreshWaitInLine(struct D2ControlMsg * pControlMsg);
-// OnPress handler of the create-game level-restriction checkbox gUIGameListLevelRestrictionCheckbox (FORM_Button, toggle flag 0x2). Same body as UpdateLevelRestrictionControls: checked makes gUILevelRestrictionEditBox and gUIGameListLevelRestrictionUp/DownButton visible and active and gUIGameListLevelRestrictionInactiveImage/InactiveArrowButton inactive, unchecked the reverse; re-sets string 0x148b on gUIGameListLevelRestrictionLabel and 0x148c ("Levels") on gUIGameListLevelRestrictionLevelsLabel (alignment 4 checked, 5 unchecked), then calls RefreshGameList; returns 1.
+// OnPress handler of the create-game level-restriction checkbox gUIGameListLevelRestrictionCheckbox (D2WIN_BUTTON, toggle flag 0x2). Same body as UpdateLevelRestrictionControls: checked makes gUILevelRestrictionEditBox and gUIGameListLevelRestrictionUp/DownButton visible and active and gUIGameListLevelRestrictionInactiveImage/InactiveArrowButton inactive, unchecked the reverse; re-sets string 0x148b on gUIGameListLevelRestrictionLabel and 0x148c ("Levels") on gUIGameListLevelRestrictionLevelsLabel (alignment 4 checked, 5 unchecked), then calls RefreshGameList; returns 1.
 // Provenance: asm 00445550..00445691 (RET 4); fpOnPressCallback of form record 0070dcf0, created at 00446240 and stored in 00798c40.
 BOOL __stdcall OnPressLevelRestrictionCheckbox(struct D2ControlMsg * pControlMsg);
 int __stdcall EditboxCallbackOOGUtilRefreshGameList(void * pUnknown);

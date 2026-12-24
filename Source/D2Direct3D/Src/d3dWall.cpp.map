@@ -85,7 +85,7 @@
       "dh": "90e7c488",
       "paramStorage": [
         [
-          "pRect",
+          "prClip",
           "ECX:4"
         ],
         [
@@ -93,7 +93,7 @@
           "ESI:4"
         ],
         [
-          "pOffset",
+          "pnXScrollOffset",
           "EDI:4"
         ],
         [

@@ -16,7 +16,7 @@
 
 // Forward declarations
 struct D2ControlStrc;
-struct D2UIMouseMsgStrc;
+struct PARAMS;
 struct D2WinEditBox;
 struct DC6;
 struct FORMS_PredefinedFormStrc;
@@ -103,11 +103,11 @@ BOOL __stdcall FormsFreeAnyForm(struct D2ControlStrc * * pForm);
 // Sets or clears bit 0 of control flags (offset +8), controlling visibility/enabled state
 void __fastcall SetControlVisible(struct D2ControlStrc * pControl, BOOL bVisible);
 // Returns bit 0 of control flags (offset +8), checking visibility/enabled state. Halts on null pointer.
-BOOL __fastcall GetControlVisible(struct D2ControlStrc * pControl);
-// Sets (bActive != 0) or clears bit 2 (gadwBitMasks[2] = 4) of pControl->dwState (+0x8); halts (line 844) on NULL.
+BOOL __fastcall GetControlVisible(struct D2ControlStrc * pChild);
+// Sets (bActive != 0) or clears bit 2 (gadwBitMasks[2] = 4) of pChild->dwState (+0x8); halts (line 844) on NULL.
 // Every control constructor sets this bit and every control Draw/Push/Key/Mouse handler skips the control while it is clear, so it is the active flag (drawn and takes input), not a disabled flag.
 // Provenance: asm 004f9740..004f9779; set at creation e.g. 005012d3 (D2WinButton), tested e.g. 005010c1 (button Push), 004fbf71 (textbox Draw).
-void __fastcall SetControlActive(struct D2ControlStrc * pControl, BOOL bActive);
+void __fastcall SetControlActive(struct D2ControlStrc * pChild, BOOL bActive);
 // Tests if the current mouse position (gptMouse) is inside the specified RECT using PtInRect
 BOOL __stdcall TestMouseInRect(RECT * pRect);
 void __stdcall RendererDrawOutOfGameScene();
@@ -133,34 +133,34 @@ BOOL __fastcall FormsAppendFormToDestroyQueue(struct D2ControlStrc * pControl);
 // @sourcefile .\Src\D2WinMain.cpp
 BOOL __stdcall FreeLeadingFormControls();
 BOOL __stdcall FormsFreeControl(struct D2ControlStrc * pControl);
-// Returns pControl->dwState & gadwBitMasks[2], the active bit SetControlActive sets; halts (line 858) on NULL.
+// Returns pChild->dwState & gadwBitMasks[2], the active bit SetControlActive sets; halts (line 858) on NULL.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-BOOL __fastcall IsControlActive(struct D2ControlStrc * pControl);
+BOOL __fastcall IsControlActive(struct D2ControlStrc * pChild);
 uint32_t __stdcall FormsGetFormTextAndEditBox2();
 void __stdcall DrawCursorOOG();
 void __stdcall DrawUISprites();
 LRESULT __stdcall WndProc(HWND hWnd, uint32_t uMsg, WPARAM nWParam, LPARAM lParam);
 int __fastcall IsControlInFormList(struct D2ControlStrc * pControl);
-void __stdcall InputFormKeyHandler(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall InputFormKeyDownHandler(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall InputCtrlKeyDown(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall InputCtrlKeyUp(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall HandleSystemCommand(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall HandleActivation(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InputFormKeyHandler(struct PARAMS * pMsg);
+void __stdcall InputFormKeyDownHandler(struct PARAMS * pMsg);
+void __stdcall InputCtrlKeyDown(struct PARAMS * pMsg);
+void __stdcall InputCtrlKeyUp(struct PARAMS * pMsg);
+void __stdcall HandleSystemCommand(struct PARAMS * pMsg);
+void __stdcall HandleActivation(struct PARAMS * pMsg);
 // @sourcefile .\Src\D2WinMain.cpp
 void __fastcall TakeThrottledScreenshot(LPCSTR szFileName);
-void __stdcall ToggleMusicOptions(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall InputFormMouseWheel(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall ToggleMusicOptions(struct PARAMS * pMsg);
+void __stdcall InputFormMouseWheel(struct PARAMS * pMsg);
 // Returns gnWinMainState global value
 uint32_t __stdcall IsMouseButtonDown();
 // Returns pFormImage global control pointer
 struct D2ControlStrc * __stdcall GetFormImage();
-void __stdcall HandleCursorHide(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall HandleMouseLeave(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall MouseCaptureMousePosition(struct D2UIMouseMsgStrc * phWnd);
-void __stdcall InputFormEscapeKey(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall TakeScreenshotMsgHandler(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall InputFormMouseHandler(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall HandleCursorHide(struct PARAMS * pMsg);
+void __stdcall HandleMouseLeave(struct PARAMS * pMsg);
+void __stdcall MouseCaptureMousePosition(struct PARAMS * phWnd);
+void __stdcall InputFormEscapeKey(struct PARAMS * pMsg);
+void __stdcall TakeScreenshotMsgHandler(struct PARAMS * pMsg);
+void __stdcall InputFormMouseHandler(struct PARAMS * pMsg);
 #endif // D2_MODULE_D2Win
 // 2 internal functions (defined in .cpp)
 

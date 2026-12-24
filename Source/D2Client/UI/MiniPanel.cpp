@@ -372,7 +372,7 @@ static void sHandleButtonClick(int32_t nButtonId) {
       return;
       case 3:
         eGameType = GAME::Game::GetD2GSGameType();
-      if (eGameType != GAMETYPE_SINGLEPLAYER) {
+      if (eGameType != GT_SINGLE_PLAYER) {
         _bFlagActive = ui::GetUIFlag(UI_PARTYSCREEN);
         eUI = UI_PARTYSCREEN;
         if (_bFlagActive) {
@@ -421,12 +421,12 @@ static void sHandleButtonClick(int32_t nButtonId) {
     }
 }
 
-void __stdcall InputMiniPanelMouseUp(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputMiniPanelMouseUp(PARAMS * pMsg) {
     uint32_t bBeltHover;
     int32_t nMouseX;
     int nButtonFrame;
     int32_t nMouseY;
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
     if (!gnMiniPanelHoverState) {
       return;
     }
@@ -453,8 +453,8 @@ void __stdcall InputMiniPanelMouseUp(D2UIMouseMsgStrc * pMsg) {
     if (!gnMiniPanelMouseOverButton) {
       uint32_t nButtonId;
       pPlayer = UNIT::Player::GetPlayerUnitUI();
-      nMouseX = (int32_t)pMsg->uLParam.sMousePos.nMouseX;
-      nMouseY = (int32_t)pMsg->uLParam.sMousePos.nMouseY;
+      nMouseX = (int32_t)pMsg->lparam.sMousePos.nMouseX;
+      nMouseY = (int32_t)pMsg->lparam.sMousePos.nMouseY;
       nCenterX = 0;
       for (nButtonFrame = 0; nButtonFrame < nButtonCount; nButtonFrame++) {
         gnMiniPanelButtonState[nButtonFrame] = 0;
@@ -480,7 +480,7 @@ void __stdcall InputMiniPanelMouseUp(D2UIMouseMsgStrc * pMsg) {
             nButtonId = gnMiniPanelButtonFrame[nCenterX];
             if (nButtonId == 7) {
               sHandleButtonClick(nButtonId);
-            } else if (D2Common::Units::GetType(pPlayer) == UNIT_PLAYER && D2Common::Units::GetAnimMode(pPlayer) != eD2PlayerAnimMode_ns::Dead) {
+            } else if (D2Common::Units::GetType(pPlayer) == UNIT_PLAYER && D2Common::Units::GetAnimMode(pPlayer) != PMODE_DEAD) {
               sHandleButtonClick(nButtonId);
             }
           }
@@ -488,20 +488,20 @@ void __stdcall InputMiniPanelMouseUp(D2UIMouseMsgStrc * pMsg) {
 
         GAME::Game::UIResetInputState();
         GAME::Game::ClearQueuedClicks();
-        pMsg->bHandled = 1;
-        pMsg->dwResult = 0;
+        pMsg->useresult = 1;
+        pMsg->result = 0;
         Storm::SMsgBreakHandlerChain(pMsg);
         return;
       }
 
-      pMsg->bHandled = 0;
+      pMsg->useresult = 0;
     }
 
     gnMiniPanelClickedButton = 0;
 }
 
 // 1.14d mac: 000db8d4
-void __stdcall InputMiniPanelMouseDown(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputMiniPanelMouseDown(PARAMS * pMsg) {
     BOOL bEscMenuOpen;
     eD2GSGameType eGameType;
     int nButtonCount;
@@ -510,7 +510,7 @@ void __stdcall InputMiniPanelMouseDown(D2UIMouseMsgStrc * pMsg) {
       nButtonCount = 7;
     }
 
-    D2UnitStrc* pPlayer;
+    ::UNIT* pPlayer;
     pPlayer = UNIT::Player::GetPlayerUnitUI();
     if (!pPlayer) {
       return;
@@ -533,9 +533,9 @@ void __stdcall InputMiniPanelMouseDown(D2UIMouseMsgStrc * pMsg) {
     }
 
     int32_t nMouseY;
-    nMouseY = (int32_t)pMsg->uLParam.sMousePos.nMouseY;
+    nMouseY = (int32_t)pMsg->lparam.sMousePos.nMouseY;
     int32_t nMouseX;
-    nMouseX = (int32_t)pMsg->uLParam.sMousePos.nMouseX;
+    nMouseX = (int32_t)pMsg->lparam.sMousePos.nMouseX;
     int nOffsetX;
     nOffsetX = 0;
     uint32_t bBeltHover;
@@ -581,14 +581,14 @@ void __stdcall InputMiniPanelMouseDown(D2UIMouseMsgStrc * pMsg) {
     }
 
     if (gnMiniPanelButtonFrame[nButtonIndex] != 7) {
-      if (UnitGetType(pPlayer) != UNIT_PLAYER || UnitGetMode(pPlayer) == eD2PlayerAnimMode_ns::Dead) {
+      if (UnitGetType(pPlayer) != UNIT_PLAYER || UnitGetMode(pPlayer) == PMODE_DEAD) {
         goto consume_click;
       }
 
       bEscMenuOpen = ui::GetUIFlag(UI_ESCMENU);
       if (bEscMenuOpen) {
         eGameType = GAME::Game::GetD2GSGameType();
-        if (eGameType == GAMETYPE_SINGLEPLAYER) {
+        if (eGameType == GT_SINGLE_PLAYER) {
           if (nButtonIndex < 4) {
             goto consume_click;
           }
@@ -600,17 +600,17 @@ void __stdcall InputMiniPanelMouseDown(D2UIMouseMsgStrc * pMsg) {
 
     gnMiniPanelButtonState[nButtonIndex] = 1;
     consume_click:
-    Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
+    Sound::SoundPlaySound(ESOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
     gnMiniPanelHoverState = 1;
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
 // 1.14d mac: 000dba87
 void __stdcall Init() {
     int nButtonCount;
-    if (GAME::Game::GetD2GSGameType() != GAMETYPE_SINGLEPLAYER) {
+    if (GAME::Game::GetD2GSGameType() != GT_SINGLE_PLAYER) {
       gpMiniPanelBackgroundDC6 = ui::ArchiveLoadOverlayImageUsedInGame("Panel\\minipanel");
       gbMiniPanelSinglePlayer = 0;
     } else {
@@ -756,7 +756,7 @@ static void __stdcall sShowTooltip(int32_t nX, int32_t nY, int32_t nButtonFrame)
       wszTooltip[i] = L'\0';
     }
 
-    uint16_t* pLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(nStringIndex);
+    uint16_t* pLocaleStr = D2Lang::StrTable::strtable::StrGetStringByIndex(nStringIndex);
     D2Lang::Unicode::UNISYS::strcpy(wszTooltip, pLocaleStr);
     if (bHasCommand && nCommandId != 0x39) {
       uint16_t wszKeyText[30];
@@ -765,7 +765,7 @@ static void __stdcall sShowTooltip(int32_t nX, int32_t nY, int32_t nButtonFrame)
       if (nStringIndex != 0xffff) {
         memset(wszKeyText, 0, sizeof(wszKeyText));
         pLocaleStr = CmdTbl::GetKeyNameForCommand(nCommandId, 1);
-        D2Lang::Unicode::UNISYS::sprintf(0x1e, wszKeyText, D2Lang::StrTable::strtable::GetLocaleString(0x1052), pLocaleStr);
+        D2Lang::Unicode::UNISYS::sprintf(0x1e, wszKeyText, D2Lang::StrTable::strtable::StrGetStringByIndex(0x1052), pLocaleStr);
         D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, wszKeyText);
       }
 
@@ -773,7 +773,7 @@ static void __stdcall sShowTooltip(int32_t nX, int32_t nY, int32_t nButtonFrame)
       if (nStringIndex != 0xffff) {
         memset(wszKeyText, 0, sizeof(wszKeyText));
         pLocaleStr = CmdTbl::GetKeyNameForCommand(nCommandId, 0);
-        D2Lang::Unicode::UNISYS::sprintf(0x1e, wszKeyText, D2Lang::StrTable::strtable::GetLocaleString(0x1052), pLocaleStr);
+        D2Lang::Unicode::UNISYS::sprintf(0x1e, wszKeyText, D2Lang::StrTable::strtable::StrGetStringByIndex(0x1052), pLocaleStr);
         D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, wszKeyText);
       }
     }

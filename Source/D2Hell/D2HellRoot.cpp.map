@@ -74,7 +74,7 @@
         "LogFileWriteStringToFile"
       ],
       "usedTypes": [
-        "D2MPQFileStrc *",
+        "FILEREC *",
         "D2PoolManagerStrc",
         "int32_t"
       ],
@@ -116,7 +116,7 @@
         "ErrorManagerFCloseFile"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
+        "FILEREC",
         "D2PoolManagerStrc",
         "int32_t"
       ],
@@ -152,7 +152,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
+        "FILEREC",
         "D2PoolManagerStrc",
         "LPDWORD",
         "int32_t",
@@ -194,7 +194,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
+        "FILEREC",
         "D2PoolManagerStrc",
         "int32_t",
         "uint32_t"
@@ -244,7 +244,7 @@
         "__security_check_cookie"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
+        "FILEREC",
         "D2PoolManagerStrc",
         "uint32_t"
       ],
@@ -263,7 +263,7 @@
           "Stack[0x4]:4"
         ],
         [
-          "nBytesToRead",
+          "dwBytesToRead",
           "Stack[0x8]:4"
         ]
       ]
@@ -313,7 +313,7 @@
         "D2FileCloseFile"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
+        "FILEREC",
         "D2PoolManagerStrc",
         "int32_t",
         "uint32_t"
@@ -357,7 +357,7 @@
         "D2FileCloseFile"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
+        "FILEREC",
         "D2PoolManagerStrc",
         "int32_t",
         "uint32_t"
@@ -405,7 +405,7 @@
         "__security_check_cookie"
       ],
       "usedTypes": [
-        "D2ArchiveStrc *",
+        "ARCHIVEREC *",
         "uint32_t"
       ],
       "dh": "3c4487c4",
@@ -486,7 +486,7 @@
         "FreeClientMemory"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
+        "ARCHIVEREC",
         "D2FogArchiveStrc",
         "fpRequiredUserAction",
         "int32_t"
@@ -1493,7 +1493,7 @@
           "ECX:4"
         ],
         [
-          "nLen",
+          "dwSize",
           "EDX:4"
         ]
       ]

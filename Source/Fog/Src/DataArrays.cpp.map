@@ -113,7 +113,7 @@
       "dh": "87ffc287",
       "paramStorage": [
         [
-          "pMissilesTxt",
+          "lptDataArray",
           "ECX:4"
         ]
       ]
@@ -264,7 +264,7 @@
       "dh": "ae068954",
       "paramStorage": [
         [
-          "nArrayOffset",
+          "nGammaValue",
           "ECX:4"
         ],
         [
@@ -272,11 +272,11 @@
           "EDX:4"
         ],
         [
-          "fLinearPercent",
+          "flPercentLinear",
           "Stack[0x4]:8"
         ],
         [
-          "nElementSize",
+          "nGammaTableEntrySize",
           "Stack[0xc]:4"
         ],
         [

@@ -44,7 +44,7 @@ struct MacSurface {
     int n0C;       // 0x0C
 };
 
-extern MacRendererFunctions* RENDERER_CurrentRenderedFunctions;
+extern MacRendererFunctions* gpfnGraphics;
 extern MacSurface g_tSurface;
 extern int g_bMacWindowed;
 extern int g_nRendererInitOption;
@@ -73,7 +73,7 @@ struct MacGroundTile {
     MacGroundBlock* pBlocks;    // 0x54
 };
 
-extern int D2GFXRenderedData[];
+extern int gtGfxOptions[];
 struct MacClipBounds {
     int nBottom;   // 0x00
     int nLeft;     // 0x04

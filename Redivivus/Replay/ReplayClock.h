@@ -52,7 +52,7 @@ void StartServing(std::deque<std::pair<uint32_t, uint64_t>> * pQueue, uint32_t *
 void Stop();
 
 // GetTickCount read by the host for the game, captured and served like the game's own reads: a
-// harness standing in for what a client's packets would set (D2ClientStrc.dwTimeOut).
+// harness standing in for what a client's packets would set (SCLIENT.dwTimeOut).
 uint32_t TickCount();
 
 // Whether a read by the code at pCaller (a return address) is captured, by the rule above;

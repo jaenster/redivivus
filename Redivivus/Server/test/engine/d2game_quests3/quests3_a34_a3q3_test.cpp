@@ -86,7 +86,7 @@ TEST_CASE("quests: A3Q3 Ormus' ring is level 0x23 in Nightmare and 0x4b in Hell"
         D2QuestArgStrc tArg = MakeMessageArg(pGame, tPlayer.pUnit, kOrmus, 0x251);
         A3Q3::ScrollMessageCallback(pQuest, &tArg);
         CHECK(Has(pRecord, QUEST_BladeOfTheOldReligion, QUESTSTATE_Step0x08));
-        D2UnitStrc * pRing = D2Game::ITEMS::Items::Drop::HasQuestItem(pGame, tPlayer.pUnit, kRing);
+        UNIT * pRing = D2Game::ITEMS::Items::Drop::HasQuestItem(pGame, tPlayer.pUnit, kRing);
         REQUIRE(pRing);
         CHECK(D2Common::ITEMS::Items::GetItemDataItemLevel(pRing) == 0x23);
         CHECK(D2Common::ITEMS::Items::GetItemQuality(pRing) == QUALITY_RARE);
@@ -103,7 +103,7 @@ TEST_CASE("quests: A3Q3 Ormus' ring is level 0x23 in Nightmare and 0x4b in Hell"
         Set(pRecord, QUEST_BladeOfTheOldReligion, QUESTSTATE_Step0x07);
         D2QuestArgStrc tArg = MakeMessageArg(pGame, tPlayer.pUnit, kOrmus, 0x251);
         A3Q3::ScrollMessageCallback(pQuest, &tArg);
-        D2UnitStrc * pRing = D2Game::ITEMS::Items::Drop::HasQuestItem(pGame, tPlayer.pUnit, kRing);
+        UNIT * pRing = D2Game::ITEMS::Items::Drop::HasQuestItem(pGame, tPlayer.pUnit, kRing);
         REQUIRE(pRing);
         CHECK(D2Common::ITEMS::Items::GetItemDataItemLevel(pRing) == 0x4b);
         // Step0x07 and Step0x08 both: JustCompleted + Completed
@@ -130,7 +130,7 @@ TEST_CASE("quests: A3Q3 dropped Gidbinn, Step0x06 outside Act III, gossip and se
     CHECK_FALSE(Has(pRecord, QUEST_BladeOfTheOldReligion, QUESTSTATE_Step0x06));
 
     // a dropped Gidbinn with another still out: the count only
-    D2UnitStrc * pGidbinn = GiveQuestItem(tPlayer, kGidbinn);
+    UNIT * pGidbinn = GiveQuestItem(tPlayer, kGidbinn);
     REQUIRE(pGidbinn);
     pBlock->nBladeItemCount = 2;
     pBlock->bSerpentItemDropped = 1;
@@ -166,7 +166,7 @@ TEST_CASE("quests: A3Q3 the Gidbinn object hides when closed and calls the serpe
     // closed for the game: ChangeAnimMode(object, 2)
     pQuest->bIsNotIntroduction = 0;
     A3Q3::InitFuncGidbinn(&tInit);
-    CHECK(UnitGetMode(tObject.Get()) == 2);
+    CHECK(UnitGetMode(tObject.Get()) == OBJECT_MODE_OPENED);
 
     // live, serpent arrived and no drop yet: SpawnUniquePack(0x197) and the block records it
     pQuest->bIsNotIntroduction = 1;

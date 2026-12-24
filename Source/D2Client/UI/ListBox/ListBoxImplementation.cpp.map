@@ -258,7 +258,7 @@
         "IsMouseOnScrollUp"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "ListBoxImplementation",
         "int32_t"
       ],
@@ -288,7 +288,7 @@
         "IsMouseOnScrollDown"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "ListBoxImplementation",
         "int32_t"
       ],
@@ -318,7 +318,7 @@
         "IsMouseOnScrollTrack"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "ListBoxImplementation",
         "int32_t"
       ],
@@ -348,7 +348,7 @@
         "IsMouseInBounds"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "ListBoxImplementation",
         "uint32_t"
       ],
@@ -379,7 +379,7 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "ListBoxImplementation"
       ],
       "dh": "9fa2fde1",
@@ -433,7 +433,7 @@
         "SoundPlaySound"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "ListBoxImplementation"
       ],
       "dh": "b079afa1",
@@ -463,7 +463,7 @@
         "SoundPlaySound"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "ListBoxImplementation"
       ],
       "dh": "ec731968",
@@ -492,7 +492,7 @@
         "OnLeftArrow"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "ListBoxImplementation"
       ],
       "dh": "e7de7674",
@@ -521,7 +521,7 @@
         "OnRightArrow"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "ListBoxImplementation"
       ],
       "dh": "ad4a3704",
@@ -550,7 +550,7 @@
         "HitTestItem"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "ListBoxImplementation",
         "uint32_t",
         "wchar_t[1024]"
@@ -582,7 +582,7 @@
         "HitTestItem"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "ListBoxImplementation",
         "int32_t"
       ],
@@ -613,7 +613,7 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "ListBoxImplementation"
       ],
       "dh": "c55a9c90",
@@ -680,7 +680,7 @@
           "ECX:4 (auto)"
         ],
         [
-          "nIndex",
+          "Selection",
           "Stack[0x4]:4"
         ]
       ]
@@ -708,7 +708,7 @@
       ],
       "usedTypes": [
         "D2GfxDataStrc",
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "ListBoxImplementation",
         "ListBoxImplementation_OnUpArrow",
         "PD2ListBoxItemAuxData",
@@ -741,7 +741,7 @@
         "EnsureSelectionVisible"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "ListBoxImplementation",
         "int32_t",
         "uint32_t"
@@ -775,7 +775,7 @@
         "HitTestItem"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "ListBoxImplementation",
         "int32_t",
         "uint16_t",
@@ -812,7 +812,7 @@
         "HandleScrollTrackClick"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "ListBoxImplementation"
       ],
       "dh": "0bea17bd",
@@ -936,7 +936,7 @@
         "OnRightArrow2"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "ListBoxImplementation"
       ],
       "dh": "072b5712",
@@ -965,7 +965,7 @@
         "OnRightArrow3"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "ListBoxImplementation"
       ],
       "dh": "855c322b",
@@ -994,7 +994,7 @@
         "OnRightArrow4"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "ListBoxImplementation"
       ],
       "dh": "654298b3",
@@ -1023,7 +1023,7 @@
         "OnRightArrow5"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "ListBoxImplementation"
       ],
       "dh": "3d389676",
@@ -1052,7 +1052,7 @@
         "OnRightArrow6"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "ListBoxImplementation"
       ],
       "dh": "1421178e",
@@ -1081,7 +1081,7 @@
         "OnRightArrow7"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "ListBoxImplementation"
       ],
       "dh": "11675f12",

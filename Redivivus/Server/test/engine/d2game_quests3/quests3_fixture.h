@@ -38,7 +38,7 @@ public:
     explicit SpawnScope(::SGAMEDATA * pGame) : d2game_quests_a1::SpawnScope(pGame), mpGame(pGame) {}
     ~SpawnScope() {
         for (uint32_t nGuid : Added(UNIT_MONSTER)) {
-            if (D2UnitStrc * p = D2Game::UNIT::SUnit::FindUnitFromTable(mpGame, UNIT_MONSTER, nGuid)) {
+            if (UNIT * p = D2Game::UNIT::SUnit::FindUnitFromTable(mpGame, UNIT_MONSTER, nGuid)) {
                 D2GamePlayersTest::ClearUnitCollision(p);
             }
         }
@@ -49,8 +49,8 @@ private:
 };
 
 // A monster of MonStats row nClass spawned (nDx, nDy) off the player the way quests spawn theirs.
-inline D2UnitStrc * MonsterBeside(TestPlayer & tPlayer, uint32_t nClass, int nDx, int nDy) {
-    D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(tPlayer.pUnit);
+inline UNIT * MonsterBeside(TestPlayer & tPlayer, uint32_t nClass, int nDx, int nDy) {
+    ROOM * pRoom = D2Common::Units::UnitGetRoom(tPlayer.pUnit);
     if (!pRoom) {
         return nullptr;
     }
@@ -58,8 +58,8 @@ inline D2UnitStrc * MonsterBeside(TestPlayer & tPlayer, uint32_t nClass, int nDx
                                      D2Common::Units::GetYPosFromDynamicPathUnit(tPlayer.pUnit) + nDy, pRoom, 0, nClass);
 }
 
-inline bool HasUmod(D2UnitStrc * pMonster, uint8_t nUmod) {
-    const uint8_t * p = pMonster->pUnitData.pUnitDataMonster->MonUModList;
+inline bool HasUmod(UNIT * pMonster, uint8_t nUmod) {
+    const uint8_t * p = pMonster->uTypeData.pUnitDataMonster->MonUModList;
     for (int i = 0; p && i < 9 && p[i]; i++) {
         if (p[i] == nUmod) {
             return true;
@@ -69,11 +69,11 @@ inline bool HasUmod(D2UnitStrc * pMonster, uint8_t nUmod) {
 }
 
 // The frame a unit's timer of type nType is due, 0 when it has none.
-inline uint32_t TimerFrame(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t nType) {
+inline uint32_t TimerFrame(::SGAMEDATA * pGame, UNIT * pUnit, uint32_t nType) {
     return D2Game::GAME::Event::GetTimerFrame(pGame, pUnit, nType);
 }
 
-inline uint32_t ItemCode(D2UnitStrc * pItem) {
+inline uint32_t ItemCode(UNIT * pItem) {
     return D2Common::ITEMS::Items::GetItemsTxtCode(pItem);
 }
 
@@ -81,15 +81,15 @@ inline uint32_t ItemCode(D2UnitStrc * pItem) {
 inline int AddedItemsOfCode(::SGAMEDATA * pGame, const SpawnScope & tSpawn, uint32_t nCode) {
     int n = 0;
     for (uint32_t nGuid : tSpawn.Added(UNIT_ITEM)) {
-        D2UnitStrc * p = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nGuid);
+        UNIT * p = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nGuid);
         n += p && ItemCode(p) == nCode ? 1 : 0;
     }
     return n;
 }
 
-inline D2UnitStrc * AddedOfClass(::SGAMEDATA * pGame, const SpawnScope & tSpawn, int nType, int nClass) {
+inline UNIT * AddedOfClass(::SGAMEDATA * pGame, const SpawnScope & tSpawn, int nType, int nClass) {
     for (uint32_t nGuid : tSpawn.Added(nType)) {
-        D2UnitStrc * p = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, (eD2UnitType)nType, nGuid);
+        UNIT * p = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, (UNIT_TYPE)nType, nGuid);
         if (p && (int)p->nClassId == nClass) {
             return p;
         }

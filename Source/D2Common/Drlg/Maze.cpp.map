@@ -20,13 +20,13 @@
         "exit"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "int32_t"
       ],
       "dh": "66685b56",
       "paramStorage": [
         [
-          "pDrlgMap",
+          "pDrlgLevel",
           "ECX:4"
         ]
       ]
@@ -49,7 +49,7 @@
       "usedTypes": [
         "D2DrlgCoordsStrc",
         "D2DrlgOrthStrc",
-        "D2RoomExStrc"
+        "DRLG_ROOM"
       ],
       "dh": "82b7bcec",
       "paramStorage": [
@@ -81,7 +81,7 @@
         "sSetRoomPresetDirect"
       ],
       "usedTypes": [
-        "D2RoomExStrc",
+        "DRLG_ROOM",
         "int32_t"
       ],
       "dh": "8d871a2f",
@@ -122,9 +122,9 @@
         "IsPresetSingleFile"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "D2DrlgOrthStrc",
-        "D2RoomExStrc",
+        "DRLG_ROOM",
         "int32_t",
         "uint32_t"
       ],
@@ -154,8 +154,8 @@
         "sFindAndReplacePreset"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
-        "D2RoomExStrc"
+        "DRLG_LEVEL",
+        "DRLG_ROOM"
       ],
       "dh": "0079ad53",
       "paramStorage": [
@@ -201,7 +201,7 @@
       "usedTypes": [
         "D2DrlgOrthStrc",
         "D2LvlMazeTxt",
-        "D2RoomExStrc",
+        "DRLG_ROOM",
         "D2SeedStrc",
         "eDrlgDirection"
       ],
@@ -234,7 +234,7 @@
       ],
       "usedTypes": [
         "D2LvlMazeTxt",
-        "D2RoomExStrc",
+        "DRLG_ROOM",
         "eDrlgDirection"
       ],
       "dh": "f120670c",
@@ -274,7 +274,7 @@
       ],
       "usedTypes": [
         "D2LvlMazeTxt",
-        "D2RoomExStrc",
+        "DRLG_ROOM",
         "eDrlgDirection",
         "int32_t",
         "uint32_t"
@@ -319,7 +319,7 @@
         "sPickRoomPreset"
       ],
       "usedTypes": [
-        "D2RoomExStrc",
+        "DRLG_ROOM",
         "eDrlgDirection"
       ],
       "dh": "57ff78c2",
@@ -358,9 +358,9 @@
         "sPickRoomPreset"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "D2LvlMazeTxt",
-        "D2RoomExStrc",
+        "DRLG_ROOM",
         "int32_t"
       ],
       "dh": "bc260b5c",
@@ -404,9 +404,9 @@
         "sPickRoomPreset"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "D2LvlMazeTxt",
-        "D2RoomExStrc",
+        "DRLG_ROOM",
         "int32_t"
       ],
       "dh": "b6a1ce40",
@@ -435,8 +435,8 @@
         "GetRandomRoomExFromLevel"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
-        "D2RoomExStrc",
+        "DRLG_LEVEL",
+        "DRLG_ROOM",
         "D2SeedStrc",
         "uint32_t",
         "uint64_t"
@@ -471,9 +471,9 @@
         "sPickRoomPreset"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "D2LvlMazeTxt",
-        "D2RoomExStrc",
+        "DRLG_ROOM",
         "D2SeedStrc",
         "uint32_t"
       ],
@@ -506,12 +506,12 @@
         "FreeServerMemory"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "D2DrlgPresetRoomStrc",
         "D2LvlMazeTxt",
         "D2PoolManagerStrc",
-        "D2RoomExStrc",
-        "D2RoomExStrc *",
+        "DRLG_ROOM",
+        "DRLG_ROOM *",
         "uint32_t"
       ],
       "dh": "22b5e2d7",
@@ -549,7 +549,7 @@
         "sExpandRoomsWithPresets"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "D2SeedStrc",
         "int32_t",
         "uint32_t"
@@ -583,10 +583,10 @@
         "sPickRoomPreset"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "D2DrlgPresetRoomStrc",
         "D2LvlMazeTxt",
-        "D2RoomExStrc",
+        "DRLG_ROOM",
         "D2SeedStrc",
         "int32_t"
       ],
@@ -623,9 +623,9 @@
         "sPickRoomPreset"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "D2LvlMazeTxt",
-        "D2RoomExStrc",
+        "DRLG_ROOM",
         "D2SeedStrc",
         "uint32_t"
       ],
@@ -659,10 +659,10 @@
         "sPickRoomPreset"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "D2LvlMazeTxt",
-        "D2RoomExStrc",
-        "D2RoomExStrc *",
+        "DRLG_ROOM",
+        "DRLG_ROOM *",
         "D2SeedStrc",
         "uint32_t"
       ],
@@ -696,7 +696,7 @@
       "usedTypes": [
         "D2DrlgOrthStrc",
         "D2LvlMazeTxt",
-        "D2RoomExStrc",
+        "DRLG_ROOM",
         "eDrlgDirection"
       ],
       "dh": "a2473e8b",
@@ -726,8 +726,8 @@
         "sCanPlaceRoomInDirection"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
-        "D2RoomExStrc"
+        "DRLG_LEVEL",
+        "DRLG_ROOM"
       ],
       "dh": "33da9e2d",
       "paramStorage": [
@@ -752,8 +752,8 @@
         "sCanPlaceRoomInDirection"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
-        "D2RoomExStrc"
+        "DRLG_LEVEL",
+        "DRLG_ROOM"
       ],
       "dh": "fba7c080",
       "paramStorage": [
@@ -778,8 +778,8 @@
         "sCanPlaceRoomInDirection"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
-        "D2RoomExStrc"
+        "DRLG_LEVEL",
+        "DRLG_ROOM"
       ],
       "dh": "3801c7c8",
       "paramStorage": [
@@ -804,8 +804,8 @@
         "sCanPlaceRoomInDirection"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
-        "D2RoomExStrc"
+        "DRLG_LEVEL",
+        "DRLG_ROOM"
       ],
       "dh": "64fe3fdc",
       "paramStorage": [
@@ -830,9 +830,9 @@
         "sAddSpecialPreset"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "D2DrlgReplaceRoomStrc",
-        "D2RoomExStrc",
+        "DRLG_ROOM",
         "int32_t",
         "uint32_t"
       ],
@@ -867,7 +867,7 @@
         "sReplaceRoom"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "D2DrlgReplaceRoomStrc",
         "D2SeedStrc",
         "uint32_t"
@@ -895,7 +895,7 @@
         "sReplaceRoom"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "uint32_t"
       ],
       "dh": "7e7d89ee",
@@ -921,7 +921,7 @@
         "sReplaceRoom"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "uint32_t"
       ],
       "dh": "dab8e0ed",
@@ -947,7 +947,7 @@
         "sReplaceRoom"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "D2SeedStrc",
         "uint32_t"
       ],
@@ -984,9 +984,9 @@
         "sReplaceRoom"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "D2LvlMazeTxt",
-        "D2RoomExStrc",
+        "DRLG_ROOM",
         "D2SeedStrc",
         "uint32_t"
       ],
@@ -1016,9 +1016,9 @@
         "sReplaceRoom"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "D2DrlgPresetRoomStrc",
-        "D2RoomExStrc",
+        "DRLG_ROOM",
         "eD2LevelId",
         "int32_t",
         "uint32_t"
@@ -1046,7 +1046,7 @@
         "sReplaceRoom"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "D2DrlgReplaceRoomStrc",
         "uint32_t"
       ],
@@ -1073,7 +1073,7 @@
         "sReplaceRoom"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "uint32_t"
       ],
       "dh": "ead86f94",
@@ -1099,7 +1099,7 @@
         "sReplaceRoom"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "uint32_t"
       ],
       "dh": "f1839560",
@@ -1125,7 +1125,7 @@
         "sReplaceRoom"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "D2SeedStrc",
         "uint32_t"
       ],
@@ -1153,7 +1153,7 @@
         "sReplaceRoom"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "uint32_t"
       ],
       "dh": "c5f6fb31",
@@ -1182,7 +1182,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "int32_t",
         "uint32_t"
       ],
@@ -1209,7 +1209,7 @@
         "sReplaceRoom"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "uint32_t"
       ],
       "dh": "fc8be10f",
@@ -1239,10 +1239,10 @@
         "GetMinAndMaxCoordinatesFromLevel"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "D2DrlgReplaceRoomStrc",
         "D2LvlMazeTxt",
-        "D2RoomExStrc",
+        "DRLG_ROOM",
         "int64_t",
         "uint32_t"
       ],
@@ -1281,10 +1281,10 @@
         "GetMinAndMaxCoordinatesFromLevel"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "D2DrlgPresetRoomStrc",
         "D2LvlMazeTxt",
-        "D2RoomExStrc"
+        "DRLG_ROOM"
       ],
       "dh": "3b528e7e",
       "paramStorage": [
@@ -1309,7 +1309,7 @@
         "sReplaceRoom"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "uint32_t"
       ],
       "dh": "8f424247",
@@ -1334,7 +1334,7 @@
         "ForAllButDenOfEvil"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc"
+        "DRLG_LEVEL"
       ],
       "dh": "964181c2",
       "paramStorage": [
@@ -1361,7 +1361,7 @@
       ],
       "usedTypes": [
         "D2DrlgLevelLinkNodeStrc",
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "D2DrlgMapStrc",
         "eLvlTypes",
         "uint32_t"
@@ -1401,10 +1401,10 @@
         "FreeDrlgRoomEx2"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "D2DrlgMapStrc",
         "D2DrlgOrthStrc",
-        "D2RoomExStrc"
+        "DRLG_ROOM"
       ],
       "dh": "b8098e40",
       "paramStorage": [
@@ -1434,7 +1434,7 @@
         "SetLevelSizeAndAlignVsDependentLevel"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "D2LvlMazeTxt"
       ],
       "dh": "17736371",
@@ -1490,10 +1490,10 @@
         "sInitAllRoomsEx"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "D2DrlgPresetRoomStrc",
         "D2LvlMazeTxt",
-        "D2RoomExStrc",
+        "DRLG_ROOM",
         "eD2LevelId",
         "int32_t",
         "uint32_t"
@@ -1501,7 +1501,7 @@
       "dh": "a62633d2",
       "paramStorage": [
         [
-          "pLevel",
+          "pDrlgLevel",
           "ECX:4"
         ]
       ]
@@ -1520,7 +1520,7 @@
         "ResetMazeRecord"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc"
+        "DRLG_LEVEL"
       ],
       "dh": "2aee1dd8",
       "paramStorage": [

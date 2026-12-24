@@ -6,7 +6,7 @@
 #include "Redivivus/Server/test/engine/d2game_players/player_fixture.h"
 
 #include "Source/globals/globals.h"
-#include "Source/D2Client/D2ClientStrc.h"
+#include "Source/D2Client/SCLIENT.h"
 #include "Source/D2Client/Game/Game/SGAMEDATA.h"
 #include "Source/D2Common/D2UnitStrc.h"
 #include "Source/D2Common/Stats/StatsEx.h"
@@ -72,7 +72,7 @@ std::vector<uint8_t> PlayerEvent(uint8_t nColor, uint32_t nGuid, uint8_t nCode) 
     return a;
 }
 
-uint16_t PartyOf(D2UnitStrc * pUnit) {
+uint16_t PartyOf(UNIT * pUnit) {
     return D2Game::UNIT::SUnit::GetPartyId(pUnit);
 }
 
@@ -276,8 +276,8 @@ TEST_CASE("d2game players: hostility needs level 9 in town and toggles relation 
     // Level 1 players: refused (the handler's error turns into bad params).
     CHECK(SendRaw(tA, aHostile) == 3);
     CHECK(D2Game::UNIT::PlayerList::GetFlagsMasked(tA.pUnit, tB.pUnit, 8) == 0);
-    D2Common::Stats::StatsEx::SetUnitStat(tA.pUnit, UNITSTAT_level, 9, 0);
-    D2Common::Stats::StatsEx::SetUnitStat(tB.pUnit, UNITSTAT_level, 9, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(tA.pUnit, STATS_LEVEL, 9, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(tB.pUnit, STATS_LEVEL, 9, 0);
     tA.Drain();
     tB.Drain();
     CHECK(SendRaw(tA, aHostile) == 0);

@@ -23,10 +23,10 @@ static uint32_t g_dwProductId = 0x1; D2_STATIC_GUARD(g_dwProductId, "g_dwProduct
 namespace Bnclient::_net_sid {
 
 static uint32_t g_dwCdKeyClassicSize; D2_STATIC_GUARD_BSS(g_dwCdKeyClassicSize, "Bnclient::_net_sid::g_dwCdKeyClassicSize");
-static char * KeyClassic = 0; D2_STATIC_GUARD(KeyClassic, "Bnclient::_net_sid::KeyClassic");
+static char * sgpCDKey = 0; D2_STATIC_GUARD(sgpCDKey, "Bnclient::_net_sid::sgpCDKey");
 static uint32_t g_dwCdKeyOwnerSize; D2_STATIC_GUARD_BSS(g_dwCdKeyOwnerSize, "Bnclient::_net_sid::g_dwCdKeyOwnerSize");
 static char * KeyExpansion = 0; D2_STATIC_GUARD(KeyExpansion, "Bnclient::_net_sid::KeyExpansion");
-static char * KeyOwner = 0; D2_STATIC_GUARD(KeyOwner, "Bnclient::_net_sid::KeyOwner");
+static char * sgpOwner = 0; D2_STATIC_GUARD(sgpOwner, "Bnclient::_net_sid::sgpOwner");
 
 // The eight bytes EncodeFile appends after the last block.
 struct D2BnEncodedTrailerStrc {
@@ -38,11 +38,11 @@ struct D2BnEncodedTrailerStrc {
 
 // 1.14d mac: 0005b050
 // codegen-chosen: the seed parameter volatile, so each key setup reads it from the frame as the original does
-void __thiscall InitializeKeys(char * pThis, volatile int32_t nSeed) {
+void __thiscall InitializeKeys(char * pszPassword, volatile int32_t nSeed) {
     uint8_t aRandom[0x70];
     uint8_t aBlock[0x40];
     uint8_t aDigest[20];
-    if (!pThis) {
+    if (!pszPassword) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4e);
       exit(-1);
     }
@@ -57,11 +57,11 @@ void __thiscall InitializeKeys(char * pThis, volatile int32_t nSeed) {
     srand(_time32(nullptr));
     int nKeyIdx = 0;
     for (int i = 0; i < (int)sizeof(aBlock); ++i) {
-      if (!pThis[nKeyIdx]) {
+      if (!pszPassword[nKeyIdx]) {
         nKeyIdx = 0;
       }
 
-      aBlock[i] = pThis[nKeyIdx];
+      aBlock[i] = pszPassword[nKeyIdx];
       ++nKeyIdx;
     }
 
@@ -80,10 +80,10 @@ void __thiscall InitializeKeys(char * pThis, volatile int32_t nSeed) {
 }
 
 // 1.14d mac: 0005adf2
-int32_t __fastcall DecodeFile(int * pnData, uint32_t nDataSize, char * szCDKey) {
+int32_t __fastcall DecodeFile(int * pbSrcDst, uint32_t nDataSize, char * szCDKey) {
     uint8_t abBlocks[2][64];
     uint8_t abDigest[20];
-    if (!pnData) {
+    if (!pbSrcDst) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x91);
       exit(-1);
     }
@@ -105,7 +105,7 @@ int32_t __fastcall DecodeFile(int * pnData, uint32_t nDataSize, char * szCDKey) 
     uint32_t nRemaining = nDataSize;
     uint32_t nBlock = 0;
     while (nRemaining) {
-      memcpy(abBlocks[0], pnData, sizeof(abBlocks[0]));
+      memcpy(abBlocks[0], pbSrcDst, sizeof(abBlocks[0]));
       ShaGetLastHash(0, (uint32_t*)abDigest);
       if (!(nBlock & 7)) {
         for (int i = 0; i < (int)_countof(abBlocks[0]); i += 8) {
@@ -124,12 +124,12 @@ int32_t __fastcall DecodeFile(int * pnData, uint32_t nDataSize, char * szCDKey) 
       }
 
       nBlock++;
-      memcpy(pnData, abBlocks[0], sizeof(abBlocks[0]));
+      memcpy(pbSrcDst, abBlocks[0], sizeof(abBlocks[0]));
       nRemaining -= 0x40;
-      pnData += 0x10;
+      pbSrcDst += 0x10;
     }
 
-    D2BnEncodedTrailerStrc* pTrailer = (D2BnEncodedTrailerStrc*)pnData;
+    D2BnEncodedTrailerStrc* pTrailer = (D2BnEncodedTrailerStrc*)pbSrcDst;
     if (pTrailer->nReserved > 0) {
       IdeaDestroy();
       ShaDestroy();
@@ -277,11 +277,11 @@ static int32_t sDecodeAndCheckBuffer(int * pnData, uint32_t nDataSize) {
 static inline void CopyKeys(char * * ppKeyClassic, char * * ppKeyOwner) {
     if (ppKeyClassic) {
       *ppKeyClassic = (char*)Storm::Source::SMem::SMemAlloc(g_dwCdKeyClassicSize, ".\\grid.cpp", 0x199, 0);
-      memcpy(*ppKeyClassic, KeyClassic, g_dwCdKeyClassicSize);
+      memcpy(*ppKeyClassic, sgpCDKey, g_dwCdKeyClassicSize);
     }
     if (ppKeyOwner) {
       *ppKeyOwner = (char*)Storm::Source::SMem::SMemAlloc(g_dwCdKeyOwnerSize, ".\\grid.cpp", 0x19e, 0);
-      memcpy(*ppKeyOwner, KeyOwner, g_dwCdKeyOwnerSize);
+      memcpy(*ppKeyOwner, sgpOwner, g_dwCdKeyOwnerSize);
     }
     if (ppKeyClassic && !sDecodeAndCheckBuffer((int*)*ppKeyClassic, g_dwCdKeyClassicSize)) {
       Storm::Source::SMem::SMemFree(*ppKeyClassic, ".\\grid.cpp", 0x1a6, 0);
@@ -336,14 +336,14 @@ void __stdcall DecodeAndLoadKeys() {
     int i;
     int* pFileBuf;
     int* pResult;
-    if (KeyClassic || KeyOwner) {
+    if (sgpCDKey || sgpOwner) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x213);
       exit(-1);
     }
 
     sprintf(szFileName, "%s\\%s.gid", "font", "font");
-    KeyClassic = (char*)sLoadAndDecodeCDKeyFile((uint32_t*)szFileName, (DWORD*)&g_dwCdKeyClassicSize);
-    if (!KeyClassic) {
+    sgpCDKey = (char*)sLoadAndDecodeCDKeyFile((uint32_t*)szFileName, (DWORD*)&g_dwCdKeyClassicSize);
+    if (!sgpCDKey) {
       char szAlpha[20] = "vwaxdnirosucflbgt\\.";
       char abIdx[35] = {4, 2, 16, 2, 17, 15, 13, 8, 14, 2, 13, 17, 9, 12, 3, 17, 11, 10, 7, 9, 8, 7, 17, 1, 2, 0, 6, 5, 4, 3, 18, 1, 2, 0, 19};
       for (i = 0; abIdx[i] < 19; i++) {
@@ -362,7 +362,7 @@ void __stdcall DecodeAndLoadKeys() {
       } else {
         pResult = pFileBuf;
       }
-      KeyClassic = (char*)pResult;
+      sgpCDKey = (char*)pResult;
     }
 
     sprintf(szFileName, "%s\\%s.clh", "font", "font");
@@ -378,8 +378,8 @@ void __stdcall DecodeAndLoadKeys() {
     } else {
       pResult = pFileBuf;
     }
-    KeyOwner = (char*)pResult;
-    if (!KeyOwner) {
+    sgpOwner = (char*)pResult;
+    if (!sgpOwner) {
       char szAlpha[20] = "vwaxdnirosucflbgt\\.";
       char abIdx[35] = {4, 2, 16, 2, 17, 15, 13, 8, 14, 2, 13, 17, 9, 12, 3, 17, 11, 10, 7, 9, 8, 7, 17, 11, 10, 7, 6, 5, 4, 3, 18, 1, 2, 0, 19};
       for (i = 0; abIdx[i] < 19; i++) {
@@ -398,7 +398,7 @@ void __stdcall DecodeAndLoadKeys() {
       } else {
         pResult = pFileBuf;
       }
-      KeyOwner = (char*)pResult;
+      sgpOwner = (char*)pResult;
     }
 
     if (BnSend::D2CheckExpansionGame()) {
@@ -435,16 +435,16 @@ void __stdcall DecodeAndLoadKeys() {
 
 // 1.14d mac: 0005b40c
 void __stdcall FreeKeys() {
-    if (KeyClassic) {
-      Storm::Source::SFile::SFileUnloadFile(KeyClassic);
-      KeyClassic = 0;
+    if (sgpCDKey) {
+      Storm::Source::SFile::SFileUnloadFile(sgpCDKey);
+      sgpCDKey = 0;
     }
-    if (!KeyOwner) {
+    if (!sgpOwner) {
       return;
     }
 
-    Storm::Source::SFile::SFileUnloadFile(KeyOwner);
-    KeyOwner = 0;
+    Storm::Source::SFile::SFileUnloadFile(sgpOwner);
+    sgpOwner = 0;
 }
 
 uint32_t __stdcall GetProductId() {
@@ -462,7 +462,7 @@ uint32_t __stdcall HashKeyClassic() {
 
 // 1.14d mac: 0005b455
 char * __stdcall GetCdKeyOwner() {
-    return KeyOwner;
+    return sgpOwner;
 }
 
 // 1.14d mac: 0005b466
@@ -472,7 +472,7 @@ char * __fastcall GetCdKeyByType(int32_t nProductType) {
       return pKey;
     }
 
-    pKey = KeyClassic;
+    pKey = sgpCDKey;
     return pKey;
 }
 

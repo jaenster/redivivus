@@ -26,22 +26,22 @@ D2MissilesTxt * MissileTxt(int nMissile) {
 }
 
 struct Volley {
-    D2UnitStrc * pShooter = nullptr;
-    D2UnitStrc * pTarget = nullptr;
+    UNIT * pShooter = nullptr;
+    UNIT * pTarget = nullptr;
 };
 
 Volley MakeVolley() {
     World * pWorld = GetWorld();
     Volley t;
-    t.pShooter = D2Game::Monsters::Spawn::SpawnMonster(pWorld->pGame, pWorld->pRoom, 0, pWorld->nX, pWorld->nY, 1);
-    t.pTarget = D2Game::Monsters::Spawn::SpawnMonster(pWorld->pGame, pWorld->pRoom, 0, pWorld->nX + 6, pWorld->nY, 1);
+    t.pShooter = D2Game::Monsters::Spawn::SpawnMonster(pWorld->pGame, pWorld->pRoom, 0, pWorld->nX, pWorld->nY, MMODE_NEUTRAL);
+    t.pTarget = D2Game::Monsters::Spawn::SpawnMonster(pWorld->pGame, pWorld->pRoom, 0, pWorld->nX + 6, pWorld->nY, MMODE_NEUTRAL);
     if (t.pTarget) {
         D2Game::UNIT::SUnit::SetAlignment(t.pTarget, 2, 0);
     }
     return t;
 }
 
-D2UnitStrc * FireAt(Volley & t, int nMissile, int nSkillLevel) {
+UNIT * FireAt(Volley & t, int nMissile, int nSkillLevel) {
     World * pWorld = GetWorld();
     const int nX = D2Common::Units::GetXPosFromDynamicPathUnit(t.pTarget);
     const int nY = D2Common::Units::GetYPosFromDynamicPathUnit(t.pTarget);
@@ -56,13 +56,13 @@ TEST_CASE("units: an arrow flies at missiles.txt speed and is gone by the end of
     ResetSeed(11);
     Volley t = MakeVolley();
     REQUIRE(t.pTarget != nullptr);
-    D2UnitStrc * pArrow = FireAt(t, 0, 1);
+    UNIT * pArrow = FireAt(t, 0, 1);
     REQUIRE(pArrow != nullptr);
     // missiles.txt arrow (row 0): Vel 24, VelLev 0, Range 40, LevRange 0. CreatingMissile: velocity
     // (Vel + level * VelLev / 8) << 8, times 75 / 100; total frames Range + level * LevRange.
     CHECK(D2Common::PATH::DynamicPath::GetVelocity(pArrow->pPath.pDynamicPath) == 75 * (24 << 8) / 100);
     CHECK(D2Common::Units::Missile::GetTotalFrames(pArrow) == 40);
-    const uint32_t nGuid = pArrow->nUnitGUID;
+    const uint32_t nGuid = pArrow->dwId;
     Tick(41);
     CHECK(D2Game::UNIT::SUnit::FindUnitFromTable(GetWorld()->pGame, UNIT_MISSILE, nGuid) == nullptr);
 }
@@ -83,15 +83,15 @@ TEST_CASE("units: every missiles.txt row is created with its owner, range and sp
         Volley t = MakeVolley();
         REQUIRE(t.pTarget != nullptr);
         const int nLevel = 1 + nMissile % 5;
-        D2UnitStrc * pMissile = FireAt(t, nMissile, nLevel);
+        UNIT * pMissile = FireAt(t, nMissile, nLevel);
         if (pMissile) {
             nCreated++;
             D2MissilesTxt * pTxt = MissileTxt(nMissile);
-            CHECK(pMissile->eUnitType == UNIT_MISSILE);
+            CHECK(pMissile->eType == UNIT_MISSILE);
             CHECK(pMissile->nClassId == nMissile);
             CHECK(pMissile->eOwnerType == UNIT_MONSTER);
-            CHECK(pMissile->nOwnerGUID == t.pShooter->nUnitGUID);
-            CHECK(D2Game::UNIT::SUnit::FindUnitFromTable(pWorld->pGame, UNIT_MISSILE, pMissile->nUnitGUID) == pMissile);
+            CHECK(pMissile->nOwnerGUID == t.pShooter->dwId);
+            CHECK(D2Game::UNIT::SUnit::FindUnitFromTable(pWorld->pGame, UNIT_MISSILE, pMissile->dwId) == pMissile);
             CHECK(D2Common::Units::UnitGetRoom(pMissile) != nullptr);
             CHECK(D2Common::Units::Missile::GetTotalFrames(pMissile) == pTxt->Range + nLevel * pTxt->LevRange);
             const int nVelocity = 75 * ((pTxt->Vel + nLevel * pTxt->VelLev / 8) << 8) / 100;
@@ -99,11 +99,11 @@ TEST_CASE("units: every missiles.txt row is created with its owner, range and sp
         }
         Tick(60);
         // Whatever hit the shooter or the target left them sound.
-        for (D2UnitStrc * pUnit : {t.pShooter, t.pTarget}) {
-            D2UnitStrc * p = D2Game::UNIT::SUnit::FindUnitFromTable(pWorld->pGame, UNIT_MONSTER, pUnit->nUnitGUID);
+        for (UNIT * pUnit : {t.pShooter, t.pTarget}) {
+            UNIT * p = D2Game::UNIT::SUnit::FindUnitFromTable(pWorld->pGame, UNIT_MONSTER, pUnit->dwId);
             if (p) {
-                CHECK(Stat(p, UNITSTAT_hitpoints) >= 0);
-                CHECK(Stat(p, UNITSTAT_hitpoints) <= Stat(p, UNITSTAT_maxhp));
+                CHECK(Stat(p, STATS_HITPOINTS) >= 0);
+                CHECK(Stat(p, STATS_HITPOINTS) <= Stat(p, STATS_MAXHP));
             }
         }
     }

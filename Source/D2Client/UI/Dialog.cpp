@@ -149,22 +149,22 @@ static void sScrollNpcMenuList(D2DialogStrc * pDialog, int32_t nScrollDelta) {
     int iSelectedIndex = pDialog->nSelectedLine;
     do {
       iSelectedIndex += nScrollDelta;
-      if (!(iSelectedIndex < pDialog->nSubCounter)) {
+      if (!(iSelectedIndex < pDialog->NumLines)) {
         iSelectedIndex = 0;
       } else {
         if (iSelectedIndex < 0) {
-          iSelectedIndex = pDialog->nSubCounter - 1;
+          iSelectedIndex = pDialog->NumLines - 1;
         }
       }
     } while (!pDialog->aStringData[iSelectedIndex].nCallbackParam);
 
-    Sound::SoundPlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
+    Sound::SoundPlaySound(ESOUND_CURSOR_PASS, nullptr, 0, 0, 0);
     pDialog->nSelectedLine = iSelectedIndex;
 }
 
 // Selects the dialog's first line that can be clicked.
 static D2_FORCEINLINE void SelectFirstClickableLine(D2DialogStrc * pDialog) {
-    for (int nLine = 0; nLine < pDialog->nSubCounter; nLine++) {
+    for (int nLine = 0; nLine < pDialog->NumLines; nLine++) {
       if (pDialog->aStringData[nLine].nCallbackParam) {
         pDialog->nSelectedLine = nLine;
         return;
@@ -173,12 +173,12 @@ static D2_FORCEINLINE void SelectFirstClickableLine(D2DialogStrc * pDialog) {
 }
 
 // 1.14d mac: 000a4aa2
-static int32_t sHandleMouseUpEvent(D2DialogStrc * pDialog, D2UIMouseMsgStrc * pMsg) {
+static int32_t sHandleMouseUpEvent(D2DialogStrc * pDialog, PARAMS * pMsg) {
     if (pDialog) {
-      const int nMouseX = pMsg->uLParam.sMousePos.nMouseX;
-      const int nMouseY = pMsg->uLParam.sMousePos.nMouseY;
+      const int nMouseX = pMsg->lparam.sMousePos.nMouseX;
+      const int nMouseY = pMsg->lparam.sMousePos.nMouseY;
       int nScrollOffset = 0;
-      for (int i = 0; i < pDialog->nSubCounter; i++) {
+      for (int i = 0; i < pDialog->NumLines; i++) {
         if (pDialog->aStringData[i].nCallbackParam == 1 && nMouseX > pDialog->pCoords2.x + 0xf && nMouseX < pDialog->pCoords2.x + pDialog->nBackgroundWidth - 0xf
           && nMouseY > pDialog->pCoords2.y + pDialog->aStringData[i].nYPos + nScrollOffset - 0xb
           && nMouseY < pDialog->pCoords2.y + pDialog->aStringData[i].nYPos + nScrollOffset + 4) {
@@ -191,7 +191,7 @@ static int32_t sHandleMouseUpEvent(D2DialogStrc * pDialog, D2UIMouseMsgStrc * pM
 }
 
 // 1.14d mac: 000a4a16
-static int __stdcall sHandleMouseDownEvent(D2DialogStrc * pDialog, D2UIMouseMsgStrc * pMsg) {
+static int __stdcall sHandleMouseDownEvent(D2DialogStrc * pDialog, PARAMS * pMsg) {
     int32_t nErrorLine;
     if (!pDialog) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe1);
@@ -203,7 +203,7 @@ static int __stdcall sHandleMouseDownEvent(D2DialogStrc * pDialog, D2UIMouseMsgS
     pDialog->nSelectedLine = nErrorLine;
     pDialog->nHighlightFrame = nErrorLine;
     if (nErrorLine != nPrevHighlight && nErrorLine != -1) {
-      Sound::SoundPlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
+      Sound::SoundPlaySound(ESOUND_CURSOR_PASS, nullptr, 0, 0, 0);
       return 1;
     }
 
@@ -211,7 +211,7 @@ static int __stdcall sHandleMouseDownEvent(D2DialogStrc * pDialog, D2UIMouseMsgS
 }
 
 // 1.14d mac: 000a4998
-void __stdcall InputDialogClickHandler(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputDialogClickHandler(PARAMS * pMsg) {
     D2DialogSubStrc* pDialogSubItem;
     int nSubResult;
     D2DialogStrc* pDialog = gpDialogActual;
@@ -226,8 +226,8 @@ void __stdcall InputDialogClickHandler(D2UIMouseMsgStrc * pMsg) {
       if (self) {
         nSubResult = self->pVtable->OnMouseMove(self, pMsg);
         if (nSubResult == 1) {
-          pMsg->bHandled = 1;
-          pMsg->dwResult = 0;
+          pMsg->useresult = 1;
+          pMsg->result = 0;
           Storm::SMsgBreakHandlerChain(pMsg);
           return;
         }
@@ -238,7 +238,7 @@ void __stdcall InputDialogClickHandler(D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 000a42aa
-void __stdcall InputDialogMouseUp(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputDialogMouseUp(PARAMS * pMsg) {
     int nResult;
     DWORD dwTickCount;
     D2DialogSubStrc* pSubEntry;
@@ -246,13 +246,13 @@ void __stdcall InputDialogMouseUp(D2UIMouseMsgStrc * pMsg) {
     int32_t nLine;
     fpDialogFunc pfnOnClick;
     D2DialogStrc* pDialog = gpDialogActual;
-    int nMouseX = pMsg->uLParam.sMousePos.nMouseX;
-    int nMouseY = pMsg->uLParam.sMousePos.nMouseY;
+    int nMouseX = pMsg->lparam.sMousePos.nMouseX;
+    int nMouseY = pMsg->lparam.sMousePos.nMouseY;
     BOOL bMiniPanelFlag = ui::GetUIFlag(UI_MINIPANEL);
     if (!bMiniPanelFlag || (bMiniPanelFlag = MiniPanel::IsMouseInArea(nMouseX, nMouseY) , !bMiniPanelFlag)) {
       ::UIWidget* self;
-      pMsg->bHandled = 1;
-      pMsg->dwResult = 0;
+      pMsg->useresult = 1;
+      pMsg->result = 0;
       Storm::SMsgBreakHandlerChain(pMsg);
       if (!pDialog) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x123);
@@ -288,7 +288,7 @@ void __stdcall InputDialogMouseUp(D2UIMouseMsgStrc * pMsg) {
       }
 
       nLine = sHandleMouseUpEvent(pDialog, pMsg);
-      if (pDialog->nHighlightFrame != nLine || nLine < 0 || nLine >= pDialog->nSubCounter || (pfnOnClick = pDialog->aStringData[pDialog->nSelectedLine].fpOnClick , !pfnOnClick)) {
+      if (pDialog->nHighlightFrame != nLine || nLine < 0 || nLine >= pDialog->NumLines || (pfnOnClick = pDialog->aStringData[pDialog->nSelectedLine].fpOnClick , !pfnOnClick)) {
         pDialog->nDrawMode = 0;
         return;
       }
@@ -316,7 +316,7 @@ void __stdcall InputDialogMouseUp(D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 000a43c1
-void __stdcall InputDialogMouseDown(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputDialogMouseDown(PARAMS * pMsg) {
     D2DialogSubStrc* pDialogSubItem;
     ::UIWidget* self;
     int iResult;
@@ -332,16 +332,16 @@ void __stdcall InputDialogMouseDown(D2UIMouseMsgStrc * pMsg) {
     DWORD dwTickCount;
     dwTickCount = GetTickCount();
     if (pDialog->nTickcount + 0x50U > dwTickCount) {
-      pMsg->bHandled = 1;
-      pMsg->dwResult = 0;
+      pMsg->useresult = 1;
+      pMsg->result = 0;
       Storm::SMsgBreakHandlerChain(pMsg);
       return;
     }
 
     for (pDialogSubItem = pDialog->pDialogSub; pDialogSubItem; pDialogSubItem = pDialogSubItem->pNext) {
       if (pDialogSubItem->pWidget && pDialogSubItem->pWidget->pVtable->OnMouseDown(pDialogSubItem->pWidget, pMsg) == 1) {
-        pMsg->bHandled = 1;
-        pMsg->dwResult = 0;
+        pMsg->useresult = 1;
+        pMsg->result = 0;
         Storm::SMsgBreakHandlerChain(pMsg);
         return;
       }
@@ -350,9 +350,9 @@ void __stdcall InputDialogMouseDown(D2UIMouseMsgStrc * pMsg) {
     pDialog->nDrawMode = 1;
     if (!sHandleMouseDownEvent(pDialog, pMsg)) {
       BOOL bMiniPanelFlag;
-      nMouseX = (int32_t)pMsg->uLParam.sMousePos.nMouseX;
+      nMouseX = (int32_t)pMsg->lparam.sMousePos.nMouseX;
       iResult = pDialog->pCoords2.x;
-      nMouseY = (int32_t)pMsg->uLParam.sMousePos.nMouseY;
+      nMouseY = (int32_t)pMsg->lparam.sMousePos.nMouseY;
       if (nMouseX < iResult - 4 || nMouseX > pDialog->nBackgroundWidth + 4 + iResult || (iResult = pDialog->pCoords2.y , nMouseY < iResult - 4) || nMouseY > pDialog->nBackgroundHeight + 4 + iResult) {
         bMiniPanelFlag = ui::GetUIFlag(UI_MINIPANEL);
         if (bMiniPanelFlag) {
@@ -371,8 +371,8 @@ void __stdcall InputDialogMouseDown(D2UIMouseMsgStrc * pMsg) {
           if (bMiniPanelFlag) {
             bMiniPanelFlag = ui::IsMouseOnStatButton(Path::DrawGetTypeOfBorder(), nMouseX, nMouseY);
             if (bMiniPanelFlag) {
-              pMsg->bHandled = 1;
-              pMsg->dwResult = 0;
+              pMsg->useresult = 1;
+              pMsg->result = 0;
               Storm::SMsgBreakHandlerChain(pMsg);
             }
           }
@@ -395,15 +395,15 @@ void __stdcall InputDialogMouseDown(D2UIMouseMsgStrc * pMsg) {
       }
     }
 
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
 // 1.14d mac: 000a4bc8
-static void __stdcall sHandleEscapeKeyEvent(int32_t bInvokeDialogFunc, D2UIMouseMsgStrc * pMsg) {
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+static void __stdcall sHandleEscapeKeyEvent(int32_t bInvokeDialogFunc, PARAMS * pMsg) {
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
     if (!bInvokeDialogFunc) {
       return;
@@ -423,7 +423,7 @@ static void __stdcall sHandleEscapeKeyEvent(int32_t bInvokeDialogFunc, D2UIMouse
 }
 
 // 1.14d mac: 000a4266
-void __stdcall InputDialogEscapeKey(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputDialogEscapeKey(PARAMS * pMsg) {
     D2DialogStrc* pDialogActual = gpDialogActual;
     if (!gpDialogActual->bEscapeOverChat) {
       BOOL bChatBoxFlag;
@@ -437,8 +437,8 @@ void __stdcall InputDialogEscapeKey(D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 000a4132
-void __stdcall InputDialogMouseWheel(D2UIMouseMsgStrc * pMsg) {
-    short int wWheelDelta = GET_WHEEL_DELTA_WPARAM(pMsg->nWParam);
+void __stdcall InputDialogMouseWheel(PARAMS * pMsg) {
+    short int wWheelDelta = GET_WHEEL_DELTA_WPARAM(pMsg->wparam);
     if (wWheelDelta) {
       int nScrollTicks = wWheelDelta / WHEEL_DELTA;
       if (nScrollTicks) {
@@ -463,27 +463,27 @@ void __stdcall InputDialogMouseWheel(D2UIMouseMsgStrc * pMsg) {
       }
     }
 
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
 // 1.14d mac: 000a4890
-void __stdcall InputDialogConfirm(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputDialogConfirm(PARAMS * pMsg) {
     D2DialogStrc* pDialog = gpDialogActual;
     if (gpDialogActual) {
       DWORD dwTickCount;
       dwTickCount = GetTickCount();
       if (pDialog->nTickcount + 0x50U > dwTickCount) {
-        pMsg->bHandled = 1;
-        pMsg->dwResult = 0;
+        pMsg->useresult = 1;
+        pMsg->result = 0;
         Storm::SMsgBreakHandlerChain(pMsg);
         return;
       }
     }
 
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
     D2DialogStrc* t2_c0 = gpDialogActual;
     if (!t2_c0) {
@@ -499,10 +499,10 @@ void __stdcall InputDialogConfirm(D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 000a46aa
-void __stdcall InputDialogNavigateUp(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputDialogNavigateUp(PARAMS * pMsg) {
     int nSubResult;
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
     D2DialogStrc* pDialog = gpDialogActual;
     if (!gpDialogActual) {
@@ -531,10 +531,10 @@ void __stdcall InputDialogNavigateUp(D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 000a473e
-void __stdcall InputDialogNavigateDown(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputDialogNavigateDown(PARAMS * pMsg) {
     int nSubResult;
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
     D2DialogStrc* pDialog = gpDialogActual;
     if (!gpDialogActual) {
@@ -563,10 +563,10 @@ void __stdcall InputDialogNavigateDown(D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 000a4582
-void __stdcall InputDialogPageUp(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputDialogPageUp(PARAMS * pMsg) {
     int nSubResult;
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
     D2DialogStrc* pDialog = gpDialogActual;
     if (!gpDialogActual) {
@@ -595,10 +595,10 @@ void __stdcall InputDialogPageUp(D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 000a4616
-void __stdcall InputDialogPageDown(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputDialogPageDown(PARAMS * pMsg) {
     int nSubResult;
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
     D2DialogStrc* pDialog = gpDialogActual;
     if (!gpDialogActual) {
@@ -652,10 +652,10 @@ static int sHandleEnterKeyEvent(void * pDialog, uint32_t nKeyCode) {
 }
 
 // 1.14d mac: 000a47d2
-void __stdcall InputDialogEnterKey(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputDialogEnterKey(PARAMS * pMsg) {
     fpDialogFunc pfnCallback;
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
     D2DialogStrc* pDialog = gpDialogActual;
     if (!gpDialogActual) {
@@ -672,7 +672,7 @@ void __stdcall InputDialogEnterKey(D2UIMouseMsgStrc * pMsg) {
     }
 
     iSelectedLine = pDialog->nSelectedLine;
-    if (iSelectedLine < 0 || iSelectedLine >= pDialog->nSubCounter) {
+    if (iSelectedLine < 0 || iSelectedLine >= pDialog->NumLines) {
       SelectFirstClickableLine(pDialog);
     } else {
       pfnCallback = pDialog->aStringData[iSelectedLine].fpOnClick;
@@ -687,7 +687,7 @@ void __stdcall InputDialogEnterKey(D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 000a48db
-void __stdcall InputDialogKeyHandler(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputDialogKeyHandler(PARAMS * pMsg) {
     int iResult;
     D2DialogSubStrc* pDialogSub;
     D2DialogStrc* pDialog = gpDialogActual;
@@ -707,15 +707,15 @@ void __stdcall InputDialogKeyHandler(D2UIMouseMsgStrc * pMsg) {
       }
     }
 
-    iResult = sHandleEnterKeyEvent(pDialog, (uint32_t)pMsg->nWParam);
+    iResult = sHandleEnterKeyEvent(pDialog, (uint32_t)pMsg->wparam);
     if (iResult) {
       return;
     }
-    if (pMsg->nWParam == 0xd) {
+    if (pMsg->wparam == 0xd) {
       InputDialogEnterKey(pMsg);
       return;
     }
-    if (pMsg->nWParam == 0x1b) {
+    if (pMsg->wparam == 0x1b) {
       InputDialogConfirm(pMsg);
       return;
     }
@@ -723,8 +723,8 @@ void __stdcall InputDialogKeyHandler(D2UIMouseMsgStrc * pMsg) {
       return;
     }
 
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
@@ -755,13 +755,13 @@ static void InitDialog(D2DialogStrc * pDialog) {
     memset(pDialog, 0, sizeof(*pDialog));
     pDialog->nBackgroundWidth = 0;
     pDialog->nBackgroundHeight = 0;
-    pDialog->nSubCounter = 0;
+    pDialog->NumLines = 0;
     pDialog->nClickableCount = 0;
     pDialog->pCoords2.x = 0;
     pDialog->pCoords2.y = 0;
     pDialog->pDialogSub = 0;
     pDialog->nSelectedLine = -1;
-    pDialog->nHighlightStyle = 2;
+    pDialog->eHighlight = 2;
 }
 
 // 1.14d mac: 000a32a7
@@ -828,16 +828,16 @@ D2DialogStrc * __fastcall AllocDialogStrcWithBackground(int32_t nX, int32_t nY, 
     memset(pDialog, 0, sizeof(*pDialog));
     pDialog->nBackgroundWidth = 0;
     pDialog->nBackgroundHeight = 0;
-    pDialog->nSubCounter = 0;
+    pDialog->NumLines = 0;
     pDialog->nClickableCount = 0;
     pDialog->nSelectedLine = -1;
-    pDialog->nHighlightStyle = 2;
+    pDialog->eHighlight = 2;
     pDialog->pCoords2.x = 0;
     pDialog->pCoords2.y = 0;
     pDialog->pDialogSub = 0;
     pDialog->fpDialogFunc1 = nfpDialogFunc;
     pDialog->fpDialogFunc2 = fpDialogFunc2;
-    pDialog->nAutoLayout = 0;
+    pDialog->bAutoSize = 0;
     pDialog->nLayoutMode = 0;
     DWORD nTickcount = GetTickCount();
     pDialog->nTickcount = nTickcount;
@@ -853,15 +853,15 @@ D2DialogStrc * __fastcall AllocDialogStrcWithBackground(int32_t nX, int32_t nY, 
     sBgGfxData.pDC6 = pDialog->pBackgroundDC6;
     sBgGfxData.nDirection = 0;
     sBgGfxData.nFrameNumber = 0;
-    DC6Block* pBgBlock = D2CMP::SRC::CelCmp::GetDC6BlockFromGfxData(&sBgGfxData);
-    if (!pBgBlock) {
+    DC6Block* pCel = D2CMP::SRC::CelCmp::GetDC6BlockFromGfxData(&sBgGfxData);
+    if (!pCel) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3b3);
       exit(-1);
     }
 
     LONG nDialogX = nX;
-    pDialog->nBackgroundWidth = D2CMP::SRC::CelCmp::GetDC6Width(pBgBlock);
-    pDialog->nBackgroundHeight = D2CMP::SRC::CelCmp::GetDC6Height(pBgBlock);
+    pDialog->nBackgroundWidth = D2CMP::SRC::CelCmp::GetDC6Width(pCel);
+    pDialog->nBackgroundHeight = D2CMP::SRC::CelCmp::GetDC6Height(pCel);
     pDialog->pCoords.x = nDialogX;
     pDialog->pCoords.y = nDialogY;
     pDialog->pCoords2.x = nDialogX;
@@ -898,12 +898,12 @@ D2DialogStrc * __fastcall AllocDialogStrc(int32_t nX, int32_t nY, fpDialogFunc f
     pDialog->pCoords2.x = nX;
     pDialog->fpDialogFunc1 = fpDialogFunc1;
     pDialog->fpDialogFunc2 = fpDialogFunc2;
-    pDialog->nAutoLayout = nAutoLayout;
+    pDialog->bAutoSize = nAutoLayout;
     pDialog->nBackgroundHeight = 0;
-    pDialog->nSubCounter = 0;
+    pDialog->NumLines = 0;
     pDialog->nClickableCount = 0;
     pDialog->nSelectedLine = -1;
-    pDialog->nHighlightStyle = 2;
+    pDialog->eHighlight = 2;
     pDialog->pDialogSub = 0;
     pDialog->pCoords.y = nY;
     pDialog->pCoords2.y = nY;
@@ -1020,7 +1020,7 @@ void __fastcall DrawBackground(D2DialogStrc * pDialog) {
       nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(1);
       nYAccum = 0;
       nStringIdx = 0;
-      if (pDialog->nSubCounter > 0) {
+      if (pDialog->NumLines > 0) {
         do {
           nFont = pDialog->aStringData[nStringIdx].nLineType;
           D2Win::Src::D2WinFont::SetAndReturnLastFont(pDialog->aStringData[nStringIdx].nFont);
@@ -1030,10 +1030,10 @@ void __fastcall DrawBackground(D2DialogStrc * pDialog) {
           nColor_lcl += pDialog->aStringData[nStringIdx].nYPos;
           nBottom = pDialog->aStringData[nStringIdx].nXOffset + pDialog->pCoords2.x;
           if (pDialog->nSelectedLine == nStringIdx) {
-            if (pDialog->nHighlightStyle == 1) {
+            if (pDialog->eHighlight == 1) {
               nFont = 3;
             }
-            if (pDialog->nHighlightStyle == 2) {
+            if (pDialog->eHighlight == 2) {
               sGfxData.pDC6 = ui::GetCursorIconDC6();
               sGfxData.nFrameNumber = gnDialogBackgroundFrame % 7;
               D2gfx::D2GFX::DrawImage(&sGfxData, nBottom - 0x18, nColor_lcl + 4, -1, DRAW_SOLID, nullptr);
@@ -1045,7 +1045,7 @@ void __fastcall DrawBackground(D2DialogStrc * pDialog) {
           D2Win::Src::D2WinFont::D2WinFontDrawText(pDialog->aStringData[nStringIdx].szString, nBottom, nColor_lcl, nFont, 0);
           nYAccum += pDialog->aStringData[nStringIdx].nYPos;
           nStringIdx++;
-        } while (nStringIdx < pDialog->nSubCounter);
+        } while (nStringIdx < pDialog->NumLines);
       }
 
       D2Win::Src::D2WinFont::SetAndReturnLastFont(nPrevFont);
@@ -1054,25 +1054,25 @@ void __fastcall DrawBackground(D2DialogStrc * pDialog) {
 }
 
 // 1.14d mac: 000a3be3
-void __fastcall SetSelectedLine(D2DialogStrc * pDialog, int32_t nSubIndex) {
+void __fastcall SetSelectedLine(D2DialogStrc * pDialog, int32_t index) {
     if (!pDialog) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4e7);
       exit(-1);
     }
-    if (!(nSubIndex < pDialog->nSubCounter)) {
+    if (!(index < pDialog->NumLines)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4ed);
       exit(-1);
     }
-    if (nSubIndex == -1) {
-      pDialog->nSelectedLine = nSubIndex;
+    if (index == -1) {
+      pDialog->nSelectedLine = index;
       return;
     }
 
-    for (int32_t iSubIndex = 0; iSubIndex < pDialog->nSubCounter; iSubIndex++) {
+    for (int32_t iSubIndex = 0; iSubIndex < pDialog->NumLines; iSubIndex++) {
       const int32_t* pnCallbackParam = &pDialog->aStringData[iSubIndex].nCallbackParam;
-      if (nSubIndex == iSubIndex) {
+      if (index == iSubIndex) {
         if (*pnCallbackParam) {
-          pDialog->nSelectedLine = nSubIndex;
+          pDialog->nSelectedLine = index;
           return;
         }
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x50f);
@@ -1092,7 +1092,7 @@ void __fastcall SetHighlightStyle(D2DialogStrc * pDialog, int32_t nStyle) {
       exit(-1);
     }
 
-    pDialog->nHighlightStyle = nStyle;
+    pDialog->eHighlight = nStyle;
 }
 
 static void sCenterStringLine(D2DialogStrc * pDialog, int32_t nIndex) {
@@ -1111,54 +1111,54 @@ static void sCenterStringLine(D2DialogStrc * pDialog, int32_t nIndex) {
 }
 
 void __fastcall RecalculateLayout(D2DialogStrc * pDialog) {
-    int nMaxTextWidth = 0;
-    int nHeight = 0;
-    if (!pDialog->nAutoLayout) {
+    int MaxWidth = 0;
+    int MaxHeight = 0;
+    if (!pDialog->bAutoSize) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x59f);
       exit(-1);
     }
 
     int32_t nFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(1);
     int nNonClickableCount = 0;
-    for (int i = 0; i < pDialog->nSubCounter; i++) {
+    for (int i = 0; i < pDialog->NumLines; i++) {
       int32_t nTextWidth = D2Win::Src::D2WinFont::DrawText0(pDialog->aStringData[i].szString);
-      if (nTextWidth > nMaxTextWidth) {
-        nMaxTextWidth = nTextWidth;
+      if (nTextWidth > MaxWidth) {
+        MaxWidth = nTextWidth;
       }
 
       if (!pDialog->aStringData[i].nCallbackParam) {
         nNonClickableCount++;
       }
 
-      nHeight += pDialog->aStringData[i].nYPos;
+      MaxHeight += pDialog->aStringData[i].nYPos;
     }
 
-    nMaxTextWidth += 0x14;
-    nHeight += 0xf;
+    MaxWidth += 0x14;
+    MaxHeight += 0xf;
     D2Win::Src::D2WinFont::SetAndReturnLastFont(nFont);
-    pDialog->pCoords2.x = pDialog->pCoords.x - nMaxTextWidth / 2;
+    pDialog->pCoords2.x = pDialog->pCoords.x - MaxWidth / 2;
     if (pDialog->nLayoutMode) {
       pDialog->pCoords2.y = pDialog->pCoords.y - nNonClickableCount * 0x15;
     } else {
-      pDialog->pCoords2.y = pDialog->pCoords.y - nHeight / 3;
+      pDialog->pCoords2.y = pDialog->pCoords.y - MaxHeight / 3;
     }
 
-    if (nMaxTextWidth > ui::ScreenSizeX - 0x50) {
+    if (MaxWidth > ui::ScreenSizeX - 0x50) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5d2);
       exit(-1);
     }
 
-    if (nHeight > Inv::ScreenSizeY - 0x62) {
+    if (MaxHeight > Inv::ScreenSizeY - 0x62) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5d7);
       exit(-1);
     }
 
-    if (pDialog->pCoords2.x + nMaxTextWidth > ui::ScreenSizeX - 10) {
-      pDialog->pCoords2.x = ui::ScreenSizeX - nMaxTextWidth;
+    if (pDialog->pCoords2.x + MaxWidth > ui::ScreenSizeX - 10) {
+      pDialog->pCoords2.x = ui::ScreenSizeX - MaxWidth;
     }
 
-    if (pDialog->pCoords2.y + nHeight > Inv::ScreenSizeY - 0x3a) {
-      pDialog->pCoords2.y = Inv::ScreenSizeY - nHeight - 0x30;
+    if (pDialog->pCoords2.y + MaxHeight > Inv::ScreenSizeY - 0x3a) {
+      pDialog->pCoords2.y = Inv::ScreenSizeY - MaxHeight - 0x30;
     }
 
     if (pDialog->pCoords2.x <= 10) {
@@ -1169,9 +1169,9 @@ void __fastcall RecalculateLayout(D2DialogStrc * pDialog) {
       pDialog->pCoords2.y = 10;
     }
 
-    pDialog->nBackgroundWidth = nMaxTextWidth;
-    pDialog->nBackgroundHeight = nHeight;
-    for (int i = 0; i < pDialog->nSubCounter; i++) {
+    pDialog->nBackgroundWidth = MaxWidth;
+    pDialog->nBackgroundHeight = MaxHeight;
+    for (int i = 0; i < pDialog->NumLines; i++) {
       sCenterStringLine(pDialog, i);
     }
 }
@@ -1186,7 +1186,7 @@ int32_t __fastcall GetSelectedIndex(D2DialogStrc * pDialog) {
 }
 
 D2DialogStringData * __fastcall GetStringData(D2DialogStrc * pDialog, int nIndex) {
-    if (pDialog && nIndex >= 0 && nIndex < pDialog->nSubCounter) {
+    if (pDialog && nIndex >= 0 && nIndex < pDialog->NumLines) {
       return pDialog->aStringData + nIndex;
     }
 
@@ -1210,10 +1210,10 @@ int __stdcall GetDialogCounter() {
 }
 
 // 1.14d mac: 000a3d21
-void __fastcall AddStringData(D2DialogStrc * pDialog, uint16_t * szString, uint32_t nYPos, uint32_t nColor, int32_t nLineType, uint32_t nFont, fpDialogFunc pfnOnClick, int32_t nCallbackParam) {
+void __fastcall AddStringData(D2DialogStrc * pDialog, uint16_t * szString, uint32_t nYPos, uint32_t nColor, int32_t BaseColor, uint32_t nFont, fpDialogFunc pfnOnClick, int32_t nCallbackParam) {
     RECT nDialogX;
     int32_t nErrLine;
-    int nIndex = pDialog->nSubCounter;
+    int nIndex = pDialog->NumLines;
     if (!(nIndex < 10)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x552);
       exit(-1);
@@ -1221,17 +1221,17 @@ void __fastcall AddStringData(D2DialogStrc * pDialog, uint16_t * szString, uint3
 
     {
       size_t nStrLen;
-      pDialog->nSubCounter = nIndex + 1;
+      pDialog->NumLines = nIndex + 1;
       pDialog->aStringData[nIndex].nYPos = nYPos;
       pDialog->aStringData[nIndex].nXOffset = 0;
       pDialog->aStringData[nIndex].nColor = nColor;
       pDialog->aStringData[nIndex].nFont = nFont;
-      if (!(nLineType != 3 || pDialog->nHighlightStyle != 1)) {
+      if (!(BaseColor != FONTCOLOR_BLUE || pDialog->eHighlight != DIALOG_HIGHLIGHT_COLOR)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x55e);
         exit(-1);
       }
 
-      pDialog->aStringData[nIndex].nLineType = nLineType;
+      pDialog->aStringData[nIndex].nLineType = BaseColor;
       pDialog->aStringData[nIndex].fpOnClick = pfnOnClick;
       pDialog->aStringData[nIndex].nCallbackParam = nCallbackParam;
       nErrLine = D2Lang::Unicode::UNISYS::strlen(szString);
@@ -1245,7 +1245,7 @@ void __fastcall AddStringData(D2DialogStrc * pDialog, uint16_t * szString, uint3
       if (nCallbackParam) {
         pDialog->nClickableCount++;
       }
-      if (pDialog->nAutoLayout) {
+      if (pDialog->bAutoSize) {
         RecalculateLayout(pDialog);
       } else {
         sCenterStringLine(pDialog, nIndex);

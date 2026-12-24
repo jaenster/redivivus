@@ -135,14 +135,14 @@ TEST_CASE("quests: A2Q6 Jerhyn and Meshif dialogs move the state and complete th
     // Sun's sequence filter runs (A2Q3 SequenceFilter: live and not at 5, it returns without a change).
     pQuest->bIsNotIntroduction = 1;
     pQuest->nStateFlag = 1;
-    pQuest->sStateFunctions.fpQuestStateHandler[2] = nullptr;
+    pQuest->sStateFunctions.pCallback[2] = nullptr;
     pSun->bIsNotIntroduction = 1;
     pSun->nStateFlag = 0;
     tPlayer.Drain();
     Message(A2Q6::ScrollMessageCallback, pQuest, tPlayer, kJerhyn, 0x1ae, tJerhyn.Get());
     CHECK(pQuest->nStateFlag == 2);
     CHECK(pBlock->bJerhynSpokeFlag == 1);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[2] == A2Q6::NpcDeactivateCallback);
+    CHECK(pQuest->sStateFunctions.pCallback[2] == A2Q6::NpcDeactivateCallback);
     CHECK(pSun->nStateFlag == 0);
     CHECK(HasBytes(tPlayer.Drain(), {0x27}));
 
@@ -152,7 +152,7 @@ TEST_CASE("quests: A2Q6 Jerhyn and Meshif dialogs move the state and complete th
     A2Q6::NpcDeactivateCallback(pQuest, &tDeact);
     CHECK(pQuest->nStateFlagPrev == 1);
     CHECK(pBlock->bJerhynSpokeFlag == 0);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[2] == nullptr);
+    CHECK(pQuest->sStateFunctions.pCallback[2] == nullptr);
     CHECK(Has(pRecord, QUEST_TheSevenTombs, QUESTSTATE_Step0x02));
     // No flag set: nothing.
     pQuest->nStateFlagPrev = 0x22;
@@ -171,7 +171,7 @@ TEST_CASE("quests: A2Q6 Jerhyn and Meshif dialogs move the state and complete th
     CHECK(pBlock->bDragoneyeSpokenFlag == 1);
     CHECK(Has(pRecord, QUEST_TheSevenTombs, QUESTSTATE_Step0x04));
     CHECK_FALSE(Has(pRecord, QUEST_TheSevenTombs, QUESTSTATE_Step0x03));
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[2] == A2Q6::NpcDeactivateCallback);
+    CHECK(pQuest->sStateFunctions.pCallback[2] == A2Q6::NpcDeactivateCallback);
     // Other Jerhyn messages are ignored.
     Message(A2Q6::ScrollMessageCallback, pQuest, tPlayer, kJerhyn, 0x1bb, tJerhyn.Get());
     CHECK(pQuest->nStateFlag == 5);
@@ -239,11 +239,11 @@ TEST_CASE("quests: A2Q6 Tyrael's portal is refused in town and the dialog close 
     A2Q6::NpcDeactivateCallback(pQuest, &tDeact);
     CHECK(pQuest->nStateFlagPrev == 0x22);
     pBlock->bTyraelPortalFlag = 1;
-    pQuest->sStateFunctions.fpQuestStateHandler[2] = A2Q6::NpcDeactivateCallback;
+    pQuest->sStateFunctions.pCallback[2] = A2Q6::NpcDeactivateCallback;
     A2Q6::NpcDeactivateCallback(pQuest, &tDeact);
     CHECK(pQuest->nStateFlagPrev == 4);
     CHECK(pBlock->bTyraelPortalFlag == 0);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[2] == nullptr);
+    CHECK(pQuest->sStateFunctions.pCallback[2] == nullptr);
 }
 
 TEST_CASE("quests: A2Q6 Duriel's death credits the killer, arms the end timer and opens Tyrael's door") {
@@ -259,14 +259,14 @@ TEST_CASE("quests: A2Q6 Duriel's death credits the killer, arms the end timer an
     REQUIRE(tDuriel.Get() != nullptr);
     ScopedObject tDoor(tPlayer, 0x40);
     REQUIRE(tDoor.Get() != nullptr);
-    D2Common::Units::ChangeAnimMode(tDoor.Get(), 0);
+    D2Common::Units::ChangeAnimMode(tDoor.Get(), OBJECT_MODE_NEUTRAL);
 
     pQuest->bIsNotIntroduction = 1;
     pQuest->nStateFlag = 2;
     pBlock->bTyraelObjectPresent = 1;
     pBlock->nTyraelObjectGUID = (int32_t)UnitGetId(tDoor.Get());
-    pQuest->sStateFunctions.fpQuestStateHandler[2] = A2Q6::NpcDeactivateCallback;
-    pQuest->sStateFunctions.fpQuestStateHandler[8] = A2Q6::MonsterKilledCallback;
+    pQuest->sStateFunctions.pCallback[2] = A2Q6::NpcDeactivateCallback;
+    pQuest->sStateFunctions.pCallback[8] = A2Q6::MonsterKilledCallback;
     tPlayer.Drain();
     D2QuestArgStrc tKill = MakeArg(pGame, 8, tPlayer.pUnit, tDuriel.Get());
     A2Q6::MonsterKilledCallback(pQuest, &tKill);
@@ -279,13 +279,13 @@ TEST_CASE("quests: A2Q6 Duriel's death credits the killer, arms the end timer an
     CHECK(pTimer->pQuest == pQuest);
     // The killer with no progress gets Step0x05 (tomb entered).
     CHECK(Has(pRecord, QUEST_TheSevenTombs, QUESTSTATE_Step0x05));
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[2] == nullptr);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[8] == nullptr);
+    CHECK(pQuest->sStateFunctions.pCallback[2] == nullptr);
+    CHECK(pQuest->sStateFunctions.pCallback[8] == nullptr);
     CHECK(pBlock->bTombEntered == 1);
     CHECK(pBlock->pDurielKillRoom == D2Common::Units::UnitGetRoom(tDuriel.Get()));
     CHECK(pBlock->nDurielState == 2);
     // Tyrael's door goes to mode 1 (opening).
-    CHECK(UnitGetMode(tDoor.Get()) == 1);
+    CHECK(UnitGetMode(tDoor.Get()) == OBJECT_MODE_OPERATING);
     // NotifyPlayersAboutEvent(8): the 0x89 event trigger with type 8.
     CHECK(HasBytes(tPlayer.Drain(), {0x89, 8}));
 
@@ -469,35 +469,35 @@ TEST_CASE("quests: A2Q6 active filter marks Jerhyn, Meshif, Tyrael and the post-
 
     // Jerhyn: state 1 without steps, or Step0x03; never once Completed.
     pQuest->nStateFlag = 1;
-    CHECK(Active(MonsterUnitJerhyn));
+    CHECK(Active(MONSTERCLASS_JERHYN));
     pQuest->nStateFlag = 2;
-    CHECK_FALSE(Active(MonsterUnitJerhyn));
+    CHECK_FALSE(Active(MONSTERCLASS_JERHYN));
     Set(pRecord, QUEST_TheSevenTombs, QUESTSTATE_Step0x03);
-    CHECK(Active(MonsterUnitJerhyn));
+    CHECK(Active(MONSTERCLASS_JERHYN));
     Set(pRecord, QUEST_TheSevenTombs, QUESTSTATE_Completed);
-    CHECK_FALSE(Active(MonsterUnitJerhyn));
+    CHECK_FALSE(Active(MONSTERCLASS_JERHYN));
     Unset(pRecord, QUEST_TheSevenTombs, QUESTSTATE_Completed);
     Unset(pRecord, QUEST_TheSevenTombs, QUESTSTATE_Step0x03);
     // Meshif: Step0x04.
-    CHECK_FALSE(Active(MonsterUnitMeshif));
+    CHECK_FALSE(Active(MONSTERCLASS_MESHIF));
     Set(pRecord, QUEST_TheSevenTombs, QUESTSTATE_Step0x04);
-    CHECK(Active(MonsterUnitMeshif));
+    CHECK(Active(MONSTERCLASS_MESHIF));
     Unset(pRecord, QUEST_TheSevenTombs, QUESTSTATE_Step0x04);
     // Tyrael (251): live, tomb entered, portal not yet spawned.
     pQuest->bIsNotIntroduction = 1;
     pBlock->bTombEntered = 1;
     pBlock->bTyraelPortalSpawnLock = 0;
-    CHECK(Active(MonsterUnitTyrael2));
+    CHECK(Active(MONSTERCLASS_TYRAEL));
     pBlock->bTyraelPortalSpawnLock = 1;
-    CHECK_FALSE(Active(MonsterUnitTyrael2));
+    CHECK_FALSE(Active(MONSTERCLASS_TYRAEL));
     // Post-win npcs: JustCompleted and their own step clear.
     const struct {
         int nNpc;
         eD2QuestState eStep;
     } aNpcs[] = {
-        {MonsterUnitAtma, QUESTSTATE_Step0x06},     {MonsterUnitWarrivAct2, QUESTSTATE_Step0x07},
-        {MonsterUnitDrognan, QUESTSTATE_Step0x08},  {MonsterUnitLysander, QUESTSTATE_Step0x09},
-        {MonsterUnitDeckardCain2, QUESTSTATE_Step0x10}, {MonsterUnitFara, QUESTSTATE_Step0x11},
+        {MONSTERCLASS_ATMA, QUESTSTATE_Step0x06},     {MONSTERCLASS_WARRIVACT2, QUESTSTATE_Step0x07},
+        {MONSTERCLASS_DROGNAN, QUESTSTATE_Step0x08},  {MONSTERCLASS_LYSANDER, QUESTSTATE_Step0x09},
+        {MonsterUnitDeckardCain2, QUESTSTATE_Step0x10}, {MONSTERCLASS_FARA, QUESTSTATE_Step0x11},
     };
     for (const auto & n : aNpcs) {
         CAPTURE(n.nNpc);
@@ -509,7 +509,7 @@ TEST_CASE("quests: A2Q6 active filter marks Jerhyn, Meshif, Tyrael and the post-
         Unset(pRecord, QUEST_TheSevenTombs, QUESTSTATE_JustCompleted);
     }
     Set(pRecord, QUEST_TheSevenTombs, QUESTSTATE_JustCompleted);
-    CHECK_FALSE(Active(MonsterUnitGreiz));
+    CHECK_FALSE(Active(MONSTERCLASS_GREIZ));
 }
 
 TEST_CASE("quests: A2Q6 level changes advance the state at the true tomb, Duriel's Lair and Canyon") {
@@ -579,19 +579,19 @@ TEST_CASE("quests: A2Q6 level changes advance the state at the true tomb, Duriel
     Unset(pRecord, QUEST_TheSevenTombs, QUESTSTATE_Step0x02);
     pQuest->nStateFlag = 1;
     pQuest->nStateFlagPrev = 0;
-    Level(LEVEL_TalRashasTomb3, LEVEL_DurielsLair);
+    Level(LEVEL_TalRashasTomb3, LEVEL_ID_ACT2_DURIELS_LAIR);
     CHECK(pQuest->nStateFlag == 2);
     CHECK(pQuest->nStateFlagPrev == 2);
     CHECK(Has(pRecord, QUEST_TheSevenTombs, QUESTSTATE_Step0x02));
     // prev > 1: state only.
     pQuest->nStateFlag = 0;
     pQuest->nStateFlagPrev = 4;
-    Level(LEVEL_TalRashasTomb3, LEVEL_DurielsLair);
+    Level(LEVEL_TalRashasTomb3, LEVEL_ID_ACT2_DURIELS_LAIR);
     CHECK(pQuest->nStateFlag == 2);
     CHECK(pQuest->nStateFlagPrev == 4);
     // State > 1: nothing; another level: nothing.
     pQuest->nStateFlag = 3;
-    Level(LEVEL_TalRashasTomb3, LEVEL_DurielsLair);
+    Level(LEVEL_TalRashasTomb3, LEVEL_ID_ACT2_DURIELS_LAIR);
     Level(LEVEL_TalRashasTomb3, 0x2f);
     CHECK(pQuest->nStateFlag == 3);
 }
@@ -688,31 +688,31 @@ TEST_CASE("quests: A2Q6 tomb objects take their mode from the portal and Duriel 
     A2Q6::InitFuncTombChamberObject(&tInit);
     CHECK(pBlock->bChamberObjectPresent == 1);
     CHECK(pBlock->nChamberObjectGUID == nGuid);
-    CHECK(UnitGetMode(tObj.Get()) == 2);
+    CHECK(UnitGetMode(tObj.Get()) == OBJECT_MODE_OPENED);
     pQuest->bIsNotIntroduction = 1;
     pBlock->bPortalCreated = 0;
     pBlock->bPortalCreatePending = 0;
     A2Q6::InitFuncTombChamberObject(&tInit);
-    CHECK(UnitGetMode(tObj.Get()) == 0);
+    CHECK(UnitGetMode(tObj.Get()) == OBJECT_MODE_NEUTRAL);
     pBlock->bPortalCreatePending = 1;
     A2Q6::InitFuncTombChamberObject(&tInit);
-    CHECK(UnitGetMode(tObj.Get()) == 2);
+    CHECK(UnitGetMode(tObj.Get()) == OBJECT_MODE_OPENED);
     pBlock->bPortalCreatePending = 0;
     pBlock->bPortalCreated = 1;
-    D2Common::Units::ChangeAnimMode(tObj.Get(), 0);
+    D2Common::Units::ChangeAnimMode(tObj.Get(), OBJECT_MODE_NEUTRAL);
     A2Q6::InitFuncTombChamberObject(&tInit);
-    CHECK(UnitGetMode(tObj.Get()) == 2);
+    CHECK(UnitGetMode(tObj.Get()) == OBJECT_MODE_OPENED);
 
     // InitFuncTyraelsDoor: mode 2 when closed, else nDurielState.
     pQuest->bIsNotIntroduction = 0;
     A2Q6::InitFuncTyraelsDoor(&tInit);
     CHECK(pBlock->bTyraelObjectPresent == 1);
     CHECK(pBlock->nTyraelObjectGUID == nGuid);
-    CHECK(UnitGetMode(tObj.Get()) == 2);
+    CHECK(UnitGetMode(tObj.Get()) == OBJECT_MODE_OPENED);
     pQuest->bIsNotIntroduction = 1;
     pBlock->nDurielState = 0;
     A2Q6::InitFuncTyraelsDoor(&tInit);
-    CHECK(UnitGetMode(tObj.Get()) == 0);
+    CHECK(UnitGetMode(tObj.Get()) == OBJECT_MODE_NEUTRAL);
 
     // InitFuncHoradricOrifice: resumed and no portal yet -> TimerCreatePortal armed (1 tick), mode 2.
     pBlock->nStateResumeFlag = 1;
@@ -725,15 +725,15 @@ TEST_CASE("quests: A2Q6 tomb objects take their mode from the portal and Duriel 
     REQUIRE(pGame->pQuestControl->pTimer != nullptr);
     CHECK(pGame->pQuestControl->pTimer->pfUpdate == A2Q6::TimerCreatePortal);
     CHECK(pGame->pQuestControl->pTimer->dwTimeout == 1);
-    CHECK(UnitGetMode(tObj.Get()) == 2);
+    CHECK(UnitGetMode(tObj.Get()) == OBJECT_MODE_OPENED);
     // Not resumed, no portal: untouched mode; portal created: mode 2.
     pBlock->nStateResumeFlag = 0;
-    D2Common::Units::ChangeAnimMode(tObj.Get(), 0);
+    D2Common::Units::ChangeAnimMode(tObj.Get(), OBJECT_MODE_NEUTRAL);
     A2Q6::InitFuncHoradricOrifice(&tInit);
-    CHECK(UnitGetMode(tObj.Get()) == 0);
+    CHECK(UnitGetMode(tObj.Get()) == OBJECT_MODE_NEUTRAL);
     pBlock->bPortalCreated = 1;
     A2Q6::InitFuncHoradricOrifice(&tInit);
-    CHECK(UnitGetMode(tObj.Get()) == 2);
+    CHECK(UnitGetMode(tObj.Get()) == OBJECT_MODE_OPENED);
 
     // IsPortalNotCreated: !bPortalCreated while live, 0 when closed.
     CHECK(A2Q6::IsPortalNotCreated(pGame) == 0);
@@ -748,13 +748,13 @@ TEST_CASE("quests: A2Q6 tomb objects take their mode from the portal and Duriel 
     D2ObjectOperateFnArg tOp;
     memset(&tOp, 0, sizeof(tOp));
     tOp.sArg.pGame = pGame;
-    tOp.sArg.pVictim = tObj.Get();
-    tOp.pAttacker = tPlayer.pUnit;
+    tOp.sArg.hObject = tObj.Get();
+    tOp.hPlayer = tPlayer.pUnit;
     tOp.nObjectClassId = UnitGetClass(tObj.Get());
-    const D2RoomStrc * pRoomBefore = D2Common::Units::UnitGetRoom(tPlayer.pUnit);
+    const ROOM * pRoomBefore = D2Common::Units::UnitGetRoom(tPlayer.pUnit);
     CHECK(A2Q6::OperateStairsToTombs(&tOp) == 0);
     pBlock->bPortalCreated = 1;
-    D2Common::Units::ChangeAnimMode(tObj.Get(), 0);
+    D2Common::Units::ChangeAnimMode(tObj.Get(), OBJECT_MODE_NEUTRAL);
     CHECK(A2Q6::OperateStairsToTombs(&tOp) == 0);
     CHECK(D2Common::Units::UnitGetRoom(tPlayer.pUnit) == pRoomBefore);
 }
@@ -789,20 +789,20 @@ TEST_CASE("quests: A2Q6 the portal timer opens the chamber once its objects exis
     // the portal is created, pending cleared and the timer removed.
     ScopedObject tChamber(tPlayer, 0x40);
     REQUIRE(tChamber.Get() != nullptr);
-    D2Common::Units::ChangeAnimMode(tChamber.Get(), 0);
+    D2Common::Units::ChangeAnimMode(tChamber.Get(), OBJECT_MODE_NEUTRAL);
     pBlock->nChamberObjectGUID = (int32_t)UnitGetId(tChamber.Get());
     pBlock->nStateResumeFlag = 1;
     pBlock->bPortalCreated = 0;
     CHECK(A2Q6::TimerCreatePortal(pGame, pQuest) == 1);
-    CHECK(UnitGetMode(tChamber.Get()) == 2);
+    CHECK(UnitGetMode(tChamber.Get()) == OBJECT_MODE_OPENED);
     CHECK(pBlock->bPortalCreated == 1);
     CHECK(pBlock->bPortalCreatePending == 0);
     CHECK(pBlock->bPortalTimerArmed == 0);
     pBlock->bPortalCreatePending = 1;
     pBlock->nStateResumeFlag = 0;
-    D2Common::Units::ChangeAnimMode(tChamber.Get(), 0);
+    D2Common::Units::ChangeAnimMode(tChamber.Get(), OBJECT_MODE_NEUTRAL);
     CHECK(A2Q6::TimerCreatePortal(pGame, pQuest) == 1);
-    CHECK(UnitGetMode(tChamber.Get()) == 1);
+    CHECK(UnitGetMode(tChamber.Get()) == OBJECT_MODE_OPERATING);
 }
 
 TEST_CASE("quests: A2Q6 the orifice wants the Horadric Staff and the staff opens the way") {
@@ -816,33 +816,33 @@ TEST_CASE("quests: A2Q6 the orifice wants the Horadric Staff and the staff opens
     D2BitBufferStrc * pRecord = Record(tPlayer);
     ScopedObject tOrifice(tPlayer, 0x40);
     REQUIRE(tOrifice.Get() != nullptr);
-    D2Common::Units::ChangeAnimMode(tOrifice.Get(), 0);
+    D2Common::Units::ChangeAnimMode(tOrifice.Get(), OBJECT_MODE_NEUTRAL);
     D2ObjectOperateFnArg tOp;
     memset(&tOp, 0, sizeof(tOp));
     tOp.sArg.pGame = pGame;
-    tOp.sArg.pVictim = tOrifice.Get();
-    tOp.pAttacker = tPlayer.pUnit;
+    tOp.sArg.hObject = tOrifice.Get();
+    tOp.hPlayer = tPlayer.pUnit;
     tOp.nObjectClassId = UnitGetClass(tOrifice.Get());
 
     // Without the staff: the "I can't" sound 0x13 on the player, result 1.
     tPlayer.pUnit->uSideData.pServerSide.nEventSound = 0;
     CHECK(A2Q6::OperateFuncUseHoradricOrifice(&tOp) == 1);
     CHECK(tPlayer.pUnit->uSideData.pServerSide.nEventSound == 0x13);
-    CHECK(UnitGetMode(tOrifice.Get()) == 0);
+    CHECK(UnitGetMode(tOrifice.Get()) == OBJECT_MODE_NEUTRAL);
     // With the staff: interact with the orifice, mode 1 (operating), packet 0x58 {GUID, ui 0}; result 0.
     REQUIRE(GiveQuestItem(tPlayer, "hst") != nullptr);
     tPlayer.Drain();
     CHECK(A2Q6::OperateFuncUseHoradricOrifice(&tOp) == 0);
-    CHECK(UnitGetMode(tOrifice.Get()) == 1);
+    CHECK(UnitGetMode(tOrifice.Get()) == OBJECT_MODE_OPERATING);
     const std::vector<uint8_t> aAccept = D2GamePlayersTest::FindPacket(tPlayer.Drain(), 0x58, 7);
     REQUIRE(aAccept.size() == 7);
     CHECK(D2GamePlayersTest::ReadU32(&aAccept[1]) == UnitGetId(tOrifice.Get()));
     // Operating and the player interacts with it: interaction cleared, mode 2.
     CHECK(A2Q6::OperateFuncUseHoradricOrifice(&tOp) == 0);
-    CHECK(UnitGetMode(tOrifice.Get()) == 2);
+    CHECK(UnitGetMode(tOrifice.Get()) == OBJECT_MODE_OPENED);
     // Any other mode: 0, untouched.
     CHECK(A2Q6::OperateFuncUseHoradricOrifice(&tOp) == 0);
-    CHECK(UnitGetMode(tOrifice.Get()) == 2);
+    CHECK(UnitGetMode(tOrifice.Get()) == OBJECT_MODE_OPENED);
 
     // OnStaffUsedInOrifice: Horadric Staff Completed + JustCompleted, the staff taken, event 3, and the
     // portal timer armed with (missiles row 0x152 Range - 0x4b) / 0x14 ticks; the orifice goes to mode 1.
@@ -863,7 +863,7 @@ TEST_CASE("quests: A2Q6 the orifice wants the Horadric Staff and the staff opens
     REQUIRE(pGame->pQuestControl->pTimer != nullptr);
     CHECK(pGame->pQuestControl->pTimer->pfUpdate == A2Q6::TimerCreatePortal);
     CHECK(pGame->pQuestControl->pTimer->dwTimeout == (pMissile->Range - 0x4b) / 0x14);
-    CHECK(UnitGetMode(tOrifice.Get()) == 1);
+    CHECK(UnitGetMode(tOrifice.Get()) == OBJECT_MODE_OPERATING);
     // Armed already: no second timer.
     D2QuestTimerStrc * pHead = pGame->pQuestControl->pTimer;
     A2Q6::OnStaffUsedInOrifice(pGame, tPlayer.pUnit, tOrifice.Get());

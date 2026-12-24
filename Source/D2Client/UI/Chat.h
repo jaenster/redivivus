@@ -15,7 +15,7 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Forward declarations
-struct D2UIMouseMsgStrc;
+struct PARAMS;
 
 // Data types
 #ifndef _WIN32  // provided by the Win32 SDK / CRT on Windows
@@ -69,7 +69,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2ChatCommandStrc {
     /* 0x00 */ char * pszCommand; // command text, e.g. "/players"
     /* 0x04 */ short nCommandType; // 3 = whole-line match, otherwise prefix match; low byte is the value returned through pbCommandType
     /* 0x06 */ int bTakesParameter; // non-zero: tokenize a parameter after the command
-    /* 0x0A */ int bAllowedInSinglePlayer; // zero: skipped unless the game type is not GAMETYPE_SINGLEPLAYER
+    /* 0x0A */ int bAllowedInSinglePlayer; // zero: skipped unless the game type is not GT_SINGLE_PLAYER
 }; D2_PACKED_END
 
 #endif // D2_DEFINED_D2ChatCommandStrc
@@ -115,9 +115,9 @@ namespace D2Client::UI::Chat {
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
 void __stdcall InitEmpty();
 // @sourcefile .\UI\chat.cpp
-void __stdcall InputHandleIMENotify(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InputHandleIMENotify(struct PARAMS * pMsg);
 uint8_t __stdcall CheckIMELanguage();
-void __stdcall ResetIMEState(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall ResetIMEState(struct PARAMS * pMsg);
 void __stdcall InitIME();
 // @sourcefile .\UI\chat.cpp
 void __stdcall ShutdownIME();
@@ -129,14 +129,14 @@ void __stdcall DrawChatInput();
 void __stdcall RestoreFromHistory();
 void __stdcall ScrollHistory(int32_t nDirection);
 BOOL __stdcall ParseCommand(char * * ppszText, uint8_t * pbCommandType, char * szOutParam);
-void __stdcall CheckChatboxBounds(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall InputHandleChatScroll(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall CheckChatboxBounds(struct PARAMS * pMsg);
+void __stdcall InputHandleChatScroll(struct PARAMS * pMsg);
 bool __fastcall IsWideStringASCII(uint16_t * wszText);
 void __stdcall InitHistoryIndices();
 void __stdcall ClearInput();
 // Routes incoming BNet chat packet by type - handles whispers, emotes, broadcasts, system messages
 BOOL __stdcall ProcessBattleNetMessage();
-void __stdcall InputHandleChatCharInput(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InputHandleChatCharInput(struct PARAMS * pMsg);
 void StaticInitGwszChatInputText();
 void StaticInitGaChatHistoryBuffer();
 void StaticInitGwcIMECompositionString();

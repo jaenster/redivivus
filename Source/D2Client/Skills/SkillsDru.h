@@ -15,7 +15,7 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Forward declarations
-struct D2UnitStrc;
+struct UNIT;
 typedef uint32_t eD2Skills;
 typedef uint32_t eMissilesId;
 
@@ -24,12 +24,12 @@ namespace D2Client::SKILLS::SkillsDru {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
-BOOL __fastcall CltStFuncAddAuraToggleOverlay(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
+BOOL __fastcall CltStFuncAddAuraToggleOverlay(struct UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
 // Client-side helper for Druid shapeshifted melee skills: spawns nNumMissiles linear-path missiles of eMissileId at the owner's position toward cursor coordinates. If bSpawnLeadMissile is set, first spawns an extra lead missile and decrements the remaining count. Applies nAnimSpeed animation speed override and optional flags0x40 clear (bClearPathFlag0x40). Returns 1 on success, 0 if coords unavailable.
-BOOL __fastcall CltCreateElementalMissiles(struct D2UnitStrc * pUnit, int32_t nNumMissiles, eMissilesId eMissileId, eD2Skills eSkill, int32_t nSkillLevel, int32_t nAnimSpeed, int32_t bSpawnLeadMissile, int32_t bClearPathFlag0x40);
-BOOL __fastcall CltDoFuncDruFirestorm(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
-BOOL __fastcall CltDoFuncDruTwister(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
-BOOL __fastcall CltDoFuncDruTornado(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
+BOOL __fastcall CltCreateElementalMissiles(struct UNIT * pUnit, int32_t nNumMissiles, eMissilesId eMissileId, eD2Skills eSkill, int32_t nSkillLevel, int32_t nAnimSpeed, int32_t bSpawnLeadMissile, int32_t bClearPathFlag0x40);
+BOOL __fastcall CltDoFuncDruFirestorm(struct UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
+BOOL __fastcall CltDoFuncDruTwister(struct UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
+BOOL __fastcall CltDoFuncDruTornado(struct UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
 #endif // D2_MODULE_D2Client
 
 } // namespace D2Client::SKILLS::SkillsDru

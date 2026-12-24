@@ -32,7 +32,7 @@ TEST_CASE("quests: A3Q2 the eye with the other three relics held shows display 7
     REQUIRE(GiveQuestItem(tPlayer, kFlail));
     REQUIRE(GiveQuestItem(tPlayer, kBrain));
     REQUIRE(GiveQuestItem(tPlayer, kHeart));
-    D2UnitStrc * pEye = GiveQuestItem(tPlayer, kEye);
+    UNIT * pEye = GiveQuestItem(tPlayer, kEye);
     REQUIRE(pEye);
     D2QuestArgStrc tArg = MakeArg(pGame, 4, tPlayer.pUnit, pEye);
     tPlayer.Drain();

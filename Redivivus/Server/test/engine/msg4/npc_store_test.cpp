@@ -20,16 +20,16 @@ namespace NPC = D2Game::UNIT::SUNITNPC;
 namespace Proxy = D2Game::UNIT::sunitproxy;
 namespace It = d2game_items;
 
-std::vector<D2UnitStrc *> Stock(D2UnitStrc * pNpc) {
-    std::vector<D2UnitStrc *> a;
-    for (D2UnitStrc * p = Inv::GetFirstItem(pNpc->pInventory); p; p = Inv::GetNextItem(p)) {
+std::vector<UNIT *> Stock(UNIT * pNpc) {
+    std::vector<UNIT *> a;
+    for (UNIT * p = Inv::GetFirstItem(pNpc->pInventory); p; p = Inv::GetNextItem(p)) {
         a.push_back(p);
     }
     return a;
 }
 
-bool Holds(D2UnitStrc * pNpc, D2UnitStrc * pItem) {
-    const std::vector<D2UnitStrc *> a = Stock(pNpc);
+bool Holds(UNIT * pNpc, UNIT * pItem) {
+    const std::vector<UNIT *> a = Stock(pNpc);
     return std::find(a.begin(), a.end(), pItem) != a.end();
 }
 
@@ -48,7 +48,7 @@ struct Vendor {
             tNpc.Close(tPlayer.pUnit);
         }
     }
-    D2UnitStrc * Unit() const { return tNpc.pNpc; }
+    UNIT * Unit() const { return tNpc.pNpc; }
 };
 
 }  // namespace msg4_store
@@ -61,12 +61,12 @@ TEST_CASE("msg4: a vendor's trade screen shows identified items only") {
     REQUIRE(tPlayer.Ok());
     Vendor v(tPlayer, It::kCharsi, 1);
     REQUIRE(v.Unit() != nullptr);
-    D2UnitStrc * pItem = It::NewItem("ssd", QUALITY_MAGIC);
+    UNIT * pItem = It::NewItem("ssd", QUALITY_MAGIC);
     REQUIRE(pItem != nullptr);
-    // Not gambling (the trade menu cleared bGambling): the item must carry ITEMFLAG_IDENTIFIED.
-    CItems::EditItemDataItemFlag(pItem, ITEMFLAG_IDENTIFIED, 1);
+    // Not gambling (the trade menu cleared bGambling): the item must carry ITEM_FLAG_IDENTIFIED.
+    CItems::EditItemDataItemFlag(pItem, ITEM_FLAG_IDENTIFIED, 1);
     CHECK(NPC::OpenTradeScreen(tPlayer.pGame, tPlayer.pUnit, v.Unit(), pItem, 0) == 1);
-    CItems::EditItemDataItemFlag(pItem, ITEMFLAG_IDENTIFIED, 0);
+    CItems::EditItemDataItemFlag(pItem, ITEM_FLAG_IDENTIFIED, 0);
     CHECK(NPC::OpenTradeScreen(tPlayer.pGame, tPlayer.pUnit, v.Unit(), pItem, 0) == 0);
     It::FreeItem(pItem);
 }
@@ -75,19 +75,19 @@ TEST_CASE("msg4: a gamble screen shows only the player's own gamble items") {
     ENGINE_TEST_REQUIRE_DATA();
     TestPlayer tPlayer(0, "Msg4Store2");
     REQUIRE(tPlayer.Ok());
-    StatsEx::SetUnitStat(tPlayer.pUnit, UNITSTAT_level, 30, 0);
+    StatsEx::SetUnitStat(tPlayer.pUnit, STATS_LEVEL, 30, 0);
     Vendor v(tPlayer, It::kGheed, 2);
     REQUIRE(v.Unit() != nullptr);
     D2InventoryStrc * pProxy = Proxy::GetPlayerProxyInventory(tPlayer.pGame, tPlayer.pUnit, v.Unit());
     REQUIRE(pProxy != nullptr);
-    D2UnitStrc * pGamble = Inv::GetFirstItem(pProxy);
+    UNIT * pGamble = Inv::GetFirstItem(pProxy);
     REQUIRE(pGamble != nullptr);
     // Gambling: an item of the player's proxy inventory passes with index 0; any other fails, even
     // identified; index 1 skips the proxy walk and passes.
     CHECK(NPC::OpenTradeScreen(tPlayer.pGame, tPlayer.pUnit, v.Unit(), Inv::GetCarriedItem(pGamble), 0) == 1);
-    D2UnitStrc * pOther = It::NewItem("ssd");
+    UNIT * pOther = It::NewItem("ssd");
     REQUIRE(pOther != nullptr);
-    CItems::EditItemDataItemFlag(pOther, ITEMFLAG_IDENTIFIED, 1);
+    CItems::EditItemDataItemFlag(pOther, ITEM_FLAG_IDENTIFIED, 1);
     CHECK(NPC::OpenTradeScreen(tPlayer.pGame, tPlayer.pUnit, v.Unit(), pOther, 0) == 0);
     CHECK(NPC::OpenTradeScreen(tPlayer.pGame, tPlayer.pUnit, v.Unit(), pOther, 1) == 1);
     It::FreeItem(pOther);
@@ -97,23 +97,23 @@ TEST_CASE("msg4: 0x37 identifies the gambled item the player was shown and nothi
     ENGINE_TEST_REQUIRE_DATA();
     TestPlayer tPlayer(0, "Msg4Store3");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pItem = It::NewItem("rin", QUALITY_MAGIC);
+    UNIT * pItem = It::NewItem("rin", QUALITY_MAGIC);
     REQUIRE(pItem != nullptr);
-    CItems::EditItemDataItemFlag(pItem, ITEMFLAG_IDENTIFIED, 0);
-    D2UnitDataPlayerStrc * pData = D2Common::Units::GetPlayerData(tPlayer.pUnit);
+    CItems::EditItemDataItemFlag(pItem, ITEM_FLAG_IDENTIFIED, 0);
+    D2UnitDataPlayerStrc * pData = D2Common::Units::UnitGetPlayerInfo(tPlayer.pUnit);
     const uint32_t nSaved = pData->nInteractedNPCsRelated;
     // [op][item guid]: an unknown item is bad data, a known one the player was not given bad params.
     pData->nInteractedNPCsRelated = 0;
     CHECK(Send(tPlayer, Pkt(0x37).U32(0x7fffff00)) == kBadData);
     CHECK(Send(tPlayer, Pkt(0x37).U32(UnitGetId(pItem))) == kBadParams);
-    CHECK(CItems::CheckItemFlag(pItem, ITEMFLAG_IDENTIFIED, __LINE__, (char *)__FILE__) == 0);
+    CHECK(CItems::CheckItemFlag(pItem, ITEM_FLAG_IDENTIFIED, __LINE__, (char *)__FILE__) == 0);
     // The item BuyItem recorded (nInteractedNPCsRelated): CheckCanIdentify identifies it.
     pData->nInteractedNPCsRelated = UnitGetId(pItem);
     CHECK(Send(tPlayer, Pkt(0x37).U32(UnitGetId(pItem))) == kOk);
-    CHECK(CItems::CheckItemFlag(pItem, ITEMFLAG_IDENTIFIED, __LINE__, (char *)__FILE__) != 0);
+    CHECK(CItems::CheckItemFlag(pItem, ITEM_FLAG_IDENTIFIED, __LINE__, (char *)__FILE__) != 0);
     // Identified already: the second confirm leaves it so.
     CHECK(Send(tPlayer, Pkt(0x37).U32(UnitGetId(pItem))) == kOk);
-    CHECK(CItems::CheckItemFlag(pItem, ITEMFLAG_IDENTIFIED, __LINE__, (char *)__FILE__) != 0);
+    CHECK(CItems::CheckItemFlag(pItem, ITEM_FLAG_IDENTIFIED, __LINE__, (char *)__FILE__) != 0);
     // Wrong size: bad params.
     CHECK(Send(tPlayer, Pkt(0x37)) == kBadParams);
     pData->nInteractedNPCsRelated = nSaved;
@@ -126,13 +126,13 @@ TEST_CASE("msg4: GetBuyableStackSize finds the first store item of a class") {
     REQUIRE(tPlayer.Ok());
     Vendor v(tPlayer, It::kCharsi, 1);
     REQUIRE(v.Unit() != nullptr);
-    const std::vector<D2UnitStrc *> aStock = Stock(v.Unit());
+    const std::vector<UNIT *> aStock = Stock(v.Unit());
     REQUIRE(!aStock.empty());
-    D2UnitStrc * pLast = aStock.back();
+    UNIT * pLast = aStock.back();
     const int32_t nClass = pLast->nClassId;
     // The first of the inventory order with the class and without unit flag-ex bit 4.
-    D2UnitStrc * pFirst = nullptr;
-    for (D2UnitStrc * p : aStock) {
+    UNIT * pFirst = nullptr;
+    for (UNIT * p : aStock) {
         if (p->nClassId == nClass) {
             pFirst = p;
             break;
@@ -144,14 +144,14 @@ TEST_CASE("msg4: GetBuyableStackSize finds the first store item of a class") {
     CHECK(NPC::GetBuyableStackSize(v.Unit(), nClass) == pFirst);
     // Flag-ex bit 4 set on it: it is skipped.
     pFirst->eUnitFlagsEx |= 0x10u;
-    D2UnitStrc * pNext = NPC::GetBuyableStackSize(v.Unit(), nClass);
+    UNIT * pNext = NPC::GetBuyableStackSize(v.Unit(), nClass);
     CHECK(pNext != pFirst);
     CHECK((pNext == nullptr || pNext->nClassId == nClass));
     pFirst->eUnitFlagsEx = nFlags;
     // A class no store holds: none.
     CHECK(NPC::GetBuyableStackSize(v.Unit(), -2) == nullptr);
     // A unit without an inventory: none.
-    D2UnitStrc * pLoose = It::NewItem("hp1");
+    UNIT * pLoose = It::NewItem("hp1");
     REQUIRE(pLoose != nullptr);
     if (pLoose->pInventory == nullptr) {
         CHECK(NPC::GetBuyableStackSize(pLoose, nClass) == nullptr);
@@ -165,22 +165,22 @@ TEST_CASE("msg4: RemoveStoreItem frees an item at once or queues its delete") {
     REQUIRE(tPlayer.Ok());
     Vendor v(tPlayer, It::kCharsi, 1);
     REQUIRE(v.Unit() != nullptr);
-    std::vector<D2UnitStrc *> aStock = Stock(v.Unit());
+    std::vector<UNIT *> aStock = Stock(v.Unit());
     REQUIRE(aStock.size() >= 2);
     // Without the queue: taken off the shelf and freed (gone from the unit table).
-    D2UnitStrc * pFreed = aStock[0];
+    UNIT * pFreed = aStock[0];
     const uint32_t nFreed = UnitGetId(pFreed);
     NPC::RemoveStoreItem(v.Unit(), pFreed, tPlayer.pGame, 0);
     CHECK(D2Game::UNIT::SUnit::FindUnitFromTable(tPlayer.pGame, UNIT_ITEM, nFreed) == nullptr);
     CHECK(!Holds(v.Unit(), pFreed));
     // Queued: off the shelf, marked ITEMCMD_DELETE and UNITFLAGEX_ITEMINIT for the frame's
     // inventory pass, which then deletes it.
-    D2UnitStrc * pQueued = aStock[1];
+    UNIT * pQueued = aStock[1];
     const uint32_t nQueued = UnitGetId(pQueued);
     NPC::RemoveStoreItem(v.Unit(), pQueued, tPlayer.pGame, 1);
     CHECK(!Holds(v.Unit(), pQueued));
     CHECK((pQueued->eUnitFlagsEx & UNITFLAGEX_ITEMINIT) != 0);
-    CHECK(CItems::CheckItemDataD2ItemCmd(pQueued, ITEMCMD_DELETE) != 0);
+    CHECK(CItems::ITEMSDataTestCmdFlags(pQueued, ITEMCMD_DELETE) != 0);
     EngineTest::SettleItemCommands(tPlayer.pGame, v.Unit());
     CHECK(D2Game::UNIT::SUnit::FindUnitFromTable(tPlayer.pGame, UNIT_ITEM, nQueued) == nullptr);
 }
@@ -229,7 +229,7 @@ TEST_CASE("msg4: HandleResurrect leaves a vendor with an AI sub alone") {
     REQUIRE(v.Unit() != nullptr);
     D2GameNpcStrc * pData = v.tNpc.Data();
     REQUIRE(pData != nullptr);
-    const std::vector<D2UnitStrc *> aBefore = Stock(v.Unit());
+    const std::vector<UNIT *> aBefore = Stock(v.Unit());
     REQUIRE(!aBefore.empty());
     // OnInteractHeal stores the visited NPC's GUID (gnMonsterSpawnTotalCount), -1 without one;
     // Charsi is no healer, so the visit only names her. An unknown GUID: nothing happens.

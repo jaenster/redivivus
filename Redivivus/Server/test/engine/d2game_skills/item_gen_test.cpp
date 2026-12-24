@@ -18,7 +18,7 @@ namespace {
 const char * const kBases[] = {"hax", "lsd", "sbw", "cap", "rin", "amu", "sst", "wnd", "ob1", "gth", "jav", "ktr"};
 constexpr int kSeeds = 12;
 
-D2UnitStrc * Roll(const char * szCode, eD2ItemQuality eQuality, int32_t nLevel, int nSeed) {
+UNIT * Roll(const char * szCode, eD2ItemQuality eQuality, int32_t nLevel, int nSeed) {
     const int32_t nClassId = d2game_items::ClassIdOf(szCode);
     if (nClassId < 0) {
         return nullptr;
@@ -47,7 +47,7 @@ TEST_CASE("skills: forced magic items carry an affix and rares a rare name") {
         for (int nSeed = 0; nSeed < kSeeds; nSeed++) {
             CAPTURE(szCode);
             CAPTURE(nSeed);
-            D2UnitStrc * pItem = Roll(szCode, QUALITY_MAGIC, 40, nSeed);
+            UNIT * pItem = Roll(szCode, QUALITY_MAGIC, 40, nSeed);
             REQUIRE(pItem != nullptr);
             CHECK(D2Common::ITEMS::Items::GetItemQuality(pItem) == QUALITY_MAGIC);
             // A magic item has a prefix, a suffix or both (RollingItem).
@@ -85,7 +85,7 @@ TEST_CASE("skills: forced set and unique items point at a row of their table") {
         for (int nSeed = 0; nSeed < kSeeds; nSeed++) {
             CAPTURE(szCode);
             CAPTURE(nSeed);
-            D2UnitStrc * pItem = Roll(szCode, QUALITY_SET, 85, nSeed);
+            UNIT * pItem = Roll(szCode, QUALITY_SET, 85, nSeed);
             REQUIRE(pItem != nullptr);
             if (D2Common::ITEMS::Items::GetItemQuality(pItem) == QUALITY_SET) {
                 CHECK(D2Common::ITEMS::Items::GetSetItemsLine(pItem) != nullptr);
@@ -113,7 +113,7 @@ TEST_CASE("skills: forced crude and superior items take their quality and a low-
         for (int nSeed = 0; nSeed < kSeeds; nSeed++) {
             CAPTURE(szCode);
             CAPTURE(nSeed);
-            D2UnitStrc * pItem = Roll(szCode, QUALITY_LOW, 10, nSeed);
+            UNIT * pItem = Roll(szCode, QUALITY_LOW, 10, nSeed);
             REQUIRE(pItem != nullptr);
             CHECK(D2Common::ITEMS::Items::GetItemQuality(pItem) == QUALITY_LOW);
             // A low-quality item names its lowqualityitems.txt row (Crude, Cracked, Damaged, Low

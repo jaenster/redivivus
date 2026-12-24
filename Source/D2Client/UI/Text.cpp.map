@@ -290,7 +290,7 @@
       "dh": "22a390d9",
       "paramStorage": [
         [
-          "pList",
+          "pGlobalMessageList",
           "Stack[0x4]:4"
         ]
       ]
@@ -462,7 +462,7 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "635205b4",
       "paramStorage": [
@@ -486,7 +486,7 @@
         "SetNpcMenuSelection"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "21040835",
       "paramStorage": [
@@ -1078,7 +1078,7 @@
         "UnitGetFromId"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "12d3b7c5"
     },
@@ -1109,7 +1109,7 @@
       "usedTypes": [
         "D2SCmdSystemMsgStrc",
         "D2RosterStrc",
-        "D2UnitStrc",
+        "UNIT",
         "WCHAR",
         "int32_t",
         "uint16_t",
@@ -1166,9 +1166,9 @@
         "D2MonStatsTxt",
         "D2ObjectsTxt",
         "D2SCmdSystemMsgStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SuperUniquesTxt",
-        "D2UnitStrc",
+        "UNIT",
         "WCHAR",
         "int32_t",
         "uint16_t",
@@ -1231,7 +1231,7 @@
       ],
       "usedTypes": [
         "D2HoverTextStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t",
         "uint8_t"
       ],
@@ -1287,7 +1287,7 @@
         "CloseScrollOfWhatever"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "IgnoreList",
         "MessageStrc",
         "WCHAR",
@@ -1320,7 +1320,7 @@
       ],
       "usedTypes": [
         "D2SCmdChatEndStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "8d4ddb9d",
       "paramStorage": [
@@ -1452,7 +1452,7 @@
       ],
       "usedTypes": [
         "D2GfxDataStrc",
-        "D2UnitStrc",
+        "UNIT",
         "DRAWMODE",
         "int32_t",
         "uint16_t",
@@ -1499,7 +1499,7 @@
         "FreeScrollDC6Images"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "0b8daf29",
       "paramStorage": [
@@ -1527,7 +1527,7 @@
         "UIResetInputState"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "8b6c779b",
       "paramStorage": [
@@ -1611,7 +1611,7 @@
       ],
       "usedTypes": [
         "D2ItemsTxt",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "b7fe7dbb",
       "paramStorage": [
@@ -1755,7 +1755,7 @@
         "sSetUnitHoverText"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "e2ecefaa",
@@ -2000,7 +2000,7 @@
         "D2HoverTextStrc",
         "D2TextBoxStrc",
         "D2TextLineStrc",
-        "D2UnitStrc",
+        "UNIT",
         "RECT",
         "WCHAR",
         "int32_t",
@@ -2052,7 +2052,7 @@
         "sConvertCharToWideWithLanguage"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "POINT",
         "WCHAR",
         "uint32_t",
@@ -2090,7 +2090,7 @@
       ],
       "usedTypes": [
         "D2HoverTextStrc",
-        "D2UnitStrc",
+        "UNIT",
         "POINT",
         "WCHAR",
         "uint32_t"
@@ -2140,8 +2140,8 @@
         "DrawBackground"
       ],
       "usedTypes": [
-        "D2GameViewStrc",
-        "D2UnitStrc",
+        "TVIEWDATA",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -2192,10 +2192,10 @@
       ],
       "usedTypes": [
         "D2TextBoxStrc",
-        "D2UnitStrc",
+        "UNIT",
         "RECT",
         "WCHAR",
-        "eD2Sounds",
+        "ESOUND",
         "int32_t",
         "uint16_t"
       ],
@@ -2246,10 +2246,10 @@
         "SoundPlaySound"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "RECT",
         "WCHAR",
-        "eD2Sounds",
+        "ESOUND",
         "int32_t",
         "uint16_t"
       ],
@@ -2332,7 +2332,7 @@
       "usedTypes": [
         "D2SCmdPresetTalkStrc",
         "D2HoverTextStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "8658d31a",
       "paramStorage": [
@@ -2385,7 +2385,7 @@
         "HandleEscapeKey"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "c77a1deb",
       "paramStorage": [
@@ -2413,8 +2413,8 @@
         "InputTextDismiss"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
-        "D2UnitStrc"
+        "PARAMS",
+        "UNIT"
       ],
       "dh": "c568dea2",
       "paramStorage": [
@@ -2441,7 +2441,7 @@
         "InputTextDismiss"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "uint16_t",
         "uint32_t"
       ],
@@ -2468,7 +2468,7 @@
         "InputTextKeyHandler"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "6756e09d",
       "paramStorage": [

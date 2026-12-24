@@ -61,25 +61,25 @@ static inline D3DFloorCacheNodeStrc* __fastcall PopUsedHead(D3DFloorCacheStrc * 
 
 int __fastcall Init(D3DFloorCacheStrc * pCache, int nBaseMemoryUsed, int nAvailableMemory, uint32_t dwTextureSize) {
     D3DFloorCacheNodeStrc* pCurrentNode;
-    pCache->nMaxNodes = (uint32_t)(nAvailableMemory - nBaseMemoryUsed) / dwTextureSize;
-    pCache->nMaxNodes = pCache->nMaxNodes < 0x400 ? pCache->nMaxNodes : 0x400;
-    int nSize = pCache->nMaxNodes * sizeof(D3DFloorCacheNodeStrc);
-    pCache->pNodeBuffer = (D3DFloorCacheNodeStrc*)D2_ALLOC_AT(nSize, ".\\Src\\d3dFloorCache.cpp", 0x2d);
-    if (!pCache->pNodeBuffer) {
+    pCache->nMaxNumItems = (uint32_t)(nAvailableMemory - nBaseMemoryUsed) / dwTextureSize;
+    pCache->nMaxNumItems = pCache->nMaxNumItems < 0x400 ? pCache->nMaxNumItems : 0x400;
+    int nSize = pCache->nMaxNumItems * sizeof(D3DFloorCacheNodeStrc);
+    pCache->tItems = (D3DFloorCacheNodeStrc*)D2_ALLOC_AT(nSize, ".\\Src\\d3dFloorCache.cpp", 0x2d);
+    if (!pCache->tItems) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2e);
       exit(-1);
     }
 
-    memset(pCache->pNodeBuffer, 0, nSize);
-    for (int nNodeIndex = 0; nNodeIndex <= pCache->nMaxNodes - 1; nNodeIndex++) {
+    memset(pCache->tItems, 0, nSize);
+    for (int nNodeIndex = 0; nNodeIndex <= pCache->nMaxNumItems - 1; nNodeIndex++) {
       BOOL bSurfaceCreated;
-      pCurrentNode = &pCache->pNodeBuffer[nNodeIndex];
+      pCurrentNode = &pCache->tItems[nNodeIndex];
       pCurrentNode->nIndex = nNodeIndex;
-      if (nNodeIndex < pCache->nMaxNodes - 1) {
-        pCurrentNode->pNext = &pCache->pNodeBuffer[nNodeIndex + 1];
+      if (nNodeIndex < pCache->nMaxNumItems - 1) {
+        pCurrentNode->pNext = &pCache->tItems[nNodeIndex + 1];
       }
       if (nNodeIndex > 0) {
-        pCurrentNode->pPrev = &pCache->pNodeBuffer[nNodeIndex - 1];
+        pCurrentNode->pPrev = &pCache->tItems[nNodeIndex - 1];
       }
 
       bSurfaceCreated = Renderer::CreateSurfaceWithTexture(&pCurrentNode->pSurface, (void**)&pCurrentNode->pTexture, gnD3DTextureCacheBlockSize, gnD3DTextureCacheCount);
@@ -88,7 +88,7 @@ int __fastcall Init(D3DFloorCacheStrc * pCache, int nBaseMemoryUsed, int nAvaila
           pCurrentNode->pPrev->pNext = 0;
         }
 
-        pCache->nMaxNodes = nNodeIndex;
+        pCache->nMaxNumItems = nNodeIndex;
         if (!nNodeIndex) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x49);
           exit(-1);
@@ -98,12 +98,12 @@ int __fastcall Init(D3DFloorCacheStrc * pCache, int nBaseMemoryUsed, int nAvaila
       }
     }
 
-    pCache->nUsedCount = 0;
+    pCache->nNumItems = 0;
     pCache->pUsedHead = 0;
     pCache->pUsedTail = 0;
-    pCache->pFreeHead = pCache->pNodeBuffer;
-    pCache->pFreeTail = pCache->pNodeBuffer + (pCache->nMaxNodes - 1);
-    return pCache->nMaxNodes * dwTextureSize + nBaseMemoryUsed;
+    pCache->pFreeHead = pCache->tItems;
+    pCache->pFreeTail = pCache->tItems + (pCache->nMaxNumItems - 1);
+    return pCache->nMaxNumItems * dwTextureSize + nBaseMemoryUsed;
 }
 
 void __fastcall SetPalette(D3DFloorCacheStrc * pCache, void * pPalette) {
@@ -111,8 +111,8 @@ void __fastcall SetPalette(D3DFloorCacheStrc * pCache, void * pPalette) {
       return;
     }
 
-    for (int nNodeIndex = 0; nNodeIndex < pCache->nMaxNodes - 1; nNodeIndex++) {
-      D3DFloorCacheNodeStrc* pNode = &pCache->pNodeBuffer[nNodeIndex];
+    for (int nNodeIndex = 0; nNodeIndex < pCache->nMaxNumItems - 1; nNodeIndex++) {
+      D3DFloorCacheNodeStrc* pNode = &pCache->tItems[nNodeIndex];
       if (pNode->pSurface) {
         DWORD nResult = pNode->pSurface->SetPalette((IDirectDrawPalette*)pPalette);
         if (nResult) {
@@ -173,7 +173,7 @@ D3DFloorCacheNodeStrc * __fastcall RemoveNodeByIndex(D3DFloorCacheStrc * pCache,
       return nullptr;
     }
 
-    D3DFloorCacheNodeStrc* pTargetNode = pCache->pNodeBuffer + nIndex;
+    D3DFloorCacheNodeStrc* pTargetNode = pCache->tItems + nIndex;
     if (pTargetNode == pUsedHead) {
       pNextNode = pUsedHead->pNext;
       pCache->pUsedHead = pNextNode;
@@ -203,7 +203,7 @@ D3DFloorCacheNodeStrc * __fastcall RemoveNodeByIndex(D3DFloorCacheStrc * pCache,
 }
 
 static int __stdcall AllocNodeFromFreeList(D3DFloorCacheStrc * pCache) {
-    if (pCache->nUsedCount == pCache->nMaxNodes) {
+    if (pCache->nNumItems == pCache->nMaxNumItems) {
       return 0;
     }
 
@@ -224,12 +224,12 @@ static int __stdcall AllocNodeFromFreeList(D3DFloorCacheStrc * pCache) {
       pNode->pPrev = 0;
     }
     if (!pCache->pUsedHead) {
-      pCache->nUsedCount++;
+      pCache->nNumItems++;
       pCache->pUsedHead = pNode;
     } else {
       pCache->pUsedTail->pNext = pNode;
       pNode->pPrev = pCache->pUsedTail;
-      pCache->nUsedCount++;
+      pCache->nNumItems++;
     }
 
     pCache->pUsedTail = pNode;
@@ -242,13 +242,13 @@ static int __stdcall AllocNodeFromFreeList(D3DFloorCacheStrc * pCache) {
 // Provenance: 1.14d asm 006bb2d0; Direct3D twin of PromoteNodeToMRU (0050f670).
 void __fastcall PromoteNodeToMRU(D3DFloorCacheStrc * pCache, int nIndex) {
     D3DFloorCacheNodeStrc* pNode;
-    if (pCache->nUsedCount <= 1) {
+    if (pCache->nNumItems <= 1) {
       return;
     }
     if (!nIndex) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 199);
       exit(-1);
-    } else if (nIndex > pCache->nMaxNodes) {
+    } else if (nIndex > pCache->nMaxNumItems) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 200);
       exit(-1);
     } else {
@@ -263,18 +263,18 @@ void __fastcall PromoteNodeToMRU(D3DFloorCacheStrc * pCache, int nIndex) {
     }
 }
 
-// Evicts the least-recently-used node of a D3D floor-texture cache: unlinks the head of the used list, clears its tile's nTextureCacheIndex, appends it to the free list. D3D twin of EvictLRU (0050f6d0) without the null-tile halt.
+// Evicts the least-recently-used node of a D3D floor-texture cache: unlinks the head of the used list, clears its tile's sCacheIndex, appends it to the free list. D3D twin of EvictLRU (0050f6d0) without the null-tile halt.
 // Provenance: 1.14d asm 006bb330..006bb38a; no references (EnsureAvailableNode inlines the same body).
 inline void __fastcall EvictLRU(D3DFloorCacheStrc * pCache) {
     D3DFloorCacheNodeStrc* pEvictNode;
-    if (!pCache->nUsedCount) {
+    if (!pCache->nNumItems) {
       return;
     }
 
     pEvictNode = PopUsedHead(pCache);
     if (pEvictNode) {
       if (pEvictNode->pTile) {
-        pEvictNode->pTile->nTextureCacheIndex = 0;
+        pEvictNode->pTile->sCacheIndex = 0;
         pEvictNode->pTile = 0;
       }
       if (!pCache->pFreeHead) {
@@ -287,27 +287,27 @@ inline void __fastcall EvictLRU(D3DFloorCacheStrc * pCache) {
       pCache->pFreeTail = pEvictNode;
     }
 
-    pCache->nUsedCount--;
+    pCache->nNumItems--;
 }
 
 // Removes the floor-cache node at 0-based nTileIndex (RemoveNodeByIndex), clears its tile's
-// nTextureCacheIndex (word [pTile+0x42]) and detaches the tile when one is attached, then appends the node
+// sCacheIndex (word [pTile+0x42]) and detaches the tile when one is attached, then appends the node
 // to the free list and decrements nUsedCount. No-op when the cache is empty.
 // Provenance: 1.14d asm 006bb390; Direct3D twin of InvalidateByIndex (0050f750) without its null-tile
 // halt.
 void __fastcall InvalidateByIndex(D3DFloorCacheStrc * pCache, int nTileIndex) {
-    if (!pCache->nUsedCount) {
+    if (!pCache->nNumItems) {
       return;
     }
 
     D3DFloorCacheNodeStrc* pNode = RemoveNodeByIndex(pCache, nTileIndex);
     if (pNode) {
       if (pNode->pTile) {
-        pNode->pTile->nTextureCacheIndex = 0;
+        pNode->pTile->sCacheIndex = 0;
         pNode->pTile = 0;
       }
       if (!pCache->pFreeHead) {
-        pCache->nUsedCount--;
+        pCache->nNumItems--;
         pCache->pFreeHead = pNode;
         pCache->pFreeTail = pNode;
         return;
@@ -318,7 +318,7 @@ void __fastcall InvalidateByIndex(D3DFloorCacheStrc * pCache, int nTileIndex) {
       pCache->pFreeTail = pNode;
     }
 
-    pCache->nUsedCount--;
+    pCache->nNumItems--;
 }
 
 // @sourcefile .\Src\d3dFloorCache.cpp
@@ -331,14 +331,14 @@ void __fastcall Free(D3DFloorCacheStrc * pCache, BOOL bInvalidateAll) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x60);
       exit(-1);
     }
-    if (!pCache->pNodeBuffer) {
-      if (pCache->nUsedCount) {
+    if (!pCache->tItems) {
+      if (pCache->nNumItems) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 99);
         exit(-1);
       }
     } else {
-      for (nNodeIndex = 0; nNodeIndex <= pCache->nMaxNodes - 1; nNodeIndex++) {
-        pCurNode = &pCache->pNodeBuffer[nNodeIndex];
+      for (nNodeIndex = 0; nNodeIndex <= pCache->nMaxNumItems - 1; nNodeIndex++) {
+        pCurNode = &pCache->tItems[nNodeIndex];
         pIface = *(IUnknown**)&pCurNode->pSurface;
         if (pIface) {
           pIface->Release();
@@ -352,13 +352,13 @@ void __fastcall Free(D3DFloorCacheStrc * pCache, BOOL bInvalidateAll) {
         }
       }
       if (bInvalidateAll) {
-        while (pCache->nUsedCount) {
+        while (pCache->nNumItems) {
           EvictLRU(pCache);
         }
       }
-      if (pCache->pNodeBuffer) {
-        D2_FREE_AT(pCache->pNodeBuffer, ".\\Src\\d3dFloorCache.cpp", 0x83);
-        pCache->pNodeBuffer = 0;
+      if (pCache->tItems) {
+        D2_FREE_AT(pCache->tItems, ".\\Src\\d3dFloorCache.cpp", 0x83);
+        pCache->tItems = 0;
       }
 
       memset(pCache, 0, sizeof(*pCache));
@@ -366,7 +366,7 @@ void __fastcall Free(D3DFloorCacheStrc * pCache, BOOL bInvalidateAll) {
 }
 
 static inline int D3DFLOOR_AllocateNodeInline(D3DFloorCacheStrc * pCache) {
-    if (pCache->nUsedCount == pCache->nMaxNodes) {
+    if (pCache->nNumItems == pCache->nMaxNumItems) {
       return 0;
     }
 
@@ -378,7 +378,7 @@ static inline int D3DFLOOR_AllocateNodeInline(D3DFloorCacheStrc * pCache) {
       pNode->pPrev = pCache->pUsedTail;
     }
 
-    pCache->nUsedCount++;
+    pCache->nNumItems++;
     pCache->pUsedTail = pNode;
     return pNode->nIndex + 1;
 }
@@ -394,24 +394,24 @@ int32_t __fastcall EnsureAvailableNode(D3DFloorCacheStrc * pCache) {
 }
 
 void __fastcall InvalidateTileCachesForEntry(D2TileLibraryEntryStrc * pTile) {
-    if (pTile->nTextureCacheIndex > 0) {
-      InvalidateByIndex(&gD3DFloorTextureCache, (int)(short int)(pTile->nTextureCacheIndex - 1));
+    if (pTile->sCacheIndex > 0) {
+      InvalidateByIndex(&gtFloorCache, (int)(short int)(pTile->sCacheIndex - 1));
     }
 
     int nOpEntryIndex = 0;
-    if (pTile->nSubTiles <= 0) {
+    if (pTile->nCompCount <= 0) {
       return;
     }
 
     do {
       short int wSubtileId;
-      wSubtileId = pTile->pSubTiles[nOpEntryIndex].nTextureCacheIndex;
+      wSubtileId = pTile->ptCompArray[nOpEntryIndex].sCacheIndex;
       if (wSubtileId > 0) {
-        d3dSubtileCache::InvalidateByIndex(&gD3DSubtileTextureCache, (int)(short int)(wSubtileId - 1));
+        d3dSubtileCache::InvalidateByIndex(&gtSubtileCache, (int)(short int)(wSubtileId - 1));
       }
 
       nOpEntryIndex++;
-    } while (nOpEntryIndex < pTile->nSubTiles);
+    } while (nOpEntryIndex < pTile->nCompCount);
 }
 
 void __stdcall DrawBinkVideoFrame() {

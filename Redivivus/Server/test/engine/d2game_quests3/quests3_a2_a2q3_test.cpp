@@ -6,7 +6,7 @@
 // index, ticks, eclipse; 10 bytes).
 #include "Redivivus/Server/test/engine/d2game_quests3/quests3_fixture.h"
 
-#include "Source/D2Client/D2ClientStrc.h"
+#include "Source/D2Client/SCLIENT.h"
 #include "Source/D2Game/Quests/A2Q3.h"
 
 using namespace quests3;
@@ -26,13 +26,13 @@ void Clear(D2BitBufferStrc * pRecord, eD2Quests nQuest) {
 // Puts the player's client in act nAct (the byte GetAct reads) for the scope.
 class ClientAct {
 public:
-    ClientAct(TestPlayer & tPlayer, uint8_t nAct) : mpClient(tPlayer.pClient), mnOld(tPlayer.pClient->nAct) { mpClient->nAct = nAct; }
-    ~ClientAct() { mpClient->nAct = mnOld; }
+    ClientAct(TestPlayer & tPlayer, uint8_t nAct) : mpClient(tPlayer.pClient), mnOld(tPlayer.pClient->bAct) { mpClient->bAct = nAct; }
+    ~ClientAct() { mpClient->bAct = mnOld; }
     ClientAct(const ClientAct &) = delete;
     ClientAct & operator=(const ClientAct &) = delete;
 
 private:
-    D2ClientStrc * mpClient;
+    SCLIENT * mpClient;
     uint8_t mnOld;
 };
 

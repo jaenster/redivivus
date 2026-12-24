@@ -138,7 +138,7 @@ TEST_CASE("fog: the small SFile record helpers") {
 
 TEST_CASE("fog: SFile reads a known txt from the MPQs") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2MPQFileStrc * pFile = nullptr;
+    FILEREC * pFile = nullptr;
     REQUIRE(SFile::SFileOpenFileThunk(gszPlayerClass, &pFile) != 0);
     REQUIRE(pFile != nullptr);
     const DWORD dwSize = SFile::ErrorManagerFGetFileSize(pFile, nullptr);
@@ -159,7 +159,7 @@ TEST_CASE("fog: SFile reads a known txt from the MPQs") {
     CHECK(strncmp(szHead, "Code", 4) == 0);
     SFile::ErrorManagerFCloseFile(pFile);
 
-    D2MPQFileStrc * pMissing = nullptr;
+    FILEREC * pMissing = nullptr;
     CHECK(SFile::SFileOpenFileThunk((char *)"DATA\\GLOBAL\\EXCEL\\NoSuchTable.txt", &pMissing) == 0);
 }
 
@@ -195,9 +195,9 @@ TEST_CASE("fog: a synchronous async-data read loads the whole file") {
     AsyncData::SetPriority(pData, -9);
     CHECK(pData->nPriority == -5);
     CHECK(pData->nPriorityBeforeDefer == -2);
-    CHECK((pData->nFlags & 8) != 0);
+    CHECK((pData->dwFlags & 8) != 0);
     AsyncData::DeferPriorityUpdates(0);
-    CHECK((pData->nFlags & 8) == 0);
+    CHECK((pData->dwFlags & 8) == 0);
     CHECK(pData->nPriorityBeforeDefer == 0);
     CHECK(pData->pNextDeferred == nullptr);
 

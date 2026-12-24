@@ -29,7 +29,7 @@
       "dh": "bdf71010",
       "paramStorage": [
         [
-          "pSoundHdr",
+          "pHeader",
           "ESI:4"
         ]
       ]
@@ -51,8 +51,8 @@
         "DrlgRoomGetLevelIdFromRoom"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "eD2LevelId"
       ],
       "dh": "166e8b5e"
@@ -76,8 +76,8 @@
       ],
       "usedTypes": [
         "D2LevelsTxt",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "eD2LevelId",
         "uint32_t"
       ],
@@ -467,7 +467,7 @@
       ],
       "usedTypes": [
         "D2SoundsTxt",
-        "eD2Sounds"
+        "ESOUND"
       ],
       "dh": "832104b6",
       "paramStorage": [
@@ -498,7 +498,7 @@
         "FreeClientMemory"
       ],
       "usedTypes": [
-        "D2ClientSoundChannelStrc",
+        "TSOUNDCHANNEL",
         "D2SoundsTxt",
         "int32_t"
       ],
@@ -526,7 +526,7 @@
         "FreeSoundBuffer"
       ],
       "usedTypes": [
-        "D2ClientSoundChannelStrc",
+        "TSOUNDCHANNEL",
         "D2SoundsTxt",
         "int32_t",
         "uint32_t"
@@ -755,7 +755,7 @@
       ],
       "usedTypes": [
         "D2AsyncData_Line0x128",
-        "D2MPQFileStrc",
+        "FILEREC",
         "D2PoolManagerStrc",
         "D2SoundsTxt",
         "int32_t"
@@ -886,7 +886,7 @@
         "SFileCloseFile"
       ],
       "usedTypes": [
-        "D2MPQFileStrc"
+        "FILEREC"
       ],
       "dh": "9ea89b04",
       "paramStorage": [
@@ -915,7 +915,7 @@
         "GetLanguageCode"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
+        "FILEREC",
         "uint32_t"
       ],
       "dh": "dc1953a2",
@@ -979,7 +979,7 @@
       "dh": "78d3d29f",
       "paramStorage": [
         [
-          "nCutsceneId",
+          "VideoId",
           "ECX:4"
         ]
       ]

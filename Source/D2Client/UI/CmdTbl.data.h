@@ -17,4 +17,4 @@
 // Forward declarations
 typedef void (__stdcall *pfnVoidNoArgCallback)();
 
-extern D2CmdBindingStrc gaCmdBindings[57];
+extern D2CmdBindingStrc sgtKeyFunctions[57];

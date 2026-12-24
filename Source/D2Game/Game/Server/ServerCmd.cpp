@@ -46,9 +46,9 @@ void __fastcall WriteByteOrWordValue(D2BitBufferStrc * pBitBuffer, uint16_t nVal
     Fog::BitBuffer::WriteValueToBitBuffer(pBitBuffer, (uint32_t)nValue, 0x10);
 }
 
-int * __fastcall GetMonsterOwnerGuidPtr(D2UnitStrc * pUnit) {
-    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
-      return &pUnit->pUnitData.pUnitDataMonster->nOwnerGUID;
+int * __fastcall GetMonsterOwnerGuidPtr(::UNIT * pUnit) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster) {
+      return &pUnit->uTypeData.pUnitDataMonster->nOwnerGUID;
     }
 
     return 0;

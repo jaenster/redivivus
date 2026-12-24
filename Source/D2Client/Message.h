@@ -10,7 +10,7 @@
 
 #ifndef RECON_FPTD_pfnSEvtHandler
 #define RECON_FPTD_pfnSEvtHandler
-typedef void (__stdcall *pfnSEvtHandler)(void * pData);
+typedef void (__stdcall *SEVTHANDLER)(void * pData);
 #endif
 
 #include <cstdint>
@@ -21,7 +21,7 @@ typedef void (__stdcall *pfnSEvtHandler)(void * pData);
 
 // Forward declarations
 struct D2UIFlagInitStrc;
-struct D2UIMouseMsgStrc;
+struct PARAMS;
 #ifndef RECON_FPTD_fpGameLoopFunction
 #define RECON_FPTD_fpGameLoopFunction
 typedef uint32_t (__stdcall *fpGameLoopFunction)(uint32_t nTickIndex);
@@ -51,16 +51,16 @@ namespace D2Client::_Message {
 LRESULT __stdcall WndProcB(HWND hWnd, uint32_t uMsg, WPARAM wParam, LPARAM lParam);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
-void __stdcall OnQuitMessage(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall OnActivate(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall WndProcD(struct D2UIMouseMsgStrc * phWnd);
-void __stdcall OnClose(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall OnQuitMessage(struct PARAMS * pMsg);
+void __stdcall OnActivate(struct PARAMS * pMsg);
+void __stdcall WndProcD(struct PARAMS * phWnd);
+void __stdcall OnClose(struct PARAMS * pMsg);
 // Windows message pump + optional per-tick callback. If no messages, call callback each tick; exit when callback returns nonzero or WM_QUIT.
 int32_t __fastcall MessageGameLoop(::fpGameLoopFunction nfpGameLoopFunction);
 // Registers a Windows event handler (message/command/keyup/keydown) based on eEventType. Filters out WM_COMMAND (0x111) from generic message handlers.
-void __fastcall RegisterEventHandler(HWND hWnd, int32_t eEventType, int32_t nMessageOrKeyCode, pfnSEvtHandler pfnHandler);
+void __fastcall RegisterEventHandler(HWND hWnd, int32_t eEventType, int32_t id, SEVTHANDLER pfnHandler);
 // Unregisters a Windows event handler (message/command/keyup/keydown) based on eEventType. Filters out WM_COMMAND (0x111) from generic message handlers.
-void __fastcall UnregisterEventHandler(HWND hWnd, int32_t eEventType, int32_t nMessageOrKeyCode, pfnSEvtHandler pfnHandler);
+void __fastcall UnregisterEventHandler(HWND hWnd, int32_t eEventType, int32_t id, SEVTHANDLER pfnHandler);
 // Iterates D2UIFlagInitStrc array and registers nCount event handlers via RegisterEventHandler. Used during UI state initialization.
 void __fastcall RegisterEventHandlerBatch(HWND hWnd, struct D2UIFlagInitStrc * pEventHandlers, int32_t nCount);
 // Iterates D2UIFlagInitStrc array and unregisters nCount event handlers via UnregisterEventHandler. Used during UI state cleanup.

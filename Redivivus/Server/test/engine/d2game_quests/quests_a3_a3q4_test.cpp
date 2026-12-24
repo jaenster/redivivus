@@ -97,7 +97,7 @@ TEST_CASE("quests: A3Q4 gossip rows for the jade, the bird and the reward") {
     REQUIRE(tCain.Get() != nullptr);
     REQUIRE(tAlkor.Get() != nullptr);
     REQUIRE(tMeshif.Get() != nullptr);
-    auto Talk = [&](D2UnitStrc * pNpc) { return Gossip(A3Q4::NpcActivateCallback, pQuest, tPlayer, pNpc); };
+    auto Talk = [&](UNIT * pNpc) { return Gossip(A3Q4::NpcActivateCallback, pQuest, tPlayer, pNpc); };
     auto Rows = [&](int nRow, int nNpc) { return GossipStrings(pQuest, nRow, nNpc); };
     pBlock->bBirdDropped = 0;
     // Nothing held: nothing.
@@ -166,7 +166,7 @@ TEST_CASE("quests: A3Q4 the whole chain from Cain to Alkor's potion, copied to t
     CHECK(Has(pRecord, QUEST_TheGoldenBird, QUESTSTATE_Step0x02));
     CHECK(pQuest->nStateFlag == 2);
     CHECK(pBlock->bCainToldAboutTome == 1);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[2] == A3Q4::NpcDeactivateCallback);
+    CHECK(pQuest->sStateFunctions.pCallback[2] == A3Q4::NpcDeactivateCallback);
     CHECK(pBlock->nGoldenBirdState == 2);
     CHECK(Has(pMate, QUEST_TheGoldenBird, QUESTSTATE_Step0x02));
     // NpcDeactivate with Cain: journal 2, flag cleared.
@@ -273,9 +273,9 @@ TEST_CASE("quests: A3Q4 pickups, the boss drop and the carrier bookkeeping") {
     A3Q4::MonsterKilledCallback(pQuest, &tKill);
     CHECK(pBlock->nBirdItemCount == 0);
     Unset(pRecord, QUEST_TheGoldenBird, QUESTSTATE_Completed);
-    pQuest->sStateFunctions.fpQuestStateHandler[8] = A3Q4::MonsterKilledCallback;
+    pQuest->sStateFunctions.pCallback[8] = A3Q4::MonsterKilledCallback;
     A3Q4::MonsterKilledCallback(pQuest, &tKill);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[8] == nullptr);
+    CHECK(pQuest->sStateFunctions.pCallback[8] == nullptr);
     CHECK(pBlock->nBirdItemCount == 1);
     CHECK_FALSE(pBlock->bBirdDropEnabled);
     CHECK(pBlock->bBirdItemGiven);
@@ -294,7 +294,7 @@ TEST_CASE("quests: A3Q4 pickups, the boss drop and the carrier bookkeeping") {
 
     // ItemPickedUpCallback: the jade -> journal 1, state 1, Step0x06 once; the bird -> state 3,
     // journal 3; anything else nothing; RewardAwaits blocks it.
-    D2UnitStrc * pJade = GiveQuestItem(tPlayer, kJade);
+    UNIT * pJade = GiveQuestItem(tPlayer, kJade);
     REQUIRE(pJade != nullptr);
     pQuest->nStateFlag = 0;
     D2QuestArgStrc tPick = MakeArg(tPlayer.pGame, 4, tPlayer.pUnit, pJade);
@@ -303,13 +303,13 @@ TEST_CASE("quests: A3Q4 pickups, the boss drop and the carrier bookkeeping") {
     CHECK(pQuest->nStateFlagPrev == 1);
     CHECK(Has(pRecord, QUEST_TheGoldenBird, QUESTSTATE_Step0x06));
     A3Q4::ItemPickedUpCallback(pQuest, &tPick);
-    D2UnitStrc * pBird = GiveQuestItem(tPlayer, kGoldBird);
+    UNIT * pBird = GiveQuestItem(tPlayer, kGoldBird);
     REQUIRE(pBird != nullptr);
     tPick.pTarget = pBird;
     A3Q4::ItemPickedUpCallback(pQuest, &tPick);
     CHECK(pQuest->nStateFlag == 3);
     CHECK(pQuest->nStateFlagPrev == 3);
-    D2UnitStrc * pTome = GiveQuestItem(tPlayer, kTome);
+    UNIT * pTome = GiveQuestItem(tPlayer, kTome);
     REQUIRE(pTome != nullptr);
     tPick.pTarget = pTome;
     A3Q4::ItemPickedUpCallback(pQuest, &tPick);
@@ -422,10 +422,10 @@ TEST_CASE("quests: A3Q4 rejoin restore, the sequence filter and InitData") {
     CHECK(pBlade->nStateFlag == 1);
 
     A3Q4::InitData(pQuest);
-    CHECK(pQuest->nQuestIdReal == QUEST_TheGoldenBird);
+    CHECK(pQuest->eFilter == QUEST_TheGoldenBird);
     CHECK(pQuest->nSequenceQuestId == QUEST_SpokeToHratli);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[9] == A3Q4::PlayerDroppedWithQuestItemCallback);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[10] == A3Q4::PlayerLeavesGameCallback);
+    CHECK(pQuest->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERDROPPEDWITHQUESTITEM] == A3Q4::PlayerDroppedWithQuestItemCallback);
+    CHECK(pQuest->sStateFunctions.pCallback[10] == A3Q4::PlayerLeavesGameCallback);
     REQUIRE(pQuest->pQuestSpecificData.pA3Q4 != nullptr);
     CHECK(pQuest->pQuestSpecificData.pA3Q4->bCanDropBird == 1);
     CHECK(pQuest->pQuestSpecificData.pA3Q4->bBirdDropEnabled);

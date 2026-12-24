@@ -49,9 +49,9 @@ std::vector<uint8_t> Bytes(const T * p) {
 }
 
 // SpawnMonster with a plain class code goes through sSpawnMonsterWithCollisionObj and CreateMonster.
-D2UnitStrc * Spawn(int32_t nClass) {
+UNIT * Spawn(int32_t nClass) {
     d2game_units::World * w = d2game_units::GetWorld();
-    return D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, nClass, w->nX, w->nY, 1);
+    return D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, nClass, w->nX, w->nY, MMODE_NEUTRAL);
 }
 
 }  // namespace harness_overrides
@@ -71,7 +71,7 @@ TEST_CASE("harness: TxtRowScope gives skills, missiles and monstats rows back, a
     CHECK(pMissile->Missile == 0);
     CHECK(pMonStats->Id == kFallen);
     CHECK(EngineTest::SkillsRow(-1) == nullptr);
-    CHECK(EngineTest::SkillsRow(D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) == nullptr);
+    CHECK(EngineTest::SkillsRow(D2Common::ITEMS::Items::sgptDataTable->nNumSkills) == nullptr);
     const std::vector<uint8_t> aSkill = Bytes(pSkill);
     const std::vector<uint8_t> aMissile = Bytes(pMissile);
     const std::vector<uint8_t> aMonStats = Bytes(pMonStats);
@@ -127,9 +127,9 @@ TEST_CASE("harness: MonsterSpawnOverride spawns the disabled and the water-only 
         EngineTest::MonsterSpawnOverride tFrog(kFrogDemon);
         REQUIRE(tFireBeast.Ok());
         CHECK((uint8_t)pFrog2->spawnCol == 0);
-        D2UnitStrc * pBeast = Spawn(kFireBeast);
-        D2UnitStrc * pNest = Spawn(kMosquitoNest);
-        D2UnitStrc * pFrog = Spawn(kFrogDemon);
+        UNIT * pBeast = Spawn(kFireBeast);
+        UNIT * pNest = Spawn(kMosquitoNest);
+        UNIT * pFrog = Spawn(kFrogDemon);
         REQUIRE(pBeast != nullptr);
         REQUIRE(pNest != nullptr);
         REQUIRE(pFrog != nullptr);
@@ -154,9 +154,9 @@ TEST_CASE("harness: SetMonsterOwner makes both owner lookups find a monster or p
     ::SGAMEDATA * pGame = d2game_units::GetWorld()->pGame;
     REQUIRE(pGame == tPlayer.pGame);
     const std::set<std::pair<int32_t, uint32_t>> tBefore = EngineTest::GameUnits(pGame);
-    D2UnitStrc * pBoss = Spawn(kZombie);
-    D2UnitStrc * pMinion = Spawn(kZombie);
-    D2UnitStrc * pPet = Spawn(kZombie);
+    UNIT * pBoss = Spawn(kZombie);
+    UNIT * pMinion = Spawn(kZombie);
+    UNIT * pPet = Spawn(kZombie);
     REQUIRE(pBoss != nullptr);
     REQUIRE(pMinion != nullptr);
     REQUIRE(pPet != nullptr);
@@ -186,22 +186,22 @@ TEST_CASE("harness: SpawnRoom falls back to the level's entry room when no room 
     ::SGAMEDATA * pGame = EngineTest::SharedGame();
     REQUIRE(pGame != nullptr);
     const std::set<std::pair<int32_t, uint32_t>> tBefore = EngineTest::GameUnits(pGame);
-    // A town has no populated level (GetLevelIdFromPopulatedRoom gives LEVEL_None), so PopulatedRoom
+    // A town has no populated level (GetLevelIdFromPopulatedRoom gives LEVEL_ID_NONE), so PopulatedRoom
     // gives nothing and SpawnRoom the entry room Dungeon::SpawnUnit picks.
     CHECK(EngineTest::PopulatedRoom(pGame, kRogueEncampment, nullptr, nullptr) == nullptr);
     int32_t nX = 0;
     int32_t nY = 0;
     bool bPopulated = true;
-    D2RoomStrc * pTown = EngineTest::SpawnRoom(pGame, kRogueEncampment, &nX, &nY, &bPopulated);
+    ROOM * pTown = EngineTest::SpawnRoom(pGame, kRogueEncampment, &nX, &nY, &bPopulated);
     REQUIRE(pTown != nullptr);
     CHECK_FALSE(bPopulated);
     CHECK((int32_t)D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pTown) == kRogueEncampment);
     CHECK(D2Common::Collision::DungeonFindRoomGame(pTown, nX, nY) == pTown);
-    D2UnitStrc * pMonster = D2Game::Monsters::Spawn::SpawnMonster(pGame, pTown, kFallen, nX, nY, 1);
+    UNIT * pMonster = D2Game::Monsters::Spawn::SpawnMonster(pGame, pTown, kFallen, nX, nY, MMODE_NEUTRAL);
     CHECK(pMonster != nullptr);
     EngineTest::FreeUnitsExcept(pGame, tBefore);
     // A level with a populated room takes PopulatedRoom's.
-    D2RoomStrc * pCave = EngineTest::SpawnRoom(pGame, kCaveLevel1, &nX, &nY, &bPopulated);
+    ROOM * pCave = EngineTest::SpawnRoom(pGame, kCaveLevel1, &nX, &nY, &bPopulated);
     REQUIRE(pCave != nullptr);
     CHECK(bPopulated);
     CHECK((int32_t)D2Common::DUNGEON::Dungeon::GetLevelIdFromPopulatedRoom(pCave) == kCaveLevel1);

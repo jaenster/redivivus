@@ -12,12 +12,11 @@
 // 1.14d mac: 0001e325
 void* MemReAlloc(void* pMem, size_t nSize);
 // 1.14d mac: 0000ffaa
-int SErrDisplayError(uint32_t nErrorCode, const char* pStackTrace, int32_t nTraceFlags, const char* pCustomMsg,
-                     int32_t nMessageFlags, UINT nExitCode);
+int SErrDisplayError(uint32_t errorcode, const char* filename, int32_t linenumber, const char* description,
+                     int32_t recoverable, UINT exitcode);
 // 1.14d mac: 0002a41f
 void ExitProcess(UINT uExitCode);
 
-#define SMEM_FLAG_ZEROMEMORY 0x08
 #define SMEM_FLAG_NOMOVE 0x10
 #define ERROR_NOT_ENOUGH_MEMORY 8
 
@@ -32,18 +31,18 @@ int g_nProtectMemory;
 static void SMEM_DisplayOutOfMemoryError(const char* szFile, int nLine, uint32_t nBytes);
 
 // 1.14d mac: 00018b0b
-void* Storm::Source::SMem::SMemAlloc(uint32_t nBytes, const char* szFile, uint32_t nLine, uint32_t dwFlags) {
-    uint32_t dwProtect = (dwFlags >> 18) & 0x400;
+void* Storm::Source::SMem::SMemAlloc(uint32_t bytes, const char* filename, uint32_t linenumber, uint32_t flags) {
+    uint32_t dwProtect = (flags >> 18) & 0x400;
     uint32_t dwAllocFlags = dwProtect + 0x100;
-    if (!(dwFlags & SMEM_FLAG_ZEROMEMORY)) {
+    if (!(flags & SMEM_FLAG_ZEROMEMORY)) {
         dwAllocFlags = dwProtect;
     }
-    void* pMemory = MemAlloc(nBytes, dwAllocFlags);
+    void* pMemory = MemAlloc(bytes, dwAllocFlags);
     if (!pMemory) {
-        if (*szFile != '\0') {
-            SMEM_DisplayOutOfMemoryError(szFile, nLine, nBytes);
+        if (*filename != '\0') {
+            SMEM_DisplayOutOfMemoryError(filename, linenumber, bytes);
         } else {
-            SMEM_DisplayOutOfMemoryError("SMemAlloc()", -1, nBytes);
+            SMEM_DisplayOutOfMemoryError("SMemAlloc()", SERR_LINECODE_FUNCTION, bytes);
         }
     }
     return pMemory;
@@ -58,11 +57,11 @@ static void SMEM_DisplayOutOfMemoryError(const char* szFile, int nLine, uint32_t
 }
 
 // 1.14d mac: 00018c12
-void* Storm::Source::SMem::SMemReAlloc(void* pMem, uint32_t nBytes, const char* szFile, int nLine, uint32_t dwFlags) {
-    if (pMem && (dwFlags & SMEM_FLAG_NOMOVE)) {
+void* Storm::Source::SMem::SMemReAlloc(void* ptr, uint32_t bytes, const char* filename, int linenumber, uint32_t flags) {
+    if (ptr && (flags & SMEM_FLAG_NOMOVE)) {
         return NULL;
     }
-    return MemReAlloc(pMem, nBytes);
+    return MemReAlloc(ptr, bytes);
 }
 
 // 1.14d mac: 00018c2d
@@ -72,8 +71,8 @@ int SMemDestroy(void) {
 }
 
 // 1.14d mac: 00018c44
-int Storm::Source::SMem::SMemFree(void* pMem, const char* szFile, int nLine, uint32_t dwFlags) {
-    MemFree(pMem, 0);
+int Storm::Source::SMem::SMemFree(void* ptr, const char* filename, int linenumber, uint32_t flags) {
+    MemFree(ptr, 0);
     return 1;
 }
 

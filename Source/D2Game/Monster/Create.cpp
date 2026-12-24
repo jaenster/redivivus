@@ -32,7 +32,7 @@
 namespace D2Game::Monster::Create {
 
 int32_t __fastcall MonStatsGetBaseIdNoChecks(int32_t nMonsterId) {
-    D2MonStatsTxt* pMonStatsTxt = nMonsterId >= 0 && nMonsterId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonsterId : nullptr;
+    D2MonStatsTxt* pMonStatsTxt = nMonsterId >= 0 && nMonsterId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + nMonsterId : nullptr;
     if (pMonStatsTxt) {
       nMonsterId = (int32_t)pMonStatsTxt->BaseId;
     }
@@ -40,14 +40,14 @@ int32_t __fastcall MonStatsGetBaseIdNoChecks(int32_t nMonsterId) {
     return nMonsterId;
 }
 
-int * * __fastcall FindUnitInPartySlot(D2UnitStrc * pUnit, ::SGAMEDATA * pGame) {
+int * * __fastcall FindUnitInPartySlot(::UNIT * pUnit, ::SGAMEDATA * pGame) {
     D2UnitNodeStrc* pPartyNode;
-    if (!(pGame && pUnit && (UnitGetType(pUnit) == UNIT_PLAYER || UnitGetType(pUnit) == UNIT_MONSTER) && pUnit->nNodeTableIndex != D2_UNIT_NODES_NONE)) {
+    if (!(pGame && pUnit && (UnitGetType(pUnit) == UNIT_PLAYER || UnitGetType(pUnit) == UNIT_MONSTER) && pUnit->nListNo != TARGET_LISTNO_NULL)) {
       return nullptr;
     }
 
-    for (pPartyNode = pGame->pUnitNodes[pUnit->nNodeTableIndex]; pPartyNode; pPartyNode = pPartyNode->pPrev) {
-      if (pPartyNode->pUnit == pUnit) {
+    for (pPartyNode = pGame->pUnitNodes[pUnit->nListNo]; pPartyNode; pPartyNode = pPartyNode->pPrev) {
+      if (pPartyNode->hUnit == pUnit) {
         return (int**)pPartyNode;
       }
     }
@@ -55,7 +55,7 @@ int * * __fastcall FindUnitInPartySlot(D2UnitStrc * pUnit, ::SGAMEDATA * pGame) 
     return nullptr;
 }
 
-void __fastcall SetClearPartyFlags(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t dwFlagMask, int32_t bSet) {
+void __fastcall SetClearPartyFlags(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t dwFlagMask, int32_t bSet) {
     if (!pGame || !pUnit) {
       return;
     }
@@ -79,10 +79,10 @@ void __fastcall SetClearPartyFlags(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint
     }
 }
 
-static void __fastcall EquipFromClassTable(D2UnitStrc * pUnit) {
+static void __fastcall EquipFromClassTable(::UNIT * pUnit) {
     const int nClassId = !pUnit ? -1 : UnitGetClass(pUnit);
     ::SGAMEDATA* pGame = UNIT::SUnit::GetGamePointer(pUnit);
-    const int nMonsterLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
+    const int nMonsterLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_LEVEL, 0);
     const D2MonEquipEntryStrc* pEquipEntry = (const D2MonEquipEntryStrc*)&gaMonsterEquipTable[0][nClassId - 540];
 
     int nItemId;
@@ -107,9 +107,9 @@ static void __fastcall EquipFromClassTable(D2UnitStrc * pUnit) {
 }
 
 // Called when a server monster is created (from CreateMonster) to wire up quest behavior based on the monster's base class id (resolved through MonStats BaseId). Dispatches per boss/quest-monster: attaches the relevant quest record to the unit (AttachToUnitByQuestId, e.g. Andariel->SistersToTheSlaughter, Radament->RadamentsLair, Summoner->TheSummoner, Diablo->TerrorsEnd, Baal->EveOfDestruction, Izual->TheFallenAngel, Hephasto->HellsForge, Nihlathak->BetrayalOfHaggorath, Anya-on-mount->RescueOnMountArreat) and/or applies fixed monster umods via InitUmods, sets unit flags (SUMMONER, NOTC), or special-cases (NM/Hell clone ids 0x2c0-0x2c5 get extra umods; act bosses get equip/umods; Q12 death dispatch by position). No-op for ordinary monsters.
-static void __fastcall OnCreateAttachQuests(D2UnknownCreateMonsterStrc * pQuestEventArg, D2UnitStrc * pMonster) {
+static void __fastcall OnCreateAttachQuests(D2UnknownCreateMonsterStrc * pQuestEventArg, ::UNIT * pMonster) {
     ::SGAMEDATA* pGame = pQuestEventArg->pGame;
-    D2RoomStrc* pRoom = pQuestEventArg->pRoom;
+    ROOM* pRoom = pQuestEventArg->pRoom;
     int32_t nClassId = pQuestEventArg->nClassId;
     D2MonStatsTxt* pMonStats = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nClassId);
     int32_t nBaseId;
@@ -130,8 +130,8 @@ static void __fastcall OnCreateAttachQuests(D2UnknownCreateMonsterStrc * pQuestE
         Monsters::InitUmods(pGame, pMonster, 6, 1);
         Monsters::InitUmods(pGame, pMonster, 0x12, 1);
         return;
-      case MonsterUnitWarrivAct2:
-        Quests::QUESTS::DispatchMonsterCreateToA2Q4(pGame, pRoom, D2Common::Units::GetXPosFromDynamicPathUnit(pMonster), D2Common::Units::GetYPosFromDynamicPathUnit(pMonster), D2Common::DATATBLS::MonsterTbls::ValidateClassIdInline(MonsterUnitWarrivAct2));
+      case MONSTERCLASS_WARRIVACT2:
+        Quests::QUESTS::DispatchMonsterCreateToA2Q4(pGame, pRoom, D2Common::Units::GetXPosFromDynamicPathUnit(pMonster), D2Common::Units::GetYPosFromDynamicPathUnit(pMonster), D2Common::DATATBLS::MonsterTbls::ValidateClassIdInline(MONSTERCLASS_WARRIVACT2));
         return;
       case MonsterUnitSummoner:
         Quests::QUESTS::AttachToUnitByQuestId(pGame, pMonster, QUESTINT_TheSummoner);
@@ -215,7 +215,7 @@ static void __fastcall OnCreateAttachQuests(D2UnknownCreateMonsterStrc * pQuestE
         Monsters::InitUmods(pGame, pMonster, 0xc, 1);
         Monsters::InitUmods(pGame, pMonster, 0x16, 1);
         Quests::QUESTS::AttachToUnitByQuestId(pGame, pMonster, QUESTINT_SistersBurialGrounds);
-        D2Common::DATATBLS::ItemStats::SetState(pMonster, STATE_corpse_noselect, 1);
+        D2Common::DATATBLS::ItemStats::SetState(pMonster, UNIT_STATE_CORPSE_NOSELECT, 1);
         return;
       case MonsterUnitSandMaggotQueen:
         Monsters::InitUmods(pGame, pMonster, 0x17, 1);
@@ -253,17 +253,17 @@ static void __fastcall OnCreateAttachQuests(D2UnknownCreateMonsterStrc * pQuestE
 }
 
 // Applies hardcoded unique-modifier sets (umods) to specific monster class IDs at spawn time. Resolves the monster's BaseId first, then dispatches to InitUmods with a hardcoded umod index for a fixed set of class IDs (e.g. 0x18, 0x5b, 0x60, 0xd3, 0x146-0x14a, 0x162, 0x1b4, 0x1cd, 0x1f5, 0x21c-0x21e). Called via EDI/EAX custom calling convention (pUnit@EDI, pCreateData@EAX).
-static void sApplySpecialUmods(D2UnitStrc * pUnit, D2UnknownCreateMonsterStrc * pCreateData) {
+static void sApplySpecialUmods(::UNIT * pUnit, D2UnknownCreateMonsterStrc * pCreateData) {
     int32_t nClassId;
     nClassId = pCreateData->nClassId;
     ::SGAMEDATA* pGame;
     pGame = pCreateData->pGame;
-    D2MonStatsTxt* pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
+    D2MonStatsTxt* pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + nClassId : nullptr;
     int32_t nBaseId = !pMonStatsTxt ? nClassId : pMonStatsTxt->BaseId;
     if (nBaseId < 0) {
       return;
     }
-    if (nBaseId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+    if (nBaseId >= D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
       return;
     }
     switch (nBaseId) {
@@ -313,9 +313,9 @@ static void sApplySpecialUmods(D2UnitStrc * pUnit, D2UnknownCreateMonsterStrc * 
     }
 }
 
-// Convenience wrapper that spawns a monster of nClassId at the position of an existing unit pUnit. Fills a D2UnknownCreateMonsterStrc (class, anim mode, flags nFlags, spawn radius nSpawnRadius, owning room/game) and resolves pUnit's X/Y from its static path (objects/unit types 4-5) or dynamic path (otherwise 0 if none), then calls CreateMonster. Returns the newly created D2UnitStrc*.
+// Convenience wrapper that spawns a monster of nClassId at the position of an existing unit pUnit. Fills a D2UnknownCreateMonsterStrc (class, anim mode, flags nFlags, spawn radius nSpawnRadius, owning room/game) and resolves pUnit's X/Y from its static path (objects/unit types 4-5) or dynamic path (otherwise 0 if none), then calls CreateMonster. Returns the newly created UNIT*.
 // 1.14d mac: 001e0f94
-D2UnitStrc * __fastcall SpawnMonsterAtUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nClassId, eD2MonsterAnimMode eMode, int32_t nSpawnRadius, int16_t nFlags) {
+::UNIT * __fastcall SpawnMonsterAtUnit(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nClassId, eD2MonsterAnimMode eMode, int32_t nSpawnRadius, int16_t nFlags) {
     D2UnknownCreateMonsterStrc sCreateParams;
     sCreateParams.nGUID = 0;
     sCreateParams.nClassId = nClassId;
@@ -331,21 +331,21 @@ D2UnitStrc * __fastcall SpawnMonsterAtUnit(::SGAMEDATA * pGame, D2UnitStrc * pUn
 }
 
 // 1.14d mac: 001e2a05
-D2UnitStrc * __fastcall SpawnMonsterBase(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nMonsterId, eD2MonsterAnimMode eMode, int32_t nSpawnRadius, int16_t nFlags) {
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+::UNIT * __fastcall SpawnMonsterBase(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nMonsterId, eD2MonsterAnimMode eMode, int32_t nSpawnRadius, int16_t nFlags) {
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::GetLevelIdFromPopulatedRoom(pRoom);
-    if (eLevelId == LEVEL_None) {
+    if (eLevelId == LEVEL_ID_NONE) {
       return nullptr;
     }
 
     int32_t nBaseClassId = D2Common::Monsters::MONSTERS::GetMonsterBaseId(pRoom, nMonsterId);
-    D2UnitStrc* pSpawnedMonster = SpawnMonsterAtUnit(pGame, pUnit, nBaseClassId, eMode, nSpawnRadius, nFlags);
+    ::UNIT* pSpawnedMonster = SpawnMonsterAtUnit(pGame, pUnit, nBaseClassId, eMode, nSpawnRadius, nFlags);
     return pSpawnedMonster;
 }
 
 // Spawns nMinionCount minions of nClassId near pUnit, assigning each as a minion owned by pUnit's GUID. Calls SpawnMonster for each slot, then AssignMinionOwner + AddMinionToList. Returns 1 (true) if at least one minion spawned successfully, 0 if pUnit is null or none spawned.
 // 1.14d mac: 001e2af7
-BOOL __fastcall SpawnMinionsBySlot(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nClassId, eD2MonsterAnimMode eMode, int32_t nSpawnRadius, int32_t nMinionCount, int16_t wFlags) {
+BOOL __fastcall SpawnMinionsBySlot(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nClassId, eD2MonsterAnimMode eMode, int32_t nSpawnRadius, int32_t nMinionCount, int16_t wFlags) {
     if (!pUnit) {
       return FALSE;
     }
@@ -353,7 +353,7 @@ BOOL __fastcall SpawnMinionsBySlot(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int3
     BOOL bSpawnedAny = FALSE;
     int32_t nUnitGUID = UnitGetId(pUnit);
     for (int32_t i = 0; i < nMinionCount; i++) {
-      D2UnitStrc* pMinion = SpawnMonsterAtUnit(pGame, pUnit, nClassId, eMode, nSpawnRadius, wFlags);
+      ::UNIT* pMinion = SpawnMonsterAtUnit(pGame, pUnit, nClassId, eMode, nSpawnRadius, wFlags);
       if (pMinion) {
         bSpawnedAny = TRUE;
         Ai::AiGeneral::AssignMinionOwner(pGame, pMinion, nUnitGUID, UNIT_MONSTER, 0, 0);
@@ -365,7 +365,7 @@ BOOL __fastcall SpawnMinionsBySlot(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int3
 }
 
 // 1.14d mac: 001e3065
-BOOL __fastcall SpawnMinionsByPattern(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nClassId, eD2MonsterAnimMode eMode, int32_t nMinionCount, int32_t nSpawnX, int16_t wFlags) {
+BOOL __fastcall SpawnMinionsByPattern(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nClassId, eD2MonsterAnimMode eMode, int32_t nMinionCount, int32_t nSpawnX, int16_t wFlags) {
     // Static local variables (originally global data)
     static POINT gaMinionSpawnOffsets[12] = { // 1.14d: 006e2cf0
     {
@@ -426,10 +426,10 @@ BOOL __fastcall SpawnMinionsByPattern(::SGAMEDATA * pGame, D2UnitStrc * pUnit, i
     }
 
     BOOL bSpawnedAny = 0;
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     int nSpawnerGUID = UnitGetId(pUnit);
     int nUnitX;
-    eD2UnitType eUnitType = UnitGetType(pUnit);
+    UNIT_TYPE eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nUnitX = pUnit->pPath.pStaticPath->nPosX;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -464,7 +464,7 @@ BOOL __fastcall SpawnMinionsByPattern(::SGAMEDATA * pGame, D2UnitStrc * pUnit, i
       sMonsterSpawnData.nFlags = wFlags;
       sMonsterSpawnData.nX = nMinionX;
       sMonsterSpawnData.nY = nMinionY;
-      D2UnitStrc* pMinion = CreateMonster(&sMonsterSpawnData);
+      ::UNIT* pMinion = CreateMonster(&sMonsterSpawnData);
       if (pMinion) {
         bSpawnedAny = 1;
         Ai::AiGeneral::AssignMinionOwner(pGame, pMinion, nSpawnerGUID, UNIT_MONSTER, 0, 0);
@@ -477,7 +477,7 @@ BOOL __fastcall SpawnMinionsByPattern(::SGAMEDATA * pGame, D2UnitStrc * pUnit, i
 
 // Finds a non-colliding spawn coordinate within a room by scanning floor tiles diagonally. Picks a random starting tile (seeded from pRoom->sSeed), then iterates all floor tiles wrapping around, looking for a walkable tile (flag bit 1) whose centre is not collision-blocked for monsters; then checks each of the four diagonal neighbours for full-width player collision clearance. Writes the first clear position to *pX/*pY and returns TRUE. Returns FALSE if no tile qualifies or the room has no floor tiles.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a4q1.cpp
-BOOL __stdcall FindDiagonalNonCollisionCoords(D2RoomStrc * pRoom, int * pX, int * pY) {
+BOOL __stdcall FindDiagonalNonCollisionCoords(ROOM * pRoom, int * pX, int * pY) {
     // Static local variables (originally global data)
     static POINT gaPathDiagonalOffsets[4] = {
     {
@@ -537,13 +537,13 @@ BOOL __stdcall FindDiagonalNonCollisionCoords(D2RoomStrc * pRoom, int * pX, int 
 }
 
 // Spawns the initial minion pack for a monster whose MonStats entry defines minion1/minion2. Special-cases class 0x105 (uses AssignMinionOwner + SpawnMinions directly). For SetBoss monsters, assigns owner and interleaves spawns between minion1/minion2 type slots for a count drawn from PartyMin/PartyMax; registers each spawned minion via AssignMinionOwner + AddMinionToList. No-ops if the class id is out of range or MonStats is null.
-static void sSpawnMinionGroup(D2UnknownCreateMonsterStrc * pGame, D2UnitStrc * pUnit) {
+static void sSpawnMinionGroup(D2UnknownCreateMonsterStrc * pGame, ::UNIT * pUnit) {
     int32_t eUpgradeSkill;
-    eD2UnitType eUnitType;
+    UNIT_TYPE eUnitType;
     BOOL bMinionIsLeader;
     int32_t bIsLeader;
     int32_t nPartySize = pGame->nClassId;
-    D2MonStatsTxt* pMonStats = nPartySize >= 0 && nPartySize < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nPartySize : nullptr;
+    D2MonStatsTxt* pMonStats = nPartySize >= 0 && nPartySize < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + nPartySize : nullptr;
     if (!pMonStats) {
       return;
     }
@@ -551,12 +551,12 @@ static void sSpawnMinionGroup(D2UnknownCreateMonsterStrc * pGame, D2UnitStrc * p
     D2Common::DATATBLS::MonsterTbls::GetUpgradeDataByMonStatsId(nPartySize, nullptr, &eUpgradeSkill);
     ::SGAMEDATA* pGameInst = pGame->pGame;
     uint16_t wMinionType = pGame->nFlags;
-    if (!(pMonStats->minion1 >= 0 && (int)pMonStats->minion1 < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize)) {
+    if (!(pMonStats->minion1 >= 0 && (int)pMonStats->minion1 < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats)) {
       return;
     }
 
     int32_t nMinionClassId = MonStatsGetBaseIdNoChecks(nPartySize);
-    if (nMinionClassId >= 0 && nMinionClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize && nMinionClassId == 0x105) {
+    if (nMinionClassId >= 0 && nMinionClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats && nMinionClassId == 0x105) {
       if (!pUnit) {
         nMinionClassId = -1;
       } else {
@@ -565,7 +565,7 @@ static void sSpawnMinionGroup(D2UnknownCreateMonsterStrc * pGame, D2UnitStrc * p
 
       Ai::AiGeneral::AssignMinionOwner(pGameInst, pUnit, nMinionClassId, UNIT_MONSTER, 1, pMonStats->aFlagBytes[0] & Fog::BitBuffer::gadwBitMasks[5]);
       nMinionClassId = Seed::RollRangeInclusive(&pUnit->sSeed, (uint32_t)pMonStats->PartyMin, (uint32_t)pMonStats->PartyMax);
-      SpawnMinionsByPattern(pGameInst, pUnit, (int)pMonStats->minion1, eD2MonsterAnimMode_ns::Neutral, nMinionClassId, ~(uint32_t)(wMinionType >> 2) & 1, 0x40);
+      SpawnMinionsByPattern(pGameInst, pUnit, (int)pMonStats->minion1, MMODE_NEUTRAL, nMinionClassId, ~(uint32_t)(wMinionType >> 2) & 1, 0x40);
       return;
     }
     if (Fog::BitBuffer::gadwBitMasks[4] & pMonStats->aFlagBytes[0]) {
@@ -580,14 +580,14 @@ static void sSpawnMinionGroup(D2UnknownCreateMonsterStrc * pGame, D2UnitStrc * p
 
     int nMinionTypeSlot = 0;
     int bHasSecondMinionType = 0;
-    if (pMonStats->minion2 >= 0 && (int)pMonStats->minion2 < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+    if (pMonStats->minion2 >= 0 && (int)pMonStats->minion2 < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
       bHasSecondMinionType = 1;
     }
 
     nPartySize = Seed::RollRangeInclusive(&pUnit->sSeed, (uint32_t)pMonStats->PartyMin, (uint32_t)pMonStats->PartyMax);
     for (int32_t i = 0; i < nPartySize; i++) {
-      D2UnitStrc* pSpawnedMinion;
-      pSpawnedMinion = SpawnMonsterAtUnit(pGameInst, pUnit, (int)*(short int*)(pMonStats->Code + (nMinionTypeSlot * 2 + 0x16)), eD2MonsterAnimMode_ns::Neutral, 4, 0x40);
+      ::UNIT* pSpawnedMinion;
+      pSpawnedMinion = SpawnMonsterAtUnit(pGameInst, pUnit, (int)*(short int*)(pMonStats->Code + (nMinionTypeSlot * 2 + 0x16)), MMODE_NEUTRAL, 4, 0x40);
       if (pSpawnedMinion && pMonStats->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[4]) {
         bMinionIsLeader = 0;
         bIsLeader = 0;
@@ -604,17 +604,17 @@ static void sSpawnMinionGroup(D2UnknownCreateMonsterStrc * pGame, D2UnitStrc * p
 }
 
 static D2_FORCEINLINE D2MonStatsTxt * CreateMonster_GetMonStatsTxt(int nClassId) {
-    if (nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-      return &D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nClassId];
+    if (nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
+      return &D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats[nClassId];
     }
     return nullptr;
 }
 
 static D2_FORCEINLINE D2MonStats2Txt * CreateMonster_GetMonStats2Txt(int nClassId) {
-    if (nClassId < 0 || nClassId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+    if (nClassId < 0 || nClassId >= D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
       return nullptr;
     }
-    const int nIndex = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nClassId].MonStatsEx;
+    const int nIndex = D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats[nClassId].MonStatsEx;
     if (nIndex < 0 || nIndex >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsExSize) {
       return nullptr;
     }
@@ -630,7 +630,7 @@ static D2_FORCEINLINE uint32_t CreateMonster_RollSeed(D2SeedStrc * pSeed) {
 
 // Server-side monster spawner. Validates classId against MonStats/MonStats2 tables, derives the spawn collision mask from MonStats2.spawnCol, and computes the legal spawn rectangle (from the supplied coord-list rect or the room's own coords, transformed room->world). Searches outward in a spiraling ring (radius step 3, up to nSpawnRadius*3), advancing a walk cursor via the room RNG, testing each candidate with PtInRect, optional grid-zone match, CanSpawnMonsterAt and a width collision check; certain class ranges use FindDiagonalNonCollisionCoords instead. On finding a free tile it creates the UNIT_MONSTER (unless flag bit0 set), bumps the region spawn count, assigns AI param, sets alignment from MonStats.Align, applies special umods (unless bit1), attaches quest hooks (OnCreateAttachQuests) and spawns the minion group (unless bit6). Returns the new unit, a sentinel (flag bit0), or NULL on failure.
 // 1.14d mac: 001e103f
-D2UnitStrc * __fastcall CreateMonster(D2UnknownCreateMonsterStrc * pMonsterSpawnData) {
+::UNIT * __fastcall CreateMonster(D2UnknownCreateMonsterStrc * pMonsterSpawnData) {
     D2MonStatsTxt* pMonStatsTxt = CreateMonster_GetMonStatsTxt(pMonsterSpawnData->nClassId);
     if (!pMonStatsTxt) {
       return nullptr;
@@ -641,7 +641,7 @@ D2UnitStrc * __fastcall CreateMonster(D2UnknownCreateMonsterStrc * pMonsterSpawn
     }
 
     const uint16_t nSpawnFlags = pMonsterSpawnData->nFlags;
-    D2RoomStrc* pRoom = pMonsterSpawnData->pRoom;
+    ROOM* pRoom = pMonsterSpawnData->pRoom;
     int nCollisionMask;
     switch ((uint8_t)pMonStats2->spawnCol) {
       case 1: nCollisionMask = 0x1c0; break;
@@ -657,10 +657,10 @@ D2UnitStrc * __fastcall CreateMonster(D2UnknownCreateMonsterStrc * pMonsterSpawn
     if (!pMonsterSpawnData->pCoordList) {
       D2DrlgRoomCoordsStrc sRoomCoords;
       D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &sRoomCoords);
-      sSpawnRect.bottom = sRoomCoords.dwYStart + sRoomCoords.dwYSize;
-      sSpawnRect.left = sRoomCoords.dwXStart;
-      sSpawnRect.right = sRoomCoords.dwXStart + sRoomCoords.dwXSize;
-      sSpawnRect.top = sRoomCoords.dwYStart;
+      sSpawnRect.bottom = sRoomCoords.nBackCornerGameY + sRoomCoords.nSizeGameY;
+      sSpawnRect.left = sRoomCoords.nBackCornerGameX;
+      sSpawnRect.right = sRoomCoords.nBackCornerGameX + sRoomCoords.nSizeGameX;
+      sSpawnRect.top = sRoomCoords.nBackCornerGameY;
       nGridZoneIdx = 0;
       bCheckGridZone = 0;
     } else {
@@ -808,14 +808,14 @@ D2UnitStrc * __fastcall CreateMonster(D2UnknownCreateMonsterStrc * pMonsterSpawn
       return nullptr;
     }
     if (nSpawnFlags & 1) {
-      return (D2UnitStrc*)0x1;
+      return (::UNIT*)0x1;
     }
 
     int32_t bPlaceInRoom = 1;
     if (nSpawnFlags & 0x20) {
       bPlaceInRoom = 3;
     }
-    D2UnitStrc* pUnit = UNIT::SUnit::CreateUnit(UNIT_MONSTER, pMonsterSpawnData->nClassId, nSpawnX, nSpawnY, pMonsterSpawnData->pGame, pRoom, bPlaceInRoom, pMonsterSpawnData->eMode, pMonsterSpawnData->nGUID);
+    ::UNIT* pUnit = UNIT::SUnit::CreateUnit(UNIT_MONSTER, pMonsterSpawnData->nClassId, nSpawnX, nSpawnY, pMonsterSpawnData->pGame, pRoom, bPlaceInRoom, pMonsterSpawnData->eMode, pMonsterSpawnData->nGUID);
     if (pUnit) {
       uint32_t bNeverCount = nSpawnFlags & 8;
       if (pMonStatsTxt->aFlagBytes[2] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2]) {
@@ -851,7 +851,7 @@ D2UnitStrc * __fastcall CreateMonster(D2UnknownCreateMonsterStrc * pMonsterSpawn
 }
 
 // 1.14d mac: 001e2810
-D2UnitStrc * __fastcall SpawnMonsterAtRoomPos(::SGAMEDATA * pGame, D2RoomStrc * pRoom, int32_t nX, int32_t nY, uint32_t nClassId, eD2MonsterAnimMode eMode, int32_t nSpawnRadius, int16_t nFlags) {
+::UNIT * __fastcall SpawnMonsterAtRoomPos(::SGAMEDATA * pGame, ROOM * pRoom, int32_t nX, int32_t nY, uint32_t nClassId, eD2MonsterAnimMode eMode, int32_t nSpawnRadius, int16_t nFlags) {
     D2UnknownCreateMonsterStrc sMonsterSpawnData;
     sMonsterSpawnData.nGUID = 0;
     sMonsterSpawnData.nClassId = nClassId;
@@ -863,11 +863,11 @@ D2UnitStrc * __fastcall SpawnMonsterAtRoomPos(::SGAMEDATA * pGame, D2RoomStrc * 
     sMonsterSpawnData.nFlags = nFlags;
     sMonsterSpawnData.nX = nX;
     sMonsterSpawnData.nY = nY;
-    D2UnitStrc* pUnit = CreateMonster(&sMonsterSpawnData);
+    ::UNIT* pUnit = CreateMonster(&sMonsterSpawnData);
     return pUnit;
 }
 
-D2UnitStrc * __fastcall SpawnMonsterAtCoordList(::SGAMEDATA * pGame, D2RoomCoordListStrc * pCoordList, D2UnitStrc * pUnit, int32_t nClassId, eD2MonsterAnimMode eMode, int32_t nSpawnRadius, int16_t nFlags) {
+::UNIT * __fastcall SpawnMonsterAtCoordList(::SGAMEDATA * pGame, D2RoomCoordListStrc * pCoordList, ::UNIT * pUnit, int32_t nClassId, eD2MonsterAnimMode eMode, int32_t nSpawnRadius, int16_t nFlags) {
     D2UnknownCreateMonsterStrc sSpawnParams;
     sSpawnParams.nGUID = 0;
     sSpawnParams.nClassId = nClassId;
@@ -875,7 +875,7 @@ D2UnitStrc * __fastcall SpawnMonsterAtCoordList(::SGAMEDATA * pGame, D2RoomCoord
     sSpawnParams.pRoom = D2Common::Units::UnitGetRoom(pUnit);
     sSpawnParams.nSpawnRadius = nSpawnRadius;
     sSpawnParams.nFlags = nFlags;
-    eD2UnitType eUnitTypeX = UnitGetType(pUnit);
+    UNIT_TYPE eUnitTypeX = UnitGetType(pUnit);
     sSpawnParams.pGame = pGame;
     sSpawnParams.pCoordList = pCoordList;
     int nXValue;
@@ -889,7 +889,7 @@ D2UnitStrc * __fastcall SpawnMonsterAtCoordList(::SGAMEDATA * pGame, D2RoomCoord
 
     sSpawnParams.nX = nXValue;
     int32_t nYValue;
-    eD2UnitType eUnitTypeY = UnitGetType(pUnit);
+    UNIT_TYPE eUnitTypeY = UnitGetType(pUnit);
     if (eUnitTypeY == UNIT_OBJECT || (int)eUnitTypeY > 3 && (int)eUnitTypeY <= 5) {
       nYValue = pUnit->pPath.pStaticPath->nPosY;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -901,9 +901,9 @@ D2UnitStrc * __fastcall SpawnMonsterAtCoordList(::SGAMEDATA * pGame, D2RoomCoord
     return CreateMonster(&sSpawnParams);
 }
 
-// Thin wrapper: builds a spawn-args struct and tail-calls CreateMonster (already fixed to return D2UnitStrc*), but drops the call's result as a bare statement. Passes it straight through.
+// Thin wrapper: builds a spawn-args struct and tail-calls CreateMonster (already fixed to return UNIT*), but drops the call's result as a bare statement. Passes it straight through.
 // 1.14d mac: 001e290d
-D2UnitStrc * __fastcall SpawnMonsterInRoomCoordList(::SGAMEDATA * pGame, D2RoomStrc * pRoom, D2RoomCoordListStrc * pCoordList, int32_t nX, int32_t nY, uint32_t nClassId, eD2MonsterAnimMode eMode, int32_t nSpawnRadius, int16_t nFlags) {
+::UNIT * __fastcall SpawnMonsterInRoomCoordList(::SGAMEDATA * pGame, ROOM * pRoom, D2RoomCoordListStrc * pCoordList, int32_t nX, int32_t nY, uint32_t nClassId, eD2MonsterAnimMode eMode, int32_t nSpawnRadius, int16_t nFlags) {
     D2UnknownCreateMonsterStrc sMonsterSpawnData;
     sMonsterSpawnData.nClassId = nClassId;
     sMonsterSpawnData.eMode = eMode;
@@ -915,13 +915,13 @@ D2UnitStrc * __fastcall SpawnMonsterInRoomCoordList(::SGAMEDATA * pGame, D2RoomS
     sMonsterSpawnData.nGUID = 0;
     sMonsterSpawnData.nX = nX;
     sMonsterSpawnData.nY = nY;
-    D2UnitStrc* pMonster = CreateMonster(&sMonsterSpawnData);
+    ::UNIT* pMonster = CreateMonster(&sMonsterSpawnData);
     return pMonster;
 }
 
-// Thin wrapper: builds a spawn-args struct and tail-calls CreateMonster (already fixed to return D2UnitStrc*), but drops the call's result as a bare statement. Passes it straight through.
+// Thin wrapper: builds a spawn-args struct and tail-calls CreateMonster (already fixed to return UNIT*), but drops the call's result as a bare statement. Passes it straight through.
 // 1.14d mac: 001e295f
-D2UnitStrc * __fastcall SpawnMonsterAtRoomPosSimple(::SGAMEDATA * pGame, D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t nClassId, eD2MonsterAnimMode eMode, int16_t nFlags) {
+::UNIT * __fastcall SpawnMonsterAtRoomPosSimple(::SGAMEDATA * pGame, ROOM * pRoom, int32_t nX, int32_t nY, int32_t nClassId, eD2MonsterAnimMode eMode, int16_t nFlags) {
     D2UnknownCreateMonsterStrc sMonsterSpawnData;
     sMonsterSpawnData.nGUID = 0;
     sMonsterSpawnData.nClassId = nClassId;
@@ -933,13 +933,13 @@ D2UnitStrc * __fastcall SpawnMonsterAtRoomPosSimple(::SGAMEDATA * pGame, D2RoomS
     sMonsterSpawnData.nFlags = nFlags;
     sMonsterSpawnData.nX = nX;
     sMonsterSpawnData.nY = nY;
-    D2UnitStrc* pMonster = CreateMonster(&sMonsterSpawnData);
+    ::UNIT* pMonster = CreateMonster(&sMonsterSpawnData);
     return pMonster;
 }
 
-// Thin wrapper: builds a spawn-args struct and tail-calls CreateMonster (already fixed to return D2UnitStrc*), but drops the call's result as a bare statement. Passes it straight through.
+// Thin wrapper: builds a spawn-args struct and tail-calls CreateMonster (already fixed to return UNIT*), but drops the call's result as a bare statement. Passes it straight through.
 // 1.14d mac: 001e29b3
-D2UnitStrc * __fastcall SpawnMonsterAtRoomPosGuid(::SGAMEDATA * pGame, D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t nClassId, eD2MonsterAnimMode eMode, int32_t nGUID, int32_t nSpawnRadius, int16_t nFlags) {
+::UNIT * __fastcall SpawnMonsterAtRoomPosGuid(::SGAMEDATA * pGame, ROOM * pRoom, int32_t nX, int32_t nY, int32_t nClassId, eD2MonsterAnimMode eMode, int32_t nGUID, int32_t nSpawnRadius, int16_t nFlags) {
     D2UnknownCreateMonsterStrc sMonsterSpawnData;
     sMonsterSpawnData.nGUID = nGUID;
     sMonsterSpawnData.nClassId = nClassId;
@@ -951,14 +951,14 @@ D2UnitStrc * __fastcall SpawnMonsterAtRoomPosGuid(::SGAMEDATA * pGame, D2RoomStr
     sMonsterSpawnData.nFlags = nFlags;
     sMonsterSpawnData.nX = nX;
     sMonsterSpawnData.nY = nY;
-    D2UnitStrc* pMonster = CreateMonster(&sMonsterSpawnData);
+    ::UNIT* pMonster = CreateMonster(&sMonsterSpawnData);
     return pMonster;
 }
 
 using ::D2Common::Units::GetGUIDInline;
 
 // 1.14d mac: 001e2a6e
-D2UnitStrc * __fastcall SpawnMonsterSetOwnOwner(::SGAMEDATA * pGame, D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t nClassId, eD2MonsterAnimMode eMode, int32_t nSpawnRadius, BOOL bTransferBoss, int16_t wFlags) {
+::UNIT * __fastcall SpawnMonsterSetOwnOwner(::SGAMEDATA * pGame, ROOM * pRoom, int32_t nX, int32_t nY, int32_t nClassId, eD2MonsterAnimMode eMode, int32_t nSpawnRadius, BOOL bTransferBoss, int16_t wFlags) {
     D2UnknownCreateMonsterStrc sCreateParams;
     sCreateParams.pRoom = pRoom;
     sCreateParams.nClassId = nClassId;
@@ -970,7 +970,7 @@ D2UnitStrc * __fastcall SpawnMonsterSetOwnOwner(::SGAMEDATA * pGame, D2RoomStrc 
     sCreateParams.nFlags = wFlags;
     sCreateParams.nX = nX;
     sCreateParams.nY = nY;
-    D2UnitStrc* pUnit = CreateMonster(&sCreateParams);
+    ::UNIT* pUnit = CreateMonster(&sCreateParams);
     if (pUnit) {
       Ai::AiGeneral::AssignMinionOwner(pGame, pUnit, GetGUIDInline(pUnit), UNIT_MONSTER, 1, bTransferBoss);
     }
@@ -979,13 +979,13 @@ D2UnitStrc * __fastcall SpawnMonsterSetOwnOwner(::SGAMEDATA * pGame, D2RoomStrc 
 }
 
 // 1.14d mac: 001e2bbf
-BOOL __fastcall SpawnMinionsAtXY(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nX, int32_t nY, int32_t nClassId, eD2MonsterAnimMode eMode, int32_t nSpawnRadius, int32_t nMinionCount, int16_t nFlags) {
+BOOL __fastcall SpawnMinionsAtXY(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nX, int32_t nY, int32_t nClassId, eD2MonsterAnimMode eMode, int32_t nSpawnRadius, int32_t nMinionCount, int16_t nFlags) {
     BOOL bAnySpawned = 0;
     if (!pUnit) {
       return 0;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     int nOwnerGUID = UnitGetId(pUnit);
     for (int i = 0; i < nMinionCount; i++) {
       D2UnknownCreateMonsterStrc sMonsterSpawnData;
@@ -999,7 +999,7 @@ BOOL __fastcall SpawnMinionsAtXY(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_
       sMonsterSpawnData.nFlags = nFlags;
       sMonsterSpawnData.nX = nX;
       sMonsterSpawnData.nY = nY;
-      D2UnitStrc* pSpawnedMinion = CreateMonster(&sMonsterSpawnData);
+      ::UNIT* pSpawnedMinion = CreateMonster(&sMonsterSpawnData);
       if (pSpawnedMinion) {
         bAnySpawned = 1;
         Ai::AiGeneral::AssignMinionOwner(pGame, pSpawnedMinion, nOwnerGUID, UNIT_MONSTER, 0, 0);
@@ -1011,9 +1011,9 @@ BOOL __fastcall SpawnMinionsAtXY(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_
 }
 
 // 1.14d mac: 001e2cab
-BOOL __fastcall SpawnMonsterAtUnitOffset(::SGAMEDATA * pGame, D2RoomStrc * pRoom, int32_t nOffsetX, int32_t nOffsetY, D2UnitStrc * pUnit, int32_t nClassId, eD2MonsterAnimMode eMode, int * pSpawnData, uint16_t wFlags) {
+BOOL __fastcall SpawnMonsterAtUnitOffset(::SGAMEDATA * pGame, ROOM * pRoom, int32_t nOffsetX, int32_t nOffsetY, ::UNIT * pUnit, int32_t nClassId, eD2MonsterAnimMode eMode, int * pSpawnData, uint16_t wFlags) {
     int32_t nResult = 0;
-    D2UnitStrc* pLeader = nullptr;
+    ::UNIT* pLeader = nullptr;
     BOOL bForcePattern = FALSE;
     BOOL bIncrementClassId = FALSE;
     if (*(uint8_t*)(pSpawnData + 2) & 1) {
@@ -1043,7 +1043,7 @@ BOOL __fastcall SpawnMonsterAtUnitOffset(::SGAMEDATA * pGame, D2RoomStrc * pRoom
 
         case 5:
           if (pUnit) {
-            D2UnitStrc* pMinion = SpawnMonsterAtRoomPos(pGame, pRoom, nOffsetX + pSpawnData[0], nOffsetY + pSpawnData[1], nClassId, eMode, -1, 0);
+            ::UNIT* pMinion = SpawnMonsterAtRoomPos(pGame, pRoom, nOffsetX + pSpawnData[0], nOffsetY + pSpawnData[1], nClassId, eMode, -1, 0);
             if (pMinion) {
               Ai::AiGeneral::AssignMinionOwner(pGame, pMinion, D2Common::Units::GetGUID(pUnit), D2Common::Units::GetType(pUnit), 0, 0);
               nResult = 1;
@@ -1104,7 +1104,7 @@ BOOL __fastcall SpawnMonsterAtUnitOffset(::SGAMEDATA * pGame, D2RoomStrc * pRoom
 }
 
 // 1.14d mac: 001e2f94
-BOOL __fastcall SpawnPredefinedAtUnit(::SGAMEDATA * pGame, D2RoomStrc * pRoom, int32_t nUnused1, int32_t nUnused2, D2UnitStrc * pUnit, int32_t nClassId, uint16_t wFlags) {
+BOOL __fastcall SpawnPredefinedAtUnit(::SGAMEDATA * pGame, ROOM * pRoom, int32_t nUnused1, int32_t nUnused2, ::UNIT * pUnit, int32_t nClassId, uint16_t wFlags) {
     // Static local variables (originally global data)
     static int sPredefinedDataUnknown[16] = {
     0x4,
@@ -1133,7 +1133,7 @@ BOOL __fastcall SpawnPredefinedAtUnit(::SGAMEDATA * pGame, D2RoomStrc * pRoom, i
         return nResult;
       }
 
-      eD2UnitType eUnitType = UnitGetType(pUnit);
+      UNIT_TYPE eUnitType = UnitGetType(pUnit);
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         nPosX = pUnit->pPath.pStaticPath->nPosX;
       } else if (pUnit->pPath.pDynamicPath) {
@@ -1151,7 +1151,7 @@ BOOL __fastcall SpawnPredefinedAtUnit(::SGAMEDATA * pGame, D2RoomStrc * pRoom, i
         nPosY = 0;
       }
 
-      nResult = SpawnMonsterAtUnitOffset(pGame, pRoom, nPosX, nPosY, nullptr, 0x154, eD2MonsterAnimMode_ns::Skill1, sPredefinedDataUnknown, wFlags);
+      nResult = SpawnMonsterAtUnitOffset(pGame, pRoom, nPosX, nPosY, nullptr, 0x154, MMODE_SKILL1, sPredefinedDataUnknown, wFlags);
     }
 
     return nResult;
@@ -1159,7 +1159,7 @@ BOOL __fastcall SpawnPredefinedAtUnit(::SGAMEDATA * pGame, D2RoomStrc * pRoom, i
 
 // Spawns a random spawnable monster at (nX, nY) in pRoom. Reads the level's valid monster list from LevelsTxt; asserts nValidMonCount > 0. Picks a random starting index via the room seed, then walks the monster list cyclically until it finds an entry with isSpawn != 0 (up to nValidMonCount attempts). Fills D2UnknownCreateMonsterStrc (Neutral mode, radius 5) and calls CreateMonster. Returns TRUE if a unit was created, FALSE if no spawnable monster found or nValidMonCount==0. Halts on bad list state.
 // 1.14d mac: 001e3245
-BOOL __fastcall SpawnRandomMonster(::SGAMEDATA * pGame, D2RoomStrc * pRoom, int32_t nX, int32_t nY) {
+BOOL __fastcall SpawnRandomMonster(::SGAMEDATA * pGame, ROOM * pRoom, int32_t nX, int32_t nY) {
     D2LevelsTxt* pLevelTxt = D2Common::DATATBLS::LvlTbls::LevelsGetLine(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom));
     if (!pLevelTxt->nValidMonCount) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4f0);
@@ -1177,7 +1177,7 @@ BOOL __fastcall SpawnRandomMonster(::SGAMEDATA * pGame, D2RoomStrc * pRoom, int3
       }
 
       nClassId = pLevelTxt->mon[nMonIndex];
-      D2MonStatsTxt* pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr; // steer-ok: the inlined monstats getter's result
+      D2MonStatsTxt* pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + nClassId : nullptr; // steer-ok: the inlined monstats getter's result
       if (pMonStatsTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]) {
         break;
       }
@@ -1197,7 +1197,7 @@ BOOL __fastcall SpawnRandomMonster(::SGAMEDATA * pGame, D2RoomStrc * pRoom, int3
     sCreateParams.nClassId = nClassId;
     sCreateParams.pCoordList = nullptr;
     sCreateParams.nFlags = 0;
-    sCreateParams.eMode = eD2MonsterAnimMode_ns::Neutral;
+    sCreateParams.eMode = MMODE_NEUTRAL;
     sCreateParams.nSpawnRadius = 5;
     sCreateParams.pGame = pGame;
     sCreateParams.nX = nX;

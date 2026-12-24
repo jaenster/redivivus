@@ -21,7 +21,7 @@
 // ---- what the file calls outside itself ----
 
 // 1.14d mac: 000115a5
-int SEvtUnregisterType(uint32_t nEventId, uint32_t nSubId);
+int SEvtUnregisterType(uint32_t type, uint32_t subtype);
 // 1.14d mac: 0002c035
 void Sleep(uint32_t dwMilliseconds);
 // 1.14d mac: 000217de
@@ -33,12 +33,12 @@ BOOL VirtualUnlock(void* pAddress, unsigned long dwSize);
 // 1.14d mac: 00028d2e
 BOOL VirtualFree(void* pAddress, unsigned long dwSize, uint32_t dwFreeType);
 // 1.14d mac: 0001839a
-void SLogDump(uint32_t nHandle, const uint8_t* pData, uint32_t nLength);
+void SLogDump(uint32_t log, const uint8_t* data, uint32_t bytes);
 // The log's indent: set to a column, or moved by a delta (named for what dump_packet does with them).
 // 1.14d mac: 00018872
-uint32_t SLogSetAbsIndent(uint32_t nHandle, uint32_t nIndent);
+uint32_t SLogSetAbsIndent(uint32_t log, uint32_t indent);
 // 1.14d mac: 0001891e
-void SLogSetTimestamp(uint32_t nHandle, uint32_t nValue);
+void SLogSetTimestamp(uint32_t log, uint32_t nValue);
 // 1.14d mac: 000176a0
 void CRITSECT_Init(pthread_mutex_t* pMutex);
 // 1.14d mac: 00016a72
@@ -80,7 +80,7 @@ public:
         }
     }
     void LinkNode(T* pNode, uint32_t nLinkType, T* pExisting);
-    T* NewNode(uint32_t nLinkType, uint32_t nExtraBytes, uint32_t dwFlags);
+    T* NewNode(uint32_t location, uint32_t extrabytes, uint32_t flags);
     T* DeleteNode(T* pNode);
     void Clear();
 };
@@ -92,12 +92,12 @@ void TSList<T>::LinkNode(T* pNode, uint32_t nLinkType, T* pExisting) {
         pLink->Unlink();
     }
     TSLink<T>* pExistingLink = Link(pExisting);
-    if (nLinkType == STORM_LIST_LINK_AFTER) {
+    if (nLinkType == LIST_LINK_AFTER) {
         pLink->m_prevlink = pExistingLink;
         pLink->m_next = pExistingLink->m_next;
         pExistingLink->NextLink(m_linkoffset)->m_prevlink = pLink;
         pExistingLink->m_next = pNode;
-    } else if (nLinkType == STORM_LIST_LINK_BEFORE) {
+    } else if (nLinkType == LIST_LINK_BEFORE) {
         TSLink<T>* pPrev = pExistingLink->m_prevlink;
         pLink->m_prevlink = pPrev;
         pLink->m_next = (T*)pPrev->m_next;
@@ -107,11 +107,11 @@ void TSList<T>::LinkNode(T* pNode, uint32_t nLinkType, T* pExisting) {
 }
 
 template<class T>
-T* TSList<T>::NewNode(uint32_t nLinkType, uint32_t nExtraBytes, uint32_t dwFlags) {
-    void* pMem = SMemAlloc(sizeof(T) + nExtraBytes, "", -2, dwFlags | SMEM_FLAG_ZEROMEMORY);
+T* TSList<T>::NewNode(uint32_t location, uint32_t extrabytes, uint32_t flags) {
+    void* pMem = SMemAlloc(sizeof(T) + extrabytes, "", SERR_LINECODE_OBJECT, flags | SMEM_FLAG_ZEROMEMORY);
     T* pNode = pMem ? new (pMem) T : NULL;
-    if (nLinkType) {
-        LinkNode(pNode, nLinkType, NULL);
+    if (location) {
+        LinkNode(pNode, location, NULL);
     }
     return pNode;
 }
@@ -122,7 +122,7 @@ T* TSList<T>::DeleteNode(T* pNode) {
     T* pNextRaw = Link(pNode)->m_next;
     pNode->~T();
     T* pNext = TSLink<T>::IsTerminator(pNextRaw) ? NULL : pNextRaw;
-    SMemFree(pNode, "", -2, 0);
+    SMemFree(pNode, "", SERR_LINECODE_OBJECT, 0);
     return pNext;
 }
 
@@ -131,7 +131,7 @@ void TSList<T>::Clear() {
     T* pNode = Head();
     while (pNode != NULL) {
         pNode->~T();
-        SMemFree(pNode, "", -2, 0);
+        SMemFree(pNode, "", SERR_LINECODE_OBJECT, 0);
         pNode = Head();
     }
 }
@@ -577,7 +577,7 @@ SNET_NOINLINE static SNetPacket* SNET_ConnSendMessage(SNetConn* pConn, uint32_t 
     bool bQueued;
     if (pLocalConn == pConn || nType != SNET_TYPE_DATAGRAM) {
         SNetQueue* pQueue = pLocalConn == pConn ? &pConn->aLocal[nType] : &pConn->aOutgoing[nType];
-        pNode = pQueue->NewNode(STORM_LIST_LINK_BEFORE, 0, 0);
+        pNode = pQueue->NewNode(LIST_LINK_BEFORE, 0, 0);
         if (pNode == NULL) {
             pNode = NULL;
         } else {
@@ -627,7 +627,7 @@ static void SNET_ConnResendMessage(SNetConn* pConn, SNetPacketHdr* pData, uint32
 // A new connection record on the list, at this address, with no player id yet.
 // 1.14d mac: 0001a43f
 static SNetConn* SNET_CreateConnection(TSList<SNetConn>* pConnList, SNetAddress* pAddress) {
-    SNetConn* pConn = pConnList->NewNode(STORM_LIST_LINK_BEFORE, 0, 0);
+    SNetConn* pConn = pConnList->NewNode(LIST_LINK_BEFORE, 0, 0);
     SMemCopy(&pConn->tAddress, pAddress, sizeof(SNetAddress));
     *(uint16_t*)&pConn->byPlayerId = 0xFFFF;
     pConn->dwLastReceiveTime = GetTickCount();

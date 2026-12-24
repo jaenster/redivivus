@@ -24,7 +24,7 @@ struct D2PoolManagerStrc;
 struct D2TileLibraryEntryStrc;
 struct D2TileLibraryHeaderStrc;
 struct DC6Block;
-typedef uint32_t eD2UnitType;
+typedef uint32_t UNIT_TYPE;
 struct D2SpriteDecodeRequestStrc;
 #ifndef RECON_FPTD_fnSpriteCacheEntryRelease
 #define RECON_FPTD_fnSpriteCacheEntryRelease
@@ -54,8 +54,8 @@ struct D2CelDecodeStateStrc {
     /* 0x06 */ uint8_t field_0x6;
     /* 0x07 */ uint8_t field_0x7;
     /* 0x08 */ int32_t bFramesBuilt; // tested 0 and set 1 by sLoadAndCacheDC6
-    /* 0x0C */ int32_t aDirOffsets[33]; // DecompressAllFrames writes [nStart+i]
-    /* 0x90 */ struct D2AsyncData_Line0x128 * pAsyncData;
+    /* 0x0C */ int32_t nOffsets[33]; // DecompressAllFrames writes [nStart+i]
+    /* 0x90 */ struct D2AsyncData_Line0x128 * lpAsyncData;
     /* 0x94 */ struct D2SpriteCacheEntryStrc * pCacheEntry;
 };
 
@@ -121,7 +121,7 @@ uint32_t __stdcall CelDataCacheGetMemLimit();
 uint32_t __stdcall CountPendingLoads();
 // TRUE when an LRU cache block keyed (eUnitType, nMode, nClassId) is still loading (IsComplete == 0).
 // It compares the block key at +0/+4/+8 and polls.
-BOOL __stdcall IsLoadPending(eD2UnitType eUnitType, int32_t nMode, int32_t nClassId);
+BOOL __stdcall IsLoadPending(UNIT_TYPE eUnitType, int32_t nMode, int32_t nClassId);
 // Frees the async request of every LRU cache block whose load is still pending and clears tDecode.pAsyncData.
 // Completed blocks are left untouched.
 void __stdcall CancelPendingLoads();
@@ -130,7 +130,7 @@ void __stdcall GfxInitCelDataCache(struct D2PoolManagerStrc * nFlags, uint32_t d
 void __stdcall Shutdown(int32_t bReleaseMemory);
 int __stdcall GetOrLoadSprite(struct D2GfxDataStrc * pGfxData, int32_t bCheckOnly, int32_t bLoadAsCel);
 // Server sprite precache sync. GuardStack tail confirms BOOL return: GuardStack(1) on two early-out success paths, GuardStack(nLoadResult) on the cache-and-load path, GuardStack(0) on failure.
-BOOL __stdcall PrecacheSpriteSync(struct D2GfxDataStrc * pGfxData);
+BOOL __stdcall PrecacheSpriteSync(struct D2GfxDataStrc * pCelContext);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2CMP)
 void __stdcall FreeEntry(struct D2TileLibraryEntryStrc * pTile);
@@ -149,8 +149,8 @@ int __fastcall Unknown1(void * pEntry);
 void __fastcall GfxAllocSpriteCache(struct D2GfxMemoryStrc * pGfxMemory, struct D2PoolManagerStrc * pMemory, uint32_t pMaxMemory, fnSpriteCacheEntryRelease pfnReleaseEntry);
 // @sourcefile .\SRC\SpriteCache.cpp
 struct D2SpriteCacheEntryStrc * __fastcall EvictEntry(struct D2GfxMemoryStrc * pGfxMemory, struct D2SpriteCacheEntryStrc * pCandidate, uint32_t bPreferOld);
-void __fastcall SpriteCacheAllocMemory(struct D2GfxMemoryStrc * pCache, struct D2SpriteCacheEntryStrc * pEntry);
-void __fastcall SpriteCacheFreeMemory(struct D2GfxMemoryStrc * pGfxMemory, struct D2SpriteCacheEntryStrc * pCacheEntry, int32_t nFreedSize, uint32_t bEvictPriority);
+void __fastcall SpriteCacheAllocMemory(struct D2GfxMemoryStrc * pCache, struct D2SpriteCacheEntryStrc * pBlock);
+void __fastcall SpriteCacheFreeMemory(struct D2GfxMemoryStrc * pGfxMemory, struct D2SpriteCacheEntryStrc * pBlock, int32_t nFreedSize, uint32_t bEvictPriority);
 uint32_t __stdcall DecodeFrameByIndex(uint32_t * pReadBuffer, uint32_t nReadSize, struct D2SpriteDecodeRequestStrc * pRequest);
 // @sourcefile .\SRC\SpriteCache.cpp
 void __fastcall FreeMemory2(struct D2GfxMemoryStrc * pGfxMemory);

@@ -18,7 +18,7 @@
 struct D2SoundEnvironTxt;
 struct D2SoundsTxt;
 typedef uint32_t eD2LevelId;
-typedef uint32_t eD2Sounds;
+typedef uint32_t ESOUND;
 
 namespace D2Client::Sound::SoundHdr {
 
@@ -45,7 +45,7 @@ struct D2SoundEnvironTxt * __fastcall GetSoundEnvironLine(int32_t nSoundEnviron)
 void __stdcall AllocTxtSoundsSoundenviron();
 void __fastcall Init(BOOL bBackgroundActive);
 void __fastcall AdjustReferenceCount(int32_t nSoundId, int32_t nDelta);
-void __fastcall ClearReferenceCounts(eD2Sounds eSound);
+void __fastcall ClearReferenceCounts(ESOUND eSound);
 // @sourcefile .\Sound\SoundHdr.cpp
 void __fastcall FreeSoundBuffer(int32_t nSoundId);
 BOOL __stdcall EvictLeastRecentlyUsed(int32_t nBytesNeeded, int32_t bMultiPass, int32_t bRespectRecency);

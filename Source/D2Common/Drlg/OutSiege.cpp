@@ -3,7 +3,7 @@
 #include "Source/D2Common/Drlg/OutSiege.h"
 #include "Source/D2Common/D2UnkOutdoorStrc.h"
 #include "Source/D2Common/DataTbls/LvlTbls.h"
-#include "Source/D2Common/Drlg/D2DrlgLevelStrc.h"
+#include "Source/D2Common/Drlg/DRLG_LEVEL.h"
 #include "Source/D2Common/Drlg/D2DrlgVertexStrc.h"
 #include "Source/D2Common/Drlg/Drlg.h"
 #include "Source/D2Common/Drlg/DrlgGrid.h"
@@ -24,7 +24,7 @@
 namespace D2Common::Drlg::OutSiege {
 
 // Places fixed special presets (exits, waypoints) for Act5 outdoor levels from static table.
-static void sPlaceAct5SpecialPresets(D2DrlgLevelStrc * pLevel) {
+static void sPlaceAct5SpecialPresets(DRLG_LEVEL * pLevel) {
     // Static local variables (originally global data)
     static D2Act5SpecialPresetStrc gaAct5SpecialPresetTable_0[3] = {
     {
@@ -55,8 +55,8 @@ static void sPlaceAct5SpecialPresets(D2DrlgLevelStrc * pLevel) {
     int32_t nLvlPrestId;
     D2DrlgLevelDataWildernessLevel* pWildData = pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData;
     for (int i = 0; i < (int)_countof(gaAct5SpecialPresetTable_0); i++) {
-      if (pLevel->eD2LevelId == gaAct5SpecialPresetTable_0[i].eLevelId) {
-        if (pLevel->sCoordinatesAndSize.WorldSize.x > pLevel->sCoordinatesAndSize.WorldSize.y) {
+      if (pLevel->eLevelId == gaAct5SpecialPresetTable_0[i].eLevelId) {
+        if (pLevel->sCoordinatesAndSize.nSizeTileX > pLevel->sCoordinatesAndSize.nSizeTileY) {
           nLvlPrestId = gaAct5SpecialPresetTable_0[i].nLvlPrestHorz;
           DATATBLS::LvlTbls::LvlPrestGetLine(nLvlPrestId);
           if (gaAct5SpecialPresetTable_0[i].bFarSide) {
@@ -84,10 +84,10 @@ static void sPlaceAct5SpecialPresets(D2DrlgLevelStrc * pLevel) {
 
 // Checks if the grid cell at (nX, nY) is flagged, and if so spawns a preset at that location.
 // 1.14d mac: 0015d15e
-static BOOL __stdcall sSpawnPresetIfGridFlagged(D2DrlgLevelStrc * pLevel, D2DrlgLevelDataWildernessLevel * pWildData, int nX, int nY, int nPresetId) {
+static BOOL __stdcall sSpawnPresetIfGridFlagged(DRLG_LEVEL * pLevel, D2DrlgLevelDataWildernessLevel * pWildData, int nX, int nY, int nPresetId) {
     uint32_t nGridFlags = DrlgGrid::GetGridFlags(&pWildData->sGridOutdoor, nX, nY);
     if (nGridFlags & 0x400) {
-      Outdoors::SpawnOutdoorLevelPresetEx(pLevel, nX, nY, nPresetId, pLevel->eD2LevelId == 0x6e ? 0x1U : 0xffffffff, 0);
+      Outdoors::SpawnOutdoorLevelPresetEx(pLevel, nX, nY, nPresetId, pLevel->eLevelId == 0x6e ? 0x1U : 0xffffffff, 0);
       return 1;
     }
 
@@ -95,7 +95,7 @@ static BOOL __stdcall sSpawnPresetIfGridFlagged(D2DrlgLevelStrc * pLevel, D2Drlg
 }
 
 // Scans grid edges for 0x400 flag and spawns border connector presets (0x38B-0x38E).
-void __stdcall PlaceAct5BorderPresets(D2DrlgLevelStrc * pLevel) {
+void __stdcall PlaceAct5BorderPresets(DRLG_LEVEL * pLevel) {
     uint32_t nGridFlags;
     int nXCur;
     int nXIter;
@@ -103,7 +103,7 @@ void __stdcall PlaceAct5BorderPresets(D2DrlgLevelStrc * pLevel) {
     for (nXCur = 0; nXCur < pWildData->nGridCoordsWidth; nXCur++) {
       nGridFlags = DrlgGrid::GetGridFlags(&pWildData->sGridOutdoor, nXCur, 0);
       if (nGridFlags & 0x400) {
-        Outdoors::SpawnOutdoorLevelPresetEx(pLevel, nXCur, 0, 0x38d, pLevel->eD2LevelId == 0x6e ? 0x1U : 0xffffffff, 0);
+        Outdoors::SpawnOutdoorLevelPresetEx(pLevel, nXCur, 0, 0x38d, pLevel->eLevelId == 0x6e ? 0x1U : 0xffffffff, 0);
         break;
       }
     }
@@ -112,7 +112,7 @@ void __stdcall PlaceAct5BorderPresets(D2DrlgLevelStrc * pLevel) {
     for (nXIter = 0; nXIter < pWildData->nGridCoordsWidth; nXIter++) {
       nGridFlags = DrlgGrid::GetGridFlags(&pWildData->sGridOutdoor, nXIter, nXCur);
       if (nGridFlags & 0x400) {
-        Outdoors::SpawnOutdoorLevelPresetEx(pLevel, nXIter, nXCur, 0x38c, pLevel->eD2LevelId == 0x6e ? 0x1U : 0xffffffff, 0);
+        Outdoors::SpawnOutdoorLevelPresetEx(pLevel, nXIter, nXCur, 0x38c, pLevel->eLevelId == 0x6e ? 0x1U : 0xffffffff, 0);
         break;
       }
     }
@@ -120,7 +120,7 @@ void __stdcall PlaceAct5BorderPresets(D2DrlgLevelStrc * pLevel) {
     for (nXCur = 0; nXCur < pWildData->nGridCoordsHeight; nXCur++) {
       nGridFlags = DrlgGrid::GetGridFlags(&pWildData->sGridOutdoor, 0, nXCur);
       if (nGridFlags & 0x400) {
-        Outdoors::SpawnOutdoorLevelPresetEx(pLevel, 0, nXCur, 0x38e, pLevel->eD2LevelId == 0x6e ? 0x1U : 0xffffffff, 0);
+        Outdoors::SpawnOutdoorLevelPresetEx(pLevel, 0, nXCur, 0x38e, pLevel->eLevelId == 0x6e ? 0x1U : 0xffffffff, 0);
         break;
       }
     }
@@ -145,16 +145,16 @@ void __stdcall PlaceAct5BorderPresets(D2DrlgLevelStrc * pLevel) {
       return;
     }
 
-    Outdoors::SpawnOutdoorLevelPresetEx(pLevel, nXCur, nXIter, 0x38b, pLevel->eD2LevelId == 0x6e ? 0x1U : 0xffffffff, 0);
+    Outdoors::SpawnOutdoorLevelPresetEx(pLevel, nXCur, nXIter, 0x38b, pLevel->eLevelId == 0x6e ? 0x1U : 0xffffffff, 0);
 }
 
 // Returns the base preset ID for Act 5 outer wall tiles. Returns 5 for the Bloody Foothills (level 0x75) or 4 for other Act 5 levels. Called by PlaceAct1245OutdoorBorders. Trivial getter.
 // 1.14d mac: 0015c55c
-int32_t __fastcall GetGridDivisionSize(D2DrlgLevelStrc * pLevel) {
-    return pLevel->eD2LevelId == LEVEL_FrozenTundra ? 5 : 4;
+int32_t __fastcall GetGridDivisionSize(DRLG_LEVEL * pLevel) {
+    return pLevel->eLevelId == LEVEL_FrozenTundra ? 5 : 4;
 }
 
-static inline void MarkFrigidHighlandsExitInline(D2DrlgLevelStrc * pLevel) {
+static inline void MarkFrigidHighlandsExitInline(DRLG_LEVEL * pLevel) {
     D2DrlgLevelDataWildernessLevel* pWildData = pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData;
     int nX = pWildData->nGridCoordsWidth - 2;
     int nY = pWildData->nGridCoordsHeight - 3;
@@ -164,7 +164,7 @@ static inline void MarkFrigidHighlandsExitInline(D2DrlgLevelStrc * pLevel) {
 }
 
 // Lays down road presets along the DrlgVertex path chain for Act5 outdoor levels.
-void __stdcall PlaceAct5RoadPath(D2DrlgLevelStrc * pLevel) {
+void __stdcall PlaceAct5RoadPath(DRLG_LEVEL * pLevel) {
     D2DrlgLevelDataWildernessLevel* pWildData = pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData;
     D2DrlgVertexStrc* pVertex = pWildData->pVertices;
     D2DrlgVertexStrc* pNext = pVertex->pNext;
@@ -211,19 +211,19 @@ void __stdcall PlaceAct5RoadPath(D2DrlgLevelStrc * pLevel) {
       pNext = pNext->pNext;
     } while (pVertex != pWildData->pVertices);
 
-    if (pLevel->eD2LevelId == LEVEL_FrigidHighlands) {
+    if (pLevel->eLevelId == LEVEL_ID_ACT5_BARRICADE_1) {
       MarkFrigidHighlandsExitInline(pLevel);
     }
 }
 
 // Walks grid perimeter spawning cliff/wall border presets. Adds corner caps.
-void __stdcall PlaceAct5OuterWalls(D2DrlgLevelStrc * pLevel) {
+void __stdcall PlaceAct5OuterWalls(DRLG_LEVEL * pLevel) {
     D2DrlgLevelDataWildernessLevel* pWildData = pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData;
     int nRight = pWildData->nGridCoordsWidth - 2;
     int nX = nRight;
     int nY = 0;
     int nBottom = pWildData->nGridCoordsHeight - 2;
-    BOOL bIsBloodyFoothills = pLevel->eD2LevelId == 117;
+    BOOL bIsBloodyFoothills = pLevel->eLevelId == 117;
     int nKindBase = bIsBloodyFoothills ? 0x3bd : 0x371;
     int nPresetBase = bIsBloodyFoothills ? 0x3c9 : 0x37d;
     while (nX || nY != nBottom) {
@@ -242,7 +242,7 @@ void __stdcall PlaceAct5OuterWalls(D2DrlgLevelStrc * pLevel) {
 // range-checks the preset ID, then returns the mapped preset based on
 // whether the level is Harrogath (0x75) or not.
 // Halts with an unrecoverable error if no match found.
-int32_t __fastcall GetSecondaryBorderPresetFromLvlSub(D2DrlgLevelStrc * pLevel, int32_t nBorderType, int32_t nPresetIndex) {
+int32_t __fastcall GetSecondaryBorderPresetFromLvlSub(DRLG_LEVEL * pLevel, int32_t nBorderType, int32_t nPresetIndex) {
     // Static local variables (originally global data)
     static uint32_t gaAct5BorderPresetTable[50] = {
     0x31,
@@ -302,7 +302,7 @@ int32_t __fastcall GetSecondaryBorderPresetFromLvlSub(D2DrlgLevelStrc * pLevel, 
       exit(-1);
     }
 
-    BOOL bIsLevel75 = pLevel->eD2LevelId == 0x75;
+    BOOL bIsLevel75 = pLevel->eLevelId == 0x75;
     for (uint32_t* pLvlSubEntry = gaAct5BorderPresetTable; (intptr_t)pLvlSubEntry < (intptr_t)(gaAct5BorderPresetTable + 50); pLvlSubEntry += 5) {
       if (nBorderType == *pLvlSubEntry && nPresetIndex >= (int)pLvlSubEntry[1] && nPresetIndex <= (int)pLvlSubEntry[2]) {
         if (bIsLevel75) {
@@ -322,7 +322,7 @@ int32_t __fastcall GetSecondaryBorderPresetFromLvlSub(D2DrlgLevelStrc * pLevel, 
 // First resolves the LvlSub preset ID via GetSecondaryBorderPresetFromLvlSub,
 // then checks if the cell is preset-free via IsGridCellPresetFree.
 // Returns 1 if level type is -5 (special), or if preset matches and cell is free.
-BOOL __fastcall CheckSecondaryBorderCell(D2DrlgLevelStrc * pLevel, int32_t nX, int32_t nY, int32_t nExpectedPreset, int32_t nUnused, uint32_t nGridFlags) {
+BOOL __fastcall CheckSecondaryBorderCell(DRLG_LEVEL * pLevel, int32_t nX, int32_t nY, int32_t nExpectedPreset, int32_t nUnused, uint32_t nGridFlags) {
     int32_t nResolvedPreset = GetSecondaryBorderPresetFromLvlSub(pLevel, nGridFlags >> 0x14 & 0x3f, nGridFlags >> 8 & 0xff);
     if (nResolvedPreset == -5) {
       return 1;
@@ -336,9 +336,9 @@ BOOL __fastcall CheckSecondaryBorderCell(D2DrlgLevelStrc * pLevel, int32_t nX, i
 }
 
 // Sets up secondary border decoration callbacks and calls AddSecondaryBorder.
-static void sPlaceAct5SecondaryBorder(D2DrlgLevelStrc * pLevel) {
+static void sPlaceAct5SecondaryBorder(DRLG_LEVEL * pLevel) {
     D2UnkOutdoorStrc sUnkOutdoorStrc;
-    if (pLevel->eD2LevelId == 0x6e) {
+    if (pLevel->eLevelId == 0x6e) {
       return;
     }
 
@@ -359,12 +359,12 @@ static void sPlaceAct5SecondaryBorder(D2DrlgLevelStrc * pLevel) {
 }
 
 // Places random scenery presets for Act5 outdoor levels from static table.
-void __stdcall PlaceAct5SceneryPresets(D2DrlgLevelStrc * pLevel) {
+void __stdcall PlaceAct5SceneryPresets(DRLG_LEVEL * pLevel) {
     BOOL bSuccess;
     int32_t nPresetId;
-    BOOL bTaller = pLevel->sCoordinatesAndSize.WorldSize.x < pLevel->sCoordinatesAndSize.WorldSize.y;
+    BOOL bTaller = pLevel->sCoordinatesAndSize.nSizeTileX < pLevel->sCoordinatesAndSize.nSizeTileY;
     for (int i = 0; i < (int)_countof(gaAct5SceneryPresetTable_0); i++) {
-      if (pLevel->eD2LevelId == gaAct5SceneryPresetTable_0[i][0]) {
+      if (pLevel->eLevelId == gaAct5SceneryPresetTable_0[i][0]) {
         if (bTaller) {
           nPresetId = gaAct5SceneryPresetTable_0[i][1];
         } else {
@@ -392,7 +392,7 @@ void __stdcall PlaceAct5SceneryPresets(D2DrlgLevelStrc * pLevel) {
 }
 
 // Swaps the grid cell's Bloody Foothills preset (0x393..0x39a) for its variant 0x10 further on; TRUE when it did.
-static inline BOOL SpawnFoothillsVariantInline(D2DrlgLevelStrc * pLevel, int nGridX, int nGridY) {
+static inline BOOL SpawnFoothillsVariantInline(DRLG_LEVEL * pLevel, int nGridX, int nGridY) {
     int nPresetId = Outdoors::GetPresetCoordFromGrid(pLevel, nGridX, nGridY);
     if (nPresetId >= 0x393 && nPresetId <= 0x39a) {
       Outdoors::SpawnOutdoorLevelPresetEx(pLevel, nGridX, nGridY, nPresetId + 0x10, -1, 0);
@@ -404,7 +404,7 @@ static inline BOOL SpawnFoothillsVariantInline(D2DrlgLevelStrc * pLevel, int nGr
 
 // Places random decorative presets in Act 5 Bloody Foothills (level 0x6F). Tries up to 90 random positions to place up to 3 presets on empty grid cells, using seed-based random offsets and grid wrapping.
 // 1.14d mac: 0015cff8
-static void sPlaceAct5BloodyFoothillsRandomPresets(D2DrlgLevelStrc * pLevel) {
+static void sPlaceAct5BloodyFoothillsRandomPresets(DRLG_LEVEL * pLevel) {
     uint32_t nGridX;
     uint32_t nGridY;
     int nGridWidth;
@@ -414,7 +414,7 @@ static void sPlaceAct5BloodyFoothillsRandomPresets(D2DrlgLevelStrc * pLevel) {
     uint32_t nStartY;
     uint32_t nStartX;
     int nPlacedCount;
-    if (pLevel->eD2LevelId != 0x6f) {
+    if (pLevel->eLevelId != 0x6f) {
       return;
     }
 
@@ -467,41 +467,41 @@ static void sPlaceAct5BloodyFoothillsRandomPresets(D2DrlgLevelStrc * pLevel) {
 }
 
 // Places the fortress wall presets at the far edge of Act 5 Bloody Foothills. Spawns LvlPrest 0x370 and 0x380 (siege wall segments) at the computed bottom-right position based on the level data dimensions.
-static void sPlaceAct5SiegePresets(D2DrlgLevelStrc * pLevel) {
+static void sPlaceAct5SiegePresets(DRLG_LEVEL * pDrlgLevel) {
     int nX;
     int nY;
     D2DrlgLevelDataWildernessLevel* pLevelData;
-    if (!pLevel) {
+    if (!pDrlgLevel) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x26f);
       exit(-1);
     }
-    if (pLevel->eD2LevelId != 0x6f) {
+    if (pDrlgLevel->eLevelId != 0x6f) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x270);
       exit(-1);
     }
 
-    D2LvlPrestTxt* pLvlPrest;
-    pLevelData = pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData;
+    D2LvlPrestTxt* pPresetDef;
+    pLevelData = pDrlgLevel->pDrlgLevelData.pDrlgLevelOutdoorsData;
     if (!pLevelData) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x273);
       exit(-1);
     } else {
-      pLvlPrest = DATATBLS::LvlTbls::LvlPrestGetLine(0x370);
-      if (!pLvlPrest) {
+      pPresetDef = DATATBLS::LvlTbls::LvlPrestGetLine(0x370);
+      if (!pPresetDef) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x277);
         exit(-1);
       }
 
-      nX = pLevelData->nGridCoordsWidth - pLvlPrest->SizeX / 8;
-      nY = pLevelData->nGridCoordsHeight - pLvlPrest->SizeY / 8;
-      Outdoors::SpawnOutdoorLevelPresetEx(pLevel, nX, nY, 0x370, -1, 0);
-      Outdoors::SpawnOutdoorLevelPresetEx(pLevel, nX, nY - 2, 0x380, -1, 0);
+      nX = pLevelData->nGridCoordsWidth - pPresetDef->SizeX / 8;
+      nY = pLevelData->nGridCoordsHeight - pPresetDef->SizeY / 8;
+      Outdoors::SpawnOutdoorLevelPresetEx(pDrlgLevel, nX, nY, 0x370, -1, 0);
+      Outdoors::SpawnOutdoorLevelPresetEx(pDrlgLevel, nX, nY - 2, 0x380, -1, 0);
       return;
     }
 }
 
 // Places the bridge/ramp presets spanning the Bloody Foothills. Iterates from the right edge leftward, spawning consecutive LvlPrest IDs (0x361+) at Y=0 to form the bridge structure, up to 15 segments.
-void __stdcall PlaceAct5WallPresets(D2DrlgLevelStrc * pLevel) {
+void __stdcall PlaceAct5WallPresets(DRLG_LEVEL * pLevel) {
     int nSegmentWidth;
     int nX;
     int nSegmentIndex;
@@ -510,13 +510,13 @@ void __stdcall PlaceAct5WallPresets(D2DrlgLevelStrc * pLevel) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x28a);
       exit(-1);
     } else {
-      D2LvlPrestTxt* pLvlPrest;
-      pLvlPrest = DATATBLS::LvlTbls::LvlPrestGetLine(0x361);
-      if (!pLvlPrest) {
+      D2LvlPrestTxt* pPresetDef;
+      pPresetDef = DATATBLS::LvlTbls::LvlPrestGetLine(0x361);
+      if (!pPresetDef) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x28d);
         exit(-1);
       } else {
-        nSegmentWidth = pLvlPrest->SizeX / 8;
+        nSegmentWidth = pPresetDef->SizeX / 8;
         nX = pLevelData->nGridCoordsWidth - nSegmentWidth;
         nSegmentIndex = 0;
         while (nX >= 0) {
@@ -537,8 +537,8 @@ void __stdcall PlaceAct5WallPresets(D2DrlgLevelStrc * pLevel) {
 }
 
 // 1.14d mac: 0015c574
-void __fastcall InitAct5OutdoorLevel(D2DrlgLevelStrc * pLevel) {
-    if (pLevel->eD2LevelId == 0x6e) {
+void __fastcall InitAct5OutdoorLevel(DRLG_LEVEL * pLevel) {
+    if (pLevel->eLevelId == 0x6e) {
       PlaceAct5WallPresets(pLevel);
       return;
     }
@@ -548,7 +548,7 @@ void __fastcall InitAct5OutdoorLevel(D2DrlgLevelStrc * pLevel) {
     PlaceAct5OuterWalls(pLevel);
     PlaceAct5BorderPresets(pLevel);
     sPlaceAct5SpecialPresets(pLevel);
-    if (pLevel->eD2LevelId == 0x6f) {
+    if (pLevel->eLevelId == 0x6f) {
       sPlaceAct5SiegePresets(pLevel);
     }
 
@@ -557,8 +557,8 @@ void __fastcall InitAct5OutdoorLevel(D2DrlgLevelStrc * pLevel) {
     PlaceAct5SceneryPresets(pLevel);
 }
 
-static void * keep_0067db00 = (0 ? (sSpawnPresetIfGridFlagged(*(D2DrlgLevelStrc * *)0, *(D2DrlgLevelDataWildernessLevel * *)0, *(int *)0, *(int *)0, *(int *)0), (void *)0) : (void *)0);
-static void * keep_0067dca0 = (0 ? (MarkFrigidHighlandsExitInline(*(D2DrlgLevelStrc * *)0), (void *)0) : (void *)0);
-static void * keep_0067e210 = (0 ? (SpawnFoothillsVariantInline(*(D2DrlgLevelStrc * *)0, *(int *)0, *(int *)0), (void *)0) : (void *)0);
+static void * keep_0067db00 = (0 ? (sSpawnPresetIfGridFlagged(*(DRLG_LEVEL * *)0, *(D2DrlgLevelDataWildernessLevel * *)0, *(int *)0, *(int *)0, *(int *)0), (void *)0) : (void *)0);
+static void * keep_0067dca0 = (0 ? (MarkFrigidHighlandsExitInline(*(DRLG_LEVEL * *)0), (void *)0) : (void *)0);
+static void * keep_0067e210 = (0 ? (SpawnFoothillsVariantInline(*(DRLG_LEVEL * *)0, *(int *)0, *(int *)0), (void *)0) : (void *)0);
 
 } // namespace D2Common::Drlg::OutSiege

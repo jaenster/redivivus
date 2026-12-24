@@ -48,8 +48,8 @@
         "DrawBackground"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "WCHAR",
         "eD2LevelId",
         "int32_t",
@@ -297,7 +297,7 @@
         "OpenCube"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "uint8_t"
       ],
       "dh": "21f4e99c",

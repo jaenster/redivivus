@@ -167,25 +167,25 @@ void __thiscall Destructor(::SpinnerWrapper * pThis) {
 }
 
 // 1.14d mac: 000eea8e D2Client::UI::Spinner::SpinnerWrapper::OnMouseWheel
-int __thiscall OnMouseWheel(::SpinnerWrapper * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnMouseWheel(::SpinnerWrapper * pThis, PARAMS * pMsg) {
     int nResult = pThis->pImplementation->pVtable->OnMouseWheel(pThis->pImplementation, pMsg);
     return nResult;
 }
 
 // 1.14d mac: 000eeaae D2Client::UI::Spinner::SpinnerWrapper::OnMouseDown
-int __thiscall OnMouseDown(::SpinnerWrapper * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnMouseDown(::SpinnerWrapper * pThis, PARAMS * pMsg) {
     int nResult = pThis->pImplementation->pVtable->OnMouseDown(pThis->pImplementation, pMsg);
     return nResult;
 }
 
 // 1.14d mac: 000eeace D2Client::UI::Spinner::SpinnerWrapper::OnMouseUp
-int __thiscall OnMouseUp(::SpinnerWrapper * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnMouseUp(::SpinnerWrapper * pThis, PARAMS * pMsg) {
     int nResult = pThis->pImplementation->pVtable->OnMouseUp(pThis->pImplementation, pMsg);
     return nResult;
 }
 
 // 1.14d mac: 000eeaee D2Client::UI::Spinner::SpinnerWrapper::OnMouseMove
-int __thiscall OnMouseMove(::SpinnerWrapper * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnMouseMove(::SpinnerWrapper * pThis, PARAMS * pMsg) {
     int nResult = pThis->pImplementation->pVtable->OnMouseMove(pThis->pImplementation, pMsg);
     return nResult;
 }
@@ -196,31 +196,31 @@ void __thiscall Draw(::SpinnerWrapper * pThis) {
 }
 
 // 1.14d mac: 000eeb28 D2Client::UI::Spinner::SpinnerWrapper::OnChar
-int __thiscall OnChar(::SpinnerWrapper * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnChar(::SpinnerWrapper * pThis, PARAMS * pMsg) {
     int nResult = pThis->pImplementation->pVtable->OnChar(pThis->pImplementation, pMsg);
     return nResult;
 }
 
 // 1.14d mac: 000eeb48 D2Client::UI::Spinner::SpinnerWrapper::OnDownArrow
-int __thiscall OnDownArrow(::SpinnerWrapper * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnDownArrow(::SpinnerWrapper * pThis, PARAMS * pMsg) {
     int nResult = pThis->pImplementation->pVtable->OnDownArrow(pThis->pImplementation, pMsg);
     return nResult;
 }
 
 // 1.14d mac: 000eeb68 D2Client::UI::Spinner::SpinnerWrapper::OnUpArrow
-int __thiscall OnUpArrow(::SpinnerWrapper * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnUpArrow(::SpinnerWrapper * pThis, PARAMS * pMsg) {
     int nResult = pThis->pImplementation->pVtable->OnUpArrow(pThis->pImplementation, pMsg);
     return nResult;
 }
 
 // 1.14d mac: 000eeb88 D2Client::UI::Spinner::SpinnerWrapper::OnRightArrow
-int __thiscall OnRightArrow(::SpinnerWrapper * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnRightArrow(::SpinnerWrapper * pThis, PARAMS * pMsg) {
     int nResult = pThis->pImplementation->pVtable->OnRightArrow(pThis->pImplementation, pMsg);
     return nResult;
 }
 
 // 1.14d mac: 000eeba8 D2Client::UI::Spinner::SpinnerWrapper::OnLeftArrow
-int __thiscall OnLeftArrow(::SpinnerWrapper * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnLeftArrow(::SpinnerWrapper * pThis, PARAMS * pMsg) {
     int nResult = pThis->pImplementation->pVtable->OnLeftArrow(pThis->pImplementation, pMsg);
     return nResult;
 }

@@ -128,21 +128,21 @@
         "SMemCopy"
       ],
       "usedTypes": [
-        "D2LzwBufferStateStrc",
+        "DECOMPRESSIONINFO",
         "uint32_t"
       ],
       "dh": "e65a2b09",
       "paramStorage": [
         [
-          "pDstBuf",
+          "buffer",
           "Stack[0x4]:4"
         ],
         [
-          "pnBytesRequested",
+          "size",
           "Stack[0x8]:4"
         ],
         [
-          "pReadState",
+          "param",
           "Stack[0xc]:4"
         ]
       ]
@@ -162,21 +162,21 @@
         "SMemCopy"
       ],
       "usedTypes": [
-        "D2LzwBufferStateStrc",
+        "DECOMPRESSIONINFO",
         "uint32_t"
       ],
       "dh": "ab31b86f",
       "paramStorage": [
         [
-          "pSrc",
+          "buffer",
           "Stack[0x4]:4"
         ],
         [
-          "pnBytes",
+          "size",
           "Stack[0x8]:4"
         ],
         [
-          "pBufState",
+          "param",
           "Stack[0xc]:4"
         ]
       ]
@@ -197,22 +197,22 @@
         "explode"
       ],
       "usedTypes": [
-        "D2LzwBufferStateStrc",
+        "DECOMPRESSIONINFO",
         "int32_t",
         "uint8_t"
       ],
       "dh": "1b5b798f",
       "paramStorage": [
         [
-          "pDstData",
+          "dest",
           "Stack[0x4]:4"
         ],
         [
-          "pSrcData",
+          "source",
           "Stack[0x8]:4"
         ],
         [
-          "nSrcSize",
+          "sourcebytes",
           "Stack[0xc]:4"
         ]
       ]
@@ -236,15 +236,15 @@
       "dh": "bc1b6bba",
       "paramStorage": [
         [
-          "nSeed",
+          "key",
           "ECX:4"
         ],
         [
-          "pData",
+          "data",
           "EDX:4"
         ],
         [
-          "nByteLen",
+          "bytes",
           "EAX:4"
         ]
       ]
@@ -270,11 +270,11 @@
       "dh": "93b386c6",
       "paramStorage": [
         [
-          "nHashKind",
+          "hashtype",
           "Stack[0x4]:4"
         ],
         [
-          "szText",
+          "filename",
           "EAX:4"
         ]
       ]
@@ -299,7 +299,7 @@
       "dh": "14d3d28b",
       "paramStorage": [
         [
-          "nSeed",
+          "seed",
           "EAX:4"
         ]
       ]
@@ -331,11 +331,11 @@
           "Stack[0x4]:4"
         ],
         [
-          "pOutputBuf",
+          "buffer",
           "Stack[0x8]:4"
         ],
         [
-          "nBytesToRead",
+          "bytestoread",
           "Stack[0xc]:4"
         ],
         [
@@ -343,15 +343,15 @@
           "Stack[0x10]:4"
         ],
         [
-          "hFile",
+          "file",
           "EBX:4"
         ],
         [
-          "pdwBytesRead",
+          "bytesread",
           "ESI:4"
         ],
         [
-          "nFileOffset",
+          "position",
           "EDI:4"
         ]
       ]
@@ -371,7 +371,7 @@
         "ReadFileChecked"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
+        "FILEREC",
         "int32_t",
         "uint32_t"
       ],
@@ -413,8 +413,8 @@
         "GetBlockTableEntry"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
-        "D2MPQBlockEntryStrc",
+        "ARCHIVEREC",
+        "BLOCKENTRY",
         "int32_t"
       ],
       "dh": "1f2113d5",
@@ -444,8 +444,8 @@
         "Hash"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
-        "D2MPQHashEntryStrc",
+        "ARCHIVEREC",
+        "HASHENTRY",
         "int16_t",
         "uint16_t",
         "uint32_t"
@@ -453,19 +453,19 @@
       "dh": "04985ebc",
       "paramStorage": [
         [
-          "pArchive",
+          "archive",
           "ECX:4"
         ],
         [
-          "nLocale",
+          "languageId",
           "Stack[0x4]:2"
         ],
         [
-          "cPlatform",
+          "platformId",
           "Stack[0x8]:1"
         ],
         [
-          "szFileName",
+          "filename",
           "EAX:4"
         ]
       ]
@@ -485,7 +485,7 @@
         "memmove"
       ],
       "usedTypes": [
-        "D2MPQBlockEntryStrc",
+        "BLOCKENTRY",
         "uint32_t",
         "uint8_t"
       ],
@@ -558,7 +558,7 @@
         "GetStreamPosition"
       ],
       "usedTypes": [
-        "D2StormAudioStreamRec",
+        "AUDIOSTREAM",
         "int32_t",
         "uint32_t"
       ],
@@ -586,8 +586,8 @@
         "SMemFill"
       ],
       "usedTypes": [
-        "D2StormAsyncOpStrc",
-        "D2StormAudioStreamRec",
+        "REQUEST",
+        "AUDIOSTREAM",
         "uint32_t",
         "void *"
       ],
@@ -630,8 +630,8 @@
         "CheckArchiveHandle"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
-        "D2ArchiveStrc *"
+        "ARCHIVEREC",
+        "ARCHIVEREC *"
       ],
       "dh": "d64fff17",
       "paramStorage": [
@@ -664,7 +664,7 @@
       "dh": "5e545e2b",
       "paramStorage": [
         [
-          "szText",
+          "filename",
           "EAX:4"
         ]
       ]
@@ -683,8 +683,8 @@
         "CheckFileHandle"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
-        "D2MPQFileStrc *"
+        "FILEREC",
+        "FILEREC *"
       ],
       "dh": "7dbeb339",
       "paramStorage": [
@@ -722,7 +722,7 @@
       "dh": "b87b5bb7",
       "paramStorage": [
         [
-          "szText",
+          "path",
           "Stack[0x4]:4"
         ]
       ]
@@ -751,15 +751,15 @@
       "dh": "26c909dd",
       "paramStorage": [
         [
-          "bStripDir",
+          "strippath",
           "Stack[0x4]:4"
         ],
         [
-          "szFileName",
+          "inputpath",
           "ECX:4"
         ],
         [
-          "szOutPath",
+          "outputpath",
           "EDI:4"
         ]
       ]
@@ -792,11 +792,11 @@
           "Stack[0x4]:1"
         ],
         [
-          "szOutPath",
+          "localfilename",
           "EAX:4"
         ],
         [
-          "szFileName",
+          "filename",
           "ESI:4"
         ]
       ]
@@ -838,7 +838,7 @@
         "VerifyStreamFinish"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
+        "ARCHIVEREC",
         "uint32_t",
         "uint8_t"
       ],
@@ -894,7 +894,7 @@
       "dh": "d875a912",
       "paramStorage": [
         [
-          "szFileName",
+          "filename",
           "Stack[0x4]:4"
         ]
       ]
@@ -918,11 +918,11 @@
       "dh": "f95a46bd",
       "paramStorage": [
         [
-          "pfnCallback",
+          "f",
           "Stack[0x4]:4"
         ],
         [
-          "pUserParam",
+          "opaqueData",
           "Stack[0x8]:4"
         ]
       ]
@@ -947,7 +947,7 @@
       "dh": "c6cbfd25",
       "paramStorage": [
         [
-          "lpDS",
+          "directsound",
           "Stack[0x4]:4"
         ]
       ]
@@ -967,7 +967,7 @@
         "CheckArchiveHandle"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
+        "ARCHIVEREC",
         "int32_t"
       ],
       "dh": "190243e3",
@@ -1003,7 +1003,7 @@
       "dh": "4b554170",
       "paramStorage": [
         [
-          "D2Ini_bUseDirect",
+          "access",
           "Stack[0x4]:4"
         ]
       ]
@@ -1024,7 +1024,7 @@
       "dh": "03e127d1",
       "paramStorage": [
         [
-          "bEnable",
+          "enable",
           "Stack[0x4]:4"
         ]
       ]
@@ -1044,21 +1044,21 @@
         "CheckArchiveHandle"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
+        "ARCHIVEREC",
         "uint32_t"
       ],
       "dh": "f1c6762d",
       "paramStorage": [
         [
-          "pArchive",
+          "archive",
           "Stack[0x4]:4"
         ],
         [
-          "pnArchiveType",
+          "priority",
           "Stack[0x8]:4"
         ],
         [
-          "pnIsPriority",
+          "cdrom",
           "Stack[0xc]:4"
         ]
       ]
@@ -1080,21 +1080,21 @@
         "CheckArchiveHandle"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
+        "ARCHIVEREC",
         "int32_t"
       ],
       "dh": "f959ba4a",
       "paramStorage": [
         [
-          "pArchive",
+          "archive",
           "Stack[0x4]:4"
         ],
         [
-          "szOutBuffer",
+          "buffer",
           "Stack[0x8]:4"
         ],
         [
-          "nBufferSize",
+          "bufferchars",
           "Stack[0xc]:4"
         ]
       ]
@@ -1121,11 +1121,11 @@
       "dh": "82397c5b",
       "paramStorage": [
         [
-          "szText",
+          "buffer",
           "Stack[0x4]:4"
         ],
         [
-          "nMaxLength",
+          "bufferchars",
           "Stack[0x8]:4"
         ]
       ]
@@ -1146,17 +1146,17 @@
         "CheckFileHandle"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
+        "FILEREC",
         "int32_t"
       ],
       "dh": "b50dc00d",
       "paramStorage": [
         [
-          "pArchive",
+          "handle",
           "Stack[0x4]:4"
         ],
         [
-          "pFileTime",
+          "filetime",
           "Stack[0x8]:4"
         ]
       ]
@@ -1176,7 +1176,7 @@
         "CheckFileHandle"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
+        "FILEREC",
         "int32_t"
       ],
       "dh": "7449cbea",
@@ -1202,7 +1202,7 @@
         "CheckFileHandle"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
+        "FILEREC",
         "uint32_t"
       ],
       "dh": "e953d6ee",
@@ -1235,21 +1235,21 @@
         "SStrCopy"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
+        "FILEREC",
         "int32_t"
       ],
       "dh": "e8133f39",
       "paramStorage": [
         [
-          "pFile",
+          "file",
           "Stack[0x4]:4"
         ],
         [
-          "szText",
+          "buffer",
           "Stack[0x8]:4"
         ],
         [
-          "nBufferSize",
+          "bufferchars",
           "Stack[0xc]:4"
         ]
       ]
@@ -1271,7 +1271,7 @@
         "SStrCopy"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
+        "FILEREC",
         "int32_t"
       ],
       "dh": "2a124fbe",
@@ -1305,16 +1305,16 @@
         "CheckFileHandle"
       ],
       "usedTypes": [
-        "D2MPQFileStrc"
+        "FILEREC"
       ],
       "dh": "6132ba97",
       "paramStorage": [
         [
-          "pArchive",
+          "handle",
           "Stack[0x4]:4"
         ],
         [
-          "pdwSizeHigh",
+          "fileSizeHigh",
           "Stack[0x8]:4"
         ]
       ]
@@ -1334,17 +1334,17 @@
         "CheckFileHandle"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
+        "FILEREC",
         "LPDWORD"
       ],
       "dh": "71065731",
       "paramStorage": [
         [
-          "pMPQFile",
+          "handle",
           "Stack[0x4]:4"
         ],
         [
-          "pdwFileSizeHigh",
+          "filesizehigh",
           "Stack[0x8]:4"
         ]
       ]
@@ -1365,7 +1365,7 @@
         "CheckFileHandle"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
+        "FILEREC",
         "LPFILETIME"
       ],
       "dh": "7e4e3ddf",
@@ -1396,7 +1396,7 @@
       "dh": "1fc14702",
       "paramStorage": [
         [
-          "nBudgetBytesPerSec",
+          "bytesPerSec",
           "Stack[0x4]:4"
         ]
       ]
@@ -1426,7 +1426,7 @@
       "dh": "bd136ce4",
       "paramStorage": [
         [
-          "szText",
+          "path",
           "Stack[0x4]:4"
         ]
       ]
@@ -1451,7 +1451,7 @@
       "dh": "05b1c1a3",
       "paramStorage": [
         [
-          "nChunkSize",
+          "bytes",
           "Stack[0x4]:4"
         ]
       ]
@@ -1472,25 +1472,25 @@
         "CheckFileHandle"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
+        "FILEREC",
         "int32_t"
       ],
       "dh": "58badd5b",
       "paramStorage": [
         [
-          "pMPQFile",
+          "handle",
           "Stack[0x4]:4"
         ],
         [
-          "nDistanceToMove",
+          "distancetomove",
           "Stack[0x8]:4"
         ],
         [
-          "pnDistanceToMoveHigh",
+          "distancetomovehigh",
           "Stack[0xc]:4"
         ],
         [
-          "dwMoveMethod",
+          "movemethod",
           "Stack[0x10]:4"
         ]
       ]
@@ -1510,16 +1510,16 @@
       ],
       "usedTypes": [
         "int32_t",
-        "pfnSFileReadError"
+        "SFILEERRORPROC"
       ],
       "dh": "12b03c65",
       "paramStorage": [
         [
-          "nErrorMode",
+          "errormode",
           "Stack[0x4]:4"
         ],
         [
-          "pfnErrorHandler",
+          "errorproc",
           "Stack[0x8]:4"
         ]
       ]
@@ -1543,7 +1543,7 @@
       "dh": "f4224b54",
       "paramStorage": [
         [
-          "nLocale",
+          "lcid",
           "Stack[0x4]:2"
         ]
       ]
@@ -1564,7 +1564,7 @@
       "dh": "8c158240",
       "paramStorage": [
         [
-          "byPlatform",
+          "platformId",
           "Stack[0x4]:1"
         ]
       ]
@@ -1590,7 +1590,7 @@
       "dh": "ee681e77",
       "paramStorage": [
         [
-          "pFile",
+          "buffer",
           "Stack[0x4]:4"
         ]
       ]
@@ -1887,8 +1887,8 @@
         "CloseAllOpenFiles1"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
-        "D2ArchiveStrc *"
+        "ARCHIVEREC",
+        "ARCHIVEREC *"
       ],
       "dh": "cff1ceae",
       "paramStorage": [
@@ -2175,8 +2175,8 @@
         "SErrSetLastError"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
-        "D2MPQFileStrc",
+        "ARCHIVEREC",
+        "FILEREC",
         "uint32_t"
       ],
       "dh": "93207221",
@@ -2186,15 +2186,15 @@
           "Stack[0x4]:4"
         ],
         [
-          "nFileOffset",
+          "location",
           "Stack[0x8]:4"
         ],
         [
-          "pDstBuf",
+          "buffer",
           "Stack[0xc]:4"
         ],
         [
-          "nReadLen",
+          "bytes",
           "Stack[0x10]:4"
         ]
       ]
@@ -2214,18 +2214,18 @@
         "InternalReadAligned"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
-        "D2MPQFileStrc",
+        "ARCHIVEREC",
+        "FILEREC",
         "uint32_t"
       ],
       "dh": "a04314da",
       "paramStorage": [
         [
-          "nAlignedOffset",
+          "location",
           "EDX:4"
         ],
         [
-          "pMPQFile",
+          "file",
           "ESI:4"
         ]
       ]
@@ -2248,27 +2248,27 @@
         "InternalReadAligned"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
-        "D2MPQFileStrc",
+        "ARCHIVEREC",
+        "FILEREC",
         "uint32_t",
         "uint8_t"
       ],
       "dh": "c5c4c6a8",
       "paramStorage": [
         [
-          "pMPQFile",
+          "file",
           "ECX:4"
         ],
         [
-          "pOutputBuf",
+          "buffer",
           "Stack[0x4]:4"
         ],
         [
-          "nBytesToRead",
+          "bytes",
           "Stack[0x8]:4"
         ],
         [
-          "nFileOffset",
+          "location",
           "EAX:4"
         ]
       ]
@@ -2295,9 +2295,9 @@
         "SErrSetLastError"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
-        "D2MPQBlockEntryStrc",
-        "D2StormCryptApiStrc",
+        "ARCHIVEREC",
+        "BLOCKENTRY",
+        "CRYPTOAPI",
         "HGLOBAL",
         "HRSRC",
         "pfnCryptAcquireContextA",
@@ -2315,11 +2315,11 @@
       "dh": "00884bc3",
       "paramStorage": [
         [
-          "pArchive",
+          "handle",
           "Stack[0x4]:4"
         ],
         [
-          "pdwAuthResult",
+          "extendedresult",
           "Stack[0x8]:4"
         ]
       ]
@@ -2554,8 +2554,8 @@
         "CloseAllOpenFiles1B"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
-        "D2ArchiveStrc *"
+        "ARCHIVEREC",
+        "ARCHIVEREC *"
       ],
       "dh": "cf83c698",
       "paramStorage": [
@@ -3213,25 +3213,25 @@
         "GetBlockTableEntry"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
-        "D2ArchiveStrc *",
-        "D2MPQBlockEntryStrc",
-        "D2MPQBlockEntryStrc *",
+        "ARCHIVEREC",
+        "ARCHIVEREC *",
+        "BLOCKENTRY",
+        "BLOCKENTRY *",
         "uint32_t",
         "uint8_t"
       ],
       "dh": "8f7e903f",
       "paramStorage": [
         [
-          "pArchive",
+          "archivehandle",
           "ECX:4"
         ],
         [
-          "ppBlockEntryOut",
+          "block",
           "EDX:4"
         ],
         [
-          "szFileName",
+          "filename",
           "Stack[0x4]:4"
         ],
         [
@@ -3239,11 +3239,11 @@
           "Stack[0x8]:1"
         ],
         [
-          "ppArchiveOut",
+          "archive",
           "Stack[0xc]:4"
         ],
         [
-          "szDiskPathOut",
+          "diskname",
           "Stack[0x10]:4"
         ]
       ]
@@ -3265,21 +3265,21 @@
         "GetStreamPosition"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
+        "FILEREC",
         "uint32_t"
       ],
       "dh": "38d53577",
       "paramStorage": [
         [
-          "pFile",
+          "handle",
           "Stack[0x4]:4"
         ],
         [
-          "pdwCurrentPos",
+          "position",
           "Stack[0x8]:4"
         ],
         [
-          "pdwEndPos",
+          "maxposition",
           "Stack[0xc]:4"
         ]
       ]
@@ -3300,22 +3300,22 @@
         "SErrSetLastError"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
-        "D2StormAudioStreamRec",
+        "FILEREC",
+        "AUDIOSTREAM",
         "int32_t"
       ],
       "dh": "0b6f88d4",
       "paramStorage": [
         [
-          "hFile",
+          "handle",
           "Stack[0x4]:4"
         ],
         [
-          "plVolume",
+          "volume",
           "Stack[0x8]:4"
         ],
         [
-          "plPan",
+          "pan",
           "Stack[0xc]:4"
         ]
       ]
@@ -3336,22 +3336,22 @@
         "SErrSetLastError"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
-        "D2StormAudioStreamRec",
+        "FILEREC",
+        "AUDIOSTREAM",
         "int32_t"
       ],
       "dh": "9c691bc6",
       "paramStorage": [
         [
-          "hFile",
+          "handle",
           "Stack[0x4]:4"
         ],
         [
-          "lVolume",
+          "volume",
           "Stack[0x8]:4"
         ],
         [
-          "lPan",
+          "pan",
           "Stack[0xc]:4"
         ]
       ]
@@ -3373,17 +3373,17 @@
         "GetFileBlockEntry"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
+        "ARCHIVEREC",
         "uint8_t"
       ],
       "dh": "755d598a",
       "paramStorage": [
         [
-          "pArchive",
+          "archivehandle",
           "Stack[0x4]:4"
         ],
         [
-          "szFileName",
+          "filename",
           "Stack[0x8]:4"
         ],
         [
@@ -3406,8 +3406,8 @@
         "CloseAllOpenFiles1C"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
-        "D2ArchiveStrc *"
+        "ARCHIVEREC",
+        "ARCHIVEREC *"
       ],
       "dh": "d211721e",
       "paramStorage": [
@@ -3431,8 +3431,8 @@
         "CloseAllOpenFiles1D"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
-        "D2ArchiveStrc *"
+        "ARCHIVEREC",
+        "ARCHIVEREC *"
       ],
       "dh": "8ffba0a6",
       "paramStorage": [
@@ -3863,8 +3863,8 @@
         "CloseAllOpenFiles1E"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
-        "D2ArchiveStrc *"
+        "ARCHIVEREC",
+        "ARCHIVEREC *"
       ],
       "dh": "2dc8ae11",
       "paramStorage": [
@@ -3888,8 +3888,8 @@
         "CloseAllOpenFiles1F"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
-        "D2ArchiveStrc *"
+        "ARCHIVEREC",
+        "ARCHIVEREC *"
       ],
       "dh": "1c31742f",
       "paramStorage": [
@@ -3913,8 +3913,8 @@
         "CloseAllOpenFiles1G"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
-        "D2ArchiveStrc *"
+        "ARCHIVEREC",
+        "ARCHIVEREC *"
       ],
       "dh": "ef3722cf",
       "paramStorage": [
@@ -3938,8 +3938,8 @@
         "CloseAllOpenFiles1H"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
-        "D2ArchiveStrc *"
+        "ARCHIVEREC",
+        "ARCHIVEREC *"
       ],
       "dh": "56fadabe",
       "paramStorage": [
@@ -3963,8 +3963,8 @@
         "CloseAllOpenFiles1I"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
-        "D2ArchiveStrc *"
+        "ARCHIVEREC",
+        "ARCHIVEREC *"
       ],
       "dh": "cee61fc7",
       "paramStorage": [
@@ -4118,8 +4118,8 @@
         "SMemFree"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
-        "D2ArchiveStrc *"
+        "ARCHIVEREC",
+        "ARCHIVEREC *"
       ],
       "dh": "c9a61f9b",
       "paramStorage": [
@@ -4145,7 +4145,7 @@
         "SMemFree"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
+        "ARCHIVEREC",
         "uint8_t"
       ],
       "dh": "0dc6ff5e",
@@ -4218,8 +4218,8 @@
         "CloseAllOpenFiles1J"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
-        "D2ArchiveStrc *"
+        "ARCHIVEREC",
+        "ARCHIVEREC *"
       ],
       "dh": "ec0d5f49",
       "paramStorage": [
@@ -4243,8 +4243,8 @@
         "SFILE_CloseAllOpenFiles1"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
-        "D2ArchiveStrc *"
+        "ARCHIVEREC",
+        "ARCHIVEREC *"
       ],
       "dh": "dc091523",
       "paramStorage": [
@@ -4268,8 +4268,8 @@
         "SFILE_CloseAllOpenFiles2"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
-        "D2ArchiveStrc *"
+        "ARCHIVEREC",
+        "ARCHIVEREC *"
       ],
       "dh": "9ba75b18",
       "paramStorage": [
@@ -4588,7 +4588,7 @@
         "InitFileRecord"
       ],
       "usedTypes": [
-        "D2MPQFileStrc"
+        "FILEREC"
       ],
       "dh": "000188df",
       "paramStorage": [
@@ -4614,7 +4614,7 @@
         "SMemFree"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
+        "FILEREC",
         "uint32_t"
       ],
       "dh": "121727e7",
@@ -4641,7 +4641,7 @@
         "InsertFileRecordIntoList5"
       ],
       "usedTypes": [
-        "D2MPQFileStrc *",
+        "FILEREC *",
         "int *",
         "int32_t",
         "uint32_t"
@@ -4682,7 +4682,7 @@
         "InsertFileRecordIntoList2"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
+        "FILEREC",
         "int *",
         "int32_t",
         "uint32_t"
@@ -4723,7 +4723,7 @@
         "InsertFileRecordIntoList3"
       ],
       "usedTypes": [
-        "D2MPQFileStrc *",
+        "FILEREC *",
         "int *",
         "int32_t",
         "uint32_t"
@@ -4787,8 +4787,8 @@
         "SMemFree"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
-        "D2ArchiveStrc *",
+        "ARCHIVEREC",
+        "ARCHIVEREC *",
         "uint8_t"
       ],
       "dh": "76a6fafb",
@@ -4843,8 +4843,8 @@
         "FreeArchiveRecord"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
-        "D2MPQFileStrc *"
+        "FILEREC",
+        "FILEREC *"
       ],
       "dh": "8387f04a",
       "paramStorage": [
@@ -4870,7 +4870,7 @@
         "SMemFree"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
+        "ARCHIVEREC",
         "uint8_t"
       ],
       "dh": "dd85d19b",
@@ -4903,8 +4903,8 @@
         "SStrCopy"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
-        "D2ArchiveStrc *",
+        "ARCHIVEREC",
+        "ARCHIVEREC *",
         "StormLinkStrc",
         "uint32_t"
       ],
@@ -4956,28 +4956,28 @@
         "__security_check_cookie"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
-        "D2MPQBlockEntryStrc",
-        "D2MPQFileStrc",
+        "ARCHIVEREC",
+        "BLOCKENTRY",
+        "FILEREC",
         "uint32_t",
         "void *"
       ],
       "dh": "d958f8ab",
       "paramStorage": [
         [
-          "pArchive",
+          "archivehandle",
           "Stack[0x4]:4"
         ],
         [
-          "szFileName",
+          "filename",
           "Stack[0x8]:4"
         ],
         [
-          "dwFlags",
+          "flags",
           "Stack[0xc]:4"
         ],
         [
-          "phFile",
+          "handle",
           "Stack[0x10]:4"
         ]
       ]
@@ -4998,7 +4998,7 @@
         "LinkNode"
       ],
       "usedTypes": [
-        "D2MPQFileStrc *",
+        "FILEREC *",
         "int *",
         "int32_t",
         "uint32_t"
@@ -5071,7 +5071,7 @@
         "InsertFileRecordIntoList4"
       ],
       "usedTypes": [
-        "D2MPQFileStrc *",
+        "FILEREC *",
         "int *",
         "int32_t",
         "uint32_t"
@@ -5125,10 +5125,10 @@
         "SetEvent"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
-        "D2StormAsyncCompletionStrc",
-        "D2StormAsyncOpStrc",
-        "D2StormAudioStreamRec",
+        "FILEREC",
+        "TASYNCPARAMBLOCK",
+        "REQUEST",
+        "AUDIOSTREAM",
         "IDirectSoundBuffer",
         "int32_t",
         "uint32_t"
@@ -5136,59 +5136,59 @@
       "dh": "d727b6b3",
       "paramStorage": [
         [
-          "nFileOffset",
+          "offset",
           "Stack[0x4]:4"
         ],
         [
-          "pChunkWritePtr",
+          "buffer",
           "Stack[0x8]:4"
         ],
         [
-          "pReadBufferBase",
+          "bufferbegin",
           "Stack[0xc]:4"
         ],
         [
-          "pStream",
+          "soundbuffer",
           "Stack[0x10]:4"
         ],
         [
-          "pUserCtx2",
+          "soundbufferoffset",
           "Stack[0x14]:4"
         ],
         [
-          "pParentStream",
+          "stream",
           "Stack[0x18]:4"
         ],
         [
-          "nChunkSize",
+          "bytestoread",
           "Stack[0x1c]:4"
         ],
         [
-          "nTimeoutMs",
+          "requiredms",
           "Stack[0x20]:4"
         ],
         [
-          "bUrgent",
+          "urgent",
           "Stack[0x24]:4"
         ],
         [
-          "hCompletionEvent",
+          "event",
           "Stack[0x28]:4"
         ],
         [
-          "bQueueImmediately",
+          "autodelrequest",
           "Stack[0x2c]:4"
         ],
         [
-          "bIsLastChunk",
+          "triggerreadthread",
           "Stack[0x30]:4"
         ],
         [
-          "pCompletion",
+          "asyncparam",
           "Stack[0x34]:4"
         ],
         [
-          "pMPQFile",
+          "file",
           "EDI:4"
         ]
       ]
@@ -5210,14 +5210,14 @@
         "SMemFree"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
-        "D2MPQFileStrc *",
+        "FILEREC",
+        "FILEREC *",
         "uint32_t"
       ],
       "dh": "32abc98e",
       "paramStorage": [
         [
-          "pMPQFile",
+          "handle",
           "Stack[0x4]:4"
         ]
       ]
@@ -5238,18 +5238,18 @@
         "SFileOpenFileEx"
       ],
       "usedTypes": [
-        "D2MPQFileStrc *",
+        "FILEREC *",
         "int32_t",
         "uint32_t"
       ],
       "dh": "e8c29949",
       "paramStorage": [
         [
-          "szFilename",
+          "filename",
           "Stack[0x4]:4"
         ],
         [
-          "ppFile",
+          "handle",
           "Stack[0x8]:4"
         ]
       ]
@@ -5270,8 +5270,8 @@
         "SMemFree"
       ],
       "usedTypes": [
-        "D2StormAudioStreamRec",
-        "D2StormAudioStreamRec *",
+        "AUDIOSTREAM",
+        "AUDIOSTREAM *",
         "pfnEHHandlerRoutine",
         "uint32_t"
       ],
@@ -5299,7 +5299,7 @@
         "SMemFree"
       ],
       "usedTypes": [
-        "D2StormAudioStreamRec",
+        "AUDIOSTREAM",
         "uint8_t"
       ],
       "dh": "a41ab815",
@@ -5333,13 +5333,13 @@
         "SFileCloseFile"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
-        "D2ArchiveStrc *"
+        "ARCHIVEREC",
+        "ARCHIVEREC *"
       ],
       "dh": "1bacab78",
       "paramStorage": [
         [
-          "pArchive",
+          "handle",
           "Stack[0x4]:4"
         ]
       ]
@@ -5360,7 +5360,7 @@
         "AUDIOSTREAM_Destructor"
       ],
       "usedTypes": [
-        "D2StormAudioStreamRec",
+        "AUDIOSTREAM",
         "StormLinkedListStrc"
       ],
       "dh": "7f8b17b9",
@@ -5391,7 +5391,7 @@
         "SMemFree"
       ],
       "usedTypes": [
-        "D2StormAudioStreamRec",
+        "AUDIOSTREAM",
         "uint32_t"
       ],
       "dh": "4dfea73c",
@@ -5419,8 +5419,8 @@
         "IssueRequest"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
-        "D2StormAudioStreamRec",
+        "FILEREC",
+        "AUDIOSTREAM",
         "SFILE_CheckAudioStreams_Slotmc",
         "int32_t",
         "uint32_t"
@@ -5443,8 +5443,8 @@
         "SMemFree"
       ],
       "usedTypes": [
-        "D2StormAudioStreamRec",
-        "D2StormAudioStreamRec *",
+        "AUDIOSTREAM",
+        "AUDIOSTREAM *",
         "uint32_t"
       ],
       "dh": "c88c9601"
@@ -5466,7 +5466,7 @@
         "AUDIOSTREAM_Destructor"
       ],
       "usedTypes": [
-        "D2StormAsyncOpStrc",
+        "REQUEST",
         "StormLinkStrc",
         "StormLinkStrc *",
         "pfnEHHandlerRoutine",
@@ -5496,7 +5496,7 @@
         "SMemFree"
       ],
       "usedTypes": [
-        "D2StormAsyncOpStrc",
+        "REQUEST",
         "uint8_t"
       ],
       "dh": "cf47a50d",
@@ -5534,7 +5534,7 @@
         "FreeArchiveRecord"
       ],
       "usedTypes": [
-        "D2StormAsyncOpStrc",
+        "REQUEST",
         "intptr_t"
       ],
       "dh": "d2e77103"
@@ -5555,7 +5555,7 @@
         "SMemFree"
       ],
       "usedTypes": [
-        "D2StormAsyncOpStrc",
+        "REQUEST",
         "StormLinkedListStrc"
       ],
       "dh": "ff3a92f1",
@@ -5587,8 +5587,8 @@
         "SMemFree"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
-        "D2StormAsyncOpStrc",
+        "FILEREC",
+        "REQUEST",
         "StormEventRecStrc",
         "StormLinkStrc",
         "StormLinkStrc *",
@@ -5597,11 +5597,11 @@
       "dh": "a6bd3341",
       "paramStorage": [
         [
-          "hFileHandle",
+          "buffer",
           "Stack[0x4]:4"
         ],
         [
-          "pMPQFile",
+          "soundbuffer",
           "Stack[0x8]:4"
         ]
       ]
@@ -5621,32 +5621,32 @@
         "GetTickCount"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
-        "D2StormAsyncOpStrc",
-        "D2StormAsyncOpStrc *",
+        "ARCHIVEREC",
+        "REQUEST",
+        "REQUEST *",
         "int32_t",
         "uint32_t"
       ],
       "dh": "2f81d99b",
       "paramStorage": [
         [
-          "nFileHandle",
+          "lastarchive",
           "Stack[0x4]:4"
         ],
         [
-          "nCurrentFilePos",
+          "lastarchivelocation",
           "Stack[0x8]:4"
         ],
         [
-          "ppReadyRequest",
+          "nextreq",
           "Stack[0xc]:4"
         ],
         [
-          "ppTimeoutRequest",
+          "urgentreq",
           "Stack[0x10]:4"
         ],
         [
-          "ppMinTimeout",
+          "lowcompletetime",
           "Stack[0x14]:4"
         ]
       ]
@@ -5677,8 +5677,8 @@
         "SMemFree"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
-        "D2StormAsyncOpStrc",
+        "ARCHIVEREC",
+        "REQUEST",
         "StormEventRecStrc",
         "StormLinkStrc",
         "StormLinkStrc *",
@@ -5749,7 +5749,7 @@
         "SetRequestUrgentByBuffer"
       ],
       "usedTypes": [
-        "D2StormAsyncOpStrc"
+        "REQUEST"
       ],
       "dh": "6e65eac7",
       "paramStorage": [
@@ -5827,15 +5827,15 @@
         "SMemFree"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
-        "D2StormAudioStreamRec",
-        "D2StormAudioStreamRec *",
+        "FILEREC",
+        "AUDIOSTREAM",
+        "AUDIOSTREAM *",
         "uint32_t"
       ],
       "dh": "cdb8d838",
       "paramStorage": [
         [
-          "hFile",
+          "handle",
           "Stack[0x4]:4"
         ]
       ]
@@ -5894,9 +5894,9 @@
         "SErrDisplayError"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
-        "D2StormAsyncCompletionStrc",
-        "D2StormAsyncOpStrc",
+        "FILEREC",
+        "TASYNCPARAMBLOCK",
+        "REQUEST",
         "LPOVERLAPPED",
         "uint32_t",
         "uint8_t"
@@ -5904,31 +5904,31 @@
       "dh": "2ce089c3",
       "paramStorage": [
         [
-          "pFileHandle",
+          "handle",
           "Stack[0x4]:4"
         ],
         [
-          "pOutputBuffer",
+          "buffer",
           "Stack[0x8]:4"
         ],
         [
-          "nBytesToRead",
+          "bytestoread",
           "Stack[0xc]:4"
         ],
         [
-          "pBytesRead",
+          "bytesread",
           "Stack[0x10]:4"
         ],
         [
-          "lpOverlapped",
+          "overlapped",
           "Stack[0x14]:4"
         ],
         [
-          "dwReadFlags",
+          "overlappedpriority",
           "Stack[0x18]:4"
         ],
         [
-          "pCompletion",
+          "asyncparam",
           "Stack[0x1c]:4"
         ]
       ]
@@ -5955,7 +5955,7 @@
         "SErrSetLastError"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
+        "ARCHIVEREC",
         "LPOVERLAPPED",
         "uint32_t",
         "uint8_t",
@@ -5964,35 +5964,35 @@
       "dh": "44f83e0e",
       "paramStorage": [
         [
-          "pArchive",
+          "archive",
           "Stack[0x4]:4"
         ],
         [
-          "pFileHandle",
+          "filename",
           "Stack[0x8]:4"
         ],
         [
-          "ppOutBuffer",
+          "buffer",
           "Stack[0xc]:4"
         ],
         [
-          "pdwOutSize",
+          "bytes",
           "Stack[0x10]:4"
         ],
         [
-          "nExtraPadBytes",
+          "extraBytes",
           "Stack[0x14]:4"
         ],
         [
-          "nSearchScope",
+          "flags",
           "Stack[0x18]:4"
         ],
         [
-          "nReadCtx",
+          "overlapped",
           "Stack[0x1c]:4"
         ],
         [
-          "nReadFlags",
+          "overlappedpriority",
           "Stack[0x20]:4"
         ]
       ]
@@ -6012,30 +6012,30 @@
         "SFileReadFileEx2"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
+        "FILEREC",
         "LPOVERLAPPED",
         "uint32_t"
       ],
       "dh": "3e8fd3c0",
       "paramStorage": [
         [
-          "pMPQFile",
+          "handle",
           "Stack[0x4]:4"
         ],
         [
-          "pOutputBuffer",
+          "buffer",
           "Stack[0x8]:4"
         ],
         [
-          "nBytesToRead",
+          "bytestoread",
           "Stack[0xc]:4"
         ],
         [
-          "pnSize",
+          "bytesread",
           "Stack[0x10]:4"
         ],
         [
-          "pAsyncReadCtx",
+          "overlapped",
           "Stack[0x14]:4"
         ]
       ]
@@ -6055,35 +6055,35 @@
         "SFileReadFileEx2"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
-        "D2StormAsyncCompletionStrc",
+        "FILEREC",
+        "TASYNCPARAMBLOCK",
         "LPOVERLAPPED",
         "uint32_t"
       ],
       "dh": "cfacc77f",
       "paramStorage": [
         [
-          "pMPQFile",
+          "handle",
           "Stack[0x4]:4"
         ],
         [
-          "pOutputBuffer",
+          "buffer",
           "Stack[0x8]:4"
         ],
         [
-          "nBytesToRead",
+          "bytestoread",
           "Stack[0xc]:4"
         ],
         [
-          "pnSize",
+          "bytesread",
           "Stack[0x10]:4"
         ],
         [
-          "pAsyncReadCtx",
+          "overlapped",
           "Stack[0x14]:4"
         ],
         [
-          "pCompletion",
+          "asyncparam",
           "Stack[0x18]:4"
         ]
       ]
@@ -6108,16 +6108,16 @@
         "SFileCloseFile"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
-        "D2MPQBlockEntryStrc",
-        "D2MPQFileStrc",
+        "ARCHIVEREC",
+        "BLOCKENTRY",
+        "FILEREC",
         "uint32_t",
         "uint8_t"
       ],
       "dh": "f0e92fd7",
       "paramStorage": [
         [
-          "pArchive",
+          "archive",
           "ECX:4"
         ],
         [
@@ -6125,7 +6125,7 @@
           "Stack[0x4]:4"
         ],
         [
-          "nNumEntries",
+          "dwBlockTblEntries",
           "Stack[0x8]:4"
         ]
       ]
@@ -6147,7 +6147,7 @@
       ],
       "usedTypes": [
         "D2FileChunkHeaderStrc",
-        "D2MPQFileStrc",
+        "FILEREC",
         "int32_t",
         "uint32_t"
       ],
@@ -6192,8 +6192,8 @@
         "SetEvent"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
-        "D2StormAudioStreamRec",
+        "FILEREC",
+        "AUDIOSTREAM",
         "IDirectSoundBuffer",
         "WAVEFORMATEX",
         "int32_t",
@@ -6202,31 +6202,31 @@
       "dh": "7c1e643c",
       "paramStorage": [
         [
-          "hFile",
+          "handle",
           "Stack[0x4]:4"
         ],
         [
-          "dwBufferBytes",
+          "buffersize",
           "Stack[0x8]:4"
         ],
         [
-          "dwFlags",
+          "flags",
           "Stack[0xc]:4"
         ],
         [
-          "dwInitialPos",
+          "offset",
           "Stack[0x10]:4"
         ],
         [
-          "lVolume",
+          "volume",
           "Stack[0x14]:4"
         ],
         [
-          "lPan",
+          "pan",
           "Stack[0x18]:4"
         ],
         [
-          "lpDSB",
+          "soundbuffer",
           "Stack[0x1c]:4"
         ]
       ]
@@ -6255,23 +6255,23 @@
       "dh": "1f89a581",
       "paramStorage": [
         [
-          "pArchive",
+          "filename",
           "Stack[0x4]:4"
         ],
         [
-          "ppOutBuffer",
+          "buffer",
           "Stack[0x8]:4"
         ],
         [
-          "pdwOutSize",
+          "bytes",
           "Stack[0xc]:4"
         ],
         [
-          "nSize",
+          "extraBytes",
           "Stack[0x10]:4"
         ],
         [
-          "nReadCtx",
+          "overlapped",
           "Stack[0x14]:4"
         ]
       ]
@@ -6291,7 +6291,7 @@
         "SFileLoadFileEx2"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
+        "ARCHIVEREC",
         "LPOVERLAPPED",
         "uint32_t",
         "void *"
@@ -6299,31 +6299,31 @@
       "dh": "d8786718",
       "paramStorage": [
         [
-          "pArchive",
+          "archive",
           "Stack[0x4]:4"
         ],
         [
-          "pFileHandle",
+          "filename",
           "Stack[0x8]:4"
         ],
         [
-          "ppOutBuffer",
+          "buffer",
           "Stack[0xc]:4"
         ],
         [
-          "pdwOutSize",
+          "bytes",
           "Stack[0x10]:4"
         ],
         [
-          "nExtraPadBytes",
+          "extraBytes",
           "Stack[0x14]:4"
         ],
         [
-          "nSearchScope",
+          "flags",
           "Stack[0x18]:4"
         ],
         [
-          "nReadCtx",
+          "overlapped",
           "Stack[0x1c]:4"
         ]
       ]
@@ -6354,8 +6354,8 @@
         "ReadAdditionalAttributes"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
-        "D2ArchiveStrc *",
+        "ARCHIVEREC",
+        "ARCHIVEREC *",
         "SFILE_s_OpenArchive_Slotm",
         "SFILE_s_OpenArchive_Slotmc",
         "StormLinkStrc",
@@ -6398,21 +6398,21 @@
         "SFileDdaBeginEx"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
+        "FILEREC",
         "uint32_t"
       ],
       "dh": "d7ebe945",
       "paramStorage": [
         [
-          "hFile",
+          "handle",
           "Stack[0x4]:4"
         ],
         [
-          "dwBufferBytes",
+          "buffersize",
           "Stack[0x8]:4"
         ],
         [
-          "dwFlags",
+          "flags",
           "Stack[0xc]:4"
         ]
       ]
@@ -6441,15 +6441,15 @@
         "OpenArchive"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
-        "D2ArchiveStrc *",
-        "D2MPQHeaderStrc",
+        "ARCHIVEREC",
+        "ARCHIVEREC *",
+        "ARCHIVEHEADER",
         "uint32_t"
       ],
       "dh": "82b9faa5",
       "paramStorage": [
         [
-          "szArchiveName",
+          "archivename",
           "Stack[0x4]:4"
         ],
         [
@@ -6457,11 +6457,11 @@
           "Stack[0x8]:4"
         ],
         [
-          "nFlags",
+          "flags",
           "Stack[0xc]:4"
         ],
         [
-          "ppArchive",
+          "handle",
           "Stack[0x10]:4"
         ]
       ]
@@ -6491,11 +6491,11 @@
         "SErrSetLastError"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
-        "D2ArchiveStrc *",
-        "D2MPQFileStrc",
-        "D2MPQFileStrc *",
-        "D2MPQHeaderStrc",
+        "ARCHIVEREC",
+        "ARCHIVEREC *",
+        "FILEREC",
+        "FILEREC *",
+        "ARCHIVEHEADER",
         "uint32_t"
       ],
       "dh": "ed474445",
@@ -6505,7 +6505,7 @@
           "Stack[0x4]:4"
         ],
         [
-          "szFileName",
+          "filename",
           "Stack[0x8]:4"
         ],
         [
@@ -6513,11 +6513,11 @@
           "Stack[0xc]:4"
         ],
         [
-          "nFlags",
+          "flags",
           "Stack[0x10]:4"
         ],
         [
-          "ppArchive",
+          "handle",
           "Stack[0x14]:4"
         ]
       ]

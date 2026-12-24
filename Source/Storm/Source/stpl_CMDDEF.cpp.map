@@ -24,7 +24,7 @@
       "dh": "73384d9b",
       "paramStorage": [
         [
-          "nLinkOffset",
+          "linkoffset",
           "Stack[0x4]:4"
         ]
       ]
@@ -81,11 +81,11 @@
           "Stack[0x4]:4"
         ],
         [
-          "nLinkType",
+          "linktype",
           "Stack[0x8]:4"
         ],
         [
-          "pExisting",
+          "existingptr",
           "Stack[0xc]:4"
         ]
       ]
@@ -232,15 +232,15 @@
       "dh": "df7d730a",
       "paramStorage": [
         [
-          "nLinkType",
+          "location",
           "Stack[0x4]:4"
         ],
         [
-          "nExtraBytes",
+          "extrabytes",
           "Stack[0x8]:4"
         ],
         [
-          "dwFlags",
+          "flags",
           "Stack[0xc]:4"
         ]
       ]

@@ -111,20 +111,20 @@ void __fastcall ConvertCoordToPerspectiveView(int * pX, int * pY) {
     *pY = nY;
 }
 
-void __fastcall DrawDrawRoomUnits(D2RoomStrc * pRoom) {
-    D2RoomStrc** ppAdjacentRooms;
+void __fastcall DrawDrawRoomUnits(ROOM * pRoom) {
+    ROOM** ppAdjacentRooms;
     uint32_t nRoomCount;
     D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppAdjacentRooms, (int*)&nRoomCount);
     for (uint32_t i = 0; i < nRoomCount; i++) {
-      for (D2UnitStrc* pUnit = pRoom->pUnitList; pUnit; pUnit = pUnit->pRoomNext) {
+      for (::UNIT* pUnit = pRoom->pUnitList; pUnit; pUnit = pUnit->ptRoomNext) {
         const int nX = D2Common::Units::GetScreenX(pUnit) - MouseXOffset;
         const int nY = D2Common::Units::GetScreenY(pUnit) - MouseYOffset;
         D2gfx::D2GFX::DrawSolidRectEx(nX, nY, nX + 4, nY + 4, 0xff, DRAW_SOLID);
-        if (pUnit && UnitGetType(pUnit) == UNIT_WARP) {
+        if (pUnit && UnitGetType(pUnit) == UNIT_ROOMTILE) {
           // The asm walks unit+0x54 as a list of {x at 0x0, y at 0x4, next at 0x20} nodes, a
           // layout that is not D2GfxInfoStrc (0x00..0x27 are its component flags). The body never
           // runs in 1.14d: warps never get a pGfxInfo (InitCommonData skips InitUnitGfx for
-          // UNIT_WARP and AllocUnit zeroes the unit), and nothing calls this function. The next
+          // UNIT_ROOMTILE and AllocUnit zeroes the unit), and nothing calls this function. The next
           // link is read as 4 bytes, as the 32-bit pointer was.
           for (D2GfxInfoStrc* pGfxInfo = pUnit->pGfxInfo; pGfxInfo; pGfxInfo = (D2GfxInfoStrc*)(uintptr_t)*(uint32_t*)(pGfxInfo->nComponentFlags + 0x20)) {
             D2gfx::D2GFX::DrawLine(D2Common::Units::GetScreenX(pUnit) - MouseXOffset, D2Common::Units::GetScreenY(pUnit) - MouseYOffset, *(int*)pGfxInfo->nComponentFlags - MouseXOffset, *(int*)(pGfxInfo->nComponentFlags + 4) - MouseYOffset, 0xff, 0xff);
@@ -143,8 +143,8 @@ void __fastcall DebugDrawRoomBoundsRect(int32_t nX, int32_t nY, BYTE bColor) {
     D2gfx::D2GFX::DrawRect(&rect, bColor);
 }
 
-void __stdcall DebugDrawUnitShadowBounds(D2UnitStrc * pUnit) {
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+void __stdcall DebugDrawUnitShadowBounds(::UNIT * pUnit) {
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     D2LvlWarpTxt* pLvlWarpTxt = D2Common::DUNGEON::Dungeon::GetLvlWarpTxtForWarpUnit(pRoom, pUnit);
     if (!pLvlWarpTxt) {
       return;
@@ -183,18 +183,18 @@ void __stdcall DebugDrawUnitShadowBounds(D2UnitStrc * pUnit) {
 
 void __stdcall DebugDrawWarpUnitBounds() {
     uint32_t i;
-    D2RoomStrc** ppAdjacentRooms;
+    ROOM** ppAdjacentRooms;
     uint32_t nRoomCount;
-    D2UnitStrc* pUnit;
-    D2RoomStrc* pRoom = UNIT::CUnit::GetCurrentRoom();
+    ::UNIT* pUnit;
+    ROOM* pRoom = UNIT::CUnit::GetCurrentRoom();
     if (!pRoom) {
       return;
     }
 
     D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppAdjacentRooms, (int*)&nRoomCount);
     for (i = 0; i < nRoomCount; i++) {
-      for (pUnit = pRoom->pUnitList; pUnit; pUnit = pUnit->pRoomNext) {
-        if (UnitGetType(pUnit) == UNIT_WARP) {
+      for (pUnit = pRoom->pUnitList; pUnit; pUnit = pUnit->ptRoomNext) {
+        if (UnitGetType(pUnit) == UNIT_ROOMTILE) {
           DebugDrawUnitShadowBounds(pUnit);
         }
       }
@@ -215,7 +215,7 @@ void __stdcall DrawUpdateMouseWorldOffsets() {
       gnMouseWorldXBorder = 0;
     }
 
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pUnit = UNIT::Player::GetPlayerUnitUI();
     int32_t nTargetX = D2Common::Units::GetScreenX(pUnit);
     int32_t nTargetY = D2Common::Units::GetScreenY(pUnit);
     MouseXOffset = nTargetX - ui::ScreenSizeX / 2;
@@ -229,21 +229,21 @@ void __stdcall DrawUpdateMouseWorldOffsets() {
     MouseYOffset += nShakeY;
 }
 
-void __stdcall DrawDrawRoomCollisionGrid(D2RoomStrc * pRoom) {
+void __stdcall DrawDrawRoomCollisionGrid(ROOM * pRoom) {
     int32_t nGridIndex;
     D2DrlgRoomCoordsStrc roomCoords;
     RECT rect;
     int nScreenY;
     int nScreenX;
     D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &roomCoords);
-    int nY = roomCoords.dwYStart + 2;
-    if (!(nY < roomCoords.dwYSize + 5 + roomCoords.dwYStart)) {
+    int nY = roomCoords.nBackCornerGameY + 2;
+    if (!(nY < roomCoords.nSizeGameY + 5 + roomCoords.nBackCornerGameY)) {
       return;
     }
 
-    int nXStart = roomCoords.dwXStart;
-    int nXEnd = roomCoords.dwXSize + 5 + roomCoords.dwXStart;
-    int nYStart = roomCoords.dwYStart;
+    int nXStart = roomCoords.nBackCornerGameX;
+    int nXEnd = roomCoords.nSizeGameX + 5 + roomCoords.nBackCornerGameX;
+    int nYStart = roomCoords.nBackCornerGameY;
     do {
       int nX;
       nX = nXStart + 3;
@@ -261,16 +261,16 @@ void __stdcall DrawDrawRoomCollisionGrid(D2RoomStrc * pRoom) {
         nScreenY -= MouseYOffset;
         D2gfx::D2GFX::DrawString(nScreenX, nScreenY, "%d", nGridIndex);
         nX += 5;
-        nXEnd = roomCoords.dwXSize + 5 + roomCoords.dwXStart;
-        nXStart = roomCoords.dwXStart;
-        nYStart = roomCoords.dwYStart;
+        nXEnd = roomCoords.nSizeGameX + 5 + roomCoords.nBackCornerGameX;
+        nXStart = roomCoords.nBackCornerGameX;
+        nYStart = roomCoords.nBackCornerGameY;
       }
 
       nY += 5;
-    } while (nY < roomCoords.dwYSize + 5 + nYStart);
+    } while (nY < roomCoords.nSizeGameY + 5 + nYStart);
 }
 
-void __stdcall DrawDrawRoomWallTiles(D2RoomStrc * pRoom) {
+void __stdcall DrawDrawRoomWallTiles(ROOM * pRoom) {
     int nTileCount;
     D2DrlgTileDataStrc* pWallTiles = D2Common::DUNGEON::Dungeon::DrlgRoomGetWallTilesFromRoom(pRoom, &nTileCount);
     if (!pWallTiles && nTileCount) {
@@ -289,7 +289,7 @@ void __stdcall DrawDrawRoomWallTiles(D2RoomStrc * pRoom) {
       int nScreenX = (pTile->nPosX + roomCoords.sTileRect.left) * 5 + 3;
       int nScreenY = (pTile->nPosY + roomCoords.sTileRect.top) * 5 + 3;
       D2Common::Drlg::Transform::CoordsMapToScreen(&nScreenX, &nScreenY);
-      if (pTile->nTileType == 0xf || (pTile->nFlags & 0x1c000) != 0x4000) {
+      if (pTile->eTileType == BASE_ROOF || (pTile->nFlags & 0x1c000) != 0x4000) {
         continue;
       }
 
@@ -350,8 +350,8 @@ void __stdcall DebugDrawLogicalRoomOverlay() {
       return;
     }
 
-    D2UnitStrc* pUnit = UNIT::Player::UnitGetControlUnit();
-    eD2UnitType eUnitType = UnitGetType(pUnit);
+    ::UNIT* pUnit = UNIT::Player::UnitGetControlUnit();
+    UNIT_TYPE eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nX = pUnit->pPath.pStaticPath->nPosX;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -369,7 +369,7 @@ void __stdcall DebugDrawLogicalRoomOverlay() {
       nY = 0;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     int32_t nGridIndex = D2Common::DUNGEON::Dungeon::GetGridIndex(pRoom, nX, nY);
     D2gfx::D2GFX::DrawString(10, 0x37, "Logical Room->%d", nGridIndex);
     DrawDrawRoomCollisionGrid(pRoom);

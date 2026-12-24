@@ -90,7 +90,7 @@ static uint32_t gaCompCharClassTokens[25] = {
     0x20204354,
     0x20204f52
 }; D2_STATIC_GUARD(gaCompCharClassTokens, "gaCompCharClassTokens");
-static uint32_t gnD2CompCOFLayerCount = 0x14; D2_STATIC_GUARD(gnD2CompCOFLayerCount, "gnD2CompCOFLayerCount");
+static uint32_t sgnPlayerModeTokenTblSize = 0x14; D2_STATIC_GUARD(sgnPlayerModeTokenTblSize, "sgnPlayerModeTokenTblSize");
 static uint32_t gaCompAnimModeTokens[20] = {
     0x20205444,
     0x2020554e,
@@ -1666,35 +1666,35 @@ static void * sAssertNotNull(void * pValue) {
 static uint8_t * __stdcall sLoadAndCheckCOFFile(char * szCOFFilePath, uint32_t * pnSize) {
     int32_t nLineNum = 0x3eb;
     char* pszSourceFile = ".\\Src\\D2Comp.cpp";
-    uint8_t* pArchive = (uint8_t*)D2Hell::D2FileAllocAndLoadD2File(D2WinArchive::GetMemoryPool(), szCOFFilePath, pnSize, pszSourceFile, nLineNum);
-    if (!pArchive) {
+    uint8_t* lpbCofData = (uint8_t*)D2Hell::D2FileAllocAndLoadD2File(D2WinArchive::GetMemoryPool(), szCOFFilePath, pnSize, pszSourceFile, nLineNum);
+    if (!lpbCofData) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (uint8_t*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x3ec);
       exit(-1);
     } else {
-      if (pArchive[3] != '\x14') {
+      if (lpbCofData[3] != COF_VERSION) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (uint8_t*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x3f5);
         exit(-1);
       }
 
-      return pArchive;
+      return lpbCofData;
     }
 }
 
 // 1.14d mac: 0003f458
-static uint8_t * __stdcall sCheckCOFLayerData(int32_t nLayerIndex, int32_t nFrameIndex, uint8_t * pbyCofData) {
-    if (!pbyCofData) {
+static uint8_t * __stdcall sCheckCOFLayerData(int32_t nLayerIndex, int32_t nFrameIndex, uint8_t * lpbCofData) {
+    if (!lpbCofData) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x400);
       exit(-1);
     }
 
-    uint32_t nFrames = pbyCofData[1];
-    uint8_t* pLayerOrder = pbyCofData + 0x1c + nFrames + pbyCofData[0] * (nFrames * nLayerIndex + nFrameIndex + 9);
-    if (!pLayerOrder) {
+    uint32_t nFrames = lpbCofData[1];
+    uint8_t* lpbFirstByte = lpbCofData + 0x1c + nFrames + lpbCofData[0] * (nFrames * nLayerIndex + nFrameIndex + 9);
+    if (!lpbFirstByte) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x408);
       exit(-1);
     }
 
-    return pLayerOrder;
+    return lpbFirstByte;
 }
 
 // The cached COF entry for this class, mode and weapon class, with one more reference taken, or NULL.
@@ -1717,31 +1717,31 @@ static D2CompCofCacheEntryStrc * __stdcall sFindOrAllocCOFCacheEntry(int32_t nPl
       return pEntry;
     }
 
-    D2CompCofCacheEntryStrc* pCacheNode = (D2CompCofCacheEntryStrc*)D2_ALLOC_AT(sizeof(D2CompCofCacheEntryStrc), ".\\Src\\D2Comp.cpp", 0x437);
-    memset(pCacheNode, 0, sizeof(D2CompCofCacheEntryStrc));
-    pCacheNode->nAnimMode = nAnimMode;
-    pCacheNode->nPlayerClassId = nPlayerClassId;
+    D2CompCofCacheEntryStrc* pNewCofNode = (D2CompCofCacheEntryStrc*)D2_ALLOC_AT(sizeof(D2CompCofCacheEntryStrc), ".\\Src\\D2Comp.cpp", 0x437);
+    memset(pNewCofNode, 0, sizeof(D2CompCofCacheEntryStrc));
+    pNewCofNode->nAnimMode = nAnimMode;
+    pNewCofNode->nPlayerClassId = nPlayerClassId;
     D2CompCofCacheEntryStrc* pHead = gpCOFCacheHead;
-    pCacheNode->nRefCount++;
-    pCacheNode->dwWeaponClassToken = dwWeaponClassToken;
-    pCacheNode->pNext = pHead;
-    pCacheNode->pPrev = 0;
+    pNewCofNode->nRefCount++;
+    pNewCofNode->dwWeaponClassToken = dwWeaponClassToken;
+    pNewCofNode->pNext = pHead;
+    pNewCofNode->pPrev = 0;
     if (pHead) {
-      pHead->pPrev = pCacheNode;
+      pHead->pPrev = pNewCofNode;
     }
 
-    gpCOFCacheHead = pCacheNode;
-    pCacheNode->pCofData = sLoadAndCheckCOFFile(szText, &pCacheNode->nCofFileSize);
-    if (!pCacheNode->pCofData) {
+    gpCOFCacheHead = pNewCofNode;
+    pNewCofNode->lpbCofFile = sLoadAndCheckCOFFile(szText, &pNewCofNode->nCofFileSize);
+    if (!pNewCofNode->lpbCofFile) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (uint8_t*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x446);
       exit(-1);
     }
 
-    return pCacheNode;
+    return pNewCofNode;
 }
 
-static void __stdcall sReleaseCOFCacheEntry(int32_t bFreeData, D2CompCofCacheEntryStrc * pCacheEntry) {
-    if (!pCacheEntry) {
+static void __stdcall sReleaseCOFCacheEntry(int32_t bFreeData, D2CompCofCacheEntryStrc * pRemCofNode) {
+    if (!pRemCofNode) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x455);
       exit(-1);
     }
@@ -1749,16 +1749,16 @@ static void __stdcall sReleaseCOFCacheEntry(int32_t bFreeData, D2CompCofCacheEnt
       return;
     }
 
-    pCacheEntry->nRefCount--;
-    if (pCacheEntry->nRefCount > 0) {
+    pRemCofNode->nRefCount--;
+    if (pRemCofNode->nRefCount > 0) {
       return;
     }
 
-    D2CompCofCacheEntryStrc* pNextNode = pCacheEntry->pPrev;
-    D2CompCofCacheEntryStrc* pPrevNode = pCacheEntry->pNext;
+    D2CompCofCacheEntryStrc* pNextNode = pRemCofNode->pPrev;
+    D2CompCofCacheEntryStrc* pPrevNode = pRemCofNode->pNext;
     if (bFreeData) {
-      D2_FREE_AT(pCacheEntry->pCofData, ".\\Src\\D2Comp.cpp", 0x461);
-      pCacheEntry->pCofData = 0;
+      D2_FREE_AT(pRemCofNode->lpbCofFile, ".\\Src\\D2Comp.cpp", 0x461);
+      pRemCofNode->lpbCofFile = 0;
     }
     if (!pNextNode) {
       gpCOFCacheHead = pPrevNode;
@@ -1772,7 +1772,7 @@ static void __stdcall sReleaseCOFCacheEntry(int32_t bFreeData, D2CompCofCacheEnt
       pPrevNode->pPrev = pNextNode;
     }
 
-    D2_FREE_AT(pCacheEntry, ".\\Src\\D2Comp.cpp", 0x47a);
+    D2_FREE_AT(pRemCofNode, ".\\Src\\D2Comp.cpp", 0x47a);
 }
 
 static void __stdcall sBuildCOFFilePath(int32_t nPlayerClassId, int32_t nAnimMode, uint32_t dwWeaponClassToken, char * pszDestPath) {
@@ -1784,7 +1784,7 @@ static void __stdcall sBuildCOFFilePath(int32_t nPlayerClassId, int32_t nAnimMod
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (char*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x488);
       exit(-1);
     }
-    if (!((uint32_t)nAnimMode < gnD2CompCOFLayerCount)) {
+    if (!((uint32_t)nAnimMode < sgnPlayerModeTokenTblSize)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (char*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x489);
       exit(-1);
     }
@@ -1805,8 +1805,8 @@ static void __stdcall sBuildCOFFilePath(int32_t nPlayerClassId, int32_t nAnimMod
     szMode[2] = (char)(uModeCode >> 16) == ' ' ? 0 : (char)(uModeCode >> 16);
     szMode[3] = 0;
     wsprintfA(pszDestPath, "%s\\%s\\COF\\%s%s%s.COF", (uint32_t)nPlayerClassId < 7 ? (char*)"DATA\\GLOBAL\\CHARS" : (char*)"DATA\\GLOBAL\\MONSTERS", szClass, szClass, szMode, szHitClass);
-    if (Fog::Source::SFile::SFileOpenFileThunk(pszDestPath, (D2MPQFileStrc**)&pArchiveHandle)) {
-      Fog::Source::SFile::ErrorManagerFCloseFile((D2MPQFileStrc*)pArchiveHandle);
+    if (Fog::Source::SFile::SFileOpenFileThunk(pszDestPath, (FILEREC**)&pArchiveHandle)) {
+      Fog::Source::SFile::ErrorManagerFCloseFile((FILEREC*)pArchiveHandle);
       return;
     }
 
@@ -1814,18 +1814,18 @@ static void __stdcall sBuildCOFFilePath(int32_t nPlayerClassId, int32_t nAnimMod
 }
 
 // 1.14d mac: 0003f3f8
-static D2CompCofListNodeStrc * sFindCOFEntryByModeAndWeapon(D2CompCofListNodeStrc * * ppCOFList, int32_t nAnimMode, uint32_t dwWeaponClassToken) {
-    if (!ppCOFList) {
+static D2CompCofListNodeStrc * sFindCOFEntryByModeAndWeapon(D2CompCofListNodeStrc * * pGfxInfo, int32_t nAnimMode, uint32_t dwWeaponClassToken) {
+    if (!pGfxInfo) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4b0);
       exit(-1);
     }
 
-    D2CompCofListNodeStrc* pCOFEntry = *ppCOFList;
+    D2CompCofListNodeStrc* pCOFEntry = *pGfxInfo;
     while (true) {
       if (!pCOFEntry) {
         return nullptr;
       }
-      if (pCOFEntry->pCacheEntry->nAnimMode == nAnimMode && pCOFEntry->pCacheEntry->dwWeaponClassToken == dwWeaponClassToken) {
+      if (pCOFEntry->ptCofNode->nAnimMode == nAnimMode && pCOFEntry->ptCofNode->dwWeaponClassToken == dwWeaponClassToken) {
         break;
       }
 
@@ -1836,40 +1836,40 @@ static D2CompCofListNodeStrc * sFindCOFEntryByModeAndWeapon(D2CompCofListNodeStr
 }
 
 // 1.14d mac: 0003ec2a
-static uint8_t * __stdcall sGetOrLoadCOF(D2CompCofListNodeStrc * * ppCOFList, int32_t nPlayerClassId, int32_t nAnimMode, uint32_t dwWeaponClassToken) {
-    if (!ppCOFList) {
+static uint8_t * __stdcall sGetOrLoadCOF(D2CompCofListNodeStrc * * pGfxInfo, int32_t nPlayerClassId, int32_t nAnimMode, uint32_t dwWeaponClassToken) {
+    if (!pGfxInfo) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4ca);
       exit(-1);
     }
 
-    D2CompCofListNodeStrc* pCOFEntry = sFindCOFEntryByModeAndWeapon(ppCOFList, nAnimMode, dwWeaponClassToken);
-    if (!pCOFEntry) {
-      D2CompCofCacheEntryStrc* nCOFCacheHandle;
+    D2CompCofListNodeStrc* pUnitCofNode = sFindCOFEntryByModeAndWeapon(pGfxInfo, nAnimMode, dwWeaponClassToken);
+    if (!pUnitCofNode) {
+      D2CompCofCacheEntryStrc* pCofNode;
       char szCOFFilePath[260] = "";
       sBuildCOFFilePath(nPlayerClassId, nAnimMode, dwWeaponClassToken, szCOFFilePath);
       if (szCOFFilePath[0] == '\0') {
         return nullptr;
       }
 
-      pCOFEntry = D2_NEW_AT(D2CompCofListNodeStrc, ".\\Src\\D2Comp.cpp", 0x4d8);
-      if (!pCOFEntry) {
+      pUnitCofNode = D2_NEW_AT(D2CompCofListNodeStrc, ".\\Src\\D2Comp.cpp", 0x4d8);
+      if (!pUnitCofNode) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4d9);
         exit(-1);
       }
 
-      memset(pCOFEntry, 0, sizeof(*pCOFEntry));
-      nCOFCacheHandle = sFindOrAllocCOFCacheEntry(nPlayerClassId, nAnimMode, dwWeaponClassToken, szCOFFilePath);
-      if (!nCOFCacheHandle) {
+      memset(pUnitCofNode, 0, sizeof(*pUnitCofNode));
+      pCofNode = sFindOrAllocCOFCacheEntry(nPlayerClassId, nAnimMode, dwWeaponClassToken, szCOFFilePath);
+      if (!pCofNode) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4dc);
         exit(-1);
       }
 
-      pCOFEntry->pCacheEntry = nCOFCacheHandle;
-      pCOFEntry->pNext = *ppCOFList;
-      *ppCOFList = pCOFEntry;
+      pUnitCofNode->ptCofNode = pCofNode;
+      pUnitCofNode->pNext = *pGfxInfo;
+      *pGfxInfo = pUnitCofNode;
     }
 
-    uint8_t* pCofData = pCOFEntry->pCacheEntry->pCofData;
+    uint8_t* pCofData = pUnitCofNode->ptCofNode->lpbCofFile;
     if (!pCofData) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4e2);
       exit(-1);
@@ -1905,9 +1905,9 @@ void __fastcall PopulateComponentFromCOF(D2CharSelCompStrc * pCOFData, D2GfxData
     pGfxData->nClassId = pCOFData->nPlayerClassId;
     pGfxData->nMode = pCOFData->nAnimMode;
     uint32_t nComponentType = (uint32_t)pGfxData->nComponentType;
-    pGfxData->nCompositToken = gaCompCompositTokens[nComponentType];
-    pGfxData->nWeaponClass = gaCompWeaponClassTokens[pCOFData->nWeaponClass];
-    pGfxData->nUnitToken = gaCompCharClassTokens[pCOFData->nPlayerClassId];
+    pGfxData->dwComponentToken = gaCompCompositTokens[nComponentType];
+    pGfxData->dwWClassToken = gaCompWeaponClassTokens[pCOFData->nWeaponClass];
+    pGfxData->dwUnitToken = gaCompCharClassTokens[pCOFData->nPlayerClassId];
     pGfxData->nArmorToken = 0x2074696c;
     if (pCOFData->dwComponentCodes[nComponentType]) {
       pGfxData->nArmorToken = pCOFData->dwComponentCodes[nComponentType];
@@ -1920,15 +1920,15 @@ void __fastcall PopulateComponentFromCOF(D2CharSelCompStrc * pCOFData, D2GfxData
     }
 
     {
-      uint8_t* pCOFLayerData;
-      pCOFLayerData = sGetOrLoadCOF(pCOFData->ppCofCacheEntries, pCOFData->nPlayerClassId, pCOFData->nAnimMode, gaCompWeaponClassTokens[pCOFData->nWeaponClass]);
-      if (!pCOFLayerData) {
+      uint8_t* lpbCofData;
+      lpbCofData = sGetOrLoadCOF(pCOFData->ppCofCacheEntries, pCOFData->nPlayerClassId, pCOFData->nAnimMode, gaCompWeaponClassTokens[pCOFData->nWeaponClass]);
+      if (!lpbCofData) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x506);
         exit(-1);
       } else {
-        pLayerEntry = pCOFLayerData + 0x1c;
-        for (nLayerIndex = 0; nLayerIndex < *pCOFLayerData; nLayerIndex++) {
-          if ((int32_t)nComponentType >= 0x10) {
+        pLayerEntry = lpbCofData + 0x1c;
+        for (nLayerIndex = 0; nLayerIndex < *lpbCofData; nLayerIndex++) {
+          if ((int32_t)nComponentType >= NUM_COMPONENTS) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x50e);
             exit(-1);
           }
@@ -1942,22 +1942,22 @@ void __fastcall PopulateComponentFromCOF(D2CharSelCompStrc * pCOFData, D2GfxData
 
             nWeaponClassToken = 0;
             sPadStringTo4Chars((char*)(pLayerEntry + 5), (char*)&nWeaponClassToken);
-            pGfxData->nWeaponClass = nWeaponClassToken;
+            pGfxData->dwWClassToken = nWeaponClassToken;
             break;
           }
 
           pLayerEntry += 9;
         }
 
-        if (!pGfxData->nCompositToken) {
+        if (!pGfxData->dwComponentToken) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x52b);
           exit(-1);
         }
-        if (!pGfxData->nUnitToken) {
+        if (!pGfxData->dwUnitToken) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x52c);
           exit(-1);
         }
-        if (!pGfxData->nWeaponClass) {
+        if (!pGfxData->dwWClassToken) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x52d);
           exit(-1);
         }
@@ -2475,7 +2475,7 @@ static uint8_t __stdcall sCheckComponentType(uint32_t dwComponentMask, uint8_t b
 static int32_t __stdcall sLoadLayerSpritesAndCalcHeight(uint8_t * pbLayerCount, uint8_t * nLayerTypeArray, int * pnMaxHeight, uint8_t bPaletteShift, uint32_t nFrameNumber, D2CharSelCompStrc * nCOFContext) {
     int32_t nOffsetY;
     D2GfxDataStrc sGfxData;
-    int nComponentType;
+    int eComponent;
     int nLayerIndex = 0;
     if (!nCOFContext) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x587);
@@ -2486,8 +2486,8 @@ static int32_t __stdcall sLoadLayerSpritesAndCalcHeight(uint8_t * pbLayerCount, 
     if (*pbLayerCount > 0) {
       int nLoadedCount;
       do {
-        nComponentType = nLayerTypeArray[nLayerIndex];
-        if (nComponentType >= 0x10) {
+        eComponent = nLayerTypeArray[nLayerIndex];
+        if (eComponent >= NUM_COMPONENTS) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x58e);
           exit(-1);
         }
@@ -2496,12 +2496,12 @@ static int32_t __stdcall sLoadLayerSpritesAndCalcHeight(uint8_t * pbLayerCount, 
         sGfxData.pDC6 = 0;
         sGfxData.nDirection = (int)bPaletteShift;
         sGfxData.nFrameNumber = nFrameNumber;
-        sGfxData.nComponentType = nComponentType;
+        sGfxData.nComponentType = eComponent;
         PopulateComponentFromCOF(nCOFContext, &sGfxData);
         sGfxData.dwRenderFlags |= 2;
         nLoadedCount = D2CMP::SRC::SpriteCache::GetOrLoadSprite(&sGfxData, 0, 1);
-        if (nLoadedCount && sGfxData.pDC6Block) {
-          nLoadedCount = D2CMP::SRC::CelCmp::GetDC6OffsetY(sGfxData.pDC6Block);
+        if (nLoadedCount && sGfxData.hCel) {
+          nLoadedCount = D2CMP::SRC::CelCmp::GetDC6OffsetY(sGfxData.hCel);
           nLoadedCount += nCOFContext->nScreenX;
           if (nLoadedCount > *pnMaxHeight) {
             *pnMaxHeight = nLoadedCount;
@@ -2518,160 +2518,160 @@ static int32_t __stdcall sLoadLayerSpritesAndCalcHeight(uint8_t * pbLayerCount, 
 }
 
 // 1.14d mac: 0003f0c4
-void __fastcall DrawUnitShadow(D2CharSelCompStrc * pCompUnit) {
-    if (!pCompUnit) {
+void __fastcall DrawUnitShadow(D2CharSelCompStrc * pCompositeUnit) {
+    if (!pCompositeUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5b3);
       exit(-1);
     }
-    if (!(pCompUnit->nFlags & Fog::BitBuffer::gadwBitMasks[0]) || !(pCompUnit->nFlags & Fog::BitBuffer::gadwBitMasks[2])) {
+    if (!(pCompositeUnit->nFlags & Fog::BitBuffer::gadwBitMasks[0]) || !(pCompositeUnit->nFlags & Fog::BitBuffer::gadwBitMasks[2])) {
       return;
     }
 
-    int nPositionX = pCompUnit->nScreenX - 2;
-    int32_t nPositionY = pCompUnit->nScreenY;
-    if (!pCompUnit->ppCofCacheEntries) {
+    int nPositionX = pCompositeUnit->nScreenX - 2;
+    int32_t nPositionY = pCompositeUnit->nScreenY;
+    if (!pCompositeUnit->ppCofCacheEntries) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5c3);
       exit(-1);
     }
 
-    D2CompCofListNodeStrc* pCOFEntry = sFindCOFEntryByModeAndWeapon(pCompUnit->ppCofCacheEntries, pCompUnit->nAnimMode, gaCompWeaponClassTokens[pCompUnit->nWeaponClass]);
+    D2CompCofListNodeStrc* pCOFEntry = sFindCOFEntryByModeAndWeapon(pCompositeUnit->ppCofCacheEntries, pCompositeUnit->nAnimMode, gaCompWeaponClassTokens[pCompositeUnit->nWeaponClass]);
     if (!pCOFEntry) {
       return;
     }
 
-    uint8_t* pCofData = pCOFEntry->pCacheEntry->pCofData;
+    uint8_t* pCofData = pCOFEntry->ptCofNode->lpbCofFile;
     if (!pCofData) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5cb);
       exit(-1);
     }
 
     uint8_t* pCofHeader = (uint8_t*)sAssertNotNull(pCofData);
-    int nFrame = (int)pCompUnit->nCurrentFrameFixed >> 8;
-    uint8_t* pLayerOrder = sCheckCOFLayerData((uint32_t)pCompUnit->nAnimSpeed, nFrame, pCofData);
-    if (!pLayerOrder) {
+    int nFrame = (int)pCompositeUnit->nCurrentFrameFixed >> 8;
+    uint8_t* lpbCompByte = sCheckCOFLayerData((uint32_t)pCompositeUnit->nAnimSpeed, nFrame, pCofData);
+    if (!lpbCompByte) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5d0);
       exit(-1);
     }
 
     int nMaxHeight = 0;
-    if (sLoadLayerSpritesAndCalcHeight(pCofHeader, pLayerOrder, &nMaxHeight, pCompUnit->nAnimSpeed, nFrame, pCompUnit) <= 0) {
+    if (sLoadLayerSpritesAndCalcHeight(pCofHeader, lpbCompByte, &nMaxHeight, pCompositeUnit->nAnimSpeed, nFrame, pCompositeUnit) <= 0) {
       return;
     }
 
     for (uint32_t nLayer = 0; nLayer < *pCofHeader; ++nLayer) {
-      int nComponent = pLayerOrder[nLayer];
-      if (nComponent >= 0x10) {
+      int nComponent = lpbCompByte[nLayer];
+      if (nComponent >= NUM_COMPONENTS) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5da);
         exit(-1);
       }
 
       D2GfxDataStrc sGfxData;
       memset(&sGfxData, 0, sizeof(sGfxData));
-      sInitComponentEntry((uint32_t)pCompUnit->nAnimSpeed, nFrame, pCompUnit, nComponent, &sGfxData, nullptr);
+      sInitComponentEntry((uint32_t)pCompositeUnit->nAnimSpeed, nFrame, pCompositeUnit, nComponent, &sGfxData, nullptr);
       D2gfx::D2GFX::DrawShadow(&sGfxData, nPositionX, nPositionY);
     }
 }
 
 // 1.14d mac: 0003f4db
-BOOL __fastcall DrawCompositeUnit(D2CharSelCompStrc * pCompUnit, int32_t nDrawColor) {
+BOOL __fastcall DrawCompositeUnit(D2CharSelCompStrc * pCompositeUnit, int32_t nDrawColor) {
     // Static local variables (originally global data)
     static uint32_t gnUniqueCursorAnimTick; D2_STATIC_GUARD_BSS(gnUniqueCursorAnimTick, "D2Win::Src::D2Comp::DrawCompositeUnit::gnUniqueCursorAnimTick");
     static int gnUniqueCursorFrame; D2_STATIC_GUARD_BSS(gnUniqueCursorFrame, "D2Win::Src::D2Comp::DrawCompositeUnit::gnUniqueCursorFrame");
     static int gnPentaSpinCursorFrame; D2_STATIC_GUARD_BSS(gnPentaSpinCursorFrame, "D2Win::Src::D2Comp::DrawCompositeUnit::gnPentaSpinCursorFrame");
 
-    if (!pCompUnit) {
+    if (!pCompositeUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5f3);
       exit(-1);
     }
-    if (!(pCompUnit->nFlags & Fog::BitBuffer::gadwBitMasks[0])) {
+    if (!(pCompositeUnit->nFlags & Fog::BitBuffer::gadwBitMasks[0])) {
       return FALSE;
     }
 
     D2GfxDataStrc sGfxData;
-    if (pCompUnit->nFlags & Fog::BitBuffer::gadwBitMasks[10]) {
-      DC6* pPentaSpinDC6 = gpPentaSpinCursorDC6;
-      if (!pPentaSpinDC6) {
+    if (pCompositeUnit->nFlags & Fog::BitBuffer::gadwBitMasks[10]) {
+      DC6* sghSelectedCelFile = gpPentaSpinCursorDC6;
+      if (!sghSelectedCelFile) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5fe);
         exit(-1);
       }
 
       memset(&sGfxData, 0, sizeof(sGfxData));
       sGfxData.nFrameNumber = gnPentaSpinCursorFrame;
-      sGfxData.pDC6 = pPentaSpinDC6;
+      sGfxData.pDC6 = sghSelectedCelFile;
       sGfxData.nDirection = 0;
-      D2gfx::D2GFX::DrawImage(&sGfxData, pCompUnit->nScreenX + 5, pCompUnit->nScreenY - 5, -1, DRAW_LIGHTTRANSPARENT, nullptr);
+      D2gfx::D2GFX::DrawImage(&sGfxData, pCompositeUnit->nScreenX + 5, pCompositeUnit->nScreenY - 5, -1, DRAW_LIGHTTRANSPARENT, nullptr);
     }
 
-    DC6* pEmblemDC6 = pCompUnit->pGuildEmblemImage;
+    DC6* pEmblemDC6 = pCompositeUnit->pGuildEmblemImage;
     if (pEmblemDC6) {
       D2GamePalShiftGreenBloodStrc sPalShift;
-      sPalShift.abyRemap[1] = pCompUnit->nGuildEmblemColor1;
-      sPalShift.abyRemap[2] = pCompUnit->nGuildEmblemColor2;
+      sPalShift.abyRemap[1] = pCompositeUnit->nGuildEmblemColor1;
+      sPalShift.abyRemap[2] = pCompositeUnit->nGuildEmblemColor2;
       memset(&sGfxData, 0, sizeof(sGfxData));
       sGfxData.pDC6 = pEmblemDC6;
       sGfxData.nDirection = 0;
       sGfxData.nFrameNumber = 0;
       sGfxData.bLoaded = 1;
-      D2gfx::D2GFX::DrawImage(&sGfxData, pCompUnit->nScreenX - 0x14, pCompUnit->nScreenY - 0x3c, -1, DRAW_SOLID, &sPalShift);
+      D2gfx::D2GFX::DrawImage(&sGfxData, pCompositeUnit->nScreenX - 0x14, pCompositeUnit->nScreenY - 0x3c, -1, DRAW_SOLID, &sPalShift);
     }
 
-    if (!pCompUnit->ppCofCacheEntries) {
+    if (!pCompositeUnit->ppCofCacheEntries) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x622);
       exit(-1);
     }
 
-    int32_t nAnimMode = pCompUnit->nAnimMode;
-    D2CompCofListNodeStrc* pCOFEntry = sFindCOFEntryByModeAndWeapon(pCompUnit->ppCofCacheEntries, nAnimMode, gaCompWeaponClassTokens[pCompUnit->nWeaponClass]);
+    int32_t nAnimMode = pCompositeUnit->nAnimMode;
+    D2CompCofListNodeStrc* pCOFEntry = sFindCOFEntryByModeAndWeapon(pCompositeUnit->ppCofCacheEntries, nAnimMode, gaCompWeaponClassTokens[pCompositeUnit->nWeaponClass]);
     if (!pCOFEntry) {
       return FALSE;
     }
 
-    uint8_t* pCOFLayerData = pCOFEntry->pCacheEntry->pCofData;
-    if (!pCOFLayerData) {
+    uint8_t* lpbCofData = pCOFEntry->ptCofNode->lpbCofFile;
+    if (!lpbCofData) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x62b);
       exit(-1);
     }
 
-    uint8_t* pCOFHeader = (uint8_t*)sAssertNotNull(pCOFLayerData);
-    int nFrame = (int)pCompUnit->nCurrentFrameFixed >> 8;
-    uint8_t* pLayerOrder = sCheckCOFLayerData((uint32_t)pCompUnit->nAnimSpeed, nFrame, pCOFLayerData);
-    if (!pLayerOrder) {
+    uint8_t* pCOFHeader = (uint8_t*)sAssertNotNull(lpbCofData);
+    int nFrame = (int)pCompositeUnit->nCurrentFrameFixed >> 8;
+    uint8_t* lpbCompByte = sCheckCOFLayerData((uint32_t)pCompositeUnit->nAnimSpeed, nFrame, lpbCofData);
+    if (!lpbCompByte) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x630);
       exit(-1);
     }
 
     DRAWMODE eDrawMode;
-    if (pCompUnit->nFlags & Fog::BitBuffer::gadwBitMasks[5] && pCompUnit->nFlags & Fog::BitBuffer::gadwBitMasks[4]) {
+    if (pCompositeUnit->nFlags & Fog::BitBuffer::gadwBitMasks[5] && pCompositeUnit->nFlags & Fog::BitBuffer::gadwBitMasks[4]) {
       eDrawMode = DRAW_TRANSPARENT;
     } else {
       eDrawMode = DRAW_SOLID;
-      if (pCompUnit->nFlags & Fog::BitBuffer::gadwBitMasks[0xd]) {
+      if (pCompositeUnit->nFlags & Fog::BitBuffer::gadwBitMasks[0xd]) {
         eDrawMode = DRAW_TRANSPARENT;
       }
     }
 
     for (int nLayerIndex = 0; nLayerIndex < *pCOFHeader; nLayerIndex++) {
-      int nComponent = pLayerOrder[nLayerIndex];
+      int nComponent = lpbCompByte[nLayerIndex];
       memset(&sGfxData, 0, sizeof(sGfxData));
-      int nDirection = sCheckComponentType((uint32_t)pCompUnit->nNumDirections, pCompUnit->nAnimSpeed);
+      int nDirection = sCheckComponentType((uint32_t)pCompositeUnit->nNumDirections, pCompositeUnit->nAnimSpeed);
       sGfxData.nFrameNumber = nFrame;
       sGfxData.pDC6 = 0;
       sGfxData.nDirection = nDirection;
       sGfxData.nComponentType = (uint8_t)nComponent;
-      PopulateComponentFromCOF(pCompUnit, &sGfxData);
+      PopulateComponentFromCOF(pCompositeUnit, &sGfxData);
       sGfxData.dwRenderFlags |= 2;
-      int nTransform = pCompUnit->nComponentTransforms[nComponent];
+      int nTransform = pCompositeUnit->nComponentTransforms[nComponent];
       D2GamePalShiftGreenBloodStrc* pPalette = 0;
       if (nTransform != 0xff) {
         pPalette = (D2GamePalShiftGreenBloodStrc*)GetPaletteTransformTable(nTransform);
       }
 
-      D2gfx::D2GFX::DrawImage(&sGfxData, pCompUnit->nScreenX, pCompUnit->nScreenY, nDrawColor, eDrawMode, pPalette);
+      D2gfx::D2GFX::DrawImage(&sGfxData, pCompositeUnit->nScreenX, pCompositeUnit->nScreenY, nDrawColor, eDrawMode, pPalette);
     }
 
-    pCompUnit->nCurrentFrameFixed += pCompUnit->nFrameIncrement;
-    if ((int)pCompUnit->nCurrentFrameFixed >> 8 >= (int)(pCompUnit->nNumFrames - 1)) {
-      pCompUnit->nCurrentFrameFixed = 0;
+    pCompositeUnit->nCurrentFrameFixed += pCompositeUnit->nFrameIncrement;
+    if ((int)pCompositeUnit->nCurrentFrameFixed >> 8 >= (int)(pCompositeUnit->nNumFrames - 1)) {
+      pCompositeUnit->nCurrentFrameFixed = 0;
     }
 
     DWORD dwTickCount = GetTickCount();
@@ -2688,18 +2688,18 @@ BOOL __fastcall DrawCompositeUnit(D2CharSelCompStrc * pCompUnit, int32_t nDrawCo
       }
     }
 
-    if (pCompUnit->nFlags & Fog::BitBuffer::gadwBitMasks[9]) {
-      DC6* pUniqueCursorDC6 = gpUniqueCursorDC6;
-      if (!pUniqueCursorDC6) {
+    if (pCompositeUnit->nFlags & Fog::BitBuffer::gadwBitMasks[9]) {
+      DC6* sghSquelchCelFile = gpUniqueCursorDC6;
+      if (!sghSquelchCelFile) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x671);
         exit(-1);
       }
 
       memset(&sGfxData, 0, sizeof(sGfxData));
       sGfxData.nFrameNumber = gnUniqueCursorFrame;
-      sGfxData.pDC6 = pUniqueCursorDC6;
+      sGfxData.pDC6 = sghSquelchCelFile;
       sGfxData.nDirection = 0;
-      D2gfx::D2GFX::DrawImage(&sGfxData, pCompUnit->nScreenX, pCompUnit->nScreenY + 10, -1, DRAW_LIGHTTRANSPARENT, nullptr);
+      D2gfx::D2GFX::DrawImage(&sGfxData, pCompositeUnit->nScreenX, pCompositeUnit->nScreenY + 10, -1, DRAW_LIGHTTRANSPARENT, nullptr);
     }
 
     return TRUE;
@@ -2730,9 +2730,9 @@ int32_t __stdcall TruncateStringToFitWidth(uint16_t * wszText, int32_t nMaxWidth
 }
 
 // 1.14d mac: 000405b0
-void __stdcall AddTextLineToLayout(uint16_t * wszText, D2CompTextLineStrc * pLines, int * pnLineCount, int * pnMaxWidth, int * pnTotalHeight) {
-    D2CompTextLineStrc* pLineEntry = (D2CompTextLineStrc*)((uint8_t*)pLines + *pnLineCount * sizeof(D2CompTextLineStrc));
-    if (*pnLineCount >= 7) {
+void __stdcall AddTextLineToLayout(uint16_t * wszText, D2CompTextLineStrc * pLines, int * nStrCount, int * pnMaxWidth, int * pnTotalHeight) {
+    D2CompTextLineStrc* pLineEntry = (D2CompTextLineStrc*)((uint8_t*)pLines + *nStrCount * sizeof(D2CompTextLineStrc));
+    if (*nStrCount >= MAXIMUM_NUMBER_OF_EXTRA_DATA_STRINGS) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x738);
       exit(-1);
     }
@@ -2742,7 +2742,7 @@ void __stdcall AddTextLineToLayout(uint16_t * wszText, D2CompTextLineStrc * pLin
     int nLineWidth = pLineEntry->nWidth;
     *pnMaxWidth = *pnMaxWidth > nLineWidth + 6 ? *pnMaxWidth : nLineWidth + 6;
     *pnTotalHeight += pLineEntry->nHeight;
-    (*pnLineCount)++;
+    (*nStrCount)++;
 }
 
 void * __fastcall ZeroBuffer512(void * pBuffer) {
@@ -2757,39 +2757,39 @@ void * __fastcall ZeroBuffer512(void * pBuffer) {
 }
 
 // 1.14d mac: 00041ada
-static BOOL sCheckAndLoadCOFForUnit(D2CharSelCompStrc * pCompUnit) {
+static BOOL sCheckAndLoadCOFForUnit(D2CharSelCompStrc * pCompositeUnit) {
     // Static local variables (originally global data)
     static uint32_t gnD2CompLoadedSize0 = 0x19; D2_STATIC_GUARD(gnD2CompLoadedSize0, "D2Win::Src::D2Comp::sCheckAndLoadCOFForUnit::gnD2CompLoadedSize0");
     static uint32_t gnD2CompCOFBuffer0 = 0xf; D2_STATIC_GUARD(gnD2CompCOFBuffer0, "D2Win::Src::D2Comp::sCheckAndLoadCOFForUnit::gnD2CompCOFBuffer0");
 
-    uint8_t* nCOFResult;
+    uint8_t* lpbCurrCofData;
     int32_t dwDefaultMode;
-    if (!pCompUnit) {
+    if (!pCompositeUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x81a);
       exit(-1);
     }
 
     {
-      D2CompCofListNodeStrc** ppCOFList;
-      if (pCompUnit->nPlayerClassId >= gnD2CompLoadedSize0 || (uint32_t)pCompUnit->nAnimMode >= gnD2CompCOFLayerCount || (uint32_t)pCompUnit->nWeaponClass >= gnD2CompCOFBuffer0) {
-        pCompUnit->nPlayerClassId = 7;
-        pCompUnit->nAnimMode = 5;
-        pCompUnit->nWeaponClass = 1;
+      D2CompCofListNodeStrc** pGfxInfo;
+      if (pCompositeUnit->nPlayerClassId >= gnD2CompLoadedSize0 || (uint32_t)pCompositeUnit->nAnimMode >= sgnPlayerModeTokenTblSize || (uint32_t)pCompositeUnit->nWeaponClass >= gnD2CompCOFBuffer0) {
+        pCompositeUnit->nPlayerClassId = 7;
+        pCompositeUnit->nAnimMode = 5;
+        pCompositeUnit->nWeaponClass = 1;
       }
 
-      ppCOFList = pCompUnit->ppCofCacheEntries;
-      if (!ppCOFList) {
+      pGfxInfo = pCompositeUnit->ppCofCacheEntries;
+      if (!pGfxInfo) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x827);
         exit(-1);
       }
 
-      nCOFResult = sGetOrLoadCOF(ppCOFList, pCompUnit->nPlayerClassId, pCompUnit->nAnimMode, gaCompWeaponClassTokens[pCompUnit->nWeaponClass]);
-      if (!nCOFResult) {
-        pCompUnit->nPlayerClassId = 7;
-        pCompUnit->nAnimMode = 5;
-        pCompUnit->nWeaponClass = 1;
-        nCOFResult = sGetOrLoadCOF(ppCOFList, 7, 5, gaCompWeaponClassTokens[1]);
-        if (!nCOFResult) {
+      lpbCurrCofData = sGetOrLoadCOF(pGfxInfo, pCompositeUnit->nPlayerClassId, pCompositeUnit->nAnimMode, gaCompWeaponClassTokens[pCompositeUnit->nWeaponClass]);
+      if (!lpbCurrCofData) {
+        pCompositeUnit->nPlayerClassId = 7;
+        pCompositeUnit->nAnimMode = 5;
+        pCompositeUnit->nWeaponClass = 1;
+        lpbCurrCofData = sGetOrLoadCOF(pGfxInfo, 7, 5, gaCompWeaponClassTokens[1]);
+        if (!lpbCurrCofData) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x836);
           exit(-1);
         }
@@ -2825,100 +2825,100 @@ void __fastcall UnlinkCompositeUnit(D2CharSelCompStrc * pCompUnit) {
 
 // 1.14d mac: 000414bf
 void __stdcall AllocSmallClientBlock() {
-    uint32_t* pAllocated = (uint32_t*)D2_ALLOC_AT(4, ".\\Src\\D2Comp.cpp", 0x866);
-    if (!pAllocated) {
+    uint32_t* pGfxInfo = (uint32_t*)D2_ALLOC_AT(4, ".\\Src\\D2Comp.cpp", 0x866);
+    if (!pGfxInfo) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x867);
       exit(-1);
     }
 
-    *pAllocated = 0;
+    *pGfxInfo = 0;
 }
 
 // 1.14d mac: 00040658
-void __stdcall DestroyCompositeUnit(D2CharSelCompStrc * pCharSel, int32_t bUnlink) {
-    D2CompCofListNodeStrc** pCOFListHead;
+void __stdcall DestroyCompositeUnit(D2CharSelCompStrc * pCompositeUnit, int32_t bUnlink) {
+    D2CompCofListNodeStrc** pGfxInfo;
     D2CompCofListNodeStrc* pNextCOFNode;
-    if (!pCharSel) {
+    if (!pCompositeUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x877);
       exit(-1);
     } else {
       D2CompCofListNodeStrc* pMemoryToFree;
-      pCOFListHead = pCharSel->ppCofCacheEntries;
-      if (!pCOFListHead) {
+      pGfxInfo = pCompositeUnit->ppCofCacheEntries;
+      if (!pGfxInfo) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x87b);
         exit(-1);
       }
 
-      pMemoryToFree = *pCOFListHead;
+      pMemoryToFree = *pGfxInfo;
       while (pMemoryToFree) {
         pNextCOFNode = pMemoryToFree->pNext;
-        sReleaseCOFCacheEntry(1, pMemoryToFree->pCacheEntry);
+        sReleaseCOFCacheEntry(1, pMemoryToFree->ptCofNode);
         D2_FREE_AT(pMemoryToFree, ".\\Src\\D2Comp.cpp", 0x883);
         pMemoryToFree = pNextCOFNode;
       }
 
-      *pCOFListHead = 0;
-      D2_FREE_AT(pCOFListHead, ".\\Src\\D2Comp.cpp", 0x889);
-      if (pCharSel->pGuildEmblemImage) {
-        D2WinArchive::ImageFreeImage(pCharSel->pGuildEmblemImage);
-        pCharSel->pGuildEmblemImage = 0;
+      *pGfxInfo = 0;
+      D2_FREE_AT(pGfxInfo, ".\\Src\\D2Comp.cpp", 0x889);
+      if (pCompositeUnit->pGuildEmblemImage) {
+        D2WinArchive::ImageFreeImage(pCompositeUnit->pGuildEmblemImage);
+        pCompositeUnit->pGuildEmblemImage = 0;
       }
       if (!bUnlink) {
         return;
       }
 
-      UnlinkCompositeUnit(pCharSel);
+      UnlinkCompositeUnit(pCompositeUnit);
       return;
     }
 }
 
 // 1.14d mac: 0004086a
-void __stdcall SetUnitDisplayStrings(D2CharSelCompStrc * pCompUnit, uint16_t * wszText1, uint16_t * wszText2, uint16_t * wszText3, uint16_t * wszText4, int32_t nDisplayFlags, int32_t nExtraData) {
-    if (!pCompUnit) {
+void __stdcall SetUnitDisplayStrings(D2CharSelCompStrc * pCompositeUnit, uint16_t * wszText1, uint16_t * wszText2, uint16_t * wszText3, uint16_t * wszText4, int32_t nDisplayFlags, int32_t nExtraData) {
+    if (!pCompositeUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8a8);
       exit(-1);
     }
 
-    D2Lang::Unicode::UNISYS::strcpy(pCompUnit->wszDisplayString1, wszText1);
-    D2Lang::Unicode::UNISYS::strcpy(pCompUnit->wszDisplayString2, wszText2);
-    D2Lang::Unicode::UNISYS::strcpy(pCompUnit->wszDisplayString3, wszText3);
-    D2Lang::Unicode::UNISYS::strcpy(pCompUnit->wszDisplayString4, wszText4);
-    pCompUnit->nD2CharLevel = nDisplayFlags;
-    pCompUnit->dwProductCode = nExtraData;
+    D2Lang::Unicode::UNISYS::strcpy(pCompositeUnit->wszDisplayString1, wszText1);
+    D2Lang::Unicode::UNISYS::strcpy(pCompositeUnit->wszDisplayString2, wszText2);
+    D2Lang::Unicode::UNISYS::strcpy(pCompositeUnit->wszDisplayString3, wszText3);
+    D2Lang::Unicode::UNISYS::strcpy(pCompositeUnit->wszDisplayString4, wszText4);
+    pCompositeUnit->nD2CharLevel = nDisplayFlags;
+    pCompositeUnit->dwProductCode = nExtraData;
 }
 
 // 1.14d mac: 0004090d
-BOOL __fastcall SetAnimationMode(D2CharSelCompStrc * pCompUnit, int32_t nAnimMode) {
+BOOL __fastcall SetAnimationMode(D2CharSelCompStrc * pCompositeUnit, int32_t nAnimMode) {
     uint8_t* pCOFLayerData;
-    if (!pCompUnit) {
+    if (!pCompositeUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8bf);
       exit(-1);
     } else {
       {
         D2CompCofListNodeStrc* pCOFEntry;
-        pCOFEntry = *pCompUnit->ppCofCacheEntries;
+        pCOFEntry = *pCompositeUnit->ppCofCacheEntries;
         while (true) {
           if (!pCOFEntry) {
             return 0;
           }
-          if (pCOFEntry->pCacheEntry->nAnimMode == nAnimMode) {
+          if (pCOFEntry->ptCofNode->nAnimMode == nAnimMode) {
             break;
           }
 
           pCOFEntry = pCOFEntry->pNext;
         }
 
-        pCOFLayerData = pCOFEntry->pCacheEntry->pCofData;
+        pCOFLayerData = pCOFEntry->ptCofNode->lpbCofFile;
         if (!pCOFLayerData) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3dd);
           exit(-1);
         }
 
-        pCompUnit->nAnimMode = nAnimMode;
-        pCompUnit->nNumFrames = (uint32_t)pCOFLayerData[1];
-        pCompUnit->nCurrentFrameFixed = 0;
-        pCompUnit->nFrameIncrement = *(int*)(pCOFLayerData + 0x18);
-        pCompUnit->nNumDirections = pCOFLayerData[2];
+        pCompositeUnit->nAnimMode = nAnimMode;
+        pCompositeUnit->nNumFrames = (uint32_t)pCOFLayerData[1];
+        pCompositeUnit->nCurrentFrameFixed = 0;
+        pCompositeUnit->nFrameIncrement = *(int*)(pCOFLayerData + 0x18);
+        pCompositeUnit->nNumDirections = pCOFLayerData[2];
         return 1;
       }
     }
@@ -2953,7 +2953,7 @@ void * __stdcall LoadTxt(D2PoolManagerStrc * pMemory, char * szTxtName, D2BinFie
     // Static local variables (originally global data)
     static uint32_t gbLoadBinFiles = 0x1; D2_STATIC_GUARD(gbLoadBinFiles, "D2Win::Src::D2Comp::LoadTxt::gbLoadBinFiles");
 
-    uint32_t* pArchive;
+    uint32_t* pbData;
     D2BinFieldExcelStrc* pBinFieldExcel;
     uint32_t pRowCountOrData;
     uint32_t* pRecord;
@@ -2961,23 +2961,23 @@ void * __stdcall LoadTxt(D2PoolManagerStrc * pMemory, char * szTxtName, D2BinFie
     uint32_t nFileSize = 0;
     if (gbLoadBinFiles) {
       wsprintfA(szFilePath, "%s\\%s%s", "DATA\\GLOBAL\\EXCEL", szTxtName, ".bin");
-      pArchive = (uint32_t*)D2Hell::D2FileAllocAndLoadD2File(pMemory, szFilePath, &nFileSize, ".\\Src\\D2Comp.cpp", 0x958);
+      pbData = (uint32_t*)D2Hell::D2FileAllocAndLoadD2File(pMemory, szFilePath, &nFileSize, ".\\Src\\D2Comp.cpp", 0x958);
     } else {
       if (!_stricmp(szTxtName, "leveldefs")) {
-        pArchive = (uint32_t*)LoadExcelTxtFile(pMemory, "levels", ".txt", &nFileSize);
+        pbData = (uint32_t*)LoadExcelTxtFile(pMemory, "levels", ".txt", &nFileSize);
       } else {
-        pArchive = (uint32_t*)LoadExcelTxtFile(pMemory, szTxtName, ".txt", &nFileSize);
+        pbData = (uint32_t*)LoadExcelTxtFile(pMemory, szTxtName, ".txt", &nFileSize);
       }
     }
-    if (!pArchive) {
+    if (!pbData) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9e3);
       exit(-1);
     }
     if (gbLoadBinFiles) {
-      pRowCountOrData = *pArchive;
-      pRecord = pArchive + 1;
+      pRowCountOrData = *pbData;
+      pRecord = pbData + 1;
     } else {
-      pBinFieldExcel = Fog::Src::Excel::CreateBinFieldExcelAndFillData((char*)pArchive, nFileSize);
+      pBinFieldExcel = Fog::Src::Excel::CreateBinFieldExcelAndFillData((char*)pbData, nFileSize);
       pRowCountOrData = Fog::Src::Excel::GetLinesCountFromBinFieldExcel(pBinFieldExcel);
       pRecord = (uint32_t*)D2_ALLOC_POOL_AT(nullptr, pRowCountOrData * nLineLength, ".\\Src\\D2Comp.cpp", 0x9fa);
       memset(pRecord, 0, pRowCountOrData * nLineLength);
@@ -3098,10 +3098,10 @@ int32_t __stdcall IsItemTypeDescendant(int32_t nItemType, int32_t nAncestorType)
 
     int aTypeStack[64];
     aTypeStack[0] = nItemType;
-    int nCount = 1;
+    int nStackIndex = 1;
     do {
-      int nType = aTypeStack[nCount - 1];
-      nCount--;
+      int nType = aTypeStack[nStackIndex - 1];
+      nStackIndex--;
       if (nAncestorType == nType) {
         return 1;
       }
@@ -3116,19 +3116,19 @@ int32_t __stdcall IsItemTypeDescendant(int32_t nItemType, int32_t nAncestorType)
       }
 #endif
       if (gpItemTypesTxt[nType].equiv1) {
-        aTypeStack[nCount] = gpItemTypesTxt[nType].equiv1;
-        nCount++;
+        aTypeStack[nStackIndex] = gpItemTypesTxt[nType].equiv1;
+        nStackIndex++;
         if (gpItemTypesTxt[nType].equiv2) {
-          aTypeStack[nCount] = gpItemTypesTxt[nType].equiv2;
-          nCount++;
+          aTypeStack[nStackIndex] = gpItemTypesTxt[nType].equiv2;
+          nStackIndex++;
         }
       }
 
-      if (nCount >= 0x40) {
+      if (nStackIndex >= 0x40) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb52);
         exit(-1);
       }
-    } while (nCount);
+    } while (nStackIndex);
 
     return 0;
 }
@@ -3155,7 +3155,7 @@ static int32_t __stdcall sResolveWeaponClass(int32_t nPlayerClassId, uint8_t * p
       }
 
       int32_t nItemType = gaCompCharacterCompositeItems[nItem].nItemTypeIndex;
-      if ((nRightClass == 0xd || nRightClass == 0xe) && nPlayerClassId != CLASS_ASSASSIN || IsItemTypeDescendant(nItemType, 0x32)) {
+      if ((nRightClass == 0xd || nRightClass == 0xe) && nPlayerClassId != PLAYERCLASS_ASSASSIN || IsItemTypeDescendant(nItemType, 0x32)) {
         nRightClass = gaCompDefaultCompositeItems[pEquipData[5]].nWeaponClass;
       }
     }
@@ -3165,15 +3165,15 @@ static int32_t __stdcall sResolveWeaponClass(int32_t nPlayerClassId, uint8_t * p
       int32_t nItem = pEquipData[6];
       nLeftClass = bBothHandsEquipped ? gaCompTwoHandedWeaponClass[nItem] : gaCompCharacterCompositeItems[nItem].nWeaponClass;
       int32_t nItemType = gaCompCharacterCompositeItems[nItem].nItemTypeIndex;
-      if ((nLeftClass == 0xd || nLeftClass == 0xe) && nPlayerClassId != CLASS_ASSASSIN || IsItemTypeDescendant(nItemType, 0x32)) {
+      if ((nLeftClass == 0xd || nLeftClass == 0xe) && nPlayerClassId != PLAYERCLASS_ASSASSIN || IsItemTypeDescendant(nItemType, 0x32)) {
         nLeftClass = gaCompDefaultCompositeItems[pEquipData[6]].nWeaponClass;
       }
     }
 
-    if ((nRightClass == 0xd || nRightClass == 0xe) && nPlayerClassId != CLASS_ASSASSIN) {
+    if ((nRightClass == 0xd || nRightClass == 0xe) && nPlayerClassId != PLAYERCLASS_ASSASSIN) {
       nRightClass = 0;
     }
-    if ((nLeftClass == 0xd || nLeftClass == 0xe) && nPlayerClassId != CLASS_ASSASSIN) {
+    if ((nLeftClass == 0xd || nLeftClass == 0xe) && nPlayerClassId != PLAYERCLASS_ASSASSIN) {
       nLeftClass = 0;
     }
 
@@ -3360,43 +3360,43 @@ static void sCheckEquippedItemForClass(int32_t nEquipSlot, uint8_t * pbyItemInde
 }
 
 // 1.14d mac: 00041bf0
-void __stdcall CreateCompositeUnit(D2CharSelCompStrc * pCompUnit, uint32_t nPlayerClassId, uint32_t nAnimMode, uint8_t * pbyEquipSlots, char * szText) {
+void __stdcall CreateCompositeUnit(D2CharSelCompStrc * pUnit, uint32_t nPlayerClassId, uint32_t nAnimMode, uint8_t * pbyEquipSlots, char * szText) {
     int32_t nWeaponClass;
     BOOL bResult;
     uint32_t nSlot;
     int* pSlotCode;
     int nCofResult;
     char cCodeByte;
-    if (!pCompUnit) {
+    if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xcdd);
       exit(-1);
     } else {
-      D2CompCofListNodeStrc** pCofCacheEntry;
-      pCofCacheEntry = (D2CompCofListNodeStrc**)D2_ALLOC_AT(sizeof(D2CompCofListNodeStrc*), ".\\Src\\D2Comp.cpp", 0x866);
-      if (!pCofCacheEntry) {
+      D2CompCofListNodeStrc** pGfxInfo;
+      pGfxInfo = (D2CompCofListNodeStrc**)D2_ALLOC_AT(sizeof(D2CompCofListNodeStrc*), ".\\Src\\D2Comp.cpp", 0x866);
+      if (!pGfxInfo) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x867);
         exit(-1);
       }
 
-      *pCofCacheEntry = nullptr;
-      pCompUnit->ppCofCacheEntries = pCofCacheEntry;
-      pCompUnit->nPlayerClassId = nPlayerClassId;
+      *pGfxInfo = nullptr;
+      pUnit->ppCofCacheEntries = pGfxInfo;
+      pUnit->nPlayerClassId = nPlayerClassId;
       if (nPlayerClassId >= 7) {
-        pCompUnit->nWeaponClass = 1;
+        pUnit->nWeaponClass = 1;
       } else {
         nWeaponClass = sResolveWeaponClass(nPlayerClassId, pbyEquipSlots);
-        pCompUnit->nWeaponClass = nWeaponClass;
+        pUnit->nWeaponClass = nWeaponClass;
         if (!nWeaponClass) {
           return;
         }
       }
 
-      pCompUnit->nAnimMode = nAnimMode;
-      pCompUnit->nFlags |= Fog::BitBuffer::gadwBitMasks[0];
-      pCompUnit->nFlags |= Fog::BitBuffer::gadwBitMasks[1];
-      pCompUnit->nFlags |= Fog::BitBuffer::gadwBitMasks[2];
+      pUnit->nAnimMode = nAnimMode;
+      pUnit->nFlags |= Fog::BitBuffer::gadwBitMasks[0];
+      pUnit->nFlags |= Fog::BitBuffer::gadwBitMasks[1];
+      pUnit->nFlags |= Fog::BitBuffer::gadwBitMasks[2];
       nSlot = 0;
-      pSlotCode = pCompUnit->dwComponentCodes;
+      pSlotCode = pUnit->dwComponentCodes;
       do {
         pSlotCode[0x10] = 1;
         if (*pbyEquipSlots <= 0 || *pbyEquipSlots >= 0xff) {
@@ -3412,20 +3412,20 @@ void __stdcall CreateCompositeUnit(D2CharSelCompStrc * pCompUnit, uint32_t nPlay
         pSlotCode++;
       } while (nSlot < 0x10);
 
-      for (nCofResult = 0; nCofResult < (int)_countof(pCompUnit->nComponentTransforms); nCofResult++) {
+      for (nCofResult = 0; nCofResult < (int)_countof(pUnit->nComponentTransforms); nCofResult++) {
         cCodeByte = *szText++;
-        pCompUnit->nComponentTransforms[nCofResult] = cCodeByte;
+        pUnit->nComponentTransforms[nCofResult] = cCodeByte;
         if (cCodeByte != -1) {
-          pCompUnit->nComponentTransforms[nCofResult] = cCodeByte - 1;
+          pUnit->nComponentTransforms[nCofResult] = cCodeByte - 1;
         }
       }
 
-      bResult = sCheckAndLoadCOFForUnit(pCompUnit);
+      bResult = sCheckAndLoadCOFForUnit(pUnit);
       if (!bResult) {
         return;
       }
 
-      SetAnimationMode(pCompUnit, nAnimMode);
+      SetAnimationMode(pUnit, nAnimMode);
       return;
     }
 }
@@ -3450,103 +3450,103 @@ D2CharSelCompStrc * __stdcall GetCompositeUnitListHead() {
 }
 
 // 1.14d mac: 00041d8a
-D2CharSelCompStrc * __stdcall GetNextCompositeUnit(D2CharSelCompStrc * pCompUnit) {
-    if (!pCompUnit) {
+D2CharSelCompStrc * __stdcall GetNextCompositeUnit(D2CharSelCompStrc * pUnit) {
+    if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd4c);
       exit(-1);
     }
 
-    return pCompUnit->pNext;
+    return pUnit->pNext;
 }
 
 // 1.14d mac: 00041dcb
-void __stdcall SetAnimationSpeed(D2CharSelCompStrc * pCompUnit, uint8_t bySpeed) {
-    if (!pCompUnit) {
+void __stdcall SetAnimationSpeed(D2CharSelCompStrc * pUnit, uint8_t bySpeed) {
+    if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd57);
       exit(-1);
     }
 
-    pCompUnit->nAnimSpeed = min(max(bySpeed, 0), pCompUnit->nNumDirections); // steer-ok: windef.h min/max macros
+    pUnit->nAnimSpeed = min(max(bySpeed, 0), pUnit->nNumDirections); // steer-ok: windef.h min/max macros
 }
 
-uint8_t __stdcall GetNumDirections(D2CharSelCompStrc * pCompUnit) {
-    if (!pCompUnit) {
+uint8_t __stdcall GetNumDirections(D2CharSelCompStrc * pUnit) {
+    if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd61);
       exit(-1);
     }
 
-    return pCompUnit->nNumDirections;
+    return pUnit->nNumDirections;
 }
 
 // 1.14d mac: 00041e1a
-int __stdcall GetNumFrames(D2CharSelCompStrc * pCompUnit) {
-    if (!pCompUnit) {
+int __stdcall GetNumFrames(D2CharSelCompStrc * pUnit) {
+    if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd6b);
       exit(-1);
     }
 
-    return pCompUnit->nNumFrames;
+    return pUnit->nNumFrames;
 }
 
 // 1.14d mac: 00041e58
-void __stdcall SetCurrentFrame(D2CharSelCompStrc * pCompUnit, uint32_t nTargetFrame) {
-    if (!pCompUnit) {
+void __stdcall SetCurrentFrame(D2CharSelCompStrc * pUnit, uint32_t nTargetFrame) {
+    if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd76);
       exit(-1);
     }
 
     uint32_t nClampedFrame = (int)nTargetFrame <= 0 ? 0 : nTargetFrame;
-    uint32_t nMaxFrame = pCompUnit->nNumFrames * 0x100;
+    uint32_t nMaxFrame = pUnit->nNumFrames * 0x100;
     if ((int)nClampedFrame < (int)nMaxFrame) {
       nMaxFrame = nClampedFrame;
     }
 
-    pCompUnit->nCurrentFrameFixed = nMaxFrame;
+    pUnit->nCurrentFrameFixed = nMaxFrame;
 }
 
 // 1.14d mac: 00041ead
-void __stdcall SetScreenX(D2CharSelCompStrc * pCompUnit, int32_t nScreenX) {
-    if (!pCompUnit) {
+void __stdcall SetScreenX(D2CharSelCompStrc * pUnit, int32_t nScreenX) {
+    if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd81);
       exit(-1);
     }
 
-    pCompUnit->nScreenX = nScreenX;
+    pUnit->nScreenX = nScreenX;
 }
 
 // 1.14d mac: 00041ef0
-void __stdcall SetScreenY(D2CharSelCompStrc * pCompUnit, int32_t nScreenY) {
-    if (!pCompUnit) {
+void __stdcall SetScreenY(D2CharSelCompStrc * pUnit, int32_t nScreenY) {
+    if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd8c);
       exit(-1);
     }
 
-    pCompUnit->nScreenY = nScreenY;
+    pUnit->nScreenY = nScreenY;
 }
 
 // 1.14d mac: 00041f33
-uint32_t __stdcall GetFlags(D2CharSelCompStrc * pCompUnit) {
-    if (!pCompUnit) {
+uint32_t __stdcall GetFlags(D2CharSelCompStrc * pUnit) {
+    if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd95);
       exit(-1);
     }
 
-    return pCompUnit->nFlags;
+    return pUnit->nFlags;
 }
 
 // 1.14d mac: 00041f70
-void __stdcall SetFlags(D2CharSelCompStrc * pCharSel, uint32_t dwFlags) {
-    if (!pCharSel) {
+void __stdcall SetFlags(D2CharSelCompStrc * pUnit, uint32_t dwFlags) {
+    if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xda2);
       exit(-1);
     }
 
-    pCharSel->nFlags = dwFlags;
+    pUnit->nFlags = dwFlags;
 }
 
-void __stdcall LoadGuildEmblemIcon(D2CharSelCompStrc * pCompUnit, uint8_t byEmblemIcon, uint8_t byPrimaryColor, uint8_t bySecondaryColor) {
+void __stdcall LoadGuildEmblemIcon(D2CharSelCompStrc * pUnit, uint8_t byEmblemIcon, uint8_t byPrimaryColor, uint8_t bySecondaryColor) {
     char szEmblemPath[512];
-    if (!pCompUnit) {
+    if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdb0);
       exit(-1);
     }
@@ -3556,27 +3556,27 @@ void __stdcall LoadGuildEmblemIcon(D2CharSelCompStrc * pCompUnit, uint8_t byEmbl
 
     wsprintfA(szEmblemPath, "%s\\ui\\emblems\\icon%02dc", "DATA\\GLOBAL", byEmblemIcon - 1);
     DC6* pEmblemDC6 = D2WinArchive::ImageLoadDC6(szEmblemPath, 0);
-    pCompUnit->pGuildEmblemImage = pEmblemDC6;
+    pUnit->pGuildEmblemImage = pEmblemDC6;
     uint8_t nGuildEmblemColor1Value;
     if ((uint8_t)(byPrimaryColor - 1) <= 9) {
       nGuildEmblemColor1Value = gaGlideEmblemPrimaryColorTableEntries[byPrimaryColor - 1];
-      pCompUnit->nGuildEmblemColor1 = nGuildEmblemColor1Value;
+      pUnit->nGuildEmblemColor1 = nGuildEmblemColor1Value;
     } else {
       nGuildEmblemColor1Value = 0;
-      pCompUnit->nGuildEmblemColor1 = nGuildEmblemColor1Value;
+      pUnit->nGuildEmblemColor1 = nGuildEmblemColor1Value;
     }
     if ((uint8_t)(bySecondaryColor - 1) <= 9) {
-      pCompUnit->nGuildEmblemColor2 = gaGlideEmblemSecondaryColorTableEntries[bySecondaryColor - 1];
+      pUnit->nGuildEmblemColor2 = gaGlideEmblemSecondaryColorTableEntries[bySecondaryColor - 1];
       return;
     }
 
-    pCompUnit->nGuildEmblemColor2 = 0;
+    pUnit->nGuildEmblemColor2 = 0;
 }
 
 // 1.14d mac: 00042042
 static void sLoadItemPaletteFile(char * szPaletteFilename, int32_t nPaletteSlot) {
     char szFullPath[256];
-    D2MPQFileStrc* pFile;
+    FILEREC* pFile;
     strcpy(szFullPath, "Data\\Global\\Items\\Palette\\");
     strcat(szFullPath, szPaletteFilename);
     strcat(szFullPath, ".dat");
@@ -3683,9 +3683,9 @@ void __stdcall InitEmblemColorTables() {
 // also keeps an unreferenced out-of-line copy (keep_ below).
 static inline BOOL IsMaleTitleClass(uint32_t nCharClass) {
     switch (nCharClass) {
-      case CLASS_AMAZON:
-      case CLASS_SORCERESS:
-      case CLASS_ASSASSIN:
+      case PLAYERCLASS_AMAZON:
+      case PLAYERCLASS_SORCERESS:
+      case PLAYERCLASS_ASSASSIN:
       case 9:
         return FALSE;
       default:
@@ -3772,7 +3772,7 @@ char * __stdcall GetTitlePrefix(uint32_t nCharClass, uint32_t nTitleRank, int32_
 }
 
 // 1.14d mac: 0003fa6c
-int __fastcall DrawUnitNameAndTitle(D2CharSelCompStrc * pCompUnit) {
+int __fastcall DrawUnitNameAndTitle(D2CharSelCompStrc * pCompositeUnit) {
     // Static local variables (originally global data)
     static int gnItemQuality_Set = 0x7d; D2_STATIC_GUARD(gnItemQuality_Set, "D2Win::Src::D2Comp::DrawUnitNameAndTitle::gnItemQuality_Set");
 
@@ -3788,20 +3788,20 @@ int __fastcall DrawUnitNameAndTitle(D2CharSelCompStrc * pCompUnit) {
     uint32_t dwProductCode;
     uint32_t dwGameType;
     int32_t nLine;
-    if (!pCompUnit) {
+    if (!pCompositeUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6bb);
       exit(-1);
     }
 
-    uint32_t dwUnitFlags = pCompUnit->nFlags;
+    uint32_t dwUnitFlags = pCompositeUnit->nFlags;
     int bDrawn = 0;
     if (Fog::BitBuffer::gadwBitMasks[1] & dwUnitFlags) {
-      nTextY = pCompUnit->nScreenY;
+      nTextY = pCompositeUnit->nScreenY;
       for (int i = 0; i < (int)_countof(wszTitleText); i++) {
         wszTitleText[i] = L'\0';
       }
 
-      dwGameType = pCompUnit->nPlayerClassId;
+      dwGameType = pCompositeUnit->nPlayerClassId;
       nTextY += 6;
       nDrawColor = 0;
       bDrawShadow = 0;
@@ -3818,11 +3818,11 @@ int __fastcall DrawUnitNameAndTitle(D2CharSelCompStrc * pCompUnit) {
         nTextY += 0xf;
       }
       if (!(Fog::BitBuffer::gadwBitMasks[6] & dwUnitFlags) && !(Fog::BitBuffer::gadwBitMasks[7] & dwUnitFlags)) {
-        dwProductCode = pCompUnit->dwProductCode;
+        dwProductCode = pCompositeUnit->dwProductCode;
         if (dwProductCode == 0x44324456 || dwProductCode == 0x44325354 || dwProductCode == 0x44325850) {
-          D2Lang::Unicode::UNISYS::strcpy(wszTitleText, pCompUnit->wszDisplayString2);
+          D2Lang::Unicode::UNISYS::strcpy(wszTitleText, pCompositeUnit->wszDisplayString2);
         } else {
-          D2Lang::Unicode::UNISYS::strcpy(wszTitleText, pCompUnit->wszDisplayString1);
+          D2Lang::Unicode::UNISYS::strcpy(wszTitleText, pCompositeUnit->wszDisplayString1);
         }
       } else {
         szTitlePrefix = GetTitlePrefix(dwGameType, (dwUnitFlags >> 5 & 1) * 3 + (dwUnitFlags >> 7 & 1) * 2 + (dwUnitFlags >> 6 & 1), dwUnitFlags >> 0xc & 1);
@@ -3833,18 +3833,18 @@ int __fastcall DrawUnitNameAndTitle(D2CharSelCompStrc * pCompUnit) {
         D2Lang::Unicode::UNISYS::win2Unicode(wszTitlePrefix, szTitlePrefix, _countof(wszTitlePrefix) - 1);
         memset(wszTitleText, 0, sizeof(wszTitleText));
         D2Lang::Unicode::UNISYS::strcpy(wszTitleText, wszTitlePrefix);
-        D2Lang::Unicode::UNISYS::toUnicode(wszTitleText, pCompUnit->wszDisplayString2);
+        D2Lang::Unicode::UNISYS::toUnicode(wszTitleText, pCompositeUnit->wszDisplayString2);
       }
 
       for (bDrawn = 0; bDrawn < (int)_countof(wszTempAppend); bDrawn++) {
         wszTempAppend[bDrawn] = L'\0';
       }
 
-      nLine = D2Lang::Unicode::UNISYS::strlen(pCompUnit->wszDisplayString3);
+      nLine = D2Lang::Unicode::UNISYS::strlen(pCompositeUnit->wszDisplayString3);
       if (nLine) {
         D2Lang::toUnicode(wszTempAppend, " {", _countof(wszTempAppend));
         D2Lang::Unicode::UNISYS::toUnicode(wszTitleText, wszTempAppend);
-        D2Lang::Unicode::UNISYS::toUnicode(wszTitleText, pCompUnit->wszDisplayString3);
+        D2Lang::Unicode::UNISYS::toUnicode(wszTitleText, pCompositeUnit->wszDisplayString3);
         D2Lang::toUnicode(wszTempAppend, (char*)&gnItemQuality_Set, _countof(wszTempAppend));
         D2Lang::Unicode::UNISYS::toUnicode(wszTitleText, wszTempAppend);
       }
@@ -3853,10 +3853,10 @@ int __fastcall DrawUnitNameAndTitle(D2CharSelCompStrc * pCompUnit) {
       TruncateStringToFitWidth(wszTitleText, 0x78);
       D2WinFont::TextCalcTextDimensions(wszTitleText, &nTextWidth, &nTextHeight);
       if (bDrawShadow) {
-        D2WinFont::D2WinFontDrawText(wszTitleText, pCompUnit->nScreenX - (nTextWidth >> 1) - 1, nTextY - 1, 6, 0);
+        D2WinFont::D2WinFontDrawText(wszTitleText, pCompositeUnit->nScreenX - (nTextWidth >> 1) - 1, nTextY - 1, 6, 0);
       }
 
-      D2WinFont::D2WinFontDrawText(wszTitleText, pCompUnit->nScreenX - (nTextWidth >> 1), nTextY, nDrawColor, 0);
+      D2WinFont::D2WinFontDrawText(wszTitleText, pCompositeUnit->nScreenX - (nTextWidth >> 1), nTextY, nDrawColor, 0);
       bDrawn = 1;
     }
 
@@ -3864,8 +3864,8 @@ int __fastcall DrawUnitNameAndTitle(D2CharSelCompStrc * pCompUnit) {
 }
 
 // 1.14d mac: 0003fe9e
-BOOL __fastcall DrawOOGChannelPlayers(D2CharSelCompStrc * pA3Q6Data) {
-    if (!pA3Q6Data) {
+BOOL __fastcall DrawOOGChannelPlayers(D2CharSelCompStrc * pCompositeUnit) {
+    if (!pCompositeUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x748);
       exit(-1);
     }
@@ -3875,73 +3875,73 @@ BOOL __fastcall DrawOOGChannelPlayers(D2CharSelCompStrc * pA3Q6Data) {
       wszLineText[i] = L'\0';
     }
 
-    if (!(pA3Q6Data->nFlags & Fog::BitBuffer::gadwBitMasks[3])) {
+    if (!(pCompositeUnit->nFlags & Fog::BitBuffer::gadwBitMasks[3])) {
       return 0;
     }
 
     tagRECT rcHitTest;
-    SetRect(&rcHitTest, pA3Q6Data->nScreenX - 0x1e, pA3Q6Data->nScreenY - 0x50, pA3Q6Data->nScreenX + 0x1e, pA3Q6Data->nScreenY + 0x14);
+    SetRect(&rcHitTest, pCompositeUnit->nScreenX - 0x1e, pCompositeUnit->nScreenY - 0x50, pCompositeUnit->nScreenX + 0x1e, pCompositeUnit->nScreenY + 0x14);
     if (!D2WinMain::TestMouseInRect(&rcHitTest)) {
       return 0;
     }
 
-    int nXCenter = pA3Q6Data->nScreenX;
-    int nYBottom = pA3Q6Data->nScreenY - 0x50;
+    int nXCenter = pCompositeUnit->nScreenX;
+    int nYBottom = pCompositeUnit->nScreenY - 0x50;
     int nMaxLineWidth = 0;
     int nTotalHeight = 0;
     D2CompTextLineStrc aLineLayouts[7];
     Fog::File::CONTAINER_InitializeBuffer(aLineLayouts, sizeof(aLineLayouts[0]), _countof(aLineLayouts), (CONTAINER_TypeInitialValue)ZeroBuffer512);
-    int nLineCount = 0;
+    int nValidStrings = 0;
     int32_t nTitleColor = 0;
     D2WinFont::SetAndReturnLastFont(1);
 
-    if (pA3Q6Data->dwProductCode == 0x44325850) {
+    if (pCompositeUnit->dwProductCode == 0x44325850) {
       D2Lang::toUnicode(wszLineText, "Expansion", _countof(wszLineText));
-      AddTextLineToLayout(wszLineText, aLineLayouts, &nLineCount, &nMaxLineWidth, &nTotalHeight);
+      AddTextLineToLayout(wszLineText, aLineLayouts, &nValidStrings, &nMaxLineWidth, &nTotalHeight);
     }
 
-    const uint32_t nPlayerClassId = pA3Q6Data->nPlayerClassId;
+    const uint32_t nPlayerClassId = pCompositeUnit->nPlayerClassId;
     if (nPlayerClassId == 0x13) {
       D2Lang::toUnicode(wszLineText, "Moderator", _countof(wszLineText));
-      AddTextLineToLayout(wszLineText, aLineLayouts, &nLineCount, &nMaxLineWidth, &nTotalHeight);
+      AddTextLineToLayout(wszLineText, aLineLayouts, &nValidStrings, &nMaxLineWidth, &nTotalHeight);
     add_d2_character_lines:
       {
-        const int nCharLevel = pA3Q6Data->nD2CharLevel;
+        const int nCharLevel = pCompositeUnit->nD2CharLevel;
         if (nCharLevel > 0) {
           memset(wszLineText, 0, sizeof(wszLineText));
-          D2Lang::Unicode::UNISYS::sprintf(0x100, wszLineText, D2Lang::StrTable::strtable::GetLocaleString(0x1399), nCharLevel);
-          AddTextLineToLayout(wszLineText, aLineLayouts, &nLineCount, &nMaxLineWidth, &nTotalHeight);
-          if (pA3Q6Data->nFlags & Fog::BitBuffer::gadwBitMasks[5]) {
-            AddTextLineToLayout(D2Lang::StrTable::strtable::GetLocaleString(0x1398), aLineLayouts, &nLineCount, &nMaxLineWidth, &nTotalHeight);
+          D2Lang::Unicode::UNISYS::sprintf(0x100, wszLineText, D2Lang::StrTable::strtable::StrGetStringByIndex(0x1399), nCharLevel);
+          AddTextLineToLayout(wszLineText, aLineLayouts, &nValidStrings, &nMaxLineWidth, &nTotalHeight);
+          if (pCompositeUnit->nFlags & Fog::BitBuffer::gadwBitMasks[5]) {
+            AddTextLineToLayout(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1398), aLineLayouts, &nValidStrings, &nMaxLineWidth, &nTotalHeight);
           }
 
           D2Lang::toUnicode(wszLineText, "Realm: ", _countof(wszLineText));
-          D2Lang::Unicode::UNISYS::toUnicode(wszLineText, pA3Q6Data->wszDisplayString4);
-          AddTextLineToLayout(wszLineText, aLineLayouts, &nLineCount, &nMaxLineWidth, &nTotalHeight);
+          D2Lang::Unicode::UNISYS::toUnicode(wszLineText, pCompositeUnit->wszDisplayString4);
+          AddTextLineToLayout(wszLineText, aLineLayouts, &nValidStrings, &nMaxLineWidth, &nTotalHeight);
         }
       }
     } else if (nPlayerClassId == 0x14) {
       D2Lang::toUnicode(wszLineText, "Sysop", _countof(wszLineText));
-      AddTextLineToLayout(wszLineText, aLineLayouts, &nLineCount, &nMaxLineWidth, &nTotalHeight);
+      AddTextLineToLayout(wszLineText, aLineLayouts, &nValidStrings, &nMaxLineWidth, &nTotalHeight);
       nTitleColor = 3;
     } else if (nPlayerClassId == 0x12) {
       D2Lang::toUnicode(wszLineText, "Blizzard Rep", _countof(wszLineText));
-      AddTextLineToLayout(wszLineText, aLineLayouts, &nLineCount, &nMaxLineWidth, &nTotalHeight);
+      AddTextLineToLayout(wszLineText, aLineLayouts, &nValidStrings, &nMaxLineWidth, &nTotalHeight);
       nTitleColor = 3;
     } else if (nPlayerClassId == 0x17) {
       D2Lang::toUnicode(wszLineText, "Speaker", _countof(wszLineText));
-      AddTextLineToLayout(wszLineText, aLineLayouts, &nLineCount, &nMaxLineWidth, &nTotalHeight);
+      AddTextLineToLayout(wszLineText, aLineLayouts, &nValidStrings, &nMaxLineWidth, &nTotalHeight);
     } else if (nPlayerClassId == 0x15) {
       D2Lang::toUnicode(wszLineText, "Referee", _countof(wszLineText));
-      AddTextLineToLayout(wszLineText, aLineLayouts, &nLineCount, &nMaxLineWidth, &nTotalHeight);
+      AddTextLineToLayout(wszLineText, aLineLayouts, &nValidStrings, &nMaxLineWidth, &nTotalHeight);
     } else if (nPlayerClassId == 0x16) {
       D2Lang::toUnicode(wszLineText, "Chat", _countof(wszLineText));
-      AddTextLineToLayout(wszLineText, aLineLayouts, &nLineCount, &nMaxLineWidth, &nTotalHeight);
+      AddTextLineToLayout(wszLineText, aLineLayouts, &nValidStrings, &nMaxLineWidth, &nTotalHeight);
     } else if (nPlayerClassId == 0x18) {
       D2Lang::toUnicode(wszLineText, "Open Character", _countof(wszLineText));
-      AddTextLineToLayout(wszLineText, aLineLayouts, &nLineCount, &nMaxLineWidth, &nTotalHeight);
+      AddTextLineToLayout(wszLineText, aLineLayouts, &nValidStrings, &nMaxLineWidth, &nTotalHeight);
     } else {
-      const uint32_t dwProductCode = pA3Q6Data->dwProductCode;
+      const uint32_t dwProductCode = pCompositeUnit->dwProductCode;
       if (dwProductCode == 0x44324456 || dwProductCode == 0x44325850 || dwProductCode == 0x44325354) {
         goto add_d2_character_lines;
       }
@@ -3980,12 +3980,12 @@ BOOL __fastcall DrawOOGChannelPlayers(D2CharSelCompStrc * pA3Q6Data) {
       }
 
       D2Lang::toUnicode(wszLineText, (char*)szGameTypeName, _countof(wszLineText));
-      AddTextLineToLayout(wszLineText, aLineLayouts, &nLineCount, &nMaxLineWidth, &nTotalHeight);
+      AddTextLineToLayout(wszLineText, aLineLayouts, &nValidStrings, &nMaxLineWidth, &nTotalHeight);
     }
 
     D2Lang::toUnicode(wszLineText, "Account Name: ", _countof(wszLineText));
-    D2Lang::Unicode::UNISYS::toUnicode(wszLineText, pA3Q6Data->wszDisplayString1);
-    AddTextLineToLayout(wszLineText, aLineLayouts, &nLineCount, &nMaxLineWidth, &nTotalHeight);
+    D2Lang::Unicode::UNISYS::toUnicode(wszLineText, pCompositeUnit->wszDisplayString1);
+    AddTextLineToLayout(wszLineText, aLineLayouts, &nValidStrings, &nMaxLineWidth, &nTotalHeight);
 
     const int nBoxHeight = nTotalHeight + 6;
     int nLeft = nXCenter - (nMaxLineWidth >> 1);
@@ -4003,12 +4003,12 @@ BOOL __fastcall DrawOOGChannelPlayers(D2CharSelCompStrc * pA3Q6Data) {
     nXCenter += nShift;
 
     int nYPos = nTop + 3;
-    if (!(nLineCount <= 7)) {
+    if (!(nValidStrings <= MAXIMUM_NUMBER_OF_EXTRA_DATA_STRINGS)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x804);
       exit(-1);
     }
 
-    const int nLines = nLineCount;
+    const int nLines = nValidStrings;
     for (int nLineIndex = 0; nLineIndex < nLines; nLineIndex++) {
       nYPos += aLineLayouts[nLineIndex].nHeight;
       D2CompTextLineStrc* pLine = &aLineLayouts[nLineIndex];
@@ -4154,39 +4154,39 @@ D2CharSelCompStrc * __stdcall AllocCharSelectComponent(uint32_t nPlayerClassId, 
     int nRemaining;
     uint8_t bComponentIndex;
     char cTransform;
-    D2CharSelCompStrc* pCharSelComp = D2_NEW_AT(D2CharSelCompStrc, ".\\Src\\D2Comp.cpp", 0xc70);
-    if (!pCharSelComp) {
+    D2CharSelCompStrc* pNewUnit = D2_NEW_AT(D2CharSelCompStrc, ".\\Src\\D2Comp.cpp", 0xc70);
+    if (!pNewUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc71);
       exit(-1);
     }
     {
-      D2CompCofListNodeStrc** pCofCache;
-      memset(pCharSelComp, 0, sizeof(*pCharSelComp));
-      pCofCache = (D2CompCofListNodeStrc**)D2_ALLOC_AT(sizeof(D2CompCofListNodeStrc*), ".\\Src\\D2Comp.cpp", 0x866);
-      if (!pCofCache) {
+      D2CompCofListNodeStrc** pGfxInfo;
+      memset(pNewUnit, 0, sizeof(*pNewUnit));
+      pGfxInfo = (D2CompCofListNodeStrc**)D2_ALLOC_AT(sizeof(D2CompCofListNodeStrc*), ".\\Src\\D2Comp.cpp", 0x866);
+      if (!pGfxInfo) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x867);
       exit(-1);
       }
       {
-        *pCofCache = nullptr;
-        pCharSelComp->ppCofCacheEntries = pCofCache;
+        *pGfxInfo = nullptr;
+        pNewUnit->ppCofCacheEntries = pGfxInfo;
         AllocTxtEverythingItems();
-        pCharSelComp->nPlayerClassId = nPlayerClassId;
+        pNewUnit->nPlayerClassId = nPlayerClassId;
         if (nPlayerClassId >= 7) {
-          pCharSelComp->nWeaponClass = 1;
+          pNewUnit->nWeaponClass = 1;
         } else {
-          pCharSelComp->nWeaponClass = sResolveWeaponClass(nPlayerClassId, pbyEquipSlots);
-          if (!pCharSelComp->nWeaponClass) {
+          pNewUnit->nWeaponClass = sResolveWeaponClass(nPlayerClassId, pbyEquipSlots);
+          if (!pNewUnit->nWeaponClass) {
             return nullptr;
           }
         }
 
-        pCharSelComp->nAnimMode = nAnimMode;
-        pCharSelComp->nFlags |= Fog::BitBuffer::gadwBitMasks[0];
-        pCharSelComp->nFlags |= Fog::BitBuffer::gadwBitMasks[1];
-        pCharSelComp->nFlags |= Fog::BitBuffer::gadwBitMasks[2];
+        pNewUnit->nAnimMode = nAnimMode;
+        pNewUnit->nFlags |= Fog::BitBuffer::gadwBitMasks[0];
+        pNewUnit->nFlags |= Fog::BitBuffer::gadwBitMasks[1];
+        pNewUnit->nFlags |= Fog::BitBuffer::gadwBitMasks[2];
         nComponentSlot = 0;
-        pComponentCode = pCharSelComp->dwComponentCodes;
+        pComponentCode = pNewUnit->dwComponentCodes;
         do {
           pComponentCode[0x10] = 1;
           bComponentIndex = *pbyEquipSlots;
@@ -4203,30 +4203,30 @@ D2CharSelCompStrc * __stdcall AllocCharSelectComponent(uint32_t nPlayerClassId, 
           pComponentCode++;
         } while (nComponentSlot < 0x10);
 
-        for (nRemaining = 0; nRemaining < (int)_countof(pCharSelComp->nComponentTransforms); nRemaining++) {
+        for (nRemaining = 0; nRemaining < (int)_countof(pNewUnit->nComponentTransforms); nRemaining++) {
           cTransform = *szText++;
-          pCharSelComp->nComponentTransforms[nRemaining] = cTransform;
+          pNewUnit->nComponentTransforms[nRemaining] = cTransform;
           if (cTransform != -1) {
-            pCharSelComp->nComponentTransforms[nRemaining] = cTransform - 1;
+            pNewUnit->nComponentTransforms[nRemaining] = cTransform - 1;
           }
         }
 
-        bResult = sCheckAndLoadCOFForUnit(pCharSelComp);
+        bResult = sCheckAndLoadCOFForUnit(pNewUnit);
         if (bResult) {
-          bResult = SetAnimationMode(pCharSelComp, nAnimMode);
+          bResult = SetAnimationMode(pNewUnit, nAnimMode);
           if (!bResult) {
             return nullptr;
           }
         }
 
-        pCharSelComp->pPrev = 0;
-        pCharSelComp->pNext = gpCompositeUnitListHead;
+        pNewUnit->pPrev = 0;
+        pNewUnit->pNext = gpCompositeUnitListHead;
         if (gpCompositeUnitListHead) {
-          gpCompositeUnitListHead->pPrev = pCharSelComp;
+          gpCompositeUnitListHead->pPrev = pNewUnit;
         }
 
-        gpCompositeUnitListHead = pCharSelComp;
-        return pCharSelComp;
+        gpCompositeUnitListHead = pNewUnit;
+        return pNewUnit;
       }
 
     }

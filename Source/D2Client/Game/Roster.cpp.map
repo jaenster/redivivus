@@ -63,7 +63,7 @@
       ],
       "usedTypes": [
         "D2RosterStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "ed48ae42"
@@ -605,7 +605,7 @@
       ],
       "usedTypes": [
         "D2RosterStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint16_t"
       ],
       "dh": "52be0918"
@@ -852,7 +852,7 @@
       ],
       "usedTypes": [
         "D2RosterStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int16_t"
       ],
       "dh": "8964baf0",
@@ -880,7 +880,7 @@
       ],
       "usedTypes": [
         "D2RosterStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "dbb00964",
@@ -908,7 +908,7 @@
       ],
       "usedTypes": [
         "D2RosterStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "57d24380",
@@ -936,7 +936,7 @@
       ],
       "usedTypes": [
         "D2RosterStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "22dcafd4",
@@ -964,7 +964,7 @@
       ],
       "usedTypes": [
         "D2RosterStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "c605dbcb",
@@ -1021,7 +1021,7 @@
       ],
       "usedTypes": [
         "D2RosterStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int16_t",
         "int32_t",
         "uint32_t"
@@ -1057,7 +1057,7 @@
       ],
       "usedTypes": [
         "D2RosterStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "0d64faeb",
@@ -1087,7 +1087,7 @@
       ],
       "usedTypes": [
         "D2RosterStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "97e4ba3d",
@@ -1118,7 +1118,7 @@
       ],
       "usedTypes": [
         "D2RosterStrc",
-        "D2UnitStrc",
+        "UNIT",
         "IgnoreList",
         "uint32_t"
       ],
@@ -1183,7 +1183,7 @@
       ],
       "usedTypes": [
         "D2RosterStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "257b3284"
@@ -1229,7 +1229,7 @@
       ],
       "usedTypes": [
         "D2RosterStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "cc84db6d",
@@ -1385,7 +1385,7 @@
       ],
       "usedTypes": [
         "D2RosterStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint16_t"
       ],
       "dh": "473a26ac",
@@ -1440,7 +1440,7 @@
       ],
       "usedTypes": [
         "D2RosterStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -1556,13 +1556,13 @@
       "usedTypes": [
         "D2RosterStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "c329b9b3",
       "paramStorage": [
         [
-          "pUnit",
+          "pPlayer",
           "ECX:4"
         ]
       ]
@@ -1642,7 +1642,7 @@
       ],
       "usedTypes": [
         "D2RosterStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint16_t"
       ],
       "dh": "b6de825f",
@@ -1765,7 +1765,7 @@
       ],
       "usedTypes": [
         "D2RosterStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint16_t"
       ],
@@ -1932,7 +1932,7 @@
       ],
       "usedTypes": [
         "D2RosterStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "8516c05a"
     },
@@ -1953,7 +1953,7 @@
       ],
       "usedTypes": [
         "D2RosterStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "e8a4d430",
@@ -1981,7 +1981,7 @@
       ],
       "usedTypes": [
         "D2RosterStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "6d10a7bc",
@@ -2009,7 +2009,7 @@
       ],
       "usedTypes": [
         "D2RosterStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "546efc2e",
@@ -2037,7 +2037,7 @@
       ],
       "usedTypes": [
         "D2RosterStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "6f973641",
@@ -2120,7 +2120,7 @@
       ],
       "usedTypes": [
         "D2RosterStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "c6b81e0d",

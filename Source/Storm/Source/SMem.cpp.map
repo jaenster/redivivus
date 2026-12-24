@@ -51,11 +51,11 @@
           "ECX:4"
         ],
         [
-          "nErrorCode",
+          "errorcode",
           "EDX:4"
         ],
         [
-          "nSourceLine",
+          "linenumber",
           "EAX:4"
         ]
       ]
@@ -125,12 +125,12 @@
         "GetPtrByBlockPtr"
       ],
       "usedTypes": [
-        "D2FogHeapBlockHdrStrc"
+        "BLOCK"
       ],
       "dh": "547f59c8",
       "paramStorage": [
         [
-          "pBlockHdr",
+          "blockptr",
           "ECX:4"
         ]
       ]
@@ -173,18 +173,18 @@
         "LockHeapByBlockPtr"
       ],
       "usedTypes": [
-        "D2FogHeapBlockHdrStrc",
-        "D2FogHeapDescStrc",
+        "BLOCK",
+        "HEAP",
         "uint32_t"
       ],
       "dh": "640fd41b",
       "paramStorage": [
         [
-          "pnOutBucket",
+          "lockedhandle",
           "Stack[0x4]:4"
         ],
         [
-          "pBlockHdr",
+          "blockptr",
           "EAX:4"
         ]
       ]
@@ -203,7 +203,7 @@
         "FindHeapByHash"
       ],
       "usedTypes": [
-        "D2FogHeapDescStrc",
+        "HEAP",
         "int32_t",
         "uint32_t"
       ],
@@ -249,11 +249,11 @@
           "Stack[0x4]:4"
         ],
         [
-          "nSourceLine",
+          "linenumber",
           "Stack[0x8]:4"
         ],
         [
-          "dwErrorCode",
+          "errorcode",
           "ESI:4"
         ]
       ]
@@ -274,7 +274,7 @@
       "dh": "d5589b8b",
       "paramStorage": [
         [
-          "pnBucketIndex",
+          "lockedhandle",
           "ESI:4"
         ]
       ]
@@ -296,34 +296,34 @@
         "SMemCopy"
       ],
       "usedTypes": [
-        "D2FogHeapDescStrc",
+        "HEAP",
         "int32_t",
         "uint32_t"
       ],
       "dh": "91bba2c1",
       "paramStorage": [
         [
-          "nSourceLine",
+          "linenumber",
           "Stack[0x4]:4"
         ],
         [
-          "dwHash",
+          "handle",
           "Stack[0x8]:4"
         ],
         [
-          "nBucketIndex",
+          "slot",
           "Stack[0xc]:4"
         ],
         [
-          "dwPageAlignMask",
+          "chunksize",
           "Stack[0x10]:4"
         ],
         [
-          "nCommitSize",
+          "commitsize",
           "Stack[0x14]:4"
         ],
         [
-          "nReserveSize",
+          "reservesize",
           "Stack[0x18]:4"
         ],
         [
@@ -347,7 +347,7 @@
         "Warning"
       ],
       "usedTypes": [
-        "D2FogHeapBlockHdrStrc",
+        "BLOCK",
         "int32_t",
         "uint32_t"
       ],
@@ -358,11 +358,11 @@
           "EAX:4"
         ],
         [
-          "bReportError",
+          "displayerror",
           "EDX:4"
         ],
         [
-          "nSourceLine",
+          "linenumber",
           "ECX:4"
         ],
         [
@@ -455,31 +455,31 @@
         "FillBlockHeaderAndSignatures"
       ],
       "usedTypes": [
-        "D2FogHeapBlockHdrStrc",
-        "D2FogHeapDescStrc",
+        "BLOCK",
+        "HEAP",
         "int32_t",
         "uint8_t"
       ],
       "dh": "3ff9c431",
       "paramStorage": [
         [
-          "byFlags",
+          "flags",
           "CL:1"
         ],
         [
-          "nExtraBytes",
+          "padding",
           "EDX:4"
         ],
         [
-          "nHeap",
+          "heapptr",
           "Stack[0x4]:4"
         ],
         [
-          "pwHeader",
+          "blockptr",
           "EAX:4"
         ],
         [
-          "nBlockSize",
+          "blockSize",
           "ESI:4"
         ]
       ]
@@ -500,7 +500,7 @@
       "dh": "46756a32",
       "paramStorage": [
         [
-          "ppListHead",
+          "nextptr",
           "ECX:4"
         ]
       ]
@@ -519,19 +519,19 @@
         "FreeHeapBlock"
       ],
       "usedTypes": [
-        "D2FogHeapBlockHdrStrc",
-        "D2FogHeapDescStrc",
+        "BLOCK",
+        "HEAP",
         "intptr_t",
         "uint32_t"
       ],
       "dh": "5541a56d",
       "paramStorage": [
         [
-          "pwBlock",
+          "block",
           "EDI:4"
         ],
         [
-          "nHeap",
+          "heapptr",
           "ESI:4"
         ]
       ]
@@ -550,7 +550,7 @@
         "GetBlockDataAndSize"
       ],
       "usedTypes": [
-        "D2FogHeapBlockHdrStrc",
+        "BLOCK",
         "uint8_t"
       ],
       "dh": "25537334",
@@ -587,18 +587,18 @@
         "GrowCommitSize"
       ],
       "usedTypes": [
-        "D2FogHeapDescStrc",
+        "HEAP",
         "int32_t",
         "uint32_t"
       ],
       "dh": "e984c53c",
       "paramStorage": [
         [
-          "nTargetOffset",
+          "newheapsize",
           "EAX:4"
         ],
         [
-          "pHeap",
+          "heapptr",
           "EDI:4"
         ]
       ]
@@ -619,21 +619,21 @@
         "FreeHeapBlock"
       ],
       "usedTypes": [
-        "D2FogHeapBlockHdrStrc",
-        "D2FogHeapDescStrc"
+        "BLOCK",
+        "HEAP"
       ],
       "dh": "3c7fa082",
       "paramStorage": [
         [
-          "pObject",
+          "ptr",
           "Stack[0x4]:4"
         ],
         [
-          "pHeap",
+          "heapptr",
           "ESI:4"
         ],
         [
-          "pBlock",
+          "blockptr",
           "EAX:4"
         ]
       ]
@@ -652,8 +652,8 @@
         "CoalesceFreeBlocks"
       ],
       "usedTypes": [
-        "D2FogHeapBlockHdrStrc",
-        "D2FogHeapDescStrc",
+        "BLOCK",
+        "HEAP",
         "uint32_t"
       ],
       "dh": "6bf3c203",
@@ -715,11 +715,11 @@
       "dh": "248f5470",
       "paramStorage": [
         [
-          "dwFlags",
+          "flags",
           "Stack[0x4]:4"
         ],
         [
-          "byMask",
+          "changeMask",
           "Stack[0x8]:1"
         ]
       ]
@@ -754,7 +754,7 @@
         "CombineFreeBlocks"
       ],
       "usedTypes": [
-        "D2FogHeapDescStrc",
+        "HEAP",
         "uint16_t",
         "uint32_t",
         "void *"
@@ -762,7 +762,7 @@
       "dh": "3c033208",
       "paramStorage": [
         [
-          "pHeap",
+          "heapptr",
           "EAX:4"
         ]
       ]
@@ -785,15 +785,15 @@
         "FreeHeap"
       ],
       "usedTypes": [
-        "D2FogHeapBlockHdrStrc",
-        "D2FogHeapDescStrc",
+        "BLOCK",
+        "HEAP",
         "uint32_t",
         "uint8_t"
       ],
       "dh": "d836839e",
       "paramStorage": [
         [
-          "ppHeap",
+          "nextptr",
           "ECX:4"
         ]
       ]
@@ -836,8 +836,8 @@
         "FillBlockHeaderAndSignatures"
       ],
       "usedTypes": [
-        "D2FogHeapBlockHdrStrc",
-        "D2FogHeapDescStrc",
+        "BLOCK",
+        "HEAP",
         "SMemReallocInPlace_Slotm",
         "int32_t",
         "uint32_t"
@@ -879,8 +879,8 @@
         "FillBlockHeaderAndSignatures"
       ],
       "usedTypes": [
-        "D2FogHeapBlockHdrStrc",
-        "D2FogHeapDescStrc",
+        "BLOCK",
+        "HEAP",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -946,8 +946,8 @@
         "GetBlockDataAndSize"
       ],
       "usedTypes": [
-        "D2FogHeapBlockHdrStrc",
-        "D2FogHeapDescStrc",
+        "BLOCK",
+        "HEAP",
         "LPCRITICAL_SECTION",
         "int32_t",
         "uint16_t *",
@@ -957,19 +957,19 @@
       "dh": "2a613e60",
       "paramStorage": [
         [
-          "nHeapId",
+          "heap",
           "Stack[0x4]:4"
         ],
         [
-          "pPrevBlock",
+          "prevblock",
           "Stack[0x8]:4"
         ],
         [
-          "ppOutBlock",
+          "nextblock",
           "Stack[0xc]:4"
         ],
         [
-          "pnInfo",
+          "details",
           "Stack[0x10]:4"
         ]
       ]
@@ -993,23 +993,23 @@
         "SStrCopy"
       ],
       "usedTypes": [
-        "D2FogHeapDescStrc",
-        "SMemHeapDetailsStrc",
+        "HEAP",
+        "SMEMHEAPDETAILS",
         "int32_t",
         "uint32_t"
       ],
       "dh": "c73a03d8",
       "paramStorage": [
         [
-          "nCurHeapId",
+          "prevheap",
           "Stack[0x4]:4"
         ],
         [
-          "pnNextHeapId",
+          "nextheap",
           "Stack[0x8]:4"
         ],
         [
-          "pHeapDetails",
+          "details",
           "Stack[0xc]:4"
         ]
       ]
@@ -1032,26 +1032,26 @@
         "SatisfyFreeRequest"
       ],
       "usedTypes": [
-        "D2FogHeapBlockHdrStrc",
-        "D2FogHeapDescStrc",
+        "BLOCK",
+        "HEAP",
         "int32_t"
       ],
       "dh": "c221697b",
       "paramStorage": [
         [
-          "pObject",
+          "ptr",
           "Stack[0x4]:4"
         ],
         [
-          "szFile",
+          "filename",
           "Stack[0x8]:4"
         ],
         [
-          "nLine",
+          "linenumber",
           "Stack[0xc]:4"
         ],
         [
-          "dwFlags",
+          "flags",
           "Stack[0x10]:4"
         ]
       ]
@@ -1078,7 +1078,7 @@
       "dh": "a12ca5e6",
       "paramStorage": [
         [
-          "pszName",
+          "filename",
           "Stack[0x4]:4"
         ],
         [
@@ -1110,7 +1110,7 @@
       "dh": "ccb4a7fb",
       "paramStorage": [
         [
-          "pObject",
+          "ptr",
           "Stack[0x4]:4"
         ]
       ]
@@ -1133,14 +1133,14 @@
         "GetBlockDataAndSize"
       ],
       "usedTypes": [
-        "D2FogHeapBlockHdrStrc",
+        "BLOCK",
         "int32_t",
         "uint32_t"
       ],
       "dh": "649fb239",
       "paramStorage": [
         [
-          "pObject",
+          "ptr",
           "Stack[0x4]:4"
         ],
         [
@@ -1170,7 +1170,7 @@
         "AllocateHeap"
       ],
       "usedTypes": [
-        "D2FogHeapDescStrc",
+        "HEAP",
         "int32_t",
         "uint32_t"
       ],
@@ -1214,7 +1214,7 @@
       "dh": "3e654d44",
       "paramStorage": [
         [
-          "nHeapId",
+          "handle",
           "Stack[0x4]:4"
         ]
       ]
@@ -1238,22 +1238,22 @@
         "SatisfyFreeRequest"
       ],
       "usedTypes": [
-        "D2FogHeapBlockHdrStrc",
+        "BLOCK",
         "int32_t",
         "uint32_t"
       ],
       "dh": "4d400341",
       "paramStorage": [
         [
-          "nHeapId",
+          "handle",
           "Stack[0x4]:4"
         ],
         [
-          "dwFlags",
+          "flags",
           "Stack[0x8]:4"
         ],
         [
-          "pObject",
+          "ptr",
           "Stack[0xc]:4"
         ]
       ]
@@ -1276,7 +1276,7 @@
         "GetBlockDataAndSize"
       ],
       "usedTypes": [
-        "D2FogHeapBlockHdrStrc",
+        "BLOCK",
         "int32_t"
       ],
       "dh": "80ea0d0d",
@@ -1286,11 +1286,11 @@
           "Stack[0x4]:4"
         ],
         [
-          "dwFlags",
+          "flags",
           "Stack[0x8]:4"
         ],
         [
-          "pObject",
+          "ptr",
           "Stack[0xc]:4"
         ]
       ]
@@ -1317,8 +1317,8 @@
         "FreeHeapBlock"
       ],
       "usedTypes": [
-        "D2FogHeapBlockHdrStrc",
-        "D2FogHeapDescStrc",
+        "BLOCK",
+        "HEAP",
         "D2FogLargeBlockHdrStrc",
         "int32_t",
         "uint16_t",
@@ -1329,15 +1329,15 @@
       "dh": "66e238da",
       "paramStorage": [
         [
-          "nSize",
+          "bytes",
           "Stack[0x4]:4"
         ],
         [
-          "byFlags",
+          "baseflags",
           "Stack[0x8]:1"
         ],
         [
-          "pHeap",
+          "heapptr",
           "EAX:4"
         ]
       ]
@@ -1361,26 +1361,26 @@
         "SMemHeapAlloc"
       ],
       "usedTypes": [
-        "D2FogHeapDescStrc",
+        "HEAP",
         "uint32_t",
         "uint8_t"
       ],
       "dh": "f1764ba8",
       "paramStorage": [
         [
-          "pHeap",
+          "heapptr",
           "Stack[0x4]:4"
         ],
         [
-          "nFlags",
+          "flags",
           "Stack[0x8]:4"
         ],
         [
-          "nSize",
+          "bytes",
           "EDI:4"
         ],
         [
-          "pnLockIndex",
+          "lockedhandle",
           "EBX:4"
         ]
       ]
@@ -1415,27 +1415,27 @@
       "dh": "021c92fc",
       "paramStorage": [
         [
-          "pnLockIndex",
+          "lockedhandle",
           "Stack[0x4]:4"
         ],
         [
-          "pHeap",
+          "heapptr",
           "Stack[0x8]:4"
         ],
         [
-          "pOldObject",
+          "ptr",
           "Stack[0xc]:4"
         ],
         [
-          "pBlock",
+          "blockptr",
           "Stack[0x10]:4"
         ],
         [
-          "byFlags",
+          "flags",
           "Stack[0x14]:1"
         ],
         [
-          "nNewSize",
+          "bytes",
           "EAX:4"
         ]
       ]
@@ -1460,25 +1460,25 @@
         "FreeEmptyHeaps"
       ],
       "usedTypes": [
-        "D2FogHeapDescStrc",
+        "HEAP",
         "uint32_t"
       ],
       "dh": "58e0a4fe",
       "paramStorage": [
         [
-          "nSize",
+          "bytes",
           "Stack[0x4]:4"
         ],
         [
-          "szFile",
+          "filename",
           "Stack[0x8]:4"
         ],
         [
-          "nLine",
+          "linenumber",
           "Stack[0xc]:4"
         ],
         [
-          "nFlags",
+          "flags",
           "Stack[0x10]:4"
         ]
       ]
@@ -1502,7 +1502,7 @@
         "SMemFindNextHeap"
       ],
       "usedTypes": [
-        "SMemHeapDetailsStrc",
+        "SMEMHEAPDETAILS",
         "pfnSMemDumpCallback",
         "uint32_t"
       ],
@@ -1536,13 +1536,13 @@
         "FreeEmptyHeaps"
       ],
       "usedTypes": [
-        "D2FogHeapDescStrc",
+        "HEAP",
         "uint32_t"
       ],
       "dh": "8c332888",
       "paramStorage": [
         [
-          "nHeapId",
+          "handle",
           "Stack[0x4]:4"
         ],
         [
@@ -1576,8 +1576,8 @@
         "SMemHeapAlloc"
       ],
       "usedTypes": [
-        "D2FogHeapBlockHdrStrc",
-        "D2FogHeapDescStrc",
+        "BLOCK",
+        "HEAP",
         "uint32_t"
       ],
       "dh": "87a5416f",
@@ -1591,7 +1591,7 @@
           "Stack[0x8]:4"
         ],
         [
-          "pBlock",
+          "ptr",
           "Stack[0xc]:4"
         ],
         [
@@ -1620,30 +1620,30 @@
         "SMemAlloc"
       ],
       "usedTypes": [
-        "D2FogHeapDescStrc",
+        "HEAP",
         "int32_t",
         "uint32_t"
       ],
       "dh": "c21dbe59",
       "paramStorage": [
         [
-          "pBlock",
+          "ptr",
           "Stack[0x4]:4"
         ],
         [
-          "nSize",
+          "bytes",
           "Stack[0x8]:4"
         ],
         [
-          "szSourceFile",
+          "filename",
           "Stack[0xc]:4"
         ],
         [
-          "nSourceLine",
+          "linenumber",
           "Stack[0x10]:4"
         ],
         [
-          "dwFlags",
+          "flags",
           "Stack[0x14]:4"
         ]
       ]

@@ -303,7 +303,7 @@
       ],
       "usedTypes": [
         "D2PetTypeTxt",
-        "D2UnitStrc",
+        "UNIT",
         "DC6",
         "DC6 *",
         "char[32]",
@@ -352,7 +352,7 @@
         "IsActive"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "5dde26eb"
@@ -376,8 +376,8 @@
         "SetPetSeedTimestamp"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
-        "D2UnitStrc",
+        "PARAMS",
+        "UNIT",
         "int32_t"
       ],
       "dh": "3d60d119",
@@ -404,7 +404,7 @@
         "INVENTORYGetHandItem"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "63d2d0f0"
     },
@@ -433,7 +433,7 @@
         "CheckEquipRequirements"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2ItemTypes",
         "int32_t",
         "uint32_t"
@@ -464,7 +464,7 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "int32_t",
         "uint16_t",
         "uint32_t"
@@ -497,8 +497,8 @@
         "CheckItemCanEquipToHireling"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
-        "D2UnitStrc",
+        "PARAMS",
+        "UNIT",
         "int32_t",
         "uint16_t",
         "uint32_t"
@@ -552,8 +552,8 @@
         "SetUIFlag"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
-        "D2UnitStrc",
+        "PARAMS",
+        "UNIT",
         "int32_t",
         "uint16_t",
         "uint32_t"
@@ -642,7 +642,7 @@
         "sDrawHirelingName"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "WCHAR",
         "int32_t"
       ],
@@ -688,7 +688,7 @@
       "usedTypes": [
         "D2GfxDataStrc",
         "D2RosterStrc",
-        "D2UnitStrc",
+        "UNIT",
         "DC6",
         "int32_t",
         "uint16_t",
@@ -736,7 +736,7 @@
       ],
       "usedTypes": [
         "D2GfxDataStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "77c8fd3f",
       "paramStorage": [
@@ -778,7 +778,7 @@
       ],
       "usedTypes": [
         "D2GfxDataStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "524164b7",
@@ -828,7 +828,7 @@
       ],
       "usedTypes": [
         "D2GfxDataStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -876,7 +876,7 @@
       ],
       "usedTypes": [
         "D2GfxDataStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "f0554608",
@@ -935,7 +935,7 @@
         "TextTooltipSetAttributes"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "WCHAR",
         "int32_t",
         "uint32_t"

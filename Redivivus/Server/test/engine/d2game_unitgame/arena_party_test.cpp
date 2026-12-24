@@ -23,12 +23,12 @@ using D2GamePlayersTest::TestPlayer;
 
 constexpr int kSkeleton = 0;
 
-D2UnitDataPlayerArenaStrc * ArenaOf(D2UnitStrc * p) {
-    return D2Common::Units::GetPlayerData(p)->pArena;
+D2UnitDataPlayerArenaStrc * ArenaOf(UNIT * p) {
+    return D2Common::Units::UnitGetPlayerInfo(p)->pArena;
 }
 
-void SetGold(D2UnitStrc * p, int32_t n) {
-    D2Common::Stats::StatsEx::SetUnitStat(p, UNITSTAT_gold, n, 0);
+void SetGold(UNIT * p, int32_t n) {
+    D2Common::Stats::StatsEx::SetUnitStat(p, STATS_GOLD, n, 0);
 }
 
 // Restores the arena flags on scope exit.
@@ -113,7 +113,7 @@ TEST_CASE("unitgame: arena kills score from the game's arena.txt row") {
     {
         UnitScope tScope;
         ResetSeed(0xa001);
-        D2UnitStrc * pMon = D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, kSkeleton, w->nX, w->nY, 1);
+        UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, kSkeleton, w->nX, w->nY, MMODE_NEUTRAL);
         REQUIRE(pMon != nullptr);
         pA->nScore = 10;
         Arena::KillHandler(pGame, tA.pUnit, pMon);
@@ -131,7 +131,7 @@ TEST_CASE("unitgame: arena kills score from the game's arena.txt row") {
     Arena::UpdatePlayerKillState(pGame, tA.pClient);
     std::vector<uint8_t> p = FindPacket(tA.Drain(), 0x65, 7);
     REQUIRE(p.size() == 7);
-    CHECK(ReadU32(&p[1]) == tA.pUnit->nUnitGUID);
+    CHECK(ReadU32(&p[1]) == tA.pUnit->dwId);
     CHECK(ReadU16(&p[5]) == 321);
     Arena::ClearScoreDirty(pGame, tA.pUnit);
     CHECK(pA->bScoreDirty == 0);
@@ -142,7 +142,7 @@ TEST_CASE("unitgame: arena kills score from the game's arena.txt row") {
     std::vector<uint8_t> a = tA.Drain();
     bool bSawB = false;
     for (size_t i = 0; i + 7 <= a.size(); i++) {
-        if (a[i] == 0x65 && ReadU32(&a[i + 1]) == tB.pUnit->nUnitGUID) {
+        if (a[i] == 0x65 && ReadU32(&a[i + 1]) == tB.pUnit->dwId) {
             bSawB = ReadU16(&a[i + 5]) == 77;
         }
     }
@@ -164,7 +164,7 @@ TEST_CASE("unitgame: picked-up gold is shared evenly with party members on the s
     const uint32_t nLimit = D2Common::Units::GetInventoryGoldLimit(tA.pUnit);
     SetGold(tA.pUnit, (int32_t)nLimit - 100);
     CHECK(Party::SplitGoldToPartyMembers(pGame, tA.pUnit, 300) == 200u);
-    CHECK(Stat(tA.pUnit, UNITSTAT_gold) == (int32_t)nLimit);
+    CHECK(Stat(tA.pUnit, STATS_GOLD) == (int32_t)nLimit);
     SetGold(tA.pUnit, 0);
 
     const int16_t nParty = Party::CreateParty(pGame);
@@ -173,24 +173,24 @@ TEST_CASE("unitgame: picked-up gold is shared evenly with party members on the s
     SetGold(tB.pUnit, 0);
     // Two members in town: 1001 / 2 = 500 to the other, the rest (501) to the picker.
     CHECK(Party::SplitGoldToPartyMembers(pGame, tA.pUnit, 1001) == 0u);
-    CHECK(Stat(tB.pUnit, UNITSTAT_gold) == 500);
-    CHECK(Stat(tA.pUnit, UNITSTAT_gold) == 501);
+    CHECK(Stat(tB.pUnit, STATS_GOLD) == 500);
+    CHECK(Stat(tA.pUnit, STATS_GOLD) == 501);
     // A member who cannot carry its share gives the overflow back to the picker.
     const uint32_t nLimitB = D2Common::Units::GetInventoryGoldLimit(tB.pUnit);
     SetGold(tB.pUnit, (int32_t)nLimitB - 100);
     SetGold(tA.pUnit, 0);
     CHECK(Party::SplitGoldToPartyMembers(pGame, tA.pUnit, 1000) == 0u);
-    CHECK(Stat(tB.pUnit, UNITSTAT_gold) == (int32_t)nLimitB);
-    CHECK(Stat(tA.pUnit, UNITSTAT_gold) == 900);
+    CHECK(Stat(tB.pUnit, STATS_GOLD) == (int32_t)nLimitB);
+    CHECK(Stat(tA.pUnit, STATS_GOLD) == 900);
 
     // ChangeGoldForPlayer adds, refuses below zero (sets 0) and past the limit (sets 0).
     SetGold(tA.pUnit, 100);
-    Party::ChangeGoldForPlayer(tA.pUnit, UNITSTAT_gold, 50);
-    CHECK(Stat(tA.pUnit, UNITSTAT_gold) == 150);
-    Party::ChangeGoldForPlayer(tA.pUnit, UNITSTAT_gold, -500);
-    CHECK(Stat(tA.pUnit, UNITSTAT_gold) == 0);
-    Party::ChangeGoldForPlayer(tA.pUnit, UNITSTAT_gold, (int32_t)nLimit + 1);
-    CHECK(Stat(tA.pUnit, UNITSTAT_gold) == 0);
+    Party::ChangeGoldForPlayer(tA.pUnit, STATS_GOLD, 50);
+    CHECK(Stat(tA.pUnit, STATS_GOLD) == 150);
+    Party::ChangeGoldForPlayer(tA.pUnit, STATS_GOLD, -500);
+    CHECK(Stat(tA.pUnit, STATS_GOLD) == 0);
+    Party::ChangeGoldForPlayer(tA.pUnit, STATS_GOLD, (int32_t)nLimit + 1);
+    CHECK(Stat(tA.pUnit, STATS_GOLD) == 0);
 
     // The automap info lists the other member (0x7f party stat update with its GUID).
     tA.Drain();
@@ -198,7 +198,7 @@ TEST_CASE("unitgame: picked-up gold is shared evenly with party members on the s
     std::vector<uint8_t> a = tA.Drain();
     bool bSawB = false;
     for (size_t i = 0; i + 6 <= a.size(); i++) {
-        if (a[i] == 0x7f && a[i + 1] == 1 && ReadU32(&a[i + 4]) == tB.pUnit->nUnitGUID) {
+        if (a[i] == 0x7f && a[i + 1] == 1 && ReadU32(&a[i + 4]) == tB.pUnit->dwId) {
             bSawB = true;
         }
     }

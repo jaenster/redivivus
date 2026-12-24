@@ -22,13 +22,13 @@ struct D2ObjectOperateFnArg;
 struct D2PlayerModeFnPairStrc;
 struct D2ShrinesTableEntryStrc;
 struct D2ShrinesTxt;
-struct D2UnitStrc;
+struct UNIT;
 struct SGAMEDATA;
-typedef void (__fastcall *PFN_PlayerModeMoveFn)(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nModeIndex, int32_t nX, int32_t nY);
-typedef void (__fastcall *PFN_PlayerModeStartFn)(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nModeIndex, D2UnitStrc * pTargetUnit);
+typedef void (__fastcall *PFN_PlayerModeMoveFn)(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD nModeIndex, int32_t nX, int32_t nY);
+typedef void (__fastcall *PFN_PlayerModeStartFn)(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD nModeIndex, ::UNIT * pTargetUnit);
 typedef void (__fastcall *fpD2ShrineTableHandler)(D2ObjectOperateFnArg * pArguments, D2ShrinesTxt * pTxtShrines);
-typedef void (__fastcall *fpTimerFunction)(::SGAMEDATA * pGame, D2UnitStrc * pUnit);
-typedef void (__fastcall *fpTimerFunctionEx)(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int nEventKey, int nEventData);
+typedef void (__fastcall *fpTimerFunction)(::SGAMEDATA * pGame, ::UNIT * pUnit);
+typedef void (__fastcall *fpTimerFunctionEx)(::SGAMEDATA * pGame, ::UNIT * pUnit, int nEventKey, int nEventData);
 
 // Full type definitions (used by value in globals)
 #ifndef D2_DEFINED_D2TimerTypeMethodsExStrc
@@ -48,7 +48,7 @@ struct D2TimerTypeMethodsStrc {
 #ifndef D2_DEFINED_D2ShrinesTableEntryStrc
 #define D2_DEFINED_D2ShrinesTableEntryStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2ShrinesTableEntryStrc {
-    /* 0x00 */ void (__fastcall *fpShrineHandler)(D2ObjectOperateFnArg *, D2ShrinesTxt *);
+    /* 0x00 */ void (__fastcall *pfnHandler)(D2ObjectOperateFnArg *, D2ShrinesTxt *);
     /* 0x04 */ eD2UnitStat eStat;
     /* 0x08 */ eD2States nState;
 }; D2_PACKED_END
@@ -77,7 +77,7 @@ namespace D2Game::GAME::Event::Dispatch::Player {
 extern D2TimerTypeMethodsExStrc pTimerMethods;
 } // namespace D2Game::GAME::Event::Dispatch::Player
 namespace D2Game::Objects::ObjectsMode {
-extern D2ShrinesTableEntryStrc OBJECTSHRINEFUNCTION[24];
+extern D2ShrinesTableEntryStrc sgcptShrineChart[24];
 } // namespace D2Game::Objects::ObjectsMode
 namespace D2Game::PLAYER::PlayerModes {
 extern D2PlayerModeFnPairStrc gaPlayerModeMoveFuncs[20];

@@ -37,7 +37,7 @@ typedef BOOL (*fpRequiredUserAction)();
 #define D2_DEFINED_D2BNetRealmEntryStrc
 struct D2BNetRealmEntryStrc {
     /* 0x00 */ char * szName; // realm name, AllocClientMemory copy (QueryAndBuildRealmList 0x119f); qsort key of CompareRealmNames
-    /* 0x04 */ char * szDescription; // realm description (0x11a4)
+    /* 0x04 */ char * pszDescription; // realm description (0x11a4)
 };
 #endif // D2_DEFINED_D2BNetRealmEntryStrc
 #ifndef D2_DEFINED_D2CharSelCompStrc
@@ -80,7 +80,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2CharSelStrc {
     /* 0x100 */ char szCommandStringTable[512]; // Byte-addressable chat command format string table (packed at fixed sub-offsets 0x8..0xfe); NOT wide chars despite original name
     /* 0x300 */ uint8_t abEquipSlot1[16]; // Character component appearance data set 1 (11 bytes used, rest 0xFF-padded)
     /* 0x310 */ uint8_t abEquipSlot2[16]; // Character component appearance data set 2 (11 bytes used, rest 0xFF-padded)
-    /* 0x320 */ eD2PlayerClassID ePlayerClassID; // Player class ID
+    /* 0x320 */ PLAYER_CLASS ePlayerClassID; // Player class ID
     /* 0x321 */ uint8_t pad_0x321;
     /* 0x322 */ uint16_t nLevel; // Character level (displayed in character select UI)
     /* 0x324 */ uint16_t nCharacterFlags; // Flags: 0x4=ladder, 0x8=hardcore, 0x20=died (hardcore death)
@@ -93,7 +93,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2CharSelStrc {
     /* 0x330 */ uint8_t bField_0x330;
     /* 0x331 */ uint8_t pad_0x331[3];
     /* 0x334 */ uint32_t nEntryType; // 0=normal char, 1=Create New placeholder, 2=Retrieving placeholder
-    /* 0x338 */ struct D2CharSelCompStrc * pCharSelCompStrc; // Composite unit for character animation display
+    /* 0x338 */ struct D2CharSelCompStrc * hUnit; // Composite unit for character animation display
     /* 0x33C */ uint8_t pad_0x33c[4];
     /* 0x340 */ uint32_t ftLastWriteTimeLow; // FILETIME.dwLowDateTime of .d2s (sort key)
     /* 0x344 */ uint32_t ftLastWriteTimeHigh; // FILETIME.dwHighDateTime of .d2s (sort key)
@@ -124,8 +124,8 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2ControlMsg {
     /* 0x00 */ struct D2ControlStrc * pControl;
     /* 0x04 */ int uMsg;
     /* 0x08 */ WPARAM wParam;
-    /* 0x0C */ D2UIMsgLParamUnion uLParam; // LPARAM; same slot as D2UIMouseMsgStrc.uLParam
-    /* 0x10 */ uint32_t nCmdCode; // WM_COMMAND notification code; same slot as D2UIMouseMsgStrc.nCmdCode
+    /* 0x0C */ D2UIMsgLParamUnion uLParam; // LPARAM; same slot as PARAMS.uLParam
+    /* 0x10 */ uint32_t nCmdCode; // WM_COMMAND notification code; same slot as PARAMS.nCmdCode
     /* 0x14 */ uint32_t dwReserved; // Zeroed by the stack builders (HandleMouseWheel); no forms handler reads it
     /* 0x18 */ uint32_t bHandled; // Handler sets 1 to mark the message consumed
     /* 0x1C */ uint32_t dwResult; // Handler result

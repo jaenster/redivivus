@@ -5,7 +5,7 @@
 #include "Redivivus/Server/test/engine/d2game_units/units_world.h"
 #include "Redivivus/Server/test/engine/d2game_players/player_fixture.h"
 
-#include "Source/D2Client/D2ClientStrc.h"
+#include "Source/D2Client/SCLIENT.h"
 #include "Source/D2Common/D2DynamicPathStrc.h"
 #include "Source/D2Game/Game/Clients.h"
 
@@ -23,11 +23,11 @@ using D2GamePlayersTest::TestPlayer;
 
 constexpr int kSkeleton = 0;
 
-int X(D2UnitStrc * p) {
+int X(UNIT * p) {
     return D2Common::Units::GetXPosFromDynamicPathUnit(p);
 }
 
-int Y(D2UnitStrc * p) {
+int Y(UNIT * p) {
     return D2Common::Units::GetYPosFromDynamicPathUnit(p);
 }
 
@@ -44,7 +44,7 @@ TEST_CASE("unitgame: a unit outside the client's rooms is announced and removed 
     ResetSeed(0xe001);
     // The player stands in the Rogue Encampment; the skeleton is in the Blood Moor, so its room is
     // not one of the client's adjacent rooms.
-    D2UnitStrc * pMon = D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, kSkeleton, w->nX, w->nY, 1);
+    UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, kSkeleton, w->nX, w->nY, MMODE_NEUTRAL);
     REQUIRE(pMon != nullptr);
     tP.Drain();
     // InitUnitForClient announces the room a unit is moving into (GetTargetRoom: the path's next room,
@@ -61,7 +61,7 @@ TEST_CASE("unitgame: a unit outside the client's rooms is announced and removed 
     std::vector<uint8_t> a = tP.Drain();
     std::vector<uint8_t> p = FindPacket(a, 0xac, 11);
     REQUIRE(p.size() == 11);
-    CHECK(ReadU32(&p[1]) == pMon->nUnitGUID);
+    CHECK(ReadU32(&p[1]) == pMon->dwId);
     CHECK(ReadU16(&p[5]) == kSkeleton);
     CHECK(ReadU16(&p[7]) == (uint16_t)X(pMon));
     CHECK(ReadU16(&p[9]) == (uint16_t)Y(pMon));
@@ -74,7 +74,7 @@ TEST_CASE("unitgame: a unit outside the client's rooms is announced and removed 
     p = FindPacket(a, 0x0a, 6);
     REQUIRE(p.size() == 6);
     CHECK(p[1] == UNIT_MONSTER);
-    CHECK(ReadU32(&p[2]) == pMon->nUnitGUID);
+    CHECK(ReadU32(&p[2]) == pMon->dwId);
     // A unit in the client's own room is still visible: nothing removed.
     Clients::RemoveUnitForClient(tP.pClient, tP.pUnit);
     CHECK(FindPacket(tP.Drain(), 0x0a, 6).empty());
@@ -84,7 +84,7 @@ TEST_CASE("unitgame: a pong records the round trip and answers with a 0x8f packe
     ENGINE_TEST_REQUIRE_DATA();
     TestPlayer tP(1, "PingSorc");
     REQUIRE(tP.Ok());
-    D2ClientStrc * pClient = tP.pClient;
+    SCLIENT * pClient = tP.pClient;
     const uint32_t nSamples = pClient->tQServerExt.nHeartbeatSampleCount;
     tP.Drain();
     const int32_t nSend = (int32_t)GetTickCount() - 50;
@@ -113,7 +113,7 @@ TEST_CASE("unitgame: the nearest-players list starts with the client's own playe
     REQUIRE(tA.Ok());
     TestPlayer tB(3, "NearPal", tA);
     REQUIRE(tB.Ok());
-    D2ClientStrc * pClient = tA.pClient;
+    SCLIENT * pClient = tA.pClient;
     Clients::CollectNearbyUnitPositions(pClient, 8);
     // sAddUnitToProximitySortedList keeps only players, nearest (Manhattan distance) first; the
     // client's own player is at distance 0, so it heads the 9-byte records.
@@ -121,7 +121,7 @@ TEST_CASE("unitgame: the nearest-players list starts with the client's own playe
     CHECK(pClient->nPacketBuffer.nCount <= 8u);
     const D2ClientVisibilityEntryStrc & e = pClient->nPacketBuffer.aEntries[0];
     CHECK(e.nUnitType == UNIT_PLAYER);
-    CHECK(e.nUnitGUID == tA.pUnit->nUnitGUID);
+    CHECK(e.nUnitGUID == tA.pUnit->dwId);
     CHECK(e.nX == (uint16_t)X(tA.pUnit));
     CHECK(e.nY == (uint16_t)Y(tA.pUnit));
     for (uint32_t i = 0; i < pClient->nPacketBuffer.nCount; i++) {
@@ -133,7 +133,7 @@ TEST_CASE("unitgame: the attached unit is returned only while flagged and near t
     ENGINE_TEST_REQUIRE_DATA();
     TestPlayer tP(5, "AttachDruid");
     REQUIRE(tP.Ok());
-    D2ClientStrc * pClient = tP.pClient;
+    SCLIENT * pClient = tP.pClient;
     const int nFlags = pClient->fClientFlags;
     const int nType = pClient->nAttachedUnitType;
     const int nGuid = pClient->dwAttachedUnitGUID;
@@ -141,7 +141,7 @@ TEST_CASE("unitgame: the attached unit is returned only while flagged and near t
     CHECK(Clients::GetAttachedUnit(tP.pGame, pClient) == nullptr);
     pClient->fClientFlags |= 2;
     pClient->nAttachedUnitType = UNIT_PLAYER;
-    pClient->dwAttachedUnitGUID = (int)tP.pUnit->nUnitGUID;
+    pClient->dwAttachedUnitGUID = (int)tP.pUnit->dwId;
     CHECK(Clients::IsUnitNearClient(tP.pUnit, pClient) != 0);
     CHECK(Clients::GetAttachedUnit(tP.pGame, pClient) == tP.pUnit);
     CHECK((pClient->fClientFlags & 2) != 0);

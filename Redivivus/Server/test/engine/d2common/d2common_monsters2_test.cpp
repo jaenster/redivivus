@@ -54,23 +54,23 @@ const int kBaalClone = 570;
 
 // A monster with its own dynamic path at tile (nX, nY), and monster data.
 struct TestMonster {
-    D2UnitStrc u;
+    UNIT u;
     D2DynamicPathStrc path;
     D2UnitDataMonsterStrc data;
 };
 
 TestMonster * MakeMonster(int nClassId, int nX, int nY) {
     TestMonster * t = (TestMonster *)calloc(1, sizeof(TestMonster));
-    t->u.eUnitType = UNIT_MONSTER;
+    t->u.eType = UNIT_MONSTER;
     t->u.nClassId = nClassId;
     t->u.pPath.pDynamicPath = &t->path;
-    t->u.pUnitData.pUnitDataMonster = &t->data;
+    t->u.uTypeData.pUnitDataMonster = &t->data;
     t->path.Coords.tFixed.x = (nX << 16) | 0x8000;
     t->path.Coords.tFixed.y = (nY << 16) | 0x8000;
     return t;
 }
 
-int32_t __fastcall ReturnZombie(D2UnitStrc *) {
+int32_t __fastcall ReturnZombie(UNIT *) {
     return kZombie1;
 }
 
@@ -132,7 +132,7 @@ TEST_CASE("d2common: monster missiles per animation mode") {
     // Every monster's A1 column reads its own missile field, a missiles.txt row or -1.
     const int nMissiles = D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize;
     int nShooters = 0;
-    for (int nClass = 0; nClass < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize; nClass += 3) {
+    for (int nClass = 0; nClass < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats; nClass += 3) {
         t->u.nClassId = nClass;
         t->u.eAnimMode.field_1c = 4;
         const int nMissile = Mon::GetMissileForAnimEvent(&t->u, 0);
@@ -160,7 +160,7 @@ TEST_CASE("d2common: spawners spawn their own monster beside themselves") {
     CHECK(nMon == kFoulCrow1);
     CHECK(nX == 100u);
     CHECK(nY == 203u);
-    CHECK(eMode == eD2MonsterAnimMode_ns::Neutral);
+    CHECK(eMode == MMODE_NEUTRAL);
     nest->u.nClassId = kFoulCrowNest1 + 1;
     Mon::GetSpawnParameters(&nest->u, &nMon, &nX, &nY, &eMode, 0, nullptr);
     CHECK(nMon == kFoulCrow1 + 1);
@@ -183,13 +183,13 @@ TEST_CASE("d2common: spawners spawn their own monster beside themselves") {
     CHECK(nMon == 6);   // hungrydead1
     CHECK(nX == 33u);
     CHECK(nY == 44u);
-    CHECK(eMode == eD2MonsterAnimMode_ns::Skill1);
+    CHECK(eMode == MMODE_SKILL1);
     TestMonster * queen = MakeMonster(kSandMaggotQueen1, 20, 30);
     Mon::GetSpawnParameters(&queen->u, &nMon, &nX, &nY, &eMode, 0, nullptr);
     CHECK(nMon == kSandMaggot1);
     CHECK(nX == 28u);
     CHECK(nY == 30u);
-    CHECK(eMode == eD2MonsterAnimMode_ns::Skill1);
+    CHECK(eMode == MMODE_SKILL1);
 
     // Huts and Nihlathak ask the callback, two tiles down-right.
     TestMonster * hut = MakeMonster(kHut, 5, 6);
@@ -216,12 +216,12 @@ TEST_CASE("d2common: spawners spawn their own monster beside themselves") {
         CHECK(nX < 512u);
         CHECK(nY >= 488u);
         CHECK(nY < 512u);
-        CHECK(eMode == eD2MonsterAnimMode_ns::Attack1);
+        CHECK(eMode == MMODE_ATTACK1);
     }
     nMon = kBaalClone;
     Mon::GetSpawnParameters(&baal->u, &nMon, &nX, &nY, &eMode, 0, nullptr);
     CHECK(nMon == kBaalClone);
-    CHECK(eMode == eD2MonsterAnimMode_ns::Neutral);
+    CHECK(eMode == MMODE_NEUTRAL);
 
     // Anything else: a skeleton at (0,0).
     TestMonster * zombie = MakeMonster(kZombie1, 9, 9);
@@ -231,7 +231,7 @@ TEST_CASE("d2common: spawners spawn their own monster beside themselves") {
     CHECK(nMon == kSkeleton1);
     CHECK(nX == 0u);
     CHECK(nY == 0u);
-    CHECK(eMode == eD2MonsterAnimMode_ns::Neutral);
+    CHECK(eMode == MMODE_NEUTRAL);
     nMon = -2;
     Mon::GetSpawnParameters(nullptr, &nMon, &nX, &nY, &eMode, 0, nullptr);
     CHECK(nMon == kSkeleton1);
@@ -265,7 +265,7 @@ TEST_CASE("d2common: summon and spawn modes come from skills.txt and monstats.tx
     CHECK(Mon::SummonOrSpawnMode(&t->u, 0, -1, 0, &nMode, &nX, &nY) == -1);
 
     // The monstats.txt spawn columns, offset from the monster.
-    for (int nClass = 0; nClass < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize; nClass += 5) {
+    for (int nClass = 0; nClass < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats; nClass += 5) {
         t->u.nClassId = nClass;
         D2MonStatsTxt * p = MonTbls::MonStatsGetLine(nClass);
         nMode = -5;
@@ -299,7 +299,7 @@ TEST_CASE("d2common: the prime evils carry the prime-evil flag") {
     CHECK(Mon::CheckMonStatFlag0xcBit7(&t->u) == 0u);
     t->u.nClassId = -1;
     CHECK(Mon::CheckMonStatFlag0xcBit7(&t->u) == 0u);
-    t->u.eUnitType = UNIT_PLAYER;
+    t->u.eType = UNIT_PLAYER;
     t->u.nClassId = kAndariel;
     CHECK(Mon::CheckMonStatFlag0xcBit7(&t->u) == 0u);
     CHECK(Mon::CheckMonStatFlag0xcBit7(nullptr) == 0u);
@@ -341,11 +341,11 @@ TEST_CASE("d2common: a super-unique name is copied into the monster") {
     // Without a name, monster data or a monster, nothing is written.
     Mon::SetSuperUniqueName(&t->u, nullptr);
     CHECK(t->data.pPathParamOrName.wszMonsterName == nullptr);
-    t->u.eUnitType = UNIT_PLAYER;
+    t->u.eType = UNIT_PLAYER;
     Mon::SetSuperUniqueName(&t->u, wszCopy);
     CHECK(t->data.pPathParamOrName.wszMonsterName == nullptr);
-    t->u.eUnitType = UNIT_MONSTER;
-    t->u.pUnitData.pUnitDataMonster = nullptr;
+    t->u.eType = UNIT_MONSTER;
+    t->u.uTypeData.pUnitDataMonster = nullptr;
     Mon::SetSuperUniqueName(&t->u, wszCopy);
     Mon::SetSuperUniqueName(nullptr, wszCopy);
     CHECK(t->data.pPathParamOrName.wszMonsterName == nullptr);
@@ -376,9 +376,9 @@ TEST_CASE("d2common: a monster's light radius is its brightest drawn item") {
         CAPTURE(nClass);
         CHECK(Mon::GetMaxLightRadiusFromEquipment(&t->u) == nExpected);
     }
-    t->u.pUnitData.pUnitDataMonster = nullptr;
+    t->u.uTypeData.pUnitDataMonster = nullptr;
     CHECK(Mon::GetMaxLightRadiusFromEquipment(&t->u) == 0);
-    t->u.eUnitType = UNIT_PLAYER;
+    t->u.eType = UNIT_PLAYER;
     CHECK(Mon::GetMaxLightRadiusFromEquipment(&t->u) == 0);
     CHECK(Mon::GetMaxLightRadiusFromEquipment(nullptr) == 0);
     free(t);

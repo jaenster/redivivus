@@ -36,13 +36,13 @@ IDirectSound * gpDirectSound = 0; D2_GLOBAL_GUARD(gpDirectSound, "gpDirectSound"
 bool gbSound3DEnabled = 0; D2_GLOBAL_GUARD(gbSound3DEnabled, "gbSound3DEnabled");
 bool gnSoundQualityMode = 0; D2_GLOBAL_GUARD(gnSoundQualityMode, "gnSoundQualityMode");
 bool g_bEAXEnabled = 0; D2_GLOBAL_GUARD(g_bEAXEnabled, "g_bEAXEnabled");
-static bool gbDirectSoundCritSecInitialized = 0; D2_STATIC_GUARD(gbDirectSoundCritSecInitialized, "gbDirectSoundCritSecInitialized");
+static bool sgfCriticalSectionActive = 0; D2_STATIC_GUARD(sgfCriticalSectionActive, "sgfCriticalSectionActive");
 #else
 BOOL gbDSoundPrimaryBufferMode = 0; D2_GLOBAL_GUARD(gbDSoundPrimaryBufferMode, "gbDSoundPrimaryBufferMode");
 BOOL gbSound3DEnabled = 0; D2_GLOBAL_GUARD(gbSound3DEnabled, "gbSound3DEnabled");
 int gnSoundQualityMode = 0; D2_GLOBAL_GUARD(gnSoundQualityMode, "gnSoundQualityMode");
 uint32_t g_bEAXEnabled = 0; D2_GLOBAL_GUARD(g_bEAXEnabled, "g_bEAXEnabled");
-static uint32_t gbDirectSoundCritSecInitialized = 0; D2_STATIC_GUARD(gbDirectSoundCritSecInitialized, "gbDirectSoundCritSecInitialized");
+static uint32_t sgfCriticalSectionActive = 0; D2_STATIC_GUARD(sgfCriticalSectionActive, "sgfCriticalSectionActive");
 uint32_t g_bSoundDriverScanComplete = 0; D2_GLOBAL_GUARD(g_bSoundDriverScanComplete, "g_bSoundDriverScanComplete");
 static uint32_t gbDirectSoundDelayWorkaround = 0; D2_STATIC_GUARD(gbDirectSoundDelayWorkaround, "gbDirectSoundDelayWorkaround");
 #endif
@@ -127,12 +127,12 @@ void __stdcall ShutdownDirectSound() {
       gpDirectSound->Release();
       gpDirectSound = 0;
     }
-    if (!gbDirectSoundCritSecInitialized) {
+    if (!sgfCriticalSectionActive) {
       return;
     }
 
     /* LPCRITICAL_SECTION lpCriticalSection for DeleteCriticalSection */ DeleteCriticalSection(&gSoundSmpCs);
-    gbDirectSoundCritSecInitialized = 0;
+    sgfCriticalSectionActive = 0;
 }
 
 #if !defined(_WIN32) && D2_MAC_CARBON
@@ -149,13 +149,13 @@ void __stdcall InitDirectSound() {
     BOOL bResult;
     WAVEFORMATEX tSecondaryFormat;
     ULONG aEAXSupportCaps;
-    if (gbDirectSoundCritSecInitialized) {
+    if (sgfCriticalSectionActive) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x53);
       exit(-1);
     }
 
     InitializeCriticalSection(&gSoundSmpCs);
-    gbDirectSoundCritSecInitialized = 1;
+    sgfCriticalSectionActive = 1;
     int hResultCall = DirectSoundCreate(0, &gpDirectSound, 0);
     if (hResultCall < 0) {
       szErrorMsg = GetDirectSoundErrorString(hResultCall);
@@ -254,13 +254,13 @@ void __stdcall InitDirectSound() {
     if (gbDSoundPrimaryBufferMode && gbDirectSoundDelayWorkaround) {
       return;
     }
-    if (gbDirectSoundCritSecInitialized) {
+    if (sgfCriticalSectionActive) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x53);
       exit(-1);
     }
 
     /* LPCRITICAL_SECTION lpCriticalSection for InitializeCriticalSection */ InitializeCriticalSection(&gSoundSmpCs);
-    gbDirectSoundCritSecInitialized = 1;
+    sgfCriticalSectionActive = 1;
     int hResultCall = DirectSoundCreate(0, &gpDirectSound, 0);
     if (hResultCall < 0) {
       szErrorMsg = GetDirectSoundErrorString(hResultCall);

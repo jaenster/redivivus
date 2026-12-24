@@ -330,7 +330,7 @@ void sprintf(int32_t nMaxChars, uint16_t * wszDst, uint16_t * wszFmt, ...) {
 #endif
     *wszDst = L'\0';
     int nCharCount = 0;
-    uint16_t* pFmtSpecPos = nullptr;
+    uint16_t* puCurrent = nullptr;
     if (*wszFmt == L'\0') {
       return;
     }
@@ -353,11 +353,11 @@ void sprintf(int32_t nMaxChars, uint16_t * wszDst, uint16_t * wszFmt, ...) {
       wSpec.wChar = L'\0';
       uint16_t* pNext = strstr(wszFmt, wszPercent);
       if (pNext) {
-        pFmtSpecPos = pNext;
+        puCurrent = pNext;
         wSpec = *(WideChar*)&pNext[1];
       }
 
-      while (wszFmt != pFmtSpecPos && *wszFmt != L'\0') {
+      while (wszFmt != puCurrent && *wszFmt != L'\0') {
         if (nCharCount >= nMaxChars) {
           wszDst[-1] = L'\0';
           return;
@@ -374,7 +374,7 @@ void sprintf(int32_t nMaxChars, uint16_t * wszDst, uint16_t * wszFmt, ...) {
         *wszDst = L'\0';
         return;
       }
-      if (!pFmtSpecPos) {
+      if (!puCurrent) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x10d);
         exit(-1);
       }

@@ -77,7 +77,7 @@ uint8_t __stdcall FindFarthestPaletteColor(uint8_t * pPalette, int nPaletteSize,
 int InitColorDistanceTable();
 void __stdcall SetTransparentColorRGB(uint32_t nRGB);
 BOOL __fastcall LoadPaletteFromPCX(LPCSTR szFilePath);
-BOOL __stdcall InitPalette(LPCSTR szPaletteFile, int nStartIndex, int nEndIndex);
+BOOL __stdcall InitPalette(LPCSTR pszPalette, int PaletteStartEntry, int PaletteEndEntry);
 void __stdcall SetTransparentColorEnabled(BOOL bEnabled);
 uint8_t __stdcall FindNearestPaletteColor(uint8_t nRed, uint8_t nGreen, uint8_t nBlue);
 int __stdcall ConvertRGBAToIndexed(uint8_t * pRGBAIn, uint8_t * pIndexedOut, int nPixelCount, pfnRGBToPaletteIndex pfnCustomColorFinder);
@@ -92,7 +92,7 @@ void __stdcall BuildColorTintTable(LPPALETTEENTRY pPalette);
 void __stdcall BuildDarkenTable(LPPALETTEENTRY pPalette);
 void __stdcall BuildBrightenTable(LPPALETTEENTRY pPalette);
 void __stdcall BuildHSLTransformTables(LPPALETTEENTRY pPalette, struct D2HSLColorStrc * pHSLPalette);
-LPPALETTEENTRY __stdcall BuildAllPaletteTables(tagPALETTEENTRY * pPaletteEntry);
+LPPALETTEENTRY __stdcall BuildAllPaletteTables(tagPALETTEENTRY * pPal);
 void __stdcall BuildPaletteTablesAndGetSize(tagPALETTEENTRY * pPaletteEntry, uint32_t * pdwSizeOut);
 #endif // D2_MODULE_D2CMP
 // 2 internal functions (defined in .cpp)

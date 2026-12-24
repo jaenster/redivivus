@@ -23,8 +23,8 @@
 namespace D2Client::SKILLS::SkillsNec {
 
 // 1.14d mac: 0008fdd8
-BOOL __fastcall CltStFuncSpawnCltMissileC(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+BOOL __fastcall CltStFuncSpawnCltMissileC(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxt) {
       return 0;
     }
@@ -37,14 +37,14 @@ BOOL __fastcall CltStFuncSpawnCltMissileC(D2UnitStrc * pUnit, eD2Skills eSkill, 
     return 1;
 }
 
-// Client-side do-function for Necromancer curse skills that emit a streaming AoE center missile (e.g. Amplify Damage, Decrepify). Creates a MISSILE_Cursecenter at the target coordinates, frees its existing light map and allocates a new one, then sets the stream missile type and range (from aurarangecalc, clamped to min 2) so the missile fans out stream missiles over its radius. Returns TRUE on success.
+// Client-side do-function for Necromancer curse skills that emit a streaming AoE center missile (e.g. Amplify Damage, Decrepify). Creates a MISSILE_CURSECENTER at the target coordinates, frees its existing light map and allocates a new one, then sets the stream missile type and range (from aurarangecalc, clamped to min 2) so the missile fans out stream missiles over its radius. Returns TRUE on success.
 // 1.14d mac: 0008fe4f
-BOOL __fastcall CltDoFuncNecCurseCenterStreamMissile(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2UnitStrc* pMissileUnit;
+BOOL __fastcall CltDoFuncNecCurseCenterStreamMissile(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+    ::UNIT* pMissileUnit;
     D2SkillArgStrc sSkillArg;
     int nTargetY;
     int nTargetX;
-    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return 0;
     }
@@ -57,7 +57,7 @@ BOOL __fastcall CltDoFuncNecCurseCenterStreamMissile(D2UnitStrc * pUnit, eD2Skil
       pUnit->eUnitFlags |= UNITFLAG_SKSRVDOFUNC;
     }
 
-    D2UnitStrc* pCasterUnit = pUnit;
+    ::UNIT* pCasterUnit = pUnit;
     BOOL bGotCoords = Skills::GetCooordinates(pUnit, &nTargetX, &nTargetY);
     if (!bGotCoords) {
       return 0;
@@ -76,7 +76,7 @@ BOOL __fastcall CltDoFuncNecCurseCenterStreamMissile(D2UnitStrc * pUnit, eD2Skil
     sSkillArg.nY = nTargetY;
     sSkillArg.nSkillLevel = nSkillLvl;
     sSkillArg.eSkillNo = eSkill;
-    sSkillArg.nMissileTxtNo = MISSILE_Cursecenter;
+    sSkillArg.nMissileTxtNo = MISSILE_CURSECENTER;
     pMissileUnit = UNIT::Missile::CreateMissile(&sSkillArg);
     if (pMissileUnit) {
       D2LightMapStrc* pLightMap;
@@ -96,7 +96,7 @@ BOOL __fastcall CltDoFuncNecCurseCenterStreamMissile(D2UnitStrc * pUnit, eD2Skil
 }
 
 // Client-side: spawns a single Bone Wall/Prison missile segment at the correct orientation. Gets target coords via GetCooordinates, computes delta from caster to target and distance, calculates a normalized direction for the wall segment. Fills D2SkillArgStrc with the given eMissileId, eSkill, nSkillLevel (as nToHit), nFlags=3, and perpendicular velocity components. After MakeMissile, sets the missile's facing via SetNewDirection to point toward the target. Returns 1 on success, 0 if coords unavailable or missile allocation failed.
-static uint32_t __stdcall sCltSetBoneWallGfx(eD2Skills eSkill, int32_t nSkillLevel, eMissilesId eMissileId, D2UnitStrc * pUnit) {
+static uint32_t __stdcall sCltSetBoneWallGfx(eD2Skills eSkill, int32_t nSkillLevel, eMissilesId eMissileId, ::UNIT * pUnit) {
     D2SkillArgStrc sSkillArg;
     int nTargetY;
     int nTargetX;
@@ -105,7 +105,7 @@ static uint32_t __stdcall sCltSetBoneWallGfx(eD2Skills eSkill, int32_t nSkillLev
       return 0;
     }
 
-    eD2UnitType eUnitType = UnitGetType(pUnit);
+    UNIT_TYPE eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nPos = pUnit->pPath.pStaticPath->nPosX;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -157,7 +157,7 @@ static uint32_t __stdcall sCltSetBoneWallGfx(eD2Skills eSkill, int32_t nSkillLev
     sSkillArg.nY = nDeltaY * 2 / nDist + nUnitPosY;
     sSkillArg.nUnitX = nDeltaX * 5;
     sSkillArg.nUnitY = nDeltaY * 5;
-    D2UnitStrc* pMissileUnit = UNIT::Missile::CreateMissile(&sSkillArg);
+    ::UNIT* pMissileUnit = UNIT::Missile::CreateMissile(&sSkillArg);
     if (!pMissileUnit) {
       return 0;
     }
@@ -167,9 +167,9 @@ static uint32_t __stdcall sCltSetBoneWallGfx(eD2Skills eSkill, int32_t nSkillLev
 }
 
 // 1.14d mac: 0008ffe5
-BOOL __fastcall CltStFuncSpawnCltMissileCTowardTarget(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CltStFuncSpawnCltMissileCTowardTarget(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     uint32_t bResult;
-    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (pSkillsTxt) {
       eMissilesId eCltMissileC;
       eCltMissileC = (eMissilesId)pSkillsTxt->cltmissile[3];
@@ -183,13 +183,13 @@ BOOL __fastcall CltStFuncSpawnCltMissileCTowardTarget(D2UnitStrc * pUnit, eD2Ski
 }
 
 // 1.14d mac: 0009020a
-BOOL __fastcall CltStFuncCheckCorpseSetPositionParams(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CltStFuncCheckCorpseSetPositionParams(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillStrc* pSkill = D2Common::Units::GetCurrentSkill(pUnit);
     if (!pSkill) {
       return 0;
     }
 
-    D2UnitStrc* pTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
+    ::UNIT* pTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
     if (!pTarget) {
       return 0;
     }
@@ -207,8 +207,8 @@ BOOL __fastcall CltStFuncCheckCorpseSetPositionParams(D2UnitStrc * pUnit, eD2Ski
 }
 
 // 1.14d mac: 000902cb
-BOOL __fastcall CltDoFuncNecTargetedMissileAtParam(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+BOOL __fastcall CltDoFuncNecTargetedMissileAtParam(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxt) {
       return 0;
     }
@@ -242,19 +242,19 @@ using ::D2Common::Units::GetClassIdInline;
 
 // Client StFunc for Necromancer corpse-targeting skills. Verifies current skill and confirmed target exist; if caster is the local player, requires target to be a selectable corpse. Writes target X, Y, and classId into skill params 1/2/3 for server use. Returns TRUE if all checks pass.
 // 1.14d mac: 000903c6
-BOOL __fastcall CltStFuncCheckSelectableCorpseSetParams(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CltStFuncCheckSelectableCorpseSetParams(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     int nTargetPos;
     D2SkillStrc* pSkill = D2Common::Units::GetCurrentSkill(pUnit);
     if (!pSkill) {
       return 0;
     }
 
-    D2UnitStrc* pTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
+    ::UNIT* pTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
     if (!pTarget) {
       return 0;
     }
 
-    D2UnitStrc* pLocalPlayer = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pLocalPlayer = UNIT::Player::GetPlayerUnitUI();
     if (pUnit == pLocalPlayer) {
       nTargetPos = D2Common::Skills::IsSelectableCorpse2(pTarget);
       if (!nTargetPos) {
@@ -262,7 +262,7 @@ BOOL __fastcall CltStFuncCheckSelectableCorpseSetParams(D2UnitStrc * pUnit, eD2S
       }
     }
 
-    eD2UnitType eTargetType = UnitGetType(pTarget);
+    UNIT_TYPE eTargetType = UnitGetType(pTarget);
     if (eTargetType == UNIT_OBJECT || (int)eTargetType > 3 && (int)eTargetType <= 5) {
       nTargetPos = pTarget->pPath.pStaticPath->nPosX;
     } else if (pTarget->pPath.pDynamicPath) {
@@ -288,10 +288,10 @@ BOOL __fastcall CltStFuncCheckSelectableCorpseSetParams(D2UnitStrc * pUnit, eD2S
 
 // Client-side missile creation for the Necromancer Teeth skill. Validates the skill and its cltmissilea against the missiles table and the target coords/monster (TXT_MonStats2 of nTargetClassId), sets the unit's SKSRVDOFUNC flag, and builds a D2SkillArgStrc with seed-jittered spawn position. Emits a scatter of teeth missiles sized by the target's body size (isSmall/large), optionally swapping to the missile's SubMissile1/2 for larger targets, then fires the skill's cltmissileb/cltmissilec follow-up missiles and plays the skill target sound. Returns 1 on success, 0 if validation fails.
 // 1.14d mac: 0009049f
-int __fastcall CltCreateTeethMissiles(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl, int32_t nTargetX, int32_t nTargetY, int32_t nTargetClassId) {
+int __fastcall CltCreateTeethMissiles(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl, int32_t nTargetX, int32_t nTargetY, int32_t nTargetClassId) {
     D2SkillArgStrc sSkillArg;
     D2SkillsTxt* pSkillsTxt;
-    pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxt) {
       return 0;
     }
@@ -346,7 +346,7 @@ int __fastcall CltCreateTeethMissiles(D2UnitStrc * pUnit, eD2Skills eSkill, int3
     sSkillArg.nY = nTargetY;
     sSkillArg.nX = nTargetX;
     eCltMissileId = (eMissilesId)pSkillsTxt->cltmissile[2];
-    D2UnitStrc* pTargetUnit = 0;
+    ::UNIT* pTargetUnit = 0;
     if ((int)eCltMissileId > 0 && (int)eCltMissileId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
       sSkillArg.nMissileTxtNo = eCltMissileId;
       pTargetUnit = UNIT::Missile::CreateMissile(&sSkillArg);
@@ -359,7 +359,7 @@ int __fastcall CltCreateTeethMissiles(D2UnitStrc * pUnit, eD2Skills eSkill, int3
       UNIT::Missile::CreateMissile(&sSkillArg);
     }
 
-    D2UnitStrc* pConfirmedTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
+    ::UNIT* pConfirmedTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
     if (!pConfirmedTarget && pTargetUnit && pSkillsTxt->tgtsound > 0) {
       Sound::SoundPlaySound((int)pSkillsTxt->tgtsound, pTargetUnit, 0, 0, 0);
     }
@@ -368,7 +368,7 @@ int __fastcall CltCreateTeethMissiles(D2UnitStrc * pUnit, eD2Skills eSkill, int3
 }
 
 // 1.14d mac: 000907f9
-BOOL __fastcall CltDoFuncNecCorpseExplosion(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CltDoFuncNecCorpseExplosion(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillStrc* pSkill = D2Common::Units::GetCurrentSkill(pUnit);
     if (!pSkill) {
       return 0;
@@ -383,10 +383,10 @@ BOOL __fastcall CltDoFuncNecCorpseExplosion(D2UnitStrc * pUnit, eD2Skills eSkill
 
 // Client helper that spawns the Bone Spear/Spirit missile on the caster side. Validates skill, primary missile (cltmissilea), and target monster class. Sets UNITFLAG_SKSRVDOFUNC, fires the primary missile, optionally fires a secondary cast-effect missile (cltmissilec), creates a radial burst (cltmissileb) on impact, and plays tgtsound if no confirmed target. Returns 1 on success.
 // 1.14d mac: 00090860
-int __fastcall CltCreateBoneSpearMissile(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl, int32_t nTargetX, int32_t nTargetY, int32_t nTargetClassId) {
-    D2UnitStrc* pConfirmedTarget;
+int __fastcall CltCreateBoneSpearMissile(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl, int32_t nTargetX, int32_t nTargetY, int32_t nTargetClassId) {
+    ::UNIT* pConfirmedTarget;
     D2SkillArgStrc sSkillArg;
-    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return 0;
     }
@@ -395,12 +395,12 @@ int __fastcall CltCreateBoneSpearMissile(D2UnitStrc * pUnit, eD2Skills eSkill, i
     if (nMissile < 0 || nMissile >= D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
       return 0;
     }
-    D2MonStatsTxt* pMonStatsTxt = nTargetClassId >= 0 && nTargetClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nTargetClassId : nullptr;
+    D2MonStatsTxt* pMonStatsTxt = nTargetClassId >= 0 && nTargetClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + nTargetClassId : nullptr;
     if (!pMonStatsTxt) {
       return 0;
     }
     if (nTargetX && nTargetY) {
-      D2UnitStrc* pMissileUnit;
+      ::UNIT* pMissileUnit;
       if (pUnit) {
         pUnit->eUnitFlags |= UNITFLAG_SKSRVDOFUNC;
       }
@@ -440,7 +440,7 @@ int __fastcall CltCreateBoneSpearMissile(D2UnitStrc * pUnit, eD2Skills eSkill, i
 }
 
 // 1.14d mac: 00090a33
-BOOL __fastcall CltDoFuncNecPoisonExplosion(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CltDoFuncNecPoisonExplosion(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillStrc* pSkill = D2Common::Units::GetCurrentSkill(pUnit);
     if (!pSkill) {
       return 0;
@@ -455,15 +455,15 @@ BOOL __fastcall CltDoFuncNecPoisonExplosion(D2UnitStrc * pUnit, eD2Skills eSkill
 
 // Client StFunc prerequisite check for Necromancer skills that forbid casting in town. Resolves target coordinates, finds the best nearby room, and returns FALSE if the room is in town (unless skill flags2 bit 0 is set to allow town use). Returns TRUE only if caster room is valid and not in town.
 // 1.14d mac: 00090a9a
-BOOL __fastcall CltStFuncCheckCasterRoomNotInTownNec(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CltStFuncCheckCasterRoomNotInTownNec(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     int32_t nTargetX;
     int32_t nTargetY;
-    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return 0;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return 0;
     }
@@ -485,8 +485,8 @@ BOOL __fastcall CltStFuncCheckCasterRoomNotInTownNec(D2UnitStrc * pUnit, eD2Skil
 
 // @sourcefile .\SKILLS\SkillsNec.cpp
 // 1.14d mac: 00090bdc
-BOOL __fastcall CltStFuncCheckTargetIsUnclaimedGroundItem(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2UnitStrc* pTargetItem = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
+BOOL __fastcall CltStFuncCheckTargetIsUnclaimedGroundItem(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+    ::UNIT* pTargetItem = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
     if (!pTargetItem) {
       return 0;
     }
@@ -498,16 +498,16 @@ BOOL __fastcall CltStFuncCheckTargetIsUnclaimedGroundItem(D2UnitStrc * pUnit, eD
     if (!nItemBitField) {
       return 0;
     }
-    if (UnitGetMode(pTargetItem) != eD2PlayerAnimMode_ns::Run) {
+    if (UnitGetMode(pTargetItem) != ITEM_MODE_GROUND) {
       return 0;
     }
 
-    BOOL bIsIdentified = D2Common::ITEMS::Items::CheckItemFlag(pTargetItem, ITEMFLAG_IDENTIFIED, 0x22c, ".\\SKILLS\\SkillsNec.cpp");
+    BOOL bIsIdentified = D2Common::ITEMS::Items::CheckItemFlag(pTargetItem, ITEM_FLAG_IDENTIFIED, 0x22c, ".\\SKILLS\\SkillsNec.cpp");
     if (!bIsIdentified) {
       return 0;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pTargetItem);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pTargetItem);
     if (!pRoom) {
       return 0;
     }
@@ -516,8 +516,8 @@ BOOL __fastcall CltStFuncCheckTargetIsUnclaimedGroundItem(D2UnitStrc * pUnit, eD
     return (uint32_t)!pTargetItem;
 }
 
-D2UnitStrc * __fastcall GetRevivableTarget(D2UnitStrc * pUnit) {
-    D2UnitStrc* pTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
+::UNIT * __fastcall GetRevivableTarget(::UNIT * pUnit) {
+    ::UNIT* pTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
     if (!pTarget) {
       return nullptr;
     }
@@ -536,19 +536,19 @@ D2UnitStrc * __fastcall GetRevivableTarget(D2UnitStrc * pUnit) {
     }
 
     int bConvertible = UNIT::Monster::CanBeConverted(pTarget);
-    return bConvertible ? (D2UnitStrc*)pTarget : nullptr;
+    return bConvertible ? (::UNIT*)pTarget : nullptr;
 }
 
 // Client start-function for Necromancer Revive. Validates that the confirmed target is a revivable, consumable, convertible monster, then selects a missile type from the skill txt (cltmissilea/b/c) based on the monster's overlayHeight size class (1=medium, 3=large). Launches the selected missile with the corpse as target. Returns 1 on success, 0 if any check fails.
 // 1.14d mac: 00090c6c
-BOOL __fastcall CltStFuncSelectReviveMissileByMonsterSize(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+BOOL __fastcall CltStFuncSelectReviveMissileByMonsterSize(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return 0;
     }
 
-    D2UnitStrc* pCorpse = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
-    if ((pCorpse ? UnitGetType(pCorpse) : UNIT_COUNT) != UNIT_MONSTER) {
+    ::UNIT* pCorpse = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
+    if ((pCorpse ? UnitGetType(pCorpse) : NUM_UNITTYPE) != UNIT_MONSTER) {
       return 0;
     }
 

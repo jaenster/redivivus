@@ -15,22 +15,22 @@ namespace {
 // The town Cains HandleIdentify serves (monstats rows 0xf4, 0xf5, 0xf6, 0x109, 0x208).
 constexpr int32_t kTownCain = 0x109;
 
-D2BitBufferStrc * QuestsOf(D2UnitStrc * pPlayer) {
+D2BitBufferStrc * QuestsOf(UNIT * pPlayer) {
     return D2Game::Quests::QUESTS::GetQuestBitBuffer(Town().pGame, pPlayer);
 }
 
-bool Identified(D2UnitStrc * pItem) {
-    return CItems::CheckItemFlag(pItem, ITEMFLAG_IDENTIFIED, __LINE__, (char *)__FILE__) != 0;
+bool Identified(UNIT * pItem) {
+    return CItems::CheckItemFlag(pItem, ITEM_FLAG_IDENTIFIED, __LINE__, (char *)__FILE__) != 0;
 }
 
 // A magic ring and amulet in the pack, unidentified as a monster drop is (the identified flag clear;
 // CreateFromTemplate makes them identified).
-void GiveUnidentified(D2UnitStrc * pPlayer, D2UnitStrc ** ppA, D2UnitStrc ** ppB) {
+void GiveUnidentified(UNIT * pPlayer, UNIT ** ppA, UNIT ** ppB) {
     *ppA = GiveItem(pPlayer, "rin", 0, 0, false, QUALITY_MAGIC);
     *ppB = GiveItem(pPlayer, "amu", 1, 0, false, QUALITY_MAGIC);
-    for (D2UnitStrc * p : {*ppA, *ppB}) {
+    for (UNIT * p : {*ppA, *ppB}) {
         if (p) {
-            CItems::EditItemDataItemFlag(p, ITEMFLAG_IDENTIFIED, 0);
+            CItems::EditItemDataItemFlag(p, ITEM_FLAG_IDENTIFIED, 0);
         }
     }
 }
@@ -54,7 +54,7 @@ D2MercForHire * FreeHireSlot(Npc & tNpc) {
     return nullptr;
 }
 
-bool HasMerc(D2UnitStrc * pPlayer) {
+bool HasMerc(UNIT * pPlayer) {
     return D2Game::PLAYER::PlayerPets::PetsHasMercenary(Town().pGame, pPlayer) != 0;
 }
 
@@ -69,10 +69,10 @@ TEST_CASE("d2game items: before his quest is done Cain charges 100 gold per unid
     REQUIRE(tCain.pNpc != nullptr);
     {
         Hero tHero(0);
-        SetStat(tHero.pPlayer, UNITSTAT_level, 10);
-        SetStat(tHero.pPlayer, UNITSTAT_gold, 5000);
-        D2UnitStrc * pA = nullptr;
-        D2UnitStrc * pB = nullptr;
+        SetStat(tHero.pPlayer, STATS_LEVEL, 10);
+        SetStat(tHero.pPlayer, STATS_GOLD, 5000);
+        UNIT * pA = nullptr;
+        UNIT * pB = nullptr;
         GiveUnidentified(tHero.pPlayer, &pA, &pB);
         REQUIRE(pA != nullptr);
         REQUIRE(pB != nullptr);
@@ -82,31 +82,31 @@ TEST_CASE("d2game items: before his quest is done Cain charges 100 gold per unid
         NPC::HandleIdentify(Town().pGame, tHero.pPlayer, tCain.Guid());
         CHECK(Identified(pA));
         CHECK(Identified(pB));
-        CHECK(Stat(tHero.pPlayer, UNITSTAT_gold) == 5000 - 200);
+        CHECK(Stat(tHero.pPlayer, STATS_GOLD) == 5000 - 200);
         tCain.Close(tHero.pPlayer);
     }
     {
         // 150 in the pack and 100 in the stash: 200 is paid as 150 + 50.
         Hero tHero(0);
-        SetStat(tHero.pPlayer, UNITSTAT_gold, 150);
-        SetStat(tHero.pPlayer, UNITSTAT_goldbank, 100);
-        D2UnitStrc * pA = nullptr;
-        D2UnitStrc * pB = nullptr;
+        SetStat(tHero.pPlayer, STATS_GOLD, 150);
+        SetStat(tHero.pPlayer, STATS_GOLDBANK, 100);
+        UNIT * pA = nullptr;
+        UNIT * pB = nullptr;
         GiveUnidentified(tHero.pPlayer, &pA, &pB);
         REQUIRE(pA != nullptr);
         tCain.Talk(tHero.pPlayer);
         NPC::HandleIdentify(Town().pGame, tHero.pPlayer, tCain.Guid());
         CHECK(Identified(pA));
-        CHECK(Stat(tHero.pPlayer, UNITSTAT_gold) == 0);
-        CHECK(Stat(tHero.pPlayer, UNITSTAT_goldbank) == 50);
+        CHECK(Stat(tHero.pPlayer, STATS_GOLD) == 0);
+        CHECK(Stat(tHero.pPlayer, STATS_GOLDBANK) == 50);
         tCain.Close(tHero.pPlayer);
     }
     {
         // 199 gold for two items: nothing is identified and nothing paid.
         Hero tHero(0);
-        SetStat(tHero.pPlayer, UNITSTAT_gold, 199);
-        D2UnitStrc * pA = nullptr;
-        D2UnitStrc * pB = nullptr;
+        SetStat(tHero.pPlayer, STATS_GOLD, 199);
+        UNIT * pA = nullptr;
+        UNIT * pB = nullptr;
         GiveUnidentified(tHero.pPlayer, &pA, &pB);
         REQUIRE(pA != nullptr);
         REQUIRE(pB != nullptr);
@@ -114,7 +114,7 @@ TEST_CASE("d2game items: before his quest is done Cain charges 100 gold per unid
         NPC::HandleIdentify(Town().pGame, tHero.pPlayer, tCain.Guid());
         CHECK_FALSE(Identified(pA));
         CHECK_FALSE(Identified(pB));
-        CHECK(Stat(tHero.pPlayer, UNITSTAT_gold) == 199);
+        CHECK(Stat(tHero.pPlayer, STATS_GOLD) == 199);
         tCain.Close(tHero.pPlayer);
     }
 }
@@ -122,9 +122,9 @@ TEST_CASE("d2game items: before his quest is done Cain charges 100 gold per unid
 TEST_CASE("d2game items: after The Search for Cain he identifies the whole pack for free") {
     ITEMS_TEST_REQUIRE_TOWN();
     Hero tHero(0);
-    SetStat(tHero.pPlayer, UNITSTAT_gold, 5000);
-    D2UnitStrc * pA = nullptr;
-    D2UnitStrc * pB = nullptr;
+    SetStat(tHero.pPlayer, STATS_GOLD, 5000);
+    UNIT * pA = nullptr;
+    UNIT * pB = nullptr;
     GiveUnidentified(tHero.pPlayer, &pA, &pB);
     REQUIRE(pA != nullptr);
     REQUIRE(pB != nullptr);
@@ -132,19 +132,19 @@ TEST_CASE("d2game items: after The Search for Cain he identifies the whole pack 
     REQUIRE(tCain.pNpc != nullptr);
     tCain.Talk(tHero.pPlayer);
     D2Common::QuestRecord::SetQuestState(QuestsOf(tHero.pPlayer), QUEST_TheSearchForCain, QUESTSTATE_Completed);
-    SetStat(tHero.pPlayer, UNITSTAT_gold, 0);  // even with an empty purse
+    SetStat(tHero.pPlayer, STATS_GOLD, 0);  // even with an empty purse
     NPC::HandleIdentify(Town().pGame, tHero.pPlayer, tCain.Guid());
     CHECK(Identified(pA));
     CHECK(Identified(pB));
-    CHECK(Stat(tHero.pPlayer, UNITSTAT_gold) == 0);
+    CHECK(Stat(tHero.pPlayer, STATS_GOLD) == 0);
     tCain.Close(tHero.pPlayer);
 }
 
 TEST_CASE("d2game items: identify is refused by a non-Cain NPC or one not being talked to") {
     ITEMS_TEST_REQUIRE_TOWN();
     Hero tHero(0);
-    D2UnitStrc * pA = nullptr;
-    D2UnitStrc * pB = nullptr;
+    UNIT * pA = nullptr;
+    UNIT * pB = nullptr;
     GiveUnidentified(tHero.pPlayer, &pA, &pB);
     REQUIRE(pA != nullptr);
     D2Common::QuestRecord::SetQuestState(QuestsOf(tHero.pPlayer), QUEST_TheSearchForCain, QUESTSTATE_Completed);
@@ -165,8 +165,8 @@ TEST_CASE("d2game items: identify is refused by a non-Cain NPC or one not being 
 TEST_CASE("d2game items: Kashya refuses to hire to a low player before Sisters' Burial Grounds") {
     ITEMS_TEST_REQUIRE_TOWN();
     Hero tHero(0);
-    SetStat(tHero.pPlayer, UNITSTAT_level, 5);
-    SetStat(tHero.pPlayer, UNITSTAT_gold, 9000);
+    SetStat(tHero.pPlayer, STATS_LEVEL, 5);
+    SetStat(tHero.pPlayer, STATS_GOLD, 9000);
     Npc tKashya(kKashya);
     REQUIRE(tKashya.pNpc != nullptr);
     tKashya.Talk(tHero.pPlayer);
@@ -177,14 +177,14 @@ TEST_CASE("d2game items: Kashya refuses to hire to a low player before Sisters' 
     NPC::CheckAndProcessMercHire(Town().pGame, tHero.pPlayer, (int32_t)tKashya.Guid(), pSlot->nNameStringId);
     CHECK_FALSE(pSlot->bActive);
     CHECK_FALSE(HasMerc(tHero.pPlayer));
-    CHECK(Stat(tHero.pPlayer, UNITSTAT_gold) == 9000);
+    CHECK(Stat(tHero.pPlayer, STATS_GOLD) == 9000);
     tKashya.Close(tHero.pPlayer);
 }
 
 TEST_CASE("d2game items: a hire with no gold or a bad name id is refused") {
     ITEMS_TEST_REQUIRE_TOWN();
     Hero tHero(0);
-    SetStat(tHero.pPlayer, UNITSTAT_level, 20);
+    SetStat(tHero.pPlayer, STATS_LEVEL, 20);
     Npc tKashya(kKashya);
     REQUIRE(tKashya.pNpc != nullptr);
     tKashya.Talk(tHero.pPlayer);
@@ -196,10 +196,10 @@ TEST_CASE("d2game items: a hire with no gold or a bad name id is refused") {
     CHECK_FALSE(pSlot->bActive);
     CHECK_FALSE(HasMerc(tHero.pPlayer));
     // A name id outside Kashya's range.
-    SetStat(tHero.pPlayer, UNITSTAT_gold, 100000);
+    SetStat(tHero.pPlayer, STATS_GOLD, 100000);
     NPC::CheckAndProcessMercHire(Town().pGame, tHero.pPlayer, (int32_t)tKashya.Guid(), 0xfff0);
     CHECK_FALSE(HasMerc(tHero.pPlayer));
-    CHECK(Stat(tHero.pPlayer, UNITSTAT_gold) == 100000);
+    CHECK(Stat(tHero.pPlayer, STATS_GOLD) == 100000);
     // The right id for an NPC the player is not talking to.
     tKashya.Close(tHero.pPlayer);
     NPC::CheckAndProcessMercHire(Town().pGame, tHero.pPlayer, (int32_t)tKashya.Guid(), pSlot->nNameStringId);

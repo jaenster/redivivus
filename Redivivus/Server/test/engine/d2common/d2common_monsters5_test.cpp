@@ -67,7 +67,7 @@ struct Spawn {
     eD2MonsterAnimMode eMode;
 };
 
-Spawn SpawnOf(D2UnitStrc * pUnit) {
+Spawn SpawnOf(UNIT * pUnit) {
     Spawn s = {-2, 0, 0, (eD2MonsterAnimMode)-1};
     Mon::GetSpawnParameters(pUnit, &s.nMon, &s.nX, &s.nY, &s.eMode, 0, nullptr);
     return s;
@@ -89,16 +89,16 @@ TEST_CASE("d2common: classic difficulty scaling scales life, defense and experie
     const uint8_t aDifficulty[2] = {1, 2};
     const int aExp[2] = {1000, 653};   // 1700 * 10 / 17, 1700 * 10 / 26
     for (int i = 0; i < (int)_countof(aDifficulty); ++i) {
-        D2UnitStrc * pUnit = D2cNewUnit(UNIT_MONSTER, kZombie3);
-        SE::SetUnitStat(pUnit, UNITSTAT_maxhp, 1000, 0);
-        SE::SetUnitStat(pUnit, UNITSTAT_armorclass, 30, 0);
-        SE::SetUnitStat(pUnit, UNITSTAT_experience, 1700, 0);
+        UNIT * pUnit = D2cNewUnit(UNIT_MONSTER, kZombie3);
+        SE::SetUnitStat(pUnit, STATS_MAXHP, 1000, 0);
+        SE::SetUnitStat(pUnit, STATS_ARMORCLASS, 30, 0);
+        SE::SetUnitStat(pUnit, STATS_EXPERIENCE, 1700, 0);
         Mon::ApplyDifficultyScaling(pUnit, 0, aDifficulty[i]);
         CAPTURE(i);
-        CHECK(D2cStat(pUnit, UNITSTAT_maxhp) == 500);
-        CHECK(D2cStat(pUnit, UNITSTAT_armorclass) == 25);
-        CHECK(D2cStat(pUnit, UNITSTAT_experience) == aExp[i]);
-        CHECK(D2cStat(pUnit, UNITSTAT_level) == nLevel + 25 * aDifficulty[i]);
+        CHECK(D2cStat(pUnit, STATS_MAXHP) == 500);
+        CHECK(D2cStat(pUnit, STATS_ARMORCLASS) == 25);
+        CHECK(D2cStat(pUnit, STATS_EXPERIENCE) == aExp[i]);
+        CHECK(D2cStat(pUnit, STATS_LEVEL) == nLevel + 25 * aDifficulty[i]);
         D2cFreeUnit(pUnit);
     }
 }
@@ -113,7 +113,7 @@ TEST_CASE("d2common: evil holes, flesh spawners and statues spawn their own mons
     CHECK(s.nMon == kFallen1);
     CHECK(s.nX == 40u);
     CHECK(s.nY == 50u);
-    CHECK(s.eMode == eD2MonsterAnimMode_ns::Neutral);
+    CHECK(s.eMode == MMODE_NEUTRAL);
     hole->u.nClassId = kDemonHole;
     s = SpawnOf(&hole->u);
     CHECK(s.nMon == kMegaDemon6);
@@ -126,7 +126,7 @@ TEST_CASE("d2common: evil holes, flesh spawners and statues spawn their own mons
     CHECK(s.nMon == kVileChild1);
     CHECK(s.nX == 61u);
     CHECK(s.nY == 62u);
-    CHECK(s.eMode == eD2MonsterAnimMode_ns::Neutral);
+    CHECK(s.eMode == MMODE_NEUTRAL);
     mother->u.nClassId = kVileMother1 + 2;   // vilemother3
     s = SpawnOf(&mother->u);
     CHECK(s.nMon == kVileChild1 + 2);         // vilechild3
@@ -138,18 +138,18 @@ TEST_CASE("d2common: evil holes, flesh spawners and statues spawn their own mons
 TEST_CASE("d2common: an ancient statue wakes an ancient barbarian below itself and turns invisible") {
     ENGINE_TEST_REQUIRE_DATA();
     for (int nChain = 0; nChain < 3; ++nChain) {
-        D2UnitStrc * pUnit = D2cNewUnit(UNIT_MONSTER, kAncientStatue1 + nChain);
+        UNIT * pUnit = D2cNewUnit(UNIT_MONSTER, kAncientStatue1 + nChain);
         D2cTestUnitOf(pUnit)->dyn.Coords.tFixed.x = (70 << 16) | 0x8000;
         D2cTestUnitOf(pUnit)->dyn.Coords.tFixed.y = (80 << 16) | 0x8000;
-        REQUIRE_FALSE(D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_invis));
+        REQUIRE_FALSE(D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_INVIS));
         const Spawn s = SpawnOf(pUnit);
         CAPTURE(nChain);
         // ancientstatue1..3 wake ancientbarb1..3.
         CHECK(s.nMon == kAncientBarb1 + nChain);
         CHECK(s.nX == 70u);
         CHECK(s.nY == 82u);
-        CHECK(s.eMode == eD2MonsterAnimMode_ns::Neutral);
-        CHECK(D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_invis));
+        CHECK(s.eMode == MMODE_NEUTRAL);
+        CHECK(D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_INVIS));
         D2cFreeUnit(pUnit);
     }
 }
@@ -158,7 +158,7 @@ TEST_CASE("d2common: an ancient statue wakes an ancient barbarian below itself a
 // quillrat1, MonLvl1Ex 1.
 TEST_CASE("d2common: a spawned monster takes the level's own member of its class") {
     D2C_REQUIRE_WORLD();
-    D2RoomStrc * pRoom = D2cGetWorld()->pRoom;
+    ROOM * pRoom = D2cGetWorld()->pRoom;
     REQUIRE(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom) == LEVEL_BloodMoor);
     // zombie3 and fallen2 share a BaseId with the level's zombie1 and fallen1.
     CHECK(Mon::GetMonsterBaseId(pRoom, kZombie3) == kZombie1);
@@ -178,7 +178,7 @@ TEST_CASE("d2common: a spawned monster takes the level's own member of its class
     CHECK(s.nMon == kMummy1);
     CHECK(s.nX == 15u);
     CHECK(s.nY == 27u);
-    CHECK(s.eMode == eD2MonsterAnimMode_ns::Neutral);
+    CHECK(s.eMode == MMODE_NEUTRAL);
     free(sarc);
 }
 
@@ -189,7 +189,7 @@ TEST_CASE("d2common: a monster's missile comes on the frame of its attack event"
     // A monster whose A1 column names a missile.
     int nShooter = -1;
     short nMissile = -1;
-    for (int n = 0; n < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize; ++n) {
+    for (int n = 0; n < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats; ++n) {
         const short nA1 = MonTbls::MonStatsGetLine(n)->MissA1;
         if (nA1 > 0) {
             nShooter = n;

@@ -80,39 +80,39 @@ struct RefSeed {
 };
 
 // A shared-fixture item of this version, level 30, seed and file index, with a root stat list.
-D2UnitStrc * NewItem(uint32_t nCode, uint32_t nGuid, int nVersion = kExpansion, uint32_t nSeedLo = 1,
+UNIT * NewItem(uint32_t nCode, uint32_t nGuid, int nVersion = kExpansion, uint32_t nSeedLo = 1,
                      eD2ItemQuality eQuality = QUALITY_NORMAL, int nFileIndex = 0) {
-    D2UnitStrc * pItem = D2cNewItemByCode(nCode, nGuid, eQuality);
+    UNIT * pItem = D2cNewItemByCode(nCode, nGuid, eQuality);
     CItems::SetItemDataItemVersion(pItem, (int16_t)nVersion);
     CItems::SetItemDataItemLevel(pItem, 30);
     CItems::SetItemDataFileIndex(pItem, nFileIndex);
-    pItem->pUnitData.pUnitDataItem->sSeed.nSeedLow = nSeedLo;
-    pItem->pUnitData.pUnitDataItem->sSeed.nSeedHigh = 0;
+    pItem->uTypeData.pUnitDataItem->sSeed.nSeedLow = nSeedLo;
+    pItem->uTypeData.pUnitDataItem->sSeed.nSeedHigh = 0;
     SE::AllocStatListEx(pItem, 0, nullptr, nullptr);
     return pItem;
 }
 
-int32_t Mod(D2UnitStrc * pUnit, eD2UnitStat eStat, uint32_t nLayer = 0) {
-    D2StatListExStrc * pList = SE::GetStatListByStateOrFlagsIfNotExists(pUnit, STATE_none, kModFlags);
+int32_t Mod(UNIT * pUnit, eD2UnitStat eStat, uint32_t nLayer = 0) {
+    D2StatListExStrc * pList = SE::GetStatListByStateOrFlagsIfNotExists(pUnit, UNIT_STATE_NONE, kModFlags);
     return pList ? SE::GetBaseStatValue(pList, eStat, nLayer) : 0;
 }
 
-int32_t Root(D2UnitStrc * pUnit, eD2UnitStat eStat) {
+int32_t Root(UNIT * pUnit, eD2UnitStat eStat) {
     return SE::GetBaseStatValue(pUnit->pStatsEx, eStat, 0);
 }
 
 // The unit's total: its own value and its active stat lists'.
-int32_t Total(D2UnitStrc * pUnit, eD2UnitStat eStat, uint16_t nLayer = 0) {
+int32_t Total(UNIT * pUnit, eD2UnitStat eStat, uint16_t nLayer = 0) {
     return SE::StatsGetCurrentStat(pUnit, eStat, nLayer);
 }
 
 // The value a stat has in the unit's list of this state.
-int32_t InState(D2UnitStrc * pUnit, eD2States eState, eD2UnitStat eStat) {
+int32_t InState(UNIT * pUnit, eD2States eState, eD2UnitStat eStat) {
     D2StatListExStrc * pList = SE::GetStatsByState(pUnit, eState);
     return pList ? SE::GetBaseStatValue(pList, eStat, 0) : 0;
 }
 
-bool StateDisabled(D2UnitStrc * pUnit, eD2States eState) {
+bool StateDisabled(UNIT * pUnit, eD2States eState) {
     D2StatListExStrc * pList = SE::GetStatsByState(pUnit, eState);
     const uint32_t nFlags = pList ? pList->sStatList.nFlags : 0;
     return (nFlags & 0x2000) != 0;
@@ -122,18 +122,18 @@ D2SetsTxtFStrc Prop(int nCode, int nParam, int nMin, int nMax) {
     D2SetsTxtFStrc p;
     p.fcode = nCode;
     p.fparam = nParam;
-    p.fmin = nMin;
-    p.fmax = nMax;
+    p.nModMin = nMin;
+    p.nModMax = nMax;
     return p;
 }
 
 // A classic handler called as the version-0 table calls it, on the item's mod list.
-typedef int32_t(__fastcall * ClassicFn)(int32_t, D2UnitStrc *, D2UnitStrc *, D2SetsTxtFStrc *, eD2UnitStat, int32_t, int32_t, uint32_t, D2UnitStrc *);
-int32_t Classic(ClassicFn pfn, D2UnitStrc * pItem, D2SetsTxtFStrc p, eD2UnitStat eStat, int32_t bClear = 0, int32_t nType = 0) {
+typedef int32_t(__fastcall * ClassicFn)(int32_t, UNIT *, UNIT *, D2SetsTxtFStrc *, eD2UnitStat, int32_t, int32_t, uint32_t, UNIT *);
+int32_t Classic(ClassicFn pfn, UNIT * pItem, D2SetsTxtFStrc p, eD2UnitStat eStat, int32_t bClear = 0, int32_t nType = 0) {
     return pfn(nType, nullptr, pItem, &p, eStat, bClear, 0, kModFlags, nullptr);
 }
 
-D2UnitStrc * SetItem(uint32_t nCode, uint32_t nGuid, int nRow, int nVersion = kExpansion) {
+UNIT * SetItem(uint32_t nCode, uint32_t nGuid, int nRow, int nVersion = kExpansion) {
     return NewItem(nCode, nGuid, nVersion, 1, QUALITY_SET, nRow);
 }
 
@@ -145,30 +145,30 @@ D2UnitStrc * SetItem(uint32_t nCode, uint32_t nGuid, int nRow, int nVersion = kE
 // shifted left 8 (ScaleValueForStatType); a classic roll excludes the max, an expansion one not.
 TEST_CASE("d2common: classic simple stats scale life and per-level life by 256") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * axe = NewItem(kHandAxe, 7101, kClassic);
-    CHECK(Classic(IM::PropertyFuncSimpleStatWithRoll, axe, Prop(0, 0, 10, 10), UNITSTAT_maxhp) == 1);
-    CHECK(Mod(axe, UNITSTAT_maxhp) == 10 << 8);
-    Classic(IM::PropertyFuncSimpleStatWithRoll, axe, Prop(0, 0, 3, 3), UNITSTAT_item_hp_perlevel);
-    CHECK(Mod(axe, UNITSTAT_item_hp_perlevel) == 3 << 8);
-    Classic(IM::PropertyFuncSimpleStatWithRoll, axe, Prop(0, 0, 5, 5), UNITSTAT_strength);
-    CHECK(Mod(axe, UNITSTAT_strength) == 5);
+    UNIT * axe = NewItem(kHandAxe, 7101, kClassic);
+    CHECK(Classic(IM::PropertyFuncSimpleStatWithRoll, axe, Prop(0, 0, 10, 10), STATS_MAXHP) == 1);
+    CHECK(Mod(axe, STATS_MAXHP) == 10 << 8);
+    Classic(IM::PropertyFuncSimpleStatWithRoll, axe, Prop(0, 0, 3, 3), STATS_ITEM_HP_PERLEVEL);
+    CHECK(Mod(axe, STATS_ITEM_HP_PERLEVEL) == 3 << 8);
+    Classic(IM::PropertyFuncSimpleStatWithRoll, axe, Prop(0, 0, 5, 5), STATS_STRENGTH);
+    CHECK(Mod(axe, STATS_STRENGTH) == 5);
     // Clearing writes minus the current value.
-    Classic(IM::PropertyFuncSimpleStatWithRoll, axe, Prop(0, 0, 5, 5), UNITSTAT_strength, 1);
-    CHECK(Mod(axe, UNITSTAT_strength) == 0);
+    Classic(IM::PropertyFuncSimpleStatWithRoll, axe, Prop(0, 0, 5, 5), STATS_STRENGTH, 1);
+    CHECK(Mod(axe, STATS_STRENGTH) == 0);
     // A zero value writes nothing.
-    CHECK(Classic(IM::PropertyFuncSimpleStatWithRoll, axe, Prop(0, 0, 0, 0), UNITSTAT_strength) == 0);
+    CHECK(Classic(IM::PropertyFuncSimpleStatWithRoll, axe, Prop(0, 0, 0, 0), STATS_STRENGTH) == 0);
     D2cFreeItem(axe);
 
     for (uint32_t nSeed = 1; nSeed <= 8; nSeed++) {
         CAPTURE(nSeed);
-        D2UnitStrc * c = NewItem(kHandAxe, 7102, kClassic, nSeed * 13);
-        D2UnitStrc * x = NewItem(kHandAxe, 7103, kExpansion, nSeed * 13);
+        UNIT * c = NewItem(kHandAxe, 7102, kClassic, nSeed * 13);
+        UNIT * x = NewItem(kHandAxe, 7103, kExpansion, nSeed * 13);
         RefSeed rc = {nSeed * 13, 0};
         RefSeed rx = {nSeed * 13, 0};
-        Classic(IM::PropertyFuncSimpleStatWithRoll, c, Prop(0, 0, 12, 10), UNITSTAT_dexterity);
-        Classic(IM::PropertyFuncSimpleStatWithRoll, x, Prop(0, 0, 12, 10), UNITSTAT_dexterity);
-        CHECK(Mod(c, UNITSTAT_dexterity) == 10 + (int)(rc.Roll() % 2));
-        CHECK(Mod(x, UNITSTAT_dexterity) == 10 + (int)(rx.Roll() % 3));
+        Classic(IM::PropertyFuncSimpleStatWithRoll, c, Prop(0, 0, 12, 10), STATS_DEXTERITY);
+        Classic(IM::PropertyFuncSimpleStatWithRoll, x, Prop(0, 0, 12, 10), STATS_DEXTERITY);
+        CHECK(Mod(c, STATS_DEXTERITY) == 10 + (int)(rc.Roll() % 2));
+        CHECK(Mod(x, STATS_DEXTERITY) == 10 + (int)(rx.Roll() % 3));
         D2cFreeItem(x);
         D2cFreeItem(c);
     }
@@ -178,39 +178,39 @@ TEST_CASE("d2common: classic simple stats scale life and per-level life by 256")
 // handlers, without the clamps.
 TEST_CASE("d2common: classic min and max damage pick the hands of the base item") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * sword = NewItem(kTwoHander, 7104, kClassic);
-    CHECK(Classic(IM::PropertyFuncMinDamage, sword, Prop(27, 0, 3, 3), UNITSTAT_mindamage) == 1);
-    CHECK(Mod(sword, UNITSTAT_mindamage) == 3);
-    CHECK(Mod(sword, UNITSTAT_secondary_mindamage) == 3);
-    CHECK(Mod(sword, UNITSTAT_item_throw_mindamage) == 0);
-    Classic(IM::PropertyFuncMaxDamage, sword, Prop(28, 0, -20, -20), UNITSTAT_maxdamage);
-    CHECK(Mod(sword, UNITSTAT_maxdamage) == -20);
-    CHECK(Mod(sword, UNITSTAT_secondary_maxdamage) == -20);
+    UNIT * sword = NewItem(kTwoHander, 7104, kClassic);
+    CHECK(Classic(IM::PropertyFuncMinDamage, sword, Prop(27, 0, 3, 3), STATS_MINDAMAGE) == 1);
+    CHECK(Mod(sword, STATS_MINDAMAGE) == 3);
+    CHECK(Mod(sword, STATS_SECONDARY_MINDAMAGE) == 3);
+    CHECK(Mod(sword, STATS_ITEM_THROW_MINDAMAGE) == 0);
+    Classic(IM::PropertyFuncMaxDamage, sword, Prop(28, 0, -20, -20), STATS_MAXDAMAGE);
+    CHECK(Mod(sword, STATS_MAXDAMAGE) == -20);
+    CHECK(Mod(sword, STATS_SECONDARY_MAXDAMAGE) == -20);
     D2cFreeItem(sword);
 
-    D2UnitStrc * jav = NewItem(kJavelin, 7105, kClassic);
-    Classic(IM::PropertyFuncMinDamage, jav, Prop(27, 0, 2, 2), UNITSTAT_mindamage);
-    Classic(IM::PropertyFuncMaxDamage, jav, Prop(28, 0, 4, 4), UNITSTAT_maxdamage);
-    CHECK(Mod(jav, UNITSTAT_mindamage) == 2);
-    CHECK(Mod(jav, UNITSTAT_secondary_mindamage) == 0);
-    CHECK(Mod(jav, UNITSTAT_item_throw_mindamage) == 2);
-    CHECK(Mod(jav, UNITSTAT_maxdamage) == 4);
-    CHECK(Mod(jav, UNITSTAT_item_throw_maxdamage) == 4);
+    UNIT * jav = NewItem(kJavelin, 7105, kClassic);
+    Classic(IM::PropertyFuncMinDamage, jav, Prop(27, 0, 2, 2), STATS_MINDAMAGE);
+    Classic(IM::PropertyFuncMaxDamage, jav, Prop(28, 0, 4, 4), STATS_MAXDAMAGE);
+    CHECK(Mod(jav, STATS_MINDAMAGE) == 2);
+    CHECK(Mod(jav, STATS_SECONDARY_MINDAMAGE) == 0);
+    CHECK(Mod(jav, STATS_ITEM_THROW_MINDAMAGE) == 2);
+    CHECK(Mod(jav, STATS_MAXDAMAGE) == 4);
+    CHECK(Mod(jav, STATS_ITEM_THROW_MAXDAMAGE) == 4);
     D2cFreeItem(jav);
 
     // Battle staff: two-hand only, so only the secondary max.
-    D2UnitStrc * staff = NewItem(kBattleStaff, 7106, kClassic);
-    Classic(IM::PropertyFuncMaxDamage, staff, Prop(28, 0, 4, 4), UNITSTAT_maxdamage);
-    CHECK(Mod(staff, UNITSTAT_maxdamage) == 0);
-    CHECK(Mod(staff, UNITSTAT_secondary_maxdamage) == 4);
+    UNIT * staff = NewItem(kBattleStaff, 7106, kClassic);
+    Classic(IM::PropertyFuncMaxDamage, staff, Prop(28, 0, 4, 4), STATS_MAXDAMAGE);
+    CHECK(Mod(staff, STATS_MAXDAMAGE) == 0);
+    CHECK(Mod(staff, STATS_SECONDARY_MAXDAMAGE) == 4);
     D2cFreeItem(staff);
 
     // A cap takes all three.
-    D2UnitStrc * cap = NewItem(kCap, 7107, kClassic);
-    Classic(IM::PropertyFuncMaxDamage, cap, Prop(28, 0, 4, 4), UNITSTAT_maxdamage);
-    CHECK(Mod(cap, UNITSTAT_maxdamage) == 4);
-    CHECK(Mod(cap, UNITSTAT_secondary_maxdamage) == 4);
-    CHECK(Mod(cap, UNITSTAT_item_throw_maxdamage) == 4);
+    UNIT * cap = NewItem(kCap, 7107, kClassic);
+    Classic(IM::PropertyFuncMaxDamage, cap, Prop(28, 0, 4, 4), STATS_MAXDAMAGE);
+    CHECK(Mod(cap, STATS_MAXDAMAGE) == 4);
+    CHECK(Mod(cap, STATS_SECONDARY_MAXDAMAGE) == 4);
+    CHECK(Mod(cap, STATS_ITEM_THROW_MAXDAMAGE) == 4);
     D2cFreeItem(cap);
 }
 
@@ -218,33 +218,33 @@ TEST_CASE("d2common: classic min and max damage pick the hands of the base item"
 // items share one roll, or add 1 max damage when the percent of the max damage rounds to nothing.
 TEST_CASE("d2common: classic enhanced damage maximizes the base and writes both percents") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * axe = NewItem(kHandAxe, 7108, kClassic);
+    UNIT * axe = NewItem(kHandAxe, 7108, kClassic);
     Classic(IM::PropertyFuncEnhancedDamage, axe, Prop(29, 0, 40, 40), (eD2UnitStat)-1);
-    CHECK(Mod(axe, UNITSTAT_item_maxdamage_percent) == 40);
-    CHECK(Mod(axe, UNITSTAT_item_mindamage_percent) == 40);
-    CHECK(Root(axe, UNITSTAT_maxdamage) == 6);
-    CHECK(Root(axe, UNITSTAT_mindamage) == 3);
+    CHECK(Mod(axe, STATS_ITEM_MAXDAMAGE_PERCENT) == 40);
+    CHECK(Mod(axe, STATS_ITEM_MINDAMAGE_PERCENT) == 40);
+    CHECK(Root(axe, STATS_MAXDAMAGE) == 6);
+    CHECK(Root(axe, STATS_MINDAMAGE) == 3);
     D2cFreeItem(axe);
 
-    D2UnitStrc * xaxe = NewItem(kHandAxe, 7109, kExpansion);
+    UNIT * xaxe = NewItem(kHandAxe, 7109, kExpansion);
     Classic(IM::PropertyFuncEnhancedDamage, xaxe, Prop(29, 0, 50, 50), (eD2UnitStat)-1);
-    CHECK(Mod(xaxe, UNITSTAT_item_maxdamage_percent) == 50);
-    CHECK(Mod(xaxe, UNITSTAT_item_mindamage_percent) == 50);
-    CHECK(Root(xaxe, UNITSTAT_maxdamage) == 6);
+    CHECK(Mod(xaxe, STATS_ITEM_MAXDAMAGE_PERCENT) == 50);
+    CHECK(Mod(xaxe, STATS_ITEM_MINDAMAGE_PERCENT) == 50);
+    CHECK(Root(xaxe, STATS_MAXDAMAGE) == 6);
     D2cFreeItem(xaxe);
 
     // 10% of 6 is 0: +1 max damage on the one-hand side only.
-    D2UnitStrc * small = NewItem(kHandAxe, 7110, kExpansion);
+    UNIT * small = NewItem(kHandAxe, 7110, kExpansion);
     Classic(IM::PropertyFuncEnhancedDamage, small, Prop(29, 0, 10, 10), (eD2UnitStat)-1);
-    CHECK(Mod(small, UNITSTAT_item_maxdamage_percent) == 0);
-    CHECK(Mod(small, UNITSTAT_maxdamage) == 1);
-    CHECK(Mod(small, UNITSTAT_secondary_maxdamage) == 0);
+    CHECK(Mod(small, STATS_ITEM_MAXDAMAGE_PERCENT) == 0);
+    CHECK(Mod(small, STATS_MAXDAMAGE) == 1);
+    CHECK(Mod(small, STATS_SECONDARY_MAXDAMAGE) == 0);
     D2cFreeItem(small);
 
-    D2UnitStrc * jav = NewItem(kJavelin, 7111, kExpansion);
+    UNIT * jav = NewItem(kJavelin, 7111, kExpansion);
     Classic(IM::PropertyFuncEnhancedDamage, jav, Prop(29, 0, 10, 10), (eD2UnitStat)-1);
-    CHECK(Mod(jav, UNITSTAT_maxdamage) == 1);
-    CHECK(Mod(jav, UNITSTAT_item_throw_maxdamage) == 1);
+    CHECK(Mod(jav, STATS_MAXDAMAGE) == 1);
+    CHECK(Mod(jav, STATS_ITEM_THROW_MAXDAMAGE) == 1);
     D2cFreeItem(jav);
 }
 
@@ -254,21 +254,21 @@ TEST_CASE("d2common: classic all-resist handlers write the four elements") {
     const int aVersions[2] = {kClassic, kExpansion};
     for (int v = 0; v < (int)_countof(aVersions); v++) {
         CAPTURE(aVersions[v]);
-        D2UnitStrc * cap = NewItem(kCap, 7112, aVersions[v]);
+        UNIT * cap = NewItem(kCap, 7112, aVersions[v]);
         Classic(IM::PropertyFuncAllResistances, cap, Prop(41, 0, 15, 15), (eD2UnitStat)-1);
-        CHECK(Mod(cap, UNITSTAT_fireresist) == 15);
-        CHECK(Mod(cap, UNITSTAT_lightresist) == 15);
-        CHECK(Mod(cap, UNITSTAT_coldresist) == 15);
-        CHECK(Mod(cap, UNITSTAT_poisonresist) == 15);
+        CHECK(Mod(cap, STATS_FIRERESIST) == 15);
+        CHECK(Mod(cap, STATS_LIGHTRESIST) == 15);
+        CHECK(Mod(cap, STATS_COLDRESIST) == 15);
+        CHECK(Mod(cap, STATS_POISONRESIST) == 15);
         Classic(IM::PropertyFuncAllMaxResistances, cap, Prop(42, 0, 5, 5), (eD2UnitStat)-1);
-        CHECK(Mod(cap, UNITSTAT_maxfireresist) == 5);
-        CHECK(Mod(cap, UNITSTAT_maxlightresist) == 5);
-        CHECK(Mod(cap, UNITSTAT_maxcoldresist) == 5);
-        CHECK(Mod(cap, UNITSTAT_maxpoisonresist) == 5);
+        CHECK(Mod(cap, STATS_MAXFIRERESIST) == 5);
+        CHECK(Mod(cap, STATS_MAXLIGHTRESIST) == 5);
+        CHECK(Mod(cap, STATS_MAXCOLDRESIST) == 5);
+        CHECK(Mod(cap, STATS_MAXPOISONRESIST) == 5);
         // Clearing removes them again.
         Classic(IM::PropertyFuncAllResistances, cap, Prop(41, 0, 15, 15), (eD2UnitStat)-1, 1);
-        CHECK(Mod(cap, UNITSTAT_fireresist) == 0);
-        CHECK(Mod(cap, UNITSTAT_poisonresist) == 0);
+        CHECK(Mod(cap, STATS_FIRERESIST) == 0);
+        CHECK(Mod(cap, STATS_POISONRESIST) == 0);
         D2cFreeItem(cap);
     }
 }
@@ -277,51 +277,51 @@ TEST_CASE("d2common: classic all-resist handlers write the four elements") {
 // counts poison_count; physical damage follows the hands.
 TEST_CASE("d2common: classic damage pairs write min and max to consecutive stats") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * axe = NewItem(kHandAxe, 7113, kClassic);
-    CHECK(Classic(IM::PropertyFuncMinMaxDamagePair, axe, Prop(134, 0, 5, 10), UNITSTAT_firemindam) == 1);
-    CHECK(Mod(axe, UNITSTAT_firemindam) == 5);
-    CHECK(Mod(axe, UNITSTAT_firemaxdam) == 10);
-    Classic(IM::PropertyFuncMinMaxDamagePair, axe, Prop(0, 0, 20, 40), UNITSTAT_poisonmindam);
-    CHECK(Mod(axe, UNITSTAT_poisonmindam) == 20);
-    CHECK(Mod(axe, UNITSTAT_poisonmaxdam) == 40);
-    CHECK(Mod(axe, UNITSTAT_poison_count) == 1);
-    Classic(IM::PropertyFuncMinMaxDamagePair, axe, Prop(134, 0, 5, 10), UNITSTAT_firemindam, 1);
-    CHECK(Mod(axe, UNITSTAT_firemindam) == 0);
-    CHECK(Mod(axe, UNITSTAT_firemaxdam) == 0);
+    UNIT * axe = NewItem(kHandAxe, 7113, kClassic);
+    CHECK(Classic(IM::PropertyFuncMinMaxDamagePair, axe, Prop(134, 0, 5, 10), STATS_FIREMINDAM) == 1);
+    CHECK(Mod(axe, STATS_FIREMINDAM) == 5);
+    CHECK(Mod(axe, STATS_FIREMAXDAM) == 10);
+    Classic(IM::PropertyFuncMinMaxDamagePair, axe, Prop(0, 0, 20, 40), STATS_POISONMINDAM);
+    CHECK(Mod(axe, STATS_POISONMINDAM) == 20);
+    CHECK(Mod(axe, STATS_POISONMAXDAM) == 40);
+    CHECK(Mod(axe, STATS_POISON_COUNT) == 1);
+    Classic(IM::PropertyFuncMinMaxDamagePair, axe, Prop(134, 0, 5, 10), STATS_FIREMINDAM, 1);
+    CHECK(Mod(axe, STATS_FIREMINDAM) == 0);
+    CHECK(Mod(axe, STATS_FIREMAXDAM) == 0);
     D2cFreeItem(axe);
 
-    D2UnitStrc * sword = NewItem(kTwoHander, 7114, kClassic);
-    Classic(IM::PropertyFuncMinMaxDamagePair, sword, Prop(140, 0, 2, 5), UNITSTAT_mindamage);
-    CHECK(Mod(sword, UNITSTAT_mindamage) == 2);
-    CHECK(Mod(sword, UNITSTAT_maxdamage) == 5);
-    CHECK(Mod(sword, UNITSTAT_secondary_mindamage) == 2);
-    CHECK(Mod(sword, UNITSTAT_secondary_maxdamage) == 5);
-    CHECK(Mod(sword, UNITSTAT_item_throw_mindamage) == 0);
+    UNIT * sword = NewItem(kTwoHander, 7114, kClassic);
+    Classic(IM::PropertyFuncMinMaxDamagePair, sword, Prop(140, 0, 2, 5), STATS_MINDAMAGE);
+    CHECK(Mod(sword, STATS_MINDAMAGE) == 2);
+    CHECK(Mod(sword, STATS_MAXDAMAGE) == 5);
+    CHECK(Mod(sword, STATS_SECONDARY_MINDAMAGE) == 2);
+    CHECK(Mod(sword, STATS_SECONDARY_MAXDAMAGE) == 5);
+    CHECK(Mod(sword, STATS_ITEM_THROW_MINDAMAGE) == 0);
     D2cFreeItem(sword);
 
-    D2UnitStrc * jav = NewItem(kJavelin, 7115, kClassic);
-    Classic(IM::PropertyFuncMinMaxDamagePair, jav, Prop(140, 0, 2, 5), UNITSTAT_mindamage);
-    CHECK(Mod(jav, UNITSTAT_item_throw_mindamage) == 2);
-    CHECK(Mod(jav, UNITSTAT_item_throw_maxdamage) == 5);
-    CHECK(Mod(jav, UNITSTAT_secondary_mindamage) == 0);
+    UNIT * jav = NewItem(kJavelin, 7115, kClassic);
+    Classic(IM::PropertyFuncMinMaxDamagePair, jav, Prop(140, 0, 2, 5), STATS_MINDAMAGE);
+    CHECK(Mod(jav, STATS_ITEM_THROW_MINDAMAGE) == 2);
+    CHECK(Mod(jav, STATS_ITEM_THROW_MAXDAMAGE) == 5);
+    CHECK(Mod(jav, STATS_SECONDARY_MINDAMAGE) == 0);
     D2cFreeItem(jav);
 }
 
 // ApplyTripleStat (0016ec21): min, max and length (the param) to three consecutive stats.
 TEST_CASE("d2common: classic triple stats write min, max and length") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * axe = NewItem(kHandAxe, 7116, kClassic);
-    CHECK(Classic(IM::ApplyTripleStat, axe, Prop(137, 50, 3, 6), UNITSTAT_coldmindam) == 1);
-    CHECK(Mod(axe, UNITSTAT_coldmindam) == 3);
-    CHECK(Mod(axe, UNITSTAT_coldmaxdam) == 6);
-    CHECK(Mod(axe, UNITSTAT_coldlength) == 50);
-    CHECK(Mod(axe, UNITSTAT_poison_count) == 0);
-    Classic(IM::ApplyTripleStat, axe, Prop(138, 75, 8, 9), UNITSTAT_poisonmindam);
-    CHECK(Mod(axe, UNITSTAT_poisonlength) == 75);
-    CHECK(Mod(axe, UNITSTAT_poison_count) == 1);
-    Classic(IM::ApplyTripleStat, axe, Prop(137, 50, 3, 6), UNITSTAT_coldmindam, 1);
-    CHECK(Mod(axe, UNITSTAT_coldmindam) == 0);
-    CHECK(Mod(axe, UNITSTAT_coldlength) == 0);
+    UNIT * axe = NewItem(kHandAxe, 7116, kClassic);
+    CHECK(Classic(IM::ApplyTripleStat, axe, Prop(137, 50, 3, 6), STATS_COLDMINDAM) == 1);
+    CHECK(Mod(axe, STATS_COLDMINDAM) == 3);
+    CHECK(Mod(axe, STATS_COLDMAXDAM) == 6);
+    CHECK(Mod(axe, STATS_COLDLENGTH) == 50);
+    CHECK(Mod(axe, STATS_POISON_COUNT) == 0);
+    Classic(IM::ApplyTripleStat, axe, Prop(138, 75, 8, 9), STATS_POISONMINDAM);
+    CHECK(Mod(axe, STATS_POISONLENGTH) == 75);
+    CHECK(Mod(axe, STATS_POISON_COUNT) == 1);
+    Classic(IM::ApplyTripleStat, axe, Prop(137, 50, 3, 6), STATS_COLDMINDAM, 1);
+    CHECK(Mod(axe, STATS_COLDMINDAM) == 0);
+    CHECK(Mod(axe, STATS_COLDLENGTH) == 0);
     D2cFreeItem(axe);
 }
 
@@ -330,32 +330,32 @@ TEST_CASE("d2common: classic triple stats write min, max and length") {
 // skills.
 TEST_CASE("d2common: classic skill bonuses are keyed by skill, element and class") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * axe = NewItem(kHandAxe, 7117, kClassic);
+    UNIT * axe = NewItem(kHandAxe, 7117, kClassic);
     CHECK(Classic(IM::PropertyFuncSingleSkillBonus, axe, Prop(123, kTeleport, 2, 2), (eD2UnitStat)0x6b) == 1);
-    CHECK(Mod(axe, UNITSTAT_item_singleskill, kTeleport) == 2);
+    CHECK(Mod(axe, STATS_ITEM_SINGLESKILL, kTeleport) == 2);
     CHECK(Classic(IM::PropertyFuncSingleSkillBonus, axe, Prop(123, kTeleport, 2, 2), (eD2UnitStat)0x6b, 1) == 1);
-    CHECK(Mod(axe, UNITSTAT_item_singleskill, kTeleport) == 0);
+    CHECK(Mod(axe, STATS_ITEM_SINGLESKILL, kTeleport) == 0);
     CHECK(Classic(IM::PropertyFuncSingleSkillBonus, axe, Prop(123, 100000, 2, 2), (eD2UnitStat)0x6b) == 0);
     CHECK(IM::PropertyFuncSingleSkillBonus(0, nullptr, axe, nullptr, (eD2UnitStat)0x6b, 0, 0, kModFlags, nullptr) == 0);
 
-    CHECK(Classic(IM::PropertyFuncElemSkillBonus, axe, Prop(103, 0, 2, 2), UNITSTAT_item_elemskill) == 1);
-    CHECK(Mod(axe, UNITSTAT_item_elemskill, 1) == 2);
-    CHECK(Classic(IM::PropertyFuncElemSkillBonus, axe, Prop(103, 0, 0, 0), UNITSTAT_item_elemskill) == 0);
-    Classic(IM::PropertyFuncElemSkillBonus, axe, Prop(103, 0, 2, 2), UNITSTAT_item_elemskill, 1);
-    CHECK(Mod(axe, UNITSTAT_item_elemskill, 1) == 0);
+    CHECK(Classic(IM::PropertyFuncElemSkillBonus, axe, Prop(103, 0, 2, 2), STATS_ITEM_ELEMSKILL) == 1);
+    CHECK(Mod(axe, STATS_ITEM_ELEMSKILL, 1) == 2);
+    CHECK(Classic(IM::PropertyFuncElemSkillBonus, axe, Prop(103, 0, 0, 0), STATS_ITEM_ELEMSKILL) == 0);
+    Classic(IM::PropertyFuncElemSkillBonus, axe, Prop(103, 0, 2, 2), STATS_ITEM_ELEMSKILL, 1);
+    CHECK(Mod(axe, STATS_ITEM_ELEMSKILL, 1) == 0);
 
     const eD2UnitStat aCodes[7] = {83, 84, 85, 86, 87, 179, 180};
     for (int i = 0; i < (int)_countof(aCodes); i++) {
         CAPTURE(i);
         CHECK(Classic(IM::PropertyFuncClassSkillsBonus, axe, Prop(67, 0, 1, 1), aCodes[i]) == 1);
-        CHECK(Mod(axe, UNITSTAT_item_addclassskills, i) == 1);
+        CHECK(Mod(axe, STATS_ITEM_ADDCLASSSKILLS, i) == 1);
     }
     CHECK(Classic(IM::PropertyFuncClassSkillsBonus, axe, Prop(67, 0, 0, 0), aCodes[0]) == 0);
     Classic(IM::PropertyFuncClassSkillsBonus, axe, Prop(67, 0, 1, 1), aCodes[6], 1);
-    CHECK(Mod(axe, UNITSTAT_item_addclassskills, 6) == 0);
+    CHECK(Mod(axe, STATS_ITEM_ADDCLASSSKILLS, 6) == 0);
 
-    CHECK(Classic(IM::PropertyFuncAllSkills, axe, Prop(104, 0, 1, 1), UNITSTAT_item_allskills) == (int32_t)UNITSTAT_item_allskills);
-    CHECK(Mod(axe, UNITSTAT_item_allskills) == 1);
+    CHECK(Classic(IM::PropertyFuncAllSkills, axe, Prop(104, 0, 1, 1), STATS_ITEM_ALLSKILLS) == (int32_t)STATS_ITEM_ALLSKILLS);
+    CHECK(Mod(axe, STATS_ITEM_ALLSKILLS) == 1);
     CHECK(Classic(IM::PropertyFuncNoStat, axe, Prop(124, 0, 1, 1), (eD2UnitStat)-1) == 1);
     D2cFreeItem(axe);
 }
@@ -363,27 +363,27 @@ TEST_CASE("d2common: classic skill bonuses are keyed by skill, element and class
 // PropertyFuncCharges (0016f106): as AddSkillCharges, returning 1.
 TEST_CASE("d2common: classic charges pack charges, max and the skill key") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * axe = NewItem(kHandAxe, 7118, kClassic, 555);
+    UNIT * axe = NewItem(kHandAxe, 7118, kClassic, 555);
     RefSeed ref = {555, 0};
-    CHECK(Classic(IM::PropertyFuncCharges, axe, Prop(243, kTeleport, 16, 2), UNITSTAT_item_charged_skill) == 1);
+    CHECK(Classic(IM::PropertyFuncCharges, axe, Prop(243, kTeleport, 16, 2), STATS_ITEM_CHARGED_SKILL) == 1);
     const int nCharges = (int)(ref.Roll() % (16 - 2)) + 2 + 1;
-    CHECK(Mod(axe, UNITSTAT_item_charged_skill, (kTeleport << 6) + 2) == (16 << 8) + nCharges);
+    CHECK(Mod(axe, STATS_ITEM_CHARGED_SKILL, (kTeleport << 6) + 2) == (16 << 8) + nCharges);
     // Level 0 at ilvl 30: (30 - 18) / 4 + 1 = 4; level -2: (99 - 18) / 2 = 40, 12 / 40 = 0 -> 1.
-    Classic(IM::PropertyFuncCharges, axe, Prop(243, kTeleport, 0, 0), UNITSTAT_item_charged_skill);
-    CHECK((Mod(axe, UNITSTAT_item_charged_skill, (kTeleport << 6) + 4) >> 8) == 5);
-    Classic(IM::PropertyFuncCharges, axe, Prop(243, kTeleport, -8, -2), UNITSTAT_item_charged_skill);
-    CHECK((Mod(axe, UNITSTAT_item_charged_skill, (kTeleport << 6) + 1) >> 8) == 9);  // 8 + 8 * 1 / 8
-    CHECK(Classic(IM::PropertyFuncCharges, axe, Prop(243, -1, 5, 1), UNITSTAT_item_charged_skill) == 0);
-    CHECK(IM::PropertyFuncCharges(0, nullptr, axe, nullptr, UNITSTAT_item_charged_skill, 0, 0, kModFlags, nullptr) == 0);
+    Classic(IM::PropertyFuncCharges, axe, Prop(243, kTeleport, 0, 0), STATS_ITEM_CHARGED_SKILL);
+    CHECK((Mod(axe, STATS_ITEM_CHARGED_SKILL, (kTeleport << 6) + 4) >> 8) == 5);
+    Classic(IM::PropertyFuncCharges, axe, Prop(243, kTeleport, -8, -2), STATS_ITEM_CHARGED_SKILL);
+    CHECK((Mod(axe, STATS_ITEM_CHARGED_SKILL, (kTeleport << 6) + 1) >> 8) == 9);  // 8 + 8 * 1 / 8
+    CHECK(Classic(IM::PropertyFuncCharges, axe, Prop(243, -1, 5, 1), STATS_ITEM_CHARGED_SKILL) == 0);
+    CHECK(IM::PropertyFuncCharges(0, nullptr, axe, nullptr, STATS_ITEM_CHARGED_SKILL, 0, 0, kModFlags, nullptr) == 0);
     D2cFreeItem(axe);
 }
 
 // PropertyFuncPackedStat (0016ef62): the by-time packing, read back by GetByTimeAdjustment.
 TEST_CASE("d2common: classic packed stats round trip through GetByTimeAdjustment") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * axe = NewItem(kHandAxe, 7119, kClassic);
-    CHECK(Classic(IM::PropertyFuncPackedStat, axe, Prop(195, 2, -10, 50), UNITSTAT_item_armor_bytime) == 1);
-    const int nPacked = Mod(axe, UNITSTAT_item_armor_bytime);
+    UNIT * axe = NewItem(kHandAxe, 7119, kClassic);
+    CHECK(Classic(IM::PropertyFuncPackedStat, axe, Prop(195, 2, -10, 50), STATS_ITEM_ARMOR_BYTIME) == 1);
+    const int nPacked = Mod(axe, STATS_ITEM_ARMOR_BYTIME);
     CHECK(nPacked == 2 + ((306 << 10) + 246) * 4);
     uint32_t nPeriod = 0;
     int nMin = 0;
@@ -399,61 +399,61 @@ TEST_CASE("d2common: classic packed stats round trip through GetByTimeAdjustment
 // scaled like the others; enhanced-percent stats maximize first.
 TEST_CASE("d2common: classic per-level stats take the param as value") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * buc = NewItem(kBuckler, 7120, kClassic);
-    CHECK(Classic(IM::PropertyFuncSimpleStatWithContext, buc, Prop(141, 8, 0, 0), UNITSTAT_item_armor_perlevel) == 1);
-    CHECK(Mod(buc, UNITSTAT_item_armor_perlevel) == 8);
-    Classic(IM::PropertyFuncSimpleStatWithContext, buc, Prop(143, 4, 0, 0), UNITSTAT_item_hp_perlevel);
-    CHECK(Mod(buc, UNITSTAT_item_hp_perlevel) == 4 << 8);
-    CHECK(Classic(IM::PropertyFuncSimpleStatWithContext, buc, Prop(141, 0, 0, 0), UNITSTAT_item_armor_perlevel) == 0);
-    Classic(IM::PropertyFuncSimpleStatWithContext, buc, Prop(5, 10, 0, 0), UNITSTAT_item_armor_percent);
-    CHECK(Root(buc, UNITSTAT_armorclass) == 7);  // buckler maxac 6 + 1
-    Classic(IM::PropertyFuncSimpleStatWithContext, buc, Prop(141, 8, 0, 0), UNITSTAT_item_armor_perlevel, 1);
-    CHECK(Mod(buc, UNITSTAT_item_armor_perlevel) == 0);
+    UNIT * buc = NewItem(kBuckler, 7120, kClassic);
+    CHECK(Classic(IM::PropertyFuncSimpleStatWithContext, buc, Prop(141, 8, 0, 0), STATS_ITEM_ARMOR_PERLEVEL) == 1);
+    CHECK(Mod(buc, STATS_ITEM_ARMOR_PERLEVEL) == 8);
+    Classic(IM::PropertyFuncSimpleStatWithContext, buc, Prop(143, 4, 0, 0), STATS_ITEM_HP_PERLEVEL);
+    CHECK(Mod(buc, STATS_ITEM_HP_PERLEVEL) == 4 << 8);
+    CHECK(Classic(IM::PropertyFuncSimpleStatWithContext, buc, Prop(141, 0, 0, 0), STATS_ITEM_ARMOR_PERLEVEL) == 0);
+    Classic(IM::PropertyFuncSimpleStatWithContext, buc, Prop(5, 10, 0, 0), STATS_ITEM_ARMOR_PERCENT);
+    CHECK(Root(buc, STATS_ARMORCLASS) == 7);  // buckler maxac 6 + 1
+    Classic(IM::PropertyFuncSimpleStatWithContext, buc, Prop(141, 8, 0, 0), STATS_ITEM_ARMOR_PERLEVEL, 1);
+    CHECK(Mod(buc, STATS_ITEM_ARMOR_PERLEVEL) == 0);
     D2cFreeItem(buc);
 }
 
 // PropFuncApplyRolledStatAndMaximize (0016da6e) and PropFuncApplyRolledStat (0016da27).
 TEST_CASE("d2common: classic rolled stats maximize only in the enhanced variant") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * buc = NewItem(kBuckler, 7121, kClassic);
-    CHECK(Classic(IM::PropFuncApplyRolledStat, buc, Prop(16, 0, 20, 20), UNITSTAT_item_armor_percent) == 1);
-    CHECK(Root(buc, UNITSTAT_armorclass) == 0);
-    CHECK(Classic(IM::PropFuncApplyRolledStatAndMaximize, buc, Prop(5, 0, 20, 20), UNITSTAT_item_armor_percent) == 1);
-    CHECK(Root(buc, UNITSTAT_armorclass) == 7);
-    CHECK(Mod(buc, UNITSTAT_item_armor_percent) == 40);
+    UNIT * buc = NewItem(kBuckler, 7121, kClassic);
+    CHECK(Classic(IM::PropFuncApplyRolledStat, buc, Prop(16, 0, 20, 20), STATS_ITEM_ARMOR_PERCENT) == 1);
+    CHECK(Root(buc, STATS_ARMORCLASS) == 0);
+    CHECK(Classic(IM::PropFuncApplyRolledStatAndMaximize, buc, Prop(5, 0, 20, 20), STATS_ITEM_ARMOR_PERCENT) == 1);
+    CHECK(Root(buc, STATS_ARMORCLASS) == 7);
+    CHECK(Mod(buc, STATS_ITEM_ARMOR_PERCENT) == 40);
     // Type 1 maximizes too; a zero roll writes nothing.
-    SE::SetUnitStat(buc, UNITSTAT_armorclass, 0, 0);
-    CHECK(Classic(IM::PropFuncApplyRolledStat, buc, Prop(16, 0, 0, 0), UNITSTAT_item_armor_percent, 0, 1) == 0);
-    CHECK(Root(buc, UNITSTAT_armorclass) == 7);
+    SE::SetUnitStat(buc, STATS_ARMORCLASS, 0, 0);
+    CHECK(Classic(IM::PropFuncApplyRolledStat, buc, Prop(16, 0, 0, 0), STATS_ITEM_ARMOR_PERCENT, 0, 1) == 0);
+    CHECK(Root(buc, STATS_ARMORCLASS) == 7);
     // Poison max counts poison_count.
-    Classic(IM::PropFuncApplyRolledStat, buc, Prop(25, 0, 9, 9), UNITSTAT_poisonmaxdam);
-    CHECK(Mod(buc, UNITSTAT_poison_count) == 1);
+    Classic(IM::PropFuncApplyRolledStat, buc, Prop(25, 0, 9, 9), STATS_POISONMAXDAM);
+    CHECK(Mod(buc, STATS_POISON_COUNT) == 1);
     D2cFreeItem(buc);
 }
 
 // ApplySocketCount (0016e823) and ApplyIndestructible (0016f0a5).
 TEST_CASE("d2common: classic sockets and indestructible write the item itself") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * sword = NewItem(kTwoHander, 7122, kClassic);
-    CHECK(Classic(IM::ApplySocketCount, sword, Prop(133, 2, 0, 0), UNITSTAT_item_numsockets) == 1);
-    CHECK(CItems::CheckItemFlag(sword, ITEMFLAG_SOCKETED, 0, (char *)"") != 0);
-    CHECK(Root(sword, UNITSTAT_item_numsockets) == 2);
-    Classic(IM::ApplySocketCount, sword, Prop(133, 6, 0, 0), UNITSTAT_item_numsockets);
-    CHECK(Root(sword, UNITSTAT_item_numsockets) == 3);  // gemsockets 3
+    UNIT * sword = NewItem(kTwoHander, 7122, kClassic);
+    CHECK(Classic(IM::ApplySocketCount, sword, Prop(133, 2, 0, 0), STATS_ITEM_NUMSOCKETS) == 1);
+    CHECK(CItems::CheckItemFlag(sword, ITEM_FLAG_SOCKETED, 0, (char *)"") != 0);
+    CHECK(Root(sword, STATS_ITEM_NUMSOCKETS) == 2);
+    Classic(IM::ApplySocketCount, sword, Prop(133, 6, 0, 0), STATS_ITEM_NUMSOCKETS);
+    CHECK(Root(sword, STATS_ITEM_NUMSOCKETS) == 3);  // gemsockets 3
 
-    SE::SetUnitStat(sword, UNITSTAT_maxdurability, 44, 0);
-    SE::SetUnitStat(sword, UNITSTAT_durability, 30, 0);
-    D2UnitStrc * other = NewItem(kHandAxe, 7123, kClassic);
-    SE::SetUnitStat(other, UNITSTAT_maxdurability, 28, 0);
+    SE::SetUnitStat(sword, STATS_MAXDURABILITY, 44, 0);
+    SE::SetUnitStat(sword, STATS_DURABILITY, 30, 0);
+    UNIT * other = NewItem(kHandAxe, 7123, kClassic);
+    SE::SetUnitStat(other, STATS_MAXDURABILITY, 28, 0);
     // With an item as context, the context is the one made indestructible.
     D2SetsTxtFStrc p = Prop(242, 0, 0, 0);
     CHECK(IM::ApplyIndestructible(0, nullptr, sword, &p, (eD2UnitStat)-1, 0, 0, kModFlags, other) == 1);
-    CHECK(Root(other, UNITSTAT_maxdurability) == 0);
-    CHECK(Root(sword, UNITSTAT_maxdurability) == 44);
+    CHECK(Root(other, STATS_MAXDURABILITY) == 0);
+    CHECK(Root(sword, STATS_MAXDURABILITY) == 44);
     D2cTestUnit * mon = D2cMakeUnit(UNIT_MONSTER);
     CHECK(IM::ApplyIndestructible(0, nullptr, sword, &p, (eD2UnitStat)-1, 0, 0, kModFlags, &mon->u) == 1);
-    CHECK(Root(sword, UNITSTAT_maxdurability) == 0);
-    CHECK(Root(sword, UNITSTAT_durability) == 0);
+    CHECK(Root(sword, STATS_MAXDURABILITY) == 0);
+    CHECK(Root(sword, STATS_DURABILITY) == 0);
     free(mon);
     D2cFreeItem(other);
     D2cFreeItem(sword);
@@ -476,17 +476,17 @@ TEST_CASE("d2common: affix mods apply until the first empty one") {
     const int aVersions[2] = {kClassic, kExpansion};
     for (int v = 0; v < (int)_countof(aVersions); v++) {
         CAPTURE(aVersions[v]);
-        D2UnitStrc * axe = NewItem(kHandAxe, 7124, aVersions[v]);
+        UNIT * axe = NewItem(kHandAxe, 7124, aVersions[v]);
         IM::ApplyRuneAndGemStats(0, nullptr, axe, pAffix, 0, 0);
-        CHECK(Mod(axe, UNITSTAT_strength) == 5);
-        CHECK(Mod(axe, UNITSTAT_maxhp) == 10 << 8);
+        CHECK(Mod(axe, STATS_STRENGTH) == 5);
+        CHECK(Mod(axe, STATS_MAXHP) == 10 << 8);
         D2cFreeItem(axe);
     }
     // The first mod empty: nothing at all.
     pAffix->mod[0].code = -1;
-    D2UnitStrc * axe = NewItem(kHandAxe, 7125);
+    UNIT * axe = NewItem(kHandAxe, 7125);
     IM::ApplyRuneAndGemStats(0, nullptr, axe, pAffix, 0, 0);
-    CHECK(Mod(axe, UNITSTAT_maxhp) == 0);
+    CHECK(Mod(axe, STATS_MAXHP) == 0);
     D2cFreeItem(axe);
     free(pAffix);
 }
@@ -500,21 +500,21 @@ TEST_CASE("d2common: a gem's mods depend on what it is socketed into") {
     const int aVersions[2] = {kClassic, kExpansion};
     for (int v = 0; v < (int)_countof(aVersions); v++) {
         CAPTURE(aVersions[v]);
-        D2UnitStrc * a = NewItem(kHandAxe, 7126, aVersions[v]);
+        UNIT * a = NewItem(kHandAxe, 7126, aVersions[v]);
         IM::ApplyRuneAndGemStats(2, nullptr, a, (D2MagicAffixTxt *)pGem, 0, 0);
-        CHECK(Mod(a, UNITSTAT_tohit) == 40);
-        CHECK(Mod(a, UNITSTAT_strength) == 0);
+        CHECK(Mod(a, STATS_TOHIT) == 40);
+        CHECK(Mod(a, STATS_STRENGTH) == 0);
         IM::ApplyRuneAndGemStats(2, nullptr, a, (D2MagicAffixTxt *)pGem, 1, 0);
-        CHECK(Mod(a, UNITSTAT_strength) == 3);
+        CHECK(Mod(a, STATS_STRENGTH) == 3);
         IM::ApplyRuneAndGemStats(5, nullptr, a, (D2MagicAffixTxt *)pGem, 2, 0);
-        CHECK(Mod(a, UNITSTAT_armorclass) == 8);
+        CHECK(Mod(a, STATS_ARMORCLASS) == 8);
         D2cFreeItem(a);
     }
     // Clearing on a classic item takes the gem out again.
-    D2UnitStrc * c = NewItem(kCap, 7127, kClassic);
+    UNIT * c = NewItem(kCap, 7127, kClassic);
     IM::ApplyRuneAndGemStats(2, nullptr, c, (D2MagicAffixTxt *)pGem, 1, 0);
     IM::ApplyRuneAndGemStats(2, nullptr, c, (D2MagicAffixTxt *)pGem, 1, 1);
-    CHECK(Mod(c, UNITSTAT_strength) == 0);
+    CHECK(Mod(c, STATS_STRENGTH) == 0);
     D2cFreeItem(c);
 }
 
@@ -525,37 +525,37 @@ TEST_CASE("d2common: a unique row applies its properties, classic and expansion"
     ENGINE_TEST_REQUIRE_DATA();
     for (uint32_t nSeed = 1; nSeed <= 4; nSeed++) {
         CAPTURE(nSeed);
-        D2UnitStrc * c = NewItem(kHandAxe, 7128, kClassic, nSeed * 101, QUALITY_UNIQUE, 0);
+        UNIT * c = NewItem(kHandAxe, 7128, kClassic, nSeed * 101, QUALITY_UNIQUE, 0);
         RefSeed rc = {nSeed * 101, 0};
         IM::ApplyRuneAndGemStats(3, nullptr, c, nullptr, 0, 0);
-        CHECK(Mod(c, UNITSTAT_strength) == 8);
-        CHECK(Mod(c, UNITSTAT_item_openwounds) == 50);
-        CHECK(Mod(c, UNITSTAT_item_crushingblow) == 20);
+        CHECK(Mod(c, STATS_STRENGTH) == 8);
+        CHECK(Mod(c, STATS_ITEM_OPENWOUNDS) == 50);
+        CHECK(Mod(c, STATS_ITEM_CRUSHINGBLOW) == 20);
         const int nMaxPct = 60 + (int)(rc.Roll() % 10);
         const int nMinPct = 60 + (int)(rc.Roll() % 10);
-        CHECK(Mod(c, UNITSTAT_item_maxdamage_percent) == nMaxPct);
-        CHECK(Mod(c, UNITSTAT_item_mindamage_percent) == nMinPct);
-        CHECK(Root(c, UNITSTAT_maxdamage) == 6);
-        CHECK(Root(c, UNITSTAT_mindamage) == 3);
+        CHECK(Mod(c, STATS_ITEM_MAXDAMAGE_PERCENT) == nMaxPct);
+        CHECK(Mod(c, STATS_ITEM_MINDAMAGE_PERCENT) == nMinPct);
+        CHECK(Root(c, STATS_MAXDAMAGE) == 6);
+        CHECK(Root(c, STATS_MINDAMAGE) == 3);
         // Applied again with the clear flag, everything goes back to 0.
         IM::ApplyRuneAndGemStats(3, nullptr, c, nullptr, 0, 1);
-        CHECK(Mod(c, UNITSTAT_strength) == 0);
-        CHECK(Mod(c, UNITSTAT_item_maxdamage_percent) == 0);
+        CHECK(Mod(c, STATS_STRENGTH) == 0);
+        CHECK(Mod(c, STATS_ITEM_MAXDAMAGE_PERCENT) == 0);
         D2cFreeItem(c);
 
-        D2UnitStrc * x = NewItem(kHandAxe, 7129, kExpansion, nSeed * 101, QUALITY_UNIQUE, 0);
+        UNIT * x = NewItem(kHandAxe, 7129, kExpansion, nSeed * 101, QUALITY_UNIQUE, 0);
         RefSeed rx = {nSeed * 101, 0};
         IM::ApplyRuneAndGemStats(3, nullptr, x, nullptr, 0, 0);
         const int nPct = 60 + (int)(rx.Roll() % 11);
-        CHECK(Mod(x, UNITSTAT_strength) == 8);
-        CHECK(Mod(x, UNITSTAT_item_maxdamage_percent) == nPct);
-        CHECK(Mod(x, UNITSTAT_item_mindamage_percent) == nPct);
+        CHECK(Mod(x, STATS_STRENGTH) == 8);
+        CHECK(Mod(x, STATS_ITEM_MAXDAMAGE_PERCENT) == nPct);
+        CHECK(Mod(x, STATS_ITEM_MINDAMAGE_PERCENT) == nPct);
         D2cFreeItem(x);
     }
     // A negative file index finds no row.
-    D2UnitStrc * none = NewItem(kHandAxe, 7130, kExpansion, 1, QUALITY_UNIQUE, -1);
+    UNIT * none = NewItem(kHandAxe, 7130, kExpansion, 1, QUALITY_UNIQUE, -1);
     IM::ApplyRuneAndGemStats(3, nullptr, none, nullptr, 0, 0);
-    CHECK(Mod(none, UNITSTAT_strength) == 0);
+    CHECK(Mod(none, STATS_STRENGTH) == 0);
     D2cFreeItem(none);
 }
 
@@ -564,36 +564,36 @@ TEST_CASE("d2common: a unique row applies its properties, classic and expansion"
 // states itemset1 and itemset2. A classic item takes only the first two properties.
 TEST_CASE("d2common: a set item's own properties and its inactive bonus lists") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * c = SetItem(kLargeShield, 7131, kCiverbsWard, kClassic);
+    UNIT * c = SetItem(kLargeShield, 7131, kCiverbsWard, kClassic);
     IM::ApplyRuneAndGemStats(4, nullptr, c, nullptr, 0, 0);
-    CHECK(Mod(c, UNITSTAT_armorclass) == 15);
-    CHECK(Mod(c, UNITSTAT_toblock) == 15);
+    CHECK(Mod(c, STATS_ARMORCLASS) == 15);
+    CHECK(Mod(c, STATS_TOBLOCK) == 15);
     CHECK(SE::GetStatsByState(c, kSet1) == nullptr);
     D2cFreeItem(c);
 
-    D2UnitStrc * x = SetItem(kLargeShield, 7132, kCiverbsWard, kExpansion);
+    UNIT * x = SetItem(kLargeShield, 7132, kCiverbsWard, kExpansion);
     RefSeed ref = {1, 0};
     IM::ApplyRuneAndGemStats(4, nullptr, x, nullptr, 0, 0);
     const int nMana = 21 + (int)(ref.Roll() % 2);
     const int nPois = 25 + (int)(ref.Roll() % 2);
-    CHECK(Mod(x, UNITSTAT_armorclass) == 15);
-    CHECK(InState(x, kSet1, UNITSTAT_maxmana) == nMana << 8);
-    CHECK(InState(x, kSet2, UNITSTAT_poisonresist) == nPois);
+    CHECK(Mod(x, STATS_ARMORCLASS) == 15);
+    CHECK(InState(x, kSet1, STATS_MAXMANA) == nMana << 8);
+    CHECK(InState(x, kSet2, STATS_POISONRESIST) == nPois);
     CHECK(StateDisabled(x, kSet1));
     CHECK(StateDisabled(x, kSet2));
-    CHECK(Total(x, UNITSTAT_maxmana) == 0);
+    CHECK(Total(x, STATS_MAXMANA) == 0);
 
     // Item.cpp UpdateSetItemStates (0017b3db), addfunc 1: bit i of the worn mask enables the
     // bonus of piece i (the item's own index skipped). Civerb's Icon (bit 1) enables itemset1.
     CHECK(D2Common::UpdateSetItemStates(x, 0x3) == 1);
     CHECK(!StateDisabled(x, kSet1));
     CHECK(StateDisabled(x, kSet2));
-    CHECK(Total(x, UNITSTAT_maxmana) == nMana << 8);
+    CHECK(Total(x, STATS_MAXMANA) == nMana << 8);
     CHECK(D2Common::UpdateSetItemStates(x, 0x5) == 1);
     CHECK(StateDisabled(x, kSet1));
     CHECK(!StateDisabled(x, kSet2));
-    CHECK(Total(x, UNITSTAT_maxmana) == 0);
-    CHECK(Total(x, UNITSTAT_poisonresist) == nPois);
+    CHECK(Total(x, STATS_MAXMANA) == 0);
+    CHECK(Total(x, STATS_POISONRESIST) == nPois);
     CHECK(D2Common::UpdateSetItemStates(x, 0x0) == 1);
     CHECK(StateDisabled(x, kSet2));
     D2cFreeItem(x);
@@ -603,25 +603,25 @@ TEST_CASE("d2common: a set item's own properties and its inactive bonus lists") 
 // setitems.txt row 1: aprop1a res-cold 25 (itemset1), aprop2a ac 25 (itemset2).
 TEST_CASE("d2common: addfunc 2 set bonuses turn on by the number of pieces worn") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * icon = SetItem(kAmulet, 7133, kCiverbsIcon);
+    UNIT * icon = SetItem(kAmulet, 7133, kCiverbsIcon);
     IM::ApplyRuneAndGemStats(4, nullptr, icon, nullptr, 0, 0);
-    CHECK(InState(icon, kSet1, UNITSTAT_coldresist) == 25);
-    CHECK(InState(icon, kSet2, UNITSTAT_armorclass) == 25);
+    CHECK(InState(icon, kSet1, STATS_COLDRESIST) == 25);
+    CHECK(InState(icon, kSet2, STATS_ARMORCLASS) == 25);
     CHECK(D2Common::UpdateSetItemStates(icon, 0x3) == 1);  // two pieces
-    CHECK(Total(icon, UNITSTAT_coldresist) == 25);
-    CHECK(Total(icon, UNITSTAT_armorclass) == 0);
+    CHECK(Total(icon, STATS_COLDRESIST) == 25);
+    CHECK(Total(icon, STATS_ARMORCLASS) == 0);
     CHECK(D2Common::UpdateSetItemStates(icon, 0x7) == 1);  // three
-    CHECK(Total(icon, UNITSTAT_coldresist) == 25);
-    CHECK(Total(icon, UNITSTAT_armorclass) == 25);
+    CHECK(Total(icon, STATS_COLDRESIST) == 25);
+    CHECK(Total(icon, STATS_ARMORCLASS) == 25);
     CHECK(D2Common::UpdateSetItemStates(icon, 0x2) == 1);  // one: none
-    CHECK(Total(icon, UNITSTAT_coldresist) == 0);
+    CHECK(Total(icon, STATS_COLDRESIST) == 0);
     D2cFreeItem(icon);
 
     // Not a set item, a set row without addfunc, or not an item: nothing.
-    D2UnitStrc * plain = NewItem(kAmulet, 7134);
+    UNIT * plain = NewItem(kAmulet, 7134);
     CHECK(D2Common::UpdateSetItemStates(plain, 0x3) == 0);
     D2cFreeItem(plain);
-    D2UnitStrc * cudgel = SetItem(kGrandScepter, 7135, kCiverbsCudgel);
+    UNIT * cudgel = SetItem(kGrandScepter, 7135, kCiverbsCudgel);
     CHECK(D2Common::UpdateSetItemStates(cudgel, 0x3) == 0);
     D2cFreeItem(cudgel);
     D2cTestUnit * mon = D2cMakeUnit(UNIT_MONSTER);
@@ -635,38 +635,38 @@ TEST_CASE("d2common: addfunc 2 set bonuses turn on by the number of pieces worn"
 // and res-ltng 25. The owner's list sits in the first free itemset state and holds the set id.
 TEST_CASE("d2common: worn set pieces give the owner the set's partial and full bonuses") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * pl = D2cNewUnit(UNIT_PLAYER, 0, 7140, kD2cInventory);
-    D2UnitStrc * ward = SetItem(kLargeShield, 7141, kCiverbsWard);
-    D2UnitStrc * icon = SetItem(kAmulet, 7142, kCiverbsIcon);
-    D2UnitStrc * cudgel = SetItem(kGrandScepter, 7143, kCiverbsCudgel);
+    UNIT * pl = D2cNewUnit(UNIT_PLAYER, 0, 7140, kD2cInventory);
+    UNIT * ward = SetItem(kLargeShield, 7141, kCiverbsWard);
+    UNIT * icon = SetItem(kAmulet, 7142, kCiverbsIcon);
+    UNIT * cudgel = SetItem(kGrandScepter, 7143, kCiverbsCudgel);
     D2cWear(pl, ward, kLeftArm);
     D2cWear(pl, icon, kNeck);
     REQUIRE(CItems::GetEquippedSetItemsMask(pl, ward, 1) == 0x3u);
 
     CHECK(D2Common::ProcessSetItemEquip(pl, ward, 0, 1) == 1);
-    CHECK(Total(pl, UNITSTAT_fireresist) == 15);
-    CHECK(Total(pl, UNITSTAT_strength) == 0);
+    CHECK(Total(pl, STATS_FIRERESIST) == 15);
+    CHECK(Total(pl, STATS_STRENGTH) == 0);
     CHECK(SE::GetStatsByState(pl, kSet1) != nullptr);
-    CHECK(InState(pl, kSet1, UNITSTAT_value) == 0);  // set 0
+    CHECK(InState(pl, kSet1, STATS_VALUE) == 0);  // set 0
     // Unequip mode frees the list again.
     CHECK(D2Common::ProcessSetItemEquip(pl, ward, 1, 0) == 1);
-    CHECK(Total(pl, UNITSTAT_fireresist) == 0);
+    CHECK(Total(pl, STATS_FIRERESIST) == 0);
     CHECK(SE::GetStatsByState(pl, kSet1) == nullptr);
 
     D2cWear(pl, cudgel, kRightArm);
     REQUIRE(CItems::GetEquippedSetItemsMask(pl, ward, 1) == 0x7u);
     CHECK(D2Common::ManageSetBonusStatList(pl, ward, 0) == 1);
-    CHECK(Total(pl, UNITSTAT_fireresist) == 15);
-    CHECK(Total(pl, UNITSTAT_strength) == 15);
-    CHECK(Total(pl, UNITSTAT_lightresist) == 25);
-    CHECK(Total(pl, UNITSTAT_item_undeaddamage_percent) == 200);
+    CHECK(Total(pl, STATS_FIRERESIST) == 15);
+    CHECK(Total(pl, STATS_STRENGTH) == 15);
+    CHECK(Total(pl, STATS_LIGHTRESIST) == 25);
+    CHECK(Total(pl, STATS_ITEM_UNDEADDAMAGE_PERCENT) == 200);
     // Applying again rebuilds the same list rather than adding a second one.
     CHECK(D2Common::ManageSetBonusStatList(pl, ward, 0) == 1);
-    CHECK(Total(pl, UNITSTAT_strength) == 15);
+    CHECK(Total(pl, STATS_STRENGTH) == 15);
     CHECK(SE::GetStatsByState(pl, kSet2) == nullptr);
     CHECK(D2Common::ManageSetBonusStatList(pl, ward, 1) == 1);
-    CHECK(Total(pl, UNITSTAT_strength) == 0);
-    CHECK(Total(pl, UNITSTAT_lightresist) == 0);
+    CHECK(Total(pl, STATS_STRENGTH) == 0);
+    CHECK(Total(pl, STATS_LIGHTRESIST) == 0);
     CHECK(D2Common::ManageSetBonusStatList(pl, ward, 1) == 0);  // nothing left to remove
 
     D2cFreeItem(cudgel);
@@ -679,33 +679,33 @@ TEST_CASE("d2common: worn set pieces give the owner the set's partial and full b
 // row 1, Hsarus' Defense); the guards refuse modes above 1, non-set items and magic owners.
 TEST_CASE("d2common: each set gets its own bonus state on the owner") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * pl = D2cNewUnit(UNIT_PLAYER, 0, 7150, kD2cInventory);
-    D2UnitStrc * ward = SetItem(kLargeShield, 7151, kCiverbsWard);
-    D2UnitStrc * heel = SetItem(kChainBoots, 7152, kHsarusHeel);
+    UNIT * pl = D2cNewUnit(UNIT_PLAYER, 0, 7150, kD2cInventory);
+    UNIT * ward = SetItem(kLargeShield, 7151, kCiverbsWard);
+    UNIT * heel = SetItem(kChainBoots, 7152, kHsarusHeel);
     D2cWear(pl, ward, kLeftArm);
     D2cWear(pl, heel, kFeet);
     CHECK(D2Common::ManageSetBonusStatList(pl, ward, 0) == 1);
     CHECK(D2Common::ManageSetBonusStatList(pl, heel, 0) == 1);
-    CHECK(InState(pl, kSet2, UNITSTAT_value) == 1);
+    CHECK(InState(pl, kSet2, STATS_VALUE) == 1);
     // One piece of each: no partial bonus yet.
-    CHECK(Total(pl, UNITSTAT_fireresist) == 0);
+    CHECK(Total(pl, STATS_FIRERESIST) == 0);
     CHECK(D2Common::ManageSetBonusStatList(pl, heel, 1) == 1);
     CHECK(SE::GetStatsByState(pl, kSet2) == nullptr);
     CHECK(SE::GetStatsByState(pl, kSet1) != nullptr);
     CHECK(D2Common::ManageSetBonusStatList(pl, ward, 1) == 1);
 
     CHECK(D2Common::ManageSetBonusStatList(pl, ward, 2) == 0);
-    D2UnitStrc * plain = NewItem(kLargeShield, 7153);
+    UNIT * plain = NewItem(kLargeShield, 7153);
     CHECK(D2Common::ManageSetBonusStatList(pl, plain, 0) == 0);
     CHECK(D2Common::ManageSetBonusStatList(nullptr, ward, 0) == 0);
-    D2UnitStrc * magicOwner = NewItem(kAmulet, 7154, kExpansion, 1, QUALITY_MAGIC);
+    UNIT * magicOwner = NewItem(kAmulet, 7154, kExpansion, 1, QUALITY_MAGIC);
     CHECK(D2Common::ManageSetBonusStatList(magicOwner, ward, 0) == 0);
     D2cFreeItem(magicOwner);
     D2cFreeItem(plain);
 
     // ProcessSetItemEquip guards: no owner, an owner without inventory, a non-item.
     CHECK(D2Common::ProcessSetItemEquip(nullptr, ward, 0, 1) == 0);
-    D2UnitStrc * bare = D2cNewUnit(UNIT_PLAYER, 0, 7155);
+    UNIT * bare = D2cNewUnit(UNIT_PLAYER, 0, 7155);
     CHECK(D2Common::ProcessSetItemEquip(bare, ward, 0, 1) == 0);
     D2cFreeUnit(bare);
     CHECK(D2Common::ProcessSetItemEquip(pl, pl, 0, 1) == 0);
@@ -718,20 +718,20 @@ TEST_CASE("d2common: each set gets its own bonus state on the owner") {
 // ApplySetBonuses' own guards: no apply flags, not a set item.
 TEST_CASE("d2common: ApplySetBonuses does nothing without flags or a set item") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * pl = D2cNewUnit(UNIT_PLAYER, 0, 7160, kD2cInventory);
-    D2UnitStrc * ward = SetItem(kLargeShield, 7161, kCiverbsWard);
-    D2UnitStrc * icon = SetItem(kAmulet, 7162, kCiverbsIcon);
+    UNIT * pl = D2cNewUnit(UNIT_PLAYER, 0, 7160, kD2cInventory);
+    UNIT * ward = SetItem(kLargeShield, 7161, kCiverbsWard);
+    UNIT * icon = SetItem(kAmulet, 7162, kCiverbsIcon);
     D2cWear(pl, ward, kLeftArm);
     D2cWear(pl, icon, kNeck);
     IM::ApplySetBonuses(pl, ward, 0);
-    CHECK(Total(pl, UNITSTAT_fireresist) == 0);
-    D2UnitStrc * plain = NewItem(kLargeShield, 7163);
+    CHECK(Total(pl, STATS_FIRERESIST) == 0);
+    UNIT * plain = NewItem(kLargeShield, 7163);
     IM::ApplySetBonuses(pl, plain, kSet1);
-    CHECK(Total(pl, UNITSTAT_fireresist) == 0);
+    CHECK(Total(pl, STATS_FIRERESIST) == 0);
     IM::ApplySetBonuses(pl, nullptr, kSet1);
     // With a flag the partial bonus goes to the owner's list of that state.
     IM::ApplySetBonuses(pl, ward, kSet1);
-    CHECK(InState(pl, kSet1, UNITSTAT_fireresist) == 15);
+    CHECK(InState(pl, kSet1, STATS_FIRERESIST) == 15);
     D2cFreeItem(plain);
     D2cFreeItem(icon);
     D2cFreeItem(ward);
@@ -742,20 +742,20 @@ TEST_CASE("d2common: ApplySetBonuses does nothing without flags or a set item") 
 // item is ethereal.
 TEST_CASE("d2common: runeword properties apply and ethereal items get the bonus again") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * axe = NewItem(kHandAxe, 7170);
+    UNIT * axe = NewItem(kHandAxe, 7170);
     D2SetsTxtFStrc p = Prop(7, 0, 6, 6);
     IM::ApplyRunewordProperties(axe, &p, 1);
-    CHECK(Mod(axe, UNITSTAT_strength) == 6);
-    CHECK(Root(axe, UNITSTAT_mindamage) == 0);
+    CHECK(Mod(axe, STATS_STRENGTH) == 6);
+    CHECK(Root(axe, STATS_MINDAMAGE) == 0);
     IM::ApplyRunewordProperties(nullptr, &p, 1);
 
-    CItems::EditItemDataItemFlag(axe, ITEMFLAG_ETHEREAL, 1);
-    SE::SetUnitStat(axe, UNITSTAT_mindamage, 4, 0);
-    SE::SetUnitStat(axe, UNITSTAT_maxdamage, 10, 0);
+    CItems::EditItemDataItemFlag(axe, ITEM_FLAG_ETHEREAL, 1);
+    SE::SetUnitStat(axe, STATS_MINDAMAGE, 4, 0);
+    SE::SetUnitStat(axe, STATS_MAXDAMAGE, 10, 0);
     IM::ApplyRunewordProperties(axe, &p, 1);
-    CHECK(Mod(axe, UNITSTAT_strength) == 12);
-    CHECK(Root(axe, UNITSTAT_mindamage) == 6);
-    CHECK(Root(axe, UNITSTAT_maxdamage) == 15);
+    CHECK(Mod(axe, STATS_STRENGTH) == 12);
+    CHECK(Root(axe, STATS_MINDAMAGE) == 6);
+    CHECK(Root(axe, STATS_MAXDAMAGE) == 15);
     D2cFreeItem(axe);
 }
 
@@ -765,32 +765,32 @@ TEST_CASE("d2common: classic handlers roll their ranges from the item seed") {
     ENGINE_TEST_REQUIRE_DATA();
     for (uint32_t nSeed = 1; nSeed <= 6; nSeed++) {
         CAPTURE(nSeed);
-        D2UnitStrc * c = NewItem(kCap, 7180, kClassic, nSeed * 977);
+        UNIT * c = NewItem(kCap, 7180, kClassic, nSeed * 977);
         RefSeed rc = {nSeed * 977, 0};
-        Classic(IM::PropertyFuncMinDamage, c, Prop(27, 0, 8, 4), UNITSTAT_mindamage);
+        Classic(IM::PropertyFuncMinDamage, c, Prop(27, 0, 8, 4), STATS_MINDAMAGE);
         const int nMin = 4 + (int)(rc.Roll() % 4);
-        CHECK(Mod(c, UNITSTAT_mindamage) == nMin);
-        CHECK(Mod(c, UNITSTAT_item_throw_mindamage) == nMin);
-        Classic(IM::PropertyFuncMaxDamage, c, Prop(28, 0, 8, 4), UNITSTAT_maxdamage);
-        CHECK(Mod(c, UNITSTAT_maxdamage) == 4 + (int)(rc.Roll() % 4));
-        Classic(IM::PropertyFuncElemSkillBonus, c, Prop(103, 0, 3, 1), UNITSTAT_item_elemskill);
-        CHECK(Mod(c, UNITSTAT_item_elemskill, 1) == 1 + (int)(rc.Roll() % 2));
-        Classic(IM::PropertyFuncClassSkillsBonus, c, Prop(67, 0, 3, 1), UNITSTAT_item_addclassskills);
-        CHECK(Mod(c, UNITSTAT_item_addclassskills, 0) == 1 + (int)(rc.Roll() % 2));
+        CHECK(Mod(c, STATS_MINDAMAGE) == nMin);
+        CHECK(Mod(c, STATS_ITEM_THROW_MINDAMAGE) == nMin);
+        Classic(IM::PropertyFuncMaxDamage, c, Prop(28, 0, 8, 4), STATS_MAXDAMAGE);
+        CHECK(Mod(c, STATS_MAXDAMAGE) == 4 + (int)(rc.Roll() % 4));
+        Classic(IM::PropertyFuncElemSkillBonus, c, Prop(103, 0, 3, 1), STATS_ITEM_ELEMSKILL);
+        CHECK(Mod(c, STATS_ITEM_ELEMSKILL, 1) == 1 + (int)(rc.Roll() % 2));
+        Classic(IM::PropertyFuncClassSkillsBonus, c, Prop(67, 0, 3, 1), STATS_ITEM_ADDCLASSSKILLS);
+        CHECK(Mod(c, STATS_ITEM_ADDCLASSSKILLS, 0) == 1 + (int)(rc.Roll() % 2));
         D2cFreeItem(c);
 
-        D2UnitStrc * x = NewItem(kCap, 7181, kExpansion, nSeed * 977);
+        UNIT * x = NewItem(kCap, 7181, kExpansion, nSeed * 977);
         RefSeed rx = {nSeed * 977, 0};
-        Classic(IM::PropertyFuncMinDamage, x, Prop(27, 0, 8, 4), UNITSTAT_mindamage);
-        CHECK(Mod(x, UNITSTAT_secondary_mindamage) == 4 + (int)(rx.Roll() % 5));
-        Classic(IM::PropertyFuncMaxDamage, x, Prop(28, 0, 4, 8), UNITSTAT_maxdamage);
-        CHECK(Mod(x, UNITSTAT_item_throw_maxdamage) == 4 + (int)(rx.Roll() % 5));
-        Classic(IM::PropertyFuncElemSkillBonus, x, Prop(103, 0, 1, 3), UNITSTAT_item_elemskill);
-        CHECK(Mod(x, UNITSTAT_item_elemskill, 1) == 1 + (int)(rx.Roll() % 3));
-        Classic(IM::PropertyFuncClassSkillsBonus, x, Prop(67, 0, 1, 3), UNITSTAT_item_addclassskills);
-        CHECK(Mod(x, UNITSTAT_item_addclassskills, 0) == 1 + (int)(rx.Roll() % 3));
-        Classic(IM::PropertyFuncSingleSkillBonus, x, Prop(123, kTeleport, 3, 1), UNITSTAT_item_singleskill);
-        CHECK(Mod(x, UNITSTAT_item_singleskill, kTeleport) == 1 + (int)(rx.Roll() % 3));
+        Classic(IM::PropertyFuncMinDamage, x, Prop(27, 0, 8, 4), STATS_MINDAMAGE);
+        CHECK(Mod(x, STATS_SECONDARY_MINDAMAGE) == 4 + (int)(rx.Roll() % 5));
+        Classic(IM::PropertyFuncMaxDamage, x, Prop(28, 0, 4, 8), STATS_MAXDAMAGE);
+        CHECK(Mod(x, STATS_ITEM_THROW_MAXDAMAGE) == 4 + (int)(rx.Roll() % 5));
+        Classic(IM::PropertyFuncElemSkillBonus, x, Prop(103, 0, 1, 3), STATS_ITEM_ELEMSKILL);
+        CHECK(Mod(x, STATS_ITEM_ELEMSKILL, 1) == 1 + (int)(rx.Roll() % 3));
+        Classic(IM::PropertyFuncClassSkillsBonus, x, Prop(67, 0, 1, 3), STATS_ITEM_ADDCLASSSKILLS);
+        CHECK(Mod(x, STATS_ITEM_ADDCLASSSKILLS, 0) == 1 + (int)(rx.Roll() % 3));
+        Classic(IM::PropertyFuncSingleSkillBonus, x, Prop(123, kTeleport, 3, 1), STATS_ITEM_SINGLESKILL);
+        CHECK(Mod(x, STATS_ITEM_SINGLESKILL, kTeleport) == 1 + (int)(rx.Roll() % 3));
         D2cFreeItem(x);
     }
 }

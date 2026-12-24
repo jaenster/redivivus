@@ -46,7 +46,7 @@ BOOL __stdcall IsDirectSoundAvailableFor3DSoundItem() {
 
 // JMP thunk: the 3D sound item's click callback. 0047ce40 is referenced only by the item's entry
 // in the escape menu table.
-void __fastcall ToggleSoundMixerBinaryFor3DSoundItem(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
+void __fastcall ToggleSoundMixerBinaryFor3DSoundItem(D2EscMenuItemStrc * pItem, PARAMS * pMsg) {
     ToggleSoundMixerBinary();
 }
 
@@ -58,7 +58,7 @@ BOOL __stdcall IsEaxAvailableForEaxItem() {
 
 // JMP thunk: the EAX item's click callback. 0047cec0 is referenced only by the item's entry in
 // the escape menu table.
-void __fastcall CycleSoundMixerModeForEaxItem(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
+void __fastcall CycleSoundMixerModeForEaxItem(D2EscMenuItemStrc * pItem, PARAMS * pMsg) {
     CycleSoundMixerMode();
 }
 
@@ -157,7 +157,7 @@ int32_t __fastcall PlayFootstepSound(uint32_t nFrame, uint32_t nFootstepFrame, i
 }
 
 int Unknown1() {
-    int32_t nCycleIndex = D2Common::Environment::DrlgEnvGetCycleIndexFromAct(GAME::Game::sgpDrlgAct);
+    int32_t nCycleIndex = D2Common::Environment::DrlgEnvGetCycleIndexFromAct(GAME::Game::ghAct);
     return (uint32_t)(nCycleIndex < 1 || nCycleIndex > 3);
 }
 
@@ -173,10 +173,10 @@ float __stdcall GetRainIntensity() {
 }
 
 void __stdcall ClearSoundReferenceCounts() {
-    eD2Sounds eSound = SOUND_ALKOR_ACT3_Q5_EARLY_VA;
+    ESOUND eSound = ESOUND_ALKOR_ACT3_Q5_EARLY_VA;
     do {
       SoundHdr::ClearReferenceCounts(eSound);
-      eSound += SOUND_CURSOR_BUTTON_CLICK;
+      eSound += ESOUND_CURSOR_BUTTON_CLICK;
     } while ((int)eSound < 0xb3d);
 }
 
@@ -220,15 +220,15 @@ void __fastcall UpdateEnvironmentAmbience(int32_t nTick) {
     }
 
     eD2LevelId eLevelId = SoundHdr::GetCurrentLevelId();
-    if (eLevelId == LEVEL_None) {
+    if (eLevelId == LEVEL_ID_NONE) {
       return;
     }
 
-    eD2Sounds eAmbience = SOUND_NONE;
+    ESOUND eAmbience = ESOUND_NONE;
     int32_t nEventSoundId = 0;
     int nRainVolume = 0;
     BOOL bNight;
-    switch (D2Common::Environment::DrlgEnvGetCycleIndexFromAct(GAME::Game::sgpDrlgAct)) {
+    switch (D2Common::Environment::DrlgEnvGetCycleIndexFromAct(GAME::Game::ghAct)) {
       case 1:
       case 2:
       case 3:
@@ -283,7 +283,7 @@ void __fastcall UpdateEnvironmentAmbience(int32_t nTick) {
           gnSoundChannelIndex = eAmbience;
         } else {
           gnActiveSoundChannelCount = 0;
-          gnSoundChannelIndex = SOUND_NONE;
+          gnSoundChannelIndex = ESOUND_NONE;
         }
       }
     }
@@ -344,7 +344,7 @@ void __fastcall UpdateEnvironmentAmbience(int32_t nTick) {
     if (eLevelId != gnAmbienceLevelId) {
       int nMaterial1 = pSoundEnvLine->Material_1;
       int nMaterial2 = pSoundEnvLine->Material_2;
-      for (int nSound = SOUND_ALKOR_ACT3_Q5_EARLY_VA; nSound < 0xb3d; nSound += 4) {
+      for (int nSound = ESOUND_ALKOR_ACT3_Q5_EARLY_VA; nSound < 0xb3d; nSound += 4) {
         SoundHdr::ClearReferenceCounts(nSound);
       }
 
@@ -373,7 +373,7 @@ static int gnSoundOffsetA = 0;
 static int gnSoundOffsetB = 0;
 
 // 1.14d mac: 0009475b
-BOOL __stdcall SOUND_IsClientSampleActive(D2ClientSoundChannelStrc * pSound) {
+BOOL __stdcall SOUND_IsClientSampleActive(TSOUNDCHANNEL * pSound) {
     if (!pSound || !pSound->pSoundSmp) {
       return 0;
     }

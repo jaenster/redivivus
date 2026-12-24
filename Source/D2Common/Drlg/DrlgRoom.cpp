@@ -7,7 +7,7 @@
 #include "Source/D2Common/DataTbls/LvlTbls.h"
 #include "Source/D2Common/Drlg/D2DrlgActWarpsInfoStrc.h"
 #include "Source/D2Common/Drlg/D2DrlgCoordsStrc.h"
-#include "Source/D2Common/Drlg/D2DrlgLevelStrc.h"
+#include "Source/D2Common/Drlg/DRLG_LEVEL.h"
 #include "Source/D2Common/Drlg/D2DrlgOrthStrc.h"
 #include "Source/D2Common/Drlg/D2DrlgStrc.h"
 #include "Source/D2Common/Drlg/D2DrlgTileDataStrc.h"
@@ -32,7 +32,7 @@
 #define D2_NEW_POOL_AT(pPool, T, szFile, nLine) ((T*)D2_ALLOC_POOL_AT((pPool), sizeof(T), (szFile), (nLine)))
 #endif
 
-static_assert(sizeof(void*) != 4 || sizeof(::D2RoomExStrc) == 0xec, "D2_NEW_AT(D2RoomExStrc): the 32-bit layout must be the 0xec bytes 1.14d allocates");
+static_assert(sizeof(void*) != 4 || sizeof(::DRLG_ROOM) == 0xec, "D2_NEW_AT(DRLG_ROOM): the 32-bit layout must be the 0xec bytes 1.14d allocates");
 
 #ifndef D2_FREE_POOL_AT
 #define D2_FREE_POOL_AT(pPool, p, szFile, nLine) Fog::Memory::FreeServerMemory((pPool), (p), (szFile), (nLine), 0)
@@ -53,7 +53,7 @@ namespace D2Common::Drlg::DrlgRoom {
 
 // Find destination room via warp tile links: scan src room's tile grid for a tile whose shadow level id matches eLevel, then follow its room link and locate the reverse link tile to fetch orth pointer and destination RoomEx. Initializes destination room on demand.
 // 1.14d mac: 00150e69
-D2RoomStrc * __fastcall GetWarpDestinationRoom(D2RoomExStrc * pRoomEx, eD2LevelId eLevel, int * ppOrth, D2LvlWarpTxt * * ppRoomEx) {
+ROOM * __fastcall GetWarpDestinationRoom(DRLG_ROOM * pRoomEx, eD2LevelId eLevel, int * ppOrth, D2LvlWarpTxt * * ppRoomEx) {
     D2DrlgRoomExRoomTileNodeStrc* pRoomTileNode = pRoomEx->pRoomTileNodes;
     while (true) {
       if (!pRoomTileNode) {
@@ -66,7 +66,7 @@ D2RoomStrc * __fastcall GetWarpDestinationRoom(D2RoomExStrc * pRoomEx, eD2LevelI
       pRoomTileNode = pRoomTileNode->pRoomTileNext;
     }
 
-    D2RoomExStrc* pDestRoomEx = pRoomTileNode->pRoomEx;
+    DRLG_ROOM* pDestRoomEx = pRoomTileNode->pRoomEx;
     D2DrlgRoomExRoomTileNodeStrc* pTileGrid = pDestRoomEx->pRoomTileNodes;
     if (!pTileGrid) {
       return nullptr;
@@ -92,7 +92,7 @@ D2RoomStrc * __fastcall GetWarpDestinationRoom(D2RoomExStrc * pRoomEx, eD2LevelI
 // Iterates all warp tiles in a room (linked list at offset 0x4c)
 // and sets each tile's select value (offset 0x8) to nSelectValue.
 // Called by DrlgRoomSetWarpTileSelect.
-void __fastcall SetAllWarpTilesSelectValue(D2RoomExStrc * pRoomEx, BOOL nSelectValue) {
+void __fastcall SetAllWarpTilesSelectValue(DRLG_ROOM * pRoomEx, BOOL nSelectValue) {
     D2DrlgRoomExRoomTileNodeStrc* pWarpTile;
     for (pWarpTile = pRoomEx->pRoomTileNodes; pWarpTile; pWarpTile = pWarpTile->pRoomTileNext) {
       pWarpTile->bEnabled = nSelectValue;
@@ -100,7 +100,7 @@ void __fastcall SetAllWarpTilesSelectValue(D2RoomExStrc * pRoomEx, BOOL nSelectV
 }
 
 // 1.14d mac: 00150ec8
-void __fastcall UpdateWarpRoomExSelect(D2RoomExStrc * pRoomEx, eD2LevelId eLevel) {
+void __fastcall UpdateWarpRoomExSelect(DRLG_ROOM * pRoomEx, eD2LevelId eLevel) {
     D2DrlgRoomExRoomTileNodeStrc* pTileGrid = pRoomEx->pRoomTileNodes;
     while (pTileGrid) {
       if (pTileGrid->pLvlWarpTxt->Id == eLevel) {
@@ -131,12 +131,12 @@ void __fastcall UpdateWarpRoomExSelect(D2RoomExStrc * pRoomEx, eD2LevelId eLevel
 
 // 1.14d mac: 00150f0a
 // Initializes the room's runtime data and returns its room.
-static inline D2RoomStrc * InitAndGetRoomInline(D2RoomExStrc * pRoomEx) {
+static inline ROOM * InitAndGetRoomInline(DRLG_ROOM * pRoomEx) {
     DUNGEON::Dungeon::InitRoomEx(pRoomEx);
     return pRoomEx->pRoom;
 }
 
-void __fastcall UpdateWarpRoomExDeselect(D2RoomExStrc * pRoomEx, eD2LevelId eLevel) {
+void __fastcall UpdateWarpRoomExDeselect(DRLG_ROOM * pRoomEx, eD2LevelId eLevel) {
     D2DrlgRoomExRoomTileNodeStrc* pTileGrid = pRoomEx->pRoomTileNodes;
     while (pTileGrid) {
       if (pTileGrid->pLvlWarpTxt->Id == eLevel) {
@@ -191,7 +191,7 @@ static D2_FORCEINLINE uint32_t DRLGSPAWN_RollSeedLimited(D2SeedStrc * pSeed, int
 // rolls a seeded random index, then outputs the X/Y coordinates.
 // Also initializes the room at those coordinates.
 // Called by FindSpawnLocationInLevel.
-D2RoomExStrc * __thiscall GetRandomPresetSpawnPoint(D2DrlgLevelStrc * pLevel, int32_t nSpawnType, int * pnOutX, int * pnOutY) {
+DRLG_ROOM * __thiscall GetRandomPresetSpawnPoint(DRLG_LEVEL * pLevel, int32_t nSpawnType, int * pnOutX, int * pnOutY) {
     // Static local variables (originally global data)
     static int gaSpawnPointGroupTable[28] = {
     0x1,
@@ -252,16 +252,16 @@ D2RoomExStrc * __thiscall GetRandomPresetSpawnPoint(D2DrlgLevelStrc * pLevel, in
 
     *pnOutX = pLevel->aSpawnPoints[nSpawnPointIdx].nX;
     *pnOutY = pLevel->aSpawnPoints[nSpawnPointIdx].nY;
-    return GetRoomOfCoords(*pnOutX, *pnOutY, pLevel->pDrlg, nullptr, pLevel);
+    return GetRoomOfCoords(*pnOutX, *pnOutY, pLevel->ptDrlg, nullptr, pLevel);
 }
 
 // Finds a waypoint room in a level. Iterates rooms checking waypoint flags,
 // then scans preset units for UNIT_OBJECT with SubClass waypoint bit (0x40).
 // Outputs waypoint world coordinates into pX/pY.
 // Called by FindSpawnLocationInLevel.
-static D2RoomExStrc * __stdcall sFindWaypointRoomAndCoords(int * pX, int * pY, D2DrlgLevelStrc * pLevel) {
+static DRLG_ROOM * __stdcall sFindWaypointRoomAndCoords(int * pX, int * pY, DRLG_LEVEL * pLevel) {
     D2ObjectsTxt* pObjectTxt;
-    D2RoomExStrc* pRoomEx = pLevel->pRoomExFirst;
+    DRLG_ROOM* pRoomEx = pLevel->ptRoomFirst;
     while (true) {
       uint32_t nWaypointFlags;
       if (!pRoomEx) {
@@ -295,10 +295,10 @@ static D2RoomExStrc * __stdcall sFindWaypointRoomAndCoords(int * pX, int * pY, D
 }
 
 // Gets the room at the level's center position offset by (nOffsetX, nOffsetY).
-// Computes center as (WorldPos + WorldSize/2 - 2) plus the offsets.
-D2RoomExStrc * __thiscall GetRoomAtLevelCenterOffset(D2DrlgLevelStrc * pLevel, int32_t nOffsetX, int32_t nOffsetY) {
-    int nX = pLevel->sCoordinatesAndSize.WorldSize.x / 2 + pLevel->sCoordinatesAndSize.WorldPosition.x - 2 + nOffsetX; // steer-ok: the original computes the x coordinate before the y coordinate
-    int nY = pLevel->sCoordinatesAndSize.WorldSize.y / 2 + pLevel->sCoordinatesAndSize.WorldPosition.y - 2 + nOffsetY;
+// Computes center as (WorldPos + size/2 - 2) plus the offsets.
+DRLG_ROOM * __thiscall GetRoomAtLevelCenterOffset(DRLG_LEVEL * pLevel, int32_t nOffsetX, int32_t nOffsetY) {
+    int nX = pLevel->sCoordinatesAndSize.nSizeTileX / 2 + pLevel->sCoordinatesAndSize.WorldPosition.x - 2 + nOffsetX; // steer-ok: the original computes the x coordinate before the y coordinate
+    int nY = pLevel->sCoordinatesAndSize.nSizeTileY / 2 + pLevel->sCoordinatesAndSize.WorldPosition.y - 2 + nOffsetY;
     return GetRoomOfCoord(pLevel, nX, nY);
 }
 
@@ -306,20 +306,20 @@ D2RoomExStrc * __thiscall GetRoomAtLevelCenterOffset(D2DrlgLevelStrc * pLevel, i
 // Asserts that the level and its room list are non-null.
 // Uses RandomRandomNumberSelector with the level seed and room count.
 // Called by FindSpawnLocationInLevel as fallback.
-static D2RoomExStrc * sGetRandomRoomFromLevel(D2DrlgLevelStrc * pLevel) {
+static DRLG_ROOM * sGetRandomRoomFromLevel(DRLG_LEVEL * pLevel) {
     uint32_t nRandomIndex;
     if (!pLevel) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x13e);
       exit(-1);
     } else {
-      D2RoomExStrc* pRoomEx;
-      if (!pLevel->pRoomExFirst) {
+      DRLG_ROOM* pRoomEx;
+      if (!pLevel->ptRoomFirst) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x13f);
         exit(-1);
       }
 
       nRandomIndex = Seed::RandomRandomNumberSelector(&pLevel->sSeed, pLevel->nRoomExCount);
-      pRoomEx = pLevel->pRoomExFirst;
+      pRoomEx = pLevel->ptRoomFirst;
       for (; nRandomIndex; nRandomIndex--) {
         pRoomEx = pRoomEx->pRoomExNext;
       }
@@ -329,27 +329,27 @@ static D2RoomExStrc * sGetRandomRoomFromLevel(D2DrlgLevelStrc * pLevel) {
 }
 
 // Validates that warp flags on room tiles match the vis array entries for the level. Iterates room extensions checking warp tile destinations against expected vis connections.
-static D2RoomExStrc * sCheckWarpFlagsAgainstVis(D2DrlgLevelStrc * pLevel) {
-    for (D2RoomExStrc* pRoomEx = pLevel->pRoomExFirst; pRoomEx; pRoomEx = pRoomEx->pRoomExNext) {
+static DRLG_ROOM * sCheckWarpFlagsAgainstVis(DRLG_LEVEL * pLevel) {
+    for (DRLG_ROOM* pRoomEx = pLevel->ptRoomFirst; pRoomEx; pRoomEx = pRoomEx->pRoomExNext) {
       if (pRoomEx->eRoomExFlags & 0xff0) {
         uint32_t nRoomFlagMask = 0x10;
         uint8_t nWarpIndex = 0;
         for (; nRoomFlagMask & 0xff0; nRoomFlagMask <<= 1) {
           if (pRoomEx->eRoomExFlags & nRoomFlagMask) {
             int* pWarpArray;
-            D2DrlgActWarpsInfoStrc* pWarpsInfo = pLevel->pDrlg->pWarpsInfo;
-            eD2LevelId eLevel = pLevel->eD2LevelId;
-            for (; pWarpsInfo; pWarpsInfo = pWarpsInfo->pNext) {
-              if (pWarpsInfo->nLevelId == LEVEL_None) {
+            D2DrlgActWarpsInfoStrc* pVisInfo = pLevel->ptDrlg->pWarpsInfo;
+            eD2LevelId eLevel = pLevel->eLevelId;
+            for (; pVisInfo; pVisInfo = pVisInfo->pNext) {
+              if (pVisInfo->eLevelId == LEVEL_ID_NONE) {
                 Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1a2);
                 exit(-1);
               }
-              if (eLevel == pWarpsInfo->nLevelId) {
+              if (eLevel == pVisInfo->eLevelId) {
                 break;
               }
             }
 
-            pWarpArray = pWarpsInfo ? pWarpsInfo->nWarpId : DATATBLS::LvlTbls::LevelDefsGetLine(eLevel)->Warp;
+            pWarpArray = pVisInfo ? pVisInfo->nWarpId : DATATBLS::LvlTbls::LevelDefsGetLine(eLevel)->Warp;
             if (pWarpArray[nWarpIndex] != -1) {
               return pRoomEx;
             }
@@ -368,16 +368,16 @@ static D2RoomExStrc * sCheckWarpFlagsAgainstVis(D2DrlgLevelStrc * pLevel) {
 // - If Position != 0: uses waypoint room (type 0xD) or random preset spawn.
 // - If Position == 0: tries waypoint, then validates warps, then level center,
 //   then random room as fallback.
-// Outputs world X/Y and returns the D2RoomStrc.
+// Outputs world X/Y and returns the ROOM.
 // Callers: FindActSpawnLocation, SpawnUnit
 // 1.14d mac: 00150f4c
-D2RoomStrc * __fastcall FindSpawnLocationInLevel(D2DrlgStrc * pDrlg, eD2LevelId eLevel, int32_t nSpawnTypeOrMode, int * pX, int * pY) {
-    D2RoomExStrc* pFoundRoomEx;
+ROOM * __fastcall FindSpawnLocationInLevel(DRLG * pDrlg, eD2LevelId eLevel, int32_t nSpawnTypeOrMode, int * pX, int * pY) {
+    DRLG_ROOM* pFoundRoomEx;
     D2LevelDefsTxt* pLevelDefs = DATATBLS::LvlTbls::LevelDefsGetLine(eLevel);
     *pX = -1;
     *pY = -1;
-    D2DrlgLevelStrc* pLevel = GetLevelAndAlloc(pDrlg, eLevel);
-    if (!pLevel->pRoomExFirst) {
+    DRLG_LEVEL* pLevel = GetLevelAndAlloc(pDrlg, eLevel);
+    if (!pLevel->ptRoomFirst) {
       D2Common::Drlg::InitLevel(pLevel);
     }
     if (pLevelDefs->Position) {
@@ -395,8 +395,8 @@ D2RoomStrc * __fastcall FindSpawnLocationInLevel(D2DrlgStrc * pDrlg, eD2LevelId 
       pFoundRoomEx = sCheckWarpFlagsAgainstVis(pLevel);
     }
     if (!pFoundRoomEx) {
-      int nCenterX = pLevel->sCoordinatesAndSize.WorldSize.x / 2 - 2 + pLevel->sCoordinatesAndSize.WorldPosition.x; // steer-ok: the original computes the centre x before the centre y
-      int nCenterY = pLevel->sCoordinatesAndSize.WorldSize.y / 2 - 2 + pLevel->sCoordinatesAndSize.WorldPosition.y;
+      int nCenterX = pLevel->sCoordinatesAndSize.nSizeTileX / 2 - 2 + pLevel->sCoordinatesAndSize.WorldPosition.x; // steer-ok: the original computes the centre x before the centre y
+      int nCenterY = pLevel->sCoordinatesAndSize.nSizeTileY / 2 - 2 + pLevel->sCoordinatesAndSize.WorldPosition.y;
       pFoundRoomEx = GetRoomOfCoord(pLevel, nCenterX, nCenterY);
     }
     if (!pFoundRoomEx) {
@@ -404,8 +404,8 @@ D2RoomStrc * __fastcall FindSpawnLocationInLevel(D2DrlgStrc * pDrlg, eD2LevelId 
     }
     if (pFoundRoomEx) {
       if (*pX == -1 || *pY == -1) {
-        *pX = pFoundRoomEx->sCoords.WorldSize.x / 2 + pFoundRoomEx->sCoords.WorldPosition.x;
-        *pY = pFoundRoomEx->sCoords.WorldSize.y / 2 + pFoundRoomEx->sCoords.WorldPosition.y;
+        *pX = pFoundRoomEx->sCoords.nSizeTileX / 2 + pFoundRoomEx->sCoords.WorldPosition.x;
+        *pY = pFoundRoomEx->sCoords.nSizeTileY / 2 + pFoundRoomEx->sCoords.WorldPosition.y;
       }
 
       return InitAndGetRoomInline(pFoundRoomEx);
@@ -414,14 +414,14 @@ D2RoomStrc * __fastcall FindSpawnLocationInLevel(D2DrlgStrc * pDrlg, eD2LevelId 
     return nullptr;
 }
 
-// Allocates and initializes a new D2RoomExStrc for the given level with the specified preset type.
+// Allocates and initializes a new DRLG_ROOM for the given level with the specified preset type.
 // @sourcefile .\DRLG\DrlgRoom.cpp
 // 1.14d mac: 0014f704
-D2RoomExStrc * __fastcall AllocRoomEx(D2DrlgLevelStrc * pLevel, int nPresetType) {
-    D2RoomExStrc* pRoomEx = D2_NEW_POOL_AT(pLevel->pDrlg->pMemoryPool, D2RoomExStrc, ".\\DRLG\\DrlgRoom.cpp", 0x20);
-    memset(pRoomEx, 0, sizeof(D2RoomExStrc));
+DRLG_ROOM * __fastcall AllocRoomEx(DRLG_LEVEL * pLevel, int nPresetType) {
+    DRLG_ROOM* pRoomEx = D2_NEW_POOL_AT(pLevel->ptDrlg->pMemoryPool, DRLG_ROOM, ".\\DRLG\\DrlgRoom.cpp", 0x20);
+    memset(pRoomEx, 0, sizeof(DRLG_ROOM));
     pRoomEx->nPresetType = nPresetType;
-    pRoomEx->pLevel = pLevel;
+    pRoomEx->ptDrlgLevel = pLevel;
     pRoomEx->fRoomStatus = '\x04';
     D2SeedStrc sNewSeed = D2_SEED_NEXT(pLevel->sSeed);
     pLevel->sSeed = sNewSeed;
@@ -451,8 +451,8 @@ D2RoomExStrc * __fastcall AllocRoomEx(D2DrlgLevelStrc * pLevel, int nPresetType)
     return pRoomEx;
 }
 
-// Detaches a D2RoomExStrc from its active D2RoomStrc. Clears pRoom pointer, stores (eFlags & 1) into dwOtherFlags. If ROOMEX_FLAG_0x100000 is set, calls FreeRoomEx with bServerSide derived from nUnused.
-void __fastcall FreeDrlgRoomEx(D2RoomExStrc * pRoomEx, int32_t nUnused, uint32_t eFlags) {
+// Detaches a DRLG_ROOM from its active ROOM. Clears pRoom pointer, stores (eFlags & 1) into dwOtherFlags. If ROOMEX_FLAG_0x100000 is set, calls FreeRoomEx with bServerSide derived from nUnused.
+void __fastcall FreeDrlgRoomEx(DRLG_ROOM * pRoomEx, int32_t nUnused, uint32_t eFlags) {
     pRoomEx->pRoom = 0;
     pRoomEx->dwOtherFlags = eFlags & 1;
     if (!(pRoomEx->eRoomExFlags & 0x100000U)) {
@@ -464,7 +464,7 @@ void __fastcall FreeDrlgRoomEx(D2RoomExStrc * pRoomEx, int32_t nUnused, uint32_t
 
 // @sourcefile .\DRLG\DrlgRoom.cpp
 // 1.14d mac: 0014f81c
-void __fastcall FreeDrlgRoomTile(D2PoolManagerStrc * pMemory, D2RoomExStrc * pRoomEx) {
+void __fastcall FreeDrlgRoomTile(D2PoolManagerStrc * pMemory, DRLG_ROOM * pRoomEx) {
     D2DrlgRoomExRoomTileNodeStrc* pTileGrid = pRoomEx->pRoomTileNodes;
     while (pTileGrid) {
       D2DrlgRoomExRoomTileNodeStrc* pTileGridToFree = pTileGrid;
@@ -489,14 +489,14 @@ void __fastcall FreeRoomData(D2PoolManagerStrc * pMemory, D2DrlgOrthStrc * pDrlg
 // Allocates a D2DrlgOrthStrc (nType=1, room link) connecting pRoomEx to pDrlgRoomEx2. Checks if connection already exists (matching pRoomEx pointer at offset 0). Prepends to pRoomEx->pOrth linked list.
 // @sourcefile .\DRLG\DrlgRoom.cpp
 // 1.14d mac: 0014fa69
-void __fastcall AllocNodesFromRoomExToRoomEx(D2RoomExStrc * pRoomEx, D2RoomExStrc * pDrlgRoomEx2, int32_t neDrlgDirection) {
+void __fastcall AllocNodesFromRoomExToRoomEx(DRLG_ROOM * pRoomEx, DRLG_ROOM * pDrlgRoomEx2, int32_t neDrlgDirection) {
     for (D2DrlgOrthStrc* pOrth = pRoomEx->pOrth; pOrth; pOrth = pOrth->pNext) {
       if (pOrth->pLink.pRoomEx == pDrlgRoomEx2) {
         return;
       }
     }
 
-    D2DrlgOrthStrc* pNewOrth = D2_NEW_POOL_AT(pRoomEx->pLevel->pDrlg->pMemoryPool, D2DrlgOrthStrc, ".\\DRLG\\DrlgRoom.cpp", 0xd4);
+    D2DrlgOrthStrc* pNewOrth = D2_NEW_POOL_AT(pRoomEx->ptDrlgLevel->ptDrlg->pMemoryPool, D2DrlgOrthStrc, ".\\DRLG\\DrlgRoom.cpp", 0xd4);
     memset(pNewOrth, 0, sizeof(*pNewOrth));
     pNewOrth->pNext = pRoomEx->pOrth;
     pRoomEx->pOrth = pNewOrth;
@@ -508,7 +508,7 @@ void __fastcall AllocNodesFromRoomExToRoomEx(D2RoomExStrc * pRoomEx, D2RoomExStr
 
 // Creates bidirectional D2DrlgOrthStrc links between two rooms. Allocates A->B with eDirection, then B->A with the opposite direction ((eDirection-2) & 3).
 // 1.14d mac: 0014fafe
-void __fastcall AllocNodesForBothRoomEx(D2RoomExStrc * pRoomExA, D2RoomExStrc * pRoomExB, int32_t eDirection) {
+void __fastcall AllocNodesForBothRoomEx(DRLG_ROOM * pRoomExA, DRLG_ROOM * pRoomExB, int32_t eDirection) {
     AllocNodesFromRoomExToRoomEx(pRoomExA, pRoomExB, eDirection);
     AllocNodesFromRoomExToRoomEx(pRoomExB, pRoomExA, eDirection - 2U & 3);
 }
@@ -516,7 +516,7 @@ void __fastcall AllocNodesForBothRoomEx(D2RoomExStrc * pRoomExA, D2RoomExStrc * 
 // Finds and removes a D2DrlgOrthStrc node from pRoomEx->pOrth linked list that has nType==1 and points to pDrlgRoomExTarget. Frees the removed node.
 // @sourcefile .\DRLG\DrlgRoom.cpp
 // 1.14d mac: 0014fb3e
-void __fastcall FreeOrthToRoomEx(D2PoolManagerStrc * pMemory, D2RoomExStrc * pRoomEx, D2RoomExStrc * pDrlgRoomExTarget) {
+void __fastcall FreeOrthToRoomEx(D2PoolManagerStrc * pMemory, DRLG_ROOM * pRoomEx, DRLG_ROOM * pDrlgRoomExTarget) {
     D2DrlgOrthStrc* pOrthPrev = pRoomEx->pOrth;
     D2DrlgOrthStrc* pOrthCurrent = pOrthPrev->pNext;
     if (pOrthPrev->nType == 1 && pOrthPrev->pLink.pRoomEx == pDrlgRoomExTarget) {
@@ -542,7 +542,7 @@ void __fastcall FreeOrthToRoomEx(D2PoolManagerStrc * pMemory, D2RoomExStrc * pRo
     D2_FREE_POOL_AT(pMemory, pOrthCurrent, ".\\DRLG\\DrlgRoom.cpp", 0x115);
 }
 
-void __fastcall FindReplaceAndFreeSub00ForBothRoomEx(D2PoolManagerStrc * pMemory, D2RoomExStrc * pRoomEx, D2RoomExStrc * pDrlgRoomExB) {
+void __fastcall FindReplaceAndFreeSub00ForBothRoomEx(D2PoolManagerStrc * pMemory, DRLG_ROOM * pRoomEx, DRLG_ROOM * pDrlgRoomExB) {
     FreeOrthToRoomEx(pMemory, pRoomEx, pDrlgRoomExB);
     FreeOrthToRoomEx(pMemory, pDrlgRoomExB, pRoomEx);
 }
@@ -613,8 +613,8 @@ static void __stdcall sInsertSorted(D2DrlgOrthStrc * * pRoomEx, D2DrlgOrthStrc *
 // Allocates a D2DrlgOrthStrc (nType=0, level link) connecting pRoomEx to another level. The orth node stores pLevel pointer, direction, and a pointer to the level's sCoordinatesAndSize. Inserts into pRoomEx->pOrth sorted linked list via DRLGROOMEX_ReplaceSub00.
 // @sourcefile .\DRLG\DrlgRoom.cpp
 // 1.14d mac: 0014fbc0
-void __fastcall AllocDrlgOrth(D2DrlgOrthStrc * * pRoomEx, D2DrlgLevelStrc * pLevel, eDrlgDirection neDrlgDirection, BOOL bIsDrlgTypePresetArea) {
-    D2DrlgOrthStrc* pOrth = D2_NEW_POOL_AT(pLevel->pDrlg->pMemoryPool, D2DrlgOrthStrc, ".\\DRLG\\DrlgRoom.cpp", 0x15f);
+void __fastcall AllocDrlgOrth(D2DrlgOrthStrc * * pRoomEx, DRLG_LEVEL * pLevel, eDrlgDirection neDrlgDirection, BOOL bIsDrlgTypePresetArea) {
+    D2DrlgOrthStrc* pOrth = D2_NEW_POOL_AT(pLevel->ptDrlg->pMemoryPool, D2DrlgOrthStrc, ".\\DRLG\\DrlgRoom.cpp", 0x15f);
     memset(pOrth, 0, sizeof(D2DrlgOrthStrc));
     pOrth->pLink.pLevel = pLevel;
     pOrth->neDrlgDirection = neDrlgDirection;
@@ -629,17 +629,17 @@ BOOL __fastcall IsWithinDistance(D2DrlgCoordsStrc * pCoords, D2DrlgCoordsStrc * 
     int nX1 = pCoords->WorldPosition.x;
     int nX2 = pCoords2->WorldPosition.x;
     if (nX1 < nX2) {
-      *nX = nX2 - pCoords->WorldSize.x - nX1;
+      *nX = nX2 - pCoords->nSizeTileX - nX1;
     } else {
-      *nX = nX1 - pCoords2->WorldSize.x - nX2;
+      *nX = nX1 - pCoords2->nSizeTileX - nX2;
     }
 
     nX1 = pCoords->WorldPosition.y;
     nX2 = pCoords2->WorldPosition.y;
     if (nX1 < nX2) {
-      *nY = nX2 - pCoords->WorldSize.y - nX1;
+      *nY = nX2 - pCoords->nSizeTileY - nX1;
     } else {
-      *nY = nX1 - pCoords2->WorldSize.y - nX2;
+      *nY = nX1 - pCoords2->nSizeTileY - nX2;
     }
     if (*nX < nSize && *nY < nSize) {
       return 0;
@@ -660,16 +660,16 @@ BOOL __fastcall IsAdjacentOrOverlapping(D2DrlgCoordsStrc * pDrlgCoords, D2DrlgCo
     int nDistX = 0;
     int nDistY = 0;
     if (pDrlgCoords->WorldPosition.x <= pCoordinatesAndSizeB->WorldPosition.x) {
-      nDistX = pCoordinatesAndSizeB->WorldPosition.x - pDrlgCoords->WorldSize.x - pDrlgCoords->WorldPosition.x;
+      nDistX = pCoordinatesAndSizeB->WorldPosition.x - pDrlgCoords->nSizeTileX - pDrlgCoords->WorldPosition.x;
     }
     if (pDrlgCoords->WorldPosition.x > pCoordinatesAndSizeB->WorldPosition.x) {
-      nDistX = pDrlgCoords->WorldPosition.x - pCoordinatesAndSizeB->WorldSize.x - pCoordinatesAndSizeB->WorldPosition.x;
+      nDistX = pDrlgCoords->WorldPosition.x - pCoordinatesAndSizeB->nSizeTileX - pCoordinatesAndSizeB->WorldPosition.x;
     }
     if (pDrlgCoords->WorldPosition.y <= pCoordinatesAndSizeB->WorldPosition.y) {
-      nDistY = pCoordinatesAndSizeB->WorldPosition.y - pDrlgCoords->WorldSize.y - pDrlgCoords->WorldPosition.y;
+      nDistY = pCoordinatesAndSizeB->WorldPosition.y - pDrlgCoords->nSizeTileY - pDrlgCoords->WorldPosition.y;
     }
     if (pDrlgCoords->WorldPosition.y > pCoordinatesAndSizeB->WorldPosition.y) {
-      nDistY = pDrlgCoords->WorldPosition.y - pCoordinatesAndSizeB->WorldSize.y - pCoordinatesAndSizeB->WorldPosition.y;
+      nDistY = pDrlgCoords->WorldPosition.y - pCoordinatesAndSizeB->nSizeTileY - pCoordinatesAndSizeB->WorldPosition.y;
     }
     if (!nMaxDist) {
       return nDistX <= 0 && nDistY <= 0;
@@ -682,25 +682,25 @@ BOOL __fastcall IsAdjacentOrOverlapping(D2DrlgCoordsStrc * pDrlgCoords, D2DrlgCo
 }
 
 // 1.14d mac: 0014fd90
-BOOL __fastcall IsRoomClearOfOthers(D2DrlgLevelStrc * pLevel, D2RoomExStrc * pRoomEx, D2RoomExStrc * pDrlgRoomEx2, int32_t nDistance) {
-    for (D2RoomExStrc* pRoomExIter = pLevel->pRoomExFirst; pRoomExIter; pRoomExIter = pRoomExIter->pRoomExNext) {
+BOOL __fastcall IsRoomClearOfOthers(DRLG_LEVEL * pLevel, DRLG_ROOM * pRoomEx, DRLG_ROOM * pDrlgRoomEx2, int32_t nDistance) {
+    for (DRLG_ROOM* pRoomExIter = pLevel->ptRoomFirst; pRoomExIter; pRoomExIter = pRoomExIter->pRoomExNext) {
       if (pRoomExIter != pRoomEx && pRoomExIter != pDrlgRoomEx2) {
         int nDistX;
         int nDistY;
         int nPosX1 = pRoomEx->sCoords.WorldPosition.x;
         int nPosX2 = pRoomExIter->sCoords.WorldPosition.x;
         if (nPosX1 < nPosX2) {
-          nDistX = nPosX2 - pRoomEx->sCoords.WorldSize.x - nPosX1;
+          nDistX = nPosX2 - pRoomEx->sCoords.nSizeTileX - nPosX1;
         } else {
-          nDistX = nPosX1 - pRoomExIter->sCoords.WorldSize.x - nPosX2;
+          nDistX = nPosX1 - pRoomExIter->sCoords.nSizeTileX - nPosX2;
         }
 
         int nPosY1 = pRoomEx->sCoords.WorldPosition.y;
         int nPosY2 = pRoomExIter->sCoords.WorldPosition.y;
         if (nPosY1 < nPosY2) {
-          nDistY = nPosY2 - pRoomEx->sCoords.WorldSize.y - nPosY1;
+          nDistY = nPosY2 - pRoomEx->sCoords.nSizeTileY - nPosY1;
         } else {
-          nDistY = nPosY1 - pRoomExIter->sCoords.WorldSize.y - nPosY2;
+          nDistY = nPosY1 - pRoomExIter->sCoords.nSizeTileY - nPosY2;
         }
 
         if (nDistX < nDistance && nDistY < nDistance) {
@@ -712,12 +712,12 @@ BOOL __fastcall IsRoomClearOfOthers(D2DrlgLevelStrc * pLevel, D2RoomExStrc * pRo
     return 1;
 }
 
-// NOTE: Register params: pLevelData (ECX): D2DrlgLevelStrc *, pRoomEx (EDX): D2RoomExStrc *
+// NOTE: Register params: pLevelData (ECX): DRLG_LEVEL *, pRoomEx (EDX): DRLG_ROOM *
 // 1.14d mac: 0014fdf2
-void __fastcall AddRoomExToLevel(D2DrlgLevelStrc * pLevelData, D2RoomExStrc * pRoomEx) {
-    pRoomEx->pRoomExNext = pLevelData->pRoomExFirst;
+void __fastcall AddRoomExToLevel(DRLG_LEVEL * pLevelData, DRLG_ROOM * pRoomEx) {
+    pRoomEx->pRoomExNext = pLevelData->ptRoomFirst;
     pLevelData->nRoomExCount++;
-    pLevelData->pRoomExFirst = pRoomEx;
+    pLevelData->ptRoomFirst = pRoomEx;
 }
 
 // 1.14d mac: 0014fe09
@@ -728,11 +728,11 @@ BOOL __fastcall AreXYInsideCoordinates(D2DrlgCoordsStrc * pDrlgCoords, int32_t n
     }
 
     int nPosY = pDrlgCoords->WorldPosition.y;
-    if ((nY >= nPosY && nX < pDrlgCoords->WorldSize.x + nPosX) == 0) {
+    if ((nY >= nPosY && nX < pDrlgCoords->nSizeTileX + nPosX) == 0) {
       return 0;
     }
 
-    return (uint32_t)(nY < pDrlgCoords->WorldSize.y + nPosY);
+    return (uint32_t)(nY < pDrlgCoords->nSizeTileY + nPosY);
 }
 
 // 1.14d mac: 0014fe3e
@@ -743,11 +743,11 @@ uint32_t __fastcall IsPointInside(D2DrlgCoordsStrc * pDrlgCoords, int32_t nX, in
     }
 
     int nPosY = pDrlgCoords->WorldPosition.y;
-    if ((nY >= nPosY && nX <= pDrlgCoords->WorldSize.x + nPosX) == 0) {
+    if ((nY >= nPosY && nX <= pDrlgCoords->nSizeTileX + nPosX) == 0) {
       return 0;
     }
 
-    return (uint32_t)(nY <= pDrlgCoords->WorldSize.y + nPosY);
+    return (uint32_t)(nY <= pDrlgCoords->nSizeTileY + nPosY);
 }
 
 // Checks if world coordinates (nWorldX, nWorldY) fall within a RoomEx's
@@ -759,7 +759,7 @@ uint32_t __fastcall CheckWorldCoordsInRoomBounds(D2DrlgCoordsStrc * pRoomCoords,
       return 0;
     }
 
-    int nExtent = pRoomCoords->WorldSize.x;
+    int nExtent = pRoomCoords->nSizeTileX;
     if (!(nWorldX < nRoomPosScaled + nExtent * 4 + nExtent)) {
       return 0;
     }
@@ -769,12 +769,12 @@ uint32_t __fastcall CheckWorldCoordsInRoomBounds(D2DrlgCoordsStrc * pRoomCoords,
       return 0;
     }
 
-    nExtent = pRoomCoords->WorldSize.y;
+    nExtent = pRoomCoords->nSizeTileY;
     return (uint32_t)(nWorldY < nRoomPosScaled + nExtent * 4 + nExtent);
 }
 
 // 1.14d mac: 0014fe76
-uint32_t __fastcall CheckLOSDraw(D2RoomExStrc * pRoomEx) {
+uint32_t __fastcall CheckLOSDraw(DRLG_ROOM * pRoomEx) {
     switch (pRoomEx->nPresetType) {
       case 1:
         {
@@ -795,7 +795,7 @@ uint32_t __fastcall CheckLOSDraw(D2RoomExStrc * pRoomEx) {
 // Delegates to HasOutdoorBorderFlag if nPresetType == 1.
 // Caller: DrlgRoomHasOutdoorBorder
 // 1.14d mac: 0014fe9c
-uint32_t __fastcall IsPresetWithOutdoorBorder(D2RoomExStrc * pRoomEx) {
+uint32_t __fastcall IsPresetWithOutdoorBorder(DRLG_ROOM * pRoomEx) {
     uint32_t bHasOutdoorBorder;
     switch (pRoomEx->nPresetType) {
       case 1:
@@ -811,64 +811,64 @@ uint32_t __fastcall IsPresetWithOutdoorBorder(D2RoomExStrc * pRoomEx) {
 }
 
 // 1.14d mac: 0014feb2
-uint32_t __fastcall GetWaypointFlags(D2RoomExStrc * pRoomEx) {
+uint32_t __fastcall GetWaypointFlags(DRLG_ROOM * pRoomEx) {
     return pRoomEx->eRoomExFlags & 0x30000;
 }
 
 // 1.14d mac: 0014fec2
-eD2LevelId __fastcall GetLevelId(D2RoomExStrc * pRoomEx) {
-    return pRoomEx->pLevel->eD2LevelId;
+eD2LevelId __fastcall GetLevelId(DRLG_ROOM * pRoomEx) {
+    return pRoomEx->ptDrlgLevel->eLevelId;
 }
 
 // 1.14d mac: 0014fed3
-eD2LevelId __fastcall GetWarpDestinationLevel(D2RoomExStrc * pRoomEx, eD2LevelId eLevel) {
+eD2LevelId __fastcall GetWarpDestinationLevel(DRLG_ROOM * pRoomEx, eD2LevelId eLevel) {
     int pOrth;
     D2LvlWarpTxt* pRoomExDest;
-    D2RoomStrc* pRoom = GetWarpDestinationRoom(pRoomEx, eLevel, &pOrth, &pRoomExDest);
-    if (!pRoom) {
+    ROOM* pDungeonRoomOther = GetWarpDestinationRoom(pRoomEx, eLevel, &pOrth, &pRoomExDest);
+    if (!pDungeonRoomOther) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x25c);
       exit(-1);
     } else {
-      D2RoomExStrc* pDestRoomEx;
-      pDestRoomEx = DUNGEON::Dungeon::GetRoomExFromRoom(pRoom);
-      if (!pDestRoomEx) {
+      DRLG_ROOM* pRoomOther;
+      pRoomOther = DUNGEON::Dungeon::GetRoomExFromRoom(pDungeonRoomOther);
+      if (!pRoomOther) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x25e);
         exit(-1);
       } else {
-        if (!pDestRoomEx->pLevel) {
+        if (!pRoomOther->ptDrlgLevel) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x25f);
           exit(-1);
         }
 
-        return pDestRoomEx->pLevel->eD2LevelId;
+        return pRoomOther->ptDrlgLevel->eLevelId;
       }
     }
 }
 
 // 1.14d mac: 0014ff89
-eD2LevelId __fastcall GetLevelIdFromPopulatedRoomEx(D2RoomExStrc * pRoomEx) {
-    if (!pRoomEx) {
+eD2LevelId __fastcall GetLevelIdFromPopulatedRoomEx(DRLG_ROOM * pRoom) {
+    if (!pRoom) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x26b);
       exit(-1);
     }
-    if (pRoomEx->eRoomExFlags & 0x800000U) {
-      return LEVEL_None;
+    if (pRoom->eRoomExFlags & 0x800000U) {
+      return LEVEL_ID_NONE;
     }
 
-    return pRoomEx->pLevel->eD2LevelId;
+    return pRoom->ptDrlgLevel->eLevelId;
 }
 
 // 1.14d mac: 0014ffd5 D2Common::Drlg::DrlgRoom::HasWaypoint
-BOOL __fastcall HasWaypoint(D2RoomExStrc * pRoomEx) {
-    if (!pRoomEx) {
+BOOL __fastcall HasWaypoint(DRLG_ROOM * pRoom) {
+    if (!pRoom) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x276);
       exit(-1);
     }
 
-    return (uint32_t)((pRoomEx->eRoomExFlags & 0x30000U) != 0);
+    return (uint32_t)((pRoom->eRoomExFlags & 0x30000U) != 0);
 }
 
-char * __fastcall GetPickedLevelPrestFilePathFromRoomEx(D2RoomExStrc * pRoomEx) {
+char * __fastcall GetPickedLevelPrestFilePathFromRoomEx(DRLG_ROOM * pRoomEx) {
     if (pRoomEx->nPresetType == 2) {
       char* szFilePath;
       szFilePath = Preset::GetPickedFilePathFromRoomEx(pRoomEx);
@@ -878,16 +878,16 @@ char * __fastcall GetPickedLevelPrestFilePathFromRoomEx(D2RoomExStrc * pRoomEx) 
     return "None";
 }
 
-static void sReorderNearRoomList(D2RoomExStrc * * ppRoomList, int nRoomCount) {
+static void sReorderNearRoomList(DRLG_ROOM * * ppRoomList, int nRoomCount) {
     int nIndex;
     int nPassRemaining;
-    D2RoomExStrc* pRoomCurrent;
-    D2RoomExStrc* pRoomNext;
+    DRLG_ROOM* pRoomCurrent;
+    DRLG_ROOM* pRoomNext;
     for (nPassRemaining = nRoomCount - 1; nPassRemaining > 0; nPassRemaining--) {
       for (nIndex = 0; nIndex < nRoomCount - 1; nIndex++) {
         pRoomNext = ppRoomList[nIndex + 1];
         pRoomCurrent = ppRoomList[nIndex];
-        if (pRoomCurrent->sCoords.WorldPosition.x >= pRoomNext->sCoords.WorldSize.x + pRoomNext->sCoords.WorldPosition.x || pRoomCurrent->sCoords.WorldPosition.y >= pRoomNext->sCoords.WorldSize.y + pRoomNext->sCoords.WorldPosition.y) {
+        if (pRoomCurrent->sCoords.WorldPosition.x >= pRoomNext->sCoords.nSizeTileX + pRoomNext->sCoords.WorldPosition.x || pRoomCurrent->sCoords.WorldPosition.y >= pRoomNext->sCoords.nSizeTileY + pRoomNext->sCoords.WorldPosition.y) {
           ppRoomList[nIndex] = pRoomNext;
           ppRoomList[nIndex + 1] = pRoomCurrent;
         }
@@ -895,11 +895,11 @@ static void sReorderNearRoomList(D2RoomExStrc * * ppRoomList, int nRoomCount) {
     }
 }
 
-// Builds the ppDrlgRoomsExNear neighbour list for a single RoomEx. Iterates all rooms in the level and collects those whose world bounding box lies within 6 tiles (X and Y) of pRoomEx. Passes the raw list through ReorderNearRoomList, then allocates server memory for the final pointer array and copies it into pRoomEx->ppDrlgRoomsExNear / nDrlgRoomsExNearCount.
+// Builds the pptVisibleRooms neighbour list for a single RoomEx. Iterates all rooms in the level and collects those whose world bounding box lies within 6 tiles (X and Y) of pRoomEx. Passes the raw list through ReorderNearRoomList, then allocates server memory for the final pointer array and copies it into pRoomEx->pptVisibleRooms / nDrlgRoomsExNearCount.
 // @sourcefile .\DRLG\DrlgRoom.cpp
-static void __stdcall sDefineRoomsNear(D2PoolManagerStrc * pMemory, D2RoomExStrc * pRoomEx) {
-    D2RoomExStrc* apNearRoomExList[30];
-    D2RoomExStrc* pRoomExIter = pRoomEx->pLevel->pRoomExFirst;
+static void __stdcall sDefineRoomsNear(D2PoolManagerStrc * pMemory, DRLG_ROOM * pRoomEx) {
+    DRLG_ROOM* apNearRoomExList[30];
+    DRLG_ROOM* pRoomExIter = pRoomEx->ptDrlgLevel->ptRoomFirst;
     pRoomEx->nDrlgRoomsExNearCount = 0;
     while (pRoomExIter) {
       int nX;
@@ -915,25 +915,25 @@ static void __stdcall sDefineRoomsNear(D2PoolManagerStrc * pMemory, D2RoomExStrc
 
     int nRoomsNear = pRoomEx->nDrlgRoomsExNearCount;
     sReorderNearRoomList(apNearRoomExList, nRoomsNear);
-    pRoomEx->ppDrlgRoomsExNear = (D2RoomExStrc**)D2_ALLOC_POOL_AT(pMemory, nRoomsNear * sizeof(D2RoomExStrc*), ".\\DRLG\\DrlgRoom.cpp", 715);
+    pRoomEx->pptVisibleRooms = (DRLG_ROOM**)D2_ALLOC_POOL_AT(pMemory, nRoomsNear * sizeof(DRLG_ROOM*), ".\\DRLG\\DrlgRoom.cpp", 715);
     for (int i = 0; i < pRoomEx->nDrlgRoomsExNearCount; ++i) {
-      pRoomEx->ppDrlgRoomsExNear[i] = apNearRoomExList[i];
+      pRoomEx->pptVisibleRooms[i] = apNearRoomExList[i];
     }
 }
 
 // 1.14d mac: 0015001a
-int32_t __fastcall GetRoomsNearCount(D2RoomExStrc * pRoomEx) {
+int32_t __fastcall GetRoomsNearCount(DRLG_ROOM * pRoomEx) {
     return pRoomEx->nDrlgRoomsExNearCount;
 }
 
 // 1.14d mac: 00150025
-int32_t __fastcall GetRealRoomsNearCount(D2RoomExStrc * pRoomEx, D2RoomStrc * * ppRoomList) {
+int32_t __fastcall GetRealRoomsNearCount(DRLG_ROOM * pRoomEx, ROOM * * ppRoomList) {
     int32_t iNullFill;
     int nIndex;
     int32_t nRealCount = 0;
     for (nIndex = 0; nIndex < pRoomEx->nDrlgRoomsExNearCount; nIndex++) {
-      D2RoomStrc* pRoom;
-      pRoom = pRoomEx->ppDrlgRoomsExNear[nIndex]->pRoom;
+      ROOM* pRoom;
+      pRoom = pRoomEx->pptVisibleRooms[nIndex]->pRoom;
       if (pRoom) {
         ppRoomList[nRealCount] = pRoom;
         nRealCount++;
@@ -948,8 +948,8 @@ int32_t __fastcall GetRealRoomsNearCount(D2RoomExStrc * pRoomEx, D2RoomStrc * * 
 }
 
 // If this room’s level is not a town, check adjacent RoomEx list; if any neighbor is in a town level, set eRoomExFlags bit 0x800000.
-static void sFlagRoomExBorderingTown(D2RoomExStrc * pRoomEx) {
-    BOOL bIsTownLevel = LevelCheckIfLevelIsTown(pRoomEx->pLevel->eD2LevelId);
+static void sFlagRoomExBorderingTown(DRLG_ROOM * pRoomEx) {
+    BOOL bIsTownLevel = LevelCheckIfLevelIsTown(pRoomEx->ptDrlgLevel->eLevelId);
     if (bIsTownLevel) {
       return;
     }
@@ -960,7 +960,7 @@ static void sFlagRoomExBorderingTown(D2RoomExStrc * pRoomEx) {
     }
 
     while (true) {
-      bIsTownLevel = LevelCheckIfLevelIsTown(pRoomEx->ppDrlgRoomsExNear[nIndex]->pLevel->eD2LevelId);
+      bIsTownLevel = LevelCheckIfLevelIsTown(pRoomEx->pptVisibleRooms[nIndex]->ptDrlgLevel->eLevelId);
       if (bIsTownLevel) {
         break;
       }
@@ -976,29 +976,29 @@ static void sFlagRoomExBorderingTown(D2RoomExStrc * pRoomEx) {
     pRoomEx->eRoomExFlags |= 0x800000;
 }
 
-// Grows pDrlgRoomEx->ppDrlgRoomsExNear by 1, appends pRoom, and reorders the near-room list. Halts on realloc failure.
+// Grows pDrlgRoomEx->pptVisibleRooms by 1, appends pRoom, and reorders the near-room list. Halts on realloc failure.
 // @sourcefile .\DRLG\DrlgRoom.cpp
 // 1.14d mac: 00150750
-static void __stdcall sResizeArrayAndAddNewNearRoom(D2RoomExStrc * pDrlgRoomEx, D2PoolManagerStrc * pMemory, D2RoomExStrc * pRoom) {
+static void __stdcall sResizeArrayAndAddNewNearRoom(DRLG_ROOM * pDrlgRoomEx, D2PoolManagerStrc * pMemory, DRLG_ROOM * pRoom) {
     pDrlgRoomEx->nDrlgRoomsExNearCount++;
-    D2RoomExStrc** ppNewNearRooms = (D2RoomExStrc**)D2_REALLOC_POOL_AT(pMemory, pDrlgRoomEx->ppDrlgRoomsExNear, pDrlgRoomEx->nDrlgRoomsExNearCount * sizeof(D2RoomExStrc*), ".\\DRLG\\DrlgRoom.cpp", 0x314);
-    pDrlgRoomEx->ppDrlgRoomsExNear = ppNewNearRooms;
+    DRLG_ROOM** ppNewNearRooms = (DRLG_ROOM**)D2_REALLOC_POOL_AT(pMemory, pDrlgRoomEx->pptVisibleRooms, pDrlgRoomEx->nDrlgRoomsExNearCount * sizeof(DRLG_ROOM*), ".\\DRLG\\DrlgRoom.cpp", 0x314);
+    pDrlgRoomEx->pptVisibleRooms = ppNewNearRooms;
     if (!ppNewNearRooms) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x315);
       exit(-1);
     }
 
     ppNewNearRooms[pDrlgRoomEx->nDrlgRoomsExNearCount - 1] = pRoom;
-    sReorderNearRoomList(pDrlgRoomEx->ppDrlgRoomsExNear, pDrlgRoomEx->nDrlgRoomsExNearCount);
+    sReorderNearRoomList(pDrlgRoomEx->pptVisibleRooms, pDrlgRoomEx->nDrlgRoomsExNearCount);
 }
 
 // Allocates a tile-grid link for pSrcRoomEx that points to pLinkedRoomEx. Stores warp id for visSlot via GetWarpsIdIfExistsAndInit, then prepends the new tile grid entry.
 // @sourcefile .\DRLG\DrlgRoom.cpp
-static void __stdcall sAllocRoomTile(D2RoomExStrc * pLinkedRoomEx, uint8_t visSlot, D2RoomExStrc * pSrcRoomEx) {
-    D2DrlgRoomExRoomTileNodeStrc* pTileGrid = D2_NEW_POOL_AT(pSrcRoomEx->pLevel->pDrlg->pMemoryPool, D2DrlgRoomExRoomTileNodeStrc, ".\\DRLG\\DrlgRoom.cpp", 0x322);
+static void __stdcall sAllocRoomTile(DRLG_ROOM * pLinkedRoomEx, uint8_t visSlot, DRLG_ROOM * pSrcRoomEx) {
+    D2DrlgRoomExRoomTileNodeStrc* pTileGrid = D2_NEW_POOL_AT(pSrcRoomEx->ptDrlgLevel->ptDrlg->pMemoryPool, D2DrlgRoomExRoomTileNodeStrc, ".\\DRLG\\DrlgRoom.cpp", 0x322);
     memset(pTileGrid, 0, sizeof(*pTileGrid));
     pTileGrid->pRoomEx = pLinkedRoomEx;
-    D2LvlWarpTxt* pLvlWarpTxt = GetWarpsIdIfExistsAndInit(pSrcRoomEx->pLevel, visSlot, 0x62);
+    D2LvlWarpTxt* pLvlWarpTxt = GetWarpsIdIfExistsAndInit(pSrcRoomEx->ptDrlgLevel, visSlot, 0x62);
     pTileGrid->pLvlWarpTxt = pLvlWarpTxt;
     pTileGrid->bEnabled = 1;
     pTileGrid->pRoomTileNext = pSrcRoomEx->pRoomTileNodes;
@@ -1007,7 +1007,7 @@ static void __stdcall sAllocRoomTile(D2RoomExStrc * pLinkedRoomEx, uint8_t visSl
 
 // Searches dst level rooms for a matching warp flag bit (dstVisSlot+4). If warpDestLevel is valid, immediately link rooms and allocate a room tile. Otherwise, link only if room bounding boxes are within 6 tiles in X/Y. Returns 1 if link added, else 0.
 // 1.14d mac: 00150620
-static BOOL __stdcall sLinkNearRoomByDirection(uint8_t dstVisSlot, D2RoomExStrc * pRoomEx, D2PoolManagerStrc * pMemory, uint8_t srcVisSlot, int32_t warpDestLevel, D2RoomExStrc * pDstRoomExIter) {
+static BOOL __stdcall sLinkNearRoomByDirection(uint8_t dstVisSlot, DRLG_ROOM * pRoomEx, D2PoolManagerStrc * pMemory, uint8_t srcVisSlot, int32_t warpDestLevel, DRLG_ROOM * pDstRoomExIter) {
     int nGapX;
     int nGapY;
     int nDstRoomY;
@@ -1022,14 +1022,14 @@ static BOOL __stdcall sLinkNearRoomByDirection(uint8_t dstVisSlot, D2RoomExStrc 
         }
 
         if (pRoomEx->sCoords.WorldPosition.x < pDstRoomExIter->sCoords.WorldPosition.x) {
-          nGapX = pDstRoomExIter->sCoords.WorldPosition.x - pRoomEx->sCoords.WorldSize.x - pRoomEx->sCoords.WorldPosition.x;
+          nGapX = pDstRoomExIter->sCoords.WorldPosition.x - pRoomEx->sCoords.nSizeTileX - pRoomEx->sCoords.WorldPosition.x;
         } else {
-          nGapX = pRoomEx->sCoords.WorldPosition.x - pDstRoomExIter->sCoords.WorldSize.x - pDstRoomExIter->sCoords.WorldPosition.x;
+          nGapX = pRoomEx->sCoords.WorldPosition.x - pDstRoomExIter->sCoords.nSizeTileX - pDstRoomExIter->sCoords.WorldPosition.x;
         }
         if (pRoomEx->sCoords.WorldPosition.y < pDstRoomExIter->sCoords.WorldPosition.y) {
-          nGapY = pDstRoomExIter->sCoords.WorldPosition.y - pRoomEx->sCoords.WorldSize.y - pRoomEx->sCoords.WorldPosition.y;
+          nGapY = pDstRoomExIter->sCoords.WorldPosition.y - pRoomEx->sCoords.nSizeTileY - pRoomEx->sCoords.WorldPosition.y;
         } else {
-          nGapY = pRoomEx->sCoords.WorldPosition.y - pDstRoomExIter->sCoords.WorldSize.y - pDstRoomExIter->sCoords.WorldPosition.y;
+          nGapY = pRoomEx->sCoords.WorldPosition.y - pDstRoomExIter->sCoords.nSizeTileY - pDstRoomExIter->sCoords.WorldPosition.y;
         }
         if (nGapX < 6 && nGapY < 6) {
           sResizeArrayAndAddNewNearRoom(pRoomEx, pMemory, pDstRoomExIter);
@@ -1044,7 +1044,7 @@ static BOOL __stdcall sLinkNearRoomByDirection(uint8_t dstVisSlot, D2RoomExStrc 
 // Allocates a D2PresetUnitStrc, initializes fields, and optionally links it into pRoomEx->pPresetUnit list.
 // @sourcefile .\DRLG\DrlgRoom.cpp
 // 1.14d mac: 00150410
-D2PresetUnitStrc * __fastcall AllocPresetUnit(D2RoomExStrc * pRoomEx, D2PoolManagerStrc * pMemory, eD2UnitType eUnitType, int32_t nMonStatsId, BOOL bUseMonStatsMaybe, int32_t nPosX, int32_t nPosY) {
+D2PresetUnitStrc * __fastcall AllocPresetUnit(DRLG_ROOM * pRoomEx, D2PoolManagerStrc * pMemory, UNIT_TYPE eUnitType, int32_t nMonStatsId, BOOL bUseMonStatsMaybe, int32_t nPosX, int32_t nPosY) {
     D2PresetUnitStrc* pPresetUnit = D2_NEW_POOL_AT(pMemory, D2PresetUnitStrc, ".\\DRLG\\DrlgRoom.cpp", 0x3b6);
     memset(pPresetUnit, 0, sizeof(*pPresetUnit));
     pPresetUnit->eType = eUnitType;
@@ -1062,7 +1062,7 @@ D2PresetUnitStrc * __fastcall AllocPresetUnit(D2RoomExStrc * pRoomEx, D2PoolMana
     return pPresetUnit;
 }
 
-D2PresetUnitStrc * __fastcall GetPresetUnits(D2RoomExStrc * pRoomEx) {
+D2PresetUnitStrc * __fastcall GetPresetUnits(DRLG_ROOM * pRoomEx) {
     uint32_t dwRoomExFlags = pRoomEx->eRoomExFlags;
     if (dwRoomExFlags & 0x40000) {
       return pRoomEx->pPresetUnit;
@@ -1076,26 +1076,26 @@ D2PresetUnitStrc * __fastcall GetPresetUnits(D2RoomExStrc * pRoomEx) {
 }
 
 // 1.14d mac: 001504c3 D2Common::Drlg::DrlgRoom::SetRoom
-void __fastcall SetRoom(D2RoomExStrc * pRoomEx, D2RoomStrc * pRoom) {
+void __fastcall SetRoom(DRLG_ROOM * pRoomEx, ROOM * pRoom) {
     pRoomEx->pRoom = pRoom;
 }
 
-void __fastcall GetRGBIntensityFromRoomEx(D2RoomExStrc * pRoomEx, char * nIntensity, char * nRed, char * nGreen, char * nBlue) {
-    D2LevelDefsTxt* pLevelDefs = DATATBLS::LvlTbls::LevelDefsGetLine(pRoomEx->pLevel->eD2LevelId);
+void __fastcall GetRGBIntensityFromRoomEx(DRLG_ROOM * pRoomEx, char * nIntensity, char * nRed, char * nGreen, char * nBlue) {
+    D2LevelDefsTxt* pLevelDefs = DATATBLS::LvlTbls::LevelDefsGetLine(pRoomEx->ptDrlgLevel->eLevelId);
     *nIntensity = pLevelDefs->ColorInfo.Intensity;
     *nRed = pLevelDefs->ColorInfo.Red;
     *nGreen = pLevelDefs->ColorInfo.Green;
     *nBlue = pLevelDefs->ColorInfo.Blue;
 }
 
-int __fastcall GetDrlgTypeFromRoomEx(D2RoomExStrc * pRoomEx) {
-    D2LevelDefsTxt* pLevelDefsTxt = DATATBLS::LvlTbls::LevelDefsGetLine(pRoomEx->pLevel->eD2LevelId);
+int __fastcall GetDrlgTypeFromRoomEx(DRLG_ROOM * pRoomEx) {
+    D2LevelDefsTxt* pLevelDefsTxt = DATATBLS::LvlTbls::LevelDefsGetLine(pRoomEx->ptDrlgLevel->eLevelId);
     return pLevelDefsTxt->DrlgType;
 }
 
 // Retrieves the Vis array from the level definitions for the given level ID. Returns pointer to 8-entry vis array.
 // 1.14d mac: 0015051e
-int * __fastcall GetVisArrayFromLevelId(D2DrlgStrc * pDrlg, eD2LevelId eLevelId) {
+int * __fastcall GetVisArrayFromLevelId(DRLG * pDrlg, eD2LevelId eLevelId) {
     D2LevelDefsTxt* pLevelDefs;
     D2DrlgActWarpsInfoStrc* pWarpsInfo = pDrlg->pWarpsInfo;
     while (true) {
@@ -1103,10 +1103,10 @@ int * __fastcall GetVisArrayFromLevelId(D2DrlgStrc * pDrlg, eD2LevelId eLevelId)
         pLevelDefs = DATATBLS::LvlTbls::LevelDefsGetLine(eLevelId);
         return pLevelDefs->Vis;
       }
-      if (pWarpsInfo->nLevelId == LEVEL_None) {
+      if (pWarpsInfo->eLevelId == LEVEL_ID_NONE) {
         break;
       }
-      if (eLevelId == pWarpsInfo->nLevelId) {
+      if (eLevelId == pWarpsInfo->eLevelId) {
         return (int*)pWarpsInfo->nTargetArea;
       }
 
@@ -1117,20 +1117,20 @@ int * __fastcall GetVisArrayFromLevelId(D2DrlgStrc * pDrlg, eD2LevelId eLevelId)
     exit(-1);
 }
 
-void __fastcall GetVisArrayFromLevel(D2DrlgLevelStrc * pLevel) {
-    GetVisArrayFromLevelId(pLevel->pDrlg, pLevel->eD2LevelId);
+void __fastcall GetVisArrayFromLevel(DRLG_LEVEL * pLevel) {
+    GetVisArrayFromLevelId(pLevel->ptDrlg, pLevel->eLevelId);
 }
 
-D2DrlgStrc * __fastcall GetDrlgFromRoomEx(D2RoomExStrc * pRoomEx) {
-    D2DrlgStrc* pDrlg;
-    if (!pRoomEx) {
+DRLG * __fastcall GetDrlgFromRoomEx(DRLG_ROOM * pRoom) {
+    DRLG* pDrlg;
+    if (!pRoom) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x42b);
       exit(-1);
-    } else if (!pRoomEx->pLevel) {
+    } else if (!pRoom->ptDrlgLevel) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x42c);
       exit(-1);
     } else {
-      pDrlg = pRoomEx->pLevel->pDrlg;
+      pDrlg = pRoom->ptDrlgLevel->ptDrlg;
       if (!pDrlg) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x42d);
         exit(-1);
@@ -1140,16 +1140,16 @@ D2DrlgStrc * __fastcall GetDrlgFromRoomEx(D2RoomExStrc * pRoomEx) {
     }
 }
 
-// Fully tears down a D2RoomExStrc: frees tile data, nearby-room pointer array, outdoor or preset area data (by nPresetType), all preset units, all orth links (bidirectionally removing cross-references for type-1 orths), detaches the room from the level's linked list (decrementing nRoomExCount), frees room tiles and coord list, then frees the RoomEx struct itself from the pool.
+// Fully tears down a DRLG_ROOM: frees tile data, nearby-room pointer array, outdoor or preset area data (by nPresetType), all preset units, all orth links (bidirectionally removing cross-references for type-1 orths), detaches the room from the level's linked list (decrementing nRoomExCount), frees room tiles and coord list, then frees the RoomEx struct itself from the pool.
 // @sourcefile .\DRLG\DrlgRoom.cpp
 // 1.14d mac: 0014f879
-void __fastcall FreeDrlgRoomEx2(D2RoomExStrc * pRoomEx) {
-    D2PoolManagerStrc* pMemory = pRoomEx->pLevel->pDrlg->pMemoryPool;
+void __fastcall FreeDrlgRoomEx2(DRLG_ROOM * pRoomEx) {
+    D2PoolManagerStrc* pMemory = pRoomEx->ptDrlgLevel->ptDrlg->pMemoryPool;
     FreeDrlgRoomTile(pMemory, pRoomEx);
-    if (pRoomEx->ppDrlgRoomsExNear) {
-      D2_FREE_POOL_AT(pMemory, pRoomEx->ppDrlgRoomsExNear, ".\\DRLG\\DrlgRoom.cpp", 105);
+    if (pRoomEx->pptVisibleRooms) {
+      D2_FREE_POOL_AT(pMemory, pRoomEx->pptVisibleRooms, ".\\DRLG\\DrlgRoom.cpp", 105);
       pRoomEx->nDrlgRoomsExNearCount = 0;
-      pRoomEx->ppDrlgRoomsExNear = 0;
+      pRoomEx->pptVisibleRooms = 0;
     }
 
     switch (pRoomEx->nPresetType) {
@@ -1173,17 +1173,17 @@ void __fastcall FreeDrlgRoomEx2(D2RoomExStrc * pRoomEx) {
       D2DrlgOrthStrc* pCurrent = pOrth;
       pOrth = pOrth->pNext;
       if (pCurrent->nType == 1) {
-        D2RoomExStrc* pLinkedRoomEx = pCurrent->pLink.pRoomEx;
+        DRLG_ROOM* pLinkedRoomEx = pCurrent->pLink.pRoomEx;
         FreeOrthToRoomEx(pMemory, pRoomEx, pLinkedRoomEx);
         FreeOrthToRoomEx(pMemory, pLinkedRoomEx, pRoomEx);
       }
     }
 
     FreeRoomData(pMemory, pRoomEx->pOrth);
-    D2DrlgLevelStrc* pLevel = pRoomEx->pLevel;
-    D2RoomExStrc* pRoomExSearch = pLevel->pRoomExFirst;
+    DRLG_LEVEL* pLevel = pRoomEx->ptDrlgLevel;
+    DRLG_ROOM* pRoomExSearch = pLevel->ptRoomFirst;
     if (pRoomExSearch == pRoomEx) {
-      pLevel->pRoomExFirst = pRoomEx->pRoomExNext;
+      pLevel->ptRoomFirst = pRoomEx->pRoomExNext;
       --pLevel->nRoomExCount;
     } else {
       while (pRoomExSearch->pRoomExNext) {
@@ -1202,28 +1202,28 @@ void __fastcall FreeDrlgRoomEx2(D2RoomExStrc * pRoomEx) {
     D2_FREE_POOL_AT(pMemory, pRoomEx, ".\\DRLG\\DrlgRoom.cpp", 174);
 }
 
-// Links a RoomEx across levels using the vis arrays. For srcVisSlot (0..7), computes dst level id and ensures dst level is initialized. If a warp destination exists, align by matching the Nth occurrence of dst in src vis array with the Nth occurrence of src in dst vis array, then link via sLinkNearRoomByDirection. Fallback: scan dst vis array for src and link first match.
-static void __stdcall LinkNearRoomsByVis(D2PoolManagerStrc * pMemory, D2RoomExStrc * pRoomEx, uint8_t srcVisSlot) {
-    if (!pRoomEx || srcVisSlot >= 8) {
+// Links a RoomEx across levels using the vis arrays. For bExit1 (0..7), computes dst level id and ensures dst level is initialized. If a warp destination exists, align by matching the Nth occurrence of dst in src vis array with the Nth occurrence of src in dst vis array, then link via sLinkNearRoomByDirection. Fallback: scan dst vis array for src and link first match.
+static void __stdcall LinkNearRoomsByVis(D2PoolManagerStrc * pMemory, DRLG_ROOM * pRoom1, uint8_t bExit1) {
+    if (!pRoom1 || bExit1 >= LEVEL_VIS_MAX) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x350);
       exit(-1);
     }
 
-    D2DrlgLevelStrc* pSrcLevel = pRoomEx->pLevel;
-    eD2LevelId srcLevelId = pSrcLevel->eD2LevelId;
-    int* pSrcVisArray = GetVisArrayFromLevelId(pSrcLevel->pDrlg, srcLevelId);
-    eD2LevelId dstLevelId = (eD2LevelId)pSrcVisArray[srcVisSlot];
-    D2DrlgLevelStrc* pDstLevel = GetLevelAndAlloc(pSrcLevel->pDrlg, dstLevelId);
-    int* pDstVisArray = GetVisArrayFromLevelId(pSrcLevel->pDrlg, dstLevelId);
-    int warpDestLevel = DrlgWarp::GetWarpDestinationFromArray(pSrcLevel, srcVisSlot);
-    if (!pDstLevel->pRoomExFirst) {
+    DRLG_LEVEL* pSrcLevel = pRoom1->ptDrlgLevel;
+    eD2LevelId srcLevelId = pSrcLevel->eLevelId;
+    int* pSrcVisArray = GetVisArrayFromLevelId(pSrcLevel->ptDrlg, srcLevelId);
+    eD2LevelId dstLevelId = (eD2LevelId)pSrcVisArray[bExit1];
+    DRLG_LEVEL* pDstLevel = GetLevelAndAlloc(pSrcLevel->ptDrlg, dstLevelId);
+    int* pDstVisArray = GetVisArrayFromLevelId(pSrcLevel->ptDrlg, dstLevelId);
+    int warpDestLevel = DrlgWarp::GetWarpDestinationFromArray(pSrcLevel, bExit1);
+    if (!pDstLevel->ptRoomFirst) {
       D2Common::Drlg::InitLevel(pDstLevel);
     }
 
     if (warpDestLevel != -1) {
       int nSrcOccurrences = 0;
       int nDstOccurrences = 0;
-      for (uint8_t nSlot = 0; nSlot < srcVisSlot; ++nSlot) {
+      for (uint8_t nSlot = 0; nSlot < bExit1; ++nSlot) {
         if (pSrcVisArray[nSlot] == dstLevelId) {
           ++nSrcOccurrences;
         }
@@ -1232,7 +1232,7 @@ static void __stdcall LinkNearRoomsByVis(D2PoolManagerStrc * pMemory, D2RoomExSt
       for (uint8_t nSlot = 0; nSlot < 8; ++nSlot) {
         if (pDstVisArray[nSlot] == srcLevelId) {
           if (nSrcOccurrences == nDstOccurrences) {
-            if (sLinkNearRoomByDirection(nSlot, pRoomEx, pMemory, srcVisSlot, warpDestLevel, pDstLevel->pRoomExFirst)) {
+            if (sLinkNearRoomByDirection(nSlot, pRoom1, pMemory, bExit1, warpDestLevel, pDstLevel->ptRoomFirst)) {
               return;
             }
             break;
@@ -1244,7 +1244,7 @@ static void __stdcall LinkNearRoomsByVis(D2PoolManagerStrc * pMemory, D2RoomExSt
     }
 
     for (uint8_t nSlot = 0; nSlot < 8; ++nSlot) {
-      if (pDstVisArray[nSlot] == srcLevelId && sLinkNearRoomByDirection(nSlot, pRoomEx, pMemory, srcVisSlot, warpDestLevel, pDstLevel->pRoomExFirst)) {
+      if (pDstVisArray[nSlot] == srcLevelId && sLinkNearRoomByDirection(nSlot, pRoom1, pMemory, bExit1, warpDestLevel, pDstLevel->ptRoomFirst)) {
         return;
       }
     }
@@ -1252,7 +1252,7 @@ static void __stdcall LinkNearRoomsByVis(D2PoolManagerStrc * pMemory, D2RoomExSt
 
 // Defines near rooms, then for each vis flag bit (0x10..0x800) links rooms across levels via LinkNearRoomsByVis unless in level 0x85. Finally sets town-related flag based on near rooms.
 // 1.14d mac: 00150081
-void __fastcall InitNearRoomsAndVisTiles(D2PoolManagerStrc * pMemory, D2RoomExStrc * pRoomEx) {
+void __fastcall InitNearRoomsAndVisTiles(D2PoolManagerStrc * pMemory, DRLG_ROOM * pRoomEx) {
     uint8_t visSlot;
     sDefineRoomsNear(pMemory, pRoomEx);
     if (pRoomEx->eRoomExFlags & 0xff0U) {
@@ -1260,7 +1260,7 @@ void __fastcall InitNearRoomsAndVisTiles(D2PoolManagerStrc * pMemory, D2RoomExSt
       dwVisFlagMask = 0x10;
       visSlot = 0;
       do {
-        if (pRoomEx->eRoomExFlags & dwVisFlagMask && pRoomEx->pLevel->eD2LevelId != 0x85) {
+        if (pRoomEx->eRoomExFlags & dwVisFlagMask && pRoomEx->ptDrlgLevel->eLevelId != 0x85) {
           LinkNearRoomsByVis(pMemory, pRoomEx, visSlot);
         }
 
@@ -1272,6 +1272,6 @@ void __fastcall InitNearRoomsAndVisTiles(D2PoolManagerStrc * pMemory, D2RoomExSt
     sFlagRoomExBorderingTown(pRoomEx);
 }
 
-static void * keep_0066ac30 = (0 ? (InitAndGetRoomInline(*(D2RoomExStrc * *)0), (void *)0) : (void *)0);
+static void * keep_0066ac30 = (0 ? (InitAndGetRoomInline(*(DRLG_ROOM * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Common::Drlg::DrlgRoom

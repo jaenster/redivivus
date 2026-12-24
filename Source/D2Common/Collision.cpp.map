@@ -18,8 +18,8 @@
         "DrlgRoomGetAdjacentRoomsList"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2RoomStrc *",
+        "ROOM",
+        "ROOM *",
         "int32_t",
         "uint32_t"
       ],
@@ -56,8 +56,8 @@
         "GetUnitSizeX"
       ],
       "usedTypes": [
-        "D2UnitStrc",
-        "eD2UnitType",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -90,8 +90,8 @@
         "GetUnitSizeX"
       ],
       "usedTypes": [
-        "D2UnitStrc",
-        "eD2UnitType",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "37587cd0",
@@ -122,8 +122,8 @@
         "GetYPos"
       ],
       "usedTypes": [
-        "D2UnitStrc",
-        "eD2UnitType",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "4698f3a3",
@@ -158,8 +158,8 @@
         "GetYPos"
       ],
       "usedTypes": [
-        "D2UnitStrc",
-        "eD2UnitType",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -195,7 +195,7 @@
       ],
       "usedTypes": [
         "D2DrlgRoomCoordsStrc",
-        "D2RoomStrc",
+        "ROOM",
         "int32_t"
       ],
       "dh": "e398c4a6",
@@ -240,10 +240,10 @@
         "GetYPos"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2RoomStrc *",
-        "D2UnitStrc",
-        "eD2UnitType",
+        "ROOM",
+        "ROOM *",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t",
         "pfnUnitProximityTest"
       ],
@@ -282,9 +282,9 @@
         "GetYPos"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2UnitStrc",
-        "eD2UnitType",
+        "ROOM",
+        "UNIT",
+        "UNIT_TYPE",
         "fpMissileSrvDoFuncData",
         "int32_t"
       ],

@@ -21,8 +21,19 @@ struct D2GfxHelperStrc;
 extern int RENDERER_nWindowWidth;
 extern int RENDERER_nWindowHeight;
 extern ::D2GfxHelperStrc * D2GfxRendereInitFunctionsStrc;
+#ifndef D2_DEFINED_D2GfxSystemStrc
+#define D2_DEFINED_D2GfxSystemStrc
+struct D2GfxSystemStrc {
+    HINSTANCE hInstance;
+    WNDPROC pfnWndProc;
+    eD2RendererMode eDispType;
+    BOOL bWindowed;
+    uint32_t nResolutionMode;
+    HWND hWnd;
+};
+#endif // D2_DEFINED_D2GfxSystemStrc
 namespace D2gfx::D2GFX {
-extern eD2RendererMode eRendererMode;
+extern D2GfxSystemStrc gtGfxSystem;
 } // namespace D2gfx::D2GFX
 
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2gfx)

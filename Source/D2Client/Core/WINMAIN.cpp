@@ -44,11 +44,11 @@ typedef int32_t (__fastcall *fnAppModeRun)(D2IniConfigStrc * pD2IniConfig);
 #endif
 #ifndef RECON_FPTD_pfnSCmdUnknownArgCallback
 #define RECON_FPTD_pfnSCmdUnknownArgCallback
-typedef int (__stdcall *pfnSCmdUnknownArgCallback)(char * szArg);
+typedef int (__stdcall *SCMDEXTRACALLBACK)(char * szArg);
 #endif
 #ifndef RECON_FPTD_pfnSCmdErrorCallback
 #define RECON_FPTD_pfnSCmdErrorCallback
-typedef int32_t (__stdcall *pfnSCmdErrorCallback)(uint32_t * pErrorInfo);
+typedef int32_t (__stdcall *SCMDERRORCALLBACK)(uint32_t * pErrorInfo);
 #endif
 #ifndef RECON_FPTD_WndProcB
 #define RECON_FPTD_WndProcB
@@ -112,31 +112,31 @@ static ARGLIST gaClientCmdLineArgs[8] = {
 static BOOL gbQuitGame = 0x1; D2_STATIC_GUARD(gbQuitGame, "gbQuitGame");
 static eD2ClientAppMode gClientAppModeQueue[5] = {}; D2_STATIC_GUARD(gClientAppModeQueue, "gClientAppModeQueue");
 static uint32_t gnClientAppModeQueueState = 0; D2_STATIC_GUARD(gnClientAppModeQueueState, "gnClientAppModeQueueState");
-static int gClientAppModeQueueCounter = 0; D2_STATIC_GUARD(gClientAppModeQueueCounter, "gClientAppModeQueueCounter");
+static int sgnLastAppmode = 0; D2_STATIC_GUARD(sgnLastAppmode, "sgnLastAppmode");
 static LPCSTR gpszCmdLineCaptionStr = 0; D2_STATIC_GUARD(gpszCmdLineCaptionStr, "gpszCmdLineCaptionStr");
 
 namespace D2Client::ClientModeInGame {
 
 // 1.14d mac: 0005dab3
 void __fastcall ClientAppModeQueue(eD2ClientAppMode eAppMode) {
-    if (gClientAppModeQueueCounter >= 5) {
+    if (sgnLastAppmode >= 5) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xaa);
       exit(-1);
     }
 
-    gClientAppModeQueue[gClientAppModeQueueCounter] = eAppMode;
-    gClientAppModeQueueCounter++;
+    gClientAppModeQueue[sgnLastAppmode] = eAppMode;
+    sgnLastAppmode++;
 }
 
 // 1.14d mac: 0005db09
 eD2ClientAppMode __stdcall GetCurrentAppMode() {
-    if (!gClientAppModeQueueCounter) {
+    if (!sgnLastAppmode) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb4);
       exit(-1);
     }
 
     eD2ClientAppMode eAppMode = gClientAppModeQueue[0];
-    gClientAppModeQueueCounter--;
+    sgnLastAppmode--;
     gClientAppModeQueue[0] = gClientAppModeQueue[1];
     gClientAppModeQueue[1] = gClientAppModeQueue[2];
     gClientAppModeQueue[2] = gClientAppModeQueue[3];
@@ -214,11 +214,11 @@ void __stdcall CmdLineCallbackShowHelp(uint32_t * pnErrorCode) {
 // @provenance 1.14d asm 0044b5e0; the help text in CmdLineSetAppMode lists -set as "Set new default command line string".
 // 1.14d mac: 0005e109
 BOOL __stdcall CmdLineSaveDefaultCommandLine(CMDPARAMS * pParams, char * szCmdLine) {
-    int32_t bSaved = Storm::Source::SReg::SRegSaveString("Diablo II", "Default Command Line", 0, pParams->uValue.szStringValue);
+    int32_t bSaved = Storm::Source::SReg::SRegSaveString("Diablo II", "Default Command Line", 0, pParams->uValue.stringvalue);
     return bSaved;
 }
 
-// App-mode command-line callback: matches the option's string value case-insensitively against gaClientModeHandlerTable and sets gdwAppMode on a hit (returns TRUE). Otherwise, once, shows the command-line help box (skipped for user name "rseis") and returns FALSE.
+// App-mode command-line callback: matches the option's string value case-insensitively against gaClientModeHandlerTable and sets gnAppMode on a hit (returns TRUE). Otherwise, once, shows the command-line help box (skipped for user name "rseis") and returns FALSE.
 // @provenance 1.14d asm 0044b600.
 // 1.14d mac: 0005e144
 BOOL __stdcall CmdLineSetAppMode(CMDPARAMS * pParams, char * szCmdLine) {
@@ -231,9 +231,9 @@ BOOL __stdcall CmdLineSetAppMode(CMDPARAMS * pParams, char * szCmdLine) {
     eD2ClientAppMode eAppMode = 0;
     do {
       if (gaClientModeHandlerTable[eAppMode]) {
-        nNameCmp = _stricmp(gaClientModeHandlerTable[eAppMode], pEntry->uValue.szStringValue);
+        nNameCmp = _stricmp(gaClientModeHandlerTable[eAppMode], pEntry->uValue.stringvalue);
         if (!nNameCmp) {
-          gdwAppMode = eAppMode;
+          gnAppMode = eAppMode;
           return 1;
         }
       }
@@ -255,7 +255,7 @@ BOOL __stdcall CmdLineSetAppMode(CMDPARAMS * pParams, char * szCmdLine) {
     return 0;
 }
 
-// LoadDataForGameAndSetupServer: registers cmdline options, loads core data, parses default command line from registry, ensures Save::szSaveCharacterName (username or "noname").
+// LoadDataForGameAndSetupServer: registers cmdline options, loads core data, parses default command line from registry, ensures Save::gszPlrName (username or "noname").
 BOOL __stdcall LoadDataForGameAndInitServer(D2IniConfigStrc * D2IniData) {
     // Static local variables (originally global data)
     static fnCmdLineOptionInit gCmdLineOptionTable[1] = { &D2Client::GAME::Game::RegisterCmdLineLngOption }; D2_STATIC_GUARD(gCmdLineOptionTable, "D2Client::ClientModeInGame::LoadDataForGameAndInitServer::gCmdLineOptionTable");
@@ -280,20 +280,20 @@ BOOL __stdcall LoadDataForGameAndInitServer(D2IniConfigStrc * D2IniData) {
 
     int32_t bRegReadOk = Storm::Source::SReg::SRegLoadString("Diablo II", "Default Command Line", 0, defaultCmdLine, sizeof(defaultCmdLine));
     if (bRegReadOk) {
-      Storm::Source::SCmdProcess(defaultCmdLine, 0, (pfnSCmdUnknownArgCallback)CmdLineShowHelpCallback, (pfnSCmdErrorCallback)CmdLineCallbackShowHelp);
+      Storm::Source::SCmdProcess(defaultCmdLine, 0, (SCMDEXTRACALLBACK)CmdLineShowHelpCallback, (SCMDERRORCALLBACK)CmdLineCallbackShowHelp);
     }
 
     D2IniData = (D2IniConfigStrc*)0xf;
-    /* LPDWORD pcbBuffer for GetUserNameA */ /* LPSTR lpBuffer for GetUserNameA */ if (D2Game::Save::szSaveCharacterName[0] != '\0') {
+    /* LPDWORD pcbBuffer for GetUserNameA */ /* LPSTR lpBuffer for GetUserNameA */ if (D2Game::Save::gszPlrName[0] != '\0') {
       return 1;
     }
 
-    gotUserName = GetUserNameA(D2Game::Save::szSaveCharacterName, (LPDWORD)&D2IniData);
+    gotUserName = GetUserNameA(D2Game::Save::gszPlrName, (LPDWORD)&D2IniData);
     if (gotUserName) {
       return 1;
     }
 
-    wsprintfA(D2Game::Save::szSaveCharacterName, "%s", "noname");
+    wsprintfA(D2Game::Save::gszPlrName, "%s", "noname");
     return 1;
 }
 
@@ -413,19 +413,19 @@ int32_t __stdcall AppModeClientReturnAppMode(HMODULE hModule, D2IniConfigStrc * 
 
     D2Lang::StrTable::strtable::TablesGetLangAbbreviation((char*)&pIniDataSlot, 0);
     D2Common::DATATBLS::DataTbls::InitTxtFiles(D2Win::Src::D2WinArchive::GetMemoryPool(), 0, pIniData->nGAMETYPE == GAMETYPE_OBNET_HOST);
-    gdwAppMode = APPMODE_SAVE;
+    gnAppMode = APPMODE_SAVE;
     gbQuitGame = 1;
     do {
-      gdwAppMode = (*pfModes[gdwAppMode])();
-      if ((int)gdwAppMode >= 7) {
+      gnAppMode = (*pfModes[gnAppMode])();
+      if ((int)gnAppMode >= APPMODE_LAST) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x28e);
         exit(-1);
       }
-      if ((int)gdwAppMode <= 0) {
+      if ((int)gnAppMode <= 0) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x28f);
         exit(-1);
       }
-    } while (gdwAppMode != APPMODE_CONTINUE);
+    } while (gnAppMode != APPMODE_CONTINUE);
 
     /* After game it will "continue" to where it was. It cleans everything up */ D2Win::Src::D2WinMain::FreeInGameGFX();
     D2Common::DATATBLS::DataTbls::FreeTables();
@@ -438,7 +438,7 @@ int32_t __stdcall AppModeClientReturnAppMode(HMODULE hModule, D2IniConfigStrc * 
       nReturnMode = 0;
     } else {
       switch (pIniData->nGAMETYPE) {
-        case GAMETYPE_SINGLEPLAYER:
+        case GT_SINGLE_PLAYER:
         case GAMETYPE_LAN_HOST:
         case GAMETYPE_LAN_JOIN:
           nReturnMode = 4;

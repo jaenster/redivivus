@@ -19,8 +19,8 @@
         "FreeServerUnit"
       ],
       "usedTypes": [
-        "D2UnitStrc",
-        "D2UnitStrc *",
+        "UNIT",
+        "UNIT *",
         "SGAMEDATA"
       ],
       "dh": "d5d9918a",

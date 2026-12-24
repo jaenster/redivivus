@@ -42,12 +42,12 @@ struct AncientsFight {
 int FramesToHurt(Field & f, uint32_t nGuid, int nFrames) {
     for (int i = 0; i < nFrames; i++) {
         d2game_units::Tick();
-        if (d2game_units::Stat(f.Player(), UNITSTAT_hitpoints) < kSturdyHp) {
+        if (d2game_units::Stat(f.Player(), STATS_HITPOINTS) < kSturdyHp) {
             MakeSturdy(f.Player());
             return i;
         }
         f.UpdateClient();
-        D2UnitStrc * p = FindMonster(nGuid);
+        UNIT * p = FindMonster(nGuid);
         if (!p) {
             return nFrames;
         }
@@ -66,10 +66,10 @@ TEST_CASE("ai2 bosses: the Ancients stand idle until the fight starts, then atta
         UnitScope tScope;
         Field f(4, "ai2anc");
         REQUIRE(f.Ok());
-        D2UnitStrc * pMon = f.Spawn(nClass, 3, 0, 0x2d00 + (uint32_t)nClass);
+        UNIT * pMon = f.Spawn(nClass, 3, 0, 0x2d00 + (uint32_t)nClass);
         REQUIRE(pMon != nullptr);
-        const uint32_t nGuid = pMon->nUnitGUID;
-        REQUIRE(V(AiOf(pMon)->fpFunction) == &AI::ThinkAncient);
+        const uint32_t nGuid = pMon->dwId;
+        REQUIRE(V(AiOf(pMon)->pfnAi) == &AI::ThinkAncient);
         // GetQuestDataAncients is !bAncientsFightStarted: each Ancient only plans its next think.
         CHECK(FramesToHurt(f, nGuid, 120) == 120);
         {
@@ -78,10 +78,10 @@ TEST_CASE("ai2 bosses: the Ancients stand idle until the fight starts, then atta
             // Fight on: SelectTarget picks the player on the same level and the Ancient fights it.
             CHECK(FramesToHurt(f, nGuid, 400) < 400);
             // Wounded, it keeps fighting soundly.
-            D2UnitStrc * p = FindMonster(nGuid);
+            UNIT * p = FindMonster(nGuid);
             REQUIRE(p != nullptr);
             for (int i = 0; i < 150; i++) {
-                D2Common::Stats::StatsEx::SetUnitStat(p, UNITSTAT_hitpoints, d2game_units::Stat(p, UNITSTAT_maxhp) / 5, 0);
+                D2Common::Stats::StatsEx::SetUnitStat(p, STATS_HITPOINTS, d2game_units::Stat(p, STATS_MAXHP) / 5, 0);
                 f.Run(1);
                 p = FindMonster(nGuid);
                 REQUIRE(p != nullptr);
@@ -97,12 +97,12 @@ TEST_CASE("ai2 bosses: Baal's throne with no wave alive sends the next wave and 
     Field f(1, "ai2thr1");
     REQUIRE(f.Ok());
     // monstats.txt 543 baalthrone, AI BaalThrone.
-    D2UnitStrc * pMon = f.Spawn(543, 6, 0, 0x2d10);
+    UNIT * pMon = f.Spawn(543, 6, 0, 0x2d10);
     REQUIRE(pMon != nullptr);
     D2AiGeneralStrc * pAi = AiOf(pMon);
-    REQUIRE(V(pAi->fpFunction) == &AI::ThinkBaalThrone);
+    REQUIRE(V(pAi->pfnAi) == &AI::ThinkBaalThrone);
     // Wave 2 announced (nArgs[1] bit 0) and its timer (nArgs[2]) passed: BaalThroneClearFunc
-    // (0x002afe11 mac) gives Baal SKILL_BaalMonsterSpawn with the wave's preset id, casts it, counts
+    // (0x002afe11 mac) gives Baal SKILL_BAALMONSTERSPAWN with the wave's preset id, casts it, counts
     // the wave and waits 100 frames, bit 1 set and bit 0 cleared.
     pAi->nArgs[0] = 2;
     pAi->nArgs[1] = 1;
@@ -115,7 +115,7 @@ TEST_CASE("ai2 bosses: Baal's throne with no wave alive sends the next wave and 
     CHECK((V(pAi->nArgs[1]) & 2) != 0);
     CHECK(V(pAi->nArgs[2]) > (int32_t)f.Game()->dwGameFrame);
     CHECK(V(pAi->nArgs[2]) <= (int32_t)f.Game()->dwGameFrame + 100);
-    CHECK(D2Common::Skills::GetSkillByEnum(pMon, SKILL_BaalMonsterSpawn) != nullptr);
+    CHECK(D2Common::Skills::GetSkillByEnum(pMon, SKILL_BAALMONSTERSPAWN) != nullptr);
 }
 
 TEST_CASE("ai2 bosses: Baal's throne after the fifth wave becomes the stairs Baal") {
@@ -123,9 +123,9 @@ TEST_CASE("ai2 bosses: Baal's throne after the fifth wave becomes the stairs Baa
     UnitScope tScope;
     Field f(1, "ai2thr2");
     REQUIRE(f.Ok());
-    D2UnitStrc * pMon = f.Spawn(543, 6, 0, 0x2d11);
+    UNIT * pMon = f.Spawn(543, 6, 0, 0x2d11);
     REQUIRE(pMon != nullptr);
-    const uint32_t nGuid = pMon->nUnitGUID;
+    const uint32_t nGuid = pMon->dwId;
     D2AiGeneralStrc * pAi = AiOf(pMon);
     pAi->nArgs[0] = 5;
     pAi->nArgs[1] = 1;
@@ -136,12 +136,12 @@ TEST_CASE("ai2 bosses: Baal's throne after the fifth wave becomes the stairs Baa
     pMon = FindMonster(nGuid);
     REQUIRE(pMon != nullptr);
     // ThinkBaalThrone: TransformMonsterClass to 0x22f (monstats.txt 559 baalcrabstairs), its own AI
-    // attached (BaalToStairs), STATE_changeclass set.
+    // attached (BaalToStairs), UNIT_STATE_CHANGECLASS set.
     CHECK(V(pMon->nClassId) == 0x22f);
-    CHECK(D2Common::DATATBLS::ItemStats::StatsGetState(pMon, STATE_changeclass));
+    CHECK(D2Common::DATATBLS::ItemStats::StatsGetState(pMon, UNIT_STATE_CHANGECLASS));
     D2AiGeneralStrc * pNew = AiOf(pMon);
     REQUIRE(pNew != nullptr);
-    CHECK(V(pNew->fpFunction) == &AI::ThinkBaalToStairs);
+    CHECK(V(pNew->pfnAi) == &AI::ThinkBaalToStairs);
     // ThinkBaalToStairs looks for a portal within 25 tiles; with none it only waits, staying put.
     const POINT tAt = Coords(pMon);
     f.Run(60);
@@ -156,11 +156,11 @@ TEST_CASE("ai2 bosses: Baal's throne with a wave monster alive casts at its targ
     UnitScope tScope;
     Field f(1, "ai2thr3");
     REQUIRE(f.Ok());
-    D2UnitStrc * pMon = f.Spawn(543, 6, 0, 0x2d12);
+    UNIT * pMon = f.Spawn(543, 6, 0, 0x2d12);
     REQUIRE(pMon != nullptr);
     D2AiGeneralStrc * pAi = AiOf(pMon);
     // A living monster within 64 tiles (the ForEach type 3 ally scan) holds the next wave back.
-    D2UnitStrc * pAlly = f.Spawn(0, 8, 3, 0x2d13);
+    UNIT * pAlly = f.Spawn(0, 8, 3, 0x2d13);
     REQUIRE(pAlly != nullptr);
     pAi->nArgs[0] = 1;
     pAi->nArgs[1] = 1;
@@ -180,24 +180,24 @@ TEST_CASE("ai2 bosses: a stored Diablo decision runs its skill on the next think
         int nDecision;
         uint32_t eMode;
     };
-    const Case kCases[] = {{13, 10}, {9, 10}, {1, eD2MonsterAnimMode_ns::Walk}, {15, eD2MonsterAnimMode_ns::Neutral}};
+    const Case kCases[] = {{13, MMODE_SKILL3}, {9, MMODE_SKILL3}, {1, MMODE_WALK}, {15, MMODE_NEUTRAL}};
     for (const Case & c : kCases) {
         CAPTURE(c.nDecision);
         UnitScope tScope;
         Field f(1, "ai2diab");
         REQUIRE(f.Ok());
-        D2UnitStrc * pDiablo = f.Spawn(243, 7, 0, 0x2d40 + (uint32_t)c.nDecision);
+        UNIT * pDiablo = f.Spawn(243, 7, 0, 0x2d40 + (uint32_t)c.nDecision);
         REQUIRE(pDiablo != nullptr);
-        const uint32_t nGuid = pDiablo->nUnitGUID;
+        const uint32_t nGuid = pDiablo->dwId;
         D2AiGeneralStrc * pAi = AiOf(pDiablo);
-        REQUIRE(V(pAi->fpFunction) == &AI::ThinkDiablo);
+        REQUIRE(V(pAi->pfnAi) == &AI::ThinkDiablo);
         pAi->nArgs[0] = c.nDecision;
-        uint32_t eSeen = eD2MonsterAnimMode_ns::Neutral;
+        uint32_t eSeen = MMODE_NEUTRAL;
         for (int i = 0; i < 40 && pAi->nArgs[0] == c.nDecision; i++) {
             d2game_units::Tick();
             f.UpdateClient();
             MakeSturdy(f.Player());
-            D2UnitStrc * p = FindMonster(nGuid);
+            UNIT * p = FindMonster(nGuid);
             REQUIRE(p != nullptr);
             MakeSturdy(p);
             eSeen = Mode(p);

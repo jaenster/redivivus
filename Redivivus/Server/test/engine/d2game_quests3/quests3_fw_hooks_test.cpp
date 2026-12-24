@@ -26,7 +26,7 @@ namespace {
 namespace Units = D2Common::Units;
 
 struct ActSpot {
-    D2RoomStrc * pRoom = nullptr;
+    ROOM * pRoom = nullptr;
     int nX = 0;
     int nY = 0;
 };
@@ -41,15 +41,15 @@ ActSpot SpotIn(::SGAMEDATA * pGame, int nAct, eD2LevelId eLevel) {
     return t;
 }
 
-uint32_t Mode(D2UnitStrc * p) {
+uint32_t Mode(UNIT * p) {
     return UnitGetMode(p);
 }
 
 // Swaps a unit's class id for the scope (DispatchObjectEvent switches on UnitGetClass only).
 struct ClassAs {
-    D2UnitStrc * p;
+    UNIT * p;
     uint32_t n;
-    ClassAs(D2UnitStrc * pUnit, uint32_t nClass) : p(pUnit), n(pUnit->nClassId) { p->nClassId = nClass; }
+    ClassAs(UNIT * pUnit, uint32_t nClass) : p(pUnit), n(pUnit->nClassId) { p->nClassId = nClass; }
     ~ClassAs() { p->nClassId = n; }
 };
 
@@ -78,13 +78,13 @@ TEST_CASE("quests: QUESTS CheckNearbyPrisoners finds a dead 0x1b2 in the unit's 
     REQUIRE(tPlayer.Ok());
     ::SGAMEDATA * pGame = tPlayer.pGame;
     SpawnScope tSpawn(pGame);
-    D2UnitStrc * pPrisoner = MonsterBeside(tPlayer, 0x1b2, 3, 3);
+    UNIT * pPrisoner = MonsterBeside(tPlayer, 0x1b2, 3, 3);
     REQUIRE(pPrisoner);
 
     // alive: the class matches but the mode is not Dead (12)
     CHECK(Q::CheckNearbyPrisoners(pGame, tPlayer.pUnit, nullptr) == 0);
-    const uint32_t nWas = pPrisoner->eAnimMode.ePlayerMode;
-    pPrisoner->eAnimMode.ePlayerMode = (eD2PlayerAnimMode)eD2MonsterAnimMode_ns::Dead;
+    const uint32_t nWas = pPrisoner->eAnimMode.eMonsterMode;
+    pPrisoner->eAnimMode.eMonsterMode = MMODE_DEAD;
     CHECK(Q::CheckNearbyPrisoners(pGame, tPlayer.pUnit, nullptr) == 1);
     // no unit in a multiplayer game: the fallback's room is searched
     const eD2HostGameType eType = pGame->nGameType;
@@ -92,8 +92,8 @@ TEST_CASE("quests: QUESTS CheckNearbyPrisoners finds a dead 0x1b2 in the unit's 
     CHECK(Q::CheckNearbyPrisoners(pGame, nullptr, tPlayer.pUnit) == 1);
     // single player: the first client's unit stands in before the fallback
     pGame->nGameType = SGAMETYPE_SINGLEPLAYER;
-    D2ClientStrc * pFirst = D2Game::GAME::Clients::GetFirstClientOfGame(pGame);
-    D2UnitStrc * pFirstUnit = pFirst ? D2Game::GAME::Clients::ClientGetControlUnit(pFirst, 0) : nullptr;
+    SCLIENT * pFirst = D2Game::GAME::Clients::GetFirstClientOfGame(pGame);
+    UNIT * pFirstUnit = pFirst ? D2Game::GAME::Clients::ClientGetControlUnit(pFirst, 0) : nullptr;
     if (pFirstUnit == tPlayer.pUnit) {
         CHECK(Q::CheckNearbyPrisoners(pGame, nullptr, nullptr) == 1);
     }
@@ -103,7 +103,7 @@ TEST_CASE("quests: QUESTS CheckNearbyPrisoners finds a dead 0x1b2 in the unit's 
         ClassAs tAs(pPrisoner, 0x1b1);
         CHECK(Q::CheckNearbyPrisoners(pGame, tPlayer.pUnit, nullptr) == 0);
     }
-    pPrisoner->eAnimMode.ePlayerMode = (eD2PlayerAnimMode)nWas;
+    pPrisoner->eAnimMode.eMonsterMode = nWas;
 }
 
 TEST_CASE("quests: QUESTS OnMonsterKilled resolves single-player and minion killers and forces quest superuniques") {
@@ -114,18 +114,18 @@ TEST_CASE("quests: QUESTS OnMonsterKilled resolves single-player and minion kill
     QuestScope tScope(pGame);
     SpawnScope tSpawn(pGame);
     D2QuestDataStrc * pDen = Quest(pGame, QUESTINT_DenOfEvil);
-    pDen->sStateFunctions.fpQuestStateHandler[8] = SpyHandler;
+    pDen->sStateFunctions.pCallback[8] = SpyHandler;
     pDen->bIsActive = 1;
-    D2UnitStrc * pVictim = MonsterBeside(tPlayer, MonsterUnitSkeleton1, 3, 3);
-    D2UnitStrc * pMinion = MonsterBeside(tPlayer, MonsterUnitSkeleton1, -3, -3);
+    UNIT * pVictim = MonsterBeside(tPlayer, MonsterUnitSkeleton1, 3, 3);
+    UNIT * pMinion = MonsterBeside(tPlayer, MonsterUnitSkeleton1, -3, -3);
     REQUIRE((pVictim && pMinion));
     REQUIRE(Q::AttachToUnitByQuestId(pGame, pVictim, QUESTINT_DenOfEvil) == 1);
 
     // single player, no killer: pPlayer = the first client's control unit (00213930)
     const eD2HostGameType eType = pGame->nGameType;
     pGame->nGameType = SGAMETYPE_SINGLEPLAYER;
-    D2ClientStrc * pFirst = D2Game::GAME::Clients::GetFirstClientOfGame(pGame);
-    D2UnitStrc * pFirstUnit = pFirst ? D2Game::GAME::Clients::ClientGetControlUnit(pFirst, 0) : nullptr;
+    SCLIENT * pFirst = D2Game::GAME::Clients::GetFirstClientOfGame(pGame);
+    UNIT * pFirstUnit = pFirst ? D2Game::GAME::Clients::ClientGetControlUnit(pFirst, 0) : nullptr;
     SpyCalls().clear();
     Q::OnMonsterKilled(pGame, pVictim, nullptr);
     pGame->nGameType = eType;
@@ -134,11 +134,11 @@ TEST_CASE("quests: QUESTS OnMonsterKilled resolves single-player and minion kill
     CHECK(SpyCalls()[0].nEvent == 8);
 
     // a monster killer with a live AI and owner type 0 resolves to that player (GetOwnerData)
-    D2AiGeneralStrc * pAi = pMinion->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
+    D2AiGeneralStrc * pAi = pMinion->uTypeData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
     REQUIRE(pAi);
     ::SGAMEDATA * pAiGameWas = pAi->pGame;
     const int nOwnerWas = pAi->nOwnerGUIDEx;
-    const eD2UnitType eOwnerTypeWas = pAi->eOwnerTypeEx;
+    const UNIT_TYPE eOwnerTypeWas = pAi->eOwnerTypeEx;
     pAi->pGame = pGame;
     pAi->nOwnerGUIDEx = (int)UnitGetId(tPlayer.pUnit);
     pAi->eOwnerTypeEx = UNIT_PLAYER;
@@ -157,7 +157,7 @@ TEST_CASE("quests: QUESTS OnMonsterKilled resolves single-player and minion kill
     pAi->eOwnerTypeEx = eOwnerTypeWas;
 
     // superunique with hcIdx 0x1a forces the event past an inactive quest; hcIdx 0 does not
-    D2UnitDataMonsterStrc * pData = pVictim->pUnitData.pUnitDataMonster;
+    D2UnitDataMonsterStrc * pData = pVictim->uTypeData.pUnitDataMonster;
     const uint16_t nTypeWas = pData->eMonsterType;
     const int16_t nBossWas = pData->nBossNo;
     const int nForced = RowWithHcIdx(0x1a);
@@ -195,11 +195,11 @@ TEST_CASE("quests: QUESTS DispatchObjectEvent wakes the Spider Forest marker wit
     SpawnScope tSpawn(pGame);
     ScopedUnit tMarker(pGame, t.pRoom, UNIT_OBJECT, 0x83, t.nX, t.nY);
     REQUIRE(tMarker.Get());
-    Units::ChangeAnimMode(tMarker.Get(), 1);
+    Units::ChangeAnimMode(tMarker.Get(), OBJECT_MODE_OPERATING);
 
     Q::DispatchObjectEvent(pGame, tMarker.Get());
     // mode 1 -> 2, then SpawnMonsterAtUnit(pGame, pObject, 0x12d, ...) in Spider Forest
-    CHECK(Mode(tMarker.Get()) == 2);
+    CHECK(Mode(tMarker.Get()) == OBJECT_MODE_OPENED);
     CHECK(tSpawn.AddedOfClass(UNIT_MONSTER, 0x12d) == 1);
 }
 
@@ -219,15 +219,15 @@ TEST_CASE("quests: QUESTS DispatchObjectEvent runs the Act II prisoner and Harro
     D2QuestDataStrc * pRescue = Quest(pGame, QUESTINT_RescueOnMountArreat);
     REQUIRE(pRescue);
     pRescue->pQuestSpecificData.pA5Q2->anBarricadePortalGUID[0] = (int32_t)tPortal.Guid();
-    Units::ChangeAnimMode(tPortal.Get(), 1);
+    Units::ChangeAnimMode(tPortal.Get(), OBJECT_MODE_OPERATING);
     Q::DispatchObjectEvent(pGame, tPortal.Get());
-    CHECK(Mode(tPortal.Get()) == 2);  // a listed portal in Neutral (1) walks (2)
+    CHECK(Mode(tPortal.Get()) == OBJECT_MODE_OPENED);  // a listed portal in Neutral (1) walks (2)
     // with the Rescue quest gone nothing happens
     {
         Hidden tHide(pRescue);
-        Units::ChangeAnimMode(tPortal.Get(), 1);
+        Units::ChangeAnimMode(tPortal.Get(), OBJECT_MODE_OPERATING);
         Q::DispatchObjectEvent(pGame, tPortal.Get());
-        CHECK(Mode(tPortal.Get()) == 1);
+        CHECK(Mode(tPortal.Get()) == OBJECT_MODE_OPERATING);
     }
 
     // Harrogath -> A5Q3::AnyaTimerCallback: Neutral (1) -> Walk (2)
@@ -235,14 +235,14 @@ TEST_CASE("quests: QUESTS DispatchObjectEvent runs the Act II prisoner and Harro
     REQUIRE(tHarro.pRoom);
     ScopedUnit tAnya(pGame, tHarro.pRoom, UNIT_OBJECT, 0xbd, tHarro.nX, tHarro.nY);
     REQUIRE(tAnya.Get());
-    Units::ChangeAnimMode(tAnya.Get(), 1);
+    Units::ChangeAnimMode(tAnya.Get(), OBJECT_MODE_OPERATING);
     Q::DispatchObjectEvent(pGame, tAnya.Get());
-    CHECK(Mode(tAnya.Get()) == 2);
+    CHECK(Mode(tAnya.Get()) == OBJECT_MODE_OPENED);
     {
         Hidden tHide(Quest(pGame, QUESTINT_PrisonOfIce));
-        Units::ChangeAnimMode(tAnya.Get(), 1);
+        Units::ChangeAnimMode(tAnya.Get(), OBJECT_MODE_OPERATING);
         Q::DispatchObjectEvent(pGame, tAnya.Get());
-        CHECK(Mode(tAnya.Get()) == 1);
+        CHECK(Mode(tAnya.Get()) == OBJECT_MODE_OPERATING);
     }
 }
 
@@ -266,10 +266,10 @@ TEST_CASE("quests: QUESTS DispatchObjectEvent does nothing when the object's que
     // each class's quest lookup fails: the object is left as it was and nothing spawns
     static const uint32_t kClasses[] = {0x7a, 0xbd, 0x10c, 0x155, 0x16f, 0x178, 0x1da, 0x1db, 0x1dc};
     for (uint32_t nClass : kClasses) {
-        Units::ChangeAnimMode(tObject.Get(), 1);
+        Units::ChangeAnimMode(tObject.Get(), OBJECT_MODE_OPERATING);
         ClassAs tAs(tObject.Get(), nClass);
         Q::DispatchObjectEvent(pGame, tObject.Get());
-        CHECK(Mode(tObject.Get()) == 1);
+        CHECK(Mode(tObject.Get()) == OBJECT_MODE_OPERATING);
     }
     for (Hidden * p : aHidden) {
         delete p;
@@ -287,7 +287,7 @@ TEST_CASE("quests: QUESTS the Golden Bird drop arms on an Act III kill and the c
     ActSpot t = SpotIn(pGame, 2, LEVEL_SpiderForest);
     REQUIRE(t.pRoom);
     SpawnScope tSpawn(pGame);
-    D2UnitStrc * pMonster = Q::SpawnMonsterNearCoords(pGame, t.nX, t.nY, t.pRoom, 0, MonsterUnitSkeleton1);
+    UNIT * pMonster = Q::SpawnMonsterNearCoords(pGame, t.nX, t.nY, t.pRoom, 0, MonsterUnitSkeleton1);
     REQUIRE(pMonster);
     D2QuestDataStrc * pBird = Quest(pGame, QUESTINT_TheGoldenBird);
     D2QuestDataStrc * pBlade = Quest(pGame, QUESTINT_BladeOfTheOldReligion);
@@ -302,7 +302,7 @@ TEST_CASE("quests: QUESTS the Golden Bird drop arms on an Act III kill and the c
     Q::CheckGoldenBirdDrop(pGame, pMonster);
     // CheckGoldenBirdDropConditions: attach, handler 8, arm tracking, record the unit
     CHECK(OnEventList(pMonster, pBird));
-    CHECK(pBird->sStateFunctions.fpQuestStateHandler[8] == D2Game::Quests::QUESTS::A3Q4::MonsterKilledCallback);
+    CHECK(pBird->sStateFunctions.pCallback[8] == D2Game::Quests::QUESTS::A3Q4::MonsterKilledCallback);
     CHECK(pData->bCanDropBird == 0);
     CHECK(pData->bBossKillTracking == true);
     CHECK(pData->nBirdKillerGUID == (int32_t)UnitGetId(pMonster));
@@ -317,7 +317,7 @@ TEST_CASE("quests: QUESTS the Golden Bird drop arms on an Act III kill and the c
     CHECK(pData->bCanDropBird == 1);
 
     // an Act I unit never reaches the bird
-    D2UnitStrc * pTown = MonsterBeside(tPlayer, MonsterUnitSkeleton1, 3, 3);
+    UNIT * pTown = MonsterBeside(tPlayer, MonsterUnitSkeleton1, 3, 3);
     REQUIRE(pTown);
     Q::CheckGoldenBirdDrop(pGame, pTown);
     CHECK_FALSE(OnEventList(pTown, pBird));
@@ -330,7 +330,7 @@ TEST_CASE("quests: QUESTS HandleClientQuestMessage answers the stone order for a
     ::SGAMEDATA * pGame = tPlayer.pGame;
     QuestScope tScope(pGame);
     CHECK(Q::Unknown2(tPlayer.pUnit) == 0);  // a new character carries no quest item
-    D2UnitStrc * pItem = GiveItem(tPlayer, Code4('b', 'k', 'd', ' '));
+    UNIT * pItem = GiveItem(tPlayer, Code4('b', 'k', 'd', ' '));
     REQUIRE(pItem);
     // Unknown2: 1 when a carried item's ItemsTxt dwBitfield1 has bit 1 (the table decides for 'bkd ')
     CHECK(Q::Unknown2(tPlayer.pUnit) == (D2Common::ITEMS::Items::GetBitFieldAnd0x02(pItem->nClassId) ? 1u : 0u));
@@ -353,7 +353,7 @@ TEST_CASE("quests: QUESTS HandleClientQuestMessage answers the stone order for a
     CHECK(FindFramedPacket(tPlayer.Drain(), 0x50, 15).empty());
     Q::RemoveQuestItemFromPlayer(pGame, tPlayer.pUnit, Code4('b', 'k', 'd', ' '));
     // another held item (not 'bkd ', not 'trs '): nothing
-    D2UnitStrc * pOther = GiveItem(tPlayer, Code4('b', 'k', 's', ' '));
+    UNIT * pOther = GiveItem(tPlayer, Code4('b', 'k', 's', ' '));
     REQUIRE(pOther);
     Q::HandleClientQuestMessage(pGame, tPlayer.pUnit, UnitGetId(pOther));
     CHECK(FindFramedPacket(tPlayer.Drain(), 0x50, 15).empty());

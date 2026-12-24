@@ -342,7 +342,7 @@ static char gLogFileNameArray_0__2_[20][16] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 static _SYSTEMTIME gLogRealmStartupLocalTime = {}; D2_STATIC_GUARD(gLogRealmStartupLocalTime, "gLogRealmStartupLocalTime");
 static int gLogFileSlotMutex[20] = {}; D2_STATIC_GUARD(gLogFileSlotMutex, "gLogFileSlotMutex");
 static HANDLE gLogWriterThreadHandle = 0; D2_STATIC_GUARD(gLogWriterThreadHandle, "gLogWriterThreadHandle");
-static uint32_t gLogManagerInitialized = 0; D2_STATIC_GUARD(gLogManagerInitialized, "gLogManagerInitialized");
+static uint32_t s_Initialized = 0; D2_STATIC_GUARD(s_Initialized, "s_Initialized");
 static uint32_t gLogFileLastAccessTimeArray[20] = {}; D2_STATIC_GUARD(gLogFileLastAccessTimeArray, "gLogFileLastAccessTimeArray");
 static char gLogFilePathArray[20][260] = {}; D2_STATIC_GUARD(gLogFilePathArray, "gLogFilePathArray");
 static FILE * globalOpenFileHandleArray[20] = {}; D2_STATIC_GUARD(globalOpenFileHandleArray, "globalOpenFileHandleArray");
@@ -410,7 +410,7 @@ struct LogNode {
 // LogManager::Message: a queued record. The fields are D2LogRecordStrc's after its link.
 struct LogMessage : LogNode<LogMessage> {
     uint32_t nSize;
-    int32_t nType;
+    int32_t msgType;
     BOOL bTimestamp;
     SYSTEMTIME tTime;
 
@@ -911,14 +911,14 @@ void __fastcall FileToolsGetUserMyDocumentsDiabloIIGameLogsFolder(char * szGameL
 
 // Writes a log record whose body is a hex dump to its log file, one formatted line at a time.
 // 1.14d mac: 002f048f
-void __fastcall WriteHexDumpLogEntry(D2LogRecordStrc * pLogRecord) {
-    SYSTEMTIME* pTime = &pLogRecord->tTime;
-    if (pLogRecord->nType != 2) {
+void __fastcall WriteHexDumpLogEntry(D2LogRecordStrc * printMsg) {
+    SYSTEMTIME* pTime = &printMsg->tTime;
+    if (printMsg->msgType != LOG_TYPE_MEMORY) {
       ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x389);
       exit(-1);
     }
 
-    char* szFileName = pLogRecord->szFileName;
+    char* szFileName = printMsg->szFileName;
     D2LogDumpHeaderStrc* pDump = (D2LogDumpHeaderStrc*)(szFileName + Storm::Source::SSTR::SStrLen(szFileName) + 1);
     uint8_t* pData;
     char* szLabel = (char*)(pDump + 1);
@@ -1139,22 +1139,22 @@ char * __fastcall ReadLogFileRange(uint8_t * szFileName, int32_t nStartOffset, i
 
 // Writes one log record to its log file, prefixed with the record's time of day.
 // 1.14d mac: 002f03ba
-void __fastcall LogToFile(D2LogRecordStrc * pLogRecord) {
+void __fastcall LogToFile(D2LogRecordStrc * printMsg) {
     uint32_t nSlot;
-    if (pLogRecord->nType != 1) {
+    if (printMsg->msgType != LOG_TYPE_MESSAGE) {
       ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x2a1);
       exit(-1);
     }
 
-    D2LogRecordStrc* szFileName = pLogRecord + 1;
+    D2LogRecordStrc* szFileName = printMsg + 1;
     uint32_t nMsgLen = Storm::Source::SSTR::SStrLen((char*)szFileName);
     uint8_t* szText = (uint8_t*)((intptr_t)&szFileName->tLink.pPrevLink + nMsgLen + 1);
     FILE* pFile = FindOrOpenLogFileSlot((uint8_t*)szFileName, &nSlot);
     if (!pFile) {
       return;
     }
-    if (pLogRecord->bTimestamp) {
-      fprintf(pFile, "%02d:%02d:%02d.%03d  ", (uint32_t)pLogRecord->tTime.wHour, (uint32_t)pLogRecord->tTime.wMinute, (uint32_t)pLogRecord->tTime.wSecond, (uint32_t)pLogRecord->tTime.wMilliseconds);
+    if (printMsg->bTimestamp) {
+      fprintf(pFile, "%02d:%02d:%02d.%03d  ", (uint32_t)printMsg->tTime.wHour, (uint32_t)printMsg->tTime.wMinute, (uint32_t)printMsg->tTime.wSecond, (uint32_t)printMsg->tTime.wMilliseconds);
     }
 
     fwrite(szText, Storm::Source::SSTR::SStrLen((char*)szText), 1, pFile);
@@ -1181,7 +1181,7 @@ int32_t __thiscall NormalizeListNodePointer(int32_t pThis, int32_t pNodePtr) {
 void __stdcall ExitOrCrashCleanup() {
     DWORD dwTickCountC;
     intptr_t nQueueCount; // the queue head link word (a TSLink pointer or tag), tested for non-zero
-    if (!gLogManagerInitialized) {
+    if (!s_Initialized) {
       ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x1c8);
       exit(-1);
     }
@@ -1370,7 +1370,7 @@ void __stdcall StopLogWriterThread() {
     gLogMessageQueueTotalBytes = 0;
     gLogWriterThreadHandle = (HANDLE)0x0;
     gLogWriterThreadId = 0;
-    gLogManagerInitialized = 0;
+    s_Initialized = 0;
     gLogWriterThreadStopFlag = 0;
     LeaveCriticalSection(&gLogMessageQueueCS);
 }
@@ -1378,7 +1378,7 @@ void __stdcall StopLogWriterThread() {
 void EnqueueLogMessage(char * szText1, char * szText2, void * pData, uint32_t nDataLen, void * pCategory, BOOL bSkipData, int32_t nVerbose) {
     BOOL bIsBadPtr;
     StormLinkStrc** pPrevLink;
-    if (!(!gLogWriterThreadStopFlag && gLogManagerInitialized)) {
+    if (!(!gLogWriterThreadStopFlag && s_Initialized)) {
       return;
     }
     if (!bSkipData) {
@@ -1399,7 +1399,7 @@ void EnqueueLogMessage(char * szText1, char * szText2, void * pData, uint32_t nD
     D2LogRecordStrc* pNode = (D2LogRecordStrc*)gLogMessageQueueHead.NewNode(0, nPayloadSize, 0);
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gLogMessageQueueCS);
     /* LPSYSTEMTIME lpSystemTime for GetLocalTime */ pNode->nSize = nPayloadSize + (int32_t)sizeof(D2LogRecordStrc);
-    pNode->nType = 2;
+    pNode->msgType = LOG_TYPE_MEMORY;
     pNode->bTimestamp = 1;
     GetLocalTime(&pNode->tTime);
     char* pText = (char*)(pNode + 1);
@@ -1472,7 +1472,7 @@ DWORD __stdcall LogWriterThreadProc(void * lpThreadParam) {
         dwSleepMs = 0x32;
       } else {
         /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gLogFileCS);
-        switch (pNode->nType) {
+        switch (pNode->msgType) {
           case 1:
             {
               LogToFile((D2LogRecordStrc*)pNode);
@@ -1499,7 +1499,7 @@ DWORD __stdcall LogWriterThreadProc(void * lpThreadParam) {
 }
 
 void __fastcall EnqueueFormattedLogMessage(char * szText, int32_t nPriority, int32_t bAppendNewline, char * szFormat, va_list vaArgs) {
-    if (gLogWriterThreadStopFlag || !gLogManagerInitialized) {
+    if (gLogWriterThreadStopFlag || !s_Initialized) {
       return;
     }
 
@@ -1523,7 +1523,7 @@ void __fastcall EnqueueFormattedLogMessage(char * szText, int32_t nPriority, int
     LeaveCriticalSection(&gLogMessageQueueCS);
 
     pMessage->nSize = nPayloadSize + sizeof(D2LogRecordStrc);
-    pMessage->nType = 1;
+    pMessage->msgType = LOG_TYPE_MESSAGE;
     pMessage->bTimestamp = nPriority == 1;
     GetLocalTime(&pMessage->tTime);
 
@@ -1555,7 +1555,7 @@ void __stdcall StartLogWriterThread() {
 #else
     gLogWriterThreadHandle = CreateThread((LPSECURITY_ATTRIBUTES)0x0, 0, (LPTHREAD_START_ROUTINE)LogWriterThreadProc, (LPVOID)0x0, 0, &gLogWriterThreadId);
 #endif
-    /* LPSYSTEMTIME lpSystemTime for GetLocalTime */ gLogManagerInitialized = 1;
+    /* LPSYSTEMTIME lpSystemTime for GetLocalTime */ s_Initialized = 1;
     GetLocalTime(&gLogRealmStartupLocalTime);
     for (int i = 0; i < (int)(sizeof(gLogFileSlotMutex) / sizeof(gLogFileSlotMutex[0])); i++) {
       gLogFileSlotMutex[i] = 1;
@@ -1580,10 +1580,10 @@ void LogFileWriteStringToFile(char * Format, ...) {
 }
 
 // 1.14d mac: 002f01c3
-void TraceToModuleLog(char * szModule, char * szFormatString, ...) {
+void TraceToModuleLog(char * szModule, char * format, ...) {
     va_list __va;
-    va_start(__va, szFormatString);
-    if (!szFormatString) {
+    va_start(__va, format);
+    if (!format) {
       ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x13c);
       exit(-1);
     }
@@ -1591,13 +1591,13 @@ void TraceToModuleLog(char * szModule, char * szFormatString, ...) {
       szModule = "";
     }
 
-    EnqueueFormattedLogMessage(szModule, 1, 1, szFormatString, __va);
+    EnqueueFormattedLogMessage(szModule, 1, 1, format, __va);
 }
 
-void LogWithCategory(char * szText1, char * szText2, ...) {
+void LogWithCategory(char * szText1, char * format, ...) {
     va_list __va;
-    va_start(__va, szText2);
-    if (!szText2) {
+    va_start(__va, format);
+    if (!format) {
       ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x14f);
       exit(-1);
     }
@@ -1605,25 +1605,25 @@ void LogWithCategory(char * szText1, char * szText2, ...) {
       szText1 = "";
     }
 
-    EnqueueFormattedLogMessage(szText1, 1, 0, szText2, __va);
+    EnqueueFormattedLogMessage(szText1, 1, 0, format, __va);
 }
 
-void LogSimple(char * szText, ...) {
+void LogSimple(char * format, ...) {
     va_list __va;
-    va_start(__va, szText);
-    if (!szText) {
+    va_start(__va, format);
+    if (!format) {
       ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x162);
       exit(-1);
     }
 
-    EnqueueFormattedLogMessage("", 0, 0, szText, __va);
+    EnqueueFormattedLogMessage("", 0, 0, format, __va);
 }
 
 // 1.14d mac: 002f0238
-void LogWithCategoryVarArgs(char * szText1, char * szText2, ...) {
+void LogWithCategoryVarArgs(char * szText1, char * format, ...) {
     va_list __va;
-    va_start(__va, szText2);
-    if (!szText2) {
+    va_start(__va, format);
+    if (!format) {
       ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x173);
       exit(-1);
     }
@@ -1631,7 +1631,7 @@ void LogWithCategoryVarArgs(char * szText1, char * szText2, ...) {
       szText1 = "";
     }
 
-    EnqueueFormattedLogMessage(szText1, 0, 0, szText2, __va);
+    EnqueueFormattedLogMessage(szText1, 0, 0, format, __va);
 }
 
 // Returns _time32(pTime) with pTime passed in EAX (CRT inline time() copy).

@@ -20,7 +20,7 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "296fdcec",
       "paramStorage": [
@@ -253,7 +253,7 @@
       "usedTypes": [
         "D2GfxInfoStrc",
         "D2GfxUnknown_0xa8",
-        "D2UnitStrc",
+        "UNIT",
         "eD2States",
         "int32_t",
         "uint32_t"
@@ -297,7 +297,7 @@
       "usedTypes": [
         "D2GfxInfoStrc",
         "D2GfxUnknown_0xa8",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "40f449f9",
@@ -332,7 +332,7 @@
       "usedTypes": [
         "D2GfxInfoStrc",
         "D2GfxUnknown_0xa8",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "c5835461",
@@ -367,7 +367,7 @@
       "usedTypes": [
         "D2GfxInfoStrc",
         "D2GfxUnknown_0xa8",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "3ad408fe",
@@ -409,7 +409,7 @@
         "D2GfxInfoStrc",
         "D2GfxUnknown_0xa8",
         "D2OverlayTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eOverlayId",
         "int32_t",
         "uint8_t"
@@ -476,7 +476,7 @@
         "D2GfxInfoStrc",
         "D2GfxUnknown_0xa8",
         "D2OverlayTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eOverlayId",
         "int32_t",
         "uint32_t",
@@ -551,7 +551,7 @@
       "usedTypes": [
         "D2GfxInfoStrc",
         "D2GfxInfoUnkStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint8_t"
       ],
@@ -588,7 +588,7 @@
       "usedTypes": [
         "D2GfxInfoStrc",
         "D2GfxInfoUnkStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "d83919a5",
@@ -628,7 +628,7 @@
       "usedTypes": [
         "D2GfxInfoStrc",
         "D2GfxInfoUnkStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "ba5b1d74",
@@ -667,7 +667,7 @@
         "D2GfxInfoStrc",
         "D2GfxInfoUnkStrc",
         "D2GfxInfoUnkStrc *",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint8_t",
         "uint8_t *"
@@ -729,8 +729,8 @@
         "D2GfxInfoStrc",
         "D2GfxInfoUnkStrc",
         "D2InventoryStrc",
-        "D2UnitStrc",
-        "eD2UnitType",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t",
         "uint8_t",
@@ -775,8 +775,8 @@
         "SetGfxInfoComponent"
       ],
       "usedTypes": [
-        "D2UnitStrc",
-        "eD2UnitType",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -817,8 +817,8 @@
       ],
       "usedTypes": [
         "D2ObjectsTxt",
-        "D2UnitStrc",
-        "eD2UnitType",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -851,7 +851,7 @@
         "SetGfxInfoComponent"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t",
         "uint8_t"
       ],
@@ -917,7 +917,7 @@
       "usedTypes": [
         "D2GfxInfoStrc",
         "D2GfxInfoUnkStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "d028ff84",
@@ -1019,7 +1019,7 @@
       "usedTypes": [
         "D2GfxInfoStrc",
         "D2GfxInfoUnkStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "6d018fcd",
@@ -1051,7 +1051,7 @@
       "usedTypes": [
         "D2GfxInfoStrc",
         "D2GfxInfoUnkStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "dd122771",
@@ -1083,7 +1083,7 @@
       "usedTypes": [
         "D2GfxInfoStrc",
         "D2GfxInfoUnkStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "ed5217dc",
@@ -1114,8 +1114,8 @@
       ],
       "usedTypes": [
         "D2MonStatsTxt",
-        "D2UnitStrc",
-        "eD2UnitType",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t",
         "uint8_t"
       ],
@@ -1139,7 +1139,7 @@
       "namespace": "D2Client::Engine::Gfx",
       "calledFunctions": [
         "DrawItemGfx",
-        "GetItemDataType",
+        "ITEMSGetType",
         "StatsGetCurrentStat",
         "memset",
         "DC6AssignParams",
@@ -1155,7 +1155,7 @@
       "usedTypes": [
         "D2GamePalShiftGreenBloodStrc",
         "D2GfxDataStrc",
-        "D2UnitStrc",
+        "UNIT",
         "DRAWMODE",
         "eD2ItemTypes",
         "int32_t",
@@ -1238,7 +1238,7 @@
         "sFreeAllGfxInfoEntries"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "c55b8bfe",
       "paramStorage": [
@@ -1267,7 +1267,7 @@
       ],
       "usedTypes": [
         "D2GfxInfoStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint8_t"
       ],
@@ -1300,7 +1300,7 @@
       "usedTypes": [
         "D2GfxInfoStrc",
         "D2ParticleStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "c540247a",
       "paramStorage": [
@@ -1327,7 +1327,7 @@
       "usedTypes": [
         "D2GfxInfoStrc",
         "D2ParticleStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "980fb084",
       "paramStorage": [
@@ -1377,7 +1377,7 @@
         "D2GfxInfoStrc",
         "D2GfxUnknown_0xa8",
         "D2GfxUnknown_0xa8 *",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "6f6629c3",
@@ -1417,7 +1417,7 @@
       "usedTypes": [
         "D2GfxInfoStrc",
         "D2GfxUnknown_0xa8",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "34bd392d",
@@ -1450,7 +1450,7 @@
       "dh": "44590830",
       "paramStorage": [
         [
-          "pGfxInfo",
+          "pInfo",
           "ECX:4"
         ],
         [
@@ -1482,7 +1482,7 @@
       "dh": "711bef38",
       "paramStorage": [
         [
-          "pGfxInfo",
+          "pInfo",
           "ECX:4"
         ]
       ]
@@ -1510,7 +1510,7 @@
       "dh": "9dced6d3",
       "paramStorage": [
         [
-          "pGfxInfo",
+          "pInfo",
           "ECX:4"
         ],
         [
@@ -1542,7 +1542,7 @@
       "dh": "c2dbe409",
       "paramStorage": [
         [
-          "pGfxInfo",
+          "pInfo",
           "ECX:4"
         ]
       ]
@@ -1566,8 +1566,8 @@
         "exit"
       ],
       "usedTypes": [
-        "D2UnitStrc",
-        "eD2UnitType",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -1827,7 +1827,7 @@
         "PlayerMessage"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "757d27be",
       "paramStorage": [
@@ -1927,8 +1927,8 @@
         "sLoadMonsterModeCof"
       ],
       "usedTypes": [
-        "D2UnitStrc",
-        "eD2UnitType",
+        "UNIT",
+        "UNIT_TYPE",
         "uint32_t"
       ],
       "dh": "773d825c",
@@ -1965,8 +1965,8 @@
       ],
       "usedTypes": [
         "D2GfxInfoUnkStrc",
-        "D2UnitStrc",
-        "eD2UnitType",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -2025,8 +2025,8 @@
         "D2GfxInfoStrc",
         "D2GfxInfoUnkStrc",
         "D2InventoryStrc",
-        "D2UnitStrc",
-        "eD2UnitType",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -2066,8 +2066,8 @@
       ],
       "usedTypes": [
         "D2GfxInfoUnkStrc",
-        "D2UnitStrc",
-        "eD2UnitType",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "d5cd0e99",
@@ -2103,7 +2103,7 @@
       ],
       "usedTypes": [
         "D2MonStats2Txt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -2138,8 +2138,8 @@
       ],
       "usedTypes": [
         "D2GfxInfoUnkStrc",
-        "D2UnitStrc",
-        "eD2UnitType",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "f0aea1b2",
@@ -2181,10 +2181,10 @@
         "sAsyncLoadPlayerSprites"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2RoomStrc *",
-        "D2UnitStrc",
-        "eD2UnitType",
+        "ROOM",
+        "ROOM *",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -2302,7 +2302,7 @@
         "D2GfxUnknown_0xa8",
         "D2LightMapStrc",
         "D2OverlayTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eOverlayId",
         "int32_t",
         "uint32_t"
@@ -2366,8 +2366,8 @@
         "exit"
       ],
       "usedTypes": [
-        "D2UnitStrc",
-        "eD2UnitType",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -2420,8 +2420,8 @@
         "D2GfxInfoUnkStrc",
         "D2InventoryStrc",
         "D2PathUnion",
-        "D2UnitStrc",
-        "eD2UnitType",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -2475,8 +2475,8 @@
         "D2GfxInfoStrc",
         "D2GfxInfoUnkStrc",
         "D2InventoryStrc",
-        "D2UnitStrc",
-        "eD2UnitType",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -2533,8 +2533,8 @@
         "D2GfxInfoStrc",
         "D2GfxInfoUnkStrc",
         "D2InventoryStrc",
-        "D2UnitStrc",
-        "eD2UnitType",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -2609,9 +2609,9 @@
       ],
       "usedTypes": [
         "D2MonsterCofStatusEntryStrc",
-        "D2RoomStrc",
-        "D2UnitStrc",
-        "eD2UnitType",
+        "ROOM",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "4ad58c12",
@@ -2648,7 +2648,7 @@
       "usedTypes": [
         "D2GfxInfoStrc",
         "D2GfxUnknown_0xa8",
-        "D2UnitStrc",
+        "UNIT",
         "eD2States",
         "eOverlayId",
         "int32_t",
@@ -2730,9 +2730,9 @@
         "D2InventoryStrc",
         "D2MonStats2Txt",
         "D2ObjectsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "DRAWMODE",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -2802,8 +2802,8 @@
       "usedTypes": [
         "D2GfxDataStrc",
         "D2ObjectsTxt",
-        "D2UnitStrc",
-        "eD2UnitType",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -2877,8 +2877,8 @@
         "D2GfxDataStrc",
         "D2InventoryStrc",
         "D2ObjectsTxt",
-        "D2UnitStrc",
-        "eD2UnitType",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -2926,8 +2926,8 @@
       "usedTypes": [
         "D2GfxDataStrc",
         "D2ObjectsTxt",
-        "D2UnitStrc",
-        "eD2UnitType",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -2992,8 +2992,8 @@
       "usedTypes": [
         "D2GfxDataStrc",
         "D2InventoryStrc",
-        "D2UnitStrc",
-        "eD2UnitType",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -3036,7 +3036,7 @@
         "GetShiftedFrameMetrics",
         "GetPlayerUnitUI",
         "GetActPalettePointer",
-        "GetItemDataType",
+        "ITEMSGetType",
         "StatsGetCurrentStat",
         "memset",
         "DC6AssignParams",
@@ -3058,10 +3058,10 @@
         "D2GfxInfoUnkStrc",
         "D2MissilesTxt",
         "D2ObjectsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "DRAWMODE",
         "eD2ItemTypes",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t",
         "uint8_t"

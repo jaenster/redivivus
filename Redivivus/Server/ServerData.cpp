@@ -142,7 +142,7 @@ bool ServerData_Load(D2IniConfigStrc * pIni) {
     gbTablesLoaded = true;
     LogInfo("data loaded (%s): %d levels, %d monster types", bExpansion ? "expansion" : "classic",
         D2Common::ITEMS::Items::sgptDataTable->nTxtLevelsSize,
-        D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize);
+        D2Common::ITEMS::Items::sgptDataTable->nMonsterStats);
     return true;
 }
 

@@ -22,7 +22,7 @@
       ],
       "usedTypes": [
         "D2LevelsTxt",
-        "D2RoomStrc",
+        "ROOM",
         "eD2LevelId",
         "int32_t"
       ],
@@ -384,7 +384,7 @@
       "usedTypes": [
         "D2DrawFloorStrc",
         "D2DrlgTileDataStrc",
-        "D2GameViewStrc",
+        "TVIEWDATA",
         "D2GfxLightExStrc",
         "D2TileLibraryEntryStrc",
         "int32_t"
@@ -542,13 +542,13 @@
         "D2DrawFloorStrc",
         "D2DrlgRoomCoordsStrc",
         "D2DrlgTileDataStrc",
-        "D2GameViewStrc",
+        "TVIEWDATA",
         "D2LevelsTxt",
-        "D2RoomStrc",
-        "D2RoomStrc *",
-        "D2UnitStrc",
+        "ROOM",
+        "ROOM *",
+        "UNIT",
         "eD2LevelId",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "uint32_t"
       ],
       "dh": "999a5a53",
@@ -590,7 +590,7 @@
       ],
       "usedTypes": [
         "D2DrlgTileDataStrc",
-        "D2GameViewStrc",
+        "TVIEWDATA",
         "D2GfxLightExStrc",
         "D2TileLibraryEntryStrc",
         "D2Wall2DrawEntryStrc",

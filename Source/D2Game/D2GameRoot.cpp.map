@@ -18,8 +18,8 @@
         "GetSaveCompleteFlag"
       ],
       "usedTypes": [
-        "D2ClientStrc",
-        "D2ClientStrc *",
+        "SCLIENT",
+        "SCLIENT *",
         "uint32_t"
       ],
       "dh": "6a5ab5b7",
@@ -106,9 +106,9 @@
         "LeaveCriticalSectionLastGameServer"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
-        "eD2UnitType"
+        "UNIT_TYPE"
       ],
       "dh": "3864a2fc",
       "paramStorage": [
@@ -141,7 +141,7 @@
         "LeaveCriticalSectionLastGameServer"
       ],
       "usedTypes": [
-        "D2DrlgActStrc",
+        "ACT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -197,7 +197,7 @@
         "LeaveCriticalSectionLastGameServer"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "SGAMEDATA",
         "int32_t",
         "uint8_t"
@@ -205,7 +205,7 @@
       "dh": "9f1b2c83",
       "paramStorage": [
         [
-          "byActIndex",
+          "bAct",
           "Stack[0x4]:1"
         ],
         [
@@ -259,7 +259,7 @@
         "DebugTraceHitRoll"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "191d39ee",
       "paramStorage": [
@@ -291,7 +291,7 @@
         "SunitDmgDebugTraceAvoidRoll"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "a882412f",
@@ -336,7 +336,7 @@
         "DebugTraceElementalResist"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "fb799a92",
       "paramStorage": [
@@ -384,7 +384,7 @@
         "DebugTraceElementalAbsorb"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "814c4c3e",
       "paramStorage": [
@@ -416,8 +416,8 @@
         "QServerCountClientsWithStatusFlag0x20"
       ],
       "usedTypes": [
-        "D2ClientStrc",
-        "D2ClientStrc *"
+        "SCLIENT",
+        "SCLIENT *"
       ],
       "dh": "729da989"
     },
@@ -491,7 +491,7 @@
       ],
       "usedTypes": [
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -527,12 +527,12 @@
         "GetQuestState",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "SetQuestState"
       ],
       "usedTypes": [
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eAct"
       ],
@@ -567,7 +567,7 @@
         "SetEvent"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t"
@@ -608,7 +608,7 @@
       ],
       "usedTypes": [
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2States"
       ],
       "dh": "95850bdb",
@@ -643,7 +643,7 @@
       ],
       "usedTypes": [
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2States"
       ],
       "dh": "6f055776",

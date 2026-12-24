@@ -73,7 +73,7 @@ int ExpectedSlot(int k, int nSlots) {
 // The usage-bitmap bytes and the region header (0x18 bytes on i686) InitPoolSystem's block counts with
 // (sInsertBlockIntoSortedArray): dwMemory grows by this for each pool region.
 uint32_t BlockCost(const D2PoolStrc & tPool) {
-    return tPool.nSize + (uint32_t)sizeof(D2PoolBlockStrc) + ((tPool.nBlocks + 0x1f) >> 5) * 4;
+    return tPool.nSize + (uint32_t)sizeof(D2PoolBlockStrc) + ((tPool.nMemBlocksPerPool + 0x1f) >> 5) * 4;
 }
 
 }  // namespace
@@ -88,7 +88,7 @@ TEST_CASE("fog: a pool system has one pool per size class up to its largest bloc
     for (int i = 0; i < 9; i++) {
         const uint32_t nBlockSize = i == 0 ? 16u : 1u << (i + 4);
         CHECK(pManager->pPools[i].nBlockSize == nBlockSize);
-        CHECK((uint32_t)pManager->pPools[i].nBlocks == aSlots[i]);
+        CHECK((uint32_t)pManager->pPools[i].nMemBlocksPerPool == aSlots[i]);
         CHECK(pManager->pPools[i].nSize == nBlockSize * aSlots[i]);
     }
     CHECK(strcmp(pManager->szName, "fog test pool") == 0);
@@ -160,7 +160,7 @@ TEST_CASE("fog: pool realloc keeps the slot when it fits and copies when it grow
     }
     CHECK(bKept);
     // The old slot was freed.
-    CHECK((pManager->pPools[0].pBlocks->pUsage[0] & 1u) == 0);
+    CHECK((pManager->pPools[0].pBlocks->pUsageTable[0] & 1u) == 0);
     CHECK(pManager->pPools[0].pBlocks->nBlocks == 0u);
 
     // Realloc of null allocates.
@@ -317,21 +317,21 @@ TEST_CASE("fog: a data array hands out handles of slot index and a wrapping id")
     D2DataArrayStrc * pArray = DataArrays::CreateDataArray((char *)"fog test array", 4, 12);
     REQUIRE(pArray != nullptr);
     CHECK(strcmp(pArray->szName, "fog test array") == 0);
-    CHECK(pArray->numObjects == 4);
+    CHECK(pArray->nMaximumCount == 4);
     CHECK(pArray->nObjectSize == 12);
     CHECK(pArray->pData == (uint8_t *)(pArray + 1));
-    CHECK(pArray->bInitialized == 0);
+    CHECK(pArray->fValid == 0);
     DataArrays::CloseDataArray(pArray);
-    CHECK(pArray->bInitialized == 1);
+    CHECK(pArray->fValid == 1);
     CHECK(pArray->nHighestUsedIndex == -1);
-    CHECK(pArray->nUsedCount == 0);
+    CHECK(pArray->nTotalCount == 0);
 
     // Ids start at 0x8000; the handle is the slot index in the high word.
     const uint32_t nFirst = DataArrays::GetMissileField(pArray);
     const uint32_t nSecond = DataArrays::GetMissileField(pArray);
     CHECK(nFirst == 0x00008000u);
     CHECK(nSecond == 0x00018001u);
-    CHECK(pArray->nUsedCount == 2);
+    CHECK(pArray->nTotalCount == 2);
     CHECK(pArray->nHighestUsedIndex == 1);
 
     short * pEntry = DataArrays::GetDataArrayEntry(pArray, (int)nSecond);
@@ -346,7 +346,7 @@ TEST_CASE("fog: a data array hands out handles of slot index and a wrapping id")
 
     // Freeing the last slot lowers the highest index; a freed slot is reused first.
     DataArrays::ArrayFreeAtIndex(pArray, (int)nSecond);
-    CHECK(pArray->nUsedCount == 1);
+    CHECK(pArray->nTotalCount == 1);
     CHECK(pArray->nHighestUsedIndex == 0);
     CHECK(DataArrays::GetDataArrayEntry(pArray, (int)nSecond) == nullptr);
     DataArrays::ArrayFreeAtIndex(pArray, (int)nFirst);
@@ -372,7 +372,7 @@ TEST_CASE("fog: a data array hands out handles of slot index and a wrapping id")
 
     // InitDataArray empties it.
     DataArrays::InitDataArray(pArray);
-    CHECK(pArray->nUsedCount == 0);
+    CHECK(pArray->nTotalCount == 0);
     CHECK(DataArrays::GetDataArrayEntry(pArray, 0x00010000) == nullptr);
     DataArrays::FreeWeatherPointer(pArray);
 }

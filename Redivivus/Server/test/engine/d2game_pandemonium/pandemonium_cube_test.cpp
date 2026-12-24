@@ -19,7 +19,7 @@ constexpr int32_t kTransmute = 0x18;
 constexpr int32_t kCloseCube = 0x17;
 
 // The codes left in the cube after the player transmutes the given items in it.
-int Transmute(d2game_quests_a4::ActPlayer & tPlayer, D2UnitStrc * pCube, std::initializer_list<const char *> aCodes) {
+int Transmute(d2game_quests_a4::ActPlayer & tPlayer, UNIT * pCube, std::initializer_list<const char *> aCodes) {
     for (const char * szCode : aCodes) {
         CAPTURE(szCode);
         REQUIRE(d2game_items::GiveItem(tPlayer.pUnit, szCode, 0, 0, true, QUALITY_NORMAL, INVPAGE_CUBE) != nullptr);
@@ -30,7 +30,7 @@ int Transmute(d2game_quests_a4::ActPlayer & tPlayer, D2UnitStrc * pCube, std::in
     Trade::ClickButton(tPlayer.pGame, tPlayer.pUnit, kTransmute, 0);
     Trade::ClickButton(tPlayer.pGame, tPlayer.pUnit, kCloseCube, 0);
     int nLeft = 0;
-    for (D2UnitStrc * p = d2game_items::Inv::GetFirstItem(d2game_items::InvOf(tPlayer.pUnit)); p; p = d2game_items::Inv::GetNextItem(p)) {
+    for (UNIT * p = d2game_items::Inv::GetFirstItem(d2game_items::InvOf(tPlayer.pUnit)); p; p = d2game_items::Inv::GetNextItem(p)) {
         nLeft += d2game_items::CItems::GetContainingInventoryPage(p) == INVPAGE_CUBE;
     }
     return nLeft;
@@ -47,7 +47,7 @@ void Run(bool bOn, std::initializer_list<const char *> aCodes, bool bOrgans) {
     PE::ForgetGame(pGame);
     PE::SetEnabled(bOn);
     pGame->nDifficulty = 2;
-    D2UnitStrc * pCube = d2game_items::GiveItem(tPlayer.pUnit, "box", 0, 0);
+    UNIT * pCube = d2game_items::GiveItem(tPlayer.pUnit, "box", 0, 0);
     CHECK(pCube != nullptr);
     if (pCube) {
         // taken when a portal opens; refused, the ingredients stay
@@ -82,7 +82,7 @@ TEST_CASE("pandemonium engine: a set refused below Hell or for what is open alre
         PE::ForgetGame(pGame);
         PE::SetEnabled(true);
         pGame->nDifficulty = c.nDifficulty;
-        D2UnitStrc * pCube = d2game_items::GiveItem(tPlayer.pUnit, "box", 0, 0);
+        UNIT * pCube = d2game_items::GiveItem(tPlayer.pUnit, "box", 0, 0);
         CHECK(pCube != nullptr);
         for (uint32_t n = 0; pCube && n <= c.nSets; n++) {
             CAPTURE(n);

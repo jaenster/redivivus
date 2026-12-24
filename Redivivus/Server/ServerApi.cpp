@@ -24,7 +24,7 @@
 #include <ctime>
 
 #include "Source/globals/globals.h"
-#include "Source/D2Client/D2ClientStrc.h"
+#include "Source/D2Client/SCLIENT.h"
 #include "Source/D2Client/Game/Game/SGAMEDATA.h"
 #include "Source/D2Game/D2Game.h"  // D2SCmdChatStartStrc
 #include "Source/D2Game/Game/Clients.h"
@@ -48,14 +48,14 @@ struct rd_server {
 };
 
 // Fog's pool managers (Fog/Memory.cpp; its Memory.data.h is Fog's own to include).
-namespace Fog::Memory { extern D2MemoryManagerStrc pGlobalPoolSystem; }
+namespace Fog::Memory { extern D2MemoryManagerStrc sgtMemorySystem; }
 
 namespace Redivivus::Server {
 namespace {
 
 namespace GS = D2Game::GAME::Server;
 
-// The game ids D2Game hands out: its game table's slots (Server.cpp gaQServerGameTokens).
+// The game ids D2Game hands out: its game table's slots (Server.cpp hGameArray).
 constexpr rd_game_id kServerGameSlots = 1024;
 
 enum Stage : LONG { kStageNone, kStageCreated, kStageRunning, kStageStopped, kStageDestroyed };
@@ -692,10 +692,10 @@ RD_SERVER_API rd_result RD_CALL rd_server_get_stats(rd_server * pServer, rd_serv
     t.max_pass_us = s.nMaxPassUs;
     // Taken: every manager Fog handed out, less the ones on its free list. Games come and go on
     // this thread, so the two agree here.
-    const D2MemoryManagerStrc & tPools = Fog::Memory::pGlobalPoolSystem;
+    const D2MemoryManagerStrc & tPools = Fog::Memory::sgtMemorySystem;
     t.pool_managers_total = (uint32_t)(sizeof(tPools.pManagers) / sizeof(tPools.pManagers[0]));
     if (tPools.bInit) {
-        t.pool_managers_in_use = (uint32_t)(tPools.nManagers - (int)tPools.nFreeManagerIndex);
+        t.pool_managers_in_use = (uint32_t)(tPools.nPoolSystems - (int)tPools.nFreeManagerIndex);
     }
     memcpy(pOut, &t, pOut->struct_size < sizeof(t) ? pOut->struct_size : sizeof(t));
     return RD_OK;
@@ -807,9 +807,9 @@ RD_SERVER_API rd_result RD_CALL rd_game_close(rd_server * pServer, rd_game_id nG
     // Each player leaves as a dropped connection does (DisconnectClient: the leave
     // event to the others, the save, the realm's leave, the connection closed); then the
     // empty game goes the way the engine's own idle cleanup sends it.
-    D2ClientStrc * pClient = pGame->pClient;
+    SCLIENT * pClient = pGame->pClient;
     while (pClient) {
-        D2ClientStrc * pNext = pClient->pNext;
+        SCLIENT * pNext = pClient->pNext;
         GS::DisconnectClient(pGame, pClient, 0);
         pClient = pNext;
     }
@@ -855,7 +855,7 @@ RD_SERVER_API rd_result RD_CALL rd_game_get_ex(rd_server * pServer, rd_game_id n
     if (!OnServerThread()) {
         return RD_ERR_WRONG_THREAD;
     }
-    // QServerExportGameStats indexes D2Game's game table (gaQServerGameTokens, 1024 slots)
+    // QServerExportGameStats indexes D2Game's game table (hGameArray, 1024 slots)
     // with the id unchecked: an id past it is no game, not a read past the table.
     if (nGameId > kServerGameSlots) {
         return RD_ERR_NOT_FOUND;
@@ -939,7 +939,7 @@ RD_SERVER_API rd_result RD_CALL rd_player_message(rd_server * pServer, const cha
     if (!pGame) {
         return RD_ERR_NOT_FOUND;
     }
-    D2ClientStrc * pClient = D2Game::GAME::Clients::GetClientFromGmeByClientId(pGame, nClientId);
+    SCLIENT * pClient = D2Game::GAME::Clients::GetClientFromGmeByClientId(pGame, nClientId);
     if (!pClient || pClient->ConnectionState != 4) {  // 4: in the game, its unit placed
         GS::Unlock(pGame);
         return RD_ERR_NOT_FOUND;
@@ -958,7 +958,7 @@ RD_SERVER_API rd_result RD_CALL rd_player_message(rd_server * pServer, const cha
         tPacket.nMessageType = 4;
         tPacket.nMessageColor = 4;  // gold
     }
-    CopyField(tPacket.szMessage, sizeof(tPacket.szMessage), szText);
+    CopyField(tPacket.bCustomText, sizeof(tPacket.bCustomText), szText);
     D2Game::GAME::SCmd::SendChatStart(pClient, &tPacket);
     GS::Unlock(pGame);
     return RD_OK;

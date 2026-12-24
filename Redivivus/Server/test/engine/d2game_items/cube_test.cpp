@@ -18,17 +18,17 @@ namespace Trade = D2Game::PLAYER::PlayerTrade;
 // server half (SpecialItemsBonuses) dispatches the cube's item spell, which sets the player's
 // interaction to the cube.
 // The player is busy while the cube is open (no ground pick-ups), so items go in before it opens.
-D2UnitStrc * GiveCube(D2UnitStrc * pPlayer) {
+UNIT * GiveCube(UNIT * pPlayer) {
     return GiveItem(pPlayer, "box", 0, 0);
 }
 
-void Open(D2UnitStrc * pPlayer, D2UnitStrc * pCube) {
+void Open(UNIT * pPlayer, UNIT * pCube) {
     BOOL bResult = 0;
     IMode::SpecialItemsBonuses(Town().pGame, pPlayer, UnitGetId(pCube), GridX(pPlayer), GridY(pPlayer), &bResult);
 }
 
-D2UnitStrc * OpenCube(D2UnitStrc * pPlayer) {
-    D2UnitStrc * pCube = GiveCube(pPlayer);
+UNIT * OpenCube(UNIT * pPlayer) {
+    UNIT * pCube = GiveCube(pPlayer);
     if (pCube) {
         Open(pPlayer, pCube);
     }
@@ -36,13 +36,13 @@ D2UnitStrc * OpenCube(D2UnitStrc * pPlayer) {
 }
 
 // A new item put into the cube's grid at (x, y).
-D2UnitStrc * IntoCube(D2UnitStrc * pPlayer, const char * szCode, int nX, int nY) {
+UNIT * IntoCube(UNIT * pPlayer, const char * szCode, int nX, int nY) {
     return GiveItem(pPlayer, szCode, nX, nY, false, QUALITY_NORMAL, INVPAGE_CUBE);
 }
 
-int CountInCube(D2UnitStrc * pPlayer, int32_t nClassId) {
+int CountInCube(UNIT * pPlayer, int32_t nClassId) {
     int n = 0;
-    for (D2UnitStrc * pItem = Inv::GetFirstItem(InvOf(pPlayer)); pItem; pItem = Inv::GetNextItem(pItem)) {
+    for (UNIT * pItem = Inv::GetFirstItem(InvOf(pPlayer)); pItem; pItem = Inv::GetNextItem(pItem)) {
         if (CItems::GetContainingInventoryPage(pItem) == INVPAGE_CUBE && (nClassId < 0 || pItem->nClassId == nClassId)) {
             n++;
         }
@@ -52,10 +52,10 @@ int CountInCube(D2UnitStrc * pPlayer, int32_t nClassId) {
 
 // The stash object (objects.txt row 0x10b) beside the spawn point.
 struct Stash {
-    D2UnitStrc * pStash = nullptr;
+    UNIT * pStash = nullptr;
     Stash() {
         Where & w = Town();
-        pStash = SUnit::CreateUnit(UNIT_OBJECT, 0x10b, w.nX + 3, w.nY + 3, w.pGame, w.pRoom, 1, 0, 0);
+        pStash = SUnit::CreateUnit(UNIT_OBJECT, 0x10b, w.nX + 3, w.nY + 3, w.pGame, w.pRoom, 1, OBJECT_MODE_NEUTRAL, 0);
     }
     ~Stash() {
         if (pStash) {
@@ -63,12 +63,12 @@ struct Stash {
         }
     }
     // The player operates it, as the object dispatcher calls the stash's operate function.
-    void Open(D2UnitStrc * pPlayer) {
+    void Open(UNIT * pPlayer) {
         D2ObjectOperateFnArg tArg;
         memset(&tArg, 0, sizeof(tArg));
         tArg.sArg.pGame = Town().pGame;
-        tArg.sArg.pVictim = pStash;
-        tArg.pAttacker = pPlayer;
+        tArg.sArg.hObject = pStash;
+        tArg.hPlayer = pPlayer;
         tArg.nObjectClassId = 0x10b;
         Trade::OperateFuncOpenStash(&tArg);
     }
@@ -79,9 +79,9 @@ struct Stash {
 TEST_CASE("d2game items: using the cube opens it as the player's interaction") {
     ITEMS_TEST_REQUIRE_TOWN();
     Hero tHero(0);
-    D2UnitStrc * pCube = OpenCube(tHero.pPlayer);
+    UNIT * pCube = OpenCube(tHero.pPlayer);
     REQUIRE(pCube != nullptr);
-    eD2UnitType eType = UNIT_COUNT;
+    UNIT_TYPE eType = NUM_UNITTYPE;
     uint32_t nGuid = 0;
     REQUIRE(SUnit::GetInteractInfo(tHero.pPlayer, &eType, &nGuid));
     CHECK(eType == UNIT_ITEM);
@@ -96,7 +96,7 @@ TEST_CASE("d2game items: the cube's grid is 3 x 4 and takes items by their items
     Hero tHero(0);
     REQUIRE(GiveCube(tHero.pPlayer) != nullptr);
     // inventory.txt: the expansion cube grid is 3 wide and 4 high.
-    D2UnitStrc * pAxe = IntoCube(tHero.pPlayer, "hax", 2, 1);  // 1x3
+    UNIT * pAxe = IntoCube(tHero.pPlayer, "hax", 2, 1);  // 1x3
     REQUIRE(pAxe != nullptr);
     CHECK(CItems::GetContainingInventoryPage(pAxe) == INVPAGE_CUBE);
     CHECK(IntoCube(tHero.pPlayer, "hax", 0, 2) == nullptr);   // rows 2..4: past the bottom
@@ -112,8 +112,8 @@ TEST_CASE("d2game items: three chipped gems of a kind transmute into the flawed 
     for (const auto & tPair : kPairs) {
         INFO(tPair[0]);
         Hero tHero(0);
-        SetStat(tHero.pPlayer, UNITSTAT_level, 30);
-        D2UnitStrc * pCube = GiveCube(tHero.pPlayer);
+        SetStat(tHero.pPlayer, STATS_LEVEL, 30);
+        UNIT * pCube = GiveCube(tHero.pPlayer);
         REQUIRE(pCube != nullptr);
         REQUIRE(IntoCube(tHero.pPlayer, tPair[0], 0, 0) != nullptr);
         REQUIRE(IntoCube(tHero.pPlayer, tPair[0], 1, 0) != nullptr);
@@ -139,8 +139,8 @@ TEST_CASE("d2game items: three runes of a kind transmute into the next rune") {
     for (const auto & tPair : kPairs) {
         INFO(tPair[0]);
         Hero tHero(0);
-        SetStat(tHero.pPlayer, UNITSTAT_level, 30);
-        D2UnitStrc * pCube = GiveCube(tHero.pPlayer);
+        SetStat(tHero.pPlayer, STATS_LEVEL, 30);
+        UNIT * pCube = GiveCube(tHero.pPlayer);
         REQUIRE(pCube != nullptr);
         for (int i = 0; i < 3; i++) {
             REQUIRE(IntoCube(tHero.pPlayer, tPair[0], i, 0) != nullptr);
@@ -155,8 +155,8 @@ TEST_CASE("d2game items: three runes of a kind transmute into the next rune") {
 TEST_CASE("d2game items: three healing and three mana potions with a chipped gem make a rejuvenation") {
     ITEMS_TEST_REQUIRE_TOWN();
     Hero tHero(0);
-    SetStat(tHero.pPlayer, UNITSTAT_level, 30);
-    D2UnitStrc * pCube = GiveCube(tHero.pPlayer);
+    SetStat(tHero.pPlayer, STATS_LEVEL, 30);
+    UNIT * pCube = GiveCube(tHero.pPlayer);
     REQUIRE(pCube != nullptr);
     // cubemain.txt: "hpot,qty=3" + "mpot,qty=3" + "gem0" -> rvs (Rejuvenation Potion).
     for (int i = 0; i < 3; i++) {
@@ -186,36 +186,36 @@ TEST_CASE("d2game items: transmuting with the cube closed does nothing") {
 TEST_CASE("d2game items: gold moves between pack and stash within both limits") {
     ITEMS_TEST_REQUIRE_TOWN();
     Hero tHero(0);
-    SetStat(tHero.pPlayer, UNITSTAT_level, 10);  // pack limit 10 x 10000
-    SetStat(tHero.pPlayer, UNITSTAT_gold, 60000);
+    SetStat(tHero.pPlayer, STATS_LEVEL, 10);  // pack limit 10 x 10000
+    SetStat(tHero.pPlayer, STATS_GOLD, 60000);
     Stash tStash;
     REQUIRE(tStash.pStash != nullptr);
     tStash.Open(tHero.pPlayer);
-    eD2UnitType eType = UNIT_COUNT;
+    UNIT_TYPE eType = NUM_UNITTYPE;
     uint32_t nGuid = 0;
     REQUIRE(SUnit::GetInteractInfo(tHero.pPlayer, &eType, &nGuid));
     CHECK(eType == UNIT_OBJECT);
     // 0x14 deposits.
     Trade::ClickButton(Town().pGame, tHero.pPlayer, 0x14, 25000);
-    CHECK(Stat(tHero.pPlayer, UNITSTAT_gold) == 35000);
-    CHECK(Stat(tHero.pPlayer, UNITSTAT_goldbank) == 25000);
+    CHECK(Stat(tHero.pPlayer, STATS_GOLD) == 35000);
+    CHECK(Stat(tHero.pPlayer, STATS_GOLDBANK) == 25000);
     // More than carried: nothing moves.
     Trade::ClickButton(Town().pGame, tHero.pPlayer, 0x14, 35001);
-    CHECK(Stat(tHero.pPlayer, UNITSTAT_gold) == 35000);
+    CHECK(Stat(tHero.pPlayer, STATS_GOLD) == 35000);
     // 0x13 withdraws.
     Trade::ClickButton(Town().pGame, tHero.pPlayer, 0x13, 5000);
-    CHECK(Stat(tHero.pPlayer, UNITSTAT_gold) == 40000);
-    CHECK(Stat(tHero.pPlayer, UNITSTAT_goldbank) == 20000);
+    CHECK(Stat(tHero.pPlayer, STATS_GOLD) == 40000);
+    CHECK(Stat(tHero.pPlayer, STATS_GOLDBANK) == 20000);
     // A withdrawal past the pack limit (100000) is refused whole.
-    SetStat(tHero.pPlayer, UNITSTAT_goldbank, 90000);
+    SetStat(tHero.pPlayer, STATS_GOLDBANK, 90000);
     Trade::ClickButton(Town().pGame, tHero.pPlayer, 0x13, 70000);
-    CHECK(Stat(tHero.pPlayer, UNITSTAT_gold) == 40000);
-    CHECK(Stat(tHero.pPlayer, UNITSTAT_goldbank) == 90000);
+    CHECK(Stat(tHero.pPlayer, STATS_GOLD) == 40000);
+    CHECK(Stat(tHero.pPlayer, STATS_GOLDBANK) == 90000);
     // A deposit past the stash limit (2500000) fills the stash to the limit.
-    SetStat(tHero.pPlayer, UNITSTAT_goldbank, 2500000 - 1000);
+    SetStat(tHero.pPlayer, STATS_GOLDBANK, 2500000 - 1000);
     Trade::ClickButton(Town().pGame, tHero.pPlayer, 0x14, 5000);
-    CHECK(Stat(tHero.pPlayer, UNITSTAT_goldbank) == 2500000);
-    CHECK(Stat(tHero.pPlayer, UNITSTAT_gold) == 39000);
+    CHECK(Stat(tHero.pPlayer, STATS_GOLDBANK) == 2500000);
+    CHECK(Stat(tHero.pPlayer, STATS_GOLD) == 39000);
     // 0x12 closes the stash.
     Trade::ClickButton(Town().pGame, tHero.pPlayer, 0x12, 0);
     CHECK_FALSE(SUnit::GetInteractInfo(tHero.pPlayer, &eType, &nGuid));
@@ -226,7 +226,7 @@ TEST_CASE("d2game items: an item placed in the stash grid stays on the stash pag
     Hero tHero(0);
     // inventory.txt: the expansion stash is 6 wide and 8 high.
     const D2ItemsTxt * pSword = ItemsTxt("lsd");
-    D2UnitStrc * pItem = GiveItem(tHero.pPlayer, "lsd", 6 - pSword->bInvWidth, 8 - pSword->bInvHeight, false,
+    UNIT * pItem = GiveItem(tHero.pPlayer, "lsd", 6 - pSword->bInvWidth, 8 - pSword->bInvHeight, false,
                                   QUALITY_NORMAL, INVPAGE_STASH);
     REQUIRE(pItem != nullptr);
     CHECK(CItems::GetContainingInventoryPage(pItem) == INVPAGE_STASH);

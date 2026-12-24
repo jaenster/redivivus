@@ -508,10 +508,10 @@ HACCEL ghAccelTable = nullptr; D2_GLOBAL_GUARD(ghAccelTable, "D2Client::GAME::Ga
 // Initialized scalars
 // =============================================================================
 
-D2DrlgActStrc * sgpDrlgAct = 0; D2_GLOBAL_GUARD(sgpDrlgAct, "D2Client::GAME::Game::sgpDrlgAct");
+ACT * ghAct = 0; D2_GLOBAL_GUARD(ghAct, "D2Client::GAME::Game::ghAct");
 D2Game_Line0x546 * D2GameGame0x546 = 0; D2_GLOBAL_GUARD(D2GameGame0x546, "D2Client::GAME::Game::D2GameGame0x546");
 uint32_t gnWeatherOverlayActId = 0; D2_GLOBAL_GUARD(gnWeatherOverlayActId, "D2Client::GAME::Game::gnWeatherOverlayActId");
-D2GameViewStrc * D2GameView = 0; D2_GLOBAL_GUARD(D2GameView, "D2Client::GAME::Game::D2GameView");
+TVIEWDATA * D2GameView = 0; D2_GLOBAL_GUARD(D2GameView, "D2Client::GAME::Game::D2GameView");
 
 } // namespace D2Client::GAME::Game
 
@@ -1112,7 +1112,7 @@ char * gaLanguageNamesNpcMenu[15] = { // 1.14d: 007273a8
 // Initialized scalars
 // =============================================================================
 
-D2UnitStrc * gnMonsterSpecialType = nullptr; D2_GLOBAL_GUARD(gnMonsterSpecialType, "D2Client::UI::npcmenu::gnMonsterSpecialType");
+::UNIT * gnMonsterSpecialType = nullptr; D2_GLOBAL_GUARD(gnMonsterSpecialType, "D2Client::UI::npcmenu::gnMonsterSpecialType");
 uint32_t gnNpcMenuMercHireCost1 = 0; D2_GLOBAL_GUARD(gnNpcMenuMercHireCost1, "D2Client::UI::npcmenu::gnNpcMenuMercHireCost1");
 uint32_t gnNpcMenuMercHireCost2 = 0; D2_GLOBAL_GUARD(gnNpcMenuMercHireCost2, "D2Client::UI::npcmenu::gnNpcMenuMercHireCost2");
 
@@ -1576,7 +1576,7 @@ char gszLngFileName[260] = {}; D2_GLOBAL_GUARD(gszLngFileName, "D2Client::Lng::g
 // Initialized scalars
 // =============================================================================
 
-HMODULE ghLngLibrary = 0; D2_GLOBAL_GUARD(ghLngLibrary, "D2Client::Lng::ghLngLibrary");
+HMODULE sghLNGInstance = 0; D2_GLOBAL_GUARD(sghLNGInstance, "D2Client::Lng::sghLNGInstance");
 
 } // namespace D2Client::Lng
 
@@ -1588,7 +1588,7 @@ namespace D2Client::UI::Dialog {
 
 D2DialogStrc * gpDialog = 0; D2_GLOBAL_GUARD(gpDialog, "D2Client::UI::Dialog::gpDialog");
 D2DialogStrc * gpTradeAgreeDialog = 0; D2_GLOBAL_GUARD(gpTradeAgreeDialog, "D2Client::UI::Dialog::gpTradeAgreeDialog");
-D2DialogStrc * gpTradeCancelDialog = 0; D2_GLOBAL_GUARD(gpTradeCancelDialog, "D2Client::UI::Dialog::gpTradeCancelDialog");
+D2DialogStrc * sghDialogWaitingForOther = 0; D2_GLOBAL_GUARD(sghDialogWaitingForOther, "D2Client::UI::Dialog::sghDialogWaitingForOther");
 D2DialogStrc * gpHoradricCubeDialog = 0; D2_GLOBAL_GUARD(gpHoradricCubeDialog, "D2Client::UI::Dialog::gpHoradricCubeDialog");
 
 } // namespace D2Client::UI::Dialog
@@ -1609,25 +1609,25 @@ namespace D2Client::UNIT::CUnit {
 // Initialized data (arrays, structs, tables)
 // =============================================================================
 
-D2UnitStrc * ClientSideUnitHashTables[6][128] = {}; D2_GLOBAL_GUARD(ClientSideUnitHashTables, "D2Client::UNIT::CUnit::ClientSideUnitHashTables");
+::UNIT * ClientSideUnitHashTables[6][128] = {}; D2_GLOBAL_GUARD(ClientSideUnitHashTables, "D2Client::UNIT::CUnit::ClientSideUnitHashTables");
 
-D2UnitStrc * ServerSideUnitHashTables[6][128] = {}; D2_GLOBAL_GUARD(ServerSideUnitHashTables, "D2Client::UNIT::CUnit::ServerSideUnitHashTables");
+::UNIT * ServerSideUnitHashTables[6][128] = {}; D2_GLOBAL_GUARD(ServerSideUnitHashTables, "D2Client::UNIT::CUnit::ServerSideUnitHashTables");
 
 // =============================================================================
 // Initialized scalars
 // =============================================================================
 
-D2UnitStrc * ClientSideUnitHashTables_1__0_[6][128] = {}; D2_GLOBAL_GUARD(ClientSideUnitHashTables_1__0_, "D2Client::UNIT::CUnit::ClientSideUnitHashTables_1__0_");
-D2UnitStrc * ClientSideUnitHashTables_1__1_[6][128] = {}; D2_GLOBAL_GUARD(ClientSideUnitHashTables_1__1_, "D2Client::UNIT::CUnit::ClientSideUnitHashTables_1__1_");
-D2UnitStrc * ClientSideUnitHashTables_2__0_[6][128] = {}; D2_GLOBAL_GUARD(ClientSideUnitHashTables_2__0_, "D2Client::UNIT::CUnit::ClientSideUnitHashTables_2__0_");
-D2UnitStrc * ClientSideUnitHashTables_3__0_[6][128] = {}; D2_GLOBAL_GUARD(ClientSideUnitHashTables_3__0_, "D2Client::UNIT::CUnit::ClientSideUnitHashTables_3__0_");
-D2UnitStrc * ServerSideUnitHashTables_0__1_[6][128] = {}; D2_GLOBAL_GUARD(ServerSideUnitHashTables_0__1_, "D2Client::UNIT::CUnit::ServerSideUnitHashTables_0__1_");
-D2UnitStrc * ServerSideUnitHashTables_1__0_[6][128] = {}; D2_GLOBAL_GUARD(ServerSideUnitHashTables_1__0_, "D2Client::UNIT::CUnit::ServerSideUnitHashTables_1__0_");
-D2UnitStrc * ServerSideUnitHashTables_1__1_[6][128] = {}; D2_GLOBAL_GUARD(ServerSideUnitHashTables_1__1_, "D2Client::UNIT::CUnit::ServerSideUnitHashTables_1__1_");
-D2UnitStrc * ServerSideUnitHashTables_2__0_[6][128] = {}; D2_GLOBAL_GUARD(ServerSideUnitHashTables_2__0_, "D2Client::UNIT::CUnit::ServerSideUnitHashTables_2__0_");
-D2UnitStrc * ServerSideUnitHashTables_3__0_[6][128] = {}; D2_GLOBAL_GUARD(ServerSideUnitHashTables_3__0_, "D2Client::UNIT::CUnit::ServerSideUnitHashTables_3__0_");
-D2UnitStrc * ServerSideUnitHashTables_4__0_[6][128] = {}; D2_GLOBAL_GUARD(ServerSideUnitHashTables_4__0_, "D2Client::UNIT::CUnit::ServerSideUnitHashTables_4__0_");
-D2UnitStrc * pPlayerUnit = 0; D2_GLOBAL_GUARD(pPlayerUnit, "D2Client::UNIT::CUnit::pPlayerUnit");
+::UNIT * ClientSideUnitHashTables_1__0_[6][128] = {}; D2_GLOBAL_GUARD(ClientSideUnitHashTables_1__0_, "D2Client::UNIT::CUnit::ClientSideUnitHashTables_1__0_");
+::UNIT * ClientSideUnitHashTables_1__1_[6][128] = {}; D2_GLOBAL_GUARD(ClientSideUnitHashTables_1__1_, "D2Client::UNIT::CUnit::ClientSideUnitHashTables_1__1_");
+::UNIT * ClientSideUnitHashTables_2__0_[6][128] = {}; D2_GLOBAL_GUARD(ClientSideUnitHashTables_2__0_, "D2Client::UNIT::CUnit::ClientSideUnitHashTables_2__0_");
+::UNIT * ClientSideUnitHashTables_3__0_[6][128] = {}; D2_GLOBAL_GUARD(ClientSideUnitHashTables_3__0_, "D2Client::UNIT::CUnit::ClientSideUnitHashTables_3__0_");
+::UNIT * ServerSideUnitHashTables_0__1_[6][128] = {}; D2_GLOBAL_GUARD(ServerSideUnitHashTables_0__1_, "D2Client::UNIT::CUnit::ServerSideUnitHashTables_0__1_");
+::UNIT * ServerSideUnitHashTables_1__0_[6][128] = {}; D2_GLOBAL_GUARD(ServerSideUnitHashTables_1__0_, "D2Client::UNIT::CUnit::ServerSideUnitHashTables_1__0_");
+::UNIT * ServerSideUnitHashTables_1__1_[6][128] = {}; D2_GLOBAL_GUARD(ServerSideUnitHashTables_1__1_, "D2Client::UNIT::CUnit::ServerSideUnitHashTables_1__1_");
+::UNIT * ServerSideUnitHashTables_2__0_[6][128] = {}; D2_GLOBAL_GUARD(ServerSideUnitHashTables_2__0_, "D2Client::UNIT::CUnit::ServerSideUnitHashTables_2__0_");
+::UNIT * ServerSideUnitHashTables_3__0_[6][128] = {}; D2_GLOBAL_GUARD(ServerSideUnitHashTables_3__0_, "D2Client::UNIT::CUnit::ServerSideUnitHashTables_3__0_");
+::UNIT * ServerSideUnitHashTables_4__0_[6][128] = {}; D2_GLOBAL_GUARD(ServerSideUnitHashTables_4__0_, "D2Client::UNIT::CUnit::ServerSideUnitHashTables_4__0_");
+::UNIT * pPlayerUnit = 0; D2_GLOBAL_GUARD(pPlayerUnit, "D2Client::UNIT::CUnit::pPlayerUnit");
 
 } // namespace D2Client::UNIT::CUnit
 

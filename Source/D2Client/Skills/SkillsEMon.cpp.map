@@ -26,7 +26,7 @@
       ],
       "usedTypes": [
         "D2SkillArgStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "eMissilesId",
         "int32_t"
@@ -84,7 +84,7 @@
         "D2SeedStrc",
         "D2SkillArgStrc",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "eMissilesId",
         "int16_t",
@@ -131,7 +131,7 @@
       ],
       "usedTypes": [
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "eMissilesId",
         "int32_t"
@@ -170,7 +170,7 @@
       ],
       "usedTypes": [
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "eMissilesId",
         "int16_t",
@@ -216,7 +216,7 @@
       "usedTypes": [
         "D2MissilesTxt",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "eMissilesId",
         "int32_t",
@@ -255,7 +255,7 @@
         "CastAttack"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "eMissilesId",
         "int32_t"
@@ -293,7 +293,7 @@
         "CastAttack"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "eMissilesId",
         "int32_t"
@@ -333,7 +333,7 @@
         "SetPosVectorShifted"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "eMissilesId",
         "int32_t"
@@ -372,7 +372,7 @@
       ],
       "usedTypes": [
         "D2SkillArgStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "eMissilesId",
         "int32_t",
@@ -424,9 +424,9 @@
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "eMissilesId",
         "int32_t",
         "uint8_t"
@@ -473,7 +473,7 @@
       ],
       "usedTypes": [
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "eMissilesId",
         "int32_t"
@@ -509,7 +509,7 @@
         "SetShake"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "int32_t"
       ],
@@ -559,7 +559,7 @@
       "usedTypes": [
         "D2MissilesTxt",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "eMissilesId",
         "int32_t",
@@ -603,7 +603,7 @@
       "usedTypes": [
         "D2SkillStrc",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "int32_t"
       ],
@@ -648,7 +648,7 @@
       "usedTypes": [
         "D2SkillStrc",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "int32_t",
         "uint32_t"
@@ -690,9 +690,9 @@
       ],
       "usedTypes": [
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "4a9245b1",
@@ -732,7 +732,7 @@
       "usedTypes": [
         "D2SkillStrc",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "eMissilesId",
         "int32_t"
@@ -776,7 +776,7 @@
       ],
       "usedTypes": [
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "int32_t",
         "uint32_t"
@@ -818,7 +818,7 @@
       "usedTypes": [
         "D2SkillStrc",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "eMissilesId",
         "int32_t"
@@ -855,7 +855,7 @@
         "MoveUnitToUnitPosition"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "int32_t"
       ],
@@ -889,7 +889,7 @@
         "SkillsCltCheckSkillIsValid"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "f78d30f0",
@@ -937,10 +937,10 @@
         "sCltCreateMissileAtUnit"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillStrc",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "eMissilesId",
         "fpMissileSrvDoFuncData",
@@ -983,7 +983,7 @@
       "usedTypes": [
         "D2SkillArgStrc",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "int32_t"
       ],
@@ -1032,7 +1032,7 @@
       "usedTypes": [
         "D2SkillArgStrc",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "eD2States",
         "eMissilesId",
@@ -1075,7 +1075,7 @@
         "SetTargetY"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "eMissilesId",
         "int32_t"

@@ -44,16 +44,16 @@ TEST_CASE("quests: A4Q0 Tyrael's greeting shows until the message completes it")
     ::SGAMEDATA * pGame = tPlayer.pGame;
     D2QuestDataStrc * pQuest = Quest(pGame, QUESTINT_SpokeToTyrael);
     D2BitBufferStrc * pRecord = tPlayer.Record();
-    D2UnitStrc * pTyrael = SpawnNear(pGame, tPlayer.pUnit, kTyrael);
-    D2UnitStrc * pOther = SpawnNear(pGame, tPlayer.pUnit, kHadriel, -3, 3);
+    UNIT * pTyrael = SpawnNear(pGame, tPlayer.pUnit, kTyrael);
+    UNIT * pOther = SpawnNear(pGame, tPlayer.pUnit, kHadriel, -3, 3);
     REQUIRE(pTyrael != nullptr);
     REQUIRE(pOther != nullptr);
     Unset(pRecord, QUEST_SpokeToTyrael, QUESTSTATE_Completed);
 
     // InitData: slot 0 and 0xb, record 24, the table's one line Tyrael 0x298.
-    CHECK(pQuest->nQuestIdReal == QUEST_SpokeToTyrael);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[0] == A4Q0::NpcActivateCallback);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[0xb] == A4Q0::ScrollMessageCallback);
+    CHECK(pQuest->eFilter == QUEST_SpokeToTyrael);
+    CHECK(pQuest->sStateFunctions.pCallback[0] == A4Q0::NpcActivateCallback);
+    CHECK(pQuest->sStateFunctions.pCallback[0xb] == A4Q0::ScrollMessageCallback);
     CHECK(GossipStrings(pQuest, 0, kTyrael) == std::vector<int>{0x298});
 
     // NpcActivateCallback: Tyrael, not completed -> row 0; another npc -> nothing.
@@ -83,12 +83,12 @@ TEST_CASE("quests: A4Q4 Hadriel's lines follow Hell's Forge and Diablo's death")
     D2QuestDataStrc * pQuest = Quest(pGame, QUESTINT_SpokeToMalachai);
     D2QuestDataStrc * pTerror = Quest(pGame, QUESTINT_TerrorsEnd);
     D2BitBufferStrc * pRecord = tPlayer.Record();
-    D2UnitStrc * pHadriel = SpawnNear(pGame, tPlayer.pUnit, kHadriel);
-    D2UnitStrc * pTyrael = SpawnNear(pGame, tPlayer.pUnit, kTyrael, -3, 3);
+    UNIT * pHadriel = SpawnNear(pGame, tPlayer.pUnit, kHadriel);
+    UNIT * pTyrael = SpawnNear(pGame, tPlayer.pUnit, kTyrael, -3, 3);
     REQUIRE(pHadriel != nullptr);
     REQUIRE(pTyrael != nullptr);
 
-    CHECK(pQuest->nQuestIdReal == QUEST_SpokeToMalachai);
+    CHECK(pQuest->eFilter == QUEST_SpokeToMalachai);
     // The table: row 0 Hadriel 0x29c (forge not done), row 1 Hadriel 0x29d.
     CHECK(GossipStrings(pQuest, 0, kHadriel) == std::vector<int>{0x29c});
     CHECK(GossipStrings(pQuest, 1, kHadriel) == std::vector<int>{0x29d});

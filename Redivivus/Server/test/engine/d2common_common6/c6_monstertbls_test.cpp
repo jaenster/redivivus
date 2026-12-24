@@ -2,7 +2,7 @@
 //
 // D2Common's monster tables (DataTbls/MonsterTbls.cpp): the per-table unloaders the game only
 // reaches through UnloadMonsterTxts at shutdown, each run over a fresh copy its loader compiles
-// here, and CompileUniqueTitleTxt. The live sgtDataTable is saved and put back around each case.
+// here, and CompileUniqueTitleTxt. The live sgtDataTables is saved and put back around each case.
 #include "Source/globals/globals.h"
 #include "Source/D2Common/D2Common.h"
 #include "Source/D2Common/D2Common.globals.h"
@@ -23,8 +23,8 @@ namespace MT = D2Common::DATATBLS::MonsterTbls;
 
 struct SavedTables {
     D2DataTableTxtStrc tables;
-    SavedTables() { memcpy(&tables, &MT::sgtDataTable, sizeof(tables)); }
-    ~SavedTables() { memcpy(&MT::sgtDataTable, &tables, sizeof(tables)); }
+    SavedTables() { memcpy(&tables, &MT::sgtDataTables, sizeof(tables)); }
+    ~SavedTables() { memcpy(&MT::sgtDataTables, &tables, sizeof(tables)); }
 };
 
 // A table compiled straight from its .bin (the record layout does not matter to a free).
@@ -44,7 +44,7 @@ using namespace c6_monstertbls;
 TEST_CASE("d2common: c6 tables monster unloaders free fresh copies of their tables") {
     ENGINE_TEST_REQUIRE_DATA();
     SavedTables saved;
-    D2DataTableTxtStrc & t = MT::sgtDataTable;
+    D2DataTableTxtStrc & t = MT::sgtDataTables;
     const D2DataTableTxtStrc & live = saved.tables;
 
     MT::AllocTxtMonumod(nullptr);
@@ -63,7 +63,7 @@ TEST_CASE("d2common: c6 tables monster unloaders free fresh copies of their tabl
     CHECK(t.nTxtSuperUniquesSize == 66);
     CHECK(t.nTxtSuperUniquesSize == live.nTxtSuperUniquesSize);
     for (int i = 0; i < 66; ++i) {
-        CHECK(t.aTxtSuperUniquesHardcoded[i] == live.aTxtSuperUniquesHardcoded[i]);
+        CHECK(t.pwSuperUniqueLookup[i] == live.pwSuperUniqueLookup[i]);
     }
     MT::UnloadSuperUniquesTxt();
     CHECK(t.pTxtSuperUniques == nullptr);
@@ -110,13 +110,13 @@ TEST_CASE("d2common: c6 tables monster unloaders free fresh copies of their tabl
     CHECK(t.nTxtMonLvlSize == 3);
 
     MT::AllocTxtMonEquip(nullptr);
-    CHECK(t.nTxtMonEquipSize == live.nTxtMonEquipSize);
+    CHECK(t.nMonEquip == live.nMonEquip);
     MT::UnloadMonEquipTxt();
-    CHECK(t.nTxtMonEquipSize == 0);
+    CHECK(t.nMonEquip == 0);
     t.pTxtMonEquip = nullptr;
-    t.nTxtMonEquipSize = 3;
+    t.nMonEquip = 3;
     MT::UnloadMonEquipTxt();
-    CHECK(t.nTxtMonEquipSize == 3);
+    CHECK(t.nMonEquip == 3);
 
     MT::AllocTxtNpc(nullptr);
     CHECK(t.nTxtNpcSize == live.nTxtNpcSize);
@@ -124,11 +124,11 @@ TEST_CASE("d2common: c6 tables monster unloaders free fresh copies of their tabl
 
     // monstats: UnloadMonStatsTxt (0014809e) frees table and link and nulls the table.
     int nMonStats = 0;
-    t.pTxtMonStats = (D2MonStatsTxt *)CompileBin("monstats", &nMonStats);
+    t.ptMonsterStats = (D2MonStatsTxt *)CompileBin("monstats", &nMonStats);
     t.pTxtMonStatsLink = Fog::Src::Excel::CreateTxtLinkStrc((char *)__FILE__, __LINE__);
-    CHECK(nMonStats == live.nTxtMonStatsSize);
+    CHECK(nMonStats == live.nMonsterStats);
     MT::UnloadMonStatsTxt();
-    CHECK(t.pTxtMonStats == nullptr);
+    CHECK(t.ptMonsterStats == nullptr);
     MT::UnloadMonStatsTxt();
 
     // sounds: only the bUseTxt build loads it; FreeTxtSounds frees whatever is there.
@@ -146,7 +146,7 @@ TEST_CASE("d2common: c6 tables monster unloaders free fresh copies of their tabl
 // names the same title before and after. The old copy is not freed (the function never frees).
 TEST_CASE("d2common: c6 tables CompileUniqueTitleTxt refills a unique-name slot alike") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc & unit = *(D2UnitStrc *)calloc(1, sizeof(D2UnitStrc));
+    UNIT & unit = *(UNIT *)calloc(1, sizeof(UNIT));
     unit.sSeed.nSeedLow = 0x1234;
     unit.sSeed.nSeedHigh = 0x29a;
     uint16_t * pBefore = MT::GetRandomUniquePrefix(&unit);

@@ -562,7 +562,7 @@
         "FreeClientMemory"
       ],
       "usedTypes": [
-        "eD2ApplicationMode"
+        "MODSTATE"
       ],
       "dh": "a06a98b0",
       "paramStorage": [
@@ -654,7 +654,7 @@
       "usedTypes": [
         "D2IniConfigStrc",
         "char *",
-        "eD2ApplicationMode",
+        "MODSTATE",
         "int32_t",
         "uint32_t"
       ],

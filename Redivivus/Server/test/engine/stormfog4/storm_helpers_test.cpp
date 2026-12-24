@@ -72,11 +72,11 @@ TEST_CASE("storm: Shutdown sets the shutdown flag, which makes SErrDisplayError 
     gnShutdownHandler = 0;
     Storm::Source::SErr::SErrRegisterHandler(CountingHandler);
     CHECK(SY::Shutdown(3) == 0);
-    CHECK(gbSSystemShutdownInProgress == 1);
+    CHECK(s_suppress == 1);
     CHECK(Storm::Source::SErr::SErrDisplayError(0x8510007f, nullptr, 0, nullptr, 1, 1) == 0);
     CHECK(gnShutdownHandler == 0);
     SY::SetShutdownFlag(0);
-    CHECK(gbSSystemShutdownInProgress == 0);
+    CHECK(s_suppress == 0);
     Storm::Source::SErr::SErrUnregisterHandler(CountingHandler);
     char szText[] = "a,b;c";
     char szSet[] = ";,";

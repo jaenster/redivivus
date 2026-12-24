@@ -17,7 +17,7 @@ namespace player3_save {
 namespace It = d2game_items;
 
 // The offset of the item's own save record (made by the same serializer) inside the image, or -1.
-int64_t RecordAt(const std::vector<uint8_t> & aImage, ::SGAMEDATA * pGame, D2UnitStrc * pOwner, D2UnitStrc * pItem) {
+int64_t RecordAt(const std::vector<uint8_t> & aImage, ::SGAMEDATA * pGame, UNIT * pOwner, UNIT * pItem) {
     const std::vector<uint8_t> aRecord = ItemRecord(pGame, pOwner, pItem);
     if (aRecord.empty()) {
         return -1;
@@ -26,8 +26,8 @@ int64_t RecordAt(const std::vector<uint8_t> & aImage, ::SGAMEDATA * pGame, D2Uni
     return it == aImage.end() ? -1 : (int64_t)(it - aImage.begin());
 }
 
-D2UnitStrc * FirstOf(D2UnitStrc * pPlayer, const char * szCode) {
-    for (D2UnitStrc * p = It::Inv::GetFirstItem(pPlayer->pInventory); p; p = It::Inv::GetNextItem(p)) {
+UNIT * FirstOf(UNIT * pPlayer, const char * szCode) {
+    for (UNIT * p = It::Inv::GetFirstItem(pPlayer->pInventory); p; p = It::Inv::GetNextItem(p)) {
         if (p->nClassId == It::ClassIdOf(szCode)) {
             return p;
         }
@@ -51,8 +51,8 @@ std::vector<uint8_t> BaseImage(uint8_t nClass, const char * szName) {
 
 // Takes the starting weapon and shield off the body, so the hands hold only what the case puts there.
 void EmptyHands(TestPlayer & tPlayer) {
-    for (int nLoc : {BODYLOC_R_ARM, BODYLOC_L_ARM}) {
-        D2UnitStrc * pItem = It::Inv::GetItemByGridOffset(tPlayer.pUnit->pInventory, nLoc);
+    for (int nLoc : {INVBODYLOC_RARM, INVBODYLOC_LARM}) {
+        UNIT * pItem = It::Inv::INVENTORYGetBodyItemByLocation(tPlayer.pUnit->pInventory, nLoc);
         if (pItem) {
             It::Inv::RemoveItem(tPlayer.pUnit->pInventory, pItem);
             It::SUnit::FreeServerUnit(tPlayer.pGame, pItem);
@@ -73,17 +73,17 @@ TEST_CASE("player3: a save writes the bow hand before the quiver hand, the curso
         TestPlayer tPlayer(aBase.data(), (uint32_t)aBase.size(), 0, "P3SaveBow");
         REQUIRE(tPlayer.Ok());
         EmptyHands(tPlayer);
-        It::SetStat(tPlayer.pUnit, UNITSTAT_level, 30);
-        D2UnitStrc * pBow = It::WearItem(tPlayer.pUnit, "sbw", BODYLOC_L_ARM);
+        It::SetStat(tPlayer.pUnit, STATS_LEVEL, 30);
+        UNIT * pBow = It::WearItem(tPlayer.pUnit, "sbw", INVBODYLOC_LARM);
         REQUIRE(pBow != nullptr);
-        D2UnitStrc * pQuiver = It::WearItem(tPlayer.pUnit, "aqv", BODYLOC_R_ARM);
+        UNIT * pQuiver = It::WearItem(tPlayer.pUnit, "aqv", INVBODYLOC_RARM);
         REQUIRE(pQuiver != nullptr);
         REQUIRE(It::Inv::GetEquipedWeapon(tPlayer.pUnit->pInventory) == pBow);
-        D2UnitStrc * pRing = It::GroundItem("rin", QUALITY_MAGIC);
+        UNIT * pRing = It::GroundItem("rin", QUALITY_MAGIC);
         REQUIRE(pRing != nullptr);
         REQUIRE(It::PickUp(tPlayer.pUnit, pRing));
         REQUIRE(It::Inv::INVENTORYGetHandItem(tPlayer.pUnit->pInventory) == pRing);
-        D2UnitStrc * pGrid = FirstOf(tPlayer.pUnit, "tsc");
+        UNIT * pGrid = FirstOf(tPlayer.pUnit, "tsc");
         aSave = tPlayer.Save();
         REQUIRE(!aSave.empty());
         const int64_t nBow = RecordAt(aSave, tPlayer.pGame, tPlayer.pUnit, pBow);
@@ -103,7 +103,7 @@ TEST_CASE("player3: a save writes the bow hand before the quiver hand, the curso
         const size_t nList = ItemListAt(aSave);
         REQUIRE(nList > 0);
         int nCarried = 0;
-        for (D2UnitStrc * p = It::Inv::GetFirstItem(tPlayer.pUnit->pInventory); p; p = It::Inv::GetNextItem(p)) {
+        for (UNIT * p = It::Inv::GetFirstItem(tPlayer.pUnit->pInventory); p; p = It::Inv::GetNextItem(p)) {
             nCarried++;
         }
         CHECK((int)ReadU16(&aSave[nList + 2]) == nCarried + 1);
@@ -114,13 +114,13 @@ TEST_CASE("player3: a save writes the bow hand before the quiver hand, the curso
     TestPlayer tLoaded(aSave.data(), (uint32_t)aSave.size(), 0, "P3SaveBow");
     INFO("join result " << tLoaded.nJoinResult);
     REQUIRE(tLoaded.Ok());
-    D2UnitStrc * pBow = It::Inv::GetItemByGridOffset(tLoaded.pUnit->pInventory, BODYLOC_L_ARM);
-    D2UnitStrc * pQuiver = It::Inv::GetItemByGridOffset(tLoaded.pUnit->pInventory, BODYLOC_R_ARM);
+    UNIT * pBow = It::Inv::INVENTORYGetBodyItemByLocation(tLoaded.pUnit->pInventory, INVBODYLOC_LARM);
+    UNIT * pQuiver = It::Inv::INVENTORYGetBodyItemByLocation(tLoaded.pUnit->pInventory, INVBODYLOC_RARM);
     REQUIRE(pBow != nullptr);
     REQUIRE(pQuiver != nullptr);
     CHECK(pBow->nClassId == It::ClassIdOf("sbw"));
     CHECK(pQuiver->nClassId == It::ClassIdOf("aqv"));
-    D2UnitStrc * pCursor = It::Inv::INVENTORYGetHandItem(tLoaded.pUnit->pInventory);
+    UNIT * pCursor = It::Inv::INVENTORYGetHandItem(tLoaded.pUnit->pInventory);
     REQUIRE(pCursor != nullptr);
     CHECK(pCursor->nClassId == It::ClassIdOf("rin"));
     CHECK(It::CItems::GetItemQuality(pCursor) == QUALITY_MAGIC);

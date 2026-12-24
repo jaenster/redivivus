@@ -34,15 +34,15 @@ static_assert(sizeof(void*) != 4 || sizeof(::D2MissileStreamStrc) == 0x8, "D2_NE
 
 #ifndef RECON_FPTD_fpHit
 #define RECON_FPTD_fpHit
-typedef void (__fastcall *fpHit)(D2UnitStrc *, D2UnitStrc *);
+typedef void (__fastcall *fpHit)(UNIT *, UNIT *);
 #endif
 #ifndef RECON_FPTD_fpMissileSrvDoFuncData
 #define RECON_FPTD_fpMissileSrvDoFuncData
-typedef int (__fastcall *fpMissileSrvDoFuncData)(D2UnitStrc * pUnit, void * pContext);
+typedef int (__fastcall *fpMissileSrvDoFuncData)(UNIT * pUnit, void * pContext);
 #endif
 #ifndef RECON_FPTD_fpCreate
 #define RECON_FPTD_fpCreate
-typedef int (__fastcall *fpCreate)(D2UnitStrc *, int, int, int, int, int, uint8_t nDirection);
+typedef int (__fastcall *fpCreate)(UNIT *, int, int, int, int, int, uint8_t nDirection);
 #endif
 #ifndef RECON_FPTD_fpUnknownMissileStream
 #define RECON_FPTD_fpUnknownMissileStream
@@ -51,7 +51,7 @@ typedef void (__fastcall *fpUnknownMissileStream)(int);
 
 namespace D2Common::Units::MissileStream {
 
-void __stdcall AllocMissileStream(D2UnitStrc * pUnit) {
+void __stdcall AllocMissileStream(UNIT * pUnit) {
     D2PoolManagerStrc* pMemory;
     D2MissileStreamStrc* pStream = Missile::GetStream(pUnit);
     if (pStream) {
@@ -69,7 +69,7 @@ void __stdcall AllocMissileStream(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 0018d714
-void __stdcall FreeMissileStream(D2UnitStrc * pUnit) {
+void __stdcall FreeMissileStream(UNIT * pUnit) {
     D2PoolManagerStrc* pMemoryPool;
     D2MissileStreamStrc* pMemoryToFree = Missile::GetStream(pUnit);
     if (!pMemoryToFree) {
@@ -93,13 +93,13 @@ void __stdcall FreeMissileStream(D2UnitStrc * pUnit) {
     D2_FREE_POOL_AT(pMemoryPool, pMemoryToFree, ".\\UNITS\\MisStream.cpp", 0x3c);
 }
 
-int32_t __fastcall CanHitUnit(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
+int32_t __fastcall CanHitUnit(UNIT * pUnit, UNIT * pUnit2) {
     return 1;
 }
 
 // Advances a missile along its computed path and calls a hit callback for each blocked tile that contains a hittable unit. Sets path type 0x10, recalculates the path, iterates each path point: checks tile collision width via CheckCollisionBlockAllWidth, finds a unit at that tile via CallCollisionFunction, validates the callback pointer via IsBadCodePtr (halts on bad ptr), then invokes fpHit(pUnit, pHitUnit). Used by MissileStream to deliver damage along a projectile's trajectory.
-void __stdcall ExecuteHit(D2UnitStrc * pUnit, int32_t eCollisionFlag, uint32_t nWidth, fpHit nfpHit) {
-    D2UnitStrc* pHitUnit;
+void __stdcall ExecuteHit(UNIT * pUnit, int32_t eCollisionFlag, uint32_t nWidth, fpHit nfpHit) {
+    UNIT* pHitUnit;
     BOOL bBadPtr;
     int nPathIdx;
     D2PathPointStrc* pPathPoints;
@@ -109,7 +109,7 @@ void __stdcall ExecuteHit(D2UnitStrc * pUnit, int32_t eCollisionFlag, uint32_t n
     PATH::DynamicPath::SetPathType(pDynamicPath, 0x10);
     PATH::DynamicPath::CalcPath(pDynamicPath, pUnit, 0);
     int32_t nPathCount = PATH::DynamicPath::GetPathPoint(pDynamicPath, &pPathPoints);
-    D2RoomStrc* pRoom = UnitGetRoom(pUnit);
+    ROOM* pRoom = UnitGetRoom(pUnit);
     for (nPathIdx = 0; nPathIdx < nPathCount; nPathIdx++) {
       eCollisionFlags eCollision;
       wX = pPathPoints[nPathIdx].nX;
@@ -131,7 +131,7 @@ void __stdcall ExecuteHit(D2UnitStrc * pUnit, int32_t eCollisionFlag, uint32_t n
 }
 
 // Server-side per-frame update for a missile "stream" (e.g. lightning/firewall-like spread). Computes the dynamic path for pMissile, then walks path segments creating child missiles via the fpCreate callback into the unit's persistent D2MissileStreamStrc array (allocated/grown from the game-pool). Distributes nTotalDamage damage across segments in steps of nDamageStep and spreads extra missiles using a spacing remainder so the stream covers the gap evenly. Recycles unused stream slots via fpUnknown. Halts with Fog error 0x8a if the stream struct is missing, 0xa9 if fpCreate is a bad code ptr.
-void __stdcall Update(D2UnitStrc * pUnit, D2UnitStrc * pMissile, int32_t nTotalDamage, int32_t nDamageStep, fpCreate nfpCreate, fpUnknownMissileStream nfpUnknown) {
+void __stdcall Update(UNIT * pUnit, UNIT * pMissile, int32_t nTotalDamage, int32_t nDamageStep, fpCreate nfpCreate, fpUnknownMissileStream nfpUnknown) {
     D2PathPointStrc* pPathPoints;
     D2DynamicPathStrc* pDynamicPath = pMissile->pPath.pDynamicPath;
     PATH::DynamicPath::SetPathType(pDynamicPath, 0x10);

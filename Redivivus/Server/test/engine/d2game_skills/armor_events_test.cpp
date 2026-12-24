@@ -27,7 +27,7 @@ D2DamageStrc NoDamage() {
     return t;
 }
 
-int32_t PoolStat(D2UnitStrc * pUnit, int nSkill, int nIndex) {
+int32_t PoolStat(UNIT * pUnit, int nSkill, int nIndex) {
     const D2SkillsTxt * pTxt = SkillTxt(nSkill);
     D2StatListExStrc * pList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, (eD2States)pTxt->aurastate);
     return pList ? D2Common::Stats::StatsEx::GetBaseStatValue(pList, (eD2UnitStat)pTxt->aurastat[nIndex], 0) : -1;
@@ -50,7 +50,7 @@ struct Shielded {
             tPlayer.Reset();
         }
     }
-    D2UnitStrc * Unit() const { return tPlayer.Unit(); }
+    UNIT * Unit() const { return tPlayer.Unit(); }
 };
 
 }  // namespace
@@ -125,14 +125,14 @@ TEST_CASE("skills: Energy Shield pays for the damage it takes with mana at its s
     SKILLS_TEST_REQUIRE_WORLD();
     Shielded t(1, kEnergyShield);
     REQUIRE(t.tPlayer.Ok());
-    D2UnitStrc * pUnit = t.Unit();
+    UNIT * pUnit = t.Unit();
     REQUIRE(HasState(pUnit, SkillTxt(kEnergyShield)->aurastate));
     // skills.txt Energy Shield calc2 = par5 - Telekinesis level: the mana (in 1/16) a point of damage
     // costs; the Sorceress has no Telekinesis.
     const int32_t nRate = SkillTxt(kEnergyShield)->Param[4];
     REQUIRE(nRate > 0);
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_maxmana, 100000 << 8, 0);
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_mana, 100000 << 8, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_MAXMANA, 100000 << 8, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_MANA, 100000 << 8, 0);
     D2DamageStrc tHit = NoDamage();
     tHit.dwPhysDamage = 160 << 8;
     // ItemEventSorAuraManaAbsorb (mac 00271600): a share of the hit comes off and mana pays
@@ -141,9 +141,9 @@ TEST_CASE("skills: Energy Shield pays for the damage it takes with mana at its s
     const int32_t nAbsorbed = (160 << 8) - (int32_t)tHit.dwPhysDamage;
     CHECK(nAbsorbed > 0);
     CHECK(nAbsorbed < (160 << 8));
-    CHECK(Stat(pUnit, UNITSTAT_mana) == (100000 << 8) - (int32_t)((int64_t)nAbsorbed * nRate / 16));
+    CHECK(Stat(pUnit, STATS_MANA) == (100000 << 8) - (int32_t)((int64_t)nAbsorbed * nRate / 16));
     // Without mana nothing is absorbed and the shield drops.
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_mana, 0, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_MANA, 0, 0);
     tHit = NoDamage();
     tHit.dwPhysDamage = 50 << 8;
     CHECK(D2Game::SKILLS::SkillSor::ItemEventSorAuraManaAbsorb(Game(), 0, pUnit, nullptr, &tHit, (eD2Skills)kEnergyShield, kLevel));

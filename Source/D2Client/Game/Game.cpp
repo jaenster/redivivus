@@ -171,13 +171,13 @@ static D2UIFlagInitStrc g_UIFlagInitGameDataPanel3[2] = {
 }; D2_STATIC_GUARD(g_UIFlagInitGameDataPanel3, "g_UIFlagInitGameDataPanel3");
 char RealmName[32] = {}; D2_GLOBAL_GUARD(RealmName, "RealmName");
 short gnTcpIpJoinId = 0; D2_GLOBAL_GUARD(gnTcpIpJoinId, "gnTcpIpJoinId");
-eD2PlayerClassID nD2PlayerClassID = 0; D2_GLOBAL_GUARD(nD2PlayerClassID, "nD2PlayerClassID");
+PLAYER_CLASS gbPlayerType = 0; D2_GLOBAL_GUARD(gbPlayerType, "gbPlayerType");
 int gConnectLongTimeoutStartTick = 0; D2_GLOBAL_GUARD(gConnectLongTimeoutStartTick, "gConnectLongTimeoutStartTick");
 static HANDLE HostGameThread = 0; D2_STATIC_GUARD(HostGameThread, "HostGameThread");
 static uint32_t gnTcpIpComInt = 0; D2_STATIC_GUARD(gnTcpIpComInt, "gnTcpIpComInt");
 namespace D2Game::Save {
 // also labelled: lpBuffer_007a05c4
-char szSaveCharacterName[16] = {}; D2_GLOBAL_GUARD(szSaveCharacterName, "D2Game::Save::szSaveCharacterName");
+char gszPlrName[16] = {}; D2_GLOBAL_GUARD(gszPlrName, "D2Game::Save::gszPlrName");
 } // namespace D2Game::Save
 static uint32_t gnConnectionRefusedReason = 0; D2_STATIC_GUARD(gnConnectionRefusedReason, "gnConnectionRefusedReason");
 static char CLIENT_GameName[20] = {}; D2_STATIC_GUARD(CLIENT_GameName, "CLIENT_GameName");
@@ -190,7 +190,7 @@ static BOOL gCongratzOkClicked = 0; D2_STATIC_GUARD(gCongratzOkClicked, "gCongra
 static uint8_t CLIENT_nDifficulty = 0; D2_STATIC_GUARD(CLIENT_nDifficulty, "CLIENT_nDifficulty");
 uint8_t gBetaScreenIndex = 0; D2_GLOBAL_GUARD(gBetaScreenIndex, "gBetaScreenIndex");
 static uint8_t gbActInitExpansionFlag = 0; D2_STATIC_GUARD(gbActInitExpansionFlag, "gbActInitExpansionFlag");
-eD2GSGameType geGameType = 0; D2_GLOBAL_GUARD(geGameType, "geGameType");
+eD2GSGameType gnGameType = 0; D2_GLOBAL_GUARD(gnGameType, "gnGameType");
 int D2GS_Connected = 0; D2_GLOBAL_GUARD(D2GS_Connected, "D2GS_Connected");
 namespace D2Client::GAME::Game {
 int ServerLoadingComplete = 0; D2_GLOBAL_GUARD(ServerLoadingComplete, "D2Client::GAME::Game::ServerLoadingComplete");
@@ -269,7 +269,7 @@ void __fastcall TSIntrusiveListClear7(StormLinkedListStrc * pListHead) {
 }
 
 void __stdcall SetAppModeContinue() {
-    ClientModeInGame::gdwAppMode = APPMODE_CONTINUE;
+    ClientModeInGame::gnAppMode = APPMODE_CONTINUE;
 }
 
 void __thiscall TimerInitWithTickCount(uint32_t * pTimerStruct, uint32_t dwDurationMs) {
@@ -358,7 +358,7 @@ int __stdcall GetQueuedPrimaryClick() {
 
 // Handle under-mouse primary click: set queued click, build flags, call ClickMap(0,...).
 // 1.14d mac: 00071f91
-void __stdcall UnderMousePrimaryClick(D2UIMouseMsgStrc * pMsg) {
+void __stdcall UnderMousePrimaryClick(PARAMS * pMsg) {
     gnPrimaryClickState = 4;
     gbMouseButtonEventPending = 0;
     Select::SetCanBeSelectedToFalse();
@@ -367,7 +367,7 @@ void __stdcall UnderMousePrimaryClick(D2UIMouseMsgStrc * pMsg) {
     }
 
     gQueuedPrimaryClick = 1;
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
     uint16_t mouseEventFlags = 0;
     if (gRunKeyDown) {
       mouseEventFlags = 8;
@@ -379,11 +379,11 @@ void __stdcall UnderMousePrimaryClick(D2UIMouseMsgStrc * pMsg) {
       mouseEventFlags |= 4;
     }
     if (pPlayer && UnitGetType(pPlayer) == UNIT_PLAYER) {
-      gQueuedPrimaryClick = UNIT::Player::ClickMap(0, (uint32_t)pMsg->uLParam.sMousePos.nMouseX, (uint32_t)pMsg->uLParam.sMousePos.nMouseY, mouseEventFlags);
+      gQueuedPrimaryClick = UNIT::Player::ClickMap(0, (uint32_t)pMsg->lparam.sMousePos.nMouseX, (uint32_t)pMsg->lparam.sMousePos.nMouseY, mouseEventFlags);
     }
 
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
@@ -405,7 +405,7 @@ void __stdcall ProcessQueuedPrimaryClick() {
     }
 
     gnQueuedPrimaryClickX = 1;
-    D2UnitStrc* pPlayerUnit = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pPlayerUnit = UNIT::Player::GetPlayerUnitUI();
     uint32_t dwClickFlags = GetMouseClickFlags();
     uint16_t mouseEventFlags = (uint16_t)dwClickFlags;
     if (!(pPlayerUnit && UnitGetType(pPlayerUnit) == UNIT_PLAYER)) {
@@ -426,7 +426,7 @@ void __stdcall ProcessPrimaryClickImmediate() {
       return;
     }
 
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
     if (!(pPlayer && UnitGetType(pPlayer) == UNIT_PLAYER)) {
       return;
     }
@@ -447,7 +447,7 @@ void __stdcall ProcessPrimaryClickImmediate() {
 
 // WM_LBUTTONUP handler: forwards to ProcessPrimaryClickImmediate.
 // 1.14d mac: 00072064
-void __stdcall InputHandlePrimaryClickUp(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputHandlePrimaryClickUp(PARAMS * pMsg) {
     ProcessPrimaryClickImmediate();
 }
 
@@ -472,7 +472,7 @@ static inline BOOL InputIsPointInRightPanel(int32_t nX, int32_t nY) {
 }
 
 // The player pointer stays in ECX across the call to GetMouseClickFlags (MOV ECX,EAX after GetPlayerUnitUI, CALL GetMouseClickFlags, TEST ECX,ECX): GetMouseClickFlags (0044bec0) writes only EAX.
-void __stdcall InputHandleRightClick(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputHandleRightClick(PARAMS * pMsg) {
     gnMouseButtonEventState = 4;
     gbMouseButtonEventPending = 0;
     Select::SetCanBeSelectedToFalse();
@@ -480,26 +480,26 @@ void __stdcall InputHandleRightClick(D2UIMouseMsgStrc * pMsg) {
       return;
     }
 
-    int32_t nMouseY = (int32_t)pMsg->uLParam.sMousePos.nMouseY;
-    int32_t nMouseX = (int32_t)pMsg->uLParam.sMousePos.nMouseX;
+    int32_t nMouseY = (int32_t)pMsg->lparam.sMousePos.nMouseY;
+    int32_t nMouseX = (int32_t)pMsg->lparam.sMousePos.nMouseX;
     BOOL bInLeftPanel = InputIsPointInLeftPanel(nMouseX, nMouseY);
     BOOL bInRightPanel = InputIsPointInRightPanel(nMouseX, nMouseY);
     if (bInLeftPanel || bInRightPanel) {
-      pMsg->bHandled = 0;
-      pMsg->dwResult = 0;
+      pMsg->useresult = 0;
+      pMsg->result = 0;
       Storm::SMsgBreakHandlerChain(pMsg);
       return;
     }
 
     gQueuedSecondaryClick = 1;
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
     int32_t nFlags = GetMouseClickFlags();
     if (pPlayer && UnitGetType(pPlayer) == UNIT_PLAYER) {
-      gQueuedSecondaryClick = UNIT::Player::ClickMap(3, (uint32_t)pMsg->uLParam.sMousePos.nMouseX, (uint32_t)pMsg->uLParam.sMousePos.nMouseY, (uint16_t)nFlags);
+      gQueuedSecondaryClick = UNIT::Player::ClickMap(3, (uint32_t)pMsg->lparam.sMousePos.nMouseX, (uint32_t)pMsg->lparam.sMousePos.nMouseY, (uint16_t)nFlags);
     }
 
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
@@ -511,7 +511,7 @@ void __stdcall ProcessQueuedSecondaryClick() {
     }
 
     gnQueuedSecondaryClickX = 1;
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
     uint16_t mouseEventFlags = 0;
     if (gRunKeyDown) {
       mouseEventFlags = 8;
@@ -538,7 +538,7 @@ void ResetMouseClickState() {
 }
 
 // 1.14d mac: 0007229f
-void __stdcall InputHandleSecondaryClick(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputHandleSecondaryClick(PARAMS * pMsg) {
     gnMouseButtonEventState = 0x10;
     gQueuedSecondaryClick = 0;
     gnQueuedSecondaryClickX = 1;
@@ -548,18 +548,18 @@ void __stdcall InputHandleSecondaryClick(D2UIMouseMsgStrc * pMsg) {
       return;
     }
 
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
     if (pPlayer && UnitGetType(pPlayer) == UNIT_PLAYER) {
-      gQueuedSecondaryClick = UNIT::Player::ClickMap(5, (uint32_t)pMsg->uLParam.sMousePos.nMouseX, (uint32_t)pMsg->uLParam.sMousePos.nMouseY, (uint16_t)pMsg->nWParam);
+      gQueuedSecondaryClick = UNIT::Player::ClickMap(5, (uint32_t)pMsg->lparam.sMousePos.nMouseX, (uint32_t)pMsg->lparam.sMousePos.nMouseY, (uint16_t)pMsg->wparam);
     }
 
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
 // 1.14d mac: 00071822
-void __stdcall InputHandleMouseWheel(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputHandleMouseWheel(PARAMS * pMsg) {
     // Static local variables (originally global data)
     static int gnMouseWheelScrollAccumulator; D2_STATIC_GUARD_BSS(gnMouseWheelScrollAccumulator, "D2Client::GAME::Game::InputHandleMouseWheel::gnMouseWheelScrollAccumulator");
 
@@ -567,81 +567,81 @@ void __stdcall InputHandleMouseWheel(D2UIMouseMsgStrc * pMsg) {
       return;
     }
 
-    short int nWheelDelta = GET_WHEEL_DELTA_WPARAM(pMsg->nWParam); // steer-ok: winuser.h macro
+    short int nWheelDelta = GET_WHEEL_DELTA_WPARAM(pMsg->wparam); // steer-ok: winuser.h macro
     gnMouseWheelScrollAccumulator += nWheelDelta;
     if (abs(gnMouseWheelScrollAccumulator) >= 0x78) {
       UI::CmdTbl::InvokeCallbackByParam(gnMouseWheelScrollAccumulator / 0x78);
       gnMouseWheelScrollAccumulator = 0;
     }
 
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
 // 1.14d mac: 000717a8
-void __stdcall InputHandleScrollDown(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputHandleScrollDown(PARAMS * pMsg) {
     if (!ServerLoadingComplete) {
       return;
     }
 
     UI::CmdTbl::InvokeCallback0x1144();
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
 // 1.14d mac: 000717e5
-void __stdcall InputHandleScrollUp(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputHandleScrollUp(PARAMS * pMsg) {
     if (!ServerLoadingComplete) {
       return;
     }
 
     UI::CmdTbl::InvokeMouseLeftButtonHandler();
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
 // 1.14d mac: 00071700
-void __stdcall InputHandlePageUpDown(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputHandlePageUpDown(PARAMS * pMsg) {
     if (!ServerLoadingComplete) {
       return;
     }
 
-    short int nScrollDir = GET_WHEEL_DELTA_WPARAM(pMsg->nWParam); // steer-ok: winuser.h macro
+    short int nScrollDir = GET_WHEEL_DELTA_WPARAM(pMsg->wparam); // steer-ok: winuser.h macro
     if (nScrollDir == 1) {
       UI::CmdTbl::InvokeCallback0x1152();
     } else if (nScrollDir == 2) {
       UI::CmdTbl::InvokeCallback0x1148();
     }
 
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
 // 1.14d mac: 00071754
-void __stdcall InputHandleScrollToEnd(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputHandleScrollToEnd(PARAMS * pMsg) {
     if (!ServerLoadingComplete) {
       return;
     }
 
-    short int nScrollDir = GET_WHEEL_DELTA_WPARAM(pMsg->nWParam); // steer-ok: winuser.h macro
+    short int nScrollDir = GET_WHEEL_DELTA_WPARAM(pMsg->wparam); // steer-ok: winuser.h macro
     if (nScrollDir == 1) {
       UI::CmdTbl::InvokeMouseRightButtonHandler();
     } else if (nScrollDir == 2) {
       UI::CmdTbl::InvokeMouseMiddleButtonHandler();
     }
 
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
 // 1.14d mac: 0007233e
-void __stdcall InputHandleSysCommand(D2UIMouseMsgStrc * pMsg) {
-    uint16_t wSysCommand = (uint16_t)pMsg->nWParam & 0xfff0;
+void __stdcall InputHandleSysCommand(PARAMS * pMsg) {
+    uint16_t wSysCommand = (uint16_t)pMsg->wparam & 0xfff0;
     if (wSysCommand != 0xf130 && wSysCommand != 0xf100) {
       uint32_t bIsFullscreen;
       if (wSysCommand != 0xf010) {
@@ -654,24 +654,24 @@ void __stdcall InputHandleSysCommand(D2UIMouseMsgStrc * pMsg) {
       }
     }
 
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
 // 1.14d mac: 00071ee5
-void __stdcall InputHandlePassthrough(D2UIMouseMsgStrc * pMsg) {
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+void __stdcall InputHandlePassthrough(PARAMS * pMsg) {
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
 // Handle mouse button event: clear selection/UI, update run key, and normalize queued click state.
 // 1.14d mac: 00071e7e
-void __stdcall HandleMouseButtonEvent(D2UIMouseMsgStrc * pMouseEvent) {
+void __stdcall HandleMouseButtonEvent(PARAMS * pMouseEvent) {
     SHORT keyState;
-    _Message::gnLastMouseButtonEventType = (uint32_t)pMouseEvent->nWParam;
-    if (pMouseEvent->nWParam) {
+    _Message::gnLastMouseButtonEventType = (uint32_t)pMouseEvent->wparam;
+    if (pMouseEvent->wparam) {
       UI::ui::SetUIFlag(UI_HOLDALT, UI_RESET, 0);
       gClickModifierDown = 0;
       Select::ClearSelectedUnit();
@@ -696,7 +696,7 @@ void __stdcall HandleMouseButtonEvent(D2UIMouseMsgStrc * pMouseEvent) {
       }
     }
 
-    pMouseEvent->bHandled = 0;
+    pMouseEvent->useresult = 0;
 }
 
 void __fastcall Unknown2(D2IniConfigStrc * pIni) {
@@ -736,8 +736,8 @@ void __stdcall D2GSHandleAllNonVariableSizePackets() {
 
 // Client-side world tick: init room, missiles, and DenOfEvil lighting for current act.
 void __stdcall GameLoop() {
-    D2RoomStrc* pRoom;
-    for (pRoom = D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomFromAct(sgpDrlgAct); pRoom; pRoom = pRoom->pDrlgRoomNext) {
+    ROOM* pRoom;
+    for (pRoom = D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomFromAct(ghAct); pRoom; pRoom = pRoom->pDrlgRoomNext) {
       if (!(pRoom->eFlags & 1)) {
         Source::ClientEngine::DrlgRoomSpawnRandomMonsters(pRoom);
         UNIT::CUnit::CreateUnitsForMissiles(pRoom);
@@ -755,17 +755,17 @@ void __stdcall ClientSideGameLoop() {
     gClientGameData.uGlobalTickCountA = GetTickCount();
     GameLoop();
     UNIT::CUnit::UpdateUnitGfxState();
-    D2RoomStrc* pRoom = UNIT::CUnit::GetCurrentRoom();
+    ROOM* pRoom = UNIT::CUnit::GetCurrentRoom();
     D2Common::DUNGEON::Dungeon::AnimateTiles(pRoom);
     Source::ClientEngine::UpdateLightTimers();
     Engine::Gfx::ProcessGameGfxLists(1);
     pRoom = UNIT::CUnit::GetCurrentRoom();
-    BOOL periodChanged = D2Common::Environment::DrlgEnvUpdatePeriodOfDay(sgpDrlgAct, pRoom);
+    BOOL periodChanged = D2Common::Environment::DrlgEnvUpdatePeriodOfDay(ghAct, pRoom);
     if (periodChanged) {
       UNIT::CUnit::UpdateObjectAutoLightOnPeriodChange();
     }
 
-    D2DrlgStrc* pDrlgAct = D2Common::DUNGEON::Dungeon::GetDrlgFromAct(sgpDrlgAct);
+    DRLG* pDrlgAct = D2Common::DUNGEON::Dungeon::GetDrlgFromAct(ghAct);
     D2Common::DUNGEON::Dungeon::DrlgRoomExUpdateClientRoomExActivation(pDrlgAct);
     UI::Automap::AutoMapUpdate();
     gClientGameData.gnRecordEntryIndex++;
@@ -773,13 +773,13 @@ void __stdcall ClientSideGameLoop() {
       return;
     }
 
-    D2Common::DUNGEON::Dungeon::FreeDungeons(sgpDrlgAct);
+    D2Common::DUNGEON::Dungeon::FreeDungeons(ghAct);
 }
 
 // 1.14d mac: 0006e65f
 void __stdcall InitEclipseEnvironment() {
-    if (sgpDrlgAct) {
-      D2Common::Environment::DrlgEnvInitEnvironment(sgpDrlgAct, UNIT::CUnit::GetCurrentRoom(), 5, 0, 1);
+    if (ghAct) {
+      D2Common::Environment::DrlgEnvInitEnvironment(ghAct, UNIT::CUnit::GetCurrentRoom(), 5, 0, 1);
       return;
     }
 
@@ -815,11 +815,11 @@ void __stdcall FreeClientSideStructures() {
     D2Client::Draw::Weather::FreeDC6Graphics();
     PalShift::FreeGamePalShift();
     UNIT::CUnit::FreeAllUnits();
-    if (sgpDrlgAct) {
-      D2Common::DUNGEON::Dungeon::FreeAct(sgpDrlgAct);
+    if (ghAct) {
+      D2Common::DUNGEON::Dungeon::FreeAct(ghAct);
     }
 
-    sgpDrlgAct = 0;
+    ghAct = 0;
     D2CMP::SRC::SpriteCache::CancelPendingLoads();
     D2CMP::SRC::SpriteCache::Unlock();
     UI::Draw::GfxShutdownSpriteCacheAndCofSystem(0);
@@ -845,7 +845,7 @@ void __fastcall SetDrawFunc(int32_t nDrawMode) {
 
 // Returns Levels.txt BlankScreen for the level of the player's current room, 0 when there is no room; halts (line 1502) when the level has no txt line.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-static inline int ROOM_GetLevelBlankScreen(D2RoomStrc * pRoom) {
+static inline int ROOM_GetLevelBlankScreen(ROOM * pRoom) {
     if (!pRoom) {
       return 0;
     }
@@ -861,7 +861,7 @@ static inline int ROOM_GetLevelBlankScreen(D2RoomStrc * pRoom) {
 }
 
 int __stdcall GetCurrentLevelBlankScreen() {
-    D2RoomStrc* pRoom = UNIT::CUnit::GetCurrentRoom();
+    ROOM* pRoom = UNIT::CUnit::GetCurrentRoom();
     if (!pRoom) {
       return 0;
     }
@@ -889,7 +889,7 @@ void __fastcall InGameDraw(int32_t bSkipCursor) {
       return;
     }
 
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pUnit = UNIT::Player::GetPlayerUnitUI();
     struct {
       int nLeft;
       int nTop;
@@ -915,7 +915,7 @@ void __fastcall InGameDraw(int32_t bSkipCursor) {
     uint8_t nRed;
     uint8_t nGreen;
     uint8_t nBlue;
-    D2Common::Environment::DrlgEnvGetLightColorFromAct(sgpDrlgAct, &nRed, &nGreen, &nBlue);
+    D2Common::Environment::DrlgEnvGetLightColorFromAct(ghAct, &nRed, &nGreen, &nBlue);
     D2gfx::D2GFX::SetGlobalLight(nRed, nGreen, nBlue);
     BOOL bSceneBegun = D2gfx::D2GFX::BeginScene(ROOM_GetLevelBlankScreen(UNIT::CUnit::GetCurrentRoom()), 0, 0, 0);
     if (!bSceneBegun) {
@@ -1005,7 +1005,7 @@ void __stdcall DrawLoadingMessage() {
     D2gfx::D2GFX::ClearScreen(0);
     D2Win::Src::D2WinFont::SetAndReturnLastFont(3);
     uint16_t* wMessage;
-    wMessage = D2Lang::StrTable::strtable::GetLocaleString(gwLoadingMessageStringIds[gnConnectionRefusedReason]);
+    wMessage = D2Lang::StrTable::strtable::StrGetStringByIndex(gwLoadingMessageStringIds[gnConnectionRefusedReason]);
     if (ClientModeInGame::D2IniData_client->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Expansion) {
       if (gnConnectionRefusedReason == 0x14) {
         nStringId = 0x5522;
@@ -1017,7 +1017,7 @@ void __stdcall DrawLoadingMessage() {
         nStringId = 0x5521;
       }
 
-      wMessage = D2Lang::StrTable::strtable::GetLocaleString(nStringId);
+      wMessage = D2Lang::StrTable::strtable::StrGetStringByIndex(nStringId);
     }
 
     draw_message:
@@ -1190,22 +1190,22 @@ eD2ClientAppMode __stdcall PfModesSave() {
 
 // Advance beta screen slideshow to next page.
 // 1.14d mac: 00071f3f
-void __stdcall BetaScreenNextPage(D2UIMouseMsgStrc * pMsg) {
+void __stdcall BetaScreenNextPage(PARAMS * pMsg) {
     gBetaScreenIndex++;
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
 // Advance beta screen slideshow if not blocked by input flag.
 // 1.14d mac: 00071f65
-void __stdcall BetaScreenNextPageIfVisible(D2UIMouseMsgStrc * pMsg) {
-    if (!(pMsg->uLParam.nLParam & 0x40000000U)) {
+void __stdcall BetaScreenNextPageIfVisible(PARAMS * pMsg) {
+    if (!(pMsg->lparam.nLParam & 0x40000000U)) {
       gBetaScreenIndex++;
     }
 
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
@@ -1365,13 +1365,13 @@ static inline BOOL __stdcall sIsMouseInRect(int32_t leftX, int32_t bottomY, int3
 
 // Set gCongratzOkClicked when congratz screen is clicked.
 // 1.14d mac: 00071e51
-void __stdcall CongratzSetOkClicked(D2UIMouseMsgStrc * pMsg) {
-    if (!(pMsg->uLParam.nLParam & 0x40000000U)) {
+void __stdcall CongratzSetOkClicked(PARAMS * pMsg) {
+    if (!(pMsg->lparam.nLParam & 0x40000000U)) {
       gCongratzOkClicked = 1;
     }
 
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
@@ -1383,7 +1383,7 @@ int32_t __fastcall GetCenteredTextX(uint16_t nStringId, int32_t nCenterX) {
       wszText[iClear] = L'\0';
     }
 
-    uint16_t* pSourceStr = D2Lang::StrTable::strtable::GetLocaleString(nStringId);
+    uint16_t* pSourceStr = D2Lang::StrTable::strtable::StrGetStringByIndex(nStringId);
     D2Lang::Unicode::UNISYS::strcpy(wszText, pSourceStr);
     int32_t nTextWidth = D2Win::Src::D2WinFont::DrawText0(wszText) / 2;
     return nCenterX - nTextWidth;
@@ -1397,7 +1397,7 @@ void __stdcall DrawLoadingScreenText() {
       wszText[iLoop] = L'\0';
     }
 
-    uint16_t* pClearPtr = D2Lang::StrTable::strtable::GetLocaleString(0x13ea);
+    uint16_t* pClearPtr = D2Lang::StrTable::strtable::StrGetStringByIndex(0x13ea);
     D2Lang::Unicode::UNISYS::strcpy(wszText, pClearPtr);
     int32_t nTextWidth;
     int32_t nTextX = nCenterX - D2Win::Src::D2WinFont::DrawText0(wszText) / 2;
@@ -1406,10 +1406,10 @@ void __stdcall DrawLoadingScreenText() {
       nTextY = 100;
     }
 
-    D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x13ea), nTextX, nTextY, 4, 0);
+    D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::StrGetStringByIndex(0x13ea), nTextX, nTextY, 4, 0);
     if (!gClientGameData.CLIENT_bExpansion) {
       nTextWidth = GetCenteredTextX(0x13eb, UI::ui::ScreenSizeX / 2);
-      D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x13eb), nTextWidth, 0x6b, 4, 0);
+      D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::StrGetStringByIndex(0x13eb), nTextWidth, 0x6b, 4, 0);
     }
 
     nTextWidth = 0xe8;
@@ -1422,10 +1422,10 @@ void __stdcall DrawLoadingScreenText() {
       wszText[iLoop] = L'\0';
     }
 
-    pClearPtr = D2Lang::StrTable::strtable::GetLocaleString(0x13ec);
+    pClearPtr = D2Lang::StrTable::strtable::StrGetStringByIndex(0x13ec);
     D2Lang::Unicode::UNISYS::strcpy(wszText, pClearPtr);
     nTextX = nCenterX - D2Win::Src::D2WinFont::DrawText0(wszText) / 2;
-    D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x13ec), nTextX, nTextWidth, 4, 0);
+    D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::StrGetStringByIndex(0x13ec), nTextX, nTextWidth, 4, 0);
 }
 
 // Set gExitCutscenePlayed flag.
@@ -1499,7 +1499,7 @@ void __fastcall JoinTcpIpServer(D2IniConfigStrc * pIniConfig) {
     }
 
     Storm::Source::SSTR::SStrCopy(CLIENT_GameName, pIniConfig->szGAMENAME, 0x7fffffff);
-    geGameType = pIniConfig->nGAMETYPE;
+    gnGameType = pIniConfig->nGAMETYPE;
     gnTcpIpJoinId = pIniConfig->nJOINID;
     gnTcpIpComInt = pIniConfig->nCOMINT;
 }
@@ -1530,28 +1530,28 @@ void __fastcall JoinMcpServer(D2IniConfigStrc * pIniConfig) {
 // 1.14d mac: 00071a7a
 void __fastcall PlayerClass(D2IniConfigStrc * pIniConfig) {
     if (pIniConfig->bAMAZON) {
-      nD2PlayerClassID = CLASS_AMAZON;
+      gbPlayerType = PLAYERCLASS_AMAZON;
     }
     if (pIniConfig->bPALADIN) {
-      nD2PlayerClassID = CLASS_PALADIN;
+      gbPlayerType = PLAYERCLASS_PALADIN;
     }
     if (pIniConfig->bSORCERESS) {
-      nD2PlayerClassID = CLASS_SORCERESS;
+      gbPlayerType = PLAYERCLASS_SORCERESS;
     }
     if (pIniConfig->bNECROMANCER) {
-      nD2PlayerClassID = CLASS_NECROMANCER;
+      gbPlayerType = PLAYERCLASS_NECROMANCER;
     }
     if (pIniConfig->bBARBARIAN) {
-      nD2PlayerClassID = CLASS_BARBARIAN;
+      gbPlayerType = PLAYERCLASS_BARBARIAN;
     }
     if (pIniConfig->bDRUID) {
-      nD2PlayerClassID = CLASS_DRUID;
+      gbPlayerType = PLAYERCLASS_DRUID;
     }
     if (!pIniConfig->bASSASSIN) {
       return;
     }
 
-    nD2PlayerClassID = CLASS_ASSASSIN;
+    gbPlayerType = PLAYERCLASS_ASSASSIN;
 }
 
 // 1.14d mac: 00071bbc
@@ -1718,12 +1718,12 @@ void __fastcall CharName(D2IniConfigStrc * pIniConfig) {
 
     int nLength = strlen(szName);
     nLength++;
-    memset(D2Game::Save::szSaveCharacterName, 0, sizeof(D2Game::Save::szSaveCharacterName));
+    memset(D2Game::Save::gszPlrName, 0, sizeof(D2Game::Save::gszPlrName));
     if (nLength > 0x10) {
       nLength = 0x10;
     }
 
-    strncpy(D2Game::Save::szSaveCharacterName, szName, nLength);
+    strncpy(D2Game::Save::gszPlrName, szName, nLength);
 }
 
 // Apply realm selection from config.
@@ -1947,7 +1947,7 @@ D2PoolManagerStrc * __stdcall GetClientPoolManager() {
 
 // 1.14d mac: 00071637
 eD2GSGameType __stdcall GetD2GSGameType() {
-    return geGameType;
+    return gnGameType;
 }
 
 // 1.14d mac: 0006e8b7
@@ -1982,7 +1982,7 @@ void __stdcall LoadActTiles(uint8_t nAct) {
 // ESI is not an argument: the body never reads it.
 // 1.14d mac: 0006ec3b
 void CheckColorTxtOverride() {
-    D2MPQFileStrc* pFileHandle;
+    FILEREC* pFileHandle;
     char byColorByte;
     if (gbBloodFlag) {
       return;
@@ -2029,7 +2029,7 @@ void __fastcall SetLadder(BOOL bLadder) {
 // 1.14d mac: 00071696
 uint32_t __stdcall GetLadderOrGameType() {
     uint32_t bResult = gClientGameData.CLIENT_bLadder;
-    if (!((uint32_t)(geGameType - GAMETYPE_BNET_BETA) > 1)) {
+    if (!((uint32_t)(gnGameType - GAMETYPE_BNET_BETA) > 1)) {
       return bResult;
     }
 
@@ -2112,31 +2112,31 @@ uint32_t __fastcall TimerIsActiveAndUpdate(D2ClientTimerStrc * pTimer) {
 }
 
 // Send exit-game request (0x69) if not already exiting; updates exit flags.
-void __stdcall SendExitGameRequest(D2UIMouseMsgStrc * pMsg) {
+void __stdcall SendExitGameRequest(PARAMS * pMsg) {
     gRunKeyDown = 0;
     if (D2CLIENT_ExitVar3) {
       UI::ui::FreeAllPanelAssets();
       Select::InitConstants();
-      pMsg->bHandled = 0;
+      pMsg->useresult = 0;
       return;
     }
 
     Msg::SendLeaveGame();
     D2CLIENT_ExitVar2 = 1;
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
 }
 
 // 1.14d mac: 0006e6ae
 void __fastcall AllocAct(uint8_t nActNo, int32_t nMapSeed, int32_t nAutomap, eD2LevelId eLevel) {
     LoadActTiles(nActNo);
-    if (sgpDrlgAct) {
-      D2Common::DUNGEON::Dungeon::FreeAct(sgpDrlgAct);
+    if (ghAct) {
+      D2Common::DUNGEON::Dungeon::FreeAct(ghAct);
     }
 
-    sgpDrlgAct = D2Common::DUNGEON::Dungeon::AllocAct(nActNo, nMapSeed, 1, nullptr, CLIENT_nDifficulty, nullptr, eLevel, UI::Automap::RevealRoomCallback, (fTownAutoMap)UI::Automap::AutoMapAddTown);
-    if (gbActInitExpansionFlag != '\0' && nActNo == 1 && sgpDrlgAct) {
-      D2Common::Environment::DrlgEnvInitEnvironment(sgpDrlgAct, UNIT::CUnit::GetCurrentRoom(), 5, 0, 1);
+    ghAct = D2Common::DUNGEON::Dungeon::AllocAct(nActNo, nMapSeed, 1, nullptr, CLIENT_nDifficulty, nullptr, eLevel, UI::Automap::RevealRoomCallback, (fTownAutoMap)UI::Automap::AutoMapAddTown);
+    if (gbActInitExpansionFlag != '\0' && nActNo == 1 && ghAct) {
+      D2Common::Environment::DrlgEnvInitEnvironment(ghAct, UNIT::CUnit::GetCurrentRoom(), 5, 0, 1);
     }
 
     gbActInitExpansionFlag = 0;
@@ -2182,7 +2182,7 @@ void __stdcall InitClientSide() {
     UI::MiniPanel::InitMiniPanel();
     UI::Draw::LoadingsScreen();
     UI::Draw::LoadGame(1);
-    if (geGameType == GAMETYPE_OBNET_JOIN || geGameType == GAMETYPE_LAN_JOIN || geGameType == GAMETYPE_OBNET_HOST || geGameType == GAMETYPE_LAN_HOST) {
+    if (gnGameType == GAMETYPE_OBNET_JOIN || gnGameType == GAMETYPE_LAN_JOIN || gnGameType == GAMETYPE_OBNET_HOST || gnGameType == GAMETYPE_LAN_HOST) {
       Msg::SendSaveFile(1);
     }
 
@@ -2247,7 +2247,7 @@ uint32_t __stdcall LoadingScreenUpdateOrCleanup(uint32_t dwUnused) {
     return bExpired;
 }
 
-void __stdcall InputHandleMinimapClick(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputHandleMinimapClick(PARAMS * pMsg) {
     int nBottomY = UI::Inv::ScreenSizeY - 0x50;
     int nLeftX = UI::ui::ScreenSizeX / 2 - 0x30;
     int nMouseX = Cursor::GetMouseX();
@@ -2258,8 +2258,8 @@ void __stdcall InputHandleMinimapClick(D2UIMouseMsgStrc * pMsg) {
       gQueuedSecondaryClick = 0;
       gnQueuedPrimaryClickX = 0;
       gnQueuedSecondaryClickX = 0;
-      pMsg->bHandled = 1;
-      pMsg->dwResult = 0;
+      pMsg->useresult = 1;
+      pMsg->result = 0;
       Storm::SMsgBreakHandlerChain(pMsg);
       return;
     }
@@ -2268,18 +2268,18 @@ void __stdcall InputHandleMinimapClick(D2UIMouseMsgStrc * pMsg) {
     gQueuedSecondaryClick = 0;
     gnQueuedPrimaryClickX = 0;
     gnQueuedSecondaryClickX = 0;
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
 // Handle congratz OK button hit-test; sets gCongratzOkClicked or clears click queues.
-void __stdcall CongratzHandleOkButton(D2UIMouseMsgStrc * pMsg) {
+void __stdcall CongratzHandleOkButton(PARAMS * pMsg) {
     gbMinimapClickValid = 0;
     if (sIsMouseInRect(UI::ui::ScreenSizeX / 2 - 0x30, UI::Inv::ScreenSizeY - 0x50, 0x60, 0x20)) {
       gCongratzOkClicked = 1;
-      pMsg->bHandled = 1;
-      pMsg->dwResult = 0;
+      pMsg->useresult = 1;
+      pMsg->result = 0;
       Storm::SMsgBreakHandlerChain(pMsg);
       return;
     }
@@ -2288,8 +2288,8 @@ void __stdcall CongratzHandleOkButton(D2UIMouseMsgStrc * pMsg) {
     gQueuedSecondaryClick = 0;
     gnQueuedPrimaryClickX = 0;
     gnQueuedSecondaryClickX = 0;
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
@@ -2309,7 +2309,7 @@ void __stdcall DrawCharacterPortrait() {
     int32_t nTextX = UI::ui::ScreenSizeX / 2 - nHalfWidth;
     D2Win::Src::D2WinFont::D2WinFontDrawText(awcName, nTextX, 0xbb, 4, 0);
     int ePlayerStatus = pIniData->eCTEMP_eD2PlayerStatus;
-    uint8_t nClassId = nD2PlayerClassID;
+    uint8_t nClassId = gbPlayerType;
     uint32_t nHardcore = ePlayerStatus & PLAYERSTATUS_Hardcore;
     uint32_t nExpansion = ePlayerStatus & PLAYERSTATUS_Expansion;
     for (nTitleIndex = 0; nTitleIndex < (int)_countof(awcTitle); nTitleIndex++) {
@@ -2459,7 +2459,7 @@ uint32_t __stdcall DrawCongratz(uint32_t dwUnused) {
         nFrameOffset = 2;
       }
 
-      D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x13ee), nQueryResult - nFrameOffset, UI::Inv::ScreenSizeY - 0x58 + nFrameOffset, 0, 0);
+      D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::StrGetStringByIndex(0x13ee), nQueryResult - nFrameOffset, UI::Inv::ScreenSizeY - 0x58 + nFrameOffset, 0, 0);
       Cursor::DrawCursor();
       D2gfx::D2GFX::EndScene();
     }
@@ -2501,7 +2501,7 @@ void __fastcall TSIntrusiveListClear9(StormLinkedListStrc * pListHead) {
 
 // Client network timeout checks; triggers ConnectionRefused on long waits or failed connects.
 void __stdcall CheckConnectionTimeouts() {
-    if (!(geGameType != GAMETYPE_SINGLEPLAYER && geGameType != GAMETYPE_SINGLEPLAYER_UNCAPPED)) {
+    if (!(gnGameType != GT_SINGLE_PLAYER && gnGameType != GAMETYPE_SINGLEPLAYER_UNCAPPED)) {
       return;
     }
 
@@ -2516,7 +2516,7 @@ void __stdcall CheckConnectionTimeouts() {
     if (nowTick - gConnectShortTimeoutStartTick > 30000 && !ServerLoadingComplete && !D2CLIENT_ExitVar3 && !gLevelLoadInProgress) {
       ConnectionRefused(6);
     }
-    if (!(!D2GS_Connected && !ServerLoadingComplete && !D2CLIENT_ExitVar3 && !gLevelLoadInProgress && (geGameType == GAMETYPE_LAN_JOIN || geGameType == GAMETYPE_OBNET_JOIN))) {
+    if (!(!D2GS_Connected && !ServerLoadingComplete && !D2CLIENT_ExitVar3 && !gLevelLoadInProgress && (gnGameType == GAMETYPE_LAN_JOIN || gnGameType == GAMETYPE_OBNET_JOIN))) {
       return;
     }
 
@@ -2535,8 +2535,8 @@ uint32_t __stdcall GameLoopFrame(uint32_t dwUnused) {
 
     int32_t didTick = 0;
     int32_t didClientLoop = 0;
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
-    if (geGameType == GAMETYPE_SINGLEPLAYER || geGameType == GAMETYPE_SINGLEPLAYER_UNCAPPED) {
+    ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
+    if (gnGameType == GT_SINGLE_PLAYER || gnGameType == GAMETYPE_SINGLEPLAYER_UNCAPPED) {
       if (D2gfx::D2GFX::EndCutSceneReturnSceneState()) {
         gClientGameData.uGlobalElapsed = GetTickCount();
         return 0;
@@ -2615,13 +2615,13 @@ uint32_t __stdcall GameLoopFrame(uint32_t dwUnused) {
     // In single player (not TCP/IP) the game server runs as part of the drawing process, which is why
     // single player is capped hard at 25 frames: the server side has to run at 25 ticks per second.
     int32_t serverTickResult = 0;
-    if (geGameType == GAMETYPE_SINGLEPLAYER) {
+    if (gnGameType == GT_SINGLE_PLAYER) {
       D2Game::GAME::Server::HandleAnyIncomingPacket();
       serverTickResult = D2Game::GAME::Server::SrvProcessAllGames(1);
       if (serverTickResult) {
         D2Game::GAME::Server::QServerDispatchAndCleanup((uint32_t*)0x1, 0);
       }
-    } else if (geGameType == GAMETYPE_SINGLEPLAYER_UNCAPPED) {
+    } else if (gnGameType == GAMETYPE_SINGLEPLAYER_UNCAPPED) {
       D2Game::GAME::Server::HandleAnyIncomingPacket();
       serverTickResult = D2Game::GAME::Server::SrvProcessAllGames(1);
       D2Game::GAME::Server::QServerDispatchAndCleanup(0, 0);
@@ -2633,7 +2633,7 @@ uint32_t __stdcall GameLoopFrame(uint32_t dwUnused) {
     D2MCPClient::McpConnect::ReadAndParsePacket();
     CheckConnectionTimeouts();
     if (ServerLoadingComplete) {
-      if (geGameType != GAMETYPE_SINGLEPLAYER && geGameType != GAMETYPE_SINGLEPLAYER_UNCAPPED) {
+      if (gnGameType != GT_SINGLE_PLAYER && gnGameType != GAMETYPE_SINGLEPLAYER_UNCAPPED) {
         if (didTick) {
           ClientSideGameLoop();
           gClientGameData.uGlobalElapsed += uGlobalTickCountB - frameElapsed;
@@ -2700,11 +2700,11 @@ uint32_t __stdcall GameLoopFrame(uint32_t dwUnused) {
     Warden::Shutdown();
     D2Win::Src::D2WinPalette::LoadActPalette(0);
     UI::ui::CloseActivePanels(1, 0);
-    if (geGameType == GAMETYPE_SINGLEPLAYER || geGameType == GAMETYPE_SINGLEPLAYER_UNCAPPED) {
+    if (gnGameType == GT_SINGLE_PLAYER || gnGameType == GAMETYPE_SINGLEPLAYER_UNCAPPED) {
       D2Game::GAME::Server::QServerShutdownAllGames();
     }
 
-    if (geGameType == GAMETYPE_OBNET_HOST || geGameType == GAMETYPE_LAN_HOST) {
+    if (gnGameType == GAMETYPE_OBNET_HOST || gnGameType == GAMETYPE_LAN_HOST) {
       EnterCriticalSection(&gHostGameStateCs);
       ExitingGame = 1;
       LeaveCriticalSection(&gHostGameStateCs);
@@ -2888,14 +2888,14 @@ static uint32_t gdwHostGameThreadId; D2_STATIC_GUARD_BSS(gdwHostGameThreadId, "D
     _Message::RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), &g_UIFlagInitGameDataPanel1, 1);
     _Message::RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), g_UIFlagInitGameDataPanel2, 2);
     _Message::RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), g_UIFlagInitGameDataPanel3, 2);
-    if (geGameType == GAMETYPE_BNET || geGameType == GAMETYPE_OBNET_JOIN || geGameType == GAMETYPE_LAN_JOIN) {
+    if (gnGameType == GAMETYPE_BNET || gnGameType == GAMETYPE_OBNET_JOIN || gnGameType == GAMETYPE_LAN_JOIN) {
       Msg::SendGameLogon((int16_t)gnTcpIpJoinId, gnTcpIpComInt);
-      if (geGameType == GAMETYPE_BNET_BETA || geGameType == GAMETYPE_BNET) {
+      if (gnGameType == GAMETYPE_BNET_BETA || gnGameType == GAMETYPE_BNET) {
         Warden::Init(gnTcpIpComInt);
       }
     } else {
       Msg::SendCreateGame(CLIENT_GameName, GetArenaFlags());
-      if (geGameType == GAMETYPE_OBNET_HOST || geGameType == GAMETYPE_LAN_HOST) {
+      if (gnGameType == GAMETYPE_OBNET_HOST || gnGameType == GAMETYPE_LAN_HOST) {
         /* LPCRITICAL_SECTION lpCriticalSection for InitializeCriticalSection */ ExitingGame = 0;
         EnteringGame = 0;
         InitializeCriticalSection(&gHostGameStateCs);
@@ -2930,7 +2930,7 @@ static uint32_t gdwHostGameThreadId; D2_STATIC_GUARD_BSS(gdwHostGameThreadId, "D
     }
 
     Fog::Memory::SetPoolIdForMemoryManager(nullptr, 0);
-    if (geGameType == GAMETYPE_OBNET_HOST || geGameType == GAMETYPE_LAN_HOST) {
+    if (gnGameType == GAMETYPE_OBNET_HOST || gnGameType == GAMETYPE_LAN_HOST) {
       /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gHostGameStateCs);
       /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ EnteringGame = 1;
       LeaveCriticalSection(&gHostGameStateCs);
@@ -3032,7 +3032,7 @@ static uint32_t gdwHostGameThreadId; D2_STATIC_GUARD_BSS(gdwHostGameThreadId, "D
         }
       }
     }
-    if ((geGameType == GAMETYPE_BNET_BETA || geGameType == GAMETYPE_OBNET_HOST || geGameType == GAMETYPE_BNET || geGameType == GAMETYPE_OBNET_JOIN) && gpBNetClientCallbacks) {
+    if ((gnGameType == GAMETYPE_BNET_BETA || gnGameType == GAMETYPE_OBNET_HOST || gnGameType == GAMETYPE_BNET || gnGameType == GAMETYPE_OBNET_JOIN) && gpBNetClientCallbacks) {
       gpBNetClientCallbacks->pfnSendLeaveGame();
     }
 
@@ -3054,12 +3054,12 @@ BOOL __stdcall RegisterCmdLineLngOption() {
 }
 
 void __stdcall FreeLanguage() {
-    if (Lng::ghLngLibrary) {
-      /* HMODULE hLibModule for FreeLibrary */ FreeLibrary(Lng::ghLngLibrary);
+    if (Lng::sghLNGInstance) {
+      /* HMODULE hLibModule for FreeLibrary */ FreeLibrary(Lng::sghLNGInstance);
     }
 
     ghAccelTable = (HACCEL)0x0;
-    Lng::ghLngLibrary = (HMODULE)0x0;
+    Lng::sghLNGInstance = (HMODULE)0x0;
 }
 
 void __fastcall Unknown10(D2IniConfigStrc * pIni) {

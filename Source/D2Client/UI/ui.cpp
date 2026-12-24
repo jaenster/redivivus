@@ -10,9 +10,9 @@
 #include "Source/D2Client/Core/Archive.h"
 #include "Source/D2Client/Engine/Cursor.h"
 #include "Source/D2Client/D2ClientRoot.h"
-#include "Source/D2Client/D2ClientStrc.h"
+#include "Source/D2Client/SCLIENT.h"
 #include "Source/D2Client/D2DialogStrc.h"
-#include "Source/D2Client/D2GameViewStrc.h"
+#include "Source/D2Client/TVIEWDATA.h"
 #include "Source/D2Client/D2GfxDataStrc.h"
 #include "Source/D2Client/D2RosterStrc.h"
 #include "Source/D2Client/Game/Env.h"
@@ -63,8 +63,8 @@
 #include "Source/D2Common/D2InventoryStrc.h"
 #include "Source/D2Common/D2MissilesTxt.h"
 #include "Source/D2Common/D2MonStatsTxt.h"
-#include "Source/D2Common/D2RoomExStrc.h"
-#include "Source/D2Common/D2RoomStrc.h"
+#include "Source/D2Common/DRLG_ROOM.h"
+#include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/D2SkillsTxt.h"
 #include "Source/D2Common/D2StatInfoStrc.h"
 #include "Source/D2Common/D2StatListExStrc.h"
@@ -77,7 +77,7 @@
 #include "Source/D2Common/DataTbls/MonsterTbls.h"
 #include "Source/D2Common/DataTbls/ObjectTbls.h"
 #include "Source/D2Common/Dungeon/Dungeon.h"
-#include "Source/D2Common/Drlg/D2DrlgActStrc.h"
+#include "Source/D2Common/Drlg/ACT.h"
 #include "Source/D2Common/Drlg/D2DrlgDeleteStrc.h"
 #include "Source/D2Common/Drlg/D2DrlgStrc.h"
 #include "Source/D2Common/Drlg/Drlg.h"
@@ -118,8 +118,8 @@
 #include "Source/Fog/SMem.h"
 #include "Source/Fog/Src/ErrorManager.h"
 #include "Source/Storm/Storm.h"
-#include "Source/Storm/D2ArchiveStrc.h"
-#include "Source/Storm/D2MPQFileStrc.h"
+#include "Source/Storm/ARCHIVEREC.h"
+#include "Source/Storm/FILEREC.h"
 #include "Source/Storm/Source/SFile.h"
 #include "Source/Storm/Source/SMem.h"
 #include "Source/Storm/Source/SReg.h"
@@ -807,7 +807,7 @@ D2UIFlagInitStrc gUIFlagDrawInventoryInit[13] = {
         /* .pfHandler = */ &D2Client::UI::Inv::InputWeaponSwap
     }
 }; D2_GLOBAL_GUARD(gUIFlagDrawInventoryInit, "gUIFlagDrawInventoryInit");
-int gnUIFlagCount = 0x26; D2_GLOBAL_GUARD(gnUIFlagCount, "gnUIFlagCount");
+int sgNumStateTbl = 0x26; D2_GLOBAL_GUARD(sgNumStateTbl, "sgNumStateTbl");
 D2UIFlagInitStrc gUIFlagDrawInfoInit[8] = {
     {
         /* .eEventType = */ 0x0,
@@ -2827,7 +2827,7 @@ DC6 * pUi_Panel_buysellbtn = 0; D2_GLOBAL_GUARD(pUi_Panel_buysellbtn, "pUi_Panel
 namespace D2Client::UI::ui {
 DC6 * gpDC6CursorIcon = 0; D2_GLOBAL_GUARD(gpDC6CursorIcon, "D2Client::UI::ui::gpDC6CursorIcon");
 } // namespace D2Client::UI::ui
-DC6 * gpLoadingScreenDC6 = 0; D2_GLOBAL_GUARD(gpLoadingScreenDC6, "gpLoadingScreenDC6");
+DC6 * sghLoadScreenProgress = 0; D2_GLOBAL_GUARD(sghLoadScreenProgress, "sghLoadScreenProgress");
 static int nLoadedActNo = 0; D2_STATIC_GUARD(nLoadedActNo, "nLoadedActNo");
 static DC6 * gpDC6YouDiedHardcoreImage = 0; D2_STATIC_GUARD(gpDC6YouDiedHardcoreImage, "gpDC6YouDiedHardcoreImage");
 static DC6 * gpDC6DeathInstructionImage = 0; D2_STATIC_GUARD(gpDC6DeathInstructionImage, "gpDC6DeathInstructionImage");
@@ -2924,10 +2924,10 @@ int Unknown5() {
 }
 
 // 1.14d mac: 000f4b3c
-void __stdcall InputClearChatMessages(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputClearChatMessages(PARAMS * pMsg) {
     Text::ClearChatMessages();
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
@@ -2992,7 +2992,7 @@ uint16_t * __fastcall AppendAsWideChar(uint16_t * wszText, int nColor) {
       for (int i = 1; i < (int)_countof(wszBuffer); i++) {
         wszBuffer[i] = 0;
       }
-      D2Lang::Unicode::UNISYS::strcpy(wszBuffer, D2Lang::StrTable::strtable::GetLocaleString(0xf9a));
+      D2Lang::Unicode::UNISYS::strcpy(wszBuffer, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9a));
       wszDigit[0] = L'\0';
       wszDigit[1] = 0;
       wszDigit[2] = 0;
@@ -3015,7 +3015,7 @@ uint16_t * __fastcall AppendColorCodeToString(uint16_t * wszText, int nColor) {
       exit(-1);
     }
 
-    uint16_t* pColorCode = D2Lang::StrTable::strtable::GetLocaleString(0xf9a);
+    uint16_t* pColorCode = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9a);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pColorCode);
     wszDigit[0] = L'\0';
     wszDigit[1] = 0;
@@ -3038,7 +3038,7 @@ uint16_t * __fastcall RemoveColorCodesFromString(uint16_t * wszText) {
 
     {
       uint16_t* wszColorCode;
-      wszColorCode = D2Lang::StrTable::strtable::GetLocaleString(0xf9a);
+      wszColorCode = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9a);
       nLength = D2Lang::Unicode::UNISYS::strlen(wszColorCode);
       wszMatch = (uint16_t*)D2Lang::Unicode::UNISYS::strstr((uint16_t*)wszText, (uint16_t*)wszColorCode);
       while (wszMatch && wszMatch[nLength] != L'\0') {
@@ -3071,13 +3071,13 @@ uint16_t * __fastcall WrapStringWithColorCodes(uint16_t * wszText, int nStartCol
       wszDigit[0] = L'\0';
       wszDigit[1] = 0;
       wszDigit[2] = 0;
-      pColorCode = D2Lang::StrTable::strtable::GetLocaleString(0xf9a);
+      pColorCode = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9a);
       D2Lang::Unicode::UNISYS::strcpy(wszBuffer, pColorCode);
       wsprintfA(szDigit, "%c", (int)(char)(nStartColor + '0'));
       D2Lang::Unicode::UNISYS::win2Unicode(wszDigit, szDigit, 2);
       D2Lang::Unicode::UNISYS::toUnicode(wszBuffer, wszDigit);
       D2Lang::Unicode::UNISYS::toUnicode(wszBuffer, wszText);
-      pColorCode = D2Lang::StrTable::strtable::GetLocaleString(0xf9a);
+      pColorCode = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9a);
       D2Lang::Unicode::UNISYS::toUnicode(wszBuffer, pColorCode);
       wsprintfA(szDigit, "%c", (int)(char)(cEndColor + '0'));
       D2Lang::Unicode::UNISYS::win2Unicode(wszDigit, szDigit, 2);
@@ -3125,8 +3125,8 @@ void __fastcall StoreGlobalUIText2(uint16_t * wszText, DWORD dwTextColor) {
 }
 
 // 1.14d mac: 000f58b6
-BOOL __fastcall GetUniqueMonsterName(D2UnitStrc * pUnit, uint16_t nNameMode) {
-    D2UnitStrc* pInteractUnit;
+BOOL __fastcall GetUniqueMonsterName(::UNIT * pUnit, uint16_t nNameMode) {
+    ::UNIT* pInteractUnit;
     uint32_t eBorderType = Path::DrawGetTypeOfBorder();
     if (eBorderType == 3) {
       return 0;
@@ -3152,7 +3152,7 @@ BOOL __fastcall GetUniqueMonsterName(D2UnitStrc * pUnit, uint16_t nNameMode) {
 }
 
 // The flag bit as the original's header getter returns it: a value of its own, tested in a register.
-static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_2(D2UnitStrc * p) {
+static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_2(::UNIT * p) {
     if (!p) {
         return 0;
     }
@@ -3160,7 +3160,7 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_2(D2UnitStrc * p) {
 }
 
 // 1.14d mac: 000f5938
-int32_t __fastcall GetMonsterHpBarValue(D2UnitStrc * pUnit) {
+int32_t __fastcall GetMonsterHpBarValue(::UNIT * pUnit) {
     if (D2Common::Units::GetTypeInline(pUnit) == UNIT_MONSTER && !UNIT::CUnit::IsActive(pUnit)) {
       BOOL bInteractable;
       if (FlagBit_D2UnitStrc_eUnitFlags_2(pUnit) && UNIT::CUnit::CanInteractWith(UNIT::Player::GetPlayerUnitUI(), pUnit)) {
@@ -3178,7 +3178,7 @@ int32_t __fastcall GetMonsterHpBarValue(D2UnitStrc * pUnit) {
         if (!nMaxHp) {
           nBarValue = 0x80;
         } else {
-          const int32_t nHp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_hitpoints, 0);
+          const int32_t nHp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_HITPOINTS, 0);
           nBarValue = min(max((nHp << 7) / nMaxHp, 2), 0x80);
         }
       }
@@ -3189,7 +3189,7 @@ int32_t __fastcall GetMonsterHpBarValue(D2UnitStrc * pUnit) {
 }
 
 // @sourcefile .\UI\ui.cpp
-static void sBuildUberBossImmunityString(D2UnitStrc * pUnit) {
+static void sBuildUberBossImmunityString(::UNIT * pUnit) {
     // Static local variables (originally global data)
     static D2UberBossImmunityStrc gaUberBossImmunities[6] = {
     {
@@ -3231,8 +3231,8 @@ static void sBuildUberBossImmunityString(D2UnitStrc * pUnit) {
       return;
     }
 
-    uint16_t* wszColorReset = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
-    uint16_t* wszSeparator = D2Lang::StrTable::strtable::GetLocaleString(0xf0c);
+    uint16_t* wszColorReset = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9b);
+    uint16_t* wszSeparator = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf0c);
     for (nResist = 0; nResist < (int)_countof(wszBuffer); nResist++) {
       wszBuffer[nResist] = L'\0';
     }
@@ -3252,7 +3252,7 @@ static void sBuildUberBossImmunityString(D2UnitStrc * pUnit) {
           D2Lang::Unicode::UNISYS::toUnicode(wszBuffer, wszColorReset);
         }
 
-        pWszFill = D2Lang::StrTable::strtable::GetLocaleString(*pImmunityTblEntry);
+        pWszFill = D2Lang::StrTable::strtable::StrGetStringByIndex(*pImmunityTblEntry);
         D2Lang::Unicode::UNISYS::strcpy(wszLine, pWszFill);
         AppendAsWideChar(wszLine, ((D2UberBossImmunityStrc*)(pImmunityTblEntry - 2))->nColor);
         D2Lang::Unicode::UNISYS::toUnicode(wszBuffer, wszLine);
@@ -3274,7 +3274,7 @@ struct UiWideChar {
 
 // @sourcefile .\UI\ui.cpp
 // 1.14d mac: 000f5a08
-void __fastcall FormatItemNameWithQuality(D2UnitStrc * pUnit, uint16_t * wszText, int32_t nMaxLength) {
+void __fastcall FormatItemNameWithQuality(::UNIT * pUnit, uint16_t * wszText, int32_t nMaxLength) {
     gnMercenaryHealthBarScreenY -= 0x10;
     if (!pUnit) {
       return;
@@ -3302,9 +3302,9 @@ void __fastcall FormatItemNameWithQuality(D2UnitStrc * pUnit, uint16_t * wszText
         nColor = 4;
         break;
       default:
-        if (D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEMFLAG_SOCKETED, 0x5aa, ".\\UI\\ui.cpp")) {
+        if (D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEM_FLAG_SOCKETED, 0x5aa, ".\\UI\\ui.cpp")) {
           nColor = 5;
-        } else if (D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEMFLAG_ETHEREAL, 0x5ae, ".\\UI\\ui.cpp")) {
+        } else if (D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEM_FLAG_ETHEREAL, 0x5ae, ".\\UI\\ui.cpp")) {
           nColor = 5;
         }
         break;
@@ -3323,15 +3323,15 @@ void __fastcall FormatItemNameWithQuality(D2UnitStrc * pUnit, uint16_t * wszText
 
     UiWideChar aName[0x80] = {0};
     uint16_t* wszName = &aName[0].wChar;
-    if (D2Common::ITEMS::Items::GetItemDataType(pUnit) == ITEMTYPE_Gold) {
+    if (D2Common::ITEMS::Items::ITEMSGetType(pUnit) == ITEMTYPE_GOLD) {
       char szGold[12];
-      int nGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_gold, 0);
+      int nGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0);
       UiWideChar aGold[10];
       uint16_t* wszGold = &aGold[0].wChar;
       wsprintfA(szGold, "%i", nGold);
       D2Lang::Unicode::UNISYS::win2Unicode(wszGold, szGold, 9);
       D2Lang::Unicode::UNISYS::strcpy(wszName, wszGold);
-      D2Lang::Unicode::UNISYS::toUnicode(wszName, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
+      D2Lang::Unicode::UNISYS::toUnicode(wszName, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9b));
       D2Lang::Unicode::UNISYS::toUnicode(wszName, wszBaseName);
       if (!wszText) {
         D2Win::Src::D2WinFont::TextTooltipSetAttributes(wszName, nHealthBarScreenX, gnMercenaryHealthBarScreenY, nColor, 1);
@@ -3366,13 +3366,13 @@ void __fastcall FormatItemNameWithQuality(D2UnitStrc * pUnit, uint16_t * wszText
 }
 
 // 1.14d mac: 000f6e84
-static void __stdcall sFormatPlayerNameAndStatus(D2UnitStrc * pUnit, uint16_t * wszText, int32_t nFormatMode, int * pnHpBarValue, BOOL * pbIsPartied) {
+static void __stdcall sFormatPlayerNameAndStatus(::UNIT * pUnit, uint16_t * wszText, int32_t nFormatMode, int * pnHpBarValue, BOOL * pbIsPartied) {
     uint32_t nLangCode;
     int nUnitGUID;
     int nRoster1GUID;
     char* pRosterName = GAME::Roster::GetPlayerRosterName(pUnit);
     char* pszRosterNameCopy = pRosterName;
-    if (pUnit && UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Dead) {
+    if (pUnit && UnitGetMode(pUnit) == PMODE_DEAD) {
       uint16_t wszDeadName[128];
       *pnHpBarValue = 0;
       for (nUnitGUID = 0; nUnitGUID < (int)_countof(wszDeadName); nUnitGUID++) {
@@ -3381,7 +3381,7 @@ static void __stdcall sFormatPlayerNameAndStatus(D2UnitStrc * pUnit, uint16_t * 
 
       D2Lang::Unicode::UNISYS::win2Unicode(wszDeadName, pRosterName, _countof(wszDeadName));
       nLangCode = D2Lang::StrTable::strtable::GetLanguageCode();
-      D2Lang::Unicode::UNISYS::Personalize(wszText, wszDeadName, D2Lang::StrTable::strtable::GetLocaleString(0x90b), nFormatMode, nLangCode);
+      D2Lang::Unicode::UNISYS::Personalize(wszText, wszDeadName, D2Lang::StrTable::strtable::StrGetStringByIndex(0x90b), nFormatMode, nLangCode);
       *pbIsPartied = 1;
       return;
     }
@@ -3396,7 +3396,7 @@ static void __stdcall sFormatPlayerNameAndStatus(D2UnitStrc * pUnit, uint16_t * 
       nUnitGUID = UnitGetId(pUnit);
     }
 
-    D2UnitStrc* pPlayerUnit_lcl = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pPlayerUnit_lcl = UNIT::Player::GetPlayerUnitUI();
     if (!pPlayerUnit_lcl) {
       nRoster1GUID = -1;
     } else {
@@ -3414,7 +3414,7 @@ static void __stdcall sFormatPlayerNameAndStatus(D2UnitStrc * pUnit, uint16_t * 
 // 1.14d mac: 000f7025
 // codegen-chosen: unit first (the file-local register convention), the guid and the bar value share
 // one two-slot local, the row is read before the column
-static void __stdcall sShowMonsterNameBar(D2UnitStrc * pUnit, int32_t bStoreMode) {
+static void __stdcall sShowMonsterNameBar(::UNIT * pUnit, int32_t bStoreMode) {
     int anGuidAndHpBar[2];
     BOOL bHasInteract = npcmenu::GetInteractedUnitGuid(&anGuidAndHpBar[0]);
     if (bHasInteract) {
@@ -3439,14 +3439,14 @@ static void __stdcall sShowMonsterNameBar(D2UnitStrc * pUnit, int32_t bStoreMode
     }
 }
 
-static uint32_t __stdcall sGetRosterPlayerInfoForDisplay(uint16_t * wszText, int * pnHpBarValue, D2UnitStrc * pPetEntry, int32_t * pbIsPartied) {
+static uint32_t __stdcall sGetRosterPlayerInfoForDisplay(uint16_t * wszText, int * pnHpBarValue, ::UNIT * pPetEntry, int32_t * pbIsPartied) {
     int nRoster1GUID;
     DWORD nOwnerGUID = !pPetEntry ? -1 : UnitGetId(pPetEntry);
     DWORD nRosterGUID = GAME::RosterPets::GetRosterOwnerGUID(nOwnerGUID);
     if (nRosterGUID == -1) {
       return 0;
     }
-    if (!(pPetEntry && UnitGetMode(pPetEntry) != Death && UnitGetMode(pPetEntry) != Kick)) {
+    if (!(pPetEntry && UnitGetMode(pPetEntry) != MMODE_DEATH && UnitGetMode(pPetEntry) != MMODE_DEAD)) {
       return 1;
     }
 
@@ -3459,7 +3459,7 @@ static uint32_t __stdcall sGetRosterPlayerInfoForDisplay(uint16_t * wszText, int
     int32_t nHpPercent = GAME::Roster::GetRosterPlayerHpPercent(nRosterGUID);
     *pnHpBarValue = (nHpPercent << 7) / 100;
     *pbIsPartied = 0;
-    D2UnitStrc* pPlayerUnit_lcl = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pPlayerUnit_lcl = UNIT::Player::GetPlayerUnitUI();
     if (!pPlayerUnit_lcl) {
       nRoster1GUID = -1;
     } else {
@@ -3488,7 +3488,7 @@ void __stdcall DrawMercenaryHealthBar() {
       return;
     }
 
-    D2UnitStrc* pMercUnit = UNIT::CUnit::UnitGetFromId(nMercGUID, UNIT_MONSTER);
+    ::UNIT* pMercUnit = UNIT::CUnit::UnitGetFromId(nMercGUID, UNIT_MONSTER);
     if (!pMercUnit) {
       return;
     }
@@ -3603,7 +3603,7 @@ void __stdcall DrawDeathMessage() {
     uint16_t wszDeathMessage[256];
     char szImagePath[260];
     char szLangAbbrev[4];
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pUnit = UNIT::Player::GetPlayerUnitUI();
     if (!pUnit) {
       return;
     }
@@ -3633,12 +3633,12 @@ void __stdcall DrawDeathMessage() {
       }
       // codegen-chosen: one shared draw of the first message, skipped by goto when there is none
       if (ClientModeInGame::IsHardcoreCharacter()) {
-        D2Lang::Unicode::UNISYS::strcpy(wszDeathMessage, D2Lang::StrTable::strtable::GetLocaleString(0x13e8));
+        D2Lang::Unicode::UNISYS::strcpy(wszDeathMessage, D2Lang::StrTable::strtable::StrGetStringByIndex(0x13e8));
       } else {
-        if (!D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_goldlost, 0)) {
+        if (!D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLDLOST, 0)) {
           goto difficulty_message;
         }
-        D2Lang::Unicode::UNISYS::sprintf(0x100, wszDeathMessage, D2Lang::StrTable::strtable::GetLocaleString(0x13e6), D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_goldlost, 0));
+        D2Lang::Unicode::UNISYS::sprintf(0x100, wszDeathMessage, D2Lang::StrTable::strtable::StrGetStringByIndex(0x13e6), D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLDLOST, 0));
       }
       nY += 0x30;
       D2Win::Src::D2WinFont::SetAndReturnLastFont(2);
@@ -3650,11 +3650,11 @@ void __stdcall DrawDeathMessage() {
 difficulty_message:
       if (GAME::Game::GetDificulity() > DIFFICULTY_NORMAL && !ClientModeInGame::IsHardcoreCharacter()) {
         D2Win::Src::D2WinFont::SetAndReturnLastFont(2);
-        const int nWidth = D2Win::Src::D2WinFont::DrawText0(D2Lang::StrTable::strtable::GetLocaleString(0x13e7));
+        const int nWidth = D2Win::Src::D2WinFont::DrawText0(D2Lang::StrTable::strtable::StrGetStringByIndex(0x13e7));
         // codegen-chosen: the column computed before the row advances
         const int nX = SpellSel::WindowSizeX / 2 - nWidth / 2;
         nY += 0x30;
-        D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0x13e7), nX, nY, 1, 1);
+        D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::StrGetStringByIndex(0x13e7), nX, nY, 1, 1);
       }
     } else {
       gbDeathMessageActive = 0;
@@ -3662,7 +3662,7 @@ difficulty_message:
 }
 
 // 1.14d mac: 000f9f83
-void __fastcall DrawPlayerNameOverhead(D2UnitStrc * pUnit) {
+void __fastcall DrawPlayerNameOverhead(::UNIT * pUnit) {
     const uint32_t eBorderType = Path::DrawGetTypeOfBorder();
     if (eBorderType == 3) {
       return;
@@ -3722,17 +3722,17 @@ void __stdcall DrawPlayerStateOverlays() {
     eD2States eState;
     int i;
     short int nStatId;
-    if (!GAME::Game::sgpDrlgAct) {
+    if (!GAME::Game::ghAct) {
       return;
     }
 
-    D2UnitStrc* pPlayerUnit_lcl = UNIT::Player::UnitGetControlUnit();
+    ::UNIT* pPlayerUnit_lcl = UNIT::Player::UnitGetControlUnit();
     if (!pPlayerUnit_lcl) {
       return;
     }
 
     pPlayerUnit_lcl = UNIT::Player::UnitGetControlUnit();
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pPlayerUnit_lcl);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pPlayerUnit_lcl);
     if (!(pRoom && gnLastPacketTickTimestamp)) {
       return;
     }
@@ -3755,7 +3755,7 @@ void __stdcall DrawPlayerStateOverlays() {
           pStateTxt = D2Common::DATATBLS::DataTbls::StatesGetLine(eState);
           if (pStateTxt && pStateTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[4] && pStateTxt->pgsvoverlay > 0 && (int)pStateTxt->pgsvoverlay < D2Common::ITEMS::Items::sgptDataTable->nTxtOverlaySize) {
             nStatId = pStateTxt->stat;
-            if (nStatId >= 0 && (int)nStatId <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+            if (nStatId >= 0 && (int)nStatId <= D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
               nStatValue = D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayerUnit_lcl, (int)nStatId, 0);
               if (nStatValue >= 0x1 && nStatValue <= 0x3) {
                 Engine::Gfx::DrawOverlayOnUnit(pPlayerUnit_lcl, pStateTxt->pgsvoverlay - 1 + nStatValue, nScreenX, nScreenY);
@@ -3770,7 +3770,7 @@ void __stdcall DrawPlayerStateOverlays() {
 
 void __stdcall DrawPlayerNames() {
     eD2GSGameType eGameType = GAME::Game::GetD2GSGameType();
-    if (eGameType == GAMETYPE_SINGLEPLAYER) {
+    if (eGameType == GT_SINGLE_PLAYER) {
       return;
     }
 
@@ -3932,7 +3932,7 @@ static void sSetMultipleButtonKeyBindings(D2UIKeyBindingSetStrc * pnButtonIndice
 
 // 1.14d mac: 000f8f5e
 BOOL __fastcall GetUIFlag(eD2UIvars eUI) {
-    if (eUI >= UI_RECIPESCROLL + 1) {
+    if (eUI >= NUM_UI) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc34);
       exit(-1);
     }
@@ -3948,11 +3948,11 @@ int HasOpenDialog() {
 // Handles key input and dismisses UI panels based on gUIFlagDismissModeTable. Scans all active UI flags and applies dismiss action (0=ignore, 1=close, 2=block, 4=close NPC). Special handling for quest log (index 5) and quest resurrect (index 9) with tick throttle. Returns 0 if action was blocked or consumed, 1 if input should propagate.
 static uint32_t sHandleKeyInputAndDismiss(int32_t nKeyAction, int32_t nUIFlagToCheck) {
     DWORD dwTickCount;
-    D2UnitStrc* pPlayerUnit_lcl;
+    ::UNIT* pPlayerUnit_lcl;
     uint32_t bTextScrolling;
     BOOL bGotInteractGuid;
     int32_t nInteractGuid;
-    if (gnUIFlagCount != 0x26) {
+    if (sgNumStateTbl != 0x26) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1397);
       exit(-1);
     }
@@ -3978,7 +3978,7 @@ static uint32_t sHandleKeyInputAndDismiss(int32_t nKeyAction, int32_t nUIFlagToC
         if (!pPlayerUnit_lcl) {
           return 0;
         }
-        if (UnitGetType(pPlayerUnit_lcl) == UNIT_PLAYER && UnitGetMode(pPlayerUnit_lcl) == eD2PlayerAnimMode_ns::Dead) {
+        if (UnitGetType(pPlayerUnit_lcl) == UNIT_PLAYER && UnitGetMode(pPlayerUnit_lcl) == PMODE_DEAD) {
           UNIT::CUnit::ClearDeadSetAttackable(pPlayerUnit_lcl);
           GAME::Msg::D2GSSendCmd(0x41);
           bTextScrolling = ClientModeInGame::IsHardcoreCharacter();
@@ -4001,7 +4001,7 @@ static uint32_t sHandleKeyInputAndDismiss(int32_t nKeyAction, int32_t nUIFlagToC
     if (bTextScrolling && nUIFlagToCheck != 10 && nUIFlagToCheck != 0x13 && nUIFlagToCheck != 0x11 && nUIFlagToCheck != 6 && nUIFlagToCheck != 7) {
       return 0;
     }
-    if (gnUIFlagCount <= 0) {
+    if (sgNumStateTbl <= 0) {
       return 1;
     }
 
@@ -4037,7 +4037,7 @@ static uint32_t sHandleKeyInputAndDismiss(int32_t nKeyAction, int32_t nUIFlagToC
       }
 
       eCurrentUI += UI_INVENTORY;
-    } while ((int)eCurrentUI < gnUIFlagCount);
+    } while ((int)eCurrentUI < sgNumStateTbl);
 
     return 1;
 }
@@ -4091,7 +4091,7 @@ void __stdcall DrawArenaKillCount() {
       return;
     }
 
-    D2UnitStrc* pPlayer = UNIT::Player::UnitGetControlUnit();
+    ::UNIT* pPlayer = UNIT::Player::UnitGetControlUnit();
     if (!pPlayer) {
       return;
     }
@@ -4125,7 +4125,7 @@ void __stdcall DrawPartyRoster() {
     int32_t nArenaScoreOrTemp;
     Engine::Gfx::DrawSolidRectExBySize(0x78, 0x1e, 400, 0x15e, 0, DRAW_VERYTRANSPARENT);
     D2RosterStrc* pRoster = GAME::Roster::GetNextRosterPlayer(nullptr);
-    D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::GetLocaleString(0xfa4), 0x96, 0x37, 4, 0);
+    D2Win::Src::D2WinFont::D2WinFontDrawText(D2Lang::StrTable::strtable::StrGetStringByIndex(0xfa4), 0x96, 0x37, 4, 0);
     int nRowBaseY = gnPartyRosterRowHeight * 2 + 0x1e;
     while (pRoster) {
       uint16_t nPartyId;
@@ -4142,14 +4142,14 @@ void __stdcall DrawPartyRoster() {
 
       nPartyId = GAME::Roster::GetRosterPartyId(pRoster);
       if (nPartyId == 0xffff) {
-        pwszPartyLabel = D2Lang::StrTable::strtable::GetLocaleString(0xfaf);
+        pwszPartyLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(0xfaf);
       } else {
         wszPartyIdNum[0] = L'\0';
         wszPartyIdNum[1] = L'\0';
         wszPartyIdNum[2] = L'\0';
         wsprintfA(szPartyIdText, "%d", GAME::Roster::GetRosterPartyId(pRoster));
         D2Lang::Unicode::UNISYS::win2Unicode(wszPartyIdNum, szPartyIdText, _countof(wszPartyIdNum) - 1);
-        pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0xfb0);
+        pwszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(0xfb0);
         D2Lang::Unicode::UNISYS::strcpy(wszPartyText, pwszLabel);
         D2Lang::Unicode::UNISYS::toUnicode(wszPartyText, wszPartyIdNum);
         wszPartyText[19] = 0;
@@ -4225,24 +4225,24 @@ uint16_t * __fastcall GetLevelNameByLevelId(eD2LevelId eLevel) {
         uint32_t bQuestAvailable;
         bQuestAvailable = GetQuestAvailabilityByIndex(0, 1);
         if (bQuestAvailable) {
-          /* Den of Evil */ pwszName = D2Lang::StrTable::strtable::GetLocaleString(0x13b8);
+          /* Den of Evil */ pwszName = D2Lang::StrTable::strtable::StrGetStringByIndex(0x13b8);
           return pwszName;
         }
 
-        /* Cave Level 1 */ pwszName = D2Lang::StrTable::strtable::GetLocaleString(0x13b7);
+        /* Cave Level 1 */ pwszName = D2Lang::StrTable::strtable::StrGetStringByIndex(0x13b7);
         return pwszName;
       }
 
       return pLevelLine->wszLevelName;
     }
 
-    /* No Level Name */ pwszName = D2Lang::StrTable::strtable::GetLocaleString(0x150d);
+    /* No Level Name */ pwszName = D2Lang::StrTable::strtable::StrGetStringByIndex(0x150d);
     return pwszName;
 }
 
 // 1.14d mac: 000f913c
 void __stdcall DropCursorItemOnGround() {
-    D2UnitStrc* pCursorItem_lcl = Cursor::GetCursorItem();
+    ::UNIT* pCursorItem_lcl = Cursor::GetCursorItem();
     if (!pCursorItem_lcl) {
       return;
     }
@@ -4313,9 +4313,9 @@ int __stdcall GoldDialogScrollCallback() {
     uint32_t uGoldAmount = gnGoldDialogTransactionMode;
     uint16_t nLayer = 0;
     if (gnGoldDialogTransactionType == 4) {
-      uMaxGoldAvailable = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), UNITSTAT_goldbank, nLayer);
+      uMaxGoldAvailable = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), STATS_GOLDBANK, nLayer);
     } else {
-      uMaxGoldAvailable = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), UNITSTAT_gold, nLayer);
+      uMaxGoldAvailable = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), STATS_GOLD, nLayer);
     }
     if (nScrollDirection == 1) {
       uGoldAmount += uScrollDelta;
@@ -4341,7 +4341,7 @@ int __stdcall GoldDialogScrollCallback() {
 // Activate callback of the gold dialog's confirm button: closes the dialog and sends the gold transaction for the entered amount. No arguments and a plain RET, so it fits the cdecl fpButtonOnActivate slot.
 // 1.14d mac: 000f97a2
 int GoldDialogConfirmCallback() {
-    D2UnitStrc* pPlayer;
+    ::UNIT* pPlayer;
     int nPlayerGUID;
     CloseCurrentDialog();
     if (!gnGoldDialogTransactionMode) {
@@ -4379,7 +4379,7 @@ int GoldDialogConfirmCallback() {
         return 1;
     }
 
-    Sound::SoundPlaySound(SOUND_ITEM_METALSHIELD, nullptr, 0, 0, 0);
+    Sound::SoundPlaySound(ESOUND_ITEM_METALSHIELD, nullptr, 0, 0, 0);
     return 1;
 }
 
@@ -4423,27 +4423,27 @@ void __fastcall ShowGoldTransactionDialog(int32_t nTransactionType) {
       case 0:
         SetGoldStashMode();
         wPromptLocaleId = 0xfc1;
-        pnCurrentGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), UNITSTAT_gold, 0);
+        pnCurrentGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), STATS_GOLD, 0);
         break;
       case 1:
         wPromptLocaleId = 0xfc1;
         Inv::StashOpenedWithGold(1);
-        pnCurrentGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), UNITSTAT_gold, 0);
+        pnCurrentGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), STATS_GOLD, 0);
         break;
       case 2:
         wPromptLocaleId = 0xfce;
         Inv::StashOpenedWithGold(2);
-        pnCurrentGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), UNITSTAT_gold, 0);
+        pnCurrentGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), STATS_GOLD, 0);
         break;
       case 3:
         wPromptLocaleId = 0xfd1;
         Inv::StashOpenedWithGold(3);
-        pnCurrentGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), UNITSTAT_gold, 0);
+        pnCurrentGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), STATS_GOLD, 0);
         break;
       case 4:
         wPromptLocaleId = 0xfd2;
         Inv::StashOpenedWithGold(4);
-        pnCurrentGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), UNITSTAT_goldbank, 0);
+        pnCurrentGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), STATS_GOLDBANK, 0);
         break;
       default:
         CloseCurrentDialog();
@@ -4457,11 +4457,11 @@ void __fastcall ShowGoldTransactionDialog(int32_t nTransactionType) {
     Fog::File::CONTAINER_InitializeBuffer(wszPromptText, 2, 0x100, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
     memset(wszPromptText, 0, sizeof(wszPromptText));
     if (nTransactionType == 5) {
-        int nGoldBank = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), UNITSTAT_goldbank, 0);
-        nGoldBank += D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), UNITSTAT_gold, 0);
-        D2Lang::Unicode::UNISYS::sprintf(0x100, wszPromptText, D2Lang::StrTable::strtable::GetLocaleString(wPromptLocaleId), nGoldBank);
+        int nGoldBank = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), STATS_GOLDBANK, 0);
+        nGoldBank += D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), STATS_GOLD, 0);
+        D2Lang::Unicode::UNISYS::sprintf(0x100, wszPromptText, D2Lang::StrTable::strtable::StrGetStringByIndex(wPromptLocaleId), nGoldBank);
     } else {
-        pwszPrompt = D2Lang::StrTable::strtable::GetLocaleString(wPromptLocaleId);
+        pwszPrompt = D2Lang::StrTable::strtable::StrGetStringByIndex(wPromptLocaleId);
         D2Lang::Unicode::UNISYS::strcpy(wszPromptText, pwszPrompt);
     }
 
@@ -4582,9 +4582,9 @@ void __stdcall CleanupAfterLoadingAct() {
     // Static local variables (originally global data)
     static BOOL gbCleanupAfterLoadingActFlag; D2_STATIC_GUARD_BSS(gbCleanupAfterLoadingActFlag, "D2Client::UI::ui::CleanupAfterLoadingAct::gbCleanupAfterLoadingActFlag");
 
-    if (gpLoadingScreenDC6) {
-      Core::Archive::DC6FreeAndDelete(gpLoadingScreenDC6);
-      gpLoadingScreenDC6 = 0;
+    if (sghLoadScreenProgress) {
+      Core::Archive::DC6FreeAndDelete(sghLoadScreenProgress);
+      sghLoadScreenProgress = 0;
       D2Win::Src::D2WinPalette::LoadActPalette((uint8_t)nLoadedActNo);
       D2CMP::Pallete::PaletteSetAct(nLoadedActNo);
       Automap::InitPaletteColors();
@@ -4601,7 +4601,7 @@ void __stdcall CleanupAfterLoadingAct() {
     }
 
     gbCleanupAfterLoadingActFlag = 0;
-    gpLoadingScreenDC6 = 0;
+    sghLoadScreenProgress = 0;
     gnLastOpenPanelId = 0;
 }
 
@@ -4698,7 +4698,7 @@ static void __stdcall sDrawCenteredText(int32_t nFontId, int32_t nY, DWORD dwCol
 
 // 1.14d mac: 000f5771
 void __stdcall DrawMonsterUnderCursorImmunites() {
-    D2UnitStrc* pSelected = GAME::Select::GetSelectedUnit();
+    ::UNIT* pSelected = GAME::Select::GetSelectedUnit();
     if (!(pSelected && UnitGetType(pSelected) == UNIT_MONSTER)) {
       return;
     }
@@ -4714,10 +4714,10 @@ void __stdcall DrawMonsterUnderCursorImmunites() {
     sDrawCenteredText(6, nY, gnImmunityText2Color, (uint16_t*)gU16ImmunityStringBuffer2);
 }
 
-void __fastcall DrawMonsterHealthBar(D2UnitStrc * pUnit) {
+void __fastcall DrawMonsterHealthBar(::UNIT * pUnit) {
     const int32_t nFontId = D2Win::Src::D2WinFont::SetAndReturnLastFont(1);
     const int nClassId = !pUnit ? -1 : UnitGetClass(pUnit);
-    D2MonStatsTxt* pMonStats = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
+    D2MonStatsTxt* pMonStats = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + nClassId : nullptr;
     BOOL bDead = 0;
     D2MonStats2Txt* pMonStats2;
     uint16_t wszNameBuf[0x800];
@@ -4729,31 +4729,31 @@ void __fastcall DrawMonsterHealthBar(D2UnitStrc * pUnit) {
       if (pMonStats2) {
         gnMercenaryHealthBarScreenY -= pMonStats2->pixHeight;
       }
-      D2Lang::Unicode::UNISYS::strcpy(wszNameBuf, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
-      D2Lang::Unicode::UNISYS::toUnicode(wszNameBuf, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
+      D2Lang::Unicode::UNISYS::strcpy(wszNameBuf, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9b));
+      D2Lang::Unicode::UNISYS::toUnicode(wszNameBuf, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9b));
       D2Lang::Unicode::UNISYS::toUnicode(wszNameBuf, UNIT::CUnit::GetName(pUnit));
-      D2Lang::Unicode::UNISYS::toUnicode(wszNameBuf, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
-      if (pUnit && UnitGetMode(pUnit) == Kick) {
+      D2Lang::Unicode::UNISYS::toUnicode(wszNameBuf, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9b));
+      if (pUnit && UnitGetMode(pUnit) == MMODE_DEAD) {
         if (D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(D2Common::Units::UnitGetRoom(pUnit))) {
           return;
         }
         bDead = 1;
         if (!D2Lang::StrTable::strtable::GetLanguageCode()) {
-          D2Lang::Unicode::UNISYS::toUnicode(wszNameBuf, D2Lang::StrTable::strtable::GetLocaleString(0x90b));
+          D2Lang::Unicode::UNISYS::toUnicode(wszNameBuf, D2Lang::StrTable::strtable::StrGetStringByIndex(0x90b));
         } else {
           uint16_t wszParen[2];
           Fog::File::CONTAINER_InitializeBuffer(wszParen, 2, 2, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
           char szParen[] = "(";
           D2Lang::Unicode::UNISYS::win2Unicode(wszParen, szParen, _countof(wszParen));
           D2Lang::Unicode::UNISYS::toUnicode(wszNameBuf, wszParen);
-          D2Lang::Unicode::UNISYS::toUnicode(wszNameBuf, D2Lang::StrTable::strtable::GetLocaleString(0x90b));
+          D2Lang::Unicode::UNISYS::toUnicode(wszNameBuf, D2Lang::StrTable::strtable::StrGetStringByIndex(0x90b));
           strcpy(szParen, ")");
           D2Lang::Unicode::UNISYS::win2Unicode(wszParen, szParen, _countof(wszParen));
           D2Lang::Unicode::UNISYS::toUnicode(wszNameBuf, wszParen);
         }
-        D2Lang::Unicode::UNISYS::toUnicode(wszNameBuf, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
+        D2Lang::Unicode::UNISYS::toUnicode(wszNameBuf, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9b));
       }
-      D2Lang::Unicode::UNISYS::toUnicode(wszNameBuf, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
+      D2Lang::Unicode::UNISYS::toUnicode(wszNameBuf, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9b));
       const int32_t nHpBarValue = GetMonsterHpBarValue(pUnit);
       int nNameColor = 0;
       if (UNIT::Monster::IsMonsterUnique(pUnit)) {
@@ -4784,14 +4784,14 @@ void __fastcall DrawMonsterHealthBar(D2UnitStrc * pUnit) {
             if (wMonTypeStrId) {
               uint16_t wszDescBuf[0x200];
               Fog::File::CONTAINER_InitializeBuffer(wszDescBuf, 2, 0x200, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
-              D2Lang::Unicode::UNISYS::strcpy(wszDescBuf, D2Lang::StrTable::strtable::GetLocaleString(wMonTypeStrId));
-              D2Lang::Unicode::UNISYS::toUnicode(wszDescBuf, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
+              D2Lang::Unicode::UNISYS::strcpy(wszDescBuf, D2Lang::StrTable::strtable::StrGetStringByIndex(wMonTypeStrId));
+              D2Lang::Unicode::UNISYS::toUnicode(wszDescBuf, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9b));
               if (pMonStatsLine->DescStr != 0x1506) {
-                D2Lang::Unicode::UNISYS::toUnicode(wszDescBuf, D2Lang::StrTable::strtable::GetLocaleString(pMonStatsLine->DescStr));
+                D2Lang::Unicode::UNISYS::toUnicode(wszDescBuf, D2Lang::StrTable::strtable::StrGetStringByIndex(pMonStatsLine->DescStr));
               }
               StoreGlobalUIText(wszDescBuf, nNameColor);
             } else if (pMonStatsLine->DescStr != 0x1506) {
-              StoreGlobalUIText(D2Lang::StrTable::strtable::GetLocaleString(pMonStatsLine->DescStr), nNameColor);
+              StoreGlobalUIText(D2Lang::StrTable::strtable::StrGetStringByIndex(pMonStatsLine->DescStr), nNameColor);
             }
           }
           sBuildUberBossImmunityString(pUnit);
@@ -4815,7 +4815,7 @@ void __fastcall DrawMonsterHealthBar(D2UnitStrc * pUnit) {
 
 // Draw UI label showing unit name/life under mouse cursor during gameplay
 // 1.14d mac: 000f5e90
-void __fastcall DrawUnitUnderMouse(D2UnitStrc * pUnit) {
+void __fastcall DrawUnitUnderMouse(::UNIT * pUnit) {
     if (Path::DrawGetTypeOfBorder() == 3) {
       return;
     }
@@ -4823,8 +4823,8 @@ void __fastcall DrawUnitUnderMouse(D2UnitStrc * pUnit) {
       return;
     }
 
-    int nUnitType = pUnit ? UnitGetType(pUnit) : UNIT_COUNT;
-    if (nUnitType == UNIT_WARP && D2Common::Collision::GetCollisionDistance(pUnit, UNIT::Player::GetPlayerUnitUI()) > 100) {
+    int nUnitType = pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE;
+    if (nUnitType == UNIT_ROOMTILE && D2Common::Collision::GetCollisionDistance(pUnit, UNIT::Player::GetPlayerUnitUI()) > 100) {
       return;
     }
     if (D2gfx::D2GFX::IsPerspectiveActive()) {
@@ -4897,7 +4897,7 @@ void __fastcall DrawUnitUnderMouse(D2UnitStrc * pUnit) {
         } else {
           D2MonStatsTxt* pMonStats = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(nClassId);
           if (pMonStats) {
-            D2Common::Monsters::MONSTERS::SetSuperUniqueName(pUnit, D2Lang::StrTable::strtable::GetLocaleString(pMonStats->NameStr));
+            D2Common::Monsters::MONSTERS::SetSuperUniqueName(pUnit, D2Lang::StrTable::strtable::StrGetStringByIndex(pMonStats->NameStr));
             sShowMonsterNameBar(pUnit, 0);
           }
         }
@@ -4930,8 +4930,8 @@ void __fastcall DrawUnitUnderMouse(D2UnitStrc * pUnit) {
         if (nSubClass & 4) {
           uint16_t wszPortalOwner[0x80];
           Fog::File::CONTAINER_InitializeBuffer(wszPortalOwner, 2, 0x80, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
-          D2Lang::Unicode::UNISYS::strcpy(wszText, GetLevelNameByLevelId((eD2LevelId)pUnit->pUnitData.pUnitDataObject->nShrineId));
-          if (geGameType != GAMETYPE_SINGLEPLAYER && geGameType != GAMETYPE_SINGLEPLAYER_UNCAPPED) {
+          D2Lang::Unicode::UNISYS::strcpy(wszText, GetLevelNameByLevelId((eD2LevelId)pUnit->uTypeData.pUnitDataObject->nShrineId));
+          if (gnGameType != GT_SINGLE_PLAYER && gnGameType != GAMETYPE_SINGLEPLAYER_UNCAPPED) {
             char szOwner[0x80];
             char* pszOwnerName = GAME::Roster::GetPortalOwnerName(UnitGetId(pUnit));
             if (pszOwnerName) {
@@ -4953,15 +4953,15 @@ void __fastcall DrawUnitUnderMouse(D2UnitStrc * pUnit) {
         }
         if (nSubClass & 0x40) {
           uint16_t* pwszObjectName = UNIT::CUnit::GetName(pUnit);
-          D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+          ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
           if (!pRoom) {
             return;
           }
 
           D2LevelsTxt* pLevelsTxt = D2Common::DATATBLS::LvlTbls::LevelsGetLine(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom));
           D2Lang::Unicode::UNISYS::strcpy(wszLine, pwszObjectName);
-          D2Lang::Unicode::UNISYS::toUnicode(wszLine, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
-          D2Lang::Unicode::UNISYS::toUnicode(wszLine, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
+          D2Lang::Unicode::UNISYS::toUnicode(wszLine, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9b));
+          D2Lang::Unicode::UNISYS::toUnicode(wszLine, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e));
           D2Lang::Unicode::UNISYS::toUnicode(wszLine, D2Lang::StrTable::strtable::GetStringByKey((uint8_t*)pLevelsTxt->LevelName));
           D2Win::Src::D2WinFont::TextTooltipSetAttributes(wszLine, nHealthBarScreenX, gnMercenaryHealthBarScreenY + nNameOffset, 0, 1);
           return;
@@ -4970,8 +4970,8 @@ void __fastcall DrawUnitUnderMouse(D2UnitStrc * pUnit) {
         D2Win::Src::D2WinFont::TextTooltipSetAttributes(pwszName, nHealthBarScreenX, gnMercenaryHealthBarScreenY + nNameOffset, 0, 1);
         return;
       }
-      case UNIT_WARP: {
-        D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+      case UNIT_ROOMTILE: {
+        ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
         int nWarpClassId = UnitGetClass(pUnit);
         eD2LevelId eDestLevel = D2Common::DUNGEON::Dungeon::GetWarpDestinationLevel(pRoom, nWarpClassId);
         D2LevelsTxt* pLevelsTxt = D2Common::DATATBLS::LvlTbls::LevelsGetLine(eDestLevel);
@@ -4992,9 +4992,9 @@ void __fastcall DrawUnitUnderMouse(D2UnitStrc * pUnit) {
         uint16_t* pwszWarpName = pLevelsTxt->wszLevelWarp;
         if (eDestLevel == LEVEL_DenOfEvil) {
           if (GetQuestAvailabilityByIndex(0, 1)) {
-            pwszWarpName = D2Lang::StrTable::strtable::GetLocaleString(0x13de);
+            pwszWarpName = D2Lang::StrTable::strtable::StrGetStringByIndex(0x13de);
           } else {
-            pwszWarpName = D2Lang::StrTable::strtable::GetLocaleString(0x13dd);
+            pwszWarpName = D2Lang::StrTable::strtable::StrGetStringByIndex(0x13dd);
           }
         }
 
@@ -5012,7 +5012,7 @@ void __stdcall DrawUnitUModsUnderCursor() {
       return;
     }
 
-    D2UnitStrc* pUnit = GAME::Select::GetSelectedUnit();
+    ::UNIT* pUnit = GAME::Select::GetSelectedUnit();
     if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER)) {
       return;
     }
@@ -5060,7 +5060,7 @@ void __stdcall DrawOverlayEnteringAreaX() {
     char szDC6Path[260];
     char szActDir[32];
     char szLangAbbrev[4];
-    D2RoomStrc* pRoom = UNIT::CUnit::GetCurrentRoom();
+    ROOM* pRoom = UNIT::CUnit::GetCurrentRoom();
     if (!pRoom) {
       if (DC6_EnteredAreaName) {
         Core::Archive::DC6FreeAndDelete(DC6_EnteredAreaName);
@@ -5082,7 +5082,7 @@ void __stdcall DrawOverlayEnteringAreaX() {
           Core::Archive::DC6FreeAndDelete(DC6_EnteredAreaName);
           DC6_EnteredAreaName = 0;
         }
-        if (gnAreaNameCurrentLevelId == LEVEL_None) {
+        if (gnAreaNameCurrentLevelId == LEVEL_ID_NONE) {
           gnAreaNameOverlay.dwStartTick = 0;
           gnAreaNameOverlay.dwDurationMs = 0;
           gnAreaNameCurrentLevelId = eRoomLevel;
@@ -5105,7 +5105,7 @@ void __stdcall DrawOverlayEnteringAreaX() {
         if ((int)eRoomLevel >= 0x6d) {
           memcpy(szActDir, "EXPANSION", sizeof("EXPANSION"));
         } else {
-          neAct = D2Common::Drlg::GetActNoFromLevelNumber(eRoomLevel);
+          neAct = D2Common::Drlg::DrlgGetActNum(eRoomLevel);
           sprintf(szActDir, "ACT%d", neAct + 1);
         }
 
@@ -5512,79 +5512,79 @@ void __fastcall UnregisterHandlersForPanel(eD2UIvars ePanel) {
 }
 
 // 1.14d mac: 000f4df0
-DWORD __fastcall SetUIFlag(eD2UIvars eUI, eD2UIvarsSetType neD2UIvarsSetType, DWORD bAdjustMouse) {
+DWORD __fastcall SetUIFlag(eD2UIvars nUIId, eD2UIvarsSetType nUIState, DWORD bAdjustMouse) {
     int nValue;
-    if (eUI >= 0x26) {
+    if (nUIId >= NUM_UI) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x13fb);
       exit(-1);
     }
-    if (neD2UIvarsSetType > UI_TOGGLE) {
+    if (nUIState > UI_TOGGLE) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x13fc);
       exit(-1);
     }
 
     int bWasShown;
-    bWasShown = (&Draw::GFX_bShowUIFlag.Game)[eUI];
+    bWasShown = (&Draw::GFX_bShowUIFlag.Game)[nUIId];
     BOOL bIsExpansion;
     bIsExpansion = Fog::D2CheckExpansionGame();
-    if ((!bIsExpansion || (bIsExpansion = GAME::Game::CheckExpansion() , !bIsExpansion)) && (eUI == UI_HIREICONS || eUI == UI_MERCINV || eUI == UI_RECIPESCROLL)) {
+    if ((!bIsExpansion || (bIsExpansion = GAME::Game::CheckExpansion() , !bIsExpansion)) && (nUIId == UI_HIREICONS || nUIId == UI_MERCINV || nUIId == UI_RECIPESCROLL)) {
       return 0;
     }
 
     uint32_t eOverlayMode;
-    eOverlayMode = sHandleKeyInputAndDismiss(neD2UIvarsSetType, eUI);
+    eOverlayMode = sHandleKeyInputAndDismiss(nUIState, nUIId);
     if (!eOverlayMode) {
       return 0;
     }
 
-    D2UnitStrc* pUnit;
+    ::UNIT* pUnit;
     pUnit = UNIT::Player::GetPlayerUnitUI();
-    switch (neD2UIvarsSetType) {
+    switch (nUIState) {
       case UI_SET:
         {
           if (!pUnit || UnitGetType(pUnit) == UNIT_PLAYER && (nValue = UNIT::CUnit::IsActive(pUnit) , !nValue)) {
-            (&Draw::GFX_bShowUIFlag.Game)[eUI] = 1;
+            (&Draw::GFX_bShowUIFlag.Game)[nUIId] = 1;
           }
 
           break;
         }
       case UI_RESET:
         {
-          (&Draw::GFX_bShowUIFlag.Game)[eUI] = 0;
+          (&Draw::GFX_bShowUIFlag.Game)[nUIId] = 0;
           break;
         }
       case UI_TOGGLE:
         {
           if (pUnit) {
             if (UnitGetType(pUnit) == UNIT_PLAYER && (nValue = UNIT::CUnit::IsActive(pUnit) , !nValue)) {
-              (&Draw::GFX_bShowUIFlag.Game)[eUI] = (uint32_t)!(&Draw::GFX_bShowUIFlag.Game)[eUI];
-            } else if (eUI == UI_CHATBOX) {
+              (&Draw::GFX_bShowUIFlag.Game)[nUIId] = (uint32_t)!(&Draw::GFX_bShowUIFlag.Game)[nUIId];
+            } else if (nUIId == UI_CHATBOX) {
               Draw::GFX_bShowUIFlag.ChatInput = (BOOL)!Draw::GFX_bShowUIFlag.ChatInput;
             }
           } else {
-            (&Draw::GFX_bShowUIFlag.Game)[eUI] = (uint32_t)!(&Draw::GFX_bShowUIFlag.Game)[eUI];
+            (&Draw::GFX_bShowUIFlag.Game)[nUIId] = (uint32_t)!(&Draw::GFX_bShowUIFlag.Game)[nUIId];
           }
 
           break;
         }
     }
 
-    nValue = (&Draw::GFX_bShowUIFlag.Game)[eUI];
+    nValue = (&Draw::GFX_bShowUIFlag.Game)[nUIId];
     if (!bWasShown) {
       if (nValue) {
-        SetUiFlagInit(eUI);
-        if (eUI == UI_CHATBOX) {
+        SetUiFlagInit(nUIId);
+        if (nUIId == UI_CHATBOX) {
           Chat::ClearInput();
         }
       }
     } else if (!nValue) {
-      UnregisterHandlersForPanel(eUI);
+      UnregisterHandlersForPanel(nUIId);
     }
 
     bWasShown = Cursor::GetMouseX();
     int y;
     y = Cursor::GetMouseY();
-    switch (eUI) {
+    switch (nUIId) {
       case UI_ANVIL:
         if (!nValue) {
           Path::TypeOfUiOverlayOverWorld(0);
@@ -5779,7 +5779,7 @@ void __stdcall LoadingsScreen() {
       sprintf(szPath, "%s\\UI\\Loading\\Loadingscreen", "DATA\\GLOBAL");
     }
 
-    gpLoadingScreenDC6 = Core::Archive::ImageLoadDC6Ex(szPath, 0);
+    sghLoadScreenProgress = Core::Archive::ImageLoadDC6Ex(szPath, 0);
     gnLoadScreenAnimFrame = 0;
     gnLastOpenPanelId = 1;
     GAME::Msg::LoadingSetProgressRatio(0, 0);
@@ -5815,9 +5815,9 @@ void __fastcall LoadGame(int32_t bAdvanceFrame) {
       D2Win::Src::D2WinPalette::DrawSetOrReloadPalleteMain();
       bSceneBegun = D2gfx::D2GFX::BeginScene(1, 0, 0, 0);
       if (bSceneBegun) {
-        if (!gpLoadingScreenDC6) {
+        if (!sghLoadScreenProgress) {
           LoadingsScreen();
-          if (!gpLoadingScreenDC6) {
+          if (!sghLoadScreenProgress) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x19c2);
             exit(-1);
           }
@@ -5837,12 +5837,12 @@ void __fastcall LoadGame(int32_t bAdvanceFrame) {
           }
         }
 
-        nResult = D2CMP::SRC::CelCmp::ImageGetFramesCount(gpLoadingScreenDC6);
+        nResult = D2CMP::SRC::CelCmp::ImageGetFramesCount(sghLoadScreenProgress);
         if (gnLoadScreenAnimFrame >= nResult) {
           gnLoadScreenAnimFrame = nResult - 1;
         }
 
-        sLoadGfx.pDC6 = gpLoadingScreenDC6;
+        sLoadGfx.pDC6 = sghLoadScreenProgress;
         sLoadGfx.nFrameNumber = gnLoadScreenAnimFrame;
         sLoadGfx.nDirection = 0;
         D2gfx::D2GFX::DrawImage(&sLoadGfx, ui::ScreenSizeX / 2 - 0x80, Inv::ScreenSizeY / 2 + 0x80, -1, DRAW_SOLID, nullptr);
@@ -5875,7 +5875,7 @@ void __stdcall ToggleMiniPanel() {
     if (bIsExpansion) {
       GAME::Game::CheckExpansion();
     }
-    if (gnUIFlagCount != 0x26) {
+    if (sgNumStateTbl != 0x26) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1397);
       exit(-1);
     }
@@ -5886,7 +5886,7 @@ void __stdcall ToggleMiniPanel() {
       }
 
       eUI = UI_GAME;
-      if (gnUIFlagCount > 0) {
+      if (sgNumStateTbl > 0) {
         do {
           if ((&GFX_bShowUIFlag.Game)[eUI] == 1) {
             switch (gUIFlagDismissModeTable[eUI]->anDismissMode[0x15]) {
@@ -5911,11 +5911,11 @@ void __stdcall ToggleMiniPanel() {
           }
 
           eUI += UI_INVENTORY;
-        } while ((int)eUI < gnUIFlagCount);
+        } while ((int)eUI < sgNumStateTbl);
       }
     }
 
-    D2UnitStrc* pUnit;
+    ::UNIT* pUnit;
     pUnit = UNIT::Player::GetPlayerUnitUI();
     if (!pUnit || UnitGetType(pUnit) == UNIT_PLAYER && (_bRegistryRead = UNIT::CUnit::IsActive(pUnit) , !_bRegistryRead)) {
       GFX_bShowUIFlag.MiniPanel = (BOOL)!GFX_bShowUIFlag.MiniPanel;
@@ -5966,7 +5966,7 @@ void __stdcall InitUI() {
       if (Fog::D2CheckExpansionGame()) {
         GAME::Game::CheckExpansion();
       }
-      if (gnUIFlagCount != 0x26) {
+      if (sgNumStateTbl != 0x26) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1397);
         exit(-1);
       }
@@ -5974,7 +5974,7 @@ void __stdcall InitUI() {
       if (Text::IsScrollingTextActive()) {
         goto init_mini_panel;
       }
-      for (int eUI = UI_GAME; eUI < gnUIFlagCount; eUI++) {
+      for (int eUI = UI_GAME; eUI < sgNumStateTbl; eUI++) {
         if ((&GFX_bShowUIFlag.Game)[eUI] == 1) {
           switch (gUIFlagDismissModeTable[eUI]->anDismissMode[0]) {
             case 0:
@@ -5998,7 +5998,7 @@ void __stdcall InitUI() {
         }
       }
 
-      D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
+      ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
       if (!pPlayer || (UnitGetType(pPlayer) == UNIT_PLAYER && !UNIT::CUnit::IsActive(pPlayer))) {
         GFX_bShowUIFlag.Game = 1;
       }
@@ -6022,14 +6022,14 @@ init_mini_panel:
       if (Fog::D2CheckExpansionGame()) {
         GAME::Game::CheckExpansion();
       }
-      if (gnUIFlagCount != 0x26) {
+      if (sgNumStateTbl != 0x26) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1397);
         exit(-1);
       }
       if (Text::IsScrollingTextActive()) {
         goto load_ui_resources;
       }
-      for (int eUI = UI_GAME; eUI < gnUIFlagCount; eUI++) {
+      for (int eUI = UI_GAME; eUI < sgNumStateTbl; eUI++) {
         if ((&GFX_bShowUIFlag.Game)[eUI] == 1) {
           BOOL bDismissed = TRUE;
           switch (gUIFlagDismissModeTable[eUI]->anDismissMode[0x22]) {
@@ -6058,7 +6058,7 @@ init_mini_panel:
         }
       }
 
-      D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
+      ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
       if (!pPlayer || (UnitGetType(pPlayer) == UNIT_PLAYER && !UNIT::CUnit::IsActive(pPlayer))) {
         GFX_bShowUIFlag.HelpScreenRedButton = 1;
       }
@@ -6099,7 +6099,7 @@ void __stdcall FreeDraw() {
     if (bIsExpansion) {
       GAME::Game::CheckExpansion();
     }
-    if (gnUIFlagCount != 0x26) {
+    if (sgNumStateTbl != 0x26) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1397);
       exit(-1);
     }
@@ -6113,7 +6113,7 @@ void __stdcall FreeDraw() {
     Cursor::GetMouseX();
     Cursor::GetMouseY();
     Panel::FreePanelImages();
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
     if (pPlayer) {
       SpellSel::Shutdown();
       SpellSel::FreeSkilltreeGraphic();
@@ -6171,7 +6171,7 @@ void __stdcall FreeDraw() {
 // GFX_bShowUIFlag controls visibility. UI drawn in screen space (not world).
 // EDI is not an argument: never read; the callee DrawInteraction does not take it either.
 // 1.14d mac: 000f76ce
-void __fastcall DrawUI(D2GameViewStrc * pGameView) {
+void __fastcall DrawUI(TVIEWDATA * pGameView) {
     uint32_t eBorderType;
     int bIsActive;
     eD2GSGameType eGameType;
@@ -6202,7 +6202,7 @@ void __fastcall DrawUI(D2GameViewStrc * pGameView) {
       ui::DrawConfigControlsMenu();
     }
 
-    D2UnitStrc* pUnit;
+    ::UNIT* pUnit;
     pUnit = GAME::Select::GetSelectedUnit();
     ui::DrawUnitUnderMouse(pUnit);
     if (GFX_bShowUIFlag.HireIcons) {
@@ -6306,7 +6306,7 @@ void __fastcall DrawUI(D2GameViewStrc * pGameView) {
       if (bIsExpansion) {
         GAME::Game::CheckExpansion();
       }
-      if (gnUIFlagCount != 0x26) {
+      if (sgNumStateTbl != 0x26) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1397);
         exit(-1);
       }
@@ -6314,7 +6314,7 @@ void __fastcall DrawUI(D2GameViewStrc * pGameView) {
         eBorderType = Text::IsScrollingTextActive();
         if (!eBorderType) {
           eUIIndex = UI_GAME;
-          if (gnUIFlagCount > 0) {
+          if (sgNumStateTbl > 0) {
             do {
               if ((&GFX_bShowUIFlag.Game)[eUIIndex] == 1) {
                 switch (gUIFlagDismissModeTable[eUIIndex]->anDismissMode[0x21]) {
@@ -6340,7 +6340,7 @@ void __fastcall DrawUI(D2GameViewStrc * pGameView) {
               }
 
               eUIIndex += UI_INVENTORY;
-            } while ((int)eUIIndex < gnUIFlagCount);
+            } while ((int)eUIIndex < sgNumStateTbl);
           }
 
           goto toggle_help_menu;
@@ -6372,7 +6372,7 @@ void __fastcall DrawUI(D2GameViewStrc * pGameView) {
       if (eBorderType != 3) {
         ShowItems::DrawAltItems();
         eGameType = GAME::Game::GetD2GSGameType();
-        if (eGameType != GAMETYPE_SINGLEPLAYER) {
+        if (eGameType != GT_SINGLE_PLAYER) {
           UNIT::CUnit::IterateServerUnitsWithCallback((fnUnitIterCallback)ui::DrawPlayerNameOverhead);
         }
       }

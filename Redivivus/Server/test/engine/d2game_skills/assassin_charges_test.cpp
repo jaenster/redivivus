@@ -26,12 +26,12 @@ constexpr int kDragonClaw = 260;
 constexpr int kDragonTail = 270;
 constexpr int kLevel = 10;
 
-void SetStat(D2UnitStrc * pUnit, eD2UnitStat eStat, int32_t nValue) {
+void SetStat(UNIT * pUnit, eD2UnitStat eStat, int32_t nValue) {
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, eStat, nValue, 0);
 }
 
 // The charges a skill holds: its aurastat[0] on the stat list of its aurastate (sAddChargeUpStack).
-int Charges(D2UnitStrc * pUnit, int nSkill) {
+int Charges(UNIT * pUnit, int nSkill) {
     const D2SkillsTxt * pTxt = SkillTxt(nSkill);
     D2StatListExStrc * pList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, (eD2States)pTxt->aurastate);
     return pList ? D2Common::Stats::StatsEx::GetBaseStatValue(pList, (eD2UnitStat)pTxt->aurastat[0], 0) : 0;
@@ -42,14 +42,14 @@ int Charges(D2UnitStrc * pUnit, int nSkill) {
 struct Dojo {
     FieldPlayer tPlayer;
     d2game_units::UnitScope tScope;
-    D2UnitStrc * pTarget = nullptr;
+    UNIT * pTarget = nullptr;
     std::vector<bool> aBefore;
     Dojo() : tPlayer(6, "SkillCharge", Loadout{"ktr", "ktr"}) {
         if (!tPlayer.Ok()) {
             return;
         }
         aBefore = States(tPlayer.Unit());
-        SetStat(tPlayer.Unit(), UNITSTAT_tohit, 100000);
+        SetStat(tPlayer.Unit(), STATS_TOHIT, 100000);
         pTarget = SpawnNear(tPlayer.Unit(), kSkeleton, 1, 0);
         if (pTarget) {
             // The spawn may land a few tiles off when the spot is taken; the Assassin steps beside it.
@@ -60,19 +60,19 @@ struct Dojo {
     ~Dojo() {
         if (tPlayer.Ok()) {
             Uncast(tPlayer.Unit(), aBefore);
-            SetStat(tPlayer.Unit(), UNITSTAT_tohit, 0);
+            SetStat(tPlayer.Unit(), STATS_TOHIT, 0);
             tPlayer.Reset();
         }
     }
     void Toughen() {
-        SetStat(pTarget, UNITSTAT_maxhp, 1000000 << 8);
-        SetStat(pTarget, UNITSTAT_hitpoints, 1000000 << 8);
-        SetStat(pTarget, UNITSTAT_armorclass, 0);
+        SetStat(pTarget, STATS_MAXHP, 1000000 << 8);
+        SetStat(pTarget, STATS_HITPOINTS, 1000000 << 8);
+        SetStat(pTarget, STATS_ARMORCLASS, 0);
     }
     bool Ok() const {
         return tPlayer.Ok() && pTarget != nullptr && abs(X(pTarget) - X(Unit())) <= 2 && abs(Y(pTarget) - Y(Unit())) <= 2;
     }
-    D2UnitStrc * Unit() const { return tPlayer.Unit(); }
+    UNIT * Unit() const { return tPlayer.Unit(); }
     CastReport Hit(int nSkill) {
         Toughen();
         Aim(Unit(), pTarget);
@@ -184,9 +184,9 @@ TEST_CASE("skills: ClearAllChargeUpStates drops the remhit states and leaves the
     REQUIRE(t.Charge(kFistsOfFire));
     // Despite its name, ClearAllChargeUpStates clears the states of the remhit group
     // (states.txt remhit 1: cloak_of_shadows among them), which no charge state belongs to.
-    D2Common::DATATBLS::ItemStats::SetState(t.Unit(), STATE_cloak_of_shadows, 1);
+    D2Common::DATATBLS::ItemStats::SetState(t.Unit(), UNIT_STATE_CLOAK_OF_SHADOWS, 1);
     D2Game::SKILLS::SkillAss::ClearAllChargeUpStates(t.Unit());
-    CHECK_FALSE(HasState(t.Unit(), STATE_cloak_of_shadows));
+    CHECK_FALSE(HasState(t.Unit(), UNIT_STATE_CLOAK_OF_SHADOWS));
     CHECK(Charges(t.Unit(), kFistsOfFire) == 3);
 }
 

@@ -16,9 +16,9 @@
 #include "Source/Storm/Storm.h"
 
 // Forward declarations
-struct D2ArchiveStrc;
+struct ARCHIVEREC;
 struct D2FogArchiveStrc;
-struct D2MPQFileStrc;
+struct FILEREC;
 struct D2PoolManagerStrc;
 struct StormLinkedListStrc;
 #ifndef RECON_FPTD_fpRequiredUserAction
@@ -150,13 +150,13 @@ namespace D2Hell {
 bool __fastcall D2FileCreateProcess(LPCSTR szText);
 // NOTE: Return type changed void→char (1 callers, MEDIUM confidence)
 char __fastcall D2FileVerifyFileSignature(LPCSTR szText);
-BOOL __fastcall CheckIfFileExists(struct D2PoolManagerStrc * pMemory, char * szFilename, struct D2MPQFileStrc * * ppFile, BOOL bDontLogError);
+BOOL __fastcall CheckIfFileExists(struct D2PoolManagerStrc * pMemory, char * szFilename, struct FILEREC * * ppFile, BOOL bDontLogError);
 // Closes an open Storm file (ErrorManagerFCloseFile) and halts on line 0x49 if pFile is null. ECX pMemory is unused; callers pass their pool or 0.
 // Provenance: 1.14d asm 00516e84..00516ea6.
-void __fastcall D2FileCloseFile(struct D2PoolManagerStrc * pMemory, struct D2MPQFileStrc * pFile);
-DWORD __fastcall D2FileSeekFile(struct D2PoolManagerStrc * pMemory, struct D2MPQFileStrc * pFile, int32_t nDistanceToMove, int * pnNewPos, DWORD dwMoveMethod);
-// Reads nBytesToRead from an open MPQ file into pBuffer and halts if the handle is null or the read is short. ESI is callee-saved scratch (00516f98 PUSH ESI, 00516f99 MOV ESI,EDX), not an argument. Each halt pushes its __LINE__ (0x87 at 00516fa5, 0x8f at 00516fef, 0x92 at 00517000) and enters the shared tail D2FileReadFileHaltTail at 00516faa.
-void __fastcall D2FileReadFile(struct D2PoolManagerStrc * pMemory, struct D2MPQFileStrc * pFile, void * pBuffer, uint32_t nBytesToRead);
+void __fastcall D2FileCloseFile(struct D2PoolManagerStrc * pMemory, struct FILEREC * pFile);
+DWORD __fastcall D2FileSeekFile(struct D2PoolManagerStrc * pMemory, struct FILEREC * pFile, int32_t nDistanceToMove, int * pnNewPos, DWORD dwMoveMethod);
+// Reads dwBytesToRead from an open MPQ file into pBuffer and halts if the handle is null or the read is short. ESI is callee-saved scratch (00516f98 PUSH ESI, 00516f99 MOV ESI,EDX), not an argument. Each halt pushes its __LINE__ (0x87 at 00516fa5, 0x8f at 00516fef, 0x92 at 00517000) and enters the shared tail D2FileReadFileHaltTail at 00516faa.
+void __fastcall D2FileReadFile(struct D2PoolManagerStrc * pMemory, struct FILEREC * pFile, void * pBuffer, uint32_t dwBytesToRead);
 // @sourcefile .\SRC\Archive.cpp
 void * __fastcall D2FileAllocAndLoadD2File(struct D2PoolManagerStrc * pMemory, char * szFilename, uint32_t * pSize, char * szFile, int32_t nLine);
 // @sourcefile .\SRC\Archive.cpp
@@ -171,12 +171,12 @@ LPVOID __fastcall D2MemVirtualAlloc(SIZE_T nSize);
 void __fastcall D2MemVirtualFree(LPVOID pAddress);
 void __fastcall D2MemCopyRows(char * pCharSelComp, uint8_t * pSrc, int32_t nDstStride, int32_t nSrcStride, int32_t nRows, uint32_t nBytesPerRow);
 int32_t D2MemFindLowestSetBit(uint32_t dwMask);
-uint32_t __fastcall CRC32Calc(uint8_t * pbData, int nLen);
+uint32_t __fastcall CRC32Calc(uint8_t * pbData, int dwSize);
 int __fastcall StringLength(char * szText);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Hell)
 // Gets a file size from a Storm handle. Returns the size in EAX via its GuardStack tail; D2FileAllocAndLoadD2File reads it with MOV ESI,EAX at 005170a0 and uses it as the allocation size. Typed void, that caller allocated from an unassigned register and malloc failed.
-DWORD __fastcall D2FileGetFileSize(struct D2PoolManagerStrc * pMemory, struct D2MPQFileStrc * pFile, LPDWORD pFileSizeOut);
+DWORD __fastcall D2FileGetFileSize(struct D2PoolManagerStrc * pMemory, struct FILEREC * pFile, LPDWORD pFileSizeOut);
 void __stdcall D2FileReadFileHaltTail(int nLine);
 uint32_t __fastcall D2FileOpenAndReadFile(struct D2PoolManagerStrc * pMemory, char * szText, void * pBuffer, uint32_t nBufSize);
 void __stdcall FaultTerminateCurrentProcess();

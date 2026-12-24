@@ -21,7 +21,7 @@ struct D2ObjectOperateFnArg;
 struct D2QuestArgStrc;
 struct D2QuestDataA5Q3Strc;
 struct D2QuestDataStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct SGAMEDATA;
 
 struct D2PathPosStrc;
@@ -53,11 +53,11 @@ namespace D2Game::Quests::QUESTS::A5Q3 {
 // NotifyQuestState: per-player completion broadcaster passed to SetStateAndBroadcast.
 // Pushes log update (0x21) to a player ONLY when the quest is genuinely freshly done:
 // (Completed || FinishedInPreviousGame) && !JustCompleted && !CannotCompleteQuestInGame. Otherwise no-op.
-BOOL __fastcall NotifyQuestState(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+BOOL __fastcall NotifyQuestState(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // UpdateQuestStep (PrisonOfIce): per-unit iterator callback. If quest not Completed and not yet RewardAwaits,
 // mirrors the in-memory quest stateFlag into the player's QuestRecord bits: stateFlag==2 -> set Step0x02 (talked to Malah / intro),
 // stateFlag==3 -> set Step0x03 (Anya found/in progress).
-BOOL __fastcall UpdateQuestStep(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+BOOL __fastcall UpdateQuestStep(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // Q33_Callback_02 (PrisonOfIce, state-2 quest handler). Fires on interaction with Malah (MonStatsId 0x201).
 // If Malah was talked to -> advance to stateFlag 1 (broadcast). If quest active && Scroll-of-Resistance collected && prev<4
 // -> advance to stateFlag 4 (Anya freed / scroll obtained), broadcasting via NotifyQuestState.
@@ -65,18 +65,18 @@ void __fastcall NpcDeactivateCallback(struct D2QuestDataStrc * pQuestData, struc
 // SendQuestStatePacket (PrisonOfIce): sends 0x5D quest-state packet (header 0x21,0x20) to the unit's client.
 // Used as the AI-sub clear callback when the frozen-Anya monster (0x20f) is killed.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a5q3.cpp
-void __fastcall SendQuestStatePacket(struct D2UnitStrc * pUnit);
+void __fastcall SendQuestStatePacket(struct UNIT * pUnit);
 // OnFrozenAnyaKilled (PrisonOfIce): iterator callback over the frozen-Anya monster placeholder (classId 0x20f).
 // If it still has an AI sub, clears it (SendQuestStatePacket cb). Otherwise forces Dead skill + lifecycle transition
 // (kills it) and marks pA5Q3->bFrozenAnyaDespawned=1. Used when reward is granted to despawn the captive Anya monster.
-BOOL __fastcall OnFrozenAnyaKilled(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
-// SequenceFilter (PrisonOfIce): the quest's fpSequenceFilter. While quest active and stateFlag<5, bootstraps
+BOOL __fastcall OnFrozenAnyaKilled(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
+// SequenceFilter (PrisonOfIce): the quest's pSequence. While quest active and stateFlag<5, bootstraps
 // stateFlag 0->1. Once past that, chains to the next quest's sequence filter (nSequenceQuestId) so dependent quests
 // (Betrayal of Harrogath) get re-evaluated. Halts on IsBadCodePtr of the chained fn ptr.
 bool __fastcall SequenceFilter(struct D2QuestDataStrc * pQuestData);
 // KillAnyaMonsterTimer (PrisonOfIce): quest timer that instantly kills the rescued-Anya monster (table type 1) —
 // clear AI sub, zero path, AITHINK, hp=0, Dead skill + lifecycle transition, relink. Used to finalize the escort.
-void __fastcall KillAnyaMonsterTimer(::SGAMEDATA * pGame, struct D2UnitStrc * pObject);
+void __fastcall KillAnyaMonsterTimer(::SGAMEDATA * pGame, struct UNIT * pObject);
 // Q33_Callback_11 (PrisonOfIce, state-0xb / Malah+Anya dialog handler). Holds the per-difficulty class-specific
 // weapon-reward tables (Normal/NM/Hell). Branches on NPC (Malah 0x201 / rescued-Anya 0x200) and dialog string id:
 //  - 0x4e94: Malah intro -> SetStateFlag 2, mirror via UpdateQuestStep, send gossip.
@@ -87,14 +87,14 @@ void __fastcall KillAnyaMonsterTimer(::SGAMEDATA * pGame, struct D2UnitStrc * pO
 //    if Step0x08 already set -> Completed; set Step0x10 (reward-once guard).
 //  - 0x4ea3 path: Anya rescued from portal -> SetStateFlag 4, cleanup monsters, broadcast stateFlag 3.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a5q3.cpp
-void __fastcall ScrollMessageCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
+void __fastcall ScrollMessageCallback(struct D2QuestDataStrc * pQuestInfo, struct D2QuestArgStrc * pQuestArgs);
 // PropagateCompleteToParty (PrisonOfIce): iterator cb. If this player has JustCompleted set, propagate completion
 // to every party member via SetCompleteForPartyMember. Spreads the "Anya rescued" credit across the party.
-BOOL __fastcall PropagateCompleteToParty(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+BOOL __fastcall PropagateCompleteToParty(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // SetCannotComplete (PrisonOfIce): iterator cb. For players who have NOT made progress (not Completed, not
 // RewardAwaits, not JustCompleted) it sets CannotCompleteQuestInGame and pushes a 0x21 quest-state packet — locks
 // out players who joined too late to get credit this game.
-BOOL __fastcall SetCannotComplete(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+BOOL __fastcall SetCannotComplete(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // Q33_Callback_00 (PrisonOfIce, state-0 default handler). Drives NPC gossip selection by target and quest state.
 // Target = rescued-Anya monster (0x20f): if stateFlag==6 kill it (Dead+lifecycle). Target = Malah (0x201): at stateFlag 4
 // offer Scroll-of-Resistance gossip (idx 3) if player lacks it; else offer reward gossip (idx 5) when Completed/FinishedPrev
@@ -111,14 +111,14 @@ void __fastcall PlayerLeavesGameCallback(struct D2QuestDataStrc * pQuestData, st
 // SetStateFlag 3 + cleanup. (Decompiler duplicated the shared tail across branches.)
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a5q3.cpp
 void __fastcall ChangedLevelCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
-// fpActiveFilter callback for A5Q3 Prison of Ice: decides per-NPC whether a quest interaction icon is shown. Malah (0x201): show if RewardAwaits and Step0x08 not set; hide if Completed or RewardAwaits without active state; show on stateFlag==1; gate on scroll count when stateFlag==4. Frozen Anya monster (0x20f): show only while quest is active (bIsNotIntroduction), stateFlag<=4, and the player does not carry the ice scroll. Rescued Anya (0x200): show if RewardAwaits and Step0x09 not set.
-bool __fastcall ActiveFilter(struct D2QuestDataStrc * pQuestData, int32_t nTargetClassId, struct D2UnitStrc * pUnit, struct D2BitBufferStrc * pBitBuffer, struct D2UnitStrc * pUnitEx);
+// pActiveFilter callback for A5Q3 Prison of Ice: decides per-NPC whether a quest interaction icon is shown. Malah (0x201): show if RewardAwaits and Step0x08 not set; hide if Completed or RewardAwaits without active state; show on stateFlag==1; gate on scroll count when stateFlag==4. Frozen Anya monster (0x20f): show only while quest is active (bIsNotIntroduction), stateFlag<=4, and the player does not carry the ice scroll. Rescued Anya (0x200): show if RewardAwaits and Step0x09 not set.
+bool __fastcall ActiveFilter(struct D2QuestDataStrc * pQuestData, int32_t nTargetClassId, struct UNIT * pUnit, struct D2BitBufferStrc * pBitBuffer, struct UNIT * pUnitEx);
 // AddBonusResistances (PrisonOfIce reward effect): allocates a stat list and grants +nBonusValue to all four resistances
 // (fire/light/cold/poison) on the player, then sends the four attribute updates. This is the Scroll of Resistance reward.
-void __fastcall AddBonusResistances(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t nBonusValue);
+void __fastcall AddBonusResistances(::SGAMEDATA * pGame, struct UNIT * pUnit, uint32_t nBonusValue);
 // CalculateBonusResistances (PrisonOfIce reward applicator): sums +10 all-res for each difficulty (Normal/NM/Hell record
 // pools 1/2/3) where the player has Step0x07 set (Scroll-of-Resistance used). Applies total via AddBonusResistances on join.
-void __fastcall CalcBonusResistances(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
+void __fastcall CalcBonusResistances(::SGAMEDATA * pGame, struct UNIT * pUnit);
 // Q33_Callback_13 (PrisonOfIce, state-0xd / load handler): seeds in-memory stateFlag from QuestRecord on game load.
 // If Completed/FinishedInPreviousGame -> mark done (nAnyaState=2, nAnyaStateExtra=1). Else from Step0x03/Step0x02 bits derive
 // stateFlag 2/3 and prev; if the player holds the scroll, jump to stateFlag 3 / prev 4.
@@ -130,17 +130,17 @@ void __fastcall PlayerJoinedGameCallback(struct D2QuestDataStrc * pQuestData, st
 // CheckPlayerHasScrollOfResistance (PrisonOfIce): party-iterator cb. If the player holds the "ice " scroll quest item,
 // sets the shared flag pA5Q3->bScrollOfResistanceFound=1 (note: reads the quest data via QUESTINT_ToolsOfTheTrade internal-no which the
 // union aliases here). Used to test whether anyone in the party still carries the Scroll of Resistance.
-void __fastcall CheckPlayerHasScrollOfResistance(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
-// A5Q3 (Prison of Ice) fpStatusFilter callback. Writes a quest-log display sub-state byte into *nUnknown based on the player's per-difficulty bit-buffer. If Completed: returns true with *nUnknown=0. If RewardAwaits/JustCompleted: maps Step0x08/Step0x09 flags to values 5/6/0xd. Otherwise: checks party for Scroll of Resistance (4), CannotComplete (0xc), or falls back to nStateFlagPrev. Always returns true.
-bool __fastcall StatusFilter(struct D2QuestDataStrc * pQuestData, struct D2UnitStrc * pUnit, struct D2BitBufferStrc * pBitBuffer, struct D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode);
+void __fastcall CheckPlayerHasScrollOfResistance(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
+// A5Q3 (Prison of Ice) pStatusFilter callback. Writes a quest-log display sub-state byte into *nUnknown based on the player's per-difficulty bit-buffer. If Completed: returns true with *nUnknown=0. If RewardAwaits/JustCompleted: maps Step0x08/Step0x09 flags to values 5/6/0xd. Otherwise: checks party for Scroll of Resistance (4), CannotComplete (0xc), or falls back to nStateFlagPrev. Always returns true.
+bool __fastcall StatusFilter(struct D2QuestDataStrc * pQuestData, struct UNIT * pUnit, struct D2BitBufferStrc * pBitBuffer, struct D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode);
 // InitData (PrisonOfIce constructor): allocates the 0x114-byte A5Q3 quest-specific block and wires the quest:
 // nQuestIdReal=QUEST_PrisonOfIce, state handlers (00/02/03/0a/0b/0d/0e), NPC gossip table (Malah 0x201 str 0x4e94),
-// fpStatusFilter/fpActiveFilter/fpSequenceFilter, nInitNo=5, nSequenceQuestId chain. Zeros Anya state fields.
+// pStatusFilter/pActiveFilter/pSequence, nInitNo=5, nSequenceQuestId chain. Zeros Anya state fields.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a5q3.cpp
 void __fastcall InitData(struct D2QuestDataStrc * pQuestData);
 // SpawnFrozenAnya (PrisonOfIce): creates the frozen-Anya OBJECT (classId 0x22e) at the unit's coords once, marking it
 // resurrect/init and storing its GUID. On failure retries via a +0x19-frame timer event. This is the ice-block Anya.
-void __fastcall SpawnFrozenAnya(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
+void __fastcall SpawnFrozenAnya(::SGAMEDATA * pGame, struct UNIT * pUnit);
 // Objects_InitFn67 (PrisonOfIce object init): records the frozen-Anya object GUID; if not yet spawned, schedules the
 // SpawnFrozenAnya timer event (+0x19 frames). Init hook for the ice-block object placement.
 void __fastcall InitFuncDrehyaStartOutsideTown(struct D2ObjectInitFnArg * pInitArg);
@@ -153,22 +153,22 @@ void __fastcall InitFuncNihlathakStartOutsideTown(struct D2ObjectInitFnArg * pIn
 // AnyaTimerCallback (PrisonOfIce): per-frame anim driver for the rescued Anya NPC walking to/within Harrogath.
 // Neutral->Walk; while Walk in Harrogath counts ticks until bAnyaCanRun (then Run), elsewhere waits for bAnyaReachable;
 // Run->GetHit. Re-arms itself each frame (+0x19). Animates Anya's escort back to town.
-void __fastcall AnyaTimerCallback(struct D2QuestDataStrc * pQuestData, struct D2UnitStrc * pUnit);
+void __fastcall AnyaTimerCallback(struct D2QuestDataStrc * pQuestData, struct UNIT * pUnit);
 // GetAnyaCoordinates (PrisonOfIce): returns the stored portal coords if active, portal spawned and Anya not yet
 // running. Used to locate the rescue portal.
 BOOL __thiscall GetAnyaCoordinates(::SGAMEDATA * pGame, int32_t * pOutCoords);
 // SpawnPortalNearAnya (PrisonOfIce): creates the town-portal OBJECT (classId 0xbd) at stored coords in a nearby
 // valid room (nudging coords +3 if none found), once. Records portal GUID. The portal Anya uses to return to Harrogath.
-BOOL __fastcall SpawnPortalNearAnya(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
+BOOL __fastcall SpawnPortalNearAnya(::SGAMEDATA * pGame, struct UNIT * pUnit);
 // GetAnyaOrPortalCoords (PrisonOfIce): if Anya-state set, outputs the stored Anya position (or live coords if not
 // yet stored) into pPoint. Returns 1 on success.
-BOOL __fastcall GetAnyaOrPortalCoords(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, POINT * pPoint);
+BOOL __fastcall GetAnyaOrPortalCoords(::SGAMEDATA * pGame, struct UNIT * pUnit, POINT * pPoint);
 // StoreAnyaPosition (PrisonOfIce): captures the rescued-Anya unit's current coords into pA5Q3->sAnyaPosition and
 // sets the position-valid flag.
-BOOL __fastcall StoreAnyaPosition(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
+BOOL __fastcall StoreAnyaPosition(::SGAMEDATA * pGame, struct UNIT * pUnit);
 // StartAnyaRescuePhase (PrisonOfIce): sets bAnyaReachable=1, nAnyaState=2 and calls sSpawnAnyaAndPortal to begin
 // the rescued-Anya + portal sequence.
-void __fastcall StartAnyaRescuePhase(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
+void __fastcall StartAnyaRescuePhase(::SGAMEDATA * pGame, struct UNIT * pUnit);
 // SetAnyaCanRun (PrisonOfIce): sets pA5Q3->bAnyaCanRun=1 so the escort animation switches Anya to Run.
 void __fastcall SetAnyaCanRun(::SGAMEDATA * pGame);
 // IsAnyaInTown (PrisonOfIce): returns pA5Q3->bAnyaInTown — whether the rescued Anya has reached Harrogath/town.
@@ -197,10 +197,10 @@ BOOL __fastcall OperateFuncRescueAnyaFromPortal(struct D2ObjectOperateFnArg * pO
 // OnPresetObjectLoad1 (PrisonOfIce): on preset-unit load, copies the preset object list into pA5Q3->pDrlgMap; if the
 // frozen Anya is already spawned and present, hands the DRLG map file over to its monster map AI (once). Restores ice-Anya
 // visuals/AI when the level region (re)loads.
-void __fastcall OnPresetObjectLoad1(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2MapAIStrc * pMapAI);
+void __fastcall OnPresetObjectLoad1(::SGAMEDATA * pGame, struct UNIT * pUnit, struct D2MapAIStrc * pMapAI);
 // OnPresetObjectLoad2 (PrisonOfIce): same as Load1 but for the rescued-Anya monster (pAnyaRescuedDrlgMap map) — copies the
 // preset list and transfers the DRLG map file to the Anya monster's AI once it is alive. Restores rescued-Anya on reload.
-void __fastcall OnPresetObjectLoad2(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2MapAIStrc * pMapAI);
+void __fastcall OnPresetObjectLoad2(::SGAMEDATA * pGame, struct UNIT * pUnit, struct D2MapAIStrc * pMapAI);
 #endif // D2_MODULE_D2Game
 // 4 internal functions (defined in .cpp)
 

@@ -832,7 +832,7 @@
       ],
       "usedTypes": [
         "D2KeyBindStrc",
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "int32_t"
       ],
       "dh": "e6b0dde1",
@@ -862,7 +862,7 @@
       ],
       "usedTypes": [
         "D2KeyBindStrc",
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "int32_t"
       ],
       "dh": "65fb929e",

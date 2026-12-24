@@ -22,8 +22,8 @@ struct D2AiGeneralStrc;
 struct D2AiParamStrc;
 struct D2MonsterAiCmdStrc;
 struct D2PresetUnitStrc;
-struct D2RoomStrc;
-struct D2UnitStrc;
+struct ROOM;
+struct UNIT;
 struct SGAMEDATA;
 
 namespace Redivivus::PandemoniumEvent {
@@ -34,22 +34,22 @@ bool Enabled();
 void SetEnabled(bool bEnabled);
 
 // The thinks of the three bosses of Uber Tristram.
-void ThinkMephisto(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam);
-void ThinkDiablo(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam);
-void ThinkBaal(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam);
+void ThinkMephisto(::SGAMEDATA * pGame, UNIT * pUnit, D2AiParamStrc * pAiParam);
+void ThinkDiablo(::SGAMEDATA * pGame, UNIT * pUnit, D2AiParamStrc * pAiParam);
+void ThinkBaal(::SGAMEDATA * pGame, UNIT * pUnit, D2AiParamStrc * pAiParam);
 // ThinkDiablo's (0x005e9170) choice of action when the unit is Uber Diablo, with the arguments
 // DiabloDecideAction (0x005e8810) gets.
-int32_t DiabloDecideAction(::SGAMEDATA * pGame, D2AiGeneralStrc * pAiGeneral, D2UnitStrc * pUnit, D2UnitStrc * pTarget,
+int32_t DiabloDecideAction(::SGAMEDATA * pGame, D2AiGeneralStrc * pAiGeneral, UNIT * pUnit, UNIT * pTarget,
                            int32_t nScore, int32_t nCandidates, D2MonsterAiCmdStrc * pAnchor);
 
 // For SpawnPresetUnitsForRoom (0x005559a0): whether the preset unit it has just dealt with marks where
 // the level's bosses come, and those bosses, made after the room's other presets.
-bool HoldsBoss(::SGAMEDATA * pGame, D2RoomStrc * pRoom, D2PresetUnitStrc * pPresetUnit);
-void SpawnBosses(::SGAMEDATA * pGame, D2RoomStrc * pRoom, D2PresetUnitStrc * pHeld);
+bool HoldsBoss(::SGAMEDATA * pGame, ROOM * pRoom, D2PresetUnitStrc * pPresetUnit);
+void SpawnBosses(::SGAMEDATA * pGame, ROOM * pRoom, D2PresetUnitStrc * pHeld);
 
 // The cube outputs of the three keys and of the three organs. 1 takes the ingredients.
-BOOL CubeKeys(::SGAMEDATA * pGame, D2UnitStrc * pPlayer);
-BOOL CubeOrgans(::SGAMEDATA * pGame, D2UnitStrc * pPlayer);
+BOOL CubeKeys(::SGAMEDATA * pGame, UNIT * pPlayer);
+BOOL CubeOrgans(::SGAMEDATA * pGame, UNIT * pPlayer);
 
 // Which portals the game has open: bits 0 to 3 for levels 133 to 136.
 uint32_t OpenedPortals(::SGAMEDATA * pGame);

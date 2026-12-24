@@ -26,7 +26,7 @@
 #include "Source/Storm/Source/SSTR.h"
 
 namespace Fog::Memory {
-extern D2MemoryManagerStrc pGlobalPoolSystem;
+extern D2MemoryManagerStrc sgtMemorySystem;
 }  // namespace Fog::Memory
 
 // Memory.cpp's few neighbours, reduced to what it asks of them.
@@ -147,7 +147,7 @@ void TestTrackedBlockAboveTruncatedSlot() {
     }
     CHECK(bKept);
     CHECK(pBlock->nBlocks == 1);
-    CHECK((pBlock->pUsage[0] & 1) != 0);
+    CHECK((pBlock->pUsageTable[0] & 1) != 0);
 
     // The same guard on the way out.
     pBlock->pCommit = (BYTE*)((uintptr_t)pGrown - nDistance);
@@ -156,7 +156,7 @@ void TestTrackedBlockAboveTruncatedSlot() {
     Free(pManager, &pFree, g_szFile, __LINE__);
     CHECK(!IsTracked(pManager, pGrown));
     CHECK(pBlock->nBlocks == 1);
-    CHECK((pBlock->pUsage[0] & 1) != 0);
+    CHECK((pBlock->pUsageTable[0] & 1) != 0);
 
     pPool->nBlockSize = (uint32_t)nBlockSize;
     pBlock->pCommit = pRealCommit;

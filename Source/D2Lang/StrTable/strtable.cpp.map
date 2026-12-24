@@ -68,7 +68,7 @@
       "dh": "d6e25ccd",
       "paramStorage": [
         [
-          "pStrTable",
+          "pHeader",
           "ECX:4"
         ],
         [
@@ -224,7 +224,7 @@
       "dh": "24e9e0a4",
       "paramStorage": [
         [
-          "ppHashTable",
+          "psTable",
           "Stack[0x4]:4"
         ],
         [
@@ -431,11 +431,11 @@
           "Stack[0x8]:4"
         ],
         [
-          "nOffset",
+          "dwIndexStart",
           "Stack[0xc]:4"
         ],
         [
-          "nEndOffset",
+          "dwIndexEnd",
           "Stack[0x10]:4"
         ]
       ]
@@ -602,7 +602,7 @@
           "Stack[0x8]:4"
         ],
         [
-          "nMaxLen",
+          "nMaxLength",
           "Stack[0xc]:4"
         ]
       ]
@@ -646,7 +646,7 @@
           "Stack[0xc]:4"
         ],
         [
-          "nMaxLen",
+          "nMaxLength",
           "Stack[0x10]:4"
         ]
       ]
@@ -691,7 +691,7 @@
           "Stack[0xc]:4"
         ],
         [
-          "nMaxLen",
+          "nMaxLength",
           "Stack[0x10]:4"
         ]
       ]

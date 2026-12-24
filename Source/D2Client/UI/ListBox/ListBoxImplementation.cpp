@@ -22,7 +22,7 @@
 
 #ifndef RECON_FPTD_ListBoxImplementation_OnUpArrow
 #define RECON_FPTD_ListBoxImplementation_OnUpArrow
-typedef int (__thiscall *ListBoxImplementation_OnUpArrow)(::ListBoxImplementation * pThis, D2UIMouseMsgStrc * pMsg);
+typedef int (__thiscall *ListBoxImplementation_OnUpArrow)(::ListBoxImplementation * pThis, PARAMS * pMsg);
 #endif
 #ifndef RECON_FPTD_fpListBoxItemActivated
 #define RECON_FPTD_fpListBoxItemActivated
@@ -37,13 +37,13 @@ void __thiscall Destructor(::ListBoxImplementation * pThis) {
 
 // 1.14d mac: 000c0548 D2Client::UI::ListBox::ListBoxImplementation::GetItemCount
 int __thiscall GetItemCount(::ListBoxImplementation * pThis) {
-    return (uint32_t)pThis->nItemCount;
+    return (uint32_t)pThis->mNumEntries;
 }
 
 // 1.14d mac: 000c0558 D2Client::UI::ListBox::ListBoxImplementation::Clear
 void __thiscall Clear(::ListBoxImplementation * pThis) {
     int nItemIdx = 0;
-    if ((uint16_t)pThis->nItemCount > 0) {
+    if ((uint16_t)pThis->mNumEntries > 0) {
       uint16_t (*pItemCols)[1024];
       pItemCols = pThis->aItems[0].wszText + 1;
       do {
@@ -55,20 +55,20 @@ void __thiscall Clear(::ListBoxImplementation * pThis) {
         pItemCols[4][0] = L'\0';
         nItemIdx++;
         pItemCols = (uint16_t (*)[1024])((char*)pItemCols + sizeof(D2ListBoxItemStrc));
-      } while (nItemIdx < (int)(uint32_t)pThis->nItemCount);
+      } while (nItemIdx < (int)(uint32_t)pThis->mNumEntries);
     }
 
-    pThis->nItemCount = 0;
+    pThis->mNumEntries = 0;
 }
 
 // 1.14d mac: 000c05c2
 void __thiscall DrawScrollbar(::ListBoxImplementation * pThis) {
-    int nItemCount = pThis->nItemCount;
+    int nItemCount = pThis->mNumEntries;
     int nVisibleHeight = 0;
     pThis->nThumbStartSegment = 0;
     pThis->nThumbEndSegment = 0;
     pThis->nVisibleRows = 0;
-    for (int i = pThis->nFirstVisibleIndex; i < pThis->nItemCount; ++i) {
+    for (int i = pThis->nFirstVisibleIndex; i < pThis->mNumEntries; ++i) {
       if (pThis->aItems[i].wszText[0][0]) {
         nVisibleHeight += pThis->nLineHeight;
       }
@@ -142,7 +142,7 @@ void __thiscall DrawScrollbar(::ListBoxImplementation * pThis) {
 
 // 1.14d mac: 000c084a
 int __thiscall GetVisibleItemCount(::ListBoxImplementation * pThis) {
-    int nItemCount = pThis->nItemCount;
+    int nItemCount = pThis->mNumEntries;
     int nTotalHeight = 0;
     for (int i = 0; i < nItemCount; i++) {
       if (i >= pThis->nFirstVisibleIndex && i < nItemCount) {
@@ -206,57 +206,57 @@ void __thiscall DrawTruncatedText(::ListBoxImplementation * pThis, uint16_t * ws
 
 // 1.14d mac: 000c109c D2Client::UI::ListBox::ListBoxImplementation::AddItem
 void __thiscall AddItem(::ListBoxImplementation * pThis, uint16_t * wszLine0, uint16_t * wszLine1, uint16_t * wszLine2, uint16_t * wszLine3, uint16_t * wszLine4, uint16_t * wszLine5, uint32_t dwItemData, int nColor, BOOL bUseDefaultColor, int nFont) {
-    if (pThis->nItemCount >= 0x80) {
+    if (pThis->mNumEntries >= LISTBOX_MAX_ENTRIES) {
       return;
     }
 
-    pThis->aItems[pThis->nItemCount].dwItemData = dwItemData;
+    pThis->aItems[pThis->mNumEntries].dwItemData = dwItemData;
     if (pThis->nSelectedIndex == -1) {
       pThis->nSelectedIndex = 0;
     }
     if (wszLine0) {
-      D2Lang::Unicode::UNISYS::strncpy((uint16_t*)(pThis->aItems + pThis->nItemCount), wszLine0, 0x3ff);
-      pThis->aItems[pThis->nItemCount].wszText[0][0x3ff] = L'\0';
+      D2Lang::Unicode::UNISYS::strncpy((uint16_t*)(pThis->aItems + pThis->mNumEntries), wszLine0, 0x3ff);
+      pThis->aItems[pThis->mNumEntries].wszText[0][0x3ff] = L'\0';
       pThis->nTotalLineCount++;
     }
     if (wszLine1) {
-      D2Lang::Unicode::UNISYS::strncpy(pThis->aItems[pThis->nItemCount].wszText[1], wszLine1, (sizeof(pThis->aItems[pThis->nItemCount].wszText[1]) / sizeof(pThis->aItems[pThis->nItemCount].wszText[1][0])) - 1);
-      pThis->aItems[pThis->nItemCount].wszText[1][0x3ff] = L'\0';
+      D2Lang::Unicode::UNISYS::strncpy(pThis->aItems[pThis->mNumEntries].wszText[1], wszLine1, (sizeof(pThis->aItems[pThis->mNumEntries].wszText[1]) / sizeof(pThis->aItems[pThis->mNumEntries].wszText[1][0])) - 1);
+      pThis->aItems[pThis->mNumEntries].wszText[1][0x3ff] = L'\0';
       pThis->nTotalLineCount++;
     }
     if (wszLine2) {
-      D2Lang::Unicode::UNISYS::strncpy(pThis->aItems[pThis->nItemCount].wszText[2], wszLine2, (sizeof(pThis->aItems[pThis->nItemCount].wszText[2]) / sizeof(pThis->aItems[pThis->nItemCount].wszText[2][0])) - 1);
-      pThis->aItems[pThis->nItemCount].wszText[2][0x3ff] = L'\0';
+      D2Lang::Unicode::UNISYS::strncpy(pThis->aItems[pThis->mNumEntries].wszText[2], wszLine2, (sizeof(pThis->aItems[pThis->mNumEntries].wszText[2]) / sizeof(pThis->aItems[pThis->mNumEntries].wszText[2][0])) - 1);
+      pThis->aItems[pThis->mNumEntries].wszText[2][0x3ff] = L'\0';
       pThis->nTotalLineCount++;
     }
     if (wszLine3) {
-      D2Lang::Unicode::UNISYS::strncpy(pThis->aItems[pThis->nItemCount].wszText[3], wszLine3, (sizeof(pThis->aItems[pThis->nItemCount].wszText[3]) / sizeof(pThis->aItems[pThis->nItemCount].wszText[3][0])) - 1);
-      pThis->aItems[pThis->nItemCount].wszText[3][0x3ff] = L'\0';
+      D2Lang::Unicode::UNISYS::strncpy(pThis->aItems[pThis->mNumEntries].wszText[3], wszLine3, (sizeof(pThis->aItems[pThis->mNumEntries].wszText[3]) / sizeof(pThis->aItems[pThis->mNumEntries].wszText[3][0])) - 1);
+      pThis->aItems[pThis->mNumEntries].wszText[3][0x3ff] = L'\0';
       pThis->nTotalLineCount++;
     }
     if (wszLine4) {
-      D2Lang::Unicode::UNISYS::strncpy(pThis->aItems[pThis->nItemCount].wszText[4], wszLine4, (sizeof(pThis->aItems[pThis->nItemCount].wszText[4]) / sizeof(pThis->aItems[pThis->nItemCount].wszText[4][0])) - 1);
-      pThis->aItems[pThis->nItemCount].wszText[4][0x3ff] = L'\0';
+      D2Lang::Unicode::UNISYS::strncpy(pThis->aItems[pThis->mNumEntries].wszText[4], wszLine4, (sizeof(pThis->aItems[pThis->mNumEntries].wszText[4]) / sizeof(pThis->aItems[pThis->mNumEntries].wszText[4][0])) - 1);
+      pThis->aItems[pThis->mNumEntries].wszText[4][0x3ff] = L'\0';
       pThis->nTotalLineCount++;
     }
     if (wszLine5) {
-      D2Lang::Unicode::UNISYS::strncpy(pThis->aItems[pThis->nItemCount].wszText[5], wszLine5, (sizeof(pThis->aItems[pThis->nItemCount].wszText[5]) / sizeof(pThis->aItems[pThis->nItemCount].wszText[5][0])) - 1);
-      pThis->aItems[pThis->nItemCount].wszText[5][0x3ff] = L'\0';
+      D2Lang::Unicode::UNISYS::strncpy(pThis->aItems[pThis->mNumEntries].wszText[5], wszLine5, (sizeof(pThis->aItems[pThis->mNumEntries].wszText[5]) / sizeof(pThis->aItems[pThis->mNumEntries].wszText[5][0])) - 1);
+      pThis->aItems[pThis->mNumEntries].wszText[5][0x3ff] = L'\0';
       pThis->nTotalLineCount++;
     }
     if (bUseDefaultColor) {
-      pThis->aItems[pThis->nItemCount].dwValue = pThis->nDefaultTextColor;
+      pThis->aItems[pThis->mNumEntries].dwValue = pThis->nDefaultTextColor;
     } else {
-      pThis->aItems[pThis->nItemCount].dwValue = nColor;
+      pThis->aItems[pThis->mNumEntries].dwValue = nColor;
     }
 
-    pThis->aItems[pThis->nItemCount].dwAuxData = nFont;
-    pThis->nItemCount++;
+    pThis->aItems[pThis->mNumEntries].dwAuxData = nFont;
+    pThis->mNumEntries++;
 }
 
-BOOL __thiscall IsMouseOnScrollUp(::ListBoxImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
-    int32_t nMouseX = (int32_t)pMsg->uLParam.sMousePos.nMouseX;
-    int32_t nMouseY = (int32_t)pMsg->uLParam.sMousePos.nMouseY;
+BOOL __thiscall IsMouseOnScrollUp(::ListBoxImplementation * pThis, PARAMS * pMsg) {
+    int32_t nMouseX = (int32_t)pMsg->lparam.sMousePos.nMouseX;
+    int32_t nMouseY = (int32_t)pMsg->lparam.sMousePos.nMouseY;
     if (nMouseX > pThis->nScrollBarX && nMouseX < pThis->nScrollBarX + 0x10 && nMouseY > pThis->nScrollBarY - 0xc && nMouseY < pThis->nScrollBarY) {
       return 1;
     }
@@ -265,9 +265,9 @@ BOOL __thiscall IsMouseOnScrollUp(::ListBoxImplementation * pThis, D2UIMouseMsgS
 }
 
 // 1.14d mac: 000c1052
-BOOL __thiscall IsMouseOnScrollDown(::ListBoxImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
-    int32_t nMouseX = (int32_t)pMsg->uLParam.sMousePos.nMouseX;
-    int32_t nMouseY = (int32_t)pMsg->uLParam.sMousePos.nMouseY;
+BOOL __thiscall IsMouseOnScrollDown(::ListBoxImplementation * pThis, PARAMS * pMsg) {
+    int32_t nMouseX = (int32_t)pMsg->lparam.sMousePos.nMouseX;
+    int32_t nMouseY = (int32_t)pMsg->lparam.sMousePos.nMouseY;
     if (nMouseX > pThis->nScrollBarX && nMouseX < pThis->nScrollBarX + 0x10) {
       int nScrollDownBtnBottom;
       nScrollDownBtnBottom = pThis->nScrollBarY + pThis->nScrollBarTileCount * 0xc;
@@ -280,9 +280,9 @@ BOOL __thiscall IsMouseOnScrollDown(::ListBoxImplementation * pThis, D2UIMouseMs
 }
 
 // 1.14d mac: 000c12ec
-BOOL __thiscall IsMouseOnScrollTrack(::ListBoxImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
-    int32_t nMouseX = (int32_t)pMsg->uLParam.sMousePos.nMouseX;
-    int32_t nMouseY = (int32_t)pMsg->uLParam.sMousePos.nMouseY;
+BOOL __thiscall IsMouseOnScrollTrack(::ListBoxImplementation * pThis, PARAMS * pMsg) {
+    int32_t nMouseX = (int32_t)pMsg->lparam.sMousePos.nMouseX;
+    int32_t nMouseY = (int32_t)pMsg->lparam.sMousePos.nMouseY;
     if (nMouseX > pThis->nScrollBarX && nMouseX < pThis->nScrollBarX + 0x10 && nMouseY < (int)(pThis->nScrollBarY - 0xc + pThis->nScrollBarTileCount * 0xc) && nMouseY > pThis->nScrollBarY) {
       return 1;
     }
@@ -291,9 +291,9 @@ BOOL __thiscall IsMouseOnScrollTrack(::ListBoxImplementation * pThis, D2UIMouseM
 }
 
 // IsMouseInBounds as OnMouseMove and OnMouseDown expand it (the Mac calls it there).
-static inline BOOL IsMouseInBoundsInline(::ListBoxImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
-    uint32_t nMouseX = (uint32_t)pMsg->uLParam.sMousePos.nMouseX;
-    uint32_t nMouseY = (uint32_t)pMsg->uLParam.sMousePos.nMouseY;
+static inline BOOL IsMouseInBoundsInline(::ListBoxImplementation * pThis, PARAMS * pMsg) {
+    uint32_t nMouseX = (uint32_t)pMsg->lparam.sMousePos.nMouseX;
+    uint32_t nMouseY = (uint32_t)pMsg->lparam.sMousePos.nMouseY;
     if ((int)nMouseX > pThis->nPosX && (int)nMouseX < pThis->nWidth + pThis->nPosX && (int)nMouseY > pThis->nPosY && (int)nMouseY < pThis->nHeight + pThis->nPosY) {
       return 1;
     }
@@ -302,13 +302,13 @@ static inline BOOL IsMouseInBoundsInline(::ListBoxImplementation * pThis, D2UIMo
 }
 
 // 1.14d mac: 000c1484
-BOOL __thiscall IsMouseInBounds(::ListBoxImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
+BOOL __thiscall IsMouseInBounds(::ListBoxImplementation * pThis, PARAMS * pMsg) {
     return IsMouseInBoundsInline(pThis, pMsg);
 }
 
 // 1.14d mac: 000c14ca
-int __thiscall OnMouseWheel(::ListBoxImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
-    short int nWheelDelta = *(short int*)((intptr_t)&pMsg->nWParam + 2);
+int __thiscall OnMouseWheel(::ListBoxImplementation * pThis, PARAMS * pMsg) {
+    short int nWheelDelta = *(short int*)((intptr_t)&pMsg->wparam + 2);
     if (nWheelDelta > 0) {
       pThis->nSelectedIndex = pThis->nFirstVisibleIndex;
       pThis->pVtable->OnUpArrow(pThis, pMsg);
@@ -319,8 +319,8 @@ int __thiscall OnMouseWheel(::ListBoxImplementation * pThis, D2UIMouseMsgStrc * 
       }
     }
 
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
     return 1;
 }
@@ -338,13 +338,13 @@ void __thiscall EnsureSelectionVisible(::ListBoxImplementation * pThis) {
 }
 
 // 1.14d mac: 000c188e D2Client::UI::ListBox::ListBoxImplementation::OnUpArrow
-int __thiscall OnUpArrow(::ListBoxImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnUpArrow(::ListBoxImplementation * pThis, PARAMS * pMsg) {
     if (!pThis->pfnOnItemActivated) {
       pThis->nSelectedIndex = pThis->nFirstVisibleIndex;
     }
     if (pThis->nSelectedIndex > 0) {
       pThis->nSelectedIndex--;
-      Sound::SoundPlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
+      Sound::SoundPlaySound(ESOUND_CURSOR_PASS, nullptr, 0, 0, 0);
       int nSelIdx = pThis->nSelectedIndex;
       if (nSelIdx < pThis->nFirstVisibleIndex) {
         pThis->nFirstVisibleIndex = nSelIdx;
@@ -361,18 +361,18 @@ int __thiscall OnUpArrow(::ListBoxImplementation * pThis, D2UIMouseMsgStrc * pMs
 }
 
 // 1.14d mac: 000c1922 D2Client::UI::ListBox::ListBoxImplementation::OnDownArrow
-int __thiscall OnDownArrow(::ListBoxImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnDownArrow(::ListBoxImplementation * pThis, PARAMS * pMsg) {
     if (!pThis->pfnOnItemActivated) {
       int nLastVisibleIdx;
       nLastVisibleIdx = pThis->nVisibleRows - 1 + pThis->nFirstVisibleIndex;
       pThis->nSelectedIndex = nLastVisibleIdx;
-      if (nLastVisibleIdx >= (int)(uint32_t)pThis->nItemCount) {
-        pThis->nSelectedIndex = pThis->nItemCount - 1;
+      if (nLastVisibleIdx >= (int)(uint32_t)pThis->mNumEntries) {
+        pThis->nSelectedIndex = pThis->mNumEntries - 1;
       }
     }
-    if (pThis->nSelectedIndex < (int)(pThis->nItemCount - 1)) {
+    if (pThis->nSelectedIndex < (int)(pThis->mNumEntries - 1)) {
       pThis->nSelectedIndex++;
-      Sound::SoundPlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
+      Sound::SoundPlaySound(ESOUND_CURSOR_PASS, nullptr, 0, 0, 0);
       int* pFirst = &pThis->nFirstVisibleIndex;
       if (pThis->nSelectedIndex < (*pFirst)) {
         (*pFirst) = pThis->nSelectedIndex;
@@ -386,24 +386,24 @@ int __thiscall OnDownArrow(::ListBoxImplementation * pThis, D2UIMouseMsgStrc * p
 }
 
 // 1.14d mac: 000c19e2 D2Client::UI::ListBox::ListBoxImplementation::OnLeftArrow
-int __thiscall OnLeftArrow(::ListBoxImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnLeftArrow(::ListBoxImplementation * pThis, PARAMS * pMsg) {
     return 0;
 }
 
 // 1.14d mac: 000c19ea D2Client::UI::ListBox::ListBoxImplementation::OnRightArrow
-int __thiscall OnRightArrow(::ListBoxImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnRightArrow(::ListBoxImplementation * pThis, PARAMS * pMsg) {
     return 0;
 }
 
 // 1.14d mac: 000c1626
-int __thiscall HitTestItem(::ListBoxImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
-    if (pMsg->uLParam.sMousePos.nMouseX > pThis->nScrollBarX - 0xf || !pThis->pfnOnItemActivated) {
+int __thiscall HitTestItem(::ListBoxImplementation * pThis, PARAMS * pMsg) {
+    if (pMsg->lparam.sMousePos.nMouseX > pThis->nScrollBarX - 0xf || !pThis->pfnOnItemActivated) {
       return -1;
     }
 
-    int nMouseY = pMsg->uLParam.sMousePos.nMouseY;
+    int nMouseY = pMsg->lparam.sMousePos.nMouseY;
     int nRowY = 0;
-    for (int i = pThis->nFirstVisibleIndex; i < pThis->nItemCount; i++) {
+    for (int i = pThis->nFirstVisibleIndex; i < pThis->mNumEntries; i++) {
       int nRowTop = nRowY;
       if (pThis->aItems[i].wszText[0][0] != L'\0') {
         nRowY += pThis->nLineHeight;
@@ -436,7 +436,7 @@ int __thiscall HitTestItem(::ListBoxImplementation * pThis, D2UIMouseMsgStrc * p
 }
 
 // 1.14d mac: 000c19f2 D2Client::UI::ListBox::ListBoxImplementation::OnMouseMove
-int __thiscall OnMouseMove(::ListBoxImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnMouseMove(::ListBoxImplementation * pThis, PARAMS * pMsg) {
     if (IsMouseInBoundsInline(pThis, pMsg)) {
       HitTestItem(pThis, pMsg);
     }
@@ -445,15 +445,15 @@ int __thiscall OnMouseMove(::ListBoxImplementation * pThis, D2UIMouseMsgStrc * p
 }
 
 // 1.14d mac: 000c1a26 D2Client::UI::ListBox::ListBoxImplementation::OnChar
-int __thiscall OnChar(::ListBoxImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnChar(::ListBoxImplementation * pThis, PARAMS * pMsg) {
     if (pThis->pfnOnItemActivated) {
-      pMsg->bHandled = 1;
-      pMsg->dwResult = 0;
+      pMsg->useresult = 1;
+      pMsg->result = 0;
       Storm::SMsgBreakHandlerChain(pMsg);
       if (pThis->nDrawCount < 2) {
         return 0;
       }
-      if (pThis->nSelectedIndex != -1 && pMsg->nWParam == 0xd) {
+      if (pThis->nSelectedIndex != -1 && pMsg->wparam == 0xd) {
         pThis->pfnOnItemActivated();
       }
 
@@ -468,19 +468,19 @@ int __thiscall GetValue(::ListBoxImplementation * pThis) {
     return pThis->nSelectedIndex;
 }
 
-uint32_t __thiscall GetItemUserData(::ListBoxImplementation * pThis, int nIndex) {
-    if (nIndex >= 0 && nIndex < (int)(uint32_t)pThis->nItemCount && nIndex < 0x80) {
-      return pThis->aItems[nIndex].dwItemData;
+uint32_t __thiscall GetItemUserData(::ListBoxImplementation * pThis, int Selection) {
+    if (Selection >= 0 && Selection < (int)(uint32_t)pThis->mNumEntries && Selection < LISTBOX_MAX_ENTRIES) {
+      return pThis->aItems[Selection].dwItemData;
     }
-    if (!(pThis->nItemCount < 0x80)) {
+    if (!(pThis->mNumEntries < LISTBOX_MAX_ENTRIES)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x46c);
       exit(-1);
     }
-    if (!((int)(uint32_t)pThis->nItemCount < nIndex)) {
+    if (!((int)(uint32_t)pThis->mNumEntries < Selection)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x46d);
       exit(-1);
     }
-    if (!(nIndex >= 0)) {
+    if (!(Selection >= 0)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x46e);
       exit(-1);
     }
@@ -527,7 +527,7 @@ void __thiscall Draw(::ListBoxImplementation * pThis) {
     int nDrawnLines = 0;
     const int nVisibleItemCount = GetVisibleItemCount(pThis);
     int nRow = 0;
-    for (int nItemIdx = pThis->nFirstVisibleIndex; nItemIdx < pThis->nFirstVisibleIndex + nVisibleItemCount && nItemIdx < 0x80; nItemIdx++) {
+    for (int nItemIdx = pThis->nFirstVisibleIndex; nItemIdx < pThis->nFirstVisibleIndex + nVisibleItemCount && nItemIdx < LISTBOX_MAX_ENTRIES; nItemIdx++) {
       D2ListBoxItemStrc* pItem = &pThis->aItems[nItemIdx];
       uint32_t nTextColor;
       if (pThis->nSelectedIndex == nItemIdx && pThis->pfnOnItemActivated) {
@@ -567,9 +567,9 @@ void __thiscall Draw(::ListBoxImplementation * pThis) {
     pThis->pVtable->DrawScrollbar(pThis);
     pThis->nDrawCount++;
 
-    D2UIMouseMsgStrc tMsg;
+    PARAMS tMsg;
     const uint32_t nMousePos = (uint16_t)Cursor::GetMouseX() | ((uint32_t)(uint16_t)Cursor::GetMouseY() << 16);
-    tMsg.uLParam.nLParam = nMousePos;
+    tMsg.lparam.nLParam = nMousePos;
     const int nMouseX = (uint16_t)nMousePos;
     const int nMouseY = nMousePos >> 16;
     if (nMouseX > pThis->nScrollBarX && nMouseX < pThis->nScrollBarX + 16 && nMouseY > pThis->nScrollBarY - 12 && nMouseY < pThis->nScrollBarY && pThis->bScrollUpPressed == 1) {
@@ -586,9 +586,9 @@ void __thiscall Draw(::ListBoxImplementation * pThis) {
 }
 
 // 1.14d mac: 000c1334
-int __thiscall HandleScrollTrackClick(::ListBoxImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
-    int32_t nMouseY = pMsg->uLParam.sMousePos.nMouseY;
-    uint16_t nItemCount = pThis->nItemCount;
+int __thiscall HandleScrollTrackClick(::ListBoxImplementation * pThis, PARAMS * pMsg) {
+    int32_t nMouseY = pMsg->lparam.sMousePos.nMouseY;
+    uint16_t nItemCount = pThis->mNumEntries;
     int32_t nTop = pThis->nScrollBarY;
     if (nItemCount && pThis->nVisibleRows <= nItemCount && nMouseY - nTop > 0) {
       if (pThis->nThumbStartSegment != pThis->nThumbEndSegment) {
@@ -618,12 +618,12 @@ int __thiscall HandleScrollTrackClick(::ListBoxImplementation * pThis, D2UIMouse
           }
         }
 
-        if (pThis->nSelectedIndex >= 0x80) {
+        if (pThis->nSelectedIndex >= LISTBOX_MAX_ENTRIES) {
           pThis->nSelectedIndex = nItemCount - 1 < 0 ? 0 : nItemCount - 1;
         }
 
         pThis->nFirstVisibleIndex = pThis->nSelectedIndex;
-        Sound::SoundPlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
+        Sound::SoundPlaySound(ESOUND_CURSOR_PASS, nullptr, 0, 0, 0);
         EnsureSelectionVisible(pThis);
         return 1;
       }
@@ -635,14 +635,14 @@ int __thiscall HandleScrollTrackClick(::ListBoxImplementation * pThis, D2UIMouse
 }
 
 // 1.14d mac: 000c1540 D2Client::UI::ListBox::ListBoxImplementation::OnMouseDown
-int __thiscall OnMouseDown(::ListBoxImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnMouseDown(::ListBoxImplementation * pThis, PARAMS * pMsg) {
     if (!IsMouseInBoundsInline(pThis, pMsg)) {
       return 0;
     }
 
     pThis->bMouseDown = 1;
-    int32_t nMouseX = (int32_t)pMsg->uLParam.sMousePos.nMouseX;
-    int32_t nMouseY = (int32_t)pMsg->uLParam.sMousePos.nMouseY;
+    int32_t nMouseX = (int32_t)pMsg->lparam.sMousePos.nMouseX;
+    int32_t nMouseY = (int32_t)pMsg->lparam.sMousePos.nMouseY;
     if (nMouseX > pThis->nScrollBarX && nMouseX < pThis->nScrollBarX + 0x10 && nMouseY > pThis->nScrollBarY - 0xc && nMouseY < pThis->nScrollBarY) {
       pThis->bScrollUpPressed = 1;
       pThis->nScrollRepeatCount = 0;
@@ -654,7 +654,7 @@ int __thiscall OnMouseDown(::ListBoxImplementation * pThis, D2UIMouseMsgStrc * p
       return 1;
     }
     if (IsMouseOnScrollTrack(pThis, pMsg) == 1) {
-      pThis->nTrackPressMouseY = HIWORD(pMsg->uLParam.nLParam); // steer-ok: windef.h HIWORD, the Y word is read again after the hit tests
+      pThis->nTrackPressMouseY = HIWORD(pMsg->lparam.nLParam); // steer-ok: windef.h HIWORD, the Y word is read again after the hit tests
       pThis->bScrollTrackPressed = 1;
       return 1;
     }
@@ -666,7 +666,7 @@ int __thiscall OnMouseDown(::ListBoxImplementation * pThis, D2UIMouseMsgStrc * p
 }
 
 // 1.14d mac: 000c174c D2Client::UI::ListBox::ListBoxImplementation::OnMouseUp
-int __thiscall OnMouseUp(::ListBoxImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnMouseUp(::ListBoxImplementation * pThis, PARAMS * pMsg) {
     BOOL nIsOnTarget;
     int nHitItemIdx;
     if (!pThis->bMouseDown) {
@@ -757,7 +757,7 @@ ListBoxImplementationClass::ListBoxImplementationClass(int nPosX, int nPosY, int
     nFirstVisibleIndex = 0;
     nItemCount = 0;
     uint16_t (*pRowPtr)[1024] = aItems[0].wszText + 1;
-    int nItemIdx = 0x80;
+    int nItemIdx = LISTBOX_MAX_ENTRIES;
     do {
       ((D2ListBoxItemStrc*)(pRowPtr - 1))->wszText[0][0] = L'\0';
       (*pRowPtr)[0] = L'\0';
@@ -804,27 +804,27 @@ namespace D2Client::UI::ListBox::ListBoxImplementation {
     return pThis;
 }
 
-int __thiscall OnRightArrow2(::ListBoxImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnRightArrow2(::ListBoxImplementation * pThis, PARAMS * pMsg) {
     return 0;
 }
 
-int __thiscall OnRightArrow3(::ListBoxImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnRightArrow3(::ListBoxImplementation * pThis, PARAMS * pMsg) {
     return 0;
 }
 
-int __thiscall OnRightArrow4(::ListBoxImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnRightArrow4(::ListBoxImplementation * pThis, PARAMS * pMsg) {
     return 0;
 }
 
-int __thiscall OnRightArrow5(::ListBoxImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnRightArrow5(::ListBoxImplementation * pThis, PARAMS * pMsg) {
     return 0;
 }
 
-int __thiscall OnRightArrow6(::ListBoxImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnRightArrow6(::ListBoxImplementation * pThis, PARAMS * pMsg) {
     return 0;
 }
 
-int __thiscall OnRightArrow7(::ListBoxImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnRightArrow7(::ListBoxImplementation * pThis, PARAMS * pMsg) {
     return 0;
 }
 

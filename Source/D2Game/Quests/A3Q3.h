@@ -21,8 +21,8 @@ struct D2ObjectOperateFnArg;
 struct D2QuestArgStrc;
 struct D2QuestDataA3Q3Strc;
 struct D2QuestDataStrc;
-struct D2RoomStrc;
-struct D2UnitStrc;
+struct ROOM;
+struct UNIT;
 struct SGAMEDATA;
 
 namespace D2Game::Quests::QUESTS::A3Q3 {
@@ -38,12 +38,12 @@ namespace D2Game::Quests::QUESTS::A3Q3 {
 //  - boss(council) not yet killed & nStateFlag==2 -> Step0x03;
 //  - boss killed -> Step0x04, and if Step0x03 not yet set also set Step0x02.
 // States: 2/3/4 = log sub-steps shown to player; 5 = has quest item; 6 = Will done.
-BOOL __fastcall PlayerUpdateBladeState(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+BOOL __fastcall PlayerUpdateBladeState(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // A3Q3 "Khalim's Will" — per-player completion notifier.
 // If the quest is finished/finished-previously AND has the JustCompleted or CannotComplete flag,
 // sends quest-update packet 0x11 to the player (refresh quest UI / play completion). Used as the
 // broadcast callback passed to SetStateAndBroadcast.
-BOOL __fastcall PlayerNotifyCompleted(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+BOOL __fastcall PlayerNotifyCompleted(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // A3Q3 "Khalim's Will" — quest-state callback #2 (target-class dispatch).
 // target classId 0xfd (council/boss path): if pending flag set, broadcasts quest state 2 (a log
 // step) via PlayerNotifyCompleted, clears the pending flag, and refreshes every player's log
@@ -58,14 +58,14 @@ void __fastcall NpcDeactivateCallback(struct D2QuestDataStrc * pQuestData, struc
 // Step0x06 not set branch (still gathering): Step0x04->2(+bSerpentItemDropped), Step0x03->2, Step0x02->1.
 // Step0x06 set branch (Will assembled, smashing orb): not Step0x08 ->6, not Step0x07 ->5.
 // The Step0x07/0x08 pair tracks the two outcomes after smashing the Compelling Orb.
-bool __fastcall StatusFilter(struct D2QuestDataStrc * pQuestData, struct D2UnitStrc * pUnit, struct D2BitBufferStrc * pBitBuffer, struct D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode);
+bool __fastcall StatusFilter(struct D2QuestDataStrc * pQuestData, struct UNIT * pUnit, struct D2BitBufferStrc * pBitBuffer, struct D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode);
 // A3Q3 "Khalim's Will" — active filter: decides whether an NPC/object interaction (by class id)
 // is currently "active" (true) for this quest. Returns false once Khalim's Will is Completed(0).
 //  - 0xfd (council boss): active if player lacks the quest item AND nStateFlag==1.
 //  - 0xff (orb/Khalim NPC): active if no item, Step0x06 set, and Step0x08 NOT yet set.
 //  - 0xfc (merc/NPC): active if Step0x06 set and Step0x07 NOT yet set.
 // Step0x06 = Khalim's Will assembled; Step0x07/0x08 = post-orb-smash outcomes still pending.
-bool __fastcall ActiveFilter(struct D2QuestDataStrc * pQuestData, int32_t nTargetClassId, struct D2UnitStrc * pUnit, struct D2BitBufferStrc * pBitBuffer, struct D2UnitStrc * pUnitEx);
+bool __fastcall ActiveFilter(struct D2QuestDataStrc * pQuestData, int32_t nTargetClassId, struct UNIT * pUnit, struct D2BitBufferStrc * pBitBuffer, struct UNIT * pUnitEx);
 // A3Q3 "Khalim's Will" — gossip-message callback #0: picks which NPC/monster gossip line to show
 // based on quest state + which target was clicked.
 // If Completed(0) and player participated -> line 4 (done).
@@ -82,9 +82,9 @@ void __fastcall ChangedLevelCallback(struct D2QuestDataStrc * pQuestData, struct
 // If quest not Completed(0), not Step0x06/0x07/0x08, AND the player does NOT hold the quest item
 // (0x20333367), sets CannotCompleteQuestInGame(0xe). Run after the item is consumed elsewhere so a
 // player who never collected the Will can't finish in the current game. Used as an iteration callback.
-BOOL __fastcall PlayerCheckBladeQuestCannotComplete(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+BOOL __fastcall PlayerCheckBladeQuestCannotComplete(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // A3Q3 \"Khalim's Will\" — per-player Act III entry gate. Called when a player joins or changes area. If the quest is not Completed, Step0x06, Step0x07, or Step0x08, checks whether the player is currently in an Act III level; if so, sets QUESTSTATE_Step0x06 (Khalim's Will assembled / orb-ready marker) in the player's bit buffer. No broadcast; pure record write.
-void __fastcall PlayerCheckInAct3SetStep06(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+void __fastcall PlayerCheckInAct3SetStep06(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // A3Q3 "Khalim's Will" — main completion driver (gossip/NPC-message callback #11). Dispatches on
 // NPC id (field1.nNPCNo) + message index (field1.nMessageIndex); no-op if already Completed(0).
 // NPC 0xff:
@@ -99,11 +99,11 @@ void __fastcall PlayerCheckInAct3SetStep06(::SGAMEDATA * pGame, struct D2UnitStr
 // NPC 0xfc msg 0x24d: set Step0x07, hire merc; if Step0x08 also set -> JustCompleted+Completed.
 // On full completion adds player to the quest GUID list.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a3q3.cpp
-void __fastcall ScrollMessageCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
+void __fastcall ScrollMessageCallback(struct D2QuestDataStrc * pQuestInfo, struct D2QuestArgStrc * pQuestArgs);
 // A3Q3 \"Khalim's Will\" — item-acquired callback (slot 4). Fires when the player picks up / transmutes the Khalim's Will item (code 0x20333367 / \"ginbinn\"). During active play: broadcasts quest states 4 then 3 (log steps), latches Step0x09 on first pickup and plays the acquire sound (event 0x41), and sets nStateFlag=4. Always finishes by iterating all players through PlayerUpdateBladeState to refresh quest-log steps.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a3q3.cpp
 void __fastcall ItemPickedUpCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
-// A3Q3 "Khalim's Will" — sequence filter (fpSequenceFilter). If not yet at nStateFlag 5 and during
+// A3Q3 "Khalim's Will" — sequence filter (pSequence). If not yet at nStateFlag 5 and during
 // real play: bump nStateFlag 0->1 and return. Once at step 5 (Will used), it looks up the chained
 // prerequisite quest (nSequenceQuestId = QUEST_AbleGoToAct3) and invokes that quest's own sequence
 // filter, propagating the completion forward in the quest chain.
@@ -145,13 +145,13 @@ uint8_t __fastcall QuestUpdate(::SGAMEDATA * pGame, struct D2QuestDataStrc * pQu
 // the object's location/GUID into the A3Q3 state and, if the trigger already arrived but the drop
 // hasn't happened, spawns the unique serpent now.
 void __fastcall InitFuncGidbinn(struct D2ObjectInitFnArg * pInitArg);
-// A3Q3 Gidbinn object operate fn (OperateFn 31, The Blade of the Old Religion). Fires when the object's victim is null/dead and the attacker's quest is not completed nor at steps 7/8: bumps the state flag 0->1, schedules the object's open event, sets the pending flag and on first use installs the QuestUpdate timer.
-// Slot from objects.txt OperateFn 31.
+// A3Q3 Gidbinn object operate fn (bOperateFunction 31, The Blade of the Old Religion). Fires when the object's victim is null/dead and the attacker's quest is not completed nor at steps 7/8: bumps the state flag 0->1, schedules the object's open event, sets the pending flag and on first use installs the QuestUpdate timer.
+// Slot from objects.txt bOperateFunction 31.
 BOOL __fastcall OperateFuncActivateGidbinn(struct D2ObjectOperateFnArg * pOperation);
 // A3Q3 "Khalim's Will" — accessor: returns the recorded serpent-killer/spawn GUID into *pnPlayerGUID
 // (and true) when the quest is in real play and the relevant flag is set; else false. Read-only.
 bool __fastcall GetSerpentKillerGUID(::SGAMEDATA * pGame, int * pnPlayerGUID);
-void __fastcall Unknown1(struct D2QuestDataStrc * pQuestData, struct D2UnitStrc * pUnit);
+void __fastcall Unknown1(struct D2QuestDataStrc * pQuestData, struct UNIT * pUnit);
 // A3Q3 "Khalim's Will" — accessor: when the serpent/orb-object "pending" flag (bAltarCanBeActivated) is set,
 // returns its location (nAltarX) and GUID into pdwOut[0..1] and 1; else 0. Read-only.
 BOOL __fastcall GetSerpentLocation(::SGAMEDATA * pGame, uint32_t * pdwOut);

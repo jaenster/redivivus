@@ -103,7 +103,7 @@ static D2CursorDataStrc CursorData[7] = {
         /* .szCursorname = */ gszCursorNameBuySell
     }
 }; D2_STATIC_GUARD(CursorData, "CursorData");
-static int gnCursorDataCount = 0x7; D2_STATIC_GUARD(gnCursorDataCount, "gnCursorDataCount");
+static int nCursorTableSize = 0x7; D2_STATIC_GUARD(nCursorTableSize, "nCursorTableSize");
 // The cursor table walk steps 7 dwords per D2CursorDataStrc from its szCursorname, which sits at +24; the
 // record holds two pointers on x64.
 #if D2_ARCH_X86
@@ -119,7 +119,7 @@ int MouseY = 0; D2_GLOBAL_GUARD(MouseY, "D2Client::Cursor::MouseY");
 int MouseX = 0; D2_GLOBAL_GUARD(MouseX, "D2Client::Cursor::MouseX");
 } // namespace D2Client::Cursor
 static int gnCursorType = 0; D2_STATIC_GUARD(gnCursorType, "gnCursorType");
-static D2UnitStrc * pCursorItem = 0; D2_STATIC_GUARD(pCursorItem, "pCursorItem");
+static ::UNIT * pCursorItem = 0; D2_STATIC_GUARD(pCursorItem, "pCursorItem");
 namespace D2Client::Cursor {
 DC6 * pCursorsDC6[7] = {}; D2_GLOBAL_GUARD(pCursorsDC6, "D2Client::Cursor::pCursorsDC6");
 int nCursorDataIndex = 0; D2_GLOBAL_GUARD(nCursorDataIndex, "D2Client::Cursor::nCursorDataIndex");
@@ -132,10 +132,10 @@ int ItemTypeOnHand = 0; D2_GLOBAL_GUARD(ItemTypeOnHand, "D2Client::Cursor::ItemT
 
 namespace D2Client::Cursor {
 
-// Returns CursorData[nCursor].bAnimated. Halts (Cursor.cpp line 132, assert NUM_CURSORS == nCursorTableSize) unless gnCursorDataCount is 7, and (line 133) when nCursor >= 7.
+// Returns CursorData[nCursor].bAnimated. Halts (Cursor.cpp line 132, assert NUM_CURSORS == nCursorTableSize) unless nCursorTableSize is 7, and (line 133) when nCursor >= 7.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 static inline BOOL __stdcall IsAnimated(int nCursor) {
-    if (gnCursorDataCount != 7) {
+    if (nCursorTableSize != NUM_CURSORS) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x84);
       exit(-1);
     }
@@ -148,7 +148,7 @@ static inline BOOL __stdcall IsAnimated(int nCursor) {
 }
 
 static int sUIGetCursorFrameOffset(int32_t nCursorIndex) {
-    if (gnCursorDataCount != 7) {
+    if (nCursorTableSize != NUM_CURSORS) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8f);
       exit(-1);
     }
@@ -161,7 +161,7 @@ static int sUIGetCursorFrameOffset(int32_t nCursorIndex) {
 }
 
 static int32_t sUIGetCursorMaxFrames(int32_t nCursorIndex) {
-    if (gnCursorDataCount != 7) {
+    if (nCursorTableSize != NUM_CURSORS) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9a);
       exit(-1);
     }
@@ -179,24 +179,24 @@ static void SetCursorDataIndex(int32_t nIndex) {
     gCursorAnimationFrame = 0;
 }
 
-void __stdcall UIHandleCursorMouseDown(D2UIMouseMsgStrc * pMsg)
+void __stdcall UIHandleCursorMouseDown(PARAMS * pMsg)
 {
-    if (pMsg->nWParam == 2) {
+    if (pMsg->wparam == 2) {
       gnCursorInitialized = 0;
       D2gfx::D2GFX::UpdateOSCursorVisibilty(0);
     } else {
       gnCursorInitialized = 0;
     }
 
-    pMsg->bHandled = 0;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 0;
+    pMsg->result = 0;
 }
 
 // 1.14d mac: 000631bb
-void __stdcall UIHandleCursorMouseMove(D2UIMouseMsgStrc * pMsgEvent) {
+void __stdcall UIHandleCursorMouseMove(PARAMS * pMsgEvent) {
     POINT sPair;
-    sPair.x = (int)pMsgEvent->uLParam.sMousePos.nMouseX;
-    sPair.y = (int)pMsgEvent->uLParam.sMousePos.nMouseY;
+    sPair.x = (int)pMsgEvent->lparam.sMousePos.nMouseX;
+    sPair.y = (int)pMsgEvent->lparam.sMousePos.nMouseY;
     MouseX = sPair.x;
     MouseY = sPair.y;
     const DWORD dwTick = GetTickCount();
@@ -204,38 +204,38 @@ void __stdcall UIHandleCursorMouseMove(D2UIMouseMsgStrc * pMsgEvent) {
     gnCursorAnimStartTick = dwTick;
     if (ItemTypeOnHand != nButtonMode) {
       if (CursorData[nCursorDataIndex].bKeyPressSwitch) {
-        pMsgEvent->bHandled = 0;
+        pMsgEvent->useresult = 0;
         ItemTypeOnHand = nButtonMode;
         nCursorDataIndex = 4;
         gCursorAnimationFrame = 0;
         return;
       }
-      pMsgEvent->bHandled = 0;
+      pMsgEvent->useresult = 0;
     } else {
-      pMsgEvent->bHandled = 0;
+      pMsgEvent->useresult = 0;
     }
 }
 
 // 1.14d mac: 0006322a
-void __stdcall UIHandleCursorMouseUp(D2UIMouseMsgStrc * pMsg) {
+void __stdcall UIHandleCursorMouseUp(PARAMS * pMsg) {
     POINT sPair;
-    sPair.x = (int)pMsg->uLParam.sMousePos.nMouseX;
-    sPair.y = (int)pMsg->uLParam.sMousePos.nMouseY;
+    sPair.x = (int)pMsg->lparam.sMousePos.nMouseX;
+    sPair.y = (int)pMsg->lparam.sMousePos.nMouseY;
     MouseX = sPair.x;
     MouseY = sPair.y;
     gnCursorAnimStartTick = GetTickCount();
     if (ItemTypeOnHand == 5) {
       nCursorDataIndex = 5;
-      pMsg->bHandled = 0;
+      pMsg->useresult = 0;
       ItemTypeOnHand = 1;
       gCursorAnimationFrame = 0;
       return;
     }
 
-    pMsg->bHandled = 0;
+    pMsg->useresult = 0;
 }
 
-void __fastcall SetCursorItem(D2UnitStrc * pUnit, int32_t nAnimFrame) {
+void __fastcall SetCursorItem(::UNIT * pUnit, int32_t nAnimFrame) {
     pCursorItem = pUnit;
     nCursorDataIndex = 6;
     gCursorAnimationFrame = nAnimFrame;
@@ -255,7 +255,7 @@ void __fastcall UISetCursorToSpecialIcon(int32_t nAnimFrame, int32_t bAltIcon) {
 }
 
 // 1.14d mac: 0006333f
-void __fastcall ItemSetItemOnHand(D2UnitStrc * pUnit) {
+void __fastcall ItemSetItemOnHand(::UNIT * pUnit) {
     pCursorItem = pUnit;
     nCursorDataIndex = 5;
     if (!pUnit) {
@@ -269,7 +269,7 @@ void __fastcall ItemSetItemOnHand(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 00063395
-D2UnitStrc * __stdcall GetCursorItem() {
+::UNIT * __stdcall GetCursorItem() {
     return pCursorItem;
 }
 
@@ -321,7 +321,7 @@ void __stdcall UIFreeCursor() {
 
 void __stdcall UIAnimateCursorForward() {
     uint32_t sNewSeed;
-    D2UnitStrc* pPlayerUnit_lcl = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pPlayerUnit_lcl = UNIT::Player::GetPlayerUnitUI();
     if (!pPlayerUnit_lcl) {
       return;
     }
@@ -441,9 +441,9 @@ void __stdcall UIDrawCursorIcon() {
 // 1.14d mac: 00063534
 void __stdcall DrawCursor() {
     int nSpriteLoaded;
-    D2GfxDataStrc sGfxData;
+    D2GfxDataStrc tCelContext;
     int nOutValue;
-    D2UnitStrc* pUnit = pCursorItem;
+    ::UNIT* pUnit = pCursorItem;
     if (!gnCursorInitialized) {
       return;
     }
@@ -451,17 +451,17 @@ void __stdcall DrawCursor() {
       CursorData[nCursorDataIndex].pFunction();
     } else {
       int32_t nResult;
-      memset(&sGfxData, 0, sizeof(sGfxData));
-      nResult = Engine::GfxUtil::DC6AssignParams(&sGfxData, pUnit, nullptr, 0, 0, &nOutValue, '\x01', -1);
+      memset(&tCelContext, 0, sizeof(tCelContext));
+      nResult = Engine::GfxUtil::DC6AssignParams(&tCelContext, pUnit, nullptr, 0, 0, &nOutValue, '\x01', -1);
       if (nResult) {
-        nSpriteLoaded = D2CMP::SRC::SpriteCache::GetOrLoadSprite(&sGfxData, 0, 1);
+        nSpriteLoaded = D2CMP::SRC::SpriteCache::GetOrLoadSprite(&tCelContext, 0, 1);
         if (nSpriteLoaded) {
-          if (!sGfxData.pDC6Block) {
+          if (!tCelContext.hCel) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x27d);
             exit(-1);
           }
 
-          Engine::Gfx::DrawItemGfx(pCursorItem, gnCursorType - ((uint32_t)D2CMP::SRC::CelCmp::GetDC6Width(sGfxData.pDC6Block) >> 1) + MouseX, MouseY - ((uint32_t)D2CMP::SRC::CelCmp::GetDC6Height(sGfxData.pDC6Block) >> 1));
+          Engine::Gfx::DrawItemGfx(pCursorItem, gnCursorType - ((uint32_t)D2CMP::SRC::CelCmp::GetDC6Width(tCelContext.hCel) >> 1) + MouseX, MouseY - ((uint32_t)D2CMP::SRC::CelCmp::GetDC6Height(tCelContext.hCel) >> 1));
           return;
         }
       }
@@ -482,12 +482,12 @@ void __stdcall UIDrawCursorWithItem() {
       memset(&sGfxData, 0, sizeof(sGfxData));
       int nOutValue;
       if (Engine::GfxUtil::DC6AssignParams(&sGfxData, pCursorItem, nullptr, 0, 0, &nOutValue, '\x01', -1) && D2CMP::SRC::SpriteCache::GetOrLoadSprite(&sGfxData, 0, 1)) {
-        if (!sGfxData.pDC6Block) {
+        if (!sGfxData.hCel) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 699);
           exit(-1);
         }
 
-        Engine::Gfx::DrawItemGfx(pCursorItem, gnCursorType - ((uint32_t)D2CMP::SRC::CelCmp::GetDC6Width(sGfxData.pDC6Block) >> 1) + MouseX, MouseY - ((uint32_t)D2CMP::SRC::CelCmp::GetDC6Height(sGfxData.pDC6Block) >> 1));
+        Engine::Gfx::DrawItemGfx(pCursorItem, gnCursorType - ((uint32_t)D2CMP::SRC::CelCmp::GetDC6Width(sGfxData.hCel) >> 1) + MouseX, MouseY - ((uint32_t)D2CMP::SRC::CelCmp::GetDC6Height(sGfxData.hCel) >> 1));
       }
       return;
     }
@@ -565,13 +565,13 @@ int __stdcall GetItemType() {
     return ItemTypeOnHand;
 }
 
-void __stdcall UIHandleMousePositionUpdate(D2UIMouseMsgStrc * pMsg) {
+void __stdcall UIHandleMousePositionUpdate(PARAMS * pMsg) {
     int nMouseX;
     int nMouseY;
     BOOL bClamped;
     // steer-ok: the original reads both coordinates before its first global store
-    nMouseX = (int)pMsg->uLParam.sMousePos.nMouseX;
-    nMouseY = (int)pMsg->uLParam.sMousePos.nMouseY;
+    nMouseX = (int)pMsg->lparam.sMousePos.nMouseX;
+    nMouseY = (int)pMsg->lparam.sMousePos.nMouseY;
     gnCursorInitialized = 1;
     MouseX = nMouseX;
     MouseY = nMouseY;
@@ -604,8 +604,8 @@ void __stdcall UIHandleMousePositionUpdate(D2UIMouseMsgStrc * pMsg) {
       gCursorAnimationFrame = sUIGetCursorMaxFrames(2) - 0x100;
     }
 
-    pMsg->bHandled = 0;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 0;
+    pMsg->result = 0;
 }
 
 static void * keep_00467ee0 = (0 ? (SetCursorDataIndex(*(int32_t *)0), (void *)0) : (void *)0);

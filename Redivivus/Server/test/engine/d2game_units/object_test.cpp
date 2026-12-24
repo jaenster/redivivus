@@ -19,7 +19,7 @@ bool InitNeedsQuests(int nClass) {
     return nClass == 121 || nClass == 122 || nClass == 378 || nClass == 379 || nClass == 382;
 }
 
-D2UnitStrc * SpawnObject(int nClass, int nDx = 4, int nDy = 4) {
+UNIT * SpawnObject(int nClass, int nDx = 4, int nDy = 4) {
     World * pWorld = GetWorld();
     return D2Game::UNIT::SUnit::SpawnUnitByType(pWorld->pGame, pWorld->pRoom, UNIT_OBJECT, nClass, pWorld->nX + nDx, pWorld->nY + nDy, 0, 0);
 }
@@ -29,7 +29,7 @@ D2UnitStrc * SpawnObject(int nClass, int nDx = 4, int nDy = 4) {
 TEST_CASE("units: every objects.txt row spawns with its row, in a mode the row has, and is gone once freed") {
     UNITS_TEST_REQUIRE_WORLD();
     World * pWorld = GetWorld();
-    const int nRows = D2Common::DATATBLS::ObjectTbls::nTxtObjectsSize;
+    const int nRows = D2Common::DATATBLS::ObjectTbls::sgtObjectDataTable.nObjectCount;
     CHECK(nRows == 573);  // objects.txt 1.14d: 573 rows
     int nSpawned = 0;
     for (int nClass = 0; nClass < nRows; nClass++) {
@@ -39,18 +39,18 @@ TEST_CASE("units: every objects.txt row spawns with its row, in a mode the row h
         CAPTURE(nClass);
         UnitScope tScope;
         ResetSeed(0x3000 + nClass);
-        D2UnitStrc * pUnit = SpawnObject(nClass);
+        UNIT * pUnit = SpawnObject(nClass);
         if (!pUnit) {
             continue;
         }
         nSpawned++;
-        const uint32_t nGuid = pUnit->nUnitGUID;
-        CHECK(pUnit->eUnitType == UNIT_OBJECT);
+        const uint32_t nGuid = pUnit->dwId;
+        CHECK(pUnit->eType == UNIT_OBJECT);
         CHECK(pUnit->nClassId == nClass);
         D2ObjectsTxt * pTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(nClass);
-        CHECK(pUnit->pUnitData.pUnitDataObject->pTxtObjectsLine == pTxt);
+        CHECK(pUnit->uTypeData.pUnitDataObject->pTxtObjectsLine == pTxt);
         CHECK(D2Game::UNIT::SUnit::FindUnitFromTable(pWorld->pGame, UNIT_OBJECT, nGuid) == pUnit);
-        D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(pUnit);
+        ROOM * pRoom = D2Common::Units::UnitGetRoom(pUnit);
         REQUIRE(pRoom != nullptr);
         CHECK(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom) == pWorld->eLevel);
 
@@ -69,7 +69,7 @@ TEST_CASE("units: every objects.txt row spawns with its row, in a mode the row h
             if (bAnyMode && pTxt->Mode[0]) {
                 CHECK(pTxt->Mode[eMode]);
             } else if (!bAnyMode) {
-                CHECK(eMode == 0);
+                CHECK(eMode == OBJECT_MODE_NEUTRAL);
             }
         }
         tScope.FreeAdded();

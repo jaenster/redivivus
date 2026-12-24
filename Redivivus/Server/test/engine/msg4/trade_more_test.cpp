@@ -16,7 +16,7 @@
 
 // Defined in PlayerTrade.cpp (Game.exe 00568d10, no callers) but not declared in its header.
 namespace D2Game::PLAYER::PlayerTrade {
-void __fastcall RestoreInventoryAfterTrade(::SGAMEDATA * pGame, D2UnitStrc * pUnit);
+void __fastcall RestoreInventoryAfterTrade(::SGAMEDATA * pGame, ::UNIT * pUnit);
 }
 
 using namespace D2GamePlayer2Msg;
@@ -28,8 +28,8 @@ namespace msg4_trade {
 namespace Trade = D2Game::PLAYER::PlayerTrade;
 namespace SUnit = D2Game::UNIT::SUnit;
 
-D2UnitDataPlayerStrc * Data(D2UnitStrc * p) {
-    return D2Common::Units::GetPlayerData(p);
+D2UnitDataPlayerStrc * Data(UNIT * p) {
+    return D2Common::Units::UnitGetPlayerInfo(p);
 }
 
 // The 0x5A event message in the stream: [5a][type][color][arg u32][arg types][name1 16][name2 16].
@@ -37,9 +37,9 @@ std::vector<uint8_t> EventMsg(const std::vector<uint8_t> & aStream) {
     return FindFramedPacket(aStream, 0x5a, 40);
 }
 
-int CountAt(D2UnitStrc * pPlayer, int32_t nClass, int nX, int nY) {
+int CountAt(UNIT * pPlayer, int32_t nClass, int nX, int nY) {
     int n = 0;
-    for (D2UnitStrc * p = Inv::GetFirstItem(pPlayer->pInventory); p; p = Inv::GetNextItem(p)) {
+    for (UNIT * p = Inv::GetFirstItem(pPlayer->pInventory); p; p = Inv::GetNextItem(p)) {
         if (p->nClassId == nClass && GridX(p) == nX && GridY(p) == nY) {
             n++;
         }
@@ -112,17 +112,17 @@ TEST_CASE("msg4: RestoreInventoryAfterTrade reloads the inventory from a fresh t
     ENGINE_TEST_REQUIRE_DATA();
     TestPlayer tA(2, "Msg4TrRestore");
     REQUIRE(tA.Ok());
-    D2UnitStrc * pUnit = tA.pUnit;
-    D2UnitStrc * pRing = d2game_items::GiveItem(pUnit, "rin", 3, 1, false, QUALITY_MAGIC);
+    UNIT * pUnit = tA.pUnit;
+    UNIT * pRing = d2game_items::GiveItem(pUnit, "rin", 3, 1, false, QUALITY_MAGIC);
     REQUIRE(pRing != nullptr);
     EngineTest::SettleItemCommands(tA.pGame, pUnit);
     const int32_t nRing = d2game_items::ClassIdOf("rin");
     const uint32_t nOldGuid = UnitGetId(pRing);
     const int nItems = d2game_items::CountItems(pUnit);
-    REQUIRE(Data(pUnit)->pTradeCopyInventory == nullptr);
+    REQUIRE(Data(pUnit)->hTrade == nullptr);
     tA.Drain();
     Trade::RestoreInventoryAfterTrade(tA.pGame, pUnit);
-    CHECK(Data(pUnit)->pTradeCopyInventory == nullptr);
+    CHECK(Data(pUnit)->hTrade == nullptr);
     // The client is told to clear the player's inventory: [92][0][player guid].
     const std::vector<uint8_t> a = FindFramedPacket(tA.Drain(), 0x92, 6);
     REQUIRE(a.size() == 6);
@@ -132,7 +132,7 @@ TEST_CASE("msg4: RestoreInventoryAfterTrade reloads the inventory from a fresh t
     EngineTest::SettleItemCommands(tA.pGame, pUnit);
     CHECK(d2game_items::CountItems(pUnit) == nItems);
     CHECK(CountAt(pUnit, nRing, 3, 1) == 1);
-    D2UnitStrc * pNew = FindCarried(pUnit, "rin");
+    UNIT * pNew = FindCarried(pUnit, "rin");
     REQUIRE(pNew != nullptr);
     CHECK(UnitGetId(pNew) != nOldGuid);
     CHECK(CItems::GetItemQuality(pNew) == QUALITY_MAGIC);
@@ -160,19 +160,19 @@ TEST_CASE("msg4: during a trade GetCopyInventory hands out the trade copy when t
     Trade::CheckIfCanStartTradeWithPlayer(tA.pGame, tA.pUnit, tB.pUnit);
     REQUIRE(pA->dwTradeState == 1);
     Trade::ClickButton(tA.pGame, tB.pUnit, 3, 0);
-    D2TradeRecordStrc * pCopy = pA->pTradeCopyInventory;
+    D2TradeRecordStrc * pCopy = pA->hTrade;
     REQUIRE(pCopy != nullptr);
-    REQUIRE(pCopy->nSaveSize > 0);
+    REQUIRE(pCopy->nSaveLen > 0);
     // A buffer that holds the copy gets it byte for byte.
-    CHECK(D2Game::PLAYER::PlayerSave::GetCopyInventory(tA.pGame, tA.pUnit, (uint16_t *)aBuf.data(), 0x2000, 1, 0, 0) == pCopy->nSaveSize);
-    CHECK(memcmp(aBuf.data(), pCopy->pSaveBuffer, (size_t)pCopy->nSaveSize) == 0);
+    CHECK(D2Game::PLAYER::PlayerSave::GetCopyInventory(tA.pGame, tA.pUnit, (uint16_t *)aBuf.data(), 0x2000, 1, 0, 0) == pCopy->nSaveLen);
+    CHECK(memcmp(aBuf.data(), pCopy->pSaveBuffer, (size_t)pCopy->nSaveLen) == 0);
     // One byte too small: CopyInventory refuses (0) and the live inventory is serialized instead.
-    CHECK(Trade::CopyInventory(tA.pUnit, aBuf.data(), pCopy->nSaveSize - 1) == 0);
-    CHECK(Trade::CopyInventory(tA.pUnit, aBuf.data(), pCopy->nSaveSize) == pCopy->nSaveSize);
+    CHECK(Trade::CopyInventory(tA.pUnit, aBuf.data(), pCopy->nSaveLen - 1) == 0);
+    CHECK(Trade::CopyInventory(tA.pUnit, aBuf.data(), pCopy->nSaveLen) == pCopy->nSaveLen);
     // Cancel (button 2) frees both copies.
     Trade::ClickButton(tA.pGame, tA.pUnit, 2, 0);
-    CHECK(pA->pTradeCopyInventory == nullptr);
-    CHECK(pB->pTradeCopyInventory == nullptr);
+    CHECK(pA->hTrade == nullptr);
+    CHECK(pB->hTrade == nullptr);
     CHECK(Trade::CopyInventory(tA.pUnit, aBuf.data(), 0x2000) == 0);
     SUnit::ClearInteractInfo(tA.pUnit);
     SUnit::ClearInteractInfo(tB.pUnit);

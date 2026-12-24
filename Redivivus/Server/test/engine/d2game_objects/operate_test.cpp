@@ -1,7 +1,7 @@
 // Redivivus' own code, not recovered from any Blizzard binary.
 //
 // Operating objects (D2Game ObjectsMode InteractWithObject and the OperateFunc* handlers it
-// dispatches through objects.txt OperateFn): every row of the handlers that need no quest state and
+// dispatches through objects.txt bOperateFunction): every row of the handlers that need no quest state and
 // move no player, operated once from mode 0 by a joined player, checked against the mode and
 // targetable flag the handler's decompilation sets, then run for a second of timers.
 #include "Redivivus/Server/test/engine/d2game_objects/objects_fixture.h"
@@ -64,11 +64,11 @@ TEST_CASE("d2game objects: every quest-free operate handler sets the mode object
     OBJECTS_TEST_REQUIRE_TOWN();
     TestPlayer tPlayer(4, "ObjOperate");
     REQUIRE(tPlayer.Ok());
-    const int nRows = D2Common::DATATBLS::ObjectTbls::nTxtObjectsSize;
+    const int nRows = D2Common::DATATBLS::ObjectTbls::sgtObjectDataTable.nObjectCount;
     int nOperated = 0;
     for (int nClass = 0; nClass < nRows; nClass++) {
         D2ObjectsTxt * pTxt = ObjTxt(nClass);
-        const Expect * pExpect = ExpectFor((uint8_t)pTxt->OperateFn);
+        const Expect * pExpect = ExpectFor((uint8_t)pTxt->bOperateFunction);
         if (!pExpect || InitNeedsQuests(nClass)) {
             continue;
         }
@@ -76,28 +76,28 @@ TEST_CASE("d2game objects: every quest-free operate handler sets the mode object
         CAPTURE(pExpect->nOperateFn);
         UnitScope tScope;
         d2game_units::ResetSeed(0x5000 + nClass);
-        D2UnitStrc * pObject = SpawnObject(tPlayer.pUnit, nClass);
-        if (!pObject || ModeOf(pObject) != 0) {
+        UNIT * pObject = SpawnObject(tPlayer.pUnit, nClass);
+        if (!pObject || ModeOf(pObject) != OBJECT_MODE_NEUTRAL) {
             continue;
         }
         nOperated++;
-        const uint32_t nGuid = pObject->nUnitGUID;
+        const uint32_t nGuid = pObject->dwId;
         pObject->eUnitFlags |= UNITFLAG_TARGETABLE;
-        const bool bLocked = (pObject->pUnitData.pUnitDataObject->nShrineId & 0x80) != 0;
+        const bool bLocked = (pObject->uTypeData.pUnitDataObject->nShrineId & 0x80) != 0;
         Operate(tPlayer.pUnit, pObject);
         const uint32_t eMode = ModeOf(pObject);
         if (pExpect->nOperateFn == 4) {
             // A locked chest (nShrineId bit 0x80) needs a key, which the barbarian lacks.
-            CHECK(eMode == (bLocked ? 0u : (pTxt->Mode[1] ? 1u : 2u)));
+            CHECK(eMode == (bLocked ? OBJECT_MODE_NEUTRAL : (pTxt->Mode[1] ? OBJECT_MODE_OPERATING : OBJECT_MODE_OPENED)));
             if (!bLocked) {
                 CHECK((pObject->eUnitFlags & UNITFLAG_TARGETABLE) == 0);
             }
         } else if (pExpect->nMode >= 0) {
             CHECK(eMode == (uint32_t)pExpect->nMode);
         } else if (pExpect->nOperateFn == 48) {
-            CHECK((eMode == 1 || eMode == 5));
+            CHECK((eMode == OBJECT_MODE_OPERATING || eMode == OBJECT_MODE_SPECIAL2));
         } else {
-            CHECK((eMode == 0 || eMode == 1));
+            CHECK((eMode == OBJECT_MODE_NEUTRAL || eMode == OBJECT_MODE_OPERATING));
         }
         if (pExpect->bUntargeted && pExpect->nOperateFn != 4) {
             CHECK((pObject->eUnitFlags & UNITFLAG_TARGETABLE) == 0);
@@ -109,7 +109,7 @@ TEST_CASE("d2game objects: every quest-free operate handler sets the mode object
             CHECK_FALSE(AddedOfType(tScope, UNIT_ITEM).empty());
         }
         if (pExpect->nOperateFn == 26) {
-            for (D2UnitStrc * pItem : AddedOfType(tScope, UNIT_ITEM)) {
+            for (UNIT * pItem : AddedOfType(tScope, UNIT_ITEM)) {
                 const int32_t c = pItem->nClassId;
                 CHECK((c == d2game_items::ClassIdOf("isc") || c == d2game_items::ClassIdOf("tsc") ||
                        c == d2game_items::ClassIdOf("ibk") || c == d2game_items::ClassIdOf("tbk")));
@@ -137,10 +137,10 @@ TEST_CASE("d2game objects: a locked chest stays shut for a player without a key 
         TestPlayer tPlayer((uint8_t)nClassOfPlayer, nClassOfPlayer ? "ObjLockAsn" : "ObjLockAma");
         REQUIRE(tPlayer.Ok());
         UnitScope tScope;
-        D2UnitStrc * pChest = SpawnObject(tPlayer.pUnit, nClass);
+        UNIT * pChest = SpawnObject(tPlayer.pUnit, nClass);
         REQUIRE(pChest != nullptr);
-        D2Common::Units::ChangeAnimMode(pChest, 0);
-        pChest->pUnitData.pUnitDataObject->nShrineId |= 0x80;
+        D2Common::Units::ChangeAnimMode(pChest, OBJECT_MODE_NEUTRAL);
+        pChest->uTypeData.pUnitDataObject->nShrineId |= 0x80;
         Operate(tPlayer.pUnit, pChest);
         if (nClassOfPlayer == 6) {
             CHECK(ModeOf(pChest) == (pTxt->Mode[1] ? 1u : 2u));
@@ -158,9 +158,9 @@ TEST_CASE("d2game objects: a door opens, then closes again once its debounce has
     const int nClass = FirstWithOperateFn(8);
     REQUIRE(nClass >= 0);
     UnitScope tScope;
-    D2UnitStrc * pDoor = SpawnObject(tPlayer.pUnit, nClass, 6, 0);
+    UNIT * pDoor = SpawnObject(tPlayer.pUnit, nClass, 6, 0);
     REQUIRE(pDoor != nullptr);
-    D2Common::Units::ChangeAnimMode(pDoor, 0);
+    D2Common::Units::ChangeAnimMode(pDoor, OBJECT_MODE_NEUTRAL);
     Operate(tPlayer.pUnit, pDoor);
     CHECK(ModeOf(pDoor) == 2u);
     // OperateFuncToggleDoor ignores a second operation within 500 ms of GetTickCount.
@@ -176,7 +176,7 @@ TEST_CASE("d2game objects: every object's state goes to a client as a 12-byte SC
     OBJECTS_TEST_REQUIRE_TOWN();
     TestPlayer tPlayer(0, "ObjState");
     REQUIRE(tPlayer.Ok());
-    const int nRows = D2Common::DATATBLS::ObjectTbls::nTxtObjectsSize;
+    const int nRows = D2Common::DATATBLS::ObjectTbls::sgtObjectDataTable.nObjectCount;
     int nSent = 0;
     for (int nClass = 0; nClass < nRows; nClass++) {
         if (InitNeedsQuests(nClass)) {
@@ -185,7 +185,7 @@ TEST_CASE("d2game objects: every object's state goes to a client as a 12-byte SC
         CAPTURE(nClass);
         UnitScope tScope;
         d2game_units::ResetSeed(0x5800 + nClass);
-        D2UnitStrc * pObject = SpawnObject(tPlayer.pUnit, nClass);
+        UNIT * pObject = SpawnObject(tPlayer.pUnit, nClass);
         if (!pObject) {
             continue;
         }
@@ -198,7 +198,7 @@ TEST_CASE("d2game objects: every object's state goes to a client as a 12-byte SC
         nSent++;
         CHECK(a[0] == 0x0e);
         CHECK(a[1] == UNIT_OBJECT);
-        CHECK(D2GamePlayersTest::ReadU32(&a[2]) == pObject->nUnitGUID);
+        CHECK(D2GamePlayersTest::ReadU32(&a[2]) == pObject->dwId);
         CHECK(a[6] == 3);
         CHECK(a[7] == ((pObject->eUnitFlags & UNITFLAG_TARGETABLE) ? 1 : 0));
         CHECK(D2GamePlayersTest::ReadU32(&a[8]) == ModeOf(pObject));

@@ -7,7 +7,7 @@
 // hand-made rooms; no case needs the tables.
 #include "Source/globals/globals.h"
 #include "Source/D2Common/D2Common.h"
-#include "Source/D2Common/D2RoomStrc.h"
+#include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/Collision.h"
 #include "Redivivus/Server/test/engine/engine_test.h"
 
@@ -20,19 +20,19 @@ namespace {
 // Four 20x20-subtile rooms in a square: A x 100..119 y 200..219, B x 120..139 y 200..219,
 // C x 100..119 y 220..239, D x 120..139 y 220..239. Each lists all four as its near rooms.
 struct FourRooms {
-    D2RoomStrc r[4];
+    ROOM r[4];
     D2DrlgRoomTilesStrc tiles;
-    D2RoomStrc * list[4];
+    ROOM * list[4];
 
     FourRooms() {
         memset(r, 0, sizeof(r));
         memset(&tiles, 0, sizeof(tiles));
         for (int i = 0; i < (int)_countof(r); ++i) {
-            D2RoomStrc * p = &r[i];
-            p->sCoords.dwXStart = 100 + 20 * (i & 1);
-            p->sCoords.dwYStart = 200 + 20 * (i >> 1);
-            p->sCoords.dwXSize = 20;
-            p->sCoords.dwYSize = 20;
+            ROOM * p = &r[i];
+            p->tCoords.nBackCornerGameX = 100 + 20 * (i & 1);
+            p->tCoords.nBackCornerGameY = 200 + 20 * (i >> 1);
+            p->tCoords.nSizeGameX = 20;
+            p->tCoords.nSizeGameY = 20;
             p->pRoomTiles = &tiles;
             p->ppRoomList = list;
             p->nRoomListCount = 4;
@@ -47,14 +47,14 @@ struct FourRooms {
             Col::FreeRoomCollisionGrid(nullptr, &r[i]);
         }
     }
-    D2RoomStrc * At(int nX, int nY) { return &r[(nX >= 120 ? 1 : 0) + (nY >= 220 ? 2 : 0)]; }
-    D2RoomStrc * A() { return &r[0]; }
-    D2RoomStrc * B() { return &r[1]; }
-    D2RoomStrc * C() { return &r[2]; }
-    D2RoomStrc * D() { return &r[3]; }
+    ROOM * At(int nX, int nY) { return &r[(nX >= 120 ? 1 : 0) + (nY >= 220 ? 2 : 0)]; }
+    ROOM * A() { return &r[0]; }
+    ROOM * B() { return &r[1]; }
+    ROOM * C() { return &r[2]; }
+    ROOM * D() { return &r[3]; }
     uint16_t & Cell(int nX, int nY) {
-        D2RoomStrc * p = At(nX, nY);
-        return p->pCollisionGrid->pMapStart[(nY - p->sCoords.dwYStart) * 20 + (nX - p->sCoords.dwXStart)];
+        ROOM * p = At(nX, nY);
+        return p->pCollisionGrid->pMapStart[(nY - p->tCoords.nBackCornerGameY) * 20 + (nX - p->tCoords.nBackCornerGameX)];
     }
     void Fill(uint16_t n) {
         for (int y = 200; y < 240; ++y) {
@@ -95,7 +95,7 @@ TEST_CASE("d2common: the cross tests at the four inner corners read both neighbo
     for (int i = 0; i < (int)_countof(aCorners); ++i) {
         const Corner & c = aCorners[i];
         CAPTURE(i);
-        D2RoomStrc * p = &f.r[c.room];
+        ROOM * p = &f.r[c.room];
         CHECK(Col::CheckCollisionBlockPlayerType(p, c.x, c.y, COLLISION_PATTERN_SMALL_UNIT_PRESENCE, COLBIT_WALL) == 0);
         CHECK(Col::CheckCollisionBlockAllType(p, c.x, c.y, COLLISION_PATTERN_SMALL_UNIT_PRESENCE, COLBIT_WALL) == 0);
         // Either outside neighbour blocks; the masked bit comes back from the cross test.
@@ -125,15 +125,15 @@ TEST_CASE("d2common: the cross tests at the four inner corners read both neighbo
 // A room one subtile wide is on both its west and east edge at once (edge case 5), which no
 // branch handles: the player test reports blocked, the mask test returns the whole mask.
 TEST_CASE("d2common: a cross on a room one subtile wide is blocked") {
-    D2RoomStrc a;
+    ROOM a;
     D2DrlgRoomTilesStrc tiles;
-    D2RoomStrc * list[1] = {&a};
+    ROOM * list[1] = {&a};
     memset(&a, 0, sizeof(a));
     memset(&tiles, 0, sizeof(tiles));
-    a.sCoords.dwXStart = 50;
-    a.sCoords.dwYStart = 60;
-    a.sCoords.dwXSize = 1;
-    a.sCoords.dwYSize = 10;
+    a.tCoords.nBackCornerGameX = 50;
+    a.tCoords.nBackCornerGameY = 60;
+    a.tCoords.nSizeGameX = 1;
+    a.tCoords.nSizeGameY = 10;
     a.pRoomTiles = &tiles;
     a.ppRoomList = list;
     a.nRoomListCount = 1;
@@ -189,7 +189,7 @@ TEST_CASE("d2common: the spiral search crosses into the next room and gives up w
     POINT t;
     t.x = 119;
     t.y = 210;
-    D2RoomStrc * pFound = nullptr;
+    ROOM * pFound = nullptr;
     Col::FindFreeCoordSpiral(f.A(), &t, 0, COLBIT_WALL, &pFound);
     // Radii 1..3 only reach x <= 120, whose 2x2 box still holds column 119; at radius 4 the
     // first row (y - 4) reaches x = 121, box x 120..121, y 205..206, all in B.

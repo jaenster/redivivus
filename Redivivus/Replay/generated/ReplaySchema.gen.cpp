@@ -6,7 +6,7 @@
 #include "Source/D2Client/Game/Game/SGAMEDATA.h"
 #include "Source/D2Game/D2Game.h"
 #include "Source/D2Common/D2Common.h"
-#include "Source/D2Client/D2ClientStrc.h"
+#include "Source/D2Client/SCLIENT.h"
 #include "Source/D2Common/D2UnitStrc.h"
 #include "Source/D2Game/Unit/SUnitInactive.h"
 #include "Source/D2Client/D2UnitPartyControlSub.h"
@@ -33,17 +33,17 @@ using F = FieldDesc;
 constexpr FieldKind kScalar = FieldKind::Scalar, kPointer = FieldKind::Pointer, kFunc = FieldKind::Func,
     kStruct = FieldKind::Struct, kUnion = FieldKind::Union, kSkip = FieldKind::Skip;
 
-struct RpPtr0 { D2RoomStrc * p; };
-struct RpPtr1 { D2ClientStrc * p; };
-struct RpPtr2 { D2RoomExStrc * p; };
-struct RpPtr3 { D2UnitStrc * p; };
+struct RpPtr0 { ROOM * p; };
+struct RpPtr1 { SCLIENT * p; };
+struct RpPtr2 { DRLG_ROOM * p; };
+struct RpPtr3 { UNIT * p; };
 struct RpPtr4 { D2DrlgTileDataStrc * p; };
 
 using R0 = SGAMEDATA;
 // 0: SGAMEDATA (i686 7668, x86_64 14488)
 const F kFields0[] = {
     {"__base", 0, (uint32_t)sizeof(TSHashObject<struct SGAMEDATA, class HASHKEY_NONE>), 1, {0, 0, 0}, kSkip, Label::Infra, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"lpCriticalSection", RP_OFF(R0, lpCriticalSection), RP_SIZE(R0, lpCriticalSection) / 1, 1, {0, 0, 0}, kSkip, Label::Infra, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"_ptLock", RP_OFF(R0, _ptLock), RP_SIZE(R0, _ptLock) / 1, 1, {0, 0, 0}, kSkip, Label::Infra, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pMemoryPool", RP_OFF(R0, pMemoryPool), RP_SIZE(R0, pMemoryPool) / 1, 1, {0, 0, 0}, kSkip, Label::Infra, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pBnetGameData", RP_OFF(R0, pBnetGameData), RP_SIZE(R0, pBnetGameData) / 1, 1, {0, 0, 0}, kSkip, Label::Infra, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"bGameIsSetup", RP_OFF(R0, bGameIsSetup), RP_SIZE(R0, bGameIsSetup) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
@@ -63,7 +63,7 @@ const F kFields0[] = {
     {"pad_0x7A", RP_OFF(R0, pad_0x7A), RP_SIZE(R0, pad_0x7A) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pInitSeed", RP_OFF(R0, pInitSeed), RP_SIZE(R0, pInitSeed) / 1, 1, {0, 0, 0}, kStruct, Label::None, 1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"bInitSeed", RP_OFF(R0, bInitSeed), RP_SIZE(R0, bInitSeed) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"pClient", RP_OFF(R0, pClient), RP_SIZE(R0, pClient) / 1, 1, {0, 0, 0}, kPointer, Label::Own, 2, (uint32_t)sizeof(D2ClientStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"pClient", RP_OFF(R0, pClient), RP_SIZE(R0, pClient) / 1, 1, {0, 0, 0}, kPointer, Label::Own, 2, (uint32_t)sizeof(SCLIENT), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"nClientsCount", RP_OFF(R0, nClientsCount), RP_SIZE(R0, nClientsCount) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"anUnitGuidCounters", RP_OFF(R0, anUnitGuidCounters), RP_SIZE(R0, anUnitGuidCounters) / 6, 6, {6, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"dwGameFrame", RP_OFF(R0, dwGameFrame), RP_SIZE(R0, dwGameFrame) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
@@ -71,7 +71,7 @@ const F kFields0[] = {
     {"dwCycleCount", RP_OFF(R0, dwCycleCount), RP_SIZE(R0, dwCycleCount) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"dwTickCount", RP_OFF(R0, dwTickCount), RP_SIZE(R0, dwTickCount) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pTimerQueue", RP_OFF(R0, pTimerQueue), RP_SIZE(R0, pTimerQueue) / 1, 1, {0, 0, 0}, kPointer, Label::Own, 3, (uint32_t)sizeof(D2TimerQueueStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"pAct", RP_OFF(R0, pAct), RP_SIZE(R0, pAct) / 5, 5, {5, 0, 0}, kPointer, Label::Own, 4, (uint32_t)sizeof(D2DrlgActStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"pAct", RP_OFF(R0, pAct), RP_SIZE(R0, pAct) / 5, 5, {5, 0, 0}, kPointer, Label::Own, 4, (uint32_t)sizeof(ACT), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pGameSeed", RP_OFF(R0, pGameSeed), RP_SIZE(R0, pGameSeed) / 1, 1, {0, 0, 0}, kStruct, Label::None, 1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pInactiveUnitList", RP_OFF(R0, pInactiveUnitList), RP_SIZE(R0, pInactiveUnitList) / 5, 5, {5, 0, 0}, kPointer, Label::Own, 5, (uint32_t)sizeof(D2InactiveUnitListStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"dwMonSeed", RP_OFF(R0, dwMonSeed), RP_SIZE(R0, dwMonSeed) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
@@ -79,12 +79,12 @@ const F kFields0[] = {
     {"pObjectControl", RP_OFF(R0, pObjectControl), RP_SIZE(R0, pObjectControl) / 1, 1, {0, 0, 0}, kPointer, Label::Own, 7, (uint32_t)sizeof(D2ObjectControlStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pQuestControl", RP_OFF(R0, pQuestControl), RP_SIZE(R0, pQuestControl) / 1, 1, {0, 0, 0}, kPointer, Label::Own, 8, (uint32_t)sizeof(D2QuestControlStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pUnitNodes", RP_OFF(R0, pUnitNodes), RP_SIZE(R0, pUnitNodes) / 10, 10, {10, 0, 0}, kPointer, Label::Own, 9, (uint32_t)sizeof(D2UnitNodeStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"pUnitList", RP_OFF(R0, pUnitList), RP_SIZE(R0, pUnitList) / 640, 640, {5, 128, 0}, kPointer, Label::Own, 10, (uint32_t)sizeof(D2UnitStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"pWarpTileList", RP_OFF(R0, pWarpTileList), RP_SIZE(R0, pWarpTileList) / 1, 1, {0, 0, 0}, kPointer, Label::Own, 10, (uint32_t)sizeof(D2UnitStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"pUnitList", RP_OFF(R0, pUnitList), RP_SIZE(R0, pUnitList) / 640, 640, {5, 128, 0}, kPointer, Label::Own, 10, (uint32_t)sizeof(UNIT), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"pWarpTileList", RP_OFF(R0, pWarpTileList), RP_SIZE(R0, pWarpTileList) / 1, 1, {0, 0, 0}, kPointer, Label::Own, 10, (uint32_t)sizeof(UNIT), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"fUniqueSpawn", RP_OFF(R0, fUniqueSpawn), RP_SIZE(R0, fUniqueSpawn) / 128, 128, {128, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pNpcControl", RP_OFF(R0, pNpcControl), RP_SIZE(R0, pNpcControl) / 1, 1, {0, 0, 0}, kPointer, Label::Own, 11, (uint32_t)sizeof(D2GameNpcControlStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pArenaCtrl", RP_OFF(R0, pArenaCtrl), RP_SIZE(R0, pArenaCtrl) / 1, 1, {0, 0, 0}, kPointer, Label::Own, 12, (uint32_t)sizeof(D2ArenaControlStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"pPartyControl", RP_OFF(R0, pPartyControl), RP_SIZE(R0, pPartyControl) / 1, 1, {0, 0, 0}, kPointer, Label::Own, 13, (uint32_t)sizeof(D2UnitPartyControl), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"hParty", RP_OFF(R0, hParty), RP_SIZE(R0, hParty) / 1, 1, {0, 0, 0}, kPointer, Label::Own, 13, (uint32_t)sizeof(D2UnitPartyControl), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"nBossFlagList", RP_OFF(R0, nBossFlagList), RP_SIZE(R0, nBossFlagList) / 64, 64, {64, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"nPathCount", RP_OFF(R0, nPathCount), RP_SIZE(R0, nPathCount) / 17, 17, {17, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"nPathCountCount", RP_OFF(R0, nPathCountCount), RP_SIZE(R0, nPathCountCount) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
@@ -118,8 +118,8 @@ const F kFields1[] = {
 static_assert(sizeof(R1) == 8, "D2SeedStrc: the i686 layout moved; regenerate the replay schema");
 #endif
 
-using R2 = D2ClientStrc;
-// 2: D2ClientStrc (i686 1304, x86_64 1344)
+using R2 = SCLIENT;
+// 2: SCLIENT (i686 1304, x86_64 1344)
 const F kFields2[] = {
     {"nClientNo", RP_OFF(R2, nClientNo), RP_SIZE(R2, nClientNo) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"ConnectionState", RP_OFF(R2, ConnectionState), RP_SIZE(R2, ConnectionState) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
@@ -143,7 +143,7 @@ const F kFields2[] = {
     {"pPlayer", RP_OFF(R2, pPlayer), RP_SIZE(R2, pPlayer) / 1, 1, {0, 0, 0}, kPointer, Label::Unit, 10, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"dwSave", RP_OFF(R2, dwSave), RP_SIZE(R2, dwSave) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pSaveGame", RP_OFF(R2, pSaveGame), RP_SIZE(R2, pSaveGame) / 1, 1, {0, 0, 0}, kSkip, Label::Infra, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"nSaveOpenSize", RP_OFF(R2, nSaveOpenSize), RP_SIZE(R2, nSaveOpenSize) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"nOpenSize", RP_OFF(R2, nOpenSize), RP_SIZE(R2, nOpenSize) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"nSaveCurrentSize", RP_OFF(R2, nSaveCurrentSize), RP_SIZE(R2, nSaveCurrentSize) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"nFileSize", RP_OFF(R2, nFileSize), RP_SIZE(R2, nFileSize) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"nSaveChecksum", RP_OFF(R2, nSaveChecksum), RP_SIZE(R2, nSaveChecksum) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
@@ -153,11 +153,11 @@ const F kFields2[] = {
     {"unk0x1A0", RP_OFF(R2, unk0x1A0), RP_SIZE(R2, unk0x1A0) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"unk0x1A4", RP_OFF(R2, unk0x1A4), RP_SIZE(R2, unk0x1A4) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pGame", RP_OFF(R2, pGame), RP_SIZE(R2, pGame) / 1, 1, {0, 0, 0}, kPointer, Label::Backref, 0, (uint32_t)sizeof(SGAMEDATA), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"nAct", RP_OFF(R2, nAct), RP_SIZE(R2, nAct) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"bAct", RP_OFF(R2, bAct), RP_SIZE(R2, bAct) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"unk0x1AD", RP_OFF(R2, unk0x1AD), RP_SIZE(R2, unk0x1AD) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"nPad1AE", RP_OFF(R2, nPad1AE), RP_SIZE(R2, nPad1AE) / 2, 2, {2, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"dwRoomTicker", RP_OFF(R2, dwRoomTicker), RP_SIZE(R2, dwRoomTicker) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"pRoom", RP_OFF(R2, pRoom), RP_SIZE(R2, pRoom) / 1, 1, {0, 0, 0}, kPointer, Label::Link, 15, (uint32_t)sizeof(D2RoomStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"hRoom", RP_OFF(R2, hRoom), RP_SIZE(R2, hRoom) / 1, 1, {0, 0, 0}, kPointer, Label::Link, 15, (uint32_t)sizeof(ROOM), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pDispatchList", RP_OFF(R2, pDispatchList), RP_SIZE(R2, pDispatchList) / 1, 1, {0, 0, 0}, kSkip, Label::Infra, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pPacketList", RP_OFF(R2, pPacketList), RP_SIZE(R2, pPacketList) / 1, 1, {0, 0, 0}, kSkip, Label::Infra, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pEmpty", RP_OFF(R2, pEmpty), RP_SIZE(R2, pEmpty) / 1, 1, {0, 0, 0}, kSkip, Label::Infra, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
@@ -177,9 +177,9 @@ const F kFields2[] = {
     {"dwGolemGUID", RP_OFF(R2, dwGolemGUID), RP_SIZE(R2, dwGolemGUID) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"dwCreateTime", RP_OFF(R2, dwCreateTime), RP_SIZE(R2, dwCreateTime) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"tPlayerBasics", RP_OFF(R2, tPlayerBasics), RP_SIZE(R2, tPlayerBasics) / 1, 1, {0, 0, 0}, kStruct, Label::None, 18, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"pNext", RP_OFF(R2, pNext), RP_SIZE(R2, pNext) / 1, 1, {0, 0, 0}, kPointer, Label::Link, 2, (uint32_t)sizeof(D2ClientStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"pServerNext", RP_OFF(R2, pServerNext), RP_SIZE(R2, pServerNext) / 1, 1, {0, 0, 0}, kSkip, Label::Infra, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"pNextInListByName", RP_OFF(R2, pNextInListByName), RP_SIZE(R2, pNextInListByName) / 1, 1, {0, 0, 0}, kSkip, Label::Infra, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"pNext", RP_OFF(R2, pNext), RP_SIZE(R2, pNext) / 1, 1, {0, 0, 0}, kPointer, Label::Link, 2, (uint32_t)sizeof(SCLIENT), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"ptSrvNext", RP_OFF(R2, ptSrvNext), RP_SIZE(R2, ptSrvNext) / 1, 1, {0, 0, 0}, kSkip, Label::Infra, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"ptSrvByNameNext", RP_OFF(R2, ptSrvByNameNext), RP_SIZE(R2, ptSrvByNameNext) / 1, 1, {0, 0, 0}, kSkip, Label::Infra, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"tQServerExt", RP_OFF(R2, tQServerExt), RP_SIZE(R2, tQServerExt) / 1, 1, {0, 0, 0}, kStruct, Label::None, 19, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"nExpLoss", RP_OFF(R2, nExpLoss), RP_SIZE(R2, nExpLoss) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"dwLangId", RP_OFF(R2, dwLangId), RP_SIZE(R2, dwLangId) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
@@ -187,7 +187,7 @@ const F kFields2[] = {
     {"unk0x514", RP_OFF(R2, unk0x514), RP_SIZE(R2, unk0x514) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
 };
 #if defined(_WIN32) && defined(__i386__)
-static_assert(sizeof(R2) == 1304, "D2ClientStrc: the i686 layout moved; regenerate the replay schema");
+static_assert(sizeof(R2) == 1304, "SCLIENT: the i686 layout moved; regenerate the replay schema");
 #endif
 
 using R3 = D2TimerQueueStrc;
@@ -204,26 +204,26 @@ const F kFields3[] = {
 static_assert(sizeof(R3) == 2592, "D2TimerQueueStrc: the i686 layout moved; regenerate the replay schema");
 #endif
 
-using R4 = D2DrlgActStrc;
-// 4: D2DrlgActStrc (i686 96, x86_64 140)
+using R4 = ACT;
+// 4: ACT (i686 96, x86_64 140)
 const F kFields4[] = {
     {"eLevelIdFirst", RP_OFF(R4, eLevelIdFirst), RP_SIZE(R4, eLevelIdFirst) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pEnvironment", RP_OFF(R4, pEnvironment), RP_SIZE(R4, pEnvironment) / 1, 1, {0, 0, 0}, kPointer, Label::Own, 22, (uint32_t)sizeof(D2DrlgEnvironmentStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"nLevelId", RP_OFF(R4, nLevelId), RP_SIZE(R4, nLevelId) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"dwInitSeed", RP_OFF(R4, dwInitSeed), RP_SIZE(R4, dwInitSeed) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"pRoom", RP_OFF(R4, pRoom), RP_SIZE(R4, pRoom) / 1, 1, {0, 0, 0}, kPointer, Label::Own, 15, (uint32_t)sizeof(D2RoomStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"pRoom", RP_OFF(R4, pRoom), RP_SIZE(R4, pRoom) / 1, 1, {0, 0, 0}, kPointer, Label::Own, 15, (uint32_t)sizeof(ROOM), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"nActNo", RP_OFF(R4, nActNo), RP_SIZE(R4, nActNo) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pad15", RP_OFF(R4, pad15), RP_SIZE(R4, pad15) / 3, 3, {3, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"sTileCache", RP_OFF(R4, sTileCache), RP_SIZE(R4, sTileCache) / 1, 1, {0, 0, 0}, kStruct, Label::None, 23, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"pDrlg", RP_OFF(R4, pDrlg), RP_SIZE(R4, pDrlg) / 1, 1, {0, 0, 0}, kPointer, Label::Own, 24, (uint32_t)sizeof(D2DrlgStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"pDrlg", RP_OFF(R4, pDrlg), RP_SIZE(R4, pDrlg) / 1, 1, {0, 0, 0}, kPointer, Label::Own, 24, (uint32_t)sizeof(DRLG), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pCallback", RP_OFF(R4, pCallback), RP_SIZE(R4, pCallback) / 1, 1, {0, 0, 0}, kFunc, Label::Func, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"bClientSide", RP_OFF(R4, bClientSide), RP_SIZE(R4, bClientSide) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"fClient", RP_OFF(R4, fClient), RP_SIZE(R4, fClient) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"bRoomDirty", RP_OFF(R4, bRoomDirty), RP_SIZE(R4, bRoomDirty) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"bDrlgDeleteIsSet", RP_OFF(R4, bDrlgDeleteIsSet), RP_SIZE(R4, bDrlgDeleteIsSet) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pMemory", RP_OFF(R4, pMemory), RP_SIZE(R4, pMemory) / 1, 1, {0, 0, 0}, kSkip, Label::Infra, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
 };
 #if defined(_WIN32) && defined(__i386__)
-static_assert(sizeof(R4) == 96, "D2DrlgActStrc: the i686 layout moved; regenerate the replay schema");
+static_assert(sizeof(R4) == 96, "ACT: the i686 layout moved; regenerate the replay schema");
 #endif
 
 using R5 = D2InactiveUnitListStrc;
@@ -307,7 +307,7 @@ static_assert(sizeof(R8) == 36, "D2QuestControlStrc: the i686 layout moved; rege
 using R9 = D2UnitNodeStrc;
 // 9: D2UnitNodeStrc (i686 16, x86_64 32)
 const F kFields9[] = {
-    {"pUnit", RP_OFF(R9, pUnit), RP_SIZE(R9, pUnit) / 1, 1, {0, 0, 0}, kPointer, Label::Unit, 10, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"hUnit", RP_OFF(R9, hUnit), RP_SIZE(R9, hUnit) / 1, 1, {0, 0, 0}, kPointer, Label::Unit, 10, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pUnknown", RP_OFF(R9, pUnknown), RP_SIZE(R9, pUnknown) / 1, 1, {0, 0, 0}, kScalar, Label::Data, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pPrev", RP_OFF(R9, pPrev), RP_SIZE(R9, pPrev) / 1, 1, {0, 0, 0}, kPointer, Label::Link, 9, (uint32_t)sizeof(D2UnitNodeStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pNext", RP_OFF(R9, pNext), RP_SIZE(R9, pNext) / 1, 1, {0, 0, 0}, kPointer, Label::Link, 9, (uint32_t)sizeof(D2UnitNodeStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
@@ -316,18 +316,18 @@ const F kFields9[] = {
 static_assert(sizeof(R9) == 16, "D2UnitNodeStrc: the i686 layout moved; regenerate the replay schema");
 #endif
 
-using R10 = D2UnitStrc;
-// 10: D2UnitStrc (i686 244, x86_64 352)
+using R10 = UNIT;
+// 10: UNIT (i686 244, x86_64 352)
 const F kFields10[] = {
-    {"eUnitType", RP_OFF(R10, eUnitType), RP_SIZE(R10, eUnitType) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"eType", RP_OFF(R10, eType), RP_SIZE(R10, eType) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"nClassId", RP_OFF(R10, nClassId), RP_SIZE(R10, nClassId) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pMemory", RP_OFF(R10, pMemory), RP_SIZE(R10, pMemory) / 1, 1, {0, 0, 0}, kSkip, Label::Infra, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"nUnitGUID", RP_OFF(R10, nUnitGUID), RP_SIZE(R10, nUnitGUID) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"dwId", RP_OFF(R10, dwId), RP_SIZE(R10, dwId) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"eAnimMode", RP_OFF(R10, eAnimMode), RP_SIZE(R10, eAnimMode) / 1, 1, {0, 0, 0}, kUnion, Label::None, 35, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"pUnitData", RP_OFF(R10, pUnitData), RP_SIZE(R10, pUnitData) / 1, 1, {0, 0, 0}, kUnion, Label::None, 36, 0, 0, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"uTypeData", RP_OFF(R10, uTypeData), RP_SIZE(R10, uTypeData) / 1, 1, {0, 0, 0}, kUnion, Label::None, 36, 0, 0, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"nAct", RP_OFF(R10, nAct), RP_SIZE(R10, nAct) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"unk0x19", RP_OFF(R10, unk0x19), RP_SIZE(R10, unk0x19) / 3, 3, {3, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"pDrlgAct", RP_OFF(R10, pDrlgAct), RP_SIZE(R10, pDrlgAct) / 1, 1, {0, 0, 0}, kPointer, Label::Backref, 4, (uint32_t)sizeof(D2DrlgActStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"pDrlgAct", RP_OFF(R10, pDrlgAct), RP_SIZE(R10, pDrlgAct) / 1, 1, {0, 0, 0}, kPointer, Label::Backref, 4, (uint32_t)sizeof(ACT), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"sSeed", RP_OFF(R10, sSeed), RP_SIZE(R10, sSeed) / 1, 1, {0, 0, 0}, kStruct, Label::None, 1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"nInitSeed", RP_OFF(R10, nInitSeed), RP_SIZE(R10, nInitSeed) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pPath", RP_OFF(R10, pPath), RP_SIZE(R10, pPath) / 1, 1, {0, 0, 0}, kUnion, Label::None, 37, 0, 1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
@@ -362,18 +362,18 @@ const F kFields10[] = {
     {"eUnitFlags", RP_OFF(R10, eUnitFlags), RP_SIZE(R10, eUnitFlags) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"eUnitFlagsEx", RP_OFF(R10, eUnitFlagsEx), RP_SIZE(R10, eUnitFlagsEx) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pUnused0xCC", RP_OFF(R10, pUnused0xCC), RP_SIZE(R10, pUnused0xCC) / 1, 1, {0, 0, 0}, kScalar, Label::Data, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"nNodeTableIndex", RP_OFF(R10, nNodeTableIndex), RP_SIZE(R10, nNodeTableIndex) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"nListNo", RP_OFF(R10, nListNo), RP_SIZE(R10, nListNo) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"dwTickCount", RP_OFF(R10, dwTickCount), RP_SIZE(R10, dwTickCount) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pServerCmd", RP_OFF(R10, pServerCmd), RP_SIZE(R10, pServerCmd) / 1, 1, {0, 0, 0}, kSkip, Label::Client, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pTimerList", RP_OFF(R10, pTimerList), RP_SIZE(R10, pTimerList) / 1, 1, {0, 0, 0}, kPointer, Label::Link, 20, (uint32_t)sizeof(D2TimerStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"pChangeNextUnit", RP_OFF(R10, pChangeNextUnit), RP_SIZE(R10, pChangeNextUnit) / 1, 1, {0, 0, 0}, kPointer, Label::Unit, 10, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"pListNext", RP_OFF(R10, pListNext), RP_SIZE(R10, pListNext) / 1, 1, {0, 0, 0}, kPointer, Label::Own, 10, (uint32_t)sizeof(D2UnitStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"pRoomNext", RP_OFF(R10, pRoomNext), RP_SIZE(R10, pRoomNext) / 1, 1, {0, 0, 0}, kPointer, Label::Unit, 10, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"ptChangedNext", RP_OFF(R10, ptChangedNext), RP_SIZE(R10, ptChangedNext) / 1, 1, {0, 0, 0}, kPointer, Label::Unit, 10, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"pListNext", RP_OFF(R10, pListNext), RP_SIZE(R10, pListNext) / 1, 1, {0, 0, 0}, kPointer, Label::Own, 10, (uint32_t)sizeof(UNIT), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"ptRoomNext", RP_OFF(R10, ptRoomNext), RP_SIZE(R10, ptRoomNext) / 1, 1, {0, 0, 0}, kPointer, Label::Unit, 10, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pMsgFirst", RP_OFF(R10, pMsgFirst), RP_SIZE(R10, pMsgFirst) / 1, 1, {0, 0, 0}, kPointer, Label::Own, 44, (uint32_t)sizeof(D2SUnitMsgStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pMsgLast", RP_OFF(R10, pMsgLast), RP_SIZE(R10, pMsgLast) / 1, 1, {0, 0, 0}, kPointer, Label::Link, 44, (uint32_t)sizeof(D2SUnitMsgStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
 };
 #if defined(_WIN32) && defined(__i386__)
-static_assert(sizeof(R10) == 244, "D2UnitStrc: the i686 layout moved; regenerate the replay schema");
+static_assert(sizeof(R10) == 244, "UNIT: the i686 layout moved; regenerate the replay schema");
 #endif
 
 using R11 = D2GameNpcControlStrc;
@@ -420,33 +420,33 @@ const F kFields14[] = {
 static_assert(sizeof(R14) == 8, "_FILETIME: the i686 layout moved; regenerate the replay schema");
 #endif
 
-using R15 = D2RoomStrc;
-// 15: D2RoomStrc (i686 128, x86_64 168)
+using R15 = ROOM;
+// 15: ROOM (i686 128, x86_64 168)
 const F kFields15[] = {
     {"ppRoomList", RP_OFF(R15, ppRoomList), RP_SIZE(R15, ppRoomList) / 1, 1, {0, 0, 0}, kPointer, Label::OwnArray, 47, (uint32_t)sizeof(RpPtr0), -1, -1, {1, 0, {{1, (uint8_t)RP_SIZE(R15, nRoomListCount), RP_OFF(R15, nRoomListCount)}, {0, 0, 0}}, 0u}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {1, 0, {{3, 4, 1u}, {0, 0, 0}}, 0u}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"nClientsMax", RP_OFF(R15, nClientsMax), RP_SIZE(R15, nClientsMax) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"nMaxClients", RP_OFF(R15, nMaxClients), RP_SIZE(R15, nMaxClients) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pRoomTiles", RP_OFF(R15, pRoomTiles), RP_SIZE(R15, pRoomTiles) / 1, 1, {0, 0, 0}, kPointer, Label::Link, 48, (uint32_t)sizeof(D2DrlgRoomTilesStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"nIdleTicks", RP_OFF(R15, nIdleTicks), RP_SIZE(R15, nIdleTicks) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"pRoomEx", RP_OFF(R15, pRoomEx), RP_SIZE(R15, pRoomEx) / 1, 1, {0, 0, 0}, kPointer, Label::Backref, 49, (uint32_t)sizeof(D2RoomExStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"pRoomEx", RP_OFF(R15, pRoomEx), RP_SIZE(R15, pRoomEx) / 1, 1, {0, 0, 0}, kPointer, Label::Backref, 49, (uint32_t)sizeof(DRLG_ROOM), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"nCurrentDeathIndex", RP_OFF(R15, nCurrentDeathIndex), RP_SIZE(R15, nCurrentDeathIndex) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pDrlgDelete", RP_OFF(R15, pDrlgDelete), RP_SIZE(R15, pDrlgDelete) / 1, 1, {0, 0, 0}, kPointer, Label::Own, 50, (uint32_t)sizeof(D2DrlgDeleteStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pUnitUpdate", RP_OFF(R15, pUnitUpdate), RP_SIZE(R15, pUnitUpdate) / 1, 1, {0, 0, 0}, kPointer, Label::Unit, 10, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pCollisionGrid", RP_OFF(R15, pCollisionGrid), RP_SIZE(R15, pCollisionGrid) / 1, 1, {0, 0, 0}, kPointer, Label::Own, 51, (uint32_t)sizeof(D2RoomCollisionGridStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"nRoomListCount", RP_OFF(R15, nRoomListCount), RP_SIZE(R15, nRoomListCount) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"nAllies", RP_OFF(R15, nAllies), RP_SIZE(R15, nAllies) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"pDrlgAct", RP_OFF(R15, pDrlgAct), RP_SIZE(R15, pDrlgAct) / 1, 1, {0, 0, 0}, kPointer, Label::Backref, 4, (uint32_t)sizeof(D2DrlgActStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"nPlayerUnits", RP_OFF(R15, nPlayerUnits), RP_SIZE(R15, nPlayerUnits) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"pDrlgAct", RP_OFF(R15, pDrlgAct), RP_SIZE(R15, pDrlgAct) / 1, 1, {0, 0, 0}, kPointer, Label::Backref, 4, (uint32_t)sizeof(ACT), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"dwUnk0x30", RP_OFF(R15, dwUnk0x30), RP_SIZE(R15, dwUnk0x30) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"eFlags", RP_OFF(R15, eFlags), RP_SIZE(R15, eFlags) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"nLastDeadGUIDs", RP_OFF(R15, nLastDeadGUIDs), RP_SIZE(R15, nLastDeadGUIDs) / 4, 4, {4, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"pClients", RP_OFF(R15, pClients), RP_SIZE(R15, pClients) / 1, 1, {0, 0, 0}, kPointer, Label::OwnArray, 52, (uint32_t)sizeof(RpPtr1), -1, -1, {1, 0, {{1, (uint8_t)RP_SIZE(R15, nClientsMax), RP_OFF(R15, nClientsMax)}, {0, 0, 0}}, 0u}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {1, 0, {{1, (uint8_t)RP_SIZE(R15, nClientsCount), RP_OFF(R15, nClientsCount)}, {0, 0, 0}}, 0u}},
-    {"sCoords", RP_OFF(R15, sCoords), RP_SIZE(R15, sCoords) / 1, 1, {0, 0, 0}, kStruct, Label::None, 53, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"phClients", RP_OFF(R15, phClients), RP_SIZE(R15, phClients) / 1, 1, {0, 0, 0}, kPointer, Label::OwnArray, 52, (uint32_t)sizeof(RpPtr1), -1, -1, {1, 0, {{1, (uint8_t)RP_SIZE(R15, nMaxClients), RP_OFF(R15, nMaxClients)}, {0, 0, 0}}, 0u}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {1, 0, {{1, (uint8_t)RP_SIZE(R15, nNumClients), RP_OFF(R15, nNumClients)}, {0, 0, 0}}, 0u}},
+    {"tCoords", RP_OFF(R15, tCoords), RP_SIZE(R15, tCoords) / 1, 1, {0, 0, 0}, kStruct, Label::None, 53, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"sSeed", RP_OFF(R15, sSeed), RP_SIZE(R15, sSeed) / 1, 1, {0, 0, 0}, kStruct, Label::None, 1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pUnitList", RP_OFF(R15, pUnitList), RP_SIZE(R15, pUnitList) / 1, 1, {0, 0, 0}, kPointer, Label::Unit, 10, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"nClientsCount", RP_OFF(R15, nClientsCount), RP_SIZE(R15, nClientsCount) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"pDrlgRoomNext", RP_OFF(R15, pDrlgRoomNext), RP_SIZE(R15, pDrlgRoomNext) / 1, 1, {0, 0, 0}, kPointer, Label::Link, 15, (uint32_t)sizeof(D2RoomStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"nNumClients", RP_OFF(R15, nNumClients), RP_SIZE(R15, nNumClients) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"pDrlgRoomNext", RP_OFF(R15, pDrlgRoomNext), RP_SIZE(R15, pDrlgRoomNext) / 1, 1, {0, 0, 0}, kPointer, Label::Link, 15, (uint32_t)sizeof(ROOM), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
 };
 #if defined(_WIN32) && defined(__i386__)
-static_assert(sizeof(R15) == 128, "D2RoomStrc: the i686 layout moved; regenerate the replay schema");
+static_assert(sizeof(R15) == 128, "ROOM: the i686 layout moved; regenerate the replay schema");
 #endif
 
 using R16 = D2ClientVisibilityBufferStrc;
@@ -574,7 +574,7 @@ const F kFields23[] = {
     {"pRoomCoordList", RP_OFF(R23, pRoomCoordList), RP_SIZE(R23, pRoomCoordList) / 1, 1, {0, 0, 0}, kPointer, Label::Ref, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"nFlags", RP_OFF(R23, nFlags), RP_SIZE(R23, nFlags) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pTileLibraryEntry", RP_OFF(R23, pTileLibraryEntry), RP_SIZE(R23, pTileLibraryEntry) / 1, 1, {0, 0, 0}, kPointer, Label::Asset, -1, 0, -1, 1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"nTileType", RP_OFF(R23, nTileType), RP_SIZE(R23, nTileType) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"eTileType", RP_OFF(R23, eTileType), RP_SIZE(R23, eTileType) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pNext", RP_OFF(R23, pNext), RP_SIZE(R23, pNext) / 1, 1, {0, 0, 0}, kPointer, Label::Link, 23, (uint32_t)sizeof(D2DrlgTileDataStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"nTransitionFlags", RP_OFF(R23, nTransitionFlags), RP_SIZE(R23, nTransitionFlags) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"nCurrentAlpha", RP_OFF(R23, nCurrentAlpha), RP_SIZE(R23, nCurrentAlpha) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
@@ -587,8 +587,8 @@ const F kFields23[] = {
 static_assert(sizeof(R23) == 48, "D2DrlgTileDataStrc: the i686 layout moved; regenerate the replay schema");
 #endif
 
-using R24 = D2DrlgStrc;
-// 24: D2DrlgStrc (i686 1164, x86_64 2032)
+using R24 = DRLG;
+// 24: DRLG (i686 1164, x86_64 2032)
 const F kFields24[] = {
     {"nSeed", RP_OFF(R24, nSeed), RP_SIZE(R24, nSeed) / 1, 1, {0, 0, 0}, kStruct, Label::None, 1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"nRoomDataGeneration", RP_OFF(R24, nRoomDataGeneration), RP_SIZE(R24, nRoomDataGeneration) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
@@ -609,18 +609,18 @@ const F kFields24[] = {
     {"pActivationIterator", RP_OFF(R24, pActivationIterator), RP_SIZE(R24, pActivationIterator) / 1, 1, {0, 0, 0}, kPointer, Label::Ref, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pDS1MemPool", RP_OFF(R24, pDS1MemPool), RP_SIZE(R24, pDS1MemPool) / 1, 1, {0, 0, 0}, kSkip, Label::Infra, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"nRoomDataFreeGeneration", RP_OFF(R24, nRoomDataFreeGeneration), RP_SIZE(R24, nRoomDataFreeGeneration) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"pAct", RP_OFF(R24, pAct), RP_SIZE(R24, pAct) / 1, 1, {0, 0, 0}, kPointer, Label::Backref, 4, (uint32_t)sizeof(D2DrlgActStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"pAct", RP_OFF(R24, pAct), RP_SIZE(R24, pAct) / 1, 1, {0, 0, 0}, kPointer, Label::Backref, 4, (uint32_t)sizeof(ACT), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"dwStartSeed", RP_OFF(R24, dwStartSeed), RP_SIZE(R24, dwStartSeed) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"bJungleInterlink", RP_OFF(R24, bJungleInterlink), RP_SIZE(R24, bJungleInterlink) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pMemoryPool", RP_OFF(R24, pMemoryPool), RP_SIZE(R24, pMemoryPool) / 1, 1, {0, 0, 0}, kSkip, Label::Infra, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"pLevel", RP_OFF(R24, pLevel), RP_SIZE(R24, pLevel) / 1, 1, {0, 0, 0}, kPointer, Label::Own, 56, (uint32_t)sizeof(D2DrlgLevelStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"pLevel", RP_OFF(R24, pLevel), RP_SIZE(R24, pLevel) / 1, 1, {0, 0, 0}, kPointer, Label::Own, 56, (uint32_t)sizeof(DRLG_LEVEL), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"nActNo", RP_OFF(R24, nActNo), RP_SIZE(R24, nActNo) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"_pad481", RP_OFF(R24, _pad481), RP_SIZE(R24, _pad481) / 3, 3, {3, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"nBossTombLevel", RP_OFF(R24, nBossTombLevel), RP_SIZE(R24, nBossTombLevel) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pfTownAutoMap", RP_OFF(R24, pfTownAutoMap), RP_SIZE(R24, pfTownAutoMap) / 1, 1, {0, 0, 0}, kFunc, Label::Func, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
 };
 #if defined(_WIN32) && defined(__i386__)
-static_assert(sizeof(R24) == 1164, "D2DrlgStrc: the i686 layout moved; regenerate the replay schema");
+static_assert(sizeof(R24) == 1164, "DRLG: the i686 layout moved; regenerate the replay schema");
 #endif
 
 using R25 = D2InactiveItemRecordStrc;
@@ -765,11 +765,11 @@ const F kFields32[] = {
     {"sQuestGUID", RP_OFF(R32, sQuestGUID), RP_SIZE(R32, sQuestGUID) / 1, 1, {0, 0, 0}, kStruct, Label::None, 62, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"sStateFunctions", RP_OFF(R32, sStateFunctions), RP_SIZE(R32, sStateFunctions) / 1, 1, {0, 0, 0}, kStruct, Label::None, 63, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pNpcMessages", RP_OFF(R32, pNpcMessages), RP_SIZE(R32, pNpcMessages) / 1, 1, {0, 0, 0}, kPointer, Label::Asset, -1, 0, -1, 2, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"nQuestIdReal", RP_OFF(R32, nQuestIdReal), RP_SIZE(R32, nQuestIdReal) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"eFilter", RP_OFF(R32, eFilter), RP_SIZE(R32, eFilter) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"nSubQuestId", RP_OFF(R32, nSubQuestId), RP_SIZE(R32, nSubQuestId) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"fpStatusFilter", RP_OFF(R32, fpStatusFilter), RP_SIZE(R32, fpStatusFilter) / 1, 1, {0, 0, 0}, kFunc, Label::Func, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"fpActiveFilter", RP_OFF(R32, fpActiveFilter), RP_SIZE(R32, fpActiveFilter) / 1, 1, {0, 0, 0}, kFunc, Label::Func, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"fpSequenceFilter", RP_OFF(R32, fpSequenceFilter), RP_SIZE(R32, fpSequenceFilter) / 1, 1, {0, 0, 0}, kFunc, Label::Func, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"pStatusFilter", RP_OFF(R32, pStatusFilter), RP_SIZE(R32, pStatusFilter) / 1, 1, {0, 0, 0}, kFunc, Label::Func, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"pActiveFilter", RP_OFF(R32, pActiveFilter), RP_SIZE(R32, pActiveFilter) / 1, 1, {0, 0, 0}, kFunc, Label::Func, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"pSequence", RP_OFF(R32, pSequence), RP_SIZE(R32, pSequence) / 1, 1, {0, 0, 0}, kFunc, Label::Func, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pPrev", RP_OFF(R32, pPrev), RP_SIZE(R32, pPrev) / 1, 1, {0, 0, 0}, kPointer, Label::Link, 32, (uint32_t)sizeof(D2QuestDataStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
 };
 #if defined(_WIN32) && defined(__i386__)
@@ -779,10 +779,10 @@ static_assert(sizeof(R32) == 248, "D2QuestDataStrc: the i686 layout moved; regen
 using R33 = D2BitBufferStrc;
 // 33: D2BitBufferStrc (i686 20, x86_64 24)
 const F kFields33[] = {
-    {"pBuffer", RP_OFF(R33, pBuffer), RP_SIZE(R33, pBuffer) / 1, 1, {0, 0, 0}, kPointer, Label::OwnArray, -1, (uint32_t)sizeof(uint8_t), -1, -1, {1, 0, {{1, (uint8_t)RP_SIZE(R33, nBitsInBuffer), RP_OFF(R33, nBitsInBuffer)}, {0, 0, 0}}, 8u}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"nBitsInBuffer", RP_OFF(R33, nBitsInBuffer), RP_SIZE(R33, nBitsInBuffer) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"nCurrentPos", RP_OFF(R33, nCurrentPos), RP_SIZE(R33, nCurrentPos) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"nBitsAtPos", RP_OFF(R33, nBitsAtPos), RP_SIZE(R33, nBitsAtPos) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"pBuffer", RP_OFF(R33, pBuffer), RP_SIZE(R33, pBuffer) / 1, 1, {0, 0, 0}, kPointer, Label::OwnArray, -1, (uint32_t)sizeof(uint8_t), -1, -1, {1, 0, {{1, (uint8_t)RP_SIZE(R33, nBitLength), RP_OFF(R33, nBitLength)}, {0, 0, 0}}, 8u}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"nBitLength", RP_OFF(R33, nBitLength), RP_SIZE(R33, nBitLength) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"nCurByte", RP_OFF(R33, nCurByte), RP_SIZE(R33, nCurByte) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"nCurBit", RP_OFF(R33, nCurBit), RP_SIZE(R33, nCurBit) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"bEnd", RP_OFF(R33, bEnd), RP_SIZE(R33, bEnd) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
 };
 #if defined(_WIN32) && defined(__i386__)
@@ -820,7 +820,7 @@ static_assert(sizeof(R35) == 4, "uD2UnitMode: the i686 layout moved; regenerate 
 using R36 = D2UnitDataUnion;
 // 36: D2UnitDataUnion (i686 4, x86_64 8)
 const F kFields36[] = {
-    {"pUnitDataPlayer", RP_OFF(R36, pUnitDataPlayer), RP_SIZE(R36, pUnitDataPlayer) / 1, 1, {0, 0, 0}, kPointer, Label::Own, 64, (uint32_t)sizeof(D2UnitDataPlayerStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"ptPlrInfo", RP_OFF(R36, ptPlrInfo), RP_SIZE(R36, ptPlrInfo) / 1, 1, {0, 0, 0}, kPointer, Label::Own, 64, (uint32_t)sizeof(D2UnitDataPlayerStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pUnitDataMonster", RP_OFF(R36, pUnitDataMonster), RP_SIZE(R36, pUnitDataMonster) / 1, 1, {0, 0, 0}, kPointer, Label::Own, 65, (uint32_t)sizeof(D2UnitDataMonsterStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pUnitDataObject", RP_OFF(R36, pUnitDataObject), RP_SIZE(R36, pUnitDataObject) / 1, 1, {0, 0, 0}, kPointer, Label::Own, 66, (uint32_t)sizeof(D2UnitDataObjectStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pUnitDataMissile", RP_OFF(R36, pUnitDataMissile), RP_SIZE(R36, pUnitDataMissile) / 1, 1, {0, 0, 0}, kPointer, Label::Own, 67, (uint32_t)sizeof(D2UnitDataMissileStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
@@ -971,7 +971,7 @@ static_assert(sizeof(R46) == 12, "D2UnitPartyControlSub: the i686 layout moved; 
 using R47 = RpPtr0;
 // 47: RpPtr0 (i686 4, x86_64 8)
 const F kFields47[] = {
-    {"p", RP_OFF(R47, p), RP_SIZE(R47, p) / 1, 1, {0, 0, 0}, kPointer, Label::Link, 15, (uint32_t)sizeof(D2RoomStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"p", RP_OFF(R47, p), RP_SIZE(R47, p) / 1, 1, {0, 0, 0}, kPointer, Label::Link, 15, (uint32_t)sizeof(ROOM), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
 };
 #if defined(_WIN32) && defined(__i386__)
 static_assert(sizeof(R47) == 4, "RpPtr0: the i686 layout moved; regenerate the replay schema");
@@ -991,20 +991,20 @@ const F kFields48[] = {
 static_assert(sizeof(R48) == 24, "D2DrlgRoomTilesStrc: the i686 layout moved; regenerate the replay schema");
 #endif
 
-using R49 = D2RoomExStrc;
-// 49: D2RoomExStrc (i686 236, x86_64 412)
+using R49 = DRLG_ROOM;
+// 49: DRLG_ROOM (i686 236, x86_64 412)
 const F kFields49[] = {
     {"pOrth", RP_OFF(R49, pOrth), RP_SIZE(R49, pOrth) / 1, 1, {0, 0, 0}, kPointer, Label::Own, 84, (uint32_t)sizeof(D2DrlgOrthStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"nSeed", RP_OFF(R49, nSeed), RP_SIZE(R49, nSeed) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"ppDrlgRoomsExNear", RP_OFF(R49, ppDrlgRoomsExNear), RP_SIZE(R49, ppDrlgRoomsExNear) / 1, 1, {0, 0, 0}, kPointer, Label::OwnArray, 85, (uint32_t)sizeof(RpPtr2), -1, -1, {1, 0, {{1, (uint8_t)RP_SIZE(R49, nDrlgRoomsExNearCount), RP_OFF(R49, nDrlgRoomsExNearCount)}, {0, 0, 0}}, 0u}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"pptVisibleRooms", RP_OFF(R49, pptVisibleRooms), RP_SIZE(R49, pptVisibleRooms) / 1, 1, {0, 0, 0}, kPointer, Label::OwnArray, 85, (uint32_t)sizeof(RpPtr2), -1, -1, {1, 0, {{1, (uint8_t)RP_SIZE(R49, nDrlgRoomsExNearCount), RP_OFF(R49, nDrlgRoomsExNearCount)}, {0, 0, 0}}, 0u}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"awRoomsInList", RP_OFF(R49, awRoomsInList), RP_SIZE(R49, awRoomsInList) / 4, 4, {4, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"sSeed", RP_OFF(R49, sSeed), RP_SIZE(R49, sSeed) / 1, 1, {0, 0, 0}, kStruct, Label::None, 1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"pStatusNext", RP_OFF(R49, pStatusNext), RP_SIZE(R49, pStatusNext) / 1, 1, {0, 0, 0}, kPointer, Label::Link, 49, (uint32_t)sizeof(D2RoomExStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"pStatusNext", RP_OFF(R49, pStatusNext), RP_SIZE(R49, pStatusNext) / 1, 1, {0, 0, 0}, kPointer, Label::Link, 49, (uint32_t)sizeof(DRLG_ROOM), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pRoomExData", RP_OFF(R49, pRoomExData), RP_SIZE(R49, pRoomExData) / 1, 1, {0, 0, 0}, kUnion, Label::None, 86, 0, 6, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"pRoomExNext", RP_OFF(R49, pRoomExNext), RP_SIZE(R49, pRoomExNext) / 1, 1, {0, 0, 0}, kPointer, Label::Link, 49, (uint32_t)sizeof(D2RoomExStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"pRoomExNext", RP_OFF(R49, pRoomExNext), RP_SIZE(R49, pRoomExNext) / 1, 1, {0, 0, 0}, kPointer, Label::Link, 49, (uint32_t)sizeof(DRLG_ROOM), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"eRoomExFlags", RP_OFF(R49, eRoomExFlags), RP_SIZE(R49, eRoomExFlags) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"nDrlgRoomsExNearCount", RP_OFF(R49, nDrlgRoomsExNearCount), RP_SIZE(R49, nDrlgRoomsExNearCount) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"pRoom", RP_OFF(R49, pRoom), RP_SIZE(R49, pRoom) / 1, 1, {0, 0, 0}, kPointer, Label::Link, 15, (uint32_t)sizeof(D2RoomStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"pRoom", RP_OFF(R49, pRoom), RP_SIZE(R49, pRoom) / 1, 1, {0, 0, 0}, kPointer, Label::Link, 15, (uint32_t)sizeof(ROOM), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"sCoords", RP_OFF(R49, sCoords), RP_SIZE(R49, sCoords) / 1, 1, {0, 0, 0}, kStruct, Label::None, 87, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"fRoomStatus", RP_OFF(R49, fRoomStatus), RP_SIZE(R49, fRoomStatus) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"field_0x45", RP_OFF(R49, field_0x45), RP_SIZE(R49, field_0x45) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
@@ -1013,16 +1013,16 @@ const F kFields49[] = {
     {"nPresetType", RP_OFF(R49, nPresetType), RP_SIZE(R49, nPresetType) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pRoomTileNodes", RP_OFF(R49, pRoomTileNodes), RP_SIZE(R49, pRoomTileNodes) / 1, 1, {0, 0, 0}, kPointer, Label::Own, 88, (uint32_t)sizeof(D2DrlgRoomExRoomTileNodeStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"nDT1Mask", RP_OFF(R49, nDT1Mask), RP_SIZE(R49, nDT1Mask) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"pRoomTiles", RP_OFF(R49, pRoomTiles), RP_SIZE(R49, pRoomTiles) / 1, 1, {0, 0, 0}, kPointer, Label::Own, 89, (uint32_t)sizeof(D2DrlgTileGridStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"pLevel", RP_OFF(R49, pLevel), RP_SIZE(R49, pLevel) / 1, 1, {0, 0, 0}, kPointer, Label::Backref, 56, (uint32_t)sizeof(D2DrlgLevelStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"ptDrlgTiles", RP_OFF(R49, ptDrlgTiles), RP_SIZE(R49, ptDrlgTiles) / 1, 1, {0, 0, 0}, kPointer, Label::Own, 89, (uint32_t)sizeof(D2DrlgTileGridStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"ptDrlgLevel", RP_OFF(R49, ptDrlgLevel), RP_SIZE(R49, ptDrlgLevel) / 1, 1, {0, 0, 0}, kPointer, Label::Backref, 56, (uint32_t)sizeof(DRLG_LEVEL), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pPresetUnit", RP_OFF(R49, pPresetUnit), RP_SIZE(R49, pPresetUnit) / 1, 1, {0, 0, 0}, kPointer, Label::Own, 90, (uint32_t)sizeof(D2PresetUnitStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"dwOtherFlags", RP_OFF(R49, dwOtherFlags), RP_SIZE(R49, dwOtherFlags) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pDrlgCoordList", RP_OFF(R49, pDrlgCoordList), RP_SIZE(R49, pDrlgCoordList) / 1, 1, {0, 0, 0}, kPointer, Label::Own, 91, (uint32_t)sizeof(D2DrlgCoordListStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"apTiles", RP_OFF(R49, apTiles), RP_SIZE(R49, apTiles) / 32, 32, {32, 0, 0}, kSkip, Label::Infra, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"pStatusPrev", RP_OFF(R49, pStatusPrev), RP_SIZE(R49, pStatusPrev) / 1, 1, {0, 0, 0}, kPointer, Label::Link, 49, (uint32_t)sizeof(D2RoomExStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"pStatusPrev", RP_OFF(R49, pStatusPrev), RP_SIZE(R49, pStatusPrev) / 1, 1, {0, 0, 0}, kPointer, Label::Link, 49, (uint32_t)sizeof(DRLG_ROOM), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
 };
 #if defined(_WIN32) && defined(__i386__)
-static_assert(sizeof(R49) == 236, "D2RoomExStrc: the i686 layout moved; regenerate the replay schema");
+static_assert(sizeof(R49) == 236, "DRLG_ROOM: the i686 layout moved; regenerate the replay schema");
 #endif
 
 using R50 = D2DrlgDeleteStrc;
@@ -1039,8 +1039,8 @@ static_assert(sizeof(R50) == 12, "D2DrlgDeleteStrc: the i686 layout moved; regen
 using R51 = D2RoomCollisionGridStrc;
 // 51: D2RoomCollisionGridStrc (i686 38, x86_64 42)
 const F kFields51[] = {
-    {"sCoords", RP_OFF(R51, sCoords), RP_SIZE(R51, sCoords) / 1, 1, {0, 0, 0}, kStruct, Label::None, 53, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"pMapStart", RP_OFF(R51, pMapStart), RP_SIZE(R51, pMapStart) / 1, 1, {0, 0, 0}, kPointer, Label::OwnArray, -1, (uint32_t)sizeof(*(((R51 *)nullptr)->pMapStart)), -1, -1, {2, 0, {{1, (uint8_t)RP_SIZE(R51, sCoords.dwXSize), RP_OFF(R51, sCoords.dwXSize)}, {1, (uint8_t)RP_SIZE(R51, sCoords.dwYSize), RP_OFF(R51, sCoords.dwYSize)}}, 0u}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"tCoords", RP_OFF(R51, tCoords), RP_SIZE(R51, tCoords) / 1, 1, {0, 0, 0}, kStruct, Label::None, 53, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"pMapStart", RP_OFF(R51, pMapStart), RP_SIZE(R51, pMapStart) / 1, 1, {0, 0, 0}, kPointer, Label::OwnArray, -1, (uint32_t)sizeof(*(((R51 *)nullptr)->pMapStart)), -1, -1, {2, 0, {{1, (uint8_t)RP_SIZE(R51, tCoords.nSizeGameX), RP_OFF(R51, tCoords.nSizeGameX)}, {1, (uint8_t)RP_SIZE(R51, tCoords.nSizeGameY), RP_OFF(R51, tCoords.nSizeGameY)}}, 0u}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"aMap", RP_OFF(R51, aMap), RP_SIZE(R51, aMap) / 1, 1, {1, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
 };
 #if defined(_WIN32) && defined(__i386__)
@@ -1059,10 +1059,10 @@ static_assert(sizeof(R52) == 4, "RpPtr1: the i686 layout moved; regenerate the r
 using R53 = D2DrlgRoomCoordsStrc;
 // 53: D2DrlgRoomCoordsStrc (i686 32, x86_64 32)
 const F kFields53[] = {
-    {"dwXStart", RP_OFF(R53, dwXStart), RP_SIZE(R53, dwXStart) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"dwYStart", RP_OFF(R53, dwYStart), RP_SIZE(R53, dwYStart) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"dwXSize", RP_OFF(R53, dwXSize), RP_SIZE(R53, dwXSize) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"dwYSize", RP_OFF(R53, dwYSize), RP_SIZE(R53, dwYSize) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"nBackCornerGameX", RP_OFF(R53, nBackCornerGameX), RP_SIZE(R53, nBackCornerGameX) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"nBackCornerGameY", RP_OFF(R53, nBackCornerGameY), RP_SIZE(R53, nBackCornerGameY) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"nSizeGameX", RP_OFF(R53, nSizeGameX), RP_SIZE(R53, nSizeGameX) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"nSizeGameY", RP_OFF(R53, nSizeGameY), RP_SIZE(R53, nSizeGameY) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"sTileRect", RP_OFF(R53, sTileRect), RP_SIZE(R53, sTileRect) / 1, 1, {0, 0, 0}, kStruct, Label::None, 92, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
 };
 #if defined(_WIN32) && defined(__i386__)
@@ -1084,7 +1084,7 @@ static_assert(sizeof(R54) == 9, "D2ClientVisibilityEntryStrc: the i686 layout mo
 using R55 = D2DrlgActWarpsInfoStrc;
 // 55: D2DrlgActWarpsInfoStrc (i686 72, x86_64 76)
 const F kFields55[] = {
-    {"nLevelId", RP_OFF(R55, nLevelId), RP_SIZE(R55, nLevelId) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"eLevelId", RP_OFF(R55, eLevelId), RP_SIZE(R55, eLevelId) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"nTargetArea", RP_OFF(R55, nTargetArea), RP_SIZE(R55, nTargetArea) / 8, 8, {8, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"nWarpId", RP_OFF(R55, nWarpId), RP_SIZE(R55, nWarpId) / 8, 8, {8, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pNext", RP_OFF(R55, pNext), RP_SIZE(R55, pNext) / 1, 1, {0, 0, 0}, kPointer, Label::Link, 55, (uint32_t)sizeof(D2DrlgActWarpsInfoStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
@@ -1093,27 +1093,27 @@ const F kFields55[] = {
 static_assert(sizeof(R55) == 72, "D2DrlgActWarpsInfoStrc: the i686 layout moved; regenerate the replay schema");
 #endif
 
-using R56 = D2DrlgLevelStrc;
-// 56: D2DrlgLevelStrc (i686 560, x86_64 592)
+using R56 = DRLG_LEVEL;
+// 56: DRLG_LEVEL (i686 560, x86_64 592)
 const F kFields56[] = {
     {"eDrlgType", RP_OFF(R56, eDrlgType), RP_SIZE(R56, eDrlgType) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"dwFlags", RP_OFF(R56, dwFlags), RP_SIZE(R56, dwFlags) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"nRoomExCount", RP_OFF(R56, nRoomExCount), RP_SIZE(R56, nRoomExCount) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"nActiveCount", RP_OFF(R56, nActiveCount), RP_SIZE(R56, nActiveCount) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"pRoomExFirst", RP_OFF(R56, pRoomExFirst), RP_SIZE(R56, pRoomExFirst) / 1, 1, {0, 0, 0}, kPointer, Label::Own, 49, (uint32_t)sizeof(D2RoomExStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"ptRoomFirst", RP_OFF(R56, ptRoomFirst), RP_SIZE(R56, ptRoomFirst) / 1, 1, {0, 0, 0}, kPointer, Label::Own, 49, (uint32_t)sizeof(DRLG_ROOM), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pDrlgLevelData", RP_OFF(R56, pDrlgLevelData), RP_SIZE(R56, pDrlgLevelData) / 1, 1, {0, 0, 0}, kUnion, Label::None, 93, 0, 7, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"nUnknown_018", RP_OFF(R56, nUnknown_018), RP_SIZE(R56, nUnknown_018) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"sCoordinatesAndSize", RP_OFF(R56, sCoordinatesAndSize), RP_SIZE(R56, sCoordinatesAndSize) / 1, 1, {0, 0, 0}, kStruct, Label::None, 87, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"aSpawnPoints", RP_OFF(R56, aSpawnPoints), RP_SIZE(R56, aSpawnPoints) / 32, 32, {32, 0, 0}, kStruct, Label::None, 94, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"pLevelNext", RP_OFF(R56, pLevelNext), RP_SIZE(R56, pLevelNext) / 1, 1, {0, 0, 0}, kPointer, Label::Link, 56, (uint32_t)sizeof(D2DrlgLevelStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"pLevelNext", RP_OFF(R56, pLevelNext), RP_SIZE(R56, pLevelNext) / 1, 1, {0, 0, 0}, kPointer, Label::Link, 56, (uint32_t)sizeof(DRLG_LEVEL), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pDrlgMapFirst", RP_OFF(R56, pDrlgMapFirst), RP_SIZE(R56, pDrlgMapFirst) / 1, 1, {0, 0, 0}, kPointer, Label::Own, 95, (uint32_t)sizeof(D2DrlgMapStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"pDrlg", RP_OFF(R56, pDrlg), RP_SIZE(R56, pDrlg) / 1, 1, {0, 0, 0}, kPointer, Label::Backref, 24, (uint32_t)sizeof(D2DrlgStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"ptDrlg", RP_OFF(R56, ptDrlg), RP_SIZE(R56, ptDrlg) / 1, 1, {0, 0, 0}, kPointer, Label::Backref, 24, (uint32_t)sizeof(DRLG), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"nSpecialPresetCellCount", RP_OFF(R56, nSpecialPresetCellCount), RP_SIZE(R56, nSpecialPresetCellCount) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"pAutomapEx", RP_OFF(R56, pAutomapEx), RP_SIZE(R56, pAutomapEx) / 1, 1, {0, 0, 0}, kSkip, Label::Undefined, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"pnJungleDefs", RP_OFF(R56, pnJungleDefs), RP_SIZE(R56, pnJungleDefs) / 1, 1, {0, 0, 0}, kSkip, Label::Undefined, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"nLevelType", RP_OFF(R56, nLevelType), RP_SIZE(R56, nLevelType) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"sSeed", RP_OFF(R56, sSeed), RP_SIZE(R56, sSeed) / 1, 1, {0, 0, 0}, kStruct, Label::None, 1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pLevelLinkNodeFirst", RP_OFF(R56, pLevelLinkNodeFirst), RP_SIZE(R56, pLevelLinkNodeFirst) / 1, 1, {0, 0, 0}, kPointer, Label::Own, 96, (uint32_t)sizeof(D2DrlgLevelLinkNodeStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"eD2LevelId", RP_OFF(R56, eD2LevelId), RP_SIZE(R56, eD2LevelId) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"eLevelId", RP_OFF(R56, eLevelId), RP_SIZE(R56, eLevelId) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"dwInactiveFrames", RP_OFF(R56, dwInactiveFrames), RP_SIZE(R56, dwInactiveFrames) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"nSpawnPointCount", RP_OFF(R56, nSpawnPointCount), RP_SIZE(R56, nSpawnPointCount) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"nLastRoomExCoordsIndex", RP_OFF(R56, nLastRoomExCoordsIndex), RP_SIZE(R56, nLastRoomExCoordsIndex) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
@@ -1121,7 +1121,7 @@ const F kFields56[] = {
     {"pRoomExStateFlags", RP_OFF(R56, pRoomExStateFlags), RP_SIZE(R56, pRoomExStateFlags) / 1, 1, {0, 0, 0}, kPointer, Label::OwnArray, -1, (uint32_t)sizeof(*(((R56 *)nullptr)->pRoomExStateFlags)), -1, -1, {1, 0, {{1, (uint8_t)RP_SIZE(R56, nRoomExCount), RP_OFF(R56, nRoomExCount)}, {0, 0, 0}}, 0u}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
 };
 #if defined(_WIN32) && defined(__i386__)
-static_assert(sizeof(R56) == 560, "D2DrlgLevelStrc: the i686 layout moved; regenerate the replay schema");
+static_assert(sizeof(R56) == 560, "DRLG_LEVEL: the i686 layout moved; regenerate the replay schema");
 #endif
 
 using R57 = D2MonsterDataMinionList;
@@ -1220,7 +1220,7 @@ static_assert(sizeof(R62) == 132, "D2QuestGUIDStrc: the i686 layout moved; regen
 using R63 = D2QuestDataCallbacksStrc;
 // 63: D2QuestDataCallbacksStrc (i686 60, x86_64 120)
 const F kFields63[] = {
-    {"fpQuestStateHandler", RP_OFF(R63, fpQuestStateHandler), RP_SIZE(R63, fpQuestStateHandler) / 15, 15, {15, 0, 0}, kFunc, Label::Func, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"pCallback", RP_OFF(R63, pCallback), RP_SIZE(R63, pCallback) / 15, 15, {15, 0, 0}, kFunc, Label::Func, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
 };
 #if defined(_WIN32) && defined(__i386__)
 static_assert(sizeof(R63) == 60, "D2QuestDataCallbacksStrc: the i686 layout moved; regenerate the replay schema");
@@ -1241,11 +1241,11 @@ const F kFields64[] = {
     {"nNecroPet", RP_OFF(R64, nNecroPet), RP_SIZE(R64, nNecroPet) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pPets", RP_OFF(R64, pPets), RP_SIZE(R64, pPets) / 1, 1, {0, 0, 0}, kPointer, Label::Own, 134, (uint32_t)sizeof(D2UnitDataPlayerPetsStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"dwUniqueId", RP_OFF(R64, dwUniqueId), RP_SIZE(R64, dwUniqueId) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"bCutscenePending", RP_OFF(R64, bCutscenePending), RP_SIZE(R64, bCutscenePending) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"bBusy", RP_OFF(R64, bBusy), RP_SIZE(R64, bBusy) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"dwTradeState", RP_OFF(R64, dwTradeState), RP_SIZE(R64, dwTradeState) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"nAiState", RP_OFF(R64, nAiState), RP_SIZE(R64, nAiState) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"nAcceptTradeTick", RP_OFF(R64, nAcceptTradeTick), RP_SIZE(R64, nAcceptTradeTick) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"pTradeCopyInventory", RP_OFF(R64, pTradeCopyInventory), RP_SIZE(R64, pTradeCopyInventory) / 1, 1, {0, 0, 0}, kPointer, Label::Own, 135, (uint32_t)sizeof(D2TradeRecordStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"hTrade", RP_OFF(R64, hTrade), RP_SIZE(R64, hTrade) / 1, 1, {0, 0, 0}, kPointer, Label::Own, 135, (uint32_t)sizeof(D2TradeRecordStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pInteractedNPCs", RP_OFF(R64, pInteractedNPCs), RP_SIZE(R64, pInteractedNPCs) / 3, 3, {3, 0, 0}, kPointer, Label::Own, 136, (uint32_t)sizeof(D2UnitDataPlayerInteractedNPCStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"nInteractedNPCsRelated", RP_OFF(R64, nInteractedNPCsRelated), RP_SIZE(R64, nInteractedNPCsRelated) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"eRightSkillId", RP_OFF(R64, eRightSkillId), RP_SIZE(R64, eRightSkillId) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
@@ -1259,7 +1259,7 @@ const F kFields64[] = {
     {"nWeaponGUID", RP_OFF(R64, nWeaponGUID), RP_SIZE(R64, nWeaponGUID) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"eUnknownSkill", RP_OFF(R64, eUnknownSkill), RP_SIZE(R64, eUnknownSkill) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pPartyData", RP_OFF(R64, pPartyData), RP_SIZE(R64, pPartyData) / 1, 1, {0, 0, 0}, kPointer, Label::Own, 137, (uint32_t)sizeof(D2PartyDataStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"pClient", RP_OFF(R64, pClient), RP_SIZE(R64, pClient) / 1, 1, {0, 0, 0}, kPointer, Label::Link, 2, (uint32_t)sizeof(D2ClientStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"pClient", RP_OFF(R64, pClient), RP_SIZE(R64, pClient) / 1, 1, {0, 0, 0}, kPointer, Label::Link, 2, (uint32_t)sizeof(SCLIENT), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"nPosHistoryIndex", RP_OFF(R64, nPosHistoryIndex), RP_SIZE(R64, nPosHistoryIndex) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pad_0xA1", RP_OFF(R64, pad_0xA1), RP_SIZE(R64, pad_0xA1) / 3, 3, {3, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"dwPosHistoryTick", RP_OFF(R64, dwPosHistoryTick), RP_SIZE(R64, dwPosHistoryTick) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
@@ -1393,7 +1393,7 @@ static_assert(sizeof(R68) == 116, "D2UnitDataItemStrc: the i686 layout moved; re
 using R69 = D2StaticPathStrc;
 // 69: D2StaticPathStrc (i686 32, x86_64 40)
 const F kFields69[] = {
-    {"pRoom", RP_OFF(R69, pRoom), RP_SIZE(R69, pRoom) / 1, 1, {0, 0, 0}, kPointer, Label::Backref, 15, (uint32_t)sizeof(D2RoomStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"pRoom", RP_OFF(R69, pRoom), RP_SIZE(R69, pRoom) / 1, 1, {0, 0, 0}, kPointer, Label::Backref, 15, (uint32_t)sizeof(ROOM), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"nScreenX", RP_OFF(R69, nScreenX), RP_SIZE(R69, nScreenX) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"nScreenY", RP_OFF(R69, nScreenY), RP_SIZE(R69, nScreenY) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"nPosX", RP_OFF(R69, nPosX), RP_SIZE(R69, nPosX) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
@@ -1417,23 +1417,23 @@ const F kFields70[] = {
     {"tTargetCoord", RP_OFF(R70, tTargetCoord), RP_SIZE(R70, tTargetCoord) / 1, 1, {0, 0, 0}, kStruct, Label::None, 146, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"tPrevTargetCoord", RP_OFF(R70, tPrevTargetCoord), RP_SIZE(R70, tPrevTargetCoord) / 1, 1, {0, 0, 0}, kStruct, Label::None, 146, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"tSavedTargetCoord", RP_OFF(R70, tSavedTargetCoord), RP_SIZE(R70, tSavedTargetCoord) / 1, 1, {0, 0, 0}, kStruct, Label::None, 146, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"pRoom", RP_OFF(R70, pRoom), RP_SIZE(R70, pRoom) / 1, 1, {0, 0, 0}, kPointer, Label::Backref, 15, (uint32_t)sizeof(D2RoomStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"pRoom", RP_OFF(R70, pRoom), RP_SIZE(R70, pRoom) / 1, 1, {0, 0, 0}, kPointer, Label::Backref, 15, (uint32_t)sizeof(ROOM), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pRoomNext", RP_OFF(R70, pRoomNext), RP_SIZE(R70, pRoomNext) / 1, 1, {0, 0, 0}, kPointer, Label::Ref, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 4, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"nPathPointIndex", RP_OFF(R70, nPathPointIndex), RP_SIZE(R70, nPathPointIndex) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"dwPathPoints", RP_OFF(R70, dwPathPoints), RP_SIZE(R70, dwPathPoints) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pServerPath", RP_OFF(R70, pServerPath), RP_SIZE(R70, pServerPath) / 1, 1, {0, 0, 0}, kSkip, Label::Client, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"pOwner", RP_OFF(R70, pOwner), RP_SIZE(R70, pOwner) / 1, 1, {0, 0, 0}, kPointer, Label::Unit, 10, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"nFlags", RP_OFF(R70, nFlags), RP_SIZE(R70, nFlags) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"hUnit", RP_OFF(R70, hUnit), RP_SIZE(R70, hUnit) / 1, 1, {0, 0, 0}, kPointer, Label::Unit, 10, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"dwFlags", RP_OFF(R70, dwFlags), RP_SIZE(R70, dwFlags) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"nSavedPathPoints", RP_OFF(R70, nSavedPathPoints), RP_SIZE(R70, nSavedPathPoints) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"ePathType", RP_OFF(R70, ePathType), RP_SIZE(R70, ePathType) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"dwPrevPathType", RP_OFF(R70, dwPrevPathType), RP_SIZE(R70, dwPrevPathType) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"eType", RP_OFF(R70, eType), RP_SIZE(R70, eType) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"ePrevType", RP_OFF(R70, ePrevType), RP_SIZE(R70, ePrevType) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"nUnitSize", RP_OFF(R70, nUnitSize), RP_SIZE(R70, nUnitSize) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"nCollisionPattern", RP_OFF(R70, nCollisionPattern), RP_SIZE(R70, nCollisionPattern) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"nCollisionFlag", RP_OFF(R70, nCollisionFlag), RP_SIZE(R70, nCollisionFlag) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"nMoveTestCollisionMask", RP_OFF(R70, nMoveTestCollisionMask), RP_SIZE(R70, nMoveTestCollisionMask) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"eCollisionFlag", RP_OFF(R70, eCollisionFlag), RP_SIZE(R70, eCollisionFlag) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"_pad56", RP_OFF(R70, _pad56), RP_SIZE(R70, _pad56) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"pTargetUnit", RP_OFF(R70, pTargetUnit), RP_SIZE(R70, pTargetUnit) / 1, 1, {0, 0, 0}, kPointer, Label::Unit, 10, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 4, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"hTarget", RP_OFF(R70, hTarget), RP_SIZE(R70, hTarget) / 1, 1, {0, 0, 0}, kPointer, Label::Unit, 10, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 4, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"eTargetType", RP_OFF(R70, eTargetType), RP_SIZE(R70, eTargetType) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"nTargetGUID", RP_OFF(R70, nTargetGUID), RP_SIZE(R70, nTargetGUID) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"nDirection", RP_OFF(R70, nDirection), RP_SIZE(R70, nDirection) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
@@ -1453,7 +1453,7 @@ const F kFields70[] = {
     {"nAcceleration", RP_OFF(R70, nAcceleration), RP_SIZE(R70, nAcceleration) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"nAccelerationCounter", RP_OFF(R70, nAccelerationCounter), RP_SIZE(R70, nAccelerationCounter) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"nDist", RP_OFF(R70, nDist), RP_SIZE(R70, nDist) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"nDistMax", RP_OFF(R70, nDistMax), RP_SIZE(R70, nDistMax) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"bDistMax", RP_OFF(R70, bDistMax), RP_SIZE(R70, bDistMax) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"nIdaStarVariable", RP_OFF(R70, nIdaStarVariable), RP_SIZE(R70, nIdaStarVariable) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"nStepNum", RP_OFF(R70, nStepNum), RP_SIZE(R70, nStepNum) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"nDistance", RP_OFF(R70, nDistance), RP_SIZE(R70, nDistance) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
@@ -1734,7 +1734,7 @@ static_assert(sizeof(R84) == 24, "D2DrlgOrthStrc: the i686 layout moved; regener
 using R85 = RpPtr2;
 // 85: RpPtr2 (i686 4, x86_64 8)
 const F kFields85[] = {
-    {"p", RP_OFF(R85, p), RP_SIZE(R85, p) / 1, 1, {0, 0, 0}, kPointer, Label::Link, 49, (uint32_t)sizeof(D2RoomExStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"p", RP_OFF(R85, p), RP_SIZE(R85, p) / 1, 1, {0, 0, 0}, kPointer, Label::Link, 49, (uint32_t)sizeof(DRLG_ROOM), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
 };
 #if defined(_WIN32) && defined(__i386__)
 static_assert(sizeof(R85) == 4, "RpPtr2: the i686 layout moved; regenerate the replay schema");
@@ -1754,7 +1754,8 @@ using R87 = D2DrlgCoordsStrc;
 // 87: D2DrlgCoordsStrc (i686 16, x86_64 16)
 const F kFields87[] = {
     {"WorldPosition", RP_OFF(R87, WorldPosition), RP_SIZE(R87, WorldPosition) / 1, 1, {0, 0, 0}, kStruct, Label::None, 60, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"WorldSize", RP_OFF(R87, WorldSize), RP_SIZE(R87, WorldSize) / 1, 1, {0, 0, 0}, kStruct, Label::None, 60, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"nSizeTileX", RP_OFF(R87, nSizeTileX), RP_SIZE(R87, nSizeTileX) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"nSizeTileY", RP_OFF(R87, nSizeTileY), RP_SIZE(R87, nSizeTileY) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
 };
 #if defined(_WIN32) && defined(__i386__)
 static_assert(sizeof(R87) == 16, "D2DrlgCoordsStrc: the i686 layout moved; regenerate the replay schema");
@@ -1857,7 +1858,7 @@ const F kFields95[] = {
     {"nNumber", RP_OFF(R95, nNumber), RP_SIZE(R95, nNumber) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"nRandomMapFileSelector", RP_OFF(R95, nRandomMapFileSelector), RP_SIZE(R95, nRandomMapFileSelector) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pTxtLevelPrest", RP_OFF(R95, pTxtLevelPrest), RP_SIZE(R95, pTxtLevelPrest) / 1, 1, {0, 0, 0}, kPointer, Label::Txt, -1, 0, -1, 5, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"pDrlgFile", RP_OFF(R95, pDrlgFile), RP_SIZE(R95, pDrlgFile) / 1, 1, {0, 0, 0}, kPointer, Label::Asset, -1, 0, -1, 3, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"ptFile", RP_OFF(R95, ptFile), RP_SIZE(R95, ptFile) / 1, 1, {0, 0, 0}, kPointer, Label::Asset, -1, 0, -1, 3, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"nRealOffsetX", RP_OFF(R95, nRealOffsetX), RP_SIZE(R95, nRealOffsetX) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"nRealOffsetY", RP_OFF(R95, nRealOffsetY), RP_SIZE(R95, nRealOffsetY) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"nSizeX", RP_OFF(R95, nSizeX), RP_SIZE(R95, nSizeX) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
@@ -2796,8 +2797,8 @@ static_assert(sizeof(R134) == 4, "D2UnitDataPlayerPetsStrc: the i686 layout move
 using R135 = D2TradeRecordStrc;
 // 135: D2TradeRecordStrc (i686 24, x86_64 40)
 const F kFields135[] = {
-    {"nSaveSize", RP_OFF(R135, nSaveSize), RP_SIZE(R135, nSaveSize) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"pSaveBuffer", RP_OFF(R135, pSaveBuffer), RP_SIZE(R135, pSaveBuffer) / 1, 1, {0, 0, 0}, kPointer, Label::OwnArray, -1, (uint32_t)sizeof(uint8_t), -1, -1, {1, 0, {{1, (uint8_t)RP_SIZE(R135, nSaveSize), RP_OFF(R135, nSaveSize)}, {0, 0, 0}}, 0u}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {1, 0, {{0, 0, 8192u}, {0, 0, 0}}, 0u}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"nSaveLen", RP_OFF(R135, nSaveLen), RP_SIZE(R135, nSaveLen) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"pSaveBuffer", RP_OFF(R135, pSaveBuffer), RP_SIZE(R135, pSaveBuffer) / 1, 1, {0, 0, 0}, kPointer, Label::OwnArray, -1, (uint32_t)sizeof(uint8_t), -1, -1, {1, 0, {{1, (uint8_t)RP_SIZE(R135, nSaveLen), RP_OFF(R135, nSaveLen)}, {0, 0, 0}}, 0u}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {1, 0, {{0, 0, 8192u}, {0, 0, 0}}, 0u}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pUidPairList", RP_OFF(R135, pUidPairList), RP_SIZE(R135, pUidPairList) / 1, 1, {0, 0, 0}, kPointer, Label::Own, 178, (uint32_t)sizeof(D2TradeItemUidPairStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"nGoldOffered", RP_OFF(R135, nGoldOffered), RP_SIZE(R135, nGoldOffered) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"nGold", RP_OFF(R135, nGold), RP_SIZE(R135, nGold) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
@@ -3189,8 +3190,8 @@ static_assert(sizeof(R165) == 28, "D2NpcTradeStateStrc: the i686 layout moved; r
 using R166 = D2DrlgOrthLinkUnion;
 // 166: D2DrlgOrthLinkUnion (i686 4, x86_64 8)
 const F kFields166[] = {
-    {"pRoomEx", RP_OFF(R166, pRoomEx), RP_SIZE(R166, pRoomEx) / 1, 1, {0, 0, 0}, kPointer, Label::Link, 49, (uint32_t)sizeof(D2RoomExStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"pLevel", RP_OFF(R166, pLevel), RP_SIZE(R166, pLevel) / 1, 1, {0, 0, 0}, kPointer, Label::Link, 56, (uint32_t)sizeof(D2DrlgLevelStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"pRoomEx", RP_OFF(R166, pRoomEx), RP_SIZE(R166, pRoomEx) / 1, 1, {0, 0, 0}, kPointer, Label::Link, 49, (uint32_t)sizeof(DRLG_ROOM), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"pLevel", RP_OFF(R166, pLevel), RP_SIZE(R166, pLevel) / 1, 1, {0, 0, 0}, kPointer, Label::Link, 56, (uint32_t)sizeof(DRLG_LEVEL), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
 };
 #if defined(_WIN32) && defined(__i386__)
 static_assert(sizeof(R166) == 4, "D2DrlgOrthLinkUnion: the i686 layout moved; regenerate the replay schema");
@@ -3408,7 +3409,7 @@ using R177 = D2PetListStrc;
 // 177: D2PetListStrc (i686 12, x86_64 16)
 const F kFields177[] = {
     {"pPets", RP_OFF(R177, pPets), RP_SIZE(R177, pPets) / 1, 1, {0, 0, 0}, kPointer, Label::Own, 188, (uint32_t)sizeof(D2PetStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"nPets2", RP_OFF(R177, nPets2), RP_SIZE(R177, nPets2) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"nCurrent", RP_OFF(R177, nCurrent), RP_SIZE(R177, nCurrent) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"nMax", RP_OFF(R177, nMax), RP_SIZE(R177, nMax) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
 };
 #if defined(_WIN32) && defined(__i386__)
@@ -3430,7 +3431,7 @@ using R179 = D2AiGeneralStrc;
 // 179: D2AiGeneralStrc (i686 64, x86_64 88)
 const F kFields179[] = {
     {"nFunctionId", RP_OFF(R179, nFunctionId), RP_SIZE(R179, nFunctionId) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"fpFunction", RP_OFF(R179, fpFunction), RP_SIZE(R179, fpFunction) / 1, 1, {0, 0, 0}, kFunc, Label::Func, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"pfnAi", RP_OFF(R179, pfnAi), RP_SIZE(R179, pfnAi) / 1, 1, {0, 0, 0}, kFunc, Label::Func, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"nAiFlags", RP_OFF(R179, nAiFlags), RP_SIZE(R179, nAiFlags) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"nOwnerGUID", RP_OFF(R179, nOwnerGUID), RP_SIZE(R179, nOwnerGUID) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"eOwnerType", RP_OFF(R179, eOwnerType), RP_SIZE(R179, eOwnerType) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
@@ -3598,14 +3599,14 @@ const F kFields191[] = {
 static_assert(sizeof(R191) == 12, "D2PetDataStrc: the i686 layout moved; regenerate the replay schema");
 #endif
 
-const UnionCase kCases0[] = {{0, 0, 0}, {1, 1, 1}, {2, 2, 2}, {3, 3, 3}, {4, 4, 4}};  // D2UnitStrc.pUnitData
-const UnionCase kCases1[] = {{0, 1, 1}, {1, 1, 1}, {3, 1, 1}, {2, 0, 0}, {4, 0, 0}, {5, 0, 0}};  // D2UnitStrc.pPath
-const UnionCase kCases2[] = {{0, 1, 1}, {1, 1, 1}, {2, 1, 1}, {3, 1, 1}, {4, 1, 1}, {5, 1, 1}};  // D2UnitStrc.uSideData
+const UnionCase kCases0[] = {{0, 0, 0}, {1, 1, 1}, {2, 2, 2}, {3, 3, 3}, {4, 4, 4}};  // UNIT.uTypeData
+const UnionCase kCases1[] = {{0, 1, 1}, {1, 1, 1}, {3, 1, 1}, {2, 0, 0}, {4, 0, 0}, {5, 0, 0}};  // UNIT.pPath
+const UnionCase kCases2[] = {{0, 1, 1}, {1, 1, 1}, {2, 1, 1}, {3, 1, 1}, {4, 1, 1}, {5, 1, 1}};  // UNIT.uSideData
 const UnionCase kCases3[] = {{0, 0, 0}, {1, 1, 1}, {2, 2, 2}, {3, 4, 4}, {4, 3, 3}};  // D2InactiveUnitRecordStrc.eAnimMode
 const UnionCase kCases4[] = {{1, 0, 0}, {2, 1, 1}, {3, 2, 2}, {4, 3, 3}, {5, 4, 4}, {6, 5, 5}, {7, 6, 6}, {8, 7, 7}, {9, 8, 8}, {10, 9, 9}, {11, 10, 10}, {12, 11, 11}, {13, 12, 12}, {26, 13, 13}, {27, 14, 14}, {14, 15, 15}, {15, 16, 16}, {16, 17, 17}, {17, 18, 18}, {18, 19, 19}, {19, 20, 20}, {20, 21, 21}, {28, 22, 22}, {22, 23, 23}, {23, 24, 24}, {24, 25, 25}, {31, 26, 26}, {32, 27, 27}, {33, 28, 28}, {34, 29, 29}, {35, 30, 30}, {36, 31, 31}};  // D2QuestDataStrc.pQuestSpecificData
 const UnionCase kCases5[] = {{35, 0, 0}, {153, 1, 1}, {154, 2, 2}, {158, 3, 3}, {161, 4, 4}, {163, 5, 5}, {164, 6, 6}, {165, 7, 7}, {171, 8, 8}};  // D2SUnitMsgStrc.uArgs
-const UnionCase kCases6[] = {{1, 0, 0}, {2, 1, 1}};  // D2RoomExStrc.pRoomExData
-const UnionCase kCases7[] = {{1, 0, 0}, {2, 1, 1}, {3, 2, 2}};  // D2DrlgLevelStrc.pDrlgLevelData
+const UnionCase kCases6[] = {{1, 0, 0}, {2, 1, 1}};  // DRLG_ROOM.pRoomExData
+const UnionCase kCases7[] = {{1, 0, 0}, {2, 1, 1}, {3, 2, 2}};  // DRLG_LEVEL.pDrlgLevelData
 const UnionCase kCases8[] = {{0, 0, 0}};  // D2UnitDataMonsterStrc.pAiGeneralOrClientFlags
 const UnionCase kCases9[] = {{0, 1, 1}};  // D2UnitDataMonsterStrc.pPathParamOrName
 const UnionCase kCases10[] = {{0, 1, 1}, {1, 0, 0}};  // D2DrlgOrthStrc.pLink
@@ -4801,7 +4802,8 @@ const FieldLayout32 kLayout32_86[] = {
 };
 const FieldLayout32 kLayout32_87[] = {
     {0, 8, 0, 0},
-    {8, 8, 0, 0},
+    {8, 4, 0, 1},
+    {12, 4, 0, 1},
 };
 const FieldLayout32 kLayout32_88[] = {
     {0, 4, 0, 0},
@@ -6021,20 +6023,20 @@ const FieldLayout32 kLayout32_191[] = {
 const RecordDesc kRecords[] = {
     {"SGAMEDATA", (uint32_t)sizeof(SGAMEDATA), kFields0, 61, (uint8_t)(0), kLayout32_0, 7668u},
     {"D2SeedStrc", (uint32_t)sizeof(D2SeedStrc), kFields1, 2, (uint8_t)(0), kLayout32_1, 8u},
-    {"D2ClientStrc", (uint32_t)sizeof(D2ClientStrc), kFields2, 64, (uint8_t)(0), kLayout32_2, 1304u},
+    {"SCLIENT", (uint32_t)sizeof(SCLIENT), kFields2, 64, (uint8_t)(0), kLayout32_2, 1304u},
     {"D2TimerQueueStrc", (uint32_t)sizeof(D2TimerQueueStrc), kFields3, 6, (uint8_t)(0), kLayout32_3, 2592u},
-    {"D2DrlgActStrc", (uint32_t)sizeof(D2DrlgActStrc), kFields4, 14, (uint8_t)(0), kLayout32_4, 96u},
+    {"ACT", (uint32_t)sizeof(ACT), kFields4, 14, (uint8_t)(0), kLayout32_4, 96u},
     {"D2InactiveUnitListStrc", (uint32_t)sizeof(D2InactiveUnitListStrc), kFields5, 6, (uint8_t)(0), kLayout32_5, 24u},
     {"D2MonsterRegionStrc", (uint32_t)sizeof(D2MonsterRegionStrc), kFields6, 27, (uint8_t)(0), kLayout32_6, 740u},
     {"D2ObjectControlStrc", (uint32_t)sizeof(D2ObjectControlStrc), kFields7, 5, (uint8_t)(0), kLayout32_7, 4372u},
     {"D2QuestControlStrc", (uint32_t)sizeof(D2QuestControlStrc), kFields8, 8, (uint8_t)(0), kLayout32_8, 36u},
     {"D2UnitNodeStrc", (uint32_t)sizeof(D2UnitNodeStrc), kFields9, 4, (uint8_t)(0), kLayout32_9, 16u},
-    {"D2UnitStrc", (uint32_t)sizeof(D2UnitStrc), kFields10, 52, (uint8_t)(0), kLayout32_10, 244u},
+    {"UNIT", (uint32_t)sizeof(UNIT), kFields10, 52, (uint8_t)(0), kLayout32_10, 244u},
     {"D2GameNpcControlStrc", (uint32_t)sizeof(D2GameNpcControlStrc), kFields11, 4, (uint8_t)(0), kLayout32_11, 20u},
     {"D2ArenaControlStrc", (uint32_t)sizeof(D2ArenaControlStrc), kFields12, 4, (uint8_t)(0), kLayout32_12, 16u},
     {"D2UnitPartyControl", (uint32_t)sizeof(D2UnitPartyControl), kFields13, 2, (uint8_t)(0), kLayout32_13, 8u},
     {"_FILETIME", (uint32_t)sizeof(_FILETIME), kFields14, 2, (uint8_t)(0), kLayout32_14, 8u},
-    {"D2RoomStrc", (uint32_t)sizeof(D2RoomStrc), kFields15, 21, (uint8_t)(0), kLayout32_15, 128u},
+    {"ROOM", (uint32_t)sizeof(ROOM), kFields15, 21, (uint8_t)(0), kLayout32_15, 128u},
     {"D2ClientVisibilityBufferStrc", (uint32_t)sizeof(D2ClientVisibilityBufferStrc), kFields16, 4, (uint8_t)(0), kLayout32_16, 504u},
     {"D2ClientHotKeyStrc", (uint32_t)sizeof(D2ClientHotKeyStrc), kFields17, 4, (uint8_t)(0), kLayout32_17, 8u},
     {"D2PlayerBasicsData", (uint32_t)sizeof(D2PlayerBasicsData), kFields18, 12, (uint8_t)(0), kLayout32_18, 28u},
@@ -6043,7 +6045,7 @@ const RecordDesc kRecords[] = {
     {"D2TimerListStrc", (uint32_t)sizeof(D2TimerListStrc), kFields21, 3, (uint8_t)(0), kLayout32_21, 28808u},
     {"D2DrlgEnvironmentStrc", (uint32_t)sizeof(D2DrlgEnvironmentStrc), kFields22, 17, (uint8_t)(0), kLayout32_22, 56u},
     {"D2DrlgTileDataStrc", (uint32_t)sizeof(D2DrlgTileDataStrc), kFields23, 15, (uint8_t)(0), kLayout32_23, 48u},
-    {"D2DrlgStrc", (uint32_t)sizeof(D2DrlgStrc), kFields24, 28, (uint8_t)(0), kLayout32_24, 1164u},
+    {"DRLG", (uint32_t)sizeof(DRLG), kFields24, 28, (uint8_t)(0), kLayout32_24, 1164u},
     {"D2InactiveItemRecordStrc", (uint32_t)sizeof(D2InactiveItemRecordStrc), kFields25, 5, (uint8_t)(0), kLayout32_25, 15u},
     {"D2InactiveMonsterRecordStrc", (uint32_t)sizeof(D2InactiveMonsterRecordStrc), kFields26, 25, (uint8_t)(0), kLayout32_26, 92u},
     {"D2InactiveUnitRecordStrc", (uint32_t)sizeof(D2InactiveUnitRecordStrc), kFields27, 16, (uint8_t)(0), kLayout32_27, 52u},
@@ -6068,14 +6070,14 @@ const RecordDesc kRecords[] = {
     {"D2UnitPartyControlSub", (uint32_t)sizeof(D2UnitPartyControlSub), kFields46, 3, (uint8_t)(0), kLayout32_46, 12u},
     {"RpPtr0", (uint32_t)sizeof(RpPtr0), kFields47, 1, (uint8_t)(0), kLayout32_47, 4u},
     {"D2DrlgRoomTilesStrc", (uint32_t)sizeof(D2DrlgRoomTilesStrc), kFields48, 6, (uint8_t)(0), kLayout32_48, 24u},
-    {"D2RoomExStrc", (uint32_t)sizeof(D2RoomExStrc), kFields49, 26, (uint8_t)(0), kLayout32_49, 236u},
+    {"DRLG_ROOM", (uint32_t)sizeof(DRLG_ROOM), kFields49, 26, (uint8_t)(0), kLayout32_49, 236u},
     {"D2DrlgDeleteStrc", (uint32_t)sizeof(D2DrlgDeleteStrc), kFields50, 3, (uint8_t)(0), kLayout32_50, 12u},
     {"D2RoomCollisionGridStrc", (uint32_t)sizeof(D2RoomCollisionGridStrc), kFields51, 3, (uint8_t)(0), kLayout32_51, 38u},
     {"RpPtr1", (uint32_t)sizeof(RpPtr1), kFields52, 1, (uint8_t)(0), kLayout32_52, 4u},
     {"D2DrlgRoomCoordsStrc", (uint32_t)sizeof(D2DrlgRoomCoordsStrc), kFields53, 5, (uint8_t)(0), kLayout32_53, 32u},
     {"D2ClientVisibilityEntryStrc", (uint32_t)sizeof(D2ClientVisibilityEntryStrc), kFields54, 4, (uint8_t)(0), kLayout32_54, 9u},
     {"D2DrlgActWarpsInfoStrc", (uint32_t)sizeof(D2DrlgActWarpsInfoStrc), kFields55, 4, (uint8_t)(0), kLayout32_55, 72u},
-    {"D2DrlgLevelStrc", (uint32_t)sizeof(D2DrlgLevelStrc), kFields56, 23, (uint8_t)(0), kLayout32_56, 560u},
+    {"DRLG_LEVEL", (uint32_t)sizeof(DRLG_LEVEL), kFields56, 23, (uint8_t)(0), kLayout32_56, 560u},
     {"D2MonsterDataMinionList", (uint32_t)sizeof(D2MonsterDataMinionList), kFields57, 2, (uint8_t)(0), kLayout32_57, 8u},
     {"D2MapAIStrc", (uint32_t)sizeof(D2MapAIStrc), kFields58, 2, (uint8_t)(0), kLayout32_58, 8u},
     {"D2MonsterRegionFieldSubStrc", (uint32_t)sizeof(D2MonsterRegionFieldSubStrc), kFields59, 1, (uint8_t)(0), kLayout32_59, 16u},
@@ -6106,7 +6108,7 @@ const RecordDesc kRecords[] = {
     {"D2DrlgOrthStrc", (uint32_t)sizeof(D2DrlgOrthStrc), kFields84, 6, (uint8_t)(0), kLayout32_84, 24u},
     {"RpPtr2", (uint32_t)sizeof(RpPtr2), kFields85, 1, (uint8_t)(0), kLayout32_85, 4u},
     {"D2DrlgRoomExDataUnion", (uint32_t)sizeof(D2DrlgRoomExDataUnion), kFields86, 2, (uint8_t)(kRecordUnion), kLayout32_86, 4u},
-    {"D2DrlgCoordsStrc", (uint32_t)sizeof(D2DrlgCoordsStrc), kFields87, 2, (uint8_t)(0), kLayout32_87, 16u},
+    {"D2DrlgCoordsStrc", (uint32_t)sizeof(D2DrlgCoordsStrc), kFields87, 3, (uint8_t)(0), kLayout32_87, 16u},
     {"D2DrlgRoomExRoomTileNodeStrc", (uint32_t)sizeof(D2DrlgRoomExRoomTileNodeStrc), kFields88, 6, (uint8_t)(0), kLayout32_88, 24u},
     {"D2DrlgTileGridStrc", (uint32_t)sizeof(D2DrlgTileGridStrc), kFields89, 6, (uint8_t)(0), kLayout32_89, 44u},
     {"D2PresetUnitStrc", (uint32_t)sizeof(D2PresetUnitStrc), kFields90, 8, (uint8_t)(0), kLayout32_90, 32u},
@@ -6214,9 +6216,9 @@ const RecordDesc kRecords[] = {
 };
 
 const UnionRule kRules[] = {
-    {"eUnitType", RP_OFF(R10, eUnitType), (uint8_t)RP_SIZE(R10, eUnitType), 0, kCases0, 5},
-    {"eUnitType", RP_OFF(R10, eUnitType), (uint8_t)RP_SIZE(R10, eUnitType), 0, kCases1, 6},
-    {"eUnitType", RP_OFF(R10, eUnitType), (uint8_t)RP_SIZE(R10, eUnitType), 0, kCases2, 6},
+    {"eType", RP_OFF(R10, eType), (uint8_t)RP_SIZE(R10, eType), 0, kCases0, 5},
+    {"eType", RP_OFF(R10, eType), (uint8_t)RP_SIZE(R10, eType), 0, kCases1, 6},
+    {"eType", RP_OFF(R10, eType), (uint8_t)RP_SIZE(R10, eType), 0, kCases2, 6},
     {"eUnitType", RP_OFF(R27, eUnitType), (uint8_t)RP_SIZE(R27, eUnitType), 1, kCases3, 5},
     {"nQuestNoInternal", RP_OFF(R32, nQuestNoInternal), (uint8_t)RP_SIZE(R32, nQuestNoInternal), 0, kCases4, 32},
     {"nOpcode", RP_OFF(R44, nOpcode), (uint8_t)RP_SIZE(R44, nOpcode), 0, kCases5, 9},
@@ -6251,21 +6253,21 @@ uint32_t Expr(uint32_t nExpr, uint32_t nIndex, const void * pOwner) {
     case 1: return (uint32_t)(((const R15 *)pOwner)->pRoomEx->nDrlgRoomsExNearCount);
     case 2: {
         const D2DataTableTxtStrc * pTables = (const D2DataTableTxtStrc *)HostDataTables();
-        return pTables ? (uint32_t)(((pTables->nTxtStatesSize+31)/32)) : 0;
+        return pTables ? (uint32_t)(((pTables->nStates+31)/32)) : 0;
     }
     case 3: return (uint32_t)(((const R95 *)pOwner)->pTxtLevelPrest->Pops);
     case 4: {
         const D2DataTableTxtStrc * pTables = (const D2DataTableTxtStrc *)HostDataTables();
-        return pTables ? (uint32_t)(pTables->nTxtPetTypeSize) : 0;
+        return pTables ? (uint32_t)(pTables->nPetTypes) : 0;
     }
     default: return 0;
     }
 }
 
 void UnitKey(const void * pUnit, uint32_t * pnType, uint32_t * pnGuid) {
-    const D2UnitStrc * p = (const D2UnitStrc *)pUnit;
-    *pnType = (uint32_t)p->eUnitType;
-    *pnGuid = (uint32_t)p->nUnitGUID;
+    const UNIT * p = (const UNIT *)pUnit;
+    *pnType = (uint32_t)p->eType;
+    *pnGuid = (uint32_t)p->dwId;
 }
 
 }  // namespace
@@ -6273,8 +6275,8 @@ void UnitKey(const void * pUnit, uint32_t * pnType, uint32_t * pnGuid) {
 const Schema & GeneratedSchema() {
     static const Schema s = {
         kRecords, 192, kRules, 11, kTxt, 8, 0, 10,
-        0x64f23e0616b43249ull, HostTxtRange, UnitKey, Expr, kAssetKinds, 4,
-        0x547aacd7474c5742ull};
+        0x8ec72c1ed581d7daull, HostTxtRange, UnitKey, Expr, kAssetKinds, 4,
+        0x6444f8898c868277ull};
     return s;
 }
 

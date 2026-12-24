@@ -454,7 +454,7 @@
         "FreeClientMemory"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "WCHAR",
         "int32_t",
         "uint32_t"
@@ -509,7 +509,7 @@
       ],
       "usedTypes": [
         "D2GfxDataStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2RosterStrc",
         "D2UiPartyStrc",
         "int32_t",
@@ -886,10 +886,10 @@
         "sRosterDrawPlayerTooltip"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2RosterStrc",
         "D2UiPartyStrc",
-        "D2UnitStrc",
+        "UNIT",
         "WCHAR",
         "int32_t",
         "uint16_t",
@@ -1014,11 +1014,11 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2RosterStrc",
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "D2UiPartyStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "92d92570",
@@ -1058,11 +1058,11 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2RosterStrc",
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "D2UiPartyStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint16_t",
         "uint32_t"
       ],

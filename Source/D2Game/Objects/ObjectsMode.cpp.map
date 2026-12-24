@@ -25,7 +25,7 @@
       "usedTypes": [
         "D2ObjectsTxt",
         "D2SeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eCollisionFlags",
         "eD2ObjectAnimMode",
@@ -63,8 +63,8 @@
         "ToggleHasPortalFlagRoom"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "SGAMEDATA",
         "eD2LevelId",
         "uint8_t"
@@ -98,7 +98,7 @@
       ],
       "usedTypes": [
         "D2ObjectsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "d0eea152",
@@ -130,7 +130,7 @@
         "ChangeAnimMode"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "baf6a8b1",
@@ -158,8 +158,8 @@
       "calledFunctions": [
         "ObjmodeUpdateFillProgress",
         "GetObjectTxtRecordFromObject",
-        "GetDefaultSize",
-        "GetDoubledTxtSize",
+        "ObjectRegenerateModes",
+        "ObjectRegenerateMax",
         "ChangeAnimMode",
         "RoomLinkUnitToUpdateList",
         "GetInstructionPointer",
@@ -168,7 +168,7 @@
       ],
       "usedTypes": [
         "D2ObjectsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t",
@@ -205,7 +205,7 @@
       ],
       "usedTypes": [
         "D2HoverTextStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint32_t"
       ],
@@ -241,8 +241,8 @@
       ],
       "usedTypes": [
         "D2ObjectsTxt",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "POINT",
         "SGAMEDATA",
         "int32_t"
@@ -278,7 +278,7 @@
       ],
       "usedTypes": [
         "D2SeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint32_t"
       ],
@@ -313,8 +313,8 @@
         "exit"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "SGAMEDATA",
         "eD2LevelId",
         "int32_t",
@@ -356,8 +356,8 @@
       ],
       "usedTypes": [
         "D2ObjectsTxt",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "POINT",
         "SGAMEDATA",
         "eD2ObjectAnimMode",
@@ -386,7 +386,7 @@
         "DispatchObjectEvent"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "paramStorage": [
@@ -419,10 +419,10 @@
         "SendSkillXY"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2ObjectsTxt",
         "D2ShrinesTxt",
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t",
         "uint8_t"
       ],
@@ -457,8 +457,8 @@
         "UnitQueuePacketSend"
       ],
       "usedTypes": [
-        "D2ClientStrc",
-        "D2UnitStrc",
+        "SCLIENT",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "c3758e67",
@@ -500,10 +500,10 @@
         "RoomLinkUnitToUpdateList"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2DrlgRoomCoordsStrc",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "POINT",
         "SGAMEDATA",
         "eD2LevelId",
@@ -543,9 +543,9 @@
       ],
       "usedTypes": [
         "D2ObjectOperateFnArg",
-        "D2RoomStrc",
-        "D2RoomStrc *",
-        "D2UnitStrc",
+        "ROOM",
+        "ROOM *",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "b8a9a874",
@@ -576,7 +576,7 @@
       "usedTypes": [
         "D2ObjectOperateFnArg",
         "D2ObjectsTxt",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "68907adf",
       "paramStorage": [
@@ -612,8 +612,8 @@
       ],
       "usedTypes": [
         "D2ObjectOperateFnArg",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "POINT",
         "eCollisionFlags",
         "eD2ObjectAnimMode",
@@ -652,8 +652,8 @@
       ],
       "usedTypes": [
         "D2ObjectOperateFnArg",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "POINT",
         "eD2ObjectAnimMode",
         "int32_t"
@@ -691,9 +691,9 @@
       "usedTypes": [
         "D2ObjectOperateFnArg",
         "D2ObjectsTxt",
-        "D2RoomStrc",
-        "D2RoomStrc *",
-        "D2UnitStrc",
+        "ROOM",
+        "ROOM *",
+        "UNIT",
         "POINT",
         "eD2ObjectAnimMode",
         "uint32_t"
@@ -732,8 +732,8 @@
       "usedTypes": [
         "D2ObjectOperateFnArg",
         "D2ObjectsTxt",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "POINT",
         "eD2ObjectAnimMode"
       ],
@@ -761,7 +761,7 @@
       ],
       "usedTypes": [
         "D2ObjectOperateFnArg",
-        "D2UnitStrc",
+        "UNIT",
         "eCollisionFlags"
       ],
       "dh": "a3a82960",
@@ -792,7 +792,7 @@
       "usedTypes": [
         "D2ObjectOperateFnArg",
         "D2ObjectsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2ObjectAnimMode",
         "int32_t"
@@ -818,10 +818,10 @@
       "calledFunctions": [
         "sObjmodeCheckSpawnMonsterFromSkeletonActRestriction",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber"
+        "DrlgGetActNum"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "eD2LevelId",
         "int32_t"
       ],
@@ -851,13 +851,13 @@
         "sObjmodeSpawnMonsterFromObject",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "SpawnMonsterBase"
       ],
       "usedTypes": [
         "D2ObjectModeArg",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "eD2LevelId",
         "eD2MonsterAnimMode",
         "int32_t"
@@ -898,7 +898,7 @@
       "usedTypes": [
         "D2ObjectOperateFnArg",
         "D2SeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -934,8 +934,8 @@
       ],
       "usedTypes": [
         "D2DrlgRoomCoordsStrc",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "POINT",
         "SGAMEDATA",
         "int32_t",
@@ -973,9 +973,9 @@
         "SpawnMonsterAtRoomPos"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2RoomStrc *",
-        "D2UnitStrc",
+        "ROOM",
+        "ROOM *",
+        "UNIT",
         "POINT",
         "SGAMEDATA",
         "eD2MonsterAnimMode",
@@ -1014,7 +1014,7 @@
         "sObjmodeSpawnMonsterAtObject"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "de9bec46",
@@ -1044,7 +1044,7 @@
         "sObjmodeSpawnMonsterAtObject"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "a2bad677",
@@ -1074,7 +1074,7 @@
         "sObjmodeSpawnMonsterAtObject"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "ee98a23d",
@@ -1104,7 +1104,7 @@
         "sObjmodeSpawnMonsterAtObject"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "bbc79369",
@@ -1142,7 +1142,7 @@
       ],
       "usedTypes": [
         "D2ObjectOperateFnArg",
-        "D2RoomStrc",
+        "ROOM",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -1154,7 +1154,7 @@
           "EDI:4"
         ],
         [
-          "nFunctionId",
+          "bTrapType",
           "Stack[0x4]:1"
         ]
       ]
@@ -1180,7 +1180,7 @@
         "GetNextItem"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2ItemTypes",
         "int32_t",
         "uint32_t"
@@ -1220,10 +1220,10 @@
         "ClearInteractInfo"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2GSPacketSrv0x",
         "D2ObjectOperateFnArg",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -1251,7 +1251,7 @@
       ],
       "usedTypes": [
         "D2UnitFindArgStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "1122b73f",
@@ -1291,7 +1291,7 @@
       "usedTypes": [
         "D2MonStats2Txt",
         "D2MonStatsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -1324,7 +1324,7 @@
       "usedTypes": [
         "D2StatListExStrc",
         "D2StateExArgStrc",
-        "D2UnitStrc",
+        "UNIT",
         "PFN_StatExpireCallback",
         "eD2States",
         "eD2UnitStat",
@@ -1575,14 +1575,14 @@
         "UnitGetRoom",
         "GetCoords",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "GetTownLevelIdFromActNo",
         "GetFreeCoordinatesWithNeighboorRooms",
         "SpawnPortal"
       ],
       "usedTypes": [
         "D2ObjectOperateFnArg",
-        "D2RoomStrc",
+        "ROOM",
         "D2ShrinesTxt",
         "POINT",
         "eAct",
@@ -1630,10 +1630,10 @@
         "__security_check_cookie"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2ItemGenContextStrc",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "POINT",
         "SGAMEDATA",
         "eInventoryPage",
@@ -1687,7 +1687,7 @@
         "D2ObjectOperateFnArg",
         "D2SeedStrc",
         "D2ShrinesTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -1733,10 +1733,10 @@
         "D2SkillArgStrc",
         "D2UnitFindArgStrc",
         "D2UnitFindDataStrc",
-        "D2UnitStrc",
+        "UNIT",
         "Shrines_StormShrineFunction_Slotm",
         "Shrines_StormShrineFunction_Slotmc",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -1772,8 +1772,8 @@
       "usedTypes": [
         "D2ObjectOperateFnArg",
         "D2ShrinesTxt",
-        "D2UnitStrc",
-        "eD2UnitType",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "9ad29ee1",
@@ -1821,12 +1821,12 @@
       "usedTypes": [
         "D2ItemGenContextStrc",
         "D2ObjectOperateFnArg",
-        "D2RoomStrc",
+        "ROOM",
         "D2SeedStrc",
         "D2ShrinesTxt",
-        "D2UnitStrc",
+        "UNIT",
         "POINT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "int64_t",
         "uint32_t",
@@ -1877,12 +1877,12 @@
       "usedTypes": [
         "D2ItemGenContextStrc",
         "D2ObjectOperateFnArg",
-        "D2RoomStrc",
+        "ROOM",
         "D2SeedStrc",
         "D2ShrinesTxt",
-        "D2UnitStrc",
+        "UNIT",
         "POINT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "int64_t",
         "uint32_t",
@@ -1917,7 +1917,7 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "GetEquipedWeapon",
-        "GetItemDataType",
+        "ITEMSGetType",
         "GetItemBonusDamage",
         "UnitGetStatValueUnchecked",
         "GetSkillsTxt"
@@ -1925,7 +1925,7 @@
       "usedTypes": [
         "D2SkillStrc",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2ItemTypes",
         "int32_t"
       ],
@@ -1974,7 +1974,7 @@
       ],
       "usedTypes": [
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitStat",
         "int32_t"
       ],
@@ -2027,7 +2027,7 @@
           "ECX:4"
         ],
         [
-          "pTxtShrines",
+          "pShrineData",
           "EDX:4"
         ]
       ]
@@ -2050,7 +2050,7 @@
       ],
       "usedTypes": [
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2States",
         "int32_t"
       ],
@@ -2105,7 +2105,7 @@
           "ECX:4"
         ],
         [
-          "pTxtShrines",
+          "pShrineData",
           "EDX:4"
         ]
       ]
@@ -2141,7 +2141,7 @@
           "ECX:4"
         ],
         [
-          "pTxtShrines",
+          "pShrineData",
           "EDX:4"
         ]
       ]
@@ -2161,7 +2161,7 @@
         "UpdatePassivesAndPets"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "2331f597",
@@ -2193,7 +2193,7 @@
       ],
       "usedTypes": [
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2States"
       ],
       "dh": "9ed30828",
@@ -2274,7 +2274,7 @@
         "D2ObjectOperateFnArg",
         "D2ObjectsTxt",
         "D2ShrinesTxt",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2UnitFlags",
         "fpD2ShrineTableHandler",
@@ -2309,7 +2309,7 @@
       "usedTypes": [
         "D2ObjectOperateFnArg",
         "D2ObjectsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "5883b0cd",
@@ -2342,7 +2342,7 @@
       "usedTypes": [
         "D2ObjectOperateFnArg",
         "D2ObjectsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2UnitFlags"
       ],
@@ -2374,7 +2374,7 @@
       "usedTypes": [
         "D2ObjectOperateFnArg",
         "D2ObjectsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitFlags"
       ],
       "dh": "8e756d1a",
@@ -2404,7 +2404,7 @@
       "usedTypes": [
         "D2ObjectOperateFnArg",
         "D2SeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "POINT",
         "eD2UnitFlags",
         "int32_t"
@@ -2436,8 +2436,8 @@
       ],
       "usedTypes": [
         "D2ObjectOperateFnArg",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "POINT",
         "eD2UnitFlags",
         "int32_t"
@@ -2469,8 +2469,8 @@
       ],
       "usedTypes": [
         "D2ObjectOperateFnArg",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "POINT",
         "int32_t"
       ],
@@ -2503,10 +2503,10 @@
       ],
       "usedTypes": [
         "D2ObjectOperateFnArg",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "POINT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "5eda1513",
@@ -2538,7 +2538,7 @@
       "usedTypes": [
         "D2ObjectOperateFnArg",
         "D2ObjectsTxt",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "a8f82a61",
       "paramStorage": [
@@ -2564,7 +2564,7 @@
       ],
       "usedTypes": [
         "D2ObjectOperateFnArg",
-        "D2UnitStrc",
+        "UNIT",
         "eD2ObjectAnimMode"
       ],
       "dh": "336cc71e",
@@ -2591,7 +2591,7 @@
       ],
       "usedTypes": [
         "D2ObjectOperateFnArg",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "e4389aef",
       "paramStorage": [
@@ -2627,9 +2627,9 @@
       "usedTypes": [
         "D2ObjectOperateFnArg",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -2677,7 +2677,7 @@
       ],
       "usedTypes": [
         "D2ObjectsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint32_t"
       ],
@@ -2725,8 +2725,8 @@
         "ChangeAnimMode"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "POINT",
         "SGAMEDATA",
         "eCollisionFlags",
@@ -2769,8 +2769,8 @@
       "usedTypes": [
         "D2ObjectOperateFnArg",
         "D2ObjectsTxt",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "eD2LevelId"
       ],
       "dh": "c5efe655",
@@ -2804,9 +2804,9 @@
       ],
       "usedTypes": [
         "D2ObjectOperateFnArg",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "D2WaypointStrc",
         "SGAMEDATA",
         "eD2LevelId",
@@ -2837,7 +2837,7 @@
       ],
       "usedTypes": [
         "D2TimerArgStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint32_t"
       ],
@@ -2884,7 +2884,7 @@
         "GetPlayerUniqueId",
         "GetGUID",
         "GetQuestState",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "SpawnUnit",
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
@@ -2915,22 +2915,22 @@
       ],
       "usedTypes": [
         "D2BitBufferStrc",
-        "D2ClientStrc",
+        "SCLIENT",
         "D2LevelDefsTxt",
         "D2ObjectOperateFnArg",
         "D2ObjectsTxt",
-        "D2RoomStrc",
+        "ROOM",
         "D2StatListExStrc",
         "D2UnitDataPlayerStrc",
         "D2UnitDataUnion",
-        "D2UnitStrc",
+        "UNIT",
         "POINT",
         "SGAMEDATA",
         "eAct",
         "eCollisionFlags",
         "eD2LevelId",
         "eD2Quests",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int16_t",
         "int32_t",
         "uint16_t",
@@ -2940,7 +2940,7 @@
       "dh": "d20377d7",
       "paramStorage": [
         [
-          "pOperation",
+          "pObjectParam",
           "ECX:4"
         ]
       ]
@@ -2959,7 +2959,7 @@
         "OperateFuncActivatePortalObject",
         "GetObjectPortalFlags",
         "SetObjectPortalFlags",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "GetUnitSizeX",
         "SpawnUnit",
         "GetFreeCoordinatesWithNeighboorRooms",
@@ -2970,8 +2970,8 @@
       ],
       "usedTypes": [
         "D2ObjectOperateFnArg",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "POINT",
         "eAct",
         "eCollisionFlags",
@@ -2983,7 +2983,7 @@
       "dh": "1d1ba105",
       "paramStorage": [
         [
-          "pOperation",
+          "pObjectParam",
           "ECX:4"
         ]
       ]
@@ -3016,13 +3016,13 @@
         "__security_check_cookie"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2GSPacketSrv0x",
         "D2ObjectOperateFnArg",
         "D2ObjectsTxt",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "D2WaypointStrc",
         "SGAMEDATA",
         "eD2LevelId",
@@ -3059,7 +3059,7 @@
         "CheckWaypoint",
         "IsTownLevelId",
         "InitLevel",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "FindActSpawnLocation",
         "UnitGetClient",
         "GetCoords",
@@ -3068,10 +3068,10 @@
         "AllocObjectControlSub0x1110"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2ObjectsTxt",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "D2WaypointStrc",
         "POINT",
         "SGAMEDATA",
@@ -3116,7 +3116,7 @@
         "SetUnitStat"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t"
@@ -3152,7 +3152,7 @@
         "AddUnitStat"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t"
@@ -3188,7 +3188,7 @@
         "AddUnitStat"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t"
@@ -3224,7 +3224,7 @@
         "AddUnitStat"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t"
@@ -3260,7 +3260,7 @@
         "AddUnitStat"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t"
@@ -3297,7 +3297,7 @@
         "SetUnitStat"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t"
@@ -3333,7 +3333,7 @@
         "AddUnitStat"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t"
@@ -3372,7 +3372,7 @@
       ],
       "usedTypes": [
         "D2SeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t",
@@ -3421,11 +3421,11 @@
         "RemoveItemIfOnCursor"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2GSPacketSrv0x",
         "D2ItemsTxt",
         "D2ObjectsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int16_t",
         "int32_t",
@@ -3472,7 +3472,7 @@
         "ChangeAnimMode"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "73fddf40",
@@ -3508,7 +3508,7 @@
       ],
       "usedTypes": [
         "D2TimerArgStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "26f7eb4e",
@@ -3552,11 +3552,11 @@
         "LinkPortal"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "SGAMEDATA",
         "eD2LevelId",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "uint8_t"
       ],
       "dh": "5d871f8a",
@@ -3625,7 +3625,7 @@
       ],
       "usedTypes": [
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "af835c6f",
@@ -3667,7 +3667,7 @@
       "usedTypes": [
         "D2ObjectsTxt",
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint32_t"
       ],
@@ -3701,15 +3701,15 @@
         "OperateFuncActivateHealingWell",
         "GetObjectTxtRecordFromObject",
         "sObjmodeApplyWellHealing",
-        "GetDoubledTxtSize",
-        "GetDefaultSize",
+        "ObjectRegenerateMax",
+        "ObjectRegenerateModes",
         "ChangeAnimMode",
         "SetEvent"
       ],
       "usedTypes": [
         "D2ObjectOperateFnArg",
         "D2ObjectsTxt",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint8_t"
       ],
@@ -3744,8 +3744,8 @@
       ],
       "usedTypes": [
         "D2ItemGenContextStrc",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "POINT",
         "SGAMEDATA",
         "eD2ItemQuality",
@@ -3795,8 +3795,8 @@
       ],
       "usedTypes": [
         "D2ItemGenContextStrc",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "POINT",
         "SGAMEDATA",
         "eD2ItemTypes",
@@ -3840,7 +3840,7 @@
         "GetObjectTxtRecordFromObject",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "LevelsGetMonLvlForDifficulty",
         "GetChestTreasureClass",
         "RollItemToDrop",
@@ -3852,9 +3852,9 @@
         "D2ObjectOperateFnArg",
         "D2ObjectsTxt",
         "D2ParsedTreasureClassStrc",
-        "D2RoomStrc",
-        "D2UnitStrc",
-        "D2UnitStrc *",
+        "ROOM",
+        "UNIT",
+        "UNIT *",
         "SGAMEDATA",
         "eAct",
         "eD2ItemQuality",
@@ -3864,7 +3864,7 @@
       "dh": "f7d20e7f",
       "paramStorage": [
         [
-          "pUnitKill",
+          "pObjectParam",
           "ECX:4"
         ],
         [
@@ -3896,8 +3896,8 @@
       "usedTypes": [
         "D2ObjectOperateFnArg",
         "D2ObjectsTxt",
-        "D2UnitStrc",
-        "D2UnitStrc *",
+        "UNIT",
+        "UNIT *",
         "SGAMEDATA",
         "eD2ObjectAnimMode",
         "int32_t",
@@ -3942,7 +3942,7 @@
       "usedTypes": [
         "D2ObjectOperateFnArg",
         "D2ObjectsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "POINT",
         "eD2UnitFlags",
         "int32_t",
@@ -3986,13 +3986,13 @@
         "sObjmodeDispatchOperateCallback"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2ObjectOperateFnArg",
         "D2ObjectsTxt",
-        "D2RoomStrc",
+        "ROOM",
         "D2SeedStrc",
-        "D2UnitStrc",
-        "D2UnitStrc *",
+        "UNIT",
+        "UNIT *",
         "POINT",
         "eD2ItemQuality",
         "eD2UnitFlags",
@@ -4033,9 +4033,9 @@
       "usedTypes": [
         "D2ObjectOperateFnArg",
         "D2ObjectsTxt",
-        "D2RoomStrc",
+        "ROOM",
         "D2SeedStrc",
-        "D2UnitStrc *",
+        "UNIT *",
         "eD2UnitFlags",
         "int32_t"
       ],
@@ -4077,10 +4077,10 @@
         "D2ObjectOperateFnArg",
         "D2ObjectsTxt",
         "D2RoomCoordListStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SeedStrc",
-        "D2UnitStrc",
-        "D2UnitStrc *",
+        "UNIT",
+        "UNIT *",
         "eD2LevelId",
         "eD2UnitFlags",
         "uint16_t",
@@ -4112,7 +4112,7 @@
       "usedTypes": [
         "D2ObjectOperateFnArg",
         "D2SeedStrc",
-        "D2UnitStrc *"
+        "UNIT *"
       ],
       "dh": "59936e22",
       "paramStorage": [
@@ -4146,9 +4146,9 @@
       "usedTypes": [
         "D2ObjectOperateFnArg",
         "D2ObjectsTxt",
-        "D2RoomStrc",
+        "ROOM",
         "D2SeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitFlags"
       ],
       "dh": "718bf64f",
@@ -4183,8 +4183,8 @@
       "usedTypes": [
         "D2ObjectOperateFnArg",
         "D2ObjectsTxt",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "eD2UnitFlags"
       ],
       "dh": "25613dc5",
@@ -4215,7 +4215,7 @@
       ],
       "usedTypes": [
         "D2ObjectOperateFnArg",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint32_t"
       ],
@@ -4260,12 +4260,12 @@
       "usedTypes": [
         "D2ObjectOperateFnArg",
         "D2ObjectsTxt",
-        "D2RoomStrc",
+        "ROOM",
         "D2SeedStrc",
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitFlags",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "740aa028",
@@ -4297,8 +4297,8 @@
         "D2ObjectOperateFnArg",
         "D2ObjectsTxt",
         "D2SeedStrc",
-        "D2UnitStrc",
-        "D2UnitStrc *",
+        "UNIT",
+        "UNIT *",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -4327,7 +4327,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2TimerTypeDWORD",
         "int32_t"
@@ -4343,7 +4343,7 @@
           "EDX:4"
         ],
         [
-          "eTimerType",
+          "eEventType",
           "Stack[0x4]:4"
         ]
       ]

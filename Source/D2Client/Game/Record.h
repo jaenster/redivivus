@@ -29,7 +29,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GameRecordEntryStrc {
 #define D2_DEFINED_D2GameRecordFileHeaderStrc
 struct D2GameRecordFileHeaderStrc {
     /* 0x00 */ int nVersion; // must be 1
-    /* 0x04 */ int nBlockCount; // signed JLE/JL loop bound
+    /* 0x04 */ int nHolders; // signed JLE/JL loop bound
     /* 0x08 */ int nLastBlockEntries;
     /* 0x0C */ int nStepCount;
     /* 0x10 */ uint32_t dwSeed; // SetupRecording pushes it after loading
@@ -41,7 +41,7 @@ struct D2GameRecordFileHeaderStrc {
 D2_PACKED_BEGIN struct __attribute__((packed)) D2GameRecordStrc {
     /* 0x0000 */ D2GameRecordEntryStrc pEntry[500];
     /* 0x1F40 */ int nEntrySize;
-    /* 0x1F44 */ int nPlaybackIndex;
+    /* 0x1F44 */ int nRecordReadCurr;
     /* 0x1F48 */ struct D2GameRecordStrc * pNext;
 }; D2_PACKED_END
 

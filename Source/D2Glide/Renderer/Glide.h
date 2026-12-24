@@ -191,11 +191,11 @@ void __fastcall DrawLight(DWORD * pLight, DWORD * pPlayerLight, int32_t nPosX, i
 BOOL __stdcall AreBlendedShadowsEnabled();
 // Draws a solid rectangle using Glide API with blend mode
 void __fastcall DrawSolidRectEx(int32_t nXStart, int32_t nYStart, int32_t nXEnd, int32_t nYEnd, BYTE dwColor, int32_t nDrawMode);
-void __fastcall DrawSolidRectAlpha(int32_t nXStart, int32_t nYStart, int32_t nXEnd, int32_t nYEnd, DWORD dwColor, BYTE nAlpha);
+void __fastcall DrawSolidRectAlpha(int32_t nXStart, int32_t nY1, int32_t nXEnd, int32_t nY2, DWORD dwColor, BYTE nAlpha);
 void __fastcall DrawLine(int32_t nXStart, int32_t nYStart, int32_t nXEnd, int32_t nYEnd, BYTE dwColor, BYTE nAlpha);
 void __fastcall DrawRect(RECT * pRect, DWORD nPaletteIndex);
-void __fastcall DrawRectEx(RECT * pRect, DWORD nPaletteIndex);
-void __fastcall DrawSolidRect(RECT * pRect, BYTE nPaletteIndex);
+void __fastcall DrawRectEx(RECT * prc, DWORD nPaletteIndex);
+void __fastcall DrawSolidRect(RECT * prc, BYTE nPaletteIndex);
 void __fastcall DrawSolidSquare(POINT * pPoint, BYTE nSize, int32_t nPaletteIndex);
 void __fastcall ClearScreen(BOOL bPartial);
 void __stdcall InitPerspectiveTables();

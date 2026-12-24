@@ -8,7 +8,7 @@
 #include "Redivivus/Server/test/engine/d2game_units/units_world.h"
 
 #include "Source/globals/globals.h"
-#include "Source/D2Client/D2ClientStrc.h"
+#include "Source/D2Client/SCLIENT.h"
 #include "Source/D2Client/Game/Game/SGAMEDATA.h"
 #include "Source/D2Common/D2SkillsTxt.h"
 #include "Source/D2Common/D2UnitStrc.h"
@@ -35,7 +35,7 @@ namespace Pets = D2Game::PLAYER::PlayerPets;
 constexpr int32_t kHireable = 7;  // PetType.txt row 7, "hireable": the mercenary list.
 
 int32_t PetTypeCount() {
-    return D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize;
+    return D2Common::ITEMS::Items::sgptDataTable->nPetTypes;
 }
 
 D2PetTypeTxt * PetType(int32_t n) {
@@ -53,17 +53,17 @@ int32_t FindPetType(bool bWarp, bool bRange) {
     return -1;
 }
 
-D2UnitStrc * SpawnPet(int nDx) {
+UNIT * SpawnPet(int nDx) {
     d2game_units::World * pWorld = d2game_units::GetWorld();
-    return D2Game::Monsters::Spawn::SpawnMonster(pWorld->pGame, pWorld->pRoom, 0, pWorld->nX + nDx, pWorld->nY, 1);
+    return D2Game::Monsters::Spawn::SpawnMonster(pWorld->pGame, pWorld->pRoom, 0, pWorld->nX + nDx, pWorld->nY, MMODE_NEUTRAL);
 }
 
-int32_t ListCount(D2UnitStrc * pUnit, int32_t nType) {
-    D2UnitDataPlayerStrc * pData = D2Common::Units::GetPlayerData(pUnit);
-    return pData->pPets ? pData->pPets->pPetList[nType].nPets2 : -1;
+int32_t ListCount(UNIT * pUnit, int32_t nType) {
+    D2UnitDataPlayerStrc * pData = D2Common::Units::UnitGetPlayerInfo(pUnit);
+    return pData->pPets ? pData->pPets->pPetList[nType].nCurrent : -1;
 }
 
-void __fastcall CountPet(::SGAMEDATA *, D2UnitStrc *, D2UnitStrc *, void * pArg) {
+void __fastcall CountPet(::SGAMEDATA *, UNIT *, UNIT *, void * pArg) {
     ++*(int *)pArg;
 }
 
@@ -75,9 +75,9 @@ TEST_CASE("d2game player: new pet lists take each type's PetType.txt basemax") {
     ENGINE_TEST_REQUIRE_DATA();
     TestPlayer tPlayer(1, "TestP2PetMax");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pUnit = tPlayer.pUnit;
+    UNIT * pUnit = tPlayer.pUnit;
     Pets::AllocPets(tPlayer.pGame, pUnit);
-    REQUIRE(D2Common::Units::GetPlayerData(pUnit)->pPets != nullptr);
+    REQUIRE(D2Common::Units::UnitGetPlayerInfo(pUnit)->pPets != nullptr);
     for (int32_t n = 0; n < PetTypeCount(); n++) {
         INFO("pet type " << n);
         // PetsSetMaxAndTrimExcess sets type 1 only to a base of exactly 1; AllocPets starts at 0.
@@ -98,7 +98,7 @@ TEST_CASE("d2game player: the necromancer's skeleton cap comes from Raise Skelet
     ENGINE_TEST_REQUIRE_DATA();
     TestPlayer tPlayer(5, "TestP2PetNec");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pUnit = tPlayer.pUnit;
+    UNIT * pUnit = tPlayer.pUnit;
     char szFile[] = "pets_test";
     D2Common::Skills::AddSkill(pUnit, (eD2Skills)70, 1, 0, szFile, 0);
     D2SkillStrc * pSkill = D2Common::Skills::GetSkillByEnum(pUnit, (eD2Skills)70);
@@ -119,11 +119,11 @@ TEST_CASE("d2game player: a registered pet is found, listed and replaced at the 
     REQUIRE(tPlayer.Ok());
     d2game_units::UnitScope tScope;
     ::SGAMEDATA * pGame = tPlayer.pGame;
-    D2UnitStrc * pUnit = tPlayer.pUnit;
+    UNIT * pUnit = tPlayer.pUnit;
     Pets::AllocPets(pGame, pUnit);
     const int32_t nType = FindPetType(false, false);
     REQUIRE(nType > 0);
-    D2UnitStrc * pFirst = SpawnPet(0);
+    UNIT * pFirst = SpawnPet(0);
     REQUIRE(pFirst != nullptr);
     const uint32_t nFirst = UnitGetId(pFirst);
     tPlayer.Drain();
@@ -161,13 +161,13 @@ TEST_CASE("d2game player: a registered pet is found, listed and replaced at the 
 
     // A second pet fits under the cap of 2; a third with the cap at 1 trims to one and then
     // replaces the oldest (sKillPetOnRecast kills the head of the list).
-    D2UnitStrc * pSecond = SpawnPet(2);
+    UNIT * pSecond = SpawnPet(2);
     REQUIRE(pSecond != nullptr);
     const uint32_t nSecond = UnitGetId(pSecond);
     Pets::SkillResummonPet(pGame, pUnit, pSecond, nType, 2);
     CHECK(ListCount(pUnit, nType) == 2);
     CHECK(Pets::GetUnitPetByTypeId(pGame, pUnit, nType, 0) == pFirst);
-    D2UnitStrc * pThird = SpawnPet(4);
+    UNIT * pThird = SpawnPet(4);
     REQUIRE(pThird != nullptr);
     const uint32_t nThird = UnitGetId(pThird);
     Pets::SkillResummonPet(pGame, pUnit, pThird, nType, 1);
@@ -194,10 +194,10 @@ TEST_CASE("d2game player: the hireling is marked dead, revived and freed with th
     REQUIRE(tPlayer.Ok());
     d2game_units::UnitScope tScope;
     ::SGAMEDATA * pGame = tPlayer.pGame;
-    D2UnitStrc * pUnit = tPlayer.pUnit;
+    UNIT * pUnit = tPlayer.pUnit;
     Pets::AllocPets(pGame, pUnit);
     REQUIRE(Pets::GetPetTypeMaxCount(pUnit, kHireable) >= 1);
-    D2UnitStrc * pMerc = SpawnPet(0);
+    UNIT * pMerc = SpawnPet(0);
     REQUIRE(pMerc != nullptr);
     const uint32_t nMerc = UnitGetId(pMerc);
     D2PetDataStrc tData = {0x4242, 0x17, 2};
@@ -240,7 +240,7 @@ TEST_CASE("d2game player: the hireling is marked dead, revived and freed with th
     CHECK(Pets::GetUnitPetByTypeId(pGame, pUnit, kHireable, 0) == pMerc);
     // Freeing the lists frees the hireling's unit (FreePets passes "hireable" for type 7).
     Pets::FreePets(pGame, pUnit);
-    CHECK(D2Common::Units::GetPlayerData(pUnit)->pPets == nullptr);
+    CHECK(D2Common::Units::UnitGetPlayerInfo(pUnit)->pPets == nullptr);
     CHECK(D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, nMerc) == nullptr);
     CHECK(Pets::PetsGetTotalPetCount(pUnit) == 0);
     CHECK(Pets::GetPlayersPetData(pUnit, nMerc) == nullptr);
@@ -254,7 +254,7 @@ TEST_CASE("d2game player: managing pets by type warps, prunes far ones or frees 
     REQUIRE(tPlayer.Ok());
     d2game_units::UnitScope tScope;
     ::SGAMEDATA * pGame = tPlayer.pGame;
-    D2UnitStrc * pUnit = tPlayer.pUnit;
+    UNIT * pUnit = tPlayer.pUnit;
     Pets::AllocPets(pGame, pUnit);
     // The Blood Moor monsters are farther than 40 tiles (0x640 squared) from the town player.
     const int32_t nWarp = FindPetType(true, false);
@@ -263,9 +263,9 @@ TEST_CASE("d2game player: managing pets by type warps, prunes far ones or frees 
     REQUIRE(nWarp > 0);
     REQUIRE(nRange > 0);
     REQUIRE(nNone > 0);
-    D2UnitStrc * pWarped = SpawnPet(0);
-    D2UnitStrc * pFar = SpawnPet(2);
-    D2UnitStrc * pFreed = SpawnPet(4);
+    UNIT * pWarped = SpawnPet(0);
+    UNIT * pFar = SpawnPet(2);
+    UNIT * pFreed = SpawnPet(4);
     REQUIRE(pWarped != nullptr);
     REQUIRE(pFar != nullptr);
     REQUIRE(pFreed != nullptr);
@@ -278,7 +278,7 @@ TEST_CASE("d2game player: managing pets by type warps, prunes far ones or frees 
     REQUIRE(Pets::PetsGetTotalPetCount(pUnit) == 3);
     POINT tAt;
     D2Common::Units::GetCoords(pUnit, &tAt);
-    D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM * pRoom = D2Common::Units::UnitGetRoom(pUnit);
     Pets::PetsManagePetsByType(pGame, pUnit, (uint16_t)tAt.x, (uint16_t)tAt.y);
     // The warping type follows the player into its room and is flagged teleported.
     CHECK(Pets::GetOwnersPetType(pUnit, nWarped) == nWarp);
@@ -306,7 +306,7 @@ TEST_CASE("d2game player: the carry-one flag is read from a unique's UniqueItems
     TestPlayer tPlayer(1, "TestP2Carry1");
     REQUIRE(tPlayer.Ok());
     CHECK(Pets::GetCarry1FlagOfitem(tPlayer.pUnit) == 0);
-    D2UnitStrc * pItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(tPlayer.pUnit->pInventory, 4);
+    UNIT * pItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(tPlayer.pUnit->pInventory, 4);
     REQUIRE(pItem != nullptr);
     CHECK(Pets::GetCarry1FlagOfitem(pItem) == 0);
     // Made unique (quality 7) with each UniqueItems.txt row in turn: in 1.14d only the three unique
@@ -317,7 +317,7 @@ TEST_CASE("d2game player: the carry-one flag is read from a unique's UniqueItems
     D2Common::ITEMS::Items::SetItemDataFileIndex(pItem, (DWORD)-1);
     CHECK(Pets::GetCarry1FlagOfitem(pItem) == 0);
     int nCarry1 = 0;
-    const int nRows = D2Common::ITEMS::Items::sgptDataTable->nTxtUniqueItemsSize;
+    const int nRows = D2Common::ITEMS::Items::sgptDataTable->nNumUniqueItems;
     for (int nRow = 0; nRow < nRows; nRow++) {
         const D2UniqueItemsTxt * pRow = D2Common::ITEMS::Items::sgptDataTable->pTxtUniqueItems + nRow;
         const bool bCharm = strcmp(pRow->index, "Annihilus") == 0 || strcmp(pRow->index, "Hellfire Torch") == 0 ||

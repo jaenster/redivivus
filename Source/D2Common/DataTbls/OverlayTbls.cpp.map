@@ -279,7 +279,7 @@
       ],
       "usedTypes": [
         "D2MonStats2Txt",
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "113a0a6c",
@@ -335,14 +335,14 @@
         "GetCompCodeByIndex",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "MonStatsGetBaseId",
         "CheckClassId"
       ],
       "usedTypes": [
         "D2MonStats2Txt",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "eAct",
         "eD2LevelId",
         "int32_t",

@@ -12,16 +12,16 @@
 
 #include <vector>
 
-struct D2ClientStrc;
-struct D2UnitStrc;
+struct SCLIENT;
+struct UNIT;
 struct SGAMEDATA;
 
 namespace D2GamePlayersTest {
 
 struct TestPlayer {
     ::SGAMEDATA * pGame = nullptr;
-    D2ClientStrc * pClient = nullptr;
-    D2UnitStrc * pUnit = nullptr;
+    SCLIENT * pClient = nullptr;
+    UNIT * pUnit = nullptr;
     uint32_t nClientId = 0;
     int32_t nJoinResult = -1;
 
@@ -59,7 +59,7 @@ std::vector<uint8_t> FindFramedPacket(const std::vector<uint8_t> & aStream, uint
 // a dying or dead one's corpse (RemoveCollisionType COLLIDE_CORPSE over its pattern, as
 // sReviveCorpse does), else its own collision (RemoveCollisionVector). FreeServerUnit and
 // CleanUpClient leave it behind.
-void ClearUnitCollision(D2UnitStrc * pUnit);
+void ClearUnitCollision(UNIT * pUnit);
 
 // The GUIDs of every unit of type nType in the game's unit table.
 std::vector<uint32_t> UnitGuids(::SGAMEDATA * pGame, int32_t nType);

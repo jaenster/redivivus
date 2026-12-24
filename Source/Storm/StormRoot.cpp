@@ -10,8 +10,8 @@
 namespace Storm {
 
 // @blizzard SMsgBreakHandlerChain (SMSG.CPP)
-int __stdcall SMsgBreakHandlerChain(void * pUnderMouse) {
-    int nResult = Source::SEVT::SEvtBreakHandlerChain(pUnderMouse);
+int __stdcall SMsgBreakHandlerChain(void * params) {
+    int nResult = Source::SEVT::SEvtBreakHandlerChain(params);
     return nResult;
 }
 

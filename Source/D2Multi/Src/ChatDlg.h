@@ -160,16 +160,16 @@ void __stdcall LauncherFreeLauncherImages();
 void __stdcall LauncherRestoreFocusToControl();
 BOOL __stdcall LauncherGenerateJoinGameRequestId(struct D2ControlMsg * pControlMsg);
 // OnPress of the chat-lobby user-list page-back button gpCtlLobbyUserListPrevPageButton: ScrollChannelUserList(-10); returns 1.
-// Provenance: asm 0043d9e0 (RET 4); fpOnPressCallback of form record 0070d060 (FORM_Button), created in CreateAllForms at 0043fce8.
+// Provenance: asm 0043d9e0 (RET 4); fpOnPressCallback of form record 0070d060 (D2WIN_BUTTON), created in CreateAllForms at 0043fce8.
 BOOL __stdcall OnPressUserListPrevPage(struct D2ControlMsg * pControlMsg);
 // OnPress of the chat-lobby user-list page-forward button gpCtlLobbyUserListNextPageButton: ScrollChannelUserList(10); returns 1.
-// Provenance: asm 0043da00 (RET 4); fpOnPressCallback of form record 0070d090 (FORM_Button), created in CreateAllForms at 0043fcf7.
+// Provenance: asm 0043da00 (RET 4); fpOnPressCallback of form record 0070d090 (D2WIN_BUTTON), created in CreateAllForms at 0043fcf7.
 BOOL __stdcall OnPressUserListNextPage(struct D2ControlMsg * pControlMsg);
 // OnPress of the chat-lobby user-list line-back button gpCtlLobbyUserListPrevLineButton: ScrollChannelUserList(-1); returns 1.
-// Provenance: asm 0043da20 (RET 4); fpOnPressCallback of form record 0070d0c0 (FORM_Button), created in CreateAllForms at 0043fd06.
+// Provenance: asm 0043da20 (RET 4); fpOnPressCallback of form record 0070d0c0 (D2WIN_BUTTON), created in CreateAllForms at 0043fd06.
 BOOL __stdcall OnPressUserListPrevLine(struct D2ControlMsg * pControlMsg);
 // OnPress of the chat-lobby user-list line-forward button gpCtlLobbyUserListNextLineButton: ScrollChannelUserList(1); returns 1.
-// Provenance: asm 0043da30 (RET 4); fpOnPressCallback of form record 0070d0f0 (FORM_Button), created in CreateAllForms at 0043fd15.
+// Provenance: asm 0043da30 (RET 4); fpOnPressCallback of form record 0070d0f0 (D2WIN_BUTTON), created in CreateAllForms at 0043fd15.
 BOOL __stdcall OnPressUserListNextLine(struct D2ControlMsg * pControlMsg);
 // Sets the active state of the game-list cache control pGameListCache via SetControlActive. Returns TRUE (MOV EAX,1 at 0043dadd); the caller ignores it.
 // Provenance: asm 0043dad0; one caller, UIMenuWaitInLine.
@@ -247,7 +247,7 @@ void __fastcall SetControlParent(struct D2ControlStrc * pControl);
 int __stdcall PollUserProfileReply(int nFrameIndex);
 uint32_t __fastcall SendProfileData(char * szAccount, char * szSex, char * szLocation, char * szDescription);
 BOOL __stdcall ToggleLadderNews(struct D2ControlMsg * pControlMsg);
-// OnPress handler of the chat-commands dialog button (form record 0070ea70, FORM_Button, string 0x13ee, created by UIMenuDialogWindowChatCommands): calls FreeChatCommandsDialog; returns 1.
+// OnPress handler of the chat-commands dialog button (form record 0070ea70, D2WIN_BUTTON, string 0x13ee, created by UIMenuDialogWindowChatCommands): calls FreeChatCommandsDialog; returns 1.
 // Provenance: 1.14d asm 0043f720 CALL 00444e20; MOV EAX,1; RET 4.
 BOOL __stdcall OnPressChatCommandsOK(struct D2ControlMsg * pControlMsg);
 void __stdcall RefreshGameNameDisplay();
@@ -271,13 +271,13 @@ BOOL __stdcall OnPressChatWarningCancel(struct D2ControlMsg * pControlMsg);
 void __fastcall UIMenuDrawTitleOnCenterSmaller(uint16_t * wszTitle, ChatDlgCallback pCallback);
 void __fastcall UIMenuPrintSmallTitleOnCenterScreen(uint16_t * wszText, ChatDlgCallback pCallback);
 // OnPress handler: UpdateButtonVisibility, then FreeAllForms; returns 1.
-// Provenance: asm 00440240 (RET 4); fpOnPressCallback of form record 0070e110 (FORM_Button, string 0x13ef), gaPredefinedForms_b[100], the CANCEL shared by OpenCreateGameDialog, OpenChannelDialog, UIMenuJoinGame and OpenLadderTypeMenu (form 0x64).
+// Provenance: asm 00440240 (RET 4); fpOnPressCallback of form record 0070e110 (D2WIN_BUTTON, string 0x13ef), gaPredefinedForms_b[100], the CANCEL shared by OpenCreateGameDialog, OpenChannelDialog, UIMenuJoinGame and OpenLadderTypeMenu (form 0x64).
 BOOL __stdcall OnPressCloseDialog(struct D2ControlMsg * pControlMsg);
-// OnPress handler of the ladder-board button gaPredefinedForms_b[0x6d] (0070e2c0, FORM_Button, string 0x13ef), created by UIMenuLadderBoardPrintClassesAndTableHeaders: releases gpCtlLobbyChannelButton, gpCtlLobbyCreateButton and gpCtlLobbyJoinButton, destroys the chat forms (FreeAllForms) and reopens the ladder type menu (OpenLadderTypeMenu); returns 1.
+// OnPress handler of the ladder-board button gaPredefinedForms_b[0x6d] (0070e2c0, D2WIN_BUTTON, string 0x13ef), created by UIMenuLadderBoardPrintClassesAndTableHeaders: releases gpCtlLobbyChannelButton, gpCtlLobbyCreateButton and gpCtlLobbyJoinButton, destroys the chat forms (FreeAllForms) and reopens the ladder type menu (OpenLadderTypeMenu); returns 1.
 // Provenance: asm 00440260 (RET 4); sFormsCreateAnyFormFromListEx(0x6d) at 004406fb.
 BOOL __stdcall OnPressCloseLadderBoard(struct D2ControlMsg * pControlMsg);
 BOOL __stdcall UpdateChatRoomList();
-// Callback of the FORM_Timer record gaPredefinedForms_b[0x80] (0070e650), created by UIMenuLadderBoardPrintClassesAndTableHeaders: once gdwLadderRankRequestTimeout has passed and the ladder board text box exists, if the chat-room list changed (UpdateChatRoomList) or a filter change is pending and the selection moved, sends MCP 0x11 RequestLadderData for the selected rank and throttles the next request by 1000 ms; returns 1.
+// Callback of the D2WIN_TIMER record gaPredefinedForms_b[0x80] (0070e650), created by UIMenuLadderBoardPrintClassesAndTableHeaders: once gdwLadderRankRequestTimeout has passed and the ladder board text box exists, if the chat-room list changed (UpdateChatRoomList) or a filter change is pending and the selection moved, sends MCP 0x11 RequestLadderData for the selected rank and throttles the next request by 1000 ms; returns 1.
 // Provenance: 1.14d asm 00440350, called as fpOnPress by D2WinTimer DrawEx 004fd8d2.
 BOOL __stdcall OnTimerRequestLadderData(struct D2ControlMsg * pControlMsg);
 // Updates ladder board display after player click - renders rank cells with class colors and experience

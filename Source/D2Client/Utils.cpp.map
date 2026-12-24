@@ -47,7 +47,7 @@
         "AnimOnSkillCast"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "f83772ac",
       "paramStorage": [
@@ -121,7 +121,7 @@
       ],
       "usedTypes": [
         "D2SeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint64_t"
       ],

@@ -40,7 +40,7 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "HIMC",
         "WCHAR",
         "int32_t",
@@ -69,7 +69,7 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "6ded5e37",
       "paramStorage": [
@@ -94,7 +94,7 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "8f428f8a",
       "paramStorage": [
@@ -148,7 +148,7 @@
         "FreeClientMemory"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "HIMC",
         "HKL",
         "LPCANDIDATELIST"
@@ -195,7 +195,7 @@
         "ResetIMEState"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "e0aab33c",
       "paramStorage": [
@@ -563,7 +563,7 @@
         "SetUIFlag"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "4b7c2970",
       "paramStorage": [
@@ -590,7 +590,7 @@
         "ScrollHistory"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "e70894ac",
       "paramStorage": [
@@ -951,7 +951,7 @@
       ],
       "usedTypes": [
         "D2TextLineStrc",
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "int32_t",
         "uint32_t"
       ],

@@ -191,7 +191,7 @@ template<> void TSExplicitList<SGAMEDATA, -572662307>::UnlinkNode(::SGAMEDATA * 
 
 // Sets the link offset and resets the terminator to empty.
 // Byte-identical to TSExplicitList<CELLIST,..>::SetLinkOffset 006022f0; T not proven (no xrefs), filed with the SGAMEDATA block.
-template void TSExplicitList<SGAMEDATA, -572662307>::SetLinkOffset(int32_t nLinkOffset);
+template void TSExplicitList<SGAMEDATA, -572662307>::SetLinkOffset(int32_t linkoffset);
 
 // Unreferenced copy of SetLinkOffset: sets the link offset and resets the terminator.
 // Byte-identical to TSExplicitList<CELLIST,..>::SetLinkOffset 006022f0; T not proven (no xrefs), filed with the SGAMEDATA block.
@@ -233,7 +233,7 @@ void __thiscall UnlinkNode2(TSExplicitList<::SGAMEDATA, -572662307>* pThis, ::SG
 
 // Changes the link offset; when it differs, unlinks every node first and resets the terminator.
 // Same code as TSExplicitList<CELLIST,..>::ChangeLinkOffset 006026e0; T from its call to UnlinkAll 0044f8e0.
-template void TSExplicitList<SGAMEDATA, -572662307>::ChangeLinkOffset(int32_t nLinkOffset);
+template void TSExplicitList<SGAMEDATA, -572662307>::ChangeLinkOffset(int32_t linkoffset);
 
 // The list constructor: an empty list with link offset 0; same code as TSListConstructor.
 // 0044f9b0 is an out-of-line COMDAT copy with no callers.

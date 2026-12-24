@@ -49,49 +49,49 @@ void __thiscall Destructor(::ListBoxWrapper * pThis) {
 }
 
 // 1.14d mac: 000c1c42 D2Client::UI::ListBox::ListBoxWrapper::OnDownArrow
-int __thiscall OnDownArrow(::ListBoxWrapper * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnDownArrow(::ListBoxWrapper * pThis, PARAMS * pMsg) {
     int nResult = pThis->pImplementation->pVtable->OnDownArrow(pThis->pImplementation, pMsg);
     return nResult;
 }
 
 // 1.14d mac: 000c1c62 D2Client::UI::ListBox::ListBoxWrapper::OnUpArrow
-int __thiscall OnUpArrow(::ListBoxWrapper * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnUpArrow(::ListBoxWrapper * pThis, PARAMS * pMsg) {
     int nResult = pThis->pImplementation->pVtable->OnUpArrow(pThis->pImplementation, pMsg);
     return nResult;
 }
 
 // 1.14d mac: 000c1c82 D2Client::UI::ListBox::ListBoxWrapper::OnRightArrow
-int __thiscall OnRightArrow(::ListBoxWrapper * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnRightArrow(::ListBoxWrapper * pThis, PARAMS * pMsg) {
     int nResult = pThis->pImplementation->pVtable->OnRightArrow(pThis->pImplementation, pMsg);
     return nResult;
 }
 
 // 1.14d mac: 000c1ca2 D2Client::UI::ListBox::ListBoxWrapper::OnLeftArrow
-int __thiscall OnLeftArrow(::ListBoxWrapper * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnLeftArrow(::ListBoxWrapper * pThis, PARAMS * pMsg) {
     int nResult = pThis->pImplementation->pVtable->OnLeftArrow(pThis->pImplementation, pMsg);
     return nResult;
 }
 
 // 1.14d mac: 000c1cc2 D2Client::UI::ListBox::ListBoxWrapper::OnMouseDown
-int __thiscall OnMouseDown(::ListBoxWrapper * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnMouseDown(::ListBoxWrapper * pThis, PARAMS * pMsg) {
     int nResult = pThis->pImplementation->pVtable->OnMouseDown(pThis->pImplementation, pMsg);
     return nResult;
 }
 
 // 1.14d mac: 000c1ce2 D2Client::UI::ListBox::ListBoxWrapper::OnMouseUp
-int __thiscall OnMouseUp(::ListBoxWrapper * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnMouseUp(::ListBoxWrapper * pThis, PARAMS * pMsg) {
     int nResult = pThis->pImplementation->pVtable->OnMouseUp(pThis->pImplementation, pMsg);
     return nResult;
 }
 
 // 1.14d mac: 000c1d02 D2Client::UI::ListBox::ListBoxWrapper::OnMouseMove
-int __thiscall OnMouseMove(::ListBoxWrapper * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnMouseMove(::ListBoxWrapper * pThis, PARAMS * pMsg) {
     int nResult = pThis->pImplementation->pVtable->OnMouseMove(pThis->pImplementation, pMsg);
     return nResult;
 }
 
 // 1.14d mac: 000c1d22 D2Client::UI::ListBox::ListBoxWrapper::OnChar
-int __thiscall OnChar(::ListBoxWrapper * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnChar(::ListBoxWrapper * pThis, PARAMS * pMsg) {
     int nResult = pThis->pImplementation->pVtable->OnChar(pThis->pImplementation, pMsg);
     return nResult;
 }
@@ -130,7 +130,7 @@ void __thiscall Clear(::ListBoxWrapper * pThis) {
 }
 
 // 1.14d mac: 000c1e2a D2Client::UI::ListBox::ListBoxWrapper::OnMouseWheel
-int __thiscall OnMouseWheel(::ListBoxWrapper * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnMouseWheel(::ListBoxWrapper * pThis, PARAMS * pMsg) {
     int nResult = pThis->pImplementation->pVtable->OnMouseWheel(pThis->pImplementation, pMsg);
     return nResult;
 }

@@ -14,10 +14,10 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Forward declarations
-struct D2ArchiveStrc;
+struct ARCHIVEREC;
 struct D2UIFlagInitStrc;
-struct D2UIMouseMsgStrc;
-typedef void (__stdcall *fnD2InitUIFlagFunction)(D2UIMouseMsgStrc * pMouseMsg);
+struct PARAMS;
+typedef void (__stdcall *fnD2InitUIFlagFunction)(PARAMS * pMouseMsg);
 
 extern D2UIFlagInitStrc gsUIEngineFlagInit[4];
 extern D2UIFlagInitStrc gsUIEngineFlagInit2[4];
@@ -29,10 +29,10 @@ extern D2UIFlagInitStrc gsUIEngineFlagInit2[4];
 // with identical flags (004606a8 and 004606b9, ECX=0x6d6a14 both times). They are two independent
 // handles to the same asset; only the consumer distinguishes them, and that is what these names
 // record. Nothing in the binary makes them semantically different.
-extern D2ArchiveStrc * IMG_popupok_DiscPrompt;
-extern D2ArchiveStrc * IMG_okcancelbtn;
+extern ARCHIVEREC * IMG_popupok_DiscPrompt;
+extern ARCHIVEREC * IMG_okcancelbtn;
 // @data IMG_popupok_ConnLost
 // @wasnamed IMG_popupok
 // @evidence Loaded at 004606c5 and drawn by DrawPopupOk(0) from
 // LoaderDrawConnectionLostScreen. See the caveat on 007a523c.
-extern D2ArchiveStrc * IMG_popupok_ConnLost;
+extern ARCHIVEREC * IMG_popupok_ConnLost;

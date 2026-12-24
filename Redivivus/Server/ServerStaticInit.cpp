@@ -32,7 +32,7 @@
 #include "Source/Storm/Source/SEVT.h"
 #include "Source/Storm/Source/SErr.h"
 #include "Source/Storm/Source/SFile.h"
-#include "Source/Storm/WindowHandle.h"
+#include "Source/Storm/Source/SMsg.h"
 
 #ifdef _MSC_VER
 // Visual C++ has no constructor attribute: the function goes into the CRT's initialiser
@@ -72,7 +72,7 @@ extern "C" __attribute__((constructor(200))) void D2RunServerStaticInitializers(
     D2Trace("server staticinit[12] 006ca8c0");
     Storm::Source::SComp::StaticInitSCompCriticalSection();
     D2Trace("server staticinit[13] 006ca8e0");
-    Storm::WindowHandle::StaticInitGWndTrackingList();
+    Storm::Source::SMsg::StaticInitGWndTrackingList();
     D2Trace("server staticinit[14] 006ca900");
     Storm::Source::SEVT::StaticInitGSevtBreakCmdList();
     D2Trace("server staticinit[15] 006ca920");

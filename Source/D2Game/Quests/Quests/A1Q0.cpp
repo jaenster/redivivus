@@ -21,10 +21,10 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     }
 
     ::SGAMEDATA* pGameData = pQuestData->pGame;
-    D2UnitStrc* pPlayer = pQuestArgs->pPlayer;
+    ::UNIT* pPlayer = pQuestArgs->pPlayer;
     /* SetQuestState(QUEST_SpokeToWarriv, QUESTSTATE_Completed): set the one-shot
                          "already greeted Warriv" bit after Warriv's intro dialog. Reused as a flag,
-                         not a rewarded completion. */ D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pPlayer)->pQuestRecord[pGameData->nDifficulty];
+                         not a rewarded completion. */ D2BitBufferStrc* pQuestRecord = D2Common::Units::UnitGetPlayerInfo(pPlayer)->pQuestRecord[pGameData->nDifficulty];
     D2Common::QuestRecord::SetQuestState(pQuestRecord, QUEST_SpokeToWarriv, QUESTSTATE_Completed);
 }
 
@@ -38,7 +38,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
 
     ::SGAMEDATA* pGameData = pQuestData->pGame;
     /* GetQuestState(QUEST_SpokeToWarriv, QUESTSTATE_Completed): test the "already
-                         greeted Warriv" bit; if clear (0), queue the first-greeting gossip line. */ D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer)->pQuestRecord[pGameData->nDifficulty];
+                         greeted Warriv" bit; if clear (0), queue the first-greeting gossip line. */ D2BitBufferStrc* pQuestRecord = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer)->pQuestRecord[pGameData->nDifficulty];
     BOOL bQuestState0 = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_SpokeToWarriv, QUESTSTATE_Completed);
     if (bQuestState0) {
       return;
@@ -53,13 +53,13 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
 
 // StatusFilter (QUEST_SpokeToWarriv). Always returns false — this pseudo-quest has no status/journal entry to display. Stub.
 // 1.14d mac: 002175f2
-bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode) {
+bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, ::UNIT * pUnit, D2BitBufferStrc * pBitBuffer, D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode) {
     return false;
 }
 
 // ActiveFilter (QUEST_SpokeToWarriv). Returns true (gossip/quest active) only for Warriv (class 0x9b) while the "spoke to Warriv" flag is still unset; false once greeted or for any other NPC. Gates whether Warriv's intro gossip is offered.
 // 1.14d mac: 002175f9
-bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx) {
+bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, ::UNIT * pUnit, D2BitBufferStrc * pBitBuffer, ::UNIT * pUnitEx) {
     /* If target is Wariv (Act 1) */ if (nTargetClassId == 0x9b) {
       BOOL bIsQuestInState;
       /* GetQuestState(QUEST_SpokeToWarriv, QUESTSTATE_Completed): Warriv's intro
@@ -76,16 +76,16 @@ bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassI
 // 1.14d mac: 00217478
 void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     memset(&pQuestData->sStateFunctions, 0, sizeof(pQuestData->sStateFunctions));
-    pQuestData->sStateFunctions.fpQuestStateHandler[0] = NpcActivateCallback;
+    pQuestData->sStateFunctions.pCallback[0] = NpcActivateCallback;
     pQuestData->nStateFlag = 0;
     pQuestData->nStateFlagPrev = 0;
     pQuestData->pQuestSpecificData.pA1Q0 = 0;
-    pQuestData->nQuestIdReal = QUEST_SpokeToWarriv;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xb] = ScrollMessageCallback;
+    pQuestData->eFilter = QUEST_SpokeToWarriv;
+    pQuestData->sStateFunctions.pCallback[0xb] = ScrollMessageCallback;
     pQuestData->pNpcMessages = A1Q0::aNpcGossipData;
     pQuestData->bIsActive = '\x01';
-    pQuestData->fpStatusFilter = StatusFilter;
-    pQuestData->fpActiveFilter = ActiveFilter;
+    pQuestData->pStatusFilter = StatusFilter;
+    pQuestData->pActiveFilter = ActiveFilter;
 }
 
 } // namespace D2Game::Quests::QUESTS::A1Q0

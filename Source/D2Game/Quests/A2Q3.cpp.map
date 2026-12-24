@@ -20,7 +20,7 @@
         "GetQuestState"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "d4672a73",
@@ -89,7 +89,7 @@
       ],
       "usedTypes": [
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "22e1db28",
@@ -126,7 +126,7 @@
         "ExecuteFuncForEveryPartyMember"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "8b1599bd",
@@ -165,7 +165,7 @@
       "usedTypes": [
         "D2GSPacketSrv0x",
         "D2SCmdQuestAlertStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "87c5ace1",
@@ -202,7 +202,7 @@
       ],
       "usedTypes": [
         "D2GSPacketSrv0x",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint8_t"
       ],
@@ -239,7 +239,7 @@
       "usedTypes": [
         "D2BitBufferStrc",
         "D2QuestDataStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "06534c5f",
@@ -442,7 +442,7 @@
         "SetQuestState"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "a5197573",
@@ -481,7 +481,7 @@
         "D2SCmdQuestAlertStrc",
         "D2QuestDataA2Q3Strc",
         "D2QuestDataStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "c61a9133",
       "paramStorage": [
@@ -553,7 +553,7 @@
         "D2QuestDataA2Q3Strc",
         "D2QuestDataStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2LevelId"
       ],
@@ -621,7 +621,7 @@
         "InitUpdateEventAttachEventSound"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "cf4b688e",
@@ -660,7 +660,7 @@
       "usedTypes": [
         "D2QuestDataStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -718,10 +718,10 @@
       "usedTypes": [
         "D2ObjectOperateFnArg",
         "D2QuestDataStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SeedStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2LevelId",
         "int32_t"

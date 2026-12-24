@@ -788,21 +788,21 @@ int __fastcall GetStoredReadUserData(int32_t nKeyCount, int32_t nRequestId, char
 }
 
 // 1.14d mac: 00057717
-BOOL __fastcall SendSetEmail(char * szText) {
+BOOL __fastcall SendSetEmail(char * szEmail) {
     uint32_t nStrLen;
     char szEmailBuf[256];
     int32_t nLine;
-    if (!szText) {
+    if (!szEmail) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x55d);
       exit(-1);
     } else {
-      nStrLen = Storm::Source::SSTR::SStrLen(szText);
+      nStrLen = Storm::Source::SSTR::SStrLen(szEmail);
       if (!(nStrLen < 0x100)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x565);
         exit(-1);
       }
 
-      memcpy(szEmailBuf, szText, nStrLen);
+      memcpy(szEmailBuf, szEmail, nStrLen);
       szEmailBuf[nStrLen] = '\0';
       nLine = Send(0x59, szEmailBuf, nStrLen + 1);
       return (uint32_t)(nLine >= 0);
@@ -810,16 +810,16 @@ BOOL __fastcall SendSetEmail(char * szText) {
 }
 
 // 1.14d mac: 00057800
-BOOL __fastcall SendResetPassword(char * szText1, char * szText2) {
+BOOL __fastcall SendResetPassword(char * szAccountName, char * szText2) {
     int32_t nSendResult;
     uint32_t nSize1;
     uint32_t nSize2;
     char szPacketBuf[512];
-    if (!szText1) {
+    if (!szAccountName) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x578);
       exit(-1);
     }
-    if (*szText1 == '\0') {
+    if (*szAccountName == '\0') {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x579);
       exit(-1);
     }
@@ -827,14 +827,14 @@ BOOL __fastcall SendResetPassword(char * szText1, char * szText2) {
       return 0;
     }
 
-    nSize1 = Storm::Source::SSTR::SStrLen(szText1);
+    nSize1 = Storm::Source::SSTR::SStrLen(szAccountName);
     nSize1 += 1;
     if (!(nSize1 <= 0x100)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x581);
       exit(-1);
     }
 
-    memcpy(szPacketBuf, szText1, nSize1);
+    memcpy(szPacketBuf, szAccountName, nSize1);
     nSize2 = Storm::Source::SSTR::SStrLen(szText2);
     nSize2 += 1;
     if (!(nSize2 <= 0x100)) {
@@ -848,13 +848,13 @@ BOOL __fastcall SendResetPassword(char * szText1, char * szText2) {
 }
 
 // 1.14d mac: 00057996
-BOOL __fastcall SendChangeEmail(char * szText1, char * szText2, char * szNewEmail) {
+BOOL __fastcall SendChangeEmail(char * szAccountName, char * szText2, char * szNewEmail) {
     char szPacketBuf[768];
-    if (!szText1) {
+    if (!szAccountName) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x599);
       exit(-1);
     }
-    if (*szText1 == '\0') {
+    if (*szAccountName == '\0') {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x59a);
       exit(-1);
     }
@@ -862,7 +862,7 @@ BOOL __fastcall SendChangeEmail(char * szText1, char * szText2, char * szNewEmai
       return 0;
     }
 
-    uint32_t nSize1 = Storm::Source::SSTR::SStrLen(szText1) + 1;
+    uint32_t nSize1 = Storm::Source::SSTR::SStrLen(szAccountName) + 1;
     if (!(nSize1 <= 0x100)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5a4);
       exit(-1);
@@ -871,7 +871,7 @@ BOOL __fastcall SendChangeEmail(char * szText1, char * szText2, char * szNewEmai
       nSize1 = 0x100;
     }
 
-    memcpy(szPacketBuf, szText1, nSize1);
+    memcpy(szPacketBuf, szAccountName, nSize1);
     char* pCursor = szPacketBuf + nSize1;
     uint32_t nSize2 = Storm::Source::SSTR::SStrLen(szText2) + 1;
     if (!(nSize2 <= 0x100)) {
@@ -1029,16 +1029,16 @@ DWORD __stdcall GetDnsResults(void * lpThreadParam) {
     Debug::BnclientDebugTrace3("Scrambled servlist:");
 
     srand(GetTickCount());
-    for (int i = 0; i < nAddrCount - 1; ++i) {
-      const int nSwap = rand() * (nAddrCount - 1 - i) / 0x8000 + i;
-      if (i > nSwap) {
+    for (int swapA = 0; swapA < nAddrCount - 1; ++swapA) {
+      const int swapB = rand() * (nAddrCount - 1 - swapA) / 0x8000 + swapA;
+      if (swapA > swapB) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ad);
         exit(-1);
       }
-      Debug::BnclientDebugTrace3("%d <-> %d SWAP", i, nSwap);
-      const uint32_t dwAddr = ((in_addr*)ppAddrList[i])->s_addr;
-      ((in_addr*)ppAddrList[i])->s_addr = ((in_addr*)ppAddrList[nSwap])->s_addr;
-      ((in_addr*)ppAddrList[nSwap])->s_addr = dwAddr;
+      Debug::BnclientDebugTrace3("%d <-> %d SWAP", swapA, swapB);
+      const uint32_t dwAddr = ((in_addr*)ppAddrList[swapA])->s_addr;
+      ((in_addr*)ppAddrList[swapA])->s_addr = ((in_addr*)ppAddrList[swapB])->s_addr;
+      ((in_addr*)ppAddrList[swapB])->s_addr = dwAddr;
     }
     Debug::BnclientDebugTrace3("");
 
@@ -1112,13 +1112,13 @@ void __fastcall GetBnetIp(char * szText, int32_t nBufferOutputLength) {
 
 // Returns current Battle.net connection state into output parameter. Validates param is non-null.
 // 1.14d mac: 00050e4a
-void __fastcall GetConnectionState(uint32_t * pdwOutState) {
-    if (!pdwOutState) {
+void __fastcall GetConnectionState(uint32_t * pState) {
+    if (!pState) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x280);
       exit(-1);
     }
 
-    *pdwOutState = g_nBNetConnectionState;
+    *pState = g_nBNetConnectionState;
 }
 
 // 1.14d mac: 00050e8d
@@ -1856,7 +1856,7 @@ static __time32_t __stdcall GetTime32(__time32_t * pTime) {
 
 // Hashes CD key data using Storm SBig (SHA-1-like) algorithm. Used for both 16-char and 26-char CD keys. Produces 20-byte hash output.
 void __fastcall HashCDKeyData(void * pOutHash, void * pTokenData, uint32_t nDataLength) {
-    D2Sha1ContextStrc aSHA1Ctx;
+    Sha1 aSHA1Ctx;
     Storm::Source::SSignature::Sha1Init(&aSHA1Ctx);
     Storm::Source::SSignature::Sha1Append(&aSHA1Ctx, (uint8_t*)pTokenData, nDataLength);
     Storm::Source::SSignature::Sha1Finalize(&aSHA1Ctx, (uint8_t*)pOutHash);

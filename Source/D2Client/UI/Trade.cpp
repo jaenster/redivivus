@@ -50,21 +50,21 @@ void __stdcall DrawTradePrompt() {
       bIsDialogActive = DrawIsDialogActive();
       if (!bIsDialogActive) {
         if (nMouseX2 >= Inv::gnPanelOffsetX + 0x111 && nMouseX2 <= Inv::gnPanelOffsetX + 0x133 && nMouseY >= 0xa8 - Inv::gnPanelOffsetY && nMouseY <= 0xca - Inv::gnPanelOffsetY) {
-          D2Win::Src::D2WinFont::TextTooltipSetAttributes(D2Lang::StrTable::strtable::GetLocaleString(0x1023), Inv::gnPanelOffsetX + 0xef, 0xa7 - Inv::gnPanelOffsetY, 0, 0);
+          D2Win::Src::D2WinFont::TextTooltipSetAttributes(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1023), Inv::gnPanelOffsetX + 0xef, 0xa7 - Inv::gnPanelOffsetY, 0, 0);
         }
         if (nMouseX2 >= Inv::gnPanelOffsetX + 0xdd && nMouseX2 <= Inv::gnPanelOffsetX + 0xff && nMouseY >= 0x17f - Inv::gnPanelOffsetY && nMouseY <= 0x1a1 - Inv::gnPanelOffsetY) {
-          D2Win::Src::D2WinFont::TextTooltipSetAttributes(D2Lang::StrTable::strtable::GetLocaleString(0x1023), Inv::gnPanelOffsetX + 0xbb, 0x17e - Inv::gnPanelOffsetY, 0, 0);
+          D2Win::Src::D2WinFont::TextTooltipSetAttributes(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1023), Inv::gnPanelOffsetX + 0xbb, 0x17e - Inv::gnPanelOffsetY, 0, 0);
         }
         if (nMouseX2 >= Inv::gnPanelOffsetX + 0x111 && nMouseX2 <= Inv::gnPanelOffsetX + 0x133 && nMouseY >= 0x17f - Inv::gnPanelOffsetY && nMouseY <= 0x1a1 - Inv::gnPanelOffsetY) {
-          D2Win::Src::D2WinFont::TextTooltipSetAttributes(D2Lang::StrTable::strtable::GetLocaleString(0x1022), Inv::gnPanelOffsetX + 0x107, 0x17e - Inv::gnPanelOffsetY, 0, 0);
+          D2Win::Src::D2WinFont::TextTooltipSetAttributes(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1022), Inv::gnPanelOffsetX + 0x107, 0x17e - Inv::gnPanelOffsetY, 0, 0);
         }
       }
     }
 
-    D2UnitStrc* pPlayer;
+    ::UNIT* pPlayer;
     pPlayer = UNIT::Player::GetPlayerUnitUI();
     if (pPlayer) {
-      D2RoomStrc* pCurrentRoom;
+      ROOM* pCurrentRoom;
       pPlayer = UNIT::Player::GetPlayerUnitUI();
       pCurrentRoom = D2Common::Units::UnitGetRoom(pPlayer);
       bIsDialogActive = UNIT::Player::IsPlayerDead();
@@ -94,8 +94,8 @@ void __stdcall DrawTradePrompt() {
       return;
     }
     if (Trade::g_nTradeWindowState == 1) {
-      if (Dialog::gpTradeCancelDialog) {
-        Dialog::DrawBackground(Dialog::gpTradeCancelDialog);
+      if (Dialog::sghDialogWaitingForOther) {
+        Dialog::DrawBackground(Dialog::sghDialogWaitingForOther);
         return;
       }
     } else if (Trade::g_nTradeWindowState == 2 && Dialog::gpTradeAgreeDialog) {
@@ -114,9 +114,9 @@ void __stdcall InitTradeState() {
 // 1.14d mac: 000f3b28
 void __fastcall CloseTradeWindow(int32_t bToggleInventory) {
     gbTradeWindowOpen = 0;
-    if (Dialog::gpTradeCancelDialog) {
-      Dialog::FreeDialogStrc(Dialog::gpTradeCancelDialog);
-      Dialog::gpTradeCancelDialog = 0;
+    if (Dialog::sghDialogWaitingForOther) {
+      Dialog::FreeDialogStrc(Dialog::sghDialogWaitingForOther);
+      Dialog::sghDialogWaitingForOther = 0;
     }
     if (Dialog::gpTradeAgreeDialog) {
       Dialog::FreeDialogStrc(Dialog::gpTradeAgreeDialog);
@@ -169,7 +169,7 @@ namespace D2Client::UI::Trade {
 
 // 1.14d mac: 000f49b9
 int __stdcall ConfirmExchange() {
-    Sound::SoundPlaySound(SOUND_CURSOR_SELECT, nullptr, 0, 0, 0);
+    Sound::SoundPlaySound(ESOUND_CURSOR_SELECT, nullptr, 0, 0, 0);
     Dialog::FreeDialogStrc(Dialog::gpTradeAgreeDialog);
     Dialog::gpTradeAgreeDialog = 0;
     g_nTradeWindowState = 3;
@@ -179,7 +179,7 @@ int __stdcall ConfirmExchange() {
 
 // 1.14d mac: 000f4924
 int __stdcall GetPlayerGoldAmount() {
-    Sound::SoundPlaySound(SOUND_CURSOR_SELECT, nullptr, 0, 0, 0);
+    Sound::SoundPlaySound(ESOUND_CURSOR_SELECT, nullptr, 0, 0, 0);
     Dialog::FreeDialogStrc(Dialog::gpTradeAgreeDialog);
     Dialog::gpTradeAgreeDialog = 0;
     g_nTradeWindowState = 7;
@@ -195,22 +195,22 @@ int __stdcall DrawAgreeToTrade() {
 
     Dialog::gpTradeAgreeDialog = Dialog::AllocDialogStrc(0x140, 100, GetPlayerGoldAmount, GetPlayerGoldAmount, 0, 1, 1, 0, 0, 0, 1);
     Dialog::SetHighlightStyle(Dialog::gpTradeAgreeDialog, 1);
-    Dialog::AddStringData(Dialog::gpTradeAgreeDialog, D2Lang::StrTable::strtable::GetLocaleString(0xfca), 0xf, 0, 0, 1, 0, 0);
+    Dialog::AddStringData(Dialog::gpTradeAgreeDialog, D2Lang::StrTable::strtable::StrGetStringByIndex(0xfca), 0xf, 0, 0, 1, 0, 0);
     int32_t nLineNum = 1;
     fpDialogFunc pfnConfirmOnClick = ConfirmExchange;
-    Dialog::AddStringData(Dialog::gpTradeAgreeDialog, D2Lang::StrTable::strtable::GetLocaleString(0xd49), 0xf, 0, 0, 1, pfnConfirmOnClick, nLineNum);
+    Dialog::AddStringData(Dialog::gpTradeAgreeDialog, D2Lang::StrTable::strtable::StrGetStringByIndex(0xd49), 0xf, 0, 0, 1, pfnConfirmOnClick, nLineNum);
     nLineNum = 1;
     fpDialogFunc pfnCancelOnClick = GetPlayerGoldAmount;
-    Dialog::AddStringData(Dialog::gpTradeAgreeDialog, D2Lang::StrTable::strtable::GetLocaleString(0xd48), 0xf, 0, 0, 1, pfnCancelOnClick, nLineNum);
+    Dialog::AddStringData(Dialog::gpTradeAgreeDialog, D2Lang::StrTable::strtable::StrGetStringByIndex(0xd48), 0xf, 0, 0, 1, pfnCancelOnClick, nLineNum);
     Dialog::SetSelectedLine(Dialog::gpTradeAgreeDialog, -1);
     return 1;
 }
 
 // 1.14d mac: 000f4a43
 int __stdcall GetPartnerGoldAmount() {
-    Sound::SoundPlaySound(SOUND_CURSOR_SELECT, nullptr, 0, 0, 0);
-    Dialog::FreeDialogStrc(Dialog::gpTradeCancelDialog);
-    Dialog::gpTradeCancelDialog = 0;
+    Sound::SoundPlaySound(ESOUND_CURSOR_SELECT, nullptr, 0, 0, 0);
+    Dialog::FreeDialogStrc(Dialog::sghDialogWaitingForOther);
+    Dialog::sghDialogWaitingForOther = 0;
     g_nTradeWindowState = 7;
     gdwTradeThrottleTimestamp = GetTickCount();
     GAME::Msg::D2GSSendShortShortShort(0x4f, 2, 0, 0);
@@ -218,18 +218,18 @@ int __stdcall GetPartnerGoldAmount() {
 }
 
 void __stdcall HandleTradeCancel() {
-    if (Dialog::gpTradeCancelDialog) {
+    if (Dialog::sghDialogWaitingForOther) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x13d);
       exit(-1);
     }
 
-    Dialog::gpTradeCancelDialog = Dialog::AllocDialogStrc(0x140, 100, GetPartnerGoldAmount, GetPartnerGoldAmount, 0, 1, 1, 0, 0, 0, 1);
-    Dialog::SetHighlightStyle(Dialog::gpTradeCancelDialog, 1);
-    Dialog::AddStringData(Dialog::gpTradeCancelDialog, D2Lang::StrTable::strtable::GetLocaleString(0xfcb), 0xf, 0, 0, 1, 0, 0);
+    Dialog::sghDialogWaitingForOther = Dialog::AllocDialogStrc(0x140, 100, GetPartnerGoldAmount, GetPartnerGoldAmount, 0, 1, 1, 0, 0, 0, 1);
+    Dialog::SetHighlightStyle(Dialog::sghDialogWaitingForOther, 1);
+    Dialog::AddStringData(Dialog::sghDialogWaitingForOther, D2Lang::StrTable::strtable::StrGetStringByIndex(0xfcb), 0xf, 0, 0, 1, 0, 0);
     int32_t nOnClickParam = 1;
     fpDialogFunc fpCancelCallback = GetPartnerGoldAmount;
-    Dialog::AddStringData(Dialog::gpTradeCancelDialog, D2Lang::StrTable::strtable::GetLocaleString(0xd48), 0xf, 0, 0, 1, fpCancelCallback, nOnClickParam);
-    Dialog::SetSelectedLine(Dialog::gpTradeCancelDialog, -1);
+    Dialog::AddStringData(Dialog::sghDialogWaitingForOther, D2Lang::StrTable::strtable::StrGetStringByIndex(0xd48), 0xf, 0, 0, 1, fpCancelCallback, nOnClickParam);
+    Dialog::SetSelectedLine(Dialog::sghDialogWaitingForOther, -1);
 }
 
 // 1.14d mac: 000f3f38
@@ -295,7 +295,7 @@ void __fastcall SCmdTradeRequest(uint8_t * pBytes) {
         return;
 
       case 10: {
-        D2UnitStrc* pUnit = UNIT::CUnit::UnitGetFromId(gnTradeGoldUpdateBuffer, UNIT_PLAYER);
+        ::UNIT* pUnit = UNIT::CUnit::UnitGetFromId(gnTradeGoldUpdateBuffer, UNIT_PLAYER);
         if (pUnit) {
           UNIT::UnitSnd::PlayPlayerSound(pUnit, 0x17);
         }
@@ -391,9 +391,9 @@ void __fastcall SCmdTradeRequest(uint8_t * pBytes) {
             gnTradeAcceptedFlags = 0;
             Inv::PlayTradeStatusSound(0, 0);
             g_nTradeWindowState = 3;
-            if (Dialog::gpTradeCancelDialog) {
-              Dialog::FreeDialogStrc(Dialog::gpTradeCancelDialog);
-              Dialog::gpTradeCancelDialog = 0;
+            if (Dialog::sghDialogWaitingForOther) {
+              Dialog::FreeDialogStrc(Dialog::sghDialogWaitingForOther);
+              Dialog::sghDialogWaitingForOther = 0;
             }
             return;
 

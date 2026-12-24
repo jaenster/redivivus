@@ -45,7 +45,7 @@ public:
     bool Ok() const { return mpMove->Moved() && d2game_quests_a1::LevelOf(mpPlayer) == meLevel; }
 
 private:
-    D2UnitStrc * mpPlayer;
+    UNIT * mpPlayer;
     eD2LevelId meLevel;
     d2game_quests_a1::ScopedMove * mpMove = nullptr;
 };
@@ -70,7 +70,7 @@ TEST_CASE("quests: A2Q6 Tyrael's portal home moves the quest to 4 and locks the 
     pQuest->nStateFlag = 3;
     pBlock->bTyraelPortalSpawnLock = 0;
     pBlock->bTyraelPortalFlag = 0;
-    pQuest->sStateFunctions.fpQuestStateHandler[2] = nullptr;
+    pQuest->sStateFunctions.pCallback[2] = nullptr;
     // Another message from Tyrael: nothing.
     D2QuestArgStrc tOther = MakeMessageArg(pGame, tPlayer.pUnit, kTyrael, 0x12f);
     A2Q6::ScrollMessageCallback(pQuest, &tOther);
@@ -86,7 +86,7 @@ TEST_CASE("quests: A2Q6 Tyrael's portal home moves the quest to 4 and locks the 
     CHECK(pBlock->bTyraelPortalSpawnLock == 1);
     CHECK(pBlock->bTyraelPortalFlag == 1);
     CHECK(pBlock->bPortalSpawnInProgress == 0);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[2] == A2Q6::NpcDeactivateCallback);
+    CHECK(pQuest->sStateFunctions.pCallback[2] == A2Q6::NpcDeactivateCallback);
     CHECK(Has(pRecord, QUEST_TheSevenTombs, QUESTSTATE_CannotCompleteQuestInGame));
     CHECK_FALSE(Has(pRecord, QUEST_TheSevenTombs, QUESTSTATE_Step0x03));
 
@@ -182,7 +182,7 @@ TEST_CASE("quests: A2Q6 the tomb chamber object starts open unless the portal is
         pBlock->bPortalCreated = (uint8_t)aRows[i].bCreated;
         pBlock->bPortalCreatePending = (uint8_t)aRows[i].bPending;
         pBlock->bChamberObjectPresent = 0;
-        D2Common::Units::ChangeAnimMode(tObject.Get(), 1);
+        D2Common::Units::ChangeAnimMode(tObject.Get(), OBJECT_MODE_OPERATING);
         A2Q6::InitFuncTombChamberObject(&tArg);
         CHECK(UnitGetMode(tObject.Get()) == aRows[i].nMode);
         CHECK(pBlock->bChamberObjectPresent == 1);
@@ -200,7 +200,7 @@ TEST_CASE("quests: A2Q6 the staff used against a monster reads its position from
     D2QuestDataA2Q6Strc * pBlock = Quest(pGame, QUESTINT_TheSevenTombs)->pQuestSpecificData.pA2Q6;
     D2BitBufferStrc * pRecord = Record(tPlayer);
     Clear(pRecord, QUEST_TheHoradricStaff);
-    D2UnitStrc * pMonster = MonsterBeside(tPlayer, MonsterUnitSkeleton1, 3, 3);
+    UNIT * pMonster = MonsterBeside(tPlayer, MonsterUnitSkeleton1, 3, 3);
     REQUIRE(pMonster);
 
     // Already armed: no second timer, the flags still set; the record completes for the actor.

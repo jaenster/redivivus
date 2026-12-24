@@ -78,8 +78,8 @@
       ],
       "usedTypes": [
         "D2LightMapStrc",
-        "D2UnitStrc",
-        "eD2UnitType",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -139,7 +139,7 @@
       "dh": "8471f929",
       "paramStorage": [
         [
-          "pLightMap",
+          "pLight",
           "ECX:4"
         ],
         [
@@ -172,7 +172,7 @@
       "dh": "0b16e6e3",
       "paramStorage": [
         [
-          "pLightMap",
+          "pLight",
           "ECX:4"
         ],
         [
@@ -204,7 +204,7 @@
       "dh": "378cfe72",
       "paramStorage": [
         [
-          "pLightMap",
+          "pLight",
           "ECX:4"
         ]
       ]
@@ -248,7 +248,7 @@
       "dh": "80041e0a",
       "paramStorage": [
         [
-          "pLightMap",
+          "pLight",
           "ECX:4"
         ],
         [
@@ -317,7 +317,7 @@
       "dh": "a43b1246",
       "paramStorage": [
         [
-          "pLightMap",
+          "pLight",
           "ECX:4"
         ]
       ]
@@ -383,7 +383,7 @@
       ],
       "usedTypes": [
         "D2ColorInfo",
-        "D2RoomStrc",
+        "ROOM",
         "uint32_t"
       ],
       "dh": "6ee70c30",
@@ -435,9 +435,9 @@
       ],
       "usedTypes": [
         "D2DrlgRoomCoordsStrc",
-        "D2RoomStrc",
-        "D2RoomStrc *",
-        "D2UnitStrc",
+        "ROOM",
+        "ROOM *",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "8a4c40b4",
@@ -465,7 +465,7 @@
         "sFillGridRect"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "f4075d5e"
     },
@@ -532,8 +532,8 @@
       ],
       "usedTypes": [
         "D2LightMapStrc",
-        "D2UnitStrc",
-        "eD2UnitType",
+        "UNIT",
+        "UNIT_TYPE",
         "uint32_t",
         "uint8_t"
       ],
@@ -709,17 +709,17 @@
       ],
       "usedTypes": [
         "D2LightMapStrc",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "eCollisionFlags",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
       "dh": "68fa3a73",
       "paramStorage": [
         [
-          "pLightMap",
+          "pLight",
           "ESI:4"
         ]
       ]
@@ -751,7 +751,7 @@
       "dh": "83536f40",
       "paramStorage": [
         [
-          "pLightMap",
+          "pLight",
           "EDI:4"
         ]
       ]
@@ -782,8 +782,8 @@
       ],
       "usedTypes": [
         "D2LightMapStrc",
-        "D2UnitStrc",
-        "eD2UnitType",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "c08afff5",
@@ -816,8 +816,8 @@
         "CheckCollisionBlockPlayerMissile"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "eCollisionFlags"
       ],
       "dh": "f4309e39"
@@ -865,8 +865,8 @@
       ],
       "usedTypes": [
         "D2LightMapStrc",
-        "D2UnitStrc",
-        "eD2UnitType"
+        "UNIT",
+        "UNIT_TYPE"
       ],
       "dh": "94fd4a5f"
     },
@@ -913,9 +913,9 @@
       ],
       "usedTypes": [
         "D2LightMapStrc",
-        "D2RoomStrc",
-        "D2UnitStrc",
-        "eD2UnitType"
+        "ROOM",
+        "UNIT",
+        "UNIT_TYPE"
       ],
       "dh": "c87e562e",
       "paramStorage": [

@@ -53,7 +53,7 @@
         "SetUIFlag"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2UIvarsSetType",
         "int32_t"
       ],
@@ -180,7 +180,7 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "uint16_t",
         "uint32_t"
       ],
@@ -215,7 +215,7 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "uint16_t",
         "uint32_t"
       ],
@@ -249,7 +249,7 @@
         "IsMouseOnStatButton"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "uint32_t"
       ],
       "dh": "8374a520",
@@ -282,7 +282,7 @@
         "IsMouseOnSkillButton"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "uint16_t",
         "uint32_t"
       ],

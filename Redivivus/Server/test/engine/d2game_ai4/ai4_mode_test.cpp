@@ -25,7 +25,7 @@ constexpr int kSiegeBeast = 441;
 // doomknight1: monstats2 doomknight1 has an S3 animation (mS3 1).
 constexpr int kDoomKnight = 310;
 
-void ToMode(::SGAMEDATA * pGame, D2UnitStrc * p, uint32_t nMode) {
+void ToMode(::SGAMEDATA * pGame, UNIT * p, uint32_t nMode) {
     D2Game::UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, p, nMode);
 }
 
@@ -36,7 +36,7 @@ TEST_CASE("ai4 mode: the stored path overrides keep the nonzero parts and reset 
     UnitScope tScope;
     Field f(1, "ai4mod1");
     REQUIRE(f.Ok());
-    D2UnitStrc * pMon = f.Spawn(kZombie, 4, 0, 0x4501);
+    UNIT * pMon = f.Spawn(kZombie, 4, 0, 0x4501);
     REQUIRE(pMon != nullptr);
     D2MonsterPathParamStrc * pParam = MM::GetAiParamFromUnit(pMon);
     REQUIRE(pParam != nullptr);
@@ -74,7 +74,7 @@ TEST_CASE("ai4 mode: skill 3 plays its cycle out and goes on to skill 4") {
     UnitScope tScope;
     Field f(1, "ai4mod2");
     REQUIRE(f.Ok());
-    D2UnitStrc * pMon = f.Spawn(kDoomKnight, 4, 1, 0x4502);
+    UNIT * pMon = f.Spawn(kDoomKnight, 4, 1, 0x4502);
     REQUIRE(pMon != nullptr);
     ::SGAMEDATA * pGame = f.Game();
     // MonmodeUpdateSkill3 (mac 001dcc63): one frame per call, Skill4 (0xb) at the cycle's end.
@@ -100,13 +100,13 @@ TEST_CASE("ai4 mode: the death update ends at once, a sand leaper's only at its 
     ::SGAMEDATA * pGame = f.Game();
     // MonmodeUpdateDeath (mac 001dc90c): not a sand leaper (IsSandLeaper, BaseId 0x4e) goes to Dead
     // (0xc) on the first call.
-    D2UnitStrc * pZombie = f.Spawn(kZombie, 4, -1, 0x4503);
+    UNIT * pZombie = f.Spawn(kZombie, 4, -1, 0x4503);
     REQUIRE(pZombie != nullptr);
     ToMode(pGame, pZombie, kModeDeath);
     CHECK(MM::MonmodeUpdateDeath(pGame, pZombie) == 1);
     CHECK(Mode(pZombie) == kModeDead);
     // A sand leaper plays its death cycle out first.
-    D2UnitStrc * pLeaper = f.Spawn(kSandLeaper, -4, 1, 0x4504);
+    UNIT * pLeaper = f.Spawn(kSandLeaper, -4, 1, 0x4504);
     REQUIRE(pLeaper != nullptr);
     REQUIRE(D2Common::Monsters::MONSTERS::IsSandLeaper(pLeaper, 0));
     ToMode(pGame, pLeaper, kModeDeath);
@@ -127,8 +127,8 @@ TEST_CASE("ai4 mode: a dead siege beast's owner stomps where it stands, or dies 
     Field f(1, "ai4mod4");
     REQUIRE(f.Ok());
     ::SGAMEDATA * pGame = f.Game();
-    D2UnitStrc * pBeast = f.Spawn(kSiegeBeast, 5, 0, 0x4505);
-    D2UnitStrc * pOwner = f.Spawn(kSiegeBeast, -5, 0, 0x4506);
+    UNIT * pBeast = f.Spawn(kSiegeBeast, 5, 0, 0x4505);
+    UNIT * pOwner = f.Spawn(kSiegeBeast, -5, 0, 0x4506);
     REQUIRE(pBeast != nullptr);
     REQUIRE(pOwner != nullptr);
     // No owner: nothing happens (MonmodeOwnerCastOrDie returns on a null monstats row).
@@ -159,13 +159,13 @@ TEST_CASE("ai4 mode: the party slot lookup finds a unit's node and sets and clea
     Field f(1, "ai4mod5");
     REQUIRE(f.Ok());
     ::SGAMEDATA * pGame = f.Game();
-    D2UnitStrc * pA = f.Spawn(kZombie, 3, 3, 0x4507);
-    D2UnitStrc * pB = f.Spawn(kZombie, -3, 3, 0x4508);
+    UNIT * pA = f.Spawn(kZombie, 3, 3, 0x4507);
+    UNIT * pB = f.Spawn(kZombie, -3, 3, 0x4508);
     REQUIRE(pA != nullptr);
     REQUIRE(pB != nullptr);
     namespace Create = D2Game::Monster::Create;
     // Not on a node table (nNodeTableIndex 0xb): no slot.
-    REQUIRE(pA->nNodeTableIndex == D2_UNIT_NODES_NONE);
+    REQUIRE(pA->nListNo == TARGET_LISTNO_NULL);
     CHECK(Create::FindUnitInPartySlot(pA, pGame) == nullptr);
     CHECK(Create::FindUnitInPartySlot(nullptr, pGame) == nullptr);
     CHECK(Create::FindUnitInPartySlot(pA, nullptr) == nullptr);
@@ -174,7 +174,7 @@ TEST_CASE("ai4 mode: the party slot lookup finds a unit's node and sets and clea
     D2UnitNodeStrc * pHead8 = pGame->pUnitNodes[D2_UNIT_NODES_GOOD];
     D2Game::GAME::Targets::AddNodeToTable(pGame, pA, nullptr, D2_UNIT_NODES_GOOD);
     D2Game::GAME::Targets::AddNodeToTable(pGame, pB, nullptr, D2_UNIT_NODES_GOOD);
-    REQUIRE(pA->nNodeTableIndex == D2_UNIT_NODES_GOOD);
+    REQUIRE(pA->nListNo == D2_UNIT_NODES_GOOD);
     D2UnitNodeStrc * pNodeB = pGame->pUnitNodes[D2_UNIT_NODES_GOOD];
     REQUIRE(pNodeB != nullptr);
     D2UnitNodeStrc * pNodeA = pNodeB->pPrev;

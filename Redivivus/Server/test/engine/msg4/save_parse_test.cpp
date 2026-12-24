@@ -60,7 +60,7 @@ TEST_CASE("msg4: an extended current-format item record reads every field in ord
     Bits b;
     // flags, format 10, code 32, equip 5, storage 3, ilvl 12, mode 3, quality 4, price s20,
     // durability 8, max 8, x 5, y 3, file index s10, init seed 32, mod seed 32, page 8.
-    b.Put(ITEMFLAG_100000 | ITEMFLAG_IDENTIFIED, 32).Put(0x65, 10).Put(Code("hax "), 32).Put(4, 5).Put(5, 3).Put(0xa63, 12);
+    b.Put(ITEM_FLAG_100000 | ITEM_FLAG_IDENTIFIED, 32).Put(0x65, 10).Put(Code("hax "), 32).Put(4, 5).Put(5, 3).Put(0xa63, 12);
     b.Put(2, 3).Put(7, 4).Put(0xffffe, 20).Put(0x81, 8).Put(0xfe, 8).Put(9, 5).Put(3, 3).Put(0x3fd, 10);
     b.Put(0x12345678, 32).Put(0x9abcdef0, 32).Put(0x44, 8);
     D2UnknownItemRelatedStruct t;
@@ -68,7 +68,7 @@ TEST_CASE("msg4: an extended current-format item record reads every field in ord
     // 227 bits: 28 whole bytes and three bits of the 29th.
     CHECK(nRead == 29);
     CHECK(nRead == b.Bytes());
-    CHECK(t.neD2ItemFlag == (ITEMFLAG_100000 | ITEMFLAG_IDENTIFIED));
+    CHECK(t.neD2ItemFlag == (ITEM_FLAG_100000 | ITEM_FLAG_IDENTIFIED));
     // The asm keeps the low byte of the format (and of ilvl, durability and position): & 0xff.
     CHECK(t.wItemFormat == 0x65);
     CHECK(CodeOf(t) == Code("hax "));
@@ -96,7 +96,7 @@ TEST_CASE("msg4: a compact current-format record reads the short layout and the 
     ENGINE_TEST_REQUIRE_DATA();
     Bits b;
     // flags, format 10, equip 5, mode 3, x 5, y 3, page 8, code 32 (no ear flag).
-    b.Put(ITEMFLAG_100000 | ITEMFLAG_COMPACT, 32).Put(0x60, 10).Put(0x1f, 5).Put(6, 3).Put(0x11, 5).Put(5, 3).Put(0x88, 8).Put(Code("hp1 "), 32);
+    b.Put(ITEM_FLAG_100000 | ITEM_FLAG_COMPACT, 32).Put(0x60, 10).Put(0x1f, 5).Put(6, 3).Put(0x11, 5).Put(5, 3).Put(0x88, 8).Put(Code("hp1 "), 32);
     D2UnknownItemRelatedStruct t;
     const int32_t nRead = Parse(t, b);
     // 98 bits: 13 bytes.
@@ -120,7 +120,7 @@ TEST_CASE("msg4: a compact current-format record reads the short layout and the 
 TEST_CASE("msg4: a compact ear record reads the class, the level and sixteen name characters") {
     ENGINE_TEST_REQUIRE_DATA();
     Bits b;
-    b.Put(ITEMFLAG_100000 | ITEMFLAG_COMPACT | ITEMFLAG_BODYPART, 32).Put(0x60, 10).Put(0, 5).Put(0, 3).Put(2, 5).Put(1, 3).Put(0, 8);
+    b.Put(ITEM_FLAG_100000 | ITEM_FLAG_COMPACT | ITEM_FLAG_BODYPART, 32).Put(0x60, 10).Put(0, 5).Put(0, 3).Put(2, 5).Put(1, 3).Put(0, 8);
     // ear: class 3, level 8, then always 16 seven-bit characters (no stop at the NUL).
     b.Put(4, 3).Put(0x63, 8);
     const char kName[16] = {'D', 'i', 'a', 'b', 'l', 'o', 0, 'X', 'Y', 'Z', 0, 0, 0, 0, 0, 'Q'};
@@ -145,7 +145,7 @@ TEST_CASE("msg4: a legacy record maps its old item index and answers 0x19") {
     // equip 5, storage 3, ilvl 12, old index s10, mode 3, quality 4, price s20, durability 8, max 8,
     // x 5, y 3, file index s10, init seed 32, mod seed 32, page 8.
     auto Legacy = [](Bits & b, uint32_t nOldIndex) {
-        b.Put(ITEMFLAG_IDENTIFIED, 32).Put(1, 5).Put(2, 3).Put(0x7ff, 12).Put(nOldIndex, 10).Put(3, 3).Put(4, 4).Put(100, 20);
+        b.Put(ITEM_FLAG_IDENTIFIED, 32).Put(1, 5).Put(2, 3).Put(0x7ff, 12).Put(nOldIndex, 10).Put(3, 3).Put(4, 4).Put(100, 20);
         b.Put(20, 8).Put(30, 8).Put(6, 5).Put(2, 3).Put(0x200, 10).Put(0xdeadbeef, 32).Put(0xcafef00d, 32).Put(0, 8);
     };
     Bits b;
@@ -184,7 +184,7 @@ TEST_CASE("msg4: a legacy ear record stops its name at the NUL") {
     ENGINE_TEST_REQUIRE_DATA();
     Bits b;
     // equip 5, a skipped s10, mode 3, x 5, y 3, class s10, page 8, level 8, then up to 16 chars.
-    b.Put(ITEMFLAG_BODYPART, 32).Put(3, 5).Put(0x155, 10).Put(1, 3).Put(7, 5).Put(4, 3).Put(2, 10).Put(0x22, 8).Put(0x50, 8);
+    b.Put(ITEM_FLAG_BODYPART, 32).Put(3, 5).Put(0x155, 10).Put(1, 3).Put(7, 5).Put(4, 3).Put(2, 10).Put(0x22, 8).Put(0x50, 8);
     b.Put('A', 7).Put('b', 7).Put(0, 7).Put('Z', 7);
     D2UnknownItemRelatedStruct t;
     CHECK(Parse(t, b) == 0x19);

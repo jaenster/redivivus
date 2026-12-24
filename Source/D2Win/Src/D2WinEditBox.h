@@ -39,26 +39,26 @@ typedef void (__stdcall *fpD2WinEditBoxSubmit)(uint16_t * wszText);
 namespace D2Win::Src::D2WinEditBox {
 
 // Function declarations
-// Sets pEditBox->fpFilterCallback (+0x268), the per-key filter HandleKeyPress calls with (pEditBox, nCursorIndex, pointer to the key char) and whose 0 rejects the key. Every caller passes a code address in EDX (0042fde0, 0042fe60, 0042ff00, 00430590, 0042fef0, 0043dba0). Halts on NULL or a non-edit-box control.
+// Sets pChild->fpFilterCallback (+0x268), the per-key filter HandleKeyPress calls with (pChild, nCursorIndex, pointer to the key char) and whose 0 rejects the key. Every caller passes a code address in EDX (0042fde0, 0042fe60, 0042ff00, 00430590, 0042fef0, 0043dba0). Halts on NULL or a non-edit-box control.
 // It sets a callback.
-void __fastcall SetFilterCallback(::D2WinEditBox * pEditBox, fpD2WinEditBoxFilter fpFilterCallback);
-// Sets pEditBox->fpChangeCallback (+0x26c), called with 0 after the text changes by HandleKeyPress (004ff014) and HandleKeyRelease (004ff4b2, 004ff60c). Every caller passes a code address in EDX (00433bd0, 00433be0, 00436d40, 00436f20, 004372a0). Halts on NULL or a non-edit-box control.
+void __fastcall SetFilterCallback(::D2WinEditBox * pChild, fpD2WinEditBoxFilter fpFilterCallback);
+// Sets pChild->fpChangeCallback (+0x26c), called with 0 after the text changes by HandleKeyPress (004ff014) and HandleKeyRelease (004ff4b2, 004ff60c). Every caller passes a code address in EDX (00433bd0, 00433be0, 00436d40, 00436f20, 004372a0). Halts on NULL or a non-edit-box control.
 // It sets a callback.
-void __fastcall SetChangeCallback(::D2WinEditBox * pEditBox, fpD2WinEditBoxChange fpChangeCallback);
+void __fastcall SetChangeCallback(::D2WinEditBox * pChild, fpD2WinEditBoxChange fpChangeCallback);
 // Selects the whole text: nSelAnchor = 0, nSelCursor = strlen(wszText).
-// Halts (lines 0x1B3/0x1B5) unless pEditBox is a non-null FORM_EditBox. It clears no text.
-void __fastcall SelectAll(::D2WinEditBox * pEditBox);
+// Halts (lines 0x1B3/0x1B5) unless pChild is a non-null D2WIN_EDITBOX. It clears no text.
+void __fastcall SelectAll(::D2WinEditBox * pChild);
 // MISNAMED: writes D2WinEditBox+0x48 (nMaxLength), not a password flag. Callers pass character counts (0xd, 0x10, 0x20).
-void __fastcall SetMaxLength(::D2WinEditBox * pEditBox, int32_t nMaxLength);
-uint16_t * __fastcall FormsTextInputGetValue(struct D2ControlStrc * pControl);
-// Links two edit boxes in tab order: pEditBox->pNextTabEditBox = pNextEditBox, pNextEditBox->pPrevTabEditBox = pEditBox. Halts unless both are non-null edit-box controls (eType 1).
+void __fastcall SetMaxLength(::D2WinEditBox * pChild, int32_t nMaxLength);
+uint16_t * __fastcall FormsTextInputGetValue(struct D2ControlStrc * pEditData);
+// Links two edit boxes in tab order: pChild->pNextTabEditBox = pNextEditBox, pNextEditBox->pPrevTabEditBox = pChild. Halts unless both are non-null edit-box controls (eType 1).
 // @provenance 1.14d asm 004fddd0..004fde22; was named D2WINEDITBOX_SetText, which it does not do.
-void __fastcall LinkTabOrder(::D2WinEditBox * pEditBox, ::D2WinEditBox * pNextEditBox);
+void __fastcall LinkTabOrder(::D2WinEditBox * pChild, ::D2WinEditBox * pNextEditBox);
 BOOL __stdcall Mouse(struct D2ControlMsg * pEditBox);
 BOOL __stdcall Push(struct D2ControlMsg * pControlMsg);
 int __stdcall FilterDigitChar(struct D2WinEditBox * pEditBox, int nTextLen, char * szText);
-int __fastcall SetTextWide(::D2WinEditBox * pEditBox, uint16_t * wszText);
-BOOL __fastcall Draw(::D2WinEditBox * pEditBox);
+int __fastcall SetTextWide(::D2WinEditBox * pChild, uint16_t * wszText);
+BOOL __fastcall Draw(::D2WinEditBox * pChild);
 // Sets the text of a D2Win edit box from a narrow string: widens szText into a zeroed 256-WCHAR buffer (win2Unicode) and passes it to SetTextWide.
 // Provenance: asm 004ffe10; callers pass edit boxes (e.g. gUILevelRestrictionEditBox at 00445387) and char buffers built by SStrPrintf/sprintf.
 void __fastcall SetTextFromAnsi(::D2WinEditBox * pEditBox, char * szText);
@@ -67,21 +67,21 @@ void __fastcall SetTextFromAnsi(::D2WinEditBox * pEditBox, char * szText);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Win)
 uint32_t __fastcall GetTextLength(uint16_t * pwChar);
-BOOL __fastcall FormsFreeD2WinEditBox(::D2WinEditBox * pWinEditBox);
+BOOL __fastcall FormsFreeD2WinEditBox(::D2WinEditBox * pChild);
 char * __stdcall GetClipboardText();
 BOOL __fastcall SetClipboardText(char * szText);
 #if !defined(_WIN32) && D2_OS_MAC
 BOOL __fastcall D2WINEDITBOX_HandleMenuCommand(::D2WinEditBox * pEditBox, uint32_t nCommand);
 #endif
 // Clears the selection: nSelAnchor = -1, nSelCursor = 0. Halts (lines 0x1A4/0x1A6) unless
-// pEditBox is a non-null FORM_EditBox. It does not touch focus.
-void __fastcall ClearSelection(::D2WinEditBox * pEditBox);
+// pChild is a non-null D2WIN_EDITBOX. It does not touch focus.
+void __fastcall ClearSelection(::D2WinEditBox * pChild);
 BOOL __stdcall PlaceCaretAtPoint(struct D2ControlMsg * pMsg, int nX, int nY);
 int __stdcall FilterLetterChar(struct D2WinEditBox * pEditBox, int nTextLen, char * szText);
-BOOL __fastcall HandleKeyPress(::D2WinEditBox * pEditBox, signed char byKeyChar);
-BOOL __fastcall HandleKeyDown(::D2WinEditBox * pEditBox, char nVirtualKey);
+BOOL __fastcall HandleKeyPress(::D2WinEditBox * pChild, signed char byKeyChar);
+BOOL __fastcall HandleKeyDown(::D2WinEditBox * pChild, char nVirtualKey);
 BOOL __stdcall PushFlag0x8(struct D2ControlMsg * pControlMsg);
-BOOL __fastcall DrawFlag0x8(::D2WinEditBox * pEditBox);
+BOOL __fastcall DrawFlag0x8(::D2WinEditBox * pChild);
 #endif // D2_MODULE_D2Win
 // 5 internal functions (defined in .cpp)
 

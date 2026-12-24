@@ -28,12 +28,12 @@ void Unset(D2BitBufferStrc * pRecord, eD2Quests nQuest, eD2QuestState eState) {
 
 // Removes a unit of the game the way CleanUpClient does, timers first.
 void FreeUnit(::SGAMEDATA * pGame, int32_t nType, uint32_t nGuid) {
-    D2UnitStrc * pUnit = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, nType, nGuid);
+    UNIT * pUnit = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, nType, nGuid);
     if (!pUnit) {
         return;
     }
     D2Game::GAME::Event::FreeAllTimersForUnit(pGame, pUnit);
-    D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM * pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (pRoom) {
         D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, nType, nGuid);
     }
@@ -64,7 +64,7 @@ std::vector<int> NewMonsterClasses(::SGAMEDATA * pGame, const std::vector<uint32
         for (uint32_t nOld : aBefore) {
             bOld = bOld || nOld == nGuid;
         }
-        D2UnitStrc * pUnit = bOld ? nullptr : D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, nGuid);
+        UNIT * pUnit = bOld ? nullptr : D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, nGuid);
         if (pUnit) {
             a.push_back((int)UnitGetClass(pUnit));
         }
@@ -180,7 +180,7 @@ TEST_CASE("quests: A2Q4 the record helpers and the small getters") {
     D2QuestDataStrc * pQuest = Quest(pGame, QUESTINT_TheArcaneSanctuary);
     D2QuestDataA2Q4Strc * pBlock = pQuest->pQuestSpecificData.pA2Q4;
     D2BitBufferStrc * pRecord = Record(tPlayer);
-    D2UnitStrc * pUnit = tPlayer.pUnit;
+    UNIT * pUnit = tPlayer.pUnit;
 
     // UpdateQuestRecord: state 2 Step0x02, 3 Step0x03, 4 with journal 2/3 Step0x04, journal 4 Step0x05.
     const struct {
@@ -347,12 +347,12 @@ TEST_CASE("quests: A2Q4 the npc answers move the quest and open the journal") {
     CHECK(pBlock->bDrognanSummonerHint == 1);
     CHECK(pBlock->nPortalPlacedState == 2);
     CHECK(pBlock->bHaremBlockerNeutral == 1);
-    CHECK(UnitGetMode(tBlocker.Get()) == 2);
+    CHECK(UnitGetMode(tBlocker.Get()) == OBJECT_MODE_OPENED);
     CHECK(Has(pRecord, QUEST_TheArcaneSanctuary, QUESTSTATE_Step0x02));
 
     // NpcDeactivate: only Drognan with bAtmaSpokeToJerhyn: journal 2, slot 2 unhooked.
     pQuest->nStateFlagPrev = 1;
-    pQuest->sStateFunctions.fpQuestStateHandler[2] = A2Q4::NpcDeactivateCallback;
+    pQuest->sStateFunctions.pCallback[2] = A2Q4::NpcDeactivateCallback;
     D2QuestArgStrc tOther = MakeArg(pGame, 2, tPlayer.pUnit, tPlayer.pUnit);
     A2Q4::NpcDeactivateCallback(pQuest, &tOther);
     CHECK(pQuest->nStateFlagPrev == 1);
@@ -360,7 +360,7 @@ TEST_CASE("quests: A2Q4 the npc answers move the quest and open the journal") {
     A2Q4::NpcDeactivateCallback(pQuest, &tDeact);
     CHECK(pQuest->nStateFlagPrev == 2);
     CHECK(pBlock->bAtmaSpokeToJerhyn == 0);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[2] == nullptr);
+    CHECK(pQuest->sStateFunctions.pCallback[2] == nullptr);
     pQuest->nStateFlagPrev = 1;
     A2Q4::NpcDeactivateCallback(pQuest, &tDeact);
     CHECK(pQuest->nStateFlagPrev == 1);
@@ -578,7 +578,7 @@ TEST_CASE("quests: A2Q4 the harem blocker, the journal and the sanctuary portal 
     D2QuestDataStrc * pQuest = Quest(pGame, QUESTINT_TheArcaneSanctuary);
     D2QuestDataA2Q4Strc * pBlock = pQuest->pQuestSpecificData.pA2Q4;
     D2BitBufferStrc * pRecord = Record(tPlayer);
-    D2UnitStrc * pUnit = tPlayer.pUnit;
+    UNIT * pUnit = tPlayer.pUnit;
     POINT tPos;
     D2Common::Units::GetCoords(pUnit, &tPos);
 
@@ -594,7 +594,7 @@ TEST_CASE("quests: A2Q4 the harem blocker, the journal and the sanctuary portal 
     CHECK(pBlock->nPortalPlacedState == 0);
     CHECK(pBlock->nHaremBlockerX == tPos.x - 2);
     if (pBlock->bPortalJerhynSpawned) {
-        D2UnitStrc * pBlocker = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_OBJECT, pBlock->nJerhynObjectGUID);
+        UNIT * pBlocker = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_OBJECT, pBlock->nJerhynObjectGUID);
         REQUIRE(pBlocker != nullptr);
         CHECK(UnitGetClass(pBlocker) == 0x13e);
         FreeUnit(pGame, UNIT_OBJECT, (uint32_t)pBlock->nJerhynObjectGUID);
@@ -625,20 +625,20 @@ TEST_CASE("quests: A2Q4 the harem blocker, the journal and the sanctuary portal 
     tInit.pRoom = D2Common::Units::UnitGetRoom(tObj.Get());
     pBlock->nPortalPlacedState = 1;
     A2Q4::InitFuncHaremBlocker(&tInit);
-    CHECK(UnitGetMode(tObj.Get()) == 1);
+    CHECK(UnitGetMode(tObj.Get()) == OBJECT_MODE_OPERATING);
     CHECK(pBlock->nJerhynObjectGUID == (int32_t)UnitGetId(tObj.Get()));
     pBlock->nPortalPlacedState = 2;
     A2Q4::InitFuncHaremBlocker(&tInit);
-    CHECK(UnitGetMode(tObj.Get()) == 2);
+    CHECK(UnitGetMode(tObj.Get()) == OBJECT_MODE_OPENED);
 
     // OperateFuncReadHorazonsJournal: the journal's room kept, the 0x18c info packet; live below 5 ->
     // state 5 and the lock-out for players who are not done (this one stands outside the sanctuary).
-    D2Common::Units::ChangeAnimMode(tObj.Get(), 1);
+    D2Common::Units::ChangeAnimMode(tObj.Get(), OBJECT_MODE_OPERATING);
     D2ObjectOperateFnArg tOp;
     memset(&tOp, 0, sizeof(tOp));
     tOp.sArg.pGame = pGame;
-    tOp.sArg.pVictim = tObj.Get();
-    tOp.pAttacker = pUnit;
+    tOp.sArg.hObject = tObj.Get();
+    tOp.hPlayer = pUnit;
     tOp.pSeed = &tObj.Get()->sSeed;
     tOp.nObjectClassId = UnitGetClass(tObj.Get());
     pQuest->bIsNotIntroduction = 1;
@@ -651,9 +651,9 @@ TEST_CASE("quests: A2Q4 the harem blocker, the journal and the sanctuary portal 
     CHECK(Has(pRecord, QUEST_TheArcaneSanctuary, QUESTSTATE_CannotCompleteQuestInGame));
     CHECK_FALSE(tPlayer.Drain().empty());
     // In mode 0 the journal starts operating: mode 1 and a timer of type 1.
-    D2Common::Units::ChangeAnimMode(tObj.Get(), 0);
+    D2Common::Units::ChangeAnimMode(tObj.Get(), OBJECT_MODE_NEUTRAL);
     CHECK(A2Q4::OperateFuncReadHorazonsJournal(&tOp) == 0);
-    CHECK(UnitGetMode(tObj.Get()) == 1);
+    CHECK(UnitGetMode(tObj.Get()) == OBJECT_MODE_OPERATING);
     CHECK(D2Game::GAME::Event::GetTimerFrame(pGame, tObj.Get(), (eD2TimerTypeDWORD)1) != 0);
     D2Game::GAME::Event::FreeAllTimersForUnit(pGame, tObj.Get());
 
@@ -664,26 +664,26 @@ TEST_CASE("quests: A2Q4 the harem blocker, the journal and the sanctuary portal 
     tInit.pRoom = tSanctuary.pRoom;
     pBlock->nObjectOperateState1 = 1;
     A2Q4::InitFuncArcaneSanctuaryPortal(&tInit);
-    CHECK(UnitGetMode(tObj.Get()) == 1);
+    CHECK(UnitGetMode(tObj.Get()) == OBJECT_MODE_OPERATING);
     CHECK(pBlock->nObjectOperateState1 == 2);
     CHECK(D2Game::GAME::Event::GetTimerFrame(pGame, tObj.Get(), (eD2TimerTypeDWORD)1) != 0);
     D2Game::GAME::Event::FreeAllTimersForUnit(pGame, tObj.Get());
     A2Q4::InitFuncArcaneSanctuaryPortal(&tInit);
-    CHECK(UnitGetMode(tObj.Get()) == 2);
+    CHECK(UnitGetMode(tObj.Get()) == OBJECT_MODE_OPENED);
     Spot tCellar;
     REQUIRE(Act2Spot(pGame, LEVEL_PalaceCellarLevel3, tCellar));
     tInit.pRoom = tCellar.pRoom;
     pBlock->nObjectOperateState2 = 1;
     A2Q4::InitFuncArcaneSanctuaryPortal(&tInit);
-    CHECK(UnitGetMode(tObj.Get()) == 1);
+    CHECK(UnitGetMode(tObj.Get()) == OBJECT_MODE_OPERATING);
     CHECK(pBlock->nObjectOperateState2 == 2);
     D2Game::GAME::Event::FreeAllTimersForUnit(pGame, tObj.Get());
     A2Q4::InitFuncArcaneSanctuaryPortal(&tInit);
-    CHECK(UnitGetMode(tObj.Get()) == 2);
+    CHECK(UnitGetMode(tObj.Get()) == OBJECT_MODE_OPENED);
     tInit.pRoom = D2Common::Units::UnitGetRoom(tObj.Get());
-    D2Common::Units::ChangeAnimMode(tObj.Get(), 0);
+    D2Common::Units::ChangeAnimMode(tObj.Get(), OBJECT_MODE_NEUTRAL);
     A2Q4::InitFuncArcaneSanctuaryPortal(&tInit);
-    CHECK(UnitGetMode(tObj.Get()) == 0);
+    CHECK(UnitGetMode(tObj.Get()) == OBJECT_MODE_NEUTRAL);
 }
 
 TEST_CASE("quests: A2Q4 Jerhyn and the harem guard are placed by the palace objects") {
@@ -733,7 +733,7 @@ TEST_CASE("quests: A2Q4 Jerhyn and the harem guard are placed by the palace obje
     pBlock->bJerhynAiActive = 0;
     Q::PlaceJerhyn(pQuest, &tInit);
     CHECK(pBlock->bJerhynAiActive == 1);
-    D2UnitStrc * pJerhyn = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, (uint32_t)pBlock->nJerhynMonsterGUID);
+    UNIT * pJerhyn = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, (uint32_t)pBlock->nJerhynMonsterGUID);
     REQUIRE(pJerhyn != nullptr);
     CHECK(UnitGetClass(pJerhyn) == kJerhyn);
     FreeNewUnits(pGame, UNIT_MONSTER, aMonsters);

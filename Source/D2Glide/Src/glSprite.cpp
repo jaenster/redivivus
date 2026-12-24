@@ -237,16 +237,16 @@ namespace D2Glide::Renderer::Glide {
 
 // @sourcefile .\Src\glSprite.cpp
 void __stdcall FreeSpriteBuffers() {
-    if (gpGlideSpriteBuffer) {
-      D2_FREE_AT(gpGlideSpriteBuffer, ".\\Src\\glSprite.cpp", 0x74);
-      gpGlideSpriteBuffer = 0;
+    if (sgpbDecompressionBuffer) {
+      D2_FREE_AT(sgpbDecompressionBuffer, ".\\Src\\glSprite.cpp", 0x74);
+      sgpbDecompressionBuffer = 0;
     }
-    if (!gpGlideSpritePixelBuffer) {
+    if (!sgpbHighlightBuffer) {
       return;
     }
 
-    D2_FREE_AT(gpGlideSpritePixelBuffer, ".\\Src\\glSprite.cpp", 0x7a);
-    gpGlideSpritePixelBuffer = 0;
+    D2_FREE_AT(sgpbHighlightBuffer, ".\\Src\\glSprite.cpp", 0x7a);
+    sgpbHighlightBuffer = 0;
 }
 
 void __fastcall PixelDataFreeCallbackClearCacheNodes(int * pCacheIndices) {
@@ -324,24 +324,24 @@ static int32_t __stdcall CalcLodLog2(int32_t nValue) {
     return nValue == 0x10 ? 4 : 3;
 }
 
-static int sGetSpriteMetadata(D2GfxDataStrc * pGfxData, GlideTexInfoStrc * ppMetadata) {
-    int bSpriteLoaded = D2CMP::SRC::SpriteCache::GetOrLoadSprite(pGfxData, 0, 1);
+static int sGetSpriteMetadata(D2GfxDataStrc * pCelContext, GlideTexInfoStrc * ppMetadata) {
+    int bSpriteLoaded = D2CMP::SRC::SpriteCache::GetOrLoadSprite(pCelContext, 0, 1);
     if (!bSpriteLoaded) {
       return 0;
     }
-    if (!pGfxData->pDC6Block) {
+    if (!pCelContext->hCel) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xce);
       exit(-1);
     }
 
-    ppMetadata->pSprite = pGfxData;
-    int32_t nDimension = D2CMP::SRC::CelCmp::GetDC6Width(pGfxData->pDC6Block);
+    ppMetadata->pSprite = pCelContext;
+    int32_t nDimension = D2CMP::SRC::CelCmp::GetDC6Width(pCelContext->hCel);
     ppMetadata->nWidth = nDimension;
-    int32_t nDC6OffsetX = D2CMP::SRC::CelCmp::GetDC6OffsetX(pGfxData->pDC6Block);
+    int32_t nDC6OffsetX = D2CMP::SRC::CelCmp::GetDC6OffsetX(pCelContext->hCel);
     ppMetadata->nLeft = nDC6OffsetX;
-    int32_t nDC6Height = D2CMP::SRC::CelCmp::GetDC6Height(pGfxData->pDC6Block);
+    int32_t nDC6Height = D2CMP::SRC::CelCmp::GetDC6Height(pCelContext->hCel);
     ppMetadata->nHeight = nDC6Height;
-    int32_t nDC6OffsetY = D2CMP::SRC::CelCmp::GetDC6OffsetY(pGfxData->pDC6Block);
+    int32_t nDC6OffsetY = D2CMP::SRC::CelCmp::GetDC6OffsetY(pCelContext->hCel);
     ppMetadata->nTop = nDC6OffsetY;
     return 1;
 }
@@ -441,7 +441,7 @@ static void sCalcTextureSize(GlideTexInfoStrc * pTexInfo) {
 
 // Glide texture cache: uploads a DC6 frame to video memory. Determines LOD level based on texture size, allocates cache slot, renders frame to buffer, encrypts with hash, and downloads to TMU via grTexDownloadMipMap.
 static int32_t __stdcall sUploadTextureToCache(BYTE * pPalette, uint8_t nOutlineColor, int32_t nMode, GlideTexInfoStrc * pTexInfo) {
-    DC6Block* pDC6Block = pTexInfo->pSprite->pDC6Block;
+    DC6Block* pDC6Block = pTexInfo->pSprite->hCel;
     if (!pDC6Block) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x12d);
         exit(-1);
@@ -457,7 +457,7 @@ static int32_t __stdcall sUploadTextureToCache(BYTE * pPalette, uint8_t nOutline
     grTexInfo.smallLodLog2 = grTexInfo.largeLodLog2 = pTexInfo->nLodLevel;
     grTexInfo.aspectRatioLog2 = pTexInfo->nAspect;
     grTexInfo.format = 5;
-    grTexInfo.data = gpGlideSpriteBuffer;
+    grTexInfo.data = sgpbDecompressionBuffer;
 
     // codegen-chosen: the mode's slot through a pointer, except in the cache-hit test, which indexes it again
     D2GfxCellModeCacheStrc* pSlot = &pCellNode->aModes[nMode];
@@ -494,12 +494,12 @@ static int32_t __stdcall sUploadTextureToCache(BYTE * pPalette, uint8_t nOutline
         pCache->pNodes[pSlot->nCacheNode - 1].pPalette = pPalette;
         dwTmuAddress = pCache->pNodes[pSlot->nCacheNode - 1].dwAddress;
 
-        uint8_t* pBuffer = gpGlideSpriteBuffer;
+        uint8_t* pBuffer = sgpbDecompressionBuffer;
         if (!pBuffer) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x184);
             exit(-1);
         }
-        if (pTexInfo->nTexArea > 0x10000) {
+        if (pTexInfo->nTexArea > DECOMPRESSION_BUFFER_SIZE) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x185);
             exit(-1);
         }
@@ -513,7 +513,7 @@ static int32_t __stdcall sUploadTextureToCache(BYTE * pPalette, uint8_t nOutline
 
             case 2: {
                 D2CMP::SRC::CelCmp::DrawCelFrame(pTexInfo->pSprite, -pTexInfo->nLeft, pTexInfo->nTexHeight - pTexInfo->nTop - 1, 0, 0, pBuffer, pTexInfo->nTexHeight, pTexInfo->nTexWidth, nullptr, nullptr, pPalette);
-                uint8_t* pPixel = gpGlideSpriteBuffer;
+                uint8_t* pPixel = sgpbDecompressionBuffer;
                 uint8_t* pRemap = gpPaletteTable[0x46];
                 for (int i = 0; i < pTexInfo->nTexArea; ++i) {
                     if (*pPixel) {
@@ -526,18 +526,18 @@ static int32_t __stdcall sUploadTextureToCache(BYTE * pPalette, uint8_t nOutline
 
             case 3: {
                 D2CMP::SRC::CelCmp::DrawCelFrame(pTexInfo->pSprite, 1 - pTexInfo->nLeft, pTexInfo->nTexHeight - pTexInfo->nTop - 2, 0, 0, pBuffer, pTexInfo->nTexHeight, pTexInfo->nTexWidth, nullptr, nullptr, nullptr);
-                uint8_t* pOutline = (uint8_t*)gpGlideSpritePixelBuffer;
+                uint8_t* pOutline = (uint8_t*)sgpbHighlightBuffer;
                 if (!pOutline) {
                     Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ad);
                     exit(-1);
                 }
-                if (pTexInfo->nTexArea > 0x10000) {
+                if (pTexInfo->nTexArea > DECOMPRESSION_BUFFER_SIZE) {
                     Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ae);
                     exit(-1);
                 }
                 memset(pOutline, 0, pTexInfo->nTexArea);
 
-                uint8_t* pSrc = gpGlideSpriteBuffer + pTexInfo->nTexWidth;
+                uint8_t* pSrc = sgpbDecompressionBuffer + pTexInfo->nTexWidth;
                 uint8_t* pDst = pOutline + pTexInfo->nTexWidth;
                 int nPitch = pTexInfo->nTexWidth;
                 int nCount = pTexInfo->nTexArea - 2 * nPitch;
@@ -951,16 +951,16 @@ struct D2GfxCropRectStrc {
 };
 #endif // D2_DEFINED_D2GfxCropRectStrc
 
-static BOOL __stdcall sCalcClipRect(GlideTexInfoStrc * pTexInfo, int32_t nPosY, const D2GfxCropRectStrc * pCropRect, int32_t nPosX, D2RenderClipOutStrc * pClip) {
+static BOOL __stdcall sCalcClipRect(GlideTexInfoStrc * pTexInfo, int32_t nPosY, const D2GfxCropRectStrc * pCropRect, int32_t nPosX, D2RenderClipOutStrc * pClipRect) {
     nPosX += pTexInfo->nLeft;
     int nWidth = pTexInfo->nWidth;
     int nHeight = pTexInfo->nHeight;
     nPosY += pTexInfo->nTop;
 
-    pClip->nSkipLeft = 0;
-    pClip->nDrawWidth = nWidth;
-    pClip->nSkipTop = 0;
-    pClip->nDrawHeight = nHeight;
+    pClipRect->nSkipLeft = 0;
+    pClipRect->nDrawWidth = nWidth;
+    pClipRect->nSkipTop = 0;
+    pClipRect->nDrawHeight = nHeight;
 
     int nLeft = pCropRect->nLeft > 0 ? pCropRect->nLeft : 0;
     int nRight = pCropRect->nRight < RENDERER_nWindowWidth ? pCropRect->nRight : RENDERER_nWindowWidth;
@@ -975,30 +975,30 @@ static BOOL __stdcall sCalcClipRect(GlideTexInfoStrc * pTexInfo, int32_t nPosY, 
     }
 
     if (nPosX >= nLeft) {
-        pClip->nSkipLeft = 0;
+        pClipRect->nSkipLeft = 0;
     } else {
-        pClip->nSkipLeft = nLeft - nPosX;
+        pClipRect->nSkipLeft = nLeft - nPosX;
     }
 
     if (nPosX + nWidth < nRight) {
-        pClip->nDrawWidth = nWidth - pClip->nSkipLeft;
+        pClipRect->nDrawWidth = nWidth - pClipRect->nSkipLeft;
     } else {
-        pClip->nDrawWidth = nRight - pClip->nSkipLeft - nPosX;
+        pClipRect->nDrawWidth = nRight - pClipRect->nSkipLeft - nPosX;
     }
 
     if (nPosY <= nBottom) {
-        pClip->nSkipTop = 0;
+        pClipRect->nSkipTop = 0;
     } else {
-        pClip->nSkipTop = nPosY - nBottom - 1;
+        pClipRect->nSkipTop = nPosY - nBottom - 1;
     }
 
     if (nPosY - nHeight >= nTop) {
-        pClip->nDrawHeight = nHeight - pClip->nSkipTop;
+        pClipRect->nDrawHeight = nHeight - pClipRect->nSkipTop;
     } else {
-        pClip->nDrawHeight = nPosY - pClip->nSkipTop - nTop + 1;
+        pClipRect->nDrawHeight = nPosY - pClipRect->nSkipTop - nTop + 1;
     }
 
-    if (pClip->nDrawHeight <= 0) {
+    if (pClipRect->nDrawHeight <= 0) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x424);
         exit(-1);
     }
@@ -1115,20 +1115,20 @@ void __fastcall DebugFillBackBuffer(int32_t nPosX, int32_t nPosY) {
 
 // @sourcefile .\Src\glSprite.cpp
 void __stdcall InitSpriteCache() {
-    if (gpGlideSpriteBuffer) {
+    if (sgpbDecompressionBuffer) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4a);
       exit(-1);
     }
 
     {
       BOOL bIsPerspective;
-      if (gpGlideSpritePixelBuffer) {
+      if (sgpbHighlightBuffer) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4b);
         exit(-1);
       }
 
-      gpGlideSpriteBuffer = (uint8_t*)D2_ALLOC_AT(0x10000, ".\\Src\\glSprite.cpp", 0x4c);
-      gpGlideSpritePixelBuffer = D2_ALLOC_AT(0x10000, ".\\Src\\glSprite.cpp", 0x4d);
+      sgpbDecompressionBuffer = (uint8_t*)D2_ALLOC_AT(0x10000, ".\\Src\\glSprite.cpp", 0x4c);
+      sgpbHighlightBuffer = D2_ALLOC_AT(0x10000, ".\\Src\\glSprite.cpp", 0x4d);
       D2CMP::SRC::CelCmp::SetPixelDataFreeCallback(PixelDataFreeCallbackClearCacheNodes);
       gnGlideSpriteSecondaryTMUEnabled = 0;
       gnGlideTMUIndex = (uint32_t)(gnGlideTextureMemoryUsed > 1);

@@ -25,7 +25,7 @@ namespace SE = D2Common::Stats::StatsEx;
 
 namespace {
 
-D2StatListExStrc * Child(eD2UnitType eOwnerType) {
+D2StatListExStrc * Child(UNIT_TYPE eOwnerType) {
     return (D2StatListExStrc *)SE::AllocStatList(nullptr, 0, 0, eOwnerType, 1);
 }
 
@@ -34,7 +34,7 @@ const int kSorceress = 1;
 // A room of the shared game (Blood Moor, or the Rogue Encampment), as d2game_units does it.
 struct World {
     ::SGAMEDATA * pGame = nullptr;
-    D2RoomStrc * pRoom = nullptr;
+    ROOM * pRoom = nullptr;
     int nX = 0;
     int nY = 0;
 };
@@ -58,7 +58,7 @@ World * GetWorld() {
     for (int i = 0; i < 2; i++) {
         int nX = 0;
         int nY = 0;
-        D2RoomStrc * pRoom = D2Common::DUNGEON::Dungeon::SpawnUnit(pGame->pAct[0], aLevels[i], 0, &nX, &nY, 1);
+        ROOM * pRoom = D2Common::DUNGEON::Dungeon::SpawnUnit(pGame->pAct[0], aLevels[i], 0, &nX, &nY, 1);
         if (pRoom) {
             tWorld.pGame = pGame;
             tWorld.pRoom = pRoom;
@@ -78,39 +78,39 @@ World * GetWorld() {
 // ManaPerMagic 8, LifePerVitality 8, StaminaPerVitality 4 (2 mana, 2 life, 1 stamina a point).
 TEST_CASE("d2common: a sorceress gains 2 mana, 2 life and 1 stamina per bonus point") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * sorc = D2cNewUnit(UNIT_PLAYER, kSorceress, 1);
-    SE::SetUnitStat(sorc, UNITSTAT_energy, 35, 0);
-    SE::SetUnitStat(sorc, UNITSTAT_vitality, 10, 0);
-    SE::SetUnitStat(sorc, UNITSTAT_maxmana, 50 << 8, 0);
-    SE::SetUnitStat(sorc, UNITSTAT_maxhp, 40 << 8, 0);
-    SE::SetUnitStat(sorc, UNITSTAT_maxstamina, 74 << 8, 0);
+    UNIT * sorc = D2cNewUnit(UNIT_PLAYER, kSorceress, 1);
+    SE::SetUnitStat(sorc, STATS_ENERGY, 35, 0);
+    SE::SetUnitStat(sorc, STATS_VITALITY, 10, 0);
+    SE::SetUnitStat(sorc, STATS_MAXMANA, 50 << 8, 0);
+    SE::SetUnitStat(sorc, STATS_MAXHP, 40 << 8, 0);
+    SE::SetUnitStat(sorc, STATS_MAXSTAMINA, 74 << 8, 0);
     // Base points give nothing here (charstats folds them into the base maxima at level-up).
-    CHECK(SE::UnitsCalcCombinedStatValue(sorc, UNITSTAT_maxmana) == 50 << 8);
-    CHECK(SE::UnitsCalcCombinedStatValue(sorc, UNITSTAT_maxhp) == 40 << 8);
+    CHECK(SE::UnitsCalcCombinedStatValue(sorc, STATS_MAXMANA) == 50 << 8);
+    CHECK(SE::UnitsCalcCombinedStatValue(sorc, STATS_MAXHP) == 40 << 8);
 
     D2StatListExStrc * pBonus = Child(UNIT_PLAYER);
-    SE::SetStatValue(pBonus, UNITSTAT_energy, 10, 0);
-    SE::SetStatValue(pBonus, UNITSTAT_vitality, 6, 0);
+    SE::SetStatValue(pBonus, STATS_ENERGY, 10, 0);
+    SE::SetStatValue(pBonus, STATS_VITALITY, 6, 0);
     SE::AttachStatListToUnit(sorc, pBonus, 1);
-    CHECK(SE::UnitsCalcCombinedStatValue(sorc, UNITSTAT_energy) == 45);
-    CHECK(SE::UnitsCalcCombinedStatValue(sorc, UNITSTAT_maxmana) == (50 << 8) + (10 * 8 << 6));
-    CHECK(SE::UnitsCalcCombinedStatValue(sorc, UNITSTAT_maxhp) == (40 << 8) + (6 * 8 << 6));
-    CHECK(SE::UnitsCalcCombinedStatValue(sorc, UNITSTAT_maxstamina) == (74 << 8) + (6 * 4 << 6));
+    CHECK(SE::UnitsCalcCombinedStatValue(sorc, STATS_ENERGY) == 45);
+    CHECK(SE::UnitsCalcCombinedStatValue(sorc, STATS_MAXMANA) == (50 << 8) + (10 * 8 << 6));
+    CHECK(SE::UnitsCalcCombinedStatValue(sorc, STATS_MAXHP) == (40 << 8) + (6 * 8 << 6));
+    CHECK(SE::UnitsCalcCombinedStatValue(sorc, STATS_MAXSTAMINA) == (74 << 8) + (6 * 4 << 6));
     CHECK(SE::GetMaxManaFromUnit(sorc) == (50 << 8) + (10 * 8 << 6));
     CHECK(SE::GetMaxLifeFromUnit(sorc) == (40 << 8) + (6 * 8 << 6));
     CHECK(SE::GetMaxStaminaFromUnit(sorc) == (74 << 8) + (6 * 4 << 6));
 
     // A monster has no charstats row: ops 8 and 9 do nothing for it.
-    D2UnitStrc * mon = D2cNewUnit(UNIT_MONSTER, 0, 2);
-    SE::SetUnitStat(mon, UNITSTAT_maxmana, 50 << 8, 0);
+    UNIT * mon = D2cNewUnit(UNIT_MONSTER, 0, 2);
+    SE::SetUnitStat(mon, STATS_MAXMANA, 50 << 8, 0);
     D2StatListExStrc * pMonBonus = Child(UNIT_MONSTER);
-    SE::SetStatValue(pMonBonus, UNITSTAT_energy, 10, 0);
+    SE::SetStatValue(pMonBonus, STATS_ENERGY, 10, 0);
     SE::AttachStatListToUnit(mon, pMonBonus, 1);
-    CHECK(SE::UnitsCalcCombinedStatValue(mon, UNITSTAT_maxmana) == 50 << 8);
+    CHECK(SE::UnitsCalcCombinedStatValue(mon, STATS_MAXMANA) == 50 << 8);
 
     SE::RemoveAndRecalc(sorc, pBonus);
     SE::FreeStatList(&pBonus->sStatList);
-    CHECK(SE::UnitsCalcCombinedStatValue(sorc, UNITSTAT_maxmana) == 50 << 8);
+    CHECK(SE::UnitsCalcCombinedStatValue(sorc, STATS_MAXMANA) == 50 << 8);
     SE::RemoveAndRecalc(mon, pMonBonus);
     SE::FreeStatList(&pMonBonus->sStatList);
     D2cFreeUnit(mon);
@@ -122,18 +122,18 @@ TEST_CASE("d2common: a sorceress gains 2 mana, 2 life and 1 stamina per bonus po
 // level, op stat1 armorclass): level * value >> 3 defense, and that many percent of the item's own.
 TEST_CASE("d2common: an item's defense per level follows its wearer once attached") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * pl = D2cNewUnit(UNIT_PLAYER, kSorceress, 1);
-    SE::SetUnitStat(pl, UNITSTAT_level, 16, 0);
-    D2UnitStrc * item = D2cNewUnit(UNIT_ITEM, 0, 2);
-    SE::SetUnitStat(item, UNITSTAT_armorclass, 100, 0);
-    SE::SetUnitStat(item, UNITSTAT_item_armor_perlevel, 8, 0);
-    SE::SetUnitStat(item, UNITSTAT_item_armorpercent_perlevel, 8, 0);
-    CHECK(SE::UnitsCalcCombinedStatValue(item, UNITSTAT_armorclass) == 100);   // not worn
+    UNIT * pl = D2cNewUnit(UNIT_PLAYER, kSorceress, 1);
+    SE::SetUnitStat(pl, STATS_LEVEL, 16, 0);
+    UNIT * item = D2cNewUnit(UNIT_ITEM, 0, 2);
+    SE::SetUnitStat(item, STATS_ARMORCLASS, 100, 0);
+    SE::SetUnitStat(item, STATS_ITEM_ARMOR_PERLEVEL, 8, 0);
+    SE::SetUnitStat(item, STATS_ITEM_ARMORPERCENT_PERLEVEL, 8, 0);
+    CHECK(SE::UnitsCalcCombinedStatValue(item, STATS_ARMORCLASS) == 100);   // not worn
 
     SE::SetItemStatActive(pl, item, 1);
     CHECK(item->pStatsEx->sStatList.pUnitAttached == pl);
     // 100 + 16 * 8 >> 3 + 100 * (16 * 8 >> 3) / 100.
-    CHECK(SE::UnitsCalcCombinedStatValue(item, UNITSTAT_armorclass) == 100 + 16 + 16);
+    CHECK(SE::UnitsCalcCombinedStatValue(item, STATS_ARMORCLASS) == 100 + 16 + 16);
     uint32_t bNotDynamic = 7;
     CHECK(SE::SeverItemGetOwner(item, &bNotDynamic) == pl);
     CHECK(bNotDynamic == 1);
@@ -147,41 +147,41 @@ TEST_CASE("d2common: an item's defense per level follows its wearer once attache
 // item in a swap arm (bodyloc 11, 12) is detached entirely.
 TEST_CASE("d2common: worn item stats switch on and off with SetItemStatActive") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * pl = D2cNewUnit(UNIT_PLAYER, kSorceress, 1);
-    D2UnitStrc * item = D2cNewUnit(UNIT_ITEM, 0, 2);
+    UNIT * pl = D2cNewUnit(UNIT_PLAYER, kSorceress, 1);
+    UNIT * item = D2cNewUnit(UNIT_ITEM, 0, 2);
     D2UnitDataItemStrc tData;
     memset(&tData, 0, sizeof(tData));
-    item->pUnitData.pUnitDataItem = &tData;
-    SE::SetUnitStat(item, UNITSTAT_strength, 5, 0);
-    SE::SetUnitStat(item, UNITSTAT_mindamage, 7, 0);
+    item->uTypeData.pUnitDataItem = &tData;
+    SE::SetUnitStat(item, STATS_STRENGTH, 5, 0);
+    SE::SetUnitStat(item, STATS_MINDAMAGE, 7, 0);
 
     SE::SetItemStatActive(pl, item, 1);
-    CHECK(SE::StatsGetCurrentStat(pl, UNITSTAT_strength, 0) == 5);
-    CHECK(SE::StatsGetCurrentStat(pl, UNITSTAT_mindamage, 0) == 7);
+    CHECK(SE::StatsGetCurrentStat(pl, STATS_STRENGTH, 0) == 5);
+    CHECK(SE::StatsGetCurrentStat(pl, STATS_MINDAMAGE, 0) == 7);
     CHECK(SE::GetMinDamageFromUnit(pl, 0) == 7);
     SE::SetItemStatActive(pl, item, 1);   // already active: unchanged
-    CHECK(SE::StatsGetCurrentStat(pl, UNITSTAT_mindamage, 0) == 7);
+    CHECK(SE::StatsGetCurrentStat(pl, STATS_MINDAMAGE, 0) == 7);
     SE::SetItemStatActive(pl, item, 0);
-    CHECK(SE::StatsGetCurrentStat(pl, UNITSTAT_mindamage, 0) == 0);
-    CHECK(SE::StatsGetCurrentStat(pl, UNITSTAT_strength, 0) == 5);
+    CHECK(SE::StatsGetCurrentStat(pl, STATS_MINDAMAGE, 0) == 0);
+    CHECK(SE::StatsGetCurrentStat(pl, STATS_STRENGTH, 0) == 5);
     uint32_t bNotDynamic = 7;
     CHECK(SE::SeverItemGetOwner(item, &bNotDynamic) == pl);
     CHECK(bNotDynamic == 0);
     SE::SetItemStatActive(pl, item, 0);   // already inactive
-    CHECK(SE::StatsGetCurrentStat(pl, UNITSTAT_mindamage, 0) == 0);
+    CHECK(SE::StatsGetCurrentStat(pl, STATS_MINDAMAGE, 0) == 0);
     SE::SetItemStatActive(pl, item, 1);
-    CHECK(SE::StatsGetCurrentStat(pl, UNITSTAT_mindamage, 0) == 7);
+    CHECK(SE::StatsGetCurrentStat(pl, STATS_MINDAMAGE, 0) == 7);
 
-    tData.eBodyLoc = (eD2BodyLoc)11;   // the swap right arm
+    tData.eBodyLoc = (EINVBODYLOC)11;   // the swap right arm
     SE::SetItemStatActive(pl, item, 1);
-    CHECK(SE::StatsGetCurrentStat(pl, UNITSTAT_strength, 0) == 0);
-    CHECK(SE::StatsGetCurrentStat(pl, UNITSTAT_mindamage, 0) == 0);
+    CHECK(SE::StatsGetCurrentStat(pl, STATS_STRENGTH, 0) == 0);
+    CHECK(SE::StatsGetCurrentStat(pl, STATS_MINDAMAGE, 0) == 0);
     CHECK(SE::SeverItemGetOwner(item, &bNotDynamic) == nullptr);
     CHECK(bNotDynamic == 0);
 
     SE::SetItemStatActive(nullptr, item, 1);
     SE::SetItemStatActive(pl, nullptr, 1);
-    item->pUnitData.pUnitDataItem = nullptr;
+    item->uTypeData.pUnitDataItem = nullptr;
     D2cFreeUnit(item);
     D2cFreeUnit(pl);
 }
@@ -191,18 +191,18 @@ TEST_CASE("d2common: worn item stats switch on and off with SetItemStatActive") 
 // adds nothing and the wearer's defense stays its combined value; other wearers are ignored.
 TEST_CASE("d2common: by-time stats recompute their op stat on the wearer") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * pl = D2cNewUnit(UNIT_PLAYER, kSorceress, 1);
-    SE::SetUnitStat(pl, UNITSTAT_armorclass, 50, 0);
-    D2UnitStrc * item = D2cNewUnit(UNIT_ITEM, 0, 2);
-    SE::SetUnitStat(item, UNITSTAT_item_armor_bytime, 0x123, 0);
-    SE::SetUnitStat(item, UNITSTAT_strength, 2, 0);
+    UNIT * pl = D2cNewUnit(UNIT_PLAYER, kSorceress, 1);
+    SE::SetUnitStat(pl, STATS_ARMORCLASS, 50, 0);
+    UNIT * item = D2cNewUnit(UNIT_ITEM, 0, 2);
+    SE::SetUnitStat(item, STATS_ITEM_ARMOR_BYTIME, 0x123, 0);
+    SE::SetUnitStat(item, STATS_STRENGTH, 2, 0);
     SE::ItemUpdateStatsAfterSocketing(pl, item);
-    CHECK(SE::StatsGetCurrentStat(pl, UNITSTAT_armorclass, 0) == 50);
+    CHECK(SE::StatsGetCurrentStat(pl, STATS_ARMORCLASS, 0) == 50);
     CHECK(SE::GetDefenseFromUnit(pl) == 50);
-    D2UnitStrc * obj = D2cNewUnit(UNIT_OBJECT, 0, 3);
+    UNIT * obj = D2cNewUnit(UNIT_OBJECT, 0, 3);
     SE::ItemUpdateStatsAfterSocketing(obj, item);
     SE::ItemUpdateStatsAfterSocketing(pl, nullptr);
-    CHECK(SE::StatsGetCurrentStat(pl, UNITSTAT_armorclass, 0) == 50);
+    CHECK(SE::StatsGetCurrentStat(pl, STATS_ARMORCLASS, 0) == 50);
     D2cFreeUnit(obj);
     D2cFreeUnit(item);
     D2cFreeUnit(pl);
@@ -212,20 +212,20 @@ TEST_CASE("d2common: by-time stats recompute their op stat on the wearer") {
 // at or below them.
 TEST_CASE("d2common: resources above their maxima are cut back to them") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * pl = D2cNewUnit(UNIT_PLAYER, kSorceress, 1);
-    SE::SetUnitStat(pl, UNITSTAT_maxstamina, 80 << 8, 0);
-    SE::SetUnitStat(pl, UNITSTAT_maxmana, 50 << 8, 0);
-    SE::SetUnitStat(pl, UNITSTAT_maxhp, 40 << 8, 0);
-    SE::SetUnitStat(pl, UNITSTAT_stamina, 90 << 8, 0);
-    SE::SetUnitStat(pl, UNITSTAT_mana, 70 << 8, 0);
-    SE::SetUnitStat(pl, UNITSTAT_hitpoints, 30 << 8, 0);
+    UNIT * pl = D2cNewUnit(UNIT_PLAYER, kSorceress, 1);
+    SE::SetUnitStat(pl, STATS_MAXSTAMINA, 80 << 8, 0);
+    SE::SetUnitStat(pl, STATS_MAXMANA, 50 << 8, 0);
+    SE::SetUnitStat(pl, STATS_MAXHP, 40 << 8, 0);
+    SE::SetUnitStat(pl, STATS_STAMINA, 90 << 8, 0);
+    SE::SetUnitStat(pl, STATS_MANA, 70 << 8, 0);
+    SE::SetUnitStat(pl, STATS_HITPOINTS, 30 << 8, 0);
     SE::UpdateResourceStats(pl);
-    CHECK(SE::StatsGetCurrentStat(pl, UNITSTAT_stamina, 0) == 80 << 8);
-    CHECK(SE::StatsGetCurrentStat(pl, UNITSTAT_mana, 0) == 50 << 8);
-    CHECK(SE::StatsGetCurrentStat(pl, UNITSTAT_hitpoints, 0) == 30 << 8);
-    SE::SetUnitStat(pl, UNITSTAT_hitpoints, (40 << 8) + 1, 0);
+    CHECK(SE::StatsGetCurrentStat(pl, STATS_STAMINA, 0) == 80 << 8);
+    CHECK(SE::StatsGetCurrentStat(pl, STATS_MANA, 0) == 50 << 8);
+    CHECK(SE::StatsGetCurrentStat(pl, STATS_HITPOINTS, 0) == 30 << 8);
+    SE::SetUnitStat(pl, STATS_HITPOINTS, (40 << 8) + 1, 0);
     SE::UpdateResourceStats(pl);
-    CHECK(SE::StatsGetCurrentStat(pl, UNITSTAT_hitpoints, 0) == 40 << 8);
+    CHECK(SE::StatsGetCurrentStat(pl, STATS_HITPOINTS, 0) == 40 << 8);
     SE::UpdateResourceStats(nullptr);
     D2cFreeUnit(pl);
 }
@@ -234,24 +234,24 @@ TEST_CASE("d2common: resources above their maxima are cut back to them") {
 // current value; a child list shows in 2 and 3 but not in 1.
 TEST_CASE("d2common: the stat reader by query mode and the damage getters") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * mon = D2cNewUnit(UNIT_MONSTER, 0, 1);
-    SE::SetUnitStat(mon, UNITSTAT_strength, 10, 0);
+    UNIT * mon = D2cNewUnit(UNIT_MONSTER, 0, 1);
+    SE::SetUnitStat(mon, STATS_STRENGTH, 10, 0);
     D2StatListExStrc * pBonus = Child(UNIT_MONSTER);
-    SE::SetStatValue(pBonus, UNITSTAT_strength, 4, 0);
-    SE::SetStatValue(pBonus, UNITSTAT_maxdamage, 9, 0);
-    SE::SetStatValue(pBonus, UNITSTAT_secondary_mindamage, 2, 0);
-    SE::SetStatValue(pBonus, UNITSTAT_secondary_maxdamage, 6, 0);
-    SE::SetStatValue(pBonus, UNITSTAT_item_throw_mindamage, 3, 0);
-    SE::SetStatValue(pBonus, UNITSTAT_item_throw_maxdamage, 8, 0);
+    SE::SetStatValue(pBonus, STATS_STRENGTH, 4, 0);
+    SE::SetStatValue(pBonus, STATS_MAXDAMAGE, 9, 0);
+    SE::SetStatValue(pBonus, STATS_SECONDARY_MINDAMAGE, 2, 0);
+    SE::SetStatValue(pBonus, STATS_SECONDARY_MAXDAMAGE, 6, 0);
+    SE::SetStatValue(pBonus, STATS_ITEM_THROW_MINDAMAGE, 3, 0);
+    SE::SetStatValue(pBonus, STATS_ITEM_THROW_MAXDAMAGE, 8, 0);
     SE::AttachStatListToUnit(mon, pBonus, 1);
-    D2UnitStrc * p = mon;
-    CHECK(SE::UnitsGetStatValueByType(UNITSTAT_strength, 1, 0, &p) == 10);
-    CHECK(SE::UnitsGetStatValueByType(UNITSTAT_strength, 2, 0, &p) == 14);
-    CHECK(SE::UnitsGetStatValueByType(UNITSTAT_strength, 0, 0, &p) == 14);
+    UNIT * p = mon;
+    CHECK(SE::UnitsGetStatValueByType(STATS_STRENGTH, 1, 0, &p) == 10);
+    CHECK(SE::UnitsGetStatValueByType(STATS_STRENGTH, 2, 0, &p) == 14);
+    CHECK(SE::UnitsGetStatValueByType(STATS_STRENGTH, 0, 0, &p) == 14);
     CHECK(SE::UnitsGetStatValueByType((eD2UnitStat)-1, 0, 0, &p) == 0);
-    CHECK(SE::UnitsGetStatValueByType(UNITSTAT_strength, 0, 0, nullptr) == 0);
-    D2UnitStrc * pNull = nullptr;
-    CHECK(SE::UnitsGetStatValueByType(UNITSTAT_strength, 0, 0, &pNull) == 0);
+    CHECK(SE::UnitsGetStatValueByType(STATS_STRENGTH, 0, 0, nullptr) == 0);
+    UNIT * pNull = nullptr;
+    CHECK(SE::UnitsGetStatValueByType(STATS_STRENGTH, 0, 0, &pNull) == 0);
 
     CHECK(SE::GetMaxDamageFromUnit(mon, 0) == 9);
     CHECK(SE::GetMinDamageFromUnit(mon, 1) == 2);
@@ -280,14 +280,14 @@ TEST_CASE("d2common: the stat reader by query mode and the damage getters") {
 // state list (0 without one); other unit types are always 2.
 TEST_CASE("d2common: alignment comes from the alignment state list") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * mon = D2cNewUnit(UNIT_MONSTER, 0, 1);
+    UNIT * mon = D2cNewUnit(UNIT_MONSTER, 0, 1);
     CHECK(SE::StatsGetAlignment(mon) == 0);
     D2StatListExStrc * pAlign = Child(UNIT_MONSTER);
-    SE::SetState(pAlign, STATE_alignment);
-    SE::SetStatValue(pAlign, UNITSTAT_alignment, 1, 0);
+    SE::SetState(pAlign, UNIT_STATE_ALIGNMENT);
+    SE::SetStatValue(pAlign, STATS_ALIGNMENT, 1, 0);
     SE::AttachStatListToUnit(mon, pAlign, 1);
     CHECK(SE::StatsGetAlignment(mon) == 1);
-    D2UnitStrc * obj = D2cNewUnit(UNIT_OBJECT, 0, 2);
+    UNIT * obj = D2cNewUnit(UNIT_OBJECT, 0, 2);
     CHECK(SE::StatsGetAlignment(obj) == 2);
     CHECK(SE::StatsGetAlignment(nullptr) == 0);
     SE::RemoveAndRecalc(mon, pAlign);
@@ -303,37 +303,37 @@ TEST_CASE("d2common: a spawned monster's caps and an expiring list over frames")
     ENGINE_TEST_REQUIRE_DATA();
     World * w = GetWorld();
     REQUIRE(w != nullptr);
-    D2UnitStrc * mon = D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, 0, w->nX, w->nY, 1);
+    UNIT * mon = D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, 0, w->nX, w->nY, MMODE_NEUTRAL);
     REQUIRE(mon != nullptr);
-    const int nMaxHp = SE::GetUnitStat(mon, UNITSTAT_maxhp, 0);
+    const int nMaxHp = SE::GetUnitStat(mon, STATS_MAXHP, 0);
     CHECK(SE::GetMaxLifeFromUnit(mon) == nMaxHp);
-    CHECK(SE::StatsGetCurrentStat(mon, UNITSTAT_hitpoints, 0) == nMaxHp);
-    SE::SetUnitStat(mon, UNITSTAT_hitpoints, nMaxHp + (5 << 8), 0);
+    CHECK(SE::StatsGetCurrentStat(mon, STATS_HITPOINTS, 0) == nMaxHp);
+    SE::SetUnitStat(mon, STATS_HITPOINTS, nMaxHp + (5 << 8), 0);
     SE::UpdateResourceStats(mon);
-    CHECK(SE::StatsGetCurrentStat(mon, UNITSTAT_hitpoints, 0) == nMaxHp);
+    CHECK(SE::StatsGetCurrentStat(mon, STATS_HITPOINTS, 0) == nMaxHp);
 
-    const int nStr = SE::StatsGetCurrentStat(mon, UNITSTAT_strength, 0);
+    const int nStr = SE::StatsGetCurrentStat(mon, STATS_STRENGTH, 0);
     D2StatListExStrc * pTimed = Child(UNIT_MONSTER);
-    SE::SetStatValue(pTimed, UNITSTAT_strength, 6, 0);
+    SE::SetStatValue(pTimed, STATS_STRENGTH, 6, 0);
     SE::SetStatListTimeout(pTimed, 3);
     SE::AttachStatListToUnit(mon, pTimed, 1);
-    CHECK(SE::StatsGetCurrentStat(mon, UNITSTAT_strength, 0) == nStr + 6);
+    CHECK(SE::StatsGetCurrentStat(mon, STATS_STRENGTH, 0) == nStr + 6);
     SE::RemoveStatListAfterTimeout(mon, 0);
     SE::RemoveStatListAfterTimeout(mon, 0);
     CHECK(SE::GetFullListPtr(pTimed) == 1);
-    CHECK(SE::StatsGetCurrentStat(mon, UNITSTAT_strength, 0) == nStr + 6);
+    CHECK(SE::StatsGetCurrentStat(mon, STATS_STRENGTH, 0) == nStr + 6);
     SE::RemoveStatListAfterTimeout(mon, 0);   // freed here
-    CHECK(SE::StatsGetCurrentStat(mon, UNITSTAT_strength, 0) == nStr);
+    CHECK(SE::StatsGetCurrentStat(mon, STATS_STRENGTH, 0) == nStr);
 
     // By frame: a list timing out at frame 100 stays at 99 and goes at 100.
     D2StatListExStrc * pByFrame = Child(UNIT_MONSTER);
-    SE::SetStatValue(pByFrame, UNITSTAT_strength, 2, 0);
+    SE::SetStatValue(pByFrame, STATS_STRENGTH, 2, 0);
     SE::SetStatListTimeout(pByFrame, 100);
     SE::AttachStatListToUnit(mon, pByFrame, 1);
     SE::RemoveStatListAfterTimeout(mon, 99);
-    CHECK(SE::StatsGetCurrentStat(mon, UNITSTAT_strength, 0) == nStr + 2);
+    CHECK(SE::StatsGetCurrentStat(mon, STATS_STRENGTH, 0) == nStr + 2);
     SE::RemoveStatListAfterTimeout(mon, 100);
-    CHECK(SE::StatsGetCurrentStat(mon, UNITSTAT_strength, 0) == nStr);
+    CHECK(SE::StatsGetCurrentStat(mon, STATS_STRENGTH, 0) == nStr);
     SE::RemoveStatListAfterTimeout(nullptr, 100);
 
     D2Game::UNIT::SUnit::FreeServerUnit(w->pGame, mon);

@@ -67,7 +67,7 @@
       "usedTypes": [
         "D2TimerStrc *",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "uint32_t"
       ],
       "dh": "1bc42288",
@@ -247,9 +247,9 @@
       ],
       "usedTypes": [
         "D2TimerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
-        "eD2UnitType"
+        "UNIT_TYPE"
       ],
       "dh": "7ad6e1cd",
       "paramStorage": [
@@ -280,7 +280,7 @@
       ],
       "usedTypes": [
         "D2TimerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2TimerTypeDWORD",
         "int32_t"
@@ -322,7 +322,7 @@
       ],
       "usedTypes": [
         "D2TimerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2TimerTypeDWORD",
         "fpTimerFunctionUnit"
@@ -365,7 +365,7 @@
       ],
       "usedTypes": [
         "D2TimerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "a378b977",
@@ -398,7 +398,7 @@
       ],
       "usedTypes": [
         "D2TimerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "f7d9f7f6",
@@ -718,7 +718,7 @@
       ],
       "usedTypes": [
         "D2TimerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2TimerTypeDWORD",
         "int32_t"
@@ -756,9 +756,9 @@
       "usedTypes": [
         "D2TimerStrc",
         "D2TimerStrc *",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "fpTimerFunctionUnit",
         "int32_t"
       ],
@@ -805,7 +805,7 @@
         "sTriggerTimerInternal"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2TimerTypeDWORD",
         "int32_t"
@@ -849,7 +849,7 @@
         "sTriggerTimerInternal"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2TimerTypeDWORD",
         "fpTimerFunctionUnit",
@@ -903,7 +903,7 @@
       "usedTypes": [
         "D2TimerStrc",
         "D2TimerStrc *",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2TimerTypeDWORD",
         "fpTimerFunctionUnit",
@@ -957,7 +957,7 @@
         "sSetEventInternal"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -1004,7 +1004,7 @@
         "sSetEventInternal"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2TimerTypeDWORD",
         "fpTimerFunctionUnit",

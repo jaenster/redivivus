@@ -838,7 +838,7 @@
         "SFileCloseFile"
       ],
       "usedTypes": [
-        "D2MPQFileStrc"
+        "FILEREC"
       ],
       "dh": "90476f0f",
       "paramStorage": [
@@ -867,7 +867,7 @@
         "GetLanguageCode"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
+        "FILEREC",
         "uint32_t"
       ],
       "dh": "cf49b782",
@@ -2107,7 +2107,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
+        "FILEREC",
         "WCHAR",
         "int32_t",
         "uint32_t"
@@ -2852,7 +2852,7 @@
         "sSetSelectedClassInINI"
       ],
       "usedTypes": [
-        "eD2PlayerClassID"
+        "PLAYER_CLASS"
       ],
       "dh": "bbcd759a",
       "paramStorage": [
@@ -3812,7 +3812,7 @@
         "SRegSaveString"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
+        "FILEREC",
         "int32_t",
         "uint32_t"
       ],
@@ -4580,7 +4580,7 @@
       "usedTypes": [
         "D2CharSelStrc",
         "WCHAR",
-        "eD2PlayerClassID",
+        "PLAYER_CLASS",
         "eD2PlayerStatus",
         "int32_t",
         "uint16_t",
@@ -4890,7 +4890,7 @@
         "PlayExpansionIntro"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
+        "ARCHIVEREC",
         "int32_t",
         "uint32_t"
       ],

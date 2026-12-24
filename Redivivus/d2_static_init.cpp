@@ -57,7 +57,7 @@
 #include "Source/Storm/Source/SEVT.h"
 #include "Source/Storm/Source/SErr.h"
 #include "Source/Storm/Source/SFile.h"
-#include "Source/Storm/WindowHandle.h"
+#include "Source/Storm/Source/SMsg.h"
 
 #ifdef _MSC_VER
 // Visual C++ has no constructor attribute. The same function goes into the CRT's
@@ -98,7 +98,7 @@ extern "C" __attribute__((constructor(200))) void D2RunCppStaticInitializers() {
     D2Trace("staticinit[12] 006ca8c0");
     Storm::Source::SComp::StaticInitSCompCriticalSection();
     D2Trace("staticinit[13] 006ca8e0");
-    Storm::WindowHandle::StaticInitGWndTrackingList();
+    Storm::Source::SMsg::StaticInitGWndTrackingList();
     D2Trace("staticinit[14] 006ca900");
     Storm::Source::SEVT::StaticInitGSevtBreakCmdList();
     D2Trace("staticinit[15] 006ca920");

@@ -200,15 +200,15 @@
         "DrlgEnvUpdatePeriodOfDay",
         "DrlgEnvGetEnvironmentFromAct",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "sDrlgEnvUpdateEnvironmentCycle",
         "sDrlgEnvUpdateLightIntensity",
         "sDrlgEnvUpdateLightColor"
       ],
       "usedTypes": [
-        "D2DrlgActStrc",
+        "ACT",
         "D2DrlgEnvironmentStrc",
-        "D2RoomStrc",
+        "ROOM",
         "uint32_t"
       ],
       "dh": "316deea5",
@@ -239,7 +239,7 @@
         "sDrlgEnvUpdateEnvironmentCycle"
       ],
       "usedTypes": [
-        "D2DrlgActStrc",
+        "ACT",
         "D2DrlgEnvironmentStrc",
         "int32_t"
       ],
@@ -270,7 +270,7 @@
         "DrlgEnvGetEnvironmentFromAct"
       ],
       "usedTypes": [
-        "D2DrlgActStrc",
+        "ACT",
         "D2DrlgEnvironmentStrc",
         "uint8_t"
       ],
@@ -309,7 +309,7 @@
         "DrlgEnvGetEnvironmentFromAct"
       ],
       "usedTypes": [
-        "D2DrlgActStrc",
+        "ACT",
         "D2DrlgEnvironmentStrc",
         "int32_t"
       ],
@@ -336,7 +336,7 @@
         "DrlgEnvGetEnvironmentFromAct"
       ],
       "usedTypes": [
-        "D2DrlgActStrc",
+        "ACT",
         "D2DrlgEnvironmentStrc",
         "int32_t"
       ],
@@ -367,7 +367,7 @@
         "DrlgEnvGetEnvironmentFromAct"
       ],
       "usedTypes": [
-        "D2DrlgActStrc",
+        "ACT",
         "D2DrlgEnvironmentStrc",
         "int32_t"
       ],
@@ -393,14 +393,14 @@
         "DrlgEnvNextEnvCycle",
         "DrlgEnvGetEnvironmentFromAct",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "sDrlgEnvUpdateLightIntensity",
         "sDrlgEnvUpdateLightColor"
       ],
       "usedTypes": [
-        "D2DrlgActStrc",
+        "ACT",
         "D2DrlgEnvironmentStrc",
-        "D2RoomStrc",
+        "ROOM",
         "eAct"
       ],
       "dh": "5169267a",
@@ -430,7 +430,7 @@
         "DrlgEnvGetEnvironmentFromAct"
       ],
       "usedTypes": [
-        "D2DrlgActStrc",
+        "ACT",
         "D2DrlgEnvironmentStrc",
         "int32_t"
       ],
@@ -456,7 +456,7 @@
         "DrlgEnvInitEnvironment",
         "DrlgEnvGetEnvironmentFromAct",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "sDrlgEnvUpdateLightIntensity",
         "sDrlgEnvInitEnvironmentCycle",
         "sDrlgEnvUpdateLightColor",
@@ -465,9 +465,9 @@
         "exit"
       ],
       "usedTypes": [
-        "D2DrlgActStrc",
+        "ACT",
         "D2DrlgEnvironmentStrc",
-        "D2RoomStrc",
+        "ROOM",
         "eAct",
         "int32_t"
       ],
@@ -510,7 +510,7 @@
         "DrlgEnvGetEnvironmentFromAct"
       ],
       "usedTypes": [
-        "D2DrlgActStrc",
+        "ACT",
         "D2DrlgEnvironmentStrc"
       ],
       "dh": "1d00061f",
@@ -548,7 +548,7 @@
         "DrlgEnvGetEnvironmentFromAct"
       ],
       "usedTypes": [
-        "D2DrlgActStrc",
+        "ACT",
         "D2DrlgEnvironmentStrc"
       ],
       "dh": "f68f7e1e",
@@ -590,7 +590,7 @@
         "DrlgEnvGetEnvironmentFromAct"
       ],
       "usedTypes": [
-        "D2DrlgActStrc",
+        "ACT",
         "D2DrlgEnvironmentStrc",
         "int32_t"
       ],
@@ -616,14 +616,14 @@
         "DrlgEnvSetNextTimeRate",
         "DrlgEnvGetEnvironmentFromAct",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "sDrlgEnvUpdateLightIntensity",
         "sDrlgEnvUpdateLightColor"
       ],
       "usedTypes": [
-        "D2DrlgActStrc",
+        "ACT",
         "D2DrlgEnvironmentStrc",
-        "D2RoomStrc",
+        "ROOM",
         "eAct",
         "uint32_t"
       ],
@@ -652,13 +652,13 @@
       "calledFunctions": [
         "DrlgEnvTaintedSunBegin",
         "DrlgEnvGetEnvironmentFromAct",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "sDrlgEnvUpdateLightIntensity",
         "sDrlgEnvInitEnvironmentCycle",
         "sDrlgEnvUpdateLightColor"
       ],
       "usedTypes": [
-        "D2DrlgActStrc",
+        "ACT",
         "D2DrlgEnvironmentStrc",
         "eAct"
       ],
@@ -683,11 +683,11 @@
       "calledFunctions": [
         "DrlgEnvTaintedSunEnd",
         "DrlgEnvGetEnvironmentFromAct",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "sDrlgEnvUpdateLightIntensity"
       ],
       "usedTypes": [
-        "D2DrlgActStrc",
+        "ACT",
         "D2DrlgEnvironmentStrc",
         "eAct"
       ],

@@ -17,7 +17,7 @@
 // Forward declarations
 struct DC6;
 struct DC6Block;
-typedef uint32_t eD2UnitType;
+typedef uint32_t UNIT_TYPE;
 
 // Data types
 #ifndef D2_DEFINED_D2GfxDataStrc
@@ -27,26 +27,26 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GfxDataStrc {
     /* 0x04 */ uint8_t dwFlags; // Flags: bit1=overlay, bit3=local player unit
     /* 0x05 */ uint8_t nComponentType; // COF component/body location index (0-15)
     /* 0x06 */ uint8_t pad_0x6[2]; // Padding
-    /* 0x08 */ eD2UnitType eUnitType; // Unit type (player/monster/object/missile/item)
+    /* 0x08 */ UNIT_TYPE eUnitType; // Unit type (player/monster/object/missile/item)
     /* 0x0C */ int nClassId; // Unit class ID
     /* 0x10 */ int nMode; // Animation mode index
-    /* 0x14 */ int nOverlayId; // Overlay texture ID (used for UNIT_WARP/overlays)
+    /* 0x14 */ int nOverlayId; // Overlay texture ID (used for UNIT_ROOMTILE/overlays)
     /* 0x18 */ union {
-        /* 0x18 */ uint32_t nUnitToken; // Four-character COF token for the unit, the first of the token group with nCompositToken / nArmorToken / nModeToken. GetUnitToken @004daa00 returns it in EAX as a dword (MOV EAX,[EAX+0x10] / [EAX+0x20]); it was typed void * and its one caller round-tripped the dword through a float conversion.
+        /* 0x18 */ uint32_t dwUnitToken; // Four-character COF token for the unit, the first of the token group with nCompositToken / nArmorToken / nModeToken. GetUnitToken @004daa00 returns it in EAX as a dword (MOV EAX,[EAX+0x10] / [EAX+0x20]); it was typed void * and its one caller round-tripped the dword through a float conversion.
         /* 0x18 */ char szUnitToken[4]; // the same token read byte by byte: sLoadDC6 @005fe610 builds the path from the bytes at +0x18..+0x1a (MOVZX byte loads)
     };
     /* 0x1C */ union {
-        /* 0x1C */ uint32_t nCompositToken; // Composit token (from gTxtCompositTokens indexed by component type)
+        /* 0x1C */ uint32_t dwComponentToken; // Composit token (from gTxtCompositTokens indexed by component type)
         /* 0x1C */ char szCompositToken[4]; // byte view: sLoadDC6 @005fe610 reads +0x1c..+0x1e as bytes
     };
     /* 0x20 */ uint32_t nArmorToken; // Weapon/armor token string (4-char, e.g. lit, xxx)
     /* 0x24 */ uint32_t nModeToken; // Mode token (from gPlrModeTokens/gMonModeTokens/gObjModeTokens)
-    /* 0x28 */ uint32_t nWeaponClass; // Weapon class / COF weapon configuration index
+    /* 0x28 */ uint32_t dwWClassToken; // Weapon class / COF weapon configuration index
     /* 0x2C */ char * szFilename; // DC6/COF filename pointer (used for overlays: pTxtOverlay.Filename)
-    /* 0x30 */ uint32_t nFrameCount; // frames in the loaded sprite: SPRITECACHE_FindByHash copies it from the cache entry byte +0x24; sCalcSpriteBounds halts (line 0x5df) when the requested frame exceeds it
+    /* 0x30 */ uint32_t dwCelsPerDirection; // frames in the loaded sprite: SPRITECACHE_FindByHash copies it from the cache entry byte +0x24; sCalcSpriteBounds halts (line 0x5df) when the requested frame exceeds it
     /* 0x34 */ struct DC6 * pDC6; // DC6 sprite file pointer
     /* 0x38 */ int bLoaded; // Sprite loaded/valid flag
-    /* 0x3C */ struct DC6Block * pDC6Block; // DC6 frame block (specific frame data, loaded by sprite cache)
+    /* 0x3C */ struct DC6Block * hCel; // DC6 frame block (specific frame data, loaded by sprite cache)
     /* 0x40 */ int nDirection; // direction in 1/64 turns (0..0x3f): scaled nDirection*nDirections>>6 to a sprite direction (GetOrLoadSprite/PrecacheSpriteSync), bounded < 0x40 in GetDC6BlockFromGfxData; used directly as the frame for UNIT_ITEM in LoadCelFileAndCache
     /* 0x44 */ uint32_t dwRenderFlags; // Rendering flags: bit1=apply palette color transform
 }; D2_PACKED_END

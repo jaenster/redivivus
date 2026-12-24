@@ -19,7 +19,7 @@
         "IsCorpseValidForRevive"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "int32_t",
         "uint32_t"
@@ -56,7 +56,7 @@
         "SpawnBloodParticles"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "int32_t"
       ],
@@ -92,7 +92,7 @@
         "CltAllocStatListForSkill"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "int32_t"
       ],
@@ -134,9 +134,9 @@
         "SetDirectionToTarget"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
-        "eD2Sounds",
+        "ESOUND",
         "int32_t",
         "uint32_t"
       ],
@@ -177,7 +177,7 @@
         "CreateFromUnitWithOffset"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "eMissilesId",
         "int32_t",
@@ -216,7 +216,7 @@
         "IsSelectableCorpse"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "int32_t"
       ],
@@ -253,7 +253,7 @@
         "SpawnBloodParticles"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "int32_t"
       ],
@@ -298,10 +298,10 @@
       ],
       "usedTypes": [
         "D2MonStats2Txt",
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillArgStrc",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "POINT",
         "eD2Skills",
         "eMissilesId",
@@ -349,13 +349,13 @@
         "PlayPlayerSound"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "POINT",
         "eD2CollisionShapeType",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint16_t",
         "uint32_t"
@@ -401,9 +401,9 @@
         "DrlgRoomIsRoomInTown"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "int32_t"
       ],
@@ -464,12 +464,12 @@
         "CreateActiveSkillStatList"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "POINT",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -518,7 +518,7 @@
         "D2DynamicPathStrc",
         "D2MonStatsTxt",
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -557,7 +557,7 @@
       "usedTypes": [
         "D2DynamicPathStrc",
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -606,10 +606,10 @@
         "CalcPath"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillStrc",
-        "D2UnitStrc",
-        "eD2UnitType",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "9be876ff",
@@ -655,10 +655,10 @@
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "eD2CollisionShapeType",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "68370b62",
@@ -705,9 +705,9 @@
       ],
       "usedTypes": [
         "D2SkillStrc",
-        "D2UnitStrc",
-        "eD2Sounds",
-        "eD2UnitType",
+        "UNIT",
+        "ESOUND",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -752,11 +752,11 @@
         "sPathResetCollisionOnLanding"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2CollisionShapeType",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint16_t"
       ],
@@ -792,9 +792,9 @@
       ],
       "usedTypes": [
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -847,9 +847,9 @@
         "CreateActiveSkillStatList"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2CollisionShapeType",
         "eD2Skills",
         "int32_t",
@@ -904,10 +904,10 @@
       ],
       "usedTypes": [
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
-        "eD2Sounds",
-        "eD2UnitType",
+        "ESOUND",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -953,7 +953,7 @@
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
-        "D2UnitStrc",
+        "UNIT",
         "DRAWMODE",
         "int32_t",
         "uint32_t",
@@ -1016,9 +1016,9 @@
         "D2DynamicPathStrc",
         "D2MonStatsTxt",
         "D2PathPointStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "int32_t",
         "uint32_t"
@@ -1067,9 +1067,9 @@
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2CollisionShapeType",
         "eD2Skills",
         "int32_t",
@@ -1111,7 +1111,7 @@
       ],
       "usedTypes": [
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "int32_t",
         "uint32_t"

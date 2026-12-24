@@ -47,7 +47,7 @@ void __stdcall InitPerspectiveTransformTable() {
 
 BOOL __stdcall IsPerspectiveEnabled() {
     if (pD2GFXRenderedDataStrc->bPerspectiveCapable) {
-      return pD2GFXRenderedDataStrc->bPerspectiveEnabled;
+      return pD2GFXRenderedDataStrc->fPerspective;
     }
 
     return 0;

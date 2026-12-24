@@ -7,9 +7,9 @@
 #include "Source/globals/globals.h"
 #include "Source/D2Common/D2Common.h"
 #include "Source/D2Common/D2UnitStrc.h"
-#include "Source/D2Common/D2RoomStrc.h"
+#include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/D2DynamicPathStrc.h"
-#include "Source/D2Common/Drlg/D2DrlgActStrc.h"
+#include "Source/D2Common/Drlg/ACT.h"
 #include "Source/D2Common/Unit.h"
 #include "Redivivus/Server/test/engine/d2common/d2common_fixtures.h"
 #include "Redivivus/Server/test/engine/engine_test.h"
@@ -22,15 +22,15 @@ namespace {
 
 // A zeroed room covering subtiles (0, 0)..(nSize - 1, nSize - 1), with an act of its own.
 struct TestRoom {
-    D2RoomStrc room;
-    D2DrlgActStrc act;
+    ROOM room;
+    ACT act;
 };
 
 TestRoom * NewRoom(int nSize) {
     TestRoom * t = (TestRoom *)calloc(1, sizeof(TestRoom));
     t->room.pDrlgAct = &t->act;
-    t->room.sCoords.dwXSize = nSize;
-    t->room.sCoords.dwYSize = nSize;
+    t->room.tCoords.nSizeGameX = nSize;
+    t->room.tCoords.nSizeGameY = nSize;
     return t;
 }
 
@@ -42,9 +42,9 @@ D2cTestUnit * NewStatic(int nX, int nY, int nScreenY) {
 }
 
 // The room's unit list, head first.
-int ListLength(D2RoomStrc * pRoom) {
+int ListLength(ROOM * pRoom) {
     int n = 0;
-    for (D2UnitStrc * p = pRoom->pUnitList; p; p = p->pRoomNext) {
+    for (UNIT * p = pRoom->pUnitList; p; p = p->ptRoomNext) {
         n++;
     }
     return n;
@@ -63,31 +63,31 @@ TEST_CASE("d2common: SortUnitListByTargetY makes one bubble pass by ascending sc
     D2cTestUnit * d = NewStatic(4, 4, 5);
     // a, b, c, d linked by hand: 30, 10, 20, 5.
     r->room.pUnitList = &a->u;
-    a->u.pRoomNext = &b->u;
-    b->u.pRoomNext = &c->u;
-    c->u.pRoomNext = &d->u;
+    a->u.ptRoomNext = &b->u;
+    b->u.ptRoomNext = &c->u;
+    c->u.ptRoomNext = &d->u;
     // a (30) bubbles past everything: 10, 20, 5, 30.
     URoom::SortUnitListByTargetY(&r->room);
     CHECK(r->room.pUnitList == &b->u);
-    CHECK(b->u.pRoomNext == &c->u);
-    CHECK(c->u.pRoomNext == &d->u);
-    CHECK(d->u.pRoomNext == &a->u);
-    CHECK(a->u.pRoomNext == nullptr);
+    CHECK(b->u.ptRoomNext == &c->u);
+    CHECK(c->u.ptRoomNext == &d->u);
+    CHECK(d->u.ptRoomNext == &a->u);
+    CHECK(a->u.ptRoomNext == nullptr);
     // The second pass swaps c (20) and d (5) only: 10, 5, 20, 30.
     URoom::SortUnitListByTargetY(&r->room);
     CHECK(r->room.pUnitList == &b->u);
-    CHECK(b->u.pRoomNext == &d->u);
-    CHECK(d->u.pRoomNext == &c->u);
-    CHECK(c->u.pRoomNext == &a->u);
+    CHECK(b->u.ptRoomNext == &d->u);
+    CHECK(d->u.ptRoomNext == &c->u);
+    CHECK(c->u.ptRoomNext == &a->u);
     // The third puts 5 first; a fourth changes nothing.
     URoom::SortUnitListByTargetY(&r->room);
     CHECK(r->room.pUnitList == &d->u);
-    CHECK(d->u.pRoomNext == &b->u);
+    CHECK(d->u.ptRoomNext == &b->u);
     URoom::SortUnitListByTargetY(&r->room);
     CHECK(r->room.pUnitList == &d->u);
-    CHECK(d->u.pRoomNext == &b->u);
-    CHECK(b->u.pRoomNext == &c->u);
-    CHECK(c->u.pRoomNext == &a->u);
+    CHECK(d->u.ptRoomNext == &b->u);
+    CHECK(b->u.ptRoomNext == &c->u);
+    CHECK(c->u.ptRoomNext == &a->u);
     CHECK(ListLength(&r->room) == 4);
     free(a);
     free(b);
@@ -104,18 +104,18 @@ TEST_CASE("d2common: SortUnitListByTargetY keeps equal screen Y in order and rea
     D2cTestUnit * m = D2cMakeUnit(UNIT_MONSTER);
     m->dyn.ScreenPos.y = 3;
     r->room.pUnitList = &a->u;
-    a->u.pRoomNext = &b->u;
-    b->u.pRoomNext = &m->u;
+    a->u.ptRoomNext = &b->u;
+    b->u.ptRoomNext = &m->u;
     // Only a strictly greater Y swaps (jle at 0064c102): a stays before b, then b and m swap.
     URoom::SortUnitListByTargetY(&r->room);
     CHECK(r->room.pUnitList == &a->u);
-    CHECK(a->u.pRoomNext == &m->u);
-    CHECK(m->u.pRoomNext == &b->u);
-    CHECK(b->u.pRoomNext == nullptr);
+    CHECK(a->u.ptRoomNext == &m->u);
+    CHECK(m->u.ptRoomNext == &b->u);
+    CHECK(b->u.ptRoomNext == nullptr);
     URoom::SortUnitListByTargetY(&r->room);
     CHECK(r->room.pUnitList == &m->u);
-    CHECK(m->u.pRoomNext == &a->u);
-    CHECK(a->u.pRoomNext == &b->u);
+    CHECK(m->u.ptRoomNext == &a->u);
+    CHECK(a->u.ptRoomNext == &b->u);
     free(a);
     free(b);
     free(m);
@@ -130,7 +130,7 @@ TEST_CASE("d2common: SortUnitListByTargetY leaves an empty room and a single uni
     r->room.pUnitList = &a->u;
     URoom::SortUnitListByTargetY(&r->room);
     CHECK(r->room.pUnitList == &a->u);
-    CHECK(a->u.pRoomNext == nullptr);
+    CHECK(a->u.ptRoomNext == nullptr);
     free(a);
     free(r);
 }
@@ -143,7 +143,7 @@ TEST_CASE("d2common: DrlgRoomIsUnitInRoom finds a unit anywhere in the room's li
     // No room: not in it.
     CHECK(URoom::DrlgRoomIsUnitInRoom(nullptr, &a->u) == 0);
     r->room.pUnitList = &a->u;
-    a->u.pRoomNext = &b->u;
+    a->u.ptRoomNext = &b->u;
     CHECK(URoom::DrlgRoomIsUnitInRoom(&r->room, &a->u) == 1);
     CHECK(URoom::DrlgRoomIsUnitInRoom(&r->room, &b->u) == 1);
     CHECK(URoom::DrlgRoomIsUnitInRoom(&r->room, &outside->u) == 0);
@@ -162,22 +162,22 @@ TEST_CASE("d2common: adding units to a room prepends them, links the update list
     URoom::DrlgRoomAddUnitToRoom(&item->u, &r->room);
     URoom::DrlgRoomAddUnitToRoom(&player->u, &r->room);
     CHECK(r->room.pUnitList == &player->u);
-    CHECK(player->u.pRoomNext == &item->u);
+    CHECK(player->u.ptRoomNext == &item->u);
     // Only players (and allied monsters) count as allies.
-    CHECK(r->room.nAllies == 1);
+    CHECK(r->room.nPlayerUnits == 1);
     // Both went on the update list, newest first, flagged.
     CHECK(r->room.pUnitUpdate == &player->u);
-    CHECK(player->u.pChangeNextUnit == &item->u);
+    CHECK(player->u.ptChangedNext == &item->u);
     CHECK((item->u.eUnitFlags & UNITFLAG_ISLINKREFRESHMSG) != 0);
     // Linking again does nothing: the flag says it is already there.
     URoom::RoomLinkUnitToUpdateList(&item->u);
     CHECK(r->room.pUnitUpdate == &player->u);
-    CHECK(item->u.pChangeNextUnit == nullptr);
+    CHECK(item->u.ptChangedNext == nullptr);
 
     // Removing the player unlinks it from both lists, drops the count and its room.
     URoom::RemoveUnitFromRoom(&player->u);
     CHECK(r->room.pUnitList == &item->u);
-    CHECK(r->room.nAllies == 0);
+    CHECK(r->room.nPlayerUnits == 0);
     CHECK(r->room.pUnitUpdate == &item->u);
     CHECK(player->dyn.pRoom == nullptr);
     CHECK((player->u.eUnitFlags & UNITFLAG_ISLINKREFRESHMSG) == 0);
@@ -225,11 +225,11 @@ TEST_CASE("d2common: DrlgRoomRemoveUnitFromUpdateList unlinks the head, a middle
     URoom::DrlgRoomRemoveUnitFromUpdateList(&stranger->u);
     CHECK(r->room.pUnitUpdate == &c->u);
     URoom::DrlgRoomRemoveUnitFromUpdateList(&b->u);
-    CHECK(c->u.pChangeNextUnit == &a->u);
-    CHECK(b->u.pChangeNextUnit == nullptr);
+    CHECK(c->u.ptChangedNext == &a->u);
+    CHECK(b->u.ptChangedNext == nullptr);
     URoom::DrlgRoomRemoveUnitFromUpdateList(&c->u);
     CHECK(r->room.pUnitUpdate == &a->u);
-    CHECK(c->u.pChangeNextUnit == nullptr);
+    CHECK(c->u.ptChangedNext == nullptr);
     // A unit with no room and no link: nothing to do.
     D2cTestUnit * loose = NewStatic(1, 1, 0);
     URoom::DrlgRoomRemoveUnitFromUpdateList(&loose->u);
@@ -253,7 +253,7 @@ TEST_CASE("d2common: DrlgRoomClearUnitRoomLink takes a static unit out of its ro
     URoom::DrlgRoomClearUnitRoomLink(&a->u);
     CHECK(a->stat.pRoom == nullptr);
     CHECK(r->room.pUnitList == &b->u);
-    CHECK(b->u.pRoomNext == nullptr);
+    CHECK(b->u.ptRoomNext == nullptr);
     CHECK(URoom::DrlgRoomIsUnitInRoom(&r->room, &b->u) == 1);
     // Again, with no room: stays roomless.
     URoom::DrlgRoomClearUnitRoomLink(&a->u);
@@ -273,7 +273,7 @@ TEST_CASE("d2common: DrlgRoomClearUnitRoomLink clears a dynamic unit's position 
     p->dyn.dwPathPoints = 3;
     p->dyn.pRoom = &r->room;
     URoom::DrlgRoomAddUnitToRoom(&p->u, &r->room);
-    REQUIRE(r->room.nAllies == 1);
+    REQUIRE(r->room.nPlayerUnits == 1);
     URoom::DrlgRoomClearUnitRoomLink(&p->u);
     // DrlgPathClearPathPosition: coordinates zeroed, the old room kept as the next one, flag 2.
     const uint32_t nFixedX = p->dyn.Coords.tFixed.x;
@@ -283,10 +283,10 @@ TEST_CASE("d2common: DrlgRoomClearUnitRoomLink clears a dynamic unit's position 
     CHECK(nScreenY == 0);
     CHECK(nPoints == 0);
     CHECK(p->dyn.pRoomNext == &r->room);
-    CHECK((p->dyn.nFlags & 2) != 0);
+    CHECK((p->dyn.dwFlags & 2) != 0);
     CHECK(p->dyn.pRoom == nullptr);
     CHECK(r->room.pUnitList == nullptr);
-    CHECK(r->room.nAllies == 0);
+    CHECK(r->room.nPlayerUnits == 0);
     free(p);
     free(r);
 }

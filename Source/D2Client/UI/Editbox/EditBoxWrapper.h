@@ -15,7 +15,7 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Forward declarations
-struct D2UIMouseMsgStrc;
+struct PARAMS;
 struct UIWidget;
 struct EditBoxImplementation;
 struct EditBoxWrapper;
@@ -37,39 +37,39 @@ typedef int (__thiscall *EditBoxImplementation_GetValue)(::EditBoxImplementation
 #endif
 #ifndef RECON_FPTD_EditBoxImplementation_OnChar
 #define RECON_FPTD_EditBoxImplementation_OnChar
-typedef int (__thiscall *EditBoxImplementation_OnChar)(::EditBoxImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
+typedef int (__thiscall *EditBoxImplementation_OnChar)(::EditBoxImplementation * pThis, struct PARAMS * pMsg);
 #endif
 #ifndef RECON_FPTD_EditBoxImplementation_OnDownArrow
 #define RECON_FPTD_EditBoxImplementation_OnDownArrow
-typedef int (__thiscall *EditBoxImplementation_OnDownArrow)(::EditBoxImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
+typedef int (__thiscall *EditBoxImplementation_OnDownArrow)(::EditBoxImplementation * pThis, struct PARAMS * pMsg);
 #endif
 #ifndef RECON_FPTD_EditBoxImplementation_OnLeftArrow
 #define RECON_FPTD_EditBoxImplementation_OnLeftArrow
-typedef int (__thiscall *EditBoxImplementation_OnLeftArrow)(::EditBoxImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
+typedef int (__thiscall *EditBoxImplementation_OnLeftArrow)(::EditBoxImplementation * pThis, struct PARAMS * pMsg);
 #endif
 #ifndef RECON_FPTD_EditBoxImplementation_OnMouseDown
 #define RECON_FPTD_EditBoxImplementation_OnMouseDown
-typedef int (__thiscall *EditBoxImplementation_OnMouseDown)(::EditBoxImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
+typedef int (__thiscall *EditBoxImplementation_OnMouseDown)(::EditBoxImplementation * pThis, struct PARAMS * pMsg);
 #endif
 #ifndef RECON_FPTD_EditBoxImplementation_OnMouseMove
 #define RECON_FPTD_EditBoxImplementation_OnMouseMove
-typedef int (__thiscall *EditBoxImplementation_OnMouseMove)(::EditBoxImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
+typedef int (__thiscall *EditBoxImplementation_OnMouseMove)(::EditBoxImplementation * pThis, struct PARAMS * pMsg);
 #endif
 #ifndef RECON_FPTD_EditBoxImplementation_OnMouseUp
 #define RECON_FPTD_EditBoxImplementation_OnMouseUp
-typedef int (__thiscall *EditBoxImplementation_OnMouseUp)(::EditBoxImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
+typedef int (__thiscall *EditBoxImplementation_OnMouseUp)(::EditBoxImplementation * pThis, struct PARAMS * pMsg);
 #endif
 #ifndef RECON_FPTD_EditBoxImplementation_OnMouseWheel
 #define RECON_FPTD_EditBoxImplementation_OnMouseWheel
-typedef int (__thiscall *EditBoxImplementation_OnMouseWheel)(::EditBoxImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
+typedef int (__thiscall *EditBoxImplementation_OnMouseWheel)(::EditBoxImplementation * pThis, struct PARAMS * pMsg);
 #endif
 #ifndef RECON_FPTD_EditBoxImplementation_OnRightArrow
 #define RECON_FPTD_EditBoxImplementation_OnRightArrow
-typedef int (__thiscall *EditBoxImplementation_OnRightArrow)(::EditBoxImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
+typedef int (__thiscall *EditBoxImplementation_OnRightArrow)(::EditBoxImplementation * pThis, struct PARAMS * pMsg);
 #endif
 #ifndef RECON_FPTD_EditBoxImplementation_OnUpArrow
 #define RECON_FPTD_EditBoxImplementation_OnUpArrow
-typedef int (__thiscall *EditBoxImplementation_OnUpArrow)(::EditBoxImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
+typedef int (__thiscall *EditBoxImplementation_OnUpArrow)(::EditBoxImplementation * pThis, struct PARAMS * pMsg);
 #endif
 #ifndef RECON_FPTD_EditBoxImplementation_ScalarDeletingDestructor
 #define RECON_FPTD_EditBoxImplementation_ScalarDeletingDestructor
@@ -113,39 +113,39 @@ typedef int (__thiscall *EditBoxWrapper_GetValue)(::EditBoxWrapper * pThis);
 #endif
 #ifndef RECON_FPTD_EditBoxWrapper_OnChar
 #define RECON_FPTD_EditBoxWrapper_OnChar
-typedef int (__thiscall *EditBoxWrapper_OnChar)(::EditBoxWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
+typedef int (__thiscall *EditBoxWrapper_OnChar)(::EditBoxWrapper * pThis, struct PARAMS * pMsg);
 #endif
 #ifndef RECON_FPTD_EditBoxWrapper_OnDownArrow
 #define RECON_FPTD_EditBoxWrapper_OnDownArrow
-typedef int (__thiscall *EditBoxWrapper_OnDownArrow)(::EditBoxWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
+typedef int (__thiscall *EditBoxWrapper_OnDownArrow)(::EditBoxWrapper * pThis, struct PARAMS * pMsg);
 #endif
 #ifndef RECON_FPTD_EditBoxWrapper_OnLeftArrow
 #define RECON_FPTD_EditBoxWrapper_OnLeftArrow
-typedef int (__thiscall *EditBoxWrapper_OnLeftArrow)(::EditBoxWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
+typedef int (__thiscall *EditBoxWrapper_OnLeftArrow)(::EditBoxWrapper * pThis, struct PARAMS * pMsg);
 #endif
 #ifndef RECON_FPTD_EditBoxWrapper_OnMouseDown
 #define RECON_FPTD_EditBoxWrapper_OnMouseDown
-typedef int (__thiscall *EditBoxWrapper_OnMouseDown)(::EditBoxWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
+typedef int (__thiscall *EditBoxWrapper_OnMouseDown)(::EditBoxWrapper * pThis, struct PARAMS * pMsg);
 #endif
 #ifndef RECON_FPTD_EditBoxWrapper_OnMouseMove
 #define RECON_FPTD_EditBoxWrapper_OnMouseMove
-typedef int (__thiscall *EditBoxWrapper_OnMouseMove)(::EditBoxWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
+typedef int (__thiscall *EditBoxWrapper_OnMouseMove)(::EditBoxWrapper * pThis, struct PARAMS * pMsg);
 #endif
 #ifndef RECON_FPTD_EditBoxWrapper_OnMouseUp
 #define RECON_FPTD_EditBoxWrapper_OnMouseUp
-typedef int (__thiscall *EditBoxWrapper_OnMouseUp)(::EditBoxWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
+typedef int (__thiscall *EditBoxWrapper_OnMouseUp)(::EditBoxWrapper * pThis, struct PARAMS * pMsg);
 #endif
 #ifndef RECON_FPTD_EditBoxWrapper_OnMouseWheel
 #define RECON_FPTD_EditBoxWrapper_OnMouseWheel
-typedef int (__thiscall *EditBoxWrapper_OnMouseWheel)(::EditBoxWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
+typedef int (__thiscall *EditBoxWrapper_OnMouseWheel)(::EditBoxWrapper * pThis, struct PARAMS * pMsg);
 #endif
 #ifndef RECON_FPTD_EditBoxWrapper_OnRightArrow
 #define RECON_FPTD_EditBoxWrapper_OnRightArrow
-typedef int (__thiscall *EditBoxWrapper_OnRightArrow)(::EditBoxWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
+typedef int (__thiscall *EditBoxWrapper_OnRightArrow)(::EditBoxWrapper * pThis, struct PARAMS * pMsg);
 #endif
 #ifndef RECON_FPTD_EditBoxWrapper_OnUpArrow
 #define RECON_FPTD_EditBoxWrapper_OnUpArrow
-typedef int (__thiscall *EditBoxWrapper_OnUpArrow)(::EditBoxWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
+typedef int (__thiscall *EditBoxWrapper_OnUpArrow)(::EditBoxWrapper * pThis, struct PARAMS * pMsg);
 #endif
 #ifndef RECON_FPTD_EditBoxWrapper_ScalarDeletingDestructor
 #define RECON_FPTD_EditBoxWrapper_ScalarDeletingDestructor
@@ -177,7 +177,7 @@ typedef int (*fpEditBoxOnEnter)();
 #endif
 #ifndef RECON_FPTD_fpUIWidgetCharFilter
 #define RECON_FPTD_fpUIWidgetCharFilter
-typedef int (__fastcall *fpUIWidgetCharFilter)(::UIWidget * pWidget, struct D2UIMouseMsgStrc * pMsg);
+typedef int (__fastcall *fpUIWidgetCharFilter)(::UIWidget * pWidget, struct PARAMS * pMsg);
 #endif
 
 struct EditBoxImplementationVtable;
@@ -188,7 +188,7 @@ struct EditBoxWrapperVtable;
 #define D2_DEFINED_EditBoxImplementation
 D2_PACKED_BEGIN struct __attribute__((packed)) EditBoxImplementation {
     /* 0x00 */ struct EditBoxImplementationVtable * pVtable; // virtual function table
-    /* 0x04 */ int (__fastcall *pfnCharFilter)(::UIWidget *, struct D2UIMouseMsgStrc *);
+    /* 0x04 */ int (__fastcall *pfnCharFilter)(::UIWidget *, struct PARAMS *);
     /* 0x08 */ int nPosX;
     /* 0x0C */ int nPosY;
     /* 0x10 */ int nTextX;
@@ -227,15 +227,15 @@ struct EditBoxWrapper {
 struct EditBoxImplementationVtable {
     /* 0x00 */ ::EditBoxImplementation * (__thiscall *ScalarDeletingDestructor)(::EditBoxImplementation *, uint32_t);
     /* 0x04 */ void (__thiscall *Draw)(::EditBoxImplementation *);
-    /* 0x08 */ int (__thiscall *OnMouseWheel)(::EditBoxImplementation *, struct D2UIMouseMsgStrc *);
-    /* 0x0C */ int (__thiscall *OnMouseDown)(::EditBoxImplementation *, struct D2UIMouseMsgStrc *);
-    /* 0x10 */ int (__thiscall *OnMouseUp)(::EditBoxImplementation *, struct D2UIMouseMsgStrc *);
-    /* 0x14 */ int (__thiscall *OnMouseMove)(::EditBoxImplementation *, struct D2UIMouseMsgStrc *);
-    /* 0x18 */ int (__thiscall *OnChar)(::EditBoxImplementation *, struct D2UIMouseMsgStrc *);
-    /* 0x1C */ int (__thiscall *OnUpArrow)(::EditBoxImplementation *, struct D2UIMouseMsgStrc *);
-    /* 0x20 */ int (__thiscall *OnDownArrow)(::EditBoxImplementation *, struct D2UIMouseMsgStrc *);
-    /* 0x24 */ int (__thiscall *OnRightArrow)(::EditBoxImplementation *, struct D2UIMouseMsgStrc *);
-    /* 0x28 */ int (__thiscall *OnLeftArrow)(::EditBoxImplementation *, struct D2UIMouseMsgStrc *);
+    /* 0x08 */ int (__thiscall *OnMouseWheel)(::EditBoxImplementation *, struct PARAMS *);
+    /* 0x0C */ int (__thiscall *OnMouseDown)(::EditBoxImplementation *, struct PARAMS *);
+    /* 0x10 */ int (__thiscall *OnMouseUp)(::EditBoxImplementation *, struct PARAMS *);
+    /* 0x14 */ int (__thiscall *OnMouseMove)(::EditBoxImplementation *, struct PARAMS *);
+    /* 0x18 */ int (__thiscall *OnChar)(::EditBoxImplementation *, struct PARAMS *);
+    /* 0x1C */ int (__thiscall *OnUpArrow)(::EditBoxImplementation *, struct PARAMS *);
+    /* 0x20 */ int (__thiscall *OnDownArrow)(::EditBoxImplementation *, struct PARAMS *);
+    /* 0x24 */ int (__thiscall *OnRightArrow)(::EditBoxImplementation *, struct PARAMS *);
+    /* 0x28 */ int (__thiscall *OnLeftArrow)(::EditBoxImplementation *, struct PARAMS *);
     /* 0x2C */ int (__thiscall *GetValue)(::EditBoxImplementation *);
     /* 0x30 */ void (__thiscall *GetText)(::EditBoxImplementation *, char *);
     /* 0x34 */ int (__thiscall *GetRepeatDelta)(::EditBoxImplementation *);
@@ -252,15 +252,15 @@ struct EditBoxImplementationVtable {
 struct EditBoxWrapperVtable {
     /* 0x00 */ ::EditBoxWrapper * (__thiscall *ScalarDeletingDestructor)(::EditBoxWrapper *, uint32_t);
     /* 0x04 */ void (__thiscall *Draw)(::EditBoxWrapper *);
-    /* 0x08 */ int (__thiscall *OnMouseWheel)(::EditBoxWrapper *, struct D2UIMouseMsgStrc *);
-    /* 0x0C */ int (__thiscall *OnMouseDown)(::EditBoxWrapper *, struct D2UIMouseMsgStrc *);
-    /* 0x10 */ int (__thiscall *OnMouseUp)(::EditBoxWrapper *, struct D2UIMouseMsgStrc *);
-    /* 0x14 */ int (__thiscall *OnMouseMove)(::EditBoxWrapper *, struct D2UIMouseMsgStrc *);
-    /* 0x18 */ int (__thiscall *OnChar)(::EditBoxWrapper *, struct D2UIMouseMsgStrc *);
-    /* 0x1C */ int (__thiscall *OnUpArrow)(::EditBoxWrapper *, struct D2UIMouseMsgStrc *);
-    /* 0x20 */ int (__thiscall *OnDownArrow)(::EditBoxWrapper *, struct D2UIMouseMsgStrc *);
-    /* 0x24 */ int (__thiscall *OnRightArrow)(::EditBoxWrapper *, struct D2UIMouseMsgStrc *);
-    /* 0x28 */ int (__thiscall *OnLeftArrow)(::EditBoxWrapper *, struct D2UIMouseMsgStrc *);
+    /* 0x08 */ int (__thiscall *OnMouseWheel)(::EditBoxWrapper *, struct PARAMS *);
+    /* 0x0C */ int (__thiscall *OnMouseDown)(::EditBoxWrapper *, struct PARAMS *);
+    /* 0x10 */ int (__thiscall *OnMouseUp)(::EditBoxWrapper *, struct PARAMS *);
+    /* 0x14 */ int (__thiscall *OnMouseMove)(::EditBoxWrapper *, struct PARAMS *);
+    /* 0x18 */ int (__thiscall *OnChar)(::EditBoxWrapper *, struct PARAMS *);
+    /* 0x1C */ int (__thiscall *OnUpArrow)(::EditBoxWrapper *, struct PARAMS *);
+    /* 0x20 */ int (__thiscall *OnDownArrow)(::EditBoxWrapper *, struct PARAMS *);
+    /* 0x24 */ int (__thiscall *OnRightArrow)(::EditBoxWrapper *, struct PARAMS *);
+    /* 0x28 */ int (__thiscall *OnLeftArrow)(::EditBoxWrapper *, struct PARAMS *);
     /* 0x2C */ int (__thiscall *GetValue)(::EditBoxWrapper *);
     /* 0x30 */ int (__thiscall *GetRepeatDelta)(::EditBoxWrapper *, int);
     /* 0x34 */ void (__thiscall *SetText)(::EditBoxWrapper *, char *);
@@ -276,16 +276,16 @@ namespace D2Client::UI::Editbox::EditBoxWrapper {
 
 // Function declarations
 ::EditBoxWrapper * __thiscall ScalarDeletingDestructor(::EditBoxWrapper * pThis, uint32_t nFlags);
-int __thiscall OnMouseWheel(::EditBoxWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnMouseDown(::EditBoxWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnMouseUp(::EditBoxWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnMouseMove(::EditBoxWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
+int __thiscall OnMouseWheel(::EditBoxWrapper * pThis, struct PARAMS * pMsg);
+int __thiscall OnMouseDown(::EditBoxWrapper * pThis, struct PARAMS * pMsg);
+int __thiscall OnMouseUp(::EditBoxWrapper * pThis, struct PARAMS * pMsg);
+int __thiscall OnMouseMove(::EditBoxWrapper * pThis, struct PARAMS * pMsg);
 void __thiscall Draw(::EditBoxWrapper * pThis);
-int __thiscall OnChar(::EditBoxWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnDownArrow(::EditBoxWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnUpArrow(::EditBoxWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnRightArrow(::EditBoxWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnLeftArrow(::EditBoxWrapper * pThis, struct D2UIMouseMsgStrc * pMsg);
+int __thiscall OnChar(::EditBoxWrapper * pThis, struct PARAMS * pMsg);
+int __thiscall OnDownArrow(::EditBoxWrapper * pThis, struct PARAMS * pMsg);
+int __thiscall OnUpArrow(::EditBoxWrapper * pThis, struct PARAMS * pMsg);
+int __thiscall OnRightArrow(::EditBoxWrapper * pThis, struct PARAMS * pMsg);
+int __thiscall OnLeftArrow(::EditBoxWrapper * pThis, struct PARAMS * pMsg);
 int __thiscall GetValue(::EditBoxWrapper * pThis);
 int __thiscall GetRepeatDelta(::EditBoxWrapper * pThis, int nUnused);
 // Forwards SetNumber to the wrapped EditBoxImplementation through vtable slot 15.

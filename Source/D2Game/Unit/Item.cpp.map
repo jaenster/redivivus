@@ -43,8 +43,8 @@
         "SendItemAutoUnequip"
       ],
       "usedTypes": [
-        "D2ClientStrc",
-        "D2UnitStrc",
+        "SCLIENT",
+        "UNIT",
         "SGAMEDATA",
         "eD2ItemAnimMode",
         "uint32_t"
@@ -90,10 +90,10 @@
         "OnInventoryRefreshed"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2InventoryStrc",
         "D2InventoryToBeUpdatedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t"
@@ -134,7 +134,7 @@
         "EditItemDataItemFlag"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint32_t"
       ],
@@ -169,7 +169,7 @@
       ],
       "usedTypes": [
         "D2InventoryToBeUpdatedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint32_t"
       ],
@@ -202,7 +202,7 @@
         "CheckItemFlag"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "9de0b079",
       "paramStorage": [
@@ -242,7 +242,7 @@
       "usedTypes": [
         "D2InventoryStrc",
         "D2InventoryToBeUpdatedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t"
@@ -278,8 +278,8 @@
         "SendChangeMonsterUnit"
       ],
       "usedTypes": [
-        "D2ClientStrc",
-        "D2UnitStrc",
+        "SCLIENT",
+        "UNIT",
         "uint16_t",
         "uint32_t"
       ],
@@ -313,8 +313,8 @@
         "SendUnitChange"
       ],
       "usedTypes": [
-        "D2ClientStrc",
-        "D2UnitStrc",
+        "SCLIENT",
+        "UNIT",
         "uint32_t",
         "uint8_t"
       ],
@@ -364,10 +364,10 @@
         "sMonsterSendNpcEnchantsToClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
-        "D2UnitStrc",
+        "SCLIENT",
+        "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint16_t",
         "uint32_t"

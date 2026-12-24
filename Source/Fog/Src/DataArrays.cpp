@@ -28,9 +28,9 @@ D2DataArrayStrc * __fastcall CreateDataArray(char * pszName, int numObjects, int
       memset(pDataArray, 0, sizeof(D2DataArrayStrc));
       strncpy(pDataArray->szName, pszName, sizeof(pDataArray->szName));
       pDataArray->nObjectSize = nObjectSize;
-      pDataArray->numObjects = numObjects;
+      pDataArray->nMaximumCount = numObjects;
       pDataArray->pData = (uint8_t*)(pDataArray + 1);
-      pDataArray->bInitialized = 0;
+      pDataArray->fValid = 0;
     }
 
     return pDataArray;
@@ -45,43 +45,43 @@ void __fastcall FreeWeatherPointer(void * pDataArray) {
 
 // 1.14d mac: 002ede0e
 void __fastcall InitDataArray(D2DataArrayStrc * pDataArray) {
-    if (!pDataArray->bInitialized) {
+    if (!pDataArray->fValid) {
       ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x68);
       exit(-1);
     }
 
     pDataArray->nHighestUsedIndex = -1;
-    pDataArray->nUsedCount = 0;
+    pDataArray->nTotalCount = 0;
     pDataArray->nNextFreeIndex = 0;
     pDataArray->nMagic = -0x8000;
-    for (int nObjectIndex = 0; nObjectIndex < pDataArray->numObjects; nObjectIndex++) {
+    for (int nObjectIndex = 0; nObjectIndex < pDataArray->nMaximumCount; nObjectIndex++) {
       *(uint16_t*)(pDataArray->pData + pDataArray->nObjectSize * nObjectIndex) = 0;
     }
 }
 
 // 1.14d mac: 002ede99
-uint32_t __fastcall GetMissileField(D2DataArrayStrc * pMissilesTxt) {
+uint32_t __fastcall GetMissileField(D2DataArrayStrc * lptDataArray) {
     uint32_t nMissileSlot = -1;
-    if (!pMissilesTxt->bInitialized) {
+    if (!lptDataArray->fValid) {
       ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x87);
       exit(-1);
     }
 
-    uint16_t* pSlotEntry = (uint16_t*)(pMissilesTxt->pData + pMissilesTxt->nObjectSize * pMissilesTxt->nNextFreeIndex);
-    for (int nSlotIndex = pMissilesTxt->nNextFreeIndex; nSlotIndex < pMissilesTxt->numObjects; ++nSlotIndex) {
+    uint16_t* pSlotEntry = (uint16_t*)(lptDataArray->pData + lptDataArray->nObjectSize * lptDataArray->nNextFreeIndex);
+    for (int nSlotIndex = lptDataArray->nNextFreeIndex; nSlotIndex < lptDataArray->nMaximumCount; ++nSlotIndex) {
       if (!*pSlotEntry) {
-        memset(pSlotEntry, 0, pMissilesTxt->nObjectSize);
-        *pSlotEntry = pMissilesTxt->nMagic;
-        pMissilesTxt->nMagic++;
-        if (!pMissilesTxt->nMagic) {
-          pMissilesTxt->nMagic = -0x8000;
+        memset(pSlotEntry, 0, lptDataArray->nObjectSize);
+        *pSlotEntry = lptDataArray->nMagic;
+        lptDataArray->nMagic++;
+        if (!lptDataArray->nMagic) {
+          lptDataArray->nMagic = -0x8000;
         }
 
-        pMissilesTxt->nUsedCount++;
-        pMissilesTxt->nNextFreeIndex = nSlotIndex + 1;
+        lptDataArray->nTotalCount++;
+        lptDataArray->nNextFreeIndex = nSlotIndex + 1;
         // codegen-chosen: the id load duplicated in both arms, as the original's two copies of it
-        if (pMissilesTxt->nHighestUsedIndex < nSlotIndex) {
-          pMissilesTxt->nHighestUsedIndex = nSlotIndex;
+        if (lptDataArray->nHighestUsedIndex < nSlotIndex) {
+          lptDataArray->nHighestUsedIndex = nSlotIndex;
           nMissileSlot = *pSlotEntry;
         } else {
           nMissileSlot = *pSlotEntry;
@@ -91,24 +91,24 @@ uint32_t __fastcall GetMissileField(D2DataArrayStrc * pMissilesTxt) {
         break;
       }
 
-      pSlotEntry = (uint16_t*)((char*)pSlotEntry + pMissilesTxt->nObjectSize);
+      pSlotEntry = (uint16_t*)((char*)pSlotEntry + lptDataArray->nObjectSize);
     }
 
     return nMissileSlot;
 }
 
 // Returns the entry of pDataArray addressed by nHandle (high word = slot index, low word = the entry's 16-bit id; low word 0 matches any), or NULL for handle -1, an empty slot or an id mismatch. Halts (lines 219/222) on an index outside numObjects or an uninitialised array.
-// Provenance: asm 006bcc10..006bcc83 (+0x100 numObjects, +0x108 bInitialized, pData + index * nObjectSize); the argument is a D2DataArrayStrc.
+// Provenance: asm 006bcc10..006bcc83 (+0x100 nMaximumCount, +0x108 bInitialized, pData + index * nObjectSize); the argument is a D2DataArrayStrc.
 // 1.14d mac: 002ee03b
 short * __fastcall GetDataArrayEntry(D2DataArrayStrc * pDataArray, int nHandle) {
     short* pEntry = nullptr;
     if (nHandle != -1) {
     short nSlotIndex = (short)(nHandle >> 0x10);
-    if (nSlotIndex < 0 || nSlotIndex >= pDataArray->numObjects) {
+    if (nSlotIndex < 0 || nSlotIndex >= pDataArray->nMaximumCount) {
       ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0xdb);
       exit(-1);
     }
-    if (!pDataArray->bInitialized) {
+    if (!pDataArray->fValid) {
       ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0xde);
       exit(-1);
     }
@@ -137,7 +137,7 @@ short * __fastcall GetDataArrayEntryOrHalt(D2DataArrayStrc * pDataArray, int nHa
 
 // 1.14d mac: 002eddf8
 void __fastcall CloseDataArray(D2DataArrayStrc * pDataArray) {
-    pDataArray->bInitialized = 1;
+    pDataArray->fValid = 1;
     InitDataArray(pDataArray);
 }
 
@@ -161,21 +161,21 @@ void __fastcall ArrayFreeAtIndex(D2DataArrayStrc * pDataArray, int nHandle) {
       } while (pDataArray->nHighestUsedIndex >= 0 && !*pScan);
     }
 
-    pDataArray->nUsedCount--;
+    pDataArray->nTotalCount--;
 }
 
-void __fastcall FillArrayWithRandomInts(int nArrayOffset, uint32_t * pArrayData, double fLinearPercent, int nElementSize, int nCount, int nMaxValue) {
-    if (nElementSize != 1 && nElementSize != 2 && nElementSize != 4) {
+void __fastcall FillArrayWithRandomInts(int nGammaValue, uint32_t * pArrayData, double flPercentLinear, int nGammaTableEntrySize, int nCount, int nMaxValue) {
+    if (nGammaTableEntrySize != 1 && nGammaTableEntrySize != 2 && nGammaTableEntrySize != 4) {
       ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0xe);
       exit(-1);
     }
 
-    if (nArrayOffset < 0) {
+    if (nGammaValue < 0) {
       ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0xf);
       exit(-1);
     }
 
-    if (!(fLinearPercent >= 0.0 && fLinearPercent <= 100.0)) {
+    if (!(flPercentLinear >= 0.0 && flPercentLinear <= 100.0)) {
       ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x10);
       exit(-1);
     }
@@ -183,17 +183,17 @@ void __fastcall FillArrayWithRandomInts(int nArrayOffset, uint32_t * pArrayData,
     uint8_t* pByteOut = (uint8_t*)pArrayData;
     uint16_t* pWordOut = (uint16_t*)pArrayData;
     uint32_t* pDwordOut = pArrayData;
-    double fCurveWeight = 100.0 - fLinearPercent;
-    double fLinearScale = (double)nArrayOffset / 100.0;
-    double fCurveExponent = 100.0 / (double)nArrayOffset;
+    double fCurveWeight = 100.0 - flPercentLinear;
+    double fLinearScale = (double)nGammaValue / 100.0;
+    double fCurveExponent = 100.0 / (double)nGammaValue;
     double fLast = (double)nCount - 1.0;
     double fMax = (double)nMaxValue;
     for (double fIndex = 0.0; fIndex <= fLast; fIndex += 1.0) {
       double fLinear = fIndex * fLinearScale * fMax / fLast;
       double fClamped = fLinear < fMax ? fLinear : fMax;
       double fCurve = pow(fIndex / fLast, fCurveExponent);
-      int nOutValue = (int)((fClamped * fLinearPercent + fCurve * fMax * fCurveWeight) / 100.0);
-      switch (nElementSize) {
+      int nOutValue = (int)((fClamped * flPercentLinear + fCurve * fMax * fCurveWeight) / 100.0);
+      switch (nGammaTableEntrySize) {
         case 1:
           *pByteOut = (uint8_t)nOutValue;
           pByteOut++;

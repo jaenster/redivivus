@@ -36,7 +36,7 @@ void RunCycler(const CyclerCase & c, const char * szName) {
     FieldPlayer tDruid(5, szName);
     REQUIRE(tDruid.Ok());
     d2game_units::UnitScope tScope;
-    D2UnitStrc * pDruid = tDruid.Unit();
+    UNIT * pDruid = tDruid.Unit();
     ::SGAMEDATA * pGame = Game();
     const std::vector<bool> aBefore = States(pDruid);
     const int nVine = MonsterWithSkill(c.nCyclerSkill);
@@ -46,24 +46,24 @@ void RunCycler(const CyclerCase & c, const char * szName) {
     Aim(pDruid, nullptr, X(pDruid) + 2, Y(pDruid) + 2);
     const CastReport r = Cast(pDruid, nSummon, 3);
     REQUIRE(CountClass(r.aMonsters, nVine) == 1);
-    D2UnitStrc * pVine = nullptr;
+    UNIT * pVine = nullptr;
     for (const auto & k : r.aMonsters) {
         if (k.first == nVine) {
             pVine = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, k.second);
         }
     }
     REQUIRE(pVine != nullptr);
-    D2UnitStrc * pCorpse = SpawnCorpse(pDruid, pDruid, 0, 3, 0);
+    UNIT * pCorpse = SpawnCorpse(pDruid, pDruid, 0, 3, 0);
     REQUIRE(pCorpse != nullptr);
-    REQUIRE_FALSE(HasState(pCorpse, STATE_corpse_noselect));
+    REQUIRE_FALSE(HasState(pCorpse, UNIT_STATE_CORPSE_NOSELECT));
 
     const D2SkillsTxt * pTxt = SkillTxt(c.nCyclerSkill);
     const int nMissile = pTxt->srvmissile[1];
     REQUIRE(nMissile > 0);
     REQUIRE(nMissile < MissileCount());
     const D2MissilesTxt * pMis = D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + nMissile;
-    if (c.eStat == UNITSTAT_mana) {
-        StatsEx::SetUnitStat(pDruid, UNITSTAT_maxmana, 1000 << 8, 0);
+    if (c.eStat == STATS_MANA) {
+        StatsEx::SetUnitStat(pDruid, STATS_MAXMANA, 1000 << 8, 0);
     }
     // The owner down to a tenth of its maximum, so the gift is not cut at the maximum.
     const int32_t nMax = StatsEx::StatsGetCurrentStat(pDruid, c.eMaxStat, 0) >> 8;
@@ -81,21 +81,21 @@ void RunCycler(const CyclerCase & c, const char * szName) {
     Aim(pVine, pCorpse);
     const d2game_skills::UnitSet tBefore = d2game_units::AllUnits();
     CHECK(D2Game::SKILLS::SkillEMonst::SrvStFuncCorpseCycler(pGame, pVine, (eD2Skills)c.nCyclerSkill, nLevel) == 1);
-    CHECK(HasState(pCorpse, STATE_corpse_noselect));
-    D2UnitStrc * pMissile = nullptr;
-    for (D2UnitStrc * p : d2game_units::UnitsOfType(UNIT_MISSILE)) {
-        if (!tBefore.count(std::make_pair((int)UNIT_MISSILE, (uint32_t)p->nUnitGUID)) && (int)p->nClassId == nMissile) {
+    CHECK(HasState(pCorpse, UNIT_STATE_CORPSE_NOSELECT));
+    UNIT * pMissile = nullptr;
+    for (UNIT * p : d2game_units::UnitsOfType(UNIT_MISSILE)) {
+        if (!tBefore.count(std::make_pair((int)UNIT_MISSILE, (uint32_t)p->dwId)) && (int)p->nClassId == nMissile) {
             pMissile = p;
         }
     }
     REQUIRE(pMissile != nullptr);
-    CHECK(pMissile->nOwnerGUID == pDruid->nUnitGUID);
+    CHECK(pMissile->nOwnerGUID == pDruid->dwId);
     CHECK((int)D2Common::Units::Missile::GetSkillId(pMissile) == c.nCyclerSkill);
     CHECK(D2Common::Units::Missile::GetLevel(pMissile) == nLevel);
     // A marked corpse is not eaten twice.
     CHECK(D2Game::SKILLS::SkillEMonst::SrvStFuncCorpseCycler(pGame, pVine, (eD2Skills)c.nCyclerSkill, nLevel) == 0);
     // A monster without an owner eats nothing; a player never does.
-    D2UnitStrc * pWild = SpawnNear(pDruid, 0, 0, 3);
+    UNIT * pWild = SpawnNear(pDruid, 0, 0, 3);
     REQUIRE(pWild != nullptr);
     Aim(pWild, pCorpse);
     CHECK(D2Game::SKILLS::SkillEMonst::SrvStFuncCorpseCycler(pGame, pWild, (eD2Skills)c.nCyclerSkill, nLevel) == 0);
@@ -107,18 +107,18 @@ void RunCycler(const CyclerCase & c, const char * szName) {
     // The recycler: once Param1 frames ran (GetRemainingFrames is total minus the countdown) the owner
     // gets calc1 percent of its maximum.
     REQUIRE(pMis->Param1 > 0);
-    // No mana regeneration meanwhile (STATE_nomanaregen), so the gift is all that changes.
-    D2Common::DATATBLS::ItemStats::SetState(pDruid, STATE_nomanaregen, 1);
-    const uint32_t nGuid = pMissile->nUnitGUID;
+    // No mana regeneration meanwhile (UNIT_STATE_NOMANAREGEN), so the gift is all that changes.
+    D2Common::DATATBLS::ItemStats::SetState(pDruid, UNIT_STATE_NOMANAREGEN, 1);
+    const uint32_t nGuid = pMissile->dwId;
     for (int i = 0; i < 80; i++) {
-        D2UnitStrc * p = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MISSILE, nGuid);
+        UNIT * p = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MISSILE, nGuid);
         if (!p || D2Common::Units::Missile::GetRemainingFrames(p) > pMis->Param1) {
             break;
         }
         d2game_units::Tick(1);
     }
     CHECK((StatsEx::StatsGetCurrentStat(pDruid, c.eStat, 0) >> 8) == nExpect);
-    D2Common::DATATBLS::ItemStats::SetState(pDruid, STATE_nomanaregen, 0);
+    D2Common::DATATBLS::ItemStats::SetState(pDruid, UNIT_STATE_NOMANAREGEN, 0);
     Uncast(pDruid, aBefore);
     tDruid.Reset();
 }
@@ -130,11 +130,11 @@ using namespace d2game_skills3_cycler;
 TEST_CASE("skills3: a carrion vine eats a corpse and its recycler heals the owner by calc1 percent") {
     SKILLS_TEST_REQUIRE_WORLD();
     // 0x005afd70 SrvDoFuncRecyclerDelay: hit points.
-    RunCycler(CyclerCase{SKILL_CorpseCycler, UNITSTAT_hitpoints, UNITSTAT_maxhp}, "SkCarrion");
+    RunCycler(CyclerCase{SKILL_CORPSECYCLER, STATS_HITPOINTS, STATS_MAXHP}, "SkCarrion");
 }
 
 TEST_CASE("skills3: a solar creeper eats a corpse and its recycler restores calc1 percent of mana") {
     SKILLS_TEST_REQUIRE_WORLD();
     // 0x005afec0 SrvDoFuncVineRecyclerDelay: mana.
-    RunCycler(CyclerCase{SKILL_VineCycler, UNITSTAT_mana, UNITSTAT_maxmana}, "SkSolar");
+    RunCycler(CyclerCase{SKILL_VINECYCLER, STATS_MANA, STATS_MAXMANA}, "SkSolar");
 }

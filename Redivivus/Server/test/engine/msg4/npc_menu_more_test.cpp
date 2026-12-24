@@ -52,12 +52,12 @@ int AcceptType(const std::vector<uint8_t> & aStream) {
     return p.empty() ? -1 : p[5];
 }
 
-D2UnitStrc * HandItem(TestPlayer & tPlayer) {
+UNIT * HandItem(TestPlayer & tPlayer) {
     return It::Inv::INVENTORYGetHandItem(tPlayer.pUnit->pInventory);
 }
 
-D2UnitStrc * OnCursor(TestPlayer & tPlayer, const char * szCode, eD2ItemQuality eQuality) {
-    D2UnitStrc * pItem = It::GroundItem(szCode, eQuality);
+UNIT * OnCursor(TestPlayer & tPlayer, const char * szCode, eD2ItemQuality eQuality) {
+    UNIT * pItem = It::GroundItem(szCode, eQuality);
     if (pItem && !It::PickUp(tPlayer.pUnit, pItem)) {
         It::FreeGround(pItem);
         return nullptr;
@@ -67,14 +67,14 @@ D2UnitStrc * OnCursor(TestPlayer & tPlayer, const char * szCode, eD2ItemQuality 
 
 std::vector<uint32_t> Carried(TestPlayer & tPlayer) {
     std::vector<uint32_t> a;
-    for (D2UnitStrc * p = It::Inv::GetFirstItem(tPlayer.pUnit->pInventory); p; p = It::Inv::GetNextItem(p)) {
+    for (UNIT * p = It::Inv::GetFirstItem(tPlayer.pUnit->pInventory); p; p = It::Inv::GetNextItem(p)) {
         a.push_back(UnitGetId(p));
     }
     return a;
 }
 
-D2UnitStrc * FindCarried(TestPlayer & tPlayer, int32_t nClassId, const std::vector<uint32_t> & aBefore) {
-    for (D2UnitStrc * p = It::Inv::GetFirstItem(tPlayer.pUnit->pInventory); p; p = It::Inv::GetNextItem(p)) {
+UNIT * FindCarried(TestPlayer & tPlayer, int32_t nClassId, const std::vector<uint32_t> & aBefore) {
+    for (UNIT * p = It::Inv::GetFirstItem(tPlayer.pUnit->pInventory); p; p = It::Inv::GetNextItem(p)) {
         if (p->nClassId == nClassId && std::find(aBefore.begin(), aBefore.end(), UnitGetId(p)) == aBefore.end()) {
             return p;
         }
@@ -83,13 +83,13 @@ D2UnitStrc * FindCarried(TestPlayer & tPlayer, int32_t nClassId, const std::vect
 }
 
 // A ground item of the class lying in the game that was not there before: what a full pack drops.
-D2UnitStrc * NewGroundItem(::SGAMEDATA * pGame, int32_t nClassId, const std::vector<uint32_t> & aBefore) {
+UNIT * NewGroundItem(::SGAMEDATA * pGame, int32_t nClassId, const std::vector<uint32_t> & aBefore) {
     for (uint32_t nGuid : UnitGuids(pGame, UNIT_ITEM)) {
         if (std::find(aBefore.begin(), aBefore.end(), nGuid) != aBefore.end()) {
             continue;
         }
-        D2UnitStrc * p = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nGuid);
-        if (p && p->nClassId == nClassId && UnitGetMode(p) == eD2ItemAnimMode_ns::Ground) {
+        UNIT * p = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nGuid);
+        if (p && p->nClassId == nClassId && UnitGetMode(p) == ITEM_MODE_GROUND) {
             return p;
         }
     }
@@ -99,7 +99,7 @@ D2UnitStrc * NewGroundItem(::SGAMEDATA * pGame, int32_t nClassId, const std::vec
 // Fills every free cell of the pack with 1x1 potions. The player's leave frees them.
 void FillPack(TestPlayer & tPlayer) {
     for (int i = 0; i < 40; i++) {
-        D2UnitStrc * pPotion = OnCursor(tPlayer, "hp1", QUALITY_NORMAL);
+        UNIT * pPotion = OnCursor(tPlayer, "hp1", QUALITY_NORMAL);
         if (!pPotion) {
             return;
         }
@@ -117,7 +117,7 @@ struct GroundGuard {
     TestPlayer * pPlayer;
     explicit GroundGuard(TestPlayer & tPlayer) : pGame(tPlayer.pGame), aKeep(UnitGuids(tPlayer.pGame, UNIT_ITEM)), pPlayer(&tPlayer) {}
     ~GroundGuard() {
-        if (D2UnitStrc * pHand = HandItem(*pPlayer)) {
+        if (UNIT * pHand = HandItem(*pPlayer)) {
             It::Inv::SetCursorItem(pPlayer->pUnit->pInventory, nullptr);
             It::FreeItem(pHand);
         }
@@ -126,8 +126,8 @@ struct GroundGuard {
 };
 
 bool IsOnGround(::SGAMEDATA * pGame, uint32_t nGuid) {
-    D2UnitStrc * p = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nGuid);
-    return p && UnitGetMode(p) == eD2ItemAnimMode_ns::Ground;
+    UNIT * p = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nGuid);
+    return p && UnitGetMode(p) == ITEM_MODE_GROUND;
 }
 
 }  // namespace msg4_menu
@@ -163,7 +163,7 @@ TEST_CASE("msg4: Larzuk and Anya need the item on the cursor") {
         // A GUID that is not the cursor item: UseMenu returns 3, which the dispatcher passes on.
         CHECK(Menu(tPlayer, 0, UnitGetId(tNpc.Get()), 0x7ffffff0) == kBadParams);
         // The pack's own item is not on the cursor either.
-        D2UnitStrc * pCarried = It::Inv::GetFirstItem(tPlayer.pUnit->pInventory);
+        UNIT * pCarried = It::Inv::GetFirstItem(tPlayer.pUnit->pInventory);
         REQUIRE(pCarried != nullptr);
         CHECK(Menu(tPlayer, 0, UnitGetId(tNpc.Get()), UnitGetId(pCarried)) == kBadParams);
     }
@@ -182,7 +182,7 @@ TEST_CASE("msg4: Larzuk refuses an item that takes no sockets and Anya a quiver"
         QT::Set(pRecord, QUEST_SiegeOnHaggorath, QUESTSTATE_RewardAwaits);
         // A ring has no gem sockets (items.txt): CheckIfItemCanHaveSockets fails, type 7, it drops,
         // and the reward stays pending.
-        D2UnitStrc * pRing = OnCursor(tPlayer, "rin", QUALITY_MAGIC);
+        UNIT * pRing = OnCursor(tPlayer, "rin", QUALITY_MAGIC);
         REQUIRE(pRing != nullptr);
         const uint32_t nRing = UnitGetId(pRing);
         tPlayer.Drain();
@@ -197,7 +197,7 @@ TEST_CASE("msg4: Larzuk refuses an item that takes no sockets and Anya a quiver"
         QT::Set(pRecord, QUEST_BetrayalOfHaggorath, QUESTSTATE_RewardAwaits);
         // A quiver cannot be named (CheckIfItemCanBeNamed 0062c6a0 refuses the bow quiver type):
         // type 7, dropped.
-        D2UnitStrc * pItem = OnCursor(tPlayer, "aqv", QUALITY_NORMAL);
+        UNIT * pItem = OnCursor(tPlayer, "aqv", QUALITY_NORMAL);
         REQUIRE(pItem != nullptr);
         const uint32_t nItem = UnitGetId(pItem);
         tPlayer.Drain();
@@ -221,17 +221,17 @@ TEST_CASE("msg4: Larzuk gives a magic item one or two sockets") {
     QT::Set(pRecord, QUEST_SiegeOnHaggorath, QUESTSTATE_FinishedInPreviousGame);
     // A magic short sword: max 2 sockets (gemsockets 2), the magic case caps at 2 and rolls
     // RandomNumber(2) + 1 off the item's seed, so 1 or 2.
-    D2UnitStrc * pItem = OnCursor(tPlayer, "ssd", QUALITY_MAGIC);
+    UNIT * pItem = OnCursor(tPlayer, "ssd", QUALITY_MAGIC);
     REQUIRE(pItem != nullptr);
     const int32_t nClass = pItem->nClassId;
     const std::vector<uint32_t> aBefore = Carried(tPlayer);
     tPlayer.Drain();
     CHECK(Menu(tPlayer, 0, UnitGetId(tLarzuk.Get()), UnitGetId(pItem)) == kOk);
     CHECK(AcceptType(tPlayer.Drain()) == 6);
-    D2UnitStrc * pNew = FindCarried(tPlayer, nClass, aBefore);
+    UNIT * pNew = FindCarried(tPlayer, nClass, aBefore);
     REQUIRE(pNew != nullptr);
     CHECK(It::CItems::GetItemQuality(pNew) == QUALITY_MAGIC);
-    const int32_t nSockets = It::Stat(pNew, UNITSTAT_item_numsockets);
+    const int32_t nSockets = It::Stat(pNew, STATS_ITEM_NUMSOCKETS);
     CHECK(nSockets >= 1);
     CHECK(nSockets <= 2);
 }
@@ -247,20 +247,20 @@ TEST_CASE("msg4: Charsi's imbue keeps the name of a personalized item") {
     D2BitBufferStrc * pRecord = QT::Record(tPlayer);
     QT::Set(pRecord, QUEST_ToolsOfTheTrade, QUESTSTATE_RewardAwaits);
     QT::Set(pRecord, QUEST_ToolsOfTheTrade, QUESTSTATE_FinishedInPreviousGame);
-    D2UnitStrc * pItem = OnCursor(tPlayer, "ssd", QUALITY_NORMAL);
+    UNIT * pItem = OnCursor(tPlayer, "ssd", QUALITY_NORMAL);
     REQUIRE(pItem != nullptr);
-    It::CItems::EditItemDataItemFlag(pItem, ITEMFLAG_PLAYERNAME, 1);
+    It::CItems::EditItemDataItemFlag(pItem, ITEM_FLAG_PLAYERNAME, 1);
     It::CItems::SetPlayerName(pItem, (char *)"Engraver");
     const int32_t nClass = pItem->nClassId;
     const std::vector<uint32_t> aBefore = Carried(tPlayer);
     tPlayer.Drain();
     CHECK(Menu(tPlayer, 0, UnitGetId(tCharsi.Get()), UnitGetId(pItem)) == kOk);
     CHECK(AcceptType(tPlayer.Drain()) == 6);
-    // UseMenu copies the old name and writes it on the rare with ITEMFLAG_PLAYERNAME.
-    D2UnitStrc * pRare = FindCarried(tPlayer, nClass, aBefore);
+    // UseMenu copies the old name and writes it on the rare with ITEM_FLAG_PLAYERNAME.
+    UNIT * pRare = FindCarried(tPlayer, nClass, aBefore);
     REQUIRE(pRare != nullptr);
     CHECK(It::CItems::GetItemQuality(pRare) == QUALITY_RARE);
-    CHECK((It::CItems::GetItemDataD2ItemFlag(pRare) & ITEMFLAG_PLAYERNAME) != 0);
+    CHECK((It::CItems::GetItemDataD2ItemFlag(pRare) & ITEM_FLAG_PLAYERNAME) != 0);
     CHECK(strcmp(It::CItems::GetItemDataPlayerName(pRare), "Engraver") == 0);
 }
 
@@ -270,7 +270,7 @@ TEST_CASE("msg4: with a full pack the imbued, socketed and named items drop at t
     REQUIRE(tPlayer.Ok());
     QT::QuestScope tQuests(tPlayer.pGame);
     GroundGuard tGround(tPlayer);
-    It::SetStat(tPlayer.pUnit, UNITSTAT_level, 30);
+    It::SetStat(tPlayer.pUnit, STATS_LEVEL, 30);
     FillPack(tPlayer);
     D2BitBufferStrc * pRecord = QT::Record(tPlayer);
     struct Row {
@@ -291,7 +291,7 @@ TEST_CASE("msg4: with a full pack the imbued, socketed and named items drop at t
         QT::Set(pRecord, r.eQuest, QUESTSTATE_FinishedInPreviousGame);
         // A 1x3 short sword: the pack of 1x1 potions has no room (ItemToInventory fails), so the
         // reward goes to FindBestSpotToSpawnItem beside the player and is dropped there.
-        D2UnitStrc * pItem = OnCursor(tPlayer, "ssd", r.eQuality);
+        UNIT * pItem = OnCursor(tPlayer, "ssd", r.eQuality);
         REQUIRE(pItem != nullptr);
         const int32_t nClass = pItem->nClassId;
         const std::vector<uint32_t> aGround = UnitGuids(tPlayer.pGame, UNIT_ITEM);

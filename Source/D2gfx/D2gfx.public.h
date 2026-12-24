@@ -240,13 +240,24 @@ extern BYTE * * gpPaletteTable;
 // ppvBits parameter of CreateDIBSection
 extern BYTE * gpRenderBackBufferBits;
 extern D2GfxSettingsStrc * pD2GFXRenderedDataStrc;
-extern D2RendererFunctionsStrc * RENDERER_CurrentRenderedFunctions;
+extern D2RendererFunctionsStrc * gpfnGraphics;
 extern int RENDERER_nWindowHeight;
 extern int RENDERER_nWindowWidth;
 extern D2RendererCoreStrc * RENDERER_SelectedRendererCore;
 // struct tagRECT rInitialWindowRect
 // lpRect parameter of GetWindowRect
 extern tagRECT rInitialWindowRect;
+#ifndef D2_DEFINED_D2GfxSystemStrc
+#define D2_DEFINED_D2GfxSystemStrc
+struct D2GfxSystemStrc {
+    HINSTANCE hInstance;
+    WNDPROC pfnWndProc;
+    eD2RendererMode eDispType;
+    BOOL bWindowed;
+    uint32_t nResolutionMode;
+    HWND hWnd;
+};
+#endif // D2_DEFINED_D2GfxSystemStrc
 namespace D2gfx::D2GFX {
-extern eD2RendererMode eRendererMode;
+extern D2GfxSystemStrc gtGfxSystem;
 } // namespace D2gfx::D2GFX

@@ -15,9 +15,9 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Forward declarations
-struct D2ClientSoundChannelStrc;
-struct D2SoundChannelStrc;
-struct D2UnitStrc;
+struct TSOUNDCHANNEL;
+struct TSOUNDINST;
+struct UNIT;
 
 // Data types
 #ifndef D2_DEFINED_D2NpcGreetingSoundsStrc
@@ -64,7 +64,7 @@ struct D2SoundStringKeyStrc {
 #ifndef D2_DEFINED_D2SoundsTxt
 #define D2_DEFINED_D2SoundsTxt
 D2_PACKED_BEGIN struct __attribute__((packed)) D2SoundsTxt {
-    /* 0x00 */ char Filename[60];
+    /* 0x00 */ char szFilename[60];
     /* 0x3C */ uint8_t Volume;
     /* 0x3D */ uint8_t Group_Size;
     /* 0x3E */ uint8_t Loop;
@@ -87,16 +87,16 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SoundsTxt {
     /* 0x54 */ int Block[3];
     /* 0x60 */ int32_t nGroupStartIndex; // Index of first sound in group
     /* 0x64 */ int32_t aRecentSoundHistory[2]; // Recent sound indices for group randomization dedup
-    /* 0x6C */ void * pSoundDataBuffer; // Loaded WAV data pointer (FreeClientMemory)
-    /* 0x70 */ int32_t nSoundDataBytes; // Loaded buffer size in bytes
+    /* 0x6C */ void * pbWaveData; // Loaded WAV data pointer (FreeClientMemory)
+    /* 0x70 */ int32_t dwWaveSize; // Loaded buffer size in bytes
     /* 0x74 */ int * pWavData; // Unknown
     /* 0x78 */ int32_t nWavDataSize;
     /* 0x7C */ uint32_t nLRUTimestamp; // LRU eviction tick (gnCurrentGameAudioVolume)
     /* 0x80 */ uint8_t nBlockCount; // Unknown
     /* 0x81 */ uint8_t bFileNotFound; // Set to 1 when file open fails
     /* 0x82 */ void * pAsyncData; // struct D2AsyncData_Line0x128* while async load in flight
-    /* 0x86 */ int32_t nLoadState; // 0=unloaded 1=async-loading 2=loaded
-    /* 0x8A */ int32_t nRefCount; // Active channel reference count
+    /* 0x86 */ int32_t eDataState; // 0=unloaded 1=async-loading 2=loaded
+    /* 0x8A */ int32_t dwRefCount; // Active channel reference count
 }; D2_PACKED_END
 
 #endif // D2_DEFINED_D2SoundsTxt
@@ -135,36 +135,36 @@ BOOL __stdcall IsInitializedForSoundVolumeItem();
 BOOL __stdcall IsInitializedForMusicVolumeItem();
 BOOL __stdcall Is3DMixerActiveFor3DBiasItem();
 BOOL __stdcall IsInitializedForNpcSpeechItem();
-BOOL __fastcall ParseStreamWavHeader(struct D2SoundsTxt * pSoundStream);
+BOOL __fastcall ParseStreamWavHeader(struct D2SoundsTxt * pHeader);
 // Sets the EAX reverb environment for the current room if the active sound mixer supports 3D audio and the requested environment ID differs from the current one. Reads all EAX parameters (room volume, HF, decay, reflections, reverb, size, diffusion, air absorption, room rolloff) from the SoundEnvironTxt record for nEnvId, scales integer fields by /1000 to floats, and calls ApplyEAXEnvironment. Updates gnCurrentEaxEnvironmentId.
 void __fastcall SetEaxEnvironment(int32_t nEnvId);
 uint32_t __thiscall MatchesSoundId(intptr_t pSoundEntry, int32_t nSoundId);
-void __fastcall DetachUnit(struct D2ClientSoundChannelStrc * pSoundEntry);
-void __fastcall StopAndDetach(struct D2ClientSoundChannelStrc * pChannel);
+void __fastcall DetachUnit(struct TSOUNDCHANNEL * pSoundEntry);
+void __fastcall StopAndDetach(struct TSOUNDCHANNEL * pChannel);
 void __stdcall CleanUpGame();
 BOOL __stdcall IsInitialized();
 BOOL __stdcall IsInitialized2();
 void __stdcall UpdateNonLoopingStreams();
-uint32_t __fastcall GetStreamProgress(struct D2ClientSoundChannelStrc * pChannel);
+uint32_t __fastcall GetStreamProgress(struct TSOUNDCHANNEL * pChannel);
 void __stdcall GetSoundMixerThunk();
 BOOL __stdcall Is3DMixerActive();
 uint32_t __stdcall IsEaxMixerActive();
 // Body continues at 004df9e6, the JNZ target of 004df9de - a branch, not a call. Ghidra had a CALL_RETURN flow override there and a separate function named 'SOUND_FindPlayingById'; that made EBP look like a parameter and turned this frame's locals into wild pointers.
 // Retired notes from 'SOUND_FindPlayingById':
-struct D2ClientSoundChannelStrc * __fastcall SoundChannelFind(int32_t nId);
+struct TSOUNDCHANNEL * __fastcall SoundChannelFind(int32_t nId);
 uint32_t __fastcall GetPlaybackStatus(int * * ppSoundSmp);
 void __stdcall ShutdownAudio();
-// Recomputes and re-applies a positional sound channel's mixing state (__fastcall, ECX=pSoundChannel). Reads the channel's sound descriptor (pSoundChannel[2]) and its sounds.txt line; halts via Fog::ErrorManager if descriptor is null. Computes effective volume by chaining music/master volume, per-channel left/right multipliers (skipping certain reserved sound-id ranges and Solo lines), and positional bias from the mixer. If the new volume and the descriptor's 3D position (offsets 0xC/0x10/0x14/0x20) match the channel's cached copy (pSoundChannel[3..7]) it returns 0 early (no change); otherwise distance-attenuates volume via falloff min/max, calls CalcVolumeAndPan/SetPan/Set3DPosition/SetEaxObstruction/SetVolume, caches the new pos+volume into the channel, and returns the descriptor pointer. Side-effects: drives the underlying audio mixer sample.
-void __fastcall UpdateChannelParams(struct D2ClientSoundChannelStrc * pSoundChannel);
+// Recomputes and re-applies a positional sound channel's mixing state (__fastcall, ECX=pChannel). Reads the channel's sound descriptor (pChannel[2]) and its sounds.txt line; halts via Fog::ErrorManager if descriptor is null. Computes effective volume by chaining music/master volume, per-channel left/right multipliers (skipping certain reserved sound-id ranges and Solo lines), and positional bias from the mixer. If the new volume and the descriptor's 3D position (offsets 0xC/0x10/0x14/0x20) match the channel's cached copy (pChannel[3..7]) it returns 0 early (no change); otherwise distance-attenuates volume via falloff min/max, calls CalcVolumeAndPan/SetPan/Set3DPosition/SetEaxObstruction/SetVolume, caches the new pos+volume into the channel, and returns the descriptor pointer. Side-effects: drives the underlying audio mixer sample.
+void __fastcall UpdateChannelParams(struct TSOUNDCHANNEL * pChannel);
 BOOL __fastcall SetSoundMixer(int32_t nMixer);
 // Sets the global BackgroundSoundsActive flag then reinitializes the audio stream channels to apply the change. Queries the current mixer mode (DirectSound=1 or Sound3D=2), checks whether the corresponding subsystem is initialized, and calls ShutdownAudio + sInitStreamChannels. Falls back to mixer mode 0 on init failure and adjusts the stored mixer setting accordingly.
 void __fastcall SetBackgroundSoundsActive(BOOL bActive);
 void __stdcall ShutdownAudioThunk();
 // Plays a positioned (panned) sound effect using the game's channel system. Resolves the sound ID (randomizing from a group if flagged), checks for a duplicate already-playing instance, loads the sound file if needed, selects a mono/stereo/EAX channel, sets reverb and frequency, loads WAV data or opens a streaming file, and calls Play/OpenAndStreamFile. Returns the allocated channel slot on success, null on failure or if a duplicate throttle fires.
-struct D2ClientSoundChannelStrc * __fastcall PlaySoundWithPanning(struct D2SoundChannelStrc * pMemory);
+struct TSOUNDCHANNEL * __fastcall PlaySoundWithPanning(struct TSOUNDINST * pMemory);
 // Returns a greeting sound id from pUnit's class-id greeting set, or 0 when the class has none. nMode 2 returns nReturnSoundId directly; otherwise picks nGreetingSoundId, or nInactiveSoundId 1 in 2 when nMode is 0, or the time-of-day id (+0/+1/+2 by DrlgEnvGetCycleIndexFromAct), retrying up to 20 times to avoid repeating nLastSoundId, and records the pick.
 // Provenance: 1.14d asm 004e0590; callers pass nMode 1 (004b510e greeting, 004cc04d mercenary) or the greeting mode (004b691b).
-int32_t __fastcall SelectNpcGreetingSound(struct D2UnitStrc * pUnit, int32_t nMode);
+int32_t __fastcall SelectNpcGreetingSound(struct UNIT * pUnit, int32_t nMode);
 BOOL __stdcall GetDialogDataInitialized();
 #endif // D2_MODULE_D2Client
 // 3 internal functions (defined in .cpp)

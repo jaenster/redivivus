@@ -87,7 +87,7 @@ uint8_t gMCPGameListBuffer[28680] = {}; D2_GLOBAL_GUARD(gMCPGameListBuffer, "gMC
 namespace D2MCPClient::McpConnect {
 
 int16_t __stdcall SFileGetSearchLocale() {
-    return gnSFileSearchLocale;
+    return s_languageId;
 }
 
 BOOL __fastcall IncomingReturn(char * pBytes, uint32_t nSize) {

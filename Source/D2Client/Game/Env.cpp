@@ -104,16 +104,16 @@ void __stdcall Free() {
 }
 
 void __stdcall LoadCustomSettingsPerAreaAct5() {
-    D2RoomStrc* pCurrentRoom = UNIT::CUnit::GetCurrentRoom();
+    ROOM* pCurrentRoom = UNIT::CUnit::GetCurrentRoom();
     eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pCurrentRoom);
-    D2UnitStrc* pPlayer = UNIT::Player::UnitGetControlUnit();
+    ::UNIT* pPlayer = UNIT::Player::UnitGetControlUnit();
     D2SeedStrc* pSeed = &pPlayer->sSeed;
     switch (eLevelId) {
       case LEVEL_Harrogath:
 
       case LEVEL_BloodyFoothills:
 
-      case LEVEL_FrigidHighlands:
+      case LEVEL_ID_ACT5_BARRICADE_1:
 
       case LEVEL_ArreatPlateau:
         gnWeatherRngRangeMinAct5 = 0x2a;
@@ -166,7 +166,7 @@ static inline void SetBlizzardState(int bBlizzard) {
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 void __stdcall ResetEnvironmentParticles() {
     Fog::Src::DataArrays::InitDataArray(pEnvironmentParticles);
-    if (!pEnvironmentParticles->nUsedCount) {
+    if (!pEnvironmentParticles->nTotalCount) {
       return;
     }
 
@@ -184,7 +184,7 @@ static void __stdcall sSetEnabledState(int bForceReset, int bNewState) {
     }
     if (bNewState != nWeatherParticleCountAct5 || bForceReset) {
       Fog::Src::DataArrays::InitDataArray(pEnvironmentParticles);
-      if (pEnvironmentParticles->nUsedCount) {
+      if (pEnvironmentParticles->nTotalCount) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x15b);
         exit(-1);
       }
@@ -195,7 +195,7 @@ static void __stdcall sSetEnabledState(int bForceReset, int bNewState) {
 
 void __stdcall InitRngParams() {
     uint64_t seed64;
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
     if (pPlayer) {
       D2SeedStrc sSeedUpdated;
       seed64 = (uint64_t)pPlayer->sSeed.nSeedLow * 0x6ac690c5 + (uint64_t)pPlayer->sSeed.nSeedHigh;
@@ -217,18 +217,18 @@ void __stdcall InitRngParams() {
 
 // 1.14d mac: 0006c673
 static int __stdcall UpdateStateAct5(int bForceDisable) {
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
     if (!pPlayer) {
       return 0;
     }
 
-    D2RoomStrc* pCurrentRoom = UNIT::CUnit::GetCurrentRoom();
+    ROOM* pCurrentRoom = UNIT::CUnit::GetCurrentRoom();
     if (!pCurrentRoom) {
       return 0;
     }
 
     const eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pCurrentRoom);
-    if (D2Common::Drlg::GetActNoFromLevelNumber(eLevelId) != ACT_V) {
+    if (D2Common::Drlg::DrlgGetActNum(eLevelId) != ACT_V) {
       sSetEnabledState(0, 0);
       InitRngParams();
       return 0;
@@ -240,7 +240,7 @@ static int __stdcall UpdateStateAct5(int bForceDisable) {
     switch (eLevelId) {
       case LEVEL_Harrogath:
       case LEVEL_BloodyFoothills:
-      case LEVEL_FrigidHighlands:
+      case LEVEL_ID_ACT5_BARRICADE_1:
       case LEVEL_ArreatPlateau:
         gnWeatherAct5ParticleCount = 0;
         nSnowChanceThreshold = 0x19;
@@ -284,10 +284,10 @@ void __fastcall PrepareWeatherOverlay(eD2LevelId eLevel) {
     gnWeatherRainParticleTimingMs[1] = 0xfa;
     gnWeatherSplashSpawnIntervalMs = 3000;
     gnWeatherSplashMaxCount = 0x7d;
-    if (D2Common::Drlg::GetActNoFromLevelNumber(eLevel) == ACT_III) {
+    if (D2Common::Drlg::DrlgGetActNum(eLevel) == ACT_III) {
       gnWeatherSplashSpawnIntervalMs *= 3;
     }
-    if (D2Common::Drlg::GetActNoFromLevelNumber(eLevel) == ACT_V) {
+    if (D2Common::Drlg::DrlgGetActNum(eLevel) == ACT_V) {
       gnWeatherSplashSpawnIntervalMs *= 3;
     }
 
@@ -462,13 +462,13 @@ void __fastcall SpawnSplash(int nScreenX, int nScreenY, int nWorldX, int nWorldY
     int32_t nRoll;
     int32_t nRange;
     int* pSplashSlot;
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
-    if (!pPlayer) {
+    ::UNIT* pCtrlUnit = UNIT::Player::GetPlayerUnitUI();
+    if (!pCtrlUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2d2);
       exit(-1);
     }
 
-    D2SeedStrc* pSeed = &pPlayer->sSeed;
+    D2SeedStrc* pSeed = &pCtrlUnit->sSeed;
     int nSlot = Fog::Src::DataArrays::GetMissileField(pEnvironmentSplashes);
     if (nSlot == -1) {
       return;
@@ -497,8 +497,8 @@ void __fastcall SpawnSplash(int nScreenX, int nScreenY, int nWorldX, int nWorldY
 
     uint32_t sSeedNew = D2_SeedRoll(pSeed);
     nSlot = (sSeedNew & 1) + 2;
-    pSplash->nDC6Index = nSlot;
-    if (pSplash->nDC6Index < 0 || pSplash->nDC6Index >= 4) {
+    pSplash->nWhichRain = nSlot;
+    if (pSplash->nWhichRain < 0 || pSplash->nWhichRain >= 4) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2ea);
       exit(-1);
     }
@@ -512,13 +512,13 @@ void __fastcall SpawnBubble(int nScreenX, int nScreenY, int nWorldX, int nWorldY
     int nRange;
     int nPosY;
     int32_t nRollResult;
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
-    if (!pPlayer) {
+    ::UNIT* pCtrlUnit = UNIT::Player::GetPlayerUnitUI();
+    if (!pCtrlUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2fc);
       exit(-1);
     }
 
-    D2SeedStrc* pSeed = &pPlayer->sSeed;
+    D2SeedStrc* pSeed = &pCtrlUnit->sSeed;
     int nSlot = Fog::Src::DataArrays::GetMissileField(pEnvironmentBubbles);
     if (nSlot == -1) {
       return;
@@ -542,7 +542,7 @@ void __fastcall SpawnBubble(int nScreenX, int nScreenY, int nWorldX, int nWorldY
 
     pBubble->nPosY = nPosY;
 
-    pBubble->nDC6Index = 2;
+    pBubble->nWhichRain = 2;
     pBubble->nFrameNumber = 0;
     pBubble->_pad1 = 2;
 }
@@ -553,14 +553,14 @@ static void __stdcall sGetLightingTint(int nIntensity, uint8_t * pOutTint, uint8
 
     int bUseSoftwareRenderer;
     eD2RendererMode eRenderer = D2gfx::D2GFX::GetRendererMode();
-    if (eRenderer <= 0 || eRenderer > 3 && eRenderer != RENDERER_Direct3D) {
+    if (eRenderer <= 0 || eRenderer > 3 && eRenderer != DISPLAYTYPE_DIRECT3D) {
       bUseSoftwareRenderer = 1;
     } else {
       bUseSoftwareRenderer = 0;
     }
 
     D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(UNIT::CUnit::GetCurrentRoom());
-    uint32_t nPeriodOfDay = D2Common::Environment::DrlgEnvGetPeriodOfDayFromAct(GAME::Game::sgpDrlgAct, nullptr);
+    uint32_t nPeriodOfDay = D2Common::Environment::DrlgEnvGetPeriodOfDayFromAct(GAME::Game::ghAct, nullptr);
     if (nPeriodOfDay <= 3) {
       if (pOutTint) {
         *pOutTint = gaWeatherLightTintData[nPeriodOfDay * 2];
@@ -618,7 +618,7 @@ static void sSpawnParticle(D2SeedStrc * pSeed) {
         ++pParticle->nLineIndex;
       }
 
-      if (!(pParticle->nLineIndex < 8 && pParticle->nLineIndex >= 0)) {
+      if (!(pParticle->nLineIndex < NUM_SNOW_SHAPES && pParticle->nLineIndex >= 0)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x390);
         exit(-1);
       }
@@ -628,7 +628,7 @@ static void sSpawnParticle(D2SeedStrc * pSeed) {
     }
 
     const uint32_t nColorIndex = D2_SeedRoll(pSeed) % 12;
-    switch (D2Common::Environment::DrlgEnvGetPeriodOfDayFromAct(GAME::Game::sgpDrlgAct, nullptr)) {
+    switch (D2Common::Environment::DrlgEnvGetPeriodOfDayFromAct(GAME::Game::ghAct, nullptr)) {
       case 2:
         pParticle->nColor = gWeatherPaletteMudDuskColors[nColorIndex];
         pParticle->nAlpha = 0xff;
@@ -679,7 +679,7 @@ void __stdcall UpdateParticles(D2SeedStrc * pSeed) {
         if (pParticleData->nDying) {
           if (!pParticleData->nFadeCountdown) {
             Fog::Src::DataArrays::ArrayFreeAtIndex(pEnvironmentParticles, nIndex << 0x10);
-            if (pEnvironmentParticles->nUsedCount < gnWeatherParticleState) {
+            if (pEnvironmentParticles->nTotalCount < gnWeatherParticleState) {
               sSpawnParticle(pSeed);
             }
           } else {
@@ -840,14 +840,14 @@ static void DrawBlizzardWhiteout() {
 
 // WEATHER_GetLevelWeatherFlags (Mac 0006d327): the weather callers of this file expand it; the Mac calls it.
 static inline void WEATHER_GetLevelWeatherFlags(BOOL * pbCanRain, BOOL * pbCanMud) {
-    D2UnitStrc* pUnit = UNIT::Player::UnitGetControlUnit();
+    ::UNIT* pUnit = UNIT::Player::UnitGetControlUnit();
     *pbCanRain = 0;
     *pbCanMud = 0;
     if (!pUnit) {
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     *pbCanRain = D2Common::DATATBLS::LvlTbls::LevelCanHaveRain(eLevel) != 0;
     *pbCanMud = D2Common::DATATBLS::LvlTbls::LevelCanHaveMud(eLevel) != 0;
@@ -867,7 +867,7 @@ uint32_t __stdcall GetCurrentLevelWeatherFlags() {
 
 static void sUpdateParticleCount(D2SeedStrc * pSeed) {
     uint64_t seed64;
-    while (pEnvironmentParticles->nUsedCount < gnWeatherParticleState) {
+    while (pEnvironmentParticles->nTotalCount < gnWeatherParticleState) {
       sSpawnParticle(pSeed);
     }
 
@@ -919,13 +919,13 @@ void __stdcall OverlayWeather() {
     BOOL bIsRainLevel;
     BOOL bIsMudLevel;
     WEATHER_GetLevelWeatherFlags(&bIsRainLevel, &bIsMudLevel);
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
-    if (!pPlayer) {
+    ::UNIT* pCtrlUnit = UNIT::Player::GetPlayerUnitUI();
+    if (!pCtrlUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x573);
       exit(-1);
     }
 
-    D2SeedStrc* pSeed = &pPlayer->sSeed;
+    D2SeedStrc* pSeed = &pCtrlUnit->sSeed;
     if (gnWeatherTransitionProgress && gbWeatherTransitionTriggered) {
       gbWeatherTransitionTriggered--;
       if (!gbWeatherTransitionTriggered) {
@@ -937,7 +937,7 @@ void __stdcall OverlayWeather() {
           gnWeatherTransitionState = 0;
           if (gnBlizzardSoundPlayed) {
             const int nDelay = D2Game::Seed::RollBetweenMinAndMax(pSeed, 0x19, 0x32);
-            int nSound = Sound::SoundPlaySound(SOUND_ITEM_BOOTSCHAIN, nullptr, nDelay, 0, 0);
+            int nSound = Sound::SoundPlaySound(ESOUND_ITEM_BOOTSCHAIN, nullptr, nDelay, 0, 0);
             if (nSound) {
               Sound::PlayEnvironmentSound(nSound, D2Game::Seed::RollBetweenMinAndMax(pSeed, -200, 400), D2Game::Seed::RollBetweenMinAndMax(pSeed, -200, 400), 0);
             }
@@ -952,7 +952,7 @@ void __stdcall OverlayWeather() {
         return;
       }
     }
-    if (!(bIsRainLevel && pEnvironmentParticles->nUsedCount)) {
+    if (!(bIsRainLevel && pEnvironmentParticles->nTotalCount)) {
       return;
     }
 
@@ -994,7 +994,7 @@ void __fastcall DrawBubbles(D2DataArrayStrc * pBubbleArray, DC6 * * pDC6Table) {
           D2gfx::D2GFX::AdjustPerspectivePosition(pEntry->nPosX, pEntry->nPosY, 0, &nScreenX, &nScreenY);
           nScreenX += nXOffset;
           if (nScreenX >= nMinX && nScreenX < nMaxX && nScreenY >= 0 && nScreenY < nMaxY) {
-            sGfxData.pDC6 = pDC6Table[pEntry->nDC6Index];
+            sGfxData.pDC6 = pDC6Table[pEntry->nWhichRain];
             sGfxData.nFrameNumber = pEntry->nFrameNumber;
             if (D2gfx::D2GFX::DrawImage(&sGfxData, nScreenX, nScreenY, -1, DRAW_LIGHTTRANSPARENT, nullptr)) {
               continue;
@@ -1006,7 +1006,7 @@ void __fastcall DrawBubbles(D2DataArrayStrc * pBubbleArray, DC6 * * pDC6Table) {
         int nScreenX = pEntry->nPosX + nXOffset;
         int nScreenY = pEntry->nPosY;
         if (nScreenX >= nMinX && nScreenX < nMaxX && nScreenY >= 0 && nScreenY < nMaxY) {
-          sGfxData.pDC6 = pDC6Table[pEntry->nDC6Index];
+          sGfxData.pDC6 = pDC6Table[pEntry->nWhichRain];
           sGfxData.nFrameNumber = pEntry->nFrameNumber;
           D2gfx::D2GFX::DrawImage(&sGfxData, nScreenX, nScreenY, -1, DRAW_LIGHTTRANSPARENT, nullptr);
         }
@@ -1016,10 +1016,10 @@ void __fastcall DrawBubbles(D2DataArrayStrc * pBubbleArray, DC6 * * pDC6Table) {
 
 // 1.14d mac: 0006e022
 void __stdcall RainEffectOnFloor() {
-    if (pEnvironmentSplashes->nUsedCount) {
+    if (pEnvironmentSplashes->nTotalCount) {
       DrawBubbles(pEnvironmentSplashes, DC6_UncompOverlays_Rain);
     }
-    if (!pEnvironmentBubbles->nUsedCount) {
+    if (!pEnvironmentBubbles->nTotalCount) {
       return;
     }
 
@@ -1081,14 +1081,14 @@ void __stdcall EnvFreeClientSide() {
 void __fastcall TransitionState(uint32_t nState) {
     if (3 >= nState) {
       {
-        D2UnitStrc* pPlayer;
+        ::UNIT* pCtrlUnit;
         if (!((!gnWeatherTransitionLock || !nState) && (!gnWeatherStateAct5 || nState == 2))) {
           return;
         }
 
         gnWeatherCurrentTransitionState = nState;
-        pPlayer = UNIT::Player::GetPlayerUnitUI();
-        if (!pPlayer) {
+        pCtrlUnit = UNIT::Player::GetPlayerUnitUI();
+        if (!pCtrlUnit) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x137);
           exit(-1);
         }
@@ -1099,7 +1099,7 @@ void __fastcall TransitionState(uint32_t nState) {
           break;
           case 1:
             UpdateStateAct5(0);
-          gnWeatherOffsetXModulo = D2Game::Seed::RollBetweenMinAndMax(&pPlayer->sSeed, 0x20, 0xe0);
+          gnWeatherOffsetXModulo = D2Game::Seed::RollBetweenMinAndMax(&pCtrlUnit->sSeed, 0x20, 0xe0);
           return;
           case 2:
             LoadCustomSettingsPerAreaAct5();
@@ -1124,14 +1124,14 @@ void __stdcall ToggleTransitionLock() {
     if (gnWeatherTransitionLock) {
       gnWeatherStateAct5 = 0;
       gnWeatherCurrentTransitionState = 0;
-      D2UnitStrc* pPlayerUnit = UNIT::Player::GetPlayerUnitUI();
+      ::UNIT* pPlayerUnit = UNIT::Player::GetPlayerUnitUI();
       if (!pPlayerUnit) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x137);
         exit(-1);
       } else {
         gnWeatherParticleState = 0;
         Fog::Src::DataArrays::InitDataArray(pEnvironmentParticles);
-        if (pEnvironmentParticles->nUsedCount) {
+        if (pEnvironmentParticles->nTotalCount) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x15b);
           exit(-1);
         }
@@ -1149,7 +1149,7 @@ void __stdcall UpdateTransition(D2SeedStrc * pSeed) {
     static uint32_t gnWeatherTransitionDurationRolled; D2_STATIC_GUARD_BSS(gnWeatherTransitionDurationRolled, "D2Client::Draw::Weather::UpdateTransition::gnWeatherTransitionDurationRolled");
     static uint32_t gnWeatherTransitionTicksRemaining; D2_STATIC_GUARD_BSS(gnWeatherTransitionTicksRemaining, "D2Client::Draw::Weather::UpdateTransition::gnWeatherTransitionTicksRemaining");
 
-    D2UnitStrc* pPlayer;
+    ::UNIT* pCtrlUnit;
     if (!gnWeatherStateAct5 || gnWeatherCurrentTransitionState == 2) {
       uint32_t nCurrentState;
       nCurrentState = gnWeatherCurrentTransitionState;
@@ -1174,8 +1174,8 @@ void __stdcall UpdateTransition(D2SeedStrc * pSeed) {
       gnWeatherTransitionInitialized = (float)gnWeatherParticleState * 0.00390625;
     } else if (!gnWeatherTransitionLock) {
       gnWeatherCurrentTransitionState = 2;
-      pPlayer = UNIT::Player::GetPlayerUnitUI();
-      if (!pPlayer) {
+      pCtrlUnit = UNIT::Player::GetPlayerUnitUI();
+      if (!pCtrlUnit) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x137);
         exit(-1);
       }
@@ -1195,34 +1195,34 @@ void __stdcall WeatherEffects() {
     BOOL bCanMud;
     WEATHER_GetLevelWeatherFlags(&bCanRain, &bCanMud);
     if (!bCanRain && WEATHER_bCanRain) {
-      if (pEnvironmentParticles->nUsedCount) {
+      if (pEnvironmentParticles->nTotalCount) {
         Fog::Src::DataArrays::InitDataArray(pEnvironmentParticles);
       }
-      if (pEnvironmentSplashes->nUsedCount) {
+      if (pEnvironmentSplashes->nTotalCount) {
         Fog::Src::DataArrays::InitDataArray(pEnvironmentSplashes);
       }
     }
 
-    if (!bCanMud && WEATHER_bCanMud && pEnvironmentBubbles->nUsedCount) {
+    if (!bCanMud && WEATHER_bCanMud && pEnvironmentBubbles->nTotalCount) {
       Fog::Src::DataArrays::InitDataArray(pEnvironmentBubbles);
     }
     WEATHER_bCanRain = bCanRain;
     WEATHER_bCanMud = bCanMud;
     uint32_t nRecordingIndex = GAME::Game::GnRecordingIndex();
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
-    if (!pPlayer) {
+    ::UNIT* pCtrlUnit = UNIT::Player::GetPlayerUnitUI();
+    if (!pCtrlUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x547);
       exit(-1);
     }
 
-    D2SeedStrc* pSeed = &pPlayer->sSeed;
+    D2SeedStrc* pSeed = &pCtrlUnit->sSeed;
     if (nRecordingIndex <= (uint32_t)gnWeatherFrameIndex) {
       return;
     }
 
     gnWeatherFrameIndex = nRecordingIndex;
     if (bCanRain) {
-      if (pEnvironmentParticles->nUsedCount) {
+      if (pEnvironmentParticles->nTotalCount) {
         UpdateParticles(pSeed);
       }
 

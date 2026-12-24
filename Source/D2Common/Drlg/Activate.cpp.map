@@ -41,9 +41,9 @@
         "RollSeed"
       ],
       "usedTypes": [
-        "D2DrlgStrc",
+        "DRLG",
         "D2PoolManagerStrc",
-        "D2RoomExStrc"
+        "DRLG_ROOM"
       ],
       "dh": "3657e5e1",
       "paramStorage": [
@@ -71,7 +71,7 @@
         "sDrlgRoomExMoveToActivationList"
       ],
       "usedTypes": [
-        "D2RoomExStrc",
+        "DRLG_ROOM",
         "uint8_t"
       ],
       "dh": "36a305f6",
@@ -101,7 +101,7 @@
         "sDrlgRoomExSetPriority0"
       ],
       "usedTypes": [
-        "D2RoomExStrc"
+        "DRLG_ROOM"
       ],
       "dh": "23db4d7d",
       "paramStorage": [
@@ -126,7 +126,7 @@
         "DrlgRoomExSetPriority1"
       ],
       "usedTypes": [
-        "D2RoomExStrc"
+        "DRLG_ROOM"
       ],
       "dh": "637824e5",
       "paramStorage": [
@@ -151,7 +151,7 @@
         "DrlgRoomExSetPriority3"
       ],
       "usedTypes": [
-        "D2RoomExStrc"
+        "DRLG_ROOM"
       ],
       "dh": "a28cf4b7",
       "paramStorage": [
@@ -176,7 +176,7 @@
         "ActivationHandler0SetRoomExPriority0"
       ],
       "usedTypes": [
-        "D2RoomExStrc"
+        "DRLG_ROOM"
       ],
       "dh": "68c30466",
       "paramStorage": [
@@ -203,8 +203,8 @@
         "sDrlgRoomExMoveToActivationList"
       ],
       "usedTypes": [
-        "D2DrlgStrc",
-        "D2RoomExStrc"
+        "DRLG",
+        "DRLG_ROOM"
       ],
       "dh": "4ada1167",
       "paramStorage": [
@@ -231,7 +231,7 @@
         "sDrlgRoomExMoveToActivationList"
       ],
       "usedTypes": [
-        "D2RoomExStrc"
+        "DRLG_ROOM"
       ],
       "dh": "9ac3c3ed",
       "paramStorage": [
@@ -257,7 +257,7 @@
       ],
       "usedTypes": [
         "D2PoolManagerStrc",
-        "D2RoomExStrc",
+        "DRLG_ROOM",
         "uint16_t",
         "uint32_t",
         "uint8_t"
@@ -293,8 +293,8 @@
         "InitNearRooms"
       ],
       "usedTypes": [
-        "D2DrlgStrc",
-        "D2RoomExStrc",
+        "DRLG",
+        "DRLG_ROOM",
         "uint16_t",
         "uint8_t"
       ],
@@ -325,7 +325,7 @@
         "sDrlgRoomExMoveToActivationList"
       ],
       "usedTypes": [
-        "D2RoomExStrc",
+        "DRLG_ROOM",
         "uint32_t",
         "uint8_t"
       ],
@@ -352,7 +352,7 @@
         "sDrlgRoomExRecalcPriority"
       ],
       "usedTypes": [
-        "D2RoomExStrc"
+        "DRLG_ROOM"
       ],
       "dh": "6472b5cc",
       "paramStorage": [
@@ -377,7 +377,7 @@
         "sDrlgRoomExRecalcPriority"
       ],
       "usedTypes": [
-        "D2RoomExStrc"
+        "DRLG_ROOM"
       ],
       "dh": "2ab1630c",
       "paramStorage": [
@@ -402,7 +402,7 @@
         "sDrlgRoomExRecalcPriority"
       ],
       "usedTypes": [
-        "D2RoomExStrc"
+        "DRLG_ROOM"
       ],
       "dh": "511b43c0",
       "paramStorage": [
@@ -429,7 +429,7 @@
         "FreeRoomEx"
       ],
       "usedTypes": [
-        "D2RoomExStrc"
+        "DRLG_ROOM"
       ],
       "dh": "3c0f6f3d",
       "paramStorage": [
@@ -453,7 +453,7 @@
         "DrlgRoomExPropagateDecRefCount"
       ],
       "usedTypes": [
-        "D2RoomExStrc",
+        "DRLG_ROOM",
         "uint8_t"
       ],
       "dh": "3315ab56",
@@ -485,9 +485,9 @@
         "sAddRoomDataActual"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
-        "D2DrlgStrc",
-        "D2RoomExStrc",
+        "DRLG_LEVEL",
+        "DRLG",
+        "DRLG_ROOM",
         "int32_t"
       ],
       "dh": "442085a1",
@@ -531,9 +531,9 @@
         "DrlgRoomExPropagateDecRefCount"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
-        "D2DrlgStrc",
-        "D2RoomExStrc",
+        "DRLG_LEVEL",
+        "DRLG",
+        "DRLG_ROOM",
         "eD2LevelId",
         "int32_t"
       ],
@@ -577,7 +577,7 @@
         "DrlgRoomExPropagateDecRefCount"
       ],
       "usedTypes": [
-        "D2RoomExStrc"
+        "DRLG_ROOM"
       ],
       "dh": "403dfe8e",
       "paramStorage": [
@@ -611,9 +611,9 @@
         "RollSeed"
       ],
       "usedTypes": [
-        "D2DrlgStrc",
-        "D2RoomExStrc",
-        "D2RoomStrc"
+        "DRLG",
+        "DRLG_ROOM",
+        "ROOM"
       ],
       "dh": "f33ea5fd",
       "paramStorage": [
@@ -639,9 +639,9 @@
         "InitRoomEx"
       ],
       "usedTypes": [
-        "D2DrlgStrc",
-        "D2RoomExStrc",
-        "D2RoomStrc",
+        "DRLG",
+        "DRLG_ROOM",
+        "ROOM",
         "int32_t"
       ],
       "dh": "19539889",
@@ -674,8 +674,8 @@
         "DrlgActMiscInitSubA0"
       ],
       "usedTypes": [
-        "D2DrlgStrc",
-        "D2RoomExStrc",
+        "DRLG",
+        "DRLG_ROOM",
         "uint32_t"
       ],
       "dh": "c85c2022",
@@ -700,9 +700,9 @@
         "DrlgRoomExGetCurrentSubA0"
       ],
       "usedTypes": [
-        "D2DrlgStrc",
-        "D2RoomExStrc",
-        "D2RoomStrc"
+        "DRLG",
+        "DRLG_ROOM",
+        "ROOM"
       ],
       "dh": "f1a5cbc6",
       "paramStorage": [
@@ -726,9 +726,9 @@
         "DrlgRoomExGetSubA0ForRoom"
       ],
       "usedTypes": [
-        "D2DrlgStrc",
-        "D2RoomExStrc",
-        "D2RoomStrc"
+        "DRLG",
+        "DRLG_ROOM",
+        "ROOM"
       ],
       "dh": "708203be",
       "paramStorage": [
@@ -794,8 +794,8 @@
         "sDrlgRoomExInitRoomExData"
       ],
       "usedTypes": [
-        "D2DrlgStrc",
-        "D2RoomExStrc",
+        "DRLG",
+        "DRLG_ROOM",
         "uint8_t"
       ],
       "dh": "7797d9f7",
@@ -851,8 +851,8 @@
         "LevelCheckIfLevelIsTown"
       ],
       "usedTypes": [
-        "D2DrlgStrc",
-        "D2RoomExStrc",
+        "DRLG",
+        "DRLG_ROOM",
         "eD2LevelId",
         "int32_t"
       ],
@@ -878,7 +878,7 @@
         "ToggleHasPortalFlag"
       ],
       "usedTypes": [
-        "D2RoomExStrc"
+        "DRLG_ROOM"
       ],
       "dh": "042dc7e4",
       "paramStorage": [
@@ -906,7 +906,7 @@
         "Get0x44FromRoomEx"
       ],
       "usedTypes": [
-        "D2RoomExStrc"
+        "DRLG_ROOM"
       ],
       "dh": "8788295c",
       "paramStorage": [
@@ -932,7 +932,7 @@
         "DrlgRoomExActivateRoomEx"
       ],
       "usedTypes": [
-        "D2RoomExStrc"
+        "DRLG_ROOM"
       ],
       "dh": "a7f34813",
       "paramStorage": [
@@ -958,7 +958,7 @@
         "DrlgRoomExActivateRoomEx"
       ],
       "usedTypes": [
-        "D2RoomExStrc"
+        "DRLG_ROOM"
       ],
       "dh": "f4d1ac98",
       "paramStorage": [
@@ -977,7 +977,7 @@
         "DrlgRoomExActivateRoomEx"
       ],
       "usedTypes": [
-        "D2RoomExStrc"
+        "DRLG_ROOM"
       ],
       "paramStorage": [
         [

@@ -28,15 +28,15 @@ D2QuestDataStrc * Temple(TestPlayer & tPlayer) {
 
 // A new item of the code dropped at the player's feet, picked up and equipped in the right hand
 // (requirements skipped), as the 0x16 / 0x1A handlers would; null when any step refused it.
-D2UnitStrc * Wield(TestPlayer & tPlayer, uint32_t dwCode) {
+UNIT * Wield(TestPlayer & tPlayer, uint32_t dwCode) {
     // The starting weapon goes first (the class kit holds the right hand), through the same quest
     // remover, which takes any item of the code.
-    D2UnitStrc * pOld = D2Common::INVENTORY::Inventory::GetEquipedWeapon(tPlayer.pUnit->pInventory);
+    UNIT * pOld = D2Common::INVENTORY::Inventory::GetEquipedWeapon(tPlayer.pUnit->pInventory);
     if (pOld) {
         Q::RemoveQuestItemFromPlayer(tPlayer.pGame, tPlayer.pUnit, D2Common::ITEMS::Items::GetItemsTxtCode(pOld));
     }
     const int32_t nClass = D2Common::DATATBLS::ItemTbls::ItemsConvertItemCodeToItemClassId(dwCode);
-    D2UnitStrc * pItem = D2Game::ITEMS::Items::Drop::CreateFromTemplate(nullptr, nClass, tPlayer.pGame, 0, QUALITY_NORMAL, FALSE,
+    UNIT * pItem = D2Game::ITEMS::Items::Drop::CreateFromTemplate(nullptr, nClass, tPlayer.pGame, 0, QUALITY_NORMAL, FALSE,
                                                                         FALSE, 30, 1, 0x1234, 0x5678);
     if (!pItem) {
         return nullptr;
@@ -50,7 +50,7 @@ D2UnitStrc * Wield(TestPlayer & tPlayer, uint32_t dwCode) {
         return nullptr;
     }
     BOOL bBad = 0;
-    if (!D2Game::ITEMS::ItemMode::EquipItemToBodyLoc(tPlayer.pGame, tPlayer.pUnit, UnitGetId(pItem), BODYLOC_R_ARM, 1, &bBad)) {
+    if (!D2Game::ITEMS::ItemMode::EquipItemToBodyLoc(tPlayer.pGame, tPlayer.pUnit, UnitGetId(pItem), INVBODYLOC_RARM, 1, &bBad)) {
         return nullptr;
     }
     return pItem;
@@ -87,7 +87,7 @@ TEST_CASE("quests: A3Q5 golden bird hooks arm, confirm and clear the jade drop")
     pBlade->pQuestSpecificData.pA3Q3->nBladeGivenFlag = 0;
     // Armed: slot 8 is A3Q4's kill handler, the drop is spent, tracking on, the boss's GUID kept.
     CHECK(A3Q5::CheckGoldenBirdDropConditions(pBird, tBoss.Get()));
-    CHECK(pBird->sStateFunctions.fpQuestStateHandler[8] == D2Game::Quests::QUESTS::A3Q4::MonsterKilledCallback);
+    CHECK(pBird->sStateFunctions.pCallback[8] == D2Game::Quests::QUESTS::A3Q4::MonsterKilledCallback);
     CHECK(pBlock->bCanDropBird == 0);
     CHECK(pBlock->bBossKillTracking);
     CHECK(pBlock->nBirdKillerGUID == (int32_t)UnitGetId(tBoss.Get()));
@@ -240,9 +240,9 @@ TEST_CASE("quests: A3Q5 Ormus's charge, the deactivate broadcast and the docks e
     pQuest->bIsNotIntroduction = 1;
     pQuest->nStateFlag = 0;
     pQuest->nStateFlagPrev = 0;
-    for (size_t i = 0; i < _countof(pQuest->sStateFunctions.fpQuestStateHandler); i++) {
-        if (pQuest->sStateFunctions.fpQuestStateHandler[i] == A3Q5::NpcDeactivateCallback) {
-            pQuest->sStateFunctions.fpQuestStateHandler[i] = nullptr;
+    for (size_t i = 0; i < _countof(pQuest->sStateFunctions.pCallback); i++) {
+        if (pQuest->sStateFunctions.pCallback[i] == A3Q5::NpcDeactivateCallback) {
+            pQuest->sStateFunctions.pCallback[i] = nullptr;
         }
     }
 
@@ -250,7 +250,7 @@ TEST_CASE("quests: A3Q5 Ormus's charge, the deactivate broadcast and the docks e
     D2QuestArgStrc tEnter = MakeLevelArg(tPlayer.pGame, tPlayer.pUnit, 0x51, 0x52);
     A3Q5::ChangedLevelCallback(pQuest, &tEnter);
     CHECK(pQuest->nStateFlag == 1);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[2] == A3Q5::NpcDeactivateCallback);
+    CHECK(pQuest->sStateFunctions.pCallback[2] == A3Q5::NpcDeactivateCallback);
 
     // Ormus message 0x252 without Lam Esen's game JustCompleted: state 3 (a3q5.cpp:0x1b4), tracked flag.
     D2QuestArgStrc tCharge = MakeMessageArg(tPlayer.pGame, tPlayer.pUnit, kOrmus, 0x252);
@@ -276,7 +276,7 @@ TEST_CASE("quests: A3Q5 Ormus's charge, the deactivate broadcast and the docks e
     A3Q5::NpcDeactivateCallback(pQuest, &tDeact);
     CHECK(pQuest->nStateFlagPrev == 2);
     CHECK(pBlock->nTrackedCouncilByte0 == 0);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[2] == nullptr);
+    CHECK(pQuest->sStateFunctions.pCallback[2] == nullptr);
     CHECK(Has(pRecord, QUEST_TheBlackenedTemple, QUESTSTATE_Step0x02));
     CHECK_FALSE(Has(pRecord, QUEST_TheBlackenedTemple, QUESTSTATE_Step0x03));
     A3Q5::NpcDeactivateCallback(pQuest, &tDeact);  // flag now clear: nothing
@@ -519,7 +519,7 @@ TEST_CASE("quests: A3Q5 the Compelling Orb takes two blows with Khalim's Will") 
     // Bare-handed: only the "can't" sound, no count.
     A3Q5::OperateFuncSmashCompellingOrb(&tOp);
     CHECK(pBlock->nCompellingOrbUseCount == 0);
-    D2UnitStrc * pWill = Wield(tPlayer, kWill);
+    UNIT * pWill = Wield(tPlayer, kWill);
     REQUIRE(pWill != nullptr);
     CHECK(D2Common::INVENTORY::Inventory::GetEquipedWeapon(tPlayer.pUnit->pInventory) == pWill);
     // First blow: counted only.
@@ -535,7 +535,7 @@ TEST_CASE("quests: A3Q5 the Compelling Orb takes two blows with Khalim's Will") 
     CHECK(Has(pRecord, QUEST_KhalimsWill, QUESTSTATE_JustCompleted));
     CHECK_FALSE(Holds(tPlayer, kWill));
     CHECK(Has(pRecord, QUEST_TheBlackenedTemple, QUESTSTATE_Completed));
-    CHECK(UnitGetMode(tOrb.Get()) == 1);
+    CHECK(UnitGetMode(tOrb.Get()) == OBJECT_MODE_OPERATING);
     CHECK(pBlock->bOrbSmashed);
     CHECK_FALSE(Has(pMate, QUEST_KhalimsWill, QUESTSTATE_Completed));
     // A living (mode 1) orb ignores further blows.
@@ -583,13 +583,13 @@ TEST_CASE("quests: A3Q5 the orb and Mephisto door inits and the orb guardian's d
     D2ObjectInitFnArg tInit = MakeInitArg(tPlayer, tObj.Get());
     // The Mephisto door: mode 2 only once the orb is smashed.
     A3Q5::InitFuncMephistoDoor(&tInit);
-    CHECK(UnitGetMode(tObj.Get()) == 0);
+    CHECK(UnitGetMode(tObj.Get()) == OBJECT_MODE_NEUTRAL);
     // The orb (read through the A2Q2 block shape: +0x0C smashed, +0x28 spawned, +0x2C GUID):
     // spawns monster 0x16e once, flagged NOTC, its GUID kept.
     A3Q5::InitFuncCompellingOrb(&tInit);
-    CHECK(UnitGetMode(tObj.Get()) == 0);
+    CHECK(UnitGetMode(tObj.Get()) == OBJECT_MODE_NEUTRAL);
     CHECK(pBlock->bCompellingOrbSpawned != 0);
-    D2UnitStrc * pGuard = D2Game::UNIT::SUnit::FindUnitFromTable(tPlayer.pGame, UNIT_MONSTER, pBlock->nCompellingOrbGUID);
+    UNIT * pGuard = D2Game::UNIT::SUnit::FindUnitFromTable(tPlayer.pGame, UNIT_MONSTER, pBlock->nCompellingOrbGUID);
     REQUIRE(pGuard != nullptr);
     CHECK(UnitGetClass(pGuard) == 0x16e);
     CHECK((pGuard->eUnitFlags & UNITFLAG_NOTC) != 0);
@@ -598,10 +598,10 @@ TEST_CASE("quests: A3Q5 the orb and Mephisto door inits and the orb guardian's d
     CHECK(pBlock->nCompellingOrbGUID == nGuid);
     pBlock->bOrbSmashed = true;
     A3Q5::InitFuncCompellingOrb(&tInit);
-    CHECK(UnitGetMode(tObj.Get()) == 2);
-    D2Common::Units::ChangeAnimMode(tObj.Get(), 0);
+    CHECK(UnitGetMode(tObj.Get()) == OBJECT_MODE_OPENED);
+    D2Common::Units::ChangeAnimMode(tObj.Get(), OBJECT_MODE_NEUTRAL);
     A3Q5::InitFuncMephistoDoor(&tInit);
-    CHECK(UnitGetMode(tObj.Get()) == 2);
+    CHECK(UnitGetMode(tObj.Get()) == OBJECT_MODE_OPENED);
     // The orb guardian's own death only re-flags it NOTC: no drops, no council count.
     pBlock->nCouncilKillsRemaining = 1;
     pQuest->bIsNotIntroduction = 1;
@@ -671,19 +671,19 @@ TEST_CASE("quests: A3Q5 rejoin restore, the sequence filter and InitData") {
     pQuest->nStateFlag = 7;
     D2QuestDataStrc * pNext = Quest(tPlayer.pGame, (eD2QuestsInternal)pQuest->nSequenceQuestId);
     REQUIRE(pNext != nullptr);
-    CHECK(A3Q5::SequenceFilter(pQuest) == pNext->fpSequenceFilter(pNext));
+    CHECK(A3Q5::SequenceFilter(pQuest) == pNext->pSequence(pNext));
 
     // PlayerLeavesGameCallback records the leaver through SetRewardAndFinishFlags without halting.
     D2QuestArgStrc tLeave = MakeArg(tPlayer.pGame, 10, tPlayer.pUnit, nullptr);
     A3Q5::PlayerLeavesGameCallback(pQuest, &tLeave);
 
     A3Q5::InitData(pQuest);
-    CHECK(pQuest->nQuestIdReal == QUEST_TheBlackenedTemple);
+    CHECK(pQuest->eFilter == QUEST_TheBlackenedTemple);
     CHECK(pQuest->nSequenceQuestId == QUEST_TheGoldenBird);
     CHECK(pQuest->nInitNo == 6);
-    CHECK(pQuest->fpActiveFilter == A3Q5::ActiveFilter);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[8] == A3Q5::MonsterKilledCallback);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[0xd] == A3Q5::PlayerStartedGameCallback);
+    CHECK(pQuest->pActiveFilter == A3Q5::ActiveFilter);
+    CHECK(pQuest->sStateFunctions.pCallback[8] == A3Q5::MonsterKilledCallback);
+    CHECK(pQuest->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERSTARTEDGAME] == A3Q5::PlayerStartedGameCallback);
     REQUIRE(pQuest->pQuestSpecificData.pA3Q5 != nullptr);
     CHECK(pQuest->pQuestSpecificData.pA3Q5->nCouncilKillCount == 0);
 }

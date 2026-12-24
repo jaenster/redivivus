@@ -24,7 +24,7 @@ constexpr int kUberDiablo = 705;
 constexpr int kUberBaal = 709;
 
 // The frames until the unit's event-7 timer (the convert/kill event the effect schedules), -1 if none.
-int32_t KillIn(::SGAMEDATA * pGame, D2UnitStrc * p) {
+int32_t KillIn(::SGAMEDATA * pGame, UNIT * p) {
     const uint32_t n = D2Game::GAME::Event::GetTimerFrame(pGame, p, (eD2TimerTypeDWORD)7);
     return n ? (int32_t)(n - pGame->dwGameFrame) : -1;
 }
@@ -37,7 +37,7 @@ int Count(int nType) {
     return n;
 }
 
-typedef void(__fastcall * DeathFx)(::SGAMEDATA *, D2UnitStrc *);
+typedef void(__fastcall * DeathFx)(::SGAMEDATA *, UNIT *);
 
 // The boss and two hostiles about it; the effect is run and each hostile's event-7 delay returned.
 struct Around {
@@ -47,9 +47,9 @@ struct Around {
 
 Around RunFx(Field & f, DeathFx pfn, uint32_t nSeed) {
     Around t = {-2, -2};
-    D2UnitStrc * pBoss = f.Spawn(kZombie, 3, 0, nSeed);
-    D2UnitStrc * pSkeleton = f.Spawn(kSkeleton, 5, 2, nSeed + 1);
-    D2UnitStrc * pFallen = f.Spawn(kFallen, 2, 3, nSeed + 2);
+    UNIT * pBoss = f.Spawn(kZombie, 3, 0, nSeed);
+    UNIT * pSkeleton = f.Spawn(kSkeleton, 5, 2, nSeed + 1);
+    UNIT * pFallen = f.Spawn(kFallen, 2, 3, nSeed + 2);
     if (!pBoss || !pSkeleton || !pFallen) {
         return t;
     }
@@ -69,8 +69,8 @@ TEST_CASE("ai4 questfx: Blood Raven's death schedules only the undead about her"
     UnitScope tScope;
     Field f(1, "ai4qfx1");
     REQUIRE(f.Ok());
-    D2UnitStrc * pUndead = f.Spawn(kSkeleton, -3, -3, 1);
-    D2UnitStrc * pDemon = f.Spawn(kFallen, -4, -4, 2);
+    UNIT * pUndead = f.Spawn(kSkeleton, -3, -3, 1);
+    UNIT * pDemon = f.Spawn(kFallen, -4, -4, 2);
     REQUIRE(pUndead != nullptr);
     REQUIRE(pDemon != nullptr);
     CHECK(D2Common::Monsters::MONSTERS::IsMonsterUndead(pUndead));
@@ -116,8 +116,8 @@ TEST_CASE("ai4 questfx: Radament's death schedules the hostiles and leaves his d
     D2MissilesTxt * pMissile = EngineTest::MissilesRow(0x15b);
     REQUIRE(pMissile != nullptr);
     const int32_t nMax = pMissile->Range - 100 >= 100 ? pMissile->Range - 100 : 100;
-    D2UnitStrc * pBoss = f.Spawn(kZombie, 3, 0, 0x4805);
-    D2UnitStrc * pFallen = f.Spawn(kFallen, 2, 3, 0x4806);
+    UNIT * pBoss = f.Spawn(kZombie, 3, 0, 0x4805);
+    UNIT * pFallen = f.Spawn(kFallen, 2, 3, 0x4806);
     REQUIRE(pBoss != nullptr);
     REQUIRE(pFallen != nullptr);
     const int nMissiles = Count(UNIT_MISSILE);
@@ -144,9 +144,9 @@ TEST_CASE("ai4 questfx: the three Uber Tristram bosses set their flags and the l
     pGame->bUberDiablo = 0;
     pGame->bUberBaal = 0;
     pGame->nUberQuestObjectIndex = 0;
-    D2UnitStrc * pMeph = f.Spawn(kUberMephisto, 4, 0, 0x4807);
-    D2UnitStrc * pDiablo = f.Spawn(kUberDiablo, -4, 0, 0x4808);
-    D2UnitStrc * pBaal = f.Spawn(kUberBaal, 0, 4, 0x4809);
+    UNIT * pMeph = f.Spawn(kUberMephisto, 4, 0, 0x4807);
+    UNIT * pDiablo = f.Spawn(kUberDiablo, -4, 0, 0x4808);
+    UNIT * pBaal = f.Spawn(kUberBaal, 0, 4, 0x4809);
     REQUIRE(pMeph != nullptr);
     REQUIRE(pDiablo != nullptr);
     REQUIRE(pBaal != nullptr);

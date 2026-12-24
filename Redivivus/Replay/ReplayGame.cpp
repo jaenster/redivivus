@@ -14,7 +14,7 @@
 #include <mutex>
 
 #include "Source/globals/globals.h"
-#include "Source/D2Client/D2ClientStrc.h"
+#include "Source/D2Client/SCLIENT.h"
 #include "Source/D2Client/Game/Game/SGAMEDATA.h"
 #include "Source/D2CMP/D2CMP.h"
 #include "Source/D2CMP/Pallete.h"
@@ -66,7 +66,7 @@ uint32_t * HostQServerGameTokens(uint32_t * pnCount);
 uint32_t * HostFramesTimeBetweenFrames();
 }  // namespace D2Game::GAME::Server
 namespace D2Game::GAME::Clients {
-D2ClientStrc ** HostClientBucketByName(CRITICAL_SECTION ** ppLock);
+SCLIENT ** HostClientBucketByName(CRITICAL_SECTION ** ppLock);
 }  // namespace D2Game::GAME::Clients
 namespace D2Game::PLAYER::Player {
 int32_t * HostPlayerCountOverride();
@@ -190,7 +190,7 @@ bool AssetKey(const char * szKind, const void * p, std::string * psName, uint32_
         if (!h) {
             return false;
         }
-        const uintptr_t d = q - (uintptr_t)h->pTiles;
+        const uintptr_t d = q - (uintptr_t)h->ptTileArray;
         *psName = h->szLibraryName;
         *pnIndex = (uint32_t)(d / sizeof(D2TileLibraryEntryStrc));
         *pnOffset = (uint32_t)(d % sizeof(D2TileLibraryEntryStrc));
@@ -249,10 +249,10 @@ void * AssetFind(const char * szKind, const std::string & sName, uint32_t nIndex
         char sz[260];
         snprintf(sz, sizeof(sz), "%s", sName.c_str());
         D2TileLibraryHeaderStrc * h = D2CMP::SRC::TileProjects::Alloc(&pHash, sz);
-        if (!h || nIndex >= (uint32_t)h->nTiles) {
+        if (!h || nIndex >= (uint32_t)h->nNumTiles) {
             return nullptr;
         }
-        return (char *)&h->pTiles[nIndex] + nOffset;
+        return (char *)&h->ptTileArray[nIndex] + nOffset;
     }
     if (!strcmp(szKind, "ds1")) {
         char sz[260];
@@ -304,7 +304,7 @@ std::vector<SharedGlobal> SharedGlobals() {
         {"gnMonsterAiCommandCounter", D2Game::Monster::AI::HostMonsterAiCommandCounter(), (uint32_t)sizeof(int)},
         {"gnElementalDamageTypeCallCount", D2Game::UNIT::SUnitDmg::HostElementalDamageTypeCallCount(), (uint32_t)sizeof(uint8_t)},
         {"QServerNextToken", D2Game::GAME::Server::HostQServerNextToken(), (uint32_t)sizeof(unsigned short)},
-        {"gaQServerGameTokens", pTokens, nTokens * (uint32_t)sizeof(uint32_t)},
+        {"hGameArray", pTokens, nTokens * (uint32_t)sizeof(uint32_t)},
         {"gdwDrlgLevelPlacementFlags", D2Common::Drlg::HostDrlgLevelPlacementFlags(), (uint32_t)sizeof(unsigned int)},
         {"gHighResTimerInitTimestamp", &gHighResTimerInitTimestamp, (uint32_t)sizeof(gHighResTimerInitTimestamp)},
         // The /players count (1.14d 0x883d70): single player's client writes it between turns.
@@ -321,7 +321,7 @@ std::string FrameTime() {
 std::vector<SharedGlobal> FrameGlobals() {
     std::vector<SharedGlobal> a;
     for (SharedGlobal & g : SharedGlobals()) {
-        if (g.sName != "QServerNextToken" && g.sName != "gaQServerGameTokens") {
+        if (g.sName != "QServerNextToken" && g.sName != "hGameArray") {
             a.push_back(std::move(g));
         }
     }
@@ -387,11 +387,11 @@ void Flush(::SGAMEDATA * pGame) {
 }
 
 std::string CallbackTableSlots() {
-    if (!BattleNetServerService) {
+    if (!pEventCallbackTable) {
         return "none";
     }
     std::string s;
-    const uintptr_t * p = (const uintptr_t *)BattleNetServerService;
+    const uintptr_t * p = (const uintptr_t *)pEventCallbackTable;
     for (size_t i = 0; i < sizeof(D2BattleNetEventCallbackTable) / sizeof(uintptr_t); i++) {
         if (p[i]) {
             char sz[16];
@@ -500,21 +500,21 @@ struct Ctx {
 void BeforeAssets(void * pCtx, const std::vector<uintptr_t> & aAddr) {
     Ctx & c = *(Ctx *)pCtx;
     const Schema & S = GeneratedSchema();
-    const int nRoomEx = RecordIndex(S, "D2RoomExStrc");
-    const int nDrlg = RecordIndex(S, "D2DrlgStrc");
+    const int nRoomEx = RecordIndex(S, "DRLG_ROOM");
+    const int nDrlg = RecordIndex(S, "DRLG");
     for (size_t i = 0; i < aAddr.size(); i++) {
         const Object & o = (*c.pObjects)[i];
         for (uint32_t e = 0; e < o.nCount; e++) {
             if (o.nRecord == (uint16_t)nRoomEx) {
                 // The room's tile projects (the DT1 files of its level type), loaded as the
                 // room loaded them (RoomTile.cpp InitTileData, flag 0x1000000).
-                D2RoomExStrc * p = (D2RoomExStrc *)(aAddr[i] + (uintptr_t)e * sizeof(D2RoomExStrc));
+                DRLG_ROOM * p = (DRLG_ROOM *)(aAddr[i] + (uintptr_t)e * sizeof(DRLG_ROOM));
                 if (p->eRoomExFlags & 0x1000000) {
                     D2Common::Drlg::InitTileData(p);
                     c.pReport->nRoomTileProjects++;
                 }
             } else if (o.nRecord == (uint16_t)nDrlg) {
-                D2Common::Drlg::LoadTileProjects((D2DrlgStrc *)(aAddr[i] + (uintptr_t)e * sizeof(D2DrlgStrc)));
+                D2Common::Drlg::LoadTileProjects((DRLG *)(aAddr[i] + (uintptr_t)e * sizeof(DRLG)));
             }
         }
     }
@@ -555,16 +555,16 @@ RestoreReport RestoreFrameZero(Player & tPlayer, ::SGAMEDATA * pGame, const Func
     // client ID 0 is D2Net's default token. The token is the game's key in the server's game table
     // (its hash value, which QServerFindAndLockGame looks up), not the 16-bit nServerToken.
     CRITICAL_SECTION * pByNameLock = nullptr;
-    D2ClientStrc ** pByName = D2Game::GAME::Clients::HostClientBucketByName(&pByNameLock);
-    for (D2ClientStrc * p = pGame->pClient; p; p = p->pNext) {
+    SCLIENT ** pByName = D2Game::GAME::Clients::HostClientBucketByName(&pByNameLock);
+    for (SCLIENT * p = pGame->pClient; p; p = p->pNext) {
         int nBucket = (int)(p->nClientNo & 0xff);
         EnterCriticalSection(&gQServerClientByIdCs);
-        p->pServerNext = QServerClientBucketById[nBucket];
+        p->ptSrvNext = QServerClientBucketById[nBucket];
         QServerClientBucketById[nBucket] = p;
         LeaveCriticalSection(&gQServerClientByIdCs);
         nBucket = Fog::SMem::HashForName(p->szCharName) & 0xff;
         EnterCriticalSection(pByNameLock);
-        p->pNextInListByName = pByName[nBucket];
+        p->ptSrvByNameNext = pByName[nBucket];
         pByName[nBucket] = p;
         LeaveCriticalSection(pByNameLock);
         D2Net::Game::Server::AssignClientToToken((int32_t)p->nClientNo, pGame->m_hashval);

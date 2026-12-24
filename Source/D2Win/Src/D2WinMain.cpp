@@ -256,7 +256,7 @@ static unsigned int gdwLastScreenshotTick = {}; D2_STATIC_GUARD(gdwLastScreensho
 namespace D2Win::Src::D2WinMain {
 
 BOOL __stdcall ClearCurrentRenderedFuncs() {
-    RENDERER_CurrentRenderedFunctions = 0;
+    gpfnGraphics = 0;
     return 1;
 }
 
@@ -316,12 +316,12 @@ BOOL __stdcall SetFocusedControl(D2ControlStrc * pControl) {
 
 // 1.14d mac: 0004a9f5
 BOOL __stdcall FormsAddControlToGlobalList(D2ControlStrc * pControl) {
-    if (!pFormsList) {
-      pFormsList = pControl;
+    if (!sgtWindowData.pFormsList) {
+      sgtWindowData.pFormsList = pControl;
       return 1;
     }
 
-    D2ControlStrc* pTail = pFormsList;
+    D2ControlStrc* pTail = sgtWindowData.pFormsList;
     while (pTail->pNext) {
       pTail = pTail->pNext;
     }
@@ -332,10 +332,10 @@ BOOL __stdcall FormsAddControlToGlobalList(D2ControlStrc * pControl) {
 
 BOOL __fastcall FormsAppendFormToDestroyQueue(D2ControlStrc * pControl) {
     pControl->pNext = 0;
-    if (!pFormUnknown) {
-      pFormUnknown = pControl;
+    if (!sgtWindowData.pDeadChildren) {
+      sgtWindowData.pDeadChildren = pControl;
     } else {
-      D2ControlStrc* pTail = pFormUnknown;
+      D2ControlStrc* pTail = sgtWindowData.pDeadChildren;
       while (pTail->pNext) {
         pTail = pTail->pNext;
       }
@@ -350,20 +350,20 @@ BOOL __fastcall FormsAppendFormToDestroyQueue(D2ControlStrc * pControl) {
 // 1.14d mac: 0004a41f
 BOOL __stdcall FreeLeadingFormControls()
 {
-    if (D2WinButton::gnFormControlCount > 0) {
+    if (sgtWindowData.deadChildrenLocked > 0) {
       return 1;
     }
 
-    while (pFormUnknown && !(pFormUnknown->dwState & Fog::BitBuffer::gadwBitMasks[0])) {
-      D2ControlStrc* pNext = pFormUnknown->pNext;
-      D2_FREE_AT(pFormUnknown, ".\\Src\\D2WinMain.cpp", 0x25a);
-      pFormUnknown = pNext;
+    while (sgtWindowData.pDeadChildren && !(sgtWindowData.pDeadChildren->dwState & Fog::BitBuffer::gadwBitMasks[0])) {
+      D2ControlStrc* pNext = sgtWindowData.pDeadChildren->pNext;
+      D2_FREE_AT(sgtWindowData.pDeadChildren, ".\\Src\\D2WinMain.cpp", 0x25a);
+      sgtWindowData.pDeadChildren = pNext;
     }
 
-    while (pFormUnknown && !(pFormUnknown->dwState & Fog::BitBuffer::gadwBitMasks[1])) {
-      D2ControlStrc* pNext = pFormUnknown->pNext;
-      D2_FREE_AT(pFormUnknown, ".\\Src\\D2WinMain.cpp", 0x263);
-      pFormUnknown = pNext;
+    while (sgtWindowData.pDeadChildren && !(sgtWindowData.pDeadChildren->dwState & Fog::BitBuffer::gadwBitMasks[1])) {
+      D2ControlStrc* pNext = sgtWindowData.pDeadChildren->pNext;
+      D2_FREE_AT(sgtWindowData.pDeadChildren, ".\\Src\\D2WinMain.cpp", 0x263);
+      sgtWindowData.pDeadChildren = pNext;
     }
 
     return 1;
@@ -383,12 +383,12 @@ BOOL __stdcall FormsFreeControl(D2ControlStrc * pControl) {
     if (gpEscapeButton == pControl) {
       gpEscapeButton = 0;
     }
-    D2ControlStrc* pPrev = pFormsList;
+    D2ControlStrc* pPrev = sgtWindowData.pFormsList;
     if (!pPrev) {
       return 0;
     }
     if (pPrev == pControl) {
-      pFormsList = pControl->pNext;
+      sgtWindowData.pFormsList = pControl->pNext;
       FormsAppendFormToDestroyQueue(pControl);
       return 1;
     }
@@ -422,13 +422,13 @@ D2ControlStrc * __stdcall FormsCreateAnyForm(FORMS_PredefinedFormStrc * pForm) {
     void* pAccountList;
     DC6* pBackgroundDC6 = pForm->pDC6 ? *pForm->pDC6 : 0;
     switch (pForm->neD2FormType) {
-      case FORM_TextBox:
+      case D2WIN_TEXTBOX:
         pTextBox = D2WinTextBox::D2WinTextBox(pForm->aParams[0], pForm->aParams[1], pForm->aParams[2], pForm->aParams[3], pForm->nExtraParam, pForm->nLabelAsLocaleStringId, pBackgroundDC6, pForm->fpOnPressCallback, pForm->nFlagsOrType, (int*)pForm->pFontOrCallback, (int*)pForm->pTypeData);
       return (D2ControlStrc*)pTextBox;
-      case FORM_EditBox:
+      case D2WIN_EDITBOX:
         pEditBox = D2WinEditBox::D2WinEditBox(pForm->aParams[0], pForm->aParams[1], pForm->aParams[2], pForm->aParams[3], pForm->nExtraParam, pForm->nLabelAsLocaleStringId, pBackgroundDC6, (fpD2WinEditBoxSubmit)pForm->pTypeData, pForm->fpOnPressCallback, pForm->nFlagsOrType, (uint32_t*)pForm->pFontOrCallback);
       return (D2ControlStrc*)pEditBox;
-      case FORM_Image:
+      case D2WIN_IMAGE:
         pImage = D2WinImage::D2WinImage(pForm->aParams[0], pForm->aParams[1], pForm->aParams[2], pForm->aParams[3], pBackgroundDC6, pForm->fpOnPressCallback, (D2WinImageHitArea*)pForm->pTypeData, (::Key)pForm->pFontOrCallback);
       return (D2ControlStrc*)pImage;
       case FORM_AnimImage:
@@ -437,25 +437,25 @@ D2ControlStrc * __stdcall FormsCreateAnyForm(FORMS_PredefinedFormStrc * pForm) {
       case FORM_ImageEx:
         pImageEx = D2WinImage::CreateImageEx(pForm->aParams[0], pForm->aParams[1], pForm->aParams[2], pForm->aParams[3], pBackgroundDC6, pForm->nExtraParam, pForm->nLabelAsLocaleStringId);
       return (D2ControlStrc*)pImageEx;
-      case FORM_Scrollbar:
+      case D2WIN_SCROLLBAR:
         pScrollbar = D2WinScrollbar::D2WinScrollbar(pForm->aParams[0], pForm->aParams[1], pForm->aParams[2], pForm->aParams[3], pBackgroundDC6, pForm->fpOnPressCallback);
       return (D2ControlStrc*)pScrollbar;
-      case FORM_Button:
+      case D2WIN_BUTTON:
         pButton = D2WinButton::D2WinButton(pForm->aParams[0], pForm->aParams[1], pForm->aParams[2], pForm->aParams[3], pBackgroundDC6, pForm->fpOnPressCallback, pForm->nExtraParam, (int32_t)(intptr_t)pForm->pTypeData, pForm->nFlagsOrType, pForm->nLabelAsLocaleStringId, (::Mouse)pForm->pFontOrCallback);
       return (D2ControlStrc*)pButton;
-      case FORM_List:
+      case D2WIN_LIST:
         pList = D2WinList::D2WinList(pForm->aParams[0], pForm->aParams[1], pForm->aParams[2], pForm->aParams[3], (int*)pForm->pTypeData, (int*)pForm->pFontOrCallback);
       return (D2ControlStrc*)pList;
-      case FORM_Timer:
+      case D2WIN_TIMER:
         pTimer = D2WinTimer::D2WinTimer(pForm->aParams[0], pForm->fpOnPressCallback);
       return (D2ControlStrc*)pTimer;
-      case FORM_Smack:
+      case D2WIN_SMACK:
         pSmack = D2WinSmack::D2WinSmack(pForm->aParams[0], pForm->aParams[1], pForm->aParams[2], pForm->aParams[3], pForm->fpOnPressCallback);
       return (D2ControlStrc*)pSmack;
-      case FORM_ProgressBar:
+      case D2WIN_PROGRESSBAR:
         pProgressBar = D2WinProgressBar::D2WinProgressBar(pForm->aParams[0], pForm->aParams[1], pForm->aParams[2], pForm->aParams[3]);
       return &pProgressBar->sControl;
-      case FORM_AccountList:
+      case D2WIN_ACCOUNTLIST:
         pAccountList = D2WinAccountList::D2WinAccountList(pForm->aParams[0], pForm->aParams[1], pForm->aParams[2], pForm->aParams[3], pForm->nFlagsOrType, (uint32_t*)pForm->pFontOrCallback);
       return (D2ControlStrc*)pAccountList;
     }
@@ -475,16 +475,16 @@ BOOL __stdcall FormsFreeAnyForm(D2ControlStrc * * pForm) {
     }
 
     BOOL bResult;
-    switch (pControl->neD2FormType) {
-      case FORM_TextBox:
+    switch (pControl->eType) {
+      case D2WIN_TEXTBOX:
         bResult = D2WinTextBox::FormsFreeD2WinTextBox((::D2WinTextBox*)pControl);
         *pForm = 0;
         break;
-      case FORM_EditBox:
+      case D2WIN_EDITBOX:
         bResult = D2WinEditBox::FormsFreeD2WinEditBox((::D2WinEditBox*)pControl);
         *pForm = 0;
         break;
-      case FORM_Image:
+      case D2WIN_IMAGE:
         bResult = D2WinImage::FormsFreeD2WinImage((::D2WinImage*)pControl);
         *pForm = 0;
         break;
@@ -496,31 +496,31 @@ BOOL __stdcall FormsFreeAnyForm(D2ControlStrc * * pForm) {
         bResult = FormsFreeD2WinAnimImage((::D2WinAnimImage*)pControl);
         *pForm = 0;
         break;
-      case FORM_Scrollbar:
+      case D2WIN_SCROLLBAR:
         bResult = D2WinScrollbar::FormsFreeD2WinScrollbar((::D2WinScrollbar*)pControl);
         *pForm = 0;
         break;
-      case FORM_Button:
+      case D2WIN_BUTTON:
         bResult = D2WinButton::FormsFreeD2WinButton((::D2WinButton*)pControl);
         *pForm = 0;
         break;
-      case FORM_List:
+      case D2WIN_LIST:
         bResult = D2WinList::FormsFreeD2WinList((::D2WinList*)pControl);
         *pForm = 0;
         break;
-      case FORM_Timer:
+      case D2WIN_TIMER:
         bResult = D2WinTimer::FormsFreeD2WinTimer((::D2WinTimer*)pControl);
         *pForm = 0;
         break;
-      case FORM_Smack:
+      case D2WIN_SMACK:
         bResult = D2WinSmack::FormsFreeD2WinSmack((::D2WinSmack*)pControl);
         *pForm = 0;
         break;
-      case FORM_ProgressBar:
+      case D2WIN_PROGRESSBAR:
         bResult = D2WinProgressBar::FormsFreeD2WinProgressBar((::D2WinProgressBar*)pControl);
         *pForm = 0;
         break;
-      case FORM_AccountList:
+      case D2WIN_ACCOUNTLIST:
         bResult = D2WinAccountList::FormsFreeD2WinAccountList((::D2WinAccountList*)pControl);
         *pForm = 0;
         break;
@@ -549,41 +549,41 @@ void __fastcall SetControlVisible(D2ControlStrc * pControl, BOOL bVisible) {
 
 // Returns bit 0 of control flags (offset +8), checking visibility/enabled state. Halts on null pointer.
 // 1.14d mac: 0004afd5
-BOOL __fastcall GetControlVisible(D2ControlStrc * pControl) {
-    if (!pControl) {
+BOOL __fastcall GetControlVisible(D2ControlStrc * pChild) {
+    if (!pChild) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x33f);
       exit(-1);
     }
 
-    return pControl->dwState & Fog::BitBuffer::gadwBitMasks[0];
+    return pChild->dwState & Fog::BitBuffer::gadwBitMasks[0];
 }
 
-// Sets (bActive != 0) or clears bit 2 (gadwBitMasks[2] = 4) of pControl->dwState (+0x8); halts (line 844) on NULL.
+// Sets (bActive != 0) or clears bit 2 (gadwBitMasks[2] = 4) of pChild->dwState (+0x8); halts (line 844) on NULL.
 // Every control constructor sets this bit and every control Draw/Push/Key/Mouse handler skips the control while it is clear, so it is the active flag (drawn and takes input), not a disabled flag.
 // Provenance: asm 004f9740..004f9779; set at creation e.g. 005012d3 (D2WinButton), tested e.g. 005010c1 (button Push), 004fbf71 (textbox Draw).
 // 1.14d mac: 0004b01b
-void __fastcall SetControlActive(D2ControlStrc * pControl, BOOL bActive) {
-    if (!pControl) {
+void __fastcall SetControlActive(D2ControlStrc * pChild, BOOL bActive) {
+    if (!pChild) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x34c);
       exit(-1);
     }
     if (bActive) {
-      pControl->dwState |= Fog::BitBuffer::gadwBitMasks[2];
+      pChild->dwState |= Fog::BitBuffer::gadwBitMasks[2];
       return;
     }
 
-    pControl->dwState &= Fog::BitBuffer::gadwInvBitMasks[2];
+    pChild->dwState &= Fog::BitBuffer::gadwInvBitMasks[2];
 }
 
-// Returns pControl->dwState & gadwBitMasks[2], the active bit SetControlActive sets; halts (line 858) on NULL.
+// Returns pChild->dwState & gadwBitMasks[2], the active bit SetControlActive sets; halts (line 858) on NULL.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-BOOL __fastcall IsControlActive(D2ControlStrc * pControl) {
-    if (!pControl) {
+BOOL __fastcall IsControlActive(D2ControlStrc * pChild) {
+    if (!pChild) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x35a);
       exit(-1);
     }
 
-    return pControl->dwState & Fog::BitBuffer::gadwBitMasks[2];
+    return pChild->dwState & Fog::BitBuffer::gadwBitMasks[2];
 }
 
 // Tests if the current mouse position (gptMouse) is inside the specified RECT using PtInRect
@@ -643,7 +643,7 @@ void __stdcall RendererDrawOutOfGameScene() {
       return;
     }
 
-    for (pForm = pFormsList; pForm; pForm = pForm->pNext) {
+    for (pForm = sgtWindowData.pFormsList; pForm; pForm = pForm->pNext) {
       if (pForm->fpDrawEx) {
         pForm->fpDrawEx(pForm);
       }
@@ -682,7 +682,7 @@ void __stdcall RendererDrawOutOfGameScene() {
         } while (nPosition < 0x400);
       }
 
-      for (pForm = pFormsList; pForm; pForm = pForm->pNext) {
+      for (pForm = sgtWindowData.pFormsList; pForm; pForm = pForm->pNext) {
         if (pForm->fpDraw && !(pForm->dwState & Fog::BitBuffer::gadwBitMasks[3])) {
           pForm->fpDraw(pForm);
         }
@@ -693,7 +693,7 @@ void __stdcall RendererDrawOutOfGameScene() {
         D2gfx::D2GFX::DrawSolidRectAlpha(0, 0, nScreenWidth, nScreenHeight, 0, 0x7f);
       }
 
-      for (pForm = pFormsList; pForm; pForm = pForm->pNext) {
+      for (pForm = sgtWindowData.pFormsList; pForm; pForm = pForm->pNext) {
         if (pForm->fpDraw && pForm->dwState & Fog::BitBuffer::gadwBitMasks[3]) {
           pForm->fpDraw(pForm);
         }
@@ -724,7 +724,7 @@ LRESULT __stdcall WndProc(HWND hWnd, uint32_t uMsg, WPARAM nWParam, LPARAM lPara
       return 0;
     }
 
-    BOOL bDispatched = Storm::WindowHandle::SMsgDispatchMessage(hWnd, uMsg, nWParam, lParam, &bHandled, &lReturnValue);
+    BOOL bDispatched = Storm::Source::SMsg::SMsgDispatchMessage(hWnd, uMsg, nWParam, lParam, &bHandled, &lReturnValue);
     if (bDispatched && bHandled) {
       return lReturnValue;
     }
@@ -754,8 +754,8 @@ int __fastcall IsControlInFormList(D2ControlStrc * pControl) {
 }
 
 // 1.14d mac: 0004b810
-void __stdcall InputFormKeyHandler(D2UIMouseMsgStrc * pMsg) {
-    WPARAM nKey = pMsg->nWParam;
+void __stdcall InputFormKeyHandler(PARAMS * pMsg) {
+    WPARAM nKey = pMsg->wparam;
     if (pFormTextAndEditBox) {
       BOOL bInForm = 1;
       if (pFormImage) {
@@ -775,14 +775,14 @@ void __stdcall InputFormKeyHandler(D2UIMouseMsgStrc * pMsg) {
 
     D2ControlStrc* pControl = pFormImage;
     if (!pControl) {
-      pControl = pFormsList;
+      pControl = sgtWindowData.pFormsList;
     }
     for (; pControl; pControl = pControl->pNext) {
       if (pControl->fpListCheck) {
-        pMsg->hWnd = (HWND)pControl;
-        D2WinButton::gnFormControlCount++;
+        pMsg->window = (HWND)pControl;
+        sgtWindowData.deadChildrenLocked++;
         BOOL bCallbackResult = pControl->fpListCheck((D2ControlMsg*)pMsg);
-        D2WinButton::gnFormControlCount--;
+        sgtWindowData.deadChildrenLocked--;
         if (bCallbackResult) {
           break;
         }
@@ -793,8 +793,8 @@ void __stdcall InputFormKeyHandler(D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 0004b8c0
-void __stdcall InputFormKeyDownHandler(D2UIMouseMsgStrc * pMsg) {
-    WPARAM nKey = pMsg->nWParam;
+void __stdcall InputFormKeyDownHandler(PARAMS * pMsg) {
+    WPARAM nKey = pMsg->wparam;
     if (pFormTextAndEditBox) {
       BOOL bInForm = 1;
       if (pFormImage) {
@@ -814,14 +814,14 @@ void __stdcall InputFormKeyDownHandler(D2UIMouseMsgStrc * pMsg) {
 
     D2ControlStrc* pControl = pFormImage;
     if (!pControl) {
-      pControl = pFormsList;
+      pControl = sgtWindowData.pFormsList;
     }
     for (; pControl; pControl = pControl->pNext) {
       if (pControl->fpKey) {
-        pMsg->hWnd = (HWND)pControl;
-        D2WinButton::gnFormControlCount++;
+        pMsg->window = (HWND)pControl;
+        sgtWindowData.deadChildrenLocked++;
         BOOL bCallbackResult = pControl->fpKey((D2ControlMsg*)pMsg);
-        D2WinButton::gnFormControlCount--;
+        sgtWindowData.deadChildrenLocked--;
         if (bCallbackResult) {
           break;
         }
@@ -832,34 +832,34 @@ void __stdcall InputFormKeyDownHandler(D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 0004b9ba
-void __stdcall InputCtrlKeyDown(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputCtrlKeyDown(PARAMS * pMsg) {
     gbCtrlKeyDown = 1;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
 // 1.14d mac: 0004baba
-void __stdcall InputCtrlKeyUp(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputCtrlKeyUp(PARAMS * pMsg) {
     gbCtrlKeyDown = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
 #if D2_MAC_CARBON
 // 1.14d mac: 0004ba8d
-void __stdcall HandleSystemCommand(D2UIMouseMsgStrc * pMsg) {
+void __stdcall HandleSystemCommand(PARAMS * pMsg) {
 }
 #else
-void __stdcall HandleSystemCommand(D2UIMouseMsgStrc * pMsg) {
-    uint16_t uSysCmd = (uint16_t)pMsg->nWParam & 0xfff0;
+void __stdcall HandleSystemCommand(PARAMS * pMsg) {
+    uint16_t uSysCmd = (uint16_t)pMsg->wparam & 0xfff0;
     if (uSysCmd == 0xf130 || uSysCmd == 0xf100) {
-      pMsg->bHandled = 1;
-      pMsg->dwResult = 0;
+      pMsg->useresult = 1;
+      pMsg->result = 0;
       return;
     }
 
     if (uSysCmd == 0xf010) {
       if (D2gfx::D2GFX::IsFullscreen()) {
-        pMsg->bHandled = 1;
-        pMsg->dwResult = 0;
+        pMsg->useresult = 1;
+        pMsg->result = 0;
       }
       return;
     }
@@ -921,19 +921,19 @@ void __stdcall HandleSystemCommand(D2UIMouseMsgStrc * pMsg) {
       D2gfx::D2GFX::UpdateWindowSize(dwResolutionMode);
     }
 
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
 }
 #endif
 
 // 1.14d mac: 0004ba39
-void __stdcall HandleActivation(D2UIMouseMsgStrc * pMsg) {
+void __stdcall HandleActivation(PARAMS * pMsg) {
     // Static local variables (originally global data)
     static uint32_t gnSavedMusicVolume; D2_STATIC_GUARD_BSS(gnSavedMusicVolume, "D2Win::Src::D2WinMain::HandleActivation::gnSavedMusicVolume");
     static uint32_t gbWindowDeactivated; D2_STATIC_GUARD_BSS(gbWindowDeactivated, "D2Win::Src::D2WinMain::HandleActivation::gbWindowDeactivated");
 
-    gbWindowIsActive = (uint32_t)(pMsg->nWParam != 0);
-    if (pMsg->nWParam) {
+    gbWindowIsActive = (uint32_t)(pMsg->wparam != 0);
+    if (pMsg->wparam) {
       uint32_t nErrorState;
       nErrorState = Fog::Src::ErrorManager::GetErrorState();
       if (!nErrorState) {
@@ -965,7 +965,7 @@ void __stdcall HandleActivation(D2UIMouseMsgStrc * pMsg) {
       D2gfx::D2GFX::EndCutSceneReturnSceneState();
     }
 
-    pMsg->bHandled = 0;
+    pMsg->useresult = 0;
 }
 
 // Writes the screenshot DIB out as a JPEG through Intel JPEG Library (IJL11.DLL).
@@ -1051,7 +1051,7 @@ void __fastcall TakeThrottledScreenshot(LPCSTR szFileName) {
 }
 
 // 1.14d mac: 0004b9d3
-void __stdcall ToggleMusicOptions(D2UIMouseMsgStrc * pMsg) {
+void __stdcall ToggleMusicOptions(PARAMS * pMsg) {
     if (!gbCtrlKeyDown) {
       return;
     }
@@ -1070,8 +1070,8 @@ void __stdcall ToggleMusicOptions(D2UIMouseMsgStrc * pMsg) {
       D2Sound::Src::D2SoundFast::SetOptionsMusic((uint32_t)!bMusicEnabled);
     }
 
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
 }
 
 static BOOL __fastcall IsPointInControl(POINT * pPoint, D2ControlStrc * pControl) {
@@ -1184,18 +1184,18 @@ void D2WIN_HandleEditMenuCommand(void * pMsg) {
 #endif
 
 // 1.14d mac: 0004bad3
-void __stdcall InputFormMouseWheel(D2UIMouseMsgStrc * pMsg) {
-    int nWheelDelta = (int)(short)(pMsg->nWParam >> 16) / 120;
+void __stdcall InputFormMouseWheel(PARAMS * pMsg) {
+    int nWheelDelta = (int)(short)(pMsg->wparam >> 16) / 120;
     if (D2WinPopup::IsActiveAndVisible()) {
       return;
     }
 
     ::D2WinScrollbar* pClosestScrollbar = 0;
-    D2ControlStrc* pActiveForm = pFormImage ? pFormImage : pFormsList;
+    D2ControlStrc* pActiveForm = pFormImage ? pFormImage : sgtWindowData.pFormsList;
     if (pActiveForm) {
       D2ControlStrc* pControl = pActiveForm;
       do {
-        if (pControl->neD2FormType == FORM_Scrollbar && pControl->dwState & Fog::BitBuffer::gadwBitMasks[2] && pControl->dwState & Fog::BitBuffer::gadwBitMasks[0] && D2WinScrollbar::GetMaxValue((::D2WinScrollbar*)pControl) > 0) {
+        if (pControl->eType == D2WIN_SCROLLBAR && pControl->dwState & Fog::BitBuffer::gadwBitMasks[2] && pControl->dwState & Fog::BitBuffer::gadwBitMasks[0] && D2WinScrollbar::GetMaxValue((::D2WinScrollbar*)pControl) > 0) {
           pClosestScrollbar = (::D2WinScrollbar*)FindClosestControlToMouse(&pClosestScrollbar->sControl, pControl);
         }
         pControl = pControl->pNext;
@@ -1205,7 +1205,7 @@ void __stdcall InputFormMouseWheel(D2UIMouseMsgStrc * pMsg) {
 
     if (!pClosestScrollbar || !D2WinScrollbar::HandleMouseWheel(pMsg, pClosestScrollbar, nWheelDelta)) {
       for (D2ControlStrc* pControl = pActiveForm; pControl; pControl = pControl->pNext) {
-        if (pControl->neD2FormType == FORM_Button && D2WinButton::HandleMouseWheel((::D2WinButton*)pControl, nWheelDelta)) {
+        if (pControl->eType == D2WIN_BUTTON && D2WinButton::HandleMouseWheel((::D2WinButton*)pControl, nWheelDelta)) {
           break;
         }
       }
@@ -1255,7 +1255,7 @@ eD2FormType __stdcall ControlGetType(D2ControlStrc * pControl) {
       return 0;
     }
 
-    return pControl->neD2FormType;
+    return pControl->eType;
 }
 
 // Returns pFormImage global control pointer
@@ -1264,25 +1264,25 @@ D2ControlStrc * __stdcall GetFormImage() {
 }
 
 // 1.14d mac: 0004b683
-void __stdcall HandleCursorHide(D2UIMouseMsgStrc * pMsg) {
+void __stdcall HandleCursorHide(PARAMS * pMsg) {
     gbCursorVisible = 0;
-    if (pMsg->nWParam == 2) {
+    if (pMsg->wparam == 2) {
       D2gfx::D2GFX::UpdateOSCursorVisibilty(0);
     }
 
-    pMsg->bHandled = 0;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 0;
+    pMsg->result = 0;
 }
 
-void __stdcall HandleMouseLeave(D2UIMouseMsgStrc * pMsg) {
+void __stdcall HandleMouseLeave(PARAMS * pMsg) {
     gbMouseInWindow = 0;
-    if (D2GFX_eRendererMode != RENDERER_Glide) {
+    if (D2GFX_eRendererMode != DISPLAYTYPE_GLIDE) {
       gbCursorVisible = 0;
     }
 
     D2gfx::D2GFX::UpdateOSCursorVisibilty(0);
-    pMsg->bHandled = 0;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 0;
+    pMsg->result = 0;
 }
 
 // 1.14d mac: 0004a074
@@ -1294,7 +1294,7 @@ BOOL __stdcall PreSetupBeforeCreatingWindow(HINSTANCE hInstance, eD2RendererMode
 }
 
 BOOL __stdcall FreeInGameGFX() {
-    D2WinButton::gnFormControlCount = 0;
+    sgtWindowData.deadChildrenLocked = 0;
     FreeLeadingFormControls();
     D2WinList::FreePentSpinCursor();
     D2WinFont::FreeFontCache();
@@ -1374,21 +1374,21 @@ BOOL __stdcall MessagePump(pfnFramePump pfnFrameCallback)
 }
 
 // 1.14d mac: 0004b5ef (no TrackMouseEvent)
-void __stdcall MouseCaptureMousePosition(D2UIMouseMsgStrc * phWnd) {
+void __stdcall MouseCaptureMousePosition(PARAMS * phWnd) {
 #if !D2_MAC_CARBON
     if (!gbMouseInWindow) {
       tagTRACKMOUSEEVENT sTrackMouseEvent;
       sTrackMouseEvent.cbSize = sizeof(sTrackMouseEvent);
       sTrackMouseEvent.dwFlags = 2;
-      sTrackMouseEvent.hwndTrack = phWnd->hWnd;
+      sTrackMouseEvent.hwndTrack = phWnd->window;
       sTrackMouseEvent.dwHoverTime = 0;
       TrackMouseEvent(&sTrackMouseEvent);
       gbMouseInWindow = 1;
     }
 #endif
 
-    int nMouseX = phWnd->uLParam.sMousePos.nMouseX;
-    int nMouseY = phWnd->uLParam.sMousePos.nMouseY;
+    int nMouseX = phWnd->lparam.sMousePos.nMouseX;
+    int nMouseY = phWnd->lparam.sMousePos.nMouseY;
     gbCursorVisible = 1;
     D2gfx::D2GFX::UpdateOSCursorVisibilty(1);
     int nMaxX;
@@ -1415,13 +1415,13 @@ void __stdcall MouseCaptureMousePosition(D2UIMouseMsgStrc * phWnd) {
     gptMouse.x = nMouseX;
 }
 
-void __stdcall InputFormEscapeKey(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputFormEscapeKey(PARAMS * pMsg) {
     if (gpEscapeButton) {
       D2ControlStrc* pControl;
       pControl = pFormImage;
       if (!pFormImage) {
         click_escape_button:
-        pMsg->hWnd = (HWND)gpEscapeButton;
+        pMsg->window = (HWND)gpEscapeButton;
         D2WinButton::InvokeClickCallback((D2ControlMsg*)pMsg);
         Storm::SMsgBreakHandlerChain(pMsg);
         return;
@@ -1461,14 +1461,14 @@ void __stdcall TakeScreenshot() {
 }
 
 // 1.14d mac: 0004ba92
-void __stdcall TakeScreenshotMsgHandler(D2UIMouseMsgStrc * pMsg) {
+void __stdcall TakeScreenshotMsgHandler(PARAMS * pMsg) {
     TakeScreenshot();
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
 }
 
 // 1.14d mac: 0004b6c1
-void __stdcall InputFormMouseHandler(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputFormMouseHandler(PARAMS * pMsg) {
     MouseCaptureMousePosition(pMsg);
     BOOL bHandled;
     bHandled = D2WinPopup::IsActiveAndVisible();
@@ -1483,10 +1483,10 @@ void __stdcall InputFormMouseHandler(D2UIMouseMsgStrc * pMsg) {
     D2ControlStrc* pControl;
     pControl = pFormImage;
     if (!pFormImage) {
-      pControl = pFormsList;
+      pControl = sgtWindowData.pFormsList;
     }
 
-    switch (pMsg->uMsg) {
+    switch (pMsg->message) {
       case 0x201:
 
       case 0x204:
@@ -1501,11 +1501,11 @@ void __stdcall InputFormMouseHandler(D2UIMouseMsgStrc * pMsg) {
           bHit = gptMouse.x >= nLeft && gptMouse.y >= nBottom - pControl->dwSizeY && gptMouse.x < pControl->dwSizeX + nLeft && gptMouse.y < nBottom;
         }
         if (bHit) {
-          pMsg->hWnd = (HWND)pControl;
+          pMsg->window = (HWND)pControl;
           if (pControl->fpPush) {
-            D2WinButton::gnFormControlCount++;
+            sgtWindowData.deadChildrenLocked++;
             bHandled = pControl->fpPush((D2ControlMsg*)pMsg);
-            D2WinButton::gnFormControlCount--;
+            sgtWindowData.deadChildrenLocked--;
             if (bHandled) {
               break;
             }
@@ -1519,11 +1519,11 @@ void __stdcall InputFormMouseHandler(D2UIMouseMsgStrc * pMsg) {
       case 0x205:
         gbMouseButtonDown = 0;
       for (; pControl; pControl = pControl->pNext) {
-        pMsg->hWnd = (HWND)pControl;
+        pMsg->window = (HWND)pControl;
         if (pControl->fpMouse) {
-          D2WinButton::gnFormControlCount++;
+          sgtWindowData.deadChildrenLocked++;
           pControl->fpMouse((D2ControlMsg*)pMsg);
-          D2WinButton::gnFormControlCount--;
+          sgtWindowData.deadChildrenLocked--;
         }
       }
 

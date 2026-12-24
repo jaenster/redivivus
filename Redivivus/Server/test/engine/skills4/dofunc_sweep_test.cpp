@@ -57,17 +57,17 @@ int SkillOfDoFunc(int i) {
 // A movement do-function leaves the player mid-move (path type, move-test mask, landing cell reserved
 // until the move ends). Lets the move finish and puts the path back, so the next case can walk.
 struct PathGuard {
-    D2UnitStrc * pUnit;
+    UNIT * pUnit;
     int32_t nMask;
     int nType;
-    explicit PathGuard(D2UnitStrc * p) : pUnit(p), nMask(0), nType(0) {
+    explicit PathGuard(UNIT * p) : pUnit(p), nMask(0), nType(0) {
         if (p->pPath.pDynamicPath) {
             nMask = D2Common::PATH::DynamicPath::GetMoveTestCollisionMask(p->pPath.pDynamicPath);
             nType = D2Common::PATH::DynamicPath::GetPathType(p->pPath.pDynamicPath);
         }
     }
     ~PathGuard() {
-        for (int n = 0; n < 40 && HasState(pUnit, STATE_skill_move); n++) {
+        for (int n = 0; n < 40 && HasState(pUnit, UNIT_STATE_SKILL_MOVE); n++) {
             d2game_units::Tick(1);
         }
         D2Game::UNIT::SUnit::SetUninterruptableState(pUnit, 0);
@@ -83,13 +83,13 @@ struct CasterSnapshot {
     int32_t nHp;
     int32_t nMana;
     int nMode;
-    explicit CasterSnapshot(D2UnitStrc * p) : nHp(Stat(p, UNITSTAT_hitpoints)), nMana(Stat(p, UNITSTAT_mana)), nMode((int)p->eAnimMode.ePlayerMode) {}
+    explicit CasterSnapshot(UNIT * p) : nHp(Stat(p, STATS_HITPOINTS)), nMana(Stat(p, STATS_MANA)), nMode((int)p->eAnimMode.ePlayerMode) {}
 };
 
 // Runs entry i with a row of its own on pCaster (a player or a skeleton) aimed at a point or at
 // pTarget, then three frames; checks the caster lives with its life in bounds and every missile made
 // is the caster's. Returns false when the entry has no skills.txt row.
-bool CastRow(D2UnitStrc * pPlayer, D2UnitStrc * pCaster, D2UnitStrc * pTarget, int i, int nLevel) {
+bool CastRow(UNIT * pPlayer, UNIT * pCaster, UNIT * pTarget, int i, int nLevel) {
     const int nSkill = SkillOfDoFunc(i);
     if (nSkill < 0) {
         return false;
@@ -109,14 +109,14 @@ bool CastRow(D2UnitStrc * pPlayer, D2UnitStrc * pCaster, D2UnitStrc * pTarget, i
         if (tBefore.count(k) || k.first != UNIT_MISSILE) {
             continue;
         }
-        D2UnitStrc * p = D2Game::UNIT::SUnit::FindUnitFromTable(Game(), UNIT_MISSILE, k.second);
+        UNIT * p = D2Game::UNIT::SUnit::FindUnitFromTable(Game(), UNIT_MISSILE, k.second);
         if (p) {
-            CHECK(p->nOwnerGUID == pCaster->nUnitGUID);
+            CHECK(p->nOwnerGUID == pCaster->dwId);
         }
     }
     d2game_units::Tick(3);
     CHECK_FALSE(UnitIsDead(pPlayer));
-    CHECK(Stat(pPlayer, UNITSTAT_hitpoints) <= Stat(pPlayer, UNITSTAT_maxhp));
+    CHECK(Stat(pPlayer, STATS_HITPOINTS) <= Stat(pPlayer, STATS_MAXHP));
     return true;
 }
 
@@ -128,7 +128,7 @@ TEST_CASE("skills4: every skill do-function refuses a skill id past skills.txt a
     SKILLS_TEST_REQUIRE_WORLD();
     FieldPlayer tPlayer(1, "Sk4SwBad");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pUnit = tPlayer.Unit();
+    UNIT * pUnit = tPlayer.Unit();
     const std::vector<bool> aBefore = States(pUnit);
     const eD2Skills eBad = (eD2Skills)SkillCount();
     int nCalls = 0;
@@ -155,8 +155,8 @@ TEST_CASE("skills4: every skill do-function refuses a skill id past skills.txt a
             continue;
         }
         CHECK(d2game_units::AllUnits() == tUnits);
-        CHECK(Stat(pUnit, UNITSTAT_hitpoints) == tSnap.nHp);
-        CHECK(Stat(pUnit, UNITSTAT_mana) == tSnap.nMana);
+        CHECK(Stat(pUnit, STATS_HITPOINTS) == tSnap.nHp);
+        CHECK(Stat(pUnit, STATS_MANA) == tSnap.nMana);
         CHECK((int)pUnit->eAnimMode.ePlayerMode == tSnap.nMode);
         CHECK(States(pUnit) == aBefore);
         RestoreStates(pUnit, aBefore);
@@ -173,7 +173,7 @@ TEST_CASE("skills4: every skill do-function runs its own row for a player aimed 
     SKILLS_TEST_REQUIRE_WORLD();
     FieldPlayer tPlayer(1, "Sk4SwPlr");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pUnit = tPlayer.Unit();
+    UNIT * pUnit = tPlayer.Unit();
     int nRows = 0;
     for (int bAtUnit = 0; bAtUnit < 2; bAtUnit++) {
         for (int i = 1; i < kDoFuncs; i++) {
@@ -184,7 +184,7 @@ TEST_CASE("skills4: every skill do-function runs its own row for a player aimed 
             d2game_units::UnitScope tScope;
             d2game_units::ResetSeed(0x5100 + i);
             const std::vector<bool> aBefore = States(pUnit);
-            D2UnitStrc * pTarget = bAtUnit ? SpawnNear(pUnit, 0, 4, 1) : nullptr;
+            UNIT * pTarget = bAtUnit ? SpawnNear(pUnit, 0, 4, 1) : nullptr;
             nRows += CastRow(pUnit, pUnit, pTarget, i, 1 + 19 * bAtUnit) ? 1 : 0;
             Uncast(pUnit, aBefore);
             tPlayer.Reset();
@@ -198,7 +198,7 @@ TEST_CASE("skills4: every skill do-function runs its own row for a skeleton aime
     SKILLS_TEST_REQUIRE_WORLD();
     FieldPlayer tPlayer(1, "Sk4SwMon");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pUnit = tPlayer.Unit();
+    UNIT * pUnit = tPlayer.Unit();
     int nRows = 0;
     for (int bAtUnit = 0; bAtUnit < 2; bAtUnit++) {
         for (int i = 1; i < kDoFuncs; i++) {
@@ -207,7 +207,7 @@ TEST_CASE("skills4: every skill do-function runs its own row for a skeleton aime
             }
             d2game_units::UnitScope tScope;
             d2game_units::ResetSeed(0x5300 + i);
-            D2UnitStrc * pSkeleton = SpawnNear(pUnit, 0, 3, 0);
+            UNIT * pSkeleton = SpawnNear(pUnit, 0, 3, 0);
             REQUIRE(pSkeleton != nullptr);
             nRows += CastRow(pUnit, pSkeleton, bAtUnit ? pUnit : nullptr, i, 1) ? 1 : 0;
             tPlayer.Reset();
@@ -221,7 +221,7 @@ TEST_CASE("skills4: every skill do-function runs its own row for the first monst
     SKILLS_TEST_REQUIRE_WORLD();
     FieldPlayer tPlayer(1, "Sk4SwOwn");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pUnit = tPlayer.Unit();
+    UNIT * pUnit = tPlayer.Unit();
     int nRows = 0;
     for (int bAtUnit = 0; bAtUnit < 2; bAtUnit++) {
         for (int i = 1; i < kDoFuncs; i++) {
@@ -232,7 +232,7 @@ TEST_CASE("skills4: every skill do-function runs its own row for the first monst
             }
             d2game_units::UnitScope tScope;
             d2game_units::ResetSeed(0x5400 + i);
-            D2UnitStrc * pCaster = SpawnNear(pUnit, nClass, 3, 0);
+            UNIT * pCaster = SpawnNear(pUnit, nClass, 3, 0);
             if (!pCaster) {
                 continue;
             }
@@ -248,7 +248,7 @@ TEST_CASE("skills4: every skill do-function runs its own row for its monster cla
     SKILLS_TEST_REQUIRE_WORLD();
     FieldPlayer tPlayer(1, "Sk4SwVar");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pUnit = tPlayer.Unit();
+    UNIT * pUnit = tPlayer.Unit();
     int nRows = 0;
     for (int nVariant = 0; nVariant < 3; nVariant++) {
         for (int i = 1; i < kDoFuncs; i++) {
@@ -260,11 +260,11 @@ TEST_CASE("skills4: every skill do-function runs its own row for its monster cla
             d2game_units::UnitScope tScope;
             d2game_units::ResetSeed(0x5600 + i * 4 + nVariant);
             // 0 at a skeleton corpse, 1 at the player 12 away, 2 at the player twice, a frame apart.
-            D2UnitStrc * pCaster = SpawnNear(pUnit, nClass, nVariant == 1 ? 12 : 3, 0);
+            UNIT * pCaster = SpawnNear(pUnit, nClass, nVariant == 1 ? 12 : 3, 0);
             if (!pCaster) {
                 continue;
             }
-            D2UnitStrc * pTarget = nVariant == 0 ? SpawnCorpse(pUnit, pUnit, 0, 4, 2) : pUnit;
+            UNIT * pTarget = nVariant == 0 ? SpawnCorpse(pUnit, pUnit, 0, 4, 2) : pUnit;
             nRows += CastRow(pUnit, pCaster, pTarget, i, 8) ? 1 : 0;
             if (nVariant == 2 && !UnitIsDead(pCaster)) {
                 CastRow(pUnit, pCaster, pTarget, i, 8);

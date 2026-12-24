@@ -32,18 +32,18 @@ static_assert(sizeof(void*) != 4 || sizeof(::D2QuestDataA2Q6Strc) == 0x68, "D2_N
 
 #ifndef RECON_FPTD_fpExecuteOnUnitFunction
 #define RECON_FPTD_fpExecuteOnUnitFunction
-typedef BOOL (__fastcall *fpExecuteOnUnitFunction)(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg);
+typedef BOOL (__fastcall *fpExecuteOnUnitFunction)(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg);
 #endif
 #ifndef RECON_FPTD_QUESTACTIVE
 #define RECON_FPTD_QUESTACTIVE
-typedef bool (__fastcall *QUESTACTIVE)(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx);
+typedef bool (__fastcall *QUESTACTIVE)(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, ::UNIT * pUnit, D2BitBufferStrc * pBitBuffer, ::UNIT * pUnitEx);
 #endif
 
 namespace D2Game::Quests::QUESTS::A2Q6 {
 
 // a2q5.cpp - AI callback for The Summoner. When Summoner is killed, advances quest state and notifies players.
 // 1.14d mac: 00227e69
-void __fastcall AICallbackSummoner(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void __fastcall AICallbackSummoner(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheSummoner);
     if (!(pQuestData && pQuestData->bIsNotIntroduction == '\x01')) {
       return;
@@ -64,7 +64,7 @@ void __fastcall AICallbackSummoner(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 00228073
-void __fastcall OnPlayerJoin(::SGAMEDATA * pGame, D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit) {
+void __fastcall OnPlayerJoin(::SGAMEDATA * pGame, D2QuestDataStrc * pQuestData, ::UNIT * pUnit) {
 
 }
 
@@ -158,8 +158,8 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
 
 // A2Q6 "The Seven Tombs" — per-player notify helper. If the player's TheSevenTombs record is Completed OR FinishedInPreviousGame, AND not JustCompleted AND not CannotComplete, returns early (nothing to announce); otherwise pushes a quest-update packet (state 0xd=JustCompleted) to that player so the journal/UI refreshes. Used as the broadcast callback by SetStateAndBroadcast throughout this quest.
 // 1.14d mac: 0022ad49
-BOOL __fastcall NotifySevenTombsComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+BOOL __fastcall NotifySevenTombsComplete(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Completed);
     /* GetQuestState(TheSevenTombs, 0xf=FinishedInPreviousGame) */ /* GetQuestState(TheSevenTombs, 0xd=JustCompleted) — only notify if NOT
@@ -185,8 +185,8 @@ void __fastcall PlayerLeavesGameCallback(D2QuestDataStrc * pQuestData, D2QuestAr
 
 // A2Q6 "The Seven Tombs" — per-player quest-record step advance. If the player's record is NOT yet RewardAwaits(1), and the live quest nStateFlag > 1 (player has reached the staff-tomb stage), stamps the record to Step0x02 so the journal shows the quest started/in-progress. Iterated over players to keep records in sync.
 // 1.14d mac: 0022adf6
-BOOL __fastcall UpdateQuestRecordStep(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+BOOL __fastcall UpdateQuestRecordStep(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Completed);
     if (bQuestState != 1) {
@@ -203,9 +203,9 @@ BOOL __fastcall UpdateQuestRecordStep(::SGAMEDATA * pGame, D2UnitStrc * pUnit, v
 
 // A2Q6 "The Seven Tombs" — per-player completion-sound callback. If the player's TheSevenTombs record is JustCompleted(0xd), attaches/plays the quest-complete sound event (id 0x36) on that unit. Read-only on quest state.
 // 1.14d mac: 002280ae
-BOOL __fastcall PlayCompletionSound(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall PlayCompletionSound(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     /* GetQuestState(TheSevenTombs, 0xd=JustCompleted) — play complete sound only
-                         for just-completed */ D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pUnit)->pQuestRecord[pGame->nDifficulty];
+                         for just-completed */ D2BitBufferStrc* pQuestRecord = D2Common::Units::UnitGetPlayerInfo(pUnit)->pQuestRecord[pGame->nDifficulty];
     BOOL bIsJustCompleted = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_TheSevenTombs, QUESTSTATE_JustCompleted);
     if (bIsJustCompleted) {
       UNIT::SUnit::InitUpdateEventAttachEventSound(pUnit, 0x36, pUnit);
@@ -220,7 +220,7 @@ void __fastcall PlayCompletionSoundAll(::SGAMEDATA * pGame) {
     UNIT::SUnit::IteratePlayerOrMonsterUnits(pGame, 0, nullptr, (::fpExecuteOnUnitFunction)PlayCompletionSound);
 }
 
-// A2Q6 "The Seven Tombs" — talk callback for state 2 (slot fpQuestStateHandler[2]). On talking to Cain(0xfb): if bCainSaved, broadcasts quest state 4 then clears the slot. On talking to Jerhyn(0xc9): if bJerhynSpokeFlag set, broadcasts state 1; else if bDragoneyeSpokenFlag set, broadcasts state 6; then clears the slot and re-syncs every player's quest record via UpdateQuestRecordStep. Drives the post-Duriel Jerhyn/Cain dialogue that gates the reward & Act3 travel. (eFlags zeroed before each broadcast.)
+// A2Q6 "The Seven Tombs" — talk callback for state 2 (slot pCallback[2]). On talking to Cain(0xfb): if bCainSaved, broadcasts quest state 4 then clears the slot. On talking to Jerhyn(0xc9): if bJerhynSpokeFlag set, broadcasts state 1; else if bDragoneyeSpokenFlag set, broadcasts state 6; then clears the slot and re-syncs every player's quest record via UpdateQuestRecordStep. Drives the post-Duriel Jerhyn/Cain dialogue that gates the reward & Act3 travel. (eFlags zeroed before each broadcast.)
 // 1.14d mac: 002292ed
 void __fastcall NpcDeactivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     ::SGAMEDATA* pGame;
@@ -231,7 +231,7 @@ void __fastcall NpcDeactivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
         pQuestData->nQuestPacketFlags = '\0';
         SetStateAndBroadcast(pQuestData, 4, nullptr, (::fpExecuteOnUnitFunction)NotifySevenTombsComplete, 1);
         pA2Q6Data->bTyraelPortalFlag = 0;
-        pQuestData->sStateFunctions.fpQuestStateHandler[2] = (QUESTCALLBACKFN)0x0;
+        pQuestData->sStateFunctions.pCallback[2] = (QUESTCALLBACKFN)0x0;
         return;
       }
     } else if ((short int)nNpcClassId == 0xc9) {
@@ -250,14 +250,14 @@ void __fastcall NpcDeactivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
       }
 
       pGame = pQuestData->pGame;
-      pQuestData->sStateFunctions.fpQuestStateHandler[2] = (QUESTCALLBACKFN)0x0;
+      pQuestData->sStateFunctions.pCallback[2] = (QUESTCALLBACKFN)0x0;
       UNIT::SUnit::IteratePlayerOrMonsterUnits(pGame, 0, nullptr, (::fpExecuteOnUnitFunction)UpdateQuestRecordStep);
     }
 }
 
 // A2Q6 "The Seven Tombs" — mark Duriel dead / quest just-completed for one player's record. Sets TheSevenTombs Step0x03 + JustCompleted(0xd) on the player's quest-record bitbuffer, then bumps that client's status to 2 (act-progress) for the current difficulty. This is the core "Duriel killed" record stamp; called per qualifying player in Duriel's Lair.
 // 1.14d mac: 002281c7
-static void __stdcall SetDurielComplete(::SGAMEDATA * pQuestControl, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer) {
+static void __stdcall SetDurielComplete(::SGAMEDATA * pQuestControl, ::UNIT * pUnit, D2BitBufferStrc * pBitBuffer) {
     /* SetQuestState(TheSevenTombs, 0xd=JustCompleted) — Duriel killed self game
                           */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_JustCompleted);
     /* SetQuestState(TheSevenTombs, 3=Step0x03) — Duriel-dead progress bit */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Step0x03);
@@ -266,11 +266,11 @@ static void __stdcall SetDurielComplete(::SGAMEDATA * pQuestControl, D2UnitStrc 
 
 // A2Q6 "The Seven Tombs" — per-player check: if this player is standing in Duriel's Lair and their record has none of JustCompleted/Step0x03/Step0x04 set yet, stamp completion via SetDurielComplete. Iterated after Duriel dies so anyone present in the lair gets credit. Asserts the quest-data pointer is non-null.
 // 1.14d mac: 0022ae6c
-BOOL __fastcall CheckDurielLairAndComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall CheckDurielLairAndComplete(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     D2BitBufferStrc* pQuestRecord = GetQuestBitBuffer(pGame, pUnit);
     // codegen-chosen: the room and the quest data share one local struct, which fixes their frame slots.
     struct {
-      D2RoomStrc* pRoom;
+      ROOM* pRoom;
       D2QuestDataStrc* pQuestData;
     } frame;
     frame.pRoom = D2Common::Units::UnitGetRoom(pUnit);
@@ -285,7 +285,7 @@ BOOL __fastcall CheckDurielLairAndComplete(::SGAMEDATA * pGame, D2UnitStrc * pUn
     }
 
     bool bInDurielsLair = false;
-    if (D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(frame.pRoom) == LEVEL_DurielsLair) {
+    if (D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(frame.pRoom) == LEVEL_ID_ACT2_DURIELS_LAIR) {
       bInDurielsLair = true;
     }
 
@@ -298,13 +298,13 @@ BOOL __fastcall CheckDurielLairAndComplete(::SGAMEDATA * pGame, D2UnitStrc * pUn
 
 // A2Q6 "The Seven Tombs" — party-propagation variant of the Duriel-complete stamp. For a party member: if their record has none of Completed(0)/Step0x03/Step0x04 and they are anywhere in Act II, stamp completion via SetDurielComplete. Lets party members not standing in the lair still get Duriel credit.
 // 1.14d mac: 00228105
-void __fastcall SetDurielCompleteOnPartyMember(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+void __fastcall SetDurielCompleteOnPartyMember(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     D2QuestDataStrc* pPlayerData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheSevenTombs);
     if (!pPlayerData) {
       return;
     }
 
-    D2UnitDataPlayerStrc* pQuestData = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pQuestData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     D2BitBufferStrc* pBitBuffer = pQuestData->pQuestRecord[pGame->nDifficulty];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Completed);
     /* GetQuestState(TheSevenTombs, 3=Step0x03=Duriel-dead) */ /* GetQuestState(TheSevenTombs, 4=Step0x04) — credit party member only if no
@@ -322,13 +322,13 @@ void __fastcall SetDurielCompleteOnPartyMember(::SGAMEDATA * pGame, D2UnitStrc *
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return;
     }
 
     eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-    eAct neAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
+    eAct neAct = D2Common::Drlg::DrlgGetActNum(eLevel);
     if (neAct != ACT_II) {
       return;
     }
@@ -338,7 +338,7 @@ void __fastcall SetDurielCompleteOnPartyMember(::SGAMEDATA * pGame, D2UnitStrc *
 
 // A2Q6 "The Seven Tombs" — if this player's record is JustCompleted(0xd), propagate Duriel-kill credit to their whole party by running SetDurielCompleteOnPartyMember for every party member. The reward fan-out trigger after a player completes.
 // 1.14d mac: 0022af56
-BOOL __fastcall PropagateRewardToParty(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall PropagateRewardToParty(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     BOOL bIsJustCompleted = D2Common::QuestRecord::GetQuestState(GetQuestBitBuffer(pGame, pUnit), QUEST_TheSevenTombs, QUESTSTATE_JustCompleted);
     if (!bIsJustCompleted) {
       return 0;
@@ -355,8 +355,8 @@ BOOL __fastcall PropagateRewardToParty(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
 
 // A2Q6 "The Seven Tombs" — per-player "you missed your chance" stamp. If the player's record has none of Completed/Step0x03/Step0x04 (i.e. they never got Duriel credit) at the moment completion is being finalized, sets CannotCompleteQuestInGame(0xe) and pushes a state-0xd packet. Marks latecomers as unable to finish this quest in the current game.
 // 1.14d mac: 0022afd3
-BOOL __fastcall SetCannotComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+BOOL __fastcall SetCannotComplete(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Completed);
     if (bResult != 1) {
@@ -375,9 +375,9 @@ BOOL __fastcall SetCannotComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void 
     return 0;
 }
 
-// A2Q6 "The Seven Tombs" — fpStatusFilter: computes the journal status code (*nUnknown) shown for this quest. Gated on QUEST_AbleGoToAct2 Completed. If Jerhyn's gate already opened, uses cached code; else derives from TheSevenTombs record: Step0x03 -> 5, Step0x04 -> 6, Step0x05 -> nStateFlagPrev, nStateFlag<3 -> nStateFlagPrev, else 0xc. Read-only on quest state.
+// A2Q6 "The Seven Tombs" — pStatusFilter: computes the journal status code (*nUnknown) shown for this quest. Gated on QUEST_AbleGoToAct2 Completed. If Jerhyn's gate already opened, uses cached code; else derives from TheSevenTombs record: Step0x03 -> 5, Step0x04 -> 6, Step0x05 -> nStateFlagPrev, nStateFlag<3 -> nStateFlagPrev, else 0xc. Read-only on quest state.
 // 1.14d mac: 0022824b
-bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode) {
+bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, ::UNIT * pUnit, D2BitBufferStrc * pBitBuffer, D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode) {
     BOOL bResult = D2Common::QuestRecord::GetQuestState(pBitBufferEx, QUEST_AbleGoToAct2, QUESTSTATE_Completed);
     if (!bResult) {
       *pbyStatusCode = '\0';
@@ -431,9 +431,9 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     D2QuestDataStrc* pTaintedSunData;
     eD2LevelId eLevel;
     int32_t nPortalClassId;
-    D2UnitStrc** ppSpawnedPortal;
+    ::UNIT** ppSpawnedPortal;
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     short int nNpcNo = pQuestArgs->sQuestArgs.sNpcMessage.nNPCNo;
     uint16_t nMessageIndex = pQuestArgs->sQuestArgs.sNpcMessage.nMessageIndex;
@@ -453,7 +453,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
           UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestArgs->pGame, 0, pQuestArgs->pTarget, (::fpExecuteOnUnitFunction)SetCannotComplete);
           pSpecificData->bTyraelPortalSpawnLock = 1;
           pSpecificData->bTyraelPortalFlag = 1;
-          pQuestData->sStateFunctions.fpQuestStateHandler[2] = NpcDeactivateCallback;
+          pQuestData->sStateFunctions.pCallback[2] = NpcDeactivateCallback;
         }
 
         pSpecificData->bPortalSpawnInProgress = 0;
@@ -465,18 +465,18 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
           SetStateFlag(pQuestData, 2, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q6.cpp", 0x254);
           pTaintedSunData = GetQuestDataByQuestNoInternal(pQuestData->pGame, QUESTINT_TheTaintedSun);
           pSpecificData->bJerhynSpokeFlag = 1;
-          pQuestData->sStateFunctions.fpQuestStateHandler[2] = NpcDeactivateCallback;
+          pQuestData->sStateFunctions.pCallback[2] = NpcDeactivateCallback;
           if (!pTaintedSunData) {
             return;
           }
 
-          /* FARPROC lpfn for IsBadCodePtr */ bPortalSpawned = IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter);
+          /* FARPROC lpfn for IsBadCodePtr */ bPortalSpawned = IsBadCodePtr((FARPROC)pQuestData->pSequence);
           if (bPortalSpawned) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x25a);
             exit(-1);
           }
 
-          pTaintedSunData->fpSequenceFilter(pTaintedSunData);
+          pTaintedSunData->pSequence(pTaintedSunData);
           return;
         }
         if (nMessageIndex != 0x1ba) {
@@ -496,7 +496,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
         }
 
         pSpecificData->bDragoneyeSpokenFlag = 1;
-        pQuestData->sStateFunctions.fpQuestStateHandler[2] = NpcDeactivateCallback;
+        pQuestData->sStateFunctions.pCallback[2] = NpcDeactivateCallback;
         /* SetQuestState(TheSevenTombs, 4=Step0x04) — Jerhyn post-Duriel: advance
                          Step0x03 -> Step0x04 */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Step0x04);
         /* UnsetQuestState(TheSevenTombs, 3=Step0x03) — clear old Duriel-dead bit
@@ -587,13 +587,13 @@ uint8_t __fastcall OnEndCallback(::SGAMEDATA * pGame, D2QuestDataStrc * pQuestDa
 
 // A2Q6 "The Seven Tombs" — party variant: for a party member whose record has none of Completed/Step0x03/Step0x04/Step0x05, if they are in Act II, set record Step0x05 (entered the true tomb / Duriel's antechamber). Propagates "tomb entered" credit across the party.
 // 1.14d mac: 00228337
-void __fastcall SetTombEntryOnPartyMember(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+void __fastcall SetTombEntryOnPartyMember(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     D2QuestDataStrc* pPlayerData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheSevenTombs);
     if (!pPlayerData) {
       return;
     }
 
-    D2UnitDataPlayerStrc* pQuestData = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pQuestData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     D2BitBufferStrc* pBitBuffer = pQuestData->pQuestRecord[pGame->nDifficulty];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Completed);
     if (bQuestState == 1) {
@@ -616,13 +616,13 @@ void __fastcall SetTombEntryOnPartyMember(::SGAMEDATA * pGame, D2UnitStrc * pUni
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return;
     }
 
     eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-    eAct neAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
+    eAct neAct = D2Common::Drlg::DrlgGetActNum(eLevel);
     if (neAct != ACT_II) {
       return;
     }
@@ -633,15 +633,15 @@ void __fastcall SetTombEntryOnPartyMember(::SGAMEDATA * pGame, D2UnitStrc * pUni
 
 // A2Q6 "The Seven Tombs" — per-player: if standing in Duriel's Lair and record has none of Completed/Step0x03/Step0x04/Step0x05, set record Step0x05 (true tomb entered) and propagate it to the whole party via SetTombEntryOnPartyMember. The "entered Duriel's chamber" record trigger.
 // 1.14d mac: 0022ac37
-BOOL __fastcall CheckTombEntryAndPropagate(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall CheckTombEntryAndPropagate(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     eD2LevelId eLevelId;
     BOOL bQuestState;
     D2BitBufferStrc* pBitBuffer = GetQuestBitBuffer(pGame, pUnit);
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (pRoom) {
       uint16_t nPartyId;
       eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-      if (eLevelId == LEVEL_DurielsLair) {
+      if (eLevelId == LEVEL_ID_ACT2_DURIELS_LAIR) {
         /* GetQuestState(TheSevenTombs, 0=Completed) */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Completed);
         if (!bQuestState) {
           /* GetQuestState(TheSevenTombs, 3=Step0x03=Duriel-dead) */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Step0x03);
@@ -673,7 +673,7 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     uint16_t nPartyId;
     D2UnitDataPlayerStrc* pQuestSpecificData;
     BOOL bQuestState;
-    D2UnitStrc* pUnit;
+    ::UNIT* pUnit;
     D2ObjectsTxt* pObjectsTxt;
     ::SGAMEDATA* pGame;
     DebugPrint(pQuestData->pGame, "killed duriel for quest", "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q6.cpp", 0x305);
@@ -683,7 +683,7 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
       AddQuestTimer(pQuestData, OnEndCallback, 8);
       if (pQuestArgs->pPlayer) {
         pGame = pQuestArgs->pGame;
-        pQuestSpecificData = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer);
+        pQuestSpecificData = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer);
         pBitBuffer = pQuestSpecificData->pQuestRecord[pGame->nDifficulty];
         /* GetQuestState(TheSevenTombs, 0=Completed) */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Completed);
         if (!bQuestState) {
@@ -710,17 +710,17 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     }
 
     D2QuestDataA2Q6Strc* pDurielRoom = pQuestData->pQuestSpecificData.pA2Q6;
-    pQuestData->sStateFunctions.fpQuestStateHandler[2] = (QUESTCALLBACKFN)0x0;
-    pQuestData->sStateFunctions.fpQuestStateHandler[8] = (QUESTCALLBACKFN)0x0;
+    pQuestData->sStateFunctions.pCallback[2] = (QUESTCALLBACKFN)0x0;
+    pQuestData->sStateFunctions.pCallback[8] = (QUESTCALLBACKFN)0x0;
     pDurielRoom->bTombEntered = 1;
-    D2RoomStrc* pPlayerData = D2Common::Units::UnitGetRoom(pQuestArgs->pTarget);
+    ROOM* pPlayerData = D2Common::Units::UnitGetRoom(pQuestArgs->pTarget);
     pDurielRoom->pDurielKillRoom = pPlayerData;
     NotifyPlayersAboutEvent(pQuestData->pGame, 8);
     UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)CheckTombEntryAndPropagate);
     if (pDurielRoom->bTyraelObjectPresent) {
       pUnit = UNIT::SUnit::FindUnitFromTable(pQuestData->pGame, UNIT_OBJECT, pDurielRoom->nTyraelObjectGUID);
       if (pUnit) {
-        D2Common::Units::ChangeAnimMode(pUnit, 1);
+        D2Common::Units::ChangeAnimMode(pUnit, OBJECT_MODE_OPERATING);
         int t2_c13 = UnitGetClass(pUnit);
         pObjectsTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(t2_c13);
         GAME::Event::SetEvent(pQuestData->pGame, pUnit, 1, (pObjectsTxt->FrameCnt[1] >> 8) + pQuestData->pGame->dwGameFrame, 0, 0);
@@ -800,10 +800,10 @@ void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
     UpdateQuestRecordStep(pQuestArgs->pGame, pQuestArgs->pPlayer, nullptr);
 }
 
-// A2Q6 "The Seven Tombs" — fpActiveFilter: decides whether a given NPC currently has active quest dialogue. Jerhyn(0xc9): active only while not Completed and (flag set & not Step0x03 & not Step0x04) OR record Step0x03. Drognan(0xd2): active iff record Step0x04. Cain(0xfb): active iff bIsNotIntroduction & specific-data bTombEntered & !bJerhynInitial. Other NPCs (Tyrael 0xb1, Meshif 0xb0, Geglash 0xaf, Warriv 0xca, Lysander 0xf4, Fara 0xb2): active only post-JustCompleted and only if their per-NPC "talked" record bit (Step0x06..0x11) is NOT yet set. Read-only on quest state.
+// A2Q6 "The Seven Tombs" — pActiveFilter: decides whether a given NPC currently has active quest dialogue. Jerhyn(0xc9): active only while not Completed and (flag set & not Step0x03 & not Step0x04) OR record Step0x03. Drognan(0xd2): active iff record Step0x04. Cain(0xfb): active iff bIsNotIntroduction & specific-data bTombEntered & !bJerhynInitial. Other NPCs (Tyrael 0xb1, Meshif 0xb0, Geglash 0xaf, Warriv 0xca, Lysander 0xf4, Fara 0xb2): active only post-JustCompleted and only if their per-NPC "talked" record bit (Step0x06..0x11) is NOT yet set. Read-only on quest state.
 // 1.14d mac: 00228424
-bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, eD2MonsterClassId nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx) {
-    if (nTargetClassId == MonsterUnitJerhyn) {
+bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, eD2MonsterClassId nTargetClassId, ::UNIT * pUnit, D2BitBufferStrc * pBitBuffer, ::UNIT * pUnitEx) {
+    if (nTargetClassId == MONSTERCLASS_JERHYN) {
       if (D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Completed) != 1) {
         if (pQuestData->nStateFlag == 1 && !D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Step0x03) && !D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Step0x04)) {
           return true;
@@ -813,29 +813,29 @@ bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, eD2MonsterClassId nTa
           return true;
         }
       }
-    } else if (nTargetClassId == MonsterUnitMeshif) {
+    } else if (nTargetClassId == MONSTERCLASS_MESHIF) {
       if (D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Step0x04) == 1) {
         return true;
       }
-    } else if (nTargetClassId == MonsterUnitTyrael2) {
+    } else if (nTargetClassId == MONSTERCLASS_TYRAEL) {
       D2QuestDataA2Q6Strc* pA2Q6Data = pQuestData->pQuestSpecificData.pA2Q6;
       if (pQuestData->bIsNotIntroduction == '\x01' && pA2Q6Data->bTombEntered == 1 && !pA2Q6Data->bTyraelPortalSpawnLock) {
         return true;
       }
     } else if (D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_JustCompleted)) {
-      if (nTargetClassId == MonsterUnitAtma) {
+      if (nTargetClassId == MONSTERCLASS_ATMA) {
         if (!D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Step0x06)) {
           return true;
         }
-      } else if (nTargetClassId == MonsterUnitWarrivAct2) {
+      } else if (nTargetClassId == MONSTERCLASS_WARRIVACT2) {
         if (!D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Step0x07)) {
           return true;
         }
-      } else if (nTargetClassId == MonsterUnitDrognan) {
+      } else if (nTargetClassId == MONSTERCLASS_DROGNAN) {
         if (!D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Step0x08)) {
           return true;
         }
-      } else if (nTargetClassId == MonsterUnitLysander) {
+      } else if (nTargetClassId == MONSTERCLASS_LYSANDER) {
         if (!D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Step0x09)) {
           return true;
         }
@@ -843,7 +843,7 @@ bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, eD2MonsterClassId nTa
         if (!D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Step0x10)) {
           return true;
         }
-      } else if (nTargetClassId == MonsterUnitFara) {
+      } else if (nTargetClassId == MONSTERCLASS_FARA) {
         if (!D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Step0x11)) {
           return true;
         }
@@ -853,7 +853,7 @@ bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, eD2MonsterClassId nTa
     return false;
 }
 
-// A2Q6 "The Seven Tombs" — fpSequenceFilter: if quest not yet started (nStateFlag==0) and introduced, sets nStateFlag 1 (quest visible/started). Then chains into TheTaintedSun's sequence filter (the two Act2 quests are linked). No bitbuffer record changes.
+// A2Q6 "The Seven Tombs" — pSequence: if quest not yet started (nStateFlag==0) and introduced, sets nStateFlag 1 (quest visible/started). Then chains into TheTaintedSun's sequence filter (the two Act2 quests are linked). No bitbuffer record changes.
 // 1.14d mac: 002297de
 bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
     BOOL bIsBad;
@@ -864,13 +864,13 @@ bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
     D2QuestDataStrc* pSeqQuestData = GetQuestDataByQuestNoInternal(pQuestData->pGame, QUESTINT_TheTaintedSun);
     if (pSeqQuestData) {
       bool bResult;
-      /* FARPROC lpfn for IsBadCodePtr */ bIsBad = IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter);
+      /* FARPROC lpfn for IsBadCodePtr */ bIsBad = IsBadCodePtr((FARPROC)pQuestData->pSequence);
       if (bIsBad) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3ee);
         exit(-1);
       }
 
-      bResult = pSeqQuestData->fpSequenceFilter(pSeqQuestData);
+      bResult = pSeqQuestData->pSequence(pSeqQuestData);
       return bResult;
     }
 
@@ -882,7 +882,7 @@ bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
 void __fastcall PlayerJoinedGameCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
     /* UnsetQuestState(TheHoradricStaff=0xa, 9=Step0x09) — cross-quest cleanup:
-                         clear staff sub-step */ D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer)->pQuestRecord[pGame->nDifficulty];
+                         clear staff sub-step */ D2BitBufferStrc* pQuestRecord = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer)->pQuestRecord[pGame->nDifficulty];
     D2Common::QuestRecord::UnsetQuestState(pQuestRecord, QUEST_TheHoradricStaff, QUESTSTATE_Step0x09);
 }
 
@@ -890,7 +890,7 @@ void __fastcall PlayerJoinedGameCallback(D2QuestDataStrc * pQuestData, D2QuestAr
 // 1.14d mac: 0022941e
 void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     /* UnsetQuestState(TheHoradricStaff=0xa, 9=Step0x09) — clear staff sub-step on
                          join */ D2Common::QuestRecord::UnsetQuestState(pBitBuffer, QUEST_TheHoradricStaff, QUESTSTATE_Step0x09);
@@ -901,9 +901,9 @@ void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestA
     }
 
     /* GetQuestState(nQuestIdReal=TheSevenTombs, 0=Completed) — if complete, mark
-                         bCompletedPlayerJoined & bail */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Completed);
+                         bCompletedPlayerJoined & bail */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_Completed);
     /* GetQuestState(nQuestIdReal=TheSevenTombs, 0xf=FinishedInPreviousGame) —
-                         same: treat as already done */ if (bQuestState || (bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_FinishedInPreviousGame) , bQuestState != 0)) {
+                         same: treat as already done */ if (bQuestState || (bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_FinishedInPreviousGame) , bQuestState != 0)) {
       pQuestData->pQuestSpecificData.pA2Q6->bCompletedPlayerJoined = 1;
       return;
     }
@@ -935,29 +935,29 @@ void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestA
     return;
 }
 
-// A2Q6 "The Seven Tombs" — InitData: per-game quest init. Allocates the 0x68-byte A2Q6 specific-data block, wires the state-handler table (slot0=Callback_00 gossip, 2=Callback_02, 3=Callback_03, 8=Callback_08 chamber-enter, 0xa=Callback_10 participation, 0xb=Callback_11 main dialogue, 0xd=Callback_13 join, 0xe=Callback_14 staff-cleanup), sets fpStatusFilter/fpActiveFilter/fpSequenceFilter, nQuestIdReal=QUEST_TheSevenTombs, nInitNo=4, the NPC gossip table (Jerhyn 0xc9 / string 0x1ae), zeroes the block, nStateFlag=0. No record reads/writes here.
+// A2Q6 "The Seven Tombs" — InitData: per-game quest init. Allocates the 0x68-byte A2Q6 specific-data block, wires the state-handler table (slot0=Callback_00 gossip, 2=Callback_02, 3=Callback_03, 8=Callback_08 chamber-enter, 0xa=Callback_10 participation, 0xb=Callback_11 main dialogue, 0xd=Callback_13 join, 0xe=Callback_14 staff-cleanup), sets pStatusFilter/pActiveFilter/pSequence, nQuestIdReal=QUEST_TheSevenTombs, nInitNo=4, the NPC gossip table (Jerhyn 0xc9 / string 0x1ae), zeroes the block, nStateFlag=0. No record reads/writes here.
 // 1.14d mac: 002285f4
 void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     memset(&pQuestData->sStateFunctions, 0, sizeof(pQuestData->sStateFunctions));
     ::SGAMEDATA* pGame = pQuestData->pGame;
-    pQuestData->sStateFunctions.fpQuestStateHandler[3] = ChangedLevelCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0] = NpcActivateCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xb] = ScrollMessageCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[10] = PlayerLeavesGameCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[2] = NpcDeactivateCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xd] = PlayerStartedGameCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xe] = PlayerJoinedGameCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[8] = MonsterKilledCallback;
+    pQuestData->sStateFunctions.pCallback[QUESTCALLBACK_CHANGEDLEVEL] = ChangedLevelCallback;
+    pQuestData->sStateFunctions.pCallback[0] = NpcActivateCallback;
+    pQuestData->sStateFunctions.pCallback[0xb] = ScrollMessageCallback;
+    pQuestData->sStateFunctions.pCallback[10] = PlayerLeavesGameCallback;
+    pQuestData->sStateFunctions.pCallback[2] = NpcDeactivateCallback;
+    pQuestData->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERSTARTEDGAME] = PlayerStartedGameCallback;
+    pQuestData->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERJOINEDGAME] = PlayerJoinedGameCallback;
+    pQuestData->sStateFunctions.pCallback[8] = MonsterKilledCallback;
     pQuestData->pNpcMessages = A2Q6::aNpcGossipData;
     pQuestData->bIsActive = '\x01';
     pQuestData->nStateFlag = 0;
     D2QuestDataA2Q6Strc* pQuestSpecificData = D2_NEW_POOL_AT(pGame->pMemoryPool, D2QuestDataA2Q6Strc, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q6.cpp", 0x442);
     pQuestData->pQuestSpecificData.pA2Q6 = pQuestSpecificData;
-    pQuestData->nQuestIdReal = QUEST_TheSevenTombs;
-    pQuestData->fpStatusFilter = StatusFilter;
+    pQuestData->eFilter = QUEST_TheSevenTombs;
+    pQuestData->pStatusFilter = StatusFilter;
     pQuestData->nInitNo = 4;
-    pQuestData->fpActiveFilter = (QUESTACTIVE)ActiveFilter;
-    pQuestData->fpSequenceFilter = SequenceFilter;
+    pQuestData->pActiveFilter = (QUESTACTIVE)ActiveFilter;
+    pQuestData->pSequence = SequenceFilter;
     memset(pQuestSpecificData, 0, sizeof(*pQuestSpecificData));
     pQuestSpecificData->bTombEntered = 0;
     pQuestSpecificData->field_0x2 = 0;
@@ -969,15 +969,15 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
 
 // Q14 (The Seven Tombs / Act2 Q6). Sends packet 0x50 QuestSpecial type 0xd to the operating player's client: the offset (Tal Rasha tomb levelId - 0x42) of the true Horadric-orifice tomb, so the client can mark the correct tomb symbol on the map. Caches the chosen tombLevelId into A2Q6 quest-specific data. No quest-state transition.
 // 1.14d mac: 0022987e
-void __fastcall SendTombLevelInfo(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void __fastcall SendTombLevelInfo(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     D2SCmdQuestDataStrc sPacket;
     memset(&sPacket, 0, sizeof(sPacket));
     D2QuestDataStrc* pSevenTombsData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheSevenTombs);
     sPacket.nPacketId = 'P';
     sPacket.nMessageType = 0xd;
-    D2ClientStrc* pClient = UNIT::SUnit::UnitGetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q6.cpp", 0x45f);
+    SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q6.cpp", 0x45f);
     eD2LevelId eTombLevel = D2Common::DUNGEON::Dungeon::GetHoradricStaffTombLevelId(pGame->pAct[1]);
-    if (eTombLevel == LEVEL_None) {
+    if (eTombLevel == LEVEL_ID_NONE) {
       sPacket.aPayload[0] = 0;
     } else {
       sPacket.aPayload[0] = (short int)eTombLevel - 0x42;
@@ -994,7 +994,7 @@ uint32_t __fastcall GetNextFalseTombPortalClassId(D2QuestDataStrc * pQuestData) 
     static uint32_t gaArkaneThingIdTable[7] = { 0x139, 0x138, 0x134, 0x136, 0x137, 0x135, 0x133 }; D2_STATIC_GUARD(gaArkaneThingIdTable, "D2Game::Quests::QUESTS::A2Q6::GetNextFalseTombPortalClassId::gaArkaneThingIdTable");
 
     eD2LevelId eTombLevel = D2Common::DUNGEON::Dungeon::GetHoradricStaffTombLevelId(pQuestData->pGame->pAct[1]);
-    if (eTombLevel != LEVEL_None) {
+    if (eTombLevel != LEVEL_ID_NONE) {
       D2QuestDataA2Q6Strc* pSpecificData = pQuestData->pQuestSpecificData.pA2Q6;
       int nRealTomb = eTombLevel - LEVEL_TalRashasTomb1;
       if (!pSpecificData->bFalseTombRingInit) {
@@ -1046,21 +1046,21 @@ uint8_t __fastcall TimerCreatePortal(::SGAMEDATA * pGame, D2QuestDataStrc * pQue
     D2ObjectsTxt* pOrificeTxt;
     int32_t nOrificeX;
     int32_t nOrificeY;
-    D2RoomStrc* pNearbyRoom;
-    D2UnitStrc* pUnit;
+    ROOM* pNearbyRoom;
+    ::UNIT* pUnit;
     D2QuestDataA2Q6Strc* pQuestSpecific = pQuestData->pQuestSpecificData.pA2Q6;
     int nObjectsReady = 0;
     if (pQuestSpecific->bPortalCreatePending == 1) {
-      D2UnitStrc* pChamberObject;
+      ::UNIT* pChamberObject;
       if (pQuestSpecific->bChamberObjectPresent) {
         pChamberObject = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_OBJECT, pQuestSpecific->nChamberObjectGUID);
         if (pChamberObject) {
           nObjectsReady = 1;
-          if (UnitGetMode(pChamberObject) == Death) {
+          if (UnitGetMode(pChamberObject) == OBJECT_MODE_NEUTRAL) {
             if (pQuestSpecific->nStateResumeFlag) {
-              D2Common::Units::ChangeAnimMode(pChamberObject, 2);
+              D2Common::Units::ChangeAnimMode(pChamberObject, OBJECT_MODE_OPENED);
             } else {
-              D2Common::Units::ChangeAnimMode(pChamberObject, 1);
+              D2Common::Units::ChangeAnimMode(pChamberObject, OBJECT_MODE_OPERATING);
               pOrificeTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(GetClassIdInline(pChamberObject));
               GAME::Event::SetEvent(pQuestData->pGame, pChamberObject, 1, (pOrificeTxt->FrameCnt[1] >> 8) + pQuestData->pGame->dwGameFrame, 0, 0);
             }
@@ -1074,13 +1074,13 @@ uint8_t __fastcall TimerCreatePortal(::SGAMEDATA * pGame, D2QuestDataStrc * pQue
           nOrificeY = D2Common::Units::GetYPosFromDynamicPathUnit(pChamberObject) + 3;
           pNearbyRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pChamberObject), nOrificeX, nOrificeY);
           if (pNearbyRoom) {
-            pUnit = UNIT::SUnit::CreateUnit(UNIT_OBJECT, 100, nOrificeX, nOrificeY, pGame, pNearbyRoom, 1, 1, 0);
+            pUnit = UNIT::SUnit::CreateUnit(UNIT_OBJECT, 100, nOrificeX, nOrificeY, pGame, pNearbyRoom, 1, OBJECT_MODE_OPERATING, 0);
             if (pUnit) {
               nObjectsReady++;
               if (pQuestSpecific->nStateResumeFlag) {
-                D2Common::Units::ChangeAnimMode(pUnit, 2);
+                D2Common::Units::ChangeAnimMode(pUnit, OBJECT_MODE_OPENED);
               } else {
-                D2Common::Units::ChangeAnimMode(pUnit, 1);
+                D2Common::Units::ChangeAnimMode(pUnit, OBJECT_MODE_OPERATING);
                 D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(D2Common::Units::UnitGetRoom(pChamberObject), 1);
                 D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(pNearbyRoom, 1);
               }
@@ -1100,27 +1100,27 @@ uint8_t __fastcall TimerCreatePortal(::SGAMEDATA * pGame, D2QuestDataStrc * pQue
     return '\x01';
 }
 
-// Q14 helper: scans the victim object's room for any UNIT_WARP and walks the operating player through it (SUnit::TakeStairs). Used by the tomb-stairs operate fn.
+// Q14 helper: scans the victim object's room for any UNIT_ROOMTILE and walks the operating player through it (SUnit::TakeStairs). Used by the tomb-stairs operate fn.
 // 1.14d mac: 00229a13 D2Game::Quests::QUESTS::A2Q6::TakeStairs
 void __fastcall TakeStairs(D2ObjectOperateFnArg * pOperateArg) {
-    D2UnitStrc* pObject;
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pOperateArg->sArg.pVictim);
-    for (pObject = pRoom->pUnitList; pObject; pObject = pObject->pRoomNext) {
-      if (UnitGetType(pObject) == UNIT_WARP) {
-        UNIT::SUnit::TakeStairs(pOperateArg->sArg.pGame, pOperateArg->pAttacker, pObject);
+    ::UNIT* pObject;
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pOperateArg->sArg.hObject);
+    for (pObject = pRoom->pUnitList; pObject; pObject = pObject->ptRoomNext) {
+      if (UnitGetType(pObject) == UNIT_ROOMTILE) {
+        UNIT::SUnit::TakeStairs(pOperateArg->sArg.pGame, pOperateArg->hPlayer, pObject);
       }
     }
 }
 
-// Q14 object OperateFn: stairs/warp into the Tal Rasha tombs. Allows traversal only if The Seven Tombs isn't introduced yet OR the Duriel-area portal has already been created (bPortalCreated), and the warp object is in Walk (open) anim. Calls TakeStairs. No quest-state transition.
+// Q14 object bOperateFunction: stairs/warp into the Tal Rasha tombs. Allows traversal only if The Seven Tombs isn't introduced yet OR the Duriel-area portal has already been created (bPortalCreated), and the warp object is in Walk (open) anim. Calls TakeStairs. No quest-state transition.
 uint32_t __fastcall OperateStairsToTombs(D2ObjectOperateFnArg * pOperateArg) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pOperateArg->sArg.pGame, QUESTINT_TheSevenTombs);
     if (!(!pQuestData || pQuestData->bIsNotIntroduction != '\x01' || pQuestData->pQuestSpecificData.pA2Q6->bPortalCreated)) {
       return 0;
     }
 
-    D2UnitStrc* pVictim = pOperateArg->sArg.pVictim;
-    if (!(pVictim && UnitGetMode(pVictim) == Walk)) {
+    ::UNIT* pVictim = pOperateArg->sArg.hObject;
+    if (!(pVictim && UnitGetMode(pVictim) == OBJECT_MODE_OPENED)) {
       return 0;
     }
 
@@ -1128,7 +1128,7 @@ uint32_t __fastcall OperateStairsToTombs(D2ObjectOperateFnArg * pOperateArg) {
     return 0;
 }
 
-// Q14 object InitFn (InitFuncTombChamberObject): on spawn of a Q14 quest object, records its GUID into A2Q6 data (nChamberObjectGUID) and marks it present (bChamberObjectPresent=1). Sets the object's client visibility/update mode: hidden(2) if quest not introduced or already-portal-created flag set, else visible(0). No quest-record state change.
+// Q14 object bInitFunction (InitFuncTombChamberObject): on spawn of a Q14 quest object, records its GUID into A2Q6 data (nChamberObjectGUID) and marks it present (bChamberObjectPresent=1). Sets the object's client visibility/update mode: hidden(2) if quest not introduced or already-portal-created flag set, else visible(0). No quest-record state change.
 // 1.14d mac: 00229a5b
 void __fastcall InitFuncTombChamberObject(D2ObjectInitFnArg * pInitArg) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pInitArg->pGame, QUESTINT_TheSevenTombs);
@@ -1137,20 +1137,20 @@ void __fastcall InitFuncTombChamberObject(D2ObjectInitFnArg * pInitArg) {
       pA2Q6Data->bChamberObjectPresent = 1;
       pA2Q6Data->nChamberObjectGUID = !pInitArg->pObject ? -1 : UnitGetId(pInitArg->pObject);
       if (!pQuestData->bIsNotIntroduction) {
-        D2Common::Units::ChangeAnimMode(pInitArg->pObject, 2);
+        D2Common::Units::ChangeAnimMode(pInitArg->pObject, OBJECT_MODE_OPENED);
       } else if (pA2Q6Data->bPortalCreated == 1) {
-        D2Common::Units::ChangeAnimMode(pInitArg->pObject, 2);
+        D2Common::Units::ChangeAnimMode(pInitArg->pObject, OBJECT_MODE_OPENED);
       } else if (pA2Q6Data->bPortalCreatePending == 1) {
-        D2Common::Units::ChangeAnimMode(pInitArg->pObject, 2);
+        D2Common::Units::ChangeAnimMode(pInitArg->pObject, OBJECT_MODE_OPENED);
       } else {
-        D2Common::Units::ChangeAnimMode(pInitArg->pObject, 0);
+        D2Common::Units::ChangeAnimMode(pInitArg->pObject, OBJECT_MODE_NEUTRAL);
       }
     } else {
-      D2Common::Units::ChangeAnimMode(pInitArg->pObject, 2);
+      D2Common::Units::ChangeAnimMode(pInitArg->pObject, OBJECT_MODE_OPENED);
     }
 }
 
-// Q14 object InitFn (Objects_InitFn38): records this object's GUID into A2Q6 data and sets bAllPlayersLeft. Update mode = hidden(2) if quest not introduced, else nDurielState. No quest-record state change.
+// Q14 object bInitFunction (Objects_InitFn38): records this object's GUID into A2Q6 data and sets bAllPlayersLeft. Update mode = hidden(2) if quest not introduced, else nDurielState. No quest-record state change.
 // 1.14d mac: 00229ad1
 void __fastcall InitFuncTyraelsDoor(D2ObjectInitFnArg * pInitArg) {
     int nObjectGUID;
@@ -1169,7 +1169,7 @@ void __fastcall InitFuncTyraelsDoor(D2ObjectInitFnArg * pInitArg) {
 
     pA2Q6Data->nTyraelObjectGUID = nObjectGUID;
     if (pQuestData->bIsNotIntroduction == '\0') {
-      D2Common::Units::ChangeAnimMode(pInitArg->pObject, 2);
+      D2Common::Units::ChangeAnimMode(pInitArg->pObject, OBJECT_MODE_OPENED);
       return;
     }
 
@@ -1187,7 +1187,7 @@ BOOL __fastcall IsPortalNotCreated(::SGAMEDATA * pGame) {
     return 0;
 }
 
-// Q14 object InitFn (Objects_InitFn21): orifice/Tal Rasha chamber object init. Records GUID, marks present. If the staff has been used (state byte [3]) but portal not yet created ([0xb]==0), schedules the TimerCreatePortal timer to spawn the portals and marks timer-armed. Sets object hidden(2). No quest-record state change.
+// Q14 object bInitFunction (Objects_InitFn21): orifice/Tal Rasha chamber object init. Records GUID, marks present. If the staff has been used (state byte [3]) but portal not yet created ([0xb]==0), schedules the TimerCreatePortal timer to spawn the portals and marks timer-armed. Sets object hidden(2). No quest-record state change.
 // 1.14d mac: 00229b68
 void __fastcall InitFuncHoradricOrifice(D2ObjectInitFnArg * pInitArg) {
     int nStaffUsedFlag;
@@ -1212,30 +1212,30 @@ void __fastcall InitFuncHoradricOrifice(D2ObjectInitFnArg * pInitArg) {
     } else if (!pQuestSpecificData->bPortalCreated) {
       AddQuestTimer(pQuestData, TimerCreatePortal, 1);
       pQuestSpecificData->bPortalTimerArmed = 1;
-      D2Common::Units::ChangeAnimMode(pInitArg->pObject, 2);
+      D2Common::Units::ChangeAnimMode(pInitArg->pObject, OBJECT_MODE_OPENED);
       return;
     }
 
-    D2Common::Units::ChangeAnimMode(pInitArg->pObject, 2);
+    D2Common::Units::ChangeAnimMode(pInitArg->pObject, OBJECT_MODE_OPENED);
 }
 
 // Q14 per-party-member callback: completes The Horadric Staff quest record for one player if not already complete and the player is in Act II. Sets Completed+JustCompleted and (unless mid-trade) strips the 3 staff component quest items (hsu/vip/msf). Invoked for every party member when the staff is placed in the orifice.
 // 1.14d mac: 00229eb5
-void __fastcall CompleteHoradricStaffOnPartyMember(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+void __fastcall CompleteHoradricStaffOnPartyMember(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bIsTrading = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheHoradricStaff, QUESTSTATE_Completed);
     if (bIsTrading == 1) {
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return;
     }
 
     eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-    eAct neAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
+    eAct neAct = D2Common::Drlg::DrlgGetActNum(eLevel);
     if (neAct != ACT_II) {
       return;
     }
@@ -1254,8 +1254,8 @@ void __fastcall CompleteHoradricStaffOnPartyMember(::SGAMEDATA * pGame, D2UnitSt
     RemoveQuestItemFromPlayer(pGame, pUnit, 0x2066736d);
 }
 
-// A2Q6 Horadric orifice operate fn (OperateFn 25, Tal Rasha's tomb). If the object is closed and the player is not trading: with the assembled Horadric Staff ('hsu ') it sets the interact target and sends 0x58 to open the staff-insert UI, otherwise it plays the "can't do that" sound. Closes the interaction when the object returns to Neutral; the quest record changes in OnStaffUsedInOrifice.
-// Slot from objects.txt OperateFn 25.
+// A2Q6 Horadric orifice operate fn (bOperateFunction 25, Tal Rasha's tomb). If the object is closed and the player is not trading: with the assembled Horadric Staff ('hsu ') it sets the interact target and sends 0x58 to open the staff-insert UI, otherwise it plays the "can't do that" sound. Closes the interaction when the object returns to Neutral; the quest record changes in OnStaffUsedInOrifice.
+// Slot from objects.txt bOperateFunction 25.
 // 1.14d mac: 00229fa9
 BOOL __fastcall OperateFuncUseHoradricOrifice(D2ObjectOperateFnArg * pOperation) {
     uint32_t nOrificeGUID;
@@ -1267,21 +1267,21 @@ BOOL __fastcall OperateFuncUseHoradricOrifice(D2ObjectOperateFnArg * pOperation)
       return 0;
     }
 
-    D2UnitStrc* pVictim = UNIT::SUnit::GetInteractedNpc(pOperation->sArg.pGame, pOperation->pAttacker);
-    D2ClientStrc* pClient = UNIT::SUnit::UnitGetClient(pOperation->pAttacker, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q6.cpp", 0x635);
-    D2UnitStrc* pInteractedNpc = pOperation->sArg.pVictim;
+    ::UNIT* pVictim = UNIT::SUnit::GetInteractedNpc(pOperation->sArg.pGame, pOperation->hPlayer);
+    SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pOperation->hPlayer, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q6.cpp", 0x635);
+    ::UNIT* pInteractedNpc = pOperation->sArg.hObject;
     if (!pInteractedNpc) {
-      eOrificeAnimMode = eD2ObjectAnimMode_ns::Neutral;
+      eOrificeAnimMode = OBJECT_MODE_NEUTRAL;
     } else {
       eOrificeAnimMode = UnitGetMode(pInteractedNpc);
     }
     switch (eOrificeAnimMode) {
-    case eD2ObjectAnimMode_ns::Neutral:
+    case OBJECT_MODE_NEUTRAL:
       break;
-    case Operating:
+    case OBJECT_MODE_OPERATING:
       if (pVictim == pInteractedNpc) {
-        UNIT::SUnit::ClearInteractInfo(pOperation->pAttacker);
-        D2Common::Units::ChangeAnimMode(pOperation->sArg.pVictim, 2);
+        UNIT::SUnit::ClearInteractInfo(pOperation->hPlayer);
+        D2Common::Units::ChangeAnimMode(pOperation->sArg.hObject, OBJECT_MODE_OPENED);
       }
       return 0;
     default:
@@ -1289,27 +1289,27 @@ BOOL __fastcall OperateFuncUseHoradricOrifice(D2ObjectOperateFnArg * pOperation)
     }
 
     int32_t bPlayerTradeBusy;
-    bPlayerTradeBusy = PLAYER::Player::GetPlayerTradeTickOrBusy(pOperation->pAttacker);
+    bPlayerTradeBusy = PLAYER::Player::GetPlayerTradeTickOrBusy(pOperation->hPlayer);
     if (bPlayerTradeBusy == 1) {
       return 1;
     }
 
-    pInteractedNpc = ITEMS::Items::Drop::HasQuestItem(pOperation->sArg.pGame, pOperation->pAttacker, 0x20747368);
+    pInteractedNpc = ITEMS::Items::Drop::HasQuestItem(pOperation->sArg.pGame, pOperation->hPlayer, 0x20747368);
     if (!pInteractedNpc) {
-      UNIT::SUnit::InitUpdateEventAttachEventSound(pOperation->pAttacker, 0x13, pOperation->pAttacker);
+      UNIT::SUnit::InitUpdateEventAttachEventSound(pOperation->hPlayer, 0x13, pOperation->hPlayer);
       return 1;
     }
 
-    pInteractedNpc = pOperation->sArg.pVictim;
+    pInteractedNpc = pOperation->sArg.hObject;
     if (!pInteractedNpc) {
       nOrificeGUID = -1;
     } else {
       nOrificeGUID = UnitGetId(pInteractedNpc);
     }
 
-    UNIT::SUnit::SetInteractInfo(pOperation->pAttacker, UNIT_OBJECT, nOrificeGUID);
-    D2Common::Units::ChangeAnimMode(pOperation->sArg.pVictim, 1);
-    pInteractedNpc = pOperation->sArg.pVictim;
+    UNIT::SUnit::SetInteractInfo(pOperation->hPlayer, UNIT_OBJECT, nOrificeGUID);
+    D2Common::Units::ChangeAnimMode(pOperation->sArg.hObject, OBJECT_MODE_OPERATING);
+    pInteractedNpc = pOperation->sArg.hObject;
     sPacket.nPacketId = 'X';
     uint32_t nUnitGUIDValue;
     if (!pInteractedNpc) {
@@ -1326,7 +1326,7 @@ BOOL __fastcall OperateFuncUseHoradricOrifice(D2ObjectOperateFnArg * pOperation)
 
 // Q14 core event: the Horadric Staff has been placed in the orifice. Completes The Horadric Staff quest record (Completed+JustCompleted) for the acting player and every party member, strips the staff component items, broadcasts event 3 (cinematic/quest log), flags Jerhyn to spawn (bShouldSpawnJerhyn) + bStaffInserted, arms TimerCreatePortal (delay derived from missile 0x152 Range), and toggles HasPortal flags on the chamber rooms. This is the Seven Tombs / Tal Rasha chamber opening trigger.
 // 1.14d mac: 0022a10b
-void __fastcall OnStaffUsedInOrifice(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
+void __fastcall OnStaffUsedInOrifice(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pUnit2) {
     D2MissilesTxt* pMissileTxt;
     int nPosY;
     int nPosX;
@@ -1359,14 +1359,14 @@ void __fastcall OnStaffUsedInOrifice(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
       pA2Q4Data->bPortalTimerArmed = 1;
     }
 
-    D2Common::Units::ChangeAnimMode(pUnit2, 1);
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit2);
-    if (!pRoom) {
+    D2Common::Units::ChangeAnimMode(pUnit2, OBJECT_MODE_OPERATING);
+    ROOM* pRoomObject = D2Common::Units::UnitGetRoom(pUnit2);
+    if (!pRoomObject) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x686);
       exit(-1);
     }
 
-    eD2UnitType eUnitType = UnitGetType(pUnit2);
+    UNIT_TYPE eUnitType = UnitGetType(pUnit2);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nPosY = pUnit2->pPath.pStaticPath->nPosY;
     } else if (pUnit2->pPath.pDynamicPath) {
@@ -1384,8 +1384,8 @@ void __fastcall OnStaffUsedInOrifice(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
       nPosX = 0;
     }
 
-    D2RoomStrc* pPortalRoom = D2Common::Collision::DungeonFindRoomGame(pRoom, nPosX - 0xd, nPosY + 3);
-    D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(pRoom, 0);
+    ROOM* pPortalRoom = D2Common::Collision::DungeonFindRoomGame(pRoomObject, nPosX - 0xd, nPosY + 3);
+    D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(pRoomObject, 0);
     if (!pPortalRoom) {
       return;
     }

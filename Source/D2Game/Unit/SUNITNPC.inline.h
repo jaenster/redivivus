@@ -21,8 +21,8 @@ static D2_FORCEINLINE int32_t GetHirelingNamesAndSizeInline(::SGAMEDATA * pGame,
       return -1;
     }
 
-    *pNameFirst = pHirelingTxt->nNameFirst;
-    *pNameLast = pHirelingTxt->nNameLast;
+    *pNameFirst = pHirelingTxt->wNameFirst;
+    *pNameLast = pHirelingTxt->wNameLast;
     if (pClassId) {
       *pClassId = pHirelingTxt->classId;
     }

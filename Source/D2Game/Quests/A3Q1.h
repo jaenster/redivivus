@@ -21,7 +21,7 @@ struct D2ObjectInitFnArg;
 struct D2ObjectOperateFnArg;
 struct D2QuestArgStrc;
 struct D2QuestDataStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct SGAMEDATA;
 
 namespace D2Game::Quests::QUESTS::A3Q1 {
@@ -40,21 +40,21 @@ void __fastcall InitFuncHratliEnd(struct D2ObjectInitFnArg * pInitArg);
 // InitHratliMapAi — (QUEST_SpokeToHratli helper, not Lam Esen). Stores a DRLG map pointer into the SpokeToHratli quest-specific data and, if Hratli's map-AI is flagged and his unit + map file are valid and not yet transplanted, moves the DRLG preset file onto Hratli's monster map-AI (one-shot via bDrlgMapTaken). No player quest-record state touched.
 void __thiscall InitHratliMapAi(void * pThis, struct D2MapAIStrc * pMapAI);
 // ActiveFilter — Lam Esen's Tome (QUEST_LamEsensTome). Decides whether the quest is "active" for gossip on Alkor (target monstats 0xfe = Alkor). Returns true if: quest in-progress (nStateFlag==1) and the player's record shows the quest NOT Completed and NOT FinishedInPreviousGame; OR the player currently carries Lam Esen's Tome item (code 0x20626262). Read-only.
-bool __fastcall ActiveFilter(struct D2QuestDataStrc * pQuestData, int32_t nTargetClassId, struct D2UnitStrc * pUnit, struct D2BitBufferStrc * pBitBuffer, struct D2UnitStrc * pUnitEx);
+bool __fastcall ActiveFilter(struct D2QuestDataStrc * pQuestData, int32_t nTargetClassId, struct UNIT * pUnit, struct D2BitBufferStrc * pBitBuffer, struct UNIT * pUnitEx);
 // InitObjectMode — Lam Esen's Tome. Sets the render/update mode of the associated object: default mode 2 when a flag byte is clear, otherwise a mode read from the quest data table. No quest-state record access.
 void __fastcall InitObjectMode(struct D2QuestDataStrc * pQuestData, struct D2ObjectInitFnArg * pObjectInitFnArg);
 // PlayerNotifyCompleted — Lam Esen's Tome. Broadcast callback (passed to SetStateAndBroadcast). For the given player, if the quest is Completed/FinishedInPreviousGame AND it has the JustCompleted or CannotCompleteQuestInGame transient flag set, push a quest update (msg 0xf) to that player; otherwise no-op. Read-only on the record.
-BOOL __fastcall PlayerNotifyCompleted(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+BOOL __fastcall PlayerNotifyCompleted(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // PlayerUpdateTomeState — Lam Esen's Tome. Per-player sync callback (run via IteratePlayerOrMonsterUnits). If the player has neither Completed nor RewardAwaits set, and the live quest data nStateFlag is 2 or 3 (tome found / returning), persist QUESTSTATE_Step0x02 into that player's record so the journal/UI reflects in-progress.
-BOOL __fastcall PlayerUpdateTomeState(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+BOOL __fastcall PlayerUpdateTomeState(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // Q18_Callback_00 — Lam Esen's Tome, state-0 gossip handler. Chooses which Alkor gossip line to show: if quest Completed and NOT JustCompleted, bail (already done). If player carries the Tome -> line 3 ("bring it to me"). Else if Completed and player participated -> line 4 (thanks). Else (intro active) -> line indexed by nStateFlag via gdwQ16QuestStateMessages. Emits the line via AddGossipMessageOnMonster. Read-only on record.
 void __fastcall NpcActivateCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
 // CompleteQuestStates — Lam Esen's Tome, per-player completion writer (run via IteratePlayerOrMonsterUnits when Alkor is handed the tome). For each player who is in a room and is in Act III and not already Completed/RewardAwaits, persist the three completion flags JustCompleted + Completed + RewardAwaits into the record, then send full quest info to the unit. This is the actual "quest done" commit.
-BOOL __fastcall CompleteQuestStates(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
-// RewardStatPoints — Lam Esen's Tome reward grant (run via IteratePlayerOrMonsterUnits, after CompleteQuestStates). If the player's record has RewardAwaits set, grant +5 stat points (UNITSTAT_statpts) — Lam Esen's reward — send quest update 0xf, then clear RewardAwaits so the reward is one-time. (NOTE: real-game Lam Esen reward is +5 stat points, matching code; the task's "Golden Bird +20 life" does not apply to this TU.)
-BOOL __fastcall RewardStatPoints(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+BOOL __fastcall CompleteQuestStates(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
+// RewardStatPoints — Lam Esen's Tome reward grant (run via IteratePlayerOrMonsterUnits, after CompleteQuestStates). If the player's record has RewardAwaits set, grant +5 stat points (STATS_STATPTS) — Lam Esen's reward — send quest update 0xf, then clear RewardAwaits so the reward is one-time. (NOTE: real-game Lam Esen reward is +5 stat points, matching code; the task's "Golden Bird +20 life" does not apply to this TU.)
+BOOL __fastcall RewardStatPoints(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // LockCompletingQuest — Lam Esen's Tome (run via IteratePlayerOrMonsterUnits). For any player who is neither Completed nor RewardAwaits at the moment the quest finalizes in this game, persist QUESTSTATE_CannotCompleteQuestInGame so latecomers cannot re-trigger completion/reward in the current game session.
-BOOL __fastcall LockCompletingQuest(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+BOOL __fastcall LockCompletingQuest(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 void __fastcall PlayerLeavesGameCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
 // Q18_Callback_03 — Lam Esen's Tome, state-3 handler (Alkor dialog progression). On gossip index 0x4f during intro with nStateFlag==0, bumps nStateFlag to 1 (quest started). On text-control 0x4b: removes the player from the GUID list and, if nStateFlag==2 and the player record is not yet Completed, broadcasts state 1, sets live state flag to 3 (a3q1.cpp:0x166), and re-syncs every player via PlayerUpdateTomeState. Reads record (Completed); writes only nStateFlag + GUID list.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a3q1.cpp
@@ -62,15 +62,15 @@ void __fastcall ChangedLevelCallback(struct D2QuestDataStrc * pQuestData, struct
 void __fastcall StateHandlerPlayTomeHandInSound(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
 // Q18_Callback_11 — Lam Esen's Tome, NPC-message handler for Alkor (monstats 0xfe). Only runs if record not yet Completed. msg 0x225: accept quest -> set live state 2 (a3q1.cpp:0x1a1), broadcast state 1, sync all players. msg 0x234 (hand in tome): if not Completed and player carries the Tome, remove it, mark bTomePickedUp + install the StateHandlerPlayTomeHandInSound handler; then if bCanComplete run the completion pipeline over all players (CompleteQuestStates -> RewardStatPoints -> LockCompletingQuest), broadcast state 0xd (JustCompleted), add player to GUID list; if JustCompleted now set, advance to live state 5 and fire the sequence filter to unlock the next quest. The quest's terminal/commit path.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a3q1.cpp
-void __fastcall ScrollMessageCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
+void __fastcall ScrollMessageCallback(struct D2QuestDataStrc * pQuestInfo, struct D2QuestArgStrc * pQuestArgs);
 // Q18_Callback_04 — Lam Esen's Tome, state-4 handler ("tome acquired"). On the tome being picked up during an active (non-intro) quest: debug-print "tome acquired", broadcast state 2, set live state flag to 4 (a3q1.cpp:0x26c), and add the picking player to the quest GUID sub-list. No player quest-record bits touched.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a3q1.cpp
 void __fastcall ItemPickedUpCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
 // Q18_Callback_05 — Lam Esen's Tome, state-5 handler (counterpart to _04). Removes the player from the quest GUID sub-list (e.g. tome dropped/left) and, if active, sets live state flag back to 3 (a3q1.cpp:0x281) and broadcasts state 1. No record-bit writes.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a3q1.cpp
 void __fastcall ItemDroppedCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
-// A3Q1 Lam Esen's Tome operate fn (OperateFn 28). When the source unit is dead/absent and the attacker has not completed the quest, drops the tome (item code 0x20626262) via RewardItemToDrop, installs the gossip/NPC handlers (Q18_Callback_00/_11), advances the state flag to 3 and broadcasts state 1. If already completed it only plays a sound.
-// Slot from objects.txt OperateFn 28.
+// A3Q1 Lam Esen's Tome operate fn (bOperateFunction 28). When the source unit is dead/absent and the attacker has not completed the quest, drops the tome (item code 0x20626262) via RewardItemToDrop, installs the gossip/NPC handlers (Q18_Callback_00/_11), advances the state flag to 3 and broadcasts state 1. If already completed it only plays a sound.
+// Slot from objects.txt bOperateFunction 28.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a3q1.cpp
 BOOL __fastcall OperateFuncActivateLamEsensTome(struct D2ObjectOperateFnArg * pOperation);
 // Q18_Callback_09 — Lam Esen's Tome, state-9 handler. Decrements a pending-update counter (nViperAmuletUpdateFlag, reused field) and, when it reaches 0 during an active quest with bSunDarkened set and live state < 4, marks initialized and broadcasts state 8. No quest-record bits. (Field names inherited from a sibling quest struct; here they gate a deferred object-update.)
@@ -82,9 +82,9 @@ void __fastcall PlayerStartedGameCallback(struct D2QuestDataStrc * pQuestData, s
 // SequenceFilter — Lam Esen's Tome quest-chain link. Once this quest is fully complete (live nStateFlag==5, or not in intro), looks up the next quest (nSequenceQuestId = QUEST_BladeOfTheOldReligion) and invokes its sequence filter, propagating quest unlock down the chain. Halts via Fog ErrorManager if the next filter pointer is bad. No quest-record bits.
 bool __fastcall SequenceFilter(struct D2QuestDataStrc * pQuestData);
 // CheckPlayerHasTome — Lam Esen's Tome, per-party-member predicate (called by ExecuteFunctionForEveryPartyMember from StatusFilter). If this party member carries the Tome item (0x20626262), set the shared bTaintedSunStartedFailed flag (reused as "someone in party has the tome") in the Lam Esen quest data. Read-only on quest record.
-void __fastcall CheckPlayerHasTome(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+void __fastcall CheckPlayerHasTome(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // StatusFilter — Lam Esen's Tome, journal/log status resolver. Computes the quest log icon/state byte (*nUnknown) for a player: 0 if Act III not yet reachable (QUEST_AbleGoToAct3 not Completed) or not started; if Completed -> 0xb, +2 if JustCompleted; 2 if the player or any party member holds the Tome; during an active quest -> 1 (in progress), or 8/9 when the special condition is met, or 0xc/1 in the late stage based on act. Reads the record extensively (AbleGoToAct3, LamEsensTome Completed/JustCompleted); no writes.
-bool __fastcall StatusFilter(struct D2QuestDataStrc * pQuestData, struct D2UnitStrc * pUnit, struct D2BitBufferStrc * pBitBuffer, struct D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode);
+bool __fastcall StatusFilter(struct D2QuestDataStrc * pQuestData, struct UNIT * pUnit, struct D2BitBufferStrc * pBitBuffer, struct D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode);
 // InitData — Lam Esen's Tome constructor. Zeroes the state-handler table, wires NPC gossip table, sets nQuestIdReal=QUEST_LamEsensTome, nInitNo=4, the status/active/sequence filters, nSequenceQuestId=QUEST_BladeOfTheOldReligion, allocates the 0xA0 quest-specific struct, and registers the state-handler callbacks (idx 0,3,4,5,9,0xb,0xd,0xe,10 -> Q18_Callback_*). Defaults bCanComplete=true. No quest-record access.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a3q1.cpp
 void __fastcall InitData(struct D2QuestDataStrc * pQuestData);

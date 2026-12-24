@@ -85,7 +85,7 @@
         "D2CharStatsTxt",
         "D2InventoryStrc",
         "D2MonStats2Txt",
-        "D2UnitStrc",
+        "UNIT",
         "int16_t",
         "int32_t",
         "uint32_t",
@@ -137,8 +137,8 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
-        "eD2UnitType",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -208,8 +208,8 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
-        "eD2UnitType",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "7f773e57",
@@ -277,7 +277,7 @@
         "D2MonModeTxt",
         "D2ObjTypeTxt",
         "D2PlrTypeModeTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -343,8 +343,8 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
-        "eD2UnitType",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],

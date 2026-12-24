@@ -48,10 +48,10 @@
       ],
       "usedTypes": [
         "D2DrlgRoomCoordsStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SeedStrc",
         "D2SkillArgStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eCollisionFlags",
         "uint32_t",
         "uint64_t"
@@ -96,7 +96,7 @@
         "DenOfEvilSpecific"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "eD2LevelId"
       ],
       "dh": "3808f30c"
@@ -128,8 +128,8 @@
         "PrecacheMonsterAllModes"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "int32_t"
       ],
       "dh": "05d0b62e"
@@ -155,9 +155,9 @@
         "SetTargetY"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2UnitStrc",
-        "eD2UnitType"
+        "ROOM",
+        "UNIT",
+        "UNIT_TYPE"
       ],
       "dh": "402c0db7"
     },
@@ -182,8 +182,8 @@
         "PrecacheMonsterAllModes"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "eD2LevelId",
         "int32_t"
       ],
@@ -213,8 +213,8 @@
         "SetTargetY"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "int32_t"
       ],
       "dh": "8f635dfa"
@@ -256,8 +256,8 @@
         "SetTargetX"
       ],
       "usedTypes": [
-        "D2UnitStrc",
-        "eD2UnitType",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "39c0b25c",
@@ -289,8 +289,8 @@
         "SetTargetX"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "eD2Skills",
         "int32_t"
       ],
@@ -316,8 +316,8 @@
         "CastAttack"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "int32_t"
       ],
       "dh": "eb4bb039"
@@ -358,10 +358,10 @@
         "SetTargetX"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillArgStrc",
-        "D2UnitStrc",
-        "eD2UnitType",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "27fc8f00",
@@ -417,7 +417,7 @@
       ],
       "usedTypes": [
         "D2SkillArgStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "9bdb7546",
       "paramStorage": [
@@ -449,10 +449,10 @@
         "SetTargetY"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillArgStrc",
-        "D2UnitStrc",
-        "eD2UnitType",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "7a887af6",
@@ -485,10 +485,10 @@
         "SetTargetX"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillArgStrc",
-        "D2UnitStrc",
-        "eD2UnitType",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "d999a864",
@@ -518,7 +518,7 @@
       ],
       "usedTypes": [
         "D2SkillArgStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "6788f125",
       "paramStorage": [
@@ -545,7 +545,7 @@
       ],
       "usedTypes": [
         "D2SkillArgStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "bfc77dca",
       "paramStorage": [
@@ -573,8 +573,8 @@
         "CastAttack"
       ],
       "usedTypes": [
-        "D2UnitStrc",
-        "eD2UnitType",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "c8e511f6",
@@ -603,8 +603,8 @@
         "CastAttack"
       ],
       "usedTypes": [
-        "D2UnitStrc",
-        "eD2UnitType",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "0b50b6d4",
@@ -633,8 +633,8 @@
         "CastAttack"
       ],
       "usedTypes": [
-        "D2UnitStrc",
-        "eD2UnitType",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "7291dfff",
@@ -663,7 +663,7 @@
       ],
       "usedTypes": [
         "D2SkillArgStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "c96577f0",
       "paramStorage": [
@@ -687,7 +687,7 @@
         "StoreUnitGuidForQuestTracking"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "e1218de4",
       "paramStorage": [
@@ -717,9 +717,9 @@
         "CastAttack"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2UnitStrc",
-        "eD2UnitType",
+        "ROOM",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "7e03214e"
@@ -789,7 +789,7 @@
         "GetDenOfEvilLightIntensity"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "eD2LevelId"
       ],
       "dh": "f5f20e07",
@@ -831,7 +831,7 @@
         "DenOfEvilSpecific"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "eD2LevelId",
         "int32_t"
       ],
@@ -877,8 +877,8 @@
         "CreateMissileAtSkillTarget"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "eD2LevelId"
       ],
       "dh": "731f71a5",
@@ -955,9 +955,9 @@
         "CheckWorldstoneShake"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2UnitStrc",
-        "eD2UnitType",
+        "ROOM",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "a1d7ea19",
@@ -989,7 +989,7 @@
         "D2WinFontDrawText"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "WCHAR",
         "int32_t"
       ],
@@ -1022,7 +1022,7 @@
       ],
       "usedTypes": [
         "D2DrlgRoomCoordsStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SeedStrc",
         "eCollisionFlags",
         "eD2CollisionUnitSize",
@@ -1065,8 +1065,8 @@
       ],
       "usedTypes": [
         "D2MonStats2Txt",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "POINT",
         "eCollisionFlags",
         "int32_t",
@@ -1108,7 +1108,7 @@
       "usedTypes": [
         "D2LevelsTxt",
         "D2MonStatsTxt",
-        "D2RoomStrc",
+        "ROOM",
         "D2SeedStrc",
         "eD2LevelId",
         "uint32_t"
@@ -1137,10 +1137,10 @@
         "DrlgRoomGetAdjacentRoomsList"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2RoomStrc *",
-        "D2UnitStrc",
-        "D2UnitStrc *",
+        "ROOM",
+        "ROOM *",
+        "UNIT",
+        "UNIT *",
         "fnRoomUnitScanCallback",
         "int32_t",
         "uint32_t"
@@ -1181,8 +1181,8 @@
         "GetCollisionDistance"
       ],
       "usedTypes": [
-        "D2UnitStrc",
-        "D2UnitStrc *",
+        "UNIT",
+        "UNIT *",
         "int32_t"
       ],
       "dh": "e6f4a550",
@@ -1222,10 +1222,10 @@
         "UnitGetModuloFromSeed"
       ],
       "usedTypes": [
-        "D2UnitStrc",
-        "D2UnitStrc *",
+        "UNIT",
+        "UNIT *",
         "eD2PlayerAnimMode",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -1263,8 +1263,8 @@
         "RegisterActiveUnitInSlot"
       ],
       "usedTypes": [
-        "D2UnitStrc",
-        "D2UnitStrc *"
+        "UNIT",
+        "UNIT *"
       ],
       "dh": "3a51ba45",
       "paramStorage": [
@@ -1288,8 +1288,8 @@
         "UnregisterActiveUnitFromSlot"
       ],
       "usedTypes": [
-        "D2UnitStrc",
-        "D2UnitStrc *"
+        "UNIT",
+        "UNIT *"
       ],
       "dh": "d694bfea",
       "paramStorage": [
@@ -1314,8 +1314,8 @@
         "GetCollisionDistance"
       ],
       "usedTypes": [
-        "D2UnitStrc",
-        "D2UnitStrc *",
+        "UNIT",
+        "UNIT *",
         "int32_t"
       ],
       "dh": "4e2ee65f",
@@ -1349,7 +1349,7 @@
       "usedTypes": [
         "D2DynamicPathStrc",
         "D2ServerMessageHandleStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint8_t"
       ],
@@ -1396,11 +1396,11 @@
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2ServerMessageHandleStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eCollisionFlags",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -1451,8 +1451,8 @@
         "D2DynamicPathStrc",
         "D2SeedStrc",
         "D2ServerMessageHandleStrc",
-        "D2UnitStrc",
-        "eD2UnitType",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -1496,7 +1496,7 @@
       "usedTypes": [
         "D2DynamicPathStrc",
         "D2ServerMessageHandleStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint8_t"
       ],
@@ -1542,8 +1542,8 @@
       ],
       "usedTypes": [
         "D2ServerMessageHandleStrc",
-        "D2UnitStrc",
-        "eD2UnitType"
+        "UNIT",
+        "UNIT_TYPE"
       ],
       "dh": "794f155d",
       "paramStorage": [
@@ -1571,8 +1571,8 @@
       ],
       "usedTypes": [
         "D2ServerMessageHandleStrc",
-        "D2UnitStrc",
-        "eD2UnitType"
+        "UNIT",
+        "UNIT_TYPE"
       ],
       "dh": "b6c47e35",
       "paramStorage": [
@@ -1597,7 +1597,7 @@
         "GetMonsterAi"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "e4204570",
@@ -1628,8 +1628,8 @@
         "GetYPos"
       ],
       "usedTypes": [
-        "D2UnitStrc",
-        "eD2UnitType",
+        "UNIT",
+        "UNIT_TYPE",
         "uint32_t"
       ],
       "dh": "ac2bb279",
@@ -1665,7 +1665,7 @@
       "usedTypes": [
         "D2DynamicPathStrc",
         "D2SeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -1694,7 +1694,7 @@
       ],
       "usedTypes": [
         "D2SeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "18c45e43",
@@ -1736,8 +1736,8 @@
       ],
       "usedTypes": [
         "D2SeedStrc",
-        "D2UnitStrc",
-        "eD2UnitType",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "ffab7051",
@@ -1769,7 +1769,7 @@
       ],
       "usedTypes": [
         "D2SeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2PlayerAnimMode",
         "int32_t"
       ],
@@ -1809,7 +1809,7 @@
         "sSendMonsterMoveToUnitMessage"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2MonsterAnimMode",
         "int32_t",
         "uint32_t"
@@ -1852,7 +1852,7 @@
         "sSendMonsterMoveToRandomNearbyPosMessage"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -1898,10 +1898,10 @@
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "eCollisionFlags",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -1942,8 +1942,8 @@
       ],
       "usedTypes": [
         "D2SeedStrc",
-        "D2UnitStrc",
-        "eD2UnitType",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "c91ad6f6",
@@ -1976,7 +1976,7 @@
       ],
       "usedTypes": [
         "D2SeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2PlayerAnimMode",
         "int32_t",
         "uint32_t"
@@ -2037,7 +2037,7 @@
         "sSpawnWorldstoneChipDebris"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "06b0f3be",
@@ -2088,8 +2088,8 @@
         "GetStateTransformGfx"
       ],
       "usedTypes": [
-        "D2UnitStrc",
-        "eD2UnitType",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "aca61ae2",
@@ -2116,8 +2116,8 @@
         "GetStateTransformGfx"
       ],
       "usedTypes": [
-        "D2UnitStrc",
-        "eD2UnitType",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "99f875ff",
@@ -2144,8 +2144,8 @@
         "GetStateTransformGfx"
       ],
       "usedTypes": [
-        "D2UnitStrc",
-        "eD2UnitType",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "7b4300b9",

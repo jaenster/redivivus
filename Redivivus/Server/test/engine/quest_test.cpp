@@ -51,7 +51,7 @@ TEST_CASE("quests: Drognan's gossip moves The Tainted Sun to state 2") {
     D2QuestArgStrc sArg;
     memset(&sArg, 0, sizeof(sArg));
     sArg.pGame = pGame;
-    sArg.nEvent = 0xb;
+    sArg.eCallback = 0xb;
     sArg.sQuestArgs.sNpcGossip.nNpcClassId = 0xb1;
     sArg.sQuestArgs.sNpcGossip.nMessageIndex = 0x15c;
     Quests::A2Q3::ScrollMessageCallback(pQuestData, &sArg);

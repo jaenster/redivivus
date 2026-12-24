@@ -123,7 +123,7 @@
       "usedTypes": [
         "D2UnitDataPlayerArenaStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -159,7 +159,7 @@
       ],
       "usedTypes": [
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -254,7 +254,7 @@
         "D2ArenaTxt",
         "D2UnitDataPlayerArenaStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2ArenaFlags",
         "int32_t"
@@ -270,11 +270,11 @@
           "Stack[0x8]:4"
         ],
         [
-          "pUnit2",
+          "pDestUnit",
           "EAX:4"
         ],
         [
-          "nScoreType",
+          "eScore",
           "EBX:4"
         ],
         [
@@ -307,10 +307,10 @@
         "D2ArenaTxt",
         "D2UnitDataPlayerArenaStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2ArenaFlags",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "58881158",
@@ -348,7 +348,7 @@
       ],
       "usedTypes": [
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -407,7 +407,7 @@
       ],
       "usedTypes": [
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "b259b01b",
@@ -437,10 +437,10 @@
         "SendScoreUpdate"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2UnitDataPlayerArenaStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "0ad306fe",
@@ -475,9 +475,9 @@
         "sUpdatePlayerKillCount"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -516,8 +516,8 @@
         "sBroadcastKillToPlayers"
       ],
       "usedTypes": [
-        "D2ClientStrc",
-        "D2UnitStrc",
+        "SCLIENT",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "bfcc3cca",
@@ -549,8 +549,8 @@
         "sUpdatePlayerKillCount"
       ],
       "usedTypes": [
-        "D2ClientStrc",
-        "D2UnitStrc",
+        "SCLIENT",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "743ae118",

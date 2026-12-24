@@ -100,7 +100,7 @@
         "MonStatsGetBaseId"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "1b69f1db",
@@ -574,7 +574,7 @@
         "GetLocaleString"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "uint16_t"
       ],
       "dh": "60170909",
@@ -605,7 +605,7 @@
         "GetLocaleString"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "WCHAR"
       ],
       "dh": "db13a7ce",
@@ -632,7 +632,7 @@
         "GetLocaleString"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "WCHAR",
         "uint32_t"
       ],
@@ -660,7 +660,7 @@
         "GetLocaleString"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "WCHAR",
         "uint32_t"
       ],
@@ -688,7 +688,7 @@
         "GetLocaleString"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "WCHAR",
         "uint32_t"
       ],

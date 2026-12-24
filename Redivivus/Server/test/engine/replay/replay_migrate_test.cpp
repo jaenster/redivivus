@@ -16,6 +16,7 @@
 #include <stdint.h>
 #include <string.h>
 
+#include <algorithm>
 #include <string>
 #include <vector>
 
@@ -260,6 +261,43 @@ TEST_CASE("replay: a schema description round-trips, and every old schema this t
     std::string sError;
     CHECK_FALSE(Replay::LogSchemaDesc(h, &d, &sError));
     CHECK(sError.find("0123456789abcdef") != std::string::npos);
+}
+
+TEST_CASE("replay: an old log's records are found under the names they have now") {
+    const Replay::SchemaDesc tNow = Replay::Describe(Replay::GeneratedSchema(), true);
+    uint32_t n = 0;
+    const Replay::HistoricalSchema * p = Replay::HistoricalSchemas(&n);
+    REQUIRE(n > 0);
+    for (uint32_t i = 0; i < n; i++) {
+        Replay::LogHeader h;
+        h.nSchemaHash = p[i].nHash;
+        Replay::SchemaDesc d;
+        std::string sError;
+        REQUIRE_MESSAGE(Replay::LogSchemaDesc(h, &d, &sError), sError);
+        for (const Replay::DescRecord & r : d.aRecords) {
+            if (r.sName != "ROOM" && r.sName != "D2RoomCollisionGridStrc") {
+                continue;
+            }
+            INFO(r.sName);
+            CHECK(std::count_if(r.aFields.begin(), r.aFields.end(), [](const Replay::DescField & f) { return f.sName == "tCoords"; }) == 1);
+        }
+        // The size was a POINT: its two numbers stand where they stood.
+        const int nCoords = d.FindRecord("D2DrlgCoordsStrc");
+        REQUIRE(nCoords >= 0);
+        const std::vector<Replay::DescField> & aCoords = d.aRecords[nCoords].aFields;
+        REQUIRE(aCoords.size() == 3);
+        CHECK(aCoords[1].sName == "nSizeTileX");
+        CHECK(aCoords[1].nOffset == 8);
+        CHECK(aCoords[1].nElemSize == 4);
+        CHECK(aCoords[2].sName == "nSizeTileY");
+        CHECK(aCoords[2].nOffset == 12);
+        CHECK(aCoords[2].nElemSize == 4);
+        for (const char * szName : {"ROOM", "UNIT", "SGAMEDATA"}) {
+            INFO(szName);
+            CHECK(std::count_if(d.aRecords.begin(), d.aRecords.end(), [&](const Replay::DescRecord & r) { return r.sName == szName; }) == 1);
+            CHECK(std::count_if(tNow.aRecords.begin(), tNow.aRecords.end(), [&](const Replay::DescRecord & r) { return r.sName == szName; }) == 1);
+        }
+    }
 }
 
 TEST_CASE("replay: a log of a drifted schema migrates by name and compares clean, the added field left out") {

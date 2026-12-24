@@ -65,7 +65,7 @@ TEST_CASE("quests: A1Q4 Akara starts the quest, deciphers the scroll and rewards
     REQUIRE(GiveItem(tPlayer, kScrollOfInifuss) != nullptr);
     A1Q4::ScrollMessageCallback(pQuest, &t70);
     CHECK_FALSE(HasItem(tPlayer, kScrollOfInifuss));
-    D2UnitStrc * pBkd = D2Game::ITEMS::Items::Drop::HasQuestItem(tPlayer.pGame, tPlayer.pUnit, kDecipheredScroll);
+    UNIT * pBkd = D2Game::ITEMS::Items::Drop::HasQuestItem(tPlayer.pGame, tPlayer.pUnit, kDecipheredScroll);
     REQUIRE(pBkd != nullptr);
     CHECK(Block(pQuest)->sSub.nScrollItemGUID == (int32_t)UnitGetId(pBkd));
     CHECK(Block(pQuest)->sSub.bScrollDecipheredTalkPending == 1);
@@ -109,7 +109,7 @@ TEST_CASE("quests: A1Q4 Akara starts the quest, deciphers the scroll and rewards
     CHECK(Has(pRecord, QUEST_TheSearchForCain, QUESTSTATE_Completed));
     CHECK_FALSE(Has(pRecord, QUEST_TheSearchForCain, QUESTSTATE_RewardAwaits));
     CHECK(Q::HasPlayerParticipated(pQuest, UnitGetId(tPlayer.pUnit)));
-    D2UnitStrc * pRing = D2Game::ITEMS::Items::Drop::HasQuestItem(tPlayer.pGame, tPlayer.pUnit, kRing);
+    UNIT * pRing = D2Game::ITEMS::Items::Drop::HasQuestItem(tPlayer.pGame, tPlayer.pUnit, kRing);
     REQUIRE(pRing != nullptr);
     CHECK(D2Common::ITEMS::Items::GetItemQuality(pRing) == QUALITY_MAGIC);
     CHECK(D2Common::ITEMS::Items::GetItemDataItemLevel(pRing) == 7);
@@ -431,7 +431,7 @@ TEST_CASE("quests: A1Q4 dropping the last scroll puts the quest back to the ston
     D2QuestDataStrc * pQuest = Quest(tPlayer.pGame, QUESTINT_TheSearchForCain);
     D2BitBufferStrc * pRecord = Record(tPlayer);
     D2QuestDataA1Q4Strc * pBlock = Block(pQuest);
-    D2UnitStrc * pScroll = GiveItem(tPlayer, kScrollOfInifuss);
+    UNIT * pScroll = GiveItem(tPlayer, kScrollOfInifuss);
     REQUIRE(pScroll != nullptr);
     ScopedUnit tTree(tPlayer, 30);  // Inifuss (objects.txt 30)
     REQUIRE(tTree.Get() != nullptr);
@@ -451,13 +451,13 @@ TEST_CASE("quests: A1Q4 dropping the last scroll puts the quest back to the ston
     pBlock->sSub.bTreeObjectSaved = 1;
     pBlock->sSub.nTreeObjectGUID = (int32_t)tTree.Guid();
     pBlock->sSub.nStonesUnitGUID = 1;
-    D2Common::Units::ChangeAnimMode(tTree.Get(), 1);
+    D2Common::Units::ChangeAnimMode(tTree.Get(), OBJECT_MODE_OPERATING);
     A1Q4::PlayerDroppedWithQuestItemCallback(pQuest, &tArg);
     CHECK(pBlock->sSub.nRewardRetryCount == 0);
     CHECK(pQuest->nStateFlag == 3);
     CHECK(pQuest->nStateFlagPrev == 1);
     CHECK(pBlock->sSub.nStonesUnitGUID == 0);
-    CHECK(tTree.Get()->eAnimMode.eObjectMode == 0);
+    CHECK(tTree.Get()->eAnimMode.eObjectMode == OBJECT_MODE_NEUTRAL);
     CHECK(Has(pRecord, QUEST_TheSearchForCain, QUESTSTATE_Step0x03));
 
     // CallbackUnknown1 (event 6) without the tree: state 3, prev 1, stones GUID cleared.

@@ -4,22 +4,23 @@
 #include "Source/Storm/Source/SCMD.h"
 #include "Source/Storm/Source/SMem.h"
 #include "Source/Storm/Storm.globals.h"
+#include "Source/Storm/Source/SErr.h"
 #include "Source/D2Headers/d2_platform.h"
 static_assert(sizeof(void*) != 4 || sizeof(CMDDEF) == 0x40, "SMemAlloc(sizeof(CMDDEF)): the 32-bit layout must be the 0x40 bytes 1.14d allocates");
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
 
-template<> TSLink<CMDDEF> * TSLink<CMDDEF>::NextLink(intptr_t nLinkOffset) {
+template<> TSLink<CMDDEF> * TSLink<CMDDEF>::NextLink(intptr_t linkoffset) {
     intptr_t uOffset = this->m_next;
     if (uOffset < 0) {
       return (TSLink<CMDDEF>*)~uOffset;
     }
-    if (nLinkOffset < 0) {
-      nLinkOffset = (intptr_t)this - this->m_prevlink->m_next;
+    if (linkoffset < 0) {
+      linkoffset = (intptr_t)this - this->m_prevlink->m_next;
     }
 
-    return (TSLink<CMDDEF>*)(uOffset + nLinkOffset);
+    return (TSLink<CMDDEF>*)(uOffset + linkoffset);
 }
 
 template<> TSLink<CMDDEF> * TSList<CMDDEF, TSGetLink<CMDDEF>>::Link(CMDDEF * ptr) {
@@ -31,7 +32,7 @@ template<> TSLink<CMDDEF> * TSList<CMDDEF, TSGetLink<CMDDEF>>::Link(CMDDEF * ptr
     return (TSLink<CMDDEF>*)ptr;
 }
 
-template<> __attribute__((noinline)) inline void TSList<CMDDEF, TSGetLink<CMDDEF>>::LinkNode(CMDDEF * ptr, uint32_t nLinkType, CMDDEF * pExisting) {
+template<> __attribute__((noinline)) inline void TSList<CMDDEF, TSGetLink<CMDDEF>>::LinkNode(CMDDEF * ptr, uint32_t linktype, CMDDEF * existingptr) {
     CMDDEF* pPrevLink = ptr;
     if (!ptr) {
       pPrevLink = (CMDDEF*)&this->m_terminator;
@@ -46,26 +47,26 @@ template<> __attribute__((noinline)) inline void TSList<CMDDEF, TSGetLink<CMDDEF
       pPrevLink->pPrev = 0;
       pPrevLink->pNext = 0;
     }
-    if (!pExisting) {
-      pExisting = (CMDDEF*)&this->m_terminator;
+    if (!existingptr) {
+      existingptr = (CMDDEF*)&this->m_terminator;
     }
 
-    switch (nLinkType) {
+    switch (linktype) {
       case 1:
         {
-          pPrevLink->pPrev = pExisting;
-          pPrevLink->pNext = pExisting->pNext;
-          *(CMDDEF**)D2_StormNextLink(pExisting, this->m_linkoffset) = (CMDDEF*)pPrevLink;
-          pExisting->pNext = ptr;
+          pPrevLink->pPrev = existingptr;
+          pPrevLink->pNext = existingptr->pNext;
+          *(CMDDEF**)D2_StormNextLink(existingptr, this->m_linkoffset) = (CMDDEF*)pPrevLink;
+          existingptr->pNext = ptr;
           return;
         }
       default:
         {
-          pPrevNode = pExisting->pPrev;
+          pPrevNode = existingptr->pPrev;
           pPrevLink->pPrev = pPrevNode;
           pPrevLink->pNext = pPrevNode->pNext;
           pPrevNode->pNext = ptr;
-          pExisting->pPrev = pPrevLink;
+          existingptr->pPrev = pPrevLink;
           return;
         }
     }
@@ -128,8 +129,8 @@ template<> __attribute__((noinline)) inline void TSList<CMDDEF, TSGetLink<CMDDEF
 
 template void TSList<CMDDEF, TSGetLink<CMDDEF>>::Destructor();
 
-template<> CMDDEF * TSList<CMDDEF, TSGetLink<CMDDEF>>::NewNode(uint32_t nLinkType, uint32_t nExtraBytes, uint32_t dwFlags) {
-    CMDDEF* pNewNodeNew = (CMDDEF*)Storm::Source::SMem::SMemAlloc(nExtraBytes + (uint32_t)sizeof(CMDDEF), gszTypeNameCMDDEF, -2, dwFlags | 8);
+template<> CMDDEF * TSList<CMDDEF, TSGetLink<CMDDEF>>::NewNode(uint32_t location, uint32_t extrabytes, uint32_t flags) {
+    CMDDEF* pNewNodeNew = (CMDDEF*)Storm::Source::SMem::SMemAlloc(extrabytes + (uint32_t)sizeof(CMDDEF), gszTypeNameCMDDEF, SERR_LINECODE_OBJECT, flags | SMEM_FLAG_ZEROMEMORY);
     CMDDEF* pNewNode;
     if (pNewNodeNew) {
       pNewNodeNew->pPrev = 0;
@@ -138,8 +139,8 @@ template<> CMDDEF * TSList<CMDDEF, TSGetLink<CMDDEF>>::NewNode(uint32_t nLinkTyp
     } else {
       pNewNode = 0;
     }
-    if (nLinkType) {
-      this->LinkNode(pNewNode, nLinkType, nullptr);
+    if (location) {
+      this->LinkNode(pNewNode, location, nullptr);
     }
 
     return pNewNode;
@@ -164,7 +165,7 @@ template<> void TSList<CMDDEF, TSGetLink<CMDDEF>>::Clear() {
         pObject->pNext = nullptr;
       }
 
-      Storm::Source::SMem::SMemFree(pObject, gszTypeNameCMDDEF, -2, 0);
+      Storm::Source::SMem::SMemFree(pObject, gszTypeNameCMDDEF, SERR_LINECODE_OBJECT, 0);
     }
 }
 
@@ -182,6 +183,6 @@ template<> CMDDEF * TSList<CMDDEF, TSGetLink<CMDDEF>>::DeleteNode(CMDDEF * ptr) 
       ptr->pNext = 0;
     }
 
-    Storm::Source::SMem::SMemFree(ptr, gszTypeNameCMDDEF, -2, 0);
+    Storm::Source::SMem::SMemFree(ptr, gszTypeNameCMDDEF, SERR_LINECODE_OBJECT, 0);
     return pNextDef;
 }

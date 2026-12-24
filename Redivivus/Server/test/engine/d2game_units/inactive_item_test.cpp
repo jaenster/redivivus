@@ -17,10 +17,10 @@ using namespace d2game_units;
 
 namespace units_inactive_item {
 
-std::vector<D2UnitStrc *> ItemsInRoom(D2RoomStrc * pRoom, int nClass) {
-    std::vector<D2UnitStrc *> t;
-    for (D2UnitStrc * p = pRoom->pUnitList; p; p = p->pRoomNext) {
-        if ((int)p->eUnitType == UNIT_ITEM && p->nClassId == nClass) {
+std::vector<UNIT *> ItemsInRoom(ROOM * pRoom, int nClass) {
+    std::vector<UNIT *> t;
+    for (UNIT * p = pRoom->pUnitList; p; p = p->ptRoomNext) {
+        if ((int)p->eType == UNIT_ITEM && p->nClassId == nClass) {
             t.push_back(p);
         }
     }
@@ -45,34 +45,34 @@ TEST_CASE("units: a ground item saved with its room comes back with its class, q
     memcpy(&nTag, "lsd", 3);
     const int32_t nClass = D2Common::DATATBLS::ItemTbls::ItemsConvertItemCodeToItemClassId(nTag);
     REQUIRE(nClass >= 0);
-    D2UnitStrc * pItem = D2Game::ITEMS::Items::Drop::CreateFromTemplate(nullptr, nClass, pWorld->pGame, 0, QUALITY_SUPERIOR, FALSE, FALSE, 20, 1, 0x2468, 0x1357);
+    UNIT * pItem = D2Game::ITEMS::Items::Drop::CreateFromTemplate(nullptr, nClass, pWorld->pGame, 0, QUALITY_SUPERIOR, FALSE, FALSE, 20, 1, 0x2468, 0x1357);
     REQUIRE(pItem != nullptr);
-    const uint16_t wVersion = pItem->pUnitData.pUnitDataItem->wItemVersion;
+    const uint16_t wVersion = pItem->uTypeData.pUnitDataItem->wItemVersion;
     D2Game::ITEMS::Items::Drop::DropItem(pWorld->pGame, nullptr, pItem, pWorld->pRoom, pWorld->nX + 2, pWorld->nY + 2);
-    D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(pItem);
+    ROOM * pRoom = D2Common::Units::UnitGetRoom(pItem);
     REQUIRE(pRoom != nullptr);
     const uint32_t nSeed = (uint32_t)pItem->nInitSeed;
-    const int32_t nLevel = pItem->pUnitData.pUnitDataItem->nItemLevel;
+    const int32_t nLevel = pItem->uTypeData.pUnitDataItem->nItemLevel;
     // DropItem stores the despawn frame the same way, and must leave the version alone.
-    CHECK(pItem->pUnitData.pUnitDataItem->wItemVersion == wVersion);
-    CHECK(pItem->pUnitData.pUnitDataItem->nActionStamp >= (int)pWorld->pGame->dwGameFrame + 15000);
+    CHECK(pItem->uTypeData.pUnitDataItem->wItemVersion == wVersion);
+    CHECK(pItem->uTypeData.pUnitDataItem->nActionStamp >= (int)pWorld->pGame->dwGameFrame + 15000);
     const size_t nBefore = ItemsInRoom(pRoom, nClass).size();
 
     D2Game::UNIT::SUnitInactive::SaveOrFreeUnit(pWorld->pGame, pItem);
     CHECK(ItemsInRoom(pRoom, nClass).size() == nBefore - 1);
 
     D2Game::UNIT::SUnitInactive::RoomInit(pWorld->pGame, pRoom);
-    std::vector<D2UnitStrc *> tAfter = ItemsInRoom(pRoom, nClass);
+    std::vector<UNIT *> tAfter = ItemsInRoom(pRoom, nClass);
     REQUIRE(tAfter.size() == nBefore);
-    D2UnitStrc * pBack = nullptr;
-    for (D2UnitStrc * p : tAfter) {
-        if ((uint32_t)p->nInitSeed == nSeed && p->pUnitData.pUnitDataItem->nItemLevel == nLevel &&
+    UNIT * pBack = nullptr;
+    for (UNIT * p : tAfter) {
+        if ((uint32_t)p->nInitSeed == nSeed && p->uTypeData.pUnitDataItem->nItemLevel == nLevel &&
             D2Common::ITEMS::Items::GetItemQuality(p) == QUALITY_SUPERIOR) {
             pBack = p;
         }
     }
     REQUIRE(pBack != nullptr);
-    CHECK(pBack->pUnitData.pUnitDataItem->wItemVersion == wVersion);
+    CHECK(pBack->uTypeData.pUnitDataItem->wItemVersion == wVersion);
     // A dropped item keeps a despawn frame: never in the past, and at least 15000 frames ahead.
-    CHECK(pBack->pUnitData.pUnitDataItem->nActionStamp >= (int)pWorld->pGame->dwGameFrame + 15000);
+    CHECK(pBack->uTypeData.pUnitDataItem->nActionStamp >= (int)pWorld->pGame->dwGameFrame + 15000);
 }

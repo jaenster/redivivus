@@ -30,7 +30,7 @@
           "CL:1"
         ],
         [
-          "pCur",
+          "pSrc",
           "EDX:4"
         ],
         [
@@ -145,11 +145,11 @@
       "dh": "2aa22978",
       "paramStorage": [
         [
-          "pDstFrame",
+          "pComp8",
           "ECX:4"
         ],
         [
-          "pSrcFrame",
+          "pComp24",
           "EDX:4"
         ],
         [

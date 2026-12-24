@@ -12,7 +12,7 @@ namespace {
 
 namespace AI = D2Game::Monster::AI;
 
-typedef int32_t(__fastcall * MoveFn)(::SGAMEDATA *, D2UnitStrc *, D2UnitStrc *, int32_t, int32_t, int32_t, int32_t);
+typedef int32_t(__fastcall * MoveFn)(::SGAMEDATA *, UNIT *, UNIT *, int32_t, int32_t, int32_t, int32_t);
 
 struct Mover {
     const char * szName;
@@ -27,10 +27,10 @@ const Mover kMovers[2] = {
 };
 
 // monstats.txt row 0, skeleton1, owned by the player as AssignMinionOwner owns a summon.
-D2UnitStrc * OwnedMonster(Field & f, int dx, int dy, uint32_t nSeed) {
-    D2UnitStrc * p = f.Spawn(0, dx, dy, nSeed);
+UNIT * OwnedMonster(Field & f, int dx, int dy, uint32_t nSeed) {
+    UNIT * p = f.Spawn(0, dx, dy, nSeed);
     if (p) {
-        D2Game::Ai::AiGeneral::AssignMinionOwner(f.Game(), p, (int32_t)f.Player()->nUnitGUID, UNIT_PLAYER, 0, 0);
+        D2Game::Ai::AiGeneral::AssignMinionOwner(f.Game(), p, (int32_t)f.Player()->dwId, UNIT_PLAYER, 0, 0);
     }
     return p;
 }
@@ -44,7 +44,7 @@ TEST_CASE("ai2 follow: the teleport behaviour puts the follower in its owner's r
         UnitScope tScope;
         Field f(1, "ai2fol1");
         REQUIRE(f.Ok());
-        D2UnitStrc * pMon = OwnedMonster(f, 9, 4, 0x2c01);
+        UNIT * pMon = OwnedMonster(f, 9, 4, 0x2c01);
         REQUIRE(pMon != nullptr);
         REQUIRE(D2Game::Ai::AiGeneral::GetOwnerUnit(pMon) == f.Player());
         pMon->eUnitFlagsEx &= ~UNITFLAGEX_TELEPORTED;
@@ -71,7 +71,7 @@ TEST_CASE("ai2 follow: each walking behaviour starts a move and reports it, an u
                 UnitScope tScope;
                 Field f(1, "ai2fol2");
                 REQUIRE(f.Ok());
-                D2UnitStrc * pMon = OwnedMonster(f, 6, 3, 0x2c10 + (uint32_t)(nAction * 2 + bRun));
+                UNIT * pMon = OwnedMonster(f, 6, 3, 0x2c10 + (uint32_t)(nAction * 2 + bRun));
                 REQUIRE(pMon != nullptr);
                 const POINT tBefore = Coords(pMon);
                 const int32_t n = t.pfn(f.Game(), f.Player(), pMon, nAction, bRun, bRun ? 60 : 0, 4);
@@ -92,7 +92,7 @@ TEST_CASE("ai2 follow: each walking behaviour starts a move and reports it, an u
                 CHECK((V(pMon->eUnitFlagsEx) & UNITFLAGEX_TELEPORTED) == 0);
                 f.Run(20);
                 // A started walk goes toward the owner, never further than the free spot it took.
-                D2UnitStrc * p = FindMonster(pMon->nUnitGUID);
+                UNIT * p = FindMonster(pMon->dwId);
                 REQUIRE(p != nullptr);
                 const POINT tAfter = Coords(p);
                 const POINT tOwner = Coords(f.Player());
@@ -114,31 +114,31 @@ TEST_CASE("ai2 follow: the hireable think follows a far owner and fights beside 
         UnitScope tScope;
         Field f(1, "ai2fol3");
         REQUIRE(f.Ok());
-        D2UnitStrc * pMon = OwnedMonster(f, nDx, 0, 0x2c30 + (uint32_t)nDx);
+        UNIT * pMon = OwnedMonster(f, nDx, 0, 0x2c30 + (uint32_t)nDx);
         if (!pMon) {
             continue;
         }
-        const uint32_t nGuid = pMon->nUnitGUID;
+        const uint32_t nGuid = pMon->dwId;
         D2AiGeneralStrc * pAi = AiOf(pMon);
         REQUIRE(pAi != nullptr);
         AI::AttachCorrectAiFuncToMonster(f.Game(), pMon, pAi, 4);
-        REQUIRE(V(pAi->fpFunction) == &AI::ThinkHireable);
+        REQUIRE(V(pAi->pfnAi) == &AI::ThinkHireable);
         // A hostile monster beside the owner for it to fight.
-        D2UnitStrc * pFoe = f.Spawn(0, -3, 2, 0x2c40 + (uint32_t)nDx);
+        UNIT * pFoe = f.Spawn(0, -3, 2, 0x2c40 + (uint32_t)nDx);
         const int nStart = Distance(pMon, f.Player());
         int nClosest = nStart;
         for (int i = 0; i < 150; i++) {
             f.Run(1);
-            D2UnitStrc * p = FindMonster(nGuid);
+            UNIT * p = FindMonster(nGuid);
             REQUIRE(p != nullptr);
             const int d = Distance(p, f.Player());
             nClosest = d < nClosest ? d : nClosest;
-            if (pFoe && FindMonster(pFoe->nUnitGUID)) {
+            if (pFoe && FindMonster(pFoe->dwId)) {
                 MakeSturdy(pFoe);
             }
         }
         // It keeps its think (the owner is a player) and closes on a far owner.
-        CHECK(V(pAi->fpFunction) == &AI::ThinkHireable);
+        CHECK(V(pAi->pfnAi) == &AI::ThinkHireable);
         if (nStart > 24) {
             CHECK(nClosest < nStart);
         }
@@ -150,16 +150,16 @@ TEST_CASE("ai2 follow: the hireable think without a player owner hands over to t
     UnitScope tScope;
     Field f(1, "ai2fol4");
     REQUIRE(f.Ok());
-    D2UnitStrc * pMon = f.Spawn(0, 4, 0, 0x2c50);
+    UNIT * pMon = f.Spawn(0, 4, 0, 0x2c50);
     REQUIRE(pMon != nullptr);
     D2AiGeneralStrc * pAi = AiOf(pMon);
     AI::AttachCorrectAiFuncToMonster(f.Game(), pMon, pAi, 4);
-    REQUIRE(V(pAi->fpFunction) == &AI::ThinkHireable);
+    REQUIRE(V(pAi->pfnAi) == &AI::ThinkHireable);
     // ThinkHireable with no owner: special state 6 (5 only for the rogue scout), whose think is
     // ThinkSpecialHireNoOwner in arrSpecialStateAiList.
     f.Run(40);
     CHECK(V(pAi->nFunctionId) == 6);
-    CHECK(V(pAi->fpFunction) == &AI::ThinkSpecialHireNoOwner);
+    CHECK(V(pAi->pfnAi) == &AI::ThinkSpecialHireNoOwner);
 }
 
 TEST_CASE("ai2 follow: over many seeds the walking behaviours take their rarer arms soundly") {
@@ -178,7 +178,7 @@ TEST_CASE("ai2 follow: over many seeds the walking behaviours take their rarer a
                 CAPTURE(t.szName);
                 CAPTURE(nAction);
                 CAPTURE(nSeed);
-                D2UnitStrc * pMon = OwnedMonster(f, 7 + (int)(nSeed % 3), (int)(nSeed % 5) - 2, 0x2c60 + nSeed * 7);
+                UNIT * pMon = OwnedMonster(f, 7 + (int)(nSeed % 3), (int)(nSeed % 5) - 2, 0x2c60 + nSeed * 7);
                 if (!pMon) {
                     continue;
                 }

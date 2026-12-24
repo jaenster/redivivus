@@ -237,7 +237,7 @@ void (__fastcall* g_pfnAllocTxtLevels)(D2PoolManagerStrc*) =
 void __fastcall D2PATCH_TXT_AllocTxt_levels(D2PoolManagerStrc* pMemory) {
     g_pfnAllocTxtLevels(pMemory);
 
-    const int nRows = D2Common::DATATBLS::MonsterTbls::sgtDataTable.nTxtLevelsSize;
+    const int nRows = D2Common::DATATBLS::MonsterTbls::sgtDataTables.nTxtLevelsSize;
     // The MPQs are opened only outside server mode and -direct; d2data.mpq being
     // open says that load ran.
     const bool bPatchMissing = D2Win::Src::D2WinArchive::MPQ_d2data &&

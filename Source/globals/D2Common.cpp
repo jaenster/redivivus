@@ -4057,13 +4057,13 @@ namespace D2Common::DATATBLS::MonsterTbls {
 // Initialized data (arrays, structs, tables)
 // =============================================================================
 
-D2DataTableTxtStrc sgtDataTable = {}; D2_GLOBAL_GUARD(sgtDataTable, "D2Common::DATATBLS::MonsterTbls::sgtDataTable");
+D2DataTableTxtStrc sgtDataTables = {}; D2_GLOBAL_GUARD(sgtDataTables, "D2Common::DATATBLS::MonsterTbls::sgtDataTables");
 
 // =============================================================================
 // Initialized scalars
 // =============================================================================
 
-unsigned int gnMonItemPercentTxtRecordCount = {}; D2_GLOBAL_GUARD(gnMonItemPercentTxtRecordCount, "D2Common::DATATBLS::MonsterTbls::gnMonItemPercentTxtRecordCount");
+D2MonItemPercentTableStrc sgtMonItemPercentDataTblDesc = {}; D2_GLOBAL_GUARD(sgtMonItemPercentDataTblDesc, "D2Common::DATATBLS::MonsterTbls::sgtMonItemPercentDataTblDesc");
 
 } // namespace D2Common::DATATBLS::MonsterTbls
 
@@ -4090,7 +4090,6 @@ namespace D2Common::DATATBLS::TokTbls {
 // Initialized scalars
 // =============================================================================
 
-unsigned int nTxtMonModeSize = {}; D2_GLOBAL_GUARD(nTxtMonModeSize, "D2Common::DATATBLS::TokTbls::nTxtMonModeSize");
 
 } // namespace D2Common::DATATBLS::TokTbls
 

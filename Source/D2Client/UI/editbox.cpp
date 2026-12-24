@@ -146,7 +146,7 @@
 
 #ifndef RECON_FPTD_fpUIWidgetCharFilter
 #define RECON_FPTD_fpUIWidgetCharFilter
-typedef int (__fastcall *fpUIWidgetCharFilter)(::UIWidget * pWidget, D2UIMouseMsgStrc * pMsg);
+typedef int (__fastcall *fpUIWidgetCharFilter)(::UIWidget * pWidget, PARAMS * pMsg);
 #endif
 #ifndef RECON_FPTD_fpEditBoxOnEnter
 #define RECON_FPTD_fpEditBoxOnEnter
@@ -327,16 +327,16 @@ int __thiscall GetRepeatDelta(::EditBoxImplementation * pThis) {
     return 0;
 }
 
-int __thiscall OnMouseDown(::EditBoxImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnMouseDown(::EditBoxImplementation * pThis, PARAMS * pMsg) {
     pThis->bHasFocus = 1;
     return 0;
 }
 
-int __thiscall OnMouseWheel(::EditBoxImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnMouseWheel(::EditBoxImplementation * pThis, PARAMS * pMsg) {
     return 0;
 }
 
-int __thiscall OnMouseUp(::EditBoxImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnMouseUp(::EditBoxImplementation * pThis, PARAMS * pMsg) {
     if (pThis->bHasFocus) {
       pThis->nBlinkTick = 0;
       pThis->bHasFocus = 0;
@@ -345,7 +345,7 @@ int __thiscall OnMouseUp(::EditBoxImplementation * pThis, D2UIMouseMsgStrc * pMs
     return 0;
 }
 
-int __thiscall OnChar(::EditBoxImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnChar(::EditBoxImplementation * pThis, PARAMS * pMsg) {
     uint32_t nLimit;
     D2TextLineStrc* pMemoryToFree;
     int32_t nWideLen;
@@ -355,18 +355,18 @@ int __thiscall OnChar(::EditBoxImplementation * pThis, D2UIMouseMsgStrc * pMsg) 
     int nLineCount;
     uint32_t nInsertPos;
     D2TextLineStrc* pNextWordWrapNode;
-    if (!pThis->bAllowKeyRepeat && pMsg->uLParam.nLParam & 0x40000000U) {
+    if (!pThis->bAllowKeyRepeat && pMsg->lparam.nLParam & 0x40000000U) {
       return 1;
     }
-    if (pMsg->nWParam > 0x7f) {
-      pMsg->bHandled = 1;
-      pMsg->dwResult = 0;
+    if (pMsg->wparam > 0x7f) {
+      pMsg->useresult = 1;
+      pMsg->result = 0;
       Storm::SMsgBreakHandlerChain(pMsg);
       return 1;
     }
 
     uint8_t nCharCode;
-    nCharCode = (uint8_t)pMsg->nWParam;
+    nCharCode = (uint8_t)pMsg->wparam;
     if (pThis->pfnCharFilter) {
       bIsValidChar = pThis->pfnCharFilter((::UIWidget*)pThis, pMsg);
       apply_char:
@@ -386,7 +386,7 @@ int __thiscall OnChar(::EditBoxImplementation * pThis, D2UIMouseMsgStrc * pMsg) 
           pThis->nCursorPos--;
         }
 
-        pMsg->dwResult = 0;
+        pMsg->result = 0;
         goto consume_char;
       }
       if (nCharCode == 0x2e) {
@@ -402,7 +402,7 @@ int __thiscall OnChar(::EditBoxImplementation * pThis, D2UIMouseMsgStrc * pMsg) 
           }
         }
 
-        pMsg->dwResult = 0;
+        pMsg->result = 0;
         goto consume_char;
       }
       if (bIsValidChar) {
@@ -489,22 +489,22 @@ int __thiscall OnChar(::EditBoxImplementation * pThis, D2UIMouseMsgStrc * pMsg) 
       pThis->pfnOnEnter();
     }
 
-    pMsg->dwResult = 0;
+    pMsg->result = 0;
     consume_char:
-    pMsg->bHandled = 1;
+    pMsg->useresult = 1;
     Storm::SMsgBreakHandlerChain(pMsg);
     return 1;
 }
 
-int __thiscall OnMouseMove(::EditBoxImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnMouseMove(::EditBoxImplementation * pThis, PARAMS * pMsg) {
     return 0;
 }
 
-int __thiscall OnUpArrow(::EditBoxImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnUpArrow(::EditBoxImplementation * pThis, PARAMS * pMsg) {
     return 0;
 }
 
-int __thiscall OnDownArrow(::EditBoxImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnDownArrow(::EditBoxImplementation * pThis, PARAMS * pMsg) {
     return 0;
 }
 
@@ -520,7 +520,7 @@ void __thiscall SetKeyRepeat(::EditBoxImplementation * pThis, BOOL bAllow) {
     pThis->bAllowKeyRepeat = bAllow;
 }
 
-int __thiscall OnRightArrow(::EditBoxImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnRightArrow(::EditBoxImplementation * pThis, PARAMS * pMsg) {
     if (pThis->nCursorPos < pThis->nTextLength) {
       pThis->nCursorPos++;
     }
@@ -528,7 +528,7 @@ int __thiscall OnRightArrow(::EditBoxImplementation * pThis, D2UIMouseMsgStrc * 
     return 1;
 }
 
-int __thiscall OnLeftArrow(::EditBoxImplementation * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnLeftArrow(::EditBoxImplementation * pThis, PARAMS * pMsg) {
     if (pThis->nCursorPos > 0) {
       pThis->nCursorPos--;
     }
@@ -568,22 +568,22 @@ void __thiscall Destructor(::EditBoxWrapper * pThis) {
     return pThis;
 }
 
-int __thiscall OnMouseWheel(::EditBoxWrapper * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnMouseWheel(::EditBoxWrapper * pThis, PARAMS * pMsg) {
     int nResult = pThis->pImplementation->pVtable->OnMouseWheel(pThis->pImplementation, pMsg);
     return nResult;
 }
 
-int __thiscall OnMouseDown(::EditBoxWrapper * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnMouseDown(::EditBoxWrapper * pThis, PARAMS * pMsg) {
     int nResult = pThis->pImplementation->pVtable->OnMouseDown(pThis->pImplementation, pMsg);
     return nResult;
 }
 
-int __thiscall OnMouseUp(::EditBoxWrapper * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnMouseUp(::EditBoxWrapper * pThis, PARAMS * pMsg) {
     int nResult = pThis->pImplementation->pVtable->OnMouseUp(pThis->pImplementation, pMsg);
     return nResult;
 }
 
-int __thiscall OnMouseMove(::EditBoxWrapper * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnMouseMove(::EditBoxWrapper * pThis, PARAMS * pMsg) {
     int nResult = pThis->pImplementation->pVtable->OnMouseMove(pThis->pImplementation, pMsg);
     return nResult;
 }
@@ -592,27 +592,27 @@ void __thiscall Draw(::EditBoxWrapper * pThis) {
     pThis->pImplementation->pVtable->Draw(pThis->pImplementation);
 }
 
-int __thiscall OnChar(::EditBoxWrapper * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnChar(::EditBoxWrapper * pThis, PARAMS * pMsg) {
     int nResult = pThis->pImplementation->pVtable->OnChar(pThis->pImplementation, pMsg);
     return nResult;
 }
 
-int __thiscall OnDownArrow(::EditBoxWrapper * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnDownArrow(::EditBoxWrapper * pThis, PARAMS * pMsg) {
     int nResult = pThis->pImplementation->pVtable->OnDownArrow(pThis->pImplementation, pMsg);
     return nResult;
 }
 
-int __thiscall OnUpArrow(::EditBoxWrapper * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnUpArrow(::EditBoxWrapper * pThis, PARAMS * pMsg) {
     int nResult = pThis->pImplementation->pVtable->OnUpArrow(pThis->pImplementation, pMsg);
     return nResult;
 }
 
-int __thiscall OnRightArrow(::EditBoxWrapper * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnRightArrow(::EditBoxWrapper * pThis, PARAMS * pMsg) {
     int nResult = pThis->pImplementation->pVtable->OnRightArrow(pThis->pImplementation, pMsg);
     return nResult;
 }
 
-int __thiscall OnLeftArrow(::EditBoxWrapper * pThis, D2UIMouseMsgStrc * pMsg) {
+int __thiscall OnLeftArrow(::EditBoxWrapper * pThis, PARAMS * pMsg) {
     int nResult = pThis->pImplementation->pVtable->OnLeftArrow(pThis->pImplementation, pMsg);
     return nResult;
 }

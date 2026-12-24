@@ -40,17 +40,17 @@ void ClearTerrorsEnd(D2BitBufferStrc * pRecord) {
     }
 }
 
-D2ObjectOperateFnArg Operate(::SGAMEDATA * pGame, D2UnitStrc * pVictim, D2UnitStrc * pAttacker, int nClass) {
+D2ObjectOperateFnArg Operate(::SGAMEDATA * pGame, UNIT * pVictim, UNIT * pAttacker, int nClass) {
     D2ObjectOperateFnArg t;
     memset(&t, 0, sizeof(t));
     t.sArg.pGame = pGame;
-    t.sArg.pVictim = pVictim;
-    t.pAttacker = pAttacker;
+    t.sArg.hObject = pVictim;
+    t.hPlayer = pAttacker;
     t.nObjectClassId = nClass;
     return t;
 }
 
-D2ObjectInitFnArg Init(::SGAMEDATA * pGame, D2UnitStrc * pObject) {
+D2ObjectInitFnArg Init(::SGAMEDATA * pGame, UNIT * pObject) {
     D2ObjectInitFnArg t;
     memset(&t, 0, sizeof(t));
     t.pGame = pGame;
@@ -84,17 +84,17 @@ TEST_CASE("quests: A4Q2 InitData wires the Terror's End slot") {
     A4Q2::InitData(&tQuest);
     CHECK(tQuest.bIsActive == 1);
     CHECK(tQuest.nStateFlag == 0);
-    CHECK(tQuest.nQuestIdReal == QUEST_TerrorsEnd);
+    CHECK(tQuest.eFilter == QUEST_TerrorsEnd);
     CHECK(tQuest.nInitNo == 4);
-    CHECK(tQuest.fpActiveFilter == A4Q2::ActiveFilter);
-    CHECK(tQuest.fpSequenceFilter == A4Q2::SequenceFilter);
-    CHECK(tQuest.sStateFunctions.fpQuestStateHandler[0] == A4Q2::NpcActivateCallback);
-    CHECK(tQuest.sStateFunctions.fpQuestStateHandler[2] == A4Q2::NpcDeactivateCallback);
-    CHECK(tQuest.sStateFunctions.fpQuestStateHandler[3] == A4Q2::ChangedLevelCallback);
-    CHECK(tQuest.sStateFunctions.fpQuestStateHandler[8] == A4Q2::KillHandlerCallback);
-    CHECK(tQuest.sStateFunctions.fpQuestStateHandler[0xb] == A4Q2::ScrollMessageCallback);
-    CHECK(tQuest.sStateFunctions.fpQuestStateHandler[0xd] == A4Q2::PlayerStartedGameCallback);
-    CHECK(tQuest.sStateFunctions.fpQuestStateHandler[0xe] == A4Q2::PlayerJoinedGameCallback);
+    CHECK(tQuest.pActiveFilter == A4Q2::ActiveFilter);
+    CHECK(tQuest.pSequence == A4Q2::SequenceFilter);
+    CHECK(tQuest.sStateFunctions.pCallback[0] == A4Q2::NpcActivateCallback);
+    CHECK(tQuest.sStateFunctions.pCallback[2] == A4Q2::NpcDeactivateCallback);
+    CHECK(tQuest.sStateFunctions.pCallback[QUESTCALLBACK_CHANGEDLEVEL] == A4Q2::ChangedLevelCallback);
+    CHECK(tQuest.sStateFunctions.pCallback[8] == A4Q2::KillHandlerCallback);
+    CHECK(tQuest.sStateFunctions.pCallback[0xb] == A4Q2::ScrollMessageCallback);
+    CHECK(tQuest.sStateFunctions.pCallback[QUESTCALLBACK_PLAYERSTARTEDGAME] == A4Q2::PlayerStartedGameCallback);
+    CHECK(tQuest.sStateFunctions.pCallback[QUESTCALLBACK_PLAYERJOINEDGAME] == A4Q2::PlayerJoinedGameCallback);
     REQUIRE(tQuest.pQuestSpecificData.pA4Q2 != nullptr);
     CHECK(tQuest.pQuestSpecificData.pA4Q2->nSealBossKillCount == 0);
     CHECK(GossipStrings(&tQuest, 0, kTyrael) == std::vector<int>{0x2a9});
@@ -110,7 +110,7 @@ TEST_CASE("quests: A4Q2 Tyrael's and Cain's messages set the Terror's End steps 
     D2QuestDataStrc * pQuest = Quest(pGame, QUESTINT_TerrorsEnd);
     D2QuestDataA4Q2Strc * pBlock = pQuest->pQuestSpecificData.pA4Q2;
     D2BitBufferStrc * pRecord = tPlayer.Record();
-    D2UnitStrc * pTyrael = SpawnNear(pGame, tPlayer.pUnit, kTyrael);
+    UNIT * pTyrael = SpawnNear(pGame, tPlayer.pUnit, kTyrael);
     REQUIRE(pTyrael != nullptr);
     ClearTerrorsEnd(pRecord);
     pQuest->nStateFlag = 1;
@@ -146,7 +146,7 @@ TEST_CASE("quests: A4Q2 Tyrael's and Cain's messages set the Terror's End steps 
     CHECK(pBlock->bPortalSpawned == 1);
     CHECK(pBlock->bExpansionPortalCheck == 0);
     REQUIRE(tUnits.AddedOfClass(UNIT_OBJECT, kLastPortal).size() == 1);
-    D2UnitStrc * pPortal = tUnits.AddedOfClass(UNIT_OBJECT, kLastPortal)[0];
+    UNIT * pPortal = tUnits.AddedOfClass(UNIT_OBJECT, kLastPortal)[0];
     CHECK((pPortal->eUnitFlags & (UNITFLAG_ISRESURRECT | UNITFLAG_ISINIT)) == (UNITFLAG_ISRESURRECT | UNITFLAG_ISINIT));
     // A second 20000: the portal exists, no second one.
     A4Q2::ScrollMessageCallback(pQuest, &t20000);
@@ -188,13 +188,13 @@ TEST_CASE("quests: A4Q2 gossip follows the stage and the expansion follow-up ste
     ::SGAMEDATA * pGame = tPlayer.pGame;
     D2QuestDataStrc * pQuest = Quest(pGame, QUESTINT_TerrorsEnd);
     D2BitBufferStrc * pRecord = tPlayer.Record();
-    D2UnitStrc * pTyrael = SpawnNear(pGame, tPlayer.pUnit, kTyrael);
-    D2UnitStrc * pCain = SpawnNear(pGame, tPlayer.pUnit, kCain, -3, 3);
+    UNIT * pTyrael = SpawnNear(pGame, tPlayer.pUnit, kTyrael);
+    UNIT * pCain = SpawnNear(pGame, tPlayer.pUnit, kCain, -3, 3);
     REQUIRE(pTyrael != nullptr);
     REQUIRE(pCain != nullptr);
     ClearTerrorsEnd(pRecord);
     pQuest->bIsNotIntroduction = 1;
-    auto Says = [&](D2UnitStrc * pNpc) { return Gossip(A4Q2::NpcActivateCallback, pQuest, pGame, tPlayer.pUnit, pNpc); };
+    auto Says = [&](UNIT * pNpc) { return Gossip(A4Q2::NpcActivateCallback, pQuest, pGame, tPlayer.pUnit, pNpc); };
 
     // gdwQ14QuestStateMessages {-1,0,1,-1,-1}: state 1 -> row 0 (0x2a9), state 2 -> row 1 (Tyrael
     // 0x2ab, Cain 0x2aa), state 3 and state 0 silent.
@@ -360,18 +360,18 @@ TEST_CASE("quests: A4Q2 the seals and three seal bosses start Diablo's spawn tim
     D2QuestDataStrc * pQuest = Quest(pGame, QUESTINT_TerrorsEnd);
     D2QuestDataA4Q2Strc * pBlock = pQuest->pQuestSpecificData.pA4Q2;
     memset(pBlock, 0, sizeof(*pBlock));
-    D2UnitStrc * pBoss = SpawnNear(pGame, tPlayer.pUnit, kCain);
+    UNIT * pBoss = SpawnNear(pGame, tPlayer.pUnit, kCain);
     REQUIRE(pBoss != nullptr);
 
     // OperateFuncDiabloSealActivateKillChaos for each seal object 392..396 (mode 0 -> 1): the seal's
     // flag; four seals and no boss kills do not start anything.
     for (int i = 0; i < 5; i++) {
-        D2UnitStrc * pSeal = ObjectNear(pGame, tPlayer.pUnit, kSeal1 + i, 2 + i, -3);
+        UNIT * pSeal = ObjectNear(pGame, tPlayer.pUnit, kSeal1 + i, 2 + i, -3);
         REQUIRE(pSeal != nullptr);
-        CHECK(UnitGetMode(pSeal) == 0);
+        CHECK(UnitGetMode(pSeal) == OBJECT_MODE_NEUTRAL);
         D2ObjectOperateFnArg tOp = Operate(pGame, pSeal, tPlayer.pUnit, kSeal1 + i);
         CHECK(A4Q2::OperateFuncDiabloSealActivateKillChaos(&tOp) == 0);
-        CHECK(UnitGetMode(pSeal) == 1);
+        CHECK(UnitGetMode(pSeal) == OBJECT_MODE_OPERATING);
         CHECK(pBlock->abSealActivated[i] == 1);
         // An operated seal (mode 1) is not operated again.
         pBlock->abSealActivated[i] = 0;
@@ -414,7 +414,7 @@ TEST_CASE("quests: A4Q2 the seals and three seal bosses start Diablo's spawn tim
     pBlock->bAllSealsActivated = 0;
     pBlock->bDiabloSpawnStarted = 0;
     pBlock->nSealBossKillCount = 3;
-    D2UnitStrc * pSeal = ObjectNear(pGame, tPlayer.pUnit, kSeal1 + 4, -3, -3);
+    UNIT * pSeal = ObjectNear(pGame, tPlayer.pUnit, kSeal1 + 4, -3, -3);
     REQUIRE(pSeal != nullptr);
     D2ObjectOperateFnArg tOp = Operate(pGame, pSeal, tPlayer.pUnit, kSeal1 + 4);
     A4Q2::OperateFuncDiabloSealActivateKillChaos(&tOp);
@@ -425,7 +425,7 @@ TEST_CASE("quests: A4Q2 the seals and three seal bosses start Diablo's spawn tim
 
     // InitFuncDiabloStartPoint: records the start point object; with all seals and 3 kills it starts
     // the spawn when it has not started; once Diablo spawned it does nothing.
-    D2UnitStrc * pStart = ObjectNear(pGame, tPlayer.pUnit, kSeal1, -4, 2);
+    UNIT * pStart = ObjectNear(pGame, tPlayer.pUnit, kSeal1, -4, 2);
     REQUIRE(pStart != nullptr);
     D2ObjectInitFnArg tInit = Init(pGame, pStart);
     pBlock->bAllSealsActivated = 0;
@@ -470,7 +470,7 @@ TEST_CASE("quests: A4Q2 the seals and three seal bosses start Diablo's spawn tim
     CHECK(pBlock->bWaitingForDiabloSpawn == 0);
     CHECK(pBlock->bDiabloSpawnStarted == 0);
     CHECK(pBlock->bDiabloSpawned == 1);
-    const std::vector<D2UnitStrc *> aDiablo = tUnits.AddedOfClass(UNIT_MONSTER, kDiablo);
+    const std::vector<UNIT *> aDiablo = tUnits.AddedOfClass(UNIT_MONSTER, kDiablo);
     REQUIRE(aDiablo.size() == 1);
     CHECK((aDiablo[0]->eUnitFlags & (UNITFLAG_ISRESURRECT | UNITFLAG_ISINIT)) == (UNITFLAG_ISRESURRECT | UNITFLAG_ISINIT));
     // O40: with a start point GUID that names no object the timer keeps polling.
@@ -499,7 +499,7 @@ TEST_CASE("quests: A4Q2 Diablo's death credits the room, locks out others and ar
     ClearTerrorsEnd(pAway);
     POINT tAt;
     D2Common::Units::GetCoords(tKiller.pUnit, &tAt);
-    D2UnitStrc * pDiablo = A4Q2::SpawnDiablo(pGame, D2Common::Units::UnitGetRoom(tKiller.pUnit), tAt.x + 4, tAt.y + 4, pBlock);
+    UNIT * pDiablo = A4Q2::SpawnDiablo(pGame, D2Common::Units::UnitGetRoom(tKiller.pUnit), tAt.x + 4, tAt.y + 4, pBlock);
     REQUIRE(pDiablo != nullptr);
     CHECK((int)UnitGetClass(pDiablo) == kDiablo);
     CHECK(pBlock->bDiabloSpawned == 1);
@@ -514,7 +514,7 @@ TEST_CASE("quests: A4Q2 Diablo's death credits the room, locks out others and ar
     // The kill broadcast flag, the room, the end-timer fields and the timer.
     CHECK(pBlock->bDiabloKilledBroadcast == 1);
     CHECK(A4Q2::IsDiabloSpawned(pGame) == 1);
-    CHECK((D2RoomStrc *)pBlock->pDiabloRoom == D2Common::Units::UnitGetRoom(pDiablo));
+    CHECK((ROOM *)pBlock->pDiabloRoom == D2Common::Units::UnitGetRoom(pDiablo));
     CHECK(pBlock->bDiabloKilled == 1);
     CHECK(pBlock->bNeedLeaveServer == 1);
     CHECK(pBlock->bDiabloDeathNotified == 1);
@@ -582,10 +582,10 @@ TEST_CASE("quests: A4Q2 the end timer saves, re-enters and leaves at 75, 90 and 
     {
         ExpansionScope tClassic(pGame, 0);
         pBlock->bDiabloDeathNotified = 1;
-        D2Common::Units::GetPlayerData(tPlayer.pUnit)->bCutscenePending = 0;
+        D2Common::Units::UnitGetPlayerInfo(tPlayer.pUnit)->bBusy = 0;
         CHECK(A4Q2::QuitGameAfterDia(pGame, pQuest) == 0);
         CHECK(pBlock->bDiabloDeathNotified == 0);
-        CHECK(D2Common::Units::GetPlayerData(tPlayer.pUnit)->bCutscenePending == 1);
+        CHECK(D2Common::Units::UnitGetPlayerInfo(tPlayer.pUnit)->bBusy == 1);
         CHECK(pBlock->pPlayerUnit == tPlayer.pUnit);
     }
     // Past 95 s with the leave latch (expansion): all latches cleared and done, no LeaveServer.
@@ -687,9 +687,9 @@ TEST_CASE("quests: A4Q2 per-player completion, notify and the enter-game packets
 
     // PlayerEnterGame: not JustCompleted -> the 0x50 quest-special packet with type 0x17; JustCompleted ->
     // back to the fortress town (InitLevel, same act) and 0x5d alert 1.
-    D2Common::Units::GetPlayerData(tPlayer.pUnit)->bCutscenePending = 0;
+    D2Common::Units::UnitGetPlayerInfo(tPlayer.pUnit)->bBusy = 0;
     CHECK(A4Q2::PlayerEnterGame(pGame, tPlayer.pUnit, nullptr) == 0);
-    CHECK(D2Common::Units::GetPlayerData(tPlayer.pUnit)->bCutscenePending == 1);
+    CHECK(D2Common::Units::UnitGetPlayerInfo(tPlayer.pUnit)->bBusy == 1);
     CHECK(pBlock->pPlayerUnit == tPlayer.pUnit);
     CHECK(Contains(tPlayer.Drain(), {0x50, 0x17, 0x00}));
     Set(pRecord, QUEST_TerrorsEnd, QUESTSTATE_JustCompleted);
@@ -700,7 +700,7 @@ TEST_CASE("quests: A4Q2 per-player completion, notify and the enter-game packets
     // EnableHarrogathWaypoint: the Harrogath waypoint (Levels.txt 109) turns on.
     int16_t nWp = 0;
     REQUIRE(D2Common::Waypoints::FindWaypointIdByLevelId(LEVEL_Harrogath, &nWp));
-    D2WaypointStrc * pWp = D2Common::Units::GetPlayerData(tPlayer.pUnit)->pWaypoint[pGame->nDifficulty];
+    D2WaypointStrc * pWp = D2Common::Units::UnitGetPlayerInfo(tPlayer.pUnit)->pWaypoint[pGame->nDifficulty];
     A4Q2::EnableHarrogathWaypoint(pGame, tPlayer.pUnit);
     CHECK(D2Common::Waypoints::CheckWaypoint(pWp, (uint16_t)nWp) != 0);
 
@@ -784,7 +784,7 @@ TEST_CASE("quests: A4Q2 the seal glows record the boss points and the seal bosse
     int nPlaced = 0;
     for (const Glow & g : aGlow) {
         // The seal one step off so that its boss point lands beside the player, inside loaded rooms.
-        D2UnitStrc * pSeal = ObjectNear(pGame, tPlayer.pUnit, g.nClass, -g.nDx + 2, -g.nDy + 2);
+        UNIT * pSeal = ObjectNear(pGame, tPlayer.pUnit, g.nClass, -g.nDx + 2, -g.nDy + 2);
         if (!pSeal) {
             continue;
         }
@@ -796,7 +796,7 @@ TEST_CASE("quests: A4Q2 the seal glows record the boss points and the seal bosse
         if (tUnits.AddedOfClass(UNIT_OBJECT, 0x83).size() == nMarkers + 1) {
             // The marker went in: the seal was then operated (mode 1, its flag).
             nPlaced++;
-            CHECK(UnitGetMode(pSeal) == 1);
+            CHECK(UnitGetMode(pSeal) == OBJECT_MODE_OPERATING);
             CHECK(pBlock->abSealActivated[g.nSeal] == 1);
         } else {
             // No free spot: the point is still the seal's coords + the offset.
@@ -805,7 +805,7 @@ TEST_CASE("quests: A4Q2 the seal glows record the boss points and the seal bosse
         }
         // An operated seal (mode 1) does nothing.
         const POINT tKeep = *g.pPoint;
-        D2Common::Units::ChangeAnimMode(pSeal, 1);
+        D2Common::Units::ChangeAnimMode(pSeal, OBJECT_MODE_OPERATING);
         g.pPoint->x = -1;
         g.fp(&tOp);
         CHECK(g.pPoint->x == -1);
@@ -816,7 +816,7 @@ TEST_CASE("quests: A4Q2 the seal glows record the boss points and the seal bosse
 
     // A4Q3.cpp SpawnSealBoss: a unit standing on a boss point spawns that point's superunique; any
     // other spot spawns nothing.
-    D2UnitStrc * pMarker = ObjectNear(pGame, tPlayer.pUnit, 0x83, 3, 0);
+    UNIT * pMarker = ObjectNear(pGame, tPlayer.pUnit, 0x83, 3, 0);
     REQUIRE(pMarker != nullptr);
     POINT tMarker;
     D2Common::Units::GetCoords(pMarker, &tMarker);
@@ -856,15 +856,15 @@ TEST_CASE("quests: A4Q2 the seal glows record the boss points and the seal bosse
     CHECK(Spawned() == 0);
 
     // InitFuncLastLastPortal: first init mode 1 and the stored mode 2; later inits mode 2.
-    D2UnitStrc * pPortal = ObjectNear(pGame, tPlayer.pUnit, kLastPortal, -4, 0);
+    UNIT * pPortal = ObjectNear(pGame, tPlayer.pUnit, kLastPortal, -4, 0);
     REQUIRE(pPortal != nullptr);
     D2ObjectInitFnArg tInit = Init(pGame, pPortal);
     pBlock->nLastPortalObjectMode = 0;
     A4Q3::InitFuncLastLastPortal(&tInit);
-    CHECK(UnitGetMode(pPortal) == 1);
+    CHECK(UnitGetMode(pPortal) == OBJECT_MODE_OPERATING);
     CHECK(pBlock->nLastPortalObjectMode == 2);
     A4Q3::InitFuncLastLastPortal(&tInit);
-    CHECK(UnitGetMode(pPortal) == 2);
+    CHECK(UnitGetMode(pPortal) == OBJECT_MODE_OPENED);
 }
 
 TEST_CASE("quests: A4Q2 the fortress gate to Harrogath stays shut until Diablo is dead") {

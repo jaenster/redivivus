@@ -20,7 +20,7 @@
 
 namespace D2Game {
 // A2Q4's party-member credit, defined outside the A2Q4 namespace and not declared in a header.
-void __fastcall SetArcaneCompleteOnPartyMember(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg);
+void __fastcall SetArcaneCompleteOnPartyMember(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg);
 }  // namespace D2Game
 
 using namespace quests3;
@@ -58,14 +58,14 @@ public:
 
 private:
     d2game_quests_a1::ScopedMove * mpMove = nullptr;
-    D2UnitStrc * mpPlayer = nullptr;
+    UNIT * mpPlayer = nullptr;
     eD2LevelId meLevel = (eD2LevelId)0;
 };
 
 // Two players in one party.
 class Party {
 public:
-    Party(::SGAMEDATA * pGame, D2UnitStrc * pA, D2UnitStrc * pB) : mpGame(pGame), mpA(pA), mpB(pB) {
+    Party(::SGAMEDATA * pGame, UNIT * pA, UNIT * pB) : mpGame(pGame), mpA(pA), mpB(pB) {
         const int16_t nParty = D2Game::UNIT::Party::CreateParty(pGame);
         D2Game::UNIT::Party::AddUnitToParty(pGame, nParty, pA);
         D2Game::UNIT::Party::AddUnitToParty(pGame, nParty, pB);
@@ -81,8 +81,8 @@ public:
 
 private:
     ::SGAMEDATA * mpGame;
-    D2UnitStrc * mpA;
-    D2UnitStrc * mpB;
+    UNIT * mpA;
+    UNIT * mpB;
 };
 
 void Clear(D2BitBufferStrc * pRecord, eD2Quests nQuest) {
@@ -105,7 +105,7 @@ TEST_CASE("quests: A2Q4 the sanctuary completion reaches a party member anywhere
     Clear(pA, QUEST_TheArcaneSanctuary);
     Clear(pB, QUEST_TheArcaneSanctuary);
 
-    // A party member still in Act I gets nothing (GetActNoFromLevelNumber != ACT_II).
+    // A party member still in Act I gets nothing (DrlgGetActNum != ACT_II).
     D2Game::SetArcaneCompleteOnPartyMember(pGame, tB.pUnit, nullptr);
     CHECK_FALSE(Has(pB, QUEST_TheArcaneSanctuary, QUESTSTATE_RewardAwaits));
 
@@ -160,7 +160,7 @@ TEST_CASE("quests: A2Q6 entering Duriel's lair marks the true tomb for the party
     CHECK_FALSE(Has(pB, QUEST_TheSevenTombs, QUESTSTATE_Step0x05));
 
     Party tParty(pGame, tA.pUnit, tB.pUnit);
-    Act2Move tMoveA(tA, LEVEL_DurielsLair);
+    Act2Move tMoveA(tA, LEVEL_ID_ACT2_DURIELS_LAIR);
     Act2Move tMoveB(tB, LEVEL_RockyWaste);
     REQUIRE((tMoveA.Ok() && tMoveB.Ok()));
 
@@ -214,7 +214,7 @@ TEST_CASE("quests: A2Q6 Duriel's death credits the lair and then the party") {
     A2Q6::PropagateRewardToParty(pGame, tA.pUnit, nullptr);
     CHECK_FALSE(Has(pB, QUEST_TheSevenTombs, QUESTSTATE_JustCompleted));
 
-    Act2Move tMoveA(tA, LEVEL_DurielsLair);
+    Act2Move tMoveA(tA, LEVEL_ID_ACT2_DURIELS_LAIR);
     Act2Move tMoveB(tB, LEVEL_RockyWaste);
     REQUIRE((tMoveA.Ok() && tMoveB.Ok()));
 
@@ -281,7 +281,7 @@ TEST_CASE("quests: A2Q6 the staff in the orifice completes The Horadric Staff fo
     CHECK(pTombs->bStaffInserted == 1);
     CHECK(pTombs->bPortalTimerArmed == 1);
     // ChangeAnimMode(pOrifice, 1)
-    CHECK(UnitGetMode(tOrifice.Get()) == 1);
+    CHECK(UnitGetMode(tOrifice.Get()) == OBJECT_MODE_OPERATING);
 
     // Completed already: the party credit returns before touching the record or items.
     Clear(pB, QUEST_TheHoradricStaff);
@@ -322,7 +322,7 @@ TEST_CASE("quests: A2Q6 the portal timer opens the chamber object and places the
     ScopedUnit tChamber(tPlayer, 0x40, 2, -6);
     ScopedUnit tOrifice(tPlayer, 0x40, 8, 4);
     REQUIRE((tChamber.Get() && tOrifice.Get()));
-    D2Common::Units::ChangeAnimMode(tChamber.Get(), 0);
+    D2Common::Units::ChangeAnimMode(tChamber.Get(), OBJECT_MODE_NEUTRAL);
     pTombs->bChamberObjectPresent = 1;
     pTombs->nChamberObjectGUID = (int)tChamber.Guid();
     pTombs->bOrificeObjectPresent = 1;
@@ -330,13 +330,13 @@ TEST_CASE("quests: A2Q6 the portal timer opens the chamber object and places the
     pTombs->nStateResumeFlag = 0;
     pTombs->bPortalCreated = 0;
     CHECK(A2Q6::TimerCreatePortal(pGame, pQuest) == 1);
-    CHECK(UnitGetMode(tChamber.Get()) == 1);
+    CHECK(UnitGetMode(tChamber.Get()) == OBJECT_MODE_OPERATING);
     CHECK(pTombs->bPortalCreated == 1);
     CHECK(pTombs->bPortalCreatePending == 0);
     CHECK(pTombs->bPortalTimerArmed == 0);
-    D2UnitStrc * pPortal = AddedOfClass(pGame, tSpawn, UNIT_OBJECT, 100);
+    UNIT * pPortal = AddedOfClass(pGame, tSpawn, UNIT_OBJECT, 100);
     REQUIRE(pPortal);
-    CHECK(UnitGetMode(pPortal) == 1);
+    CHECK(UnitGetMode(pPortal) == OBJECT_MODE_OPERATING);
     POINT tAt;
     POINT tOri;
     D2Common::Units::GetCoords(pPortal, &tAt);
@@ -345,12 +345,12 @@ TEST_CASE("quests: A2Q6 the portal timer opens the chamber object and places the
     CHECK(tAt.y == tOri.y + 3);
 
     // The resume flag puts both in mode 2 instead.
-    D2Common::Units::ChangeAnimMode(tChamber.Get(), 0);
+    D2Common::Units::ChangeAnimMode(tChamber.Get(), OBJECT_MODE_NEUTRAL);
     pTombs->nStateResumeFlag = 1;
     pTombs->bPortalCreatePending = 1;
     const int nPortalsBefore = tSpawn.AddedOfClass(UNIT_OBJECT, 100);
     CHECK(A2Q6::TimerCreatePortal(pGame, pQuest) == 1);
-    CHECK(UnitGetMode(tChamber.Get()) == 2);
+    CHECK(UnitGetMode(tChamber.Get()) == OBJECT_MODE_OPENED);
     CHECK(tSpawn.AddedOfClass(UNIT_OBJECT, 100) == nPortalsBefore + 1);
 }
 

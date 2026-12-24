@@ -15,7 +15,7 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Forward declarations
-struct D2UnitStrc;
+struct UNIT;
 
 // Data types
 #ifndef D2_DEFINED_D2GamePalShiftGreenBloodStrc
@@ -59,8 +59,8 @@ void __fastcall LoadMonsterPalShift(int32_t nMonsterId);
 // @sourcefile .\GAME\PalShift.cpp
 void __stdcall InitPalShiftTable();
 // Returns a pointer into the monster's palette-shift transform table for the given unit's current pal-shift index. Returns null for non-monster units or those without a palette-shift entry. For random transforms (index 8-37) uses PalShift_RandTransform; for blood-palette indices (2-7) returns the green-blood sub-table offset if blood is enabled and the monster uses local blood; otherwise returns the base palette-shift offset. Halts if the random index is out of the 30-entry range.
-struct D2GamePalShiftRandTransformStrc * * __fastcall GetMonsterTransform(struct D2UnitStrc * pUnit);
-int32_t __fastcall GenerateShiftDuration(struct D2UnitStrc * pUnitSeedBase, uint16_t nSeedInput);
+struct D2GamePalShiftRandTransformStrc * * __fastcall GetMonsterTransform(struct UNIT * pUnit);
+int32_t __fastcall GenerateShiftDuration(struct UNIT * pUnitSeedBase, uint16_t nSeedInput);
 struct D2GamePalShiftGreenBloodStrc * __stdcall GetGreenBloodTable();
 #endif // D2_MODULE_D2Client
 // 1 internal function (defined in .cpp)

@@ -73,7 +73,7 @@
         "OnDownArrow"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "ListBoxWrapper"
       ],
       "dh": "06e3e70b",
@@ -102,7 +102,7 @@
         "OnUpArrow"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "ListBoxWrapper"
       ],
       "dh": "da22c0e3",
@@ -131,7 +131,7 @@
         "OnRightArrow"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "ListBoxWrapper"
       ],
       "dh": "7c75bb21",
@@ -160,7 +160,7 @@
         "OnLeftArrow"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "ListBoxWrapper"
       ],
       "dh": "60312501",
@@ -189,7 +189,7 @@
         "OnMouseDown"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "ListBoxWrapper"
       ],
       "dh": "38e5780f",
@@ -218,7 +218,7 @@
         "OnMouseUp"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "ListBoxWrapper"
       ],
       "dh": "783edb9f",
@@ -247,7 +247,7 @@
         "OnMouseMove"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "ListBoxWrapper"
       ],
       "dh": "bb01b007",
@@ -276,7 +276,7 @@
         "OnChar"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "ListBoxWrapper"
       ],
       "dh": "d1fee248",
@@ -496,7 +496,7 @@
         "OnMouseWheel"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "ListBoxWrapper"
       ],
       "dh": "df5bbbf0",

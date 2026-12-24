@@ -31,7 +31,7 @@ namespace IS = D2Common::DATATBLS::ItemStats;
 namespace {
 
 // The same with a root stat list and an empty skill list (these need the tables).
-D2cTestUnit * MakeStatUnit(eD2UnitType eType, int nClass) {
+D2cTestUnit * MakeStatUnit(UNIT_TYPE eType, int nClass) {
     return D2cTestUnitOf(D2cNewUnit(eType, nClass, 1, kD2cSkills));
 }
 
@@ -64,14 +64,14 @@ TEST_CASE("d2common: player name, portal flags and weapon guid live in the playe
     Units::SetNameInPlayerData(&pl->u, szName);
     CHECK(strcmp(Units::GetPlayerName(&pl->u), "Tyrael") == 0);
     CHECK(Units::GetPlayerName(&pl->u) == pl->player.szCharName);
-    CHECK(Units::GetPlayerData(&pl->u) == &pl->player);
+    CHECK(Units::UnitGetPlayerInfo(&pl->u) == &pl->player);
     Units::SetPlayerPortalFlags(&pl->u, 0x15);
     CHECK(Units::GetPlayerPortalFlags(&pl->u) == 0x15);
     int32_t nFlags = pl->player.nPortalFlags;
     CHECK(nFlags == 0x15);
     // SetWeaponGUID takes the item's guid, or 0 for none.
     D2cTestUnit * it = D2cMakeUnit(UNIT_ITEM, 0, 1);
-    it->u.nUnitGUID = 0x4242;
+    it->u.dwId = 0x4242;
     Units::SetWeaponGUID(&pl->u, &it->u);
     CHECK(Units::GetWeaponGUID(&pl->u) == 0x4242);
     Units::SetWeaponGUID(&pl->u, nullptr);
@@ -89,64 +89,64 @@ TEST_CASE("d2common: the switch skills swap in and reset the hands") {
     D2cTestUnit * pl = D2cMakeUnit(UNIT_PLAYER, kSorceress, 1);
     eD2Skills eSkill = 0;
     int nOwner = 0;
-    Units::SetShiftLeftSkillData(&pl->u, SKILL_FireBolt, 7);
-    Units::SetShiftRightSkillData(&pl->u, SKILL_Teleport, -1);
+    Units::SetShiftLeftSkillData(&pl->u, SKILL_FIREBOLT, 7);
+    Units::SetShiftRightSkillData(&pl->u, SKILL_TELEPORT, -1);
     Units::GetShiftLeftSkillData(&pl->u, &eSkill, &nOwner);
-    CHECK(eSkill == SKILL_FireBolt);
+    CHECK(eSkill == SKILL_FIREBOLT);
     CHECK(nOwner == 7);
     Units::GetShiftRightSkillData(&pl->u, &eSkill, &nOwner);
-    CHECK(eSkill == SKILL_Teleport);
+    CHECK(eSkill == SKILL_TELEPORT);
     CHECK(nOwner == -1);
-    pl->player.eLeftSkillId = SKILL_IceBolt;
+    pl->player.eLeftSkillId = SKILL_ICEBOLT;
     pl->player.nLeftSkillOwnerGUID = 3;
-    pl->player.eRightSkillId = SKILL_FrozenArmor;
+    pl->player.eRightSkillId = SKILL_FROZENARMOR;
     pl->player.nRightSkillOwnerGUID = 4;
     Units::GetLeftSkillData(&pl->u, &eSkill, &nOwner);
-    CHECK(eSkill == SKILL_IceBolt);
+    CHECK(eSkill == SKILL_ICEBOLT);
     CHECK(nOwner == 3);
     Units::GetRightSkillData(&pl->u, &eSkill, &nOwner);
-    CHECK(eSkill == SKILL_FrozenArmor);
+    CHECK(eSkill == SKILL_FROZENARMOR);
     CHECK(nOwner == 4);
     // Taking the switch skills hands them out and puts Attack (no owner) in the hand.
     pl->player.nWeaponGUID = 9;
     Units::GetSwitchLeftSkillDataResetLeftSkill(&pl->u, &eSkill, &nOwner);
-    CHECK(eSkill == SKILL_FireBolt);
+    CHECK(eSkill == SKILL_FIREBOLT);
     CHECK(nOwner == 7);
     eD2Skills eLeft = pl->player.eLeftSkillId;
     int32_t nLeftOwner = pl->player.nLeftSkillOwnerGUID;
     int32_t nWeapon = pl->player.nWeaponGUID;
-    CHECK(eLeft == SKILL_Attack);
+    CHECK(eLeft == SKILL_ATTACK);
     CHECK(nLeftOwner == -1);
     CHECK(nWeapon == -1);
     Units::GetSwitchRightSkillDataResetRightSkill(&pl->u, &eSkill, &nOwner);
-    CHECK(eSkill == SKILL_Teleport);
+    CHECK(eSkill == SKILL_TELEPORT);
     CHECK(nOwner == -1);
     eD2Skills eRight = pl->player.eRightSkillId;
     int32_t nRightOwner = pl->player.nRightSkillOwnerGUID;
     eD2Skills eAux = pl->player.eUnknownSkill;
-    CHECK(eRight == SKILL_Attack);
+    CHECK(eRight == SKILL_ATTACK);
     CHECK(nRightOwner == -1);
-    CHECK(eAux == SKILL_Attack);
+    CHECK(eAux == SKILL_ATTACK);
     // Anything but a player reads Attack with no owner, and writes nothing.
     D2cTestUnit * mo = D2cMakeUnit(UNIT_MONSTER, 0, 1);
-    typedef void(__stdcall * GetFn)(D2UnitStrc *, eD2Skills *, int *);
+    typedef void(__stdcall * GetFn)(UNIT *, eD2Skills *, int *);
     const GetFn aGet[6] = { Units::GetLeftSkillData, Units::GetRightSkillData,
                             Units::GetShiftLeftSkillData, Units::GetShiftRightSkillData,
                             Units::GetSwitchLeftSkillDataResetLeftSkill,
                             Units::GetSwitchRightSkillDataResetRightSkill };
     for (int i = 0; i < 6; ++i) {
-        eSkill = SKILL_FireBolt;
+        eSkill = SKILL_FIREBOLT;
         nOwner = 5;
         aGet[i](&mo->u, &eSkill, &nOwner);
         CAPTURE(i);
-        CHECK(eSkill == SKILL_Attack);
+        CHECK(eSkill == SKILL_ATTACK);
         CHECK(nOwner == -1);
-        eSkill = SKILL_FireBolt;
+        eSkill = SKILL_FIREBOLT;
         aGet[i](nullptr, &eSkill, &nOwner);
-        CHECK(eSkill == SKILL_Attack);
+        CHECK(eSkill == SKILL_ATTACK);
     }
-    Units::SetShiftLeftSkillData(&mo->u, SKILL_FireBolt, 1);
-    Units::SetShiftRightSkillData(nullptr, SKILL_FireBolt, 1);
+    Units::SetShiftLeftSkillData(&mo->u, SKILL_FIREBOLT, 1);
+    Units::SetShiftRightSkillData(nullptr, SKILL_FIREBOLT, 1);
     free(pl);
     free(mo);
 }
@@ -156,8 +156,8 @@ TEST_CASE("d2common: the player data copies the hands' skills and owners") {
     pl->u.pSkillsList = SK::CreateSkillsList(nullptr);
     D2SkillsTxt aTxt[2];
     memset(aTxt, 0, sizeof(aTxt));
-    aTxt[0].skill = SKILL_FireBolt;
-    aTxt[1].skill = SKILL_Teleport;
+    aTxt[0].skill = SKILL_FIREBOLT;
+    aTxt[1].skill = SKILL_TELEPORT;
     D2SkillStrc aSkill[2];
     memset(aSkill, 0, sizeof(aSkill));
     aSkill[0].pRecord = &aTxt[0];
@@ -176,17 +176,17 @@ TEST_CASE("d2common: the player data copies the hands' skills and owners") {
     eD2Skills eSkill = 0;
     int nOwner = 0;
     Units::GetLeftSkillData(&pl->u, &eSkill, &nOwner);
-    CHECK(eSkill == SKILL_FireBolt);
+    CHECK(eSkill == SKILL_FIREBOLT);
     CHECK(nOwner == -1);
     Units::GetRightSkillData(&pl->u, &eSkill, &nOwner);
-    CHECK(eSkill == SKILL_Teleport);
+    CHECK(eSkill == SKILL_TELEPORT);
     CHECK(nOwner == 77);
     Units::InitSwitchLeftSkill(&pl->u);
     Units::InitSwitchRightSkill(&pl->u);
     Units::GetShiftLeftSkillData(&pl->u, &eSkill, &nOwner);
-    CHECK(eSkill == SKILL_FireBolt);
+    CHECK(eSkill == SKILL_FIREBOLT);
     Units::GetShiftRightSkillData(&pl->u, &eSkill, &nOwner);
-    CHECK(eSkill == SKILL_Teleport);
+    CHECK(eSkill == SKILL_TELEPORT);
     CHECK(nOwner == 77);
     // Not a player: nothing to copy into.
     D2cTestUnit * mo = D2cMakeUnit(UNIT_MONSTER, 0, 1);
@@ -448,9 +448,9 @@ TEST_CASE("d2common: sequence mode, direction and moving checks") {
 TEST_CASE("d2common: AllocPlayerData gives three acts of quests and waypoints, FreePlayerData frees them") {
     ENGINE_TEST_REQUIRE_DATA();
     D2cTestUnit * pl = D2cMakeUnit(UNIT_PLAYER, kSorceress, 1);
-    pl->u.pUnitData.pUnitDataPlayer = nullptr;
+    pl->u.uTypeData.ptPlrInfo = nullptr;
     Units::AllocPlayerData(&pl->u);
-    D2UnitDataPlayerStrc * pData = pl->u.pUnitData.pUnitDataPlayer;
+    D2UnitDataPlayerStrc * pData = pl->u.uTypeData.ptPlrInfo;
     REQUIRE(pData != nullptr);
     CHECK(pData->szCharName[0] == '\0');
     for (int i = 0; i < 3; ++i) {
@@ -458,11 +458,11 @@ TEST_CASE("d2common: AllocPlayerData gives three acts of quests and waypoints, F
         CHECK(pData->pQuestRecord[i] != nullptr);
         CHECK(pData->pWaypoint[i] != nullptr);
     }
-    CHECK(pData->bCutscenePending == 0);
+    CHECK(pData->bBusy == 0);
     CHECK(pData->nPortalFlags != 0);   // the Rogue Encampment's portal flag
     CHECK(pData->nWeaponGUID == 0);
     Units::FreePlayerData(nullptr, &pl->u);
-    CHECK(pl->u.pUnitData.pUnitDataPlayer == nullptr);
+    CHECK(pl->u.uTypeData.ptPlrInfo == nullptr);
     free(pl);
 }
 
@@ -473,10 +473,10 @@ TEST_CASE("d2common: attack rating is 5 per dexterity above 7 plus the class's t
     const int aFactor[3] = { 5, -15, 20 };
     for (int i = 0; i < 3; ++i) {
         D2cTestUnit * pl = MakeStatUnit(UNIT_PLAYER, aClass[i]);
-        SE::SetUnitStat(&pl->u, UNITSTAT_dexterity, 25, 0);
+        SE::SetUnitStat(&pl->u, STATS_DEXTERITY, 25, 0);
         CAPTURE(i);
         CHECK(Units::GetAttackRate(&pl->u) == 5 * 18 + aFactor[i]);
-        SE::SetUnitStat(&pl->u, UNITSTAT_tohit, 100, 0);
+        SE::SetUnitStat(&pl->u, STATS_TOHIT, 100, 0);
         CHECK(Units::GetAttackRate(&pl->u) == 100 + 5 * 18 + aFactor[i]);
         FreeStatUnit(pl);
     }
@@ -494,18 +494,18 @@ TEST_CASE("d2common: defense adds a quarter of dexterity, then the armor percent
     // armor_override_percent on top.
     D2cTestUnit * pl = MakeStatUnit(UNIT_PLAYER, kAmazon);
     CHECK(Units::GetDefense(&pl->u) == 0);
-    SE::SetUnitStat(&pl->u, UNITSTAT_armorclass, 100, 0);
-    SE::SetUnitStat(&pl->u, UNITSTAT_dexterity, 41, 0);
+    SE::SetUnitStat(&pl->u, STATS_ARMORCLASS, 100, 0);
+    SE::SetUnitStat(&pl->u, STATS_DEXTERITY, 41, 0);
     CHECK(Units::GetDefense(&pl->u) == 110);
-    SE::SetUnitStat(&pl->u, UNITSTAT_skill_armor_percent, 50, 0);
-    SE::SetUnitStat(&pl->u, UNITSTAT_item_armor_percent, 20, 0);
+    SE::SetUnitStat(&pl->u, STATS_SKILL_ARMOR_PERCENT, 50, 0);
+    SE::SetUnitStat(&pl->u, STATS_ITEM_ARMOR_PERCENT, 20, 0);
     CHECK(Units::GetDefense(&pl->u) == 110 + 70 * 110 / 100);
-    SE::SetUnitStat(&pl->u, UNITSTAT_armor_override_percent, 10, 0);
+    SE::SetUnitStat(&pl->u, STATS_ARMOR_OVERRIDE_PERCENT, 10, 0);
     CHECK(Units::GetDefense(&pl->u) == 187 + 187 * 10 / 100);
-    SE::SetUnitStat(&pl->u, UNITSTAT_armor_override_percent, 0, 0);
+    SE::SetUnitStat(&pl->u, STATS_ARMOR_OVERRIDE_PERCENT, 0, 0);
     // A negative base moves toward 0 with a positive percent.
-    SE::SetUnitStat(&pl->u, UNITSTAT_armorclass, -40, 0);
-    SE::SetUnitStat(&pl->u, UNITSTAT_dexterity, 0, 0);
+    SE::SetUnitStat(&pl->u, STATS_ARMORCLASS, -40, 0);
+    SE::SetUnitStat(&pl->u, STATS_DEXTERITY, 0, 0);
     CHECK(Units::GetDefense(&pl->u) == -40 + 70 * -40 / -100);
     FreeStatUnit(pl);
 }
@@ -514,16 +514,16 @@ TEST_CASE("d2common: life percent, healing cost and gold limit from the stats") 
     ENGINE_TEST_REQUIRE_DATA();
     D2cTestUnit * pl = MakeStatUnit(UNIT_PLAYER, kPaladin);
     CHECK(Units::GetCurrentLifePercentage(&pl->u) == 0);   // no max life
-    SE::SetUnitStat(&pl->u, UNITSTAT_maxhp, 200 << 8, 0);
-    SE::SetUnitStat(&pl->u, UNITSTAT_hitpoints, 50 << 8, 0);
+    SE::SetUnitStat(&pl->u, STATS_MAXHP, 200 << 8, 0);
+    SE::SetUnitStat(&pl->u, STATS_HITPOINTS, 50 << 8, 0);
     CHECK(Units::GetCurrentLifePercentage(&pl->u) == 25);
     // GetHealingCost (00192703): level * (missing life + missing mana) / 4.
-    SE::SetUnitStat(&pl->u, UNITSTAT_level, 10, 0);
-    SE::SetUnitStat(&pl->u, UNITSTAT_maxmana, 40 << 8, 0);
-    SE::SetUnitStat(&pl->u, UNITSTAT_mana, 30 << 8, 0);
+    SE::SetUnitStat(&pl->u, STATS_LEVEL, 10, 0);
+    SE::SetUnitStat(&pl->u, STATS_MAXMANA, 40 << 8, 0);
+    SE::SetUnitStat(&pl->u, STATS_MANA, 30 << 8, 0);
     CHECK(Units::GetHealingCost(&pl->u) == 10 * (150 + 10) / 4);
-    SE::SetUnitStat(&pl->u, UNITSTAT_hitpoints, 200 << 8, 0);
-    SE::SetUnitStat(&pl->u, UNITSTAT_mana, 40 << 8, 0);
+    SE::SetUnitStat(&pl->u, STATS_HITPOINTS, 200 << 8, 0);
+    SE::SetUnitStat(&pl->u, STATS_MANA, 40 << 8, 0);
     CHECK(Units::GetHealingCost(&pl->u) == 0);
     CHECK(Units::GetCurrentLifePercentage(&pl->u) == 100);
     // The inventory holds 10000 gold a level.
@@ -569,14 +569,14 @@ TEST_CASE("d2common: block rate is capped at 75 and needs a shield or NoShldBloc
     free(pWolf);
     // monstats.txt NoShldBlock: Andariel (156) blocks without a shield.
     D2cTestUnit * pAndy = MakeStatUnit(UNIT_MONSTER, 156);
-    SE::SetUnitStat(&pAndy->u, UNITSTAT_toblock, 30, 0);
+    SE::SetUnitStat(&pAndy->u, STATS_TOBLOCK, 30, 0);
     CHECK(Units::GetBlockRate(&pAndy->u, 1) == 30);
-    SE::SetUnitStat(&pAndy->u, UNITSTAT_toblock, 90, 0);
+    SE::SetUnitStat(&pAndy->u, STATS_TOBLOCK, 90, 0);
     CHECK(Units::GetBlockRate(&pAndy->u, 0) == 75);
     FreeStatUnit(pAndy);
     // A player without a shield does not block; nor does anything else.
     D2cTestUnit * pl = MakeStatUnit(UNIT_PLAYER, kPaladin);
-    SE::SetUnitStat(&pl->u, UNITSTAT_toblock, 30, 0);
+    SE::SetUnitStat(&pl->u, STATS_TOBLOCK, 30, 0);
     CHECK(Units::GetBlockRate(&pl->u, 1) == 0);
     FreeStatUnit(pl);
     CHECK(Units::GetBlockRate(nullptr, 1) == 0);
@@ -585,12 +585,12 @@ TEST_CASE("d2common: block rate is capped at 75 and needs a shield or NoShldBloc
 TEST_CASE("d2common: a unit finds its skill by id in its own list") {
     ENGINE_TEST_REQUIRE_DATA();
     D2cTestUnit * pl = MakeStatUnit(UNIT_PLAYER, kSorceress);
-    CHECK(Units::GetSkillFromSkillId(&pl->u, SKILL_FireBolt) == nullptr);
-    D2SkillStrc * pBolt = SK::AllocSkill(&pl->u, SKILL_FireBolt);
-    D2SkillStrc * pTele = SK::AllocSkill(&pl->u, SKILL_Teleport);
-    CHECK(Units::GetSkillFromSkillId(&pl->u, SKILL_FireBolt) == pBolt);
-    CHECK(Units::GetSkillFromSkillId(&pl->u, SKILL_Teleport) == pTele);
-    CHECK(Units::GetSkillFromSkillId(&pl->u, SKILL_IceBolt) == nullptr);
+    CHECK(Units::GetSkillFromSkillId(&pl->u, SKILL_FIREBOLT) == nullptr);
+    D2SkillStrc * pBolt = SK::AllocSkill(&pl->u, SKILL_FIREBOLT);
+    D2SkillStrc * pTele = SK::AllocSkill(&pl->u, SKILL_TELEPORT);
+    CHECK(Units::GetSkillFromSkillId(&pl->u, SKILL_FIREBOLT) == pBolt);
+    CHECK(Units::GetSkillFromSkillId(&pl->u, SKILL_TELEPORT) == pTele);
+    CHECK(Units::GetSkillFromSkillId(&pl->u, SKILL_ICEBOLT) == nullptr);
     CHECK(Units::GetFirstSkill(&pl->u) == pBolt);
     FreeStatUnit(pl);
 }
@@ -632,14 +632,14 @@ TEST_CASE("d2common: a player's anim speed by mode: cast, hit recovery, block, w
     CHECK(pl->u.nAnimSpeed == nBase);
     uint32_t nSeqSpeed = pl->u.nSeqAnimSpeed;
     CHECK(nSeqSpeed == (uint32_t)nBase);
-    SE::SetUnitStat(&pl->u, UNITSTAT_item_fastercastrate, 20, 0);
+    SE::SetUnitStat(&pl->u, STATS_ITEM_FASTERCASTRATE, 20, 0);
     Units::UpdateAnimSpeed(&pl->u, nullptr, 0);
     CHECK(pl->u.nAnimSpeed == (100 + 120 * 20 / 140) * nBase / 100);
-    SE::SetUnitStat(&pl->u, UNITSTAT_item_fastercastrate, 1000, 0);
+    SE::SetUnitStat(&pl->u, STATS_ITEM_FASTERCASTRATE, 1000, 0);
     Units::UpdateAnimSpeed(&pl->u, nullptr, 0);
     CHECK(pl->u.nAnimSpeed == 175 * nBase / 100);
     SetMode(pl, 4);    // GH: 50 + faster hit recovery
-    SE::SetUnitStat(&pl->u, UNITSTAT_item_fastergethitrate, 30, 0);
+    SE::SetUnitStat(&pl->u, STATS_ITEM_FASTERGETHITRATE, 30, 0);
     Units::UpdateAnimSpeed(&pl->u, nullptr, 0);
     nBase = (int32_t)pl->u.pAnimData->nAnimSpeed;
     CHECK(nBase == 256);
@@ -649,7 +649,7 @@ TEST_CASE("d2common: a player's anim speed by mode: cast, hit recovery, block, w
     nBase = (int32_t)pl->u.pAnimData->nAnimSpeed;
     CHECK(nBase == 256);
     CHECK(pl->u.nAnimSpeed == 50 * nBase / 100);
-    SE::SetUnitStat(&pl->u, UNITSTAT_item_fasterblockrate, 40, 0);
+    SE::SetUnitStat(&pl->u, STATS_ITEM_FASTERBLOCKRATE, 40, 0);
     Units::UpdateAnimSpeed(&pl->u, nullptr, 0);
     CHECK(pl->u.nAnimSpeed == (50 + 120 * 40 / 160) * nBase / 100);
     SetMode(pl, 0);    // DT: a fixed speed
@@ -662,7 +662,7 @@ TEST_CASE("d2common: a player's anim speed by mode: cast, hit recovery, block, w
     nBase = (int32_t)pl->u.pAnimData->nAnimSpeed;
     CHECK(nBase > 0);
     CHECK(pl->u.nAnimSpeed == 15 * nBase / 100);
-    SE::SetUnitStat(&pl->u, UNITSTAT_other_animrate, 100, 0);
+    SE::SetUnitStat(&pl->u, STATS_OTHER_ANIMRATE, 100, 0);
     Units::UpdateAnimSpeed(&pl->u, nullptr, 0);
     CHECK(pl->u.nAnimSpeed == nBase);
     SetMode(pl, 7);    // A1: faster attack rate + attackrate, 15 to 175
@@ -670,9 +670,9 @@ TEST_CASE("d2common: a player's anim speed by mode: cast, hit recovery, block, w
     nBase = (int32_t)pl->u.pAnimData->nAnimSpeed;
     CHECK(nBase == 256);
     CHECK(pl->u.nAnimSpeed == 15 * nBase / 100);
-    SE::SetUnitStat(&pl->u, UNITSTAT_attackrate, 100, 0);
-    SE::SetUnitStat(&pl->u, UNITSTAT_item_fasterattackrate, 40, 0);
-    SE::SetUnitStat(&pl->u, UNITSTAT_other_animrate, 0, 0);
+    SE::SetUnitStat(&pl->u, STATS_ATTACKRATE, 100, 0);
+    SE::SetUnitStat(&pl->u, STATS_ITEM_FASTERATTACKRATE, 40, 0);
+    SE::SetUnitStat(&pl->u, STATS_OTHER_ANIMRATE, 0, 0);
     Units::UpdateAnimSpeed(&pl->u, nullptr, 0);
     CHECK(pl->u.nAnimSpeed == (100 + 120 * 40 / 160) * nBase / 100);
     nSeqSpeed = pl->u.nSeqAnimSpeed;
@@ -682,10 +682,10 @@ TEST_CASE("d2common: a player's anim speed by mode: cast, hit recovery, block, w
     SetMode(pl, 2);
     Units::UpdateAnimSpeed(&pl->u, nullptr, 0);
     CHECK(pl->u.nAnimSpeed == 25 * 0xd5 / 100);
-    SE::SetUnitStat(&pl->u, UNITSTAT_velocitypercent, 100, 0);
+    SE::SetUnitStat(&pl->u, STATS_VELOCITYPERCENT, 100, 0);
     Units::UpdateAnimSpeed(&pl->u, nullptr, 0);
     CHECK(pl->u.nAnimSpeed == 0xd5);
-    SE::SetUnitStat(&pl->u, UNITSTAT_item_fastermovevelocity, 30, 0);
+    SE::SetUnitStat(&pl->u, STATS_ITEM_FASTERMOVEVELOCITY, 30, 0);
     Units::UpdateAnimSpeed(&pl->u, nullptr, 0);
     CHECK(pl->u.nAnimSpeed == (100 + 150 * 30 / 180) * 0xd5 / 100);
     SetMode(pl, 3);    // RN: the run frame time 0x65

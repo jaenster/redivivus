@@ -6,7 +6,7 @@
 // No case needs the tables.
 #include "Source/globals/globals.h"
 #include "Source/D2Common/D2Common.h"
-#include "Source/D2Common/D2RoomStrc.h"
+#include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/Collision.h"
 #include "Redivivus/Server/test/engine/engine_test.h"
 
@@ -20,10 +20,10 @@ namespace {
 // Two 20x20-subtile rooms side by side: A covers x 100..119, B covers x 120..139, both y 200..219.
 // Each lists both as its near rooms, as the act does (a room is in its own list).
 struct TwoRooms {
-    D2RoomStrc a;
-    D2RoomStrc b;
+    ROOM a;
+    ROOM b;
     D2DrlgRoomTilesStrc tiles;
-    D2RoomStrc * list[2];
+    ROOM * list[2];
 
     TwoRooms() {
         memset(&a, 0, sizeof(a));
@@ -44,23 +44,23 @@ struct TwoRooms {
         Col::FreeRoomCollisionGrid(nullptr, &a);
         Col::FreeRoomCollisionGrid(nullptr, &b);
     }
-    void Setup(D2RoomStrc * p, int nX) {
-        p->sCoords.dwXStart = nX;
-        p->sCoords.dwYStart = 200;
-        p->sCoords.dwXSize = 20;
-        p->sCoords.dwYSize = 20;
+    void Setup(ROOM * p, int nX) {
+        p->tCoords.nBackCornerGameX = nX;
+        p->tCoords.nBackCornerGameY = 200;
+        p->tCoords.nSizeGameX = 20;
+        p->tCoords.nSizeGameY = 20;
         p->pRoomTiles = &tiles;
     }
     // The raw cell at world subtile (x,y), whichever room holds it.
     uint16_t Cell(int nX, int nY) {
-        D2RoomStrc * p = nX < 120 ? &a : &b;
+        ROOM * p = nX < 120 ? &a : &b;
         D2RoomCollisionGridStrc * g = p->pCollisionGrid;
-        return g->pMapStart[(nY - 200) * 20 + (nX - p->sCoords.dwXStart)];
+        return g->pMapStart[(nY - 200) * 20 + (nX - p->tCoords.nBackCornerGameX)];
     }
     void Set(int nX, int nY, uint16_t n) {
-        D2RoomStrc * p = nX < 120 ? &a : &b;
+        ROOM * p = nX < 120 ? &a : &b;
         D2RoomCollisionGridStrc * g = p->pCollisionGrid;
-        g->pMapStart[(nY - 200) * 20 + (nX - p->sCoords.dwXStart)] = n;
+        g->pMapStart[(nY - 200) * 20 + (nX - p->tCoords.nBackCornerGameX)] = n;
     }
     // How many cells of both rooms carry any bit of nMask.
     int Count(uint16_t nMask) {
@@ -82,15 +82,15 @@ TEST_CASE("d2common: a room's collision grid copies its coordinates and starts e
     TwoRooms r;
     D2RoomCollisionGridStrc * g = r.a.pCollisionGrid;
     REQUIRE(g != nullptr);
-    CHECK(g->sCoords.dwXStart == 100);
-    CHECK(g->sCoords.dwYStart == 200);
-    CHECK(g->sCoords.dwXSize == 20);
-    CHECK(g->sCoords.dwYSize == 20);
+    CHECK(g->tCoords.nBackCornerGameX == 100);
+    CHECK(g->tCoords.nBackCornerGameY == 200);
+    CHECK(g->tCoords.nSizeGameX == 20);
+    CHECK(g->tCoords.nSizeGameY == 20);
     uint16_t * pCells = g->aMap;   // packed: copy before CHECK takes a reference
     CHECK(g->pMapStart == pCells);
     CHECK(r.Count(0xffff) == 0);
 
-    D2RoomStrc c;
+    ROOM c;
     memset(&c, 0, sizeof(c));
     Col::FreeRoomCollisionGrid(nullptr, &c);   // no grid: nothing to free
     Col::FreeRoomCollisionGrid(nullptr, nullptr);
@@ -522,7 +522,7 @@ TEST_CASE("d2common: the spiral search starts one step up and left") {
     POINT t;
     t.x = 110;
     t.y = 210;
-    D2RoomStrc * pRoom = nullptr;
+    ROOM * pRoom = nullptr;
     Col::FindFreeCoordSpiral(&r.a, &t, 1, COLBIT_WALL, &pRoom);
     CHECK(pRoom == &r.a);
     CHECK(t.x == 109);

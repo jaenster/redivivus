@@ -18,7 +18,7 @@
 struct D2RosterMercArg;
 struct D2RosterPetSeedStrc;
 struct D2RosterPetStrc;
-struct D2UnitStrc;
+struct UNIT;
 typedef uint32_t eD2LevelId;
 
 namespace D2Client::GAME::RosterPets {
@@ -40,10 +40,10 @@ void __fastcall RemoveRosterPet(int32_t nRosterGUID);
 int __fastcall GetPetOwnershipRelation(int32_t nRosterGUID);
 struct D2RosterPetSeedStrc * __fastcall GetSeed(int32_t nRosterGUID);
 // Returns 1 (hostile) or 0 (friendly) for two units. If pRosterUnit is a roster pet, hostility is determined by whether pUnit is the pet's owner (0) or not (delegates to CheckRostersArePartied). For non-pet units, returns 1 unless both are monsters that are allies via IsAllyOf. Null unit arguments always yield hostile.
-uint32_t __fastcall AreUnitsHostile(struct D2UnitStrc * pUnit, struct D2UnitStrc * pRosterUnit);
-int32_t __fastcall CountRostersForUnitFilterBySkill(struct D2UnitStrc * pUnit, int32_t nSkillId);
-int32_t __fastcall GetRosterPetGUID(struct D2UnitStrc * pUnit, int32_t nSkillId, int32_t bAllowActive);
-BOOL __fastcall CheckIfUnitHasRosterPet(struct D2UnitStrc * pUnit);
+uint32_t __fastcall AreUnitsHostile(struct UNIT * pUnit, struct UNIT * pRosterUnit);
+int32_t __fastcall CountRostersForUnitFilterBySkill(struct UNIT * pUnit, int32_t nSkillId);
+int32_t __fastcall GetRosterPetGUID(struct UNIT * pUnit, int32_t nSkillId, int32_t bAllowActive);
+BOOL __fastcall CheckIfUnitHasRosterPet(struct UNIT * pUnit);
 void __stdcall UpdateHostileColors();
 void __fastcall UpdateLifeAndArea(DWORD nRosterGUID, int32_t nHpPercent, uint16_t eLevel);
 int32_t __fastcall GetRosterPerHPPercent(int32_t nRosterGUID);
@@ -53,7 +53,7 @@ int32_t __fastcall GetRosterClass(int32_t nRosterGUID);
 DWORD __fastcall GetRosterOwnerGUID(DWORD nRosterGUID);
 int32_t __fastcall GetSkillId(int32_t nRosterGUID);
 // Returns 1 if pUnit is hostile to the local player, 0 if friendly. If pUnit is a known roster pet, resolves to the pet's owner GUID first. Then queries the player-list hostility flag (bit 8) between the resolved GUID and the local player's GUID via GetFlag. Halts if the local player unit is missing.
-uint32_t __fastcall IsUnitHostileToPlayer(struct D2UnitStrc * pUnit);
+uint32_t __fastcall IsUnitHostileToPlayer(struct UNIT * pUnit);
 void __fastcall UpdateMercHostileColors(int32_t nOwnerGUID);
 #endif // D2_MODULE_D2Client
 // 1 internal function (defined in .cpp)

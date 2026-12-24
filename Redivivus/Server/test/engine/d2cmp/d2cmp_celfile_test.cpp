@@ -58,7 +58,7 @@ std::vector<uint8_t> DrawFrame(DC6 * pDC6, int32_t nDirection, int32_t nFrame, i
     tGfx.pDC6 = pDC6;
     tGfx.nDirection = nDirection;
     tGfx.nFrameNumber = nFrame;
-    tGfx.pDC6Block = CelCmp::GetDC6BlockFromGfxData(&tGfx);
+    tGfx.hCel = CelCmp::GetDC6BlockFromGfxData(&tGfx);
     std::vector<uint8_t> aCanvas(kCanvasW * kCanvasH, 0);
     CelCmp::DrawCelFrame(&tGfx, nX, nY, 0, 0, aCanvas.data(), kCanvasH, kCanvasW, nullptr, nullptr, nullptr);
     return aCanvas;
@@ -225,7 +225,7 @@ TEST_CASE("d2cmp: DrawCelFrameFromGfxData draws the rows between its two clip ro
     CelCmp::FreeCachedCelFrame(nKey);
     D2GfxDataStrc tGfx = {};
     tGfx.pDC6 = pDC6;
-    tGfx.pDC6Block = CelCmp::GetDC6BlockFromGfxData(&tGfx);
+    tGfx.hCel = CelCmp::GetDC6BlockFromGfxData(&tGfx);
 
     // Clip rows 0 and nH: the whole frame, as DrawCelFrame draws it.
     std::vector<uint8_t> aCanvas(kCanvasW * kCanvasH, 0);
@@ -255,7 +255,7 @@ TEST_CASE("d2cmp: DrawCelFrameCentered draws the frame's shadow in one colour") 
     CelCmp::FreeCachedCelFrame(nKey);
     D2GfxDataStrc tGfx = {};
     tGfx.pDC6 = pDC6;
-    tGfx.pDC6Block = CelCmp::GetDC6BlockFromGfxData(&tGfx);
+    tGfx.hCel = CelCmp::GetDC6BlockFromGfxData(&tGfx);
     std::vector<uint8_t> aCanvas(kCanvasW * kCanvasH, 0);
     CelCmp::DrawCelFrameCentered(&tGfx, 40, 50, 0, 0, aCanvas.data(), kCanvasH, kCanvasW, nullptr, 0x77);
     // A solid frame: nH/2 rows of nW pixels, each row one up and one left of the previous.
@@ -348,7 +348,7 @@ TEST_CASE("d2cmp: a raw RGB cel file keeps its pixels and converts to palette in
     DC6 * pRaw = nullptr;
     REQUIRE(CelCmp::CreateCelFileFromCache(nKey, &pRaw) == 0);
     CelCmp::FreeCachedCelFrame(nKey);
-    CHECK(pRaw->nFlags == 4);
+    CHECK(pRaw->dwFlags == 4);
     std::vector<uint8_t> aCopy(nW * nH * 3, 0);
     CHECK(CelCmp::CopyCelDataToBuffer(pRaw, 0, 0, aCopy.data()) == 1);
     CHECK(aCopy == aRgb);
@@ -372,7 +372,7 @@ TEST_CASE("d2cmp: a raw RGB cel file keeps its pixels and converts to palette in
     CHECK(CelCmp::AllocDecodedCelFile(pRaw, &pIndexed, (uint8_t *)&RgbToIndex, dwKey) == 1);
     REQUIRE(pIndexed != nullptr);
     CHECK(pIndexed->nVersion == 6);
-    CHECK(pIndexed->nFlags == 0);
+    CHECK(pIndexed->dwFlags == 0);
     CHECK(pIndexed->nFormat == 0);
     CHECK(DrawFrame(pIndexed, 0, 0, 40, 40) == Expected(aIndex, nW, nH, 41, 42));
     FreeBuiltCelFile(pIndexed);
@@ -407,7 +407,7 @@ TEST_CASE("d2cmp: DC6 files from the MPQs prepare and draw as their headers say"
         DC6 * pDC6 = nullptr;
         CelCmp::FixupPointersAndPrepare((DC6 *)pFile, &pDC6, (char *)__FILE__, __LINE__, -1, (char *)szFile);
         REQUIRE(pDC6 != nullptr);
-        CHECK((pDC6->nFlags & 3) == 3);
+        CHECK((pDC6->dwFlags & 3) == 3);
         CHECK(pDC6->nDirections == nDirections);
         CHECK(CelCmp::ImageGetFramesCount(pDC6) == nFrames);
         for (int32_t i = 0; i < nDirections * nFrames; i++) {

@@ -240,7 +240,7 @@
       "dh": "c001294b",
       "paramStorage": [
         [
-          "pErrorData",
+          "errInfo",
           "ECX:4"
         ]
       ]

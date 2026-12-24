@@ -27,7 +27,7 @@
         "D2ObjectInitFnArg",
         "D2QuestDataA3Q6Strc",
         "D2QuestDataStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "0667c472",
       "paramStorage": [
@@ -87,7 +87,7 @@
       "usedTypes": [
         "D2QuestDataA3Q6Strc",
         "D2QuestDataStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "ae9c1ad6",
@@ -153,7 +153,7 @@
       "usedTypes": [
         "D2BitBufferStrc",
         "D2QuestDataStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "0540e853",
       "paramStorage": [
@@ -195,7 +195,7 @@
       "usedTypes": [
         "D2BitBufferStrc",
         "D2QuestDataStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "40340e11",
@@ -240,7 +240,7 @@
       "usedTypes": [
         "D2QuestDataA3Q7Strc",
         "D2QuestDataStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -280,8 +280,8 @@
         "D2ObjectInitFnArg",
         "D2QuestDataA3Q7Strc",
         "D2QuestDataStrc",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "int32_t"
       ],
       "dh": "6bac11cd",
@@ -308,13 +308,13 @@
         "GetQuestState",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "SetQuestState"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eAct"
       ],
@@ -419,9 +419,9 @@
       "usedTypes": [
         "D2QuestDataA3Q7Strc",
         "D2QuestDataStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "POINT",
         "SGAMEDATA",
         "uint8_t"
@@ -455,7 +455,7 @@
       ],
       "usedTypes": [
         "D2QuestDataA3Q7Strc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "af177b7c",

@@ -164,7 +164,7 @@ BOOL __fastcall DrawImage(D2GfxDataStrc * pData, int nPosX, int nPosY, DWORD dwG
       return 0;
     }
 
-    if (CheckDC6Visibility(pData->pDC6Block, nPosX, nPosY, 0)) {
+    if (CheckDC6Visibility(pData->hCel, nPosX, nPosY, 0)) {
       return 0;
     }
 
@@ -188,7 +188,7 @@ BOOL __fastcall DrawShiftedImage(D2GfxDataStrc * pData, int nPosX, int nPosY, DW
       return 0;
     }
 
-    if (CheckDC6Visibility(pData->pDC6Block, nPosX, nPosY, 0)) {
+    if (CheckDC6Visibility(pData->hCel, nPosX, nPosY, 0)) {
       return 0;
     }
 
@@ -217,7 +217,7 @@ void __fastcall DrawVerticalCropImage(D2GfxDataStrc * pData, int nPosX, int nPos
       return;
     }
 
-    if (CheckDC6Visibility(pData->pDC6Block, nPosX, nPosY, 0)) {
+    if (CheckDC6Visibility(pData->hCel, nPosX, nPosY, 0)) {
       return;
     }
 
@@ -246,7 +246,7 @@ void __fastcall DrawClippedImage(D2GfxDataStrc * pData, int32_t nPosX, int32_t n
       return;
     }
 
-    bOutOfBounds = CalcCropRect(pData->pDC6Block, nPosY, nPosX, &__frame0.nCropLeft, (uint32_t*)pCropRect);
+    bOutOfBounds = CalcCropRect(pData->hCel, nPosY, nPosX, &__frame0.nCropLeft, (uint32_t*)pCropRect);
     if (bOutOfBounds) {
       return;
     }
@@ -262,7 +262,7 @@ void __fastcall DrawShadow(D2GfxDataStrc * pData, int nPosX, int nPosY) {
       return;
     }
 
-    if (CheckDC6Visibility(pData->pDC6Block, nPosX, nPosY, 1)) {
+    if (CheckDC6Visibility(pData->hCel, nPosX, nPosY, 1)) {
       return;
     }
 

@@ -30,7 +30,7 @@ struct Tally {
 };
 
 void KillRows(Field & f, int nFirst, int nLast, uint32_t nSeedBase, Tally & t) {
-    const int nRows = D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize;
+    const int nRows = D2Common::ITEMS::Items::sgptDataTable->nMonsterStats;
     for (int nClass = nFirst; nClass <= nLast && nClass < nRows; nClass++) {
         if (Skips(nClass)) {
             continue;
@@ -38,14 +38,14 @@ void KillRows(Field & f, int nFirst, int nLast, uint32_t nSeedBase, Tally & t) {
         CAPTURE(nClass);
         UnitScope tScope;
         const size_t nItemsBefore = d2game_units::UnitsOfType(UNIT_ITEM).size();
-        D2UnitStrc * pKiller = nullptr;
+        UNIT * pKiller = nullptr;
         if (nClass % 3 == 0) {
             pKiller = f.Player();
         } else if (nClass % 3 == 1) {
             pKiller = f.Spawn(kFallen, -4, 0, nSeedBase + 0x800 + (uint32_t)nClass);
         }
-        D2UnitStrc * pMon = f.Spawn(nClass, 3, 0, nSeedBase + (uint32_t)nClass);
-        if (!pMon || D2Common::DATATBLS::ItemStats::StatsGetState(pMon, STATE_uninterruptable)) {
+        UNIT * pMon = f.Spawn(nClass, 3, 0, nSeedBase + (uint32_t)nClass);
+        if (!pMon || D2Common::DATATBLS::ItemStats::StatsGetState(pMon, UNIT_STATE_UNINTERRUPTABLE)) {
             continue;
         }
         // A quest monster (one the spawn gave a quest event list) would move the shared game's quest
@@ -53,7 +53,7 @@ void KillRows(Field & f, int nFirst, int nLast, uint32_t nSeedBase, Tally & t) {
         if (pMon->uSideData.pServerSide.pQuestEventList) {
             continue;
         }
-        const uint32_t nGuid = pMon->nUnitGUID;
+        const uint32_t nGuid = pMon->dwId;
         // monstats.txt killable 0 (the town NPCs, the hirelings): KillMonster returns at once.
         if (!D2Common::DATATBLS::MonsterTbls::MonStatsGetFlagsByBitOffset(nClass, killable)) {
             const uint32_t eMode = Mode(pMon);
@@ -64,7 +64,7 @@ void KillRows(Field & f, int nFirst, int nLast, uint32_t nSeedBase, Tally & t) {
         d2game_units::ResetSeed(nSeedBase + 0x400 + (uint32_t)nClass);
         D2Game::UNIT::SUnitDmg::KillMonster(f.Game(), pMon, pKiller, 1);
         t.nKilled++;
-        D2UnitStrc * p = FindMonster(nGuid);
+        UNIT * p = FindMonster(nGuid);
         // KillMonster leaves the unit dying or dead, or (a death that frees it) gone; it never stays
         // in a living mode with its class unchanged.
         if (p && p->nClassId == nClass) {
@@ -81,7 +81,7 @@ void KillRows(Field & f, int nFirst, int nLast, uint32_t nSeedBase, Tally & t) {
         }
         p = FindMonster(nGuid);
         if (p && p->nClassId == nClass && D2Common::Units::UnitGetRoom(p)) {
-            CHECK(Stat(p, UNITSTAT_hitpoints) >= 0);
+            CHECK(Stat(p, STATS_HITPOINTS) >= 0);
         }
         if (d2game_units::UnitsOfType(UNIT_ITEM).size() > nItemsBefore) {
             t.nDropped++;

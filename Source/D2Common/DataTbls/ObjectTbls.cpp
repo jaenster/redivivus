@@ -10,18 +10,20 @@
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
 
-static D2ShrinesTxt * pTxtShrines = 0; D2_STATIC_GUARD(pTxtShrines, "pTxtShrines");
-static int nTxtShrinesSize = 0; D2_STATIC_GUARD(nTxtShrinesSize, "nTxtShrinesSize");
+struct D2ShrineDataTableStrc {
+    D2ShrinesTxt * pTxtShrines;
+    int nShrineCount;
+};
+static D2ShrineDataTableStrc sgtShrineDataTable = {}; D2_STATIC_GUARD(sgtShrineDataTable, "sgtShrineDataTable");
 namespace D2Common::DATATBLS::ObjectTbls {
-D2ObjectsTxt * sgpTxtObjects = 0; D2_GLOBAL_GUARD(sgpTxtObjects, "D2Common::DATATBLS::ObjectTbls::sgpTxtObjects");
-int nTxtObjectsSize = 0; D2_GLOBAL_GUARD(nTxtObjectsSize, "D2Common::DATATBLS::ObjectTbls::nTxtObjectsSize");
+D2ObjectDataTableStrc sgtObjectDataTable = {}; D2_GLOBAL_GUARD(sgtObjectDataTable, "D2Common::DATATBLS::ObjectTbls::sgtObjectDataTable");
 } // namespace D2Common::DATATBLS::ObjectTbls
 static D2ObjGroupTxt * pTxtObjGroup = 0; D2_STATIC_GUARD(pTxtObjGroup, "pTxtObjGroup");
 static int nTxtObjGroupSize = 0; D2_STATIC_GUARD(nTxtObjGroupSize, "nTxtObjGroupSize");
 
 namespace D2Common::DATATBLS::ObjectTbls {
 
-// Builds the field-descriptor table for Objects.txt (158 columns: name, animation frame counts/deltas, per-mode flags, components, parms, draw/AI function indices, etc.) and compiles it into the global sgpTxtObjects bin table via CompileTxt (row stride 0x1c0). Post-compile per row: zeroes the wide-name buffer, resolves the localized display name from the string table into it, and left-shifts the eight FrameCnt fields by 8 (fixed-point scale). Side-effects: writes sgpTxtObjects / nTxtObjectsSize. __fastcall, pMemory = the data-table memory pool. Called once at data-table load.
+// Builds the field-descriptor table for Objects.txt (158 columns: name, animation frame counts/deltas, per-mode flags, components, parms, draw/AI function indices, etc.) and compiles it into the global sgtObjectDataTable.pTxtObjects bin table via CompileTxt (row stride 0x1c0). Post-compile per row: zeroes the wide-name buffer, resolves the localized display name from the string table into it, and left-shifts the eight FrameCnt fields by 8 (fixed-point scale). Side-effects: writes sgtObjectDataTable.pTxtObjects / sgtObjectDataTable.nObjectCount. __fastcall, pMemory = the data-table memory pool. Called once at data-table load.
 // 1.14d mac: 0014ab5d
 void __fastcall AllocTxtObjects(D2PoolManagerStrc * pMemory) {
     D2BinFieldInputStrc objects[158] = {
@@ -105,7 +107,7 @@ void __fastcall AllocTxtObjects(D2PoolManagerStrc * pMemory) {
       {"OrderFlag6", FIELDTYPE_CHAR, 0, 0x137, 0},
       {"OrderFlag7", FIELDTYPE_CHAR, 0, 0x138, 0},
       {"EnvEffect", FIELDTYPE_CHAR, 0, 0x139, 0},
-      {"IsDoor", FIELDTYPE_CHAR, 0, 0x13a, 0},
+      {"UnitIsDoor", FIELDTYPE_CHAR, 0, 0x13a, 0},
       {"BlocksVis", FIELDTYPE_CHAR, 0, 0x13b, 0},
       {"Orientation", FIELDTYPE_CHAR, 0, 0x13c, 0},
       {"Trans", FIELDTYPE_CHAR, 0, 0x13e, 0},
@@ -184,15 +186,15 @@ void __fastcall AllocTxtObjects(D2PoolManagerStrc * pMemory) {
       {"AutoMap", FIELDTYPE_INT, 0, 0x1bc, 0},
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
-    sgpTxtObjects = (D2ObjectsTxt*)DataTbls::CompileTxt(pMemory, "objects", objects, &nTxtObjectsSize, 0x1c0);
+    sgtObjectDataTable.pTxtObjects = (D2ObjectsTxt*)DataTbls::CompileTxt(pMemory, "objects", objects, &sgtObjectDataTable.nObjectCount, 0x1c0);
     int nObjIdx = 0;
-    if (nTxtObjectsSize <= 0) {
+    if (sgtObjectDataTable.nObjectCount <= 0) {
       return;
     }
 
     do {
       D2ObjectsTxt* pObjRow;
-      pObjRow = &sgpTxtObjects[nObjIdx];
+      pObjRow = &sgtObjectDataTable.pTxtObjects[nObjIdx];
       memset(pObjRow->NameWideString, 0, sizeof(pObjRow->NameWideString));
       D2Lang::Unicode::UNISYS::strncpy(pObjRow->NameWideString, D2Lang::StrTable::strtable::GetStringByKey((uint8_t*)pObjRow->Name), _countof(pObjRow->NameWideString));
       pObjRow->FrameCnt[0] <<= 8;
@@ -204,28 +206,28 @@ void __fastcall AllocTxtObjects(D2PoolManagerStrc * pMemory) {
       pObjRow->FrameCnt[6] <<= 8;
       pObjRow->FrameCnt[7] <<= 8;
       nObjIdx++;
-    } while (nObjIdx < nTxtObjectsSize);
+    } while (nObjIdx < sgtObjectDataTable.nObjectCount);
 }
 
 // 1.14d mac: 0014ac81
-D2ObjectsTxt * __stdcall ObjectsGetLine(int32_t nClassId) {
-    if (!(nClassId < nTxtObjectsSize)) {
+D2ObjectsTxt * __stdcall ObjectsGetLine(int32_t nIndex) {
+    if (!(nIndex < sgtObjectDataTable.nObjectCount)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdd);
       exit(-1);
     }
-    if (!(nClassId >= 0)) {
+    if (!(nIndex >= 0)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xde);
       exit(-1);
     }
 
-    return sgpTxtObjects + nClassId;
+    return sgtObjectDataTable.pTxtObjects + nIndex;
 }
 
 // 1.14d mac: 0014acef
 void __stdcall FreeTxtObjects() {
-    DataTbls::UnloadBin(sgpTxtObjects);
-    sgpTxtObjects = 0;
-    nTxtObjectsSize = 0;
+    DataTbls::UnloadBin(sgtObjectDataTable.pTxtObjects);
+    sgtObjectDataTable.pTxtObjects = 0;
+    sgtObjectDataTable.nObjectCount = 0;
 }
 
 // 1.14d mac: 0014ad22
@@ -280,7 +282,7 @@ D2ObjGroupTxt * __stdcall GetObjGroupTxtRecord(int32_t nIndex) {
     return nullptr;
 }
 
-// Initialises and compiles the shrines.txt binary table into sgtDataTable. Declares an 11-entry D2BinFieldInputStrc descriptor array mapping shrines columns (Code, Arg0, Arg1, Duration in frames, reset time in minutes, rarity, view name, niftyphrase, effectclass, LevelMin) to their offsets within D2ShrinesTxt (row size 0xB8), then calls CompileTxt to parse and store the result in pTxtShrines/nTxtShrinesSize.
+// Initialises and compiles the shrines.txt binary table into sgtDataTables. Declares an 11-entry D2BinFieldInputStrc descriptor array mapping shrines columns (Code, Arg0, Arg1, Duration in frames, reset time in minutes, rarity, view name, niftyphrase, effectclass, LevelMin) to their offsets within D2ShrinesTxt (row size 0xB8), then calls CompileTxt to parse and store the result in sgtShrineDataTable.pTxtShrines/sgtShrineDataTable.nShrineCount.
 // 1.14d mac: 0014adfd
 void __fastcall AllocTxtShrines(D2PoolManagerStrc * pMemory) {
     D2BinFieldInputStrc shrines[11] = {
@@ -296,33 +298,33 @@ void __fastcall AllocTxtShrines(D2PoolManagerStrc * pMemory) {
       {"LevelMin", FIELDTYPE_INT, 0, 0xb4, 0},
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
-    pTxtShrines = (D2ShrinesTxt*)DataTbls::CompileTxt(pMemory, "shrines", shrines, &nTxtShrinesSize, 0xb8);
+    sgtShrineDataTable.pTxtShrines = (D2ShrinesTxt*)DataTbls::CompileTxt(pMemory, "shrines", shrines, &sgtShrineDataTable.nShrineCount, 0xb8);
 }
 
 // 1.14d mac: 0014ae82
-D2ShrinesTxt * __stdcall ShrinesGetLine(int32_t nShrineId) {
-    if (!(nShrineId < nTxtShrinesSize)) {
+D2ShrinesTxt * __stdcall ShrinesGetLine(int32_t nIndex) {
+    if (!(nIndex < sgtShrineDataTable.nShrineCount)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x15f);
       exit(-1);
     }
-    if (!(nShrineId >= 0)) {
+    if (!(nIndex >= 0)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x160);
       exit(-1);
     }
 
-    return pTxtShrines + nShrineId;
+    return sgtShrineDataTable.pTxtShrines + nIndex;
 }
 
 // 1.14d mac: 0014aef0
 int32_t __stdcall GetShrinesSize() {
-    return nTxtShrinesSize;
+    return sgtShrineDataTable.nShrineCount;
 }
 
 // 1.14d mac: 0014af01
 void __stdcall ShrinesFree() {
-    DataTbls::UnloadBin(pTxtShrines);
-    pTxtShrines = 0;
-    nTxtShrinesSize = 0;
+    DataTbls::UnloadBin(sgtShrineDataTable.pTxtShrines);
+    sgtShrineDataTable.pTxtShrines = 0;
+    sgtShrineDataTable.nShrineCount = 0;
 }
 
 } // namespace D2Common::DATATBLS::ObjectTbls

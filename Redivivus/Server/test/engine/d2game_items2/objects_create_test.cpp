@@ -27,12 +27,12 @@ namespace Obj = D2Game::Objects;
 // the generation context.
 struct SeedGuard {
     ::SGAMEDATA * pGame;
-    D2RoomStrc * pRoom;
+    ROOM * pRoom;
     D2SeedStrc sControl;
     D2SeedStrc sRoom;
     D2SeedStrc sGame;
     uint32_t aUniqueBits[sizeof(::SGAMEDATA::fUniqueSpawn) / sizeof(uint32_t)];
-    SeedGuard(::SGAMEDATA * g, D2RoomStrc * r) : pGame(g), pRoom(r), sControl(g->pObjectControl->sSeed), sRoom(r->sSeed), sGame(g->pGameSeed) {
+    SeedGuard(::SGAMEDATA * g, ROOM * r) : pGame(g), pRoom(r), sControl(g->pObjectControl->sSeed), sRoom(r->sSeed), sGame(g->pGameSeed) {
         memcpy(aUniqueBits, g->fUniqueSpawn, sizeof(aUniqueBits));
         memset(g->fUniqueSpawn, 0, sizeof(g->fUniqueSpawn));
     }
@@ -88,12 +88,12 @@ TEST_CASE("d2game items2: a random shrine of each band takes a shrines.txt row o
         bool aSeen[16] = {};
         for (int nTry = 0; nTry < 24; nTry++) {
             UnitScope tScope;
-            D2UnitStrc * pShrine = Obj::InitUnitObject(w.pGame, w.pRoom, b.nId, w.nX + 4, w.nY + 4, 0);
+            UNIT * pShrine = Obj::InitUnitObject(w.pGame, w.pRoom, b.nId, w.nX + 4, w.nY + 4, 0);
             REQUIRE(pShrine != nullptr);
             // Class 0x88 for every band.
-            CHECK(pShrine->eUnitType == UNIT_OBJECT);
+            CHECK(pShrine->eType == UNIT_OBJECT);
             CHECK(pShrine->nClassId == 0x88);
-            const int nRow = pShrine->pUnitData.pUnitDataObject->nShrineId;
+            const int nRow = pShrine->uTypeData.pUnitDataObject->nShrineId;
             CHECK(Contains(b.aRows, b.nRows, nRow));
             aSeen[nRow & 15] = true;
         }
@@ -115,7 +115,7 @@ TEST_CASE("d2game items2: an Act I random chest is one of the 13 default chest c
     bool aSeen[0x100] = {};
     for (int nTry = 0; nTry < 40; nTry++) {
         UnitScope tScope;
-        D2UnitStrc * pChest = Obj::InitUnitObject(w.pGame, w.pRoom, 0x245, w.nX + 4, w.nY + 4, 0);
+        UNIT * pChest = Obj::InitUnitObject(w.pGame, w.pRoom, 0x245, w.nX + 4, w.nY + 4, 0);
         REQUIRE(pChest != nullptr);
         CHECK(Contains(kDefault, 13, (int)pChest->nClassId));
         if (!aSeen[pChest->nClassId & 0xff]) {
@@ -125,7 +125,7 @@ TEST_CASE("d2game items2: an Act I random chest is one of the 13 default chest c
     }
     CHECK(nDistinct > 1);
     UnitScope tScope;
-    D2UnitStrc * pForced = Obj::CreateRandomChest(w.pGame, w.pRoom, 0x173, w.nX + 4, w.nY + 4, 0);
+    UNIT * pForced = Obj::CreateRandomChest(w.pGame, w.pRoom, 0x173, w.nX + 4, w.nY + 4, 0);
     REQUIRE(pForced != nullptr);
     CHECK(pForced->nClassId == 0x173);
 }
@@ -137,13 +137,13 @@ TEST_CASE("d2game items2: a random sparkly chest outside the Maggot Lair is mark
     const int kDefault[13] = {5, 6, 0x8b, 0x8c, 0x8d, 0x90, 0xb0, 0xb1, 0xc6, 0xf0, 0xf1, 0xf2, 0xf3};
     for (int nTry = 0; nTry < 8; nTry++) {
         UnitScope tScope;
-        // Index 6 of RandomObjectsInit: CreateRandomSparklyChest (mac 001ee131).
-        D2UnitStrc * pChest = Obj::InitUnitObject(w.pGame, w.pRoom, 0x244, w.nX + 4, w.nY + 4, 0);
+        // Index 6 of sgPresetStuff: CreateRandomSparklyChest (mac 001ee131).
+        UNIT * pChest = Obj::InitUnitObject(w.pGame, w.pRoom, 0x244, w.nX + 4, w.nY + 4, 0);
         REQUIRE(pChest != nullptr);
         CHECK(Contains(kDefault, 13, (int)pChest->nClassId));
         CHECK(D2Game::UNIT::SUnit::GetSparklyChestFlag(pChest) == 1);
         CHECK((pChest->eUnitFlags & UNITFLAG_OBJPREOPERATE) != 0);
-        CHECK(ModeOf(pChest) == eD2ObjectAnimMode_ns::Neutral);
+        CHECK(ModeOf(pChest) == OBJECT_MODE_NEUTRAL);
     }
 }
 
@@ -152,34 +152,34 @@ TEST_CASE("d2game items2: PopulateGridObjects fills the grid on a 2-subtile stri
     ::SGAMEDATA * pGame = d2game_items::Town().pGame;
     int nX = 0;
     int nY = 0;
-    D2RoomStrc * pRoom = EngineTest::PopulatedRoom(pGame, LEVEL_ColdPlains, &nX, &nY);
+    ROOM * pRoom = EngineTest::PopulatedRoom(pGame, LEVEL_ColdPlains, &nX, &nY);
     REQUIRE(pRoom != nullptr);
     SeedGuard tSeeds(pGame, pRoom);
     UnitScope tScope;
     D2DrlgRoomCoordsStrc sBounds = {};
     D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &sBounds);
-    REQUIRE(sBounds.dwXSize >= 8);
-    REQUIRE(sBounds.dwYSize >= 8);
+    REQUIRE(sBounds.nSizeGameX >= 8);
+    REQUIRE(sBounds.nSizeGameY >= 8);
     // Always returns 1.
     CHECK(Obj::PopulateGridObjects(pGame, pRoom, &sBounds) == 1);
     // PopulateGridObjects (mac 001ec8dd): class 7 for three rolls in four, else 0xb, placed at
     // x = xStart + 2k, y = yStart + 2k where sRoomCheckSpawnCollisionSimple allows it, that is past
     // start + 2 and before start + size - objects.txt row 7's size; at most 32 objects.
     const D2ObjectsTxt * pRow7 = ObjTxt(7);
-    const std::vector<D2UnitStrc *> tAdded = AddedOfType(tScope, UNIT_OBJECT);
+    const std::vector<UNIT *> tAdded = AddedOfType(tScope, UNIT_OBJECT);
     CHECK(tAdded.size() <= 32u);
     CHECK(tAdded.size() > 0u);
-    for (D2UnitStrc * p : tAdded) {
+    for (UNIT * p : tAdded) {
         CAPTURE(p->nClassId);
         CHECK((p->nClassId == 7 || p->nClassId == 0xb));
         const int nObjX = D2Common::Units::GetXPosFromDynamicPathUnit(p);
         const int nObjY = D2Common::Units::GetYPosFromDynamicPathUnit(p);
-        CHECK((nObjX - sBounds.dwXStart) % 2 == 0);
-        CHECK((nObjY - sBounds.dwYStart) % 2 == 0);
-        CHECK(nObjX > sBounds.dwXStart + 2);
-        CHECK(nObjY > sBounds.dwYStart + 2);
-        CHECK(nObjX < sBounds.dwXStart + sBounds.dwXSize - (int)pRow7->SizeX);
-        CHECK(nObjY < sBounds.dwYStart + sBounds.dwYSize - (int)pRow7->SizeY);
+        CHECK((nObjX - sBounds.nBackCornerGameX) % 2 == 0);
+        CHECK((nObjY - sBounds.nBackCornerGameY) % 2 == 0);
+        CHECK(nObjX > sBounds.nBackCornerGameX + 2);
+        CHECK(nObjY > sBounds.nBackCornerGameY + 2);
+        CHECK(nObjX < sBounds.nBackCornerGameX + sBounds.nSizeGameX - (int)pRow7->SizeX);
+        CHECK(nObjY < sBounds.nBackCornerGameY + sBounds.nSizeGameY - (int)pRow7->SizeY);
     }
 }
 
@@ -188,7 +188,7 @@ TEST_CASE("d2game items2: PopulateGridItems drops level-capped spawnable items o
     ::SGAMEDATA * pGame = d2game_items::Town().pGame;
     int nX = 0;
     int nY = 0;
-    D2RoomStrc * pRoom = EngineTest::PopulatedRoom(pGame, LEVEL_ColdPlains, &nX, &nY);
+    ROOM * pRoom = EngineTest::PopulatedRoom(pGame, LEVEL_ColdPlains, &nX, &nY);
     REQUIRE(pRoom != nullptr);
     SeedGuard tSeeds(pGame, pRoom);
     UnitScope tScope;
@@ -204,14 +204,14 @@ TEST_CASE("d2game items2: PopulateGridItems drops level-capped spawnable items o
         nItemLevel = 1;
     }
     const int32_t nGold = d2game_items::ClassIdOf("gld");
-    const std::vector<D2UnitStrc *> tAdded = AddedOfType(tScope, UNIT_ITEM);
+    const std::vector<UNIT *> tAdded = AddedOfType(tScope, UNIT_ITEM);
     // PopulateGridItems (mac 001ecad8): cells from start + 1 on a stride of 2, at most 12 subtiles of
     // each axis, so at most 6 x 6 = 36 cells, and it stops at 32.
     CHECK(tAdded.size() > 0u);
     CHECK(tAdded.size() <= 32u);
-    for (D2UnitStrc * p : tAdded) {
+    for (UNIT * p : tAdded) {
         CAPTURE(p->nClassId);
-        CHECK(d2game_items::ModeOf(p) == eD2ItemAnimMode_ns::Ground);
+        CHECK(d2game_items::ModeOf(p) == ITEM_MODE_GROUND);
         if ((int32_t)p->nClassId == nGold) {
             continue;
         }
@@ -228,7 +228,7 @@ TEST_CASE("d2game items2: SpawnRandomItemInRoom reports the generation context i
     ::SGAMEDATA * pGame = d2game_items::Town().pGame;
     int nX = 0;
     int nY = 0;
-    D2RoomStrc * pRoom = EngineTest::PopulatedRoom(pGame, LEVEL_ColdPlains, &nX, &nY);
+    ROOM * pRoom = EngineTest::PopulatedRoom(pGame, LEVEL_ColdPlains, &nX, &nY);
     REQUIRE(pRoom != nullptr);
     SeedGuard tSeeds(pGame, pRoom);
     // The room seed rolls the item class and the game seed the item's own seed (SetSeed), so both
@@ -242,7 +242,7 @@ TEST_CASE("d2game items2: SpawnRandomItemInRoom reports the generation context i
         POINT tAt = {nX, nY};
         D2ItemGenContextStrc sCtx;
         memset(&sCtx, 0, sizeof(sCtx));
-        D2UnitStrc * pItem = D2Game::ITEMS::Items::Drop::SpawnRandomItemInRoom(pGame, pRoom, &tAt, &sCtx);
+        UNIT * pItem = D2Game::ITEMS::Items::Drop::SpawnRandomItemInRoom(pGame, pRoom, &tAt, &sCtx);
         REQUIRE(pItem != nullptr);
         // The context SpawnRandomItemInRoom fills: mode 3 (on the ground), quality QUALITY_INVALID
         // (rolled by CreateItemInstance), the item level from levels.txt, the rolled class.
@@ -251,7 +251,7 @@ TEST_CASE("d2game items2: SpawnRandomItemInRoom reports the generation context i
         CHECK(sCtx.nItemLevel == (nMonLvl > 1 ? nMonLvl - 1 : nMonLvl));
         CHECK(sCtx.nItemClassid == (int32_t)pItem->nClassId);
         CHECK(sCtx.pGame == pGame);
-        CHECK(d2game_items::ModeOf(pItem) == eD2ItemAnimMode_ns::Ground);
+        CHECK(d2game_items::ModeOf(pItem) == ITEM_MODE_GROUND);
         // FindBestSpotToSpawnItem puts it at the spot written back.
         CHECK(D2Common::Units::GetXPosFromDynamicPathUnit(pItem) == (int)sCtx.nPosX);
         CHECK(D2Common::Units::GetYPosFromDynamicPathUnit(pItem) == (int)sCtx.nPosY);

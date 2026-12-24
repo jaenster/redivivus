@@ -467,7 +467,7 @@ TEST_CASE("storm: the dword-array helpers grow, copy, assign and trim") {
         CHECK(d->nCount == 2u);
         // With a start word, indices count from it.
         B::SetOffset(d.p(), 1);
-        CHECK(d->nStartWord == 1u);
+        CHECK(d->m_offset == 1u);
         CHECK(*B::GetPtrAtOffset(d.p(), 0) == 20u);
         uint32_t * pFar = B::GetPtrAtOffset(d.p(), 4);
         CHECK(pFar == d->pData + 5);
@@ -478,7 +478,7 @@ TEST_CASE("storm: the dword-array helpers grow, copy, assign and trim") {
         B::TrimToOffset(d.p());
         CHECK(d->nCount == 1u);
         B::SetOffset(d.p(), 0);
-        CHECK(d->nStartWord == 0u);
+        CHECK(d->m_offset == 0u);
         Raw<BigBuffer> e;
         CHECK(B::CopyAssign(e.p(), d.p()) == e.p());
         CHECK(e->nCount == 1u);

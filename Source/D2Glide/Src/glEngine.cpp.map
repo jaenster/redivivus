@@ -87,7 +87,7 @@
           "ECX:4"
         ],
         [
-          "nYStart",
+          "nY1",
           "EDX:4"
         ],
         [
@@ -95,7 +95,7 @@
           "Stack[0x4]:4"
         ],
         [
-          "nYEnd",
+          "nY2",
           "Stack[0x8]:4"
         ],
         [
@@ -216,7 +216,7 @@
       "dh": "849c9bd1",
       "paramStorage": [
         [
-          "pRect",
+          "prc",
           "ECX:4"
         ],
         [
@@ -249,7 +249,7 @@
       "dh": "369aec90",
       "paramStorage": [
         [
-          "pRect",
+          "prc",
           "ECX:4"
         ],
         [

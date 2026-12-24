@@ -42,17 +42,17 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2Wall2DrawListStrc {
     /* 0xEA64 */ uint32_t nWall2EntryCount; // entries used; BuildSceneDrawList zeroes it
     /* 0xEA68 */ int nWall2GridOriginX; // iso X of cell 0 (sIsInDrawGrid subtracts it)
     /* 0xEA6C */ int nWall2GridOriginY; // iso Y of cell 0
-    /* 0xEA70 */ struct D2Wall2CellStrc * pWall2; // nWall2GridDim*nWall2GridDim cells, (re)allocated by sAllocDrawList
+    /* 0xEA70 */ struct D2Wall2CellStrc * pSquares; // nWall2GridDim*nWall2GridDim cells, (re)allocated by sAllocDrawList
     /* 0xEA74 */ int nWall2CellCount; // cell count of the current pWall2 allocation; sAllocDrawList reallocates when it changes
-    /* 0xEA78 */ int32_t nWall2GridDim; // grid side: view width/0xa0 + 0xb + view height/0x50
+    /* 0xEA78 */ int32_t dwSquareSide; // grid side: view width/0xa0 + 0xb + view height/0x50
     /* 0xEA7C */ int nWall2GridWidth; // view width/0xa0 + 0xb
     /* 0xEA80 */ int nWall2GridHeight; // view height/0x50 + 0xc
 }; D2_PACKED_END
 
 #endif // D2_DEFINED_D2Wall2DrawListStrc
-#ifndef D2_DEFINED_D2GameViewStrc
-#define D2_DEFINED_D2GameViewStrc
-D2_PACKED_BEGIN struct __attribute__((packed)) D2GameViewStrc {
+#ifndef D2_DEFINED_TVIEWDATA
+#define D2_DEFINED_TVIEWDATA
+D2_PACKED_BEGIN struct __attribute__((packed)) TVIEWDATA {
     /* 0x00 */ uint32_t nFlags;
     /* 0x04 */ tagRECT pView;
     /* 0x14 */ tagRECT rcExtendedView;
@@ -64,4 +64,4 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GameViewStrc {
     /* 0x38 */ D2Wall2DrawListStrc sWall2; // wall2 draw list: pass mask, 3000-entry pool, count and the cell grid. sIsInDrawGrid and the Add*/Insert* helpers take &sWall2 and reach the grid fields through it
 }; D2_PACKED_END
 
-#endif // D2_DEFINED_D2GameViewStrc
+#endif // D2_DEFINED_TVIEWDATA

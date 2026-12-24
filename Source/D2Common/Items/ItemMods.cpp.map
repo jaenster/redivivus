@@ -39,11 +39,11 @@
       "dh": "91d9332a",
       "paramStorage": [
         [
-          "pMagicAffixLine",
+          "pMods",
           "ECX:4"
         ],
         [
-          "nIndex",
+          "nMod",
           "EAX:4"
         ]
       ]
@@ -108,11 +108,11 @@
           "ECX:4"
         ],
         [
-          "nIndex",
+          "nType",
           "EDX:4"
         ],
         [
-          "nModIndex",
+          "nMod",
           "EAX:4"
         ]
       ]
@@ -256,7 +256,7 @@
       "usedTypes": [
         "D2StatListExStrc",
         "D2StatListExStrc *",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -306,7 +306,7 @@
       ],
       "usedTypes": [
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -565,7 +565,7 @@
       ],
       "usedTypes": [
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -634,7 +634,7 @@
       ],
       "usedTypes": [
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitStat",
         "int32_t",
         "uint32_t"
@@ -707,7 +707,7 @@
         "D2SeedStrc",
         "D2SetsTxtFStrc",
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitStat",
         "int32_t",
         "uint16_t",
@@ -776,7 +776,7 @@
       ],
       "usedTypes": [
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitStat",
         "int32_t",
         "uint32_t"
@@ -845,7 +845,7 @@
       "usedTypes": [
         "D2SetsTxtFStrc",
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitStat",
         "int32_t",
         "uint32_t"
@@ -906,7 +906,7 @@
       ],
       "usedTypes": [
         "D2SetsTxtFStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitStat",
         "int32_t",
         "uint32_t"
@@ -966,7 +966,7 @@
         "sPropertyFuncSimpleStat"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitStat",
         "int32_t",
         "uint32_t"
@@ -1027,7 +1027,7 @@
       ],
       "usedTypes": [
         "D2SetsTxtFStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitStat",
         "int32_t",
         "uint32_t"
@@ -1088,7 +1088,7 @@
       ],
       "usedTypes": [
         "D2SetsTxtFStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitStat",
         "int32_t",
         "uint32_t"
@@ -1149,7 +1149,7 @@
       ],
       "usedTypes": [
         "D2SetsTxtFStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitStat",
         "int32_t",
         "uint32_t"
@@ -1209,7 +1209,7 @@
         "sPropertyFuncSimpleStat"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitStat",
         "int32_t",
         "uint32_t"
@@ -1274,7 +1274,7 @@
       "usedTypes": [
         "D2SeedStrc",
         "D2SetsTxtFStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitStat",
         "int32_t",
         "uint16_t",
@@ -1344,7 +1344,7 @@
       "usedTypes": [
         "D2SeedStrc",
         "D2SetsTxtFStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitStat",
         "int32_t",
         "uint16_t",
@@ -1417,7 +1417,7 @@
         "D2ItemsTxt",
         "D2SeedStrc",
         "D2SetsTxtFStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitStat",
         "int32_t",
         "uint16_t",
@@ -1490,7 +1490,7 @@
         "D2ItemsTxt",
         "D2SeedStrc",
         "D2SetsTxtFStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitStat",
         "int32_t",
         "uint16_t",
@@ -1564,7 +1564,7 @@
         "D2ItemsTxt",
         "D2SeedStrc",
         "D2SetsTxtFStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitStat",
         "int32_t",
         "uint16_t",
@@ -1627,7 +1627,7 @@
       ],
       "usedTypes": [
         "D2SetsTxtFStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitStat",
         "int32_t",
         "uint32_t"
@@ -1696,7 +1696,7 @@
         "D2SeedStrc",
         "D2SetsTxtFStrc",
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitStat",
         "int32_t",
         "uint32_t"
@@ -1762,7 +1762,7 @@
       "usedTypes": [
         "D2SetsTxtFStrc",
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitStat",
         "int32_t",
         "uint32_t"
@@ -1835,7 +1835,7 @@
         "D2ItemsTxt",
         "D2SetsTxtFStrc",
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitStat",
         "int32_t",
         "uint32_t"
@@ -1903,7 +1903,7 @@
       "usedTypes": [
         "D2SetsTxtFStrc",
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitStat",
         "int32_t",
         "uint32_t"
@@ -1971,7 +1971,7 @@
         "D2SeedStrc",
         "D2SetsTxtFStrc",
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitStat",
         "int32_t",
         "uint16_t",
@@ -2040,7 +2040,7 @@
         "D2SeedStrc",
         "D2SetsTxtFStrc",
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitStat",
         "int32_t",
         "uint16_t",
@@ -2109,7 +2109,7 @@
         "D2SeedStrc",
         "D2SetsTxtFStrc",
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitStat",
         "int32_t",
         "uint16_t",
@@ -2170,7 +2170,7 @@
       ],
       "usedTypes": [
         "D2SetsTxtFStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitStat",
         "int32_t",
         "uint32_t"
@@ -2235,7 +2235,7 @@
       "usedTypes": [
         "D2SeedStrc",
         "D2SetsTxtFStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitStat",
         "int32_t",
         "uint16_t",
@@ -2302,7 +2302,7 @@
         "SetUnitStat"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint16_t",
         "uint32_t"
@@ -2310,7 +2310,7 @@
       "dh": "51290204",
       "paramStorage": [
         [
-          "pUnit",
+          "pItem",
           "Stack[0x4]:4"
         ]
       ]
@@ -2351,7 +2351,7 @@
       ],
       "usedTypes": [
         "D2MagicAffixTxt",
-        "D2UnitStrc",
+        "UNIT",
         "uint16_t",
         "uint32_t",
         "uint8_t"
@@ -2387,7 +2387,7 @@
       ],
       "usedTypes": [
         "D2RareAffixTxt",
-        "D2UnitStrc",
+        "UNIT",
         "uint16_t",
         "uint32_t"
       ],
@@ -2415,12 +2415,12 @@
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
         "MatchesRepairType",
-        "GetItemDataType",
+        "ITEMSGetType",
         "ITEMSIsA"
       ],
       "usedTypes": [
         "D2RepairTypeEntryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2ItemTypes",
         "uint32_t"
       ],
@@ -2454,7 +2454,7 @@
       ],
       "usedTypes": [
         "D2SeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "678b7c46",
@@ -2481,7 +2481,7 @@
       ],
       "usedTypes": [
         "D2ItemsTxt",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "e3054d06",
       "paramStorage": [
@@ -2512,7 +2512,7 @@
       ],
       "usedTypes": [
         "D2SeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -2553,7 +2553,7 @@
         "D2ItemStatCostTxt",
         "D2SetsTxtFStrc",
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitStat",
         "int16_t",
         "int32_t",
@@ -2617,7 +2617,7 @@
       ],
       "usedTypes": [
         "D2SetsTxtFStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -2687,7 +2687,7 @@
       ],
       "usedTypes": [
         "D2SetsTxtFStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -2757,7 +2757,7 @@
       ],
       "usedTypes": [
         "D2SetsTxtFStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -2827,7 +2827,7 @@
       ],
       "usedTypes": [
         "D2SetsTxtFStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -2900,7 +2900,7 @@
       "usedTypes": [
         "D2ItemsTxt",
         "D2SetsTxtFStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -2974,7 +2974,7 @@
       "usedTypes": [
         "D2ItemsTxt",
         "D2SetsTxtFStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -3053,8 +3053,8 @@
       "usedTypes": [
         "D2ItemsTxt",
         "D2SetsTxtFStrc",
-        "D2UnitStrc",
-        "D2UnitStrc *",
+        "UNIT",
+        "UNIT *",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -3124,7 +3124,7 @@
       ],
       "usedTypes": [
         "D2SetsTxtFStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -3193,7 +3193,7 @@
       ],
       "usedTypes": [
         "D2SetsTxtFStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -3262,7 +3262,7 @@
       ],
       "usedTypes": [
         "D2SetsTxtFStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -3331,7 +3331,7 @@
       ],
       "usedTypes": [
         "D2SetsTxtFStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -3402,7 +3402,7 @@
       ],
       "usedTypes": [
         "D2SetsTxtFStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "int32_t",
         "uint32_t"
@@ -3475,7 +3475,7 @@
       ],
       "usedTypes": [
         "D2SetsTxtFStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -3554,7 +3554,7 @@
         "D2SetsTxtFStrc",
         "D2SkillsTxt",
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "int32_t",
         "uint32_t"
@@ -3625,7 +3625,7 @@
       "usedTypes": [
         "D2SetsTxtFStrc",
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -3694,7 +3694,7 @@
       ],
       "usedTypes": [
         "D2SetsTxtFStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -3763,7 +3763,7 @@
       ],
       "usedTypes": [
         "D2SetsTxtFStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -3833,7 +3833,7 @@
       ],
       "usedTypes": [
         "D2SetsTxtFStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -3903,7 +3903,7 @@
       "usedTypes": [
         "D2SetsTxtFStrc",
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -3972,7 +3972,7 @@
       ],
       "usedTypes": [
         "D2SetsTxtFStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -4041,7 +4041,7 @@
       ],
       "usedTypes": [
         "D2SetsTxtFStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -4110,7 +4110,7 @@
       ],
       "usedTypes": [
         "D2SetsTxtFStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -4179,7 +4179,7 @@
       ],
       "usedTypes": [
         "D2SetsTxtFStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -4251,7 +4251,7 @@
       ],
       "usedTypes": [
         "D2SetsTxtFStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -4321,7 +4321,7 @@
       ],
       "usedTypes": [
         "D2SetsTxtFStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -4389,7 +4389,7 @@
       "usedTypes": [
         "D2PropertiesTxt",
         "D2SetsTxtFStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -4457,7 +4457,7 @@
       ],
       "usedTypes": [
         "D2SetsTxtFStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint16_t",
         "uint32_t"
@@ -4534,7 +4534,7 @@
         "D2SetItemsTxt",
         "D2SetsTxtFStrc",
         "D2UniqueItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "uint16_t",
         "uint32_t"
       ],
@@ -4587,7 +4587,7 @@
         "D2RuneTableStrc",
         "D2SetsTxtFStrc",
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -4630,7 +4630,7 @@
         "D2SetItemsTxt",
         "D2SetsTxt",
         "D2SetsTxtFStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -4668,7 +4668,7 @@
       ],
       "usedTypes": [
         "D2SetsTxtFStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "7c330702",

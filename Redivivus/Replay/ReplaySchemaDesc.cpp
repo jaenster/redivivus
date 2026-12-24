@@ -17,6 +17,142 @@ const char * const kLabelNames[] = {"none", "own", "ownarray", "link", "backref"
                                     "infra", "client", "undefined", "unread"};
 const char kKindLetters[] = {'S', 'P', 'F', 'T', 'U', 'K'};
 
+// Records and fields the tree has renamed. A log describes its schema by the names of its day, and Migrate matches
+// them by name: a description is read with the current names. A field stands under its record's current name.
+const struct {
+    const char * szOld;
+    const char * szNew;
+} kRenamedRecords[] = {
+    {"D2RoomStrc", "ROOM"},
+    {"D2UnitStrc", "UNIT"},
+    {"D2DrlgActStrc", "ACT"},
+    {"D2DrlgStrc", "DRLG"},
+    {"D2RoomExStrc", "DRLG_ROOM"},
+    {"D2DrlgLevelStrc", "DRLG_LEVEL"},
+    {"D2ClientStrc", "SCLIENT"},
+};
+
+const struct {
+    const char * szRecord;
+    const char * szOld;
+    const char * szNew;
+} kRenamedFields[] = {
+    {"D2QuestDataStrc", "nQuestIdReal", "eFilter"},
+    {"D2UnitNodeStrc", "pUnit", "hUnit"},
+    {"D2DrlgTileDataStrc", "nTileType", "eTileType"},
+    {"D2UnitDataPlayerStrc", "pTradeCopyInventory", "hTrade"},
+    {"SGAMEDATA", "lpCriticalSection", "_ptLock"},
+    {"D2QuestDataCallbacksStrc", "fpQuestStateHandler", "pCallback"},
+    {"D2AiGeneralStrc", "fpFunction", "pfnAi"},
+    {"DRLG_ROOM", "pRoomTiles", "ptDrlgTiles"},
+    {"D2DynamicPathStrc", "pTargetUnit", "hTarget"},
+    {"D2UnitDataPlayerStrc", "bCutscenePending", "bBusy"},
+    {"D2PetListStrc", "nPets2", "nCurrent"},
+    {"D2DrlgRoomCoordsStrc", "dwXStart", "nBackCornerGameX"},
+    {"D2DrlgRoomCoordsStrc", "dwYStart", "nBackCornerGameY"},
+    {"D2DrlgRoomCoordsStrc", "dwXSize", "nSizeGameX"},
+    {"D2DrlgRoomCoordsStrc", "dwYSize", "nSizeGameY"},
+    {"D2RoomCollisionGridStrc", "sCoords", "tCoords"},
+    {"ROOM", "sCoords", "tCoords"},
+    {"UNIT", "pUnitData", "uTypeData"},
+    {"D2UnitDataUnion", "pUnitDataPlayer", "ptPlrInfo"},
+    {"UNIT", "eUnitType", "eType"},
+    {"D2QuestDataStrc", "fpSequenceFilter", "pSequence"},
+    {"UNIT", "nUnitGUID", "dwId"},
+    {"UNIT", "nNodeTableIndex", "nListNo"},
+    {"UNIT", "pRoomNext", "ptRoomNext"},
+    {"SCLIENT", "nAct", "bAct"},
+    {"D2DynamicPathStrc", "pOwner", "hUnit"},
+    {"ROOM", "nAllies", "nPlayerUnits"},
+    {"ROOM", "pClients", "phClients"},
+    {"DRLG_ROOM", "pLevel", "ptDrlgLevel"},
+    {"DRLG_ROOM", "ppDrlgRoomsExNear", "pptVisibleRooms"},
+    {"D2DrlgActWarpsInfoStrc", "nLevelId", "eLevelId"},
+    {"DRLG_LEVEL", "eD2LevelId", "eLevelId"},
+    {"DRLG_LEVEL", "pAutomapEx", "pnJungleDefs"},
+    {"ROOM", "nClientsCount", "nNumClients"},
+    {"ROOM", "nClientsMax", "nMaxClients"},
+    {"ACT", "bClientSide", "fClient"},
+    {"DRLG_LEVEL", "pRoomExFirst", "ptRoomFirst"},
+    {"DRLG_LEVEL", "pDrlg", "ptDrlg"},
+    {"SCLIENT", "pRoom", "hRoom"},
+    {"SCLIENT", "nSaveOpenSize", "nOpenSize"},
+    {"SCLIENT", "pServerNext", "ptSrvNext"},
+    {"SCLIENT", "pNextInListByName", "ptSrvByNameNext"},
+    {"D2BitBufferStrc", "nBitsInBuffer", "nBitLength"},
+    {"D2BitBufferStrc", "nCurrentPos", "nCurByte"},
+    {"D2BitBufferStrc", "nBitsAtPos", "nCurBit"},
+    {"D2QuestDataStrc", "fpStatusFilter", "pStatusFilter"},
+    {"D2QuestDataStrc", "fpActiveFilter", "pActiveFilter"},
+    {"UNIT", "pChangeNextUnit", "ptChangedNext"},
+    {"D2DynamicPathStrc", "nDistMax", "bDistMax"},
+    {"D2DynamicPathStrc", "dwPrevPathType", "ePrevType"},
+    {"D2DynamicPathStrc", "ePathType", "eType"},
+    {"D2DynamicPathStrc", "nFlags", "dwFlags"},
+    {"D2PathTypeArg", "pRoom", "hRoomStart"},
+    {"D2DrlgMapStrc", "pDrlgFile", "ptFile"},
+    {"D2DrlgFileStrc", "nWidth", "nSizeX"},
+    {"D2DrlgFileStrc", "nHeight", "nSizeY"},
+    {"D2LvlSubTxt", "pDrlgFile", "ptFile"},
+    {"D2TradeRecordStrc", "nSaveSize", "nSaveLen"},
+    {"SGAMEDATA", "pPartyControl", "hParty"},
+};
+
+std::string CurrentRecordName(const std::string & sName) {
+    for (const auto & r : kRenamedRecords) {
+        if (sName == r.szOld) {
+            return r.szNew;
+        }
+    }
+    return sName;
+}
+
+std::string CurrentFieldName(const std::string & sRecord, const std::string & sName) {
+    for (const auto & f : kRenamedFields) {
+        if (sRecord == f.szRecord && sName == f.szOld) {
+            return f.szNew;
+        }
+    }
+    return sName;
+}
+
+// An embedded record the tree has replaced by its own fields. A writing holds the same bytes either way, so an old
+// description is read with the fields in its place.
+const struct {
+    const char * szRecord;
+    const char * szOld;
+    std::vector<const char *> aNew;
+} kSplitFields[] = {
+    {"D2DrlgCoordsStrc", "WorldSize", {"nSizeTileX", "nSizeTileY"}},
+};
+
+void SplitFields(SchemaDesc * pDesc) {
+    for (const auto & s : kSplitFields) {
+        const int nRecord = pDesc->FindRecord(s.szRecord);
+        if (nRecord < 0) {
+            continue;
+        }
+        std::vector<DescField> & a = pDesc->aRecords[nRecord].aFields;
+        for (size_t i = 0; i < a.size(); i++) {
+            const DescField f = a[i];
+            if (f.sName != s.szOld || f.eKind != FieldKind::Struct || f.nCount != 1) {
+                continue;
+            }
+            std::vector<DescField> aParts = pDesc->aRecords[f.nTarget].aFields;
+            if (aParts.size() != s.aNew.size()) {
+                continue;
+            }
+            for (size_t k = 0; k < aParts.size(); k++) {
+                aParts[k].sName = s.aNew[k];
+                aParts[k].nOffset += f.nOffset;
+            }
+            a.erase(a.begin() + i);
+            a.insert(a.begin() + i, aParts.begin(), aParts.end());
+            break;
+        }
+    }
+}
+
 std::vector<std::string> Split(const std::string & s) {
     std::vector<std::string> a;
     size_t i = 0;
@@ -158,7 +294,7 @@ bool ParseDesc(const std::string & sText, SchemaDesc * pDesc, std::string * psEr
         } else if (k == "r" && t.size() >= 4) {
             d.aRecords.emplace_back();
             pRec = &d.aRecords.back();
-            pRec->sName = t[1];
+            pRec->sName = CurrentRecordName(t[1]);
             pRec->nSize = (uint32_t)Num(t[2]);
             pRec->nFlags = (uint8_t)Num(t[3]);
         } else if (k == "f" && t.size() >= 13) {
@@ -166,7 +302,7 @@ bool ParseDesc(const std::string & sText, SchemaDesc * pDesc, std::string * psEr
                 return Fail("a field before any record");
             }
             DescField f;
-            f.sName = t[1];
+            f.sName = CurrentFieldName(pRec->sName, t[1]);
             const char * p = strchr(kKindLetters, t[2][0]);
             if (!p || t[2].size() != 1) {
                 return Fail("unknown kind " + t[2]);
@@ -228,6 +364,7 @@ bool ParseDesc(const std::string & sText, SchemaDesc * pDesc, std::string * psEr
             }
         }
     }
+    SplitFields(&d);
     *pDesc = std::move(d);
     return true;
 }

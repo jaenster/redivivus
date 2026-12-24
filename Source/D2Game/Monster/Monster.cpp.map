@@ -42,7 +42,7 @@
         "SetAiState"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "b8c4a2ce",
       "paramStorage": [
@@ -70,7 +70,7 @@
         "GetAiState"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "070dba47",
       "paramStorage": [
@@ -94,7 +94,7 @@
         "SetLevelId"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2LevelId"
       ],
       "dh": "27e67c71",
@@ -123,7 +123,7 @@
         "GetMonsterArea"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2LevelId"
       ],
       "dh": "c325d23a",
@@ -148,7 +148,7 @@
         "GetMonsterFlags"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "uint16_t",
         "uint32_t"
       ],
@@ -179,7 +179,7 @@
       ],
       "usedTypes": [
         "D2UnitDataMonsterStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint16_t"
       ],
       "dh": "50b8d22d",
@@ -218,7 +218,7 @@
       "usedTypes": [
         "D2ModeChangeStrc",
         "D2MonStatsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2MonsterAnimMode",
         "int32_t",
@@ -264,8 +264,8 @@
         "FreeServerUnit"
       ],
       "usedTypes": [
-        "D2UnitStrc",
-        "D2UnitStrc *",
+        "UNIT",
+        "UNIT *",
         "SGAMEDATA"
       ],
       "dh": "89f97f3c",
@@ -298,7 +298,7 @@
       ],
       "usedTypes": [
         "D2UnitDataMonsterStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "c5e5869c",
@@ -330,7 +330,7 @@
         "SetTarget"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "df640407",
@@ -366,7 +366,7 @@
         "MonStatsGetBaseId"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2MonsterAnimMode",
         "eD2MonsterClassId"
@@ -398,7 +398,7 @@
         "RemoveUnitTimersByType"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "c59b95cf",
@@ -482,8 +482,8 @@
         "D2DifficultyLevelsTxt",
         "D2MonStatsTxt",
         "D2MonsterLevelDataStrc",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "SGAMEDATA",
         "uint32_t"
       ],
@@ -525,7 +525,7 @@
       "usedTypes": [
         "D2MonsterRegionFieldStrc",
         "D2UnitDataMonsterStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t",
         "uint64_t",
         "uint8_t"
@@ -556,7 +556,7 @@
         "CheckComponents"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "uint8_t"
       ],
       "dh": "1f8e0001",
@@ -594,9 +594,9 @@
         "D2ItemsTxt",
         "D2MonEquipEntryStrc",
         "D2MonEquipEntryStrc *",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
-        "eD2BodyLoc",
+        "EINVBODYLOC",
         "eD2ItemQuality",
         "int32_t",
         "uint32_t"
@@ -637,7 +637,7 @@
       "namespace": "D2Game::Monster::Monster",
       "calledFunctions": [
         "KillAllInLevel",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "DrlgRoomGetRoomFromAct",
         "DrlgRoomGetLevelIdFromRoom",
         "CheckForModeZeroDeath",
@@ -647,8 +647,8 @@
       ],
       "usedTypes": [
         "D2ModeChangeStrc",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "SGAMEDATA",
         "eAct",
         "eD2LevelId",
@@ -723,11 +723,11 @@
         "D2MonStatsTxt",
         "D2MonsterLevelDataStrc",
         "D2MonsterRegionFieldStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillListStrc",
         "D2SkillStrc",
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2LevelId",
         "int32_t",
@@ -784,9 +784,9 @@
         "D2MonsterAiStrc",
         "D2MonsterPathParamStrc",
         "D2MonsterRegionFieldStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitDataMonsterStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2LevelId",
         "eD2MonsterAnimMode",
@@ -830,8 +830,8 @@
         "ChangeAnimMode"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],

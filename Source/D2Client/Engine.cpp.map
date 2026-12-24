@@ -253,7 +253,7 @@
         "ClearQueuedClicks"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "6a3ef828",
       "paramStorage": [
@@ -281,7 +281,7 @@
         "ClearQueuedClicks"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "a948922f",
       "paramStorage": [
@@ -307,7 +307,7 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "8a665e5f",
       "paramStorage": [
@@ -331,7 +331,7 @@
         "InputCharScreenOkCancel"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "8aeea94a",
       "paramStorage": [
@@ -485,7 +485,7 @@
         "SoundPlaySound"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "08347eb8",
       "paramStorage": [
@@ -513,7 +513,7 @@
         "ClearQueuedClicks"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "71b4be37",
       "paramStorage": [
@@ -539,7 +539,7 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "aa434942",
       "paramStorage": [
@@ -563,7 +563,7 @@
         "InputCharScreenDualButtonCancel"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "a40ba6a0",
       "paramStorage": [
@@ -838,7 +838,7 @@
       ],
       "usedTypes": [
         "D2AiGeneralStrc *",
-        "D2UnitStrc",
+        "UNIT",
         "uint16_t"
       ],
       "dh": "8dad8a77",
@@ -871,7 +871,7 @@
         "SetPlayerPendingInteract"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "cb026e16",
       "paramStorage": [
@@ -899,7 +899,7 @@
         "GetPlayerQueuedSkill"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "3be74a16",
       "paramStorage": [
@@ -923,7 +923,7 @@
         "GetPlayerTargetUnitType"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "9f1d0b2b",
       "paramStorage": [
@@ -947,7 +947,7 @@
         "GetPlayerTargetUnitGUID"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "e3e0faff",
       "paramStorage": [
@@ -976,9 +976,9 @@
         "LoadUnitModeCof"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2RoomStrc *",
-        "D2UnitStrc",
+        "ROOM",
+        "ROOM *",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "f116fa9f"
@@ -1002,8 +1002,8 @@
       "usedTypes": [
         "D2LightMapStrc",
         "D2MonStats2Txt",
-        "D2UnitStrc",
-        "eD2UnitType",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -1034,7 +1034,7 @@
         "SetRGB"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint8_t"
       ],

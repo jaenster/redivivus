@@ -96,7 +96,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2QServerStrc {
     /* 0xBE8 */ uint32_t aAcceptThreadIds[4];
     /* 0xBF8 */ int aAcceptThreadStopFlags[4]; // BOOL[4] - per-worker stop flags
     /* 0xC08 */ HANDLE aIoCompletionPorts[4];
-    /* 0xC18 */ int bUseDedicatedIoWorkers; // BOOL - 0 = pump IO from caller thread, non-zero = dedicated IO worker threads
+    /* 0xC18 */ int readInThread; // BOOL - 0 = pump IO from caller thread, non-zero = dedicated IO worker threads
     /* 0xC1C */ HANDLE aIoWorkerThreadHandles[4];
     /* 0xC2C */ uint32_t aIoWorkerThreadIds[4];
     /* 0xC3C */ int aIoWorkerStopFlags[4]; // BOOL[4] - per-IO-worker stop flags

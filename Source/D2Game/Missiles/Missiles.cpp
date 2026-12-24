@@ -25,13 +25,13 @@ namespace D2Game::MISSILES::Missiles {
 
 // 1.14d mac: 001c54bb
 void __fastcall ItemsRemoveAll(::SGAMEDATA * pGame) {
-    D2UnitStrc** ppUnitSlot = pGame->pUnitList[3];
+    ::UNIT** ppUnitSlot = pGame->pUnitList[3];
     int nSlotCount = 0x80;
     do {
-      D2UnitStrc* pUnit;
+      ::UNIT* pUnit;
       pUnit = *ppUnitSlot;
       while (pUnit) {
-        if (UnitGetMode(pUnit) != TownWalk) {
+        if (UnitGetMode(pUnit) != ITEM_MODE_ITEMINV) {
           UNIT::SUnit::FreeServerUnit(pGame, pUnit);
           pUnit = *ppUnitSlot;
         } else {
@@ -45,20 +45,20 @@ void __fastcall ItemsRemoveAll(::SGAMEDATA * pGame) {
 }
 
 // 1.14d mac: 001ca615
-void __fastcall FillDataMissile(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t dwUnitGUID) {
+void __fastcall FillDataMissile(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t dwUnitGUID) {
     if (!pUnit) {
       return;
     }
 
     D2Common::Units::Missile::AllocMissileData(pUnit);
     pUnit->eUnitFlags &= ~(UNITFLAG_ISVALIDTARGET | UNITFLAG_TARGETABLE);
-    pUnit->nUnitGUID = dwUnitGUID;
+    pUnit->dwId = dwUnitGUID;
     GAME::Event::ClearTimerList(pGame, pUnit);
     GAME::Event::TriggerImmediate(pGame, pUnit, UNITEVENTCALLBACK_MODECHANGE, 0, 0);
 }
 
 // 1.14d mac: 001ca675
-void __fastcall ClearMissileUnitData(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void __fastcall ClearMissileUnitData(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     if (!pUnit) {
       return;
     }
@@ -67,7 +67,7 @@ void __fastcall ClearMissileUnitData(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     GAME::Event::FreeAllTimersForUnit(pGame, pUnit);
 }
 
-static void __stdcall sEvalDamageAndSetStats(D2UnitStrc * pUnit, D2UnitStrc * pUnit1, D2UnitStrc * pUnit2, int32_t nLevel) {
+static void __stdcall sEvalDamageAndSetStats(::UNIT * pUnit, ::UNIT * pUnit1, ::UNIT * pUnit2, int32_t nLevel) {
     D2MissileDamageDataStrc sDamageData;
     PLAYER::Player::EquipmentRecalcDualWieldWeaponStats(pUnit1, 0);
     D2Common::Units::Missile::EvaluateMissileFormula(&sDamageData, pUnit1, pUnit, pUnit2, nLevel);
@@ -75,7 +75,7 @@ static void __stdcall sEvalDamageAndSetStats(D2UnitStrc * pUnit, D2UnitStrc * pU
     PLAYER::Player::WeaponApplyEquippedWeaponStats(pUnit1, 0);
 }
 
-static void __stdcall sCalcPierce(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
+static void __stdcall sCalcPierce(::UNIT * pUnit, ::UNIT * pUnit2) {
     D2SeedStrc sSeedState;
     if (!pUnit2 || !pUnit || UnitGetType(pUnit) != UNIT_MISSILE) {
       return;
@@ -90,12 +90,12 @@ static void __stdcall sCalcPierce(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
       return;
     }
 
-    const int nPierceStat = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit2, UNITSTAT_skill_pierce, 0) + D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pUnit2, UNITSTAT_item_pierce, 0);
+    const int nPierceStat = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit2, STATS_SKILL_PIERCE, 0) + D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pUnit2, STATS_ITEM_PIERCE, 0);
     if (!nPierceStat) {
       return;
     }
 
-    D2Common::Seed::InitSeedParam666(&sSeedState, D2Common::Stats::StatsEx::GetUnitStat(pUnit2, UNITSTAT_pierce_idx, 0));
+    D2Common::Seed::InitSeedParam666(&sSeedState, D2Common::Stats::StatsEx::GetUnitStat(pUnit2, STATS_PIERCE_IDX, 0));
     int nPierceCount = 0;
     for (;;) {
       const int nRoll = nPierceCount < 4 ? (int)(D2_SeedRoll(&sSeedState) % 100) : nPierceStat;
@@ -106,12 +106,12 @@ static void __stdcall sCalcPierce(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
       ++nPierceCount;
     }
 
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_pierce_idx, nPierceCount, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_PIERCE_IDX, nPierceCount, 0);
 }
 
 // Core server-side missile spawner: creates and initialises a UNIT_MISSILE from a D2SkillArgStrc. Validates owner (must be player/monster) and the missiles.txt row, resolves spawn position (explicit X/Y or from a source missile), finds a valid nearby room, and computes the target point (absolute, relative, or unit-targeted per nFlags). Derives launch velocity from missiles.txt Vel/VelLev scaled by skill level, applies the slow-missiles state modifier and a fixed 0x4b/100 factor, and bails if the straight-line distance to target exceeds 99 subtiles. Then CreateUnit and configures: total/current/activate frames (range from txt or override), dynamic-path velocities, target unit or SP1 destination, collision type/pattern from txt, acceleration, max velocity, optional homing frame count, stat list, skill/level, damage stats (sEvalDamageAndSetStats), pierce, and UMod-on-skill dispatch. Invokes the optional fpFunction callback. Returns the new missile unit, or null on any validation/creation failure.
 // 1.14d mac: 001ca698
-D2UnitStrc * __fastcall CreatingMissile(::SGAMEDATA * pGame, D2SkillArgStrc * pArgs) {
+::UNIT * __fastcall CreatingMissile(::SGAMEDATA * pGame, D2SkillArgStrc * pArgs) {
     int nPosY;
     int nPosX;
     if (!pArgs->pOwner) {
@@ -143,7 +143,7 @@ D2UnitStrc * __fastcall CreatingMissile(::SGAMEDATA * pGame, D2SkillArgStrc * pA
       nPosY = D2Common::Units::GetYPosFromDynamicPathUnit(pArgs->pMissile);
     }
 
-    D2RoomStrc* pSpawnRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pArgs->pOwner), nPosX, nPosY);
+    ROOM* pSpawnRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pArgs->pOwner), nPosX, nPosY);
     if (!pSpawnRoom) {
       return nullptr;
     }
@@ -172,10 +172,10 @@ D2UnitStrc * __fastcall CreatingMissile(::SGAMEDATA * pGame, D2SkillArgStrc * pA
       nVelocity = (pMissileTxt->Vel + pArgs->nSkillLevel * pMissileTxt->VelLev / 8) << 8;
     }
 
-    if (pMissileTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[3] && D2Common::DATATBLS::ItemStats::StatsGetState(pArgs->pOwner, STATE_slowmissiles)) {
-      D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pArgs->pOwner, STATE_slowmissiles);
+    if (pMissileTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[3] && D2Common::DATATBLS::ItemStats::StatsGetState(pArgs->pOwner, UNIT_STATE_SLOWMISSILES)) {
+      D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pArgs->pOwner, UNIT_STATE_SLOWMISSILES);
       if (pStatList) {
-        nVelocity = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_skill_handofathena, 0) * nVelocity / 100;
+        nVelocity = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, STATS_SKILL_HANDOFATHENA, 0) * nVelocity / 100;
       }
     }
 
@@ -183,7 +183,7 @@ D2UnitStrc * __fastcall CreatingMissile(::SGAMEDATA * pGame, D2SkillArgStrc * pA
       nVelocity = 75 * nVelocity / 100;
     }
 
-    D2UnitStrc* pTargetUnit = pArgs->pTarget;
+    ::UNIT* pTargetUnit = pArgs->pTarget;
     if (nVelocity) {
       if (!pTargetUnit) {
         if (nTargetX == nPosX && nTargetY == nPosY) {
@@ -225,7 +225,7 @@ D2UnitStrc * __fastcall CreatingMissile(::SGAMEDATA * pGame, D2SkillArgStrc * pA
       }
     }
 
-    D2UnitStrc* pUnit = UNIT::SUnit::CreateUnit(UNIT_MISSILE, pArgs->nMissileTxtNo, nPosX, nPosY, pGame, pSpawnRoom, 1, pMissileTxt->CollideType, 0);
+    ::UNIT* pUnit = UNIT::SUnit::CreateUnit(UNIT_MISSILE, pArgs->nMissileTxtNo, nPosX, nPosY, pGame, pSpawnRoom, 1, pMissileTxt->CollideType, 0);
     if (!pUnit) {
       return nullptr;
     }
@@ -312,7 +312,7 @@ D2UnitStrc * __fastcall CreatingMissile(::SGAMEDATA * pGame, D2SkillArgStrc * pA
     pUnit->eUnitFlags &= ~UNITFLAG_ISVALIDTARGET;
     sCalcPierce(pUnit, pArgs->pOwner);
     if (pArgs->nFlags & 0x1000) {
-      D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_tohit, pArgs->nAttBonus, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_TOHIT, pArgs->nAttBonus, 0);
     }
 
     if (pArgs->nFlags & 0x10000) {
@@ -320,7 +320,7 @@ D2UnitStrc * __fastcall CreatingMissile(::SGAMEDATA * pGame, D2SkillArgStrc * pA
     }
 
     Monsters::DispatchUModMissile(pGame, pArgs->pOwner, pUnit);
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_damage_framerate, pMissileTxt->DamageRate, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_DAMAGE_FRAMERATE, pMissileTxt->DamageRate, 0);
     return pUnit;
 }
 
@@ -328,12 +328,12 @@ using ::D2Common::Units::GetTypeInline;
 
 // Sends packet 0x73 (MissileData) to the given client for a missile unit, but only if the missile's txt-row has the network-visible flag (0x20) set. Packs classId, current position, optional target coords, animation frame, owner type/GUID, missile level, and pierce index into the packet buffer.
 // 1.14d mac: 001cb225
-void __fastcall SendMissilePacket(D2ClientStrc * pClient, ::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nVelocity) {
+void __fastcall SendMissilePacket(SCLIENT * pClient, ::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nVelocity) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_MISSILE)) {
       return;
     }
 
-    D2UnitStrc* pOwnerUnit = UNIT::SUnit::GetOwnerUnit(pGame, pUnit);
+    ::UNIT* pOwnerUnit = UNIT::SUnit::GetOwnerUnit(pGame, pUnit);
     if (!pOwnerUnit) {
       return;
     }
@@ -359,7 +359,7 @@ void __fastcall SendMissilePacket(D2ClientStrc * pClient, ::SGAMEDATA * pGame, D
     sPacket.nOwnerType = GetTypeInline(pOwnerUnit);
     sPacket.nOwnerGUID = UnitGetId(pOwnerUnit);
     sPacket.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
-    sPacket.nPierceIdxValue = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_pierce_idx, 0);
+    sPacket.nPierceIdxValue = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_PIERCE_IDX, 0);
     GAME::SCmd::SendMissileData(pClient, &sPacket);
 }
 

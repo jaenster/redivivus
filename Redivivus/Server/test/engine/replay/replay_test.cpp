@@ -27,7 +27,7 @@
 #include "Redivivus/Replay/recorder/redivivus_recorder.h"
 
 #include "Source/globals/globals.h"
-#include "Source/D2Client/D2ClientStrc.h"
+#include "Source/D2Client/SCLIENT.h"
 #include "Source/D2Client/Game/Game/SGAMEDATA.h"
 #include "Source/D2Common/D2UnitStrc.h"
 #include "Source/D2Common/Drlg/Path.h"
@@ -117,8 +117,8 @@ void PickQuestSet(::SGAMEDATA * pGame) {
                                                QUESTINT_TheFallenAngel, QUESTINT_SiegeOnHaggorath};
     for (eD2QuestsInternal nQuest : aHeads) {
         D2QuestDataStrc * pQuest = D2Game::Quests::QUESTS::GetQuestDataByQuestNoInternal(pGame, nQuest);
-        if (pQuest && pQuest->fpSequenceFilter) {
-            pQuest->fpSequenceFilter(pQuest);
+        if (pQuest && pQuest->pSequence) {
+            pQuest->pSequence(pQuest);
         }
     }
 }
@@ -127,8 +127,8 @@ void PickQuestSet(::SGAMEDATA * pGame) {
 // game), then moved to the Blood Moor.
 struct Session {
     ::SGAMEDATA * pGame = nullptr;
-    D2ClientStrc * pClient = nullptr;
-    D2UnitStrc * pUnit = nullptr;
+    SCLIENT * pClient = nullptr;
+    UNIT * pUnit = nullptr;
     std::unique_ptr<EngineTest::WildernessScope> pWild;
     uint8_t aReceive[Replay::kPacketBufferSize] = {};
     uint32_t nClientId = kClientId;
@@ -202,7 +202,7 @@ struct Session {
     void Frame() {
         // A read on the game's behalf: captured like the game's own (ReplayClock.h).
         const uint32_t nNow = Replay::Clock::TickCount();
-        for (D2ClientStrc * p = pGame->pClient; p; p = p->pNext) {
+        for (SCLIENT * p = pGame->pClient; p; p = p->pNext) {
             p->dwTimeOut = nNow;
         }
         pGame->dwStatsTick = 0x400;
@@ -258,7 +258,7 @@ struct Pkt {
 };
 
 // The script: which packets go in before which frame (frames counted from frame zero).
-std::vector<std::pair<int, Pkt>> Script(const Session & s, D2UnitStrc ** ppItem) {
+std::vector<std::pair<int, Pkt>> Script(const Session & s, UNIT ** ppItem) {
     std::vector<std::pair<int, Pkt>> a;
     const uint32_t x = (uint32_t)s.X(), y = (uint32_t)s.Y();
     a.push_back({5, Pkt(0x01).U16(x + 6).U16(y)});         // walk
@@ -268,11 +268,11 @@ std::vector<std::pair<int, Pkt>> Script(const Session & s, D2UnitStrc ** ppItem)
     a.push_back({110, Pkt(0x0c).U16(x + 10).U16(y + 6)});  // right skill on a location
     a.push_back({130, Pkt(0x03).U16(x).U16(y)});           // run back
     // An item lifted from the grid to the cursor, dropped, and picked up again.
-    D2UnitStrc * pItem = nullptr;
+    UNIT * pItem = nullptr;
     // The identify scroll every new character carries in its grid (msg_items_test.cpp lifts it the same way).
     uint32_t nIsc = 0x20202020;
     memcpy(&nIsc, "isc", 3);
-    for (D2UnitStrc * p = Inv::GetFirstItem(s.pUnit->pInventory); p; p = Inv::GetNextItem(p)) {
+    for (UNIT * p = Inv::GetFirstItem(s.pUnit->pInventory); p; p = Inv::GetNextItem(p)) {
         if (D2Common::ITEMS::Items::GetItemsTxtCode(p) == nIsc) {
             pItem = p;
         }
@@ -324,7 +324,7 @@ struct SessionTrace {
 
 uint32_t CountUnits(const ::SGAMEDATA * pGame, int nRow) {
     uint32_t n = 0;
-    for (D2UnitStrc * p : pGame->pUnitList[nRow]) {
+    for (UNIT * p : pGame->pUnitList[nRow]) {
         for (; p; p = p->pListNext) {
             n++;
         }
@@ -372,7 +372,7 @@ std::string Record(uint32_t * pnFrames, uint64_t * pnBytes, SessionTrace * pTrac
     }
     r.FrameZero(s.pGame);
     pTrace->nUnknownFunctions = r.UnknownFunctions();
-    D2UnitStrc * pItem = nullptr;
+    UNIT * pItem = nullptr;
     const auto aScript = Script(s, &pItem);
     pTrace->bItem = pItem != nullptr;
     pTrace->nStartX = s.X();
@@ -402,7 +402,7 @@ std::string Record(uint32_t * pnFrames, uint64_t * pnBytes, SessionTrace * pTrac
         } else if (f == 195 && pItem) {
             pTrace->bItemOnFloor = D2Common::Units::UnitGetRoom(pItem) != nullptr;
         } else if (f == kFrames - 1 && pItem) {
-            for (D2UnitStrc * p = Inv::GetFirstItem(s.pUnit->pInventory); p; p = Inv::GetNextItem(p)) {
+            for (UNIT * p = Inv::GetFirstItem(s.pUnit->pInventory); p; p = Inv::GetNextItem(p)) {
                 pTrace->bItemCarried |= p == pItem && D2Common::Units::UnitGetRoom(pItem) == nullptr;
             }
         }
@@ -529,7 +529,7 @@ constexpr uint32_t kPerturbValue = 0x5a5a5a5au;
 
 // The fields the clock feeds each frame, by their last name: SGAMEDATA.dwTickCount and
 // dwCycleCount/dwCycleLastSecond (ServerGameLoop from GetTickCount), dwLastActivityTime
-// (GetHighResolutionTime), D2ClientStrc.dwTimeOut (the harness, GetTickCount), and
+// (GetHighResolutionTime), SCLIENT.dwTimeOut (the harness, GetTickCount), and
 // D2UnitDataPlayerStrc.dwPosHistoryTick (GetTickCount on a move).
 bool ClockFed(const std::string & sPath) {
     static const char * const aNames[] = {"dwTickCount", "dwCycleCount", "dwCycleLastSecond", "dwLastActivityTime", "dwTimeOut",
@@ -573,7 +573,7 @@ void PerturbPlayer(Session & s) {
 struct ReplayIsolation {
     ReplayIsolation() : m_pfnSend(D2Net::Game::Server::gpfnSendPacketHook) {
         for (const Replay::SharedGlobal & g : Replay::Game::SharedGlobals()) {
-            if (g.sName != "gaQServerGameTokens") {
+            if (g.sName != "hGameArray") {
                 m_aSaved.emplace_back(g, std::vector<uint8_t>((const uint8_t *)g.pAddr, (const uint8_t *)g.pAddr + g.nSize));
             }
         }
@@ -619,7 +619,7 @@ TEST_CASE_FIXTURE(ReplayIsolation, "replay: the serializer's layout agrees with 
     CHECK(Off(G, "pAct") == 0xBC);
     CHECK(Off(G, "pClient") == 0x88);
     for (uint32_t i = 0; i < S.nRecords; i++) {
-        if (strcmp(S.pRecords[i].szName, "D2UnitStrc") == 0) {
+        if (strcmp(S.pRecords[i].szName, "UNIT") == 0) {
             CHECK(S.pRecords[i].nSize == 0xF4);
         }
     }
@@ -648,7 +648,7 @@ TEST_CASE_FIXTURE(ReplayIsolation, "replay: the schema's i686 layout is the 1.14
     CHECK(Off32(G, "pAct") == 0xBC);
     CHECK(Off32(G, "pClient") == 0x88);
     for (uint32_t i = 0; i < S.nRecords; i++) {
-        if (strcmp(S.pRecords[i].szName, "D2UnitStrc") == 0) {
+        if (strcmp(S.pRecords[i].szName, "UNIT") == 0) {
             CHECK(S.pRecords[i].nSize32 == 0xF4);
         }
     }
@@ -1522,16 +1522,16 @@ TEST_CASE_FIXTURE(ReplayIsolation, "replay: a roof tile's coord-list pointer is 
     TreeHostScope tHost;
     Session s;
     REQUIRE(s.Join("rooftile"));
-    D2RoomExStrc * pRoomEx = nullptr;
-    for (D2RoomStrc * pRoom = s.pGame->pAct[0] ? s.pGame->pAct[0]->pRoom : nullptr; pRoom && !pRoomEx; pRoom = pRoom->pDrlgRoomNext) {
-        if (pRoom->pRoomEx && pRoom->pRoomEx->pRoomTiles && pRoom->pRoomTiles == &pRoom->pRoomEx->pRoomTiles->sRoomTiles) {
+    DRLG_ROOM * pRoomEx = nullptr;
+    for (ROOM * pRoom = s.pGame->pAct[0] ? s.pGame->pAct[0]->pRoom : nullptr; pRoom && !pRoomEx; pRoom = pRoom->pDrlgRoomNext) {
+        if (pRoom->pRoomEx && pRoom->pRoomEx->ptDrlgTiles && pRoom->pRoomTiles == &pRoom->pRoomEx->ptDrlgTiles->sRoomTiles) {
             pRoomEx = pRoom->pRoomEx;
         }
     }
     REQUIRE(pRoomEx);
-    D2DrlgTileGridStrc * pTileGrid = pRoomEx->pRoomTiles;
+    D2DrlgTileGridStrc * pTileGrid = pRoomEx->ptDrlgTiles;
     const Replay::Snapshot tBefore = Replay::Take(Replay::GeneratedSchema(), s.pGame);
-    D2Common::Drlg::RoomTile::GrowTileDataArray(pRoomEx->pLevel->pDrlg->pMemoryPool, pTileGrid, 1);
+    D2Common::Drlg::RoomTile::GrowTileDataArray(pRoomEx->ptDrlgLevel->ptDrlg->pMemoryPool, pTileGrid, 1);
     D2DrlgTileDataStrc * pTail = &pTileGrid->sRoomTiles.pRoofTiles[pTileGrid->sRoomTiles.nRoofTilesCount - 1];
     memset(pTail, 0, sizeof(*pTail));
     // Inside the first 64 KiB (never mapped on Windows) and under __PAGEZERO on the Mac.
@@ -1647,8 +1647,8 @@ TEST_CASE_FIXTURE(ReplayIsolation, "replay: a send that fails is no outgoing pac
     // Half the player's life, and the ticker at 0x14: the flush queues the vital stats
     // (SendPlayerVitalStats, as loop4's flush case): something to send.
     const int32_t nMax = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(s.pUnit);
-    const int32_t nHp = D2Common::Stats::StatsEx::GetUnitStat(s.pUnit, UNITSTAT_hitpoints, 0);
-    D2Common::Stats::StatsEx::SetUnitStat(s.pUnit, UNITSTAT_hitpoints, (nMax / 2) & ~0xff, 0);
+    const int32_t nHp = D2Common::Stats::StatsEx::GetUnitStat(s.pUnit, STATS_HITPOINTS, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(s.pUnit, STATS_HITPOINTS, (nMax / 2) & ~0xff, 0);
     s.pClient->dwRoomTicker = 0x14;
     s.pClient->dwPacketsInList = 0;
     tNet.Fail(1);
@@ -1670,7 +1670,7 @@ TEST_CASE_FIXTURE(ReplayIsolation, "replay: a send that fails is no outgoing pac
     CHECK(nSame == 1);
     CHECK(s.pClient->dwPacketsInList == 0);
     CHECK(s.pClient->pDispatchList == nullptr);
-    D2Common::Stats::StatsEx::SetUnitStat(s.pUnit, UNITSTAT_hitpoints, nHp, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(s.pUnit, STATS_HITPOINTS, nHp, 0);
     CHECK(s.Leave());
 }
 
@@ -2320,13 +2320,13 @@ OriginalGame ReplayOriginal(const std::string & sLog, uint32_t nLimit) {
     // with it in the game (a log that ends at the leave has freed it); after the report, so a fault
     // in the leave does not take the report with it. Its saves there have no recorded counterpart.
     s.pClient = nullptr;
-    for (D2ClientStrc * pc = s.pGame->pClient; pc; pc = pc->pNext) {
+    for (SCLIENT * pc = s.pGame->pClient; pc; pc = pc->pNext) {
         if (pc->nClientNo == nClientId) {
             s.pClient = pc;
         }
     }
     if (s.pClient) {
-        if (D2UnitStrc * pUnit = Clients::ClientGetControlUnit(s.pClient, 1)) {
+        if (UNIT * pUnit = Clients::ClientGetControlUnit(s.pClient, 1)) {
             D2GamePlayersTest::ClearUnitCollision(pUnit);
         }
         Clients::CleanUpClient(s.pGame, nClientId, 0);
@@ -2944,16 +2944,16 @@ TEST_CASE_FIXTURE(ReplayIsolation, "replay: a read through a stale pointer is re
     D2DynamicPathStrc tTargetPath{};
     tTargetPath.Coords.tSubtile.nPosX = 5000;
     tTargetPath.Coords.tSubtile.nPosY = 4000;
-    D2UnitStrc tTarget{};
-    tTarget.eUnitType = UNIT_MONSTER;
-    tTarget.nUnitGUID = 68;
+    UNIT tTarget{};
+    tTarget.eType = UNIT_MONSTER;
+    tTarget.dwId = 68;
     tTarget.pPath.pDynamicPath = &tTargetPath;
-    D2UnitStrc tMissile{};
-    tMissile.eUnitType = UNIT_MISSILE;
-    tMissile.nUnitGUID = 900;
+    UNIT tMissile{};
+    tMissile.eType = UNIT_MISSILE;
+    tMissile.dwId = 900;
     D2DynamicPathStrc tPath{};
-    tPath.pOwner = &tMissile;
-    tPath.pTargetUnit = &tTarget;
+    tPath.hUnit = &tMissile;
+    tPath.hTarget = &tTarget;
     tPath.eTargetType = UNIT_MONSTER;
     tPath.nTargetGUID = 68;
     D2PathPointStrc tAt{};
@@ -2969,7 +2969,7 @@ TEST_CASE_FIXTURE(ReplayIsolation, "replay: a read through a stale pointer is re
     REQUIRE(D2Common::gpfnUnitLifetimeHook != nullptr);
 
     // The game's allocator tells the player: a unit freed by Free is known freed until reallocated.
-    D2UnitStrc * pReal = D2Common::Units::AllocUnit(s.pGame->pMemoryPool, UNIT_OBJECT);
+    UNIT * pReal = D2Common::Units::AllocUnit(s.pGame->pMemoryPool, UNIT_OBJECT);
     REQUIRE(pReal);
     CHECK(!p.Stale().Freed(pReal));
     D2Common::Units::Free(pReal);
@@ -3002,16 +3002,16 @@ TEST_CASE_FIXTURE(ReplayIsolation, "replay: a read through a stale pointer is re
     // Reallocated at the address as another unit: ours, and then as the recording's (as if this
     // frame's compare had pointed the slot there; Frame starts the once-a-frame count again).
     D2_UNIT_LIFETIME(&tTarget, 1);
-    tTarget.nUnitGUID = 76;
+    tTarget.dwId = 76;
     D2Common::Drlg::Path::GetMissileTargetPosition(&tAt, &tPath);
     p.Stale().Frame(nFrame2);
-    p.Stale().Compared({{(uintptr_t)&tPath.pTargetUnit, (uintptr_t)&tTarget}});
+    p.Stale().Compared({{(uintptr_t)&tPath.hTarget, (uintptr_t)&tTarget}});
     D2Common::Drlg::Path::GetMissileTargetPosition(&tAt, &tPath);
     // No unit at the address: where the recording's held none (only the hook; nothing to read there).
-    tPath.pTargetUnit = (D2UnitStrc *)Replay::StaleNowhere();
+    tPath.hTarget = (UNIT *)Replay::StaleNowhere();
     D2_STALE_TARGET_READ("CalcPath", &tPath);
     // A null target is no read.
-    tPath.pTargetUnit = nullptr;
+    tPath.hTarget = nullptr;
     D2_STALE_TARGET_READ("CalcPath", &tPath);
     r = p.EndFrame(s.pGame, {}, false);
     REQUIRE(r.aStaleReads.size() == 3);

@@ -28,7 +28,7 @@ TEST_CASE("msg4: 0x44 checks the object's range and the item id before the objec
     d2game_quests_a1::ScopedUnit tObject(tPlayer, 1);
     REQUIRE(tObject.Get() != nullptr);
     const uint32_t nObject = tObject.Guid();
-    D2UnitStrc * pStaff = d2game_items::GroundItem("msf");
+    UNIT * pStaff = d2game_items::GroundItem("msf");
     REQUIRE(pStaff != nullptr);
     const uint32_t nStaff = UnitGetId(pStaff);
     tPlayer.Drain();
@@ -41,12 +41,12 @@ TEST_CASE("msg4: 0x44 checks the object's range and the item id before the objec
     CHECK(Insert(tPlayer, nObject, nStaff, 3) == kBadTarget);
     CHECK(D2GamePlayersTest::FindFramedPacket(tPlayer.Drain(), 0x58, 7).empty());
     // Id 2: ok, and the object answers [58][object][ui type 1][state] and drops to mode 0.
-    D2Common::Units::ChangeAnimMode(tObject.Get(), 1);
+    D2Common::Units::ChangeAnimMode(tObject.Get(), OBJECT_MODE_OPERATING);
     CHECK(Insert(tPlayer, nObject, nStaff, 2) == kOk);
     const std::vector<uint8_t> aAccept = D2GamePlayersTest::FindFramedPacket(tPlayer.Drain(), 0x58, 7);
     REQUIRE(aAccept.size() == 7);
     CHECK(D2GamePlayersTest::ReadU32(&aAccept[1]) == nObject);
     CHECK(aAccept[5] == 1);
-    CHECK(UnitGetMode(tObject.Get()) == 0);
+    CHECK(UnitGetMode(tObject.Get()) == OBJECT_MODE_NEUTRAL);
     d2game_items::FreeGround(pStaff);
 }

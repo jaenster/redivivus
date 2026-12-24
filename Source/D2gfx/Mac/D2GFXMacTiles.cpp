@@ -718,7 +718,7 @@ void DrawShadedVisTile(const uint8_t* pSrc, int nX, int nY, uint8_t nLight) {
 void fpDrawWallTile(const uint8_t* pSrc, int nX, int nY, const uint32_t* pCornerLights) {
     uint32_t nLight = pCornerLights[0];
     uint32_t nLightX = nLight << 5;
-    if (D2GFXRenderedData[2] == 0) {
+    if (gtGfxOptions[2] == 0) {
         uint32_t nLight1 = pCornerLights[1];
         int nStepY = pCornerLights[2] - nLight1;
         int nStepX = pCornerLights[3] - nLight;
@@ -1135,7 +1135,7 @@ void fpDrawGroundTile(const MacGroundTile* pTile, int nScreenX, int nScreenY, co
         uint8_t nLight = pCell[0x6c];
         bool bPerPixel = false;
         uint32_t anCorner[4];
-        if (D2GFXRenderedData[2] == 0) {
+        if (gtGfxOptions[2] == 0) {
             uint32_t nLight1 = pCell[0x78];
             uint32_t nLight3 = pCell[0xd8];
             uint32_t nLight2 = pCell[0xcc];

@@ -231,7 +231,7 @@ static char cObjectDataPeriod[18] = {
 namespace D2Client::UNIT::Object {
 int nShrineDispatchTableSize = 0x17; D2_GLOBAL_GUARD(nShrineDispatchTableSize, "D2Client::UNIT::Object::nShrineDispatchTableSize");
 } // namespace D2Client::UNIT::Object
-static fnObjectClientFn gpObjectClientFunctionDispatchTable[19] = {
+static ptClientObjectProcess sgpfnProcessFunctions[19] = {
     nullptr,
     &D2Client::UNIT::Object::ClientFuncUnknown2,
     &D2Client::UNIT::Object::ClientFuncPeriodicOperate,
@@ -251,21 +251,21 @@ static fnObjectClientFn gpObjectClientFunctionDispatchTable[19] = {
     &D2Client::UNIT::Object::ClientFuncOperateToOpened,
     &D2Client::UNIT::Object::ClientFuncZoo,
     &D2Client::UNIT::Object::ClientFuncZooKeeper
-}; D2_STATIC_GUARD(gpObjectClientFunctionDispatchTable, "gpObjectClientFunctionDispatchTable");
+}; D2_STATIC_GUARD(sgpfnProcessFunctions, "sgpfnProcessFunctions");
 
 namespace D2Client::UNIT::Object {
 
 void __stdcall DialogFreeNpcInteractionDialog() {
-    if (!UI::npcmenu::gNpcMenuState.pInteractionDialog) {
+    if (!UI::npcmenu::sgUIState.hDialogMainMenu) {
       return;
     }
 
-    UI::Dialog::FreeDialogStrc(UI::npcmenu::gNpcMenuState.pInteractionDialog);
-    UI::npcmenu::gNpcMenuState.pInteractionDialog = 0;
+    UI::Dialog::FreeDialogStrc(UI::npcmenu::sgUIState.hDialogMainMenu);
+    UI::npcmenu::sgUIState.hDialogMainMenu = 0;
 }
 
 // 1.14d mac: 0011eefb
-static void __stdcall sSetLightRGB(D2UnitStrc * pUnit, uint16_t nRadius, uint8_t byRed, uint8_t byGreen, uint8_t byBlue) {
+static void __stdcall sSetLightRGB(::UNIT * pUnit, uint16_t nRadius, uint8_t byRed, uint8_t byGreen, uint8_t byBlue) {
     D2LightMapStrc* pLightMap = pUnit->uSideData.pClientSide.pLight;
     if (!nRadius) {
       if (pLightMap) {
@@ -286,17 +286,17 @@ static void __stdcall sSetLightRGB(D2UnitStrc * pUnit, uint16_t nRadius, uint8_t
 }
 
 // 1.14d mac: 0011ed51
-BOOL __fastcall CheckAutoLight(D2UnitStrc * pUnit, int32_t bSkipCofLoad) {
-    D2ObjectsTxt* pTxtLine = pUnit->pUnitData.pUnitDataObject->pTxtObjectsLine;
+BOOL __fastcall CheckAutoLight(::UNIT * pUnit, int32_t bSkipCofLoad) {
+    D2ObjectsTxt* pTxtLine = pUnit->uTypeData.pUnitDataObject->pTxtObjectsLine;
     if (!pTxtLine->EnvEffect) {
       return 0;
     }
 
-    int32_t nPeriodOfDay = D2Common::Environment::DrlgEnvGetPeriodOfDayFromAct(GAME::Game::sgpDrlgAct, nullptr);
+    int32_t nPeriodOfDay = D2Common::Environment::DrlgEnvGetPeriodOfDayFromAct(GAME::Game::ghAct, nullptr);
     if (nPeriodOfDay) {
       if (nPeriodOfDay >= 0x1 && nPeriodOfDay <= 0x3) {
-        if (UnitGetMode(pUnit) == Death) {
-          pUnit->eAnimMode.ePlayerMode = eD2PlayerAnimMode_ns::Neutral;
+        if (UnitGetMode(pUnit) == OBJECT_MODE_NEUTRAL) {
+          pUnit->eAnimMode.eObjectMode = OBJECT_MODE_OPERATING;
           if (!bSkipCofLoad) {
             Engine::Gfx::LoadUnitModeCof(pUnit, 0);
           }
@@ -312,11 +312,11 @@ BOOL __fastcall CheckAutoLight(D2UnitStrc * pUnit, int32_t bSkipCofLoad) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x66);
       exit(-1);
     }
-    if (!(UnitGetMode(pUnit) == Walk || UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Neutral)) {
+    if (!(UnitGetMode(pUnit) == OBJECT_MODE_OPENED || UnitGetMode(pUnit) == OBJECT_MODE_OPERATING)) {
       return 0;
     }
 
-    pUnit->eAnimMode.ePlayerMode = Death;
+    pUnit->eAnimMode.eObjectMode = OBJECT_MODE_NEUTRAL;
     if (!bSkipCofLoad) {
       Engine::Gfx::LoadUnitModeCof(pUnit, 0);
     }
@@ -334,7 +334,7 @@ BOOL __fastcall CheckAutoLight(D2UnitStrc * pUnit, int32_t bSkipCofLoad) {
 
 // Initialises a newly-created object unit: allocates and zeroes a D2UnitDataObjectStrc, links the Objects.txt record, sets UNITFLAG_TARGETABLE/CANBEATTACKED/PREDRAW/DRAWSHADOW from txt flags for the initial anim mode, initialises the static collision path, adds the unit to the room, and sets up auto-lighting (or explicit RGB light from txt). Special-cases class 0x3B (town portal) and 0x3C (portal to Tristram/Stony Field) to store the destination level id.
 // 1.14d mac: 0011ef78
-void __fastcall AllocObjectData(D2UnitStrc * pUnit, D2RoomStrc * pRoom, int32_t nXPos, int32_t nYPos, int32_t nClassId, uint8_t nInitMode) {
+void __fastcall AllocObjectData(::UNIT * pUnit, ROOM * pRoom, int32_t nXPos, int32_t nYPos, int32_t nClassId, uint8_t nInitMode) {
     uD2UnitMode uUnitMode;
     eAct nAct;
     bool bAutoLightResult;
@@ -344,10 +344,10 @@ void __fastcall AllocObjectData(D2UnitStrc * pUnit, D2RoomStrc * pRoom, int32_t 
     pUnit->uSideData.pClientSide.pLight = 0;
     pUnit->eAnimMode = uUnitMode;
     D2UnitDataObjectStrc* pObjectData = D2_NEW_AT(D2UnitDataObjectStrc, ".\\UNIT\\Object.cpp", 0x76);
-    pUnit->pUnitData.pUnitDataObject = pObjectData;
+    pUnit->uTypeData.pUnitDataObject = pObjectData;
     memset(pObjectData, 0, sizeof(*pObjectData));
-    pUnit->pUnitData.pUnitDataObject->unk0x10 = 0;
-    pUnit->pUnitData.pUnitDataObject->unk0x14 = 0;
+    pUnit->uTypeData.pUnitDataObject->unk0x10 = 0;
+    pUnit->uTypeData.pUnitDataObject->unk0x14 = 0;
     D2ObjectsTxt* pTxtLine = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(nClassId);
     if (pTxtLine->Selectable[UnitGetMode(pUnit)]) {
       pUnit->eUnitFlags |= UNITFLAG_TARGETABLE;
@@ -355,7 +355,7 @@ void __fastcall AllocObjectData(D2UnitStrc * pUnit, D2RoomStrc * pRoom, int32_t 
       pUnit->eUnitFlags &= ~UNITFLAG_TARGETABLE;
     }
 
-    pUnit->pUnitData.pUnitDataObject->pTxtObjectsLine = pTxtLine;
+    pUnit->uTypeData.pUnitDataObject->pTxtObjectsLine = pTxtLine;
     D2Common::Units::InitStaticPath(pUnit, pRoom, nXPos, nYPos);
     if (pTxtLine->HasCollision[UnitGetMode(pUnit)]) {
       D2Common::Units::BlockCollisionPath(pUnit, pRoom, nXPos, nYPos);
@@ -382,23 +382,23 @@ void __fastcall AllocObjectData(D2UnitStrc * pUnit, D2RoomStrc * pRoom, int32_t 
       case 0x3b:
         {
           eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-          nAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevelId);
+          nAct = D2Common::Drlg::DrlgGetActNum(eLevelId);
           eLevelId = D2Common::DUNGEON::Dungeon::GetTownLevelIdFromActNo(nAct);
           if ((int)eLevelId > 0xff) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x95);
             exit(-1);
           }
 
-          pUnit->pUnitData.pUnitDataObject->nShrineId = (uint8_t)eLevelId;
+          pUnit->uTypeData.pUnitDataObject->nShrineId = (uint8_t)eLevelId;
           break;
         }
       case 0x3c:
         {
           eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
           if (eLevelId == LEVEL_Tristram) {
-            pUnit->pUnitData.pUnitDataObject->nShrineId = LEVEL_StonyField;
+            pUnit->uTypeData.pUnitDataObject->nShrineId = LEVEL_StonyField;
           } else if (eLevelId == LEVEL_StonyField) {
-            pUnit->pUnitData.pUnitDataObject->nShrineId = LEVEL_Tristram;
+            pUnit->uTypeData.pUnitDataObject->nShrineId = LEVEL_Tristram;
           }
 
           break;
@@ -414,8 +414,8 @@ void __fastcall AllocObjectData(D2UnitStrc * pUnit, D2RoomStrc * pRoom, int32_t 
 }
 
 // Adds a hardcoded visual overlay to specific object class IDs if the txt Overlay flag is set. Class 0x95 (Horadric Cube) in Neutral mode and 0x98 get OVERLAY_horadric_light; classes 0x162-0x164, 0x18D, 0x195-0x197, and 0x1C7 in Death mode get OVERLAY_multigleam. No-ops for all other classes or modes.
-void __fastcall AddVisualOverlay(D2UnitStrc * pUnit) {
-    if (!pUnit->pUnitData.pUnitDataObject->pTxtObjectsLine->Overlay) {
+void __fastcall AddVisualOverlay(::UNIT * pUnit) {
+    if (!pUnit->uTypeData.pUnitDataObject->pTxtObjectsLine->Overlay) {
       return;
     }
 
@@ -441,7 +441,7 @@ void __fastcall AddVisualOverlay(D2UnitStrc * pUnit) {
       case 0x1c7:
         break;
       case 0x95:
-        if (UnitGetMode(pUnit) != eD2PlayerAnimMode_ns::Neutral) {
+        if (UnitGetMode(pUnit) != OBJECT_MODE_OPERATING) {
           return;
         }
       Engine::Gfx::AddOverlayToUnit(pUnit, OVERLAY_horadric_light, 3, 0, 0, 0, 0, 0);
@@ -450,7 +450,7 @@ void __fastcall AddVisualOverlay(D2UnitStrc * pUnit) {
         return;
     }
 
-    if (UnitGetMode(pUnit) != Death) {
+    if (UnitGetMode(pUnit) != OBJECT_MODE_NEUTRAL) {
       return;
     }
 
@@ -458,29 +458,29 @@ void __fastcall AddVisualOverlay(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 0011f2e9
-void __fastcall FreeObjectData(D2UnitStrc * pUnit) {
+void __fastcall FreeObjectData(::UNIT * pUnit) {
     Engine::Gfx::FreeGfxInfo(pUnit);
-    if (GAME::Game::sgpDrlgAct) {
+    if (GAME::Game::ghAct) {
       D2Common::Units::RemoveCollisionVector(pUnit);
       D2Common::Unit::RemoveUnitFromRoom(pUnit);
       CUnit::FreeLightMap(pUnit);
     }
 
-    D2_FREE_AT(pUnit->pUnitData.pUnitDataPlayer, ".\\UNIT\\Object.cpp", 0xfe);
+    D2_FREE_AT(pUnit->uTypeData.ptPlrInfo, ".\\UNIT\\Object.cpp", 0xfe);
 }
 
 // 1.14d mac: 00120d25
-static void sToggleDoorState(D2UnitStrc * pUnit) {
+static void sToggleDoorState(::UNIT * pUnit) {
     uint8_t byStartFrame;
-    if (UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Run) {
-      pUnit->eAnimMode.ePlayerMode = Death;
-      byStartFrame = pUnit->pUnitData.pUnitDataObject->pTxtObjectsLine->Start[0];
+    if (UnitGetMode(pUnit) == OBJECT_MODE_SPECIAL0) {
+      pUnit->eAnimMode.eObjectMode = OBJECT_MODE_NEUTRAL;
+      byStartFrame = pUnit->uTypeData.pUnitDataObject->pTxtObjectsLine->Start[0];
       pUnit->nGfxCurrentFrame = (uint32_t)byStartFrame;
     } else {
-      if (UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Neutral) {
+      if (UnitGetMode(pUnit) == OBJECT_MODE_OPERATING) {
         D2Common::Units::RemoveCollisionVector(pUnit);
-        pUnit->eAnimMode.ePlayerMode = Walk;
-        byStartFrame = pUnit->pUnitData.pUnitDataObject->pTxtObjectsLine->Start[2];
+        pUnit->eAnimMode.eObjectMode = OBJECT_MODE_OPENED;
+        byStartFrame = pUnit->uTypeData.pUnitDataObject->pTxtObjectsLine->Start[2];
         pUnit->nGfxCurrentFrame = (uint32_t)byStartFrame;
       } else {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x11f);
@@ -490,7 +490,7 @@ static void sToggleDoorState(D2UnitStrc * pUnit) {
 
     Engine::Gfx::LoadUnitModeCof(pUnit, 0);
     D2Common::Units::InitAnimMode(pUnit);
-    if (pUnit->pUnitData.pUnitDataObject->pTxtObjectsLine->Selectable[UnitGetMode(pUnit)]) {
+    if (pUnit->uTypeData.pUnitDataObject->pTxtObjectsLine->Selectable[UnitGetMode(pUnit)]) {
       pUnit->eUnitFlags |= UNITFLAG_TARGETABLE;
       return;
     }
@@ -499,10 +499,10 @@ static void sToggleDoorState(D2UnitStrc * pUnit) {
 }
 
 // Advances or rewinds a door object's current animation frame toward a target frame derived from its TreasureClass txt data. In Neutral mode (door opening), increments frame toward target; in Run mode (door closing), decrements toward 0. When the target frame is reached, calls sToggleDoorState to flip the door's open/closed state. Halts on unexpected anim mode.
-static void sAnimateDoorTransition(D2UnitStrc * pUnit) {
+static void sAnimateDoorTransition(::UNIT * pUnit) {
     eD2ObjectAnimMode eMode = UnitGetMode(pUnit);
-    int nFrameCount = pUnit->pUnitData.pUnitDataObject->pTxtObjectsLine->FrameCnt[eMode];
-    if (eMode == eD2ObjectAnimMode_ns::Operating) {
+    int nFrameCount = pUnit->uTypeData.pUnitDataObject->pTxtObjectsLine->FrameCnt[eMode];
+    if (eMode == OBJECT_MODE_OPERATING) {
       if (pUnit->nGfxCurrentFrame == nFrameCount - 0x100) {
         sToggleDoorState(pUnit);
         return;
@@ -515,7 +515,7 @@ static void sAnimateDoorTransition(D2UnitStrc * pUnit) {
       return;
     }
 
-    if (eMode == eD2ObjectAnimMode_ns::Special1) {
+    if (eMode == OBJECT_MODE_SPECIAL0) {
       int nFrame = pUnit->nGfxCurrentFrame;
       if (nFrame <= 0) {
         sToggleDoorState(pUnit);
@@ -536,23 +536,23 @@ static void sAnimateDoorTransition(D2UnitStrc * pUnit) {
 
 // Advances the animation frame of an object unit for one game tick, driven by the object's D2ObjectsTxt data. Handles cyclic vs. non-cyclic animations, door-transition objects, special objects (classId 0xC reverse-playing, 0xBD torch state-machine walk→neutral), spawn-monster triggers on anim end (Neutral→Walk transition), selectable/collision/light-RGB updates, and overlay removal on specific shrine/chest IDs.
 // 1.14d mac: 0011f351
-static void sUpdateAnimation(D2UnitStrc * pUnit) {
-    D2ObjectsTxt* pTxtLine = pUnit->pUnitData.pUnitDataObject->pTxtObjectsLine;
+static void sUpdateAnimation(::UNIT * pUnit) {
+    D2ObjectsTxt* pTxtLine = pUnit->uTypeData.pUnitDataObject->pTxtObjectsLine;
     eD2ObjectAnimMode eAnimMode = UnitGetMode(pUnit);
-    const int nFrameCnt = pUnit->pUnitData.pUnitDataObject->pTxtObjectsLine->FrameCnt[eAnimMode];
+    const int nFrameCnt = pUnit->uTypeData.pUnitDataObject->pTxtObjectsLine->FrameCnt[eAnimMode];
     if (nFrameCnt == 0x100) {
       return;
     }
 
-    const int bCycleAnim = pUnit->pUnitData.pUnitDataObject->pTxtObjectsLine->CycleAnim[eAnimMode];
+    const int bCycleAnim = pUnit->uTypeData.pUnitDataObject->pTxtObjectsLine->CycleAnim[eAnimMode];
     if (!bCycleAnim) {
-      if (pTxtLine->IsDoor) {
+      if (pTxtLine->UnitIsDoor) {
         sAnimateDoorTransition(pUnit);
         return;
       }
 
       if (pUnit->nGfxCurrentFrame >= nFrameCnt - 0x100) {
-        if (UnitGetClass(pUnit) == 0xbd && (eAnimMode == Opened || eAnimMode == Special1)) {
+        if (UnitGetClass(pUnit) == 0xbd && (eAnimMode == OBJECT_MODE_OPENED || eAnimMode == OBJECT_MODE_SPECIAL0)) {
           ++eAnimMode;
           pUnit->eAnimMode.eObjectMode = eAnimMode;
           pUnit->nGfxCurrentFrame = pTxtLine->Start[eAnimMode] << 8;
@@ -561,24 +561,24 @@ static void sUpdateAnimation(D2UnitStrc * pUnit) {
           return;
         }
 
-        if (eAnimMode != Operating) {
+        if (eAnimMode != OBJECT_MODE_OPERATING) {
           return;
         }
 
-        pUnit->eAnimMode.eObjectMode = Opened;
+        pUnit->eAnimMode.eObjectMode = OBJECT_MODE_OPENED;
         if (pTxtLine->OrderFlag[2] == 1) {
           pUnit->eUnitFlags |= UNITFLAG_PREDRAW;
         }
 
-        if (pTxtLine->Parm[7]) {
-          if (pTxtLine->Parm[7] == 0xff) {
+        if (pTxtLine->Param[7]) {
+          if (pTxtLine->Param[7] == 0xff) {
             Source::ClientEngine::SpawnMonstersAroundUnit(pUnit, 0x153, 4);
           } else {
             Source::ClientEngine::SpawnMonstersAroundUnit(pUnit, 0x97, 4);
           }
         }
 
-        pUnit->nGfxCurrentFrame = pTxtLine->Start[Opened] << 8;
+        pUnit->nGfxCurrentFrame = pTxtLine->Start[OBJECT_MODE_OPENED] << 8;
         Engine::Gfx::LoadUnitModeCof(pUnit, 0);
         D2Common::Units::InitAnimMode(pUnit);
         if (pTxtLine->Overlay) {
@@ -589,8 +589,8 @@ static void sUpdateAnimation(D2UnitStrc * pUnit) {
         }
 
         SetMonsterFlags(pUnit, UNITFLAG_TARGETABLE, pTxtLine->Selectable[UnitGetMode(pUnit)]);
-        sSetLightRGB(pUnit, pTxtLine->Lit[Opened], pTxtLine->Red, pTxtLine->Green, pTxtLine->Blue);
-        if (!pTxtLine->HasCollision[UnitGetMode(pUnit)] && pTxtLine->HasCollision[Operating]) {
+        sSetLightRGB(pUnit, pTxtLine->Lit[OBJECT_MODE_OPENED], pTxtLine->Red, pTxtLine->Green, pTxtLine->Blue);
+        if (!pTxtLine->HasCollision[UnitGetMode(pUnit)] && pTxtLine->HasCollision[OBJECT_MODE_OPERATING]) {
           D2Common::Units::RemoveCollisionVector(pUnit);
         }
         return;
@@ -605,14 +605,14 @@ static void sUpdateAnimation(D2UnitStrc * pUnit) {
       return;
     }
 
-    if (UnitGetClass(pUnit) == 0xbd && eAnimMode == Special1) {
+    if (UnitGetClass(pUnit) == 0xbd && eAnimMode == OBJECT_MODE_SPECIAL0) {
       pUnit->nGfxCurrentFrame -= pUnit->nAnimSpeed;
       if (pUnit->nGfxCurrentFrame >= 0) {
         return;
       }
 
-      pUnit->eAnimMode.eObjectMode = Special2;
-      pUnit->nGfxCurrentFrame = pTxtLine->Start[Special2] << 8;
+      pUnit->eAnimMode.eObjectMode = OBJECT_MODE_SPECIAL1;
+      pUnit->nGfxCurrentFrame = pTxtLine->Start[OBJECT_MODE_SPECIAL1] << 8;
       Engine::Gfx::LoadUnitModeCof(pUnit, 0);
       D2Common::Units::InitAnimMode(pUnit);
       return;
@@ -629,27 +629,27 @@ static void sUpdateAnimation(D2UnitStrc * pUnit) {
     }
 }
 
-// Sets an object unit's animation mode and recomputes its collision/targetable/shadow state (used for portals and other interactive objects). nNewAnimMode (0..7) selects the new ObjectAnimMode; handles special transitions (open<->close, death->operate) using the ObjectsTxt FrameCnt/Start frame tables. Toggles UNITFLAG_TARGETABLE from bTargetable, blocks or removes the unit's collision path on the relevant mode changes, reloads the unit COF, sets the starting GFX frame, and finally sets/clears UNITFLAG_DRAWSHADOW from the ObjectsTxt BlocksLight table for the current mode. Halts if nNewAnimMode > 7.
-static void __stdcall sHandlePortalOpen(int32_t bTargetable, int32_t nNewAnimMode, D2UnitStrc * pUnit) {
-    D2ObjectsTxt* pTxtLine = pUnit->pUnitData.pUnitDataObject->pTxtObjectsLine;
-    if (nNewAnimMode >= 8) {
+// Sets an object unit's animation mode and recomputes its collision/targetable/shadow state (used for portals and other interactive objects). nParam2 (0..7) selects the new ObjectAnimMode; handles special transitions (open<->close, death->operate) using the ObjectsTxt FrameCnt/Start frame tables. Toggles UNITFLAG_TARGETABLE from bTargetable, blocks or removes the unit's collision path on the relevant mode changes, reloads the unit COF, sets the starting GFX frame, and finally sets/clears UNITFLAG_DRAWSHADOW from the ObjectsTxt BlocksLight table for the current mode. Halts if nParam2 > 7.
+static void __stdcall sHandlePortalOpen(int32_t bTargetable, int32_t nParam2, ::UNIT * pUnit) {
+    D2ObjectsTxt* pTxtLine = pUnit->uTypeData.pUnitDataObject->pTxtObjectsLine;
+    if (nParam2 >= NUM_OBJECTMODES) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x210);
       exit(-1);
     }
 
-    uint32_t nOpenFrames = pUnit->pUnitData.pUnitDataObject->pTxtObjectsLine->FrameCnt[eD2ObjectAnimMode_ns::Operating];
-    uint32_t nCloseFrames = pUnit->pUnitData.pUnitDataObject->pTxtObjectsLine->FrameCnt[eD2ObjectAnimMode_ns::Special1];
-    if (nNewAnimMode == eD2ObjectAnimMode_ns::Neutral && UnitGetMode(pUnit) == eD2ObjectAnimMode_ns::Opened && nCloseFrames != 0x100) {
-      pUnit->nGfxCurrentFrame = pTxtLine->Start[eD2ObjectAnimMode_ns::Neutral];
-      D2Common::Units::ChangeAnimMode(pUnit, eD2ObjectAnimMode_ns::Special1);
+    uint32_t nOpenFrames = pUnit->uTypeData.pUnitDataObject->pTxtObjectsLine->FrameCnt[OBJECT_MODE_OPERATING];
+    uint32_t nCloseFrames = pUnit->uTypeData.pUnitDataObject->pTxtObjectsLine->FrameCnt[OBJECT_MODE_SPECIAL0];
+    if (nParam2 == OBJECT_MODE_NEUTRAL && UnitGetMode(pUnit) == OBJECT_MODE_OPENED && nCloseFrames != 0x100) {
+      pUnit->nGfxCurrentFrame = pTxtLine->Start[OBJECT_MODE_NEUTRAL];
+      D2Common::Units::ChangeAnimMode(pUnit, OBJECT_MODE_SPECIAL0);
       Engine::Gfx::LoadUnitModeCof(pUnit, 0);
       pUnit->eUnitFlags &= ~UNITFLAG_TARGETABLE;
       D2Common::Units::BlockCollisionPath(pUnit, D2Common::Units::UnitGetRoom(pUnit), D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit));
-    } else if (nNewAnimMode == eD2ObjectAnimMode_ns::Opened && UnitGetMode(pUnit) == eD2ObjectAnimMode_ns::Neutral && nOpenFrames != 0x100) {
-      D2Common::Units::ChangeAnimMode(pUnit, eD2ObjectAnimMode_ns::Operating);
+    } else if (nParam2 == OBJECT_MODE_OPENED && UnitGetMode(pUnit) == OBJECT_MODE_NEUTRAL && nOpenFrames != 0x100) {
+      D2Common::Units::ChangeAnimMode(pUnit, OBJECT_MODE_OPERATING);
       Engine::Gfx::LoadUnitModeCof(pUnit, 0);
       pUnit->eUnitFlags &= ~UNITFLAG_TARGETABLE;
-      pUnit->nGfxCurrentFrame = pUnit->pUnitData.pUnitDataObject->pTxtObjectsLine->Start[eD2ObjectAnimMode_ns::Opened];
+      pUnit->nGfxCurrentFrame = pUnit->uTypeData.pUnitDataObject->pTxtObjectsLine->Start[OBJECT_MODE_OPENED];
     } else {
       if (bTargetable) {
         pUnit->eUnitFlags |= UNITFLAG_TARGETABLE;
@@ -658,20 +658,20 @@ static void __stdcall sHandlePortalOpen(int32_t bTargetable, int32_t nNewAnimMod
       }
 
       eD2ObjectAnimMode eCurAnimMode = UnitGetMode(pUnit);
-      if (nNewAnimMode != eCurAnimMode) {
-        if (nNewAnimMode == eD2ObjectAnimMode_ns::Special2 || nNewAnimMode == eD2ObjectAnimMode_ns::Opened || nNewAnimMode == eD2ObjectAnimMode_ns::Special3) {
-          if (eCurAnimMode != eD2ObjectAnimMode_ns::Special3 && eCurAnimMode != eD2ObjectAnimMode_ns::Opened && eCurAnimMode != eD2ObjectAnimMode_ns::Special2) {
+      if (nParam2 != eCurAnimMode) {
+        if (nParam2 == OBJECT_MODE_SPECIAL1 || nParam2 == OBJECT_MODE_OPENED || nParam2 == OBJECT_MODE_SPECIAL2) {
+          if (eCurAnimMode != OBJECT_MODE_SPECIAL2 && eCurAnimMode != OBJECT_MODE_OPENED && eCurAnimMode != OBJECT_MODE_SPECIAL1) {
             D2Common::Units::RemoveCollisionVector(pUnit);
           }
-        } else if (nNewAnimMode == eD2ObjectAnimMode_ns::Neutral && eCurAnimMode != eD2ObjectAnimMode_ns::Neutral) {
+        } else if (nParam2 == OBJECT_MODE_NEUTRAL && eCurAnimMode != OBJECT_MODE_NEUTRAL) {
           D2Common::Units::BlockCollisionPath(pUnit, D2Common::Units::UnitGetRoom(pUnit), D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit));
         }
 
-        D2Common::Units::ChangeAnimMode(pUnit, nNewAnimMode);
+        D2Common::Units::ChangeAnimMode(pUnit, nParam2);
         Engine::Gfx::LoadUnitModeCof(pUnit, 0);
       }
 
-      pUnit->nGfxCurrentFrame = pUnit->pUnitData.pUnitDataObject->pTxtObjectsLine->Start[nNewAnimMode];
+      pUnit->nGfxCurrentFrame = pUnit->uTypeData.pUnitDataObject->pTxtObjectsLine->Start[nParam2];
     }
 
     if (!pTxtLine->BlocksLight[UnitGetMode(pUnit)]) {
@@ -681,15 +681,15 @@ static void __stdcall sHandlePortalOpen(int32_t bTargetable, int32_t nNewAnimMod
     }
 }
 
-static void sUpdateModeAndProperties(D2UnitStrc * pUnit, D2ServerMessageHandleStrc * pMessage) {
-    D2ObjectsTxt* pObjectsTxt = pUnit->pUnitData.pUnitDataObject->pTxtObjectsLine;
-    if (pObjectsTxt->IsDoor) {
+static void sUpdateModeAndProperties(::UNIT * pUnit, D2ServerMessageHandleStrc * pMessage) {
+    D2ObjectsTxt* pObjectsTxt = pUnit->uTypeData.pUnitDataObject->pTxtObjectsLine;
+    if (pObjectsTxt->UnitIsDoor) {
       sHandlePortalOpen(pMessage->nSkillId, pMessage->nItemId, pUnit);
     } else {
       int nObjClassId;
       D2Common::Units::ChangeAnimMode(pUnit, pMessage->nItemId);
       Engine::Gfx::LoadUnitModeCof(pUnit, 0);
-      if (pObjectsTxt->Overlay && ((nObjClassId = UnitGetClass(pUnit) , nObjClassId == 0x162 || nObjClassId == 0x163) || nObjClassId == 0x18d || nObjClassId == 0x195 || nObjClassId == 0x197 || nObjClassId == 0x196 || nObjClassId == 0x164) && UnitGetMode(pUnit) == Death) {
+      if (pObjectsTxt->Overlay && ((nObjClassId = UnitGetClass(pUnit) , nObjClassId == 0x162 || nObjClassId == 0x163) || nObjClassId == 0x18d || nObjClassId == 0x195 || nObjClassId == 0x197 || nObjClassId == 0x196 || nObjClassId == 0x164) && UnitGetMode(pUnit) == OBJECT_MODE_NEUTRAL) {
         Engine::Gfx::AddOverlayToUnit(pUnit, OVERLAY_multigleam, 3, 0, 0, 0, 0, 0);
       }
       if (pObjectsTxt->Selectable[UnitGetMode(pUnit)]) {
@@ -719,8 +719,8 @@ static void sUpdateModeAndProperties(D2UnitStrc * pUnit, D2ServerMessageHandleSt
 
 // Gloaming shrine (nCode=16) server callback: reverses the activating player's character name string as an Easter egg effect
 // 1.14d mac: 00120931
-void __fastcall ShrineGloamingReversePlayerName(D2UnitStrc * pUnit, D2UnitStrc * pPlayer, D2ShrinesTxt * pShrinesTxt) {
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pPlayer);
+void __fastcall ShrineGloamingReversePlayerName(::UNIT * pUnit, ::UNIT * pPlayer, D2ShrinesTxt * pShrinesTxt) {
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pPlayer);
     if (!pPlayerData) {
       return;
     }
@@ -729,9 +729,9 @@ void __fastcall ShrineGloamingReversePlayerName(D2UnitStrc * pUnit, D2UnitStrc *
     strncpy(pPlayerData->szCharName, _strrev(pPlayerData->szCharName), nMaxLen);
 }
 
-// Spawns a 5×5 grid of Fireball missiles (MISSILE_Fireball) centred on pUnit's position, toggling X/Y offsets from ±5 to ±20 in steps of 5. Missile level is clamped to 1–8 based on pPlayer's level/5. Called server-side for trap objects (e.g. fire towers).
+// Spawns a 5×5 grid of Fireball missiles (MISSILE_FIREBALL) centred on pUnit's position, toggling X/Y offsets from ±5 to ±20 in steps of 5. Missile level is clamped to 1–8 based on pPlayer's level/5. Called server-side for trap objects (e.g. fire towers).
 // 1.14d mac: 0012096b
-void __fastcall SpawnFireballGrid(D2UnitStrc * pUnit, D2UnitStrc * pPlayer, D2ShrinesTxt * pShrinesTxt) {
+void __fastcall SpawnFireballGrid(::UNIT * pUnit, ::UNIT * pPlayer, D2ShrinesTxt * pShrinesTxt) {
     for (int32_t i = 1; i < 5; ++i) {
       for (int32_t j = 1; j < 5; ++j) {
         D2SkillArgStrc sSkillArg;
@@ -742,8 +742,8 @@ void __fastcall SpawnFireballGrid(D2UnitStrc * pUnit, D2UnitStrc * pPlayer, D2Sh
         sSkillArg.nUnitX = (i & 1) ? 5 * i : -5 * i;
         sSkillArg.nUnitY = (j & 1) ? 5 * j : -5 * j;
         sSkillArg.pOwner = pPlayer;
-        sSkillArg.nMissileTxtNo = MISSILE_Fireball;
-        int32_t nLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, UNITSTAT_level, 0) / 5;
+        sSkillArg.nMissileTxtNo = MISSILE_FIREBALL;
+        int32_t nLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, STATS_LEVEL, 0) / 5;
         if (nLevel < 1) {
           nLevel = 1;
         } else if (nLevel > 8) {
@@ -756,13 +756,13 @@ void __fastcall SpawnFireballGrid(D2UnitStrc * pUnit, D2UnitStrc * pPlayer, D2Sh
     }
 }
 
-// Spawns a 6-missile ring of MISSILE_Explosivepotion around pUnit's position in a fixed ±6-tile grid pattern. pPlayer is the owner; skill level (nToHit) is clamped to [1,8] from pPlayer's level/5. Called when an explosive potion object triggers.
+// Spawns a 6-missile ring of MISSILE_EXPLOSIVEPOTION around pUnit's position in a fixed ±6-tile grid pattern. pPlayer is the owner; skill level (nToHit) is clamped to [1,8] from pPlayer's level/5. Called when an explosive potion object triggers.
 // 1.14d mac: 00120aa9
-void __fastcall SpawnExplosivePotionGrid(D2UnitStrc * pUnit, D2UnitStrc * pPlayer, D2ShrinesTxt * pShrinesTxt) {
+void __fastcall SpawnExplosivePotionGrid(::UNIT * pUnit, ::UNIT * pPlayer, D2ShrinesTxt * pShrinesTxt) {
     D2SkillArgStrc sSkillArg;
     int anXOffsets[6] = { -6, -6, 0, 0, 6, 6 };
     int anYOffsets[6] = { 6, -6, 6, -6, 6, -6 };
-    eD2UnitType eUnitType;
+    UNIT_TYPE eUnitType;
     for (int i = 0; i < (int)_countof(anXOffsets); i++) {
       int nLevel;
       memset(&sSkillArg, 0, sizeof(sSkillArg));
@@ -794,8 +794,8 @@ void __fastcall SpawnExplosivePotionGrid(D2UnitStrc * pUnit, D2UnitStrc * pPlaye
       sSkillArg.pOwner = pPlayer;
       sSkillArg.pMissile = pUnit;
       sSkillArg.nParticleParam = 1;
-      sSkillArg.nMissileTxtNo = MISSILE_Explosivepotion;
-      nLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, UNITSTAT_level, 0) / 5;
+      sSkillArg.nMissileTxtNo = MISSILE_EXPLOSIVEPOTION;
+      nLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, STATS_LEVEL, 0) / 5;
       if (nLevel < 1) {
         nLevel = 1;
       } else if (nLevel > 8) {
@@ -807,13 +807,13 @@ void __fastcall SpawnExplosivePotionGrid(D2UnitStrc * pUnit, D2UnitStrc * pPlaye
     }
 }
 
-// Identical structure to SpawnExplosivePotionGrid but fires MISSILE_Chokinggaspoition. Spawns 6 choking-gas missiles in a ±6-tile ring around pUnit; pPlayer owns them with level-scaled nToHit [1,8]. Called when a choking-gas potion object triggers.
+// Identical structure to SpawnExplosivePotionGrid but fires MISSILE_CHOKINGGASPOITION. Spawns 6 choking-gas missiles in a ±6-tile ring around pUnit; pPlayer owns them with level-scaled nToHit [1,8]. Called when a choking-gas potion object triggers.
 // 1.14d mac: 00120be7
-void __fastcall SpawnChokingGasGrid(D2UnitStrc * pUnit, D2UnitStrc * pPlayer, D2ShrinesTxt * pShrinesTxt) {
+void __fastcall SpawnChokingGasGrid(::UNIT * pUnit, ::UNIT * pPlayer, D2ShrinesTxt * pShrinesTxt) {
     D2SkillArgStrc sSkillArg;
     int anXOffsets[6] = { -6, -6, 0, 0, 6, 6 };
     int anYOffsets[6] = { 6, -6, 6, -6, 6, -6 };
-    eD2UnitType eUnitType;
+    UNIT_TYPE eUnitType;
     int nIndex = 0;
     do {
       int nLevel;
@@ -846,8 +846,8 @@ void __fastcall SpawnChokingGasGrid(D2UnitStrc * pUnit, D2UnitStrc * pPlayer, D2
       sSkillArg.pOwner = pPlayer;
       sSkillArg.pMissile = pUnit;
       sSkillArg.nParticleParam = 1;
-      sSkillArg.nMissileTxtNo = MISSILE_Chokinggaspoition;
-      nLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, UNITSTAT_level, 0) / 5;
+      sSkillArg.nMissileTxtNo = MISSILE_CHOKINGGASPOITION;
+      nLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, STATS_LEVEL, 0) / 5;
       if (nLevel < 1) {
         nLevel = 1;
       } else if (nLevel > 8) {
@@ -861,8 +861,8 @@ void __fastcall SpawnChokingGasGrid(D2UnitStrc * pUnit, D2UnitStrc * pPlayer, D2
     } while (nIndex < 6);
 }
 
-void __fastcall UpdateShrineOverlay(D2UnitStrc * pUnit, D2ShrinesTxt * pShrinesTxt) {
-    uint32_t nShrineCode = (uint32_t)pShrinesTxt->nCode;
+void __fastcall UpdateShrineOverlay(::UNIT * pUnit, D2ShrinesTxt * pShrinesTxt) {
+    uint32_t nShrineCode = (uint32_t)pShrinesTxt->bCode;
     if ((int)nShrineCode >= nShrineDispatchTableSize) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x337);
       exit(-1);
@@ -871,7 +871,7 @@ void __fastcall UpdateShrineOverlay(D2UnitStrc * pUnit, D2ShrinesTxt * pShrinesT
     D2ShrineDispatchEntryStrc* t2_r0 = &aShrineDispatchTable[nShrineCode];
     if (t2_r0->nOverlayIdActive != -1) {
       Engine::Gfx::RemoveOverlayById(pUnit, 0, t2_r0->nOverlayIdActive);
-      if (!pUnit || UnitGetMode(pUnit) == Death) {
+      if (!pUnit || UnitGetMode(pUnit) == OBJECT_MODE_NEUTRAL) {
         Engine::Gfx::AddOverlayToUnit(pUnit, t2_r0->nOverlayIdActive, 3, 0, 0, 0, 0, 0);
       }
     }
@@ -880,26 +880,26 @@ void __fastcall UpdateShrineOverlay(D2UnitStrc * pUnit, D2ShrinesTxt * pShrinesT
     }
 
     Engine::Gfx::RemoveOverlayById(pUnit, 0, t2_r0->nOverlayIdInactive);
-    if (!(!pUnit || UnitGetMode(pUnit) == Death)) {
+    if (!(!pUnit || UnitGetMode(pUnit) == OBJECT_MODE_NEUTRAL)) {
       return;
     }
 
     Engine::Gfx::AddOverlayToUnit(pUnit, t2_r0->nOverlayIdInactive, 3, 0, 0, 0, 0, 0);
 }
 
-static void __stdcall sPlayShrineSound(D2UnitStrc * pUnit, D2UnitStrc * pSourceUnit) {
-    D2ShrinesTxt* pShrinesTxt = D2Common::Units::GetShrineTxtRecordFromObject(pSourceUnit);
-    if (!pShrinesTxt) {
+static void __stdcall sPlayShrineSound(::UNIT * pUnit, ::UNIT * pSourceUnit) {
+    D2ShrinesTxt* pShrineData = D2Common::Units::GetShrineTxtRecordFromObject(pSourceUnit);
+    if (!pShrineData) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x34d);
       exit(-1);
     } else {
-      if (!((int)(uint32_t)pShrinesTxt->nCode < nShrineDispatchTableSize)) {
+      if (!((int)(uint32_t)pShrineData->bCode < nShrineDispatchTableSize)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x34e);
         exit(-1);
       }
 
-      D2ShrineDispatchEntryStrc* t2_r0 = &aShrineDispatchTable[pShrinesTxt->nCode];
-      if (t2_r0->nSoundId == SOUND_NONE) {
+      D2ShrineDispatchEntryStrc* t2_r0 = &aShrineDispatchTable[pShrineData->bCode];
+      if (t2_r0->nSoundId == ESOUND_NONE) {
         return;
       }
 
@@ -908,15 +908,15 @@ static void __stdcall sPlayShrineSound(D2UnitStrc * pUnit, D2UnitStrc * pSourceU
     }
 }
 
-// Server-side shrine/well activation dispatch: looks up D2ShrinesTxt.nCode or D2ObjectsTxt.ShrineFunction, finds the activating player, calls fpServerActivate callback, then plays activation sound
-static void __stdcall sDispatchShrineServerActivate(int * pMessage, D2UnitStrc * pUnit) {
+// Server-side shrine/well activation dispatch: looks up D2ShrinesTxt.bCode or D2ObjectsTxt.ShrineFunction, finds the activating player, calls fpServerActivate callback, then plays activation sound
+static void __stdcall sDispatchShrineServerActivate(int * pMessage, ::UNIT * pUnit) {
     D2ObjectsTxt* pObjectsTxt;
     int byShrineCode;
     D2ShrinesTxt* pShrinesTxt = 0;
     BOOL bIsShrine = D2Common::Units::IsShrine(pUnit);
     if (bIsShrine) {
       pShrinesTxt = D2Common::Units::GetShrineTxtRecordFromObject(pUnit);
-      byShrineCode = pShrinesTxt->nCode;
+      byShrineCode = pShrinesTxt->bCode;
     } else {
       int32_t dwUnitClassId = !pUnit ? -1 : UnitGetClass(pUnit);
       pObjectsTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(dwUnitClassId);
@@ -924,7 +924,7 @@ static void __stdcall sDispatchShrineServerActivate(int * pMessage, D2UnitStrc *
     }
 
     int nShrineCode = byShrineCode;
-    D2UnitStrc* pPlayer = CUnit::UnitGetFromId(*pMessage, UNIT_PLAYER);
+    ::UNIT* pPlayer = CUnit::UnitGetFromId(*pMessage, UNIT_PLAYER);
     if (!pPlayer) {
       return;
     }
@@ -936,36 +936,36 @@ static void __stdcall sDispatchShrineServerActivate(int * pMessage, D2UnitStrc *
 }
 
 // 1.14d mac: 0011f838
-static void sDispatchShrineClientFunc(D2UnitStrc * pUnit) {
-    D2ShrinesTxt* pShrinesTxt = D2Common::Units::GetShrineTxtRecordFromObject(pUnit);
-    if (!pShrinesTxt) {
+static void sDispatchShrineClientFunc(::UNIT * pUnit) {
+    D2ShrinesTxt* pShrineData = D2Common::Units::GetShrineTxtRecordFromObject(pUnit);
+    if (!pShrineData) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x37a);
       exit(-1);
     } else {
-      if (!((int)(uint32_t)pShrinesTxt->nCode < nShrineDispatchTableSize)) {
+      if (!((int)(uint32_t)pShrineData->bCode < nShrineDispatchTableSize)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x37b);
         exit(-1);
       }
 
-      D2ShrineDispatchEntryStrc* t2_r0 = &aShrineDispatchTable[pShrinesTxt->nCode];
+      D2ShrineDispatchEntryStrc* t2_r0 = &aShrineDispatchTable[pShrineData->bCode];
       if (!t2_r0->fpClientOverlayUpdate) {
         return;
       }
 
-      t2_r0->fpClientOverlayUpdate(pUnit, pShrinesTxt);
+      t2_r0->fpClientOverlayUpdate(pUnit, pShrineData);
       return;
     }
 }
 
 // 1.14d mac: 0011f807
-void __fastcall SetShrineTextInfo(D2UnitStrc * pUnit) {
-    D2ShrinesTxt* pShrinesTxt = D2Common::DATATBLS::ObjectTbls::ShrinesGetLine((uint32_t)pUnit->pUnitData.pUnitDataObject->nShrineId);
+void __fastcall SetShrineTextInfo(::UNIT * pUnit) {
+    D2ShrinesTxt* pShrinesTxt = D2Common::DATATBLS::ObjectTbls::ShrinesGetLine((uint32_t)pUnit->uTypeData.pUnitDataObject->nShrineId);
     D2Common::Units::SetShrineTxtRecordInObjectData(pUnit, pShrinesTxt);
     sDispatchShrineClientFunc(pUnit);
 }
 
 // 1.14d mac: 0011f8c1
-void __fastcall ObjectMessage(int32_t eMessageType, D2UnitStrc * pUnit, D2ServerMessageHandleStrc * pMessage) {
+void __fastcall ObjectMessage(int32_t eMessageType, ::UNIT * pUnit, D2ServerMessageHandleStrc * pMessage) {
     BOOL bIsShrine;
     if (eMessageType != 3) {
       if (eMessageType != 0x15) {
@@ -987,52 +987,52 @@ void __fastcall ObjectMessage(int32_t eMessageType, D2UnitStrc * pUnit, D2Server
     return;
 }
 
-// ClientFn 0x2 handler, slot 2 of gpObjectClientFunctionDispatchTable (called by ExecuteClientFunc). Enters mode OP once every 64 calls (counter in dwTickCount, random start 0..63 on first call, flag at +0xc8); on mode ON re-seeds the counter and returns to NU.
+// bClientProcessFunction 0x2 handler, slot 2 of sgpfnProcessFunctions (called by ExecuteClientFunc). Enters mode OP once every 64 calls (counter in dwTickCount, random start 0..63 on first call, flag at +0xc8); on mode ON re-seeds the counter and returns to NU.
 // Provenance: 1.14d asm 004bd730.
 // 1.14d mac: 0011ff9a
-bool __fastcall ClientFuncPeriodicOperate(D2UnitStrc * pUnit) {
+bool __fastcall ClientFuncPeriodicOperate(::UNIT * pUnit) {
     uint32_t dwRoll;
     if (!pUnit->eUnitFlagsEx) {
       dwRoll = D2_SeedRoll(&pUnit->sSeed);
       pUnit->dwTickCount = dwRoll & 0x3f;
       pUnit->eUnitFlagsEx = UNITFLAGEX_HASINV;
     }
-    if (!(pUnit->dwTickCount & 0x3f) && UnitGetMode(pUnit) != eD2PlayerAnimMode_ns::Neutral) {
-      pUnit->eAnimMode.ePlayerMode = eD2PlayerAnimMode_ns::Neutral;
+    if (!(pUnit->dwTickCount & 0x3f) && UnitGetMode(pUnit) != OBJECT_MODE_OPERATING) {
+      pUnit->eAnimMode.eObjectMode = OBJECT_MODE_OPERATING;
       D2Common::Units::InitAnimMode(pUnit);
     }
 
     pUnit->dwTickCount++;
-    if (UnitGetMode(pUnit) == Walk) {
+    if (UnitGetMode(pUnit) == OBJECT_MODE_OPENED) {
       dwRoll = D2_SeedRoll(&pUnit->sSeed);
       pUnit->dwTickCount += dwRoll & 0x3f;
-      pUnit->eAnimMode.ePlayerMode = Death;
+      pUnit->eAnimMode.eObjectMode = OBJECT_MODE_NEUTRAL;
       D2Common::Units::InitAnimMode(pUnit);
     }
 
     return true;
 }
 
-// ClientFn 0x3 handler, slot 3 of gpObjectClientFunctionDispatchTable (called by ExecuteClientFunc). ClientFuncPeriodicOperate followed by UpdateUnitSfxOnModeChange.
+// bClientProcessFunction 0x3 handler, slot 3 of sgpfnProcessFunctions (called by ExecuteClientFunc). ClientFuncPeriodicOperate followed by UpdateUnitSfxOnModeChange.
 // Provenance: 1.14d asm 004bd7c0.
 // 1.14d mac: 00120042
-bool __fastcall ClientFuncPeriodicOperateWithSound(D2UnitStrc * pUnit) {
+bool __fastcall ClientFuncPeriodicOperateWithSound(::UNIT * pUnit) {
     uint32_t dwRoll;
     if (!pUnit->eUnitFlagsEx) {
       dwRoll = D2_SeedRoll(&pUnit->sSeed);
       pUnit->dwTickCount = dwRoll & 0x3f;
       pUnit->eUnitFlagsEx = UNITFLAGEX_HASINV;
     }
-    if (!(pUnit->dwTickCount & 0x3f) && UnitGetMode(pUnit) != eD2PlayerAnimMode_ns::Neutral) {
-      pUnit->eAnimMode.ePlayerMode = eD2PlayerAnimMode_ns::Neutral;
+    if (!(pUnit->dwTickCount & 0x3f) && UnitGetMode(pUnit) != OBJECT_MODE_OPERATING) {
+      pUnit->eAnimMode.eObjectMode = OBJECT_MODE_OPERATING;
       D2Common::Units::InitAnimMode(pUnit);
     }
 
     pUnit->dwTickCount++;
-    if (UnitGetMode(pUnit) == Walk) {
+    if (UnitGetMode(pUnit) == OBJECT_MODE_OPENED) {
       dwRoll = D2_SeedRoll(&pUnit->sSeed);
       pUnit->dwTickCount += dwRoll & 0x3f;
-      pUnit->eAnimMode.ePlayerMode = Death;
+      pUnit->eAnimMode.eObjectMode = OBJECT_MODE_NEUTRAL;
       D2Common::Units::InitAnimMode(pUnit);
     }
 
@@ -1040,25 +1040,25 @@ bool __fastcall ClientFuncPeriodicOperateWithSound(D2UnitStrc * pUnit) {
     return true;
 }
 
-// ClientFn 0x4 handler, slot 4 of gpObjectClientFunctionDispatchTable (called by ExecuteClientFunc). Every 7..12 s (RollRange) plays mode S1 from Start[5]; back to NU once the frame reaches FrameCnt[3]-0x100; then UpdateUnitSfxOnModeChange. Returns FALSE.
+// bClientProcessFunction 0x4 handler, slot 4 of sgpfnProcessFunctions (called by ExecuteClientFunc). Every 7..12 s (RollRange) plays mode S1 from Start[5]; back to NU once the frame reaches FrameCnt[3]-0x100; then UpdateUnitSfxOnModeChange. Returns FALSE.
 // Provenance: 1.14d asm 004bd860.
 // 1.14d mac: 001200f2
-bool __fastcall ClientFuncTimedSpecial1Every7To12s(D2UnitStrc * pUnit) {
+bool __fastcall ClientFuncTimedSpecial1Every7To12s(::UNIT * pUnit) {
     int32_t nDelayMs;
     DWORD dwNow = GetTickCount();
     if (pUnit->dwTickCount < dwNow) {
       nDelayMs = D2Game::Seed::RollRange(&pUnit->sSeed, 7000, 12000);
       pUnit->dwTickCount = nDelayMs + dwNow;
-      pUnit->nGfxCurrentFrame = (uint32_t)pUnit->pUnitData.pUnitDataObject->pTxtObjectsLine->Start[5];
-      D2Common::Units::ChangeAnimMode(pUnit, 3);
+      pUnit->nGfxCurrentFrame = (uint32_t)pUnit->uTypeData.pUnitDataObject->pTxtObjectsLine->Start[5];
+      D2Common::Units::ChangeAnimMode(pUnit, OBJECT_MODE_SPECIAL0);
       Engine::Gfx::LoadUnitModeCof(pUnit, 0);
     }
-    if (UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Run) {
+    if (UnitGetMode(pUnit) == OBJECT_MODE_SPECIAL0) {
       D2ObjectsTxt* pObjectsTxt;
-      pObjectsTxt = pUnit->pUnitData.pUnitDataObject->pTxtObjectsLine;
+      pObjectsTxt = pUnit->uTypeData.pUnitDataObject->pTxtObjectsLine;
       if (pUnit->nGfxCurrentFrame >= (int)(pObjectsTxt->FrameCnt[3] - 0x100)) {
         pUnit->nGfxCurrentFrame = (uint32_t)pObjectsTxt->Start[0];
-        D2Common::Units::ChangeAnimMode(pUnit, 0);
+        D2Common::Units::ChangeAnimMode(pUnit, OBJECT_MODE_NEUTRAL);
         Engine::Gfx::LoadUnitModeCof(pUnit, 0);
       }
     }
@@ -1067,10 +1067,10 @@ bool __fastcall ClientFuncTimedSpecial1Every7To12s(D2UnitStrc * pUnit) {
     return false;
 }
 
-// ClientFn 0x5 handler, slot 5 of gpObjectClientFunctionDispatchTable (called by ExecuteClientFunc). Every 23..33 s plays S1 or S2 (seed parity); back to NU at the end of that mode's frames; then UpdateUnitSfxOnModeChange. Returns FALSE.
+// bClientProcessFunction 0x5 handler, slot 5 of sgpfnProcessFunctions (called by ExecuteClientFunc). Every 23..33 s plays S1 or S2 (seed parity); back to NU at the end of that mode's frames; then UpdateUnitSfxOnModeChange. Returns FALSE.
 // Provenance: 1.14d asm 004bd900.
 // 1.14d mac: 001201ca
-bool __fastcall ClientFuncTimedSpecial1Or2Every23To33s(D2UnitStrc * pUnit) {
+bool __fastcall ClientFuncTimedSpecial1Or2Every23To33s(::UNIT * pUnit) {
     D2ObjectsTxt* pObjectsTxt;
     uint32_t dwRoll;
     int32_t nValue;
@@ -1080,25 +1080,25 @@ bool __fastcall ClientFuncTimedSpecial1Or2Every23To33s(D2UnitStrc * pUnit) {
       pSeed = &pUnit->sSeed;
       nValue = D2Game::Seed::RollRange(pSeed, 23000, 33000);
       pUnit->dwTickCount = nValue + dwNow;
-      pUnit->nGfxCurrentFrame = (uint32_t)pUnit->pUnitData.pUnitDataObject->pTxtObjectsLine->Start[5];
+      pUnit->nGfxCurrentFrame = (uint32_t)pUnit->uTypeData.pUnitDataObject->pTxtObjectsLine->Start[5];
       dwRoll = D2_SeedRoll(pSeed);
       if (dwRoll & 1) {
         nValue = 3;
-        D2Common::Units::ChangeAnimMode(pUnit, 3);
+        D2Common::Units::ChangeAnimMode(pUnit, OBJECT_MODE_SPECIAL0);
       } else {
         nValue = 4;
-        D2Common::Units::ChangeAnimMode(pUnit, 4);
+        D2Common::Units::ChangeAnimMode(pUnit, OBJECT_MODE_SPECIAL1);
       }
 
       Engine::Gfx::LoadUnitModeCof(pUnit, 0);
     }
 
-    eD2PlayerAnimMode eAnimMode = UnitGetMode(pUnit);
-    if (eAnimMode == eD2PlayerAnimMode_ns::Run || eAnimMode == eD2PlayerAnimMode_ns::GetHit) {
-      pObjectsTxt = pUnit->pUnitData.pUnitDataObject->pTxtObjectsLine;
+    eD2ObjectAnimMode eAnimMode = UnitGetMode(pUnit);
+    if (eAnimMode == OBJECT_MODE_SPECIAL0 || eAnimMode == OBJECT_MODE_SPECIAL1) {
+      pObjectsTxt = pUnit->uTypeData.pUnitDataObject->pTxtObjectsLine;
       if (pUnit->nGfxCurrentFrame >= (int)(pObjectsTxt->FrameCnt[eAnimMode] - 0x100)) {
         pUnit->nGfxCurrentFrame = (uint32_t)pObjectsTxt->Start[0];
-        D2Common::Units::ChangeAnimMode(pUnit, 0);
+        D2Common::Units::ChangeAnimMode(pUnit, OBJECT_MODE_NEUTRAL);
         Engine::Gfx::LoadUnitModeCof(pUnit, 0);
       }
     }
@@ -1107,25 +1107,25 @@ bool __fastcall ClientFuncTimedSpecial1Or2Every23To33s(D2UnitStrc * pUnit) {
     return false;
 }
 
-// ClientFn 0x6 handler, slot 6 of gpObjectClientFunctionDispatchTable (called by ExecuteClientFunc). Every 20..30 s plays mode S1; back to NU when the frame equals the end of the current mode (>= S1); then UpdateUnitSfxOnModeChange. Returns FALSE.
+// bClientProcessFunction 0x6 handler, slot 6 of sgpfnProcessFunctions (called by ExecuteClientFunc). Every 20..30 s plays mode S1; back to NU when the frame equals the end of the current mode (>= S1); then UpdateUnitSfxOnModeChange. Returns FALSE.
 // Provenance: 1.14d asm 004bd9c0.
 // 1.14d mac: 001202d7
-bool __fastcall ClientFuncTimedSpecial1Every20To30s(D2UnitStrc * pUnit) {
+bool __fastcall ClientFuncTimedSpecial1Every20To30s(::UNIT * pUnit) {
     int32_t nDelayMs;
     DWORD dwNow = GetTickCount();
     if (pUnit->dwTickCount < dwNow) {
       nDelayMs = D2Game::Seed::RollRange(&pUnit->sSeed, 20000, 30000);
       pUnit->dwTickCount = nDelayMs + dwNow;
-      pUnit->nGfxCurrentFrame = (uint32_t)pUnit->pUnitData.pUnitDataObject->pTxtObjectsLine->Start[5];
-      D2Common::Units::ChangeAnimMode(pUnit, 3);
+      pUnit->nGfxCurrentFrame = (uint32_t)pUnit->uTypeData.pUnitDataObject->pTxtObjectsLine->Start[5];
+      D2Common::Units::ChangeAnimMode(pUnit, OBJECT_MODE_SPECIAL0);
       Engine::Gfx::LoadUnitModeCof(pUnit, 0);
     }
-    if (UnitGetMode(pUnit) >= 3) {
+    if (UnitGetMode(pUnit) >= OBJECT_MODE_SPECIAL0) {
       D2ObjectsTxt* pObjectsTxt;
-      pObjectsTxt = pUnit->pUnitData.pUnitDataObject->pTxtObjectsLine;
+      pObjectsTxt = pUnit->uTypeData.pUnitDataObject->pTxtObjectsLine;
       if (pUnit->nGfxCurrentFrame == pObjectsTxt->FrameCnt[UnitGetMode(pUnit)] - 0x100) {
         pUnit->nGfxCurrentFrame = (uint32_t)pObjectsTxt->Start[0];
-        D2Common::Units::ChangeAnimMode(pUnit, 0);
+        D2Common::Units::ChangeAnimMode(pUnit, OBJECT_MODE_NEUTRAL);
         Engine::Gfx::LoadUnitModeCof(pUnit, 0);
       }
     }
@@ -1134,76 +1134,76 @@ bool __fastcall ClientFuncTimedSpecial1Every20To30s(D2UnitStrc * pUnit) {
     return false;
 }
 
-// ClientFn 0x7 handler, slot 7 of gpObjectClientFunctionDispatchTable (called by ExecuteClientFunc). From NU: enters OP for 10 s; from OP/ON: back to NU after 4.5..7.5 s (RollRange).
+// bClientProcessFunction 0x7 handler, slot 7 of sgpfnProcessFunctions (called by ExecuteClientFunc). From NU: enters OP for 10 s; from OP/ON: back to NU after 4.5..7.5 s (RollRange).
 // Provenance: 1.14d asm 004bda60.
 // 1.14d mac: 001203b2
-bool __fastcall ClientFuncOperateCycle10s(D2UnitStrc * pUnit) {
+bool __fastcall ClientFuncOperateCycle10s(::UNIT * pUnit) {
     int32_t nDelayMs;
     DWORD dwNow = GetTickCount();
-    if (UnitGetMode(pUnit) == eD2ObjectAnimMode_ns::Neutral) {
+    if (UnitGetMode(pUnit) == OBJECT_MODE_NEUTRAL) {
       if (pUnit->dwTickCount < dwNow) {
         pUnit->dwTickCount = dwNow + 10000;
-        pUnit->nGfxCurrentFrame = (uint32_t)pUnit->pUnitData.pUnitDataObject->pTxtObjectsLine->Start[1];
-        D2Common::Units::ChangeAnimMode(pUnit, 1);
+        pUnit->nGfxCurrentFrame = (uint32_t)pUnit->uTypeData.pUnitDataObject->pTxtObjectsLine->Start[1];
+        D2Common::Units::ChangeAnimMode(pUnit, OBJECT_MODE_OPERATING);
         Engine::Gfx::LoadUnitModeCof(pUnit, 0);
         return true;
       }
-    } else if (UnitGetMode(pUnit) >= eD2ObjectAnimMode_ns::Operating && pUnit->dwTickCount < dwNow) {
+    } else if (UnitGetMode(pUnit) >= OBJECT_MODE_OPERATING && pUnit->dwTickCount < dwNow) {
       nDelayMs = D2Game::Seed::RollRange(&pUnit->sSeed, 0x1194, 0x1d4c);
       pUnit->dwTickCount = nDelayMs + dwNow;
-      D2Common::Units::ChangeAnimMode(pUnit, 0);
+      D2Common::Units::ChangeAnimMode(pUnit, OBJECT_MODE_NEUTRAL);
       Engine::Gfx::LoadUnitModeCof(pUnit, 0);
     }
 
     return true;
 }
 
-// ClientFn 0xb handler, slot 11 of gpObjectClientFunctionDispatchTable (called by ExecuteClientFunc). Does nothing; returns TRUE.
+// bClientProcessFunction 0xb handler, slot 11 of sgpfnProcessFunctions (called by ExecuteClientFunc). Does nothing; returns TRUE.
 // Provenance: 1.14d asm 004bdaf0.
 // 1.14d mac: 001205b1
-bool __fastcall ClientFuncUnknown1(D2UnitStrc * pUnit) {
+bool __fastcall ClientFuncUnknown1(::UNIT * pUnit) {
     return true;
 }
 
-// ClientFn 0xa handler, slot 10 of gpObjectClientFunctionDispatchTable (called by ExecuteClientFunc). From NU: enters OP for 3 s; from OP/ON: back to NU after 2.5..7.5 s (RollRange).
+// bClientProcessFunction 0xa handler, slot 10 of sgpfnProcessFunctions (called by ExecuteClientFunc). From NU: enters OP for 3 s; from OP/ON: back to NU after 2.5..7.5 s (RollRange).
 // Provenance: 1.14d asm 004bdb00.
 // 1.14d mac: 001204fc
-bool __fastcall ClientFuncOperateCycle3s(D2UnitStrc * pUnit) {
+bool __fastcall ClientFuncOperateCycle3s(::UNIT * pUnit) {
     int32_t nDelayMs;
     DWORD dwNow = GetTickCount();
-    if (UnitGetMode(pUnit) == eD2ObjectAnimMode_ns::Neutral) {
+    if (UnitGetMode(pUnit) == OBJECT_MODE_NEUTRAL) {
       if (pUnit->dwTickCount < dwNow) {
         pUnit->dwTickCount = dwNow + 3000;
-        pUnit->nGfxCurrentFrame = (uint32_t)pUnit->pUnitData.pUnitDataObject->pTxtObjectsLine->Start[1];
-        D2Common::Units::ChangeAnimMode(pUnit, 1);
+        pUnit->nGfxCurrentFrame = (uint32_t)pUnit->uTypeData.pUnitDataObject->pTxtObjectsLine->Start[1];
+        D2Common::Units::ChangeAnimMode(pUnit, OBJECT_MODE_OPERATING);
         Engine::Gfx::LoadUnitModeCof(pUnit, 0);
         return true;
       }
-    } else if (UnitGetMode(pUnit) >= eD2ObjectAnimMode_ns::Operating && pUnit->dwTickCount < dwNow) {
+    } else if (UnitGetMode(pUnit) >= OBJECT_MODE_OPERATING && pUnit->dwTickCount < dwNow) {
       nDelayMs = D2Game::Seed::RollRange(&pUnit->sSeed, 0x9c4, 0x1d4c);
       pUnit->dwTickCount = nDelayMs + dwNow;
-      D2Common::Units::ChangeAnimMode(pUnit, 0);
+      D2Common::Units::ChangeAnimMode(pUnit, OBJECT_MODE_NEUTRAL);
       Engine::Gfx::LoadUnitModeCof(pUnit, 0);
     }
 
     return true;
 }
 
-// ClientFn 0x1 handler, slot 1 of gpObjectClientFunctionDispatchTable (called by ExecuteClientFunc). Does nothing; returns TRUE.
+// bClientProcessFunction 0x1 handler, slot 1 of sgpfnProcessFunctions (called by ExecuteClientFunc). Does nothing; returns TRUE.
 // Provenance: 1.14d asm 004bdb90.
 // 1.14d mac: 0011ff90
-bool __fastcall ClientFuncUnknown2(D2UnitStrc * pUnit) {
+bool __fastcall ClientFuncUnknown2(::UNIT * pUnit) {
     return true;
 }
 
-// ClientFn 0x9 handler, slot 9 of gpObjectClientFunctionDispatchTable (called by ExecuteClientFunc). Once a second, removes the object from the client hash table when the player is more than 25 (GetCollisionDistance) away; returns FALSE when removed.
+// bClientProcessFunction 0x9 handler, slot 9 of sgpfnProcessFunctions (called by ExecuteClientFunc). Once a second, removes the object from the client hash table when the player is more than 25 (GetCollisionDistance) away; returns FALSE when removed.
 // Provenance: 1.14d asm 004bdba0.
 // 1.14d mac: 00120489
-bool __fastcall ClientFuncRemoveWhenPlayerFar(D2UnitStrc * pUnit) {
+bool __fastcall ClientFuncRemoveWhenPlayerFar(::UNIT * pUnit) {
     int32_t nDistance;
     DWORD dwNow = GetTickCount();
     if (pUnit->dwTickCount) {
-      D2UnitStrc* pTarget;
+      ::UNIT* pTarget;
       if (dwNow - pUnit->dwTickCount <= 0x3e8) {
         return true;
       }
@@ -1220,26 +1220,26 @@ bool __fastcall ClientFuncRemoveWhenPlayerFar(D2UnitStrc * pUnit) {
     return true;
 }
 
-// ClientFn 0xc handler, slot 12 of gpObjectClientFunctionDispatchTable (called by ExecuteClientFunc). If the unit is not in mode NU, calls PlayActBossCinematic.
+// bClientProcessFunction 0xc handler, slot 12 of sgpfnProcessFunctions (called by ExecuteClientFunc). If the unit is not in mode NU, calls PlayActBossCinematic.
 // Provenance: 1.14d asm 004bdbf0.
 // 1.14d mac: 001205bb
-bool __fastcall ClientFuncPlayActBossCinematic(D2UnitStrc * pUnit) {
-    if (pUnit && UnitGetMode(pUnit) != Death) {
+bool __fastcall ClientFuncPlayActBossCinematic(::UNIT * pUnit) {
+    if (pUnit && UnitGetMode(pUnit) != OBJECT_MODE_NEUTRAL) {
       UI::QuestLog::PlayActBossCinematic();
     }
 
     return true;
 }
 
-// ClientFn 0xd handler, slot 13 of gpObjectClientFunctionDispatchTable (called by ExecuteClientFunc). Rite of Passage (quest record 0x27): once the quest is started and flag 4 is clear, with the player within 25, stops the player's path and sends ExecuteSkillAction(0x13, player, 2, guid), then sets mode ON.
+// bClientProcessFunction 0xd handler, slot 13 of sgpfnProcessFunctions (called by ExecuteClientFunc). Rite of Passage (quest record 0x27): once the quest is started and flag 4 is clear, with the player within 25, stops the player's path and sends ExecuteSkillAction(0x13, player, 2, guid), then sets mode ON.
 // Provenance: 1.14d asm 004bdc10.
 // 1.14d mac: 001205dd
-bool __fastcall ClientFuncRiteOfPassageAncients(D2UnitStrc * pUnit) {
-    if (!pUnit || UnitGetMode(pUnit) == Death) {
-      D2UnitStrc* const pPlayer = Player::GetPlayerUnitUI();
+bool __fastcall ClientFuncRiteOfPassageAncients(::UNIT * pUnit) {
+    if (!pUnit || UnitGetMode(pUnit) == OBJECT_MODE_NEUTRAL) {
+      ::UNIT* const pPlayer = Player::GetPlayerUnitUI();
       if (pPlayer && D2Common::QuestRecord::GetQuestState(UI::npcmenu::GetQuestInfo(), QUEST_RiteOfPassage, QUESTSTATE_Completed)
           && !D2Common::QuestRecord::GetQuestState(UI::npcmenu::GetQuestInfo(), QUEST_RiteOfPassage, QUESTSTATE_Step0x04)) {
-        D2UnitStrc* const pTarget = Player::GetPlayerUnitUI();
+        ::UNIT* const pTarget = Player::GetPlayerUnitUI();
         const int32_t nDistance = D2Common::Collision::GetCollisionDistance(pUnit, pTarget);
         if (nDistance < 25) {
           if (pPlayer->pPath.pDynamicPath) {
@@ -1247,7 +1247,7 @@ bool __fastcall ClientFuncRiteOfPassageAncients(D2UnitStrc * pUnit) {
           }
 
           UnitMode::ExecuteSkillAction(UNITMODEACTION_ITEM_INTERACT, pPlayer, 2, UnitGetId(pUnit), 0);
-          D2Common::Units::ChangeAnimMode(pUnit, 2);
+          D2Common::Units::ChangeAnimMode(pUnit, OBJECT_MODE_OPENED);
           Engine::Gfx::LoadUnitModeCof(pUnit, 0);
         }
       }
@@ -1256,21 +1256,21 @@ bool __fastcall ClientFuncRiteOfPassageAncients(D2UnitStrc * pUnit) {
     return true;
 }
 
-// ClientFn 0x8 handler, slot 8 of gpObjectClientFunctionDispatchTable (called by ExecuteClientFunc). If the unit is not in mode NU, calls PlayLevelUpCinematic.
+// bClientProcessFunction 0x8 handler, slot 8 of sgpfnProcessFunctions (called by ExecuteClientFunc). If the unit is not in mode NU, calls PlayLevelUpCinematic.
 // Provenance: 1.14d asm 004bdca0.
 // 1.14d mac: 00120467
-bool __fastcall ClientFuncPlayLevelUpCinematic(D2UnitStrc * pUnit) {
-    if (pUnit && UnitGetMode(pUnit) != Death) {
+bool __fastcall ClientFuncPlayLevelUpCinematic(::UNIT * pUnit) {
+    if (pUnit && UnitGetMode(pUnit) != OBJECT_MODE_NEUTRAL) {
       UI::QuestLog::PlayLevelUpCinematic();
     }
 
     return true;
 }
 
-// ClientFn 0xe handler, slot 14 of gpObjectClientFunctionDispatchTable (called by ExecuteClientFunc). Every 500 ms calls CheckAutoLight.
+// bClientProcessFunction 0xe handler, slot 14 of sgpfnProcessFunctions (called by ExecuteClientFunc). Every 500 ms calls CheckAutoLight.
 // Provenance: 1.14d asm 004bdcc0.
 // 1.14d mac: 001206c3
-bool __fastcall ClientFuncAutoLightPulse(D2UnitStrc * pUnit) {
+bool __fastcall ClientFuncAutoLightPulse(::UNIT * pUnit) {
     DWORD dwNow = GetTickCount();
     if (dwNow > pUnit->dwTickCount) {
       CheckAutoLight(pUnit, 0);
@@ -1281,15 +1281,15 @@ bool __fastcall ClientFuncAutoLightPulse(D2UnitStrc * pUnit) {
     return true;
 }
 
-// ClientFn 0xf handler, slot 15 of gpObjectClientFunctionDispatchTable (called by ExecuteClientFunc). Every 500 ms adds overlay 0x48 to the object while it is in mode NU, removes it otherwise.
+// bClientProcessFunction 0xf handler, slot 15 of sgpfnProcessFunctions (called by ExecuteClientFunc). Every 500 ms adds overlay 0x48 to the object while it is in mode NU, removes it otherwise.
 // Provenance: 1.14d asm 004bdcf0.
 // 1.14d mac: 00120705
-bool __fastcall ClientFuncNeutralModeOverlay(D2UnitStrc * pUnit) {
+bool __fastcall ClientFuncNeutralModeOverlay(::UNIT * pUnit) {
     DWORD dwNow = GetTickCount();
     if (dwNow <= pUnit->dwTickCount) {
       return true;
     }
-    if (UnitGetMode(pUnit) == Death) {
+    if (UnitGetMode(pUnit) == OBJECT_MODE_NEUTRAL) {
       Engine::Gfx::AddOverlayToUnit(pUnit, OVERLAY_npcalert, 3, 0, 0, 0, 0, 0);
       dwNow = GetTickCount();
       pUnit->dwTickCount = dwNow + 500;
@@ -1303,13 +1303,13 @@ bool __fastcall ClientFuncNeutralModeOverlay(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 00120879
-bool __fastcall ClientFuncZooKeeper(D2UnitStrc * pUnit) {
+bool __fastcall ClientFuncZooKeeper(::UNIT * pUnit) {
     DWORD dwNow = GetTickCount();
     if (dwNow > pUnit->dwTickCount) {
       uint32_t dwRoll;
       dwRoll = D2_SeedRoll(&pUnit->sSeed);
       if (dwRoll % 100 < 10) {
-        Sound::SoundPlaySound(SOUND_PALADIN_CANTCARRY_2, pUnit, 0, 0, 0);
+        Sound::SoundPlaySound(ESOUND_PALADIN_CANTCARRY_2, pUnit, 0, 0, 0);
       }
 
       dwRoll = D2_SeedRoll(&pUnit->sSeed);
@@ -1320,12 +1320,12 @@ bool __fastcall ClientFuncZooKeeper(D2UnitStrc * pUnit) {
     return true;
 }
 
-// ClientFn 0x10 handler, slot 16 of gpObjectClientFunctionDispatchTable (called by ExecuteClientFunc). In mode OP at frame Start[1]<<8, switches to mode ON at frame 0 (LoadUnitModeCof, InitAnimMode).
+// bClientProcessFunction 0x10 handler, slot 16 of sgpfnProcessFunctions (called by ExecuteClientFunc). In mode OP at frame Start[1]<<8, switches to mode ON at frame 0 (LoadUnitModeCof, InitAnimMode).
 // Provenance: 1.14d asm 004bde00.
 // 1.14d mac: 00120797
-bool __fastcall ClientFuncOperateToOpened(D2UnitStrc * pUnit) {
-    if (UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Neutral && pUnit->nGfxCurrentFrame == (uint32_t)pUnit->pUnitData.pUnitDataObject->pTxtObjectsLine->Start[1] << 8) {
-      pUnit->eAnimMode.ePlayerMode = Walk;
+bool __fastcall ClientFuncOperateToOpened(::UNIT * pUnit) {
+    if (UnitGetMode(pUnit) == OBJECT_MODE_OPERATING && pUnit->nGfxCurrentFrame == (uint32_t)pUnit->uTypeData.pUnitDataObject->pTxtObjectsLine->Start[1] << 8) {
+      pUnit->eAnimMode.eObjectMode = OBJECT_MODE_OPENED;
       pUnit->nGfxCurrentFrame = 0;
       Engine::Gfx::LoadUnitModeCof(pUnit, 0);
       D2Common::Units::InitAnimMode(pUnit);
@@ -1335,7 +1335,7 @@ bool __fastcall ClientFuncOperateToOpened(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 001207ee
-bool __fastcall ClientFuncZoo(D2UnitStrc * pUnit) {
+bool __fastcall ClientFuncZoo(::UNIT * pUnit) {
     int nSpawnY;
     uint8_t byZooSpawnFlag = UI::QuestLog::GetZooSpawnFlag();
     if (byZooSpawnFlag == '\0') {
@@ -1347,7 +1347,7 @@ bool __fastcall ClientFuncZoo(D2UnitStrc * pUnit) {
       return true;
     }
 
-    eD2UnitType eUnitType = UnitGetType(pUnit);
+    UNIT_TYPE eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nSpawnY = pUnit->pPath.pStaticPath->nPosY;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -1370,31 +1370,31 @@ bool __fastcall ClientFuncZoo(D2UnitStrc * pUnit) {
     return true;
 }
 
-// Runs the object's client-side per-frame behaviour: looks up D2ObjectsTxt.ClientFn (+0x1b4) for the unit's class, halts if >= 0x13 (line 0x546), and for a non-zero value tail-calls gpObjectClientFunctionDispatchTable[ClientFn](pUnit), returning its result; ClientFn 0 returns TRUE.
+// Runs the object's client-side per-frame behaviour: looks up D2ObjectsTxt.bClientProcessFunction (+0x1b4) for the unit's class, halts if >= 0x13 (line 0x546), and for a non-zero value tail-calls sgpfnProcessFunctions[bClientProcessFunction](pUnit), returning its result; bClientProcessFunction 0 returns TRUE.
 // Provenance: 1.14d asm 004bdf19-004bdf26 (MOV EAX,[EDX*4+0x7277f0]; MOV ECX,ESI; POP ESI; JMP EAX).
-bool __fastcall ExecuteClientFunc(D2UnitStrc * pUnit) {
+bool __fastcall ExecuteClientFunc(::UNIT * pUnit) {
     D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(UnitGetClass(pUnit));
-    eD2ObjectClientFn byClientFn = pObjectsTxt->ClientFn;
-    if (byClientFn >= sizeof(gpObjectClientFunctionDispatchTable) / sizeof(gpObjectClientFunctionDispatchTable[0])) {
+    eD2ObjectClientFn byClientFn = pObjectsTxt->bClientProcessFunction;
+    if (byClientFn >= sizeof(sgpfnProcessFunctions) / sizeof(sgpfnProcessFunctions[0])) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x546);
       exit(-1);
     }
     if (byClientFn != OBJCLIENTFN_NONE) {
       bool bResult;
-      bResult = (*gpObjectClientFunctionDispatchTable[byClientFn])(pUnit);
+      bResult = (*sgpfnProcessFunctions[byClientFn])(pUnit);
       return bResult;
     }
 
     return true;
 }
 
-void __fastcall WaypointHandleActivation(uint8_t * pMessage) {
-    if (!pMessage) {
+void __fastcall WaypointHandleActivation(uint8_t * pCmd) {
+    if (!pCmd) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x556);
       exit(-1);
     }
 
-    D2UnitStrc* pUnit = CUnit::UnitGetFromId(*(int32_t*)(pMessage + 3), UNIT_OBJECT);
+    ::UNIT* pUnit = CUnit::UnitGetFromId(*(int32_t*)(pCmd + 3), UNIT_OBJECT);
     if (!pUnit) {
       return;
     }
@@ -1403,18 +1403,18 @@ void __fastcall WaypointHandleActivation(uint8_t * pMessage) {
       exit(-1);
     }
 
-    uint8_t nWaypointId = pMessage[2];
+    uint8_t nWaypointId = pCmd[2];
     if (nWaypointId > 0xff) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x562);
       exit(-1);
     }
 
-    pUnit->pUnitData.pUnitDataObject->nShrineId = nWaypointId;
+    pUnit->uTypeData.pUnitDataObject->nShrineId = nWaypointId;
     uint8_t byPortalFlags = D2Common::Units::GetObjectPortalFlags(pUnit);
-    if (pMessage[1] & 2) {
+    if (pCmd[1] & 2) {
       byPortalFlags |= 2;
     }
-    if (pMessage[1] & 1) {
+    if (pCmd[1] & 1) {
       byPortalFlags |= 1;
     }
 
@@ -1423,18 +1423,18 @@ void __fastcall WaypointHandleActivation(uint8_t * pMessage) {
 
 // Returns the object unit's szOwnerName (D2UnitDataObjectStrc+0x28): the town-portal owner shown on hover when the roster has no name.
 // 1.14d mac: 0011ff57
-char * __fastcall GetOwnerName(D2UnitStrc * pUnit) {
-    return pUnit->pUnitData.pUnitDataObject->szOwnerName;
+char * __fastcall GetOwnerName(::UNIT * pUnit) {
+    return pUnit->uTypeData.pUnitDataObject->szOwnerName;
 }
 
 // 1.14d mac: 0011ff65
-void __fastcall SetObjectDataOwnerName(D2UnitStrc * pUnit, char * szOwnerName) {
-    Storm::Source::SSTR::SStrCopy(pUnit->pUnitData.pUnitDataObject->szOwnerName, szOwnerName, sizeof(pUnit->pUnitData.pUnitDataObject->szOwnerName));
+void __fastcall SetObjectDataOwnerName(::UNIT * pUnit, char * szOwnerName) {
+    Storm::Source::SSTR::SStrCopy(pUnit->uTypeData.pUnitDataObject->szOwnerName, szOwnerName, sizeof(pUnit->uTypeData.pUnitDataObject->szOwnerName));
 }
 
-void __fastcall UpdateAndExecuteClient(D2UnitStrc * pUnit) {
+void __fastcall UpdateAndExecuteClient(::UNIT * pUnit) {
     sUpdateAnimation(pUnit);
-    if (pUnit->pUnitData.pUnitDataObject->pTxtObjectsLine->ClientFn > OBJCLIENTFN_RANDOM_IDLE_ANIM_SFX) {
+    if (pUnit->uTypeData.pUnitDataObject->pTxtObjectsLine->bClientProcessFunction > OBJCLIENTFN_RANDOM_IDLE_ANIM_SFX) {
       bool bExecuted;
       bExecuted = ExecuteClientFunc(pUnit);
       if (!bExecuted) {

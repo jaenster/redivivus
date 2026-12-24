@@ -1,7 +1,7 @@
 // Redivivus' own code, not recovered from any Blizzard binary.
 //
 // The ObjectsMode trap spawners and the chest-type dispatch that routes to them
-// (gapObjectOperateCallbacks at 0x00732cec, ObjmodeDispatchChestType at 0x005817a0), run on an object
+// (sgObjectTrapHandlers at 0x00732cec, ObjmodeDispatchChestType at 0x005817a0), run on an object
 // in the Cold Plains: the four siege spawners, the companion chests and the random trap monsters.
 #include "Redivivus/Server/test/engine/items4/items4_fixture.h"
 
@@ -13,10 +13,10 @@ namespace OMode = D2Game::Objects::ObjectsMode;
 
 // Monsters whose monstats.txt BaseId is that of nClass: SpawnMonsterBase spawns GetMonsterBaseId's
 // level variant of the class it is given.
-std::vector<D2UnitStrc *> AddedOfBase(const UnitScope & tScope, int nClass) {
-    std::vector<D2UnitStrc *> tOut;
+std::vector<UNIT *> AddedOfBase(const UnitScope & tScope, int nClass) {
+    std::vector<UNIT *> tOut;
     const int nBase = d2game_units::MonStats(nClass)->BaseId;
-    for (D2UnitStrc * p : d2game_objects::AddedOfType(tScope, UNIT_MONSTER)) {
+    for (UNIT * p : d2game_objects::AddedOfType(tScope, UNIT_MONSTER)) {
         if (d2game_units::MonStats((int)p->nClassId)->BaseId == nBase) {
             tOut.push_back(p);
         }
@@ -24,9 +24,9 @@ std::vector<D2UnitStrc *> AddedOfBase(const UnitScope & tScope, int nClass) {
     return tOut;
 }
 
-std::vector<D2UnitStrc *> AddedOfClass(const UnitScope & tScope, int eType, int nClass) {
-    std::vector<D2UnitStrc *> tOut;
-    for (D2UnitStrc * p : d2game_objects::AddedOfType(tScope, eType)) {
+std::vector<UNIT *> AddedOfClass(const UnitScope & tScope, int eType, int nClass) {
+    std::vector<UNIT *> tOut;
+    for (UNIT * p : d2game_objects::AddedOfType(tScope, eType)) {
         if ((int)p->nClassId == nClass) {
             tOut.push_back(p);
         }
@@ -55,14 +55,14 @@ struct TrapMonsterScope {
 };
 
 // A chest spawned a few tiles from the player, with nShrineId (the chest type) as given.
-D2UnitStrc * Chest(D2UnitStrc * pUnit, uint8_t nType, int nDx = 4, int nDy = 4) {
+UNIT * Chest(UNIT * pUnit, uint8_t nType, int nDx = 4, int nDy = 4) {
     const int nClass = d2game_objects::FirstWithOperateFn(1);
     if (nClass < 0) {
         return nullptr;
     }
-    D2UnitStrc * pChest = d2game_objects::SpawnObject(pUnit, nClass, nDx, nDy);
+    UNIT * pChest = d2game_objects::SpawnObject(pUnit, nClass, nDx, nDy);
     if (pChest) {
-        pChest->pUnitData.pUnitDataObject->nShrineId = nType;
+        pChest->uTypeData.pUnitDataObject->nShrineId = nType;
     }
     return pChest;
 }
@@ -76,11 +76,11 @@ TEST_CASE("items4: the siege spawners put monsters 0x14a, 0x146, 0x149 and 0x171
     EngineTest::WildernessScope tField(tPlayer, LEVEL_ColdPlains);
     REQUIRE(tField.Ok());
     UnitScope tScope;
-    D2UnitStrc * pChest = Chest(tPlayer.pUnit, 0);
+    UNIT * pChest = Chest(tPlayer.pUnit, 0);
     REQUIRE(pChest != nullptr);
     // 0x00582490..0x005824f0: each loads its class into EDI and calls sObjmodeSpawnMonsterAtObject.
     struct Row {
-        void(__fastcall * pfn)(::SGAMEDATA *, D2UnitStrc *);
+        void(__fastcall * pfn)(::SGAMEDATA *, UNIT *);
         int nClass;
     };
     const Row aRows[4] = {{OMode::ObjmodeSpawnSiegeMonsterA, 0x14a},
@@ -90,7 +90,7 @@ TEST_CASE("items4: the siege spawners put monsters 0x14a, 0x146, 0x149 and 0x171
     for (const Row & r : aRows) {
         CAPTURE(r.nClass);
         r.pfn(tPlayer.pGame, pChest);
-        std::vector<D2UnitStrc *> aNew = AddedOfClass(tScope, UNIT_MONSTER, r.nClass);
+        std::vector<UNIT *> aNew = AddedOfClass(tScope, UNIT_MONSTER, r.nClass);
         REQUIRE(aNew.size() == 1u);
         // At the object's tile or, when that is taken, a free spot of the spiral search near it.
         CHECK(Distance(aNew[0], pChest) <= 8);
@@ -104,15 +104,15 @@ TEST_CASE("items4: the companion chests are objects 0xa2 on the chest and 0xa0 o
     EngineTest::WildernessScope tField(tPlayer, LEVEL_ColdPlains);
     REQUIRE(tField.Ok());
     UnitScope tScope;
-    D2UnitStrc * pChest = Chest(tPlayer.pUnit, 0);
+    UNIT * pChest = Chest(tPlayer.pUnit, 0);
     REQUIRE(pChest != nullptr);
     const int nX = D2Common::Units::GetXPosFromDynamicPathUnit(pChest);
     const int nY = D2Common::Units::GetYPosFromDynamicPathUnit(pChest);
     // 0x00582380: CreateUnit(2, 0xa2, x, y) then, when x+1 is inside the room, CreateUnit(2, 0xa0, x+1, y);
     // SetSparklyChestFlag(2) on each.
     OMode::ObjmodeSpawnCompanionChests(tPlayer.pGame, pChest);
-    std::vector<D2UnitStrc *> aA2 = AddedOfClass(tScope, UNIT_OBJECT, 0xa2);
-    std::vector<D2UnitStrc *> aA0 = AddedOfClass(tScope, UNIT_OBJECT, 0xa0);
+    std::vector<UNIT *> aA2 = AddedOfClass(tScope, UNIT_OBJECT, 0xa2);
+    std::vector<UNIT *> aA0 = AddedOfClass(tScope, UNIT_OBJECT, 0xa0);
     REQUIRE(aA2.size() == 1u);
     REQUIRE(aA0.size() == 1u);
     CHECK(D2Common::Units::GetXPosFromDynamicPathUnit(aA2[0]) == nX);
@@ -130,7 +130,7 @@ TEST_CASE("items4: the random trap spawner makes one or two of the level's trap 
     EngineTest::WildernessScope tField(tPlayer, LEVEL_ColdPlains);
     REQUIRE(tField.Ok());
     UnitScope tScope;
-    D2UnitStrc * pChest = Chest(tPlayer.pUnit, 0);
+    UNIT * pChest = Chest(tPlayer.pUnit, 0);
     REQUIRE(pChest != nullptr);
     {
         // 0x005822f0: (roll & 1) + 1 monsters of GetTrapMonsterClassId, which returns the cached class,
@@ -179,7 +179,7 @@ TEST_CASE("items4: the chest-type dispatch routes types 1..4 of Acts I-III to th
                          {5, -1, 0xa2},  {7, -1, 0xa2},  {8, 5, -1},     {9, 5, -1}};
     for (const Row & r : aRows) {
         CAPTURE((int)r.nType);
-        D2UnitStrc * pChest = Chest(tPlayer.pUnit, r.nType);
+        UNIT * pChest = Chest(tPlayer.pUnit, r.nType);
         REQUIRE(pChest != nullptr);
         const size_t nMon = 0;
         const size_t nObj = r.nObject >= 0 ? AddedOfClass(tScope, UNIT_OBJECT, r.nObject).size() : 0;
@@ -194,7 +194,7 @@ TEST_CASE("items4: the chest-type dispatch routes types 1..4 of Acts I-III to th
         tScope.FreeAdded();
     }
     // Type 10 and above (past gnObjectOperateCallbackCount) do nothing.
-    D2UnitStrc * pChest = Chest(tPlayer.pUnit, 10);
+    UNIT * pChest = Chest(tPlayer.pUnit, 10);
     REQUIRE(pChest != nullptr);
     const size_t nAll = d2game_units::AllUnits().size();
     OMode::ObjmodeDispatchChestType(tPlayer.pGame, pChest);

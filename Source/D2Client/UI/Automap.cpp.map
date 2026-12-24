@@ -17,7 +17,7 @@
         "MoveY16Plus"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "5c85513e",
       "paramStorage": [
@@ -41,7 +41,7 @@
         "MoveY16Minus"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "eaa6ba20",
       "paramStorage": [
@@ -65,7 +65,7 @@
         "MoveX16Plus"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "3550d41d",
       "paramStorage": [
@@ -89,7 +89,7 @@
         "MoveX16Minus"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "86496946",
       "paramStorage": [
@@ -113,7 +113,7 @@
         "OnKeyDownEnd"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "abd23d5e",
       "paramStorage": [
@@ -642,7 +642,7 @@
         "D2AutomapCellStrc",
         "D2AutomapCellStrc *",
         "D2DrlgTileDataStrc",
-        "D2RoomExStrc",
+        "DRLG_ROOM",
         "int32_t"
       ],
       "dh": "0d1a92cc",
@@ -728,7 +728,7 @@
       "usedTypes": [
         "D2AutomapCellStrc",
         "D2AutomapCellStrc *",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -1072,14 +1072,14 @@
         "RevealUnitsInRoom",
         "ObjectsGetLine",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "sAddCellForUnit"
       ],
       "usedTypes": [
         "D2AutomapCellStrc *",
         "D2ObjectsTxt",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "eAct",
         "eD2LevelId"
       ],
@@ -1116,8 +1116,8 @@
       "usedTypes": [
         "D2AutomapLayerStrc",
         "D2DrlgTileDataStrc",
-        "D2RoomExStrc",
-        "D2RoomStrc",
+        "DRLG_ROOM",
+        "ROOM",
         "int32_t",
         "uint32_t"
       ],
@@ -1165,9 +1165,9 @@
       "usedTypes": [
         "D2AutomapLayerStrc",
         "D2LevelDefsTxt",
-        "D2RoomStrc",
-        "D2RoomStrc *",
-        "D2UnitStrc",
+        "ROOM",
+        "ROOM *",
+        "UNIT",
         "eD2LevelId",
         "int32_t",
         "uint32_t"
@@ -1209,7 +1209,7 @@
       "usedTypes": [
         "D2AutomapLayerStrc",
         "D2LevelDefsTxt",
-        "D2RoomStrc"
+        "ROOM"
       ],
       "dh": "9fdc0306",
       "paramStorage": [
@@ -1255,7 +1255,7 @@
           "Stack[0x4]:4"
         ],
         [
-          "nCellNo",
+          "nCelNum",
           "Stack[0x8]:4"
         ],
         [
@@ -1292,7 +1292,7 @@
         "D2AutomapDrawCtxStrc",
         "D2GfxDataStrc",
         "D2GfxTileRectStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -1356,10 +1356,10 @@
         "DrlgRoomGetLevelIdFromRoom"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "eD2LevelId",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int16_t",
         "int32_t",
         "uD2UnitMode",
@@ -1449,7 +1449,7 @@
         "D2WinFontDrawText"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "WCHAR",
         "eD2LevelId",
         "int32_t"
@@ -1785,7 +1785,7 @@
       ],
       "usedTypes": [
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "WCHAR",
         "eD2PlayerAnimMode",
         "int16_t",
@@ -1818,7 +1818,7 @@
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "GetRosterArea",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "GetRosterPosition",
         "CoordsMapToScreen",
         "DrawLine",
@@ -1826,9 +1826,9 @@
         "sDrawTextCentered"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2RosterStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eAct",
         "eD2LevelId",
         "uint32_t"
@@ -1864,11 +1864,11 @@
         "sDrawPartyMember"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2RoomStrc *",
-        "D2RoomStrc * *",
+        "ROOM",
+        "ROOM *",
+        "ROOM * *",
         "D2RosterStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint16_t"
       ],
@@ -1902,8 +1902,8 @@
         "DrawExpansionTag"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "eD2GSGameType",
         "int32_t"
       ],

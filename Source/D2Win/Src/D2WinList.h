@@ -62,9 +62,9 @@ struct D2WinListEntry * __fastcall GetEntryByIndex(::D2WinList * pList, int nInd
 // Returns the list's item count (+0x50 sEntriesControl.nItemCount, incremented by AddListItem); halts (D2WinList.cpp line 248, eType == D2WIN_LIST) on a non-list control.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 int __fastcall GetItemCount(::D2WinList * pList);
-// Loads pentagram spinner cursor for list scrolling. Loads DC6 from DATA\GLOBAL\UI\CURSOR\Pentspin and stores in global gpPentSpinCursorDC6. Errors if already loaded.
+// Loads pentagram spinner cursor for list scrolling. Loads DC6 from DATA\GLOBAL\UI\CURSOR\Pentspin and stores in global sghPentagram. Errors if already loaded.
 void __stdcall LoadPentSpinCursor();
-// Frees pentagram spinner cursor. Releases DC6 at gpPentSpinCursorDC6 and sets to NULL.
+// Frees pentagram spinner cursor. Releases DC6 at sghPentagram and sets to NULL.
 void __stdcall FreePentSpinCursor();
 #endif // D2_MODULE_D2Win
 

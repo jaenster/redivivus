@@ -10,13 +10,13 @@
 #include "Redivivus/Server/test/engine/d2game_players/player_fixture.h"
 
 #include "Source/globals/globals.h"
-#include "Source/D2Client/D2ClientStrc.h"
+#include "Source/D2Client/SCLIENT.h"
 #include "Source/D2Client/Game/Game/SGAMEDATA.h"
 #include "Source/D2Common/D2Common.h"
-#include "Source/D2Common/D2RoomStrc.h"
-#include "Source/D2Common/D2RoomExStrc.h"
+#include "Source/D2Common/ROOM.h"
+#include "Source/D2Common/DRLG_ROOM.h"
 #include "Source/D2Common/D2UnitStrc.h"
-#include "Source/D2Common/Drlg/D2DrlgActStrc.h"
+#include "Source/D2Common/Drlg/ACT.h"
 #include "Source/D2Common/Drlg/D2DrlgRoomCoordsStrc.h"
 #include "Source/D2Common/Dungeon/Dungeon.h"
 #include "Source/D2Common/Units/Units.h"
@@ -56,9 +56,9 @@ D2InactiveUnitListStrc * InactiveNode(::SGAMEDATA * pGame, int nAct, int32_t nX,
     return nullptr;
 }
 
-int32_t MonstersOfClassIn(D2RoomStrc * pRoom, int32_t nClass) {
+int32_t MonstersOfClassIn(ROOM * pRoom, int32_t nClass) {
     int32_t n = 0;
-    for (D2UnitStrc * p = pRoom->pUnitList; p; p = p->pRoomNext) {
+    for (UNIT * p = pRoom->pUnitList; p; p = p->ptRoomNext) {
         n += UnitGetType(p) == UNIT_MONSTER && (int32_t)p->nClassId == nClass;
     }
     return n;
@@ -115,7 +115,7 @@ TEST_CASE("harness: FrameScope reaches FreePendingDrlgDeletes") {
     ENGINE_TEST_REQUIRE_DATA();
     ::SGAMEDATA * pGame = EngineTest::SharedGame();
     REQUIRE(pGame != nullptr);
-    D2RoomStrc * pRoom = d2game_items::Town().pRoom;
+    ROOM * pRoom = d2game_items::Town().pRoom;
     REQUIRE(pRoom != nullptr);
     EngineTest::FrameScope tFrames(pGame);
     // AllocDrlgDelete queues a delete on the room and flags the act; FreePendingDrlgDeletes frees
@@ -140,7 +140,7 @@ TEST_CASE("harness: FrameScope reaches FreeIdleRooms and the inactive-unit respa
         int32_t nX = 0;
         int32_t nY = 0;
         // Activated after the scope began, with no player near: the frames may free it.
-        D2RoomStrc * pRoom = nullptr;
+        ROOM * pRoom = nullptr;
         int32_t eLevel = kFirstCave;
         for (; eLevel <= kLastCave && !pRoom; eLevel++) {
             pRoom = EngineTest::PopulatedRoom(pGame, eLevel, &nX, &nY);
@@ -150,7 +150,7 @@ TEST_CASE("harness: FrameScope reaches FreeIdleRooms and the inactive-unit respa
         }
         eLevel--;
         REQUIRE(pRoom != nullptr);
-        D2DrlgActStrc * pAct = pRoom->pDrlgAct;
+        ACT * pAct = pRoom->pDrlgAct;
         D2DrlgRoomCoordsStrc tCoords;
         Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &tCoords);
         // The first frame's sInitNewRooms populates it (bit 0) since InitRoomEx set bRoomDirty.
@@ -158,7 +158,7 @@ TEST_CASE("harness: FrameScope reaches FreeIdleRooms and the inactive-unit respa
         CHECK((pRoom->eFlags & 1) == 1);
         // A Fallen (monstats 19, Act I) the room will hold when it goes idle.
         constexpr int32_t kFallen = 19;
-        D2UnitStrc * pMonster = D2Game::Monsters::Spawn::SpawnMonster(pGame, pRoom, kFallen, nX, nY, 1);
+        UNIT * pMonster = D2Game::Monsters::Spawn::SpawnMonster(pGame, pRoom, kFallen, nX, nY, MMODE_NEUTRAL);
         REQUIRE(pMonster != nullptr);
         const uint32_t nGuid = UnitGetId(pMonster);
         const int32_t nFallen = MonstersOfClassIn(pRoom, kFallen);
@@ -174,21 +174,21 @@ TEST_CASE("harness: FrameScope reaches FreeIdleRooms and the inactive-unit respa
         CHECK(nIdleBefore == 10);
         CHECK_FALSE(tFrames.RoomActive(pAct, pRoom));
         CHECK(D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, nGuid) == nullptr);
-        const int nAct = (int)D2Common::Drlg::GetActNoFromLevelNumber((eD2LevelId)eLevel);
-        REQUIRE(InactiveNode(pGame, nAct, (int32_t)tCoords.dwXStart, (int32_t)tCoords.dwYStart) != nullptr);
-        // Activated again, the next frame's sInitNewRooms runs RoomInit on the new D2RoomStrc, which
+        const int nAct = (int)D2Common::Drlg::DrlgGetActNum((eD2LevelId)eLevel);
+        REQUIRE(InactiveNode(pGame, nAct, (int32_t)tCoords.nBackCornerGameX, (int32_t)tCoords.nBackCornerGameY) != nullptr);
+        // Activated again, the next frame's sInitNewRooms runs RoomInit on the new ROOM, which
         // takes the node off the list and respawns what it held. The level's rooms may be gone by now
         // (FreeInactiveLevelData, every 11th frame, once no room of it is active): PopulatedRoom lays
         // the level out again from its seed, which gives the same room at the same origin.
-        D2RoomStrc * pAgain = EngineTest::PopulatedRoom(pGame, eLevel, nullptr, nullptr);
+        ROOM * pAgain = EngineTest::PopulatedRoom(pGame, eLevel, nullptr, nullptr);
         REQUIRE(pAgain != nullptr);
         D2DrlgRoomCoordsStrc tAgain;
         Dungeon::DrlgRoomGetRoomCoordinates(pAgain, &tAgain);
-        REQUIRE(tAgain.dwXStart == tCoords.dwXStart);
-        REQUIRE(tAgain.dwYStart == tCoords.dwYStart);
-        CHECK(InactiveNode(pGame, nAct, (int32_t)tCoords.dwXStart, (int32_t)tCoords.dwYStart) != nullptr);
+        REQUIRE(tAgain.nBackCornerGameX == tCoords.nBackCornerGameX);
+        REQUIRE(tAgain.nBackCornerGameY == tCoords.nBackCornerGameY);
+        CHECK(InactiveNode(pGame, nAct, (int32_t)tCoords.nBackCornerGameX, (int32_t)tCoords.nBackCornerGameY) != nullptr);
         tFrames.Run(1);
-        CHECK(InactiveNode(pGame, nAct, (int32_t)tCoords.dwXStart, (int32_t)tCoords.dwYStart) == nullptr);
+        CHECK(InactiveNode(pGame, nAct, (int32_t)tCoords.nBackCornerGameX, (int32_t)tCoords.nBackCornerGameY) == nullptr);
         CHECK(MonstersOfClassIn(pAgain, kFallen) >= nFallen);
     }
     CHECK(EngineTest::GameUnits(pGame) == tBefore);
@@ -200,12 +200,12 @@ TEST_CASE("harness: FrameScope reaches the 1500-frame pass that frees expired gr
     ::SGAMEDATA * pGame = EngineTest::SharedGame();
     REQUIRE(pGame != nullptr);
     EngineTest::FrameScope tFrames(pGame);
-    D2UnitStrc * pItem = d2game_items::GroundItem("hp1");
+    UNIT * pItem = d2game_items::GroundItem("hp1");
     REQUIRE(pItem != nullptr);
     const uint32_t nGuid = UnitGetId(pItem);
     // Drop::FreeUnusedItems frees a ground item whose nActionStamp is set and not after
     // dwGameFrame; sFreeUnusedItemsPeriodic runs it when dwGameFrame % 1500 == 0.
-    pItem->pUnitData.pUnitDataItem->nActionStamp = (int32_t)pGame->dwGameFrame + 1;
+    pItem->uTypeData.pUnitDataItem->nActionStamp = (int32_t)pGame->dwGameFrame + 1;
     tFrames.RunUntilPeriod(1500);
     CHECK(pGame->dwGameFrame % 1500 == 0);
     CHECK(D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nGuid) == nullptr);

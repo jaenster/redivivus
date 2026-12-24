@@ -22,14 +22,14 @@ static_assert(sizeof(void*) != 4 || sizeof(::D2CUnitEventStrc) == 0x20, "D2_NEW_
 
 #ifndef RECON_FPTD_fnCUnitEventCallback
 #define RECON_FPTD_fnCUnitEventCallback
-typedef int32_t (__fastcall *fnCUnitEventCallback)(int nClientEvent, D2UnitStrc * pOwnerUnit, D2UnitStrc * pMissile, uint32_t dwEventArg, uint32_t dwEventData1, uint32_t dwEventData2);
+typedef int32_t (__fastcall *fnCUnitEventCallback)(int nClientEvent, ::UNIT * pOwnerUnit, ::UNIT * pMissile, uint32_t dwEventArg, uint32_t dwEventData1, uint32_t dwEventData2);
 #endif
 
 namespace D2Client::UNIT::CUnitEvent {
 
 // @sourcefile .\UNIT\CUnitEvent.cpp
 // 1.14d mac: 0012b43d
-void __fastcall FreeEventList(D2UnitStrc * pUnit) {
+void __fastcall FreeEventList(::UNIT * pUnit) {
     int32_t nNull;
     D2CUnitEventStrc* pPrevEvent;
     char* szFile;
@@ -53,7 +53,7 @@ void __fastcall FreeEventList(D2UnitStrc * pUnit) {
 
 // @sourcefile .\UNIT\CUnitEvent.cpp
 // 1.14d mac: 0012b4a1
-D2CUnitEventStrc * __fastcall Alloc(D2UnitStrc * pUnit, int nClientEvent, uint32_t dwEventData1, uint32_t dwEventData2, fnCUnitEventCallback pfnCallback, int nEventType, int nEventState) {
+D2CUnitEventStrc * __fastcall Alloc(::UNIT * pUnit, int nClientEvent, uint32_t dwEventData1, uint32_t dwEventData2, fnCUnitEventCallback pfnCallback, int nEventType, int nEventState) {
     if (!pUnit) {
       return nullptr;
     }
@@ -78,7 +78,7 @@ D2CUnitEventStrc * __fastcall Alloc(D2UnitStrc * pUnit, int nClientEvent, uint32
 
 // @sourcefile .\UNIT\CUnitEvent.cpp
 // 1.14d mac: 0012b541
-void __fastcall RemoveByTypeAndState(D2UnitStrc * pUnit, int32_t nEventType, int32_t nEventState) {
+void __fastcall RemoveByTypeAndState(::UNIT * pUnit, int32_t nEventType, int32_t nEventState) {
     if (!pUnit) {
       return;
     }

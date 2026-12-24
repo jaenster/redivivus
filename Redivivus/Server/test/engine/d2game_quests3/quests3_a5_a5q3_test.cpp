@@ -22,7 +22,7 @@ namespace A5Q3 = D2Game::Quests::QUESTS::A5Q3;
 
 constexpr uint32_t kTr2 = 0x20327274;  // 'tr2 ', the Scroll of Resistance Malah gives (ItemRewardItemInInventory)
 
-uint32_t Mode(D2UnitStrc * pUnit) {
+uint32_t Mode(UNIT * pUnit) {
     return pUnit->eAnimMode.field_1c;
 }
 
@@ -134,21 +134,21 @@ TEST_CASE("quests: A5Q3 the rescued Anya's walk timer outside town runs once she
     SpawnScope tSpawn(pGame);
     D2QuestDataStrc * pQuest = Quest(pGame, QUESTINT_PrisonOfIce);
     D2QuestDataA5Q3Strc * pBlock = pQuest->pQuestSpecificData.pA5Q3;
-    D2UnitStrc * pAnya = MonsterBeside(*p, d2game_quests_a5::kAnya, 3, 3);
+    UNIT * pAnya = MonsterBeside(*p, d2game_quests_a5::kAnya, 3, 3);
     REQUIRE(pAnya);
 
     // Walk outside Harrogath, not reachable: no change.
     pBlock->bAnyaReachable = 0;
-    D2Common::Units::ChangeAnimMode(pAnya, eD2MonsterAnimMode_ns::Walk);
+    D2Common::Units::ChangeAnimMode(pAnya, MMODE_WALK);
     A5Q3::AnyaTimerCallback(pQuest, pAnya);
-    CHECK(Mode(pAnya) == eD2MonsterAnimMode_ns::Walk);
+    CHECK(Mode(pAnya) == MMODE_WALK);
     // Reachable: Walk -> GetHit (the run mode of the escort), GetHit -> Attack1, Neutral -> Walk.
     pBlock->bAnyaReachable = 1;
     A5Q3::AnyaTimerCallback(pQuest, pAnya);
-    CHECK(Mode(pAnya) == eD2MonsterAnimMode_ns::GetHit);
+    CHECK(Mode(pAnya) == MMODE_GETHIT);
     A5Q3::AnyaTimerCallback(pQuest, pAnya);
-    CHECK(Mode(pAnya) == eD2MonsterAnimMode_ns::Attack1);
-    D2Common::Units::ChangeAnimMode(pAnya, eD2MonsterAnimMode_ns::Neutral);
+    CHECK(Mode(pAnya) == MMODE_ATTACK1);
+    D2Common::Units::ChangeAnimMode(pAnya, MMODE_NEUTRAL);
     A5Q3::AnyaTimerCallback(pQuest, pAnya);
-    CHECK(Mode(pAnya) == eD2MonsterAnimMode_ns::Walk);
+    CHECK(Mode(pAnya) == MMODE_WALK);
 }

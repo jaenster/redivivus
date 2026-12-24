@@ -25,7 +25,7 @@
         "__security_check_cookie"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
+        "FILEREC",
         "int32_t",
         "uint32_t"
       ],

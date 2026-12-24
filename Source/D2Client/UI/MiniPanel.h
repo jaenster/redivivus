@@ -15,7 +15,7 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Forward declarations
-struct D2UIMouseMsgStrc;
+struct PARAMS;
 
 namespace D2Client::UI::MiniPanel {
 
@@ -28,8 +28,8 @@ void __stdcall DrawButton(int32_t nFrameNumber, int32_t nPositionX, int32_t nPos
 BOOL __stdcall IsLeftScreenOpen();
 BOOL __stdcall IsRightScreenOpen();
 int __fastcall Unknown1(int bCheckTradeFlag);
-void __stdcall InputMiniPanelMouseUp(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall InputMiniPanelMouseDown(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InputMiniPanelMouseUp(struct PARAMS * pMsg);
+void __stdcall InputMiniPanelMouseDown(struct PARAMS * pMsg);
 void __stdcall Init();
 void __stdcall Shutdown();
 BOOL __fastcall IsMouseInArea(int32_t nMouseX, int32_t nMouseY);

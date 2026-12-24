@@ -25,9 +25,9 @@
         "SendSkillXY"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "int32_t",
         "uint16_t",
@@ -94,10 +94,10 @@
         "SendUnitChangeMonsterIDPosition"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2DynamicPathStrc",
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2MonsterAnimMode",
         "int32_t",
@@ -112,11 +112,11 @@
           "ECX:4"
         ],
         [
-          "pUnit",
+          "pMonster",
           "EDX:4"
         ],
         [
-          "pClientSide",
+          "pClient",
           "Stack[0x4]:4"
         ]
       ]

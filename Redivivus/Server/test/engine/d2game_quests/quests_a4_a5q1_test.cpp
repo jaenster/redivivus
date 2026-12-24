@@ -43,14 +43,14 @@ TEST_CASE("quests: A5Q1 InitData wires the Siege on Harrogath slot") {
     A5Q1::InitData(&tQuest);
     CHECK(tQuest.bIsActive == 1);
     CHECK(tQuest.nStateFlag == 0);
-    CHECK(tQuest.nQuestIdReal == QUEST_SiegeOnHaggorath);
+    CHECK(tQuest.eFilter == QUEST_SiegeOnHaggorath);
     CHECK(tQuest.nInitNo == 4);
-    CHECK(tQuest.fpStatusFilter == A5Q1::StatusFilter);
-    CHECK(tQuest.fpActiveFilter == A5Q1::ActiveFilter);
-    CHECK(tQuest.fpSequenceFilter == A5Q1::SequenceFilter);
+    CHECK(tQuest.pStatusFilter == A5Q1::StatusFilter);
+    CHECK(tQuest.pActiveFilter == A5Q1::ActiveFilter);
+    CHECK(tQuest.pSequence == A5Q1::SequenceFilter);
     // Printed QUEST_UnknownDuplicate1 (32) is consumed as the internal slot 32, Rescue on Mount Arreat.
     CHECK((int)tQuest.nSequenceQuestId == (int)QUESTINT_RescueOnMountArreat);
-    CHECK(tQuest.sStateFunctions.fpQuestStateHandler[8] == A5Q1::MonsterKilledCallback);
+    CHECK(tQuest.sStateFunctions.pCallback[8] == A5Q1::MonsterKilledCallback);
     REQUIRE(tQuest.pQuestSpecificData.pA5Q1 != nullptr);
     CHECK(tQuest.pQuestSpecificData.pA5Q1->bShenkSpawned == 0);
     CHECK(GossipStrings(&tQuest, 0, kLarzuk) == std::vector<int>{0x4e6d});
@@ -76,7 +76,7 @@ TEST_CASE("quests: A5Q1 Larzuk's lines accept the quest, close the dialog and ta
     D2QuestDataStrc * pRescue = Quest(pGame, QUESTINT_RescueOnMountArreat);
     D2QuestDataA5Q1Strc * pBlock = pQuest->pQuestSpecificData.pA5Q1;
     D2BitBufferStrc * pRecord = tPlayer.Record();
-    D2UnitStrc * pLarzuk = SpawnNear(pGame, tPlayer.pUnit, kLarzuk);
+    UNIT * pLarzuk = SpawnNear(pGame, tPlayer.pUnit, kLarzuk);
     REQUIRE(pLarzuk != nullptr);
     ClearSiege(pRecord);
     pBlock->bLarzukTalked = 0;
@@ -161,13 +161,13 @@ TEST_CASE("quests: A5Q1 gossip, the status icon and the active filter follow the
     ::SGAMEDATA * pGame = tPlayer.pGame;
     D2QuestDataStrc * pQuest = Quest(pGame, QUESTINT_SiegeOnHaggorath);
     D2BitBufferStrc * pRecord = tPlayer.Record();
-    D2UnitStrc * pLarzuk = SpawnNear(pGame, tPlayer.pUnit, kLarzuk);
-    D2UnitStrc * pQual = SpawnNear(pGame, tPlayer.pUnit, kQualKehk, -3, 3);
+    UNIT * pLarzuk = SpawnNear(pGame, tPlayer.pUnit, kLarzuk);
+    UNIT * pQual = SpawnNear(pGame, tPlayer.pUnit, kQualKehk, -3, 3);
     REQUIRE(pLarzuk != nullptr);
     REQUIRE(pQual != nullptr);
     ClearSiege(pRecord);
     pQuest->bIsNotIntroduction = 1;
-    auto Says = [&](D2UnitStrc * pNpc) { return Gossip(A5Q1::NpcActivateCallback, pQuest, pGame, tPlayer.pUnit, pNpc); };
+    auto Says = [&](UNIT * pNpc) { return Gossip(A5Q1::NpcActivateCallback, pQuest, pGame, tPlayer.pUnit, pNpc); };
 
     // gdwQuestCallbackAddressQ31 {-1,0,1,2,3,4}: state 0 silent, 1 -> row 0, 2 -> row 1, 3 -> row 2.
     pQuest->nStateFlag = 0;
@@ -408,7 +408,7 @@ TEST_CASE("quests: A5Q1 Shenk's death credits nearby players and locks out the r
     ClearSiege(pRecord);
     ClearSiege(pMate);
     ClearSiege(pAway);
-    D2UnitStrc * pShenk = SpawnNear(pGame, tKiller.pUnit, kLarzuk);
+    UNIT * pShenk = SpawnNear(pGame, tKiller.pUnit, kLarzuk);
     REQUIRE(pShenk != nullptr);
     pBlock->pShenkRoom = nullptr;
     tAway.Drain();
@@ -449,7 +449,7 @@ TEST_CASE("quests: A5Q1 Shenk's death credits nearby players and locks out the r
     CHECK_FALSE(Has(pRecord, QUEST_SiegeOnHaggorath, QUESTSTATE_RewardAwaits));
     // An adjacent room counts.
     ClearSiege(pRecord);
-    D2RoomStrc ** ppNear = nullptr;
+    ROOM ** ppNear = nullptr;
     int nNear = 0;
     D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(D2Common::Units::UnitGetRoom(tKiller.pUnit), &ppNear, &nNear);
     for (int i = 0; i < nNear; i++) {
@@ -518,7 +518,7 @@ TEST_CASE("quests: A5Q1 the overseer's death, Larzuk's standard and the preset p
 
     // OnOverseerDeath: only a unit with boss number 0x2a (superuniques.txt row 42, Shenk the Overseer)
     // broadcasts journal 2, and only while the journal is below 2.
-    D2UnitStrc * pBoss = SpawnNear(pGame, tPlayer.pUnit, kQualKehk);
+    UNIT * pBoss = SpawnNear(pGame, tPlayer.pUnit, kQualKehk);
     REQUIRE(pBoss != nullptr);
     const int16_t nBossWas = D2Game::Monsters::GetBossNo(pBoss);
     pQuest->nStateFlagPrev = 0;
@@ -563,7 +563,7 @@ TEST_CASE("quests: A5Q1 the overseer's death, Larzuk's standard and the preset p
     tInit.nY = tAt.y + 4;
     A5Q1::InitFuncLarzukStandard(&tInit);
     CHECK(pBlock->bShenkSpawned == 1);
-    const std::vector<D2UnitStrc *> aSpawned = tUnits.AddedOfClass(UNIT_MONSTER, kLarzuk);
+    const std::vector<UNIT *> aSpawned = tUnits.AddedOfClass(UNIT_MONSTER, kLarzuk);
     REQUIRE(aSpawned.size() == 1);
     CHECK(pBlock->nShenkMonsterGUID == (int)UnitGetId(aSpawned[0]));
     CHECK((aSpawned[0]->eUnitFlags & (UNITFLAG_ISRESURRECT | UNITFLAG_ISINIT)) == (UNITFLAG_ISRESURRECT | UNITFLAG_ISINIT));

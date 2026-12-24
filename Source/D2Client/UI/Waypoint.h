@@ -15,7 +15,7 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Forward declarations
-struct D2UIMouseMsgStrc;
+struct PARAMS;
 typedef uint32_t eD2LevelId;
 
 // Data types
@@ -50,11 +50,11 @@ void __stdcall Shutdown();
 void __stdcall PopulateList();
 void __stdcall SetWaypointAreaToPlayerAct();
 void __stdcall DrawWaypoint();
-void __stdcall InputWaypointTravel(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InputWaypointTravel(struct PARAMS * pMsg);
 void __stdcall SendOpenPacket();
 void __fastcall Init(uint8_t * pPacket);
-void __stdcall InputWaypointMouseUp(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall InputWaypointMouseDown(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InputWaypointMouseUp(struct PARAMS * pMsg);
+void __stdcall InputWaypointMouseDown(struct PARAMS * pMsg);
 #endif // D2_MODULE_D2Client
 // 3 internal functions (defined in .cpp)
 

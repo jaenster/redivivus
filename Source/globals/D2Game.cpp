@@ -277,128 +277,128 @@ namespace D2Game::Objects::ObjectsMode {
 // Initialized data (arrays, structs, tables)
 // =============================================================================
 
-D2ShrinesTableEntryStrc OBJECTSHRINEFUNCTION[24] = {
+D2ShrinesTableEntryStrc sgcptShrineChart[24] = {
     {
         /* .fpShrineHandler = */ nullptr,
         /* .eStat = */ (eD2UnitStat)-1,
-        /* .nState = */ STATE_none
+        /* .nState = */ UNIT_STATE_NONE
     },
     {
         /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::ShrinesRefillFunc,
         /* .eStat = */ (eD2UnitStat)-1,
-        /* .nState = */ STATE_none
+        /* .nState = */ UNIT_STATE_NONE
     },
     {
         /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::ShrinesHealthBoostFunc,
         /* .eStat = */ (eD2UnitStat)-1,
-        /* .nState = */ STATE_none
+        /* .nState = */ UNIT_STATE_NONE
     },
     {
         /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::ShrinesManaBoostFunc,
         /* .eStat = */ (eD2UnitStat)-1,
-        /* .nState = */ STATE_none
+        /* .nState = */ UNIT_STATE_NONE
     },
     {
         /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::ShrinesHealthExchangeFunc,
         /* .eStat = */ (eD2UnitStat)-1,
-        /* .nState = */ STATE_none
+        /* .nState = */ UNIT_STATE_NONE
     },
     {
         /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::ShrinesManaExchangeFunc,
         /* .eStat = */ (eD2UnitStat)-1,
-        /* .nState = */ STATE_none
+        /* .nState = */ UNIT_STATE_NONE
     },
     {
         /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::ShrinesStatBoostFunc,
-        /* .eStat = */ UNITSTAT_skill_armor_percent,
-        /* .nState = */ STATE_shrine_armor
+        /* .eStat = */ STATS_SKILL_ARMOR_PERCENT,
+        /* .nState = */ UNIT_STATE_SHRINE_ARMOR
     },
     {
         /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::ShrinesCombatBoostFunc,
         /* .eStat = */ (eD2UnitStat)-1,
-        /* .nState = */ STATE_shrine_combat
+        /* .nState = */ UNIT_STATE_SHRINE_COMBAT
     },
     {
         /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::ShrinesStatBoostFunc,
-        /* .eStat = */ UNITSTAT_fireresist,
-        /* .nState = */ STATE_shrine_resist_fire
+        /* .eStat = */ STATS_FIRERESIST,
+        /* .nState = */ UNIT_STATE_SHRINE_RESIST_FIRE
     },
     {
         /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::ShrinesStatBoostFunc,
-        /* .eStat = */ UNITSTAT_coldresist,
-        /* .nState = */ STATE_shrine_resist_cold
+        /* .eStat = */ STATS_COLDRESIST,
+        /* .nState = */ UNIT_STATE_SHRINE_RESIST_COLD
     },
     {
         /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::ShrinesStatBoostFunc,
-        /* .eStat = */ UNITSTAT_lightresist,
-        /* .nState = */ STATE_shrine_resist_lightning
+        /* .eStat = */ STATS_LIGHTRESIST,
+        /* .nState = */ UNIT_STATE_SHRINE_RESIST_LIGHTNING
     },
     {
         /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::ShrinesStatBoostFunc,
-        /* .eStat = */ UNITSTAT_poisonresist,
-        /* .nState = */ STATE_shrine_resist_poison
+        /* .eStat = */ STATS_POISONRESIST,
+        /* .nState = */ UNIT_STATE_SHRINE_RESIST_POISON
     },
     {
         /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::ShrinesSkillBoostFunc,
-        /* .eStat = */ UNITSTAT_maxstamina,
-        /* .nState = */ STATE_shrine_skill
+        /* .eStat = */ STATS_MAXSTAMINA,
+        /* .nState = */ UNIT_STATE_SHRINE_SKILL
     },
     {
         /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::ShrinesStatBoostFunc,
-        /* .eStat = */ UNITSTAT_manarecoverybonus,
-        /* .nState = */ STATE_shrine_mana_regen
+        /* .eStat = */ STATS_MANARECOVERYBONUS,
+        /* .nState = */ UNIT_STATE_SHRINE_MANA_REGEN
     },
     {
         /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::ShrinesStaminaBoostFunc,
-        /* .eStat = */ UNITSTAT_skill_staminapercent,
-        /* .nState = */ STATE_shrine_stamina
+        /* .eStat = */ STATS_SKILL_STAMINAPERCENT,
+        /* .nState = */ UNIT_STATE_SHRINE_STAMINA
     },
     {
         /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::ShrinesStatBoostFunc,
-        /* .eStat = */ UNITSTAT_item_addexperience,
-        /* .nState = */ STATE_shrine_experience
+        /* .eStat = */ STATS_ITEM_ADDEXPERIENCE,
+        /* .nState = */ UNIT_STATE_SHRINE_EXPERIENCE
     },
     {
         /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::ShrinesShrineOfEnirhsFunc,
         /* .eStat = */ (eD2UnitStat)-1,
-        /* .nState = */ STATE_none
+        /* .nState = */ UNIT_STATE_NONE
     },
     {
         /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::ShrinesPortalShrineFunc,
         /* .eStat = */ (eD2UnitStat)-1,
-        /* .nState = */ STATE_none
+        /* .nState = */ UNIT_STATE_NONE
     },
     {
         /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::ShrinesGemShrineFunc,
         /* .eStat = */ (eD2UnitStat)-1,
-        /* .nState = */ STATE_none
+        /* .nState = */ UNIT_STATE_NONE
     },
     {
         /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::ShrinesStormShrineFunc,
         /* .eStat = */ (eD2UnitStat)-1,
-        /* .nState = */ STATE_none
+        /* .nState = */ UNIT_STATE_NONE
     },
     {
         /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::ShrinesWarpingShrineFunc,
         /* .eStat = */ (eD2UnitStat)-1,
-        /* .nState = */ STATE_none
+        /* .nState = */ UNIT_STATE_NONE
     },
     {
         /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::ShrinesExplodingShrineFunc,
         /* .eStat = */ (eD2UnitStat)-1,
-        /* .nState = */ STATE_none
+        /* .nState = */ UNIT_STATE_NONE
     },
     {
         /* .fpShrineHandler = */ &D2Game::Objects::ObjectsMode::ShrinesPoisonShrineFunc,
         /* .eStat = */ (eD2UnitStat)-1,
-        /* .nState = */ STATE_none
+        /* .nState = */ UNIT_STATE_NONE
     },
     {
         /* .fpShrineHandler = */ nullptr,
         /* .eStat = */ (eD2UnitStat)-1,
-        /* .nState = */ STATE_none
+        /* .nState = */ UNIT_STATE_NONE
     }
-}; D2_GLOBAL_GUARD(OBJECTSHRINEFUNCTION, "D2Game::Objects::ObjectsMode::OBJECTSHRINEFUNCTION");
+}; D2_GLOBAL_GUARD(sgcptShrineChart, "D2Game::Objects::ObjectsMode::sgcptShrineChart");
 
 } // namespace D2Game::Objects::ObjectsMode
 

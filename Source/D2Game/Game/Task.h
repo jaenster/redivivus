@@ -15,7 +15,7 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Forward declarations
-struct D2UnitStrc;
+struct UNIT;
 
 // Data types
 #ifndef D2_DEFINED_D2LinkNodeStrc
@@ -68,15 +68,15 @@ namespace D2Game::GAME::Task {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-// Links pNode into a circular {next, prev} list in front of pPrev: node.next = pPrev, node.prev = pPrev.prev, then both neighbours point at it. Halts (Linklist.h lines 108/109, ptPrev) on NULL.
+// Links pLink into a circular {next, prev} list in front of pPrev: node.next = pPrev, node.prev = pPrev.prev, then both neighbours point at it. Halts (Linklist.h lines 108/109, ptPrev) on NULL.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-void __fastcall LinkListInsertBefore(struct D2LinkNodeStrc * pPrev, struct D2LinkNodeStrc * pNode);
+void __fastcall LinkListInsertBefore(struct D2LinkNodeStrc * pPrev, struct D2LinkNodeStrc * pLink);
 // Appends pLink to the circular {next, prev} list pList (inserted in front of the head): link.next = pList, link.prev = pList.prev, then both neighbours point at it. Halts (Linklist.h lines 119 ptList / 120 ptLink) on NULL.
 // Provenance: asm 00564278..00564282, same body as LinkListInsertBefore (lines 108/109); docs/data/win-assert-oracle.tsv.
 void __fastcall LinkTaskToList(struct D2LinkNodeStrc * pList, struct D2LinkNodeStrc * pLink);
-// Inserts pNode in front of the head *ppList, which makes it the tail of the circular list (inline LinkListInsertBefore). Halts (Linklist.h lines 127/128) on NULL and (line 108) on an empty list.
+// Inserts pLink in front of the head *ppList, which makes it the tail of the circular list (inline LinkListInsertBefore). Halts (Linklist.h lines 127/128) on NULL and (line 108) on an empty list.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-void __fastcall LinkListAppendToList(struct D2LinkNodeStrc * * ppList, struct D2LinkNodeStrc * pNode);
+void __fastcall LinkListAppendToList(struct D2LinkNodeStrc * * ppList, struct D2LinkNodeStrc * pLink);
 struct D2LinkNodeStrc * __fastcall UnlinkTaskFromList(struct D2LinkNodeStrc * pLink);
 // Returns the current millisecond tick used to timestamp tasks. Wraps GetTickCount; the return is 32 bits in EAX only - EDX is never written before RET, and the sole caller stores four bytes.
 uint32_t __stdcall GetTimestamp();
@@ -89,7 +89,7 @@ void __stdcall GameTickCallback(uint32_t nQueueSlot, struct D2TaskNodeStrc * pTa
 void __stdcall QueryPerformanceFrequencyBThunk();
 // @sourcefile .\GAME\Task.cpp
 void __stdcall FreeAllSlots();
-void __fastcall Unknown1(struct D2UnitStrc * pItem);
+void __fastcall Unknown1(struct UNIT * pItem);
 // @sourcefile .\GAME\Task.cpp
 uint32_t __stdcall AllocTaskQueue();
 // Enqueues a game task: stamps pTaskNode->dwTimestamp with GetTimestamp(), stores dwCallbackId and dwUserData, then, under gTaskQueueListCritSect, links pTaskNode->sLink at the tail of the last slot in the gsTaskQueueListHead ring, under that slot's critical section, bumps the slot's nTaskCount and gnTaskQueueTailIndex, and moves the slot link to the ring tail. Returns 1 when queued, 0 when the ring was uninitialised (it only self-links the head) or empty. Halts on NULL links (lines 0x77, 0x78, 0x6c).
@@ -101,9 +101,9 @@ BOOL __fastcall EnqueueGameTask(struct D2TaskNodeStrc * pTaskNode, uint32_t dwCa
 int32_t __fastcall DequeueReadyTask(uint32_t nSlotToken, struct D2TaskNodeStrc * * ppTaskOut);
 int __fastcall GetTimeUntilNextTask(uint32_t nQueueSlot);
 void __fastcall Dispatch(uint32_t nQueueSlot, struct D2TaskNodeStrc * pTaskNode);
-BOOL __fastcall CanSaveItem(struct D2UnitStrc * pItem);
+BOOL __fastcall CanSaveItem(struct UNIT * pItem);
 // Registers: pItem (ECX) is passed by the callers but not read.
-void __fastcall Unknown3(struct D2UnitStrc * pItem);
+void __fastcall Unknown3(struct UNIT * pItem);
 void StaticInitGameTaskCriticalSection();
 // Constructs the 32 task-queue critical sections in aTaskQueueCriticalSections through the compiler's array iterator, InitCriticalSection per element; ThreadingDeleteCriticalSectionThunk is the matching destructor.
 void StaticInitTaskQueueCriticalSections();

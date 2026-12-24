@@ -121,30 +121,30 @@ void __fastcall RemapFramePaletteIndices(DC6Block * pFrame, BYTE * pPaletteRemap
 }
 
 // Convert a DC6 sprite from RGB pixel data to palette-indexed RLE format using a caller-supplied colour-mapping callback
-void __fastcall ConvertDCCWithPaletteRemap(DC6 * pDCC, DC6 * pDCCDest, pfnRGBToPaletteIndex pfnPaletteRemap, uint32_t dwColorKey) {
+void __fastcall ConvertDCCWithPaletteRemap(DC6 * pSrc, DC6 * pDCCDest, pfnRGBToPaletteIndex pfnPaletteRemap, uint32_t dwColorKey) {
     // The colour key is a packed RGB triple, compared byte by byte.
     const uint8_t* pKeyRGB = (const uint8_t*)&dwColorKey;
-    if (!(pDCC->nFlags & 4)) {
+    if (!(pSrc->dwFlags & CELFILE_24BIT)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xce);
       exit(-1);
     }
 
-    for (uint32_t nFrameIndex = 0; nFrameIndex < (uint32_t)(pDCC->nDirections * pDCC->nFrames); ++nFrameIndex) {
-      uint32_t nPixelCount = pDCC->pBlocks[nFrameIndex]->nHeight * pDCC->pBlocks[nFrameIndex]->nWidth;
+    for (uint32_t nFrameIndex = 0; nFrameIndex < (uint32_t)(pSrc->nDirections * pSrc->nFrames); ++nFrameIndex) {
+      uint32_t nPixelCount = pSrc->pBlocks[nFrameIndex]->nHeight * pSrc->pBlocks[nFrameIndex]->nWidth;
       uint8_t* pIndexedBuf = (uint8_t*)D2_ALLOC_AT(nPixelCount, ".\\SRC\\FastCmp.cpp", 0xd4);
-      uint8_t* pSrcPixel = (uint8_t*)pDCC->pBlocks[nFrameIndex]->data;
+      uint8_t* pSrcPixel = (uint8_t*)pSrc->pBlocks[nFrameIndex]->data;
       uint8_t* pIndexOut = pIndexedBuf;
       for (uint32_t nPixelIndex = 0; nPixelIndex < nPixelCount; ++nPixelIndex) {
         if (pSrcPixel[0] == pKeyRGB[0] && pSrcPixel[1] == pKeyRGB[1] && pSrcPixel[2] == pKeyRGB[2]) {
           *pIndexOut++ = 0;
         } else {
-          uint8_t nPaletteIndex = pfnPaletteRemap(pSrcPixel[0], pSrcPixel[1], pSrcPixel[2]);
-          if (!nPaletteIndex) {
+          uint8_t bTemp = pfnPaletteRemap(pSrcPixel[0], pSrcPixel[1], pSrcPixel[2]);
+          if (!bTemp) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe0);
             exit(-1);
           }
 
-          *pIndexOut++ = nPaletteIndex;
+          *pIndexOut++ = bTemp;
         }
 
         pSrcPixel += 3;
@@ -152,14 +152,14 @@ void __fastcall ConvertDCCWithPaletteRemap(DC6 * pDCC, DC6 * pDCCDest, pfnRGBToP
 
       uint8_t* pCompressedData;
       uint32_t nCompressedSize;
-      sCompressToRLE(pIndexedBuf, pDCC->pBlocks[nFrameIndex]->nWidth, pDCC->pBlocks[nFrameIndex]->nHeight, pDCC->pBlocks[nFrameIndex]->nFlip, &pCompressedData, &nCompressedSize);
+      sCompressToRLE(pIndexedBuf, pSrc->pBlocks[nFrameIndex]->nWidth, pSrc->pBlocks[nFrameIndex]->nHeight, pSrc->pBlocks[nFrameIndex]->nFlip, &pCompressedData, &nCompressedSize);
       D2_FREE_AT(pIndexedBuf, ".\\SRC\\FastCmp.cpp", 0xf0);
       DC6Block* pNewFrame = (DC6Block*)D2_ALLOC_AT(nCompressedSize + sizeof(DC6Block) + 3, ".\\SRC\\FastCmp.cpp", 0xf2);
-      pNewFrame->nFlip = pDCC->pBlocks[nFrameIndex]->nFlip;
-      pNewFrame->nWidth = pDCC->pBlocks[nFrameIndex]->nWidth;
-      pNewFrame->nHeight = pDCC->pBlocks[nFrameIndex]->nHeight;
-      pNewFrame->nOffsetX = pDCC->pBlocks[nFrameIndex]->nOffsetX;
-      pNewFrame->nOffsetY = pDCC->pBlocks[nFrameIndex]->nOffsetY;
+      pNewFrame->nFlip = pSrc->pBlocks[nFrameIndex]->nFlip;
+      pNewFrame->nWidth = pSrc->pBlocks[nFrameIndex]->nWidth;
+      pNewFrame->nHeight = pSrc->pBlocks[nFrameIndex]->nHeight;
+      pNewFrame->nOffsetX = pSrc->pBlocks[nFrameIndex]->nOffsetX;
+      pNewFrame->nOffsetY = pSrc->pBlocks[nFrameIndex]->nOffsetY;
       pNewFrame->nAllocSize = 0;
       pNewFrame->nNextBlock = 0;
       pNewFrame->nLength = nCompressedSize;
@@ -1045,19 +1045,19 @@ BOOL __stdcall ToggleLowQuality() {
 
 // Decompress RLE image data - dispatcher to choose optimal decompression path
 // 1.14d mac: 00130c01
-void __fastcall DecompressRLEDispatcher(uint8_t * pImageHeader, uint8_t * pbDecompressedOutput, int32_t nDrawX, int32_t nClipLeft, int32_t nClipRight, uint32_t nDstPitch, int32_t nStartRow, int32_t nRowCount, uint8_t * pLookupTable1, uint8_t * pBlendTable, uint8_t * pLookupTable2) {
+void __fastcall DecompressRLEDispatcher(uint8_t * pImageHeader, uint8_t * pbDecompressedOutput, int32_t nDrawX, int32_t nClipLeft, int32_t nClipRight, uint32_t nDstPitch, int32_t nLinesToSkip, int32_t nLinesToDraw, uint8_t * pLookupTable1, uint8_t * pBlendTable, uint8_t * pLookupTable2) {
     int32_t nStartX = nDrawX;
     int nWidth = ((DC6Block*)pImageHeader)->nWidth;
     if (nDstPitch < (uint32_t)nWidth) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 1514);
         exit(-1);
     }
-    if ((uint32_t)(nStartRow + nRowCount) > (uint32_t)((DC6Block*)pImageHeader)->nHeight) {
+    if ((uint32_t)(nLinesToSkip + nLinesToDraw) > (uint32_t)((DC6Block*)pImageHeader)->nHeight) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 1515);
         exit(-1);
     }
 
-    uint8_t* pbSrc = SkipRLERows((uint8_t*)((DC6Block*)pImageHeader)->data, nStartRow);
+    uint8_t* pbSrc = SkipRLERows((uint8_t*)((DC6Block*)pImageHeader)->data, nLinesToSkip);
     int32_t nStride = (((DC6Block*)pImageHeader)->nFlip & 1) ? nDstPitch : -(int32_t)nDstPitch;
 
     if (gbCodecUseFallbackDecompressor) {
@@ -1070,7 +1070,7 @@ void __fastcall DecompressRLEDispatcher(uint8_t * pImageHeader, uint8_t * pbDeco
                     nDrawX = nStartX;
                     pbDecompressedOutput = pbNextRow;
                     pbNextRow += nStride;
-                    if (!--nRowCount) {
+                    if (!--nLinesToDraw) {
                         return;
                     }
                 } else {
@@ -1156,48 +1156,48 @@ void __fastcall DecompressRLEDispatcher(uint8_t * pImageHeader, uint8_t * pbDeco
     if (pLookupTable1) {
         if (pBlendTable) {
             if (bNoClip) {
-                DecompressRLEWithBlend(pbSrc, pbDecompressedOutput, nRowCount, nStride, pLookupTable1, pBlendTable);
+                DecompressRLEWithBlend(pbSrc, pbDecompressedOutput, nLinesToDraw, nStride, pLookupTable1, pBlendTable);
             } else {
-                DecompressRLEWithBlendAndClip(pbSrc, pbDecompressedOutput, nRowCount, nStride, nDrawX, nClipLeft, nClipRight, pLookupTable1, pBlendTable);
+                DecompressRLEWithBlendAndClip(pbSrc, pbDecompressedOutput, nLinesToDraw, nStride, nDrawX, nClipLeft, nClipRight, pLookupTable1, pBlendTable);
             }
         } else if (pLookupTable2) {
             if (bNoClip) {
-                DecompressRLEWithLookup2(pbSrc, pbDecompressedOutput, nRowCount, nStride, pLookupTable1, pLookupTable2);
+                DecompressRLEWithLookup2(pbSrc, pbDecompressedOutput, nLinesToDraw, nStride, pLookupTable1, pLookupTable2);
             } else {
-                DecompressRLEWithLookup2AndClip(pbSrc, pbDecompressedOutput, nRowCount, nStride, nDrawX, nClipLeft, nClipRight, pLookupTable1, pLookupTable2);
+                DecompressRLEWithLookup2AndClip(pbSrc, pbDecompressedOutput, nLinesToDraw, nStride, nDrawX, nClipLeft, nClipRight, pLookupTable1, pLookupTable2);
             }
         } else {
             if (bNoClip) {
-                DecompressRLEWithLookup1(pbSrc, pbDecompressedOutput, nRowCount, nStride, pLookupTable1);
+                DecompressRLEWithLookup1(pbSrc, pbDecompressedOutput, nLinesToDraw, nStride, pLookupTable1);
             } else {
-                DecompressRLEWithLookup1AndClip(pbSrc, pbDecompressedOutput, nRowCount, nStride, nDrawX, nClipLeft, nClipRight, pLookupTable1);
+                DecompressRLEWithLookup1AndClip(pbSrc, pbDecompressedOutput, nLinesToDraw, nStride, nDrawX, nClipLeft, nClipRight, pLookupTable1);
             }
         }
     } else if (pLookupTable2) {
         if (pBlendTable) {
             if (bNoClip) {
-                DecompressRLEWithBlend2(pbSrc, pbDecompressedOutput, nRowCount, nStride, pLookupTable2, pBlendTable);
+                DecompressRLEWithBlend2(pbSrc, pbDecompressedOutput, nLinesToDraw, nStride, pLookupTable2, pBlendTable);
             } else {
-                DecompressRLEWithBlend2AndClip(pbSrc, pbDecompressedOutput, nRowCount, nStride, nDrawX, nClipLeft, nClipRight, pLookupTable2, pBlendTable);
+                DecompressRLEWithBlend2AndClip(pbSrc, pbDecompressedOutput, nLinesToDraw, nStride, nDrawX, nClipLeft, nClipRight, pLookupTable2, pBlendTable);
             }
         } else {
             if (bNoClip) {
-                DecompressRLEWithLookup1V2(pbSrc, pbDecompressedOutput, nRowCount, nStride, pLookupTable2);
+                DecompressRLEWithLookup1V2(pbSrc, pbDecompressedOutput, nLinesToDraw, nStride, pLookupTable2);
             } else {
-                DecompressRLEWithLookup1AndClipV2(pbSrc, pbDecompressedOutput, nRowCount, nStride, nDrawX, nClipLeft, nClipRight, pLookupTable2);
+                DecompressRLEWithLookup1AndClipV2(pbSrc, pbDecompressedOutput, nLinesToDraw, nStride, nDrawX, nClipLeft, nClipRight, pLookupTable2);
             }
         }
     } else if (pBlendTable) {
         if (bNoClip) {
-            DecompressRLEWithBlend3(pbSrc, pbDecompressedOutput, nRowCount, nStride, pBlendTable);
+            DecompressRLEWithBlend3(pbSrc, pbDecompressedOutput, nLinesToDraw, nStride, pBlendTable);
         } else {
-            DecompressRLEWithBlend3AndClip(pbSrc, pbDecompressedOutput, nRowCount, nStride, nDrawX, nClipLeft, nClipRight, pBlendTable);
+            DecompressRLEWithBlend3AndClip(pbSrc, pbDecompressedOutput, nLinesToDraw, nStride, nDrawX, nClipLeft, nClipRight, pBlendTable);
         }
     } else {
         if (bNoClip) {
-            DecompressRLE(pbSrc, pbDecompressedOutput, nRowCount, nStride);
+            DecompressRLE(pbSrc, pbDecompressedOutput, nLinesToDraw, nStride);
         } else {
-            DecompressRLEWithClip(pbSrc, pbDecompressedOutput, nRowCount, nStride, nDrawX, nClipLeft, nClipRight);
+            DecompressRLEWithClip(pbSrc, pbDecompressedOutput, nLinesToDraw, nStride, nDrawX, nClipLeft, nClipRight);
         }
     }
 }
@@ -1376,15 +1376,15 @@ void __fastcall DecompressRLEWithAlpha(DC6Block * pFrameBlock, BYTE * pDst, int3
 }
 
 // Decompress indexed RLE frames from a source DCC linked-list and write palette-converted DC6Block frames into a destination DC6 sprite
-void __fastcall DecompressRLEWithPaletteConversion(::CELLIST * pDCCSrc, DC6 * pDCCDest) {
-    if (pDCCSrc->dwFlags & 4) {
+void __fastcall DecompressRLEWithPaletteConversion(::CELLIST * pList, DC6 * pDCCDest) {
+    if (pList->dwFlags & CELFILE_24BIT) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x72);
       exit(-1);
     }
 
-    uint32_t nFramesPerDir = pDCCSrc->nFrameCount / pDCCSrc->nDirections;
+    uint32_t nFramesPerDir = pList->nFrameCount / pList->nDirections;
     uint32_t nFrameCounter = 0;
-    intptr_t nFirstLink = pDCCSrc->m_frames.m_terminator.m_next;
+    intptr_t nFirstLink = pList->m_frames.m_terminator.m_next;
     for (::TCELENTRY * pFrame = (::TCELENTRY *)(nFirstLink <= 0 ? 0 : nFirstLink); 0 < (intptr_t)pFrame; pFrame = (::TCELENTRY *)pFrame->m_link.m_next) {
       uint8_t * pRLEBuffer;
       uint32_t nRLESize;
@@ -1402,7 +1402,7 @@ void __fastcall DecompressRLEWithPaletteConversion(::CELLIST * pDCCSrc, DC6 * pD
       memcpy(pNewFrame->data, pRLEBuffer, nRLESize);
       D2_FREE_AT(pRLEBuffer, ".\\SRC\\FastCmp.cpp", 0x8d);
 
-      uint32_t nDirections = pDCCSrc->nDirections;
+      uint32_t nDirections = pList->nDirections;
       uint32_t nDirection = nDirections > 1 ? ((nFrameCounter / nFramesPerDir) << 6) / nDirections : 1;
       pDCCDest->pBlocks[CelCmp::GetDirectionFrameTableIndex(nDirection, nDirections) * nFramesPerDir + nFrameCounter % nFramesPerDir] = pNewFrame;
       ++nFrameCounter;

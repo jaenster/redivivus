@@ -10,7 +10,7 @@
 namespace D2Game::Monster::MonsterRegion {
 
 // The unit's MonStats2.txt line; null for no unit or no line.
-static inline D2MonStats2Txt * GetMonStats2TxtFromUnitInline(D2UnitStrc * pUnit) {
+static inline D2MonStats2Txt * GetMonStats2TxtFromUnitInline(::UNIT * pUnit) {
     if (pUnit) {
       return D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2Inline(pUnit->nClassId);
     }

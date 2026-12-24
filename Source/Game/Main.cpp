@@ -665,7 +665,7 @@ static _SERVICE_STATUS gszCommandLineLocaleCode = {}; D2_STATIC_GUARD(gszCommand
 #endif
 namespace Game::Main {
 fnAppModeRun * CurrentApplication = (fnAppModeRun *)0x00000000; D2_GLOBAL_GUARD(CurrentApplication, "Game::Main::CurrentApplication");
-eD2ApplicationMode geModState = APPMODE_mode0; D2_GLOBAL_GUARD(geModState, "Game::Main::geModState");
+MODSTATE geModState = APPMODE_mode0; D2_GLOBAL_GUARD(geModState, "Game::Main::geModState");
 #if defined(_WIN32)
 SERVICE_STATUS_HANDLE ghServiceCtrlHandler = nullptr; D2_GLOBAL_GUARD(ghServiceCtrlHandler, "Game::Main::ghServiceCtrlHandler");
 #endif
@@ -1114,11 +1114,11 @@ int __fastcall ApplicationMain(HINSTANCE hInstance, D2IniConfigStrc * pD2IniData
 #if D2_OS_WIN
 #if D2_RENDERER_OPENGL
     if (pD2IniData->bOPENGL) {
-      eD2ApplicationModeAndRenderer = RENDERED_Unused5;
+      eD2ApplicationModeAndRenderer = DISPLAYTYPE_OPENGL;
     } else
 #endif
     if (pD2IniData->b3DFX) {
-      eD2ApplicationModeAndRenderer = RENDERER_Glide;
+      eD2ApplicationModeAndRenderer = DISPLAYTYPE_GLIDE;
     } else {
       if (pD2IniData->bWINDOW) {
         eD2ApplicationModeAndRenderer = RENDERER_Windowed;
@@ -1139,13 +1139,13 @@ int __fastcall ApplicationMain(HINSTANCE hInstance, D2IniConfigStrc * pD2IniData
     BOOL bOpenGL = pD2IniData->bOPENGL;
 #endif
     if (bOpenGL) {
-      eD2ApplicationModeAndRenderer = RENDERED_Unused5;
+      eD2ApplicationModeAndRenderer = DISPLAYTYPE_OPENGL;
     } else
 #endif
     eD2ApplicationModeAndRenderer = RENDERER_Unused2;
 #elif D2_OS_MAC
     // The Mac 1.14d (0019ebbe) has only the OpenGL row and always asks for it.
-    eD2ApplicationModeAndRenderer = RENDERED_Unused5;
+    eD2ApplicationModeAndRenderer = DISPLAYTYPE_OPENGL;
 #else
 #error "Main.cpp: define one of D2_OS_WIN, D2_OS_MAC or D2_BACKEND_POSIX"
 #endif
@@ -1165,7 +1165,7 @@ int __fastcall ApplicationMain(HINSTANCE hInstance, D2IniConfigStrc * pD2IniData
 #if !defined(_WIN32) && D2_MAC_CARBON
       MAC_ApplyDisplayModuleSettings();
 #endif
-      if (pD2IniData->bPERSPECTIVE && eD2ApplicationModeAndRenderer >= RENDERER_Glide) {
+      if (pD2IniData->bPERSPECTIVE && eD2ApplicationModeAndRenderer >= DISPLAYTYPE_GLIDE) {
         D2gfx::D2GFX::SetPerspective(1);
       }
 
@@ -1703,7 +1703,7 @@ BOOL __stdcall LibLoadAdvapi32() {
 #endif
 #if !D2_MAC_CARBON
 // @sourcefile .\Main.cpp
-static int __stdcall sCheckIfApplicationModeIsInCommandLineAndSetItToArgument(eD2ApplicationMode * eAppMode, char * szText) {
+static int __stdcall sCheckIfApplicationModeIsInCommandLineAndSetItToArgument(MODSTATE * eAppMode, char * szText) {
     // Static local variables (originally global data)
     static char * gApplicationModeCommandLineArgumentArray[6] = { (char*)"modstate0", (char*)"client", (char*)"server", (char*)"multiplayer", (char*)"launcher", (char*)"expand" }; D2_STATIC_GUARD(gApplicationModeCommandLineArgumentArray, "Game::Main::sCheckIfApplicationModeIsInCommandLineAndSetItToArgument::gApplicationModeCommandLineArgumentArray");
 
@@ -1717,7 +1717,7 @@ static int __stdcall sCheckIfApplicationModeIsInCommandLineAndSetItToArgument(eD
     Storm::Source::SSTR::SStrCopy(szCmdLineCopy, szText, (int32_t)(nStrLen + 1));
     pszCmdToken = strtok(szCmdLineCopy, "-");
     while (pszCmdToken) {
-      eD2ApplicationMode eMode;
+      MODSTATE eMode;
       eMode = APPMODE_mode0;
       do {
         pszModeStr = gApplicationModeCommandLineArgumentArray[eMode];
@@ -1811,7 +1811,7 @@ void __fastcall PreInitApplication(int32_t argc, char * * argv) {
     CreateRegedit();
 #endif
     char* szCommandLine = szRawCommandLine;
-    eD2ApplicationMode eAppMode = APPMODE_launcher;
+    MODSTATE eAppMode = APPMODE_launcher;
     sCheckIfApplicationModeIsInCommandLineAndSetItToArgument(&eAppMode, szRawCommandLine);
     InitD2IniAndIgnorelist(&pD2IniData, szCommandLine);
     pD2IniData.pTrueFunction = AllowExpansionCallback;

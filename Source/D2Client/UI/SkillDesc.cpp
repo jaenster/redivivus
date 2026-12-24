@@ -34,7 +34,7 @@
 
 #ifndef RECON_FPTD_pfnSkillDescWeaponDmgCalc
 #define RECON_FPTD_pfnSkillDescWeaponDmgCalc
-typedef void (__fastcall *pfnSkillDescWeaponDmgCalc)(D2UnitStrc * pUnit, int * pnMinDamage, uint32_t * pnOut1, int32_t * pnElemType, uint32_t nBonusPct, int32_t nSkillLevel, D2SkillStrc * pSkill, uint32_t dwUnused, D2UnitStrc * pUnit2);
+typedef void (__fastcall *pfnSkillDescWeaponDmgCalc)(::UNIT * pUnit, int * pnMinDamage, uint32_t * pnOut1, int32_t * pnElemType, uint32_t nBonusPct, int32_t nSkillLevel, D2SkillStrc * pSkill, uint32_t dwUnused, ::UNIT * pUnit2);
 #endif
 
 static char gnMonsterGroupSizeThreshold[4] = { '+', '%', 'd', '\x00' }; D2_STATIC_GUARD(gnMonsterGroupSizeThreshold, "gnMonsterGroupSizeThreshold");
@@ -160,13 +160,13 @@ D2QuestLogStrc * __fastcall InitMissileBuffers(D2QuestLogStrc * pQuestLog) {
 uint16_t __fastcall GetStatNameString(int32_t nSkillId, int32_t nStatOffset) {
     int nSkillDescId;
     D2SkillDescTxt* pSkillDescTxt;
-    D2SkillsTxt* pSkillsTxt = nSkillId >= 0 && nSkillId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
+    D2SkillsTxt* pSkillsTxt = nSkillId >= 0 && nSkillId < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
     if (!pSkillsTxt) {
       goto missing_stat_name;
     }
 
     nSkillDescId = (int)pSkillsTxt->skilldesc;
-    pSkillDescTxt = nSkillDescId >= 0 && nSkillDescId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillDescSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkillDesc + nSkillDescId : nullptr;
+    pSkillDescTxt = nSkillDescId >= 0 && nSkillDescId < D2Common::ITEMS::Items::sgptDataTable->nNumSkillDesc ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkillDesc + nSkillDescId : nullptr;
     if (!pSkillDescTxt) {
       goto missing_stat_name;
     }
@@ -179,10 +179,10 @@ uint16_t __fastcall GetStatNameString(int32_t nSkillId, int32_t nStatOffset) {
 
 static uint16_t GetSkillNameDescription(eD2Skills eSkill) {
     D2SkillDescTxt* pSkillDescTxt = nullptr;
-    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (pSkillsTxt) {
       int nSkillDescId = (int)pSkillsTxt->skilldesc;
-      pSkillDescTxt = nSkillDescId >= 0 && nSkillDescId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillDescSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkillDesc + nSkillDescId : nullptr;
+      pSkillDescTxt = nSkillDescId >= 0 && nSkillDescId < D2Common::ITEMS::Items::sgptDataTable->nNumSkillDesc ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkillDesc + nSkillDescId : nullptr;
     }
 
     if (!pSkillDescTxt) {
@@ -194,10 +194,10 @@ static uint16_t GetSkillNameDescription(eD2Skills eSkill) {
 
 static int16_t GetSkillShortDescription(eD2Skills eSkill) {
     D2SkillDescTxt* pSkillDescTxt = nullptr;
-    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (pSkillsTxt) {
       int nSkillDescId = (int)pSkillsTxt->skilldesc;
-      pSkillDescTxt = nSkillDescId >= 0 && nSkillDescId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillDescSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkillDesc + nSkillDescId : nullptr;
+      pSkillDescTxt = nSkillDescId >= 0 && nSkillDescId < D2Common::ITEMS::Items::sgptDataTable->nNumSkillDesc ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkillDesc + nSkillDescId : nullptr;
     }
 
     if (!pSkillDescTxt) {
@@ -209,10 +209,10 @@ static int16_t GetSkillShortDescription(eD2Skills eSkill) {
 
 static int16_t sGetSkillLongDescription(eD2Skills eSkill) {
     D2SkillDescTxt* pSkillDescTxt = nullptr;
-    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (pSkillsTxt) {
       int nSkillDescId = (int)pSkillsTxt->skilldesc;
-      pSkillDescTxt = nSkillDescId >= 0 && nSkillDescId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillDescSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkillDesc + nSkillDescId : nullptr;
+      pSkillDescTxt = nSkillDescId >= 0 && nSkillDescId < D2Common::ITEMS::Items::sgptDataTable->nNumSkillDesc ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkillDesc + nSkillDescId : nullptr;
     }
 
     if (!pSkillDescTxt) {
@@ -224,10 +224,10 @@ static int16_t sGetSkillLongDescription(eD2Skills eSkill) {
 
 static int16_t sGetAltSkillDescription(eD2Skills eSkillId) {
     D2SkillDescTxt* pSkillDescTxt = nullptr;
-    D2SkillsTxt* pSkillsTxt = (int)eSkillId >= 0 && (int)eSkillId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId : nullptr;
+    D2SkillsTxt* pSkillsTxt = (int)eSkillId >= 0 && (int)eSkillId < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId : nullptr;
     if (pSkillsTxt) {
       int nSkillDescId = (int)pSkillsTxt->skilldesc;
-      pSkillDescTxt = nSkillDescId >= 0 && nSkillDescId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillDescSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkillDesc + nSkillDescId : nullptr;
+      pSkillDescTxt = nSkillDescId >= 0 && nSkillDescId < D2Common::ITEMS::Items::sgptDataTable->nNumSkillDesc ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkillDesc + nSkillDescId : nullptr;
     }
 
     if (!pSkillDescTxt) {
@@ -245,12 +245,12 @@ static int ApplyAiCurseDivisor(int nValue) {
 }
 
 static void __stdcall sApplyPassiveFireMasteryDamage(D2SkillsTxt * pSkillsTxt, int32_t * nMinElemDamage, int32_t * nMaxElemDamage) {
-    D2UnitStrc* pUnitEx = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pUnitEx = UNIT::Player::GetPlayerUnitUI();
     if (!(pSkillsTxt && pSkillsTxt->EType == ELEMENTAL_FIRE)) {
       return;
     }
 
-    int nMasteryPct = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnitEx, UNITSTAT_passive_fire_mastery, 0);
+    int nMasteryPct = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnitEx, STATS_PASSIVE_FIRE_MASTERY, 0);
     if (!nMasteryPct) {
       return;
     }
@@ -264,12 +264,12 @@ static void __stdcall sApplyPassiveFireMasteryDamage(D2SkillsTxt * pSkillsTxt, i
 }
 
 static void __stdcall sApplyPassiveLightningMasteryDamage(D2SkillsTxt * pSkillsTxt, int32_t * nMinElemDamage, int32_t * nMaxElemDamage) {
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pUnit = UNIT::Player::GetPlayerUnitUI();
     if (!(pSkillsTxt && pSkillsTxt->EType == ELEMENTAL_LIGHTNING)) {
       return;
     }
 
-    int nMasteryPct = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_passive_ltng_mastery, 0);
+    int nMasteryPct = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_PASSIVE_LTNG_MASTERY, 0);
     if (!nMasteryPct) {
       return;
     }
@@ -328,7 +328,7 @@ int32_t __stdcall GetAuraBonusDamage() {
     D2SkillsTxt* pSkillsTxt;
     int nStateIdx;
     short int nAuraStat;
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pUnit = UNIT::Player::GetPlayerUnitUI();
     if (!pUnit) {
       return 0;
     }
@@ -337,16 +337,16 @@ int32_t __stdcall GetAuraBonusDamage() {
     for (nStateIdx = 0; nStateIdx < D2Common::ITEMS::Items::sgptDataTable->nAllStatesDataTblFlag0x04Size; nStateIdx++) {
       eD2States eState;
       eState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, (int)D2Common::ITEMS::Items::sgptDataTable->pAllStatesDataTblFlag0x04[nStateIdx].nStateId);
-      if (eState != STATE_none) {
+      if (eState != UNIT_STATE_NONE) {
         pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, (int)D2Common::ITEMS::Items::sgptDataTable->pAllStatesDataTblFlag0x04[nStateIdx].nStateId);
         if (pStatList) {
-          eSkill = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_modifierlist_skill, 0);
-          pSkillsTxt = (int)eSkill > 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+          eSkill = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, STATS_MODIFIERLIST_SKILL, 0);
+          pSkillsTxt = (int)eSkill > 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
           if (pSkillsTxt) {
-            nStateCount = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_modifierlist_level, 0);
+            nStateCount = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, STATS_MODIFIERLIST_LEVEL, 0);
             if (nStateCount > 0 && pSkillsTxt->prgdam == '\x01') {
               nAuraStat = pSkillsTxt->aurastat[0];
-              if (nAuraStat >= 0 && (int)nAuraStat < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+              if (nAuraStat >= 0 && (int)nAuraStat < D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
                 nAuraDmgVal = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, (int)nAuraStat, 0);
                 if (nAuraDmgVal > 0) {
                   nAuraStatValue = D2Common::Skills::GetSkillRange(eSkill, nStateCount);
@@ -363,20 +363,20 @@ int32_t __stdcall GetAuraBonusDamage() {
 }
 
 // 1.14d mac: 000e8367
-int __stdcall AccumulateAuraBonusDmg(D2UnitStrc * pUnit, int * pnMinDmgAcc, int * pnMaxDmgAcc, uint32_t * pdwElemColorOut) {
+int __stdcall AccumulateAuraBonusDmg(::UNIT * pUnit, int * pnMinDmgAcc, int * pnMaxDmgAcc, uint32_t * pdwElemColorOut) {
     for (int nStateIdx = 0; nStateIdx < D2Common::ITEMS::Items::sgptDataTable->nAllStatesDataTblFlag0x04Size; nStateIdx++) {
       if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, (int)D2Common::ITEMS::Items::sgptDataTable->pAllStatesDataTblFlag0x04[nStateIdx].nStateId)) {
         D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, (int)D2Common::ITEMS::Items::sgptDataTable->pAllStatesDataTblFlag0x04[nStateIdx].nStateId);
         if (pStatList) {
-          int nSkillId = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_modifierlist_skill, 0);
+          int nSkillId = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, STATS_MODIFIERLIST_SKILL, 0);
           if (nSkillId > 0) {
             eD2Skills eSkill = (eD2Skills)nSkillId;
             D2SkillsTxt* pSkillsTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
             if (pSkillsTxt) {
-              int nSkillLevel = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_modifierlist_level, 0);
+              int nSkillLevel = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, STATS_MODIFIERLIST_LEVEL, 0);
               if (nSkillLevel > 0) {
                 short int nAuraStat = pSkillsTxt->aurastat[0];
-                if (nAuraStat >= 0 && nAuraStat < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+                if (nAuraStat >= 0 && nAuraStat < D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
                   int nAuraStatValue = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, nAuraStat, 0);
                   if (nAuraStatValue > 0) {
                     D2SkillDescTxt* pSkillDesc = D2Common::Skills::GetSkillDescription(eSkill);
@@ -421,7 +421,7 @@ static D2_FORCEINLINE uint32_t SKILLDESC_ElemTypeToColorIndexInline(int nElemTyp
 }
 
 // 1.14d mac: 000e879f
-static void __stdcall sCalcSkillElemDamage(D2UnitStrc * pUnit, int * pnMinDmgAcc, int * pnMaxDmgAcc, int32_t * pdwColorIdx, D2SkillsTxt * pSkillDescTxt, int32_t nSkillLevel) {
+static void __stdcall sCalcSkillElemDamage(::UNIT * pUnit, int * pnMinDmgAcc, int * pnMaxDmgAcc, int32_t * pdwColorIdx, D2SkillsTxt * pSkillDescTxt, int32_t nSkillLevel) {
     int nMinDmg;
     int nMaxDmg;
     if (pSkillDescTxt->EType == ELEMENTAL_POISON) {
@@ -566,12 +566,12 @@ static BOOL __stdcall sFormatRangeWithStrings(uint16_t * wszText, uint16_t nStat
     wsprintfA(szBuf, "%d.%d-%d.%d", nRatioInt, nRatioFrac, nValueInt, nValueFrac);
     append_range_line:
     D2Lang::toUnicode(wszNumBuf, szBuf, _countof(wszNumBuf));
-    uint16_t* pWszLabel = D2Lang::StrTable::strtable::GetLocaleString(nStatNameId);
+    uint16_t* pWszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(nStatNameId);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pWszLabel);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, wszNumBuf);
-    pWszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x10ac);
+    pWszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(0x10ac);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pWszLabel);
-    pWszLabel = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
+    pWszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pWszLabel);
     return 1;
 }
@@ -609,25 +609,25 @@ static int __stdcall sFormatRangeDivided(uint16_t * wszText, uint16_t nMinLabel,
     append_range_line:
     D2Lang::toUnicode(wszNumBuf, szBuf, _countof(wszNumBuf));
     if (nMinLabel != 0x1506) {
-      pWszLabel = D2Lang::StrTable::strtable::GetLocaleString(nMinLabel);
+      pWszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(nMinLabel);
       D2Lang::Unicode::UNISYS::toUnicode(wszText, pWszLabel);
     }
 
     D2Lang::Unicode::UNISYS::toUnicode(wszText, wszNumBuf);
     if (nMaxLabel != 0x1506) {
-      pWszLabel = D2Lang::StrTable::strtable::GetLocaleString(nMaxLabel);
+      pWszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(nMaxLabel);
       D2Lang::Unicode::UNISYS::toUnicode(wszText, pWszLabel);
     }
 
-    pWszLabel = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
+    pWszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pWszLabel);
     return 1;
 }
 
 // Appends the string and a line break.
 static int AppendStringLine(uint16_t nStringId, uint16_t * wszText) {
-    D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(nStringId));
-    D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
+    D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::StrGetStringByIndex(nStringId));
+    D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e));
     return 1;
 }
 
@@ -639,11 +639,11 @@ static int __stdcall sFormatStringWithCalc(uint16_t * wszText, int pStatValues, 
     }
 
     if (nFormatStringId == 0x1506) {
-      D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0x1506));
-      D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
+      D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::StrGetStringByIndex(0x1506));
+      D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e));
     } else {
-      D2Lang::Unicode::UNISYS::sprintf(0x100, wszResultBuf, D2Lang::StrTable::strtable::GetLocaleString(nFormatStringId), pStatValues);
-      D2Lang::Unicode::UNISYS::toUnicode(wszResultBuf, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
+      D2Lang::Unicode::UNISYS::sprintf(0x100, wszResultBuf, D2Lang::StrTable::strtable::StrGetStringByIndex(nFormatStringId), pStatValues);
+      D2Lang::Unicode::UNISYS::toUnicode(wszResultBuf, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e));
       D2Lang::Unicode::UNISYS::toUnicode(wszText, wszResultBuf);
     }
 
@@ -662,10 +662,10 @@ static BOOL __stdcall sFormatSignedValue(uint16_t * wszText, uint16_t nStatLabel
       return 0;
     }
     sFormatIntValue(wszNumBuf, nValue, nSignedValue);
-    uint16_t* pWszLabel = D2Lang::StrTable::strtable::GetLocaleString(nStatLabelId);
+    uint16_t* pWszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(nStatLabelId);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pWszLabel);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, wszNumBuf);
-    pWszLabel = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
+    pWszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pWszLabel);
     return 1;
 }
@@ -688,15 +688,15 @@ static BOOL __stdcall sFormatDecimalWithStrings(uint16_t * wszText, int32_t bPre
     int nIntPart = (int)nRawValue / 256;
     FormatIntOrDecimal(wszNumBuf, bPrefixSign, nIntPart, nFracPart);
     if (nPrefixLabelId != 0x1506) {
-      D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(nPrefixLabelId));
+      D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::StrGetStringByIndex(nPrefixLabelId));
     }
 
     D2Lang::Unicode::UNISYS::toUnicode(wszText, wszNumBuf);
     if (nSuffixLabelId != 0x1506) {
-      D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(nSuffixLabelId));
+      D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::StrGetStringByIndex(nSuffixLabelId));
     }
 
-    D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
+    D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e));
     return 1;
 }
 
@@ -714,9 +714,9 @@ static BOOL __stdcall sFormatDecimalWithLabel(uint16_t nLabelId, uint16_t * wszT
     }
 
     FormatIntOrDecimal(wszNumBuf, bPrefixSign, nIntPart, nDecimalPart);
-    D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(nLabelId));
+    D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::StrGetStringByIndex(nLabelId));
     D2Lang::Unicode::UNISYS::toUnicode(wszText, wszNumBuf);
-    D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
+    D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e));
     return 1;
 }
 
@@ -732,9 +732,9 @@ static int __stdcall sFormatValuePercentage(uint16_t * wszText, uint16_t nSuffix
     }
     sFormatIntValue(wszNumBuf, bPrefixSign, nValue);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, wszNumBuf);
-    uint16_t* pWszLabel = D2Lang::StrTable::strtable::GetLocaleString(nSuffixLabelId);
+    uint16_t* pWszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(nSuffixLabelId);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pWszLabel);
-    pWszLabel = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
+    pWszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pWszLabel);
     return 1;
 }
@@ -757,11 +757,11 @@ static BOOL __stdcall sFormatValueTwoStrings(uint16_t * wszText, uint16_t nLabel
 
     D2Lang::toUnicode(wszNumBuf, szBuf, _countof(wszNumBuf));
     D2Lang::Unicode::UNISYS::toUnicode(wszText, wszNumBuf);
-    uint16_t* pWszLabel = D2Lang::StrTable::strtable::GetLocaleString(nLabel1Id);
+    uint16_t* pWszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(nLabel1Id);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pWszLabel);
-    pWszLabel = D2Lang::StrTable::strtable::GetLocaleString(nLabel2Id);
+    pWszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(nLabel2Id);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pWszLabel);
-    pWszLabel = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
+    pWszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pWszLabel);
     return 1;
 }
@@ -784,8 +784,8 @@ static BOOL __stdcall sFormatTwoValuesSigned(uint16_t * wszText, int32_t nValue,
 
     D2Lang::toUnicode(wszNumBuf, szBuf, _countof(wszNumBuf));
     D2Lang::Unicode::UNISYS::toUnicode(wszText, wszNumBuf);
-    D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(nValue == 1 ? nSingularLabelId : nPluralLabelId));
-    D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
+    D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::StrGetStringByIndex(nValue == 1 ? nSingularLabelId : nPluralLabelId));
+    D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e));
     return 1;
 }
 
@@ -800,12 +800,12 @@ static BOOL __stdcall sFormatSignedRangeOrValue(uint16_t * wszText, uint16_t nPr
       return 0;
     }
     sFormatIntValue(wszNumBuf, bPrefixSign, nValue);
-    uint16_t* pWszLabel = D2Lang::StrTable::strtable::GetLocaleString(nPrefixLabelId);
+    uint16_t* pWszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(nPrefixLabelId);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pWszLabel);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, wszNumBuf);
-    pWszLabel = D2Lang::StrTable::strtable::GetLocaleString(nSuffixLabelId);
+    pWszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(nSuffixLabelId);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pWszLabel);
-    pWszLabel = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
+    pWszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pWszLabel);
     return 1;
 }
@@ -833,17 +833,17 @@ static BOOL __stdcall sFormatMinMaxRange(uint16_t nPrefixLabelId, uint16_t nSuff
 
     D2Lang::toUnicode(wszRangeStr, szBuf, _countof(wszRangeStr));
     if (nPrefixLabelId != 0x1506) {
-      pWszLabel = D2Lang::StrTable::strtable::GetLocaleString(nPrefixLabelId);
+      pWszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(nPrefixLabelId);
       D2Lang::Unicode::UNISYS::toUnicode(wszText, pWszLabel);
     }
 
     D2Lang::Unicode::UNISYS::toUnicode(wszText, wszRangeStr);
     if (nSuffixLabelId != 0x1506) {
-      pWszLabel = D2Lang::StrTable::strtable::GetLocaleString(nSuffixLabelId);
+      pWszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(nSuffixLabelId);
       D2Lang::Unicode::UNISYS::toUnicode(wszText, pWszLabel);
     }
 
-    pWszLabel = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
+    pWszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pWszLabel);
     return 1;
 }
@@ -869,12 +869,12 @@ static BOOL __stdcall sFormatMinMaxRangeLabelsFirst(uint16_t nPrefixLabelId, uin
     }
 
     D2Lang::toUnicode(wszRangeStr, szBuf, _countof(wszRangeStr));
-    uint16_t* pWszLabel = D2Lang::StrTable::strtable::GetLocaleString(nPrefixLabelId);
+    uint16_t* pWszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(nPrefixLabelId);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pWszLabel);
-    pWszLabel = D2Lang::StrTable::strtable::GetLocaleString(nSuffixLabelId);
+    pWszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(nSuffixLabelId);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pWszLabel);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, wszRangeStr);
-    pWszLabel = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
+    pWszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pWszLabel);
     return 1;
 }
@@ -900,15 +900,15 @@ static int __stdcall sFormatDamageMinMax(uint16_t nLabelId, uint16_t * wszText, 
     }
 
     D2Lang::toUnicode(wszMinMaxW, szMinMaxA, _countof(wszMinMaxW));
-    uint16_t* pWszLabel = D2Lang::StrTable::strtable::GetLocaleString(nLabelId);
+    uint16_t* pWszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(nLabelId);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pWszLabel);
     if (bShowLabel) {
-      pWszLabel = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
+      pWszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9b);
       D2Lang::Unicode::UNISYS::toUnicode(wszText, pWszLabel);
     }
 
     D2Lang::Unicode::UNISYS::toUnicode(wszText, wszMinMaxW);
-    pWszLabel = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
+    pWszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pWszLabel);
     return 1;
 }
@@ -924,14 +924,14 @@ static BOOL __stdcall sFormatThreeValues(uint16_t * wszText, uint16_t nLabel1Id,
       return 0;
     }
     sFormatIntValue(wszValueW, bPrefixSign, pThis);
-    uint16_t* pWszLabel = D2Lang::StrTable::strtable::GetLocaleString(nLabel1Id);
+    uint16_t* pWszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(nLabel1Id);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pWszLabel);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, wszValueW);
-    pWszLabel = D2Lang::StrTable::strtable::GetLocaleString(nLabel2Id);
+    pWszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(nLabel2Id);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pWszLabel);
-    pWszLabel = D2Lang::StrTable::strtable::GetLocaleString(nLabel3Id);
+    pWszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(nLabel3Id);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pWszLabel);
-    pWszLabel = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
+    pWszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pWszLabel);
     return 1;
 }
@@ -958,24 +958,24 @@ static int __stdcall sFormatDecimalSigned(uint16_t * wszText, uint16_t nLabelId,
       }
       D2Lang::toUnicode(wszDecW, szDecA, _countof(wszDecW));
     }
-    pWszLabel = D2Lang::StrTable::strtable::GetLocaleString(nLabelId);
+    pWszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(nLabelId);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pWszLabel);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, wszDecW);
     if (nDecInt == 1) {
-      pWszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x10c0);
+      pWszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(0x10c0);
     } else {
-      pWszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x10b6);
+      pWszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(0x10b6);
     }
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pWszLabel);
-    pWszLabel = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
+    pWszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pWszLabel);
     return 1;
 }
 
 // Appends the skill's long description and a line break.
 static int AppendLongDescription(eD2Skills eSkill, uint16_t * wszText) {
-    D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(sGetSkillLongDescription(eSkill)));
-    D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
+    D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::StrGetStringByIndex(sGetSkillLongDescription(eSkill)));
+    D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e));
     return 1;
 }
 
@@ -1001,16 +1001,16 @@ static int __stdcall sDistanceToYardsText(uint16_t * wszText, uint16_t nLabelId,
       }
       D2Lang::toUnicode(wszYardsW16, szYardsA, _countof(wszYardsW16));
     }
-    pszLocale = D2Lang::StrTable::strtable::GetLocaleString(nLabelId);
+    pszLocale = D2Lang::StrTable::strtable::StrGetStringByIndex(nLabelId);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pszLocale);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, wszYardsW16);
     if (nYardsInt == 1) {
-      pszLocale = D2Lang::StrTable::strtable::GetLocaleString(0x10c0);
+      pszLocale = D2Lang::StrTable::strtable::StrGetStringByIndex(0x10c0);
     } else {
-      pszLocale = D2Lang::StrTable::strtable::GetLocaleString(0x10b6);
+      pszLocale = D2Lang::StrTable::strtable::StrGetStringByIndex(0x10b6);
     }
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pszLocale);
-    pszLocale = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
+    pszLocale = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pszLocale);
     return 1;
 }
@@ -1018,10 +1018,10 @@ static int __stdcall sDistanceToYardsText(uint16_t * wszText, uint16_t nLabelId,
 static int __stdcall sFormatSkillCalcValue(int32_t nCalcValue, uint16_t * wszText) {
     char szValueA[32];
     uint16_t wszValueW[16];
-    uint16_t* pszStrPrefix = D2Lang::StrTable::strtable::GetLocaleString(0x5300);
-    uint16_t* pszStrOpen = D2Lang::StrTable::strtable::GetLocaleString(0x5304);
-    uint16_t* pszStrClose = D2Lang::StrTable::strtable::GetLocaleString(0x5305);
-    uint16_t* pszStrSeparator = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
+    uint16_t* pszStrPrefix = D2Lang::StrTable::strtable::StrGetStringByIndex(0x5300);
+    uint16_t* pszStrOpen = D2Lang::StrTable::strtable::StrGetStringByIndex(0x5304);
+    uint16_t* pszStrClose = D2Lang::StrTable::strtable::StrGetStringByIndex(0x5305);
+    uint16_t* pszStrSeparator = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9b);
     memset(wszValueW, 0, sizeof(wszValueW));
     wsprintfA(szValueA, "%d", nCalcValue);
     D2Lang::toUnicode(wszValueW, szValueA, 0x20);
@@ -1030,7 +1030,7 @@ static int __stdcall sFormatSkillCalcValue(int32_t nCalcValue, uint16_t * wszTex
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pszStrSeparator);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pszStrPrefix);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pszStrClose);
-    pszStrPrefix = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
+    pszStrPrefix = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pszStrPrefix);
     return 1;
 }
@@ -1074,7 +1074,7 @@ static BOOL __stdcall sDescLineSkillParams(uint16_t * wszText, int32_t nSkillId,
 // 1.14d mac: 000e7b1e
 // codegen-chosen: the unit is the ninth parameter and the body follows the original's order; the
 // parameter order sets this static's register convention
-static BOOL __stdcall sCalcWeaponDamageRange(int * pnMinDamage, int * pnMaxDamage, int32_t * pnColor, int32_t nFlatDamageBonus, D2SkillStrc * pSkill, int32_t nSrcDamage, D2UnitStrc * pUnit2, int32_t bUseWeaponStatList, D2UnitStrc * pUnit, int32_t nDamagePctBonus) {
+static BOOL __stdcall sCalcWeaponDamageRange(int * pnMinDamage, int * pnMaxDamage, int32_t * pnColor, int32_t nFlatDamageBonus, D2SkillStrc * pSkill, int32_t nSrcDamage, ::UNIT * pUnit2, int32_t bUseWeaponStatList, ::UNIT * pUnit, int32_t nDamagePctBonus) {
     if (!pSkill) {
       return 0;
     }
@@ -1099,18 +1099,18 @@ static BOOL __stdcall sCalcWeaponDamageRange(int * pnMinDamage, int * pnMaxDamag
       // codegen-chosen: the class read keeps the null test the original's accessor carries
       D2Common::DATATBLS::ItemTbls::ItemsGetLine(!pUnit2 ? -1 : (int32_t)UnitGetClass(pUnit2));
       if (bUseWeaponStatList) {
-        nMinDmg = D2Common::Stats::StatsEx::GetStatForDamageCalc(pUnit, pUnit2, UNITSTAT_mindamage);
-        nMaxDmg = D2Common::Stats::StatsEx::GetStatForDamageCalc(pUnit, pUnit2, UNITSTAT_maxdamage);
+        nMinDmg = D2Common::Stats::StatsEx::GetStatForDamageCalc(pUnit, pUnit2, STATS_MINDAMAGE);
+        nMaxDmg = D2Common::Stats::StatsEx::GetStatForDamageCalc(pUnit, pUnit2, STATS_MAXDAMAGE);
       } else if (D2Common::INVENTORY::Inventory::GetWeaponHandedness(pUnit, pInventory) != 2) {
-        nMinDmg = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_mindamage, 0);
-        nMaxDmg = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_maxdamage, 0);
+        nMinDmg = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_MINDAMAGE, 0);
+        nMaxDmg = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_MAXDAMAGE, 0);
       } else {
-        nMinDmg = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_secondary_mindamage, 0);
-        nMaxDmg = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_secondary_maxdamage, 0);
+        nMinDmg = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_SECONDARY_MINDAMAGE, 0);
+        nMaxDmg = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_SECONDARY_MAXDAMAGE, 0);
       }
     } else {
-      nMinDmg = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_mindamage, 0) + 1;
-      nMaxDmg = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_maxdamage, 0) + 2;
+      nMinDmg = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_MINDAMAGE, 0) + 1;
+      nMaxDmg = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_MAXDAMAGE, 0) + 2;
     }
 
     if (!nSrcDamage) {
@@ -1133,10 +1133,10 @@ static BOOL __stdcall sCalcWeaponDamageRange(int * pnMinDamage, int * pnMaxDamag
       *pnMaxDamage += nMaxDmg;
     }
 
-    nDamagePctBonus += D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_damagepercent, 0);
+    nDamagePctBonus += D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_DAMAGEPERCENT, 0);
     nDamagePctBonus += D2Common::Skills::GetItemBonusDamage(pUnit, pUnit2, pSkill, 1);
-    const int nMinPctBonus = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_item_mindamage_percent, 0);
-    const int nMaxPctBonus = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_item_maxdamage_percent, 0);
+    const int nMinPctBonus = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_ITEM_MINDAMAGE_PERCENT, 0);
+    const int nMaxPctBonus = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_ITEM_MAXDAMAGE_PERCENT, 0);
     if (pSkillsTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[3]) {
       const int32_t nAuraBonus = GetAuraBonusDamage();
       if (nAuraBonus) {
@@ -1149,15 +1149,15 @@ static BOOL __stdcall sCalcWeaponDamageRange(int * pnMinDamage, int * pnMaxDamag
     if (pUnit2) {
       int nAttrBonus = D2Common::ITEMS::Items::GetItemsTxtStrBonus(pUnit2);
       if (nAttrBonus) {
-        nDamagePctBonus += D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_strength, 0) * nAttrBonus / 100;
+        nDamagePctBonus += D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_STRENGTH, 0) * nAttrBonus / 100;
       }
       nAttrBonus = D2Common::ITEMS::Items::GetItemsTxtDexBonus(pUnit2);
       if (nAttrBonus) {
-        nDamagePctBonus += D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_dexterity, 0) * nAttrBonus / 100;
+        nDamagePctBonus += D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_DEXTERITY, 0) * nAttrBonus / 100;
       }
-      nItemBonus = D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pUnit2, UNITSTAT_item_normaldamage, 0);
+      nItemBonus = D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pUnit2, STATS_ITEM_NORMALDAMAGE, 0);
     } else {
-      nDamagePctBonus += D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_strength, 0);
+      nDamagePctBonus += D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_STRENGTH, 0);
     }
 
     if (D2Common::DATATBLS::ItemStats::StatesHasDamBlueFlagState(pUnit)) {
@@ -1177,24 +1177,24 @@ static BOOL __stdcall sCalcWeaponDamageRange(int * pnMinDamage, int * pnMaxDamag
 }
 
 // codegen-chosen: the poison sum is a forced-inline helper taking the maximum before the minimum, which orders the reloads after it
-static D2_FORCEINLINE void SKILLDESC_AddPoisonDamage(D2UnitStrc * pUnit, int * pnMaxDamage, int * pnMinDamage, uint32_t * pnColor) {
-    int nPoisonMin = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_poisonmindam, 0);
-    int nPoisonMax = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_poisonmaxdam, 0);
+static D2_FORCEINLINE void SKILLDESC_AddPoisonDamage(::UNIT * pUnit, int * pnMaxDamage, int * pnMinDamage, uint32_t * pnColor) {
+    int nPoisonMin = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_POISONMINDAM, 0);
+    int nPoisonMax = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_POISONMAXDAM, 0);
     if (nPoisonMax) {
-      int nMasteryPct = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_passive_pois_mastery, 0);
+      int nMasteryPct = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_PASSIVE_POIS_MASTERY, 0);
       if (nMasteryPct) {
         nPoisonMin += D2Common::DATATBLS::DataTbls::D2ApplyPercentInline(nPoisonMin, nMasteryPct, 100);
         nPoisonMax += D2Common::DATATBLS::DataTbls::D2ApplyPercentInline(nPoisonMax, nMasteryPct, 100);
       }
 
-      int nPoisonLength = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_skill_poison_override_length, 0);
+      int nPoisonLength = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_SKILL_POISON_OVERRIDE_LENGTH, 0);
       if (nPoisonLength <= 0) {
-        int nPoisonCount = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_poison_count, 0);
+        int nPoisonCount = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_POISON_COUNT, 0);
         if (nPoisonCount <= 1) {
           nPoisonCount = 1;
         }
 
-        nPoisonLength = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_poisonlength, 0) / nPoisonCount;
+        nPoisonLength = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_POISONLENGTH, 0) / nPoisonCount;
       }
 
       nPoisonMax = nPoisonLength * nPoisonMax >> 8;
@@ -1208,7 +1208,7 @@ static D2_FORCEINLINE void SKILLDESC_AddPoisonDamage(D2UnitStrc * pUnit, int * p
 }
 
 // codegen-chosen: the poison sum and the range clamp as one forced-inline step, the clamp written on the stored values
-static D2_FORCEINLINE void SKILLDESC_AddPoisonDamageAndClamp(D2UnitStrc * pUnit, int * pnMaxDamage, int * pnMinDamage, uint32_t * pnColor) {
+static D2_FORCEINLINE void SKILLDESC_AddPoisonDamageAndClamp(::UNIT * pUnit, int * pnMaxDamage, int * pnMinDamage, uint32_t * pnColor) {
     SKILLDESC_AddPoisonDamage(pUnit, pnMaxDamage, pnMinDamage, pnColor);
     if (*pnMaxDamage > 0) {
       *pnMinDamage = *pnMinDamage < 1 ? 1 : *pnMinDamage;
@@ -1217,7 +1217,7 @@ static D2_FORCEINLINE void SKILLDESC_AddPoisonDamageAndClamp(D2UnitStrc * pUnit,
 }
 
 // 1.14d mac: 000e7e82
-int __stdcall CalcElemDamageRange(D2UnitStrc * pUnit, int * pnMinDamage, int * pnMaxDamage, uint32_t * pnColor, D2SkillStrc * pSkill) {
+int __stdcall CalcElemDamageRange(::UNIT * pUnit, int * pnMinDamage, int * pnMaxDamage, uint32_t * pnColor, D2SkillStrc * pSkill) {
     // Static local variables (originally global data)
     static int gaSkillElemDamageTypeIds[4] = { 0x1, 0x9, 0x3, 0x3 }; D2_STATIC_GUARD(gaSkillElemDamageTypeIds, "D2Client::UI::SkillDesc::CalcElemDamageRange::gaSkillElemDamageTypeIds");
     static D2ElemDmgStatTripleStrc gaSkillElemDamageStatTriples[4] = {
@@ -1248,7 +1248,7 @@ int __stdcall CalcElemDamageRange(D2UnitStrc * pUnit, int * pnMinDamage, int * p
     do {
       int nElemMinDmg = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, ((D2ElemDmgStatTripleStrc*)(pElemStatTable - 2))->nMinDamageStat, 0);
       int nElemMaxDmg = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, pElemStatTable[-1], 0);
-      if (*pElemStatTable != ~UNITSTAT_strength) {
+      if (*pElemStatTable != ~STATS_STRENGTH) {
         int nMasteryPct = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, *pElemStatTable, 0);
         if (nMasteryPct) {
           nElemMinDmg += D2Common::DATATBLS::DataTbls::D2ApplyPercentInline(nElemMinDmg, nMasteryPct, 100);
@@ -1292,58 +1292,58 @@ int __stdcall CalcElemDamageRange(D2UnitStrc * pUnit, int * pnMinDamage, int * p
 }
 
 // 1.14d mac: 000e8e38
-static void sAdjustDamageByType(D2UnitStrc * pUnit, int * pMinDamage, int * pMaxDamage, uint8_t nDamageType) {
+static void sAdjustDamageByType(::UNIT * pUnit, int * pMinDamage, int * pMaxDamage, uint8_t nDamageType) {
     int nStatVal;
     int nPoisonMaxDmg;
     int32_t nPoisonLength;
     switch (nDamageType) {
       case 1:
-        nStatVal = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_firemindam, 0);
+        nStatVal = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_FIREMINDAM, 0);
       *pMinDamage += nStatVal;
-      nStatVal = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_firemaxdam, 0);
+      nStatVal = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_FIREMAXDAM, 0);
       *pMaxDamage += nStatVal;
       return;
       case 2:
-        nStatVal = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_lightmindam, 0);
+        nStatVal = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_LIGHTMINDAM, 0);
       *pMinDamage += nStatVal;
-      nStatVal = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_lightmaxdam, 0);
+      nStatVal = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_LIGHTMAXDAM, 0);
       *pMaxDamage += nStatVal;
       return;
       case 4:
 
       case 0xc:
-        nStatVal = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_coldmindam, 0);
+        nStatVal = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_COLDMINDAM, 0);
       *pMinDamage += nStatVal;
-      nStatVal = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_coldmaxdam, 0);
+      nStatVal = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_COLDMAXDAM, 0);
       *pMaxDamage += nStatVal;
       return;
       case 3:
-        nStatVal = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_magicmindam, 0);
+        nStatVal = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_MAGICMINDAM, 0);
       *pMinDamage += nStatVal;
-      nStatVal = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_magicmaxdam, 0);
+      nStatVal = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_MAGICMAXDAM, 0);
       *pMaxDamage += nStatVal;
       return;
       case 5:
-        nPoisonLength = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_skill_poison_override_length, 0);
+        nPoisonLength = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_SKILL_POISON_OVERRIDE_LENGTH, 0);
       if (nPoisonLength <= 0) {
-        nPoisonLength = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_poison_count, 0);
+        nPoisonLength = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_POISON_COUNT, 0);
         if (nPoisonLength <= 1) {
           nPoisonLength = 1;
         }
 
-        nStatVal = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_poisonlength, 0);
+        nStatVal = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_POISONLENGTH, 0);
         nPoisonLength = nStatVal / nPoisonLength;
       }
 
-      int nStatVal2 = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_poisonmindam, 0);
-      nPoisonMaxDmg = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_poisonmaxdam, 0);
+      int nStatVal2 = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_POISONMINDAM, 0);
+      nPoisonMaxDmg = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_POISONMAXDAM, 0);
       *pMinDamage += nStatVal2 * nPoisonLength >> 8;
       *pMaxDamage += nPoisonMaxDmg * nPoisonLength >> 8;
     }
 }
 
 // 1.14d mac: 000e74e0
-static BOOL __stdcall sCalcAttackRateBonus(int * pnAttackRate, int32_t * pnColor, int32_t nSkillLevel, D2SkillStrc * pSkill, D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
+static BOOL __stdcall sCalcAttackRateBonus(int * pnAttackRate, int32_t * pnColor, int32_t nSkillLevel, D2SkillStrc * pSkill, ::UNIT * pUnit, ::UNIT * pUnit2) {
     if (!pUnit2 || !pSkill) {
       return 0;
     }
@@ -1359,16 +1359,16 @@ static BOOL __stdcall sCalcAttackRateBonus(int * pnAttackRate, int32_t * pnColor
       pUnit = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pUnit2->pInventory);
     }
 
-    if (pUnit && D2Common::ITEMS::Items::GetItemDataType(pUnit) == ITEMTYPE_MissilePotion) {
+    if (pUnit && D2Common::ITEMS::Items::ITEMSGetType(pUnit) == ITEMTYPE_MissilePotion) {
       *pnAttackRate = 0;
       *pnColor = 0;
     }
 
     int nToHitBonus = D2Common::Skills::GetItemBonusDamage(pUnit2, pUnit, pSkill, 0);
-    nToHitBonus += D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pUnit2, UNITSTAT_item_tohit_percent, 0);
+    nToHitBonus += D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pUnit2, STATS_ITEM_TOHIT_PERCENT, 0);
     nToHitBonus += D2Common::Skills::CalcToHit(pUnit2, (int)pSkillsTxt->skill, nSkillLevel);
     if (pSkillsTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[3]) {
-      int nProgressiveToHit = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit2, UNITSTAT_progressive_tohit, 0);
+      int nProgressiveToHit = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit2, STATS_PROGRESSIVE_TOHIT, 0);
       if (nProgressiveToHit) {
         nToHitBonus += nProgressiveToHit;
         *pnColor = 3;
@@ -1387,13 +1387,13 @@ static BOOL __stdcall sCalcAttackRateBonus(int * pnAttackRate, int32_t * pnColor
 }
 
 // 1.14d mac: 000e74af
-void __fastcall CalcAttackRateForWeapon(D2UnitStrc * pUnit, int * pnAttackRate, uint32_t * pnColor, int32_t * pnValue, uint32_t dwUnused, int32_t nSkillLevel, D2SkillStrc * pSkill, uint32_t dwUnused2, D2UnitStrc * pUnit2) {
+void __fastcall CalcAttackRateForWeapon(::UNIT * pUnit, int * pnAttackRate, uint32_t * pnColor, int32_t * pnValue, uint32_t dwUnused, int32_t nSkillLevel, D2SkillStrc * pSkill, uint32_t dwUnused2, ::UNIT * pUnit2) {
     sCalcAttackRateBonus(pnAttackRate, (int32_t*)pnColor, nSkillLevel, pSkill, pUnit2, pUnit);
 }
 
 // 1.14d mac: 000e5408
-void __fastcall CalcEquippedAttackRate(D2UnitStrc * pUnit, D2SkillStrc * pSkill, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t * pnMinDamage, int32_t * pnMinColor, int32_t * pnMaxDamage, int32_t * pnMaxColor) {
-    D2UnitStrc* pReturnedUnit = 0;
+void __fastcall CalcEquippedAttackRate(::UNIT * pUnit, D2SkillStrc * pSkill, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t * pnMinDamage, int32_t * pnMinColor, int32_t * pnMaxDamage, int32_t * pnMaxColor) {
+    ::UNIT* pReturnedUnit = 0;
     if (pUnit->pInventory) {
       pReturnedUnit = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pUnit->pInventory);
     }
@@ -1404,10 +1404,10 @@ void __fastcall CalcEquippedAttackRate(D2UnitStrc * pUnit, D2SkillStrc * pSkill,
 }
 
 // 1.14d mac: 000e56aa
-void __fastcall CalcCompareAttackRate(D2UnitStrc * pUnit, D2SkillStrc * pSkill, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t * pnMinDamage, int32_t * pnMinColor, int32_t * pnMaxDamage, int32_t * pnMaxColor) {
+void __fastcall CalcCompareAttackRate(::UNIT * pUnit, D2SkillStrc * pSkill, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t * pnMinDamage, int32_t * pnMinColor, int32_t * pnMaxDamage, int32_t * pnMaxColor) {
     int32_t nAttackRate;
     int nProgressiveToHit;
-    D2UnitStrc* pEquippedWeapon = 0;
+    ::UNIT* pEquippedWeapon = 0;
     int32_t pOwnerSaved;
     if (pUnit->pInventory) {
       pEquippedWeapon = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pUnit->pInventory);
@@ -1419,7 +1419,7 @@ void __fastcall CalcCompareAttackRate(D2UnitStrc * pUnit, D2SkillStrc * pSkill, 
       return;
     }
     if (pEquippedWeapon) {
-      D2UnitStrc* pOwner;
+      ::UNIT* pOwner;
       pOwnerSaved = 0;
       pOwner = D2Common::Stats::StatsEx::SeverItemGetOwner(pEquippedWeapon, (uint32_t*)&pOwnerSaved);
       D2Common::Stats::StatsEx::SetItemStatActive(pUnit, pEquippedWeapon, 0);
@@ -1435,11 +1435,11 @@ void __fastcall CalcCompareAttackRate(D2UnitStrc * pUnit, D2SkillStrc * pSkill, 
       *pnMinDamage = nAttackRate;
     }
 
-    nAttackRate = D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_tohit_percent, 0);
+    nAttackRate = D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pUnit, STATS_ITEM_TOHIT_PERCENT, 0);
     uint32_t nSkillToHit = D2Common::Skills::CalcToHit(pUnit, (int)pSkillsTxt->skill, nSkillLevel);
     nAttackRate = nAttackRate + nSkillToHit;
     if (pSkillsTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[3]) {
-      nProgressiveToHit = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_progressive_tohit, 0);
+      nProgressiveToHit = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_PROGRESSIVE_TOHIT, 0);
       if (nProgressiveToHit) {
         nAttackRate += nProgressiveToHit;
         *pnMinColor = 3;
@@ -1460,7 +1460,7 @@ void __fastcall CalcCompareAttackRate(D2UnitStrc * pUnit, D2SkillStrc * pSkill, 
     *pnMinColor = 1;
 }
 
-static BOOL __stdcall sCalcAttackRateWithState(int * pnAttackRate, int32_t * pnColor, int32_t nSkillLevel, D2SkillStrc * pSkill, D2UnitStrc * pUnit2, D2UnitStrc * pUnit) {
+static BOOL __stdcall sCalcAttackRateWithState(int * pnAttackRate, int32_t * pnColor, int32_t nSkillLevel, D2SkillStrc * pSkill, ::UNIT * pUnit2, ::UNIT * pUnit) {
     if (!pSkill) {
       return FALSE;
     }
@@ -1474,7 +1474,7 @@ static BOOL __stdcall sCalcAttackRateWithState(int * pnAttackRate, int32_t * pnC
     *pnAttackRate = nAttackRate;
     if (pUnit || pUnit2->pInventory && (pUnit = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pUnit2->pInventory) , pUnit != 0)) {
       eD2ItemTypes eItemType;
-      eItemType = D2Common::ITEMS::Items::GetItemDataType(pUnit);
+      eItemType = D2Common::ITEMS::Items::ITEMSGetType(pUnit);
       if (eItemType == ITEMTYPE_MissilePotion) {
         *pnAttackRate = 0;
         *pnColor = 0;
@@ -1482,12 +1482,12 @@ static BOOL __stdcall sCalcAttackRateWithState(int * pnAttackRate, int32_t * pnC
     }
 
     int32_t nBonus = 0;
-    BOOL bHasArmorState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit2, STATE_throwingmastery);
+    BOOL bHasArmorState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit2, UNIT_STATE_THROWINGMASTERY);
     if (bHasArmorState) {
       nBonus = D2Common::Skills::GetItemBonusDamage(pUnit2, pUnit, pSkill, 0);
     }
 
-    nBonus += D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pUnit2, UNITSTAT_item_tohit_percent, 0);
+    nBonus += D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pUnit2, STATS_ITEM_TOHIT_PERCENT, 0);
     nBonus += D2Common::Skills::CalcToHit(pUnit2, (int)pSkillsTxt->skill, nSkillLevel);
     *pnAttackRate = (int)(*pnAttackRate * nBonus) / 100 + *pnAttackRate;
     *pnColor = 0;
@@ -1505,7 +1505,7 @@ static BOOL __stdcall sCalcAttackRateWithState(int * pnAttackRate, int32_t * pnC
 }
 
 // 1.14d mac: 000e7655
-static D2UnitStrc * sGetPrimaryWeapon(D2UnitStrc * pUnit) {
+static ::UNIT * sGetPrimaryWeapon(::UNIT * pUnit) {
     BOOL bCanDualWield = D2Common::Units::CanDualWield(pUnit);
     if (!bCanDualWield) {
       return nullptr;
@@ -1516,18 +1516,18 @@ static D2UnitStrc * sGetPrimaryWeapon(D2UnitStrc * pUnit) {
       return nullptr;
     }
 
-    D2UnitStrc* pEquippedWeapon = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pInventory);
+    ::UNIT* pEquippedWeapon = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pInventory);
     if (!pEquippedWeapon) {
       return nullptr;
     }
 
     int32_t eBodyLoc = D2Common::ITEMS::Items::GetBodyLocation(pEquippedWeapon);
-    D2UnitStrc* pOffhandWeapon = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, eBodyLoc == BODYLOC_R_ARM ? 5 : 4);
+    ::UNIT* pOffhandWeapon = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, eBodyLoc == INVBODYLOC_RARM ? 5 : 4);
     if (!(pOffhandWeapon && pOffhandWeapon != pEquippedWeapon)) {
       return nullptr;
     }
 
-    uint32_t bIsWeaponType = D2Common::ITEMS::Items::ITEMSIsA(pOffhandWeapon, ITEMTYPE_Weapon);
+    uint32_t bIsWeaponType = D2Common::ITEMS::Items::ITEMSIsA(pOffhandWeapon, ITEMTYPE_WEAPON_TYPE);
     if (!bIsWeaponType) {
       return nullptr;
     }
@@ -1539,7 +1539,7 @@ static D2UnitStrc * sGetPrimaryWeapon(D2UnitStrc * pUnit) {
 
     bCanDualWield = D2Common::ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pOffhandWeapon);
     if (bCanDualWield) {
-      D2UnitStrc* pStatOwner;
+      ::UNIT* pStatOwner;
       pStatOwner = D2Common::Stats::StatsEx::SeverItemGetOwner(pEquippedWeapon, nullptr);
       if (pStatOwner) {
         D2Common::Stats::StatsEx::SetItemStatActive(pUnit, pEquippedWeapon, 0);
@@ -1557,7 +1557,7 @@ static D2UnitStrc * sGetPrimaryWeapon(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 000e7758
-static D2UnitStrc * sGetSecondaryWeapon(D2UnitStrc * pUnit) {
+static ::UNIT * sGetSecondaryWeapon(::UNIT * pUnit) {
     if (!D2Common::Units::CanDualWield(pUnit)) {
       return nullptr;
     }
@@ -1567,20 +1567,20 @@ static D2UnitStrc * sGetSecondaryWeapon(D2UnitStrc * pUnit) {
       return nullptr;
     }
 
-    D2UnitStrc* pEquippedWeapon = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pInventory);
+    ::UNIT* pEquippedWeapon = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pInventory);
     if (!pEquippedWeapon) {
       return nullptr;
     }
 
     int32_t eBodyLoc = D2Common::ITEMS::Items::GetBodyLocation(pEquippedWeapon);
-    D2UnitStrc* pOffhandWeapon = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, eBodyLoc == BODYLOC_R_ARM ? 5 : 4);
+    ::UNIT* pOffhandWeapon = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, eBodyLoc == INVBODYLOC_RARM ? 5 : 4);
     if (!pOffhandWeapon || pOffhandWeapon == pEquippedWeapon) {
       if (D2Common::ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pEquippedWeapon)) {
         D2Common::Stats::StatsEx::SetItemStatActive(pUnit, pEquippedWeapon, 1);
       }
       return pEquippedWeapon;
     }
-    if (!D2Common::ITEMS::Items::ITEMSIsA(pOffhandWeapon, ITEMTYPE_Weapon)) {
+    if (!D2Common::ITEMS::Items::ITEMSIsA(pOffhandWeapon, ITEMTYPE_WEAPON_TYPE)) {
       if (D2Common::ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pEquippedWeapon)) {
         D2Common::Stats::StatsEx::SetItemStatActive(pUnit, pEquippedWeapon, 1);
       }
@@ -1599,9 +1599,9 @@ static D2UnitStrc * sGetSecondaryWeapon(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 000e72e3
-static BOOL __stdcall sCalcDualWieldDamage(D2UnitStrc * pUnit2, int32_t * pnSecondaryDamage, int32_t * pnSecondaryColor, int32_t * pnSecondaryValue, int32_t * pnPrimaryDamage, int32_t * pnPrimaryColor, int32_t * pnPrimaryValue, D2SkillStrc * pSkill, pfnSkillDescWeaponDmgCalc pfnCalcWeaponDmg, int32_t nBonusPct, int32_t nSkillLevel) {
+static BOOL __stdcall sCalcDualWieldDamage(::UNIT * pUnit2, int32_t * pnSecondaryDamage, int32_t * pnSecondaryColor, int32_t * pnSecondaryValue, int32_t * pnPrimaryDamage, int32_t * pnPrimaryColor, int32_t * pnPrimaryValue, D2SkillStrc * pSkill, pfnSkillDescWeaponDmgCalc pfnCalcWeaponDmg, int32_t nBonusPct, int32_t nSkillLevel) {
     int32_t nWeaponSkillLevel = nSkillLevel;
-    D2UnitStrc* pUnit;
+    ::UNIT* pUnit;
     D2InventoryStrc* pInventory = pUnit2->pInventory;
     if (!pInventory) {
       return FALSE;
@@ -1610,11 +1610,11 @@ static BOOL __stdcall sCalcDualWieldDamage(D2UnitStrc * pUnit2, int32_t * pnSeco
       return FALSE;
     }
 
-    pUnit = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 4);
+    pUnit = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, 4);
     pUnit = D2Common::ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pUnit) && !D2Common::ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_MissilePotion) ? pUnit : nullptr;
-    D2UnitStrc* pLeftWeapon = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 5);
+    ::UNIT* pLeftWeapon = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, 5);
     pLeftWeapon = D2Common::ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pLeftWeapon) && !D2Common::ITEMS::Items::ITEMSIsA(pLeftWeapon, ITEMTYPE_MissilePotion) ? pLeftWeapon : nullptr;
-    D2UnitStrc* pWeapon;
+    ::UNIT* pWeapon;
     if (pUnit && pLeftWeapon) {
       pWeapon = sGetPrimaryWeapon(pUnit2);
       if (pWeapon) {
@@ -1654,19 +1654,19 @@ static BOOL __stdcall sCalcDualWieldDamage(D2UnitStrc * pUnit2, int32_t * pnSeco
 
 
 
-static void __stdcall sCalcDualWieldDmg(D2SkillStrc * pSkill, int32_t * pnValue, D2UnitStrc * pUnit, int32_t * pnSecondaryDamage, int32_t * pnSecondaryColor, int32_t * pnPrimaryDamage, int32_t pUnit2) {
+static void __stdcall sCalcDualWieldDmg(D2SkillStrc * pSkill, int32_t * pnValue, ::UNIT * pUnit, int32_t * pnSecondaryDamage, int32_t * pnSecondaryColor, int32_t * pnPrimaryDamage, int32_t pUnit2) {
     sCalcDualWieldDamage(pUnit, pnSecondaryDamage, pnSecondaryColor, nullptr, pnPrimaryDamage, pnValue, nullptr, pSkill, CalcAttackRateForWeapon, 0, pUnit2);
 }
 
 // 1.14d mac: 000e545f
-void __fastcall CalcDualWieldWithAR(D2UnitStrc * pUnit, D2SkillStrc * pSkill, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t * pnMinDamage, int32_t * pnMinColor, int32_t * pnMaxDamage, int32_t * pnMaxColor) {
+void __fastcall CalcDualWieldWithAR(::UNIT * pUnit, D2SkillStrc * pSkill, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t * pnMinDamage, int32_t * pnMinColor, int32_t * pnMaxDamage, int32_t * pnMaxColor) {
     BOOL bCanDualWield = D2Common::Units::CanDualWield(pUnit);
     if (bCanDualWield) {
       sCalcDualWieldDamage(pUnit, pnMinDamage, pnMinColor, nullptr, pnMaxDamage, pnMaxColor, nullptr, pSkill, CalcAttackRateForWeapon, 0, nSkillLevel);
       return;
     }
 
-    D2UnitStrc* pEquippedWeapon = 0;
+    ::UNIT* pEquippedWeapon = 0;
     if (pUnit->pInventory) {
       pEquippedWeapon = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pUnit->pInventory);
     }
@@ -1677,14 +1677,14 @@ void __fastcall CalcDualWieldWithAR(D2UnitStrc * pUnit, D2SkillStrc * pSkill, D2
 }
 
 // 1.14d mac: 000e54df
-void __fastcall CalcDualWieldWithARState(D2UnitStrc * pUnit, D2SkillStrc * pSkill, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t * pnMinDamage, int32_t * pnMinColor, int32_t * pnMaxDamage, int32_t * pnMaxColor) {
+void __fastcall CalcDualWieldWithARState(::UNIT * pUnit, D2SkillStrc * pSkill, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t * pnMinDamage, int32_t * pnMinColor, int32_t * pnMaxDamage, int32_t * pnMaxColor) {
     *pnMinDamage = 0;
     *pnMinColor = 0;
     sCalcAttackRateWithState(pnMinDamage, pnMinColor, nSkillLevel, pSkill, pUnit, nullptr);
 }
 
 // 1.14d mac: 000e562b
-void __fastcall CalcDualWieldSimple(D2UnitStrc * pUnit, D2SkillStrc * pSkill, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t * pnMinDamage, int32_t * pnMinColor, int32_t * pnMaxDamage, int32_t * pnMaxColor) {
+void __fastcall CalcDualWieldSimple(::UNIT * pUnit, D2SkillStrc * pSkill, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t * pnMinDamage, int32_t * pnMinColor, int32_t * pnMaxDamage, int32_t * pnMaxColor) {
     sCalcDualWieldDamage(pUnit, pnMinDamage, pnMinColor, nullptr, pnMaxDamage, pnMaxColor, nullptr, pSkill, CalcAttackRateForWeapon, 0, nSkillLevel);
     *pnMinDamage = *pnMaxDamage;
     *pnMinColor = *pnMaxColor;
@@ -1693,13 +1693,13 @@ void __fastcall CalcDualWieldSimple(D2UnitStrc * pUnit, D2SkillStrc * pSkill, D2
 }
 
 // 1.14d mac: 000e7ab4
-void __fastcall DrawDamageWithRange(D2UnitStrc * pUnit, int * pnMinDamage, int * pnMaxDamage, int32_t * pnColor, int32_t nDamagePctBonus, int32_t nFlatDamageBonus, D2SkillStrc * pSkill, uint32_t nSrcDamage, D2UnitStrc * pUnit2) {
+void __fastcall DrawDamageWithRange(::UNIT * pUnit, int * pnMinDamage, int * pnMaxDamage, int32_t * pnColor, int32_t nDamagePctBonus, int32_t nFlatDamageBonus, D2SkillStrc * pSkill, uint32_t nSrcDamage, ::UNIT * pUnit2) {
     sCalcWeaponDamageRange(pnMinDamage, pnMaxDamage, pnColor, nFlatDamageBonus, pSkill, nSrcDamage, pUnit2, 0, pUnit, nDamagePctBonus);
     CalcElemDamageRange(pUnit, pnMinDamage, pnMaxDamage, (uint32_t*)pnColor, pSkill);
 }
 
 // 1.14d mac: 000e7863
-static void __stdcall sDrawElemDamageWithRange(D2UnitStrc * pUnit, int * pnMinDamage, int * pnMaxDamage, int32_t * pnColor, D2SkillStrc * pSkill, D2UnitStrc * pUnit2, int32_t nSrcDamage) {
+static void __stdcall sDrawElemDamageWithRange(::UNIT * pUnit, int * pnMinDamage, int * pnMaxDamage, int32_t * pnColor, D2SkillStrc * pSkill, ::UNIT * pUnit2, int32_t nSrcDamage) {
     if (!nSrcDamage) {
       return;
     }
@@ -1716,7 +1716,7 @@ static void __stdcall sDrawElemDamageWithRange(D2UnitStrc * pUnit, int * pnMinDa
 // only. VC8 gives a static helper a register convention from its parameter order, and that
 // caller's registers match the original only under this order, while the other callers need
 // the one above. codegen-chosen: second copy of the static helper
-static void __stdcall SKILLDESC_AddWeaponDamageRatio(D2UnitStrc * pUnit, int * pnMinDamage, int * pnMaxDamage, int32_t * pnColor, D2UnitStrc * pUnit2, int32_t nSrcDamage, D2SkillStrc * pSkill) {
+static void __stdcall SKILLDESC_AddWeaponDamageRatio(::UNIT * pUnit, int * pnMinDamage, int * pnMaxDamage, int32_t * pnColor, ::UNIT * pUnit2, int32_t nSrcDamage, D2SkillStrc * pSkill) {
     if (!nSrcDamage) {
       return;
     }
@@ -1802,7 +1802,7 @@ static void __stdcall sDrawSingleNumber(int32_t nColorIdx, int32_t nScreenX, int
 }
 
 // 1.14d mac: 000e9010
-static void __stdcall sDrawSkillDmgPhysical(D2UnitStrc * pUnit, D2SkillStrc * pSkillRecord, D2SkillsTxt * pSkillsTxt, int32_t nItemClassId, pfnSkillDescWeaponDmgCalc pfnCalcWeaponDmg, int32_t nExtraFlags, int pCompareUnit, int32_t nScreenX, int32_t nScreenY, int32_t nScreenZ, int32_t nElemDmg) {
+static void __stdcall sDrawSkillDmgPhysical(::UNIT * pUnit, D2SkillStrc * pSkillRecord, D2SkillsTxt * pSkillsTxt, int32_t nItemClassId, pfnSkillDescWeaponDmgCalc pfnCalcWeaponDmg, int32_t nExtraFlags, int pCompareUnit, int32_t nScreenX, int32_t nScreenY, int32_t nScreenZ, int32_t nElemDmg) {
     uint16_t wszMainDmgW[32];
     uint16_t wszOffhandDmgW[32];
     if (!pSkillRecord) {
@@ -1855,7 +1855,7 @@ static void __stdcall sDrawSkillDmgPhysical(D2UnitStrc * pUnit, D2SkillStrc * pS
 }
 
 // 1.14d mac: 000e1f7c
-void __fastcall DrawSkillDmgElemental(D2UnitStrc * pUnit, D2SkillStrc * pSkill, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight) {
+void __fastcall DrawSkillDmgElemental(::UNIT * pUnit, D2SkillStrc * pSkill, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight) {
     uint16_t wszElemDmgW[32];
     uint16_t wszSkillDmgW[32];
     int nElemMaxCopy;
@@ -1874,14 +1874,14 @@ void __fastcall DrawSkillDmgElemental(D2UnitStrc * pUnit, D2SkillStrc * pSkill, 
     nElemMaxDmg = 0;
     int32_t nElemDmgType;
     nElemDmgType = 0;
-    D2UnitStrc* pUnitSaved;
+    ::UNIT* pUnitSaved;
     pUnitSaved = pUnit;
     sDrawElemDamageWithRange(pUnit, &nElemMinDmg, &nElemMaxDmg, &nElemDmgType, pSkill, nullptr, (uint32_t)pSkillsTxt->SrcDam);
     D2SkillsTxt* pSkillsTxtSaved;
     pSkillsTxtSaved = pSkillsTxt;
     uint32_t nElemColorIdx;
     nElemColorIdx = sElemTypeToColorIndex((eD2ElementalDamageTypeDWORD)pSkillsTxt->EType);
-    D2UnitStrc* pUnitCopy;
+    ::UNIT* pUnitCopy;
     pUnitCopy = pUnitSaved;
     int32_t nSkillLvlSaved;
     nSkillLvlSaved = nSkillLevel;
@@ -1917,7 +1917,7 @@ void __fastcall DrawSkillDmgElemental(D2UnitStrc * pUnit, D2SkillStrc * pSkill, 
 
 // @sourcefile .\UI\SkillDesc.cpp
 // 1.14d mac: 000e2220
-void __fastcall DrawSkillDmgWithElem(D2UnitStrc * pUnit, D2SkillStrc * pSkill, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight) {
+void __fastcall DrawSkillDmgWithElem(::UNIT * pUnit, D2SkillStrc * pSkill, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight) {
     if (!(pSkill && pSkillsTxt)) {
       return;
     }
@@ -1955,7 +1955,7 @@ void __fastcall DrawSkillDmgWithElem(D2UnitStrc * pUnit, D2SkillStrc * pSkill, D
 
 // @sourcefile .\UI\SkillDesc.cpp
 // 1.14d mac: 000e19f6
-void __fastcall DrawSkillDmgType1(D2UnitStrc * pUnit, D2SkillStrc * pSkill, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight) {
+void __fastcall DrawSkillDmgType1(::UNIT * pUnit, D2SkillStrc * pSkill, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight) {
     uint32_t pDamCalc2;
     int32_t nSkillLevelTmp;
     if (!(pSkill && pSkillsTxt)) {
@@ -1983,7 +1983,7 @@ void __fastcall DrawSkillDmgType1(D2UnitStrc * pUnit, D2SkillStrc * pSkill, D2Sk
 
 // @sourcefile .\UI\SkillDesc.cpp
 // 1.14d mac: 000e4785
-void __fastcall DrawSkillDmgType2(D2UnitStrc * pUnit, D2SkillStrc * pSkill, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight) {
+void __fastcall DrawSkillDmgType2(::UNIT * pUnit, D2SkillStrc * pSkill, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight) {
     uint32_t pDamCalc2;
     int32_t nSkillLevelTmp;
     if (!(pSkill && pSkillsTxt)) {
@@ -2011,7 +2011,7 @@ void __fastcall DrawSkillDmgType2(D2UnitStrc * pUnit, D2SkillStrc * pSkill, D2Sk
 
 // @sourcefile .\UI\SkillDesc.cpp
 // 1.14d mac: 000e44f9
-void __fastcall DrawSkillDmgType3(D2UnitStrc * pUnit, D2SkillStrc * pSkill, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight) {
+void __fastcall DrawSkillDmgType3(::UNIT * pUnit, D2SkillStrc * pSkill, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight) {
     uint32_t pDamCalc2;
     uint32_t nMinDamage;
     int32_t nSkillLevelTmp;
@@ -2046,19 +2046,19 @@ void __fastcall DrawSkillDmgType3(D2UnitStrc * pUnit, D2SkillStrc * pSkill, D2Sk
 }
 
 // 1.14d mac: 000e1b7a
-void __fastcall DrawSkillDmgBasic(D2UnitStrc * pUnit, D2SkillStrc * pSkill, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight) {
+void __fastcall DrawSkillDmgBasic(::UNIT * pUnit, D2SkillStrc * pSkill, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight) {
     if (!(pSkill && pSkillsTxt)) {
       return;
     }
 
     uint32_t nDamage = pSkillsTxt->MinDam;
     nDamage <<= D2_SHIFT_COUNT(pSkillsTxt->HitShift - 8U);
-    nDamage += D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_kickdamage, 0);
+    nDamage += D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pUnit, STATS_ITEM_KICKDAMAGE, 0);
     sDrawDamageNumbers((int32_t)nDamage, (int32_t)nDamage, 0, nXLeft, nY, nXRight);
 }
 
 // 1.14d mac: 000e88e0
-void __fastcall CalcAuraDamageRange(D2UnitStrc * pUnit, int * pnMinDamage, int * pnMaxDamage, int32_t * pElemType, int32_t nAuraBonusPct, uint32_t dwUnused, D2SkillStrc * pSkill, uint32_t dwUnused2, D2UnitStrc * pUnit2) {
+void __fastcall CalcAuraDamageRange(::UNIT * pUnit, int * pnMinDamage, int * pnMaxDamage, int32_t * pElemType, int32_t nAuraBonusPct, uint32_t dwUnused, D2SkillStrc * pSkill, uint32_t dwUnused2, ::UNIT * pUnit2) {
     *pnMinDamage = 0;
     *pnMaxDamage = 0;
     if (!pSkill) {
@@ -2118,24 +2118,24 @@ void __fastcall CalcAuraDamageRange(D2UnitStrc * pUnit, int * pnMinDamage, int *
     int nStatBonus = 0;
     int nAttrBonus = D2Common::ITEMS::Items::GetItemsTxtStrBonus(pUnit2);
     if (nAttrBonus) {
-      nStatBonus = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_strength, 0) * nAttrBonus / 100;
+      nStatBonus = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_STRENGTH, 0) * nAttrBonus / 100;
     }
     nAttrBonus = D2Common::ITEMS::Items::GetItemsTxtDexBonus(pUnit2);
     if (nAttrBonus) {
-      nStatBonus += D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_dexterity, 0) * nAttrBonus / 100;
+      nStatBonus += D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_DEXTERITY, 0) * nAttrBonus / 100;
     }
-    *pnMinDamage = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_item_throw_mindamage, 0);
-    *pnMaxDamage = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_item_throw_maxdamage, 0);
-    nStatBonus += D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_damagepercent, 0);
-    int nMinPercent = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_item_mindamage_percent, 0);
-    int nMaxPercent = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_item_maxdamage_percent, 0);
+    *pnMinDamage = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_ITEM_THROW_MINDAMAGE, 0);
+    *pnMaxDamage = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_ITEM_THROW_MAXDAMAGE, 0);
+    nStatBonus += D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_DAMAGEPERCENT, 0);
+    int nMinPercent = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_ITEM_MINDAMAGE_PERCENT, 0);
+    int nMaxPercent = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_ITEM_MAXDAMAGE_PERCENT, 0);
     if (nStatBonus <= -90) {
       nStatBonus = -90;
     }
     *pnMinDamage += *pnMinDamage * (nMinPercent + nStatBonus) / 100;
     *pnMaxDamage += *pnMaxDamage * (nMaxPercent + nStatBonus) / 100;
     int nSkillBonus = nAuraBonusPct;
-    if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_throwingmastery)) {
+    if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_THROWINGMASTERY)) {
       nSkillBonus += D2Common::Skills::GetItemBonusDamage(pUnit, pUnit2, pSkill, 1);
     }
     *pnMinDamage += D2Common::DATATBLS::DataTbls::D2ApplyPercent(*pnMinDamage, nSkillBonus, 100);
@@ -2155,7 +2155,7 @@ void __fastcall CalcAuraDamageRange(D2UnitStrc * pUnit, int * pnMinDamage, int *
 }
 
 // 1.14d mac: 000e4909
-void __fastcall DrawSkillDmgAura(D2UnitStrc * pUnit, D2SkillStrc * pSkill, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight) {
+void __fastcall DrawSkillDmgAura(::UNIT * pUnit, D2SkillStrc * pSkill, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight) {
     int nDmgPercentMax;
     int32_t nMinDamage2;
     BOOL eConcState;
@@ -2173,12 +2173,12 @@ void __fastcall DrawSkillDmgAura(D2UnitStrc * pUnit, D2SkillStrc * pSkill, D2Ski
       return;
     }
 
-    D2UnitStrc* pWeaponUnit = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pUnit->pInventory);
+    ::UNIT* pWeaponUnit = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pUnit->pInventory);
     if (!pWeaponUnit) {
       return;
     }
 
-    D2UnitStrc* nMinDamage = pWeaponUnit;
+    ::UNIT* nMinDamage = pWeaponUnit;
     int32_t nBonusApplied = D2Common::ITEMS::Items::GetTxtItemTypesThrowable(pWeaponUnit);
     if (!nBonusApplied) {
       return;
@@ -2186,22 +2186,22 @@ void __fastcall DrawSkillDmgAura(D2UnitStrc * pUnit, D2SkillStrc * pSkill, D2Ski
 
     int sStrBonus = D2Common::ITEMS::Items::GetItemsTxtStrBonus(pWeaponUnit);
     if (sStrBonus) {
-      nDmgBonus = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_strength, 0);
+      nDmgBonus = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_STRENGTH, 0);
       nDmgBonus = nDmgBonus * sStrBonus / 100;
     }
 
     sStrBonus = D2Common::ITEMS::Items::GetItemsTxtDexBonus(nMinDamage);
     if (sStrBonus) {
-      int nDex = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_dexterity, 0);
+      int nDex = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_DEXTERITY, 0);
       nDmgBonus += nDex * sStrBonus / 100;
     }
 
-    nMinDamage2 = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_item_throw_mindamage, 0);
-    int32_t nMaxDamage = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_item_throw_maxdamage, 0);
-    int nDmgPercentMin = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_damagepercent, 0);
+    nMinDamage2 = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_ITEM_THROW_MINDAMAGE, 0);
+    int32_t nMaxDamage = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_ITEM_THROW_MAXDAMAGE, 0);
+    int nDmgPercentMin = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_DAMAGEPERCENT, 0);
     nDmgBonus += nDmgPercentMin;
-    nDmgPercentMin = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_item_mindamage_percent, 0);
-    nDmgPercentMax = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_item_maxdamage_percent, 0);
+    nDmgPercentMin = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_ITEM_MINDAMAGE_PERCENT, 0);
+    nDmgPercentMax = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_ITEM_MAXDAMAGE_PERCENT, 0);
     if (nDmgBonus <= -0x5a) {
       nDmgBonus = -0x5a;
     }
@@ -2209,7 +2209,7 @@ void __fastcall DrawSkillDmgAura(D2UnitStrc * pUnit, D2SkillStrc * pSkill, D2Ski
     nMinDamage2 += (nDmgPercentMin + nDmgBonus) * nMinDamage2 / 100;
     nMaxDamage += (nDmgPercentMax + nDmgBonus) * nMaxDamage / 100;
     nBonusApplied = 0;
-    eConcState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_throwingmastery);
+    eConcState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_THROWINGMASTERY);
     if (eConcState) {
       nBonusApplied = D2Common::Skills::GetItemBonusDamage(pUnit, nMinDamage, pSkill, 1);
     }
@@ -2230,7 +2230,7 @@ void __fastcall DrawSkillDmgAura(D2UnitStrc * pUnit, D2SkillStrc * pSkill, D2Ski
 }
 
 // 1.14d mac: 000e1bee
-void __fastcall DrawSkillDmgAuraElem(D2UnitStrc * pUnit, D2SkillStrc * pSkill, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight) {
+void __fastcall DrawSkillDmgAuraElem(::UNIT * pUnit, D2SkillStrc * pSkill, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight) {
     int aDamage[2];
     if (!pSkill || !pSkillsTxt) {
       return;
@@ -2246,7 +2246,7 @@ void __fastcall DrawSkillDmgAuraElem(D2UnitStrc * pUnit, D2SkillStrc * pSkill, D
 }
 
 // 1.14d mac: 000e1cdb
-void __fastcall DrawSkillDmgDualWield(D2UnitStrc * pUnit, D2SkillStrc * pSkill, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight) {
+void __fastcall DrawSkillDmgDualWield(::UNIT * pUnit, D2SkillStrc * pSkill, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight) {
     if (!(pSkill && pSkillsTxt)) {
       return;
     }
@@ -2254,7 +2254,7 @@ void __fastcall DrawSkillDmgDualWield(D2UnitStrc * pUnit, D2SkillStrc * pSkill, 
     int nMinDamage = 0;
     int nMaxDamage = 0;
     int32_t nSkillsTxt = 0x0;
-    D2UnitStrc* pPrimaryWeapon = sGetPrimaryWeapon(pUnit);
+    ::UNIT* pPrimaryWeapon = sGetPrimaryWeapon(pUnit);
     if (!pPrimaryWeapon) {
       return;
     }
@@ -2265,7 +2265,7 @@ void __fastcall DrawSkillDmgDualWield(D2UnitStrc * pUnit, D2SkillStrc * pSkill, 
 }
 
 // 1.14d mac: 000e4d66
-void __fastcall DrawSkillDmgComplex(D2UnitStrc * pUnit, D2SkillStrc * pSkill, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight) {
+void __fastcall DrawSkillDmgComplex(::UNIT * pUnit, D2SkillStrc * pSkill, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight) {
     uint16_t wszPhysDmgW[32];
     uint16_t wszElemDmgW[32];
     if (!pSkill) {
@@ -2303,7 +2303,7 @@ void __fastcall DrawSkillDmgComplex(D2UnitStrc * pUnit, D2SkillStrc * pSkill, D2
 }
 
 // 1.14d mac: 000e1d8f
-void __fastcall DrawSkillDmgElem2H(D2UnitStrc * pUnit, D2SkillStrc * pSkill, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight) {
+void __fastcall DrawSkillDmgElem2H(::UNIT * pUnit, D2SkillStrc * pSkill, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight) {
     if (!pSkill) {
       return;
     }
@@ -2329,7 +2329,7 @@ void __fastcall DrawSkillDmgElem2H(D2UnitStrc * pUnit, D2SkillStrc * pSkill, D2S
 }
 
 // 1.14d mac: 000e521d
-void __fastcall DrawSkillDmgElem2H2(D2UnitStrc * pUnit, D2SkillStrc * pSkill, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight) {
+void __fastcall DrawSkillDmgElem2H2(::UNIT * pUnit, D2SkillStrc * pSkill, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight) {
     if (!pSkill || !pSkillsTxt) {
       return;
     }
@@ -2351,7 +2351,7 @@ void __fastcall DrawSkillDmgElem2H2(D2UnitStrc * pUnit, D2SkillStrc * pSkill, D2
 }
 
 // 1.14d mac: 000e502b
-void __fastcall DrawSkillDmgRanged(D2UnitStrc * pUnit, D2SkillStrc * pSkill, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight) {
+void __fastcall DrawSkillDmgRanged(::UNIT * pUnit, D2SkillStrc * pSkill, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight) {
     uint16_t wszPhysDmgW[32];
     uint16_t wszElemDmgW[32];
     if (!pSkill) {
@@ -2393,14 +2393,14 @@ void __fastcall DrawSkillDmgRanged(D2UnitStrc * pUnit, D2SkillStrc * pSkill, D2S
 }
 
 // 1.14d mac: 000e34df
-void __fastcall DrawSkillDmgSimple(D2UnitStrc * pUnit, D2SkillStrc * pSkill, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight) {
+void __fastcall DrawSkillDmgSimple(::UNIT * pUnit, D2SkillStrc * pSkill, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight) {
     int32_t nSkillCalc = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[0], (int)pSkillsTxt->skill, nSkillLevel);
     sDrawSkillDmgPhysical(pUnit, pSkill, pSkillsTxt, nSkillLevel, (pfnSkillDescWeaponDmgCalc)CalcAuraDamageRange, nSkillCalc, 0, nXLeft, nY, nXRight, 1);
 }
 
 // @sourcefile .\UI\SkillDesc.cpp
 // 1.14d mac: 000e2564
-void __fastcall DrawSkillDmgPoisonRange(D2UnitStrc * pUnit, D2SkillStrc * pSkill, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight) {
+void __fastcall DrawSkillDmgPoisonRange(::UNIT * pUnit, D2SkillStrc * pSkill, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight) {
     if (!(pSkill && pSkillsTxt)) {
       return;
     }
@@ -2428,7 +2428,7 @@ void __fastcall DrawSkillDmgPoisonRange(D2UnitStrc * pUnit, D2SkillStrc * pSkill
 }
 
 // 1.14d mac: 000e2768
-void __fastcall DrawSkillDmgBow(D2UnitStrc * pUnit, D2SkillStrc * pSkill, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight) {
+void __fastcall DrawSkillDmgBow(::UNIT * pUnit, D2SkillStrc * pSkill, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight) {
     if (!pSkill) {
       return;
     }
@@ -2449,12 +2449,12 @@ void __fastcall DrawSkillDmgBow(D2UnitStrc * pUnit, D2SkillStrc * pSkill, D2Skil
 }
 
 // 1.14d mac: 000e28b4
-void __fastcall DrawSkillDmgThrow(D2UnitStrc * pUnit, D2SkillStrc * pSkill, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight) {
+void __fastcall DrawSkillDmgThrow(::UNIT * pUnit, D2SkillStrc * pSkill, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight) {
     if (!(pSkill && pSkillsTxt)) {
       return;
     }
 
-    D2UnitStrc* pShield;
+    ::UNIT* pShield;
     if (!D2Common::INVENTORY::Inventory::GetEquippedShield(pUnit->pInventory, &pShield)) {
       return;
     }
@@ -2462,28 +2462,28 @@ void __fastcall DrawSkillDmgThrow(D2UnitStrc * pUnit, D2SkillStrc * pSkill, D2Sk
     D2ItemsTxt* pShieldTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(!pShield ? -1 : UnitGetClass(pShield));
     int nMaxDamage = pShieldTxt->nMaxDam;
     int nMinDamage = pShieldTxt->nMinDam;
-    D2SkillStrc* pHolyShield = D2Common::Skills::GetSkillByIdAndOwner(pUnit, SKILL_HolyShield, -1);
-    if (pHolyShield && D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_holyshield)) {
+    D2SkillStrc* pHolyShield = D2Common::Skills::GetSkillByIdAndOwner(pUnit, SKILL_HOLYSHIELD, -1);
+    if (pHolyShield && D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_HOLYSHIELD)) {
       int nHolyShieldLevel = D2Common::Skills::GetSkillLevel(pUnit, pHolyShield, 1);
-      nMinDamage += D2Common::Skills::CalcMinDamage(pUnit, SKILL_HolyShield, nHolyShieldLevel, 1) >> 8;
-      nMaxDamage += D2Common::Skills::CalcMaxDamage(pUnit, SKILL_HolyShield, nHolyShieldLevel, 1) >> 8;
+      nMinDamage += D2Common::Skills::CalcMinDamage(pUnit, SKILL_HOLYSHIELD, nHolyShieldLevel, 1) >> 8;
+      nMaxDamage += D2Common::Skills::CalcMaxDamage(pUnit, SKILL_HOLYSHIELD, nHolyShieldLevel, 1) >> 8;
     }
 
     int nColor = 0;
     int nDamageBonus = D2Common::Skills::MissileGetBoltSpeed((int)pSkillsTxt->skill, nSkillLevel);
     int nStatBonus = D2Common::ITEMS::Items::GetItemsTxtStrBonus(pShield);
     if (nStatBonus) {
-      nDamageBonus += D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_strength, 0) * nStatBonus / 100;
+      nDamageBonus += D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_STRENGTH, 0) * nStatBonus / 100;
     }
 
     nStatBonus = D2Common::ITEMS::Items::GetItemsTxtDexBonus(pShield);
     if (nStatBonus) {
-      nDamageBonus += D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_dexterity, 0) * nStatBonus / 100;
+      nDamageBonus += D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_DEXTERITY, 0) * nStatBonus / 100;
     }
 
-    nDamageBonus += D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_damagepercent, 0);
-    int nMinDamagePercent = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_item_mindamage_percent, 0);
-    int nMaxDamagePercent = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_item_maxdamage_percent, 0);
+    nDamageBonus += D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_DAMAGEPERCENT, 0);
+    int nMinDamagePercent = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_ITEM_MINDAMAGE_PERCENT, 0);
+    int nMaxDamagePercent = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_ITEM_MAXDAMAGE_PERCENT, 0);
     if (D2Common::DATATBLS::ItemStats::StatesHasDamBlueFlagState(pUnit)) {
       nColor = 3;
     }
@@ -2498,7 +2498,7 @@ void __fastcall DrawSkillDmgThrow(D2UnitStrc * pUnit, D2SkillStrc * pSkill, D2Sk
 }
 
 // 1.14d mac: 000e2b6b
-void __fastcall DrawSkillDmgKick(D2UnitStrc * pUnit, D2SkillStrc * pSkill, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight) {
+void __fastcall DrawSkillDmgKick(::UNIT * pUnit, D2SkillStrc * pSkill, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight) {
     int nWeaponMin;
     int nWeaponMax;
     if (!pSkill) {
@@ -2514,15 +2514,15 @@ void __fastcall DrawSkillDmgKick(D2UnitStrc * pUnit, D2SkillStrc * pSkill, D2Ski
     sDrawElemDamageWithRange(pUnit, &nMinDamage, &nMaxDamage, (int32_t*)&nColor, pSkill, nullptr, (uint32_t)pSkillsTxt->SrcDam);
     if (D2Common::Units::GetWeaponBySkill(pUnit, 1)) {
       if (D2Common::INVENTORY::Inventory::GetWeaponHandedness(pUnit, pUnit->pInventory) == 2) {
-        nWeaponMin = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_secondary_mindamage, 0);
-        nWeaponMax = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_secondary_maxdamage, 0);
+        nWeaponMin = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_SECONDARY_MINDAMAGE, 0);
+        nWeaponMax = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_SECONDARY_MAXDAMAGE, 0);
       } else {
-        nWeaponMin = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_mindamage, 0);
-        nWeaponMax = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_maxdamage, 0);
+        nWeaponMin = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_MINDAMAGE, 0);
+        nWeaponMax = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_MAXDAMAGE, 0);
       }
     } else {
-      nWeaponMin = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_mindamage, 0);
-      nWeaponMax = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_maxdamage, 0);
+      nWeaponMin = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_MINDAMAGE, 0);
+      nWeaponMax = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_MAXDAMAGE, 0);
     }
     if (nWeaponMin <= 1) {
       nWeaponMin = 1;
@@ -2537,7 +2537,7 @@ void __fastcall DrawSkillDmgKick(D2UnitStrc * pUnit, D2SkillStrc * pSkill, D2Ski
     eD2Skills eSkill = (eD2Skills)(int)pSkillsTxt->skill;
     int nPercent = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[0], eSkill, nSkillLevel);
     if (nPercent) {
-      int nMastery = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_passive_fire_mastery, 0);
+      int nMastery = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_PASSIVE_FIRE_MASTERY, 0);
       if (nMastery) {
         nPercent += D2Common::DATATBLS::DataTbls::D2ApplyPercent(nPercent, nMastery, 100);
       }
@@ -2546,7 +2546,7 @@ void __fastcall DrawSkillDmgKick(D2UnitStrc * pUnit, D2SkillStrc * pSkill, D2Ski
     nMaxDamage += D2Common::DATATBLS::DataTbls::D2ApplyPercent(nWeaponMax, nPercent, 100);
     nPercent = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[1], eSkill, nSkillLevel);
     if (nPercent) {
-      int nMastery = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_passive_cold_mastery, 0);
+      int nMastery = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_PASSIVE_COLD_MASTERY, 0);
       if (nMastery) {
         nPercent += D2Common::DATATBLS::DataTbls::D2ApplyPercent(nPercent, nMastery, 100);
       }
@@ -2555,7 +2555,7 @@ void __fastcall DrawSkillDmgKick(D2UnitStrc * pUnit, D2SkillStrc * pSkill, D2Ski
     nMaxDamage += D2Common::DATATBLS::DataTbls::D2ApplyPercent(nWeaponMax, nPercent, 100);
     nPercent = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[2], eSkill, nSkillLevel);
     if (nPercent) {
-      int nMastery = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_passive_ltng_mastery, 0);
+      int nMastery = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_PASSIVE_LTNG_MASTERY, 0);
       if (nMastery) {
         nPercent += D2Common::DATATBLS::DataTbls::D2ApplyPercent(nPercent, nMastery, 100);
       }
@@ -2570,7 +2570,7 @@ void __fastcall DrawSkillDmgKick(D2UnitStrc * pUnit, D2SkillStrc * pSkill, D2Ski
 }
 
 // 1.14d mac: 000e336c
-void __fastcall DrawSkillDmgFist(D2UnitStrc * pUnit, D2SkillStrc * pSkill, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight) {
+void __fastcall DrawSkillDmgFist(::UNIT * pUnit, D2SkillStrc * pSkill, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight) {
     if (!(pSkill && pSkillsTxt)) {
       return;
     }
@@ -2589,7 +2589,7 @@ void __fastcall DrawSkillDmgFist(D2UnitStrc * pUnit, D2SkillStrc * pSkill, D2Ski
       int nMaxDmg = 0;
       int nColor = 0;
       sCalcSkillElemDamage(pUnit, &nMinDmg, &nMaxDmg, &nColor, pSkillsTxt, nSkillLevel);
-      int nBonus = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_damagepercent, 0);
+      int nBonus = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_DAMAGEPERCENT, 0);
       if (nBonus <= -0x5a) {
         nBonus = -0x5a;
       }
@@ -2602,7 +2602,7 @@ void __fastcall DrawSkillDmgFist(D2UnitStrc * pUnit, D2SkillStrc * pSkill, D2Ski
 
 // @sourcefile .\UI\SkillDesc.cpp
 // 1.14d mac: 000e3566
-void __fastcall DrawSkillDmgTrap(D2UnitStrc * pUnit, D2SkillStrc * pSkill, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight) {
+void __fastcall DrawSkillDmgTrap(::UNIT * pUnit, D2SkillStrc * pSkill, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight) {
     int nTrapDmgBonus;
     if (!(pSkill && pSkillsTxt)) {
       return;
@@ -2613,7 +2613,7 @@ void __fastcall DrawSkillDmgTrap(D2UnitStrc * pUnit, D2SkillStrc * pSkill, D2Ski
     int32_t nElemType = 0;
     sCalcWeaponDamageRange(&nMinDmgAccum, &nSkillsTxt, &nElemType, 0, pSkill, 0, nullptr, 0, pUnit, 0);
     eD2Skills eSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\UI\\SkillDesc.cpp", 0xd40);
-    D2SkillsTxt* pSkillsTxt2 = (int)eSkillId >= 0 && (int)eSkillId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId : nullptr;
+    D2SkillsTxt* pSkillsTxt2 = (int)eSkillId >= 0 && (int)eSkillId < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId : nullptr;
     if (!pSkillsTxt2) {
       nTrapDmgBonus = 0;
     } else {
@@ -2627,7 +2627,7 @@ void __fastcall DrawSkillDmgTrap(D2UnitStrc * pUnit, D2SkillStrc * pSkill, D2Ski
 }
 
 // 1.14d mac: 000e36a6
-void __fastcall DrawSkillDmgConversion(D2UnitStrc * pUnit, D2SkillStrc * pSkill, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight) {
+void __fastcall DrawSkillDmgConversion(::UNIT * pUnit, D2SkillStrc * pSkill, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight) {
     if (!pSkill || !pSkillsTxt) {
       return;
     }
@@ -2657,15 +2657,15 @@ void __fastcall DrawSkillDmgConversion(D2UnitStrc * pUnit, D2SkillStrc * pSkill,
 }
 
 // 1.14d mac: 000e3b0b
-void __fastcall DrawSkillDmgSummon(D2UnitStrc * pUnit, D2SkillStrc * pSkill, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight) {
-    D2UnitStrc* pPrimaryWeapon;
+void __fastcall DrawSkillDmgSummon(::UNIT * pUnit, D2SkillStrc * pSkill, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight) {
+    ::UNIT* pPrimaryWeapon;
     uint32_t uIsWeapon;
     BOOL bWeaponEnabled;
-    D2UnitStrc* pWeaponOwner;
+    ::UNIT* pWeaponOwner;
     int nMaxDmgSaved;
     int nMinDmgBonusSaved;
     D2InventoryStrc* pInvSaved;
-    D2UnitStrc* pUnit2;
+    ::UNIT* pUnit2;
     if (!pSkill) {
       return;
     }
@@ -2700,17 +2700,17 @@ void __fastcall DrawSkillDmgSummon(D2UnitStrc * pUnit, D2SkillStrc * pSkill, D2S
       pUnit2 = 0;
       if (pPrimaryWeapon) {
         eBodyLoc = D2Common::ITEMS::Items::GetBodyLocation(pPrimaryWeapon);
-        pUnit2 = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInvSaved, eBodyLoc == BODYLOC_R_ARM ? 5 : 4);
+        pUnit2 = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInvSaved, eBodyLoc == INVBODYLOC_RARM ? 5 : 4);
       }
 
-      uIsWeapon = D2Common::ITEMS::Items::ITEMSIsA(pPrimaryWeapon, ITEMTYPE_Weapon);
+      uIsWeapon = D2Common::ITEMS::Items::ITEMSIsA(pPrimaryWeapon, ITEMTYPE_WEAPON_TYPE);
       if (!uIsWeapon || (bWeaponEnabled = D2Common::ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pPrimaryWeapon) , !bWeaponEnabled) || (pWeaponOwner = D2Common::Stats::StatsEx::SeverItemGetOwner(pPrimaryWeapon, nullptr) , !pWeaponOwner)) {
         pPrimaryWeapon = 0;
       } else {
         D2Common::Stats::StatsEx::SetItemStatActive(pUnit, pPrimaryWeapon, 0);
       }
       if (pUnit2 && pUnit2 != pPrimaryWeapon) {
-        uIsWeapon = D2Common::ITEMS::Items::ITEMSIsA(pUnit2, ITEMTYPE_Weapon);
+        uIsWeapon = D2Common::ITEMS::Items::ITEMSIsA(pUnit2, ITEMTYPE_WEAPON_TYPE);
         if (uIsWeapon) {
           bWeaponEnabled = D2Common::ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pUnit2);
           if (bWeaponEnabled) {
@@ -2732,7 +2732,7 @@ void __fastcall DrawSkillDmgSummon(D2UnitStrc * pUnit, D2SkillStrc * pSkill, D2S
 }
 
 // 1.14d mac: 000e41e4
-void __fastcall DrawSkillDmgProgressive(D2UnitStrc * pUnit, D2SkillStrc * pSkill, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight) {
+void __fastcall DrawSkillDmgProgressive(::UNIT * pUnit, D2SkillStrc * pSkill, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight) {
     uint16_t wszPhysDmgW[32];
     uint16_t wszElemDmgW[32];
     if (!pSkill) {
@@ -2776,7 +2776,7 @@ void __fastcall DrawSkillDmgProgressive(D2UnitStrc * pUnit, D2SkillStrc * pSkill
 }
 
 // 1.14d mac: 000e448c
-void __fastcall DrawSkillDmgProgElem(D2UnitStrc * pUnit, D2SkillStrc * pSkill, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight) {
+void __fastcall DrawSkillDmgProgElem(::UNIT * pUnit, D2SkillStrc * pSkill, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight) {
     if (!(pSkill && pSkillsTxt)) {
       return;
     }
@@ -2791,7 +2791,7 @@ void __fastcall DrawSkillDmgProgElem(D2UnitStrc * pUnit, D2SkillStrc * pSkill, D
 
 static void __stdcall sDescLineDAppendDuration(uint16_t * wszText, int32_t nMonStatsId, int32_t nLifePercent, int32_t nLifeBonus) {
     D2MonStatsInitStrc sMonStats;
-    D2MonStatsTxt* pMonStatsTxt = nMonStatsId >= 0 && nMonStatsId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonStatsId : nullptr;
+    D2MonStatsTxt* pMonStatsTxt = nMonStatsId >= 0 && nMonStatsId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + nMonStatsId : nullptr;
     if (!pMonStatsTxt) {
       return;
     }
@@ -2836,16 +2836,16 @@ static inline BOOL __stdcall sDamgeTypeToText(uint16_t * wszText, int32_t nMinDa
     }
 
     D2Lang::toUnicode(wszNumBuf, szFormattedA, _countof(wszNumBuf));
-    uint16_t* pLocalStr = D2Lang::StrTable::strtable::GetLocaleString(wDmgTypeStringId);
+    uint16_t* pLocalStr = D2Lang::StrTable::strtable::StrGetStringByIndex(wDmgTypeStringId);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pLocalStr);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, wszNumBuf);
-    pLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
+    pLocalStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pLocalStr);
     return TRUE;
 }
 
 // 1.14d mac: 000e0b48
-static BOOL __stdcall sDescLineAAppendDamageType(D2UnitStrc * pUnit, int32_t nSkillId, int32_t nSkillLevel, uint16_t * wszText, D2SkillsTxt * pSkillsTxt, uint16_t wDmgTypeLocaleId) {
+static BOOL __stdcall sDescLineAAppendDamageType(::UNIT * pUnit, int32_t nSkillId, int32_t nSkillLevel, uint16_t * wszText, D2SkillsTxt * pSkillsTxt, uint16_t wDmgTypeLocaleId) {
     int32_t nMinDmg = D2Common::Skills::MinDamage(pUnit, nSkillId, nSkillLevel, 1);
     int32_t nMaxDmg = D2Common::Skills::MaxDamage(pUnit, nSkillId, nSkillLevel, 1);
     if (!nMinDmg && !nMaxDmg) {
@@ -2855,7 +2855,7 @@ static BOOL __stdcall sDescLineAAppendDamageType(D2UnitStrc * pUnit, int32_t nSk
     return sDamgeTypeToText(wszText, nMinDmg >> 8, wDmgTypeLocaleId, nMaxDmg >> 8, (uint32_t)pSkillsTxt->EType);
 }
 
-static BOOL __stdcall sDescLineMissileDamage(D2UnitStrc * pUnit, uint16_t * wszText, uint16_t wDmgTypeLocaleId, int32_t nMissileId, int32_t nLevel) {
+static BOOL __stdcall sDescLineMissileDamage(::UNIT * pUnit, uint16_t * wszText, uint16_t wDmgTypeLocaleId, int32_t nMissileId, int32_t nLevel) {
     int32_t nMinElemDmg = D2Common::Units::Missile::GetMinElemDamage(nullptr, pUnit, nMissileId, nLevel) >> 8;
     int32_t nMaxElemDmg = D2Common::Units::Missile::GetMaxElemDamage(nullptr, pUnit, nMissileId, nLevel) >> 8;
     if (!nMinElemDmg && !nMaxElemDmg) {
@@ -2867,7 +2867,7 @@ static BOOL __stdcall sDescLineMissileDamage(D2UnitStrc * pUnit, uint16_t * wszT
 }
 
 // 1.14d mac: 000e08a8
-static BOOL __stdcall sDescLineElemDamage(D2UnitStrc * pUnit, uint16_t * wszText, int32_t eSkill, int32_t nFlatBonus, int32_t nSkillLevel, uint32_t nPercentBonus) {
+static BOOL __stdcall sDescLineElemDamage(::UNIT * pUnit, uint16_t * wszText, int32_t eSkill, int32_t nFlatBonus, int32_t nSkillLevel, uint32_t nPercentBonus) {
     uint16_t wszNumBuf[32];
     for (int iFill = 0; iFill < (int)_countof(wszNumBuf); iFill++) {
       wszNumBuf[iFill] = L'\0';
@@ -2891,14 +2891,14 @@ static BOOL __stdcall sDescLineElemDamage(D2UnitStrc * pUnit, uint16_t * wszText
     }
 
     D2Lang::toUnicode(wszNumBuf, szFormattedA, _countof(wszNumBuf));
-    D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0x10a0));
+    D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::StrGetStringByIndex(0x10a0));
     D2Lang::Unicode::UNISYS::toUnicode(wszText, wszNumBuf);
-    D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
+    D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e));
     return 1;
 }
 
 // 1.14d mac: 000e0860
-static BOOL sDescLineAppendToHit(uint16_t * wszText, D2UnitStrc * pUnit, int32_t eSkill, int32_t nSkillLevel) {
+static BOOL sDescLineAppendToHit(uint16_t * wszText, ::UNIT * pUnit, int32_t eSkill, int32_t nSkillLevel) {
     uint32_t nToHitResult = D2Common::Skills::CalcToHit(pUnit, eSkill, nSkillLevel);
     if (!nToHitResult) {
       return 0;
@@ -2929,19 +2929,19 @@ static int __stdcall sFormatMissileDamage(uint16_t wDmgTypeStringId, uint16_t * 
     wsprintfA(szFormattedA, "%d-%d", nMinDamage, nMaxDamage);
     append_damage_line:
     D2Lang::toUnicode(wszNumBuf, szFormattedA, _countof(wszNumBuf));
-    uint16_t* pLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0x10e2);
+    uint16_t* pLocalStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0x10e2);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pLocalStr);
-    pLocalStr = D2Lang::StrTable::strtable::GetLocaleString(wDmgTypeStringId);
+    pLocalStr = D2Lang::StrTable::strtable::StrGetStringByIndex(wDmgTypeStringId);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pLocalStr);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, wszNumBuf);
-    pLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0x10be);
+    pLocalStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0x10be);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pLocalStr);
-    pLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
+    pLocalStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pLocalStr);
     return 1;
 }
 
-static void __stdcall sDescLineMissileDamage2(D2UnitStrc * pOwner, uint16_t * wszText, D2SkillsTxt * pSkillsTxt, int32_t nMissileId, int32_t nLevel) {
+static void __stdcall sDescLineMissileDamage2(::UNIT * pOwner, uint16_t * wszText, D2SkillsTxt * pSkillsTxt, int32_t nMissileId, int32_t nLevel) {
     uint8_t byElemType;
     uint16_t wElemLocaleId;
     int32_t nMinDmgRaw;
@@ -2985,13 +2985,13 @@ static void __stdcall sDescLineMissileDamage2(D2UnitStrc * pOwner, uint16_t * ws
 }
 
 // codegen-chosen: parameter order unit, text, skill, level; each bound scaled as it is read
-static int __stdcall sDescLine1BAppendDamage(D2UnitStrc * pUnit, int32_t eSkillId, int32_t nSkillLevel, uint16_t * wszText) {
+static int __stdcall sDescLine1BAppendDamage(::UNIT * pUnit, int32_t eSkillId, int32_t nSkillLevel, uint16_t * wszText) {
     const int32_t nMinDmgScaled = D2Common::Skills::MinDamage(pUnit, eSkillId, nSkillLevel, 1) * 0x4b >> 8;
     const int32_t nMaxDmgScaled = D2Common::Skills::MaxDamage(pUnit, eSkillId, nSkillLevel, 1) * 0x4b >> 8;
     return sFormatMissileDamage(0x10a1, wszText, nMinDmgScaled, nMaxDmgScaled);
 }
 
-static void __stdcall sDescLine1ASkillDamage(D2UnitStrc * pUnit, int32_t eSkillId, int32_t nSkillLevel, uint16_t * wszText, D2SkillsTxt * pSkillsTxt) {
+static void __stdcall sDescLine1ASkillDamage(::UNIT * pUnit, int32_t eSkillId, int32_t nSkillLevel, uint16_t * wszText, D2SkillsTxt * pSkillsTxt) {
     uint16_t wDmgTypeStringId;
     int32_t nMinDmgRaw = D2Common::Skills::MinDamage(pUnit, eSkillId, nSkillLevel, 1);
     int32_t nMaxDmgRaw = D2Common::Skills::MaxDamage(pUnit, eSkillId, nSkillLevel, 1);
@@ -3036,25 +3036,25 @@ static BOOL __stdcall sDescLine3FSignedPctRange(uint16_t * wszText, uint16_t wLa
 
       sFormatIntValue(wszValueStr, bPrefixSign, nValue);
       if (wLabelStringId != 0x1506) {
-        pLocalStr = D2Lang::StrTable::strtable::GetLocaleString(wLabelStringId);
+        pLocalStr = D2Lang::StrTable::strtable::StrGetStringByIndex(wLabelStringId);
         D2Lang::Unicode::UNISYS::toUnicode(wszText, pLocalStr);
-        pLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9d);
+        pLocalStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9d);
         D2Lang::Unicode::UNISYS::toUnicode(wszText, pLocalStr);
-        pLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
+        pLocalStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9b);
         D2Lang::Unicode::UNISYS::toUnicode(wszText, pLocalStr);
       }
 
       D2Lang::Unicode::UNISYS::toUnicode(wszText, wszValueStr);
       if (bAppendPercent) {
-        pLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xfa1);
+        pLocalStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0xfa1);
         D2Lang::Unicode::UNISYS::toUnicode(wszText, pLocalStr);
       }
 
-      pLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
+      pLocalStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9b);
       D2Lang::Unicode::UNISYS::toUnicode(wszText, pLocalStr);
-      pLocalStr = D2Lang::StrTable::strtable::GetLocaleString(wStatStringId);
+      pLocalStr = D2Lang::StrTable::strtable::StrGetStringByIndex(wStatStringId);
       D2Lang::Unicode::UNISYS::toUnicode(wszText, pLocalStr);
-      pLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
+      pLocalStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e);
       D2Lang::Unicode::UNISYS::toUnicode(wszText, pLocalStr);
       uResult = 1;
     }
@@ -3076,23 +3076,23 @@ static int __stdcall sDescLine2ADecimalRange(uint16_t * wszText, uint16_t wLabel
     }
 
     sFormatDecimalValue(wszValueText, bPrefixSign, nCalcA, nValueMax);
-    uint16_t* pLocalStr = D2Lang::StrTable::strtable::GetLocaleString(wLabelStringId);
+    uint16_t* pLocalStr = D2Lang::StrTable::strtable::StrGetStringByIndex(wLabelStringId);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pLocalStr);
-    pLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9d);
+    pLocalStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9d);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pLocalStr);
-    pLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
+    pLocalStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9b);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pLocalStr);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, wszValueText);
     if (bAppendPercent) {
-      pLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xfa1);
+      pLocalStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0xfa1);
       D2Lang::Unicode::UNISYS::toUnicode(wszText, pLocalStr);
     }
 
-    pLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
+    pLocalStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9b);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pLocalStr);
-    pLocalStr = D2Lang::StrTable::strtable::GetLocaleString(wSuffixStringId);
+    pLocalStr = D2Lang::StrTable::strtable::StrGetStringByIndex(wSuffixStringId);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pLocalStr);
-    pLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
+    pLocalStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pLocalStr);
     return 1;
 }
@@ -3103,24 +3103,24 @@ static BOOL __stdcall sDescLineDecimalLabel(uint16_t * wszText, uint16_t wLabelS
     if (wLabelStringId != 0x1506 && nCalcA && nSecondValue > 0) {
       uint16_t* pLocalStr;
       Fog::File::CONTAINER_InitializeBuffer(wszNumBuf, 2, 0x20, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
-      pLocalStr = D2Lang::StrTable::strtable::GetLocaleString(wLabelStringId);
+      pLocalStr = D2Lang::StrTable::strtable::StrGetStringByIndex(wLabelStringId);
       D2Lang::Unicode::UNISYS::toUnicode(wszText, pLocalStr);
-      pLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9d);
+      pLocalStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9d);
       D2Lang::Unicode::UNISYS::toUnicode(wszText, pLocalStr);
-      pLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
+      pLocalStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9b);
       D2Lang::Unicode::UNISYS::toUnicode(wszText, pLocalStr);
       sFormatIntValue(wszNumBuf, bPrefixSign, nCalcA);
       D2Lang::Unicode::UNISYS::toUnicode(wszText, wszNumBuf);
-      pLocalStr = D2Lang::StrTable::strtable::GetLocaleString(4000);
+      pLocalStr = D2Lang::StrTable::strtable::StrGetStringByIndex(4000);
       D2Lang::Unicode::UNISYS::toUnicode(wszText, pLocalStr);
       wsprintfA(szNumBuf, "%d", nSecondValue);
       D2Lang::toUnicode(wszNumBuf, szNumBuf, _countof(wszNumBuf));
       D2Lang::Unicode::UNISYS::toUnicode(wszText, wszNumBuf);
-      pLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
+      pLocalStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9b);
       D2Lang::Unicode::UNISYS::toUnicode(wszText, pLocalStr);
-      pLocalStr = D2Lang::StrTable::strtable::GetLocaleString(wSuffixStringId);
+      pLocalStr = D2Lang::StrTable::strtable::StrGetStringByIndex(wSuffixStringId);
       D2Lang::Unicode::UNISYS::toUnicode(wszText, pLocalStr);
-      pLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
+      pLocalStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e);
       D2Lang::Unicode::UNISYS::toUnicode(wszText, pLocalStr);
       return 1;
     }
@@ -3131,15 +3131,15 @@ static BOOL __stdcall sDescLineDecimalLabel(uint16_t * wszText, uint16_t wLabelS
 static BOOL sDescLineAppendStrings(uint16_t * wszText, uint16_t wDescTextA, uint16_t wDescTextB) {
     if (wDescTextA != 0x1506 && wDescTextB != 0x1506) {
       uint16_t* pLocalStr;
-      pLocalStr = D2Lang::StrTable::strtable::GetLocaleString(wDescTextA);
+      pLocalStr = D2Lang::StrTable::strtable::StrGetStringByIndex(wDescTextA);
       D2Lang::Unicode::UNISYS::toUnicode(wszText, pLocalStr);
-      pLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9d);
+      pLocalStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9d);
       D2Lang::Unicode::UNISYS::toUnicode(wszText, pLocalStr);
-      pLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
+      pLocalStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9b);
       D2Lang::Unicode::UNISYS::toUnicode(wszText, pLocalStr);
-      pLocalStr = D2Lang::StrTable::strtable::GetLocaleString(wDescTextB);
+      pLocalStr = D2Lang::StrTable::strtable::StrGetStringByIndex(wDescTextB);
       D2Lang::Unicode::UNISYS::toUnicode(wszText, pLocalStr);
-      pLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
+      pLocalStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e);
       D2Lang::Unicode::UNISYS::toUnicode(wszText, pLocalStr);
       return 1;
     }
@@ -3163,23 +3163,23 @@ static int __stdcall sDescLineDecimalLabel2(uint16_t * wszText, uint16_t wLabelS
     }
 
     sFormatIntValue(wszValueText, bPrefixSign, nCalcA);
-    uint16_t* pLocalStr = D2Lang::StrTable::strtable::GetLocaleString(wLabelStringId);
+    uint16_t* pLocalStr = D2Lang::StrTable::strtable::StrGetStringByIndex(wLabelStringId);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pLocalStr);
-    pLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9d);
+    pLocalStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9d);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pLocalStr);
-    pLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
+    pLocalStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9b);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pLocalStr);
-    pLocalStr = D2Lang::StrTable::strtable::GetLocaleString(wValuePrefixStringId);
+    pLocalStr = D2Lang::StrTable::strtable::StrGetStringByIndex(wValuePrefixStringId);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pLocalStr);
-    pLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
+    pLocalStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9b);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pLocalStr);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, wszValueText);
     if (bAppendPercent) {
-      pLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xfa1);
+      pLocalStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0xfa1);
       D2Lang::Unicode::UNISYS::toUnicode(wszText, pLocalStr);
     }
 
-    pLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
+    pLocalStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pLocalStr);
     return 1;
 }
@@ -3193,9 +3193,9 @@ static int __stdcall sDescLineCalcByIndex(uint16_t * wszText, int pSkillDescShor
         wszFormattedW[i] = 0;
       }
 
-      D2Lang::Unicode::UNISYS::sprintf(0x100, wszFormattedW, D2Lang::StrTable::strtable::GetLocaleString(wFormatStringId), pSkillDescShort);
+      D2Lang::Unicode::UNISYS::sprintf(0x100, wszFormattedW, D2Lang::StrTable::strtable::StrGetStringByIndex(wFormatStringId), pSkillDescShort);
       D2Lang::Unicode::UNISYS::toUnicode(wszText, wszFormattedW);
-      pLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
+      pLocalStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e);
       D2Lang::Unicode::UNISYS::toUnicode(wszText, pLocalStr);
       nInitLoop = 1;
     }
@@ -3203,9 +3203,9 @@ static int __stdcall sDescLineCalcByIndex(uint16_t * wszText, int pSkillDescShor
     return nInitLoop;
 }
 
-static BOOL __stdcall sDescLineSkillElemCalc(D2UnitStrc * pUnit, uint16_t * pOutText, eD2Skills eSkill, int32_t nCalcInputA, D2SkillsTxt * pSkillsTxt) {
+static BOOL __stdcall sDescLineSkillElemCalc(::UNIT * pUnit, uint16_t * pOutText, eD2Skills eSkill, int32_t nCalcInputA, D2SkillsTxt * pSkillsTxt) {
     int nMonStatsId = (int)pSkillsTxt->summon;
-    D2MonStatsTxt* pMonStatsTxt = nMonStatsId >= 0 && nMonStatsId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonStatsId : nullptr;
+    D2MonStatsTxt* pMonStatsTxt = nMonStatsId >= 0 && nMonStatsId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + nMonStatsId : nullptr;
     if (!pMonStatsTxt) {
       return 0;
     }
@@ -3242,7 +3242,7 @@ static BOOL __stdcall sDescLineSkillElemCalc(D2UnitStrc * pUnit, uint16_t * pOut
 
 BOOL __stdcall DescLineFormatMonster(uint16_t * wszText, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nMaxDmgBonus) {
     int nMonStatsId = (int)pSkillsTxt->summon;
-    D2MonStatsTxt* pMonStatsTxt = nMonStatsId >= 0 && nMonStatsId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonStatsId : nullptr;
+    D2MonStatsTxt* pMonStatsTxt = nMonStatsId >= 0 && nMonStatsId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + nMonStatsId : nullptr;
     if (!pMonStatsTxt) {
       return 0;
     }
@@ -3250,7 +3250,7 @@ BOOL __stdcall DescLineFormatMonster(uint16_t * wszText, D2SkillsTxt * pSkillsTx
     D2MonStatsInitStrc sMonStats;
     int nDifficulty = GAME::Game::GetDificulity();
     memset(&sMonStats, 0, sizeof(sMonStats));
-    int nMonsterId = D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize <= 0x124 ? -1 : 0x124;
+    int nMonsterId = D2Common::ITEMS::Items::sgptDataTable->nMonsterStats <= 0x124 ? -1 : 0x124;
     D2Common::DATATBLS::MonsterTbls::CalcLevelScaledStats(nMonsterId, GAME::Game::GetLadderOrGameType(), nDifficulty, pMonStatsTxt->aLevel[nDifficulty], 8, &sMonStats);
     int nMin = sMonStats.nA1MinD + nSkillLevel;
     int nMax = sMonStats.nA1MaxD + nMaxDmgBonus;
@@ -3271,19 +3271,19 @@ static inline int32_t SKILLDESC_GetPassivePct(D2SkillsTxt * pSkillsTxt, int32_t 
 static int sDescLine2DSkillPassive(int32_t nSkillId, int32_t nSkillLevel, uint16_t * wszText) {
     if (nSkillLevel > 1) {
       const int nLevel = nSkillLevel - 1;
-      D2SkillsTxt* pSkillsTxt = nSkillId >= 0 && nSkillId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
+      D2SkillsTxt* pSkillsTxt = nSkillId >= 0 && nSkillId < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
 
       sFormatValuePercentage(wszText, 0x10d5, SKILLDESC_GetPassivePct(pSkillsTxt, nLevel), 0);
-      D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0x110d));
-      D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
+      D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::StrGetStringByIndex(0x110d));
+      D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e));
     }
 
     return 1;
 }
 
-static BOOL __stdcall DescLineSkillSynergies(D2UnitStrc * pUnit, uint16_t * wszText, eD2Skills eSkill, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel) {
+static BOOL __stdcall DescLineSkillSynergies(::UNIT * pUnit, uint16_t * wszText, eD2Skills eSkill, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel) {
     int nMonStatsId = pSkillsTxt->summon;
-    D2MonStatsTxt* pMonStatsTxt = nMonStatsId >= 0 && nMonStatsId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonStatsId : nullptr;
+    D2MonStatsTxt* pMonStatsTxt = nMonStatsId >= 0 && nMonStatsId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + nMonStatsId : nullptr;
     if (!pMonStatsTxt) {
       return 0;
     }
@@ -3336,14 +3336,14 @@ void __stdcall DescLineBonusList(int nChargedSkill, uint16_t wLabelStringId) {
       wszBonusText[nInitLoop] = L'\0';
     }
 
-    D2Lang::Unicode::UNISYS::sprintf(100, wszBonusText, D2Lang::StrTable::strtable::GetLocaleString(0x1058), nChargedSkill);
-    D2Lang::Unicode::UNISYS::toUnicode(wszBonusText, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
-    D2Lang::Unicode::UNISYS::toUnicode(wszBonusText, D2Lang::StrTable::strtable::GetLocaleString(wLabelStringId));
+    D2Lang::Unicode::UNISYS::sprintf(100, wszBonusText, D2Lang::StrTable::strtable::StrGetStringByIndex(0x1058), nChargedSkill);
+    D2Lang::Unicode::UNISYS::toUnicode(wszBonusText, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e));
+    D2Lang::Unicode::UNISYS::toUnicode(wszBonusText, D2Lang::StrTable::strtable::StrGetStringByIndex(wLabelStringId));
     D2Win::Src::D2WinFont::TextTooltipSetAttributes(wszBonusText, ui::ScreenSizeX - 0x80, Inv::ScreenSizeY - 0x34, 0, 1);
 }
 
 // 1.14d mac: 000e5f51
-int __stdcall HasAnyClassSkill(D2UnitStrc * pUnit) {
+int __stdcall HasAnyClassSkill(::UNIT * pUnit) {
     // Static local variables (originally global data)
     static uint32_t gnCachedClassSkillResult; D2_STATIC_GUARD_BSS(gnCachedClassSkillResult, "D2Client::UI::SkillDesc::HasAnyClassSkill::gnCachedClassSkillResult");
 
@@ -3351,7 +3351,7 @@ int __stdcall HasAnyClassSkill(D2UnitStrc * pUnit) {
       return 1;
     }
 
-    for (int nSkillId = 0; nSkillId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount; nSkillId++) {
+    for (int nSkillId = 0; nSkillId < D2Common::ITEMS::Items::sgptDataTable->nNumSkills; nSkillId++) {
       D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLineInline((eD2Skills)nSkillId);
       if (pSkillTxt && pSkillTxt->charclass == (char)D2Common::Units::GetClassId(pUnit)) {
         D2SkillStrc* pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, (eD2Skills)nSkillId, -1);
@@ -3366,7 +3366,7 @@ int __stdcall HasAnyClassSkill(D2UnitStrc * pUnit) {
 }
 
 // The unit has the skill only through bonuses: a level with them and none of its own.
-static BOOL IsSkillGrantedOnly(D2UnitStrc * pUnit, eD2Skills eSkill) {
+static BOOL IsSkillGrantedOnly(::UNIT * pUnit, eD2Skills eSkill) {
     D2SkillStrc* pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, eSkill, -1);
     if (pSkill && D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1) && !D2Common::Skills::GetSkillLevel(pUnit, pSkill, 0)) {
       return TRUE;
@@ -3385,7 +3385,7 @@ struct SkillDescWideChar {
 // Draws skill tooltip info panel with 3 sections: skill name, damage description (via gSkillDamageDescFuncTable dispatch), and attack rating text (via gpSkillDescAttackFuncTable dispatch). Layout positions from int32_t_ARRAY_ARRAY_0072d840. Validates descdam/descatt indices (<144/<72) and checks CanUseSkill result (0/1/6/8) to enable/disable sections.
 // @sourcefile .\UI\SkillDesc.cpp
 // 1.14d mac: 000e6927
-void __fastcall DrawSkillInfo(D2UnitStrc * pPlayerUnit, D2SkillStrc * pActiveSkill, int32_t nLayoutIndex) {
+void __fastcall DrawSkillInfo(::UNIT * pPlayerUnit, D2SkillStrc * pActiveSkill, int32_t nLayoutIndex) {
     D2SkillsTxt* pSkillsTxt = D2Common::Skills::GetSkillsTxt(pActiveSkill);
     if (!pSkillsTxt) {
       return;
@@ -3400,7 +3400,7 @@ void __fastcall DrawSkillInfo(D2UnitStrc * pPlayerUnit, D2SkillStrc * pActiveSki
     D2Win::Src::D2WinFont::SetAndReturnLastFont(6);
     SkillDescWideChar aSkillName[32];
     uint16_t* wszSkillName = &aSkillName[0].wChar;
-    D2Lang::Unicode::UNISYS::strcpy(wszSkillName, D2Lang::StrTable::strtable::GetLocaleString(sGetAltSkillDescription(eSkillId)));
+    D2Lang::Unicode::UNISYS::strcpy(wszSkillName, D2Lang::StrTable::strtable::StrGetStringByIndex(sGetAltSkillDescription(eSkillId)));
     ui::TranslateWideCharacterLookup(wszSkillName);
     int nIndex = nLayoutIndex;
     ui::DrawTextCentered(gaSkillDescLayoutPositions[nIndex].nLeft + Inv::gnPanelOffsetX, Inv::ScreenSizeY + Inv::gnPanelOffsetY + gaSkillDescLayoutPositions[nIndex].nY - 480, gaSkillDescLayoutPositions[nIndex].nRight + Inv::gnPanelOffsetX, wszSkillName, 0);
@@ -3423,7 +3423,7 @@ void __fastcall DrawSkillInfo(D2UnitStrc * pPlayerUnit, D2SkillStrc * pActiveSki
     }
     ++nIndex;
     if (bShowDamage) {
-      ui::DrawTextCentered(gaSkillDescLayoutPositions[nIndex].nLeft + Inv::gnPanelOffsetX, Inv::ScreenSizeY + Inv::gnPanelOffsetY + gaSkillDescLayoutPositions[nIndex].nY - 480, gaSkillDescLayoutPositions[nIndex].nRight + Inv::gnPanelOffsetX, D2Lang::StrTable::strtable::GetLocaleString(0xfdd), 0);
+      ui::DrawTextCentered(gaSkillDescLayoutPositions[nIndex].nLeft + Inv::gnPanelOffsetX, Inv::ScreenSizeY + Inv::gnPanelOffsetY + gaSkillDescLayoutPositions[nIndex].nY - 480, gaSkillDescLayoutPositions[nIndex].nRight + Inv::gnPanelOffsetX, D2Lang::StrTable::strtable::StrGetStringByIndex(0xfdd), 0);
     }
     ++nIndex;
     if (bShowDamage) {
@@ -3444,9 +3444,9 @@ void __fastcall DrawSkillInfo(D2UnitStrc * pPlayerUnit, D2SkillStrc * pActiveSki
     if (nMinDamageValue || nMaxDamageValue) {
       D2Win::Src::D2WinFont::SetAndReturnLastFont(6);
       if (eSkillId) {
-        D2Lang::Unicode::UNISYS::sprintf(200, wszFormattedText, D2Lang::StrTable::strtable::GetLocaleString(0xfdf), wszSkillName);
+        D2Lang::Unicode::UNISYS::sprintf(200, wszFormattedText, D2Lang::StrTable::strtable::StrGetStringByIndex(0xfdf), wszSkillName);
       } else {
-        D2Lang::Unicode::UNISYS::sprintf(200, wszFormattedText, D2Lang::StrTable::strtable::GetLocaleString(0xfe1), wszSkillName);
+        D2Lang::Unicode::UNISYS::sprintf(200, wszFormattedText, D2Lang::StrTable::strtable::StrGetStringByIndex(0xfe1), wszSkillName);
       }
       wszFormattedText[199] = L'\0';
       uint16_t* pwszNextLine;
@@ -3475,7 +3475,7 @@ void __fastcall DrawSkillInfo(D2UnitStrc * pPlayerUnit, D2SkillStrc * pActiveSki
 }
 
 // 1.14d mac: 000e7117
-void __fastcall DrawStatDamage(D2UnitStrc * pUnit) {
+void __fastcall DrawStatDamage(::UNIT * pUnit) {
     // Static local variables (originally global data)
     static uint8_t gbSkillDescDamageFontAdjusted; D2_STATIC_GUARD_BSS(gbSkillDescDamageFontAdjusted, "D2Client::UI::SkillDesc::DrawStatDamage::gbSkillDescDamageFontAdjusted");
 
@@ -3503,7 +3503,7 @@ void __fastcall DrawStatDamage(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 000e719a
-BOOL __fastcall GetSkillBonusText(D2UnitStrc * pUnit, int32_t bLeftSkill) {
+BOOL __fastcall GetSkillBonusText(::UNIT * pUnit, int32_t bLeftSkill) {
     // Frame slots -24..-4 are ONE object: &nMaxColorOut is passed out and the callee reaches the rest by byte offset.
     // Separate locals let the compiler reorder them, so the run is one struct.
     struct __frame0_t {
@@ -3571,16 +3571,16 @@ static uint32_t __stdcall sFormatValueWithSign(uint16_t * wszText, uint16_t wStr
     }
 
     append_value_line:
-    pLocalStr = D2Lang::StrTable::strtable::GetLocaleString(wStrId);
+    pLocalStr = D2Lang::StrTable::strtable::StrGetStringByIndex(wStrId);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pLocalStr);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, wszValueStr);
     if (nWholePart != 1 || (wStringId = 0x10ab , nFraction != 0)) {
       wStringId = 0x10ac;
     }
 
-    pLocalStr = D2Lang::StrTable::strtable::GetLocaleString(wStringId);
+    pLocalStr = D2Lang::StrTable::strtable::StrGetStringByIndex(wStringId);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pLocalStr);
-    pLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
+    pLocalStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pLocalStr);
     return 1;
 }
@@ -3591,7 +3591,7 @@ static uint32_t FormatValueWithPlusSign(int32_t nValue, uint16_t wStrId, uint16_
 
 // Register params: nSkillLevel (EAX), nSkillId (ECX), pUnitStrc (EDX). Writes the signed synergy bonus line for cold/poison skills.
 // 1.14d mac: 000e0bcb
-static uint32_t __fastcall sDescLineBSignedFormat(uint16_t * wszText, D2SkillsTxt * pSkillsTxt, D2UnitStrc * pUnitStrc, int32_t nSkillId, int32_t nSkillLevel) {
+static uint32_t __fastcall sDescLineBSignedFormat(uint16_t * wszText, D2SkillsTxt * pSkillsTxt, ::UNIT * pUnitStrc, int32_t nSkillId, int32_t nSkillLevel) {
     int32_t nSynergy = D2Common::Skills::GetElementalLength(pUnitStrc, nSkillId, nSkillLevel, 0);
     if (nSynergy) {
       int32_t nStrIndex;
@@ -3611,7 +3611,7 @@ static uint32_t __fastcall sDescLineBSignedFormat(uint16_t * wszText, D2SkillsTx
     return 0;
 }
 
-static int __stdcall sDescLineEPerLevelBonus(D2UnitStrc * pUnit, uint16_t * wszText, D2SkillsTxt * pSkillsTxt, int32_t nSkillId, int32_t nSkillLevel) {
+static int __stdcall sDescLineEPerLevelBonus(::UNIT * pUnit, uint16_t * wszText, D2SkillsTxt * pSkillsTxt, int32_t nSkillId, int32_t nSkillLevel) {
     int32_t nLength = D2Common::Skills::GetElementalLength(pUnit, nSkillId, nSkillLevel, 0);
     int32_t nMinDamage = D2Common::Skills::MinDamage(pUnit, nSkillId, nSkillLevel, 1);
     int32_t nMaxDamage = D2Common::Skills::MaxDamage(pUnit, nSkillId, nSkillLevel, 1);
@@ -3623,7 +3623,7 @@ static int __stdcall sDescLineEPerLevelBonus(D2UnitStrc * pUnit, uint16_t * wszT
 }
 
 // Returns TRUE on both paths (004ede44 LEA EAX,[EBX+1] with EBX=0; 004ede87 MOV EAX,1); its one caller ProcessDescLine discards it.
-static BOOL __stdcall sDescLineDamageMinMax(uint16_t * wszText, int32_t nSkillId, D2SkillsTxt * pSkillsTxt, D2UnitStrc * pUnit, int32_t nSkillLevel) {
+static BOOL __stdcall sDescLineDamageMinMax(uint16_t * wszText, int32_t nSkillId, D2SkillsTxt * pSkillsTxt, ::UNIT * pUnit, int32_t nSkillLevel) {
     if (GAME::Game::CheckExpansion()) {
       sDescLineBSignedFormat(wszText, pSkillsTxt, pUnit, nSkillId, nSkillLevel);
       sDescLineAAppendDamageType(pUnit, nSkillId, nSkillLevel, wszText, pSkillsTxt, 0);
@@ -3641,7 +3641,7 @@ static BOOL __stdcall sDescLineDamageMinMax(uint16_t * wszText, int32_t nSkillId
 }
 
 // 1.14d mac: 000dd6ae
-BOOL __fastcall ProcessDescLine(D2UnitStrc * pUnit, uint16_t * pwszOutput, D2SkillsTxt * pSkillsTxt, eD2Skills eSkill, int32_t nSkillLevel, int32_t nCalcIndex, int32_t nDescLineIndex, int nColor) {
+BOOL __fastcall ProcessDescLine(::UNIT * pUnit, uint16_t * pwszOutput, D2SkillsTxt * pSkillsTxt, eD2Skills eSkill, int32_t nSkillLevel, int32_t nCalcIndex, int32_t nDescLineIndex, int nColor) {
     int nCalcA;
     int nCalcB;
     int nTextB;
@@ -3690,43 +3690,43 @@ BOOL __fastcall ProcessDescLine(D2UnitStrc * pUnit, uint16_t * pwszOutput, D2Ski
         break;
       case 8:
         if ((uint16_t)nTextA != 0x1506) {
-          D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(nTextA));
+          D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::StrGetStringByIndex(nTextA));
         }
         if ((uint16_t)nTextB != 0x1506) {
-          D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(nTextB));
+          D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::StrGetStringByIndex(nTextB));
         }
         sDescLineAppendToHit(pwszOutput, pUnit, eSkill, nSkillLevel);
         break;
       case 9:
         if ((uint16_t)nTextA != 0x1506) {
-          D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(nTextA));
+          D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::StrGetStringByIndex(nTextA));
         }
         if ((uint16_t)nTextB != 0x1506) {
-          D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(nTextB));
+          D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::StrGetStringByIndex(nTextB));
         }
         sDescLineElemDamage(pUnit, pwszOutput, eSkill, nCalcB, nSkillLevel, nCalcA);
         break;
       case 10:
         if ((uint16_t)nTextA != 0x1506) {
-          D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(nTextA));
+          D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::StrGetStringByIndex(nTextA));
         }
         if ((uint16_t)nTextB != 0x1506) {
-          D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(nTextB));
+          D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::StrGetStringByIndex(nTextB));
         }
         sDescLineAAppendDamageType(pUnit, eSkill, nSkillLevel, pwszOutput, pSkillsTxt, 0);
         break;
       case 11:
         if ((uint16_t)nTextA != 0x1506) {
-          D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(nTextA));
+          D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::StrGetStringByIndex(nTextA));
         }
         if ((uint16_t)nTextB != 0x1506) {
-          D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(nTextB));
+          D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::StrGetStringByIndex(nTextB));
         }
         sDescLineBSignedFormat(pwszOutput, pSkillsTxt, pUnit, eSkill, nSkillLevel);
         break;
       case 12:
         if ((uint16_t)nTextB != 0x1506) {
-          D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(nTextB));
+          D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::StrGetStringByIndex(nTextB));
         }
         sFormatValueWithSign(pwszOutput, nTextA, nCalcA, 0);
         break;
@@ -3735,32 +3735,32 @@ BOOL __fastcall ProcessDescLine(D2UnitStrc * pUnit, uint16_t * pwszOutput, D2Ski
         break;
       case 14:
         if ((uint16_t)nTextA != 0x1506) {
-          D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(nTextA));
+          D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::StrGetStringByIndex(nTextA));
         }
         if ((uint16_t)nTextB != 0x1506) {
-          D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(nTextB));
+          D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::StrGetStringByIndex(nTextB));
         }
         sDescLineEPerLevelBonus(pUnit, pwszOutput, pSkillsTxt, eSkill, nSkillLevel);
         break;
       case 15:
-        D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(nTextA));
-        D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(0xf9d));
-        D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
-        D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(nTextB));
-        D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
+        D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::StrGetStringByIndex(nTextA));
+        D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9d));
+        D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9b));
+        D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::StrGetStringByIndex(nTextB));
+        D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e));
         break;
       case 16:
         sFormatRangeWithStrings(pwszOutput, 0x10b0, nCalcA, nCalcB);
         break;
       case 17:
         if ((uint16_t)nTextB != 0x1506) {
-          D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(nTextB));
+          D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::StrGetStringByIndex(nTextB));
         }
         sFormatMinMaxRange(nTextA, 0x10be, pwszOutput, 0, nCalcA, nCalcB);
         break;
       case 18:
         Fog::File::CONTAINER_InitializeBuffer(wszLine, 2, 0x100, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
-        D2Lang::Unicode::UNISYS::strcpy(wszLine, D2Lang::StrTable::strtable::GetLocaleString(nTextA));
+        D2Lang::Unicode::UNISYS::strcpy(wszLine, D2Lang::StrTable::strtable::StrGetStringByIndex(nTextA));
         {
           // codegen-chosen: the level read through a block-scoped copy in this case
           const int nLevel = nCalcA;
@@ -3770,13 +3770,13 @@ BOOL __fastcall ProcessDescLine(D2UnitStrc * pUnit, uint16_t * pwszOutput, D2Ski
         }
 
         D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, wszLine);
-        D2Lang::Unicode::UNISYS::strcpy(wszLine, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
+        D2Lang::Unicode::UNISYS::strcpy(wszLine, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e));
         ui::AppendAsWideChar(wszLine, nColor);
         D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, wszLine);
         break;
       case 19:
         if ((uint16_t)nTextB != 0x1506) {
-          D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(nTextB));
+          D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::StrGetStringByIndex(nTextB));
         }
         sFormatDecimalSigned(pwszOutput, nTextA, nCalcA);
         break;
@@ -3801,15 +3801,15 @@ BOOL __fastcall ProcessDescLine(D2UnitStrc * pUnit, uint16_t * pwszOutput, D2Ski
         break;
       case 24:
         if ((uint16_t)nTextB != 0x1506) {
-          D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(nTextB));
+          D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::StrGetStringByIndex(nTextB));
         }
         sDescLineAAppendDamageType(pUnit, eSkill, nSkillLevel, pwszOutput, pSkillsTxt, nTextA);
         break;
       case 25:
         Fog::File::CONTAINER_InitializeBuffer(wszLine, 2, 0x100, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
-        D2Lang::Unicode::UNISYS::strcpy(wszLine, D2Lang::StrTable::strtable::GetLocaleString(nTextA));
+        D2Lang::Unicode::UNISYS::strcpy(wszLine, D2Lang::StrTable::strtable::StrGetStringByIndex(nTextA));
         if ((uint16_t)nTextB != 0x1506) {
-          D2Lang::Unicode::UNISYS::toUnicode(wszLine, D2Lang::StrTable::strtable::GetLocaleString(nTextB));
+          D2Lang::Unicode::UNISYS::toUnicode(wszLine, D2Lang::StrTable::strtable::StrGetStringByIndex(nTextB));
         }
         {
           // codegen-chosen: the level read through a block-scoped copy in this case
@@ -3820,25 +3820,25 @@ BOOL __fastcall ProcessDescLine(D2UnitStrc * pUnit, uint16_t * pwszOutput, D2Ski
         }
 
         D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, wszLine);
-        D2Lang::Unicode::UNISYS::strcpy(wszLine, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
+        D2Lang::Unicode::UNISYS::strcpy(wszLine, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e));
         ui::AppendAsWideChar(wszLine, nColor);
         D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, wszLine);
         break;
       case 26:
         if ((uint16_t)nTextA != 0x1506) {
-          D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(nTextA));
+          D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::StrGetStringByIndex(nTextA));
         }
         if ((uint16_t)nTextB != 0x1506) {
-          D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(nTextB));
+          D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::StrGetStringByIndex(nTextB));
         }
         sDescLine1ASkillDamage(pUnit, eSkill, nSkillLevel, pwszOutput, pSkillsTxt);
         break;
       case 27:
         if ((uint16_t)nTextA != 0x1506) {
-          D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(nTextA));
+          D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::StrGetStringByIndex(nTextA));
         }
         if ((uint16_t)nTextB != 0x1506) {
-          D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(nTextB));
+          D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::StrGetStringByIndex(nTextB));
         }
         sDescLine1BAppendDamage(pUnit, eSkill, nSkillLevel, pwszOutput);
         break;
@@ -3885,28 +3885,28 @@ BOOL __fastcall ProcessDescLine(D2UnitStrc * pUnit, uint16_t * pwszOutput, D2Ski
         break;
       }
       case 32:
-        D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(nTextA));
+        D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::StrGetStringByIndex(nTextA));
         sFormatSignedRangeOrValue(pwszOutput, nTextB, 0x10b3, 1, nCalcA);
         break;
       case 33:
         if (nSkillLevel > 1) {
-          D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(nTextA));
-          D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(nTextB));
-          D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
+          D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::StrGetStringByIndex(nTextA));
+          D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::StrGetStringByIndex(nTextB));
+          D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e));
         }
         break;
       case 34:
         DescLineSkillSynergies(pUnit, pwszOutput, eSkill, pSkillsTxt, nSkillLevel);
         break;
       case 35:
-        D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(nTextA));
-        D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(0xf9d));
-        D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
+        D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::StrGetStringByIndex(nTextA));
+        D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9d));
+        D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9b));
         Fog::File::CONTAINER_InitializeBuffer(wszNumber, 2, 0x20, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
         wsprintfA(szNumber, "%d-%d", nCalcA, nCalcB);
         D2Lang::toUnicode(wszNumber, szNumber, _countof(wszNumber));
         D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, wszNumber);
-        D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
+        D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e));
         break;
       case 36:
         sFormatTwoValuesSigned(pwszOutput, nCalcA, nTextA, nTextB, 0);
@@ -3926,13 +3926,13 @@ BOOL __fastcall ProcessDescLine(D2UnitStrc * pUnit, uint16_t * pwszOutput, D2Ski
         }
 
         Fog::File::CONTAINER_InitializeBuffer(wszLine, 2, 0x100, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
-        D2Lang::Unicode::UNISYS::sprintf(0x100, wszLine, D2Lang::StrTable::strtable::GetLocaleString(nTextA), D2Lang::StrTable::strtable::GetLocaleString(nTextB));
+        D2Lang::Unicode::UNISYS::sprintf(0x100, wszLine, D2Lang::StrTable::strtable::StrGetStringByIndex(nTextA), D2Lang::StrTable::strtable::StrGetStringByIndex(nTextB));
         if (nCalcA > 0) {
           ui::AppendAsWideChar(wszLine, nCalcA);
         }
 
         D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, wszLine);
-        D2Lang::Unicode::UNISYS::strcpy(wszLine, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
+        D2Lang::Unicode::UNISYS::strcpy(wszLine, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e));
         ui::AppendAsWideChar(wszLine, nColor);
         D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, wszLine);
         break;
@@ -3960,13 +3960,13 @@ BOOL __fastcall ProcessDescLine(D2UnitStrc * pUnit, uint16_t * pwszOutput, D2Ski
         }
 
         Fog::File::CONTAINER_InitializeBuffer(wszLine, 2, 0x100, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
-        D2Lang::Unicode::UNISYS::sprintf(0x100, wszLine, D2Lang::StrTable::strtable::GetLocaleString(nTextA), D2Lang::StrTable::strtable::GetLocaleString(nTextB));
+        D2Lang::Unicode::UNISYS::sprintf(0x100, wszLine, D2Lang::StrTable::strtable::StrGetStringByIndex(nTextA), D2Lang::StrTable::strtable::StrGetStringByIndex(nTextB));
         if (nCalcA > 0) {
           ui::AppendAsWideChar(wszLine, nCalcA);
         }
 
         D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, wszLine);
-        D2Lang::Unicode::UNISYS::strcpy(wszLine, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
+        D2Lang::Unicode::UNISYS::strcpy(wszLine, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e));
         ui::AppendAsWideChar(wszLine, nColor);
         D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, wszLine);
         break;
@@ -4012,7 +4012,7 @@ BOOL __fastcall ProcessDescLine(D2UnitStrc * pUnit, uint16_t * pwszOutput, D2Ski
         break;
       case 59:
         if ((uint16_t)nTextB != 0x1506) {
-          D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(nTextB));
+          D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::StrGetStringByIndex(nTextB));
         }
         sDamgeTypeToText(pwszOutput, nCalcA, nTextA, nCalcB, (uint32_t)pSkillsTxt->EType);
         break;
@@ -4055,7 +4055,7 @@ BOOL __fastcall ProcessDescLine(D2UnitStrc * pUnit, uint16_t * pwszOutput, D2Ski
         sDescLineDecimalLabel2(pwszOutput, nTextA, nTextB, 0, 0, nCalcA);
         break;
       case 70:
-        D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(nTextA));
+        D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::StrGetStringByIndex(nTextA));
         sFormatSignedValue(pwszOutput, nTextB, nCalcA, 1);
         break;
       case 71:
@@ -4067,12 +4067,12 @@ BOOL __fastcall ProcessDescLine(D2UnitStrc * pUnit, uint16_t * pwszOutput, D2Ski
         }
 
         Fog::File::CONTAINER_InitializeBuffer(wszMessage, 2, 100, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
-        D2Lang::Unicode::UNISYS::sprintf(100, wszMessage, D2Lang::StrTable::strtable::GetLocaleString(nTextB), nCalcA);
-        D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(nTextA));
-        D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(0xf9d));
-        D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
+        D2Lang::Unicode::UNISYS::sprintf(100, wszMessage, D2Lang::StrTable::strtable::StrGetStringByIndex(nTextB), nCalcA);
+        D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::StrGetStringByIndex(nTextA));
+        D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9d));
+        D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9b));
         D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, wszMessage);
-        D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
+        D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e));
         break;
       case 72:
         if (!nCalcA) {
@@ -4085,13 +4085,13 @@ BOOL __fastcall ProcessDescLine(D2UnitStrc * pUnit, uint16_t * pwszOutput, D2Ski
         Fog::File::CONTAINER_InitializeBuffer(wszNumber, 2, 0x20, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
         sFormatIntValue(wszNumber, 1, nCalcA);
         D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, wszNumber);
-        D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(0xfa0));
+        D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::StrGetStringByIndex(0xfa0));
         wsprintfA(szNumber, "%d", nCalcB);
         D2Lang::toUnicode(wszNumber, szNumber, _countof(wszNumber));
         D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, wszNumber);
-        D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
-        D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(nTextA));
-        D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
+        D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9b));
+        D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::StrGetStringByIndex(nTextA));
+        D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e));
         break;
       case 73:
         if (!nCalcA) {
@@ -4105,13 +4105,13 @@ BOOL __fastcall ProcessDescLine(D2UnitStrc * pUnit, uint16_t * pwszOutput, D2Ski
         wsprintfA(szNumber, "%d", nCalcA);
         D2Lang::toUnicode(wszNumber, szNumber, _countof(wszNumber));
         D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, wszNumber);
-        D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(0xfa0));
+        D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::StrGetStringByIndex(0xfa0));
         wsprintfA(szNumber, "%d", nCalcB);
         D2Lang::toUnicode(wszNumber, szNumber, _countof(wszNumber));
         D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, wszNumber);
-        D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
-        D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(nTextA));
-        D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
+        D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9b));
+        D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::StrGetStringByIndex(nTextA));
+        D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e));
         break;
       case 74:
         if ((uint16_t)nTextA == 0x1506) {
@@ -4119,9 +4119,9 @@ BOOL __fastcall ProcessDescLine(D2UnitStrc * pUnit, uint16_t * pwszOutput, D2Ski
         }
 
         Fog::File::CONTAINER_InitializeBuffer(wszMessage, 2, 100, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
-        D2Lang::Unicode::UNISYS::sprintf(100, wszMessage, D2Lang::StrTable::strtable::GetLocaleString(nTextA), nCalcA);
+        D2Lang::Unicode::UNISYS::sprintf(100, wszMessage, D2Lang::StrTable::strtable::StrGetStringByIndex(nTextA), nCalcA);
         D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, wszMessage);
-        D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
+        D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e));
         break;
       case 75:
         if ((uint16_t)nTextA == 0x1506) {
@@ -4129,9 +4129,9 @@ BOOL __fastcall ProcessDescLine(D2UnitStrc * pUnit, uint16_t * pwszOutput, D2Ski
         }
 
         Fog::File::CONTAINER_InitializeBuffer(wszMessage, 2, 100, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
-        D2Lang::Unicode::UNISYS::sprintf(100, wszMessage, D2Lang::StrTable::strtable::GetLocaleString(nTextA), nCalcA, nCalcB);
+        D2Lang::Unicode::UNISYS::sprintf(100, wszMessage, D2Lang::StrTable::strtable::StrGetStringByIndex(nTextA), nCalcA, nCalcB);
         D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, wszMessage);
-        D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
+        D2Lang::Unicode::UNISYS::toUnicode(pwszOutput, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e));
         break;
       default:
         return 0;
@@ -4142,7 +4142,7 @@ BOOL __fastcall ProcessDescLine(D2UnitStrc * pUnit, uint16_t * pwszOutput, D2Ski
 
 // ESI is not an argument: saved at 004eef12 PUSH ESI, then set from EDX.
 // 1.14d mac: 000e5831
-void __fastcall BuildSkillTooltip(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLevel, int32_t nCalcIndex, int32_t nScreenX, int32_t nScreenY) {
+void __fastcall BuildSkillTooltip(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLevel, int32_t nCalcIndex, int32_t nScreenX, int32_t nScreenY) {
     int nTooltipHeight;
     int nTooltipWidth;
     char szNumber[32];
@@ -4150,7 +4150,7 @@ void __fastcall BuildSkillTooltip(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t 
       return;
     }
 
-    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxt) {
       return;
     }
@@ -4177,7 +4177,7 @@ void __fastcall BuildSkillTooltip(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t 
       wszNumber[i] = L'\0';
     }
 
-    D2Lang::Unicode::UNISYS::strcpy(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0x109c));
+    D2Lang::Unicode::UNISYS::strcpy(wszTooltip, D2Lang::StrTable::strtable::StrGetStringByIndex(0x109c));
     D2SkillStrc* pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, eSkill, -1);
     BOOL bAtMaxLevel;
     if (pSkill && D2Common::Skills::GetSkillLevel(pUnit, pSkill, 0) >= D2Common::Skills::GetMaxLevelForSkill(eSkill)) {
@@ -4194,7 +4194,7 @@ void __fastcall BuildSkillTooltip(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t 
     }
 
     if (bAnyLine) {
-      D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
+      D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e));
     }
 
     if (!bAtMaxLevel) {
@@ -4207,13 +4207,13 @@ void __fastcall BuildSkillTooltip(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t 
 
       if (bNextLine) {
         if (nSkillLevel) {
-          D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0x109d));
+          D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::StrGetStringByIndex(0x109d));
         } else {
-          D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0x10ad));
+          D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::StrGetStringByIndex(0x10ad));
         }
 
-        D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
-        D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
+        D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e));
+        D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e));
       }
     }
 
@@ -4228,14 +4228,14 @@ void __fastcall BuildSkillTooltip(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t 
       if (bCurrentLine) {
         wsprintfA(szNumber, "%d", nSkillLevel);
         D2Lang::toUnicode(wszNumber, szNumber, _countof(wszNumber));
-        D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0x109e));
+        D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::StrGetStringByIndex(0x109e));
         D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, wszNumber);
         if (bBonusOnly) {
-          D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0x1112));
+          D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::StrGetStringByIndex(0x1112));
         }
 
-        D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
-        D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
+        D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e));
+        D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e));
       }
     }
 
@@ -4247,34 +4247,34 @@ void __fastcall BuildSkillTooltip(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t 
     }
 
     if (bDescLine) {
-      D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
+      D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e));
     }
 
-    D2SkillsTxt* pDescSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pDescSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     int nSkillDescId;
-    D2SkillDescTxt* pSkillDescTxt = pDescSkillsTxt && (nSkillDescId = pDescSkillsTxt->skilldesc , nSkillDescId >= 0 && nSkillDescId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillDescSize) ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkillDesc + nSkillDescId : nullptr;
-    D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(!pSkillDescTxt ? 0x1506 : pSkillDescTxt->strLong));
-    D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
+    D2SkillDescTxt* pSkillDescTxt = pDescSkillsTxt && (nSkillDescId = pDescSkillsTxt->skilldesc , nSkillDescId >= 0 && nSkillDescId < D2Common::ITEMS::Items::sgptDataTable->nNumSkillDesc) ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkillDesc + nSkillDescId : nullptr;
+    D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::StrGetStringByIndex(!pSkillDescTxt ? 0x1506 : pSkillDescTxt->strLong));
+    D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e));
     uint16_t wszSkillName[1024];
     for (int i = 0; i < (int)_countof(wszSkillName); i++) {
       wszSkillName[i] = L'\0';
     }
 
-    pDescSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
-    pSkillDescTxt = pDescSkillsTxt && (nSkillDescId = pDescSkillsTxt->skilldesc , nSkillDescId >= 0 && nSkillDescId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillDescSize) ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkillDesc + nSkillDescId : nullptr;
-    D2Lang::Unicode::UNISYS::strcpy(wszSkillName, D2Lang::StrTable::strtable::GetLocaleString(!pSkillDescTxt ? 0x1506 : pSkillDescTxt->strName));
+    pDescSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    pSkillDescTxt = pDescSkillsTxt && (nSkillDescId = pDescSkillsTxt->skilldesc , nSkillDescId >= 0 && nSkillDescId < D2Common::ITEMS::Items::sgptDataTable->nNumSkillDesc) ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkillDesc + nSkillDescId : nullptr;
+    D2Lang::Unicode::UNISYS::strcpy(wszSkillName, D2Lang::StrTable::strtable::StrGetStringByIndex(!pSkillDescTxt ? 0x1506 : pSkillDescTxt->strName));
     ui::AppendAsWideChar(wszSkillName, 2);
     D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, wszSkillName);
     if (bBonusOnly) {
-      D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
-      D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
-      D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0x1113));
+      D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e));
+      D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e));
+      D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::StrGetStringByIndex(0x1113));
     }
 
     if (!HasAnyClassSkill(pUnit)) {
-      D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
-      D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
-      D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0x1114));
+      D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e));
+      D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e));
+      D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::StrGetStringByIndex(0x1114));
     }
 
     D2Win::Src::D2WinFont::TextCalcTextDimensions(wszTooltip, &nTooltipWidth, &nTooltipHeight);
@@ -4282,7 +4282,7 @@ void __fastcall BuildSkillTooltip(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t 
 }
 
 static inline D2SkillsTxt* SKILLDESC_GetSkillsTxt(eD2Skills eSkill) {
-    if ((int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
+    if ((int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills) {
       return &D2Common::ITEMS::Items::sgptDataTable->pTxtSkills[eSkill];
     }
 
@@ -4293,7 +4293,7 @@ static inline D2SkillDescTxt* SKILLDESC_GetSkillDescTxt(eD2Skills eSkill) {
     D2SkillsTxt* pSkillsTxt = SKILLDESC_GetSkillsTxt(eSkill);
     if (pSkillsTxt) {
       int nDesc = pSkillsTxt->skilldesc;
-      if (nDesc >= 0 && nDesc < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillDescSize) {
+      if (nDesc >= 0 && nDesc < D2Common::ITEMS::Items::sgptDataTable->nNumSkillDesc) {
         return &D2Common::ITEMS::Items::sgptDataTable->pTxtSkillDesc[nDesc];
       }
     }
@@ -4302,7 +4302,7 @@ static inline D2SkillDescTxt* SKILLDESC_GetSkillDescTxt(eD2Skills eSkill) {
 }
 
 static inline int SKILLDESC_GetMaxSkillLevel(eD2Skills eSkill) {
-    if ((int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
+    if ((int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills) {
       int nMaxLevel = D2Common::ITEMS::Items::sgptDataTable->pTxtSkills[eSkill].maxlvl;
       if (nMaxLevel > 0) {
         return nMaxLevel;
@@ -4313,7 +4313,7 @@ static inline int SKILLDESC_GetMaxSkillLevel(eD2Skills eSkill) {
 }
 
 // 1.14d mac: 000e601e
-void __fastcall BuildSkillTooltipNoMaxLevelCheck(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLevel, int32_t nCalcIndex, int32_t nScreenX, int32_t nScreenY) {
+void __fastcall BuildSkillTooltipNoMaxLevelCheck(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLevel, int32_t nCalcIndex, int32_t nScreenX, int32_t nScreenY) {
     BOOL bAnyLine;
     int nTooltipHeight;
     int nTooltipWidth;
@@ -4350,7 +4350,7 @@ void __fastcall BuildSkillTooltipNoMaxLevelCheck(D2UnitStrc * pUnit, eD2Skills e
       wszNumber[i] = L'\0';
     }
 
-    D2Lang::Unicode::UNISYS::strcpy(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0x109c));
+    D2Lang::Unicode::UNISYS::strcpy(wszTooltip, D2Lang::StrTable::strtable::StrGetStringByIndex(0x109c));
     bAnyLine = 0;
     for (int nLine = 16; nLine >= 10; nLine--) {
       if (ProcessDescLine(pUnit, wszTooltip, pSkillsTxt, eSkill, nSkillLevel + 1, nCalcIndex, nLine, 1)) {
@@ -4359,7 +4359,7 @@ void __fastcall BuildSkillTooltipNoMaxLevelCheck(D2UnitStrc * pUnit, eD2Skills e
     }
 
     if (bAnyLine) {
-      D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
+      D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e));
     }
 
     BOOL bCurrentLine = 0;
@@ -4371,20 +4371,20 @@ void __fastcall BuildSkillTooltipNoMaxLevelCheck(D2UnitStrc * pUnit, eD2Skills e
 
     if (bCurrentLine) {
       if (nSkillLevel <= 0) {
-        D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0x10ad));
+        D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::StrGetStringByIndex(0x10ad));
       } else {
         wsprintfA(szNumber, "%d", nSkillLevel);
         D2Lang::toUnicode(wszNumber, szNumber, _countof(wszNumber));
-        D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0x109e));
+        D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::StrGetStringByIndex(0x109e));
         D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, wszNumber);
       }
 
       if (bBonusOnly) {
-        D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0x1112));
+        D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::StrGetStringByIndex(0x1112));
       }
 
-      D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
-      D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
+      D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e));
+      D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e));
     }
 
     BOOL bNextLine = 0;
@@ -4395,12 +4395,12 @@ void __fastcall BuildSkillTooltipNoMaxLevelCheck(D2UnitStrc * pUnit, eD2Skills e
     }
 
     if (bNextLine) {
-      D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
+      D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e));
     }
 
     if (pSkill && D2Common::Skills::GetSkillLevel(pUnit, pSkill, 0) >= SKILLDESC_GetMaxSkillLevel(eSkill)) {
-      D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0x1111));
-      D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
+      D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::StrGetStringByIndex(0x1111));
+      D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e));
     } else {
       int nRequiredLevel = pSkillsTxt->reqlevel + nSkillLevel;
       uint16_t wszRequiredLevel[32];
@@ -4411,34 +4411,34 @@ void __fastcall BuildSkillTooltipNoMaxLevelCheck(D2UnitStrc * pUnit, eD2Skills e
       if (nRequiredLevel) {
         wsprintfA(szNumber, "%d", nRequiredLevel);
         D2Lang::toUnicode(wszRequiredLevel, szNumber, _countof(wszRequiredLevel));
-        D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0x105b));
+        D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::StrGetStringByIndex(0x105b));
         D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, wszRequiredLevel);
-        D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
+        D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e));
       }
     }
 
     D2SkillDescTxt* pSkillDescTxt = SKILLDESC_GetSkillDescTxt(eSkill);
-    D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(!pSkillDescTxt ? 0x1506 : pSkillDescTxt->strLong));
-    D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
+    D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::StrGetStringByIndex(!pSkillDescTxt ? 0x1506 : pSkillDescTxt->strLong));
+    D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e));
     uint16_t wszSkillName[256];
     for (int i = 0; i < (int)_countof(wszSkillName); i++) {
       wszSkillName[i] = L'\0';
     }
 
     pSkillDescTxt = SKILLDESC_GetSkillDescTxt(eSkill);
-    D2Lang::Unicode::UNISYS::strcpy(wszSkillName, D2Lang::StrTable::strtable::GetLocaleString(!pSkillDescTxt ? 0x1506 : pSkillDescTxt->strName));
+    D2Lang::Unicode::UNISYS::strcpy(wszSkillName, D2Lang::StrTable::strtable::StrGetStringByIndex(!pSkillDescTxt ? 0x1506 : pSkillDescTxt->strName));
     ui::AppendAsWideChar(wszSkillName, 2);
     D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, wszSkillName);
     if (bBonusOnly) {
-      D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
-      D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
-      D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0x1113));
+      D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e));
+      D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e));
+      D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::StrGetStringByIndex(0x1113));
     }
 
     if (!HasAnyClassSkill(pUnit)) {
-      D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
-      D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
-      D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0x1114));
+      D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e));
+      D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e));
+      D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::StrGetStringByIndex(0x1114));
     }
 
     D2Win::Src::D2WinFont::TextCalcTextDimensions(wszTooltip, &nTooltipWidth, &nTooltipHeight);
@@ -4446,7 +4446,7 @@ void __fastcall BuildSkillTooltipNoMaxLevelCheck(D2UnitStrc * pUnit, eD2Skills e
 }
 
 // 1.14d mac: 000e65d2
-void __fastcall BuildSkillShortTooltip(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLevel, int32_t nCalcIndex, int32_t nColor, int32_t nScreenX, int32_t nScreenY) {
+void __fastcall BuildSkillShortTooltip(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLevel, int32_t nCalcIndex, int32_t nColor, int32_t nScreenX, int32_t nScreenY) {
     uint16_t wszTooltipBuf[1024];
     char szLevelBuf[32];
     int nTooltipWidth;
@@ -4456,7 +4456,7 @@ void __fastcall BuildSkillShortTooltip(D2UnitStrc * pUnit, eD2Skills eSkill, int
       return;
     }
 
-    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxt) {
       return;
     }
@@ -4469,7 +4469,7 @@ void __fastcall BuildSkillShortTooltip(D2UnitStrc * pUnit, eD2Skills eSkill, int
       wszLevelBuf[i] = L'\0';
     }
 
-    uint16_t* pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(0x109c);
+    uint16_t* pWszLocale = D2Lang::StrTable::strtable::StrGetStringByIndex(0x109c);
     D2Lang::Unicode::UNISYS::strcpy(wszTooltipBuf, pWszLocale);
     BOOL bAnyDescLine = FALSE;
     for (int i = 0; i < 10; i++) {
@@ -4481,25 +4481,25 @@ void __fastcall BuildSkillShortTooltip(D2UnitStrc * pUnit, eD2Skills eSkill, int
     if (bAnyDescLine) {
       wsprintfA(szLevelBuf, "%d", nSkillLevel);
       D2Lang::toUnicode(wszLevelBuf, szLevelBuf, _countof(wszLevelBuf));
-      pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(0x109e);
+      pWszLocale = D2Lang::StrTable::strtable::StrGetStringByIndex(0x109e);
       D2Lang::Unicode::UNISYS::toUnicode(wszTooltipBuf, pWszLocale);
       D2Lang::Unicode::UNISYS::toUnicode(wszTooltipBuf, wszLevelBuf);
-      pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
+      pWszLocale = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e);
       D2Lang::Unicode::UNISYS::toUnicode(wszTooltipBuf, pWszLocale);
-      pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
-      D2Lang::Unicode::UNISYS::toUnicode(wszTooltipBuf, pWszLocale);
-    }
-
-    if (eSkill == SKILL_Attack && UnitGetType(pUnit) == UNIT_PLAYER && UnitGetClass(pUnit) == 6) {
-      pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(0x5722);
+      pWszLocale = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e);
       D2Lang::Unicode::UNISYS::toUnicode(wszTooltipBuf, pWszLocale);
     }
 
-    D2SkillsTxt* pSkillTxt = (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    if (eSkill == SKILL_ATTACK && UnitGetType(pUnit) == UNIT_PLAYER && UnitGetClass(pUnit) == 6) {
+      pWszLocale = D2Lang::StrTable::strtable::StrGetStringByIndex(0x5722);
+      D2Lang::Unicode::UNISYS::toUnicode(wszTooltipBuf, pWszLocale);
+    }
+
+    D2SkillsTxt* pSkillTxt = (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     D2SkillDescTxt* pSkillDescTxt = nullptr;
     if (pSkillTxt) {
       int nSkillDesc = pSkillTxt->skilldesc;
-      if (nSkillDesc >= 0 && nSkillDesc < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillDescSize) {
+      if (nSkillDesc >= 0 && nSkillDesc < D2Common::ITEMS::Items::sgptDataTable->nNumSkillDesc) {
         pSkillDescTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtSkillDesc + nSkillDesc;
       }
     }
@@ -4511,15 +4511,15 @@ void __fastcall BuildSkillShortTooltip(D2UnitStrc * pUnit, eD2Skills eSkill, int
       wStrId = pSkillDescTxt->strShort;
     }
 
-    pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(wStrId);
+    pWszLocale = D2Lang::StrTable::strtable::StrGetStringByIndex(wStrId);
     D2Lang::Unicode::UNISYS::toUnicode(wszTooltipBuf, pWszLocale);
-    pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
+    pWszLocale = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e);
     D2Lang::Unicode::UNISYS::toUnicode(wszTooltipBuf, pWszLocale);
-    pSkillTxt = (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    pSkillTxt = (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     pSkillDescTxt = nullptr;
     if (pSkillTxt) {
       int nSkillDesc = pSkillTxt->skilldesc;
-      if (nSkillDesc >= 0 && nSkillDesc < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillDescSize) {
+      if (nSkillDesc >= 0 && nSkillDesc < D2Common::ITEMS::Items::sgptDataTable->nNumSkillDesc) {
         pSkillDescTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtSkillDesc + nSkillDesc;
       }
     }
@@ -4530,7 +4530,7 @@ void __fastcall BuildSkillShortTooltip(D2UnitStrc * pUnit, eD2Skills eSkill, int
       wStrId = pSkillDescTxt->strName;
     }
 
-    pWszLocale = D2Lang::StrTable::strtable::GetLocaleString(wStrId);
+    pWszLocale = D2Lang::StrTable::strtable::StrGetStringByIndex(wStrId);
     D2Lang::Unicode::UNISYS::toUnicode(wszTooltipBuf, pWszLocale);
     D2Win::Src::D2WinFont::TextCalcTextDimensions(wszTooltipBuf, &nTooltipWidth, &nTooltipHeight);
     D2Win::Src::D2WinFont::TextTooltipSetAttributes(wszTooltipBuf, nScreenX, nTooltipHeight + 3 + nScreenY, nColor, 0);
@@ -4545,8 +4545,8 @@ static void * keep_004e6e80 = (0 ? (ApplyAiCurseDivisor(*(int *)0), (void *)0) :
 static void * keep_004e75b0 = (0 ? (sFormatDamageRangeWithCalc(*(int32_t *)0, *(int32_t *)0, *(int32_t *)0, *(uint16_t * *)0), (void *)0) : (void *)0);
 static void * keep_004e7900 = (0 ? (AppendStringLine(*(uint16_t *)0, *(uint16_t * *)0), (void *)0) : (void *)0);
 static void * keep_004e83b0 = (0 ? (AppendLongDescription(*(eD2Skills *)0, *(uint16_t * *)0), (void *)0) : (void *)0);
-static void * keep_004e94e0 = (0 ? (sCalcDualWieldDmg(*(D2SkillStrc * *)0, *(int32_t * *)0, *(D2UnitStrc * *)0, *(int32_t * *)0, *(int32_t * *)0, *(int32_t * *)0, *(int32_t *)0), (void *)0) : (void *)0);
-static void * keep_004ed530 = (0 ? (IsSkillGrantedOnly(*(D2UnitStrc * *)0, *(eD2Skills *)0), (void *)0) : (void *)0);
+static void * keep_004e94e0 = (0 ? (sCalcDualWieldDmg(*(D2SkillStrc * *)0, *(int32_t * *)0, *(::UNIT * *)0, *(int32_t * *)0, *(int32_t * *)0, *(int32_t * *)0, *(int32_t *)0), (void *)0) : (void *)0);
+static void * keep_004ed530 = (0 ? (IsSkillGrantedOnly(*(::UNIT * *)0, *(eD2Skills *)0), (void *)0) : (void *)0);
 static void * keep_004edc30 = (0 ? (FormatValueWithPlusSign(*(int32_t *)0, *(uint16_t *)0, *(uint16_t * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Client::UI::SkillDesc

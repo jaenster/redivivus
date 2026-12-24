@@ -18,7 +18,7 @@ constexpr int16_t kFlavie = 0x10a;  // MonStats 266: flavie
 D2QuestDataStrc * FlavieQuest(::SGAMEDATA * pGame) {
     for (eD2QuestsInternal n : {QUESTINT_Respec, QUESTINT_UnknownDuplicate2}) {
         D2QuestDataStrc * p = Quest(pGame, n);
-        if (p && p->fpActiveFilter == A1Q7::ActiveFilter) {
+        if (p && p->pActiveFilter == A1Q7::ActiveFilter) {
             return p;
         }
     }
@@ -54,7 +54,7 @@ TEST_CASE("quests: A1Q7 Flavie's gossip and active filter follow the Den of Evil
     ScopedNpc tAkara(tPlayer, 0x94);
     REQUIRE(tFlavie.Get() != nullptr);
     REQUIRE(tAkara.Get() != nullptr);
-    auto G = [&](D2UnitStrc * pNpc) { return Gossip(A1Q7::NpcActivateCallback, pQuest, tPlayer, pNpc); };
+    auto G = [&](UNIT * pNpc) { return Gossip(A1Q7::NpcActivateCallback, pQuest, tPlayer, pNpc); };
 
     // Only Flavie talks for this quest.
     CHECK(G(tAkara.Get()).empty());

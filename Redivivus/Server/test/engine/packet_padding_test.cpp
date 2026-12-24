@@ -4,7 +4,7 @@
 // every byte a sender queues must be one it wrote or zeroed, never what an earlier call left on
 // the stack. Each case dirties the stack, calls a sender whose shipped code leaves bytes of its
 // packet unwritten, and reads the queued bytes from the client's free packet list.
-#include "Source/D2Client/D2ClientStrc.h"
+#include "Source/D2Client/SCLIENT.h"
 #include "Source/D2Game/Game/Clients.h"
 #include "Source/D2Game/Game/SCmd.h"
 #include "Redivivus/Server/test/engine/engine_test.h"
@@ -24,7 +24,7 @@ __attribute__((noinline)) void DirtyStack() {
 // A client with no game whose next packet list is pList: sQueuePacketForClient takes it from
 // pEmpty and writes the packet at its start.
 struct CaptureClient {
-    D2ClientStrc sClient;
+    SCLIENT sClient;
     D2PacketListStrc sList;
 
     CaptureClient() {

@@ -19,7 +19,7 @@
       ],
       "usedTypes": [
         "D2SUnitEventStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "b52dfaf0",
@@ -51,7 +51,7 @@
       "usedTypes": [
         "D2ItemStatCostItemEventFunc",
         "D2SUnitEventStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2Skills",
         "int32_t",
@@ -109,7 +109,7 @@
       ],
       "usedTypes": [
         "D2SUnitEventStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -148,7 +148,7 @@
       ],
       "usedTypes": [
         "D2SUnitEventStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2Skills",
         "int32_t"
@@ -194,7 +194,7 @@
       "usedTypes": [
         "D2DamageStrc",
         "D2SUnitEventStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t"

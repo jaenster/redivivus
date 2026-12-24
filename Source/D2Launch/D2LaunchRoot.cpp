@@ -54,7 +54,7 @@ uint32_t MainMenuShowBnetConnectionError() {
 
 // 1.14d mac: 002c374a
 BOOL __stdcall UIMenuToggleHardcoreMode(D2ControlMsg * pControlMsg) {
-    MainMenus::D2IniData_launcher->eCTEMP_eD2PlayerStatus ^= PLAYERSTATUS_Hardcore;
+    MainMenus::gptParams->eCTEMP_eD2PlayerStatus ^= PLAYERSTATUS_Hardcore;
     return 1;
 }
 
@@ -68,9 +68,9 @@ BOOL __stdcall UIMenuDisconnectAndReturnToMainMenu(D2ControlMsg * pControlMsg) {
 // 1.14d mac: 002c3bf2
 BOOL __stdcall MainMenuConnectViaTCPIPAndSelectChar(D2ControlMsg * pControlMsg) {
     char cCurChar;
-    MainMenus::D2IniData_launcher->nGAMETYPE = GAMETYPE_LAN_HOST;
+    MainMenus::gptParams->nGAMETYPE = GAMETYPE_LAN_HOST;
     char* pszLocalIp = Fog::Src::Safesock::GetLocalIp();
-    char* pszServerIp = MainMenus::D2IniData_launcher->szSERVERIP;
+    char* pszServerIp = MainMenus::gptParams->szSERVERIP;
     do {
       cCurChar = *pszLocalIp;
       *pszServerIp = cCurChar;
@@ -79,7 +79,7 @@ BOOL __stdcall MainMenuConnectViaTCPIPAndSelectChar(D2ControlMsg * pControlMsg) 
     } while (cCurChar != '\0');
 
     MainMenus::OogCurrentCharSelectionMode = CHAR_SELECTION_TCP_IP;
-    MainMenus::D2IniData_launcher->eArenaFlags = ARENAFLAG_ClientUpdate;
+    MainMenus::gptParams->eArenaFlags = ARENAFLAG_ClientUpdate;
     BOOL bHasSaveFiles = MainMenus::SaveFileFindAllSaveFiles();
     if (!bHasSaveFiles) {
       MainMenus::UIMenuCreateHeroSinglePlayer();

@@ -22,9 +22,9 @@ namespace D2Direct3D::d3dSubtileCache {
 
 int __fastcall Init(D3DSubtileCacheStrc * pCache, int nBaseMemoryUsed, int nAvailableMemory, uint32_t dwTextureSize) {
     D3DSubtileCacheNodeStrc* pCurrentNode;
-    pCache->nMaxNodes = (uint32_t)(nAvailableMemory - nBaseMemoryUsed) / dwTextureSize;
-    pCache->nMaxNodes = pCache->nMaxNodes < 0x800 ? pCache->nMaxNodes : 0x800;
-    int nSize = pCache->nMaxNodes * sizeof(D3DSubtileCacheNodeStrc);
+    pCache->nMaxNumItems = (uint32_t)(nAvailableMemory - nBaseMemoryUsed) / dwTextureSize;
+    pCache->nMaxNumItems = pCache->nMaxNumItems < 0x800 ? pCache->nMaxNumItems : 0x800;
+    int nSize = pCache->nMaxNumItems * sizeof(D3DSubtileCacheNodeStrc);
     pCache->pNodeBuffer = (D3DSubtileCacheNodeStrc*)D2_ALLOC_AT(nSize, ".\\Src\\d3dSubtileCache.cpp", 0x2d);
     if (!pCache->pNodeBuffer) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2e);
@@ -32,11 +32,11 @@ int __fastcall Init(D3DSubtileCacheStrc * pCache, int nBaseMemoryUsed, int nAvai
     }
 
     memset(pCache->pNodeBuffer, 0, nSize);
-    for (int nNodeIndex = 0; nNodeIndex <= pCache->nMaxNodes - 1; nNodeIndex++) {
+    for (int nNodeIndex = 0; nNodeIndex <= pCache->nMaxNumItems - 1; nNodeIndex++) {
       BOOL bSurfaceCreated;
       pCurrentNode = &pCache->pNodeBuffer[nNodeIndex];
       pCurrentNode->nIndex = nNodeIndex;
-      if (nNodeIndex < pCache->nMaxNodes - 1) {
+      if (nNodeIndex < pCache->nMaxNumItems - 1) {
         pCurrentNode->pNext = &pCache->pNodeBuffer[nNodeIndex + 1];
       }
       if (nNodeIndex > 0) {
@@ -49,7 +49,7 @@ int __fastcall Init(D3DSubtileCacheStrc * pCache, int nBaseMemoryUsed, int nAvai
           pCurrentNode->pPrev->pNext = 0;
         }
 
-        pCache->nMaxNodes = nNodeIndex;
+        pCache->nMaxNumItems = nNodeIndex;
         if (!nNodeIndex) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x49);
           exit(-1);
@@ -59,12 +59,12 @@ int __fastcall Init(D3DSubtileCacheStrc * pCache, int nBaseMemoryUsed, int nAvai
       }
     }
 
-    pCache->nUsedCount = 0;
+    pCache->nNumItems = 0;
     pCache->pUsedHead = 0;
     pCache->pUsedTail = 0;
     pCache->pFreeHead = pCache->pNodeBuffer;
-    pCache->pFreeTail = pCache->pNodeBuffer + (pCache->nMaxNodes - 1);
-    return pCache->nMaxNodes * dwTextureSize + nBaseMemoryUsed;
+    pCache->pFreeTail = pCache->pNodeBuffer + (pCache->nMaxNumItems - 1);
+    return pCache->nMaxNumItems * dwTextureSize + nBaseMemoryUsed;
 }
 
 void __fastcall SetPalette(D3DSubtileCacheStrc * pCache, void * pPalette) {
@@ -72,7 +72,7 @@ void __fastcall SetPalette(D3DSubtileCacheStrc * pCache, void * pPalette) {
       return;
     }
 
-    for (int nNodeIndex = 0; nNodeIndex < pCache->nMaxNodes - 1; nNodeIndex++) {
+    for (int nNodeIndex = 0; nNodeIndex < pCache->nMaxNumItems - 1; nNodeIndex++) {
       D3DSubtileCacheNodeStrc* pNode = &pCache->pNodeBuffer[nNodeIndex];
       if (pNode->pSurface) {
         DWORD nResult = pNode->pSurface->SetPalette((IDirectDrawPalette*)pPalette);
@@ -164,7 +164,7 @@ D3DSubtileCacheNodeStrc * __fastcall RemoveNodeByIndex(D3DSubtileCacheStrc * pCa
 }
 
 static int __stdcall AllocNodeFromFreeList(D3DSubtileCacheStrc * pCache) {
-    if (pCache->nUsedCount == pCache->nMaxNodes) {
+    if (pCache->nNumItems == pCache->nMaxNumItems) {
       return 0;
     }
 
@@ -185,12 +185,12 @@ static int __stdcall AllocNodeFromFreeList(D3DSubtileCacheStrc * pCache) {
       pNode->pPrev = 0;
     }
     if (!pCache->pUsedHead) {
-      pCache->nUsedCount++;
+      pCache->nNumItems++;
       pCache->pUsedHead = pNode;
     } else {
       pCache->pUsedTail->pNext = pNode;
       pNode->pPrev = pCache->pUsedTail;
-      pCache->nUsedCount++;
+      pCache->nNumItems++;
     }
 
     pCache->pUsedTail = pNode;
@@ -203,13 +203,13 @@ static int __stdcall AllocNodeFromFreeList(D3DSubtileCacheStrc * pCache) {
 // Provenance: 1.14d asm 006bacb0; Direct3D twin of PromoteNodeToMRU (0050f0f0).
 void __fastcall PromoteNodeToMRU(D3DSubtileCacheStrc * pCache, int nIndex) {
     D3DSubtileCacheNodeStrc* pNode;
-    if (pCache->nUsedCount <= 1) {
+    if (pCache->nNumItems <= 1) {
       return;
     }
     if (!nIndex) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 199);
       exit(-1);
-    } else if (nIndex > pCache->nMaxNodes) {
+    } else if (nIndex > pCache->nMaxNumItems) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 200);
       exit(-1);
     } else {
@@ -229,18 +229,18 @@ void __fastcall PromoteNodeToMRU(D3DSubtileCacheStrc * pCache, int nIndex) {
 // then appends the node to the free list and decrements nUsedCount. No-op when the cache is empty.
 // Provenance: 1.14d asm 006bad70; Direct3D twin of InvalidateByIndex (0050f1b0).
 void __fastcall InvalidateByIndex(D3DSubtileCacheStrc * pCache, int nTileIndex) {
-    if (!pCache->nUsedCount) {
+    if (!pCache->nNumItems) {
       return;
     }
 
     D3DSubtileCacheNodeStrc* pNode = RemoveNodeByIndex(pCache, nTileIndex);
     if (pNode) {
       if (pNode->pSubTile) {
-        pNode->pSubTile->nTextureCacheIndex = 0;
+        pNode->pSubTile->sCacheIndex = 0;
         pNode->pSubTile = 0;
       }
       if (!pCache->pFreeHead) {
-        pCache->nUsedCount--;
+        pCache->nNumItems--;
         pCache->pFreeHead = pNode;
         pCache->pFreeTail = pNode;
         return;
@@ -251,7 +251,7 @@ void __fastcall InvalidateByIndex(D3DSubtileCacheStrc * pCache, int nTileIndex) 
       pCache->pFreeTail = pNode;
     }
 
-    pCache->nUsedCount--;
+    pCache->nNumItems--;
 }
 
 static inline D3DSubtileCacheNodeStrc* __fastcall PopUsedHead(D3DSubtileCacheStrc * pCache) {
@@ -275,14 +275,14 @@ static inline D3DSubtileCacheNodeStrc* __fastcall PopUsedHead(D3DSubtileCacheStr
 
 static inline void __fastcall EvictLRU(D3DSubtileCacheStrc * pCache) {
     D3DSubtileCacheNodeStrc* pNode;
-    if (!pCache->nUsedCount) {
+    if (!pCache->nNumItems) {
       return;
     }
 
     pNode = PopUsedHead(pCache);
     if (pNode) {
       if (pNode->pSubTile) {
-        pNode->pSubTile->nTextureCacheIndex = 0;
+        pNode->pSubTile->sCacheIndex = 0;
         pNode->pSubTile = 0;
       }
       if (!pCache->pFreeHead) {
@@ -295,7 +295,7 @@ static inline void __fastcall EvictLRU(D3DSubtileCacheStrc * pCache) {
       pCache->pFreeTail = pNode;
     }
 
-    pCache->nUsedCount--;
+    pCache->nNumItems--;
 }
 
 // @sourcefile .\Src\d3dSubtileCache.cpp
@@ -309,12 +309,12 @@ void __fastcall Free(D3DSubtileCacheStrc * pCache, BOOL bInvalidateAll) {
       exit(-1);
     }
     if (!pCache->pNodeBuffer) {
-      if (pCache->nUsedCount) {
+      if (pCache->nNumItems) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 99);
         exit(-1);
       }
     } else {
-      for (nNodeIndex = 0; nNodeIndex <= pCache->nMaxNodes - 1; nNodeIndex++) {
+      for (nNodeIndex = 0; nNodeIndex <= pCache->nMaxNumItems - 1; nNodeIndex++) {
         pNode = &pCache->pNodeBuffer[nNodeIndex];
         pComIface = *(IUnknown**)&pNode->pTexture;
         if (pComIface) {
@@ -329,7 +329,7 @@ void __fastcall Free(D3DSubtileCacheStrc * pCache, BOOL bInvalidateAll) {
         }
       }
       if (bInvalidateAll) {
-        while (pCache->nUsedCount) {
+        while (pCache->nNumItems) {
           EvictLRU(pCache);
         }
       }
@@ -343,7 +343,7 @@ void __fastcall Free(D3DSubtileCacheStrc * pCache, BOOL bInvalidateAll) {
 }
 
 static inline int D3DSUBTILE_AllocateNodeInline(D3DSubtileCacheStrc * pCache) {
-    if (pCache->nUsedCount == pCache->nMaxNodes) {
+    if (pCache->nNumItems == pCache->nMaxNumItems) {
       return 0;
     }
 
@@ -355,7 +355,7 @@ static inline int D3DSUBTILE_AllocateNodeInline(D3DSubtileCacheStrc * pCache) {
       pNode->pPrev = pCache->pUsedTail;
     }
 
-    pCache->nUsedCount++;
+    pCache->nNumItems++;
     pCache->pUsedTail = pNode;
     return pNode->nIndex + 1;
 }

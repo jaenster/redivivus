@@ -86,7 +86,7 @@ TEST_CASE("quests: A3Q3 active filter and gossip for Hratli, Ormus and Asheara")
     REQUIRE(tOrmus.Get() != nullptr);
     REQUIRE(tAsheara.Get() != nullptr);
     auto Active = [&](int nNpc) { return A3Q3::ActiveFilter(pQuest, nNpc, tPlayer.pUnit, pRecord, nullptr); };
-    auto Talk = [&](D2UnitStrc * pNpc) { return Gossip(A3Q3::NpcActivateCallback, pQuest, tPlayer, pNpc); };
+    auto Talk = [&](UNIT * pNpc) { return Gossip(A3Q3::NpcActivateCallback, pQuest, tPlayer, pNpc); };
     auto Rows = [&](int nRow, int nNpc) { return GossipStrings(pQuest, nRow, nNpc); };
 
     // State 1: Hratli active; state rows {-1, 0, 1, 2, 3, 4} by state.
@@ -248,7 +248,7 @@ TEST_CASE("quests: A3Q3 Ormus takes the Gidbinn, credits the party and locks the
     D2QuestArgStrc tRing = MakeMessageArg(tPlayer.pGame, tPlayer.pUnit, kOrmus, 0x251);
     A3Q3::ScrollMessageCallback(pQuest, &tRing);
     CHECK(Has(pRecord, QUEST_BladeOfTheOldReligion, QUESTSTATE_Step0x08));
-    D2UnitStrc * pRing = D2Game::ITEMS::Items::Drop::HasQuestItem(tPlayer.pGame, tPlayer.pUnit, 0x206e6972);
+    UNIT * pRing = D2Game::ITEMS::Items::Drop::HasQuestItem(tPlayer.pGame, tPlayer.pUnit, 0x206e6972);
     REQUIRE(pRing != nullptr);
     CHECK(D2Common::ITEMS::Items::GetItemQuality(pRing) == QUALITY_RARE);
     CHECK_FALSE(Has(pRecord, QUEST_BladeOfTheOldReligion, QUESTSTATE_Completed));
@@ -415,7 +415,7 @@ TEST_CASE("quests: A3Q3 Gidbinn pickup, carrier counts and the rejoin restore") 
     D2QuestDataA3Q3Strc * pBlock = pQuest->pQuestSpecificData.pA3Q3;
     D2BitBufferStrc * pRecord = Record(tPlayer);
     memset(pBlock, 0, sizeof(*pBlock));
-    D2UnitStrc * pGidbinn = GiveQuestItem(tPlayer, kGidbinn);
+    UNIT * pGidbinn = GiveQuestItem(tPlayer, kGidbinn);
     REQUIRE(pGidbinn != nullptr);
     // ItemPickedUpCallback with the Gidbinn, introduced: Step0x09 once, state 4, journal 3; the blade
     // state sync gives the holder Step0x05.
@@ -548,12 +548,12 @@ TEST_CASE("quests: A3Q3 sequence filter, InitData and the serpent accessors") {
     CHECK(pBlock->nQuestStage == 0);
 
     A3Q3::InitData(pQuest);
-    CHECK(pQuest->nQuestIdReal == QUEST_BladeOfTheOldReligion);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[2] == A3Q3::NpcDeactivateCallback);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[9] == A3Q3::PlayerDroppedWithQuestItemCallback);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[0xe] == A3Q3::PlayerJoinedGameCallback);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[8] == nullptr);
-    CHECK(pQuest->fpActiveFilter == A3Q3::ActiveFilter);
+    CHECK(pQuest->eFilter == QUEST_BladeOfTheOldReligion);
+    CHECK(pQuest->sStateFunctions.pCallback[2] == A3Q3::NpcDeactivateCallback);
+    CHECK(pQuest->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERDROPPEDWITHQUESTITEM] == A3Q3::PlayerDroppedWithQuestItemCallback);
+    CHECK(pQuest->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERJOINEDGAME] == A3Q3::PlayerJoinedGameCallback);
+    CHECK(pQuest->sStateFunctions.pCallback[8] == nullptr);
+    CHECK(pQuest->pActiveFilter == A3Q3::ActiveFilter);
     REQUIRE(pQuest->pQuestSpecificData.pA3Q3 != nullptr);
     CHECK(pQuest->pQuestSpecificData.pA3Q3->nQuestStage == 0);
 }
@@ -570,10 +570,10 @@ TEST_CASE("quests: A3Q3 the Gidbinn altar wakes the serpent pack whose boss drop
     memset(pBlock, 0, sizeof(*pBlock));
     const std::vector<uint32_t> aMonsters = D2GamePlayersTest::UnitGuids(tPlayer.pGame, UNIT_MONSTER);
     const std::vector<uint32_t> aItems = D2GamePlayersTest::UnitGuids(tPlayer.pGame, UNIT_ITEM);
-    // objects.txt row 252 gidbinn: OperateFn 31, InitFn 25.
+    // objects.txt row 252 gidbinn: bOperateFunction 31, bInitFunction 25.
     ScopedObject tAltar(tPlayer, 252, 1, 1);
     REQUIRE(tAltar.Get() != nullptr);
-    D2Common::Units::ChangeAnimMode(tAltar.Get(), 0);
+    D2Common::Units::ChangeAnimMode(tAltar.Get(), OBJECT_MODE_NEUTRAL);
     pQuest->bIsNotIntroduction = 1;
     pQuest->nStateFlag = 0;
 
@@ -587,7 +587,7 @@ TEST_CASE("quests: A3Q3 the Gidbinn altar wakes the serpent pack whose boss drop
     A3Q3::InitFuncGidbinnAltar(&tInit);
     CHECK(pBlock->nSerpentObjectGUID == (int32_t)UnitGetId(tAltar.Get()));
     CHECK(pBlock->nAltarX == tInit.nX);
-    CHECK(UnitGetMode(tAltar.Get()) == 0);
+    CHECK(UnitGetMode(tAltar.Get()) == OBJECT_MODE_NEUTRAL);
 
     // A completed player: only a sound.
     D2ObjectOperateFnArg tOp = MakeOperateArg(tPlayer, tAltar.Get());
@@ -600,7 +600,7 @@ TEST_CASE("quests: A3Q3 the Gidbinn altar wakes the serpent pack whose boss drop
     D2QuestTimerStrc * pTimerBefore = tPlayer.pGame->pQuestControl->pTimer;
     CHECK(A3Q3::OperateFuncActivateGidbinn(&tOp) == 0);
     CHECK(pQuest->nStateFlag == 1);
-    CHECK(UnitGetMode(tAltar.Get()) == 1);
+    CHECK(UnitGetMode(tAltar.Get()) == OBJECT_MODE_OPERATING);
     CHECK(pBlock->bSerpentArrived);
     CHECK(pBlock->bSpawnTimerStarted == 1);
     D2QuestTimerStrc * pTimer = tPlayer.pGame->pQuestControl->pTimer;
@@ -616,8 +616,8 @@ TEST_CASE("quests: A3Q3 the Gidbinn altar wakes the serpent pack whose boss drop
     CHECK(pBlock->bCanDropBlade);
     CHECK_FALSE(pBlock->bSerpentArrived);
     CHECK(pBlock->nBladeGivenFlag == 0);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[8] == A3Q3::MonsterKilledCallback);
-    D2UnitStrc * pBoss = D2Game::UNIT::SUnit::FindUnitFromTable(tPlayer.pGame, UNIT_MONSTER, pBlock->nSerpentUnitGUID);
+    CHECK(pQuest->sStateFunctions.pCallback[8] == A3Q3::MonsterKilledCallback);
+    UNIT * pBoss = D2Game::UNIT::SUnit::FindUnitFromTable(tPlayer.pGame, UNIT_MONSTER, pBlock->nSerpentUnitGUID);
     REQUIRE(pBoss != nullptr);
     // A second update: the boss may already drop, no second pack.
     const size_t nMonsters = D2GamePlayersTest::UnitGuids(tPlayer.pGame, UNIT_MONSTER).size();
@@ -636,7 +636,7 @@ TEST_CASE("quests: A3Q3 the Gidbinn altar wakes the serpent pack whose boss drop
     D2QuestArgStrc tKill = MakeArg(tPlayer.pGame, 8, tPlayer.pUnit, pBoss);
     A3Q3::MonsterKilledCallback(pQuest, &tKill);
     CHECK(pBlock->bSerpentItemDropped == 1);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[8] == nullptr);
+    CHECK(pQuest->sStateFunctions.pCallback[8] == nullptr);
     CHECK(Has(pRecord, QUEST_BladeOfTheOldReligion, QUESTSTATE_Step0x04));
     CHECK(Has(pRecord, QUEST_BladeOfTheOldReligion, QUESTSTATE_Step0x02));
     // The boss may no longer drop: nothing.
@@ -644,16 +644,16 @@ TEST_CASE("quests: A3Q3 the Gidbinn altar wakes the serpent pack whose boss drop
     A3Q3::MonsterKilledCallback(pQuest, &tKill);
 
     // ActivateSerpentObject with the altar present: operating, stage 2.
-    D2Common::Units::ChangeAnimMode(tAltar.Get(), 0);
+    D2Common::Units::ChangeAnimMode(tAltar.Get(), OBJECT_MODE_NEUTRAL);
     pBlock->bAltarCanBeActivated = 1;
     A3Q3::ActivateSerpentObject(tPlayer.pGame);
-    CHECK(UnitGetMode(tAltar.Get()) == 1);
+    CHECK(UnitGetMode(tAltar.Get()) == OBJECT_MODE_OPERATING);
     CHECK(pBlock->nQuestStage == 2);
     CHECK(pBlock->bAltarCanBeActivated == 0);
     // InitFuncGidbinn not introduced: object mode 2.
     pQuest->bIsNotIntroduction = 0;
     A3Q3::InitFuncGidbinn(&tInit);
-    CHECK(UnitGetMode(tAltar.Get()) == 2);
+    CHECK(UnitGetMode(tAltar.Get()) == OBJECT_MODE_OPENED);
     ClearSlot(pRecord, QUEST_BladeOfTheOldReligion);
     CHECK(D2GamePlayersTest::RemoveGroundItemsExcept(tPlayer.pGame, aItems) >= 1);
     CHECK(FreeMonstersExcept(tPlayer.pGame, aMonsters) >= 1);

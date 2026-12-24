@@ -49,9 +49,9 @@ const eD2Skills kWhirlwind = 151;      // weapsel 2: the primary, or the other b
 // A player of this class with a skill list and an inventory, holding pRight (GUID 20) and pLeft
 // (GUID 21), either of which may be absent, with the primary weapon GUID nPrimary.
 struct Hands {
-    D2UnitStrc * pUnit;
-    D2UnitStrc * pRight;
-    D2UnitStrc * pLeft;
+    UNIT * pUnit;
+    UNIT * pRight;
+    UNIT * pLeft;
     Hands(int nClass, uint32_t nRight, uint32_t nLeft, int32_t nPrimary) {
         pUnit = D2cNewUnit(UNIT_PLAYER, nClass, 1, kD2cSkills | kD2cInventory);
         pRight = nRight ? D2cNewItemByCode(nRight, 20) : nullptr;
@@ -91,17 +91,17 @@ struct Hands {
 TEST_CASE("d2common: expansion block scales by dexterity and level") {
     ENGINE_TEST_REQUIRE_DATA();
     Hands h(kPaladin, 0, kBuckler, -1);
-    SE::SetUnitStat(h.pUnit, UNITSTAT_toblock, 25, 0);
-    SE::SetUnitStat(h.pUnit, UNITSTAT_dexterity, 40, 0);
-    SE::SetUnitStat(h.pUnit, UNITSTAT_level, 25, 0);
+    SE::SetUnitStat(h.pUnit, STATS_TOBLOCK, 25, 0);
+    SE::SetUnitStat(h.pUnit, STATS_DEXTERITY, 40, 0);
+    SE::SetUnitStat(h.pUnit, STATS_LEVEL, 25, 0);
     CHECK(Units::GetBlockRate(h.pUnit, 0) == 55);
     CHECK(Units::GetBlockRate(h.pUnit, 1) == 25 * 55 / 50);
-    SE::SetUnitStat(h.pUnit, UNITSTAT_level, 0, 0);
-    SE::SetUnitStat(h.pUnit, UNITSTAT_dexterity, 17, 0);
+    SE::SetUnitStat(h.pUnit, STATS_LEVEL, 0, 0);
+    SE::SetUnitStat(h.pUnit, STATS_DEXTERITY, 17, 0);
     CHECK(Units::GetBlockRate(h.pUnit, 1) == 2 * 55 / 2);
-    SE::SetUnitStat(h.pUnit, UNITSTAT_dexterity, 15, 0);
+    SE::SetUnitStat(h.pUnit, STATS_DEXTERITY, 15, 0);
     CHECK(Units::GetBlockRate(h.pUnit, 1) == 0);
-    SE::SetUnitStat(h.pUnit, UNITSTAT_dexterity, 200, 0);
+    SE::SetUnitStat(h.pUnit, STATS_DEXTERITY, 200, 0);
     CHECK(Units::GetBlockRate(h.pUnit, 1) == 75);
 }
 
@@ -160,23 +160,23 @@ TEST_CASE("d2common: a dual wielder's damage comes from the weapon the skill swi
     Hands h(kBarbarian, kHandAxe, kHandAxe, 20);
     SE::AllocStatListEx(h.pRight, 0, nullptr, nullptr);
     SE::AllocStatListEx(h.pLeft, 0, nullptr, nullptr);
-    SE::SetUnitStat(h.pRight, UNITSTAT_mindamage, 3, 0);
-    SE::SetUnitStat(h.pLeft, UNITSTAT_mindamage, 5, 0);
+    SE::SetUnitStat(h.pRight, STATS_MINDAMAGE, 3, 0);
+    SE::SetUnitStat(h.pLeft, STATS_MINDAMAGE, 5, 0);
     SE::SetItemStatActive(h.pUnit, h.pRight, 1);
     SE::SetItemStatActive(h.pUnit, h.pLeft, 1);
-    REQUIRE(SE::StatsGetCurrentStat(h.pUnit, UNITSTAT_mindamage, 0) == 8);
+    REQUIRE(SE::StatsGetCurrentStat(h.pUnit, STATS_MINDAMAGE, 0) == 8);
 
     h.Select(kLeftHandSwing);
     Units::UpdateDualWieldStats(h.pUnit, 0);
-    CHECK(SE::StatsGetCurrentStat(h.pUnit, UNITSTAT_mindamage, 0) == 5);
+    CHECK(SE::StatsGetCurrentStat(h.pUnit, STATS_MINDAMAGE, 0) == 5);
     h.Select(kBash);
     Units::UpdateDualWieldStats(h.pUnit, 0);
-    CHECK(SE::StatsGetCurrentStat(h.pUnit, UNITSTAT_mindamage, 0) == 3);
+    CHECK(SE::StatsGetCurrentStat(h.pUnit, STATS_MINDAMAGE, 0) == 3);
     h.Select(kLeftHandSwing);
     Units::UpdateDualWieldStats(h.pUnit, 0);
     h.Select(kKick);
     Units::UpdateDualWieldStats(h.pUnit, 0);   // the right one back on, the left left alone
-    CHECK(SE::StatsGetCurrentStat(h.pUnit, UNITSTAT_mindamage, 0) == 8);
+    CHECK(SE::StatsGetCurrentStat(h.pUnit, STATS_MINDAMAGE, 0) == 8);
 
     SE::RemoveFromOwnerAndRecalc(h.pUnit, h.pLeft);
     SE::RemoveFromOwnerAndRecalc(h.pUnit, h.pRight);

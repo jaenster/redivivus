@@ -299,7 +299,7 @@ void __fastcall DrawSolidRectEx(int32_t nXStart, int32_t nYStart, int32_t nXEnd,
     (*GLIDEDLL_grChromakeyMode_4)(1);
 }
 
-void __fastcall DrawSolidRectAlpha(int32_t nXStart, int32_t nYStart, int32_t nXEnd, int32_t nYEnd, DWORD dwColor, BYTE nAlpha) {
+void __fastcall DrawSolidRectAlpha(int32_t nXStart, int32_t nY1, int32_t nXEnd, int32_t nY2, DWORD dwColor, BYTE nAlpha) {
     D2GlideVertexStrc fV0X[4];
     nXStart = min(max(nXStart, 0), RENDERER_nWindowWidth); // steer-ok: windef.h min/max macros
     nXEnd = min(max(nXEnd, 0), RENDERER_nWindowWidth); // steer-ok: windef.h min/max macros
@@ -307,12 +307,12 @@ void __fastcall DrawSolidRectAlpha(int32_t nXStart, int32_t nYStart, int32_t nXE
       return;
     }
 
-    nYStart = min(max(nYStart, 0), RENDERER_nWindowHeight); // steer-ok: windef.h min/max macros
-    nYEnd = min(max(nYEnd, 0), RENDERER_nWindowHeight); // steer-ok: windef.h min/max macros
-    if (nYEnd == nYStart) {
+    nY1 = min(max(nY1, 0), RENDERER_nWindowHeight); // steer-ok: windef.h min/max macros
+    nY2 = min(max(nY2, 0), RENDERER_nWindowHeight); // steer-ok: windef.h min/max macros
+    if (nY2 == nY1) {
       return;
     }
-    if (nYEnd <= nYStart) {
+    if (nY2 <= nY1) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x61);
       exit(-1);
     }
@@ -322,13 +322,13 @@ void __fastcall DrawSolidRectAlpha(int32_t nXStart, int32_t nYStart, int32_t nXE
     (*GLIDEDLL_grChromakeyMode_4)(0);
     float fX0 = (float)nXStart;
     fV0X[0].fX = fX0;
-    float fY0 = (float)nYStart;
+    float fY0 = (float)nY1;
     fV0X[0].fY = fY0;
     fV0X[0].fOOW = 1.0;
     fV0X[0].fS = 0.0;
     fV0X[0].fT = 0.0;
     fV0X[1].fX = fX0;
-    float fY1 = (float)nYEnd;
+    float fY1 = (float)nY2;
     fV0X[1].fY = fY1;
     fV0X[1].fOOW = 1.0;
     fV0X[1].fS = 0.0;
@@ -434,24 +434,24 @@ void __fastcall DrawRect(RECT * pRect, DWORD nPaletteIndex) {
     }
 }
 
-void __fastcall DrawRectEx(RECT * pRect, DWORD nPaletteIndex) {
-    if (!(pRect->left <= pRect->right)) {
+void __fastcall DrawRectEx(RECT * prc, DWORD nPaletteIndex) {
+    if (!(prc->left <= prc->right)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdf);
       exit(-1);
     }
-    if (!(pRect->top <= pRect->bottom)) {
+    if (!(prc->top <= prc->bottom)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe0);
       exit(-1);
     }
 
-    int nLeft = D2_MIN(D2_MAX(pRect->left, 0), RENDERER_nWindowWidth - 1);
-    int nRight = D2_MIN(D2_MAX(pRect->right, 0), RENDERER_nWindowWidth - 1);
+    int nLeft = D2_MIN(D2_MAX(prc->left, 0), RENDERER_nWindowWidth - 1);
+    int nRight = D2_MIN(D2_MAX(prc->right, 0), RENDERER_nWindowWidth - 1);
     if (nLeft == nRight) {
       return;
     }
 
-    int nTop = D2_MIN(D2_MAX(pRect->top, 0), RENDERER_nWindowHeight - 1);
-    int nBottom = D2_MIN(D2_MAX(pRect->bottom, 0), RENDERER_nWindowHeight - 1);
+    int nTop = D2_MIN(D2_MAX(prc->top, 0), RENDERER_nWindowHeight - 1);
+    int nBottom = D2_MIN(D2_MAX(prc->bottom, 0), RENDERER_nWindowHeight - 1);
     if (nTop == nBottom) {
       return;
     }
@@ -466,17 +466,17 @@ void __fastcall DrawRectEx(RECT * pRect, DWORD nPaletteIndex) {
     Glide::DrawLine(nLeft, nBottom, nLeft, nTop, (uint8_t)nPaletteIndex, 0xff);
 }
 
-void __fastcall DrawSolidRect(RECT * pRect, BYTE nPaletteIndex) {
-    if (pRect->left > pRect->right) {
+void __fastcall DrawSolidRect(RECT * prc, BYTE nPaletteIndex) {
+    if (prc->left > prc->right) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x100);
       exit(-1);
     } else {
-      if (!(pRect->top <= pRect->bottom)) {
+      if (!(prc->top <= prc->bottom)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x101);
         exit(-1);
       }
 
-      Glide::DrawSolidRectEx(pRect->left, pRect->top, pRect->right, pRect->bottom, nPaletteIndex, 5);
+      Glide::DrawSolidRectEx(prc->left, prc->top, prc->right, prc->bottom, nPaletteIndex, 5);
       return;
     }
 }

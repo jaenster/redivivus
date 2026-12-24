@@ -18,7 +18,7 @@
 struct D2BitBufferStrc;
 struct D2SCmdAddToMercenaryListStrc;
 struct D2SCmdNpcHailStartStrc;
-struct D2UnitStrc;
+struct UNIT;
 
 // Data types
 #ifndef D2_DEFINED_D2MercBaseStrc
@@ -106,11 +106,11 @@ void __fastcall AddMercForHireToGlobalList(struct D2SCmdAddToMercenaryListStrc *
 void __fastcall SCmdInitMercenaryList(char * pBytes);
 struct D2BitBufferStrc * __stdcall GetGameQuestRecord();
 void __fastcall SetSelectedMercIndex(uint16_t wMercNameId);
-void __fastcall MercItemFoundCallback(struct D2UnitStrc * pUnit);
+void __fastcall MercItemFoundCallback(struct UNIT * pUnit);
 void __fastcall HandleMercListPacket(struct D2SCmdNpcHailStartStrc * pPacket);
 void __stdcall ResurrectMerc();
 int __stdcall ShowMercResurrectDialog();
-void __fastcall ClearHireInventory(struct D2UnitStrc * pUnit);
+void __fastcall ClearHireInventory(struct UNIT * pUnit);
 #endif // D2_MODULE_D2Client
 
 } // namespace D2Client::UI::npcmenu::Merc

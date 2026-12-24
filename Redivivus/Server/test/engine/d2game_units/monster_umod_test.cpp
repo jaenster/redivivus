@@ -31,8 +31,8 @@ constexpr uint16_t kTypeSuperUnique = 0x02;  // D2UnitDataMonsterStrc.eMonsterTy
 constexpr uint16_t kTypeChampion = 0x04;
 constexpr uint16_t kTypeUnique = 0x08;
 
-uint16_t MonsterType(D2UnitStrc * pUnit) {
-    return pUnit->pUnitData.pUnitDataMonster->eMonsterType;
+uint16_t MonsterType(UNIT * pUnit) {
+    return pUnit->uTypeData.pUnitDataMonster->eMonsterType;
 }
 
 // The superunique bits SpawnUniqueMonster sets, put back after each case.
@@ -44,8 +44,8 @@ struct BossFlagsRestore {
 
 int CountNewMonsters(const UnitScope & tScope) {
     int n = 0;
-    for (D2UnitStrc * p : UnitsOfType(UNIT_MONSTER)) {
-        n += tScope.tBefore.count(std::make_pair((int)UNIT_MONSTER, p->nUnitGUID)) ? 0 : 1;
+    for (UNIT * p : UnitsOfType(UNIT_MONSTER)) {
+        n += tScope.tBefore.count(std::make_pair((int)UNIT_MONSTER, p->dwId)) ? 0 : 1;
     }
     return n;
 }
@@ -67,7 +67,7 @@ TEST_CASE("units: every superuniques.txt row spawns its class as a superunique w
         ResetSeed(0x5000 + nSu);
         D2SuperUniquesTxt * pTxt = D2Common::DATATBLS::MonsterTbls::SuperUniquesGetLine(nSu);
         REQUIRE(pTxt != nullptr);
-        D2UnitStrc * pBoss = Mon::SpawnUniqueMonster(pWorld->pGame, pWorld->pRoom, pWorld->nX, pWorld->nY, nSu);
+        UNIT * pBoss = Mon::SpawnUniqueMonster(pWorld->pGame, pWorld->pRoom, pWorld->nX, pWorld->nY, nSu);
         if (!pBoss) {
             continue;
         }
@@ -104,7 +104,7 @@ TEST_CASE("units: Bishibosh brings his two minions from superuniques.txt") {
     UnitScope tScope;
     ResetSeed(0x51);
     // superuniques.txt Bishibosh (row 0): Class fallenshaman1, Mod1 8, Mod2 9, MinGrp = MaxGrp = 2.
-    D2UnitStrc * pBoss = Mon::SpawnUniqueMonster(pWorld->pGame, pWorld->pRoom, pWorld->nX, pWorld->nY, 0);
+    UNIT * pBoss = Mon::SpawnUniqueMonster(pWorld->pGame, pWorld->pRoom, pWorld->nX, pWorld->nY, 0);
     REQUIRE(pBoss != nullptr);
     CHECK(pBoss->nClassId == 58);  // monstats.txt fallenshaman1
     CHECK(Mon::GetMonUModList(pBoss)[0] == 8);
@@ -121,7 +121,7 @@ TEST_CASE("units: every monumod.txt modifier added to a skeleton lands in its mo
         CAPTURE(nMod);
         UnitScope tScope;
         ResetSeed(0x6000 + nMod);
-        D2UnitStrc * pUnit = D2Game::Monsters::Spawn::SpawnMonster(pWorld->pGame, pWorld->pRoom, 0, pWorld->nX, pWorld->nY, 1);
+        UNIT * pUnit = D2Game::Monsters::Spawn::SpawnMonster(pWorld->pGame, pWorld->pRoom, 0, pWorld->nX, pWorld->nY, MMODE_NEUTRAL);
         REQUIRE(pUnit != nullptr);
         uint8_t * pList = Mon::GetMonUModList(pUnit);
         REQUIRE(pList != nullptr);
@@ -133,9 +133,9 @@ TEST_CASE("units: every monumod.txt modifier added to a skeleton lands in its mo
         CHECK(Mon::CountActiveUMods(pList) >= nBefore + 1);
         CHECK(pList[nBefore] == nMod);
         Tick(10);
-        pUnit = D2Game::UNIT::SUnit::FindUnitFromTable(pWorld->pGame, UNIT_MONSTER, pUnit->nUnitGUID);
+        pUnit = D2Game::UNIT::SUnit::FindUnitFromTable(pWorld->pGame, UNIT_MONSTER, pUnit->dwId);
         if (pUnit) {
-            CHECK(Stat(pUnit, UNITSTAT_hitpoints) <= Stat(pUnit, UNITSTAT_maxhp));
+            CHECK(Stat(pUnit, STATS_HITPOINTS) <= Stat(pUnit, STATS_MAXHP));
         }
     }
 }
@@ -145,7 +145,7 @@ TEST_CASE("units: a promoted monster is unique and rolls its modifiers") {
     World * pWorld = GetWorld();
     UnitScope tScope;
     ResetSeed(0x62);
-    D2UnitStrc * pUnit = D2Game::Monsters::Spawn::SpawnMonster(pWorld->pGame, pWorld->pRoom, 19, pWorld->nX, pWorld->nY, 1);
+    UNIT * pUnit = D2Game::Monsters::Spawn::SpawnMonster(pWorld->pGame, pWorld->pRoom, 19, pWorld->nX, pWorld->nY, MMODE_NEUTRAL);
     REQUIRE(pUnit != nullptr);
     Mon::PromoteToUnique(pWorld->pGame, pUnit);
     CHECK((MonsterType(pUnit) & kTypeUnique) != 0);
@@ -159,7 +159,7 @@ TEST_CASE("units: a champion spawn is flagged champion and keeps its class") {
     UnitScope tScope;
     ResetSeed(0x61);
     uint8_t aMods[9] = {};
-    D2UnitStrc * pUnit = Mon::SpawnMonster(pWorld->pGame, pWorld->pRoom, pWorld->nX, pWorld->nY, 19, -1, 0x1234, 1, 0, -1, (char *)aMods);
+    UNIT * pUnit = Mon::SpawnMonster(pWorld->pGame, pWorld->pRoom, pWorld->nX, pWorld->nY, 19, -1, 0x1234, 1, 0, -1, (char *)aMods);
     REQUIRE(pUnit != nullptr);
     CHECK(pUnit->nClassId == 19);  // monstats.txt fallen1
     CHECK((MonsterType(pUnit) & kTypeChampion) != 0);

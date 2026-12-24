@@ -75,7 +75,7 @@
       ],
       "usedTypes": [
         "ButtonWrapper",
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "c288f966",
       "paramStorage": [
@@ -104,7 +104,7 @@
       ],
       "usedTypes": [
         "ButtonWrapper",
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "f28086bf",
       "paramStorage": [
@@ -133,7 +133,7 @@
       ],
       "usedTypes": [
         "ButtonWrapper",
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "8b0e7031",
       "paramStorage": [
@@ -162,7 +162,7 @@
       ],
       "usedTypes": [
         "ButtonWrapper",
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "d01598ca",
       "paramStorage": [
@@ -215,7 +215,7 @@
       ],
       "usedTypes": [
         "ButtonWrapper",
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "347b9530",
       "paramStorage": [
@@ -244,7 +244,7 @@
       ],
       "usedTypes": [
         "ButtonWrapper",
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "56f04f52",
       "paramStorage": [
@@ -273,7 +273,7 @@
       ],
       "usedTypes": [
         "ButtonWrapper",
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "8900de0a",
       "paramStorage": [
@@ -302,7 +302,7 @@
       ],
       "usedTypes": [
         "ButtonWrapper",
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "74253d64",
       "paramStorage": [
@@ -331,7 +331,7 @@
       ],
       "usedTypes": [
         "ButtonWrapper",
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "ebadd74c",
       "paramStorage": [

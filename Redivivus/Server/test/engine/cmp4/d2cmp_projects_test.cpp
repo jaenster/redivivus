@@ -89,20 +89,20 @@ TEST_CASE("d2cmp: tile projects load once, are found by name and tile, and free 
     aSlots[2] = pHash2;
 
     // The library holds the file's tile records.
-    REQUIRE(pLib->nTiles == Int(&aFile[0x10c]));
-    REQUIRE(pLib2->nTiles == Int(&aFile2[0x10c]));
-    for (int32_t i = 0; i < pLib->nTiles; i++) {
+    REQUIRE(pLib->nNumTiles == Int(&aFile[0x10c]));
+    REQUIRE(pLib2->nNumTiles == Int(&aFile2[0x10c]));
+    for (int32_t i = 0; i < pLib->nNumTiles; i++) {
         CAPTURE(i);
         const uint8_t * pRec = &aFile[Int(&aFile[0x110]) + i * 0x60];
-        D2TileLibraryEntryStrc * pTile = &pLib->pTiles[i];
+        D2TileLibraryEntryStrc * pTile = &pLib->ptTileArray[i];
         CHECK(Dungeon::TileProjectGetTileOrientationIndex(pTile) == Int(pRec));
         CHECK(Dungeon::TileProjectGetRoofHeightIndex(pTile) == Int(pRec + 8));
         CHECK(Dungeon::TileProjectGetTileDataPtr(pTile) == Int(pRec + 0xc));
         CHECK(Dungeon::GetOrientation(pTile) == Int(pRec + 0x14));
         CHECK(D2CMP::Pallete::TileProjectFindLibraryOfTile(pTile) == pLib);
     }
-    for (int32_t i = 0; i < pLib2->nTiles; i++) {
-        CHECK(D2CMP::Pallete::TileProjectFindLibraryOfTile(&pLib2->pTiles[i]) == pLib2);
+    for (int32_t i = 0; i < pLib2->nNumTiles; i++) {
+        CHECK(D2CMP::Pallete::TileProjectFindLibraryOfTile(&pLib2->ptTileArray[i]) == pLib2);
     }
     // An entry outside every library.
     D2TileLibraryEntryStrc tOutside = {};
@@ -112,12 +112,12 @@ TEST_CASE("d2cmp: tile projects load once, are found by name and tile, and free 
     Visits tVisits;
     int32_t nCalls = D2CMP::Pallete::TileProjectForEachTileEntry(OnTile, &tVisits);
     CHECK(nCalls == tVisits.nCalls);
-    CHECK(nCalls >= pLib->nTiles + pLib2->nTiles);
-    for (int32_t i = 0; i < pLib->nTiles; i++) {
-        CHECK(tVisits.tSeen.count(&pLib->pTiles[i]) == 1u);
+    CHECK(nCalls >= pLib->nNumTiles + pLib2->nNumTiles);
+    for (int32_t i = 0; i < pLib->nNumTiles; i++) {
+        CHECK(tVisits.tSeen.count(&pLib->ptTileArray[i]) == 1u);
     }
-    for (int32_t i = 0; i < pLib2->nTiles; i++) {
-        CHECK(tVisits.tSeen.count(&pLib2->pTiles[i]) == 1u);
+    for (int32_t i = 0; i < pLib2->nNumTiles; i++) {
+        CHECK(tVisits.tSeen.count(&pLib2->ptTileArray[i]) == 1u);
     }
     CHECK(D2CMP::Pallete::TileProjectForEachTileEntry(nullptr, &tVisits) == 0);
 

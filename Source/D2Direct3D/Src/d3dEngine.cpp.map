@@ -197,7 +197,7 @@
           "ECX:4"
         ],
         [
-          "nYStart",
+          "nY1",
           "EDX:4"
         ],
         [
@@ -205,7 +205,7 @@
           "Stack[0x4]:4"
         ],
         [
-          "nYEnd",
+          "nY2",
           "Stack[0x8]:4"
         ],
         [
@@ -249,7 +249,7 @@
           "ECX:4"
         ],
         [
-          "nYStart",
+          "nY1",
           "EDX:4"
         ],
         [
@@ -257,7 +257,7 @@
           "Stack[0x4]:4"
         ],
         [
-          "nYEnd",
+          "nY2",
           "Stack[0x8]:4"
         ],
         [
@@ -377,7 +377,7 @@
       "dh": "4ded1608",
       "paramStorage": [
         [
-          "pRect",
+          "prc",
           "ECX:4"
         ],
         [
@@ -409,7 +409,7 @@
       "dh": "1998fab0",
       "paramStorage": [
         [
-          "pRect",
+          "prc",
           "ECX:4"
         ],
         [

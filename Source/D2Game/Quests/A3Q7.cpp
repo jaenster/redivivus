@@ -28,7 +28,7 @@ namespace D2Game::Quests::QUESTS::A3Q7 {
 // A3Q7 (a3q7.cpp) = Act3 internal quest slot #20 QUESTINT_TheGuardian (= ext QUEST_TheGuardian, Mephisto/Durance). Act3 has 6 player quests; this "Q7" file is the engine's slot-20 logic + the Mephisto->Act4 transition (Dark Wanderer + red town portals). Objects_InitFn52: object init-fn for The Guardian. Lazily spawns/keeps a guardian-type monster (classId 0x129) and copies its DRLG map AI into quest-specific data. Guarded by: only runs while the quest is NOT already JustCompleted.
 // 1.14d mac: 002336f9
 void __fastcall InitFuncNatalyaStart(D2ObjectInitFnArg * pInitArg) {
-    D2UnitStrc* pGuardianQuest;
+    ::UNIT* pGuardianQuest;
     int32_t nUnitGuid;
     int nQuestDoneState = GetQuestRecordState(pInitArg->pGame, QUEST_TheGuardian, 0xd);
     if (nQuestDoneState) {
@@ -41,9 +41,9 @@ void __fastcall InitFuncNatalyaStart(D2ObjectInitFnArg * pInitArg) {
       return;
     }
 
-    pGuardianQuest = Monster::Create::SpawnMonsterAtRoomPos(pInitArg->pGame, pInitArg->pRoom, pInitArg->nX, pInitArg->nY, 0x129, eD2MonsterAnimMode_ns::Neutral, -1, 0);
+    pGuardianQuest = Monster::Create::SpawnMonsterAtRoomPos(pInitArg->pGame, pInitArg->pRoom, pInitArg->nX, pInitArg->nY, 0x129, MMODE_NEUTRAL, -1, 0);
     if (!pGuardianQuest) {
-      pGuardianQuest = Monster::Create::SpawnMonsterAtRoomPos(pInitArg->pGame, pInitArg->pRoom, pInitArg->nX, pInitArg->nY, 0x129, eD2MonsterAnimMode_ns::Neutral, 3, 0);
+      pGuardianQuest = Monster::Create::SpawnMonsterAtRoomPos(pInitArg->pGame, pInitArg->pRoom, pInitArg->nX, pInitArg->nY, 0x129, MMODE_NEUTRAL, 3, 0);
       if (!pGuardianQuest) {
         pQuestSpecific->nDarkWandererMapAiState = '\0';
         return;
@@ -93,8 +93,8 @@ void __fastcall NotifyGuardianStateToPlayers(::SGAMEDATA * pGame, char bRestoreP
 
 // A3Q7 / slot QUESTINT_TheGuardian. HandleKhalimsWillCompletion(pGame): on the Guardian quest data, force Khalim's-Eye and Khalim's-Flail counts to 2 (mark Khalim's Will assembled), then if the orb unit exists flag it for client update (SetupUpdateFlag 1, and mode-2 update for the secondary orb ref). Cross-quest helper: pokes the Khalim's-Will item bookkeeping that gates the Mephisto fight. No quest-state transitions.
 // 1.14d mac: 002338e5
-void __fastcall HandleKhalimsWillCompletion(::SGAMEDATA * pGame, D2UnitStrc * nEventCode) {
-    D2UnitStrc* pQuestData;
+void __fastcall HandleKhalimsWillCompletion(::SGAMEDATA * pGame, ::UNIT * nEventCode) {
+    ::UNIT* pQuestData;
     D2QuestDataStrc* pOrbUnit = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheGuardian);
     if (!pOrbUnit) {
       return;
@@ -106,7 +106,7 @@ void __fastcall HandleKhalimsWillCompletion(::SGAMEDATA * pGame, D2UnitStrc * nE
     if (pA3Q2Data->bBridgeObjectValid) {
       pQuestData = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_OBJECT, pA3Q2Data->nBridgeObjectGUID);
       if (pQuestData) {
-        D2Common::Units::ChangeAnimMode(pQuestData, 1);
+        D2Common::Units::ChangeAnimMode(pQuestData, OBJECT_MODE_OPERATING);
       }
     }
     if (!pA3Q2Data->bBridge2Valid) {
@@ -118,7 +118,7 @@ void __fastcall HandleKhalimsWillCompletion(::SGAMEDATA * pGame, D2UnitStrc * nE
       return;
     }
 
-    D2Common::Units::ChangeAnimMode(pQuestData, 2);
+    D2Common::Units::ChangeAnimMode(pQuestData, OBJECT_MODE_OPENED);
 }
 
 // A3Q7 / slot QUESTINT_TheGuardian. InitDarkWandererMapAi(pGame, pDrlgMap): stores the passed DRLG map pointer into quest data, then if the tracked "wanderer" monster exists, its map is valid, and the map hasn't been taken yet -> transfers (DRLGPRESET_TakeFileFromDrlgMap) the monster's map-AI DRLG file into quest data and marks bDrlgMapTaken. Binds the Mephisto/Act4-transition actor's generated map into the quest. No quest-state transitions.
@@ -134,7 +134,7 @@ void __thiscall InitDarkWandererMapAi(void * pThis, D2MapAIStrc * pMapAI) {
       return;
     }
 
-    D2UnitStrc* pMonster = UNIT::SUnit::FindUnitFromTable(pQuestData->pGame, UNIT_MONSTER, pQuestSpecificData->nDarkWandererGUID);
+    ::UNIT* pMonster = UNIT::SUnit::FindUnitFromTable(pQuestData->pGame, UNIT_MONSTER, pQuestSpecificData->nDarkWandererGUID);
     if (!(pMonster && pQuestSpecificData->pDrlgMap && pQuestSpecificData->pDrlgMap->pPosition && !pQuestSpecificData->bDrlgMapTaken)) {
       return;
     }
@@ -144,15 +144,15 @@ void __thiscall InitDarkWandererMapAi(void * pThis, D2MapAIStrc * pMapAI) {
     pQuestSpecificData->bDrlgMapTaken = true;
 }
 
-// A3Q7 / slot QUESTINT_TheGuardian. StatusFilter: quest status-string filter callback (installed by InitData into fpStatusFilter). Stub - always returns false (no special status-bit suppression for this slot).
+// A3Q7 / slot QUESTINT_TheGuardian. StatusFilter: quest status-string filter callback (installed by InitData into pStatusFilter). Stub - always returns false (no special status-bit suppression for this slot).
 // 1.14d mac: 00233cfd
-bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode) {
+bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, ::UNIT * pUnit, D2BitBufferStrc * pBitBuffer, D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode) {
     return false;
 }
 
-// A3Q7 / slot QUESTINT_TheGuardian. ActiveFilter: quest active/monster filter callback (installed by InitData into fpActiveFilter). Stub - always returns false.
+// A3Q7 / slot QUESTINT_TheGuardian. ActiveFilter: quest active/monster filter callback (installed by InitData into pActiveFilter). Stub - always returns false.
 // 1.14d mac: 00233d04
-bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx) {
+bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, ::UNIT * pUnit, D2BitBufferStrc * pBitBuffer, ::UNIT * pUnitEx) {
     return false;
 }
 
@@ -163,7 +163,7 @@ bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassI
 // (X-2, Y-0xB), then (X, Y-8); it takes the first free point, and if (X, Y-8) is blocked stores
 // (X, Y-3) without probing it. The chosen point is stored back in tDarkWandererCoords. Returns 1. Only caller: ThinkDarkWanderer.
 // 1.14d mac: 0023397e
-BOOL __fastcall GetDarkWandererSpawnCoords(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2CoordStrc * pCoords) {
+BOOL __fastcall GetDarkWandererSpawnCoords(::SGAMEDATA * pGame, ::UNIT * pUnit, D2CoordStrc * pCoords) {
     D2QuestDataStrc* pWandererQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_UnknownDuplicate1);
     if (pWandererQuestData) {
       D2QuestDataA3Q7Strc* pA3Q7Data = pWandererQuestData->pQuestSpecificData.pA3Q7;
@@ -221,7 +221,7 @@ BOOL __fastcall GetDarkWandererSpawnCoords(::SGAMEDATA * pGame, D2UnitStrc * pUn
 // It always sets bHasSpawnCoords (+0) so that GetDarkWandererSpawnCoords can answer.
 // 1.14d mac: 00233ab9
 void __fastcall InitFuncDarkWanderer(D2ObjectInitFnArg * pInitArg) {
-    D2UnitStrc* pSpawnedMonster;
+    ::UNIT* pSpawnedMonster;
     int32_t nSpawnY;
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pInitArg->pGame, QUESTINT_UnknownDuplicate1);
     if (!pQuestData) {
@@ -230,12 +230,12 @@ void __fastcall InitFuncDarkWanderer(D2ObjectInitFnArg * pInitArg) {
 
     D2QuestDataA3Q7Strc* pA3Q7Data = pQuestData->pQuestSpecificData.pA3Q7;
     if (pA3Q7Data->bQuestCompleted) {
-      D2RoomStrc* pRoom;
+      ROOM* pRoom;
       pA3Q7Data->tDarkWandererCoords.nX = pInitArg->nX + 7;
       nSpawnY = pInitArg->nY;
       pA3Q7Data->tDarkWandererCoords.nY = nSpawnY;
       pRoom = D2Common::Collision::DungeonFindRoomGame(pInitArg->pRoom, pA3Q7Data->tDarkWandererCoords.nX, nSpawnY);
-      pSpawnedMonster = Monster::Create::SpawnMonsterAtRoomPos(pInitArg->pGame, pRoom, pA3Q7Data->tDarkWandererCoords.nX, pA3Q7Data->tDarkWandererCoords.nY, 0x170, eD2MonsterAnimMode_ns::Neutral, -1, 0);
+      pSpawnedMonster = Monster::Create::SpawnMonsterAtRoomPos(pInitArg->pGame, pRoom, pA3Q7Data->tDarkWandererCoords.nX, pA3Q7Data->tDarkWandererCoords.nY, 0x170, MMODE_NEUTRAL, -1, 0);
       if (pSpawnedMonster) {
         pA3Q7Data->bQuestCompleted = false;
       }
@@ -249,10 +249,10 @@ void __fastcall InitFuncDarkWanderer(D2ObjectInitFnArg * pInitArg) {
 namespace D2Game {
 
 // 1.14d mac: 00233ef2
-BOOL __fastcall PartyMemberSetAbleGoToAct4(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
-    D2RoomStrc* pRoom;
+BOOL __fastcall PartyMemberSetAbleGoToAct4(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
+    ROOM* pRoom;
     eD2LevelId eLevel;
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bIsCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_UnknownDuplicate1, QUESTSTATE_Completed);
     if (!bIsCompleted) {
@@ -261,8 +261,8 @@ BOOL __fastcall PartyMemberSetAbleGoToAct4(::SGAMEDATA * pGame, D2UnitStrc * pUn
       if (pRoom) {
         pRoom = D2Common::Units::UnitGetRoom(pUnit);
         eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-        if (eLevel != LEVEL_None) {
-          eActNo = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
+        if (eLevel != LEVEL_ID_NONE) {
+          eActNo = D2Common::Drlg::DrlgGetActNum(eLevel);
           if (eActNo == ACT_III) {
             D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_UnknownDuplicate1, QUESTSTATE_Completed);
           }
@@ -280,11 +280,11 @@ namespace D2Game::Quests::QUESTS::A3Q7 {
 // A3Q7 secondary slot QUESTINT_UnknownDuplicate1. Q24_Callback_13: quest state-handler installed at sStateFunctions[0xd] (the JustCompleted slot) by InitData. Reads the firing player's per-difficulty QuestRecord: if QUEST_UnknownDuplicate1 is Completed in the record, promote the live quest to JustCompleted and clear bQuestCompleted (one-shot completion latch syncing record->live state).
 // 1.14d mac: 00233c96
 void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
-    D2UnitStrc* t2_c0 = pQuestArgs->pPlayer;
+    ::UNIT* t2_c0 = pQuestArgs->pPlayer;
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
     /* QuestRecord::GetQuestState(record, QUEST_UnknownDuplicate1=0x20, state
                          0x0=QUESTSTATE_Completed). Tests whether self player's saved record has the
-                         duplicate quest marked Completed. */ D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(t2_c0)->pQuestRecord[pGame->nDifficulty];
+                         duplicate quest marked Completed. */ D2BitBufferStrc* pQuestRecord = D2Common::Units::UnitGetPlayerInfo(t2_c0)->pQuestRecord[pGame->nDifficulty];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_UnknownDuplicate1, QUESTSTATE_Completed);
     if (bQuestState != 1) {
       return;
@@ -301,7 +301,7 @@ void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestA
 // 1.14d mac: 00233bdc
 void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     memset(&pQuestData->sStateFunctions, 0, sizeof(pQuestData->sStateFunctions));
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xd] = PlayerStartedGameCallback;
+    pQuestData->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERSTARTEDGAME] = PlayerStartedGameCallback;
     pQuestData->pNpcMessages = 0;
     pQuestData->bIsActive = '\x01';
     pQuestData->nStateFlag = 0;
@@ -309,9 +309,9 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     D2QuestDataA3Q7Strc* pQuestSpecificData = D2_NEW_POOL_AT(pQuestData->pGame->pMemoryPool, D2QuestDataA3Q7Strc, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q7.cpp", 0xb9);
     pQuestData->pQuestSpecificData.pA3Q7 = pQuestSpecificData;
     memset(pQuestSpecificData, 0, sizeof(*pQuestSpecificData));
-    pQuestData->nQuestIdReal = QUEST_SpokeToHratli;
-    pQuestData->fpStatusFilter = StatusFilter;
-    pQuestData->fpActiveFilter = ActiveFilter;
+    pQuestData->eFilter = QUEST_SpokeToHratli;
+    pQuestData->pStatusFilter = StatusFilter;
+    pQuestData->pActiveFilter = ActiveFilter;
     pQuestData->pQuestSpecificData.pA3Q7->bQuestCompleted = true;
 }
 
@@ -343,20 +343,20 @@ uint8_t __fastcall TimerCallbackSpawnPortals(::SGAMEDATA * pGame, D2QuestDataStr
       UNIT::SUnit::IteratePlayerOrMonsterUnits(pGame, 0, nullptr, (::fpExecuteOnUnitFunction)PartyMemberSetAbleGoToAct4);
       pQuestSpecificData->bPortalsSpawned = true;
       pQuestSpecificData->bTimerStarted = false;
-      D2UnitStrc* pUnit = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, pQuestSpecificData->nDarkWandererGUID);
+      ::UNIT* pUnit = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, pQuestSpecificData->nDarkWandererGUID);
       if (pUnit) {
         uint32_t nRand = D2_SeedRoll(GetQuestControlSeed(pGame));
-        D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+        ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
         POINT ptUnitPos;
         D2Common::Units::GetCoords(pUnit, &ptUnitPos);
         for (uint32_t i = nRand & 1; i < 8; ++i) {
           POINT ptPortalPos = ptUnitPos;
           ptPortalPos.x += gnA3Q7ArchonState2[i * 2];
           ptPortalPos.y += gnA3Q7ArchonState2[i * 2 + 1];
-          D2RoomStrc* pSpawnRoom;
+          ROOM* pSpawnRoom;
           FindSpawnableLocation(pRoom, &ptPortalPos, 3, 0x3f11, &pSpawnRoom, 0xb, 100);
           if (pSpawnRoom) {
-            UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0x83, ptPortalPos.x, ptPortalPos.y, pGame, pSpawnRoom, 1, 0, 0);
+            UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0x83, ptPortalPos.x, ptPortalPos.y, pGame, pSpawnRoom, 1, OBJECT_MODE_NEUTRAL, 0);
           }
         }
       }
@@ -371,7 +371,7 @@ uint8_t __fastcall TimerCallbackSpawnPortals(::SGAMEDATA * pGame, D2QuestDataStr
 // nDarkWandererGUID (+0x10) and calls AddQuestTimer(TimerCallbackSpawnPortals, 2). It
 // changes no quest state.
 // 1.14d mac: 00233d0b
-void __fastcall StartDarkWandererPortalTimer(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void __fastcall StartDarkWandererPortalTimer(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_UnknownDuplicate1);
     if (!pQuestData) {
       return;

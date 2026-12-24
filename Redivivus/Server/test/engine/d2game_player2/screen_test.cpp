@@ -42,7 +42,7 @@ bool Has(const std::vector<uint8_t> & aStream, const std::vector<uint8_t> & aPar
 }
 
 void Level(TestPlayer & t, int32_t n) {
-    D2Common::Stats::StatsEx::SetUnitStat(t.pUnit, UNITSTAT_level, n, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(t.pUnit, STATS_LEVEL, n, 0);
 }
 
 uint16_t PartyOf(TestPlayer & t) {

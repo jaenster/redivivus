@@ -19,14 +19,14 @@ extern char string_IpAddressTcpIp[24];
 extern char string_IpaddressGameserverBattlenet[24];
 extern char RealmName[32];
 extern short gnTcpIpJoinId;
-extern eD2PlayerClassID nD2PlayerClassID;
+extern PLAYER_CLASS gbPlayerType;
 // Long connection timeout start tick (5 min check in CheckConnectionTimeouts).
 extern int gConnectLongTimeoutStartTick;
 // Show the end-game congrats flow (set by TriggerEndGameCongratsExit).
 extern BOOL gShowEndGameCongrats;
 // Beta screen slideshow index (page).
 extern uint8_t gBetaScreenIndex;
-extern eD2GSGameType geGameType;
+extern eD2GSGameType gnGameType;
 extern int D2GS_Connected;
 extern BOOL D2CLIENT_ExitVar3;
 // Level load in-progress flag: set on unload complete, cleared on load complete.
@@ -39,5 +39,5 @@ extern int gnCameraWorldDeltaY;
 namespace D2Game::Save {
 // lpBuffer parameter of GetUserNameA
 
-extern char szSaveCharacterName[16];
+extern char gszPlrName[16];
 } // namespace D2Game::Save

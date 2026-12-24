@@ -199,7 +199,7 @@ void TestHeaps() {
     }
 
     // The walk finds every live block of a heap.
-    SMemBlockDetailsStrc tInfo;
+    SMEMBLOCKDETAILS tInfo;
     for (int i = 0; i < 8; i++) {
         HSHEAP h = aHeaps[i];
         size_t nExpected = 0;
@@ -209,11 +209,11 @@ void TestHeaps() {
         uint8_t* pPrev = nullptr;
         for (;;) {
             memset(&tInfo, 0, sizeof(tInfo));
-            tInfo.dwSize = sizeof(tInfo);
+            tInfo.size = sizeof(tInfo);
             if (!SMemFindNextBlock(h, pPrev, &pBlock, (int*)&tInfo)) break;
-            if (tInfo.bAllocated) {
+            if (tInfo.allocated) {
                 nFound++;
-                CHECK(tInfo.bValid);
+                CHECK(tInfo.valid);
             }
             pPrev = pBlock;
         }

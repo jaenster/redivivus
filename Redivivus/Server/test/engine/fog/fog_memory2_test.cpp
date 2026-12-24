@@ -39,7 +39,7 @@ TEST_CASE("fog: a 16-byte region scans its usage words eight at a time" FOG_POOL
     D2PoolManagerStrc * pManager = FogNewPoolSystem("fog test pool 2", kSlot16);
     REQUIRE(pManager != nullptr);
     // 0x10000 / 16 = 4096 slots, 128 usage words.
-    const uint32_t nSlots = pManager->pPools[0].nBlocks;
+    const uint32_t nSlots = pManager->pPools[0].nMemBlocksPerPool;
     CHECK(nSlots == 4096u);
     const int nCount = 300;
     uint8_t * apSlots[nCount];
@@ -76,7 +76,7 @@ TEST_CASE("fog: a two-slot region fills its partial usage word" FOG_POOL_LAYOUT_
     D2PoolManagerStrc * pManager = FogNewPoolSystem("fog test pool 2", kBigSlot);
     REQUIRE(pManager != nullptr);
     REQUIRE(Pools(pManager) == 15u);
-    const uint32_t nSlots = pManager->pPools[14].nBlocks;
+    const uint32_t nSlots = pManager->pPools[14].nMemBlocksPerPool;
     CHECK(nSlots == 2u);
     const uint32_t nSlotSize = pManager->pPools[14].nBlockSize;
     CHECK(nSlotSize == kBigSlot);

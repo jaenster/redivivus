@@ -13,8 +13,8 @@
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
 // Set-bit count of a 32-bit value, as a macro: the partial sum is expanded twice, as 0x604940 shows.
-#define D2CMP_BITCOUNT_PARTIAL(x) ((x) - (((x) >> 1) & 0x77777777) - (((x) >> 2) & 0x33333333) - (((x) >> 3) & 0x11111111))
-#define D2CMP_BITCOUNT(x) (((D2CMP_BITCOUNT_PARTIAL(x) + (D2CMP_BITCOUNT_PARTIAL(x) >> 4)) & 0x0f0f0f0f) % 0xff)
+#define BITCOUNT_PARTIAL(x) ((x) - (((x) >> 1) & 0x77777777) - (((x) >> 2) & 0x33333333) - (((x) >> 3) & 0x11111111))
+#define BITCOUNT(x) (((BITCOUNT_PARTIAL(x) + (BITCOUNT_PARTIAL(x) >> 4)) & 0x0f0f0f0f) % 0xff)
 
 
 namespace D2CMP {
@@ -22,30 +22,30 @@ namespace D2CMP {
 // 1.14d mac: 00134c52
 void __fastcall SpriteCacheLRUFreeEntryCallback(D2LRUCacheNodeStrc * pEntry) {
     D2TileLibraryEntryStrc* pCacheData = (D2TileLibraryEntryStrc*)pEntry->pUserData;
-    if (gpfnSpriteCacheFreeEntry) {
+    if (sgpfnHardwareFreeCallback) {
       BOOL bBadPtr;
-      bBadPtr = IsBadCodePtr((FARPROC)gpfnSpriteCacheFreeEntry);
+      bBadPtr = IsBadCodePtr((FARPROC)sgpfnHardwareFreeCallback);
       if (bBadPtr) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb4);
         exit(-1);
       }
 
-      (*gpfnSpriteCacheFreeEntry)(pCacheData);
+      (*sgpfnHardwareFreeCallback)(pCacheData);
     }
 
-    pCacheData->pSubTiles = 0;
-    pCacheData->pLruNode = 0;
+    pCacheData->ptCompArray = 0;
+    pCacheData->ptLRUCache = 0;
 }
 
 // 1.14d mac: 00132439
 void __fastcall SpriteCacheLRURemoveCacheEntryCallback(D2LRUCacheNodeStrc * pEntry) {
     D2CelDataHashEntryStrc* pHashEntry = (D2CelDataHashEntryStrc*)pEntry->pUserData;
-    pHashEntry->pData = 0;
+    pHashEntry->lpBlock = 0;
     SRC::CelDataHash::GfxRemoveCacheEntry((D2PoolManagerStrc*)gCelDataCacheLru.pAllocator, &gaCelDataHashTable, pHashEntry);
 }
 
-uint32_t __stdcall CelCmpAllocCelListKey(uint32_t nFormat, uint32_t dwNumDirections, void * * ppRawData, int32_t bRawData) {
-    if (D2CMP_BITCOUNT(dwNumDirections) != 1) {
+uint32_t __stdcall CelCmpAllocCelListKey(uint32_t format, uint32_t dwNumDirections, void * * ppRawData, int32_t bRawData) {
+    if (BITCOUNT(dwNumDirections) != 1) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ff);
       exit(-1);
     }
@@ -55,7 +55,7 @@ uint32_t __stdcall CelCmpAllocCelListKey(uint32_t nFormat, uint32_t dwNumDirecti
       exit(-1);
     }
 
-    if ((int32_t)nFormat >= 2) {
+    if ((int32_t)format >= NUM_CELFORMATS) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x201);
       exit(-1);
     }
@@ -64,7 +64,7 @@ uint32_t __stdcall CelCmpAllocCelListKey(uint32_t nFormat, uint32_t dwNumDirecti
     int32_t hLock;
     ::CELLIST* pCelList = SRC::CelCmp::gCelCmpCacheHandler.NewLock(&nKey, &hLock);
     pCelList->m_frames.Clear();
-    pCelList->nFormat = nFormat;
+    pCelList->nFormat = format;
     pCelList->nDirections = dwNumDirections;
     pCelList->nFrameCount = 0;
     pCelList->dwFlags = 0;
@@ -127,64 +127,64 @@ double __stdcall MinDouble(double fLeft, double fRight) {
     return fRight;
 }
 
-int32_t __fastcall CountRunLength(char * pDataStart, char * pDataEnd, int32_t nMaxRunLength, BOOL * pIsAtEndFlag, uint32_t * pIsExactMatchFlag) {
+int32_t __fastcall CountRunLength(char * pSrc, char * pEnd, int32_t nMaxRunLength, BOOL * pIsAtEndFlag, uint32_t * pIsExactMatchFlag) {
     int32_t nLine;
-    if (pDataStart >= pDataEnd) {
+    if (pSrc >= pEnd) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x19);
       exit(-1);
     }
 
-    char cFirst = *pDataStart;
+    char cFirst = *pSrc;
     nLine = 0;
     do {
-      if (cFirst != *pDataStart || nLine >= nMaxRunLength) {
+      if (cFirst != *pSrc || nLine >= nMaxRunLength) {
         break;
       }
 
-      pDataStart++;
+      pSrc++;
       nLine++;
-    } while (pDataStart < pDataEnd);
+    } while (pSrc < pEnd);
 
-    if (pDataStart == pDataEnd) {
+    if (pSrc == pEnd) {
       *pIsAtEndFlag = 1;
       *pIsExactMatchFlag = 0;
       return nLine;
     }
 
     *pIsAtEndFlag = 0;
-    for (; pDataStart < pDataEnd && cFirst == *pDataStart; pDataStart++) {}
+    for (; pSrc < pEnd && cFirst == *pSrc; pSrc++) {}
 
-    *pIsExactMatchFlag = (uint32_t)(pDataStart == pDataEnd);
+    *pIsExactMatchFlag = (uint32_t)(pSrc == pEnd);
     return nLine;
 }
 
-int32_t __fastcall SubtileCountRunLengthForByte(char * pCur, char * pEnd, char cSkipByte, int32_t nMaxRunLen, BOOL * pbAtEnd, uint32_t * pbExactMatch) {
+int32_t __fastcall SubtileCountRunLengthForByte(char * pSrc, char * pEnd, char cSkipByte, int32_t nMaxRunLen, BOOL * pbAtEnd, uint32_t * pbExactMatch) {
     int32_t nLine;
-    if (pCur >= pEnd) {
+    if (pSrc >= pEnd) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6f);
       exit(-1);
     }
 
     nLine = 0;
     do {
-      if (*pCur == cSkipByte || nLine >= nMaxRunLen) {
+      if (*pSrc == cSkipByte || nLine >= nMaxRunLen) {
         break;
       }
 
-      pCur++;
+      pSrc++;
       nLine++;
-    } while (pCur < pEnd);
+    } while (pSrc < pEnd);
 
-    if (pCur == pEnd) {
+    if (pSrc == pEnd) {
       *pbAtEnd = 1;
       *pbExactMatch = 0;
       return nLine;
     }
 
     *pbAtEnd = 0;
-    for (; pCur < pEnd && *pCur == cSkipByte; pCur++) {}
+    for (; pSrc < pEnd && *pSrc == cSkipByte; pSrc++) {}
 
-    *pbExactMatch = (uint32_t)(pCur == pEnd);
+    *pbExactMatch = (uint32_t)(pSrc == pEnd);
     return nLine;
 }
 

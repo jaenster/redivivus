@@ -15,7 +15,7 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Forward declarations
-struct D2UIMouseMsgStrc;
+struct PARAMS;
 struct EditBoxImplementation;
 struct UIWidget;
 #ifndef RECON_FPTD_fpEditBoxOnEnter
@@ -24,7 +24,7 @@ typedef int (*fpEditBoxOnEnter)();
 #endif
 #ifndef RECON_FPTD_fpUIWidgetCharFilter
 #define RECON_FPTD_fpUIWidgetCharFilter
-typedef int (__fastcall *fpUIWidgetCharFilter)(::UIWidget * pWidget, struct D2UIMouseMsgStrc * pMsg);
+typedef int (__fastcall *fpUIWidgetCharFilter)(::UIWidget * pWidget, struct PARAMS * pMsg);
 #endif
 
 namespace D2Client::UI::Editbox::EditBoxImplementation {
@@ -41,17 +41,17 @@ void __thiscall SetText(::EditBoxImplementation * pThis, char * szText);
 int __thiscall GetValue(::EditBoxImplementation * pThis);
 void __thiscall GetText(::EditBoxImplementation * pThis, char * szBuffer);
 int __thiscall GetRepeatDelta(::EditBoxImplementation * pThis);
-int __thiscall OnMouseDown(::EditBoxImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnMouseWheel(::EditBoxImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnMouseUp(::EditBoxImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnChar(::EditBoxImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnMouseMove(::EditBoxImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnUpArrow(::EditBoxImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnDownArrow(::EditBoxImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
+int __thiscall OnMouseDown(::EditBoxImplementation * pThis, struct PARAMS * pMsg);
+int __thiscall OnMouseWheel(::EditBoxImplementation * pThis, struct PARAMS * pMsg);
+int __thiscall OnMouseUp(::EditBoxImplementation * pThis, struct PARAMS * pMsg);
+int __thiscall OnChar(::EditBoxImplementation * pThis, struct PARAMS * pMsg);
+int __thiscall OnMouseMove(::EditBoxImplementation * pThis, struct PARAMS * pMsg);
+int __thiscall OnUpArrow(::EditBoxImplementation * pThis, struct PARAMS * pMsg);
+int __thiscall OnDownArrow(::EditBoxImplementation * pThis, struct PARAMS * pMsg);
 void __thiscall SetWidth(::EditBoxImplementation * pThis, int nWidth);
 void __thiscall SetKeyRepeat(::EditBoxImplementation * pThis, BOOL bAllow);
-int __thiscall OnRightArrow(::EditBoxImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
-int __thiscall OnLeftArrow(::EditBoxImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
+int __thiscall OnRightArrow(::EditBoxImplementation * pThis, struct PARAMS * pMsg);
+int __thiscall OnLeftArrow(::EditBoxImplementation * pThis, struct PARAMS * pMsg);
 ::EditBoxImplementation * __thiscall ScalarDeletingDestructor(::EditBoxImplementation * pThis, uint32_t nFlags);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)

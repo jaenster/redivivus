@@ -36,7 +36,7 @@ static_assert(sizeof(void*) != 4 || sizeof(::D2QuestDataA5Q3Strc) == 0x114, "D2_
 
 #ifndef RECON_FPTD_fpExecuteOnUnitFunction
 #define RECON_FPTD_fpExecuteOnUnitFunction
-typedef BOOL (__fastcall *fpExecuteOnUnitFunction)(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg);
+typedef BOOL (__fastcall *fpExecuteOnUnitFunction)(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg);
 #endif
 
 namespace D2Game::Quests::QUESTS::A5Q3 {
@@ -46,8 +46,8 @@ namespace D2Game::Quests::QUESTS::A5Q3 {
 // Pushes log update (0x21) to a player ONLY when the quest is genuinely freshly done:
 // (Completed || FinishedInPreviousGame) && !JustCompleted && !CannotCompleteQuestInGame. Otherwise no-op.
 // 1.14d mac: 0023f111
-BOOL __fastcall NotifyQuestState(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+BOOL __fastcall NotifyQuestState(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bQuestStateResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_PrisonOfIce, QUESTSTATE_Completed);
     if (bQuestStateResult || (bQuestStateResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_PrisonOfIce, QUESTSTATE_FinishedInPreviousGame) , bQuestStateResult != 0)) {
@@ -68,8 +68,8 @@ BOOL __fastcall NotifyQuestState(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void *
 // mirrors the in-memory quest stateFlag into the player's QuestRecord bits: stateFlag==2 -> set Step0x02 (talked to Malah / intro),
 // stateFlag==3 -> set Step0x03 (Anya found/in progress).
 // 1.14d mac: 00244dfa
-BOOL __fastcall UpdateQuestStep(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+BOOL __fastcall UpdateQuestStep(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_PrisonOfIce, QUESTSTATE_Completed);
     if (bQuestState == 1) {
@@ -125,8 +125,8 @@ void __fastcall NpcDeactivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
 namespace D2Game {
 
 // 1.14d mac: 0023cc89
-void __fastcall SetCompleteForPartyMember(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+void __fastcall SetCompleteForPartyMember(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_PrisonOfIce, QUESTSTATE_Completed);
     if (bQuestState == 1) {
@@ -138,17 +138,17 @@ void __fastcall SetCompleteForPartyMember(::SGAMEDATA * pGame, D2UnitStrc * pUni
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return;
     }
 
     eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-    if (eLevel == LEVEL_None) {
+    if (eLevel == LEVEL_ID_NONE) {
       return;
     }
 
-    eAct eActNo = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
+    eAct eActNo = D2Common::Drlg::DrlgGetActNum(eLevel);
     if (eActNo != ACT_V) {
       return;
     }
@@ -165,13 +165,13 @@ namespace D2Game::Quests::QUESTS::A5Q3 {
 // Used as the AI-sub clear callback when the frozen-Anya monster (0x20f) is killed.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a5q3.cpp
 // 1.14d mac: 00245156
-void __fastcall SendQuestStatePacket(D2UnitStrc * pUnit) {
+void __fastcall SendQuestStatePacket(::UNIT * pUnit) {
     D2SCmdQuestAlertStrc aPacketBuf;
     memset(&aPacketBuf, 0, sizeof(aPacketBuf));
     aPacketBuf.nPacketId = ']';
     aPacketBuf.nAlertFlags = ' ';
     aPacketBuf.nQuestId = '!';
-    D2ClientStrc* pClient = UNIT::SUnit::UnitGetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q3.cpp", 0x11e);
+    SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q3.cpp", 0x11e);
     GAME::SCmd::SendQuestState(pClient, &aPacketBuf);
 }
 
@@ -181,14 +181,14 @@ using ::D2Common::Units::GetTypeInline;
 // If it still has an AI sub, clears it (SendQuestStatePacket cb). Otherwise forces Dead skill + lifecycle transition
 // (kills it) and marks pA5Q3->bFrozenAnyaDespawned=1. Used when reward is granted to despawn the captive Anya monster.
 // 1.14d mac: 00244e9f
-BOOL __fastcall OnFrozenAnyaKilled(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall OnFrozenAnyaKilled(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     D2MonsterAiStrc* pMonsterAi;
     D2ModeChangeStrc sKillInfo;
     if (!pUnit || UnitGetClass(pUnit) != 0x20f) {
       return 0;
     }
-    if (GetTypeInline(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
-      pMonsterAi = pUnit->pUnitData.pUnitDataMonster->pMonsterAi;
+    if (GetTypeInline(pUnit) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster) {
+      pMonsterAi = pUnit->uTypeData.pUnitDataMonster->pMonsterAi;
     } else {
       pMonsterAi = 0;
     }
@@ -197,7 +197,7 @@ BOOL __fastcall OnFrozenAnyaKilled(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void
     if (bHasAiSub) {
       Monster::MonsterAI::ClearAISub(pGame, pUnit, SendQuestStatePacket, false);
     } else {
-      Monster::MonsterMode::MonmodeInitModeChange(pUnit, eD2MonsterAnimMode_ns::Dead, &sKillInfo);
+      Monster::MonsterMode::MonmodeInitModeChange(pUnit, MMODE_DEAD, &sKillInfo);
       Monster::MonsterMode::ExecuteLifecycleTransition(pGame, &sKillInfo, 1);
       D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_PrisonOfIce);
       if (pQuestData) {
@@ -208,7 +208,7 @@ BOOL __fastcall OnFrozenAnyaKilled(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void
     return 1;
 }
 
-// SequenceFilter (PrisonOfIce): the quest's fpSequenceFilter. While quest active and stateFlag<5, bootstraps
+// SequenceFilter (PrisonOfIce): the quest's pSequence. While quest active and stateFlag<5, bootstraps
 // stateFlag 0->1. Once past that, chains to the next quest's sequence filter (nSequenceQuestId) so dependent quests
 // (Betrayal of Harrogath) get re-evaluated. Halts on IsBadCodePtr of the chained fn ptr.
 // 1.14d mac: 0023e589
@@ -223,13 +223,13 @@ bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
 
     D2QuestDataStrc* pSequenceQuest = GetQuestDataByQuestNoInternal(pQuestData->pGame, pQuestData->nSequenceQuestId);
     if (pSequenceQuest) {
-      BOOL bBadCodePtr = IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter);
+      BOOL bBadCodePtr = IsBadCodePtr((FARPROC)pQuestData->pSequence);
       if (bBadCodePtr) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x14b);
         exit(-1);
       }
 
-      bool bResult = pSequenceQuest->fpSequenceFilter(pSequenceQuest);
+      bool bResult = pSequenceQuest->pSequence(pSequenceQuest);
       return bResult;
     }
 
@@ -245,7 +245,7 @@ static void __stdcall sSpawnAnyaAndPortal(D2QuestDataStrc * pQuestData, D2QuestD
       return;
     }
 
-    D2UnitStrc* pPresetObject = UNIT::SUnit::FindUnitFromTable(pQuestData->pGame, UNIT_OBJECT, pA5Q3->nPresetObjectGUID);
+    ::UNIT* pPresetObject = UNIT::SUnit::FindUnitFromTable(pQuestData->pGame, UNIT_OBJECT, pA5Q3->nPresetObjectGUID);
     if (!pPresetObject) {
       return;
     }
@@ -258,7 +258,7 @@ static void __stdcall sSpawnAnyaAndPortal(D2QuestDataStrc * pQuestData, D2QuestD
       return;
     }
 
-    D2UnitStrc* pAnya = SpawnMonsterNearCoords(pQuestData->pGame, sInitArg.nX, sInitArg.nY, sInitArg.pRoom, 1, 0x200);
+    ::UNIT* pAnya = SpawnMonsterNearCoords(pQuestData->pGame, sInitArg.nX, sInitArg.nY, sInitArg.pRoom, 1, 0x200);
     if (!pAnya) {
       return;
     }
@@ -273,9 +273,9 @@ static void __stdcall sSpawnAnyaAndPortal(D2QuestDataStrc * pQuestData, D2QuestD
 
     POINT sCoords;
     D2Common::Units::GetCoords(pAnya, &sCoords);
-    D2RoomStrc* pRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pAnya), sCoords.x, sCoords.y);
+    ROOM* pRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pAnya), sCoords.x, sCoords.y);
     if (pRoom) {
-      D2UnitStrc* pPortal = UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0xbd, sCoords.x, sCoords.y, pQuestData->pGame, pRoom, 1, 1, 0);
+      ::UNIT* pPortal = UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0xbd, sCoords.x, sCoords.y, pQuestData->pGame, pRoom, 1, OBJECT_MODE_OPERATING, 0);
       if (pPortal) {
         pA5Q3->bPortalSpawned = 1;
         pA5Q3->nPortalGUID = D2Common::Units::GetGUIDInline(pPortal);
@@ -289,13 +289,13 @@ static void __stdcall sSpawnAnyaAndPortal(D2QuestDataStrc * pQuestData, D2QuestD
 // fires AITHINK timer, sets hitpoints=0, applies Dead skill + lifecycle transition, relinks to update list.
 // Used to despawn quest monsters (frozen/rescued Anya placeholders).
 // 1.14d mac: 0023cd94
-static void __fastcall KillMonsterInstantly(D2UnitStrc * pUnitStrc, D2QuestDataStrc * pQuestData) {
+static void __fastcall KillMonsterInstantly(::UNIT * pUnitStrc, D2QuestDataStrc * pQuestData) {
     D2MonsterAiStrc* pMonsterAi;
     D2ModeChangeStrc sKillInfo;
-    if (!pUnitStrc || UnitGetType(pUnitStrc) != UNIT_MONSTER || !pUnitStrc->pUnitData.pUnitDataMonster) {
+    if (!pUnitStrc || UnitGetType(pUnitStrc) != UNIT_MONSTER || !pUnitStrc->uTypeData.pUnitDataMonster) {
       pMonsterAi = 0;
     } else {
-      pMonsterAi = pUnitStrc->pUnitData.pUnitDataMonster->pMonsterAi;
+      pMonsterAi = pUnitStrc->uTypeData.pUnitDataMonster->pMonsterAi;
     }
 
     BOOL bHasAiSub = Monster::MonsterAI::HasAiSub(pMonsterAi);
@@ -305,8 +305,8 @@ static void __fastcall KillMonsterInstantly(D2UnitStrc * pUnitStrc, D2QuestDataS
 
     D2Common::PATH::DynamicPath::ZeroPathPointsSize(pUnitStrc->pPath.pDynamicPath);
     GAME::Event::RemoveUnitTimersByType(pQuestData->pGame, pUnitStrc, UNITEVENTCALLBACK_AITHINK, 0);
-    D2Common::Stats::StatsEx::SetUnitStat(pUnitStrc, UNITSTAT_hitpoints, 0, 0);
-    Monster::MonsterMode::MonmodeInitModeChange(pUnitStrc, eD2MonsterAnimMode_ns::Dead, &sKillInfo);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnitStrc, STATS_HITPOINTS, 0, 0);
+    Monster::MonsterMode::MonmodeInitModeChange(pUnitStrc, MMODE_DEAD, &sKillInfo);
     sKillInfo.nTargetX = 0;
     sKillInfo.nTargetY = 0;
     Monster::MonsterMode::ExecuteLifecycleTransition(pQuestData->pGame, &sKillInfo, 1);
@@ -319,17 +319,17 @@ static void __fastcall KillMonsterInstantly(D2UnitStrc * pUnitStrc, D2QuestDataS
 // transition, frees DRLG/collision and removes from room. Clears the spawned/active flags in pA5Q3.
 // 1.14d mac: 00244f66
 static void sCleanupQuestMonsters(D2QuestDataStrc * pQuestData) {
-    D2UnitStrc* pAnyaUnit;
+    ::UNIT* pAnyaUnit;
     BOOL bHasAiSubsystem;
     D2ModeChangeStrc sMonsterKill;
-    eD2UnitType eUnitType;
+    UNIT_TYPE eUnitType;
     D2QuestDataA5Q3Strc* pSpecificData = pQuestData->pQuestSpecificData.pA5Q3;
     if (pSpecificData->bFrozenAnyaSpawned && pSpecificData->nAnyaState != 2) {
       D2MonsterAiStrc* pMonsterAi;
       pAnyaUnit = UNIT::SUnit::FindUnitFromTable(pQuestData->pGame, UNIT_MONSTER, pSpecificData->nFrozenAnyaGUID);
       if (pAnyaUnit) {
-        if (UnitGetType(pAnyaUnit) == UNIT_MONSTER && pAnyaUnit->pUnitData.pUnitDataMonster) {
-          pMonsterAi = pAnyaUnit->pUnitData.pUnitDataMonster->pMonsterAi;
+        if (UnitGetType(pAnyaUnit) == UNIT_MONSTER && pAnyaUnit->uTypeData.pUnitDataMonster) {
+          pMonsterAi = pAnyaUnit->uTypeData.pUnitDataMonster->pMonsterAi;
         } else {
           pMonsterAi = 0;
         }
@@ -339,7 +339,7 @@ static void sCleanupQuestMonsters(D2QuestDataStrc * pQuestData) {
           Monster::MonsterAI::ClearAISub(pQuestData->pGame, pAnyaUnit, nullptr, false);
         }
 
-        Monster::MonsterMode::MonmodeInitModeChange(pAnyaUnit, eD2MonsterAnimMode_ns::Dead, &sMonsterKill);
+        Monster::MonsterMode::MonmodeInitModeChange(pAnyaUnit, MMODE_DEAD, &sMonsterKill);
         Monster::MonsterMode::ExecuteLifecycleTransition(pQuestData->pGame, &sMonsterKill, 1);
         eUnitType = UnitGetType(pAnyaUnit);
         D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UnitGetRoom(pAnyaUnit), eUnitType, pSpecificData->nFrozenAnyaGUID);
@@ -383,7 +383,7 @@ void __fastcall KillAnyaMonsterTimer(::SGAMEDATA * pGame) {
     }
 
     D2QuestDataA5Q3Strc* pA5Q3Data = pQuestData->pQuestSpecificData.pA5Q3;
-    D2UnitStrc* pUnit = UNIT::SUnit::FindUnitFromTable(pQuestData->pGame, UNIT_MONSTER, pA5Q3Data->nAnyaCorpseGUID);
+    ::UNIT* pUnit = UNIT::SUnit::FindUnitFromTable(pQuestData->pGame, UNIT_MONSTER, pA5Q3Data->nAnyaCorpseGUID);
     if (!pUnit) {
       return;
     }
@@ -391,7 +391,7 @@ void __fastcall KillAnyaMonsterTimer(::SGAMEDATA * pGame) {
     KillMonsterInstantly(pUnit, pQuestData);
 }
 #endif
-void __fastcall KillAnyaMonsterTimer(::SGAMEDATA * pGame, D2UnitStrc * pObject) {
+void __fastcall KillAnyaMonsterTimer(::SGAMEDATA * pGame, ::UNIT * pObject) {
     bool bHasAiSub;
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_PrisonOfIce);
     if (!pQuestData) {
@@ -399,7 +399,7 @@ void __fastcall KillAnyaMonsterTimer(::SGAMEDATA * pGame, D2UnitStrc * pObject) 
     }
 
     D2QuestDataA5Q3Strc* pA5Q3Data = pQuestData->pQuestSpecificData.pA5Q3;
-    D2UnitStrc* pUnit = UNIT::SUnit::FindUnitFromTable(pQuestData->pGame, UNIT_MONSTER, pA5Q3Data->nAnyaCorpseGUID);
+    ::UNIT* pUnit = UNIT::SUnit::FindUnitFromTable(pQuestData->pGame, UNIT_MONSTER, pA5Q3Data->nAnyaCorpseGUID);
     if (!pUnit) {
       return;
     }
@@ -522,7 +522,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     uint16_t nNpcId = (uint16_t)pQuestArgs->sQuestArgs.sNpcMessage.nNPCNo;
     uint16_t nMessageIndex = pQuestArgs->sQuestArgs.sNpcMessage.nMessageIndex;
     D2BitBufferStrc* pQuestRecord = GetQuestBitBuffer(pGame, pQuestArgs->pPlayer);
-    if (nNpcId == MonsterUnitMalah) {
+    if (nNpcId == MONSTERCLASS_MALAH) {
       if (nMessageIndex == 0x4e94) {
         pQuestDataEx->bMalachaiTalked = 1;
         SetStateFlag(pQuestData, 2, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q3.cpp", 0x208);
@@ -541,7 +541,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
         }
 
         pQuestDataEx->nIceItemCount++;
-        D2ClientStrc* pClient = UNIT::SUnit::UnitGetClient(pQuestArgs->pPlayer, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q3.cpp", 0x214);
+        SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pQuestArgs->pPlayer, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q3.cpp", 0x214);
         D2SCmdQuestAlertStrc sPacket;
         memset(&sPacket, 0, sizeof(sPacket));
         sPacket.nPacketId = 0x5d;
@@ -560,7 +560,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
 
           // Malah's part (dialog 0x4ea4) is done: the "rt2 " gift was granted.
           D2Common::QuestRecord::SetQuestState(pQuestRecord, QUEST_PrisonOfIce, QUESTSTATE_Step0x08);
-          D2ClientStrc* pClient = UNIT::SUnit::UnitGetClient(pQuestArgs->pPlayer, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q3.cpp", 0x22b);
+          SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pQuestArgs->pPlayer, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q3.cpp", 0x22b);
           D2SCmdQuestAlertStrc sPacket;
           memset(&sPacket, 0, sizeof(sPacket));
           sPacket.nPacketId = 0x5d;
@@ -592,9 +592,9 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
           return;
         }
 
-        if ((D2Common::QuestRecord::GetQuestState(pQuestRecord, pQuestData->nQuestIdReal, QUESTSTATE_Completed) || D2Common::QuestRecord::GetQuestState(pQuestRecord, pQuestData->nQuestIdReal, QUESTSTATE_FinishedInPreviousGame))
+        if ((D2Common::QuestRecord::GetQuestState(pQuestRecord, pQuestData->eFilter, QUESTSTATE_Completed) || D2Common::QuestRecord::GetQuestState(pQuestRecord, pQuestData->eFilter, QUESTSTATE_FinishedInPreviousGame))
             && !pQuestDataEx->bScrollOfResistanceUsed && D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_PrisonOfIce, QUESTSTATE_Step0x08)
-            && !D2Common::QuestRecord::GetQuestState(pQuestRecord, pQuestData->nQuestIdReal, QUESTSTATE_Step0x07)
+            && !D2Common::QuestRecord::GetQuestState(pQuestRecord, pQuestData->eFilter, QUESTSTATE_Step0x07)
             && !ITEMS::Items::Drop::HasQuestItem(pQuestArgs->pGame, pQuestArgs->pPlayer, 0x20327274)) {
           if (ItemRewardItemInInventory(pQuestArgs->pGame, pQuestArgs->pPlayer, 0x20327274, 0, QUALITY_NORMAL, 1)) {
             pQuestDataEx->bScrollOfResistanceUsed = 1;
@@ -602,13 +602,13 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
         }
         return;
       }
-    } else if (nNpcId == MonsterUnitDrehya1 && nMessageIndex == 0x4ea8) {
+    } else if (nNpcId == MONSTERCLASS_DREHYA && nMessageIndex == 0x4ea8) {
       if (!D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_PrisonOfIce, QUESTSTATE_RewardAwaits) || D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_PrisonOfIce, QUESTSTATE_Completed)) {
         return;
       }
 
       D2Quest33RewardListStrc* pClassRewards = &D2Quest33RewardListStrc_NORMAL;
-      uint32_t nPlayerLevel = D2Common::Stats::StatsEx::GetUnitStat(pQuestArgs->pPlayer, UNITSTAT_level, 0);
+      uint32_t nPlayerLevel = D2Common::Stats::StatsEx::GetUnitStat(pQuestArgs->pPlayer, STATS_LEVEL, 0);
       switch (pQuestArgs->pGame->nDifficulty) {
         case 1:
           if (pQuestArgs->pGame->nGameType == SGAMETYPE_SINGLEPLAYER || nPlayerLevel > 45) {
@@ -630,7 +630,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
       int nPlayerClassId = !pQuestArgs->pPlayer ? -1 : UnitGetClass(pQuestArgs->pPlayer);
       uint32_t nRandIndex = D2Common::Seed::UnitGetModuloFromSeed(GetQuestControlSeed(pQuestArgs->pGame), pClassRewards->sClassRewads[nPlayerClassId].nPriceCount);
       int32_t nItemCode = ((const int32_t*)pClassRewards->sClassRewads[nPlayerClassId].szPriceList)[nRandIndex];
-      D2UnitStrc* pItem = ItemRewardItemInInventory(pQuestArgs->pGame, pQuestArgs->pPlayer, nItemCode, ITEMS::Items::Drop::GetLevel(pQuestArgs->pPlayer, LEVEL_None), QUALITY_RARE, 1);
+      ::UNIT* pItem = ItemRewardItemInInventory(pQuestArgs->pGame, pQuestArgs->pPlayer, nItemCode, ITEMS::Items::Drop::GetLevel(pQuestArgs->pPlayer, LEVEL_ID_NONE), QUALITY_RARE, 1);
       if (!pItem) {
         return;
       }
@@ -673,7 +673,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
 // PropagateCompleteToParty (PrisonOfIce): iterator cb. If this player has JustCompleted set, propagate completion
 // to every party member via SetCompleteForPartyMember. Spreads the "Anya rescued" credit across the party.
 // 1.14d mac: 0023f54c
-BOOL __fastcall PropagateCompleteToParty(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall PropagateCompleteToParty(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     D2BitBufferStrc* pQuestRecord = GetQuestBitBuffer(pGame, pUnit);
     BOOL bJustCompleted = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_PrisonOfIce, QUESTSTATE_JustCompleted);
     if (bJustCompleted) {
@@ -691,8 +691,8 @@ BOOL __fastcall PropagateCompleteToParty(::SGAMEDATA * pGame, D2UnitStrc * pUnit
 // RewardAwaits, not JustCompleted) it sets CannotCompleteQuestInGame and pushes a 0x21 quest-state packet — locks
 // out players who joined too late to get credit this game.
 // 1.14d mac: 0023f5c9
-BOOL __fastcall SetCannotComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+BOOL __fastcall SetCannotComplete(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_PrisonOfIce, QUESTSTATE_Completed);
     if (bQuestState != 1) {
@@ -724,16 +724,16 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
     int nTargetClassId;
     uint32_t nGossipIndex;
     ::SGAMEDATA* pGame;
-    pGame = pQuestData->pGame; // steer-ok: the original reads pQuestData->pGame before the GetPlayerData call
+    pGame = pQuestData->pGame; // steer-ok: the original reads pQuestData->pGame before the UnitGetPlayerInfo call
     D2UnitDataPlayerStrc* pPlayerData;
-    pPlayerData = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer);
+    pPlayerData = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer);
     D2BitBufferStrc* pBitBuffer;
     pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bIsJustCompleted;
-    bIsJustCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Completed);
+    bIsJustCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_Completed);
     BOOL bIsCompleted;
-    bIsCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_JustCompleted);
-    D2UnitStrc* pTargetUnit;
+    bIsCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_JustCompleted);
+    ::UNIT* pTargetUnit;
     pTargetUnit = pQuestArgs->pTarget;
     if (!pTargetUnit) {
       nTargetClassId = -1;
@@ -748,7 +748,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
         return;
       }
 
-      Monster::MonsterMode::MonmodeInitModeChange(pTargetUnit, eD2MonsterAnimMode_ns::Dead, &sKillInfo);
+      Monster::MonsterMode::MonmodeInitModeChange(pTargetUnit, MMODE_DEAD, &sKillInfo);
       Monster::MonsterMode::ExecuteLifecycleTransition(pQuestArgs->pGame, &sKillInfo, 1);
       return;
     }
@@ -766,11 +766,11 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
         return;
       }
 
-      bQuestStateResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Completed);
-      if ((bQuestStateResult || (bQuestStateResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_FinishedInPreviousGame) , bQuestStateResult != 0)) && !pQuestSpecificData->bScrollOfResistanceUsed) {
+      bQuestStateResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_Completed);
+      if ((bQuestStateResult || (bQuestStateResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_FinishedInPreviousGame) , bQuestStateResult != 0)) && !pQuestSpecificData->bScrollOfResistanceUsed) {
         bQuestStateResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_PrisonOfIce, QUESTSTATE_Step0x08);
         if (bQuestStateResult) {
-          bQuestStateResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Step0x07);
+          bQuestStateResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_Step0x07);
           if (!bQuestStateResult) {
             pTargetUnit = ITEMS::Items::Drop::HasQuestItem(pQuestArgs->pGame, pQuestArgs->pPlayer, 0x20327274);
             if (!pTargetUnit) {
@@ -784,7 +784,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
       }
     }
 
-    bQuestStateResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_RewardAwaits);
+    bQuestStateResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_RewardAwaits);
     if (bQuestStateResult) {
       if (nTargetClassId == 0x200) {
         bQuestStateResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_PrisonOfIce, QUESTSTATE_Step0x09);
@@ -842,7 +842,7 @@ void __fastcall PlayerLeavesGameCallback(D2QuestDataStrc * pQuestData, D2QuestAr
     }
 
     RemovePlayerFromList(&pQuestGUID->sQuestGUID, nPlayerGUID);
-    D2UnitStrc* pScrollItem = ITEMS::Items::Drop::HasQuestItem(pQuestArgs->pGame, pQuestArgs->pPlayer, 0x20656369);
+    ::UNIT* pScrollItem = ITEMS::Items::Drop::HasQuestItem(pQuestArgs->pGame, pQuestArgs->pPlayer, 0x20656369);
     if (!pScrollItem) {
       return;
     }
@@ -887,8 +887,8 @@ void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
       RemovePlayerFromQuest(pQuestData, pQuestArgs);
       if (pQuestData->nStateFlag == 2) {
         ::SGAMEDATA* pGame = pQuestArgs->pGame;
-        D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer)->pQuestRecord[pGame->nDifficulty];
-        if (D2Common::QuestRecord::GetQuestState(pQuestRecord, pQuestData->nQuestIdReal, QUESTSTATE_Completed) == 1 || D2Common::QuestRecord::GetQuestState(pQuestRecord, pQuestData->nQuestIdReal, QUESTSTATE_RewardAwaits) == 1) {
+        D2BitBufferStrc* pQuestRecord = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer)->pQuestRecord[pGame->nDifficulty];
+        if (D2Common::QuestRecord::GetQuestState(pQuestRecord, pQuestData->eFilter, QUESTSTATE_Completed) == 1 || D2Common::QuestRecord::GetQuestState(pQuestRecord, pQuestData->eFilter, QUESTSTATE_RewardAwaits) == 1) {
           return;
         }
 
@@ -915,15 +915,15 @@ void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
     }
 }
 
-// fpActiveFilter callback for A5Q3 Prison of Ice: decides per-NPC whether a quest interaction icon is shown. Malah (0x201): show if RewardAwaits and Step0x08 not set; hide if Completed or RewardAwaits without active state; show on stateFlag==1; gate on scroll count when stateFlag==4. Frozen Anya monster (0x20f): show only while quest is active (bIsNotIntroduction), stateFlag<=4, and the player does not carry the ice scroll. Rescued Anya (0x200): show if RewardAwaits and Step0x09 not set.
+// pActiveFilter callback for A5Q3 Prison of Ice: decides per-NPC whether a quest interaction icon is shown. Malah (0x201): show if RewardAwaits and Step0x08 not set; hide if Completed or RewardAwaits without active state; show on stateFlag==1; gate on scroll count when stateFlag==4. Frozen Anya monster (0x20f): show only while quest is active (bIsNotIntroduction), stateFlag<=4, and the player does not carry the ice scroll. Rescued Anya (0x200): show if RewardAwaits and Step0x09 not set.
 // 1.14d mac: 0023ce82
-bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx) {
+bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, ::UNIT * pUnit, D2BitBufferStrc * pBitBuffer, ::UNIT * pUnitEx) {
     if (nTargetClassId == 0x201) {
-      if (D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_RewardAwaits) && !D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_PrisonOfIce, QUESTSTATE_Step0x08)) {
+      if (D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_RewardAwaits) && !D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_PrisonOfIce, QUESTSTATE_Step0x08)) {
         return true;
       }
 
-      if (D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Completed) || D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_RewardAwaits)) {
+      if (D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_Completed) || D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_RewardAwaits)) {
         return false;
       }
 
@@ -939,7 +939,7 @@ bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassI
         return true;
       }
     } else if (nTargetClassId == 0x200) {
-      if (!D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_RewardAwaits)) {
+      if (!D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_RewardAwaits)) {
         return false;
       }
 
@@ -954,17 +954,17 @@ bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassI
 // AddBonusResistances (PrisonOfIce reward effect): allocates a stat list and grants +nBonusValue to all four resistances
 // (fire/light/cold/poison) on the player, then sends the four attribute updates. This is the Scroll of Resistance reward.
 // 1.14d mac: 0023cfdb
-void __fastcall AddBonusResistances(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t nBonusValue) {
-    D2StatListExStrc* pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 0, 0, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
+void __fastcall AddBonusResistances(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t nBonusValue) {
+    D2StatListExStrc* pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 0, 0, !pUnit ? NUM_UNITTYPE : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
     if (!pStatsEx) {
       return;
     }
 
     D2Common::Stats::StatsEx::AttachStatListToUnit(pUnit, pStatsEx, 1);
-    D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_fireresist, nBonusValue, 0);
-    D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_lightresist, nBonusValue, 0);
-    D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_coldresist, nBonusValue, 0);
-    D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_poisonresist, nBonusValue, 0);
+    D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, STATS_FIRERESIST, nBonusValue, 0);
+    D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, STATS_LIGHTRESIST, nBonusValue, 0);
+    D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, STATS_COLDRESIST, nBonusValue, 0);
+    D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, STATS_POISONRESIST, nBonusValue, 0);
     PLAYER::PlayerMsg::SendAttributeUpdate(pUnit, 0x27, nBonusValue, pUnit);
     PLAYER::PlayerMsg::SendAttributeUpdate(pUnit, 0x29, nBonusValue, pUnit);
     PLAYER::PlayerMsg::SendAttributeUpdate(pUnit, 0x2b, nBonusValue, pUnit);
@@ -974,27 +974,27 @@ void __fastcall AddBonusResistances(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uin
 // CalculateBonusResistances (PrisonOfIce reward applicator): sums +10 all-res for each difficulty (Normal/NM/Hell record
 // pools 1/2/3) where the player has Step0x07 set (Scroll-of-Resistance used). Applies total via AddBonusResistances on join.
 // 1.14d mac: 0023d11b
-void __fastcall CalcBonusResistances(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void __fastcall CalcBonusResistances(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     BOOL _bHasScrollQuestState;
     bool bHasScrollQuestState;
     eD2QuestState eScrollState = QUESTSTATE_Step0x07;
     eD2Quests eQuestId = QUEST_PrisonOfIce;
     uint32_t nBonusTotal = 0;
-    _bHasScrollQuestState = D2Common::QuestRecord::GetQuestState(D2Common::Units::GetPlayerData(pUnit)->pQuestRecord[0], eQuestId, eScrollState);
+    _bHasScrollQuestState = D2Common::QuestRecord::GetQuestState(D2Common::Units::UnitGetPlayerInfo(pUnit)->pQuestRecord[0], eQuestId, eScrollState);
     if (_bHasScrollQuestState) {
       nBonusTotal = 10;
     }
 
     eD2QuestState eScrollStateInner = QUESTSTATE_Step0x07;
     eD2Quests eQuestIdInner = QUEST_PrisonOfIce;
-    _bHasScrollQuestState = D2Common::QuestRecord::GetQuestState(D2Common::Units::GetPlayerData(pUnit)->pQuestRecord[1], eQuestIdInner, eScrollStateInner);
+    _bHasScrollQuestState = D2Common::QuestRecord::GetQuestState(D2Common::Units::UnitGetPlayerInfo(pUnit)->pQuestRecord[1], eQuestIdInner, eScrollStateInner);
     if (_bHasScrollQuestState) {
       nBonusTotal += 10;
     }
 
     eD2QuestState eScrollStateInner2 = QUESTSTATE_Step0x07;
     eD2Quests eQuestIdInner2 = QUEST_PrisonOfIce;
-    _bHasScrollQuestState = D2Common::QuestRecord::GetQuestState(D2Common::Units::GetPlayerData(pUnit)->pQuestRecord[2], eQuestIdInner2, eScrollStateInner2);
+    _bHasScrollQuestState = D2Common::QuestRecord::GetQuestState(D2Common::Units::UnitGetPlayerInfo(pUnit)->pQuestRecord[2], eQuestIdInner2, eScrollStateInner2);
     if (_bHasScrollQuestState) {
       nBonusTotal += 10;
     }
@@ -1016,7 +1016,7 @@ void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestA
     }
 
     D2BitBufferStrc* pBitBuffer = GetQuestBitBuffer(pQuestArgs->pGame, pQuestArgs->pPlayer);
-    if (D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Completed) || D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_FinishedInPreviousGame)) {
+    if (D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_Completed) || D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_FinishedInPreviousGame)) {
       pA5Q3Data->nAnyaState = 2;
       pA5Q3Data->nAnyaStateExtra = 1;
       return;
@@ -1025,10 +1025,10 @@ void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestA
       return;
     }
 
-    if (D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Step0x03)) {
+    if (D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_Step0x03)) {
       pQuestData->nStateFlag = 3;
       pQuestData->nStateFlagPrev = 1;
-    } else if (D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Step0x02)) {
+    } else if (D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_Step0x02)) {
       pQuestData->nStateFlag = 2;
       pQuestData->nStateFlagPrev = 1;
     }
@@ -1044,7 +1044,7 @@ void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestA
 // sets QUEST_BetrayalOfHaggorath CannotCompleteQuestInGame — Nihlathak quest is locked until Anya is rescued.
 // 1.14d mac: 0023e2f8
 void __fastcall PlayerJoinedGameCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
-    D2UnitStrc* pScrollItem = ITEMS::Items::Drop::HasQuestItem(pQuestArgs->pGame, pQuestArgs->pPlayer, 0x20656369);
+    ::UNIT* pScrollItem = ITEMS::Items::Drop::HasQuestItem(pQuestArgs->pGame, pQuestArgs->pPlayer, 0x20656369);
     if (pScrollItem) {
       pQuestData->pQuestSpecificData.pA5Q3->nIceItemCount++;
     }
@@ -1057,9 +1057,9 @@ void __fastcall PlayerJoinedGameCallback(D2QuestDataStrc * pQuestData, D2QuestAr
       return;
     }
 
-    struct D2UnitStrc* t2_c1 = pQuestArgs->pPlayer;
+    struct UNIT* t2_c1 = pQuestArgs->pPlayer;
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(t2_c1);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(t2_c1);
     D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
     BOOL bQuestStateResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_PrisonOfIce, QUESTSTATE_RewardAwaits);
     if (bQuestStateResult) {
@@ -1086,8 +1086,8 @@ void __fastcall PlayerJoinedGameCallback(D2QuestDataStrc * pQuestData, D2QuestAr
 // sets the shared flag pA5Q3->bScrollOfResistanceFound=1 (note: reads the quest data via QUESTINT_ToolsOfTheTrade internal-no which the
 // union aliases here). Used to test whether anyone in the party still carries the Scroll of Resistance.
 // 1.14d mac: 0023d1d0
-void __fastcall CheckPlayerHasScrollOfResistance(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
-    D2UnitStrc* pScrollItem = ITEMS::Items::Drop::HasQuestItem(pGame, pUnit, 0x20656369);
+void __fastcall CheckPlayerHasScrollOfResistance(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
+    ::UNIT* pScrollItem = ITEMS::Items::Drop::HasQuestItem(pGame, pUnit, 0x20656369);
     if (!pScrollItem) {
       return;
     }
@@ -1104,8 +1104,8 @@ void __fastcall CheckPlayerHasScrollOfResistance(::SGAMEDATA * pGame, D2UnitStrc
 
 // sCheckPartyHasScrollOfResistance (PrisonOfIce): returns 1 if this player holds the "ice " scroll, else scans the
 // whole party via CheckPlayerHasScrollOfResistance and returns whether anyone holds it (bScrollOfResistanceFound).
-static uint32_t sCheckPartyHasScrollOfResistance(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit) {
-    D2UnitStrc* pScrollItem = ITEMS::Items::Drop::HasQuestItem(pQuestData->pGame, pUnit, 0x20656369);
+static uint32_t sCheckPartyHasScrollOfResistance(D2QuestDataStrc * pQuestData, ::UNIT * pUnit) {
+    ::UNIT* pScrollItem = ITEMS::Items::Drop::HasQuestItem(pQuestData->pGame, pUnit, 0x20656369);
     if (pScrollItem) {
       return 1;
     }
@@ -1121,9 +1121,9 @@ static uint32_t sCheckPartyHasScrollOfResistance(D2QuestDataStrc * pQuestData, D
     return (uint32_t)(pnQuestSpecificData->bScrollOfResistanceFound != 0);
 }
 
-// A5Q3 (Prison of Ice) fpStatusFilter callback. Writes a quest-log display sub-state byte into *nUnknown based on the player's per-difficulty bit-buffer. If Completed: returns true with *nUnknown=0. If RewardAwaits/JustCompleted: maps Step0x08/Step0x09 flags to values 5/6/0xd. Otherwise: checks party for Scroll of Resistance (4), CannotComplete (0xc), or falls back to nStateFlagPrev. Always returns true.
+// A5Q3 (Prison of Ice) pStatusFilter callback. Writes a quest-log display sub-state byte into *nUnknown based on the player's per-difficulty bit-buffer. If Completed: returns true with *nUnknown=0. If RewardAwaits/JustCompleted: maps Step0x08/Step0x09 flags to values 5/6/0xd. Otherwise: checks party for Scroll of Resistance (4), CannotComplete (0xc), or falls back to nStateFlagPrev. Always returns true.
 // 1.14d mac: 0023e3e7
-bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode) {
+bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, ::UNIT * pUnit, D2BitBufferStrc * pBitBuffer, D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode) {
     bool bQuestStateResult;
     *pbyStatusCode = '\0';
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBufferEx, QUEST_PrisonOfIce, QUESTSTATE_Completed);
@@ -1160,16 +1160,16 @@ bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit, D
       }
     }
 
-    bQuestState = D2Common::QuestRecord::GetQuestState(pBitBufferEx, pQuestData->nQuestIdReal, QUESTSTATE_Step0x08);
+    bQuestState = D2Common::QuestRecord::GetQuestState(pBitBufferEx, pQuestData->eFilter, QUESTSTATE_Step0x08);
     if (bQuestState) {
-      bQuestState = D2Common::QuestRecord::GetQuestState(pBitBufferEx, pQuestData->nQuestIdReal, QUESTSTATE_Step0x09);
+      bQuestState = D2Common::QuestRecord::GetQuestState(pBitBufferEx, pQuestData->eFilter, QUESTSTATE_Step0x09);
       if (!bQuestState) {
         *pbyStatusCode = '\x06';
         return true;
       }
     }
 
-    bQuestState = D2Common::QuestRecord::GetQuestState(pBitBufferEx, pQuestData->nQuestIdReal, QUESTSTATE_Step0x08);
+    bQuestState = D2Common::QuestRecord::GetQuestState(pBitBufferEx, pQuestData->eFilter, QUESTSTATE_Step0x08);
     if (!bQuestState) {
       *pbyStatusCode = '\x05';
       return true;
@@ -1181,29 +1181,29 @@ bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit, D
 
 // InitData (PrisonOfIce constructor): allocates the 0x114-byte A5Q3 quest-specific block and wires the quest:
 // nQuestIdReal=QUEST_PrisonOfIce, state handlers (00/02/03/0a/0b/0d/0e), NPC gossip table (Malah 0x201 str 0x4e94),
-// fpStatusFilter/fpActiveFilter/fpSequenceFilter, nInitNo=5, nSequenceQuestId chain. Zeros Anya state fields.
+// pStatusFilter/pActiveFilter/pSequence, nInitNo=5, nSequenceQuestId chain. Zeros Anya state fields.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a5q3.cpp
 // 1.14d mac: 0023d219
 void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     memset(&pQuestData->sStateFunctions, 0, sizeof(pQuestData->sStateFunctions));
     ::SGAMEDATA* pGameTmp = pQuestData->pGame;
-    pQuestData->sStateFunctions.fpQuestStateHandler[10] = PlayerLeavesGameCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[3] = ChangedLevelCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0] = NpcActivateCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[2] = NpcDeactivateCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xb] = ScrollMessageCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xd] = PlayerStartedGameCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xe] = PlayerJoinedGameCallback;
+    pQuestData->sStateFunctions.pCallback[10] = PlayerLeavesGameCallback;
+    pQuestData->sStateFunctions.pCallback[QUESTCALLBACK_CHANGEDLEVEL] = ChangedLevelCallback;
+    pQuestData->sStateFunctions.pCallback[0] = NpcActivateCallback;
+    pQuestData->sStateFunctions.pCallback[2] = NpcDeactivateCallback;
+    pQuestData->sStateFunctions.pCallback[0xb] = ScrollMessageCallback;
+    pQuestData->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERSTARTEDGAME] = PlayerStartedGameCallback;
+    pQuestData->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERJOINEDGAME] = PlayerJoinedGameCallback;
     pQuestData->pNpcMessages = A5Q3::aNpcGossipData;
     pQuestData->bIsActive = '\x01';
     pQuestData->nStateFlag = 0;
     D2QuestDataA5Q3Strc* pQuestSpecificData = D2_NEW_POOL_AT(pGameTmp->pMemoryPool, D2QuestDataA5Q3Strc, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q3.cpp", 0x5ca);
     pQuestData->pQuestSpecificData.pA5Q3 = pQuestSpecificData;
-    pQuestData->nQuestIdReal = QUEST_PrisonOfIce;
-    pQuestData->fpStatusFilter = StatusFilter;
+    pQuestData->eFilter = QUEST_PrisonOfIce;
+    pQuestData->pStatusFilter = StatusFilter;
     pQuestData->nInitNo = 5;
-    pQuestData->fpActiveFilter = ActiveFilter;
-    pQuestData->fpSequenceFilter = SequenceFilter;
+    pQuestData->pActiveFilter = ActiveFilter;
+    pQuestData->pSequence = SequenceFilter;
     pQuestData->nSequenceQuestId = QUEST_Act4Traversed;
     memset(pQuestSpecificData, 0, sizeof(*pQuestSpecificData));
     SetPlayerCountToZero(&pQuestSpecificData->sQuestGUID);
@@ -1216,7 +1216,7 @@ using ::D2Common::Units::GetGUIDInline;
 // SpawnFrozenAnya (PrisonOfIce): creates the frozen-Anya OBJECT (classId 0x22e) at the unit's coords once, marking it
 // resurrect/init and storing its GUID. On failure retries via a +0x19-frame timer event. This is the ice-block Anya.
 // 1.14d mac: 0023e797
-void __fastcall SpawnFrozenAnya(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void __fastcall SpawnFrozenAnya(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_PrisonOfIce);
     if (!(pQuestData && pQuestData->bIsNotIntroduction != '\0')) {
       return;
@@ -1227,7 +1227,7 @@ void __fastcall SpawnFrozenAnya(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
       return;
     }
 
-    D2UnitStrc* pFrozenAnya = UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0x22e, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), pGame, D2Common::Units::UnitGetRoom(pUnit), true, 0, 0);
+    ::UNIT* pFrozenAnya = UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0x22e, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), pGame, D2Common::Units::UnitGetRoom(pUnit), true, OBJECT_MODE_NEUTRAL, 0);
     if (pFrozenAnya) {
       pFrozenAnya->eUnitFlags |= UNITFLAG_ISRESURRECT | UNITFLAG_ISINIT;
       pQuestSpecificData->bFrozenAnyaSpawning = '\x01';
@@ -1287,7 +1287,7 @@ void __fastcall InitFuncNihlathakStartInTown(D2ObjectInitFnArg * pInitArg) {
       return;
     }
 
-    D2UnitStrc* pSpawnedMonster = SpawnMonsterNearCoords(pInitArg->pGame, pInitArg->nX, pInitArg->nY, pInitArg->pRoom, 1, 0x202);
+    ::UNIT* pSpawnedMonster = SpawnMonsterNearCoords(pInitArg->pGame, pInitArg->nX, pInitArg->nY, pInitArg->pRoom, 1, 0x202);
     if (!pSpawnedMonster) {
       return;
     }
@@ -1317,9 +1317,9 @@ void __fastcall InitFuncNihlathakStartOutsideTown(D2ObjectInitFnArg * pInitArg) 
       return;
     }
 
-    const uint32_t nSuperUnique = static_cast<uint16_t>(D2Common::ITEMS::Items::sgptDataTable->aTxtSuperUniquesHardcoded[0x3c]);
+    const uint32_t nSuperUnique = static_cast<uint16_t>(D2Common::ITEMS::Items::sgptDataTable->pwSuperUniqueLookup[0x3c]);
     int32_t nMonsterClassId = D2Common::DATATBLS::MonsterTbls::MapSuperUniqueId(2, nSuperUnique);
-    D2UnitStrc* pSpawnedMonster = Monsters::Spawn::SpawnMonster(pInitArg->pGame, pInitArg->pRoom, nMonsterClassId, pInitArg->nX, pInitArg->nY, 1);
+    ::UNIT* pSpawnedMonster = Monsters::Spawn::SpawnMonster(pInitArg->pGame, pInitArg->pRoom, nMonsterClassId, pInitArg->nX, pInitArg->nY, MMODE_NEUTRAL);
     if (!pSpawnedMonster) {
       return;
     }
@@ -1331,24 +1331,24 @@ void __fastcall InitFuncNihlathakStartOutsideTown(D2ObjectInitFnArg * pInitArg) 
 // AnyaTimerCallback (PrisonOfIce): per-frame anim driver for the rescued Anya NPC walking to/within Harrogath.
 // Neutral->Walk; while Walk in Harrogath counts ticks until bAnyaCanRun (then Run), elsewhere waits for bAnyaReachable;
 // Run->GetHit. Re-arms itself each frame (+0x19). Animates Anya's escort back to town.
-void __fastcall AnyaTimerCallback(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit) {
-    eD2MonsterAnimMode eCurrentMode;
-    D2RoomStrc* pUnitRoom;
+void __fastcall AnyaTimerCallback(D2QuestDataStrc * pQuestData, ::UNIT * pUnit) {
+    eD2ObjectAnimMode eCurrentMode;
+    ROOM* pUnitRoom;
     eD2LevelId eLevelId;
     D2QuestDataA5Q3Strc* pA5Q3Data;
     if (!pUnit) {
-      eCurrentMode = Death;
+      eCurrentMode = OBJECT_MODE_NEUTRAL;
     } else {
       eCurrentMode = UnitGetMode(pUnit);
     }
 
     switch (eCurrentMode) {
-      case eD2MonsterAnimMode_ns::Neutral:
+      case OBJECT_MODE_OPERATING:
         {
-          D2Common::Units::ChangeAnimMode(pUnit, Walk);
+          D2Common::Units::ChangeAnimMode(pUnit, OBJECT_MODE_OPENED);
           break;
         }
-      case Walk:
+      case OBJECT_MODE_OPENED:
         {
           pA5Q3Data = pQuestData->pQuestSpecificData.pA5Q3;
           pUnitRoom = D2Common::Units::UnitGetRoom(pUnit);
@@ -1359,10 +1359,10 @@ void __fastcall AnyaTimerCallback(D2QuestDataStrc * pQuestData, D2UnitStrc * pUn
               pA5Q3Data->bAnyaCanRun = 1;
             }
             if (pA5Q3Data->bAnyaCanRun) {
-              D2Common::Units::ChangeAnimMode(pUnit, eD2MonsterAnimMode_ns::GetHit);
+              D2Common::Units::ChangeAnimMode(pUnit, OBJECT_MODE_SPECIAL0);
             }
           } else if (pA5Q3Data->bAnyaReachable) {
-            D2Common::Units::ChangeAnimMode(pUnit, eD2MonsterAnimMode_ns::GetHit);
+            D2Common::Units::ChangeAnimMode(pUnit, OBJECT_MODE_SPECIAL0);
           }
 
           break;
@@ -1371,9 +1371,9 @@ void __fastcall AnyaTimerCallback(D2QuestDataStrc * pQuestData, D2UnitStrc * pUn
         {
           break;
         }
-      case eD2MonsterAnimMode_ns::GetHit:
+      case OBJECT_MODE_SPECIAL0:
         {
-          D2Common::Units::ChangeAnimMode(pUnit, eD2MonsterAnimMode_ns::Attack1);
+          D2Common::Units::ChangeAnimMode(pUnit, OBJECT_MODE_SPECIAL1);
           break;
         }
     }
@@ -1401,8 +1401,8 @@ BOOL __thiscall GetAnyaCoordinates(::SGAMEDATA * pGame, int32_t * pOutCoords) {
 // SpawnPortalNearAnya (PrisonOfIce): creates the town-portal OBJECT (classId 0xbd) at stored coords in a nearby
 // valid room (nudging coords +3 if none found), once. Records portal GUID. The portal Anya uses to return to Harrogath.
 // 1.14d mac: 0023ebb4
-BOOL __fastcall SpawnPortalNearAnya(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    D2UnitStrc* pPortalUnit;
+BOOL __fastcall SpawnPortalNearAnya(::SGAMEDATA * pGame, ::UNIT * pUnit) {
+    ::UNIT* pPortalUnit;
     D2QuestDataA5Q3Strc* pQuestSpecificA1Q4b;
     int nPortalX;
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_PrisonOfIce);
@@ -1418,12 +1418,12 @@ BOOL __fastcall SpawnPortalNearAnya(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
       return 0;
     }
 
-    D2RoomStrc* pNearbyRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), pA5Q3Data->sAnyaPosition.x, pA5Q3Data->sAnyaPosition.y);
+    ROOM* pNearbyRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), pA5Q3Data->sAnyaPosition.x, pA5Q3Data->sAnyaPosition.y);
     if (!pNearbyRoom) {
       pA5Q3Data->sAnyaPosition.x += 3;
       pA5Q3Data->sAnyaPosition.y += 3;
     } else {
-      pPortalUnit = UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0xbd, pA5Q3Data->sAnyaPosition.x, pA5Q3Data->sAnyaPosition.y, pGame, pNearbyRoom, 1, 1, 0);
+      pPortalUnit = UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0xbd, pA5Q3Data->sAnyaPosition.x, pA5Q3Data->sAnyaPosition.y, pGame, pNearbyRoom, 1, OBJECT_MODE_OPERATING, 0);
       if (pPortalUnit) {
         pA5Q3Data->bAnyaPositionStored = 1;
         pA5Q3Data->nAnyaPortalGUID = UnitGetId(pPortalUnit);
@@ -1437,7 +1437,7 @@ BOOL __fastcall SpawnPortalNearAnya(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 // GetAnyaOrPortalCoords (PrisonOfIce): if Anya-state set, outputs the stored Anya position (or live coords if not
 // yet stored) into pPoint. Returns 1 on success.
 // 1.14d mac: 0023ed2c
-BOOL __fastcall GetAnyaOrPortalCoords(::SGAMEDATA * pGame, D2UnitStrc * pUnit, POINT * pPoint) {
+BOOL __fastcall GetAnyaOrPortalCoords(::SGAMEDATA * pGame, ::UNIT * pUnit, POINT * pPoint) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_PrisonOfIce);
     if (!pQuestData) {
       return 0;
@@ -1460,7 +1460,7 @@ BOOL __fastcall GetAnyaOrPortalCoords(::SGAMEDATA * pGame, D2UnitStrc * pUnit, P
 // StoreAnyaPosition (PrisonOfIce): captures the rescued-Anya unit's current coords into pA5Q3->sAnyaPosition and
 // sets the position-valid flag.
 // 1.14d mac: 0023ed9a
-BOOL __fastcall StoreAnyaPosition(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+BOOL __fastcall StoreAnyaPosition(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_PrisonOfIce);
     if (!pQuestData) {
       return 0;
@@ -1475,7 +1475,7 @@ BOOL __fastcall StoreAnyaPosition(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 // StartAnyaRescuePhase (PrisonOfIce): sets bAnyaReachable=1, nAnyaState=2 and calls sSpawnAnyaAndPortal to begin
 // the rescued-Anya + portal sequence.
 // 1.14d mac: 0023ede6
-void __fastcall StartAnyaRescuePhase(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void __fastcall StartAnyaRescuePhase(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     D2QuestDataA5Q3Strc* pA5Q3Data;
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_PrisonOfIce);
     if (!pQuestData) {
@@ -1563,17 +1563,17 @@ void __fastcall InitFuncFrozenAnya(D2ObjectInitFnArg * pInitArg) {
 // "Anya thaws out of the ice" sequence after the Scroll of Resistance is used.
 // 1.14d mac: 0023f677
 uint8_t __fastcall TransformFrozenAnya(::SGAMEDATA * pGame, D2QuestDataStrc * pQuestData) {
-    D2UnitStrc* pAnyaMonster;
+    ::UNIT* pAnyaMonster;
     D2MapAIStrc** ppMapAi;
     uint32_t dwReturnVal;
-    eD2UnitType eUnitType;
+    UNIT_TYPE eUnitType;
     D2QuestDataA5Q3Strc* pA1Q4Specific = pQuestData->pQuestSpecificData.pA5Q3;
     if (!pA1Q4Specific->bAnyaTransformed) {
-      D2UnitStrc* pFrozenAnyaObj = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_OBJECT, pA1Q4Specific->nPresetObjectUnit);
+      ::UNIT* pFrozenAnyaObj = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_OBJECT, pA1Q4Specific->nPresetObjectUnit);
       int nFrozenAnyaGUID = pA1Q4Specific->nTransformStep;
       if (!nFrozenAnyaGUID) {
         if (pFrozenAnyaObj) {
-          D2Common::Units::ChangeAnimMode(pFrozenAnyaObj, 2);
+          D2Common::Units::ChangeAnimMode(pFrozenAnyaObj, OBJECT_MODE_OPENED);
           D2Common::Units::RemoveCollisionVector(pFrozenAnyaObj);
         }
 
@@ -1623,9 +1623,9 @@ BOOL __fastcall OperateFuncRescueAnyaFromPortal(D2ObjectOperateFnArg * pOperatio
     }
 
     D2QuestDataA5Q3Strc* pA5Q3Data = pPrisonQuest->pQuestSpecificData.pA5Q3;
-    D2UnitStrc* pScrollItem = ITEMS::Items::Drop::HasQuestItem(pOperation->sArg.pGame, pOperation->pAttacker, 0x20656369);
+    ::UNIT* pScrollItem = ITEMS::Items::Drop::HasQuestItem(pOperation->sArg.pGame, pOperation->hPlayer, 0x20656369);
     if (!pScrollItem) {
-      SendNpcInfoPacket(pOperation->pAttacker, pOperation->sArg.pVictim, 0x4ea3);
+      SendNpcInfoPacket(pOperation->hPlayer, pOperation->sArg.hObject, 0x4ea3);
       if (pPrisonQuest->nStateFlagPrev == 1) {
         pPrisonQuest->nQuestPacketFlags = '\0';
         SetStateAndBroadcast(pPrisonQuest, 3, nullptr, (::fpExecuteOnUnitFunction)NotifyQuestState, 1);
@@ -1633,18 +1633,18 @@ BOOL __fastcall OperateFuncRescueAnyaFromPortal(D2ObjectOperateFnArg * pOperatio
       }
     } else {
       D2UnitDataPlayerStrc* pPlayerData;
-      D2UnitStrc* pAttacker = pOperation->pAttacker;
+      ::UNIT* pAttacker = pOperation->hPlayer;
       pGame = pOperation->sArg.pGame;
-      pPlayerData = D2Common::Units::GetPlayerData(pAttacker);
+      pPlayerData = D2Common::Units::UnitGetPlayerInfo(pAttacker);
       pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
-      bQuestStateResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, pPrisonQuest->nQuestIdReal, QUESTSTATE_Completed);
+      bQuestStateResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, pPrisonQuest->eFilter, QUESTSTATE_Completed);
       if (!bQuestStateResult) {
-        bQuestStateResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, pPrisonQuest->nQuestIdReal, QUESTSTATE_RewardAwaits);
+        bQuestStateResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, pPrisonQuest->eFilter, QUESTSTATE_RewardAwaits);
         if (!bQuestStateResult) {
-          pScrollItem = ITEMS::Items::Drop::HasQuestItem(pOperation->sArg.pGame, pOperation->pAttacker, 0x20656369);
+          pScrollItem = ITEMS::Items::Drop::HasQuestItem(pOperation->sArg.pGame, pOperation->hPlayer, 0x20656369);
           if (pScrollItem) {
             pA5Q3Data->nIceItemCount--;
-            RemoveQuestItemFromPlayer(pOperation->sArg.pGame, pOperation->pAttacker, 0x20656369);
+            RemoveQuestItemFromPlayer(pOperation->sArg.pGame, pOperation->hPlayer, 0x20656369);
             SetStateFlag(pPrisonQuest, 5, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q3.cpp", 0x7d1);
             pA5Q3Data->nAnyaState = 1;
             /* SetQuestState(JustCompleted): Scroll of Resistance used on Anya's ice block
@@ -1654,16 +1654,16 @@ BOOL __fastcall OperateFuncRescueAnyaFromPortal(D2ObjectOperateFnArg * pOperatio
             pPrisonQuest->nQuestPacketFlags = '\0';
             SetStateAndBroadcast(pPrisonQuest, 5, nullptr, (::fpExecuteOnUnitFunction)NotifyQuestState, 1);
             NotifyPlayersAboutEvent(pPrisonQuest->pGame, 0x10);
-            UNIT::SUnit::IteratePlayerOrMonsterUnits(pOperation->sArg.pGame, 0, pOperation->pAttacker, (::fpExecuteOnUnitFunction)PropagateCompleteToParty);
-            UNIT::SUnit::IteratePlayerOrMonsterUnits(pOperation->sArg.pGame, 0, pOperation->pAttacker, (::fpExecuteOnUnitFunction)SetCannotComplete);
+            UNIT::SUnit::IteratePlayerOrMonsterUnits(pOperation->sArg.pGame, 0, pOperation->hPlayer, (::fpExecuteOnUnitFunction)PropagateCompleteToParty);
+            UNIT::SUnit::IteratePlayerOrMonsterUnits(pOperation->sArg.pGame, 0, pOperation->hPlayer, (::fpExecuteOnUnitFunction)SetCannotComplete);
             if (!pA5Q3Data->bTransformComplete) {
               pA5Q3Data->bTransformComplete = 1;
-              nTransformCoord = D2Common::Units::GetXPosFromDynamicPathUnit(pOperation->sArg.pVictim);
+              nTransformCoord = D2Common::Units::GetXPosFromDynamicPathUnit(pOperation->sArg.hObject);
               pA5Q3Data->nTransformX = nTransformCoord;
-              nTransformCoord = D2Common::Units::GetYPosFromDynamicPathUnit(pOperation->sArg.pVictim);
+              nTransformCoord = D2Common::Units::GetYPosFromDynamicPathUnit(pOperation->sArg.hObject);
               pA5Q3Data->nTransformY = nTransformCoord;
               AddQuestTimer(pPrisonQuest, TransformFrozenAnya, 1);
-              D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(D2Common::Units::UnitGetRoom(pOperation->sArg.pVictim), 0);
+              D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(D2Common::Units::UnitGetRoom(pOperation->sArg.hObject), 0);
             }
           }
         }
@@ -1676,7 +1676,7 @@ BOOL __fastcall OperateFuncRescueAnyaFromPortal(D2ObjectOperateFnArg * pOperatio
 // OnPresetObjectLoad1 (PrisonOfIce): on preset-unit load, copies the preset object list into pA5Q3->pDrlgMap; if the
 // frozen Anya is already spawned and present, hands the DRLG map file over to its monster map AI (once). Restores ice-Anya
 // visuals/AI when the level region (re)loads.
-void __fastcall OnPresetObjectLoad1(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2MapAIStrc * pMapAI) {
+void __fastcall OnPresetObjectLoad1(::SGAMEDATA * pGame, ::UNIT * pUnit, D2MapAIStrc * pMapAI) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_PrisonOfIce);
     if (!pQuestData) {
       return;
@@ -1693,7 +1693,7 @@ void __fastcall OnPresetObjectLoad1(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2M
       return;
     }
 
-    D2UnitStrc* pFrozenAnya = UNIT::SUnit::FindUnitFromTable(pQuestData->pGame, UNIT_MONSTER, pQuestSpecificData->nFrozenAnyaGUID);
+    ::UNIT* pFrozenAnya = UNIT::SUnit::FindUnitFromTable(pQuestData->pGame, UNIT_MONSTER, pQuestSpecificData->nFrozenAnyaGUID);
     if (!(pFrozenAnya && pQuestSpecificData->pDrlgMap && pQuestSpecificData->pDrlgMap->pPosition && !pQuestSpecificData->bDrlgMapTaken)) {
       return;
     }
@@ -1705,7 +1705,7 @@ void __fastcall OnPresetObjectLoad1(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2M
 
 // OnPresetObjectLoad2 (PrisonOfIce): same as Load1 but for the rescued-Anya monster (pAnyaRescuedDrlgMap map) — copies the
 // preset list and transfers the DRLG map file to the Anya monster's AI once it is alive. Restores rescued-Anya on reload.
-void __fastcall OnPresetObjectLoad2(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2MapAIStrc * pMapAI) {
+void __fastcall OnPresetObjectLoad2(::SGAMEDATA * pGame, ::UNIT * pUnit, D2MapAIStrc * pMapAI) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_PrisonOfIce);
     if (!(pQuestData && pMapAI)) {
       return;
@@ -1718,7 +1718,7 @@ void __fastcall OnPresetObjectLoad2(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2M
       return;
     }
 
-    D2UnitStrc* pAnyaCorpse = UNIT::SUnit::FindUnitFromTable(pQuestData->pGame, UNIT_MONSTER, pQuestSpecificData->nAnyaCorpseGUID);
+    ::UNIT* pAnyaCorpse = UNIT::SUnit::FindUnitFromTable(pQuestData->pGame, UNIT_MONSTER, pQuestSpecificData->nAnyaCorpseGUID);
     if (!(pAnyaCorpse && pQuestSpecificData->pAnyaRescuedDrlgMap && pQuestSpecificData->pAnyaRescuedDrlgMap->pPosition && !pQuestSpecificData->bAnyaRescuedMapTaken)) {
       return;
     }

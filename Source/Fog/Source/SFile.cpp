@@ -33,26 +33,26 @@ void __fastcall InitFileSystem(BOOL bResult, BOOL bSeekOptimization) {
 }
 
 // 1.14d mac: 002ef50d
-int32_t __fastcall SFileOpenFileThunk(char * szFilename, D2MPQFileStrc * * ppFile) {
+int32_t __fastcall SFileOpenFileThunk(char * szFilename, FILEREC * * ppFile) {
     int32_t nResult = Storm::Source::SFile::SFileOpenFile(szFilename, ppFile);
     return nResult;
 }
 
 // 1.14d mac: 002ef516
-void __fastcall ErrorManagerFCloseFile(D2MPQFileStrc * pMPQFile) {
+void __fastcall ErrorManagerFCloseFile(FILEREC * pMPQFile) {
     Storm::Source::SFile::SFileCloseFile(pMPQFile);
 }
 
-// NOTE: Register params: pFileHandle (ECX): D2MPQFileStrc *, pOutputBuffer (EDX): void *
+// NOTE: Register params: pFileHandle (ECX): FILEREC *, pOutputBuffer (EDX): void *
 // 1.14d mac: 002ef51f
-int __fastcall ErrorManagerFReadFile(D2MPQFileStrc * pFileHandle, void * pOutputBuffer, uint32_t nBytesToRead, uint32_t * pBytesRead, LPOVERLAPPED lpOverlapped, D2StormAsyncCompletionStrc * pCompletion, int dwReadFlags) {
+int __fastcall ErrorManagerFReadFile(FILEREC * pFileHandle, void * pOutputBuffer, uint32_t nBytesToRead, uint32_t * pBytesRead, LPOVERLAPPED lpOverlapped, TASYNCPARAMBLOCK * pCompletion, int dwReadFlags) {
     int nResult = Storm::Source::SFile::SFileReadFileEx2(pFileHandle, pOutputBuffer, nBytesToRead, pBytesRead, lpOverlapped, dwReadFlags, pCompletion);
     return nResult;
 }
 
 // Thunk to Storm's SFILE_GetFileSize. PUSH EDX; PUSH ECX; CALL 00416370; RET - it tail-calls and returns that DWORD in EAX. Typed void, its callers dropped the result and tested an unassigned local, which fired the line-95 assert in the file-size path non-deterministically.
 // 1.14d mac: 002ef55f
-DWORD __fastcall ErrorManagerFGetFileSize(D2MPQFileStrc * pFileHandle, LPDWORD pdwFileSize) {
+DWORD __fastcall ErrorManagerFGetFileSize(FILEREC * pFileHandle, LPDWORD pdwFileSize) {
     DWORD dwResult = Storm::Source::SFile::SFileGetFileSize(pFileHandle, pdwFileSize);
     return dwResult;
 }
@@ -60,7 +60,7 @@ DWORD __fastcall ErrorManagerFGetFileSize(D2MPQFileStrc * pFileHandle, LPDWORD p
 // @wasnamed SFILE_SeekFileWrapper
 // @basis internal. NOT an exported Storm symbol. Renamed only to follow its callee: a __fastcall thunk whose entire body forwards to SFileSetFilePointer (004165a0) and discards the result.
 // 1.14d mac: 002ef568
-DWORD __fastcall SetFilePointerThunk(D2MPQFileStrc * pFileHandle, int32_t nOffset, int * pnOffsetHigh, uint32_t dwMoveMethod) {
+DWORD __fastcall SetFilePointerThunk(FILEREC * pFileHandle, int32_t nOffset, int * pnOffsetHigh, uint32_t dwMoveMethod) {
     DWORD dwResult = Storm::Source::SFile::SFileSetFilePointer(pFileHandle, nOffset, pnOffsetHigh, dwMoveMethod);
     return dwResult;
 }

@@ -21,7 +21,7 @@
 #if D2_ARCH_X86
 static_assert(sizeof(D2LvlSubTxt) == 0x15c, "D2LvlSubTxt: lvlsub.bin is loaded in place, so the record must be the 0x15c bytes on disk");
 #elif D2_ARCH_X64 || D2_ARCH_ARM64
-static_assert(offsetof(D2LvlSubTxt, pDrlgFile) == 0x50, "D2LvlSubTxt: the data fields before pDrlgFile keep their on-disk offsets");
+static_assert(offsetof(D2LvlSubTxt, ptFile) == 0x50, "D2LvlSubTxt: the data fields before ptFile keep their on-disk offsets");
 #endif
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
@@ -72,20 +72,20 @@ D2SeedStrc gsAutoMapSeed = D2SeedStrc(); D2_GLOBAL_GUARD(gsAutoMapSeed, "D2Commo
 } // namespace D2Common::DATATBLS::LvlTbls
 static D2AutomapRelatedTxt gpaAutoMapRelated[36] = {}; D2_STATIC_GUARD(gpaAutoMapRelated, "gpaAutoMapRelated");
 static eD2LevelId * gpPortalLevelArray = 0; D2_STATIC_GUARD(gpPortalLevelArray, "gpPortalLevelArray");
-static unsigned int nPortalLevelCount = {}; D2_STATIC_GUARD(nPortalLevelCount, "nPortalLevelCount");
+static unsigned int sgnPortalLevels = {}; D2_STATIC_GUARD(sgnPortalLevels, "sgnPortalLevels");
 namespace D2Common::DATATBLS::LvlTbls {
 int nTxtLvlTypesSize = 0; D2_GLOBAL_GUARD(nTxtLvlTypesSize, "D2Common::DATATBLS::LvlTbls::nTxtLvlTypesSize");
-D2LvlWarpTxt * pTxtLvlWarp = 0; D2_GLOBAL_GUARD(pTxtLvlWarp, "D2Common::DATATBLS::LvlTbls::pTxtLvlWarp");
+D2LvlWarpTxt * sgptWarpDefs = 0; D2_GLOBAL_GUARD(sgptWarpDefs, "D2Common::DATATBLS::LvlTbls::sgptWarpDefs");
 int nTxtLvlWarpSize = 0; D2_GLOBAL_GUARD(nTxtLvlWarpSize, "D2Common::DATATBLS::LvlTbls::nTxtLvlWarpSize");
-D2LvlMazeTxt * sgpTxtLvlMaze = 0; D2_GLOBAL_GUARD(sgpTxtLvlMaze, "D2Common::DATATBLS::LvlTbls::sgpTxtLvlMaze");
-int nTxtLvlMazeSize = 0; D2_GLOBAL_GUARD(nTxtLvlMazeSize, "D2Common::DATATBLS::LvlTbls::nTxtLvlMazeSize");
-D2LvlSubTxt * sgpTxtLvlSub = 0; D2_GLOBAL_GUARD(sgpTxtLvlSub, "D2Common::DATATBLS::LvlTbls::sgpTxtLvlSub");
+D2LvlMazeTxt * sgptMazeDefs = 0; D2_GLOBAL_GUARD(sgptMazeDefs, "D2Common::DATATBLS::LvlTbls::sgptMazeDefs");
+int sgnMazeDefs = 0; D2_GLOBAL_GUARD(sgnMazeDefs, "D2Common::DATATBLS::LvlTbls::sgnMazeDefs");
+D2LvlSubTxt * sgptTileSubs = 0; D2_GLOBAL_GUARD(sgptTileSubs, "D2Common::DATATBLS::LvlTbls::sgptTileSubs");
 int nTxtLvlSubSize = 0; D2_GLOBAL_GUARD(nTxtLvlSubSize, "D2Common::DATATBLS::LvlTbls::nTxtLvlSubSize");
 } // namespace D2Common::DATATBLS::LvlTbls
-int * gpnLvlSubTypeToIndex = 0; D2_GLOBAL_GUARD(gpnLvlSubTypeToIndex, "gpnLvlSubTypeToIndex");
+int * sgpnTileSubsTypeStart = 0; D2_GLOBAL_GUARD(sgpnTileSubsTypeStart, "sgpnTileSubsTypeStart");
 static D2LvlTypeTileLibrariesStrc * gpLvlTypeTileLibraries = 0; D2_STATIC_GUARD(gpLvlTypeTileLibraries, "gpLvlTypeTileLibraries");
 static D2DrlgFileStrc * * pTxtLvlTbls = 0; D2_STATIC_GUARD(pTxtLvlTbls, "pTxtLvlTbls");
-static D2DrlgFileStrc * * gpaDrlgLvlSubPresetFiles = 0; D2_STATIC_GUARD(gpaDrlgLvlSubPresetFiles, "gpaDrlgLvlSubPresetFiles");
+static D2DrlgFileStrc * * sgpptSubsFiles = 0; D2_STATIC_GUARD(sgpptSubsFiles, "sgpptSubsFiles");
 static D2AutoMapLvlTbls * pAutoMapLvlTbls = 0; D2_STATIC_GUARD(pAutoMapLvlTbls, "pAutoMapLvlTbls");
 
 namespace D2Common::DATATBLS::LvlTbls {
@@ -95,7 +95,7 @@ int GetLvlPrestTxtCount() {
     return ITEMS::Items::sgptDataTable->nTxtLvlPrestSize;
 }
 
-// Builds the 142-column field-descriptor table for Levels.txt (palette/act/teleport flags, monster levels and densities per difficulty, object groups/probabilities, the mon/nmon/umon/cmon spawn lists and their counts, themes, sound env, waypoint, and the LevelName/LevelWarp/EntryFile strings) and compiles it into sgtDataTable.pTxtLevels via CompileTxt (row stride 0x220). Halts via Fog ErrorManager if more than 0x3ff levels. Post-compile per level row: converts LevelName/LevelWarp keys to wide strings via the string table, and counts the populated entries in the mon/nmon/umon lists (terminated by a negative id, max 0x19), storing the three counts in bytes preceding the mon array. __fastcall, pMemory = data-table pool. Called once at data-table load.
+// Builds the 142-column field-descriptor table for Levels.txt (palette/act/teleport flags, monster levels and densities per difficulty, object groups/probabilities, the mon/nmon/umon/cmon spawn lists and their counts, themes, sound env, waypoint, and the LevelName/LevelWarp/EntryFile strings) and compiles it into sgtDataTables.pTxtLevels via CompileTxt (row stride 0x220). Halts via Fog ErrorManager if more than 0x3ff levels. Post-compile per level row: converts LevelName/LevelWarp keys to wide strings via the string table, and counts the populated entries in the mon/nmon/umon lists (terminated by a negative id, max 0x19), storing the three counts in bytes preceding the mon array. __fastcall, pMemory = data-table pool. Called once at data-table load.
 // 1.14d mac: 00144de6
 void __fastcall AllocTxtLevels(D2PoolManagerStrc * pMemory) {
     uint16_t* pwszLevelName;
@@ -149,86 +149,86 @@ void __fastcall AllocTxtLevels(D2PoolManagerStrc * pMemory) {
       {"ObjPrb7", FIELDTYPE_CHAR, 0, 0xf4, 0},
       {"Quest", FIELDTYPE_CHAR, 0, 0x30, 0},
       {"NumMon", FIELDTYPE_CHAR, 0, 0x32, 0},
-      {"mon1", FIELDTYPE_NAME_SHORT, 0, 0x36, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
-      {"mon2", FIELDTYPE_NAME_SHORT, 0, 0x38, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
-      {"mon3", FIELDTYPE_NAME_SHORT, 0, 0x3a, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
-      {"mon4", FIELDTYPE_NAME_SHORT, 0, 0x3c, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
-      {"mon5", FIELDTYPE_NAME_SHORT, 0, 0x3e, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
-      {"mon6", FIELDTYPE_NAME_SHORT, 0, 0x40, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
-      {"mon7", FIELDTYPE_NAME_SHORT, 0, 0x42, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
-      {"mon8", FIELDTYPE_NAME_SHORT, 0, 0x44, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
-      {"mon9", FIELDTYPE_NAME_SHORT, 0, 0x46, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
-      {"mon10", FIELDTYPE_NAME_SHORT, 0, 0x48, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
-      {"mon11", FIELDTYPE_NAME_SHORT, 0, 0x4a, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
-      {"mon12", FIELDTYPE_NAME_SHORT, 0, 0x4c, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
-      {"mon13", FIELDTYPE_NAME_SHORT, 0, 0x4e, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
-      {"mon14", FIELDTYPE_NAME_SHORT, 0, 0x50, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
-      {"mon15", FIELDTYPE_NAME_SHORT, 0, 0x52, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
-      {"mon16", FIELDTYPE_NAME_SHORT, 0, 0x54, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
-      {"mon17", FIELDTYPE_NAME_SHORT, 0, 0x56, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
-      {"mon18", FIELDTYPE_NAME_SHORT, 0, 0x58, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
-      {"mon19", FIELDTYPE_NAME_SHORT, 0, 0x5a, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
-      {"mon20", FIELDTYPE_NAME_SHORT, 0, 0x5c, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
-      {"mon21", FIELDTYPE_NAME_SHORT, 0, 0x5e, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
-      {"mon22", FIELDTYPE_NAME_SHORT, 0, 0x60, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
-      {"mon23", FIELDTYPE_NAME_SHORT, 0, 0x62, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
-      {"mon24", FIELDTYPE_NAME_SHORT, 0, 100, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
-      {"mon25", FIELDTYPE_NAME_SHORT, 0, 0x66, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
+      {"mon1", FIELDTYPE_NAME_SHORT, 0, 0x36, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
+      {"mon2", FIELDTYPE_NAME_SHORT, 0, 0x38, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
+      {"mon3", FIELDTYPE_NAME_SHORT, 0, 0x3a, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
+      {"mon4", FIELDTYPE_NAME_SHORT, 0, 0x3c, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
+      {"mon5", FIELDTYPE_NAME_SHORT, 0, 0x3e, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
+      {"mon6", FIELDTYPE_NAME_SHORT, 0, 0x40, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
+      {"mon7", FIELDTYPE_NAME_SHORT, 0, 0x42, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
+      {"mon8", FIELDTYPE_NAME_SHORT, 0, 0x44, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
+      {"mon9", FIELDTYPE_NAME_SHORT, 0, 0x46, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
+      {"mon10", FIELDTYPE_NAME_SHORT, 0, 0x48, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
+      {"mon11", FIELDTYPE_NAME_SHORT, 0, 0x4a, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
+      {"mon12", FIELDTYPE_NAME_SHORT, 0, 0x4c, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
+      {"mon13", FIELDTYPE_NAME_SHORT, 0, 0x4e, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
+      {"mon14", FIELDTYPE_NAME_SHORT, 0, 0x50, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
+      {"mon15", FIELDTYPE_NAME_SHORT, 0, 0x52, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
+      {"mon16", FIELDTYPE_NAME_SHORT, 0, 0x54, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
+      {"mon17", FIELDTYPE_NAME_SHORT, 0, 0x56, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
+      {"mon18", FIELDTYPE_NAME_SHORT, 0, 0x58, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
+      {"mon19", FIELDTYPE_NAME_SHORT, 0, 0x5a, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
+      {"mon20", FIELDTYPE_NAME_SHORT, 0, 0x5c, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
+      {"mon21", FIELDTYPE_NAME_SHORT, 0, 0x5e, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
+      {"mon22", FIELDTYPE_NAME_SHORT, 0, 0x60, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
+      {"mon23", FIELDTYPE_NAME_SHORT, 0, 0x62, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
+      {"mon24", FIELDTYPE_NAME_SHORT, 0, 100, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
+      {"mon25", FIELDTYPE_NAME_SHORT, 0, 0x66, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
       {"rangedspawn", FIELDTYPE_CHAR, 0, 0x31, 0},
-      {"nmon1", FIELDTYPE_NAME_SHORT, 0, 0x68, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
-      {"nmon2", FIELDTYPE_NAME_SHORT, 0, 0x6a, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
-      {"nmon3", FIELDTYPE_NAME_SHORT, 0, 0x6c, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
-      {"nmon4", FIELDTYPE_NAME_SHORT, 0, 0x6e, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
-      {"nmon5", FIELDTYPE_NAME_SHORT, 0, 0x70, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
-      {"nmon6", FIELDTYPE_NAME_SHORT, 0, 0x72, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
-      {"nmon7", FIELDTYPE_NAME_SHORT, 0, 0x74, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
-      {"nmon8", FIELDTYPE_NAME_SHORT, 0, 0x76, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
-      {"nmon9", FIELDTYPE_NAME_SHORT, 0, 0x78, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
-      {"nmon10", FIELDTYPE_NAME_SHORT, 0, 0x7a, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
-      {"nmon11", FIELDTYPE_NAME_SHORT, 0, 0x7c, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
-      {"nmon12", FIELDTYPE_NAME_SHORT, 0, 0x7e, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
-      {"nmon13", FIELDTYPE_NAME_SHORT, 0, 0x80, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
-      {"nmon14", FIELDTYPE_NAME_SHORT, 0, 0x82, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
-      {"nmon15", FIELDTYPE_NAME_SHORT, 0, 0x84, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
-      {"nmon16", FIELDTYPE_NAME_SHORT, 0, 0x86, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
-      {"nmon17", FIELDTYPE_NAME_SHORT, 0, 0x88, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
-      {"nmon18", FIELDTYPE_NAME_SHORT, 0, 0x8a, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
-      {"nmon19", FIELDTYPE_NAME_SHORT, 0, 0x8c, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
-      {"nmon20", FIELDTYPE_NAME_SHORT, 0, 0x8e, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
-      {"nmon21", FIELDTYPE_NAME_SHORT, 0, 0x90, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
-      {"nmon22", FIELDTYPE_NAME_SHORT, 0, 0x92, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
-      {"nmon23", FIELDTYPE_NAME_SHORT, 0, 0x94, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
-      {"nmon24", FIELDTYPE_NAME_SHORT, 0, 0x96, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
-      {"nmon25", FIELDTYPE_NAME_SHORT, 0, 0x98, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
-      {"umon1", FIELDTYPE_NAME_SHORT, 0, 0x9a, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
-      {"umon2", FIELDTYPE_NAME_SHORT, 0, 0x9c, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
-      {"umon3", FIELDTYPE_NAME_SHORT, 0, 0x9e, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
-      {"umon4", FIELDTYPE_NAME_SHORT, 0, 0xa0, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
-      {"umon5", FIELDTYPE_NAME_SHORT, 0, 0xa2, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
-      {"umon6", FIELDTYPE_NAME_SHORT, 0, 0xa4, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
-      {"umon7", FIELDTYPE_NAME_SHORT, 0, 0xa6, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
-      {"umon8", FIELDTYPE_NAME_SHORT, 0, 0xa8, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
-      {"umon9", FIELDTYPE_NAME_SHORT, 0, 0xaa, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
-      {"umon10", FIELDTYPE_NAME_SHORT, 0, 0xac, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
-      {"umon11", FIELDTYPE_NAME_SHORT, 0, 0xae, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
-      {"umon12", FIELDTYPE_NAME_SHORT, 0, 0xb0, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
-      {"umon13", FIELDTYPE_NAME_SHORT, 0, 0xb2, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
-      {"umon14", FIELDTYPE_NAME_SHORT, 0, 0xb4, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
-      {"umon15", FIELDTYPE_NAME_SHORT, 0, 0xb6, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
-      {"umon16", FIELDTYPE_NAME_SHORT, 0, 0xb8, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
-      {"umon17", FIELDTYPE_NAME_SHORT, 0, 0xba, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
-      {"umon18", FIELDTYPE_NAME_SHORT, 0, 0xbc, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
-      {"umon19", FIELDTYPE_NAME_SHORT, 0, 0xbe, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
-      {"umon20", FIELDTYPE_NAME_SHORT, 0, 0xc0, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
-      {"umon21", FIELDTYPE_NAME_SHORT, 0, 0xc2, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
-      {"umon22", FIELDTYPE_NAME_SHORT, 0, 0xc4, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
-      {"umon23", FIELDTYPE_NAME_SHORT, 0, 0xc6, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
-      {"umon24", FIELDTYPE_NAME_SHORT, 0, 200, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
-      {"umon25", FIELDTYPE_NAME_SHORT, 0, 0xca, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
-      {"cmon1", FIELDTYPE_NAME_SHORT, 0, 0xcc, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
-      {"cmon2", FIELDTYPE_NAME_SHORT, 0, 0xce, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
-      {"cmon3", FIELDTYPE_NAME_SHORT, 0, 0xd0, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
-      {"cmon4", FIELDTYPE_NAME_SHORT, 0, 0xd2, &MonsterTbls::sgtDataTable.pTxtMonStatsLink},
+      {"nmon1", FIELDTYPE_NAME_SHORT, 0, 0x68, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
+      {"nmon2", FIELDTYPE_NAME_SHORT, 0, 0x6a, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
+      {"nmon3", FIELDTYPE_NAME_SHORT, 0, 0x6c, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
+      {"nmon4", FIELDTYPE_NAME_SHORT, 0, 0x6e, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
+      {"nmon5", FIELDTYPE_NAME_SHORT, 0, 0x70, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
+      {"nmon6", FIELDTYPE_NAME_SHORT, 0, 0x72, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
+      {"nmon7", FIELDTYPE_NAME_SHORT, 0, 0x74, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
+      {"nmon8", FIELDTYPE_NAME_SHORT, 0, 0x76, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
+      {"nmon9", FIELDTYPE_NAME_SHORT, 0, 0x78, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
+      {"nmon10", FIELDTYPE_NAME_SHORT, 0, 0x7a, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
+      {"nmon11", FIELDTYPE_NAME_SHORT, 0, 0x7c, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
+      {"nmon12", FIELDTYPE_NAME_SHORT, 0, 0x7e, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
+      {"nmon13", FIELDTYPE_NAME_SHORT, 0, 0x80, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
+      {"nmon14", FIELDTYPE_NAME_SHORT, 0, 0x82, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
+      {"nmon15", FIELDTYPE_NAME_SHORT, 0, 0x84, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
+      {"nmon16", FIELDTYPE_NAME_SHORT, 0, 0x86, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
+      {"nmon17", FIELDTYPE_NAME_SHORT, 0, 0x88, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
+      {"nmon18", FIELDTYPE_NAME_SHORT, 0, 0x8a, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
+      {"nmon19", FIELDTYPE_NAME_SHORT, 0, 0x8c, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
+      {"nmon20", FIELDTYPE_NAME_SHORT, 0, 0x8e, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
+      {"nmon21", FIELDTYPE_NAME_SHORT, 0, 0x90, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
+      {"nmon22", FIELDTYPE_NAME_SHORT, 0, 0x92, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
+      {"nmon23", FIELDTYPE_NAME_SHORT, 0, 0x94, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
+      {"nmon24", FIELDTYPE_NAME_SHORT, 0, 0x96, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
+      {"nmon25", FIELDTYPE_NAME_SHORT, 0, 0x98, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
+      {"umon1", FIELDTYPE_NAME_SHORT, 0, 0x9a, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
+      {"umon2", FIELDTYPE_NAME_SHORT, 0, 0x9c, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
+      {"umon3", FIELDTYPE_NAME_SHORT, 0, 0x9e, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
+      {"umon4", FIELDTYPE_NAME_SHORT, 0, 0xa0, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
+      {"umon5", FIELDTYPE_NAME_SHORT, 0, 0xa2, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
+      {"umon6", FIELDTYPE_NAME_SHORT, 0, 0xa4, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
+      {"umon7", FIELDTYPE_NAME_SHORT, 0, 0xa6, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
+      {"umon8", FIELDTYPE_NAME_SHORT, 0, 0xa8, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
+      {"umon9", FIELDTYPE_NAME_SHORT, 0, 0xaa, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
+      {"umon10", FIELDTYPE_NAME_SHORT, 0, 0xac, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
+      {"umon11", FIELDTYPE_NAME_SHORT, 0, 0xae, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
+      {"umon12", FIELDTYPE_NAME_SHORT, 0, 0xb0, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
+      {"umon13", FIELDTYPE_NAME_SHORT, 0, 0xb2, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
+      {"umon14", FIELDTYPE_NAME_SHORT, 0, 0xb4, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
+      {"umon15", FIELDTYPE_NAME_SHORT, 0, 0xb6, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
+      {"umon16", FIELDTYPE_NAME_SHORT, 0, 0xb8, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
+      {"umon17", FIELDTYPE_NAME_SHORT, 0, 0xba, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
+      {"umon18", FIELDTYPE_NAME_SHORT, 0, 0xbc, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
+      {"umon19", FIELDTYPE_NAME_SHORT, 0, 0xbe, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
+      {"umon20", FIELDTYPE_NAME_SHORT, 0, 0xc0, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
+      {"umon21", FIELDTYPE_NAME_SHORT, 0, 0xc2, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
+      {"umon22", FIELDTYPE_NAME_SHORT, 0, 0xc4, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
+      {"umon23", FIELDTYPE_NAME_SHORT, 0, 0xc6, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
+      {"umon24", FIELDTYPE_NAME_SHORT, 0, 200, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
+      {"umon25", FIELDTYPE_NAME_SHORT, 0, 0xca, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
+      {"cmon1", FIELDTYPE_NAME_SHORT, 0, 0xcc, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
+      {"cmon2", FIELDTYPE_NAME_SHORT, 0, 0xce, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
+      {"cmon3", FIELDTYPE_NAME_SHORT, 0, 0xd0, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
+      {"cmon4", FIELDTYPE_NAME_SHORT, 0, 0xd2, &MonsterTbls::sgtDataTables.pTxtMonStatsLink},
       {"cpct1", FIELDTYPE_SHORT, 0, 0xd4, 0},
       {"cpct2", FIELDTYPE_SHORT, 0, 0xd6, 0},
       {"cpct3", FIELDTYPE_SHORT, 0, 0xd8, 0},
@@ -247,22 +247,22 @@ void __fastcall AllocTxtLevels(D2PoolManagerStrc * pMemory) {
       {"EntryFile", FIELDTYPE_ASCII, 0x27, 0x145, 0},
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
-    MonsterTbls::sgtDataTable.pTxtLevels = (D2LevelsTxt*)DataTbls::CompileTxt(pMemory, "levels", levels, &MonsterTbls::sgtDataTable.nTxtLevelsSize, 0x220);
-    if (MonsterTbls::sgtDataTable.nTxtLevelsSize >= 0x400) {
+    MonsterTbls::sgtDataTables.pTxtLevels = (D2LevelsTxt*)DataTbls::CompileTxt(pMemory, "levels", levels, &MonsterTbls::sgtDataTables.nTxtLevelsSize, 0x220);
+    if (MonsterTbls::sgtDataTables.nTxtLevelsSize >= 0x400) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 199);
       exit(-1);
     }
 
     int i = 0;
-    if (MonsterTbls::sgtDataTable.nTxtLevelsSize <= 0) {
+    if (MonsterTbls::sgtDataTables.nTxtLevelsSize <= 0) {
       return;
     }
 
     do {
       D2LevelsTxt* pLevelTxt;
-      pLevelTxt = MonsterTbls::sgtDataTable.pTxtLevels;
-      /* Convert string to widestring */ pwszLevelName = (uint16_t*)&MonsterTbls::sgtDataTable.pTxtLevels[i].wszLevelName[0];
-      memset(pwszLevelName, 0, sizeof(MonsterTbls::sgtDataTable.pTxtLevels[i].wszLevelName));
+      pLevelTxt = MonsterTbls::sgtDataTables.pTxtLevels;
+      /* Convert string to widestring */ pwszLevelName = (uint16_t*)&MonsterTbls::sgtDataTables.pTxtLevels[i].wszLevelName[0];
+      memset(pwszLevelName, 0, sizeof(MonsterTbls::sgtDataTables.pTxtLevels[i].wszLevelName));
       memset((void*)&pLevelTxt[i].wszLevelWarp[0], 0, sizeof(pLevelTxt[i].wszLevelWarp));
       D2Lang::Unicode::UNISYS::strncpy(pwszLevelName, D2Lang::StrTable::strtable::GetStringByKey((uint8_t*)&pLevelTxt[i].LevelName[0]), 0x28);
       nWideCharBufLen = 0x28;
@@ -270,7 +270,7 @@ void __fastcall AllocTxtLevels(D2PoolManagerStrc * pMemory) {
       D2Lang::Unicode::UNISYS::strncpy((uint16_t*)&pLevelTxt[i].wszLevelWarp[0], D2Lang::StrTable::strtable::GetStringByKey((uint8_t*)&pLevelTxt[i].LevelWarp[0]), nWideCharBufLen);
       pLevelTxt[i].wszLevelWarp[39] = 0;
       iLevelIdx = 0;
-      /* Count mon, nmon, umon entries */ if (MonsterTbls::sgtDataTable.nTxtLevelsSize > 0) {
+      /* Count mon, nmon, umon entries */ if (MonsterTbls::sgtDataTables.nTxtLevelsSize > 0) {
         do {
           nMonCount = 0;
           pMonEntry = pLevelTxt[i].mon;
@@ -309,11 +309,11 @@ void __fastcall AllocTxtLevels(D2PoolManagerStrc * pMemory) {
 
           pLevelTxt[i].nValidUMonCount = (char)nMonCount;
           iLevelIdx++;
-        } while (iLevelIdx < MonsterTbls::sgtDataTable.nTxtLevelsSize);
+        } while (iLevelIdx < MonsterTbls::sgtDataTables.nTxtLevelsSize);
       }
 
       i++;
-    } while (i < MonsterTbls::sgtDataTable.nTxtLevelsSize);
+    } while (i < MonsterTbls::sgtDataTables.nTxtLevelsSize);
 }
 
 // 1.14d mac: 0014502d
@@ -382,22 +382,22 @@ int32_t __stdcall LevelsGetMonLvlForDifficulty(eD2LevelId eLevel, eD2Difficulty 
 // Scans the LevelDefs table for levels with the Portal flag set, counts them, allocates a server array (gpPortalLevelArray) of that size, and fills it with the level indices. Used at startup to build the list of portal-accessible levels. Halts if write index exceeds the counted portal level count.
 // @sourcefile .\DATATBLS\LvlTbls.cpp
 static void sBuildPortalLevelArray(D2LevelDefsTxt * pTxtLevelDefs) {
-    nPortalLevelCount = 0;
+    sgnPortalLevels = 0;
     for (int i = 0; i < ITEMS::Items::sgptDataTable->nTxtLevelsSize; i++) {
       if (pTxtLevelDefs[i].Portal) {
-        nPortalLevelCount++;
+        sgnPortalLevels++;
       }
     }
 
-    if (nPortalLevelCount) {
-      gpPortalLevelArray = (eD2LevelId*)D2_ALLOC_POOL_AT(nullptr, nPortalLevelCount * sizeof(eD2LevelId), ".\\DATATBLS\\LvlTbls.cpp", 0x16c);
-      memset(gpPortalLevelArray, 0, nPortalLevelCount * sizeof(eD2LevelId));
+    if (sgnPortalLevels) {
+      gpPortalLevelArray = (eD2LevelId*)D2_ALLOC_POOL_AT(nullptr, sgnPortalLevels * sizeof(eD2LevelId), ".\\DATATBLS\\LvlTbls.cpp", 0x16c);
+      memset(gpPortalLevelArray, 0, sgnPortalLevels * sizeof(eD2LevelId));
     }
 
     int nPortalIndex = 0;
     for (int i = 0; i < ITEMS::Items::sgptDataTable->nTxtLevelsSize; i++) {
       if (pTxtLevelDefs[i].Portal) {
-        if (nPortalIndex >= (int)nPortalLevelCount) {
+        if (nPortalIndex >= (int)sgnPortalLevels) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x177);
           exit(-1);
         }
@@ -410,11 +410,11 @@ static void sBuildPortalLevelArray(D2LevelDefsTxt * pTxtLevelDefs) {
 
 // 1.14d mac: 0014518c
 eD2LevelId * __fastcall GetPortalLevelArrayFromPortalFlags(uint32_t * pnPortalLevelCount) {
-    *pnPortalLevelCount = nPortalLevelCount;
+    *pnPortalLevelCount = sgnPortalLevels;
     return gpPortalLevelArray;
 }
 
-// Loads and compiles the leveldefs.txt data table. Builds a stack array of D2BinFieldInputStrc field descriptors mapping each leveldefs column (QuestFlag, Layer, SizeX/Y per difficulty, Offset, Depend, DrlgType, LevelType, SubType/Theme/Waypoint/Shrine, Vis0-7, Warp0-7, light RGB/Intensity, Portal, Position, SaveMonsters, LOSDraw) to its struct offset and field type, then calls CompileTxt to parse the file into sgtDataTable.pTxtLevelDefs. Finally calls sBuildPortalLevelArray to derive the portal-level lookup. Allocates from the supplied D2PoolManagerStrc; one-time table init at startup.
+// Loads and compiles the leveldefs.txt data table. Builds a stack array of D2BinFieldInputStrc field descriptors mapping each leveldefs column (QuestFlag, Layer, SizeX/Y per difficulty, Offset, Depend, DrlgType, LevelType, SubType/Theme/Waypoint/Shrine, Vis0-7, Warp0-7, light RGB/Intensity, Portal, Position, SaveMonsters, LOSDraw) to its struct offset and field type, then calls CompileTxt to parse the file into sgtDataTables.pTxtLevelDefs. Finally calls sBuildPortalLevelArray to derive the portal-level lookup. Allocates from the supplied D2PoolManagerStrc; one-time table init at startup.
 // 1.14d mac: 001451a8
 void __fastcall AllocTxtLeveldefs(D2PoolManagerStrc * pMemory) {
     D2BinFieldInputStrc leveldefs[43] = {
@@ -462,15 +462,15 @@ void __fastcall AllocTxtLeveldefs(D2PoolManagerStrc * pMemory) {
       {"LOSDraw", FIELDTYPE_INT, 0, 0x98, 0},
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
-    MonsterTbls::sgtDataTable.pTxtLevelDefs = (D2LevelDefsTxt*)DataTbls::CompileTxt(pMemory, "leveldefs", leveldefs, nullptr, 0x9c);
-    sBuildPortalLevelArray(MonsterTbls::sgtDataTable.pTxtLevelDefs);
+    MonsterTbls::sgtDataTables.pTxtLevelDefs = (D2LevelDefsTxt*)DataTbls::CompileTxt(pMemory, "leveldefs", leveldefs, nullptr, 0x9c);
+    sBuildPortalLevelArray(MonsterTbls::sgtDataTables.pTxtLevelDefs);
 }
 
 // @sourcefile .\DATATBLS\LvlTbls.cpp
 // 1.14d mac: 00145371
 void __stdcall FreeLevelDefsTxt() {
-    if (MonsterTbls::sgtDataTable.pTxtLevelDefs) {
-      DataTbls::UnloadBin(MonsterTbls::sgtDataTable.pTxtLevelDefs);
+    if (MonsterTbls::sgtDataTables.pTxtLevelDefs) {
+      DataTbls::UnloadBin(MonsterTbls::sgtDataTables.pTxtLevelDefs);
     }
     if (!gpPortalLevelArray) {
       return;
@@ -482,7 +482,7 @@ void __stdcall FreeLevelDefsTxt() {
 // 1.14d mac: 001453d0
 D2LevelDefsTxt * __fastcall LevelDefsGetLine(eD2LevelId eLevel) {
     if ((int)eLevel >= 0 && (int)eLevel < ITEMS::Items::sgptDataTable->nTxtLevelsSize) {
-      return MonsterTbls::sgtDataTable.pTxtLevelDefs + eLevel;
+      return MonsterTbls::sgtDataTables.pTxtLevelDefs + eLevel;
     }
 
     return nullptr;
@@ -515,7 +515,7 @@ static void __fastcall FixPathSlashes(char * szPathPrefix, char * szText) {
     }
 }
 
-// Loads and compiles lvltypes.txt into the global pTxtLvlTypes / nTxtLvlTypesSize table. Builds a D2BinFieldInputStrc schema describing the row layout: 32 "File N" ASCII path fields (0x3b bytes each), plus Act (char) and Expansion (int), terminated by an END field; row stride 0x788. Calls CompileTxt to parse the txt via pMemory pool, then post-processes every row converting forward to back slashes in all 32 file-path strings via FixPathSlashes. Part of D2Common data-table init.
+// Loads and compiles lvltypes.txt into the global sgptDrlgLevelTypeDefs / nTxtLvlTypesSize table. Builds a D2BinFieldInputStrc schema describing the row layout: 32 "File N" ASCII path fields (0x3b bytes each), plus Act (char) and Expansion (int), terminated by an END field; row stride 0x788. Calls CompileTxt to parse the txt via pMemory pool, then post-processes every row converting forward to back slashes in all 32 file-path strings via FixPathSlashes. Part of D2Common data-table init.
 // 1.14d mac: 00145408
 void __fastcall AllocTxtLvltypes(D2PoolManagerStrc * pMemory) {
     int nRowIdx;
@@ -557,8 +557,8 @@ void __fastcall AllocTxtLvltypes(D2PoolManagerStrc * pMemory) {
       {"Expansion", FIELDTYPE_INT, 0, 0x784, 0},
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
-    pTxtLvlTypes = (D2LvlTypesTxt*)DataTbls::CompileTxt(pMemory, "lvltypes", lvltypes, &nTxtLvlTypesSize, 0x788);
-    D2LvlTypesTxt* pCurrentRow = pTxtLvlTypes;
+    sgptDrlgLevelTypeDefs = (D2LvlTypesTxt*)DataTbls::CompileTxt(pMemory, "lvltypes", lvltypes, &nTxtLvlTypesSize, 0x788);
+    D2LvlTypesTxt* pCurrentRow = sgptDrlgLevelTypeDefs;
     for (nRowIdx = 0; nRowIdx < nTxtLvlTypesSize; nRowIdx++) {
       D2LvlTypesTxt* pFileEntry;
       nFileIdx = 0x20;
@@ -575,25 +575,25 @@ void __fastcall AllocTxtLvltypes(D2PoolManagerStrc * pMemory) {
 
 // 1.14d mac: 0014555a
 void __stdcall UnloadLevelTypesTxt() {
-    DataTbls::UnloadBin(pTxtLvlTypes);
+    DataTbls::UnloadBin(sgptDrlgLevelTypeDefs);
 }
 
 D2LvlTypesTxt * __stdcall LvlTypesGetLine(int32_t nLvlTypeId) {
-    if (!pTxtLvlTypes) {
+    if (!sgptDrlgLevelTypeDefs) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x251);
       exit(-1);
     }
 
-    return pTxtLvlTypes + nLvlTypeId;
+    return sgptDrlgLevelTypeDefs + nLvlTypeId;
 }
 
 // 1.14d mac: 001455c8
 BOOL __stdcall LvlTypesCheckIfTypeIsAssignedToAct(int32_t nLvlTypeId, char nAct) {
-    if (!pTxtLvlTypes) {
+    if (!sgptDrlgLevelTypeDefs) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x251);
       exit(-1);
     }
-    D2LvlTypesTxt* pRecord = &pTxtLvlTypes[nLvlTypeId];
+    D2LvlTypesTxt* pRecord = &sgptDrlgLevelTypeDefs[nLvlTypeId];
     if (pRecord && pRecord->Act == (uint8_t)nAct) {
       return 1;
     }
@@ -603,19 +603,19 @@ BOOL __stdcall LvlTypesCheckIfTypeIsAssignedToAct(int32_t nLvlTypeId, char nAct)
 
 // 1.14d mac: 001455f6
 void __stdcall GetLvlTypeFilename(int32_t nLvlType, int32_t nFileIndex, uint8_t * szFilename) {
-    if (!pTxtLvlTypes) {
+    if (!sgptDrlgLevelTypeDefs) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x251);
       exit(-1);
     }
 
-    D2LvlTypesTxt* pLvlTypeTxt = &pTxtLvlTypes[nLvlType];
+    D2LvlTypesTxt* pLvlTypeTxt = &sgptDrlgLevelTypeDefs[nLvlType];
     *szFilename = 0;
     if (pLvlTypeTxt && nFileIndex < 0x20) {
       strcpy((char*)szFilename, pLvlTypeTxt->File[nFileIndex]);
     }
 }
 
-// Loads and compiles the lvlprest.txt data table (preset-area level definitions) via CompileTxt, populating the field schema (Def, LevelId, Populate, sizes, AutoMap, Expansion flag, File1-File6 ASCII paths, Dt1Mask, etc.) into sgtDataTable.pTxtLvlPrest. When bLoadDrlgFiles!=0 also allocates pTxtLvlTbls (6 DRLG-file pointers per row) and, for each row visible in the current game mode (expansion rows skipped in classic), normalizes file path slashes and allocates a D2DrlgFileStrc for each non-empty File path. Side effects: sets global table pointers and size.
+// Loads and compiles the lvlprest.txt data table (preset-area level definitions) via CompileTxt, populating the field schema (Def, LevelId, Populate, sizes, AutoMap, Expansion flag, File1-File6 ASCII paths, Dt1Mask, etc.) into sgtDataTables.pTxtLvlPrest. When bLoadDrlgFiles!=0 also allocates pTxtLvlTbls (6 DRLG-file pointers per row) and, for each row visible in the current game mode (expansion rows skipped in classic), normalizes file path slashes and allocates a D2DrlgFileStrc for each non-empty File path. Side effects: sets global table pointers and size.
 // @sourcefile .\DATATBLS\LvlTbls.cpp
 // 1.14d mac: 0014562f
 void __fastcall AllocTxtLvlprest(D2PoolManagerStrc * pMemory, int32_t bLoadDrlgFiles) {
@@ -646,7 +646,7 @@ void __fastcall AllocTxtLvlprest(D2PoolManagerStrc * pMemory, int32_t bLoadDrlgF
       {"Expansion", FIELDTYPE_INT, 0, 0x20, 0},
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
-    MonsterTbls::sgtDataTable.pTxtLvlPrest = (D2LvlPrestTxt*)DataTbls::CompileTxt(pMemory, "lvlprest", lvlprest, &MonsterTbls::sgtDataTable.nTxtLvlPrestSize, 0x1b0);
+    MonsterTbls::sgtDataTables.pTxtLvlPrest = (D2LvlPrestTxt*)DataTbls::CompileTxt(pMemory, "lvlprest", lvlprest, &MonsterTbls::sgtDataTables.nTxtLvlPrestSize, 0x1b0);
     if (bLoadDrlgFiles) {
       size_t nAllocSize;
       nAllocSize = ITEMS::Items::sgptDataTable->nTxtLvlPrestSize * 0x18;
@@ -654,7 +654,7 @@ void __fastcall AllocTxtLvlprest(D2PoolManagerStrc * pMemory, int32_t bLoadDrlgF
       memset(pTxtLvlTbls, 0, nAllocSize);
     }
 
-    D2LvlPrestTxt* pLvlPrestTxt = MonsterTbls::sgtDataTable.pTxtLvlPrest;
+    D2LvlPrestTxt* pLvlPrestTxt = MonsterTbls::sgtDataTables.pTxtLvlPrest;
     BOOL bIsExpansion = Fog::D2CheckExpansionGame();
     int nRowCount = 0;
     if (ITEMS::Items::sgptDataTable->nTxtLvlPrestSize <= 0) {
@@ -693,16 +693,16 @@ void __stdcall Free() {
       D2_FREE_AT(pMemoryToFree, ".\\DATATBLS\\LvlTbls.cpp", 0x2d2);
       pTxtLvlTbls = 0;
     }
-    if (!MonsterTbls::sgtDataTable.pTxtLvlPrest) {
+    if (!MonsterTbls::sgtDataTables.pTxtLvlPrest) {
       return;
     }
 
-    DataTbls::UnloadBin(MonsterTbls::sgtDataTable.pTxtLvlPrest);
+    DataTbls::UnloadBin(MonsterTbls::sgtDataTables.pTxtLvlPrest);
 }
 
 D2LvlPrestTxt * __stdcall LvlPrestGetLine(int32_t nLvlPrestId) {
     if (nLvlPrestId >= 0 && nLvlPrestId < ITEMS::Items::sgptDataTable->nTxtLvlPrestSize) {
-      return MonsterTbls::sgtDataTable.pTxtLvlPrest + nLvlPrestId;
+      return MonsterTbls::sgtDataTables.pTxtLvlPrest + nLvlPrestId;
     }
 
     return nullptr;
@@ -712,10 +712,10 @@ D2LvlPrestTxt * __stdcall LvlPrestGetLine(int32_t nLvlPrestId) {
 D2LvlPrestTxt * __fastcall LvlPrestFindLineByLevelId(eD2LevelId eLevel) {
     int i = 0;
     if (ITEMS::Items::sgptDataTable->nTxtLvlPrestSize > 0) {
-      eD2LevelId* pLevelIdField = &MonsterTbls::sgtDataTable.pTxtLvlPrest->LevelId;
+      eD2LevelId* pLevelIdField = &MonsterTbls::sgtDataTables.pTxtLvlPrest->LevelId;
       do {
         if (*pLevelIdField == eLevel) {
-          return MonsterTbls::sgtDataTable.pTxtLvlPrest + i;
+          return MonsterTbls::sgtDataTables.pTxtLvlPrest + i;
         }
 
         i++;
@@ -726,7 +726,7 @@ D2LvlPrestTxt * __fastcall LvlPrestFindLineByLevelId(eD2LevelId eLevel) {
     return nullptr;
 }
 
-// Parses and compiles the lvlwarp.txt data table into the global pTxtLvlWarp array. Defines 12 fields (Id, SelectX/Y, SelectDX/DY, ExitWalkX/Y, OffsetX/Y, LitVersion, Tiles, Direction) with their struct offsets, then calls CompileTxt to allocate and populate the binary record array from the text file.
+// Parses and compiles the lvlwarp.txt data table into the global sgptWarpDefs array. Defines 12 fields (Id, SelectX/Y, SelectDX/DY, ExitWalkX/Y, OffsetX/Y, LitVersion, Tiles, Direction) with their struct offsets, then calls CompileTxt to allocate and populate the binary record array from the text file.
 // 1.14d mac: 00145938
 void __fastcall AllocTxtLvlwarp(D2PoolManagerStrc * pMemory) {
     int nTxtLvlWarpSize_lcl;
@@ -745,26 +745,26 @@ void __fastcall AllocTxtLvlwarp(D2PoolManagerStrc * pMemory) {
       {"Direction", FIELDTYPE_ASCII, 1, 0x2c, 0},
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
-    pTxtLvlWarp = (D2LvlWarpTxt*)DataTbls::CompileTxt(pMemory, "lvlwarp", lvlwarp, &nTxtLvlWarpSize_lcl, 0x30);
+    sgptWarpDefs = (D2LvlWarpTxt*)DataTbls::CompileTxt(pMemory, "lvlwarp", lvlwarp, &nTxtLvlWarpSize_lcl, 0x30);
     nTxtLvlWarpSize = nTxtLvlWarpSize_lcl;
 }
 
 // 1.14d mac: 001459c9
 void __stdcall LvlWarpFree() {
-    DataTbls::UnloadBin(pTxtLvlWarp);
+    DataTbls::UnloadBin(sgptWarpDefs);
 }
 
 D2LvlWarpTxt * __fastcall LvlWarpInit(int32_t nWarpId, uint8_t nDirection) {
     int nWarpIdx;
     uint8_t byDirection;
-    if (!pTxtLvlWarp) {
+    if (!sgptWarpDefs) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x32b);
       exit(-1);
     } else {
       {
         D2LvlWarpTxt* pWarp;
         nWarpIdx = 0;
-        pWarp = pTxtLvlWarp;
+        pWarp = sgptWarpDefs;
         if (nTxtLvlWarpSize > 0) {
           do {
             if (pWarp->Id == nWarpId && (nDirection == 0x62 || (byDirection = (uint8_t)pWarp->Direction , byDirection == 0x62) || byDirection == nDirection)) {
@@ -782,7 +782,7 @@ D2LvlWarpTxt * __fastcall LvlWarpInit(int32_t nWarpId, uint8_t nDirection) {
     }
 }
 
-// Compiles lvlmaze.txt into the global sgpTxtLvlMaze table. Defines 7 integer fields (Level, Rooms, Rooms(N), Rooms(H), SizeX, SizeY, Merge) plus an END sentinel, then calls CompileTxt to parse and store the maze generation parameters for each level.
+// Compiles lvlmaze.txt into the global sgptMazeDefs table. Defines 7 integer fields (Level, Rooms, Rooms(N), Rooms(H), SizeX, SizeY, Merge) plus an END sentinel, then calls CompileTxt to parse and store the maze generation parameters for each level.
 // 1.14d mac: 00145a9d
 void __fastcall AllocTxtLvlmaze(D2PoolManagerStrc * pMemory) {
     D2BinFieldInputStrc lvlmaze[8] = {
@@ -795,23 +795,23 @@ void __fastcall AllocTxtLvlmaze(D2PoolManagerStrc * pMemory) {
       {"Merge", FIELDTYPE_INT, 0, 0x18, 0},
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
-    sgpTxtLvlMaze = (D2LvlMazeTxt*)DataTbls::CompileTxt(pMemory, "lvlmaze", lvlmaze, &nTxtLvlMazeSize, 0x1c);
+    sgptMazeDefs = (D2LvlMazeTxt*)DataTbls::CompileTxt(pMemory, "lvlmaze", lvlmaze, &sgnMazeDefs, 0x1c);
 }
 
 // 1.14d mac: 00145b22
 void __stdcall FreeTxtLvlMaze() {
-    DataTbls::UnloadBin(sgpTxtLvlMaze);
+    DataTbls::UnloadBin(sgptMazeDefs);
 }
 
 D2LvlMazeTxt * __fastcall LvlMazeFindLineByLevelId(int32_t nLevelId) {
-    if (!sgpTxtLvlMaze) {
+    if (!sgptMazeDefs) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x363);
       exit(-1);
     }
 
-    for (int i = 0; i < nTxtLvlMazeSize; i++) {
-      if (sgpTxtLvlMaze[i].Level == nLevelId) {
-        return &sgpTxtLvlMaze[i];
+    for (int i = 0; i < sgnMazeDefs; i++) {
+      if (sgptMazeDefs[i].Level == nLevelId) {
+        return &sgptMazeDefs[i];
       }
     }
 
@@ -819,7 +819,7 @@ D2LvlMazeTxt * __fastcall LvlMazeFindLineByLevelId(int32_t nLevelId) {
     exit(-1);
 }
 
-// Loads and compiles the lvlsub.txt data table into sgpTxtLvlSub via CompileTxt, defining the column layout (Type, File, CheckAll, BordType, GridSize, Dt1Mask, and Prob/Trials/Max for sub-types 0-4, plus Expansion). Builds gpnLvlSubTypeToIndex, a Type->first-row-index lookup sized to the max Type id. When DRLG preset files are needed (bLoadDrlgFiles or bGametypeIsOBNetHost set), allocates gpaDrlgLvlSubPresetFiles and preloads each row's preset .ds1 file via AllocDrlgFile (fixing path slashes, skipping expansion-only rows in classic), halting on load failure. Called once during data-table init; no return value.
+// Loads and compiles the lvlsub.txt data table into sgptTileSubs via CompileTxt, defining the column layout (Type, File, CheckAll, BordType, GridSize, Dt1Mask, and Prob/Trials/Max for sub-types 0-4, plus Expansion). Builds sgpnTileSubsTypeStart, a Type->first-row-index lookup sized to the max Type id. When DRLG preset files are needed (bLoadDrlgFiles or bGametypeIsOBNetHost set), allocates sgpptSubsFiles and preloads each row's preset .ds1 file via AllocDrlgFile (fixing path slashes, skipping expansion-only rows in classic), halting on load failure. Called once during data-table init; no return value.
 // @sourcefile .\DATATBLS\LvlTbls.cpp
 // 1.14d mac: 00145bc6
 void __fastcall AllocTxtLvlsub(D2PoolManagerStrc * pMemory, int32_t bLoadDrlgFiles, BOOL bGametypeIsOBNetHost) {
@@ -859,7 +859,7 @@ void __fastcall AllocTxtLvlsub(D2PoolManagerStrc * pMemory, int32_t bLoadDrlgFil
       pTxtRows = (D2LvlSubTxt*)DataTbls::WidenBinTable(pTxtRows, nTxtLvlSubSize, 0x15c, sizeof(D2LvlSubTxt), aLvlSubSpans, 2);
     }
 #endif
-    sgpTxtLvlSub = pTxtRows;
+    sgptTileSubs = pTxtRows;
     // codegen-chosen: the type scan under its own row-count test, and the type-start walk as a
     // while loop with the new-type store written in two identical arms
     if (nTxtLvlSubSize > 0) {
@@ -871,19 +871,19 @@ void __fastcall AllocTxtLvlsub(D2PoolManagerStrc * pMemory, int32_t bLoadDrlgFil
 
       if (nMaxType) {
         int nAllocSize = (int)sizeof(int) * (nMaxType + 1);
-        gpnLvlSubTypeToIndex = (int*)D2_ALLOC_POOL_AT(nullptr, nAllocSize, ".\\DATATBLS\\LvlTbls.cpp", 0x3a6);
-        memset(gpnLvlSubTypeToIndex, 0, nAllocSize);
+        sgpnTileSubsTypeStart = (int*)D2_ALLOC_POOL_AT(nullptr, nAllocSize, ".\\DATATBLS\\LvlTbls.cpp", 0x3a6);
+        memset(sgpnTileSubsTypeStart, 0, nAllocSize);
         int nLastType = 0;
-        D2LvlSubTxt* pLvlSubTxt = sgpTxtLvlSub;
+        D2LvlSubTxt* pLvlSubTxt = sgptTileSubs;
         int i = 0;
         while (i < nTxtLvlSubSize) {
           if (pLvlSubTxt[i].Type != nLastType) {
             if (pLvlSubTxt[i].Type > nLastType) {
               nLastType = pLvlSubTxt[i].Type;
-              gpnLvlSubTypeToIndex[nLastType] = i;
+              sgpnTileSubsTypeStart[nLastType] = i;
             } else {
               nLastType = pLvlSubTxt[i].Type;
-              gpnLvlSubTypeToIndex[nLastType] = i;
+              sgpnTileSubsTypeStart[nLastType] = i;
             }
             ++i;
             continue;
@@ -894,17 +894,17 @@ void __fastcall AllocTxtLvlsub(D2PoolManagerStrc * pMemory, int32_t bLoadDrlgFil
     }
 
     if (bLoadDrlgFiles || bGametypeIsOBNetHost) {
-      gpaDrlgLvlSubPresetFiles = (D2DrlgFileStrc**)D2_ALLOC_AT(nTxtLvlSubSize * sizeof(D2DrlgFileStrc*), ".\\DATATBLS\\LvlTbls.cpp", 0x3b6);
-      memset(gpaDrlgLvlSubPresetFiles, 0, nTxtLvlSubSize * sizeof(D2DrlgFileStrc*));
+      sgpptSubsFiles = (D2DrlgFileStrc**)D2_ALLOC_AT(nTxtLvlSubSize * sizeof(D2DrlgFileStrc*), ".\\DATATBLS\\LvlTbls.cpp", 0x3b6);
+      memset(sgpptSubsFiles, 0, nTxtLvlSubSize * sizeof(D2DrlgFileStrc*));
     }
 
-    D2LvlSubTxt* pLvlSubTxt = sgpTxtLvlSub;
+    D2LvlSubTxt* pLvlSubTxt = sgptTileSubs;
     BOOL bIsExpansion = Fog::D2CheckExpansionGame();
     for (int i = 0; i < nTxtLvlSubSize; i++, pLvlSubTxt++) {
       FixPathSlashes("DATA\\GLOBAL\\TILES", pLvlSubTxt->File);
       if ((bIsExpansion || !pLvlSubTxt->Expansion) && (bLoadDrlgFiles || bGametypeIsOBNetHost)) {
-        Drlg::Preset::AllocDrlgFile(&gpaDrlgLvlSubPresetFiles[i], nullptr, pLvlSubTxt->File);
-        if (!gpaDrlgLvlSubPresetFiles[i]->nSubstGroups) {
+        Drlg::Preset::AllocDrlgFile(&sgpptSubsFiles[i], nullptr, pLvlSubTxt->File);
+        if (!sgpptSubsFiles[i]->nClusters) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3c8);
           exit(-1);
         }
@@ -912,59 +912,59 @@ void __fastcall AllocTxtLvlsub(D2PoolManagerStrc * pMemory, int32_t bLoadDrlgFil
     }
 }
 
-// Frees all resources associated with the LvlSub (level sub-preset) table. Releases each preset DS1 file handle in gpaDrlgLvlSubPresetFiles, frees the file array, calls DRLGMAZE_FreeRoomPresetData on each sgpTxtLvlSub entry, unloads the compiled bin, and frees the gpnLvlSubTypeToIndex lookup array. Nulls all pointers on completion.
+// Frees all resources associated with the LvlSub (level sub-preset) table. Releases each preset DS1 file handle in sgpptSubsFiles, frees the file array, calls DRLGMAZE_FreeRoomPresetData on each sgptTileSubs entry, unloads the compiled bin, and frees the sgpnTileSubsTypeStart lookup array. Nulls all pointers on completion.
 // @sourcefile .\DATATBLS\LvlTbls.cpp
 // 1.14d mac: 00145e52
 void __stdcall FreeTxtLvlSub() {
     int i;
-    if (gpaDrlgLvlSubPresetFiles) {
+    if (sgpptSubsFiles) {
       D2DrlgFileStrc** pMemoryToFree;
-      pMemoryToFree = gpaDrlgLvlSubPresetFiles;
+      pMemoryToFree = sgpptSubsFiles;
       for (i = 0; i < nTxtLvlSubSize; i++) {
         if (pMemoryToFree[i]) {
           Drlg::Preset::ReleaseDrlgFile(pMemoryToFree + i);
-          pMemoryToFree = gpaDrlgLvlSubPresetFiles;
+          pMemoryToFree = sgpptSubsFiles;
         }
       }
 
       D2_FREE_AT(pMemoryToFree, ".\\DATATBLS\\LvlTbls.cpp", 0x3d8);
-      gpaDrlgLvlSubPresetFiles = 0;
+      sgpptSubsFiles = 0;
     }
-    if (sgpTxtLvlSub) {
+    if (sgptTileSubs) {
       i = 0;
       if (nTxtLvlSubSize > 0) {
         do {
-          Drlg::FreeDrlgFile(&sgpTxtLvlSub[i]);
+          Drlg::FreeDrlgFile(&sgptTileSubs[i]);
           i++;
         } while (i < nTxtLvlSubSize);
       }
 
-      DataTbls::UnloadBin(sgpTxtLvlSub);
-      sgpTxtLvlSub = 0;
+      DataTbls::UnloadBin(sgptTileSubs);
+      sgptTileSubs = 0;
     }
-    if (!gpnLvlSubTypeToIndex) {
+    if (!sgpnTileSubsTypeStart) {
       return;
     }
 
-    D2_FREE_POOL_AT(nullptr, gpnLvlSubTypeToIndex, ".\\DATATBLS\\LvlTbls.cpp", 1000);
-    gpnLvlSubTypeToIndex = 0;
+    D2_FREE_POOL_AT(nullptr, sgpnTileSubsTypeStart, ".\\DATATBLS\\LvlTbls.cpp", 1000);
+    sgpnTileSubsTypeStart = 0;
 }
 
 // 1.14d mac: 00145f5a
-D2LvlSubTxt * __fastcall LvlSubGetLineFromSubType(int32_t nSubType) {
-    if (nSubType < 0) {
+D2LvlSubTxt * __fastcall LvlSubGetLineFromSubType(int32_t nType) {
+    if (nType < 0) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3f1);
       exit(-1);
-    } else if (!sgpTxtLvlSub) {
+    } else if (!sgptTileSubs) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3f2);
       exit(-1);
     } else {
-      if (!gpnLvlSubTypeToIndex) {
+      if (!sgpnTileSubsTypeStart) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3f3);
         exit(-1);
       }
 
-      return sgpTxtLvlSub + gpnLvlSubTypeToIndex[nSubType];
+      return sgptTileSubs + sgpnTileSubsTypeStart[nType];
     }
 }
 
@@ -972,7 +972,7 @@ D2LvlSubTxt * __fastcall LvlSubGetLineFromSubType(int32_t nSubType) {
 // @sourcefile .\DATATBLS\LvlTbls.cpp
 // 1.14d mac: 00145ffc
 void __fastcall LoadLvlTypeTileLibraries(D2PoolManagerStrc * pMemory) {
-    if (!pTxtLvlTypes) {
+    if (!sgptDrlgLevelTypeDefs) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x410);
       exit(-1);
     }
@@ -983,12 +983,12 @@ void __fastcall LoadLvlTypeTileLibraries(D2PoolManagerStrc * pMemory) {
     D2LvlTypeTileLibrariesStrc* pExpLvlTblsRow = gpLvlTypeTileLibraries;
     BOOL bIsExpansion = Fog::D2CheckExpansionGame();
     for (int i = 0; i < nTxtLvlTypesSize; i++) {
-      for (int k = 0; k < (int)_countof(pTxtLvlTypes[i].File); k++) {
-        if (!strcmp(pTxtLvlTypes[i].File[k], "0")) {
+      for (int k = 0; k < (int)_countof(sgptDrlgLevelTypeDefs[i].File); k++) {
+        if (!strcmp(sgptDrlgLevelTypeDefs[i].File[k], "0")) {
           break;
         }
-        if (bIsExpansion || !pTxtLvlTypes[i].Expansion) {
-          D2CMP::DUNGEON::Dungeon::TileProjectAllocSlot((uint8_t*)pExpLvlTblsRow, pTxtLvlTypes[i].File[k]);
+        if (bIsExpansion || !sgptDrlgLevelTypeDefs[i].Expansion) {
+          D2CMP::DUNGEON::Dungeon::TileProjectAllocSlot((uint8_t*)pExpLvlTblsRow, sgptDrlgLevelTypeDefs[i].File[k]);
         }
       }
 
@@ -1786,16 +1786,16 @@ int32_t __fastcall GetRandomCellNo(int32_t nLevelType, int32_t nOrientation, int
     }
 
     int nFirst = gpaAutoMapRelated[nLevelType].nIndex;
-    int nCount = gpaAutoMapRelated[nLevelType].nCount;
+    int nEnd = gpaAutoMapRelated[nLevelType].nCount;
     if (nFirst == -1) {
       return -1;
     }
-    if (nCount == -1) {
+    if (nEnd == -1) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x53b);
       exit(-1);
     }
 
-    for (int i = nFirst; i < nCount; i++) {
+    for (int i = nFirst; i < nEnd; i++) {
       if (pAutoMapLvlTbls[i].nLevelType == nLevelType && pAutoMapLvlTbls[i].nOrientation == nOrientation
         && (pAutoMapLvlTbls[i].nStyle == 0xff || pAutoMapLvlTbls[i].nStyle == nIndex)
         && (pAutoMapLvlTbls[i].nStartSequence == 0xff || (pAutoMapLvlTbls[i].nStartSequence <= nSubIndex && pAutoMapLvlTbls[i].nEndSequence >= nSubIndex))) {
@@ -1827,6 +1827,6 @@ namespace D2Common::DATATBLS::LvlTbls {
 
 // Initialized scalars
 
-D2LvlTypesTxt * pTxtLvlTypes = 0; D2_GLOBAL_GUARD(pTxtLvlTypes, "D2Common::DATATBLS::LvlTbls::pTxtLvlTypes");
+D2LvlTypesTxt * sgptDrlgLevelTypeDefs = 0; D2_GLOBAL_GUARD(sgptDrlgLevelTypeDefs, "D2Common::DATATBLS::LvlTbls::sgptDrlgLevelTypeDefs");
 
 } // namespace D2Common::DATATBLS::LvlTbls

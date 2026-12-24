@@ -37,9 +37,9 @@ BOOL __stdcall CreateWindowWithChecks(BOOL bWindowed, int32_t nResolutionMode) {
     D2CMP::SRC::SpriteCache::GfxInitCelDataCache(nullptr, 0x800000, 0x7d000, 0);
     ghwndD2GFX_CachedWindow = D2gfx::D2GFX::GetHwnd();
     gpOutOfGameBackgroundDC6 = 0;
-    Src::D2WinMain::pFormsList = 0;
-    Src::D2WinMain::pFormUnknown = 0;
-    Src::D2WinButton::gnFormControlCount = 0;
+    Src::D2WinMain::sgtWindowData.pFormsList = 0;
+    Src::D2WinMain::sgtWindowData.pDeadChildren = 0;
+    Src::D2WinMain::sgtWindowData.deadChildrenLocked = 0;
     Src::D2WinMain::pFormTextAndEditBox = 0;
     Src::D2WinMain::gpEscapeButton = 0;
     Src::D2WinMain::pFormSecond = 0;
@@ -86,7 +86,7 @@ BOOL __stdcall ShutdownSpriteCacheAndWindow() {
 // entry point the cutscene players use (PlaysBlizzardNorthCutScene, sUIMenuPlayCutScene,
 // UIMenuPlayIntroAndReturnToMainScreen, ExitGamePlayCutScene) and it mirrors
 // SetResolutionModeWithEndCutScene @004f9060, which takes the mode as a parameter.
-// 004f5d60 is the driver dispatch through RENDERER_CurrentRenderedFunctions->nfpBeginCutScene
+// 004f5d60 is the driver dispatch through gpfnGraphics->nfpBeginCutScene
 // (BeginCutScene).
 DWORD __stdcall BeginCutSceneAtResolutionMode0() {
     gnResolutionMode = 0;

@@ -24,7 +24,7 @@
         "GetNext"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t"
@@ -84,7 +84,7 @@
         "LeaveCriticalSectionClientById"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2GSClientMsgEnvelopeStrc",
         "int32_t",
         "uint32_t"
@@ -125,8 +125,8 @@
         "Unlock"
       ],
       "usedTypes": [
-        "D2ClientStrc",
-        "D2UnitStrc",
+        "SCLIENT",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],

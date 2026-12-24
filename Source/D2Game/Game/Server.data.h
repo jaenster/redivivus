@@ -17,5 +17,5 @@
 struct D2BattleNetEventCallbackTable;
 
 extern uint32_t GameSeed;
-extern D2BattleNetEventCallbackTable * BattleNetServerService;
+extern D2BattleNetEventCallbackTable * pEventCallbackTable;
 extern BOOL IsBattleNetServer;

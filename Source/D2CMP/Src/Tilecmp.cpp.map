@@ -50,7 +50,7 @@
       "dh": "2e56ebdc",
       "paramStorage": [
         [
-          "pTileNode",
+          "pComp",
           "ESI:4"
         ]
       ]
@@ -104,7 +104,7 @@
       "dh": "7b5d5ff0",
       "paramStorage": [
         [
-          "pTileSet",
+          "pTile",
           "EBX:4"
         ]
       ]
@@ -168,7 +168,7 @@
       "dh": "1c6a4c7c",
       "paramStorage": [
         [
-          "pTileSetList",
+          "pList",
           "Stack[0x4]:4"
         ]
       ]
@@ -199,7 +199,7 @@
       "dh": "1b6cebe4",
       "paramStorage": [
         [
-          "pTileSetList",
+          "pList",
           "Stack[0x4]:4"
         ],
         [
@@ -301,11 +301,11 @@
       "dh": "00adf5c6",
       "paramStorage": [
         [
-          "pTileMeasures",
+          "pTileAdd",
           "Stack[0x4]:4"
         ],
         [
-          "pTilePixels",
+          "pImage",
           "Stack[0x8]:4"
         ],
         [
@@ -461,11 +461,11 @@
       "dh": "9b475f30",
       "paramStorage": [
         [
-          "pTileSet",
+          "pTileAdd",
           "Stack[0x4]:4"
         ],
         [
-          "nDT1Data",
+          "pImage",
           "Stack[0x8]:4"
         ]
       ]
@@ -565,7 +565,7 @@
       "dh": "58b0fc42",
       "paramStorage": [
         [
-          "pTileSetList",
+          "pTileList",
           "Stack[0x4]:4"
         ],
         [
@@ -604,7 +604,7 @@
       "dh": "9db2e125",
       "paramStorage": [
         [
-          "pTileLibrary",
+          "pProject",
           "Stack[0x4]:4"
         ],
         [
@@ -707,15 +707,15 @@
           "ECX:4"
         ],
         [
-          "pTileSetData",
+          "pProject",
           "Stack[0x4]:4"
         ],
         [
-          "ppDstBuffer",
+          "ppData",
           "Stack[0x8]:4"
         ],
         [
-          "pSizeOut",
+          "pnSize",
           "Stack[0xc]:4"
         ]
       ]
@@ -770,7 +770,7 @@
       "dh": "019484f1",
       "paramStorage": [
         [
-          "pTileCmpHdr",
+          "pProject",
           "Stack[0x4]:4"
         ],
         [
@@ -807,7 +807,7 @@
       "dh": "bfed38e8",
       "paramStorage": [
         [
-          "pTileCmpHdr",
+          "pProject",
           "Stack[0x4]:4"
         ],
         [
@@ -870,7 +870,7 @@
       "dh": "808a38c4",
       "paramStorage": [
         [
-          "pTileCmpHdr",
+          "pProject",
           "ECX:4"
         ]
       ]
@@ -963,7 +963,7 @@
       "dh": "738f85ee",
       "paramStorage": [
         [
-          "pTileCmpHdr",
+          "pProject",
           "Stack[0x4]:4"
         ],
         [
@@ -1067,7 +1067,7 @@
       "dh": "e71ae5d4",
       "paramStorage": [
         [
-          "pSrcTileCmpHdr",
+          "pProject24",
           "Stack[0x4]:4"
         ],
         [

@@ -140,7 +140,7 @@
         "D2MercInitArgStrc",
         "D2RosterMercArg",
         "D2RosterPetStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "33e6a803",
@@ -184,7 +184,7 @@
       ],
       "usedTypes": [
         "D2RosterPetStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "249613ea",
@@ -228,7 +228,7 @@
       "usedTypes": [
         "D2RosterPetStrc",
         "D2RosterStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint16_t"
       ],
@@ -283,7 +283,7 @@
       ],
       "usedTypes": [
         "D2RosterPetStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "0496a9b3",
@@ -313,7 +313,7 @@
       ],
       "usedTypes": [
         "D2RosterPetStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "e25c52a0",
@@ -343,7 +343,7 @@
       ],
       "usedTypes": [
         "D2RosterPetStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "dbe55aac",
@@ -377,7 +377,7 @@
       ],
       "usedTypes": [
         "D2RosterPetStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "f16a88c7",
       "paramStorage": [
@@ -407,7 +407,7 @@
       ],
       "usedTypes": [
         "D2RosterPetStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "2dd7c8ad"
@@ -430,7 +430,7 @@
       ],
       "usedTypes": [
         "D2RosterPetStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint16_t"
       ],
@@ -627,7 +627,7 @@
       ],
       "usedTypes": [
         "D2RosterPetStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -660,7 +660,7 @@
       ],
       "usedTypes": [
         "D2RosterPetStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],

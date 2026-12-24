@@ -31,7 +31,7 @@ struct D2BooksTxt;
 struct D2CUnitEventStrc;
 struct D2ChangedStatArrayStrc;
 struct D2CharStatsTxt;
-struct D2ClientStrc;
+struct SCLIENT;
 struct D2ColorsTxt;
 struct D2CompCodeTxt;
 struct D2CompositTxt;
@@ -41,7 +41,7 @@ struct D2CubeMainTxt;
 struct D2CubeOutputStrc;
 struct D2DataTableTxtStrc;
 struct D2DifficultyLevelsTxt;
-struct D2DrlgActStrc;
+struct ACT;
 struct D2DrlgActWarpsInfoStrc;
 struct D2DrlgAnimTileGridStrc;
 struct D2DrlgCoordListStrc;
@@ -59,7 +59,7 @@ union D2DrlgLevelDataUnion;
 struct D2DrlgLevelDataWildernessLevel;
 struct D2DrlgLevelLinkNodeStrc;
 struct D2DrlgLevelPlacementStrc;
-struct D2DrlgLevelStrc;
+struct DRLG_LEVEL;
 struct D2DrlgLevelWarpCoordinatesStrc;
 struct D2DrlgMapStrc;
 union D2DrlgOrthLinkUnion;
@@ -73,7 +73,7 @@ union D2DrlgRoomExDataUnion;
 struct D2DrlgRoomExRoomTileNodeStrc;
 struct D2DrlgRoomTilesStrc;
 struct D2DrlgSpawnPointStrc;
-struct D2DrlgStrc;
+struct DRLG;
 struct D2DrlgSubstGroupStrc;
 struct D2DrlgTileDataStrc;
 struct D2DrlgTileGridStrc;
@@ -175,8 +175,8 @@ struct D2RareAffixTableStrc;
 struct D2RareAffixTxt;
 struct D2RoomCollisionGridStrc;
 struct D2RoomCoordListStrc;
-struct D2RoomExStrc;
-struct D2RoomStrc;
+struct DRLG_ROOM;
+struct ROOM;
 struct D2RuneTableStrc;
 struct D2RunesTxt;
 struct D2RunesTxtTableStrc;
@@ -228,7 +228,7 @@ struct D2UnitFindArgStrc;
 struct D2UnitFindDataStrc;
 struct D2UnitFindsStrc;
 struct D2UnitQuestDataListStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct D2WaypointStrc;
 struct D2fpSkillFuncSub;
 class IgnoreList;
@@ -238,23 +238,23 @@ struct StringEntryNode;
 
 #ifndef RECON_FPTD_ACTCALLBACKFN
 #define RECON_FPTD_ACTCALLBACKFN
-typedef void (__fastcall *ACTCALLBACKFN)(struct D2RoomStrc * pRoom);
+typedef void (__fastcall *ACTCALLBACKFN)(struct ROOM * pRoom);
 #endif
 #ifndef RECON_FPTD_PFN_StatExpireCallback
 #define RECON_FPTD_PFN_StatExpireCallback
-typedef void (__fastcall *PFN_StatExpireCallback)(struct D2UnitStrc * pUnit, eD2States eState, struct D2StatListExStrc * pStatList);
+typedef void (__fastcall *PFN_StatExpireCallback)(struct UNIT * pUnit, eD2States eState, struct D2StatListExStrc * pStatList);
 #endif
 #ifndef RECON_FPTD_ROOMCALLBACKFN
 #define RECON_FPTD_ROOMCALLBACKFN
-typedef BOOL (__stdcall *ROOMCALLBACKFN)(struct D2RoomStrc * pRoom, void * pArgs);
+typedef BOOL (__stdcall *ROOMCALLBACKFN)(struct ROOM * pRoom, void * pArgs);
 #endif
 #ifndef RECON_FPTD_UNITFINDTEST
 #define RECON_FPTD_UNITFINDTEST
-typedef int (__fastcall *UNITFINDTEST)(struct D2UnitStrc * pUnit, struct D2UnitFindArgStrc * pUnitFindArg);
+typedef int (__fastcall *UNITFINDTEST)(struct UNIT * pUnit, struct D2UnitFindArgStrc * pUnitFindArg);
 #endif
 #ifndef RECON_FPTD_fAutoMap
 #define RECON_FPTD_fAutoMap
-typedef void (__stdcall *fAutoMap)(struct D2RoomStrc * pDrlgRoomEx);
+typedef void (__stdcall *fAutoMap)(struct ROOM * pDrlgRoomEx);
 #endif
 #ifndef RECON_FPTD_fTownAutoMap
 #define RECON_FPTD_fTownAutoMap
@@ -266,27 +266,27 @@ typedef BOOL (__fastcall *fpLevelDataEntry)(struct D2DrlgLevelPlacementStrc * pL
 #endif
 #ifndef RECON_FPTD_fpMissileSrvDoFuncData
 #define RECON_FPTD_fpMissileSrvDoFuncData
-typedef int (__fastcall *fpMissileSrvDoFuncData)(struct D2UnitStrc * pUnit, void * pContext);
+typedef int (__fastcall *fpMissileSrvDoFuncData)(struct UNIT * pUnit, void * pContext);
 #endif
 #ifndef RECON_FPTD_fpStatListExChangeCb
 #define RECON_FPTD_fpStatListExChangeCb
-typedef void (__fastcall *fpStatListExChangeCb)(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pItemOwner, eD2Skills eSkill, int32_t nOldValue, int32_t nNewValue);
+typedef void (__fastcall *fpStatListExChangeCb)(::SGAMEDATA * pGame, struct UNIT * pUnit, struct UNIT * pItemOwner, eD2Skills eSkill, int32_t nOldValue, int32_t nNewValue);
 #endif
 #ifndef RECON_FPTD_fpUnitTest
 #define RECON_FPTD_fpUnitTest
-typedef int (__fastcall *fpUnitTest)(struct D2UnitStrc *, struct D2UnitStrc *);
+typedef int (__fastcall *fpUnitTest)(struct UNIT *, struct UNIT *);
 #endif
 #ifndef RECON_FPTD_pfnItemTransactionCb
 #define RECON_FPTD_pfnItemTransactionCb
-typedef void (__fastcall *pfnItemTransactionCb)(::SGAMEDATA * pGame, struct D2UnitStrc * pItem, struct D2UnitStrc * pPlayer);
+typedef void (__fastcall *pfnItemTransactionCb)(::SGAMEDATA * pGame, struct UNIT * pItem, struct UNIT * pPlayer);
 #endif
 #ifndef RECON_FPTD_pfnMonsterSpawnClassIdCb
 #define RECON_FPTD_pfnMonsterSpawnClassIdCb
-typedef int32_t (__fastcall *pfnMonsterSpawnClassIdCb)(struct D2UnitStrc * pUnit);
+typedef int32_t (__fastcall *pfnMonsterSpawnClassIdCb)(struct UNIT * pUnit);
 #endif
 #ifndef RECON_FPTD_pfnStatChangedCb
 #define RECON_FPTD_pfnStatChangedCb
-typedef void (__fastcall *pfnStatChangedCb)(struct D2UnitStrc * pUnit, int nStatId, uint32_t dwValue, struct D2UnitStrc * pOwner);
+typedef void (__fastcall *pfnStatChangedCb)(struct UNIT * pUnit, int nStatId, uint32_t dwValue, struct UNIT * pOwner);
 #endif
 
 // Data types
@@ -389,9 +389,9 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2BinFieldExcelStrc {
 #define D2_DEFINED_D2BitBufferStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2BitBufferStrc {
     /* 0x00 */ uint8_t * pBuffer;
-    /* 0x04 */ uint32_t nBitsInBuffer;
-    /* 0x08 */ uint32_t nCurrentPos;
-    /* 0x0C */ uint32_t nBitsAtPos;
+    /* 0x04 */ uint32_t nBitLength;
+    /* 0x08 */ uint32_t nCurByte;
+    /* 0x0C */ uint32_t nCurBit;
     /* 0x10 */ BOOL bEnd;
 }; D2_PACKED_END
 #endif // D2_DEFINED_D2BitBufferStrc
@@ -405,7 +405,7 @@ struct D2BodyLocsTxt {
 #define D2_DEFINED_D2BooksTableStrc
 struct D2BooksTableStrc {
     /* 0x00 */ int nSize;
-    /* 0x04 */ struct D2BooksTxt * pTable;
+    /* 0x04 */ struct D2BooksTxt * ptItemMods;
 };
 #endif // D2_DEFINED_D2BooksTableStrc
 #ifndef D2_DEFINED_D2BooksTxt
@@ -476,7 +476,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2CompositTxt {
 #ifndef D2_DEFINED_D2CorpseStrc
 #define D2_DEFINED_D2CorpseStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2CorpseStrc {
-    /* 0x00 */ eD2UnitType eUnitType; // corpse unit type; nCorpseCount counts non-player entries
+    /* 0x00 */ UNIT_TYPE eUnitType; // corpse unit type; nCorpseCount counts non-player entries
     /* 0x04 */ int nUnitGUID; // corpse unit GUID (RoomCorpseGetGUID)
     /* 0x08 */ uint32_t dwFlags; // third argument of AddCorpse
     /* 0x0C */ struct D2CorpseStrc * pNext; // next corpse (+0xc)
@@ -610,7 +610,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DataTableTxtStrc {
     /* 0x0B8 */ struct D2TxtLinkStrc * pTxtHireDescLink;
     /* 0x0BC */ struct D2StatesTxt * pTxtStates;
     /* 0x0C0 */ struct D2TxtLinkStrc * pTxtStatesLink;
-    /* 0x0C4 */ int nTxtStatesSize;
+    /* 0x0C4 */ int nStates;
     /* 0x0C8 */ struct D2StatesDataTbls * pStatesDataTbls;
     /* 0x0CC */ struct D2StatesDataTbls * pSingleStateDataTbl[40];
     /* 0x16C */ struct D2AllStatesDataTbl * pAllStatesDataTblFlag0x04;
@@ -636,7 +636,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DataTableTxtStrc {
     /* 0x194 */ struct D2SoundsTxtSmall * pTxtSounds;
     /* 0x198 */ struct D2TxtLinkStrc * pTxtSoundsLink;
     /* 0x19C */ int nTxtSoundsSize;
-    /* 0x1A0 */ struct D2HirelingTxt * pTxtHireling;
+    /* 0x1A0 */ struct D2HirelingTxt * ptHirelingStats;
     /* 0x1A4 */ int nTxtHirelingSize;
     /* 0x1A8 */ int nTxtHirelingIdLines[512];
     /* 0x9A8 */ struct D2NpcTxt * pTxtNpc;
@@ -645,11 +645,11 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DataTableTxtStrc {
     /* 0x9B4 */ struct D2TxtLinkStrc * pTxtColorsLink;
     /* 0x9B8 */ struct D2TxtLinkStrc * pTxtMonsterTblsLink;
     /* 0x9BC */ struct D2ParsedTreasureClassStrc * pParsedTreasureClass;
-    /* 0x9C0 */ int nParsedTreasureClassSize;
+    /* 0x9C0 */ int nTreasureClassExTbl;
     /* 0x9C4 */ D2ParsedDifficultyTreasureClassStrc pParsedTreasureClassDiffActChestABC;
-    /* 0xA78 */ struct D2MonStatsTxt * pTxtMonStats;
+    /* 0xA78 */ struct D2MonStatsTxt * ptMonsterStats;
     /* 0xA7C */ struct D2TxtLinkStrc * pTxtMonStatsLink;
-    /* 0xA80 */ int nTxtMonStatsSize;
+    /* 0xA80 */ int nMonsterStats;
     /* 0xA84 */ struct D2MonSoundsTxt * pTxtMonSounds;
     /* 0xA88 */ struct D2TxtLinkStrc * pTxtMonSoundsLink;
     /* 0xA8C */ int nTxtMonSoundsSize;
@@ -665,7 +665,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DataTableTxtStrc {
     /* 0xAD4 */ struct D2SuperUniquesTxt * pTxtSuperUniques;
     /* 0xAD8 */ struct D2TxtLinkStrc * pTxtSuperUniquesLink;
     /* 0xADC */ int nTxtSuperUniquesSize;
-    /* 0xAE0 */ uint16_t aTxtSuperUniquesHardcoded[66];
+    /* 0xAE0 */ uint16_t pwSuperUniqueLookup[66];
     /* 0xB64 */ struct D2MissilesTxt * pTxtMissiles;
     /* 0xB68 */ struct D2TxtLinkStrc * pTxtMissilesLink;
     /* 0xB6C */ int nTxtMissilesSize;
@@ -678,10 +678,10 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DataTableTxtStrc {
     /* 0xB88 */ int nMonSeqMonsterTblsSize;
     /* 0xB8C */ struct D2SkillDescTxt * pTxtSkillDesc;
     /* 0xB90 */ struct D2TxtLinkStrc * pTxtSkillDescLink;
-    /* 0xB94 */ int nTxtSkillDescSize;
+    /* 0xB94 */ int nNumSkillDesc;
     /* 0xB98 */ struct D2SkillsTxt * pTxtSkills;
     /* 0xB9C */ struct D2TxtLinkStrc * pTxtSkillsLink;
-    /* 0xBA0 */ int nTxtSkillsCount;
+    /* 0xBA0 */ int nNumSkills;
     /* 0xBA4 */ struct D2SkillsPerClassCounter * pSkillsPerClassCounter;
     /* 0xBA8 */ int nSkillCountMaxPerClass;
     /* 0xBAC */ int16_t * pSkillsPerClassStrc;
@@ -694,14 +694,14 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DataTableTxtStrc {
     /* 0xBC8 */ int nTxtCharStatsSize;
     /* 0xBCC */ struct D2ItemStatCostTxt * pTxtItemStatCost;
     /* 0xBD0 */ struct D2TxtLinkStrc * pTxtItemStatCostLink;
-    /* 0xBD4 */ int nTxtItemStatCostSize;
+    /* 0xBD4 */ int nNumStats;
     /* 0xBD8 */ short * pItemStatCostDescPriority;
     /* 0xBDC */ int nItemStatCostDescPrioritySize;
     /* 0xBE0 */ struct D2MonEquipTxt * pTxtMonEquip;
-    /* 0xBE4 */ int nTxtMonEquipSize;
+    /* 0xBE4 */ int nMonEquip;
     /* 0xBE8 */ struct D2PetTypeTxt * pTxtPetType;
     /* 0xBEC */ struct D2TxtLinkStrc * pTxtPetTypeLink;
-    /* 0xBF0 */ int nTxtPetTypeSize;
+    /* 0xBF0 */ int nPetTypes;
     /* 0xBF4 */ struct D2TxtLinkStrc * pTxtItemTypesLink;
     /* 0xBF8 */ struct D2ItemTypesTxt * pTxtItemTypes;
     /* 0xBFC */ int nTxtItemTypesSize;
@@ -709,13 +709,13 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DataTableTxtStrc {
     /* 0xC04 */ void * pTxtItemTypesUnknown;
     /* 0xC08 */ struct D2TxtLinkStrc * pTxtSetsLink;
     /* 0xC0C */ struct D2SetsTxt * pTxtSets;
-    /* 0xC10 */ int nTxtSetsSize;
+    /* 0xC10 */ int nNumSets;
     /* 0xC14 */ struct D2TxtLinkStrc * pTxtSetItemsLink;
     /* 0xC18 */ struct D2SetItemsTxt * pTxtSetItems;
-    /* 0xC1C */ int nTxtSetItemsSize;
+    /* 0xC1C */ int nNumSetItems;
     /* 0xC20 */ struct D2TxtLinkStrc * pTxtUniqueItemsLink;
     /* 0xC24 */ struct D2UniqueItemsTxt * pTxtUniqueItems;
-    /* 0xC28 */ int nTxtUniqueItemsSize;
+    /* 0xC28 */ int nNumUniqueItems;
     /* 0xC2C */ struct D2TxtLinkStrc * pTxtMonPropLink;
     /* 0xC30 */ struct D2MonPropTxt * pTxtMonProp; // structure need to be checked if it spawns properly
     /* 0xC34 */ int nTxtMonPropSize;
@@ -737,12 +737,12 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DataTableTxtStrc {
     /* 0xC74 */ struct D2AnimDataStrc * pAnimTbls;
     /* 0xC78 */ struct D2ExperienceTxt * pTxtExperience;
     /* 0xC7C */ struct D2DifficultyLevelsTxt * pTxtDifficultyLevels;
-    /* 0xC80 */ int nTxtDifficultyLevelsSize;
+    /* 0xC80 */ int nNumDifficultyLevels;
     /* 0xC84 */ BOOL bUseTxt;
-    /* 0xC88 */ int nRoomDataGenerationB; // copied from D2DrlgStrc.nRoomDataGeneration; a counter, not a pointer
-    /* 0xC8C */ int nRoomDataFreeGenerationB; // copied from D2DrlgStrc.nRoomDataFreeGeneration in DrlgRoomExUpdateClientRoomExActivation; a counter, not a pointer
-    /* 0xC90 */ int nRoomDataFreeGenerationA; // copied from D2DrlgStrc.nRoomDataFreeGeneration in DrlgRoomExUpdateClientRoomExActivation; a counter, not a pointer
-    /* 0xC94 */ int nRoomDataGenerationA; // copied from D2DrlgStrc.nRoomDataGeneration in DrlgRoomExUpdateClientRoomExActivation; a counter, not a pointer
+    /* 0xC88 */ int nRoomDataGenerationB; // copied from DRLG.nRoomDataGeneration; a counter, not a pointer
+    /* 0xC8C */ int nRoomDataFreeGenerationB; // copied from DRLG.nRoomDataFreeGeneration in DrlgRoomExUpdateClientRoomExActivation; a counter, not a pointer
+    /* 0xC90 */ int nRoomDataFreeGenerationA; // copied from DRLG.nRoomDataFreeGeneration in DrlgRoomExUpdateClientRoomExActivation; a counter, not a pointer
+    /* 0xC94 */ int nRoomDataGenerationA; // copied from DRLG.nRoomDataGeneration in DrlgRoomExUpdateClientRoomExActivation; a counter, not a pointer
 }; D2_PACKED_END
 #endif // D2_DEFINED_D2DataTableTxtStrc
 #ifndef D2_DEFINED_D2DrlgActEnvironmentData
@@ -763,7 +763,7 @@ struct D2DrlgTileDataStrc {
     /* 0x10 */ struct D2RoomCoordListStrc * pRoomCoordList; // Room coord-list entry this wall tile belongs to (from the coord-index grid), NULL when the room has none; used for player-occlusion tests
     /* 0x14 */ int nFlags; // Tile draw flags: 0x400 hidden while alpha is 0, 0x8 hidden after a fade-to-hide, 0x1c000 render-layer mask, 0x20000 drawn this frame (dWallPass)
     /* 0x18 */ struct D2TileLibraryEntryStrc * pTileLibraryEntry; // Pointer to DT1 tile library entry
-    /* 0x1C */ int nTileType; // Tile orientation/type (0=floor, 3=left wall, 4=right wall, 0xD=shadow, etc)
+    /* 0x1C */ int eTileType; // Tile orientation/type (0=floor, 3=left wall, 4=right wall, 0xD=shadow, etc)
     /* 0x20 */ struct D2DrlgTileDataStrc * pNext; // Next tile in linked list (or next in array when no links)
     /* 0x24 */ int nTransitionFlags; // Bit0 = wall currently faded for player occlusion (selects aIntensityTable_Mode1 in dWallPass), bit1 = fade in progress, bit2 = hide when the fade ends (sAddWallTile, dWallPass)
     /* 0x28 */ uint8_t nCurrentAlpha; // Current wall alpha (0xFF opaque, 0 hidden); drawn via DrawTransWallTile when not 0xFF, interpolated nAlphaStart->nAlphaEnd while nTransitionFlags bit1 is set (dWallPass, Wall2DrawWallTilesWithAlpha)
@@ -773,29 +773,29 @@ struct D2DrlgTileDataStrc {
     /* 0x2C */ int nFadeEndTime; // GetTickCount() timestamp when fade animation ends
 };
 #endif // D2_DEFINED_D2DrlgTileDataStrc
-#ifndef D2_DEFINED_D2DrlgActStrc
-#define D2_DEFINED_D2DrlgActStrc
-D2_PACKED_BEGIN struct __attribute__((packed)) D2DrlgActStrc {
+#ifndef D2_DEFINED_ACT
+#define D2_DEFINED_ACT
+D2_PACKED_BEGIN struct __attribute__((packed)) ACT {
     /* 0x00 */ eD2LevelId eLevelIdFirst; // First level in the act (used by client)
     /* 0x04 */ struct D2DrlgEnvironmentStrc * pEnvironment; // Day/night environment cycle
     /* 0x08 */ eD2LevelId nLevelId; // Server-side initial level ID
     /* 0x0C */ int dwInitSeed; // Map generation seed
-    /* 0x10 */ struct D2RoomStrc * pRoom; // Head of active room linked list
+    /* 0x10 */ struct ROOM * pRoom; // Head of active room linked list
     /* 0x14 */ uint8_t nActNo; // Act number (0-4)
     /* 0x15 */ uint8_t pad15[3]; // Padding/alignment
     /* 0x18 */ D2DrlgTileDataStrc sTileCache; // Cached tile data, initialized via InitCache
-    /* 0x48 */ struct D2DrlgStrc * pDrlg; // DRLG act misc controller
-    /* 0x4C */ void (__fastcall *pCallback)(struct D2RoomStrc *); // Room allocation callback function
-    /* 0x50 */ int bClientSide; // BOOL - TRUE if client-side act
+    /* 0x48 */ struct DRLG * pDrlg; // DRLG act misc controller
+    /* 0x4C */ void (__fastcall *pCallback)(struct ROOM *); // Room allocation callback function
+    /* 0x50 */ int fClient; // BOOL - TRUE if client-side act
     /* 0x54 */ int bRoomDirty; // BOOL - Set to 1 when a room is allocated (AllocRoom)
     /* 0x58 */ int bDrlgDeleteIsSet; // BOOL - Set when DRLG delete is pending
     /* 0x5C */ struct D2PoolManagerStrc * pMemory; // Server memory pool manager
 }; D2_PACKED_END
-#endif // D2_DEFINED_D2DrlgActStrc
+#endif // D2_DEFINED_ACT
 #ifndef D2_DEFINED_D2DrlgActWarpsInfoStrc
 #define D2_DEFINED_D2DrlgActWarpsInfoStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2DrlgActWarpsInfoStrc {
-    /* 0x00 */ eD2LevelId nLevelId;
+    /* 0x00 */ eD2LevelId eLevelId;
     /* 0x04 */ eD2LevelId nTargetArea[8];
     /* 0x24 */ int nWarpId[8];
     /* 0x44 */ struct D2DrlgActWarpsInfoStrc * pNext;
@@ -814,7 +814,7 @@ struct D2DrlgAnimTileGridStrc {
 #ifndef D2_DEFINED_D2DrlgCoordIndexCtxStrc
 #define D2_DEFINED_D2DrlgCoordIndexCtxStrc
 struct D2DrlgCoordIndexCtxStrc {
-    /* 0x00 */ struct D2RoomExStrc * pRoomEx;
+    /* 0x00 */ struct DRLG_ROOM * pRoomEx;
     /* 0x04 */ struct D2DrlgGridStrc * pCoordGrid;
     /* 0x08 */ struct D2DrlgGridStrc * pOrientGrid;
     /* 0x0C */ struct D2DrlgGridStrc * nReserved0C; // zeroed, no reader found
@@ -848,7 +848,8 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DrlgCoordListStrc {
 #define D2_DEFINED_D2DrlgCoordsStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2DrlgCoordsStrc {
     /* 0x00 */ POINT WorldPosition;
-    /* 0x08 */ POINT WorldSize;
+    /* 0x08 */ int32_t nSizeTileX;
+    /* 0x0C */ int32_t nSizeTileY;
 }; D2_PACKED_END
 #endif // D2_DEFINED_D2DrlgCoordsStrc
 #ifndef D2_DEFINED_D2DrlgCoordStrc
@@ -863,7 +864,7 @@ struct D2DrlgCoordStrc {
 #ifndef D2_DEFINED_D2DrlgDeleteStrc
 #define D2_DEFINED_D2DrlgDeleteStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2DrlgDeleteStrc {
-    /* 0x00 */ eD2UnitType eUnitType;
+    /* 0x00 */ UNIT_TYPE eUnitType;
     /* 0x04 */ int nUnitGUID;
     /* 0x08 */ struct D2DrlgDeleteStrc * pNext;
 }; D2_PACKED_END
@@ -907,8 +908,8 @@ struct D2DrlgFileStrc {
     /* 0x00 */ int nAct; // DS1 act field (version >= 10). Values 1 or 2 enable tag/subst layer.
     /* 0x04 */ void * pDS1File; // Raw loaded DS1 file buffer. Freed with FreeClientMemory.
     /* 0x08 */ int unk0x08; // Unused/zeroed. Never written after memset init.
-    /* 0x0C */ int nWidth; // DS1 width in cells (from DS1 header DWORD at +0x04)
-    /* 0x10 */ int nHeight; // DS1 height in cells (from DS1 header DWORD at +0x08)
+    /* 0x0C */ int nSizeX; // DS1 width in cells (from DS1 header DWORD at +0x04)
+    /* 0x10 */ int nSizeY; // DS1 height in cells (from DS1 header DWORD at +0x08)
     /* 0x14 */ int nWallLayers; // Number of wall layers (1-4, capped at 4)
     /* 0x18 */ int nFloorLayers; // Number of floor layers (1-2, default 1)
     /* 0x1C */ void * pTileTypeLayer[4]; // Wall orientation/direction data pointers per wall layer
@@ -916,7 +917,7 @@ struct D2DrlgFileStrc {
     /* 0x3C */ void * pFloorLayer[2]; // Floor cell data pointers per floor layer
     /* 0x44 */ void * pShadowLayer; // Shadow layer data pointer
     /* 0x48 */ void * pSubstGroupTags; // Substitution group tag layer data. Present when nAct is 1 or 2.
-    /* 0x4C */ int nSubstGroups; // Number of substitution groups (version >= 12)
+    /* 0x4C */ int nClusters; // Number of substitution groups (version >= 12)
     /* 0x50 */ struct D2DrlgSubstGroupStrc * pSubstGroups; // Array of substitution groups. Separately allocated, freed with FreeServerMemory.
     /* 0x54 */ struct D2PresetUnitStrc * pPresetUnit; // Linked list head of preset units (objects, monsters, items parsed from DS1)
     /* 0x58 */ int unk0x58; // Unknown. Zeroed on init, no known writes.
@@ -964,8 +965,8 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DrlgLevelDataWildernessLevel {
     /* 0x040 */ D2DrlgGridStrc sGridMisc; // Grid for miscellaneous outdoor flags
     /* 0x054 */ eD2GridCellFlags * pGridCoordsCellFlags; // Coords grid cell flags array (initialized to NULL, part of 5th implicit grid at 0x54)
     /* 0x058 */ int * pGridCoordsRowOffsets; // Coords grid row offsets array (initialized to NULL)
-    /* 0x05C */ int nGridCoordsWidth; // Coords grid width = WorldSize.x / 8
-    /* 0x060 */ int nGridCoordsHeight; // Coords grid height = WorldSize.y / 8
+    /* 0x05C */ int nGridCoordsWidth; // Coords grid width = nSizeTileX / 8
+    /* 0x060 */ int nGridCoordsHeight; // Coords grid height = nSizeTileY / 8
     /* 0x064 */ struct D2DrlgVertexStrc * pVertices; // Main vertex circular linked list defining level boundary
     /* 0x068 */ struct D2DrlgVertexStrc * pAdjacentVertices[6]; // Per-exit adjacent-level vertex lists / path heads, indexed by exit index (0..5)
     /* 0x080 */ D2DrlgExitPointStrc aExitPoints1[6]; // Per-exit point array (6 exits). Built by BuildExitPointArray; source side in FindPathBetweenExits
@@ -1029,28 +1030,28 @@ struct D2DrlgSpawnPointStrc {
     /* 0x08 */ int nSpawnType;
 };
 #endif // D2_DEFINED_D2DrlgSpawnPointStrc
-#ifndef D2_DEFINED_D2DrlgLevelStrc
-#define D2_DEFINED_D2DrlgLevelStrc
+#ifndef D2_DEFINED_DRLG_LEVEL
+#define D2_DEFINED_DRLG_LEVEL
 #pragma pack(push, 1)
-struct D2DrlgLevelStrc {
+struct DRLG_LEVEL {
     /* 0x000 */ int eDrlgType;
     /* 0x004 */ uint32_t dwFlags;
     /* 0x008 */ int nRoomExCount;
     /* 0x00C */ uint32_t nActiveCount;
-    /* 0x010 */ struct D2RoomExStrc * pRoomExFirst;
+    /* 0x010 */ struct DRLG_ROOM * ptRoomFirst;
     /* 0x014 */ D2DrlgLevelDataUnion pDrlgLevelData; // Union: struct D2LvlMazeTxt* (maze), struct D2DrlgLevelDataPresetArea* (preset), struct D2DrlgLevelDataWildernessLevel* (wilderness)
     /* 0x018 */ uint32_t nUnknown_018;
     /* 0x01C */ D2DrlgCoordsStrc sCoordinatesAndSize;
     /* 0x02C */ D2DrlgSpawnPointStrc aSpawnPoints[32]; // D2DrlgSpawnPointStrc[32] - 32 spawn points, 12 bytes each = 384 total
-    /* 0x1AC */ struct D2DrlgLevelStrc * pLevelNext;
+    /* 0x1AC */ struct DRLG_LEVEL * pLevelNext;
     /* 0x1B0 */ struct D2DrlgMapStrc * pDrlgMapFirst; // Head of linked list of DrlgMap entries for this level
-    /* 0x1B4 */ struct D2DrlgStrc * pDrlg;
+    /* 0x1B4 */ struct DRLG * ptDrlg;
     /* 0x1B8 */ uint32_t nSpecialPresetCellCount;
-    /* 0x1BC */ void * pAutomapEx;
+    /* 0x1BC */ void * pnJungleDefs;
     /* 0x1C0 */ int nLevelType;
     /* 0x1C4 */ D2SeedStrc sSeed;
     /* 0x1CC */ struct D2DrlgLevelLinkNodeStrc * pLevelLinkNodeFirst; // Head of linked list of level link nodes. Freed in sFreeLevelSubStructs (Drlg.cpp line 0xC5). Node has pNext at +0xC.
-    /* 0x1D0 */ int eD2LevelId;
+    /* 0x1D0 */ int eLevelId;
     /* 0x1D4 */ int dwInactiveFrames;
     /* 0x1D8 */ int nSpawnPointCount;
     /* 0x1DC */ int nLastRoomExCoordsIndex;
@@ -1058,14 +1059,14 @@ struct D2DrlgLevelStrc {
     /* 0x22C */ int * pRoomExStateFlags;
 };
 #pragma pack(pop)
-#endif // D2_DEFINED_D2DrlgLevelStrc
+#endif // D2_DEFINED_DRLG_LEVEL
 #ifndef D2_DEFINED_D2DrlgMapStrc
 #define D2_DEFINED_D2DrlgMapStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2DrlgMapStrc {
     /* 0x00 */ int nNumber; // LvlPrest ID
     /* 0x04 */ int nRandomMapFileSelector; // Randomly selected file index from pTxtLevelPrest->Files
     /* 0x08 */ struct D2LvlPrestTxt * pTxtLevelPrest;
-    /* 0x0C */ struct D2DrlgFileStrc * pDrlgFile; // Loaded DS1 file data
+    /* 0x0C */ struct D2DrlgFileStrc * ptFile; // Loaded DS1 file data
     /* 0x10 */ int nRealOffsetX; // World X position
     /* 0x14 */ int nRealOffsetY; // World Y position
     /* 0x18 */ int nSizeX; // Width in tiles
@@ -1087,8 +1088,8 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DrlgMapStrc {
 union D2DrlgOrthLinkUnion {
     operator uintptr_t() const { return *reinterpret_cast<const uintptr_t*>(this); }
 
-    /* 0x00 */ struct D2RoomExStrc * pRoomEx; // nType==1: linked room
-    /* 0x00 */ struct D2DrlgLevelStrc * pLevel; // nType==0: linked level
+    /* 0x00 */ struct DRLG_ROOM * pRoomEx; // nType==1: linked room
+    /* 0x00 */ struct DRLG_LEVEL * pLevel; // nType==0: linked level
 };
 #endif // D2_DEFINED_D2DrlgOrthLinkUnion
 #ifndef D2_DEFINED_D2DrlgOrthStrc
@@ -1097,7 +1098,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DrlgOrthStrc {
     /* 0x00 */ D2DrlgOrthLinkUnion pLink; // Linked level (nType==0) or room (nType==1)
     /* 0x04 */ eDrlgDirection neDrlgDirection;
     /* 0x08 */ int bIsDrlgTypePresetArea; // BOOL: whether linked level/room is a preset area
-    /* 0x0C */ int nType; // 0=level link (pRoomEx is struct D2DrlgLevelStrc*), 1=room link (pRoomEx is struct D2RoomExStrc*)
+    /* 0x0C */ int nType; // 0=level link (pRoomEx is struct DRLG_LEVEL*), 1=room link (pRoomEx is struct DRLG_ROOM*)
     /* 0x10 */ struct D2DrlgCoordsStrc * psCoordinatesAndSize; // Points to sCoordinatesAndSize of linked level or sCoords of linked room
     /* 0x14 */ struct D2DrlgOrthStrc * pNext; // Next node in linked list
 }; D2_PACKED_END
@@ -1175,10 +1176,10 @@ struct D2DrlgReplaceRoomStrc {
 #ifndef D2_DEFINED_D2DrlgRoomCoordsStrc
 #define D2_DEFINED_D2DrlgRoomCoordsStrc
 struct D2DrlgRoomCoordsStrc {
-    /* 0x00 */ int dwXStart;
-    /* 0x04 */ int dwYStart;
-    /* 0x08 */ int dwXSize;
-    /* 0x0C */ int dwYSize;
+    /* 0x00 */ int nBackCornerGameX;
+    /* 0x04 */ int nBackCornerGameY;
+    /* 0x08 */ int nSizeGameX;
+    /* 0x0C */ int nSizeGameY;
     /* 0x10 */ RECT sTileRect;
 };
 #endif // D2_DEFINED_D2DrlgRoomCoordsStrc
@@ -1200,7 +1201,7 @@ union D2DrlgRoomExDataUnion {
 #ifndef D2_DEFINED_D2DrlgRoomExRoomTileNodeStrc
 #define D2_DEFINED_D2DrlgRoomExRoomTileNodeStrc
 struct D2DrlgRoomExRoomTileNodeStrc {
-    /* 0x00 */ struct D2RoomExStrc * pRoomEx; // room on the other side of the warp; sAllocRoomTile stores the linked room, GetWarpDestinationRoom follows it
+    /* 0x00 */ struct DRLG_ROOM * pRoomEx; // room on the other side of the warp; sAllocRoomTile stores the linked room, GetWarpDestinationRoom follows it
     /* 0x04 */ struct D2DrlgRoomExRoomTileNodeStrc * pRoomTileNext;
     /* 0x08 */ BOOL bEnabled; // AllocRoomTile sets 1; GetShadows returns no warp record while 0
     /* 0x0C */ struct D2DrlgTileDataStrc * pTileListSetOnSelect; // tile list (linked via D2DrlgTileDataStrc.pNext) whose nFlags bit 8 UpdateWarpRoomExSelect sets
@@ -1219,22 +1220,22 @@ struct D2DrlgRoomTilesStrc {
     /* 0x14 */ int nRoofTilesCount; // Number of roof tiles allocated
 };
 #endif // D2_DEFINED_D2DrlgRoomTilesStrc
-#ifndef D2_DEFINED_D2RoomExStrc
-#define D2_DEFINED_D2RoomExStrc
+#ifndef D2_DEFINED_DRLG_ROOM
+#define D2_DEFINED_DRLG_ROOM
 #pragma pack(push, 1)
-struct D2RoomExStrc {
+struct DRLG_ROOM {
     /* 0x00 */ struct D2DrlgOrthStrc * pOrth; // struct D2DrlgOrthStrc* - linked list of orthogonal room connections
     /* 0x04 */ int nSeed; // Initial seed value
-    /* 0x08 */ struct D2RoomExStrc * * ppDrlgRoomsExNear; // struct D2RoomExStrc** - array of near room pointers
+    /* 0x08 */ struct DRLG_ROOM * * pptVisibleRooms; // struct DRLG_ROOM** - array of near room pointers
     /* 0x0C */ uint16_t awRoomsInList[4]; // Max near rooms array capacity
     /* 0x14 */ D2SeedStrc sSeed; // Room seed (nSeedLow + nSeedHigh)
-    /* 0x1C */ struct D2RoomExStrc * pStatusNext; // Forward link in activation priority doubly-linked list
+    /* 0x1C */ struct DRLG_ROOM * pStatusNext; // Forward link in activation priority doubly-linked list
     /* 0x20 */ D2DrlgRoomExDataUnion pRoomExData; // struct D2DrlgOutdoorRoomStrc* for outdoor rooms (nPresetType==1), struct D2DrlgPresetRoomStrc* for maze and preset rooms (nPresetType==2)
-    /* 0x24 */ struct D2RoomExStrc * pRoomExNext; // Next room in level list
+    /* 0x24 */ struct DRLG_ROOM * pRoomExNext; // Next room in level list
     /* 0x28 */ int eRoomExFlags; // D2DrlgRoomFlags bitmask
     /* 0x2C */ int nDrlgRoomsExNearCount; // Number of near rooms
-    /* 0x30 */ struct D2RoomStrc * pRoom; // Active room (struct D2RoomStrc*), NULL when not tiled
-    /* 0x34 */ D2DrlgCoordsStrc sCoords; // Room coordinates: WorldPosition.x/y, WorldSize.x/y
+    /* 0x30 */ struct ROOM * pRoom; // Active room (struct ROOM*), NULL when not tiled
+    /* 0x34 */ D2DrlgCoordsStrc sCoords; // Room coordinates: WorldPosition.x/y, nSizeTileX/y
     /* 0x44 */ uint8_t fRoomStatus; // Room activation status/priority (0-4)
     /* 0x45 */ uint8_t field_0x45;
     /* 0x46 */ uint8_t field_0x46;
@@ -1242,20 +1243,20 @@ struct D2RoomExStrc {
     /* 0x48 */ int nPresetType; // 1=outdoor room, 2=preset/maze room
     /* 0x4C */ struct D2DrlgRoomExRoomTileNodeStrc * pRoomTileNodes; // warp tile nodes (D2DrlgRoomExRoomTileNodeStrc, 0x18 each), linked via pRoomTileNext; sAllocRoomTile pushes, FreeDrlgRoomTile frees
     /* 0x50 */ int nDT1Mask; // Bitmask of DT1 tile files to load
-    /* 0x54 */ struct D2DrlgTileGridStrc * pRoomTiles; // Room tile data - holds walls/floors/shadows tile arrays
-    /* 0x58 */ struct D2DrlgLevelStrc * pLevel; // Parent level
+    /* 0x54 */ struct D2DrlgTileGridStrc * ptDrlgTiles; // Room tile data - holds walls/floors/shadows tile arrays
+    /* 0x58 */ struct DRLG_LEVEL * ptDrlgLevel; // Parent level
     /* 0x5C */ struct D2PresetUnitStrc * pPresetUnit; // Linked list head of preset units (monsters/objects/items)
     /* 0x60 */ int dwOtherFlags; // Secondary flags field
     /* 0x64 */ struct D2DrlgCoordListStrc * pDrlgCoordList; // Logical room info / coord regions
     /* 0x68 */ void * apTiles[32]; // struct D2TileLibraryHashStrc*[32] - tile cache slots
-    /* 0xE8 */ struct D2RoomExStrc * pStatusPrev; // Backward link in activation priority doubly-linked list
+    /* 0xE8 */ struct DRLG_ROOM * pStatusPrev; // Backward link in activation priority doubly-linked list
 };
 #pragma pack(pop)
-#endif // D2_DEFINED_D2RoomExStrc
-#ifndef D2_DEFINED_D2DrlgStrc
-#define D2_DEFINED_D2DrlgStrc
+#endif // D2_DEFINED_DRLG_ROOM
+#ifndef D2_DEFINED_DRLG
+#define D2_DEFINED_DRLG
 #pragma pack(push, 1)
-struct D2DrlgStrc {
+struct DRLG {
     /* 0x000 */ D2SeedStrc nSeed;
     /* 0x008 */ int nRoomDataGeneration;
     /* 0x00C */ struct D2TileLibraryHashStrc * apTileProjects[32];
@@ -1265,28 +1266,28 @@ struct D2DrlgStrc {
     /* 0x098 */ uint8_t nRoomInitBatchCount;
     /* 0x099 */ uint8_t _pad099[3];
     /* 0x09C */ struct SGAMEDATA * pGame;
-    /* 0x0A0 */ D2RoomExStrc aSubA0[4]; // 4 RoomEx activation priority-queue sentinels (priority 0-3); intrusive circular doubly-linked list heads. Each is a D2RoomExStrc punned as a list sentinel (only pStatusNext/pStatusPrev/fRoomStatus used).
+    /* 0x0A0 */ DRLG_ROOM aSubA0[4]; // 4 RoomEx activation priority-queue sentinels (priority 0-3); intrusive circular doubly-linked list heads. Each is a DRLG_ROOM punned as a list sentinel (only pStatusNext/pStatusPrev/fRoomStatus used).
     /* 0x450 */ uint8_t nDifficulty;
     /* 0x451 */ uint8_t _pad451[3];
-    /* 0x454 */ void (__stdcall *pfAutoMap)(struct D2RoomStrc *);
+    /* 0x454 */ void (__stdcall *pfAutoMap)(struct ROOM *);
     /* 0x458 */ uint32_t dwGameLowSeed; // Unrolled act init seed (dwInitSeed param).
     /* 0x45C */ uint8_t nActivationCountdown;
     /* 0x45D */ uint8_t _pad45D[3];
-    /* 0x460 */ struct D2RoomExStrc * pActivationIterator; // struct D2RoomExStrc* - iterator for room activation loop
+    /* 0x460 */ struct DRLG_ROOM * pActivationIterator; // struct DRLG_ROOM* - iterator for room activation loop
     /* 0x464 */ struct D2PoolManagerStrc * pDS1MemPool;
     /* 0x468 */ int nRoomDataFreeGeneration;
-    /* 0x46C */ struct D2DrlgActStrc * pAct;
+    /* 0x46C */ struct ACT * pAct;
     /* 0x470 */ uint32_t dwStartSeed; // Rolled drlg seed (SEED_RollRandomNumber of nSeed); used to seed each level.
     /* 0x474 */ int bJungleInterlink; // Act III: jungle interlink flag = seed LSB.
     /* 0x478 */ struct D2PoolManagerStrc * pMemoryPool;
-    /* 0x47C */ struct D2DrlgLevelStrc * pLevel;
+    /* 0x47C */ struct DRLG_LEVEL * pLevel;
     /* 0x480 */ uint8_t nActNo;
     /* 0x481 */ uint8_t _pad481[3];
     /* 0x484 */ int nBossTombLevel; // Act II: Duriel/boss tomb level id (LEVEL_TALRASHASTOMB1 + bossOffset 0..6, != staff).
     /* 0x488 */ void (__stdcall *pfTownAutoMap)(eD2LevelId, int, int, int);
 };
 #pragma pack(pop)
-#endif // D2_DEFINED_D2DrlgStrc
+#endif // D2_DEFINED_DRLG
 #ifndef D2_DEFINED_D2DrlgSubstGroupStrc
 #define D2_DEFINED_D2DrlgSubstGroupStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2DrlgSubstGroupStrc {
@@ -1298,7 +1299,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DrlgSubstGroupStrc {
 #ifndef D2_DEFINED_D2DrlgTileGridStrc
 #define D2_DEFINED_D2DrlgTileGridStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2DrlgTileGridStrc {
-    /* 0x00 */ struct D2DrlgTileLinkStrc * pMapLinks; // Linked list of tile links (wall/floor classification). In warp nodes: struct D2RoomExStrc* target room
+    /* 0x00 */ struct D2DrlgTileLinkStrc * pMapLinks; // Linked list of tile links (wall/floor classification). In warp nodes: struct DRLG_ROOM* target room
     /* 0x04 */ struct D2DrlgAnimTileGridStrc * pAnimTiles; // Linked list of animated tile grids. In warp nodes: pNext for linked list
     /* 0x08 */ int nWalls; // Current wall tile write index (used during tile creation)
     /* 0x0C */ int nFloors; // Current floor tile write index (used during tile creation)
@@ -1330,7 +1331,7 @@ struct D2DrlgVertexStrc {
 #ifndef D2_DEFINED_D2DrlgWallLayerGridsStrc
 #define D2_DEFINED_D2DrlgWallLayerGridsStrc
 struct D2DrlgWallLayerGridsStrc {
-    /* 0x00 */ struct D2RoomExStrc * pRoomEx; // Target room being processed
+    /* 0x00 */ struct DRLG_ROOM * pRoomEx; // Target room being processed
     /* 0x04 */ struct D2DrlgGridStrc * apTileTypeGrids[4]; // Per-wall-layer tile type grids (pDrlgGrid[0..3]); iterated in parallel with apWallGrids up to nWallLayerCount
     /* 0x14 */ struct D2DrlgGridStrc * apWallGrids[4]; // Per-wall-layer wall flag grids; array of 4, only first nWallLayerCount slots used
     /* 0x24 */ struct D2DrlgGridStrc * pFloorGrid; // Floor flags grid for the room
@@ -1380,24 +1381,24 @@ struct D2DynamicPathStrc {
     /* 0x010 */ D2PathPointStrc tTargetCoord; // Target subtile X/Y; read and copied as one dword (0x0064939b, 0x00649a5d, 0x0067a2bc)
     /* 0x014 */ D2PathPointStrc tPrevTargetCoord; // Previous target X/Y; copied as one dword (0x00465153)
     /* 0x018 */ D2PathPointStrc tSavedTargetCoord; // Saved/final target X/Y; copied as one dword (0x00465159)
-    /* 0x01C */ struct D2RoomStrc * pRoom; // Current room the unit occupies
-    /* 0x020 */ struct D2RoomStrc * pRoomNext; // Previous/next room during transitions
+    /* 0x01C */ struct ROOM * pRoom; // Current room the unit occupies
+    /* 0x020 */ struct ROOM * pRoomNext; // Previous/next room during transitions
     /* 0x024 */ int nPathPointIndex; // Current index in PathPoints array
     /* 0x028 */ int dwPathPoints; // Number of path points (max 77)
     /* 0x02C */ struct D2DynamicPathStrc * pServerPath; // Server-authoritative path copy synced by SyncPathFromServer
-    /* 0x030 */ struct D2UnitStrc * pOwner; // Unit that owns this path
-    /* 0x034 */ int nFlags; // eD2DynamicPathFlags bitmask
+    /* 0x030 */ struct UNIT * hUnit; // Unit that owns this path
+    /* 0x034 */ int dwFlags; // eD2DynamicPathFlags bitmask
     /* 0x038 */ int nSavedPathPoints; // Saved path point count, cleared during recalc
-    /* 0x03C */ int ePathType; // eD2PathTypes - current path type
-    /* 0x040 */ int dwPrevPathType; // eD2PathTypes - previous path type
+    /* 0x03C */ int eType; // eD2PathTypes - current path type
+    /* 0x040 */ int ePrevType; // eD2PathTypes - previous path type
     /* 0x044 */ int nUnitSize; // Unit collision size (from GetUnitSizeX)
     /* 0x048 */ eD2CollisionShapeType nCollisionPattern; // Unit interaction width
     /* 0x04C */ int nCollisionFlag; // Collision flag for this unit type (0x80=player, 0x100=monster)
     /* 0x050 */ int nMoveTestCollisionMask; // Collision check pattern / AI flags
     /* 0x054 */ short eCollisionFlag; // Result collision flags from movement
     /* 0x056 */ short _pad56; // Alignment padding
-    /* 0x058 */ struct D2UnitStrc * pTargetUnit; // Unit being targeted
-    /* 0x05C */ int eTargetType; // eD2UnitType of target
+    /* 0x058 */ struct UNIT * hTarget; // Unit being targeted
+    /* 0x05C */ int eTargetType; // UNIT_TYPE of target
     /* 0x060 */ int nTargetGUID; // GUID of target unit
     /* 0x064 */ uint8_t nDirection; // Current facing direction 0-63
     /* 0x065 */ uint8_t nNewDirection; // New direction being turned toward
@@ -1416,7 +1417,7 @@ struct D2DynamicPathStrc {
     /* 0x088 */ int nAcceleration; // Acceleration per tick
     /* 0x08C */ int nAccelerationCounter; // Ticks since last accel step (triggers at >4)
     /* 0x090 */ uint8_t nDist; // Dist value (settable)
-    /* 0x091 */ uint8_t nDistMax; // Max IDA* search distance
+    /* 0x091 */ uint8_t bDistMax; // Max IDA* search distance
     /* 0x092 */ uint8_t nIdaStarVariable; // IDA* search depth variable
     /* 0x093 */ uint8_t nStepNum; // Step number counter
     /* 0x094 */ uint8_t nDistance; // Distance traveled (0-255)
@@ -1454,7 +1455,7 @@ struct D2ExperienceTxt {
 #ifndef D2_DEFINED_D2fpSkillFuncArg
 #define D2_DEFINED_D2fpSkillFuncArg
 struct D2fpSkillFuncArg {
-    /* 0x00 */ struct D2UnitStrc * pUnit;
+    /* 0x00 */ struct UNIT * pUnit;
     /* 0x04 */ int32_t nSize;
     /* 0x08 */ struct D2fpSkillFuncSub * pSub;
 };
@@ -1462,8 +1463,8 @@ struct D2fpSkillFuncArg {
 #ifndef D2_DEFINED_D2fpSkillFuncSub
 #define D2_DEFINED_D2fpSkillFuncSub
 D2_PACKED_BEGIN struct __attribute__((packed)) D2fpSkillFuncSub {
-    /* 0x00 */ struct D2UnitStrc * pOwner;
-    /* 0x04 */ struct D2UnitStrc * pMissile;
+    /* 0x00 */ struct UNIT * pOwner;
+    /* 0x04 */ struct UNIT * pMissile;
     /* 0x08 */ eD2Skills eSkillNo;
     /* 0x0C */ int32_t nSkillLevel;
     /* 0x10 */ int nTargetLimit; // missile callbacks: hit limit (MISSILE_CltHitFn25 sets it from cHitPar2, clamped to >= 1; CreateAtTarget compares it with the hit count)
@@ -1536,7 +1537,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2HirelingTxt {
     /* 0x000 */ uint16_t version;
     /* 0x002 */ uint8_t field_0x2;
     /* 0x003 */ uint8_t field_0x3;
-    /* 0x004 */ int id;
+    /* 0x004 */ int nId;
     /* 0x008 */ int classId;
     /* 0x00C */ int act;
     /* 0x010 */ int difficulty;
@@ -1575,8 +1576,8 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2HirelingTxt {
     /* 0x0D3 */ char namefirst[32];
     /* 0x0F3 */ char namelast[32];
     /* 0x113 */ char namelastNul; // the NUL CompileTxt writes after column namelast
-    /* 0x114 */ uint16_t nNameFirst;
-    /* 0x116 */ uint16_t nNameLast;
+    /* 0x114 */ uint16_t wNameFirst;
+    /* 0x116 */ uint16_t wNameLast;
 }; D2_PACKED_END
 static_assert(sizeof(D2HirelingTxt) == 0x118, "D2HirelingTxt is 0x118 bytes");
 #endif // D2_DEFINED_D2HirelingTxt
@@ -1629,30 +1630,30 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2InventoryBodyStrc {
 #ifndef D2_DEFINED_D2InventoryGridInfoStrc
 #define D2_DEFINED_D2InventoryGridInfoStrc
 struct D2InventoryGridInfoStrc {
-    /* 0x00 */ struct D2UnitStrc * pFirstItem; // First item in this grid page
-    /* 0x04 */ struct D2UnitStrc * pLastItem; // Last item in this grid page
+    /* 0x00 */ struct UNIT * pFirstItem; // First item in this grid page
+    /* 0x04 */ struct UNIT * pLastItem; // Last item in this grid page
     /* 0x08 */ uint8_t bWidth;
     /* 0x09 */ uint8_t bHeight;
     /* 0x0A */ short nPad;
-    /* 0x0C */ struct D2UnitStrc * * pGridCells; // Width*Height flat array of struct D2UnitStrc* cells (one per grid square), indexed [bWidth*y + x]
+    /* 0x0C */ struct UNIT * * pGridCells; // Width*Height flat array of struct UNIT* cells (one per grid square), indexed [bWidth*y + x]
 };
 #endif // D2_DEFINED_D2InventoryGridInfoStrc
 #ifndef D2_DEFINED_D2InventoryGridStrc
 #define D2_DEFINED_D2InventoryGridStrc
 struct D2InventoryGridStrc {
-    /* 0x00 */ struct D2UnitStrc * pItem;
-    /* 0x04 */ struct D2UnitStrc * pHeadItem;
-    /* 0x08 */ struct D2UnitStrc * pNeckItem;
-    /* 0x0C */ struct D2UnitStrc * pTorsoItem;
-    /* 0x10 */ struct D2UnitStrc * pRightArmItem;
-    /* 0x14 */ struct D2UnitStrc * pLeftArmItem;
-    /* 0x18 */ struct D2UnitStrc * pRightRingItem;
-    /* 0x1C */ struct D2UnitStrc * pLeftRingItem;
-    /* 0x20 */ struct D2UnitStrc * pBeltItem;
-    /* 0x24 */ struct D2UnitStrc * pFeetItem;
-    /* 0x28 */ struct D2UnitStrc * pGlovesItem;
-    /* 0x2C */ struct D2UnitStrc * pSwappedRightArmItem;
-    /* 0x30 */ struct D2UnitStrc * pSwappedLeftArmItem;
+    /* 0x00 */ struct UNIT * pItem;
+    /* 0x04 */ struct UNIT * pHeadItem;
+    /* 0x08 */ struct UNIT * pNeckItem;
+    /* 0x0C */ struct UNIT * pTorsoItem;
+    /* 0x10 */ struct UNIT * pRightArmItem;
+    /* 0x14 */ struct UNIT * pLeftArmItem;
+    /* 0x18 */ struct UNIT * pRightRingItem;
+    /* 0x1C */ struct UNIT * pLeftRingItem;
+    /* 0x20 */ struct UNIT * pBeltItem;
+    /* 0x24 */ struct UNIT * pFeetItem;
+    /* 0x28 */ struct UNIT * pGlovesItem;
+    /* 0x2C */ struct UNIT * pSwappedRightArmItem;
+    /* 0x30 */ struct UNIT * pSwappedLeftArmItem;
 };
 #endif // D2_DEFINED_D2InventoryGridStrc
 #ifndef D2_DEFINED_D2InventorySizesStrc
@@ -1669,13 +1670,13 @@ struct D2InventorySizesStrc {
 struct D2InventoryStrc {
     /* 0x00 */ int nSignatureMagic; // Always 0x01020304
     /* 0x04 */ struct D2PoolManagerStrc * pMemory;
-    /* 0x08 */ struct D2UnitStrc * pOwner;
-    /* 0x0C */ struct D2UnitStrc * pFirstItem;
-    /* 0x10 */ struct D2UnitStrc * pLastItem;
+    /* 0x08 */ struct UNIT * pOwner;
+    /* 0x0C */ struct UNIT * pFirstItem;
+    /* 0x10 */ struct UNIT * pLastItem;
     /* 0x14 */ struct D2InventoryGridInfoStrc * pGrids; // Array of grid info entries
     /* 0x18 */ int nGridCount;
     /* 0x1C */ int dwPrimaryWeaponGUID;
-    /* 0x20 */ struct D2UnitStrc * pCursorItem; // Item held on cursor
+    /* 0x20 */ struct UNIT * pCursorItem; // Item held on cursor
     /* 0x24 */ int nOwnerGUID;
     /* 0x28 */ int nItemCount;
     /* 0x2C */ struct D2InventoryToBeUpdatedStrc * pUpdates; // Linked list of pending updates
@@ -1706,22 +1707,22 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2InventoryTxt {
 #ifndef D2_DEFINED_D2ItemCalcContextStrc
 #define D2_DEFINED_D2ItemCalcContextStrc
 struct D2ItemCalcContextStrc {
-    /* 0x00 */ struct D2UnitStrc * pUnit;
-    /* 0x04 */ struct D2UnitStrc * nContext;
+    /* 0x00 */ struct UNIT * pUnit;
+    /* 0x04 */ struct UNIT * nContext;
 };
 #endif // D2_DEFINED_D2ItemCalcContextStrc
 #ifndef D2_DEFINED_D2ItemInventoryNodeStrc
 #define D2_DEFINED_D2ItemInventoryNodeStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2ItemInventoryNodeStrc {
     /* 0x00 */ struct D2InventoryStrc * pInventory; // Socketed items inventory
-    /* 0x04 */ struct D2UnitStrc * pPrevItem; // Previous item in linked list
-    /* 0x08 */ struct D2UnitStrc * pNextItem; // Next item in linked list
+    /* 0x04 */ struct UNIT * pPrevItem; // Previous item in linked list
+    /* 0x08 */ struct UNIT * pNextItem; // Next item in linked list
     /* 0x0C */ eD2InventoryGrid eInventoryGrid; // Grid type
     /* 0x0D */ eD2InventoryGridType eInventoryGridType; // Grid subtype
     /* 0x0E */ uint8_t unk0xE;
     /* 0x0F */ uint8_t unk0xF;
-    /* 0x10 */ struct D2UnitStrc * pPrevItemInPage; // Previous item in page linked list
-    /* 0x14 */ struct D2UnitStrc * pNextItemInPage; // Next item in page linked list
+    /* 0x10 */ struct UNIT * pPrevItemInPage; // Previous item in page linked list
+    /* 0x14 */ struct UNIT * pNextItemInPage; // Next item in page linked list
 }; D2_PACKED_END
 #endif // D2_DEFINED_D2ItemInventoryNodeStrc
 #ifndef D2_DEFINED_D2ItemStatCostOpRelationStrc
@@ -2153,7 +2154,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2LvlSubTxt {
     /* 0x044 */ int BordType;
     /* 0x048 */ int Dt1Mask;
     /* 0x04C */ int GridSize;
-    /* 0x050 */ struct D2DrlgFileStrc * pDrlgFile;
+    /* 0x050 */ struct D2DrlgFileStrc * ptFile;
     /* 0x054 */ D2DrlgGridStrc pTileTypeGrid[4];
     /* 0x0A4 */ D2DrlgGridStrc pWallGrid[4];
     /* 0x0F4 */ D2DrlgGridStrc pFloorGrid;
@@ -2331,7 +2332,7 @@ struct D2LvlWarpTxt {
 #define D2_DEFINED_D2MagicAffixTableStrc
 struct D2MagicAffixTableStrc {
     /* 0x00 */ int nSize; // total row count across all three sub-tables
-    /* 0x04 */ struct D2MagicAffixTxt * pTable; // base of the 0x90-byte row array
+    /* 0x04 */ struct D2MagicAffixTxt * ptItemMods; // base of the 0x90-byte row array
     /* 0x08 */ struct D2MagicAffixTxt * pSuffixStart; // magicsuffix rows; the suffix range runs from here to pPrefixStart
     /* 0x0C */ struct D2MagicAffixTxt * pPrefixStart; // magicprefix rows; the prefix range runs from here to pAutoMagicStart
     /* 0x10 */ struct D2MagicAffixTxt * pAutoMagicStart; // automagic rows; that range runs from here to pTable + nSize*0x90
@@ -2350,7 +2351,7 @@ struct D2MagixAffixModStrc {
 #define D2_DEFINED_D2MagicAffixTxt
 D2_PACKED_BEGIN struct __attribute__((packed)) D2MagicAffixTxt {
     /* 0x00 */ char name[32];
-    /* 0x20 */ uint16_t wNameStr; // string table ID for affix name (GetLocaleString index)
+    /* 0x20 */ uint16_t wNameStr; // string table ID for affix name (StrGetStringByIndex index)
     /* 0x22 */ short version;
     /* 0x24 */ D2MagixAffixModStrc mod[3];
     /* 0x54 */ bool spawnable;
@@ -2384,8 +2385,8 @@ struct D2MissCalcTxt {
 #ifndef D2_DEFINED_D2MissileCalcContextStrc
 #define D2_DEFINED_D2MissileCalcContextStrc
 struct D2MissileCalcContextStrc {
-    /* 0x00 */ struct D2UnitStrc * pMissile;
-    /* 0x04 */ struct D2UnitStrc * pOwner;
+    /* 0x00 */ struct UNIT * pMissile;
+    /* 0x04 */ struct UNIT * pOwner;
     /* 0x08 */ int nMissileId;
     /* 0x0C */ int nMissileLevel;
 };
@@ -3115,7 +3116,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2PresetUnitStrc {
     /* 0x08 */ int nPosX; // X position in world coordinates (sub-tile units)
     /* 0x0C */ struct D2PresetUnitStrc * pPresetUnitNext; // Next preset unit in linked list
     /* 0x10 */ struct D2MapAIStrc * pMapAI; // path points: {nSize, D2PathPosStrc[nSize]}; ParsePresetsOfDrlgFile fills it, CopyMapAI deep-copies it
-    /* 0x14 */ eD2UnitType eType; // Unit type (UNIT_MONSTER=1, UNIT_OBJECT=2, UNIT_ITEM=4, UNIT_WARP=5)
+    /* 0x14 */ UNIT_TYPE eType; // Unit type (UNIT_MONSTER=1, UNIT_OBJECT=2, UNIT_ITEM=4, UNIT_ROOMTILE=5)
     /* 0x18 */ int nPosY; // Y position in world coordinates (sub-tile units)
     /* 0x1C */ int nFlags; // Flags bitmask (bit 0 = auto-generated object)
 }; D2_PACKED_END
@@ -3145,7 +3146,7 @@ struct D2PropertiesTxt {
 #define D2_DEFINED_D2QualityItemsTableStrc
 struct D2QualityItemsTableStrc {
     /* 0x00 */ int nSize;
-    /* 0x04 */ struct D2QualityItemsTxt * pTable;
+    /* 0x04 */ struct D2QualityItemsTxt * ptItemMods;
 };
 #endif // D2_DEFINED_D2QualityItemsTableStrc
 #ifndef D2_DEFINED_D2QualityItemsTxt
@@ -3175,9 +3176,9 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2QualityItemsTxt {
 #ifndef D2_DEFINED_D2RoomCollisionGridStrc
 #define D2_DEFINED_D2RoomCollisionGridStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2RoomCollisionGridStrc {
-    /* 0x00 */ D2DrlgRoomCoordsStrc sCoords; // Subtile world position/size + tile rect, copied from room coords
+    /* 0x00 */ D2DrlgRoomCoordsStrc tCoords; // Subtile world position/size + tile rect, copied from room coords
     /* 0x20 */ eCollisionFlags * pMapStart; // Pointer to collision data array (eCollisionFlags[width*height]), points to &aMap[0]
-    /* 0x24 */ eCollisionFlags aMap[1]; // Variable-length collision flag array, indexed as [y*width+x], actual size = sCoords.dwXSize*sCoords.dwYSize
+    /* 0x24 */ eCollisionFlags aMap[1]; // Variable-length collision flag array, indexed as [y*width+x], actual size = tCoords.nSizeGameX*tCoords.nSizeGameY
 }; D2_PACKED_END
 #endif // D2_DEFINED_D2RoomCollisionGridStrc
 #ifndef D2_DEFINED_D2RoomCoordListStrc
@@ -3191,34 +3192,34 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2RoomCoordListStrc {
     /* 0x2C */ struct D2RoomCoordListStrc * pNext;
 }; D2_PACKED_END
 #endif // D2_DEFINED_D2RoomCoordListStrc
-#ifndef D2_DEFINED_D2RoomStrc
-#define D2_DEFINED_D2RoomStrc
+#ifndef D2_DEFINED_ROOM
+#define D2_DEFINED_ROOM
 #pragma pack(push, 1)
-struct D2RoomStrc {
-    /* 0x00 */ struct D2RoomStrc * * ppRoomList; // Array of adjacent/near active rooms
-    /* 0x04 */ uint32_t nClientsMax; // Capacity of pClients array
+struct ROOM {
+    /* 0x00 */ struct ROOM * * ppRoomList; // Array of adjacent/near active rooms
+    /* 0x04 */ uint32_t nMaxClients; // Capacity of phClients array
     /* 0x08 */ struct D2DrlgRoomTilesStrc * pRoomTiles; // Wall/floor/roof tile data arrays
     /* 0x0C */ int nIdleTicks; // Ticks since last client present (0 when clients in room)
-    /* 0x10 */ struct D2RoomExStrc * pRoomEx; // Back-pointer to DRLG room
+    /* 0x10 */ struct DRLG_ROOM * pRoomEx; // Back-pointer to DRLG room
     /* 0x14 */ int nCurrentDeathIndex; // Low byte is the write index into nLastDeadGUIDs; masked & 3 at DUNGEON 1876.
     /* 0x18 */ struct D2DrlgDeleteStrc * pDrlgDelete; // Linked list of pending deletions
-    /* 0x1C */ struct D2UnitStrc * pUnitUpdate; // Head of unit update linked list (via pUnitNext_0)
+    /* 0x1C */ struct UNIT * pUnitUpdate; // Head of unit update linked list (via pUnitNext_0)
     /* 0x20 */ struct D2RoomCollisionGridStrc * pCollisionGrid; // Subtile collision map
     /* 0x24 */ uint32_t nRoomListCount; // Number of entries in ppRoomList
-    /* 0x28 */ int nAllies; // Count of allied units (players + friendly monsters)
-    /* 0x2C */ struct D2DrlgActStrc * pDrlgAct; // Parent act
+    /* 0x28 */ int nPlayerUnits; // Count of allied units (players + friendly monsters)
+    /* 0x2C */ struct ACT * pDrlgAct; // Parent act
     /* 0x30 */ int dwUnk0x30; // Unknown field
     /* 0x34 */ int eFlags; // Room flags: bit0=initialized, bit1=unitInactiveProcessed, bit2=updateLocked
     /* 0x38 */ uint32_t nLastDeadGUIDs[4]; // Ring of the last four dead unit GUIDs. DUNGEON 1875 does (&base)[idx] = nUnitGUID with idx advanced as (idx + 1) & 3, so this is one array, not four scalars.
-    /* 0x48 */ struct D2ClientStrc * * pClients; // Array of client pointers (struct D2ClientStrc*[nClientsMax])
-    /* 0x4C */ D2DrlgRoomCoordsStrc sCoords; // Room coordinates in subtile and tile space
+    /* 0x48 */ struct SCLIENT * * phClients; // Array of client pointers (struct SCLIENT*[nMaxClients])
+    /* 0x4C */ D2DrlgRoomCoordsStrc tCoords; // Room coordinates in subtile and tile space
     /* 0x6C */ D2SeedStrc sSeed; // Room RNG seed
-    /* 0x74 */ struct D2UnitStrc * pUnitList; // Head of unit linked list (via pRoomFirstUnit)
-    /* 0x78 */ int nClientsCount; // Current number of clients in pClients array
-    /* 0x7C */ struct D2RoomStrc * pDrlgRoomNext; // Next room in act room linked list (D2DrlgActStrc.pRoom)
+    /* 0x74 */ struct UNIT * pUnitList; // Head of unit linked list (via pRoomFirstUnit)
+    /* 0x78 */ int nNumClients; // Current number of clients in phClients array
+    /* 0x7C */ struct ROOM * pDrlgRoomNext; // Next room in act room linked list (ACT.pRoom)
 };
 #pragma pack(pop)
-#endif // D2_DEFINED_D2RoomStrc
+#endif // D2_DEFINED_ROOM
 #ifndef D2_DEFINED_D2RunesTxt
 #define D2_DEFINED_D2RunesTxt
 struct D2RunesTxt {
@@ -3286,8 +3287,8 @@ struct D2RunesTxtTableStrc {
 struct D2SetsTxtFStrc {
     /* 0x00 */ int fcode;
     /* 0x04 */ int fparam;
-    /* 0x08 */ int fmin;
-    /* 0x0C */ int fmax;
+    /* 0x08 */ int nModMin;
+    /* 0x0C */ int nModMax;
 };
 #endif // D2_DEFINED_D2SetsTxtFStrc
 #ifndef D2_DEFINED_D2RuneTableStrc
@@ -3413,9 +3414,9 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SetsTxt {
 #define D2_DEFINED_D2SkillArgStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2SkillArgStrc {
     /* 0x00 */ int nFlags;
-    /* 0x04 */ struct D2UnitStrc * pOwner;
-    /* 0x08 */ struct D2UnitStrc * pMissile;
-    /* 0x0C */ struct D2UnitStrc * pTarget; // target unit; MakeMissile/CreatingMissile pass it to GetXPos/GetYPosFromDynamicPathUnit
+    /* 0x04 */ struct UNIT * pOwner;
+    /* 0x08 */ struct UNIT * pMissile;
+    /* 0x0C */ struct UNIT * pTarget; // target unit; MakeMissile/CreatingMissile pass it to GetXPos/GetYPosFromDynamicPathUnit
     /* 0x10 */ eMissilesId nMissileTxtNo;
     /* 0x14 */ int nX;
     /* 0x18 */ int nY;
@@ -3433,7 +3434,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SkillArgStrc {
     /* 0x48 */ uint32_t nAttBonus; // monster tohit stat, used when nFlags & 0x1000 (CreatingAMissile 0056ecb0)
     /* 0x4C */ uint32_t nTotalFrames;
     /* 0x50 */ uint32_t nLightRadius; // duplicate of the nLightOverride name at 0x38 before; no known consumer
-    /* 0x54 */ void (__fastcall *fpFunction)(struct D2UnitStrc *, intptr_t); // Optional per-missile init callback, invoked by CreatingMissile @0059fe30 as MOV EDX,[ESI+0x58] / MOV ECX,EBX / CALL EAX - pure __fastcall, two register args, no stack args, return discarded.
+    /* 0x54 */ void (__fastcall *fpFunction)(struct UNIT *, intptr_t); // Optional per-missile init callback, invoked by CreatingMissile @0059fe30 as MOV EDX,[ESI+0x58] / MOV ECX,EBX / CALL EAX - pure __fastcall, two register args, no stack args, return discarded.
     /* 0x58 */ intptr_t nFunctionParam; // second argument of fpFunction (fpMissileInitFunction nFunctionParam): a missile index, quadrant offset, revive count or a unit pointer depending on the caller; MakeMissile 004cd540 passes it through as int32_t
 }; D2_PACKED_END
 #endif // D2_DEFINED_D2SkillArgStrc
@@ -3848,7 +3849,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2StatesTxt {
 #ifndef D2_DEFINED_D2StaticPathStrc
 #define D2_DEFINED_D2StaticPathStrc
 struct D2StaticPathStrc {
-    /* 0x00 */ struct D2RoomStrc * pRoom; // Room the static unit is in
+    /* 0x00 */ struct ROOM * pRoom; // Room the static unit is in
     /* 0x04 */ int nScreenX; // Screen X coord (warp target X for warps)
     /* 0x08 */ int nScreenY; // Screen Y coord (warp target Y for warps)
     /* 0x0C */ int nPosX; // World tile X position
@@ -3889,8 +3890,8 @@ union D2StatKeyUnion {
 #define D2_DEFINED_D2StatListStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2StatListStrc {
     /* 0x00 */ struct D2PoolManagerStrc * pMemory; // Memory pool for allocations
-    /* 0x04 */ struct D2UnitStrc * pUnitAttached; // Unit this stat list is attached to (the owner's unit)
-    /* 0x08 */ eD2UnitType eOwnerType; // Unit type of the stat list creator
+    /* 0x04 */ struct UNIT * pUnitAttached; // Unit this stat list is attached to (the owner's unit)
+    /* 0x08 */ UNIT_TYPE eOwnerType; // Unit type of the stat list creator
     /* 0x0C */ int nOwnerGUID; // GUID of the stat list creator
     /* 0x10 */ int nFlags; // eD2StatListFlags bitmask
     /* 0x14 */ eD2States eState; // State associated with this list (e.g. frozen, amplify_damage)
@@ -3901,7 +3902,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2StatListStrc {
     /* 0x2C */ struct D2StatListExStrc * pPrevLink; // Previous stat list in linked chain (used for iteration)
     /* 0x30 */ struct D2StatListExStrc * pNextLink; // Next stat list in linked chain
     /* 0x34 */ struct D2StatListExStrc * pParent; // Parent stat list (the unit's main D2StatListExStrc)
-    /* 0x38 */ void (__fastcall *fpExpire)(struct D2UnitStrc *, eD2States, struct D2StatListExStrc *); // Callback when stat list expires/is removed, fn(struct D2StatListExStrc*)
+    /* 0x38 */ void (__fastcall *fpExpire)(struct UNIT *, eD2States, struct D2StatListExStrc *); // Callback when stat list expires/is removed, fn(struct D2StatListExStrc*)
 }; D2_PACKED_END
 #endif // D2_DEFINED_D2StatListStrc
 #ifndef D2_DEFINED_D2StatListExStrc
@@ -3910,11 +3911,11 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2StatListExStrc {
     /* 0x00 */ D2StatListStrc sStatList; // Base stat list (60 bytes) - contains base stats, links, flags
     /* 0x3C */ struct D2StatListExStrc * pActiveHead; // Head of active child stat list chain (items, buffs)
     /* 0x40 */ struct D2StatListExStrc * pInactiveHead; // Head of inactive/disabled child stat list chain (flag 0x2000)
-    /* 0x44 */ struct D2UnitStrc * pOwner; // The unit that owns this stat list
+    /* 0x44 */ struct UNIT * pOwner; // The unit that owns this stat list
     /* 0x48 */ D2StatInfoStrc sFullStats; // Combined/full stat array (base + all child contributions)
     /* 0x50 */ D2ChangedStatArrayStrc sChangedStats; // Array of changed packed stat IDs for network sync (4 bytes each)
     /* 0x58 */ int * pStateFlags; // Dynamic bitfield array: [0..N-1]=active states, [N..2N-1]=changed states
-    /* 0x5C */ void (__fastcall *fpCallback)(::SGAMEDATA *, struct D2UnitStrc *, struct D2UnitStrc *, eD2Skills, int32_t, int32_t); // Stat-change callback installed by AllocStatListEx. The only value ever stored in 1.14d is D2Game::ITEMS::ItemMode::StatsListExFuncCallback @0055b800 (__fastcall: ECX=pGame, EDX=pUnit, then pItemOwner/eSkill/fOld/fNew on the stack), written from sInitPlayer and the monster alloc path. No indirect call through this field exists in 1.14d Game.exe.
+    /* 0x5C */ void (__fastcall *fpCallback)(::SGAMEDATA *, struct UNIT *, struct UNIT *, eD2Skills, int32_t, int32_t); // Stat-change callback installed by AllocStatListEx. The only value ever stored in 1.14d is D2Game::ITEMS::ItemMode::StatsListExFuncCallback @0055b800 (__fastcall: ECX=pGame, EDX=pUnit, then pItemOwner/eSkill/fOld/fNew on the stack), written from sInitPlayer and the monster alloc path. No indirect call through this field exists in 1.14d Game.exe.
     /* 0x60 */ struct SGAMEDATA * pGame; // Game context pointer
 }; D2_PACKED_END
 #endif // D2_DEFINED_D2StatListExStrc
@@ -3969,14 +3970,14 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2TileLibraryEntryStrc {
     /* 0x24 */ int transparentColorRGB24; // Transparent colour, RGB24
     /* 0x28 */ BYTE abSubTileFlags[25]; // 25 subtile flag bytes (5x5, +0x28..+0x40); sSerializeTileSet copies them as 6 dwords + 1 byte (00609c82..00609c92) from D2TileCmpTileSetStrc.abSubTileFlags; TileGetTileFlags returns this array.
     /* 0x41 */ uint8_t field_0x41;
-    /* 0x42 */ short nTextureCacheIndex; // 1-based floor-texture cache slot, 0 = not cached: word [tile+0x42] in LoadFloorTileTexture, DrawFloorTileToTexture, EvictLRU/InvalidateByIndex, D3DFLOOR_InvalidateByTilePtr/Free/EnsureAvailableNode.
+    /* 0x42 */ short sCacheIndex; // 1-based floor-texture cache slot, 0 = not cached: word [tile+0x42] in LoadFloorTileTexture, DrawFloorTileToTexture, EvictLRU/InvalidateByIndex, D3DFLOOR_InvalidateByTilePtr/Free/EnsureAvailableNode.
     /* 0x44 */ int field14_0x44;
     /* 0x48 */ int dwBlockDataOffset; // Archive byte offset of tile block data; passed to D2FileSeekFile in AllocEntry
     /* 0x4C */ int nBlockDataSize;
-    /* 0x50 */ int nSubTiles; // subtile record count; every tile renderer loops 0..nSubTiles over pSubTiles
-    /* 0x54 */ struct D2GroundSubTileStrc * pSubTiles; // 0x14-byte subtile records (x,y at +0/+2, flags at +8, pixel data at +0x10) (D2GroundSubTileStrc; the renderers index it by byte offset)
+    /* 0x50 */ int nCompCount; // subtile record count; every tile renderer loops 0..nSubTiles over pSubTiles
+    /* 0x54 */ struct D2GroundSubTileStrc * ptCompArray; // 0x14-byte subtile records (x,y at +0/+2, flags at +8, pixel data at +0x10) (D2GroundSubTileStrc; the renderers index it by byte offset)
     /* 0x58 */ char * szFilePath; // DT1 file path; AllocEntry passes it to CheckIfFileExists and reads nBlockDataSize bytes from it into pSubTiles
-    /* 0x5C */ struct D2LRUCacheNodeStrc * pLruNode; // sprite-cache LRU node; AllocEntry moves it to front, FreeEntry frees it
+    /* 0x5C */ struct D2LRUCacheNodeStrc * ptLRUCache; // sprite-cache LRU node; AllocEntry moves it to front, FreeEntry frees it
 }; D2_PACKED_END
 #endif // D2_DEFINED_D2TileLibraryEntryStrc
 #ifndef D2_DEFINED_D2TimerArgStrc
@@ -4000,8 +4001,8 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2TxtLinkNodeStrc {
 struct D2TxtLinkStrc {
     /* 0x00 */ int nRecords;
     /* 0x04 */ int nCapacity; // Current capacity of pEntries array (doubles on realloc)
-    /* 0x08 */ struct D2TxtLinkSub0x08Strc * pTxtLinkSub0x08;
-    /* 0x0C */ struct D2TxtLinkNodeStrc * pTxtLinkNode;
+    /* 0x08 */ struct D2TxtLinkSub0x08Strc * pTbl;
+    /* 0x0C */ struct D2TxtLinkNodeStrc * pStrTbl;
 };
 #endif // D2_DEFINED_D2TxtLinkStrc
 #ifndef D2_DEFINED_D2TxtLinkSub0x08Strc
@@ -4036,11 +4037,11 @@ struct D2UnitDataClientSide {
 #define D2_DEFINED_D2UnitDataServerSide
 D2_PACKED_BEGIN struct __attribute__((packed)) D2UnitDataServerSide {
     /* 0x00 */ uint32_t dwInteractGUID; // GUID of the unit being interacted with (-1 = none)
-    /* 0x04 */ eD2UnitType dwInteractType; // eD2UnitType of the interacted unit (6 = none)
+    /* 0x04 */ UNIT_TYPE dwInteractType; // UNIT_TYPE of the interacted unit (6 = none)
     /* 0x08 */ uint8_t bInteracting; // 1 if currently interacting with an NPC/object
     /* 0x09 */ uint8_t field_0x9;
     /* 0x0A */ int16_t nEventSound; // event sound (timer update type) set by InitUpdateEventAttachEventSound, sent by SendSoundPacketToClient
-    /* 0x0C */ struct D2UnitStrc * pUpdateUnit; // Pointer to the unit being updated
+    /* 0x0C */ struct UNIT * pUpdateUnit; // Pointer to the unit being updated
     /* 0x10 */ struct D2UnitQuestDataListStrc * pQuestEventList; // Linked list of quest event data attached to this unit
     /* 0x14 */ uint8_t bSparkChest; // True if this is a sparkly chest
     /* 0x15 */ uint8_t field_0x15;
@@ -4137,7 +4138,7 @@ struct D2UnitDataItemStrc {
     /* 0x36 */ uint16_t wAutoMagic; // Automagic affix index
     /* 0x38 */ uint16_t wMagicPrefix[3]; // Magic prefix indices (up to 3)
     /* 0x3E */ uint16_t wMagicSuffix[3]; // Magic suffix indices (up to 3)
-    /* 0x44 */ eD2BodyLoc eBodyLoc; // Body location when equipped
+    /* 0x44 */ EINVBODYLOC eBodyLoc; // Body location when equipped
     /* 0x45 */ eInventoryPage ePage; // Current inventory page
     /* 0x46 */ uint8_t eExchangePage; // Exchange/trade page
     /* 0x47 */ uint8_t ePreviousPage; // Previous page before move
@@ -4161,9 +4162,9 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2UnitDataMissileStrc {
     /* 0x10 */ int16_t nCurrentFrame; // Current animation frame
     /* 0x12 */ int16_t unk0x12;
     /* 0x14 */ uint32_t dwMissileFlags; // Missile behavior flags
-    /* 0x18 */ eD2UnitType eOwnerType; // Unit type of the missile owner
+    /* 0x18 */ UNIT_TYPE eOwnerType; // Unit type of the missile owner
     /* 0x1C */ int32_t nOwnerGUID; // GUID of the owner unit, -1 if none
-    /* 0x20 */ eD2UnitType eTargetType; // Unit type of the target
+    /* 0x20 */ UNIT_TYPE eTargetType; // Unit type of the target
     /* 0x24 */ int32_t nTargetGUID; // GUID of the target unit
     /* 0x28 */ int nHomeStatus; // Homing status
     /* 0x2C */ int sCoords; // Target/origin coordinates (packed short x,y)
@@ -4194,7 +4195,7 @@ struct D2UnitDataObjectStrc {
 union D2UnitDataUnion {
     operator uintptr_t() const { return *reinterpret_cast<const uintptr_t*>(this); }
 
-    /* 0x00 */ struct D2UnitDataPlayerStrc * pUnitDataPlayer;
+    /* 0x00 */ struct D2UnitDataPlayerStrc * ptPlrInfo;
     /* 0x00 */ struct D2UnitDataMonsterStrc * pUnitDataMonster;
     /* 0x00 */ struct D2UnitDataObjectStrc * pUnitDataObject;
     /* 0x00 */ struct D2UnitDataMissileStrc * pUnitDataMissile;
@@ -4205,9 +4206,9 @@ union D2UnitDataUnion {
 #define D2_DEFINED_D2UnitFindDataStrc
 struct D2UnitFindDataStrc {
     /* 0x00 */ struct D2PoolManagerStrc * pMemory;
-    /* 0x04 */ struct D2UnitFindsStrc * pUnitsArray;
-    /* 0x08 */ struct D2RoomStrc * pRoom;
-    /* 0x0C */ int (__fastcall *fpUnitTest)(struct D2UnitStrc *, struct D2UnitFindArgStrc *);
+    /* 0x04 */ struct D2UnitFindsStrc * phUnitsArray;
+    /* 0x08 */ struct ROOM * pRoom;
+    /* 0x0C */ int (__fastcall *pfnUnitTest)(struct UNIT *, struct D2UnitFindArgStrc *);
     /* 0x10 */ struct D2UnitFindArgStrc * pUnitFindArg;
     /* 0x14 */ int nFlags;
     /* 0x18 */ int nCountedUnits;
@@ -4220,7 +4221,7 @@ struct D2UnitFindDataStrc {
 #ifndef D2_DEFINED_D2UnitFindsStrc
 #define D2_DEFINED_D2UnitFindsStrc
 struct D2UnitFindsStrc {
-    /* 0x00 */ struct D2UnitStrc * aFoundUnitsList[15];
+    /* 0x00 */ struct UNIT * aFoundUnitsList[15];
 };
 #endif // D2_DEFINED_D2UnitFindsStrc
 #ifndef D2_DEFINED_D2UnitStatDiminishedEntryStrc
@@ -4234,20 +4235,20 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2UnitStatDiminishedEntryStrc {
 #ifndef D2_DEFINED_D2UnkOutdoorStrc
 #define D2_DEFINED_D2UnkOutdoorStrc
 struct D2UnkOutdoorStrc {
-    /* 0x00 */ struct D2DrlgLevelStrc * pLevel;
+    /* 0x00 */ struct DRLG_LEVEL * pLevel;
     /* 0x04 */ struct D2DrlgGridStrc * pCoordsGrid; // Pointer into pDrlgLevelData+0x54 (bounds/coord grid)
     /* 0x08 */ struct D2DrlgGridStrc * pPrimaryFloorGrid; // Pointer into pDrlgLevelData+0x04 (primary floor grid)
     /* 0x0C */ struct D2DrlgGridStrc * pWallGrid; // Pointer into pDrlgLevelData+0x2C (wall/collision grid)
     /* 0x10 */ int nLevelPrestId; // Base preset ID for border lookups
     /* 0x14 */ int nPrevBorderPresetId; // Previous border preset index to avoid repeats; init -1, max 0x3E
     /* 0x18 */ int nLvlSubId;
-    /* 0x1C */ BOOL (__fastcall *pfnIsPresetFree)(struct D2DrlgLevelStrc *, int32_t, int32_t); // Callback: test if grid cell preset slot is free (IsGridCellPresetFree)
-    /* 0x20 */ BOOL (__fastcall *pfnTestPreset)(struct D2DrlgLevelStrc *, int32_t, int32_t, int32_t, int32_t, int32_t); // Callback: test outdoor level preset. __fastcall, 6 args (ECX=pLevel, EDX=nX, 4 stack). Concrete callee: TestOutdoorLevelPreset @00674230.
-    /* 0x24 */ BOOL (__fastcall *pfnValidateBorderCell)(struct D2DrlgLevelStrc *, int32_t, int32_t, int32_t, int32_t, uint32_t); // Callback: validate secondary border cell; NULL for Acts 1-4. __fastcall, 6 args (ECX=pLevel, EDX=nX, 4 stack). Concrete callee: CheckSecondaryBorderCell @0067e080.
-    /* 0x28 */ int32_t (__fastcall *pfnGetBorderPreset)(struct D2DrlgLevelStrc *, int32_t, int32_t); // Call site 0066f60e (CALL EDI) in ApplySubTileToGrid: ECX=pDrlgLevel, EDX=(flags>>0x14)&0x3f, one pushed arg. Concrete callee: GetSecondaryBorderPresetFromLvlSub @0067e000.
-    /* 0x2C */ void (__fastcall *pfnAlterAdjacentCells)(struct D2DrlgLevelStrc *, int32_t, int32_t); // Call site 0066f680 (CALL EAX): ECX=pDrlgLevel, EDX=nX, one pushed arg nY. Concrete callee: AlterAdjacentPresetGridCells @00674160.
-    /* 0x30 */ void (__fastcall *pfnSetBlankCell)(struct D2DrlgLevelStrc *, int32_t, int32_t); // Call site 0066f687 (CALL EAX), same 3-arg fastcall shape. Concrete callee: SetBlankGridCell @006741a0.
-    /* 0x34 */ void (__fastcall *pfnSpawnPreset)(struct D2DrlgLevelStrc *, int, int, int, int, int); // Call site 0066f63b (CALL EAX): ECX=pDrlgLevel, EDX=nX, four pushed args. Concrete callee: SpawnOutdoorLevelPresetEx @006743c0.
+    /* 0x1C */ BOOL (__fastcall *pfnIsPresetFree)(struct DRLG_LEVEL *, int32_t, int32_t); // Callback: test if grid cell preset slot is free (IsGridCellPresetFree)
+    /* 0x20 */ BOOL (__fastcall *pfnTestPreset)(struct DRLG_LEVEL *, int32_t, int32_t, int32_t, int32_t, int32_t); // Callback: test outdoor level preset. __fastcall, 6 args (ECX=pLevel, EDX=nX, 4 stack). Concrete callee: TestOutdoorLevelPreset @00674230.
+    /* 0x24 */ BOOL (__fastcall *pfnValidateBorderCell)(struct DRLG_LEVEL *, int32_t, int32_t, int32_t, int32_t, uint32_t); // Callback: validate secondary border cell; NULL for Acts 1-4. __fastcall, 6 args (ECX=pLevel, EDX=nX, 4 stack). Concrete callee: CheckSecondaryBorderCell @0067e080.
+    /* 0x28 */ int32_t (__fastcall *pfnGetBorderPreset)(struct DRLG_LEVEL *, int32_t, int32_t); // Call site 0066f60e (CALL EDI) in ApplySubTileToGrid: ECX=pDrlgLevel, EDX=(flags>>0x14)&0x3f, one pushed arg. Concrete callee: GetSecondaryBorderPresetFromLvlSub @0067e000.
+    /* 0x2C */ void (__fastcall *pfnAlterAdjacentCells)(struct DRLG_LEVEL *, int32_t, int32_t); // Call site 0066f680 (CALL EAX): ECX=pDrlgLevel, EDX=nX, one pushed arg nY. Concrete callee: AlterAdjacentPresetGridCells @00674160.
+    /* 0x30 */ void (__fastcall *pfnSetBlankCell)(struct DRLG_LEVEL *, int32_t, int32_t); // Call site 0066f687 (CALL EAX), same 3-arg fastcall shape. Concrete callee: SetBlankGridCell @006741a0.
+    /* 0x34 */ void (__fastcall *pfnSpawnPreset)(struct DRLG_LEVEL *, int, int, int, int, int); // Call site 0066f63b (CALL EAX): ECX=pDrlgLevel, EDX=nX, four pushed args. Concrete callee: SpawnOutdoorLevelPresetEx @006743c0.
 };
 #endif // D2_DEFINED_D2UnkOutdoorStrc
 #ifndef D2_DEFINED_D2WaypointStrc
@@ -4260,7 +4261,7 @@ struct D2WaypointStrc {
 
 // Functions
 namespace D2Common {
-BOOL __stdcall ProcessSetItemEquip(struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, int32_t nEquipMode, int32_t bUpdateStates);
+BOOL __stdcall ProcessSetItemEquip(struct UNIT * pUnit, struct UNIT * pUnit2, int32_t nEquipMode, int32_t bUpdateStates);
 } // namespace D2Common
 namespace D2Common::Chat {
 // @sourcefile .\Chat\Chat.cpp
@@ -4296,49 +4297,49 @@ namespace D2Common::Chat::Ignorelist::StringEntryNode {
 ::StringEntryNode * __thiscall ScalarDeletingDestructor(::StringEntryNode * pThis, uint32_t dwFlags);
 } // namespace D2Common::Chat::Ignorelist::StringEntryNode
 namespace D2Common::Collision {
-struct D2RoomStrc * __fastcall DungeonFindRoomGame(struct D2RoomStrc * pRoom, int32_t nX, int32_t nY);
+struct ROOM * __fastcall DungeonFindRoomGame(struct ROOM * pRoom, int32_t nX, int32_t nY);
 // Computes the tile distance between two units, accounting for unit collision sizes. Reads each unit's X/Y position from its static path (objects/tiles) or dynamic path (movers). For small, close units (dx,dy<8 and both sizes<4) it indexes a precomputed table gnCollisionGridMaxNodes for an exact short-range distance (with a -1 adjustment when a size==3). Otherwise it falls back to an edge-to-edge estimate: subtracts half-sizes from the axis deltas and combines them (diagonal-weighted: larger axis + 2*smaller). Returns the distance in tiles; 0 when the table entry is negative.
-int32_t __stdcall GetDistanceBetweenUnits(struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2);
+int32_t __stdcall GetDistanceBetweenUnits(struct UNIT * pUnit, struct UNIT * pUnit2);
 // Returns an isometric-style distance between two units suitable for collision/range checks. Fetches X and Y world positions for both units (handling static-path objects vs dynamic-path units), subtracts half the sum of their X-sizes to get edge-to-edge gaps, clamps negatives to zero, then applies the D2 diagonal approximation (shorter_axis + 2*longer_axis) / 2.
-int32_t __stdcall GetCollisionDistance(struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget);
+int32_t __stdcall GetCollisionDistance(struct UNIT * pUnit, struct UNIT * pTarget);
 // Returns the Chebyshev-approximated distance from pUnit's current position (static or dynamic path) to the world tile coordinate (nX, nY). Uses the formula max(|dx|,|dy|) blended as (shorter + longer*2)/2. Handles objects/items (static path) vs. moving units (dynamic path).
-int32_t __stdcall GetDistanceToXY(struct D2UnitStrc * pUnit, int32_t nX, int32_t nY);
+int32_t __stdcall GetDistanceToXY(struct UNIT * pUnit, int32_t nX, int32_t nY);
 // Returns 1 if pUnit's position is within nRange subtiles of the point (pnPosition[0], pnPosition[1]), using true squared Euclidean distance (|dx|²+|dy|² <= nRange²). Handles static vs. dynamic path units. pnPosition is a 2-element int array [targetX, targetY].
-uint32_t __stdcall IsUnitInRange(struct D2UnitStrc * pUnit, int * pnPosition, int32_t nRange);
+uint32_t __stdcall IsUnitInRange(struct UNIT * pUnit, int * pnPosition, int32_t nRange);
 // Scans units near (nX,nY) within a footprint (nWidth 1..3) and invokes a per-unit callback, returning the first unit for which it returns nonzero. Gets the adjacent-room list for pRoom, and for each room whose bounds contain the point iterates its unit list (offset 0x1d). Skips dead/dying players and dead/kicking monsters; only players, monsters and missiles are considered. Computes each candidate's coords (dynamic or static path by unit type), clamps its size to 1..3, and uses a (size,width)-indexed distance test (exact tile, manhattan radius, or bounding box) to decide overlap. On overlap calls pSrvDoFuncData(pUnit, pGame); first nonzero result returns that unit. Returns NULL if none. Used server-side for missile/collision hit detection over an area.
-struct D2UnitStrc * __stdcall CallCollisionFunc(struct D2RoomStrc * pRoom, int32_t nX, int32_t nY, fpMissileSrvDoFuncData pfnFilter, void * pContext, int32_t nWidth);
-eCollisionFlags __stdcall CheckCollisionBlockPlayerMissile(struct D2RoomStrc * pRoom, int32_t nX, int32_t nY, eCollisionFlags eCollisionFlag);
-void __stdcall AddCollision(struct D2RoomStrc * pRoom, int32_t nX, int32_t nY, eCollisionFlags eCollisionFlag);
-void __stdcall RemoveCollision(struct D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t eCollisionFlag);
-eCollisionFlags __stdcall CheckCollisionVector(struct D2RoomStrc * pRoom, int32_t nX, int32_t nY, uint32_t nVectorX, uint32_t nVectorY, int32_t eCollisionFlag);
-eCollisionFlags __stdcall CheckCollisionBlockAllType(struct D2RoomStrc * pRoom, int32_t nX, int32_t nY, eD2CollisionShapeType nType, int32_t eCollisionFlag);
+struct UNIT * __stdcall CallCollisionFunc(struct ROOM * pRoom, int32_t nX, int32_t nY, fpMissileSrvDoFuncData pfnFilter, void * pContext, int32_t nWidth);
+eCollisionFlags __stdcall CheckCollisionBlockPlayerMissile(struct ROOM * pRoom, int32_t nX, int32_t nY, eCollisionFlags eCollisionFlag);
+void __stdcall AddCollision(struct ROOM * pRoom, int32_t nX, int32_t nY, eCollisionFlags eCollisionFlag);
+void __stdcall RemoveCollision(struct ROOM * pRoom, int32_t nX, int32_t nY, int32_t eCollisionFlag);
+eCollisionFlags __stdcall CheckCollisionVector(struct ROOM * pRoom, int32_t nX, int32_t nY, uint32_t nVectorX, uint32_t nVectorY, int32_t eCollisionFlag);
+eCollisionFlags __stdcall CheckCollisionBlockAllType(struct ROOM * pRoom, int32_t nX, int32_t nY, eD2CollisionShapeType nType, int32_t eCollisionFlag);
 // Returns a full 32-bit value: every return path writes all of EAX (MOV EAX,imm32 / XOR EAX,EAX / MOVZX EAX,<narrow>).
-int32_t __stdcall CheckCollisionBlockPlayerType(struct D2RoomStrc * pRoom, int32_t nX, int32_t nY, eD2CollisionShapeType nType, int32_t eCollisionFlag);
-eCollisionFlags __stdcall CheckCollisionBlockAllWidth(struct D2RoomStrc * pRoom, int32_t nX, int32_t nY, eD2CollisionUnitSize nWidth, int32_t eCollisionFlag);
+int32_t __stdcall CheckCollisionBlockPlayerType(struct ROOM * pRoom, int32_t nX, int32_t nY, eD2CollisionShapeType nType, int32_t eCollisionFlag);
+eCollisionFlags __stdcall CheckCollisionBlockAllWidth(struct ROOM * pRoom, int32_t nX, int32_t nY, eD2CollisionUnitSize nWidth, int32_t eCollisionFlag);
 // Line-of-sight / collision raycast across the dungeon collision grid. Walks a Bresenham line from the start point (nIterY in/out) to pPoint2 within pRoom, testing each subtile cell of the room collision grid (DrlgRoomGetCollisionGridFromRoom) against eCollisionFlag; crosses room boundaries by re-resolving the room via DungeonFindRoomGame and clipping to room coords. Handles the axis-aligned (dx==0 / dy==0), shallow and steep diagonal cases separately. Returns TRUE (1) if the line reaches the destination without hitting a blocking cell (and writes the reached point back into pPoint2); returns FALSE (0) as soon as a cell matching the collision mask is hit (the cell where it stopped is reported via pPoint2). Used for missile/skill/movement LoS and path-blocking checks. NOTE: param nIterY/pPoint2 typed POINT* but used as {x,y} subtile coords; several locals carry mislabeled types from the decompiler.
-BOOL __stdcall TestCollision(struct D2RoomStrc * pRoom, POINT * nIterY, POINT * pPoint2, int32_t eCollisionFlag);
-struct D2RoomStrc * __stdcall GetFreeCoordinatesWithMaxDistance(struct D2RoomStrc * pRoom, POINT * pPoint, int32_t nUnitSize, int32_t eCollisionFlag, BOOL bAllowNeighboorRooms, int32_t nMaxDistance);
-struct D2RoomStrc * __stdcall GetFreeCoordinatesWithNeighboorRooms(struct D2RoomStrc * pRoom, POINT * pPoint, int32_t nUnitSize, int32_t eCollisionFlag, BOOL bAllowNeighboorRooms);
-struct D2RoomStrc * __stdcall GetFreeCoordinatesWithIncrementValue(struct D2RoomStrc * pRoom, POINT * pPoint, int32_t nUnitSize, int32_t eCollisionFlag, int32_t nPosIncrementValue);
-struct D2RoomStrc * __stdcall GetFreeCoordinatesWithFieldCoords(struct D2RoomStrc * pRoom, POINT * pPoint, POINT * pFieldCoords, int32_t nUnitSize, int32_t eCollisionFlag, int32_t eCollisionFlagField, BOOL bAllowNeighboorRooms);
+BOOL __stdcall TestCollision(struct ROOM * pRoom, POINT * nIterY, POINT * pPoint2, int32_t eCollisionFlag);
+struct ROOM * __stdcall GetFreeCoordinatesWithMaxDistance(struct ROOM * pRoom, POINT * pPoint, int32_t nUnitSize, int32_t eCollisionFlag, BOOL bAllowNeighboorRooms, int32_t nMaxDistance);
+struct ROOM * __stdcall GetFreeCoordinatesWithNeighboorRooms(struct ROOM * pRoom, POINT * pPoint, int32_t nUnitSize, int32_t eCollisionFlag, BOOL bAllowNeighboorRooms);
+struct ROOM * __stdcall GetFreeCoordinatesWithIncrementValue(struct ROOM * pRoom, POINT * pPoint, int32_t nUnitSize, int32_t eCollisionFlag, int32_t nPosIncrementValue);
+struct ROOM * __stdcall GetFreeCoordinatesWithFieldCoords(struct ROOM * pRoom, POINT * pPoint, POINT * pFieldCoords, int32_t nUnitSize, int32_t eCollisionFlag, int32_t eCollisionFlagField, BOOL bAllowNeighboorRooms);
 // FindFreeCoordSpiral - Spirals outward from a point to find a collision-free position within a room. Used by SERVER_RoomInitInternal and sSpawnMonsterInternal to place units at valid locations.
-void __fastcall FindFreeCoordSpiral(struct D2RoomStrc * pRoom, POINT * pPoint, int32_t nUnitSize, int32_t eCollisionFlag, struct D2RoomStrc * * ppRoom);
-void __stdcall AddCollisionWidth(struct D2RoomStrc * pRoom, int32_t nX, int32_t nY, eD2CollisionUnitSize nWidth, int32_t eCollisionFlag);
+void __fastcall FindFreeCoordSpiral(struct ROOM * pRoom, POINT * pPoint, int32_t nUnitSize, int32_t eCollisionFlag, struct ROOM * * ppRoom);
+void __stdcall AddCollisionWidth(struct ROOM * pRoom, int32_t nX, int32_t nY, eD2CollisionUnitSize nWidth, int32_t eCollisionFlag);
 // Applies eCollisionFlag to the collision grid at (nX,nY) using the shape specified by nType (eD2CollisionShapeType). Small shapes use sAddCollisionCross; big shapes use sAddCollisionBoundingBox1. For unit/pet presence patterns also adds a secondary COLLIDE_UNIT_RELATED or COLLIDE_PET flag via AddCollision_Internal. Dispatches on COLLISION_PATTERN_* enum cases.
-void __stdcall AddCollisionType(struct D2RoomStrc * pRoom, int32_t nX, int32_t nY, eD2CollisionShapeType nType, int32_t eCollisionFlag);
-void __stdcall RemoveCollisionWidth(struct D2RoomStrc * pRoom, int32_t nX, int32_t nY, eD2CollisionUnitSize nWidth, int32_t eCollisionFlag);
+void __stdcall AddCollisionType(struct ROOM * pRoom, int32_t nX, int32_t nY, eD2CollisionShapeType nType, int32_t eCollisionFlag);
+void __stdcall RemoveCollisionWidth(struct ROOM * pRoom, int32_t nX, int32_t nY, eD2CollisionUnitSize nWidth, int32_t eCollisionFlag);
 // Removes eCollisionFlag from the collision grid at (nX,nY) using the shape specified by nType, mirroring AddCollisionType exactly. Small shapes use sRemoveCollisionCross; big shapes use sRemoveCollisionBoundingBox1; secondary COLLIDE_UNIT_RELATED/COLLIDE_PET flags are also cleared. No-ops if pRoom is null.
-void __stdcall RemoveCollisionType(struct D2RoomStrc * pRoom, int32_t nX, int32_t nY, eD2CollisionShapeType nType, int32_t eCollisionFlag);
+void __stdcall RemoveCollisionType(struct ROOM * pRoom, int32_t nX, int32_t nY, eD2CollisionShapeType nType, int32_t eCollisionFlag);
 } // namespace D2Common::Collision
 namespace D2Common::COMPOSIT::Composit {
 // @sourcefile .\COMPOSIT\Composit.cpp
-uint32_t __stdcall GetWeaponClassWithTransform(struct D2UnitStrc * pUnit, struct D2InventoryStrc * pInventory, uint32_t * pnWeaponClassIndex, int32_t nMode, int32_t bIgnoreTransform);
+uint32_t __stdcall GetWeaponClassWithTransform(struct UNIT * pUnit, struct D2InventoryStrc * pInventory, uint32_t * pnWeaponClassIndex, int32_t nMode, int32_t bIgnoreTransform);
 BOOL __stdcall DoesBodyHaveAppearanceColors(int32_t nBodyIndex);
 // @sourcefile .\COMPOSIT\Composit.cpp
-BOOL __stdcall HasWeaponDrawn(struct D2UnitStrc * pUnit);
+BOOL __stdcall HasWeaponDrawn(struct UNIT * pUnit);
 uint32_t __stdcall GetBodyPartTransform(eD2BodyLocDWORD nBodyIndex, uint8_t * pbyTransforms);
 // @sourcefile .\COMPOSIT\Composit.cpp
-void __stdcall GetCofPathWithTransform(struct D2UnitStrc * pUnit, LPSTR szText, int * pnWeaponClass, int32_t bBuildFullPath, uint32_t bSpecialHandling, struct D2InventoryStrc * pInventory, uint32_t nModeOverride);
+void __stdcall GetCofPathWithTransform(struct UNIT * pUnit, LPSTR szText, int * pnWeaponClass, int32_t bBuildFullPath, uint32_t bSpecialHandling, struct D2InventoryStrc * pInventory, uint32_t nModeOverride);
 } // namespace D2Common::COMPOSIT::Composit
 namespace D2Common::DATATBLS::ArenaTbls {
 struct D2ArenaTxt * __fastcall GetArenaTxtRecord(int32_t nArenaType);
@@ -4370,49 +4371,49 @@ void __stdcall InitTxtFiles(struct D2PoolManagerStrc * pMemory, int32_t nZero2, 
 } // namespace D2Common::DATATBLS::DataTbls
 namespace D2Common::DATATBLS::ItemStats {
 __attribute__((noinline)) inline struct D2ItemStatCostTxt * __fastcall ItemStatCostGetLine(eD2UnitStat eUnitStat);
-void __stdcall SetState(struct D2UnitStrc * pUnit, eD2States eState, int32_t bSet);
+void __stdcall SetState(struct UNIT * pUnit, eD2States eState, int32_t bSet);
 // No register arguments: ECX is loaded from pUnit [EBP+8] at 00639df3 before any use (1.14d asm).
-BOOL __stdcall StatsGetState(struct D2UnitStrc * pUnit, eD2States eState);
-void __stdcall D2StatesTogglegfx(struct D2UnitStrc * pUnit, int32_t nStateId, int32_t bSet);
-void __stdcall StatesClearGfxFlags(struct D2UnitStrc * pUnit);
-BOOL __stdcall StatesHasAnyGfxFlag(struct D2UnitStrc * pUnit);
-int * __stdcall StatesAssertGetGfxFlags(struct D2UnitStrc * pUnit);
+BOOL __stdcall StatsGetState(struct UNIT * pUnit, eD2States eState);
+void __stdcall D2StatesTogglegfx(struct UNIT * pUnit, int32_t nStateId, int32_t bSet);
+void __stdcall StatesClearGfxFlags(struct UNIT * pUnit);
+BOOL __stdcall StatesHasAnyGfxFlag(struct UNIT * pUnit);
+int * __stdcall StatesAssertGetGfxFlags(struct UNIT * pUnit);
 // Splits a unit's active state bitmask into server-side and GFX-side halves based on context. Uses pSingleStateDataTbl[0xd] (player) or [0xe] (non-player) when bIsBoss==0, and [0xf] when bIsBoss!=0, masking the state flags array so only context-relevant states remain in the server copy while visual-only states are ORed into the GFX flags. Calls RoomLinkUnitToUpdateList after filtering (unless non-player with bIsBoss==0).
-void __stdcall StatesFilterStatesByContext(struct D2UnitStrc * pUnit, int32_t bIsBoss);
-int * __stdcall UnitGetStateListStateFlagsThunk(struct D2UnitStrc * pUnit);
+void __stdcall StatesFilterStatesByContext(struct UNIT * pUnit, int32_t bIsBoss);
+int * __stdcall UnitGetStateListStateFlagsThunk(struct UNIT * pUnit);
 uint32_t __stdcall CheckStateFlagArray1(eD2States eState);
-BOOL __stdcall StatesHasAuraFlagState(struct D2UnitStrc * pUnit);
-BOOL __stdcall StatesHasPgsvFlagState(struct D2UnitStrc * pUnit);
-void __stdcall StatesMovePgsvToGfx(struct D2UnitStrc * pUnit);
-int __stdcall StatesHasHideFlagState(struct D2UnitStrc * pUnit);
-BOOL __stdcall StatesHasActiveFlagState(struct D2UnitStrc * pUnit);
-BOOL __stdcall StatesHasRemHitFlagState(struct D2UnitStrc * pUnit);
-BOOL __stdcall StatesHasDamBlueFlagState(struct D2UnitStrc * pUnit);
-BOOL __stdcall StatesHasDamRedFlagState(struct D2UnitStrc * pUnit);
-BOOL __stdcall StatesHasAttBlueFlagState(struct D2UnitStrc * pUnit);
-BOOL __stdcall StatesHasAttRedFlagState(struct D2UnitStrc * pUnit);
+BOOL __stdcall StatesHasAuraFlagState(struct UNIT * pUnit);
+BOOL __stdcall StatesHasPgsvFlagState(struct UNIT * pUnit);
+void __stdcall StatesMovePgsvToGfx(struct UNIT * pUnit);
+int __stdcall StatesHasHideFlagState(struct UNIT * pUnit);
+BOOL __stdcall StatesHasActiveFlagState(struct UNIT * pUnit);
+BOOL __stdcall StatesHasRemHitFlagState(struct UNIT * pUnit);
+BOOL __stdcall StatesHasDamBlueFlagState(struct UNIT * pUnit);
+BOOL __stdcall StatesHasDamRedFlagState(struct UNIT * pUnit);
+BOOL __stdcall StatesHasAttBlueFlagState(struct UNIT * pUnit);
+BOOL __stdcall StatesHasAttRedFlagState(struct UNIT * pUnit);
 // Returns (pUnit->eUnitFlagsEx >> 3) & 1, the UNITFLAGEX_ISSHAPESHIFTED bit; 0 for a NULL unit. Evidence: 0063a40e MOV EAX,[EAX+0xc8]; SHR 3; AND 1.
-BOOL __stdcall UnitsIsShapeshifted(struct D2UnitStrc * pUnit);
+BOOL __stdcall UnitsIsShapeshifted(struct UNIT * pUnit);
 uint32_t __stdcall CheckStateFlagArray11(eD2States eState);
 uint32_t __stdcall CheckStateFlagArray12(uint32_t nStateId);
-uint32_t __stdcall StatesDoesStateStayOnDeath(struct D2UnitStrc * pUnit, int nStateId);
-BOOL __stdcall StatesHasArmBlueFlagState(struct D2UnitStrc * pUnit);
-BOOL __stdcall StatesHasRfBlueFlagState(struct D2UnitStrc * pUnit);
-BOOL __stdcall StatesHasRcBlueFlagState(struct D2UnitStrc * pUnit);
-BOOL __stdcall StatesHasRlBlueFlagState(struct D2UnitStrc * pUnit);
-BOOL __stdcall StatesHasRpBlueFlagState(struct D2UnitStrc * pUnit);
-BOOL __stdcall StatesHasArmRedFlagState(struct D2UnitStrc * pUnit);
-BOOL __stdcall StatesHasRfRedFlagState(struct D2UnitStrc * pUnit);
-BOOL __stdcall StatesHasRcRedFlagState(struct D2UnitStrc * pUnit);
-BOOL __stdcall StatesHasRlRedFlagState(struct D2UnitStrc * pUnit);
-BOOL __stdcall StatesHasRpRedFlagState(struct D2UnitStrc * pUnit);
-BOOL __stdcall StatesHasExpFlagState(struct D2UnitStrc * pUnit);
+uint32_t __stdcall StatesDoesStateStayOnDeath(struct UNIT * pUnit, int nStateId);
+BOOL __stdcall StatesHasArmBlueFlagState(struct UNIT * pUnit);
+BOOL __stdcall StatesHasRfBlueFlagState(struct UNIT * pUnit);
+BOOL __stdcall StatesHasRcBlueFlagState(struct UNIT * pUnit);
+BOOL __stdcall StatesHasRlBlueFlagState(struct UNIT * pUnit);
+BOOL __stdcall StatesHasRpBlueFlagState(struct UNIT * pUnit);
+BOOL __stdcall StatesHasArmRedFlagState(struct UNIT * pUnit);
+BOOL __stdcall StatesHasRfRedFlagState(struct UNIT * pUnit);
+BOOL __stdcall StatesHasRcRedFlagState(struct UNIT * pUnit);
+BOOL __stdcall StatesHasRlRedFlagState(struct UNIT * pUnit);
+BOOL __stdcall StatesHasRpRedFlagState(struct UNIT * pUnit);
+BOOL __stdcall StatesHasExpFlagState(struct UNIT * pUnit);
 uint32_t __stdcall CheckStateFlagArray30(uint32_t nStateId);
-BOOL __stdcall StatesHasShatterFlagState(struct D2UnitStrc * pUnit);
-BOOL __stdcall StatesHasLifeFlagState(struct D2UnitStrc * pUnit);
-int __stdcall StatesHasUdeadFlagState(struct D2UnitStrc * pUnit);
-BOOL __stdcall StatesHasGreenFlagState(struct D2UnitStrc * pUnit);
-BOOL __stdcall CheckUnitHasStateFlagIndex(struct D2UnitStrc * pUnit, uint32_t nFlagArrayIdx);
+BOOL __stdcall StatesHasShatterFlagState(struct UNIT * pUnit);
+BOOL __stdcall StatesHasLifeFlagState(struct UNIT * pUnit);
+int __stdcall StatesHasUdeadFlagState(struct UNIT * pUnit);
+BOOL __stdcall StatesHasGreenFlagState(struct UNIT * pUnit);
+BOOL __stdcall CheckUnitHasStateFlagIndex(struct UNIT * pUnit, uint32_t nFlagArrayIdx);
 } // namespace D2Common::DATATBLS::ItemStats
 namespace D2Common::DATATBLS::ItemTbls {
 __attribute__((noinline)) inline struct D2SetsTxt * __fastcall GetSetsLine(int32_t nSetId);
@@ -4434,7 +4435,7 @@ struct D2MagicAffixTxt * __stdcall MagicaffixesGetLine(int32_t nAffixIndex);
 struct D2RareAffixTableStrc * __stdcall RareAffixesGetTableInfo();
 // Returns rare affix group line for given 1-based index (72 bytes/entry). Used for rare item name generation (GetItemName).
 struct D2RareAffixTxt * __stdcall RareAffixesGetLine(int32_t nIndex);
-// Returns pointer to nTxtQualityItemsSize global. Used for unique/set item lookup.
+// Returns pointer to sgtHiqualityItemModsDataTblDesc global. Used for unique/set item lookup.
 struct D2QualityItemsTableStrc * __stdcall QualityItemsGetTableInfo();
 // Returns D2QualityItemsTxt* for given index. Used for unique/set item table lookup.
 struct D2QualityItemsTxt * __stdcall QualityItemsGetLine(int32_t nIndex);
@@ -4445,12 +4446,12 @@ struct D2GemsTxt * __stdcall GemsGetLine(int32_t nIndex);
 struct D2BooksTableStrc * __stdcall BooksGetTableInfo();
 // Returns book table line for given index (32 bytes/entry). Used for scroll/book skill ID lookup.
 struct D2BooksTxt * __stdcall BooksGetLine(int32_t nIndex);
-// Returns pointer to nTxtLowQualityItemsSize global. Used for crude/damaged quality item lookup.
+// Returns pointer to sgtLowQualityItemModsDataTblDesc global. Used for crude/damaged quality item lookup.
 struct D2LowQualityItemsTableStrc * __stdcall LowQualityItemsGetTableInfo();
 // Returns low quality item table line for given index (34 bytes/entry). Used for crude/damaged quality application.
 struct D2LowQualityItemsTxt * __stdcall LowQualityItemsGetLine(int32_t nIndex);
 // QualityRatio.txt row lookup. Returns quality upgrade chance ratios for treasure class calculations. Used by RollItemQuality to apply TC quality bonuses during quality cascade.
-struct D2ItemRatioTxt * __stdcall QualityRatioGetLine(uint32_t nItemClassId, uint32_t dwUnused, uint16_t nQualityTier);
+struct D2ItemRatioTxt * __stdcall QualityRatioGetLine(uint32_t nItemClassId, uint32_t dwUnused, uint16_t wVersion);
 struct D2GambleTableStrc * __stdcall GetGambleTableSize();
 // @sourcefile .\DATATBLS\ItemTbls.cpp
 void __stdcall CopyRunewordRecord(int32_t nRunewordId, char * pSourceRecord);
@@ -4474,7 +4475,7 @@ namespace D2Common::DATATBLS::MonsterTbls {
 __attribute__((noinline)) inline struct D2MonStatsTxt * __fastcall MonStatsGetLine(int32_t nMonStatsId);
 __attribute__((noinline)) inline struct D2MonStats2Txt * __fastcall MonStatsGetMonStats2(int32_t nClassId);
 inline BOOL __fastcall MonStatsGetFlagsByBitOffset(int32_t nMonStatsId, TxtMonStatsField0x0c nBitOffset);
-__attribute__((noinline)) inline int32_t __fastcall MonStatsGetBaseId(struct D2UnitStrc * pUnit);
+__attribute__((noinline)) inline int32_t __fastcall MonStatsGetBaseId(struct UNIT * pUnit);
 // The parameter arrives in a whole register; typing it from the single byte the body reads made the decompiler splice the indeterminate upper bytes back in as an uninitialised local, which then indexed an array with garbage in its high bits.
 __attribute__((noinline)) inline BOOL __fastcall MonStatsMonStats2GetFlagsByBitOffset(int32_t nMonStatsId, TXTMonStats2Field0x04DWORD nBitOffset);
 __attribute__((noinline)) inline int32_t __fastcall CheckClassId(int32_t nClassId);
@@ -4483,9 +4484,9 @@ inline int32_t __fastcall CheckMonStatId(int32_t nMonStatsId);
 int32_t __stdcall GetUpgradeDataByMonStatsId(int32_t nMonStatsId, uint32_t * pnMaxChainId, int32_t * pnChainId);
 // Computes level/difficulty-scaled monster combat stats from monstats.txt + monlvl.txt into the caller-supplied pnOutStats[] array. Inputs: nMonStatsId (monstats row), bIsChampion (selects champion HP/AC/XP/TH/DM column triplet), nDifficultyIdx (0-2, clamped), nMonLevel (clamped to monlvl table), nStatFlags (bitmask 0x1..0x100 selecting which stat groups to fill: HP, AC, XP, to-hit/damage, elemental). Per the monstat noRatio flag, values are either taken raw from the monstats row or scaled against the monlvl base via D2ApplyPercent(base, percent, 100). Returns 1 on success, 0 if the monstats/monlvl row is out of range or null. Pure stat computation; no unit mutation.
 BOOL __stdcall CalcLevelScaledStats(int32_t nMonStatsId, int32_t bIsChampion, uint32_t nDifficultyIdx, int32_t nMonLevel, uint32_t nStatFlags, struct D2MonStatsInitStrc * pOutStats);
-uint16_t * __fastcall GetRandomUniquePrefix2(struct D2UnitStrc * pUnit);
-uint16_t * __fastcall GetRandomUniqueSuffix(struct D2UnitStrc * pUnit);
-uint16_t * __fastcall GetRandomUniqueAppelation(struct D2UnitStrc * pUnit);
+uint16_t * __fastcall GetRandomUniquePrefix2(struct UNIT * pUnit);
+uint16_t * __fastcall GetRandomUniqueSuffix(struct UNIT * pUnit);
+uint16_t * __fastcall GetRandomUniqueAppelation(struct UNIT * pUnit);
 // TC level-variant selector. TCs with same nGroup form a chain, select best match where TC.nLevel <= nLevel. Linear scan through variants, returns highest applicable TC or base TC if no variants.
 struct D2ParsedTreasureClassStrc * __stdcall TcGetParsedTreasureClassByLevel(uint16_t nTreasureClassId, int32_t nLevel);
 struct D2ParsedTreasureClassStrc * __stdcall GetChestTreasureClass(int32_t nDifficulty, int32_t nAct, int32_t nTier);
@@ -4499,18 +4500,18 @@ struct D2MonSoundsTxt * __stdcall GetMonSoundsTxtRecord(int32_t nMonStatsId);
 int32_t __stdcall MapSuperUniqueId(int32_t nType, int32_t nSuperUniqueId);
 } // namespace D2Common::DATATBLS::MonsterTbls
 namespace D2Common::DATATBLS::ObjectTbls {
-struct D2ObjectsTxt * __stdcall ObjectsGetLine(int32_t nClassId);
+struct D2ObjectsTxt * __stdcall ObjectsGetLine(int32_t nIndex);
 // Returns the D2ObjGroupTxt record at the given index, or NULL if the index is out of range (>= nTxtObjGroupSize).
 struct D2ObjGroupTxt * __stdcall GetObjGroupTxtRecord(int32_t nIndex);
-struct D2ShrinesTxt * __stdcall ShrinesGetLine(int32_t nShrineId);
+struct D2ShrinesTxt * __stdcall ShrinesGetLine(int32_t nIndex);
 int32_t __stdcall GetShrinesSize();
 } // namespace D2Common::DATATBLS::ObjectTbls
 namespace D2Common::DATATBLS::OverlayTbls {
 int32_t __stdcall Get1ofN(int32_t nOverlayId);
 // 2022.01.09 - dzik
-uint32_t __stdcall GetComponentsData(struct D2UnitStrc * pUnit, uint32_t nIndex);
-// Resolves the graphic-component (DCC/COF token) for one of a monster's render components by index and variant. Validates the unit is a monster, reads its MonStats2 component table, bounds-checks the variant, and looks up the base comp-code via GetCompCodeByIndex. For Act II monsters it may override the component from the gnOverlayTblsCount / gnOverlayTblsMaxId tables depending on the monster's validated base class id (special-cases base id 0xaa). Returns the resolved component token (cast as D2UnitStrc*), or NULL for non-monsters / out-of-range component or variant.
-uint32_t __stdcall MonsterGetComponentOverlay(struct D2UnitStrc * pUnit, uint32_t nComponentIdx, uint32_t nVariantIdx);
+uint32_t __stdcall GetComponentsData(struct UNIT * pUnit, uint32_t nIndex);
+// Resolves the graphic-component (DCC/COF token) for one of a monster's render components by index and variant. Validates the unit is a monster, reads its MonStats2 component table, bounds-checks the variant, and looks up the base comp-code via GetCompCodeByIndex. For Act II monsters it may override the component from the gnOverlayTblsCount / gnOverlayTblsMaxId tables depending on the monster's validated base class id (special-cases base id 0xaa). Returns the resolved component token (cast as UNIT*), or NULL for non-monsters / out-of-range component or variant.
+uint32_t __stdcall MonsterGetComponentOverlay(struct UNIT * pUnit, uint32_t nComponentIdx, uint32_t nVariantIdx);
 // 2022.01.09 - dzik
 uint32_t __stdcall GetMonsterComponentOverlay(int32_t nMonStatId, uint32_t nComponentIdx, uint32_t nVariantIdx);
 } // namespace D2Common::DATATBLS::OverlayTbls
@@ -4518,17 +4519,17 @@ namespace D2Common::DATATBLS::TokTbls {
 struct D2PlrTypeModeTxt * __stdcall TxtGetPlrTypeModeLine(uint32_t nMode, int32_t nModeIndex);
 struct D2MonModeTxt * __stdcall TxtGetMonModeLine(uint32_t nId, int32_t nModeIndex);
 struct D2ObjTypeTxt * __stdcall TxtGetObjTypeModeLine(uint32_t nId, int32_t nModeIndex);
-struct D2CompositTxt * __stdcall TxtCompositGetLine(int32_t nId);
-struct D2ArmTypeTxt * __stdcall TxtGetArmTypeLine(int32_t nId);
+struct D2CompositTxt * __stdcall TxtCompositGetLine(int32_t eComponent);
+struct D2ArmTypeTxt * __stdcall TxtGetArmTypeLine(int32_t nIndex);
 void __stdcall GetInvDimensions(int32_t neInventoryPage, int32_t nScreenMode, struct D2InventoryScreenCoordinates * pOutput);
-// Fills a D2GridScreenCoordinates struct with grid layout data for the given inventory page and screen mode. Indexes pTxtInventory by (nScreenMode*16 + eInventoryPage) and copies gridX/Y, pixel bounds (left/right/top/bottom), and cell size (width/height). Halts with an internal error if the table is null or index is out of range.
+// Fills a D2GridScreenCoordinates struct with grid layout data for the given inventory page and screen mode. Indexes sgptInventoryInitStats by (nScreenMode*16 + eInventoryPage) and copies gridX/Y, pixel bounds (left/right/top/bottom), and cell size (width/height). Halts with an internal error if the table is null or index is out of range.
 void __stdcall GetGridDimensions(int32_t neInventoryPage, int32_t nScreenMode, struct D2GridScreenCoordinates * pOutput);
 void __stdcall GetBodyDimensions(int32_t neInventoryPage, int32_t nScreenMode, struct D2InventoryEntryStrc * pOutput, eInventoryBodyLoc eBodyLoc);
 } // namespace D2Common::DATATBLS::TokTbls
 namespace D2Common::Drlg {
-void __fastcall PlayerSetSkillHitFlagAndStoreTarget(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nUnitType, int32_t nUid);
+void __fastcall PlayerSetSkillHitFlagAndStoreTarget(struct UNIT * pUnit, eD2Skills eSkill, int32_t nUnitType, int32_t nUid);
 int32_t __stdcall LevelDefsGetLevelType(eD2LevelId eLevel);
-eAct __stdcall GetActNoFromLevelNumber(eD2LevelId eLevel);
+eAct __stdcall DrlgGetActNum(eD2LevelId eLevel);
 int32_t __stdcall LevelDefsGetSaveMonsters(eD2LevelId eLevel);
 int32_t __stdcall LevelDefsGetLOSDraw(eD2LevelId eLevel);
 // Iterates all substitution groups in a DRLG level-sub file and attempts to place each group's tile pattern on the outdoor room grid. Act 1: sweeps interior grid positions, applies overlap-checked tiles directly. Act 2: matches tile types and applies a randomly selected variant (using pSubTxt probability and the room seed) at each matching grid cell. Writes tile data via ApplyLvlSubTileData.
@@ -4565,195 +4566,195 @@ void __stdcall ScreenToWorldShift5(int32_t * pX, int32_t * pY);
 void __stdcall CoordsRoomToWorld(int32_t * pX, int32_t * pY);
 } // namespace D2Common::Drlg::Transform
 namespace D2Common::DUNGEON::Dungeon {
-// Allocates D2DrlgActStrc, fills core fields, allocates DRLG act misc (server/client path), allocates environment, and initializes tile cache.
+// Allocates ACT, fills core fields, allocates DRLG act misc (server/client path), allocates environment, and initializes tile cache.
 // @sourcefile .\DUNGEON\Dungeon.cpp
-struct D2DrlgActStrc * __stdcall AllocAct(BYTE nActNo, int32_t dwInitSeed, BOOL bClientSide, ::SGAMEDATA * pGame, BYTE nDifficulty, struct D2PoolManagerStrc * pMemory, eD2LevelId eLevel, fAutoMap pfAutoMap, fTownAutoMap pfTownAutoMap);
-// The unit-list search loop leaves its found (or NULL) D2UnitStrc* result in EAX at the fallthrough return, unused by the body itself; caller evidence names the read pStaircaseUnit.
-struct D2UnitStrc * __stdcall TakeStairsInternal(struct D2RoomStrc * pRoom, eD2LevelId eLevelId, struct D2LvlWarpTxt * * ppRoomEx);
+struct ACT * __stdcall AllocAct(BYTE nActNo, int32_t dwInitSeed, BOOL bClientSide, ::SGAMEDATA * pGame, BYTE nDifficulty, struct D2PoolManagerStrc * pMemory, eD2LevelId eLevel, fAutoMap pfAutoMap, fTownAutoMap pfTownAutoMap);
+// The unit-list search loop leaves its found (or NULL) UNIT* result in EAX at the fallthrough return, unused by the body itself; caller evidence names the read pStaircaseUnit.
+struct UNIT * __stdcall TakeStairsInternal(struct ROOM * pRoom, eD2LevelId eLevelId, struct D2LvlWarpTxt * * ppRoomEx);
 // Returns the D2LvlWarpTxt record of the warp node whose Id matches the warp unit's class id, or NULL if the node is disabled.
-struct D2LvlWarpTxt * __stdcall GetLvlWarpTxtForWarpUnit(struct D2RoomStrc * pRoom, struct D2UnitStrc * pUnit);
-struct D2DrlgTileDataStrc * __stdcall DrlgRoomGetFloorTilesFromRoom(struct D2RoomStrc * pRoom, int * pFloorCount);
-struct D2DrlgTileDataStrc * __stdcall DrlgRoomGetWallTilesFromRoom(struct D2RoomStrc * pRoom, int * pWallCount);
-struct D2DrlgTileDataStrc * __stdcall DrlgRoomGetRoofTilesFromRoom(struct D2RoomStrc * pRoom, int * pRoofCount);
-struct D2DrlgTileDataStrc * __stdcall GetTileDataFromAct(struct D2DrlgActStrc * pDrlgAct);
-void __stdcall DrlgRoomGetRoomCoordinates(struct D2RoomStrc * pRoom, struct D2DrlgRoomCoordsStrc * pCoords);
-void __stdcall DrlgRoomGetAdjacentRoomsList(struct D2RoomStrc * pRoom, struct D2RoomStrc * * * pppRoomList, int * pNumRooms);
-void __stdcall CallRoomCallback(struct D2RoomStrc * pRoom, ROOMCALLBACKFN pfnRoomCallback, void * pArgs);
+struct D2LvlWarpTxt * __stdcall GetLvlWarpTxtForWarpUnit(struct ROOM * pRoom, struct UNIT * pUnit);
+struct D2DrlgTileDataStrc * __stdcall DrlgRoomGetFloorTilesFromRoom(struct ROOM * pRoom, int * pFloorCount);
+struct D2DrlgTileDataStrc * __stdcall DrlgRoomGetWallTilesFromRoom(struct ROOM * pRoom, int * pWallCount);
+struct D2DrlgTileDataStrc * __stdcall DrlgRoomGetRoofTilesFromRoom(struct ROOM * pRoom, int * pRoofCount);
+struct D2DrlgTileDataStrc * __stdcall GetTileDataFromAct(struct ACT * pDrlgAct);
+void __stdcall DrlgRoomGetRoomCoordinates(struct ROOM * pRoom, struct D2DrlgRoomCoordsStrc * pCoords);
+void __stdcall DrlgRoomGetAdjacentRoomsList(struct ROOM * pRoom, struct ROOM * * * pppRoomList, int * pNumRooms);
+void __stdcall CallRoomCallback(struct ROOM * pRoom, ROOMCALLBACKFN pfnRoomCallback, void * pArgs);
 // NOTE: Callee-saved register params inferred (medium confidence): param_ebx (EBX): DWORD
-int32_t * __stdcall DrlgRoomGetMinimapRect(struct D2RoomStrc * pRoom, int32_t * pRect);
-void __stdcall GetRGBIntensityFromRoom(struct D2RoomStrc * pRoom, char * nIntensity, char * nRed, char * nGreen, char * nBlue);
-struct D2RoomStrc * __stdcall FindRoomBySubtileCoordinates(struct D2DrlgActStrc * pDrlgAct, int32_t nX, int32_t nY);
-struct D2RoomStrc * __stdcall FindActSpawnLocation(struct D2DrlgActStrc * pDrlgAct, eD2LevelId eLevel, int32_t nSpawnTypeOrMode, int * pX, int * pY);
-struct D2UnitStrc * __stdcall DrlgRoomGetFirstUnitInRoom(struct D2RoomStrc * pRoom);
-void __stdcall DrlgRoomIncreaseAlliedCount(struct D2RoomStrc * pRoom);
-void __stdcall DrlgRoomDecreaseAlliedCount(struct D2RoomStrc * pRoom);
-struct D2PresetUnitStrc * __stdcall GetPresetUnitsFromRoom(struct D2RoomStrc * pRoom);
-void __stdcall AddRoomData(struct D2DrlgActStrc * pDrlgAct, eD2LevelId eLevel, int32_t nX, int32_t nY, struct D2RoomStrc * pRoomCache);
-void __stdcall RemoveRoomData(struct D2DrlgActStrc * pDrlgAct, eD2LevelId eLevel, int32_t nX, int32_t nY, struct D2RoomStrc * pRoom);
-// Extracts RoomEx pointers from two D2RoomStrc and calls DrlgRoomExSwapActiveRoomEx. Used when a client transitions between rooms to swap active room data.
-void __stdcall DrlgRoomSwapRoomDataForRoomEx(struct D2RoomStrc * pRoom, struct D2RoomStrc * pRoom2);
-// Tail-calls DrlgRoomExGetRoomByCoords (D2RoomStrc*) as its final statement, dropping the result.
-struct D2RoomStrc * __stdcall DrlgRoomGetRoomFromActAndCoord(struct D2DrlgActStrc * pDrlgAct, int32_t nX, int32_t nY);
-struct D2RoomStrc * __stdcall DrlgRoomGetRoomFromAct(struct D2DrlgActStrc * pDrlgAct);
-eD2LevelId __stdcall DrlgRoomGetLevelIdFromRoom(struct D2RoomStrc * pRoom);
+int32_t * __stdcall DrlgRoomGetMinimapRect(struct ROOM * pRoom, int32_t * pRect);
+void __stdcall GetRGBIntensityFromRoom(struct ROOM * pRoom, char * nIntensity, char * nRed, char * nGreen, char * nBlue);
+struct ROOM * __stdcall FindRoomBySubtileCoordinates(struct ACT * pDrlgAct, int32_t nX, int32_t nY);
+struct ROOM * __stdcall FindActSpawnLocation(struct ACT * pAct, eD2LevelId eLevel, int32_t nSpawnTypeOrMode, int * pX, int * pY);
+struct UNIT * __stdcall DrlgRoomGetFirstUnitInRoom(struct ROOM * pRoom);
+void __stdcall DrlgRoomIncreaseAlliedCount(struct ROOM * pRoom);
+void __stdcall DrlgRoomDecreaseAlliedCount(struct ROOM * pRoom);
+struct D2PresetUnitStrc * __stdcall GetPresetUnitsFromRoom(struct ROOM * pRoom);
+void __stdcall AddRoomData(struct ACT * pAct, eD2LevelId eLevel, int32_t nX, int32_t nY, struct ROOM * pRoomCache);
+void __stdcall RemoveRoomData(struct ACT * pAct, eD2LevelId eLevel, int32_t nX, int32_t nY, struct ROOM * pRoom);
+// Extracts RoomEx pointers from two ROOM and calls DrlgRoomExSwapActiveRoomEx. Used when a client transitions between rooms to swap active room data.
+void __stdcall DrlgRoomSwapRoomDataForRoomEx(struct ROOM * pRoom, struct ROOM * pRoom2);
+// Tail-calls DrlgRoomExGetRoomByCoords (ROOM*) as its final statement, dropping the result.
+struct ROOM * __stdcall DrlgRoomGetRoomFromActAndCoord(struct ACT * pAct, int32_t nX, int32_t nY);
+struct ROOM * __stdcall DrlgRoomGetRoomFromAct(struct ACT * pAct);
+eD2LevelId __stdcall DrlgRoomGetLevelIdFromRoom(struct ROOM * pRoom);
 // Tail-calls GetWarpDestinationLevel (eD2LevelId) as its final statement, dropping the result. The null-pRoom early-out has no computed value (don't-care on that path only).
-eD2LevelId __stdcall GetWarpDestinationLevel(struct D2RoomStrc * pRoom, eD2LevelId eLevel);
-eD2LevelId __stdcall GetLevelIdFromPopulatedRoom(struct D2RoomStrc * pRoom);
-BOOL __stdcall HasWaypoint(struct D2RoomStrc * pRoom);
+eD2LevelId __stdcall GetWarpDestinationLevel(struct ROOM * pRoom, eD2LevelId eLevel);
+eD2LevelId __stdcall GetLevelIdFromPopulatedRoom(struct ROOM * pRoom);
+BOOL __stdcall HasWaypoint(struct ROOM * pRoom);
 // @sourcefile .\DUNGEON\Dungeon.cpp
-void __stdcall AllocDrlgDelete(struct D2RoomStrc * pRoom, eD2UnitType eUnitType, int32_t nUnitGUID);
+void __stdcall AllocDrlgDelete(struct ROOM * pRoom, UNIT_TYPE eUnitType, int32_t nUnitGUID);
 // @sourcefile .\DUNGEON\Dungeon.cpp
-void __stdcall DrlgRoomFreeDrlgDelete(struct D2RoomStrc * pRoom);
-struct D2DrlgDeleteStrc * __stdcall GetDrlgDeleteFromRoom(struct D2RoomStrc * pRoom);
-BOOL __stdcall DrlgRoomTestRoomCanUntile(struct D2DrlgActStrc * pDrlgAct, struct D2RoomStrc * pRoom);
+void __stdcall DrlgRoomFreeDrlgDelete(struct ROOM * pRoom);
+struct D2DrlgDeleteStrc * __stdcall GetDrlgDeleteFromRoom(struct ROOM * pRoom);
+BOOL __stdcall DrlgRoomTestRoomCanUntile(struct ACT * pAct, struct ROOM * pRoom);
 // Checks if all near rooms in pRoom's adjacency list have the active flag (0x1) set, and that the count matches the RoomEx near count. Used by SendPacketsToClients.
-BOOL __stdcall DrlgRoomAreAllNearRoomsActive(struct D2RoomStrc * pRoom);
-int32_t __stdcall DrlgRoomIsUnitInactiveProcessed(struct D2RoomStrc * pRoom);
-void __stdcall DrlgRoomSetUnitInactiveProcessed(struct D2RoomStrc * pRoom, BOOL bSet);
-// Adds nClientId to the room's pClients array. Grows the array by 4 slots via ReAllocServerMemory when at capacity (nClientsMax). Appends the client ID, increments nClientsCount, then re-sorts the client list. Validates the room and client ID are non-null/non-zero before proceeding; halts on assertion failure. Called when a client enters a room's visibility range.
+BOOL __stdcall DrlgRoomAreAllNearRoomsActive(struct ROOM * pRoom);
+int32_t __stdcall DrlgRoomIsUnitInactiveProcessed(struct ROOM * pRoom);
+void __stdcall DrlgRoomSetUnitInactiveProcessed(struct ROOM * pRoom, BOOL bSet);
+// Adds nClientId to the room's phClients array. Grows the array by 4 slots via ReAllocServerMemory when at capacity (nMaxClients). Appends the client ID, increments nClientsCount, then re-sorts the client list. Validates the room and client ID are non-null/non-zero before proceeding; halts on assertion failure. Called when a client enters a room's visibility range.
 // @sourcefile .\DUNGEON\Dungeon.cpp
-void __stdcall DrlgRoomAddClientToRoom(struct D2RoomStrc * pRoom, struct D2ClientStrc * nClientId);
-// Removes nClientId from the room's pClients array by linear search. Fills the vacated slot with the last element, decrements nClientsCount, then re-sorts the client list. Halts if the room pointer is null, the client ID is zero, the client is not found (assertion 0x490), or validation fails. Each halt pushes its __LINE__ and enters the shared tail DrlgRoomRemoveClientFromRoomHaltTail.
-void __stdcall DrlgRoomRemoveClientFromRoom(struct D2RoomStrc * pRoom, struct D2ClientStrc * nClientId);
-int32_t __stdcall DrlgRoomGetIdleTicks(struct D2RoomStrc * pRoom);
+void __stdcall DrlgRoomAddClientToRoom(struct ROOM * pRoom, struct SCLIENT * nClientId);
+// Removes nClientId from the room's phClients array by linear search. Fills the vacated slot with the last element, decrements nClientsCount, then re-sorts the client list. Halts if the room pointer is null, the client ID is zero, the client is not found (assertion 0x490), or validation fails. Each halt pushes its __LINE__ and enters the shared tail DrlgRoomRemoveClientFromRoomHaltTail.
+void __stdcall DrlgRoomRemoveClientFromRoom(struct ROOM * pRoom, struct SCLIENT * nClientId);
+int32_t __stdcall DrlgRoomGetIdleTicks(struct ROOM * pRoom);
 // Unlinks pRoom from pDrlgAct's room linked list and removes it from the adjacency lists of all neighboring rooms. After unlinking, frees the room's DrlgRoomEx data and the room itself via FreeRoom. Halts with an internal error if pRoom is null or not found in the act's list.
-void __stdcall DrlgRoomRemoveRoomFromAct(struct D2DrlgActStrc * pDrlgAct, struct D2RoomStrc * pRoom);
-void __stdcall DrlgRoomSwapActiveRoomExBetweenLevels(struct D2RoomStrc * pRoom, struct D2RoomStrc * pRoom2);
-void __stdcall FreeDungeons(struct D2DrlgActStrc * pDrlgAct);
+void __stdcall DrlgRoomRemoveRoomFromAct(struct ACT * pDrlgAct, struct ROOM * pRoom);
+void __stdcall DrlgRoomSwapActiveRoomExBetweenLevels(struct ROOM * pRoom, struct ROOM * pRoom2);
+void __stdcall FreeDungeons(struct ACT * pDrlgAct);
 // Tail-calls CheckLOSDraw (uint32_t) as its final statement, dropping the result. The null-pRoom early-out has no computed value (don't-care on that path only).
-uint32_t __stdcall DrlgRoomCheckLOSDraw(struct D2RoomStrc * pRoom);
-struct D2DrlgStrc * __stdcall GetDrlgFromAct(struct D2DrlgActStrc * pDrlgAct);
-int32_t __stdcall GetInitSeedFromAct(struct D2DrlgActStrc * pDrlgAct);
-struct D2RoomExStrc * __fastcall GetRoomExFromRoom(struct D2RoomStrc * pRoom);
+uint32_t __stdcall DrlgRoomCheckLOSDraw(struct ROOM * pRoom);
+struct DRLG * __stdcall GetDrlgFromAct(struct ACT * pAct);
+int32_t __stdcall GetInitSeedFromAct(struct ACT * pDrlgAct);
+struct DRLG_ROOM * __fastcall GetRoomExFromRoom(struct ROOM * pRoom);
 BOOL __stdcall IsTownLevelId(int32_t nLevelId);
-BOOL __stdcall DrlgRoomIsRoomInTown(struct D2RoomStrc * pRoom);
-int32_t __stdcall Unknown1(struct D2RoomStrc * pRoom);
+BOOL __stdcall DrlgRoomIsRoomInTown(struct ROOM * pRoom);
+int32_t __stdcall Unknown1(struct ROOM * pRoom);
 eD2LevelId __stdcall GetTownLevelIdFromActNo(uint8_t nAct);
 // Checks whether a room has an outdoor border by examining its RoomEx preset type and outdoor border flag. Returns true for outdoor-type rooms with border flags set.
-BOOL __stdcall DrlgRoomHasOutdoorBorder(struct D2RoomStrc * pRoom);
-int32_t __stdcall GetNumberOfPopulatedRoomsInLevel(struct D2DrlgActStrc * pDrlgAct, eD2LevelId eLevel);
-struct D2DrlgLevelWarpCoordinatesStrc * __stdcall GetWarpCoordinatesFromRoom(struct D2RoomStrc * pRoom);
-void __stdcall UpdateWarpRoomSelect(struct D2RoomStrc * pRoom, eD2LevelId eLevel);
-void __stdcall UpdateWarpRoomDeselect(struct D2RoomStrc * pRoom, eD2LevelId eLevel);
-void __stdcall UpdatePops(struct D2RoomStrc * pRoom, int32_t nX, int32_t nY, BOOL bOtherRoom);
+BOOL __stdcall DrlgRoomHasOutdoorBorder(struct ROOM * pRoom);
+int32_t __stdcall GetNumberOfPopulatedRoomsInLevel(struct ACT * pDrlgAct, eD2LevelId eLevel);
+struct D2DrlgLevelWarpCoordinatesStrc * __stdcall GetWarpCoordinatesFromRoom(struct ROOM * pRoom);
+void __stdcall UpdateWarpRoomSelect(struct ROOM * pRoom, eD2LevelId eLevel);
+void __stdcall UpdateWarpRoomDeselect(struct ROOM * pRoom, eD2LevelId eLevel);
+void __stdcall UpdatePops(struct ROOM * pRoom, int32_t nX, int32_t nY, BOOL bOtherRoom);
 // Gets the DrlgCoordList for a subtile position within a room. Thin wrapper that extracts pRoomEx and delegates to GetCoordListFromSubtilePos. Called by CreateMonster and AI functions.
-struct D2RoomCoordListStrc * __stdcall DrlgRoomGetCoordListFromSubtilePos(struct D2RoomStrc * pRoom, int32_t nSubtileX, int32_t nSubtileY);
-struct D2RoomCoordListStrc * __stdcall GetCoordList(struct D2RoomStrc * pRoom);
+struct D2RoomCoordListStrc * __stdcall DrlgRoomGetCoordListFromSubtilePos(struct ROOM * pRoom, int32_t nSubtileX, int32_t nSubtileY);
+struct D2RoomCoordListStrc * __stdcall GetCoordList(struct ROOM * pRoom);
 int32_t __stdcall GetPortalFlagFromLevelId(eD2LevelId eLevel);
-eD2LevelId __stdcall GetTownLevelIdFromAct(struct D2DrlgActStrc * pDrlgAct);
-eD2LevelId __stdcall GetHoradricStaffTombLevelId(struct D2DrlgActStrc * pDrlgAct);
+eD2LevelId __stdcall GetTownLevelIdFromAct(struct ACT * pAct);
+eD2LevelId __stdcall GetHoradricStaffTombLevelId(struct ACT * pDrlgAct);
 // @wasnamed ToggleHasPortalFlag - one name on two different functions.
-// @evidence D2RoomStrc NULL-check then forwards to the RoomEx implementation at
+// @evidence ROOM NULL-check then forwards to the RoomEx implementation at
 // 0061bac0, which is what actually sets/clears bit 0x400000.
-void __stdcall ToggleHasPortalFlagRoom(struct D2RoomStrc * pRoom, BOOL bReset);
-void __stdcall AnimateTiles(struct D2RoomStrc * pRoom);
-void __stdcall InitRoomTileAnimation(struct D2DrlgActStrc * pDrlgAct, struct D2RoomStrc * pRoom, struct D2RoomStrc * pRoom2);
-void __stdcall SetActCallbackFunc(struct D2DrlgActStrc * pDrlgAct, ::ACTCALLBACKFN pFunc);
-void __stdcall SaveKilledUnitGUID(struct D2RoomStrc * pRoom, int32_t nUnitGUID);
+void __stdcall ToggleHasPortalFlagRoom(struct ROOM * pRoom, BOOL bReset);
+void __stdcall AnimateTiles(struct ROOM * pRoom);
+void __stdcall InitRoomTileAnimation(struct ACT * pDrlgAct, struct ROOM * pRoom, struct ROOM * pRoom2);
+void __stdcall SetActCallbackFunc(struct ACT * pAct, ::ACTCALLBACKFN pFunc);
+void __stdcall SaveKilledUnitGUID(struct ROOM * pRoom, int32_t nUnitGUID);
 // @sourcefile .\DUNGEON\Dungeon.cpp
-void __stdcall FreeAct(struct D2DrlgActStrc * pDrlgAct);
-struct D2RoomStrc * __stdcall SpawnUnit(struct D2DrlgActStrc * pDrlgAct, eD2LevelId eLevel, int32_t nSpawnTypeOrMode, int * pnSpawnX, int * pnSpawnY, uint32_t nUnitSize);
-int32_t __stdcall GetGridIndex(struct D2RoomStrc * pRoom, int32_t nX, int32_t nY);
+void __stdcall FreeAct(struct ACT * pAct);
+struct ROOM * __stdcall SpawnUnit(struct ACT * pAct, eD2LevelId eLevel, int32_t nSpawnTypeOrMode, int * pnSpawnX, int * pnSpawnY, uint32_t nUnitSize);
+int32_t __stdcall GetGridIndex(struct ROOM * pRoom, int32_t nX, int32_t nY);
 // Client-side RoomEx activation loop. Called each frame from ClientSideGameLoop. Caches actmisc state, then iterates RoomEx linked list activating rooms that need initialization (no pRoom, not flagged 0x100000). Throttled by a countdown timer and activation counter nRoomInitBatchCount.
-void __stdcall DrlgRoomExUpdateClientRoomExActivation(struct D2DrlgStrc * pDrlg);
+void __stdcall DrlgRoomExUpdateClientRoomExActivation(struct DRLG * pDrlg);
 } // namespace D2Common::DUNGEON::Dungeon
 namespace D2Common::Environment {
 // Advances the day/night environment cycle for an act's DRLG environment by one tick and updates lighting. Increments nTicks (with act-specific bias for acts 2/3 and eclipse handling), wraps at nTimeRate*360, and when the tick threshold for the next time-index entry (from aENVIRONMENTDATA1/2/3 tables, chosen by eclipse flag and act) is passed, advances nTimeIndex and stores the new nEnvironmentData. Then recomputes global light intensity and color; forces a fixed sky-blue tint for level 0x78. Returns nonzero (TRUE) if the environment-data value changed this tick, signaling callers to refresh.
-BOOL __stdcall DrlgEnvUpdatePeriodOfDay(struct D2DrlgActStrc * pDrlgAct, struct D2RoomStrc * pRoom);
+BOOL __stdcall DrlgEnvUpdatePeriodOfDay(struct ACT * pDrlgAct, struct ROOM * pRoom);
 // Advances the day/night environment cycle for a DRLG act and reports whether the lighting/sky state changed. Fetches the act's environment struct; increments its tick counter, with act-specific adjustments (act 3 adds 0xF; act 2 adds extra ticks when the current ENVIRONMENTDATA1 phase flag==2) unless an eclipse is active. Wraps ticks at nTimeRate*0x168. Selects the next cycle index (0..5 wrap) from the appropriate ENVIRONMENTDATA table (1=normal, 2=eclipse/act!=3, 3=eclipse act 3); when ticks exceed that phase's duration*rate it advances nTimeIndex and updates nEnvironmentData/nTicks. Returns TRUE if the derived base-time bucket moved more than 0x10, or if env-data or time-index changed; FALSE otherwise. Drives sky color/light cycling in outdoor acts.
-BOOL __stdcall DrlgEnvUpdateCycleIndex(struct D2DrlgActStrc * pDrlgAct, int32_t nActNo);
-void __stdcall DrlgEnvGetLightColorFromAct(struct D2DrlgActStrc * pDrlgAct, uint8_t * nRed, uint8_t * nGreen, uint8_t * nBlue);
-int32_t __stdcall DrlgEnvGetIntensityFromAct(struct D2DrlgActStrc * pDrlgAct);
-int32_t __stdcall DrlgEnvGetPeriodOfDayFromAct(struct D2DrlgActStrc * pDrlgAct, int32_t * pBaseTime);
-int32_t __stdcall DrlgEnvGetCycleIndexFromAct(struct D2DrlgActStrc * pDrlgAct);
+BOOL __stdcall DrlgEnvUpdateCycleIndex(struct ACT * pDrlgAct, int32_t nActNo);
+void __stdcall DrlgEnvGetLightColorFromAct(struct ACT * pDrlgAct, uint8_t * nRed, uint8_t * nGreen, uint8_t * nBlue);
+int32_t __stdcall DrlgEnvGetIntensityFromAct(struct ACT * pDrlgAct);
+int32_t __stdcall DrlgEnvGetPeriodOfDayFromAct(struct ACT * pDrlgAct, int32_t * pBaseTime);
+int32_t __stdcall DrlgEnvGetCycleIndexFromAct(struct ACT * pDrlgAct);
 // Sets the time-of-day state (nIndex 0–5, nAngle ticks) and eclipse flag in the act's D2DrlgEnvironmentStrc, then updates ambient light intensity and color. Selects ENVIRONMENTDATA1 or ENVIRONMENTDATA2 based on bEclipse. Applies Act 4-specific global light color override. Halts with an internal error if nIndex or nAngle are out of range.
-void __stdcall DrlgEnvInitEnvironment(struct D2DrlgActStrc * pDrlgAct, struct D2RoomStrc * pRoom, int32_t nIndex, int32_t nAngle, BOOL bEclipse);
-void __stdcall DrlgEnvGetCycleIndexTicksEclipseFromAct(struct D2DrlgActStrc * pDrlgAct, int * pTimeIndex, int * pTicks, BOOL * pEclipse);
-void __stdcall DrlgEnvTaintedSunBegin(struct D2DrlgActStrc * pDrlgAct);
-void __stdcall DrlgEnvTaintedSunEnd(struct D2DrlgActStrc * pDrlgAct);
+void __stdcall DrlgEnvInitEnvironment(struct ACT * pDrlgAct, struct ROOM * pRoom, int32_t nIndex, int32_t nAngle, BOOL bEclipse);
+void __stdcall DrlgEnvGetCycleIndexTicksEclipseFromAct(struct ACT * pDrlgAct, int * pTimeIndex, int * pTicks, BOOL * pEclipse);
+void __stdcall DrlgEnvTaintedSunBegin(struct ACT * pDrlgAct);
+void __stdcall DrlgEnvTaintedSunEnd(struct ACT * pDrlgAct);
 } // namespace D2Common::Environment
 namespace D2Common::INVENTORY::Inventory {
 // @sourcefile .\INVENTORY\Inventory.cpp
-struct D2InventoryStrc * __stdcall CreatePlayerInventory(struct D2PoolManagerStrc * pMemory, struct D2UnitStrc * pUnit);
+struct D2InventoryStrc * __stdcall CreatePlayerInventory(struct D2PoolManagerStrc * pMemory, struct UNIT * pUnit);
 // Destroys a D2InventoryStrc and frees all associated memory. Removes the cursor item and every item in the linked list via RemoveItemFromInventory, frees each grid cell array, the grids array itself, the pending-update list, and the corpse-delete list, then frees the inventory struct itself. Clears the back-pointer on the owner unit. Guards on nSignatureMagic == 0x1020304.
 // @sourcefile .\INVENTORY\Inventory.cpp
 void __stdcall FreeInventory(struct D2InventoryStrc * pInventory);
-BOOL __stdcall CheckDoItemBelongToInventory(struct D2InventoryStrc * pInventory, struct D2UnitStrc * pUnit);
-struct D2UnitStrc * __stdcall RemoveItem(struct D2InventoryStrc * pInventory, struct D2UnitStrc * pItem);
-BOOL __stdcall PutItemInInventory(struct D2InventoryStrc * pInventory, struct D2UnitStrc * pUnit, uint32_t dwUnused);
-struct D2UnitStrc * __stdcall GetFirstItem(struct D2InventoryStrc * pInventory);
+BOOL __stdcall CheckDoItemBelongToInventory(struct D2InventoryStrc * pInventory, struct UNIT * pUnit);
+struct UNIT * __stdcall RemoveItem(struct D2InventoryStrc * pInventory, struct UNIT * pItem);
+BOOL __stdcall PutItemInInventory(struct D2InventoryStrc * pInventory, struct UNIT * pUnit, uint32_t dwUnused);
+struct UNIT * __stdcall GetFirstItem(struct D2InventoryStrc * pInventory);
 // Finds a valid grid position in pInventory for pUnit (must be UNIT_ITEM) on the inventory page eInvPage. Queries the item's width/height via GetItemsTxtWidthAndHeight, retrieves or creates the grid via ReinitializeInventoryGrid, then dispatches to sFindPlacementSlot, sFindGridPositionByOwner, sFindGridPositionByOwner2, or sFindGridPositionByOwner3 depending on item/inventory size class. Returns 0 on any validation failure.
 // @sourcefile .\INVENTORY\Inventory.cpp
-int __stdcall FindItemGridPosition(struct D2InventoryStrc * pInventory, struct D2UnitStrc * pUnit, int32_t eInvPage, int * ppnOutX, int * pnOutY, uint8_t byPage);
+int __stdcall FindItemGridPosition(struct D2InventoryStrc * pInventory, struct UNIT * pUnit, int32_t eInvPage, int * ppnOutX, int * pnOutY, uint8_t byPage);
 // @wasnamed sPlaceItemInGrid - one name on two different functions.
 // @evidence Calls FindItemGridPosition first, then 0063afd0 with
 // the found x/y. The explicit-position placement is 0063afd0.
-BOOL __stdcall AutoPlaceItemInGrid(struct D2InventoryStrc * pInventory, struct D2UnitStrc * pUnit, int32_t eInvPage, int32_t nGridX, uint8_t nPage, char * szFile, int32_t nLine);
+BOOL __stdcall AutoPlaceItemInGrid(struct D2InventoryStrc * pInventory, struct UNIT * pUnit, int32_t eInvPage, int32_t nGridX, uint8_t nPage, char * szFile, int32_t nLine);
 // Checks whether an item (pUnit) can be placed at grid position (nGridX, nGridY) on page eInvPage in pInventory without colliding with existing items. Reads item dimensions via GetItemsTxtWidthAndHeight, reinitializes the grid layout, then walks the item's footprint cells. Writes collision count to *pnCollidingItemCount; returns 1 if all cells are clear, 0 if any cell is occupied or inputs are invalid.
 // @sourcefile .\INVENTORY\Inventory.cpp
-BOOL __stdcall CheckGridCollisions(struct D2InventoryStrc * pInventory, struct D2UnitStrc * pUnit, int32_t nGridX, int32_t nGridY, int32_t eInvPage, struct D2UnitStrc * * ppCollidedItemOut, int * pnCollidingItemCount, uint8_t nPage);
+BOOL __stdcall CheckGridCollisions(struct D2InventoryStrc * pInventory, struct UNIT * pUnit, int32_t nGridX, int32_t nGridY, int32_t eInvPage, struct UNIT * * ppCollidedItemOut, int * pnCollidingItemCount, uint8_t nPage);
 // Checks whether the rectangular region [nGridX, nGridY, nGridX+itemW, nGridY+itemH] in the inventory grid for eInvPage is clear enough to place pUnit. Iterates every cell in the bounding box via the reinitialised grid; returns 0 if a box-code item blocks placement (when bCheckBox set) or if more than one distinct item occupies the region, otherwise returns 1. Writes a blocking item pointer to *pnOutItem when a conflict is found.
 // @sourcefile .\INVENTORY\Inventory.cpp
-BOOL __stdcall CheckGridOccupancy(struct D2InventoryStrc * pInventory, struct D2UnitStrc * pUnit, int32_t nGridX, int32_t nGridY, int32_t eInvPage, struct D2UnitStrc * * pnOutItem, uint8_t nPageByte, int bCheckBox);
-BOOL __stdcall PlaceItemAtCoords(struct D2InventoryStrc * pInventory, struct D2UnitStrc * pUnit, int32_t nGridX, int32_t nGridY, int32_t eInvPage, int32_t nUnused, uint8_t bGridIndex);
+BOOL __stdcall CheckGridOccupancy(struct D2InventoryStrc * pInventory, struct UNIT * pUnit, int32_t nGridX, int32_t nGridY, int32_t eInvPage, struct UNIT * * pnOutItem, uint8_t nPageByte, int bCheckBox);
+BOOL __stdcall PlaceItemAtCoords(struct D2InventoryStrc * pInventory, struct UNIT * pUnit, int32_t nGridX, int32_t nGridY, int32_t eInvPage, int32_t nUnused, uint8_t bGridIndex);
 void __stdcall CheckDebug(char * szFilename, uint32_t nLine, struct D2InventoryStrc * pInventory, int32_t nX, int32_t nY, eInventoryPage eDebugPage, uint32_t dwUnused, uint8_t nInvPage);
 void __stdcall GetResurrectLevelOverride(struct D2InventoryStrc * pInventory);
-struct D2UnitStrc * __stdcall GetUnitAndXAndY(struct D2InventoryStrc * pInventory, int32_t nGridX, int32_t nGridY, int * pnOutX, int * pnOutY, int32_t eInvPage, uint8_t nGridSize);
-BOOL __stdcall GetItemAtBodyLoc(struct D2InventoryStrc * pInventory, struct D2UnitStrc * pUnit, int32_t eBodyLoc);
-struct D2UnitStrc * __stdcall GetItemByGridOffset(struct D2InventoryStrc * pInventory, int32_t nGridOffset);
+struct UNIT * __stdcall GetUnitAndXAndY(struct D2InventoryStrc * pInventory, int32_t nGridX, int32_t nGridY, int * pnOutX, int * pnOutY, int32_t eInvPage, uint8_t nGridSize);
+BOOL __stdcall GetItemAtBodyLoc(struct D2InventoryStrc * pInventory, struct UNIT * pUnit, int32_t eBodyLoc);
+struct UNIT * __stdcall INVENTORYGetBodyItemByLocation(struct D2InventoryStrc * pInventory, int32_t nGridOffset);
 // @wasnamed NullSub - one name on two different functions.
 // @evidence Bare RET, 2 parameters. 0063bd00 is a bare RET with 1 parameter.
 void __stdcall Unknown5(struct D2InventoryStrc * pInventory, uint32_t nBodyLoc);
-struct D2UnitStrc * __stdcall GetEquipedWeapon(struct D2InventoryStrc * pInventory);
-struct D2UnitStrc * __stdcall GetPrimaryWeapon(struct D2InventoryStrc * pInventory);
-// Searches all equipped body slots (11 slots, stride 4) for an item matching nItemType. For weapon-animation-class items (anim 2, 3, or 0xC), type 6 returns the non-primary weapon and type 5 returns the primary weapon. For other items, matches via GetItemsTxtComponent against nItemType. Returns the first matching D2UnitStrc* or NULL. Used to locate worn items by visual/functional category (e.g. right-arm vs left-arm weapon).
-struct D2UnitStrc * __stdcall FindWornItemByType(struct D2InventoryStrc * pInventory, uint32_t nItemType);
-uint32_t __stdcall IsItemLocationValid(struct D2InventoryStrc * pInventory, struct D2UnitStrc * pItem);
-int32_t __stdcall GetItemXPosition(struct D2InventoryStrc * pInventory, struct D2UnitStrc * pUnit);
-void __stdcall SetCursorItem(struct D2InventoryStrc * pInventory, struct D2UnitStrc * pItem);
+struct UNIT * __stdcall GetEquipedWeapon(struct D2InventoryStrc * pInventory);
+struct UNIT * __stdcall GetPrimaryWeapon(struct D2InventoryStrc * pInventory);
+// Searches all equipped body slots (11 slots, stride 4) for an item matching nItemType. For weapon-animation-class items (anim 2, 3, or 0xC), type 6 returns the non-primary weapon and type 5 returns the primary weapon. For other items, matches via GetItemsTxtComponent against nItemType. Returns the first matching UNIT* or NULL. Used to locate worn items by visual/functional category (e.g. right-arm vs left-arm weapon).
+struct UNIT * __stdcall FindWornItemByType(struct D2InventoryStrc * pInventory, uint32_t nItemType);
+uint32_t __stdcall IsItemLocationValid(struct D2InventoryStrc * pInventory, struct UNIT * pItem);
+int32_t __stdcall GetItemXPosition(struct D2InventoryStrc * pInventory, struct UNIT * pUnit);
+void __stdcall SetCursorItem(struct D2InventoryStrc * pInventory, struct UNIT * pItem);
 // @blizzard INVENTORYGetHandItem
-struct D2UnitStrc * __stdcall INVENTORYGetHandItem(struct D2InventoryStrc * pInventory);
-// Searches the stash inventory page for the first item that is socketable with pUnit1 (the socketing reagent) and has remaining stack capacity (quantity &lt; maxStack). If pUnit2 is non-null, scanning starts after pUnit2 in the page-linked list (used to resume past a previously checked item). Returns the matching D2UnitStrc* or null if none found.
-struct D2UnitStrc * __stdcall FindBackpackItemForStack(struct D2InventoryStrc * pInventory, struct D2UnitStrc * pUnit1, struct D2UnitStrc * pUnit2);
-// Scans the main inventory grid of pInventory for the first item that is socketable (per IsItemSocketable) relative to pUnit1, is not fully stacked, and — if pUnit2 is non-null — appears after pUnit2 in the item list. Returns the matching D2UnitStrc* or NULL.
-struct D2UnitStrc * __stdcall FindEquippedItemForStack(struct D2InventoryStrc * pInventory, struct D2UnitStrc * pUnit1, struct D2UnitStrc * pUnit2);
-// Searches the player inventory grid for a tome (ITEMTYPE_Book) that matches pScrollItem's magic suffix and is not yet full (quantity < max stack). Iterates the stash grid's item linked list starting from pStartAfterItem (or from the beginning if NULL). Returns the first matching non-full tome, or NULL if none found. Used when auto-stacking a scroll pickup into an existing tome.
-struct D2UnitStrc * __stdcall FindMatchingScrollBook(struct D2InventoryStrc * pInventory, struct D2UnitStrc * pScrollItem, struct D2UnitStrc * pStartAfterItem);
+struct UNIT * __stdcall INVENTORYGetHandItem(struct D2InventoryStrc * pInventory);
+// Searches the stash inventory page for the first item that is socketable with pUnit1 (the socketing reagent) and has remaining stack capacity (quantity &lt; maxStack). If pUnit2 is non-null, scanning starts after pUnit2 in the page-linked list (used to resume past a previously checked item). Returns the matching UNIT* or null if none found.
+struct UNIT * __stdcall FindBackpackItemForStack(struct D2InventoryStrc * pInventory, struct UNIT * pUnit1, struct UNIT * pUnit2);
+// Scans the main inventory grid of pInventory for the first item that is socketable (per IsItemSocketable) relative to pUnit1, is not fully stacked, and — if pUnit2 is non-null — appears after pUnit2 in the item list. Returns the matching UNIT* or NULL.
+struct UNIT * __stdcall FindEquippedItemForStack(struct D2InventoryStrc * pInventory, struct UNIT * pUnit1, struct UNIT * pUnit2);
+// Searches the player inventory grid for a tome (ITEMTYPE_BOOK) that matches pScrollItem's magic suffix and is not yet full (quantity < max stack). Iterates the stash grid's item linked list starting from pStartAfterItem (or from the beginning if NULL). Returns the first matching non-full tome, or NULL if none found. Used when auto-stacking a scroll pickup into an existing tome.
+struct UNIT * __stdcall FindMatchingScrollBook(struct D2InventoryStrc * pInventory, struct UNIT * pScrollItem, struct UNIT * pStartAfterItem);
 // @sourcefile .\INVENTORY\Inventory.cpp
-BOOL __stdcall CanPlaceItemInBelt(struct D2InventoryStrc * pInventory, struct D2UnitStrc * pUnit, uint32_t nBeltSlot);
+BOOL __stdcall CanPlaceItemInBelt(struct D2InventoryStrc * pInventory, struct UNIT * pUnit, uint32_t nBeltSlot);
 void __stdcall OnBeltChanged(struct D2InventoryStrc * pInventory, uint32_t dwUnused);
 // Finds the best belt slot index for pUnit (a potion item) and writes it to *pnOutSlotIndex. Prefers a column already containing the same potion type (stacking behaviour), falling back to any empty slot if the item's txt entry has bAutoBelt set. Only considers 1x1 beltable items; slot count is capped by the equipped belt's nBoxes. Does nothing if no valid slot is found.
 // @sourcefile .\INVENTORY\Inventory.cpp
-BOOL __stdcall FindBeltSlotForPotion(struct D2InventoryStrc * pInventory, struct D2UnitStrc * pUnit, int * pnOutSlotIndex);
-int __stdcall PlacePotionInBelt(struct D2InventoryStrc * pInventory, struct D2UnitStrc * pUnit);
-struct D2UnitStrc * __stdcall GetItemInBeltSlot(struct D2InventoryStrc * pInventory, uint32_t nBeltSlot);
+BOOL __stdcall FindBeltSlotForPotion(struct D2InventoryStrc * pInventory, struct UNIT * pUnit, int * pnOutSlotIndex);
+int __stdcall PlacePotionInBelt(struct D2InventoryStrc * pInventory, struct UNIT * pUnit);
+struct UNIT * __stdcall GetItemInBeltSlot(struct D2InventoryStrc * pInventory, uint32_t nBeltSlot);
 // @sourcefile .\INVENTORY\Inventory.cpp
-BOOL __stdcall CheckBeltSlotAndGetItem(struct D2InventoryStrc * pInventory, struct D2UnitStrc * pItemUnit, uint32_t nBeltSlot, struct D2UnitStrc * * ppOutItem);
+BOOL __stdcall CheckBeltSlotAndGetItem(struct D2InventoryStrc * pInventory, struct UNIT * pItemUnit, uint32_t nBeltSlot, struct UNIT * * ppOutItem);
 // Returns true if a non-broken, non-disabled shield is equipped in either the primary (grid cell 4) or secondary (grid cell 5) weapon slot of the inventory. If ppUnit is non-null, writes the found shield unit pointer to *ppUnit. Returns false and leaves *ppUnit null if no shield is equipped.
-BOOL __stdcall GetEquippedShield(struct D2InventoryStrc * pInventory, struct D2UnitStrc * * ppUnit);
-// Returns the currently equipped weapon from the primary (body-loc 4) or secondary (body-loc 5) weapon slot. Checks each slot via ReinitializeInventoryGrid grid-cell [4]/[5], verifies the item is not broken/disabled and is of type ITEMTYPE_Weapon, writes it to *ppUnit and its body-loc index to *eBodyLoc. Sets *bResult=1 if the returned item matches the active weapon hand. Returns 0 if no valid weapon is equipped.
-BOOL __stdcall GetEquippedWeaponInfo(struct D2InventoryStrc * pInventory, struct D2UnitStrc * * ppUnit, int32_t * eBodyLoc, BOOL * bResult);
-uint32_t __stdcall CanMoveEquippedToPage(struct D2InventoryStrc * pInventory, struct D2UnitStrc * pPlayer, uint32_t nBodyLoc, int32_t ePage);
+BOOL __stdcall GetEquippedShield(struct D2InventoryStrc * pInventory, struct UNIT * * ppUnit);
+// Returns the currently equipped weapon from the primary (body-loc 4) or secondary (body-loc 5) weapon slot. Checks each slot via ReinitializeInventoryGrid grid-cell [4]/[5], verifies the item is not broken/disabled and is of type ITEMTYPE_WEAPON_TYPE, writes it to *ppUnit and its body-loc index to *eBodyLoc. Sets *bResult=1 if the returned item matches the active weapon hand. Returns 0 if no valid weapon is equipped.
+BOOL __stdcall GetEquippedWeaponInfo(struct D2InventoryStrc * pInventory, struct UNIT * * ppUnit, int32_t * eBodyLoc, BOOL * bResult);
+uint32_t __stdcall CanMoveEquippedToPage(struct D2InventoryStrc * pInventory, struct UNIT * pPlayer, uint32_t nBodyLoc, int32_t ePage);
 void __stdcall RemoveAllItems(struct D2InventoryStrc * pInventory);
 struct D2InventoryToBeUpdatedStrc * __stdcall GetUpdates(struct D2InventoryStrc * pInventory);
 // @sourcefile .\INVENTORY\Inventory.cpp
 void __stdcall FreeUpdatesFromInventory(struct D2InventoryStrc * pInventory);
 // @sourcefile .\INVENTORY\Inventory.cpp
-void __stdcall UpsertToUpdateList(struct D2InventoryStrc * pInventory, struct D2UnitStrc * pItem);
+void __stdcall UpsertToUpdateList(struct D2InventoryStrc * pInventory, struct UNIT * pItem);
 struct D2InventoryToBeUpdatedStrc * __stdcall GetNextUpdate(struct D2InventoryToBeUpdatedStrc * pUpdate);
 uint32_t __stdcall GetUpdatesUUid(struct D2InventoryToBeUpdatedStrc * pInventoryToBeUpdated);
 int32_t __stdcall ItemItemsInItem(struct D2InventoryStrc * pInventory);
 // Walks the inventory item list and returns the first item matching nItemType (via IsOfType). If pAfterItem is non-null, skips items until that item is found, then continues searching from the next grid. Validates inventory magic signature before iterating. Returns NULL if the inventory is invalid, the type is not found, or iteration detects a corrupt chain.
-struct D2UnitStrc * __stdcall FindItemByType(struct D2InventoryStrc * pInventory, int nItemType, struct D2UnitStrc * pAfterItem);
-void __stdcall UpdatePrimaryWeapon(struct D2InventoryStrc * pInventory, struct D2UnitStrc * pUnit);
-void __stdcall SwapPrimaryWeaponOnRemoval(struct D2InventoryStrc * pInventory, struct D2UnitStrc * pUnit);
+struct UNIT * __stdcall FindItemByType(struct D2InventoryStrc * pInventory, int nItemType, struct UNIT * pAfterItem);
+void __stdcall UpdatePrimaryWeapon(struct D2InventoryStrc * pInventory, struct UNIT * pUnit);
+void __stdcall SwapPrimaryWeaponOnRemoval(struct D2InventoryStrc * pInventory, struct UNIT * pUnit);
 // Determines the equipped-weapon handedness for a unit. Returns -1 (no weapon), 1 (dual-wield / Barbarian dual-handed), or 2 (two-handed weapon). Reads the left-arm (slot 5) and right-arm (slot 4) body-location cells from the equipment grid, checks IsTwoHanded and BARBARIAN_CheckItemData for each combination.
-int __stdcall GetWeaponHandedness(struct D2UnitStrc * pUnit, struct D2InventoryStrc * pInventory);
+int __stdcall GetWeaponHandedness(struct UNIT * pUnit, struct D2InventoryStrc * pInventory);
 void __stdcall SetOwnerGUID(struct D2InventoryStrc * pInventory, int32_t nUnitGUID);
 int32_t __stdcall GetOwnerGUID(struct D2InventoryStrc * pInventory);
 // @sourcefile .\INVENTORY\Inventory.cpp
 // Appends a D2CorpseStrc {eUnitType, nUnitGUID, dwFlags, pNext} to pInventory->pCorpse/pCorpseLast and counts non-player corpses. The first arg carries the 0x1020304 inventory signature.
-void __stdcall AddCorpse(struct D2InventoryStrc * pInventory, int32_t nUnitGUID, uint32_t dwFlags, eD2UnitType eUnitType);
+void __stdcall AddCorpse(struct D2InventoryStrc * pInventory, int32_t nUnitGUID, uint32_t dwFlags, UNIT_TYPE eUnitType);
 // Removes a corpse entry from pInventory's pCorpse linked list, matched by nGUID and eUnitType. Unlinks it from the list (updating pCorpseLast when needed), decrements nCorpseCount if the entry is not a player corpse, then frees its memory. Returns 1 on successful removal, 0 if not found or inventory is invalid.
 // @sourcefile .\INVENTORY\Inventory.cpp
 BOOL __stdcall RemoveCorpse(struct D2InventoryStrc * pInventory, int32_t nGUID, int32_t eUnitType);
@@ -4763,220 +4764,220 @@ uint32_t __stdcall GetCorpseCount(struct D2InventoryStrc * pInventory);
 struct D2CorpseStrc * __stdcall GetNextCorpse(struct D2CorpseStrc * pCorpse);
 int32_t __stdcall RoomCorpseGetGUID(struct D2CorpseStrc * pCorpse);
 int32_t __stdcall CorpseGetMercClassId(struct D2CorpseStrc * pCorpse);
-eD2UnitType __stdcall CorpseGetData(struct D2CorpseStrc * pRoom);
+UNIT_TYPE __stdcall CorpseGetData(struct D2CorpseStrc * pRoom);
 // Returns the equip action code for placing pItem into body slot nBodyLoc on pUnit. First validates body location fit and equipment requirements. For arm slots (R_ARM/L_ARM and their swap pairs), retrieves both the current and paired slot items and delegates to sGetEquipSwapAction. For other slots, returns 1 (replace) if the slot is occupied or 1 if placing a new item; returns 3 (move to stash) if clearing an occupied slot. Returns 0 on null unit/inventory or failed fit/req check.
-int32_t __stdcall GetEquipActionForBodySlot(struct D2UnitStrc * pUnit, eD2BodyLocDWORD nBodyLoc, struct D2UnitStrc * pItem, int bSkipRequirementsCheck);
-struct D2UnitStrc * __stdcall GetNextItem(struct D2UnitStrc * pUnit);
+int32_t __stdcall GetEquipActionForBodySlot(struct UNIT * pUnit, eD2BodyLocDWORD nBodyLoc, struct UNIT * pItem, int bSkipRequirementsCheck);
+struct UNIT * __stdcall GetNextItem(struct UNIT * pUnit);
 // Returns the item unit if pUnit is of type ITEM (unitType == 4), otherwise returns null.
-struct D2UnitStrc * __stdcall GetCarriedItem(struct D2UnitStrc * pUnit);
-int32_t __stdcall ItemGetGUID(struct D2UnitStrc * pUnit);
+struct UNIT * __stdcall GetCarriedItem(struct UNIT * pUnit);
+int32_t __stdcall ItemGetGUID(struct UNIT * pUnit);
 // Returns a full 32-bit value: every return path writes all of EAX (MOV EAX,imm32 / XOR EAX,EAX / MOVZX EAX,<narrow>).
-int32_t __stdcall ItemGetItemDataD2InventoryGridType(struct D2UnitStrc * pUnit);
+int32_t __stdcall ItemGetItemDataD2InventoryGridType(struct UNIT * pUnit);
 BOOL __stdcall FreeRecursiveInventorysWithChilds(struct D2InventoryStrc * pInventory);
 // Determines whether two units can complete a merc-item trade by making temporary inventory copies. Allocates two scratch inventories from pMemory, copies each unit's inventory into them, then calls INVENTORY_CanTransferMercItems in both directions to find which unit is the buyer. Sets *pbMercIsBuyer accordingly (false = pUnit2 buys, true = pUnit buys). Frees both scratch inventories before returning. Returns 1 if a valid transfer direction was found, 0 otherwise.
 // @sourcefile .\INVENTORY\Inventory.cpp
-BOOL __stdcall CanItemsBeTraded(struct D2PoolManagerStrc * pMemory, struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, BOOL * pnFailedSide);
-void __stdcall GetCurrentItemOnBodyLocation(struct D2UnitStrc * pUnit, struct D2InventoryStrc * pInventory, struct D2UnitStrc * * ppUnit, uint32_t bodyLoc);
+BOOL __stdcall CanItemsBeTraded(struct D2PoolManagerStrc * pMemory, struct UNIT * pUnit, struct UNIT * pUnit2, BOOL * pnFailedSide);
+void __stdcall GetCurrentItemOnBodyLocation(struct UNIT * pUnit, struct D2InventoryStrc * pInventory, struct UNIT * * ppUnit, uint32_t bodyLoc);
 // Walks pUnit's inventory and builds the visual appearance arrays (pArray1=component gfx indices, pArray2=colors) from equipped items. Handles head/arms (circlet check) and torso (body-component transform loop). Used to snapshot a character's look for encoding into a packet or save record.
-void __stdcall SaveCharAppearance(struct D2UnitStrc * pUnit, char * pArray1, char * pArray2);
+void __stdcall SaveCharAppearance(struct UNIT * pUnit, char * pArray1, char * pArray2);
 } // namespace D2Common::INVENTORY::Inventory
 namespace D2Common::ITEMS::ItemMods {
 // Searches an item unit's stat lists (flag 0x40) for a charged-skill stat matching nSkillId (skill ID) and nSkillLevel (charge slot). Recurses into socketed/carried items via inventory. On match, writes current charge count (low byte) to *pnCharges and the stat list pointer to *ppStatList. Returns 1 if found, 0 otherwise.
-int __stdcall FindChargedSkill(struct D2UnitStrc * pUnit, int32_t nSkillId, int32_t nSkillLevel, int32_t * pnCharges, struct D2StatListExStrc * * ppStatList);
-// Sets the current charge count of a charged skill on an item. Searches stat lists (flag 0x40) for UNITSTAT_item_charged_skill keyed by nSkillId+nChargeSlot. Clamps nNewChargeCount to [0, maxCharges], packs as (maxCharges*0x100 | newCharges), and writes back via SetStatValueInBaseArraySafe. Recurses into socketed/carried items if not found on the item directly.
-BOOL __stdcall SetChargedSkillCharges(struct D2UnitStrc * pUnit, int32_t nSkillId, uint32_t nChargeSlot, uint32_t nNewChargeCount);
+int __stdcall FindChargedSkill(struct UNIT * pUnit, int32_t nSkillId, int32_t nSkillLevel, int32_t * pnCharges, struct D2StatListExStrc * * ppStatList);
+// Sets the current charge count of a charged skill on an item. Searches stat lists (flag 0x40) for STATS_ITEM_CHARGED_SKILL keyed by nSkillId+nChargeSlot. Clamps nNewChargeCount to [0, maxCharges], packs as (maxCharges*0x100 | newCharges), and writes back via SetStatValueInBaseArraySafe. Recurses into socketed/carried items if not found on the item directly.
+BOOL __stdcall SetChargedSkillCharges(struct UNIT * pUnit, int32_t nSkillId, uint32_t nChargeSlot, uint32_t nNewChargeCount);
 int32_t __stdcall GetByTimeAdjustment(int nPackedByTime, uint32_t nPeriodOfDay, int32_t nTimeOfDay, uint32_t * pnTimePeriod, int * pnMinValue, int * pnMaxValue);
-void __stdcall ApplyEtherealBonus(struct D2UnitStrc * pUnit);
+void __stdcall ApplyEtherealBonus(struct UNIT * pItem);
 // Returns 1 if the given automod entry (pMagicAffixTxt points to an AutomagicTxt record) can be applied to pUnit. Rejects stackable items, throwables, items without inventory slots, and items whose type matches the automod's exclusion list; passes only if the item type matches at least one inclusion entry.
-BOOL __stdcall CanApplyAutomod(struct D2UnitStrc * pUnit, struct D2MagicAffixTxt * pMagicAffixTxt);
+BOOL __stdcall CanApplyAutomod(struct UNIT * pUnit, struct D2MagicAffixTxt * pMagicAffixTxt);
 // Returns 1 if the given affix (pRareAffixTxt points to affix txt record) may be applied to pUnit, 0 if blocked. Checks: classic-only affixes rejected on stackable/throwable items, expansion-only affixes rejected in classic mode, up to 4 exclusion item types (any match = fail), up to 7 inclusion types (must match at least one). Does not check group exclusion despite the name suggesting it.
-BOOL __stdcall CanApplyAffix(struct D2UnitStrc * pUnit, struct D2RareAffixTxt * pRareAffixTxt);
+BOOL __stdcall CanApplyAffix(struct UNIT * pUnit, struct D2RareAffixTxt * pRareAffixTxt);
 // Checks whether an item matches the repair eligibility described by szRepairModes byte flags. Tests melee weapons (excl. staves/bows/crossbows/scepters/wands) against flag [1], body armor (excl. shields/boots/gloves/belts) against flag [0], then falls through a table of 9 specific item types (Shield, Scepter, Wand, Staff, Bow, Crossbow, Boots, Gloves, Belt) each paired with an individual mode flag. Returns 1 on match, 0 otherwise.
-uint32_t __stdcall MatchesRepairType(struct D2UnitStrc * pUnit, char * szRepairModes);
-void __stdcall RollGemRuneType(struct D2UnitStrc * pUnit);
+uint32_t __stdcall MatchesRepairType(struct UNIT * pUnit, char * szRepairModes);
+void __stdcall RollGemRuneType(struct UNIT * pUnit);
 // Already-documented (existing description is accurate and detailed — expansion property pipeline iterating up to 7 func slots from D2PropertiesTxt).
-void __stdcall ApplyPropertyToUnitStatsExpansion(uint32_t nType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, void * pUnused, uint32_t dwUnused, uint32_t dwUnused2, struct D2SetsTxtFStrc * pSetsTxtF, int32_t nState, uint32_t dwStatListFlags, struct D2UnitStrc * pContextUnit);
+void __stdcall ApplyPropertyToUnitStatsExpansion(uint32_t nType, struct UNIT * pUnit, struct UNIT * pUnit2, void * pUnused, uint32_t dwUnused, uint32_t dwUnused2, struct D2SetsTxtFStrc * pSetsTxtF, int32_t nState, uint32_t dwStatListFlags, struct UNIT * pContextUnit);
 // Applies socketed-item / affix property modifiers onto a unit's stat list, dispatched by nType (property source: 0/2/5=3 props, 1=2 props from a magic affix via sGetPropertyFromAffix; 3=unique item's 12 sEntry props; 4=set item's sEntry props plus the 10 partial-set bonus entries from sEntryEx keyed by item version). For affix cases it loops over the affix's property list, stopping at a negative fcode, calling sApplyPropertyToUnitStats for each. pUnit is the item being applied; pUnit2 the affected owner unit. No return value.
-void __stdcall ApplyRuneAndGemStats(uint32_t nType, struct D2UnitStrc * pUnit2, struct D2UnitStrc * pUnit, struct D2MagicAffixTxt * pMagicAffixLine, uint32_t nGemModType, uint32_t bClearStat);
-int __stdcall RollRunewordMostlikely(struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, uint32_t dwUnused);
+void __stdcall ApplyRuneAndGemStats(uint32_t nType, struct UNIT * pUnit2, struct UNIT * pUnit, struct D2MagicAffixTxt * pMagicAffixLine, uint32_t nGemModType, uint32_t bClearStat);
+int __stdcall RollRunewordMostlikely(struct UNIT * pUnit, struct UNIT * pUnit2, uint32_t dwUnused);
 // @sourcefile .\ITEMS\ItemMods.cpp
-void __stdcall ApplyRunewordProperties(struct D2UnitStrc * pUnit, struct D2SetsTxtFStrc * pProperty, int32_t bExpansion);
+void __stdcall ApplyRunewordProperties(struct UNIT * pUnit, struct D2SetsTxtFStrc * pProperty, int32_t bExpansion);
 } // namespace D2Common::ITEMS::ItemMods
 namespace D2Common::ITEMS::Items {
-uint32_t __stdcall EvaluateItemFormula(struct D2UnitStrc * pUnit, struct D2UnitStrc * pItem, uint32_t nOffset);
+uint32_t __stdcall EvaluateItemFormula(struct UNIT * pUnit, struct UNIT * pItem, uint32_t nOffset);
 // @sourcefile .\ITEMS\Items.cpp
-void __stdcall CreateDataItem(struct D2PoolManagerStrc * pMemory, struct D2UnitStrc * pUnit);
+void __stdcall CreateDataItem(struct D2PoolManagerStrc * pMemory, struct UNIT * pUnit);
 // @sourcefile .\ITEMS\Items.cpp
-void __stdcall Free(struct D2PoolManagerStrc * pMemory, struct D2UnitStrc * pUnit);
-eD2BodyLoc __stdcall GetBodyLocation(struct D2UnitStrc * pUnit);
-void __stdcall SetBodyLoc(struct D2UnitStrc * pUnit, eD2BodyLoc eBodyLoc);
-struct D2SeedStrc * __stdcall GetItemSeed(struct D2UnitStrc * pUnit);
-void __stdcall ResetItemSeed(struct D2UnitStrc * pUnit);
-uint32_t __stdcall GetModSeed(struct D2UnitStrc * pUnit);
-void __stdcall SetModSeed(struct D2UnitStrc * pUnit, int32_t nModSeed);
+void __stdcall Free(struct D2PoolManagerStrc * pMemory, struct UNIT * pUnit);
+EINVBODYLOC __stdcall GetBodyLocation(struct UNIT * pUnit);
+void __stdcall SetBodyLoc(struct UNIT * pUnit, EINVBODYLOC eBodyLoc);
+struct D2SeedStrc * __stdcall GetItemSeed(struct UNIT * pUnit);
+void __stdcall ResetItemSeed(struct UNIT * pUnit);
+uint32_t __stdcall GetModSeed(struct UNIT * pUnit);
+void __stdcall SetModSeed(struct UNIT * pItem, int32_t nModSeed);
 // Returns nQuality from D2UnitDataItemStrc. Returns 2 (NORMAL) if unit is null, not an item, or has no item data. Thirty-seven bytes reading the unit from [EBP+8] and touching EAX only, so it preserves ECX; CalculateTransactionCost_Impl carries a magic-or-better flag there across this call.
-int __stdcall GetItemQuality(struct D2UnitStrc * pUnit);
-void __stdcall SetItemQuality(struct D2UnitStrc * pUnit, eD2ItemQuality eItemQuality);
-uint16_t __stdcall GetMagicPrefix(struct D2UnitStrc * pUnit, int32_t nIndex);
-void __stdcall SetMagixPrefix(struct D2UnitStrc * pUnit, int16_t wMagicPrefix, int32_t nIndex);
+int __stdcall GetItemQuality(struct UNIT * pUnit);
+void __stdcall SetItemQuality(struct UNIT * pUnit, eD2ItemQuality eItemQuality);
+uint16_t __stdcall GetMagicPrefix(struct UNIT * pUnit, int32_t nIndex);
+void __stdcall SetMagixPrefix(struct UNIT * pUnit, int16_t wMagicPrefix, int32_t nIndex);
 // Returns nAutoMagic (offset 0x36) from D2UnitDataItemStrc. Returns 0 if unit is null, not an item, or has no item data.
-uint16_t __stdcall GetAutoMagic(struct D2UnitStrc * pUnit);
-void __stdcall SetAutoMagic(struct D2UnitStrc * pUnit, int16_t wAutoMagic);
+uint16_t __stdcall GetAutoMagic(struct UNIT * pUnit);
+void __stdcall SetAutoMagic(struct UNIT * pUnit, int16_t wAutoMagic);
 // Returns magic suffix ID at nIndex (offset 0x3E + nIndex*2) from D2UnitDataItemStrc. Returns 0 if unit is null, not an item, or has no item data.
-uint16_t __stdcall GetMagicSuffix(struct D2UnitStrc * pUnit, int nIndex);
-void __stdcall SetMagicSuffix(struct D2UnitStrc * pUnit, int16_t wMagicSuffix, int32_t nIndex);
-uint16_t __stdcall GetRarePrefix(struct D2UnitStrc * pUnit);
-void __stdcall SetRarePrefix(struct D2UnitStrc * pUnit, int16_t wRarePrefix);
-uint16_t __stdcall GetRareSuffix(struct D2UnitStrc * pUnit);
-void __stdcall SetRareSuffix(struct D2UnitStrc * pUnit, int16_t wRareSuffix);
-BOOL __stdcall CheckItemFlag(struct D2UnitStrc * pUnit, eD2ItemFlag neD2ItemFlag, int32_t nLine, char * szText);
-void __stdcall EditItemDataItemFlag(struct D2UnitStrc * pUnit, eD2ItemFlag eItemFlag, BOOL bSet);
-eD2ItemFlag __stdcall GetItemDataD2ItemFlag(struct D2UnitStrc * pUnit);
-uint32_t __stdcall CheckItemDataD2ItemCmd(struct D2UnitStrc * pUnit, eD2ItemCmd eItemCmd);
-void __stdcall EditItemDataD2ItemCmd(struct D2UnitStrc * pUnit, eD2ItemCmd eItemCmd, BOOL bRemove);
-int32_t __stdcall GetItemDataItemLevel(struct D2UnitStrc * pUnit);
-void __stdcall SetItemDataItemLevel(struct D2UnitStrc * pUnit, int32_t nLevel);
-eInventoryPage __stdcall GetContainingInventoryPage(struct D2UnitStrc * pUnit);
-void __stdcall SetItemDataPage(struct D2UnitStrc * pUnit, eInventoryPage ePage);
-void __stdcall SetItemDataExchangePage(struct D2UnitStrc * pUnit, uint8_t eExchangePage);
-uint8_t __stdcall GetItemDataPreviousPage(struct D2UnitStrc * pUnit);
-void __stdcall SetItemDataPreviousPage(struct D2UnitStrc * pUnit, uint8_t ePreviousPage);
-char * __stdcall GetItemDataPlayerName(struct D2UnitStrc * pUnit);
-void __stdcall SetPlayerName(struct D2UnitStrc * pItem, char * szName);
-uint8_t __stdcall GetItemDataEarLevel(struct D2UnitStrc * pUnit);
-void __stdcall SetItemDataEarLevel(struct D2UnitStrc * pUnit, uint8_t nEarLevel);
-uint8_t __stdcall GetItemDataVariant(struct D2UnitStrc * pUnit);
-void __stdcall SetItemDataVariant(struct D2UnitStrc * pUnit, BYTE bVariant);
+uint16_t __stdcall GetMagicSuffix(struct UNIT * pUnit, int nIndex);
+void __stdcall SetMagicSuffix(struct UNIT * pUnit, int16_t wMagicSuffix, int32_t nIndex);
+uint16_t __stdcall GetRarePrefix(struct UNIT * pUnit);
+void __stdcall SetRarePrefix(struct UNIT * pUnit, int16_t wRarePrefix);
+uint16_t __stdcall GetRareSuffix(struct UNIT * pUnit);
+void __stdcall SetRareSuffix(struct UNIT * pUnit, int16_t wRareSuffix);
+BOOL __stdcall CheckItemFlag(struct UNIT * pUnit, eD2ItemFlag neD2ItemFlag, int32_t nLine, char * szText);
+void __stdcall EditItemDataItemFlag(struct UNIT * pUnit, eD2ItemFlag eItemFlag, BOOL bSet);
+eD2ItemFlag __stdcall GetItemDataD2ItemFlag(struct UNIT * pUnit);
+uint32_t __stdcall ITEMSDataTestCmdFlags(struct UNIT * pUnit, eD2ItemCmd eItemCmd);
+void __stdcall EditItemDataD2ItemCmd(struct UNIT * pUnit, eD2ItemCmd eItemCmd, BOOL bRemove);
+int32_t __stdcall GetItemDataItemLevel(struct UNIT * pUnit);
+void __stdcall SetItemDataItemLevel(struct UNIT * pUnit, int32_t nLevel);
+eInventoryPage __stdcall GetContainingInventoryPage(struct UNIT * pUnit);
+void __stdcall SetItemDataPage(struct UNIT * pUnit, eInventoryPage ePage);
+void __stdcall SetItemDataExchangePage(struct UNIT * pUnit, uint8_t eExchangePage);
+uint8_t __stdcall GetItemDataPreviousPage(struct UNIT * pUnit);
+void __stdcall SetItemDataPreviousPage(struct UNIT * pUnit, uint8_t ePreviousPage);
+char * __stdcall GetItemDataPlayerName(struct UNIT * pUnit);
+void __stdcall SetPlayerName(struct UNIT * pItem, char * szName);
+uint8_t __stdcall GetItemDataEarLevel(struct UNIT * pUnit);
+void __stdcall SetItemDataEarLevel(struct UNIT * pUnit, uint8_t nEarLevel);
+uint8_t __stdcall GetItemDataVariant(struct UNIT * pUnit);
+void __stdcall SetItemDataVariant(struct UNIT * pUnit, BYTE bVariant);
 int32_t __stdcall IsQuiver(int32_t nItemType);
-uint32_t __stdcall GetItemsTxtCode(struct D2UnitStrc * pUnit);
-int32_t __stdcall GetItemsTxtAlternateGfxIfExists(struct D2UnitStrc * pUnit);
-uint8_t __stdcall GetItemsTxtComponent(struct D2UnitStrc * pUnit);
-void __stdcall GetItemsTxtWidthAndHeight(struct D2UnitStrc * pUnit, char * pWidth, char * pHeight, char * szSourceFile, int32_t dwUnused2);
+uint32_t __stdcall GetItemsTxtCode(struct UNIT * pItem);
+int32_t __stdcall GetItemsTxtAlternateGfxIfExists(struct UNIT * pItem);
+uint8_t __stdcall GetItemsTxtComponent(struct UNIT * pItem);
+void __stdcall GetItemsTxtWidthAndHeight(struct UNIT * pUnit, char * pWidth, char * pHeight, char * szSourceFile, int32_t dwUnused2);
 eD2ItemTypes __stdcall GetType(uint32_t nItemClassId);
-uint8_t __stdcall GetItemsTxtLevel(struct D2UnitStrc * pUnit);
-uint32_t __stdcall CheckFlag(eD2ItemFlag neD2ItemFlag, eD2ItemFlag eD2ItemFlag2);
+uint8_t __stdcall GetItemsTxtLevel(struct UNIT * pItem);
+uint32_t __stdcall ITEMSTestFlags(eD2ItemFlag neD2ItemFlag, eD2ItemFlag eD2ItemFlag2);
 void __stdcall SetServerSideFlag(uint32_t * bFlagsByte, uint32_t nFlagMask, int32_t bSet);
 BOOL __stdcall ItemTypesCheckIfTypeIsThrowable(int32_t nItemType);
-uint32_t __stdcall GetItemsTxtMissileType(struct D2UnitStrc * pUnit);
+uint32_t __stdcall GetItemsTxtMissileType(struct UNIT * pUnit);
 // Returns a full 32-bit value: every return path writes all of EAX (MOV EAX,imm32 / XOR EAX,EAX / MOVZX EAX,<narrow>).
-BOOL __stdcall IsTwoHanded(struct D2UnitStrc * pUnit);
+BOOL __stdcall IsTwoHanded(struct UNIT * pUnit);
 // Returns bStackable from D2ItemsTxt for the given item unit. Halts if ItemsTxt lookup fails.
-BOOL __stdcall IsStackable(struct D2UnitStrc * pUnit);
-BOOL __stdcall InventoryCheckIfItemCanBeAutoBelted(struct D2InventoryStrc * pInventory, struct D2UnitStrc * pUnit);
+BOOL __stdcall IsStackable(struct UNIT * pUnit);
+BOOL __stdcall InventoryCheckIfItemCanBeAutoBelted(struct D2InventoryStrc * pInventory, struct UNIT * pItem);
 // Returns a full 32-bit value: every return path writes all of EAX (MOV EAX,imm32 / XOR EAX,EAX / MOVZX EAX,<narrow>).
-int32_t __stdcall IsUseable(struct D2UnitStrc * pUnit);
-int32_t __stdcall IsUnique(struct D2UnitStrc * pUnit);
-int32_t __stdcall IsQuestItem(struct D2UnitStrc * pUnit);
+int32_t __stdcall IsUseable(struct UNIT * pUnit);
+int32_t __stdcall IsUnique(struct UNIT * pItem);
+int32_t __stdcall IsQuestItem(struct UNIT * pItem);
 // Returns max stack size (base from ItemsTxt + stat bonus), capped at 511. Halts if unit is null or not an item.
-int __stdcall GetMaxStack(struct D2UnitStrc * pUnit);
-int32_t __stdcall GetItemsTxtSpawnStack(struct D2UnitStrc * pUnit);
-int32_t __stdcall GetItemsTxtMinStack(struct D2UnitStrc * pUnit);
-uint8_t __stdcall GetItemsTxtQntWarning(struct D2UnitStrc * pUnit);
-int16_t __stdcall GetItemsTxtStrBonus(struct D2UnitStrc * pUnit);
-int16_t __stdcall GetItemsTxtDexBonus(struct D2UnitStrc * pUnit);
+int __stdcall GetMaxStack(struct UNIT * pItem);
+int32_t __stdcall GetItemsTxtSpawnStack(struct UNIT * pItem);
+int32_t __stdcall GetItemsTxtMinStack(struct UNIT * pItem);
+uint8_t __stdcall GetItemsTxtQntWarning(struct UNIT * pItem);
+int16_t __stdcall GetItemsTxtStrBonus(struct UNIT * pUnit);
+int16_t __stdcall GetItemsTxtDexBonus(struct UNIT * pUnit);
 // Returns a full 32-bit value: every return path writes all of EAX (MOV EAX,imm32 / XOR EAX,EAX / MOVZX EAX,<narrow>).
-int32_t __stdcall GetItemsTxtHasInv(struct D2UnitStrc * pUnit);
-uint32_t __stdcall CheckIfItemHasDurability(struct D2UnitStrc * pUnit);
-uint8_t __stdcall GetSocketsCount(struct D2UnitStrc * pUnit);
+int32_t __stdcall GetItemsTxtHasInv(struct UNIT * pUnit);
+uint32_t __stdcall CheckIfItemHasDurability(struct UNIT * pUnit);
+uint8_t __stdcall GetSocketsCount(struct UNIT * pItem);
 // Returns the full 32-bit gem/rune apply type: 00629a79 tail-calls 00629a00 and returns its EAX unchanged. Typed bool, the decompiler split EAX into a byte plus a phantom upper-24-bit local, and callers composed the index from an unassigned value.
-uint32_t __stdcall GetItemsTxtGemApplyType(struct D2UnitStrc * pUnit);
+uint32_t __stdcall GetItemsTxtGemApplyType(struct UNIT * pItem);
 uint32_t __stdcall ItemTypesCheckEquivalence(uint32_t nItemClassId, eD2ItemTypes eItemType);
 uint32_t __stdcall CheckItemTypeEquivalence(eD2ItemTypes eItemType1, eD2ItemTypes eItemType2);
 // @blizzard ITEMSIsA
-uint32_t __stdcall ITEMSIsA(struct D2UnitStrc * pUnit, eD2ItemTypes eItemType);
+uint32_t __stdcall ITEMSIsA(struct UNIT * pUnit, eD2ItemTypes eItemType);
 uint32_t __stdcall GetBitFieldAnd0x01(uint32_t nItemClassId);
 uint32_t __stdcall GetBitFieldAnd0x02(uint32_t nItemClassId);
 // Returns dwFileIndex (offset 0x28) from D2UnitDataItemStrc. Halts if unit is null, not an item, or has no item data.
-int __stdcall GetItemDataFileIndex(struct D2UnitStrc * pUnit);
-void __stdcall SetItemDataFileIndex(struct D2UnitStrc * pUnit, DWORD dwFileIndex);
-void __stdcall SetItemDataPlayerGUID(struct D2UnitStrc * pUnit, int32_t nPlayerGUID);
-int32_t __stdcall GetItemDataPlayerGUID(struct D2UnitStrc * pUnit);
-uint16_t __stdcall GetWeaponAnimClass(struct D2UnitStrc * pUnit);
+int __stdcall GetItemDataFileIndex(struct UNIT * pItem);
+void __stdcall SetItemDataFileIndex(struct UNIT * pItem, DWORD dwFileIndex);
+void __stdcall SetItemDataPlayerGUID(struct UNIT * pItem, int32_t nPlayerGUID);
+int32_t __stdcall GetItemDataPlayerGUID(struct UNIT * pItem);
+uint16_t __stdcall GetWeaponAnimClass(struct UNIT * pUnit);
 // Returns a full 32-bit value: every return path writes all of EAX (MOV EAX,imm32 / XOR EAX,EAX / MOVZX EAX,<narrow>).
-int32_t __stdcall CheckItemsTxtTransmogrify(struct D2UnitStrc * pUnit);
+int32_t __stdcall CheckItemsTxtTransmogrify(struct UNIT * pItem);
 // Returns 1 when the unit is an item whose quality is Magic or better (quality in [4,9]), 0 otherwise.
 // Returns a FULL 32-bit value: the only two paths are MOV EAX,0x1 at 0062a113 and XOR EAX,EAX at 0062a11c.
-int32_t __stdcall CheckItemDataItemQualityIsMagicOrBetter(struct D2UnitStrc * pUnit);
-BOOL __stdcall CheckItemDataD2ItemFlagMonster(struct D2UnitStrc * pUnit);
-int32_t __stdcall BarbarianCheckItemDataB1or2HandedIsTrue(struct D2UnitStrc * pUnit, struct D2UnitStrc * pItem);
-BOOL __stdcall CheckItemQuantity(struct D2UnitStrc * pUnit);
-BOOL __stdcall Unknown1(struct D2UnitStrc * pUnit, struct D2UnitStrc * pItem);
+int32_t __stdcall CheckItemDataItemQualityIsMagicOrBetter(struct UNIT * pUnit);
+BOOL __stdcall CheckItemDataD2ItemFlagMonster(struct UNIT * pUnit);
+int32_t __stdcall BarbarianCheckItemDataB1or2HandedIsTrue(struct UNIT * pPlayer, struct UNIT * pItem);
+BOOL __stdcall CheckItemQuantity(struct UNIT * pUnit);
+BOOL __stdcall Unknown1(struct UNIT * pUnit, struct UNIT * pItem);
 // Returns a bitmask of which set-item slots (by setIndex) the player has equipped from the same set as pItem. Iterates all equipped/body-loc items; for each set-quality, non-disabled, non-broken item from the same set, sets bit (1 &lt;&lt; setIndex). Returns 0 if pItem is not a set item or unit has no inventory.
 // @sourcefile .\ITEMS\Items.cpp
-uint32_t __stdcall GetEquippedSetItemsMask(struct D2UnitStrc * pUnit, struct D2UnitStrc * pItem, int32_t bIncludeItem);
-struct D2SetItemsTxt * __stdcall GetSetItemsLine(struct D2UnitStrc * pUnit);
-BOOL __stdcall CheckIfItemIsNotBrokenAndNotDisabled(struct D2UnitStrc * pUnit);
-// Counts unidentified items in a player's inventory and equipped slots. Iterates all inventory slots; counts carried items on INVENTORY_GRID_TYPE_INVENTORY pages (INVPAGE_INVENTORY or INVPAGE_CUBE) and body-loc slots whose ITEMFLAG_IDENTIFIED is not set. Returns the count.
-int32_t __stdcall PlayerGetUnidentifiedItemsCount(struct D2UnitStrc * pUnit);
-int32_t __stdcall GetBonusLifeBasedOnClass(struct D2UnitStrc * pPlayer, int32_t nValue);
-int32_t __stdcall GetBonusManaBasedOnClass(struct D2UnitStrc * pPlayer, int32_t nValue);
-uint16_t __stdcall GetItemDataItemVersion(struct D2UnitStrc * pUnit);
-void __stdcall SetItemDataItemVersion(struct D2UnitStrc * pUnit, int16_t wItemVersion);
-// Calculates frames-per-attack for a weapon held by pUnit. Builds the COF path from unit/inventory state, looks up frame count and animation speed via ANIMDATA, then computes (frames&lt;&lt;8) / (((IAS+baseAttackRate+100)*animSpeed)/100). Halts with internal error if item is not a weapon or COF data is missing.
-int __stdcall CalcWeaponAttackSpeed(struct D2UnitStrc * pUnit, struct D2UnitStrc * pItem);
+uint32_t __stdcall GetEquippedSetItemsMask(struct UNIT * pUnit, struct UNIT * pItem, int32_t bIncludeItem);
+struct D2SetItemsTxt * __stdcall GetSetItemsLine(struct UNIT * pUnit);
+BOOL __stdcall CheckIfItemIsNotBrokenAndNotDisabled(struct UNIT * pUnit);
+// Counts unidentified items in a player's inventory and equipped slots. Iterates all inventory slots; counts carried items on INVENTORY_GRID_TYPE_INVENTORY pages (INVPAGE_INVENTORY or INVPAGE_CUBE) and body-loc slots whose ITEM_FLAG_IDENTIFIED is not set. Returns the count.
+int32_t __stdcall PlayerGetUnidentifiedItemsCount(struct UNIT * pUnit);
+int32_t __stdcall GetBonusLifeBasedOnClass(struct UNIT * pPlayer, int32_t nValue);
+int32_t __stdcall GetBonusManaBasedOnClass(struct UNIT * pPlayer, int32_t nValue);
+uint16_t __stdcall GetItemDataItemVersion(struct UNIT * pItem);
+void __stdcall SetItemDataItemVersion(struct UNIT * pItem, int16_t wItemVersion);
+// Calculates frames-per-attack for a weapon held by pControlUnit. Builds the COF path from unit/inventory state, looks up frame count and animation speed via ANIMDATA, then computes (frames&lt;&lt;8) / (((IAS+baseAttackRate+100)*animSpeed)/100). Halts with internal error if item is not a weapon or COF data is missing.
+int __stdcall CalcWeaponAttackSpeed(struct UNIT * pControlUnit, struct UNIT * pItem);
 // Checks whether all charged-skill stats (stat 0xCC) on pItem are at full charges. Returns true if the item has at least one charged stat and all are fully charged. Optionally writes a 4-byte result struct to pOutFullyCharged: byte[0]=hasChargedSkills, byte[1..3]=false if any charge is depleted.
-BOOL __stdcall CheckChargedSkillFullyCharged(struct D2UnitStrc * pItem, BOOL * pOutFullyCharged);
-uint32_t __stdcall GetItemDataD2ItemFlagIsEthereal(struct D2UnitStrc * pUnit);
+BOOL __stdcall CheckChargedSkillFullyCharged(struct UNIT * pItem, BOOL * pOutFullyCharged);
+uint32_t __stdcall GetItemDataD2ItemFlagIsEthereal(struct UNIT * pUnit);
 // Deserializes the header fields of a D2 item from a packed bit-stream into a D2UnitDataItemDetailsStrc. Reads flags (32 bits), skips 10 bits (version + destination prefix), decodes the 3-bit destination: if stored/socketed (3 or 5) reads 16-bit x/y grid coords; otherwise reads body-loc, x, y, and inventory page. Handles the BODYPART (ear) special case for the item code tag, applies a legacy "nec " -> "neg " fixup for saves pre-version 0x5D, converts the 4-char code to a classId, and reads the socket count for non-compact non-crude items.
 BOOL __stdcall ITEMSReadInfoFromStreamVersioned(uint8_t * pBytesAfterId, size_t size, BOOL isSave, struct D2UnitDataItemDetailsStrc * itemData, int32_t nFileVersion);
-int32_t __stdcall GetTxtSetItemsSetIndex(struct D2UnitStrc * pUnit);
-eD2ItemTypes __stdcall GetItemDataType(struct D2UnitStrc * pUnit);
-uint32_t __stdcall GetRequiredLevel(struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2);
+int32_t __stdcall GetTxtSetItemsSetIndex(struct UNIT * pUnit);
+eD2ItemTypes __stdcall ITEMSGetType(struct UNIT * pItem);
+uint32_t __stdcall GetRequiredLevel(struct UNIT * pUnit, struct UNIT * pUnit2);
 // Returns a full 32-bit value: every return path writes all of EAX (MOV EAX,imm32 / XOR EAX,EAX / MOVZX EAX,<narrow>).
-int32_t __stdcall GetTxtItemTypesThrowable(struct D2UnitStrc * pUnit);
-int32_t __stdcall GetTxtItemTypesBeltable(struct D2UnitStrc * pUnit);
+int32_t __stdcall GetTxtItemTypesThrowable(struct UNIT * pUnit);
+int32_t __stdcall GetTxtItemTypesBeltable(struct UNIT * pUnit);
 // Returns the spell-icon index for a scroll or book item (used for skill-icon display). For scrolls/books reads the icon byte from the Books.txt entry indexed by wMagicSuffix[0]; for other item types returns bSpellIcon from Items.txt. Returns -1 when BooksGetLine fails (0062bbb3). Halts on null or non-item unit.
-int __stdcall GetSpellIcon(struct D2UnitStrc * pUnit);
-int32_t __stdcall GetTxtItemTypesStaffmods(struct D2UnitStrc * pUnit);
-uint8_t __stdcall GetMaxSockCount(struct D2UnitStrc * pUnit);
-// Determines and assigns the socket count for an item unit during socketing. Computes the maximum allowed sockets from the item's grid area (width*height, capped at 6), then clamps further by item quality (magic=4, rare=2, crafted/tampered=3, set/unique use existing stat or force 1). Calls GetMaxSockCount for a hard cap, rolls the final count, sets ITEMFLAG_SOCKETED, and writes UNITSTAT_item_numsockets via SetUnitStat.
-void __stdcall RollSocketCount(struct D2UnitStrc * pUnit, int nMaxSocksRandom);
-uint32_t __stdcall IsSocketable(struct D2UnitStrc * pUnit);
+int __stdcall GetSpellIcon(struct UNIT * pItem);
+int32_t __stdcall GetTxtItemTypesStaffmods(struct UNIT * pUnit);
+uint8_t __stdcall GetMaxSockCount(struct UNIT * pUnit);
+// Determines and assigns the socket count for an item unit during socketing. Computes the maximum allowed sockets from the item's grid area (width*height, capped at 6), then clamps further by item quality (magic=4, rare=2, crafted/tampered=3, set/unique use existing stat or force 1). Calls GetMaxSockCount for a hard cap, rolls the final count, sets ITEM_FLAG_SOCKETED, and writes STATS_ITEM_NUMSOCKETS via SetUnitStat.
+void __stdcall RollSocketCount(struct UNIT * pUnit, int nMaxSocksRandom);
+uint32_t __stdcall IsSocketable(struct UNIT * pUnit);
 // Determines which runeword (if any) an item currently forms from its socketed runes. Collects the class-ids of the items socketed into pItem, then scans the runes.txt rune table for a completed row whose rune sequence exactly matches the socketed runes (in order, count == socket count) and whose itype/etype constraints the base item satisfies (must be of an allowed itype and not of any excluded etype) via IsOfType. Returns the matching D2RuneTableStrc row, or NULL if none / the item is ineligible (not a normal-quality non-quest socketed item, or has no inventory). Read-only lookup, no state change.
-struct D2RuneTableStrc * __stdcall CalcRunewordByItem(struct D2UnitStrc * pItem);
-int32_t __stdcall ItemTypesCheckClass(struct D2UnitStrc * pUnit);
+struct D2RuneTableStrc * __stdcall CalcRunewordByItem(struct UNIT * pItem);
+int32_t __stdcall ItemTypesCheckClass(struct UNIT * pUnit);
 // Returns a full 32-bit value: every return path writes all of EAX (MOV EAX,imm32 / XOR EAX,EAX / MOVZX EAX,<narrow>).
-eD2PlayerClassIDDWORD __stdcall ItemTypesGetClass(struct D2UnitStrc * pUnit);
+eD2PlayerClassIDDWORD __stdcall ItemTypesGetClass(struct UNIT * pUnit);
 // Resolves the display/transform color (palette index) of an item and writes the raw transform-color code to *pColor. Priority order: (1) owner-unit states whose itemtype matches the item (states.txt itemtrans) override the color; otherwise by quality: magic/rare scan the item's prefix/suffix and automagic affixes for the first MagicAffix with a valid transformcolor; set uses SetItems.txt chrtransform/invtransform; unique uses UniqueItems.txt chrtransform/invtransform; normal socketed items derive color from the first socketed gem (Gems.txt). nTransType selects char (0) vs inventory (nonzero) palette via PaletteGetItemPalette, combining the item's bTransform/bInvTrans base. Returns the palette pointer/index, or 0 if no color applies. __stdcall.
-uint8_t * __stdcall GetItemColor(struct D2UnitStrc * pUnit, struct D2UnitStrc * pItem, char * pColor, int32_t nTransType);
-// Returns 1 if pUnit is a valid target for the Imbue quest reward (Charsi). Rejects: NULL (fatal error), gold, monster-dropped items (ITEMFLAG_MONSTER set), non-equippable item types. For equippable items also rejects: non-ethereal throwables, quest items (except "leg"), items with sockets or socket flag, and quality other than normal (not set/unique/magic/rare/crafted/tempered).
+uint8_t * __stdcall GetItemColor(struct UNIT * pUnit, struct UNIT * pItem, char * pColor, int32_t nTransType);
+// Returns 1 if pUnit is a valid target for the Imbue quest reward (Charsi). Rejects: NULL (fatal error), gold, monster-dropped items (ITEM_FLAG_MONSTER set), non-equippable item types. For equippable items also rejects: non-ethereal throwables, quest items (except "leg"), items with sockets or socket flag, and quality other than normal (not set/unique/magic/rare/crafted/tempered).
 // @sourcefile .\ITEMS\Items.cpp
-BOOL __stdcall IsValidImbumeItem(struct D2UnitStrc * pUnit);
-// Returns true if the item is eligible to receive a custom player name. Rejects gold, body-parts, quivers, broken items, items already named (ITEMFLAG_PLAYERNAME set), compact-save items, and items whose Items.txt bNameable flag is false.
+BOOL __stdcall IsValidImbumeItem(struct UNIT * pUnit);
+// Returns true if the item is eligible to receive a custom player name. Rejects gold, body-parts, quivers, broken items, items already named (ITEM_FLAG_PLAYERNAME set), compact-save items, and items whose Items.txt bNameable flag is false.
 // @sourcefile .\ITEMS\Items.cpp
-BOOL __stdcall CheckIfItemCanBeNamed(struct D2UnitStrc * pUnit);
-// Returns true if the item is eligible to receive sockets (e.g. via Larzuk quest or cube recipe). Rejects gold, quest items (unless code is 'leg'), items that already have socketed children, already have ITEMFLAG_SOCKETED, or have GetMaxSockCount==0. Returns true only when current socket count is 0.
+BOOL __stdcall CheckIfItemCanBeNamed(struct UNIT * pUnit);
+// Returns true if the item is eligible to receive sockets (e.g. via Larzuk quest or cube recipe). Rejects gold, quest items (unless code is 'leg'), items that already have socketed children, already have ITEM_FLAG_SOCKETED, or have GetMaxSockCount==0. Returns true only when current socket count is 0.
 // @sourcefile .\ITEMS\Items.cpp
-BOOL __stdcall CheckIfItemCanHaveSockets(struct D2UnitStrc * pUnit);
+BOOL __stdcall CheckIfItemCanHaveSockets(struct UNIT * pUnit);
 // Tests whether two item units are "identical enough" to be socketed/stacked together. Returns TRUE only if both items match on: class id, item quality (defaulting to 2 if not an item or no item data), file index (variant), stackable flag (must be stackable), ethereal flag, both qualities can-have-sockets, all damage stats (min/max, secondary min/max, throw min/max), and both have zero sockets. Returns FALSE on any mismatch. Pure comparison predicate, no side effects.
-BOOL __stdcall AreStackablesEqual(struct D2UnitStrc * pItem1, struct D2UnitStrc * pItem2);
+BOOL __stdcall AreStackablesEqual(struct UNIT * pItem1, struct UNIT * pItem2);
 void __stdcall ExtractItemDetails(uint8_t * pBytesAfterId, size_t size, BOOL isSave, struct D2UnitDataItemDetailsStrc * itemData);
 // Deserialises an item unit from a binary save-data bit buffer into pUnit. Validates the 0x4D4A ("JM") magic header when bCheckHeader is set, reads the 32-bit item flags word, strips invalid flags, resets all affix/prefix/suffix fields on the unit to clean state, then delegates to DeserializeFromBitBuffer (full items) or sDeserializeItemHeader (compact items). Returns the number of bits consumed.
-int32_t __stdcall LoadFromSaveData(struct D2UnitStrc * pUnit, uint8_t * pSaveData, size_t nSize, uint32_t bCheckHeader, uint32_t * pnSocketedItemCount, uint32_t nVersion, int * pUnitDataItemDetails);
+int32_t __stdcall LoadFromSaveData(struct UNIT * pUnit, uint8_t * pSaveData, size_t nSize, uint32_t bCheckHeader, uint32_t * pnSocketedItemCount, uint32_t nVersion, int * pUnitDataItemDetails);
 // Returns 1 if the item unit can be repaired at an NPC. Checks: must be an identified, non-ethereal item whose ItemTypesTxt entry has the repair flag, is not replenishable, and has durability. Also passes if the item's charged skills are not fully charged.
-uint32_t __stdcall CanBeRepaired(struct D2UnitStrc * pUnit);
-int32_t __stdcall GetTxtItemTypesShoots(struct D2UnitStrc * pUnit);
-int32_t __stdcall GetTxtItemTypesQuiver(struct D2UnitStrc * pUnit);
-uint32_t __stdcall GetTxtItemTypesAutostack(struct D2UnitStrc * pUnit);
-uint32_t __stdcall GetTxtItemTypesReload(struct D2UnitStrc * pUnit);
-uint32_t __stdcall GetTxtItemTypesReequip(struct D2UnitStrc * pUnit);
-uint8_t __stdcall GetTxtItemTypesStorepage(struct D2UnitStrc * pUnit);
-uint8_t __stdcall GetTxtItemTypesVarinvgfx(struct D2UnitStrc * pUnit);
-D2Row_char_32 * __stdcall GetTxtItemTypesInvgfx(struct D2UnitStrc * pUnit, uint32_t nGfxIndex);
-uint32_t __stdcall GetTxtItemTypesRare(struct D2UnitStrc * pUnit);
-uint32_t __stdcall GetTxtItemTypesMagic(struct D2UnitStrc * pUnit);
-uint32_t __stdcall GetTxtItemTypesNormal(struct D2UnitStrc * pUnit);
-void __stdcall GetTxtItemTypesBodyLoc1andBodyLoc2(struct D2UnitStrc * pUnit, eD2BodyLoc * nBodyLoc1, eD2BodyLoc * nBodyLoc2);
+uint32_t __stdcall CanBeRepaired(struct UNIT * pUnit);
+int32_t __stdcall GetTxtItemTypesShoots(struct UNIT * pUnit);
+int32_t __stdcall GetTxtItemTypesQuiver(struct UNIT * pUnit);
+uint32_t __stdcall GetTxtItemTypesAutostack(struct UNIT * pUnit);
+uint32_t __stdcall GetTxtItemTypesReload(struct UNIT * pUnit);
+uint32_t __stdcall GetTxtItemTypesReequip(struct UNIT * pUnit);
+uint8_t __stdcall GetTxtItemTypesStorepage(struct UNIT * pUnit);
+uint8_t __stdcall GetTxtItemTypesVarinvgfx(struct UNIT * pUnit);
+D2Row_char_32 * __stdcall GetTxtItemTypesInvgfx(struct UNIT * pUnit, uint32_t nGfxIndex);
+uint32_t __stdcall GetTxtItemTypesRare(struct UNIT * pUnit);
+uint32_t __stdcall GetTxtItemTypesMagic(struct UNIT * pUnit);
+uint32_t __stdcall GetTxtItemTypesNormal(struct UNIT * pUnit);
+void __stdcall GetTxtItemTypesBodyLoc1andBodyLoc2(struct UNIT * pUnit, EINVBODYLOC * nBodyLoc1, EINVBODYLOC * nBodyLoc2);
 // Checks whether pCharUnit meets the strength/dexterity/level/class requirements to equip item pUnit. Reads Items.txt reqstr/reqdex, applies the item_req_percent stat modifier and the -10 ethereal reduction, compares against the character's strength/dexterity (optionally subtracting socketed-item contributions when bIncludeSocketedStats) and required level (CalcRequiredLevel vs unit level). Optional out-params pnStrength/pnDexterity/pnLevel each receive the per-requirement pass flag (1/0). Also enforces class restriction (item type class vs char class, with Assassin/Druid hand-to-hand and Barbarian exceptions) and book-quantity. Returns 1 if fully equippable, else 0.
-BOOL __stdcall CheckEquipRequirements(struct D2UnitStrc * pUnit, struct D2UnitStrc * pCharUnit, int32_t bIncludeSocketedStats, int * pnStrength, int * pnDexterity, int * pnLevel);
-int32_t __stdcall CheckBodyLocationFit(struct D2UnitStrc * pItem, uint32_t eBodyLoc);
-int32_t __stdcall CalcTransactionCostThunk(struct D2UnitStrc * pUnit, struct D2UnitStrc * pItem, int32_t nDifficulty, struct D2BitBufferStrc * pQuestBitBuffer, int32_t nNpcId, int32_t nTransactionType);
+BOOL __stdcall CheckEquipRequirements(struct UNIT * pUnit, struct UNIT * pCharUnit, int32_t bIncludeSocketedStats, int * pnStrength, int * pnDexterity, int * pnLevel);
+int32_t __stdcall CheckBodyLocationFit(struct UNIT * pItem, uint32_t eBodyLoc);
+int32_t __stdcall CalcTransactionCostThunk(struct UNIT * pUnit, struct UNIT * pItem, int32_t nDifficulty, struct D2BitBufferStrc * pQuestBitBuffer, int32_t nNpcId, int32_t nTransactionType);
 // Takes only pItem. The prologue's PUSH ECX reserves the 4-byte slot for the second body location byte ([EBP-1]); ECX is not an argument.
-uint32_t __stdcall GetRequiredBodyType(struct D2UnitStrc * pItem);
+uint32_t __stdcall GetRequiredBodyType(struct UNIT * pItem);
 // Computes the total gold cost to repair (and restock replenishable/charged items in) all 13 equipped slots of a player. For each slot item that needs repair, restocking, or recharging, calls CalculateTransactionCost with mode 3 and accumulates the sum. Invokes an optional pfnCallback after pricing each item. Returns total cost, or 0 if the player or inventory is null.
-int32_t __stdcall CalcRepairAllCost(::SGAMEDATA * unk, struct D2UnitStrc * pPlayer, int32_t nNpcId, int32_t nDifficulty, struct D2BitBufferStrc * pBitBuffer, pfnItemTransactionCb pfnCallback);
-uint32_t __stdcall IsActiveCharm(struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2);
-int32_t __stdcall SerializeItem(struct D2UnitStrc * pUnit, uint8_t * pBitStream, size_t nBitStreamSize, struct D2StatListExStrc * pStatListEx, BOOL bAllItems, BOOL bIsCrude);
+int32_t __stdcall CalcRepairAllCost(::SGAMEDATA * unk, struct UNIT * pPlayer, int32_t nNpcId, int32_t nDifficulty, struct D2BitBufferStrc * pBitBuffer, pfnItemTransactionCb pfnCallback);
+uint32_t __stdcall IsActiveCharm(struct UNIT * pUnit, struct UNIT * pUnit2);
+int32_t __stdcall SerializeItem(struct UNIT * pUnit, uint8_t * pBitStream, size_t nBitStreamSize, struct D2StatListExStrc * pStatListEx, BOOL bAllItems, BOOL bIsCrude);
 } // namespace D2Common::ITEMS::Items
 namespace D2Common::Logging {
 void LogLine(int32_t nGame, int32_t nFrame, int32_t nClient, int32_t nLogType, char * szFilename, int32_t nLine, char * szFormatString, ...);
@@ -4988,11 +4989,11 @@ void __stdcall D2ProfileDump();
 } // namespace D2Common::Logging::ProfCore
 namespace D2Common::Merc {
 // 2022.01.09 - dzik
-struct D2MonSeqTxt * __stdcall GetSequenceTxt(struct D2UnitStrc * pUnit);
+struct D2MonSeqTxt * __stdcall GetSequenceTxt(struct UNIT * pUnit);
 // 2022.01.09 - dzik
-int32_t __stdcall GetCounter1(struct D2UnitStrc * pUnit);
+int32_t __stdcall GetCounter1(struct UNIT * pUnit);
 // 2022.01.09 - dzik
-int32_t __stdcall GetCounter2(struct D2UnitStrc * pUnit);
+int32_t __stdcall GetCounter2(struct UNIT * pUnit);
 // 2022.01.09 - dzik
 void __stdcall AnimGetSequenceFrameInfo(struct D2MonSeqTxt * pSeqData, int32_t nStartFrame, int32_t nEndFrame, uint32_t * pnMode, uint32_t * pnFrame, uint32_t * pnDirection, uint32_t * pnEvent);
 // 2022.01.09 - dzik
@@ -5004,38 +5005,38 @@ int32_t __fastcall GetMercAct(BOOL bIsExpansion, int32_t nClassId, uint16_t nMer
 // 2022.01.09 - dzik
 int32_t __stdcall GetBaseExperience(int32_t nLevel, int32_t nExpPerLevel);
 // 2022.01.09 - dzik
-uint32_t __stdcall GetReviveCost(struct D2UnitStrc * pUnit);
+uint32_t __stdcall GetReviveCost(struct UNIT * pUnit);
 // Randomly selects a mercenary (hireling) from the appropriate act/difficulty table and computes all rolled stats (level, HP, STR, DEX, damage, defense, XP, cost, resists) into pHireData. Uses nMercSeed to initialize the RNG. Level is buyer's level ±5 clamped to 2. All per-level deltas are scaled from the selected HirelingTxt row. Returns TRUE on success, FALSE if no valid hireling entry exists.
-BOOL __fastcall RollMercStats(int32_t nVersion, struct D2UnitStrc * pUnit, int32_t nMercSeed, int32_t nAct, int32_t nDifficulty, struct D2HirelingHireData * pHireData);
+BOOL __fastcall RollMercStats(int32_t nVersion, struct UNIT * pUnit, int32_t nMercSeed, int32_t nAct, int32_t nDifficulty, struct D2HirelingHireData * pHireData);
 } // namespace D2Common::Merc
 namespace D2Common::Monsters::MONSTERS {
 inline int32_t __fastcall GetMonsterClassByDifficulty(int32_t nMonstatId, int32_t nDifficulty);
-// Returns the missile id that a monster should fire at its current animation event frame. If pCurrentFrame is nonzero, scans forward through GetEventFrameInfo to find a throw/shoot event (type 1 or 2) within the delta since the last frame; returns ~MISSILE_Arrow (-1) if none found. Then indexes aMonstatsIndexUnknown by anim mode and monster class to get the missile id.
-eMissilesId __stdcall GetMissileForAnimEvent(struct D2UnitStrc * pUnit, int32_t pCurrentFrame);
+// Returns the missile id that a monster should fire at its current animation event frame. If pCurrentFrame is nonzero, scans forward through GetEventFrameInfo to find a throw/shoot event (type 1 or 2) within the delta since the last frame; returns ~MISSILE_ARROW (-1) if none found. Then indexes aMonstatsIndexUnknown by anim mode and monster class to get the missile id.
+eMissilesId __stdcall GetMissileForAnimEvent(struct UNIT * pUnit, int32_t pCurrentFrame);
 uint8_t __stdcall GetGfxOffsetTable2(uint8_t byDirection);
 void __stdcall GetCompositeDimensions(uint8_t nDirection, int * pnOffsetX, int * pnOffsetY);
-void __fastcall SetSuperUniqueName(struct D2UnitStrc * pUnit, uint16_t * wszText);
-BOOL __stdcall IsSandLeaper(struct D2UnitStrc * pUnit, int32_t bSkip);
-uint32_t __stdcall IsDemon(struct D2UnitStrc * pUnit);
-BOOL __stdcall IsMonsterUndead(struct D2UnitStrc * pUnit);
-uint32_t __stdcall UnitIsMarkedBoss(struct D2MonStatsTxt * pMonStatsTxt, struct D2UnitStrc * pUnit);
+void __fastcall SetSuperUniqueName(struct UNIT * pUnit, uint16_t * wszText);
+BOOL __stdcall IsSandLeaper(struct UNIT * pUnit, int32_t bSkip);
+uint32_t __stdcall IsDemon(struct UNIT * pUnit);
+BOOL __stdcall IsMonsterUndead(struct UNIT * pUnit);
+uint32_t __stdcall UnitIsMarkedBoss(struct D2MonStatsTxt * pMonStatsTxt, struct UNIT * pUnit);
 // 2022.01.09 - dzik
-BOOL __stdcall CheckIfMonsterIsDead(struct D2UnitStrc * pUnit);
+BOOL __stdcall CheckIfMonsterIsDead(struct UNIT * pUnit);
 // Resolves the monster class ID, world position, and animation mode to use when summoning or spawning a unit. If pUnit is a live monster and bUseMonStatsSpawn is set, reads spawn data (spawn/spawnx/spawny/spawnmode) from MonStats.txt. Otherwise reads summon/summode from Skills.txt for skill nSkillId. Writes results to pnMode, pnSpawnX (X), pnSpawnY (Y); returns the monster class ID or -1 if not found.
-int32_t __stdcall SummonOrSpawnMode(struct D2UnitStrc * pUnit, int32_t bUseMonStatsSpawn, int32_t nSkillId, int32_t nMode, int * pnMode, int * pnSpawnX, int * pnSpawnY);
-void __stdcall OnInitMonster3(struct D2UnitStrc * pUnit, uint32_t dwUnused);
+int32_t __stdcall SummonOrSpawnMode(struct UNIT * pUnit, int32_t bUseMonStatsSpawn, int32_t nSkillId, int32_t nMode, int * pnMode, int * pnSpawnX, int * pnSpawnY);
+void __stdcall OnInitMonster3(struct UNIT * pUnit, uint32_t dwUnused);
 // Iterates the 16 component overlay slots of a monster unit (which may carry equipment like a SuperUnique), looks up each component's item code in items.txt, and returns the maximum bLightRadius value found across all equipped components. Returns 0 for non-monster units or monsters without component data.
-uint8_t __stdcall GetMaxLightRadiusFromEquipment(struct D2UnitStrc * pUnit);
+uint8_t __stdcall GetMaxLightRadiusFromEquipment(struct UNIT * pUnit);
 // Resolves which monster class ID should actually spawn in a room for a given nMonsterId, accounting for level-specific monster tables and difficulty upgrades. Looks up the base class ID via D2MonStatsTxt.BaseId, scans the level's valid monster array (LevelsTxt.mon) for a match, and if not found walks the NextInClass chain up to nUpgradeCount steps as long as the upgraded monster's level does not exceed the level cap. Returns the best matching class ID, or the original nMonsterId if no suitable upgrade is found.
-int32_t __stdcall GetMonsterBaseId(struct D2RoomStrc * pRoom, int32_t nMonsterId);
-uint32_t __stdcall CheckMonStatFlag0xcBit7(struct D2UnitStrc * pUnit);
+int32_t __stdcall GetMonsterBaseId(struct ROOM * pRoom, int32_t nMonsterId);
+uint32_t __stdcall CheckMonStatFlag0xcBit7(struct UNIT * pUnit);
 // Retrieves the animation flags and valid-flags for a monster's upgrade tier by looking up its class id in the MonStats upgrade table. Writes the flags from gdwMonStatAnimFlagsTable into pdwAnimFlags and pdwValidFlags. Halts with a fatal error if the unit is not a monster or the upgrade index is out of range.
-void __stdcall GetUpgradeSkillsAndCount(struct D2UnitStrc * pUnit, uint32_t * pdwAnimFlags, uint32_t * pdwValidFlags);
-uint32_t __stdcall GetMercType(struct D2UnitStrc * pUnit);
+void __stdcall GetUpgradeSkillsAndCount(struct UNIT * pMonster, uint32_t * pdwAnimFlags, uint32_t * pdwValidFlags);
+uint32_t __stdcall GetMercType(struct UNIT * pUnit);
 // Scales a non-champion (Align != 1) monster's core combat stats (up to 3 entries from gaDifficultyScalingTable_MonsterApply) by a difficulty-specific percent/divisor pair selected by byDifficulty (1 = first difficulty tier, else second). Also raises the monster's level by byDifficulty*25. Only acts when bExpansion==0 and byDifficulty!=0.
-void __stdcall ApplyDifficultyScaling(struct D2UnitStrc * pUnit, int32_t bExpansion, uint8_t byDifficulty);
-// Computes the monster class id, spawn X/Y position and spawn-mode for a unit that spawns/generates other monsters (super-uniques and generator-type monsters such as nests, spawners, statues, Blood Raven, Maggot Queen, Izual, etc.). Outputs via pnMonId/pnPosX/pnPosY/pdwSpawnMode. Resolves the unit's MonStats BaseId, then switches on it: each generator case picks the spawned monster (via GetMonsterClassByDifficulty/upgrade data, clamped to MonStats table size) and an offset position relative to the parent's path coords, using the unit seed for randomized cases. pfnCallback supplies the class id for hut/NPC cases. Default/unknown returns monId 0, pos (0,0), mode 1. Uses nRandSeed for seeded variants.
-void __stdcall GetSpawnParameters(struct D2UnitStrc * pUnit, int * pnMonId, uint32_t * pnPosX, uint32_t * pnPosY, eD2MonsterAnimMode * pdwSpawnMode, int32_t nRandSeed, pfnMonsterSpawnClassIdCb pfnCallback);
+void __stdcall ApplyDifficultyScaling(struct UNIT * pUnit, int32_t bExpansion, uint8_t byDifficulty);
+// Computes the monster class id, spawn X/Y position and spawn-mode for a unit that spawns/generates other monsters (super-uniques and generator-type monsters such as nests, spawners, statues, Blood Raven, Maggot Queen, Izual, etc.). Outputs via pnMonId/pnPosX/pnPosY/pdwSpawnMode. Resolves the unit's MonStats BaseId, then switches on it: each generator case picks the spawned monster (via GetMonsterClassByDifficulty/upgrade data, clamped to MonStats table size) and an offset position relative to the parent's path coords, using the unit seed for randomized cases. pfnSpawnClass supplies the class id for hut/NPC cases. Default/unknown returns monId 0, pos (0,0), mode 1. Uses nRandSeed for seeded variants.
+void __stdcall GetSpawnParameters(struct UNIT * pUnit, int * pnMonId, uint32_t * pnPosX, uint32_t * pnPosY, eD2MonsterAnimMode * pdwSpawnMode, int32_t nRandSeed, pfnMonsterSpawnClassIdCb pfnSpawnClass);
 } // namespace D2Common::Monsters::MONSTERS
 namespace D2Common::PATH::DynamicPath {
 void __stdcall FreePath(struct D2PoolManagerStrc * pMemory, void * pPath);
@@ -5052,10 +5053,10 @@ void __stdcall SetPathPointsSize(struct D2DynamicPathStrc * pDynamicPath, int32_
 int32_t __stdcall GetPathPoint(struct D2DynamicPathStrc * pDynamicPath, struct D2PathPointStrc * * pPathPoint);
 uint8_t __stdcall GetDirection(struct D2DynamicPathStrc * pDynamicPath);
 uint8_t __stdcall UpdateDirection(struct D2DynamicPathStrc * pDynamicPath);
-void __stdcall SetNewDirection(struct D2DynamicPathStrc * pDynamicPath, uint8_t bRawDirection);
+void __stdcall SetNewDirection(struct D2DynamicPathStrc * pDynamicPath, uint8_t bDir);
 void __stdcall SetDirectionAndNewDirection(struct D2DynamicPathStrc * pDynamicPath, uint8_t nDirection);
-int32_t __stdcall GetXPos(struct D2DynamicPathStrc * pDynamicPath);
-int32_t __stdcall GetYPos(struct D2DynamicPathStrc * pDynamicPath);
+int32_t __stdcall GetXPos(struct D2DynamicPathStrc * pPath);
+int32_t __stdcall GetYPos(struct D2DynamicPathStrc * pPath);
 void __stdcall SetPrecisionX(struct D2DynamicPathStrc * pDynamicPath, int32_t nX);
 void __stdcall SetPrecisionY(struct D2DynamicPathStrc * pDynamicPath, int32_t nY);
 uint32_t __stdcall GetXSP1(struct D2DynamicPathStrc * pDynamicPath);
@@ -5064,19 +5065,19 @@ uint32_t __stdcall GetXSP3(struct D2DynamicPathStrc * pDynamicPath);
 uint32_t __stdcall GetYSP3(struct D2DynamicPathStrc * pDynamicPath);
 int32_t __stdcall GetLastPathPointX(struct D2DynamicPathStrc * pDynamicPath);
 int32_t __stdcall GetLastPathPointY(struct D2DynamicPathStrc * pDynamicPath);
-struct D2RoomStrc * __stdcall GetNextRoom(struct D2DynamicPathStrc * pDynamicPath);
+struct ROOM * __stdcall GetNextRoom(struct D2DynamicPathStrc * pDynamicPath);
 void __stdcall ResetNextRoom(struct D2DynamicPathStrc * pDynamicPath);
 void __stdcall SetSP1(struct D2DynamicPathStrc * pDynamicPath, int nX, int nY);
 void __stdcall SetUnset0x02Flag(struct D2DynamicPathStrc * pDynamicPath, BOOL bSetUnset);
-void __stdcall SetTarget(struct D2DynamicPathStrc * pDynamicPath, struct D2UnitStrc * pUnit);
-void __stdcall GetTargetTypeAndGUID(struct D2DynamicPathStrc * pDynamicPath, eD2UnitType * pUnitType, int * pTargetGUID);
-struct D2UnitStrc * __stdcall GetTargetUnit(struct D2DynamicPathStrc * pDynamicPath);
+void __stdcall SetTarget(struct D2DynamicPathStrc * pDynamicPath, struct UNIT * pUnit);
+void __stdcall GetTargetTypeAndGUID(struct D2DynamicPathStrc * pPath, UNIT_TYPE * pUnitType, int * pTargetGUID);
+struct UNIT * __stdcall GetTargetUnit(struct D2DynamicPathStrc * pDynamicPath);
 int32_t __stdcall GetCollisionType(struct D2DynamicPathStrc * pDynamicPath);
 void __stdcall ChangeCollisionType(struct D2DynamicPathStrc * pDynamicPath, int32_t eCollisionFlag);
 int32_t __stdcall GetMoveTestCollisionMask(struct D2DynamicPathStrc * pDynamicPath);
 void __stdcall SetMoveTestCollisionMask(struct D2DynamicPathStrc * pDynamicPath, int32_t nCollisionMask);
 // Sets the dynamic-path movement mode (ePathType) on a unit's D2DynamicPathStrc. Looks up the type's flag bits in PATHTYPEFLAGS: saves the previous path type when flag 0x2000 is set, snapshots current velocity when flag 0x8000 is set, merges the flag bits into nFlags (clearing the 0xfff800ff mask), stores ePathType and its PATHTYPEPOINTS direction offset. Halts fatally (ERROR_Unrecoverable) on invalid combinations: players using path type 2, a prev path type of 8/0xb, or path type 4 with nDistMax >= 0x4e. No return.
-void __stdcall SetPathType(struct D2DynamicPathStrc * pDynamicPath, int ePathType);
+void __stdcall SetPathType(struct D2DynamicPathStrc * pPath, int ePathType);
 void __stdcall RestoreVelocityAndPathType(struct D2DynamicPathStrc * pDynamicPath);
 int __stdcall GetPathType(struct D2DynamicPathStrc * pDynamicPath);
 void __stdcall SetDistance(struct D2DynamicPathStrc * pDynamicPath, uint8_t nDistance);
@@ -5095,57 +5096,57 @@ void __stdcall ResetSP2(struct D2DynamicPathStrc * pDynamicPath);
 void __stdcall SetStepNum(struct D2DynamicPathStrc * pDynamicPath, uint8_t nStepNum);
 int32_t __stdcall GetStepNum(struct D2DynamicPathStrc * pDynamicPath);
 void __stdcall SetDistanceWithChecks(struct D2DynamicPathStrc * pDynamicPath, uint32_t nDistance);
-int32_t __stdcall GetUnitCollisionPattern(struct D2UnitStrc * pUnit);
-void __stdcall SetUnitCollisionPattern(struct D2UnitStrc * pUnit, int32_t nCollisionPattern);
-void __stdcall SetOrClearFlag0x2000(struct D2UnitStrc * pUnit, int32_t bSet);
-void __stdcall PeriodicPathRecalc(struct D2UnitStrc * pUnit);
+int32_t __stdcall GetUnitCollisionPattern(struct UNIT * pUnit);
+void __stdcall SetUnitCollisionPattern(struct UNIT * pUnit, int32_t nCollisionPattern);
+void __stdcall SetOrClearFlag0x2000(struct UNIT * pUnit, int32_t bSet);
+void __stdcall PeriodicPathRecalc(struct UNIT * pUnit);
 // @wasnamed GetDistance - one name on two different functions.
 // @evidence Takes four coordinates and returns (y2-y1)^2 + (x2-x1)^2 - a SQUARED distance, so callers
 // that treat it as a distance are wrong by a square root. 00648e60, which keeps the name GetDistance,
 // is the pDynamicPath->nDist getter and takes the path, not coordinates.
 int32_t __stdcall GetDistanceSquaredXY(int32_t x1, int32_t y1, int32_t x2, int32_t y2);
 // Registers a unit's collision footprint into the room's collision map. Dispatches to AddCollisionType (players/monsters using dynamic path width), AddCollisionVector (objects using full size X/Y), or AddCollisionWidth (all other unit types) depending on eUnitType and path type.
-void __stdcall AddUnitCollision(struct D2UnitStrc * pUnit);
+void __stdcall AddUnitCollision(struct UNIT * pUnit);
 // Removes a unit's collision footprint from its room's collision grid, choosing the removal method by unit type. For players (Dead anim) and monsters (Kick/Death anim), and any unit when forced via bForce, it removes using the dynamic path's target coords + nUnitWidth (RemoveCollisionType). For objects it removes a size-X box at the unit's position (RemoveCollisionWidth). For other unit types it removes a full sizeX-by-sizeY rectangle (RemoveCollisionVector). Objects/monsters that have no collision and aren't forced (bForce==0) return 0 without acting. Position is read from the static path (objects/types 4-5) or dynamic path Get X/YPos. Returns 1 if collision was removed, 0 if skipped. Called before moving a unit so its old footprint is cleared.
-BOOL __stdcall RemoveUnitCollision(struct D2UnitStrc * pUnit, int32_t bForce);
-// Computes a movement path for a unit's dynamic path toward its target, populating pDynamicPath->PathPoints. Asserts the path's owner matches pUnit (Fog halt otherwise). For missile paths (flag 0x40000) delegates to sCalcMissilePath. Otherwise: requires a valid current and target position; resolves the target via sResolveTargetPosition; bounds-checks the delta (<100 tiles) and finds the destination room. Calls sCanMonsterPathInArea (proceeds anyway if bIgnoreAreaCheck set), temporarily removes the unit's (and optionally the target unit's, flag 0x800) collision, optionally routes around a blocking obstacle (flag 0x1000), then dispatches to the path-type function in PATHTYPEFUNC[ePathType] (guarded by IsBadCodePtr) to fill the point list. Re-adds collisions, advances one step along the points, sets/clears the 0x20 (path-active) flag and updates target X/Y. Returns the number of path points found, or 0 if no path (clearing dwPathPoints and the 0x20 flag). Server-side monster/unit pathfinding entry.
-uint32_t __stdcall CalcPath(struct D2DynamicPathStrc * pDynamicPath, struct D2UnitStrc * pUnit, int32_t bIgnoreAreaCheck);
-void __stdcall UpdateCollisionWidth(struct D2UnitStrc * pUnit);
+BOOL __stdcall RemoveUnitCollision(struct UNIT * pUnit, int32_t bForce);
+// Computes a movement path for a unit's dynamic path toward its target, populating pPath->PathPoints. Asserts the path's owner matches pUnit (Fog halt otherwise). For missile paths (flag 0x40000) delegates to sCalcMissilePath. Otherwise: requires a valid current and target position; resolves the target via sResolveTargetPosition; bounds-checks the delta (<100 tiles) and finds the destination room. Calls sCanMonsterPathInArea (proceeds anyway if bIgnoreAreaCheck set), temporarily removes the unit's (and optionally the target unit's, flag 0x800) collision, optionally routes around a blocking obstacle (flag 0x1000), then dispatches to the path-type function in scpfnPathFunction[ePathType] (guarded by IsBadCodePtr) to fill the point list. Re-adds collisions, advances one step along the points, sets/clears the 0x20 (path-active) flag and updates target X/Y. Returns the number of path points found, or 0 if no path (clearing dwPathPoints and the 0x20 flag). Server-side monster/unit pathfinding entry.
+uint32_t __stdcall CalcPath(struct D2DynamicPathStrc * pPath, struct UNIT * pUnit, int32_t bIgnoreAreaCheck);
+void __stdcall UpdateCollisionWidth(struct UNIT * pUnit);
 // Allocates and initializes the dynamic path structure for a unit. Allocates a 0x200-byte D2DynamicPathStrc from the server memory pool, zeroes it, links it to pUnit->pPath.pDynamicPath and sets pOwner, unit size/interact width, sub-tile world coords (centered at +0x8000) for (nX,nY), velocity 0x800 and the seed SaveCoords entry. Configures collision flags/pattern, path type and search params per eUnitType (PLAYER, MONSTER, MISSILE); monster branch derives the collision pattern from MonStats and halts via ErrorManager on invalid pet-path states. If pRoom is set, adds the unit's collision and registers it to the room; computes the screen position via MapWorldToScreenCoords; sets flag 0x10 when bClient!=0.
-void __stdcall AllocDynamicPath(struct D2PoolManagerStrc * pMemory, struct D2RoomStrc * pRoom, int32_t nX, int32_t nY, struct D2UnitStrc * pUnit, int32_t bClient);
+void __stdcall AllocDynamicPath(struct D2PoolManagerStrc * pMemory, struct ROOM * pRoom, int32_t nX, int32_t nY, struct UNIT * pUnit, int32_t bClient);
 void __stdcall SetDirectionToTarget(struct D2DynamicPathStrc * pDynamicPath, int32_t nTargetX, int32_t nTargetY, int32_t bImmediate);
-void __stdcall RemoveCollision(struct D2UnitStrc * pUnit);
-void __stdcall SetCorpseCollision(struct D2UnitStrc * pUnit, int32_t bServer);
+void __stdcall RemoveCollision(struct UNIT * pUnit);
+void __stdcall SetCorpseCollision(struct UNIT * pUnit, int32_t bServer);
 // Restores a monster's collision footprint after it was temporarily suppressed (nCollisionFlag==0x8000). Recomputes the effective unit width via GetUnitSizeX/GetInteractSize, then overrides it to 5 for specific large-body monster classes (base IDs 0x26, 0x9D, 0x9E, 0x13F). Removes the old collision cell, updates nUnitWidth, changes the collision type back to COLLIDE_MONSTER, and re-adds the unit. No-ops if bSkip!=0, unit is not a monster, or path is missing.
-void __stdcall RestoreMonsterCollision(struct D2UnitStrc * pUnit, int32_t bSkip);
-void __stdcall AddUnitCollisionThunk(struct D2UnitStrc * pUnit);
+void __stdcall RestoreMonsterCollision(struct UNIT * pUnit, int32_t bSkip);
+void __stdcall AddUnitCollisionThunk(struct UNIT * pUnit);
 } // namespace D2Common::PATH::DynamicPath
 namespace D2Common::PATH::Path {
-void __stdcall GetScreenVelocity(struct D2UnitStrc * pUnit, int * pnVelocityX, int * pnVelocityY);
+void __stdcall GetScreenVelocity(struct UNIT * pUnit, int * pnVelocityX, int * pnVelocityY);
 // DrlgPathGetDirectionFromCoords - Converts tile coordinates to fixed-point and calls DrlgPathCalcDirectionVector. Used by GetDirectionToCoords, Skills_SrvDoFunc_062, and Update to determine facing direction.
 uint32_t __stdcall DrlgPathGetDirectionFromCoords(uint32_t nX, int32_t nY, int32_t nNewX, int32_t nNewY);
 void __stdcall SnapPositionToTile(struct D2DynamicPathStrc * pDynamicPath);
 uint32_t __stdcall Get8FlagsFromDynamicPath(struct D2DynamicPathStrc * pDynamicPath);
-void __stdcall MoveUnitToUnitPosition(struct D2UnitStrc * pUnit, struct D2UnitStrc * pTargetUnit);
-BOOL __stdcall AdvanceUnitAlongPath(struct D2UnitStrc * pUnit, int pExternalPath);
-BOOL __stdcall GetCollisionMaskAt(struct D2DynamicPathStrc * pDynamicPath, struct D2UnitStrc * pUnit, struct D2RoomStrc * pRoom, uint16_t wPosX, uint16_t wPosY);
-int32_t __stdcall GetCollisionTypeAt(struct D2DynamicPathStrc * pDynamicPath, struct D2UnitStrc * dwUnused, struct D2RoomStrc * pRoom, int wPosX, int wPosY);
-BOOL __stdcall MoveUnitToRoomPosition(struct D2DynamicPathStrc * pDynamicPath, struct D2UnitStrc * dwUnused, struct D2RoomStrc * pRoom, uint16_t wPosX, uint16_t wPosY);
-BOOL __stdcall IsAllyOf(struct D2UnitStrc * pUnit, struct D2UnitStrc * pRosterUnit);
+void __stdcall MoveUnitToUnitPosition(struct UNIT * pRiderUnit, struct UNIT * pHorseUnit);
+BOOL __stdcall AdvanceUnitAlongPath(struct UNIT * pUnit, int pExternalPath);
+BOOL __stdcall GetCollisionMaskAt(struct D2DynamicPathStrc * pDynamicPath, struct UNIT * pUnit, struct ROOM * pRoom, uint16_t wPosX, uint16_t wPosY);
+int32_t __stdcall GetCollisionTypeAt(struct D2DynamicPathStrc * pDynamicPath, struct UNIT * dwUnused, struct ROOM * pRoom, int wPosX, int wPosY);
+BOOL __stdcall MoveUnitToRoomPosition(struct D2DynamicPathStrc * pDynamicPath, struct UNIT * dwUnused, struct ROOM * pRoom, uint16_t wPosX, uint16_t wPosY);
+BOOL __stdcall IsAllyOf(struct UNIT * pUnit, struct UNIT * pRosterUnit);
 } // namespace D2Common::PATH::Path
 namespace D2Common::QuestRecord {
-BOOL __stdcall GetQuestState(struct D2BitBufferStrc * pBitBuffer, eD2Quests nQuestId, eD2QuestState eQuestState);
-void __stdcall SetQuestState(struct D2BitBufferStrc * pBitBuffer, eD2Quests nQuestId, eD2QuestState eQuestState);
-void __stdcall UnsetQuestState(struct D2BitBufferStrc * pBitBuffer, eD2Quests nQuestId, eD2QuestState eQuestState);
-void __stdcall UnsetQuestStepStates(struct D2BitBufferStrc * pBitBuffer, eD2Quests nQuestId);
+BOOL __stdcall GetQuestState(struct D2BitBufferStrc * pQuestRecord, eD2Quests nQuestId, eD2QuestState eQuestState);
+void __stdcall SetQuestState(struct D2BitBufferStrc * pQuestRecord, eD2Quests nQuestId, eD2QuestState eQuestState);
+void __stdcall UnsetQuestState(struct D2BitBufferStrc * pQuestRecord, eD2Quests nQuestId, eD2QuestState eQuestState);
+void __stdcall UnsetQuestStepStates(struct D2BitBufferStrc * pQuestRecord, eD2Quests nQuestId);
 // @sourcefile .\QuestRecord\QuestRecord.cpp
 struct D2BitBufferStrc * __stdcall CreateBitBuffer(struct D2PoolManagerStrc * pMemory);
 // @sourcefile .\QuestRecord\QuestRecord.cpp
 void __stdcall FreeQuestRecordPool(struct D2PoolManagerStrc * pMemory, struct D2BitBufferStrc * pBitBuffer);
-// Copies the 0x60-byte quest record from szText into pBitBuffer (0x18 dwords; halts if nSize != 0x60). If bResetQuestFlags is non-zero, for each 16-bit quest slot (bit offsets 0..0x2ae, stride 16) clears QUESTSTATE_JustCompleted (13) and QUESTSTATE_CannotCompleteQuestInGame (14) and sets QUESTSTATE_FinishedInPreviousGame (15) when QUESTSTATE_RewardAwaits (1) is set.
+// Copies the 0x60-byte quest record from szText into pBitBuffer (0x18 dwords; halts if wBufSize != 0x60). If bResetQuestFlags is non-zero, for each 16-bit quest slot (bit offsets 0..0x2ae, stride 16) clears QUESTSTATE_JustCompleted (13) and QUESTSTATE_CannotCompleteQuestInGame (14) and sets QUESTSTATE_FinishedInPreviousGame (15) when QUESTSTATE_RewardAwaits (1) is set.
 // Bit numbers from the 1.14d asm 0065c50e-0065c54d (ESI = slot base + 14) and the program's eD2QuestState enum.
-void __stdcall ReadQuestRecordFromBuffer(struct D2BitBufferStrc * pBitBuffer, char * szText, int16_t nSize, int32_t bResetQuestFlags);
-void __stdcall CopyQuestBitBuffer(struct D2BitBufferStrc * pBitBuffer, uint8_t * pOutputBuffer, int16_t nLength, uint32_t dwUnused);
+void __stdcall ReadQuestRecordFromBuffer(struct D2BitBufferStrc * pBitBuffer, char * szText, int16_t wBufSize, int32_t bResetQuestFlags);
+void __stdcall CopyQuestBitBuffer(struct D2BitBufferStrc * pBitBuffer, uint8_t * pOutputBuffer, int16_t wBufSize, uint32_t dwUnused);
 } // namespace D2Common::QuestRecord
 namespace D2Common::Seed {
 __attribute__((noinline)) inline uint32_t __fastcall UnitGetModuloFromSeed(struct D2SeedStrc * pSeed, uint32_t nModulo);
@@ -5160,7 +5161,7 @@ void __fastcall GetSeed(struct D2SeedStrc * pSeed, uint32_t * nSeedLow, uint32_t
 } // namespace D2Common::Seed
 namespace D2Common::Skills {
 __attribute__((noinline)) inline struct D2SkillsTxt * __fastcall GetLine(eD2Skills eSkill);
-__attribute__((noinline)) inline void __fastcall StoreLastSkillHit(eSkillEType pSkill, struct D2UnitStrc * pUnit, eD2UnitType nUnitType, uint32_t nUid);
+__attribute__((noinline)) inline void __fastcall StoreLastSkillHit(eSkillEType pSkill, struct UNIT * pUnit, UNIT_TYPE nUnitType, uint32_t nUid);
 inline struct D2SkillDescTxt * __fastcall GetSkillDescription(eD2Skills eSkillId);
 __attribute__((noinline)) inline int32_t __fastcall GetMaxLevelForSkill(int32_t skillId);
 inline int32_t __fastcall GetManaCostMultiplier(int32_t nSkillId);
@@ -5173,25 +5174,25 @@ inline int32_t __fastcall GetSkillParam4(int32_t nSkillId, int32_t nSkillLevel);
 __attribute__((noinline)) inline int32_t __fastcall GetTxtSkillParam5(int32_t nSkillId);
 // Returns the passivestate field from D2SkillsTxt for the given skill ID. Returns 0 if invalid or no passive state.
 int __stdcall GetPassiveState(int nSkillId);
-int __stdcall GetSkillMode(struct D2UnitStrc * pUnit, struct D2SkillStrc * pSkill);
+int __stdcall GetSkillMode(struct UNIT * pUnit, struct D2SkillStrc * pSkill);
 // @sourcefile .\SKILLS\Skills.cpp
 struct D2SkillListStrc * __stdcall CreateSkillsList(struct D2PoolManagerStrc * pMemory);
 struct D2SkillStrc * __stdcall GetNext(struct D2SkillStrc * pSkill);
 struct D2SkillStrc * __stdcall GetFirstSkill(struct D2SkillListStrc * pSkillsList);
-struct D2SkillStrc * __fastcall GetSkillByIdAndOwner(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nOwnerGUID);
+struct D2SkillStrc * __fastcall GetSkillByIdAndOwner(struct UNIT * pUnit, eD2Skills eSkill, int32_t nOwnerGUID);
 // Thin wrapper around UNIT_GetSkill. Takes (eSkill, pUnit) in fastcall register order and calls UNIT_GetSkill(pUnit, eSkill). Called from 82+ sites including skill spawn, hit calculation, etc.
-struct D2SkillStrc * __fastcall GetSkillByEnum(struct D2UnitStrc * pUnit, eD2Skills eSkill);
-struct D2LightMapStrc * __stdcall SwapLightMap(struct D2UnitStrc * pUnit, struct D2LightMapStrc * pLight);
+struct D2SkillStrc * __fastcall GetSkillByEnum(struct UNIT * pUnit, eD2Skills eSkill);
+struct D2LightMapStrc * __stdcall SwapLightMap(struct UNIT * pUnit, struct D2LightMapStrc * pLight);
 int32_t __stdcall GetOwnerGUID(struct D2SkillStrc * pSkill);
 // Extracts skill data fields from a skill record structure. Returns skill ID at offset 0x34 (or 0 if -1), and optionally fills output pointers with values at offsets 0x0, 0x28, and 0x38. Used by skill selection and AI code.
 BOOL __stdcall GetSkillData(struct D2SkillStrc * pSkill, int32_t * pOwnerGUID, eD2Skills * pSkillId, int32_t * pLevel, int32_t * pCharges);
-void __stdcall SelectSkillLeft(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nOwnerGUID);
-void __stdcall SelectSkillRight(struct D2UnitStrc * pUnit, int32_t nSkillId, int32_t nOwnerGUID);
+void __stdcall SelectSkillLeft(struct UNIT * pUnit, eD2Skills eSkill, int32_t nOwnerGUID);
+void __stdcall SelectSkillRight(struct UNIT * pUnit, int32_t nSkillId, int32_t nOwnerGUID);
 eD2Skills __stdcall GetSkillId(struct D2SkillStrc * pSkill, char * szName, int32_t nLine);
 struct D2SkillsTxt * __fastcall GetSkillsTxt(struct D2SkillStrc * pSkill);
 // Returns the effective level of a skill, optionally including level bonuses. Clamps result between 0 and max experience table level.
-int __stdcall GetSkillLevel(struct D2UnitStrc * pUnit, struct D2SkillStrc * pSkill, BOOL bApplyBonus);
-int32_t __stdcall GetSkillBonus(struct D2UnitStrc * pUnit, eD2Skills eSkill);
+int __stdcall GetSkillLevel(struct UNIT * pUnit, struct D2SkillStrc * pSkill, BOOL bApplyBonus);
+int32_t __stdcall GetSkillBonus(struct UNIT * pUnit, eD2Skills eSkill);
 void __stdcall SetSkillMode(struct D2SkillStrc * pSkill, uint32_t nMode);
 int32_t __stdcall GetMode(struct D2SkillStrc * pSkill);
 int32_t __stdcall GetParam1(struct D2SkillStrc * pSkill);
@@ -5205,10 +5206,10 @@ void __stdcall SetParam4(struct D2SkillStrc * pSkill, int32_t nPar4);
 void __stdcall SetFlags(struct D2SkillStrc * pSkill, int32_t nFlags);
 int32_t __stdcall GetFlags(struct D2SkillStrc * pSkill);
 // Returns 1 if pUnit meets all prerequisites to skill-point-invest in eSkill, 0 otherwise. Checks: skill index in range and txt entry valid; unit level >= required level; up to three prerequisite skills (reqskill[0..2]) each owned and at level >= 1. Used by the skill tree UI/server to gate skill point allocation.
-BOOL __stdcall SkillCalcIfWeCanSkillThisSkill(struct D2UnitStrc * pUnit, eD2Skills eSkill);
-uint32_t __stdcall CheckRequiredAttributes(struct D2UnitStrc * pUnit, eD2Skills eSkill);
-uint32_t __stdcall CalcToHit(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLevel);
-int32_t __stdcall GetTotalSkillLevel(struct D2UnitStrc * pUnit, eD2Skills eSkill);
+BOOL __stdcall SkillCalcIfWeCanSkillThisSkill(struct UNIT * pUnit, eD2Skills eSkill);
+uint32_t __stdcall CheckRequiredAttributes(struct UNIT * pUnit, eD2Skills eSkill);
+uint32_t __stdcall CalcToHit(struct UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLevel);
+int32_t __stdcall GetTotalSkillLevel(struct UNIT * pUnit, eD2Skills eSkill);
 // SKILLCALC VM: Evaluates Skills.txt calc[0-5] expressions.
 // Stack-based bytecode VM with operators: +, -, *, /, min, max, if
 // Reads: skill level, synergies (SERVER_Synergy1), masteries, +skills gear
@@ -5219,115 +5220,115 @@ int32_t __stdcall GetTotalSkillLevel(struct D2UnitStrc * pUnit, eD2Skills eSkill
 // Heart of skill scaling system.
 int32_t __stdcall CalcManaCost(eD2Skills eSkillId, int32_t nSkillLevel);
 // Calculates the minimum elemental damage for a skill at a given level. Looks up the skill in sgptDataTable, computes base min damage from EMinLev breakpoints and EMin, then optionally evaluates the EDmgSymPerCalc formula via SKILLS_CompileSkillFormula, and if bApplyMastery is set, further scales by the caster's elemental mastery passive stat. Returns 0 if skill ID or level is invalid.
-int32_t __stdcall MinDamage(struct D2UnitStrc * pUnit, int32_t eSkillId, int32_t nSkillLevel, BOOL bApplyMastery);
-int32_t __stdcall MaxDamage(struct D2UnitStrc * pUnit, int32_t eSkillId, int32_t nSkillLevel, int32_t bApplyElemBonus);
+int32_t __stdcall MinDamage(struct UNIT * pUnit, int32_t eSkillId, int32_t nSkillLevel, BOOL bApplyMastery);
+int32_t __stdcall MaxDamage(struct UNIT * pUnit, int32_t eSkillId, int32_t nSkillLevel, int32_t bApplyElemBonus);
 // Computes the synergy duration/length bonus for a skill at a given level. Uses the ELevLen breakpoint array (three tiers: levels 1-8, 9-16, 17+) to compute a scaled length offset added to ELen, then optionally evaluates ELenSymPerCalc formula for a percent modifier. Used to calculate e.g. cold duration granted by a synergy skill. Returns 0 if skill or level is invalid.
-int32_t __stdcall GetElementalLength(struct D2UnitStrc * pUnit, int32_t eSkillId, int32_t nSkillLevel, int32_t nUnused);
+int32_t __stdcall GetElementalLength(struct UNIT * pUnit, int32_t eSkillId, int32_t nSkillLevel, int32_t nUnused);
 int32_t __stdcall GetCharClassFromSkillId(int32_t eSkillId);
-uint32_t __stdcall GetCharClassFromSkillIdValidated(int32_t eSkillId, int * pOutCharClass);
+uint32_t __stdcall GetCharClassFromSkillIdValidated(int32_t eSkillId, int * pnPlayerClass);
 int32_t __stdcall GetQuantity(struct D2SkillStrc * pSkill);
 void __stdcall SetQuantity(struct D2SkillStrc * pSkill, int32_t nQuantity);
 // Resolves the visual transform imposed on a unit by its active transformation state (flag 0x08 on eUnitFlagsEx). Iterates the global transform-state list; for each active state with gfxtype==1 (monster form) or gfxtype==2 (player form), writes the target unit type and gfx class to the out-params, and remaps *pAnimMode for cross-type animation compatibility. Returns without writing if no transform state is active or the unit lacks the transform flag.
-void __stdcall GetStateTransformGfx(struct D2UnitStrc * pUnit, eD2UnitType * pUnitType, int * pGfxClass, int * pAnimMode, char * szFile, int32_t nLine);
-int32_t __stdcall GetSkillWeaponClass(struct D2UnitStrc * pUnit, struct D2SkillStrc * pSkill);
-uint32_t __stdcall D2CheckIfCorpseIsConsumable(struct D2UnitStrc * pUnit, int32_t bCheckDead);
-uint32_t __stdcall IsCorpseValidForRevive(struct D2UnitStrc * pUnit);
-int __stdcall IsSelectableCorpse(struct D2UnitStrc * pUnit);
-uint32_t __stdcall CanReviveMonster(struct D2UnitStrc * pUnit);
-int __stdcall IsSelectableCorpse2(struct D2UnitStrc * pUnit);
-int __stdcall IsSelectableCorpse3(struct D2UnitStrc * pUnit);
+void __stdcall GetStateTransformGfx(struct UNIT * pUnit, UNIT_TYPE * pUnitType, int * pGfxClass, int * pAnimMode, char * szFile, int32_t nLine);
+int32_t __stdcall GetSkillWeaponClass(struct UNIT * pUnit, struct D2SkillStrc * pSkill);
+uint32_t __stdcall D2CheckIfCorpseIsConsumable(struct UNIT * pUnit, int32_t bCheckDead);
+uint32_t __stdcall IsCorpseValidForRevive(struct UNIT * pUnit);
+int __stdcall IsSelectableCorpse(struct UNIT * pUnit);
+uint32_t __stdcall CanReviveMonster(struct UNIT * pUnit);
+int __stdcall IsSelectableCorpse2(struct UNIT * pUnit);
+int __stdcall IsSelectableCorpse3(struct UNIT * pUnit);
 // Returns the best matching thrown-weapon bonus value for a unit's equipped throwable item and the given skill. Queries stats 0x159/0x15A/0x15B (min/max/bonus depending on nThrowBonusType 0/1/2) via GetItemStatBonusValues, then iterates entries to find the highest value whose item type matches pUnit1. Returns 0 if the item is not throwable, the skill has no applicable range-2 throwable type, or nThrowBonusType is out of range.
-int32_t __stdcall GetThrownWeaponBonus(struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit1, struct D2SkillStrc * pSkill, int32_t nThrowBonusType, struct D2UnitStrc * pUnit2);
+int32_t __stdcall GetThrownWeaponBonus(struct UNIT * pUnit, struct UNIT * pUnit1, struct D2SkillStrc * pSkill, int32_t nThrowBonusType, struct UNIT * pUnit2);
 // Returns the highest item-type-specific bonus damage for the caster's active skill against a target item. Checks for a thrown weapon bonus first via GetThrownWeaponBonus; if none, queries stat 0x156/0x157/0x158 (min/max/elemental bonus per item type) from the caster's stat list and finds the best matching entry where the item passes IsOfType. nDamageType selects min(0)/max(1)/elemental(2).
-int32_t __stdcall GetItemBonusDamage(struct D2UnitStrc * pUnit, struct D2UnitStrc * pItem, struct D2SkillStrc * pSkill, int32_t nDamageType);
+int32_t __stdcall GetItemBonusDamage(struct UNIT * pUnit, struct UNIT * pItem, struct D2SkillStrc * pSkill, int32_t nDamageType);
 // HasLineOfSight - Tests line-of-sight between two coordinate pairs by calling Collision::TestCollision. Returns 1 if the path is clear (no collision), 0 if blocked. Used by skill targeting and missile pathing.
-uint32_t __stdcall HasLineOfSight(LONG nSrcX, LONG nSrcY, LONG nDestX, LONG nDestY, struct D2RoomStrc * pRoom, int32_t eCollisionFlag);
+uint32_t __stdcall HasLineOfSight(LONG nSrcX, LONG nSrcY, LONG nDestX, LONG nDestY, struct ROOM * pRoom, int32_t eCollisionFlag);
 // HasLineOfSightToUnit - Tests line-of-sight from a coordinate pair to a unit's current position. Gets the unit's position from its path structure and calls Collision::TestCollision. Returns 1 if clear, 0 if blocked.
-uint32_t __stdcall HasLineOfSightToUnit(LONG nSrcX, LONG nSrcY, struct D2UnitStrc * pUnit, int32_t eCollisionFlag);
+uint32_t __stdcall HasLineOfSightToUnit(LONG nSrcX, LONG nSrcY, struct UNIT * pUnit, int32_t eCollisionFlag);
 int32_t __stdcall CalcManaCostShifted(int32_t eSkillId, int32_t nSkillLevel);
 int32_t __stdcall GetParam01WithDiminishing(int32_t nLevel, int32_t nSkillId);
 int32_t __stdcall GetParam45WithDiminishing(int32_t nLevel, int32_t nSkillId);
 // Computes a valid teleport/leap destination for pUnit. Returns 0 immediately if pUnit2 is given and already in melee range. Otherwise derives a target point (pUnit2's position, or the caster's SP1 target if pUnit2 is null), extends 2 tiles past it along the caster->target vector, and validates it: if the cell blocks players (CheckCollisionBlockPlayerType) it searches for free coordinates in the room/neighbors (GetFreeCoordinatesWithNeighboorRooms), failing with 0 if none. Then requires line of sight (HasLineOfSight, COLLISION_LOS_WALL) from caster to the point. On success writes the chosen tile to *pnDestX/*pnDestY and returns whether that coordinate is inside town (sIsCoordInTown). Returns 0 on any failure. Halts via ErrorManager if the caster has no room.
-uint32_t __stdcall FindTeleportPosition(struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, uint32_t * pnDestX, uint32_t * pnDestY);
-// Returns the arrow-modifier skill ID active on pUnit (player or monster with bow/xbow): checks UNITSTAT_item_magicarrow and UNITSTAT_item_explosivearrow stats; writes the stat level to *pnStatLevel if provided. Returns 0x1b (Magic Arrow), 0x29 (Explosive Arrow), 0x1f (default), or 0/–1 if no bow or not applicable.
-int __stdcall GetArrowModifierSkill(struct D2UnitStrc * pUnit, int * pnStatLevel);
+uint32_t __stdcall FindTeleportPosition(struct UNIT * pUnit, struct UNIT * pUnit2, uint32_t * pnDestX, uint32_t * pnDestY);
+// Returns the arrow-modifier skill ID active on pUnit (player or monster with bow/xbow): checks STATS_ITEM_MAGICARROW and STATS_ITEM_EXPLOSIVEARROW stats; writes the stat level to *pnStatLevel if provided. Returns 0x1b (Magic Arrow), 0x29 (Explosive Arrow), 0x1f (default), or 0/–1 if no bow or not applicable.
+int __stdcall GetArrowModifierSkill(struct UNIT * pUnit, int * pnStatLevel);
 uint32_t __stdcall CheckSkillFlagBit1(int32_t nSkillId);
 // Removes the disguise (shapeshift) states from a unit. Iterates sgptDataTable->pAllStatesDataTblFlag0x10 (the list built with bit index 0x10, the disguise states), and for each state currently active on pUnit, removes the associated stat list via RemoveAndRecalc + FreeStatList and clears the state via SetState. Returns 1 if the unit type is eligible (ITEMSTATS_CheckItemStatCostFlag200Bit3), 0 otherwise.
-BOOL __stdcall StatesRemoveDisguiseStates(struct D2UnitStrc * pUnit);
+BOOL __stdcall StatesRemoveDisguiseStates(struct UNIT * pUnit);
 eD2Skills __stdcall GetClassSkillByIndex(uint32_t nClassId, int32_t nSkillIndex);
 int32_t __stdcall AmountOfSkillsByClassId(uint32_t nClassId);
-int32_t __stdcall GetConcentrationDamageBonus(struct D2UnitStrc * pUnit, int32_t nSkillId);
+int32_t __stdcall GetConcentrationDamageBonus(struct UNIT * pUnit, int32_t nSkillId);
 // Computes the kick (Assassin Dragon Talon etc.) damage range and bonus and accumulates it into the three out-params (min/max/bonus). Reads item_kickdamage stat, temporarily marks the equipped weapon and off-hand weapon item-stats active, then derives base min/max from the equipped boots' ItemsTxt nMinDam/nMaxDam plus strength/dexterity %-bonuses (D2ApplyPercent) and the damagepercent/maxdamage_percent stats. Clamps damage% to >= -90. Server-side; no return value, results written through pnMinDamage/pnMaxDamage/pnDamagePercent.
-void __stdcall CalcKickDamage(struct D2UnitStrc * pUnit, int * pnMinDamage, int * pnMaxDamage, int * pnDamagePercent);
-int32_t __stdcall D2GetSkillCalc(struct D2UnitStrc * pUnit, int32_t calc, eD2Skills eSkill, int32_t nSkillLvl);
-uint32_t __stdcall EvalDescCalcBytecode(struct D2UnitStrc * pUnit, uint32_t nCalcOffset, eD2Skills eSkillId, int32_t nSkillLevel);
+void __stdcall CalcKickDamage(struct UNIT * pUnit, int * pnMinDamage, int * pnMaxDamage, int * pnDamagePercent);
+int32_t __stdcall D2GetSkillCalc(struct UNIT * pUnit, int32_t calc, eD2Skills eSkill, int32_t nSkillLvl);
+uint32_t __stdcall EvalDescCalcBytecode(struct UNIT * pUnit, uint32_t nCalcOffset, eD2Skills eSkillId, int32_t nSkillLevel);
 // Recalculates and applies passive-skill stat bonuses for the given skill on pUnit. If the passive state is not yet set, allocates or retrieves the state stat list and writes all passivestat/passivecalc entries at the current skill level; if the level hasn't changed, returns early. If a conflicting passive aura state exists, removes and frees it instead.
-void __stdcall UpdatePassiveSkillStats(struct D2UnitStrc * pUnit, eD2Skills eSkill);
-void __stdcall UpdateAllPassiveSkills(struct D2UnitStrc * pUnit);
-void __stdcall RemoveSkillCallback(struct D2UnitStrc * pUnit, eD2Skills eSkill, char * szSourceFile, int32_t nLine);
+void __stdcall UpdatePassiveSkillStats(struct UNIT * pUnit, eD2Skills eSkill);
+void __stdcall UpdateAllPassiveSkills(struct UNIT * pUnit);
+void __stdcall RemoveSkillCallback(struct UNIT * pUnit, eD2Skills eSkill, char * szSourceFile, int32_t nLine);
 // Grants a skill to a unit. If the unit already owns the skill (pRecord match, nOwnerGUID==-1), increments its level up to the txt-defined max (uncapped for monsters) and refreshes passive stats. Otherwise allocates a new D2SkillStrc from the unit's skill memory pool, sets anim mode (monster vs. player; special-case Druid Left-Hand Swing = 0x10), level=1, and appends it to the skill list. Activates any passive state from the skill txt record.
 // @sourcefile .\SKILLS\Skills.cpp
-struct D2SkillStrc * __stdcall AllocSkill(struct D2UnitStrc * pUnit, eD2Skills eSkill);
-void __stdcall AddSkill(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLevel, int32_t bRemoveAtZero, char * szFile, int32_t nLine);
-void __stdcall AddOrRemoveItemSkillThunk(struct D2UnitStrc * pUnit, int32_t nOwnerGUID, int32_t eSkill, int32_t nLevel, int32_t nCharges, int32_t bRemove);
+struct D2SkillStrc * __stdcall AllocSkill(struct UNIT * pUnit, eD2Skills eSkill);
+void __stdcall AddSkill(struct UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLevel, int32_t bRemoveAtZero, char * szFile, int32_t nLine);
+void __stdcall AddOrRemoveItemSkillThunk(struct UNIT * pUnit, int32_t nOwnerGUID, int32_t eSkill, int32_t nLevel, int32_t nCharges, int32_t bRemove);
 // Validates whether pUnit can currently activate pSkill. Returns an error code: 0=ok/can use (via sIsDelayExpired returning non-zero producing 8), 1=not enough mana or start-mana check failed, 2=no item charges or missing required weapon/quantity, 3=skill record missing or flag2 bit2 clear (not usable), 4=restriction check failed, 5=skill flag bit4 set, 6=skill flag bit5 set, 7=skill level zero. Halts with an internal error if pSkill is null.
-int32_t __stdcall CanUseSkill(struct D2UnitStrc * pUnit, struct D2SkillStrc * pSkill);
+int32_t __stdcall CanUseSkill(struct UNIT * pUnit, struct D2SkillStrc * pSkill);
 // Sets the nLevelBonus field on a unit's skill entry for item-granted skill bonuses (nOwnerGUID == -1). If the skill doesn't exist yet and the bonus is positive, allocates it via AllocSkill and initialises its level to 0. Ignores non-item-owned skills (nOwnerGUID != -1). Calls UpdatePassiveSkillStats after any change to propagate passive stat recalculations.
-void __stdcall SetSkillLevelBonus(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nLevelBonus);
+void __stdcall SetSkillLevelBonus(struct UNIT * pUnit, eD2Skills eSkill, int32_t nLevelBonus);
 // Adjusts the +skill-level bonus (nLevelBonus) for the given skill on a unit's innate skill list (owner GUID -1). Searches the unit's skill list for the matching skill; if absent and nDelta>0, allocates it (initializing nLevel to 0 and updating passive stats). Adds nDelta to nLevelBonus, clamping the result to a floor of 0. No-op for negative delta when the skill isn't present.
-void __stdcall AdjustSkillLevelBonus(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nDelta);
+void __stdcall AdjustSkillLevelBonus(struct UNIT * pUnit, eD2Skills eSkill, int32_t nDelta);
 // Calculates the minimum damage for a skill at a given level. For kick skills (skills.txt Kick flag, D2SkillsTxt byte +5 mask 0x2), derives base from STR+DEX-20 (player) or level×3 (non-player), floored at 1, returned as /4 shifted left 8. For other skills, optionally sources weapon min-damage (SrcDam scaled by percentage) using two-handed detection; adds MinDam txt value plus level-breakpoint bonus (MinLevDam). If DmgSymPerCalc is set, adds a skill-calc percentage bonus. Returns the result shifted left by HitShift bits.
-int32_t __stdcall CalcMinDamage(struct D2UnitStrc * pUnit, int32_t nSkillId, int32_t nSkillLevel, int32_t bUseWeaponDamage);
+int32_t __stdcall CalcMinDamage(struct UNIT * pUnit, int32_t nSkillId, int32_t nSkillLevel, int32_t bUseWeaponDamage);
 // Calculates the maximum damage for a skill at a given level. For kick skills (skills.txt Kick flag, D2SkillsTxt byte +5 mask 0x2), delegates to sCalcBaseDamageFromStats: STR+DEX-20 (player) or level×3, floored at 1, /3 shifted left 8. Otherwise, optionally scales weapon max damage by SrcDam (handling two-handed weapons), adds MaxLev breakpoint bonus and MaxDam base, optionally applies DmgSymPerCalc formula percent modifier, and finally left-shifts by HitShift. bUseWeaponDamage controls whether weapon damage contributes.
-int32_t __stdcall CalcMaxDamage(struct D2UnitStrc * pUnit, int32_t nSkillId, int32_t nSkillLevel, int32_t bUseWeaponDamage);
+int32_t __stdcall CalcMaxDamage(struct UNIT * pUnit, int32_t nSkillId, int32_t nSkillLevel, int32_t bUseWeaponDamage);
 // Initialises a unit's skill list with class default skills if not already populated. Checks whether the base Attack skill (skill 0, nOwnerGUID -1) is present; if not, allocates it plus all class-specific skills from CharStats.txt (up to 10 entries). Also ensures left and right skill slots are assigned, defaulting to Attack (left) and skill 0 (right) if unset.
-void __stdcall FillSkillsList(struct D2UnitStrc * pUnit);
+void __stdcall FillSkillsList(struct UNIT * pUnit);
 } // namespace D2Common::Skills
 namespace D2Common::Src::LogManager {
 void __fastcall LoggingEnableLogFile(BOOL bEnable);
 } // namespace D2Common::Src::LogManager
 namespace D2Common::Stats::StatsEx {
 // Allocates a simple D2StatListStrc (60 bytes). Used for child stat lists (item bonuses, buff overlays, aura effects). Does NOT allocate the extended fields (full stats, state flags).
-struct D2StatListStrc * __stdcall AllocStatList(struct D2PoolManagerStrc * pMemory, int32_t nFlags, int32_t nFrame, eD2UnitType eUnitType, int32_t dwUnitGUID);
-eD2UnitType __stdcall GetOwnerType(struct D2StatListExStrc * pStatList);
-int32_t __stdcall GetUnitTotalStats(struct D2UnitStrc * pUnit);
+struct D2StatListStrc * __stdcall AllocStatList(struct D2PoolManagerStrc * pMemory, int32_t nFlags, int32_t nFrame, UNIT_TYPE eUnitType, int32_t dwUnitGUID);
+UNIT_TYPE __stdcall GetOwnerType(struct D2StatListExStrc * pStatList);
+int32_t __stdcall GetUnitTotalStats(struct UNIT * pUnit);
 int32_t __stdcall GetOwnerGUID(struct D2StatListExStrc * pStatList);
 void __stdcall SetState(struct D2StatListExStrc * pStatsEx, eD2States eState);
 eD2States __stdcall GetState(struct D2StatListExStrc * pStatList);
 void __stdcall SetTimeoutWithFlag(struct D2StatListExStrc * pStatList, int32_t nTimeout);
 int __stdcall GetExpireFrame(struct D2StatListExStrc * pStatList);
-int32_t __stdcall GetUnitStat(struct D2UnitStrc * pUnit, eD2UnitStat eUnitStat, uint16_t nLayer);
+int32_t __stdcall GetUnitStat(struct UNIT * pUnit, eD2UnitStat eUnitStat, uint16_t nLayer);
 // Returns unsigned stat value for the given stat ID and layer from the unit's D2StatListExStrc. Uses ItemStatCost.txt minimum/shifted calculation.
 // @blizzard StatsGetCurrentStat
-int __stdcall StatsGetCurrentStat(struct D2UnitStrc * pUnit, eD2UnitStat eUnitStat, uint16_t nLayer);
-int32_t __stdcall UnitGetStatValueUnchecked(struct D2UnitStrc * pUnit, eD2UnitStat eUnitStat, uint32_t nLayer);
-int32_t __stdcall GetStatBonusFromLists(struct D2UnitStrc * pUnit, eD2UnitStat eUnitStat, uint32_t nLayer);
-struct D2StatListExStrc * __stdcall GetStatsByState(struct D2UnitStrc * pUnit, eD2States eState);
+int __stdcall StatsGetCurrentStat(struct UNIT * pUnit, eD2UnitStat eUnitStat, uint16_t nLayer);
+int32_t __stdcall UnitGetStatValueUnchecked(struct UNIT * pUnit, eD2UnitStat eUnitStat, uint32_t nLayer);
+int32_t __stdcall GetStatBonusFromLists(struct UNIT * pUnit, eD2UnitStat eUnitStat, uint32_t nLayer);
+struct D2StatListExStrc * __stdcall GetStatsByState(struct UNIT * pUnit, eD2States eState);
 struct D2StatListExStrc * __stdcall FindStatListWithFlags(struct D2StatListExStrc * pStatList, uint32_t nFlags);
-struct D2StatListExStrc * __stdcall GetStatsByFlags(struct D2UnitStrc * pUnit, uint32_t nStatListFlags);
-struct D2StatListExStrc * __stdcall GetStatListByStateOrFlagsIfNotExists(struct D2UnitStrc * pUnit, eD2States eState, uint32_t nStatListFlags);
-struct D2StatListExStrc * __stdcall GetStatList(struct D2UnitStrc * pUnit, eD2States eState, uint32_t eStatListFlags);
-struct D2UnitStrc * __stdcall SeverItemGetOwner(struct D2UnitStrc * pUnit, uint32_t * pbStatNotDynamic);
+struct D2StatListExStrc * __stdcall GetStatsByFlags(struct UNIT * pUnit, uint32_t nStatListFlags);
+struct D2StatListExStrc * __stdcall GetStatListByStateOrFlagsIfNotExists(struct UNIT * pUnit, eD2States eState, uint32_t nStatListFlags);
+struct D2StatListExStrc * __stdcall GetStatList(struct UNIT * pUnit, eD2States eState, uint32_t eStatListFlags);
+struct UNIT * __stdcall SeverItemGetOwner(struct UNIT * pUnit, uint32_t * pbStatNotDynamic);
 // For a unit whose StatsEx has the root flag, binary-searches the changed-stat list for eUnitStat. If not found in the changed set, binary-searches the base stat array and invokes pfnCallback as a callback(nStatValue, pUnit2) with the current unchanged stat value.
-void __stdcall DispatchUnchangedStatToCallback(struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, eD2UnitStat eUnitStat, pfnStatChangedCb pfnCallback);
+void __stdcall DispatchUnchangedStatToCallback(struct UNIT * pUnit, struct UNIT * pUnit2, eD2UnitStat eUnitStat, pfnStatChangedCb pfnCallback);
 // Iterates all changed-stat IDs in pUnit's StatsEx, binary-searches each into the base stat array to get the current value, and invokes pfnCallback as a callback(nStatValue, pUnit2) for each. Only runs if pUnit has a root StatsEx with at least one changed stat.
-void __stdcall IterateChangedStats(struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, pfnStatChangedCb pfnCallback);
-void __stdcall ClearChangedStatFlags(struct D2UnitStrc * pUnit);
+void __stdcall IterateChangedStats(struct UNIT * pUnit, struct UNIT * pUnit2, pfnStatChangedCb pfnCallback);
+void __stdcall ClearChangedStatFlags(struct UNIT * pUnit);
 // @blizzard StatsGetAlignment
-int32_t __stdcall StatsGetAlignment(struct D2UnitStrc * pUnit);
-uint32_t __stdcall IsOverlayPending(struct D2UnitStrc * pUnit);
+int32_t __stdcall StatsGetAlignment(struct UNIT * pUnit);
+uint32_t __stdcall IsOverlayPending(struct UNIT * pUnit);
 int32_t __stdcall GetStatByState(struct D2StatListExStrc * pStatList, eD2UnitStat eUnitStat);
 int32_t __stdcall CopyStatsToBuffer(struct D2StatListExStrc * pStatListEx, struct D2StatStrc * pOutput, int32_t nOutputSize);
 void __stdcall SetExpireFunc(struct D2StatListExStrc * pStatsEx, PFN_StatExpireCallback pfnExpire);
 int __stdcall GetBaseStatValue(struct D2StatListExStrc * pStatList, eD2UnitStat eUnitStat, uint32_t nLayer);
-int32_t __stdcall GetMaxLifeFromUnit(struct D2UnitStrc * pUnit);
-int32_t __stdcall GetMaxManaFromUnit(struct D2UnitStrc * pUnit);
-int32_t __stdcall GetMaxStaminaFromUnit(struct D2UnitStrc * pUnit);
-int32_t __stdcall GetMaxDurabilityFromUnit(struct D2UnitStrc * pUnit);
-int32_t __stdcall GetMaxDamageFromUnit(struct D2UnitStrc * pUnit, BOOL bCheckSecondaryDamage);
-int32_t __stdcall GetMinDamageFromUnit(struct D2UnitStrc * pUnit, BOOL bCheckSecondaryDamage);
-int32_t __stdcall GetDefenseFromUnit(struct D2UnitStrc * pUnit);
-int32_t __stdcall GetStatForDamageCalc(struct D2UnitStrc * pUnit2, struct D2UnitStrc * pUnit, eD2UnitStat eUnitStat);
+int32_t __stdcall GetMaxLifeFromUnit(struct UNIT * pUnit);
+int32_t __stdcall GetMaxManaFromUnit(struct UNIT * pUnit);
+int32_t __stdcall GetMaxStaminaFromUnit(struct UNIT * pUnit);
+int32_t __stdcall GetMaxDurabilityFromUnit(struct UNIT * pUnit);
+int32_t __stdcall GetMaxDamageFromUnit(struct UNIT * pUnit, BOOL bCheckSecondaryDamage);
+int32_t __stdcall GetMinDamageFromUnit(struct UNIT * pUnit, BOOL bCheckSecondaryDamage);
+int32_t __stdcall GetDefenseFromUnit(struct UNIT * pUnit);
+int32_t __stdcall GetStatForDamageCalc(struct UNIT * pUnit2, struct UNIT * pUnit, eD2UnitStat eUnitStat);
 int __stdcall GetFullListPtr(struct D2StatListExStrc * pStatList);
 void __stdcall SetStatListTimeout(struct D2StatListExStrc * pStatList, int32_t nTimeout);
 void __stdcall SetSkillId(struct D2StatListExStrc * pStatsEx, eD2Skills eSkill);
@@ -5335,34 +5336,34 @@ eD2Skills __stdcall GetSkillId(struct D2StatListExStrc * pStatList);
 void __stdcall SetSkillLevel(struct D2StatListExStrc * pStatsEx, int32_t nSkillLevel);
 int __stdcall GetSkillLevel(struct D2StatListExStrc * pStatListEx);
 int32_t __stdcall CopyStatPairsFromStatList(struct D2StatListExStrc * nStatListPtr, uint32_t nStatId, struct D2StatStrc * pOutStatPairs, int32_t nMaxCount);
-int32_t __stdcall GetItemStatBonusValues(struct D2UnitStrc * pItem, uint32_t nStatIndex, struct D2StatStrc * pOutStatPairs, int32_t nMaxCount);
+int32_t __stdcall GetItemStatBonusValues(struct UNIT * pItem, uint32_t nStatIndex, struct D2StatStrc * pOutStatPairs, int32_t nMaxCount);
 void __stdcall FreeStatList(struct D2StatListStrc * pStatList);
-struct D2StatListExStrc * __stdcall AllocStatListEx(struct D2UnitStrc * pUnit, uint32_t dwFlags, fpStatListExChangeCb pfnStatChangeCb, ::SGAMEDATA * pGame);
+struct D2StatListExStrc * __stdcall AllocStatListEx(struct UNIT * pUnit, uint32_t dwFlags, fpStatListExChangeCb pfnStatChangeCb, ::SGAMEDATA * pGame);
 // Attaches child stat list pStatsEx to pOp45Owner's main D2StatListExStrc, then propagates the child's stats into the parent. Detaches/recalcs first and guards against link cycles. If the child has flag 0x2000 (INACTIVE) it is linked into the parent's pInactiveHead chain and returns; otherwise it is linked into the pActiveHead chain. For state stat lists with op4/op5-dependent stats it pre-applies their complex formulas (ApplyComplexStatFormula). Then it walks the child's effective/base stat array and calls PropagateStatChange for each into the parent: when bActive==0 it sets the 0x40000000 (NOCALCBONUS) flag and SKIPS stats flagged damagerelated; when bActive!=0 it clears that flag and propagates every stat. No return; mutates both lists and the unit's aggregate stats.
-void __stdcall AttachStatListToUnit(struct D2UnitStrc * pOp45Owner, struct D2StatListExStrc * pStatsEx, int32_t bActive);
+void __stdcall AttachStatListToUnit(struct UNIT * pOp45Owner, struct D2StatListExStrc * pStatsEx, int32_t bActive);
 // Adds nValue to stat (eUnitStat, nSubIndex) in pStatsEx's base array. Inserts the stat entry if absent; removes it if the result is zero. Propagates the delta up the parent chain via PropagateStatChange. Tracks the stat in the changed-stat list for player-owned root stat lists.
 void __stdcall AddStatValue(struct D2StatListExStrc * pStatsEx, eD2UnitStat eUnitStat, int32_t nValue, uint16_t nSubIndex);
 // Sets a stat to an absolute value in a D2StatListExStrc's base-stat array. Packs (eUnitStat, low subindex) into a single key, binary-searches the sorted stat array, and either updates an existing entry or inserts a new one. If nValue==0, removes the entry entirely. Computes the delta and propagates it via PropagateStatChange. For player-owned stat lists with the dirty flag set, records the changed stat via sTrackChangedStat for client sync. Returns 1 if the value changed, 0 if already equal or list is null.
 BOOL __stdcall SetStatValue(struct D2StatListExStrc * pStatEx, eD2UnitStat eUnitStat, int32_t nValue, uint16_t low);
 void __stdcall D2AddStatToStatsListEx(struct D2StatListExStrc * pStatsEx, eD2UnitStat eUnitStat, int32_t nValue, uint16_t nLayer);
-void __stdcall SetStatValueInBaseArraySafe(struct D2StatListExStrc * pStatList, eD2UnitStat eUnitStat, int32_t nValue, uint32_t nLayer, struct D2UnitStrc * pUnit);
-void __stdcall SetUnitStat(struct D2UnitStrc * pUnit, eD2UnitStat eUnitStat, int32_t nValue, uint16_t nLayer);
-void __stdcall AddUnitStat(struct D2UnitStrc * pUnit, eD2UnitStat eUnitStat, int32_t nValue, int16_t nLayer);
-void __stdcall MarkUnitStatsChanged(struct D2UnitStrc * pUnit);
+void __stdcall SetStatValueInBaseArraySafe(struct D2StatListExStrc * pStatList, eD2UnitStat eUnitStat, int32_t nValue, uint32_t nLayer, struct UNIT * pUnit);
+void __stdcall SetUnitStat(struct UNIT * pUnit, eD2UnitStat eUnitStat, int32_t nValue, uint16_t nLayer);
+void __stdcall AddUnitStat(struct UNIT * pUnit, eD2UnitStat eUnitStat, int32_t nValue, int16_t nLayer);
+void __stdcall MarkUnitStatsChanged(struct UNIT * pUnit);
 // Iteratively removes all stats from pStatList whose value is non-zero (treating them as child-list references). For each iteration, binary-searches the base stat array for the first stat entry, removes it via sRemoveStatFromArray, propagates the negated value through PropagateStatChange, and if the owner is a player notifies the stat tracking system. Loops until no stats remain. No-op on NULL input.
 void __stdcall RemoveAllStats(struct D2StatListExStrc * pStatList);
-void __stdcall RemoveAllStatsFromOverlay(struct D2UnitStrc * pUnit);
+void __stdcall RemoveAllStatsFromOverlay(struct UNIT * pUnit);
 // Walks the active child stat-list chain of pUnit and frees any timed (flag bit 2) stat lists whose timeout has expired. When nFrameNumber is 0, decrements each timeout counter by 1 and frees on reaching zero; otherwise frees all whose timeout field is <= nFrameNumber.
-void __stdcall RemoveStatListAfterTimeout(struct D2UnitStrc * pUnit, int32_t nFrameNumber);
+void __stdcall RemoveStatListAfterTimeout(struct UNIT * pUnit, int32_t nFrameNumber);
 void __stdcall MergeBaseStats(struct D2StatListExStrc * pStatListExDest, struct D2StatListExStrc * pStatListExSource);
-void __stdcall RecalcAfterRemove(struct D2UnitStrc * pUnit);
+void __stdcall RecalcAfterRemove(struct UNIT * pUnit);
 // Clamps a unit's stamina, mana, and hitpoints to their respective maximum values by querying the minimum shifted stat value from ItemStatCost.txt (IDs 10, 8, 6) and calling AddStatValue with a negative delta when any resource exceeds its cap.
-void __stdcall UpdateResourceStats(struct D2UnitStrc * pUnit);
+void __stdcall UpdateResourceStats(struct UNIT * pUnit);
 // After a gem/rune is socketed into pUnit2 (worn by pUnit), recalculates all op=6/7 dependent stats on pUnit. Iterates pUnit2's full stat list, finds stats with op-dependent cross-references (opStat1/2/3), recalculates their combined values, and writes them back via sSetFullStatValue.
-void __stdcall ItemUpdateStatsAfterSocketing(struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2);
-void __stdcall RemoveAndRecalc(struct D2UnitStrc * pUnit, struct D2StatListExStrc * pStatListEx);
-void __stdcall RemoveFromOwnerAndRecalc(struct D2UnitStrc * pOwner, struct D2UnitStrc * pUnit);
-void __stdcall SetItemStatActive(struct D2UnitStrc * pUnit, struct D2UnitStrc * pItem, int32_t bActive);
+void __stdcall ItemUpdateStatsAfterSocketing(struct UNIT * pUnit, struct UNIT * pUnit2);
+void __stdcall RemoveAndRecalc(struct UNIT * pUnit, struct D2StatListExStrc * pStatListEx);
+void __stdcall RemoveFromOwnerAndRecalc(struct UNIT * pOwner, struct UNIT * pUnit);
+void __stdcall SetItemStatActive(struct UNIT * pUnit, struct UNIT * pItem, int32_t bActive);
 } // namespace D2Common::Stats::StatsEx
 namespace D2Common::Text {
 // @sourcefile .\Text\Text.cpp
@@ -5375,258 +5376,258 @@ int32_t __stdcall CountMessagesOfType2(struct D2SCmdPresetTalkMessageListStrc * 
 uint16_t __stdcall GetMessageByIndex(struct D2SCmdPresetTalkMessageListStrc * pMsgList, int32_t nTargetIndex);
 uint16_t __stdcall OverheadGetMessageType0(struct D2SCmdPresetTalkMessageListStrc * pGSPacketSrv0x27_Text, int32_t nIndex);
 uint16_t __stdcall OverheadGetMessageType1(struct D2SCmdPresetTalkMessageListStrc * pGSPacketSrv0x27_Text, int32_t nTargetIndex);
-void __stdcall BuildPacket0x27Messages(struct D2SCmdPresetTalkMessageListStrc * pTxtMsg, uint8_t * pOutMessageData);
+void __stdcall BuildPacket0x27Messages(struct D2SCmdPresetTalkMessageListStrc * pTextHead, uint8_t * pOutMessageData);
 // @sourcefile .\Text\Text.cpp
-void __stdcall StoreMessages(struct D2SCmdPresetTalkMessageListStrc * pGSPacketSrv0x27_Text, uint8_t * pPacketData);
+void __stdcall StoreMessages(struct D2SCmdPresetTalkMessageListStrc * pTextHead, uint8_t * pPacketData);
 // @sourcefile .\Text\Text.cpp
-void __stdcall SortMessageList(struct D2SCmdPresetTalkMessageListStrc * pGSPacketSrv0x27_Text);
+void __stdcall SortMessageList(struct D2SCmdPresetTalkMessageListStrc * pTextHead);
 } // namespace D2Common::Text
 namespace D2Common::Txt::Cube {
-// Returns a pointer to a cube recipe by index. Validates index against nTxtCubeMainSize and returns pTxtCubeMain[index]. Returns NULL if index is out of bounds.
+// Returns a pointer to a cube recipe by index. Validates index against sgnNumCubeRecipes and returns sgptCubeRecipes[index]. Returns NULL if index is out of bounds.
 struct D2CubeMainTxt * __stdcall GetRecipeByIndex(int32_t nIndex);
-// Returns the total number of cube recipes loaded from CubMain.txt. Returns nTxtCubeMainSize global.
+// Returns the total number of cube recipes loaded from CubMain.txt. Returns sgnNumCubeRecipes global.
 int32_t __stdcall GetRecipeCount();
-void __stdcall DebugTraceHitRoll(struct D2UnitStrc * pUnit, uint32_t dwUnused);
+void __stdcall DebugTraceHitRoll(struct UNIT * pUnit, uint32_t dwUnused);
 } // namespace D2Common::Txt::Cube
 namespace D2Common::Unit {
-void __stdcall RoomLinkUnitToUpdateList(struct D2UnitStrc * pUnit);
-void __stdcall RoomClearUnitUpdateList(struct D2RoomStrc * pRoom);
+void __stdcall RoomLinkUnitToUpdateList(struct UNIT * pUnit);
+void __stdcall RoomClearUnitUpdateList(struct ROOM * pRoom);
 // DrlgRoomIsUnitInRoom - Checks whether a unit exists in a given room's unit list by iterating the pRoomFirstUnit chain. Returns 1 if found, 0 otherwise.
-BOOL __stdcall DrlgRoomIsUnitInRoom(struct D2RoomStrc * pRoom, struct D2UnitStrc * pUnit);
+BOOL __stdcall DrlgRoomIsUnitInRoom(struct ROOM * pRoom, struct UNIT * pUnit);
 // DrlgRoomAddUnitToRoomList - Core function that prepends a unit to a room's unit linked list. Checks collision flags, links via pRoomFirstUnit, increments allied count for players/allied monsters.
-BOOL __stdcall DrlgRoomAddUnitToRoomList(struct D2UnitStrc * pUnit, struct D2RoomStrc * pRoom, eD2UnitType nUnitType);
+BOOL __stdcall DrlgRoomAddUnitToRoomList(struct UNIT * pUnit, struct ROOM * pRoom, UNIT_TYPE nUnitType);
 // DrlgRoomAddUnitToRoom - Adds a unit to a room's unit list. Wrapper for DrlgRoomAddUnitToRoomList with bUpdate=1. Called by DropItem, AllocDynamicPath, AllocObjectData.
-void __stdcall DrlgRoomAddUnitToRoom(struct D2UnitStrc * pUnit, struct D2RoomStrc * pRoom);
+void __stdcall DrlgRoomAddUnitToRoom(struct UNIT * pUnit, struct ROOM * pRoom);
 // Unlinks pUnit from its current room's unit linked-list and clears its room reference. Walks the room's unit list via pRoomNext, patches the predecessor's link when found, then calls DrlgRoomDecreaseAlliedCount if the unit is a player or an allied monster. Also removes the unit from the room update list and clears UNITFLAG_ISLINKREFRESHMSG. Halts with an internal error if pUnit is null or if it has a pRoomNext but no room pointer.
-void __stdcall RemoveUnitFromRoom(struct D2UnitStrc * pUnit);
+void __stdcall RemoveUnitFromRoom(struct UNIT * pUnit);
 // DrlgRoomClearUnitRoomLink - Clears a unit's association with its current room. For dynamic path units, clears path position. For static path units (objects/items), removes from room and nullifies room pointer.
-void __stdcall DrlgRoomClearUnitRoomLink(struct D2UnitStrc * pUnit);
+void __stdcall DrlgRoomClearUnitRoomLink(struct UNIT * pUnit);
 } // namespace D2Common::Unit
 namespace D2Common::Units {
-inline eD2UnitType __fastcall GetType(struct D2UnitStrc * pUnit);
-__attribute__((noinline)) inline uint32_t __fastcall CheckFlags(struct D2UnitStrc * pUnit, eD2UnitFlags nFlagsC4);
-__attribute__((noinline)) inline int32_t __fastcall GetGUID(struct D2UnitStrc * pUnit);
-__attribute__((noinline)) inline int32_t __fastcall GetClassId(struct D2UnitStrc * pUnit);
-inline eD2PlayerAnimMode __fastcall GetAnimMode(struct D2UnitStrc * pUnit);
-__attribute__((noinline)) inline int32_t __fastcall GetXPosFromDynamicPathUnit(struct D2UnitStrc * pUnit);
-__attribute__((noinline)) inline int32_t __fastcall GetYPosFromDynamicPathUnit(struct D2UnitStrc * pUnit);
-__attribute__((noinline)) inline uint32_t __fastcall CheckFlagWithMask(struct D2UnitStrc * pUnit, uint32_t dwMask);
-inline struct D2PoolManagerStrc * __fastcall GetMemPool(struct D2UnitStrc * pUnit);
-uint8_t __stdcall GetDirection(struct D2UnitStrc * pUnit);
-struct D2SkillStrc * __stdcall GetFirstSkill(struct D2UnitStrc * pUnit);
-struct D2SkillStrc * __stdcall GetLeftSkill(struct D2UnitStrc * pUnit);
-struct D2SkillStrc * __stdcall GetRightSkill(struct D2UnitStrc * pUnit);
-void __stdcall SetCurrentSkill(struct D2UnitStrc * pUnit, struct D2SkillStrc * pSkill);
-struct D2SkillStrc * __stdcall GetCurrentSkill(struct D2UnitStrc * pUnit);
+inline UNIT_TYPE __fastcall GetType(struct UNIT * pUnit);
+__attribute__((noinline)) inline uint32_t __fastcall CheckFlags(struct UNIT * pUnit, eD2UnitFlags nFlagsC4);
+__attribute__((noinline)) inline int32_t __fastcall GetGUID(struct UNIT * pUnit);
+__attribute__((noinline)) inline int32_t __fastcall GetClassId(struct UNIT * pUnit);
+inline eD2PlayerAnimMode __fastcall GetAnimMode(struct UNIT * pUnit);
+__attribute__((noinline)) inline int32_t __fastcall GetXPosFromDynamicPathUnit(struct UNIT * pUnit);
+__attribute__((noinline)) inline int32_t __fastcall GetYPosFromDynamicPathUnit(struct UNIT * pUnit);
+__attribute__((noinline)) inline uint32_t __fastcall CheckFlagWithMask(struct UNIT * pUnit, uint32_t dwMask);
+inline struct D2PoolManagerStrc * __fastcall GetMemPool(struct UNIT * pUnit);
+uint8_t __stdcall GetDirection(struct UNIT * pUnit);
+struct D2SkillStrc * __stdcall GetFirstSkill(struct UNIT * pUnit);
+struct D2SkillStrc * __stdcall GetLeftSkill(struct UNIT * pUnit);
+struct D2SkillStrc * __stdcall GetRightSkill(struct UNIT * pUnit);
+void __stdcall SetCurrentSkill(struct UNIT * pUnit, struct D2SkillStrc * pSkill);
+struct D2SkillStrc * __stdcall GetCurrentSkill(struct UNIT * pUnit);
 // @sourcefile .\UNITS\Units.cpp
-struct D2UnitStrc * __stdcall AllocUnit(struct D2PoolManagerStrc * pMemory, eD2UnitType eUnitType);
+struct UNIT * __stdcall AllocUnit(struct D2PoolManagerStrc * pMemory, UNIT_TYPE eUnitType);
 // @sourcefile .\UNITS\Units.cpp
-void __stdcall Free(struct D2UnitStrc * pUnit);
-int32_t __stdcall GetPrecisionX(struct D2UnitStrc * pUnit);
-int32_t __stdcall GetPrecisionY(struct D2UnitStrc * pUnit);
-void __stdcall SetXForStaticUnit(struct D2UnitStrc * pUnit, int32_t nX);
-void __stdcall SetYForStaticUnit(struct D2UnitStrc * pUnit, int32_t nY);
-int32_t __stdcall GetUnitSizeX(struct D2UnitStrc * pUnit);
-int32_t __stdcall GetUnitSizeY(struct D2UnitStrc * pUnit);
-int32_t __stdcall GetScreenX(struct D2UnitStrc * pUnit);
-int32_t __stdcall GetScreenY(struct D2UnitStrc * pUnit);
+void __stdcall Free(struct UNIT * pUnit);
+int32_t __stdcall GetPrecisionX(struct UNIT * pUnit);
+int32_t __stdcall GetPrecisionY(struct UNIT * pUnit);
+void __stdcall SetXForStaticUnit(struct UNIT * pUnit, int32_t nX);
+void __stdcall SetYForStaticUnit(struct UNIT * pUnit, int32_t nY);
+int32_t __stdcall GetUnitSizeX(struct UNIT * pUnit);
+int32_t __stdcall GetUnitSizeY(struct UNIT * pUnit);
+int32_t __stdcall GetScreenX(struct UNIT * pUnit);
+int32_t __stdcall GetScreenY(struct UNIT * pUnit);
 // NOTE: Return type changed void→short int (1 callers, MEDIUM confidence)
-void __stdcall GetCoords(struct D2UnitStrc * pUnit, POINT * pPoint);
-void __stdcall GetScreenCoords(struct D2UnitStrc * pUnit, POINT * pPoint);
+void __stdcall GetCoords(struct UNIT * pUnit, POINT * pPoint);
+void __stdcall GetScreenCoords(struct UNIT * pUnit, POINT * pPoint);
 // Returns nothing: every exit leaves AddCollisionVector's or GetUnitSizeY's EAX, and none of the 17 call sites reads it.
-void __stdcall BlockCollisionPath(struct D2UnitStrc * pUnit, struct D2RoomStrc * pRoom, int32_t nX, int32_t nY);
-void __stdcall InitStaticPath(struct D2UnitStrc * pUnit, struct D2RoomStrc * pRoom, int32_t nX, int32_t nY);
+void __stdcall BlockCollisionPath(struct UNIT * pUnit, struct ROOM * pRoom, int32_t nX, int32_t nY);
+void __stdcall InitStaticPath(struct UNIT * pUnit, struct ROOM * pRoom, int32_t nX, int32_t nY);
 // @blizzard UnitGetRoom
-struct D2RoomStrc * __stdcall UnitGetRoom(struct D2UnitStrc * pUnit);
-void __stdcall SetTargetUnitForDynamicUnit(struct D2UnitStrc * pUnit, struct D2UnitStrc * pTargetUnit);
-void __stdcall GetRunAndWalkVelocityForPlayer(struct D2UnitStrc * nUnused, int32_t ePlayerClassId, int * pWalkVelocity, int * pRunVelocity);
-void __stdcall SetAnimData(struct D2UnitStrc * pUnit, int32_t nUnitType, int32_t nClassId, int32_t nMode);
-uint32_t __stdcall NeedsRoomUpdate(struct D2UnitStrc * pUnit);
-void __stdcall SetCurrentRoomInvalid(struct D2UnitStrc * pUnit, int32_t bInvalid);
-void __stdcall RefreshInventory(struct D2UnitStrc * pUnit, BOOL bHasInventory);
+struct ROOM * __stdcall UnitGetRoom(struct UNIT * pUnit);
+void __stdcall SetTargetUnitForDynamicUnit(struct UNIT * pUnit, struct UNIT * pTargetUnit);
+void __stdcall GetRunAndWalkVelocityForPlayer(struct UNIT * nUnused, int32_t ePlayerClassId, int * pWalkVelocity, int * pRunVelocity);
+void __stdcall SetAnimData(struct UNIT * pUnit, int32_t nUnitType, int32_t nClassId, int32_t nMode);
+uint32_t __stdcall NeedsRoomUpdate(struct UNIT * pUnit);
+void __stdcall SetCurrentRoomInvalid(struct UNIT * pUnit, int32_t bInvalid);
+void __stdcall RefreshInventory(struct UNIT * pUnit, BOOL bHasInventory);
 // Returns the eInventoryPage for a given unit and page index. For players, maps nInvPage (1-4) to trade/transmog/bank pages, or performs a class-specific lookup. For monsters, always returns INVPAGE_Monster. For objects, recognises Guild Vault (0x152) and Trophy Case (0x153). Returns INVPAGE_None on mismatch or null input (halts on null). RETURN WIDTH: every exit writes the whole of EAX (MOV EAX,imm32 / LEA EAX,[EAX*4+8] / MOV EAX,[ECX*8+0x744548]) and InitializeiInventoryPages takes it with MOV ESI,EAX - no MOVZX anywhere.
-int32_t __stdcall GetInventoryRecordId(struct D2UnitStrc * pUnit, uint8_t nInvPage, BOOL bLoD);
-struct D2LightMapStrc * __stdcall GetLightMap(struct D2UnitStrc * pUnit);
-int32_t __stdcall GetAnimOrSeqMode(struct D2UnitStrc * pUnit);
-void __stdcall InitSequence(struct D2UnitStrc * pUnit);
-void __stdcall SetSequenceFrame(struct D2UnitStrc * pUnit, int32_t nSequenceFrame);
-void __stdcall UpdateFrame(struct D2UnitStrc * pUnit);
-void __stdcall SetFrameNonRate(struct D2UnitStrc * pUnit, int32_t nRate, int32_t nFailRate);
-void __stdcall SetAnimationSpeed(struct D2UnitStrc * pUnit, int32_t nSpeed);
-uint32_t __stdcall IsAtEndOfFrameCycle(struct D2UnitStrc * pUnit);
-void __stdcall GetShiftedFrameMetrics(struct D2UnitStrc * pUnit, int * pCurrentFrame, int * pFrameCount);
-BOOL __stdcall HasCollision(struct D2UnitStrc * pUnit);
-BOOL __stdcall IsDoor(struct D2UnitStrc * pUnit);
-BOOL __stdcall IsShrine(struct D2UnitStrc * pUnit);
-struct D2ObjectsTxt * __stdcall GetObjectTxtRecordFromObject(struct D2UnitStrc * pUnit);
-struct D2ShrinesTxt * __stdcall GetShrineTxtRecordFromObject(struct D2UnitStrc * pUnit);
-void __stdcall SetShrineTxtRecordInObjectData(struct D2UnitStrc * pUnit, struct D2ShrinesTxt * pShrinesTxt);
-void __stdcall UpdateDirectionAndSpeed(struct D2UnitStrc * pUnit, int32_t nX, int32_t nY);
-void __stdcall StoreOwnerInfo(struct D2UnitStrc * pUnit, eD2UnitType eUnitType, int32_t nOwnerId);
-void __stdcall StoreOwner(struct D2UnitStrc * pUnit, struct D2UnitStrc * pOwner);
-void __stdcall StoreLastAttacker(struct D2UnitStrc * pUnit, struct D2UnitStrc * pKiller);
-int __stdcall GetDirectionToCoords(struct D2UnitStrc * pUnit, int32_t nNewX, int32_t nNewY);
-void __stdcall SetOverlay(struct D2UnitStrc * pUnit, uint32_t nOverlay, int32_t nLayer);
-int32_t __stdcall GetBeltType(struct D2UnitStrc * pUnit);
-int32_t __stdcall GetCurrentLifePercentage(struct D2UnitStrc * pUnit);
-BOOL __stdcall IsSoftMonster(struct D2UnitStrc * pUnit);
+int32_t __stdcall GetInventoryRecordId(struct UNIT * pUnit, uint8_t nInvPage, BOOL bLoD);
+struct D2LightMapStrc * __stdcall GetLightMap(struct UNIT * pUnit);
+int32_t __stdcall GetAnimOrSeqMode(struct UNIT * pUnit);
+void __stdcall InitSequence(struct UNIT * pUnit);
+void __stdcall SetSequenceFrame(struct UNIT * pUnit, int32_t nSequenceFrame);
+void __stdcall UpdateFrame(struct UNIT * pUnit);
+void __stdcall SetFrameNonRate(struct UNIT * pUnit, int32_t nRate, int32_t nFailRate);
+void __stdcall SetAnimationSpeed(struct UNIT * pUnit, int32_t nSpeed);
+uint32_t __stdcall IsAtEndOfFrameCycle(struct UNIT * pUnit);
+void __stdcall GetShiftedFrameMetrics(struct UNIT * pUnit, int * pCurrentFrame, int * pFrameCount);
+BOOL __stdcall HasCollision(struct UNIT * pUnit);
+BOOL __stdcall UnitIsDoor(struct UNIT * pUnit);
+BOOL __stdcall IsShrine(struct UNIT * pUnit);
+struct D2ObjectsTxt * __stdcall GetObjectTxtRecordFromObject(struct UNIT * pUnit);
+struct D2ShrinesTxt * __stdcall GetShrineTxtRecordFromObject(struct UNIT * pUnit);
+void __stdcall SetShrineTxtRecordInObjectData(struct UNIT * pUnit, struct D2ShrinesTxt * pShrinesTxt);
+void __stdcall UpdateDirectionAndSpeed(struct UNIT * pUnit, int32_t nX, int32_t nY);
+void __stdcall StoreOwnerInfo(struct UNIT * pUnit, UNIT_TYPE eUnitType, int32_t nOwnerId);
+void __stdcall StoreOwner(struct UNIT * pUnit, struct UNIT * pOwner);
+void __stdcall StoreLastAttacker(struct UNIT * pUnit, struct UNIT * pKiller);
+int __stdcall GetDirectionToCoords(struct UNIT * pUnit, int32_t nNewX, int32_t nNewY);
+void __stdcall SetOverlay(struct UNIT * pUnit, uint32_t nOverlay, int32_t nLayer);
+int32_t __stdcall GetBeltType(struct UNIT * pUnit);
+int32_t __stdcall GetCurrentLifePercentage(struct UNIT * pUnit);
+BOOL __stdcall IsSoftMonster(struct UNIT * pUnit);
 // Allocates and zero-initialises a D2UnitDataPlayerStrc (0x16C bytes) for pUnit if not already present. For each of the 3 acts, allocates a quest-bit buffer and a waypoint record. Sets the initial portal flags to the Rogue Encampment default and zeroes the trade tick. Halts if pUnit is null or player data already exists. Calls FIELDTBLS_AllocPlayerData_STUB for cube/recipe table setup.
 // @sourcefile .\UNITS\Units.cpp
-void __stdcall AllocPlayerData(struct D2UnitStrc * pUnit);
+void __stdcall AllocPlayerData(struct UNIT * pUnit);
 // @sourcefile .\UNITS\Units.cpp
-void __stdcall FreePlayerData(struct D2PoolManagerStrc * pMemory, struct D2UnitStrc * pUnit);
-void __stdcall SetNameInPlayerData(struct D2UnitStrc * pUnit, char * szName);
-char * __stdcall GetPlayerName(struct D2UnitStrc * pUnit);
-struct D2UnitDataPlayerStrc * __stdcall GetPlayerData(struct D2UnitStrc * pUnit);
-void __stdcall SetPlayerPortalFlags(struct D2UnitStrc * pUnit, int32_t nPortalFlags);
-int32_t __stdcall GetPlayerPortalFlags(struct D2UnitStrc * pUnit);
-int32_t __stdcall GetNameOffsetFromObject(struct D2UnitStrc * pUnit);
-uint8_t __stdcall GetObjectPortalFlags(struct D2UnitStrc * pUnit);
-void __stdcall SetObjectPortalFlags(struct D2UnitStrc * pUnit, uint8_t nPortalFlag);
-BOOL __stdcall CheckObjectPortalFlag(struct D2UnitStrc * pUnit, uint8_t nPortalFlag);
-int32_t __stdcall GetOverlayHeight(struct D2UnitStrc * pUnit);
-// Computes the effective defense rating for a unit. Starts from UNITSTAT_armorclass, adds dex/4, then applies skill_armor_percent and item_armor_percent bonuses. If the unit has the Holy Shield state active and a shield equipped, adds the Holy Shield calc[0] bonus. Applies armor_override_percent on top. Returns total defense; returns at least 0 (negative base is divided, not floored).
-int32_t __stdcall GetDefense(struct D2UnitStrc * pUnit);
-int32_t __stdcall GetAttackRate(struct D2UnitStrc * pUnit);
-// Returns the effective block chance (0–75, capped at 0x4B) for a unit. For players: requires a shield equipped; sums UNITSTAT_toblock with the class BlockFactor from CharStats.txt; in Expansion mode applies the dex/level scaling formula ((dex-15)*toblock)/(level*2). For monsters: uses UNITSTAT_toblock if the monster has NoShldBlock set or HasShield returns true. Returns 0 for all other unit types.
-int32_t __stdcall GetBlockRate(struct D2UnitStrc * pUnit, BOOL bExpansion);
-int32_t __stdcall GetMeleeRange(struct D2UnitStrc * pUnit);
-BOOL __stdcall TestCollisionByCoordinates(struct D2UnitStrc * pUnit, int32_t nX, int32_t nY, int32_t eCollisionFlag);
-BOOL __stdcall TestCollisionWithUnit(struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, int32_t eCollisionFlag);
+void __stdcall FreePlayerData(struct D2PoolManagerStrc * pMemory, struct UNIT * pUnit);
+void __stdcall SetNameInPlayerData(struct UNIT * pUnit, char * szName);
+char * __stdcall GetPlayerName(struct UNIT * pUnit);
+struct D2UnitDataPlayerStrc * __stdcall UnitGetPlayerInfo(struct UNIT * pUnit);
+void __stdcall SetPlayerPortalFlags(struct UNIT * pUnit, int32_t nPortalFlags);
+int32_t __stdcall GetPlayerPortalFlags(struct UNIT * pUnit);
+int32_t __stdcall GetNameOffsetFromObject(struct UNIT * pUnit);
+uint8_t __stdcall GetObjectPortalFlags(struct UNIT * pUnit);
+void __stdcall SetObjectPortalFlags(struct UNIT * pUnit, uint8_t nPortalFlag);
+BOOL __stdcall CheckObjectPortalFlag(struct UNIT * pUnit, uint8_t nPortalFlag);
+int32_t __stdcall GetOverlayHeight(struct UNIT * pUnit);
+// Computes the effective defense rating for a unit. Starts from STATS_ARMORCLASS, adds dex/4, then applies skill_armor_percent and item_armor_percent bonuses. If the unit has the Holy Shield state active and a shield equipped, adds the Holy Shield calc[0] bonus. Applies armor_override_percent on top. Returns total defense; returns at least 0 (negative base is divided, not floored).
+int32_t __stdcall GetDefense(struct UNIT * pUnit);
+int32_t __stdcall GetAttackRate(struct UNIT * pUnit);
+// Returns the effective block chance (0–75, capped at 0x4B) for a unit. For players: requires a shield equipped; sums STATS_TOBLOCK with the class BlockFactor from CharStats.txt; in Expansion mode applies the dex/level scaling formula ((dex-15)*toblock)/(level*2). For monsters: uses STATS_TOBLOCK if the monster has NoShldBlock set or HasShield returns true. Returns 0 for all other unit types.
+int32_t __stdcall GetBlockRate(struct UNIT * pUnit, BOOL bExpansion);
+int32_t __stdcall GetMeleeRange(struct UNIT * pUnit);
+BOOL __stdcall TestCollisionByCoordinates(struct UNIT * pUnit, int32_t nX, int32_t nY, int32_t eCollisionFlag);
+BOOL __stdcall TestCollisionWithUnit(struct UNIT * pUnit1, struct UNIT * pUnit2, int32_t eCollisionFlag);
 // Tests whether two units collide, temporarily suppressing each unit's own collision contribution if its collision type matches the provided eCollisionFlag. Fetches dynamic-path positions for both units, calls RemoveUnitCollision on each flagged unit, invokes TestCollision with their sizes, then restores collision via AddUnitCollision. Returns FALSE if either unit is null or has no room.
-BOOL __stdcall TestCollisionBetweenInteractingUnits(struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, int32_t eCollisionFlag);
-BOOL __stdcall IsInMeleeRange(struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget, int32_t nAttackerExtendRange);
+BOOL __stdcall TestCollisionBetweenInteractingUnits(struct UNIT * pUnit, struct UNIT * pUnit2, int32_t eCollisionFlag);
+BOOL __stdcall IsInMeleeRange(struct UNIT * pUnit, struct UNIT * pTarget, int32_t nAttackerExtendRange);
 // Returns TRUE if the unit is currently in a movement animation mode. For players, checks GetAnimOrSeqMode result: modes 2, 3, or 6. For monsters, checks for Walk or Skill3 mode, plus special-cases base ID 0x6E (Oblivion Knight with Decrepify walk). Returns FALSE for missiles (halts) and all other types.
-BOOL __stdcall IsInMovingMode(struct D2UnitStrc * pUnit);
-BOOL __stdcall IsInMovingModeEx(struct D2UnitStrc * pUnit);
-uint32_t __stdcall GetHealingCost(struct D2UnitStrc * nMpDeficit);
-int32_t __stdcall GetInventoryGoldLimit(struct D2UnitStrc * pUnit);
+BOOL __stdcall IsInMovingMode(struct UNIT * pUnit);
+BOOL __stdcall IsInMovingModeEx(struct UNIT * pUnit);
+uint32_t __stdcall GetHealingCost(struct UNIT * nMpDeficit);
+int32_t __stdcall GetInventoryGoldLimit(struct UNIT * pUnit);
 // @sourcefile .\UNITS\Units.cpp
-void __stdcall InitRightSkill(struct D2UnitStrc * pUnit);
+void __stdcall InitRightSkill(struct UNIT * pUnit);
 // @sourcefile .\UNITS\Units.cpp
-void __stdcall InitLeftSkill(struct D2UnitStrc * pUnit);
+void __stdcall InitLeftSkill(struct UNIT * pUnit);
 // @sourcefile .\UNITS\Units.cpp
-void __stdcall InitSwitchRightSkill(struct D2UnitStrc * pUnit);
+void __stdcall InitSwitchRightSkill(struct UNIT * pUnit);
 // @sourcefile .\UNITS\Units.cpp
-void __stdcall InitSwitchLeftSkill(struct D2UnitStrc * pUnit);
-void __stdcall GetRightSkillData(struct D2UnitStrc * pUnit, eD2Skills * pRightSkillId, int * pRightSkillOwnerGUID);
-void __stdcall GetLeftSkillData(struct D2UnitStrc * pUnit, eD2Skills * pLeftSkillId, int * pLeftSkillOwnerGUID);
-void __stdcall GetSwitchRightSkillDataResetRightSkill(struct D2UnitStrc * pUnit, eD2Skills * pShiftRightSkillId, int * pShiftRightSkillOwnerGUID);
-void __stdcall GetSwitchLeftSkillDataResetLeftSkill(struct D2UnitStrc * pUnit, eD2Skills * pShiftLeftSkillId, int * pShiftLeftSkillOwnerGUID);
-void __stdcall GetShiftLeftSkillData(struct D2UnitStrc * pUnit, eD2Skills * pShiftLeftSkillId, int * pShiftLeftSkillOwnerGUID);
-void __stdcall GetShiftRightSkillData(struct D2UnitStrc * pUnit, eD2Skills * pShiftRightSkillId, int * pShiftRightSkillOwnerGUID);
-void __stdcall SetShiftLeftSkillData(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nShiftLeftSkillOwnerGUID);
-void __stdcall SetShiftRightSkillData(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nShiftRightSkillOwnerGUID);
-void __stdcall SetWeaponGUID(struct D2UnitStrc * pUnit, struct D2UnitStrc * pWeapon);
-int32_t __stdcall GetWeaponGUID(struct D2UnitStrc * pUnit);
-uint32_t __stdcall GetStashGoldLimit(struct D2UnitStrc * pUnit);
+void __stdcall InitSwitchLeftSkill(struct UNIT * pUnit);
+void __stdcall GetRightSkillData(struct UNIT * pUnit, eD2Skills * pRightSkillId, int * pRightSkillOwnerGUID);
+void __stdcall GetLeftSkillData(struct UNIT * pUnit, eD2Skills * pLeftSkillId, int * pLeftSkillOwnerGUID);
+void __stdcall GetSwitchRightSkillDataResetRightSkill(struct UNIT * pUnit, eD2Skills * pShiftRightSkillId, int * pShiftRightSkillOwnerGUID);
+void __stdcall GetSwitchLeftSkillDataResetLeftSkill(struct UNIT * pUnit, eD2Skills * pShiftLeftSkillId, int * pShiftLeftSkillOwnerGUID);
+void __stdcall GetShiftLeftSkillData(struct UNIT * pUnit, eD2Skills * pShiftLeftSkillId, int * pShiftLeftSkillOwnerGUID);
+void __stdcall GetShiftRightSkillData(struct UNIT * pUnit, eD2Skills * pShiftRightSkillId, int * pShiftRightSkillOwnerGUID);
+void __stdcall SetShiftLeftSkillData(struct UNIT * pUnit, eD2Skills eSkill, int32_t nShiftLeftSkillOwnerGUID);
+void __stdcall SetShiftRightSkillData(struct UNIT * pUnit, eD2Skills eSkill, int32_t nShiftRightSkillOwnerGUID);
+void __stdcall SetWeaponGUID(struct UNIT * pUnit, struct UNIT * pWeapon);
+int32_t __stdcall GetWeaponGUID(struct UNIT * pUnit);
+uint32_t __stdcall GetStashGoldLimit(struct UNIT * pUnit);
 BOOL __fastcall CanSwitchAI(int32_t nMonsterId);
-void __fastcall SetTimerArg(struct D2UnitStrc * pUnit, struct D2TimerArgStrc * pTimerArg);
-struct D2TimerArgStrc * __fastcall GetTimerArg(struct D2UnitStrc * pUnit);
+void __fastcall SetTimerArg(struct UNIT * pUnit, struct D2TimerArgStrc * pTimerArg);
+struct D2TimerArgStrc * __fastcall GetTimerArg(struct UNIT * pUnit);
 // @sourcefile .\UNITS\Units.cpp
-void __stdcall AllocStaticPath(struct D2UnitStrc * pUnit);
+void __stdcall AllocStaticPath(struct UNIT * pUnit);
 // @sourcefile .\UNITS\Units.cpp
-void __stdcall FreeStaticPath(struct D2UnitStrc * pUnit);
-BOOL __stdcall CanDualWield(struct D2UnitStrc * pUnit);
-BOOL __stdcall IsCorpseUseable(struct D2UnitStrc * pUnit);
+void __stdcall FreeStaticPath(struct UNIT * pUnit);
+BOOL __stdcall CanDualWield(struct UNIT * pUnit);
+BOOL __stdcall IsCorpseUseable(struct UNIT * pUnit);
 // Returns TRUE if pUnit is close enough to interact with object pObject. pObject must be UNIT_OBJECT or returns FALSE. Returns TRUE immediately if distance is 0. Otherwise compares both units' world positions (static or dynamic path), centering the object by its X/Y size, and tests against a +/-1 or +/-2 tile bounding box depending on whether the object has a positive footprint and on the unit's own X size. Pure geometric range check; no side effects.
-BOOL __stdcall IsObjectInInteractRange(struct D2UnitStrc * pUnit, struct D2UnitStrc * pObject);
-void __stdcall RemoveCollisionVector(struct D2UnitStrc * pUnit);
+BOOL __stdcall IsObjectInInteractRange(struct UNIT * pUnit, struct UNIT * pObject);
+void __stdcall RemoveCollisionVector(struct UNIT * pUnit);
 // Returns the current facing direction (0–15) for a unit based on its path. For objects/portals uses the static path position; for units with a dynamic path, compares current XY to the next-step waypoint (SP1). If both X and Y match (unit is at its next waypoint), falls back to DynamicPath::UpdateDirection. Otherwise calls GetDirectionToCoords toward the next SP1 position.
-uint8_t __stdcall PathGetCurrentDirection(struct D2UnitStrc * pUnit);
+uint8_t __stdcall PathGetCurrentDirection(struct UNIT * pUnit);
 // Returns the active weapon unit for a dual-wield-capable player, taking the current skill's weapsel field into account. weapsel 1=right hand, 2=skill-flag-driven left/right selection, 3=animation-frame-driven slot, 4=no weapon. Falls back to the default equipped weapon when the unit cannot dual-wield or the skill txt is missing. Returns NULL if no valid non-broken weapon is found.
-struct D2UnitStrc * __stdcall GetWeaponBySkill(struct D2UnitStrc * pUnit, int32_t bCheckHand);
+struct UNIT * __stdcall GetWeaponBySkill(struct UNIT * pUnit, int32_t bCheckHand);
 // Returns the weapon animation-class field used to drive a player unit's attack/cast animation selection. Resolves the unit's effective type/class/anim-mode through GetStateTransformGfx (handling shape-shift transforms). Only meaningful for players in Attack1/Attack2 or (when dual-wield capable) Skill3/Skill4 modes: fetches the relevant weapon via GetWeaponBySkill, reads its weapon anim class (GetWeaponAnimClass), and indexes gdwUnitStrucFieldMask by (transformed-class * 7 + animclass) to return the field mask/value. Returns 0 for non-players or other modes. pUnit = the unit being animated.
 // @sourcefile .\UNITS\Units.cpp
-uint32_t __stdcall GetFrameBonus(struct D2UnitStrc * pUnit);
-uint32_t __fastcall GetHitClassForPlayerOrMonster(struct D2UnitStrc * pUnit);
-uint32_t __fastcall GetWeaponClass(struct D2UnitStrc * pUnit);
+uint32_t __stdcall GetFrameBonus(struct UNIT * pUnit);
+uint32_t __fastcall GetHitClassForPlayerOrMonster(struct UNIT * pUnit);
+uint32_t __fastcall GetWeaponClass(struct UNIT * pUnit);
 // Returns the visual component index for an item equipped on a unit. For arm-slot items (L_ARM/R_ARM), checks both arm slots for non-broken items; if both slots are occupied with one-handed weapons and the unit can dual-wield, returns component 6 for the secondary weapon. Falls back to GetItemsTxtComponent for the default component from ItemsTxt.
-uint8_t __stdcall GetItemComponent(struct D2UnitStrc * pUnit, struct D2UnitStrc * pItem);
+uint8_t __stdcall GetItemComponent(struct UNIT * pUnit, struct UNIT * pItem);
 // Advances pUnit's animation by one tick. Clears nActionFrame, then if not in sequence mode: increments nGfxCurrentFrame by nAnimSpeed, wraps on reaching nFrameCount (looping through GetWeaponAnimClass offsets), and scans the AnimData hash table for action-frame markers (values 1-4) crossed during the advance. In sequence mode: advances nSeqFrame by nSeqAnimSpeed with wrap, decrements nFrameCount, calls UpdateSequenceMode and sets UNITFLAG_SQGFXCHANGE if the sequence mode changed.
-void __stdcall AdvanceAnimFrame(struct D2UnitStrc * pUnit);
+void __stdcall AdvanceAnimFrame(struct UNIT * pUnit);
 // Recomputes a unit's animation speed (nAnimSpeed / nSeqAnimSpeed) and movement velocities for its current anim mode. Resolves the effective composite anim-mode/class via GetStateTransformGfx + SetAnimData, then branches per mode: sequence-transition uses FRW-diminished rate; Block/TownWalk applies FBR (+holy shield bonus); GetHit/Run apply FHR; KnockBack/Skill1 use fixed frame time + 0x1000 velocity; walk modes scale base walk velocity by velocitypercent and set dynamic-path velocities; attack modes combine attackrate, dual-wield averaging of both weapon attackrates, sequence penalty, and CalcAttackFrames. All speeds clamped to [.. ,0x7FFF]. Pure recompute on pUnit fields; szFile/nLine are caller source-location for sub-calls. No-op if pUnit null or eUnitType>4 / ==missile.
 // @sourcefile .\UNITS\Units.cpp
-void __stdcall UpdateAnimSpeed(struct D2UnitStrc * pUnit, char * szFile, int32_t nLine);
+void __stdcall UpdateAnimSpeed(struct UNIT * pUnit, char * szFile, int32_t nLine);
 // Initializes a unit's animation playback state when its eAnimMode changes. Resets action frame, computes the weapon anim class into the high byte of nGfxCurrentFrame, applies state-transform gfx overrides (GetStateTransformGfx), then branches by eUnitType: PLAYER/MONSTER set up the sequence (InitializeSequence for the special death/sequence mode, else clear pAnimSeq and derive nFrameCount from the anim-data hash table) and recompute anim speed (UpdateAnimSpeed); OBJECT reads FrameCnt/FrameDelta/Start from Objects.txt and randomizes speed unless Sync; MISSILE derives anim speed from Missiles.txt animrate (fixed-point) and frame count from AnimLen; ITEM sets fixed speeds/frame counts for drop/ground modes. Halts via ERROR_UnrecoverableInternalError on null unit or bad object mode. Returns 1 normally.
 // @sourcefile .\UNITS\Units.cpp
-BOOL __stdcall InitAnimMode(struct D2UnitStrc * pUnitArg);
+BOOL __stdcall InitAnimMode(struct UNIT * pUnit);
 // Returns a full 32-bit value: every return path writes all of EAX (MOV EAX,imm32 / XOR EAX,EAX / MOVZX EAX,<narrow>).
-int32_t __stdcall ChangeAnimMode(struct D2UnitStrc * pUnit, int32_t nMode);
+int32_t __stdcall ChangeAnimMode(struct UNIT * pUnit, int32_t nMode);
 } // namespace D2Common::Units
 namespace D2Common::Units::Missile {
 // @sourcefile .\UNITS\Missile.cpp
-void __stdcall AllocMissileData(struct D2UnitStrc * pUnit);
+void __stdcall AllocMissileData(struct UNIT * pUnit);
 // @sourcefile .\UNITS\Missile.cpp
-void __stdcall FreeMissileData(struct D2UnitStrc * pUnit);
-int32_t __stdcall GetFlags(struct D2UnitStrc * pUnit);
-void __stdcall SetFlags(struct D2UnitStrc * pUnit, int32_t dwFlags);
-void __stdcall SetLevel(struct D2UnitStrc * pUnit, int nLevel);
-int32_t __stdcall GetLevel(struct D2UnitStrc * pUnit);
-void __stdcall SetSkill(struct D2UnitStrc * pUnit, eD2Skills eSkill);
-eD2Skills __stdcall GetSkillId(struct D2UnitStrc * pUnit);
-void __stdcall SetTotalFrames(struct D2UnitStrc * pUnit, int32_t nTotalFrames);
-int32_t __stdcall GetTotalFrames(struct D2UnitStrc * pUnit);
-void __stdcall SetCurrentFrame(struct D2UnitStrc * pUnit, int32_t nCurrentFrame);
-int32_t __stdcall GetCurrentFrame(struct D2UnitStrc * pUnit);
-int32_t __stdcall GetRemainingFrames(struct D2UnitStrc * pUnit);
-int32_t __stdcall GetClassId(struct D2UnitStrc * pUnit);
-void __stdcall SetOwner(struct D2UnitStrc * pUnit, struct D2UnitStrc * pOwner);
-BOOL __stdcall CheckUnitIfOwner(struct D2UnitStrc * pMissile, struct D2UnitStrc * pUnit);
-void __stdcall SetStreamMissile(struct D2UnitStrc * pUnit, int nStreamMissile);
-int32_t __stdcall GetStreamMissile(struct D2UnitStrc * pUnit);
-void __stdcall SetStreamRange(struct D2UnitStrc * pUnit, int16_t nStreamRange);
-int32_t __stdcall GetStreamRange(struct D2UnitStrc * pUnit);
-int32_t __stdcall GetHitClass(struct D2UnitStrc * pUnit);
-void __stdcall SetActivateFrame(struct D2UnitStrc * pUnit, int32_t nActivateFrame);
-int32_t __stdcall GetActivateFrame(struct D2UnitStrc * pUnit);
-void __stdcall SetAnimSpeed(struct D2UnitStrc * pUnit, int32_t nAnimSpeed);
-void __stdcall SetTargetX(struct D2UnitStrc * pUnit, int32_t nTargetX);
-int32_t __stdcall GetTargetX(struct D2UnitStrc * pUnit);
-void __stdcall SetTargetY(struct D2UnitStrc * pUnit, int32_t nTargetY);
-int32_t __stdcall GetTargetY(struct D2UnitStrc * pUnit);
+void __stdcall FreeMissileData(struct UNIT * pUnit);
+int32_t __stdcall GetFlags(struct UNIT * pUnit);
+void __stdcall SetFlags(struct UNIT * pUnit, int32_t dwFlags);
+void __stdcall SetLevel(struct UNIT * pUnit, int nLevel);
+int32_t __stdcall GetLevel(struct UNIT * pUnit);
+void __stdcall SetSkill(struct UNIT * pUnit, eD2Skills eSkill);
+eD2Skills __stdcall GetSkillId(struct UNIT * pUnit);
+void __stdcall SetTotalFrames(struct UNIT * pUnit, int32_t nTotalFrames);
+int32_t __stdcall GetTotalFrames(struct UNIT * pUnit);
+void __stdcall SetCurrentFrame(struct UNIT * pUnit, int32_t nCurrentFrame);
+int32_t __stdcall GetCurrentFrame(struct UNIT * pUnit);
+int32_t __stdcall GetRemainingFrames(struct UNIT * pUnit);
+int32_t __stdcall GetClassId(struct UNIT * pUnit);
+void __stdcall SetOwner(struct UNIT * pUnit, struct UNIT * pOwner);
+BOOL __stdcall CheckUnitIfOwner(struct UNIT * pMissile, struct UNIT * pUnit);
+void __stdcall SetStreamMissile(struct UNIT * pUnit, int nStreamMissile);
+int32_t __stdcall GetStreamMissile(struct UNIT * pUnit);
+void __stdcall SetStreamRange(struct UNIT * pUnit, int16_t nStreamRange);
+int32_t __stdcall GetStreamRange(struct UNIT * pUnit);
+int32_t __stdcall GetHitClass(struct UNIT * pUnit);
+void __stdcall SetActivateFrame(struct UNIT * pUnit, int32_t nActivateFrame);
+int32_t __stdcall GetActivateFrame(struct UNIT * pUnit);
+void __stdcall SetAnimSpeed(struct UNIT * pUnit, int32_t nAnimSpeed);
+void __stdcall SetTargetX(struct UNIT * pUnit, int32_t nTargetX);
+int32_t __stdcall GetTargetX(struct UNIT * pUnit);
+void __stdcall SetTargetY(struct UNIT * pUnit, int32_t nTargetY);
+int32_t __stdcall GetTargetY(struct UNIT * pUnit);
 // Writes all damage stats from a D2MissileDamageDataStrc onto a missile unit via SetUnitStat. Covers physical, fire, lightning, magic, cold, poison, life/mana/stamina drain, stun, burning, demon/undead damage%, target-AC, and bypass flags. Also copies damage-vs-montype bonus layers from the caster (pUnit) to the missile if pUnit is non-null.
-void __stdcall SetDamageStats(struct D2UnitStrc * pUnit, struct D2UnitStrc * pMissile, struct D2MissileDamageDataStrc * pMissileDamageData, int32_t nLevel);
+void __stdcall SetDamageStats(struct UNIT * pUnit, struct UNIT * pMissile, struct D2MissileDamageDataStrc * pMissileDamageData, int32_t nLevel);
 // Returns the minimum physical damage for a missile at a given level. Resolves nMissileId and nLevel from the pUnit missile if not provided. Looks up D2MissilesTxt base MinDamage + level breakpoint bonus (MinLevDam1), optionally scales by DmgSymPerCalc calc expression, then shifts result left by HitShift. Returns 0 for non-missile units or invalid missile IDs.
-int32_t __stdcall GetMinDamage(struct D2UnitStrc * pUnit, struct D2UnitStrc * pOwner, int32_t nMissileId, int32_t nLevel);
+int32_t __stdcall GetMinDamage(struct UNIT * pUnit, struct UNIT * pOwner, int32_t nMissileId, int32_t nLevel);
 // Returns the maximum physical damage for a missile at a given level. Mirrors GetMinDamage but uses MaxDamage + MaxLevDam1 from D2MissilesTxt. Optionally scales by DmgSymPerCalc, then shifts by HitShift. Returns 0 for non-missile units or invalid missile IDs.
-int32_t __stdcall GetMaxDamage(struct D2UnitStrc * pUnit, struct D2UnitStrc * pOwner, int32_t nMissileId, int32_t nLevel);
+int32_t __stdcall GetMaxDamage(struct UNIT * pUnit, struct UNIT * pOwner, int32_t nMissileId, int32_t nLevel);
 uint8_t __stdcall GetElemTypeFromMissileId(int32_t nMissileId);
 // Returns the minimum elemental damage for a missile at a given level. Same structure as GetMinDamage but reads D2MissilesTxt EMin + MinELev1 level breakpoint and EDmgSymPerCalc calc expression. Result is shifted left by HitShift. Returns 0 for non-missile units or invalid IDs.
-int32_t __stdcall GetMinElemDamage(struct D2UnitStrc * pUnit, struct D2UnitStrc * pOwner, int32_t nMissileId, int32_t nLevel);
+int32_t __stdcall GetMinElemDamage(struct UNIT * pUnit, struct UNIT * pOwner, int32_t nMissileId, int32_t nLevel);
 // Returns the maximum elemental damage for a missile at a given level. Mirrors GetMinElemDamage but uses EMax + MaxELev1 from D2MissilesTxt. Optionally scales by EDmgSymPerCalc, then shifts by HitShift. Returns 0 for non-missile units or invalid IDs.
-int32_t __stdcall GetMaxElemDamage(struct D2UnitStrc * pUnit, struct D2UnitStrc * pOwner, int32_t nMissileId, int32_t nLevel);
-int32_t __stdcall GetElementalLength(struct D2UnitStrc * nUnused, struct D2UnitStrc * pUnit, int32_t nMissileId, int32_t nLevel);
+int32_t __stdcall GetMaxElemDamage(struct UNIT * pUnit, struct UNIT * pOwner, int32_t nMissileId, int32_t nLevel);
+int32_t __stdcall GetElementalLength(struct UNIT * nUnused, struct UNIT * pUnit, int32_t nMissileId, int32_t nLevel);
 // Evaluates missile calc expression using missile/owner context and resolved missile id/level; dispatches into the calc VM callback path.
-int32_t __stdcall EvalMissileCalc(struct D2UnitStrc * pMissile, struct D2UnitStrc * pOwner, uint32_t nCalcExpression, int32_t nMissileId, int32_t nMissileLevel);
+int32_t __stdcall EvalMissileCalc(struct UNIT * pMissile, struct UNIT * pOwner, uint32_t nCalcExpression, int32_t nMissileId, int32_t nMissileLevel);
 // Computes the full damage profile for a missile into a D2MissileDamageDataStrc (zeroed first, 0x7c bytes). Resolves base/elemental damage either from missiles.txt fields (SrcDamage/SrcMissDmg, EType, GetMin/MaxDamage, mastery bonus) or, when the missile carries a skill, from that skill's calc functions (SKILL_CalcMin/MaxDamage, SERVER_Min/MaxDamage, synergy). When SrcDamage applies, folds in the owner's weapon-derived physical damage (mindamage/maxdamage scaled by SrcDamage%, two-handed halving, str/dex item bonuses, throwing/secondary/two-hand weapon-damage stats, blunt-vs-undead bonus) plus damage%, item min/max-damage%, demon/undead/targetAC% and skill bypass-undead/demon/beast flags. When SrcMissDmg applies instead, pulls those stats from pUnit2. Routes elemental min/max/length into the matching fire/light/magic/cold/poison/drain/stun/burning fields, then calls AddStatsToDamage + CalculateFinalDamage. Core server missile-damage calc; no output if the missile/owner is invalid.
-void __stdcall EvaluateMissileFormula(struct D2MissileDamageDataStrc * pMissileDamageData, struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, struct D2UnitStrc * pMissile, int32_t nLevel);
+void __stdcall EvaluateMissileFormula(struct D2MissileDamageDataStrc * pMissileDamageData, struct UNIT * pUnit, struct UNIT * pUnit2, struct UNIT * pMissile, int32_t nLevel);
 } // namespace D2Common::Units::Missile
 namespace D2Common::Units::MissileStream {
-void __stdcall FreeMissileStream(struct D2UnitStrc * pUnit);
+void __stdcall FreeMissileStream(struct UNIT * pUnit);
 } // namespace D2Common::Units::MissileStream
 namespace D2Common::Units::UnitFinds {
-// Returns TRUE if pUnit and pSrcUnit are in the same room or adjacent (neighbored) rooms. Gets the adjacent room list of pSrcUnit's room via DrlgRoomGetAdjacentRoomsList, then linearly scans for pUnit's room. Asserts non-null inputs; halts with an internal error if either unit is null.
-BOOL __stdcall AreUnitsInNeighboredRooms(struct D2UnitStrc * pUnit, struct D2UnitStrc * pSrcUnit);
-// Searches all rooms adjacent to pRoom for a unit matching eUnitType and nClassId. Gets the adjacent room list via DrlgRoomGetAdjacentRoomsList, then iterates each room's pUnitList chain comparing eUnitType and nClassId. Returns the first matching D2UnitStrc*, or NULL if not found. Halts with an internal error if pRoom is null.
-struct D2UnitStrc * __stdcall FindUnitInNeighboredRooms(struct D2RoomStrc * pRoom, eD2UnitType eUnitType, int32_t nClassId);
+// Returns TRUE if pDestUnit and pSrcUnit are in the same room or adjacent (neighbored) rooms. Gets the adjacent room list of pSrcUnit's room via DrlgRoomGetAdjacentRoomsList, then linearly scans for pDestUnit's room. Asserts non-null inputs; halts with an internal error if either unit is null.
+BOOL __stdcall AreUnitsInNeighboredRooms(struct UNIT * pDestUnit, struct UNIT * pSrcUnit);
+// Searches all rooms adjacent to pRoom for a unit matching eUnitType and nClassId. Gets the adjacent room list via DrlgRoomGetAdjacentRoomsList, then iterates each room's pUnitList chain comparing eUnitType and nClassId. Returns the first matching UNIT*, or NULL if not found. Halts with an internal error if pRoom is null.
+struct UNIT * __stdcall FindUnitInNeighboredRooms(struct ROOM * pRoom, UNIT_TYPE eUnitType, int32_t nClassId);
 // Searches all rooms adjacent to pUnit's room for the nearest unit passing a caller-supplied predicate (fpUnitTest). Iterates each room's unit list, computes distance via GetDistanceToXY, and returns the closest unit within nRoomIdx tiles (0 = unlimited). Returns NULL if no candidate passes. Halts on bad function pointer.
-struct D2UnitStrc * __stdcall GetNearestTestedUnit(struct D2UnitStrc * pUnit, int32_t nX, int32_t nY, int32_t nRoomIdx, fpUnitTest nfpUnitTest);
+struct UNIT * __stdcall GetNearestTestedUnit(struct UNIT * pUnit, int32_t nX, int32_t nY, int32_t nRoomIdx, fpUnitTest nfpUnitTest);
 // @sourcefile .\UNITS\UnitFinds.cpp
-void __stdcall InitUnitFindData(struct D2PoolManagerStrc * pMemPool, struct D2UnitFindDataStrc * pUnitFindData, struct D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t nDistance, UNITFINDTEST nfpUnitTest, struct D2UnitFindArgStrc * pUnitFindArg);
+void __stdcall InitUnitFindData(struct D2PoolManagerStrc * pMemPool, struct D2UnitFindDataStrc * ufData, struct ROOM * pRoom, int32_t nX, int32_t nY, int32_t nDistance, UNITFINDTEST nfpUnitTest, struct D2UnitFindArgStrc * pUnitFindArg);
 // @sourcefile .\UNITS\UnitFinds.cpp
 void __stdcall FreeUnitFindData(struct D2UnitFindDataStrc * pUnitFindData);
 // Predicate callback for the unit-find / nearby-unit search system. Tests one candidate pUnit against the search criteria in pUnitFindArg (center nX/nY, radius nDistance, type/state bitmask nFlags). Rejects on: result array full; out of squared range; unit type not enabled by flags; wrong life/death state (flag 0x1000 inverts to require dead); monster undead-only filter (4); missile non-targetable; not attackable (high bit) / not valid target (0x400); in-town exclusion (0x100); and a line-of-sight wall check (0x200) stepping cells via StepFieldTowardsPoint + CheckCollisionBlockPlayerMissile. Optionally invokes a custom fpUnitTest (0x800). On pass, increments pUnitFindArg->nIndex and returns 1; else 0.
-int32_t __stdcall TestUnit(struct D2UnitStrc * pUnit, struct D2UnitFindArgStrc * pUnitFindArg);
-// Searches the room containing pUnitFindData->pRoom and all adjacent rooms for units passing a caller-supplied filter. If the source room is out of the search range only the source room is checked; otherwise DrlgRoomGetAdjacentRoomsList is used. For each in-range room iterates the room's unit linked-list, calling fpUnitTest (or TestUnit if NULL), accumulating matching units in pUnitFindData->pUnitsArray (auto-expanded via ExpandUnitFinds). Returns and stores the total found count. Aborts with an unrecoverable error if pUnitFindData is NULL or fpUnitTest fails IsBadCodePtr.
+int32_t __stdcall TestUnit(struct UNIT * pUnit, struct D2UnitFindArgStrc * pUnitFindArg);
+// Searches the room containing ufData->pRoom and all adjacent rooms for units passing a caller-supplied filter. If the source room is out of the search range only the source room is checked; otherwise DrlgRoomGetAdjacentRoomsList is used. For each in-range room iterates the room's unit linked-list, calling fpUnitTest (or TestUnit if NULL), accumulating matching units in ufData->phUnitsArray (auto-expanded via ExpandUnitFinds). Returns and stores the total found count. Aborts with an unrecoverable error if ufData is NULL or fpUnitTest fails IsBadCodePtr.
 // @blizzard UnitFindCullRange
-int32_t __stdcall UnitFindCullRange(struct D2UnitFindDataStrc * pUnitFindData);
+int32_t __stdcall UnitFindCullRange(struct D2UnitFindDataStrc * ufData);
 } // namespace D2Common::Units::UnitFinds
 namespace D2Common::Waypoints {
 BOOL __stdcall FindLevelIdByWaypointId(uint16_t nWaypointId, eD2LevelId * pLevelId);
 BOOL __stdcall FindWaypointIdByLevelId(eD2LevelId eLevel, int16_t * pWaypointId);
-uint32_t __stdcall CheckWaypoint(struct D2WaypointStrc * pWaypoint, uint16_t nWaypointId);
-void __stdcall EnableWaypoint(struct D2WaypointStrc * pWaypoint, uint16_t nWaypointId);
+uint32_t __stdcall CheckWaypoint(struct D2WaypointStrc * pHistory, uint16_t wField);
+void __stdcall EnableWaypoint(struct D2WaypointStrc * pHistory, uint16_t wField);
 // @sourcefile .\WayPoint\Waypoint.cpp
 struct D2WaypointStrc * __stdcall Alloc(struct D2PoolManagerStrc * pMemory);
 // @sourcefile .\WayPoint\Waypoint.cpp
@@ -5637,7 +5638,7 @@ void __stdcall CopyWaypoint(struct D2WaypointStrc * pWaypoint, struct D2Waypoint
 
 // Globals
 namespace D2Common::DATATBLS::ItemTbls {
-extern D2RunesTxtTableStrc nTxtRunesSize;
+extern D2RunesTxtTableStrc sgtRuneWordsTblDesc;
 } // namespace D2Common::DATATBLS::ItemTbls
 namespace D2Common::ITEMS::Items {
 extern D2DataTableTxtStrc * sgptDataTable;
@@ -5648,7 +5649,7 @@ namespace D2Common::DATATBLS::DataTbls {
 #ifndef D2_DEFINED_INLINE_00452040
 #define D2_DEFINED_INLINE_00452040
 __attribute__((noinline)) inline D2StatesTxt * __fastcall StatesGetLine(eD2States eState) {
-    if ((int)eState >= 0 && (int)eState < ITEMS::Items::sgptDataTable->nTxtStatesSize) {
+    if ((int)eState >= 0 && (int)eState < ITEMS::Items::sgptDataTable->nStates) {
       return ITEMS::Items::sgptDataTable->pTxtStates + eState;
     }
 
@@ -5679,7 +5680,7 @@ __attribute__((noinline)) inline int32_t __fastcall D2ApplyPercent(int32_t nValu
 #ifndef D2_DEFINED_INLINE_004e6c70
 #define D2_DEFINED_INLINE_004e6c70
 inline int32_t __fastcall GetSkillParam4(eD2Skills eSkill) {
-    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nNumSkills ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxt) {
       return 0;
     }
@@ -5692,7 +5693,7 @@ namespace D2Common::DATATBLS::ItemStats {
 #ifndef D2_DEFINED_INLINE_0045c4f0
 #define D2_DEFINED_INLINE_0045c4f0
 __attribute__((noinline)) inline D2ItemStatCostTxt * __fastcall ItemStatCostGetLine(eD2UnitStat eUnitStat) {
-    if ((int)eUnitStat >= 0 && (int)eUnitStat < ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+    if ((int)eUnitStat >= 0 && (int)eUnitStat < ITEMS::Items::sgptDataTable->nNumStats) {
       return ITEMS::Items::sgptDataTable->pTxtItemStatCost + eUnitStat;
     }
 
@@ -5704,7 +5705,7 @@ namespace D2Common::DATATBLS::ItemTbls {
 #ifndef D2_DEFINED_INLINE_00483410
 #define D2_DEFINED_INLINE_00483410
 __attribute__((noinline)) inline D2SetsTxt * __fastcall GetSetsLine(int32_t nSetId) {
-    if (nSetId >= 0 && nSetId < ITEMS::Items::sgptDataTable->nTxtSetsSize) {
+    if (nSetId >= 0 && nSetId < ITEMS::Items::sgptDataTable->nNumSets) {
       return ITEMS::Items::sgptDataTable->pTxtSets + nSetId;
     }
 
@@ -5714,7 +5715,7 @@ __attribute__((noinline)) inline D2SetsTxt * __fastcall GetSetsLine(int32_t nSet
 #ifndef D2_DEFINED_INLINE_00483440
 #define D2_DEFINED_INLINE_00483440
 __attribute__((noinline)) inline D2SetItemsTxt * __fastcall GetSetItemsLine(int32_t nSetItemId) {
-    if (nSetItemId >= 0 && nSetItemId < ITEMS::Items::sgptDataTable->nTxtSetItemsSize) {
+    if (nSetItemId >= 0 && nSetItemId < ITEMS::Items::sgptDataTable->nNumSetItems) {
       return ITEMS::Items::sgptDataTable->pTxtSetItems + nSetItemId;
     }
 
@@ -5724,7 +5725,7 @@ __attribute__((noinline)) inline D2SetItemsTxt * __fastcall GetSetItemsLine(int3
 #ifndef D2_DEFINED_INLINE_00483470
 #define D2_DEFINED_INLINE_00483470
 inline D2UniqueItemsTxt * __fastcall InvGetUniqueItemsTxtLine(int32_t nFileIndex) {
-    if (nFileIndex >= 0 && nFileIndex < ITEMS::Items::sgptDataTable->nTxtUniqueItemsSize) {
+    if (nFileIndex >= 0 && nFileIndex < ITEMS::Items::sgptDataTable->nNumUniqueItems) {
       return ITEMS::Items::sgptDataTable->pTxtUniqueItems + nFileIndex;
     }
 
@@ -5748,8 +5749,8 @@ namespace D2Common::DATATBLS::MonsterTbls {
 #ifndef D2_DEFINED_INLINE_00451f80
 #define D2_DEFINED_INLINE_00451f80
 __attribute__((noinline)) inline D2MonStatsTxt * __fastcall MonStatsGetLine(int32_t nMonStatsId) {
-    if (nMonStatsId >= 0 && nMonStatsId < ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-      return ITEMS::Items::sgptDataTable->pTxtMonStats + nMonStatsId;
+    if (nMonStatsId >= 0 && nMonStatsId < ITEMS::Items::sgptDataTable->nMonsterStats) {
+      return ITEMS::Items::sgptDataTable->ptMonsterStats + nMonStatsId;
     }
 
     return nullptr;
@@ -5758,7 +5759,7 @@ __attribute__((noinline)) inline D2MonStatsTxt * __fastcall MonStatsGetLine(int3
 #ifndef D2_DEFINED_INLINE_00457490
 #define D2_DEFINED_INLINE_00457490
 inline BOOL __fastcall MonStatsGetFlagsByBitOffset(int32_t nMonStatsId, TxtMonStatsField0x0c nBitOffset) {
-    D2MonStatsTxt* pMonStatsTxt = nMonStatsId >= 0 && nMonStatsId < ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? ITEMS::Items::sgptDataTable->pTxtMonStats + nMonStatsId : nullptr;
+    D2MonStatsTxt* pMonStatsTxt = nMonStatsId >= 0 && nMonStatsId < ITEMS::Items::sgptDataTable->nMonsterStats ? ITEMS::Items::sgptDataTable->ptMonsterStats + nMonStatsId : nullptr;
     if (!pMonStatsTxt) {
       return 0;
     }
@@ -5769,7 +5770,7 @@ inline BOOL __fastcall MonStatsGetFlagsByBitOffset(int32_t nMonStatsId, TxtMonSt
 #ifndef D2_DEFINED_INLINE_00463900
 #define D2_DEFINED_INLINE_00463900
 __attribute__((noinline)) inline int32_t __fastcall CheckClassId(int32_t nClassId) {
-    if (!(nClassId < 0 || nClassId >= ITEMS::Items::sgptDataTable->nTxtMonStatsSize)) {
+    if (!(nClassId < 0 || nClassId >= ITEMS::Items::sgptDataTable->nMonsterStats)) {
       return nClassId;
     }
 
@@ -5780,7 +5781,7 @@ __attribute__((noinline)) inline int32_t __fastcall CheckClassId(int32_t nClassI
 #ifndef D2_DEFINED_INLINE_004e6c50
 #define D2_DEFINED_INLINE_004e6c50
 inline int32_t __fastcall CheckMonStatId(int32_t nMonStatsId) {
-    if (!(nMonStatsId < 0 || nMonStatsId >= ITEMS::Items::sgptDataTable->nTxtMonStatsSize)) {
+    if (!(nMonStatsId < 0 || nMonStatsId >= ITEMS::Items::sgptDataTable->nMonsterStats)) {
       return nMonStatsId;
     }
 
@@ -5794,7 +5795,7 @@ namespace D2Common::Monsters::MONSTERS {
 #define D2_DEFINED_INLINE_0054da60
 inline int32_t __fastcall GetMonsterClassByDifficulty(int32_t nMonstatId, int32_t nDifficulty) {
     int nDiffStep;
-    D2MonStatsTxt* pMonStatLine = nMonstatId >= 0 && nMonstatId < ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? ITEMS::Items::sgptDataTable->pTxtMonStats + nMonstatId : nullptr;
+    D2MonStatsTxt* pMonStatLine = nMonstatId >= 0 && nMonstatId < ITEMS::Items::sgptDataTable->nMonsterStats ? ITEMS::Items::sgptDataTable->ptMonsterStats + nMonstatId : nullptr;
     if (!pMonStatLine) {
       return -1;
     }
@@ -5802,7 +5803,7 @@ inline int32_t __fastcall GetMonsterClassByDifficulty(int32_t nMonstatId, int32_
     int32_t nClassId = (int32_t)pMonStatLine->BaseId;
     for (nDiffStep = 0; nDiffStep < nDifficulty; nDiffStep++) {
       nClassId = (int32_t)pMonStatLine->NextInClass;
-      pMonStatLine = nClassId >= 0 && nClassId < ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
+      pMonStatLine = nClassId >= 0 && nClassId < ITEMS::Items::sgptDataTable->nMonsterStats ? ITEMS::Items::sgptDataTable->ptMonsterStats + nClassId : nullptr;
       if (!pMonStatLine) {
         return nClassId;
       }
@@ -5853,7 +5854,7 @@ namespace D2Common::Skills {
 #ifndef D2_DEFINED_INLINE_0045c4b0
 #define D2_DEFINED_INLINE_0045c4b0
 __attribute__((noinline)) inline D2SkillsTxt * __fastcall GetLine(eD2Skills eSkill) {
-    if ((int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
+    if ((int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nNumSkills) {
       return ITEMS::Items::sgptDataTable->pTxtSkills + eSkill;
     }
 
@@ -5863,11 +5864,11 @@ __attribute__((noinline)) inline D2SkillsTxt * __fastcall GetLine(eD2Skills eSki
 #ifndef D2_DEFINED_INLINE_004a89d0
 #define D2_DEFINED_INLINE_004a89d0
 inline D2SkillDescTxt * __fastcall GetSkillDescription(eD2Skills eSkillId) {
-    D2SkillsTxt* pSkillsTxt = (int)eSkillId >= 0 && (int)eSkillId < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId : nullptr;
+    D2SkillsTxt* pSkillsTxt = (int)eSkillId >= 0 && (int)eSkillId < ITEMS::Items::sgptDataTable->nNumSkills ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId : nullptr;
     if (pSkillsTxt) {
       int nSkillDescIdx;
       nSkillDescIdx = (int)pSkillsTxt->skilldesc;
-      if (nSkillDescIdx >= 0 && nSkillDescIdx < ITEMS::Items::sgptDataTable->nTxtSkillDescSize) {
+      if (nSkillDescIdx >= 0 && nSkillDescIdx < ITEMS::Items::sgptDataTable->nNumSkillDesc) {
         return ITEMS::Items::sgptDataTable->pTxtSkillDesc + nSkillDescIdx;
       }
     }
@@ -5879,7 +5880,7 @@ inline D2SkillDescTxt * __fastcall GetSkillDescription(eD2Skills eSkillId) {
 #define D2_DEFINED_INLINE_004aa8b0
 __attribute__((noinline)) inline int32_t __fastcall GetMaxLevelForSkill(int32_t skillId) {
     int32_t nMaxLevel;
-    if (!(skillId < 0 || skillId >= ITEMS::Items::sgptDataTable->nTxtSkillsCount || (nMaxLevel = (int32_t)ITEMS::Items::sgptDataTable->pTxtSkills[skillId].maxlvl , nMaxLevel <= 0))) {
+    if (!(skillId < 0 || skillId >= ITEMS::Items::sgptDataTable->nNumSkills || (nMaxLevel = (int32_t)ITEMS::Items::sgptDataTable->pTxtSkills[skillId].maxlvl , nMaxLevel <= 0))) {
       return nMaxLevel;
     }
 
@@ -5890,7 +5891,7 @@ __attribute__((noinline)) inline int32_t __fastcall GetMaxLevelForSkill(int32_t 
 #ifndef D2_DEFINED_INLINE_004c9460
 #define D2_DEFINED_INLINE_004c9460
 inline int32_t __fastcall GetManaCostMultiplier(int32_t nSkillId) {
-    D2SkillsTxt* pSkillsTxt = nSkillId >= 0 && nSkillId < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
+    D2SkillsTxt* pSkillsTxt = nSkillId >= 0 && nSkillId < ITEMS::Items::sgptDataTable->nNumSkills ? ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
     if (!pSkillsTxt) {
       return 0;
     }
@@ -5901,7 +5902,7 @@ inline int32_t __fastcall GetManaCostMultiplier(int32_t nSkillId) {
 #ifndef D2_DEFINED_INLINE_004cc7c0
 #define D2_DEFINED_INLINE_004cc7c0
 inline int32_t __fastcall MissileGetBoltSpeed(int32_t nSkillId, int32_t nSkillLevel) {
-    D2SkillsTxt* pSkillsTxtLine = nSkillId >= 0 && nSkillId < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
+    D2SkillsTxt* pSkillsTxtLine = nSkillId >= 0 && nSkillId < ITEMS::Items::sgptDataTable->nNumSkills ? ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
     if (!pSkillsTxtLine) {
       return 0;
     }
@@ -5915,7 +5916,7 @@ inline int32_t __fastcall MissileGetBoltSpeed(int32_t nSkillId, int32_t nSkillLe
 #ifndef D2_DEFINED_INLINE_004e6ca0
 #define D2_DEFINED_INLINE_004e6ca0
 __attribute__((noinline)) inline int32_t __fastcall GetSkillRange(eD2Skills eSkill, int32_t pnSkillLevel) {
-    D2SkillsTxt* pSkillsTxtLine = (int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillsTxtLine = (int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nNumSkills ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxtLine) {
       return 0;
     }
@@ -5929,7 +5930,7 @@ __attribute__((noinline)) inline int32_t __fastcall GetSkillRange(eD2Skills eSki
 #ifndef D2_DEFINED_INLINE_004efc20
 #define D2_DEFINED_INLINE_004efc20
 inline int32_t __fastcall GetSkilParam1(eD2Skills eSkill) {
-    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nNumSkills ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxt) {
       return 0;
     }
@@ -5940,7 +5941,7 @@ inline int32_t __fastcall GetSkilParam1(eD2Skills eSkill) {
 #ifndef D2_DEFINED_INLINE_004efc50
 #define D2_DEFINED_INLINE_004efc50
 __attribute__((noinline)) inline int32_t __fastcall GetSkilParam2(eD2Skills eSkill) {
-    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nNumSkills ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxt) {
       return 0;
     }
@@ -5951,7 +5952,7 @@ __attribute__((noinline)) inline int32_t __fastcall GetSkilParam2(eD2Skills eSki
 #ifndef D2_DEFINED_INLINE_004efc80
 #define D2_DEFINED_INLINE_004efc80
 __attribute__((noinline)) inline int32_t __fastcall GetSkilParam3(eD2Skills eSkill) {
-    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nNumSkills ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxt) {
       return 0;
     }
@@ -5962,7 +5963,7 @@ __attribute__((noinline)) inline int32_t __fastcall GetSkilParam3(eD2Skills eSki
 #ifndef D2_DEFINED_INLINE_004efcb0
 #define D2_DEFINED_INLINE_004efcb0
 inline int32_t __fastcall GetSkillParam4(int32_t nSkillId, int32_t nSkillLevel) {
-    D2SkillsTxt* pSkillsTxt = nSkillId >= 0 && nSkillId < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
+    D2SkillsTxt* pSkillsTxt = nSkillId >= 0 && nSkillId < ITEMS::Items::sgptDataTable->nNumSkills ? ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
     if (!pSkillsTxt) {
       return 0;
     }
@@ -5976,7 +5977,7 @@ inline int32_t __fastcall GetSkillParam4(int32_t nSkillId, int32_t nSkillLevel) 
 #ifndef D2_DEFINED_INLINE_004f4110
 #define D2_DEFINED_INLINE_004f4110
 __attribute__((noinline)) inline int32_t __fastcall GetTxtSkillParam5(int32_t nSkillId) {
-    D2SkillsTxt* pSkillsTxt = nSkillId >= 0 && nSkillId < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
+    D2SkillsTxt* pSkillsTxt = nSkillId >= 0 && nSkillId < ITEMS::Items::sgptDataTable->nNumSkills ? ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
     if (!pSkillsTxt) {
       return 0;
     }

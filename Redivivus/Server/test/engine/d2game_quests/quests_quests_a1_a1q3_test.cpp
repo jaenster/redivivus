@@ -40,7 +40,7 @@ void ClearRecord(D2BitBufferStrc * pRecord) {
 }
 
 void SetLevel(TestPlayer & tPlayer, int32_t nLevel) {
-    D2Common::Stats::StatsEx::SetUnitStat(tPlayer.pUnit, UNITSTAT_level, nLevel, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(tPlayer.pUnit, STATS_LEVEL, nLevel, 0);
 }
 
 }  // namespace
@@ -168,9 +168,9 @@ TEST_CASE("quests: A1Q3 using the Malus stand") {
 
     // A closed quest: the stand opens (mode 2), no Malus.
     pQuest->bIsNotIntroduction = 0;
-    D2Common::Units::ChangeAnimMode(tStand.Get(), 0);
+    D2Common::Units::ChangeAnimMode(tStand.Get(), OBJECT_MODE_NEUTRAL);
     CHECK(A1Q3::OperateFuncUseMalus(&tOp) == 0);
-    CHECK(tStand.Get()->eAnimMode.eObjectMode == 2);
+    CHECK(tStand.Get()->eAnimMode.eObjectMode == OBJECT_MODE_OPENED);
     CHECK(tSpawns.Added(UNIT_ITEM).empty());
     pQuest->bIsNotIntroduction = 1;
     // Live, but the stand not neutral: nothing.
@@ -178,12 +178,12 @@ TEST_CASE("quests: A1Q3 using the Malus stand") {
     SetLevel(tPlayer, 8);
     A1Q3::OperateFuncUseMalus(&tOp);
     CHECK(tSpawns.Added(UNIT_ITEM).empty());
-    D2Common::Units::ChangeAnimMode(tStand.Get(), 0);
+    D2Common::Units::ChangeAnimMode(tStand.Get(), OBJECT_MODE_NEUTRAL);
     // Below level 8: no Malus (the "I can't" sound only).
     SetLevel(tPlayer, 7);
     A1Q3::OperateFuncUseMalus(&tOp);
     CHECK(tSpawns.Added(UNIT_ITEM).empty());
-    CHECK(tStand.Get()->eAnimMode.eObjectMode == 0);
+    CHECK(tStand.Get()->eAnimMode.eObjectMode == OBJECT_MODE_NEUTRAL);
     // Completed or rewarded: nothing.
     SetLevel(tPlayer, 8);
     Set(pRecord, QUEST_ToolsOfTheTrade, QUESTSTATE_Completed);
@@ -198,10 +198,10 @@ TEST_CASE("quests: A1Q3 using the Malus stand") {
     A1Q3::OperateFuncUseMalus(&tOp);
     const std::vector<uint32_t> aItems = tSpawns.Added(UNIT_ITEM);
     REQUIRE(aItems.size() == 1);
-    D2UnitStrc * pDropped = D2Game::UNIT::SUnit::FindUnitFromTable(tPlayer.pGame, UNIT_ITEM, aItems[0]);
+    UNIT * pDropped = D2Game::UNIT::SUnit::FindUnitFromTable(tPlayer.pGame, UNIT_ITEM, aItems[0]);
     REQUIRE(pDropped != nullptr);
     CHECK(D2Common::ITEMS::Items::GetItemsTxtCode(pDropped) == kMalus);
-    CHECK(tStand.Get()->eAnimMode.eObjectMode == 2);
+    CHECK(tStand.Get()->eAnimMode.eObjectMode == OBJECT_MODE_OPENED);
     CHECK(pBlock->bMalusTaken == 1);
     CHECK(pBlock->nMalusMode == 2);
     CHECK(pBlock->nQuestItemCount == 1);
@@ -219,7 +219,7 @@ TEST_CASE("quests: A1Q3 using the Malus stand") {
     CHECK(pBlock->nMalusMode == 0);
     CHECK(pQuest->nStateFlag == 3);
     CHECK(pQuest->nStateFlagPrev == 1);
-    CHECK(tStand.Get()->eAnimMode.eObjectMode == 0);
+    CHECK(tStand.Get()->eAnimMode.eObjectMode == OBJECT_MODE_NEUTRAL);
     // A stale stand GUID: bMalusTaken cleared.
     pBlock->nQuestItemCount = 1;
     pBlock->nMalusMode = 2;
@@ -447,15 +447,15 @@ TEST_CASE("quests: A1Q3 gossip, level change and the three filters") {
     ClearRecord(pRecord);
     pQuest->nStateFlag = 2;
     pQuest->nStateFlagPrev = 0;
-    pQuest->sStateFunctions.fpQuestStateHandler[3] = A1Q3::ChangedLevelCallback;
+    pQuest->sStateFunctions.pCallback[QUESTCALLBACK_CHANGEDLEVEL] = A1Q3::ChangedLevelCallback;
     D2QuestArgStrc tLeave = MakeLevelArg(tPlayer.pGame, tPlayer.pUnit, 1, 2);
     A1Q3::ChangedLevelCallback(pQuest, &tLeave);
     CHECK(pQuest->nStateFlagPrev == 1);
     CHECK(pQuest->nStateFlag == 3);
     CHECK(Has(pRecord, QUEST_ToolsOfTheTrade, QUESTSTATE_Step0x03));
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[3] == nullptr);
+    CHECK(pQuest->sStateFunctions.pCallback[QUESTCALLBACK_CHANGEDLEVEL] == nullptr);
     // Another level, another state, a Completed or rewarded player: nothing.
-    pQuest->sStateFunctions.fpQuestStateHandler[3] = A1Q3::ChangedLevelCallback;
+    pQuest->sStateFunctions.pCallback[QUESTCALLBACK_CHANGEDLEVEL] = A1Q3::ChangedLevelCallback;
     pQuest->nStateFlag = 2;
     D2QuestArgStrc tOther = MakeLevelArg(tPlayer.pGame, tPlayer.pUnit, 2, 3);
     A1Q3::ChangedLevelCallback(pQuest, &tOther);
@@ -465,11 +465,11 @@ TEST_CASE("quests: A1Q3 gossip, level change and the three filters") {
     Set(pRecord, QUEST_ToolsOfTheTrade, QUESTSTATE_RewardAwaits);
     A1Q3::ChangedLevelCallback(pQuest, &tLeave);
     CHECK(pQuest->nStateFlag == 2);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[3] == A1Q3::ChangedLevelCallback);
+    CHECK(pQuest->sStateFunctions.pCallback[QUESTCALLBACK_CHANGEDLEVEL] == A1Q3::ChangedLevelCallback);
     // A closed quest unhooks the slot.
     pQuest->bIsNotIntroduction = 0;
     A1Q3::ChangedLevelCallback(pQuest, &tLeave);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[3] == nullptr);
+    CHECK(pQuest->sStateFunctions.pCallback[QUESTCALLBACK_CHANGEDLEVEL] == nullptr);
 }
 
 TEST_CASE("quests: A1Q3 per-player journal helpers") {

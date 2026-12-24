@@ -16,7 +16,7 @@
 namespace D2Common::Merc {
 
 // Returns the animation index for the weapon currently held by a mercenary unit by walking the global gaMercWeaponAnimMap table (14 entries) and matching nWeaponClass. Returns -1 if no match found.
-static int32_t sGetWeaponAnimIndex(D2UnitStrc * pUnit) {
+static int32_t sGetWeaponAnimIndex(UNIT * pUnit) {
     // Static local variables (originally global data)
     static D2MercWeaponAnimMapStrc gaMercWeaponAnimMap[14] = {
     {},
@@ -90,7 +90,7 @@ static int32_t sGetWeaponAnimIndex(D2UnitStrc * pUnit) {
 
 // Returns the D2MonSeqMonsterTbls entry for the unit's current skill sequence. For player-type units (mercs), resolves via apFixedSequenceTable indexed by weapon anim index. For monster units, looks up the monster's MonStats entry then retrieves by sequence ID. Returns null if no current skill or sequence ID &lt; 1.
 // 1.14d mac: 0014b077
-static D2MonSeqMonsterTbls * __stdcall GetMonsterSequenceTable(D2UnitStrc * pUnit) {
+static D2MonSeqMonsterTbls * __stdcall GetMonsterSequenceTable(UNIT * pUnit) {
     // Static local variables (originally global data)
     static D2MonSeqMonsterTbls * apFixedSequenceTable[24] = {
     nullptr,
@@ -119,7 +119,7 @@ static D2MonSeqMonsterTbls * __stdcall GetMonsterSequenceTable(D2UnitStrc * pUni
     (D2MonSeqMonsterTbls*)&D2Common::Merc::gaPlayerSeqTblsBladeFury
 }; D2_STATIC_GUARD(apFixedSequenceTable, "D2Common::Merc::GetMonsterSequenceTable::apFixedSequenceTable");
 
-    int32_t nWeaponClass;
+    int32_t nMonsterClass;
     D2MonStatsTxt* pMonStatsTxt;
     D2MonSeqMonsterTbls* pFixedSeqTable;
     D2SkillStrc* pCurSkill = Units::GetCurrentSkill(pUnit);
@@ -132,7 +132,7 @@ static D2MonSeqMonsterTbls * __stdcall GetMonsterSequenceTable(D2UnitStrc * pUni
       return nullptr;
     }
 
-    eD2UnitType eUnitType = UNIT_COUNT;
+    UNIT_TYPE eUnitType = NUM_UNITTYPE;
     if (pUnit) {
       eUnitType = UnitGetType(pUnit);
     }
@@ -140,21 +140,21 @@ static D2MonSeqMonsterTbls * __stdcall GetMonsterSequenceTable(D2UnitStrc * pUni
     D2MonSeqMonsterTbls* pSeqTable = 0;
     if (eUnitType == UNIT_PLAYER) {
       pFixedSeqTable = apFixedSequenceTable[nSequenceId];
-      nWeaponClass = sGetWeaponAnimIndex(pUnit);
-      if (nWeaponClass == -1) {
+      int nWClassIndex = sGetWeaponAnimIndex(pUnit);
+      if (nWClassIndex == -1) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x533);
         exit(-1);
       }
 
-      pSeqTable = pFixedSeqTable + nWeaponClass;
+      pSeqTable = pFixedSeqTable + nWClassIndex;
     } else if (eUnitType == UNIT_MONSTER) {
       if (!pUnit) {
-        nWeaponClass = -1;
+        nMonsterClass = -1;
       } else {
-        nWeaponClass = UnitGetClass(pUnit);
+        nMonsterClass = UnitGetClass(pUnit);
       }
 
-      pMonStatsTxt = DATATBLS::MonsterTbls::MonStatsGetLine(nWeaponClass);
+      pMonStatsTxt = DATATBLS::MonsterTbls::MonStatsGetLine(nMonsterClass);
       if (pMonStatsTxt) {
         pSeqTable = DATATBLS::MonsterTbls::GetMonsterSequenceTableByIndex(nSequenceId);
       }
@@ -165,7 +165,7 @@ static D2MonSeqMonsterTbls * __stdcall GetMonsterSequenceTable(D2UnitStrc * pUni
 
 // 2022.01.09 - dzik
 // 1.14d mac: 0014b05a
-D2MonSeqTxt * __stdcall GetSequenceTxt(D2UnitStrc * pUnit) {
+D2MonSeqTxt * __stdcall GetSequenceTxt(UNIT * pUnit) {
     D2MonSeqMonsterTbls* pSeqTable = GetMonsterSequenceTable(pUnit);
     if (!pSeqTable) {
       return nullptr;
@@ -176,7 +176,7 @@ D2MonSeqTxt * __stdcall GetSequenceTxt(D2UnitStrc * pUnit) {
 
 // 2022.01.09 - dzik
 // 1.14d mac: 0014b17b
-int32_t __stdcall GetCounter1(D2UnitStrc * pUnit) {
+int32_t __stdcall GetCounter1(UNIT * pUnit) {
     D2MonSeqMonsterTbls* pSeqTable = GetMonsterSequenceTable(pUnit);
     if (!pSeqTable) {
       return 0;
@@ -187,7 +187,7 @@ int32_t __stdcall GetCounter1(D2UnitStrc * pUnit) {
 
 // 2022.01.09 - dzik
 // 1.14d mac: 0014b19c
-int32_t __stdcall GetCounter2(D2UnitStrc * pUnit) {
+int32_t __stdcall GetCounter2(UNIT * pUnit) {
     D2MonSeqMonsterTbls* pSeqTable = GetMonsterSequenceTable(pUnit);
     if (!pSeqTable) {
       return 0;
@@ -604,7 +604,7 @@ uint16_t * __fastcall GetMercTypeString(uint32_t nIndex) {
 
     if ((int)nIndex >= 0 && nIndex < 9 && aMercTypeLocaleStringIds[nIndex]) {
       uint16_t* pszMercType;
-      pszMercType = D2Lang::StrTable::strtable::GetLocaleString(aMercTypeLocaleStringIds[nIndex]);
+      pszMercType = D2Lang::StrTable::strtable::StrGetStringByIndex(aMercTypeLocaleStringIds[nIndex]);
       return pszMercType;
     }
 
@@ -635,8 +635,8 @@ int32_t __stdcall GetBaseExperience(int32_t nLevel, int32_t nExpPerLevel) {
 
 // 2022.01.09 - dzik
 // 1.14d mac: 0017beb6
-uint32_t __stdcall GetReviveCost(D2UnitStrc * pUnit) {
-    int nLevel = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
+uint32_t __stdcall GetReviveCost(UNIT * pUnit) {
+    int nLevel = Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_LEVEL, 0);
     uint32_t nCost = nLevel * nLevel / 2 * 0xf;
     if (nCost <= 50000) {
       return nCost;
@@ -648,7 +648,7 @@ uint32_t __stdcall GetReviveCost(D2UnitStrc * pUnit) {
 
 // Randomly selects a mercenary (hireling) from the appropriate act/difficulty table and computes all rolled stats (level, HP, STR, DEX, damage, defense, XP, cost, resists) into pHireData. Uses nMercSeed to initialize the RNG. Level is buyer's level ±5 clamped to 2. All per-level deltas are scaled from the selected HirelingTxt row. Returns TRUE on success, FALSE if no valid hireling entry exists.
 // 1.14d mac: 0017bbcd
-BOOL __fastcall RollMercStats(int32_t nVersion, D2UnitStrc * pUnit, int32_t nMercSeed, int32_t nAct, int32_t nDifficulty, D2HirelingHireData * pHireData) {
+BOOL __fastcall RollMercStats(int32_t nVersion, UNIT * pUnit, int32_t nMercSeed, int32_t nAct, int32_t nDifficulty, D2HirelingHireData * pHireData) {
     D2HirelingTxt* pHirelingList[16];
     D2SeedStrc tSeed;
 
@@ -667,9 +667,9 @@ BOOL __fastcall RollMercStats(int32_t nVersion, D2UnitStrc * pUnit, int32_t nMer
     }
 
     D2HirelingTxt* pHirelingTxt = pHirelingList[Seed::RandomRandomNumberSelector(&tSeed, nEntries)];
-    pHireData->nId = pHirelingTxt->id;
+    pHireData->nId = pHirelingTxt->nId;
 
-    int32_t nBaseLevel = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0) - 5;
+    int32_t nBaseLevel = Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_LEVEL, 0) - 5;
     int32_t nLevel = nBaseLevel + D2_SeedRoll(&tSeed) % 5;
     if (nLevel < 2) {
       nLevel = 2;

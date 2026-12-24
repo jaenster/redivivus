@@ -137,7 +137,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DrlgAStarContextStrc {
 #pragma pack(push, 1)
 struct D2DrlgPathScannerStrc {
     /* 0x00 */ int32_t nDir; // index into the direction tables
-    /* 0x04 */ int32_t nWaypointCount;
+    /* 0x04 */ int32_t nLoopLen;
     /* 0x08 */ D2PathPointStrc sPos; // position the next step is taken from
     /* 0x0C */ D2PathPointStrc sCurPos; // candidate position of the step being tried
     /* 0x10 */ int32_t nLoopPos;
@@ -145,7 +145,7 @@ struct D2DrlgPathScannerStrc {
     /* 0x18 */ int * pDirTableY;
     /* 0x1C */ int32_t nFlags;
     /* 0x20 */ uint32_t nDone;
-    /* 0x24 */ D2PathPointStrc anWaypoints[201]; // steps taken so far, nWaypointCount used
+    /* 0x24 */ D2PathPointStrc anWaypoints[201]; // steps taken so far, nLoopLen used
 };
 #pragma pack(pop)
 
@@ -219,9 +219,9 @@ void __fastcall NormalizeFixedPointPair(int * pnStepX, int * pnStepY);
 // position is at the sentinel value -0x7FFF8000.
 uint32_t __fastcall StepPathWithCollisionCheck(struct D2PathTypeArg * pPathTypeArg, struct D2PathSegmentStrc * pPath);
 // Applies a directional offset to a missile's position based on the owner's facing direction and an offset radius. Uses sin/cos lookup tables to compute the X/Y displacement.
-void __fastcall ApplyMissileOffset(struct D2DynamicPathStrc * pDynamicPath);
+void __fastcall ApplyMissileOffset(struct D2DynamicPathStrc * pPath);
 // Writes the effective target position (pOutPos->nX, pOutPos->nY) for a missile by reading its owner unit's position via pGfxDataCopy (static or dynamic path). If the missile carries a non-zero offset radius in uSideData[4], applies a direction-based polar offset using the sinTable, allowing missiles to spiral or orbit around their target point.
-void __fastcall GetMissileTargetPosition(struct D2PathPointStrc * pOutPos, struct D2DynamicPathStrc * pDynamicPath);
+void __fastcall GetMissileTargetPosition(struct D2PathPointStrc * pOutPos, struct D2DynamicPathStrc * pPath);
 // Computes a weighted distance between two packed coordinates. Uses a lookup table for distances within 8 tiles, falls back to a simple heuristic (minor + major*2) for larger distances.
 int32_t __stdcall GetWeightedDistancePacked(uint32_t nPackedPos1, uint32_t nPackedPos2);
 // Smooths a path by iterating through waypoints, choosing the best non-blocked direction at each step using direction triplets and collision checks. Builds a refined path with fewer unnecessary turns. Returns the waypoint count, which it also stores into pDynamicPath->dwPathPoints - the tail is MOV [ECX+0x28],EAX at 00679c71, so the count is live in EAX at the RET. FindPathToward tail-returns it for the nDirOffset case; typing this void made that caller return an uninitialised local, which reached CalcPath as a waypoint count of ~2e9 and indexed PathPoints[] off the end.
@@ -267,7 +267,7 @@ int32_t __stdcall GetSquaredDistancePacked(uint32_t nPackedA, uint32_t nPackedB)
 // Direction (0-7, -1 for none) from the source to an adjacent destination: the 3x3 table at 0x6F1E18 indexed 4 + dy*3 + dx. No callers found - likely used via function pointer.
 uint32_t __stdcall GetDirectionLookupFromPacked(uint32_t nSrcPacked, uint32_t nDstPacked);
 // Main pathfinding function for PathTypeFunc_15. Uses a dual-scanner approach: two independent directional scanners advance from the start toward the path endpoints. Handles loop detection, waypoint insertion, and selects the better of the two scan results based on squared distance to the target. Returns the best path length found.
-int32_t __fastcall FindPathDualScan(struct D2PathTypeArg * pPathTypeArg, struct D2PathPointStrc tStartPos, struct D2PathPointStrc * pPoints, int * pnCurIndex, int * pnPointCount, int32_t nMaxSteps, uint32_t nInitDir);
+int32_t __fastcall FindPathDualScan(struct D2PathTypeArg * pPathTypeArg, struct D2PathPointStrc tStartPos, struct D2PathPointStrc * pPoints, int * pnCurIndex, int * pnPointCount, int32_t nMaxLength, uint32_t nInitDir);
 // Simplifies a path by removing redundant collinear waypoints. Iterates through the input path, comparing consecutive direction deltas. Points that continue in the same direction are skipped. Diagonal shortcuts (where both dx and dy change simultaneously) are also compressed. Returns the simplified point count.
 int32_t __fastcall SimplifyCollinearWaypoints(struct D2PathPointStrc tStart, struct D2PathPointStrc * pDstPoints, struct D2PathPointStrc * pSrcPoints, int32_t nPointCount);
 // Pathfinding entry point for units that cannot reach their target directly (path type fallback). Builds a Bresenham waypoint list from the unit's current packed position toward the destination. For each waypoint, checks collision via CheckCollisionBlockPlayerType; on blockage, delegates to FindPathDualScan to find the best reachable point. After traversal, simplifies collinear waypoints via SimplifyCollinearWaypoints and returns the resulting waypoint count. Only valid for PLAYER or MONSTER unit owners; halts otherwise.

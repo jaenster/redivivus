@@ -2,6 +2,8 @@
 
 #include "Source/Storm/Source/SBig.h"
 #include "Source/Storm/D2Srp.h"
+#include "Source/Storm/Source/SErr.h"
+#include "Source/Storm/Source/SMem.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/Storm/Source/SSystem.h"
 #include <new>
@@ -32,12 +34,12 @@ inline BigBuffer::BigBuffer() {
     nCount = 0;
     pData = 0;
     nGrowStep = 0;
-    nStartWord = 0;
+    m_offset = 0;
 }
 
 inline BigBuffer::~BigBuffer() {
     if (pData) {
-      Storm::Source::SMem::SMemFree(pData, gszTypeNameUInt, -2, 0);
+      Storm::Source::SMem::SMemFree(pData, gszTypeNameUInt, SERR_LINECODE_OBJECT, 0);
     }
 }
 
@@ -50,7 +52,7 @@ inline TSGrowableArray_Uc::TSGrowableArray_Uc() {
 
 inline TSGrowableArray_Uc::~TSGrowableArray_Uc() {
     if (pData) {
-      Storm::Source::SMem::SMemFree(pData, gszTypeNameUChar, -2, 0);
+      Storm::Source::SMem::SMemFree(pData, gszTypeNameUChar, SERR_LINECODE_OBJECT, 0);
     }
 }
 
@@ -61,7 +63,7 @@ inline BigStack::BigStack() {
 namespace Storm::Source::SBig {
 
 //   pnAccum: ESI:4 (uint *) - points at a 64-bit lo/hi pair
-// @boundary The run's lower edge. 00420d50 WndGetWndProc is genuine window code. Between them sit four zero-caller functions (00420db0 WndByteBufferHasRoom, 00420dd0/00420e00/00420e10 WND_EntryArray_*) which were LEFT under D2Client::WindowHandle: nothing calls them, so nothing places them on either side of the boundary. Do not assume they are window code either.
+// @boundary The run's lower edge. 00420d50 SMsgGetGenericWndProc is genuine window code. Between them sit four zero-caller functions (00420db0 WndByteBufferHasRoom, 00420dd0/00420e00/00420e10 WND_EntryArray_*) which were LEFT under D2Client::WindowHandle: nothing calls them, so nothing places them on either side of the boundary. Do not assume they are window code either.
 // @module-history Pass 5 established the module (contiguous SBig.cpp COMDAT run 00420eb0-00421d80, moved out of D2Client::WindowHandle with a mechanical WND_ -> SBIG_ prefix swap, tail unverified). Pass 6 bound 35 of the 45 tails to oracle template methods; this one is among the 10 it did not.
 // @oracle-negative Pass 6 examined this and found NO oracle counterpart and no usable fingerprint. The oracle emits no matching symbol. Name left exactly as pass 5 left it; the tail is unverified. Do not upgrade it to a TS* method name without new evidence.
 // @struct The container header is {+0 m_alloc, +4 m_count, +8 m_data, +0xc m_chunk}. BigBuffer extends it with {+0x10 m_offset}, proven by the oracle's .Count__9BigBuffer being m_count - m_offset. The Ghidra type still called D2WndBitSetStrc IS BigBuffer, not a bitset. Chunk cap = 256/sizeof(element).
@@ -202,25 +204,25 @@ struct TSGrowableArray {
     T * pData;
     uint32_t nGrowStep;
 
-    uint32_t CalcChunkSize(uint32_t nValue);
+    uint32_t CalcChunkSize(uint32_t count);
 };
 
 template<class T>
-uint32_t TSGrowableArray<T>::CalcChunkSize(uint32_t nValue) {
-    if (nValue < 0x100 / sizeof(T)) {
-      while (nValue & nValue - 1) {
-        nValue &= nValue - 1;
+uint32_t TSGrowableArray<T>::CalcChunkSize(uint32_t count) {
+    if (count < 0x100 / sizeof(T)) {
+      while (count & count - 1) {
+        count &= count - 1;
       }
 
-      if (nValue < 1) {
+      if (count < 1) {
         return 1;
       }
     } else {
       nGrowStep = 0x100 / sizeof(T);
-      nValue = 0x100 / sizeof(T);
+      count = 0x100 / sizeof(T);
     }
 
-    return nValue;
+    return count;
 }
 
 // D2_RoundUp, rounding up to a granularity, as its callers inlined it: the parameter changed and returned.
@@ -232,7 +234,7 @@ static inline uint32_t D2_RoundUp(uint32_t n, uint32_t g) {
 }
 
 static inline uint32_t BigBuffer_Count(BigBuffer * pBig) {
-    return pBig->nCount - pBig->nStartWord;
+    return pBig->nCount - pBig->m_offset;
 }
 // BigData's scratch stack. 00420e60 and 00420e70 are two identical copies, with no callers.
 BigStack * __thiscall GetBigDataStack(BigData * pBigData) {
@@ -249,9 +251,9 @@ TSGrowableArray_Uc * __thiscall GetBigDataOutBuffer(BigData * pBigData) {
 }
 
 // The low limb of a 64-bit accumulator, leaving the carry in it.
-static inline uint32_t ExtractLowPart(uint64_t * pnAccum) {
-    uint32_t nLow = (uint32_t)*pnAccum;
-    *pnAccum >>= 32;
+static inline uint32_t ExtractLowPart(uint64_t * b) {
+    uint32_t nLow = (uint32_t)*b;
+    *b >>= 32;
     return nLow;
 }
 // The same for a borrow: the remaining high part is sign-extended.
@@ -266,10 +268,10 @@ static inline uint32_t ExtractLowPartSigned(uint64_t * pnAccum) {
     return nLow;
 }
 static inline BOOL BigBuffer_IsUsed(BigBuffer * pBig, uint32_t nIndex) {
-    return nIndex + pBig->nStartWord < pBig->nCount;
+    return nIndex + pBig->m_offset < pBig->nCount;
 }
 static inline uint32_t BigBuffer_Get(BigBuffer * pBig, uint32_t nIndex) {
-    return BigBuffer_IsUsed(pBig, nIndex) ? pBig->pData[pBig->nStartWord + nIndex] : 0;
+    return BigBuffer_IsUsed(pBig, nIndex) ? pBig->pData[pBig->m_offset + nIndex] : 0;
 }
 static inline void BigBuffer_Reserve(BigBuffer * pBig, uint32_t nAdditional) {
     nAdditional += pBig->nCount;
@@ -287,8 +289,8 @@ static inline void BigBuffer_GrowToFit(BigBuffer * pBig, uint32_t nIndex) {
     pBig->nCount = nIndex + 1;
 }
 static inline uint32_t * BigBuffer_At(BigBuffer * pBig, uint32_t nIndex) {
-    BigBuffer_GrowToFit(pBig, pBig->nStartWord + nIndex);
-    return &pBig->pData[pBig->nStartWord + nIndex];
+    BigBuffer_GrowToFit(pBig, pBig->m_offset + nIndex);
+    return &pBig->pData[pBig->m_offset + nIndex];
 }
 // The array's own SetCount: grow (rounded to the chunk) when needed, then set the used length.
 static inline void BigBuffer_SetLength(BigBuffer * pBig, uint32_t nLength) {
@@ -299,7 +301,7 @@ static inline void BigBuffer_SetLength(BigBuffer * pBig, uint32_t nLength) {
 }
 // SetCount counts limbs from the offset.
 static inline void BigBuffer_SetCount(BigBuffer * pBig, uint32_t nCount) {
-    BigBuffer_SetLength(pBig, pBig->nStartWord + nCount);
+    BigBuffer_SetLength(pBig, pBig->m_offset + nCount);
 }
 
 
@@ -324,7 +326,7 @@ void __thiscall DynArrayResize(TSGrowableArray_Ui * pArray, int32_t nNewCount) {
       return;
     }
 
-    uint32_t* pNewBuffer = (uint32_t*)SMem::SMemReAlloc(pArray->pData, nNewCount * sizeof(*pArray->pData), gszTypeNameUInt, -2, 0);
+    uint32_t* pNewBuffer = (uint32_t*)SMem::SMemReAlloc(pArray->pData, nNewCount * sizeof(*pArray->pData), gszTypeNameUInt, SERR_LINECODE_OBJECT, 0);
     pArray->pData = pNewBuffer;
 }
 
@@ -371,13 +373,13 @@ void __thiscall TSFixedArrayUcReallocData(TSGrowableArray_Uc * pBuffer, uint32_t
     uint32_t uCopyIdx;
     uint8_t* pOldBuffer = pBuffer->pData;
     pBuffer->nCapacity = nNewSize;
-    uint8_t* pReallocated = (uint8_t*)SMem::SMemReAlloc((uint32_t*)pOldBuffer, nNewSize, gszTypeNameUChar, -2, 0x10);
+    uint8_t* pReallocated = (uint8_t*)SMem::SMemReAlloc((uint32_t*)pOldBuffer, nNewSize, gszTypeNameUChar, SERR_LINECODE_OBJECT, 0x10);
     pBuffer->pData = pReallocated;
     if (pReallocated) {
       return;
     }
 
-    uint8_t* pAllocated = (uint8_t*)SMem::SMemAlloc(nNewSize, gszTypeNameUChar, -2, 0);
+    uint8_t* pAllocated = (uint8_t*)SMem::SMemAlloc(nNewSize, gszTypeNameUChar, SERR_LINECODE_OBJECT, 0);
     pBuffer->pData = pAllocated;
     if (!pOldBuffer) {
       return;
@@ -392,7 +394,7 @@ void __thiscall TSFixedArrayUcReallocData(TSGrowableArray_Uc * pBuffer, uint32_t
       }
     }
 
-    SMem::SMemFree(pOldBuffer, gszTypeNameUChar, -2, 0);
+    SMem::SMemFree(pOldBuffer, gszTypeNameUChar, SERR_LINECODE_OBJECT, 0);
 }
 
 // @was SBIG_BitSet_RoundUpPow2_Max256B (pass 6, 2026.08.28)
@@ -462,7 +464,7 @@ int32_t __stdcall BigBufferCompare(BigBuffer * pBitSetA, BigBuffer * pBitSetB) {
 // @struct The container header is {+0 m_alloc, +4 m_count, +8 m_data, +0xc m_chunk}. BigBuffer extends it with {+0x10 m_offset}, proven by the oracle's .Count__9BigBuffer being m_count - m_offset. The Ghidra type still called D2WndBitSetStrc IS BigBuffer; it is not a bitset. Chunk cap = 256/sizeof(element).
 int32_t __stdcall BigBufferFindHighestBit(BigBuffer * pBitSet) {
     uint32_t nCount = pBitSet->nCount;
-    uint32_t nStart = pBitSet->nStartWord;
+    uint32_t nStart = pBitSet->m_offset;
     uint32_t nWords = nCount - nStart;
     for (uint32_t nWordIndex = nWords; nWordIndex != 0;) {
       nWordIndex--;
@@ -498,7 +500,7 @@ static BOOL __fastcall BigBufferIsLowestBitClear(BigBuffer * pBitSet) {
 // @oracle-method NOUN CORRECTION ONLY. Inlined on the oracle side. Tail unchanged and unverified.
 // @struct The container header is {+0 m_alloc, +4 m_count, +8 m_data, +0xc m_chunk}. BigBuffer extends it with {+0x10 m_offset}, proven by the oracle's .Count__9BigBuffer being m_count - m_offset. The Ghidra type still called D2WndBitSetStrc IS BigBuffer; it is not a bitset. Chunk cap = 256/sizeof(element).
 int32_t __stdcall BigBufferFindLowestBit(BigBuffer * pBitSet) {
-    uint32_t nStart = pBitSet->nStartWord;
+    uint32_t nStart = pBitSet->m_offset;
     uint32_t nWord = 0;
     uint32_t nWords = BigBuffer_Count(pBitSet);
     uint32_t nCount = pBitSet->nCount;
@@ -528,7 +530,7 @@ int32_t __stdcall BigBufferFindLowestBit(BigBuffer * pBitSet) {
 // @struct The container header is {+0 m_alloc, +4 m_count, +8 m_data, +0xc m_chunk}. BigBuffer extends it with {+0x10 m_offset}, proven by the oracle's .Count__9BigBuffer being m_count - m_offset. The Ghidra type still called D2WndBitSetStrc IS BigBuffer; it is not a bitset. Chunk cap = 256/sizeof(element).
 static void BigBufferGetFirstWord(uint32_t * pOutWord, BigBuffer * pBitSet) {
     *pOutWord = 0;
-    *pOutWord = pBitSet->nStartWord < pBitSet->nCount ? pBitSet->pData[pBitSet->nStartWord] : 0;
+    *pOutWord = pBitSet->m_offset < pBitSet->nCount ? pBitSet->pData[pBitSet->m_offset] : 0;
 }
 
 // @caution Its only two callers are Fog::SHA::SHA1_ApplyBigInt and Fog::SHA::CompareBigInt, not SBig. It is a 9-byte thunk onto SBIG_BitSet_Compare, so it was moved with the rest, but it may in truth be a COMDAT of the Fog SHA translation unit. Unresolved.
@@ -562,7 +564,7 @@ void __fastcall TSFixedArrayUiDestructor(TSGrowableArray_Ui * pArray) {
       return;
     }
 
-    SMem::SMemFree(pArray->pData, gszTypeNameUInt, -2, 0);
+    SMem::SMemFree(pArray->pData, gszTypeNameUInt, SERR_LINECODE_OBJECT, 0);
 }
 
 void __fastcall TSFixedArrayUiDestructor2(TSGrowableArray_Ui * pArray) {
@@ -570,7 +572,7 @@ void __fastcall TSFixedArrayUiDestructor2(TSGrowableArray_Ui * pArray) {
       return;
     }
 
-    SMem::SMemFree(pArray->pData, gszTypeNameUChar, -2, 0);
+    SMem::SMemFree(pArray->pData, gszTypeNameUChar, SERR_LINECODE_OBJECT, 0);
 }
 
 uint32_t * __fastcall BigBufferGetDataPtr3(BigBuffer * pBitSet) {
@@ -585,7 +587,7 @@ void __thiscall TSBaseArrayUiCopy(TSGrowableArray_Ui * pArray, uint32_t nCount, 
     pArray->nCapacity = nCount;
     if (pArray->pData || nCount) {
       uint32_t* pNewBuffer;
-      pNewBuffer = (uint32_t*)SMem::SMemReAlloc(pArray->pData, nCount * sizeof(*pArray->pData), gszTypeNameUInt, -2, 0);
+      pNewBuffer = (uint32_t*)SMem::SMemReAlloc(pArray->pData, nCount * sizeof(*pArray->pData), gszTypeNameUInt, SERR_LINECODE_OBJECT, 0);
       pArray->pData = pNewBuffer;
     }
 
@@ -611,7 +613,7 @@ static inline void BigBuffer_Assign(BigBuffer * pDest, BigBuffer * pSrc) {
       TSBaseArrayUiCopy((TSGrowableArray_Ui*)pDest, pSrc->nCount, pSrc->pData);
     }
     pDest->nGrowStep = pSrc->nGrowStep;
-    pDest->nStartWord = pSrc->nStartWord;
+    pDest->m_offset = pSrc->m_offset;
 }
 
 // The same assignment with the source limbs read into a {data, count} view first, which frees the
@@ -623,7 +625,7 @@ static inline void BigBuffer_AssignView(BigBuffer * pDest, BigBuffer * pSrc) {
       TSBaseArrayUiCopy((TSGrowableArray_Ui*)pDest, nCount, pData);
     }
     pDest->nGrowStep = pSrc->nGrowStep;
-    pDest->nStartWord = pSrc->nStartWord;
+    pDest->m_offset = pSrc->m_offset;
 }
 
 // @was SBIG_ArrayByteEnsureAdditional (pass 6, 2026.08.28)
@@ -657,7 +659,7 @@ void __thiscall ArrayByteSetCapacity(TSGrowableArray_Uc * pArray, int32_t nCapac
       return;
     }
 
-    uint32_t* pNewBuffer = (uint32_t*)SMem::SMemReAlloc((uint32_t*)pArray->pData, nCapacity, gszTypeNameUChar, -2, 0);
+    uint32_t* pNewBuffer = (uint32_t*)SMem::SMemReAlloc((uint32_t*)pArray->pData, nCapacity, gszTypeNameUChar, SERR_LINECODE_OBJECT, 0);
     pArray->pData = (uint8_t*)pNewBuffer;
 }
 
@@ -670,7 +672,7 @@ void __thiscall ArrayByteAltSetCapacity(TSGrowableArray_Uc * pArray, int32_t nCa
       return;
     }
 
-    uint32_t* pRealloced = (uint32_t*)SMem::SMemReAlloc((uint32_t*)pArray->pData, nCapacity, gszTypeNameChar, -2, 0);
+    uint32_t* pRealloced = (uint32_t*)SMem::SMemReAlloc((uint32_t*)pArray->pData, nCapacity, gszTypeNameChar, SERR_LINECODE_OBJECT, 0);
     pArray->pData = (uint8_t*)pRealloced;
 }
 
@@ -682,13 +684,13 @@ void __thiscall ArrayByteAltSetCapacity(TSGrowableArray_Uc * pArray, int32_t nCa
 void __thiscall TSFixedArrayUiReallocData(BigBuffer * pArray, uint32_t nCapacity) {
     uint32_t* pOldBuffer = pArray->pData;
     pArray->nCapacity = nCapacity;
-    uint32_t* pNewBuffer = (uint32_t*)SMem::SMemReAlloc(pOldBuffer, nCapacity * sizeof(*pOldBuffer), gszTypeNameUInt, -2, 0x10);
+    uint32_t* pNewBuffer = (uint32_t*)SMem::SMemReAlloc(pOldBuffer, nCapacity * sizeof(*pOldBuffer), gszTypeNameUInt, SERR_LINECODE_OBJECT, 0x10);
     pArray->pData = pNewBuffer;
     if (pNewBuffer) {
       return;
     }
 
-    uint32_t* pFallbackBuffer = (uint32_t*)SMem::SMemAlloc(nCapacity * sizeof(uint32_t), gszTypeNameUInt, -2, 0);
+    uint32_t* pFallbackBuffer = (uint32_t*)SMem::SMemAlloc(nCapacity * sizeof(uint32_t), gszTypeNameUInt, SERR_LINECODE_OBJECT, 0);
     pArray->pData = pFallbackBuffer;
     if (!pOldBuffer) {
       return;
@@ -704,7 +706,7 @@ void __thiscall TSFixedArrayUiReallocData(BigBuffer * pArray, uint32_t nCapacity
       }
     }
 
-    SMem::SMemFree(pOldBuffer, gszTypeNameUInt, -2, 0);
+    SMem::SMemFree(pOldBuffer, gszTypeNameUInt, SERR_LINECODE_OBJECT, 0);
 }
 
 // @was SBIG_ArrayByteAltRealloc (pass 6, 2026.08.28)
@@ -715,13 +717,13 @@ void __thiscall TSFixedArrayUcAltReallocData(TSGrowableArray_Uc * pArray, uint32
     uint32_t nIndex;
     uint8_t* pOldBuffer = pArray->pData;
     pArray->nCapacity = nCapacity;
-    uint32_t* pNewBuffer = (uint32_t*)SMem::SMemReAlloc((uint32_t*)pOldBuffer, nCapacity, gszTypeNameChar, -2, 0x10);
+    uint32_t* pNewBuffer = (uint32_t*)SMem::SMemReAlloc((uint32_t*)pOldBuffer, nCapacity, gszTypeNameChar, SERR_LINECODE_OBJECT, 0x10);
     pArray->pData = (uint8_t*)pNewBuffer;
     if (pNewBuffer) {
       return;
     }
 
-    uint8_t* pFallbackBuffer = (uint8_t*)SMem::SMemAlloc(nCapacity, gszTypeNameChar, -2, 0);
+    uint8_t* pFallbackBuffer = (uint8_t*)SMem::SMemAlloc(nCapacity, gszTypeNameChar, SERR_LINECODE_OBJECT, 0);
     pArray->pData = pFallbackBuffer;
     if (!pOldBuffer) {
       return;
@@ -736,7 +738,7 @@ void __thiscall TSFixedArrayUcAltReallocData(TSGrowableArray_Uc * pArray, uint32
       }
     }
 
-    SMem::SMemFree(pOldBuffer, gszTypeNameChar, -2, 0);
+    SMem::SMemFree(pOldBuffer, gszTypeNameChar, SERR_LINECODE_OBJECT, 0);
 }
 
 void __fastcall TSFixedArrayUiDestructor3(TSGrowableArray_Ui * pArray) {
@@ -744,7 +746,7 @@ void __fastcall TSFixedArrayUiDestructor3(TSGrowableArray_Ui * pArray) {
       return;
     }
 
-    SMem::SMemFree(pArray->pData, gszTypeNameUInt, -2, 0);
+    SMem::SMemFree(pArray->pData, gszTypeNameUInt, SERR_LINECODE_OBJECT, 0);
 }
 
 
@@ -757,7 +759,7 @@ void __fastcall TSGrowableArrayUiDestructor(TSGrowableArray_Ui * pArray) {
       return;
     }
 
-    SMem::SMemFree(pArray->pData, gszTypeNameUChar, -2, 0);
+    SMem::SMemFree(pArray->pData, gszTypeNameUChar, SERR_LINECODE_OBJECT, 0);
 }
 
 TSGrowableArray_Ui * __fastcall TSGrowableArrayUiConstructor(TSGrowableArray_Ui * pArray) {
@@ -882,7 +884,7 @@ void __thiscall TSBaseArrayUcCopy(TSGrowableArray_Uc * pArray, uint32_t nCount, 
     pArray->nCapacity = nCount;
     if (pArray->pData || nCount) {
       uint32_t* pNewBuffer;
-      pNewBuffer = (uint32_t*)SMem::SMemReAlloc((uint32_t*)pArray->pData, nCount, gszTypeNameUChar, -2, 0);
+      pNewBuffer = (uint32_t*)SMem::SMemReAlloc((uint32_t*)pArray->pData, nCount, gszTypeNameUChar, SERR_LINECODE_OBJECT, 0);
       pArray->pData = (uint8_t*)pNewBuffer;
     }
 
@@ -903,7 +905,7 @@ void __thiscall TSBaseArrayUcAltCopy(TSGrowableArray_Uc * pArray, uint32_t nCoun
     pArray->nCapacity = nCount;
     if (pArray->pData || nCount) {
       uint32_t* pNewBuffer;
-      pNewBuffer = (uint32_t*)SMem::SMemReAlloc((uint32_t*)pArray->pData, nCount, gszTypeNameChar, -2, 0);
+      pNewBuffer = (uint32_t*)SMem::SMemReAlloc((uint32_t*)pArray->pData, nCount, gszTypeNameChar, SERR_LINECODE_OBJECT, 0);
       pArray->pData = (uint8_t*)pNewBuffer;
     }
 
@@ -1000,7 +1002,7 @@ struct SBigBinNum {
     }
 };
 // the digit array is packed so that a 64-bit target adds no tail padding before the start offset
-static_assert(sizeof(SBigBinNum) == sizeof(BigBuffer) && offsetof(SBigBinNum, nStart) == offsetof(BigBuffer, nStartWord), "SBigBinNum is a view of BigBuffer");
+static_assert(sizeof(SBigBinNum) == sizeof(BigBuffer) && offsetof(SBigBinNum, nStart) == offsetof(BigBuffer, m_offset), "SBigBinNum is a view of BigBuffer");
 
 struct SBigBinBytes {
     uint32_t nCapacity;
@@ -1192,7 +1194,7 @@ int32_t __thiscall AppendBytes(TSGrowableArray_Uc * pByteArray, uint32_t nByteCo
 
 void __thiscall GrowToIndex(BigBuffer * pDwordArray, int32_t nIndex) {
     uint32_t nNewCapacity;
-    uint32_t nTargetIndex = pDwordArray->nStartWord + nIndex;
+    uint32_t nTargetIndex = pDwordArray->m_offset + nIndex;
     if (nTargetIndex < pDwordArray->nCount) {
       return;
     }
@@ -1219,12 +1221,12 @@ void __thiscall GrowToIndex(BigBuffer * pDwordArray, int32_t nIndex) {
 
 uint32_t * __thiscall GetPtrAtOffset(BigBuffer * pBigNum, int32_t nIndex) {
     GrowToIndex(pBigNum, nIndex);
-    return pBigNum->pData + pBigNum->nStartWord + nIndex;
+    return pBigNum->pData + pBigNum->m_offset + nIndex;
 }
 
 void __fastcall TrimToOffset(BigBuffer * pDwordArray) {
     uint32_t nNewCapacity;
-    uint32_t nNewLen = pDwordArray->nStartWord;
+    uint32_t nNewLen = pDwordArray->m_offset;
     if (nNewLen > pDwordArray->nCount && nNewLen > pDwordArray->nCapacity) {
       uint32_t nGranularity;
       nGranularity = pDwordArray->nGrowStep;
@@ -1248,7 +1250,7 @@ void __thiscall GrowToIndexNoZero(BigBuffer * pDwordArray, int32_t nIndex) {
 }
 
 void __thiscall SetOffset(BigBuffer * pBigNum, int32_t nOffset) {
-    pBigNum->nStartWord = nOffset;
+    pBigNum->m_offset = nOffset;
     if (!nOffset) {
       return;
     }
@@ -1257,7 +1259,7 @@ void __thiscall SetOffset(BigBuffer * pBigNum, int32_t nOffset) {
 }
 
 void __fastcall TrimLeadingZeros(BigBuffer * pDwordArray) {
-    while (pDwordArray->nCount - pDwordArray->nStartWord != 0) {
+    while (pDwordArray->nCount - pDwordArray->m_offset != 0) {
       if (*TSBaseArrayUiTop(pDwordArray)) {
         return;
       }
@@ -1287,7 +1289,7 @@ void * __thiscall CopyAssign(BigBuffer * pDest, BigBuffer * pSource) {
     }
 
     pDest->nGrowStep = pSource->nGrowStep;
-    pDest->nStartWord = pSource->nStartWord;
+    pDest->m_offset = pSource->m_offset;
     return pDest;
 }
 
@@ -1315,7 +1317,7 @@ static void __stdcall BigBufferAdd(BigBuffer * pSourceA, BigBuffer * pSourceB, B
       *BigBuffer_At(pDest, i) = ExtractLowPart(&nCarry);
     }
 
-    uint32_t nNewCount = pDest->nStartWord + i;
+    uint32_t nNewCount = pDest->m_offset + i;
     if (nNewCount > pDest->nCount && nNewCount > pDest->nCapacity) {
       uint32_t nGranularity = pDest->nGrowStep;
       if (!nGranularity) {
@@ -1338,12 +1340,12 @@ static void __stdcall BigBufferAdd(BigBuffer * pSourceA, BigBuffer * pSourceB, B
 // @oracle-note Internal, NOT an export: absent from the 337-name export table by design. The real symbol is the free function without a class qualifier; the BigBuffer_ prefix is a local disambiguator, and _Ui / _Ux are the MWCC mangling tokens for the scalar overloads.
 static void __stdcall BigBufferAnd(BigBuffer * pSourceA, BigBuffer * pSourceB, BigBuffer * pDest) {
     uint32_t i;
-    for (i = 0; pSourceA->nStartWord + i < pSourceA->nCount || pSourceB->nStartWord + i < pSourceB->nCount; i++) {
-      uint32_t nWordIndex = pSourceA->nStartWord + i;
+    for (i = 0; pSourceA->m_offset + i < pSourceA->nCount || pSourceB->m_offset + i < pSourceB->nCount; i++) {
+      uint32_t nWordIndex = pSourceA->m_offset + i;
       uint32_t nWordA = nWordIndex < pSourceA->nCount ? pSourceA->pData[nWordIndex] : 0;
-      nWordIndex = pSourceB->nStartWord + i;
+      nWordIndex = pSourceB->m_offset + i;
       uint32_t nWordB = nWordIndex < pSourceB->nCount ? pSourceB->pData[nWordIndex] : 0;
-      nWordIndex = pDest->nStartWord + i;
+      nWordIndex = pDest->m_offset + i;
       if (nWordIndex >= pDest->nCount) {
         uint32_t nNewLen = nWordIndex + 1;
         if (nNewLen > pDest->nCapacity) {
@@ -1364,10 +1366,10 @@ static void __stdcall BigBufferAnd(BigBuffer * pSourceA, BigBuffer * pSourceB, B
         pDest->nCount = nNewLen;
       }
 
-      pDest->pData[pDest->nStartWord + i] = nWordB & nWordA;
+      pDest->pData[pDest->m_offset + i] = nWordB & nWordA;
     }
 
-    uint32_t nNewCount = pDest->nStartWord + i;
+    uint32_t nNewCount = pDest->m_offset + i;
     if (nNewCount > pDest->nCount && nNewCount > pDest->nCapacity) {
       uint32_t nGranularity = pDest->nGrowStep;
       if (!nGranularity) {
@@ -1391,7 +1393,7 @@ static void __stdcall BigBufferAnd(BigBuffer * pSourceA, BigBuffer * pSourceB, B
 // @oracle-note Internal, NOT an export: absent from the 337-name export table by design. The real symbol is the free function without a class qualifier; the BigBuffer_ prefix is a local disambiguator, and _Ui / _Ux are the MWCC mangling tokens for the scalar overloads.
 static int32_t __stdcall BigBufferCompareUi(uint32_t nValue, BigBuffer * pBigIntArray) {
     TrimLeadingZeros(pBigIntArray);
-    uint32_t nStartWord = pBigIntArray->nStartWord;
+    uint32_t nStartWord = pBigIntArray->m_offset;
     if (pBigIntArray->nCount - nStartWord > 1) {
       return 1;
     }
@@ -1406,7 +1408,7 @@ static int32_t __stdcall BigBufferCompareUi(uint32_t nValue, BigBuffer * pBigInt
 // @oracle Mac PPC 1.10b Storm mangled symbol .Div__FR9BigBufferPUiRC9BigBufferUx @1009fdd0 -- scalar divide with a uint* remainder out-param and a 64-bit divisor; called by .ToStr, .IsPrime and .Div in the PPC exactly where 1.14d ToStr/IsPrime/Div call this. Was SBIG_DivModValue64.
 // @oracle-note Internal, NOT an export: absent from the 337-name export table by design. The real symbol is the free function without a class qualifier; the BigBuffer_ prefix is a local disambiguator, and _Ui / _Ux are the MWCC mangling tokens for the scalar overloads.
 static void __stdcall BigBufferDivUx(uint32_t * pRemainderOut, BigBuffer * pDividend, uint64_t nDivisor, BigBuffer * pQuotient) {
-    BigBuffer_SetLength(pQuotient, (int)pQuotient->nStartWord - (int)pDividend->nStartWord + pDividend->nCount);
+    BigBuffer_SetLength(pQuotient, (int)pQuotient->m_offset - (int)pDividend->m_offset + pDividend->nCount);
     uint64_t nRem = 0;
     uint32_t nWordIndex = BigBuffer_Count(pDividend);
     while (nWordIndex) {
@@ -1425,7 +1427,7 @@ static void __stdcall BigBufferDivUx(uint32_t * pRemainderOut, BigBuffer * pDivi
 // @oracle-note Internal, NOT an export: absent from the 337-name export table by design. The real symbol is the free function without a class qualifier; the BigBuffer_ prefix is a local disambiguator, and _Ui / _Ux are the MWCC mangling tokens for the scalar overloads.
 static BOOL BigBufferIsOdd(BigBuffer * pBignum) {
     TrimLeadingZeros(pBignum);
-    uint32_t nLowWord = pBignum->nStartWord;
+    uint32_t nLowWord = pBignum->m_offset;
     if (pBignum->nCount - nLowWord >= 1) {
       if (nLowWord < pBignum->nCount) {
         nLowWord = pBignum->pData[nLowWord];
@@ -1445,7 +1447,7 @@ static BOOL BigBufferIsOdd(BigBuffer * pBignum) {
 // @oracle-note Internal, NOT an export: absent from the 337-name export table by design. The real symbol is the free function without a class qualifier; the BigBuffer_ prefix is a local disambiguator, and _Ui / _Ux are the MWCC mangling tokens for the scalar overloads.
 static BOOL BigBufferIsOne(BigBuffer * pBignum) {
     TrimLeadingZeros(pBignum);
-    uint32_t nStartWord = pBignum->nStartWord;
+    uint32_t nStartWord = pBignum->m_offset;
     if (pBignum->nCount - nStartWord == 1 && nStartWord < pBignum->nCount && pBignum->pData[nStartWord] == 1) {
       return 1;
     }
@@ -1458,7 +1460,7 @@ static BOOL BigBufferIsOne(BigBuffer * pBignum) {
 // @oracle-note Internal, NOT an export: absent from the 337-name export table by design. The real symbol is the free function without a class qualifier; the BigBuffer_ prefix is a local disambiguator, and _Ui / _Ux are the MWCC mangling tokens for the scalar overloads.
 static uint32_t BigBufferIsZero(BigBuffer * pBignum) {
     TrimLeadingZeros(pBignum);
-    return pBignum->nCount - pBignum->nStartWord == 0;
+    return pBignum->nCount - pBignum->m_offset == 0;
 }
 
 // @renamed-from SBIG_MulValue64 (2026-08-28, Storm PowerPC oracle pass 4)
@@ -1479,10 +1481,10 @@ static void __stdcall BigBufferMulUx(BigBuffer * pDest, BigBuffer * pSource, uin
 // @oracle-note Internal, NOT an export: absent from the 337-name export table by design. The real symbol is the free function without a class qualifier; the BigBuffer_ prefix is a local disambiguator, and _Ui / _Ux are the MWCC mangling tokens for the scalar overloads.
 static void __stdcall BigBufferNot(BigBuffer * pSource, BigBuffer * pDest) {
     uint32_t i;
-    for (i = 0; pSource->nStartWord + i < pSource->nCount; i++) {
-      uint32_t nWordIndex = pSource->nStartWord + i;
+    for (i = 0; pSource->m_offset + i < pSource->nCount; i++) {
+      uint32_t nWordIndex = pSource->m_offset + i;
       uint32_t nWord = nWordIndex < pSource->nCount ? pSource->pData[nWordIndex] : 0;
-      nWordIndex = pDest->nStartWord + i;
+      nWordIndex = pDest->m_offset + i;
       if (nWordIndex >= pDest->nCount) {
         uint32_t nNewLen = nWordIndex + 1;
         if (nNewLen > pDest->nCapacity) {
@@ -1503,10 +1505,10 @@ static void __stdcall BigBufferNot(BigBuffer * pSource, BigBuffer * pDest) {
         pDest->nCount = nNewLen;
       }
 
-      pDest->pData[pDest->nStartWord + i] = ~nWord;
+      pDest->pData[pDest->m_offset + i] = ~nWord;
     }
 
-    uint32_t nNewCount = pDest->nStartWord + i;
+    uint32_t nNewCount = pDest->m_offset + i;
     if (nNewCount > pDest->nCount && nNewCount > pDest->nCapacity) {
       uint32_t nGranularity = pDest->nGrowStep;
       if (!nGranularity) {
@@ -1529,12 +1531,12 @@ static void __stdcall BigBufferNot(BigBuffer * pSource, BigBuffer * pDest) {
 // @oracle-note Internal, NOT an export: absent from the 337-name export table by design. The real symbol is the free function without a class qualifier; the BigBuffer_ prefix is a local disambiguator, and _Ui / _Ux are the MWCC mangling tokens for the scalar overloads.
 static void __stdcall BigBufferOr(BigBuffer * pLhs, BigBuffer * pRhs, BigBuffer * pResult) {
     uint32_t i;
-    for (i = 0; pLhs->nStartWord + i < pLhs->nCount || pRhs->nStartWord + i < pRhs->nCount; i++) {
-      uint32_t nWordIndex = pLhs->nStartWord + i;
+    for (i = 0; pLhs->m_offset + i < pLhs->nCount || pRhs->m_offset + i < pRhs->nCount; i++) {
+      uint32_t nWordIndex = pLhs->m_offset + i;
       uint32_t dwLhsWord = nWordIndex < pLhs->nCount ? pLhs->pData[nWordIndex] : 0;
-      nWordIndex = pRhs->nStartWord + i;
+      nWordIndex = pRhs->m_offset + i;
       uint32_t dwRhsWord = nWordIndex < pRhs->nCount ? pRhs->pData[nWordIndex] : 0;
-      nWordIndex = pResult->nStartWord + i;
+      nWordIndex = pResult->m_offset + i;
       if (nWordIndex >= pResult->nCount) {
         uint32_t nNewLen = nWordIndex + 1;
         if (nNewLen > pResult->nCapacity) {
@@ -1555,10 +1557,10 @@ static void __stdcall BigBufferOr(BigBuffer * pLhs, BigBuffer * pRhs, BigBuffer 
         pResult->nCount = nNewLen;
       }
 
-      pResult->pData[pResult->nStartWord + i] = dwRhsWord | dwLhsWord;
+      pResult->pData[pResult->m_offset + i] = dwRhsWord | dwLhsWord;
     }
 
-    uint32_t nNewCount = pResult->nStartWord + i;
+    uint32_t nNewCount = pResult->m_offset + i;
     if (nNewCount > pResult->nCount && nNewCount > pResult->nCapacity) {
       uint32_t nGranularity = pResult->nGrowStep;
       if (!nGranularity) {
@@ -1582,7 +1584,7 @@ static void __stdcall BigBufferOr(BigBuffer * pLhs, BigBuffer * pRhs, BigBuffer 
 static void __stdcall BigBufferSet2Exp(uint32_t nBitPos, BigBuffer * pResult) {
     uint32_t i;
     for (i = 0; i < nBitPos >> 5; i++) {
-      uint32_t nWordIndex = pResult->nStartWord + i;
+      uint32_t nWordIndex = pResult->m_offset + i;
       if (nWordIndex >= pResult->nCount) {
         uint32_t nNewLen = nWordIndex + 1;
         if (nNewLen > pResult->nCapacity) {
@@ -1603,10 +1605,10 @@ static void __stdcall BigBufferSet2Exp(uint32_t nBitPos, BigBuffer * pResult) {
         pResult->nCount = nNewLen;
       }
 
-      pResult->pData[pResult->nStartWord + i] = 0;
+      pResult->pData[pResult->m_offset + i] = 0;
     }
 
-    uint32_t nWordIndex = pResult->nStartWord + i;
+    uint32_t nWordIndex = pResult->m_offset + i;
     if (nWordIndex >= pResult->nCount) {
       uint32_t nNewLen = nWordIndex + 1;
       if (nNewLen > pResult->nCapacity) {
@@ -1627,8 +1629,8 @@ static void __stdcall BigBufferSet2Exp(uint32_t nBitPos, BigBuffer * pResult) {
       pResult->nCount = nNewLen;
     }
 
-    pResult->pData[pResult->nStartWord + i] = 1 << (nBitPos & 0x1f);
-    uint32_t nNewCount = pResult->nStartWord + i + 1;
+    pResult->pData[pResult->m_offset + i] = 1 << (nBitPos & 0x1f);
+    uint32_t nNewCount = pResult->m_offset + i + 1;
     if (nNewCount > pResult->nCount && nNewCount > pResult->nCapacity) {
       uint32_t nGranularity = pResult->nGrowStep;
       if (!nGranularity) {
@@ -1651,7 +1653,7 @@ static void __stdcall BigBufferSet2Exp(uint32_t nBitPos, BigBuffer * pResult) {
 // @oracle-note Internal, NOT an export: absent from the 337-name export table by design. The real symbol is the free function without a class qualifier; the BigBuffer_ prefix is a local disambiguator, and _Ui / _Ux are the MWCC mangling tokens for the scalar overloads.
 static void BigBufferSetOne(BigBuffer * pResult) {
     uint32_t nAlignedCount;
-    uint32_t nNeededCount = pResult->nStartWord + 1;
+    uint32_t nNeededCount = pResult->m_offset + 1;
     if (nNeededCount > pResult->nCount && nNeededCount > pResult->nCapacity) {
       uint32_t nChunkSize;
       nChunkSize = pResult->nGrowStep;
@@ -1669,7 +1671,7 @@ static void BigBufferSetOne(BigBuffer * pResult) {
 
     pResult->nCount = nNeededCount;
     GrowToIndex(pResult, 0);
-    pResult->pData[pResult->nStartWord] = 1;
+    pResult->pData[pResult->m_offset] = 1;
 }
 
 // @renamed-from SBIG_ShrinkToOffset (2026-08-28, Storm PowerPC oracle pass 4)
@@ -1677,7 +1679,7 @@ static void BigBufferSetOne(BigBuffer * pResult) {
 // @oracle-note Internal, NOT an export: absent from the 337-name export table by design. The real symbol is the free function without a class qualifier; the BigBuffer_ prefix is a local disambiguator, and _Ui / _Ux are the MWCC mangling tokens for the scalar overloads.
 static void BigBufferSetZero(BigBuffer * pResult) {
     uint32_t nAlignedCount;
-    uint32_t nValue = pResult->nStartWord;
+    uint32_t nValue = pResult->m_offset;
     if (nValue > pResult->nCount && nValue > pResult->nCapacity) {
       uint32_t nChunkSize;
       nChunkSize = pResult->nGrowStep;
@@ -1743,13 +1745,13 @@ static void __stdcall BigBufferSubUi(BigBuffer * pResult, BigBuffer * pSrc, uint
     uint64_t nAccum = ~(uint64_t)nSubtrahend + 1;
     uint32_t i = 0;
     uint32_t nSrcCount;
-    while (nSrcCount = pSrc->nCount, pSrc->nStartWord + i < nSrcCount) {
-      uint32_t nSrcIndex = pSrc->nStartWord + i;
+    while (nSrcCount = pSrc->nCount, pSrc->m_offset + i < nSrcCount) {
+      uint32_t nSrcIndex = pSrc->m_offset + i;
       uint32_t nSrcWord = nSrcIndex < nSrcCount ? pSrc->pData[nSrcIndex] : 0;
       nAccum += nSrcWord;
       uint32_t nResultWord = ExtractLowPartSigned(&nAccum);
 
-      uint32_t nDstIndex = pResult->nStartWord + i;
+      uint32_t nDstIndex = pResult->m_offset + i;
       if (nDstIndex >= pResult->nCount) {
         uint32_t nNewCount = nDstIndex + 1;
         if (nNewCount > pResult->nCapacity) {
@@ -1771,11 +1773,11 @@ static void __stdcall BigBufferSubUi(BigBuffer * pResult, BigBuffer * pSrc, uint
         pResult->nCount = nNewCount;
       }
 
-      pResult->pData[pResult->nStartWord + i] = nResultWord;
+      pResult->pData[pResult->m_offset + i] = nResultWord;
       i++;
     }
 
-    uint32_t nEnd = pResult->nStartWord + i;
+    uint32_t nEnd = pResult->m_offset + i;
     if (nEnd > pResult->nCount && nEnd > pResult->nCapacity) {
       uint32_t nChunkSize = pResult->nGrowStep;
       if (!nChunkSize) {
@@ -1867,7 +1869,7 @@ struct SBigSubNum {
 };
 
 // the digit array is packed so that a 64-bit target adds no tail padding before the start offset
-static_assert(sizeof(SBigSubNum) == sizeof(BigBuffer) && offsetof(SBigSubNum, nStart) == offsetof(BigBuffer, nStartWord), "SBigSubNum is a view of BigBuffer");
+static_assert(sizeof(SBigSubNum) == sizeof(BigBuffer) && offsetof(SBigSubNum, nStart) == offsetof(BigBuffer, m_offset), "SBigSubNum is a view of BigBuffer");
 
 // The low limb of a borrow accumulator, the remaining high part sign-extended.
 static inline uint32_t SBigSubLowPart(uint64_t & nBorrow) {
@@ -1900,12 +1902,12 @@ static void __stdcall BigBufferSub(BigBuffer * pResult, BigBuffer * pLhs, BigBuf
 // @oracle-note Internal, NOT an export: absent from the 337-name export table by design. The real symbol is the free function without a class qualifier; the BigBuffer_ prefix is a local disambiguator, and _Ui / _Ux are the MWCC mangling tokens for the scalar overloads.
 static void __stdcall BigBufferXor(BigBuffer * pLhs, BigBuffer * pRhs, BigBuffer * pResult) {
     uint32_t i;
-    for (i = 0; pLhs->nStartWord + i < pLhs->nCount || pRhs->nStartWord + i < pRhs->nCount; i++) {
-      uint32_t nWordIndex = pLhs->nStartWord + i;
+    for (i = 0; pLhs->m_offset + i < pLhs->nCount || pRhs->m_offset + i < pRhs->nCount; i++) {
+      uint32_t nWordIndex = pLhs->m_offset + i;
       uint32_t dwLhsWord = nWordIndex < pLhs->nCount ? pLhs->pData[nWordIndex] : 0;
-      nWordIndex = pRhs->nStartWord + i;
+      nWordIndex = pRhs->m_offset + i;
       uint32_t dwRhsWord = nWordIndex < pRhs->nCount ? pRhs->pData[nWordIndex] : 0;
-      nWordIndex = pResult->nStartWord + i;
+      nWordIndex = pResult->m_offset + i;
       if (nWordIndex >= pResult->nCount) {
         uint32_t nNewLen = nWordIndex + 1;
         if (nNewLen > pResult->nCapacity) {
@@ -1926,10 +1928,10 @@ static void __stdcall BigBufferXor(BigBuffer * pLhs, BigBuffer * pRhs, BigBuffer
         pResult->nCount = nNewLen;
       }
 
-      pResult->pData[pResult->nStartWord + i] = dwRhsWord ^ dwLhsWord;
+      pResult->pData[pResult->m_offset + i] = dwRhsWord ^ dwLhsWord;
     }
 
-    uint32_t nNewCount = pResult->nStartWord + i;
+    uint32_t nNewCount = pResult->m_offset + i;
     if (nNewCount > pResult->nCount && nNewCount > pResult->nCapacity) {
       uint32_t nGranularity = pResult->nGrowStep;
       if (!nGranularity) {
@@ -1951,7 +1953,7 @@ static void __stdcall BigBufferXor(BigBuffer * pLhs, BigBuffer * pRhs, BigBuffer
 // @oracle Mac PPC 1.10b Storm mangled symbol .FromBinary__FR9BigBufferPCvUi @1009b7b0 -- sole target of SBigFromBinary's forwarder; also the sole bignum callee of .FromStream, matching 1.14d FromStream. Was SBIG_ImportBytes.
 // @oracle-note Internal, NOT an export: absent from the 337-name export table by design. The real symbol is the free function without a class qualifier; the BigBuffer_ prefix is a local disambiguator, and _Ui / _Ux are the MWCC mangling tokens for the scalar overloads.
 static void __stdcall BigBufferFromBinary(void * pSrcBytes, uint32_t nByteCount, BigBuffer * pResult) {
-    uint32_t nNewCount = pResult->nStartWord;
+    uint32_t nNewCount = pResult->m_offset;
     if (nNewCount > pResult->nCount && nNewCount > pResult->nCapacity) {
       uint32_t nGranularity = pResult->nGrowStep;
       if (!nGranularity) {
@@ -1974,12 +1976,12 @@ static void __stdcall BigBufferFromBinary(void * pSrcBytes, uint32_t nByteCount,
       uint32_t dwCurWord;
       if (nByteInWord) {
         GrowToIndex(pResult, nWordIndex);
-        dwCurWord = pResult->pData[pResult->nStartWord + nWordIndex];
+        dwCurWord = pResult->pData[pResult->m_offset + nWordIndex];
       } else {
         dwCurWord = 0;
       }
 
-      uint32_t nDestIndex = pResult->nStartWord + nWordIndex;
+      uint32_t nDestIndex = pResult->m_offset + nWordIndex;
       if (nDestIndex >= pResult->nCount) {
         uint32_t nNewLen = nDestIndex + 1;
         if (nNewLen > pResult->nCapacity) {
@@ -2000,7 +2002,7 @@ static void __stdcall BigBufferFromBinary(void * pSrcBytes, uint32_t nByteCount,
         pResult->nCount = nNewLen;
       }
 
-      pResult->pData[pResult->nStartWord + nWordIndex] = (nByte << nByteInWord * 8) + dwCurWord;
+      pResult->pData[pResult->m_offset + nWordIndex] = (nByte << nByteInWord * 8) + dwCurWord;
     }
 }
 
@@ -2039,7 +2041,7 @@ static void __stdcall BigBufferFromStream(BigBuffer * pResult, int * pnBytesRead
 static void __stdcall BigBufferFromUnsigned(uint32_t dwValue, BigBuffer * pResult) {
     uint32_t nChunkSize;
     uint32_t nNeededCount;
-    uint32_t nIndex = pResult->nStartWord;
+    uint32_t nIndex = pResult->m_offset;
     if (nIndex >= pResult->nCount) {
       uint32_t nAlignedCount;
       nNeededCount = nIndex + 1;
@@ -2061,8 +2063,8 @@ static void __stdcall BigBufferFromUnsigned(uint32_t dwValue, BigBuffer * pResul
       pResult->nCount = nNeededCount;
     }
 
-    pResult->pData[pResult->nStartWord] = dwValue;
-    nIndex = pResult->nStartWord + 1;
+    pResult->pData[pResult->m_offset] = dwValue;
+    nIndex = pResult->m_offset + 1;
     if (nIndex > pResult->nCount && nIndex > pResult->nCapacity) {
       nNeededCount = pResult->nGrowStep;
       if (!nNeededCount) {
@@ -2155,7 +2157,7 @@ static void __stdcall BigBufferToStr(BigStack * pStack, BigBuffer * pValue, TSGr
       TSBaseArrayUiCopy((TSGrowableArray_Ui*)pDividend, tView.nCount, tView.pData);
     }
     pDividend->nGrowStep = pValue->nGrowStep;
-    pDividend->nStartWord = pValue->nStartWord;
+    pDividend->m_offset = pValue->m_offset;
     pOutBuffer->nLen = 0;
     do {
       uint32_t nDigit;
@@ -2193,41 +2195,41 @@ static void BigBufferToStream(TSGrowableArray_Uc * pOutBuffer, BigBuffer * pSrcB
 // @oracle Mac PPC 1.10b Storm -- PPC export vector SBigAdd -> 1009a250, 64B thunk, single bl .Add__FR9BigBufferRC9BigBufferRC9BigBuffer. 1.14d: 3-arg forwarder onto BigBufferAdd 00422300.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
 // @module-note 44 of Storm's 47 SBig* exports are present in 1.14d and are now named. SBigCompare, SBigIsEven and SBigToUnsigned have NO 1.14d counterpart: the C wrapper run 00423790-00423d60 is 32 consecutive functions with no gaps, and those three names have no slot in it. Their BigBuffer methods do survive, because other routines call them - Compare is BigBufferCompareUi 00422570, reached from BigBufferToStr. Also recorded here: in the PPC, BigBufferToBinary's sole callee is .ToBinaryAppend__FR29TSGrowableArray<Uc,8TSCD<Uc>>RC9BigBuffer and BigBufferToStream additionally calls .EncodeDataBytes__FR29TSGrowableArray<Uc,8TSCD<Uc>>Ui; the 1.14d counterparts are WND_ArrayByteAppendPackedBignum and WND_ArrayByteEncodeVarint, both currently misfiled under D2Client::WindowHandle. Not moved here - that is a whole TSGrowableArray module's worth of work.
-void __stdcall SBigAdd(BigData * pResult, BigData * pBigA, BigData * pBigB) {
-    BigBufferAdd(&pBigA->sPrimary, &pBigB->sPrimary, &pResult->sPrimary);
+void __stdcall SBigAdd(BigData * a, BigData * b, BigData * c) {
+    BigBufferAdd(&b->sPrimary, &c->sPrimary, &a->sPrimary);
 }
 
 // @renamed-from SBIG_BitwiseAndWrapper (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC SBigAnd -> 1009a210, single bl .And__FR9BigBufferRC9BigBufferRC9BigBuffer. 1.14d: 3-arg forwarder onto BigBufferAnd 00422440.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-void __stdcall SBigAnd(BigData * pResult, BigData * pBigA, BigData * pBigB) {
-    BigBufferAnd(&pBigA->sPrimary, &pBigB->sPrimary, &pResult->sPrimary);
+void __stdcall SBigAnd(BigData * a, BigData * b, BigData * c) {
+    BigBufferAnd(&b->sPrimary, &c->sPrimary, &a->sPrimary);
 }
 
 // @renamed-from SBIG_CopyAssignOperator (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC SBigCopy -> 10099fc0, 288B, calls only .SMemReAlloc (no BigBuffer method). 1.14d: 2-arg, calls only the dword-array assign. Alphabetical slot between SBigAnd and SBigDec.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-void __stdcall SBigCopy(BigData * pDst, BigData * pSrc) {
-    if (pDst != pSrc) {
-      TSBaseArrayUiCopy((TSGrowableArray_Ui*)pDst, pSrc->sPrimary.nCount, pSrc->sPrimary.pData);
+void __stdcall SBigCopy(BigData * a, BigData * b) {
+    if (a != b) {
+      TSBaseArrayUiCopy((TSGrowableArray_Ui*)a, b->sPrimary.nCount, b->sPrimary.pData);
     }
 
-    pDst->sPrimary.nGrowStep = pSrc->sPrimary.nGrowStep;
-    pDst->sPrimary.nStartWord = pSrc->sPrimary.nStartWord;
+    a->sPrimary.nGrowStep = b->sPrimary.nGrowStep;
+    a->sPrimary.m_offset = b->sPrimary.m_offset;
 }
 
 // @renamed-from SBIG_Decrement (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC SBigDec -> 10099f80, single bl .Sub__FR9BigBufferRC9BigBufferUi (scalar Sub). 1.14d: 2-arg forwarder onto BigBufferSubUi 00422fc0 with literal 1.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-void __stdcall SBigDec(BigData * pDstBignum, BigData * pSrcBignum) {
-    BigBufferSubUi(&pDstBignum->sPrimary, &pSrcBignum->sPrimary, 1);
+void __stdcall SBigDec(BigData * a, BigData * b) {
+    BigBufferSubUi(&a->sPrimary, &b->sPrimary, 1);
 }
 
 // @oracle-note 2026-08-28 pass 4. NOT SBigDel - that is 00424e40. This takes 'this' in ECX plus a delete-flags byte on the stack, which is MSVC's compiler-generated scalar deleting destructor for the BigBuffer object, not a Storm C API entry point. It sits inside the alphabetical SBig* export run purely by linker layout.
 void * __thiscall Destructor(BigData * pBigData, uint8_t byDeleteFlags) {
     pBigData->~BigData();
     if (byDeleteFlags & 1 && pBigData) {
-      SMem::SMemFree(pBigData, "delete", -1, 0);
+      SMem::SMemFree(pBigData, "delete", SERR_LINECODE_FUNCTION, 0);
     }
 
     return pBigData;
@@ -2236,241 +2238,241 @@ void * __thiscall Destructor(BigData * pBigData, uint8_t byDeleteFlags) {
 // @renamed-from SBIG_ImportBytesWrapper (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC SBigFromBinary -> 10099cd0, single bl .FromBinary__FR9BigBufferPCvUi. 1.14d: 3-arg forwarder onto BigBufferFromBinary 00423380.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-void __stdcall SBigFromBinary(BigData * pDstBignum, void * pSrcBytes, uint32_t nByteCount) {
-    BigBufferFromBinary(pSrcBytes, nByteCount, &pDstBignum->sPrimary);
+void __stdcall SBigFromBinary(BigData * num, void * data, uint32_t bytes) {
+    BigBufferFromBinary(data, bytes, &num->sPrimary);
 }
 
 // @renamed-from SBIG_ImportDecimalWrapper (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC SBigFromStr -> 10099c90, single bl .FromStr__FR9BigBufferPCc. 1.14d: 2-arg forwarder onto BigBufferFromStr 004234b0, whose callee set {SetZero, Mul_Ux, Add_Ui} matches .FromStr exactly.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-void __stdcall SBigFromStr(BigData * pDstBignum, char * szText) {
-    BigBufferFromStr(&pDstBignum->sPrimary, szText);
+void __stdcall SBigFromStr(BigData * num, char * str) {
+    BigBufferFromStr(&num->sPrimary, str);
 }
 
 // @renamed-from SBIG_ImportVarintWrapper (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC SBigFromStream -> 10099c40, single bl .FromStream__FR9BigBufferPCvUiPUi (4 args). 1.14d: 4-arg forwarder onto BigBufferFromStream 004234f0, which decodes a varint length then calls FromBinary - same as .FromStream -> .FromBinary.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-void __stdcall SBigFromStream(BigData * pDstBignum, uint8_t * pSrc, uint32_t nMaxLen, int * pnBytesRead) {
-    BigBufferFromStream(&pDstBignum->sPrimary, pnBytesRead, nMaxLen, pSrc);
+void __stdcall SBigFromStream(BigData * num, uint8_t * data, uint32_t maxBytes, int * bytes) {
+    BigBufferFromStream(&num->sPrimary, bytes, maxBytes, data);
 }
 
 // @renamed-from SBIG_SetValueWrapper (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC SBigFromUnsigned -> 10099bf0, single bl .FromUnsigned__FR9BigBufferUi. 1.14d: 2-arg forwarder onto BigBufferFromUnsigned 00423540.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-void __stdcall SBigFromUnsigned(BigData * pDstBignum, uint32_t dwValue) {
-    BigBufferFromUnsigned(dwValue, &pDstBignum->sPrimary);
+void __stdcall SBigFromUnsigned(BigData * num, uint32_t val) {
+    BigBufferFromUnsigned(val, &num->sPrimary);
 }
 
 // @renamed-from SBIG_Increment (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC SBigInc -> 10099b70, single bl .Add__FR9BigBufferRC9BigBufferUi (scalar Add). 1.14d: 2-arg forwarder onto BigBufferAddUi 004221f0 with literal 1.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-void __stdcall SBigInc(BigData * pDstBignum, BigData * pSrcBignum) {
-    BigBufferAddUi(&pDstBignum->sPrimary, &pSrcBignum->sPrimary, 1);
+void __stdcall SBigInc(BigData * a, BigData * b) {
+    BigBufferAddUi(&a->sPrimary, &b->sPrimary, 1);
 }
 
 // @renamed-from SBIG_IsOddWrapper (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC SBigIsOdd -> 10099a70, single bl .IsOdd__FRC9BigBuffer. 1.14d: 1-arg forwarder onto BigBufferIsOdd 00422710.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-BOOL __stdcall SBigIsOdd(BigData * pBigNum) {
-    return BigBufferIsOdd(&pBigNum->sPrimary);
+BOOL __stdcall SBigIsOdd(BigData * a) {
+    return BigBufferIsOdd(&a->sPrimary);
 }
 
 // @renamed-from SBIG_IsOneWrapper (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC SBigIsOne -> 10099a30, single bl .IsOne__FRC9BigBuffer. 1.14d: 1-arg forwarder onto BigBufferIsOne 00422750.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-BOOL __stdcall SBigIsOne(BigData * pBigNum) {
-    return BigBufferIsOne(&pBigNum->sPrimary);
+BOOL __stdcall SBigIsOne(BigData * a) {
+    return BigBufferIsOne(&a->sPrimary);
 }
 
 // @renamed-from SBIG_IsZeroWrapper (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC SBigIsZero -> 100999a0, single bl .IsZero__FRC9BigBuffer. 1.14d: 1-arg forwarder onto BigBufferIsZero 00422780.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-BOOL __stdcall SBigIsZero(BigData * pBigNum) {
-    return BigBufferIsZero(&pBigNum->sPrimary);
+BOOL __stdcall SBigIsZero(BigData * a) {
+    return BigBufferIsZero(&a->sPrimary);
 }
 
 // @sourcefile .\SOURCE\SBig.cpp
 // @renamed-from SBIG_AllocNew (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC SBigNew -> 100995c0, calls .SMemAlloc + .__construct_array. 1.14d: SMemAlloc(0x168, .\SOURCE\SBig.cpp:0x521) then the EH vector constructor. 12 callers outside SBig, pairing with SBigDel 00424e40.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-void __stdcall SBigNew(BigData * * ppBigData) {
-    *ppBigData = new (SMem::SMemAlloc(sizeof(BigData), ".\\SOURCE\\SBig.cpp", 0x521, 0)) BigData;
+void __stdcall SBigNew(BigData * * num) {
+    *num = new (SMem::SMemAlloc(sizeof(BigData), ".\\SOURCE\\SBig.cpp", 0x521, 0)) BigData;
 }
 
 // @renamed-from SBIG_BitwiseNotWrapper (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC SBigNot -> 10099580, single bl .Not__FR9BigBufferRC9BigBuffer (2 args). 1.14d: 2-arg forwarder onto BigBufferNot 004228c0.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-void __stdcall SBigNot(BigData * pResult, BigData * pBigSrc) {
-    BigBufferNot(&pBigSrc->sPrimary, &pResult->sPrimary);
+void __stdcall SBigNot(BigData * a, BigData * b) {
+    BigBufferNot(&b->sPrimary, &a->sPrimary);
 }
 
 // @renamed-from SBIG_BitwiseOrWrapper (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC SBigOr -> 10099540, single bl .Or__FR9BigBufferRC9BigBufferRC9BigBuffer. 1.14d: 3-arg forwarder onto BigBufferOr 004229d0.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-void __stdcall SBigOr(BigData * pResult, BigData * pBigA, BigData * pBigB) {
-    BigBufferOr(&pBigA->sPrimary, &pBigB->sPrimary, &pResult->sPrimary);
+void __stdcall SBigOr(BigData * a, BigData * b, BigData * c) {
+    BigBufferOr(&b->sPrimary, &c->sPrimary, &a->sPrimary);
 }
 
 // @renamed-from SBIG_SetBitWrapper (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC SBigSet2Exp -> 10099430, single bl .Set2Exp__FR9BigBufferUi (2 args). 1.14d: 2-arg forwarder onto BigBufferSet2Exp 00422b00. Was SBIG_SetBitWrapper; it sets the value to 2^n, it does not set a bit in place.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-void __stdcall SBigSet2Exp(BigData * pResult, uint32_t nBitIndex) {
-    BigBufferSet2Exp(nBitIndex, &pResult->sPrimary);
+void __stdcall SBigSet2Exp(BigData * a, uint32_t b) {
+    BigBufferSet2Exp(b, &a->sPrimary);
 }
 
 // @renamed-from SBIG_SetToOneWrapper (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC SBigSetOne -> 100993f0, single bl .SetOne__FR9BigBuffer. 1.14d: 1-arg forwarder onto BigBufferSetOne 00422c60.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-void __stdcall SBigSetOne(BigData * pResult) {
-    BigBufferSetOne(&pResult->sPrimary);
+void __stdcall SBigSetOne(BigData * a) {
+    BigBufferSetOne(&a->sPrimary);
 }
 
 // @renamed-from SBIG_ShrinkToOffsetWrapper (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC SBigSetZero -> 100993b0, single bl .SetZero__FR9BigBuffer, whose PPC body is a single SetCount(0). 1.14d: 1-arg forwarder onto BigBufferSetZero 00422cc0. Corroborated: .InvMod and .FromStr both call .SetZero exactly where 1.14d ModInverse/ImportDecimalString call 00422cc0.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-void __stdcall SBigSetZero(BigData * pResult) {
-    BigBufferSetZero(&pResult->sPrimary);
+void __stdcall SBigSetZero(BigData * a) {
+    BigBufferSetZero(&a->sPrimary);
 }
 
 // @renamed-from SBIG_ShiftLeftWrapper (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC SBigShl -> 10099370, single bl .Shl__FR9BigBufferRC9BigBufferUi. 1.14d: 3-arg forwarder onto BigBufferShl 00422d00.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-void __stdcall SBigShl(BigData * pnDst, BigData * pnSrc, uint32_t nShift) {
-    BigBufferShl(&pnDst->sPrimary, &pnSrc->sPrimary, nShift);
+void __stdcall SBigShl(BigData * a, BigData * b, uint32_t c) {
+    BigBufferShl(&a->sPrimary, &b->sPrimary, c);
 }
 
 // @renamed-from SBIG_ShiftRightWrapper (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC SBigShr -> 10099330, single bl .Shr__FR9BigBufferRC9BigBufferUi. 1.14d: 3-arg forwarder onto BigBufferShr 00422e70.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-void __stdcall SBigShr(BigData * pnDst, BigData * pnSrc, uint32_t nShift) {
-    BigBufferShr(&pnDst->sPrimary, &pnSrc->sPrimary, nShift);
+void __stdcall SBigShr(BigData * a, BigData * b, uint32_t c) {
+    BigBufferShr(&a->sPrimary, &b->sPrimary, c);
 }
 
 // @renamed-from SBIG_SubWrapper (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC SBigSub -> 100992a0, single bl .Sub__FR9BigBufferRC9BigBufferRC9BigBuffer. 1.14d: 3-arg forwarder onto BigBufferSub 00423100.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-void __stdcall SBigSub(BigData * pResult, BigData * pBigA, BigData * pBigB) {
-    BigBufferSub(&pResult->sPrimary, &pBigA->sPrimary, &pBigB->sPrimary);
+void __stdcall SBigSub(BigData * a, BigData * b, BigData * c) {
+    BigBufferSub(&a->sPrimary, &b->sPrimary, &c->sPrimary);
 }
 
 // @renamed-from SBIG_ExportBytesToBuffer (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC SBigToBinaryArray -> 10098fc0, 736B: .ToBinary + SMemReAlloc/SMemAlloc/SMemFree (grows a TSGrowableArray). 1.14d: calls BigBufferToBinary then the byte-array append/assign pair.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-void __stdcall SBigToBinaryArray(BigData * pBigData, void * pDestArray, int32_t bAppend) {
-    BigBufferToBinary(&pBigData->sPrimary, &pBigData->sOutBuffer);
-    if (bAppend) {
-      ArrayByteAppendData((TSGrowableArray_Uc*)pDestArray, pBigData->sOutBuffer.nLen, pBigData->sOutBuffer.pData);
+void __stdcall SBigToBinaryArray(BigData * num, void * array, int32_t append) {
+    BigBufferToBinary(&num->sPrimary, &num->sOutBuffer);
+    if (append) {
+      ArrayByteAppendData((TSGrowableArray_Uc*)array, num->sOutBuffer.nLen, num->sOutBuffer.pData);
       return;
     }
 
-    TSBaseArrayUcCopy((TSGrowableArray_Uc*)pDestArray, pBigData->sOutBuffer.nLen, pBigData->sOutBuffer.pData);
+    TSBaseArrayUcCopy((TSGrowableArray_Uc*)array, num->sOutBuffer.nLen, num->sOutBuffer.pData);
 }
 
 // @renamed-from SBIG_ExportBytesLimited (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC SBigToBinaryBuffer -> 10098f00, 192B: .ToBinary + BlockMoveData into a caller buffer. 1.14d: 4 args, BigBufferToBinary then STORM_Memcpy. The memcpy is the discriminator against the Array and Ptr forms.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-void __stdcall SBigToBinaryBuffer(BigData * pBigData, void * pDest, uint32_t nMaxBytes, uint32_t * pnSize) {
-    BigBufferToBinary(&pBigData->sPrimary, &pBigData->sOutBuffer);
-    uint32_t nOutLen = pBigData->sOutBuffer.nLen;
-    if (nOutLen < nMaxBytes) {
-      nMaxBytes = nOutLen;
+void __stdcall SBigToBinaryBuffer(BigData * num, void * data, uint32_t maxBytes, uint32_t * bytes) {
+    BigBufferToBinary(&num->sPrimary, &num->sOutBuffer);
+    uint32_t nOutLen = num->sOutBuffer.nLen;
+    if (nOutLen < maxBytes) {
+      maxBytes = nOutLen;
     }
 
-    SMem::SMemCopy(pDest, pBigData->sOutBuffer.pData, nMaxBytes);
-    if (!pnSize) {
+    SMem::SMemCopy(data, num->sOutBuffer.pData, maxBytes);
+    if (!bytes) {
       return;
     }
 
-    *pnSize = nMaxBytes;
+    *bytes = maxBytes;
 }
 
 // @renamed-from SBIG_GetExportBufferPtr (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC SBigToBinaryPtr -> 10098e70, 144B: .ToBinary and nothing else, returns the internal pointer. 1.14d: calls BigBufferToBinary only.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-void __stdcall SBigToBinaryPtr(BigData * pBigData, uint8_t * * ppBufferOut, uint32_t * pnSizeOut) {
-    BigBufferToBinary(&pBigData->sPrimary, &pBigData->sOutBuffer);
-    *ppBufferOut = pBigData->sOutBuffer.pData;
-    if (!pnSizeOut) {
+void __stdcall SBigToBinaryPtr(BigData * num, uint8_t * * data, uint32_t * bytes) {
+    BigBufferToBinary(&num->sPrimary, &num->sOutBuffer);
+    *data = num->sOutBuffer.pData;
+    if (!bytes) {
       return;
     }
 
-    *pnSizeOut = pBigData->sOutBuffer.nLen;
+    *bytes = num->sOutBuffer.nLen;
 }
 
 // @renamed-from SBIG_ExportDecimalToBuffer (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC SBigToStrArray -> 10098b90, 736B: .ToStr + SMemReAlloc/Alloc/Free. 1.14d: BigBufferToStr then byte-array append/assign.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-void __stdcall SBigToStrArray(BigData * pBigData, void * pDestArray, int32_t bAppend) {
-    BigBufferToStr(&pBigData->sStack, &pBigData->sPrimary, &pBigData->sOutBuffer);
-    if (bAppend) {
-      AppendBytes((TSGrowableArray_Uc*)pDestArray, pBigData->sOutBuffer.nLen, pBigData->sOutBuffer.pData);
+void __stdcall SBigToStrArray(BigData * num, void * array, int32_t append) {
+    BigBufferToStr(&num->sStack, &num->sPrimary, &num->sOutBuffer);
+    if (append) {
+      AppendBytes((TSGrowableArray_Uc*)array, num->sOutBuffer.nLen, num->sOutBuffer.pData);
       return;
     }
 
-    TSBaseArrayUcAltCopy((TSGrowableArray_Uc*)pDestArray, pBigData->sOutBuffer.nLen, pBigData->sOutBuffer.pData);
+    TSBaseArrayUcAltCopy((TSGrowableArray_Uc*)array, num->sOutBuffer.nLen, num->sOutBuffer.pData);
 }
 
 // @renamed-from SBIG_ExportDecimalToString (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC SBigToStrBuffer -> 10098b00, 144B: .ToStr + .SStrCopy__FPcPCcUl. 1.14d: BigBufferToStr then SStrCopy - the same SStrCopy in both builds, which separates the ToStr family from ToBinary/ToStream (those use BlockMoveData/memcpy).
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-void __stdcall SBigToStrBuffer(BigData * pBigData, char * szText, int32_t nDestLen) {
-    BigBufferToStr(&pBigData->sStack, &pBigData->sPrimary, &pBigData->sOutBuffer);
-    SSTR::SStrCopy(szText, (char*)pBigData->sOutBuffer.pData, nDestLen);
+void __stdcall SBigToStrBuffer(BigData * num, char * str, int32_t chars) {
+    BigBufferToStr(&num->sStack, &num->sPrimary, &num->sOutBuffer);
+    SSTR::SStrCopy(str, (char*)num->sOutBuffer.pData, chars);
 }
 
 // @renamed-from SBIG_GetDecimalStringPtr (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC SBigToStrPtr -> 10098a90, 112B: .ToStr only. 1.14d: calls BigBufferToStr only.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-void __stdcall SBigToStrPtr(BigData * pBigData, uint8_t * * ppStringOut) {
-    BigBufferToStr(&pBigData->sStack, &pBigData->sPrimary, &pBigData->sOutBuffer);
-    *ppStringOut = pBigData->sOutBuffer.pData;
+void __stdcall SBigToStrPtr(BigData * num, uint8_t * * str) {
+    BigBufferToStr(&num->sStack, &num->sPrimary, &num->sOutBuffer);
+    *str = num->sOutBuffer.pData;
 }
 
 // @renamed-from SBIG_ExportVarintToBuffer (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC SBigToStreamArray -> 100987b0, 736B: .ToStream + SMemReAlloc/Alloc/Free. 1.14d: BigBufferToStream then byte-array append/assign.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-void __stdcall SBigToStreamArray(BigData * pBigData, void * pDestArray, int32_t bAppend) {
-    BigBufferToStream(&pBigData->sOutBuffer, &pBigData->sPrimary);
-    if (bAppend) {
-      ArrayByteAppendData((TSGrowableArray_Uc*)pDestArray, pBigData->sOutBuffer.nLen, pBigData->sOutBuffer.pData);
+void __stdcall SBigToStreamArray(BigData * num, void * array, int32_t append) {
+    BigBufferToStream(&num->sOutBuffer, &num->sPrimary);
+    if (append) {
+      ArrayByteAppendData((TSGrowableArray_Uc*)array, num->sOutBuffer.nLen, num->sOutBuffer.pData);
       return;
     }
 
-    TSBaseArrayUcCopy((TSGrowableArray_Uc*)pDestArray, pBigData->sOutBuffer.nLen, pBigData->sOutBuffer.pData);
+    TSBaseArrayUcCopy((TSGrowableArray_Uc*)array, num->sOutBuffer.nLen, num->sOutBuffer.pData);
 }
 
 // @renamed-from SBIG_ExportVarintLimited (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC SBigToStreamBuffer -> 100986f0, 192B: .ToStream + BlockMoveData. 1.14d: 4 args, BigBufferToStream then STORM_Memcpy.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-void __stdcall SBigToStreamBuffer(BigData * pBigData, void * pDest, uint32_t nMaxBytes, size_t * pnSize) {
-    BigBufferToStream(&pBigData->sOutBuffer, &pBigData->sPrimary);
-    uint32_t nOutLen = pBigData->sOutBuffer.nLen;
-    if (nOutLen < nMaxBytes) {
-      nMaxBytes = nOutLen;
+void __stdcall SBigToStreamBuffer(BigData * num, void * data, uint32_t maxBytes, size_t * bytes) {
+    BigBufferToStream(&num->sOutBuffer, &num->sPrimary);
+    uint32_t nOutLen = num->sOutBuffer.nLen;
+    if (nOutLen < maxBytes) {
+      maxBytes = nOutLen;
     }
 
-    SMem::SMemCopy(pDest, pBigData->sOutBuffer.pData, nMaxBytes);
-    if (!pnSize) {
+    SMem::SMemCopy(data, num->sOutBuffer.pData, maxBytes);
+    if (!bytes) {
       return;
     }
 
-    *pnSize = nMaxBytes;
+    *bytes = maxBytes;
 }
 
 // @renamed-from SBIG_GetVarintBufferPtr (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC SBigToStreamPtr -> 10098660, 144B: .ToStream only. 1.14d: calls BigBufferToStream only.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-void __stdcall SBigToStreamPtr(BigData * pBigData, uint8_t * * ppBufferOut, uint32_t * pnSizeOut) {
-    BigBufferToStream(&pBigData->sOutBuffer, &pBigData->sPrimary);
-    *ppBufferOut = pBigData->sOutBuffer.pData;
-    *pnSizeOut = pBigData->sOutBuffer.nLen;
+void __stdcall SBigToStreamPtr(BigData * num, uint8_t * * data, uint32_t * bytes) {
+    BigBufferToStream(&num->sOutBuffer, &num->sPrimary);
+    *data = num->sOutBuffer.pData;
+    *bytes = num->sOutBuffer.nLen;
 }
 
 // @renamed-from SBIG_BitwiseXorWrapper (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC SBigXor -> 100985d0, single bl .Xor__FR9BigBufferRC9BigBufferRC9BigBuffer. 1.14d: 3-arg forwarder onto BigBufferXor 00423250.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-void __stdcall SBigXor(BigData * pResult, BigData * pBigA, BigData * pBigB) {
-    BigBufferXor(&pBigA->sPrimary, &pBigB->sPrimary, &pResult->sPrimary);
+void __stdcall SBigXor(BigData * a, BigData * b, BigData * c) {
+    BigBufferXor(&b->sPrimary, &c->sPrimary, &a->sPrimary);
 }
 
 void __thiscall CopyBigNumToTemp(BigStack * pStack, BigBuffer * pDest, BigBuffer * pSrc) {
@@ -2489,12 +2491,12 @@ struct SBigCountCopy {
 // codegen-chosen: the count copied into a one-field struct first
 static D2_FORCEINLINE BOOL SBigIsUsedCopied(BigBuffer * pBig, uint32_t nIndex) {
     const SBigCountCopy tCount = *(const SBigCountCopy*)&pBig->nCount;
-    return nIndex + pBig->nStartWord < tCount.nCount;
+    return nIndex + pBig->m_offset < tCount.nCount;
 }
 
 // BigBuffer's digit nIndex past the offset, 0 beyond the stored digits, through the copied count.
 static D2_FORCEINLINE uint32_t SBigGetCopied(BigBuffer * pBig, uint32_t nIndex) {
-    return SBigIsUsedCopied(pBig, nIndex) ? pBig->pData[pBig->nStartWord + nIndex] : 0;
+    return SBigIsUsedCopied(pBig, nIndex) ? pBig->pData[pBig->m_offset + nIndex] : 0;
 }
 
 // BigBuffer::SetCount without the shrink test on the count alone: grow when past both the count and the capacity.
@@ -2525,7 +2527,7 @@ static D2_FORCEINLINE uint32_t SBigUiChunkSizeInline(BigBuffer * pBig, uint32_t 
 // BigBuffer::operator[] for writing, growing and zero-filling up to the digit, CalcChunkSize expanded.
 // codegen-chosen: forced inline with the chunk size expanded
 static D2_FORCEINLINE uint32_t & SBigAtExpanded(BigBuffer * pBig, uint32_t nIndex) {
-    const uint32_t nPosition = pBig->nStartWord + nIndex;
+    const uint32_t nPosition = pBig->m_offset + nIndex;
     if (nPosition >= pBig->nCount) {
       const uint32_t nNewCount = nPosition + 1;
       if (nNewCount > pBig->nCapacity) {
@@ -2535,7 +2537,7 @@ static D2_FORCEINLINE uint32_t & SBigAtExpanded(BigBuffer * pBig, uint32_t nInde
       SMem::SMemZero(&pBig->pData[pBig->nCount], (nPosition - pBig->nCount + 1) * sizeof(uint32_t));
       pBig->nCount = nPosition + 1;
     }
-    return pBig->pData[pBig->nStartWord + nIndex];
+    return pBig->pData[pBig->m_offset + nIndex];
 }
 
 // A view of a digit array: its data and its count.
@@ -2547,12 +2549,12 @@ struct SBigDigitView {
 // BigBuffer's digit nIndex for writing, grown through the out-of-line GrowToIndex.
 static inline uint32_t & SBigRef(BigBuffer * pBig, int nIndex) {
     GrowToIndex(pBig, nIndex);
-    return pBig->pData[pBig->nStartWord + nIndex];
+    return pBig->pData[pBig->m_offset + nIndex];
 }
 
 // BigBuffer::SetStart: move the offset, growing the array to cover the digit below it.
 static inline void SBigSetStart(BigBuffer * pBig, uint32_t nStart) {
-    pBig->nStartWord = nStart;
+    pBig->m_offset = nStart;
     if (nStart) {
       GrowToIndex(pBig, -1);
     }
@@ -2680,7 +2682,7 @@ static void __stdcall BigBufferPow(BigBuffer * pnResult, BigBuffer * pnBase, uin
 // BigBuffer::SetCount with the reserve and its chunk size expanded in place.
 // codegen-chosen: forced inline, the reserve written as the count added to the shortfall
 static D2_FORCEINLINE void SBigSetCountExpanded(BigBuffer * pBig, uint32_t nCount) {
-    const uint32_t nLength = pBig->nStartWord + nCount;
+    const uint32_t nLength = pBig->m_offset + nCount;
     if (nLength > pBig->nCount) {
       uint32_t nNeeded = nLength - pBig->nCount;
       nNeeded += pBig->nCount;
@@ -2694,7 +2696,7 @@ static D2_FORCEINLINE void SBigSetCountExpanded(BigBuffer * pBig, uint32_t nCoun
 
 // BigBuffer::SetCount with the chunk size read first and computed only when the array has none.
 static inline void SBigSetCountChunked(BigBuffer * pBig, uint32_t nCount) {
-    uint32_t nLength = pBig->nStartWord + nCount;
+    uint32_t nLength = pBig->m_offset + nCount;
     if (nLength > pBig->nCount) {
       uint32_t nNeeded = nLength - pBig->nCount;
       nNeeded += pBig->nCount;
@@ -2779,7 +2781,7 @@ void __stdcall BigBufferRand(BigBuffer * pnResult, BigBuffer * pnModulus, BigBuf
     if (pnInput != &tWork) {
       TSBaseArrayUiCopy((TSGrowableArray_Ui*)pnInput, tWork.nCount, tWork.pData);
       pnInput->nGrowStep = tWork.nGrowStep;
-      pnInput->nStartWord = tWork.nStartWord;
+      pnInput->m_offset = tWork.m_offset;
       pStack->nUsed--;
     }
     if (pnResult != pnQuotient) {
@@ -2789,7 +2791,7 @@ void __stdcall BigBufferRand(BigBuffer * pnResult, BigBuffer * pnModulus, BigBuf
       tView.nCount = pnQuotient->nCount;
       TSBaseArrayUiCopy((TSGrowableArray_Ui*)pnResult, tView.nCount, tView.pData);
       pnResult->nGrowStep = pnQuotient->nGrowStep;
-      pnResult->nStartWord = pnQuotient->nStartWord;
+      pnResult->m_offset = pnQuotient->m_offset;
       pStack->nUsed--;
     }
     pStack->nUsed -= 2;
@@ -2807,7 +2809,7 @@ void __stdcall BigBufferSquare(BigBuffer * pnResult, BigBuffer * pnInput, BigSta
       pnAcc = pnResult;
     }
 
-    SBigSetLengthBoth(pnAcc, pnAcc->nStartWord);
+    SBigSetLengthBoth(pnAcc, pnAcc->m_offset);
     for (uint32_t i = 0; SBigIsUsedCopied(pnInput, i); i++) {
       uint64_t nCarry = 0;
       uint32_t j;
@@ -2827,7 +2829,7 @@ void __stdcall BigBufferSquare(BigBuffer * pnResult, BigBuffer * pnInput, BigSta
     if (pnResult != pnAcc) {
       TSBaseArrayUiCopy((TSGrowableArray_Ui*)pnResult, pnAcc->nCount, pnAcc->pData);
       pnResult->nGrowStep = pnAcc->nGrowStep;
-      pnResult->nStartWord = pnAcc->nStartWord;
+      pnResult->m_offset = pnAcc->m_offset;
       D2_ASSUME(1 <= pStack->nUsed);
       pStack->nUsed--;
     }
@@ -2836,73 +2838,73 @@ void __stdcall BigBufferSquare(BigBuffer * pnResult, BigBuffer * pnInput, BigSta
 // @renamed-from SBIG_FreeAndDestruct (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC SBigDel -> 10099e10, frees the buffer array then the object. 1.14d: __stdcall, 1 arg, ArrayContainerDestructor + SMemFree, 11 callers outside SBig pairing with SBigNew's 12. NOT 00423820, which takes this in ECX plus a delete-flags byte and is the compiler-generated scalar deleting destructor.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-void __stdcall SBigDel(BigData * pBigData) {
-    if (!pBigData) {
+void __stdcall SBigDel(BigData * num) {
+    if (!num) {
       return;
     }
 
-    pBigData->~BigData();
-    SMem::SMemFree(pBigData, "delete", -1, 0);
+    num->~BigData();
+    SMem::SMemFree(num, "delete", SERR_LINECODE_FUNCTION, 0);
 }
 
 // @renamed-from SBIG_DivModWrapper (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC SBigDiv -> 10099d70, 160B, single bl .Div__FR9BigBufferR9BigBufferRC9BigBufferRC9BigBufferR8BigStack (quot, rem, a, b, stack). 1.14d passes the caller's destination in the QUOTIENT slot and a BigStack temp in the remainder slot - the mirror image of SBigMod 00424ed0.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-void __stdcall SBigDiv(BigData * pResult, BigData * pBigA, BigData * pBigB) {
-    BigStack* pStack = &pResult->sStack;
-    BigBufferDiv(&pResult->sPrimary, &pStack->aBuffers[pStack->nUsed++], &pBigB->sPrimary, pStack, &pBigA->sPrimary);
+void __stdcall SBigDiv(BigData * a, BigData * b, BigData * c) {
+    BigStack* pStack = &a->sStack;
+    BigBufferDiv(&a->sPrimary, &pStack->aBuffers[pStack->nUsed++], &c->sPrimary, pStack, &b->sPrimary);
     pStack->nUsed--;
 }
 
 // @renamed-from SBIG_GCDWrapper (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC SBigGcd -> 10099bb0, single bl .Gcd__FR9BigBufferRC9BigBufferRC9BigBufferR8BigStack. 1.14d: 3-arg forwarder onto BigBufferGcd 00424180, whose callee set {Div, IsZero} matches .Gcd exactly.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-void __stdcall SBigGcd(BigData * pResult, BigData * pBigA, BigData * pBigB) {
-    BigBufferGcd(&pBigA->sPrimary, &pResult->sStack, &pBigB->sPrimary, &pResult->sPrimary);
+void __stdcall SBigGcd(BigData * a, BigData * b, BigData * c) {
+    BigBufferGcd(&b->sPrimary, &a->sStack, &c->sPrimary, &a->sPrimary);
 }
 
 // @renamed-from SBIG_DivModWrapperReverse (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC SBigMod -> 10099900, 160B, single bl .Div (same method as SBigDiv). 1.14d passes the caller's destination in the REMAINDER slot. Slot order proved from BigBufferMulMod 004245f0, which reduces a product by calling Div with the product in the quotient slot and the result in the remainder slot.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-void __stdcall SBigMod(BigData * pResult, BigData * pBigA, BigData * pBigB) {
-    BigStack* pStack = &pResult->sStack;
-    BigBufferDiv(&pStack->aBuffers[pStack->nUsed++], &pResult->sPrimary, &pBigB->sPrimary, pStack, &pBigA->sPrimary);
+void __stdcall SBigMod(BigData * a, BigData * b, BigData * c) {
+    BigStack* pStack = &a->sStack;
+    BigBufferDiv(&pStack->aBuffers[pStack->nUsed++], &a->sPrimary, &c->sPrimary, pStack, &b->sPrimary);
     pStack->nUsed--;
 }
 
 // @renamed-from SBIG_MontgomeryMulWrapper (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC SBigMul -> 100998c0, single bl .Mul__FR9BigBufferRC9BigBufferRC9BigBufferR8BigStack. 1.14d: 3-arg forwarder onto BigBufferMul 004242c0. Was SBIG_MontgomeryMulWrapper; there is no Montgomery arithmetic in Storm's bignum.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-void __stdcall SBigMul(BigData * pResult, BigData * pBigA, BigData * pBigB) {
-    BigBufferMul(&pResult->sPrimary, &pBigA->sPrimary, &pBigB->sPrimary, &pResult->sStack);
+void __stdcall SBigMul(BigData * a, BigData * b, BigData * c) {
+    BigBufferMul(&a->sPrimary, &b->sPrimary, &c->sPrimary, &a->sStack);
 }
 
 // @renamed-from SBIG_ModMulWrapper (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC SBigMulMod -> 100997f0, 208B, calls .Mul then .Div inline. 1.14d factored that body out into BigBufferMulMod 004245f0 (Mul then Div); this is its 4-arg entry point.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-void __stdcall SBigMulMod(BigData * pResult, BigData * pBigA, BigData * pBigB, BigData * pModulus) {
-    BigBufferMulMod(&pBigB->sPrimary, &pResult->sPrimary, &pBigA->sPrimary, &pModulus->sPrimary, &pResult->sStack);
+void __stdcall SBigMulMod(BigData * a, BigData * b, BigData * c, BigData * d) {
+    BigBufferMulMod(&c->sPrimary, &a->sPrimary, &b->sPrimary, &d->sPrimary, &a->sStack);
 }
 
 // @renamed-from SBIG_PowerModWrapper (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC SBigPow -> 10099500, single bl .Pow__FR9BigBufferRC9BigBufferUiR8BigStack. 1.14d: 3-arg forwarder onto BigBufferPow 00424640, a square-and-multiply over a SCALAR unsigned exponent with no modulus argument - so it cannot be PowMod.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-void __stdcall SBigPow(BigData * pResult, BigData * pBigBase, uint32_t nExponent) {
-    BigBufferPow(&pResult->sPrimary, &pBigBase->sPrimary, nExponent, &pResult->sStack);
+void __stdcall SBigPow(BigData * a, BigData * b, uint32_t c) {
+    BigBufferPow(&a->sPrimary, &b->sPrimary, c, &a->sStack);
 }
 
 // @renamed-from SBIG_MontgomeryMulWrapper2 (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC SBigRand -> 10099470, single bl .Rand__FR9BigBufferRC9BigBufferR9BigBufferR8BigStack (4 args -> 3-arg C API). 1.14d: 3-arg forwarder onto BigBufferRand 00424700, whose callee set {Mul, Shr, Add, Shl, Div} is exactly .Rand's. Was SBIG_MontgomeryMulWrapper2.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-void __stdcall SBigRand(BigData * pResult, BigData * pModulus, BigData * pInput) {
-    BigBufferRand(&pResult->sPrimary, &pModulus->sPrimary, &pInput->sPrimary, &pResult->sStack);
+void __stdcall SBigRand(BigData * a, BigData * b, BigData * seed) {
+    BigBufferRand(&a->sPrimary, &b->sPrimary, &seed->sPrimary, &a->sStack);
 }
 
 // @renamed-from SBIG_ModSquareWrapper (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC SBigSquare -> 100992e0, single bl .Square__FR9BigBufferRC9BigBufferR8BigStack (3 args -> 2-arg C API). 1.14d: 2-arg forwarder onto BigBufferSquare 00424b00, which like .Square calls no other bignum routine.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-void __stdcall SBigSquare(BigData * pResult, BigData * pBigSrc) {
-    BigBufferSquare(&pResult->sPrimary, &pBigSrc->sPrimary, &pResult->sStack);
+void __stdcall SBigSquare(BigData * a, BigData * b) {
+    BigBufferSquare(&a->sPrimary, &b->sPrimary, &a->sStack);
 }
 
 // @renamed-from SBIG_ModInverse (2026-08-28, Storm PowerPC oracle pass 4)
@@ -2962,7 +2964,7 @@ static void __stdcall BigBufferPowMod(BigBuffer * pnResult, BigBuffer * pnBase, 
         const uint32_t nEnd = pnExponent->nCount;
         uint32_t dwDigit = BigBuffer_Get(pnExponent, i);
         uint32_t nBits = 32;
-        if (i + 1 == nEnd - pnExponent->nStartWord) {
+        if (i + 1 == nEnd - pnExponent->m_offset) {
           while (!(dwDigit & 0xC0000000)) {
             dwDigit <<= 2;
             nBits -= 2;
@@ -2990,15 +2992,15 @@ static void __stdcall BigBufferPowMod(BigBuffer * pnResult, BigBuffer * pnBase, 
 // @renamed-from SBIG_ModInverseWrapper (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC SBigInvMod -> 10099b20, single bl .InvMod__FR9BigBufferRC9BigBufferRC9BigBufferR8BigStack. 1.14d: 3-arg forwarder onto BigBufferInvMod 00424fb0, whose callee set {SetOne, SetZero, Div, Mul, Add, IsZero, Sub} matches .InvMod exactly.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-void __stdcall SBigInvMod(BigData * pResult, BigData * pInput, BigData * pModulus) {
-    BigBufferInvMod(&pResult->sPrimary, &pModulus->sPrimary, &pResult->sStack, &pInput->sPrimary);
+void __stdcall SBigInvMod(BigData * a, BigData * b, BigData * c) {
+    BigBufferInvMod(&a->sPrimary, &c->sPrimary, &a->sStack, &b->sPrimary);
 }
 
 // @renamed-from SBIG_RSA_ModPow (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC SBigPowMod -> 100994b0, single bl .PowMod__FR9BigBufferRC9BigBufferRC9BigBufferRC9BigBufferR8BigStackR (5 args -> 4-arg C API). 1.14d: 4-arg forwarder onto BigBufferPowMod 00425150, whose callee set {SetOne, MulMod, Square, Div} matches .PowMod's {SetOne, Mul, Div, Square}.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-void __stdcall SBigPowMod(BigData * pResult, BigData * pBase, BigData * pExponent, BigData * pModulus) {
-    BigBufferPowMod(&pResult->sPrimary, &pBase->sPrimary, &pExponent->sPrimary, &pModulus->sPrimary, &pResult->sStack);
+void __stdcall SBigPowMod(BigData * a, BigData * b, BigData * c, BigData * d) {
+    BigBufferPowMod(&a->sPrimary, &b->sPrimary, &c->sPrimary, &d->sPrimary, &a->sStack);
 }
 
 // @renamed-from SBIG_MillerRabinTest (2026-08-28, Storm PowerPC oracle pass 4)
@@ -3193,7 +3195,7 @@ static int32_t __stdcall BigBufferIsPrime(BigStack * pStack, BigBuffer * pnCandi
     } else {
       // codegen-chosen: the low limb read through a {count, start} range temporary, count loaded first
       const uint32_t nCount = *(const volatile uint32_t*)&pnCandidate->nCount;
-      const uint32_t nStart = pnCandidate->nStartWord;
+      const uint32_t nStart = pnCandidate->m_offset;
       if (!((nStart < nCount ? pnCandidate->pData[nStart] : 0) & 1)) {
         bIsProbablePrime = 0;
       }
@@ -3256,8 +3258,8 @@ static int32_t __stdcall BigBufferIsPrime(BigStack * pStack, BigBuffer * pnCandi
 // @renamed-from SBIG_MillerRabinTestWrapper (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC SBigIsPrime -> 100999e0, single bl .IsPrime__FRC9BigBufferR8BigStack (2 args -> 1-arg C API). 1.14d: 1-arg forwarder onto BigBufferIsPrime 00425350.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-BOOL __stdcall SBigIsPrime(BigData * pBigNum) {
-    return BigBufferIsPrime(&pBigNum->sStack, &pBigNum->sPrimary);
+BOOL __stdcall SBigIsPrime(BigData * a) {
+    return BigBufferIsPrime(&a->sStack, &a->sPrimary);
 }
 
 // @renamed-from SBIG_GeneratePrime (2026-08-28, Storm PowerPC oracle pass 4)
@@ -3303,8 +3305,8 @@ static void __stdcall BigBufferFindPrime(int32_t nBitLength, BigBuffer * pnLower
 // @renamed-from SBIG_GeneratePrimeWrapper (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC SBigFindPrime -> 10099d20, single bl .FindPrime__FR9BigBufferUiRC9BigBufferRC9BigBufferR8BigStack (5 args -> 4-arg C API). 1.14d: 4-arg forwarder onto BigBufferFindPrime 004255e0, whose callee set matches .FindPrime's nine callees one for one.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-void __stdcall SBigFindPrime(BigData * pResult, int32_t nBitLength, BigData * pLowerBound, BigData * pCoprimeWith) {
-    BigBufferFindPrime(nBitLength, &pLowerBound->sPrimary, &pCoprimeWith->sPrimary, &pResult->sStack, &pResult->sPrimary);
+void __stdcall SBigFindPrime(BigData * a, int32_t b, BigData * c, BigData * d) {
+    BigBufferFindPrime(b, &c->sPrimary, &d->sPrimary, &a->sStack, &a->sPrimary);
 }
 
 BigBuffer * __fastcall TSBaseArrayUcAltConstructor2(BigBuffer * pBitSet) {

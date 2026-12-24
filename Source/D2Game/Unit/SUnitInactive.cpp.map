@@ -47,7 +47,7 @@
       "calledFunctions": [
         "sFindAndRemoveInactiveUnitsByRoom",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "DrlgRoomGetRoomCoordinates",
         "FreeServerMemory"
       ],
@@ -57,7 +57,7 @@
         "D2InactiveUnitListStrc",
         "D2InactiveUnitListStrc *",
         "D2InactiveUnitRecordStrc *",
-        "D2RoomStrc",
+        "ROOM",
         "SGAMEDATA",
         "eAct"
       ],
@@ -105,9 +105,9 @@
       "usedTypes": [
         "D2InactiveItemRecordStrc",
         "D2InventoryStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitDataItemDetailsStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t",
@@ -146,7 +146,7 @@
       ],
       "usedTypes": [
         "D2InactiveItemRecordStrc",
-        "D2RoomStrc",
+        "ROOM",
         "SGAMEDATA"
       ],
       "dh": "76cfa07e",
@@ -196,7 +196,7 @@
         "D2InactiveItemRecordStrc *",
         "D2InactiveUnitListStrc",
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t"
@@ -351,12 +351,12 @@
         "sAllocInactiveListForRoom",
         "DrlgRoomGetRoomCoordinates",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "sAllocOrFindInactiveList"
       ],
       "usedTypes": [
         "D2DrlgRoomCoordsStrc",
-        "D2RoomStrc",
+        "ROOM",
         "SGAMEDATA",
         "eAct",
         "eD2LevelId",
@@ -400,7 +400,7 @@
         "D2MapAIStrc *",
         "D2MonStatsTxt",
         "D2MonsterAiCmdStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint32_t",
         "uint8_t"
@@ -443,7 +443,7 @@
         "D2MapAIStrc *",
         "D2MonStatsTxt",
         "D2MonsterAiCmdStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint32_t"
       ],
@@ -503,7 +503,7 @@
         "GetAndRemoveMinionList",
         "DrlgRoomGetRoomCoordinates",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "sAllocOrFindInactiveList"
       ],
       "usedTypes": [
@@ -512,13 +512,13 @@
         "D2InactiveMonsterRecordStrc",
         "D2InactiveUnitListStrc",
         "D2MonsterDataMinionList",
-        "D2RoomStrc",
+        "ROOM",
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eAct",
         "eD2LevelId",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int16_t",
         "int32_t",
         "uint16_t",
@@ -551,7 +551,7 @@
         "sRoomInitMonsters",
         "DrlgRoomGetRoomCoordinates",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "sAllocOrFindInactiveList",
         "GetAllSealsActivated",
         "SpawnMonsterAtRoomPosGuid",
@@ -583,8 +583,8 @@
         "D2InactiveMonsterRecordStrc",
         "D2InactiveUnitListStrc",
         "D2MonStatsTxt",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "POINT",
         "SGAMEDATA",
         "SUNITINACTIVE_RoomInitMonsters_Slotm",
@@ -621,7 +621,7 @@
         "CheckDeadMonsterAtCoords",
         "DungeonFindRoomGame",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "FindRoomBySubtileCoordinates",
         "CheckForModeZeroDeath",
         "sAllocOrFindInactiveList",
@@ -632,8 +632,8 @@
       "usedTypes": [
         "D2InactiveMonsterRecordStrc",
         "D2InactiveUnitListStrc",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "SGAMEDATA",
         "eAct",
         "eD2LevelId",
@@ -647,15 +647,15 @@
           "ECX:4"
         ],
         [
-          "pRoom",
+          "pRoomNear",
           "EDX:4"
         ],
         [
-          "nPosX",
+          "nGameX",
           "Stack[0x4]:4"
         ],
         [
-          "nPosY",
+          "nGameY",
           "Stack[0x8]:4"
         ],
         [
@@ -717,8 +717,8 @@
         "exit",
         "ObjectsGetLine",
         "IsShrine",
-        "GetDoubledTxtSize",
-        "GetDefaultSize",
+        "ObjectRegenerateMax",
+        "ObjectRegenerateModes",
         "SetEvent",
         "ShrinesGetLine",
         "SetShrineTxtRecordInObjectData",
@@ -730,9 +730,9 @@
       "usedTypes": [
         "D2InactiveUnitRecordStrc",
         "D2ObjectsTxt",
-        "D2RoomStrc",
+        "ROOM",
         "D2ShrinesTxt",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "SUNITINACTIVE_RoomInit_Slotm",
         "int32_t",
@@ -766,7 +766,7 @@
         "sDeactivateMonster",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "DrlgRoomGetRoomCoordinates",
         "AllocServerMemory",
         "sSerializeAndDeactivateItem",
@@ -778,9 +778,9 @@
         "GetTimerFrame"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
-        "eD2UnitType"
+        "UNIT_TYPE"
       ],
       "dh": "33a29274",
       "paramStorage": [
@@ -894,9 +894,9 @@
         "FreeServerUnit"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2SeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2LevelId",
         "eD2PlayerAnimMode",
@@ -942,11 +942,11 @@
       ],
       "usedTypes": [
         "D2ObjectsTxt",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "SGAMEDATA",
         "eD2LevelId",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "09de8c3b",

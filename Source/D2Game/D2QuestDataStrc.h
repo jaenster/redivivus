@@ -21,14 +21,14 @@
 // Forward declarations
 struct D2BitBufferStrc;
 struct D2MapAIStrc;
-struct D2RoomStrc;
-struct D2UnitStrc;
+struct ROOM;
+struct UNIT;
 struct SGAMEDATA;
 typedef uint32_t eD2Quests;
 struct D2QuestDataStrc;
 #ifndef RECON_FPTD_QUESTACTIVE
 #define RECON_FPTD_QUESTACTIVE
-typedef bool (__fastcall *QUESTACTIVE)(struct D2QuestDataStrc * pQuestData, int32_t nTargetClassId, struct D2UnitStrc * pUnit, struct D2BitBufferStrc * pBitBuffer, struct D2UnitStrc * pUnitEx);
+typedef bool (__fastcall *QUESTACTIVE)(struct D2QuestDataStrc * pQuestData, int32_t nTargetClassId, struct UNIT * pUnit, struct D2BitBufferStrc * pBitBuffer, struct UNIT * pUnitEx);
 #endif
 #ifndef RECON_FPTD_QUESTSEQ
 #define RECON_FPTD_QUESTSEQ
@@ -36,7 +36,7 @@ typedef bool (__fastcall *QUESTSEQ)(struct D2QuestDataStrc * pQuestData);
 #endif
 #ifndef RECON_FPTD_QUESTSTATUS
 #define RECON_FPTD_QUESTSTATUS
-typedef bool (__fastcall *QUESTSTATUS)(struct D2QuestDataStrc * pQuestData, struct D2UnitStrc * pUnit, struct D2BitBufferStrc * pBitBuffer, struct D2BitBufferStrc * pBitBufferEx, BYTE * nUnknown);
+typedef bool (__fastcall *QUESTSTATUS)(struct D2QuestDataStrc * pQuestData, struct UNIT * pUnit, struct D2BitBufferStrc * pBitBuffer, struct D2BitBufferStrc * pBitBufferEx, BYTE * nUnknown);
 #endif
 
 struct D2QuestDataStrc;
@@ -179,7 +179,7 @@ struct D2QuestDataA2Q1Strc {
     /* 0x01 */ uint8_t field_0x1;
     /* 0x02 */ uint8_t field_0x2;
     /* 0x03 */ uint8_t field_0x3;
-    /* 0x04 */ struct D2RoomStrc * pRadamentRoom; // struct D2RoomStrc* where Radament was killed
+    /* 0x04 */ struct ROOM * pRadamentRoom; // struct ROOM* where Radament was killed
     /* 0x08 */ uint8_t bSpokeToAtma; // Set when player talked to Atma after killing Radament
     /* 0x09 */ uint8_t bRadamentCompleteNotified;
     /* 0x0A */ bool bEndCallbackScheduled; // Set when OnEndCallback timer is scheduled
@@ -226,7 +226,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2QuestDataA2Q3Strc {
     /* 0x07 */ uint8_t field_0x07;
     /* 0x08 */ int32_t nViperAmuletUpdateFlag; // Used with SetupUpdateFlag for viper amulet object
     /* 0x0C */ int32_t nViperAmuletUnitGUID; // GUID of the viper amulet chest object
-    /* 0x10 */ struct D2RoomStrc * pAltarRoom; // room stored by OBJOP_A2Q3_ActivateHoradricStaffAltar, later passed to DrlgRoomGetLevelIdFromRoom
+    /* 0x10 */ struct ROOM * pAltarRoom; // room stored by OBJOP_A2Q3_ActivateHoradricStaffAltar, later passed to DrlgRoomGetLevelIdFromRoom
     /* 0x14 */ D2QuestGUIDStrc sPlayerGUID; // Player GUID tracking for quest completion
     /* 0x98 */ int32_t nAltarLevelId;
     /* 0x9C */ int32_t nViperAmuletDropCount;
@@ -256,7 +256,7 @@ struct D2QuestDataA2Q4Strc {
     /* 0x05 */ uint8_t field_0x05;
     /* 0x06 */ uint8_t field_0x06;
     /* 0x07 */ uint8_t field_0x07;
-    /* 0x08 */ struct D2RoomStrc * pPortalSpawnRoom; // struct D2RoomStrc* for portal spawning location
+    /* 0x08 */ struct ROOM * pPortalSpawnRoom; // struct ROOM* for portal spawning location
     /* 0x0C */ uint8_t bJerhynAiActive; // Set when Jerhyn AI sub is active
     /* 0x0D */ uint8_t bShouldSpawnJerhyn; // Flag for Jerhyn spawning logic
     /* 0x0E */ uint8_t bDrognanSummonerHint; // Drognan Summoner-location hint flag: when set, Q12_Callback_00 gives Drognan one of 3 random Summoner-hint gossip lines (8..10) instead of line 7
@@ -296,7 +296,7 @@ struct D2QuestDataA2Q5Strc {
     /* 0x01 */ uint8_t bSummonerAiActivated;
     /* 0x02 */ uint8_t field_0x2;
     /* 0x03 */ uint8_t field_0x3;
-    /* 0x04 */ struct D2RoomStrc * pSummonerRoom; // struct D2RoomStrc*
+    /* 0x04 */ struct ROOM * pSummonerRoom; // struct ROOM*
     /* 0x08 */ uint8_t bEndCallbackScheduled;
     /* 0x09 */ uint8_t bCompletionSoundPlayed;
     /* 0x0A */ uint8_t field_0xA;
@@ -343,13 +343,13 @@ struct D2QuestDataA2Q6Strc {
     /* 0x3D */ uint8_t bCompletedPlayerJoined; // set in Callback_13 for rejoining players
     /* 0x3E */ uint8_t field_0x3E;
     /* 0x3F */ uint8_t field_0x3F;
-    /* 0x40 */ struct D2UnitStrc * pTyraelSpawnAnchor; // candidate Tyrael spawn anchor unit; set in IsNpcStationary, distance-tested in CheckUnitDistanceToTyrael (off +0x40)
+    /* 0x40 */ struct UNIT * pTyraelSpawnAnchor; // candidate Tyrael spawn anchor unit; set in IsNpcStationary, distance-tested in CheckUnitDistanceToTyrael (off +0x40)
     /* 0x44 */ bool bTyraelSpawnSpotOccupied; // Set to 1 by CheckUnitDistanceToTyrael when a player is within distance 0xC of pTyraelSpawnAnchor; cleared and tested by IsNpcStationary. Only ever accessed as a byte (0059df46/0059df85/0059df93).
     /* 0x45 */ uint8_t field_0x45;
     /* 0x46 */ uint8_t field_0x46;
     /* 0x47 */ uint8_t field_0x47;
     /* 0x48 */ int32_t anFalseTombPortalClassId[6];
-    /* 0x60 */ struct D2RoomStrc * pDurielKillRoom; // struct D2RoomStrc* - room where Duriel was killed
+    /* 0x60 */ struct ROOM * pDurielKillRoom; // struct ROOM* - room where Duriel was killed
     /* 0x64 */ int field_0x64;
 };
 
@@ -423,7 +423,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2QuestDataA3Q2Strc {
     /* 0x02 */ uint8_t field_0x2;
     /* 0x03 */ uint8_t field_0x3;
     /* 0x04 */ int32_t nSewerStairsGUID; // GUID of the Kurast sewer stairs object (InitFuncSewerStairs)
-    /* 0x08 */ int32_t nSewerStairsUpdateMode; // Update flag for the sewer stairs; set to 2 once the lever (OperateFn 45) opens them
+    /* 0x08 */ int32_t nSewerStairsUpdateMode; // Update flag for the sewer stairs; set to 2 once the lever (bOperateFunction 45) opens them
     /* 0x0C */ int32_t nKhalimsEyeCount; // Incremented when player finds eye
     /* 0x10 */ int32_t nKhalimsFlailCount; // Khalim's Flail tracking
     /* 0x14 */ int32_t nKhalimsHeartCount; // Khalim's Heart tracking
@@ -450,10 +450,10 @@ struct D2QuestDataA3Q3Strc {
     /* 0x05 */ uint8_t bSpawnTimerStarted;
     /* 0x06 */ uint8_t bAltarCanBeActivated;
     /* 0x07 */ uint8_t bGidbinnBroughtToOrmus;
-    /* 0x08 */ int32_t nGidbinnX; // X of the Gidbinn object (objects.txt InitFn 25, InitFuncGidbinn); QuestUpdate passes it as the X of FindRoomBySubtileCoordinates
-    /* 0x0C */ int32_t nGidbinnY; // Y of the Gidbinn object (InitFn 25); the Y of FindRoomBySubtileCoordinates in QuestUpdate
-    /* 0x10 */ int32_t nAltarX; // X of the Gidbinn altar object (InitFn 39, InitFuncGidbinnAltar); GetSerpentLocation returns it as X
-    /* 0x14 */ int32_t nAltarY; // Y of the Gidbinn altar object (InitFn 39); GetSerpentLocation returns it as Y
+    /* 0x08 */ int32_t nGidbinnX; // X of the Gidbinn object (objects.txt bInitFunction 25, InitFuncGidbinn); QuestUpdate passes it as the X of FindRoomBySubtileCoordinates
+    /* 0x0C */ int32_t nGidbinnY; // Y of the Gidbinn object (bInitFunction 25); the Y of FindRoomBySubtileCoordinates in QuestUpdate
+    /* 0x10 */ int32_t nAltarX; // X of the Gidbinn altar object (bInitFunction 39, InitFuncGidbinnAltar); GetSerpentLocation returns it as X
+    /* 0x14 */ int32_t nAltarY; // Y of the Gidbinn altar object (bInitFunction 39); GetSerpentLocation returns it as Y
     /* 0x18 */ bool bSerpentLocationValid; // Checked in GetSerpentLocation and QuestUpdate (byte at +0x18)
     /* 0x19 */ uint8_t field_0x19;
     /* 0x1A */ uint8_t field_0x1A;
@@ -581,7 +581,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2QuestDataA4Q1Strc {
     /* 0x11 */ uint8_t bTalkedToTyrael; // Set on Tyrael msg 0x29E
     /* 0x12 */ uint8_t bTalkedToIzualNpc; // Set on Izual NPC 0x196 msg 0x2A3
     /* 0x13 */ uint8_t field_0x13; // padding
-    /* 0x14 */ struct D2UnitStrc * pIzualUnit; // struct D2UnitStrc* killed Izual unit
+    /* 0x14 */ struct UNIT * pIzualUnit; // struct UNIT* killed Izual unit
     /* 0x18 */ int bCloseToIzual; // byte-accessed: a unit within distance 5 of pIzualUnit
 }; D2_PACKED_END
 
@@ -608,11 +608,11 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2QuestDataA4Q2Strc {
     /* 0x17 */ uint8_t field_0x17; // padding
     /* 0x18 */ int nDiabloKillTick; // GetTickCount at Diablo death / frame counter
     /* 0x1C */ int nPlayerCompletionCount; // Count of players who completed
-    /* 0x20 */ struct D2UnitStrc * pPlayerUnit; // Player unit for game end sequence
+    /* 0x20 */ struct UNIT * pPlayerUnit; // Player unit for game end sequence
     /* 0x24 */ POINT sInfectorCoords; // Infector seal boss spawn coords
     /* 0x2C */ POINT sSeisCoords; // Grand Vizier/Seis seal boss spawn coords
     /* 0x34 */ POINT sVisierCoords; // Lord de Seis/Visier seal boss spawn coords
-    /* 0x3C */ uint8_t * pDiabloRoom; // struct D2RoomStrc* room where Diablo died
+    /* 0x3C */ uint8_t * pDiabloRoom; // struct ROOM* room where Diablo died
     /* 0x40 */ int nLastPortalObjectMode; // unused
     /* 0x44 */ uint8_t bExpansionPortalCheck; // Expansion portal state check
     /* 0x45 */ uint8_t bPortalSpawned; // Act 5 portal spawned
@@ -648,7 +648,7 @@ struct D2QuestDataA4Q3Strc {
 #define D2_DEFINED_D2QuestDataA5Q1Strc
 struct D2QuestDataA5Q1Strc {
     /* 0x00 */ struct D2MapAIStrc * pPresetDrlgFile; // Copied preset-object DRLG file (DRLGPRESET_CopyPresetObjects); see OnPresetObjectLoad map AI moved via TransferMapAI
-    /* 0x04 */ struct D2RoomStrc * pShenkRoom; // struct D2RoomStrc* room where Shenk died (read in CheckNearShenk, written via Callback_08)
+    /* 0x04 */ struct ROOM * pShenkRoom; // struct ROOM* room where Shenk died (read in CheckNearShenk, written via Callback_08)
     /* 0x08 */ uint8_t bLarzukTalked; // Talked to Larzuk NPC 0x1FF msg 0x4E6D
     /* 0x09 */ uint8_t field_0x09; // padding
     /* 0x0A */ uint8_t field_0x0A; // padding
@@ -845,7 +845,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2QuestDataA5Q6Strc {
 #ifndef D2_DEFINED_D2QuestDataCallbacksStrc
 #define D2_DEFINED_D2QuestDataCallbacksStrc
 struct D2QuestDataCallbacksStrc {
-    /* 0x00 */ QUESTCALLBACKFN fpQuestStateHandler[15];
+    /* 0x00 */ QUESTCALLBACKFN pCallback[15];
 };
 
 #endif // D2_DEFINED_D2QuestDataCallbacksStrc
@@ -912,11 +912,11 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2QuestDataStrc {
     /* 0x1C */ D2QuestGUIDStrc sQuestGUID;
     /* 0xA0 */ D2QuestDataCallbacksStrc sStateFunctions;
     /* 0xDC */ struct D2NPCMessageTableStrc * pNpcMessages;
-    /* 0xE0 */ eD2Quests nQuestIdReal;
+    /* 0xE0 */ eD2Quests eFilter;
     /* 0xE4 */ eD2Quests nSubQuestId;
-    /* 0xE8 */ bool (__fastcall *fpStatusFilter)(struct D2QuestDataStrc *, struct D2UnitStrc *, struct D2BitBufferStrc *, struct D2BitBufferStrc *, BYTE *);
-    /* 0xEC */ bool (__fastcall *fpActiveFilter)(struct D2QuestDataStrc *, int32_t, struct D2UnitStrc *, struct D2BitBufferStrc *, struct D2UnitStrc *);
-    /* 0xF0 */ bool (__fastcall *fpSequenceFilter)(struct D2QuestDataStrc *);
+    /* 0xE8 */ bool (__fastcall *pStatusFilter)(struct D2QuestDataStrc *, struct UNIT *, struct D2BitBufferStrc *, struct D2BitBufferStrc *, BYTE *);
+    /* 0xEC */ bool (__fastcall *pActiveFilter)(struct D2QuestDataStrc *, int32_t, struct UNIT *, struct D2BitBufferStrc *, struct UNIT *);
+    /* 0xF0 */ bool (__fastcall *pSequence)(struct D2QuestDataStrc *);
     /* 0xF4 */ struct D2QuestDataStrc * pPrev;
 }; D2_PACKED_END
 

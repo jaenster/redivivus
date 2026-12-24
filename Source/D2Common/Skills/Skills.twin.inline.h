@@ -17,7 +17,7 @@ static inline D2SkillDescTxt * GetSkillDescriptionInline(eD2Skills eSkillId) {
     D2SkillsTxt* pSkillsTxt = TXT_Skills_GetLineInline(eSkillId);
     if (pSkillsTxt) {
       int nSkillDescIdx = pSkillsTxt->skilldesc;
-      if (nSkillDescIdx >= 0 && nSkillDescIdx < ITEMS::Items::sgptDataTable->nTxtSkillDescSize) {
+      if (nSkillDescIdx >= 0 && nSkillDescIdx < ITEMS::Items::sgptDataTable->nNumSkillDesc) {
         return ITEMS::Items::sgptDataTable->pTxtSkillDesc + nSkillDescIdx;
       }
     }

@@ -21,11 +21,11 @@ using D2GamePlayersTest::TestPlayer;
 
 constexpr int kSkeleton = 0;
 
-void SetStat(D2UnitStrc * p, eD2UnitStat e, int32_t n) {
+void SetStat(UNIT * p, eD2UnitStat e, int32_t n) {
     D2Common::Stats::StatsEx::SetUnitStat(p, e, n, 0);
 }
 
-int Mode(D2UnitStrc * p) {
+int Mode(UNIT * p) {
     return (int)p->eAnimMode.eMonsterMode;
 }
 
@@ -37,13 +37,13 @@ bool HasFlag(int nClass, uint32_t nBit) {
 
 struct Pair {
     UnitScope tScope;
-    D2UnitStrc * pAttacker = nullptr;
-    D2UnitStrc * pVictim = nullptr;
+    UNIT * pAttacker = nullptr;
+    UNIT * pVictim = nullptr;
     explicit Pair(uint32_t nSeed) {
         World * w = GetWorld();
         ResetSeed(nSeed);
-        pAttacker = D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, kSkeleton, w->nX, w->nY, 1);
-        pVictim = D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, kSkeleton, w->nX + 2, w->nY, 1);
+        pAttacker = D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, kSkeleton, w->nX, w->nY, MMODE_NEUTRAL);
+        pVictim = D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, kSkeleton, w->nX + 2, w->nY, MMODE_NEUTRAL);
         if (pVictim) {
             SUnit::SetAlignment(pVictim, 2, 0);
         }
@@ -69,16 +69,16 @@ TEST_CASE("unitgame: a heavy hit puts a monster with a get-hit mode into GetHit"
     UNITS_TEST_REQUIRE_WORLD();
     Pair t(0xd001);
     REQUIRE(t.Ok());
-    REQUIRE(Mode(t.pVictim) != eD2MonsterAnimMode_ns::GetHit);
+    REQUIRE(Mode(t.pVictim) != MMODE_GETHIT);
     const int32_t nMax = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(t.pVictim);
     // Hit class 1 (physical) divides max life by 16; a hit of a whole max life is past every roll in
     // DamageShouldSkipHitRecovery, so only the monstats2 get-hit flag decides.
     D2DamageStrc d = Hit(1 | 4, nMax);
     Dmg::GetHitCalculation(GetWorld()->pGame, t.pAttacker, t.pVictim, &d);
     if (HasFlag(kSkeleton, 3)) {
-        CHECK(Mode(t.pVictim) == eD2MonsterAnimMode_ns::GetHit);
+        CHECK(Mode(t.pVictim) == MMODE_GETHIT);
     } else {
-        CHECK(Mode(t.pVictim) != eD2MonsterAnimMode_ns::GetHit);
+        CHECK(Mode(t.pVictim) != MMODE_GETHIT);
     }
 }
 
@@ -104,7 +104,7 @@ TEST_CASE("unitgame: knockback and block results follow the monster's monstats2 
         D2DamageStrc d = Hit(1 | 8, nMax);
         Dmg::GetHitCalculation(GetWorld()->pGame, t.pAttacker, t.pVictim, &d);
         if (HasFlag(kSkeleton, 13)) {
-            CHECK(Mode(t.pVictim) == eD2MonsterAnimMode_ns::Knockback);
+            CHECK(Mode(t.pVictim) == MMODE_KNOCKBACK);
         } else {
             // Without a knockback mode the result becomes a plain hit (flag 8 cleared, 4 set).
             CHECK((d.wResultFlags & 8) == 0);
@@ -117,9 +117,9 @@ TEST_CASE("unitgame: knockback and block results follow the monster's monstats2 
         D2DamageStrc d = Hit(0x10, 0);
         Dmg::GetHitCalculation(GetWorld()->pGame, t.pAttacker, t.pVictim, &d);
         if (HasFlag(kSkeleton, 6)) {
-            CHECK(Mode(t.pVictim) == eD2MonsterAnimMode_ns::Block);
+            CHECK(Mode(t.pVictim) == MMODE_BLOCK);
         } else {
-            CHECK(Mode(t.pVictim) != eD2MonsterAnimMode_ns::Block);
+            CHECK(Mode(t.pVictim) != MMODE_BLOCK);
         }
     }
 }
@@ -131,18 +131,18 @@ TEST_CASE("unitgame: a lethal result kills the monster and an uninterruptable on
         REQUIRE(t.Ok());
         D2DamageStrc d = Hit(1 | 2, 0x100);
         Dmg::GetHitCalculation(GetWorld()->pGame, t.pAttacker, t.pVictim, &d);
-        CHECK(Mode(t.pVictim) == eD2MonsterAnimMode_ns::Death);
+        CHECK(Mode(t.pVictim) == MMODE_DEATH);
     }
     {
         Pair t(0xd006);
         REQUIRE(t.Ok());
-        D2Common::DATATBLS::ItemStats::SetState(t.pVictim, STATE_uninterruptable, 1);
+        D2Common::DATATBLS::ItemStats::SetState(t.pVictim, UNIT_STATE_UNINTERRUPTABLE, 1);
         D2DamageStrc d = Hit(1 | 2, 0x100);
         Dmg::GetHitCalculation(GetWorld()->pGame, t.pAttacker, t.pVictim, &d);
-        CHECK(Mode(t.pVictim) != eD2MonsterAnimMode_ns::Death);
-        CHECK(D2Common::DATATBLS::ItemStats::StatsGetState(t.pVictim, STATE_death_delay) != 0);
-        D2Common::DATATBLS::ItemStats::SetState(t.pVictim, STATE_uninterruptable, 0);
-        D2Common::DATATBLS::ItemStats::SetState(t.pVictim, STATE_death_delay, 0);
+        CHECK(Mode(t.pVictim) != MMODE_DEATH);
+        CHECK(D2Common::DATATBLS::ItemStats::StatsGetState(t.pVictim, UNIT_STATE_DEATH_DELAY) != 0);
+        D2Common::DATATBLS::ItemStats::SetState(t.pVictim, UNIT_STATE_UNINTERRUPTABLE, 0);
+        D2Common::DATATBLS::ItemStats::SetState(t.pVictim, UNIT_STATE_DEATH_DELAY, 0);
     }
 }
 
@@ -155,21 +155,21 @@ TEST_CASE("unitgame: a monster's passive dodge, avoid and evade answer with thei
     CHECK(Dmg::DamageCheckBlockAndEvasion(pGame, t.pAttacker, t.pVictim, 0, 0) == 0u);
     // sDamageCheckDefenseEvasion: a standing monster dodges melee (4) and avoids missiles (2) on a
     // 100% roll; moving (walk/run) it evades (8) instead.
-    SetStat(t.pVictim, UNITSTAT_passive_dodge, 100);
-    SetStat(t.pVictim, UNITSTAT_passive_avoid, 100);
-    SetStat(t.pVictim, UNITSTAT_passive_evade, 100);
+    SetStat(t.pVictim, STATS_PASSIVE_DODGE, 100);
+    SetStat(t.pVictim, STATS_PASSIVE_AVOID, 100);
+    SetStat(t.pVictim, STATS_PASSIVE_EVADE, 100);
     CHECK(Dmg::DamageCheckBlockAndEvasion(pGame, t.pAttacker, t.pVictim, 0, 0) == 4u);
     CHECK(Dmg::DamageCheckBlockAndEvasion(pGame, t.pAttacker, t.pVictim, 1, 0) == 2u);
-    D2Common::Units::ChangeAnimMode(t.pVictim, eD2MonsterAnimMode_ns::Walk);
+    D2Common::Units::ChangeAnimMode(t.pVictim, MMODE_WALK);
     CHECK(Dmg::DamageCheckBlockAndEvasion(pGame, t.pAttacker, t.pVictim, 0, 0) == 8u);
     CHECK(Dmg::DamageCheckBlockAndEvasion(pGame, t.pAttacker, t.pVictim, 1, 0) == 8u);
-    SetStat(t.pVictim, UNITSTAT_passive_evade, 0);
+    SetStat(t.pVictim, STATS_PASSIVE_EVADE, 0);
     CHECK(Dmg::DamageCheckBlockAndEvasion(pGame, t.pAttacker, t.pVictim, 0, 0) == 0u);
 
     // With the block roll: blocks (1) at about the unit's block rate.
-    D2Common::Units::ChangeAnimMode(t.pVictim, eD2MonsterAnimMode_ns::Neutral);
-    SetStat(t.pVictim, UNITSTAT_passive_dodge, 0);
-    SetStat(t.pVictim, UNITSTAT_passive_avoid, 0);
+    D2Common::Units::ChangeAnimMode(t.pVictim, MMODE_NEUTRAL);
+    SetStat(t.pVictim, STATS_PASSIVE_DODGE, 0);
+    SetStat(t.pVictim, STATS_PASSIVE_AVOID, 0);
     const int nRate = D2Common::Units::GetBlockRate(t.pVictim, pGame->bExpansion);
     int nBlocks = 0;
     for (int i = 0; i < 1000; i++) {
@@ -192,8 +192,8 @@ TEST_CASE("unitgame: a monster's life leech heals it by the leech, scaled by the
     const int nDrain = pTxt->aDrain[0];
     const int32_t nMax = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(t.pAttacker);
     REQUIRE(nMax > 0x400);
-    SetStat(t.pAttacker, UNITSTAT_hitpoints, 0x100);
-    SetStat(t.pVictim, UNITSTAT_hitpoints, 50 << 8);
+    SetStat(t.pAttacker, STATS_HITPOINTS, 0x100);
+    SetStat(t.pVictim, STATS_HITPOINTS, 50 << 8);
     D2DamageStrc d;
     memset(&d, 0, sizeof(d));
     d.wResultFlags = 1;
@@ -210,8 +210,8 @@ TEST_CASE("unitgame: a monster's life leech heals it by the leech, scaled by the
             nExpected = nMax - 0x100;
         }
     }
-    CHECK(Stat(t.pAttacker, UNITSTAT_hitpoints) == 0x100 + nExpected);
-    CHECK(Stat(t.pVictim, UNITSTAT_hitpoints) == (50 << 8) - 0x300);
+    CHECK(Stat(t.pAttacker, STATS_HITPOINTS) == 0x100 + nExpected);
+    CHECK(Stat(t.pVictim, STATS_HITPOINTS) == (50 << 8) - 0x300);
 }
 
 TEST_CASE("unitgame: ignore-target-defense makes a player's hit near certain against a monster") {
@@ -220,9 +220,9 @@ TEST_CASE("unitgame: ignore-target-defense makes a player's hit near certain aga
     REQUIRE(tP.Ok());
     Pair t(0xd009);
     REQUIRE(t.Ok());
-    D2UnitStrc * p = tP.pUnit;
-    SetStat(t.pVictim, UNITSTAT_level, 1);
-    SetStat(t.pVictim, UNITSTAT_armorclass, 50000);
+    UNIT * p = tP.pUnit;
+    SetStat(t.pVictim, STATS_LEVEL, 1);
+    SetStat(t.pVictim, STATS_ARMORCLASS, 50000);
     auto Rate = [&]() {
         int n = 0;
         for (int i = 0; i < 1000; i++) {
@@ -234,19 +234,19 @@ TEST_CASE("unitgame: ignore-target-defense makes a player's hit near certain aga
     CHECK(Rate() < 100);
     // item_ignoretargetac zeroes the defense of a normal (not boss, unique or merc) monster:
     // 100 * AR / (AR + 0) = 100%, then x2 * 1 / (1 + 1) = 100, capped at 95%.
-    SetStat(p, UNITSTAT_item_ignoretargetac, 1);
+    SetStat(p, STATS_ITEM_IGNORETARGETAC, 1);
     CHECK(Rate() > 900);
-    SetStat(p, UNITSTAT_item_ignoretargetac, 0);
+    SetStat(p, STATS_ITEM_IGNORETARGETAC, 0);
     // fractionaltargetac 100 removes the whole defense of a normal monster too.
-    SetStat(p, UNITSTAT_item_fractionaltargetac, 100);
+    SetStat(p, STATS_ITEM_FRACTIONALTARGETAC, 100);
     CHECK(Rate() > 900);
-    SetStat(p, UNITSTAT_item_fractionaltargetac, 0);
+    SetStat(p, STATS_ITEM_FRACTIONALTARGETAC, 0);
     // +to-hit against undead (the skeleton is undead) adds to the rating: a huge bonus wins.
-    SetStat(p, UNITSTAT_item_undead_tohit, 10000000);
+    SetStat(p, STATS_ITEM_UNDEAD_TOHIT, 10000000);
     CHECK(Rate() > 900);
-    SetStat(p, UNITSTAT_item_undead_tohit, 0);
+    SetStat(p, STATS_ITEM_UNDEAD_TOHIT, 0);
     // +to-hit against demons does nothing for an undead target.
-    SetStat(p, UNITSTAT_item_demon_tohit, 10000000);
+    SetStat(p, STATS_ITEM_DEMON_TOHIT, 10000000);
     CHECK(Rate() < 100);
-    SetStat(p, UNITSTAT_item_demon_tohit, 0);
+    SetStat(p, STATS_ITEM_DEMON_TOHIT, 0);
 }

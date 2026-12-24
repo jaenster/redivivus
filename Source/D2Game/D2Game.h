@@ -95,7 +95,7 @@ struct D2QuestGUIDStrc;
 union D2QuestSpecificDataUnion;
 struct D2RareAffixTxt;
 struct D2RoomCoordListStrc;
-struct D2RoomStrc;
+struct ROOM;
 struct D2SUnitMsg23Strc;
 struct D2SUnitMsg99Strc;
 struct D2SUnitMsg9AStrc;
@@ -112,7 +112,7 @@ struct D2StatListExStrc;
 struct D2TimerListStrc;
 struct D2TimerStrc;
 struct D2TradeItemUidPairStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct SGAMEDATA;
 union uD2QuestArgStrcUnion;
 
@@ -122,15 +122,15 @@ typedef BOOL (__fastcall *Draw)(struct D2ControlStrc * pControl);
 #endif
 #ifndef RECON_FPTD_fpBaalWaveFunction
 #define RECON_FPTD_fpBaalWaveFunction
-typedef BOOL (__fastcall *fpBaalWaveFunction)(::SGAMEDATA * pGame, struct D2UnitStrc * pAttacker, struct D2UnitStrc * pTarget, int nSkillLvl, uint32_t nCallbackArg);
+typedef BOOL (__fastcall *fpBaalWaveFunction)(::SGAMEDATA * pGame, struct UNIT * pAttacker, struct UNIT * pTarget, int nSkillLvl, uint32_t nCallbackArg);
 #endif
 #ifndef RECON_FPTD_fpExecuteOnUnitFunction
 #define RECON_FPTD_fpExecuteOnUnitFunction
-typedef BOOL (__fastcall *fpExecuteOnUnitFunction)(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+typedef BOOL (__fastcall *fpExecuteOnUnitFunction)(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 #endif
 #ifndef RECON_FPTD_fpUnitTest
 #define RECON_FPTD_fpUnitTest
-typedef int (__fastcall *fpUnitTest)(struct D2UnitStrc *, struct D2UnitStrc *);
+typedef int (__fastcall *fpUnitTest)(struct UNIT *, struct UNIT *);
 #endif
 
 // Data types
@@ -146,16 +146,16 @@ struct D2AiCmdArgumentsStrc {
 #define D2_DEFINED_D2AiGeneralStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2AiGeneralStrc {
     /* 0x00 */ int nFunctionId;
-    /* 0x04 */ void (__fastcall *fpFunction)(::SGAMEDATA *, struct D2UnitStrc *, struct D2AiParamStrc *);
+    /* 0x04 */ void (__fastcall *pfnAi)(::SGAMEDATA *, struct UNIT *, struct D2AiParamStrc *);
     /* 0x08 */ int nAiFlags;
     /* 0x0C */ int nOwnerGUID;
-    /* 0x10 */ eD2UnitType eOwnerType;
+    /* 0x10 */ UNIT_TYPE eOwnerType;
     /* 0x14 */ int nArgs[3];
     /* 0x20 */ struct D2MonsterAiCmdStrc * pCmdCurrent;
     /* 0x24 */ struct D2MonsterAiCmdStrc * pCmdLast;
     /* 0x28 */ struct SGAMEDATA * pGame;
     /* 0x2C */ int nOwnerGUIDEx;
-    /* 0x30 */ eD2UnitType eOwnerTypeEx;
+    /* 0x30 */ UNIT_TYPE eOwnerTypeEx;
     /* 0x34 */ struct D2MonsterDataMinionList * pMinionList;
     /* 0x38 */ struct D2MapAIStrc * pMapAi;
     /* 0x3C */ int nMinionSpawnClassId;
@@ -165,9 +165,9 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2AiGeneralStrc {
 #define D2_DEFINED_D2AiListStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2AiListStrc {
     /* 0x00 */ D2AITypes eAIType;
-    /* 0x04 */ void (__fastcall *fpInit)(::SGAMEDATA *, struct D2UnitStrc *, struct D2AiParamStrc *);
-    /* 0x08 */ void (__fastcall *fpMain)(::SGAMEDATA *, struct D2UnitStrc *, struct D2AiParamStrc *);
-    /* 0x0C */ void (__fastcall *fpSecondary)(::SGAMEDATA *, struct D2UnitStrc *, struct D2AiParamStrc *);
+    /* 0x04 */ void (__fastcall *fpInit)(::SGAMEDATA *, struct UNIT *, struct D2AiParamStrc *);
+    /* 0x08 */ void (__fastcall *fpMain)(::SGAMEDATA *, struct UNIT *, struct D2AiParamStrc *);
+    /* 0x0C */ void (__fastcall *fpSecondary)(::SGAMEDATA *, struct UNIT *, struct D2AiParamStrc *);
 }; D2_PACKED_END
 #endif // D2_DEFINED_D2AiListStrc
 #ifndef D2_DEFINED_D2ArenaTxt
@@ -257,7 +257,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2CreateMonsterUnitStrc {
     /* 0x0C */ int32_t nY;
     /* 0x10 */ int32_t eMonsterType;
     /* 0x14 */ int32_t nOwnerGUID;
-    /* 0x18 */ eD2UnitType eUnitType;
+    /* 0x18 */ UNIT_TYPE eUnitType;
 }; D2_PACKED_END
 #endif // D2_DEFINED_D2CreateMonsterUnitStrc
 #ifndef D2_DEFINED_D2DamageStrc
@@ -305,7 +305,7 @@ struct D2DifficultyLevelsTxt {
     /* 0x08 */ int UberCodeOddsNormal;
     /* 0x0C */ int UberCodeOddsGood;
     /* 0x10 */ int MonsterSkillBonus;
-    /* 0x14 */ int MonsterFreezeDivisor;
+    /* 0x14 */ int nMonsterFreezeDivisor;
     /* 0x18 */ int MonsterColdDivisor;
     /* 0x1C */ int AiCurseDivisor;
     /* 0x20 */ int UltraCodeOddsNormal;
@@ -331,16 +331,16 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2EventEntryStrc {
     /* 0x01 */ uint8_t pad_0x1;
     /* 0x02 */ short nFlags;
     /* 0x04 */ int nFrame;
-    /* 0x08 */ struct D2UnitStrc * pUnit; // unit the timer is assigned to
+    /* 0x08 */ struct UNIT * pUnit; // unit the timer is assigned to
     /* 0x0C */ int nUnitGUID; // global unique identifier of the unit
-    /* 0x10 */ eD2UnitType eUnitType; // unit type of the unit this timer is assigned to
+    /* 0x10 */ UNIT_TYPE eUnitType; // unit type of the unit this timer is assigned to
     /* 0x14 */ int nUnitGid; // Mostly 0, sometimes set as item uid
     /* 0x18 */ struct D2TimerListStrc * pPreviousTimer; // previous timer overall
     /* 0x1C */ struct D2TimerListStrc * pNextTimerList; // next timer overall
     /* 0x20 */ struct D2TimerListStrc * pPreviousTimerOnUnit; // previous timer assigned to this unit
     /* 0x24 */ struct D2TimerListStrc * pNextTimerOnUnit; // next timer assigned to this unit
     /* 0x28 */ struct D2TimerListStrc * pTimerList; // timer list this timer belongs to
-    /* 0x2C */ void (__fastcall *nfpTimerFunction)(::SGAMEDATA *, struct D2UnitStrc *);
+    /* 0x2C */ void (__fastcall *nfpTimerFunction)(::SGAMEDATA *, struct UNIT *);
 }; D2_PACKED_END
 #endif // D2_DEFINED_D2EventEntryStrc
 #ifndef D2_DEFINED_D2EventStrc
@@ -399,7 +399,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GSMsg67GameLogonSPStrc {
     /* 0x00 */ uint8_t nOpcode; // 0x67
     /* 0x01 */ char szGameName[16];
     /* 0x11 */ eD2HostGameType eHostGameType;
-    /* 0x12 */ eD2PlayerClassID ePlayerClass;
+    /* 0x12 */ PLAYER_CLASS ePlayerClass;
     /* 0x13 */ uint8_t nTemplate;
     /* 0x14 */ uint8_t nDifficulty;
     /* 0x15 */ char szCharName[16];
@@ -415,7 +415,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GSMsg67GameLogonSPStrc {
 D2_PACKED_BEGIN struct __attribute__((packed)) D2GSMsg6CUploadSaveStrc {
     /* 0x00 */ uint8_t nOpcode; // 0x6C
     /* 0x01 */ uint8_t nChunkSize;
-    /* 0x02 */ uint32_t nTotalSize; // halts if >= 0x2000
+    /* 0x02 */ uint32_t dwTotalSize; // halts if >= 0x2000
     /* 0x06 */ uint8_t aData[0]; // nChunkSize bytes
 }; D2_PACKED_END
 #endif // D2_DEFINED_D2GSMsg6CUploadSaveStrc
@@ -452,7 +452,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdChatStartStrc {
     /* 0x08 */ uint8_t nMessageColor;
     /* 0x09 */ uint8_t nColor;
     /* 0x0A */ char szName[16];
-    /* 0x1A */ char szMessage[256];
+    /* 0x1A */ char bCustomText[256];
 }; D2_PACKED_END
 #endif // D2_DEFINED_D2SCmdChatStartStrc
 #ifndef D2_DEFINED_D2SCmdPlaySoundStrc
@@ -644,7 +644,7 @@ struct D2InactiveUnitListStrc {
 #ifndef D2_DEFINED_D2ItemGenContextStrc
 #define D2_DEFINED_D2ItemGenContextStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2ItemGenContextStrc {
-    /* 0x00 */ struct D2UnitStrc * pUnit;
+    /* 0x00 */ struct UNIT * pUnit;
     /* 0x04 */ struct D2SeedStrc * pSeed; // seed the new item is rolled from: &pUnit->sSeed, the room seed, or 0
     /* 0x08 */ struct SGAMEDATA * pGame;
     /* 0x0C */ int nItemLevel;
@@ -653,7 +653,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2ItemGenContextStrc {
     /* 0x18 */ int dwMode;
     /* 0x1C */ int nPosX;
     /* 0x20 */ int nPosY;
-    /* 0x24 */ struct D2RoomStrc * pDrlgRoom;
+    /* 0x24 */ struct ROOM * pDrlgRoom;
     /* 0x28 */ uint16_t usually_one;
     /* 0x2A */ short wItemFormat;
     /* 0x2C */ int bFromCustomData; // Nonzero => item built from custom/preset data (save load, transmute, named/ear item) rather than a fresh random drop; gates seed/flag/durability copy in CreateItemInstance (read as *(int*)&somethingCustom)
@@ -694,7 +694,7 @@ struct D2LinkNodeStrc {
 #define D2_DEFINED_D2LowQualityItemsTableStrc
 struct D2LowQualityItemsTableStrc {
     /* 0x00 */ int nSize;
-    /* 0x04 */ struct D2LowQualityItemsTxt * pTable;
+    /* 0x04 */ struct D2LowQualityItemsTxt * ptItemMods;
 };
 #endif // D2_DEFINED_D2LowQualityItemsTableStrc
 #ifndef D2_DEFINED_D2LowQualityItemsTxt
@@ -762,8 +762,8 @@ struct D2MissileDamageDataStrc {
 #define D2_DEFINED_D2ModeChangeStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2ModeChangeStrc {
     /* 0x00 */ eD2MonsterAnimMode nUnitMode;
-    /* 0x04 */ struct D2UnitStrc * pUnit;
-    /* 0x08 */ struct D2UnitStrc * pTargetUnit;
+    /* 0x04 */ struct UNIT * pUnit;
+    /* 0x08 */ struct UNIT * pTargetUnit;
     /* 0x0C */ int nTargetX;
     /* 0x10 */ int nTargetY;
     /* 0x14 */ uint8_t nAnimatedMode1;
@@ -778,8 +778,8 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2ModeChangeStrc {
 #define D2_DEFINED_D2MonModeTableRowStrc
 struct D2MonModeTableRowStrc {
     /* 0x00 */ BOOL (__fastcall *pfnStart)(::SGAMEDATA *, struct D2ModeChangeStrc *);
-    /* 0x04 */ BOOL (__fastcall *pfnUpdate)(::SGAMEDATA *, struct D2UnitStrc *);
-    /* 0x08 */ void (__fastcall *pfnEnd)(::SGAMEDATA *, struct D2UnitStrc *);
+    /* 0x04 */ BOOL (__fastcall *pfnUpdate)(::SGAMEDATA *, struct UNIT *);
+    /* 0x08 */ void (__fastcall *pfnEnd)(::SGAMEDATA *, struct UNIT *);
     /* 0x0C */ BOOL bScheduleEvents;
 };
 #endif // D2_DEFINED_D2MonModeTableRowStrc
@@ -794,16 +794,16 @@ struct D2MonsterAiCmdStrc {
 #ifndef D2_DEFINED_D2MonsterAiParameterStruct
 #define D2_DEFINED_D2MonsterAiParameterStruct
 struct D2MonsterAiParameterStruct {
-    /* 0x00 */ struct D2UnitStrc * pBestUnit; // Best target found (primary output)
+    /* 0x00 */ struct UNIT * pBestUnit; // Best target found (primary output)
     /* 0x04 */ uint32_t nBestDistance; // Distance to pBestUnit; init 0x7fffffff
-    /* 0x08 */ struct D2UnitStrc * pLOSFlagOrSecondary; // LOS flag (0/1) in mode 5; switch target in mode 6
+    /* 0x08 */ struct UNIT * pLOSFlagOrSecondary; // LOS flag (0/1) in mode 5; switch target in mode 6
     /* 0x0C */ uint32_t nMaxScanRadius; // Max targeting radius (0x23=35); also secondary distance in mode 6
     /* 0x10 */ uint32_t nGridIndex; // Monster room grid index for same-grid detection
-    /* 0x14 */ struct D2UnitStrc * pBestSwitchUnit; // Best switch-AI target (stored as int, cast back to ptr)
+    /* 0x14 */ struct UNIT * pBestSwitchUnit; // Best switch-AI target (stored as int, cast back to ptr)
     /* 0x18 */ uint32_t nBestSwitchDistance; // Distance to pBestSwitchUnit; init 0x7fffffff
     /* 0x1C */ uint32_t nInRangeCount; // Count of attackable enemies within dist<0x401 of Baal
     /* 0x20 */ uint32_t nMinionCount; // Count of Baal minions (baseId 0x19a-0x1a0) in range
-    /* 0x24 */ struct D2UnitStrc * pResurrectTarget; // Best valid resurrection target found by callback
+    /* 0x24 */ struct UNIT * pResurrectTarget; // Best valid resurrection target found by callback
 };
 #endif // D2_DEFINED_D2MonsterAiParameterStruct
 #ifndef D2_DEFINED_D2MonsterAiStrc
@@ -815,7 +815,7 @@ struct D2MonsterAiStrc {
 #ifndef D2_DEFINED_D2MonsterAiSubStrc
 #define D2_DEFINED_D2MonsterAiSubStrc
 struct D2MonsterAiSubStrc {
-    /* 0x00 */ struct D2UnitStrc * pUnit;
+    /* 0x00 */ struct UNIT * pUnit;
     /* 0x04 */ uint32_t nState;
     /* 0x08 */ struct D2MonsterAiSubStrc * pNext;
 };
@@ -824,7 +824,7 @@ struct D2MonsterAiSubStrc {
 #define D2_DEFINED_D2MonsterCastPetStrc
 struct D2MonsterCastPetStrc {
     /* 0x00 */ uint32_t nFlags;
-    /* 0x04 */ struct D2UnitStrc * pPlayer;
+    /* 0x04 */ struct UNIT * pPlayer;
     /* 0x08 */ int32_t classId;
     /* 0x0C */ int32_t nFunctionId; // value: the summon skills store 0/ids here
     /* 0x10 */ uint32_t nMode;
@@ -857,10 +857,10 @@ struct D2MonsterPathParamStrc {
     /* 0x01 */ uint8_t bPathFlag1;
     /* 0x02 */ uint8_t field_0x2;
     /* 0x03 */ uint8_t field_0x3;
-    /* 0x04 */ struct D2UnitStrc * pLastTarget; // DynamicPath target unit cached by GetPathCount
+    /* 0x04 */ struct UNIT * pLastTarget; // DynamicPath target unit cached by GetPathCount
     /* 0x08 */ int32_t nLastTargetX;
     /* 0x0C */ int32_t nLastTargetY;
-    /* 0x10 */ int32_t nVelocity; // applied as UNITSTAT_velocitypercent by sSetVelocityPercent
+    /* 0x10 */ int32_t nVelocity; // applied as STATS_VELOCITYPERCENT by sSetVelocityPercent
     /* 0x14 */ int32_t nDistanceToTarget;
     /* 0x18 */ int32_t nPathTypeOverride; // one-shot override consumed and cleared by AddGamePathCount
     /* 0x1C */ int32_t nVelocityOverride; // one-shot; ApplyCombatAndMonStats halts unless -126..126
@@ -950,7 +950,7 @@ struct D2NpcTradeItemStrc {
 #ifndef D2_DEFINED_D2ObjectControlSub0x1110
 #define D2_DEFINED_D2ObjectControlSub0x1110
 D2_PACKED_BEGIN struct __attribute__((packed)) D2ObjectControlSub0x1110 {
-    /* 0x00 */ struct D2RoomStrc * pRoom;
+    /* 0x00 */ struct ROOM * pRoom;
     /* 0x04 */ POINT sCoords;
     /* 0x0C */ struct D2ObjectControlSub0x1110 * pPrev;
 }; D2_PACKED_END
@@ -959,8 +959,8 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2ObjectControlSub0x1110 {
 #define D2_DEFINED_D2ObjectInitFnArg
 struct D2ObjectInitFnArg {
     /* 0x00 */ struct SGAMEDATA * pGame;
-    /* 0x04 */ struct D2UnitStrc * pObject;
-    /* 0x08 */ struct D2RoomStrc * pRoom;
+    /* 0x04 */ struct UNIT * pObject;
+    /* 0x08 */ struct ROOM * pRoom;
     /* 0x0C */ struct D2SeedStrc * pSeed;
     /* 0x10 */ struct D2ObjectsTxt * pObjectTxt;
     /* 0x14 */ int32_t nX; // spawn/placement X coord (used by SpawnMonster/BlockCollisionPath in init fns)
@@ -971,14 +971,14 @@ struct D2ObjectInitFnArg {
 #define D2_DEFINED_D2ObjectModeArg
 struct D2ObjectModeArg {
     /* 0x00 */ struct SGAMEDATA * pGame;
-    /* 0x04 */ struct D2UnitStrc * pVictim;
+    /* 0x04 */ struct UNIT * hObject;
 };
 #endif // D2_DEFINED_D2ObjectModeArg
 #ifndef D2_DEFINED_D2ObjectOperateFnArg
 #define D2_DEFINED_D2ObjectOperateFnArg
 D2_PACKED_BEGIN struct __attribute__((packed)) D2ObjectOperateFnArg {
     /* 0x00 */ D2ObjectModeArg sArg;
-    /* 0x08 */ struct D2UnitStrc * pAttacker;
+    /* 0x08 */ struct UNIT * hPlayer;
     /* 0x0C */ struct D2SeedStrc * pSeed;
     /* 0x10 */ int nObjectClassId;
 }; D2_PACKED_END
@@ -1031,7 +1031,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2ObjectsTxt {
     /* 0x129 */ uint8_t Start[8];
     /* 0x131 */ char OrderFlag[8];
     /* 0x139 */ bool EnvEffect;
-    /* 0x13A */ bool IsDoor;
+    /* 0x13A */ bool UnitIsDoor;
     /* 0x13B */ bool BlocksVis;
     /* 0x13C */ char Orientation;
     /* 0x13D */ bool PreOperate;
@@ -1077,7 +1077,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2ObjectsTxt {
     /* 0x175 */ bool Sync;
     /* 0x176 */ uint8_t field_0x176;
     /* 0x177 */ uint8_t field_0x177;
-    /* 0x178 */ int Parm[8]; // Objects.txt Parm0..Parm7; the bin field table (TXT loader 00640965..) stores Parm0 at +0x178, Parm7 at +0x194; +0x176/+0x177 are padding after Sync
+    /* 0x178 */ int Param[8]; // Objects.txt Parm0..Parm7; the bin field table (TXT loader 00640965..) stores Parm0 at +0x178, Parm7 at +0x194; +0x176/+0x177 are padding after Sync
     /* 0x198 */ char nTgtFX;
     /* 0x199 */ char nTgtFY;
     /* 0x19A */ char nTgtBX;
@@ -1091,10 +1091,10 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2ObjectsTxt {
     /* 0x1A8 */ int Width;
     /* 0x1AC */ int Height;
     /* 0x1B0 */ char Beta;
-    /* 0x1B1 */ uint8_t InitFn;
-    /* 0x1B2 */ uint8_t PopulateFn;
-    /* 0x1B3 */ char OperateFn;
-    /* 0x1B4 */ eD2ObjectClientFn ClientFn;
+    /* 0x1B1 */ uint8_t bInitFunction;
+    /* 0x1B2 */ uint8_t bPopulateFunction;
+    /* 0x1B3 */ char bOperateFunction;
+    /* 0x1B4 */ eD2ObjectClientFn bClientProcessFunction;
     /* 0x1B5 */ bool Overlay;
     /* 0x1B6 */ char BlockMissile;
     /* 0x1B7 */ uint8_t DrawUnder;
@@ -1110,7 +1110,7 @@ static_assert(sizeof(void*) != 4 || sizeof(D2ObjectsTxt) == 0x1C0, "D2ObjectsTxt
 #define D2_DEFINED_D2ObjGroupTxt
 struct D2ObjGroupTxt {
     /* 0x00 */ uint32_t dwId[8];
-    /* 0x20 */ uint8_t nDensity[8];
+    /* 0x20 */ uint8_t bDensity[8];
     /* 0x28 */ uint8_t nProbability[8];
     /* 0x30 */ uint8_t nShrines;
     /* 0x31 */ uint8_t nWells;
@@ -1125,7 +1125,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdSystemMsgStrc {
     /* 0x02 */ uint8_t nColor;
     /* 0x03 */ uint32_t nMessageValue;
     /* 0x07 */ uint8_t nArgTypes;
-    /* 0x08 */ char szName1[16];
+    /* 0x08 */ char bPlayerName[16];
     /* 0x18 */ char szName2[16];
 }; D2_PACKED_END
 #endif // D2_DEFINED_D2SCmdSystemMsgStrc
@@ -1198,8 +1198,8 @@ struct D2PathPosStrc {
 struct D2PathTypeArg {
     /* 0x00 */ D2PathPointStrc tStartCoord; // Search start point (X, Y); CalcPath stores the unit's subtile X | Y << 16 here (0x00649a0a)
     /* 0x04 */ D2PathPointStrc tTargetCoord; // Search target point (X, Y); CalcPath copies nTargetX/nTargetY here as one dword (0x00649a68)
-    /* 0x08 */ struct D2RoomStrc * pRoom; // Source room
-    /* 0x0C */ struct D2RoomStrc * pRoomNext; // Destination room
+    /* 0x08 */ struct ROOM * hRoomStart; // Source room
+    /* 0x0C */ struct ROOM * pRoomNext; // Destination room
     /* 0x10 */ int field_0x10; // Unused 4-byte gap: never read or written by any path consumer (CalcPath builder, ResolveTargetPosition, FindAlternate, CanMonsterPathInArea, A* builders). Likely struct-alignment slack. Left unnamed - no evidence for a name.
     /* 0x14 */ uint8_t nIdaStarVariable; // IDA* depth
     /* 0x15 */ uint8_t _pad15; // Alignment padding after nIdaStarVariable (byte@20); aligns nDistMax@24 to 4-byte boundary. Never read/written by any path consumer.
@@ -1212,7 +1212,7 @@ struct D2PathTypeArg {
     /* 0x24 */ int nUnitSize; // Unit collision size
     /* 0x28 */ eD2CollisionShapeType nCollisionPattern; // Unit interaction width
     /* 0x2C */ int nCollisionMask; // Collision check pattern
-    /* 0x30 */ struct D2DynamicPathStrc * pDynamicPath; // Owner dynamic path
+    /* 0x30 */ struct D2DynamicPathStrc * ptPath; // Owner dynamic path
 };
 #pragma pack(pop)
 #endif // D2_DEFINED_D2PathTypeArg
@@ -1228,7 +1228,7 @@ struct D2PetDataStrc {
 #define D2_DEFINED_D2PetListStrc
 struct D2PetListStrc {
     /* 0x00 */ struct D2PetStrc * pPets;
-    /* 0x04 */ int nPets2;
+    /* 0x04 */ int nCurrent;
     /* 0x08 */ int nMax;
 };
 #endif // D2_DEFINED_D2PetListStrc
@@ -1285,9 +1285,9 @@ union uD2QuestArgStrcUnion {
 #define D2_DEFINED_D2QuestArgStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2QuestArgStrc {
     /* 0x00 */ struct SGAMEDATA * pGame;
-    /* 0x04 */ int nEvent;
-    /* 0x08 */ struct D2UnitStrc * pTarget;
-    /* 0x0C */ struct D2UnitStrc * pPlayer;
+    /* 0x04 */ int eCallback;
+    /* 0x08 */ struct UNIT * pTarget;
+    /* 0x0C */ struct UNIT * pPlayer;
     /* 0x10 */ int field4_0x10;
     /* 0x14 */ uD2QuestArgStrcUnion sQuestArgs;
 }; D2_PACKED_END
@@ -1396,7 +1396,7 @@ struct D2QuestDataA1Q4SubStrc {
     /* 0x59 */ uint8_t field_0x59;
     /* 0x5A */ uint8_t field_0x5A;
     /* 0x5B */ uint8_t field_0x5B;
-    /* 0x5C */ struct D2UnitStrc * pUnit;
+    /* 0x5C */ struct UNIT * pUnit;
     /* 0x60 */ uint8_t bScrollOfInifussFound;
     /* 0x61 */ uint8_t field_0x61;
     /* 0x62 */ uint8_t field_0x62;
@@ -1488,7 +1488,7 @@ struct D2QuestDataA2Q1Strc {
     /* 0x01 */ uint8_t field_0x1;
     /* 0x02 */ uint8_t field_0x2;
     /* 0x03 */ uint8_t field_0x3;
-    /* 0x04 */ struct D2RoomStrc * pRadamentRoom; // struct D2RoomStrc* where Radament was killed
+    /* 0x04 */ struct ROOM * pRadamentRoom; // struct ROOM* where Radament was killed
     /* 0x08 */ uint8_t bSpokeToAtma; // Set when player talked to Atma after killing Radament
     /* 0x09 */ uint8_t bRadamentCompleteNotified;
     /* 0x0A */ bool bEndCallbackScheduled; // Set when OnEndCallback timer is scheduled
@@ -1533,7 +1533,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2QuestDataA2Q3Strc {
     /* 0x07 */ uint8_t field_0x07;
     /* 0x08 */ int32_t nViperAmuletUpdateFlag; // Used with SetupUpdateFlag for viper amulet object
     /* 0x0C */ int32_t nViperAmuletUnitGUID; // GUID of the viper amulet chest object
-    /* 0x10 */ struct D2RoomStrc * pAltarRoom; // room stored by OBJOP_A2Q3_ActivateHoradricStaffAltar, later passed to DrlgRoomGetLevelIdFromRoom
+    /* 0x10 */ struct ROOM * pAltarRoom; // room stored by OBJOP_A2Q3_ActivateHoradricStaffAltar, later passed to DrlgRoomGetLevelIdFromRoom
     /* 0x14 */ D2QuestGUIDStrc sPlayerGUID; // Player GUID tracking for quest completion
     /* 0x98 */ int32_t nAltarLevelId;
     /* 0x9C */ int32_t nViperAmuletDropCount;
@@ -1550,7 +1550,7 @@ struct D2QuestDataA2Q4Strc {
     /* 0x05 */ uint8_t field_0x05;
     /* 0x06 */ uint8_t field_0x06;
     /* 0x07 */ uint8_t field_0x07;
-    /* 0x08 */ struct D2RoomStrc * pPortalSpawnRoom; // struct D2RoomStrc* for portal spawning location
+    /* 0x08 */ struct ROOM * pPortalSpawnRoom; // struct ROOM* for portal spawning location
     /* 0x0C */ uint8_t bJerhynAiActive; // Set when Jerhyn AI sub is active
     /* 0x0D */ uint8_t bShouldSpawnJerhyn; // Flag for Jerhyn spawning logic
     /* 0x0E */ uint8_t bDrognanSummonerHint; // Drognan Summoner-location hint flag: when set, Q12_Callback_00 gives Drognan one of 3 random Summoner-hint gossip lines (8..10) instead of line 7
@@ -1589,7 +1589,7 @@ struct D2QuestDataA2Q5Strc {
     /* 0x01 */ uint8_t bSummonerAiActivated;
     /* 0x02 */ uint8_t field_0x2;
     /* 0x03 */ uint8_t field_0x3;
-    /* 0x04 */ struct D2RoomStrc * pSummonerRoom; // struct D2RoomStrc*
+    /* 0x04 */ struct ROOM * pSummonerRoom; // struct ROOM*
     /* 0x08 */ uint8_t bEndCallbackScheduled;
     /* 0x09 */ uint8_t bCompletionSoundPlayed;
     /* 0x0A */ uint8_t field_0xA;
@@ -1635,13 +1635,13 @@ struct D2QuestDataA2Q6Strc {
     /* 0x3D */ uint8_t bCompletedPlayerJoined; // set in Callback_13 for rejoining players
     /* 0x3E */ uint8_t field_0x3E;
     /* 0x3F */ uint8_t field_0x3F;
-    /* 0x40 */ struct D2UnitStrc * pTyraelSpawnAnchor; // candidate Tyrael spawn anchor unit; set in IsNpcStationary, distance-tested in CheckUnitDistanceToTyrael (off +0x40)
+    /* 0x40 */ struct UNIT * pTyraelSpawnAnchor; // candidate Tyrael spawn anchor unit; set in IsNpcStationary, distance-tested in CheckUnitDistanceToTyrael (off +0x40)
     /* 0x44 */ bool bTyraelSpawnSpotOccupied; // Set to 1 by CheckUnitDistanceToTyrael when a player is within distance 0xC of pTyraelSpawnAnchor; cleared and tested by IsNpcStationary. Only ever accessed as a byte (0059df46/0059df85/0059df93).
     /* 0x45 */ uint8_t field_0x45;
     /* 0x46 */ uint8_t field_0x46;
     /* 0x47 */ uint8_t field_0x47;
     /* 0x48 */ int32_t anFalseTombPortalClassId[6];
-    /* 0x60 */ struct D2RoomStrc * pDurielKillRoom; // struct D2RoomStrc* - room where Duriel was killed
+    /* 0x60 */ struct ROOM * pDurielKillRoom; // struct ROOM* - room where Duriel was killed
     /* 0x64 */ int field_0x64;
 };
 #endif // D2_DEFINED_D2QuestDataA2Q6Strc
@@ -1710,7 +1710,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2QuestDataA3Q2Strc {
     /* 0x02 */ uint8_t field_0x2;
     /* 0x03 */ uint8_t field_0x3;
     /* 0x04 */ int32_t nSewerStairsGUID; // GUID of the Kurast sewer stairs object (InitFuncSewerStairs)
-    /* 0x08 */ int32_t nSewerStairsUpdateMode; // Update flag for the sewer stairs; set to 2 once the lever (OperateFn 45) opens them
+    /* 0x08 */ int32_t nSewerStairsUpdateMode; // Update flag for the sewer stairs; set to 2 once the lever (bOperateFunction 45) opens them
     /* 0x0C */ int32_t nKhalimsEyeCount; // Incremented when player finds eye
     /* 0x10 */ int32_t nKhalimsFlailCount; // Khalim's Flail tracking
     /* 0x14 */ int32_t nKhalimsHeartCount; // Khalim's Heart tracking
@@ -1736,10 +1736,10 @@ struct D2QuestDataA3Q3Strc {
     /* 0x05 */ uint8_t bSpawnTimerStarted;
     /* 0x06 */ uint8_t bAltarCanBeActivated;
     /* 0x07 */ uint8_t bGidbinnBroughtToOrmus;
-    /* 0x08 */ int32_t nGidbinnX; // X of the Gidbinn object (objects.txt InitFn 25, InitFuncGidbinn); QuestUpdate passes it as the X of FindRoomBySubtileCoordinates
-    /* 0x0C */ int32_t nGidbinnY; // Y of the Gidbinn object (InitFn 25); the Y of FindRoomBySubtileCoordinates in QuestUpdate
-    /* 0x10 */ int32_t nAltarX; // X of the Gidbinn altar object (InitFn 39, InitFuncGidbinnAltar); GetSerpentLocation returns it as X
-    /* 0x14 */ int32_t nAltarY; // Y of the Gidbinn altar object (InitFn 39); GetSerpentLocation returns it as Y
+    /* 0x08 */ int32_t nGidbinnX; // X of the Gidbinn object (objects.txt bInitFunction 25, InitFuncGidbinn); QuestUpdate passes it as the X of FindRoomBySubtileCoordinates
+    /* 0x0C */ int32_t nGidbinnY; // Y of the Gidbinn object (bInitFunction 25); the Y of FindRoomBySubtileCoordinates in QuestUpdate
+    /* 0x10 */ int32_t nAltarX; // X of the Gidbinn altar object (bInitFunction 39, InitFuncGidbinnAltar); GetSerpentLocation returns it as X
+    /* 0x14 */ int32_t nAltarY; // Y of the Gidbinn altar object (bInitFunction 39); GetSerpentLocation returns it as Y
     /* 0x18 */ bool bSerpentLocationValid; // Checked in GetSerpentLocation and QuestUpdate (byte at +0x18)
     /* 0x19 */ uint8_t field_0x19;
     /* 0x1A */ uint8_t field_0x1A;
@@ -1862,7 +1862,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2QuestDataA4Q1Strc {
     /* 0x11 */ uint8_t bTalkedToTyrael; // Set on Tyrael msg 0x29E
     /* 0x12 */ uint8_t bTalkedToIzualNpc; // Set on Izual NPC 0x196 msg 0x2A3
     /* 0x13 */ uint8_t field_0x13; // padding
-    /* 0x14 */ struct D2UnitStrc * pIzualUnit; // struct D2UnitStrc* killed Izual unit
+    /* 0x14 */ struct UNIT * pIzualUnit; // struct UNIT* killed Izual unit
     /* 0x18 */ int bCloseToIzual; // byte-accessed: a unit within distance 5 of pIzualUnit
 }; D2_PACKED_END
 #endif // D2_DEFINED_D2QuestDataA4Q1Strc
@@ -1888,11 +1888,11 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2QuestDataA4Q2Strc {
     /* 0x17 */ uint8_t field_0x17; // padding
     /* 0x18 */ int nDiabloKillTick; // GetTickCount at Diablo death / frame counter
     /* 0x1C */ int nPlayerCompletionCount; // Count of players who completed
-    /* 0x20 */ struct D2UnitStrc * pPlayerUnit; // Player unit for game end sequence
+    /* 0x20 */ struct UNIT * pPlayerUnit; // Player unit for game end sequence
     /* 0x24 */ POINT sInfectorCoords; // Infector seal boss spawn coords
     /* 0x2C */ POINT sSeisCoords; // Grand Vizier/Seis seal boss spawn coords
     /* 0x34 */ POINT sVisierCoords; // Lord de Seis/Visier seal boss spawn coords
-    /* 0x3C */ uint8_t * pDiabloRoom; // struct D2RoomStrc* room where Diablo died
+    /* 0x3C */ uint8_t * pDiabloRoom; // struct ROOM* room where Diablo died
     /* 0x40 */ int nLastPortalObjectMode; // unused
     /* 0x44 */ uint8_t bExpansionPortalCheck; // Expansion portal state check
     /* 0x45 */ uint8_t bPortalSpawned; // Act 5 portal spawned
@@ -1926,7 +1926,7 @@ struct D2QuestDataA4Q3Strc {
 #define D2_DEFINED_D2QuestDataA5Q1Strc
 struct D2QuestDataA5Q1Strc {
     /* 0x00 */ struct D2MapAIStrc * pPresetDrlgFile; // Copied preset-object DRLG file (DRLGPRESET_CopyPresetObjects); see OnPresetObjectLoad map AI moved via TransferMapAI
-    /* 0x04 */ struct D2RoomStrc * pShenkRoom; // struct D2RoomStrc* room where Shenk died (read in CheckNearShenk, written via Callback_08)
+    /* 0x04 */ struct ROOM * pShenkRoom; // struct ROOM* room where Shenk died (read in CheckNearShenk, written via Callback_08)
     /* 0x08 */ uint8_t bLarzukTalked; // Talked to Larzuk NPC 0x1FF msg 0x4E6D
     /* 0x09 */ uint8_t field_0x09; // padding
     /* 0x0A */ uint8_t field_0x0A; // padding
@@ -2121,7 +2121,7 @@ typedef void (__fastcall *QUESTCALLBACKFN)(struct D2QuestDataStrc * pQuestData, 
 #ifndef D2_DEFINED_D2QuestDataCallbacksStrc
 #define D2_DEFINED_D2QuestDataCallbacksStrc
 struct D2QuestDataCallbacksStrc {
-    /* 0x00 */ QUESTCALLBACKFN fpQuestStateHandler[15];
+    /* 0x00 */ QUESTCALLBACKFN pCallback[15];
 };
 #endif // D2_DEFINED_D2QuestDataCallbacksStrc
 #ifndef D2_DEFINED_D2QuestSpecificDataUnion
@@ -2186,18 +2186,18 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2QuestDataStrc {
     /* 0x1C */ D2QuestGUIDStrc sQuestGUID;
     /* 0xA0 */ D2QuestDataCallbacksStrc sStateFunctions;
     /* 0xDC */ struct D2NPCMessageTableStrc * pNpcMessages;
-    /* 0xE0 */ eD2Quests nQuestIdReal;
+    /* 0xE0 */ eD2Quests eFilter;
     /* 0xE4 */ eD2Quests nSubQuestId;
-    /* 0xE8 */ bool (__fastcall *fpStatusFilter)(struct D2QuestDataStrc *, struct D2UnitStrc *, struct D2BitBufferStrc *, struct D2BitBufferStrc *, BYTE *);
-    /* 0xEC */ bool (__fastcall *fpActiveFilter)(struct D2QuestDataStrc *, int32_t, struct D2UnitStrc *, struct D2BitBufferStrc *, struct D2UnitStrc *);
-    /* 0xF0 */ bool (__fastcall *fpSequenceFilter)(struct D2QuestDataStrc *);
+    /* 0xE8 */ bool (__fastcall *pStatusFilter)(struct D2QuestDataStrc *, struct UNIT *, struct D2BitBufferStrc *, struct D2BitBufferStrc *, BYTE *);
+    /* 0xEC */ bool (__fastcall *pActiveFilter)(struct D2QuestDataStrc *, int32_t, struct UNIT *, struct D2BitBufferStrc *, struct UNIT *);
+    /* 0xF0 */ bool (__fastcall *pSequence)(struct D2QuestDataStrc *);
     /* 0xF4 */ struct D2QuestDataStrc * pPrev;
 }; D2_PACKED_END
 #endif // D2_DEFINED_D2QuestDataStrc
 #ifndef D2_DEFINED_D2QuestInitDataExtended
 #define D2_DEFINED_D2QuestInitDataExtended
 D2_PACKED_BEGIN struct __attribute__((packed)) D2QuestInitDataExtended {
-    /* 0x00 */ void (__fastcall *fpQuestInit)(struct D2QuestDataStrc *);
+    /* 0x00 */ void (__fastcall *pQuestInit)(struct D2QuestDataStrc *);
     /* 0x04 */ uint8_t nAct; // read as a byte (cmp byte ptr, movzx)
     /* 0x05 */ uint8_t _pad05[3];
     /* 0x08 */ int field2_0x8;
@@ -2221,7 +2221,7 @@ struct D2QuestTimerStrc {
 #define D2_DEFINED_D2RareAffixTableStrc
 struct D2RareAffixTableStrc {
     /* 0x00 */ int nSize; // row count; RareAffixesGetLine bounds-checks against this
-    /* 0x04 */ struct D2RareAffixTxt * pTable; // base of the 0x48-byte row array
+    /* 0x04 */ struct D2RareAffixTxt * ptItemMods; // base of the 0x48-byte row array
     /* 0x08 */ struct D2RareAffixTxt * pSuffixStart; // first suffix row; GetMaxToRoll(0) iterates from here to pPrefixStart
     /* 0x0C */ struct D2RareAffixTxt * pPrefixStart; // first prefix row; GetMaxToRoll(1) iterates from here to the end of the table
 };
@@ -2279,7 +2279,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2ResistTableEntry {
 #define D2_DEFINED_D2SkillCallbackContextStrc
 struct D2SkillCallbackContextStrc {
     /* 0x00 */ struct SGAMEDATA * pGame; // ECX of ApplyAreaEffect / InvokeCallbackNoTarget
-    /* 0x04 */ struct D2UnitStrc * pUnit; // the caster / area owner (EDX of the builder)
+    /* 0x04 */ struct UNIT * pUnit; // the caster / area owner (EDX of the builder)
     /* 0x08 */ int nHitCount; // ApplyAreaEffect: callbacks that returned nonzero so far; 0 in InvokeCallbackNoTarget
     /* 0x0C */ void * pCallbackArg; // the builder's caller-supplied argument (damage block, event data, ...)
 };
@@ -2287,15 +2287,15 @@ struct D2SkillCallbackContextStrc {
 #ifndef D2_DEFINED_D2StateExArgStrc
 #define D2_DEFINED_D2StateExArgStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2StateExArgStrc {
-    /* 0x00 */ struct D2UnitStrc * pUnit;
-    /* 0x04 */ struct D2UnitStrc * pTarget;
+    /* 0x00 */ struct UNIT * pUnit;
+    /* 0x04 */ struct UNIT * pTarget;
     /* 0x08 */ eD2Skills eSkill;
     /* 0x0C */ int32_t nSkillLvl;
     /* 0x10 */ int32_t nDurationInFrames;
     /* 0x14 */ eD2UnitStat eStat;
     /* 0x18 */ int32_t nSkillCalc;
     /* 0x1C */ eD2States eAuraState;
-    /* 0x20 */ void (__fastcall *pFunction)(struct D2UnitStrc *, eD2States, struct D2StatListExStrc *);
+    /* 0x20 */ void (__fastcall *pFunction)(struct UNIT *, eD2States, struct D2StatListExStrc *);
 }; D2_PACKED_END
 #endif // D2_DEFINED_D2StateExArgStrc
 #ifndef D2_DEFINED_D2SUnitEventStrc
@@ -2308,7 +2308,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SUnitEventStrc {
     /* 0x08 */ int32_t nOwnerKey; // integer match key: unit GUID, packed stat id or row id, per registering caller
     /* 0x0C */ eD2Skills eSkill; // callback arg 6: skill id, or packed stat id (layer<<16|stat) for item-stat events
     /* 0x10 */ int32_t nSkillLevel; // callback arg 7
-    /* 0x14 */ BOOL (__fastcall *fpItemEventFunc)(::SGAMEDATA *, uint32_t, struct D2UnitStrc *, struct D2UnitStrc *, struct D2DamageStrc *, eD2Skills, int);
+    /* 0x14 */ BOOL (__fastcall *fpItemEventFunc)(::SGAMEDATA *, uint32_t, struct UNIT *, struct UNIT *, struct D2DamageStrc *, eD2Skills, int);
     /* 0x18 */ struct D2SUnitEventStrc * pPrev; // back link toward the list head (Alloc stores new into old_head+0x18)
     /* 0x1C */ struct D2SUnitEventStrc * pNext; // forward link; every walker follows +0x1c
 }; D2_PACKED_END
@@ -2375,9 +2375,9 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SUnitMsgA3Strc {
     /* 0x04 */ uint16_t nSkillLevel;
     /* 0x06 */ uint8_t field_0x6;
     /* 0x07 */ uint8_t field_0x7;
-    /* 0x08 */ eD2UnitType eUnitType;
+    /* 0x08 */ UNIT_TYPE eUnitType;
     /* 0x0C */ int32_t nUnitGUID;
-    /* 0x10 */ eD2UnitType eTargetType;
+    /* 0x10 */ UNIT_TYPE eTargetType;
     /* 0x14 */ int32_t nTargetGUID;
     /* 0x18 */ uint32_t dwTargetX;
     /* 0x1C */ uint32_t dwTargetY;
@@ -2449,7 +2449,7 @@ static_assert(sizeof(void*) != 4 || sizeof(D2SUnitMsgABStrc) == 0xc, "UnitQueueP
 #ifndef D2_DEFINED_D2SUnitProxyStrc_Line0x85
 #define D2_DEFINED_D2SUnitProxyStrc_Line0x85
 struct D2SUnitProxyStrc_Line0x85 {
-    /* 0x00 */ struct D2UnitStrc * pUnit;
+    /* 0x00 */ struct UNIT * pUnit;
     /* 0x04 */ int nAction; // trade action (sAddTradeQueueEntry p2); ProcessNpcItemQueue counts entries with 4
     /* 0x08 */ uint32_t dwTradeParam; // trade parameter (AddTradeQueueEntry p1; 0 from AddItemToNpcProxy's only caller); ProcessNpcItemQueue tests it nonzero and clears it
     /* 0x0C */ int nEntryType; // 1 = item held for the NPC (AddItemToNpcProxy), 0 = queued trade action (AddTradeQueueEntry)
@@ -2472,16 +2472,16 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2TimerStrc {
     /* 0x01 */ uint8_t field_0x1;
     /* 0x02 */ uint16_t nFlags;
     /* 0x04 */ int nFrame;
-    /* 0x08 */ struct D2UnitStrc * pUnit; // the unit the timer is assigned to
+    /* 0x08 */ struct UNIT * pUnit; // the unit the timer is assigned to
     /* 0x0C */ int nUnitGUID; // the global unique identifier of the unit the list is assigned to
-    /* 0x10 */ eD2UnitType eUnitType; // the unit type of the unit this timer is assigned to
+    /* 0x10 */ UNIT_TYPE eUnitType; // the unit type of the unit this timer is assigned to
     /* 0x14 */ int32_t nEventKey; // passed to the timer callback as arg 4; mostly 0, sometimes an item GUID (was typed fnTimerCallback* as nUnitGid)
     /* 0x18 */ int32_t nEventData; // Second timer argument, passed to the callback as nEventData (asm: Dispatch* PUSH [timer+0x18])
     /* 0x1C */ struct D2TimerStrc * pNextTimerList; // next timer in the type/frame bucket list; also the free-list link inside a pool
     /* 0x20 */ struct D2TimerStrc * pPrevTimerList; // previous timer in the type/frame bucket list (sRemoveAndRecycleTimer, SetEventInternal)
     /* 0x24 */ struct D2TimerStrc * pNextTimerOnUnit; // the next timer assigned to this unit
     /* 0x28 */ struct D2TimerStrc * pPrevTimerOnUnit; // previous timer on the same unit: sAllocTimerToUnit stores the new head into the old head's +0x28
-    /* 0x2C */ BOOL (__fastcall *nfpTimerFunction)(::SGAMEDATA *, struct D2UnitStrc *, eD2TimerTypeDWORD, int32_t, int32_t); // function called when the timer ends
+    /* 0x2C */ BOOL (__fastcall *nfpTimerFunction)(::SGAMEDATA *, struct UNIT *, eD2TimerTypeDWORD, int32_t, int32_t); // function called when the timer ends
 }; D2_PACKED_END
 #endif // D2_DEFINED_D2TimerStrc
 #ifndef D2_DEFINED_D2TimerListStrc
@@ -2503,7 +2503,7 @@ struct D2TradeItemUidPairStrc {
 #ifndef D2_DEFINED_D2TradeRecordStrc
 #define D2_DEFINED_D2TradeRecordStrc
 struct D2TradeRecordStrc {
-    /* 0x00 */ int32_t nSaveSize;
+    /* 0x00 */ int32_t nSaveLen;
     /* 0x04 */ void * pSaveBuffer;
     /* 0x08 */ struct D2TradeItemUidPairStrc * pUidPairList;
     /* 0x0C */ uint32_t nGoldOffered;
@@ -2538,14 +2538,14 @@ struct D2UnitDataPlayerPetsStrc {
 struct D2UnitFindArgStrc {
     /* 0x00 */ int nFlags;
     /* 0x04 */ int nPad04; // Unused padding; zeroed by memset(0x38), never read/written by any consumer (TestUnit, callers).
-    /* 0x08 */ struct D2UnitStrc * pAttacker;
+    /* 0x08 */ struct UNIT * pAttacker;
     /* 0x0C */ int nX;
     /* 0x10 */ int nY;
     /* 0x14 */ int nDistance;
     /* 0x18 */ int nMaxArrayEntries;
     /* 0x1C */ int nIndex;
     /* 0x20 */ POINT * pCoords;
-    /* 0x24 */ int (__fastcall *fpUnitTest)(struct D2UnitStrc *, struct D2UnitFindArgStrc *);
+    /* 0x24 */ int (__fastcall *fpUnitTest)(struct UNIT *, struct D2UnitFindArgStrc *);
     /* 0x28 */ int nReserved28; // Reserved/scratch; zeroed, never read or written by any unit-find consumer.
     /* 0x2C */ int nReserved2c; // Reserved/scratch; zeroed, never read or written by any unit-find consumer.
     /* 0x30 */ int nReserved30; // Reserved/scratch; zeroed, never read or written by any unit-find consumer.
@@ -2555,7 +2555,7 @@ struct D2UnitFindArgStrc {
 #ifndef D2_DEFINED_D2UnitNodeStrc
 #define D2_DEFINED_D2UnitNodeStrc
 struct D2UnitNodeStrc {
-    /* 0x00 */ struct D2UnitStrc * pUnit;
+    /* 0x00 */ struct UNIT * hUnit;
     /* 0x04 */ struct D2NodeUnkownStrc * pUnknown;
     /* 0x08 */ struct D2UnitNodeStrc * pPrev;
     /* 0x0C */ struct D2UnitNodeStrc * pNext;
@@ -2589,7 +2589,7 @@ struct D2UnitQuestDataListStrc {
 #define D2_DEFINED_D2UnknownCreateMonsterStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2UnknownCreateMonsterStrc {
     /* 0x00 */ struct SGAMEDATA * pGame;
-    /* 0x04 */ struct D2RoomStrc * pRoom;
+    /* 0x04 */ struct ROOM * pRoom;
     /* 0x08 */ struct D2RoomCoordListStrc * pCoordList;
     /* 0x0C */ int32_t nClassId;
     /* 0x10 */ eD2MonsterAnimMode eMode;
@@ -2639,11 +2639,11 @@ struct D2WarpChanceStrc {
 namespace D2Game {
 // Sets the global DontNoSafeGameBool flag. When true, suppresses game-save on exit; used to mark games that should not persist (e.g. aborted/error states).
 void __fastcall PlayerSaveEnableSaveFileWriting(BOOL bEnable);
-struct D2UnitStrc * __stdcall QServerFindUnitInFirstActiveGame(eD2UnitType eUnitType, DWORD dwUnitId);
+struct UNIT * __stdcall QServerFindUnitInFirstActiveGame(UNIT_TYPE eUnitType, DWORD dwUnitId);
 } // namespace D2Game
 namespace D2Game::GAME::Event {
 // Public API for scheduling a delayed timer. Calculates absolute frame number (dwGameFrame + nDelay), calls SetEventInternal with NULL fpFunction (use type's default callback). Most heavily used timer entry point (265+ call sites). Used for skill durations, regen ticks, mode transitions, etc.
-void __fastcall SetEvent(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int eTimerType, int nDelay, int32_t nEventKey, int32_t nEventData);
+void __fastcall SetEvent(::SGAMEDATA * pGame, struct UNIT * pUnit, int eTimerType, int nDelay, int32_t nEventKey, int32_t nEventData);
 } // namespace D2Game::GAME::Event
 namespace D2Game::GAME::Server {
 void __stdcall InitServer();
@@ -2691,7 +2691,7 @@ namespace D2Game::PLAYER::Player {
 void __fastcall CommandPlayersX(DWORD count);
 } // namespace D2Game::PLAYER::Player
 namespace D2Game::Quests::QUESTS::A1Q2 {
-void __fastcall ExecuteOnUnitFunc(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+void __fastcall ExecuteOnUnitFunc(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 } // namespace D2Game::Quests::QUESTS::A1Q2
 namespace D2Game::Seed {
 __attribute__((noinline)) inline int32_t __fastcall RollBetweenMinAndMax(struct D2SeedStrc * pSeed, int32_t nMin, uint32_t nMax);
@@ -2699,7 +2699,7 @@ inline int32_t __fastcall RollRange(struct D2SeedStrc * pSeed, int32_t nMin, int
 __attribute__((noinline)) inline int32_t __fastcall RollRangeInclusive(struct D2SeedStrc * pSeed, int32_t nMinValue, int32_t nMaxValue);
 } // namespace D2Game::Seed
 namespace D2Game::SKILLS::SkillEMonst {
-BOOL __fastcall BaalWaveFunc(::SGAMEDATA * pGame, struct D2UnitStrc * pAttacker, struct D2UnitStrc * pUnit, int32_t nSkillLvl, uint32_t nCallbackArg);
+BOOL __fastcall BaalWaveFunc(::SGAMEDATA * pGame, struct UNIT * pAttacker, struct UNIT * pUnit, int32_t nSkillLvl, uint32_t nCallbackArg);
 } // namespace D2Game::SKILLS::SkillEMonst
 
 // Inline functions: the module compiled these into each caller

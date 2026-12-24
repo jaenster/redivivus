@@ -317,7 +317,7 @@ TEST_CASE("d2hell: the archive file wrappers read and seek books.bin") {
     CHECK(D2Hell::D2FileOpenAndReadFile(nullptr, szName, aBuf, sizeof(aBuf)) == 100u);
     CHECK(Storm::_3rdparty::zlib::crc32::crc32(0, aBuf, sizeof(aBuf)) == 0x766b3d3au);
 
-    D2MPQFileStrc * pFile = nullptr;
+    FILEREC * pFile = nullptr;
     REQUIRE(D2Hell::CheckIfFileExists(nullptr, szName, &pFile, 0));
     REQUIRE(pFile != nullptr);
     DWORD dwHigh = 0xdead;

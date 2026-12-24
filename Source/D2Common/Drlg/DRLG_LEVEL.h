@@ -21,9 +21,9 @@ struct D2DrlgLevelDataPresetArea;
 struct D2DrlgLevelDataWildernessLevel;
 struct D2DrlgLevelLinkNodeStrc;
 struct D2DrlgMapStrc;
-struct D2DrlgStrc;
+struct DRLG;
 struct D2LvlMazeTxt;
-struct D2RoomExStrc;
+struct DRLG_ROOM;
 
 // Data types
 #ifndef D2_DEFINED_D2DrlgLevelDataUnion
@@ -55,28 +55,28 @@ struct D2DrlgSpawnPointStrc {
 };
 
 #endif // D2_DEFINED_D2DrlgSpawnPointStrc
-#ifndef D2_DEFINED_D2DrlgLevelStrc
-#define D2_DEFINED_D2DrlgLevelStrc
+#ifndef D2_DEFINED_DRLG_LEVEL
+#define D2_DEFINED_DRLG_LEVEL
 #pragma pack(push, 1)
-struct D2DrlgLevelStrc {
+struct DRLG_LEVEL {
     /* 0x000 */ int eDrlgType;
     /* 0x004 */ uint32_t dwFlags;
     /* 0x008 */ int nRoomExCount;
     /* 0x00C */ uint32_t nActiveCount;
-    /* 0x010 */ struct D2RoomExStrc * pRoomExFirst;
+    /* 0x010 */ struct DRLG_ROOM * ptRoomFirst;
     /* 0x014 */ D2DrlgLevelDataUnion pDrlgLevelData; // Union: struct D2LvlMazeTxt* (maze), struct D2DrlgLevelDataPresetArea* (preset), struct D2DrlgLevelDataWildernessLevel* (wilderness)
     /* 0x018 */ uint32_t nUnknown_018;
     /* 0x01C */ D2DrlgCoordsStrc sCoordinatesAndSize;
     /* 0x02C */ D2DrlgSpawnPointStrc aSpawnPoints[32]; // D2DrlgSpawnPointStrc[32] - 32 spawn points, 12 bytes each = 384 total
-    /* 0x1AC */ struct D2DrlgLevelStrc * pLevelNext;
+    /* 0x1AC */ struct DRLG_LEVEL * pLevelNext;
     /* 0x1B0 */ struct D2DrlgMapStrc * pDrlgMapFirst; // Head of linked list of DrlgMap entries for this level
-    /* 0x1B4 */ struct D2DrlgStrc * pDrlg;
+    /* 0x1B4 */ struct DRLG * ptDrlg;
     /* 0x1B8 */ uint32_t nSpecialPresetCellCount;
-    /* 0x1BC */ void * pAutomapEx;
+    /* 0x1BC */ void * pnJungleDefs;
     /* 0x1C0 */ int nLevelType;
     /* 0x1C4 */ D2SeedStrc sSeed;
     /* 0x1CC */ struct D2DrlgLevelLinkNodeStrc * pLevelLinkNodeFirst; // Head of linked list of level link nodes. Freed in sFreeLevelSubStructs (Drlg.cpp line 0xC5). Node has pNext at +0xC.
-    /* 0x1D0 */ int eD2LevelId;
+    /* 0x1D0 */ int eLevelId;
     /* 0x1D4 */ int dwInactiveFrames;
     /* 0x1D8 */ int nSpawnPointCount;
     /* 0x1DC */ int nLastRoomExCoordsIndex;
@@ -85,4 +85,4 @@ struct D2DrlgLevelStrc {
 };
 #pragma pack(pop)
 
-#endif // D2_DEFINED_D2DrlgLevelStrc
+#endif // D2_DEFINED_DRLG_LEVEL

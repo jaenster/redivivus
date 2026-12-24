@@ -14,7 +14,7 @@ using namespace d2game_quests_a1;
 namespace {
 
 namespace A1Q5 = D2Game::Quests::QUESTS::A1Q5;
-constexpr int kTowerTome = 8;   // objects.txt 8: TowerTome, OperateFn 6, InitFn 4
+constexpr int kTowerTome = 8;   // objects.txt 8: TowerTome, bOperateFunction 6, bInitFunction 4
 constexpr int kChest = 387;     // objects.txt 387: chest
 constexpr int16_t kAkara = 0x94;
 constexpr int16_t kKashya = 0x96;
@@ -55,24 +55,24 @@ TEST_CASE("quests: A1Q5 reading the tower tome starts the quest") {
     ScopedUnit tTome(tPlayer, kTowerTome);
     REQUIRE(tTome.Get() != nullptr);
     // InitFuncTowerTome (on spawn): a live quest leaves the tome neutral; a closed one: mode 3.
-    CHECK(tTome.Get()->eAnimMode.eObjectMode == 0);
+    CHECK(tTome.Get()->eAnimMode.eObjectMode == OBJECT_MODE_NEUTRAL);
     pQuest->bIsNotIntroduction = 0;
     D2ObjectInitFnArg tInit = InitArg(tPlayer.pGame, tTome.Get());
     A1Q5::InitFuncTowerTome(&tInit);
-    CHECK(tTome.Get()->eAnimMode.eObjectMode == 3);
+    CHECK(tTome.Get()->eAnimMode.eObjectMode == OBJECT_MODE_SPECIAL0);
     // Unknown1 does the same for a closed quest, nothing for a live one.
-    D2Common::Units::ChangeAnimMode(tTome.Get(), 0);
+    D2Common::Units::ChangeAnimMode(tTome.Get(), OBJECT_MODE_NEUTRAL);
     A1Q5::Unknown1(pQuest, &tInit);
-    CHECK(tTome.Get()->eAnimMode.eObjectMode == 3);
+    CHECK(tTome.Get()->eAnimMode.eObjectMode == OBJECT_MODE_SPECIAL0);
     pQuest->bIsNotIntroduction = 1;
-    D2Common::Units::ChangeAnimMode(tTome.Get(), 0);
+    D2Common::Units::ChangeAnimMode(tTome.Get(), OBJECT_MODE_NEUTRAL);
     A1Q5::Unknown1(pQuest, &tInit);
-    CHECK(tTome.Get()->eAnimMode.eObjectMode == 0);
+    CHECK(tTome.Get()->eAnimMode.eObjectMode == OBJECT_MODE_NEUTRAL);
 
     // OperateFuncReadTowerTome: a neutral tome opens (mode 1); state 0 -> 2; prev 0 -> the tome read.
     D2ObjectOperateFnArg tOp = OperateArg(tPlayer.pGame, tTome.Get(), tPlayer.pUnit);
     CHECK(A1Q5::OperateFuncReadTowerTome(&tOp) == 0);
-    CHECK(tTome.Get()->eAnimMode.eObjectMode == 1);
+    CHECK(tTome.Get()->eAnimMode.eObjectMode == OBJECT_MODE_OPERATING);
     CHECK(pQuest->nStateFlag == 2);
     CHECK(pBlock->bTalkedToNPC == 1);
     // Past state 1 it does not move the state again.
@@ -342,9 +342,9 @@ TEST_CASE("quests: A1Q5 the Countess kill credits the players in the cellar") {
     CHECK(pQuest->nStateFlag == 5);
     CHECK(pBlock->bQuestCompleted);
     CHECK(pBlock->bRewardDistributed);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[2] == nullptr);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[8] == nullptr);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[10] == A1Q5::PlayerLeavesGameCallback);
+    CHECK(pQuest->sStateFunctions.pCallback[2] == nullptr);
+    CHECK(pQuest->sStateFunctions.pCallback[8] == nullptr);
+    CHECK(pQuest->sStateFunctions.pCallback[10] == A1Q5::PlayerLeavesGameCallback);
     CHECK(pQuest->bIsActive == 1);
     CHECK(Has(pRecord, QUEST_ForgottenTower, QUESTSTATE_Completed));
     CHECK(Has(pRecord, QUEST_ForgottenTower, QUESTSTATE_JustCompleted));

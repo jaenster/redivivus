@@ -22,8 +22,8 @@ using D2GamePlayersTest::TestPlayer;
 struct SpyCall {
     D2QuestDataStrc * pQuest;
     int nEvent;
-    D2UnitStrc * pTarget;
-    D2UnitStrc * pPlayer;
+    UNIT * pTarget;
+    UNIT * pPlayer;
     int32_t nLevelOld;
     int32_t nLevelNew;
 };
@@ -36,7 +36,7 @@ inline std::vector<SpyCall> & SpyCalls() {
 inline void __fastcall SpyHandler(D2QuestDataStrc * pQuest, D2QuestArgStrc * pArg) {
     SpyCall t;
     t.pQuest = pQuest;
-    t.nEvent = pArg->nEvent;
+    t.nEvent = pArg->eCallback;
     t.pTarget = pArg->pTarget;
     t.pPlayer = pArg->pPlayer;
     t.nLevelOld = pArg->sQuestArgs.sLevelChange.nOldLevel;
@@ -57,7 +57,7 @@ inline int SpyCount(D2QuestDataStrc * pQuest, int nEvent) {
 // case installs afterwards. QuestScope puts the handlers back.
 inline void UnhookAll(::SGAMEDATA * pGame, int nEvent) {
     for (D2QuestDataStrc * p = pGame->pQuestControl->pQuestData; p; p = p->pPrev) {
-        p->sStateFunctions.fpQuestStateHandler[nEvent] = nullptr;
+        p->sStateFunctions.pCallback[nEvent] = nullptr;
     }
 }
 
@@ -90,8 +90,8 @@ inline bool HasChat(const std::vector<uint8_t> & aStream, const char * szText) {
 }
 
 // A monster of MonStats row nClass spawned beside the player the way quests spawn theirs.
-inline D2UnitStrc * MonsterNear(TestPlayer & tPlayer, uint32_t nClass, int nDx = 3, int nDy = 3) {
-    D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(tPlayer.pUnit);
+inline UNIT * MonsterNear(TestPlayer & tPlayer, uint32_t nClass, int nDx = 3, int nDy = 3) {
+    ROOM * pRoom = D2Common::Units::UnitGetRoom(tPlayer.pUnit);
     if (!pRoom) {
         return nullptr;
     }
@@ -101,8 +101,8 @@ inline D2UnitStrc * MonsterNear(TestPlayer & tPlayer, uint32_t nClass, int nDx =
 
 // An object of objects.txt row nClass spawned beside the player (SpawnUnitByType, as the room
 // presets spawn theirs); null when the spot refused it.
-inline D2UnitStrc * ObjectNear(TestPlayer & tPlayer, int nClass, int nDx = 4, int nDy = 4) {
-    D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(tPlayer.pUnit);
+inline UNIT * ObjectNear(TestPlayer & tPlayer, int nClass, int nDx = 4, int nDy = 4) {
+    ROOM * pRoom = D2Common::Units::UnitGetRoom(tPlayer.pUnit);
     if (!pRoom) {
         return nullptr;
     }
@@ -111,7 +111,7 @@ inline D2UnitStrc * ObjectNear(TestPlayer & tPlayer, int nClass, int nDx = 4, in
 }
 
 // True when the unit's quest event list holds pQuest.
-inline bool OnEventList(D2UnitStrc * pUnit, D2QuestDataStrc * pQuest) {
+inline bool OnEventList(UNIT * pUnit, D2QuestDataStrc * pQuest) {
     for (D2UnitQuestDataListStrc * p = pUnit->uSideData.pServerSide.pQuestEventList; p; p = p->pNext) {
         if (p->pQuestData == pQuest) {
             return true;
@@ -120,7 +120,7 @@ inline bool OnEventList(D2UnitStrc * pUnit, D2QuestDataStrc * pQuest) {
     return false;
 }
 
-inline int EventListLength(D2UnitStrc * pUnit) {
+inline int EventListLength(UNIT * pUnit) {
     int n = 0;
     for (D2UnitQuestDataListStrc * p = pUnit->uSideData.pServerSide.pQuestEventList; p; p = p->pNext) {
         n++;

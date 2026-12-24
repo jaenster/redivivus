@@ -123,8 +123,8 @@ int SpecialParam(int nParam, int nMissile, int nLevel) {
 
 // A skeleton (monstats row 0) and a fallen (row 19) six tiles east to aim at.
 struct Range {
-    D2UnitStrc * pShooter;
-    D2UnitStrc * pTarget;
+    UNIT * pShooter;
+    UNIT * pTarget;
 };
 
 Range MakeRange() {
@@ -134,7 +134,7 @@ Range MakeRange() {
     return t;
 }
 
-D2UnitStrc * FireAt(const Range & t, int nMissile, int nLevel) {
+UNIT * FireAt(const Range & t, int nMissile, int nLevel) {
     return D2cFire(t.pShooter, nMissile, nLevel, D2cX(t.pTarget), D2cY(t.pTarget));
 }
 
@@ -146,11 +146,11 @@ TEST_CASE("d2common: missile level, skill, frames and flags round trip and clamp
     Range t = MakeRange();
     REQUIRE(t.pShooter != nullptr);
     REQUIRE(t.pTarget != nullptr);
-    D2UnitStrc * pMissile = FireAt(t, kArrow, 3);
+    UNIT * pMissile = FireAt(t, kArrow, 3);
     REQUIRE(pMissile != nullptr);
-    REQUIRE(pMissile->pUnitData.pUnitDataMissile != nullptr);
+    REQUIRE(pMissile->uTypeData.pUnitDataMissile != nullptr);
     D2UnitDataMissileStrc tSaved;
-    memcpy(&tSaved, pMissile->pUnitData.pUnitDataMissile, sizeof(tSaved));
+    memcpy(&tSaved, pMissile->uTypeData.pUnitDataMissile, sizeof(tSaved));
 
     CHECK(Mi::GetClassId(pMissile) == kArrow);
     CHECK(Mi::GetLevel(pMissile) == 3);
@@ -218,25 +218,25 @@ TEST_CASE("d2common: missile level, skill, frames and flags round trip and clamp
     CHECK(Mi::GetStream(pMissile) == &tStream);
 
     // Allocating again keeps the data the missile has.
-    D2UnitDataMissileStrc * pData = pMissile->pUnitData.pUnitDataMissile;
+    D2UnitDataMissileStrc * pData = pMissile->uTypeData.pUnitDataMissile;
     Mi::AllocMissileData(pMissile);
-    CHECK(pMissile->pUnitData.pUnitDataMissile == pData);
+    CHECK(pMissile->uTypeData.pUnitDataMissile == pData);
 
-    memcpy(pMissile->pUnitData.pUnitDataMissile, &tSaved, sizeof(tSaved));
+    memcpy(pMissile->uTypeData.pUnitDataMissile, &tSaved, sizeof(tSaved));
     CHECK(Mi::GetLevel(pMissile) == 3);
 }
 
 TEST_CASE("d2common: missile getters answer defaults for other units and null") {
     D2C_REQUIRE_WORLD();
     D2cScope tScope;
-    D2UnitStrc * pMonster = D2cSpawnMonster(19, 0, 0);
+    UNIT * pMonster = D2cSpawnMonster(19, 0, 0);
     REQUIRE(pMonster != nullptr);
-    void * pMonsterData = pMonster->pUnitData.pUnitDataMonster;
+    void * pMonsterData = pMonster->uTypeData.pUnitDataMonster;
     const int16_t nAnimSpeed = pMonster->nAnimSpeed;
-    for (D2UnitStrc * p : {pMonster, (D2UnitStrc *)nullptr}) {
+    for (UNIT * p : {pMonster, (UNIT *)nullptr}) {
         CHECK(Mi::GetFlags(p) == 0);
         CHECK(Mi::GetLevel(p) == 0);
-        CHECK(Mi::GetSkillId(p) == SKILL_Attack);
+        CHECK(Mi::GetSkillId(p) == SKILL_ATTACK);
         CHECK(Mi::GetTotalFrames(p) == 0);
         CHECK(Mi::GetCurrentFrame(p) == 0);
         CHECK(Mi::GetRemainingFrames(p) == 0);
@@ -273,14 +273,14 @@ TEST_CASE("d2common: missile getters answer defaults for other units and null") 
         Mi::AllocMissileData(p);
         Mi::FreeMissileData(p);
     }
-    CHECK(pMonster->pUnitData.pUnitDataMonster == pMonsterData);
+    CHECK(pMonster->uTypeData.pUnitDataMonster == pMonsterData);
     CHECK(pMonster->nAnimSpeed == nAnimSpeed);
 
     // A missile without its data: getters default, setters do nothing, damage is at level 0.
-    D2UnitStrc * pArrow = D2cFire(pMonster, kArrow, 4, D2cX(pMonster) + 6, D2cY(pMonster));
+    UNIT * pArrow = D2cFire(pMonster, kArrow, 4, D2cX(pMonster) + 6, D2cY(pMonster));
     REQUIRE(pArrow != nullptr);
-    D2UnitDataMissileStrc * pData = pArrow->pUnitData.pUnitDataMissile;
-    pArrow->pUnitData.pUnitDataMissile = nullptr;
+    D2UnitDataMissileStrc * pData = pArrow->uTypeData.pUnitDataMissile;
+    pArrow->uTypeData.pUnitDataMissile = nullptr;
     Mi::SetTotalFrames(pArrow, 5);
     Mi::SetCurrentFrame(pArrow, 5);
     Mi::SetActivateFrame(pArrow, 5);
@@ -303,8 +303,8 @@ TEST_CASE("d2common: missile getters answer defaults for other units and null") 
     memset(&tData, 0, sizeof(tData));
     tData.nFlags = 5;
     Mi::SetDamageStats(nullptr, pArrow, &tData, 2);
-    CHECK(D2cStat(pArrow, UNITSTAT_level) == 2);
-    pArrow->pUnitData.pUnitDataMissile = pData;
+    CHECK(D2cStat(pArrow, STATS_LEVEL) == 2);
+    pArrow->uTypeData.pUnitDataMissile = pData;
     CHECK(Mi::GetLevel(pArrow) == 4);
 }
 
@@ -313,10 +313,10 @@ TEST_CASE("d2common: a missile's owner and homing target are stored by type and 
     D2cScope tScope;
     Range t = MakeRange();
     REQUIRE(t.pTarget != nullptr);
-    D2UnitStrc * pMissile = FireAt(t, kArrow, 1);
+    UNIT * pMissile = FireAt(t, kArrow, 1);
     REQUIRE(pMissile != nullptr);
     D2UnitDataMissileStrc tSaved;
-    memcpy(&tSaved, pMissile->pUnitData.pUnitDataMissile, sizeof(tSaved));
+    memcpy(&tSaved, pMissile->uTypeData.pUnitDataMissile, sizeof(tSaved));
 
     // missiles.txt arrow has flag bit 0 set: its owner is kept.
     REQUIRE((Txt(kArrow)->aFlagBytes[0] & 1) != 0);
@@ -327,7 +327,7 @@ TEST_CASE("d2common: a missile's owner and homing target are stored by type and 
     CHECK(Mi::CheckUnitIfOwner(pMissile, t.pTarget) == 1);
     CHECK(Mi::CheckUnitIfOwner(pMissile, t.pShooter) == 0);
     Mi::SetOwner(pMissile, nullptr);
-    const int32_t nOwnerGuid = pMissile->pUnitData.pUnitDataMissile->nOwnerGUID;
+    const int32_t nOwnerGuid = pMissile->uTypeData.pUnitDataMissile->nOwnerGUID;
     CHECK(nOwnerGuid == -1);
     CHECK(Mi::CheckUnitIfOwner(pMissile, t.pTarget) == 0);
     Mi::SetOwner(pMissile, t.pShooter);
@@ -349,13 +349,13 @@ TEST_CASE("d2common: a missile's owner and homing target are stored by type and 
     Mi::SetHomeType(pMissile, t.pTarget);
     Mi::GetHomeType(pMissile, &nType, &nGuid);
     CHECK(nType == UNIT_MONSTER);
-    CHECK((uint32_t)nGuid == t.pTarget->nUnitGUID);
+    CHECK((uint32_t)nGuid == t.pTarget->dwId);
     Mi::SetHomeType(pMissile, nullptr);
     Mi::GetHomeType(pMissile, &nType, &nGuid);
     CHECK(nType == UNIT_PLAYER);
     CHECK(nGuid == -1);
 
-    memcpy(pMissile->pUnitData.pUnitDataMissile, &tSaved, sizeof(tSaved));
+    memcpy(pMissile->uTypeData.pUnitDataMissile, &tSaved, sizeof(tSaved));
 }
 
 TEST_CASE("d2common: a missile's size and hit class come from missiles.txt") {
@@ -363,8 +363,8 @@ TEST_CASE("d2common: a missile's size and hit class come from missiles.txt") {
     D2cScope tScope;
     Range t = MakeRange();
     REQUIRE(t.pTarget != nullptr);
-    D2UnitStrc * pArrow = FireAt(t, kArrow, 1);
-    D2UnitStrc * pSparks = FireAt(t, kPoisonSparks, 1);
+    UNIT * pArrow = FireAt(t, kArrow, 1);
+    UNIT * pSparks = FireAt(t, kPoisonSparks, 1);
     REQUIRE(pArrow != nullptr);
     REQUIRE(pSparks != nullptr);
     // missiles.txt: arrow Size 1, HitClass 10; poisonsparks (39) Size 2, HitClass 6.
@@ -426,7 +426,7 @@ TEST_CASE("d2common: missile damage takes the row and level from the missile uni
     D2cScope tScope;
     Range t = MakeRange();
     REQUIRE(t.pTarget != nullptr);
-    D2UnitStrc * pFireball = FireAt(t, kShamanFireball, 9);
+    UNIT * pFireball = FireAt(t, kShamanFireball, 9);
     REQUIRE(pFireball != nullptr);
     REQUIRE(Mi::GetLevel(pFireball) == 9);
     // A negative row and a level <= 0 mean "the missile's own".
@@ -524,7 +524,7 @@ TEST_CASE("d2common: SetDamageStats writes the damage profile onto the missile's
     D2cScope tScope;
     Range t = MakeRange();
     REQUIRE(t.pTarget != nullptr);
-    D2UnitStrc * pMissile = FireAt(t, kArrow, 1);
+    UNIT * pMissile = FireAt(t, kArrow, 1);
     REQUIRE(pMissile != nullptr);
     const int32_t nFlags = Mi::GetFlags(pMissile);
     D2MissileDamageDataStrc tData;
@@ -543,25 +543,25 @@ TEST_CASE("d2common: SetDamageStats writes the damage profile onto the missile's
     Mi::SetFlags(pMissile, 0);
     Mi::SetDamageStats(t.pShooter, pMissile, &tData, 6);
     CHECK(Mi::GetFlags(pMissile) == 3);
-    CHECK(D2cStat(pMissile, UNITSTAT_level) == 6);
-    CHECK(D2cStat(pMissile, UNITSTAT_mindamage) == 11);
-    CHECK(D2cStat(pMissile, UNITSTAT_maxdamage) == 22);
-    CHECK(D2cStat(pMissile, UNITSTAT_firemindam) == 3);
-    CHECK(D2cStat(pMissile, UNITSTAT_firemaxdam) == 4);
-    CHECK(D2cStat(pMissile, UNITSTAT_coldlength) == 25);
-    CHECK(D2cStat(pMissile, UNITSTAT_poison_count) == 2);
-    CHECK(D2cStat(pMissile, UNITSTAT_stamdrainmaxdam) == 9);
+    CHECK(D2cStat(pMissile, STATS_LEVEL) == 6);
+    CHECK(D2cStat(pMissile, STATS_MINDAMAGE) == 11);
+    CHECK(D2cStat(pMissile, STATS_MAXDAMAGE) == 22);
+    CHECK(D2cStat(pMissile, STATS_FIREMINDAM) == 3);
+    CHECK(D2cStat(pMissile, STATS_FIREMAXDAM) == 4);
+    CHECK(D2cStat(pMissile, STATS_COLDLENGTH) == 25);
+    CHECK(D2cStat(pMissile, STATS_POISON_COUNT) == 2);
+    CHECK(D2cStat(pMissile, STATS_STAMDRAINMAXDAM) == 9);
     // firelength is written twice: the fire length, then the burn length wins.
-    CHECK(D2cStat(pMissile, UNITSTAT_firelength) == 30);
-    CHECK(D2cStat(pMissile, UNITSTAT_damagepercent) == 40);
-    CHECK(D2cStat(pMissile, UNITSTAT_skill_bypass_undead) == 1);
-    CHECK(D2cStat(pMissile, UNITSTAT_skill_bypass_demons) == 1);
-    CHECK(D2cStat(pMissile, UNITSTAT_skill_bypass_beasts) == 1);
-    CHECK(D2cStat(pMissile, UNITSTAT_item_deadlystrike) == 1);
+    CHECK(D2cStat(pMissile, STATS_FIRELENGTH) == 30);
+    CHECK(D2cStat(pMissile, STATS_DAMAGEPERCENT) == 40);
+    CHECK(D2cStat(pMissile, STATS_SKILL_BYPASS_UNDEAD) == 1);
+    CHECK(D2cStat(pMissile, STATS_SKILL_BYPASS_DEMONS) == 1);
+    CHECK(D2cStat(pMissile, STATS_SKILL_BYPASS_BEASTS) == 1);
+    CHECK(D2cStat(pMissile, STATS_ITEM_DEADLYSTRIKE) == 1);
     // Not a missile: nothing is written.
-    const int32_t nLevel = D2cStat(t.pShooter, UNITSTAT_level);
+    const int32_t nLevel = D2cStat(t.pShooter, STATS_LEVEL);
     Mi::SetDamageStats(nullptr, t.pShooter, &tData, nLevel + 5);
-    CHECK(D2cStat(t.pShooter, UNITSTAT_level) == nLevel);
+    CHECK(D2cStat(t.pShooter, STATS_LEVEL) == nLevel);
     Mi::SetFlags(pMissile, nFlags);
 }
 
@@ -570,7 +570,7 @@ TEST_CASE("d2common: EvaluateMissileFormula adds the owner's mastery to ApplyMas
     D2cScope tScope;
     Range t = MakeRange();
     REQUIRE(t.pTarget != nullptr);
-    D2UnitStrc * pMissile = FireAt(t, kGroundFireMastery, 1);
+    UNIT * pMissile = FireAt(t, kGroundFireMastery, 1);
     REQUIRE(pMissile != nullptr);
     D2MissilesTxt * p = Txt(kGroundFireMastery);
     // missiles.txt groundfiremedium (681): ApplyMastery, no skill, EType fire, EMin 10, EMax 14, HitShift 3.
@@ -586,16 +586,16 @@ TEST_CASE("d2common: EvaluateMissileFormula adds the owner's mastery to ApplyMas
     CHECK(tData.nFireLength == ElemLength(kGroundFireMastery, 1));
 
     // With 50% fire mastery the elemental damage gains half: 80 + 40, 112 + 56.
-    SE::SetUnitStat(t.pShooter, UNITSTAT_passive_fire_mastery, 50, 0);
+    SE::SetUnitStat(t.pShooter, STATS_PASSIVE_FIRE_MASTERY, 50, 0);
     Mi::EvaluateMissileFormula(&tData, t.pShooter, nullptr, pMissile, 1);
     CHECK(tData.nFireMinDamage == 120);
     CHECK(tData.nFireMaxDamage == 168);
     // Mastery of another element does nothing for fire.
-    SE::SetUnitStat(t.pShooter, UNITSTAT_passive_fire_mastery, 0, 0);
-    SE::SetUnitStat(t.pShooter, UNITSTAT_passive_cold_mastery, 50, 0);
+    SE::SetUnitStat(t.pShooter, STATS_PASSIVE_FIRE_MASTERY, 0, 0);
+    SE::SetUnitStat(t.pShooter, STATS_PASSIVE_COLD_MASTERY, 50, 0);
     Mi::EvaluateMissileFormula(&tData, t.pShooter, nullptr, pMissile, 1);
     CHECK(tData.nFireMinDamage == 80);
-    SE::SetUnitStat(t.pShooter, UNITSTAT_passive_cold_mastery, 0, 0);
+    SE::SetUnitStat(t.pShooter, STATS_PASSIVE_COLD_MASTERY, 0, 0);
 
     // The same row read as each other element takes that element's mastery (the row's EType is put
     // back after): lightning 2, cold 4 and freeze 12 (cold mastery), poison 5.
@@ -604,8 +604,8 @@ TEST_CASE("d2common: EvaluateMissileFormula adds the owner's mastery to ApplyMas
         int nType;
         eD2UnitStat eMastery;
     };
-    const ElementCase aCases[4] = {{2, UNITSTAT_passive_ltng_mastery}, {4, UNITSTAT_passive_cold_mastery},
-                                   {12, UNITSTAT_passive_cold_mastery}, {5, UNITSTAT_passive_pois_mastery}};
+    const ElementCase aCases[4] = {{2, STATS_PASSIVE_LTNG_MASTERY}, {4, STATS_PASSIVE_COLD_MASTERY},
+                                   {12, STATS_PASSIVE_COLD_MASTERY}, {5, STATS_PASSIVE_POIS_MASTERY}};
     for (const ElementCase & c : aCases) {
         CAPTURE(c.nType);
         p->EType = (char)c.nType;
@@ -647,45 +647,45 @@ TEST_CASE("d2common: EvaluateMissileFormula gives a SrcDamage missile its monste
     // A skeleton, and a rogue hireling (monstats 271, merc type 1) whose dexterity is its damage percent.
     for (int nClass : {0, 271}) {
         CAPTURE(nClass);
-        D2UnitStrc * pOwner = D2cSpawnMonster(nClass, 0, 0);
+        UNIT * pOwner = D2cSpawnMonster(nClass, 0, 0);
         REQUIRE(pOwner != nullptr);
-        D2UnitStrc * pArrow = D2cFire(pOwner, kArrow, 1, D2cX(pOwner) + 6, D2cY(pOwner));
+        UNIT * pArrow = D2cFire(pOwner, kArrow, 1, D2cX(pOwner) + 6, D2cY(pOwner));
         REQUIRE(pArrow != nullptr);
         D2MissileDamageDataStrc tData;
         Mi::EvaluateMissileFormula(&tData, pOwner, nullptr, pArrow, 1);
         CHECK((tData.nFlags & 1) != 0);
         CHECK((tData.nFlags & 2) == 0);
-        CHECK(tData.nMinDamage == D2cStat(pOwner, UNITSTAT_mindamage) << 8);
-        CHECK(tData.nMaxDamage == D2cStat(pOwner, UNITSTAT_maxdamage) << 8);
-        int nPercent = D2cStat(pOwner, UNITSTAT_damagepercent) + D2cStat(pArrow, UNITSTAT_damagepercent);
-        nPercent += std::max(D2cStat(pOwner, UNITSTAT_item_mindamage_percent), D2cStat(pOwner, UNITSTAT_item_maxdamage_percent));
+        CHECK(tData.nMinDamage == D2cStat(pOwner, STATS_MINDAMAGE) << 8);
+        CHECK(tData.nMaxDamage == D2cStat(pOwner, STATS_MAXDAMAGE) << 8);
+        int nPercent = D2cStat(pOwner, STATS_DAMAGEPERCENT) + D2cStat(pArrow, STATS_DAMAGEPERCENT);
+        nPercent += std::max(D2cStat(pOwner, STATS_ITEM_MINDAMAGE_PERCENT), D2cStat(pOwner, STATS_ITEM_MAXDAMAGE_PERCENT));
         if (nClass == 271) {
-            nPercent += D2cStat(pOwner, UNITSTAT_dexterity);
+            nPercent += D2cStat(pOwner, STATS_DEXTERITY);
         }
         CHECK(tData.nDamagePercent == std::max(-90, nPercent));
         // 100% critical strike, or 100% deadly strike, marks the hit (flag 2).
-        SE::SetUnitStat(pOwner, UNITSTAT_passive_critical_strike, 100, 0);
+        SE::SetUnitStat(pOwner, STATS_PASSIVE_CRITICAL_STRIKE, 100, 0);
         Mi::EvaluateMissileFormula(&tData, pOwner, nullptr, pArrow, 1);
         CHECK((tData.nFlags & 2) != 0);
-        SE::SetUnitStat(pOwner, UNITSTAT_passive_critical_strike, 0, 0);
-        SE::SetUnitStat(pOwner, UNITSTAT_item_deadlystrike, 100, 0);
+        SE::SetUnitStat(pOwner, STATS_PASSIVE_CRITICAL_STRIKE, 0, 0);
+        SE::SetUnitStat(pOwner, STATS_ITEM_DEADLYSTRIKE, 100, 0);
         Mi::EvaluateMissileFormula(&tData, pOwner, nullptr, pArrow, 1);
         CHECK((tData.nFlags & 2) != 0);
-        SE::SetUnitStat(pOwner, UNITSTAT_item_deadlystrike, 0, 0);
+        SE::SetUnitStat(pOwner, STATS_ITEM_DEADLYSTRIKE, 0, 0);
         // The owner's bypass stats become the 0x100, 0x200, 0x400 flags.
-        SE::SetUnitStat(pOwner, UNITSTAT_skill_bypass_undead, 1, 0);
-        SE::SetUnitStat(pOwner, UNITSTAT_skill_bypass_demons, 1, 0);
-        SE::SetUnitStat(pOwner, UNITSTAT_skill_bypass_beasts, 1, 0);
+        SE::SetUnitStat(pOwner, STATS_SKILL_BYPASS_UNDEAD, 1, 0);
+        SE::SetUnitStat(pOwner, STATS_SKILL_BYPASS_DEMONS, 1, 0);
+        SE::SetUnitStat(pOwner, STATS_SKILL_BYPASS_BEASTS, 1, 0);
         Mi::EvaluateMissileFormula(&tData, pOwner, nullptr, pArrow, 1);
         CHECK((tData.nFlags & 0x700) == 0x700);
-        SE::SetUnitStat(pOwner, UNITSTAT_skill_bypass_undead, 0, 0);
-        SE::SetUnitStat(pOwner, UNITSTAT_skill_bypass_demons, 0, 0);
-        SE::SetUnitStat(pOwner, UNITSTAT_skill_bypass_beasts, 0, 0);
+        SE::SetUnitStat(pOwner, STATS_SKILL_BYPASS_UNDEAD, 0, 0);
+        SE::SetUnitStat(pOwner, STATS_SKILL_BYPASS_DEMONS, 0, 0);
+        SE::SetUnitStat(pOwner, STATS_SKILL_BYPASS_BEASTS, 0, 0);
         // A damage percent below -90 is held at -90.
-        const int32_t nSaved = SE::GetUnitStat(pOwner, UNITSTAT_damagepercent, 0);
-        SE::SetUnitStat(pOwner, UNITSTAT_damagepercent, -500, 0);
+        const int32_t nSaved = SE::GetUnitStat(pOwner, STATS_DAMAGEPERCENT, 0);
+        SE::SetUnitStat(pOwner, STATS_DAMAGEPERCENT, -500, 0);
         Mi::EvaluateMissileFormula(&tData, pOwner, nullptr, pArrow, 1);
         CHECK(tData.nDamagePercent == -90);
-        SE::SetUnitStat(pOwner, UNITSTAT_damagepercent, nSaved, 0);
+        SE::SetUnitStat(pOwner, STATS_DAMAGEPERCENT, nSaved, 0);
     }
 }

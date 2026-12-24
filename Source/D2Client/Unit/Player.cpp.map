@@ -22,9 +22,9 @@
         "MoveUnitToPoint"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2PlayerAnimMode",
-        "eD2UnitType"
+        "UNIT_TYPE"
       ],
       "dh": "409ac26c",
       "paramStorage": [
@@ -68,7 +68,7 @@
       "usedTypes": [
         "D2SkillStrc",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "eD2UnitStat",
         "int32_t",
@@ -138,10 +138,10 @@
       "usedTypes": [
         "D2InventoryStrc",
         "D2LightMapStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SeedStrc",
         "D2SkillListStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "7b8ecdfe",
@@ -192,7 +192,7 @@
       ],
       "usedTypes": [
         "D2LightMapStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "b43f59b4",
       "paramStorage": [
@@ -221,9 +221,9 @@
         "UpdatePops"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2UnitStrc",
-        "eD2UnitType",
+        "ROOM",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -261,8 +261,8 @@
         "CheckWorldstoneShake"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "eD2LevelId",
         "uint32_t"
       ],
@@ -296,12 +296,12 @@
         "TeleportUnitToPosition"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "POINT",
         "eCollisionFlags",
         "eD2PlayerAnimMode",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "496bdbb8",
@@ -347,7 +347,7 @@
         "SetUnitStat"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "fe000619",
       "paramStorage": [
@@ -375,7 +375,7 @@
         "PlayPlayerSound"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "97cf08f9",
@@ -385,7 +385,7 @@
           "Stack[0x4]:4"
         ],
         [
-          "nSoundIndex",
+          "eStatus",
           "EAX:4"
         ]
       ]
@@ -412,7 +412,7 @@
         "D2SkillStrc",
         "D2SkillStrc *",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -451,7 +451,7 @@
       "usedTypes": [
         "D2ServerMessageHandleStrc",
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "uint32_t"
       ],
@@ -490,7 +490,7 @@
       ],
       "usedTypes": [
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -564,9 +564,9 @@
       "usedTypes": [
         "D2DynamicPathStrc",
         "D2LightMapStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2ServerMessageHandleStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2PlayerAnimMode",
         "int32_t",
         "uint32_t"
@@ -609,7 +609,7 @@
       ],
       "usedTypes": [
         "D2UnderMouseStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitModeAction",
         "int32_t",
         "uint32_t"
@@ -646,7 +646,7 @@
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int16_t",
         "int32_t",
         "uint32_t"
@@ -701,9 +701,9 @@
       "usedTypes": [
         "D2ObjectsTxt",
         "D2UnderMouseStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2States",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int16_t",
         "int32_t"
       ],
@@ -769,7 +769,7 @@
       ],
       "usedTypes": [
         "D2UnderMouseStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "f2109465",
       "paramStorage": [
@@ -800,7 +800,7 @@
       "usedTypes": [
         "D2SkillStrc",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -848,7 +848,7 @@
       ],
       "usedTypes": [
         "D2UnderMouseStrc",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -863,7 +863,7 @@
           "ECX:4"
         ],
         [
-          "pUnderMouse",
+          "pMouse",
           "EDX:4"
         ]
       ]
@@ -895,8 +895,8 @@
         "D2SkillStrc *",
         "D2SkillsTxt",
         "D2UnderMouseStrc",
-        "D2UnitStrc",
-        "eD2UnitType",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -932,7 +932,7 @@
       ],
       "usedTypes": [
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "1c572337",
@@ -983,9 +983,9 @@
       "usedTypes": [
         "D2MonStatsTxt",
         "D2UnderMouseStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2States",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -1030,11 +1030,11 @@
         "DropCursorItemOnGround"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillsTxt",
         "D2UnderMouseStrc",
-        "D2UnitStrc",
-        "eD2UnitType",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -1063,7 +1063,7 @@
       ],
       "usedTypes": [
         "D2UnderMouseStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2PlayerAnimMode"
       ],
       "dh": "85310149",
@@ -1093,9 +1093,9 @@
       ],
       "usedTypes": [
         "D2UnderMouseStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2PlayerAnimMode",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -1175,12 +1175,12 @@
       ],
       "usedTypes": [
         "D2MonStatsTxt",
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillsTxt",
         "D2UnderMouseStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "uint32_t"
       ],
       "dh": "2c239c66",
@@ -1222,7 +1222,7 @@
       "usedTypes": [
         "D2UnderMouseStrc",
         "eD2PlayerAnimMode",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "uint32_t"
       ],
       "dh": "9c5d9fbe",
@@ -1257,7 +1257,7 @@
       "usedTypes": [
         "D2SkillStrc",
         "D2UnderMouseStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "1f224281",
       "paramStorage": [
@@ -1293,7 +1293,7 @@
         "D2DynamicPathStrc",
         "D2SkillStrc",
         "D2UnderMouseStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -1327,7 +1327,7 @@
       "usedTypes": [
         "D2RosterPetSeedStrc",
         "D2UnderMouseStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "ae357b4e",
@@ -1423,7 +1423,7 @@
       "usedTypes": [
         "D2RosterPetSeedStrc",
         "D2UnderMouseStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "ca52f26b",
@@ -1508,8 +1508,8 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
-        "eD2BodyLoc",
+        "UNIT",
+        "EINVBODYLOC",
         "uint8_t"
       ],
       "dh": "9c19144c",
@@ -1569,10 +1569,10 @@
         "D2DynamicPathStrc",
         "D2SCmdSynchDeadBodyStrc",
         "D2InventoryStrc",
-        "D2RoomStrc",
-        "D2UnitStrc",
-        "eD2BodyLoc",
-        "eD2UnitType",
+        "ROOM",
+        "UNIT",
+        "EINVBODYLOC",
+        "UNIT_TYPE",
         "int16_t",
         "int32_t",
         "uint32_t",
@@ -1602,7 +1602,7 @@
         "SaveCharAppearance"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "b4e2d803",
@@ -1633,7 +1633,7 @@
         "SaveCharAppearance"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "4c0aff83",
@@ -1667,9 +1667,9 @@
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2ServerMessageHandleStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2PlayerAnimMode",
         "int32_t",
         "uint16_t"
@@ -1728,9 +1728,9 @@
       "usedTypes": [
         "D2DynamicPathStrc",
         "D2LightMapStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2ServerMessageHandleStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2PlayerAnimMode",
         "uint32_t"
       ],
@@ -1791,11 +1791,11 @@
       "usedTypes": [
         "D2DynamicPathStrc",
         "D2LightMapStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
-        "eD2UnitType",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t",
         "uint8_t"
