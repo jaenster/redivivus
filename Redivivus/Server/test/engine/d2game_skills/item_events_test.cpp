@@ -452,7 +452,7 @@ TEST_CASE("skills: Chilling Armor answers a retaliable missile with a bolt at th
         return D2Game::MISSILES::Missiles::CreatingMissile(Game(), &tArg);
     };
     constexpr int kChillingArmor = 60;
-    const int nBolt = SkillTxt(kChillingArmor)->srvmissile[1];
+    const int nBolt = SkillTxt(kChillingArmor)->wSrvMissileEx[0];
     REQUIRE(nBolt >= 0);
     UNIT * pIncoming = Shoot(nRetaliable);
     REQUIRE(pIncoming != nullptr);

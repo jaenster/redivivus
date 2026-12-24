@@ -196,12 +196,12 @@ TEST_CASE("skills: a charge skill's missile and calc follow the charge count") {
     REQUIRE(t.Ok());
     namespace SkAss = D2Game::SKILLS::SkillAss;
     const D2SkillsTxt * pTxt = SkillTxt(kFistsOfFire);
-    // GetChargeUpMissile (mac 0024969f): with no charges it is srvmissile[1]; with n charges srvmissile[n].
-    CHECK(SkAss::GetChargeUpMissile(t.Unit(), kFistsOfFire) == pTxt->srvmissile[1]);
+    // GetChargeUpMissile (mac 0024969f): with no charges it is wSrvMissileEx[0]; with n charges wSrvMissileEx[n - 1].
+    CHECK(SkAss::GetChargeUpMissile(t.Unit(), kFistsOfFire) == pTxt->wSrvMissileEx[0]);
     REQUIRE(t.Charge(kFistsOfFire));
-    CHECK(SkAss::GetChargeUpMissile(t.Unit(), kFistsOfFire) == pTxt->srvmissile[3]);
-    // A skill without the charge-up flag answers srvmissile[1] whatever the unit holds.
-    CHECK(SkAss::GetChargeUpMissile(t.Unit(), kDragonTalon) == (int)SkillTxt(kDragonTalon)->srvmissile[1]);
+    CHECK(SkAss::GetChargeUpMissile(t.Unit(), kFistsOfFire) == pTxt->wSrvMissileEx[2]);
+    // A skill without the charge-up flag answers wSrvMissileEx[0] whatever the unit holds.
+    CHECK(SkAss::GetChargeUpMissile(t.Unit(), kDragonTalon) == (int)SkillTxt(kDragonTalon)->wSrvMissileEx[0]);
     CHECK(SkAss::GetChargeUpMissile(t.Unit(), -1) == -1);
     CHECK(SkAss::GetChargeUpMissile(t.Unit(), SkillCount()) == -1);
     CHECK(SkAss::GetChargeUpCalcValue(t.Unit(), (eD2Skills)-1, 1) == 0);

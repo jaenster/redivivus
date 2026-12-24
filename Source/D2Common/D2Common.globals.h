@@ -179,9 +179,21 @@ extern int aAct4OutdoorPresetBaseByLevel[3];
 namespace D2Common::Drlg::OutJung {
 extern int gaOutJungPresetOffsetByLevel[3];
 } // namespace D2Common::Drlg::OutJung
+#ifndef D2_DEFINED_D2Act5SceneryPresetStrc
+#define D2_DEFINED_D2Act5SceneryPresetStrc
+struct D2Act5SceneryPresetStrc {
+    /* 0x00 */ int eLevelId;
+    /* 0x04 */ int nLvlPrestVert; // used when the level is taller than wide
+    /* 0x08 */ int nLvlPrestHorz; // used otherwise
+    /* 0x0C */ int nPresetArg; // third argument of SpawnOutdoorLevelPreset
+    /* 0x10 */ int field_0x10; // not read
+    /* 0x14 */ int nCount; // how many to place
+    /* 0x18 */ int fMustHave; // halts when none could be placed
+};
+#endif // D2_DEFINED_D2Act5SceneryPresetStrc
 namespace D2Common::Drlg::OutSiege {
 extern int gnAct5OuterWallGridOffsetByType[24];
-extern int gaAct5SceneryPresetTable_0[15][7];
+extern D2Act5SceneryPresetStrc scppnPresetChart[15];
 } // namespace D2Common::Drlg::OutSiege
 namespace D2Common::Environment {
 extern uint32_t gnTimeRates[3];

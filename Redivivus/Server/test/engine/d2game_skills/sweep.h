@@ -175,8 +175,8 @@ inline void CheckRows(const std::vector<SweepRow> & aRows) {
         CAPTURE(t.nSkill);
         CAPTURE(t.nCasterClass);
         CHECK(t.r.bHadSkill);
-        if (t.r.bStarted && pTxt->srvmissile[0] >= 0 && pTxt->srvmissile[0] < MissileCount()) {
-            CHECK(CountClass(t.r.aMissiles, pTxt->srvmissile[0]) >= 1);
+        if (t.r.bStarted && pTxt->srvmissile >= 0 && pTxt->srvmissile < MissileCount()) {
+            CHECK(CountClass(t.r.aMissiles, pTxt->srvmissile) >= 1);
         }
         if (SkillFlag(pTxt, kFlagAura) && t.r.bStarted && pTxt->wAuraState > 0) {
             CHECK(Contains(t.aAuraStates, pTxt->wAuraState));

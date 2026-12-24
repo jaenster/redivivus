@@ -175,7 +175,7 @@ int RowOf(int nKind, int nIndex) {
 int SkillOf(int nMissile) {
     for (int s = 1; s < SkillCount(); s++) {
         for (int k = 0; k < 4; k++) {
-            if (SkillTxt(s)->srvmissile[k] == nMissile) {
+            if ((k ? SkillTxt(s)->wSrvMissileEx[k - 1] : SkillTxt(s)->srvmissile) == nMissile) {
                 return s;
             }
         }

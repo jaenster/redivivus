@@ -95,9 +95,9 @@ TEST_CASE("skills4: the perpendicular missile line fires calc1 missiles across t
     REQUIRE(tRow.Ok());
     namespace EMon = D2Game::SKILLS::SkillEMonst;
     // No srvmissilea: 0x005d27b0 returns 0 before aiming.
-    tRow->srvmissile[1] = -1;
+    tRow->wSrvMissileEx[0] = -1;
     CHECK(EMon::SrvDoFuncFirePerpendicularMissileLine(Game(), pUnit, (eD2Skills)kMosquito, 1) == 0);
-    tRow->srvmissile[1] = kJavelin;
+    tRow->wSrvMissileEx[0] = kJavelin;
     SkSrv::SetSkill(pUnit, (eD2Skills)kMosquito, 1, 1);
     const int nX = X(pUnit);
     const int nY = Y(pUnit);

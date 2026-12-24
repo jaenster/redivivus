@@ -890,7 +890,7 @@ void __fastcall PlrModesHandlePlayerDeath(::SGAMEDATA * pGame, ::UNIT * pUnit, D
     GAME::Clients::SetFlagIf(pClient, 8, 1);
     if (pEventCallbackTable) {
       uint32_t bIsLadder;
-      bIsLadder = GAME::Clients::TestFileFlags(pClient, 4);
+      bIsLadder = GAME::Clients::ClientTestFlag(pClient, SAVE_FLAG_HARDCORE);
       if (!bIsLadder) {
         goto skip_death_save;
       }

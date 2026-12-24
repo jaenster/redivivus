@@ -2361,7 +2361,7 @@ BOOL __fastcall ItemEventLaunchMissileOnOwner(::SGAMEDATA * pGame, uint32_t nUni
       return 0;
     }
 
-    eMissilesId eMissileIdA = (eMissilesId)pSkillTxt->srvmissile[1];
+    eMissilesId eMissileIdA = (eMissilesId)pSkillTxt->wSrvMissileEx[0];
     if (!((int)eMissileIdA >= 0 && (int)eMissileIdA < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize)) {
       return 0;
     }

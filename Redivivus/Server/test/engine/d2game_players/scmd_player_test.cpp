@@ -430,12 +430,12 @@ TEST_CASE("d2game clients: status flags and quest progress") {
     REQUIRE(t.Ok());
     SCLIENT * c = t.pClient;
     // The fixture joins as an expansion character: status bit 0x20.
-    CHECK(Clients::TestFileFlags(c, 0x20) == 0x20);
-    CHECK(Clients::TestFileFlags(c, 0x04) == 0);
+    CHECK(Clients::ClientTestFlag(c, 0x20) == 0x20);
+    CHECK(Clients::ClientTestFlag(c, SAVE_FLAG_HARDCORE) == 0);
     Clients::SetFlagIf(c, 0x04, 1);
-    CHECK(Clients::TestFileFlags(c, 0x04) == 0x04);
+    CHECK(Clients::ClientTestFlag(c, SAVE_FLAG_HARDCORE) == 0x04);
     Clients::SetFlagIf(c, 0x04, 0);
-    CHECK(Clients::TestFileFlags(c, 0x04) == 0);
+    CHECK(Clients::ClientTestFlag(c, SAVE_FLAG_HARDCORE) == 0);
     // Progress (status bits 8-12) is acts completed: 5 per difficulty with the expansion. It only rises.
     Clients::SetClientStatus(c, 3, 1);
     CHECK(((Clients::GetCharacterStatus(c) >> 8) & 0x1f) == 8);

@@ -490,10 +490,10 @@ BOOL __fastcall SrvDoFuncMultipleShot(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Sk
       SkillsServer::NormalizeDirectionPerp(&nDirX, &nDirY);
       nTargetX -= (int)(nDirX * nArrowSpread) / 2;
       nTargetY -= (int)(nDirY * nArrowSpread) / 2;
-      eMissileId = (eMissilesId)pSkillTxt->srvmissile[1];
+      eMissileId = (eMissilesId)pSkillTxt->wSrvMissileEx[0];
       nWeaponClass = D2Common::Units::GetWeaponClass(pUnit);
-      if (nWeaponClass != 1 && pSkillTxt->srvmissile[2] >= 0) {
-        eMissileId = (eMissilesId)pSkillTxt->srvmissile[2];
+      if (nWeaponClass != 1 && pSkillTxt->wSrvMissileEx[1] >= 0) {
+        eMissileId = (eMissilesId)pSkillTxt->wSrvMissileEx[1];
       }
       if ((int)eMissileId < 0) {
         return 0;
@@ -592,9 +592,9 @@ BOOL __fastcall SrvDoFuncGuidedArrowLaunch(::SGAMEDATA * pGame, ::UNIT * pUnit, 
     }
 
     int32_t nDamagePercent = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[0], eSkill, nSkillLvl);
-    eMissilesId eMissileId = (eMissilesId)pSkillTxt->srvmissile[1];
-    if (D2Common::Units::GetWeaponClass(pUnit) != 1 && pSkillTxt->srvmissile[2] >= 0) {
-      eMissileId = (eMissilesId)pSkillTxt->srvmissile[2];
+    eMissilesId eMissileId = (eMissilesId)pSkillTxt->wSrvMissileEx[0];
+    if (D2Common::Units::GetWeaponClass(pUnit) != 1 && pSkillTxt->wSrvMissileEx[1] >= 0) {
+      eMissileId = (eMissilesId)pSkillTxt->wSrvMissileEx[1];
     }
 
     if ((int)eMissileId < 0 || (int)eMissileId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
@@ -717,9 +717,9 @@ BOOL __fastcall SrvDoFuncStrafeContinue(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2
     uint32_t nTargetX = 0;
     uint32_t nTargetY = 0;
     SkillsServer::GetTargetOrCursorPos(pGame, pUnit, &nTargetX, &nTargetY);
-    eMissilesId eMissileId = (eMissilesId)pSkillTxt->srvmissile[1];
-    if (D2Common::Units::GetWeaponClass(pUnit) != 1 && pSkillTxt->srvmissile[2] >= 0) {
-      eMissileId = (eMissilesId)pSkillTxt->srvmissile[2];
+    eMissilesId eMissileId = (eMissilesId)pSkillTxt->wSrvMissileEx[0];
+    if (D2Common::Units::GetWeaponClass(pUnit) != 1 && pSkillTxt->wSrvMissileEx[1] >= 0) {
+      eMissileId = (eMissilesId)pSkillTxt->wSrvMissileEx[1];
     }
     if ((int)eMissileId < 0 || (int)eMissileId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
       return 0;

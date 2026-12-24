@@ -1273,7 +1273,7 @@ void __stdcall CheckClientTimeouts(::SGAMEDATA * pGame, int * pbAnyDisconnected)
     while (pClient = pClientNext) {
       uint32_t dwFileFlags;
       pClientNext = pClient->pNext;
-      dwFileFlags = Clients::TestFileFlags(pClient, 4);
+      dwFileFlags = Clients::ClientTestFlag(pClient, SAVE_FLAG_HARDCORE);
       dwClientTimeout = pClient->dwTimeOut;
       if (dwCurrentTick > dwClientTimeout && (dwFileFlags && dwCurrentTick - dwClientTimeout > 10000 && pClient->tQServerExt.nHeartbeatSampleCount > 10 || dwCurrentTick - dwClientTimeout > 45000 || pClient->tQServerExt.nForceTimeoutDisconnect) && pEventCallbackTable) {
         PLAYER::PlayerSave::SaveGameAllGameTypes(pGame, Clients::ClientGetControlUnit(pClient, 0), Clients::GetCharName(pClient), 0);

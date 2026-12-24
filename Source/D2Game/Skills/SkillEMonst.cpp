@@ -155,7 +155,7 @@ BOOL __fastcall SrvDoFuncImpInferno(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skil
       return 0;
     }
 
-    const eMissilesId eMissileId = (eMissilesId)pSkillRecord->srvmissile[1];
+    const eMissilesId eMissileId = (eMissilesId)pSkillRecord->wSrvMissileEx[0];
     if ((int)eMissileId <= 0 || (int)eMissileId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
       return 0;
     }
@@ -518,7 +518,7 @@ BOOL __fastcall SrvDoFuncSpawnSubMissiles(::SGAMEDATA * pGame, ::UNIT * pUnit, e
       return 0;
     }
 
-    int32_t nSrvMissileId = (int32_t)pSkillRecord->srvmissile[1];
+    int32_t nSrvMissileId = (int32_t)pSkillRecord->wSrvMissileEx[0];
     if (nSrvMissileId <= 0) {
       return 0;
     }
@@ -650,7 +650,7 @@ BOOL __fastcall SrvDoFuncFireClassUpgradedMissile(::SGAMEDATA * pGame, ::UNIT * 
       return 0;
     }
 
-    int nMissile = pSkillTxt->srvmissile[1];
+    int nMissile = pSkillTxt->wSrvMissileEx[0];
     if (nMissile > 0 && nMissile < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
       if (pUnit) {
         pUnit->eUnitFlags |= UNITFLAG_SKSRVDOFUNC;
@@ -768,7 +768,7 @@ BOOL __fastcall SrvDoFuncAreaExplosionAttack(::SGAMEDATA * pGame, ::UNIT * pUnit
     D2DamageStrc sDamage;
     pSkillRecord = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     int nMissileId;
-    if (pSkillRecord && (nMissileId = pSkillRecord->srvmissile[1]) > 0 && nMissileId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
+    if (pSkillRecord && (nMissileId = pSkillRecord->wSrvMissileEx[0]) > 0 && nMissileId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
       int32_t nAuraRange;
       if (pUnit) {
         pUnit->eUnitFlags |= UNITFLAG_SKSRVDOFUNC;
@@ -861,7 +861,7 @@ BOOL __fastcall SrvDoFuncFireSpeedScaledMissile(::SGAMEDATA * pGame, ::UNIT * pU
       return 0;
     }
 
-    eMissilesId nMissileTxtNo = (eMissilesId)pSkillRecord->srvmissile[1];
+    eMissilesId nMissileTxtNo = (eMissilesId)pSkillRecord->wSrvMissileEx[0];
     if ((int)nMissileTxtNo <= 0 || (int)nMissileTxtNo >= D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
       return 0;
     }
@@ -938,7 +938,7 @@ BOOL __fastcall SrvDoFuncFirePerpendicularMissileLine(::SGAMEDATA * pGame, ::UNI
       return 0;
     }
 
-    eMissilesId eMissileId = (eMissilesId)pSkillRecord->srvmissile[1];
+    eMissilesId eMissileId = (eMissilesId)pSkillRecord->wSrvMissileEx[0];
     if ((int)eMissileId <= 0 || (int)eMissileId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
       return 0;
     }
@@ -987,7 +987,7 @@ BOOL __fastcall SrvDoFuncFireOrthogonalMissile(::SGAMEDATA * pGame, ::UNIT * pUn
       return 0;
     }
 
-    eMissilesId eMissileId = (eMissilesId)pSkillsTxt->srvmissile[1];
+    eMissilesId eMissileId = (eMissilesId)pSkillsTxt->wSrvMissileEx[0];
     if ((int)eMissileId <= 0) {
       return 0;
     }
@@ -1027,7 +1027,7 @@ BOOL __fastcall SrvStFuncCorpseCycler(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Sk
       return 0;
     }
 
-    eMissilesId eMissileTxtNo = (eMissilesId)pSkillsTxt->srvmissile[1];
+    eMissilesId eMissileTxtNo = (eMissilesId)pSkillsTxt->wSrvMissileEx[0];
     if (!((int)eMissileTxtNo > 0 && (int)eMissileTxtNo < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize)) {
       return 0;
     }

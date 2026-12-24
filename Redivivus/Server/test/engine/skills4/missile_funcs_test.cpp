@@ -178,7 +178,7 @@ TEST_CASE("skills4: a missile hit runs the do-function its row names with the mi
     UNIT * pTarget = SpawnNear(pUnit, 0, 6, 0);
     REQUIRE(pTarget != nullptr);
     REQUIRE(SkillTxt(kNova)->srvdofunc == kNovaDoFunc);
-    const int nNovaMissile = SkillTxt(kNova)->srvmissile[1];
+    const int nNovaMissile = SkillTxt(kNova)->wSrvMissileEx[0];
     REQUIRE(nNovaMissile > 0);
     EngineTest::TxtRowScope<D2MissilesTxt> tRow(EngineTest::MissilesRow(kJavelin));
     tRow->sHitPar1 = kNovaDoFunc;

@@ -207,8 +207,8 @@ void CheckModeRows(const std::vector<ModeRow> & aRows) {
         CHECK(t.bEnded);
         CHECK(t.bAlive);
         const D2SkillsTxt * pTxt = SkillTxt(t.nSkill);
-        if (t.bEnded && pTxt->srvmissile[0] >= 0 && pTxt->srvmissile[0] < MissileCount()) {
-            CHECK(Contains(t.aMissiles, pTxt->srvmissile[0]));
+        if (t.bEnded && pTxt->srvmissile >= 0 && pTxt->srvmissile < MissileCount()) {
+            CHECK(Contains(t.aMissiles, pTxt->srvmissile));
         }
     }
 }

@@ -58,7 +58,7 @@ void RunCycler(const CyclerCase & c, const char * szName) {
     REQUIRE_FALSE(HasState(pCorpse, UNIT_STATE_CORPSE_NOSELECT));
 
     const D2SkillsTxt * pTxt = SkillTxt(c.nCyclerSkill);
-    const int nMissile = pTxt->srvmissile[1];
+    const int nMissile = pTxt->wSrvMissileEx[0];
     REQUIRE(nMissile > 0);
     REQUIRE(nMissile < MissileCount());
     const D2MissilesTxt * pMis = D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + nMissile;

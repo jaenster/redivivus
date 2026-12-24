@@ -91,7 +91,7 @@ void __fastcall SetClassOfClient(struct SCLIENT * pClient, int nClass);
 void __fastcall SetFileFlags(struct SCLIENT * pClient, int16_t nCharStatus);
 uint32_t __fastcall GetCharacterStatus(struct SCLIENT * pClient);
 void __fastcall SetFlagIf(struct SCLIENT * pClient, uint16_t nFlag, BOOL nSet);
-uint32_t __fastcall TestFileFlags(struct SCLIENT * pClient, uint16_t fFileFlag);
+uint32_t __fastcall ClientTestFlag(struct SCLIENT * pClient, uint16_t fFileFlag);
 void __fastcall SetClientStatus(struct SCLIENT * pClient, int32_t nQuestProgress, int32_t nDifficulty);
 // Sets client connection state (0=Initial, 1=GameCreated, 2=LoadingAct, 3=WaitingRooms, 4=FullyPlaying, 5/6=ChangingAct teardown). Simple state machine transition with validation. Part of 6-state join flow from Initial through FullyPlaying.
 void __fastcall SetConnectionState(struct SCLIENT * pClient, int32_t nConnectionState);

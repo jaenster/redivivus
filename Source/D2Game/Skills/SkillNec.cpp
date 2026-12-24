@@ -1608,7 +1608,7 @@ BOOL __fastcall SrvDoFuncSummonBoneWall(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2
     nY = D2Common::Units::GetYPosFromDynamicPathUnit(pWall);
     if (!D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pTargetRoom)) {
       nLength = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[1], eSkill, nSkillLvl) / 2;
-      if (nLength > 1 && pSkillsTxt->srvmissile[1] >= 0 && (int)pSkillsTxt->srvmissile[1] < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
+      if (nLength > 1 && pSkillsTxt->wSrvMissileEx[0] >= 0 && (int)pSkillsTxt->wSrvMissileEx[0] < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
         memset(&sSkillArg, 0, sizeof(sSkillArg));
         sSkillArg.nFlags = 0x21;
         sSkillArg.pOwner = pUnit;
@@ -1616,7 +1616,7 @@ BOOL __fastcall SrvDoFuncSummonBoneWall(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2
         sSkillArg.nY = nY;
         sSkillArg.eSkillNo = eSkill;
         sSkillArg.nSkillLevel = nSkillLvl;
-        sSkillArg.nMissileTxtNo = (eMissilesId)pSkillsTxt->srvmissile[1];
+        sSkillArg.nMissileTxtNo = (eMissilesId)pSkillsTxt->wSrvMissileEx[0];
         int nDeltaX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit) - nX;
         int nDeltaY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit) - nY;
         if (!nDeltaX && !nDeltaY) {
@@ -1758,7 +1758,7 @@ BOOL __fastcall SrvDoFuncPoisonExplosion(::SGAMEDATA * pGame, ::UNIT * pUnit, eD
     if (eSkill == SKILL_ATTACK) {
       return 0;
     }
-    if (pSkillsTxt->srvmissile[1] < 0 || (int)pSkillsTxt->srvmissile[1] >= D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
+    if (pSkillsTxt->wSrvMissileEx[0] < 0 || (int)pSkillsTxt->wSrvMissileEx[0] >= D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
       return 1;
     }
 
@@ -1774,7 +1774,7 @@ BOOL __fastcall SrvDoFuncPoisonExplosion(::SGAMEDATA * pGame, ::UNIT * pUnit, eD
 
     D2Common::DATATBLS::ItemStats::SetState(pCorpseTarget, UNIT_STATE_CORPSE_NOSELECT, 1);
     D2Common::Unit::RoomLinkUnitToUpdateList(pCorpseTarget);
-    MISSILES::MissilesMode::SpawnRadialPattern(pGame, pUnit, pCorpseTarget, (int)pSkillsTxt->srvmissile[1], eSkill, nSkillLvl, 0, 2, 0);
+    MISSILES::MissilesMode::SpawnRadialPattern(pGame, pUnit, pCorpseTarget, (int)pSkillsTxt->wSrvMissileEx[0], eSkill, nSkillLvl, 0, 2, 0);
     return 1;
 }
 
