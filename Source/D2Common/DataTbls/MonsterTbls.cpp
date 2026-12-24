@@ -852,7 +852,7 @@ void __fastcall AdjustRarities(D2ParsedTreasureClassStrc * pParsedTC, D2ParsedTr
     } while (nEntryIdx < pParsedTC->nEntriesCount);
 }
 
-// One-time initialization that auto-generates level-banded treasure classes for each spawnable item type. For every ItemTypes.txt record that has auto-TC enabled (szCode[0x1d] != 0), creates TC entries named "&lt;typeCode&gt;&lt;level&gt;" (level 3..96 step 3) via TcExtendTreasureClassSize, then populates each TC with items whose nLevel falls within the band, excluding missile potions and marking LoD-only items with TC_Expansion. Calls AdjustRarities to finalize drop weights.
+// One-time initialization that auto-generates level-banded treasure classes for each spawnable item type. For every ItemTypes.txt record that has auto-TC enabled (szCode[0x1d] != 0), creates TC entries named "&lt;typeCode&gt;&lt;level&gt;" (level 3..96 step 3) via TcExtendTreasureClassSize, then populates each TC with items whose nLevel falls within the band, excluding missile potions and marking LoD-only items with ETREASURE_CLASS_EXPANSION. Calls AdjustRarities to finalize drop weights.
 void __stdcall TcGenerateAutoItemTypeTreasureClasses() {
     char* szItemTypeCode;
     BOOL nTCLinkIdx;
@@ -916,7 +916,7 @@ void __stdcall TcGenerateAutoItemTypeTreasureClasses() {
                           pTCEntry = AddOneParsedTCEntry(pNewTC);
                           pTCEntry->nItemClassId = (int16_t)nItemClassIdx;
                           if ((uint16_t)pItemsTxt->wVersion >= 100) {
-                            pTCEntry->nFlags |= TC_Expansion;
+                            pTCEntry->nFlags |= ETREASURE_CLASS_EXPANSION;
                           }
 
                           AdjustRarities(pNewTC, pTCEntry, nRarity, (uint16_t)pItemsTxt->wVersion >= 100);
@@ -982,7 +982,7 @@ enum eD2TCQualityMod {
     TCMOD_CG
 };
 
-// Parses one TreasureClasses.txt drop entry (item code + probability) into a parsed-TC node and appends it to pParsedTC. Strips quotes, splits the field on ',', and resolves the code: a <5-char item code becomes an item-class entry (tagging TC_Expansion by items.txt version); otherwise it tries the monster-TC, unique-items, then set-items link tables (tagging TC_Monster/TC_Unique/TC_Set and the link node id). Calls AddOneParsedTCEntry then AdjustRarities with the probability and expansion flag. After the base entry it parses optional trailing modifiers ("mul","cu","cs","cr","cm","ce","cg","ma","mg") via _atol / sTcExtractNextIntModifier, storing each quality modifier in the entry's aQualityMods array. Returns 1 on success, 0 if prob<1 or no code resolves. Custom convention: szItemCode in EAX, pParsedTC/nProb on stack.
+// Parses one TreasureClasses.txt drop entry (item code + probability) into a parsed-TC node and appends it to pParsedTC. Strips quotes, splits the field on ',', and resolves the code: a <5-char item code becomes an item-class entry (tagging ETREASURE_CLASS_EXPANSION by items.txt version); otherwise it tries the monster-TC, unique-items, then set-items link tables (tagging TC_Monster/TC_Unique/TC_Set and the link node id). Calls AddOneParsedTCEntry then AdjustRarities with the probability and expansion flag. After the base entry it parses optional trailing modifiers ("mul","cu","cs","cr","cm","ce","cg","ma","mg") via _atol / sTcExtractNextIntModifier, storing each quality modifier in the entry's aQualityMods array. Returns 1 on success, 0 if prob<1 or no code resolves. Custom convention: szItemCode in EAX, pParsedTC/nProb on stack.
 static int32_t __stdcall sTcParseTreasureClassEntry(D2ParsedTreasureClassStrc * pParsedTC, int32_t nProb, char * szItemCode) {
     D2ParsedTreasureClassEntriesStrc* pTCEntry;
     if (nProb <= 0) {
@@ -1018,7 +1018,7 @@ static int32_t __stdcall sTcParseTreasureClassEntry(D2ParsedTreasureClassStrc * 
         pTCEntry = AddOneParsedTCEntry(pParsedTC);
         pTCEntry->nItemClassId = (int16_t)nItemClassId;
         if ((uint16_t)pItemsTxt->wVersion >= 100) {
-          pTCEntry->nFlags |= TC_Expansion;
+          pTCEntry->nFlags |= ETREASURE_CLASS_EXPANSION;
         }
 
         AdjustRarities(pParsedTC, pTCEntry, nProb, (uint16_t)pItemsTxt->wVersion >= 100);
@@ -1033,7 +1033,7 @@ static int32_t __stdcall sTcParseTreasureClassEntry(D2ParsedTreasureClassStrc * 
         pTCEntry->nFlags |= TC_Monster;
         pTCEntry->nItemClassId = (int16_t)nNodeId;
         if (!sgtDataTables.pParsedTreasureClass[nNodeId].nTotalWeightClassic) {
-          pTCEntry->nFlags |= TC_Expansion;
+          pTCEntry->nFlags |= ETREASURE_CLASS_EXPANSION;
         }
 
         AdjustRarities(pParsedTC, pTCEntry, nProb, sgtDataTables.pParsedTreasureClass[nNodeId].nTotalWeightClassic == 0);

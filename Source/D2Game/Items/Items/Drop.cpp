@@ -156,7 +156,7 @@ static BOOL __stdcall sIsItemClassEligible(D2SeedStrc * pSeed, int32_t bSkipRari
 // Selects a random exceptional-tier item class index for a drop roll. Iterates the exceptional slice of the Items txt table (between the exceptional and elite size offsets), filters candidates via MONSTER_ShouldSpawnSuperUnique against level/TC constraints, respects the expansion flag, then picks one uniformly at random using the D2SeedStrc PRNG (power-of-two fast path or modulo). Returns the Items txt index of the chosen class, or -1 if none qualify.
 // 1.14d mac: 001c19be
 int32_t __fastcall RollArmorItemClass(::SGAMEDATA * pGame, D2SeedStrc * pSeed, int32_t nItemLevel, int32_t nItemTypeFilter, int32_t bSkipRarityRoll) {
-    D2ItemClassCandidateStrc aCandidates[1024];
+    D2ItemClassCandidateStrc aCandidates[MAX_CHOOSE_LIST];
     D2ItemsTableStrc* pItemsTable = D2Common::DATATBLS::ItemTbls::ItemsGetSize();
     D2ItemsTxt* pItemTxt = pItemsTable->pArmor;
     int nStartIdx = (int)(pItemTxt - pItemsTable->ptItemStats);
@@ -195,7 +195,7 @@ int32_t __fastcall RollArmorItemClass(::SGAMEDATA * pGame, D2SeedStrc * pSeed, i
 // Selects a random normal-tier item class index for a drop roll. Iterates the normal slice of the Items txt table (between the normal-start and exceptional-start size offsets), filters candidates via MONSTER_ShouldSpawnSuperUnique against level/TC constraints, respects the expansion flag, then picks one uniformly at random using the D2SeedStrc PRNG (power-of-two fast path or modulo). Returns the Items txt index of the chosen class, or -1 if none qualify. Structurally identical to ITEMDROP_RollExceptionalItemClass but over the normal tier.
 // 1.14d mac: 001c1b8e
 int32_t __fastcall RollWeaponItemClass(::SGAMEDATA * pGame, D2SeedStrc * pSeed, int32_t nItemLevel, int32_t nItemTypeFilter, int32_t bSkipRarityRoll) {
-    D2ItemClassCandidateStrc aCandidates[1024];
+    D2ItemClassCandidateStrc aCandidates[MAX_CHOOSE_LIST];
     D2ItemsTableStrc* pItemsTable = D2Common::DATATBLS::ItemTbls::ItemsGetSize();
     D2ItemsTxt* pItemTxt = pItemsTable->pWeapons;
     int nStartIdx = (int)(pItemTxt - pItemsTable->ptItemStats);
@@ -234,7 +234,7 @@ int32_t __fastcall RollWeaponItemClass(::SGAMEDATA * pGame, D2SeedStrc * pSeed, 
 // Rolls a random elite item class index for a drop. Iterates all elite-tier ItemsTxt entries (from the elite start offset), filtering candidates via MONSTER_ShouldSpawnSuperUnique using the monster level, area level, and TC filter; also excludes non-expansion items when not in expansion. Picks a random candidate from the eligible list using the RNG seed and returns its ItemsTxt index, or -1 if none qualify.
 // 1.14d mac: 001c1cbd
 int32_t __fastcall RollMiscItemClass(::SGAMEDATA * pGame, D2SeedStrc * pSeed, int32_t nItemLevel, int32_t nItemTypeFilter, int32_t bSkipRarityRoll, int32_t bIsMonsterDrop) {
-    D2ItemClassCandidateStrc aiCandidateArr[1024];
+    D2ItemClassCandidateStrc aiCandidateArr[MAX_CHOOSE_LIST];
     D2ItemsTableStrc* pItemsTable = D2Common::DATATBLS::ItemTbls::ItemsGetSize();
     D2ItemsTxt* pItemTxt = pItemsTable->pMisc;
     int nFirstIndex = (int)(pItemTxt - pItemsTable->ptItemStats);
@@ -755,16 +755,16 @@ static void __stdcall sApplySpecialTypeProperties(::UNIT * pUnit, ::SGAMEDATA * 
       return;
       case ITEMTYPE_BodyPart:
         dwBodyPartFileIndex = pItemGenContext->dwFileIndex;
-      if (pItemGenContext->pUnit) {
-        dwBodyPartFileIndex = UnitGetClass(pItemGenContext->pUnit);
+      if (pItemGenContext->hSpawner) {
+        dwBodyPartFileIndex = UnitGetClass(pItemGenContext->hSpawner);
       }
 
       D2Common::ITEMS::Items::SetItemDataFileIndex(pUnit, dwBodyPartFileIndex);
       return;
       case ITEMTYPE_PlayerBodyPart:
         dwFileIndex = pItemGenContext->dwFileIndex;
-      if (pItemGenContext->pUnit) {
-        dwFileIndex = UnitGetClass(pItemGenContext->pUnit);
+      if (pItemGenContext->hSpawner) {
+        dwFileIndex = UnitGetClass(pItemGenContext->hSpawner);
       }
 
       D2Common::ITEMS::Items::SetItemDataFileIndex(pUnit, dwFileIndex);
@@ -796,8 +796,8 @@ static void sApplySpecialTypePropertiesExp(::UNIT * pUnit, D2ItemGenContextStrc 
     if (bTypeCheck) {
       DWORD dwBodyPartFileIndex;
       dwBodyPartFileIndex = pItemGenContext->dwFileIndex;
-      if (pItemGenContext->pUnit) {
-        dwBodyPartFileIndex = UnitGetClass(pItemGenContext->pUnit);
+      if (pItemGenContext->hSpawner) {
+        dwBodyPartFileIndex = UnitGetClass(pItemGenContext->hSpawner);
       }
 
       D2Common::ITEMS::Items::SetItemDataFileIndex(pUnit, dwBodyPartFileIndex);
@@ -806,8 +806,8 @@ static void sApplySpecialTypePropertiesExp(::UNIT * pUnit, D2ItemGenContextStrc 
     bTypeCheck = D2Common::ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_PlayerBodyPart);
     if (bTypeCheck) {
       dwFileIndex = pItemGenContext->dwFileIndex;
-      if (pItemGenContext->pUnit) {
-        dwFileIndex = UnitGetClass(pItemGenContext->pUnit);
+      if (pItemGenContext->hSpawner) {
+        dwFileIndex = UnitGetClass(pItemGenContext->hSpawner);
       }
 
       D2Common::ITEMS::Items::SetItemDataFileIndex(pUnit, dwFileIndex);
@@ -2030,7 +2030,7 @@ void __fastcall DropItem(::SGAMEDATA * pGame, ::UNIT * pSourceUnit, ::UNIT * pUn
     }
 
     D2Common::Units::ChangeAnimMode(pUnit, ITEM_MODE_GROUND);
-    D2Common::ITEMS::Items::SetItemDataPage(pUnit, INVPAGE_None);
+    D2Common::ITEMS::Items::SetItemDataPage(pUnit, INV_NO_PAGE);
     if (pUnit) {
       pUnit->eUnitFlags |= UNITFLAG_ISRESURRECT;
     }
@@ -2199,7 +2199,7 @@ void __fastcall RemoveRuneword(::SGAMEDATA * pGame, ::UNIT * pUnit) {
       D2Common::ITEMS::Items::EditItemDataItemFlag(pNewItem, ITEM_FLAG_NEW, 1);
     }
 
-    D2Common::ITEMS::Items::SetItemDataPage(pNewItem, INVPAGE_None);
+    D2Common::ITEMS::Items::SetItemDataPage(pNewItem, INV_NO_PAGE);
     if (!InitItemBaseStats(pGame, &pInitItem, pItemGenCtx, 1)) {
       UNIT::SUnit::FreeServerUnit(pGame, pNewItem);
       return nullptr;
@@ -2237,20 +2237,20 @@ void __fastcall RemoveRuneword(::SGAMEDATA * pGame, ::UNIT * pUnit) {
         D2Common::ITEMS::Items::SetItemDataEarLevel(pNewItem, pItemGenCtx->bGrade);
         D2Common::ITEMS::Items::EditItemDataItemFlag(pNewItem, ITEM_FLAG_HARDCORE, D2Common::ITEMS::Items::ITEMSTestFlags(pItemGenCtx->neD2ItemFlag, ITEM_FLAG_HARDCORE));
       } else {
-        if (!pItemGenCtx->pUnit || UnitGetType(pItemGenCtx->pUnit) != UNIT_PLAYER) {
+        if (!pItemGenCtx->hSpawner || UnitGetType(pItemGenCtx->hSpawner) != UNIT_PLAYER) {
           UNIT::SUnit::FreeServerUnit(pGame, pNewItem);
           return nullptr;
         }
 
-        D2UnitDataPlayerStrc* pPlayerInfo = D2Common::Units::UnitGetPlayerInfo(pItemGenCtx->pUnit);
+        D2UnitDataPlayerStrc* pPlayerInfo = D2Common::Units::UnitGetPlayerInfo(pItemGenCtx->hSpawner);
         if (!pPlayerInfo) {
           UNIT::SUnit::FreeServerUnit(pGame, pNewItem);
           return nullptr;
         }
 
         D2Common::ITEMS::Items::SetPlayerName(pNewItem, pPlayerInfo->szCharName);
-        D2Common::ITEMS::Items::SetItemDataEarLevel(pNewItem, D2Common::Stats::StatsEx::StatsGetCurrentStat(pItemGenCtx->pUnit, STATS_LEVEL, 0));
-        SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pItemGenCtx->pUnit, ".\\ITEMS\\Items.cpp", 0x880);
+        D2Common::ITEMS::Items::SetItemDataEarLevel(pNewItem, D2Common::Stats::StatsEx::StatsGetCurrentStat(pItemGenCtx->hSpawner, STATS_LEVEL, 0));
+        SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pItemGenCtx->hSpawner, ".\\ITEMS\\Items.cpp", 0x880);
         if (pClient) {
           D2Common::ITEMS::Items::EditItemDataItemFlag(pNewItem, ITEM_FLAG_HARDCORE, GAME::Clients::TestFileFlags(pClient, 4));
         }
@@ -2261,7 +2261,7 @@ void __fastcall RemoveRuneword(::SGAMEDATA * pGame, ::UNIT * pUnit) {
       if (pItemGenCtx->bFromCustomData) {
         D2Common::ITEMS::Items::SetPlayerName(pNewItem, pItemGenCtx->szCustomName);
       } else {
-        D2UnitDataPlayerStrc* pPlayerInfo = D2Common::Units::UnitGetPlayerInfo(pItemGenCtx->pUnit);
+        D2UnitDataPlayerStrc* pPlayerInfo = D2Common::Units::UnitGetPlayerInfo(pItemGenCtx->hSpawner);
         if (!pPlayerInfo) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x892);
           exit(-1);
@@ -2296,7 +2296,7 @@ void __fastcall RemoveRuneword(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     if (pSpawnRoom) {
       D2ItemGenContextStrc sItemGenCtx;
       memset(&sItemGenCtx, 0, sizeof(sItemGenCtx));
-      sItemGenCtx.pUnit = nullptr;
+      sItemGenCtx.hSpawner = nullptr;
       sItemGenCtx.pSeed = pRoomSeed;
       sItemGenCtx.wItemFormat = pGame->wItemFormat;
       sItemGenCtx.pGame = pGame;
@@ -2349,7 +2349,7 @@ void __fastcall RemoveRuneword(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     if (pSpawnRoom) {
       ::UNIT* pUnit;
       memset(&sItemGenCtx, 0, sizeof(sItemGenCtx));
-      sItemGenCtx.pUnit = 0;
+      sItemGenCtx.hSpawner = 0;
       sItemGenCtx.pSeed = pRoomSeed;
       sItemGenCtx.wItemFormat = pGame->wItemFormat;
       sItemGenCtx.pGame = pGame;
@@ -2399,7 +2399,7 @@ void __fastcall RemoveRuneword(::SGAMEDATA * pGame, ::UNIT * pUnit) {
       pSpawnRoom = FindBestSpotToSpawnItem(pRoom, &ptCandidatePos, &ptSpawnPos, 1, 1);
       if (pSpawnRoom) {
         memset(&sItemGenCtx, 0, sizeof(sItemGenCtx));
-        sItemGenCtx.pUnit = pSourceUnit;
+        sItemGenCtx.hSpawner = pSourceUnit;
         sItemGenCtx.pSeed = pRoomSeed;
         sItemGenCtx.wItemFormat = pGame->wItemFormat;
         sItemGenCtx.nFlags |= ITEM_FLAG_ADDED;
@@ -2446,7 +2446,7 @@ void __fastcall RemoveRuneword(::SGAMEDATA * pGame, ::UNIT * pUnit) {
       if (pSpawnRoom) {
         D2ItemGenContextStrc sItemGenCtx;
         memset(&sItemGenCtx, 0, sizeof(sItemGenCtx));
-        sItemGenCtx.pUnit = pUnit;
+        sItemGenCtx.hSpawner = pUnit;
         sItemGenCtx.pSeed = pRoomSeed;
         sItemGenCtx.wItemFormat = pGame->wItemFormat;
         sItemGenCtx.nFlags |= ITEM_FLAG_ADDED;
@@ -2509,7 +2509,7 @@ void __fastcall RemoveRuneword(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     if (pSpawnRoom) {
       D2ItemGenContextStrc sItemGenCtx;
       memset(&sItemGenCtx, 0, sizeof(sItemGenCtx));
-      sItemGenCtx.pUnit = pSourceUnit;
+      sItemGenCtx.hSpawner = pSourceUnit;
       sItemGenCtx.pSeed = pRoomSeed;
       sItemGenCtx.wItemFormat = pGame->wItemFormat;
       sItemGenCtx.nItemClassid = nRolledClassId;
@@ -2602,7 +2602,7 @@ static D2_FORCEINLINE int GetLevelInline(::UNIT * pUnit, eD2LevelId eLevel) {
       sItemGenCtx.pDrlgRoom = pSpawnRoom;
       sItemGenCtx.eQuality = eQuality;
       sItemGenCtx.nItemLevel = *pnItemLevel;
-      sItemGenCtx.pUnit = pUnit;
+      sItemGenCtx.hSpawner = pUnit;
       sItemGenCtx.pSeed = nullptr;
       sItemGenCtx.pGame = pGame;
       sItemGenCtx.nItemClassid = nItemIndex;
@@ -2637,7 +2637,7 @@ static D2_FORCEINLINE int GetLevelInline(::UNIT * pUnit, eD2LevelId eLevel) {
     sItemGenCtx.eQuality = eQuality;
     sItemGenCtx.nFlags |= (bBoughtFlag ? ITEM_FLAG_BOUGHT : 0) | (bIgnoreFlag ? ITEM_FLAG_IGNORE : 0);
     sItemGenCtx.nItemClassid = nItemClassId;
-    sItemGenCtx.pUnit = pUnit;
+    sItemGenCtx.hSpawner = pUnit;
     sItemGenCtx.pGame = pGame;
     sItemGenCtx.usually_one = 1;
     sItemGenCtx.nInitSeed = nInitSeed;
@@ -2950,7 +2950,7 @@ static ::UNIT * __stdcall sCreateItemFromClassIdAndQuality(int32_t nItemClassId,
     sItemGenCtx.pGame = pGame;
     sItemGenCtx.wItemFormat = pGame->wItemFormat;
     sItemGenCtx.nItemClassid = nItemClassId;
-    sItemGenCtx.pUnit = pUnit;
+    sItemGenCtx.hSpawner = pUnit;
     sItemGenCtx.pSeed = 0;
     sItemGenCtx.dwMode = 3;
     sItemGenCtx.nPosX = ptSpawnPos.x;
@@ -3119,7 +3119,7 @@ void __fastcall RollItemToDrop(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pAt
             } else {
               nIndex = 0;
               while (nIndex < pTC->nEntriesCount) {
-                if (!(pTC->pEntries[nIndex].nFlags & TC_Expansion) && (nIndex >= pTC->nEntriesCount - 1 || pTC->pEntries[nIndex + 1].nCumulativeWeightClassic > (int)nRoll)) {
+                if (!(pTC->pEntries[nIndex].nFlags & ETREASURE_CLASS_EXPANSION) && (nIndex >= pTC->nEntriesCount - 1 || pTC->pEntries[nIndex + 1].nCumulativeWeightClassic > (int)nRoll)) {
                   break;
                 }
 

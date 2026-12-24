@@ -238,7 +238,7 @@ static uint32_t __stdcall sNPCBeginInteraction(::SGAMEDATA * pGame, D2MonsterAiS
       return 0;
     }
 
-    BOOL bInteractable = D2Common::DATATBLS::MonsterTbls::MonStatsGetFlagsByBitOffset(UnitGetClass(pNpcUnit), interact);
+    BOOL bInteractable = D2Common::DATATBLS::MonsterTbls::MonStatsGetFlagsByBitOffset(UnitGetClass(pNpcUnit), MONFLAG_INTERACT);
     if (!bInteractable) {
       return 1;
     }
@@ -275,7 +275,7 @@ static uint32_t __stdcall sNPCBeginInteraction(::SGAMEDATA * pGame, D2MonsterAiS
     npcInfoPkt.nUnitGUID = UnitGetId(pNpcUnit);
     npcInfoPkt.nId = 0x27;
     npcInfoPkt.eUnitType = (uint8_t)D2Common::Units::GetTypeInline(pNpcUnit);
-    D2Common::Text::BuildPacket0x27Messages(pTxtMsg, &npcInfoPkt.nMessageCount);
+    D2Common::Text::BuildPacket0x27Messages(pTxtMsg, &npcInfoPkt.bCount);
     GAME::SCmd::SendNpcInfo(pClient, &npcInfoPkt);
     D2Common::Text::FreeTxtMessageForPacket0x27(pTxtMsg);
     Quests::QUESTS::SendGameQuestRecordPrepare(pGame, pClient);

@@ -321,7 +321,7 @@ void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
     BOOL bQuestState;
     ::SGAMEDATA* pGame;
     int32_t nOldLevel = pQuestArgs->sQuestArgs.sLevelChange.nOldLevel;
-    if (pQuestArgs->sQuestArgs.sLevelChange.nNewLevel == 0x4e && pQuestData->bIsNotIntroduction != '\0' && !pQuestData->nStateFlag) {
+    if (pQuestArgs->sQuestArgs.sLevelChange.nNewLevel == 0x4e && pQuestData->bInThisGame != '\0' && !pQuestData->nStateFlag) {
       pQuestData->nStateFlag = 1;
     }
     if (nOldLevel != 0x4b) {
@@ -473,14 +473,14 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
             }
           }
         }
-        if (pQuestData->bIsNotIntroduction != '\0') {
+        if (pQuestData->bInThisGame != '\0') {
           /* SetQuestRecordState JustCompleted(0xd): mark Khalim's Will fresh-complete on
                          the record */ SetQuestRecordState(pQuestArgs->pGame, QUEST_BladeOfTheOldReligion, QUESTSTATE_JustCompleted);
         }
 
         pQuestData->nQuestPacketFlags = '\0';
         SetStateAndBroadcast(pQuestData, 0xd, nullptr, (::fpExecuteOnUnitFunction)PlayerNotifyCompleted, 0);
-        if (pQuestData->bIsNotIntroduction == '\0') {
+        if (pQuestData->bInThisGame == '\0') {
           return;
         }
         if (pQuestData->nStateFlag == 5) {
@@ -600,7 +600,7 @@ void __fastcall ItemPickedUpCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
     }
 
     D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
-    if (pQuestData->bIsNotIntroduction != '\0' && pItemTxt->dwCode == 0x20333367) {
+    if (pQuestData->bInThisGame != '\0' && pItemTxt->dwCode == 0x20333367) {
       ::SGAMEDATA* pGameData;
       pQuestData->nQuestPacketFlags = '\0';
       SetStateAndBroadcast(pQuestData, 4, nullptr, (::fpExecuteOnUnitFunction)PlayerNotifyCompleted, 1);
@@ -629,7 +629,7 @@ void __fastcall ItemPickedUpCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
 // filter, propagating the completion forward in the quest chain.
 // 1.14d mac: 0022ec17
 bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
-    if (pQuestData->nStateFlag != 5 && pQuestData->bIsNotIntroduction != '\0') {
+    if (pQuestData->nStateFlag != 5 && pQuestData->bInThisGame != '\0') {
       if (!pQuestData->nStateFlag) {
         pQuestData->nStateFlag = 1;
       }
@@ -684,7 +684,7 @@ void __fastcall PlayerDroppedWithQuestItemCallback(D2QuestDataStrc * pQuestData,
 
     int32_t* pnItemCount = &pQuestSpecific->nBladeItemCount;
     (*pnItemCount)--;
-    if (!(!*pnItemCount && pQuestSpecific->bSerpentItemDropped != '\0' && pQuestData->bIsNotIntroduction != '\0' && pQuestData->nStateFlag < 5)) {
+    if (!(!*pnItemCount && pQuestSpecific->bSerpentItemDropped != '\0' && pQuestData->bInThisGame != '\0' && pQuestData->nStateFlag < 5)) {
       return;
     }
 
@@ -730,7 +730,7 @@ void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestA
 
         /* SetQuestState Completed(0): on reload, Step0x06+0x07+0x08 all set -> mark
                          done & clear bIsNotIntroduction */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_BladeOfTheOldReligion, QUESTSTATE_Completed);
-        pQuestData->bIsNotIntroduction = '\0';
+        pQuestData->bInThisGame = '\0';
         return;
       }
 
@@ -836,7 +836,7 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     int32_t nDropItemLevel;
     DebugPrint(pQuestData->pGame, "killed boss for quest", "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q3.cpp", 0x3df);
     D2QuestDataA3Q3Strc* pA3Q3Data = pQuestData->pQuestSpecificData.pA3Q3;
-    if (!(pA3Q3Data->bCanDropBlade && pQuestData->bIsNotIntroduction != '\0')) {
+    if (!(pA3Q3Data->bCanDropBlade && pQuestData->bInThisGame != '\0')) {
       return;
     }
 
@@ -900,7 +900,7 @@ uint8_t __fastcall QuestUpdate(::SGAMEDATA * pGame, D2QuestDataStrc * pQuestData
 void __fastcall InitFuncGidbinn(D2ObjectInitFnArg * pInitArg) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pInitArg->pGame, QUESTINT_BladeOfTheOldReligion);
     if (pQuestData) {
-      if (pQuestData->bIsNotIntroduction != '\0') {
+      if (pQuestData->bInThisGame != '\0') {
         D2QuestDataA3Q3Strc* pA3Q3Data;
         pA3Q3Data = pQuestData->pQuestSpecificData.pA3Q3;
         pA3Q3Data->bSerpentLocationValid = true;
@@ -944,7 +944,7 @@ BOOL __fastcall OperateFuncActivateGidbinn(D2ObjectOperateFnArg * pOperation) {
         bQuestState = D2Common::QuestRecord::GetQuestState(GetQuestBitBuffer(pGame, pOperation->hPlayer), QUEST_BladeOfTheOldReligion, QUESTSTATE_Step0x08);
         if (!bQuestState) {
           pQuestData = GetQuestDataByQuestNoInternal(pOperation->sArg.pGame, QUESTINT_BladeOfTheOldReligion);
-          if (pQuestData && pQuestData->bIsNotIntroduction != '\0') {
+          if (pQuestData && pQuestData->bInThisGame != '\0') {
             if (!pQuestData->nStateFlag) {
               pQuestData->nStateFlag = 1;
             }
@@ -974,7 +974,7 @@ BOOL __fastcall OperateFuncActivateGidbinn(D2ObjectOperateFnArg * pOperation) {
 // (and true) when the quest is in real play and the relevant flag is set; else false. Read-only.
 bool __fastcall GetSerpentKillerGUID(::SGAMEDATA * pGame, int * pnPlayerGUID) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_BladeOfTheOldReligion);
-    if (pQuestData && pQuestData->bIsNotIntroduction != '\0' && pQuestData->pQuestSpecificData.pA3Q3->bCanDropBlade) {
+    if (pQuestData && pQuestData->bInThisGame != '\0' && pQuestData->pQuestSpecificData.pA3Q3->bCanDropBlade) {
       *pnPlayerGUID = pQuestData->pQuestSpecificData.pA3Q3->nSerpentUnitGUID;
       return true;
     }

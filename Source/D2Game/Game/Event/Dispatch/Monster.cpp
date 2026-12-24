@@ -144,10 +144,10 @@ void __fastcall AiClearSwitchAiTargetParamsCallback(::SGAMEDATA * pGame, ::UNIT 
     D2Game::Monster::MonsterAI::AiClearSwitchAiTargetParams(pUnit);
 }
 
-// Server-side monster timer-event dispatcher. Routes a fired timer event (eTimerType) to the appropriate handler in pTimerMethods.fpFunctionExByType[]. For freeze-sensitive event types (STATREGEN, TRAP, ACTIVESTATE, PERIODICSKILLS, REMOVESTATE), dispatches unconditionally. For all other types, first checks that the monster is not frozen (UNIT_STATE_FREEZE) or is in mode-zero-death before dispatching. Events beyond UNITEVENTCALLBACK_REMOVESKILLCOOLDOWN are silently ignored.
+// Server-side monster timer-event dispatcher. Routes a fired timer event (eTimerType) to the appropriate handler in pTimerMethods.fpFunctionExByType[]. For freeze-sensitive event types (STATREGEN, TRAP, ACTIVESTATE, PERIODICSKILLS, REMOVESTATE), dispatches unconditionally. For all other types, first checks that the monster is not frozen (UNIT_STATE_FREEZE) or is in mode-zero-death before dispatching. Events beyond EVENT_CALLBACK are silently ignored.
 // 1.14d mac: 001db9ff
 void __fastcall DefaultCallback(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2TimerTypeDWORD eTimerType, int32_t nEventKey, int32_t nEventData) {
-    if (eTimerType > UNITEVENTCALLBACK_REMOVESKILLCOOLDOWN) {
+    if (eTimerType > EVENT_CALLBACK) {
       return;
     }
 

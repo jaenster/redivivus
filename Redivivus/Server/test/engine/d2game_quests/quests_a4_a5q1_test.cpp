@@ -56,7 +56,7 @@ TEST_CASE("quests: A5Q1 InitData wires the Siege on Harrogath slot") {
     CHECK(GossipStrings(&tQuest, 0, kLarzuk) == std::vector<int>{0x4e6d});
     CHECK(GossipStrings(&tQuest, 1, kQualKehk) == std::vector<int>{0x4e73});
     // Unknown1: introduced at state 0 -> 1, otherwise untouched.
-    tQuest.bIsNotIntroduction = 1;
+    tQuest.bInThisGame = 1;
     A5Q1::Unknown1(&tQuest);
     CHECK(tQuest.nStateFlag == 1);
     tQuest.nStateFlag = 3;
@@ -81,7 +81,7 @@ TEST_CASE("quests: A5Q1 Larzuk's lines accept the quest, close the dialog and ta
     ClearSiege(pRecord);
     pBlock->bLarzukTalked = 0;
     pBlock->bRewardAccepted = 0;
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 1;
     pQuest->nStateFlagPrev = 0;
     pQuest->sQuestGUID.nPlayerCount = 0;
@@ -119,7 +119,7 @@ TEST_CASE("quests: A5Q1 Larzuk's lines accept the quest, close the dialog and ta
     Set(pRecord, QUEST_SiegeOnHaggorath, QUESTSTATE_RewardAwaits);
     Set(pRecord, QUEST_SiegeOnHaggorath, QUESTSTATE_JustCompleted);
     pQuest->nStateFlag = 3;
-    pRescue->bIsNotIntroduction = 1;
+    pRescue->bInThisGame = 1;
     pRescue->nStateFlag = 0;
     A5Q1::ScrollMessageCallback(pQuest, &tReward);
     CHECK(pBlock->bRewardAccepted == 1);
@@ -166,7 +166,7 @@ TEST_CASE("quests: A5Q1 gossip, the status icon and the active filter follow the
     REQUIRE(pLarzuk != nullptr);
     REQUIRE(pQual != nullptr);
     ClearSiege(pRecord);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     auto Says = [&](UNIT * pNpc) { return Gossip(A5Q1::NpcActivateCallback, pQuest, pGame, tPlayer.pUnit, pNpc); };
 
     // gdwQuestCallbackAddressQ31 {-1,0,1,2,3,4}: state 0 silent, 1 -> row 0, 2 -> row 1, 3 -> row 2.
@@ -189,9 +189,9 @@ TEST_CASE("quests: A5Q1 gossip, the status icon and the active filter follow the
     CHECK(Says(pLarzuk) == std::vector<int>{0x4e7a});
     // Not introduced or Completed: silent.
     pQuest->nStateFlag = 1;
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     CHECK(Says(pLarzuk).empty());
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     Set(pRecord, QUEST_SiegeOnHaggorath, QUESTSTATE_Completed);
     CHECK(Says(pLarzuk).empty());
     // RewardAwaits without the Step0x05 marker: row 3; with it: silent.
@@ -215,10 +215,10 @@ TEST_CASE("quests: A5Q1 gossip, the status icon and the active filter follow the
     A5Q1::StatusFilter(pQuest, tPlayer.pUnit, pRecord, pRecord, &nIcon);
     CHECK(nIcon == 3);
     ClearSiege(pRecord);
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     A5Q1::StatusFilter(pQuest, tPlayer.pUnit, pRecord, pRecord, &nIcon);
     CHECK(nIcon == 0);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     Set(pRecord, QUEST_SiegeOnHaggorath, QUESTSTATE_Completed);
     nIcon = 0xff;
     A5Q1::StatusFilter(pQuest, tPlayer.pUnit, pRecord, pRecord, &nIcon);
@@ -264,7 +264,7 @@ TEST_CASE("quests: A5Q1 levels, the sequence filter and the rejoin restore") {
     D2QuestDataStrc * pRescue = Quest(pGame, QUESTINT_RescueOnMountArreat);
     D2BitBufferStrc * pRecord = tPlayer.Record();
     ClearSiege(pRecord);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
 
     // Entering 110..112 (Bloody Foothills, Frigid Highlands, Arreat Plateau) at state 1 or 2: state 3;
     // SyncQuestProgress then writes Step0x03 (journal not 2) or Step0x04 (journal 2).
@@ -288,11 +288,11 @@ TEST_CASE("quests: A5Q1 levels, the sequence filter and the rejoin restore") {
     pQuest->nStateFlag = 4;
     A5Q1::ChangedLevelCallback(pQuest, &tFoothills);
     CHECK(pQuest->nStateFlag == 4);
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     pQuest->nStateFlag = 1;
     A5Q1::ChangedLevelCallback(pQuest, &tFoothills);
     CHECK(pQuest->nStateFlag == 1);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
 
     // Leaving Harrogath (109) to elsewhere at state 2: state 3, journal 0 -> 1.
     ClearSiege(pRecord);
@@ -343,7 +343,7 @@ TEST_CASE("quests: A5Q1 levels, the sequence filter and the rejoin restore") {
     pQuest->nStateFlag = 3;
     CHECK(A5Q1::SequenceFilter(pQuest));
     pQuest->nStateFlag = 5;
-    pRescue->bIsNotIntroduction = 1;
+    pRescue->bInThisGame = 1;
     pRescue->nStateFlag = 0;
     CHECK(A5Q1::SequenceFilter(pQuest));
     CHECK(pRescue->nStateFlag == 1);
@@ -378,10 +378,10 @@ TEST_CASE("quests: A5Q1 levels, the sequence filter and the rejoin restore") {
     A5Q1::PlayerStartedGameCallback(pQuest, &tStart);
     CHECK(pQuest->nStateFlag == 0);
     D2Game::PLAYER::PlayerIntro::SetSpokenWithNPC(tPlayer.pUnit, pGame, kMalah);
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     A5Q1::PlayerStartedGameCallback(pQuest, &tStart);
     CHECK(pQuest->nStateFlag == 0);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     A5Q1::PlayerStartedGameCallback(pQuest, &tStart);
     CHECK(pQuest->nStateFlag == 1);
     pQuest->nStateFlag = 2;
@@ -416,12 +416,12 @@ TEST_CASE("quests: A5Q1 Shenk's death credits nearby players and locks out the r
 
     // Not introduced: nothing.
     D2QuestArgStrc tKill = MakeArg(pGame, 8, tKiller.pUnit, pShenk);
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     A5Q1::MonsterKilledCallback(pQuest, &tKill);
     CHECK(pBlock->pShenkRoom == nullptr);
     // Introduced: the room stored; both Harrogath players see it (reward + JustCompleted); the Act I
     // player is locked out with 0x5d status 0xc; the game record JustCompleted; event 0xf; journal 3.
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlagPrev = 0;
     A5Q1::MonsterKilledCallback(pQuest, &tKill);
     CHECK(pBlock->pShenkRoom == D2Common::Units::UnitGetRoom(pShenk));
@@ -514,7 +514,7 @@ TEST_CASE("quests: A5Q1 the overseer's death, Larzuk's standard and the preset p
     D2QuestDataStrc * pQuest = Quest(pGame, QUESTINT_SiegeOnHaggorath);
     D2QuestDataA5Q1Strc * pBlock = pQuest->pQuestSpecificData.pA5Q1;
     memset(pBlock, 0, sizeof(*pBlock));
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
 
     // OnOverseerDeath: only a unit with boss number 0x2a (superuniques.txt row 42, Shenk the Overseer)
     // broadcasts journal 2, and only while the journal is below 2.
@@ -531,10 +531,10 @@ TEST_CASE("quests: A5Q1 the overseer's death, Larzuk's standard and the preset p
     A5Q1::OnOverseerDeath(pGame, pBoss);
     CHECK(pQuest->nStateFlagPrev == 3);
     pQuest->nStateFlagPrev = 0;
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     A5Q1::OnOverseerDeath(pGame, pBoss);
     CHECK(pQuest->nStateFlagPrev == 0);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     D2Game::Monsters::SetBossNo(pBoss, nBossWas);
 
     // OnPresetObjectLoad: no map AI -> nothing; a map AI -> copied into the block (not yet spawned).

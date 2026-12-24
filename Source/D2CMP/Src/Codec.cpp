@@ -599,7 +599,7 @@ BOOL __fastcall EncodeRLE(D2CodecFrameComponentStrc * pSrcImage, DC6Block * pFra
       pSrcRow += nRowStep;
     }
 
-    if (pDst != (uint8_t*)pFrameHeader->data + pFrameHeader->nLength) {
+    if (pDst != (uint8_t*)pFrameHeader->data + pFrameHeader->dwControlSize) {
       Fog::Src::LogManager::LogFileWriteStringToFile("Sprite Decompression Error");
       return 0;
     }
@@ -875,7 +875,7 @@ void * __fastcall DecompressAllFrames(uint32_t * pdwCompressedData, D2PoolManage
                 pBlock->nHeight = pDoneComp->nWidth;
                 pBlock->nOffsetX = pDoneComp->nHeight;
                 pBlock->nOffsetY = pDoneComp->nXOffset2;
-                pBlock->nLength = pDoneComp->nEncSize;
+                pBlock->dwControlSize = pDoneComp->nEncSize;
                 pBlock->nAllocSize = 0;
                 pBlock->nNextBlock = 0;
                 if (!EncodeRLE(pDoneComp, pBlock, (uint8_t*)(pBlock + 1))) {
@@ -885,7 +885,7 @@ void * __fastcall DecompressAllFrames(uint32_t * pdwCompressedData, D2PoolManage
                   Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x660);
                   exit(-1);
                 }
-                pOutCursor = (DC6Block*)((uint8_t*)(pBlock + 1) + pBlock->nLength + pBlock->nAllocSize + 3);
+                pOutCursor = (DC6Block*)((uint8_t*)(pBlock + 1) + pBlock->dwControlSize + pBlock->nAllocSize + 3);
                 nPrevFrame = sFrameIter.nFrameIndex;
               }
             } while (bMore);

@@ -308,7 +308,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
 void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     int nNewLevel = pQuestArgs->sQuestArgs.sLevelChange.nNewLevel;
     int nOldLevel = pQuestArgs->sQuestArgs.sLevelChange.nOldLevel;
-    if (nNewLevel - 0x22U <= 3 && pQuestData->bIsNotIntroduction != '\0') {
+    if (nNewLevel - 0x22U <= 3 && pQuestData->bInThisGame != '\0') {
       bool bAdvanced = false;
       if (pQuestData->nStateFlag < 3) {
         SetStateFlag(pQuestData, 3, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q6.cpp", 0x166);
@@ -581,7 +581,7 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     ::SGAMEDATA* pGame;
     ::SGAMEDATA* pGame2;
     uint32_t sNextSeed;
-    uint8_t bIsIntroduced = pQuestData->bIsNotIntroduction;
+    uint8_t bIsIntroduced = pQuestData->bInThisGame;
     D2QuestDataA1Q6Strc* pQuestSpecific = pQuestData->pQuestSpecificData.pA1Q6;
     pQuestData->sStateFunctions.pCallback[2] = (QUESTCALLBACKFN)0x0;
     if (bIsIntroduced != '\0') {
@@ -627,7 +627,7 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
 
     pQuestSpecific->nAndarielGUID = nAndarielGUID;
     pQuestSpecific->nDeathEventCounter = 1;
-    if (pQuestData->bIsNotIntroduction != '\0') {
+    if (pQuestData->bInThisGame != '\0') {
       AddQuestTimer(pQuestData, TimerSpawnPortalAndNotify, 1);
       UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)PlayCompletionSound);
     }
@@ -685,7 +685,7 @@ bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassI
 
 // A1Q6 small accessor: returns a quest-specific flag byte ([pQuestSpecific+0x194]) when the quest's active byte (+9) is set, else returns 1 (default). No quest-record state access.
 uint32_t __fastcall GetQuestSpecificFlag(D2QuestDataStrc * pQuestData) {
-    if (pQuestData->bIsNotIntroduction != '\0') {
+    if (pQuestData->bInThisGame != '\0') {
       return (uint32_t)pQuestData->pQuestSpecificData.pA1Q6->bAndarielKilled;
     }
 
@@ -695,7 +695,7 @@ uint32_t __fastcall GetQuestSpecificFlag(D2QuestDataStrc * pQuestData) {
 // A1Q6 pSequence: if stateFlag==0 and quest is live (bIsNotIntroduction), schedules QuestUpdate on a 0x14-tick timer to introduce the quest. No quest-record access.
 // 1.14d mac: 0022026e
 bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
-    if (!pQuestData->nStateFlag && pQuestData->bIsNotIntroduction == '\x01') {
+    if (!pQuestData->nStateFlag && pQuestData->bInThisGame == '\x01') {
       AddQuestTimer(pQuestData, QuestUpdate, 0x14);
     }
 

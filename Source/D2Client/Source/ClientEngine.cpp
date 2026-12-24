@@ -556,7 +556,7 @@ void __fastcall SpawnAncientDeathMissile(::UNIT * pUnit) {
     sSkillArg.nFlags = 0x420;
     sSkillArg.nMissileTxtNo = MISSILE_ANCIENTDEATHCENTER;
     sSkillArg.pOwner = pUnit;
-    sSkillArg.pMissile = pUnit;
+    sSkillArg.hSpawnLocation = pUnit;
     eFindType = UnitGetType(pTarget);
     int nUnitXValue;
     if (eFindType == UNIT_OBJECT || (int)eFindType > 3 && (int)eFindType <= 5) {
@@ -638,7 +638,7 @@ void __fastcall BossDeathBloodRaven(::UNIT * pUnit) {
     memset(&sSkillArg, 0, sizeof(sSkillArg));
     sSkillArg.nMissileTxtNo = MISSILE_BRDEATHCONTROL;
     sSkillArg.pOwner = pUnit;
-    sSkillArg.pMissile = pUnit;
+    sSkillArg.hSpawnLocation = pUnit;
     sSkillArg.nSkillLevel = 1;
     ::UNIT* pMissile = UNIT::Missile::CreateMissile(&sSkillArg);
     if (pMissile) {
@@ -648,7 +648,7 @@ void __fastcall BossDeathBloodRaven(::UNIT * pUnit) {
     memset(&sSkillArg, 0, sizeof(sSkillArg));
     sSkillArg.nMissileTxtNo = MISSILE_BRDEATHSPIRITS1;
     sSkillArg.pOwner = pUnit;
-    sSkillArg.pMissile = pUnit;
+    sSkillArg.hSpawnLocation = pUnit;
     sSkillArg.nSkillLevel = 1;
     UNIT::Missile::CreateMissile(&sSkillArg);
     sSkillArg.nMissileTxtNo = MISSILE_BRDEATHSMOKES1;
@@ -673,7 +673,7 @@ void __fastcall SpawnTowerMistEffect(::UNIT * pUnit) {
     sSkillArg.nFlags = 0x420;
     sSkillArg.nMissileTxtNo = MISSILE_TOWERMIST;
     sSkillArg.pOwner = pUnit;
-    sSkillArg.pMissile = pUnit;
+    sSkillArg.hSpawnLocation = pUnit;
     sSkillArg.nUnitX = nX;
     sSkillArg.nUnitY = nY;
     sSkillArg.nSkillLevel = 1;
@@ -703,7 +703,7 @@ void __fastcall SpawnOrbMistEffect(::UNIT * pUnit) {
     sSkillArg.nFlags = 0x420;
     sSkillArg.nMissileTxtNo = MISSILE_ORBMIST;
     sSkillArg.pOwner = pUnit;
-    sSkillArg.pMissile = pUnit;
+    sSkillArg.hSpawnLocation = pUnit;
     sSkillArg.nUnitX = nX;
     sSkillArg.nUnitY = nY;
     sSkillArg.nSkillLevel = 1;
@@ -719,7 +719,7 @@ void __fastcall BossDeathMephisto(::UNIT * pUnit) {
     memset(&sSkillArg, 0, sizeof(sSkillArg));
     sSkillArg.nMissileTxtNo = MISSILE_MEPHISTODEATHCONTROL;
     sSkillArg.pOwner = pUnit;
-    sSkillArg.pMissile = pUnit;
+    sSkillArg.hSpawnLocation = pUnit;
     sSkillArg.nSkillLevel = 1;
     ::UNIT* pMissile = UNIT::Missile::CreateMissile(&sSkillArg);
     if (pMissile) {
@@ -730,13 +730,13 @@ void __fastcall BossDeathMephisto(::UNIT * pUnit) {
     memset(&sSkillArg, 0, sizeof(sSkillArg));
     sSkillArg.pOwner = pUnit;
     sSkillArg.nSkillLevel = 1;
-    sSkillArg.pMissile = pUnit;
+    sSkillArg.hSpawnLocation = pUnit;
     sSkillArg.nMissileTxtNo = MISSILE_MEPHISTOHOLEDELAY;
     UNIT::Missile::CreateMissile(&sSkillArg);
     memset(&sSkillArg, 0, sizeof(sSkillArg));
     sSkillArg.nMissileTxtNo = MISSILE_MEPHISTODONOTDRAW;
     sSkillArg.pOwner = pUnit;
-    sSkillArg.pMissile = pUnit;
+    sSkillArg.hSpawnLocation = pUnit;
     sSkillArg.nSkillLevel = 1;
     UNIT::Missile::CreateMissile(&sSkillArg);
 }
@@ -747,7 +747,7 @@ void __fastcall BossDeathAndariel(::UNIT * pUnit) {
     memset(&sSkillArg, 0, sizeof(sSkillArg));
     sSkillArg.nMissileTxtNo = MISSILE_ANDYCONTROL0;
     sSkillArg.pOwner = pUnit;
-    sSkillArg.pMissile = pUnit;
+    sSkillArg.hSpawnLocation = pUnit;
     sSkillArg.nSkillLevel = 1;
     UNIT::Missile::CreateMissile(&sSkillArg);
 }
@@ -834,7 +834,7 @@ void __fastcall BossDeathIzual(::UNIT * pUnit) {
     memset(&sSkillArg, 0, sizeof(sSkillArg));
     sSkillArg.nMissileTxtNo = MISSILE_IZUALCONTROL;
     sSkillArg.pOwner = pUnit;
-    sSkillArg.pMissile = pUnit;
+    sSkillArg.hSpawnLocation = pUnit;
     sSkillArg.nSkillLevel = 1;
     UNIT::Missile::CreateMissile(&sSkillArg);
 }

@@ -233,7 +233,7 @@ D2DrlgCoordListStrc * __thiscall AllocEmptyDrlgCoordList(D2PoolManagerStrc * pMe
 static void sAllocEmptyRoomCoordList(D2PoolManagerStrc * pMemory, D2DrlgCoordListStrc * pDrlgCoordList, int32_t nSize) {
     pDrlgCoordList->nListSize = nSize;
     D2RoomCoordListStrc* _Dst = (D2RoomCoordListStrc*)D2_ALLOC_POOL_AT(pMemory, nSize * sizeof(D2RoomCoordListStrc), ".\\DRLG\\DrlgLogic.cpp", 0xe9);
-    pDrlgCoordList->pCoord = _Dst;
+    pDrlgCoordList->ptLogicalSubsets = _Dst;
     memset(_Dst, 0, pDrlgCoordList->nListSize * sizeof(D2RoomCoordListStrc));
 }
 
@@ -249,7 +249,7 @@ void __fastcall FreeDrlgCoordList(DRLG_ROOM * pRoomEx) {
       DrlgGrid::FreeGrid(pMemory, &pDrlgCoordList->sCoordIndexGrid);
     }
 
-    D2RoomCoordListStrc* pRoomCoordList = pDrlgCoordList->pCoord;
+    D2RoomCoordListStrc* pRoomCoordList = pDrlgCoordList->ptLogicalSubsets;
     while (pRoomCoordList) {
       D2RoomCoordListStrc* pNextCoord;
       pNextCoord = pRoomCoordList->pNext;
@@ -268,7 +268,7 @@ void __fastcall InitDrlgCoordList(DRLG_ROOM * pRoomEx, int nMatchIndex, int nNew
       return;
     }
 
-    D2RoomCoordListStrc* pRoomCoordList = pDrlgCoordList->pCoord;
+    D2RoomCoordListStrc* pRoomCoordList = pDrlgCoordList->ptLogicalSubsets;
     BOOL bFoundMatch = 0;
     if (!pRoomCoordList) {
       return;
@@ -384,8 +384,8 @@ void __stdcall BuildCoordRegions(DRLG_ROOM * pRoomEx, D2DrlgCoordListStrc * pCoo
           memset(pCoord, 0, sizeof(D2RoomCoordListStrc));
           pCoord->nIndex = nIndex;
           pCoord->bNode = (nFlags & 0x20000000) == 0x20000000;
-          pCoord->pNext = pCoordList->pCoord;
-          pCoordList->pCoord = pCoord;
+          pCoord->pNext = pCoordList->ptLogicalSubsets;
+          pCoordList->ptLogicalSubsets = pCoord;
           pCoord->pBox.left = nX;
           pCoord->pBox.top = nY;
           int nRight;
@@ -455,17 +455,17 @@ void __fastcall AllocDrlgCoordList(DRLG_ROOM * pRoomEx) {
     pLevel->nLastRoomExCoordsIndex = 1;
     pCoordList->nListSize = 1;
     pCoord = D2_NEW_POOL_AT(pMemory, D2RoomCoordListStrc, ".\\DRLG\\DrlgLogic.cpp", 0xe9);
-    pCoordList->pCoord = pCoord;
+    pCoordList->ptLogicalSubsets = pCoord;
     memset(pCoord, 0, pCoordList->nListSize * sizeof(D2RoomCoordListStrc));
-    pCoordList->pCoord->nIndex = pLevel->nLastRoomExCoordsIndex;
-    pCoordList->pCoord->pBox.top = pRoomEx->sCoords.WorldPosition.y;
-    pCoordList->pCoord->pBox.bottom = pRoomEx->sCoords.nSizeTileY + pRoomEx->sCoords.WorldPosition.y;
-    pCoordList->pCoord->pBox.left = pRoomEx->sCoords.WorldPosition.x;
-    pCoordList->pCoord->pBox.right = pRoomEx->sCoords.nSizeTileX + pRoomEx->sCoords.WorldPosition.x;
-    pCoordList->pCoord->pRect.top = pRoomEx->sCoords.WorldPosition.y;
-    pCoordList->pCoord->pRect.bottom = pRoomEx->sCoords.nSizeTileY + pRoomEx->sCoords.WorldPosition.y;
-    pCoordList->pCoord->pRect.left = pRoomEx->sCoords.WorldPosition.x;
-    pCoordList->pCoord->pRect.right = pRoomEx->sCoords.nSizeTileX + pRoomEx->sCoords.WorldPosition.x;
+    pCoordList->ptLogicalSubsets->nIndex = pLevel->nLastRoomExCoordsIndex;
+    pCoordList->ptLogicalSubsets->pBox.top = pRoomEx->sCoords.WorldPosition.y;
+    pCoordList->ptLogicalSubsets->pBox.bottom = pRoomEx->sCoords.nSizeTileY + pRoomEx->sCoords.WorldPosition.y;
+    pCoordList->ptLogicalSubsets->pBox.left = pRoomEx->sCoords.WorldPosition.x;
+    pCoordList->ptLogicalSubsets->pBox.right = pRoomEx->sCoords.nSizeTileX + pRoomEx->sCoords.WorldPosition.x;
+    pCoordList->ptLogicalSubsets->pRect.top = pRoomEx->sCoords.WorldPosition.y;
+    pCoordList->ptLogicalSubsets->pRect.bottom = pRoomEx->sCoords.nSizeTileY + pRoomEx->sCoords.WorldPosition.y;
+    pCoordList->ptLogicalSubsets->pRect.left = pRoomEx->sCoords.WorldPosition.x;
+    pCoordList->ptLogicalSubsets->pRect.right = pRoomEx->sCoords.nSizeTileX + pRoomEx->sCoords.WorldPosition.x;
 }
 
 // pRoomEx in ESI, nY in ECX, nX in EDX: returns pCoord for a single-entry coord list (eFlags bit 0), otherwise the sCoordIndexGrid cell at the room-relative position. Halts (DrlgLogic.cpp line 668, ptLogicalRoomInfo) when the list is missing.
@@ -477,7 +477,7 @@ static D2RoomCoordListStrc * __stdcall GetRoomCoordListAt(DRLG_ROOM * pRoomEx, i
     }
 
     if (pRoomEx->pDrlgCoordList->eFlags & 1) {
-      return pRoomEx->pDrlgCoordList->pCoord;
+      return pRoomEx->pDrlgCoordList->ptLogicalSubsets;
     }
 
     nX -= pRoomEx->sCoords.WorldPosition.x;
@@ -504,7 +504,7 @@ int32_t __fastcall GetGridIndex(DRLG_ROOM * pRoomEx, int32_t nX, int32_t nY) {
       exit(-1);
     }
     if (pLogicalRoomInfo->eFlags & 1) {
-      pCoordEntry = pLogicalRoomInfo->pCoord;
+      pCoordEntry = pLogicalRoomInfo->ptLogicalSubsets;
     } else {
       nX = nX / 5 - pRoomEx->sCoords.WorldPosition.x;
       nY = nY / 5 - pRoomEx->sCoords.WorldPosition.y;
@@ -525,7 +525,7 @@ D2RoomCoordListStrc * __fastcall GetCoordListFromSubtilePos(DRLG_ROOM * pRoomEx,
       exit(-1);
     }
     if (pLogicalRoomInfo->eFlags & 1) {
-      return pLogicalRoomInfo->pCoord;
+      return pLogicalRoomInfo->ptLogicalSubsets;
     }
 
     int nGridX = nX / 5 - pRoomEx->sCoords.WorldPosition.x; // steer-ok: the original computes nX/5 - x before nY/5 - y, against right-to-left argument order
@@ -539,7 +539,7 @@ D2RoomCoordListStrc * __fastcall GetCoordList(DRLG_ROOM * pRoomEx) {
       exit(-1);
     }
 
-    return pRoomEx->pDrlgCoordList->pCoord;
+    return pRoomEx->pDrlgCoordList->ptLogicalSubsets;
 }
 
 // Links the DRLG coordinate-list grids of two adjacent rooms at border point (nX,nY). Looks up each room's coord-list grid index at the border point, validates that both grids exist, are different, belong to the same level, and share the same node flag, then calls InitializeDrlgCoordList to merge them. Halts fatally if pSrcRoom has no coord list.
@@ -626,7 +626,7 @@ void __fastcall BuildRoomCoordList(DRLG_ROOM * pRoomEx, D2DrlgGridStrc * nOrient
     nCoordCount = sCoordCtx.nCoordIndex - nCoordIndexStart + 1;
     pCoordListStrc->nListSize = nCoordCount;
     pAllocCoordArray = (D2RoomCoordListStrc*)D2_ALLOC_POOL_AT(pPoolManagerStrc, nCoordCount * sizeof(D2RoomCoordListStrc), ".\\DRLG\\DrlgLogic.cpp", 0xe9);
-    pCoordListStrc->pCoord = pAllocCoordArray;
+    pCoordListStrc->ptLogicalSubsets = pAllocCoordArray;
     memset(pAllocCoordArray, 0, pCoordListStrc->nListSize * sizeof(D2RoomCoordListStrc));
     pLevel->nLastRoomExCoordsIndex += pCoordListStrc->nListSize;
     BuildCoordRegions(pRoomEx, pCoordListStrc);

@@ -88,7 +88,7 @@ int32_t Root(UNIT * pUnit, eD2UnitStat eStat) {
 
 D2SetsTxtFStrc Prop(int nCode, int nParam, int nMin, int nMax) {
     D2SetsTxtFStrc p;
-    p.fcode = nCode;
+    p.nModOffset = nCode;
     p.fparam = nParam;
     p.nModMin = nMin;
     p.nModMax = nMax;

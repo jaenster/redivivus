@@ -39,7 +39,7 @@ void __fastcall CreateCelFrames(::CELLIST * pRawFile, DC6 * pCelFile) {
       pNewFrame->nOffsetY = nDirCount->nOffsetY;
       pNewFrame->nAllocSize = 0;
       pNewFrame->nNextBlock = 0;
-      pNewFrame->nLength = nFrameDataSize;
+      pNewFrame->dwControlSize = nFrameDataSize;
       memcpy(pNewFrame + 1, nDirCount->pPixels, nFrameDataSize);
       nDirectionsOrFrame = pRawFile->nDirections;
       if (nDirectionsOrFrame > 1) {

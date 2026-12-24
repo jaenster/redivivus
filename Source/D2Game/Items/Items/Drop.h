@@ -38,7 +38,7 @@ struct D2ItemClassCandidateStrc {
 #ifndef D2_DEFINED_D2ItemGenContextStrc
 #define D2_DEFINED_D2ItemGenContextStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2ItemGenContextStrc {
-    /* 0x00 */ struct UNIT * pUnit;
+    /* 0x00 */ struct UNIT * hSpawner;
     /* 0x04 */ struct D2SeedStrc * pSeed; // seed the new item is rolled from: &pUnit->sSeed, the room seed, or 0
     /* 0x08 */ struct SGAMEDATA * pGame;
     /* 0x0C */ int nItemLevel;

@@ -92,7 +92,7 @@ typedef D2WardenModuleObjectStrc * (__fastcall *pfnWardenCreateInterface)(::Ward
 
 static eD2ArenaFlags CLIENT_ArenaFlags = ARENAFLAG_ClientUpdate; D2_STATIC_GUARD(CLIENT_ArenaFlags, "CLIENT_ArenaFlags");
 static eD2PlayerClassIDDWORD geDefaultCharClass = PLAYERCLASS_SORCERESS; D2_STATIC_GUARD(geDefaultCharClass, "geDefaultCharClass");
-static uint8_t aQuestAvailabilityPacket[37] = {}; D2_STATIC_GUARD(aQuestAvailabilityPacket, "aQuestAvailabilityPacket");
+static uint8_t aQuestAvailabilityPacket[QUEST_NUMCLASS] = {}; D2_STATIC_GUARD(aQuestAvailabilityPacket, "aQuestAvailabilityPacket");
 static uint32_t gdwWarpFadeExpireTime = 0; D2_STATIC_GUARD(gdwWarpFadeExpireTime, "gdwWarpFadeExpireTime");
 
 namespace D2Client {
@@ -1035,7 +1035,7 @@ uint32_t __stdcall GetQuestAvailabilityByIndex(int32_t nUnused, int32_t nQuestIn
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x60);
       exit(-1);
     } else {
-      if (!(nQuestIndex < 0x25)) {
+      if (!(nQuestIndex < QUEST_NUMCLASS)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x65);
         exit(-1);
       }

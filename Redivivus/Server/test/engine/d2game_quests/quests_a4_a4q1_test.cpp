@@ -84,7 +84,7 @@ TEST_CASE("quests: A4Q1 Tyrael's accept line moves to state 2 and the closing di
     REQUIRE(pTyrael != nullptr);
     REQUIRE(pCain != nullptr);
     ClearFallenAngel(pRecord);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 1;
     pQuest->nStateFlagPrev = 0;
     pBlock->bTalkedToTyrael = 0;
@@ -199,7 +199,7 @@ TEST_CASE("quests: A4Q1 Izual's death credits the killer, locks out others and a
     UNIT * pIzual = SpawnNear(pGame, tKiller.pUnit, kCain);
     REQUIRE(pIzual != nullptr);
     Set(pRecord, QUEST_TheFallenAngel, QUESTSTATE_Step0x03);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 3;
     pBlock->bSpawnTimerAdded = 0;
     pBlock->bIzualLocationSet = 0;
@@ -228,16 +228,16 @@ TEST_CASE("quests: A4Q1 Izual's death credits the killer, locks out others and a
     CHECK(Contains(tAway.Drain(), {0x5d, 0x16, 0x00, 0x0c}));
     // The timer: QuestUpdateSpawnIzual after 3 ticks, armed once.
     CHECK(pBlock->bSpawnTimerAdded == 1);
-    REQUIRE(pGame->pQuestControl->pTimer != nullptr);
-    CHECK(pGame->pQuestControl->pTimer->pfUpdate == A4Q1::QuestUpdateSpawnIzual);
-    CHECK(pGame->pQuestControl->pTimer->dwTimeout == 3);
-    D2QuestTimerStrc * pTimer = pGame->pQuestControl->pTimer;
+    REQUIRE(pGame->hsQuestList->pTimer != nullptr);
+    CHECK(pGame->hsQuestList->pTimer->pfUpdate == A4Q1::QuestUpdateSpawnIzual);
+    CHECK(pGame->hsQuestList->pTimer->dwTimeout == 3);
+    D2QuestTimerStrc * pTimer = pGame->hsQuestList->pTimer;
     A4Q1::MonsterKilledCallback(pQuest, &tKill);
-    CHECK(pGame->pQuestControl->pTimer == pTimer);
+    CHECK(pGame->hsQuestList->pTimer == pTimer);
 
     // Not introduced: no credit, no location; the state still moves to 4.
     ClearFallenAngel(pRecord);
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     pQuest->nStateFlag = 3;
     pBlock->bIzualLocationSet = 0;
     A4Q1::MonsterKilledCallback(pQuest, &tKill);
@@ -290,9 +290,9 @@ TEST_CASE("quests: A4Q1 Tyrael's turn-in finishes the quest and grants two skill
     ClearFallenAngel(pRecord);
     pQuest->sQuestGUID.nPlayerCount = 0;
     pQuest->nStateFlag = 4;
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pForge->nStateFlag = 0;
-    pForge->bIsNotIntroduction = 1;
+    pForge->bInThisGame = 1;
     D2QuestArgStrc tReward = Message(pGame, tPlayer.pUnit, pTyrael, kTyrael, 0x2a4);
 
     // Without RewardAwaits: nothing.
@@ -373,7 +373,7 @@ TEST_CASE("quests: A4Q1 gossip picks Tyrael's and the ghost's lines from the sta
     REQUIRE(pGhost != nullptr);
     ClearFallenAngel(pRecord);
     pQuest->sQuestGUID.nPlayerCount = 0;
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 1;
     auto Says = [&](UNIT * pNpc) { return Gossip(A4Q1::NpcActivateCallback, pQuest, pGame, tPlayer.pUnit, pNpc); };
 
@@ -394,11 +394,11 @@ TEST_CASE("quests: A4Q1 gossip picks Tyrael's and the ghost's lines from the sta
     Set(pRecord, QUEST_TheFallenAngel, QUESTSTATE_JustCompleted);
     CHECK(Says(pTyrael) == std::vector<int>{0x2a4});
     // Not introduced: silent.
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     pQuest->nStateFlag = 1;
     CHECK(Says(pTyrael).empty());
     // The ghost after Step0x05 falls through to the stage table (row 0 has no ghost line).
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     Set(pRecord, QUEST_TheFallenAngel, QUESTSTATE_Step0x05);
     CHECK(Says(pGhost).empty());
     // RewardAwaits: row 3; a participant: row 4 (0x2a4); Completed: silent.
@@ -434,7 +434,7 @@ TEST_CASE("quests: A4Q1 filters, notify, party helpers and journal restore") {
 
     // ActiveFilter: Tyrael while journal state 1 or RewardAwaits; the ghost until Step0x05; nothing
     // once Completed or before the introduction.
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 1;
     CHECK(A4Q1::ActiveFilter(pQuest, kTyrael, tPlayer.pUnit, pRecord, nullptr));
     pQuest->nStateFlag = 2;
@@ -447,16 +447,16 @@ TEST_CASE("quests: A4Q1 filters, notify, party helpers and journal restore") {
     CHECK_FALSE(A4Q1::ActiveFilter(pQuest, kIzualGhost, tPlayer.pUnit, pRecord, nullptr));
     Set(pRecord, QUEST_TheFallenAngel, QUESTSTATE_Completed);
     CHECK_FALSE(A4Q1::ActiveFilter(pQuest, kTyrael, tPlayer.pUnit, pRecord, nullptr));
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     ClearFallenAngel(pRecord);
     CHECK_FALSE(A4Q1::ActiveFilter(pQuest, kIzualGhost, tPlayer.pUnit, pRecord, nullptr));
 
     // SequenceFilter: live and unfinished -> true without chaining; finished -> Hell's Forge's filter
     // (forge introduced at state 0: bumps to 1, returns true).
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 3;
     pForge->nStateFlag = 0;
-    pForge->bIsNotIntroduction = 1;
+    pForge->bInThisGame = 1;
     CHECK(A4Q1::SequenceFilter(pQuest));
     CHECK(pForge->nStateFlag == 0);
     pQuest->nStateFlag = 5;
@@ -545,14 +545,14 @@ TEST_CASE("quests: A4Q1 the Izual helpers in A4Q2.cpp broadcast journal 2 and te
     D2QuestDataA4Q1Strc * pBlock = pQuest->pQuestSpecificData.pA4Q1;
 
     // NotifyIzualKilledToPlayers: introduced and journal < 2 -> journal 2; at 2 it stays.
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlagPrev = 1;
     A4Q2::NotifyIzualKilledToPlayers(pGame);
     CHECK(pQuest->nStateFlagPrev == 2);
     pQuest->nStateFlagPrev = 3;
     A4Q2::NotifyIzualKilledToPlayers(pGame);
     CHECK(pQuest->nStateFlagPrev == 3);
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     pQuest->nStateFlagPrev = 0;
     A4Q2::NotifyIzualKilledToPlayers(pGame);
     CHECK(pQuest->nStateFlagPrev == 0);

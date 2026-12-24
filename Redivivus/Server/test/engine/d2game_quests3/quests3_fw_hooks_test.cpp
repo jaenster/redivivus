@@ -293,7 +293,7 @@ TEST_CASE("quests: QUESTS the Golden Bird drop arms on an Act III kill and the c
     D2QuestDataStrc * pBlade = Quest(pGame, QUESTINT_BladeOfTheOldReligion);
     REQUIRE((pBird && pBlade));
     D2QuestDataA3Q4Strc * pData = pBird->pQuestSpecificData.pA3Q4;
-    pBird->bIsNotIntroduction = 1;
+    pBird->bInThisGame = 1;
     pData->bBirdDropEnabled = 1;
     pData->bCanDropBird = 1;
     pData->bBossKillTracking = false;

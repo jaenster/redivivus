@@ -40,7 +40,7 @@ typedef BOOL (__fastcall *fpTimerFunctionUnit)(::SGAMEDATA * pGame, ::UNIT * pUn
 #endif
 
 namespace D2Game::GAME::Event::Dispatch {
-int aTimerIndexUnitTypeLookupTable[6] = { 0x0, 0x1, 0x3, 0x2, 0x4, -0x1 }; D2_GLOBAL_GUARD(aTimerIndexUnitTypeLookupTable, "D2Game::GAME::Event::Dispatch::aTimerIndexUnitTypeLookupTable");
+int aTimerIndexUnitTypeLookupTable[6] = { 0x0, 0x1, 0x3, 0x2, 0x4, EVENT_LIST_NONE }; D2_GLOBAL_GUARD(aTimerIndexUnitTypeLookupTable, "D2Game::GAME::Event::Dispatch::aTimerIndexUnitTypeLookupTable");
 } // namespace D2Game::GAME::Event::Dispatch
 
 namespace D2Game::GAME::Event {
@@ -130,7 +130,7 @@ static inline void ReturnTimerToPool(D2TimerQueueStrc * pTimerQueue, D2TimerStrc
     pTimer->pNextTimerList = pPool->pFirstList;
     pTimer->pPrevTimerList = nullptr;
     pPool->pFirstList = pTimer;
-    pTimer->nFlags = 2;
+    pTimer->nFlags = EVENT_UNREGISTERED_FLAG;
 }
 
 // Recycles a timer back to the free pool. Unlinks the timer from three data structures: unit timer list (pNextTimerOnUnit chain), dispatch bucket (pActiveTimersByType[nFrame & 0x3F]), and immediate list (pTimerListByType). Sets flag 0x8 if timer is currently executing (defer removal), otherwise immediately returns to pFirstList free pool.
@@ -198,7 +198,7 @@ static D2TimerStrc * sAllocTimerToUnit(::SGAMEDATA * pGame, ::UNIT * pUnit) {
       nUnitGUID = UnitGetId(pUnit);
     }
 
-    pTimer->nFlags &= 0xfffd;
+    pTimer->nFlags &= ~EVENT_UNREGISTERED_FLAG;
     pTimer->nUnitGUID = nUnitGUID;
     return pTimer;
 }
@@ -578,7 +578,7 @@ static void __stdcall sTriggerTimerInternal(::SGAMEDATA * pGame, ::UNIT * pUnit,
     UNIT_TYPE eUnitType;
     D2TimerStrc* pPrevHead;
     D2TimerStrc** ppTimerListHead;
-    if (nTimerType >= 0xf) {
+    if (nTimerType >= NUM_EVENTS) {
       return;
     }
 
@@ -629,7 +629,7 @@ void __fastcall TriggerWithCallback(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Time
 static void __stdcall sSetEventInternal(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2TimerTypeDWORD eTimerType, int32_t nFrame, fpTimerFunctionUnit fpFunction, int32_t nEventKey, int32_t nEventData) {
     D2TimerStrc** ppDispatchBucket;
     uint32_t nFrameBucket;
-    if ((int)eTimerType >= 0xf) {
+    if ((int)eTimerType >= (int)NUM_EVENTS) {
       return;
     }
     if (nFrame == -1) {

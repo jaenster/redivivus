@@ -1214,7 +1214,7 @@ void __fastcall AddStringData(D2DialogStrc * pDialog, uint16_t * szString, uint3
     RECT nDialogX;
     int32_t nErrLine;
     int nIndex = pDialog->NumLines;
-    if (!(nIndex < 10)) {
+    if (!(nIndex < MAX_DIALOG_LINES)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x552);
       exit(-1);
     }

@@ -140,11 +140,11 @@ TEST_CASE("quests: Quest40 first lines follow the npc and the player class") {
     // Malah's answer opens Siege on Harrogath (state 0 -> 1) while it is live; not when closed.
     D2QuestDataStrc * pSiege = Quest(pGame, QUESTINT_SiegeOnHaggorath);
     D2QuestArgStrc tMalahLine = MakeMessageArg(pGame, tNec.pUnit, kMalah, 0x4e45);
-    pSiege->bIsNotIntroduction = 0;
+    pSiege->bInThisGame = 0;
     pSiege->nStateFlag = 0;
     Q40::ScrollMessageCallback(pQuest, &tMalahLine);
     CHECK(pSiege->nStateFlag == 0);
-    pSiege->bIsNotIntroduction = 1;
+    pSiege->bInThisGame = 1;
     Q40::ScrollMessageCallback(pQuest, &tMalahLine);
     CHECK(pSiege->nStateFlag == 1);
     pSiege->nStateFlag = 2;
@@ -177,7 +177,7 @@ TEST_CASE("quests: Quest40 the Harrogath Anya preset spawns her once rescued") {
 
     // Anya rescued (state 2), not yet in town: the preset records itself, runs the Prison of Ice chain and
     // spawns the town Anya (0x200) at the preset.
-    pPrison->bIsNotIntroduction = 1;
+    pPrison->bInThisGame = 1;
     pPrison->nStateFlag = 6;
     pBlock->nAnyaState = 2;
     pBlock->bFrozenAnyaSpawned = 0;

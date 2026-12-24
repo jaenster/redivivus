@@ -70,13 +70,13 @@ bool Think(Duel & t) {
     D2AiParamStrc tParam;
     memset(&tParam, 0, sizeof(tParam));
     tParam.ptAi = D2Game::Ai::AiGeneral::GetAiGeneralFromUnitInline(t.pMonster);
-    tParam.pMonStats = MonStats(t.pMonster->nClassId);
-    tParam.pMonStats2 = D2Game::Monster::MonsterRegion::GetMonStats2TxtFromUnitInline(t.pMonster);
+    tParam.ptStats = MonStats(t.pMonster->nClassId);
+    tParam.ptStats2 = D2Game::Monster::MonsterRegion::GetMonStats2TxtFromUnitInline(t.pMonster);
     tParam.pTarget = t.pTarget;
     tParam.nDistanceToTarget = D2Game::Monster::AI::GetDistance(t.pMonster, t.pTarget);
     tParam.bEngagedInCombat = 1;
     D2AiListStrc * pAi = D2Game::Monster::AI::GetAiFuncFromTable(t.pMonster, 0);
-    if (!tParam.ptAi || !tParam.pMonStats2 || !pAi || !pAi->fpMain) {
+    if (!tParam.ptAi || !tParam.ptStats2 || !pAi || !pAi->fpMain) {
         return false;
     }
     pAi->fpMain(GetWorld()->pGame, t.pMonster, &tParam);

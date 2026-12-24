@@ -66,7 +66,7 @@ TEST_CASE("quests: A2Q6 Tyrael's portal home moves the quest to 4 and locks the 
     REQUIRE(tMove.Ok());
     SpawnScope tSpawn(pGame);
 
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 3;
     pBlock->bTyraelPortalSpawnLock = 0;
     pBlock->bTyraelPortalFlag = 0;
@@ -147,13 +147,13 @@ TEST_CASE("quests: A2Q6 Drognan's second hint is withheld once the sanctuary is 
     ScopedNpc tDrognan(tPlayer, kDrognan);
     REQUIRE(tDrognan.Get());
     pQuest->sQuestGUID.nPlayerCount = 0;
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 2;  // gdwQ12QuestStateMessages[2] = 1
 
-    D2Common::QuestRecord::UnsetQuestState(pGame->pQuestControl->pQuestFlags, QUEST_TheArcaneSanctuary, QUESTSTATE_JustCompleted);
+    D2Common::QuestRecord::UnsetQuestState(pGame->hsQuestList->pQuestFlags, QUEST_TheArcaneSanctuary, QUESTSTATE_JustCompleted);
     CHECK(Gossip(A2Q6::NpcActivateCallback, pQuest, tPlayer, tDrognan.Get()) == GossipStrings(pQuest, 1, kDrognan));
     // Row 1 for Drognan with the game's Arcane Sanctuary JustCompleted: no line.
-    D2Common::QuestRecord::SetQuestState(pGame->pQuestControl->pQuestFlags, QUEST_TheArcaneSanctuary, QUESTSTATE_JustCompleted);
+    D2Common::QuestRecord::SetQuestState(pGame->hsQuestList->pQuestFlags, QUEST_TheArcaneSanctuary, QUESTSTATE_JustCompleted);
     CHECK(Gossip(A2Q6::NpcActivateCallback, pQuest, tPlayer, tDrognan.Get()).empty());
 }
 
@@ -178,7 +178,7 @@ TEST_CASE("quests: A2Q6 the tomb chamber object starts open unless the portal is
     // not live -> 2; created -> 2; pending -> 2; otherwise -> 0.
     const Row aRows[4] = {{0, 0, 0, 2}, {1, 1, 0, 2}, {1, 0, 1, 2}, {1, 0, 0, 0}};
     for (int i = 0; i < 4; i++) {
-        pQuest->bIsNotIntroduction = (uint8_t)aRows[i].bLive;
+        pQuest->bInThisGame = (uint8_t)aRows[i].bLive;
         pBlock->bPortalCreated = (uint8_t)aRows[i].bCreated;
         pBlock->bPortalCreatePending = (uint8_t)aRows[i].bPending;
         pBlock->bChamberObjectPresent = 0;
@@ -223,7 +223,7 @@ TEST_CASE("quests: A2Q6 the Summoner's hook does nothing while The Summoner is c
     ::SGAMEDATA * pGame = tPlayer.pGame;
     QuestScope tScope(pGame);
     D2QuestDataStrc * pSummoner = Quest(pGame, QUESTINT_TheSummoner);
-    pSummoner->bIsNotIntroduction = 0;
+    pSummoner->bInThisGame = 0;
     pSummoner->nStateFlag = 0;
     pSummoner->pQuestSpecificData.pA2Q5->bSummonerAiActivated = 0;
     A2Q6::AICallbackSummoner(pGame, nullptr);

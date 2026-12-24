@@ -333,7 +333,7 @@ static int gaKeyBindingsDefault[285] = {
     -0x10000,
     0x0
 }; D2_STATIC_GUARD(gaKeyBindingsDefault, "gaKeyBindingsDefault");
-D2CmdBindingStrc sgtKeyFunctions[57] = {
+D2CmdBindingStrc sgtKeyFunctions[NUM_CMD] = {
     {
         /* .pfnHandler = */ &D2Client::CmdToggleCharScreen,
         /* .FKeyLift = */ nullptr,
@@ -620,8 +620,8 @@ D2CmdBindingStrc sgtKeyFunctions[57] = {
         /* .nHasParam = */ 0x0
     }
 }; D2_GLOBAL_GUARD(sgtKeyFunctions, "sgtKeyFunctions");
-static D2CmdBindingStrc gaCmdHandlerTable[57] = { {} }; D2_STATIC_GUARD(gaCmdHandlerTable, "gaCmdHandlerTable");
-static D2CmdBindingStrc gnCmdTableMax[57] = { {} }; D2_STATIC_GUARD(gnCmdTableMax, "gnCmdTableMax");
+static D2CmdBindingStrc gaCmdHandlerTable[NUM_CMD] = { {} }; D2_STATIC_GUARD(gaCmdHandlerTable, "gaCmdHandlerTable");
+static D2CmdBindingStrc gnCmdTableMax[NUM_CMD] = { {} }; D2_STATIC_GUARD(gnCmdTableMax, "gnCmdTableMax");
 static D2UIFlagInitStrc gsUICmdTblFlagInit[4] = {
     {
         /* .eEventType = */ 0x0,
@@ -965,7 +965,7 @@ void __stdcall RebuildDerivedBindings() {
     sgpfnMouse5DownFn = 0;
     sgpfnMouse5LiftFn = 0;
     for (int i = 0; i < (int)(sizeof(sgCurrCmdMapping) / sizeof(sgCurrCmdMapping[0])); i++) {
-      if (sgCurrCmdMapping[i].wKeyCode > 0xdf && sgCurrCmdMapping[i].eCmd < 0x39) {
+      if (sgCurrCmdMapping[i].wKeyCode > 0xdf && sgCurrCmdMapping[i].eCmd < NUM_CMD) {
         switch (sgCurrCmdMapping[i].wKeyCode) {
           case 0x100:
             if (sCheckMouseButtonBinding(sgCurrCmdMapping[i].eCmd, sgCurrCmdMapping[i].wKeyCode, nullptr)) {
@@ -1927,7 +1927,7 @@ void __stdcall WindowsKeyPressedEvent(PARAMS * pMsg) {
     int nIndex = 0;
     const D2KeyBindStrc* pBinding = sgCurrCmdMapping;
     const D2KeyBindStrc* pEnd = sgCurrCmdMapping + sizeof(sgCurrCmdMapping) / sizeof(sgCurrCmdMapping[0]);
-    while ((uint32_t)pBinding->wKeyCode != pMsg->wparam || (nCmdIndex = pBinding->eCmd , nCmdIndex == 0xffff) || nCmdIndex >= 0x39 || nCmdIndex > 0xdf || !sgtKeyFunctions[nCmdIndex].FKeyDown) {
+    while ((uint32_t)pBinding->wKeyCode != pMsg->wparam || (nCmdIndex = pBinding->eCmd , nCmdIndex == 0xffff) || nCmdIndex >= NUM_CMD || nCmdIndex > 0xdf || !sgtKeyFunctions[nCmdIndex].FKeyDown) {
       ++pBinding;
       ++nIndex;
       if (reinterpret_cast<intptr_t>(pBinding) >= reinterpret_cast<intptr_t>(pEnd)) {
@@ -1958,7 +1958,7 @@ void __stdcall InputDispatchKeyCommand(PARAMS * pMsg) {
     int nBindingIndex = 0;
     const D2KeyBindStrc* pBinding = sgCurrCmdMapping;
     const D2KeyBindStrc* pEnd = sgCurrCmdMapping + sizeof(sgCurrCmdMapping) / sizeof(sgCurrCmdMapping[0]);
-    while ((uint32_t)pBinding->wKeyCode != pMsg->wparam || (nCmdIndex = pBinding->eCmd , nCmdIndex == 0xffff) || nCmdIndex >= 0x39 || nCmdIndex > 0xdf || !sgtKeyFunctions[nCmdIndex].FKeyLift) {
+    while ((uint32_t)pBinding->wKeyCode != pMsg->wparam || (nCmdIndex = pBinding->eCmd , nCmdIndex == 0xffff) || nCmdIndex >= NUM_CMD || nCmdIndex > 0xdf || !sgtKeyFunctions[nCmdIndex].FKeyLift) {
       ++pBinding;
       ++nBindingIndex;
       if (reinterpret_cast<intptr_t>(pBinding) >= reinterpret_cast<intptr_t>(pEnd)) {
@@ -2066,7 +2066,7 @@ void __stdcall LoadUserKeyBindings() {
 
           next_command:
           nCmdIndex++;
-          if (nCmdIndex >= 0x39) {
+          if (nCmdIndex >= NUM_CMD) {
             nCmdIndex = 0;
             pDstTable = &wFileMagic.aBindings[0].wKeyCode;
             do {

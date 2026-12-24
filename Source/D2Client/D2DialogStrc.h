@@ -71,7 +71,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DialogStrc {
     /* 0x05C */ int32_t eHighlight; // 1 = text highlight color, 2 = animated cursor icons
     /* 0x060 */ int (__stdcall *fpDialogFunc1)();
     /* 0x064 */ int (__stdcall *fpDialogFunc2)();
-    /* 0x068 */ D2DialogStringData aStringData[10];
+    /* 0x068 */ D2DialogStringData aStringData[MAX_DIALOG_LINES];
     /* 0xB08 */ struct D2DialogSubStrc * pDialogSub;
     /* 0xB0C */ struct D2DialogStrc * pPrev;
 }; D2_PACKED_END

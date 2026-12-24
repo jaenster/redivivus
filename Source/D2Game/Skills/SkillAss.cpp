@@ -1325,7 +1325,7 @@ BOOL __fastcall CastScatterMissiles(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT 
     memset(&sSkillArg, 0, sizeof(sSkillArg));
     sSkillArg.nFlags = 0x420;
     sSkillArg.pOwner = pOwner;
-    sSkillArg.pMissile = pUnit;
+    sSkillArg.hSpawnLocation = pUnit;
     sSkillArg.eSkillNo = eSkill;
     sSkillArg.nSkillLevel = nSkillLevel;
     sSkillArg.nMissileTxtNo = pMissileTxtId;
@@ -1786,7 +1786,7 @@ BOOL __fastcall SrvDoFuncBladeFury(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skill
       sSkillArg.nUnitX = nCursorX;
       sSkillArg.nFlags = 0x20;
       sSkillArg.pOwner = pUnit;
-      sSkillArg.pMissile = pUnit;
+      sSkillArg.hSpawnLocation = pUnit;
       sSkillArg.nUnitY = nCursorY;
       MISSILES::Missiles::CreatingMissile(pGame, &sSkillArg);
       bMissileCreated = 1;

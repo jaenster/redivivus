@@ -40,7 +40,7 @@ D2AnimDataStrc * __fastcall AllocTxtAnimTbls(D2PoolManagerStrc * pMemory) {
     memset(pAnimTbls, 0, sizeof(D2AnimDataStrc));
     wsprintfA(szFilePath, "%s\\AnimData.d2", "DATA\\GLOBAL");
     D2AnimDataBucketStrc* pArchive = (D2AnimDataBucketStrc*)D2Hell::D2FileAllocAndLoadD2File(pMemory, szFilePath, nullptr, ".\\DATATBLS\\AnimTbls.cpp", 0x8a);
-    pAnimTbls->pRecords = (D2AnimDataRecordStrc*)pArchive;
+    pAnimTbls->pbMemBlock = (D2AnimDataRecordStrc*)pArchive;
     D2AnimDataBucketStrc** pHashEntry = pAnimTbls->pHashTable;
     int nHashBucketCount = 0x100;
     do {
@@ -50,7 +50,7 @@ D2AnimDataStrc * __fastcall AllocTxtAnimTbls(D2PoolManagerStrc * pMemory) {
       nHashBucketCount--;
     } while (nHashBucketCount);
 
-    pAnimTbls->pDefaultRecord.nFrames = 0x800;
+    pAnimTbls->pDefaultRecord.dwFrames = 0x800;
     pAnimTbls->pDefaultRecord.nAnimSpeed = 0x100;
     return pAnimTbls;
 }
@@ -65,7 +65,7 @@ void __fastcall AnimDataFreeAnimDataRecord(D2AnimDataStrc * pAnimData) {
       return;
     }
 
-    D2_FREE_AT(pAnimData->pRecords, ".\\DATATBLS\\AnimTbls.cpp", 0xbe);
+    D2_FREE_AT(pAnimData->pbMemBlock, ".\\DATATBLS\\AnimTbls.cpp", 0xbe);
     D2_FREE_POOL_AT(nullptr, pAnimData, ".\\DATATBLS\\AnimTbls.cpp", 0xbf);
 }
 
@@ -189,9 +189,9 @@ BOOL __stdcall AnimDataGetFramesSpeedAndTrigger(char * pszName, uint32_t * pnFra
     uint32_t nFrameIndex;
     D2AnimDataRecordStrc* pRecord = sAnimDataGetRecordByNameHash(pszName);
     if (pRecord) {
-      *pnFrameCount = pRecord->nFrames;
+      *pnFrameCount = pRecord->dwFrames;
       *pnAnimSpeed = pRecord->nAnimSpeed;
-      for (nFrameIndex = 0; nFrameIndex < (uint32_t)pRecord->nFrames; nFrameIndex++) {
+      for (nFrameIndex = 0; nFrameIndex < (uint32_t)pRecord->dwFrames; nFrameIndex++) {
         if (nFrameIndex >= 0x90 || pRecord->pFrameFlags[nFrameIndex]) {
           break;
         }
@@ -203,7 +203,7 @@ BOOL __stdcall AnimDataGetFramesSpeedAndTrigger(char * pszName, uint32_t * pnFra
 
     D2AnimDataStrc* pAnimTbls;
     pAnimTbls = DataTbls::AnimTblsGet();
-    *pnFrameCount = pAnimTbls->pDefaultRecord.nFrames;
+    *pnFrameCount = pAnimTbls->pDefaultRecord.dwFrames;
     *pnAnimSpeed = pAnimTbls->pDefaultRecord.nAnimSpeed;
     *pnTriggerFrame = *pnFrameCount;
     return 0;

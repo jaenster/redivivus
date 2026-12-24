@@ -25,7 +25,7 @@ bool Holds(TestPlayer & t, uint32_t nCode) {
 
 uint8_t Status(D2QuestDataStrc * pQuest, TestPlayer & t) {
     uint8_t n = 0xff;
-    CHECK(A5Q3::StatusFilter(pQuest, t.pUnit, t.pGame->pQuestControl->pQuestFlags, Record(t), &n));
+    CHECK(A5Q3::StatusFilter(pQuest, t.pUnit, t.pGame->hsQuestList->pQuestFlags, Record(t), &n));
     return n;
 }
 
@@ -39,7 +39,7 @@ TEST_CASE("quests: A5Q3 ActiveFilter shows the mark per npc and record") {
     QuestScope tScope(p->pGame);
     D2QuestDataStrc * pQuest = Prison(p->pGame);
     D2BitBufferStrc * pRecord = Record(*p);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->pQuestSpecificData.pA5Q3->nIceItemCount = 0;
 
     // Malah 0x201: state 1 -> mark; state 4 with no scroll in the game -> mark; state 2 -> none.
@@ -98,9 +98,9 @@ TEST_CASE("quests: A5Q3 StatusFilter maps the record to the journal byte") {
     CHECK(Status(pQuest, *p) == 5);
     ClearQuest(pRecord, QUEST_PrisonOfIce);
     // Closed for the game -> 0.
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     CHECK(Status(pQuest, *p) == 0);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     // No scroll anywhere, CannotComplete -> 0xc.
     Set(pRecord, QUEST_PrisonOfIce, QUESTSTATE_CannotCompleteQuestInGame);
     CHECK(Status(pQuest, *p) == 0xc);
@@ -131,14 +131,14 @@ TEST_CASE("quests: A5Q3 SequenceFilter opens the quest, then chains to Betrayal"
     QuestScope tScope(pGame);
     D2QuestDataStrc * pQuest = Prison(pGame);
     D2QuestDataStrc * pBetrayal = Quest(pGame, QUESTINT_BetrayalOfHaggorath);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 0;
     CHECK(A5Q3::SequenceFilter(pQuest));
     CHECK(pQuest->nStateFlag == 1);
     // Finished (state 5): nSequenceQuestId 34 is consumed as internal slot 34, A5Q4 (docs/quests.md,
     // the sequence chain), whose filter opens Betrayal 0 -> 1.
     pQuest->nStateFlag = 5;
-    pBetrayal->bIsNotIntroduction = 1;
+    pBetrayal->bInThisGame = 1;
     pBetrayal->nStateFlag = 0;
     CHECK(A5Q3::SequenceFilter(pQuest));
     CHECK(pQuest->nStateFlag == 5);
@@ -157,7 +157,7 @@ TEST_CASE("quests: A5Q3 Malah's first talk moves the quest to state 2") {
     D2BitBufferStrc * pRecord = Record(*p);
     ScopedNpc tMalah(*p, kMalah);
     REQUIRE(tMalah.Get() != nullptr);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 1;
     pQuest->nStateFlagPrev = 0;
     p->Drain();
@@ -224,7 +224,7 @@ TEST_CASE("quests: A5Q3 Malah's scroll frees Anya and both rewards complete the 
     REQUIRE(tMalah.Get() != nullptr);
     REQUIRE(tAnya.Get() != nullptr);
     PortalFlagReset tFlag(D2Common::Units::UnitGetRoom(p->pUnit));
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 3;
     pQuest->nStateFlagPrev = 1;
     pBlock->nIceItemCount = 0;
@@ -287,7 +287,7 @@ TEST_CASE("quests: A5Q3 Malah's scroll frees Anya and both rewards complete the 
     tOp.sArg.hObject = pIce;
     tOp.hPlayer = p->pUnit;
     tOp.nObjectClassId = 0x22e;
-    D2QuestTimerStrc * pTimerBefore = pGame->pQuestControl->pTimer;
+    D2QuestTimerStrc * pTimerBefore = pGame->hsQuestList->pTimer;
     CHECK(A5Q3::OperateFuncRescueAnyaFromPortal(&tOp) == 0);
     CHECK_FALSE(Holds(*p, kIce));
     CHECK(pBlock->nIceItemCount == 0);
@@ -299,9 +299,9 @@ TEST_CASE("quests: A5Q3 Malah's scroll frees Anya and both rewards complete the 
     CHECK(pBlock->bTransformComplete == 1);
     CHECK(pBlock->nTransformX == D2Common::Units::GetXPosFromDynamicPathUnit(pIce));
     CHECK(pBlock->nTransformY == D2Common::Units::GetYPosFromDynamicPathUnit(pIce));
-    REQUIRE(pGame->pQuestControl->pTimer != pTimerBefore);
-    CHECK(pGame->pQuestControl->pTimer->pfUpdate == A5Q3::TransformFrozenAnya);
-    CHECK(pGame->pQuestControl->pTimer->dwTimeout == 1);
+    REQUIRE(pGame->hsQuestList->pTimer != pTimerBefore);
+    CHECK(pGame->hsQuestList->pTimer->pfUpdate == A5Q3::TransformFrozenAnya);
+    CHECK(pGame->hsQuestList->pTimer->dwTimeout == 1);
     // The player who freed her is not locked out.
     CHECK_FALSE(Has(pRecord, QUEST_PrisonOfIce, QUESTSTATE_CannotCompleteQuestInGame));
 

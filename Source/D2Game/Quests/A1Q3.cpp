@@ -146,7 +146,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
           if (nPartyId != 0xFFFF) {
             UNIT::Party::ExecuteFuncForEveryPartyMember(pQuestArgs->pGame, nPartyId, (::fpPartyMemberFunction)AutoCompleteIfHighLevel, nullptr);
           }
-          if (pQuestData->bIsNotIntroduction != '\0') {
+          if (pQuestData->bInThisGame != '\0') {
             if (pQuestData->nStateFlag == 4) {
               SetStateFlag(pQuestData, 5, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q3.cpp", 0xf7);
               pA1Q3Data->bQuestAccepted = 1;
@@ -263,7 +263,7 @@ void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
     BOOL bQuestState;
     ::SGAMEDATA* pGame;
     int t2_c2 = pQuestArgs->sQuestArgs.sLevelChange.nOldLevel;
-    if (pQuestData->bIsNotIntroduction == '\0') {
+    if (pQuestData->bInThisGame == '\0') {
       pQuestData->sStateFunctions.pCallback[QUESTCALLBACK_CHANGEDLEVEL] = (QUESTCALLBACKFN)0x0;
       return;
     }
@@ -300,7 +300,7 @@ void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
 // MallusHandler (A1Q3) — invoked when the Malus item count drops to 0 (see Q03_Callback_06). If the Malus had been taken: advance nStateFlag to 3, set eFlags, broadcast state 1 (RewardAwaits/intro), clear bMalusTaken-area flag, then locate the dropped Malus unit (FindUnitFromTable, classId 0x6c = the Malus object) and flag it for update; if not found, clear bMalusTaken. No quest-record bit writes (state via broadcast).
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a1q3.cpp
 static bool __stdcall MallusHandler(D2QuestDataStrc * pQuestData) {
-    if (pQuestData->bIsNotIntroduction == '\0') {
+    if (pQuestData->bInThisGame == '\0') {
       return false;
     }
 
@@ -354,7 +354,7 @@ static inline void SetMalusInHandState(D2QuestDataStrc * pQuestData) {
 // 1.14d mac: 002199b1
 void __fastcall PlayerJoinedGameCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     ::UNIT* pQuestItem = ITEMS::Items::Drop::HasQuestItem(pQuestArgs->pGame, pQuestArgs->pPlayer, 0x206d6468);
-    if (!(pQuestItem && pQuestData->bIsNotIntroduction != '\0' && pQuestData->nStateFlag != 5)) {
+    if (!(pQuestItem && pQuestData->bInThisGame != '\0' && pQuestData->nStateFlag != 5)) {
       return;
     }
 
@@ -370,7 +370,7 @@ void __fastcall PlayerJoinedGameCallback(D2QuestDataStrc * pQuestData, D2QuestAr
 // Q03_Callback_09 (A1Q3) — item-drop/remove hook (handler slot 9). When the Malus leaves the player (and nStateFlag != 5): decrement nQuestItemCount; if it hits 0 and bMalusTaken and nMalusMode==2, broadcast state 3 via NpcGossipHandler. No quest-record writes.
 // 1.14d mac: 00219949
 void __fastcall PlayerDroppedWithQuestItemCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
-    if (!(pQuestData->bIsNotIntroduction != '\0' && pQuestData->nStateFlag != 5)) {
+    if (!(pQuestData->bInThisGame != '\0' && pQuestData->nStateFlag != 5)) {
       return;
     }
 
@@ -395,7 +395,7 @@ void __fastcall PlayerLeavesGameCallback(D2QuestDataStrc * pQuestData, D2QuestAr
 // Q03_Callback_06 (A1Q3) — handler slot 6; another Malus-count decrement path. If in-progress: decrement nQuestItemCount; when it reaches 0 and nMalusMode==2, call MallusHandler (which advances nStateFlag to 3 and broadcasts RewardAwaits). No direct quest-record writes.
 // 1.14d mac: 00219ac7
 void __fastcall CallbackUnknown1(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
-    if (pQuestData->bIsNotIntroduction == '\0') {
+    if (pQuestData->bInThisGame == '\0') {
       return;
     }
 
@@ -427,7 +427,7 @@ BOOL __fastcall OperateFuncUseMalus(D2ObjectOperateFnArg * pOperation) {
     } else {
       ePlayerAnimMode = UnitGetMode(pTemp);
     }
-    if (pQuestData->bIsNotIntroduction == '\0') {
+    if (pQuestData->bInThisGame == '\0') {
       D2Common::Units::ChangeAnimMode(pTemp, OBJECT_MODE_OPENED);
       UNIT::SUnit::InitUpdateEventAttachEventSound(pOperation->hPlayer, 0x13, pOperation->hPlayer);
       return 0;
@@ -569,7 +569,7 @@ bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, ::UNIT * pUnit, D2Bit
       }
     } else {
       int nRecordState;
-      if (pQuestData->bIsNotIntroduction != '\0') {
+      if (pQuestData->bInThisGame != '\0') {
         /* GetQuestState(JustCompleted=0xd) — just turned in self game */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBufferEx, QUEST_ToolsOfTheTrade, QUESTSTATE_JustCompleted);
         if (bQuestState) {
           /* GetQuestState(RewardAwaits=1) — status 0x10a if reward pending else 0xd */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBufferEx, QUEST_ToolsOfTheTrade, QUESTSTATE_RewardAwaits);
@@ -605,11 +605,11 @@ bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
     bool bResult;
     D2QuestDataStrc* pSeqQuestData;
     BOOL bIsBad;
-    if (!pQuestData->nStateFlag && pQuestData->bIsNotIntroduction == '\x01') {
+    if (!pQuestData->nStateFlag && pQuestData->bInThisGame == '\x01') {
       SetStateFlag(pQuestData, 1, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q3.cpp", 0x35a);
       return true;
     }
-    if (pQuestData->nStateFlag == 5 || pQuestData->bIsNotIntroduction == '\0') {
+    if (pQuestData->nStateFlag == 5 || pQuestData->bInThisGame == '\0') {
       pSeqQuestData = GetQuestDataByQuestNoInternal(pQuestData->pGame, pQuestData->nSequenceQuestId);
       if (pSeqQuestData) {
         /* FARPROC lpfn for IsBadCodePtr */ bIsBad = IsBadCodePtr((FARPROC)pQuestData->pSequence);

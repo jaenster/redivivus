@@ -166,12 +166,12 @@ TEST_CASE("units4: a boss's minion list releases its minions' owner links") {
     D2AiGeneralStrc * pAi1 = AiOf(pM1);
     D2AiGeneralStrc * pAi2 = AiOf(pM2);
     // A spawned fallen may already lead its group: its list is set aside and put back.
-    D2MonsterDataMinionList * pSavedList = pBossAi->pMinionList;
-    pBossAi->pMinionList = nullptr;
+    D2MonsterDataMinionList * pSavedList = pBossAi->ptParty;
+    pBossAi->ptParty = nullptr;
     struct ListBack {
         D2AiGeneralStrc * p;
         D2MonsterDataMinionList * pList;
-        ~ListBack() { p->pMinionList = pList; }
+        ~ListBack() { p->ptParty = pList; }
     } tListBack{pBossAi, pSavedList};
     AiKeep k0(pBossAi);
     AiKeep k1(pAi1);
@@ -195,25 +195,25 @@ TEST_CASE("units4: a boss's minion list releases its minions' owner links") {
     // AddMinionToList puts each new minion at the head.
     AiG::AddMinionToList(pGame, pBoss, pM1);
     AiG::AddMinionToList(pGame, pBoss, pM2);
-    REQUIRE(pBossAi->pMinionList != nullptr);
-    CHECK(V(pBossAi->pMinionList->nMinionGUID) == (int)pM2->dwId);
-    REQUIRE(pBossAi->pMinionList->pNext != nullptr);
-    CHECK(V(pBossAi->pMinionList->pNext->nMinionGUID) == (int)pM1->dwId);
+    REQUIRE(pBossAi->ptParty != nullptr);
+    CHECK(V(pBossAi->ptParty->nMinionGUID) == (int)pM2->dwId);
+    REQUIRE(pBossAi->ptParty->pNext != nullptr);
+    CHECK(V(pBossAi->ptParty->pNext->nMinionGUID) == (int)pM1->dwId);
 
     // FreeAiOfMinions (on a minion) unlinks that minion's node and clears its owner (-1, monster).
     AiG::FreeAiOfMinions(pM2);
     CHECK(V(pAi2->nOwnerGUIDEx) == -1);
-    REQUIRE(pBossAi->pMinionList != nullptr);
-    CHECK(V(pBossAi->pMinionList->nMinionGUID) == (int)pM1->dwId);
-    CHECK(pBossAi->pMinionList->pNext == nullptr);
+    REQUIRE(pBossAi->ptParty != nullptr);
+    CHECK(V(pBossAi->ptParty->nMinionGUID) == (int)pM1->dwId);
+    CHECK(pBossAi->ptParty->pNext == nullptr);
 
     // FreeAiOfMinionsLessSafe on a minion (its owner is not itself) does nothing.
     AiG::FreeAiOfMinionsLessSafe(pM1);
-    CHECK(pBossAi->pMinionList != nullptr);
+    CHECK(pBossAi->ptParty != nullptr);
     // On the boss: every node freed, each minion's owner cleared.
     AiG::AddMinionToList(pGame, pBoss, pM2);
     AiG::FreeAiOfMinionsLessSafe(pBoss);
-    CHECK(pBossAi->pMinionList == nullptr);
+    CHECK(pBossAi->ptParty == nullptr);
     CHECK(V(pAi1->nOwnerGUIDEx) == -1);
     CHECK(V(pAi2->nOwnerGUIDEx) == -1);
     CHECK(V(pAi1->eOwnerTypeEx) == (UNIT_TYPE)UNIT_MONSTER);

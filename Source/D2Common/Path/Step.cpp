@@ -108,7 +108,7 @@ static void __stdcall sDrlgPathUpdateUnitRoom(ROOM * pRoom, D2DynamicPathStrc * 
 // 1.14d mac: 00184032
 static void __stdcall sDrlgPathSetPathPosition(POINT tFixed, ROOM * pRoom, D2DynamicPathStrc * pDynamicPath) {
     if (pDynamicPath->dwFlags & 0x40000U) {
-      if (!Collision::DungeonFindRoomGame(pDynamicPath->pRoom, (uint32_t)tFixed.x >> 0x10, (uint32_t)tFixed.y >> 0x10)) {
+      if (!Collision::DungeonFindRoomGame(pDynamicPath->pRoom, (uint32_t)tFixed.x >> GAME_FIXED_SHIFT, (uint32_t)tFixed.y >> GAME_FIXED_SHIFT)) {
         pDynamicPath->nPathLength = 0;
         return;
       }
@@ -430,7 +430,7 @@ int32_t __fastcall DrlgPathAdvanceAlongPathPoints(D2DynamicPathStrc * pDynamicPa
 
     pDynamicPath->nVelocityX = pDynamicPath->dwVelocity * sDirVector.x >> 8;
     pDynamicPath->nVelocityY = pDynamicPath->dwVelocity * sDirVector.y >> 8;
-    const int bSamePos = (uint16_t)(nTargetX >> 0x10) == (uint16_t)((uint32_t)(pFixed->x + pDynamicPath->nVelocityX) >> 0x10) && (uint16_t)(nTargetY >> 0x10) == (uint16_t)((uint32_t)(pFixed->y + pDynamicPath->nVelocityY) >> 0x10);
+    const int bSamePos = (uint16_t)(nTargetX >> GAME_FIXED_SHIFT) == (uint16_t)((uint32_t)(pFixed->x + pDynamicPath->nVelocityX) >> GAME_FIXED_SHIFT) && (uint16_t)(nTargetY >> GAME_FIXED_SHIFT) == (uint16_t)((uint32_t)(pFixed->y + pDynamicPath->nVelocityY) >> GAME_FIXED_SHIFT);
     if (bForceDirection || bSamePos && bSetDirOnWaypoint) {
       DynamicPath::SetDirection(pDynamicPath, (uint8_t)nNewDirIndex);
     }
@@ -512,22 +512,22 @@ static BOOL __stdcall sTraceCollisionPath(D2CoordStrc tDelta, POINT * pFinalCoor
     nCurPosX = pDynamicPath->Coords.tFixed.x;
     nCurPosY = pDynamicPath->Coords.tFixed.y;
     D2PathPointStrc tCurCell;
-    tCurCell.nX = (uint16_t)(nCurPosX >> 0x10);
-    tCurCell.nY = (uint16_t)(nCurPosY >> 0x10);
+    tCurCell.nX = (uint16_t)(nCurPosX >> GAME_FIXED_SHIFT);
+    tCurCell.nY = (uint16_t)(nCurPosY >> GAME_FIXED_SHIFT);
     POINT tTarget = pDynamicPath->Coords.tFixed;
     tTarget.y += tDelta.nY;
     tTarget.x += tDelta.nX;
     D2PathPointStrc tTargetCell;
-    tTargetCell.nX = (uint16_t)((uint32_t)tTarget.x >> 0x10);
-    tTargetCell.nY = (uint16_t)((uint32_t)tTarget.y >> 0x10);
+    tTargetCell.nX = (uint16_t)((uint32_t)tTarget.x >> GAME_FIXED_SHIFT);
+    tTargetCell.nY = (uint16_t)((uint32_t)tTarget.y >> GAME_FIXED_SHIFT);
     const uint32_t bSaveCoords = pDynamicPath->dwFlags & 0x20000;
     while (tCurCell.nX != tTargetCell.nX || tCurCell.nY != tTargetCell.nY) {
       POINT tNext;
       tNext.x = nCurPosX + tStep.nX;
       tNext.y = nCurPosY + tStep.nY;
       D2PathPointStrc tNextCell;
-      tNextCell.nX = (uint16_t)((uint32_t)tNext.x >> 0x10);
-      tNextCell.nY = (uint16_t)((uint32_t)tNext.y >> 0x10);
+      tNextCell.nX = (uint16_t)((uint32_t)tNext.x >> GAME_FIXED_SHIFT);
+      tNextCell.nY = (uint16_t)((uint32_t)tNext.y >> GAME_FIXED_SHIFT);
       if (tCurCell.nX != tNextCell.nX || tCurCell.nY != tNextCell.nY) {
         if (!sCheckCollisionOnStep(tNextCell, tCurCell, pDynamicPath)) {
           pFinalCoords->x = (nCurPosX & 0xffff0000) + 0x8000;
@@ -805,11 +805,11 @@ static BOOL __stdcall sCalcMovementStep(POINT * pNewPos, uint32_t * pnSteps, D2D
     aNewFixed[0] = sVelocity.nX + nOldFixedX;
     aNewFixed[1] = sVelocity.nY + nOldFixedY;
     D2PathPointStrc tOldPos;
-    tOldPos.nX = nOldFixedX >> 16;
-    tOldPos.nY = nOldFixedY >> 16;
+    tOldPos.nX = nOldFixedX >> GAME_FIXED_SHIFT;
+    tOldPos.nY = nOldFixedY >> GAME_FIXED_SHIFT;
     D2PathPointStrc tNewPos;
-    tNewPos.nX = aNewFixed[0] >> 16;
-    tNewPos.nY = aNewFixed[1] >> 16;
+    tNewPos.nX = aNewFixed[0] >> GAME_FIXED_SHIFT;
+    tNewPos.nY = aNewFixed[1] >> GAME_FIXED_SHIFT;
     if (tOldPos.nX != tNewPos.nX || tOldPos.nY != tNewPos.nY) {
       if (pSkillsTxt->nDist && pSkillsTxt->eType != 8 && pSkillsTxt->eType != 0xb) {
         pSkillsTxt->nDist--;

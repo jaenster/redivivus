@@ -115,7 +115,7 @@ TEST_CASE("quests: A5Q3 level changes open the quest, clean up and lock out on t
     D2QuestDataStrc * pQuest = Prison(pGame);
     D2QuestDataA5Q3Strc * pBlock = pQuest->pQuestSpecificData.pA5Q3;
     D2BitBufferStrc * pRecord = Record(*p);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
 
     // Entering 0x70 at state 0 opens the quest (1) and runs the clean-up: the rescued Anya monster
     // (0x200) is killed and taken out of its room, the 0x202 unit is killed instantly (hit points 0),
@@ -226,7 +226,7 @@ TEST_CASE("quests: A5Q3 npc gossip rows follow the state and the record") {
     ScopedNpc tQual(*p, kQualKehk);
     REQUIRE(tMalah.Get() != nullptr);
     REQUIRE(tQual.Get() != nullptr);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pBlock->nIceItemCount = 0;
 
     // Malah at state 4, the scroll not yet given in this game: row 3.
@@ -248,9 +248,9 @@ TEST_CASE("quests: A5Q3 npc gossip rows follow the state and the record") {
     pQuest->nStateFlag = 5;
     CHECK(Gossip(A5Q3::NpcActivateCallback, pQuest, *p, tQual.Get()).empty());
     pQuest->nStateFlag = 2;
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     CHECK(Gossip(A5Q3::NpcActivateCallback, pQuest, *p, tQual.Get()).empty());
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     // A participant hears row 6.
     Q::AddPlayerToList(&pQuest->sQuestGUID, UnitGetId(p->pUnit));
     CHECK(Gossip(A5Q3::NpcActivateCallback, pQuest, *p, tQual.Get()) == GossipStrings(pQuest, 6, kQualKehk));
@@ -385,7 +385,7 @@ TEST_CASE("quests: A5Q3 join handlers restore the stage and lock Betrayal until 
     D2BitBufferStrc * pRecord = Record(*p);
     D2QuestArgStrc tStart = MakeArg(pGame, 0xd, p->pUnit, nullptr);
     pBlock->nIceItemCount = 0;
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     // Step0x03 -> state 3, journal 1; Step0x02 -> state 2, journal 1.
     Set(pRecord, QUEST_PrisonOfIce, QUESTSTATE_Step0x03);
     pQuest->nStateFlag = 0;
@@ -399,7 +399,7 @@ TEST_CASE("quests: A5Q3 join handlers restore the stage and lock Betrayal until 
     A5Q3::PlayerStartedGameCallback(pQuest, &tStart);
     CHECK(pQuest->nStateFlag == 2);
     // Closed for the game: nothing restored.
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     pQuest->nStateFlag = 0;
     A5Q3::PlayerStartedGameCallback(pQuest, &tStart);
     CHECK(pQuest->nStateFlag == 0);
@@ -408,7 +408,7 @@ TEST_CASE("quests: A5Q3 join handlers restore the stage and lock Betrayal until 
     // Event 14 once Prison is closed (or past state 5) with Betrayal live: a joiner without the rescue
     // gets Betrayal CannotComplete; with Prison done, not.
     D2QuestArgStrc tJoin = MakeArg(pGame, 0xe, p->pUnit, nullptr);
-    pBetrayal->bIsNotIntroduction = 1;
+    pBetrayal->bInThisGame = 1;
     A5Q3::PlayerJoinedGameCallback(pQuest, &tJoin);
     CHECK(Has(pRecord, QUEST_BetrayalOfHaggorath, QUESTSTATE_CannotCompleteQuestInGame));
     ClearQuest(pRecord, QUEST_BetrayalOfHaggorath);
@@ -420,7 +420,7 @@ TEST_CASE("quests: A5Q3 join handlers restore the stage and lock Betrayal until 
         ClearQuest(pRecord, QUEST_PrisonOfIce);
     }
     // Betrayal closed too: nothing.
-    pBetrayal->bIsNotIntroduction = 0;
+    pBetrayal->bInThisGame = 0;
     A5Q3::PlayerJoinedGameCallback(pQuest, &tJoin);
     CHECK_FALSE(Has(pRecord, QUEST_BetrayalOfHaggorath, QUESTSTATE_CannotCompleteQuestInGame));
     // A party scan with nobody holding the scroll leaves the flag clear.
@@ -439,14 +439,14 @@ TEST_CASE("quests: A5Q3 the frozen Anya objects, the escort and the rescue porta
     ::SGAMEDATA * pGame = p->pGame;
     D2QuestDataStrc * pQuest = Prison(pGame);
     D2QuestDataA5Q3Strc * pBlock = pQuest->pQuestSpecificData.pA5Q3;
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
 
     // SpawnFrozenAnya: closed quest or already spawning -> nothing.
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     pBlock->bFrozenAnyaSpawning = 0;
     A5Q3::SpawnFrozenAnya(pGame, p->pUnit);
     CHECK(pBlock->bFrozenAnyaSpawning == 0);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     A5Q3::SpawnFrozenAnya(pGame, p->pUnit);
     REQUIRE(pBlock->bFrozenAnyaSpawning == 1);
     const int32_t nIce = pBlock->nFrozenAnyaObjectGUID;

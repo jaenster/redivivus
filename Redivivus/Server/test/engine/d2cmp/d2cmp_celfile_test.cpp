@@ -416,7 +416,7 @@ TEST_CASE("d2cmp: DC6 files from the MPQs prepare and draw as their headers say"
             CHECK(CelCmp::GetDC6Height(pBlock) == aFrames[i].nHeight);
             CHECK(CelCmp::GetDC6OffsetX(pBlock) == aFrames[i].nOffsetX);
             CHECK(CelCmp::GetDC6OffsetY(pBlock) == aFrames[i].nOffsetY);
-            CHECK(pBlock->nLength == aFrames[i].nLength);
+            CHECK(pBlock->dwControlSize == aFrames[i].nLength);
             CHECK(memcmp(pBlock->data, aFrames[i].pData, aFrames[i].nLength) == 0);
             // Each frame got its own zeroed renderer record.
             CHECK(CelCmp::GetDC6BlockPixelData(pBlock) != nullptr);

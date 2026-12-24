@@ -58,7 +58,7 @@ struct D2DrlgRoomExRoomTileNodeStrc {
     /* 0x04 */ struct D2DrlgRoomExRoomTileNodeStrc * pRoomTileNext;
     /* 0x08 */ BOOL bEnabled; // AllocRoomTile sets 1; GetShadows returns no warp record while 0
     /* 0x0C */ struct D2DrlgTileDataStrc * pTileListSetOnSelect; // tile list (linked via D2DrlgTileDataStrc.pNext) whose nFlags bit 8 UpdateWarpRoomExSelect sets
-    /* 0x10 */ struct D2LvlWarpTxt * pLvlWarpTxt; // struct D2LvlWarpTxt* for the currently-selected warp tile (Id at +0, LitVersion at +0x24, Direction at +44 all confirmed)
+    /* 0x10 */ struct D2LvlWarpTxt * ptDef; // struct D2LvlWarpTxt* for the currently-selected warp tile (Id at +0, LitVersion at +0x24, Direction at +44 all confirmed)
     /* 0x14 */ struct D2DrlgTileDataStrc * pTileListClearedOnSelect; // tile list whose nFlags bit 8 UpdateWarpRoomExSelect clears
 };
 
@@ -156,7 +156,7 @@ uint32_t __fastcall IsPointInside(struct D2DrlgCoordsStrc * pDrlgCoords, int32_t
 uint32_t __fastcall CheckWorldCoordsInRoomBounds(struct D2DrlgCoordsStrc * pRoomCoords, int32_t nWorldX, int32_t nWorldY);
 uint32_t __fastcall CheckLOSDraw(struct DRLG_ROOM * pRoomEx);
 // Returns whether a RoomEx is preset type 1 and has the outdoor border flag.
-// Delegates to HasOutdoorBorderFlag if nPresetType == 1.
+// Delegates to HasOutdoorBorderFlag if eRoomType == 1.
 // Caller: DrlgRoomHasOutdoorBorder
 uint32_t __fastcall IsPresetWithOutdoorBorder(struct DRLG_ROOM * pRoomEx);
 uint32_t __fastcall GetWaypointFlags(struct DRLG_ROOM * pRoomEx);
@@ -178,7 +178,7 @@ int __fastcall GetDrlgTypeFromRoomEx(struct DRLG_ROOM * pRoomEx);
 int * __fastcall GetVisArrayFromLevelId(struct DRLG * pDrlg, eD2LevelId eLevelId);
 void __fastcall GetVisArrayFromLevel(struct DRLG_LEVEL * pLevel);
 struct DRLG * __fastcall GetDrlgFromRoomEx(struct DRLG_ROOM * pRoom);
-// Fully tears down a DRLG_ROOM: frees tile data, nearby-room pointer array, outdoor or preset area data (by nPresetType), all preset units, all orth links (bidirectionally removing cross-references for type-1 orths), detaches the room from the level's linked list (decrementing nRoomExCount), frees room tiles and coord list, then frees the RoomEx struct itself from the pool.
+// Fully tears down a DRLG_ROOM: frees tile data, nearby-room pointer array, outdoor or preset area data (by eRoomType), all preset units, all orth links (bidirectionally removing cross-references for type-1 orths), detaches the room from the level's linked list (decrementing nRoomExCount), frees room tiles and coord list, then frees the RoomEx struct itself from the pool.
 // @sourcefile .\DRLG\DrlgRoom.cpp
 void __fastcall FreeDrlgRoomEx2(struct DRLG_ROOM * pRoomEx);
 // Defines near rooms, then for each vis flag bit (0x10..0x800) links rooms across levels via LinkNearRoomsByVis unless in level 0x85. Finally sets town-related flag based on near rooms.

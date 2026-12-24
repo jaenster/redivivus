@@ -2006,7 +2006,7 @@ static uint32_t sGetUnitColor(::UNIT * pUnit, uint8_t * pbColorOut) {
             }
           }
 
-          if (D2Common::DATATBLS::MonsterTbls::MonStatsGetFlagsByBitOffset(D2Common::Units::GetClassIdInline(pUnit), interact)) {
+          if (D2Common::DATATBLS::MonsterTbls::MonStatsGetFlagsByBitOffset(D2Common::Units::GetClassIdInline(pUnit), MONFLAG_INTERACT)) {
             if (pUnit) {
               int nClassId = UnitGetClass(pUnit);
               if (nClassId == 0x219 || nClassId == 0x21a || nClassId == 0x21b) {
@@ -2622,7 +2622,7 @@ static void sDrawUnitMarker(::UNIT * pUnit) {
           break;
         }
 
-        if (D2Common::DATATBLS::MonsterTbls::MonStatsGetFlagsByBitOffset(D2Common::Units::GetClassIdInline(pUnit), interact)) {
+        if (D2Common::DATATBLS::MonsterTbls::MonStatsGetFlagsByBitOffset(D2Common::Units::GetClassIdInline(pUnit), MONFLAG_INTERACT)) {
           int32_t nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(6);
           uint16_t* wszName = UNIT::CUnit::GetName(pUnit);
           D2Win::Src::D2WinFont::D2WinFontDrawText(wszName, nX - D2Win::Src::D2WinFont::DrawText0(wszName) / 2, nY - 10, 4, 0);

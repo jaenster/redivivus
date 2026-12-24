@@ -233,7 +233,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     }
 
     if (nMessageIndex == 0x18c) {
-      if (pQuestData->bIsNotIntroduction != '\0' && pQuestData->nStateFlagPrev < 5) {
+      if (pQuestData->bInThisGame != '\0' && pQuestData->nStateFlagPrev < 5) {
         pQuestData->nQuestPacketFlags = '\0';
         SetStateAndBroadcast(pQuestData, 5, nullptr, (::fpExecuteOnUnitFunction)NotifyArcaneComplete, 0);
       }
@@ -316,7 +316,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
       if (!pQuestData->nStateFlag) {
         return;
       }
-      if (pQuestData->bIsNotIntroduction == '\0') {
+      if (pQuestData->bInThisGame == '\0') {
         return;
       }
 
@@ -457,7 +457,7 @@ static bool __fastcall CallNextSequenceFilter(D2QuestDataStrc * pQuestData) {
 // A2Q4 - SequenceFilter (entry). On first activation (stateFlag==0 and intro done) sets stateFlag 1, then chains into the sequence quest (The Summoner) by calling its pSequence. Halts via ErrorManager if the fn ptr is bad.
 // 1.14d mac: 00226745
 bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
-    if (!pQuestData->nStateFlag && pQuestData->bIsNotIntroduction == '\x01') {
+    if (!pQuestData->nStateFlag && pQuestData->bInThisGame == '\x01') {
       SetStateFlag(pQuestData, 1, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q4.cpp", 0x35a);
       CallNextSequenceFilter(pQuestData);
     }
@@ -522,7 +522,7 @@ void __fastcall OnHoradricStaffAssembled(::SGAMEDATA * pGame) {
     }
 
     D2QuestDataA2Q4Strc* pQuestData = pQuestContext->pQuestSpecificData.pA2Q4;
-    if (pQuestContext->bIsNotIntroduction != '\0') {
+    if (pQuestContext->bInThisGame != '\0') {
       if (!pQuestContext->nStateFlag) {
         SetStateFlag(pQuestContext, 1, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q4.cpp", 0x3bf);
       }
@@ -713,7 +713,7 @@ BOOL __fastcall OperateFuncReadHorazonsJournal(D2ObjectOperateFnArg * pOperation
       SendNpcInfoPacket(pOperation->hPlayer, pOperation->sArg.hObject, 0x18c);
       pAltarRoom = D2Common::Units::UnitGetRoom(pOperation->sArg.hObject);
       pA2Q4Specific->pPortalSpawnRoom = pAltarRoom;
-      if (pQuestData->bIsNotIntroduction != '\0' && pQuestData->nStateFlag != 5) {
+      if (pQuestData->bInThisGame != '\0' && pQuestData->nStateFlag != 5) {
         SetStateFlag(pQuestData, 5, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q4.cpp", 0x5ed);
         UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)CheckArcaneAndReward);
         UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)SetCannotComplete);
@@ -1033,9 +1033,9 @@ BYTE __fastcall CheckJerhynShouldBlock(::SGAMEDATA * pGame) {
     if (pArcaneSanctuaryQuest && pArcaneSanctuaryQuest->pQuestSpecificData.pA2Q4->bShouldSpawnJerhyn != '\0') {
       bool bSevenTombsBelow4;
       pRadamentsLairQuest = GetQuestDataByQuestNoInternal(pArcaneSanctuaryQuest->pGame, QUESTINT_RadamentsLair);
-      if (pRadamentsLairQuest && pRadamentsLairQuest->bIsNotIntroduction != '\0' && pRadamentsLairQuest->nStateFlag != 5) {
+      if (pRadamentsLairQuest && pRadamentsLairQuest->bInThisGame != '\0' && pRadamentsLairQuest->nStateFlag != 5) {
         bSevenTombsBelow4 = A2Q7::IsSevenTombsLessThanState4(pArcaneSanctuaryQuest->pGame);
-        if (!bSevenTombsBelow4 && pArcaneSanctuaryQuest->bIsNotIntroduction == '\x01' && pArcaneSanctuaryQuest->nStateFlag < 2) {
+        if (!bSevenTombsBelow4 && pArcaneSanctuaryQuest->bInThisGame == '\x01' && pArcaneSanctuaryQuest->nStateFlag < 2) {
           return '\0';
         }
       }
@@ -1054,7 +1054,7 @@ BOOL __fastcall ShouldBlockJerhyn(::SGAMEDATA * pGame) {
 // 1.14d mac: 00226f57
 void __fastcall JerhynNpcAILogic(::SGAMEDATA * pGame, ::UNIT * pUnit, BOOL * pbRunDefaultAi, BOOL * pbDelayNextMove) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheArcaneSanctuary);
-    if (!pQuestData || !pQuestData->bIsNotIntroduction) {
+    if (!pQuestData || !pQuestData->bInThisGame) {
       *pbRunDefaultAi = 1;
       *pbDelayNextMove = 0;
       return;

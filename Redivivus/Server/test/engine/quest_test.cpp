@@ -43,7 +43,7 @@ TEST_CASE("quests: Drognan's gossip moves The Tainted Sun to state 2") {
     REQUIRE(pGame != nullptr);
     D2QuestDataStrc * pQuestData = Quests::GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheTaintedSun);
     REQUIRE(pQuestData != nullptr);
-    pQuestData->bIsNotIntroduction = 1;
+    pQuestData->bInThisGame = 1;
     pQuestData->nStateFlagPrev = 0;
     pQuestData->nStateFlag = 1;
 

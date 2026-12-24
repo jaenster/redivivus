@@ -266,7 +266,7 @@ BOOL __fastcall CltDoFuncAmaMultiShotArrows(::UNIT * pUnit, eD2Skills eSkill, in
       memset(&sSkillArg, 0, sizeof(sSkillArg));
       sSkillArg.nFlags = 0x820;
       sSkillArg.pOwner = pUnit;
-      sSkillArg.pMissile = pUnit;
+      sSkillArg.hSpawnLocation = pUnit;
       sSkillArg.eSkillNo = eSkill;
       sSkillArg.nSkillLevel = nSkillLvl;
       sSkillArg.nMissileTxtNo = eCltMissileId;
@@ -317,7 +317,7 @@ BOOL __fastcall CltDoFuncAmaGuidedArrow(::UNIT * pUnit, eD2Skills eSkill, int32_
     sSkillArg.nUnitX = nTargetX;
     sSkillArg.nFlags = 0x20;
     sSkillArg.pOwner = pUnit;
-    sSkillArg.pMissile = pUnit;
+    sSkillArg.hSpawnLocation = pUnit;
     sSkillArg.pTarget = pTarget;
     sSkillArg.nUnitY = nTargetY;
     sSkillArg.eSkillNo = eSkill;
@@ -557,7 +557,7 @@ BOOL __fastcall CltDoFuncAmaPiercingShot(::UNIT * pUnit, eD2Skills eSkill, int32
     memset(&sSkillArg, 0, sizeof(sSkillArg));
     sSkillArg.nFlags = 0x20;
     sSkillArg.pOwner = pUnit;
-    sSkillArg.pMissile = pConfirmedTarget;
+    sSkillArg.hSpawnLocation = pConfirmedTarget;
     sSkillArg.eSkillNo = eSkill;
     sSkillArg.nSkillLevel = nSkillLvl;
     sSkillArg.nMissileTxtNo = eCltMissileId;

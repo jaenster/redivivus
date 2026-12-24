@@ -78,7 +78,7 @@ void __fastcall UpdateCainNpcAnimState(D2QuestDataStrc * pCainUnit, ::UNIT * * p
     }
 
     pAnimState->nMalusGUID = dwAnimFrame;
-    if (pCainUnit->bIsNotIntroduction == '\0') {
+    if (pCainUnit->bInThisGame == '\0') {
       pAnimState->nMalusMode = 2;
     }
 
@@ -612,7 +612,7 @@ static void __stdcall DeactivateCairnStones(D2QuestDataStrc * pQuestData) {
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a1q4.cpp
 // 1.14d mac: 0021b8e2
 void __fastcall PlayerDroppedWithQuestItemCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
-    if (!(pQuestData->bIsNotIntroduction != '\0' && pQuestData->nStateFlag != 6)) {
+    if (!(pQuestData->bInThisGame != '\0' && pQuestData->nStateFlag != 6)) {
       return;
     }
 
@@ -704,7 +704,7 @@ uint8_t __fastcall SpawnTristramPortal(::SGAMEDATA * pGame, D2QuestDataStrc * pQ
 // 1.14d mac: 0021bfc3
 void __fastcall ItemPickedUpCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     DebugPrint(pQuestData->pGame, "cairn stone item acquired", "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q4.cpp", 0x4c6);
-    if (pQuestData->bIsNotIntroduction == '\0') {
+    if (pQuestData->bInThisGame == '\0') {
       return;
     }
 
@@ -975,7 +975,7 @@ void __fastcall CreateTownPortalFromScroolTree(::SGAMEDATA * pGame, ::UNIT * pUn
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheSearchForCain);
     if (pQuestData) {
       D2QuestDataA1Q4Strc* pQuestSpecificData = pQuestData->pQuestSpecificData.pA1Q4;
-      if (pQuestData->bIsNotIntroduction == '\0' || pQuestSpecificData->sSub.bQuestObjectsActivated == '\x01') {
+      if (pQuestData->bInThisGame == '\0' || pQuestSpecificData->sSub.bQuestObjectsActivated == '\x01') {
         return;
       }
 
@@ -1037,7 +1037,7 @@ BOOL __fastcall OperateFuncOpenCainGibbet(D2ObjectOperateFnArg * pOperation) {
     int32_t nAttackerGUID;
     D2QuestDataStrc* pQuestDataFound = GetQuestDataByQuestNoInternal(pOperation->sArg.pGame, QUESTINT_TheSearchForCain);
     D2QuestDataA1Q4Strc* pA1Q4Data = 0;
-    if (!(!pQuestDataFound || (pA1Q4Data = pQuestDataFound->pQuestSpecificData.pA1Q4 , pQuestDataFound->bIsNotIntroduction != '\0' && pA1Q4Data->sSub.bQuestObjectsActivated != '\x01') && pQuestDataFound->nStateFlag < 6)) {
+    if (!(!pQuestDataFound || (pA1Q4Data = pQuestDataFound->pQuestSpecificData.pA1Q4 , pQuestDataFound->bInThisGame != '\0' && pA1Q4Data->sSub.bQuestObjectsActivated != '\x01') && pQuestDataFound->nStateFlag < 6)) {
       return 0;
     }
 
@@ -1090,7 +1090,7 @@ void __fastcall InitFuncCairnStone(D2ObjectInitFnArg * pInitArg) {
     if (pQuestData) {
       int32_t nClassId = GetClassIdInline(pInitArg->pObject);
       D2QuestDataA1Q4Strc* pA1Q4Data = pQuestData->pQuestSpecificData.pA1Q4;
-      if (pQuestData->bIsNotIntroduction && !pA1Q4Data->sSub.bStonesRestorePending) {
+      if (pQuestData->bInThisGame && !pA1Q4Data->sSub.bStonesRestorePending) {
         if (pA1Q4Data->sSub.bStonesSolved) {
           D2Common::Units::ChangeAnimMode(pInitArg->pObject, OBJECT_MODE_OPENED);
         } else if (pA1Q4Data->sSub.bQuestObjectsActivated) {
@@ -1193,7 +1193,7 @@ BOOL __fastcall OperateFuncActivateCairnStone(D2ObjectOperateFnArg * pOperation)
       return 0;
     }
 
-    if (!pQuestInfo->bIsNotIntroduction || pQuestInfo->nStateFlag >= 6) {
+    if (!pQuestInfo->bInThisGame || pQuestInfo->nStateFlag >= 6) {
       return 0;
     }
 
@@ -1201,7 +1201,7 @@ BOOL __fastcall OperateFuncActivateCairnStone(D2ObjectOperateFnArg * pOperation)
     if (pA1Q4Data->sSub.bRescueArmed == 1) {
       pExistingPortal = UNIT::SUnit::FindUnitFromTable(pOperation->sArg.pGame, UNIT_OBJECT, pA1Q4Data->sSub.nUnitGUID);
       if (!pA1Q4Data->sSub.bScrollDeciphered && pExistingPortal && UnitGetClass(pExistingPortal) == 0x3d) {
-        if (!pQuestInfo->nStateFlag && pQuestInfo->bIsNotIntroduction == 1) {
+        if (!pQuestInfo->nStateFlag && pQuestInfo->bInThisGame == 1) {
           QuestStartDebugNotify(pQuestInfo);
           SetStateFlag(pQuestInfo, 1, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q4.cpp", 0x793);
         }
@@ -1217,7 +1217,7 @@ BOOL __fastcall OperateFuncActivateCairnStone(D2ObjectOperateFnArg * pOperation)
     }
 
     if (pQuestInfo->nStateFlag != 5) {
-      if (!pQuestInfo->nStateFlag && pQuestInfo->bIsNotIntroduction == 1) {
+      if (!pQuestInfo->nStateFlag && pQuestInfo->bInThisGame == 1) {
         QuestStartDebugNotify(pQuestInfo);
         SetStateFlag(pQuestInfo, 1, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q4.cpp", 0x7a5);
       }
@@ -1331,7 +1331,7 @@ BOOL __fastcall OperateFuncActivateInifussTree(D2ObjectOperateFnArg * pOperation
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x828);
       exit(-1);
     }
-    if (!pQuestInfo->bIsNotIntroduction) {
+    if (!pQuestInfo->bInThisGame) {
       D2Common::Units::ChangeAnimMode(pOperation->sArg.hObject, OBJECT_MODE_OPERATING);
       return 0;
     }
@@ -1426,12 +1426,12 @@ bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
     bool bResult;
     D2QuestDataStrc* pSeqQuestData;
     BOOL bBadPtr;
-    if (!pQuestData->nStateFlag && pQuestData->bIsNotIntroduction == '\x01') {
+    if (!pQuestData->nStateFlag && pQuestData->bInThisGame == '\x01') {
       DebugPrint(pQuestData->pGame, "Started quest", "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q4.cpp", 599);
       SetStateFlag(pQuestData, 1, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q4.cpp", 0x891);
       return true;
     }
-    if (pQuestData->nStateFlag == 6 || pQuestData->bIsNotIntroduction == '\0') {
+    if (pQuestData->nStateFlag == 6 || pQuestData->bInThisGame == '\0') {
       pSeqQuestData = GetQuestDataByQuestNoInternal(pQuestData->pGame, pQuestData->nSequenceQuestId);
       if (pSeqQuestData) {
         /* FARPROC lpfn for IsBadCodePtr */ bBadPtr = IsBadCodePtr((FARPROC)pQuestData->pSequence);
@@ -1549,7 +1549,7 @@ void __fastcall InitFuncInifussTree(D2ObjectInitFnArg * pInitArg) {
       D2QuestDataA1Q4Strc* pA1Q4Data;
       pA1Q4Data = pQuest->pQuestSpecificData.pA1Q4;
       pA1Q4Data->sSub.bTreeObjectSaved = '\x01';
-      if (pQuest->bIsNotIntroduction == '\0' || pA1Q4Data->sSub.bQuestObjectsActivated != '\0') {
+      if (pQuest->bInThisGame == '\0' || pA1Q4Data->sSub.bQuestObjectsActivated != '\0') {
         pA1Q4Data->sSub.nStonesUnitGUID = 1;
       }
 
@@ -1774,7 +1774,7 @@ void __fastcall UpdateCainPortalInTown(D2QuestDataStrc * pQuestData, ::UNIT * pU
 // 1.14d mac: 0021d8bb
 BOOL __fastcall GetCainPortalCoordinates(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t * pOutCoords) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheSearchForCain);
-    if (pQuestData && pQuestData->bIsNotIntroduction != '\0') {
+    if (pQuestData && pQuestData->bInThisGame != '\0') {
       D2QuestDataA1Q4Strc* pQuestSpecific;
       pQuestSpecific = pQuestData->pQuestSpecificData.pA1Q4;
       if (*(char*)((intptr_t)&pQuestSpecific->sSub.dwCainPortalSpawnFlags + 2) != '\0' && !pQuestSpecific->sSub.bCainTownPortalClosing) {

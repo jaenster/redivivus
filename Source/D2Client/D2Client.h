@@ -258,8 +258,8 @@ struct D2AiParamStrc {
     /* 0x10 */ int nVelocity;
     /* 0x14 */ int nDistanceToTarget;
     /* 0x18 */ int bEngagedInCombat; // Was eD2PathTypes enum (deleted) - likely path/combat mode flag
-    /* 0x1C */ struct D2MonStatsTxt * pMonStats;
-    /* 0x20 */ struct D2MonStats2Txt * pMonStats2;
+    /* 0x1C */ struct D2MonStatsTxt * ptStats;
+    /* 0x20 */ struct D2MonStats2Txt * ptStats2;
 };
 #endif // D2_DEFINED_D2AiParamStrc
 #ifndef D2_DEFINED_D2ArenaControlStrc
@@ -735,7 +735,7 @@ struct D2CofTextureCacheEntryStrc {
     /* 0x14 */ uint8_t * pFileData;
     /* 0x18 */ uint8_t nNumLayers;
     /* 0x19 */ uint8_t field_0x19;
-    /* 0x1A */ uint8_t nNumDirections;
+    /* 0x1A */ uint8_t bNumDirections;
     /* 0x1B */ uint8_t field_0x1b;
 };
 #endif // D2_DEFINED_D2CofTextureCacheEntryStrc
@@ -840,7 +840,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DialogStrc {
     /* 0x05C */ int32_t eHighlight; // 1 = text highlight color, 2 = animated cursor icons
     /* 0x060 */ int (__stdcall *fpDialogFunc1)();
     /* 0x064 */ int (__stdcall *fpDialogFunc2)();
-    /* 0x068 */ D2DialogStringData aStringData[10];
+    /* 0x068 */ D2DialogStringData aStringData[MAX_DIALOG_LINES];
     /* 0xB08 */ struct D2DialogSubStrc * pDialogSub;
     /* 0xB0C */ struct D2DialogStrc * pPrev;
 }; D2_PACKED_END
@@ -1494,7 +1494,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdPresetTalkStrc {
     /* 0x00 */ uint8_t nId;
     /* 0x01 */ uint8_t eUnitType;
     /* 0x02 */ int nUnitGUID;
-    /* 0x06 */ uint8_t nMessageCount;
+    /* 0x06 */ uint8_t bCount;
     /* 0x07 */ uint8_t field_0x7;
     /* 0x08 */ D2SCmdPresetTalkEntryStrc aMessages[8];
 }; D2_PACKED_END
@@ -2632,7 +2632,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2NPCSpeechStrc {
 #ifndef D2_DEFINED_D2ObjectRngShrines
 #define D2_DEFINED_D2ObjectRngShrines
 struct D2ObjectRngShrines {
-    /* 0x00 */ int32_t nShrinesCount[8];
+    /* 0x00 */ int32_t NumShrineSubTypes[8];
     /* 0x20 */ void * aShrinesRng[8];
 };
 #endif // D2_DEFINED_D2ObjectRngShrines
@@ -2903,7 +2903,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2RosterStrc {
     /* 0x24 */ eD2LevelId eLevelId;
     /* 0x28 */ int nX;
     /* 0x2C */ int nY;
-    /* 0x30 */ uint32_t nPartyState;
+    /* 0x30 */ uint32_t eButton;
     /* 0x34 */ struct D2PlayerListStrc * pPlayerList;
     /* 0x38 */ struct D2RosterLinkListStrc * pRosterLinkList;
     /* 0x3C */ int nPortalGUID1;
@@ -3277,7 +3277,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2UnitDataItemDetailsStrc {
     /* 0x0A */ uint8_t reserved_0A;
     /* 0x0B */ uint8_t reserved_0B;
     /* 0x0C */ eD2ItemFlag flags;
-    /* 0x10 */ uint8_t nInvPage;
+    /* 0x10 */ uint8_t bPage;
     /* 0x11 */ uint8_t nBodyLoc;
     /* 0x12 */ uint16_t reserved_12_13;
     /* 0x14 */ uint32_t usedSockets;

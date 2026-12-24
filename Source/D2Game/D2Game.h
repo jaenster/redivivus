@@ -156,7 +156,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2AiGeneralStrc {
     /* 0x28 */ struct SGAMEDATA * pGame;
     /* 0x2C */ int nOwnerGUIDEx;
     /* 0x30 */ UNIT_TYPE eOwnerTypeEx;
-    /* 0x34 */ struct D2MonsterDataMinionList * pMinionList;
+    /* 0x34 */ struct D2MonsterDataMinionList * ptParty;
     /* 0x38 */ struct D2MapAIStrc * pMapAi;
     /* 0x3C */ int nMinionSpawnClassId;
 }; D2_PACKED_END
@@ -165,7 +165,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2AiGeneralStrc {
 #define D2_DEFINED_D2AiListStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2AiListStrc {
     /* 0x00 */ D2AITypes eAIType;
-    /* 0x04 */ void (__fastcall *fpInit)(::SGAMEDATA *, struct UNIT *, struct D2AiParamStrc *);
+    /* 0x04 */ void (__fastcall *pfnThinkInit)(::SGAMEDATA *, struct UNIT *, struct D2AiParamStrc *);
     /* 0x08 */ void (__fastcall *fpMain)(::SGAMEDATA *, struct UNIT *, struct D2AiParamStrc *);
     /* 0x0C */ void (__fastcall *fpSecondary)(::SGAMEDATA *, struct UNIT *, struct D2AiParamStrc *);
 }; D2_PACKED_END
@@ -644,7 +644,7 @@ struct D2InactiveUnitListStrc {
 #ifndef D2_DEFINED_D2ItemGenContextStrc
 #define D2_DEFINED_D2ItemGenContextStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2ItemGenContextStrc {
-    /* 0x00 */ struct UNIT * pUnit;
+    /* 0x00 */ struct UNIT * hSpawner;
     /* 0x04 */ struct D2SeedStrc * pSeed; // seed the new item is rolled from: &pUnit->sSeed, the room seed, or 0
     /* 0x08 */ struct SGAMEDATA * pGame;
     /* 0x0C */ int nItemLevel;
@@ -778,7 +778,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2ModeChangeStrc {
 #define D2_DEFINED_D2MonModeTableRowStrc
 struct D2MonModeTableRowStrc {
     /* 0x00 */ BOOL (__fastcall *pfnStart)(::SGAMEDATA *, struct D2ModeChangeStrc *);
-    /* 0x04 */ BOOL (__fastcall *pfnUpdate)(::SGAMEDATA *, struct UNIT *);
+    /* 0x04 */ BOOL (__fastcall *pfnDo)(::SGAMEDATA *, struct UNIT *);
     /* 0x08 */ void (__fastcall *pfnEnd)(::SGAMEDATA *, struct UNIT *);
     /* 0x0C */ BOOL bScheduleEvents;
 };
@@ -2172,7 +2172,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2QuestDataStrc {
     /* 0x00 */ eD2QuestsInternal nQuestNoInternal;
     /* 0x04 */ struct SGAMEDATA * pGame;
     /* 0x08 */ uint8_t nAct;
-    /* 0x09 */ uint8_t bIsNotIntroduction;
+    /* 0x09 */ uint8_t bInThisGame;
     /* 0x0A */ uint8_t bIsActive;
     /* 0x0B */ uint8_t nStateFlagPrev;
     /* 0x0C */ uint8_t nStateFlag;

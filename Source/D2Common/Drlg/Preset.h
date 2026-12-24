@@ -307,7 +307,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2AiGeneralStrc {
     /* 0x28 */ struct SGAMEDATA * pGame;
     /* 0x2C */ int nOwnerGUIDEx;
     /* 0x30 */ UNIT_TYPE eOwnerTypeEx;
-    /* 0x34 */ struct D2MonsterDataMinionList * pMinionList;
+    /* 0x34 */ struct D2MonsterDataMinionList * ptParty;
     /* 0x38 */ struct D2MapAIStrc * pMapAi;
     /* 0x3C */ int nMinionSpawnClassId;
 }; D2_PACKED_END
@@ -422,7 +422,7 @@ struct D2PresetUnitStrc * __fastcall CopyPresetUnit(struct D2PoolManagerStrc * p
 void __fastcall FreeDrlgPresetUnit(struct D2PoolManagerStrc * pMemory, struct D2PresetUnitStrc * pPresetUnit);
 // Copies preset units from the DS1 into the drlg map list, with RNG-gated inclusion for specific monster/object class ids. Converts room offset to world coords before copying and prepends each new unit to pDrlgMap->pPresetUnit.
 void __fastcall AddPresetUnitToDrlgMap(struct D2PoolManagerStrc * pMemory, struct D2DrlgMapStrc * pDrlgMap, struct D2SeedStrc * pSeed);
-// Ensures DS1/preset data is loaded and adds preset units. Then, based on LvlPrest id and room flags, creates monster/object presets and sets eRoomExFlags bit 0x2000000 to mark presets done.
+// Ensures DS1/preset data is loaded and adds preset units. Then, based on LvlPrest id and room flags, creates monster/object presets and sets dwFlags bit 0x2000000 to mark presets done.
 void __fastcall CreateMonsterPresets(struct DRLG_ROOM * pRoomEx);
 // Builds preset-area RoomEx grid. Creates a temp grid from map size, runs sBuildPresetArea, then either:
 // - Single-room: allocate one RoomEx covering the whole map with dt1 mask and room data.

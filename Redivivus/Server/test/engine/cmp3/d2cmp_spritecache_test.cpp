@@ -90,7 +90,7 @@ void CheckBlock(const DC6Block * pBlock, const Dc6Frame & t) {
     CHECK(pBlock->nHeight == t.nHeight);
     CHECK(pBlock->nOffsetX == t.nOffsetX);
     CHECK(pBlock->nOffsetY == t.nOffsetY);
-    CHECK(pBlock->nLength == t.nLength);
+    CHECK(pBlock->dwControlSize == t.nLength);
     CHECK(memcmp(pBlock->data, t.aData.data(), t.aData.size()) == 0);
 }
 
@@ -227,7 +227,7 @@ bool LoadDcc(const char * szFile, DccFile * pOut) {
 // against the used-colour mask.
 bool WalkRle(const DC6Block * pBlock, const std::vector<bool> & aUsed, int32_t * pOpaque) {
     const uint8_t * p = (const uint8_t *)pBlock->data;
-    const uint8_t * pEnd = p + pBlock->nLength;
+    const uint8_t * pEnd = p + pBlock->dwControlSize;
     int32_t nRows = 0;
     *pOpaque = 0;
     int32_t x = 0;

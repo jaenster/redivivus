@@ -769,7 +769,7 @@ static void __stdcall sCreateAuraMissile(::SGAMEDATA * pGame, ::UNIT * pUnit, ::
     sSkillArg.nFlags = 0x8000;
     sSkillArg.nMissileTxtNo = eMissileId;
     sSkillArg.pOwner = pTargetUnit;
-    sSkillArg.pMissile = pTargetUnit;
+    sSkillArg.hSpawnLocation = pTargetUnit;
     sSkillArg.eSkillNo = eSkill;
     ::UNIT* pMissile = MISSILES::Missiles::CreatingMissile(pGame, &sSkillArg);
     if (!pMissile) {

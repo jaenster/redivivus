@@ -631,7 +631,7 @@ void __fastcall InitMonsterUnit(::UNIT * pUnit, ROOM * pRoom, int32_t nOverrideM
     D2Common::PATH::DynamicPath::AllocDynamicPath(nullptr, pRoom, nOverrideMode, nY, pUnit, 1);
     D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
     D2Common::PATH::DynamicPath::SetVelocities(pDynamicPath, pMonStatsTxt->Velocity << 8, ".\\UNIT\\Monster.cpp", 0x208);
-    if (!pUnit->pInventory && (pMonStatsTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1] || nClassId == 0x123 || nClassId == 0x165 || nClassId == 0x1a1 || nClassId == 0x1a2)) {
+    if (!pUnit->pInventory && (pMonStatsTxt->aFlagBytes[MONFLAG_INTERACT >> 3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[MONFLAG_INTERACT & 7] || nClassId == 0x123 || nClassId == 0x165 || nClassId == 0x1a1 || nClassId == 0x1a2)) {
       pUnit->pInventory = D2Common::INVENTORY::Inventory::CreatePlayerInventory(nullptr, pUnit);
     }
 
@@ -778,7 +778,7 @@ void __fastcall TransformToClassId(::UNIT * pUnit, int32_t nClassId) {
 
     D2Common::PATH::DynamicPath::SetVelocities(pDynamicPath, pMonStatsTxt->Velocity << 8, ".\\UNIT\\Monster.cpp", 0x2b8);
     D2Common::PATH::DynamicPath::RestoreMonsterCollision(pUnit, 0);
-    if ((pMonStatsTxt->aFlagBytes[TxtMonStatsField0x0c_ns::interact >> 3] & Fog::BitBuffer::gadwBitMasks[TxtMonStatsField0x0c_ns::interact & 7]) && !pUnit->pInventory) {
+    if ((pMonStatsTxt->aFlagBytes[TxtMonStatsField0x0c_ns::MONFLAG_INTERACT >> 3] & Fog::BitBuffer::gadwBitMasks[TxtMonStatsField0x0c_ns::MONFLAG_INTERACT & 7]) && !pUnit->pInventory) {
       pUnit->pInventory = D2Common::INVENTORY::Inventory::CreatePlayerInventory(nullptr, pUnit);
     }
 
@@ -940,7 +940,7 @@ static void sCastMissileAtTarget(::UNIT * pUnit) {
     }
 
     sSkillArg.pOwner = pUnit;
-    sSkillArg.pMissile = pUnit;
+    sSkillArg.hSpawnLocation = pUnit;
     sSkillArg.nMissileTxtNo = eMissileId;
     sSkillArg.nSkillLevel = 1;
     ::UNIT* pTargetUnit = CUnit::GetConfirmedTargetUnit(pUnit);
@@ -1474,7 +1474,7 @@ static void sSpawnDeathEffectMissiles(::UNIT * pUnit) {
       memset(&sSkillArg, 0, sizeof(sSkillArg));
       sSkillArg.nFlags = 0x2020;
       sSkillArg.pOwner = pUnit;
-      sSkillArg.pMissile = pUnit;
+      sSkillArg.hSpawnLocation = pUnit;
       sSkillArg.nSkillLevel = 1;
       sSkillArg.nMissileTxtNo = MISSILE_SUICIDEFIREEXPLODE;
       Missile::CreateMissile(&sSkillArg);
@@ -1487,7 +1487,7 @@ static void sSpawnDeathEffectMissiles(::UNIT * pUnit) {
     memset(&sSkillArg, 0, sizeof(sSkillArg));
     sSkillArg.nFlags = 0x2020;
     sSkillArg.pOwner = pUnit;
-    sSkillArg.pMissile = pUnit;
+    sSkillArg.hSpawnLocation = pUnit;
     sSkillArg.nSkillLevel = 1;
     sSkillArg.nMissileTxtNo = nMissileId;
     Missile::CreateMissile(&sSkillArg);
@@ -2567,7 +2567,7 @@ void __fastcall UpdateUnitNameplate(::UNIT * pDynamicPath) {
     if (!pMonStats) {
       return;
     }
-    if (pMonStats->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) {
+    if (pMonStats->aFlagBytes[MONFLAG_INTERACT >> 3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[MONFLAG_INTERACT & 7]) {
       bIsCritter = D2Common::DATATBLS::MonsterTbls::MonStatsMonStats2GetFlagsByBitOffset(nClassId, TXTMonStats2Field0x04DWORD_ns::critter);
       if (!bIsCritter && UnitGetMode(pDynamicPath) == MMODE_NEUTRAL) {
         nCheckResult = D2Common::Units::CheckFlags(pDynamicPath, UNITFLAG_ISMERC);

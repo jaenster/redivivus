@@ -441,7 +441,7 @@ void __fastcall LoadActAndSetState2(::SGAMEDATA * pGame, SCLIENT * pClient) {
 
     Level::EnsureDrlgActLoaded(pGame, pClient->bAct);
     Level::TellClientToLoadAct(pGame, pClient);
-    Clients::SetConnectionState(pClient, 2);
+    Clients::SetConnectionState(pClient, CS_RECV_ACTDATA);
 }
 
 // 1.14d mac: 001ac73e

@@ -427,7 +427,7 @@ static void sPlaceAct5BloodyFoothillsRandomPresets(DRLG_LEVEL * pLevel) {
     int nTry = 0;
     nPlacedCount = 0;
     do {
-      if (nPlacedCount >= 3) {
+      if (nPlacedCount >= PRISONS_PER_LEVEL) {
         break;
       }
 
@@ -445,11 +445,11 @@ static void sPlaceAct5BloodyFoothillsRandomPresets(DRLG_LEVEL * pLevel) {
     nStartY = pLevelData->nGridCoordsHeight / 2;
     nStartY = D2_SeedRollLimited(&pLevel->sSeed, nStartY);
     for (nAttempts = 0; nAttempts < pLevelData->nGridCoordsHeight; nAttempts++) {
-      if (nPlacedCount >= 3) {
+      if (nPlacedCount >= PRISONS_PER_LEVEL) {
         return;
       }
 
-      for (nXIter = 0; nXIter < pLevelData->nGridCoordsWidth && nPlacedCount < 3; nXIter++) {
+      for (nXIter = 0; nXIter < pLevelData->nGridCoordsWidth && nPlacedCount < PRISONS_PER_LEVEL; nXIter++) {
         nGridWidth = (int)(nXIter + nStartX * 2) % pLevelData->nGridCoordsWidth;
         nY = (int)(nAttempts + nStartY * 2) % pLevelData->nGridCoordsHeight;
         if (SpawnFoothillsVariantInline(pLevel, nGridWidth, nY)) {
@@ -458,7 +458,7 @@ static void sPlaceAct5BloodyFoothillsRandomPresets(DRLG_LEVEL * pLevel) {
       }
     }
 
-    if (!(nPlacedCount >= 3)) {
+    if (!(nPlacedCount >= PRISONS_PER_LEVEL)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x259);
       exit(-1);
     }

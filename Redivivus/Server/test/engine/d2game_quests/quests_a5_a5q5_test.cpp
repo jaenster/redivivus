@@ -89,7 +89,7 @@ TEST_CASE("quests: A5Q5 filters, getters and the rejoin restore") {
     D2QuestDataStrc * pQuest = Rite(pGame);
     D2QuestDataA5Q5Strc * pBlock = pQuest->pQuestSpecificData.pA5Q5;
     D2BitBufferStrc * pRecord = Record(*p);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
 
     // ActiveFilter: Qual-Kehk at state 1 until Completed.
     pQuest->nStateFlag = 1;
@@ -158,9 +158,9 @@ TEST_CASE("quests: A5Q5 filters, getters and the rejoin restore") {
     CHECK(A5Q5::CheckQuestNotStarted(pGame, nullptr, 0) == 1);
     pBlock->bAncientsDefeated = 1;
     CHECK(A5Q5::CheckQuestNotStarted(pGame, nullptr, 0) == 0);
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     CHECK(A5Q5::CheckQuestNotStarted(pGame, nullptr, 0) == 0);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pBlock->bAncientsDefeated = 0;
     pBlock->nSpawnedAncientCount = 1;
     pBlock->anAncientMonsterGUID[0] = -1;
@@ -265,7 +265,7 @@ TEST_CASE("quests: A5Q5 Qual-Kehk's dialog, the town lines and the summit entry"
     REQUIRE(tMalah.Get() != nullptr);
     REQUIRE(tStatue.Get() != nullptr);
     SetLevel(p->pUnit, 20);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
 
     // 0x4eb9 (Qual-Kehk's charge): closed or not at state 1 -> nothing.
     D2QuestArgStrc tCharge = NpcMessage(pGame, p->pUnit, tQual.Get(), kQualKehk, 0x4eb9);
@@ -273,10 +273,10 @@ TEST_CASE("quests: A5Q5 Qual-Kehk's dialog, the town lines and the summit entry"
     A5Q5::ScrollMessageCallback(pQuest, &tCharge);
     CHECK(pBlock->bQualKehkTalked == 0);
     pQuest->nStateFlag = 1;
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     A5Q5::ScrollMessageCallback(pQuest, &tCharge);
     CHECK(pQuest->nStateFlag == 1);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     // At state 1: state 2, journal 1, Step0x02 for a level-20 player, Qual-Kehk marked talked.
     pQuest->nStateFlagPrev = 0;
     A5Q5::ScrollMessageCallback(pQuest, &tCharge);
@@ -368,10 +368,10 @@ TEST_CASE("quests: A5Q5 Qual-Kehk's dialog, the town lines and the summit entry"
     CHECK(Gossip(A5Q5::NpcActivateCallback, pQuest, *p, tQual.Get()) == GossipStrings(pQuest, 1, kQualKehk));
     pQuest->nStateFlag = 0;
     CHECK(Gossip(A5Q5::NpcActivateCallback, pQuest, *p, tQual.Get()).empty());
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     pQuest->nStateFlag = 2;
     CHECK(Gossip(A5Q5::NpcActivateCallback, pQuest, *p, tQual.Get()).empty());
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
 
     // Leaving Harrogath at state 2: the player leaves the list, state 3, journal 1, Step0x03.
     Q::AddPlayerToList(&pQuest->sQuestGUID, UnitGetId(p->pUnit));
@@ -390,10 +390,10 @@ TEST_CASE("quests: A5Q5 Qual-Kehk's dialog, the town lines and the summit entry"
     A5Q5::ChangedLevelCallback(pQuest, &tOut);
     CHECK(pQuest->nStateFlag == 2);
     ClearQuest(pRecord, QUEST_RiteOfPassage);
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     A5Q5::ChangedLevelCallback(pQuest, &tOut);
     CHECK(pQuest->nStateFlag == 2);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     // Entering the summit (0x78) at state 2: state 3 and the steps synced.
     D2QuestArgStrc tSummit = MakeLevelArg(pGame, p->pUnit, 0x77, LEVEL_ArreatSummit);
     A5Q5::ChangedLevelCallback(pQuest, &tSummit);
@@ -434,7 +434,7 @@ TEST_CASE("quests: A5Q5 the altar wakes the statues and the third Ancient's deat
     ScopedNpc tMalah(*p, kMalah);
     REQUIRE(tMalah.Get() != nullptr);
     PortalFlagReset tFlag(D2Common::Units::UnitGetRoom(p->pUnit));
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     memset(pBlock, 0, sizeof(*pBlock));
 
     // The statues: each init records its GUID in its slot (Talic 0, Madawc 1, Korlic 2) and takes the
@@ -627,7 +627,7 @@ TEST_CASE("quests: A5Q5 the summit objects open only for the right record and st
     D2QuestDataA5Q5Strc * pBlock = pQuest->pQuestSpecificData.pA5Q5;
     D2BitBufferStrc * pRecord = Record(*p);
     PortalFlagReset tFlag(D2Common::Units::UnitGetRoom(p->pUnit));
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     UNIT * pObject = MakeObject(*p, kStatueTalic, 5, 5);
     REQUIRE(pObject != nullptr);
     PortalFlagReset tObjectFlag(D2Common::Units::UnitGetRoom(pObject));
@@ -685,10 +685,10 @@ TEST_CASE("quests: A5Q5 the summit objects open only for the right record and st
     // With a resurrection pending (boots summit portals first) and closed: still the challenge.
     D2Common::Units::ChangeAnimMode(pObject, OBJECT_MODE_NEUTRAL);
     pBlock->nResurrectionCount = 1;
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     A5Q5::OperateFuncAncientsAltarActivate(&tOp);
     CHECK(Talked(p->Drain(), UnitGetId(pObject)));
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     D2Common::Units::ChangeAnimMode(pObject, OBJECT_MODE_NEUTRAL);
     pQuest->nStateFlag = 3;
     A5Q5::OperateFuncAncientsAltarActivate(&tOp);
@@ -722,12 +722,12 @@ TEST_CASE("quests: A5Q5 the summit objects open only for the right record and st
     Set(pRecord, QUEST_RiteOfPassage, QUESTSTATE_RewardAwaits);
     A5Q5::OperateFuncWorldstonePortalActivate(&tOp);
     CHECK(UnitGetMode(pObject) == OBJECT_MODE_NEUTRAL);
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     pBlock->bAncientsSpawned = 1;
     A5Q5::OperateFuncWorldstonePortalActivate(&tOp);
     CHECK(UnitGetMode(pObject) == OBJECT_MODE_NEUTRAL);
     pBlock->bAncientsSpawned = 0;
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     // Ancients dead, portal in mode 0: it opens (mode 1) with event 1 armed.
     pBlock->bAncientsDefeated = 1;
     A5Q5::OperateFuncWorldstonePortalActivate(&tOp);

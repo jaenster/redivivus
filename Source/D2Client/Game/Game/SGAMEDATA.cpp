@@ -77,7 +77,7 @@ namespace D2Client::GAME::Game {
     pThis->dwMonSeed = pSource->dwMonSeed;
     memcpy(pThis->pMonsterRegion, pSource->pMonsterRegion, sizeof(pThis->pMonsterRegion));
     pThis->pObjectControl = pSource->pObjectControl;
-    pThis->pQuestControl = pSource->pQuestControl;
+    pThis->hsQuestList = pSource->hsQuestList;
     memcpy(pThis->pUnitNodes, pSource->pUnitNodes, sizeof(pThis->pUnitNodes));
     memcpy(pThis->pUnitList[0], pSource->pUnitList[0], sizeof(pThis->pUnitList[0]));
     memcpy(pThis->pUnitList[1], pSource->pUnitList[1], sizeof(pThis->pUnitList[1]));

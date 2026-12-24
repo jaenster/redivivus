@@ -42,9 +42,9 @@ TEST_CASE("quests: A3Q4 active and status filters follow the jade and the bird")
     CHECK(Code() == 0);
     Set(pRecord, QUEST_AbleGoToAct3, QUESTSTATE_Completed);
     // Not introduced: 0; introduced: the journal byte, 6 and up -> 7 multiplayer / 6 single player.
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     CHECK(Code() == 0);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlagPrev = 3;
     CHECK(Code() == 3);
     pQuest->nStateFlagPrev = 6;
@@ -155,7 +155,7 @@ TEST_CASE("quests: A3Q4 the whole chain from Cain to Alkor's potion, copied to t
     REQUIRE(tCain.Get() != nullptr);
     REQUIRE(tAlkor.Get() != nullptr);
     REQUIRE(tMeshif.Get() != nullptr);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 1;
     memset(pBlock, 0, sizeof(*pBlock));
 
@@ -255,7 +255,7 @@ TEST_CASE("quests: A3Q4 pickups, the boss drop and the carrier bookkeeping") {
     D2BitBufferStrc * pRecord = Record(tPlayer);
     memset(pBlock, 0, sizeof(*pBlock));
     const std::vector<uint32_t> aItems = D2GamePlayersTest::UnitGuids(tPlayer.pGame, UNIT_ITEM);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 0;
     pQuest->nStateFlagPrev = 0;
 
@@ -359,7 +359,7 @@ TEST_CASE("quests: A3Q4 rejoin restore, the sequence filter and InitData") {
     auto Reset = [&]() {
         pBlock->bCanDropBird = 1;
         pBlock->bBirdDropEnabled = true;
-        pQuest->bIsNotIntroduction = 1;
+        pQuest->bInThisGame = 1;
         pQuest->nStateFlag = 0;
         pQuest->nStateFlagPrev = 0;
     };
@@ -394,7 +394,7 @@ TEST_CASE("quests: A3Q4 rejoin restore, the sequence filter and InitData") {
     Reset();
     Set(pRecord, QUEST_TheGoldenBird, QUESTSTATE_RewardAwaits);
     A3Q4::PlayerStartedGameCallback(pQuest, &tStart);
-    CHECK(pQuest->bIsNotIntroduction == 0);
+    CHECK(pQuest->bInThisGame == 0);
     CHECK(pBlock->bCanDropBird == 0);
     ClearSlot(pRecord, QUEST_TheGoldenBird);
 
@@ -413,9 +413,9 @@ TEST_CASE("quests: A3Q4 rejoin restore, the sequence filter and InitData") {
     pQuest->nStateFlag = 5;
     D2QuestDataStrc * pKhalim = Quest(tPlayer.pGame, QUESTINT_KhalimsWill);
     D2QuestDataStrc * pBlade = Quest(tPlayer.pGame, QUESTINT_BladeOfTheOldReligion);
-    pKhalim->bIsNotIntroduction = 1;
+    pKhalim->bInThisGame = 1;
     pKhalim->nStateFlag = 0;
-    pBlade->bIsNotIntroduction = 1;
+    pBlade->bInThisGame = 1;
     pBlade->nStateFlag = 0;
     CHECK(A3Q4::SequenceFilter(pQuest));
     CHECK(pKhalim->nStateFlag == 1);

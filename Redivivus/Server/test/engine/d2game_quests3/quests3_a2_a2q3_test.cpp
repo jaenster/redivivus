@@ -84,7 +84,7 @@ TEST_CASE("quests: A2Q3 Drognan's gossip stops at Completed and from state 4") {
     ScopedNpc tDrognan(tPlayer, kDrognan);
     REQUIRE(tDrognan.Get());
     pQuest->sQuestGUID.nPlayerCount = 0;
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
 
     // gdwQ10QuestStateMessages {-1,0,1,2,3,0}: state 2 -> row 1.
     pQuest->nStateFlag = 2;

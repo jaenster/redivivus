@@ -44,7 +44,7 @@ static_assert(offsetof(D2LvlSubTxt, ptFile) == 0x50, "D2LvlSubTxt: the data fiel
 static_assert(sizeof(void*) != 4 || sizeof(D2AutoMapLvlTbls) == 0x20, "D2AutoMapLvlTbls is 0x20 bytes on x86");
 
 
-static char gaAutomapTileNames[20][8] = {
+static char gaAutomapTileNames[NUM_BASE_TILES][8] = {
     { 'f', 'l', '\x00', '\x00', '\x00', '\x00', '\x00', '\x00' },
     { 'w', 'l', '\x00', '\x00', '\x00', '\x00', '\x00', '\x00' },
     { 'w', 'r', '\x00', '\x00', '\x00', '\x00', '\x00', '\x00' },
@@ -70,7 +70,7 @@ static D2SeedStrc * psDataTableSeed = (D2SeedStrc *)&D2Common::DATATBLS::LvlTbls
 namespace D2Common::DATATBLS::LvlTbls {
 D2SeedStrc gsAutoMapSeed = D2SeedStrc(); D2_GLOBAL_GUARD(gsAutoMapSeed, "D2Common::DATATBLS::LvlTbls::gsAutoMapSeed");
 } // namespace D2Common::DATATBLS::LvlTbls
-static D2AutomapRelatedTxt gpaAutoMapRelated[36] = {}; D2_STATIC_GUARD(gpaAutoMapRelated, "gpaAutoMapRelated");
+static D2AutomapRelatedTxt gpaAutoMapRelated[NUM_LEVEL_TYPES] = {}; D2_STATIC_GUARD(gpaAutoMapRelated, "gpaAutoMapRelated");
 static eD2LevelId * gpPortalLevelArray = 0; D2_STATIC_GUARD(gpPortalLevelArray, "gpPortalLevelArray");
 static unsigned int sgnPortalLevels = {}; D2_STATIC_GUARD(sgnPortalLevels, "sgnPortalLevels");
 namespace D2Common::DATATBLS::LvlTbls {
@@ -1009,7 +1009,7 @@ void __stdcall FreeLvlTypeTileLibraries() {
 // Looks up the automap level ID for a given level name string by linearly scanning a hardcoded name table (stride 0x10, ending before 0x6E7F8F). Returns the zero-based index of the matching entry, or 0 if the input starts with '0'. Halts with an internal error if the table end is exceeded.
 static int32_t sGetAutomapLevelId(char * szLevelName) {
     // Static local variables (originally global data)
-    static char gaAutomapLevelNames[36][16] = {
+    static char gaAutomapLevelNames[NUM_LEVEL_TYPES][16] = {
     {
         'N',
         'o',
@@ -1677,7 +1677,7 @@ static int32_t sGetAutomapLevelId(char * szLevelName) {
 // Linear search through a hardcoded table of tile-name strings (e.g. "fl") to resolve an automap tile name to its integer tile ID. Returns 0 if the name starts with '0' or matches the first entry; halts with an internal error if the table end is overrun. In: szTileName (EDI). Out: matching tile ID or 0.
 static int32_t sGetAutomapTileId(char * szTileName) {
     if (szTileName[0] != '0') {
-      for (int nTileId = 0; nTileId < 20; nTileId++) {
+      for (int nTileId = 0; nTileId < NUM_BASE_TILES; nTileId++) {
         if (!strcmp(szTileName, gaAutomapTileNames[nTileId])) {
           return nTileId;
         }

@@ -206,7 +206,7 @@ void __fastcall ActivationHandler0SetRoomExPriority0(DRLG_ROOM * pRoomEx) {
 // Activates a RoomEx if it has no ROOM allocated and is not flagged 0x100000. Calls sDrlgRoomExInitRoomExData to fully initialize room data, then resets the activation cooldown timer based on client/server mode.
 void __fastcall DrlgRoomExActivateRoomEx(DRLG_ROOM * pRoomEx) {
     DRLG* pDrlg;
-    if (!pRoomEx->pRoom && !(pRoomEx->eRoomExFlags & 0x100000U)) {
+    if (!pRoomEx->pRoom && !(pRoomEx->dwFlags & DRLG_ROOM_TILED_MASK)) {
       pDrlg = pRoomEx->ptDrlgLevel->ptDrlg;
       sDrlgRoomExInitRoomExData(pDrlg->pMemoryPool, pRoomEx);
       DrlgRoomExResetActivationCountdown(pDrlg);
@@ -221,10 +221,10 @@ void __fastcall DrlgRoomExActivateRoomEx(DRLG_ROOM * pRoomEx) {
 // Ensure tile data and monster presets are initialized for RoomEx. If fRoomStatus > 3, move room into activation list (decompiler omits args).
 // 1.14d mac: 0014c357
 void __fastcall DrlgRoomExInitTileDataAndPresets(DRLG_ROOM * pRoomEx) {
-    if (!(pRoomEx->eRoomExFlags & 0x1000000U)) {
+    if (!(pRoomEx->dwFlags & 0x1000000U)) {
       Drlg::InitTileData(pRoomEx);
     }
-    if (pRoomEx->nPresetType == 2 && !(pRoomEx->eRoomExFlags & 0x2000000U)) {
+    if (pRoomEx->eRoomType == DRLG_ROOM_TYPE_PRESET && !(pRoomEx->dwFlags & 0x2000000U)) {
       Drlg::Preset::CreateMonsterPresets(pRoomEx);
     }
     if (3 >= pRoomEx->fRoomStatus) {
@@ -416,13 +416,13 @@ void __fastcall DrlgRoomExSwapActiveRoomEx(DRLG_ROOM * pRoomExNew, DRLG_ROOM * p
 // RoomEx initialization. If not flagged, build tile data, spawn monster presets (for preset type 2), init neighbor/vis tiles, build collision grid + tiles per drlg type, roll room seed, and bump DRLG init counters. Returns pRoomEx->pRoom.
 // 1.14d mac: 0014bd3a
 ROOM * __fastcall InitRoomEx(DRLG_ROOM * pRoomEx) {
-    if (!(pRoomEx->eRoomExFlags & 0x1000000U)) {
+    if (!(pRoomEx->dwFlags & 0x1000000U)) {
       Drlg::InitTileData(pRoomEx);
     }
-    if (!(pRoomEx->eRoomExFlags & 0x2000000U) && pRoomEx->nPresetType == 2) {
+    if (!(pRoomEx->dwFlags & 0x2000000U) && pRoomEx->eRoomType == DRLG_ROOM_TYPE_PRESET) {
       Drlg::Preset::CreateMonsterPresets(pRoomEx);
     }
-    if (!(pRoomEx->eRoomExFlags & 0x100000U)) {
+    if (!(pRoomEx->dwFlags & DRLG_ROOM_TILED_MASK)) {
       DRLG* pDrlg;
       pDrlg = pRoomEx->ptDrlgLevel->ptDrlg;
       if (!pRoomEx->nDrlgRoomsExNearCount) {
@@ -549,7 +549,7 @@ void __stdcall DrlgRoomExUpdateClientRoomExActivation(DRLG * pDrlg) {
       if (pIteratorStart) {
         DRLG_ROOM* pRoomEx = pIteratorStart;
         do {
-          if (!(pRoomEx->eRoomExFlags & 0x100000) && pRoomEx != &pDrlg->aSubA0[2] && !pRoomEx->pRoom) {
+          if (!(pRoomEx->dwFlags & DRLG_ROOM_TILED_MASK) && pRoomEx != &pDrlg->aSubA0[2] && !pRoomEx->pRoom) {
             sDrlgRoomExInitRoomExData(pDrlg->pMemoryPool, pRoomEx);
           }
 
@@ -575,7 +575,7 @@ static BOOL __stdcall LevelIsNotTownAndNotArreatSummit(eD2LevelId eLevel) {
 
 BOOL __fastcall DrlgRoomExTestCanUntile(DRLG_ROOM * pRoomEx) {
     DRLG_ROOM* pRoomExIter;
-    if (pRoomEx->eRoomExFlags & 0x400000U) {
+    if (pRoomEx->dwFlags & 0x400000U) {
       return 0;
     }
 
@@ -607,11 +607,11 @@ BOOL __fastcall DrlgRoomExTestCanUntile(DRLG_ROOM * pRoomEx) {
 // 1.14d mac: 0014bfe5
 void __fastcall ToggleHasPortalFlag(DRLG_ROOM * pRoomEx, BOOL bReset) {
     if (bReset) {
-      pRoomEx->eRoomExFlags &= -4194305;
+      pRoomEx->dwFlags &= -4194305;
       return;
     }
 
-    pRoomEx->eRoomExFlags |= 0x400000;
+    pRoomEx->dwFlags |= 0x400000;
 }
 
 char __fastcall Get0x44FromRoomEx(DRLG_ROOM * pRoomEx) {
@@ -631,7 +631,7 @@ static void sDrlgRoomExDemoteAndActivate(DRLG_ROOM * pRoomExStrc) {
 // Conditionally demotes a RoomEx to priority 2 if tile data (flag 0x1000000) and presets (type 2 + flag 0x2000000) are already initialized, and current priority is above 2. Then activates if init ref count is non-zero.
 // 1.14d mac: 0014c30f
 void __fastcall DrlgRoomExDemoteIfReady(DRLG_ROOM * pRoomEx) {
-    if (!(pRoomEx->eRoomExFlags & 0x1000000U && (pRoomEx->nPresetType != 2 || pRoomEx->eRoomExFlags & 0x2000000U) && 2 < pRoomEx->fRoomStatus)) {
+    if (!(pRoomEx->dwFlags & 0x1000000U && (pRoomEx->eRoomType != DRLG_ROOM_TYPE_PRESET || pRoomEx->dwFlags & 0x2000000U) && 2 < pRoomEx->fRoomStatus)) {
       return;
     }
 

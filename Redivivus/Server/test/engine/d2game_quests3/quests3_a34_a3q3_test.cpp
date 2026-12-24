@@ -45,11 +45,11 @@ TEST_CASE("quests: A3Q3 Ormus takes Gidbinn and marks the game, the live state a
     D2BitBufferStrc * pRecord = Record(tPlayer);
     ClearSlot(pRecord, QUEST_BladeOfTheOldReligion);
     Set(pRecord, QUEST_BladeOfTheOldReligion, QUESTSTATE_Step0x05);
-    D2Common::QuestRecord::UnsetQuestState(pGame->pQuestControl->pQuestFlags, QUEST_BladeOfTheOldReligion, QUESTSTATE_JustCompleted);
+    D2Common::QuestRecord::UnsetQuestState(pGame->hsQuestList->pQuestFlags, QUEST_BladeOfTheOldReligion, QUESTSTATE_JustCompleted);
     REQUIRE(GiveQuestItem(tPlayer, kGidbinn));
     pBlock->nBladeItemCount = 1;
     pBlock->bGidbinnBroughtToOrmus = 0;
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 5;
 
     D2QuestArgStrc tArg = MakeMessageArg(pGame, tPlayer.pUnit, kOrmus, 0x24b);
@@ -134,7 +134,7 @@ TEST_CASE("quests: A3Q3 dropped Gidbinn, Step0x06 outside Act III, gossip and se
     REQUIRE(pGidbinn);
     pBlock->nBladeItemCount = 2;
     pBlock->bSerpentItemDropped = 1;
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 3;
     D2QuestArgStrc tDrop = MakeArg(pGame, 9, tPlayer.pUnit, pGidbinn);
     A3Q3::PlayerDroppedWithQuestItemCallback(pQuest, &tDrop);
@@ -164,12 +164,12 @@ TEST_CASE("quests: A3Q3 the Gidbinn object hides when closed and calls the serpe
     D2ObjectInitFnArg tInit = MakeInitArg(tPlayer, tObject.Get());
 
     // closed for the game: ChangeAnimMode(object, 2)
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     A3Q3::InitFuncGidbinn(&tInit);
     CHECK(UnitGetMode(tObject.Get()) == OBJECT_MODE_OPENED);
 
     // live, serpent arrived and no drop yet: SpawnUniquePack(0x197) and the block records it
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pBlock->bSerpentArrived = 1;
     pBlock->bCanDropBlade = 0;
     A3Q3::InitFuncGidbinn(&tInit);

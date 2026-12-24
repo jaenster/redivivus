@@ -40,7 +40,7 @@ namespace D2Game::Quests::QUESTS::A3Q5 {
 // 1.14d mac: 00230eab
 BOOL __fastcall CheckGoldenBirdDropConditions(D2QuestDataStrc * pQuestData, ::UNIT * pUnit) {
     D2QuestDataA3Q4Strc* pQuestSpecificData = pQuestData->pQuestSpecificData.pA3Q4;
-    if (!(pQuestData->bIsNotIntroduction != '\0' && pQuestSpecificData->bBirdDropEnabled && pQuestSpecificData->bCanDropBird == '\x01')) {
+    if (!(pQuestData->bInThisGame != '\0' && pQuestSpecificData->bBirdDropEnabled && pQuestSpecificData->bCanDropBird == '\x01')) {
       return 0;
     }
 
@@ -302,7 +302,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
         AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNPCClassId, 6);
         return;
       }
-      if (pQuestData->bIsNotIntroduction == '\0') {
+      if (pQuestData->bInThisGame == '\0') {
         return;
       }
 
@@ -345,7 +345,7 @@ void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
     int32_t nState;
     uint32_t nSourceLine;
     int32_t nOldLevel = pQuestArgs->sQuestArgs.sLevelChange.nOldLevel;
-    if (pQuestArgs->sQuestArgs.sLevelChange.nNewLevel == 0x52 && pQuestData->bIsNotIntroduction != '\0' && !pQuestData->nStateFlag) {
+    if (pQuestArgs->sQuestArgs.sLevelChange.nNewLevel == 0x52 && pQuestData->bInThisGame != '\0' && !pQuestData->nStateFlag) {
       pQuestData->nStateFlag = 1;
       pQuestData->sStateFunctions.pCallback[2] = NpcDeactivateCallback;
     }
@@ -462,7 +462,7 @@ void __fastcall PlayerLeavesGameCallback(D2QuestDataStrc * pQuestData, D2QuestAr
 // SequenceFilter (BLACKENED TEMPLE) — pSequence chained to the next quest in the sequence (nSequenceQuestId = QUEST_TheGoldenBird). Only fires once this quest reaches nStateFlag 7 (fully complete) and is past intro; then looks up the sequenced quest's data and invokes its own sequence filter. No quest-record state calls.
 // 1.14d mac: 00232650
 bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
-    if (pQuestData->nStateFlag != 7 && pQuestData->bIsNotIntroduction != '\0') {
+    if (pQuestData->nStateFlag != 7 && pQuestData->bInThisGame != '\0') {
       return true;
     }
 
@@ -499,7 +499,7 @@ void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestA
                          path */ if (bQuestState == 1 || (bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheBlackenedTemple, QUESTSTATE_Step0x04) , bQuestState == 1)) {
       /* SetQuestRecordState(Blackened Temple=0x15, JustCompleted=0xd): finalize path
                          for already-Completed/Step0x04 record */ SetQuestRecordState(pQuestData->pGame, QUEST_TheBlackenedTemple, QUESTSTATE_JustCompleted);
-      pQuestData->bIsNotIntroduction = '\0';
+      pQuestData->bInThisGame = '\0';
       return;
     }
 
@@ -547,7 +547,7 @@ void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestA
 // 1.14d mac: 002311ac
 void __fastcall TrackCouncilKill(::SGAMEDATA * pGame, ::UNIT * pKillerUnit) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheBlackenedTemple);
-    if (!pQuestData || !pQuestData->bIsNotIntroduction) {
+    if (!pQuestData || !pQuestData->bInThisGame) {
       return;
     }
 
@@ -913,7 +913,7 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
           ITEMS::Items::Drop::RewardItemToDrop(pQuestData->pGame, pQuestArgs->pTarget, QUALITY_NORMAL, &nRewardItemGUID, nullptr, -1, 0);
         }
       }
-      if (pQuestData->bIsNotIntroduction != '\0' && pA3Q5Data->nCouncilKillsRemaining > 0) {
+      if (pQuestData->bInThisGame != '\0' && pA3Q5Data->nCouncilKillsRemaining > 0) {
         nCouncilKillsRemaining = pA3Q5Data->nCouncilKillsRemaining - 1;
         pA3Q5Data->nCouncilKillsRemaining = nCouncilKillsRemaining;
         if (!nCouncilKillsRemaining) {
@@ -971,7 +971,7 @@ bool __thiscall StatusFilter(D2QuestDataStrc * pThis, uint32_t nUnused, D2BitBuf
     if (bQuestState) {
       *szText = pThis->pQuestSpecificData.pA3Q5->bOrbSmashed ? 0xd : 0x4;
     }
-    if (pThis->bIsNotIntroduction == '\0') {
+    if (pThis->bInThisGame == '\0') {
       *szText = '\0';
     }
 

@@ -970,11 +970,11 @@ static inline int32_t MISSILE_ApplyRatio(int32_t nValue, int32_t nMultiplier, in
       nX = pSkillArg->nX;
       nY = pSkillArg->nY;
     } else {
-      if (!pSkillArg->pMissile) {
+      if (!pSkillArg->hSpawnLocation) {
         return nullptr;
       }
-      nX = D2Common::Units::GetXPosFromDynamicPathUnit(pSkillArg->pMissile);
-      nY = D2Common::Units::GetYPosFromDynamicPathUnit(pSkillArg->pMissile);
+      nX = D2Common::Units::GetXPosFromDynamicPathUnit(pSkillArg->hSpawnLocation);
+      nY = D2Common::Units::GetYPosFromDynamicPathUnit(pSkillArg->hSpawnLocation);
     }
 
     if (pSkillArg->pOwner) {
@@ -1218,7 +1218,7 @@ static inline int32_t MISSILE_ApplyRatio(int32_t nValue, int32_t nMultiplier, in
     sSkillArg.nUnitX = nX;
     sSkillArg.nFlags = 0x20;
     sSkillArg.pOwner = pOwnerUnit;
-    sSkillArg.pMissile = pUnit;
+    sSkillArg.hSpawnLocation = pUnit;
     sSkillArg.nUnitY = nY;
     sSkillArg.eSkillNo = eSkill;
     sSkillArg.nSkillLevel = nSkillLevel;
@@ -1300,7 +1300,7 @@ static inline int32_t MISSILE_ApplyRatio(int32_t nValue, int32_t nMultiplier, in
     memset(&sSkillArg, 0, sizeof(sSkillArg));
     sSkillArg.nFlags = 0x420;
     sSkillArg.pOwner = pOwner;
-    sSkillArg.pMissile = pUnit;
+    sSkillArg.hSpawnLocation = pUnit;
     sSkillArg.nUnitX = nTargetX;
     sSkillArg.nUnitY = nTargetY;
     sSkillArg.eSkillNo = eSkill;
@@ -1384,7 +1384,7 @@ void __fastcall CreateTrailMissile(::UNIT * pUnit, eMissilesId nMissileId, int32
 
     sSkillArg.pOwner = CUnit::MissileGetOwnerUnit(pUnit);
     UNIT_TYPE eUnitType = UnitGetType(pUnit);
-    sSkillArg.pMissile = pUnit;
+    sSkillArg.hSpawnLocation = pUnit;
     sSkillArg.nMissileTxtNo = nMissileId;
     int nXValue;
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
@@ -1428,7 +1428,7 @@ void __fastcall SpawnRandomScatter(::UNIT * pUnit, uint32_t nSpawnInterval, int3
     memset(&sSkillArg, 0, sizeof(sSkillArg));
     sSkillArg.nFlags = 0x20;
     sSkillArg.pOwner = CUnit::MissileGetOwnerUnit(pUnit);
-    sSkillArg.pMissile = pUnit;
+    sSkillArg.hSpawnLocation = pUnit;
     sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
     sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
     sSkillArg.nMissileTxtNo = nMissileId;
@@ -1547,7 +1547,7 @@ static ::UNIT * __stdcall sCreateRandomOffset(::UNIT * pUnit, eMissilesId nMissi
     sSkillArg.nFlags = 2;
     sSkillArg.nMissileTxtNo = nMissileId;
     sSkillArg.pOwner = pUnit;
-    sSkillArg.pMissile = pUnit2;
+    sSkillArg.hSpawnLocation = pUnit2;
     sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit2);
     sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit2);
     uint32_t nRandY = nRadius * 2;
@@ -1593,7 +1593,7 @@ void __fastcall CreateMultiShatter(::UNIT * pUnit, ::UNIT * pUnit2, eMissilesId 
       ::UNIT* pSubMissile;
       memset(&sSkillArg, 0, sizeof(sSkillArg));
       sSkillArg.pOwner = pUnit;
-      sSkillArg.pMissile = pUnit2;
+      sSkillArg.hSpawnLocation = pUnit2;
       sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit2);
       sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit2);
       sSkillArg.nMissileTxtNo = nMissileId;
@@ -1922,7 +1922,7 @@ void __fastcall CreateRadialBurst(::UNIT * pUnit, eMissilesId nMissileId, int32_
 
     sSkillArg.pOwner = CUnit::MissileGetOwnerUnit(pUnit);
     UNIT_TYPE eUnitType = UnitGetType(pUnit);
-    sSkillArg.pMissile = pUnit;
+    sSkillArg.hSpawnLocation = pUnit;
     sSkillArg.nMissileTxtNo = nMissileId;
     int nXValue;
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
@@ -2002,7 +2002,7 @@ int32_t __fastcall CltHitFuncSubMissileFan(::UNIT * pUnit, ::UNIT * pTarget) {
     memset(&sSkillArg, 0, sizeof(sSkillArg));
     sSkillArg.nFlags = 2;
     sSkillArg.pOwner = pOwnerUnit;
-    sSkillArg.pMissile = pUnit;
+    sSkillArg.hSpawnLocation = pUnit;
     sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
     sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
     nClassId = pMissileTxt->cHitPar1;
@@ -2126,7 +2126,7 @@ int32_t __fastcall CltHitFuncHolyBolt(::UNIT * pUnit, ::UNIT * pTarget) {
     if (pMissileTxt->CltHitSubMissile1 >= 0) {
       memset(&sSkillArg, 0, sizeof(sSkillArg));
       sSkillArg.pOwner = pOwner;
-      sSkillArg.pMissile = pUnit;
+      sSkillArg.hSpawnLocation = pUnit;
       sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
       sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
       sSkillArg.nMissileTxtNo = MISSILE_TEETHEXPLODE;
@@ -2499,7 +2499,7 @@ BOOL __fastcall SkillFuncCreateAtTarget(D2fpSkillFuncArg * pArg, ::UNIT * pUnit)
     memset(&sSkillArg, 0, sizeof(sSkillArg));
     sSkillArg.nFlags = 0x20;
     sSkillArg.pOwner = pSub->pOwner;
-    sSkillArg.pMissile = pSub->pMissile;
+    sSkillArg.hSpawnLocation = pSub->pMissile;
     sSkillArg.eSkillNo = pSub->eSkillNo;
     sSkillArg.nSkillLevel = pSub->nSkillLevel;
     sSkillArg.nMissileTxtNo = pSub->nMissileTxtNo;
@@ -2595,7 +2595,7 @@ BOOL __fastcall SkillFuncCreateAtTargetB(D2fpSkillFuncArg * pArg, ::UNIT * pUnit
     memset(&sSkillArg, 0, sizeof(sSkillArg));
     sSkillArg.nFlags = 0x20;
     sSkillArg.pOwner = pSub->pOwner;
-    sSkillArg.pMissile = pSub->pMissile;
+    sSkillArg.hSpawnLocation = pSub->pMissile;
     sSkillArg.eSkillNo = pSub->eSkillNo;
     sSkillArg.nSkillLevel = pSub->nSkillLevel;
     sSkillArg.nMissileTxtNo = pSub->nMissileTxtNo;
@@ -2696,7 +2696,7 @@ uint32_t __fastcall Create8DirectionalClient(::UNIT * pUnit, ::UNIT * pUnit2, eM
     UNIT_TYPE eUnitType = UnitGetType(pUnit2);
     sSkillArg.nFlags = 0x1f;
     sSkillArg.pOwner = pUnit;
-    sSkillArg.pMissile = pUnit2;
+    sSkillArg.hSpawnLocation = pUnit2;
     sSkillArg.nMissileTxtNo = nMissileId;
     int nXValue;
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
@@ -2962,7 +2962,7 @@ int32_t __fastcall CltHitFuncFrozenOrb(::UNIT * pUnit, ::UNIT * pTarget) {
         memset(&sSkillArg, 0, sizeof(sSkillArg));
         sSkillArg.nFlags = 2;
         sSkillArg.pOwner = pOwnerUnit;
-        sSkillArg.pMissile = pUnit;
+        sSkillArg.hSpawnLocation = pUnit;
         sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
         sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
         sSkillArg.nMissileTxtNo = (eMissilesId)pMissileTxt->CltHitSubMissile1;
@@ -3147,7 +3147,7 @@ int32_t __fastcall CltHitFuncSubMissileBurst(::UNIT * pUnit, ::UNIT * pTarget) {
         memset(&sSkillArg, 0, sizeof(sSkillArg));
         sSkillArg.nFlags = 2;
         sSkillArg.pOwner = pOwnerUnit;
-        sSkillArg.pMissile = pUnit;
+        sSkillArg.hSpawnLocation = pUnit;
         sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
         sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
         sSkillArg.nMissileTxtNo = (eMissilesId)pMissileTxt->CltHitSubMissile1;
@@ -3227,7 +3227,7 @@ int32_t __fastcall CltHitFuncMephistoFlyingRocks(::UNIT * pUnit, ::UNIT * pTarge
     sSkillArg.nFlags = 0x102;
     sSkillArg.nMissileTxtNo = (eMissilesId)pMissileTxt->CltHitSubMissile1;
     sSkillArg.pOwner = pOwner;
-    sSkillArg.pMissile = pUnit;
+    sSkillArg.hSpawnLocation = pUnit;
     sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
     int nRange = pMissileTxt->cHitPar1 < 3 ? 3 : pMissileTxt->cHitPar1;
     int nCount = D2Common::Units::Missile::GetTargetX(pUnit);
@@ -3438,7 +3438,7 @@ static void __stdcall sCreateFlyingRockDebris(::UNIT * pMissileUnit, int32_t nSp
       memset(&sSkillArg, 0, sizeof(sSkillArg));
       sSkillArg.nFlags = 0x524;
       sSkillArg.pOwner = pOwner;
-      sSkillArg.pMissile = pMissileUnit;
+      sSkillArg.hSpawnLocation = pMissileUnit;
       sSkillArg.nMissileTxtNo = MISSILE_MOLTENBOULDERFLYINGROCKS;
       sSkillArg.nVelocityOverride = nVelocity;
       sSkillArg.eSkillNo = eSkill;
@@ -3610,7 +3610,7 @@ int32_t __fastcall CltHitFuncFallingRock(::UNIT * pUnit, ::UNIT * pTarget) {
 
     memset(&sSkillArg, 0, sizeof(sSkillArg));
     sSkillArg.pOwner = pOwnerUnit;
-    sSkillArg.pMissile = pUnit;
+    sSkillArg.hSpawnLocation = pUnit;
     sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
     sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
     if (pMissileTxt->CltHitSubMissile1 >= 0) {
@@ -3650,7 +3650,7 @@ int32_t __fastcall CltHitFuncRecyclerVine(::UNIT * pUnit, ::UNIT * pTarget) {
         sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
         sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
         sSkillArg.pOwner = pOwnerUnit;
-        sSkillArg.pMissile = pUnit;
+        sSkillArg.hSpawnLocation = pUnit;
         pNewMissile = Missile::CreateMissile(&sSkillArg);
         if (pNewMissile) {
           D2Common::PATH::DynamicPath::SetDirectionAndNewDirection(pNewMissile->pPath.pDynamicPath, D2Common::PATH::DynamicPath::GetDirection(pUnit->pPath.pDynamicPath));
@@ -3690,7 +3690,7 @@ int32_t __fastcall CltHitFuncNihlithak(::UNIT * pUnit, ::UNIT * pTarget) {
 
     memset(&sSkillArg, 0, sizeof(sSkillArg));
     sSkillArg.pOwner = CUnit::MissileGetOwnerUnit(pUnit);
-    sSkillArg.pMissile = pUnit;
+    sSkillArg.hSpawnLocation = pUnit;
     sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
     sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
     if (pMissileTxt->CltHitSubMissile1 >= 0) {
@@ -3829,7 +3829,7 @@ int32_t __fastcall CltHitFuncIceBreak(::UNIT * pUnit, ::UNIT * pTarget) {
       byDirection = D2Common::PATH::DynamicPath::GetDirection(pUnit->pPath.pDynamicPath);
       memset(&sSkillArg, 0, sizeof(sSkillArg));
       sSkillArg.pOwner = pUnit;
-      sSkillArg.pMissile = pUnit;
+      sSkillArg.hSpawnLocation = pUnit;
       sSkillArg.nMissileTxtNo = MISSILE_FOOTPRINT;
       sSkillArg.nSkillLevel = 1;
       pFootprint = Missile::CreateMissile(&sSkillArg);
@@ -3859,7 +3859,7 @@ void __thiscall CreateTowardObject(int32_t nObjectId, ::UNIT * pUnit, ::UNIT * p
     int nObjectY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pTargetObject);
     memset(&sSkillArg, 0, sizeof(sSkillArg));
     sSkillArg.pOwner = pUnit2;
-    sSkillArg.pMissile = pUnit;
+    sSkillArg.hSpawnLocation = pUnit;
     sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
     sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
     sSkillArg.nMissileTxtNo = MISSILE_HFSPIRIT1;
@@ -3885,7 +3885,7 @@ int32_t __fastcall CltHitFuncHfFragment1(::UNIT * pUnit, ::UNIT * pTarget) {
       ::UNIT* pFragment;
       memset(&sSkillArg, 0, sizeof(sSkillArg));
       sSkillArg.pOwner = pOwnerUnit;
-      sSkillArg.pMissile = pUnit;
+      sSkillArg.hSpawnLocation = pUnit;
       sSkillArg.nMissileTxtNo = MISSILE_HFFRAGMENT2;
       sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
       sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
@@ -3973,7 +3973,7 @@ static void __stdcall sCreateCircularRing(::UNIT * pUnit, int32_t nTargetX) {
     sSkillArg.nFlags = 0x8102;
     sSkillArg.nMissileTxtNo = MISSILE_HFFRAGMENT1;
     sSkillArg.pOwner = pOwnerUnit;
-    sSkillArg.pMissile = pUnit;
+    sSkillArg.hSpawnLocation = pUnit;
     sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
     sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
     for (int i = 0; i < (int)_countof(aRingOffsetX); i++) {
@@ -4279,7 +4279,7 @@ static void __stdcall sCreateBaalLightningBolt(::UNIT * pUnit, ::UNIT * pUnit2) 
     sSkillArg.pOwner = pUnit;
     int32_t nTargetX = 20 - (int)(D2_SeedRoll(&pUnit2->sSeed) % 40);
     sSkillArg.nFlags = 2;
-    sSkillArg.pMissile = pUnit2;
+    sSkillArg.hSpawnLocation = pUnit2;
     sSkillArg.nUnitX = nTargetX;
     int32_t nTargetY = 20 - (int)(D2_SeedRoll(&pUnit2->sSeed) % 40);
     sSkillArg.nUnitY = nTargetY;
@@ -4486,7 +4486,7 @@ int32_t __fastcall CltHitFuncBaalTauntLightning(::UNIT * pUnit, ::UNIT * pTarget
     memset(&sSkillArg, 0, sizeof(sSkillArg));
     sSkillArg.nFlags = 0x20;
     sSkillArg.pOwner = pOwner;
-    sSkillArg.pMissile = pUnit;
+    sSkillArg.hSpawnLocation = pUnit;
     sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
     sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
     sSkillArg.nMissileTxtNo = (eMissilesId)pMissileTxt->CltHitSubMissile1;
@@ -5909,7 +5909,7 @@ void __fastcall CltDoFuncFrozenOrb(::UNIT * pUnit) {
       memset(&sSkillArg, 0, sizeof(sSkillArg));
       sSkillArg.nFlags = 2;
       sSkillArg.pOwner = pOwner;
-      sSkillArg.pMissile = pUnit;
+      sSkillArg.hSpawnLocation = pUnit;
       sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
       sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
       sSkillArg.nMissileTxtNo = (eMissilesId)pMissileTxt->CltSubMissile1;
@@ -5989,7 +5989,7 @@ void __fastcall CltDoFuncBrDeathControl(::UNIT * pUnit) {
         sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
         sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
         sSkillArg.pOwner = pOwner;
-        sSkillArg.pMissile = pOwner;
+        sSkillArg.hSpawnLocation = pOwner;
         int nOffsetX = D2Common::Seed::UnitGetModuloFromSeed(&pUnit->sSeed, 2 * pMissileTxt->CltParam1 + 1) - pMissileTxt->CltParam1;
         sSkillArg.nUnitX = nOffsetX;
         // codegen-chosen: the range read through a pointer after the first roll
@@ -6031,7 +6031,7 @@ void __fastcall CltDoFuncBrDeathLightningBolt(::UNIT * pUnit) {
       if (pMissileTxt->CltSubMissile1 >= 0 && D2Common::PATH::Path::Get8FlagsFromDynamicPath(pUnit->pPath.pDynamicPath)) {
         memset(&sSkillArg, 0, sizeof(sSkillArg));
         sSkillArg.pOwner = pOwner;
-        sSkillArg.pMissile = pUnit;
+        sSkillArg.hSpawnLocation = pUnit;
         sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
         sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
         sSkillArg.nMissileTxtNo = (eMissilesId)pMissileTxt->CltSubMissile1;
@@ -6227,7 +6227,7 @@ void __fastcall CltDoFuncMephistoDeathControl(::UNIT * pUnit) {
         sSkillArg.nFlags = 0x102;
         sSkillArg.nMissileTxtNo = (eMissilesId)pMissileTxt->CltSubMissile2;
         sSkillArg.pOwner = pOwner;
-        sSkillArg.pMissile = pUnit;
+        sSkillArg.hSpawnLocation = pUnit;
         sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
         D2SeedStrc* pSeed = &pUnit->sSeed;
         sSkillArg.nSkillLevel = D2Common::Seed::UnitGetModuloFromSeed(pSeed, 5) + 1;
@@ -6274,7 +6274,7 @@ void __fastcall CltDoFuncBossFireWallMaker(::UNIT * pUnit) {
         if (uPathFlags) {
           memset(&sSkillArg, 0, sizeof(sSkillArg));
           sSkillArg.pOwner = pOwner;
-          sSkillArg.pMissile = pUnit;
+          sSkillArg.hSpawnLocation = pUnit;
           sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
           sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
           sSkillArg.nMissileTxtNo = (eMissilesId)pMissileTxt->CltSubMissile1;
@@ -6808,7 +6808,7 @@ void __fastcall CltDoFuncRecyclerDelay(::UNIT * pUnit) {
         sSkillArg.nFlags = 0x2000;
         sSkillArg.nMissileTxtNo = (eMissilesId)pMissileTxt->CltSubMissile2;
         sSkillArg.pOwner = pOwner;
-        sSkillArg.pMissile = pUnit;
+        sSkillArg.hSpawnLocation = pUnit;
         sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
         sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
         pOwner = Missile::CreateMissile(&sSkillArg);
@@ -6845,7 +6845,7 @@ void __fastcall CltDoFuncWakeMaker(::UNIT * pUnit) {
               memset(&sSkillArg, 0, sizeof(sSkillArg));
               sSkillArg.nFlags = 2;
               sSkillArg.pOwner = pOwner;
-              sSkillArg.pMissile = pUnit;
+              sSkillArg.hSpawnLocation = pUnit;
               sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
               sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
               sSkillArg.nMissileTxtNo = (eMissilesId)pMissileTxt->CltSubMissile1;
@@ -6880,7 +6880,7 @@ void __fastcall CltDoFuncTigerFury(::UNIT * pUnit) {
         if (uCollFlags) {
           memset(&sSkillArg, 0, sizeof(sSkillArg));
           sSkillArg.pOwner = CUnit::MissileGetOwnerUnit(pUnit);
-          sSkillArg.pMissile = pUnit;
+          sSkillArg.hSpawnLocation = pUnit;
           sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
           sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
           sSkillArg.nMissileTxtNo = (eMissilesId)pMissileTxt->CltSubMissile1;
@@ -6938,7 +6938,7 @@ void __fastcall CltDoFuncBaalTauntControl(::UNIT * pUnit) {
     D2SkillArgStrc sSkillArg;
     memset(&sSkillArg, 0, sizeof(sSkillArg));
     sSkillArg.pOwner = CUnit::MissileGetOwnerUnit(pUnit);
-    sSkillArg.pMissile = pUnit;
+    sSkillArg.hSpawnLocation = pUnit;
     sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
     int32_t nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
     sSkillArg.nMissileTxtNo = (eMissilesId)(&pMissileTxt->CltSubMissile1)[nIndex];
@@ -6985,7 +6985,7 @@ void __fastcall CltDoFuncBladeShield(::UNIT * pUnit) {
             memset(&sSkillArg, 0, sizeof(sSkillArg));
             sSkillArg.nFlags = 0x20;
             sSkillArg.pOwner = pMissileOwner;
-            sSkillArg.pMissile = pMissileOwner;
+            sSkillArg.hSpawnLocation = pMissileOwner;
             sSkillArg.nUnitX = nOwnerX;
             sSkillArg.nUnitY = nOwnerY;
             sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
@@ -7161,7 +7161,7 @@ void __fastcall CltDoFuncIzualControl(::UNIT * pUnit) {
         sSkillArg.nUnitX = nTargetX;
         sSkillArg.nFlags = 0x20;
         sSkillArg.pOwner = pOwner;
-        sSkillArg.pMissile = pUnit;
+        sSkillArg.hSpawnLocation = pUnit;
         sSkillArg.nUnitY = nTargetY;
         sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
         sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
@@ -7795,7 +7795,7 @@ static D2BaalFxSpiritSpawnStrc gaBaalFxSpiritSpawnSchedule[5] = {
       sSkillArg.nUnitX = D2_SeedRoll(&pUnit->sSeed) % 40 - 20;
       const int32_t nOffsetY = D2_SeedRoll(&pUnit->sSeed) % 40 - 20;
       sSkillArg.nFlags = 2;
-      sSkillArg.pMissile = pUnit;
+      sSkillArg.hSpawnLocation = pUnit;
       sSkillArg.nUnitY = nOffsetY;
       sSkillArg.nMissileTxtNo = MISSILE_BAALFXSPIRIT1;
       sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);

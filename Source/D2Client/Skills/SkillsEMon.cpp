@@ -60,7 +60,7 @@ BOOL __fastcall CltDoFuncEMonPerpendicularMissile(::UNIT * pUnit, eD2Skills eSki
     sSkillArg.nFlags = 2;
     sSkillArg.nMissileTxtNo = eMissileCandidate;
     sSkillArg.pOwner = pUnit;
-    sSkillArg.pMissile = pUnit;
+    sSkillArg.hSpawnLocation = pUnit;
     sSkillArg.eSkillNo = eSkill;
     sSkillArg.nSkillLevel = nSkillLvl;
     int32_t nUnitPosX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
@@ -839,7 +839,7 @@ BOOL __fastcall CltDoFuncEMonBloodAndMissileB(::UNIT * pUnit, eD2Skills eSkill, 
     sSkillArg.eSkillNo = eSkill;
     sSkillArg.nSkillLevel = nSkillLvl;
     sSkillArg.pOwner = pOwnerUnit;
-    sSkillArg.pMissile = pOwnerUnit;
+    sSkillArg.hSpawnLocation = pOwnerUnit;
     UNIT::Missile::CreateMissile(&sSkillArg);
     return 1;
 }
@@ -878,7 +878,7 @@ BOOL __fastcall CltDoFuncEMonWallMissileRow(::UNIT * pUnit, eD2Skills eSkill, in
           memset(&sSkillArg, 0, sizeof(sSkillArg));
           sSkillArg.nFlags = 0x20;
           sSkillArg.pOwner = pUnit;
-          sSkillArg.pMissile = pUnit;
+          sSkillArg.hSpawnLocation = pUnit;
           sSkillArg.eSkillNo = eSkill;
           sSkillArg.nSkillLevel = nSkillLvl;
           sSkillArg.nMissileTxtNo = eMissileId;

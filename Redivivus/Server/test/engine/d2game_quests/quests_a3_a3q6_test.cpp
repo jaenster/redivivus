@@ -127,7 +127,7 @@ TEST_CASE("quests: A3Q6 Ormus's charge, the deactivate and the Durance level jou
     REQUIRE(tOrmus.Get() != nullptr);
     memset(pBlock, 0, sizeof(*pBlock));
     ClearGuardianHooks(pQuest);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 0;
     pQuest->nStateFlagPrev = 0;
 
@@ -179,7 +179,7 @@ TEST_CASE("quests: A3Q6 Ormus's charge, the deactivate and the Durance level jou
     CHECK(pQuest->nStateFlag == 4);
     CHECK(Has(pRecord, QUEST_TheGuardian, QUESTSTATE_Step0x04));
     // State 3, journal 1, no Lam Esen flag: journal 2 broadcast, state 5 (0x170), Step0x07.
-    Unset(tPlayer.pGame->pQuestControl->pQuestFlags, QUEST_LamEsensTome, QUESTSTATE_JustCompleted);
+    Unset(tPlayer.pGame->hsQuestList->pQuestFlags, QUEST_LamEsensTome, QUESTSTATE_JustCompleted);
     pQuest->nStateFlag = 3;
     pQuest->nStateFlagPrev = 1;
     A3Q6::ChangedLevelCallback(pQuest, &tLeave);
@@ -223,7 +223,7 @@ TEST_CASE("quests: A3Q6 Ormus's charge, the deactivate and the Durance level jou
     A3Q6::ChangedLevelCallback(pQuest, &tDurance3);
     CHECK(pQuest->nStateFlagPrev == 4);
     CHECK(pQuest->nStateFlag == 4);
-    Unset(tPlayer.pGame->pQuestControl->pQuestFlags, QUEST_LamEsensTome, QUESTSTATE_JustCompleted);
+    Unset(tPlayer.pGame->hsQuestList->pQuestFlags, QUEST_LamEsensTome, QUESTSTATE_JustCompleted);
     pQuest->nStateFlag = 2;
     A3Q6::ChangedLevelCallback(pQuest, &tDurance3);
     CHECK(pQuest->nStateFlag == 5);
@@ -298,7 +298,7 @@ TEST_CASE("quests: A3Q6 Mephisto's death completes, drops soulstones and opens t
     D2BitBufferStrc * pMate = Record(tMate);
     const std::vector<uint32_t> aItems = D2GamePlayersTest::UnitGuids(tPlayer.pGame, UNIT_ITEM);
     memset(pBlock, 0, sizeof(*pBlock));
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 5;
     pQuest->nStateFlagPrev = 4;
     ScopedNpc tBoss(tPlayer, kAlkor);
@@ -341,14 +341,14 @@ TEST_CASE("quests: A3Q6 Mephisto's death completes, drops soulstones and opens t
 
     // A second kill by the completed killer, not introduced: no new credit; the stale gate GUID
     // finds nothing; one more soulstone for the count.
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     pBlock->nBridgeObjectGUID = 0x7ffffff0;
     A3Q6::MonsterKilledCallback(pQuest, &tKill);
     CHECK(pBlock->nPlayerCount == 1);
     CHECK(pBlock->nMephistoSoulstoneCount == 2);
     CHECK(D2GamePlayersTest::RemoveGroundItemsExcept(tPlayer.pGame, aItems) == 1);
     // Introduced again, timer already running, the killer completed: credit skipped.
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pBlock->bQuestTimerActive = true;
     pBlock->bBridgeObjectValid = false;
     A3Q6::MonsterKilledCallback(pQuest, &tKill);

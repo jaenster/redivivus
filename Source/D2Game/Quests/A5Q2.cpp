@@ -263,7 +263,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
     }
 
     const uint8_t nStateFlag = pQuestData->nStateFlag;
-    if (nStateFlag >= 4 && !bJustCompleted || !pQuestData->bIsNotIntroduction) {
+    if (nStateFlag >= 4 && !bJustCompleted || !pQuestData->bInThisGame) {
       return;
     }
 
@@ -427,7 +427,7 @@ static inline void IncrementBarricadeGroupKills(D2QuestDataStrc * pQuestData, ::
 // 1.14d mac: 0023b67e
 void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     D2QuestDataA5Q2Strc* pA5Q2Data = pQuestData->pQuestSpecificData.pA5Q2;
-    if (!pQuestData->bIsNotIntroduction) {
+    if (!pQuestData->bInThisGame) {
       return;
     }
 
@@ -484,7 +484,7 @@ void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
       case 0x6f:
       case 0x70:
         {
-          if (!pQuestData->bIsNotIntroduction || pQuestData->pQuestSpecificData.pA5Q2->nPrisonersKilledByMonsters >= 5) {
+          if (!pQuestData->bInThisGame || pQuestData->pQuestSpecificData.pA5Q2->nPrisonersKilledByMonsters >= 5) {
             break;
           }
 
@@ -522,7 +522,7 @@ void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
 
       SetStateFlag(pQuestData, 3, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q2.cpp", 0x294);
       UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)UpdateQuestStep);
-      if (pQuestData->nStateFlagPrev || !pQuestData->bIsNotIntroduction || pQuestData->pQuestSpecificData.pA5Q2->nPrisonersKilledByMonsters >= 5) {
+      if (pQuestData->nStateFlagPrev || !pQuestData->bInThisGame || pQuestData->pQuestSpecificData.pA5Q2->nPrisonersKilledByMonsters >= 5) {
         return;
       }
 
@@ -572,7 +572,7 @@ bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassI
 // 1.14d mac: 0023be99
 bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
     bool bBadPtr;
-    if (pQuestData->nStateFlag != 5 && pQuestData->bIsNotIntroduction != '\0') {
+    if (pQuestData->nStateFlag != 5 && pQuestData->bInThisGame != '\0') {
       if (!pQuestData->nStateFlag) {
         pQuestData->nStateFlag = 1;
       }
@@ -689,7 +689,7 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
 // 1.14d mac: 0023bf24
 int32_t __fastcall SpawnBarricadePrisoners(D2QuestDataStrc * pQuestData, D2ObjectInitFnArg * nBarricadeObjPtr, int32_t nBarricadeGroupIdx) {
     int32_t nSpawned = 0;
-    if (pQuestData && pQuestData->bIsNotIntroduction) {
+    if (pQuestData && pQuestData->bInThisGame) {
       for (int nAttempt = 0; nAttempt < 0x19; ++nAttempt) {
         ::UNIT* pUnit = Monster::Create::SpawnMonsterAtRoomPos(pQuestData->pGame, nBarricadeObjPtr->pRoom, nBarricadeObjPtr->nX, nBarricadeObjPtr->nY, 0x216, MMODE_NEUTRAL, 5, 0);
         if (pUnit) {
@@ -718,7 +718,7 @@ int32_t __fastcall SpawnBarricadePrisoners(D2QuestDataStrc * pQuestData, D2Objec
 void __fastcall InitFuncCagedWussie(D2ObjectInitFnArg * pInitArg) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pInitArg->pGame, QUESTINT_RescueOnMountArreat);
     D2QuestDataA5Q2Strc* pA5Q2Data = pQuestData->pQuestSpecificData.pA5Q2;
-    if (pQuestData->bIsNotIntroduction == '\0') {
+    if (pQuestData->bInThisGame == '\0') {
       return;
     }
     if (pQuestData->nStateFlag < 2) {
@@ -787,7 +787,7 @@ BOOL __fastcall PlayCompletionSound(::SGAMEDATA * pGame, ::UNIT * pUnit, void * 
 // 1.14d mac: 0023c1f1
 BOOL __fastcall CheckWussieBarricade(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_RescueOnMountArreat);
-    if (pQuestData && pQuestData->bIsNotIntroduction != '\0') {
+    if (pQuestData && pQuestData->bInThisGame != '\0') {
       int32_t nBarricadeGroup;
       nBarricadeGroup = FindBarricadeGroup(pQuestData, pUnit);
       if (nBarricadeGroup >= 0 && pQuestData->pQuestSpecificData.pA5Q2->anWussieKillCount[nBarricadeGroup]) {
@@ -805,7 +805,7 @@ BOOL __fastcall CheckWussieBarricade(::SGAMEDATA * pGame, ::UNIT * pUnit) {
 // 1.14d mac: 0023c246
 void __fastcall IncrementWussieKillCount(::SGAMEDATA * pGame, int32_t nUnused, ::UNIT * pUnit) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_RescueOnMountArreat);
-    if (!(pQuestData && pQuestData->bIsNotIntroduction != '\0')) {
+    if (!(pQuestData && pQuestData->bInThisGame != '\0')) {
       return;
     }
 
@@ -1035,7 +1035,7 @@ BOOL __fastcall FindBarricadePortal(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT 
 // 1.14d mac: 0023cb6c
 void __fastcall OnWussieAllPrisonersFreed(::SGAMEDATA * pGame, ::UNIT * pUnit1, ::UNIT * pUnit2) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_RescueOnMountArreat);
-    if (!(pQuestData && pQuestData->bIsNotIntroduction != '\0' && pQuestData->nStateFlagPrev != 5 && pQuestData->pQuestSpecificData.pA5Q2->nPrisonersKilledByMonsters < 5)) {
+    if (!(pQuestData && pQuestData->bInThisGame != '\0' && pQuestData->nStateFlagPrev != 5 && pQuestData->pQuestSpecificData.pA5Q2->nPrisonersKilledByMonsters < 5)) {
       return;
     }
 

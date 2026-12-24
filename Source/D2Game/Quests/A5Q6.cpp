@@ -438,7 +438,7 @@ void __fastcall CompleteQuestCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     bool bPlayerNotYetComplete;
     D2QuestDataA5Q6Strc* pA5Q6Data = pQuestData->pQuestSpecificData.pA5Q6;
     NotifyPlayersAboutEvent(pQuestData->pGame, 0x13);
-    if (pQuestData->bIsNotIntroduction != '\0') {
+    if (pQuestData->bInThisGame != '\0') {
       ROOM* pRoom;
       bPlayerNotYetComplete = false;
       pRoom = D2Common::Units::UnitGetRoom(pQuestArgs->pTarget);
@@ -449,7 +449,7 @@ void __fastcall CompleteQuestCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
 
       SetStateAndBroadcast(pQuestData, 4, nullptr, (::fpExecuteOnUnitFunction)SendQuestBitsIfNeeded, 1);
       if (pQuestArgs->pPlayer) {
-        if (pQuestData->bIsNotIntroduction != '\0') {
+        if (pQuestData->bInThisGame != '\0') {
           /* GetQuestState(QUEST_EveOfDestruction, 0=Completed) — track if the
                          triggering player had not yet completed (gates gold reward) */ D2BitBufferStrc* pQuestRecord = GetQuestBitBuffer(pQuestArgs->pGame, pQuestArgs->pPlayer);
           _bQuestCompleted = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_EveOfDestruction, QUESTSTATE_Completed);
@@ -575,7 +575,7 @@ void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
     if (nIndex < 0x83) {
       return;
     }
-    if (pQuestData->bIsNotIntroduction != '\0' && pQuestData->nStateFlagPrev < 2) {
+    if (pQuestData->bInThisGame != '\0' && pQuestData->nStateFlagPrev < 2) {
       pQuestData->nQuestPacketFlags = '\0';
       SetStateAndBroadcast(pQuestData, 2, nullptr, (::fpExecuteOnUnitFunction)SendQuestBitsIfNeeded, 1);
     }
@@ -640,7 +640,7 @@ bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, eD2MonsterClassId nTa
 // 1.14d mac: 00243a8b
 bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
     D2QuestDataStrc* pA5Q6EveQuestData = GetQuestDataByQuestNoInternal(pQuestData->pGame, QUESTINT_EveOfDestruction);
-    if (pA5Q6EveQuestData->bIsNotIntroduction != '\0' && !pA5Q6EveQuestData->nStateFlag) {
+    if (pA5Q6EveQuestData->bInThisGame != '\0' && !pA5Q6EveQuestData->nStateFlag) {
       pA5Q6EveQuestData->pQuestSpecificData.pA5Q6->bAnyaTransformed = 1;
       pA5Q6EveQuestData->nStateFlag = 2;
       pA5Q6EveQuestData->nQuestPacketFlags = '\0';
@@ -753,7 +753,7 @@ void __fastcall SetFlagToOpenedStairs(::SGAMEDATA * pGame) {
     }
 
     pQuestData->pQuestSpecificData.pA5Q6->bAcceptedQuest = 1;
-    if (!(pQuestData->bIsNotIntroduction != '\0' && pQuestData->nStateFlagPrev < 3)) {
+    if (!(pQuestData->bInThisGame != '\0' && pQuestData->nStateFlagPrev < 3)) {
       return;
     }
 

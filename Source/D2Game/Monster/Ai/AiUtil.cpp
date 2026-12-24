@@ -999,7 +999,7 @@ static ::UNIT * __stdcall sForEachCallType3(::UNIT * pUnit, ::SGAMEDATA * pGame,
 // 1.14d mac: 001a5625
 ::UNIT * __fastcall ForEach(::SGAMEDATA * pGame, ::UNIT * pUnit, D2MonsterAiParameterStruct * pParams, fpMonsterAiForEach pBackupFunc, int32_t nParamValue) {
     // Static local variables (originally global data)
-    static D2MonsterForEachStruct MonsterAiForEachTable[13] = {
+    static D2MonsterForEachStruct MonsterAiForEachTable[NUM_AIFIND] = {
     {
         /* .value = */ 0x0,
         /* .pCallBack = */ nullptr

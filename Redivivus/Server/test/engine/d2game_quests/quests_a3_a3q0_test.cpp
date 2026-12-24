@@ -93,7 +93,7 @@ TEST_CASE("quests: A3Q0 other classes hear row 0 and a loaded completion resyncs
 
     // PlayerStartedGameCallback: not Completed -> the game record is left alone; Completed -> the
     // game's JustCompleted is set.
-    D2Common::QuestRecord::UnsetQuestState(tPlayer.pGame->pQuestControl->pQuestFlags, QUEST_SpokeToHratli, QUESTSTATE_JustCompleted);
+    D2Common::QuestRecord::UnsetQuestState(tPlayer.pGame->hsQuestList->pQuestFlags, QUEST_SpokeToHratli, QUESTSTATE_JustCompleted);
     D2Common::QuestRecord::UnsetQuestState(pRecord, QUEST_SpokeToHratli, QUESTSTATE_Completed);
     D2QuestArgStrc tStart = MakeArg(tPlayer.pGame, 0xd, tPlayer.pUnit, nullptr);
     A3Q0::PlayerStartedGameCallback(pQuest, &tStart);

@@ -1004,7 +1004,7 @@ BOOL __fastcall SrvDoFuncBlessedHammer(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2S
     memset(&sSkillArg, 0, sizeof(sSkillArg));
     sSkillArg.nFlags = 0x20;
     sSkillArg.pOwner = pUnit;
-    sSkillArg.pMissile = pUnit;
+    sSkillArg.hSpawnLocation = pUnit;
     sSkillArg.nUnitX = nTargetX;
     sSkillArg.nUnitY = nTargetY;
     sSkillArg.nSkillLevel = nSkillLvl;

@@ -353,7 +353,7 @@ TEST_CASE("quests: A2Q2 the journal shows the staff progress from the carried pi
     D2QuestDataStrc * pQuest = Quest(pGame, QUESTINT_TheHoradricStaff);
     D2QuestDataA2Q2Strc * pBlock = pQuest->pQuestSpecificData.pA2Q2;
     D2BitBufferStrc * pRecord = Record(tPlayer);
-    D2BitBufferStrc * pFlags = pGame->pQuestControl->pQuestFlags;
+    D2BitBufferStrc * pFlags = pGame->hsQuestList->pQuestFlags;
     auto Status = [&]() {
         uint8_t n = 0x77;
         CHECK(A2Q2::StatusFilter(pQuest, tPlayer.pUnit, pFlags, pRecord, &n));
@@ -466,7 +466,7 @@ TEST_CASE("quests: A2Q2 the cube assembly and the join and drop callbacks keep t
     // With all items accounted for and all three pieces in the game, the Seven Tombs placement flag
     // clears.
     pBlock->bAllItemsAccountedFor = true;
-    pTombs->bIsNotIntroduction = 1;
+    pTombs->bInThisGame = 1;
     pTombsBlock->bStaffInserted = 0;
     pTombsBlock->bIzualLocationSet = 1;
     A2Q2::PlayerJoinedGameCallback(pQuest, &tJoin);
@@ -527,7 +527,7 @@ TEST_CASE("quests: A2Q2 the cube assembly and the join and drop callbacks keep t
     pTombsBlock->bPortalCreated = 1;
     A2Q2::PlayerStartedGameCallback(pQuest, &tStart);
     pTombsBlock->bPortalCreated = 0;
-    pTombs->bIsNotIntroduction = 0;
+    pTombs->bInThisGame = 0;
     A2Q2::PlayerStartedGameCallback(pQuest, &tStart);
     CHECK(Has(pRecord, QUEST_TheHoradricStaff, QUESTSTATE_Step0x06));
 }
@@ -550,7 +550,7 @@ TEST_CASE("quests: A2Q2 a player leaving with the last staff piece raises the st
         d2game_items::FreeItem(pItem);
     };
     memset(pBlock, 0, sizeof(*pBlock));
-    pTombs->bIsNotIntroduction = 1;
+    pTombs->bInThisGame = 1;
     pTombsBlock->bStaffInserted = 0;
     pTombsBlock->bIzualLocationSet = 0;
 
@@ -608,9 +608,9 @@ TEST_CASE("quests: A2Q2 Radament's AI tick in the sewers moves Radament's Lair t
     D2BitBufferStrc * pRecord = Record(tPlayer);
 
     // IsRadamentCompleted: closed -> true; live -> state 5.
-    pRada->bIsNotIntroduction = 0;
+    pRada->bInThisGame = 0;
     CHECK(A2Q2::IsRadamentCompleted(pGame));
-    pRada->bIsNotIntroduction = 1;
+    pRada->bInThisGame = 1;
     pRada->nStateFlag = 4;
     CHECK_FALSE(A2Q2::IsRadamentCompleted(pGame));
     pRada->nStateFlag = 5;

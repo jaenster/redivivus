@@ -69,11 +69,11 @@ std::vector<ROOM *> LoadRooms(DRLG_LEVEL * pLevel, bool (*pPick)(DRLG_ROOM *)) {
 }
 
 bool IsPresetRoom(DRLG_ROOM * p) {
-    return p->nPresetType == 2;
+    return p->eRoomType == DRLG_ROOM_TYPE_PRESET;
 }
 
 D2LvlPrestTxt * PrestRow(DRLG_ROOM * p) {
-    if (p->nPresetType != 2 || !p->pRoomExData.pRoomExDataPreset || !p->pRoomExData.pRoomExDataPreset->pMap) {
+    if (p->eRoomType != DRLG_ROOM_TYPE_PRESET || !p->pRoomExData.pRoomExDataPreset || !p->pRoomExData.pRoomExDataPreset->pMap) {
         return nullptr;
     }
     return p->pRoomExData.pRoomExDataPreset->pMap->pTxtLevelPrest;
@@ -256,7 +256,7 @@ TEST_CASE("d2common: the Blood Moor's cave warp leads to the Den of Evil and bac
         }
     }
     REQUIRE(pNode != nullptr);
-    const int nWarpId = pNode->pLvlWarpTxt->Id;
+    const int nWarpId = pNode->ptDef->Id;
     CHECK(pNode->bEnabled == 1);
     // levels.txt: the Den of Evil is one of the Blood Moor's Vis columns, its Warp column is the
     // node's lvlwarp id and the room carries that column's vis bit (0x10 << column).
@@ -269,7 +269,7 @@ TEST_CASE("d2common: the Blood Moor's cave warp leads to the Den of Evil and bac
     }
     REQUIRE(nColumn >= 0);
     CHECK(pDefs->Warp[nColumn] == nWarpId);
-    CHECK((pRoom->pRoomEx->eRoomExFlags & (0x10 << nColumn)) != 0);
+    CHECK((pRoom->pRoomEx->dwFlags & (0x10 << nColumn)) != 0);
 
     // The destination is the Den's room that links back; its node names the Blood Moor's warp.
     // Its warp nodes exist once it is loaded (GetWarpDestinationRoom needs them, and
@@ -309,15 +309,15 @@ TEST_CASE("d2common: the Blood Moor's cave warp leads to the Den of Evil and bac
 
     // A warp unit of the node's class finds the record while the node is enabled.
     D2cTestUnit * pUnit = D2cMakeUnit(UNIT_ROOMTILE, nWarpId, 1);
-    CHECK(Dun::GetLvlWarpTxtForWarpUnit(pRoom, &pUnit->u) == pNode->pLvlWarpTxt);
+    CHECK(Dun::GetLvlWarpTxtForWarpUnit(pRoom, &pUnit->u) == pNode->ptDef);
     Dun::DrlgRoomSetWarpTileSelect(pRoom, FALSE);
     CHECK(pNode->bEnabled == 0);
     CHECK(Dun::GetLvlWarpTxtForWarpUnit(pRoom, &pUnit->u) == nullptr);
     Dun::DrlgRoomSetWarpTileSelect(pRoom, TRUE);
     CHECK(pNode->bEnabled == 1);
-    CHECK(Dun::GetLvlWarpTxtForWarpUnit(pRoom, &pUnit->u) == pNode->pLvlWarpTxt);
+    CHECK(Dun::GetLvlWarpTxtForWarpUnit(pRoom, &pUnit->u) == pNode->ptDef);
     pUnit->u.nClassId = (nWarpId + 1) & 0xff;
-    CHECK(Dun::GetLvlWarpTxtForWarpUnit(pRoom, &pUnit->u) != pNode->pLvlWarpTxt);
+    CHECK(Dun::GetLvlWarpTxtForWarpUnit(pRoom, &pUnit->u) != pNode->ptDef);
     free(pUnit);
 }
 
@@ -347,7 +347,7 @@ TEST_CASE("d2common: selecting a warp swaps the hidden bit between its two tile 
     for (D2DrlgTileDataStrc * t = pNode->pTileListClearedOnSelect; t; t = t->pNext) {
         tSaved[t] = t->nFlags;
     }
-    const eD2LevelId eWarp = (eD2LevelId)pNode->pLvlWarpTxt->Id;
+    const eD2LevelId eWarp = (eD2LevelId)pNode->ptDef->Id;
     Dun::UpdateWarpRoomSelect(pRoom, eWarp);
     for (D2DrlgTileDataStrc * t = pNode->pTileListSetOnSelect; t; t = t->pNext) {
         CHECK((t->nFlags & 8) != 0);
@@ -400,9 +400,9 @@ TEST_CASE("d2common: every warp node of a crypt room matches the levels.txt vis 
                 CAPTURE(nDest);
                 bool bColumn = false;
                 for (int i = 0; i < (int)_countof(pDefs->Vis); ++i) {
-                    if (pDefs->Vis[i] == nDest && pDefs->Warp[i] == n->pLvlWarpTxt->Id) {
+                    if (pDefs->Vis[i] == nDest && pDefs->Warp[i] == n->ptDef->Id) {
                         bColumn = true;
-                        CHECK((p->eRoomExFlags & (0x10 << i)) != 0);
+                        CHECK((p->dwFlags & (0x10 << i)) != 0);
                     }
                 }
                 CHECK(bColumn);
@@ -434,7 +434,7 @@ TEST_CASE("d2common: the Burial Grounds' grave points lie in their rooms") {
         D2CoordStrc * pPoints = (D2CoordStrc *)&nPreset;
         int nPoints = -1;
         Dun::GetTombStoneTileCoords(pRoom, &pPoints, &nPoints);
-        if (pRoom->pRoomEx->nPresetType != 2) {
+        if (pRoom->pRoomEx->eRoomType != DRLG_ROOM_TYPE_PRESET) {
             // Outdoor rooms have none.
             CHECK(pPoints == nullptr);
             CHECK(nPoints == 0);
@@ -533,10 +533,10 @@ TEST_CASE("d2common: loaded rooms report their rects and minimap corners and the
                 CHECK(nSelector == nPick);
                 Drlg::Preset::GetDrlgFileSize(pRoomEx, nullptr, nullptr);
                 // A preset room draws line of sight when flagged 0x80000.
-                CHECK(Dun::DrlgRoomCheckLOSDraw(pRoom) == (uint32_t)(pRoomEx->eRoomExFlags & 0x80000));
+                CHECK(Dun::DrlgRoomCheckLOSDraw(pRoom) == (uint32_t)(pRoomEx->dwFlags & 0x80000));
             } else {
                 CHECK(strcmp(szFile, "None") == 0);
-                CHECK(Dun::DrlgRoomCheckLOSDraw(pRoom) == (pRoomEx->nPresetType == 1 ? 1u : 0u));
+                CHECK(Dun::DrlgRoomCheckLOSDraw(pRoom) == (pRoomEx->eRoomType == 1 ? 1u : 0u));
             }
             const int nShadows = pRoomEx->ptDrlgTiles->nShadows;
             CHECK(Drlg::RoomTile::GetRoomShadowCount(pRoom) == nShadows);
@@ -566,18 +566,18 @@ TEST_CASE("d2common: a loaded room can be untiled unless it is flagged for a por
         CAPTURE(r);
         ROOM * pRoom = tRooms[r];
         DRLG_ROOM * pRoomEx = pRoom->pRoomEx;
-        const int nSaved = pRoomEx->eRoomExFlags;
+        const int nSaved = pRoomEx->dwFlags;
         // DrlgRoomExTestCanUntile: a room off the active lists (status above 1), outside the
         // towns and Arreat Summit, can go.
         const bool bIdle = pRoomEx->fRoomStatus > 1;
         CHECK(Dun::DrlgRoomTestRoomCanUntile(pAct, pRoom) == (bIdle ? 1 : 0));
         Dun::ToggleHasPortalFlagRoom(pRoom, FALSE);
-        CHECK((pRoomEx->eRoomExFlags & 0x400000) != 0);
+        CHECK((pRoomEx->dwFlags & 0x400000) != 0);
         CHECK(Dun::DrlgRoomTestRoomCanUntile(pAct, pRoom) == 0);
         Dun::ToggleHasPortalFlagRoom(pRoom, TRUE);
-        CHECK((pRoomEx->eRoomExFlags & 0x400000) == 0);
+        CHECK((pRoomEx->dwFlags & 0x400000) == 0);
         CHECK(Dun::DrlgRoomTestRoomCanUntile(pAct, pRoom) == (bIdle ? 1 : 0));
-        pRoomEx->eRoomExFlags = nSaved;
+        pRoomEx->dwFlags = nSaved;
         // The activation queues hand back a room at status 0 or 1, or none.
         ROOM * pFirst = Dun::DrlgRoomGetActMiscSubA0FromAct(pAct);
         if (pFirst) {

@@ -153,7 +153,7 @@ TEST_CASE("quests: A3Q3 Hratli's request, the deactivate journal and leaving the
     D2QuestDataA3Q3Strc * pBlock = pQuest->pQuestSpecificData.pA3Q3;
     D2BitBufferStrc * pRecord = Record(tPlayer);
     memset(pBlock, 0, sizeof(*pBlock));
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 1;
     // Hratli 0x23b: state 2 (a3q3.cpp:0x293), accepted (+0x01).
     D2QuestArgStrc tWrong = MakeMessageArg(tPlayer.pGame, tPlayer.pUnit, kHratli, 0x23c);
@@ -222,7 +222,7 @@ TEST_CASE("quests: A3Q3 Ormus takes the Gidbinn, credits the party and locks the
     D2QuestDataA3Q3Strc * pBlock = pQuest->pQuestSpecificData.pA3Q3;
     D2BitBufferStrc * pRecord = Record(tPlayer);
     memset(pBlock, 0, sizeof(*pBlock));
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 4;
     REQUIRE(GiveQuestItem(tPlayer, kGidbinn) != nullptr);
     pBlock->nBladeItemCount = 1;
@@ -279,7 +279,7 @@ TEST_CASE("quests: A3Q3 Asheara first, then Ormus' ring completes; empty-handed 
     D2QuestDataStrc * pQuest = Blade(tPlayer);
     D2BitBufferStrc * pRecord = Record(tPlayer);
     // Ormus 0x24b without the Gidbinn, not introduced: journal 0xd only, no state change.
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     pQuest->nStateFlag = 2;
     D2QuestArgStrc tGive = MakeMessageArg(tPlayer.pGame, tPlayer.pUnit, kOrmus, 0x24b);
     A3Q3::ScrollMessageCallback(pQuest, &tGive);
@@ -419,7 +419,7 @@ TEST_CASE("quests: A3Q3 Gidbinn pickup, carrier counts and the rejoin restore") 
     REQUIRE(pGidbinn != nullptr);
     // ItemPickedUpCallback with the Gidbinn, introduced: Step0x09 once, state 4, journal 3; the blade
     // state sync gives the holder Step0x05.
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 3;
     D2QuestArgStrc tPick = MakeArg(tPlayer.pGame, 4, tPlayer.pUnit, pGidbinn);
     A3Q3::ItemPickedUpCallback(pQuest, &tPick);
@@ -428,11 +428,11 @@ TEST_CASE("quests: A3Q3 Gidbinn pickup, carrier counts and the rejoin restore") 
     CHECK(pQuest->nStateFlagPrev == 3);
     CHECK(Has(pRecord, QUEST_BladeOfTheOldReligion, QUESTSTATE_Step0x05));
     // Not introduced: only the sync.
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     pQuest->nStateFlag = 2;
     A3Q3::ItemPickedUpCallback(pQuest, &tPick);
     CHECK(pQuest->nStateFlag == 2);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
 
     // PlayerDroppedWithQuestItemCallback: the last Gidbinn after the drop, below state 5 -> lost.
     pBlock->nBladeItemCount = 1;
@@ -490,10 +490,10 @@ TEST_CASE("quests: A3Q3 Gidbinn pickup, carrier counts and the rejoin restore") 
     A3Q3::PlayerStartedGameCallback(pQuest, &tStart);
     CHECK(pQuest->nStateFlagPrev == 6);
     Set(pRecord, QUEST_BladeOfTheOldReligion, QUESTSTATE_Step0x08);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     A3Q3::PlayerStartedGameCallback(pQuest, &tStart);
     CHECK(Has(pRecord, QUEST_BladeOfTheOldReligion, QUESTSTATE_Completed));
-    CHECK(pQuest->bIsNotIntroduction == 0);
+    CHECK(pQuest->bInThisGame == 0);
     // Completed: only the stage.
     pBlock->nQuestStage = 0;
     A3Q3::PlayerStartedGameCallback(pQuest, &tStart);
@@ -510,13 +510,13 @@ TEST_CASE("quests: A3Q3 sequence filter, InitData and the serpent accessors") {
     D2QuestDataA3Q3Strc * pBlock = pQuest->pQuestSpecificData.pA3Q3;
     memset(pBlock, 0, sizeof(*pBlock));
     // SequenceFilter: live, state 0 -> 1, true; finished -> internal 15's filter.
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 0;
     CHECK(A3Q3::SequenceFilter(pQuest));
     CHECK(pQuest->nStateFlag == 1);
     CHECK(pQuest->nSequenceQuestId == QUESTINT_LamEsensTome);
     D2QuestDataStrc * pNext = Quest(pGame, QUESTINT_LamEsensTome);
-    pNext->bIsNotIntroduction = 1;
+    pNext->bInThisGame = 1;
     pNext->nStateFlag = 1;
     pQuest->nStateFlag = 5;
     CHECK(A3Q3::SequenceFilter(pQuest));
@@ -574,7 +574,7 @@ TEST_CASE("quests: A3Q3 the Gidbinn altar wakes the serpent pack whose boss drop
     ScopedObject tAltar(tPlayer, 252, 1, 1);
     REQUIRE(tAltar.Get() != nullptr);
     D2Common::Units::ChangeAnimMode(tAltar.Get(), OBJECT_MODE_NEUTRAL);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 0;
 
     // InitFuncGidbinn: live -> the serpent spot is the object's.
@@ -597,13 +597,13 @@ TEST_CASE("quests: A3Q3 the Gidbinn altar wakes the serpent pack whose boss drop
     Unset(pRecord, QUEST_BladeOfTheOldReligion, QUESTSTATE_Completed);
     // OperateFuncActivateGidbinn: state 0 -> 1, object operating, +0x03 (serpent arrived) set, and the
     // first time +0x05 plus a 7-tick QuestUpdate timer.
-    D2QuestTimerStrc * pTimerBefore = tPlayer.pGame->pQuestControl->pTimer;
+    D2QuestTimerStrc * pTimerBefore = tPlayer.pGame->hsQuestList->pTimer;
     CHECK(A3Q3::OperateFuncActivateGidbinn(&tOp) == 0);
     CHECK(pQuest->nStateFlag == 1);
     CHECK(UnitGetMode(tAltar.Get()) == OBJECT_MODE_OPERATING);
     CHECK(pBlock->bSerpentArrived);
     CHECK(pBlock->bSpawnTimerStarted == 1);
-    D2QuestTimerStrc * pTimer = tPlayer.pGame->pQuestControl->pTimer;
+    D2QuestTimerStrc * pTimer = tPlayer.pGame->hsQuestList->pTimer;
     REQUIRE(pTimer != pTimerBefore);
     CHECK(pTimer->dwTimeout == 7);
     // A second operate on the operating object does nothing.
@@ -651,7 +651,7 @@ TEST_CASE("quests: A3Q3 the Gidbinn altar wakes the serpent pack whose boss drop
     CHECK(pBlock->nQuestStage == 2);
     CHECK(pBlock->bAltarCanBeActivated == 0);
     // InitFuncGidbinn not introduced: object mode 2.
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     A3Q3::InitFuncGidbinn(&tInit);
     CHECK(UnitGetMode(tAltar.Get()) == OBJECT_MODE_OPENED);
     ClearSlot(pRecord, QUEST_BladeOfTheOldReligion);

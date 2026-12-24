@@ -31,9 +31,9 @@ struct DRLG_ROOM;
 union D2DrlgLevelDataUnion {
     operator uintptr_t() const { return *reinterpret_cast<const uintptr_t*>(this); }
 
-    /* 0x00 */ struct D2LvlMazeTxt * pTxtLvlMaze; // when DRLG Type is DRLGTYPE_RandomMaze
-    /* 0x00 */ struct D2DrlgLevelDataPresetArea * pDrlgLevelPresetData; // when DRLG Type is DRLGTYPE_PresetArea
-    /* 0x00 */ struct D2DrlgLevelDataWildernessLevel * pDrlgLevelOutdoorsData; // when DRLG Type is DRLGTYPE_WildernessLevel
+    /* 0x00 */ struct D2LvlMazeTxt * pTxtLvlMaze; // when DRLG Type is DRLG_TYPE_MAZE
+    /* 0x00 */ struct D2DrlgLevelDataPresetArea * pDrlgLevelPresetData; // when DRLG Type is DRLG_TYPE_PRESET
+    /* 0x00 */ struct D2DrlgLevelDataWildernessLevel * pDrlgLevelOutdoorsData; // when DRLG Type is DRLG_TYPE_OUTDOOR
 };
 
 #endif // D2_DEFINED_D2DrlgLevelDataUnion

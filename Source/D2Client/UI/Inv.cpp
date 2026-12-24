@@ -2521,7 +2521,7 @@ static ::UNIT * sGetSetItem(int32_t nId, D2InventoryStrc * pInventory) {
         bIdentified = D2Common::ITEMS::Items::CheckItemFlag(pCarriedItem, ITEM_FLAG_IDENTIFIED, 0xca1, ".\\UI\\inv.cpp");
         if (bIdentified) {
           eInvPage = D2Common::ITEMS::Items::GetContainingInventoryPage(pCarriedItem);
-          if ((eInvPage == INVPAGE_INVENTORY || eInvPage == INVPAGE_CUBE || eInvPage == INVPAGE_STASH || eInvPage == INVPAGE_None) && ((nGridType = D2Common::INVENTORY::Inventory::ItemGetItemDataD2InventoryGridType(pUnit) , nGridType == 1 || nGridType == 3) || nGridType == 4)) {
+          if ((eInvPage == INVPAGE_INVENTORY || eInvPage == INVPAGE_CUBE || eInvPage == INVPAGE_STASH || eInvPage == INV_NO_PAGE) && ((nGridType = D2Common::INVENTORY::Inventory::ItemGetItemDataD2InventoryGridType(pUnit) , nGridType == 1 || nGridType == 3) || nGridType == 4)) {
             nQuality = D2Common::ITEMS::Items::GetItemDataFileIndex(pCarriedItem);
             D2SetItemsTxt* pSetItemsTxt;
             if ((pSetItemsTxt = nQuality >= 0 && nQuality < D2Common::ITEMS::Items::sgptDataTable->nNumSetItems ? D2Common::ITEMS::Items::sgptDataTable->pTxtSetItems + nQuality : nullptr) && pSetItemsTxt->nId == nId) {
@@ -2944,21 +2944,21 @@ static void __stdcall sUpdateItemUnderCursor(::UNIT * pUnit, D2InventoryStrc * p
       if (nWidth % 2 == 0) {
         nCellX = ((nOverlayWidth >> 2) - pGridLayout->nPixelLeft + nMouseX) / pGridLayout->nCellWidth;
       }
-      if (nWidth == pGridLayout->nGridCols) {
-        nCellX = pGridLayout->nGridCols / 2;
+      if (nWidth == pGridLayout->bGridX) {
+        nCellX = pGridLayout->bGridX / 2;
       }
       if (nHeight % 2 == 0) {
         nCellY = ((nOverlayHeight >> 2) - pGridLayout->nTop + nMouseY) / pGridLayout->nCellHeight;
       }
-      if (nHeight == pGridLayout->nGridRows) {
-        nCellY = pGridLayout->nGridRows / 2;
+      if (nHeight == pGridLayout->bGridY) {
+        nCellY = pGridLayout->bGridY / 2;
       }
       if (nWidth > 1) {
         nCellX -= nWidth / 2;
         if (nCellX < 0) {
           nCellX = 0;
         }
-        if (nWidth + nCellX > pGridLayout->nGridCols) {
+        if (nWidth + nCellX > pGridLayout->bGridX) {
           return;
         }
       }
@@ -2967,7 +2967,7 @@ static void __stdcall sUpdateItemUnderCursor(::UNIT * pUnit, D2InventoryStrc * p
         if (nCellY < 0) {
           nCellY = 0;
         }
-        if (nHeight + nCellY > pGridLayout->nGridRows) {
+        if (nHeight + nCellY > pGridLayout->bGridY) {
           return;
         }
       }

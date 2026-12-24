@@ -96,7 +96,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2RepairTypeEntryStrc {
 #ifndef D2_DEFINED_D2SetsTxtFStrc
 #define D2_DEFINED_D2SetsTxtFStrc
 struct D2SetsTxtFStrc {
-    /* 0x00 */ int fcode;
+    /* 0x00 */ int nModOffset;
     /* 0x04 */ int fparam;
     /* 0x08 */ int nModMin;
     /* 0x0C */ int nModMax;

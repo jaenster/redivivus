@@ -37,6 +37,14 @@ const struct {
     const char * szOld;
     const char * szNew;
 } kRenamedFields[] = {
+    {"DRLG_ROOM", "eRoomExFlags", "dwFlags"},
+    {"DRLG_ROOM", "nPresetType", "eRoomType"},
+    {"D2ObjectRngShrines", "nShrinesCount", "NumShrineSubTypes"},
+    {"D2QuestDataStrc", "bIsNotIntroduction", "bInThisGame"},
+    {"SGAMEDATA", "pQuestControl", "hsQuestList"},
+    {"D2DrlgRoomExRoomTileNodeStrc", "pLvlWarpTxt", "ptDef"},
+    {"D2DrlgCoordListStrc", "pCoord", "ptLogicalSubsets"},
+    {"D2AiGeneralStrc", "pMinionList", "ptParty"},
     {"D2InventoryStrc", "nSignatureMagic", "dwDebugMagicTag"},
     {"D2ItemInventoryNodeStrc", "pInventory", "hContainer"},
     {"D2DynamicPathStrc", "dwPathPoints", "nPathLength"},

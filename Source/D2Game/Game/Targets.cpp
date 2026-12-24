@@ -212,7 +212,7 @@ void __fastcall FreeAllUnitNodes(::SGAMEDATA * pGame) {
 
     D2UnitNodeStrc** ppNodeSlot = pGame->pUnitNodes;
     D2UnitNodeStrc* pNode = *ppNodeSlot;
-    for (int i = 0; i < D2_UNIT_NODE_LISTS; i++) {
+    for (int i = 0; i < TARGET_LISTNO_TOTAL; i++) {
       if (pNode && pNode->hUnit) {
         UnitFreeUnitNodes(pGame, pNode->hUnit);
       }

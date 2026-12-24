@@ -83,8 +83,8 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2CorpseStrc {
 #ifndef D2_DEFINED_D2GridScreenCoordinates
 #define D2_DEFINED_D2GridScreenCoordinates
 struct D2GridScreenCoordinates {
-    /* 0x00 */ uint8_t nGridCols; // Grid column count (low byte of former nGridX int)
-    /* 0x01 */ uint8_t nGridRows; // Grid row count (high byte of former nGridX int)
+    /* 0x00 */ uint8_t bGridX; // Grid column count (low byte of former nGridX int)
+    /* 0x01 */ uint8_t bGridY; // Grid row count (high byte of former nGridX int)
     /* 0x02 */ short pad_02; // Padding
     /* 0x04 */ int nPixelLeft; // Grid left pixel edge (screen X)
     /* 0x08 */ int nRight;
@@ -133,8 +133,8 @@ struct D2InventoryGridStrc {
 struct D2InventorySizesStrc {
     operator uint16_t() const { return *reinterpret_cast<const uint16_t*>(this); }
 
-    /* 0x00 */ uint8_t Width;
-    /* 0x01 */ uint8_t Height;
+    /* 0x00 */ uint8_t bGridX;
+    /* 0x01 */ uint8_t bGridY;
 };
 
 #endif // D2_DEFINED_D2InventorySizesStrc

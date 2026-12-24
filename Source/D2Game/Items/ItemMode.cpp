@@ -988,7 +988,7 @@ static void __stdcall sPickingGold(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT *
 // 1.14d mac: 001b75f8
 static void __stdcall sGetItemPageForUnit(int32_t nUpdateType, ::UNIT * pUnit, ::UNIT * pUnit2) {
     D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UnitGetRoom(pUnit2), !pUnit2 ? NUM_UNITTYPE : UnitGetType(pUnit2), !pUnit2 ? -1 : UnitGetId(pUnit2));
-    D2Common::ITEMS::Items::SetItemDataPage(pUnit2, INVPAGE_None);
+    D2Common::ITEMS::Items::SetItemDataPage(pUnit2, INV_NO_PAGE);
     if (pUnit2) {
       pUnit2->eUnitFlags |= UNITFLAG_SENDREFRESHMSG;
     }
@@ -1271,7 +1271,7 @@ void __fastcall PickToCursor(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD nItemGUI
         D2Common::INVENTORY::Inventory::SetCursorItem(pInventory, pItem);
         D2Common::Units::ChangeAnimMode(pItem, ITEM_MODE_HAND);
         D2Common::ITEMS::Items::EditItemDataD2ItemCmd(pItem, ITEMCMD_CURSOR_PICKUP_ITEM, 1);
-        D2Common::ITEMS::Items::SetItemDataPage(pItem, INVPAGE_None);
+        D2Common::ITEMS::Items::SetItemDataPage(pItem, INV_NO_PAGE);
         D2Common::Units::RefreshInventory(pUnit, 1);
         pItem->eUnitFlags &= ~UNITFLAG_ISRESURRECT;
         D2Common::INVENTORY::Inventory::UpsertToUpdateList(pInventory, pItem);
@@ -1854,7 +1854,7 @@ void __fastcall RecalcEquippedItemStates(::SGAMEDATA * pGame, ::UNIT * pUnit, in
       }
     }
 
-    for (int nBodyLoc = 1; nBodyLoc < 11; ++nBodyLoc) {
+    for (int nBodyLoc = 1; nBodyLoc < NUM_DISPLAYED_INVBODYLOCS; ++nBodyLoc) {
       ::UNIT* pItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, nBodyLoc);
       if (!pItem) {
         continue;
@@ -1883,7 +1883,7 @@ void __fastcall RecalcEquippedItemStates(::SGAMEDATA * pGame, ::UNIT * pUnit, in
     int bAnyItemReenabled;
     do {
       bAnyItemReenabled = 0;
-      for (int nBodyLoc = 1; nBodyLoc < 11; ++nBodyLoc) {
+      for (int nBodyLoc = 1; nBodyLoc < NUM_DISPLAYED_INVBODYLOCS; ++nBodyLoc) {
         ::UNIT* pItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, nBodyLoc);
         if (!pItem) {
           continue;
@@ -1919,7 +1919,7 @@ void __fastcall RecalcEquippedItemStates(::SGAMEDATA * pGame, ::UNIT * pUnit, in
       }
     } while (bAnyItemReenabled);
 
-    for (int nBodyLoc = 1; nBodyLoc < 11; ++nBodyLoc) {
+    for (int nBodyLoc = 1; nBodyLoc < NUM_DISPLAYED_INVBODYLOCS; ++nBodyLoc) {
       ::UNIT* pItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, nBodyLoc);
       if (pItem && D2Common::ITEMS::Items::GetItemQuality(pItem) == 5 && !D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEM_FLAG_BROKEN, 0xac2, ".\\ITEMS\\ItemMode.cpp") && !D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEM_FLAG_DISABLED, 0xac3, ".\\ITEMS\\ItemMode.cpp")) {
         UnequipItemStats(pGame, pItem, pUnit, 1, 1);
@@ -1989,7 +1989,7 @@ void __fastcall DeleteItemFromInventory(::SGAMEDATA * pGame, ::UNIT * pUnit, ::U
       eInvPage = D2Common::ITEMS::Items::GetContainingInventoryPage(pItem);
       nPageResult = D2Common::Units::GetInventoryRecordId(pUnit, eInvPage, pGame->fExpansion);
       D2Common::INVENTORY::Inventory::CheckDebug(".\\ITEMS\\ItemMode.cpp", 0xf7b, pInventory, D2Common::Units::GetXPosFromDynamicPathUnit(pItem), D2Common::Units::GetYPosFromDynamicPathUnit(pItem), (eInventoryPage)nPageResult, 0, eInvPage);
-      D2Common::ITEMS::Items::SetItemDataPage(pItem, INVPAGE_None);
+      D2Common::ITEMS::Items::SetItemDataPage(pItem, INV_NO_PAGE);
       if (bSendRemovePacket) {
         pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0xf7e);
         UNIT::SUnitMsg::SendRemoveObject(pItem, pClient);
@@ -2453,7 +2453,7 @@ BOOL __fastcall TryPlaceInBelt(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD nItemG
           return 0;
         }
 
-        D2Common::ITEMS::Items::SetItemDataPage(pBeltItem, INVPAGE_None);
+        D2Common::ITEMS::Items::SetItemDataPage(pBeltItem, INV_NO_PAGE);
       }
 
       bResult = D2Common::INVENTORY::Inventory::PutItemInInventory(pInventory, pBeltItem, 2);
@@ -2467,7 +2467,7 @@ BOOL __fastcall TryPlaceInBelt(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD nItemG
         }
 
         D2Common::Units::ChangeAnimMode(pBeltItem, ITEM_MODE_INVBELT);
-        D2Common::ITEMS::Items::SetItemDataPage(pBeltItem, INVPAGE_None);
+        D2Common::ITEMS::Items::SetItemDataPage(pBeltItem, INV_NO_PAGE);
         D2Common::ITEMS::Items::EditItemDataD2ItemCmd(pBeltItem, ITEMCMD_BELT_PUT_ITEM, 1);
         D2Common::Units::RefreshInventory(pUnit, 1);
         D2Common::INVENTORY::Inventory::UpsertToUpdateList(pInventory, pBeltItem);
@@ -2556,7 +2556,7 @@ BOOL __fastcall BeltSwapItem(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD nItemGUI
             }
 
             D2Common::Units::ChangeAnimMode(pNewItem, eBeltMode);
-            D2Common::ITEMS::Items::SetItemDataPage(pNewItem, INVPAGE_None);
+            D2Common::ITEMS::Items::SetItemDataPage(pNewItem, INV_NO_PAGE);
             D2Common::ITEMS::Items::EditItemDataD2ItemCmd(pNewItem, ITEMCMD_BELT_EXCHANGE_ITEM, 1);
             D2Common::INVENTORY::Inventory::UpsertToUpdateList(pInventory, pNewItem);
             RecalcEquippedItemStates(pGame, pUnit, 0);
@@ -3800,7 +3800,7 @@ BOOL __fastcall TakeItemToCursor(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD nIte
 
       D2Common::INVENTORY::Inventory::CheckDebug(".\\ITEMS\\ItemMode.cpp", 0x965, pTargetInventory, D2Common::Units::GetXPosFromDynamicPathUnit(pItem), D2Common::Units::GetYPosFromDynamicPathUnit(pItem), (eInventoryPage)nPageResult, 0, eSrcPage);
       D2Common::ITEMS::Items::SetItemDataPreviousPage(pItem, eSrcPage);
-      D2Common::ITEMS::Items::SetItemDataPage(pItem, INVPAGE_None);
+      D2Common::ITEMS::Items::SetItemDataPage(pItem, INV_NO_PAGE);
       if (bCopyInv) {
         D2Common::INVENTORY::Inventory::SetCursorItem(pTargetInventory, pItem);
       }
@@ -3918,7 +3918,7 @@ BOOL __fastcall EquipItemToBodyLoc(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD nI
         D2Common::INVENTORY::Inventory::SetCursorItem(pInventory, nullptr);
         pItem->eUnitFlags &= ~UNITFLAG_TARGETABLE;
         D2Common::Units::ChangeAnimMode(pItem, ITEM_MODE_INVBODY);
-        D2Common::ITEMS::Items::SetItemDataPage(pItem, INVPAGE_None);
+        D2Common::ITEMS::Items::SetItemDataPage(pItem, INV_NO_PAGE);
         D2Common::ITEMS::Items::EditItemDataD2ItemCmd(pItem, ITEMCMD_BODYLOC_PUT_ITEM, 1);
         D2Common::ITEMS::Items::EditItemDataItemFlag(pItem, ITEM_FLAG_RECREATE, 1);
         if (D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEM_FLAG_DISABLED, 0xb4e, ".\\ITEMS\\ItemMode.cpp")) {
@@ -3958,7 +3958,7 @@ void __fastcall RemoveItemFromBelt(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT *
       D2Common::DATATBLS::BeltsTbls::GetBeltsLine(2, 0, &sBeltRecord);
     }
 
-    for (int32_t nSlot = 0; nSlot < 16; ++nSlot) {
+    for (int32_t nSlot = 0; nSlot < MAX_INV_BELT_SLOTS; ++nSlot) {
       ::UNIT* pItem = D2Common::INVENTORY::Inventory::GetItemInBeltSlot(pInventory, nSlot);
       if (nSlot < sBeltRecord.nBoxes || !pItem) {
         continue;
@@ -4203,7 +4203,7 @@ lFailed:
         sITEMSAddStatsList(pGame, pItem, pUnit, 0);
         pItem->eUnitFlags &= ~UNITFLAG_TARGETABLE;
         D2Common::Units::ChangeAnimMode(pItem, ITEM_MODE_INVBODY);
-        D2Common::ITEMS::Items::SetItemDataPage(pItem, INVPAGE_None);
+        D2Common::ITEMS::Items::SetItemDataPage(pItem, INV_NO_PAGE);
         D2Common::ITEMS::Items::EditItemDataItemFlag(pItem, ITEM_FLAG_ADDED, 1);
         D2Common::ITEMS::Items::EditItemDataItemFlag(pItem, ITEM_FLAG_RECREATE, 1);
         D2Common::ITEMS::Items::EditItemDataD2ItemCmd(pItem, ITEMCMD_BODYLOC_EXCHANGE_ITEM, 1);
@@ -4373,7 +4373,7 @@ BOOL __fastcall EquipItemToBodyLoc2(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD n
         sITEMSAddStatsList(pGame, pItem, pUnit, 0);
         pItem->eUnitFlags &= ~UNITFLAG_TARGETABLE;
         D2Common::Units::ChangeAnimMode(pItem, ITEM_MODE_INVBODY);
-        D2Common::ITEMS::Items::SetItemDataPage(pItem, INVPAGE_None);
+        D2Common::ITEMS::Items::SetItemDataPage(pItem, INV_NO_PAGE);
         D2Common::ITEMS::Items::EditItemDataItemFlag(pItem, ITEM_FLAG_IGNORE, 1);
         D2Common::ITEMS::Items::EditItemDataD2ItemCmd(pItem, ITEMCMD_BODYLOC_PUT_ITEM, 1);
         D2Common::ITEMS::Items::EditItemDataItemFlag(pItem, ITEM_FLAG_RECREATE, 1);
@@ -4466,7 +4466,7 @@ BOOL __fastcall WeaponSwap(::SGAMEDATA * pGame, ::UNIT * pUnit, BOOL * pbSwapDon
         }
 
         D2Common::INVENTORY::Inventory::Unknown5(pInventory, aSwapSlots[i].eSourceBodyLoc);
-        D2Common::ITEMS::Items::SetItemDataPage(pRemovedItem, INVPAGE_None);
+        D2Common::ITEMS::Items::SetItemDataPage(pRemovedItem, INV_NO_PAGE);
         D2Common::ITEMS::Items::EditItemDataD2ItemCmd(pRemovedItem, ITEMCMD_BODYLOC_SWAP_ITEMS, 1);
         D2Common::ITEMS::Items::EditItemDataItemFlag(pRemovedItem, ITEM_FLAG_RECREATE, 1);
         if (D2Common::ITEMS::Items::CheckItemFlag(pRemovedItem, ITEM_FLAG_DISABLED, 0xe5b, ".\\ITEMS\\ItemMode.cpp")) {
@@ -4625,7 +4625,7 @@ int __fastcall ExchangeInventoryItem(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD 
     UnequipItemStats(pGame, pGridItem, pUnit, 0, 1);
     D2Common::INVENTORY::Inventory::CheckDebug(".\\ITEMS\\ItemMode.cpp", 0xf15, pInventory, D2Common::Units::GetXPosFromDynamicPathUnit(pGridItem), D2Common::Units::GetYPosFromDynamicPathUnit(pGridItem), (eInventoryPage)D2Common::Units::GetInventoryRecordId(pUnit, eSrcInvPage, pGame->fExpansion), 0, eSrcInvPage);
 
-    D2Common::ITEMS::Items::SetItemDataPage(pGridItem, INVPAGE_None);
+    D2Common::ITEMS::Items::SetItemDataPage(pGridItem, INV_NO_PAGE);
     D2Common::INVENTORY::Inventory::SetCursorItem(pInventory, pGridItem);
     RemoveItemStates(pUnit, pGridItem);
     D2Common::ITEMS::Items::SetItemDataExchangePage(pGridItem, eSrcInvPage);
@@ -5202,7 +5202,7 @@ BOOL __fastcall EquipStoredItem(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nUn
     } else {
       nPageResult = D2Common::Units::GetInventoryRecordId(pUnit, '\0', pGame->fExpansion);
       D2Common::INVENTORY::Inventory::CheckDebug(".\\ITEMS\\ItemMode.cpp", 0x1515, pInventory, D2Common::Units::GetXPosFromDynamicPathUnit(pGridItem), D2Common::Units::GetYPosFromDynamicPathUnit(pGridItem), (eInventoryPage)nPageResult, 0, '\0');
-      D2Common::ITEMS::Items::SetItemDataPage(pGridItem, INVPAGE_None);
+      D2Common::ITEMS::Items::SetItemDataPage(pGridItem, INV_NO_PAGE);
       nEquipResult = D2Common::INVENTORY::Inventory::GetItemAtBodyLoc(pInventory, pGridItem, (uint32_t)eBodyLoc);
       if (nEquipResult) {
         nEquipResult = D2Common::INVENTORY::Inventory::PutItemInInventory(pInventory, pGridItem, 3);
@@ -5219,7 +5219,7 @@ BOOL __fastcall EquipStoredItem(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nUn
           sITEMSAddStatsList(pGame, pGridItem, pUnit, 0);
           pGridItem->eUnitFlags &= ~UNITFLAG_TARGETABLE;
           D2Common::Units::ChangeAnimMode(pGridItem, ITEM_MODE_INVBODY);
-          D2Common::ITEMS::Items::SetItemDataPage(pGridItem, INVPAGE_None);
+          D2Common::ITEMS::Items::SetItemDataPage(pGridItem, INV_NO_PAGE);
           D2Common::ITEMS::Items::EditItemDataD2ItemCmd(pGridItem, ITEMCMD_INVENTORY_MOVE_ITEM_TO_BODYLOC, 1);
           nEquipResult = HasSocketedItems(pGridItem, ".\\ITEMS\\ItemMode.cpp", 0x1527);
           if (nEquipResult) {
@@ -5360,7 +5360,7 @@ BOOL __fastcall EquipItemAtBestBodyLoc(::SGAMEDATA * pGameStrc, ::UNIT * pUnit, 
 
             D2Common::INVENTORY::Inventory::UpsertToUpdateList(pInventory, pItem);
             D2Common::Units::RefreshInventory(pUnit, 1);
-            D2Common::ITEMS::Items::SetItemDataPage(pItem, INVPAGE_None);
+            D2Common::ITEMS::Items::SetItemDataPage(pItem, INV_NO_PAGE);
             sCheckWeaponSkills(pUnit);
             return 1;
           }
@@ -5397,7 +5397,7 @@ int32_t __fastcall EquipCorpseItems(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT 
     do {
       bTookItem = FALSE;
       nRemaining = 0;
-      for (int32_t nBodyLoc = INVBODYLOC_HEAD; nBodyLoc < NUM_BODYLOCS; ++nBodyLoc) {
+      for (int32_t nBodyLoc = INVBODYLOC_HEAD; nBodyLoc < NUM_TOTAL_INVBODYLOCS; ++nBodyLoc) {
         eD2BodyLocDWORD eEquipLoc = (eD2BodyLocDWORD)nBodyLoc;
         ::UNIT* pCorpseItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pCorpseInventory, nBodyLoc);
         if (!pCorpseItem) {
@@ -5440,7 +5440,7 @@ int32_t __fastcall EquipCorpseItems(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT 
               D2Common::INVENTORY::Inventory::UpsertToUpdateList(pInventory, pCorpseItem);
               D2Common::Units::RefreshInventory(pUnit, 1);
               pCorpseItem->eUnitFlags &= ~UNITFLAG_ISRESURRECT;
-              D2Common::ITEMS::Items::SetItemDataPage(pCorpseItem, INVPAGE_None);
+              D2Common::ITEMS::Items::SetItemDataPage(pCorpseItem, INV_NO_PAGE);
               if (nNodePage == 3) {
                 D2Common::INVENTORY::Inventory::UpdatePrimaryWeapon(pInventory, pCorpseItem);
                 sITEMSAddStatsList(pGame, pCorpseItem, pUnit, 0);
@@ -5510,7 +5510,7 @@ int32_t __fastcall EquipCorpseItems(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT 
             D2Common::Units::ChangeAnimMode(pItem, ITEM_MODE_INVBELT);
             pItem->eUnitFlags &= ~UNITFLAG_ISRESURRECT;
             D2Common::ITEMS::Items::EditItemDataD2ItemCmd(pItem, ITEMCMD_BELT_ADD_ITEM, 1);
-            D2Common::ITEMS::Items::SetItemDataPage(pItem, INVPAGE_None);
+            D2Common::ITEMS::Items::SetItemDataPage(pItem, INV_NO_PAGE);
             D2Common::INVENTORY::Inventory::UpsertToUpdateList(pInventory, pItem);
             D2Common::Units::RefreshInventory(pUnit, 1);
           } else if (!bAllowInventory) {
@@ -5708,7 +5708,7 @@ BOOL __fastcall PickToInventory(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD itemU
 
             pItem->eUnitFlags &= ~UNITFLAG_TARGETABLE;
             D2Common::Units::ChangeAnimMode(pItem, ITEM_MODE_INVBELT);
-            D2Common::ITEMS::Items::SetItemDataPage(pItem, INVPAGE_None);
+            D2Common::ITEMS::Items::SetItemDataPage(pItem, INV_NO_PAGE);
             D2Common::ITEMS::Items::EditItemDataD2ItemCmd(pItem, ITEMCMD_BELT_ADD_ITEM, 1);
             pItem->eUnitFlags &= ~UNITFLAG_ISRESURRECT;
             D2Common::INVENTORY::Inventory::UpsertToUpdateList(pInventory, pItem);
@@ -5781,7 +5781,7 @@ static void __stdcall sRemoveItemsFromCube(::SGAMEDATA * pGame, ::UNIT * pCube, 
         D2Common::Units::ChangeAnimMode(pRemove, ITEM_MODE_HAND);
         D2Common::ITEMS::Items::SetItemDataPage(pInvItem, INVPAGE_INVENTORY);
         if (!ITEMMODE_ItemToInventoryInline(".\\ITEMS\\ItemMode.cpp", 0x817, pGame, pPlayer, UnitGetId(pInvItem), 0, 0, 1, 1, nullptr)) {
-          D2Common::ITEMS::Items::SetItemDataPage(pInvItem, INVPAGE_None);
+          D2Common::ITEMS::Items::SetItemDataPage(pInvItem, INV_NO_PAGE);
           POINT ptUnitPos;
           POINT ptDropPos;
           D2Common::Units::GetCoords(pPlayer, &ptUnitPos);
@@ -5960,7 +5960,7 @@ BOOL __fastcall EquipItemToSwapBodyLoc(::SGAMEDATA * pGame, ::UNIT * pUnit, DWOR
         sITEMSAddStatsList(pGame, pItem, pUnit, 0);
         pItem->eUnitFlags &= ~UNITFLAG_TARGETABLE;
         D2Common::Units::ChangeAnimMode(pItem, ITEM_MODE_INVBODY);
-        D2Common::ITEMS::Items::SetItemDataPage(pItem, INVPAGE_None);
+        D2Common::ITEMS::Items::SetItemDataPage(pItem, INV_NO_PAGE);
         D2Common::ITEMS::Items::EditItemDataD2ItemCmd(pItem, ITEMCMD_BODYLOC_EXCHANGE_OPPOSITE_ITEM, 1);
         D2Common::ITEMS::Items::EditItemDataItemFlag(pItem, ITEM_FLAG_RECREATE, 1);
         if (D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEM_FLAG_DISABLED, 0xbe6, ".\\ITEMS\\ItemMode.cpp")) {

@@ -93,25 +93,25 @@ static D2ClassIconWithNameStrc sgptPlayerSkillTreeChart[7] = {
 }; D2_STATIC_GUARD(sgptPlayerSkillTreeChart, "sgptPlayerSkillTreeChart");
 static int gnSkillTreeHighlightIndex = 0x1; D2_STATIC_GUARD(gnSkillTreeHighlightIndex, "gnSkillTreeHighlightIndex");
 static D2SpellSelGridRegionStrc gSpellSelGridRegion = {}; D2_STATIC_GUARD(gSpellSelGridRegion, "gSpellSelGridRegion");
-static int gSpellSelectionSkillIDs[16] = {}; D2_STATIC_GUARD(gSpellSelectionSkillIDs, "gSpellSelectionSkillIDs");
+static int gSpellSelectionSkillIDs[MAX_HOTKEYS] = {}; D2_STATIC_GUARD(gSpellSelectionSkillIDs, "gSpellSelectionSkillIDs");
 static int gbSpellSelActiveRightSkillSlot = 0; D2_STATIC_GUARD(gbSpellSelActiveRightSkillSlot, "gbSpellSelActiveRightSkillSlot");
-static int32_t gSpellSelLeftSkillBindings[16] = {}; D2_STATIC_GUARD(gSpellSelLeftSkillBindings, "gSpellSelLeftSkillBindings");
-static int32_t gSpellSelLeftSkillSlot1[16] = { 0 }; D2_STATIC_GUARD(gSpellSelLeftSkillSlot1, "gSpellSelLeftSkillSlot1");
-static int32_t gSpellSelLeftSkillSlot2[16] = { 0 }; D2_STATIC_GUARD(gSpellSelLeftSkillSlot2, "gSpellSelLeftSkillSlot2");
-static int32_t gSpellSelLeftSkillSlot3[16] = { 0 }; D2_STATIC_GUARD(gSpellSelLeftSkillSlot3, "gSpellSelLeftSkillSlot3");
-static int32_t gSpellSelLeftSkillSlot4[16] = { 0 }; D2_STATIC_GUARD(gSpellSelLeftSkillSlot4, "gSpellSelLeftSkillSlot4");
-static int32_t gSpellSelLeftSkillSlot5[16] = { 0 }; D2_STATIC_GUARD(gSpellSelLeftSkillSlot5, "gSpellSelLeftSkillSlot5");
-static int32_t gSpellSelLeftSkillSlot6[16] = { 0 }; D2_STATIC_GUARD(gSpellSelLeftSkillSlot6, "gSpellSelLeftSkillSlot6");
-static int32_t gSpellSelLeftSkillSlot7[16] = { 0 }; D2_STATIC_GUARD(gSpellSelLeftSkillSlot7, "gSpellSelLeftSkillSlot7");
-static int32_t gSpellSelLeftSkillSlot8[16] = { 0 }; D2_STATIC_GUARD(gSpellSelLeftSkillSlot8, "gSpellSelLeftSkillSlot8");
-static int32_t gSpellSelLeftSkillSlot9[16] = { 0 }; D2_STATIC_GUARD(gSpellSelLeftSkillSlot9, "gSpellSelLeftSkillSlot9");
-static int32_t gSpellSelLeftSkillSlot10[16] = { 0 }; D2_STATIC_GUARD(gSpellSelLeftSkillSlot10, "gSpellSelLeftSkillSlot10");
-static int32_t gSpellSelLeftSkillSlot11[16] = { 0 }; D2_STATIC_GUARD(gSpellSelLeftSkillSlot11, "gSpellSelLeftSkillSlot11");
-static int32_t gSpellSelLeftSkillSlot12[16] = { 0 }; D2_STATIC_GUARD(gSpellSelLeftSkillSlot12, "gSpellSelLeftSkillSlot12");
-static int32_t gSpellSelLeftSkillSlot13[16] = { 0 }; D2_STATIC_GUARD(gSpellSelLeftSkillSlot13, "gSpellSelLeftSkillSlot13");
-static int32_t gSpellSelLeftSkillSlot14[16] = { 0 }; D2_STATIC_GUARD(gSpellSelLeftSkillSlot14, "gSpellSelLeftSkillSlot14");
-static int32_t gSpellSelLeftSkillSlot15[16] = { 0 }; D2_STATIC_GUARD(gSpellSelLeftSkillSlot15, "gSpellSelLeftSkillSlot15");
-static int gSpellSelRightSkillBindings[16] = {}; D2_STATIC_GUARD(gSpellSelRightSkillBindings, "gSpellSelRightSkillBindings");
+static int32_t gSpellSelLeftSkillBindings[MAX_HOTKEYS] = {}; D2_STATIC_GUARD(gSpellSelLeftSkillBindings, "gSpellSelLeftSkillBindings");
+static int32_t gSpellSelLeftSkillSlot1[MAX_HOTKEYS] = { 0 }; D2_STATIC_GUARD(gSpellSelLeftSkillSlot1, "gSpellSelLeftSkillSlot1");
+static int32_t gSpellSelLeftSkillSlot2[MAX_HOTKEYS] = { 0 }; D2_STATIC_GUARD(gSpellSelLeftSkillSlot2, "gSpellSelLeftSkillSlot2");
+static int32_t gSpellSelLeftSkillSlot3[MAX_HOTKEYS] = { 0 }; D2_STATIC_GUARD(gSpellSelLeftSkillSlot3, "gSpellSelLeftSkillSlot3");
+static int32_t gSpellSelLeftSkillSlot4[MAX_HOTKEYS] = { 0 }; D2_STATIC_GUARD(gSpellSelLeftSkillSlot4, "gSpellSelLeftSkillSlot4");
+static int32_t gSpellSelLeftSkillSlot5[MAX_HOTKEYS] = { 0 }; D2_STATIC_GUARD(gSpellSelLeftSkillSlot5, "gSpellSelLeftSkillSlot5");
+static int32_t gSpellSelLeftSkillSlot6[MAX_HOTKEYS] = { 0 }; D2_STATIC_GUARD(gSpellSelLeftSkillSlot6, "gSpellSelLeftSkillSlot6");
+static int32_t gSpellSelLeftSkillSlot7[MAX_HOTKEYS] = { 0 }; D2_STATIC_GUARD(gSpellSelLeftSkillSlot7, "gSpellSelLeftSkillSlot7");
+static int32_t gSpellSelLeftSkillSlot8[MAX_HOTKEYS] = { 0 }; D2_STATIC_GUARD(gSpellSelLeftSkillSlot8, "gSpellSelLeftSkillSlot8");
+static int32_t gSpellSelLeftSkillSlot9[MAX_HOTKEYS] = { 0 }; D2_STATIC_GUARD(gSpellSelLeftSkillSlot9, "gSpellSelLeftSkillSlot9");
+static int32_t gSpellSelLeftSkillSlot10[MAX_HOTKEYS] = { 0 }; D2_STATIC_GUARD(gSpellSelLeftSkillSlot10, "gSpellSelLeftSkillSlot10");
+static int32_t gSpellSelLeftSkillSlot11[MAX_HOTKEYS] = { 0 }; D2_STATIC_GUARD(gSpellSelLeftSkillSlot11, "gSpellSelLeftSkillSlot11");
+static int32_t gSpellSelLeftSkillSlot12[MAX_HOTKEYS] = { 0 }; D2_STATIC_GUARD(gSpellSelLeftSkillSlot12, "gSpellSelLeftSkillSlot12");
+static int32_t gSpellSelLeftSkillSlot13[MAX_HOTKEYS] = { 0 }; D2_STATIC_GUARD(gSpellSelLeftSkillSlot13, "gSpellSelLeftSkillSlot13");
+static int32_t gSpellSelLeftSkillSlot14[MAX_HOTKEYS] = { 0 }; D2_STATIC_GUARD(gSpellSelLeftSkillSlot14, "gSpellSelLeftSkillSlot14");
+static int32_t gSpellSelLeftSkillSlot15[MAX_HOTKEYS] = { 0 }; D2_STATIC_GUARD(gSpellSelLeftSkillSlot15, "gSpellSelLeftSkillSlot15");
+static int gSpellSelRightSkillBindings[MAX_HOTKEYS] = {}; D2_STATIC_GUARD(gSpellSelRightSkillBindings, "gSpellSelRightSkillBindings");
 static DC6 * gpSpellSelSkillIconDC6 = 0; D2_STATIC_GUARD(gpSpellSelSkillIconDC6, "gpSpellSelSkillIconDC6");
 static unsigned int gbSpellSelMouseHandFlag = {}; D2_STATIC_GUARD(gbSpellSelMouseHandFlag, "gbSpellSelMouseHandFlag");
 static int gbSpellSelSkillTreeNodeHovered[128] = {}; D2_STATIC_GUARD(gbSpellSelSkillTreeNodeHovered, "gbSpellSelSkillTreeNodeHovered");
@@ -855,7 +855,7 @@ void __fastcall SetSkillSlot(int32_t nSlotIndex, int32_t nSkillId, int32_t nRigh
 }
 
 static void sAssignSkillToSlot(int32_t nSlotIndex, int32_t nFreeSlot, int32_t nGridIndex) {
-    if (!(nFreeSlot < 0x10 && gSpellSelectionSkillIDs[nFreeSlot] == -1)) {
+    if (!(nFreeSlot < MAX_HOTKEYS && gSpellSelectionSkillIDs[nFreeSlot] == -1)) {
       return;
     }
 
@@ -1125,10 +1125,10 @@ void __fastcall CycleRightHandSkills(int32_t nSteps) {
 
     int32_t nFoundSlot = -1;
     int nCurSlot = gbSpellSelActiveRightSkillSlot + nDir;
-    for (int nSearchCount = 0; nSearchCount < 0x10; nSearchCount++) {
+    for (int nSearchCount = 0; nSearchCount < MAX_HOTKEYS; nSearchCount++) {
       if (nCurSlot < 0) {
         nCurSlot = 0xf;
-      } else if (nCurSlot >= 0x10) {
+      } else if (nCurSlot >= MAX_HOTKEYS) {
         nCurSlot = 0;
       }
 

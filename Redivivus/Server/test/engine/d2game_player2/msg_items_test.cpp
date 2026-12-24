@@ -153,7 +153,7 @@ TEST_CASE("d2game player: 0x63 moves a grid potion to the first free belt slot")
     CHECK(Send(tPlayer, Pkt(0x63).U32(nPotion)) == kOk);
     CHECK(UnitGetMode(pPotion) == ITEM_MODE_INVBELT);
     CHECK(GridX(pPotion) == 2);
-    CHECK(CItems::GetContainingInventoryPage(pPotion) == INVPAGE_None);
+    CHECK(CItems::GetContainingInventoryPage(pPotion) == INV_NO_PAGE);
 }
 
 TEST_CASE("d2game player: 0x26 drinks a belt potion and the potion is used up") {

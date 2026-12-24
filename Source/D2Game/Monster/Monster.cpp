@@ -191,7 +191,7 @@ void __fastcall FreeAllResources(::SGAMEDATA * pGame, ::UNIT * pUnit) {
       int nClassId = UnitGetClass(pUnit);
       pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + nClassId : nullptr;
     }
-    if (!D2Common::DATATBLS::MonsterTbls::MONSTATS_TestFlagInline(pMonStatsTxt, interact)) {
+    if (!D2Common::DATATBLS::MonsterTbls::MONSTATS_TestFlagInline(pMonStatsTxt, MONFLAG_INTERACT)) {
       UNIT::SUnit::FreeInventoryItems(pGame, pUnit);
       D2Common::INVENTORY::Inventory::FreeInventory(pUnit->pInventory);
     }
@@ -587,7 +587,7 @@ static void __stdcall sInitStats(::SGAMEDATA * pGame, ROOM * pRoom, D2MonsterReg
       nHitpoints = 0x7fffff;
     }
 
-    int nMaxHp = nHitpoints << 8;
+    int nMaxHp = nHitpoints << HITPOINT_SHIFT;
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_MAXHP, nMaxHp, 0);
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_HITPOINTS, nMaxHp, 0);
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_ARMORCLASS, sMonStats.nAC, 0);
@@ -616,7 +616,7 @@ static void __stdcall sInitStats(::SGAMEDATA * pGame, ROOM * pRoom, D2MonsterReg
     D2StatListExStrc* pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 1, 0, UNIT_MONSTER, !pUnit ? -1 : UnitGetId(pUnit));
     D2Common::Stats::StatsEx::AttachStatListToUnit(pUnit, pStatList, 1);
     if (pMonStatsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]) {
-      if (pMonStatsTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) {
+      if (pMonStatsTxt->aFlagBytes[MONFLAG_INTERACT >> 3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[MONFLAG_INTERACT & 7]) {
         pUnit->pInventory = UNIT::sunitproxy::GetNpcInventory(pGame, D2Common::DATATBLS::MonsterTbls::CheckClassId(nClassId));
       } else {
         D2Common::INVENTORY::Inventory::CreatePlayerInventory(nullptr, pUnit);
@@ -730,7 +730,7 @@ BOOL __fastcall TransformMonsterClass(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD
       if (!(pMonStatsTxt = (int)nMonStatId >= 0 && (int)nMonStatId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + nMonStatId : nullptr)) {
         return 0;
       }
-      if (!(pMonStatsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1])) {
+      if (!(pMonStatsTxt->aFlagBytes[MONFLAG_ENABLED >> 3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[MONFLAG_ENABLED & 7])) {
         return 0;
       }
 

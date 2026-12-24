@@ -161,7 +161,7 @@ void __fastcall SetInfernoFrames(::UNIT * pUnit, int32_t nTotalFrames) {
       memset(&sSkillArg, 0, sizeof(sSkillArg));
       sSkillArg.nFlags = 0x8020;
       sSkillArg.pOwner = pUnit;
-      sSkillArg.pMissile = pUnit;
+      sSkillArg.hSpawnLocation = pUnit;
       sSkillArg.nMissileTxtNo = eMissileIdA;
       sSkillArg.eSkillNo = eSkill;
       sSkillArg.nSkillLevel = nSkillLvl;
@@ -631,7 +631,7 @@ int32_t __fastcall CltEventFuncChillingArmor(int32_t nClientEvent, ::UNIT * pUni
         sSkillArg.eSkillNo = eSkill;
         sSkillArg.nFlags = 0x20;
         sSkillArg.pOwner = pUnit;
-        sSkillArg.pMissile = pUnit;
+        sSkillArg.hSpawnLocation = pUnit;
         sSkillArg.nSkillLevel = nSkillLevel;
         sSkillArg.nMissileTxtNo = eMissileId;
         sSkillArg.nUnitX = D2Common::Units::GetXPosFromDynamicPathUnit(pOwnerUnit);

@@ -615,7 +615,7 @@ void __fastcall InitAnimFrame(::UNIT * pUnit) {
       D2Common::Units::SetAnimData(pUnit, UnitGetType(pUnit), UnitGetClass(pUnit), UnitGetMode(pUnit));
     }
 
-    pUnit->nFrameCount = pUnit->pAnimData->nFrames << 8;
+    pUnit->nFrameCount = pUnit->pAnimData->dwFrames << 8;
 }
 
 // Validates and refreshes the target unit cached in pUnit's dynamic path. Re-looks up the target by type+GUID in the hash table; if the fresh pointer differs from the cached one the target is cleared. Also clears the target if it is an item in Walk or Neutral anim mode (i.e. already picked up / gone). Halts if pUnit, pGame, or the dynamic path is null.
@@ -1472,7 +1472,7 @@ BOOL __fastcall PlayerCancelMapReveal(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Ti
     if (pPlayerData) {
       pPlayerData->nRevealingMapRelated = 0;
       pPlayerData->nRevealingMapRelated2 = 0;
-      GAME::Event::RemoveCustomTimer(pGame, pUnit, UNITEVENTCALLBACK_REMOVESKILLCOOLDOWN, PlayerCancelMapReveal);
+      GAME::Event::RemoveCustomTimer(pGame, pUnit, EVENT_CALLBACK, PlayerCancelMapReveal);
       return 1;
     }
 
@@ -1968,7 +1968,7 @@ BOOL __fastcall RelocateUnit(::SGAMEDATA * pGame, ::UNIT * pUnit, ROOM * pRoom, 
           pPlayerData->nPosHistoryIndex = '\0';
         }
 
-        GAME::Event::SetEventMapReveal(pGameLocal, pUnit, UNITEVENTCALLBACK_REMOVESKILLCOOLDOWN, pGameLocal->dwGameFrame + 0x32, PlayerCancelMapReveal, 0, 0);
+        GAME::Event::SetEventMapReveal(pGameLocal, pUnit, EVENT_CALLBACK, pGameLocal->dwGameFrame + 0x32, PlayerCancelMapReveal, 0, 0);
         PLAYER::PlayerPets::PetsManagePetsByType(pGameSave, pUnit, (uint16_t)ptTarget.x, (uint16_t)ptTarget.y);
       } else {
         D2Common::Unit::RoomLinkUnitToUpdateList(pUnit);
@@ -2087,7 +2087,7 @@ void __fastcall TakeStairs(::SGAMEDATA * pGame, ::UNIT * pTarget, ::UNIT * pObje
       case UNIT_MONSTER:
         {
           D2MonStatsTxt* pMonStatsTxt;
-          if (!(pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + nClassId : nullptr) || !(pMonStatsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1])) {
+          if (!(pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + nClassId : nullptr) || !(pMonStatsTxt->aFlagBytes[MONFLAG_ENABLED >> 3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[MONFLAG_ENABLED & 7])) {
             return nullptr;
           }
 

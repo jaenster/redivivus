@@ -81,7 +81,7 @@ TEST_CASE("quests: A3Q5 the orb's second blow makes its guardian launch the orb 
     memset(pBlock, 0, sizeof(*pBlock));
     pBlock->nCompellingOrbGUID = (int32_t)UnitGetId(pGuardian);
     pBlock->nCompellingOrbUseCount = 1;
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 6;
     REQUIRE(Wield(tPlayer, kWill));
 
@@ -162,7 +162,7 @@ TEST_CASE("quests: A3Q5 Khalim's Will completed before the council leaves the te
     ClearSlot(pRecord, QUEST_KhalimsWill);
     CHECK(Gossip(A3Q5::NpcActivateCallback, pQuest, tPlayer, nullptr).empty());
     pQuest->nStateFlag = 5;
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     pQuest->nSequenceQuestId = (eD2Quests)77;
     CHECK_FALSE(A3Q5::SequenceFilter(pQuest));
 }

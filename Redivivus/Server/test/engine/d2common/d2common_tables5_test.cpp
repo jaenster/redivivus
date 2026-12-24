@@ -306,7 +306,7 @@ TEST_CASE("d2common: anim data frames, speed and trigger by name") {
     D2AnimDataRecordStrc * pRecord = FindAnimRecord("AMA1HTH");
     REQUIRE(pRecord != nullptr);
     int nFrames = 0;
-    memcpy(&nFrames, &pRecord->nFrames, sizeof(nFrames));
+    memcpy(&nFrames, &pRecord->dwFrames, sizeof(nFrames));
     uint32_t nSpeed = 0;
     memcpy(&nSpeed, &pRecord->nAnimSpeed, sizeof(nSpeed));
     REQUIRE(nFrames > 0);

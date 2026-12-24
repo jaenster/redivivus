@@ -78,7 +78,7 @@ TEST_CASE("quests: A2Q2 losing the last staff piece in single player sets status
     D2QuestDataA2Q6Strc * pTombsBlock = pTombs->pQuestSpecificData.pA2Q6;
     SinglePlayer tSp(pGame);
     memset(pBlock, 0, sizeof(*pBlock));
-    pTombs->bIsNotIntroduction = 1;
+    pTombs->bInThisGame = 1;
     pTombsBlock->bStaffInserted = 0;
     pTombsBlock->bIzualLocationSet = 0;
     pTombsBlock->nStatusCode = 0;

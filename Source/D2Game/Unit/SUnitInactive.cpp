@@ -456,7 +456,7 @@ static void __stdcall sRestoreMonsterStateFromInactive(::SGAMEDATA * pGame, D2In
     const int nClassId = UnitGetClass(pUnit);
     D2MonStatsTxt* pMonStatsTxt = TXT_MonStats_GetLineInline(nClassId);
     if (Fog::BitBuffer::gadwBitMasks[1] & (uint32_t)pMonStatsTxt->aFlagBytes[1] || Fog::BitBuffer::gadwBitMasks[0] & (uint32_t)pMonStatsTxt->aFlagBytes[1] || Fog::BitBuffer::gadwBitMasks[2] & (uint32_t)pMonStatsTxt->aFlagBytes[1]) {
-      D2MonsterAiCmdStrc* pAiCmd = Ai::AiGeneral::CreateCmdIfNotExists(pGame, pUnit, 10, 0);
+      D2MonsterAiCmdStrc* pAiCmd = Ai::AiGeneral::CreateCmdIfNotExists(pGame, pUnit, CMD_HOME, 0);
       if (pAiCmd) {
         pAiCmd->nCmdArg[1] = pInactiveMonRec->nAiArgument;
         pAiCmd->nCmdArg[2] = pInactiveMonRec->nAiArgument2;
@@ -472,7 +472,7 @@ static void __stdcall sRestoreMonsterStateFromInactive(::SGAMEDATA * pGame, D2In
 
     if (nClassId == 0x10b || nClassId == 0xf3 || (pInactiveMonRec->nTypeFlags & 0x800) && pInactiveMonRec->nBossNo == 6) {
       if (pInactiveMonRec->nAiArgument || pInactiveMonRec->nAiArgument2) {
-        D2MonsterAiCmdStrc* pAiCmd = Ai::AiGeneral::CreateCmdIfNotExists(pGame, pUnit, 10, 0);
+        D2MonsterAiCmdStrc* pAiCmd = Ai::AiGeneral::CreateCmdIfNotExists(pGame, pUnit, CMD_HOME, 0);
         if (pAiCmd) {
           pAiCmd->nCmdArg[1] = pInactiveMonRec->nAiArgument;
           pAiCmd->nCmdArg[2] = pInactiveMonRec->nAiArgument2;
@@ -547,7 +547,7 @@ static void sSaveMonsterStateToInactive(D2InactiveMonsterRecordStrc * pInactiveM
     }
 
     if (Fog::BitBuffer::gadwBitMasks[1] & (uint32_t)pMonStatsTxt->aFlagBytes[1] || Fog::BitBuffer::gadwBitMasks[0] & (uint32_t)pMonStatsTxt->aFlagBytes[1] || Fog::BitBuffer::gadwBitMasks[2] & (uint32_t)pMonStatsTxt->aFlagBytes[1]) {
-      D2MonsterAiCmdStrc* pAiCmd = Ai::AiGeneral::CreateCmdIfNotExists(pGame, pUnit, 10, 0);
+      D2MonsterAiCmdStrc* pAiCmd = Ai::AiGeneral::CreateCmdIfNotExists(pGame, pUnit, CMD_HOME, 0);
       if (pAiCmd && pAiCmd->nCmdArg[1]) {
         pInactiveMonsterRecord->nAiArgument = pAiCmd->nCmdArg[1];
         pInactiveMonsterRecord->nAiArgument2 = pAiCmd->nCmdArg[2];
@@ -560,7 +560,7 @@ static void sSaveMonsterStateToInactive(D2InactiveMonsterRecordStrc * pInactiveM
     }
 
     if (nClassId == 0x10b || nClassId == 0xf3 || (pInactiveMonsterRecord->nTypeFlags & 0x800) && pInactiveMonsterRecord->nBossNo == 6) {
-      D2MonsterAiCmdStrc* pAiCmd = Ai::AiGeneral::CreateCmdIfNotExists(pGame, pUnit, 10, 0);
+      D2MonsterAiCmdStrc* pAiCmd = Ai::AiGeneral::CreateCmdIfNotExists(pGame, pUnit, CMD_HOME, 0);
       if (pAiCmd) {
         pInactiveMonsterRecord->nAiArgument = pAiCmd->nCmdArg[1];
         pInactiveMonsterRecord->nAiArgument2 = pAiCmd->nCmdArg[2];

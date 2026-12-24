@@ -1006,7 +1006,7 @@ void __fastcall AllocTxtSetitems(D2PoolManagerStrc * pMemory) {
           nSetIdx = (int)pCurSetItem->set;
           if (nSetIdx < MonsterTbls::sgtDataTables.nNumSets) {
             D2SetsTxt* pSet = &MonsterTbls::sgtDataTables.pTxtSets[nSetIdx];
-            if (pSet->nTxtSetItemsCount < 6) {
+            if (pSet->nTxtSetItemsCount < MAX_ITEMS_PER_SET) {
               pCurSetItem->version = pSet->version;
               nSetItemSlot = (short int)pSet->nTxtSetItemsCount;
               pCurSetItem->setIndex = nSetItemSlot;

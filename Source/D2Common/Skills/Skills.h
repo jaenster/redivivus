@@ -65,7 +65,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2AnimDataBucketStrc {
 #ifndef D2_DEFINED_D2AnimDataStrc
 #define D2_DEFINED_D2AnimDataStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2AnimDataStrc {
-    /* 0x000 */ struct D2AnimDataRecordStrc * pRecords;
+    /* 0x000 */ struct D2AnimDataRecordStrc * pbMemBlock;
     /* 0x004 */ struct D2AnimDataBucketStrc * pHashTable[256]; // 256 buckets indexed by the name hash; each points into the loaded AnimData.d2 image
     /* 0x404 */ D2AnimDataRecordStrc pDefaultRecord;
 }; D2_PACKED_END
@@ -1014,7 +1014,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SetsTxt {
     /* 0x00C */ int nTxtSetItemsCount;
     /* 0x010 */ D2SetsTxtPStrc aPartialBonus[4];
     /* 0x090 */ D2SetsTxtFStrc aFullBonus[8];
-    /* 0x110 */ struct D2SetItemsTxt * pTxtSetItems[6];
+    /* 0x110 */ struct D2SetItemsTxt * pTxtSetItems[MAX_ITEMS_PER_SET];
 }; D2_PACKED_END
 
 #endif // D2_DEFINED_D2SetsTxt

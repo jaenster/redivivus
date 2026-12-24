@@ -149,7 +149,7 @@ inline UNIT * GiveQuestItem(TestPlayer & tPlayer, const char * szCode) {
 
 // Clears a bit of the game-wide quest record (the counterpart of SetQuestRecordState).
 inline void ClearGameFlag(::SGAMEDATA * pGame, eD2Quests nQuest, eD2QuestState eState) {
-    D2Common::QuestRecord::UnsetQuestState(pGame->pQuestControl->pQuestFlags, nQuest, eState);
+    D2Common::QuestRecord::UnsetQuestState(pGame->hsQuestList->pQuestFlags, nQuest, eState);
 }
 
 inline bool HasItem(TestPlayer & tPlayer, uint32_t dwCode) {

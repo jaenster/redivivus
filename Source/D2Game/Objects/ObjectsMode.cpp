@@ -1511,7 +1511,7 @@ static BOOL __stdcall sShrinesGemShrineSpawnGem(int32_t nItemClassId, ::UNIT * p
     uSpawnSlot.pSpawnedItem = (::UNIT*)ITEMS::Items::Drop::FindBestSpotToSpawnItem(D2Common::Units::UnitGetRoom(pUnit2), &ptUnitCoords, pNewPosition, uSearchFlag, bSearchNeighbors);
     if (uSpawnSlot.pSpawnedItem) {
       memset(&sItemGenCtx, 0, sizeof(sItemGenCtx));
-      sItemGenCtx.pUnit = 0;
+      sItemGenCtx.hSpawner = 0;
       sItemGenCtx.pSeed = 0;
       sItemGenCtx.wItemFormat = pGame->wItemFormat;
       sItemGenCtx.nItemClassid = nItemClassId;
@@ -1806,7 +1806,7 @@ void __fastcall ShrinesExplodingShrineFunc(D2ObjectOperateFnArg * pArguments, D2
       if (pSpawnRoom) {
         D2ItemGenContextStrc sItemGenCtx;
         memset(&sItemGenCtx, 0, sizeof(sItemGenCtx));
-        sItemGenCtx.pUnit = 0;
+        sItemGenCtx.hSpawner = 0;
         sItemGenCtx.pSeed = 0;
         sItemGenCtx.pGame = pArguments->sArg.pGame;
         sItemGenCtx.wItemFormat = pArguments->sArg.pGame->wItemFormat;
@@ -1872,7 +1872,7 @@ void __fastcall ShrinesExplodingShrineFunc(D2ObjectOperateFnArg * pArguments, D2
       sSkillArg.nUnitX = sSkillArg.nX + aOffsetX[iMissileIdx];
       sSkillArg.nUnitY = sSkillArg.nY + aOffsetY[iMissileIdx];
       sSkillArg.pOwner = pArguments->hPlayer;
-      sSkillArg.pMissile = pArguments->sArg.hObject;
+      sSkillArg.hSpawnLocation = pArguments->sArg.hObject;
       sSkillArg.nParticleParam = 1;
       sSkillArg.nMissileTxtNo = MISSILE_EXPLOSIVEPOTION;
       int nSkillLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pArguments->hPlayer, STATS_LEVEL, 0) / 5;
@@ -1921,7 +1921,7 @@ void __fastcall ShrinesPoisonShrineFunc(D2ObjectOperateFnArg * pArguments, D2Shr
       if (pSpawnRoom) {
         D2ItemGenContextStrc sItemGenCtx;
         memset(&sItemGenCtx, 0, sizeof(sItemGenCtx));
-        sItemGenCtx.pUnit = 0;
+        sItemGenCtx.hSpawner = 0;
         sItemGenCtx.pSeed = 0;
         sItemGenCtx.pGame = pArguments->sArg.pGame;
         sItemGenCtx.wItemFormat = pArguments->sArg.pGame->wItemFormat;
@@ -1987,7 +1987,7 @@ void __fastcall ShrinesPoisonShrineFunc(D2ObjectOperateFnArg * pArguments, D2Shr
       sSkillArg.nUnitX = sSkillArg.nX + aOffsetX[iMissileIdx];
       sSkillArg.nUnitY = sSkillArg.nY + aOffsetY[iMissileIdx];
       sSkillArg.pOwner = pArguments->hPlayer;
-      sSkillArg.pMissile = pArguments->sArg.hObject;
+      sSkillArg.hSpawnLocation = pArguments->sArg.hObject;
       sSkillArg.nParticleParam = 1;
       sSkillArg.nMissileTxtNo = MISSILE_CHOKINGGASPOITION;
       int nSkillLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pArguments->hPlayer, STATS_LEVEL, 0) / 5;
@@ -3457,7 +3457,7 @@ BOOL __fastcall OperateFuncActivateHealingWell(D2ObjectOperateFnArg * pOperation
         memset(&sItemGenCtx, 0, sizeof(sItemGenCtx));
         sItemGenCtx.wItemFormat = pGame->wItemFormat;
         sItemGenCtx.nItemClassid = nItemClassId;
-        sItemGenCtx.pUnit = pUnit;
+        sItemGenCtx.hSpawner = pUnit;
         sItemGenCtx.pSeed = 0;
         sItemGenCtx.pGame = pGame;
         sItemGenCtx.dwMode = 3;
@@ -3495,7 +3495,7 @@ BOOL __fastcall OperateFuncActivateHealingWell(D2ObjectOperateFnArg * pOperation
     memset(&sItemGenCtx, 0, sizeof(sItemGenCtx));
     sItemGenCtx.wItemFormat = pGame->wItemFormat;
     sItemGenCtx.nItemClassid = nItemClassId;
-    sItemGenCtx.pUnit = pUnit;
+    sItemGenCtx.hSpawner = pUnit;
     sItemGenCtx.pSeed = 0;
     sItemGenCtx.pGame = pGame;
     sItemGenCtx.dwMode = 3;

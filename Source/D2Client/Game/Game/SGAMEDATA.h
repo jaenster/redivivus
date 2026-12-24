@@ -105,7 +105,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2MonsterRegionStrc {
 #ifndef D2_DEFINED_D2ObjectRngShrines
 #define D2_DEFINED_D2ObjectRngShrines
 struct D2ObjectRngShrines {
-    /* 0x00 */ int32_t nShrinesCount[8];
+    /* 0x00 */ int32_t NumShrineSubTypes[8];
     /* 0x20 */ void * aShrinesRng[8];
 };
 
@@ -179,8 +179,8 @@ struct SGAMEDATA : public TSHashObject<SGAMEDATA, HASHKEY_NONE> {
     /* 0x00EC */ uint32_t dwMonSeed;
     /* 0x00F0 */ struct D2MonsterRegionStrc * pMonsterRegion[1024];
     /* 0x10F0 */ struct D2ObjectControlStrc * pObjectControl;
-    /* 0x10F4 */ struct D2QuestControlStrc * pQuestControl;
-    /* 0x10F8 */ struct D2UnitNodeStrc * pUnitNodes[D2_UNIT_NODE_LISTS]; // the players' lists, then the good and the neutral units' (D2MaxPlayers.h); the offsets after it are those of D2_MAX_PLAYERS 8
+    /* 0x10F4 */ struct D2QuestControlStrc * hsQuestList;
+    /* 0x10F8 */ struct D2UnitNodeStrc * pUnitNodes[TARGET_LISTNO_TOTAL]; // the players' lists, then the good and the neutral units' (D2MaxPlayers.h); the offsets after it are those of D2_MAX_PLAYERS 8
     /* 0x1120 */ struct UNIT * pUnitList[5][128]; // per unit type (player, monster, object, missile, item), 128 GUID hash buckets each; asm: memset/lea per type at +0x1120+type*0x200
     /* 0x1B20 */ struct UNIT * pWarpTileList;
     /* 0x1B24 */ uint32_t fUniqueSpawn[128];

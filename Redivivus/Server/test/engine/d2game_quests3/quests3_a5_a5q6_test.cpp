@@ -89,7 +89,7 @@ TEST_CASE("quests: A5Q6 Baal's death in the chamber drops gold for each player p
     D2QuestDataA5Q6Strc * pBlock = pQuest->pQuestSpecificData.pA5Q6;
     D2BitBufferStrc * pRec = Record(*p);
     ClearQuest(pRec, QUEST_EveOfDestruction);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 3;
     UNIT * pBaal = MonsterBeside(*p, MonsterUnitSkeleton1, 3, 3);
     REQUIRE(pBaal);

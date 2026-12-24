@@ -743,7 +743,7 @@ static int32_t __stdcall sPlrModesCleanupInvalidCorpses(::SGAMEDATA * pGame, ::U
           }
 
           D2Common::Units::ChangeAnimMode(pCorpseItem, ITEM_MODE_INVBODY);
-          D2Common::ITEMS::Items::SetItemDataPage(pCorpseItem, INVPAGE_None);
+          D2Common::ITEMS::Items::SetItemDataPage(pCorpseItem, INV_NO_PAGE);
           D2Common::ITEMS::Items::EditItemDataD2ItemCmd(pCorpseItem, ITEMCMD_BODYLOC_PUT_ITEM, 1);
           if (pCorpseItem) {
             pCorpseItem->eUnitFlags &= ~UNITFLAG_ISRESURRECT;
@@ -1978,7 +1978,7 @@ void __fastcall PlrModesProcessPlayerMode(::SGAMEDATA * pGame, ::UNIT * pUnit, i
 
 // 1.14d mac: 001fe6d0
 void __fastcall DefaultCallback(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2TimerTypeDWORD eTimerType, int32_t nEventKey, int32_t nEventData) {
-    if (eTimerType <= UNITEVENTCALLBACK_REMOVESKILLCOOLDOWN && GAME::Event::Dispatch::Player::pTimerMethods.fpFunctionExByType[eTimerType]) {
+    if (eTimerType <= EVENT_CALLBACK && GAME::Event::Dispatch::Player::pTimerMethods.fpFunctionExByType[eTimerType]) {
       (*GAME::Event::Dispatch::Player::pTimerMethods.fpFunctionExByType[eTimerType])(pGame, pUnit, nEventKey, nEventData);
     }
 }

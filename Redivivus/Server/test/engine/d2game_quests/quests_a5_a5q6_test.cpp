@@ -63,7 +63,7 @@ TEST_CASE("quests: A5Q6 filters, the rejoin restore and the descent flag") {
     D2QuestDataA5Q6Strc * pBlock = pQuest->pQuestSpecificData.pA5Q6;
     D2QuestDataA5Q5Strc * pRite = Quest(pGame, QUESTINT_RiteOfPassage)->pQuestSpecificData.pA5Q5;
     D2BitBufferStrc * pRecord = Record(*p);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
 
     // ActiveFilter, the statues: the Ancients beaten (spawned, none alive), state 1, Anya not yet changed.
     pRite->bAncientsSpawned = 1;
@@ -184,11 +184,11 @@ TEST_CASE("quests: A5Q6 filters, the rejoin restore and the descent flag") {
     CHECK(pBlock->bAcceptedQuest == 1);
     CHECK(pQuest->nStateFlagPrev == 3);
     CHECK(A5Q6::IsBaalAlive(pGame) == 0);
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     pQuest->nStateFlagPrev = 1;
     A5Q6::SetFlagToOpenedStairs(pGame);
     CHECK(pQuest->nStateFlagPrev == 1);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
 
     // SendQuestBitsIfNeeded: the 0x5D of quest 0x24 unless done earlier without fresh news.
     p->Drain();
@@ -242,7 +242,7 @@ TEST_CASE("quests: A5Q6 gossip rows, the town lines and the level changes") {
     REQUIRE(tQual.Get() != nullptr);
     REQUIRE(tAnya.Get() != nullptr);
     REQUIRE(tStatue.Get() != nullptr);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
 
     // The statue: row 3 once the Ancients are beaten, at state 1 before Anya changes or state 2 after.
     // The A5Q6 gossip table has no statue rows (InitData: 0x1ff/0x208/0x201/0x203/0x200), so the row is
@@ -391,7 +391,7 @@ TEST_CASE("quests: A5Q6 Baal's death locks out the absent and credits the party"
     ScopedNpc tVictim(*pA, kQualKehk);
     REQUIRE(tVictim.Get() != nullptr);
     PortalFlagReset tFlag(D2Common::Units::UnitGetRoom(tVictim.Get()));
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
 
     // A's record already Completed, B just completed (party credit spreads from B), the far player not.
     // The kill: event 0x13 (0x89), the room stored, journal 4, nobody in the chamber, so no gold; every
@@ -430,12 +430,12 @@ TEST_CASE("quests: A5Q6 Baal's death locks out the absent and credits the party"
     CHECK(bFx);
 
     // Closed quest: only the event and the missile; the state stays.
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     pQuest->nStateFlag = 3;
     D2QuestArgStrc tKill2 = MakeArg(pGame, 8, pA->pUnit, tVictim.Get());
     A5Q6::CompleteQuestCallback(pQuest, &tKill2);
     CHECK(pQuest->nStateFlag == 3);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     // No killer: journal 4 and state 5 but no player passes.
     pQuest->nStateFlagPrev = 3;
     ClearQuest(Record(tFar), QUEST_EveOfDestruction);

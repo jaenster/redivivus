@@ -33,7 +33,7 @@ static_assert(sizeof(void*) != 4 || sizeof(::D2DrlgOutdoorRoomStrc) == 0x70, "D2
 
 namespace D2Common::Drlg {
 
-// Initializes the DRLG collision/tile grids for a room during level generation. Allocates three D2DrlgGridStrc grids (tile-type, wall, floor) sized to the room's world dimensions from the room's memory pool, seeds the floor grid's border cells, and runs Act-1 outdoor room grid setup for ACT_I. Decodes the room's waypoint and shrine sub-counts from eRoomExFlags and lays out their sub-tiles via SubTypeWpShrine using the level's SubWaypoint/SubShrine ids. Applies a level-type-specific grid flag (special areas) to empty floor cells, then finalizes the wall and floor grids. __fastcall, no return value.
+// Initializes the DRLG collision/tile grids for a room during level generation. Allocates three D2DrlgGridStrc grids (tile-type, wall, floor) sized to the room's world dimensions from the room's memory pool, seeds the floor grid's border cells, and runs Act-1 outdoor room grid setup for ACT_I. Decodes the room's waypoint and shrine sub-counts from dwFlags and lays out their sub-tiles via SubTypeWpShrine using the level's SubWaypoint/SubShrine ids. Applies a level-type-specific grid flag (special areas) to empty floor cells, then finalizes the wall and floor grids. __fastcall, no return value.
 // 1.14d mac: 0015bd24
 void __fastcall AllocAndInitRoomGrids(DRLG_ROOM * pRoomEx) {
     DRLG_LEVEL* pLevel = pRoomEx->ptDrlgLevel;
@@ -44,8 +44,8 @@ void __fastcall AllocAndInitRoomGrids(DRLG_ROOM * pRoomEx) {
     D2LevelDefsTxt* pLevelDef = DATATBLS::LvlTbls::LevelDefsGetLine(eLevel);
     int nWidth = pRoomEx->sCoords.nSizeTileX + 1;
     int nHeight = pRoomEx->sCoords.nSizeTileY + 1;
-    uint32_t nWaypointBits = (uint32_t)pRoomEx->eRoomExFlags >> 0x10 & 3;
-    uint32_t nShrineBits = (uint32_t)pRoomEx->eRoomExFlags >> 0xc & 0xf;
+    uint32_t nWaypointBits = (uint32_t)pRoomEx->dwFlags >> 0x10 & 3;
+    uint32_t nShrineBits = (uint32_t)pRoomEx->dwFlags >> 0xc & 0xf;
     uint32_t nGridFlag = 0;
     DrlgGrid::InitGridCells(pMemory, &pOutdoorRoom->pOrientationGrid, nWidth, nHeight);
     DrlgGrid::InitGridCells(pMemory, &pOutdoorRoom->pWallGrid, nWidth, nHeight);

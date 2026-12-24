@@ -1113,7 +1113,7 @@ void __stdcall RefreshInventory(UNIT * pUnit, BOOL bHasInventory) {
     pUnit->eUnitFlagsEx |= UNITFLAGEX_UPDATEINV;
 }
 
-// Returns the eInventoryPage for a given unit and page index. For players, maps nInvPage (1-4) to trade/transmog/bank pages, or performs a class-specific lookup. For monsters, always returns INVPAGE_Monster. For objects, recognises Guild Vault (0x152) and Trophy Case (0x153). Returns INVPAGE_None on mismatch or null input (halts on null). RETURN WIDTH: every exit writes the whole of EAX (MOV EAX,imm32 / LEA EAX,[EAX*4+8] / MOV EAX,[ECX*8+0x744548]) and InitializeiInventoryPages takes it with MOV ESI,EAX - no MOVZX anywhere.
+// Returns the eInventoryPage for a given unit and page index. For players, maps nInvPage (1-4) to trade/transmog/bank pages, or performs a class-specific lookup. For monsters, always returns INVPAGE_Monster. For objects, recognises Guild Vault (0x152) and Trophy Case (0x153). Returns INV_NO_PAGE on mismatch or null input (halts on null). RETURN WIDTH: every exit writes the whole of EAX (MOV EAX,imm32 / LEA EAX,[EAX*4+8] / MOV EAX,[ECX*8+0x744548]) and InitializeiInventoryPages takes it with MOV ESI,EAX - no MOVZX anywhere.
 // 1.14d mac: 001901f8
 int32_t __stdcall GetInventoryRecordId(UNIT * pUnit, uint8_t nInvPage, BOOL bLoD) {
     // Static local variables (originally global data)
@@ -3838,7 +3838,7 @@ BOOL __stdcall InitAnimMode(UNIT * pUnit) {
 
         pUnit->hAnimSequence = 0;
         UpdateAnimSpeed(pUnit, ".\\UNITS\\Units.cpp", 0x96a);
-        pUnit->nFrameCount = pUnit->pAnimData->nFrames << 8;
+        pUnit->nFrameCount = pUnit->pAnimData->dwFrames << 8;
         return 1;
       case UNIT_MONSTER:
         if (UnitGetType(pUnit) == UNIT_PLAYER && DATATBLS::ItemStats::UnitsIsShapeshifted(pUnit)) {
@@ -3857,7 +3857,7 @@ BOOL __stdcall InitAnimMode(UNIT * pUnit) {
 
         UpdateAnimSpeed(pUnit, ".\\UNITS\\Units.cpp", 0x980);
         pUnit->hAnimSequence = 0;
-        pUnit->nFrameCount = pUnit->pAnimData->nFrames << 8;
+        pUnit->nFrameCount = pUnit->pAnimData->dwFrames << 8;
         return 1;
       case UNIT_OBJECT: {
         int nNewMode = nAnimMode;

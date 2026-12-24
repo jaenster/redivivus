@@ -27,7 +27,7 @@ D2QuestDataStrc * FreshTower(TestPlayer & tPlayer) {
     D2QuestDataA1Q5Strc * pBlock = pQuest->pQuestSpecificData.pA1Q5;
     memset(pBlock, 0, sizeof(*pBlock));
     Q::SetPlayerCountToZero(&pBlock->sQuestGUID);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->bIsActive = 1;
     pQuest->nStateFlag = 0;
     pQuest->nStateFlagPrev = 0;
@@ -56,7 +56,7 @@ TEST_CASE("quests: A1Q5 reading the tower tome starts the quest") {
     REQUIRE(tTome.Get() != nullptr);
     // InitFuncTowerTome (on spawn): a live quest leaves the tome neutral; a closed one: mode 3.
     CHECK(tTome.Get()->eAnimMode.eObjectMode == OBJECT_MODE_NEUTRAL);
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     D2ObjectInitFnArg tInit = InitArg(tPlayer.pGame, tTome.Get());
     A1Q5::InitFuncTowerTome(&tInit);
     CHECK(tTome.Get()->eAnimMode.eObjectMode == OBJECT_MODE_SPECIAL0);
@@ -64,7 +64,7 @@ TEST_CASE("quests: A1Q5 reading the tower tome starts the quest") {
     D2Common::Units::ChangeAnimMode(tTome.Get(), OBJECT_MODE_NEUTRAL);
     A1Q5::Unknown1(pQuest, &tInit);
     CHECK(tTome.Get()->eAnimMode.eObjectMode == OBJECT_MODE_SPECIAL0);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     D2Common::Units::ChangeAnimMode(tTome.Get(), OBJECT_MODE_NEUTRAL);
     A1Q5::Unknown1(pQuest, &tInit);
     CHECK(tTome.Get()->eAnimMode.eObjectMode == OBJECT_MODE_NEUTRAL);
@@ -104,7 +104,7 @@ TEST_CASE("quests: A1Q5 reading the tower tome starts the quest") {
     A1Q5::ScrollMessageCallback(pQuest, &t7f);
     CHECK(pQuest->nStateFlag == 2);
     // A closed quest ignores the tome text.
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     pQuest->nStateFlag = 0;
     A1Q5::ScrollMessageCallback(pQuest, &t7f);
     CHECK(pQuest->nStateFlag == 0);
@@ -120,7 +120,7 @@ TEST_CASE("quests: A1Q5 town talk after the Countess closes the quest and moves 
     D2BitBufferStrc * pRecord = Record(tPlayer);
     const int32_t nGuid = (int32_t)UnitGetId(tPlayer.pUnit);
     D2QuestDataStrc * pTools = Quest(tPlayer.pGame, QUESTINT_ToolsOfTheTrade);
-    pTools->bIsNotIntroduction = 1;
+    pTools->bInThisGame = 1;
     pTools->nStateFlag = 0;
 
     // Charsi's message 0x90 with JustCompleted and the quest completed: state 5, the sequence runs
@@ -209,11 +209,11 @@ TEST_CASE("quests: A1Q5 gossip follows the lists, the record and the state") {
     CHECK(Gossip(A1Q5::NpcActivateCallback, pQuest, tPlayer, tAkara.Get()).empty());
     // A closed quest: silent.
     Unset(pRecord, QUEST_ForgottenTower, QUESTSTATE_Completed);
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     CHECK(Gossip(A1Q5::NpcActivateCallback, pQuest, tPlayer, tAkara.Get()).empty());
 
     // ActiveFilter: a player in the reward list sees "!" over every npc but Warriv and Gheed.
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     CHECK(A1Q5::ActiveFilter(pQuest, kAkara, tPlayer.pUnit, pRecord, nullptr));
     CHECK_FALSE(A1Q5::ActiveFilter(pQuest, kWarriv, tPlayer.pUnit, pRecord, nullptr));
     CHECK_FALSE(A1Q5::ActiveFilter(pQuest, kGheed, tPlayer.pUnit, pRecord, nullptr));
@@ -227,7 +227,7 @@ TEST_CASE("quests: A1Q5 gossip follows the lists, the record and the state") {
     pQuest->nStateFlag = 3;
     CHECK(A1Q5::SequenceFilter(pQuest));
     pQuest->nStateFlag = 5;
-    pTools->bIsNotIntroduction = 1;
+    pTools->bInThisGame = 1;
     pTools->nStateFlag = 0;
     CHECK(A1Q5::SequenceFilter(pQuest));
     CHECK(pTools->nStateFlag == 1);
@@ -332,7 +332,7 @@ TEST_CASE("quests: A1Q5 the Countess kill credits the players in the cellar") {
     // the quest stays active), the game's JustCompleted, the
     // notification timer, and the chest spawner: an actor (monstats 326) and a Towerchestspawner
     // missile, so no retry event.
-    D2QuestTimerStrc * pTimerBefore = tPlayer.pGame->pQuestControl->pTimer;
+    D2QuestTimerStrc * pTimerBefore = tPlayer.pGame->hsQuestList->pTimer;
     D2QuestArgStrc tKill = MakeArg(tPlayer.pGame, 8, tPlayer.pUnit, tCountess.Get());
     A1Q5::MonsterKilledCallback(pQuest, &tKill);
     POINT tAt;
@@ -352,8 +352,8 @@ TEST_CASE("quests: A1Q5 the Countess kill credits the players in the cellar") {
     CHECK(pBlock->nPlayersForRewardCount == 1);
     CHECK(pBlock->aPlayersForRewardGUIDs[0] == nGuid);
     CHECK(GameFlag(tPlayer.pGame, QUEST_ForgottenTower, QUESTSTATE_JustCompleted));
-    REQUIRE(tPlayer.pGame->pQuestControl->pTimer != pTimerBefore);
-    CHECK(tPlayer.pGame->pQuestControl->pTimer->pfUpdate == A1Q5::TimerNotifyCompletion);
+    REQUIRE(tPlayer.pGame->hsQuestList->pTimer != pTimerBefore);
+    CHECK(tPlayer.pGame->hsQuestList->pTimer->pfUpdate == A1Q5::TimerNotifyCompletion);
     CHECK(pBlock->bDeathEffectPlayed);
     CHECK(tSpawns.AddedOfClass(UNIT_MONSTER, 326) == 1);
     CHECK(tSpawns.Added(UNIT_MISSILE).size() >= 1);
@@ -405,7 +405,7 @@ TEST_CASE("quests: A1Q5 the Countess kill locks out players elsewhere") {
     CHECK(bLocked);
     CHECK_FALSE(pBlock->bDeathEffectPlayed);
     // A closed quest only records the death position.
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     pQuest->nStateFlag = 3;
     A1Q5::MonsterKilledCallback(pQuest, &tKill);
     CHECK(pQuest->nStateFlag == 3);

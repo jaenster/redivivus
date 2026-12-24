@@ -1892,7 +1892,7 @@ BOOL __stdcall SerializeCelFileToMemory(DC6 * pDCCSrc, uint32_t * ppDCCDest, siz
     uint32_t nFrameCount = pDCCSrc->nFrames * pDCCSrc->nDirections;
     size_t nTotalSize = nFrameCount * sizeof(DC6Block*) + sizeof(DC6);
     for (uint32_t iFrame = 0; iFrame < nFrameCount; iFrame++) {
-      nTotalSize += 0x23 + pDCCSrc->pBlocks[iFrame]->nLength + pDCCSrc->pBlocks[iFrame]->nAllocSize;
+      nTotalSize += 0x23 + pDCCSrc->pBlocks[iFrame]->dwControlSize + pDCCSrc->pBlocks[iFrame]->nAllocSize;
     }
 
     DC6* pDst = (DC6*)D2_ALLOC_AT(nTotalSize, ".\\SRC\\CelCmp.cpp", 0x345);
@@ -1903,7 +1903,7 @@ BOOL __stdcall SerializeCelFileToMemory(DC6 * pDCCSrc, uint32_t * ppDCCDest, siz
     void* pColorShiftFreeSrc = nullptr;
     for (uint32_t iFrame = 0; iFrame < nFrameCount; iFrame++) {
       DC6Block* pDstBlock = (DC6Block*)pDstCursor;
-      size_t nBlockSize = pDCCSrc->pBlocks[iFrame]->nLength + 0x23;
+      size_t nBlockSize = pDCCSrc->pBlocks[iFrame]->dwControlSize + 0x23;
       pDst->pBlocks[iFrame] = (DC6Block*)(pDstCursor - (uint8_t*)pDst);
       memcpy(pDstCursor, pDCCSrc->pBlocks[iFrame], nBlockSize);
       pDstCursor += nBlockSize;
@@ -1981,7 +1981,7 @@ static DC6 * CELCMP_WidenDC6(DC6 * pFile) {
       int32_t nLength = *(const int32_t*)(pSrc + DC6_FILE_BLOCK_NLENGTH);
       memcpy(pBlock, pSrc, offsetof(DC6Block, nNextBlock));
       pBlock->nNextBlock = 0;
-      pBlock->nLength = nLength;
+      pBlock->dwControlSize = nLength;
       memcpy(pBlock->data, pSrc + DC6_FILE_BLOCK_DATA, (size_t)nLength + DC6_FILE_BLOCK_TERMINATOR);
       pNative->pBlocks[i] = pBlock;
       pCursor += sizeof(DC6Block) + (size_t)nLength + DC6_FILE_BLOCK_TERMINATOR;

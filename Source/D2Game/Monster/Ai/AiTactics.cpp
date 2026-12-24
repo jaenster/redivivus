@@ -270,7 +270,7 @@ using ::D2Common::Units::GetAnimModeInline;
       return nullptr;
     }
 
-    if (!MonStatsFlagBit(!pUnit ? -1 : UnitGetClass(pUnit), interact)) {
+    if (!MonStatsFlagBit(!pUnit ? -1 : UnitGetClass(pUnit), MONFLAG_INTERACT)) {
       pSearchData->nBestDistance = nDistance;
       pSearchData->pBestUnit = pPlayerCandidate;
       return pPlayerCandidate;
@@ -295,7 +295,7 @@ using ::D2Common::Units::GetAnimModeInline;
 
     sAiParams.pBestUnit = 0;
     sAiParams.nBestDistance = 0x7fffffff;
-    ForEach(pGame, pUnit, &sAiParams, (fpMonsterAiForEach)TargetCallbackFindNearbyPlayer, 2);
+    ForEach(pGame, pUnit, &sAiParams, (fpMonsterAiForEach)TargetCallbackFindNearbyPlayer, AIFIND_SPECIAL_CONTROL);
     if (!sAiParams.pBestUnit) {
       return pUnit;
     }
@@ -468,7 +468,7 @@ void __fastcall SendNpcMessageOrHoverText(::SGAMEDATA * pGame, ::UNIT * pNpc, ::
 
         sNpcInfoPacket.nUnitGUID = nUnitGUIDValue;
         sNpcInfoPacket.eUnitType = 1;
-        sNpcInfoPacket.nMessageCount = 1;
+        sNpcInfoPacket.bCount = 1;
         sNpcInfoPacket.aMessages[0].bShow = '\x03';
         sNpcInfoPacket.aMessages[0].nMessage = (short int)nMessageId;
         GAME::SCmd::SendNpcInfo(pClient, &sNpcInfoPacket);
@@ -790,7 +790,7 @@ int32_t __fastcall StartMonsterMove(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT 
     if (nResult) {
       return nResult;
     }
-    if (nFlags & 4) {
+    if (nFlags & AIMOVE_EVENTDELETE) {
       GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0);
     }
     if (nFlags & 1 && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.ptMonsterInfo) {

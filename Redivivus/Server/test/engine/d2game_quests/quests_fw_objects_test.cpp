@@ -86,7 +86,7 @@ TEST_CASE("quests: framework DispatchObjectEvent routes each object class to its
     ::SGAMEDATA * pGame = d2game_units::GetWorld()->pGame;
     d2game_units::UnitScope tUnits;
     QuestScope tScope(pGame);
-    const D2SeedStrc tSeedWas = pGame->pQuestControl->sSeed;
+    const D2SeedStrc tSeedWas = pGame->hsQuestList->sSeed;
     const uint32_t nFrame = pGame->dwGameFrame;
 
     // 0x1a, the Tree of Inifuss (A1Q4 CreateTownPortalFromScroolTree): nothing before the quest is
@@ -96,13 +96,13 @@ TEST_CASE("quests: framework DispatchObjectEvent routes each object class to its
     D2QuestDataA1Q4Strc * pA1Q4 = pCain->pQuestSpecificData.pA1Q4;
     UNIT * pTree = WorldObject(0x1a, 4, 4);
     REQUIRE(pTree != nullptr);
-    pCain->bIsNotIntroduction = 0;
+    pCain->bInThisGame = 0;
     pA1Q4->sSub.nCairnAnimState = 0;
     const uint32_t nTreeMode = Mode(pTree);
     Q::DispatchObjectEvent(pGame, pTree);
     CHECK(pA1Q4->sSub.nCairnAnimState == 0);
     CHECK(Mode(pTree) == nTreeMode);
-    pCain->bIsNotIntroduction = 1;
+    pCain->bInThisGame = 1;
     pA1Q4->sSub.bQuestObjectsActivated = 0;
     const std::set<std::pair<int, uint32_t>> aBefore = d2game_units::AllUnits();
     Q::DispatchObjectEvent(pGame, pTree);
@@ -267,7 +267,7 @@ TEST_CASE("quests: framework DispatchObjectEvent routes each object class to its
     }
     UNIT * pAnyaMark = WorldObject(0x1cc, 16, 12);
     if (pAnyaMark) {
-        Quest(pGame, QUESTINT_PrisonOfIce)->bIsNotIntroduction = 1;
+        Quest(pGame, QUESTINT_PrisonOfIce)->bInThisGame = 1;
         pA5Q3->bFrozenAnyaSpawning = 0;
         const std::set<std::pair<int, uint32_t>> aBeforeAnya = d2game_units::AllUnits();
         Q::DispatchObjectEvent(pGame, pAnyaMark);
@@ -309,7 +309,7 @@ TEST_CASE("quests: framework DispatchObjectEvent routes each object class to its
         Q::DispatchObjectEvent(pGame, pOther);
         CHECK(Mode(pOther) == nWas);
     }
-    pGame->pQuestControl->sSeed = tSeedWas;
+    pGame->hsQuestList->sSeed = tSeedWas;
 }
 
 TEST_CASE("quests: framework the object inits set their objects from the quest, or to mode 2 without it") {
@@ -341,14 +341,14 @@ TEST_CASE("quests: framework the object inits set their objects from the quest, 
     // GUID, the Malus mode (2 before the introduction).
     D2QuestDataStrc * pTools = Quest(pGame, QUESTINT_ToolsOfTheTrade);
     D2QuestDataA1Q3Strc * pA1Q3 = pTools->pQuestSpecificData.pA1Q3;
-    pTools->bIsNotIntroduction = 1;
+    pTools->bInThisGame = 1;
     pA1Q3->nMalusMode = 1;
     pA1Q3->bMalusTaken = 0;
     Q::InitFuncMalus(&tArg);
     CHECK(pA1Q3->bMalusTaken == 1);
     CHECK(pA1Q3->nMalusGUID == (int)pObject->dwId);
     CHECK(Mode(pObject) == OBJECT_MODE_OPERATING);
-    pTools->bIsNotIntroduction = 0;
+    pTools->bInThisGame = 0;
     Q::InitFuncMalus(&tArg);
     CHECK(pA1Q3->nMalusMode == 2);
     CHECK(Mode(pObject) == OBJECT_MODE_OPENED);
@@ -356,7 +356,7 @@ TEST_CASE("quests: framework the object inits set their objects from the quest, 
     // the update mode.
     D2QuestDataStrc * pSun = Quest(pGame, QUESTINT_TheTaintedSun);
     D2QuestDataA2Q3Strc * pA2Q3 = pSun->pQuestSpecificData.pA2Q3;
-    pSun->bIsNotIntroduction = 0;
+    pSun->bInThisGame = 0;
     pA2Q3->nViperAmuletUpdateFlag = 3;
     pA2Q3->bViperAmuletInitialized = 0;
     Q::InitFuncTaintedSunAltar(&tArg);
@@ -366,10 +366,10 @@ TEST_CASE("quests: framework the object inits set their objects from the quest, 
     // InitFuncLamEsenTome @00544e30 -> A3Q1 InitObjectMode: mode 2 before the introduction, else the
     // tome mode.
     D2QuestDataStrc * pTome = Quest(pGame, QUESTINT_LamEsensTome);
-    pTome->bIsNotIntroduction = 0;
+    pTome->bInThisGame = 0;
     Q::InitFuncLamEsenTome(&tArg);
     CHECK(Mode(pObject) == OBJECT_MODE_OPENED);
-    pTome->bIsNotIntroduction = 1;
+    pTome->bInThisGame = 1;
     pTome->pQuestSpecificData.pA3Q1->nTomeObjectMode = 1;
     Q::InitFuncLamEsenTome(&tArg);
     CHECK(Mode(pObject) == OBJECT_MODE_OPERATING);
@@ -413,7 +413,7 @@ TEST_CASE("quests: framework the object inits set their objects from the quest, 
     pA2Q4->bShouldSpawnJerhyn = 0;
     pA2Q4->bJerhynAiActive = 0;
     D2QuestDataStrc * pTombs = Quest(pGame, QUESTINT_TheSevenTombs);
-    pTombs->bIsNotIntroduction = 1;
+    pTombs->bInThisGame = 1;
     pTombs->nStateFlag = 1;
     REQUIRE(!GameFlag(pGame, QUEST_SpokeToJerhyn, (eD2QuestState)0xd));
     REQUIRE(!GameFlag(pGame, QUEST_TheArcaneSanctuary, (eD2QuestState)0xd));
@@ -549,7 +549,7 @@ TEST_CASE("quests: framework preset loads, monster creation hooks, council hooks
     // unit's GUID counted once.
     D2QuestDataStrc * pTemple = Quest(pGame, QUESTINT_TheBlackenedTemple);
     D2QuestDataA3Q5Strc * pA3Q5 = pTemple->pQuestSpecificData.pA3Q5;
-    pTemple->bIsNotIntroduction = 1;
+    pTemple->bInThisGame = 1;
     pA3Q5->nCouncilKillCount = 0;
     pA3Q5->bCouncilTrackingActive = 0;
     Q::OnUniqueMonsterSpawned(pGame, pMonster);
@@ -566,7 +566,7 @@ TEST_CASE("quests: framework preset loads, monster creation hooks, council hooks
     pA3Q4->bCanDropBird = 1;
     pA3Q4->bBirdDropEnabled = 1;
     pA3Q4->bBossKillTracking = 1;
-    pBird->bIsNotIntroduction = 1;
+    pBird->bInThisGame = 1;
     Q::CheckGoldenBirdDrop(pGame, pMonster);
     CHECK(pA3Q4->bCanDropBird == 1);
     Q::AttachToUnitByQuestId(pGame, pMonster, QUESTINT_TheGoldenBird);

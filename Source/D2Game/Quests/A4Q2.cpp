@@ -49,7 +49,7 @@ namespace D2Game::Quests::QUESTS::A4Q2 {
 // 1.14d mac: 00235fb3
 void __fastcall NotifyIzualKilledToPlayers(::SGAMEDATA * pGame) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheFallenAngel);
-    if (!(pQuestData && pQuestData->bIsNotIntroduction != '\0' && pQuestData->nStateFlagPrev < 2)) {
+    if (!(pQuestData && pQuestData->bInThisGame != '\0' && pQuestData->nStateFlagPrev < 2)) {
       return;
     }
 
@@ -124,7 +124,7 @@ bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassI
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a4q2.cpp
 // 1.14d mac: 00237153
 bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
-    if (!pQuestData->nStateFlag && pQuestData->bIsNotIntroduction == '\x01') {
+    if (!pQuestData->nStateFlag && pQuestData->bInThisGame == '\x01') {
       SetStateFlag(pQuestData, 1, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a4q2.cpp", 0x91);
     }
 
@@ -312,7 +312,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
     if (nStateFlag >= 4 && !bJustCompleted) {
       return;
     }
-    if (pQuestData->bIsNotIntroduction == '\0') {
+    if (pQuestData->bInThisGame == '\0') {
       return;
     }
     if (!nStateFlag) {
@@ -603,7 +603,7 @@ void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
 
       UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)PlayerUpdateTerrorsEndState);
     }
-    if (!(nDialogIndex == 0x6c && pQuestData->bIsNotIntroduction != '\0')) {
+    if (!(nDialogIndex == 0x6c && pQuestData->bInThisGame != '\0')) {
       return;
     }
     if (pQuestData->nStateFlag < 3) {
@@ -879,7 +879,7 @@ void __fastcall KillHandlerCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
             pQuestData->pQuestSpecificData.pA4Q2->nDiabloKillTick = GetTickCount();
             AddQuestTimer(pQuestData, QuitGameAfterDia, 1);
           }
-          if (pQuestData->bIsNotIntroduction == '\0') {
+          if (pQuestData->bInThisGame == '\0') {
             return;
           }
 
@@ -889,7 +889,7 @@ void __fastcall KillHandlerCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
             bKillerNotCompleted = true;
           }
         }
-        if (pQuestData->bIsNotIntroduction != '\0') {
+        if (pQuestData->bInThisGame != '\0') {
           pQuestSpecificData->nPlayerCompletionCount = 0;
           SetStateAndBroadcast(pQuestData, 0xd, nullptr, (::fpExecuteOnUnitFunction)PlayerNotifyCompleted, 1);
           UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestArgs->pGame, 0, pQuestArgs->pTarget, (::fpExecuteOnUnitFunction)PlayerCheckNearDiablo);

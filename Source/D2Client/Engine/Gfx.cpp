@@ -377,7 +377,7 @@ static void __stdcall sLoadAndHashCofArchive(char * szPath, D2CofCacheStrc * pCa
       if (pEntry->dwFlags) {
         pEntry->dwFlags = 0;
       }
-      if ((uint8_t)pEntry->nNumDirections > 0x40) {
+      if ((uint8_t)pEntry->bNumDirections > 0x40) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x126);
         exit(-1);
       }
@@ -433,7 +433,7 @@ static void __stdcall sLoadAndHashCofArchive(char * szPath, D2CofCacheStrc * pCa
       pEntry->nFileSize = nFileSize;
       memcpy(pEntry->szName, pDisk + nOff + 0xc, sizeof(pEntry->szName));
       memcpy(&pEntry->nNumLayers, pDisk + nOff + nDiskHeader, nFileSize);
-      if ((uint8_t)pEntry->nNumDirections > 0x40) {
+      if ((uint8_t)pEntry->bNumDirections > 0x40) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x126);
         exit(-1);
       }

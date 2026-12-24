@@ -88,7 +88,7 @@ void __fastcall RemoveEventsByQueueAndOwner(::SGAMEDATA * pGame, ::UNIT * pUnit,
     while (pEvent) {
       D2SUnitEventStrc* pNextEvent = pEvent->pNext;
       if (pEvent->nQueueNo == nQueueNo && pEvent->nOwnerKey == nOwnerKey) {
-        if (pEvent->nFlags & 1) {
+        if (pEvent->nFlags & EVENTFLAG_PROCESSING) {
           pEvent->nFlags |= 2;
         } else {
           if (pEvent->pPrev) {
@@ -139,7 +139,7 @@ int32_t __fastcall DispatchEventsByType(::SGAMEDATA * pGame, uint32_t eEventType
     while (pMemoryToFree = pNextEvent) {
       pNextEvent = pMemoryToFree->pNext;
       if (pMemoryToFree->nUnitEvent == eEventType) {
-        pMemoryToFree->nFlags |= 1;
+        pMemoryToFree->nFlags |= EVENTFLAG_PROCESSING;
         nCallbackResult = pMemoryToFree->fpItemEventFunc(pGame, eEventType, pUnit, pOtherUnit, pDamage, pMemoryToFree->eSkill, pMemoryToFree->nSkillLevel);
         pMemoryToFree->nFlags &= 0xfffe;
         pNextEvent = pMemoryToFree->pNext;

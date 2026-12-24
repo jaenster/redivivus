@@ -284,7 +284,7 @@ void __stdcall UnpackSkillTab(int32_t nPackedValue, uint32_t * pnPlayerClass, ui
       const int nClassTab = nPackedValue & 0x1f;
       const int nClass = nClassTab / 3;
       *pnPlayerClass = nClass;
-      *pnSkillTab = nClassTab - nClass * 3;
+      *pnSkillTab = nClassTab - nClass * NUM_SKILLTABS;
       *pnSkillLevels = nPackedValue >> 5 & 0x1f;
       return;
     }
@@ -294,7 +294,7 @@ void __stdcall UnpackSkillTab(int32_t nPackedValue, uint32_t * pnPlayerClass, ui
 }
 
 int32_t __stdcall GetQualityField3(int32_t nPlayerClass, int32_t nSkillTab, int32_t nSkillLevels) {
-    return nSkillLevels * 0x20 + nPlayerClass * 3 + nSkillTab;
+    return nSkillLevels * 0x20 + nPlayerClass * NUM_SKILLTABS + nSkillTab;
 }
 
 // Returns an existing stat list on pUnit (or pUnitUnknown if non-null) matching nState+nFlags, creating and attaching one if absent. Allocates via AllocStatList using the unit's memory pool and GUID, sets the state, then halts unrecoverably if allocation fails.
@@ -2323,7 +2323,7 @@ void __stdcall ApplyPropertyToUnitStatsExpansion(uint32_t nType, UNIT * pUnit, U
 }; D2_STATIC_GUARD(PROPERTIESFUNCTIONS, "D2Common::ITEMS::ItemMods::ApplyPropertyToUnitStatsExpansion::PROPERTIESFUNCTIONS");
 
     int nFuncCode;
-    D2PropertiesTxt* pPropTxt = pSetsTxtF && (nFuncCode = pSetsTxtF->fcode) >= 0 && nFuncCode < Items::sgptDataTable->nTxtPropertiesSize ? Items::sgptDataTable->pTxtProperties + nFuncCode : nullptr;
+    D2PropertiesTxt* pPropTxt = pSetsTxtF && (nFuncCode = pSetsTxtF->nModOffset) >= 0 && nFuncCode < Items::sgptDataTable->nTxtPropertiesSize ? Items::sgptDataTable->pTxtProperties + nFuncCode : nullptr;
     if (!pPropTxt) {
       return;
     }
@@ -3343,7 +3343,7 @@ static void __stdcall sApplyPropertyToUnitStats(uint32_t nType, UNIT * pUnit2, U
     }
 
     int nPropFuncCode;
-    nPropFuncCode = pSetsTxtF->fcode;
+    nPropFuncCode = pSetsTxtF->nModOffset;
     if (!(nPropFuncCode != -1 && nPropFuncCode >= 0 && nPropFuncCode < Items::sgptDataTable->nTxtPropertiesSize && sgtItemModCall[nPropFuncCode].pfnFunction)) {
       return;
     }
@@ -3425,7 +3425,7 @@ void __stdcall ApplyRuneAndGemStats(uint32_t nType, UNIT * pUnit2, UNIT * pUnit,
 
     for (int nProp = 0; nProp < nPropCount; ++nProp) {
       D2SetsTxtFStrc* pPropEntry = (D2SetsTxtFStrc*)sGetPropertyFromAffix(nType, pMagicAffixLine, nProp, nGemModType);
-      if (!pPropEntry || pPropEntry->fcode < 0) {
+      if (!pPropEntry || pPropEntry->nModOffset < 0) {
         break;
       }
 
@@ -3449,7 +3449,7 @@ int __stdcall RollRunewordMostlikely(UNIT * pUnit, UNIT * pUnit2, uint32_t dwUnu
     int32_t nPropIdx = 0;
     D2SetsTxtFStrc* pPropEntry = pRuneTable->sEntry;
     do {
-      if (pPropEntry->fcode < 0) {
+      if (pPropEntry->nModOffset < 0) {
         return 1;
       }
 
@@ -3494,7 +3494,7 @@ void __fastcall ApplySetBonuses(UNIT * pUnit, UNIT * pUnit2, int32_t nApplyFlags
     if (nFileIndex > 0) {
       D2SetsTxtFStrc* pPartialEntry = (D2SetsTxtFStrc*)pSetsLine->aPartialBonus;
       do {
-        if (pPartialEntry->fcode >= 0) {
+        if (pPartialEntry->nModOffset >= 0) {
           sApplyPropertyToUnitStats(4, pUnit, pUnit2, nullptr, nEquipMask, 0, 0, pPartialEntry, nApplyFlags, 0, nullptr);
         }
 
@@ -3509,7 +3509,7 @@ void __fastcall ApplySetBonuses(UNIT * pUnit, UNIT * pUnit2, int32_t nApplyFlags
     nEquipMask = 0;
     D2SetsTxtFStrc* pSetPropEntry = pSetsLine->aFullBonus;
     do {
-      if (pSetPropEntry->fcode < 0) {
+      if (pSetPropEntry->nModOffset < 0) {
         return;
       }
 

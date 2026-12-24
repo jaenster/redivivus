@@ -158,7 +158,7 @@ TEST_CASE("quests: A5Q5 the arena resets only when no living player stays on the
     D2QuestDataA5Q5Strc * pBlock = pQuest->pQuestSpecificData.pA5Q5;
     EngineTest::WildernessScope tWild(*p, LEVEL_ArreatSummit);
     REQUIRE(tWild.Ok());
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     DetachArena(pBlock);
     pBlock->nResurrectionCount = 0;
     pBlock->bAncientsDefeated = 0;
@@ -176,10 +176,10 @@ TEST_CASE("quests: A5Q5 the arena resets only when no living player stays on the
     CHECK(pBlock->nPlayersOnSummit == 7);
     // Closed quest: same.
     pBlock->nResurrectionCount = 0;
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     A5Q5::OnPlayerLeavesSummit(pGame, p->pUnit);
     CHECK(pBlock->nPlayersOnSummit == 7);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
 
     // The player still stands on the summit alive: the recount finds one, so no reset.
     A5Q5::OnPlayerLeavesSummit(pGame, p->pUnit);
@@ -212,7 +212,7 @@ TEST_CASE("quests: A5Q5 the last player off the summit mid-fight puts the arena 
     }
     REQUIRE(pLeaver);
     REQUIRE(d2game_quests_a5::LevelOf(pLeaver) == LEVEL_ArreatSummit);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     DetachArena(pBlock);
     pBlock->nResurrectionCount = 0;
     pBlock->bAncientsDefeated = 0;
@@ -271,7 +271,7 @@ TEST_CASE("quests: A5Q5 each Ancient's death marks its own slot and the last one
     CHECK(pBlock->bAncientsDefeated == 0);
 
     // The last (0x21c, slot 2) on a closed quest: bAncientsDefeated, then the return before any credit.
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     pQuest->nStateFlag = 3;
     tKill.pTarget = pTalic;
     A5Q5::MonsterKilledCallback(pQuest, &tKill);
@@ -282,7 +282,7 @@ TEST_CASE("quests: A5Q5 each Ancient's death marks its own slot and the last one
 
     // Live quest whose journal already shows 0xd: state 5 and the Worldstone portal 0x231 at the
     // kill, but no second broadcast (nStateFlagPrev stays 0xd); a level 1 killer gets no credit.
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlagPrev = 0xd;
     pQuest->nQuestPacketFlags = 0x55;
     pBlock->nAncientsAlive = 1;
@@ -334,7 +334,7 @@ TEST_CASE("quests: A5Q5 the Worldstone portal and stairs open once the Ancients 
 
     // The portal: Completed record, Ancients dead, quest closed -> the Opened arm takes the stairs.
     Set(pRec, QUEST_RiteOfPassage, QUESTSTATE_Completed);
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     pBlock->bAncientsSpawned = 0;
     D2Common::Units::ChangeAnimMode(tPortal.Get(), OBJECT_MODE_OPENED);
     CHECK(A5Q5::OperateFuncWorldstonePortalActivate(&tOp) == 0);

@@ -2765,7 +2765,7 @@ constexpr EINVBODYLOC INVBODYLOC_FEET = 9;
 constexpr EINVBODYLOC INVBODYLOC_GLOVES = 10;
 constexpr EINVBODYLOC INVBODYLOC_RARM2 = 11;
 constexpr EINVBODYLOC INVBODYLOC_LARM2 = 12;
-constexpr EINVBODYLOC NUM_BODYLOCS = 13;
+constexpr EINVBODYLOC NUM_TOTAL_INVBODYLOCS = 13;
 }
 using EINVBODYLOC_ns::INVBODYLOC_NONE;
 using EINVBODYLOC_ns::INVBODYLOC_HEAD;
@@ -2780,7 +2780,7 @@ using EINVBODYLOC_ns::INVBODYLOC_FEET;
 using EINVBODYLOC_ns::INVBODYLOC_GLOVES;
 using EINVBODYLOC_ns::INVBODYLOC_RARM2;
 using EINVBODYLOC_ns::INVBODYLOC_LARM2;
-using EINVBODYLOC_ns::NUM_BODYLOCS;
+using EINVBODYLOC_ns::NUM_TOTAL_INVBODYLOCS;
 
 typedef uint32_t eD2BodyLocDWORD;
 namespace eD2BodyLocDWORD_ns {
@@ -2797,7 +2797,7 @@ constexpr eD2BodyLocDWORD INVBODYLOC_FEET = 9;
 constexpr eD2BodyLocDWORD INVBODYLOC_GLOVES = 10;
 constexpr eD2BodyLocDWORD INVBODYLOC_RARM2 = 11;
 constexpr eD2BodyLocDWORD INVBODYLOC_LARM2 = 12;
-constexpr eD2BodyLocDWORD NUM_BODYLOCS = 13;
+constexpr eD2BodyLocDWORD NUM_TOTAL_INVBODYLOCS = 13;
 }
 
 typedef uint32_t eD2ClientAppMode;
@@ -2839,13 +2839,13 @@ constexpr eD2CollisionUnitSize COLLISION_UNIT_SIZE_NONE = 0;
 constexpr eD2CollisionUnitSize COLLISION_UNIT_SIZE_POINT = 1;
 constexpr eD2CollisionUnitSize COLLISION_UNIT_SIZE_SMALL = 2;
 constexpr eD2CollisionUnitSize COLLISION_UNIT_SIZE_BIG = 3;
-constexpr eD2CollisionUnitSize COLLISION_UNIT_SIZE_COUNT = 4;
+constexpr eD2CollisionUnitSize NUM_COLLISION_SIZES = 4;
 }
 using eD2CollisionUnitSize_ns::COLLISION_UNIT_SIZE_NONE;
 using eD2CollisionUnitSize_ns::COLLISION_UNIT_SIZE_POINT;
 using eD2CollisionUnitSize_ns::COLLISION_UNIT_SIZE_SMALL;
 using eD2CollisionUnitSize_ns::COLLISION_UNIT_SIZE_BIG;
-using eD2CollisionUnitSize_ns::COLLISION_UNIT_SIZE_COUNT;
+using eD2CollisionUnitSize_ns::NUM_COLLISION_SIZES;
 
 typedef uint8_t eD2Difficulty;
 namespace eD2Difficulty_ns {
@@ -2866,13 +2866,13 @@ constexpr eD2DifficultyDWORD DIFFICULTY_HELL = 2;
 
 typedef uint32_t eD2DrlgType;
 namespace eD2DrlgType_ns {
-constexpr eD2DrlgType DRLGTYPE_RandomMaze = 1;
-constexpr eD2DrlgType DRLGTYPE_PresetArea = 2;
-constexpr eD2DrlgType DRLGTYPE_WildernessLevel = 3;
+constexpr eD2DrlgType DRLG_TYPE_MAZE = 1;
+constexpr eD2DrlgType DRLG_TYPE_PRESET = 2;
+constexpr eD2DrlgType DRLG_TYPE_OUTDOOR = 3;
 }
-using eD2DrlgType_ns::DRLGTYPE_RandomMaze;
-using eD2DrlgType_ns::DRLGTYPE_PresetArea;
-using eD2DrlgType_ns::DRLGTYPE_WildernessLevel;
+using eD2DrlgType_ns::DRLG_TYPE_MAZE;
+using eD2DrlgType_ns::DRLG_TYPE_PRESET;
+using eD2DrlgType_ns::DRLG_TYPE_OUTDOOR;
 
 typedef uint32_t eD2DynamicPathFlags;
 namespace eD2DynamicPathFlags_ns {
@@ -14304,8 +14304,8 @@ constexpr eD2TimerType UNITEVENTCALLBACK_DELAYEDPORTAL = 11;
 constexpr eD2TimerType UNITEVENTCALLBACK_REMOVESTATE = 12;
 constexpr eD2TimerType UNITEVENTCALLBACK_UPDATETRADE = 12;
 constexpr eD2TimerType UNITEVENTCALLBACK_REFRESHVENDOR = 13;
-constexpr eD2TimerType UNITEVENTCALLBACK_REMOVESKILLCOOLDOWN = 14;
-constexpr eD2TimerType UNITEVENTCALLBACK_COUNT = 15;
+constexpr eD2TimerType EVENT_CALLBACK = 14;
+constexpr eD2TimerType NUM_EVENTS = 15;
 }
 using eD2TimerType_ns::UNITEVENTCALLBACK_MODECHANGE;
 using eD2TimerType_ns::UNITEVENTCALLBACK_ENDANIM;
@@ -14323,8 +14323,8 @@ using eD2TimerType_ns::UNITEVENTCALLBACK_AIRESET;
 using eD2TimerType_ns::UNITEVENTCALLBACK_DELAYEDPORTAL;
 using eD2TimerType_ns::UNITEVENTCALLBACK_REMOVESTATE;
 using eD2TimerType_ns::UNITEVENTCALLBACK_REFRESHVENDOR;
-using eD2TimerType_ns::UNITEVENTCALLBACK_REMOVESKILLCOOLDOWN;
-using eD2TimerType_ns::UNITEVENTCALLBACK_COUNT;
+using eD2TimerType_ns::EVENT_CALLBACK;
+using eD2TimerType_ns::NUM_EVENTS;
 
 typedef uint32_t eD2TimerTypeDWORD;
 namespace eD2TimerTypeDWORD_ns {
@@ -14345,8 +14345,8 @@ constexpr eD2TimerTypeDWORD UNITEVENTCALLBACK_DELAYEDPORTAL = 11;
 constexpr eD2TimerTypeDWORD UNITEVENTCALLBACK_REMOVESTATE = 12;
 constexpr eD2TimerTypeDWORD UNITEVENTCALLBACK_REFRESHVENDOR = 13;
 constexpr eD2TimerTypeDWORD UNITEVENTCALLBACK_UPDATETRADE = 13;
-constexpr eD2TimerTypeDWORD UNITEVENTCALLBACK_REMOVESKILLCOOLDOWN = 14;
-constexpr eD2TimerTypeDWORD UNITEVENTCALLBACK_COUNT = 15;
+constexpr eD2TimerTypeDWORD EVENT_CALLBACK = 14;
+constexpr eD2TimerTypeDWORD NUM_EVENTS = 15;
 }
 
 // The type of a map tile (eTileType, and nOrientation in a DT1 tile).
@@ -15513,7 +15513,7 @@ constexpr eInventoryPage INVPAGE_BigBankPage = 12;
 constexpr eInventoryPage INVPAGE_Hireling = 13;
 constexpr eInventoryPage INVPAGE_Druid = 14;
 constexpr eInventoryPage INVPAGE_Assassin = 15;
-constexpr eInventoryPage INVPAGE_None = 255;
+constexpr eInventoryPage INV_NO_PAGE = 255;
 }
 using eInventoryPage_ns::INVPAGE_INVENTORY;
 using eInventoryPage_ns::INVPAGE_TRADEGRID1;
@@ -15531,7 +15531,7 @@ using eInventoryPage_ns::INVPAGE_BigBankPage;
 using eInventoryPage_ns::INVPAGE_Hireling;
 using eInventoryPage_ns::INVPAGE_Druid;
 using eInventoryPage_ns::INVPAGE_Assassin;
-using eInventoryPage_ns::INVPAGE_None;
+using eInventoryPage_ns::INV_NO_PAGE;
 
 typedef uint32_t eLvlTypes;
 namespace eLvlTypes_ns {
@@ -17728,14 +17728,14 @@ namespace eTCFlags_ns {
 constexpr eTCFlags TC_0x01 = 1;
 constexpr eTCFlags TC_0x02 = 2;
 constexpr eTCFlags TC_Monster = 4;
-constexpr eTCFlags TC_Expansion = 16;
+constexpr eTCFlags ETREASURE_CLASS_EXPANSION = 16;
 constexpr eTCFlags TC_Unique = 17;
 constexpr eTCFlags TC_Set = 18;
 }
 using eTCFlags_ns::TC_0x01;
 using eTCFlags_ns::TC_0x02;
 using eTCFlags_ns::TC_Monster;
-using eTCFlags_ns::TC_Expansion;
+using eTCFlags_ns::ETREASURE_CLASS_EXPANSION;
 using eTCFlags_ns::TC_Unique;
 using eTCFlags_ns::TC_Set;
 
@@ -17959,7 +17959,7 @@ constexpr TxtMonStatsField0x0c BossXfer = 5;
 constexpr TxtMonStatsField0x0c boss = 6;
 constexpr TxtMonStatsField0x0c primeevil = 7;
 constexpr TxtMonStatsField0x0c npc = 8;
-constexpr TxtMonStatsField0x0c interact = 9;
+constexpr TxtMonStatsField0x0c MONFLAG_INTERACT = 9;
 constexpr TxtMonStatsField0x0c inTown = 10;
 constexpr TxtMonStatsField0x0c lUndead = 11;
 constexpr TxtMonStatsField0x0c hUndead = 12;
@@ -17975,7 +17975,7 @@ constexpr TxtMonStatsField0x0c genericSpawn = 21;
 constexpr TxtMonStatsField0x0c zoo = 22;
 constexpr TxtMonStatsField0x0c placespawn = 23;
 constexpr TxtMonStatsField0x0c inventory = 24;
-constexpr TxtMonStatsField0x0c enabled = 25;
+constexpr TxtMonStatsField0x0c MONFLAG_ENABLED = 25;
 constexpr TxtMonStatsField0x0c NoShldBlock = 26;
 constexpr TxtMonStatsField0x0c noaura = 27;
 constexpr TxtMonStatsField0x0c rangedtype = 28;
@@ -17989,7 +17989,7 @@ using TxtMonStatsField0x0c_ns::BossXfer;
 using TxtMonStatsField0x0c_ns::boss;
 using TxtMonStatsField0x0c_ns::primeevil;
 using TxtMonStatsField0x0c_ns::npc;
-using TxtMonStatsField0x0c_ns::interact;
+using TxtMonStatsField0x0c_ns::MONFLAG_INTERACT;
 using TxtMonStatsField0x0c_ns::inTown;
 using TxtMonStatsField0x0c_ns::lUndead;
 using TxtMonStatsField0x0c_ns::hUndead;
@@ -18005,7 +18005,7 @@ using TxtMonStatsField0x0c_ns::genericSpawn;
 using TxtMonStatsField0x0c_ns::zoo;
 using TxtMonStatsField0x0c_ns::placespawn;
 using TxtMonStatsField0x0c_ns::inventory;
-using TxtMonStatsField0x0c_ns::enabled;
+using TxtMonStatsField0x0c_ns::MONFLAG_ENABLED;
 using TxtMonStatsField0x0c_ns::NoShldBlock;
 using TxtMonStatsField0x0c_ns::noaura;
 using TxtMonStatsField0x0c_ns::rangedtype;

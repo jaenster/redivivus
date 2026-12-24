@@ -804,7 +804,7 @@ static D2_FORCEINLINE int32_t CUBE_ApplyPercent(int32_t nValue, int32_t nPercent
 
       if (pOutput->wFlagsAndUpgrade & 1) {
         ::UNIT* pInputItem = pMatchedItems->entry[nOutput].pUnit1;
-        D2Common::ITEMS::Items::SetItemDataPage(pInputItem, INVPAGE_None);
+        D2Common::ITEMS::Items::SetItemDataPage(pInputItem, INV_NO_PAGE);
         D2Common::Units::ChangeAnimMode(pInputItem, ITEM_MODE_HAND);
         ::UNIT* pItem = ITEMS::Items::Drop::DuplicateFromSerializedData(pGame, pInputItem, nullptr, abRemoveInput[nOutput] == FALSE);
         int nClassId = 0;
@@ -827,7 +827,7 @@ static D2_FORCEINLINE int32_t CUBE_ApplyPercent(int32_t nValue, int32_t nPercent
         D2Common::ITEMS::Items::SetItemDataPage(pInputItem, INVPAGE_CUBE);
       } else if (pOutput->nType == 0xfe) {
         ::UNIT* pInputItem = pMatchedItems->entry[nOutput].pUnit1;
-        D2Common::ITEMS::Items::SetItemDataPage(pInputItem, INVPAGE_None);
+        D2Common::ITEMS::Items::SetItemDataPage(pInputItem, INV_NO_PAGE);
         D2Common::Units::ChangeAnimMode(pInputItem, ITEM_MODE_HAND);
         ::UNIT* pItem = ITEMS::Items::Drop::DuplicateFromSerializedData(pGame, pInputItem, nullptr, abRemoveInput[nOutput] == FALSE);
         apOutputItems[nOutput] = pItem;
@@ -876,7 +876,7 @@ static D2_FORCEINLINE int32_t CUBE_ApplyPercent(int32_t nValue, int32_t nPercent
         if (bCreate) {
           D2ItemGenContextStrc sItemGenContext;
           memset(&sItemGenContext, 0, sizeof(sItemGenContext));
-          sItemGenContext.pUnit = pUnit;
+          sItemGenContext.hSpawner = pUnit;
           sItemGenContext.wItemFormat = pGame->wItemFormat;
           sItemGenContext.nItemClassid = nClassId;
           sItemGenContext.eQuality = (eD2ItemQuality)nQuality;
@@ -931,7 +931,7 @@ static D2_FORCEINLINE int32_t CUBE_ApplyPercent(int32_t nValue, int32_t nPercent
                 if (pSocketed) {
                   ::UNIT* pExtracted = ITEMS::Items::Drop::DuplicateFromSerializedData(pGame, pSocketed, nullptr, 1);
                   if (pExtracted) {
-                    D2Common::ITEMS::Items::SetItemDataPage(pExtracted, INVPAGE_None);
+                    D2Common::ITEMS::Items::SetItemDataPage(pExtracted, INV_NO_PAGE);
                     D2Common::Units::ChangeAnimMode(pExtracted, ITEM_MODE_HAND);
                     apExtractedItems[nExtractedItemCount++] = pExtracted;
                   }
@@ -947,7 +947,7 @@ static D2_FORCEINLINE int32_t CUBE_ApplyPercent(int32_t nValue, int32_t nPercent
             D2CubeOutputModStrc* pMod = &pOutput->aMods[i];
             if (pMod->nMod >= 0 && (pMod->nModChance <= 0 || pMod->nModChance >= 100 || (int)(D2_SeedRoll(&pItem->sSeed) % 100) <= pMod->nModChance)) {
               D2SetsTxtFStrc sProperty;
-              sProperty.fcode = pMod->nMod;
+              sProperty.nModOffset = pMod->nMod;
               sProperty.fparam = pMod->nModParam;
               sProperty.nModMin = pMod->nModMin;
               sProperty.nModMax = pMod->nModMax;

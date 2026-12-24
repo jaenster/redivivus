@@ -40,7 +40,7 @@ typedef BOOL (__fastcall *fnD2MonModeUpdate)(::SGAMEDATA * pGame, struct UNIT * 
 #define D2_DEFINED_D2MonModeTableRowStrc
 struct D2MonModeTableRowStrc {
     /* 0x00 */ BOOL (__fastcall *pfnStart)(::SGAMEDATA *, struct D2ModeChangeStrc *);
-    /* 0x04 */ BOOL (__fastcall *pfnUpdate)(::SGAMEDATA *, struct UNIT *);
+    /* 0x04 */ BOOL (__fastcall *pfnDo)(::SGAMEDATA *, struct UNIT *);
     /* 0x08 */ void (__fastcall *pfnEnd)(::SGAMEDATA *, struct UNIT *);
     /* 0x0C */ BOOL bScheduleEvents;
 };

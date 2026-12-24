@@ -53,8 +53,8 @@ struct D2AiParamStrc {
     /* 0x10 */ int nVelocity;
     /* 0x14 */ int nDistanceToTarget;
     /* 0x18 */ int bEngagedInCombat; // Was eD2PathTypes enum (deleted) - likely path/combat mode flag
-    /* 0x1C */ struct D2MonStatsTxt * pMonStats;
-    /* 0x20 */ struct D2MonStats2Txt * pMonStats2;
+    /* 0x1C */ struct D2MonStatsTxt * ptStats;
+    /* 0x20 */ struct D2MonStats2Txt * ptStats2;
 };
 
 #endif // D2_DEFINED_D2AiParamStrc

@@ -800,7 +800,7 @@ void __fastcall ResetInfernoAndReattach(::SGAMEDATA * pGame, ::UNIT * pUnit, D2A
     D2AiGeneralStrc* pSavedAiGeneral = pAiParam->ptAi;
     int nAnchorX = 0;
     int nAnchorY = 0;
-    D2MonsterAiCmdStrc* pInfernoCommand = Ai::AiGeneral::FindMonsterAiCmd(pUnit, 10, 0);
+    D2MonsterAiCmdStrc* pInfernoCommand = Ai::AiGeneral::FindMonsterAiCmd(pUnit, CMD_HOME, 0);
     if (pInfernoCommand) {
       nAnchorX = pInfernoCommand->nCmdArg[1];
       nAnchorY = pInfernoCommand->nCmdArg[2];
@@ -812,10 +812,10 @@ void __fastcall ResetInfernoAndReattach(::SGAMEDATA * pGame, ::UNIT * pUnit, D2A
     }
 
     AttachCorrectAiFuncToMonster(pGame, pUnit, pAiParam->ptAi, pSavedAiGeneral->nFunctionId);
-    pInfernoCommand = Ai::AiGeneral::FindMonsterAiCmd(pUnit, 10, 0);
+    pInfernoCommand = Ai::AiGeneral::FindMonsterAiCmd(pUnit, CMD_HOME, 0);
     if (!pInfernoCommand && nAnchorX && nAnchorY) {
       D2MonsterAiCmdStrc cmdArgs;
-      cmdArgs.nCmdArg[0] = 10;
+      cmdArgs.nCmdArg[0] = CMD_HOME;
       cmdArgs.nCmdArg[1] = nAnchorX;
       cmdArgs.nCmdArg[2] = nAnchorY;
       D2_UNWRITTEN_CMD_ARGS(0x5fcfc4, cmdArgs, 3, 4);  // ResetInfernoAndReattach: args 0..2 stored
@@ -833,11 +833,11 @@ void __fastcall ThinkBaalCrab(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc
     int nBestScore = 0;
     ::SGAMEDATA* pGameSaved = pGame;
     ::UNIT* pBestTarget = sSelectTargetBaal(pGame, &nCandidateCount, &nBestScore, nullptr, (fpAiTargetPredicate)IsUnitInRange, pUnit);
-    D2MonsterAiCmdStrc* pAnchorCmd = Ai::AiGeneral::FindMonsterAiCmd(pUnit, 10, 0);
+    D2MonsterAiCmdStrc* pAnchorCmd = Ai::AiGeneral::FindMonsterAiCmd(pUnit, CMD_HOME, 0);
     if (!pAnchorCmd) {
       D2MonsterAiCmdStrc anchorCmdArgs;
       eUnitType = UnitGetType(pUnit);
-      anchorCmdArgs.nCmdArg[0] = 10;
+      anchorCmdArgs.nCmdArg[0] = CMD_HOME;
       int nCmdArg1Value;
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         nCmdArg1Value = pUnit->pPath.pStaticPath->nPosX;
@@ -861,7 +861,7 @@ void __fastcall ThinkBaalCrab(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc
       anchorCmdArgs.nCmdArg[2] = nCmdArg2Value;
       D2_UNWRITTEN_CMD_ARGS(0x5fd08e, anchorCmdArgs, 3, 4);  // ThinkBaalCrab: args 0..2 stored
       Ai::AiGeneral::CreateAiCmdAndFill(pGame, pUnit, &anchorCmdArgs);
-      pAnchorCmd = Ai::AiGeneral::FindMonsterAiCmd(pUnit, 10, 0);
+      pAnchorCmd = Ai::AiGeneral::FindMonsterAiCmd(pUnit, CMD_HOME, 0);
     }
 
     D2AiGeneralStrc* pMonsterAiGeneral = pAiParam->ptAi;
@@ -976,14 +976,14 @@ void __fastcall ThinkBaalCrabClone(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiPara
         nCandidateCount = 0;
         nBestScore = 0;
         pBestTarget = sSelectTargetBaal(pGame, &nCandidateCount, &nBestScore, nullptr, (fpAiTargetPredicate)IsUnitInRange, pUnit);
-        pAiCmd = Ai::AiGeneral::FindMonsterAiCmd(pUnit, 10, 0);
+        pAiCmd = Ai::AiGeneral::FindMonsterAiCmd(pUnit, CMD_HOME, 0);
         if (!pAiCmd) {
-          anchorCmdArgs.nCmdArg[0] = 10;
+          anchorCmdArgs.nCmdArg[0] = CMD_HOME;
           anchorCmdArgs.nCmdArg[1] = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
           anchorCmdArgs.nCmdArg[2] = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
           D2_UNWRITTEN_CMD_ARGS(0x5fd2b1, anchorCmdArgs, 3, 4);  // ThinkBaalCrabClone: args 0..2 stored
           Ai::AiGeneral::CreateAiCmdAndFill(pGame, pUnit, &anchorCmdArgs);
-          pAiCmd = Ai::AiGeneral::FindMonsterAiCmd(pUnit, 10, 0);
+          pAiCmd = Ai::AiGeneral::FindMonsterAiCmd(pUnit, CMD_HOME, 0);
         }
 
         pMonsterAiGeneral = pAiParam->ptAi;

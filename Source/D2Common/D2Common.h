@@ -343,7 +343,7 @@ struct D2AllStatesDataTbl {
 #define D2_DEFINED_D2AnimDataRecordStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2AnimDataRecordStrc {
     /* 0x00 */ char szAnimDataName[8];
-    /* 0x08 */ int nFrames;
+    /* 0x08 */ int dwFrames;
     /* 0x0C */ uint32_t nAnimSpeed;
     /* 0x10 */ uint8_t pFrameFlags[144];
 }; D2_PACKED_END
@@ -358,7 +358,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2AnimDataBucketStrc {
 #ifndef D2_DEFINED_D2AnimDataStrc
 #define D2_DEFINED_D2AnimDataStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2AnimDataStrc {
-    /* 0x000 */ struct D2AnimDataRecordStrc * pRecords;
+    /* 0x000 */ struct D2AnimDataRecordStrc * pbMemBlock;
     /* 0x004 */ struct D2AnimDataBucketStrc * pHashTable[256]; // 256 buckets indexed by the name hash; each points into the loaded AnimData.d2 image
     /* 0x404 */ D2AnimDataRecordStrc pDefaultRecord;
 }; D2_PACKED_END
@@ -543,7 +543,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2CubeMainTxt {
 #ifndef D2_DEFINED_D2ParsedChestTreasureClassStrc
 #define D2_DEFINED_D2ParsedChestTreasureClassStrc
 struct D2ParsedChestTreasureClassStrc {
-    /* 0x00 */ struct D2ParsedTreasureClassStrc * Chest[3];
+    /* 0x00 */ struct D2ParsedTreasureClassStrc * Chest[OBJECT_TREASURE_LEVEL_MAX];
 };
 #endif // D2_DEFINED_D2ParsedChestTreasureClassStrc
 #ifndef D2_DEFINED_D2ParsedActTreasureClassStrc
@@ -841,7 +841,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DrlgCoordListStrc {
     /* 0x04 */ int nListSize; // Number of D2RoomCoordListStrc entries
     /* 0x08 */ D2DrlgGridStrc sOrientationGrid; // Grid for wall/orientation indices
     /* 0x1C */ D2DrlgGridStrc sCoordIndexGrid; // Grid mapping subtile positions to coord regions
-    /* 0x30 */ struct D2RoomCoordListStrc * pCoord; // Array of room coord list entries (size = nListSize)
+    /* 0x30 */ struct D2RoomCoordListStrc * ptLogicalSubsets; // Array of room coord list entries (size = nListSize)
 }; D2_PACKED_END
 #endif // D2_DEFINED_D2DrlgCoordListStrc
 #ifndef D2_DEFINED_D2DrlgCoordsStrc
@@ -950,9 +950,9 @@ struct D2DrlgLevelDataPresetArea {
 union D2DrlgLevelDataUnion {
     operator uintptr_t() const { return *reinterpret_cast<const uintptr_t*>(this); }
 
-    /* 0x00 */ struct D2LvlMazeTxt * pTxtLvlMaze; // when DRLG Type is DRLGTYPE_RandomMaze
-    /* 0x00 */ struct D2DrlgLevelDataPresetArea * pDrlgLevelPresetData; // when DRLG Type is DRLGTYPE_PresetArea
-    /* 0x00 */ struct D2DrlgLevelDataWildernessLevel * pDrlgLevelOutdoorsData; // when DRLG Type is DRLGTYPE_WildernessLevel
+    /* 0x00 */ struct D2LvlMazeTxt * pTxtLvlMaze; // when DRLG Type is DRLG_TYPE_MAZE
+    /* 0x00 */ struct D2DrlgLevelDataPresetArea * pDrlgLevelPresetData; // when DRLG Type is DRLG_TYPE_PRESET
+    /* 0x00 */ struct D2DrlgLevelDataWildernessLevel * pDrlgLevelOutdoorsData; // when DRLG Type is DRLG_TYPE_OUTDOOR
 };
 #endif // D2_DEFINED_D2DrlgLevelDataUnion
 #ifndef D2_DEFINED_D2DrlgLevelDataWildernessLevel
@@ -1194,8 +1194,8 @@ struct D2DrlgRoomExDataPresetWorldCoordinatesBurialGrounds {
 union D2DrlgRoomExDataUnion {
     operator uintptr_t() const { return *reinterpret_cast<const uintptr_t*>(this); }
 
-    /* 0x00 */ struct D2DrlgOutdoorRoomStrc * pRoomExDataOutdoorRoom; // nPresetType == 1: outdoor room (AllocOutdoorRoomData)
-    /* 0x00 */ struct D2DrlgPresetRoomStrc * pRoomExDataPreset; // nPresetType == 2: maze and preset rooms
+    /* 0x00 */ struct D2DrlgOutdoorRoomStrc * pRoomExDataOutdoorRoom; // eRoomType == 1: outdoor room (AllocOutdoorRoomData)
+    /* 0x00 */ struct D2DrlgPresetRoomStrc * pRoomExDataPreset; // eRoomType == 2: maze and preset rooms
 };
 #endif // D2_DEFINED_D2DrlgRoomExDataUnion
 #ifndef D2_DEFINED_D2DrlgRoomExRoomTileNodeStrc
@@ -1205,7 +1205,7 @@ struct D2DrlgRoomExRoomTileNodeStrc {
     /* 0x04 */ struct D2DrlgRoomExRoomTileNodeStrc * pRoomTileNext;
     /* 0x08 */ BOOL bEnabled; // AllocRoomTile sets 1; GetShadows returns no warp record while 0
     /* 0x0C */ struct D2DrlgTileDataStrc * pTileListSetOnSelect; // tile list (linked via D2DrlgTileDataStrc.pNext) whose nFlags bit 8 UpdateWarpRoomExSelect sets
-    /* 0x10 */ struct D2LvlWarpTxt * pLvlWarpTxt; // struct D2LvlWarpTxt* for the currently-selected warp tile (Id at +0, LitVersion at +0x24, Direction at +44 all confirmed)
+    /* 0x10 */ struct D2LvlWarpTxt * ptDef; // struct D2LvlWarpTxt* for the currently-selected warp tile (Id at +0, LitVersion at +0x24, Direction at +44 all confirmed)
     /* 0x14 */ struct D2DrlgTileDataStrc * pTileListClearedOnSelect; // tile list whose nFlags bit 8 UpdateWarpRoomExSelect clears
 };
 #endif // D2_DEFINED_D2DrlgRoomExRoomTileNodeStrc
@@ -1230,9 +1230,9 @@ struct DRLG_ROOM {
     /* 0x0C */ uint16_t awRoomsInList[4]; // Max near rooms array capacity
     /* 0x14 */ D2SeedStrc sSeed; // Room seed (nSeedLow + nSeedHigh)
     /* 0x1C */ struct DRLG_ROOM * pStatusNext; // Forward link in activation priority doubly-linked list
-    /* 0x20 */ D2DrlgRoomExDataUnion pRoomExData; // struct D2DrlgOutdoorRoomStrc* for outdoor rooms (nPresetType==1), struct D2DrlgPresetRoomStrc* for maze and preset rooms (nPresetType==2)
+    /* 0x20 */ D2DrlgRoomExDataUnion pRoomExData; // struct D2DrlgOutdoorRoomStrc* for outdoor rooms (eRoomType==1), struct D2DrlgPresetRoomStrc* for maze and preset rooms (eRoomType==2)
     /* 0x24 */ struct DRLG_ROOM * pRoomExNext; // Next room in level list
-    /* 0x28 */ int eRoomExFlags; // D2DrlgRoomFlags bitmask
+    /* 0x28 */ int dwFlags; // D2DrlgRoomFlags bitmask
     /* 0x2C */ int nDrlgRoomsExNearCount; // Number of near rooms
     /* 0x30 */ struct ROOM * pRoom; // Active room (struct ROOM*), NULL when not tiled
     /* 0x34 */ D2DrlgCoordsStrc sCoords; // Room coordinates: WorldPosition.x/y, nSizeTileX/y
@@ -1240,7 +1240,7 @@ struct DRLG_ROOM {
     /* 0x45 */ uint8_t field_0x45;
     /* 0x46 */ uint8_t field_0x46;
     /* 0x47 */ uint8_t field_0x47;
-    /* 0x48 */ int nPresetType; // 1=outdoor room, 2=preset/maze room
+    /* 0x48 */ int eRoomType; // 1=outdoor room, 2=preset/maze room
     /* 0x4C */ struct D2DrlgRoomExRoomTileNodeStrc * pRoomTileNodes; // warp tile nodes (D2DrlgRoomExRoomTileNodeStrc, 0x18 each), linked via pRoomTileNext; sAllocRoomTile pushes, FreeDrlgRoomTile frees
     /* 0x50 */ int nDT1Mask; // Bitmask of DT1 tile files to load
     /* 0x54 */ struct D2DrlgTileGridStrc * ptDrlgTiles; // Room tile data - holds walls/floors/shadows tile arrays
@@ -1339,7 +1339,7 @@ struct D2DrlgWallLayerGridsStrc {
     /* 0x2C */ int nWallLayerCount; // Number of wall layers from DS1 file; bounds apWallGrids/apTileTypeGrids iteration loops
     /* 0x30 */ int nSubTypeLookupId; // LvlDefs txt sub-type entry index (SubWaypoint or SubShrine) for this room
     /* 0x34 */ int nSubTypeIndex; // Current iteration index within the sub-type set (0-based)
-    /* 0x38 */ int nSubTypeCount; // Number of sub-type entries to process (from room eRoomExFlags bits)
+    /* 0x38 */ int nSubTypeCount; // Number of sub-type entries to process (from room dwFlags bits)
 };
 #endif // D2_DEFINED_D2DrlgWallLayerGridsStrc
 #ifndef D2_DEFINED_D2DynamicPathCoordsStrc
@@ -1493,8 +1493,8 @@ struct D2GfxInfoStrc {
 #ifndef D2_DEFINED_D2GridScreenCoordinates
 #define D2_DEFINED_D2GridScreenCoordinates
 struct D2GridScreenCoordinates {
-    /* 0x00 */ uint8_t nGridCols; // Grid column count (low byte of former nGridX int)
-    /* 0x01 */ uint8_t nGridRows; // Grid row count (high byte of former nGridX int)
+    /* 0x00 */ uint8_t bGridX; // Grid column count (low byte of former nGridX int)
+    /* 0x01 */ uint8_t bGridY; // Grid row count (high byte of former nGridX int)
     /* 0x02 */ short pad_02; // Padding
     /* 0x04 */ int nPixelLeft; // Grid left pixel edge (screen X)
     /* 0x08 */ int nRight;
@@ -1661,8 +1661,8 @@ struct D2InventoryGridStrc {
 struct D2InventorySizesStrc {
     operator uint16_t() const { return *reinterpret_cast<const uint16_t*>(this); }
 
-    /* 0x00 */ uint8_t Width;
-    /* 0x01 */ uint8_t Height;
+    /* 0x00 */ uint8_t bGridX;
+    /* 0x01 */ uint8_t bGridY;
 };
 #endif // D2_DEFINED_D2InventorySizesStrc
 #ifndef D2_DEFINED_D2InventoryStrc
@@ -3285,7 +3285,7 @@ struct D2RunesTxtTableStrc {
 #ifndef D2_DEFINED_D2SetsTxtFStrc
 #define D2_DEFINED_D2SetsTxtFStrc
 struct D2SetsTxtFStrc {
-    /* 0x00 */ int fcode;
+    /* 0x00 */ int nModOffset;
     /* 0x04 */ int fparam;
     /* 0x08 */ int nModMin;
     /* 0x0C */ int nModMax;
@@ -3407,7 +3407,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SetsTxt {
     /* 0x00C */ int nTxtSetItemsCount;
     /* 0x010 */ D2SetsTxtPStrc aPartialBonus[4];
     /* 0x090 */ D2SetsTxtFStrc aFullBonus[8];
-    /* 0x110 */ struct D2SetItemsTxt * pTxtSetItems[6];
+    /* 0x110 */ struct D2SetItemsTxt * pTxtSetItems[MAX_ITEMS_PER_SET];
 }; D2_PACKED_END
 #endif // D2_DEFINED_D2SetsTxt
 #ifndef D2_DEFINED_D2SkillArgStrc
@@ -3415,7 +3415,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SetsTxt {
 D2_PACKED_BEGIN struct __attribute__((packed)) D2SkillArgStrc {
     /* 0x00 */ int nFlags;
     /* 0x04 */ struct UNIT * pOwner;
-    /* 0x08 */ struct UNIT * pMissile;
+    /* 0x08 */ struct UNIT * hSpawnLocation;
     /* 0x0C */ struct UNIT * pTarget; // target unit; MakeMissile/CreatingMissile pass it to GetXPos/GetYPosFromDynamicPathUnit
     /* 0x10 */ eMissilesId nMissileTxtNo;
     /* 0x14 */ int nX;
@@ -5445,7 +5445,7 @@ void __stdcall SetAnimData(struct UNIT * pUnit, int32_t nUnitType, int32_t nClas
 uint32_t __stdcall NeedsRoomUpdate(struct UNIT * pUnit);
 void __stdcall SetCurrentRoomInvalid(struct UNIT * pUnit, int32_t bInvalid);
 void __stdcall RefreshInventory(struct UNIT * pUnit, BOOL bHasInventory);
-// Returns the eInventoryPage for a given unit and page index. For players, maps nInvPage (1-4) to trade/transmog/bank pages, or performs a class-specific lookup. For monsters, always returns INVPAGE_Monster. For objects, recognises Guild Vault (0x152) and Trophy Case (0x153). Returns INVPAGE_None on mismatch or null input (halts on null). RETURN WIDTH: every exit writes the whole of EAX (MOV EAX,imm32 / LEA EAX,[EAX*4+8] / MOV EAX,[ECX*8+0x744548]) and InitializeiInventoryPages takes it with MOV ESI,EAX - no MOVZX anywhere.
+// Returns the eInventoryPage for a given unit and page index. For players, maps nInvPage (1-4) to trade/transmog/bank pages, or performs a class-specific lookup. For monsters, always returns INVPAGE_Monster. For objects, recognises Guild Vault (0x152) and Trophy Case (0x153). Returns INV_NO_PAGE on mismatch or null input (halts on null). RETURN WIDTH: every exit writes the whole of EAX (MOV EAX,imm32 / LEA EAX,[EAX*4+8] / MOV EAX,[ECX*8+0x744548]) and InitializeiInventoryPages takes it with MOV ESI,EAX - no MOVZX anywhere.
 int32_t __stdcall GetInventoryRecordId(struct UNIT * pUnit, uint8_t nInvPage, BOOL bLoD);
 struct D2LightMapStrc * __stdcall GetLightMap(struct UNIT * pUnit);
 int32_t __stdcall GetAnimOrSeqMode(struct UNIT * pUnit);

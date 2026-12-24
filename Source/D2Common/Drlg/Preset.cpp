@@ -1130,7 +1130,7 @@ DRLG_ROOM * __fastcall AllocRoomExTypePreset(DRLG_LEVEL * pLevel, D2DrlgMapStrc 
     int nDef;
     DRLG_ROOM* pRoomEx = DrlgRoom::AllocRoomEx(pLevel, 2);
     pRoomEx->nDT1Mask = nDT1Mask;
-    pRoomEx->eRoomExFlags |= dwRoomExFlags;
+    pRoomEx->dwFlags |= dwRoomExFlags;
     pRoomEx->sCoords.WorldPosition.x = pCoord->nPosX;
     pRoomEx->sCoords.WorldPosition.y = pCoord->nPosY;
     pRoomEx->sCoords.nSizeTileX = pCoord->nWidth;
@@ -1146,7 +1146,7 @@ DRLG_ROOM * __fastcall AllocRoomExTypePreset(DRLG_LEVEL * pLevel, D2DrlgMapStrc 
       pParentDrlgMap->ptFile = (D2DrlgFileStrc*)((uintptr_t)pParentDrlgMap->ptFile | 1);
     }
     if (!pPresetRoom->pMap->pTxtLevelPrest->Populate) {
-      pRoomEx->eRoomExFlags |= 0x800000;
+      pRoomEx->dwFlags |= 0x800000;
     }
 
     DrlgRoom::AddRoomExToLevel(pLevel, pRoomEx);
@@ -1267,7 +1267,7 @@ static void sAllocRoomExDataWorldPointsBurialGrounds(D2PoolManagerStrc * pMemory
 }
 
 void __fastcall GetTombStoneTileCoords(DRLG_ROOM * pRoomEx, D2CoordStrc * * ppTombStoneTiles, int * pnTombStoneTiles) {
-    if (pRoomEx->nPresetType != 2) {
+    if (pRoomEx->eRoomType != DRLG_ROOM_TYPE_PRESET) {
       *ppTombStoneTiles = 0;
       *pnTombStoneTiles = 0;
       return;
@@ -1585,7 +1585,7 @@ void __fastcall UpdatePops(DRLG_ROOM * pRoomEx, int32_t nX, int32_t nY, BOOL bOt
     DRLG_ROOM* pNearRoomEx;
     D2DrlgMapStrc* pNearMap;
     int nOrientation;
-    if (pRoomEx->nPresetType == 2) {
+    if (pRoomEx->eRoomType == DRLG_ROOM_TYPE_PRESET) {
       pDrlgMap = pRoomEx->pRoomExData.pRoomExDataPreset->pMap;
       for (i = 0; i < pDrlgMap->nPops; ++i) {
         D2DrlgCoordsStrc popBounds = { 0 };
@@ -1602,7 +1602,7 @@ void __fastcall UpdatePops(DRLG_ROOM * pRoomEx, int32_t nX, int32_t nY, BOOL bOt
 
     for (i = 0; i < pRoomEx->nDrlgRoomsExNearCount; ++i) {
       pNearRoomEx = pRoomEx->pptVisibleRooms[i];
-      if (pNearRoomEx->nPresetType == 2 && pNearRoomEx->pRoom) {
+      if (pNearRoomEx->eRoomType == DRLG_ROOM_TYPE_PRESET && pNearRoomEx->pRoom) {
         pNearMap = pNearRoomEx->pRoomExData.pRoomExDataPreset->pMap;
         for (j = 0; j < pNearMap->nPops; ++j) {
           nOrientation = pNearMap->pPopsOrientation[j];
@@ -1626,7 +1626,7 @@ void __fastcall UpdatePops(DRLG_ROOM * pRoomEx, int32_t nX, int32_t nY, BOOL bOt
     if (bUpdate) {
       for (i = 0; i < pRoomEx->nDrlgRoomsExNearCount; ++i) {
         pNearRoomEx = pRoomEx->pptVisibleRooms[i];
-        if (pNearRoomEx->nPresetType == 2) {
+        if (pNearRoomEx->eRoomType == DRLG_ROOM_TYPE_PRESET) {
           pNearMap = pNearRoomEx->pRoomExData.pRoomExDataPreset->pMap;
           for (j = 0; j < pNearMap->nPops; ++j) {
             if (pNearMap != pDrlgMap || pNearMap->pPopsIndex[j] != nPopIndex) {
@@ -1785,7 +1785,7 @@ void __fastcall AddPresetUnitToDrlgMap(D2PoolManagerStrc * pMemory, D2DrlgMapStr
     }
 }
 
-// Ensures DS1/preset data is loaded and adds preset units. Then, based on LvlPrest id and room flags, creates monster/object presets and sets eRoomExFlags bit 0x2000000 to mark presets done.
+// Ensures DS1/preset data is loaded and adds preset units. Then, based on LvlPrest id and room flags, creates monster/object presets and sets dwFlags bit 0x2000000 to mark presets done.
 // 1.14d mac: 0015f012
 void __fastcall CreateMonsterPresets(DRLG_ROOM * pRoomEx) {
     D2DrlgMapStrc* pDrlgMap = pRoomEx->pRoomExData.pRoomExDataPreset->pMap;
@@ -1804,7 +1804,7 @@ void __fastcall CreateMonsterPresets(DRLG_ROOM * pRoomEx) {
         case 0x1b:
         case 0x1c:
         case 300:
-          if (pRoomEx->eRoomExFlags & 0x40000U) {
+          if (pRoomEx->dwFlags & 0x40000U) {
             sCreateObjectPresetsForMap(pDrlgMap, pMemory);
           }
           break;
@@ -1819,7 +1819,7 @@ void __fastcall CreateMonsterPresets(DRLG_ROOM * pRoomEx) {
       }
     }
 
-    pRoomEx->eRoomExFlags |= 0x2000000;
+    pRoomEx->dwFlags |= 0x2000000;
 }
 
 // Builds preset-area grid flags from DS1 data. Sets vis/warp flag bits, loads DS1 file if needed, allocates pops arrays, scans wall layers to mark vis flags and pop locations, records spawn points, and marks grid flags for special objects. Uses LvlPrest Scan/Pops settings to control scanning.
@@ -2001,7 +2001,7 @@ DRLG_ROOM * __fastcall BuildArea(DRLG_LEVEL * pLevel, D2DrlgMapStrc * pDrlgMap, 
       const uint32_t nGridFlags = DrlgGrid::GetGridFlags(&tmpGrid, 0, 0);
       DRLG_ROOM* pRoomEx = DrlgRoom::AllocRoomEx(pLevel, 2);
       pRoomEx->nDT1Mask = nDT1Mask;
-      pRoomEx->eRoomExFlags |= nGridFlags;
+      pRoomEx->dwFlags |= nGridFlags;
       pRoomEx->sCoords.WorldPosition.x = pDrlgMap->nRealOffsetX;
       pRoomEx->sCoords.WorldPosition.y = pDrlgMap->nRealOffsetY;
       pRoomEx->sCoords.nSizeTileX = pDrlgMap->nSizeX;
@@ -2013,7 +2013,7 @@ DRLG_ROOM * __fastcall BuildArea(DRLG_LEVEL * pLevel, D2DrlgMapStrc * pDrlgMap, 
       pPresetRoom->nFlags = 1;
       pPresetRoom->pMazeGrid = nullptr;
       if (!pDrlgMap->pTxtLevelPrest->Populate) {
-        pRoomEx->eRoomExFlags |= 0x800000;
+        pRoomEx->dwFlags |= 0x800000;
       }
 
       DrlgRoom::AddRoomExToLevel(pLevel, pRoomEx);

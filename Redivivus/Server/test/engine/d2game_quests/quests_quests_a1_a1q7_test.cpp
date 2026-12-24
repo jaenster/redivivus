@@ -48,8 +48,8 @@ TEST_CASE("quests: A1Q7 Flavie's gossip and active filter follow the Den of Evil
     for (int s = QUESTSTATE_Completed; s <= QUESTSTATE_FinishedInPreviousGame; s++) {
         Unset(pRecord, QUEST_DenOfEvil, (eD2QuestState)s);
     }
-    Unset(tPlayer.pGame->pQuestControl->pQuestFlags, QUEST_DenOfEvil, QUESTSTATE_JustCompleted);
-    pDen->bIsNotIntroduction = 1;
+    Unset(tPlayer.pGame->hsQuestList->pQuestFlags, QUEST_DenOfEvil, QUESTSTATE_JustCompleted);
+    pDen->bInThisGame = 1;
     ScopedNpc tFlavie(tPlayer, kFlavie);
     ScopedNpc tAkara(tPlayer, 0x94);
     REQUIRE(tFlavie.Get() != nullptr);
@@ -73,11 +73,11 @@ TEST_CASE("quests: A1Q7 Flavie's gossip and active filter follow the Den of Evil
         Unset(pRecord, QUEST_DenOfEvil, e);
     }
     // The game's Den JustCompleted, or a closed Den: rows 2..4, no "!".
-    Set(tPlayer.pGame->pQuestControl->pQuestFlags, QUEST_DenOfEvil, QUESTSTATE_JustCompleted);
+    Set(tPlayer.pGame->hsQuestList->pQuestFlags, QUEST_DenOfEvil, QUESTSTATE_JustCompleted);
     CHECK(OneOfRows(G(tFlavie.Get()), pQuest, 2, 4));
     CHECK_FALSE(A1Q7::ActiveFilter(pQuest, kFlavie, tPlayer.pUnit, pRecord, nullptr));
-    Unset(tPlayer.pGame->pQuestControl->pQuestFlags, QUEST_DenOfEvil, QUESTSTATE_JustCompleted);
-    pDen->bIsNotIntroduction = 0;
+    Unset(tPlayer.pGame->hsQuestList->pQuestFlags, QUEST_DenOfEvil, QUESTSTATE_JustCompleted);
+    pDen->bInThisGame = 0;
     CHECK(OneOfRows(G(tFlavie.Get()), pQuest, 2, 4));
     CHECK_FALSE(A1Q7::ActiveFilter(pQuest, kFlavie, tPlayer.pUnit, pRecord, nullptr));
 

@@ -30,8 +30,8 @@ uint8_t __fastcall NeverDue(::SGAMEDATA *, D2QuestDataStrc *) {
 struct NoQuestControl {
     ::SGAMEDATA * p;
     D2QuestControlStrc * pWas;
-    explicit NoQuestControl(::SGAMEDATA * pGame) : p(pGame), pWas(pGame->pQuestControl) { p->pQuestControl = nullptr; }
-    ~NoQuestControl() { p->pQuestControl = pWas; }
+    explicit NoQuestControl(::SGAMEDATA * pGame) : p(pGame), pWas(pGame->hsQuestList) { p->hsQuestList = nullptr; }
+    ~NoQuestControl() { p->hsQuestList = pWas; }
 };
 
 }  // namespace
@@ -103,7 +103,7 @@ TEST_CASE("quests: QUESTS timers and the quest log do nothing without a quest co
     QuestScope tScope(pGame);
     D2QuestDataStrc * pQuest = Quest(pGame, QUESTINT_DenOfEvil);
     REQUIRE(pQuest);
-    D2QuestTimerStrc * pHead = pGame->pQuestControl->pTimer;
+    D2QuestTimerStrc * pHead = pGame->hsQuestList->pTimer;
     tPlayer.Drain();
     {
         NoQuestControl tNo(pGame);
@@ -112,7 +112,7 @@ TEST_CASE("quests: QUESTS timers and the quest log do nothing without a quest co
         // RefreshQuestDataForUnit sends 0x28 first, then returns before the 0x52 log
         Q::RefreshQuestDataForUnit(pGame, tPlayer.pUnit);
     }
-    CHECK(pGame->pQuestControl->pTimer == pHead);
+    CHECK(pGame->hsQuestList->pTimer == pHead);
     const std::vector<uint8_t> aStream = tPlayer.Drain();
     CHECK(HasOpcode(aStream, 0x28));
     CHECK_FALSE(HasOpcode(aStream, 0x52));

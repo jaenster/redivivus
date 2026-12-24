@@ -133,10 +133,10 @@ TEST_CASE("quests: A2Q6 Jerhyn and Meshif dialogs move the state and complete th
 
     // Jerhyn 0x1ae: the gossip packet 0x27, state 2, bJerhynSpokeFlag, slot 2 hooked, and the Tainted
     // Sun's sequence filter runs (A2Q3 SequenceFilter: live and not at 5, it returns without a change).
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 1;
     pQuest->sStateFunctions.pCallback[2] = nullptr;
-    pSun->bIsNotIntroduction = 1;
+    pSun->bInThisGame = 1;
     pSun->nStateFlag = 0;
     tPlayer.Drain();
     Message(A2Q6::ScrollMessageCallback, pQuest, tPlayer, kJerhyn, 0x1ae, tJerhyn.Get());
@@ -216,7 +216,7 @@ TEST_CASE("quests: A2Q6 Tyrael's portal is refused in town and the dialog close 
 
     // Tyrael 0x12e from the Rogue Encampment: SpawnPortal refuses a town caster (sound 0x18 on the
     // player, SkillsServer.cpp town test), so no state 4 and no lock; the in-progress flag drops again.
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 3;
     pBlock->bTyraelPortalSpawnLock = 0;
     pBlock->bTyraelPortalFlag = 0;
@@ -261,7 +261,7 @@ TEST_CASE("quests: A2Q6 Duriel's death credits the killer, arms the end timer an
     REQUIRE(tDoor.Get() != nullptr);
     D2Common::Units::ChangeAnimMode(tDoor.Get(), OBJECT_MODE_NEUTRAL);
 
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 2;
     pBlock->bTyraelObjectPresent = 1;
     pBlock->nTyraelObjectGUID = (int32_t)UnitGetId(tDoor.Get());
@@ -272,7 +272,7 @@ TEST_CASE("quests: A2Q6 Duriel's death credits the killer, arms the end timer an
     A2Q6::MonsterKilledCallback(pQuest, &tKill);
     CHECK(pQuest->nStateFlag == 3);
     // AddQuestTimer(OnEndCallback, 8) is the new list head.
-    D2QuestTimerStrc * pTimer = pGame->pQuestControl->pTimer;
+    D2QuestTimerStrc * pTimer = pGame->hsQuestList->pTimer;
     REQUIRE(pTimer != nullptr);
     CHECK(pTimer->pfUpdate == A2Q6::OnEndCallback);
     CHECK(pTimer->dwTimeout == 8);
@@ -300,7 +300,7 @@ TEST_CASE("quests: A2Q6 Duriel's death credits the killer, arms the end timer an
     // Not introduced: only the bookkeeping, no state change and no credit.
     QuestScope tInner(pGame);
     Unset(pRecord, QUEST_TheSevenTombs, QUESTSTATE_Step0x05);
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     pQuest->nStateFlag = 1;
     pBlock->bTyraelObjectPresent = 0;
     pBlock->nDurielState = 0;
@@ -410,7 +410,7 @@ TEST_CASE("quests: A2Q6 journal status codes follow the record and the live stat
     D2QuestDataStrc * pQuest = Quest(pGame, QUESTINT_TheSevenTombs);
     D2QuestDataA2Q6Strc * pBlock = pQuest->pQuestSpecificData.pA2Q6;
     D2BitBufferStrc * pRecord = Record(tPlayer);
-    D2BitBufferStrc * pFlags = pGame->pQuestControl->pQuestFlags;
+    D2BitBufferStrc * pFlags = pGame->hsQuestList->pQuestFlags;
     uint8_t nStatus = 0x77;
 
     // Act II not open (AbleGoToAct2 clear): 0.
@@ -438,12 +438,12 @@ TEST_CASE("quests: A2Q6 journal status codes follow the record and the live stat
     CHECK(nStatus == 6);
     Unset(pRecord, QUEST_TheSevenTombs, QUESTSTATE_Step0x04);
     // Closed for the game: 0.
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     nStatus = 0x77;
     A2Q6::StatusFilter(pQuest, tPlayer.pUnit, pFlags, pRecord, &nStatus);
     CHECK(nStatus == 0);
     // Live: Step5 or state < 3 -> the journal state nStateFlagPrev; else 0xc.
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlagPrev = 2;
     pQuest->nStateFlag = 4;
     Set(pRecord, QUEST_TheSevenTombs, QUESTSTATE_Step0x05);
@@ -484,7 +484,7 @@ TEST_CASE("quests: A2Q6 active filter marks Jerhyn, Meshif, Tyrael and the post-
     CHECK(Active(MONSTERCLASS_MESHIF));
     Unset(pRecord, QUEST_TheSevenTombs, QUESTSTATE_Step0x04);
     // Tyrael (251): live, tomb entered, portal not yet spawned.
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pBlock->bTombEntered = 1;
     pBlock->bTyraelPortalSpawnLock = 0;
     CHECK(Active(MONSTERCLASS_TYRAEL));
@@ -532,13 +532,13 @@ TEST_CASE("quests: A2Q6 level changes advance the state at the true tomb, Duriel
     Level(0x28, 0x27);
     CHECK(Q::HasPlayerParticipated(pQuest, nGuid));
     // Leaving Lut Gholein (old 0x28) into Act II takes the player off the list.
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     Level(0x28, 0x29);
     CHECK_FALSE(Q::HasPlayerParticipated(pQuest, nGuid));
 
     // The true tomb (cached id): state 2; prev <= 1 -> prev 2 without a broadcast, and the entering
     // player's Step0x02.
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pBlock->bTombEntered = 0;
     pBlock->nHoradricStaffTombLevelId = LEVEL_TalRashasTomb3;
     pQuest->nStateFlag = 1;
@@ -652,9 +652,9 @@ TEST_CASE("quests: A2Q6 rejoin restores the state from the record and the sequen
 
     // SequenceFilter: live at state 0 -> state 1, then the Tainted Sun's filter decides the result.
     D2QuestDataStrc * pSun = Quest(pGame, QUESTINT_TheTaintedSun);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 0;
-    pSun->bIsNotIntroduction = 1;
+    pSun->bInThisGame = 1;
     pSun->nStateFlag = 0;
     const bool bResult = A2Q6::SequenceFilter(pQuest);
     CHECK(pQuest->nStateFlag == 1);
@@ -684,12 +684,12 @@ TEST_CASE("quests: A2Q6 tomb objects take their mode from the portal and Duriel 
     const int32_t nGuid = (int32_t)UnitGetId(tObj.Get());
 
     // InitFuncTombChamberObject: mode 2 when closed, portal created or pending; else 0. Records the GUID.
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     A2Q6::InitFuncTombChamberObject(&tInit);
     CHECK(pBlock->bChamberObjectPresent == 1);
     CHECK(pBlock->nChamberObjectGUID == nGuid);
     CHECK(UnitGetMode(tObj.Get()) == OBJECT_MODE_OPENED);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pBlock->bPortalCreated = 0;
     pBlock->bPortalCreatePending = 0;
     A2Q6::InitFuncTombChamberObject(&tInit);
@@ -704,12 +704,12 @@ TEST_CASE("quests: A2Q6 tomb objects take their mode from the portal and Duriel 
     CHECK(UnitGetMode(tObj.Get()) == OBJECT_MODE_OPENED);
 
     // InitFuncTyraelsDoor: mode 2 when closed, else nDurielState.
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     A2Q6::InitFuncTyraelsDoor(&tInit);
     CHECK(pBlock->bTyraelObjectPresent == 1);
     CHECK(pBlock->nTyraelObjectGUID == nGuid);
     CHECK(UnitGetMode(tObj.Get()) == OBJECT_MODE_OPENED);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pBlock->nDurielState = 0;
     A2Q6::InitFuncTyraelsDoor(&tInit);
     CHECK(UnitGetMode(tObj.Get()) == OBJECT_MODE_NEUTRAL);
@@ -722,9 +722,9 @@ TEST_CASE("quests: A2Q6 tomb objects take their mode from the portal and Duriel 
     CHECK(pBlock->bOrificeObjectPresent == 1);
     CHECK(pBlock->nOrificeObjectGUID == nGuid);
     CHECK(pBlock->bPortalTimerArmed == 1);
-    REQUIRE(pGame->pQuestControl->pTimer != nullptr);
-    CHECK(pGame->pQuestControl->pTimer->pfUpdate == A2Q6::TimerCreatePortal);
-    CHECK(pGame->pQuestControl->pTimer->dwTimeout == 1);
+    REQUIRE(pGame->hsQuestList->pTimer != nullptr);
+    CHECK(pGame->hsQuestList->pTimer->pfUpdate == A2Q6::TimerCreatePortal);
+    CHECK(pGame->hsQuestList->pTimer->dwTimeout == 1);
     CHECK(UnitGetMode(tObj.Get()) == OBJECT_MODE_OPENED);
     // Not resumed, no portal: untouched mode; portal created: mode 2.
     pBlock->nStateResumeFlag = 0;
@@ -739,12 +739,12 @@ TEST_CASE("quests: A2Q6 tomb objects take their mode from the portal and Duriel 
     CHECK(A2Q6::IsPortalNotCreated(pGame) == 0);
     pBlock->bPortalCreated = 0;
     CHECK(A2Q6::IsPortalNotCreated(pGame) == 1);
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     CHECK(A2Q6::IsPortalNotCreated(pGame) == 0);
 
     // OperateStairsToTombs returns before the stairs while the live quest has no portal, or when the
     // stairs are not in mode Walk.
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     D2ObjectOperateFnArg tOp;
     memset(&tOp, 0, sizeof(tOp));
     tOp.sArg.pGame = pGame;
@@ -860,14 +860,14 @@ TEST_CASE("quests: A2Q6 the orifice wants the Horadric Staff and the staff opens
     CHECK(pBlock->bStaffInserted == 1);
     CHECK(pBlock->bPortalTimerArmed == 1);
     const D2MissilesTxt * pMissile = D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + 0x152;
-    REQUIRE(pGame->pQuestControl->pTimer != nullptr);
-    CHECK(pGame->pQuestControl->pTimer->pfUpdate == A2Q6::TimerCreatePortal);
-    CHECK(pGame->pQuestControl->pTimer->dwTimeout == (pMissile->Range - 0x4b) / 0x14);
+    REQUIRE(pGame->hsQuestList->pTimer != nullptr);
+    CHECK(pGame->hsQuestList->pTimer->pfUpdate == A2Q6::TimerCreatePortal);
+    CHECK(pGame->hsQuestList->pTimer->dwTimeout == (pMissile->Range - 0x4b) / 0x14);
     CHECK(UnitGetMode(tOrifice.Get()) == OBJECT_MODE_OPERATING);
     // Armed already: no second timer.
-    D2QuestTimerStrc * pHead = pGame->pQuestControl->pTimer;
+    D2QuestTimerStrc * pHead = pGame->hsQuestList->pTimer;
     A2Q6::OnStaffUsedInOrifice(pGame, tPlayer.pUnit, tOrifice.Get());
-    CHECK(pGame->pQuestControl->pTimer == pHead);
+    CHECK(pGame->hsQuestList->pTimer == pHead);
 }
 
 TEST_CASE("quests: A2Q6 false tomb portals cycle through the six tombs that are not the true one") {
@@ -914,7 +914,7 @@ TEST_CASE("quests: A2Q6 false tomb portals cycle through the six tombs that are 
     // ChangedLevelCallback computes the tomb id itself when it is not cached yet.
     pBlock->nHoradricStaffTombLevelId = 0;
     pBlock->bTombEntered = 0;
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 1;
     pQuest->nStateFlagPrev = 1;
     D2QuestArgStrc tArg = MakeLevelArg(pGame, tPlayer.pUnit, 0x2e, nTomb);

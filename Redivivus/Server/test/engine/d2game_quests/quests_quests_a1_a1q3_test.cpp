@@ -26,7 +26,7 @@ D2QuestDataStrc * FreshTools(TestPlayer & tPlayer) {
     D2QuestDataA1Q3Strc * pBlock = pQuest->pQuestSpecificData.pA1Q3;
     memset(pBlock, 0, sizeof(*pBlock));
     Q::SetPlayerCountToZero(&pBlock->sQuestGUID);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->bIsActive = 1;
     pQuest->nStateFlag = 0;
     pQuest->nStateFlagPrev = 0;
@@ -58,7 +58,7 @@ TEST_CASE("quests: A1Q3 Charsi's offer and the Malus turn-in") {
     ScopedNpc tCharsi(tPlayer, kCharsi);
     REQUIRE(tCharsi.Get() != nullptr);
     D2QuestDataStrc * pSisters = Quest(tPlayer.pGame, QUESTINT_SistersToTheSlaughter);
-    pSisters->bIsNotIntroduction = 1;
+    pSisters->bInThisGame = 1;
     pSisters->nStateFlag = 0;
     auto Talk = [&](int16_t nNpc, uint16_t nMessage) {
         D2QuestArgStrc tArg = MakeMessageArg(tPlayer.pGame, tPlayer.pUnit, nNpc, nMessage);
@@ -100,7 +100,7 @@ TEST_CASE("quests: A1Q3 Charsi's offer and the Malus turn-in") {
     REQUIRE(GiveItem(tPlayer, kMalus) != nullptr);
     pBlock->nQuestItemCount = 1;
     pQuest->nStateFlag = 4;
-    D2QuestTimerStrc * pBefore = tPlayer.pGame->pQuestControl->pTimer;
+    D2QuestTimerStrc * pBefore = tPlayer.pGame->hsQuestList->pTimer;
     Talk(kCharsi, 0xa3);
     CHECK(Has(pRecord, QUEST_ToolsOfTheTrade, QUESTSTATE_JustCompleted));
     CHECK(Has(pRecord, QUEST_ToolsOfTheTrade, QUESTSTATE_RewardAwaits));
@@ -109,17 +109,17 @@ TEST_CASE("quests: A1Q3 Charsi's offer and the Malus turn-in") {
     CHECK(pQuest->nStateFlag == 5);
     CHECK(pBlock->bQuestAccepted == 1);
     CHECK(GameFlag(tPlayer.pGame, QUEST_ToolsOfTheTrade, QUESTSTATE_JustCompleted));
-    REQUIRE(tPlayer.pGame->pQuestControl->pTimer != pBefore);
-    CHECK(tPlayer.pGame->pQuestControl->pTimer->pfUpdate == D2Game::Quests::QUESTS::A1Q6::QuestUpdate);
+    REQUIRE(tPlayer.pGame->hsQuestList->pTimer != pBefore);
+    CHECK(tPlayer.pGame->hsQuestList->pTimer->pfUpdate == D2Game::Quests::QUESTS::A1Q6::QuestUpdate);
     // With the Malus at another state and bSequenceReady: the next quest's filter is run directly.
     ClearRecord(pRecord);
     REQUIRE(GiveItem(tPlayer, kMalus) != nullptr);
     pQuest->nStateFlag = 3;
     pBlock->bSequenceReady = 1;
-    pBefore = tPlayer.pGame->pQuestControl->pTimer;
+    pBefore = tPlayer.pGame->hsQuestList->pTimer;
     Talk(kCharsi, 0xa3);
     CHECK(pQuest->nStateFlag == 3);
-    CHECK(tPlayer.pGame->pQuestControl->pTimer != pBefore);
+    CHECK(tPlayer.pGame->hsQuestList->pTimer != pBefore);
     CHECK_FALSE(HasItem(tPlayer, kMalus));
     // A Completed player: nothing at all.
     Q::SetPlayerCountToZero(&pBlock->sQuestGUID);
@@ -167,12 +167,12 @@ TEST_CASE("quests: A1Q3 using the Malus stand") {
     D2ObjectOperateFnArg tOp = OperateArg(tPlayer.pGame, tStand.Get(), tPlayer.pUnit);
 
     // A closed quest: the stand opens (mode 2), no Malus.
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     D2Common::Units::ChangeAnimMode(tStand.Get(), OBJECT_MODE_NEUTRAL);
     CHECK(A1Q3::OperateFuncUseMalus(&tOp) == 0);
     CHECK(tStand.Get()->eAnimMode.eObjectMode == OBJECT_MODE_OPENED);
     CHECK(tSpawns.Added(UNIT_ITEM).empty());
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     // Live, but the stand not neutral: nothing.
     pQuest->nStateFlag = 2;
     SetLevel(tPlayer, 8);
@@ -238,7 +238,7 @@ TEST_CASE("quests: A1Q3 using the Malus stand") {
     pBlock->nMalusMode = 2;
     A1Q3::CallbackUnknown1(pQuest, &tLost);
     CHECK(pBlock->nMalusMode == 2);
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     A1Q3::CallbackUnknown1(pQuest, &tLost);
     CHECK(pBlock->nQuestItemCount == 1);
 }
@@ -415,17 +415,17 @@ TEST_CASE("quests: A1Q3 gossip, level change and the three filters") {
     pQuest->nStateFlag = 5;
     A1Q3::StatusFilter(pQuest, tPlayer.pUnit, pRecord, pRecord, &nStatus);
     CHECK(nStatus == 0);
-    Set(tPlayer.pGame->pQuestControl->pQuestFlags, QUEST_ToolsOfTheTrade, QUESTSTATE_JustCompleted);
+    Set(tPlayer.pGame->hsQuestList->pQuestFlags, QUEST_ToolsOfTheTrade, QUESTSTATE_JustCompleted);
     A1Q3::StatusFilter(pQuest, tPlayer.pUnit, pRecord, pRecord, &nStatus);
     CHECK(nStatus == 4);
     SetLevel(tPlayer, 8);
     A1Q3::StatusFilter(pQuest, tPlayer.pUnit, pRecord, pRecord, &nStatus);
     CHECK(nStatus == 0xc);
     // A closed quest: 0, still true.
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     CHECK(A1Q3::StatusFilter(pQuest, tPlayer.pUnit, pRecord, pRecord, &nStatus));
     CHECK(nStatus == 0);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
 
     // SequenceFilter: state 0 live -> 1; in progress -> true; state 5 chains to Sisters (state 0
     // there: its QuestUpdate timer).
@@ -435,13 +435,13 @@ TEST_CASE("quests: A1Q3 gossip, level change and the three filters") {
     pQuest->nStateFlag = 3;
     CHECK(A1Q3::SequenceFilter(pQuest));
     D2QuestDataStrc * pSisters = Quest(tPlayer.pGame, QUESTINT_SistersToTheSlaughter);
-    pSisters->bIsNotIntroduction = 1;
+    pSisters->bInThisGame = 1;
     pSisters->nStateFlag = 0;
     pQuest->nStateFlag = 5;
-    D2QuestTimerStrc * pBefore = tPlayer.pGame->pQuestControl->pTimer;
+    D2QuestTimerStrc * pBefore = tPlayer.pGame->hsQuestList->pTimer;
     CHECK(A1Q3::SequenceFilter(pQuest));
-    REQUIRE(tPlayer.pGame->pQuestControl->pTimer != pBefore);
-    CHECK(tPlayer.pGame->pQuestControl->pTimer->pfUpdate == D2Game::Quests::QUESTS::A1Q6::QuestUpdate);
+    REQUIRE(tPlayer.pGame->hsQuestList->pTimer != pBefore);
+    CHECK(tPlayer.pGame->hsQuestList->pTimer->pfUpdate == D2Game::Quests::QUESTS::A1Q6::QuestUpdate);
 
     // ChangedLevelCallback: leaving town at state 2, not done: prev 1, state 3, Step0x03, slot 3 off.
     ClearRecord(pRecord);
@@ -467,7 +467,7 @@ TEST_CASE("quests: A1Q3 gossip, level change and the three filters") {
     CHECK(pQuest->nStateFlag == 2);
     CHECK(pQuest->sStateFunctions.pCallback[QUESTCALLBACK_CHANGEDLEVEL] == A1Q3::ChangedLevelCallback);
     // A closed quest unhooks the slot.
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     A1Q3::ChangedLevelCallback(pQuest, &tLeave);
     CHECK(pQuest->sStateFunctions.pCallback[QUESTCALLBACK_CHANGEDLEVEL] == nullptr);
 }

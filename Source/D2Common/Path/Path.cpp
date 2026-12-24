@@ -674,7 +674,7 @@ int32_t __stdcall GetInteractSize(UNIT * pUnit, int32_t nSizeX) {
     int nSize;
     if ((uint32_t)nSizeX <= 3) {
       nSize = gaUnitTypeInteractSizes[nSizeX];
-      if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) == UNIT_MONSTER && Monsters::MONSTERS::CanBeInTown(pUnit) && !DATATBLS::MonsterTbls::MonStatsGetFlagsByBitOffset(UnitGetClass(pUnit), interact)) {
+      if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) == UNIT_MONSTER && Monsters::MONSTERS::CanBeInTown(pUnit) && !DATATBLS::MonsterTbls::MonStatsGetFlagsByBitOffset(UnitGetClass(pUnit), MONFLAG_INTERACT)) {
         switch (nSize) {
           case 1:
             nSize = 3;
@@ -837,7 +837,7 @@ uint8_t __stdcall UpdateDirection(D2DynamicPathStrc * pDynamicPath) {
 // 1.14d mac: 00180c91
 void __stdcall SetNewDirection(D2DynamicPathStrc * pDynamicPath, uint8_t bDir) {
     UNIT_TYPE eUnitType;
-    if (bDir >= 0x40) {
+    if (bDir >= PATH_NUM_DIRECTIONS) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x672);
       exit(-1);
     }
@@ -1504,7 +1504,7 @@ static uint32_t sBuildDirectPathToTarget(D2DynamicPathStrc * pDynamicPath) {
     if (nXDistance < 0) {
       nXDistance = -nXDistance;
     }
-    if (nXDistance >= 100) {
+    if (nXDistance >= PATH_MAX_MISSILE_RANGE) {
       return 0;
     }
 
@@ -1512,7 +1512,7 @@ static uint32_t sBuildDirectPathToTarget(D2DynamicPathStrc * pDynamicPath) {
     if (nYDistance < 0) {
       nYDistance = -nYDistance;
     }
-    if (nYDistance >= 100) {
+    if (nYDistance >= PATH_MAX_MISSILE_RANGE) {
       return 0;
     }
 

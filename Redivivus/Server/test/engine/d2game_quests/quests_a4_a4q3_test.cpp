@@ -123,7 +123,7 @@ TEST_CASE("quests: A4Q3 Cain's lines accept the quest, hand over the soulstone a
     REQUIRE(pCain != nullptr);
     ClearForge(pRecord);
     memset(pBlock, 0, sizeof(*pBlock));
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 1;
     pQuest->sQuestGUID.nPlayerCount = 0;
     tPlayer.Drain();
@@ -166,7 +166,7 @@ TEST_CASE("quests: A4Q3 Cain's lines accept the quest, hand over the soulstone a
     Set(pRecord, QUEST_HellsForge, QUESTSTATE_RewardAwaits);
     Set(pRecord, QUEST_HellsForge, QUESTSTATE_JustCompleted);
     pTerror->nStateFlag = 0;
-    pTerror->bIsNotIntroduction = 1;
+    pTerror->bInThisGame = 1;
     pQuest->nStateFlagPrev = 0;
     A4Q3::ScrollMessageCallback(pQuest, &tTurnIn);
     CHECK(pQuest->nStateFlagPrev == 0xd);
@@ -282,7 +282,7 @@ TEST_CASE("quests: A4Q3 Cain's gossip follows the stage, the soulstone and the r
     ClearForge(pRecord);
     memset(pBlock, 0, sizeof(*pBlock));
     pQuest->sQuestGUID.nPlayerCount = 0;
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlagPrev = 0;
     auto Says = [&]() { return Gossip(A4Q3::NpcActivateCallback, pQuest, pGame, tPlayer.pUnit, pCain); };
 
@@ -320,9 +320,9 @@ TEST_CASE("quests: A4Q3 Cain's gossip follows the stage, the soulstone and the r
     CHECK(Says() == std::vector<int>{0x2a7});
     // Not introduced: silent; Completed: silent.
     pQuest->nStateFlag = 1;
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     CHECK(Says().empty());
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     Set(pRecord, QUEST_HellsForge, QUESTSTATE_Completed);
     CHECK(Says().empty());
     // RewardAwaits: row 2 (0x2a8); a participant: row 3 (0x2a8).
@@ -365,18 +365,18 @@ TEST_CASE("quests: A4Q3 the sequence filter, the pickup bump and the rejoin rest
     memset(pBlock, 0, sizeof(*pBlock));
 
     // SequenceFilter: introduced at 0 -> 1, true; mid-quest -> true; at 5 -> Terror's End's filter.
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 0;
     CHECK(A4Q3::SequenceFilter(pQuest));
     CHECK(pQuest->nStateFlag == 1);
     pQuest->nStateFlag = 3;
     CHECK(A4Q3::SequenceFilter(pQuest));
     pQuest->nStateFlag = 5;
-    pTerror->bIsNotIntroduction = 1;
+    pTerror->bInThisGame = 1;
     pTerror->nStateFlag = 0;
     CHECK(A4Q3::SequenceFilter(pQuest));
     CHECK(pTerror->nStateFlag == 1);
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     pQuest->nStateFlag = 0;
     pTerror->nStateFlag = 0;
     A4Q3::SequenceFilter(pQuest);
@@ -385,7 +385,7 @@ TEST_CASE("quests: A4Q3 the sequence filter, the pickup bump and the rejoin rest
 
     // ItemPickedUpCallback: introduced, journal not 0xd, state 0, not done -> state 1.
     D2QuestArgStrc tPick = MakeArg(pGame, 4, tPlayer.pUnit, nullptr);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlagPrev = 0;
     A4Q3::ItemPickedUpCallback(pQuest, &tPick);
     CHECK(pQuest->nStateFlag == 1);
@@ -454,10 +454,10 @@ TEST_CASE("quests: A4Q3 the hammer drops from its monster and the counters follo
 
     // MonsterKilledCallback: not introduced -> nothing; introduced -> 'hfh ' on the ground, count 1.
     D2QuestArgStrc tKill = MakeArg(pGame, 8, tPlayer.pUnit, pMonster);
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     A4Q3::MonsterKilledCallback(pQuest, &tKill);
     CHECK(tUnits.GroundItemsAdded() == 0);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     A4Q3::MonsterKilledCallback(pQuest, &tKill);
     CHECK(pBlock->nHammerDropCount == 1);
     CHECK(GroundCodes(tUnits) == std::vector<uint32_t>{kHammer});
@@ -523,10 +523,10 @@ TEST_CASE("quests: A4Q3 the forge takes the soulstone and breaks on the third ha
     memset(&tInit, 0, sizeof(tInit));
     tInit.pGame = pGame;
     tInit.pObject = pForge;
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     A4Q3::InitFuncHellForge(&tInit);
     CHECK(UnitGetMode(pForge) == OBJECT_MODE_SPECIAL0);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlagPrev = 0;
     A4Q3::InitFuncHellForge(&tInit);
     CHECK(UnitGetMode(pForge) == OBJECT_MODE_NEUTRAL);
