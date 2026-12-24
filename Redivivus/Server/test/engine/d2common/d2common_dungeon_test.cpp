@@ -170,7 +170,7 @@ TEST_CASE("d2common: the five towns by act number") {
     for (int i = 0; i < 6; ++i) {
         CHECK_FALSE(Dun::IsTownLevelId(aNot[i]));
     }
-    CHECK_FALSE(Dun::DrlgRoomIsRoomInTown(nullptr));
+    CHECK_FALSE(Dun::DungeonTestRoomTown(nullptr));
     CHECK(Dun::DrlgRoomGetLevelIdFromRoom(nullptr) == LEVEL_ID_NONE);
     CHECK(Dun::GetLevelIdFromPopulatedRoom(nullptr) == LEVEL_ID_NONE);
     CHECK(Dun::GetWarpDestinationLevel(nullptr, LEVEL_ColdPlains) == LEVEL_ID_NONE);
@@ -553,7 +553,7 @@ TEST_CASE("d2common: the shared game's Act I and its Blood Moor rooms") {
         // A room flagged 0x800000 (not populated, DrlgRoom.cpp line 0x26b) reports no level.
         const bool bUnpopulated = (p->pRoomEx->dwFlags & 0x800000) != 0;
         CHECK(Dun::GetLevelIdFromPopulatedRoom(p) == (bUnpopulated ? LEVEL_ID_NONE : LEVEL_BloodMoor));
-        CHECK_FALSE(Dun::DrlgRoomIsRoomInTown(p));
+        CHECK_FALSE(Dun::DungeonTestRoomTown(p));
         // The Blood Moor has no waypoint (Act I's first is in the Cold Plains).
         CHECK_FALSE(Dun::HasWaypoint(p));
         CHECK(Dun::GetWarpCoordinatesFromRoom(p) == &p->pRoomEx->ptDrlgLevel->sWarpCoordinates);

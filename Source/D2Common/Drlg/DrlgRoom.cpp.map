@@ -1751,7 +1751,7 @@
       ]
     },
     {
-      "name": "GetDrlgFromRoomEx",
+      "name": "DrlgRoomGetDrlg",
       "address": "0066c0b0",
       "lines": [
         {
@@ -1761,7 +1761,7 @@
       ],
       "namespace": "D2Common::Drlg::DrlgRoom",
       "calledFunctions": [
-        "GetDrlgFromRoomEx",
+        "DrlgRoomGetDrlg",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"

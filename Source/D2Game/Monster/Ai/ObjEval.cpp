@@ -277,7 +277,7 @@ void __fastcall CalcCounterAttackDamage(::SGAMEDATA * pGame, ::UNIT * pUnit, ::U
     D2DamageStrc sDamage;
     ROOM* pRoom = D2Common::Units::UnitGetRoom(pEnemy);
     D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-    BOOL bResult = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom);
+    BOOL bResult = D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(pRoom);
     if (bResult) {
       return;
     }

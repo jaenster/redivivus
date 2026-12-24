@@ -74,7 +74,7 @@ using ::D2Common::Units::GetTypeInline;
 // 1.14d mac: 00248596
 BOOL __fastcall SrvStFuncPsychicHammer(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     ::UNIT* pTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
-    if (pTarget && !D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(D2Common::Units::UnitGetRoom(pUnit)) && !D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(D2Common::Units::UnitGetRoom(pTarget))) {
+    if (pTarget && !D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(D2Common::Units::UnitGetRoom(pUnit)) && !D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(D2Common::Units::UnitGetRoom(pTarget))) {
       return GetTypeInline(pTarget) <= UNIT_MONSTER;
     }
 
@@ -256,7 +256,7 @@ static void __stdcall sHandleWarCryStun(D2StatListExStrc * pStatList, D2DamageSt
     }
 
     int nEffSkillLvl = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, STATS_MODIFIERLIST_LEVEL, 0);
-    int nCurrentSkillLvl = D2Common::Skills::GetSkillLevel(pUnit, D2Common::Skills::GetSkillByEnum(pUnit, eSkill), 1);
+    int nCurrentSkillLvl = D2Common::Skills::SkillsGetLevel(pUnit, D2Common::Skills::GetSkillByEnum(pUnit, eSkill), 1);
     if (nCurrentSkillLvl > nEffSkillLvl) {
       nEffSkillLvl = nCurrentSkillLvl;
     }
@@ -298,7 +298,7 @@ static void __stdcall AddChargeUpDamageRange(::UNIT * pUnit, D2StatListExStrc * 
     }
 
     const int nItemSkillLvl = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, STATS_MODIFIERLIST_LEVEL, 0);
-    const int nCurrentSkillLvl = D2Common::Skills::GetSkillLevel(pUnit, D2Common::Skills::GetSkillByEnum(pUnit, eSkill), 1);
+    const int nCurrentSkillLvl = D2Common::Skills::SkillsGetLevel(pUnit, D2Common::Skills::GetSkillByEnum(pUnit, eSkill), 1);
     const int nSkillLvl = nCurrentSkillLvl > nItemSkillLvl ? nCurrentSkillLvl : nItemSkillLvl;
     if (nSkillLvl <= 0) {
       return;
@@ -338,7 +338,7 @@ void __stdcall ApplyChargeUpDamage(::UNIT * pUnit, D2StatListExStrc * pStatList,
     }
 
     int nSkillLvl = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, STATS_MODIFIERLIST_LEVEL, 0);
-    int nChargeLevel = D2Common::Skills::GetSkillLevel(pUnit, D2Common::Skills::GetSkillByEnum(pUnit, eSkill), 1);
+    int nChargeLevel = D2Common::Skills::SkillsGetLevel(pUnit, D2Common::Skills::GetSkillByEnum(pUnit, eSkill), 1);
     if (nChargeLevel > nSkillLvl) {
       nSkillLvl = nChargeLevel;
     }
@@ -384,7 +384,7 @@ static void __stdcall sApplyChargeUpConvertDamage(::UNIT * pUnit, D2StatListExSt
     }
 
     int nSkillLvl = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, STATS_MODIFIERLIST_LEVEL, 0);
-    int nChargeLevel = D2Common::Skills::GetSkillLevel(pUnit, D2Common::Skills::GetSkillByEnum(pUnit, eSkill), 1);
+    int nChargeLevel = D2Common::Skills::SkillsGetLevel(pUnit, D2Common::Skills::GetSkillByEnum(pUnit, eSkill), 1);
     if (nChargeLevel > nSkillLvl) {
       nSkillLvl = nChargeLevel;
     }
@@ -734,7 +734,7 @@ static void __fastcall SpawnMissileRing(uint32_t dwUnused, int32_t pUnit, ::SGAM
     }
 }
 
-// GetXPosFromDynamicPathUnit as BuildSpiralMissilePath expands it: the three arms meet in one
+// UnitGetGameX as BuildSpiralMissilePath expands it: the three arms meet in one
 // result that is stored once, where the D2Common twin GetXPosFromDynamicPathUnitInline stores each arm.
 static inline int32_t GetXPosFromDynamicPathUnitOneExit(::UNIT * pUnit) {
     int32_t nXPos;
@@ -750,7 +750,7 @@ static inline int32_t GetXPosFromDynamicPathUnitOneExit(::UNIT * pUnit) {
     return nXPos;
 }
 
-// GetYPosFromDynamicPathUnit in the same one-result form.
+// UnitGetGameY in the same one-result form.
 static inline int32_t GetYPosFromDynamicPathUnitOneExit(::UNIT * pUnit) {
     int32_t nYPos;
     UNIT_TYPE eUnitType = pUnit->eType;
@@ -1079,7 +1079,7 @@ void __fastcall ReleaseChargeUpAttack(::SGAMEDATA * pGame, ::UNIT * pUnit, D2Dam
       D2SkillsTxt* pSkillsTxt = D2Common::Skills::GetLine(eSkillId);
       if (pSkillsTxt) {
         int nSkillLevel = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, STATS_MODIFIERLIST_LEVEL, 0);
-        int nCurrentLevel = D2Common::Skills::GetSkillLevel(pUnit, D2Common::Skills::GetSkillByEnum(pUnit, eSkillId), 1);
+        int nCurrentLevel = D2Common::Skills::SkillsGetLevel(pUnit, D2Common::Skills::GetSkillByEnum(pUnit, eSkillId), 1);
         if (nCurrentLevel > nSkillLevel) {
           nSkillLevel = nCurrentLevel;
         }
@@ -1405,7 +1405,7 @@ BOOL __fastcall SrvDoFuncChargeReleaseScatterMissiles(::SGAMEDATA * pGame, ::UNI
       return nullptr;
     }
 
-    if (!(pSkillsTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]) && D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom)) {
+    if (!(pSkillsTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]) && D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(pRoom)) {
       return nullptr;
     }
 
@@ -1466,11 +1466,11 @@ BOOL __fastcall SrvDoFuncSummonBladeSentinel(::SGAMEDATA * pGame, ::UNIT * pUnit
     }
 
     D2Common::Stats::StatsEx::SetUnitStat(pSummon, STATS_LEVEL, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_LEVEL, 0), 0);
-    UNIT::SUnit::RelocateUnit(pGame, pSummon, D2Common::Units::UnitGetRoom(pUnit), D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), 0, 0);
+    UNIT::SUnit::RelocateUnit(pGame, pSummon, D2Common::Units::UnitGetRoom(pUnit), D2Common::Units::UnitGetGameX(pUnit), D2Common::Units::UnitGetGameY(pUnit), 0, 0);
     D2MonsterAiCmdStrc sAiCmdArgs = {0};
     sAiCmdArgs.nCmdArg[0] = 0;
-    sAiCmdArgs.nCmdArg[1] = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-    sAiCmdArgs.nCmdArg[2] = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+    sAiCmdArgs.nCmdArg[1] = D2Common::Units::UnitGetGameX(pUnit);
+    sAiCmdArgs.nCmdArg[2] = D2Common::Units::UnitGetGameY(pUnit);
     sAiCmdArgs.nCmdArg[3] = nTargetX;
     sAiCmdArgs.nCmdArg[4] = nTargetY;
     D2_UNWRITTEN_CMD_ARGS(0x5d6133, sAiCmdArgs, 5, 4);  // SrvDoFuncSummonBladeSentinel: every arg stored
@@ -1941,7 +1941,7 @@ static void __stdcall sApplyLevelScaledBuffs(::SGAMEDATA * pGame, D2SkillsTxt * 
       nHpBonusPerLevelPct = pSkillsTxt2->Param[0];
     }
 
-    int32_t nValue = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pUnit);
+    int32_t nValue = D2Common::Stats::StatsEx::StatsGetCurrentMaxHP(pUnit);
     int32_t nHpBonus = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nValue, (nSkillLvl - 1) * nHpBonusPerLevelPct, 100);
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_MAXHP, nValue + nHpBonus, 0);
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_HITPOINTS, nValue + nHpBonus, 0);
@@ -2113,7 +2113,7 @@ BOOL __fastcall SrvDoFuncDragonTailFireExplosion(::SGAMEDATA * pGame, ::UNIT * p
       nRadius = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->aurarangecalc, eSkill, nSkillLvl);
       nCollisionFlags = 0;
       pExplosionDamage = &sFireExplosionDamage;
-      SkillsServer::ApplyAreaDamage(pGame, pUnit, D2Common::Units::GetXPosFromDynamicPathUnit(pTarget), D2Common::Units::GetYPosFromDynamicPathUnit(pTarget), nRadius, pExplosionDamage, nCollisionFlags);
+      SkillsServer::ApplyAreaDamage(pGame, pUnit, D2Common::Units::UnitGetGameX(pTarget), D2Common::Units::UnitGetGameY(pTarget), nRadius, pExplosionDamage, nCollisionFlags);
     }
 
     return 1;
@@ -2153,7 +2153,7 @@ void __fastcall OnConversionExpire(::UNIT * pUnit, eD2States eState, D2StatListE
     if (pConversionStats) {
       int nConvLevel = D2Common::Stats::StatsEx::GetBaseStatValue(pConversionStats, STATS_CONVERSION_LEVEL, 0);
       int nConvMaxHp = D2Common::Stats::StatsEx::GetBaseStatValue(pConversionStats, STATS_CONVERSION_MAXHP, 0);
-      int nMaxHp = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pUnit) >> 8;
+      int nMaxHp = D2Common::Stats::StatsEx::StatsGetCurrentMaxHP(pUnit) >> 8;
       int nHp = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nConvMaxHp, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_HITPOINTS, 0) >> 8, nMaxHp);
       nHp = min(max(nHp, 1), nMaxHp); // steer-ok: windef.h min/max macros
       D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_LEVEL, nConvLevel, 0);
@@ -2224,7 +2224,7 @@ static BOOL __stdcall sApplyConversionToUnit(::UNIT * pUnit, ::SGAMEDATA * pGame
       D2Common::Stats::StatsEx::SetState(pStatList, UNIT_STATE_CONVERSION_SAVE);
       D2Common::Stats::StatsEx::AttachStatListToUnit(pUnit, pStatList, 1);
       nHpScaledFull = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_HITPOINTS, 0) >> 8;
-      nMaxHpShifted = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pUnit) >> 8;
+      nMaxHpShifted = D2Common::Stats::StatsEx::StatsGetCurrentMaxHP(pUnit) >> 8;
       D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, STATS_CONVERSION_LEVEL, nExpireFrame, 0);
       D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, STATS_CONVERSION_MAXHP, nMaxHpShifted, 0);
       nHpShifted = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nHpScaledFull, nCasterLevel, nExpireFrame);
@@ -2542,7 +2542,7 @@ BOOL __fastcall SrvDoFuncBladeShieldActivate(::SGAMEDATA * pGame, ::UNIT * pUnit
     if (pSkill) {
       ROOM* pRoom;
       pRoom = D2Common::Units::UnitGetRoom(pUnit);
-      bIsInTown = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom);
+      bIsInTown = D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(pRoom);
       if (!bIsInTown) {
         SrvDoFuncBladeShieldSpinDamage(pGame, pUnit, eSkill, nSkillLvl);
       }

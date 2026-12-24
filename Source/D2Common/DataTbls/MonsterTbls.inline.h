@@ -52,7 +52,7 @@ __attribute__((noinline)) inline D2MonStats2Txt * __fastcall MonStatsGetMonStats
 
 #ifndef D2_DEFINED_INLINE_00457490
 #define D2_DEFINED_INLINE_00457490
-inline BOOL __fastcall MonStatsGetFlagsByBitOffset(int32_t nMonStatsId, TxtMonStatsField0x0c nBitOffset) {
+inline BOOL __fastcall MonsterClassTestFlag(int32_t nMonStatsId, TxtMonStatsField0x0c nBitOffset) {
     D2MonStatsTxt* pMonStatsTxt = nMonStatsId >= 0 && nMonStatsId < ITEMS::Items::sgptDataTable->nMonsterStats ? ITEMS::Items::sgptDataTable->ptMonsterStats + nMonStatsId : nullptr;
     if (!pMonStatsTxt) {
       return 0;
@@ -72,7 +72,7 @@ inline uint32_t MONSTATS_TestFlagInline(const D2MonStatsTxt * pMonStatsTxt, TxtM
     return (uint32_t)pMonStatsTxt->aFlagBytes[(int)nFlag >> 3] & Fog::BitBuffer::gadwBitMasks[nFlag & 7];
 }
 
-__attribute__((noinline)) inline int32_t __fastcall MonStatsGetBaseId(UNIT * pUnit) {
+__attribute__((noinline)) inline int32_t __fastcall MonsterGetClassBase(UNIT * pUnit) {
     if (!pUnit || pUnit->eType != UNIT_MONSTER) {
       return -1;
     }

@@ -143,8 +143,8 @@ TEST_CASE("d2game items2: an opened object closes over a standing unit and opens
     D2Common::Units::GetCoords(pObject, &tAt);
     ROOM * pRoom = D2Common::Units::UnitGetRoom(pObject);
     REQUIRE(pRoom != nullptr);
-    const uint32_t nSizeX = D2Common::Units::GetUnitSizeX(pObject);
-    const uint32_t nSizeY = D2Common::Units::GetUnitSizeY(pObject);
+    const uint32_t nSizeX = D2Common::Units::UnitCalculateSizeX(pObject);
+    const uint32_t nSizeY = D2Common::Units::UnitCalculateSizeY(pObject);
     // The case needs the object's own footprint free of players, monsters and corpses (0x8180).
     REQUIRE(D2Common::Collision::CheckCollisionVector(pRoom, tAt.x, tAt.y, nSizeX, nSizeY, 0x8180) == COLBIT_NONE);
 

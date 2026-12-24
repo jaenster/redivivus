@@ -124,7 +124,7 @@ void __fastcall HandleMercListPacket(D2SCmdNpcHailStartStrc * pPacket) {
       return;
     }
 
-    pInteractedNpc = GetInteractedUnit();
+    pInteractedNpc = UINPCMenuGetActive();
     if (!(!pInteractedNpc && sgUIState.pBitBuffer)) {
       return;
     }
@@ -177,7 +177,7 @@ int __stdcall ShowMercResurrectDialog() {
       return 0;
     }
 
-    if (GAME::RosterPets::GetRosterPetGUID(UNIT::Player::GetPlayerUnitUI(), 7, 0) == -1 && (!GAME::Game::CheckExpansion() || !GAME::RosterPets::CountRostersForUnitFilterBySkill(UNIT::Player::GetPlayerUnitUI(), 7) && (uint16_t)nMercNameId == 0xffff)) {
+    if (GAME::RosterPets::GetRosterPetGUID(UNIT::Player::GetPlayerUnitUI(), 7, 0) == -1 && (!GAME::Game::CheckExpansion() || !GAME::RosterPets::RosterPetsCountOfType(UNIT::Player::GetPlayerUnitUI(), 7) && (uint16_t)nMercNameId == 0xffff)) {
       HireMerc();
       return 0;
     }

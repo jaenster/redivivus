@@ -297,8 +297,8 @@ TEST_CASE("quests: A5Q3 Malah's scroll frees Anya and both rewards complete the 
     CHECK(Has(pRecord, QUEST_PrisonOfIce, QUESTSTATE_JustCompleted));
     CHECK(Has(pRecord, QUEST_PrisonOfIce, QUESTSTATE_RewardAwaits));
     CHECK(pBlock->bTransformComplete == 1);
-    CHECK(pBlock->nTransformX == D2Common::Units::GetXPosFromDynamicPathUnit(pIce));
-    CHECK(pBlock->nTransformY == D2Common::Units::GetYPosFromDynamicPathUnit(pIce));
+    CHECK(pBlock->nTransformX == D2Common::Units::UnitGetGameX(pIce));
+    CHECK(pBlock->nTransformY == D2Common::Units::UnitGetGameY(pIce));
     REQUIRE(pGame->hsQuestList->pTimer != pTimerBefore);
     CHECK(pGame->hsQuestList->pTimer->pfUpdate == A5Q3::TransformFrozenAnya);
     CHECK(pGame->hsQuestList->pTimer->dwTimeout == 1);
@@ -354,7 +354,7 @@ TEST_CASE("quests: A5Q3 Malah's scroll frees Anya and both rewards complete the 
     REQUIRE(aNew.size() == 1);
     const uint32_t nCode = (uint32_t)D2Common::DATATBLS::ItemTbls::ItemsGetLine(UnitGetClass(aNew[0]))->dwCode;
     CHECK((nCode == Code("ba1 ") || nCode == Code("ba2 ") || nCode == Code("ba3 ") || nCode == Code("ba4 ") || nCode == Code("ba5 ")));
-    CHECK(D2Common::ITEMS::Items::GetItemQuality(aNew[0]) == QUALITY_RARE);
+    CHECK(D2Common::ITEMS::Items::ITEMSDataGetModType(aNew[0]) == QUALITY_RARE);
     CHECK(HasAlert(p->Drain(), 33, 0x10));
     CHECK(Has(pRecord, QUEST_PrisonOfIce, QUESTSTATE_Step0x09));
     CHECK(Has(pRecord, QUEST_PrisonOfIce, QUESTSTATE_Completed));

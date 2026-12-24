@@ -642,9 +642,9 @@ void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestA
       pGame = pQuestArgs->pGame;
       pPlayerData = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer);
       pWaypoint = pPlayerData->pWaypoint[pGame->bDifficultyLevel];
-      bQuestState = D2Common::Waypoints::FindWaypointIdByLevelId(LEVEL_HallsOfPain, (int16_t*)&nWaypointId);
+      bQuestState = D2Common::Waypoints::WaypointRecordConvertLevelId(LEVEL_HallsOfPain, (int16_t*)&nWaypointId);
       if (bQuestState) {
-        _bHasWaypoint = D2Common::Waypoints::CheckWaypoint(pWaypoint, (uint16_t)nWaypointId);
+        _bHasWaypoint = D2Common::Waypoints::WaypointRecordTestFlag(pWaypoint, (uint16_t)nWaypointId);
         if (!_bHasWaypoint) {
           pA5Q4Data->bWaypointNotActivated = 1;
           return;

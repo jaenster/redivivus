@@ -174,8 +174,8 @@ TEST_CASE("unitgame: a joined player shows in the client, unit count and unit ex
                 bFound = true;
                 CHECK(r.nClassId == 3);
                 CHECK(std::string(r.szCharName) == "ExportPal");
-                CHECK(r.nPosX == D2Common::Units::GetXPosFromDynamicPathUnit(tP.pUnit));
-                CHECK(r.nPosY == D2Common::Units::GetYPosFromDynamicPathUnit(tP.pUnit));
+                CHECK(r.nPosX == D2Common::Units::UnitGetGameX(tP.pUnit));
+                CHECK(r.nPosY == D2Common::Units::UnitGetGameY(tP.pUnit));
             }
         }
         CHECK(bFound);

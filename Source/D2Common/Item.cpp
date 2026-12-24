@@ -99,7 +99,7 @@ BOOL __fastcall UpdateSetItemStates(UNIT * pUnit, uint32_t nEquippedMask) {
     if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) != UNIT_ITEM) {
       return FALSE;
     }
-    if (ITEMS::Items::GetItemQuality(pUnit) != 5) {
+    if (ITEMS::Items::ITEMSDataGetModType(pUnit) != 5) {
       return FALSE;
     }
 
@@ -153,7 +153,7 @@ BOOL __fastcall ManageSetBonusStatList(UNIT * pUnit, UNIT * pUnit2, int32_t nMod
       return 0;
     }
     // codegen-chosen: the null guards written out in the type tests, as the original evaluates them
-    if (!pUnit || !pUnit2 || (!pUnit2 ? NUM_UNITTYPE : UnitGetType(pUnit2)) != UNIT_ITEM || ITEMS::Items::GetItemQuality(pUnit2) != 5) {
+    if (!pUnit || !pUnit2 || (!pUnit2 ? NUM_UNITTYPE : UnitGetType(pUnit2)) != UNIT_ITEM || ITEMS::Items::ITEMSDataGetModType(pUnit2) != 5) {
       return 0;
     }
     if ((!pUnit ? NUM_UNITTYPE : UnitGetType(pUnit)) == UNIT_ITEM && ITEMS::Items::CheckItemDataItemQualityIsMagicOrBetter(pUnit)) {

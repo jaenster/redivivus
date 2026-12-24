@@ -1248,7 +1248,7 @@ void __fastcall MonumodRollNameSeed(::UNIT * pUnit, int32_t nIndex, BOOL bUnique
 // 1.14d mac: 001e69da
 static void sIncreaseMonsterHp(::UNIT * pUnit, uint32_t nUmodConstant) {
     int nHpBonus;
-    int nBaseHp = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pUnit);
+    int nBaseHp = D2Common::Stats::StatsEx::StatsGetCurrentMaxHP(pUnit);
     if (nBaseHp > 0x100000) {
       if (nBaseHp >> 4 < 100) {
         nHpBonus = (int)((int64_t)nBaseHp * (int64_t)(int)nUmodConstant / 100);
@@ -1368,7 +1368,7 @@ void __fastcall MonumodApplyChampionStats(::UNIT * pUnit, int32_t nIndex, BOOL b
     if (pDiffLevels) {
       nDamageBonus = pDiffLevels->ChampionDamageBonus * nDamageBonus / 100;
       nToHitBonus = pDiffLevels->ChampionDamageBonus * nToHitBonus / 100;
-      nBaseMonId = D2Common::DATATBLS::MonsterTbls::MonStatsGetBaseId(pUnit);
+      nBaseMonId = D2Common::DATATBLS::MonsterTbls::MonsterGetClassBase(pUnit);
       nBaseMonId = D2Common::DATATBLS::MonsterTbls::CheckClassId(nBaseMonId);
       if (nBaseMonId == 0x76) {
         nDamageBonus /= 2;
@@ -1487,7 +1487,7 @@ void __fastcall MonumodApplyBerserk(::UNIT * pUnit, int32_t nIndex, BOOL bUnique
     if (pDiffLevels) {
       nDamageBonus = pDiffLevels->ChampionDamageBonus * 300 / 100;
       nHitBonus = nDamageBonus;
-      const int32_t nMonsterId = D2Common::DATATBLS::MonsterTbls::MonStatsGetBaseId(pUnit);
+      const int32_t nMonsterId = D2Common::DATATBLS::MonsterTbls::MonsterGetClassBase(pUnit);
       if (D2Common::DATATBLS::MonsterTbls::CheckClassId(nMonsterId) == 0x76) {
         nDamageBonus /= 2;
       }
@@ -1799,7 +1799,7 @@ void __fastcall ExtraStrong(::UNIT * pUnit, int32_t nIndex, BOOL bUnique) {
     if (pDiffLevels) {
       nDamageBonus = pDiffLevels->ChampionDamageBonus * nDamageBonus / 100;
       nToHitBonus = pDiffLevels->ChampionDamageBonus * nToHitBonus / 100;
-      int32_t nBaseClassId = D2Common::DATATBLS::MonsterTbls::MonStatsGetBaseId(pUnit);
+      int32_t nBaseClassId = D2Common::DATATBLS::MonsterTbls::MonsterGetClassBase(pUnit);
       if (nBaseClassId >= 0 && nBaseClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats && nBaseClassId == 0x76) {
         nDamageBonus /= 2;
       }
@@ -2300,7 +2300,7 @@ void __fastcall ShadowDeathNova(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t dw
     if (pOwner) {
       D2SkillStrc* pSkill = D2Common::Skills::GetSkillByEnum(pOwner, SKILL_SHADOWWARRIOR);
       if (pSkill) {
-        nSkillLevel = D2Common::Skills::GetSkillLevel(pOwner, pSkill, 1) / 2 + 1;
+        nSkillLevel = D2Common::Skills::SkillsGetLevel(pOwner, pSkill, 1) / 2 + 1;
       }
     }
 
@@ -2730,7 +2730,7 @@ void __fastcall StealPotionFromBelt(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_
 
         D2Common::ITEMS::Items::EditItemDataItemFlag(pClonedItem, ITEM_FLAG_NEW, 1);
         ITEMS::Items::Drop::DropItem(pGame, pTargetPlayer, pClonedItem, pDropRoom, ptDropPos.x, ptDropPos.y);
-        int nBeltColumn = D2Common::Units::GetXPosFromDynamicPathUnit(pBeltItem);
+        int nBeltColumn = D2Common::Units::UnitGetGameX(pBeltItem);
         ITEMS::ItemMode::ConsumeItemAndRemove(pGame, pTargetPlayer, pBeltItem);
         ITEMS::ItemMode::SortBeltColumn(pGame, pTargetPlayer, nBeltColumn);
         return;
@@ -2849,16 +2849,16 @@ void __fastcall MissileSplitOnHit(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t 
       nTargetX = D2Common::PATH::DynamicPath::GetXSP1(pMissileDynPath);
       nTargetY = D2Common::PATH::DynamicPath::GetYSP1(pMissileDynPath);
     } else {
-      nTargetX = D2Common::Units::GetXPosFromDynamicPathUnit(pTarget);
-      nTargetY = D2Common::Units::GetYPosFromDynamicPathUnit(pTarget);
+      nTargetX = D2Common::Units::UnitGetGameX(pTarget);
+      nTargetY = D2Common::Units::UnitGetGameY(pTarget);
     }
 
     D2Common::Seed::InitDefault(&sSeed);
     D2Common::Seed::InitSeedParam666(&sSeed, 0x53454953);
     sSeed.nSeedHigh = UnitGetId(pOwnerUnit);
-    int32_t nMissileLevel = D2Common::Units::GetXPosFromDynamicPathUnit(pOwnerUnit);
+    int32_t nMissileLevel = D2Common::Units::UnitGetGameX(pOwnerUnit);
     int nOwnerDirSignX = nMissileLevel - nTargetX;
-    nMissileLevel = D2Common::Units::GetYPosFromDynamicPathUnit(pOwnerUnit);
+    nMissileLevel = D2Common::Units::UnitGetGameY(pOwnerUnit);
     int nDirSignX = nMissileLevel - nTargetY;
     if (nOwnerDirSignX < 0) {
       nOwnerDirSignX = -1;
@@ -2961,7 +2961,7 @@ void __fastcall SelfResurrect(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t dwUn
       return;
     }
 
-    eCollisionFlags eCollision = D2Common::Collision::CheckCollisionBlockAllType(D2Common::Units::UnitGetRoom(pUnit), D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), 1, 0x3c01);
+    eCollisionFlags eCollision = D2Common::Collision::CheckCollisionBlockAllType(D2Common::Units::UnitGetRoom(pUnit), D2Common::Units::UnitGetGameX(pUnit), D2Common::Units::UnitGetGameY(pUnit), 1, 0x3c01);
     if (eCollision != COLBIT_NONE) {
       GAME::Event::SetEvent(pGame, pUnit, 7, pGame->dwGameFrame + 1 + pMonStatsTxt->aip[0][pGame->bDifficultyLevel] * 10, 0, 0);
       return;
@@ -4022,7 +4022,7 @@ uint8_t __fastcall GetHpPercent128(::UNIT * pUnit) {
     }
 
     int nHp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_HITPOINTS, 0) >> 8;
-    int32_t nMaxHp = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pUnit) >> 8;
+    int32_t nMaxHp = D2Common::Stats::StatsEx::StatsGetCurrentMaxHP(pUnit) >> 8;
     int nMaxHpShifted = nMaxHp;
     if (nMaxHpShifted > 0 && nHp < nMaxHpShifted) {
       return (uint8_t)((nHp << 7) / nMaxHpShifted);

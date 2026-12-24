@@ -27,7 +27,7 @@ inline UNIT_TYPE __fastcall GetType(UNIT * pUnit) {
     return eUnitType;
 }
 
-__attribute__((noinline)) inline uint32_t __fastcall CheckFlags(UNIT * pUnit, eD2UnitFlags nFlagsC4) {
+__attribute__((noinline)) inline uint32_t __fastcall UnitTestFlag(UNIT * pUnit, eD2UnitFlags nFlagsC4) {
     if (!pUnit) {
       return 0;
     }
@@ -59,7 +59,7 @@ inline eD2PlayerAnimMode __fastcall GetAnimMode(UNIT * pUnit) {
     return pUnit->eAnimMode.ePlayerMode;
 }
 
-__attribute__((noinline)) inline int32_t __fastcall GetXPosFromDynamicPathUnit(UNIT * pUnit) {
+__attribute__((noinline)) inline int32_t __fastcall UnitGetGameX(UNIT * pUnit) {
     UNIT_TYPE eUnitType = pUnit->eType;
     if (eUnitType != UNIT_OBJECT && ((int)eUnitType <= 3 || (int)eUnitType > 5)) {
       int32_t nXPos;
@@ -74,7 +74,7 @@ __attribute__((noinline)) inline int32_t __fastcall GetXPosFromDynamicPathUnit(U
     return pUnit->pPath.pStaticPath->nPosX;
 }
 
-__attribute__((noinline)) inline int32_t __fastcall GetYPosFromDynamicPathUnit(UNIT * pUnit) {
+__attribute__((noinline)) inline int32_t __fastcall UnitGetGameY(UNIT * pUnit) {
     UNIT_TYPE eUnitType = pUnit->eType;
     if (eUnitType != UNIT_OBJECT && ((int)eUnitType <= 3 || (int)eUnitType > 5)) {
       int32_t nYPos;

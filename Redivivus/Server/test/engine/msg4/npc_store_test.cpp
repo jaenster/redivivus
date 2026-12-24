@@ -106,14 +106,14 @@ TEST_CASE("msg4: 0x37 identifies the gambled item the player was shown and nothi
     pData->nInteractedNPCsRelated = 0;
     CHECK(Send(tPlayer, Pkt(0x37).U32(0x7fffff00)) == kBadData);
     CHECK(Send(tPlayer, Pkt(0x37).U32(UnitGetId(pItem))) == kBadParams);
-    CHECK(CItems::CheckItemFlag(pItem, ITEM_FLAG_IDENTIFIED, __LINE__, (char *)__FILE__) == 0);
+    CHECK(CItems::ITEMSDataTestFlagsDebug(pItem, ITEM_FLAG_IDENTIFIED, __LINE__, (char *)__FILE__) == 0);
     // The item BuyItem recorded (nInteractedNPCsRelated): CheckCanIdentify identifies it.
     pData->nInteractedNPCsRelated = UnitGetId(pItem);
     CHECK(Send(tPlayer, Pkt(0x37).U32(UnitGetId(pItem))) == kOk);
-    CHECK(CItems::CheckItemFlag(pItem, ITEM_FLAG_IDENTIFIED, __LINE__, (char *)__FILE__) != 0);
+    CHECK(CItems::ITEMSDataTestFlagsDebug(pItem, ITEM_FLAG_IDENTIFIED, __LINE__, (char *)__FILE__) != 0);
     // Identified already: the second confirm leaves it so.
     CHECK(Send(tPlayer, Pkt(0x37).U32(UnitGetId(pItem))) == kOk);
-    CHECK(CItems::CheckItemFlag(pItem, ITEM_FLAG_IDENTIFIED, __LINE__, (char *)__FILE__) != 0);
+    CHECK(CItems::ITEMSDataTestFlagsDebug(pItem, ITEM_FLAG_IDENTIFIED, __LINE__, (char *)__FILE__) != 0);
     // Wrong size: bad params.
     CHECK(Send(tPlayer, Pkt(0x37)) == kBadParams);
     pData->nInteractedNPCsRelated = nSaved;

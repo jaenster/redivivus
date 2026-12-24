@@ -2107,7 +2107,7 @@
         "GetLevelIdFromPopulatedRoom",
         "GetObjectLevelRng",
         "DrlgRoomHasOutdoorBorder",
-        "DrlgRoomIsRoomInTown",
+        "DungeonTestRoomTown",
         "GetNumberOfPopulatedRoomsInLevel",
         "sRollAndDispatchPopulateFunc"
       ],

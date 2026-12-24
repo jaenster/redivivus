@@ -1227,7 +1227,7 @@ void __fastcall SpawnFrozenAnya(::SGAMEDATA * pGame, ::UNIT * pUnit) {
       return;
     }
 
-    ::UNIT* pFrozenAnya = UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0x22e, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), pGame, D2Common::Units::UnitGetRoom(pUnit), true, OBJECT_MODE_NEUTRAL, 0);
+    ::UNIT* pFrozenAnya = UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0x22e, D2Common::Units::UnitGetGameX(pUnit), D2Common::Units::UnitGetGameY(pUnit), pGame, D2Common::Units::UnitGetRoom(pUnit), true, OBJECT_MODE_NEUTRAL, 0);
     if (pFrozenAnya) {
       pFrozenAnya->eUnitFlags |= UNITFLAG_ISRESURRECT | UNITFLAG_ISINIT;
       pQuestSpecificData->bFrozenAnyaSpawning = '\x01';
@@ -1658,9 +1658,9 @@ BOOL __fastcall OperateFuncRescueAnyaFromPortal(D2ObjectOperateFnArg * pOperatio
             UNIT::SUnit::IteratePlayerOrMonsterUnits(pOperation->sArg.pGame, 0, pOperation->hPlayer, (::fpExecuteOnUnitFunction)SetCannotComplete);
             if (!pA5Q3Data->bTransformComplete) {
               pA5Q3Data->bTransformComplete = 1;
-              nTransformCoord = D2Common::Units::GetXPosFromDynamicPathUnit(pOperation->sArg.hObject);
+              nTransformCoord = D2Common::Units::UnitGetGameX(pOperation->sArg.hObject);
               pA5Q3Data->nTransformX = nTransformCoord;
-              nTransformCoord = D2Common::Units::GetYPosFromDynamicPathUnit(pOperation->sArg.hObject);
+              nTransformCoord = D2Common::Units::UnitGetGameY(pOperation->sArg.hObject);
               pA5Q3Data->nTransformY = nTransformCoord;
               AddQuestTimer(pPrisonQuest, TransformFrozenAnya, 1);
               D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(D2Common::Units::UnitGetRoom(pOperation->sArg.hObject), 0);

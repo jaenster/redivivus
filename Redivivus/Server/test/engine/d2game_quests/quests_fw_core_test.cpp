@@ -331,8 +331,8 @@ TEST_CASE("quests: framework OnMonsterKilled sends event 8 to the dead unit's qu
     CHECK(SpyCalls().size() == 1);
     // ... and so does the superunique of hcIdx 0x2b (an Ancient), spawned by SpawnSuperUniqueAtPoint.
     POINT tAt;
-    tAt.x = D2Common::Units::GetXPosFromDynamicPathUnit(tPlayer.pUnit) - 4;
-    tAt.y = D2Common::Units::GetYPosFromDynamicPathUnit(tPlayer.pUnit) + 4;
+    tAt.x = D2Common::Units::UnitGetGameX(tPlayer.pUnit) - 4;
+    tAt.y = D2Common::Units::UnitGetGameY(tPlayer.pUnit) + 4;
     const int nAncient = D2Common::ITEMS::Items::sgptDataTable->pwSuperUniqueLookup[0x2b];
     UNIT * pBoss = Q::SpawnSuperUniqueAtPoint(pGame, tPlayer.pUnit, &tAt, 2, nAncient);
     if (pBoss) {

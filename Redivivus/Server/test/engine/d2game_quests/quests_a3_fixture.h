@@ -122,8 +122,8 @@ public:
             // Kept inside the player's room: a unit placed outside its room halts (sDrlgRoomCheckUnitPosition).
             D2DrlgRoomCoordsStrc tCoords;
             D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &tCoords);
-            int nX = D2Common::Units::GetXPosFromDynamicPathUnit(tPlayer.pUnit) + nDx;
-            int nY = D2Common::Units::GetYPosFromDynamicPathUnit(tPlayer.pUnit) + nDy;
+            int nX = D2Common::Units::UnitGetGameX(tPlayer.pUnit) + nDx;
+            int nY = D2Common::Units::UnitGetGameY(tPlayer.pUnit) + nDy;
             if (nX >= tCoords.nBackCornerGameX + tCoords.nSizeGameX) nX = tCoords.nBackCornerGameX + tCoords.nSizeGameX - 1;
             if (nY >= tCoords.nBackCornerGameY + tCoords.nSizeGameY) nY = tCoords.nBackCornerGameY + tCoords.nSizeGameY - 1;
             if (nX < tCoords.nBackCornerGameX) nX = tCoords.nBackCornerGameX;
@@ -164,8 +164,8 @@ inline D2ObjectInitFnArg MakeInitArg(TestPlayer & tPlayer, UNIT * pObject) {
         D2GamePlayersQuestTest::ScopedNpc tProbe(tPlayer, 0xfd);
         if (tProbe.Get()) {
             tArg.pRoom = D2Common::Units::UnitGetRoom(tProbe.Get());
-            tArg.nX = D2Common::Units::GetXPosFromDynamicPathUnit(tProbe.Get());
-            tArg.nY = D2Common::Units::GetYPosFromDynamicPathUnit(tProbe.Get());
+            tArg.nX = D2Common::Units::UnitGetGameX(tProbe.Get());
+            tArg.nY = D2Common::Units::UnitGetGameY(tProbe.Get());
         }
     }
     return tArg;

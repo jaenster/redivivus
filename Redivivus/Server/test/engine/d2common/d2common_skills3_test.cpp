@@ -473,8 +473,8 @@ TEST_CASE("d2common: line of sight and the teleport destination in a room") {
 
     Spawned a(0, 0, 0);   // monstats.txt skeleton1
     REQUIRE(a.pUnit != nullptr);
-    const int nAx = D2Common::Units::GetXPosFromDynamicPathUnit(a.pUnit);
-    const int nAy = D2Common::Units::GetYPosFromDynamicPathUnit(a.pUnit);
+    const int nAx = D2Common::Units::UnitGetGameX(a.pUnit);
+    const int nAy = D2Common::Units::UnitGetGameY(a.pUnit);
     CHECK(SK::HasLineOfSightToUnit(nAx, nAy, a.pUnit, 0x804) == 1);
 
     uint32_t nX = 0xdead;
@@ -485,8 +485,8 @@ TEST_CASE("d2common: line of sight and the teleport destination in a room") {
 
     Spawned b(0, 8, 0);
     REQUIRE(b.pUnit != nullptr);
-    const int nBx = D2Common::Units::GetXPosFromDynamicPathUnit(b.pUnit);
-    const int nBy = D2Common::Units::GetYPosFromDynamicPathUnit(b.pUnit);
+    const int nBx = D2Common::Units::UnitGetGameX(b.pUnit);
+    const int nBy = D2Common::Units::UnitGetGameY(b.pUnit);
     if (!D2Common::Units::IsInMeleeRange(a.pUnit, b.pUnit, 0)) {
         const uint32_t nResult = SK::FindTeleportPosition(a.pUnit, b.pUnit, &nX, &nY);
         if (nResult) {

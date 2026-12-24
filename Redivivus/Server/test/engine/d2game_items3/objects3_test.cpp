@@ -33,8 +33,8 @@ UNIT * SpawnShrine(UNIT * pPlayer, int nCode) {
 }
 
 int Distance(UNIT * a, UNIT * b) {
-    const int dx = D2Common::Units::GetXPosFromDynamicPathUnit(a) - D2Common::Units::GetXPosFromDynamicPathUnit(b);
-    const int dy = D2Common::Units::GetYPosFromDynamicPathUnit(a) - D2Common::Units::GetYPosFromDynamicPathUnit(b);
+    const int dx = D2Common::Units::UnitGetGameX(a) - D2Common::Units::UnitGetGameX(b);
+    const int dy = D2Common::Units::UnitGetGameY(a) - D2Common::Units::UnitGetGameY(b);
     return (dx < 0 ? -dx : dx) > (dy < 0 ? -dy : dy) ? (dx < 0 ? -dx : dx) : (dy < 0 ? -dy : dy);
 }
 
@@ -94,11 +94,11 @@ TEST_CASE("d2game items3: a teleport pad moves the player to the other pad of it
     CHECK(Distance(pUnit, pFrom) > 3);
     CHECK((pUnit->eUnitFlagsEx & UNITFLAGEX_TELEPORTED) != 0);
     // A lone pad (the other freed) has nowhere to go: the player stays.
-    const int nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+    const int nX = D2Common::Units::UnitGetGameX(pUnit);
     D2Common::Units::RemoveCollisionVector(pTo);
     D2Game::UNIT::SUnit::FreeServerUnit(tPlayer.pGame, pTo);
     CHECK_FALSE(Operate(pUnit, pFrom));
-    CHECK(D2Common::Units::GetXPosFromDynamicPathUnit(pUnit) == nX);
+    CHECK(D2Common::Units::UnitGetGameX(pUnit) == nX);
 }
 
 TEST_CASE("d2game items3: stairs open to mode 2 and a waygate to mode 1 on first use") {

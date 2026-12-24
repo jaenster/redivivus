@@ -55,7 +55,7 @@ void KillRows(Field & f, int nFirst, int nLast, uint32_t nSeedBase, Tally & t) {
         }
         const uint32_t nGuid = pMon->dwId;
         // monstats.txt killable 0 (the town NPCs, the hirelings): KillMonster returns at once.
-        if (!D2Common::DATATBLS::MonsterTbls::MonStatsGetFlagsByBitOffset(nClass, killable)) {
+        if (!D2Common::DATATBLS::MonsterTbls::MonsterClassTestFlag(nClass, killable)) {
             const uint32_t eMode = Mode(pMon);
             D2Game::UNIT::SUnitDmg::KillMonster(f.Game(), pMon, pKiller, 1);
             CHECK(Mode(pMon) == eMode);

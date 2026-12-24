@@ -363,7 +363,7 @@
         "RescheduleThink",
         "RemoveUnitTimersByType",
         "SetEvent",
-        "MonStatsGetBaseId"
+        "MonsterGetClassBase"
       ],
       "usedTypes": [
         "UNIT",
@@ -580,14 +580,14 @@
       "calledFunctions": [
         "CreateAndEquipItem",
         "CreatePlayerInventory",
-        "ConvertItemCodeToClassIdAndGetItemsTxtLine",
+        "DataTablesGetItemStatsByCode",
         "CreateFromTemplate",
         "EditItemDataItemFlag",
         "SetBodyLoc",
         "GetBodyLocation",
         "EquipItemToBodyLoc",
         "FreeServerUnit",
-        "GetMaxDurabilityFromUnit",
+        "StatsGetCurrentMaxDurability",
         "SetUnitStat"
       ],
       "usedTypes": [

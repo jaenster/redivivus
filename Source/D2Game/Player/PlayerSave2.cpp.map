@@ -200,8 +200,8 @@
         "exit",
         "GetItemIndexInList",
         "GetLeftSkill",
-        "GetSkillId",
-        "GetOwnerGUID",
+        "SkillsGetType",
+        "SkillsGetItemId",
         "GetRightSkill",
         "GetShiftLeftSkillData",
         "GetShiftRightSkillData",
@@ -454,7 +454,7 @@
         "AmountOfSkillsByClassId",
         "GetClassSkillByIndex",
         "GetSkillByIdAndOwner",
-        "GetSkillLevel"
+        "SkillsGetLevel"
       ],
       "usedTypes": [
         "SCLIENT",
@@ -564,8 +564,8 @@
         "GetPlayerData",
         "CalcTransactionCostThunk",
         "GetNextItem",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "SaveItems"
       ],
       "usedTypes": [
@@ -1546,7 +1546,7 @@
         "RecalcAndRefreshInventory",
         "OnInventoryRefreshed",
         "CheckForModeZeroDeath",
-        "GetMaxLifeFromUnit",
+        "StatsGetCurrentMaxHP",
         "SetUnitStat"
       ],
       "usedTypes": [
@@ -1607,7 +1607,7 @@
         "ChangeAnimMode",
         "GetGUID",
         "PutItemInItem",
-        "GetItemDataD2ItemFlag",
+        "ITEMSDataGetFlags",
         "CalcRunewordByItem",
         "RemoveItemFromCurrentLocation"
       ],

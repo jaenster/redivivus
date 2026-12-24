@@ -227,7 +227,7 @@ int __fastcall PlrSaveRestoreItemFromSaveData(::SGAMEDATA * pGame, ::UNIT * pUni
         D2Common::Units::SetXForStaticUnit(pItem, nX);
         D2Common::Units::SetYForStaticUnit(pItem, nY);
         int32_t nItemGUID = UnitGetId(pItem);
-        if (!ITEMS::ItemMode::ItemToInventory(".\\PLAYER\\PlrSave.cpp", 0xea, pGame, pUnit, nItemGUID, D2Common::Units::GetXPosFromDynamicPathUnit(pItem), D2Common::Units::GetYPosFromDynamicPathUnit(pItem), 0, 1, 0)) {
+        if (!ITEMS::ItemMode::ItemToInventory(".\\PLAYER\\PlrSave.cpp", 0xea, pGame, pUnit, nItemGUID, D2Common::Units::UnitGetGameX(pItem), D2Common::Units::UnitGetGameY(pItem), 0, 1, 0)) {
           return 0xc;
         }
         break;
@@ -296,7 +296,7 @@ int __fastcall PlrSaveRestoreItemToUnit(::SGAMEDATA * pGame, ::UNIT * pUnit, ::U
       case ITEM_MODE_INVGRID: {
         D2Common::Units::ChangeAnimMode(pSourceItem, ITEM_MODE_HAND);
         int32_t nItemGUID = !pSourceItem ? -1 : UnitGetId(pSourceItem);
-        nPlaceResult = ITEMS::ItemMode::ItemToInventory(".\\PLAYER\\PlrSave.cpp", 0x13f, pGame, pUnit, nItemGUID, D2Common::Units::GetXPosFromDynamicPathUnit(pSourceItem), D2Common::Units::GetYPosFromDynamicPathUnit(pSourceItem), 0, 1, 0);
+        nPlaceResult = ITEMS::ItemMode::ItemToInventory(".\\PLAYER\\PlrSave.cpp", 0x13f, pGame, pUnit, nItemGUID, D2Common::Units::UnitGetGameX(pSourceItem), D2Common::Units::UnitGetGameY(pSourceItem), 0, 1, 0);
         if (!nPlaceResult) {
           return 0xc;
         }
@@ -314,7 +314,7 @@ int __fastcall PlrSaveRestoreItemToUnit(::SGAMEDATA * pGame, ::UNIT * pUnit, ::U
       case ITEM_MODE_INVBELT: {
         D2Common::Units::ChangeAnimMode(pSourceItem, ITEM_MODE_HAND);
         DWORD nItemGUID = !pSourceItem ? -1 : UnitGetId(pSourceItem);
-        nPlaceResult = ITEMS::ItemMode::TryPlaceInBelt(pGame, pUnit, nItemGUID, D2Common::Units::GetXPosFromDynamicPathUnit(pSourceItem), 0, (BOOL*)&eBodyLocation);
+        nPlaceResult = ITEMS::ItemMode::TryPlaceInBelt(pGame, pUnit, nItemGUID, D2Common::Units::UnitGetGameX(pSourceItem), 0, (BOOL*)&eBodyLocation);
         if (!nPlaceResult) {
           return 0xc;
         }
@@ -366,7 +366,7 @@ static int __stdcall sPlrSaveRestoreEquippedItem(::SGAMEDATA * pGame, D2UnknownI
         D2Common::Units::SetXForStaticUnit(pItem, nX);
         D2Common::Units::SetYForStaticUnit(pItem, nY);
         int32_t nItemGUID = UnitGetId(pItem);
-        if (!ITEMS::ItemMode::ItemToInventory(".\\PLAYER\\PlrSave.cpp", 0x1c2, pGame, pUnit, nItemGUID, D2Common::Units::GetXPosFromDynamicPathUnit(pItem), D2Common::Units::GetYPosFromDynamicPathUnit(pItem), 0, 0, 0)) {
+        if (!ITEMS::ItemMode::ItemToInventory(".\\PLAYER\\PlrSave.cpp", 0x1c2, pGame, pUnit, nItemGUID, D2Common::Units::UnitGetGameX(pItem), D2Common::Units::UnitGetGameY(pItem), 0, 0, 0)) {
           return 0xd;
         }
         break;
@@ -382,7 +382,7 @@ static int __stdcall sPlrSaveRestoreEquippedItem(::SGAMEDATA * pGame, D2UnknownI
         if (nBodyLoc == 0xb || nBodyLoc == 0xc) {
           nPage = 4;
         }
-        if (!D2Common::INVENTORY::Inventory::PutItemInInventory(pInventory, pItem, nPage)) {
+        if (!D2Common::INVENTORY::Inventory::INVENTORYAddItem(pInventory, pItem, nPage)) {
           return 0xd;
         }
 
@@ -448,7 +448,7 @@ static int __stdcall sPlrSaveRestoreItemToBodyLoc(::UNIT * pUnit, ::SGAMEDATA * 
         if (nBodyLoc == 0xb || nBodyLoc == 0xc) {
           nPage = 4;
         }
-        if (!D2Common::INVENTORY::Inventory::PutItemInInventory(pInventory, pUnit, nPage)) {
+        if (!D2Common::INVENTORY::Inventory::INVENTORYAddItem(pInventory, pUnit, nPage)) {
           return 0xd;
         }
 
@@ -1371,7 +1371,7 @@ int __fastcall OldSaveGameLoadingPart5(::SGAMEDATA * pGame, ::UNIT * pUnit, uint
 
     const int nBytesConsumed = frame.nStoredCount * 4 + 5;
     if (GAME::Arena::IsArenaLevel(pGame)) {
-      const int32_t nMaxLife = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pUnit);
+      const int32_t nMaxLife = D2Common::Stats::StatsEx::StatsGetCurrentMaxHP(pUnit);
       D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_HITPOINTS, nMaxLife, 0);
       const int32_t nMaxMana = D2Common::Stats::StatsEx::GetMaxManaFromUnit(pUnit);
       D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_MANA, nMaxMana, 0);
@@ -1769,7 +1769,7 @@ int __fastcall PlrSaveLoadItemListFromStream(::SGAMEDATA * pGame, ::UNIT * pUnit
         }
       }
 
-      if (pParent && (D2Common::ITEMS::Items::GetItemDataD2ItemFlag(pParent) & ITEM_FLAG_RUNEWORD) && !D2Common::ITEMS::Items::CalcRunewordByItem(pParent)) {
+      if (pParent && (D2Common::ITEMS::Items::ITEMSDataGetFlags(pParent) & ITEM_FLAG_RUNEWORD) && !D2Common::ITEMS::Items::CalcRunewordByItem(pParent)) {
         ITEMS::ItemMode::RemoveItemFromCurrentLocation(pGame, pUnit, pParent);
       }
     }
@@ -2083,7 +2083,7 @@ static int32_t __stdcall sOldSaveGameLoadingPart8(::UNIT * pUnit, uint8_t * pdwR
 
           ITEMS::ItemMode::RecalcAndRefreshInventory(pGame, pMerc, 0, 0);
           ITEMS::ItemMode::OnInventoryRefreshed(pGame, pMerc, 0);
-          D2Common::Stats::StatsEx::SetUnitStat(pMerc, STATS_HITPOINTS, D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pMerc), 0);
+          D2Common::Stats::StatsEx::SetUnitStat(pMerc, STATS_HITPOINTS, D2Common::Stats::StatsEx::StatsGetCurrentMaxHP(pMerc), 0);
           Monster::MonsterAI::SendMercPackets(pGame, pUnit, 1);
           *pnBytesConsumed = pdwReadPos + nItemBytes - pStart;
         }

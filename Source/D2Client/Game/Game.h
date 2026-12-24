@@ -313,7 +313,7 @@ BOOL __fastcall LoadDataForGame(struct D2IniConfigStrc * pIni);
 BOOL __stdcall GetExitFlag3();
 void __stdcall UIResetInputState();
 void __stdcall ClearQueuedClicks();
-int32_t __stdcall GetEntryIndex();
+int32_t __stdcall GameGetFrame();
 uint32_t __stdcall GetGlobalTickCount();
 uint32_t __stdcall GetGlobalTickCount2();
 uint32_t __stdcall GetSyncTickCount();

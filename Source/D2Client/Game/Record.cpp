@@ -100,7 +100,7 @@ void __stdcall AddGameEntry(uint32_t uMsg, WPARAM wParam, LPARAM lParam) {
 
     D2GameRecordEntryStrc* pEntry = sgptHolderCurr->pEntry + sgptHolderCurr->nEntrySize;
     sgptHolderCurr->nEntrySize++;
-    int32_t nGameIndex = Game::GetEntryIndex();
+    int32_t nGameIndex = Game::GameGetFrame();
     pEntry->nGameIndex = nGameIndex;
     pEntry->uMsg = uMsg;
     pEntry->wParam = wParam;
@@ -143,7 +143,7 @@ void __stdcall SaveGameRecordToFile() {
     }
 
     sHeader.nLastBlockEntries = pBlock->nEntrySize - 500 + sHeader.nHolders * 500;
-    sHeader.nStepCount = Game::GetEntryIndex();
+    sHeader.nStepCount = Game::GameGetFrame();
     sHeader.dwSeed = D2Common::DUNGEON::Dungeon::GetInitSeedFromAct(Game::ghAct);
     uint32_t dwHeaderSize = 0x14;
     WriteFile(hFile, (LPCVOID)&dwHeaderSize, 4, &dwBytesWritten, (LPOVERLAPPED)0x0);
@@ -230,7 +230,7 @@ void __fastcall ReplayRecordedWindowMessage(D2GameRecordEntryStrc * pIndex) {
     __frame0_t __frame0;
     __frame0.nOutResult1 = 0;
     __frame0.nOutResult2 = 0;
-    int32_t nEntryIndex = Game::GetEntryIndex();
+    int32_t nEntryIndex = Game::GameGetFrame();
     if (pIndex->nGameIndex != nEntryIndex) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x12a);
       exit(-1);
@@ -301,14 +301,14 @@ void __stdcall StopRecordingSetFlags() {
     NotRecording = 1;
 }
 
-// Playback driver called each game step. While IsPlaybackActive and the record list is valid, it reads the current entry index (GetEntryIndex), replays all pending D2GameRecordEntryStrc entries whose nGameIndex <= current index via ReplayRecordedWindowMessage, advances the read cursor, and chains to the next block in the linked list when a block is exhausted. Stops playback when all recorded entries have been consumed.
+// Playback driver called each game step. While IsPlaybackActive and the record list is valid, it reads the current entry index (GameGetFrame), replays all pending D2GameRecordEntryStrc entries whose nGameIndex <= current index via ReplayRecordedWindowMessage, advances the read cursor, and chains to the next block in the linked list when a block is exhausted. Stops playback when all recorded entries have been consumed.
 void __stdcall RecordCurrentStep() {
     D2GameRecordStrc* pBlock;
     if (!(gbIsPlaybackActive && sgptHolderCurr)) {
       return;
     }
 
-    int32_t nEntryIndex = Game::GetEntryIndex();
+    int32_t nEntryIndex = Game::GameGetFrame();
     if (nEntryIndex >= sgtReadFileHeader.nStepCount) {
       gbIsPlaybackActive = 0;
       return;

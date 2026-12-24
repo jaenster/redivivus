@@ -202,7 +202,7 @@ static void __stdcall sFindAndRemoveInactiveUnitsByRoom(D2InactiveUnitRecordStrc
     }
 }
 
-// Deserialises a ground item from its inactive (saved-room) binary record and re-creates it as a live UNIT in pRoom. Extracts item details, calls ITEMSCreateEx, clamps the despawn frame to at most 15000 frames from now, then iterates any socketed items in the serialised stream — deserialising each and inserting into the item's inventory via PutItemInInventory and ITEMMODE_IsItemOnCursor.
+// Deserialises a ground item from its inactive (saved-room) binary record and re-creates it as a live UNIT in pRoom. Extracts item details, calls ITEMSCreateEx, clamps the despawn frame to at most 15000 frames from now, then iterates any socketed items in the serialised stream — deserialising each and inserting into the item's inventory via INVENTORYAddItem and ITEMMODE_IsItemOnCursor.
 static ::UNIT * __stdcall sRestoreInactiveItem(::SGAMEDATA * pGame, ROOM * pRoom, D2InactiveItemRecordStrc * pInactiveData) {
     uint32_t nBytesRemaining = (uint32_t)(uint16_t)pInactiveData->nItemDataSize;
     uint8_t* pbSerializedData = pInactiveData->itemData;
@@ -242,7 +242,7 @@ static ::UNIT * __stdcall sRestoreInactiveItem(::SGAMEDATA * pGame, ROOM * pRoom
 
       pbSerializedData += nItemDataSize;
       nBytesRemaining -= nItemDataSize;
-      D2Common::INVENTORY::Inventory::PutItemInInventory(pInventory, pSocketedItem, 1);
+      D2Common::INVENTORY::Inventory::INVENTORYAddItem(pInventory, pSocketedItem, 1);
       ITEMS::ItemMode::ApplyItemStats(pGame, pSocketedItem, pUnit);
     }
 
@@ -668,7 +668,7 @@ static void __stdcall sDeactivateMonster(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     }
 
     pInactiveRec->nExperience = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_EXPERIENCE, 0);
-    pInactiveRec->nMaxHp = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pUnit);
+    pInactiveRec->nMaxHp = D2Common::Stats::StatsEx::StatsGetCurrentMaxHP(pUnit);
     pInactiveRec->nHitpoints = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_HITPOINTS, 0);
     pInactiveRec->eLevelId = D2Game::Monster::GetMonsterArea(pUnit);
     uint8_t* pbyUModList = Monsters::GetMonUModList(pUnit);

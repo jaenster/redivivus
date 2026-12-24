@@ -52,7 +52,7 @@ BOOL __fastcall SrvStFuncStrikeWithAuraState(::SGAMEDATA * pGame, ::UNIT * pUnit
     }
 
     ROOM* pRoom = D2Common::Units::UnitGetRoom(pTarget);
-    BOOL bInTown = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom);
+    BOOL bInTown = D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(pRoom);
     if (bInTown) {
       return 0;
     }
@@ -370,7 +370,7 @@ BOOL __fastcall SrvDoFuncTaunt(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eS
         break;
       }
 
-      D2ItemStatCostTxt* pItemStat = D2Common::DATATBLS::ItemStats::ItemStatCostGetLine((int)eStatId);
+      D2ItemStatCostTxt* pItemStat = D2Common::DATATBLS::ItemStats::DataTablesGetStatsDesc((int)eStatId);
       if (!pItemStat) {
         break;
       }
@@ -508,8 +508,8 @@ BOOL __fastcall SrvDoFuncGrimWard(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills
       return 0;
     }
 
-    sTargetPos.x = D2Common::Units::GetXPosFromDynamicPathUnit(pCorpse);
-    sTargetPos.y = D2Common::Units::GetYPosFromDynamicPathUnit(pCorpse);
+    sTargetPos.x = D2Common::Units::UnitGetGameX(pCorpse);
+    sTargetPos.y = D2Common::Units::UnitGetGameY(pCorpse);
     ROOM* pRoom = D2Common::Units::UnitGetRoom(pCorpse);
     if (!pRoom) {
       return 0;
@@ -1139,7 +1139,7 @@ static BOOL __stdcall sFindValidLeapTarget(::UNIT * pUnit, int32_t nSkillLvl, in
     nTryCount = 3;
     while (nTryCount) {
       ROOM* pRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), sCandidatePos.x, sCandidatePos.y);
-      pRoom = D2Common::Collision::GetFreeCoordinatesWithNeighboorRooms(pRoom, &sCandidatePos, D2Common::Units::GetUnitSizeX(pUnit), 0x1c09, 1);
+      pRoom = D2Common::Collision::GetFreeCoordinatesWithNeighboorRooms(pRoom, &sCandidatePos, D2Common::Units::UnitCalculateSizeX(pUnit), 0x1c09, 1);
       nX = sCandidatePos.x;
       nY = sCandidatePos.y;
       if (pRoom && !D2Common::Collision::CheckCollisionBlockPlayerType(pRoom, nX, nY, D2Common::PATH::DynamicPath::GetUnitCollisionPattern(pUnit), 0x1c09)
@@ -1192,7 +1192,7 @@ static BOOL __stdcall sCanTargetPosition(::UNIT * pUnit, int32_t nX, int32_t nY,
     if (!pRoom) {
       return 0;
     }
-    if (!(pSkillsTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]) && D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom)) {
+    if (!(pSkillsTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]) && D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(pRoom)) {
       return 0;
     }
 
@@ -1248,17 +1248,17 @@ BOOL __fastcall SrvStFuncLeap(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eSk
           return 0;
         }
 
-        nDestX = D2Common::Units::GetXPosFromDynamicPathUnit(pTarget);
-        nDestY = D2Common::Units::GetYPosFromDynamicPathUnit(pTarget);
-        nCoordOrWidth = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+        nDestX = D2Common::Units::UnitGetGameX(pTarget);
+        nDestY = D2Common::Units::UnitGetGameY(pTarget);
+        nCoordOrWidth = D2Common::Units::UnitGetGameX(pUnit);
         nDestX = nDestX * 2 - nCoordOrWidth;
-        nCoordOrWidth = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+        nCoordOrWidth = D2Common::Units::UnitGetGameY(pUnit);
         nDestY = nDestY * 2 - nCoordOrWidth;
       }
 
       sDestPoint.x = nDestX;
       sDestPoint.y = nDestY;
-      pRoom = D2Common::Collision::GetFreeCoordinatesWithNeighboorRooms(D2Common::Units::UnitGetRoom(pUnit), &sDestPoint, D2Common::Units::GetUnitSizeX(pUnit), 0x3c01, 0);
+      pRoom = D2Common::Collision::GetFreeCoordinatesWithNeighboorRooms(D2Common::Units::UnitGetRoom(pUnit), &sDestPoint, D2Common::Units::UnitCalculateSizeX(pUnit), 0x3c01, 0);
       if (!pRoom) {
         cancel_skill:
         D2Common::Units::SetCurrentSkill(pUnit, nullptr);
@@ -1364,14 +1364,14 @@ static BOOL __stdcall sCalcChargePath(::SGAMEDATA * pGame, int32_t nPosX, int32_
     D2Common::PATH::DynamicPath::OverwriteDistanceAndMaxDistance(pDynamicPath, 5);
     D2Common::PATH::DynamicPath::SetStepNum(pDynamicPath, 1);
     D2Common::PATH::DynamicPath::SetTarget(pDynamicPath, nullptr);
-    int32_t nTargetUnitCoord = D2Common::Units::GetXPosFromDynamicPathUnit(pTarget);
+    int32_t nTargetUnitCoord = D2Common::Units::UnitGetGameX(pTarget);
     int nX = nPosX * 3 + nTargetUnitCoord * -2;
-    nTargetUnitCoord = D2Common::Units::GetYPosFromDynamicPathUnit(pTarget);
+    nTargetUnitCoord = D2Common::Units::UnitGetGameY(pTarget);
     nPosY = nPosY * 3 + nTargetUnitCoord * -2;
     ROOM* pRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), nX, nPosY);
     if (pRoom) {
       BOOL bIsInTown;
-      bIsInTown = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom);
+      bIsInTown = D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(pRoom);
       if (bIsInTown) {
         return 0;
       }
@@ -1405,7 +1405,7 @@ static BOOL __stdcall sUpdateLeap(::SGAMEDATA * pGame, D2SkillStrc * pSkill, ::U
     int32_t nY = D2Common::Skills::GetParam2(pSkill);
     BOOL bIsMonster = UnitGetType(pUnit) == UNIT_MONSTER;
     if (bIsMonster) {
-      int nBaseId = D2Common::DATATBLS::MonsterTbls::MonStatsGetBaseId(pUnit);
+      int nBaseId = D2Common::DATATBLS::MonsterTbls::MonsterGetClassBase(pUnit);
       if (nBaseId >= 0 && nBaseId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
         nMonBaseId = nBaseId;
       } else {
@@ -1425,7 +1425,7 @@ static BOOL __stdcall sUpdateLeap(::SGAMEDATA * pGame, D2SkillStrc * pSkill, ::U
     }
     if (nUnitX == nX) {
       eD2Skills eCurrentSkill;
-      nCollisionWidth = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+      nCollisionWidth = D2Common::Units::UnitGetGameY(pUnit);
       if (nCollisionWidth == nY) {
         if (bIsMonster) {
           D2Common::Collision::RemoveCollisionType(pRoom, nX, nY, D2Common::PATH::DynamicPath::GetUnitCollisionPattern(pUnit), 0x100);
@@ -1449,7 +1449,7 @@ static BOOL __stdcall sUpdateLeap(::SGAMEDATA * pGame, D2SkillStrc * pSkill, ::U
         }
 
         UNIT::SUnit::SetUninterruptableState(pUnit, 0);
-        eCurrentSkill = D2Common::Skills::GetSkillId(pSkill, ".\\SKILLS\\SkillBar.cpp", 0x737);
+        eCurrentSkill = D2Common::Skills::SkillsGetType(pSkill, ".\\SKILLS\\SkillBar.cpp", 0x737);
         UNIT::SUnitMsg::QueueEndSkillMove(pUnit, eCurrentSkill);
         return 1;
       }

@@ -239,7 +239,7 @@ static void sSetSelectedUnitI(::UNIT * pUnit) {
     UNIT_TYPE eUnitType;
     int nUnitGUID;
     if (pUnit) {
-      if (!UNIT::CUnit::HitTestScreen(pUnit, 0, 0, nullptr)) {
+      if (!UNIT::CUnit::UnitTestSelect(pUnit, 0, 0, nullptr)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4f);
         exit(-1);
       }
@@ -530,7 +530,7 @@ void __fastcall SetExclusionRect(RECT * pRect) {
     gbSelectExclusionActive = 0;
 }
 
-// Finds the closest valid target unit within a 9-tile radius around a given (X,Y) coordinate, for the server-side skill targeting system. Handles Iron Golem specially (ignores non-socketed metal items, excludes quest items). For each candidate it calls HitTestScreen and GetDistanceToXY, returning the nearest hit. Writes the resolved X/Y back into pX/pY. pSkillsTxt.flags4 bit-0 controls whether an already-active target is accepted immediately.
+// Finds the closest valid target unit within a 9-tile radius around a given (X,Y) coordinate, for the server-side skill targeting system. Handles Iron Golem specially (ignores non-socketed metal items, excludes quest items). For each candidate it calls UnitTestSelect and GetDistanceToXY, returning the nearest hit. Writes the resolved X/Y back into pX/pY. pSkillsTxt.flags4 bit-0 controls whether an already-active target is accepted immediately.
 // @sourcefile .\GAME\Select.cpp
 static ::UNIT * __stdcall sSkillFindTargetInRange(D2SkillStrc * pSkill, ::UNIT * pUnit, int * pX, int * pY, D2SkillsTxt * pSkillsTxt) {
     int nFindFlags;
@@ -572,7 +572,7 @@ static ::UNIT * __stdcall sSkillFindTargetInRange(D2SkillStrc * pSkill, ::UNIT *
 
     nFindFlags = pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0] ? 0x3002 : 0x2003;
     UNITFINDTEST nfpUnitTest = 0;
-    eD2Skills eSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\GAME\\Select.cpp", 0x301);
+    eD2Skills eSkillId = D2Common::Skills::SkillsGetType(pSkill, ".\\GAME\\Select.cpp", 0x301);
     if (eSkillId == SKILL_IRONGOLEM) {
       if (pUnit && UnitGetType(pUnit) == UNIT_ITEM) {
         int32_t nItemClassId = UnitGetClass(pUnit);
@@ -604,7 +604,7 @@ static ::UNIT * __stdcall sSkillFindTargetInRange(D2SkillStrc * pSkill, ::UNIT *
       int32_t nDistToUnit;
       pFoundUnit = sUnitFindData.phUnitsArray->aFoundUnitsList[nFindFlags];
       nDistToUnit = D2Common::Collision::GetDistanceToXY(pFoundUnit, *pX, *pY);
-      bHitTest = UNIT::CUnit::HitTestScreen(pFoundUnit, 0, 0, nullptr);
+      bHitTest = UNIT::CUnit::UnitTestSelect(pFoundUnit, 0, 0, nullptr);
       if (bHitTest && nDistToUnit < nSkill) {
         pUnit = pFoundUnit;
         nSkill = nDistToUnit;
@@ -756,9 +756,9 @@ static ::UNIT * __stdcall sGetTargetCoords(int * pnOutX, ::UNIT * pUnit, int * p
       }
 
       sSetSelectedUnitI(nullptr);
-      nPosOrResult = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+      nPosOrResult = D2Common::Units::UnitGetGameX(pUnit);
       *pX = nPosOrResult;
-      nPosOrResult = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+      nPosOrResult = D2Common::Units::UnitGetGameY(pUnit);
       *pY = nPosOrResult;
       pUnit = 0;
     }
@@ -824,7 +824,7 @@ void __stdcall InitConstants() {
       ::UNIT* pUnit = UNIT::CUnit::UnitGetFromId(_Selection::nSelectedUnitGUID, _Selection::eSelectedUnitType);
       if (pUnit) {
         uint32_t bIsOnScreen;
-        bIsOnScreen = UNIT::CUnit::HitTestScreen(pUnit, 0, 0, nullptr);
+        bIsOnScreen = UNIT::CUnit::UnitTestSelect(pUnit, 0, 0, nullptr);
         if (bIsOnScreen) {
           return pUnit;
         }
@@ -841,7 +841,7 @@ void __stdcall InitConstants() {
 // 1.14d mac: 0007afed
 void __fastcall UpdateUnitSelection(::UNIT * pUnit) {
     if (pUnit) {
-      if (UNIT::CUnit::HitTestScreen(pUnit, 0, 0, nullptr)) {
+      if (UNIT::CUnit::UnitTestSelect(pUnit, 0, 0, nullptr)) {
         _Selection::bCanSelectUnit = 0;
         sSetSelectedUnitI(pUnit);
         _Selection::bCanSelectUnit = 1;
@@ -855,7 +855,7 @@ void __fastcall UpdateUnitSelection(::UNIT * pUnit) {
     }
 }
 
-// Client-side hover/selection update: recomputes which unit the cursor is over. No-op while bCanSelectUnit lock is set. Reads mouse via sHandleMouseInput; if the currently selected unit still passes HitTestScreen it is kept. Otherwise scans the player's room plus adjacent rooms, hit-testing every candidate and choosing the best by per-unit-type priority (gnSelectTimeout), with special handling: skips items when suppressed, demotes dead monsters and attached-state monsters, resolves OBJECT vs door occlusion (sIsUnitBehindDoor / sIsDoorBlockingUnit), and breaks ties by squared distance to the player. Commits the winner via sSetSelectedUnitI. Resets the warp double-click id when the player changes room.
+// Client-side hover/selection update: recomputes which unit the cursor is over. No-op while bCanSelectUnit lock is set. Reads mouse via sHandleMouseInput; if the currently selected unit still passes UnitTestSelect it is kept. Otherwise scans the player's room plus adjacent rooms, hit-testing every candidate and choosing the best by per-unit-type priority (gnSelectTimeout), with special handling: skips items when suppressed, demotes dead monsters and attached-state monsters, resolves OBJECT vs door occlusion (sIsUnitBehindDoor / sIsDoorBlockingUnit), and breaks ties by squared distance to the player. Commits the winner via sSetSelectedUnitI. Resets the warp double-click id when the player changes room.
 // 1.14d mac: 0007b378
 void __stdcall UpdateSelectedUnit() {
     // Static local variables (originally global data)
@@ -874,7 +874,7 @@ void __stdcall UpdateSelectedUnit() {
     }
 
     ::UNIT* pSelectedUnit = GetSelectedUnit();
-    if (pSelectedUnit && UNIT::CUnit::HitTestScreen(pSelectedUnit, nMouseX, nMouseY, (D2ObjectsTxt*)0x1) && (UnitGetType(pSelectedUnit) != UNIT_ITEM || !gbSuppressItemSelection)) {
+    if (pSelectedUnit && UNIT::CUnit::UnitTestSelect(pSelectedUnit, nMouseX, nMouseY, (D2ObjectsTxt*)0x1) && (UnitGetType(pSelectedUnit) != UNIT_ITEM || !gbSuppressItemSelection)) {
       sSetSelectedUnitI(pSelectedUnit);
       return;
     }
@@ -894,8 +894,8 @@ void __stdcall UpdateSelectedUnit() {
     }
     gpSelectLastPlayerRoom = pRoom;
 
-    int32_t nPlayerScreenX = D2Common::Units::GetXPosFromDynamicPathUnit(pPlayerUnit);
-    int32_t nPlayerScreenY = D2Common::Units::GetYPosFromDynamicPathUnit(pPlayerUnit);
+    int32_t nPlayerScreenX = D2Common::Units::UnitGetGameX(pPlayerUnit);
+    int32_t nPlayerScreenY = D2Common::Units::UnitGetGameY(pPlayerUnit);
     D2Common::Drlg::Transform::CoordsMapToScreen(&nPlayerScreenX, &nPlayerScreenY);
 
     ::UNIT* pBestUnit = 0;
@@ -935,7 +935,7 @@ void __stdcall UpdateSelectedUnit() {
           continue;
         }
 
-        if (!UNIT::CUnit::HitTestScreen(pUnit, nMouseX, nMouseY, (D2ObjectsTxt*)0x1)) {
+        if (!UNIT::CUnit::UnitTestSelect(pUnit, nMouseX, nMouseY, (D2ObjectsTxt*)0x1)) {
           continue;
         }
 

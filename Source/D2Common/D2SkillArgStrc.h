@@ -30,7 +30,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SkillArgStrc {
     /* 0x00 */ int nFlags;
     /* 0x04 */ struct UNIT * pOwner;
     /* 0x08 */ struct UNIT * hSpawnLocation;
-    /* 0x0C */ struct UNIT * pTarget; // target unit; MakeMissile/CreatingMissile pass it to GetXPos/GetYPosFromDynamicPathUnit
+    /* 0x0C */ struct UNIT * pTarget; // target unit; MakeMissile/CreatingMissile pass it to GetXPos/UnitGetGameY
     /* 0x10 */ eMissilesId nMissileTxtNo;
     /* 0x14 */ int nX;
     /* 0x18 */ int nY;

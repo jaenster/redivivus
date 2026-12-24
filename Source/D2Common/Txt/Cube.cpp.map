@@ -295,7 +295,7 @@
         "_stricmp",
         "sPadItemCodeString",
         "GetClassIdFromName",
-        "ConvertItemCodeToClassIdAndGetItemsTxtLine",
+        "DataTablesGetItemStatsByCode",
         "GetLinkNodeIndex"
       ],
       "usedTypes": [
@@ -331,7 +331,7 @@
         "strcspn",
         "_stricmp",
         "sPadItemCodeString",
-        "ConvertItemCodeToClassIdAndGetItemsTxtLine",
+        "DataTablesGetItemStatsByCode",
         "GetClassIdFromName",
         "GetLinkNodeIndex",
         "sTokenizeAndParseInt"

@@ -201,7 +201,7 @@ TEST_CASE("d2game items2: a Token of Absolution refunds every stat and skill poi
     CHECK(Stat(pPlayer, STATS_NEWSKILLS) == 2);
     D2SkillStrc * pBash = D2Common::Skills::GetSkillByIdAndOwner(pPlayer, SKILL_BASH, -1);
     if (pBash) {
-        CHECK(D2Common::Skills::GetSkillLevel(pPlayer, pBash, 0) == 0);
+        CHECK(D2Common::Skills::SkillsGetLevel(pPlayer, pBash, 0) == 0);
     }
 }
 
@@ -327,7 +327,7 @@ TEST_CASE("d2game items2: a transmogrified pack item becomes its misc.txt TMogTy
         const int nMin = pTxt->bTMogMin;
         const int nMax = pTxt->bTMogMax;
         int nTarget = -1;
-        REQUIRE(D2Common::DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine((uint32_t)pTxt->dwTMogType, &nTarget));
+        REQUIRE(D2Common::DATATBLS::ItemTbls::DataTablesGetItemStatsByCode((uint32_t)pTxt->dwTMogType, &nTarget));
         CAPTURE(nClass);
         UNIT * pItem = Drop::CreateFromTemplate(nullptr, nClass, Town().pGame, 0, QUALITY_NORMAL, FALSE, FALSE, 10, 1, 0x1234, 0x5678);
         REQUIRE(pItem != nullptr);

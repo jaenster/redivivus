@@ -25,8 +25,8 @@ static void __stdcall sSendCastSkillMsg(SCLIENT * pClient, ::UNIT * pTarget, ::U
       return;
     }
 
-    eD2Skills eSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\MONSTER\\MonsterMsg.cpp", 0x96);
-    uint8_t nSkillLevel = (uint8_t)D2Common::Skills::GetSkillLevel(pMonster, pSkill, 1);
+    eD2Skills eSkillId = D2Common::Skills::SkillsGetType(pSkill, ".\\MONSTER\\MonsterMsg.cpp", 0x96);
+    uint8_t nSkillLevel = (uint8_t)D2Common::Skills::SkillsGetLevel(pMonster, pSkill, 1);
     uint32_t nMonsterGUID = !pMonster ? -1 : UnitGetId(pMonster);
     if (pTarget && GAME::Clients::IsUnitNearClient(pTarget, pClient)) {
       GAME::SCmd::SendUnitCastSkillTarget0x4DUnitCastSkillXY(pClient, 1, nMonsterGUID, !pTarget ? NUM_UNITTYPE : UnitGetType(pTarget), !pTarget ? -1 : UnitGetId(pTarget), eSkillId, 0, nSkillLevel, 0);
@@ -240,7 +240,7 @@ void __fastcall SendUpdateToClient(::SGAMEDATA * pGame, ::UNIT * pMonster, SCLIE
     if (eAnimMode == MMODE_NEUTRAL) {
       nModeData = Monsters::GetHpPercent128(pMonster);
       uint32_t dwGUID = UnitGetId(pMonster);
-      GAME::SCmd::SendUnitChangeMonsterNeutral(pClient, dwGUID, (uint16_t)D2Common::Units::GetXPosFromDynamicPathUnit(pMonster), (uint16_t)D2Common::Units::GetYPosFromDynamicPathUnit(pMonster), nModeData);
+      GAME::SCmd::SendUnitChangeMonsterNeutral(pClient, dwGUID, (uint16_t)D2Common::Units::UnitGetGameX(pMonster), (uint16_t)D2Common::Units::UnitGetGameY(pMonster), nModeData);
       D2Common::Stats::StatsEx::SetUnitStat(pMonster, STATS_PIERCE_IDX, D2Common::Stats::StatsEx::GetUnitStat(pMonster, STATS_PIERCE_IDX, 0) + 1, 0);
       return;
     }
@@ -258,14 +258,14 @@ void __fastcall SendUpdateToClient(::SGAMEDATA * pGame, ::UNIT * pMonster, SCLIE
       if (pModeFields[3]) {
         if (nPacketId == 0x68) {
           uint32_t nMonsterGUID = UnitGetId(pMonster);
-          int32_t nPosY = D2Common::Units::GetYPosFromDynamicPathUnit(pMonster);
-          GAME::SCmd::SendUnitChangeMonsterIDPosition(pClient, 'l', nMonsterGUID, (uint8_t)nMoveType, (uint8_t)wTargetX, nTargetY, nModeData, (uint16_t)D2Common::Units::GetXPosFromDynamicPathUnit(pMonster), (uint16_t)nPosY);
+          int32_t nPosY = D2Common::Units::UnitGetGameY(pMonster);
+          GAME::SCmd::SendUnitChangeMonsterIDPosition(pClient, 'l', nMonsterGUID, (uint8_t)nMoveType, (uint8_t)wTargetX, nTargetY, nModeData, (uint16_t)D2Common::Units::UnitGetGameX(pMonster), (uint16_t)nPosY);
           return;
         }
 
         uint32_t nMonsterGUID = UnitGetId(pMonster);
-        int32_t nPosY = D2Common::Units::GetYPosFromDynamicPathUnit(pMonster);
-        GAME::SCmd::SendUnitChangeMonsterXYPosition(pClient, 'k', nMonsterGUID, (uint8_t)nMoveType, (uint16_t)wTargetX, (uint16_t)nTargetY, nModeData, byExtraParam, (uint16_t)D2Common::Units::GetXPosFromDynamicPathUnit(pMonster), (uint16_t)nPosY);
+        int32_t nPosY = D2Common::Units::UnitGetGameY(pMonster);
+        GAME::SCmd::SendUnitChangeMonsterXYPosition(pClient, 'k', nMonsterGUID, (uint8_t)nMoveType, (uint16_t)wTargetX, (uint16_t)nTargetY, nModeData, byExtraParam, (uint16_t)D2Common::Units::UnitGetGameX(pMonster), (uint16_t)nPosY);
         return;
       }
       uint32_t dwGUID = UnitGetId(pMonster);

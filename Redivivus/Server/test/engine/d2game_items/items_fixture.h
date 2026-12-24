@@ -175,11 +175,11 @@ inline int ModeOf(UNIT * pItem) {
 }
 
 inline int GridX(UNIT * pItem) {
-    return D2Common::Units::GetXPosFromDynamicPathUnit(pItem);
+    return D2Common::Units::UnitGetGameX(pItem);
 }
 
 inline int GridY(UNIT * pItem) {
-    return D2Common::Units::GetYPosFromDynamicPathUnit(pItem);
+    return D2Common::Units::UnitGetGameY(pItem);
 }
 
 // Puts the item on the ground of the town room next to the spawn point, as a drop does.

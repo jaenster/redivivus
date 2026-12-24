@@ -2410,7 +2410,7 @@
       ]
     },
     {
-      "name": "DrlgRoomIsRoomInTown",
+      "name": "DungeonTestRoomTown",
       "address": "0061ab00",
       "lines": [
         {
@@ -2420,7 +2420,7 @@
       ],
       "namespace": "D2Common::DUNGEON::Dungeon",
       "calledFunctions": [
-        "DrlgRoomIsRoomInTown",
+        "DungeonTestRoomTown",
         "GetLevelId",
         "LevelCheckIfLevelIsTown"
       ],

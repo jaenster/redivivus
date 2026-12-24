@@ -485,8 +485,8 @@
       "calledFunctions": [
         "MakeFireExposionAttack",
         "GetShiftedFrameMetrics",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "CastAttack",
         "SoundPlaySound"
       ],
@@ -523,8 +523,8 @@
       "calledFunctions": [
         "MakeMonsterCorpseExplodeAttack",
         "GetShiftedFrameMetrics",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "CastAttack",
         "SoundPlaySound"
       ],
@@ -611,8 +611,8 @@
         "StatsGetCurrentStat",
         "SpawnMissilesAtTarget",
         "GetShiftedFrameMetrics",
-        "GetYPosFromDynamicPathUnit",
-        "GetXPosFromDynamicPathUnit",
+        "UnitGetGameY",
+        "UnitGetGameX",
         "CreateMissileAtXY"
       ],
       "usedTypes": [
@@ -651,8 +651,8 @@
         "GetShiftedFrameMetrics",
         "RemoveAllOverlays",
         "AddOverlayToUnit",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "SpawnMonstersAroundUnit"
       ],
       "usedTypes": [
@@ -838,11 +838,11 @@
         "ApplyModifierNihlathak",
         "MissileGetOwnerUnit",
         "CheckMonTypeForMonster",
-        "GetConfirmedTargetUnit",
+        "UnitGetEnemy",
         "GetXSP1",
         "GetYSP1",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "InitDefault",
         "InitSeedParam666",
         "GetLevel",
@@ -928,8 +928,8 @@
         "SpawnSuicideExplosion",
         "GetDificulity",
         "GetShiftedFrameMetrics",
-        "GetYPosFromDynamicPathUnit",
-        "GetXPosFromDynamicPathUnit",
+        "UnitGetGameY",
+        "UnitGetGameX",
         "CreateMissileAtXY",
         "GetYPos",
         "GetXPos"

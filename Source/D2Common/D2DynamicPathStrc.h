@@ -49,7 +49,7 @@ struct D2DynamicPathStrc {
     /* 0x038 */ int nSavedPathPoints; // Saved path point count, cleared during recalc
     /* 0x03C */ int eType; // eD2PathTypes - current path type
     /* 0x040 */ int ePrevType; // eD2PathTypes - previous path type
-    /* 0x044 */ int nUnitSize; // Unit collision size (from GetUnitSizeX)
+    /* 0x044 */ int nUnitSize; // Unit collision size (from UnitCalculateSizeX)
     /* 0x048 */ eD2CollisionShapeType nCollisionPattern; // Unit interaction width
     /* 0x04C */ int nCollisionFlag; // Collision flag for this unit type (0x80=player, 0x100=monster)
     /* 0x050 */ int nMoveTestCollisionMask; // Collision check pattern / AI flags

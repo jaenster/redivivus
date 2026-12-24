@@ -235,8 +235,8 @@ void __fastcall MoveUnitToPoint(::UNIT * pUnit, uint16_t nX, uint16_t nY, uint32
     pUnit->uSideData.pClientSide.nLastClickY = nY;
     ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     int32_t bMove = 0;
-    const int32_t nCurX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-    const int32_t nCurY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+    const int32_t nCurX = D2Common::Units::UnitGetGameX(pUnit);
+    const int32_t nCurY = D2Common::Units::UnitGetGameY(pUnit);
     int32_t nArriveThreshold;
     switch (eMoveType) {
       case 1:
@@ -323,7 +323,7 @@ void __fastcall MoveUnitToPoint(::UNIT * pUnit, uint16_t nX, uint16_t nY, uint32
     }
 
     if (pUnit == Player::GetPlayerUnitUI()) {
-      GAME::Msg::D2GSSendShortShort(0x5f, (int16_t)D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), (int16_t)D2Common::Units::GetYPosFromDynamicPathUnit(pUnit));
+      GAME::Msg::D2GSSendShortShort(0x5f, (int16_t)D2Common::Units::UnitGetGameX(pUnit), (int16_t)D2Common::Units::UnitGetGameY(pUnit));
       return;
     }
 

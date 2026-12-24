@@ -263,7 +263,7 @@
         "GetFirstItem",
         "GetNextItem",
         "GetCarriedItem",
-        "CheckItemFlag",
+        "ITEMSDataTestFlagsDebug",
         "EditItemDataItemFlag",
         "UnitGetClient",
         "SendSetSpellIcon"
@@ -293,7 +293,7 @@
       "calledFunctions": [
         "IdentifyScrollSpell",
         "IsInteractingWithPlayer",
-        "CheckItemFlag",
+        "ITEMSDataTestFlagsDebug",
         "sFindItemInInventory",
         "IdentifyItem"
       ],
@@ -351,10 +351,10 @@
         "DrlgRoomGetLevelIdFromRoom",
         "DrlgGetActNum",
         "GetTownLevelIdFromActNo",
-        "DrlgRoomIsRoomInTown",
+        "DungeonTestRoomTown",
         "DestroyPortalPair",
-        "GetYPosFromDynamicPathUnit",
-        "GetXPosFromDynamicPathUnit",
+        "UnitGetGameY",
+        "UnitGetGameX",
         "SpawnPortal",
         "InitUpdateEventAttachEventSound",
         "SetUniqueId",
@@ -673,7 +673,7 @@
         "AttachStatListToUnit",
         "SetStatListTimeout",
         "SetEvent",
-        "ItemStatCostGetLine",
+        "DataTablesGetStatsDesc",
         "D2AddStatToStatsListEx",
         "StatsGetCurrentStat",
         "SetUnitStat"
@@ -1026,7 +1026,7 @@
         "GetMagicSuffix",
         "BooksGetLine",
         "ItemsGetLine",
-        "CheckItemFlag",
+        "ITEMSDataTestFlagsDebug",
         "sClearCursorFlagAndNotifyClient",
         "UnitGetClient",
         "SendCmdByteInt",
@@ -1087,8 +1087,8 @@
         "BooksGetLine",
         "StatsGetCurrentStat",
         "ItemGetItemDataD2InventoryGridType",
-        "GetYPosFromDynamicPathUnit",
-        "GetXPosFromDynamicPathUnit",
+        "UnitGetGameY",
+        "UnitGetGameX",
         "SpecialItemsBonuses",
         "GetNextItem"
       ],
@@ -1939,7 +1939,7 @@
       "calledFunctions": [
         "ItemEventReplenishLifeFlat",
         "UnitGetStatValueUnchecked",
-        "GetMaxLifeFromUnit",
+        "StatsGetCurrentMaxHP",
         "StatsGetCurrentStat",
         "SetUnitStat",
         "SetOverlay"
@@ -1997,7 +1997,7 @@
         "ItemEventLifeDrainDemon",
         "IsDemon",
         "UnitGetStatValueUnchecked",
-        "GetMaxLifeFromUnit",
+        "StatsGetCurrentMaxHP",
         "StatsGetCurrentStat",
         "SetUnitStat",
         "SetOverlay"
@@ -2349,8 +2349,8 @@
         "ReanimateMonsterCallback",
         "FindUnitFromTable",
         "D2CheckIfCorpseIsConsumable",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "UnitGetRoom",
         "DungeonFindRoomGame",
         "MonStatsGetMonStats2",
@@ -2493,8 +2493,8 @@
         "GetLine",
         "GetMissleById",
         "memset",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "CreatingMissile"
       ],
       "usedTypes": [

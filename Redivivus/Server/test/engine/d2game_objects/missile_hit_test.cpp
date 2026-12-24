@@ -46,8 +46,8 @@ Pair MakePair() {
 }
 
 UNIT * FireAtTarget(Pair & t, int nMissile, int nLevel) {
-    const int nX = D2Common::Units::GetXPosFromDynamicPathUnit(t.pTarget);
-    const int nY = D2Common::Units::GetYPosFromDynamicPathUnit(t.pTarget);
+    const int nX = D2Common::Units::UnitGetGameX(t.pTarget);
+    const int nY = D2Common::Units::UnitGetGameY(t.pTarget);
     return D2Game::SKILLS::SkillsServer::CreateMissileFromUnit(GetWorld()->pGame, nMissile, t.pShooter, 0, nLevel, 0, 0, nX, nY, 0);
 }
 
@@ -145,8 +145,8 @@ TEST_CASE("d2game objects: every missile a player owns, forced onto a monster, r
     UNIT * pPlayer = tPlayer.pUnit;
     ROOM * pRoom = D2Common::Units::UnitGetRoom(pPlayer);
     REQUIRE(pRoom != nullptr);
-    const int nX = D2Common::Units::GetXPosFromDynamicPathUnit(pPlayer);
-    const int nY = D2Common::Units::GetYPosFromDynamicPathUnit(pPlayer);
+    const int nX = D2Common::Units::UnitGetGameX(pPlayer);
+    const int nY = D2Common::Units::UnitGetGameY(pPlayer);
     const int nRows = D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize;
     int nCreated = 0;
     for (int nMissile = 0; nMissile < nRows; nMissile++) {

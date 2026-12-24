@@ -147,7 +147,7 @@ TEST_CASE("d2game player: death in hell takes gold and experience, the corpse ke
     CHECK(UnitGetMode(pCorpse) == PMODE_DEAD);
     CHECK(D2Common::DATATBLS::ItemStats::StatsGetState(pCorpse, UNIT_STATE_PLAYERBODY));
     CHECK((pCorpse->eUnitFlagsEx & UNITFLAGEX_ISCORPSE) != 0);
-    CHECK((uint32_t)Inv::GetOwnerGUID(pCorpse->pInventory) == UnitGetId(pUnit));
+    CHECK((uint32_t)Inv::INVENTORYGetLinkUnitId(pCorpse->pInventory) == UnitGetId(pUnit));
     // D2ApplyPercent(loss, 75, 100) on the corpse; the client's loss is cleared.
     CHECK(Stat(pCorpse, STATS_EXPERIENCE) == nPenalty * 75 / 100);
     CHECK(D2Game::GAME::Clients::GetExperienceLoss(tPlayer.pClient) == 0);
@@ -161,7 +161,7 @@ TEST_CASE("d2game player: death in hell takes gold and experience, the corpse ke
     char aRestart[1] = {0x41};
     CHECK(D2Game::PLAYER::PlayerMsg::HandleIncomingPacketAfterClientCheck(pGame, pUnit, aRestart, 1) == 0);
     CHECK(UnitGetMode(pUnit) != PMODE_DEAD);
-    CHECK(Stat(pUnit, STATS_HITPOINTS) == StatsEx::GetMaxLifeFromUnit(pUnit));
+    CHECK(Stat(pUnit, STATS_HITPOINTS) == StatsEx::StatsGetCurrentMaxHP(pUnit));
     CHECK(Stat(pUnit, STATS_MANA) == StatsEx::GetMaxManaFromUnit(pUnit));
 
     // Picking the corpse up gives back the gear and the corpse's experience and frees the corpse.

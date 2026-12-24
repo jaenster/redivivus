@@ -24,11 +24,11 @@ using D2GamePlayersTest::TestPlayer;
 constexpr int kSkeleton = 0;
 
 int X(UNIT * p) {
-    return D2Common::Units::GetXPosFromDynamicPathUnit(p);
+    return D2Common::Units::UnitGetGameX(p);
 }
 
 int Y(UNIT * p) {
-    return D2Common::Units::GetYPosFromDynamicPathUnit(p);
+    return D2Common::Units::UnitGetGameY(p);
 }
 
 }  // namespace unitgame_clients

@@ -134,7 +134,7 @@ namespace D2Common::DUNGEON::Dungeon {
 // 0061b170 is the out-of-line copy, with no callers; DrlgRoomExActivateRoomEx and
 // DrlgRoomExUpdateClientRoomExActivation expand it.
 static inline void DrlgRoomExResetActivationCountdown(DRLG * pDrlg) {
-    pDrlg->nActivationCountdown = Drlg::CheckFlag0x1(pDrlg) ? 5 : 7;
+    pDrlg->nActivationCountdown = Drlg::DrlgTestClient(pDrlg) ? 5 : 7;
 }
 
 // Initializes a RoomEx's runtime data: sets up near rooms and vis tiles if not already done, initializes grid cells, sets up tile data for DRLG type, rolls the room seed, and increments the actmisc activation counters.
@@ -325,7 +325,7 @@ void __fastcall ClearRoomExIfFlag0x01(DRLG_ROOM * pRoomEx) {
       return;
     }
 
-    BOOL bHasFlag0x1 = Drlg::CheckFlag0x1(pRoomEx->ptDrlgLevel->ptDrlg);
+    BOOL bHasFlag0x1 = Drlg::DrlgTestClient(pRoomEx->ptDrlgLevel->ptDrlg);
     if (!bHasFlag0x1) {
       return;
     }
@@ -511,7 +511,7 @@ ROOM * __fastcall DrlgRoomExGetSubA0ForRoom(DRLG * pDrlg, DRLG_ROOM * pRoomEx) {
 
 // Copies the DRLG's room allocation counters into the client's or the server's statistics.
 static inline void DrlgActMiscCopyRoomStatsInline(DRLG * pDrlg) {
-    if (Drlg::CheckFlag0x1(pDrlg)) {
+    if (Drlg::DrlgTestClient(pDrlg)) {
       gnStatsClientAllocatedRooms = pDrlg->nRoomDataGeneration;
       gnStatsClientFreedRooms = pDrlg->nRoomDataFreeGeneration;
     } else {
@@ -579,8 +579,8 @@ BOOL __fastcall DrlgRoomExTestCanUntile(DRLG_ROOM * pRoomEx) {
       return 0;
     }
 
-    DRLG* pDrlg = Drlg::DrlgRoom::GetDrlgFromRoomEx(pRoomEx);
-    BOOL bIsFlagSet = Drlg::CheckFlag0x1(pDrlg);
+    DRLG* pDrlg = Drlg::DrlgRoom::DrlgRoomGetDrlg(pRoomEx);
+    BOOL bIsFlagSet = Drlg::DrlgTestClient(pDrlg);
     if (bIsFlagSet) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2e7);
       exit(-1);

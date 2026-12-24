@@ -256,8 +256,8 @@ inline UNIT * SpawnNear(::SGAMEDATA * pGame, UNIT * pNear, uint32_t nClass, int 
     if (!pRoom) {
         return nullptr;
     }
-    return Q::SpawnMonsterNearCoords(pGame, D2Common::Units::GetXPosFromDynamicPathUnit(pNear) + nDx,
-                                     D2Common::Units::GetYPosFromDynamicPathUnit(pNear) + nDy, pRoom, 0, nClass);
+    return Q::SpawnMonsterNearCoords(pGame, D2Common::Units::UnitGetGameX(pNear) + nDx,
+                                     D2Common::Units::UnitGetGameY(pNear) + nDy, pRoom, 0, nClass);
 }
 
 // An object of objects.txt row nClass beside pNear (SUnit::CreateUnit, as the quests create theirs).

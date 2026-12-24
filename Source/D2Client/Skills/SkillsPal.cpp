@@ -54,7 +54,7 @@ BOOL __fastcall CltDoFuncPalSacrifice(::UNIT * pUnit, eD2Skills eSkill, int32_t 
       pUnit->eUnitFlags |= UNITFLAG_SKSRVDOFUNC;
     }
 
-    if (!UNIT::CUnit::GetConfirmedTargetUnit(pUnit)) {
+    if (!UNIT::CUnit::UnitGetEnemy(pUnit)) {
       return 0;
     }
 
@@ -70,8 +70,8 @@ BOOL __fastcall CltDoFuncPalSacrifice(::UNIT * pUnit, eD2Skills eSkill, int32_t 
     }
 
     nDirection = (D2Common::Seed::UnitGetModuloFromSeed(&pUnit->sSeed, 3) + (nDirection + 4) % 8 - 1) & 7;
-    int32_t nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit) + gnPaladinSkillIndexTable[nDirection];
-    int32_t nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit) + gnPaladinSkillOffsetTable[nDirection];
+    int32_t nX = D2Common::Units::UnitGetGameX(pUnit) + gnPaladinSkillIndexTable[nDirection];
+    int32_t nY = D2Common::Units::UnitGetGameY(pUnit) + gnPaladinSkillOffsetTable[nDirection];
     int32_t nRandomRange = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->cltcalc[0], eSkill, nSkillLvl);
     if (nRandomRange > 0) {
       nMissile += D2Common::Seed::UnitGetModuloFromSeed(&pUnit->sSeed, nRandomRange);
@@ -149,7 +149,7 @@ BOOL __fastcall CltDoFuncPalFistOfHeavens(::UNIT * pUnit, eD2Skills eSkill, int3
       pUnit->eUnitFlags |= UNITFLAG_SKSRVDOFUNC;
     }
 
-    ::UNIT* pTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
+    ::UNIT* pTarget = UNIT::CUnit::UnitGetEnemy(pUnit);
     if (!pTarget) {
       return 0;
     }
@@ -157,8 +157,8 @@ BOOL __fastcall CltDoFuncPalFistOfHeavens(::UNIT * pUnit, eD2Skills eSkill, int3
     memset(&sSkillArg, 0, sizeof(sSkillArg));
     sSkillArg.nFlags = 1;
     sSkillArg.pOwner = pUnit;
-    sSkillArg.nX = D2Common::Units::GetXPosFromDynamicPathUnit(pTarget);
-    sSkillArg.nY = D2Common::Units::GetYPosFromDynamicPathUnit(pTarget);
+    sSkillArg.nX = D2Common::Units::UnitGetGameX(pTarget);
+    sSkillArg.nY = D2Common::Units::UnitGetGameY(pTarget);
     sSkillArg.eSkillNo = eSkill;
     sSkillArg.nSkillLevel = nSkillLvl;
     sSkillArg.nMissileTxtNo = eCltMissileId;
@@ -176,7 +176,7 @@ BOOL __fastcall CltDoFuncPalFistOfHeavens(::UNIT * pUnit, eD2Skills eSkill, int3
 // 1.14d mac: 000912c3
 BOOL __fastcall CltDoFuncPalRandomRadiusMissileField(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
-    if (!pRoom || D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom)) {
+    if (!pRoom || D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(pRoom)) {
       return 0;
     }
 
@@ -204,8 +204,8 @@ BOOL __fastcall CltDoFuncPalRandomRadiusMissileField(::UNIT * pUnit, eD2Skills e
     int32_t nRange = 2 * nRadius + 1;
     int32_t nRoll = D2Common::Seed::UnitGetModuloFromSeed(&pUnit->sSeed, 18);
     int32_t nCount = nRadiusSq / (nSpacing * nSpacing) / (nRoll + 1);
-    int32_t nCenterX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-    int32_t nCenterY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+    int32_t nCenterX = D2Common::Units::UnitGetGameX(pUnit);
+    int32_t nCenterY = D2Common::Units::UnitGetGameY(pUnit);
     D2SkillArgStrc sSkillArg;
     memset(&sSkillArg, 0, sizeof(sSkillArg));
     sSkillArg.nFlags = 0x2001;
@@ -314,7 +314,7 @@ BOOL __fastcall CltStFuncInitHolyChargeMovement(::UNIT * pUnit, eD2Skills eSkill
       return 0;
     }
 
-    if (D2Common::Skills::GetSkillId(pSkill, ".\\SKILLS\\SkillsPal.cpp", 0x176) == eSkill && pUnit == UNIT::Player::GetPlayerUnitUI() && (D2Common::Skills::GetFlags(pSkill) & 1)) {
+    if (D2Common::Skills::SkillsGetType(pSkill, ".\\SKILLS\\SkillsPal.cpp", 0x176) == eSkill && pUnit == UNIT::Player::GetPlayerUnitUI() && (D2Common::Skills::GetFlags(pSkill) & 1)) {
       return 0;
     }
 
@@ -323,7 +323,7 @@ BOOL __fastcall CltStFuncInitHolyChargeMovement(::UNIT * pUnit, eD2Skills eSkill
       return 0;
     }
 
-    ::UNIT* pTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
+    ::UNIT* pTarget = UNIT::CUnit::UnitGetEnemy(pUnit);
     if (D2Common::Units::GetTypeInline(pUnit) == UNIT_PLAYER && pTarget && D2Common::Units::IsInMeleeRange(pUnit, pTarget, 0)) {
       return Skills::StartNormalAttackOnTarget(pUnit, pTarget);
     }
@@ -377,7 +377,7 @@ BOOL __fastcall CltStFuncInitHolyChargeMovement(::UNIT * pUnit, eD2Skills eSkill
       nVelocityPct = 50;
     }
 
-    D2Common::PATH::DynamicPath::SetVelocities(pPath, D2Common::DATATBLS::DataTbls::D2ApplyPercent(nVelocity, D2Common::Skills::GetManaCostMultiplier(eSkill) + nVelocityPct, 100), ".\\SKILLS\\SkillsPal.cpp", 0x1ca);
+    D2Common::PATH::DynamicPath::SetVelocities(pPath, D2Common::DATATBLS::DataTbls::D2ApplyPercent(nVelocity, D2Common::Skills::SkillGetSkillParam1(eSkill) + nVelocityPct, 100), ".\\SKILLS\\SkillsPal.cpp", 0x1ca);
     D2Common::PATH::DynamicPath::CalcPath(pPath, pUnit, 0);
     if (pTarget) {
       UNIT::CUnit::FaceTarget(pUnit, 1);
@@ -465,7 +465,7 @@ BOOL __fastcall CltDoFuncPalCharge(::UNIT * pUnit, eD2Skills eSkill, int32_t nSk
 
           D2Common::Skills::SetFlags(pSkill, 0);
           if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER) {
-            nFrameRate = D2Common::DATATBLS::MonsterTbls::MonStatsGetBaseId(pUnit);
+            nFrameRate = D2Common::DATATBLS::MonsterTbls::MonsterGetClassBase(pUnit);
             nFrameRate = D2Common::DATATBLS::MonsterTbls::CheckClassId(nFrameRate);
             switch (nFrameRate) {
               case 0x1b4:
@@ -506,7 +506,7 @@ BOOL __fastcall CltDoFuncPalCharge(::UNIT * pUnit, eD2Skills eSkill, int32_t nSk
         return 0;
       }
 
-      D2Common::PATH::DynamicPath::SetDirectionToTarget(pUnit->pPath.pDynamicPath, D2Common::Units::GetXPosFromDynamicPathUnit(pCurrentTarget), D2Common::Units::GetYPosFromDynamicPathUnit(pCurrentTarget), 0);
+      D2Common::PATH::DynamicPath::SetDirectionToTarget(pUnit->pPath.pDynamicPath, D2Common::Units::UnitGetGameX(pCurrentTarget), D2Common::Units::UnitGetGameY(pCurrentTarget), 0);
       return 1;
     } else {
       UNIT::UnitSnd::PlayAttackSound(pUnit, UnitGetMode(pUnit), 0);
@@ -531,7 +531,7 @@ BOOL __fastcall CltDoFuncStateOpenWounds(::UNIT * pUnit, eD2Skills eSkill, int32
     // Static local variables (originally global data)
     static uint32_t gdwBloodParticleThrottleNextTick; D2_STATIC_GUARD_BSS(gdwBloodParticleThrottleNextTick, "D2Client::SKILLS::SkillsPal::CltDoFuncStateOpenWounds::gdwBloodParticleThrottleNextTick");
 
-    uint32_t nCurrentTick = GAME::Game::GetEntryIndex();
+    uint32_t nCurrentTick = GAME::Game::GameGetFrame();
     if (nCurrentTick > gdwBloodParticleThrottleNextTick) {
       gdwBloodParticleThrottleNextTick = nCurrentTick + 5;
       UNIT::Monster::SpawnBloodParticles(pUnit, 1, 0);
@@ -548,7 +548,7 @@ BOOL __fastcall ExecuteItemCast(::UNIT * pUnit, eD2Skills eSkill, int32_t pDoFun
       return 0;
     }
 
-    ::UNIT* pSavedTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
+    ::UNIT* pSavedTarget = UNIT::CUnit::UnitGetEnemy(pUnit);
     uint32_t nSavedSP1X = D2Common::PATH::DynamicPath::GetXSP1(pUnit->pPath.pDynamicPath);
     uint32_t nSavedSP1Y = D2Common::PATH::DynamicPath::GetYSP1(pUnit->pPath.pDynamicPath);
     BOOL bSavedSrvDoFunc = pUnit->eUnitFlags >> 6 & 1;

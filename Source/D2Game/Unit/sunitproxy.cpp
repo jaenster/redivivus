@@ -472,10 +472,10 @@ void __fastcall AllocNpcControl(::SGAMEDATA * pGame) {
     seedComputed = D2_SeedRoll(&pGame->pGameSeed);
     D2Common::Seed::InitSeedParam666(&pNpcControl->sSeed, seedComputed);
     if (!SUNITNPC::gptItemCodeArmor) {
-      D2Common::DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(0x20767163, (int*)&SUNITNPC::gptItemCodeArmor);
+      D2Common::DATATBLS::ItemTbls::DataTablesGetItemStatsByCode(0x20767163, (int*)&SUNITNPC::gptItemCodeArmor);
     }
     if (!gptItemCodeSwordType) {
-      D2Common::DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(0x20767161, (int*)&gptItemCodeSwordType);
+      D2Common::DATATBLS::ItemTbls::DataTablesGetItemStatsByCode(0x20767161, (int*)&gptItemCodeSwordType);
     }
 
     D2Common::DATATBLS::ItemTbls::ItemsGetSize();
@@ -850,7 +850,7 @@ void __fastcall ProcessNpcItemQueue(::SGAMEDATA * pGame, ::UNIT * pUnit) {
         while (pInventoryItem && nNpcIndex) {
           pCarriedItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pInventoryItem);
           pInventoryItem = D2Common::INVENTORY::Inventory::GetNextItem(pInventoryItem);
-          nGambleRefillCount = D2Common::ITEMS::Items::GetItemQuality(pCarriedItem);
+          nGambleRefillCount = D2Common::ITEMS::Items::ITEMSDataGetModType(pCarriedItem);
           if (nGambleRefillCount == 4) {
             SUNITNPC::RemoveStoreItem(pNpcUnit, pCarriedItem, pGame, 0);
             nNpcIndex--;

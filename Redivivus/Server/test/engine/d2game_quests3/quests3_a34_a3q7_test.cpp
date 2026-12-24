@@ -92,8 +92,8 @@ TEST_CASE("quests: A3Q7 the Dark Wanderer's spawn point walks past blocked candi
     ::SGAMEDATA * pGame = tPlayer.pGame;
     D2QuestDataA3Q7Strc * pBlock = Quest(pGame, QUESTINT_UnknownDuplicate1)->pQuestSpecificData.pA3Q7;
     memset(pBlock, 0, sizeof(*pBlock));
-    const int32_t nPx = D2Common::Units::GetXPosFromDynamicPathUnit(tPlayer.pUnit);
-    const int32_t nPy = D2Common::Units::GetYPosFromDynamicPathUnit(tPlayer.pUnit);
+    const int32_t nPx = D2Common::Units::UnitGetGameX(tPlayer.pUnit);
+    const int32_t nPy = D2Common::Units::UnitGetGameY(tPlayer.pUnit);
     const int32_t aDx[5] = {0, 0, 2, -2, 0};
     const int32_t aDy[5] = {-20, -11, -11, -11, -8};
 

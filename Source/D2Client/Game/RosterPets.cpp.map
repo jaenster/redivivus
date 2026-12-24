@@ -299,7 +299,7 @@
       ]
     },
     {
-      "name": "CountRostersForUnitFilterBySkill",
+      "name": "RosterPetsCountOfType",
       "address": "00478ee0",
       "lines": [
         {
@@ -309,7 +309,7 @@
       ],
       "namespace": "D2Client::GAME::RosterPets",
       "calledFunctions": [
-        "CountRostersForUnitFilterBySkill"
+        "RosterPetsCountOfType"
       ],
       "usedTypes": [
         "D2RosterPetStrc",
@@ -363,7 +363,7 @@
       ]
     },
     {
-      "name": "CheckIfUnitHasRosterPet",
+      "name": "RosterPetsHasPets",
       "address": "00478f70",
       "lines": [
         {
@@ -373,7 +373,7 @@
       ],
       "namespace": "D2Client::GAME::RosterPets",
       "calledFunctions": [
-        "CheckIfUnitHasRosterPet"
+        "RosterPetsHasPets"
       ],
       "usedTypes": [
         "D2RosterPetStrc",
@@ -425,7 +425,7 @@
       "calledFunctions": [
         "UpdateLifeAndArea",
         "UnitGetFromId",
-        "GetMaxLifeFromUnit",
+        "StatsGetCurrentMaxHP",
         "SetUnitStat"
       ],
       "usedTypes": [

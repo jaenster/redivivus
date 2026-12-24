@@ -328,7 +328,7 @@ int __fastcall ApplyAuraStateToTarget(D2SkillCallbackContextStrc * pContext, ::U
         continue;
       }
 
-      D2ItemStatCostTxt* pItemStatCostTxt = D2Common::DATATBLS::ItemStats::ItemStatCostGetLine(nStat);
+      D2ItemStatCostTxt* pItemStatCostTxt = D2Common::DATATBLS::ItemStats::DataTablesGetStatsDesc(nStat);
       if (!pItemStatCostTxt) {
         continue;
       }
@@ -456,7 +456,7 @@ BOOL __fastcall SrvDoFuncPrayer(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills e
 
 // Whether pUnit stands outside town, where an aura's offensive part may act.
 static inline BOOL IsUnitOutsideTown(::UNIT * pUnit) {
-    return !D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(D2Common::Units::UnitGetRoom(pUnit));
+    return !D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(D2Common::Units::UnitGetRoom(pUnit));
 }
 
 // Applies Fist of the Heavens lightning-bolt damage to pUnit. Reads pre-computed damage params from pContext: copies all D2DamageStrc fields, calls ApplyAuraStateToTarget if aura flag set, then applies and calculates hit via DamageApplyDamageToUnit + GetHitCalculation. Returns 1 always.
@@ -544,7 +544,7 @@ BOOL __fastcall SrvDoFuncConviction(::SGAMEDATA * pGame, ::UNIT * pCaster, eD2Sk
 
       SkillsServer::InvokeCallbackNoTarget(pGame, pCaster, ApplyAuraStateToTarget, &nAuraStateId);
       pRoom = D2Common::Units::UnitGetRoom(pCaster);
-      bIsInTown = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom);
+      bIsInTown = D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(pRoom);
       if (bIsInTown) {
         return 1;
       }
@@ -637,7 +637,7 @@ BOOL __fastcall SrvStFuncCharge(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills e
 
         UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pUnit, MMODE_NEUTRAL);
         D2Common::Units::SetCurrentSkill(pUnit, nullptr);
-        int32_t nClassId = D2Common::DATATBLS::MonsterTbls::CheckClassId(D2Common::DATATBLS::MonsterTbls::MonStatsGetBaseId(pUnit));
+        int32_t nClassId = D2Common::DATATBLS::MonsterTbls::CheckClassId(D2Common::DATATBLS::MonsterTbls::MonsterGetClassBase(pUnit));
         eD2MonsterAnimMode eAttackMode;
         if (nClassId != 0x49) {
           eAttackMode = (nClassId == 0xd3) + MMODE_ATTACK1;
@@ -689,7 +689,7 @@ BOOL __fastcall SrvStFuncCharge(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills e
       nVelocityPct = 0x32;
     }
 
-    D2Common::PATH::DynamicPath::SetVelocities(pDynPath, D2Common::DATATBLS::DataTbls::D2ApplyPercent(nBaseVel, D2Common::Skills::GetManaCostMultiplier(eSkill) + nVelocityPct, 100), ".\\SKILLS\\SkilPal.cpp", 0x330);
+    D2Common::PATH::DynamicPath::SetVelocities(pDynPath, D2Common::DATATBLS::DataTbls::D2ApplyPercent(nBaseVel, D2Common::Skills::SkillGetSkillParam1(eSkill) + nVelocityPct, 100), ".\\SKILLS\\SkilPal.cpp", 0x330);
     D2Common::PATH::DynamicPath::CalcPath(pDynPath, pUnit, 0);
     D2Common::Skills::SetFlags(pSkill, 0x1001);
     D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_SKILL_MOVE, 1);
@@ -763,7 +763,7 @@ BOOL __fastcall SrvDoFuncCharge(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills e
           D2Common::Skills::SetParam1(pSkill, GetTypeInline(pHitTarget));
           D2Common::Skills::SetParam2(pSkill, GetGUIDInline(pHitTarget));
         } else {
-          if (!pUnit || UnitGetType(pUnit) != UNIT_MONSTER || D2Common::DATATBLS::MonsterTbls::CheckClassId(D2Common::DATATBLS::MonsterTbls::MonStatsGetBaseId(pUnit)) != 0x1b4 || D2Common::DATATBLS::MonsterTbls::CheckClassId(D2Common::DATATBLS::MonsterTbls::MonStatsGetBaseId(pUnit)) != 0x1b9) {
+          if (!pUnit || UnitGetType(pUnit) != UNIT_MONSTER || D2Common::DATATBLS::MonsterTbls::CheckClassId(D2Common::DATATBLS::MonsterTbls::MonsterGetClassBase(pUnit)) != 0x1b4 || D2Common::DATATBLS::MonsterTbls::CheckClassId(D2Common::DATATBLS::MonsterTbls::MonsterGetClassBase(pUnit)) != 0x1b9) {
             GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_ENDANIM, 0);
             GAME::Event::SetEvent(pGame, pUnit, 1, pGame->dwGameFrame + 1, 0, 0);
           }
@@ -1053,7 +1053,7 @@ void __fastcall OnConversionExpire(::UNIT * pUnit, eD2States eState, D2StatListE
 
     int nValue = D2Common::Stats::StatsEx::GetBaseStatValue(pConvSaveStats, STATS_CONVERSION_LEVEL, 0);
     int nSavedMaxHp = D2Common::Stats::StatsEx::GetBaseStatValue(pConvSaveStats, STATS_CONVERSION_MAXHP, 0);
-    int32_t nTxtMaxHp = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pUnit) >> 8;
+    int32_t nTxtMaxHp = D2Common::Stats::StatsEx::StatsGetCurrentMaxHP(pUnit) >> 8;
     int nCurHp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_HITPOINTS, 0) >> 8;
     int nRestoredHp = 1;
     if (nTxtMaxHp) {
@@ -1175,7 +1175,7 @@ ProcessCombatQueue:
         D2Common::Stats::StatsEx::SetState(pSaveStatList, UNIT_STATE_CONVERSION_SAVE);
         D2Common::Stats::StatsEx::AttachStatListToUnit(pTarget, pSaveStatList, 1);
         const int nHitpoints = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTarget, STATS_HITPOINTS, 0) >> 8;
-        const int nMaxHp = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pTarget) >> 8;
+        const int nMaxHp = D2Common::Stats::StatsEx::StatsGetCurrentMaxHP(pTarget) >> 8;
         D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pSaveStatList, STATS_CONVERSION_LEVEL, nTargetLevel, 0);
         D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pSaveStatList, STATS_CONVERSION_MAXHP, nMaxHp, 0);
         int nNewHitpoints = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nHitpoints, nUnitLevel, nTargetLevel) << 8;
@@ -1218,8 +1218,8 @@ BOOL __fastcall SrvDoFuncFistOfTheHeavens(::SGAMEDATA * pGame, ::UNIT * pUnit, e
     memset(&sSkillArg, 0, sizeof(sSkillArg));
     sSkillArg.nFlags = 1;
     sSkillArg.pOwner = pUnit;
-    sSkillArg.nX = D2Common::Units::GetXPosFromDynamicPathUnit(pTarget);
-    sSkillArg.nY = D2Common::Units::GetYPosFromDynamicPathUnit(pTarget);
+    sSkillArg.nX = D2Common::Units::UnitGetGameX(pTarget);
+    sSkillArg.nY = D2Common::Units::UnitGetGameY(pTarget);
     sSkillArg.eSkillNo = eSkill;
     sSkillArg.nSkillLevel = nSkillLvl;
     sSkillArg.nMissileTxtNo = eChargeUpMissile;
@@ -1410,7 +1410,7 @@ inline BOOL __fastcall ApplyRedemptionEffect(::SGAMEDATA * pGame, ::UNIT * pUnit
     }
 
     int nLifeBonus = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[1], eSkill, nSkillLvl) << 8;
-    int nMaxLife = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pUnit);
+    int nMaxLife = D2Common::Stats::StatsEx::StatsGetCurrentMaxHP(pUnit);
     int nNewHp = nLifeBonus + D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_HITPOINTS, 0);
     if (nMaxLife < nNewHp) {
       nNewHp = nMaxLife;

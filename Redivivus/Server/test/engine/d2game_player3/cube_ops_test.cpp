@@ -338,7 +338,7 @@ TEST_CASE("player3: cube the rem output flag returns the socketed items") {
             CHECK((p->pInventory ? Inv::ItemItemsInItem(p->pInventory) : 0) == 0);
         } else if (p->nClassId == ClassIdOf("gcv") || p->nClassId == ClassIdOf("gcr")) {
             nGems++;
-            CHECK((CItems::GetItemDataD2ItemFlag(p) & ITEM_FLAG_IDENTIFIED) != 0);
+            CHECK((CItems::ITEMSDataGetFlags(p) & ITEM_FLAG_IDENTIFIED) != 0);
         }
     }
     CHECK(nSwords == 1);

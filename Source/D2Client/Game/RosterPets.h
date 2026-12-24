@@ -41,9 +41,9 @@ int __fastcall GetPetOwnershipRelation(int32_t nRosterGUID);
 struct D2RosterPetSeedStrc * __fastcall GetSeed(int32_t nRosterGUID);
 // Returns 1 (hostile) or 0 (friendly) for two units. If pRosterUnit is a roster pet, hostility is determined by whether pUnit is the pet's owner (0) or not (delegates to CheckRostersArePartied). For non-pet units, returns 1 unless both are monsters that are allies via IsAllyOf. Null unit arguments always yield hostile.
 uint32_t __fastcall AreUnitsHostile(struct UNIT * pUnit, struct UNIT * pRosterUnit);
-int32_t __fastcall CountRostersForUnitFilterBySkill(struct UNIT * pUnit, int32_t nSkillId);
+int32_t __fastcall RosterPetsCountOfType(struct UNIT * pUnit, int32_t nSkillId);
 int32_t __fastcall GetRosterPetGUID(struct UNIT * pUnit, int32_t nSkillId, int32_t bAllowActive);
-BOOL __fastcall CheckIfUnitHasRosterPet(struct UNIT * pUnit);
+BOOL __fastcall RosterPetsHasPets(struct UNIT * pUnit);
 void __stdcall UpdateHostileColors();
 void __fastcall UpdateLifeAndArea(DWORD nRosterGUID, int32_t nHpPercent, uint16_t eLevel);
 int32_t __fastcall GetRosterPerHPPercent(int32_t nRosterGUID);

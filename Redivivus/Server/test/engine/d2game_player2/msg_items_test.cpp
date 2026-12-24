@@ -70,7 +70,7 @@ TEST_CASE("d2game player: 0x17 drops the cursor item and 0x16 or 0x13 picks it u
     CHECK(HandItem(pUnit) == nullptr);
     CHECK(UnitGetMode(pIsc) == ITEM_MODE_GROUND);
     CHECK(D2Common::Units::UnitGetRoom(pIsc) != nullptr);
-    CHECK(Inv::CheckDoItemBelongToInventory(pUnit->pInventory, pIsc) == 0);
+    CHECK(Inv::INVENTORYHasItemTest(pUnit->pInventory, pIsc) == 0);
     // 0x16 [op][unit type][guid][to cursor]: type 6 and up is bad data, the player itself bad params,
     // an unknown item bad target.
     CHECK(Send(tPlayer, Pkt(0x16).U32(6).U32(nIsc).U32(1)) == kBadData);
@@ -203,7 +203,7 @@ TEST_CASE("d2game player: 0x29 puts a scroll into its tome and 0x21 merges two s
     // (A scroll of the other kind halts the 1.14d server, ItemMode 0x149c, so no case sends one.)
     UNIT * pTsc2 = d2game_items::GiveItem(pUnit, "tsc", 2, 0);
     REQUIRE(pTsc2 != nullptr);
-    CHECK(CItems::GetMaxStack(pTome) == 20);
+    CHECK(CItems::ITEMSGetMaxStack(pTome) == 20);
     StatsEx::SetUnitStat(pTome, STATS_QUANTITY, 20, 0);
     CHECK(Send(tPlayer, Pkt(0x19).U32(UnitGetId(pTsc2))) == kOk);
     CHECK(Send(tPlayer, Pkt(0x29).U32(UnitGetId(pTsc2)).U32(UnitGetId(pTome))) == kOk);

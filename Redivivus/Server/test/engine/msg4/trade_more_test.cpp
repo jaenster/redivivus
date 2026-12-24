@@ -135,7 +135,7 @@ TEST_CASE("msg4: RestoreInventoryAfterTrade reloads the inventory from a fresh t
     UNIT * pNew = FindCarried(pUnit, "rin");
     REQUIRE(pNew != nullptr);
     CHECK(UnitGetId(pNew) != nOldGuid);
-    CHECK(CItems::GetItemQuality(pNew) == QUALITY_MAGIC);
+    CHECK(CItems::ITEMSDataGetModType(pNew) == QUALITY_MAGIC);
 }
 
 TEST_CASE("msg4: during a trade GetCopyInventory hands out the trade copy when the buffer holds it") {

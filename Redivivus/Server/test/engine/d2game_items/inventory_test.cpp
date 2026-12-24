@@ -30,7 +30,7 @@ TEST_CASE("d2game items: starter items follow the charstats.txt item columns") {
         for (int i = 0; i < 10; i++) {
             const D2CharItemStrc & tItem = pTxt->sItem[i];
             int32_t nClassId = -1;
-            if (!tItem.nItemCount || !D2Common::DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(tItem.dwItemCode, &nClassId)) {
+            if (!tItem.nItemCount || !D2Common::DATATBLS::ItemTbls::DataTablesGetItemStatsByCode(tItem.dwItemCode, &nClassId)) {
                 continue;
             }
             nExpected += tItem.nItemCount;
@@ -43,7 +43,7 @@ TEST_CASE("d2game items: starter items follow the charstats.txt item columns") {
                 }
                 // A beltable item (potions) goes to the belt while it has room, then to the grid; an
                 // item with a body location is worn there.
-                if (CItems::GetTxtItemTypesBeltable(pItem)) {
+                if (CItems::ITEMSIsBeltable(pItem)) {
                     CHECK((ModeOf(pItem) == ITEM_MODE_INVBELT || ModeOf(pItem) == ITEM_MODE_INVGRID));
                     nBelt += ModeOf(pItem) == ITEM_MODE_INVBELT;
                     nBeltableInGrid += ModeOf(pItem) == ITEM_MODE_INVGRID;
@@ -53,7 +53,7 @@ TEST_CASE("d2game items: starter items follow the charstats.txt item columns") {
                 } else {
                     CHECK(ModeOf(pItem) == ITEM_MODE_INVGRID);
                 }
-                CHECK(CItems::CheckItemFlag(pItem, ITEM_FLAG_BEGINNER, __LINE__, (char *)__FILE__));
+                CHECK(CItems::ITEMSDataTestFlagsDebug(pItem, ITEM_FLAG_BEGINNER, __LINE__, (char *)__FILE__));
             }
         }
         CHECK(CountItems(tHero.pPlayer) == nExpected);

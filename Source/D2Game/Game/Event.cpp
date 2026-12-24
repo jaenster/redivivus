@@ -177,7 +177,7 @@ static D2TimerStrc * sAllocTimerToUnit(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     struct D2TimerQueueStrc* t2_c0 = pGame->hEvents;
     D2TimerStrc* pTimer = sGetTimerOrAllocNew(pGame, t2_c0);
     pTimer->pUnit = pUnit;
-    D2TimerStrc* pExistingHead = UNIT::SUnit::GetTimerList(pUnit);
+    D2TimerStrc* pExistingHead = UNIT::SUnit::UnitGetEventList(pUnit);
     pTimer->pNextTimerOnUnit = pExistingHead;
     if (pExistingHead) {
       pExistingHead->pPrevTimerOnUnit = pTimer;
@@ -203,7 +203,7 @@ static D2TimerStrc * sAllocTimerToUnit(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     return pTimer;
 }
 
-// Walks pUnit's timer list (UNIT::SUnit::GetTimerList, then pNextTimerOnUnit) and
+// Walks pUnit's timer list (UNIT::SUnit::UnitGetEventList, then pNextTimerOnUnit) and
 // removes and recycles (sRemoveAndRecycleTimer) every timer whose nTimerType equals
 // nTimerType and, when nEventKey != 0, whose nEventKey (D2TimerStrc+0x14) equals nEventKey. It fires
 // nothing; callers that want an immediate run call TriggerImmediate afterwards.
@@ -211,7 +211,7 @@ static D2TimerStrc * sAllocTimerToUnit(::SGAMEDATA * pGame, ::UNIT * pUnit) {
 // 1.14d mac: 001aad10
 void __fastcall RemoveUnitTimersByType(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2TimerTypeDWORD nTimerType, int32_t nEventKey) {
     D2TimerStrc* pTimer;
-    D2TimerStrc* pNextTimer = UNIT::SUnit::GetTimerList(pUnit);
+    D2TimerStrc* pNextTimer = UNIT::SUnit::UnitGetEventList(pUnit);
     while (pTimer = pNextTimer) {
       pNextTimer = pTimer->pNextTimerOnUnit;
       if (pTimer->nTimerType == nTimerType && (!nEventKey || pTimer->nEventKey == nEventKey)) {
@@ -224,7 +224,7 @@ void __fastcall RemoveUnitTimersByType(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2T
 // 1.14d mac: 001aae97
 void __fastcall RemoveCustomTimer(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2TimerTypeDWORD eTimerType, fpTimerFunctionUnit nfpTimerFunction) {
     D2TimerStrc* pTimerList;
-    D2TimerStrc* pTimerListTemp2 = UNIT::SUnit::GetTimerList(pUnit);
+    D2TimerStrc* pTimerListTemp2 = UNIT::SUnit::UnitGetEventList(pUnit);
     while (pTimerList = pTimerListTemp2) {
       pTimerListTemp2 = pTimerList->pNextTimerOnUnit;
       if (pTimerList->nTimerType == eTimerType && nfpTimerFunction == pTimerList->nfpTimerFunction) {
@@ -236,7 +236,7 @@ void __fastcall RemoveCustomTimer(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2TimerT
 // Removes all timers from a unit's timer list by walking pNextTimerOnUnit chain and calling sRemoveAndRecycleTimer on each. Clears pUnit reference and resets the unit's timer list head to NULL. Called when a unit dies or is freed.
 // 1.14d mac: 001aaede
 void __fastcall FreeAllTimersForUnit(::SGAMEDATA * pGame, ::UNIT * pUnit) {
-    D2TimerStrc* pTimerList = UNIT::SUnit::GetTimerList(pUnit);
+    D2TimerStrc* pTimerList = UNIT::SUnit::UnitGetEventList(pUnit);
     while (pTimerList) {
       D2TimerStrc* pNextTimerList;
       pNextTimerList = pTimerList->pNextTimerOnUnit;
@@ -251,7 +251,7 @@ void __fastcall FreeAllTimersForUnit(::SGAMEDATA * pGame, ::UNIT * pUnit) {
 // Wrapper around FreeAllTimersForUnit that checks if the unit has any timers before clearing. Ensures the unit's timer list is set to NULL regardless of whether timers existed. Called during unit initialization to ensure clean state.
 // 1.14d mac: 001aaf2f
 void __fastcall ClearTimerList(::SGAMEDATA * pGame, ::UNIT * pUnit) {
-    D2TimerStrc* pTimerListHead = UNIT::SUnit::GetTimerList(pUnit);
+    D2TimerStrc* pTimerListHead = UNIT::SUnit::UnitGetEventList(pUnit);
     if (pTimerListHead) {
       FreeAllTimersForUnit(pGame, pUnit);
     }
@@ -554,7 +554,7 @@ void __fastcall DispatchAllTimers(::SGAMEDATA * pGame) {
 // Checks if a timer of the specified type already exists on a unit. Walks the unit's timer linked list (pNextTimerOnUnit) and returns the earliest scheduled frame number if a matching timer type is found, 0 if not found. Used to prevent duplicate timers on units.
 // 1.14d mac: 001ab866
 uint32_t __fastcall GetTimerFrame(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2TimerTypeDWORD eTimerType) {
-    D2TimerStrc* pTimer = UNIT::SUnit::GetTimerList(pUnit);
+    D2TimerStrc* pTimer = UNIT::SUnit::UnitGetEventList(pUnit);
     int nBestFrame = 0;
     while (pTimer) {
       D2TimerStrc* pNextTimer = pTimer->pNextTimerOnUnit; // steer-ok: the original reads the next link before the timer type and frame

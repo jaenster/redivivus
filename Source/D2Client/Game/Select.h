@@ -51,7 +51,7 @@ struct UNIT * __fastcall CheckTarget(struct D2SkillStrc * pSkill, struct UNIT * 
 void __stdcall InitConstants();
 struct UNIT * __stdcall GetSelectedUnit();
 void __fastcall UpdateUnitSelection(struct UNIT * pUnit);
-// Client-side hover/selection update: recomputes which unit the cursor is over. No-op while bCanSelectUnit lock is set. Reads mouse via sHandleMouseInput; if the currently selected unit still passes HitTestScreen it is kept. Otherwise scans the player's room plus adjacent rooms, hit-testing every candidate and choosing the best by per-unit-type priority (gnSelectTimeout), with special handling: skips items when suppressed, demotes dead monsters and attached-state monsters, resolves OBJECT vs door occlusion (sIsUnitBehindDoor / sIsDoorBlockingUnit), and breaks ties by squared distance to the player. Commits the winner via sSetSelectedUnitI. Resets the warp double-click id when the player changes room.
+// Client-side hover/selection update: recomputes which unit the cursor is over. No-op while bCanSelectUnit lock is set. Reads mouse via sHandleMouseInput; if the currently selected unit still passes UnitTestSelect it is kept. Otherwise scans the player's room plus adjacent rooms, hit-testing every candidate and choosing the best by per-unit-type priority (gnSelectTimeout), with special handling: skips items when suppressed, demotes dead monsters and attached-state monsters, resolves OBJECT vs door occlusion (sIsUnitBehindDoor / sIsDoorBlockingUnit), and breaks ties by squared distance to the player. Commits the winner via sSetSelectedUnitI. Resets the warp double-click id when the player changes room.
 void __stdcall UpdateSelectedUnit();
 #endif // D2_MODULE_D2Client
 // 9 internal functions (defined in .cpp)

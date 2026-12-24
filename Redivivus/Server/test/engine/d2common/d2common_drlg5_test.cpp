@@ -177,7 +177,7 @@ TEST_CASE("d2common: a standalone act frees cleanly and rolls its act-specific t
         CHECK(nStaff <= 72);
         CHECK(nBoss >= 66);
         CHECK(nBoss <= 72);
-        CHECK(Drlg::CheckFlag0x1(pDrlg) == 0);
+        CHECK(Drlg::DrlgTestClient(pDrlg) == 0);
         // The server act lays out its town (Lut Gholein) at once.
         DRLG_LEVEL * pTown = Drlg::GetLevelAndAlloc(pDrlg, LEVEL_LutGholein);
         CHECK(pTown->ptRoomFirst != nullptr);
@@ -187,7 +187,7 @@ TEST_CASE("d2common: a standalone act frees cleanly and rolls its act-specific t
     const int nInterlink = tJungle.Drlg()->bJungleInterlink;
     CHECK((nInterlink == 0 || nInterlink == 1));
     // A client act (flag 1) lays out nothing until asked.
-    CHECK(Drlg::CheckFlag0x1(tJungle.Drlg()) == 1);
+    CHECK(Drlg::DrlgTestClient(tJungle.Drlg()) == 1);
     DRLG_LEVEL * pDocks = Drlg::GetLevelAndAlloc(tJungle.Drlg(), LEVEL_KurastDocktown);
     CHECK(pDocks->ptRoomFirst == nullptr);
 }

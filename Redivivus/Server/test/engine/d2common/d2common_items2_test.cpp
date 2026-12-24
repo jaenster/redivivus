@@ -51,7 +51,7 @@ void Socket(UNIT * pItem, UNIT * pChild) {
     if (!pItem->pInventory) {
         REQUIRE(Inv::CreatePlayerInventory(nullptr, pItem) != nullptr);
     }
-    REQUIRE(Inv::PutItemInInventory(pItem->pInventory, pChild, 1) == 1);
+    REQUIRE(Inv::INVENTORYAddItem(pItem->pInventory, pChild, 1) == 1);
 }
 
 // The 1-based index MagicaffixesGetLine takes for a row of the combined affix table.

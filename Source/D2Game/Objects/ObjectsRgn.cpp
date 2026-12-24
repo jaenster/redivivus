@@ -268,7 +268,7 @@ void __fastcall InitFuncWaypoint(D2ObjectInitFnArg * pInitArg) {
       } while (pSub0x1110);
     }
 
-    BOOL bIsInTown = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pInitArg->pRoom);
+    BOOL bIsInTown = D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(pInitArg->pRoom);
     if (!bIsInTown) {
       return;
     }

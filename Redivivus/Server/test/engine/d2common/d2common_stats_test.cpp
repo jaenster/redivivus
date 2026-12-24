@@ -469,7 +469,7 @@ TEST_CASE("d2common: resource caps, max values and damage getters") {
     SE::SetUnitStat(pUnit, STATS_MANA, 30 << 8, 0);
     SE::SetUnitStat(pUnit, STATS_MAXSTAMINA, 50 << 8, 0);
     SE::SetUnitStat(pUnit, STATS_STAMINA, 90 << 8, 0);
-    CHECK(SE::GetMaxLifeFromUnit(pUnit) == 100 << 8);
+    CHECK(SE::StatsGetCurrentMaxHP(pUnit) == 100 << 8);
     CHECK(SE::GetMaxManaFromUnit(pUnit) == 40 << 8);
     CHECK(SE::GetMaxStaminaFromUnit(pUnit) == 50 << 8);
     SE::UpdateResourceStats(pUnit);
@@ -488,10 +488,10 @@ TEST_CASE("d2common: resource caps, max values and damage getters") {
     CHECK(SE::GetMaxDamageFromUnit(pUnit, 1) == 11);
     CHECK(SE::GetMinThrowDamageFromUnit(pUnit) == 6);
     CHECK(SE::GetMaxThrowDamageFromUnit(pUnit) == 13);
-    CHECK(SE::GetMaxDurabilityFromUnit(pUnit) == 0);
+    CHECK(SE::StatsGetCurrentMaxDurability(pUnit) == 0);
     SE::SetUnitStat(pUnit, (eD2UnitStat)73, 25, 0);  // maxdurability
-    CHECK(SE::GetMaxDurabilityFromUnit(pUnit) == 25);
-    CHECK(SE::GetMaxLifeFromUnit(nullptr) == 0);
+    CHECK(SE::StatsGetCurrentMaxDurability(pUnit) == 25);
+    CHECK(SE::StatsGetCurrentMaxHP(nullptr) == 0);
     CHECK(SE::GetMinDamageFromUnit(nullptr, 1) == 0);
     CHECK(SE::GetMaxDamageFromUnit(nullptr, 0) == 0);
     CHECK(SE::GetDefenseFromUnit(nullptr) == 0);
@@ -580,7 +580,7 @@ TEST_CASE("d2common: a child list adds into the root and is taken back on detach
     SE::AddStatValue(pChild, STATS_STRENGTH, 3, 0);
     CHECK(SE::StatsGetCurrentStat(pUnit, STATS_STRENGTH, 0) == 18);
     CHECK(SE::GetStatsByState(pUnit, UNIT_STATE_MIGHT) == pChild);
-    CHECK(SE::GetStatListByStateOrFlagsIfNotExists(pUnit, UNIT_STATE_MIGHT, 0) == pChild);
+    CHECK(SE::StatsGetListWithStateOrFlag(pUnit, UNIT_STATE_MIGHT, 0) == pChild);
     CHECK(SE::GetStatList(pUnit, UNIT_STATE_MIGHT, 0) == pChild);
     CHECK(SE::GetStatList(pUnit, UNIT_STATE_MIGHT, 0x80) == nullptr);
     CHECK(SE::GetStatsByState(pUnit, UNIT_STATE_AMPLIFYDAMAGE) == nullptr);
@@ -852,16 +852,16 @@ TEST_CASE("d2common: werewolf form marks the unit shapeshifted until cleared") {
     // states.txt: wolf (139) and bear (140) carry disguise, so SetUnitState sets
     // UNITFLAGEX_ISSHAPESHIFTED; clearing the last disguise state clears it.
     UNIT * pUnit = D2cNewUnit(UNIT_PLAYER, 1, 1);
-    CHECK(IS::UnitsIsShapeshifted(pUnit) == 0);
+    CHECK(IS::StatsUnitIsDisguised(pUnit) == 0);
     IS::SetState(pUnit, UNIT_STATE_WOLF, 1);
-    CHECK(IS::UnitsIsShapeshifted(pUnit) == 1);
+    CHECK(IS::StatsUnitIsDisguised(pUnit) == 1);
     CHECK(IS::StatesHasRestrictFlagState(pUnit) == 1);
     IS::SetState(pUnit, UNIT_STATE_BEAR, 1);
     IS::SetState(pUnit, UNIT_STATE_WOLF, 0);
-    CHECK(IS::UnitsIsShapeshifted(pUnit) == 1);  // bear still disguises
+    CHECK(IS::StatsUnitIsDisguised(pUnit) == 1);  // bear still disguises
     IS::SetState(pUnit, UNIT_STATE_BEAR, 0);
-    CHECK(IS::UnitsIsShapeshifted(pUnit) == 0);
-    CHECK(IS::UnitsIsShapeshifted(nullptr) == 0);
+    CHECK(IS::StatsUnitIsDisguised(pUnit) == 0);
+    CHECK(IS::StatsUnitIsDisguised(nullptr) == 0);
     D2cFreeUnit(pUnit);
 }
 
@@ -870,9 +870,9 @@ TEST_CASE("d2common: gfx state flags set, read, move and clear") {
     UNIT * pUnit = D2cNewUnit(UNIT_PLAYER, 1, 1);
     CHECK(IS::StatesHasAnyGfxFlag(pUnit) == 0);
     IS::D2StatesTogglegfx(pUnit, UNIT_STATE_MIGHT, 1);
-    CHECK(IS::GetStateGfxFlag(pUnit, UNIT_STATE_MIGHT) != 0);
-    CHECK(IS::GetStateGfxFlag(pUnit, UNIT_STATE_POISON) == 0);
-    CHECK(IS::GetStateGfxFlag(pUnit, (eD2States)5000) == 0);
+    CHECK(IS::StatsTestStateChanged(pUnit, UNIT_STATE_MIGHT) != 0);
+    CHECK(IS::StatsTestStateChanged(pUnit, UNIT_STATE_POISON) == 0);
+    CHECK(IS::StatsTestStateChanged(pUnit, (eD2States)5000) == 0);
     CHECK(IS::StatesHasAnyGfxFlag(pUnit) == 1);
     IS::D2StatesTogglegfx(pUnit, UNIT_STATE_MIGHT, 0);
     CHECK(IS::StatesHasAnyGfxFlag(pUnit) == 0);
@@ -884,7 +884,7 @@ TEST_CASE("d2common: gfx state flags set, read, move and clear") {
     // so a state just set is also a gfx bit until cleared.
     IS::SetState(pUnit, UNIT_STATE_MIGHT, 1);
     IS::SetState(pUnit, UNIT_STATE_POISON, 1);
-    CHECK(IS::GetStateGfxFlag(pUnit, UNIT_STATE_POISON) != 0);
+    CHECK(IS::StatsTestStateChanged(pUnit, UNIT_STATE_POISON) != 0);
     IS::StatesClearGfxFlags(pUnit);
     // Moving a mask copies the masked active states into gfx and clears them.
     uint32_t aMask[6] = {0, 0, 0, 0, 0, 0};
@@ -892,15 +892,15 @@ TEST_CASE("d2common: gfx state flags set, read, move and clear") {
     IS::StatesMoveToGfxFlags(pUnit, aMask);
     CHECK(IS::StatsGetState(pUnit, UNIT_STATE_MIGHT) == 0);
     CHECK(IS::StatsGetState(pUnit, UNIT_STATE_POISON) != 0);
-    CHECK(IS::GetStateGfxFlag(pUnit, UNIT_STATE_MIGHT) != 0);
+    CHECK(IS::StatsTestStateChanged(pUnit, UNIT_STATE_MIGHT) != 0);
     // A player keeps only the states that stay on its death (plrstaydeath); the rest go to gfx.
     IS::SetState(pUnit, UNIT_STATE_ALIGNMENT, 1);
     IS::StatesClearGfxFlags(pUnit);
     IS::StatesFilterStatesByContext(pUnit, 0);
     CHECK(IS::StatsGetState(pUnit, UNIT_STATE_ALIGNMENT) != 0);
     CHECK(IS::StatsGetState(pUnit, UNIT_STATE_POISON) == 0);
-    CHECK(IS::GetStateGfxFlag(pUnit, UNIT_STATE_POISON) != 0);
-    CHECK(IS::GetStateGfxFlag(pUnit, UNIT_STATE_ALIGNMENT) == 0);
+    CHECK(IS::StatsTestStateChanged(pUnit, UNIT_STATE_POISON) != 0);
+    CHECK(IS::StatsTestStateChanged(pUnit, UNIT_STATE_ALIGNMENT) == 0);
     D2cFreeUnit(pUnit);
 }
 

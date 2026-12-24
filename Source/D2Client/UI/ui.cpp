@@ -3174,7 +3174,7 @@ int32_t __fastcall GetMonsterHpBarValue(::UNIT * pUnit) {
       if (!bInteractable && nPetHpPercent > 0) {
         nBarValue = min(max((nPetHpPercent << 7) / 100, 2), 0x80);
       } else {
-        const int32_t nMaxHp = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pUnit);
+        const int32_t nMaxHp = D2Common::Stats::StatsEx::StatsGetCurrentMaxHP(pUnit);
         if (!nMaxHp) {
           nBarValue = 0x80;
         } else {
@@ -3282,7 +3282,7 @@ void __fastcall FormatItemNameWithQuality(::UNIT * pUnit, uint16_t * wszText, in
 
     uint16_t* wszBaseName = UNIT::CUnit::GetName(pUnit);
     int nColor = 0;
-    switch (D2Common::ITEMS::Items::GetItemQuality(pUnit)) {
+    switch (D2Common::ITEMS::Items::ITEMSDataGetModType(pUnit)) {
       case 6:
         nColor = 9;
         break;
@@ -3302,9 +3302,9 @@ void __fastcall FormatItemNameWithQuality(::UNIT * pUnit, uint16_t * wszText, in
         nColor = 4;
         break;
       default:
-        if (D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEM_FLAG_SOCKETED, 0x5aa, ".\\UI\\ui.cpp")) {
+        if (D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pUnit, ITEM_FLAG_SOCKETED, 0x5aa, ".\\UI\\ui.cpp")) {
           nColor = 5;
-        } else if (D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEM_FLAG_ETHEREAL, 0x5ae, ".\\UI\\ui.cpp")) {
+        } else if (D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pUnit, ITEM_FLAG_ETHEREAL, 0x5ae, ".\\UI\\ui.cpp")) {
           nColor = 5;
         }
         break;
@@ -3785,7 +3785,7 @@ static void __stdcall sSetButtonKeyBinding(D2UIKeyBindingSetStrc * pButtonContai
       return;
     }
 
-    if (!CmdTbl::IsCommandBound(nCmdCategory, nCommandId) || (wKey = CmdTbl::GetKeyForCommand(nCmdCategory, nCommandId)) == 0xffff || wKey > 0xdf) {
+    if (!CmdTbl::IsCommandBound(nCmdCategory, nCommandId) || (wKey = CmdTbl::CmdTblGetCmd(nCmdCategory, nCommandId)) == 0xffff || wKey > 0xdf) {
       nKey = nDefaultKey;
     } else {
       nKey = wKey;
@@ -3804,7 +3804,7 @@ static void sSetMultipleButtonKeyBindings(D2UIKeyBindingSetStrc * pnButtonIndice
     if (nHandlerIdx != -1) {
       nBoundKey = CmdTbl::IsCommandBound(0x16, 1);
       if (nBoundKey) {
-        wKeyCode = CmdTbl::GetKeyForCommand(0x16, 1);
+        wKeyCode = CmdTbl::CmdTblGetCmd(0x16, 1);
         if (wKeyCode != 0xffff && wKeyCode <= 0xdf) {
           pnButtonIndices->pHandlers[nHandlerIdx].nMessageOrKeyCode = (uint32_t)wKeyCode;
           goto bind_cmd26_slot1;
@@ -3819,7 +3819,7 @@ static void sSetMultipleButtonKeyBindings(D2UIKeyBindingSetStrc * pnButtonIndice
     if (nHandlerIdx != -1) {
       nBoundKey = CmdTbl::IsCommandBound(0x26, 1);
       if (nBoundKey) {
-        wKeyCode = CmdTbl::GetKeyForCommand(0x26, 1);
+        wKeyCode = CmdTbl::CmdTblGetCmd(0x26, 1);
         if (wKeyCode != 0xffff && wKeyCode <= 0xdf) {
           pnButtonIndices->pHandlers[nHandlerIdx].nMessageOrKeyCode = (uint32_t)wKeyCode;
           goto bind_cmd29_slot1;
@@ -3834,7 +3834,7 @@ static void sSetMultipleButtonKeyBindings(D2UIKeyBindingSetStrc * pnButtonIndice
     if (nHandlerIdx != -1) {
       nBoundKey = CmdTbl::IsCommandBound(0x29, 1);
       if (nBoundKey) {
-        wKeyCode = CmdTbl::GetKeyForCommand(0x29, 1);
+        wKeyCode = CmdTbl::CmdTblGetCmd(0x29, 1);
         if (wKeyCode != 0xffff && wKeyCode <= 0xdf) {
           pnButtonIndices->pHandlers[nHandlerIdx].nMessageOrKeyCode = (uint32_t)wKeyCode;
           goto bind_cmd2c_slot1;
@@ -3851,7 +3851,7 @@ static void sSetMultipleButtonKeyBindings(D2UIKeyBindingSetStrc * pnButtonIndice
       if (nHandlerIdx != -1) {
         nBoundKey = CmdTbl::IsCommandBound(0x2c, 1);
         if (nBoundKey) {
-          wKeyCode = CmdTbl::GetKeyForCommand(0x2c, 1);
+          wKeyCode = CmdTbl::CmdTblGetCmd(0x2c, 1);
           if (wKeyCode != 0xffff && wKeyCode <= 0xdf) {
             pnButtonIndices->pHandlers[nHandlerIdx].nMessageOrKeyCode = (uint32_t)wKeyCode;
             goto bind_cmd16_slot0;
@@ -3867,7 +3867,7 @@ static void sSetMultipleButtonKeyBindings(D2UIKeyBindingSetStrc * pnButtonIndice
     if (nHandlerIdx != -1) {
       nBoundKey = CmdTbl::IsCommandBound(0x16, 0);
       if (nBoundKey) {
-        wKeyCode = CmdTbl::GetKeyForCommand(0x16, 0);
+        wKeyCode = CmdTbl::CmdTblGetCmd(0x16, 0);
         if (wKeyCode != 0xffff && wKeyCode <= 0xdf) {
           pnButtonIndices->pHandlers[nHandlerIdx].nMessageOrKeyCode = (uint32_t)wKeyCode;
           goto bind_cmd26_slot0;
@@ -3882,7 +3882,7 @@ static void sSetMultipleButtonKeyBindings(D2UIKeyBindingSetStrc * pnButtonIndice
     if (nHandlerIdx != -1) {
       nBoundKey = CmdTbl::IsCommandBound(0x26, 0);
       if (nBoundKey) {
-        wKeyCode = CmdTbl::GetKeyForCommand(0x26, 0);
+        wKeyCode = CmdTbl::CmdTblGetCmd(0x26, 0);
         if (wKeyCode != 0xffff && wKeyCode <= 0xdf) {
           pnButtonIndices->pHandlers[nHandlerIdx].nMessageOrKeyCode = (uint32_t)wKeyCode;
           goto bind_cmd29_slot0;
@@ -3897,7 +3897,7 @@ static void sSetMultipleButtonKeyBindings(D2UIKeyBindingSetStrc * pnButtonIndice
     if (nHandlerIdx != -1) {
       nBoundKey = CmdTbl::IsCommandBound(0x29, 0);
       if (nBoundKey) {
-        wKeyCode = CmdTbl::GetKeyForCommand(0x29, 0);
+        wKeyCode = CmdTbl::CmdTblGetCmd(0x29, 0);
         if (wKeyCode != 0xffff && wKeyCode <= 0xdf) {
           pnButtonIndices->pHandlers[nHandlerIdx].nMessageOrKeyCode = (uint32_t)wKeyCode;
           goto bind_cmd2c_slot0;
@@ -3920,7 +3920,7 @@ static void sSetMultipleButtonKeyBindings(D2UIKeyBindingSetStrc * pnButtonIndice
 
     nBoundKey = CmdTbl::IsCommandBound(0x2c, 0);
     if (nBoundKey) {
-      wKeyCode = CmdTbl::GetKeyForCommand(0x2c, 0);
+      wKeyCode = CmdTbl::CmdTblGetCmd(0x2c, 0);
       if (wKeyCode != 0xffff && wKeyCode <= 0xdf) {
         pnButtonIndices->pHandlers[nHandlerIdx].nMessageOrKeyCode = (uint32_t)wKeyCode;
         return;
@@ -3931,7 +3931,7 @@ static void sSetMultipleButtonKeyBindings(D2UIKeyBindingSetStrc * pnButtonIndice
 }
 
 // 1.14d mac: 000f8f5e
-BOOL __fastcall GetUIFlag(eD2UIvars eUI) {
+BOOL __fastcall UIVisible(eD2UIvars eUI) {
     if (eUI >= NUM_UI) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc34);
       exit(-1);
@@ -4734,7 +4734,7 @@ void __fastcall DrawMonsterHealthBar(::UNIT * pUnit) {
       D2Lang::Unicode::UNISYS::toUnicode(wszNameBuf, UNIT::CUnit::GetName(pUnit));
       D2Lang::Unicode::UNISYS::toUnicode(wszNameBuf, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9b));
       if (pUnit && UnitGetMode(pUnit) == MMODE_DEAD) {
-        if (D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(D2Common::Units::UnitGetRoom(pUnit))) {
+        if (D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(D2Common::Units::UnitGetRoom(pUnit))) {
           return;
         }
         bDead = 1;
@@ -4873,7 +4873,7 @@ void __fastcall DrawUnitUnderMouse(::UNIT * pUnit) {
       case UNIT_MONSTER: {
         int nClassId = UnitGetClass(pUnit);
         if (nClassId != 0x1a1 && nClassId != 0x1a2) {
-          if (!D2Common::Units::CheckFlags(pUnit, UNITFLAG_ISMERC)) {
+          if (!D2Common::Units::UnitTestFlag(pUnit, UNITFLAG_ISMERC)) {
             if (nClassId == 0x164) {
               int bIsPartied = 3;
               uint16_t wszName[0x80];

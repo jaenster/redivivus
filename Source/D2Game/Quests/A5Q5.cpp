@@ -790,7 +790,7 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestArgs->pGame, 0, pQuestArgs->pTarget, (::fpExecuteOnUnitFunction)OnAncientsDefeated);
     UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestArgs->pGame, 0, pQuestArgs->pTarget, (::fpExecuteOnUnitFunction)SetCannotComplete);
     SetStateFlag(pQuestData, 5, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q5.cpp", 0x34a);
-    UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0x231, D2Common::Units::GetXPosFromDynamicPathUnit(pQuestArgs->pTarget), D2Common::Units::GetYPosFromDynamicPathUnit(pQuestArgs->pTarget), pQuestArgs->pGame, D2Common::Units::UnitGetRoom(pQuestArgs->pTarget), true, OBJECT_MODE_NEUTRAL, 0);
+    UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0x231, D2Common::Units::UnitGetGameX(pQuestArgs->pTarget), D2Common::Units::UnitGetGameY(pQuestArgs->pTarget), pQuestArgs->pGame, D2Common::Units::UnitGetRoom(pQuestArgs->pTarget), true, OBJECT_MODE_NEUTRAL, 0);
     D2QuestDataStrc* pNextQuestData = GetQuestDataByQuestNoInternal(pQuestData->pGame, pQuestData->nSequenceQuestId);
     if (pNextQuestData) {
       /* FARPROC lpfn for IsBadCodePtr */ bIsCompleted = IsBadCodePtr((FARPROC)pQuestData->pSequence);

@@ -97,7 +97,7 @@ TEST_CASE("d2common: the stat getters give 0 for no unit or a unit without stats
             CHECK(SE::GetMinDamageFromUnit(p, b) == 0);
             CHECK(SE::GetMaxDamageFromUnit(p, b) == 0);
         }
-        CHECK(SE::GetMaxLifeFromUnit(p) == 0);
+        CHECK(SE::StatsGetCurrentMaxHP(p) == 0);
         CHECK(SE::GetMaxManaFromUnit(p) == 0);
         CHECK(SE::GetMaxStaminaFromUnit(p) == 0);
         CHECK(SE::GetMinThrowDamageFromUnit(p) == 0);

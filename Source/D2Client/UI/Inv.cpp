@@ -476,7 +476,7 @@ static void __stdcall sDrawGridPlacementHighlight(D2InventoryStrc * pInventory, 
       uint8_t nCollidedWidth;
       uint8_t nCollidedHeight;
       D2Common::ITEMS::Items::GetItemsTxtWidthAndHeight(pCollidedItem, (char*)&nCollidedWidth, (char*)&nCollidedHeight, "d:\\diablo2\\Diablo2\\Source\\D2Common/CmnItems.h", 0x6dc);
-      sDrawItemSolidBackground(pGridCoords, D2Common::Units::GetXPosFromDynamicPathUnit(pCollidedItem), D2Common::Units::GetYPosFromDynamicPathUnit(pCollidedItem), nCollidedWidth, nCollidedHeight, 3);
+      sDrawItemSolidBackground(pGridCoords, D2Common::Units::UnitGetGameX(pCollidedItem), D2Common::Units::UnitGetGameY(pCollidedItem), nCollidedWidth, nCollidedHeight, 3);
     }
 }
 
@@ -963,7 +963,7 @@ void __stdcall DrawSocketedItems(::UNIT * pUnit, D2GridScreenCoordinates * pGrid
     }
 }; D2_STATIC_GUARD(gaSocketOffsets, "D2Client::UI::Inv::DrawSocketedItems::gaSocketOffsets");
 
-    if (!D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEM_FLAG_IDENTIFIED, 0x460, ".\\UI\\inv.cpp")) {
+    if (!D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pUnit, ITEM_FLAG_IDENTIFIED, 0x460, ".\\UI\\inv.cpp")) {
       return;
     }
 
@@ -1099,14 +1099,14 @@ void __stdcall DrawInventoryContent(::UNIT * pUnit) {
         }
 
         Engine::Gfx::DrawItemGfx(pItem, (uint32_t)pCoords->nCellWidth * nX + pCoords->nPixelLeft, (uint32_t)pCoords->nCellHeight * nY + pCoords->nTop);
-        if (D2Common::ITEMS::Items::GetItemsTxtHasInv(pItem) && D2Common::ITEMS::Items::GetMaxSockCount(pItem) > 0 && D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEM_FLAG_SOCKETED, 0x51c, ".\\UI\\inv.cpp")) {
+        if (D2Common::ITEMS::Items::GetItemsTxtHasInv(pItem) && D2Common::ITEMS::Items::GetMaxSockCount(pItem) > 0 && D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pItem, ITEM_FLAG_SOCKETED, 0x51c, ".\\UI\\inv.cpp")) {
           DrawSocketedItems(pItem, pCoords, (uint32_t)pCoords->nCellWidth * nX + pCoords->nPixelLeft, (uint32_t)pCoords->nCellHeight * nY + pCoords->nTop);
         }
         goto next_node;
       }
 
-      if (D2Common::ITEMS::Items::CheckEquipRequirements(pItem, pPlayer, 0, nullptr, nullptr, nullptr) && !D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEM_FLAG_CURSOR, 0x53d, ".\\UI\\inv.cpp") && !UNIT::PlayerIsUnInterruptable(pItem) && D2Common::ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pItem)) {
-        if (!D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEM_FLAG_IDENTIFIED, 0x541, ".\\UI\\inv.cpp")) {
+      if (D2Common::ITEMS::Items::CheckEquipRequirements(pItem, pPlayer, 0, nullptr, nullptr, nullptr) && !D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pItem, ITEM_FLAG_CURSOR, 0x53d, ".\\UI\\inv.cpp") && !UNIT::PlayerIsUnInterruptable(pItem) && D2Common::ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pItem)) {
+        if (!D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pItem, ITEM_FLAG_IDENTIFIED, 0x541, ".\\UI\\inv.cpp")) {
           sDrawItemSolidBackground(pCoords, nX, nY, nItemWidth, nItemHeight, 4);
         } else {
           const int nClassId = UnitGetClass(pItem);
@@ -1179,11 +1179,11 @@ static uint32_t __fastcall ItemCanTheseBeSocketed(::UNIT * pUnit, ::UNIT * pTarg
     D2InventoryStrc* pInventory;
     if (pUnit && pTargetItem && sgInventoryMode != 10 && sgInventoryMode != 0xb
         && D2Common::ITEMS::Items::IsSocketable(pUnit)
-        && D2Common::ITEMS::Items::CheckItemFlag(pTargetItem, ITEM_FLAG_SOCKETED, 0x5cc, ".\\UI\\inv.cpp")
+        && D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pTargetItem, ITEM_FLAG_SOCKETED, 0x5cc, ".\\UI\\inv.cpp")
         && D2Common::ITEMS::Items::GetItemsTxtHasInv(pTargetItem)
         && D2Common::ITEMS::Items::GetMaxSockCount(pTargetItem) > 0
-        && D2Common::ITEMS::Items::CheckItemFlag(pTargetItem, ITEM_FLAG_IDENTIFIED, 0x5d2, ".\\UI\\inv.cpp")
-        && !D2Common::ITEMS::Items::CheckItemFlag(pTargetItem, ITEM_FLAG_BROKEN, 0x5d4, ".\\UI\\inv.cpp")) {
+        && D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pTargetItem, ITEM_FLAG_IDENTIFIED, 0x5d2, ".\\UI\\inv.cpp")
+        && !D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pTargetItem, ITEM_FLAG_BROKEN, 0x5d4, ".\\UI\\inv.cpp")) {
       pInventory = pTargetItem->pInventory;
       if (!pInventory) {
         return 0;
@@ -1299,13 +1299,13 @@ void __fastcall InitInventory() {
           sDrawBodySlotHighlight(&gaPlayerBodySlotScreenCoords[nBodyLoc], 1);
         }
         Engine::Gfx::DrawItemGfx(pSlotItem, nX, nY);
-        if (D2Common::ITEMS::Items::GetItemsTxtHasInv(pSlotItem) && D2Common::ITEMS::Items::GetMaxSockCount(pSlotItem) > 0 && D2Common::ITEMS::Items::CheckItemFlag(pSlotItem, ITEM_FLAG_SOCKETED, 0x673, ".\\UI\\inv.cpp")) {
+        if (D2Common::ITEMS::Items::GetItemsTxtHasInv(pSlotItem) && D2Common::ITEMS::Items::GetMaxSockCount(pSlotItem) > 0 && D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pSlotItem, ITEM_FLAG_SOCKETED, 0x673, ".\\UI\\inv.cpp")) {
           DrawSocketedItems(pSlotItem, &pInventoryGridScreenCoordinated, nX, nY);
         }
       } else {
         if (pOtherHandItem || (!D2Common::ITEMS::Items::GetTxtItemTypesShoots(pSlotItem) && !D2Common::ITEMS::Items::GetTxtItemTypesQuiver(pSlotItem))) {
           if (D2Common::ITEMS::Items::CheckEquipRequirements(pSlotItem, pPlayer, 0, nullptr, nullptr, nullptr) && !UNIT::PlayerIsUnInterruptable(pSlotItem) && D2Common::ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pSlotItem)) {
-            if (!D2Common::ITEMS::Items::CheckItemFlag(pSlotItem, ITEM_FLAG_IDENTIFIED, 0x682, ".\\UI\\inv.cpp")) {
+            if (!D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pSlotItem, ITEM_FLAG_IDENTIFIED, 0x682, ".\\UI\\inv.cpp")) {
               sDrawBodySlotHighlight(&gaPlayerBodySlotScreenCoords[nBodyLoc], 4);
             }
           } else {
@@ -1368,13 +1368,13 @@ static void __stdcall sFormatEtherealSocketedText(::UNIT * pUnit, uint16_t * wsz
     uint16_t* pwSuffixStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e);
     D2Lang::Unicode::UNISYS::win2Unicode(wszLiteral, "", _countof(wszLiteral) - 1);
     D2Lang::Unicode::UNISYS::strcpy(wszText, wszLiteral);
-    if (D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEM_FLAG_ETHEREAL, 0x6c1, ".\\UI\\inv.cpp")) {
+    if (D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pUnit, ITEM_FLAG_ETHEREAL, 0x6c1, ".\\UI\\inv.cpp")) {
       D2Lang::Unicode::UNISYS::win2Unicode(wszLiteral, "Ethereal", _countof(wszLiteral) - 1);
       D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::StrGetStringByIndex(0x58d9));
       bIsEthereal = 1;
     }
 
-    if (D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEM_FLAG_SOCKETED, 0x6c9, ".\\UI\\inv.cpp")) {
+    if (D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pUnit, ITEM_FLAG_SOCKETED, 0x6c9, ".\\UI\\inv.cpp")) {
       if (bIsEthereal) {
         D2Lang::Unicode::UNISYS::win2Unicode(wszLiteral, ", ", _countof(wszLiteral) - 1);
         D2Lang::Unicode::UNISYS::toUnicode(wszText, wszLiteral);
@@ -1407,10 +1407,10 @@ static BOOL sFormatPlayerNameOnItem(::UNIT * pUnit, uint16_t * wszText) {
     uint16_t* pwIterator;
     uint16_t wszPossessiveBuffer[512];
     uint16_t wszPlayerNameBuffer[512];
-    BOOL bHasPlayerName = D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEM_FLAG_PLAYERNAME, 0x6ea, ".\\UI\\inv.cpp");
+    BOOL bHasPlayerName = D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pUnit, ITEM_FLAG_PLAYERNAME, 0x6ea, ".\\UI\\inv.cpp");
     if (bHasPlayerName) {
 
-      int nQuality = D2Common::ITEMS::Items::GetItemQuality(pUnit);
+      int nQuality = D2Common::ITEMS::Items::ITEMSDataGetModType(pUnit);
       if (nQuality >= 0x5 && nQuality <= 0x9) {
         return 0;
       }
@@ -1440,7 +1440,7 @@ static BOOL __stdcall sFormatPlayerNameWithBase(::UNIT * pUnit, uint16_t * wszTe
     uint16_t* pwFillIter;
     uint16_t wszPlayerNameBuffer[512];
     int32_t nSize;
-    BOOL bHasPlayerName = D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEM_FLAG_PLAYERNAME, 0x70b, ".\\UI\\inv.cpp");
+    BOOL bHasPlayerName = D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pUnit, ITEM_FLAG_PLAYERNAME, 0x70b, ".\\UI\\inv.cpp");
     if (bHasPlayerName) {
       uint32_t nLanguageCode;
       nSize = 0x20;
@@ -1510,7 +1510,7 @@ static void sFormatDurabilityText(uint16_t * wszText, ::UNIT * pUnit) {
       return;
     }
 
-    int32_t nDurabilityBonus = D2Common::Stats::StatsEx::GetMaxDurabilityFromUnit(pUnit);
+    int32_t nDurabilityBonus = D2Common::Stats::StatsEx::StatsGetCurrentMaxDurability(pUnit);
     if (nDurabilityBonus <= 0) {
       return;
     }
@@ -1535,7 +1535,7 @@ static void sFormatDurabilityText(uint16_t * wszText, ::UNIT * pUnit) {
     pwLabelStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0xd87);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pwLabelStr);
     D2Lang::Unicode::UNISYS::toUnicode(wszText, pwColorPrefix);
-    nDurabilityBonus = D2Common::Stats::StatsEx::GetMaxDurabilityFromUnit(pUnit);
+    nDurabilityBonus = D2Common::Stats::StatsEx::StatsGetCurrentMaxDurability(pUnit);
     Storm::Source::SSTR::SStrPrintf(szNumBuffer, 10, "%i", nDurabilityBonus);
     D2Lang::Unicode::UNISYS::win2Unicode(wszNumBuf, szNumBuffer, _countof(wszNumBuf) - 1);
     if (bHasDurabilityBonus) {
@@ -1921,7 +1921,7 @@ static void __stdcall sFormatBlockChanceText(uint16_t * wszText, D2ItemsTxt * pI
       if (pSkill) {
         eHolyShieldState = D2Common::DATATBLS::ItemStats::StatsGetState(pPlayerUnit_lcl, UNIT_STATE_HOLYSHIELD);
         if (eHolyShieldState) {
-          nClassIdOrLevel = D2Common::Skills::GetSkillLevel(pPlayerUnit_lcl, pSkill, 1);
+          nClassIdOrLevel = D2Common::Skills::SkillsGetLevel(pPlayerUnit_lcl, pSkill, 1);
           nHolyShieldBonus = D2Common::Skills::GetParam45WithDiminishing(nClassIdOrLevel, 0x75);
           nBlockChance += nHolyShieldBonus;
         }
@@ -1982,7 +1982,7 @@ static void __stdcall sFormatDefenseRangeText(::UNIT * pUnit, D2ItemsTxt * pStat
       ::UNIT* pPlayer = UNIT::Player::UnitGetControlUnit();
       D2SkillStrc* pSkill = D2Common::Skills::GetSkillByEnum(pPlayer, SKILL_HOLYSHIELD);
       if (pSkill && D2Common::DATATBLS::ItemStats::StatsGetState(pPlayer, UNIT_STATE_HOLYSHIELD)) {
-        int nSkillLevel = D2Common::Skills::GetSkillLevel(pPlayer, pSkill, 1);
+        int nSkillLevel = D2Common::Skills::SkillsGetLevel(pPlayer, pSkill, 1);
         nMinDefense += D2Common::Skills::CalcMinDamage(pPlayer, 0x75, nSkillLevel, 1) >> 8;
         nMaxDefense += D2Common::Skills::CalcMaxDamage(pPlayer, 0x75, nSkillLevel, 1) >> 8;
       }
@@ -2098,7 +2098,7 @@ static void sAppendQuanity(uint16_t * wszText, ::UNIT * pUnit) {
     uint16_t* wszText2 = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e);
     int nQuantity = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_QUANTITY, 0);
     if (nQuantity <= 0) {
-      nQuantity = D2Common::ITEMS::Items::GetMaxStack(pUnit);
+      nQuantity = D2Common::ITEMS::Items::ITEMSGetMaxStack(pUnit);
       if (nQuantity <= 0) {
         return;
       }
@@ -2516,9 +2516,9 @@ static ::UNIT * sGetSetItem(int32_t nId, D2InventoryStrc * pInventory) {
       }
 
       pCarriedItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pUnit);
-      nQuality = D2Common::ITEMS::Items::GetItemQuality(pCarriedItem);
+      nQuality = D2Common::ITEMS::Items::ITEMSDataGetModType(pCarriedItem);
       if (nQuality == 5) {
-        bIdentified = D2Common::ITEMS::Items::CheckItemFlag(pCarriedItem, ITEM_FLAG_IDENTIFIED, 0xca1, ".\\UI\\inv.cpp");
+        bIdentified = D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pCarriedItem, ITEM_FLAG_IDENTIFIED, 0xca1, ".\\UI\\inv.cpp");
         if (bIdentified) {
           eInvPage = D2Common::ITEMS::Items::GetContainingInventoryPage(pCarriedItem);
           if ((eInvPage == INVPAGE_INVENTORY || eInvPage == INVPAGE_CUBE || eInvPage == INVPAGE_STASH || eInvPage == INV_NO_PAGE) && ((nGridType = D2Common::INVENTORY::Inventory::ItemGetItemDataD2InventoryGridType(pUnit) , nGridType == 1 || nGridType == 3) || nGridType == 4)) {
@@ -2992,8 +2992,8 @@ static void __stdcall sUpdateItemUnderCursor(::UNIT * pUnit, D2InventoryStrc * p
       uint8_t nItemWidth;
       uint8_t nItemHeight;
       D2Common::ITEMS::Items::GetItemsTxtWidthAndHeight(pItem, (char*)&nItemWidth, (char*)&nItemHeight, "d:\\diablo2\\Diablo2\\Source\\D2Common/CmnItems.h", 0x6dc);
-      const int nItemX = D2Common::Units::GetXPosFromDynamicPathUnit(pItem);
-      const int nItemY = D2Common::Units::GetYPosFromDynamicPathUnit(pItem);
+      const int nItemX = D2Common::Units::UnitGetGameX(pItem);
+      const int nItemY = D2Common::Units::UnitGetGameY(pItem);
       const int nLeft = nItemWidth * pGridLayout->nCellWidth / 2 + pGridLayout->nCellWidth * nItemX + pGridLayout->nPixelLeft;
       const int nCellHeight = pGridLayout->nCellHeight;
       const int nTop = pGridLayout->nTop;
@@ -3166,7 +3166,7 @@ void __stdcall HandleMouseMove(PARAMS * pMsg) {
       return;
     }
 
-    if (ui::GetUIFlag(UI_MERCINV)) {
+    if (ui::UIVisible(UI_MERCINV)) {
       pMsg->useresult = 0;
       return;
     }
@@ -3236,7 +3236,7 @@ static int32_t __stdcall sClickItemRight(int32_t nMouseX, int32_t nMouseY, uint8
       }
 
       if (!UNIT::PlayerIsUnInterruptable(pItem) && CheckActionThrottle()) {
-        if (ui::GetUIFlag(UI_STASH) && D2Common::ITEMS::Items::GetItemsTxtCode(pItem) == 0x20786f62) {
+        if (ui::UIVisible(UI_STASH) && D2Common::ITEMS::Items::GetItemsTxtCode(pItem) == 0x20786f62) {
           gnInvCubeCloseClickState = 1;
         }
 
@@ -3812,7 +3812,7 @@ void __stdcall DrawNpcButtonTooltip() {
       ::UNIT* pUnit;
       Fog::File::CONTAINER_InitializeBuffer(wszTooltipText, 2, 0x100, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
       pUnit = UNIT::Player::GetPlayerUnitUI();
-      pNpcUnit = npcmenu::GetInteractedUnit();
+      pNpcUnit = npcmenu::UINPCMenuGetActive();
       if (pUnit && pNpcUnit) {
         nNpcTypeId = UnitGetClass(pNpcUnit);
         nRepairAllCost = D2Common::ITEMS::Items::CalcRepairAllCost(nullptr, pUnit, nNpcTypeId, (uint32_t)GAME::Game::GetDificulity(), npcmenu::GetQuestInfo(), 0);
@@ -4973,7 +4973,7 @@ void __stdcall HandleCubeEscapeKey(PARAMS * pMsg) {
     pMsg->useresult = 1;
     pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
-    BOOL bUiFlag = ui::GetUIFlag(UI_INVENTORY);
+    BOOL bUiFlag = ui::UIVisible(UI_INVENTORY);
     if (!bUiFlag) {
       gaInventoryItemSlots = -1;
       gaInventoryState = -1;
@@ -5429,7 +5429,7 @@ static void sDrawHirelingStats(::UNIT * pUnit) {
 
       switch (gaHirelingStatRows[nRow * 5 + 4]) {
         case STATS_HITPOINTS: {
-          const int nMaxLife = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pUnit) >> 8;
+          const int nMaxLife = D2Common::Stats::StatsEx::StatsGetCurrentMaxHP(pUnit) >> 8;
           int nLife = GAME::RosterPets::GetRosterPerHPPercent(D2Common::Units::GetGUID(pUnit)) * nMaxLife / 100;
           if (!UNIT::CUnit::IsActive(pUnit) && nLife < 0) {
             nLife = 1;
@@ -5694,11 +5694,11 @@ static int32_t __stdcall sCanHirelingEquipItem(::UNIT * pUnit, ::UNIT * pItem, i
     }
 
     int32_t bCanEquip = 0;
-    if (!D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEM_FLAG_IDENTIFIED, 0x302c, ".\\UI\\inv.cpp")) {
+    if (!D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pItem, ITEM_FLAG_IDENTIFIED, 0x302c, ".\\UI\\inv.cpp")) {
       return 0;
     }
 
-    if (D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEM_FLAG_BROKEN, 0x302f, ".\\UI\\inv.cpp")) {
+    if (D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pItem, ITEM_FLAG_BROKEN, 0x302f, ".\\UI\\inv.cpp")) {
       return 0;
     }
 
@@ -5796,7 +5796,7 @@ static void sDrawHirelingEquippedItems(::UNIT * pMercUnit) {
         int nDrawX = (gaHirelingBodySlotScreenCoords[i].nWidth - byItemWidth * pHirelingGridScreenCoordinates.nCellWidth) / 2 + gaHirelingBodySlotScreenCoords[i].nLeft;
         int nDrawY = (gaHirelingBodySlotScreenCoords[i].nHeight - byItemHeight * pHirelingGridScreenCoordinates.nCellWidth) / 2 + gaHirelingBodySlotScreenCoords[i].nTop;
         Engine::Gfx::DrawItemGfx(pItem, nDrawX, nDrawY);
-        if (pItemToDescribe == pItem && D2Common::ITEMS::Items::GetItemsTxtHasInv(pItem) && D2Common::ITEMS::Items::GetMaxSockCount(pItem) > 0 && D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEM_FLAG_SOCKETED, 0x30c8, ".\\UI\\inv.cpp")) {
+        if (pItemToDescribe == pItem && D2Common::ITEMS::Items::GetItemsTxtHasInv(pItem) && D2Common::ITEMS::Items::GetMaxSockCount(pItem) > 0 && D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pItem, ITEM_FLAG_SOCKETED, 0x30c8, ".\\UI\\inv.cpp")) {
           DrawSocketedItems(pItem, &pHirelingGridScreenCoordinates, nDrawX, nDrawY);
         }
       }
@@ -5969,7 +5969,7 @@ void __stdcall DrawRecipeScroll() {
       return;
     }
 
-    bResult = ui::GetUIFlag(UI_RECIPESCROLL);
+    bResult = ui::UIVisible(UI_RECIPESCROLL);
     if (!(bResult && (gpInvCubeRecipeScrollImage || (gpInvCubeRecipeScrollImage = ui::ArchiveLoadOverlayImageUsedInGame("menu\\recipescroll") , gpInvCubeRecipeScrollImage != 0)))) {
       return;
     }
@@ -6155,7 +6155,7 @@ void __fastcall GetItemName(::UNIT * pUnit, uint16_t * wBuffer, int nSize) {
     }
 
     eItemType = D2Common::ITEMS::Items::ITEMSGetType(pUnit);
-    if (D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEM_FLAG_RUNEWORD, 0x735, ".\\UI\\inv.cpp")) {
+    if (D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pUnit, ITEM_FLAG_RUNEWORD, 0x735, ".\\UI\\inv.cpp")) {
       uint16_t wszName[0x200];
       Fog::File::CONTAINER_InitializeBuffer(wszName, sizeof(wszName[0]), _countof(wszName), D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
       D2Lang::Unicode::UNISYS::strcpy(wszName, D2Lang::StrTable::strtable::StrGetStringByIndex(pItemStats->wNameStr));
@@ -6171,8 +6171,8 @@ void __fastcall GetItemName(::UNIT * pUnit, uint16_t * wBuffer, int nSize) {
       ui::AppendAsWideChar(wszLine, 4);
       D2Lang::Unicode::UNISYS::toUnicode(wBuffer, wszPrefix);
       D2Lang::Unicode::UNISYS::toUnicode(wBuffer, wszLine);
-    } else if (D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEM_FLAG_IDENTIFIED, 0x748, ".\\UI\\inv.cpp")) {
-      switch (D2Common::ITEMS::Items::GetItemQuality(pUnit)) {
+    } else if (D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pUnit, ITEM_FLAG_IDENTIFIED, 0x748, ".\\UI\\inv.cpp")) {
+      switch (D2Common::ITEMS::Items::ITEMSDataGetModType(pUnit)) {
         case QUALITY_LOW: {
           D2LowQualityItemsTxt* pLowQualityItemsTxt = D2Common::DATATBLS::ItemTbls::LowQualityItemsGetLine(D2Common::ITEMS::Items::GetItemDataFileIndex(pUnit));
           if (pLowQualityItemsTxt) {
@@ -6195,7 +6195,7 @@ void __fastcall GetItemName(::UNIT * pUnit, uint16_t * wBuffer, int nSize) {
               char szOwnerName[20];
               strcpy(szOwnerName, D2Common::ITEMS::Items::GetItemDataPlayerName(pUnit));
               D2Lang::Unicode::UNISYS::win2Unicode(wszOwnerName, szOwnerName, _countof(wszOwnerName));
-              if (D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEM_FLAG_HARDCORE, 0x775, ".\\UI\\inv.cpp")) {
+              if (D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pUnit, ITEM_FLAG_HARDCORE, 0x775, ".\\UI\\inv.cpp")) {
                 D2Lang::Unicode::UNISYS::strcpy(wBuffer, D2Lang::StrTable::strtable::StrGetStringByIndex(0x1406));
                 D2Lang::Unicode::UNISYS::toUnicode(wBuffer, wszNewLine);
                 D2Lang::Unicode::UNISYS::toUnicode(wBuffer, D2Lang::StrTable::strtable::StrGetStringByIndex(0x102d));
@@ -6222,7 +6222,7 @@ void __fastcall GetItemName(::UNIT * pUnit, uint16_t * wBuffer, int nSize) {
               FormatWideString(wBuffer, D2Lang::StrTable::strtable::StrGetStringByIndex(0x6b4), D2Lang::StrTable::strtable::StrGetStringByIndex(pMonStatsTxt->NameStr), D2Lang::StrTable::strtable::StrGetStringByIndex(pItemStats->wNameStr), nullptr);
             } else {
               D2InventoryStrc* pInventory = pUnit->pInventory;
-              if (D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEM_FLAG_SOCKETED, 0x799, ".\\UI\\inv.cpp") && pInventory && D2Common::INVENTORY::Inventory::ItemItemsInItem(pInventory)) {
+              if (D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pUnit, ITEM_FLAG_SOCKETED, 0x799, ".\\UI\\inv.cpp") && pInventory && D2Common::INVENTORY::Inventory::ItemItemsInItem(pInventory)) {
                 FormatWideString(wBuffer, D2Lang::StrTable::strtable::StrGetStringByIndex(0x6b3), D2Lang::StrTable::strtable::StrGetStringByIndex(0x6c0), D2Lang::StrTable::strtable::StrGetStringByIndex(pItemStats->wNameStr), nullptr);
               } else {
                 uint16_t wszName[0x200];
@@ -6473,7 +6473,7 @@ static void __stdcall sFormatItemTooltipWithCost(uint16_t * wszSrc, uint16_t * w
     uint16_t* pwSeparator = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e);
     D2Lang::Unicode::UNISYS::strcpy(wszDest, wszSrc);
     if (sgInventoryMode == 4) {
-      bIsEthereal = D2Common::ITEMS::Items::CheckItemFlag(pItemToDescribe, ITEM_FLAG_ETHEREAL, 0xccc, ".\\UI\\inv.cpp");
+      bIsEthereal = D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pItemToDescribe, ITEM_FLAG_ETHEREAL, 0xccc, ".\\UI\\inv.cpp");
       if (bIsEthereal) {
         uint16_t wszTooltipLineBuf[128];
         for (int i = 0; i < (int)_countof(wszTooltipLineBuf); i++) {
@@ -6713,7 +6713,7 @@ void __fastcall ItemBuildSetItemTooltip(::UNIT * pUnit) {
         nReqDexAdjust = D2Common::DATATBLS::DataTbls::D2ApplyPercent((uint32_t)pItemStats->wReqDex, nReqPercent, 100);
       }
 
-      if (D2Common::ITEMS::Items::CheckItemFlag(pItemToDescribe, ITEM_FLAG_ETHEREAL, 0xd88, ".\\UI\\inv.cpp")) {
+      if (D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pItemToDescribe, ITEM_FLAG_ETHEREAL, 0xd88, ".\\UI\\inv.cpp")) {
         nReqStrAdjust -= 10;
         nReqDexAdjust -= 10;
       }
@@ -6785,7 +6785,7 @@ void __fastcall ItemBuildSetItemTooltip(::UNIT * pUnit) {
     }
 
     GetItemName(pItemToDescribe, wszItemName, 0x100);
-    if (D2Common::ITEMS::Items::CheckItemFlag(pItemToDescribe, ITEM_FLAG_BROKEN, 0xddb, ".\\UI\\inv.cpp")) {
+    if (D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pItemToDescribe, ITEM_FLAG_BROKEN, 0xddb, ".\\UI\\inv.cpp")) {
       ui::AppendAsWideChar(wszItemName, 1);
     } else {
       ui::AppendAsWideChar(wszItemName, 2);
@@ -6793,7 +6793,7 @@ void __fastcall ItemBuildSetItemTooltip(::UNIT * pUnit) {
     D2Lang::Unicode::UNISYS::toUnicode(wszStatsBlock, wszItemName);
 
     wszStatBuffs[0] = L'\0';
-    if (D2Common::ITEMS::Items::CheckItemFlag(pItemToDescribe, ITEM_FLAG_SOCKETED, 0xde4, ".\\UI\\inv.cpp")) {
+    if (D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pItemToDescribe, ITEM_FLAG_SOCKETED, 0xde4, ".\\UI\\inv.cpp")) {
       uint16_t wszSocketedText[300];
       Fog::File::CONTAINER_InitializeBuffer(wszSocketedText, 2, 300, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
       sFormatEtherealSocketedText(pItemToDescribe, wszSocketedText);
@@ -6935,7 +6935,7 @@ void __stdcall ShowTransmogrifyTooltip() {
       {
         uint16_t* pwString;
         aTextHeight[1] = 0;
-        D2ItemsTxt* pNewItemStats = D2Common::DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(pOldItemStats->dwTMogType, aTextHeight + 1);
+        D2ItemsTxt* pNewItemStats = D2Common::DATATBLS::ItemTbls::DataTablesGetItemStatsByCode(pOldItemStats->dwTMogType, aTextHeight + 1);
         if (!pNewItemStats) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe64);
           exit(-1);
@@ -7092,13 +7092,13 @@ void __stdcall LoadItemDesc(::UNIT * pUnit, int32_t bUsePlayer) {
 
     BOOL bBeltHover = Panel::GetBeltSlotHoverFlag();
     if (!bBeltHover) {
-      if (ui::GetUIFlag(UI_MERCINV)) {
+      if (ui::UIVisible(UI_MERCINV)) {
         if (sIsMouseInRect(gnPanelOffsetX + 0x110, ScreenSizeY + gnPanelOffsetY - 0x3f, 0x20, 0x20)) {
           D2Win::Src::D2WinFont::TextTooltipSetAttributes(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1030), gnPanelOffsetX + 0x11f, gnPanelOffsetY + ScreenSizeY - 0x62, 0, 1);
         }
       }
 
-      if (ui::GetUIFlag(UI_INVENTORY) || ui::GetUIFlag(UI_MPTRADE) || ui::GetUIFlag(UI_STASH) || ui::GetUIFlag(UI_NPCSHOP) || ui::GetUIFlag(UI_ANVIL) || ui::GetUIFlag(UI_CUBE)) {
+      if (ui::UIVisible(UI_INVENTORY) || ui::UIVisible(UI_MPTRADE) || ui::UIVisible(UI_STASH) || ui::UIVisible(UI_NPCSHOP) || ui::UIVisible(UI_ANVIL) || ui::UIVisible(UI_CUBE)) {
         if (sIsMouseInRect(ui::ScreenSizeX - gnPanelOffsetX - 0x12e, ScreenSizeY + gnPanelOffsetY - 0x40, 0x20, 0x20)) {
           D2Win::Src::D2WinFont::TextTooltipSetAttributes(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1030), ui::ScreenSizeX - gnPanelOffsetX - 0x11f, ScreenSizeY + (gnPanelOffsetY - 0x63), 0, 1);
         }
@@ -7126,10 +7126,10 @@ void __stdcall LoadItemDesc(::UNIT * pUnit, int32_t bUsePlayer) {
           uint16_t wszWeaponSwapTip[0x200];
           Fog::File::CONTAINER_InitializeBuffer(wszWeaponSwapTip, 2, 0x200, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
           D2Lang::Unicode::UNISYS::strcpy(wszWeaponSwapTip, D2Lang::StrTable::strtable::StrGetStringByIndex(0x58c6));
-          if (CmdTbl::GetKeyForCommand(0x2c, 1) != 0xffff) {
+          if (CmdTbl::CmdTblGetCmd(0x2c, 1) != 0xffff) {
             D2Lang::Unicode::UNISYS::toUnicode(wszWeaponSwapTip, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9d));
             D2Lang::Unicode::UNISYS::toUnicode(wszWeaponSwapTip, CmdTbl::GetKeyDescForCommand(0x2c, 1));
-          } else if (CmdTbl::GetKeyForCommand(0x2c, 0) != 0xffff) {
+          } else if (CmdTbl::CmdTblGetCmd(0x2c, 0) != 0xffff) {
             D2Lang::Unicode::UNISYS::toUnicode(wszWeaponSwapTip, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9d));
             D2Lang::Unicode::UNISYS::toUnicode(wszWeaponSwapTip, CmdTbl::GetKeyDescForCommand(0x2c, 0));
           }
@@ -7147,7 +7147,7 @@ void __stdcall LoadItemDesc(::UNIT * pUnit, int32_t bUsePlayer) {
     if ((gbInvBodySlotUnderCursorExists || gbInvItemUnderCursorExists) && pItemToDescribe) {
       if (pUnit->pInventory && !D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pUnit->pInventory)) {
         D2InventoryStrc* pInventory = pUnit->pInventory;
-        if (!ui::GetUIFlag(UI_MPTRADE) && pInventory && pItemToDescribe && !D2Common::INVENTORY::Inventory::CheckDoItemBelongToInventory(pInventory, pItemToDescribe)) {
+        if (!ui::UIVisible(UI_MPTRADE) && pInventory && pItemToDescribe && !D2Common::INVENTORY::Inventory::INVENTORYHasItemTest(pInventory, pItemToDescribe)) {
           return;
         }
 
@@ -7212,12 +7212,12 @@ void __stdcall LoadItemDesc(::UNIT * pUnit, int32_t bUsePlayer) {
           return;
         }
 
-        int nQuality = D2Common::ITEMS::Items::GetItemQuality(pItemToDescribe);
+        int nQuality = D2Common::ITEMS::Items::ITEMSDataGetModType(pItemToDescribe);
         if (Cursor::GetItemType() == 8 || D2Common::ITEMS::Items::CheckItemsTxtTransmogrify(pItemToDescribe)) {
           ShowTransmogrifyTooltip();
           return;
         }
-        if (nQuality == 5 && D2Common::ITEMS::Items::CheckItemFlag(pItemToDescribe, ITEM_FLAG_IDENTIFIED, 0xf9f, ".\\UI\\inv.cpp")) {
+        if (nQuality == 5 && D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pItemToDescribe, ITEM_FLAG_IDENTIFIED, 0xf9f, ".\\UI\\inv.cpp")) {
           ItemBuildSetItemTooltip(pUnit);
           return;
         }
@@ -7250,7 +7250,7 @@ void __stdcall LoadItemDesc(::UNIT * pUnit, int32_t bUsePlayer) {
         int nReqStrMet;
         int nReqDexMet;
         D2Common::ITEMS::Items::CheckEquipRequirements(pItemToDescribe, pOwnerUnit, 0, &nReqStrMet, &nReqDexMet, &bUsePlayer);
-        if (D2Common::ITEMS::Items::CheckItemFlag(pItemToDescribe, ITEM_FLAG_IDENTIFIED, 0xfd6, ".\\UI\\inv.cpp")) {
+        if (D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pItemToDescribe, ITEM_FLAG_IDENTIFIED, 0xfd6, ".\\UI\\inv.cpp")) {
           int nReqLevel = D2Common::ITEMS::Items::GetRequiredLevel(pItemToDescribe, pOwnerUnit);
           if (nReqLevel > 1) {
             if (!bUsePlayer) {
@@ -7278,7 +7278,7 @@ void __stdcall LoadItemDesc(::UNIT * pUnit, int32_t bUsePlayer) {
             nReqStrBonus = D2Common::DATATBLS::DataTbls::D2ApplyPercent((uint32_t)pItemStats->nReqStr, nReqPercent, 100);
             nReqDexBonus = D2Common::DATATBLS::DataTbls::D2ApplyPercent((uint32_t)pItemStats->wReqDex, nReqPercent, 100);
           }
-          if (D2Common::ITEMS::Items::CheckItemFlag(pItemToDescribe, ITEM_FLAG_ETHEREAL, 0xffa, ".\\UI\\inv.cpp")) {
+          if (D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pItemToDescribe, ITEM_FLAG_ETHEREAL, 0xffa, ".\\UI\\inv.cpp")) {
             nReqStrBonus -= 10;
             nReqDexBonus -= 10;
           }
@@ -7333,20 +7333,20 @@ void __stdcall LoadItemDesc(::UNIT * pUnit, int32_t bUsePlayer) {
             nItemColor = 2;
             break;
           default:
-            if (D2Common::ITEMS::Items::CheckItemFlag(pItemToDescribe, ITEM_FLAG_SOCKETED, 0x1050, ".\\UI\\inv.cpp")) {
+            if (D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pItemToDescribe, ITEM_FLAG_SOCKETED, 0x1050, ".\\UI\\inv.cpp")) {
               nItemColor = 5;
-            } else if (D2Common::ITEMS::Items::CheckItemFlag(pItemToDescribe, ITEM_FLAG_ETHEREAL, 0x1054, ".\\UI\\inv.cpp")) {
+            } else if (D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pItemToDescribe, ITEM_FLAG_ETHEREAL, 0x1054, ".\\UI\\inv.cpp")) {
               nItemColor = 5;
             }
             break;
         }
 
-        if (!D2Common::ITEMS::Items::CheckItemFlag(pItemToDescribe, ITEM_FLAG_IDENTIFIED, 0x105d, ".\\UI\\inv.cpp") && sgInventoryMode - 1U <= 8 && !gnItemDescTitleMaxWidth) {
+        if (!D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pItemToDescribe, ITEM_FLAG_IDENTIFIED, 0x105d, ".\\UI\\inv.cpp") && sgInventoryMode - 1U <= 8 && !gnItemDescTitleMaxWidth) {
           nItemColor = 0;
         }
 
-        if (D2Common::ITEMS::Items::CheckItemFlag(pItemToDescribe, ITEM_FLAG_IDENTIFIED, 0x1069, ".\\UI\\inv.cpp")) {
-          if (!D2Common::ITEMS::Items::CheckItemFlag(pItemToDescribe, ITEM_FLAG_SOCKETED, 0x106c, ".\\UI\\inv.cpp")) {
+        if (D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pItemToDescribe, ITEM_FLAG_IDENTIFIED, 0x1069, ".\\UI\\inv.cpp")) {
+          if (!D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pItemToDescribe, ITEM_FLAG_SOCKETED, 0x106c, ".\\UI\\inv.cpp")) {
             sAppendQuanity(wszStatCost, pItemToDescribe);
           }
           SkillDesc::AppendStatBuffText(pItemToDescribe, wszStatBuffs, 0x1000, 1, nullptr);
@@ -7379,7 +7379,7 @@ void __stdcall LoadItemDesc(::UNIT * pUnit, int32_t bUsePlayer) {
         D2Lang::Unicode::UNISYS::toUnicode(wszWorkBuf, ui::AppendAsWideChar(wszBlockChance, 0));
         D2Lang::Unicode::UNISYS::toUnicode(wszWorkBuf, ui::AppendAsWideChar(wszArmorClass, 0));
         D2Lang::Unicode::UNISYS::toUnicode(wszWorkBuf, ui::AppendAsWideChar(wszRunewordName, 4));
-        if (D2Common::ITEMS::Items::CheckItemFlag(pItemToDescribe, ITEM_FLAG_BROKEN, 0x10a7, ".\\UI\\inv.cpp")) {
+        if (D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pItemToDescribe, ITEM_FLAG_BROKEN, 0x10a7, ".\\UI\\inv.cpp")) {
           nItemColor = 1;
         }
         D2Lang::Unicode::UNISYS::toUnicode(wszWorkBuf, ui::AppendAsWideChar(szItemName, nItemColor));
@@ -7879,7 +7879,7 @@ static BOOL __stdcall sClickItemLeft(::UNIT * pUnit, D2InventoryStrc * pInventor
                   }
                 }
               }
-            } else if ((targetItem & 4) && D2Common::ITEMS::Items::GetTxtItemTypesBeltable(pItem) && !D2Common::ITEMS::Items::GetContainingInventoryPage(pItem)) {
+            } else if ((targetItem & 4) && D2Common::ITEMS::Items::ITEMSIsBeltable(pItem) && !D2Common::ITEMS::Items::GetContainingInventoryPage(pItem)) {
               /* shift left-click: to the belt */ GAME::Msg::D2GSSendInt(99, UnitGetId(pItem));
               Sound::SoundPlaySound(ESOUND_ITEM_WAND, nullptr, 0, 0, 0);
             } else {

@@ -148,7 +148,7 @@ TEST_CASE("items4: the scroll-to-tome finder returns the matching pack tome belo
     REQUIRE(pOther != nullptr);
     REQUIRE(pCap != nullptr);
     // misc.txt ibk: maxstack 20.
-    REQUIRE(CItems::GetMaxStack(pTome) == 20);
+    REQUIRE(CItems::ITEMSGetMaxStack(pTome) == 20);
     StatsEx::SetUnitStat(pTome, STATS_QUANTITY, 5, 0);
     // Not a scroll: null.
     CHECK(IMode::HandleItemDurability(0, pUnit, pCap, 1) == nullptr);

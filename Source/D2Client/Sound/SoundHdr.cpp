@@ -176,7 +176,7 @@ int __stdcall GetTxtSoundsSize() {
     return nTxtSoundsSize;
 }
 
-int __stdcall GetTxtSoundEnvironSize() {
+int __stdcall SoundGetNumSoundEnviron() {
     return nTxtSoundEnvironSize;
 }
 

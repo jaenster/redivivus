@@ -231,7 +231,7 @@
       "namespace": "D2Client::UI::SpellSel",
       "calledFunctions": [
         "DrawKeyBindingText",
-        "GetKeyForCommand",
+        "CmdTblGetCmd",
         "GetKeyDescForCommand",
         "DrawText0",
         "strncpy",
@@ -521,7 +521,7 @@
       "namespace": "D2Client::UI::SpellSel",
       "calledFunctions": [
         "sRegisterSkillSlot",
-        "GetSkillId",
+        "SkillsGetType",
         "GetSkillData"
       ],
       "usedTypes": [
@@ -716,9 +716,9 @@
         "GetMouseY",
         "GetMouseX",
         "GetSkillByIdAndOwner",
-        "GetOwnerGUID",
+        "SkillsGetItemId",
         "GetSkillData",
-        "GetUIFlag",
+        "UIVisible",
         "SetUIFlag",
         "D2GSSendIntInt",
         "UIResetInputState",
@@ -839,7 +839,7 @@
         "sIsSkillSlotValid",
         "GetPlayerUnitUI",
         "GetSkillByIdAndOwner",
-        "GetOwnerGUID",
+        "SkillsGetItemId",
         "GetSkillData"
       ],
       "usedTypes": [
@@ -1056,7 +1056,7 @@
         "CanUseSkillCheck",
         "DrawSkillIcon",
         "sRegisterSkillSlot",
-        "GetSkillLevel",
+        "SkillsGetLevel",
         "DrawSkillTooltip",
         "DrawSkillRequirementTooltip"
       ],
@@ -1656,9 +1656,9 @@
         "sGetSkillTreeRowOffset",
         "sGetSkillTreeColumnOffset",
         "GetSkillByIdAndOwner",
-        "GetSkillLevel",
+        "SkillsGetLevel",
         "D2GetSkillCalc",
-        "GetMaxLevelForSkill",
+        "DataTablesGetSkillMax",
         "IsWaitingForSkill",
         "D2GSSendShort",
         "sSkilltreeIsMouseOnSkillNode",
@@ -1723,7 +1723,7 @@
         "ArchiveLoadSpellsClassSkillicon",
         "GetPlayerUnitUI",
         "GetSkillByIdAndOwner",
-        "GetSkillLevel",
+        "SkillsGetLevel",
         "GetSkillBonus",
         "memset",
         "DrawShiftedImage",
@@ -1792,8 +1792,8 @@
         "GetClassSkillByIndex",
         "SkillCalcIfWeCanSkillThisSkill",
         "GetSkillByIdAndOwner",
-        "GetSkillLevel",
-        "GetMaxLevelForSkill",
+        "SkillsGetLevel",
+        "DataTablesGetSkillMax",
         "CheckRequiredAttributes",
         "D2GetSkillCalc",
         "SkilltreeDrawSkillNode"
@@ -1829,7 +1829,7 @@
         "AmountOfSkillsByClassId",
         "GetClassSkillByIndex",
         "GetSkillByIdAndOwner",
-        "GetSkillLevel",
+        "SkillsGetLevel",
         "SkilltreeDrawSkillNode"
       ],
       "usedTypes": [

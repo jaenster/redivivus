@@ -98,7 +98,7 @@ TEST_CASE("player3: a worn ring sells off the body") {
     // TakeItemFromBodyLoc with bRemoveItem marks it ITEM_FLAG_REMOVED instead of putting it on the
     // cursor; the frame loop frees removed items, which these cases do not run, so it is freed here.
     CHECK(Inv::INVENTORYGetHandItem(InvOf(tHero.pPlayer)) == nullptr);
-    CHECK(CItems::CheckItemFlag(pRing, ITEM_FLAG_REMOVED, __LINE__, __FILE__) != 0);
+    CHECK(CItems::ITEMSDataTestFlagsDebug(pRing, ITEM_FLAG_REMOVED, __LINE__, __FILE__) != 0);
     SUnit::FreeServerUnit(Town().pGame, pRing);
     CHECK(Stat(tHero.pPlayer, STATS_GOLD) > 0);
     tNpc.Close(tHero.pPlayer);

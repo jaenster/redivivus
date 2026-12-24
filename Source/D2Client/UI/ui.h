@@ -149,7 +149,7 @@ void __stdcall DrawDeathMessage();
 void __fastcall DrawPlayerNameOverhead(struct UNIT * pUnit);
 void __stdcall DrawPlayerStateOverlays();
 void __stdcall DrawPlayerNames();
-BOOL __fastcall GetUIFlag(eD2UIvars eUI);
+BOOL __fastcall UIVisible(eD2UIvars eUI);
 int HasOpenDialog();
 BOOL __fastcall GetFlag(eD2UIvars eUI);
 struct DC6 * __stdcall GetCursorIconIndex();

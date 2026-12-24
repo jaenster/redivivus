@@ -126,8 +126,8 @@
         "GetFlags",
         "ClientGetControlUnit",
         "GetTargetEx",
-        "GetSkillId",
-        "GetSkillLevel",
+        "SkillsGetType",
+        "SkillsGetLevel",
         "IsUnitNearClient",
         "SendUnitCastSkillTarget0x4DUnitCastSkillXY",
         "GetYSP1",
@@ -180,8 +180,8 @@
         "ClientGetControlUnit",
         "GetTargetEx",
         "IsUnitNearClient",
-        "GetYPosFromDynamicPathUnit",
-        "GetXPosFromDynamicPathUnit",
+        "UnitGetGameY",
+        "UnitGetGameX",
         "SendUnitChangeIDPos",
         "GetYPos",
         "GetXPos",
@@ -462,7 +462,7 @@
       "calledFunctions": [
         "sGetHPRegen",
         "StatsGetCurrentStat",
-        "GetMaxLifeFromUnit",
+        "StatsGetCurrentMaxHP",
         "GetStatsByState",
         "GetGamePointer",
         "GetFullListPtr",
@@ -531,9 +531,9 @@
         "UnitGetClient",
         "GetPlayerBasicsData",
         "StatsGetCurrentStat",
-        "GetMaxLifeFromUnit",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "StatsGetCurrentMaxHP",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "GetXSP1",
         "GetYSP1",
         "sGetHPRegen",
@@ -1061,7 +1061,7 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "FindUnitFromTable",
-        "CheckDoItemBelongToInventory"
+        "INVENTORYHasItemTest"
       ],
       "usedTypes": [
         "UNIT",
@@ -1102,7 +1102,7 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "FindUnitFromTable",
-        "CheckDoItemBelongToInventory"
+        "INVENTORYHasItemTest"
       ],
       "usedTypes": [
         "UNIT",
@@ -1143,7 +1143,7 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "FindUnitFromTable",
-        "CheckDoItemBelongToInventory",
+        "INVENTORYHasItemTest",
         "INVENTORYGetHandItem"
       ],
       "usedTypes": [
@@ -1264,7 +1264,7 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "FindUnitFromTable",
-        "CheckDoItemBelongToInventory"
+        "INVENTORYHasItemTest"
       ],
       "usedTypes": [
         "UNIT",
@@ -1308,8 +1308,8 @@
         "FindUnitFromTable",
         "sItemIsOfPlayerAndNotOnCursor",
         "sIsOtherAct",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit"
+        "UnitGetGameX",
+        "UnitGetGameY"
       ],
       "usedTypes": [
         "UNIT",
@@ -1348,8 +1348,8 @@
         "sMonsterFindNearbyAllyUnit",
         "FindUnitFromTable",
         "sIsOtherAct",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "sCheckIfCoordsAreInRange"
       ],
       "usedTypes": [
@@ -1512,9 +1512,9 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "FindWaypointIdByLevelId",
+        "WaypointRecordConvertLevelId",
         "GetWaypointsForCurrentDifficulty",
-        "CheckWaypoint"
+        "WaypointRecordTestFlag"
       ],
       "usedTypes": [
         "ROOM",
@@ -1565,8 +1565,8 @@
         "sCheckIfInrangeAndReassign",
         "GetPlayerData",
         "UnitGetClient",
-        "GetYPosFromDynamicPathUnit",
-        "GetXPosFromDynamicPathUnit",
+        "UnitGetGameY",
+        "UnitGetGameX",
         "SendWarpXY"
       ],
       "usedTypes": [
@@ -1842,7 +1842,7 @@
       "namespace": "D2Game::PLAYER::PlayerMsg",
       "calledFunctions": [
         "sGetDualSwingSkill",
-        "GetSkillId",
+        "SkillsGetType",
         "GetItemByGridOffset",
         "CheckIfItemIsNotBrokenAndNotDisabled",
         "ITEMSGetType",
@@ -1917,7 +1917,7 @@
       "namespace": "D2Game::PLAYER::PlayerMsg",
       "calledFunctions": [
         "sCastSkillOnLocation",
-        "CanDualWield",
+        "UnitCanCarryTwoWeapons",
         "sGetDualSwingSkill",
         "CanUseSkill",
         "GetSkillsTxt",
@@ -1970,7 +1970,7 @@
       "namespace": "D2Game::PLAYER::PlayerMsg",
       "calledFunctions": [
         "sProcessSkillOnEntity",
-        "CanDualWield",
+        "UnitCanCarryTwoWeapons",
         "sGetDualSwingSkill",
         "CanUseSkill",
         "GetSkillsTxt",
@@ -1982,7 +1982,7 @@
         "GetSkillWeaponClass",
         "IsInMovingModeEx",
         "IsInMeleeRange",
-        "GetSkillId",
+        "SkillsGetType",
         "sStartModeID",
         "sStartModeID"
       ],
@@ -3160,7 +3160,7 @@
         "ItemToInventory",
         "GetPlayerTradeTickOrBusy",
         "UnitGetRoom",
-        "DrlgRoomIsRoomInTown",
+        "DungeonTestRoomTown",
         "IsInteractingWithPlayer"
       ],
       "usedTypes": [
@@ -4172,8 +4172,8 @@
         "ReceiveNpcInteract",
         "FindUnitFromTable",
         "sIsOtherAct",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "sCheckIfCoordsAreInRange",
         "NpcStateMoveState0To1"
       ],
@@ -4721,8 +4721,8 @@
         "UnitGetClient",
         "SendSetSkillLevel",
         "GetSkillByIdAndOwner",
-        "GetSkillLevel",
-        "GetMaxLevelForSkill",
+        "SkillsGetLevel",
+        "DataTablesGetSkillMax",
         "AllocSkillPoint",
         "OnInventoryRefreshed",
         "UpdatePassivesAndPets"
@@ -5001,7 +5001,7 @@
         "DisconnectClient",
         "GetResurrectLevelOverride",
         "ApplyAllPassiveStates",
-        "GetMaxLifeFromUnit",
+        "StatsGetCurrentMaxHP",
         "GetMaxManaFromUnit",
         "GetMaxStaminaFromUnit",
         "SetUnitStat",
@@ -5014,8 +5014,8 @@
         "InitLevel",
         "PlrModesMoveToLocation",
         "GetLeftSkill",
-        "GetOwnerGUID",
-        "GetSkillId",
+        "SkillsGetItemId",
+        "SkillsGetType",
         "SelectSkill",
         "GetRightSkill"
       ],
@@ -6283,7 +6283,7 @@
         "EditItemDataItemFlag",
         "RefreshInventory",
         "GetItemAtBodyLoc",
-        "PutItemInInventory",
+        "INVENTORYAddItem",
         "SetBodyLoc",
         "SetItemDataPage",
         "AddStatsListForMercSwap"
@@ -6381,7 +6381,7 @@
       "namespace": "D2Game::PLAYER::PlayerMsg",
       "calledFunctions": [
         "sMercCanEquipItem",
-        "CheckItemFlag",
+        "ITEMSDataTestFlagsDebug",
         "ITEMSIsA",
         "DispatchItemSpell",
         "RemoveItemIfOnCursor",
@@ -6486,7 +6486,7 @@
         "IsPlayerTheOwner",
         "INVENTORYGetHandItem",
         "FindUnitFromTable",
-        "GetTxtItemTypesBeltable",
+        "ITEMSIsBeltable",
         "GetContainingInventoryPage",
         "FindBeltSlotForPotion",
         "CheckItemMovePermission",
@@ -6495,8 +6495,8 @@
         "exit",
         "RemoveItem",
         "GetInventoryRecordId",
-        "GetYPosFromDynamicPathUnit",
-        "GetXPosFromDynamicPathUnit",
+        "UnitGetGameY",
+        "UnitGetGameX",
         "CheckDebug",
         "SetItemDataPreviousPage",
         "SetItemDataPage",
@@ -6505,7 +6505,7 @@
         "ChangeAnimMode",
         "GetItemsTxtWidthAndHeight",
         "CanPlaceItemInBelt",
-        "PutItemInInventory",
+        "INVENTORYAddItem",
         "SendItemPutInBelt",
         "RefreshInventory",
         "SendInventoryFullMessage"

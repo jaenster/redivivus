@@ -657,7 +657,7 @@
       "calledFunctions": [
         "DrawChatMessages",
         "SetAndReturnLastFont",
-        "GetUIFlag",
+        "UIVisible",
         "DrawGetTypeOfBorder",
         "strlen",
         "GetStringPixelWidthN",
@@ -690,7 +690,7 @@
       "calledFunctions": [
         "DrawPartyMessages",
         "SetAndReturnLastFont",
-        "GetUIFlag",
+        "UIVisible",
         "strlen",
         "GetStringPixelWidthN",
         "DrawSolidRectExBySize",
@@ -873,7 +873,7 @@
         "InsertScreenMessage",
         "sFreeScreenMessage",
         "SoundPlaySound",
-        "GetUIFlag",
+        "UIVisible",
         "DrawAllMessageLog"
       ],
       "usedTypes": [
@@ -925,7 +925,7 @@
         "exit",
         "InsertScreenMessage",
         "sFreeScreenMessage",
-        "GetUIFlag",
+        "UIVisible",
         "DrawAllMessageLog",
         "SoundPlaySound"
       ],
@@ -2134,7 +2134,7 @@
         "GetTickCount",
         "sDrawTextBoxWithBorderCheck",
         "FreeStaticTextBox",
-        "GetUIFlag",
+        "UIVisible",
         "DrawChatMessages",
         "DrawPartyMessages",
         "DrawBackground"
@@ -2437,7 +2437,7 @@
       "calledFunctions": [
         "InputTextKeyHandler",
         "IsCommandBound",
-        "GetKeyForCommand",
+        "CmdTblGetCmd",
         "InputTextDismiss"
       ],
       "usedTypes": [

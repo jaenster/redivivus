@@ -394,7 +394,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
         int u = wsprintfA(uiOut, "{\"flags\":{");
         for (int i = 0; i < (int)(sizeof(aFlags)/sizeof(aFlags[0])); i++)
             u += wsprintfA(uiOut + u, "%s\"%s\":%d", i ? "," : "", aFlags[i].name,
-                           (int)D2Client::UI::ui::GetUIFlag((eD2UIvars)aFlags[i].id));
+                           (int)D2Client::UI::ui::UIVisible((eD2UIvars)aFlags[i].id));
         // The named five were the panels a test drives. A panel that is asked to open and
         // does not is indistinguishable from one that opened and drew nothing unless every
         // flag can be read, so print the raw array too - index is the eD2UIvars value.
@@ -770,7 +770,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
     }
     // UpdateSelectedUnit hit-tests the player's room plus its adjacent rooms, NOT the
     // unit hash tables. A dangling or wrong-typed entry in a room list is invisible to `units`
-    // but is exactly what makes HitTestScreen look up an item's class id in Objects.txt.
+    // but is exactly what makes UnitTestSelect look up an item's class id in Objects.txt.
     if (!strncmp(line, "roomunits", 9)) {
         static char ro[1024];
         UNIT* pPl = D2Client::UNIT::Player::GetPlayerUnitUI();
@@ -1388,12 +1388,12 @@ static void HandleLine(char* line, char* reply, int replyMax) {
         D2SkillListStrc* pList = pPl ? pPl->pSkillsList : nullptr;
         if (!pList) { lstrcpynA(reply, "{\"err\":\"no skill list\"}", replyMax); return; }
         int u = wsprintfA(skOut, "{\"left\":%d,\"right\":%d,\"skills\":[",
-            pList->pLeftSkill ? (int)D2Common::Skills::GetSkillId(pList->pLeftSkill, "", 0) : -1,
-            pList->pRightSkill ? (int)D2Common::Skills::GetSkillId(pList->pRightSkill, "", 0) : -1);
+            pList->pLeftSkill ? (int)D2Common::Skills::SkillsGetType(pList->pLeftSkill, "", 0) : -1,
+            pList->pRightSkill ? (int)D2Common::Skills::SkillsGetType(pList->pRightSkill, "", 0) : -1);
         int n = 0;
         for (D2SkillStrc* pS = pList->pFirstSkill; pS && u < (int)sizeof(skOut) - 80; pS = pS->pNext)
             u += wsprintfA(skOut + u, "%s{\"id\":%d,\"lvl\":%d,\"owner\":%d,\"item\":%d}",
-                           n++ ? "," : "", (int)D2Common::Skills::GetSkillId(pS, "", 0),
+                           n++ ? "," : "", (int)D2Common::Skills::SkillsGetType(pS, "", 0),
                            pS->nLevel + pS->nLevelBonus, pS->nOwnerGUID, pS->bItemSkill);
         wsprintfA(skOut + u, "],\"n\":%d}", n);
         lstrcpynA(reply, skOut, replyMax);
@@ -1421,7 +1421,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
             (int)D2Common::Stats::StatsEx::StatsGetCurrentStat(pPl, STATS_HITPOINTS, 0) >> 8,
             (int)D2Common::Stats::StatsEx::StatsGetCurrentStat(pPl, STATS_MANA, 0) >> 8,
             (int)D2Common::Stats::StatsEx::StatsGetCurrentStat(pPl, STATS_MAXMANA, 0) >> 8,
-            (int)D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom),
+            (int)D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(pRoom),
             bUsableR, nCodeR,
             pRight ? (int)D2Client::UNIT::PlrSkills::CanUseSkillCheck(pPl, pRight) : -1,
             bUsableL, nCodeL,
@@ -1518,11 +1518,11 @@ static void HandleLine(char* line, char* reply, int replyMax) {
             "\"right\":{\"id\":%d,\"canuse\":%d,\"skillmode\":%d,\"txt\":%d},"
             "\"left\":{\"id\":%d,\"canuse\":%d,\"skillmode\":%d,\"txt\":%d}}",
             (void*)pSrv, (int)pSrv->eAnimMode.ePlayerMode,
-            pR ? (int)D2Common::Skills::GetSkillId(pR, "", 0) : -1,
+            pR ? (int)D2Common::Skills::SkillsGetType(pR, "", 0) : -1,
             pR ? (int)D2Common::Skills::CanUseSkill(pSrv, pR) : -1,
             pR ? (int)D2Common::Skills::GetSkillMode(pSrv, pR) : -1,
             pR ? (D2Common::Skills::GetSkillsTxt(pR) ? 1 : 0) : -1,
-            pL ? (int)D2Common::Skills::GetSkillId(pL, "", 0) : -1,
+            pL ? (int)D2Common::Skills::SkillsGetType(pL, "", 0) : -1,
             pL ? (int)D2Common::Skills::CanUseSkill(pSrv, pL) : -1,
             pL ? (int)D2Common::Skills::GetSkillMode(pSrv, pL) : -1,
             pL ? (D2Common::Skills::GetSkillsTxt(pL) ? 1 : 0) : -1);
@@ -1581,16 +1581,16 @@ static void HandleLine(char* line, char* reply, int replyMax) {
             (int)D2Common::Units::GetScreenY(pPl),
             (int)D2Client::UNIT::UnitMode::UNITMODE_CanInterruptSkill_Extern(pPl),
             (void*)pSk,
-            pSk ? (int)D2Common::Skills::GetSkillId(pSk, "", 0) : -1,
-            pSk ? (int)D2Common::Skills::GetOwnerGUID(pSk) : -1);
+            pSk ? (int)D2Common::Skills::SkillsGetType(pSk, "", 0) : -1,
+            pSk ? (int)D2Common::Skills::SkillsGetItemId(pSk) : -1);
         // The packet only goes out if the CLIENT-side cast returns non-zero
         // (ExecuteSkillAction gates ClickWithSkillOnUnitOrCoord on HandleMessage's
         // result), so a silent cast is decided here, five frames below the click.
         if (pSk) {
             D2ServerMessageHandleStrc msg;
             memset(&msg, 0, sizeof(msg));
-            msg.nSkillId = (uint32_t)D2Common::Skills::GetSkillId(pSk, "", 0);
-            msg.nItemId = (uint32_t)D2Common::Skills::GetOwnerGUID(pSk);
+            msg.nSkillId = (uint32_t)D2Common::Skills::SkillsGetType(pSk, "", 0);
+            msg.nItemId = (uint32_t)D2Common::Skills::SkillsGetItemId(pSk);
             msg.nTargetUnitType = (uint32_t)wx;
             msg.nTargetUnitId = (uint32_t)wy;
             int nCode = 0;

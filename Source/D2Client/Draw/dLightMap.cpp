@@ -859,8 +859,8 @@ static void sApplyCollisionOccludedLight(D2LightMapStrc * pLight) {
       exit(-1);
     }
 
-    int nBaseX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit) - 0x20;
-    int nBaseY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit) - 0x20;
+    int nBaseX = D2Common::Units::UnitGetGameX(pUnit) - 0x20;
+    int nBaseY = D2Common::Units::UnitGetGameY(pUnit) - 0x20;
     for (int nY = 0; nY < 0x40; nY++) {
       for (int nX = 0; nX < 0x40; nX++) {
         gaLightmapInterpBuffer[nY * 0x40 + nX] = D2Common::Collision::CheckCollisionBlockPlayerMissile(pRoom, nX + nBaseX, nY + nBaseY, COLLIDE_BLANK | COLLIDE_BLOCK_MISSILE) ? 0x10 : 0;

@@ -118,7 +118,7 @@ void __stdcall AllocDynamicPath(struct D2PoolManagerStrc * pMemory, struct ROOM 
 void __stdcall SetDirectionToTarget(struct D2DynamicPathStrc * pDynamicPath, int32_t nTargetX, int32_t nTargetY, int32_t bImmediate);
 void __stdcall RemoveCollision(struct UNIT * pUnit);
 void __stdcall SetCorpseCollision(struct UNIT * pUnit, int32_t bServer);
-// Restores a monster's collision footprint after it was temporarily suppressed (nCollisionFlag==0x8000). Recomputes the effective unit width via GetUnitSizeX/GetInteractSize, then overrides it to 5 for specific large-body monster classes (base IDs 0x26, 0x9D, 0x9E, 0x13F). Removes the old collision cell, updates nUnitWidth, changes the collision type back to COLLIDE_MONSTER, and re-adds the unit. No-ops if bSkip!=0, unit is not a monster, or path is missing.
+// Restores a monster's collision footprint after it was temporarily suppressed (nCollisionFlag==0x8000). Recomputes the effective unit width via UnitCalculateSizeX/GetInteractSize, then overrides it to 5 for specific large-body monster classes (base IDs 0x26, 0x9D, 0x9E, 0x13F). Removes the old collision cell, updates nUnitWidth, changes the collision type back to COLLIDE_MONSTER, and re-adds the unit. No-ops if bSkip!=0, unit is not a monster, or path is missing.
 void __stdcall RestoreMonsterCollision(struct UNIT * pUnit, int32_t bSkip);
 void __stdcall AddUnitCollisionThunk(struct UNIT * pUnit);
 // Module-private: no other module references these

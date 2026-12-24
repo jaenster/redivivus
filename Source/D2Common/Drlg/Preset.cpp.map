@@ -77,7 +77,7 @@
         "CheckMonStatId",
         "strncpy",
         "tolower",
-        "ConvertItemCodeToClassIdAndGetItemsTxtLine",
+        "DataTablesGetItemStatsByCode",
         "AllocPresetUnit",
         "AllocServerMemory"
       ],

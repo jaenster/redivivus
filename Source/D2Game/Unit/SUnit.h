@@ -95,7 +95,7 @@ struct UNIT * __fastcall IteratePlayerOrMonsterUnits(::SGAMEDATA * pGame, int eU
 // 2022.01.09 - dzik
 void __fastcall IterateAllUnits(::SGAMEDATA * pGame, fpSUnitIterateCallback fpFunction, void * pArgs);
 void __fastcall SetTimerListIfUnitExists(struct UNIT * pUnit, struct D2TimerStrc * pTimer);
-struct D2TimerStrc * __fastcall GetTimerList(struct UNIT * pUnit);
+struct D2TimerStrc * __fastcall UnitGetEventList(struct UNIT * pUnit);
 void __fastcall ClearAnimTimerEvents(::SGAMEDATA * pGame, struct UNIT * pUnit);
 // Schedules animation-frame timer events for pUnit in pGame. Iterates over animation frames at the unit's current speed (or sequence speed if hAnimSequence is set), reads per-frame event types from the AnimData hash table (or via AnimGetEventFrame for sequences), and calls SetEvent for attack/sound/other (types 1/2/4/3). Sets nGfxCurrentFrame to the current game frame and always schedules a terminal event one frame past the last.
 void __fastcall InitAnimTimerEvents(::SGAMEDATA * pGame, struct UNIT * pUnit);

@@ -215,8 +215,8 @@ namespace D2Common::DATATBLS::MonsterTbls {
 // Function declarations
 __attribute__((noinline)) inline struct D2MonStatsTxt * __fastcall MonStatsGetLine(int32_t nMonStatsId);
 __attribute__((noinline)) inline struct D2MonStats2Txt * __fastcall MonStatsGetMonStats2(int32_t nClassId);
-inline BOOL __fastcall MonStatsGetFlagsByBitOffset(int32_t nMonStatsId, TxtMonStatsField0x0c nBitOffset);
-__attribute__((noinline)) inline int32_t __fastcall MonStatsGetBaseId(struct UNIT * pUnit);
+inline BOOL __fastcall MonsterClassTestFlag(int32_t nMonStatsId, TxtMonStatsField0x0c nBitOffset);
+__attribute__((noinline)) inline int32_t __fastcall MonsterGetClassBase(struct UNIT * pUnit);
 // The parameter arrives in a whole register; typing it from the single byte the body reads made the decompiler splice the indeterminate upper bytes back in as an uninitialised local, which then indexed an array with garbage in its high bits.
 __attribute__((noinline)) inline BOOL __fastcall MonStatsMonStats2GetFlagsByBitOffset(int32_t nMonStatsId, TXTMonStats2Field0x04DWORD nBitOffset);
 __attribute__((noinline)) inline int32_t __fastcall CheckClassId(int32_t nClassId);

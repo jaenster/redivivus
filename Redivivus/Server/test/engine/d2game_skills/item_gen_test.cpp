@@ -49,7 +49,7 @@ TEST_CASE("skills: forced magic items carry an affix and rares a rare name") {
             CAPTURE(nSeed);
             UNIT * pItem = Roll(szCode, QUALITY_MAGIC, 40, nSeed);
             REQUIRE(pItem != nullptr);
-            CHECK(D2Common::ITEMS::Items::GetItemQuality(pItem) == QUALITY_MAGIC);
+            CHECK(D2Common::ITEMS::Items::ITEMSDataGetModType(pItem) == QUALITY_MAGIC);
             // A magic item has a prefix, a suffix or both (RollingItem).
             CHECK((D2Common::ITEMS::Items::GetMagicPrefix(pItem, 0) != 0 || D2Common::ITEMS::Items::GetMagicSuffix(pItem, 0) != 0));
             nMagic++;
@@ -57,7 +57,7 @@ TEST_CASE("skills: forced magic items carry an affix and rares a rare name") {
 
             pItem = Roll(szCode, QUALITY_RARE, 60, nSeed);
             REQUIRE(pItem != nullptr);
-            if (D2Common::ITEMS::Items::GetItemQuality(pItem) == QUALITY_RARE) {
+            if (D2Common::ITEMS::Items::ITEMSDataGetModType(pItem) == QUALITY_RARE) {
                 // A rare item is named by a rare prefix and suffix (RollRareAffixes) and carries at
                 // least one affix.
                 CHECK(D2Common::ITEMS::Items::GetRarePrefix(pItem) != 0);
@@ -87,14 +87,14 @@ TEST_CASE("skills: forced set and unique items point at a row of their table") {
             CAPTURE(nSeed);
             UNIT * pItem = Roll(szCode, QUALITY_SET, 85, nSeed);
             REQUIRE(pItem != nullptr);
-            if (D2Common::ITEMS::Items::GetItemQuality(pItem) == QUALITY_SET) {
+            if (D2Common::ITEMS::Items::ITEMSDataGetModType(pItem) == QUALITY_SET) {
                 CHECK(D2Common::ITEMS::Items::GetSetItemsLine(pItem) != nullptr);
                 nSet++;
             }
             d2game_items::FreeItem(pItem);
             pItem = Roll(szCode, QUALITY_UNIQUE, 85, nSeed);
             REQUIRE(pItem != nullptr);
-            if (D2Common::ITEMS::Items::GetItemQuality(pItem) == QUALITY_UNIQUE) {
+            if (D2Common::ITEMS::Items::ITEMSDataGetModType(pItem) == QUALITY_UNIQUE) {
                 CHECK(D2Common::DATATBLS::ItemTbls::InvGetUniqueItemsTxtLine(D2Common::ITEMS::Items::GetItemDataFileIndex(pItem)) != nullptr);
                 nUnique++;
             }
@@ -115,14 +115,14 @@ TEST_CASE("skills: forced crude and superior items take their quality and a low-
             CAPTURE(nSeed);
             UNIT * pItem = Roll(szCode, QUALITY_LOW, 10, nSeed);
             REQUIRE(pItem != nullptr);
-            CHECK(D2Common::ITEMS::Items::GetItemQuality(pItem) == QUALITY_LOW);
+            CHECK(D2Common::ITEMS::Items::ITEMSDataGetModType(pItem) == QUALITY_LOW);
             // A low-quality item names its lowqualityitems.txt row (Crude, Cracked, Damaged, Low
             // Quality) in its file index (ApplyCrudeQuality).
             CHECK(D2Common::DATATBLS::ItemTbls::LowQualityItemsGetLine(D2Common::ITEMS::Items::GetItemDataFileIndex(pItem)) != nullptr);
             d2game_items::FreeItem(pItem);
             pItem = Roll(szCode, QUALITY_SUPERIOR, 30, nSeed);
             REQUIRE(pItem != nullptr);
-            CHECK(D2Common::ITEMS::Items::GetItemQuality(pItem) == QUALITY_SUPERIOR);
+            CHECK(D2Common::ITEMS::Items::ITEMSDataGetModType(pItem) == QUALITY_SUPERIOR);
             d2game_items::FreeItem(pItem);
         }
     }

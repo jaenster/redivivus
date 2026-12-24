@@ -128,7 +128,7 @@ namespace D2Game::SKILLS::SkillNec {
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
 void __fastcall ApplyBloodCost(::SGAMEDATA * pGame, struct UNIT * pUnit, uint32_t nSkillId, uint32_t nSkillLvl);
 BOOL __fastcall SrvStFuncIsConsumableCorpseOutsideTown(::SGAMEDATA * pGame, struct UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
-// Necromancer skill strike-step: applies a ToHit roll and damage to the current target, but skips entirely if the target is in town (DrlgRoomIsRoomInTown guard). On hit: sets enhanced-damage (calc[0]), optional elemental conversion (calc[3]/EType), calls SetDamageOnEvent, then applies via DamageCalcAndApplyDamage with SrcDam (defaulting to 0x80 if zero).
+// Necromancer skill strike-step: applies a ToHit roll and damage to the current target, but skips entirely if the target is in town (DungeonTestRoomTown guard). On hit: sets enhanced-damage (calc[0]), optional elemental conversion (calc[3]/EType), calls SetDamageOnEvent, then applies via DamageCalcAndApplyDamage with SrcDam (defaulting to 0x80 if zero).
 BOOL __fastcall SrvStFuncApplyHitAndDamage(::SGAMEDATA * pGame, struct UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
 BOOL __fastcall SrvStFuncIsSelectableCorpseOutsideTown(::SGAMEDATA * pGame, struct UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
 uint32_t __fastcall CheckCorpseTarget(::SGAMEDATA * pGame, struct UNIT * pUnit, struct UNIT * pCorpse);

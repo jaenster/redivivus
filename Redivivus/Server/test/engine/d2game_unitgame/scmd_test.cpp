@@ -132,8 +132,8 @@ TEST_CASE("unitgame: the move-to-unit packet carries the target and the monster'
     REQUIRE(pPath != nullptr);
     PathGuard tGuard(pPath);
     pPath->bDistMax = 12;
-    const uint16_t nX = (uint16_t)D2Common::Units::GetXPosFromDynamicPathUnit(s.pMon);
-    const uint16_t nY = (uint16_t)D2Common::Units::GetYPosFromDynamicPathUnit(s.pMon);
+    const uint16_t nX = (uint16_t)D2Common::Units::UnitGetGameX(s.pMon);
+    const uint16_t nY = (uint16_t)D2Common::Units::UnitGetGameY(s.pMon);
     s.tP.Drain();
 
     // [0x68][guid][mode][x][y][target type][target guid][step][0][type][velocity][maxdist]; type 5
@@ -196,8 +196,8 @@ TEST_CASE("unitgame: the add-monster packet heads with the monster's class, plac
     REQUIRE(a.size() >= 13);
     CHECK(ReadU32(&a[1]) == s.pMon->dwId);
     CHECK(ReadU16(&a[5]) == kSkeleton);
-    CHECK(ReadU16(&a[7]) == (uint16_t)D2Common::Units::GetXPosFromDynamicPathUnit(s.pMon));
-    CHECK(ReadU16(&a[9]) == (uint16_t)D2Common::Units::GetYPosFromDynamicPathUnit(s.pMon));
+    CHECK(ReadU16(&a[7]) == (uint16_t)D2Common::Units::UnitGetGameX(s.pMon));
+    CHECK(ReadU16(&a[9]) == (uint16_t)D2Common::Units::UnitGetGameY(s.pMon));
     // A freshly spawned monster is at full life: 128 of 128.
     CHECK(a[11] == 128);
     // The size byte counts the whole packet.
@@ -231,8 +231,8 @@ TEST_CASE("unitgame: a unit's pending flags flush as warp and life packets to a 
     REQUIRE(p.size() == 0x0b);
     CHECK(p[1] == UNIT_MONSTER);
     CHECK(ReadU32(&p[2]) == pMon->dwId);
-    CHECK(ReadU16(&p[6]) == (uint16_t)D2Common::Units::GetXPosFromDynamicPathUnit(pMon));
-    CHECK(ReadU16(&p[8]) == (uint16_t)D2Common::Units::GetYPosFromDynamicPathUnit(pMon));
+    CHECK(ReadU16(&p[6]) == (uint16_t)D2Common::Units::UnitGetGameX(pMon));
+    CHECK(ReadU16(&p[8]) == (uint16_t)D2Common::Units::UnitGetGameY(pMon));
     CHECK(p[0x0a] == 1);
 
     // Life changed (flags bit 15): 0x0c [type=1][guid][0x13][hit class][life/128 - 1], recording the

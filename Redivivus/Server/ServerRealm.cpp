@@ -617,8 +617,8 @@ static int32_t __fastcall Chat(::SGAMEDATA * pGame, UNIT * pUnit, const char * s
     t.char_status = pClient->wPlayerFlags;
     t.act = pClient->bAct;
     t.area = pRoom ? (uint32_t)D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom) : 0;
-    t.x = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-    t.y = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+    t.x = D2Common::Units::UnitGetGameX(pUnit);
+    t.y = D2Common::Units::UnitGetGameY(pUnit);
     char szAreaName[RD_AREA_NAME_MAX];
     AreaName(t.area, szAreaName, sizeof(szAreaName));
     t.area_name = szAreaName;

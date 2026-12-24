@@ -40,7 +40,7 @@ void Stat(UNIT * pUnit, eD2UnitStat eStat, int32_t nValue, uint16_t nLayer = 0) 
 
 // The item's affix list (state none, flag 0x40), where prices and the loader put the mods.
 D2StatListExStrc * ModList(UNIT * pItem) {
-    D2StatListExStrc * p = SE::GetStatListByStateOrFlagsIfNotExists(pItem, UNIT_STATE_NONE, 0x40);
+    D2StatListExStrc * p = SE::StatsGetListWithStateOrFlag(pItem, UNIT_STATE_NONE, 0x40);
     if (!p) {
         p = (D2StatListExStrc *)SE::AllocStatList(nullptr, 0x40, 0, UNIT_ITEM, 1);
         SE::AttachStatListToUnit(pItem, p, 1);
@@ -53,12 +53,12 @@ void Mod(UNIT * pItem, eD2UnitStat eStat, int32_t nValue, uint16_t nLayer = 0) {
 }
 
 int ModOf(UNIT * pItem, eD2UnitStat eStat, uint16_t nLayer = 0) {
-    D2StatListExStrc * p = SE::GetStatListByStateOrFlagsIfNotExists(pItem, UNIT_STATE_NONE, 0x40);
+    D2StatListExStrc * p = SE::StatsGetListWithStateOrFlag(pItem, UNIT_STATE_NONE, 0x40);
     return p ? SE::GetBaseStatValue(p, eStat, nLayer) : -12345;
 }
 
 const D2ItemStatCostTxt * StatCost(eD2UnitStat eStat) {
-    const D2ItemStatCostTxt * p = D2Common::DATATBLS::ItemStats::ItemStatCostGetLine(eStat);
+    const D2ItemStatCostTxt * p = D2Common::DATATBLS::ItemStats::DataTablesGetStatsDesc(eStat);
     REQUIRE(p != nullptr);
     return p;
 }
@@ -343,7 +343,7 @@ TEST_CASE("d2common: c6 items an ear-flagged item saves its owner in the full la
     const int32_t nRead = CItems::LoadFromSaveData(pCopy, a, (size_t)n, 1, nullptr, 0x60, &nError);
     CHECK(nError == 0);
     CHECK(nRead == n);
-    CHECK(CItems::CheckItemFlag(pCopy, ITEM_FLAG_BODYPART, 0, (char *)"") != 0);
+    CHECK(CItems::ITEMSDataTestFlagsDebug(pCopy, ITEM_FLAG_BODYPART, 0, (char *)"") != 0);
     CHECK(CItems::GetItemDataFileIndex(pCopy) == 5);
     CHECK(CItems::GetItemDataEarLevel(pCopy) == 77);
     CHECK(strcmp(CItems::GetItemDataPlayerName(pCopy), "Gheed") == 0);
@@ -567,7 +567,7 @@ TEST_CASE("d2common: c6 items a worn throwing stack short of full is restocked b
     UNIT * pKnives = D2cNewItemOfCode(szCode);
     D2cItemFlag(pKnives, ITEM_FLAG_IDENTIFIED);
     REQUIRE(CItems::CanBeRepaired(pKnives) == 1u);
-    const int nMax = CItems::GetMaxStack(pKnives);
+    const int nMax = CItems::ITEMSGetMaxStack(pKnives);
     const int nCost = D2cItemTxt(szCode)->dwCost;
     Stat(pKnives, STATS_QUANTITY, nMax - 4);
     D2cWear(pPlayer, pKnives, INVBODYLOC_RARM);

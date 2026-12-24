@@ -259,27 +259,27 @@ static BOOL sPre0x9DAnd0x9CPacket(SCLIENT * pClient, ::UNIT * pUnit, ::UNIT * pI
       return 1;
     }
 
-    bItemFlag = D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEM_FLAG_BROKEN, 0xb7, ".\\INVENTORY\\InvMode.cpp");
+    bItemFlag = D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pItem, ITEM_FLAG_BROKEN, 0xb7, ".\\INVENTORY\\InvMode.cpp");
     if (bItemFlag) {
       if (pUnit != pPlayer && !(pItem && UnitGetMode(pItem) == ITEM_MODE_INVBODY)) {
         return 0;
       }
 
-      nItemCmdResult = D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEM_FLAG_BROKEN, 0xc1, ".\\INVENTORY\\InvMode.cpp");
+      nItemCmdResult = D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pItem, ITEM_FLAG_BROKEN, 0xc1, ".\\INVENTORY\\InvMode.cpp");
       GAME::SCmd::SendSetItemBroken(pClient, pUnit, pItem, 0x100, nItemCmdResult);
       return 1;
     } else {
-      bItemFlag = D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEM_FLAG_RESTORED, 0xc5, ".\\INVENTORY\\InvMode.cpp");
+      bItemFlag = D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pItem, ITEM_FLAG_RESTORED, 0xc5, ".\\INVENTORY\\InvMode.cpp");
       if (bItemFlag) {
         if (pUnit != pPlayer && !(pItem && UnitGetMode(pItem) == ITEM_MODE_INVBODY)) {
           return 0;
         }
 
-        nItemCmdResult = D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEM_FLAG_RESTORED, 0xcf, ".\\INVENTORY\\InvMode.cpp");
+        nItemCmdResult = D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pItem, ITEM_FLAG_RESTORED, 0xcf, ".\\INVENTORY\\InvMode.cpp");
         GAME::SCmd::SendSetItemBroken(pClient, pUnit, pItem, 0x200, nItemCmdResult);
         return 1;
       } else {
-        bItemFlag = D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEM_FLAG_RECREATE, 0xd3, ".\\INVENTORY\\InvMode.cpp");
+        bItemFlag = D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pItem, ITEM_FLAG_RECREATE, 0xd3, ".\\INVENTORY\\InvMode.cpp");
         if (bItemFlag) {
           if (!pItem) {
             eItemAnimMode = ITEM_MODE_INVGRID;
@@ -288,7 +288,7 @@ static BOOL sPre0x9DAnd0x9CPacket(SCLIENT * pClient, ::UNIT * pUnit, ::UNIT * pI
           }
           if ((pUnit == pPlayer || eItemAnimMode != ITEM_MODE_INVGRID && eItemAnimMode != ITEM_MODE_INVBELT) && (eItemAnimMode == ITEM_MODE_INVGRID || eItemAnimMode == ITEM_MODE_INVBODY || eItemAnimMode == ITEM_MODE_INVBELT)) {
             if (pUnit == pPlayer) {
-              bItemFlag = D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEM_FLAG_RESTRICT, 0xe3, ".\\INVENTORY\\InvMode.cpp");
+              bItemFlag = D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pItem, ITEM_FLAG_RESTRICT, 0xe3, ".\\INVENTORY\\InvMode.cpp");
               if (bItemFlag) {
                 return 0;
               }
@@ -458,7 +458,7 @@ static void __stdcall ClearBodyLocForPendingCmd(::UNIT * pItem) {
       return;
     }
 
-    BOOL bIsTaken = D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEM_FLAG_TAKEN, 0x180, ".\\INVENTORY\\InvMode.cpp");
+    BOOL bIsTaken = D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pItem, ITEM_FLAG_TAKEN, 0x180, ".\\INVENTORY\\InvMode.cpp");
     if (!bIsTaken) {
       return;
     }
@@ -493,7 +493,7 @@ void __fastcall ProcessInventoryUpdates(::SGAMEDATA * pGame, ::UNIT * pUnit) {
       if (D2Common::ITEMS::Items::ITEMSDataTestCmdFlags(pItem, ITEMCMD_BODYLOC_TAKE_ITEM) || D2Common::ITEMS::Items::ITEMSDataTestCmdFlags(pItem, ITEMCMD_INVENTORY_SET_ITEM)) {
         D2Common::ITEMS::Items::SetBodyLoc(pItem, INVBODYLOC_NONE);
       }
-      if (D2Common::ITEMS::Items::ITEMSDataTestCmdFlags(pItem, ITEMCMD_BODYLOC_EXCHANGE_ITEM) && D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEM_FLAG_TAKEN, 0x180, ".\\INVENTORY\\InvMode.cpp")) {
+      if (D2Common::ITEMS::Items::ITEMSDataTestCmdFlags(pItem, ITEMCMD_BODYLOC_EXCHANGE_ITEM) && D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pItem, ITEM_FLAG_TAKEN, 0x180, ".\\INVENTORY\\InvMode.cpp")) {
         D2Common::ITEMS::Items::SetBodyLoc(pItem, INVBODYLOC_NONE);
       }
 

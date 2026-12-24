@@ -412,7 +412,7 @@ static void __stdcall sPartyScreenSetHostileWithParty(::SGAMEDATA * pGame, ::UNI
 // 1.14d mac: 001f6113
 void __fastcall PartyScreenToggleHostile(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pTarget, uint32_t bWantHostile, int * pnError) {
     ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
-    if (!pRoom || !D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom) || D2Common::Stats::StatsEx::GetUnitStat(pUnit, STATS_LEVEL, 0) < 9 || D2Common::Stats::StatsEx::GetUnitStat(pTarget, STATS_LEVEL, 0) < 9) {
+    if (!pRoom || !D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(pRoom) || D2Common::Stats::StatsEx::GetUnitStat(pUnit, STATS_LEVEL, 0) < 9 || D2Common::Stats::StatsEx::GetUnitStat(pTarget, STATS_LEVEL, 0) < 9) {
       *pnError = 1;
       return;
     }

@@ -28,7 +28,7 @@ namespace D2Client::Sound::SoundHdr {
 eD2LevelId __stdcall GetCurrentLevelId();
 uint32_t __stdcall GetSoundEnv();
 int __stdcall GetTxtSoundsSize();
-int __stdcall GetTxtSoundEnvironSize();
+int __stdcall SoundGetNumSoundEnviron();
 int __stdcall GetGlobal0();
 int __stdcall GetGlobal1();
 int * __stdcall GetGlobal2();

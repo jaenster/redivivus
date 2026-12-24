@@ -634,14 +634,14 @@ TEST_CASE("quests: framework ItemRewardItemInInventory gives identified full-dur
     // A magic ring goes into the inventory identified, at the given item level.
     UNIT * pRing = Q::ItemRewardItemInInventory(pGame, tPlayer.pUnit, 0x206e6972, 12, QUALITY_MAGIC, 0);  // "rin "
     REQUIRE(pRing != nullptr);
-    CHECK(D2Common::ITEMS::Items::CheckItemFlag(pRing, ITEM_FLAG_IDENTIFIED, 0, (char *)"") != 0);
+    CHECK(D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pRing, ITEM_FLAG_IDENTIFIED, 0, (char *)"") != 0);
     CHECK(D2Common::ITEMS::Items::GetItemDataItemLevel(pRing) == 12);
     CHECK(D2Common::INVENTORY::Inventory::GetFirstItem(tPlayer.pUnit->pInventory) != nullptr);
     CHECK(UnitGetMode(pRing) == ITEM_MODE_INVGRID);
     // A hand axe at full durability.
     UNIT * pAxe = Q::ItemRewardItemInInventory(pGame, tPlayer.pUnit, 0x20786168, 0, QUALITY_NORMAL, 0);  // "hax "
     REQUIRE(pAxe != nullptr);
-    const int32_t nMax = D2Common::Stats::StatsEx::GetMaxDurabilityFromUnit(pAxe);
+    const int32_t nMax = D2Common::Stats::StatsEx::StatsGetCurrentMaxDurability(pAxe);
     CHECK(nMax > 0);
     CHECK(D2Common::Stats::StatsEx::GetUnitStat(pAxe, STATS_DURABILITY, 0) == nMax);
 

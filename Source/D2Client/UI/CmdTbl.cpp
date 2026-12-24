@@ -712,7 +712,7 @@ void __stdcall ShowEscMenu() {
       return;
     }
 
-    BOOL bEscMenuOpen = ui::GetUIFlag(UI_ESCMENU);
+    BOOL bEscMenuOpen = ui::UIVisible(UI_ESCMENU);
     if (bEscMenuOpen) {
       EscMenu::RestoreUIState(1);
       return;
@@ -758,17 +758,17 @@ void __stdcall CycleNextSkill() {
 
 // 1.14d mac: 000a0e16
 void __stdcall SwapWeaponSet() {
-    BOOL bUIFlag = ui::GetUIFlag(UI_NPCSHOP);
+    BOOL bUIFlag = ui::UIVisible(UI_NPCSHOP);
     if (bUIFlag) {
       return;
     }
 
-    bUIFlag = ui::GetUIFlag(UI_MPTRADE);
+    bUIFlag = ui::UIVisible(UI_MPTRADE);
     if (bUIFlag) {
       return;
     }
 
-    bUIFlag = ui::GetUIFlag(UI_STASH);
+    bUIFlag = ui::UIVisible(UI_STASH);
     if (bUIFlag) {
       return;
     }
@@ -1147,7 +1147,7 @@ void __fastcall ResetKeyBindingsToDefaults(DWORD bUseInstallDir) {
 }
 
 // 1.14d mac: 000a1960
-uint16_t __fastcall GetKeyForCommand(int32_t nCmdIndex, int32_t nSlot) {
+uint16_t __fastcall CmdTblGetCmd(int32_t nCmdIndex, int32_t nSlot) {
     int nIndex = 0;
     PD2KeyBindSlot pBinding = &sgCurrCmdMapping[0].nSlot;
     while (((D2KeyBindStrc*)((char*)pBinding - offsetof(D2KeyBindStrc, nSlot)))->eCmd != nCmdIndex || ((D2KeyBindStrc*)((char*)pBinding - offsetof(D2KeyBindStrc, nSlot)))->nSlot != nSlot) {

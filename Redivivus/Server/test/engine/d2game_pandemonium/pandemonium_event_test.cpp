@@ -233,7 +233,7 @@ TEST_CASE("pandemonium engine: the third of Uber Tristram's deaths drops one Tor
         CHECK(nDead == 3);
         const std::vector<UNIT *> aTorch = tUnits.AddedOfClass(UNIT_ITEM, nTorch);
         REQUIRE(aTorch.size() == 1);
-        CHECK(D2Common::ITEMS::Items::GetItemQuality(aTorch[0]) == QUALITY_UNIQUE);
+        CHECK(D2Common::ITEMS::Items::ITEMSDataGetModType(aTorch[0]) == QUALITY_UNIQUE);
         CHECK((int)tUnits.AddedOfClass(UNIT_ITEM, nStandard).size() == pGame->nClientsCount);
         tUnits.FreeAdded();
     }
@@ -321,7 +321,7 @@ TEST_CASE("pandemonium engine: portals opened from one spot do not cover each ot
         CAPTURE(nTo);
         UNIT * p = Portal(tUnits, LEVEL_Harrogath, nTo);
         REQUIRE(p != nullptr);
-        const POINT t = {D2Common::Units::GetXPosFromDynamicPathUnit(p), D2Common::Units::GetYPosFromDynamicPathUnit(p)};
+        const POINT t = {D2Common::Units::UnitGetGameX(p), D2Common::Units::UnitGetGameY(p)};
         CHECK(std::max(std::abs(t.x - tAt.x), std::abs(t.y - tAt.y)) < 25);
         CHECK_FALSE(WallBetween(D2Common::Units::UnitGetRoom(tPlayer.pUnit), tAt, t));
         for (const POINT & o : aAt) {
@@ -349,7 +349,7 @@ TEST_CASE("pandemonium engine: 1.14d's own search puts two portals from one spot
             REQUIRE(D2Game::SKILLS::SkillsServer::SpawnPortal(tPlayer.pGame, nullptr, pRoom, t.x, t.y, LEVEL_BloodyFoothills, &pPortal,
                                                               nClass, 0));
             REQUIRE(pPortal != nullptr);
-            t = {D2Common::Units::GetXPosFromDynamicPathUnit(pPortal), D2Common::Units::GetYPosFromDynamicPathUnit(pPortal)};
+            t = {D2Common::Units::UnitGetGameX(pPortal), D2Common::Units::UnitGetGameY(pPortal)};
         }
         CHECK(aAt[0].x == aAt[1].x);
         CHECK(aAt[0].y == aAt[1].y);
@@ -427,8 +427,8 @@ TEST_CASE("pandemonium engine: the portals belong to nobody, stay when the opene
             }
             UNIT * pNear = Portal(tUnits, LEVEL_Harrogath, nLevel);
             REQUIRE(pNear != nullptr);
-            CHECK(std::abs(D2Common::Units::GetXPosFromDynamicPathUnit(pNear) - D2Common::Units::GetXPosFromDynamicPathUnit(tOpener.pUnit)) < 25);
-            CHECK(std::abs(D2Common::Units::GetYPosFromDynamicPathUnit(pNear) - D2Common::Units::GetYPosFromDynamicPathUnit(tOpener.pUnit)) < 25);
+            CHECK(std::abs(D2Common::Units::UnitGetGameX(pNear) - D2Common::Units::UnitGetGameX(tOpener.pUnit)) < 25);
+            CHECK(std::abs(D2Common::Units::UnitGetGameY(pNear) - D2Common::Units::UnitGetGameY(tOpener.pUnit)) < 25);
             CHECK(UnitGetMode(pNear) == OBJECT_MODE_OPERATING);
         }
         // the opener is gone, the pair is not: one in town named after the level, one there named after the town
@@ -491,8 +491,8 @@ TEST_CASE("pandemonium engine: Uber Duriel comes at the corner of the room whose
                 UNIT * p = k.first == UNIT_MONSTER ? SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, k.second) : nullptr;
                 if (p && UnitGetClass(p) == 708) {
                     nFound++;
-                    CHECK(std::abs(D2Common::Units::GetXPosFromDynamicPathUnit(p) - (int)tRoom.nBackCornerGameX) <= 5);
-                    CHECK(std::abs(D2Common::Units::GetYPosFromDynamicPathUnit(p) - (int)tRoom.nBackCornerGameY) <= 5);
+                    CHECK(std::abs(D2Common::Units::UnitGetGameX(p) - (int)tRoom.nBackCornerGameX) <= 5);
+                    CHECK(std::abs(D2Common::Units::UnitGetGameY(p) - (int)tRoom.nBackCornerGameY) <= 5);
                 }
             }
             CHECK(nFound == 1);

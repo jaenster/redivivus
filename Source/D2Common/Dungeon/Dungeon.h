@@ -129,7 +129,7 @@ struct DRLG * __stdcall GetDrlgFromAct(struct ACT * pAct);
 int32_t __stdcall GetInitSeedFromAct(struct ACT * pDrlgAct);
 struct DRLG_ROOM * __fastcall GetRoomExFromRoom(struct ROOM * pRoom);
 BOOL __stdcall IsTownLevelId(int32_t nLevelId);
-BOOL __stdcall DrlgRoomIsRoomInTown(struct ROOM * pRoom);
+BOOL __stdcall DungeonTestRoomTown(struct ROOM * pRoom);
 int32_t __stdcall Unknown1(struct ROOM * pRoom);
 eD2LevelId __stdcall GetTownLevelIdFromActNo(uint8_t nAct);
 // Checks whether a room has an outdoor border by examining its RoomEx preset type and outdoor border flag. Returns true for outdoor-type rooms with border flags set.

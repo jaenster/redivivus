@@ -1282,7 +1282,7 @@ BOOL __stdcall IsTownLevelId(int32_t nLevelId) {
 }
 
 // 1.14d mac: 001662db
-BOOL __stdcall DrlgRoomIsRoomInTown(ROOM * pRoom) {
+BOOL __stdcall DungeonTestRoomTown(ROOM * pRoom) {
     if (!pRoom) {
       return 0;
     }

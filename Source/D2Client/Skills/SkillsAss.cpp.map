@@ -15,9 +15,9 @@
       "namespace": "D2Client::SKILLS::SkillsAss",
       "calledFunctions": [
         "CltStFuncCheckTargetLivingAndOutOfTown",
-        "GetConfirmedTargetUnit",
+        "UnitGetEnemy",
         "UnitGetRoom",
-        "DrlgRoomIsRoomInTown",
+        "DungeonTestRoomTown",
         "CanInteractWith"
       ],
       "usedTypes": [
@@ -55,9 +55,9 @@
       "namespace": "D2Client::SKILLS::SkillsAss",
       "calledFunctions": [
         "CltDoFuncAssMeleeTargetValidate",
-        "GetConfirmedTargetUnit",
+        "UnitGetEnemy",
         "UnitGetRoom",
-        "DrlgRoomIsRoomInTown",
+        "DungeonTestRoomTown",
         "CanInteractWith"
       ],
       "usedTypes": [
@@ -95,7 +95,7 @@
       "namespace": "D2Client::SKILLS::SkillsAss",
       "calledFunctions": [
         "CltStFuncSetParam1FromCalc",
-        "GetConfirmedTargetUnit",
+        "UnitGetEnemy",
         "GetCurrentSkill",
         "SetParam1",
         "D2GetSkillCalc"
@@ -136,7 +136,7 @@
       "calledFunctions": [
         "CltDoFuncAssBladeDecrementCharge",
         "GetCurrentSkill",
-        "GetConfirmedTargetUnit",
+        "UnitGetEnemy",
         "GetParam1",
         "SetParam1",
         "ApplyDamageReduction"
@@ -494,7 +494,7 @@
       "namespace": "D2Client::SKILLS::SkillsAss",
       "calledFunctions": [
         "CltDoFuncAssAuraLevelCastAttackTarget",
-        "GetConfirmedTargetUnit",
+        "UnitGetEnemy",
         "GetCltMissileByAuraLevel",
         "CastAttackWithDistanceCheck"
       ],

@@ -40,11 +40,11 @@ eD2ServerIncomingStatus UseAt(UNIT * pPlayer, UNIT * pItem, int nX, int nY) {
 }
 
 int PlayerX(UNIT * p) {
-    return D2Common::Units::GetXPosFromDynamicPathUnit(p);
+    return D2Common::Units::UnitGetGameX(p);
 }
 
 int PlayerY(UNIT * p) {
-    return D2Common::Units::GetYPosFromDynamicPathUnit(p);
+    return D2Common::Units::UnitGetGameY(p);
 }
 
 }  // namespace player3_itempkt
@@ -87,7 +87,7 @@ TEST_CASE("player3: 0x27 refuses items that are not the player's") {
     UNIT * pScroll = GiveItem(tHero.pPlayer, "isc", 0, 0, true);
     REQUIRE(pScroll != nullptr);
     CItems::EditItemDataItemFlag(pRing, ITEM_FLAG_IDENTIFIED, 0);
-    REQUIRE_FALSE(CItems::CheckItemFlag(pRing, ITEM_FLAG_IDENTIFIED, __LINE__, __FILE__));
+    REQUIRE_FALSE(CItems::ITEMSDataTestFlagsDebug(pRing, ITEM_FLAG_IDENTIFIED, __LINE__, __FILE__));
     // Either item not the player's: sItemIsOfPlayerAndNotOnCursor answers BAD_TARGET (1).
     UNIT * pLoose = GroundItem("rin", QUALITY_MAGIC);
     REQUIRE(pLoose != nullptr);
@@ -97,7 +97,7 @@ TEST_CASE("player3: 0x27 refuses items that are not the player's") {
     // The scroll on itself: UseItemOnItem answers 0 without the bad-request flag, so the handler says OK
     // and nothing is identified.
     CHECK(Apply(tHero.pPlayer, pScroll, pScroll) == SERVERSTATUS_OK);
-    CHECK_FALSE(CItems::CheckItemFlag(pRing, ITEM_FLAG_IDENTIFIED, __LINE__, __FILE__));
+    CHECK_FALSE(CItems::ITEMSDataTestFlagsDebug(pRing, ITEM_FLAG_IDENTIFIED, __LINE__, __FILE__));
 }
 
 TEST_CASE("player3: 0x20 uses a held item at a spot in range and refuses the rest") {

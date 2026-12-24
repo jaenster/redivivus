@@ -629,8 +629,8 @@ BOOL __fastcall SrvDoFuncGuidedArrowLaunch(::SGAMEDATA * pGame, ::UNIT * pUnit, 
         D2Common::Units::Missile::SetTargetX(pMissile, 2);
       }
 
-      int16_t nDeltaX = nCursorX - D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-      int16_t nDeltaY = nCursorY - D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+      int16_t nDeltaX = nCursorX - D2Common::Units::UnitGetGameX(pUnit);
+      int16_t nDeltaY = nCursorY - D2Common::Units::UnitGetGameY(pUnit);
       D2Common::Units::Missile::SetTargetY(pMissile, nDeltaY * 0x10000 + nDeltaX);
     }
 
@@ -730,8 +730,8 @@ BOOL __fastcall SrvDoFuncStrafeContinue(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2
     memset(&sSkillArg, 0, sizeof(sSkillArg));
     sSkillArg.nFlags = 0x21;
     sSkillArg.pOwner = pUnit;
-    sSkillArg.nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-    sSkillArg.nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+    sSkillArg.nX = D2Common::Units::UnitGetGameX(pUnit);
+    sSkillArg.nY = D2Common::Units::UnitGetGameY(pUnit);
     sSkillArg.eSkillNo = eSkill;
     sSkillArg.nSkillLevel = nSkillLvl;
     sSkillArg.nMissileTxtNo = eMissileId;
@@ -874,8 +874,8 @@ BOOL __fastcall SrvDoFuncLightningStrike(::SGAMEDATA * pGame, ::UNIT * pUnit, eD
       sSkillArg.hSpawnLocation = pTarget;
       sSkillArg.nSkillLevel = nSkillLvl;
       sSkillArg.nMissileTxtNo = eMissileId;
-      sSkillArg.nUnitX = D2Common::Units::GetXPosFromDynamicPathUnit(pAreaHitUnit);
-      sSkillArg.nUnitY = D2Common::Units::GetYPosFromDynamicPathUnit(pAreaHitUnit);
+      sSkillArg.nUnitX = D2Common::Units::UnitGetGameX(pAreaHitUnit);
+      sSkillArg.nUnitY = D2Common::Units::UnitGetGameY(pAreaHitUnit);
       pTarget = MISSILES::Missiles::CreatingMissile(pGame, &sSkillArg);
       if (pTarget) {
         D2Common::Units::Missile::SetTargetX(pTarget, nMissileTargetX);
@@ -923,7 +923,7 @@ BOOL __fastcall SrvDoFuncSummonDecoy(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Ski
     }
 
     D2Common::Units::StoreOwner(pSummon, pUnit);
-    int32_t nDecoyHp = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pUnit);
+    int32_t nDecoyHp = D2Common::Stats::StatsEx::StatsGetCurrentMaxHP(pUnit);
     nDecoyHp = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nDecoyHp, D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[2], eSkill, nSkillLvl), 100);
     D2Common::Stats::StatsEx::SetUnitStat(pSummon, STATS_HITPOINTS, nDecoyHp, 0);
     D2Common::Stats::StatsEx::SetUnitStat(pSummon, STATS_MAXHP, nDecoyHp, 0);

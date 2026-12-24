@@ -168,11 +168,11 @@ private:
 };
 
 inline int X(UNIT * pUnit) {
-    return D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+    return D2Common::Units::UnitGetGameX(pUnit);
 }
 
 inline int Y(UNIT * pUnit) {
-    return D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+    return D2Common::Units::UnitGetGameY(pUnit);
 }
 
 // A monster of class nClass nDx tiles east and nDy south of pNear (monsters spawn hostile to players).

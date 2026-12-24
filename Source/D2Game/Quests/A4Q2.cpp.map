@@ -561,8 +561,8 @@
         "SendSaveFileToClient",
         "IteratePlayerOrMonsterUnits",
         "FindUnitFromTable",
-        "GetYPosFromDynamicPathUnit",
-        "GetXPosFromDynamicPathUnit",
+        "UnitGetGameY",
+        "UnitGetGameX",
         "UnitGetRoom",
         "SpawnDiablo"
       ],
@@ -815,7 +815,7 @@
       "namespace": "D2Game::Quests::QUESTS::A4Q2",
       "calledFunctions": [
         "EnableHarrogathWaypoint",
-        "FindWaypointIdByLevelId",
+        "WaypointRecordConvertLevelId",
         "GetPlayerData",
         "EnableWaypoint"
       ],

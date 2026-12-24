@@ -122,7 +122,7 @@ TEST_CASE("ai2 baal: the clone action splits off one clone with a third of Baal'
     CHECK(V(pAi->nArgs[1]) == nClonesBefore + 1);
     CHECK((V(pClone->eUnitFlags) & UNITFLAG_NOXP) != 0);
     CHECK((V(pClone->eUnitFlags) & UNITFLAG_NOTC) != 0);
-    CHECK(Stat(pClone, STATS_MAXHP) == D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pBaal) / 3);
+    CHECK(Stat(pClone, STATS_MAXHP) == D2Common::Stats::StatsEx::StatsGetCurrentMaxHP(pBaal) / 3);
     CHECK(Stat(pClone, STATS_HPREGEN) == 0);
     CHECK(D2Game::Ai::AiGeneral::GetOwnerUnit(pClone) == pBaal);
     CHECK(Distance(pClone, f.Player()) <= 13);

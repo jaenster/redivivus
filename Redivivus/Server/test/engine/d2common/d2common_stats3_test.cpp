@@ -32,8 +32,8 @@ void __fastcall CountCallback(UNIT *, int, uint32_t, UNIT *) {
 void CheckWithoutRootList(UNIT * pUnit) {
     CHECK(SE::GetStatsByState(pUnit, UNIT_STATE_POISON) == nullptr);
     CHECK(SE::GetStatsByFlags(pUnit, 0x80) == nullptr);
-    CHECK(SE::GetStatListByStateOrFlagsIfNotExists(pUnit, UNIT_STATE_POISON, 0) == nullptr);
-    CHECK(SE::GetStatListByStateOrFlagsIfNotExists(pUnit, UNIT_STATE_NONE, 0x80) == nullptr);
+    CHECK(SE::StatsGetListWithStateOrFlag(pUnit, UNIT_STATE_POISON, 0) == nullptr);
+    CHECK(SE::StatsGetListWithStateOrFlag(pUnit, UNIT_STATE_NONE, 0x80) == nullptr);
     CHECK(SE::GetStatList(pUnit, UNIT_STATE_POISON, 0) == nullptr);
     CHECK(SE::GetStateBitFlag(pUnit, UNIT_STATE_POISON) == UNIT_STATE_NONE);
     CHECK(SE::GetStateFlags(pUnit) == nullptr);

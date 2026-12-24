@@ -15,7 +15,7 @@
       "namespace": "D2Game::SKILLS::SkillNec",
       "calledFunctions": [
         "ApplyBloodCost",
-        "GetMaxLifeFromUnit",
+        "StatsGetCurrentMaxHP",
         "memset",
         "DamageApplyDamageToUnit",
         "GetHitCalculation"
@@ -61,7 +61,7 @@
         "SrvStFuncIsConsumableCorpseOutsideTown",
         "GetTargetEx",
         "UnitGetRoom",
-        "DrlgRoomIsRoomInTown",
+        "DungeonTestRoomTown",
         "D2CheckIfCorpseIsConsumable"
       ],
       "usedTypes": [
@@ -106,7 +106,7 @@
         "SrvStFuncApplyHitAndDamage",
         "GetTargetEx",
         "UnitGetRoom",
-        "DrlgRoomIsRoomInTown",
+        "DungeonTestRoomTown",
         "memset",
         "CalcToHit",
         "DamageCalcHitCheck",
@@ -158,7 +158,7 @@
         "SrvStFuncIsSelectableCorpseOutsideTown",
         "GetTargetEx",
         "UnitGetRoom",
-        "DrlgRoomIsRoomInTown",
+        "DungeonTestRoomTown",
         "IsSelectableCorpse2"
       ],
       "usedTypes": [
@@ -204,7 +204,7 @@
         "CanSwitchAi",
         "CheckForModeZeroDeath",
         "UnitGetRoom",
-        "DrlgRoomIsRoomInTown",
+        "DungeonTestRoomTown",
         "CheckIfCanAttackTarget"
       ],
       "usedTypes": [
@@ -282,7 +282,7 @@
         "SrvStFuncIsTargetOutsideTown",
         "GetTargetEx",
         "UnitGetRoom",
-        "DrlgRoomIsRoomInTown"
+        "DungeonTestRoomTown"
       ],
       "usedTypes": [
         "ROOM",
@@ -325,7 +325,7 @@
         "SrvStFuncIsGroundItemForIronGolem",
         "GetTargetEx",
         "GetBitFieldAnd0x02",
-        "CheckItemFlag",
+        "ITEMSDataTestFlagsDebug",
         "SeverItemGetOwner"
       ],
       "usedTypes": [
@@ -720,7 +720,7 @@
         "D2GetSkillCalc",
         "sApplyCurseDifficultyDivisor",
         "memset",
-        "ItemStatCostGetLine",
+        "DataTablesGetStatsDesc",
         "ApplyEffectToUnitsInRange"
       ],
       "usedTypes": [
@@ -1059,7 +1059,7 @@
         "D2GetSkillCalc",
         "sApplyCurseDifficultyDivisor",
         "memset",
-        "ItemStatCostGetLine",
+        "DataTablesGetStatsDesc",
         "ApplyEffectToUnitsInRange"
       ],
       "usedTypes": [
@@ -1309,7 +1309,7 @@
         "AttachStatListToUnit",
         "D2AddStatToStatsListEx",
         "SetState",
-        "GetMaxLifeFromUnit",
+        "StatsGetCurrentMaxHP",
         "_alldiv",
         "SetUnitStat",
         "SetSkill",
@@ -1425,8 +1425,8 @@
         "D2CheckIfCorpseIsConsumable",
         "ApplyBloodCost",
         "GetSummonMonsterClassId",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "UnitGetRoom",
         "AllocDrlgDelete",
         "FreeServerUnit",
@@ -1570,8 +1570,8 @@
         "memset",
         "StatsGetCurrentStat",
         "CalcLevelScaledStats",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "D2GetSkillCalc",
         "D2ApplyPercent",
         "RandomRandomNumberSelector",
@@ -1752,8 +1752,8 @@
         "SrvDoFuncIronGolem",
         "SrvStFuncIsGroundItemForIronGolem",
         "GetSummonMonsterClassId",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "D2GetSkillCalc",
         "GetTargetEx",
         "CreateSummon",
@@ -1818,7 +1818,7 @@
         "GetUnitCollisionPattern",
         "UnitGetRoom",
         "RemoveCollisionType",
-        "GetUnitSizeX",
+        "UnitCalculateSizeX",
         "GetFreeCoordinatesWithNeighboorRooms",
         "RescheduleThink",
         "MonmodeInitModeChange",
@@ -1979,7 +1979,7 @@
         "GetTargetOrCursorPos",
         "UnitGetRoom",
         "DungeonFindRoomGame",
-        "DrlgRoomIsRoomInTown",
+        "DungeonTestRoomTown",
         "GetSummonMonsterClassId",
         "D2GetSkillCalc",
         "CreateSummon",
@@ -1987,8 +1987,8 @@
         "InitUmods",
         "ApplySummonBuffs",
         "AddNodeToTable",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "memset",
         "CreatingMissile",
         "SetTargetX",
@@ -2042,7 +2042,7 @@
         "GetSummonMonsterClassId",
         "UnitGetRoom",
         "DungeonFindRoomGame",
-        "DrlgRoomIsRoomInTown",
+        "DungeonTestRoomTown",
         "D2GetSkillCalc",
         "CreateSummon",
         "ApplySummonBuffs",
@@ -2197,7 +2197,7 @@
       "calledFunctions": [
         "sAddHitpoints",
         "StatsGetCurrentStat",
-        "GetMaxLifeFromUnit",
+        "StatsGetCurrentMaxHP",
         "SetUnitStat"
       ],
       "usedTypes": [
@@ -2314,7 +2314,7 @@
         "D2GetSkillCalc",
         "D2ApplyPercent",
         "StatsGetCurrentStat",
-        "GetMaxLifeFromUnit",
+        "StatsGetCurrentMaxHP",
         "SetUnitStat",
         "SetOverlay"
       ],
@@ -2625,7 +2625,7 @@
       "calledFunctions": [
         "BloodGolemLifeLeech",
         "GetUnitPetByTypeId",
-        "GetMaxLifeFromUnit",
+        "StatsGetCurrentMaxHP",
         "SetUnitStat",
         "MonStatsGetLine",
         "GetTxtSkillParam5",

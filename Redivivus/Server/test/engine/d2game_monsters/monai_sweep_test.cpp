@@ -152,7 +152,7 @@ TEST_CASE("monai: no monster beside a player in town hurts it") {
     UNITS_TEST_REQUIRE_WORLD();
     Arena tArena(1, "MonAiTown", true);
     REQUIRE(tArena.Ok());
-    REQUIRE(D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(D2Common::Units::UnitGetRoom(tArena.Player())));
+    REQUIRE(D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(D2Common::Units::UnitGetRoom(tArena.Player())));
     // The AI's target check refuses a target standing in a town room (sCanTargetUnit, AiUtil), and
     // the town NPCs run their town AIs (ThinkNpc, ThinkTowner, ThinkTownRogue ...).
     const SweepResult t = Sweep(tArena, 3, 100, 120, 0x7800);

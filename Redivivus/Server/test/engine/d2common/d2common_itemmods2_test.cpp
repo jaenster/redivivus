@@ -93,7 +93,7 @@ UNIT * NewItem(uint32_t nCode, uint32_t nGuid, int nVersion = kExpansion, uint32
 }
 
 int32_t Mod(UNIT * pUnit, eD2UnitStat eStat, uint32_t nLayer = 0) {
-    D2StatListExStrc * pList = SE::GetStatListByStateOrFlagsIfNotExists(pUnit, UNIT_STATE_NONE, kModFlags);
+    D2StatListExStrc * pList = SE::StatsGetListWithStateOrFlag(pUnit, UNIT_STATE_NONE, kModFlags);
     return pList ? SE::GetBaseStatValue(pList, eStat, nLayer) : 0;
 }
 
@@ -436,7 +436,7 @@ TEST_CASE("d2common: classic sockets and indestructible write the item itself") 
     ENGINE_TEST_REQUIRE_DATA();
     UNIT * sword = NewItem(kTwoHander, 7122, kClassic);
     CHECK(Classic(IM::ApplySocketCount, sword, Prop(133, 2, 0, 0), STATS_ITEM_NUMSOCKETS) == 1);
-    CHECK(CItems::CheckItemFlag(sword, ITEM_FLAG_SOCKETED, 0, (char *)"") != 0);
+    CHECK(CItems::ITEMSDataTestFlagsDebug(sword, ITEM_FLAG_SOCKETED, 0, (char *)"") != 0);
     CHECK(Root(sword, STATS_ITEM_NUMSOCKETS) == 2);
     Classic(IM::ApplySocketCount, sword, Prop(133, 6, 0, 0), STATS_ITEM_NUMSOCKETS);
     CHECK(Root(sword, STATS_ITEM_NUMSOCKETS) == 3);  // gemsockets 3

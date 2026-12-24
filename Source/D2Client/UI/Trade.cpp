@@ -70,7 +70,7 @@ void __stdcall DrawTradePrompt() {
       bIsDialogActive = UNIT::Player::IsPlayerDead();
       if (bIsDialogActive) {
         cancel_trade:
-        bIsTown = GetUIFlag(UI_MPTRADE);
+        bIsTown = UIVisible(UI_MPTRADE);
         if (!bIsTown) {
           return;
         }
@@ -126,7 +126,7 @@ void __fastcall CloseTradeWindow(int32_t bToggleInventory) {
       return;
     }
 
-    BOOL bHasUIFlag = GetUIFlag(UI_MPTRADE);
+    BOOL bHasUIFlag = UIVisible(UI_MPTRADE);
     if (bHasUIFlag) {
       uint32_t bIsPlayerDead;
       SetUIFlag(UI_MPTRADE, UI_RESET, 0);
@@ -137,7 +137,7 @@ void __fastcall CloseTradeWindow(int32_t bToggleInventory) {
         SetUIFlag(UI_INVENTORY, UI_TOGGLE, 0);
       }
 
-      bHasUIFlag = GetUIFlag(UI_CHATBOX);
+      bHasUIFlag = UIVisible(UI_CHATBOX);
       if (bHasUIFlag) {
         SetUIFlag(UI_CHATBOX, UI_RESET, 0);
       }
@@ -271,7 +271,7 @@ void __fastcall SCmdTradeRequest(uint8_t * pBytes) {
 
       case 0:
         if (g_nTradeWindowState == TRADE_IDLE) {
-          if (!ui::GetUIFlag(UI_MPTRADE)) {
+          if (!ui::UIVisible(UI_MPTRADE)) {
             if (!ui::SetUIFlag(UI_MPTRADE, UI_SET, 0)) {
               CloseTrade();
               return;
@@ -310,12 +310,12 @@ void __fastcall SCmdTradeRequest(uint8_t * pBytes) {
             return;
           }
 
-          if (Dialog::GetDialogCounter() || !DrawAgreeToTrade() || ui::GetUIFlag(UI_CHATBOX)) {
+          if (Dialog::GetDialogCounter() || !DrawAgreeToTrade() || ui::UIVisible(UI_CHATBOX)) {
             GAME::Msg::D2GSSendShortShortShort(0x4f, 2, 0, 0);
             return;
           }
 
-          if (!ui::GetUIFlag(UI_MPTRADE)) {
+          if (!ui::UIVisible(UI_MPTRADE)) {
             if (!ui::SetUIFlag(UI_MPTRADE, UI_SET, 0)) {
               CloseTrade();
               return;

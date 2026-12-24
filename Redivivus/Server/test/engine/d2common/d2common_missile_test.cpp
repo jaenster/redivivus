@@ -370,10 +370,10 @@ TEST_CASE("d2common: a missile's size and hit class come from missiles.txt") {
     // missiles.txt: arrow Size 1, HitClass 10; poisonsparks (39) Size 2, HitClass 6.
     CHECK(Mi::GetHitClass(pArrow) == 10);
     CHECK(Mi::GetHitClass(pSparks) == 6);
-    CHECK(D2Common::Units::GetUnitSizeX(pArrow) == 1);
-    CHECK(D2Common::Units::GetUnitSizeY(pArrow) == 1);
-    CHECK(D2Common::Units::GetUnitSizeX(pSparks) == 2);
-    CHECK(D2Common::Units::GetUnitSizeY(pSparks) == 2);
+    CHECK(D2Common::Units::UnitCalculateSizeX(pArrow) == 1);
+    CHECK(D2Common::Units::UnitCalculateSizeY(pArrow) == 1);
+    CHECK(D2Common::Units::UnitCalculateSizeX(pSparks) == 2);
+    CHECK(D2Common::Units::UnitCalculateSizeY(pSparks) == 2);
 }
 
 TEST_CASE("d2common: missile damage is missiles.txt's base plus level breakpoints, shifted") {

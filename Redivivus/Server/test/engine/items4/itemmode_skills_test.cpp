@@ -28,7 +28,7 @@ void Strip(UNIT * pUnit, EINVBODYLOC eLoc) {
 }
 
 int SkillIdOf(D2SkillStrc * pSkill) {
-    return pSkill ? (int)D2Common::Skills::GetSkillId(pSkill, __FILE__, __LINE__) : -1;
+    return pSkill ? (int)D2Common::Skills::SkillsGetType(pSkill, __FILE__, __LINE__) : -1;
 }
 
 }  // namespace

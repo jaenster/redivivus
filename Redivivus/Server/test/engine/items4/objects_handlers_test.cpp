@@ -54,8 +54,8 @@ TEST_CASE("items4: the health refill helper raises life and maximum life to the 
     UNIT * pUnit = tPlayer.pUnit;
     const int32_t nMax = Base(pUnit, STATS_MAXHP);
     const int32_t nHp = Base(pUnit, STATS_HITPOINTS);
-    const int32_t nMaxLife = StatsEx::GetMaxLifeFromUnit(pUnit);
-    // 0x005851e0: v = GetMaxLifeFromUnit + (amount << 8); SetUnitStat(hitpoints 6, v), (maxhp 7, v).
+    const int32_t nMaxLife = StatsEx::StatsGetCurrentMaxHP(pUnit);
+    // 0x005851e0: v = StatsGetCurrentMaxHP + (amount << 8); SetUnitStat(hitpoints 6, v), (maxhp 7, v).
     CHECK(OMode::ObjmodeShrineHealthRefill(tPlayer.pGame, pUnit, 10) == 1u);
     CHECK(Base(pUnit, STATS_MAXHP) == nMaxLife + 10 * 256);
     CHECK(Base(pUnit, STATS_HITPOINTS) == nMaxLife + 10 * 256);
@@ -81,8 +81,8 @@ TEST_CASE("items4: HandleUnitRevival heals to maximum life and reports it only w
     TestPlayer tPlayer(4, "I4Revive");
     REQUIRE(tPlayer.Ok());
     UNIT * pUnit = tPlayer.pUnit;
-    const int32_t nMax = StatsEx::GetMaxLifeFromUnit(pUnit);
-    // 0x005856a0: hitpoints < GetMaxLifeFromUnit sets them to it and the flag.
+    const int32_t nMax = StatsEx::StatsGetCurrentMaxHP(pUnit);
+    // 0x005856a0: hitpoints < StatsGetCurrentMaxHP sets them to it and the flag.
     StatsEx::SetUnitStat(pUnit, STATS_HITPOINTS, nMax / 2, 0);
     bool bRevived = false;
     OMode::HandleUnitRevival(tPlayer.pGame, nullptr, pUnit, &bRevived);

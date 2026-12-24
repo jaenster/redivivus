@@ -211,7 +211,7 @@ TEST_CASE("loop4 server: the packet flush sends the vital stats and keeps the li
     REQUIRE(tPlayer.Ok());
     ::SGAMEDATA * pGame = tPlayer.pGame;
     REQUIRE(tPlayer.pClient->ConnectionState == 4);
-    const int32_t nMax = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(tPlayer.pUnit);
+    const int32_t nMax = D2Common::Stats::StatsEx::StatsGetCurrentMaxHP(tPlayer.pUnit);
     const int32_t nHp = D2Common::Stats::StatsEx::GetUnitStat(tPlayer.pUnit, STATS_HITPOINTS, 0);
     REQUIRE(nMax > 0x200);
     // Half its life: the last life the client was told differs, so the update goes out.
@@ -231,8 +231,8 @@ TEST_CASE("loop4 server: the packet flush sends the vital stats and keeps the li
     const std::vector<uint8_t> a95 = D2GamePlayersTest::FindFramedPacket(aStream, 0x95, 13);
     REQUIRE(a95.size() == 13);
     CHECK(Bits(a95, 8, 15) == (uint32_t)(((nMax / 2) & ~0xff) >> 8));
-    CHECK(Bits(a95, 53, 16) == (uint32_t)D2Common::Units::GetXPosFromDynamicPathUnit(tPlayer.pUnit));
-    CHECK(Bits(a95, 69, 16) == (uint32_t)D2Common::Units::GetYPosFromDynamicPathUnit(tPlayer.pUnit));
+    CHECK(Bits(a95, 53, 16) == (uint32_t)D2Common::Units::UnitGetGameX(tPlayer.pUnit));
+    CHECK(Bits(a95, 69, 16) == (uint32_t)D2Common::Units::UnitGetGameY(tPlayer.pUnit));
     // Nothing queued: the flush returns at once and counts nothing.
     Server::FlushAllClientPackets(pGame, 0);
     tPlayer.Drain();

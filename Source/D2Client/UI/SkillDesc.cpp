@@ -1506,7 +1506,7 @@ static BOOL __stdcall sCalcAttackRateWithState(int * pnAttackRate, int32_t * pnC
 
 // 1.14d mac: 000e7655
 static ::UNIT * sGetPrimaryWeapon(::UNIT * pUnit) {
-    BOOL bCanDualWield = D2Common::Units::CanDualWield(pUnit);
+    BOOL bCanDualWield = D2Common::Units::UnitCanCarryTwoWeapons(pUnit);
     if (!bCanDualWield) {
       return nullptr;
     }
@@ -1558,7 +1558,7 @@ static ::UNIT * sGetPrimaryWeapon(::UNIT * pUnit) {
 
 // 1.14d mac: 000e7758
 static ::UNIT * sGetSecondaryWeapon(::UNIT * pUnit) {
-    if (!D2Common::Units::CanDualWield(pUnit)) {
+    if (!D2Common::Units::UnitCanCarryTwoWeapons(pUnit)) {
       return nullptr;
     }
 
@@ -1606,7 +1606,7 @@ static BOOL __stdcall sCalcDualWieldDamage(::UNIT * pUnit2, int32_t * pnSecondar
     if (!pInventory) {
       return FALSE;
     }
-    if (!D2Common::Units::CanDualWield(pUnit2)) {
+    if (!D2Common::Units::UnitCanCarryTwoWeapons(pUnit2)) {
       return FALSE;
     }
 
@@ -1660,7 +1660,7 @@ static void __stdcall sCalcDualWieldDmg(D2SkillStrc * pSkill, int32_t * pnValue,
 
 // 1.14d mac: 000e545f
 void __fastcall CalcDualWieldWithAR(::UNIT * pUnit, D2SkillStrc * pSkill, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t * pnMinDamage, int32_t * pnMinColor, int32_t * pnMaxDamage, int32_t * pnMaxColor) {
-    BOOL bCanDualWield = D2Common::Units::CanDualWield(pUnit);
+    BOOL bCanDualWield = D2Common::Units::UnitCanCarryTwoWeapons(pUnit);
     if (bCanDualWield) {
       sCalcDualWieldDamage(pUnit, pnMinDamage, pnMinColor, nullptr, pnMaxDamage, pnMaxColor, nullptr, pSkill, CalcAttackRateForWeapon, 0, nSkillLevel);
       return;
@@ -1931,9 +1931,9 @@ void __fastcall DrawSkillDmgWithElem(::UNIT * pUnit, D2SkillStrc * pSkill, D2Ski
     int nMaxDamage = 0;
     int32_t nElemType = 0;
     int32_t nDamageShifted = nSkillLevel;
-    uint32_t uDamCalc1 = D2Common::Skills::EvalDescCalcBytecode(pUnit, pSkillDescTxt->ddamCalc1, D2Common::Skills::GetSkillId(pSkill, ".\\UI\\SkillDesc.cpp", 0x98c), nDamageShifted);
+    uint32_t uDamCalc1 = D2Common::Skills::EvalDescCalcBytecode(pUnit, pSkillDescTxt->ddamCalc1, D2Common::Skills::SkillsGetType(pSkill, ".\\UI\\SkillDesc.cpp", 0x98c), nDamageShifted);
     nDamageShifted = nSkillLevel;
-    uint32_t uDamCalc2 = D2Common::Skills::EvalDescCalcBytecode(pUnit, pSkillDescTxt->ddamCalc2, D2Common::Skills::GetSkillId(pSkill, ".\\UI\\SkillDesc.cpp", 0x98d), nDamageShifted);
+    uint32_t uDamCalc2 = D2Common::Skills::EvalDescCalcBytecode(pUnit, pSkillDescTxt->ddamCalc2, D2Common::Skills::SkillsGetType(pSkill, ".\\UI\\SkillDesc.cpp", 0x98d), nDamageShifted);
     sCalcWeaponDamageRange(&nMinDamage, &nMaxDamage, &nElemType, uDamCalc2, pSkill, 0x80, nullptr, 0, pUnit, uDamCalc1);
     CalcElemDamageRange(pUnit, &nMinDamage, &nMaxDamage, (uint32_t*)&nElemType, pSkill);
     uint8_t byDmgShiftFactor = pSkillsTxt->SrcDam;
@@ -1967,13 +1967,13 @@ void __fastcall DrawSkillDmgType1(::UNIT * pUnit, D2SkillStrc * pSkill, D2Skills
       return;
     }
 
-    BOOL bCanDualWield = D2Common::Units::CanDualWield(pUnit);
+    BOOL bCanDualWield = D2Common::Units::UnitCanCarryTwoWeapons(pUnit);
     if (bCanDualWield) {
       uint32_t uDamCalc1;
       nSkillLevelTmp = nSkillLevel;
-      uDamCalc1 = D2Common::Skills::EvalDescCalcBytecode(pUnit, pSkillDescTxt->ddamCalc1, D2Common::Skills::GetSkillId(pSkill, ".\\UI\\SkillDesc.cpp", 0x9b8), nSkillLevelTmp);
+      uDamCalc1 = D2Common::Skills::EvalDescCalcBytecode(pUnit, pSkillDescTxt->ddamCalc1, D2Common::Skills::SkillsGetType(pSkill, ".\\UI\\SkillDesc.cpp", 0x9b8), nSkillLevelTmp);
       nSkillLevelTmp = nSkillLevel;
-      pDamCalc2 = D2Common::Skills::EvalDescCalcBytecode(pUnit, pSkillDescTxt->ddamCalc2, D2Common::Skills::GetSkillId(pSkill, ".\\UI\\SkillDesc.cpp", 0x9b9), nSkillLevelTmp);
+      pDamCalc2 = D2Common::Skills::EvalDescCalcBytecode(pUnit, pSkillDescTxt->ddamCalc2, D2Common::Skills::SkillsGetType(pSkill, ".\\UI\\SkillDesc.cpp", 0x9b9), nSkillLevelTmp);
       sDrawSkillDmgPhysical(pUnit, pSkill, pSkillsTxt, nSkillLevel, (pfnSkillDescWeaponDmgCalc)DrawDamageWithRange, uDamCalc1, pDamCalc2, nXLeft, nY, nXRight, 1);
       return;
     }
@@ -1995,13 +1995,13 @@ void __fastcall DrawSkillDmgType2(::UNIT * pUnit, D2SkillStrc * pSkill, D2Skills
       return;
     }
 
-    BOOL bCanDualWield = D2Common::Units::CanDualWield(pUnit);
+    BOOL bCanDualWield = D2Common::Units::UnitCanCarryTwoWeapons(pUnit);
     if (bCanDualWield) {
       uint32_t uDamCalc1;
       nSkillLevelTmp = nSkillLevel;
-      uDamCalc1 = D2Common::Skills::EvalDescCalcBytecode(pUnit, pSkillDescTxt->ddamCalc1, D2Common::Skills::GetSkillId(pSkill, ".\\UI\\SkillDesc.cpp", 0x9dd), nSkillLevelTmp);
+      uDamCalc1 = D2Common::Skills::EvalDescCalcBytecode(pUnit, pSkillDescTxt->ddamCalc1, D2Common::Skills::SkillsGetType(pSkill, ".\\UI\\SkillDesc.cpp", 0x9dd), nSkillLevelTmp);
       nSkillLevelTmp = nSkillLevel;
-      pDamCalc2 = D2Common::Skills::EvalDescCalcBytecode(pUnit, pSkillDescTxt->ddamCalc2, D2Common::Skills::GetSkillId(pSkill, ".\\UI\\SkillDesc.cpp", 0x9de), nSkillLevelTmp);
+      pDamCalc2 = D2Common::Skills::EvalDescCalcBytecode(pUnit, pSkillDescTxt->ddamCalc2, D2Common::Skills::SkillsGetType(pSkill, ".\\UI\\SkillDesc.cpp", 0x9de), nSkillLevelTmp);
       sDrawSkillDmgPhysical(pUnit, pSkill, pSkillsTxt, nSkillLevel, (pfnSkillDescWeaponDmgCalc)DrawDamageWithRange, uDamCalc1, pDamCalc2, nXLeft, nY, nXRight, 0);
       return;
     }
@@ -2024,12 +2024,12 @@ void __fastcall DrawSkillDmgType3(::UNIT * pUnit, D2SkillStrc * pSkill, D2Skills
       return;
     }
 
-    BOOL bCanDualWield = D2Common::Units::CanDualWield(pUnit);
+    BOOL bCanDualWield = D2Common::Units::UnitCanCarryTwoWeapons(pUnit);
     if (bCanDualWield) {
       nSkillLevelTmp = nSkillLevel;
-      nMinDamage = D2Common::Skills::EvalDescCalcBytecode(pUnit, pSkillDescTxt->ddamCalc1, D2Common::Skills::GetSkillId(pSkill, ".\\UI\\SkillDesc.cpp", 0xa02), nSkillLevelTmp);
+      nMinDamage = D2Common::Skills::EvalDescCalcBytecode(pUnit, pSkillDescTxt->ddamCalc1, D2Common::Skills::SkillsGetType(pSkill, ".\\UI\\SkillDesc.cpp", 0xa02), nSkillLevelTmp);
       nSkillLevelTmp = nSkillLevel;
-      pDamCalc2 = D2Common::Skills::EvalDescCalcBytecode(pUnit, pSkillDescTxt->ddamCalc2, D2Common::Skills::GetSkillId(pSkill, ".\\UI\\SkillDesc.cpp", 0xa03), nSkillLevelTmp);
+      pDamCalc2 = D2Common::Skills::EvalDescCalcBytecode(pUnit, pSkillDescTxt->ddamCalc2, D2Common::Skills::SkillsGetType(pSkill, ".\\UI\\SkillDesc.cpp", 0xa03), nSkillLevelTmp);
       sDrawSkillDmgPhysical(pUnit, pSkill, pSkillsTxt, nSkillLevel, (pfnSkillDescWeaponDmgCalc)DrawDamageWithRange, nMinDamage, pDamCalc2, nXLeft, nY, nXRight, 1);
       return;
     }
@@ -2038,9 +2038,9 @@ void __fastcall DrawSkillDmgType3(::UNIT * pUnit, D2SkillStrc * pSkill, D2Skills
     int nMaxDamage = 0;
     int32_t nSkillsTxt = 0x0;
     nSkillLevelTmp = nSkillLevel;
-    pDamCalc2 = D2Common::Skills::EvalDescCalcBytecode(pUnit, pSkillDescTxt->ddamCalc1, D2Common::Skills::GetSkillId(pSkill, ".\\UI\\SkillDesc.cpp", 0xa0c), nSkillLevelTmp);
+    pDamCalc2 = D2Common::Skills::EvalDescCalcBytecode(pUnit, pSkillDescTxt->ddamCalc1, D2Common::Skills::SkillsGetType(pSkill, ".\\UI\\SkillDesc.cpp", 0xa0c), nSkillLevelTmp);
     nSkillLevelTmp = nSkillLevel;
-    uint32_t uDamCalc2 = D2Common::Skills::EvalDescCalcBytecode(pUnit, pSkillDescTxt->ddamCalc2, D2Common::Skills::GetSkillId(pSkill, ".\\UI\\SkillDesc.cpp", 0xa0d), nSkillLevelTmp);
+    uint32_t uDamCalc2 = D2Common::Skills::EvalDescCalcBytecode(pUnit, pSkillDescTxt->ddamCalc2, D2Common::Skills::SkillsGetType(pSkill, ".\\UI\\SkillDesc.cpp", 0xa0d), nSkillLevelTmp);
     DrawDamageWithRange(pUnit, (int*)&nMinDamageLocal, &nMaxDamage, &nSkillsTxt, pDamCalc2, uDamCalc2, pSkill, 0, nullptr);
     sDrawDamageNumbers(nMinDamageLocal, nMaxDamage, nSkillsTxt, nXLeft, nY, nXRight);
 }
@@ -2414,12 +2414,12 @@ void __fastcall DrawSkillDmgPoisonRange(::UNIT * pUnit, D2SkillStrc * pSkill, D2
     int32_t nMaxDmgShifted = D2Common::Skills::MaxDamage(pUnit, (int)pSkillsTxt->skill, nSkillLevel, 1);
     uint32_t nElemType = sElemTypeToColorIndex((eD2ElementalDamageTypeDWORD)pSkillsTxt->EType);
     int32_t nSkillLevelTmp = nSkillLevel;
-    uint32_t uDuration = D2Common::Skills::EvalDescCalcBytecode(pUnit, pSkillDescTxt->ddamCalc1, D2Common::Skills::GetSkillId(pSkill, ".\\UI\\SkillDesc.cpp", 0xc2a), nSkillLevelTmp);
+    uint32_t uDuration = D2Common::Skills::EvalDescCalcBytecode(pUnit, pSkillDescTxt->ddamCalc1, D2Common::Skills::SkillsGetType(pSkill, ".\\UI\\SkillDesc.cpp", 0xc2a), nSkillLevelTmp);
     if (!uDuration) {
       uDuration = 1;
     }
 
-    uint32_t uDurationMax = D2Common::Skills::EvalDescCalcBytecode(pUnit, pSkillDescTxt->ddamCalc2, D2Common::Skills::GetSkillId(pSkill, ".\\UI\\SkillDesc.cpp", 0xc2f), nSkillLevel);
+    uint32_t uDurationMax = D2Common::Skills::EvalDescCalcBytecode(pUnit, pSkillDescTxt->ddamCalc2, D2Common::Skills::SkillsGetType(pSkill, ".\\UI\\SkillDesc.cpp", 0xc2f), nSkillLevel);
     if (!uDurationMax) {
       uDurationMax = 1;
     }
@@ -2464,7 +2464,7 @@ void __fastcall DrawSkillDmgThrow(::UNIT * pUnit, D2SkillStrc * pSkill, D2Skills
     int nMinDamage = pShieldTxt->nMinDam;
     D2SkillStrc* pHolyShield = D2Common::Skills::GetSkillByIdAndOwner(pUnit, SKILL_HOLYSHIELD, -1);
     if (pHolyShield && D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_HOLYSHIELD)) {
-      int nHolyShieldLevel = D2Common::Skills::GetSkillLevel(pUnit, pHolyShield, 1);
+      int nHolyShieldLevel = D2Common::Skills::SkillsGetLevel(pUnit, pHolyShield, 1);
       nMinDamage += D2Common::Skills::CalcMinDamage(pUnit, SKILL_HOLYSHIELD, nHolyShieldLevel, 1) >> 8;
       nMaxDamage += D2Common::Skills::CalcMaxDamage(pUnit, SKILL_HOLYSHIELD, nHolyShieldLevel, 1) >> 8;
     }
@@ -2612,7 +2612,7 @@ void __fastcall DrawSkillDmgTrap(::UNIT * pUnit, D2SkillStrc * pSkill, D2SkillsT
     int nSkillsTxt = 0x0;
     int32_t nElemType = 0;
     sCalcWeaponDamageRange(&nMinDmgAccum, &nSkillsTxt, &nElemType, 0, pSkill, 0, nullptr, 0, pUnit, 0);
-    eD2Skills eSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\UI\\SkillDesc.cpp", 0xd40);
+    eD2Skills eSkillId = D2Common::Skills::SkillsGetType(pSkill, ".\\UI\\SkillDesc.cpp", 0xd40);
     D2SkillsTxt* pSkillsTxt2 = (int)eSkillId >= 0 && (int)eSkillId < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId : nullptr;
     if (!pSkillsTxt2) {
       nTrapDmgBonus = 0;
@@ -3355,7 +3355,7 @@ int __stdcall HasAnyClassSkill(::UNIT * pUnit) {
       D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLineInline((eD2Skills)nSkillId);
       if (pSkillTxt && pSkillTxt->charclass == (char)D2Common::Units::GetClassId(pUnit)) {
         D2SkillStrc* pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, (eD2Skills)nSkillId, -1);
-        if (pSkill && D2Common::Skills::GetSkillLevel(pUnit, pSkill, 0)) {
+        if (pSkill && D2Common::Skills::SkillsGetLevel(pUnit, pSkill, 0)) {
           gnCachedClassSkillResult = 1;
           return 1;
         }
@@ -3368,7 +3368,7 @@ int __stdcall HasAnyClassSkill(::UNIT * pUnit) {
 // The unit has the skill only through bonuses: a level with them and none of its own.
 static BOOL IsSkillGrantedOnly(::UNIT * pUnit, eD2Skills eSkill) {
     D2SkillStrc* pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, eSkill, -1);
-    if (pSkill && D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1) && !D2Common::Skills::GetSkillLevel(pUnit, pSkill, 0)) {
+    if (pSkill && D2Common::Skills::SkillsGetLevel(pUnit, pSkill, 1) && !D2Common::Skills::SkillsGetLevel(pUnit, pSkill, 0)) {
       return TRUE;
     }
 
@@ -3390,8 +3390,8 @@ void __fastcall DrawSkillInfo(::UNIT * pPlayerUnit, D2SkillStrc * pActiveSkill, 
     if (!pSkillsTxt) {
       return;
     }
-    const int nSkillLevel = D2Common::Skills::GetSkillLevel(pPlayerUnit, pActiveSkill, 1);
-    const eD2Skills eSkillId = D2Common::Skills::GetSkillId(pActiveSkill, ".\\UI\\SkillDesc.cpp", 0x1588);
+    const int nSkillLevel = D2Common::Skills::SkillsGetLevel(pPlayerUnit, pActiveSkill, 1);
+    const eD2Skills eSkillId = D2Common::Skills::SkillsGetType(pActiveSkill, ".\\UI\\SkillDesc.cpp", 0x1588);
     D2SkillDescTxt* pSkillDescTxt = D2Common::Skills::GetSkillDescription(eSkillId);
     if (!pSkillDescTxt) {
       return;
@@ -3539,7 +3539,7 @@ BOOL __fastcall GetSkillBonusText(::UNIT * pUnit, int32_t bLeftSkill) {
     __frame0.nMaxDmgOut = 0;
     if (pSkillDescTxt->descatt < 0x48 && gpSkillDescAttackFuncTable[pSkillDescTxt->descatt]) {
       int nSkillLevel;
-      nSkillLevel = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1);
+      nSkillLevel = D2Common::Skills::SkillsGetLevel(pUnit, pSkill, 1);
       (*gpSkillDescAttackFuncTable[pSkillDescTxt->descatt])(pUnit, pSkill, __frame0.pSkillsTxt, nSkillLevel, &__frame0.nMinDmgOut, &__frame0.nMaxColorOut, &__frame0.nMaxDmgOut, &__frame0.nMinColorOut);
     }
 
@@ -4158,7 +4158,7 @@ void __fastcall BuildSkillTooltip(::UNIT * pUnit, eD2Skills eSkill, int32_t nSki
     D2SkillStrc* pBonusSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, eSkill, -1);
     BOOL bBonusOnly;
     if (pBonusSkill) {
-      if (D2Common::Skills::GetSkillLevel(pUnit, pBonusSkill, 1) && !D2Common::Skills::GetSkillLevel(pUnit, pBonusSkill, 0)) {
+      if (D2Common::Skills::SkillsGetLevel(pUnit, pBonusSkill, 1) && !D2Common::Skills::SkillsGetLevel(pUnit, pBonusSkill, 0)) {
         bBonusOnly = 1;
       } else {
         bBonusOnly = 0;
@@ -4180,7 +4180,7 @@ void __fastcall BuildSkillTooltip(::UNIT * pUnit, eD2Skills eSkill, int32_t nSki
     D2Lang::Unicode::UNISYS::strcpy(wszTooltip, D2Lang::StrTable::strtable::StrGetStringByIndex(0x109c));
     D2SkillStrc* pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, eSkill, -1);
     BOOL bAtMaxLevel;
-    if (pSkill && D2Common::Skills::GetSkillLevel(pUnit, pSkill, 0) >= D2Common::Skills::GetMaxLevelForSkill(eSkill)) {
+    if (pSkill && D2Common::Skills::SkillsGetLevel(pUnit, pSkill, 0) >= D2Common::Skills::DataTablesGetSkillMax(eSkill)) {
       bAtMaxLevel = 1;
     } else {
       bAtMaxLevel = 0;
@@ -4331,7 +4331,7 @@ void __fastcall BuildSkillTooltipNoMaxLevelCheck(::UNIT * pUnit, eD2Skills eSkil
     D2SkillStrc* pBonusSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, eSkill, -1);
     BOOL bBonusOnly;
     if (pBonusSkill) {
-      if (D2Common::Skills::GetSkillLevel(pUnit, pBonusSkill, 1) && !D2Common::Skills::GetSkillLevel(pUnit, pBonusSkill, 0)) {
+      if (D2Common::Skills::SkillsGetLevel(pUnit, pBonusSkill, 1) && !D2Common::Skills::SkillsGetLevel(pUnit, pBonusSkill, 0)) {
         bBonusOnly = 1;
       } else {
         bBonusOnly = 0;
@@ -4398,7 +4398,7 @@ void __fastcall BuildSkillTooltipNoMaxLevelCheck(::UNIT * pUnit, eD2Skills eSkil
       D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e));
     }
 
-    if (pSkill && D2Common::Skills::GetSkillLevel(pUnit, pSkill, 0) >= SKILLDESC_GetMaxSkillLevel(eSkill)) {
+    if (pSkill && D2Common::Skills::SkillsGetLevel(pUnit, pSkill, 0) >= SKILLDESC_GetMaxSkillLevel(eSkill)) {
       D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::StrGetStringByIndex(0x1111));
       D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e));
     } else {

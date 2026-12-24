@@ -347,8 +347,8 @@
       "calledFunctions": [
         "sPlaceItemInInventory",
         "SetItemDataPage",
-        "GetYPosFromDynamicPathUnit",
-        "GetXPosFromDynamicPathUnit",
+        "UnitGetGameY",
+        "UnitGetGameX",
         "ItemToInventory",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -434,7 +434,7 @@
       "namespace": "D2Game::PLAYER::Player",
       "calledFunctions": [
         "sPlaceItemInBelt",
-        "GetXPosFromDynamicPathUnit",
+        "UnitGetGameX",
         "TryPlaceInBelt",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -487,7 +487,7 @@
         "AttachStatListToUnit",
         "D2AddStatToStatsListEx",
         "IsStackable",
-        "GetMaxStack",
+        "ITEMSGetMaxStack",
         "SetUnitStat"
       ],
       "usedTypes": [
@@ -533,14 +533,14 @@
       "namespace": "D2Game::PLAYER::Player",
       "calledFunctions": [
         "CreateStarterItems",
-        "ConvertItemCodeToClassIdAndGetItemsTxtLine",
+        "DataTablesGetItemStatsByCode",
         "sCreateStartItemUnit",
         "EditItemDataItemFlag",
         "SetBodyLoc",
-        "GetTxtItemTypesBeltable",
+        "ITEMSIsBeltable",
         "sPlaceItemInInventory",
         "ITEMSIsA",
-        "GetMaxDurabilityFromUnit",
+        "StatsGetCurrentMaxDurability",
         "SetUnitStat",
         "sEquipItemToBodyLoc",
         "GetInstructionPointer",
@@ -828,7 +828,7 @@
         "ChangeAnimMode",
         "SetState",
         "RemoveUnitTimersByType",
-        "GetOwnerGUID",
+        "INVENTORYGetLinkUnitId",
         "SendCorpseAssignSender"
       ],
       "usedTypes": [
@@ -1520,7 +1520,7 @@
       "calledFunctions": [
         "GetActiveWeaponForSkill",
         "GetEquippedWeaponInfo",
-        "CanDualWield",
+        "UnitCanCarryTwoWeapons",
         "GetCurrentSkill",
         "GetSkillsTxt",
         "GetFlags",
@@ -1560,7 +1560,7 @@
         "GetEquipedWeapon",
         "SeverItemGetOwner",
         "GetPrimaryWeapon",
-        "CanDualWield",
+        "UnitCanCarryTwoWeapons",
         "GetActiveWeaponForSkill"
       ],
       "usedTypes": [

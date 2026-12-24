@@ -64,7 +64,7 @@
       "namespace": "D2Client::SKILLS::Skills",
       "calledFunctions": [
         "GetCooordinates",
-        "GetConfirmedTargetUnit",
+        "UnitGetEnemy",
         "GetXSP1",
         "GetYSP1",
         "GetXPos",
@@ -198,8 +198,8 @@
       "calledFunctions": [
         "CastAttackWithDistanceCheck",
         "GetCooordinates",
-        "GetYPosFromDynamicPathUnit",
-        "GetXPosFromDynamicPathUnit",
+        "UnitGetGameY",
+        "UnitGetGameX",
         "GetDistanceSquaredXY",
         "CastAttack"
       ],
@@ -244,7 +244,7 @@
         "GetWeaponBySkill",
         "GetTxtItemTypesShoots",
         "GetCurrentSkill",
-        "GetSkillId",
+        "SkillsGetType",
         "UnitGetStatValueUnchecked",
         "GetItemByGridOffset",
         "IsStackable",
@@ -346,7 +346,7 @@
       "namespace": "D2Client::SKILLS::Skills",
       "calledFunctions": [
         "sPlayerChooseAttackAnimation",
-        "GetConfirmedTargetUnit",
+        "UnitGetEnemy",
         "MonStatsGetMonStats2",
         "HasWeaponDrawn",
         "GetEquippedWeaponInfo"
@@ -439,7 +439,7 @@
       "namespace": "D2Client::SKILLS::Skills",
       "calledFunctions": [
         "sCanTargetDeadMonster",
-        "GetConfirmedTargetUnit"
+        "UnitGetEnemy"
       ],
       "usedTypes": [
         "D2SkillsTxt",
@@ -508,13 +508,13 @@
         "CheckMonStatFlag0xcBit7",
         "GetMissleById",
         "UnitGetRoom",
-        "DrlgRoomIsRoomInTown",
+        "DungeonTestRoomTown",
         "GetTargetTypeForSkill",
         "MonStatsGetLine",
         "IsInMeleeRange",
         "StatsGetState",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "TestCollision"
       ],
       "usedTypes": [
@@ -595,16 +595,16 @@
       "calledFunctions": [
         "ForEachUnitInRadius",
         "UnitGetRoom",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "DrlgRoomGetAdjacentRoomsList",
-        "DrlgRoomIsRoomInTown",
+        "DungeonTestRoomTown",
         "sRoomIsPointInRadius",
         "GetYPos",
         "GetXPos",
         "GetDistanceSquaredXY",
         "CheckTarget",
-        "MonStatsGetFlagsByBitOffset"
+        "MonsterClassTestFlag"
       ],
       "usedTypes": [
         "ROOM",
@@ -893,7 +893,7 @@
       "namespace": "D2Client::SKILLS::Skills",
       "calledFunctions": [
         "CltStFuncCheckTargetIsPetWithFlag",
-        "GetConfirmedTargetUnit",
+        "UnitGetEnemy",
         "GetRosterOwnerGUID",
         "GetSkillId"
       ],
@@ -964,7 +964,7 @@
       "calledFunctions": [
         "CltDoFuncBowShootArrow",
         "HasWeaponDrawn",
-        "GetConfirmedTargetUnit",
+        "UnitGetEnemy",
         "AnimOnSkillCast",
         "GetArrowModifierSkill",
         "CreateMissileAtSkillTarget"
@@ -1055,16 +1055,16 @@
         "AllocSkill",
         "GetPlayerUnitUI",
         "SetFlags",
-        "GetMaxLevelForSkill",
+        "DataTablesGetSkillMax",
         "AddSkill",
         "SetSkillLevelBonus",
         "SetCurrentSkill",
         "GetSkillData",
         "GetSkillLevel",
-        "GetConfirmedTargetUnit",
+        "UnitGetEnemy",
         "SkillIsTargetAlliedUnit",
         "UnitGetRoom",
-        "DrlgRoomIsRoomInTown",
+        "DungeonTestRoomTown",
         "HandleMessage",
         "PlayPlayerSound",
         "GetSkillMode",
@@ -1166,18 +1166,18 @@
       "calledFunctions": [
         "ExecuteClientDoFunc",
         "GetCooordinates",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "CreateMissile",
         "CreateFromUnitWithOffset",
         "SwapLightMap",
         "FreeLightMap",
         "SoundPlaySound",
-        "GetConfirmedTargetUnit",
+        "UnitGetEnemy",
         "AddOverlayToUnit",
         "D2GetSkillCalc",
         "GetPlayerUnitUI",
-        "GetEntryIndex",
+        "GameGetFrame",
         "SetSkillDelayEndFrame"
       ],
       "usedTypes": [
@@ -1221,8 +1221,8 @@
       "calledFunctions": [
         "CltSetSkillFromCurrent",
         "GetCurrentSkill",
-        "GetSkillId",
-        "GetSkillLevel",
+        "SkillsGetType",
+        "SkillsGetLevel",
         "ExecuteClientDoFunc"
       ],
       "usedTypes": [
@@ -1252,7 +1252,7 @@
       "calledFunctions": [
         "ExecuteClientProgressFunc",
         "GetCooordinates",
-        "GetConfirmedTargetUnit",
+        "UnitGetEnemy",
         "SetSP1",
         "SetTargetUnitForDynamicUnit",
         "SoundPlaySound",
@@ -1316,7 +1316,7 @@
         "AttachStatListToUnit",
         "D2AddStatToStatsListEx",
         "GetCooordinates",
-        "GetConfirmedTargetUnit",
+        "UnitGetEnemy",
         "SetSP1",
         "SetTargetUnitForDynamicUnit",
         "CreateMissileAtSkillTarget",
@@ -1418,7 +1418,7 @@
       "namespace": "D2Client::SKILLS::Skills",
       "calledFunctions": [
         "CltStartSkillCast",
-        "CanDualWield",
+        "UnitCanCarryTwoWeapons",
         "sHandleDualWieldWeaponSwap",
         "UnitGetFromId",
         "SetTargetUnitForDynamicUnit",
@@ -1455,7 +1455,7 @@
       "namespace": "D2Client::SKILLS::Skills",
       "calledFunctions": [
         "ProcessCastFromPacket",
-        "CanDualWield",
+        "UnitCanCarryTwoWeapons",
         "sHandleDualWieldWeaponSwap",
         "SetSP1",
         "UpdateDirectionAndSpeed",
@@ -1916,7 +1916,7 @@
         "GetCurrentSkill",
         "StatsGetState",
         "GetFlags",
-        "GetSkillId",
+        "SkillsGetType",
         "StopAndClearUninterruptable",
         "StopAndClearSound",
         "HandleTeleportLanding"
@@ -1987,10 +1987,10 @@
         "CltAdjustSkillTabBonuses",
         "GetFirstSkill",
         "GetNext",
-        "GetSkillId",
-        "GetSkillLevel",
+        "SkillsGetType",
+        "SkillsGetLevel",
         "CheckSkillFlagBit1",
-        "GetOwnerGUID",
+        "SkillsGetItemId",
         "AdjustSkillLevelBonus",
         "GetSkillByIdAndOwner",
         "RemoveSkillCallback",

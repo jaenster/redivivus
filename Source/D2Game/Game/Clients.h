@@ -47,7 +47,7 @@ namespace D2Game::GAME::Clients {
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
 void __stdcall QServerClearAll();
 void __stdcall DeleteCriticalSections();
-struct SCLIENT * __fastcall GetClientByToken(uint32_t nToken);
+struct SCLIENT * __fastcall ClientOpenFromId(uint32_t nToken);
 void __fastcall LeaveCriticalSectionClientById(uint32_t nClientId);
 struct SCLIENT * __fastcall GetClientFromGmeByClientId(::SGAMEDATA * pGame, int32_t nClientNo);
 // @blizzard ClientGetControlUnit

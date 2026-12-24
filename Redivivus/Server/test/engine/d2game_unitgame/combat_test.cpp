@@ -513,8 +513,8 @@ TEST_CASE("unitgame: a solo kill gives the victim's experience at an equal level
     REQUIRE(tP.Ok());
     UnitScope tScope;
     ROOM * pRoom = D2Common::Units::UnitGetRoom(tP.pUnit);
-    const int nX = D2Common::Units::GetXPosFromDynamicPathUnit(tP.pUnit);
-    const int nY = D2Common::Units::GetYPosFromDynamicPathUnit(tP.pUnit);
+    const int nX = D2Common::Units::UnitGetGameX(tP.pUnit);
+    const int nY = D2Common::Units::UnitGetGameY(tP.pUnit);
     UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(tP.pGame, pRoom, kSkeleton, nX + 3, nY, MMODE_NEUTRAL);
     REQUIRE(pMon != nullptr);
     SetStat(pMon, STATS_LEVEL, 1);
@@ -552,8 +552,8 @@ TEST_CASE("unitgame: a party kill shares 1 + 89/256 per extra member by level") 
     {
         UnitScope tScope;
         ROOM * pRoom = D2Common::Units::UnitGetRoom(tA.pUnit);
-        const int nX = D2Common::Units::GetXPosFromDynamicPathUnit(tA.pUnit);
-        const int nY = D2Common::Units::GetYPosFromDynamicPathUnit(tA.pUnit);
+        const int nX = D2Common::Units::UnitGetGameX(tA.pUnit);
+        const int nY = D2Common::Units::UnitGetGameY(tA.pUnit);
         UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(pGame, pRoom, kSkeleton, nX + 2, nY, MMODE_NEUTRAL);
         REQUIRE(pMon != nullptr);
         SetStat(pMon, STATS_LEVEL, 1);
@@ -576,8 +576,8 @@ TEST_CASE("unitgame: a player's kill awards experience and starts the monster's 
     REQUIRE(tP.Ok());
     UnitScope tScope;
     ROOM * pRoom = D2Common::Units::UnitGetRoom(tP.pUnit);
-    const int nX = D2Common::Units::GetXPosFromDynamicPathUnit(tP.pUnit);
-    const int nY = D2Common::Units::GetYPosFromDynamicPathUnit(tP.pUnit);
+    const int nX = D2Common::Units::UnitGetGameX(tP.pUnit);
+    const int nY = D2Common::Units::UnitGetGameY(tP.pUnit);
     UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(tP.pGame, pRoom, kSkeleton, nX + 2, nY + 1, MMODE_NEUTRAL);
     REQUIRE(pMon != nullptr);
     SetStat(pMon, STATS_LEVEL, 1);

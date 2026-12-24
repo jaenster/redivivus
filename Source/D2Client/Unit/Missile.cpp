@@ -442,7 +442,7 @@ static BOOL sRetargetClosest(::UNIT * pUnit) {
         return 1;
       }
 
-      sInitHoming(SKILLS::Skills::FindClosestTargetWithStats(pOwner, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), nSearchRadius, 3, -1, 0), pUnit);
+      sInitHoming(SKILLS::Skills::FindClosestTargetWithStats(pOwner, D2Common::Units::UnitGetGameX(pUnit), D2Common::Units::UnitGetGameY(pUnit), nSearchRadius, 3, -1, 0), pUnit);
       return 0;
     } else {
       return 1;
@@ -460,7 +460,7 @@ int32_t __fastcall CltHitFuncHoming(::UNIT * pUnit, ::UNIT * pTarget) {
     }
 
     ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
-    if (pRoom && D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom)) {
+    if (pRoom && D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(pRoom)) {
       return 1;
     }
 
@@ -541,8 +541,8 @@ int32_t __fastcall CltHitFuncCatapultChargedBall(::UNIT * pUnit, ::UNIT * pTarge
     D2SkillArgStrc sSkillArg;
     memset(&sSkillArg, 0, sizeof(sSkillArg));
     sSkillArg.nFlags = 3;
-    sSkillArg.nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-    sSkillArg.nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+    sSkillArg.nX = D2Common::Units::UnitGetGameX(pUnit);
+    sSkillArg.nY = D2Common::Units::UnitGetGameY(pUnit);
     sSkillArg.pOwner = pOwner;
     sSkillArg.nMissileTxtNo = (eMissilesId)pMissileTxt->HitSubMissile1;
     sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
@@ -578,8 +578,8 @@ int32_t __fastcall CltHitFuncLightTrailJavelin(::UNIT * pUnit, ::UNIT * pTarget)
 
     memset(&sSkillArg, 0, sizeof(sSkillArg));
     sSkillArg.nFlags = 3;
-    sSkillArg.nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-    sSkillArg.nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+    sSkillArg.nX = D2Common::Units::UnitGetGameX(pUnit);
+    sSkillArg.nY = D2Common::Units::UnitGetGameY(pUnit);
     sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
     sSkillArg.pOwner = CUnit::MissileGetOwnerUnit(pUnit);
     sSkillArg.nMissileTxtNo = (eMissilesId)pMissileTxt->CltHitSubMissile1;
@@ -973,8 +973,8 @@ static inline int32_t MISSILE_ApplyRatio(int32_t nValue, int32_t nMultiplier, in
       if (!pSkillArg->hSpawnLocation) {
         return nullptr;
       }
-      nX = D2Common::Units::GetXPosFromDynamicPathUnit(pSkillArg->hSpawnLocation);
-      nY = D2Common::Units::GetYPosFromDynamicPathUnit(pSkillArg->hSpawnLocation);
+      nX = D2Common::Units::UnitGetGameX(pSkillArg->hSpawnLocation);
+      nY = D2Common::Units::UnitGetGameY(pSkillArg->hSpawnLocation);
     }
 
     if (pSkillArg->pOwner) {
@@ -1031,8 +1031,8 @@ static inline int32_t MISSILE_ApplyRatio(int32_t nValue, int32_t nMultiplier, in
           SKILLS::Skills::GetPositionNextToPlayerDirection(pSkillArg->pOwner, &nTargetX, &nTargetY);
         }
       } else if (pTargetUnit && pSkillArg->pOwner && pTargetUnit != pSkillArg->pOwner
-          && D2Common::Units::GetXPosFromDynamicPathUnit(pTargetUnit) == D2Common::Units::GetXPosFromDynamicPathUnit(pSkillArg->pOwner)
-          && D2Common::Units::GetYPosFromDynamicPathUnit(pTargetUnit) == D2Common::Units::GetYPosFromDynamicPathUnit(pSkillArg->pOwner)) {
+          && D2Common::Units::UnitGetGameX(pTargetUnit) == D2Common::Units::UnitGetGameX(pSkillArg->pOwner)
+          && D2Common::Units::UnitGetGameY(pTargetUnit) == D2Common::Units::UnitGetGameY(pSkillArg->pOwner)) {
         SKILLS::Skills::GetPositionNextToPlayerDirection(pSkillArg->pOwner, &nTargetX, &nTargetY);
         pTargetUnit = nullptr;
       }
@@ -1040,8 +1040,8 @@ static inline int32_t MISSILE_ApplyRatio(int32_t nValue, int32_t nMultiplier, in
       int32_t nDestX = nTargetX;
       int32_t nDestY = nTargetY;
       if (pTargetUnit) {
-        nDestX = D2Common::Units::GetXPosFromDynamicPathUnit(pTargetUnit);
-        nDestY = D2Common::Units::GetYPosFromDynamicPathUnit(pTargetUnit);
+        nDestX = D2Common::Units::UnitGetGameX(pTargetUnit);
+        nDestY = D2Common::Units::UnitGetGameY(pTargetUnit);
       }
       int32_t nDiffX = nDestX - nX;
       if ((nDiffX < 0 ? -nDiffX : nDiffX) >= 100) {
@@ -1261,9 +1261,9 @@ static inline int32_t MISSILE_ApplyRatio(int32_t nValue, int32_t nMultiplier, in
     memset(&sSkillArg, 0, sizeof(sSkillArg));
     sSkillArg.nFlags = 0x521;
     sSkillArg.pOwner = pOwner;
-    int32_t nUnitPos = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+    int32_t nUnitPos = D2Common::Units::UnitGetGameX(pUnit);
     sSkillArg.nX = nUnitPos + nOffsetX;
-    nUnitPos = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+    nUnitPos = D2Common::Units::UnitGetGameY(pUnit);
     sSkillArg.nY = nUnitPos + nOffsetY;
     sSkillArg.nUnitX = nTargetX;
     sSkillArg.nUnitY = nTargetY;
@@ -1345,7 +1345,7 @@ void __fastcall SpawnAreaOfEffect(::UNIT * pUnit, int32_t * pMissileIds, uint32_
         }
 
         ROOM* pRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), nX + i, nY + j);
-        if (!pRoom || D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom)) {
+        if (!pRoom || D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(pRoom)) {
           continue;
         }
 
@@ -1471,7 +1471,7 @@ void __fastcall SpawnRandomScatter(::UNIT * pUnit, uint32_t nSpawnInterval, int3
       return nullptr;
     }
 
-    D2Common::Seed::InitSeedParam666(&pUnit->sSeed, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit) + (int32_t)D2Common::Units::Missile::GetRemainingFrames(pUnit));
+    D2Common::Seed::InitSeedParam666(&pUnit->sSeed, D2Common::Units::UnitGetGameX(pUnit) + (int32_t)D2Common::Units::Missile::GetRemainingFrames(pUnit));
     memset(&sSkillArg, 0, sizeof(sSkillArg));
     sSkillArg.nFlags = 0x2003;
     sSkillArg.pOwner = pOwner;
@@ -1482,9 +1482,9 @@ void __fastcall SpawnRandomScatter(::UNIT * pUnit, uint32_t nSpawnInterval, int3
     int nRange = nRadius * 2;
     int nOffsetX = nRadius - D2Common::Seed::RandomRandomNumberSelector(&pUnit->sSeed, nRange);
     int nOffsetY = nRadius - D2Common::Seed::RandomRandomNumberSelector(&pUnit->sSeed, nRange);
-    int nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit) + nOffsetX;
+    int nX = D2Common::Units::UnitGetGameX(pUnit) + nOffsetX;
     sSkillArg.nX = nX;
-    sSkillArg.nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit) + nOffsetY;
+    sSkillArg.nY = D2Common::Units::UnitGetGameY(pUnit) + nOffsetY;
     eCollisionFlags eCollide = D2Common::Collision::CheckCollisionBlockPlayerMissile(pRoom, nX, sSkillArg.nY, COLLIDE_WALL);
     if (eCollide != COLLIDE_NONE) {
       return nullptr;
@@ -2286,8 +2286,8 @@ int32_t __fastcall CltHitFuncChainLightning(::UNIT * pUnit, ::UNIT * pTarget) {
       return 1;
     }
 
-    int32_t nCenterX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-    int32_t nCenterY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+    int32_t nCenterX = D2Common::Units::UnitGetGameX(pUnit);
+    int32_t nCenterY = D2Common::Units::UnitGetGameY(pUnit);
     int nRange = pMissileTxt->cHitPar1;
     if (nRange <= 0) {
       eD2Skills eSkill = D2Common::Units::Missile::GetSkillId(pUnit);
@@ -2320,8 +2320,8 @@ int32_t __fastcall CltHitFuncChainLightning(::UNIT * pUnit, ::UNIT * pTarget) {
     sSkillArg.nMissileTxtNo = UnitGetClass(pUnit);
     sSkillArg.nX = nCenterX;
     sSkillArg.nY = nCenterY;
-    sSkillArg.nUnitX = D2Common::Units::GetXPosFromDynamicPathUnit(pTarget);
-    sSkillArg.nUnitY = D2Common::Units::GetYPosFromDynamicPathUnit(pTarget);
+    sSkillArg.nUnitX = D2Common::Units::UnitGetGameX(pTarget);
+    sSkillArg.nUnitY = D2Common::Units::UnitGetGameY(pTarget);
     sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
     sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
     ::UNIT* pChain = Missile::CreateMissile(&sSkillArg);
@@ -2550,8 +2550,8 @@ int32_t __fastcall CltHitFuncLightningFury(::UNIT * pUnit, ::UNIT * pTarget) {
       return 1;
     }
 
-    const int32_t nPosX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-    const int32_t nPosY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+    const int32_t nPosX = D2Common::Units::UnitGetGameX(pUnit);
+    const int32_t nPosY = D2Common::Units::UnitGetGameY(pUnit);
     int nRange = pMissileTxt->cHitPar1;
     if (nRange <= 0) {
       nRange = D2Common::Skills::D2GetSkillCalc(pOwner, pSkillTxt->aurarangecalc, eSkill, nSkillLevel);
@@ -2650,8 +2650,8 @@ int32_t __fastcall CltHitFuncFistOfHeavensDelay(::UNIT * pUnit, ::UNIT * pTarget
       return 0;
     }
 
-    const int32_t nPosX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-    const int32_t nPosY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+    const int32_t nPosX = D2Common::Units::UnitGetGameX(pUnit);
+    const int32_t nPosY = D2Common::Units::UnitGetGameY(pUnit);
     int nRange = pMissileTxt->cHitPar1;
     if (nRange <= 0) {
       nRange = D2Common::Skills::D2GetSkillCalc(pOwner, pSkillTxt->aurarangecalc, eSkill, nSkillLevel);
@@ -2791,8 +2791,8 @@ int32_t __fastcall CltHitFuncGrimWard(::UNIT * pUnit, ::UNIT * pTarget) {
       sSkillArg.nMissileTxtNo = (eMissilesId)pMissileTxt->CltHitSubMissile1;
       sSkillArg.eSkillNo = nSkillLevel;
       sSkillArg.nSkillLevel = nSkillLevel;
-      sSkillArg.nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-      sSkillArg.nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+      sSkillArg.nX = D2Common::Units::UnitGetGameX(pUnit);
+      sSkillArg.nY = D2Common::Units::UnitGetGameY(pUnit);
       if (nClassId > 0) {
         sSkillArg.nFlags = 0x8001;
         sSkillArg.nTotalFrames = nClassId;
@@ -3353,7 +3353,7 @@ int32_t __fastcall CltHitFuncCatapultSpikeBall(::UNIT * pUnit, ::UNIT * pTarget)
     SKILLS::Skills::SpawnRandomMissilesInArea(pUnit, (int)pMissileTxt->CltHitSubMissile1, nCount, nCount / 4, D2Common::Units::Missile::GetSkillId(pUnit), nSkillLevel);
     if (pMissileTxt->CltHitSubMissile2 >= 0) {
       nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
-      CreateMissileAtXY(pUnit, (int)pMissileTxt->CltHitSubMissile2, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), D2Common::Units::Missile::GetSkillId(pUnit), nSkillLevel);
+      CreateMissileAtXY(pUnit, (int)pMissileTxt->CltHitSubMissile2, D2Common::Units::UnitGetGameX(pUnit), D2Common::Units::UnitGetGameY(pUnit), D2Common::Units::Missile::GetSkillId(pUnit), nSkillLevel);
     }
 
     return 1;
@@ -3513,7 +3513,7 @@ int32_t __fastcall CltHitFuncMoltenBoulder(::UNIT * pUnit, ::UNIT * pTarget) {
 
     if (MISSILE_IsLargeMonsterOrNone(pTarget)) {
       if (pMissileTxt->CltHitSubMissile1 >= 0) {
-        CastAttack(CUnit::MissileGetOwnerUnit(pUnit), pMissileTxt->CltHitSubMissile1, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), D2Common::Units::Missile::GetSkillId(pUnit), D2Common::Units::Missile::GetLevel(pUnit));
+        CastAttack(CUnit::MissileGetOwnerUnit(pUnit), pMissileTxt->CltHitSubMissile1, D2Common::Units::UnitGetGameX(pUnit), D2Common::Units::UnitGetGameY(pUnit), D2Common::Units::Missile::GetSkillId(pUnit), D2Common::Units::Missile::GetLevel(pUnit));
       }
 
       sCreateFlyingRockDebris(pUnit, pMissileTxt->cHitPar1, pMissileTxt->cHitPar2, pMissileTxt->CltHitSubMissile2, pMissileTxt->CltHitSubMissile3);
@@ -4369,8 +4369,8 @@ void __fastcall CltDoFuncWorldStoneShake(::UNIT * pUnit) {
       const uint32_t nRollY = D2_SeedRoll(&sSeed);
       pUnit->sSeed.nSeedHigh = sSeed.nSeedHigh;
     pUnit->sSeed.nSeedLow = sSeed.nSeedLow;
-      const int32_t nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit) + nRollX % 60 - 30;
-      const int32_t nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit) + nRollY % 60 - 30;
+      const int32_t nX = D2Common::Units::UnitGetGameX(pUnit) + nRollX % 60 - 30;
+      const int32_t nY = D2Common::Units::UnitGetGameY(pUnit) + nRollY % 60 - 30;
       sCreateDebrisWithCollision(nX, pUnit, nY);
     }
 }
@@ -4475,12 +4475,12 @@ int32_t __fastcall CltHitFuncBaalTauntLightning(::UNIT * pUnit, ::UNIT * pTarget
       return 1;
     }
 
-    int nPosX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+    int nPosX = D2Common::Units::UnitGetGameX(pUnit);
     D2Common::Seed::InitSeedParam666(&pUnit->sSeed, nPosX);
     int nHalfRange = pMissileTxt->cHitPar1 < 1 ? 1 : pMissileTxt->cHitPar1;
 
-    nPosX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-    int nPosY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+    nPosX = D2Common::Units::UnitGetGameX(pUnit);
+    int nPosY = D2Common::Units::UnitGetGameY(pUnit);
     int nUnitX = D2Common::Seed::UnitGetModuloFromSeed(&pUnit->sSeed, nHalfRange * 2 + 1) + (nPosX - nHalfRange);
     int nUnitY = D2Common::Seed::UnitGetModuloFromSeed(&pUnit->sSeed, nHalfRange * 2 + 1) + (nPosY - nHalfRange);
     memset(&sSkillArg, 0, sizeof(sSkillArg));
@@ -4649,7 +4649,7 @@ void __fastcall ClientFrameUpdate(::UNIT * pUnit) {
       pRoom = D2Common::Collision::DungeonFindRoomGame(nullptr, nX, nPosY);
     }
     if (!(pMissileTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2])) {
-      bIsInTown = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom);
+      bIsInTown = D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(pRoom);
       if (bIsInTown) {
         RemoveClientSide(pUnit);
         return;
@@ -4946,7 +4946,7 @@ void __fastcall CltDoFuncBasicMissile(::UNIT * pUnit) {
       if (pMissileTxt->CltSrcTown > 0) {
         ::UNIT* pOwner = CUnit::MissileGetOwnerUnit(pUnit);
         ROOM* pOwnerRoom;
-        if (!pOwner || ((pOwnerRoom = D2Common::Units::UnitGetRoom(pOwner)) != nullptr && D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pOwnerRoom))) {
+        if (!pOwner || ((pOwnerRoom = D2Common::Units::UnitGetRoom(pOwner)) != nullptr && D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(pOwnerRoom))) {
           const int nSrcTownFrame = pMissileTxt->CltSrcTown;
           if (D2Common::Units::Missile::GetCurrentFrame(pUnit) >= nSrcTownFrame) {
             D2Common::Units::Missile::SetCurrentFrame(pUnit, nSrcTownFrame);
@@ -4981,7 +4981,7 @@ void __fastcall CltDoFuncBasicMissile(::UNIT * pUnit) {
         const int nPathPoints = D2Common::PATH::DynamicPath::GetInitCoords(pDynamicPath, &pPathPoints);
         ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
         for (int i = 0; i < nPathPoints; ++i) {
-          ::UNIT* pTarget = D2Common::Collision::CallCollisionFunc(pRoom, pPathPoints[i].nX, pPathPoints[i].nY, MISSILECLTCOLLIDEFUNCS[nMode].pFunction, &sCollideCtx, D2Common::Units::GetUnitSizeX(pUnit));
+          ::UNIT* pTarget = D2Common::Collision::CallCollisionFunc(pRoom, pPathPoints[i].nX, pPathPoints[i].nY, MISSILECLTCOLLIDEFUNCS[nMode].pFunction, &sCollideCtx, D2Common::Units::UnitCalculateSizeX(pUnit));
           if (pTarget && !CUnit::IsActive(pTarget)) {
             ClientHitExplode(pUnit, pTarget, 0);
             return;
@@ -5107,13 +5107,13 @@ void __fastcall CltDoFuncFireWallMaker(::UNIT * pUnit) {
         return;
       }
 
-      const int nStartX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+      const int nStartX = D2Common::Units::UnitGetGameX(pUnit);
       memset(&sSkillArg, 0, sizeof(sSkillArg));
       sSkillArg.nFlags = 0x21;
       // codegen-chosen: the owner is read back from its frame slot, which leaves a saved register to the start x
       sSkillArg.pOwner = *(::UNIT* volatile*)&pOwner;
       sSkillArg.nX = nStartX;
-      sSkillArg.nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+      sSkillArg.nY = D2Common::Units::UnitGetGameY(pUnit);
       sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
       sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
       sSkillArg.nMissileTxtNo = (eMissilesId)pMissileTxt->CltSubMissile1;
@@ -5154,8 +5154,8 @@ void __fastcall CltDoFuncFireWallMaker(::UNIT * pUnit) {
         sSkillArg.nFlags |= 0x4000;
       }
 
-      sSkillArg.nUnitX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-      sSkillArg.nUnitY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+      sSkillArg.nUnitX = D2Common::Units::UnitGetGameX(pUnit);
+      sSkillArg.nUnitY = D2Common::Units::UnitGetGameY(pUnit);
       ::UNIT* pSubMissile = Missile::CreateMissile(&sSkillArg);
       if (pSubMissile) {
         nPosX = D2Common::Units::GetPrecisionX(pUnit);
@@ -5183,7 +5183,7 @@ void __fastcall CltDoFuncHoming(::UNIT * pUnit) {
     }
 
     ::UNIT* pOwner = CUnit::MissileGetOwnerUnit(pUnit);
-    if (D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(D2Common::Units::UnitGetRoom(pUnit))) {
+    if (D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(D2Common::Units::UnitGetRoom(pUnit))) {
       RemoveClientSide(pUnit);
       return;
     }
@@ -5239,8 +5239,8 @@ void __fastcall CltDoFuncLightningTrail(::UNIT * pUnit) {
         memset(&sSkillArg, 0, sizeof(sSkillArg));
         sSkillArg.nFlags = 1;
         sSkillArg.pOwner = CUnit::MissileGetOwnerUnit(pUnit);
-        sSkillArg.nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-        sSkillArg.nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+        sSkillArg.nX = D2Common::Units::UnitGetGameX(pUnit);
+        sSkillArg.nY = D2Common::Units::UnitGetGameY(pUnit);
         sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
         sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
         sSkillArg.nMissileTxtNo = (eMissilesId)pMissileTxt->CltSubMissile1;
@@ -5303,8 +5303,8 @@ void __fastcall CltDoFuncMeteorCenter(::UNIT * pUnit) {
       memset(&sSkillArg, 0, sizeof(sSkillArg));
       sSkillArg.nFlags = 1;
       sSkillArg.pOwner = CUnit::MissileGetOwnerUnit(pUnit);
-      sSkillArg.nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-      sSkillArg.nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+      sSkillArg.nX = D2Common::Units::UnitGetGameX(pUnit);
+      sSkillArg.nY = D2Common::Units::UnitGetGameY(pUnit);
       sSkillArg.nMissileTxtNo = (eMissilesId)pMissileTxt->CltSubMissile1;
       sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
       sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
@@ -5414,13 +5414,13 @@ void __fastcall CltDoFuncTimedSubMissiles(::UNIT * pUnit) {
       return;
     }
     if (pMissileTxt->CltSubMissile1 > 0 && D2Common::Units::Missile::GetRemainingFrames(pUnit) == pMissileTxt->CltParam1) {
-      CastAttack(CUnit::MissileGetOwnerUnit(pUnit), (int)pMissileTxt->CltSubMissile1, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), D2Common::Units::Missile::GetSkillId(pUnit), D2Common::Units::Missile::GetLevel(pUnit));
+      CastAttack(CUnit::MissileGetOwnerUnit(pUnit), (int)pMissileTxt->CltSubMissile1, D2Common::Units::UnitGetGameX(pUnit), D2Common::Units::UnitGetGameY(pUnit), D2Common::Units::Missile::GetSkillId(pUnit), D2Common::Units::Missile::GetLevel(pUnit));
     }
     if (pMissileTxt->CltSubMissile2 > 0 && D2Common::Units::Missile::GetRemainingFrames(pUnit) == pMissileTxt->CltParam2) {
-      CastAttack(CUnit::MissileGetOwnerUnit(pUnit), (int)pMissileTxt->CltSubMissile2, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), D2Common::Units::Missile::GetSkillId(pUnit), D2Common::Units::Missile::GetLevel(pUnit));
+      CastAttack(CUnit::MissileGetOwnerUnit(pUnit), (int)pMissileTxt->CltSubMissile2, D2Common::Units::UnitGetGameX(pUnit), D2Common::Units::UnitGetGameY(pUnit), D2Common::Units::Missile::GetSkillId(pUnit), D2Common::Units::Missile::GetLevel(pUnit));
     }
     if (pMissileTxt->CltSubMissile3 > 0 && D2Common::Units::Missile::GetRemainingFrames(pUnit) == pMissileTxt->CltParam3) {
-      CastAttack(CUnit::MissileGetOwnerUnit(pUnit), (int)pMissileTxt->CltSubMissile3, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), D2Common::Units::Missile::GetSkillId(pUnit), D2Common::Units::Missile::GetLevel(pUnit));
+      CastAttack(CUnit::MissileGetOwnerUnit(pUnit), (int)pMissileTxt->CltSubMissile3, D2Common::Units::UnitGetGameX(pUnit), D2Common::Units::UnitGetGameY(pUnit), D2Common::Units::Missile::GetSkillId(pUnit), D2Common::Units::Missile::GetLevel(pUnit));
     }
 
     CltDoFuncBasicMissile(pUnit);
@@ -5503,18 +5503,18 @@ void __fastcall CltDoFuncSteerToTarget(::UNIT * pUnit) {
       return;
     }
 
-    ::UNIT* pTarget = CUnit::GetConfirmedTargetUnit(pUnit);
-    if (pTarget || (pTarget = CUnit::GetConfirmedTargetUnit(pOwner)) != nullptr) {
+    ::UNIT* pTarget = CUnit::UnitGetEnemy(pUnit);
+    if (pTarget || (pTarget = CUnit::UnitGetEnemy(pOwner)) != nullptr) {
       int nRecalcInterval = pMissileTxt->CltParam3;
       if (nRecalcInterval <= 0) {
         nRecalcInterval = 5;
       }
 
       if (!(D2Common::Units::Missile::GetRemainingFrames(pUnit) % nRecalcInterval) && D2Common::Collision::GetCollisionDistance(pUnit, pTarget) <= pMissileTxt->CltParam4) {
-        int nPosX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-        int nPosY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-        int nTargetX = D2Common::Units::GetXPosFromDynamicPathUnit(pTarget);
-        int nTargetY = D2Common::Units::GetYPosFromDynamicPathUnit(pTarget);
+        int nPosX = D2Common::Units::UnitGetGameX(pUnit);
+        int nPosY = D2Common::Units::UnitGetGameY(pUnit);
+        int nTargetX = D2Common::Units::UnitGetGameX(pTarget);
+        int nTargetY = D2Common::Units::UnitGetGameY(pTarget);
         int nStepSize = pMissileTxt->CltParam5;
         if (nStepSize < 1) {
           nStepSize = 1;
@@ -5533,7 +5533,7 @@ void __fastcall CltDoFuncSteerToTarget(::UNIT * pUnit) {
           nDeltaY = -nStepSize;
         }
 
-        D2Common::PATH::DynamicPath::SetSP1(pUnit->pPath.pDynamicPath, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit) + nDeltaX, D2Common::Units::GetYPosFromDynamicPathUnit(pUnit) + nDeltaY);
+        D2Common::PATH::DynamicPath::SetSP1(pUnit->pPath.pDynamicPath, D2Common::Units::UnitGetGameX(pUnit) + nDeltaX, D2Common::Units::UnitGetGameY(pUnit) + nDeltaY);
         D2Common::PATH::DynamicPath::CalcPath(pUnit->pPath.pDynamicPath, pUnit, 0);
       }
     }
@@ -5573,7 +5573,7 @@ void __fastcall CltDoFuncFingerMageSpider(::UNIT * pUnit) {
 
     ::UNIT* pTarget = D2Common::PATH::DynamicPath::GetTargetUnit(pUnit->pPath.pDynamicPath);
     if (!pTarget) {
-      pTarget = CUnit::GetConfirmedTargetUnit(pOwner);
+      pTarget = CUnit::UnitGetEnemy(pOwner);
     }
 
     int nFrameDiv = pMissileTxt->CltParam3;
@@ -5581,10 +5581,10 @@ void __fastcall CltDoFuncFingerMageSpider(::UNIT * pUnit) {
       nFrameDiv = 5;
     }
     if (pTarget && !(D2Common::Units::Missile::GetCurrentFrame(pUnit) % nFrameDiv) && nCollisionDist > 0 && D2Common::Collision::GetCollisionDistance(pUnit, pTarget) < pMissileTxt->CltParam4) {
-      int nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-      int nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-      int nTargetX = D2Common::Units::GetXPosFromDynamicPathUnit(pTarget);
-      int nTargetY = D2Common::Units::GetYPosFromDynamicPathUnit(pTarget);
+      int nX = D2Common::Units::UnitGetGameX(pUnit);
+      int nY = D2Common::Units::UnitGetGameY(pUnit);
+      int nTargetX = D2Common::Units::UnitGetGameX(pTarget);
+      int nTargetY = D2Common::Units::UnitGetGameY(pTarget);
       int nStep = pMissileTxt->CltParam5;
       if (nStep < 1) {
         nStep = 1;
@@ -5601,7 +5601,7 @@ void __fastcall CltDoFuncFingerMageSpider(::UNIT * pUnit) {
       } else if (nTargetY < nY) {
         nStepY = -nStep;
       }
-      D2Common::PATH::DynamicPath::SetSP1(pUnit->pPath.pDynamicPath, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit) + nStepX, D2Common::Units::GetYPosFromDynamicPathUnit(pUnit) + nStepY);
+      D2Common::PATH::DynamicPath::SetSP1(pUnit->pPath.pDynamicPath, D2Common::Units::UnitGetGameX(pUnit) + nStepX, D2Common::Units::UnitGetGameY(pUnit) + nStepY);
       D2Common::PATH::DynamicPath::CalcPath(pUnit->pPath.pDynamicPath, pUnit, 0);
     }
     if (pMissileTxt->CltSubMissile1 > 0) {
@@ -5609,8 +5609,8 @@ void __fastcall CltDoFuncFingerMageSpider(::UNIT * pUnit) {
       if (!(D2Common::Units::Missile::GetCurrentFrame(pUnit) % nSubDiv) && nCollisionDist > 0) {
         memset(&sSkillArg, 0, sizeof(sSkillArg));
         sSkillArg.nFlags = 5;
-        sSkillArg.nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-        sSkillArg.nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+        sSkillArg.nX = D2Common::Units::UnitGetGameX(pUnit);
+        sSkillArg.nY = D2Common::Units::UnitGetGameY(pUnit);
         sSkillArg.nTotalFrames = D2Common::Units::Missile::GetTotalFrames(pUnit) - 1;
         sSkillArg.nVelocityOverride = 0;
         sSkillArg.nMissileTxtNo = (eMissilesId)pMissileTxt->CltSubMissile1;
@@ -5651,10 +5651,10 @@ void __fastcall CltDoFuncDiabWallMaker(::UNIT * pUnit) {
             }
 
             sSkillArg.pOwner = CUnit::MissileGetOwnerUnit(pUnit);
-            sSkillArg.nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-            sSkillArg.nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-            sSkillArg.nUnitX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-            sSkillArg.nUnitY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+            sSkillArg.nX = D2Common::Units::UnitGetGameX(pUnit);
+            sSkillArg.nY = D2Common::Units::UnitGetGameY(pUnit);
+            sSkillArg.nUnitX = D2Common::Units::UnitGetGameX(pUnit);
+            sSkillArg.nUnitY = D2Common::Units::UnitGetGameY(pUnit);
             sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
             sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
             sSkillArg.nMissileTxtNo = (eMissilesId)pMissileTxt->CltSubMissile1;
@@ -5719,8 +5719,8 @@ void __fastcall CltDoFuncBoneSpear(::UNIT * pUnit) {
       pMissileTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + nClassId : nullptr;
     }
     if (pMissileTxt && pMissileTxt->CltSubMissile1 >= 0 && D2Common::Units::Missile::GetRemainingFrames(pUnit) >= (int)(uint32_t)pMissileTxt->InitSteps && D2Common::PATH::Path::Get8FlagsFromDynamicPath(pUnit->pPath.pDynamicPath)) {
-      int32_t nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-      int32_t nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+      int32_t nX = D2Common::Units::UnitGetGameX(pUnit);
+      int32_t nY = D2Common::Units::UnitGetGameY(pUnit);
 
       D2SkillArgStrc sSkillArg;
       memset(&sSkillArg, 0, sizeof(sSkillArg));
@@ -5960,7 +5960,7 @@ void __fastcall CltDoFuncFrozenOrbNova(::UNIT * pUnit) {
       int nOffsetX = D2Common::Units::Missile::GetTargetX(pUnit);
       int nOffsetY = D2Common::Units::Missile::GetTargetY(pUnit);
       MISSILE_RotateOffsetHalf(&nOffsetX, &nOffsetY);
-      D2Common::PATH::DynamicPath::SetSP1(pUnit->pPath.pDynamicPath, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit) + nOffsetX, D2Common::Units::GetYPosFromDynamicPathUnit(pUnit) + nOffsetY);
+      D2Common::PATH::DynamicPath::SetSP1(pUnit->pPath.pDynamicPath, D2Common::Units::UnitGetGameX(pUnit) + nOffsetX, D2Common::Units::UnitGetGameY(pUnit) + nOffsetY);
       D2Common::PATH::DynamicPath::CalcPath(pUnit->pPath.pDynamicPath, pUnit, 0);
       D2Common::Units::Missile::SetTargetX(pUnit, nOffsetX);
       D2Common::Units::Missile::SetTargetY(pUnit, nOffsetY);
@@ -6062,7 +6062,7 @@ void __fastcall CltDoFuncBrDeathLightningBolt(::UNIT * pUnit) {
         nNewDeltaX = nNewDeltaX * 3 / 4;
         nNewDeltaY = nNewDeltaY * 3 / 4;
         if (nNewDeltaX || nNewDeltaY) {
-          D2Common::PATH::DynamicPath::SetSP1(pUnit->pPath.pDynamicPath, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit) + nNewDeltaX, D2Common::Units::GetYPosFromDynamicPathUnit(pUnit) + nNewDeltaY);
+          D2Common::PATH::DynamicPath::SetSP1(pUnit->pPath.pDynamicPath, D2Common::Units::UnitGetGameX(pUnit) + nNewDeltaX, D2Common::Units::UnitGetGameY(pUnit) + nNewDeltaY);
           D2Common::PATH::DynamicPath::CalcPath(pUnit->pPath.pDynamicPath, pUnit, 0);
         }
         D2Common::Units::Missile::SetTargetX(pUnit, nNewDeltaX);
@@ -6115,7 +6115,7 @@ void __fastcall CltDoFuncCairnStones(::UNIT * pUnit) {
         if (UnitGetType(pStone) == UNIT_OBJECT && (uint32_t)UnitGetClass(pStone) >= 0x11 && (uint32_t)UnitGetClass(pStone) < 0x16) {
           if (pMissileTxt->CltSubMissile1 > 0) {
             const int32_t nLevel = D2Common::Units::Missile::GetLevel(pUnit);
-            ::UNIT* pSubMissile = CastAttack(pOwner, (eMissilesId)pMissileTxt->CltSubMissile1, D2Common::Units::GetXPosFromDynamicPathUnit(pStone), D2Common::Units::GetYPosFromDynamicPathUnit(pStone), D2Common::Units::Missile::GetSkillId(pUnit), nLevel);
+            ::UNIT* pSubMissile = CastAttack(pOwner, (eMissilesId)pMissileTxt->CltSubMissile1, D2Common::Units::UnitGetGameX(pStone), D2Common::Units::UnitGetGameY(pStone), D2Common::Units::Missile::GetSkillId(pUnit), nLevel);
             if (pSubMissile) {
               InitDescentAnim(pSubMissile);
             }
@@ -6131,13 +6131,13 @@ void __fastcall CltDoFuncCairnStones(::UNIT * pUnit) {
               memset(&sSkillArg, 0, sizeof(sSkillArg));
               sSkillArg.nFlags = 0x421;
               sSkillArg.pOwner = pOwner;
-              sSkillArg.nX = D2Common::Units::GetXPosFromDynamicPathUnit(pStone);
-              sSkillArg.nY = D2Common::Units::GetYPosFromDynamicPathUnit(pStone);
+              sSkillArg.nX = D2Common::Units::UnitGetGameX(pStone);
+              sSkillArg.nY = D2Common::Units::UnitGetGameY(pStone);
               sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
               sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
               sSkillArg.nMissileTxtNo = (eMissilesId)pMissileTxt->CltSubMissile2;
-              sSkillArg.nUnitX = D2Common::Units::GetXPosFromDynamicPathUnit(pTarget);
-              sSkillArg.nUnitY = D2Common::Units::GetYPosFromDynamicPathUnit(pTarget);
+              sSkillArg.nUnitX = D2Common::Units::UnitGetGameX(pTarget);
+              sSkillArg.nUnitY = D2Common::Units::UnitGetGameY(pTarget);
               Missile::CreateMissile(&sSkillArg);
               if (!D2Common::Seed::UnitGetModuloFromSeed(&pTarget->sSeed, 4)) {
                 D2Common::Units::Missile::SetTargetX(pUnit, D2Common::Units::GetGUIDInline(pStone));
@@ -6169,8 +6169,8 @@ void __fastcall CltDoFuncMist(::UNIT * pUnit) {
 
       const int nOffsetX = D2Common::Seed::RandomRandomNumberSelector(&pUnit->sSeed, 2 * pMissileTxt->CltParam1 + 1) - pMissileTxt->CltParam1;
       const int nOffsetY = D2Common::Seed::RandomRandomNumberSelector(&pUnit->sSeed, 2 * pMissileTxt->CltParam1 + 1) - pMissileTxt->CltParam1;
-      const int nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit) + D2Common::Seed::RandomRandomNumberSelector(&pUnit->sSeed, 2 * pMissileTxt->CltParam2 + 1) - pMissileTxt->CltParam2;
-      const int nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit) + D2Common::Seed::RandomRandomNumberSelector(&pUnit->sSeed, 2 * pMissileTxt->CltParam2 + 1) - pMissileTxt->CltParam2;
+      const int nX = D2Common::Units::UnitGetGameX(pUnit) + D2Common::Seed::RandomRandomNumberSelector(&pUnit->sSeed, 2 * pMissileTxt->CltParam2 + 1) - pMissileTxt->CltParam2;
+      const int nY = D2Common::Units::UnitGetGameY(pUnit) + D2Common::Seed::RandomRandomNumberSelector(&pUnit->sSeed, 2 * pMissileTxt->CltParam2 + 1) - pMissileTxt->CltParam2;
 
       D2SkillArgStrc sSkillArg;
       memset(&sSkillArg, 0, sizeof(sSkillArg));
@@ -6308,7 +6308,7 @@ void __fastcall CltDoFuncBossFireWallMaker(::UNIT * pUnit) {
             break;
         }
 
-        D2Common::PATH::DynamicPath::SetSP1(pUnit->pPath.pDynamicPath, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit) + nNewX, D2Common::Units::GetYPosFromDynamicPathUnit(pUnit) + nNewY);
+        D2Common::PATH::DynamicPath::SetSP1(pUnit->pPath.pDynamicPath, D2Common::Units::UnitGetGameX(pUnit) + nNewX, D2Common::Units::UnitGetGameY(pUnit) + nNewY);
         D2Common::PATH::DynamicPath::CalcPath(pUnit->pPath.pDynamicPath, pUnit, 0);
         D2Common::Units::Missile::SetTargetX(pUnit, nNewX);
         D2Common::Units::Missile::SetTargetY(pUnit, nNewY);
@@ -6339,8 +6339,8 @@ void __fastcall CltDoFuncMephistoDoNotDraw(::UNIT * pUnit) {
         if (pOwner) {
           nRemainingFrames = D2Common::Units::Missile::GetRemainingFrames(pUnit);
           if (nRemainingFrames == pMissileTxt->CltParam1) {
-            nRemainingFrames = D2Common::Units::GetXPosFromDynamicPathUnit(pOwner);
-            nOwnerY = D2Common::Units::GetYPosFromDynamicPathUnit(pOwner);
+            nRemainingFrames = D2Common::Units::UnitGetGameX(pOwner);
+            nOwnerY = D2Common::Units::UnitGetGameY(pOwner);
             memset(&sSkillArg, 0, sizeof(sSkillArg));
             sSkillArg.nFlags = 0x2001;
             sSkillArg.pOwner = pOwner;
@@ -6428,10 +6428,10 @@ void __fastcall CltDoFuncTowerChestSpawner(::UNIT * pUnit) {
           memset(&sSkillArg, 0, sizeof(sSkillArg));
           sSkillArg.nFlags = 0x21;
           sSkillArg.pOwner = CUnit::MissileGetOwnerUnit(pUnit);
-          sSkillArg.nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-          sSkillArg.nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-          sSkillArg.nUnitX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit) + nOffsetX;
-          sSkillArg.nUnitY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit) + nOffsetY;
+          sSkillArg.nX = D2Common::Units::UnitGetGameX(pUnit);
+          sSkillArg.nY = D2Common::Units::UnitGetGameY(pUnit);
+          sSkillArg.nUnitX = D2Common::Units::UnitGetGameX(pUnit) + nOffsetX;
+          sSkillArg.nUnitY = D2Common::Units::UnitGetGameY(pUnit) + nOffsetY;
           sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
           sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
           sSkillArg.nMissileTxtNo = (eMissilesId)pMissileTxt->CltSubMissile1;
@@ -6458,7 +6458,7 @@ void __fastcall CltDoFuncDistraction(::UNIT * pUnit) {
       ::UNIT* pOwner = CUnit::MissileGetOwnerUnit(pUnit);
       if (pOwner) {
         D2SkillStrc* pSkill = D2Common::Units::GetCurrentSkill(pOwner);
-        if (pSkill && D2Common::Skills::GetSkillId(pSkill, ".\\UNIT\\Missile.cpp", 0x8ed) == D2Common::Units::Missile::GetSkillId(pUnit)) {
+        if (pSkill && D2Common::Skills::SkillsGetType(pSkill, ".\\UNIT\\Missile.cpp", 0x8ed) == D2Common::Units::Missile::GetSkillId(pUnit)) {
           if (D2Common::PATH::Path::Get8FlagsFromDynamicPath(pUnit->pPath.pDynamicPath)) {
             CreateMissileAtXY(pUnit, (int)pMissileTxt->CltSubMissile1, 0, 0, D2Common::Units::Missile::GetSkillId(pUnit), D2Common::Units::Missile::GetLevel(pUnit));
           }
@@ -6504,8 +6504,8 @@ void __fastcall CltDoFuncLightningTrailingJavelin(::UNIT * pUnit) {
       pMissileTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + nClassId : nullptr;
       if (pMissileTxt && pMissileTxt->CltSubMissile1 >= 0 && pUnit->pPath.pStaticPath) {
         int32_t nTargetDelta;
-        nTargetDelta = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-        nPosX = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+        nTargetDelta = D2Common::Units::UnitGetGameX(pUnit);
+        nPosX = D2Common::Units::UnitGetGameY(pUnit);
         nRemainingFrames = D2Common::Units::Missile::GetRemainingFrames(pUnit);
         if (nRemainingFrames < 2) {
           int32_t nDeltaX = D2Common::PATH::DynamicPath::GetXSP1(pUnit->pPath.pDynamicPath) - nTargetDelta;
@@ -6558,8 +6558,8 @@ void __fastcall CltDoFuncSucFireball(::UNIT * pUnit) {
           memset(&sSkillArg, 0, sizeof(sSkillArg));
           sSkillArg.nFlags = 9;
           sSkillArg.pOwner = CUnit::MissileGetOwnerUnit(pUnit);
-          sSkillArg.nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-          sSkillArg.nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+          sSkillArg.nX = D2Common::Units::UnitGetGameX(pUnit);
+          sSkillArg.nY = D2Common::Units::UnitGetGameY(pUnit);
           sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
           sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
           sSkillArg.nMissileTxtNo = (eMissilesId)pMissileTxt->CltSubMissile1;
@@ -6646,13 +6646,13 @@ void __fastcall CltDoFuncEruptionCenter(::UNIT * pUnit) {
     }
 
     D2SeedStrc* pSeed = &pUnit->sSeed;
-    D2Common::Seed::InitSeedParam666(pSeed, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit) + nRemainingFrames);
+    D2Common::Seed::InitSeedParam666(pSeed, D2Common::Units::UnitGetGameX(pUnit) + nRemainingFrames);
     --nRadius;
     const int32_t nDiameter = 2 * nRadius;
     int32_t nX = D2Common::Seed::RandomRandomNumberSelector(pSeed, nDiameter) - nRadius;
-    nX += D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+    nX += D2Common::Units::UnitGetGameX(pUnit);
     int32_t nY = D2Common::Seed::RandomRandomNumberSelector(pSeed, nDiameter) - nRadius;
-    nY += D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+    nY += D2Common::Units::UnitGetGameY(pUnit);
     if (!D2Common::Collision::CheckCollisionBlockPlayerMissile(pRoom, nX, nY, COLLIDE_MISSILE | COLLIDE_WALL | COLLIDE_BLOCK_PLAYER)) {
       D2SkillArgStrc sSkillArg;
       memset(&sSkillArg, 0, sizeof(sSkillArg));
@@ -6743,8 +6743,8 @@ void __fastcall CltDoFuncVolcano(::UNIT * pUnit) {
       D2SeedStrc* pSeed = &pUnit->sSeed;
       D2Common::Seed::InitSeedParam666(pSeed, D2Common::Units::Missile::GetTargetX(pUnit));
       int nX = D2Common::Seed::UnitGetModuloFromSeed(pSeed, 2 * nAuraRange + 1) - nAuraRange;
-      nX += D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-      const int nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit) + D2Common::Seed::UnitGetModuloFromSeed(pSeed, 2 * nAuraRange + 1) - nAuraRange;
+      nX += D2Common::Units::UnitGetGameX(pUnit);
+      const int nY = D2Common::Units::UnitGetGameY(pUnit) + D2Common::Seed::UnitGetModuloFromSeed(pSeed, 2 * nAuraRange + 1) - nAuraRange;
       D2Common::Units::Missile::SetTargetX(pUnit, D2Common::Seed::GetSeedSeedLow2(pSeed));
       CreateFromUnitWithOffset(pUnit, (int)pMissileTxt->CltSubMissile1, 0, 0, nX, nY, D2Common::Units::Missile::GetSkillId(pUnit), nLevel, pMissileTxt->CltParam5);
     }
@@ -6776,8 +6776,8 @@ void __fastcall CltDoFuncRecyclerDelay(::UNIT * pUnit) {
 
     nRemainingFrames = D2Common::Units::Missile::GetRemainingFrames(pUnit);
     if (pMissileTxt->CltSubMissile1 >= 0 && nRemainingFrames == pMissileTxt->CltParam1) {
-      nOriginX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-      nPosY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+      nOriginX = D2Common::Units::UnitGetGameX(pUnit);
+      nPosY = D2Common::Units::UnitGetGameY(pUnit);
       memset(&sSkillArg, 0, sizeof(sSkillArg));
       sSkillArg.nMissileTxtNo = (eMissilesId)pMissileTxt->CltSubMissile1;
       sSkillArg.nFlags = 0x2001;
@@ -7058,7 +7058,7 @@ void __fastcall CltDoFuncRoyalStrikeChaosIce(::UNIT * pUnit) {
       nStepY = 1;
     }
 
-    D2Common::PATH::DynamicPath::SetSP1(pUnit->pPath.pDynamicPath, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit) + nStepX, D2Common::Units::GetYPosFromDynamicPathUnit(pUnit) + nStepY);
+    D2Common::PATH::DynamicPath::SetSP1(pUnit->pPath.pDynamicPath, D2Common::Units::UnitGetGameX(pUnit) + nStepX, D2Common::Units::UnitGetGameY(pUnit) + nStepY);
     D2Common::PATH::DynamicPath::CalcPath(pUnit->pPath.pDynamicPath, pUnit, 0);
     D2Common::Units::Missile::SetTargetX(pUnit, D2Common::Seed::GetSeedSeedLow2(pSeed));
     D2Common::Units::Missile::SetTargetY(pUnit, ((uint16_t)nStepY << 0x10) + (uint16_t)nStepX);
@@ -7154,8 +7154,8 @@ void __fastcall CltDoFuncIzualControl(::UNIT * pUnit) {
       ::UNIT* pOwner = CUnit::MissileGetOwnerUnit(pUnit);
       D2SeedStrc* pSeed = &pUnit->sSeed;
       if (pOwner) {
-        const int nTargetX = D2Common::Units::GetXPosFromDynamicPathUnit(pOwner) + D2Common::Seed::UnitGetModuloFromSeed(pSeed, 10) - 5;
-        const int nTargetY = D2Common::Units::GetYPosFromDynamicPathUnit(pOwner) + D2Common::Seed::UnitGetModuloFromSeed(pSeed, 10) - 5;
+        const int nTargetX = D2Common::Units::UnitGetGameX(pOwner) + D2Common::Seed::UnitGetModuloFromSeed(pSeed, 10) - 5;
+        const int nTargetY = D2Common::Units::UnitGetGameY(pOwner) + D2Common::Seed::UnitGetModuloFromSeed(pSeed, 10) - 5;
         D2SkillArgStrc sSkillArg;
         memset(&sSkillArg, 0, sizeof(sSkillArg));
         sSkillArg.nUnitX = nTargetX;
@@ -7495,7 +7495,7 @@ void __fastcall CltDoFuncTaintedSunBall(::UNIT * pUnit) {
             Engine::Particle::SetOffsetVector(pUnit, 0, 0, 6, 1);
             Engine::Particle::SetBoundsOffset(pUnit, 0, 0, D2Common::Seed::UnitGetModuloFromSeed(pSeed, 40) + 170, 0);
             Engine::Particle::SetReverseDirection(pUnit, 1);
-            D2Common::PATH::DynamicPath::SetSP1(pDynamicPath, D2Common::Units::GetXPosFromDynamicPathUnit(pLinked), D2Common::Units::GetYPosFromDynamicPathUnit(pLinked));
+            D2Common::PATH::DynamicPath::SetSP1(pDynamicPath, D2Common::Units::UnitGetGameX(pLinked), D2Common::Units::UnitGetGameY(pLinked));
             D2Common::PATH::DynamicPath::SetVelocities(pDynamicPath, 0x300, ".\\UNIT\\Missile.cpp", 6012);
             D2Common::PATH::DynamicPath::CalcPath(pDynamicPath, pUnit, 0);
             CltDoFuncBasicMissile(pUnit);
@@ -7508,15 +7508,15 @@ void __fastcall CltDoFuncTaintedSunBall(::UNIT * pUnit) {
         CltDoFuncBasicMissile(pUnit);
         return;
       } else if (nState == 1) {
-        const int32_t nDeltaX = -D2Common::Units::GetXPosFromDynamicPathUnit(pLinked) + D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-        const int32_t nDeltaY = -D2Common::Units::GetYPosFromDynamicPathUnit(pLinked) + D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+        const int32_t nDeltaX = -D2Common::Units::UnitGetGameX(pLinked) + D2Common::Units::UnitGetGameX(pUnit);
+        const int32_t nDeltaY = -D2Common::Units::UnitGetGameY(pLinked) + D2Common::Units::UnitGetGameY(pUnit);
         if (nDeltaX || nDeltaY) {
-          D2Common::PATH::DynamicPath::SetSP1(pDynamicPath, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit) - nDeltaY, D2Common::Units::GetYPosFromDynamicPathUnit(pUnit) + nDeltaX);
+          D2Common::PATH::DynamicPath::SetSP1(pDynamicPath, D2Common::Units::UnitGetGameX(pUnit) - nDeltaY, D2Common::Units::UnitGetGameY(pUnit) + nDeltaX);
           D2Common::PATH::DynamicPath::SetVelocities(pDynamicPath, 0xa00, ".\\UNIT\\Missile.cpp", 6046);
           D2Common::PATH::DynamicPath::CalcPath(pDynamicPath, pUnit, 0);
         }
       } else if (nState == 3) {
-        D2Common::PATH::DynamicPath::SetSP1(pDynamicPath, D2Common::Units::GetXPosFromDynamicPathUnit(pLinked), D2Common::Units::GetYPosFromDynamicPathUnit(pLinked));
+        D2Common::PATH::DynamicPath::SetSP1(pDynamicPath, D2Common::Units::UnitGetGameX(pLinked), D2Common::Units::UnitGetGameY(pLinked));
         D2Common::PATH::DynamicPath::SetVelocities(pDynamicPath, 0x200, ".\\UNIT\\Missile.cpp", 6055);
         D2Common::PATH::DynamicPath::CalcPath(pDynamicPath, pUnit, 0);
       }
@@ -7892,14 +7892,14 @@ void __fastcall CltDoFuncBaalFxSpirit(::UNIT * pUnit) {
           }
         }
       } else if (nState == 1) {
-        int nDeltaX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit) - D2Common::Units::GetXPosFromDynamicPathUnit(pTargetMissile);
-        int nDeltaY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit) - D2Common::Units::GetYPosFromDynamicPathUnit(pTargetMissile);
+        int nDeltaX = D2Common::Units::UnitGetGameX(pUnit) - D2Common::Units::UnitGetGameX(pTargetMissile);
+        int nDeltaY = D2Common::Units::UnitGetGameY(pUnit) - D2Common::Units::UnitGetGameY(pTargetMissile);
         if (UnitGetId(pUnit) & 2) {
           nDeltaX = -nDeltaX;
           nDeltaY = -nDeltaY;
         }
         if (nDeltaX || nDeltaY) {
-          D2Common::PATH::DynamicPath::SetSP1(pDynamicPath, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit) - nDeltaY, D2Common::Units::GetYPosFromDynamicPathUnit(pUnit) + nDeltaX);
+          D2Common::PATH::DynamicPath::SetSP1(pDynamicPath, D2Common::Units::UnitGetGameX(pUnit) - nDeltaY, D2Common::Units::UnitGetGameY(pUnit) + nDeltaX);
           D2Common::PATH::DynamicPath::CalcPath(pDynamicPath, pUnit, 0);
         }
       }

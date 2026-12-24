@@ -41,7 +41,7 @@ void CheckTurnedAway(D2InventoryStrc * pInv, UNIT * pItem, UNIT * pOwner) {
     UNIT * pOut = nullptr;
     int nCount = -5;
     CHECK(Inv::GetLastItem(pInv) == nullptr);
-    CHECK(Inv::PutItemInInventory(pInv, pItem, 0) == 0);
+    CHECK(Inv::INVENTORYAddItem(pInv, pItem, 0) == 0);
     CHECK(Inv::FindItemGridPosition(pInv, pItem, 0, &nX, &nY, 0) == 0);
     CHECK(Inv::CheckGridCollisions(pInv, pItem, 0, 0, 0, &pOut, &nCount, 0) == 0);
     CHECK(Inv::CheckGridOccupancy(pInv, pItem, 0, 0, 0, &pOut, 0, 0) == 0);
@@ -97,7 +97,7 @@ TEST_CASE("d2common: inventory calls turn away a missing or unsigned inventory")
     CHECK(Inv::PlaceItemAtCoords(nullptr, knife, 0, 0, 0, 0, 0) == 0);
     CHECK(Inv::RemoveItem(nullptr, knife) == nullptr);
     CHECK(Inv::RemoveItem(pInv, nullptr) == nullptr);
-    CHECK(Inv::CheckDoItemBelongToInventory(pInv, nullptr) == 0);
+    CHECK(Inv::INVENTORYHasItemTest(pInv, nullptr) == 0);
     CHECK(Inv::GetNextItem(nullptr) == nullptr);
     CHECK(Inv::GetCarriedItem(nullptr) == nullptr);
     CHECK(Inv::ItemGetItemDataD2InventoryGridType(nullptr) == 0);
@@ -120,7 +120,7 @@ TEST_CASE("d2common: inventory calls turn away a missing or unsigned inventory")
     CHECK(Inv::GetFirstItem(pInv) == nullptr);
     CHECK(Inv::GetCorpse(pInv) == nullptr);
     CHECK(Inv::INVENTORYGetHandItem(pInv) == nullptr);
-    CHECK(Inv::CheckDoItemBelongToInventory(pInv, knife) == 0);
+    CHECK(Inv::INVENTORYHasItemTest(pInv, knife) == 0);
 
     D2cFreeItem(potion);
     D2cFreeItem(knife);

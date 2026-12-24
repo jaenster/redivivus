@@ -195,11 +195,11 @@ void __fastcall InteractAnyObject(uint16_t eUnitType, DWORD nUnitGUID) {
       case UNIT_OBJECT: {
         D2Common::PATH::DynamicPath::SetTarget(pPlayerUnit->pPath.pDynamicPath, nullptr);
         if (FlagBit_D2UnitStrc_eUnitFlags_2(pTargetUnit)) {
-          D2Common::Units::UpdateDirectionAndSpeed(pPlayerUnit, D2Common::Units::GetXPosFromDynamicPathUnit(pTargetUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pTargetUnit));
+          D2Common::Units::UpdateDirectionAndSpeed(pPlayerUnit, D2Common::Units::UnitGetGameX(pTargetUnit), D2Common::Units::UnitGetGameY(pTargetUnit));
 
           int aSkillCastMsg[7];
           memset(aSkillCastMsg, 0, sizeof(aSkillCastMsg));
-          aSkillCastMsg[0] = D2Common::Skills::GetSkillId(D2Common::Skills::GetSkillByEnum(pPlayerUnit, SKILL_KICK), ".\\UNIT\\UnitMode.cpp", 525);
+          aSkillCastMsg[0] = D2Common::Skills::SkillsGetType(D2Common::Skills::GetSkillByEnum(pPlayerUnit, SKILL_KICK), ".\\UNIT\\UnitMode.cpp", 525);
           if (UnitGetClass(pTargetUnit) == 0x194) {
             if (UnitGetMode(pTargetUnit) == OBJECT_MODE_NEUTRAL) {
               ::UNIT* pWeapon = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pPlayerUnit->pInventory);
@@ -208,7 +208,7 @@ void __fastcall InteractAnyObject(uint16_t eUnitType, DWORD nUnitGUID) {
                 return;
               }
 
-              aSkillCastMsg[0] = D2Common::Skills::GetSkillId(D2Common::Skills::GetSkillByIdAndOwner(pPlayerUnit, SKILL_ATTACK, -1), ".\\UNIT\\UnitMode.cpp", 536);
+              aSkillCastMsg[0] = D2Common::Skills::SkillsGetType(D2Common::Skills::GetSkillByIdAndOwner(pPlayerUnit, SKILL_ATTACK, -1), ".\\UNIT\\UnitMode.cpp", 536);
             }
           } else if (UnitGetClass(pTargetUnit) == 0x178) {
             if (UnitGetMode(pTargetUnit) == OBJECT_MODE_NEUTRAL) {
@@ -223,7 +223,7 @@ void __fastcall InteractAnyObject(uint16_t eUnitType, DWORD nUnitGUID) {
                 return;
               }
 
-              aSkillCastMsg[0] = D2Common::Skills::GetSkillId(D2Common::Skills::GetSkillByIdAndOwner(pPlayerUnit, SKILL_ATTACK, -1), ".\\UNIT\\UnitMode.cpp", 558);
+              aSkillCastMsg[0] = D2Common::Skills::SkillsGetType(D2Common::Skills::GetSkillByIdAndOwner(pPlayerUnit, SKILL_ATTACK, -1), ".\\UNIT\\UnitMode.cpp", 558);
             }
           }
 
@@ -246,11 +246,11 @@ void __fastcall InteractAnyObject(uint16_t eUnitType, DWORD nUnitGUID) {
       }
 
       case UNIT_PLAYER:
-        D2Common::Units::UpdateDirectionAndSpeed(pPlayerUnit, D2Common::Units::GetXPosFromDynamicPathUnit(pTargetUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pTargetUnit));
+        D2Common::Units::UpdateDirectionAndSpeed(pPlayerUnit, D2Common::Units::UnitGetGameX(pTargetUnit), D2Common::Units::UnitGetGameY(pTargetUnit));
         break;
 
       case UNIT_ITEM:
-        GAME::Msg::D2GSSendIntIntInt(0x16, 4, nUnitGUID, (uint8_t)UI::ui::GetUIFlag(UI_INVENTORY));
+        GAME::Msg::D2GSSendIntIntInt(0x16, 4, nUnitGUID, (uint8_t)UI::ui::UIVisible(UI_INVENTORY));
         return;
     }
 
@@ -297,7 +297,7 @@ static uint32_t sCanInterruptSkill(::UNIT * pUnit) {
     D2SkillStrc* pSkill = D2Common::Units::GetCurrentSkill(pUnit);
     if (pSkill) {
       eD2Skills eSkillId;
-      eSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\UNIT\\UnitMode.cpp", 0x2cc);
+      eSkillId = D2Common::Skills::SkillsGetType(pSkill, ".\\UNIT\\UnitMode.cpp", 0x2cc);
       D2SkillsTxt* pSkillsTxt;
       if ((pSkillsTxt = (int)eSkillId >= 0 && (int)eSkillId < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId : nullptr) && !(pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[7]) && (!pUnit || UnitGetMode(pUnit) != PMODE_NEUTRAL && UnitGetMode(pUnit) != PMODE_TOWNNEUTRAL)) {
         return 0;
@@ -616,7 +616,7 @@ void __fastcall ExecuteSkillAction(eD2UnitModeAction nActionType, ::UNIT * pUnit
       case UNITMODEACTION_ITEM_INTERACT:
         if (nTargetOrX == UNIT_ITEM) {
           ::UNIT* pItemUnit = CUnit::UnitGetFromId(nTargetGUIDOrY, UNIT_ITEM);
-          if (pItemUnit && UnitGetType(pItemUnit) == UNIT_ITEM && !D2Common::Units::CheckFlags(pItemUnit, UNITFLAG_TARGETABLE)) {
+          if (pItemUnit && UnitGetType(pItemUnit) == UNIT_ITEM && !D2Common::Units::UnitTestFlag(pItemUnit, UNITFLAG_TARGETABLE)) {
             return;
           }
         }
@@ -625,8 +625,8 @@ void __fastcall ExecuteSkillAction(eD2UnitModeAction nActionType, ::UNIT * pUnit
 
       case UNITMODEACTION_LEFTSKILL_COORD:
       case UNITMODEACTION_LEFTSKILL_COORD2:
-        msgSkillId.nSkillId = D2Common::Skills::GetSkillId(D2Common::Units::GetLeftSkill(pUnit), ".\\UNIT\\UnitMode.cpp", 0x32c);
-        msgSkillId.nItemId = D2Common::Skills::GetOwnerGUID(D2Common::Units::GetLeftSkill(pUnit));
+        msgSkillId.nSkillId = D2Common::Skills::SkillsGetType(D2Common::Units::GetLeftSkill(pUnit), ".\\UNIT\\UnitMode.cpp", 0x32c);
+        msgSkillId.nItemId = D2Common::Skills::SkillsGetItemId(D2Common::Units::GetLeftSkill(pUnit));
         msgSkillId.nTargetUnitType = nTargetOrX;
         msgSkillId.nTargetUnitId = nTargetGUIDOrY;
         nMessageType = 0x15;
@@ -636,8 +636,8 @@ void __fastcall ExecuteSkillAction(eD2UnitModeAction nActionType, ::UNIT * pUnit
       case UNITMODEACTION_LEFTSKILL_UNIT2:
       case UNITMODEACTION_LEFTSKILL_UNIT3:
       case UNITMODEACTION_LEFTSKILL_UNIT4:
-        msgSkillId.nSkillId = D2Common::Skills::GetSkillId(D2Common::Units::GetLeftSkill(pUnit), ".\\UNIT\\UnitMode.cpp", 0x336);
-        msgSkillId.nItemId = D2Common::Skills::GetOwnerGUID(D2Common::Units::GetLeftSkill(pUnit));
+        msgSkillId.nSkillId = D2Common::Skills::SkillsGetType(D2Common::Units::GetLeftSkill(pUnit), ".\\UNIT\\UnitMode.cpp", 0x336);
+        msgSkillId.nItemId = D2Common::Skills::SkillsGetItemId(D2Common::Units::GetLeftSkill(pUnit));
         msgSkillId.nTargetUnitType = nTargetOrX;
         msgSkillId.nTargetUnitId = nTargetGUIDOrY;
         nMessageType = 0x16;
@@ -645,8 +645,8 @@ void __fastcall ExecuteSkillAction(eD2UnitModeAction nActionType, ::UNIT * pUnit
 
       case UNITMODEACTION_RIGHTSKILL_COORD:
       case UNITMODEACTION_RIGHTSKILL_COORD2:
-        msgSkillId.nSkillId = D2Common::Skills::GetSkillId(D2Common::Units::GetRightSkill(pUnit), ".\\UNIT\\UnitMode.cpp", 0x33e);
-        msgSkillId.nItemId = D2Common::Skills::GetOwnerGUID(D2Common::Units::GetRightSkill(pUnit));
+        msgSkillId.nSkillId = D2Common::Skills::SkillsGetType(D2Common::Units::GetRightSkill(pUnit), ".\\UNIT\\UnitMode.cpp", 0x33e);
+        msgSkillId.nItemId = D2Common::Skills::SkillsGetItemId(D2Common::Units::GetRightSkill(pUnit));
         msgSkillId.nTargetUnitType = nTargetOrX;
         msgSkillId.nTargetUnitId = nTargetGUIDOrY;
         nMessageType = 0x15;
@@ -656,8 +656,8 @@ void __fastcall ExecuteSkillAction(eD2UnitModeAction nActionType, ::UNIT * pUnit
       case UNITMODEACTION_RIGHTSKILL_UNIT2:
       case UNITMODEACTION_RIGHTSKILL_UNIT3:
       case UNITMODEACTION_RIGHTSKILL_UNIT4:
-        msgSkillId.nSkillId = D2Common::Skills::GetSkillId(D2Common::Units::GetRightSkill(pUnit), ".\\UNIT\\UnitMode.cpp", 0x348);
-        msgSkillId.nItemId = D2Common::Skills::GetOwnerGUID(D2Common::Units::GetRightSkill(pUnit));
+        msgSkillId.nSkillId = D2Common::Skills::SkillsGetType(D2Common::Units::GetRightSkill(pUnit), ".\\UNIT\\UnitMode.cpp", 0x348);
+        msgSkillId.nItemId = D2Common::Skills::SkillsGetItemId(D2Common::Units::GetRightSkill(pUnit));
         msgSkillId.nTargetUnitType = nTargetOrX;
         msgSkillId.nTargetUnitId = nTargetGUIDOrY;
         nMessageType = 0x16;
@@ -826,7 +826,7 @@ static BOOL __stdcall sHandleSkillTargetInteraction(eD2UnitModeAction nActionTyp
       }
 
       D2SkillsTxt* pSkillsTxt;
-      if (!pSkill || (eSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\UNIT\\UnitMode.cpp", 0x44f) , (int)eSkillId < 0) || !(pSkillsTxt = (int)eSkillId < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId : nullptr) || !(pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0])) {
+      if (!pSkill || (eSkillId = D2Common::Skills::SkillsGetType(pSkill, ".\\UNIT\\UnitMode.cpp", 0x44f) , (int)eSkillId < 0) || !(pSkillsTxt = (int)eSkillId < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId : nullptr) || !(pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0])) {
         GAME::Select::UpdateUnitSelection(nullptr);
         return 0;
       }
@@ -974,7 +974,7 @@ void __fastcall ExecuteDeferredAction(::UNIT * pUnit) {
         }
         eD2Skills eSkillId;
         D2SkillsTxt* pSkillsTxt;
-        if (!pSkill || (eSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\UNIT\\UnitMode.cpp", 0x44f), (int)eSkillId < 0) || (int)eSkillId >= D2Common::ITEMS::Items::sgptDataTable->nNumSkills || !(pSkillsTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId) || !(pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0])) {
+        if (!pSkill || (eSkillId = D2Common::Skills::SkillsGetType(pSkill, ".\\UNIT\\UnitMode.cpp", 0x44f), (int)eSkillId < 0) || (int)eSkillId >= D2Common::ITEMS::Items::sgptDataTable->nNumSkills || !(pSkillsTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId) || !(pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0])) {
           goto clear_selection;
         }
       }
@@ -1026,7 +1026,7 @@ void __fastcall ExecuteDeferredAction(::UNIT * pUnit) {
         }
         break;
       default:
-        if (!D2Common::Units::CheckFlags(pTargetUnit, UNITFLAG_TARGETABLE)) {
+        if (!D2Common::Units::UnitTestFlag(pTargetUnit, UNITFLAG_TARGETABLE)) {
           GAME::Select::UpdateUnitSelection(nullptr);
           return;
         }

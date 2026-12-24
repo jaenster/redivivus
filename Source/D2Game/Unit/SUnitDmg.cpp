@@ -139,7 +139,7 @@ static int32_t __stdcall sDamageApplyHealingToUnit(int32_t nHealAmount, ::UNIT *
       return 0;
     }
 
-    int32_t nMaxHp = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pUnit);
+    int32_t nMaxHp = D2Common::Stats::StatsEx::StatsGetCurrentMaxHP(pUnit);
     int nCurHp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_HITPOINTS, 0);
     int32_t nValue = nCurHp + nHealAmount < nMaxHp ? nCurHp + nHealAmount : nMaxHp;
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_HITPOINTS, nValue, 0);
@@ -994,7 +994,7 @@ static int32_t sDamageCalcExperienceMultiplier(D2DamageContext * pCtx) {
         uMercType = D2Common::Monsters::MONSTERS::GetMercType(pAttackerSave);
         if (!uMercType) {
           pAttackerSave = pCtx->pAttacker;
-          uMercType = D2Common::Units::CheckFlags(pAttackerSave, UNITFLAG_ISREVIVE);
+          uMercType = D2Common::Units::UnitTestFlag(pAttackerSave, UNITFLAG_ISREVIVE);
           if (!uMercType) {
             uMercType = D2Common::Monsters::MONSTERS::GetMercType(pAttackerSave);
             if (!uMercType) {
@@ -1030,7 +1030,7 @@ static int32_t sDamageCalcExperienceMultiplier(D2DamageContext * pCtx) {
     uMercType = D2Common::Monsters::MONSTERS::CheckMonStatFlag0xcBit7(pCtx->pAttacker);
     if (uMercType) {
       pAttackerSave = pCtx->pDefender;
-      uMercType = D2Common::Units::CheckFlags(pAttackerSave, UNITFLAG_ISREVIVE);
+      uMercType = D2Common::Units::UnitTestFlag(pAttackerSave, UNITFLAG_ISREVIVE);
       if (uMercType) {
         uMercType = D2Common::Monsters::MONSTERS::GetMercType(pAttackerSave);
         return uMercType ? 0xc8 : 400;
@@ -1410,7 +1410,7 @@ static void __stdcall sDamageApplyLifeAndManaLeech(::SGAMEDATA * pGame, ::UNIT *
             nLeech = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nLeech, nDrain, 100);
           }
 
-          const int nMaxHp = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pAttacker);
+          const int nMaxHp = D2Common::Stats::StatsEx::StatsGetCurrentMaxHP(pAttacker);
           const int nHp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pAttacker, STATS_HITPOINTS, 0);
           nLeech = nLeech < nMaxHp - nHp ? nLeech : nMaxHp - nHp;
           if (nLeech > 0) {
@@ -1469,7 +1469,7 @@ void __fastcall DamageApplyDamageToUnit(::SGAMEDATA * pGame, ::UNIT * pUnit, ::U
       pDamage->wResultFlags &= 0xfffc;
       return;
     }
-    if (D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(D2Common::Units::UnitGetRoom(pVictim))) {
+    if (D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(D2Common::Units::UnitGetRoom(pVictim))) {
       if (!pUnit || UnitGetType(pUnit) != UNIT_MONSTER) {
         pDamage->wResultFlags &= 0xfffd;
         return;
@@ -1494,7 +1494,7 @@ void __fastcall DamageApplyDamageToUnit(::SGAMEDATA * pGame, ::UNIT * pUnit, ::U
       eVictimType = NUM_UNITTYPE;
     } else {
       eVictimType = UnitGetType(pVictim);
-      if (eVictimType == UNIT_MONSTER && !D2Common::DATATBLS::MonsterTbls::MonStatsGetFlagsByBitOffset(UnitGetClass(pVictim), killable)) {
+      if (eVictimType == UNIT_MONSTER && !D2Common::DATATBLS::MonsterTbls::MonsterClassTestFlag(UnitGetClass(pVictim), killable)) {
         return;
       }
     }
@@ -1644,7 +1644,7 @@ static BOOL __stdcall DamageShouldSkipHitRecovery(::UNIT * pUnit, D2DamageStrc *
       return 1;
     }
 
-    int32_t nMaxHp = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pUnit);
+    int32_t nMaxHp = D2Common::Stats::StatsEx::StatsGetCurrentMaxHP(pUnit);
     int32_t nKbDivisor;
     switch (nHitClass) {
       case 2:
@@ -1794,7 +1794,7 @@ void __fastcall KillMonster(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pAttac
             return;
           }
 
-          bMonStats2_objCol = D2Common::DATATBLS::MonsterTbls::MonStatsGetFlagsByBitOffset(UnitGetClass(pUnit), killable);
+          bMonStats2_objCol = D2Common::DATATBLS::MonsterTbls::MonsterClassTestFlag(UnitGetClass(pUnit), killable);
           if (!bMonStats2_objCol) {
             return;
           }
@@ -1822,8 +1822,8 @@ void __fastcall KillMonster(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pAttac
     D2Game::Monster::MonsterMode::MonmodeInitModeChange(pUnit, MMODE_DEATH, &pMonsterKill);
     if (pAttacker) {
       int32_t nAttackerYPos;
-      nAttackerYPos = D2Common::Units::GetYPosFromDynamicPathUnit(pAttacker);
-      nDirection = D2Common::Units::GetDirectionToCoords(pUnit, D2Common::Units::GetXPosFromDynamicPathUnit(pAttacker), nAttackerYPos);
+      nAttackerYPos = D2Common::Units::UnitGetGameY(pAttacker);
+      nDirection = D2Common::Units::GetDirectionToCoords(pUnit, D2Common::Units::UnitGetGameX(pAttacker), nAttackerYPos);
     } else {
       nDirection = D2Common::PATH::DynamicPath::GetDirection(pUnit->pPath.pDynamicPath);
     }
@@ -1939,7 +1939,7 @@ static inline void DamageSetElementalHitClass(D2DamageStrc * pDamage) {
 // Server-side post-hit reaction dispatcher: given the resolved D2DamageStrc result flags, drives the victim's response. Early-outs if the victim is in town (unless attacker is an inTown monster) or has UNIT_STATE_UNINTERRUPTABLE (only setting death_delay if the hit was lethal). For players, maps result flags to dodge/avoid/evade/block/gethit/knockback: sets the corresponding state, plays the avoid/evade skill sound, and starts the matching player mode (StartModeID/MoveToLocation), honoring faster-block-rate timing. For monsters, kills the victim on a lethal flag (KillMonster), or dispatches Knockback/GetHit/Block/death-special transitions through the monster AI lifecycle (SetCurrentSkill + ExecuteLifecycleTransition) and flags HP-percent resync. __fastcall(pGame,pUnit attacker,pVictim,pDamage); no return value, all effects are side-effects on pVictim.
 void __fastcall GetHitCalculation(::SGAMEDATA * pGameIn, ::UNIT * pUnit, ::UNIT * pVictim, D2DamageStrc * pDamage) {
     // pUnit is the attacker.
-    if (D2Common::Units::UnitGetRoom(pVictim) && D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(D2Common::Units::UnitGetRoom(pVictim))) {
+    if (D2Common::Units::UnitGetRoom(pVictim) && D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(D2Common::Units::UnitGetRoom(pVictim))) {
       // In town only a monster with the inTown flag gets a reaction out of the victim.
       if (!pUnit || UnitGetType(pUnit) != UNIT_MONSTER) {
         return;
@@ -3046,8 +3046,8 @@ void __fastcall ExperienceLoopOverPlayers(::SGAMEDATA * pGame, ::UNIT * pUnit, D
         return;
       }
 
-      int32_t nUnitX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-      int32_t nUnitY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+      int32_t nUnitX = D2Common::Units::UnitGetGameX(pUnit);
+      int32_t nUnitY = D2Common::Units::UnitGetGameY(pUnit);
       if (!nUnitX) {
         return;
       }

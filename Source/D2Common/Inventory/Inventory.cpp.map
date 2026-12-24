@@ -209,8 +209,8 @@
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
         "sRemoveItemFromGrid",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "GetItemsTxtWidthAndHeight"
       ],
       "usedTypes": [
@@ -356,7 +356,7 @@
       ]
     },
     {
-      "name": "CheckDoItemBelongToInventory",
+      "name": "INVENTORYHasItemTest",
       "address": "0063ad50",
       "lines": [
         {
@@ -366,7 +366,7 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "CheckDoItemBelongToInventory"
+        "INVENTORYHasItemTest"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -397,7 +397,7 @@
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
         "RemoveItem",
-        "CheckDoItemBelongToInventory",
+        "INVENTORYHasItemTest",
         "RemoveItemFromInventory"
       ],
       "usedTypes": [
@@ -592,7 +592,7 @@
       ]
     },
     {
-      "name": "PutItemInInventory",
+      "name": "INVENTORYAddItem",
       "address": "0063b210",
       "lines": [
         {
@@ -602,7 +602,7 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "PutItemInInventory",
+        "INVENTORYAddItem",
         "sGetItemInventoryNode",
         "RemoveItemFromInventory",
         "SetXForStaticUnit",
@@ -1562,8 +1562,8 @@
         "GetUnitAndXAndY",
         "GetGridDimensions",
         "sReinitializeInventoryGrid",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit"
+        "UnitGetGameX",
+        "UnitGetGameY"
       ],
       "usedTypes": [
         "D2GridScreenCoordinates",
@@ -1831,7 +1831,7 @@
       ]
     },
     {
-      "name": "IsItemLocationValid",
+      "name": "INVENTORYGetItemBodyLocation",
       "address": "0063c110",
       "lines": [
         {
@@ -1841,8 +1841,8 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "IsItemLocationValid",
-        "GetXPosFromDynamicPathUnit"
+        "INVENTORYGetItemBodyLocation",
+        "UnitGetGameX"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -1873,7 +1873,7 @@
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
         "GetItemXPosition",
-        "GetXPosFromDynamicPathUnit"
+        "UnitGetGameX"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -1965,7 +1965,7 @@
         "sReinitializeInventoryGrid",
         "AreStackablesEqual",
         "StatsGetCurrentStat",
-        "GetMaxStack"
+        "ITEMSGetMaxStack"
       ],
       "usedTypes": [
         "D2GridScreenCoordinates",
@@ -2006,7 +2006,7 @@
         "sReinitializeInventoryGrid",
         "AreStackablesEqual",
         "StatsGetCurrentStat",
-        "GetMaxStack"
+        "ITEMSGetMaxStack"
       ],
       "usedTypes": [
         "D2InventoryGridInfoStrc",
@@ -2049,7 +2049,7 @@
         "ITEMSGetType",
         "GetMagicSuffix",
         "StatsGetCurrentStat",
-        "GetMaxStack"
+        "ITEMSGetMaxStack"
       ],
       "usedTypes": [
         "D2GridScreenCoordinates",
@@ -2122,7 +2122,7 @@
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
         "CanPlaceItemInBelt",
-        "GetTxtItemTypesBeltable",
+        "ITEMSIsBeltable",
         "GetItemsTxtWidthAndHeight",
         "sPlaceItemInBeltSlot"
       ],
@@ -2222,7 +2222,7 @@
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
         "FindBeltSlotForPotion",
-        "GetTxtItemTypesBeltable",
+        "ITEMSIsBeltable",
         "GetItemsTxtWidthAndHeight",
         "GetItemByGridOffset",
         "GetBeltType",
@@ -2335,7 +2335,7 @@
       "calledFunctions": [
         "CheckBeltSlotAndGetItem",
         "sReinitializeInventoryGrid",
-        "GetTxtItemTypesBeltable",
+        "ITEMSIsBeltable",
         "GetItemsTxtWidthAndHeight",
         "ItemsGetLine",
         "GetItemInBeltSlot"
@@ -2831,7 +2831,7 @@
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
         "FindItemByCodeInMain",
-        "ConvertItemCodeToClassIdAndGetItemsTxtLine",
+        "DataTablesGetItemStatsByCode",
         "sReinitializeInventoryGrid",
         "GetXPos"
       ],
@@ -2871,7 +2871,7 @@
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
         "FindItemByCodeInStash",
-        "ConvertItemCodeToClassIdAndGetItemsTxtLine",
+        "DataTablesGetItemStatsByCode",
         "sReinitializeInventoryGrid",
         "GetXPos"
       ],
@@ -2912,7 +2912,7 @@
       "calledFunctions": [
         "CountEquippedSetItems",
         "sReinitializeInventoryGrid",
-        "GetItemQuality",
+        "ITEMSDataGetModType",
         "GetItemDataFileIndex",
         "GetXPos"
       ],
@@ -3102,7 +3102,7 @@
       ]
     },
     {
-      "name": "GetOwnerGUID",
+      "name": "INVENTORYGetLinkUnitId",
       "address": "0063d450",
       "lines": [
         {
@@ -3112,7 +3112,7 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "GetOwnerGUID"
+        "INVENTORYGetLinkUnitId"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -3485,7 +3485,7 @@
         "FindWornItemByType",
         "ItemsGetLine",
         "sGetAlternateGfxIndex",
-        "ConvertItemCodeToClassIdAndGetItemsTxtLine"
+        "DataTablesGetItemStatsByCode"
       ],
       "usedTypes": [
         "D2InventoryStrc",

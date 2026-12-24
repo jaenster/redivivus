@@ -459,8 +459,8 @@ TEST_CASE("quests: A3Q6 Mephisto's approach timer walks him toward a near player
     // A monster on the player's own tile area, in the player's room (the loop scans that room only).
     ROOM * pRoom = D2Common::Units::UnitGetRoom(tPlayer.pUnit);
     UNIT * pMeph = D2Game::Monster::Create::SpawnMonsterAtRoomPosSimple(
-        tPlayer.pGame, pRoom, D2Common::Units::GetXPosFromDynamicPathUnit(tPlayer.pUnit),
-        D2Common::Units::GetYPosFromDynamicPathUnit(tPlayer.pUnit), kAlkor, MMODE_NEUTRAL, 0);
+        tPlayer.pGame, pRoom, D2Common::Units::UnitGetGameX(tPlayer.pUnit),
+        D2Common::Units::UnitGetGameY(tPlayer.pUnit), kAlkor, MMODE_NEUTRAL, 0);
     REQUIRE(pMeph != nullptr);
     REQUIRE(D2Common::Units::UnitGetRoom(pMeph) == pRoom);
     // Approach mode not 2: only re-armed.

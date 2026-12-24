@@ -61,7 +61,7 @@ void __fastcall ApplyBloodCost(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t nSk
       return;
     }
 
-    int32_t nMaxHp = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pUnit);
+    int32_t nMaxHp = D2Common::Stats::StatsEx::StatsGetCurrentMaxHP(pUnit);
     memset(&sDamage, 0, sizeof(sDamage));
     sDamage.dwHitFlags |= 0x1000;
     sDamage.wResultFlags |= 4;
@@ -79,7 +79,7 @@ BOOL __fastcall SrvStFuncIsConsumableCorpseOutsideTown(::SGAMEDATA * pGame, ::UN
     }
 
     ROOM* pRoom = D2Common::Units::UnitGetRoom(pTarget);
-    BOOL bIsInTown = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom);
+    BOOL bIsInTown = D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(pRoom);
     if (bIsInTown) {
       return 0;
     }
@@ -88,7 +88,7 @@ BOOL __fastcall SrvStFuncIsConsumableCorpseOutsideTown(::SGAMEDATA * pGame, ::UN
     return nCorpseCheck;
 }
 
-// Necromancer skill strike-step: applies a ToHit roll and damage to the current target, but skips entirely if the target is in town (DrlgRoomIsRoomInTown guard). On hit: sets enhanced-damage (calc[0]), optional elemental conversion (calc[3]/EType), calls SetDamageOnEvent, then applies via DamageCalcAndApplyDamage with SrcDam (defaulting to 0x80 if zero).
+// Necromancer skill strike-step: applies a ToHit roll and damage to the current target, but skips entirely if the target is in town (DungeonTestRoomTown guard). On hit: sets enhanced-damage (calc[0]), optional elemental conversion (calc[3]/EType), calls SetDamageOnEvent, then applies via DamageCalcAndApplyDamage with SrcDam (defaulting to 0x80 if zero).
 // 1.14d mac: 002626c9
 BOOL __fastcall SrvStFuncApplyHitAndDamage(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2DamageStrc sDamage;
@@ -98,7 +98,7 @@ BOOL __fastcall SrvStFuncApplyHitAndDamage(::SGAMEDATA * pGame, ::UNIT * pUnit, 
     }
 
     ROOM* pRoom = D2Common::Units::UnitGetRoom(pTarget);
-    BOOL bIsInTown = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom);
+    BOOL bIsInTown = D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(pRoom);
     if (bIsInTown) {
       return 0;
     }
@@ -139,7 +139,7 @@ BOOL __fastcall SrvStFuncIsSelectableCorpseOutsideTown(::SGAMEDATA * pGame, ::UN
     }
 
     ROOM* pRoom = D2Common::Units::UnitGetRoom(pTarget);
-    BOOL bIsInTown = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom);
+    BOOL bIsInTown = D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(pRoom);
     if (bIsInTown) {
       return 0;
     }
@@ -170,7 +170,7 @@ uint32_t __fastcall CheckCorpseTarget(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNI
     }
 
     ROOM* pRoom = D2Common::Units::UnitGetRoom(pCorpse);
-    bCheckResult = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom);
+    bCheckResult = D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(pRoom);
     if (bCheckResult) {
       return 0;
     }
@@ -192,7 +192,7 @@ BOOL __fastcall SrvStFuncIsTargetOutsideTown(::SGAMEDATA * pGame, ::UNIT * pUnit
     }
 
     ROOM* pRoom = D2Common::Units::UnitGetRoom(pTarget);
-    BOOL bIsInTown = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom);
+    BOOL bIsInTown = D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(pRoom);
     return (uint32_t)!bIsInTown;
 }
 
@@ -214,7 +214,7 @@ BOOL __fastcall SrvStFuncIsGroundItemForIronGolem(::SGAMEDATA * pGame, ::UNIT * 
       return 0;
     }
 
-    BOOL bIsWeapon = D2Common::ITEMS::Items::CheckItemFlag(pTarget, ITEM_FLAG_IDENTIFIED, 0x100, ".\\SKILLS\\SkillNec.cpp");
+    BOOL bIsWeapon = D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pTarget, ITEM_FLAG_IDENTIFIED, 0x100, ".\\SKILLS\\SkillNec.cpp");
     if (!bIsWeapon) {
       return 0;
     }
@@ -542,7 +542,7 @@ BOOL __fastcall SrvDoFuncCastCurseAoE(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Sk
         break;
       }
 
-      D2ItemStatCostTxt* pStatCostTxt = D2Common::DATATBLS::ItemStats::ItemStatCostGetLine((int)pSkillsTxt->wAuraStat[i]);
+      D2ItemStatCostTxt* pStatCostTxt = D2Common::DATATBLS::ItemStats::DataTablesGetStatsDesc((int)pSkillsTxt->wAuraStat[i]);
       if (!pStatCostTxt) {
         break;
       }
@@ -815,7 +815,7 @@ BOOL __fastcall SrvDoFuncCastConvertAoE(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2
           break;
         }
 
-        pStatCostTxt = D2Common::DATATBLS::ItemStats::ItemStatCostGetLine((int)wCurAuraStatId);
+        pStatCostTxt = D2Common::DATATBLS::ItemStats::DataTablesGetStatsDesc((int)wCurAuraStatId);
         if (!pStatCostTxt) {
           break;
         }
@@ -1061,7 +1061,7 @@ BOOL __fastcall ApplySummonBuffs(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * p
     }
 
     int32_t nHpPercent = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[0], eSkill, nSkillLvl);
-    int32_t nMaxHp = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pSummon);
+    int32_t nMaxHp = D2Common::Stats::StatsEx::StatsGetCurrentMaxHP(pSummon);
     nMaxHp += D2ApplyPercentInline(nMaxHp, nHpPercent, 100);
     D2Common::Stats::StatsEx::SetUnitStat(pSummon, STATS_MAXHP, nMaxHp, 0);
     D2Common::Stats::StatsEx::SetUnitStat(pSummon, STATS_HITPOINTS, nMaxHp, 0);
@@ -1154,8 +1154,8 @@ BOOL __fastcall SrvDoFuncRaiseSkeletonFromCorpse(::SGAMEDATA * pGame, ::UNIT * p
         if (nMonsterClassId >= 0) {
           const int nPetType = (char)pSkillsTxt->bPetType;
           if (nPetType >= 0 && nPetType < D2Common::ITEMS::Items::sgptDataTable->nPetTypes) {
-            const int nSpawnX = D2Common::Units::GetXPosFromDynamicPathUnit(pCorpse);
-            const int nSpawnY = D2Common::Units::GetYPosFromDynamicPathUnit(pCorpse);
+            const int nSpawnX = D2Common::Units::UnitGetGameX(pCorpse);
+            const int nSpawnY = D2Common::Units::UnitGetGameY(pCorpse);
             D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UnitGetRoom(pCorpse), !pCorpse ? NUM_UNITTYPE : UnitGetType(pCorpse), !pCorpse ? -1 : UnitGetId(pCorpse));
             UNIT::SUnit::FreeServerUnit(pGame, pCorpse);
             memset(&sPet, 0, sizeof(sPet));
@@ -1275,8 +1275,8 @@ BOOL __fastcall SrvDoFuncCorpseExplosion(::SGAMEDATA * pGame, ::UNIT * pUnit, eD
       nLife = (sMonStats.nMinHP + sMonStats.nMaxHP) << 7;
     }
 
-    const int nX = D2Common::Units::GetXPosFromDynamicPathUnit(pCorpseTarget);
-    const int nY = D2Common::Units::GetYPosFromDynamicPathUnit(pCorpseTarget);
+    const int nX = D2Common::Units::UnitGetGameX(pCorpseTarget);
+    const int nY = D2Common::Units::UnitGetGameY(pCorpseTarget);
     const int nRange = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillData->aurarangecalc, eSkill, nSkillLvl);
     const int nPhysicalRange = nRange / 2;
     const int nElementalRange = (nRange + 1) / 2;
@@ -1407,13 +1407,13 @@ BOOL __fastcall SrvDoFuncIronGolem(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skill
     sPetCastParams.nMode = nSpawnMode;
     sPetCastParams.nFlags = 1;
     sPetCastParams.nType = byPetType;
-    sPetCastParams.nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-    sPetCastParams.nY2 = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+    sPetCastParams.nX = D2Common::Units::UnitGetGameX(pUnit);
+    sPetCastParams.nY2 = D2Common::Units::UnitGetGameY(pUnit);
     sPetCastParams.nSkillCalc = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->petmax, eSkill, nSkillLvl);
     ::UNIT* pTargetItem = UNIT::SUnit::GetTargetEx(pGame, pUnit);
     if (pTargetItem) {
-      sPetCastParams.nX = D2Common::Units::GetXPosFromDynamicPathUnit(pTargetItem);
-      sPetCastParams.nY2 = D2Common::Units::GetYPosFromDynamicPathUnit(pTargetItem);
+      sPetCastParams.nX = D2Common::Units::UnitGetGameX(pTargetItem);
+      sPetCastParams.nY2 = D2Common::Units::UnitGetGameY(pTargetItem);
     }
 
     ::UNIT* pGolem = SkillsServer::CreateSummon(pGame, &sPetCastParams);
@@ -1447,7 +1447,7 @@ static BOOL __stdcall sReviveCorpse(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     POINT ptRevivePos;
     ptRevivePos.x = GetXPosFromDynamicPathUnitInline(pUnit);
     ptRevivePos.y = GetYPosFromDynamicPathUnitInline(pUnit);
-    ROOM* pRoom = D2Common::Collision::GetFreeCoordinatesWithNeighboorRooms(D2Common::Units::UnitGetRoom(pUnit), &ptRevivePos, D2Common::Units::GetUnitSizeX(pUnit), 0x3c01, 1);
+    ROOM* pRoom = D2Common::Collision::GetFreeCoordinatesWithNeighboorRooms(D2Common::Units::UnitGetRoom(pUnit), &ptRevivePos, D2Common::Units::UnitCalculateSizeX(pUnit), 0x3c01, 1);
     if (!pRoom) {
       return 0;
     }
@@ -1561,7 +1561,7 @@ BOOL __fastcall SrvDoFuncSummonBoneWall(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2
     }
 
     ROOM* pTargetRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), nX, nY);
-    if (!pTargetRoom || D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pTargetRoom)) {
+    if (!pTargetRoom || D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(pTargetRoom)) {
       return 0;
     }
     if (pUnit) {
@@ -1604,9 +1604,9 @@ BOOL __fastcall SrvDoFuncSummonBoneWall(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2
     Monsters::InitUmods(pGame, pWall, 0xf, 0);
     ApplySummonBuffs(pGame, pUnit, pWall, eSkill, nSkillLvl, 0);
     GAME::Targets::AddNodeToTable(pGame, pWall, nullptr, D2_UNIT_NODES_NEUTRAL);
-    nX = D2Common::Units::GetXPosFromDynamicPathUnit(pWall);
-    nY = D2Common::Units::GetYPosFromDynamicPathUnit(pWall);
-    if (!D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pTargetRoom)) {
+    nX = D2Common::Units::UnitGetGameX(pWall);
+    nY = D2Common::Units::UnitGetGameY(pWall);
+    if (!D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(pTargetRoom)) {
       nLength = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[1], eSkill, nSkillLvl) / 2;
       if (nLength > 1 && pSkillsTxt->wSrvMissileEx[0] >= 0 && (int)pSkillsTxt->wSrvMissileEx[0] < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
         memset(&sSkillArg, 0, sizeof(sSkillArg));
@@ -1617,8 +1617,8 @@ BOOL __fastcall SrvDoFuncSummonBoneWall(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2
         sSkillArg.eSkillNo = eSkill;
         sSkillArg.nSkillLevel = nSkillLvl;
         sSkillArg.nMissileTxtNo = (eMissilesId)pSkillsTxt->wSrvMissileEx[0];
-        int nDeltaX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit) - nX;
-        int nDeltaY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit) - nY;
+        int nDeltaX = D2Common::Units::UnitGetGameX(pUnit) - nX;
+        int nDeltaY = D2Common::Units::UnitGetGameY(pUnit) - nY;
         if (!nDeltaX && !nDeltaY) {
           nDeltaX = 1;
         }
@@ -1663,7 +1663,7 @@ static ::UNIT * __stdcall sCreateSummonAtPosition(::SGAMEDATA * pGame, int32_t n
     if (byPetType >= D2Common::ITEMS::Items::sgptDataTable->nPetTypes) {
       byPetType = 0;
     }
-    if (D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), nSpawnX, nSpawnY))) {
+    if (D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), nSpawnX, nSpawnY))) {
       return nullptr;
     }
 
@@ -1785,7 +1785,7 @@ static int32_t sAddHitpoints(::UNIT * pUnit, int32_t nHpAmount) {
     }
 
     int nCurHp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_HITPOINTS, 0);
-    int32_t nMaxHp = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pUnit);
+    int32_t nMaxHp = D2Common::Stats::StatsEx::StatsGetCurrentMaxHP(pUnit);
     nCurHp += nHpAmount;
     if (nCurHp > nMaxHp) {
       nHpAmount += nMaxHp - nCurHp;
@@ -1946,7 +1946,7 @@ BOOL __fastcall ItemEventAuraHealTarget(::SGAMEDATA * pGame, uint32_t nUnitEvent
     int32_t nHealCalc = D2Common::Skills::D2GetSkillCalc(pAuraCaster, pSkillTxt->calc[0], eSkill, nSkillLvlCast);
     nHealCalc = D2Common::DATATBLS::DataTbls::D2ApplyPercent(pDamage->dwPhysDamage, nHealCalc, 100);
     int nCurHp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pTargetUnit, STATS_HITPOINTS, 0);
-    int nMaxHp = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pTargetUnit);
+    int nMaxHp = D2Common::Stats::StatsEx::StatsGetCurrentMaxHP(pTargetUnit);
     if (nCurHp > 0 && nMaxHp > 0) {
       nCurHp += nHealCalc;
       if ((nCurHp < 1 ? 1 : nCurHp) < nMaxHp) {
@@ -2260,7 +2260,7 @@ int32_t __fastcall BloodGolemLifeLeech(::SGAMEDATA * pGame, ::UNIT * pUnit, int3
         return nResult;
       }
     } else {
-      const int nMaxHp = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pGolem);
+      const int nMaxHp = D2Common::Stats::StatsEx::StatsGetCurrentMaxHP(pGolem);
       D2Common::Stats::StatsEx::SetUnitStat(pGolem, STATS_HITPOINTS, nMaxHp, 0);
     }
 

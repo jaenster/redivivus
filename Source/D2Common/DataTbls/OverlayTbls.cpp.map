@@ -336,7 +336,7 @@
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "DrlgGetActNum",
-        "MonStatsGetBaseId",
+        "MonsterGetClassBase",
         "CheckClassId"
       ],
       "usedTypes": [

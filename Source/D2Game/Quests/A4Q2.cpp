@@ -441,7 +441,7 @@ uint8_t __fastcall QuitGameAfterDia(::SGAMEDATA * pGame, D2QuestDataStrc * pQues
       if ((uint32_t)pA4Q2Data->nDiabloKillTick >= 10 && pA4Q2Data->bWaitingForSealSpawn != '\0') {
         pUnit = UNIT::SUnit::FindUnitFromTable(pQuestData->pGame, UNIT_OBJECT, pA4Q2Data->nSealObjectGUID);
         if (pUnit) {
-          pUnit = SpawnDiablo(pQuestData->pGame, D2Common::Units::UnitGetRoom(pUnit), D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), pA4Q2Data);
+          pUnit = SpawnDiablo(pQuestData->pGame, D2Common::Units::UnitGetRoom(pUnit), D2Common::Units::UnitGetGameX(pUnit), D2Common::Units::UnitGetGameY(pUnit), pA4Q2Data);
           if (pUnit) {
             pA4Q2Data->bWaitingForDiabloSpawn = 0;
             pA4Q2Data->bDiabloSpawnStarted = 0;
@@ -640,7 +640,7 @@ void __fastcall NpcDeactivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
 // [A5 helper, lives in A4Q2.cpp] Enable the Harrogath (Act 5 town) waypoint for the player: resolve waypoint id from LEVEL_Harrogath and call EnableWaypoint. Fired when the Pandemonium portal grants Act5 access.
 void __stdcall EnableHarrogathWaypoint(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     int16_t nWaypointId;
-    BOOL bWaypointFound = D2Common::Waypoints::FindWaypointIdByLevelId(LEVEL_Harrogath, &nWaypointId);
+    BOOL bWaypointFound = D2Common::Waypoints::WaypointRecordConvertLevelId(LEVEL_Harrogath, &nWaypointId);
     if (!bWaypointFound) {
       return;
     }

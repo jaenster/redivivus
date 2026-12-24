@@ -943,7 +943,7 @@
         "ClearSelectedUnit",
         "SetPaletteIndex",
         "IsCommandBound",
-        "GetKeyForCommand",
+        "CmdTblGetCmd",
         "ProcessPrimaryClickImmediate",
         "SetCanBeSelectedToFalse"
       ],
@@ -1547,7 +1547,7 @@
       "calledFunctions": [
         "UpdateMouseModifierKeyState",
         "IsCommandBound",
-        "GetKeyForCommand"
+        "CmdTblGetCmd"
       ],
       "usedTypes": [
         "uint16_t",
@@ -2910,7 +2910,7 @@
       "dh": "a0f8f979"
     },
     {
-      "name": "GetEntryIndex",
+      "name": "GameGetFrame",
       "address": "0044da90",
       "lines": [
         {
@@ -2920,7 +2920,7 @@
       ],
       "namespace": "D2Client::GAME::Game",
       "calledFunctions": [
-        "GetEntryIndex"
+        "GameGetFrame"
       ],
       "usedTypes": [
         "int32_t"

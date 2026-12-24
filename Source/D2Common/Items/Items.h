@@ -419,7 +419,7 @@ void __stdcall ResetItemSeed(struct UNIT * pUnit);
 uint32_t __stdcall GetModSeed(struct UNIT * pUnit);
 void __stdcall SetModSeed(struct UNIT * pItem, int32_t nModSeed);
 // Returns nQuality from D2UnitDataItemStrc. Returns 2 (NORMAL) if unit is null, not an item, or has no item data. Thirty-seven bytes reading the unit from [EBP+8] and touching EAX only, so it preserves ECX; CalculateTransactionCost_Impl carries a magic-or-better flag there across this call.
-int __stdcall GetItemQuality(struct UNIT * pUnit);
+int __stdcall ITEMSDataGetModType(struct UNIT * pUnit);
 void __stdcall SetItemQuality(struct UNIT * pUnit, eD2ItemQuality eItemQuality);
 uint16_t __stdcall GetMagicPrefix(struct UNIT * pUnit, int32_t nIndex);
 void __stdcall SetMagixPrefix(struct UNIT * pUnit, int16_t wMagicPrefix, int32_t nIndex);
@@ -433,9 +433,9 @@ uint16_t __stdcall GetRarePrefix(struct UNIT * pUnit);
 void __stdcall SetRarePrefix(struct UNIT * pUnit, int16_t wRarePrefix);
 uint16_t __stdcall GetRareSuffix(struct UNIT * pUnit);
 void __stdcall SetRareSuffix(struct UNIT * pUnit, int16_t wRareSuffix);
-BOOL __stdcall CheckItemFlag(struct UNIT * pUnit, eD2ItemFlag neD2ItemFlag, int32_t nLine, char * szText);
+BOOL __stdcall ITEMSDataTestFlagsDebug(struct UNIT * pUnit, eD2ItemFlag neD2ItemFlag, int32_t nLine, char * szText);
 void __stdcall EditItemDataItemFlag(struct UNIT * pUnit, eD2ItemFlag eItemFlag, BOOL bSet);
-eD2ItemFlag __stdcall GetItemDataD2ItemFlag(struct UNIT * pUnit);
+eD2ItemFlag __stdcall ITEMSDataGetFlags(struct UNIT * pUnit);
 uint32_t __stdcall ITEMSDataTestCmdFlags(struct UNIT * pUnit, eD2ItemCmd eItemCmd);
 void __stdcall EditItemDataD2ItemCmd(struct UNIT * pUnit, eD2ItemCmd eItemCmd, BOOL bRemove);
 int32_t __stdcall GetItemDataItemLevel(struct UNIT * pUnit);
@@ -472,7 +472,7 @@ int32_t __stdcall IsUseable(struct UNIT * pUnit);
 int32_t __stdcall IsUnique(struct UNIT * pItem);
 int32_t __stdcall IsQuestItem(struct UNIT * pItem);
 // Returns max stack size (base from ItemsTxt + stat bonus), capped at 511. Halts if unit is null or not an item.
-int __stdcall GetMaxStack(struct UNIT * pItem);
+int __stdcall ITEMSGetMaxStack(struct UNIT * pItem);
 int32_t __stdcall GetItemsTxtSpawnStack(struct UNIT * pItem);
 int32_t __stdcall GetItemsTxtMinStack(struct UNIT * pItem);
 uint8_t __stdcall GetItemsTxtQntWarning(struct UNIT * pItem);
@@ -484,7 +484,7 @@ uint32_t __stdcall CheckIfItemHasDurability(struct UNIT * pUnit);
 uint8_t __stdcall GetSocketsCount(struct UNIT * pItem);
 // Returns the full 32-bit gem/rune apply type: 00629a79 tail-calls 00629a00 and returns its EAX unchanged. Typed bool, the decompiler split EAX into a byte plus a phantom upper-24-bit local, and callers composed the index from an unassigned value.
 uint32_t __stdcall GetItemsTxtGemApplyType(struct UNIT * pItem);
-uint32_t __stdcall ItemTypesCheckEquivalence(uint32_t nItemClassId, eD2ItemTypes eItemType);
+uint32_t __stdcall ITEMSIsAByIndex(uint32_t nItemClassId, eD2ItemTypes eItemType);
 uint32_t __stdcall CheckItemTypeEquivalence(eD2ItemTypes eItemType1, eD2ItemTypes eItemType2);
 // @blizzard ITEMSIsA
 uint32_t __stdcall ITEMSIsA(struct UNIT * pUnit, eD2ItemTypes eItemType);
@@ -528,7 +528,7 @@ eD2ItemTypes __stdcall ITEMSGetType(struct UNIT * pItem);
 uint32_t __stdcall GetRequiredLevel(struct UNIT * pUnit, struct UNIT * pUnit2);
 // Returns a full 32-bit value: every return path writes all of EAX (MOV EAX,imm32 / XOR EAX,EAX / MOVZX EAX,<narrow>).
 int32_t __stdcall GetTxtItemTypesThrowable(struct UNIT * pUnit);
-int32_t __stdcall GetTxtItemTypesBeltable(struct UNIT * pUnit);
+int32_t __stdcall ITEMSIsBeltable(struct UNIT * pUnit);
 // Returns the spell-icon index for a scroll or book item (used for skill-icon display). For scrolls/books reads the icon byte from the Books.txt entry indexed by wMagicSuffix[0]; for other item types returns bSpellIcon from Items.txt. Returns -1 when BooksGetLine fails (0062bbb3). Halts on null or non-item unit.
 int __stdcall GetSpellIcon(struct UNIT * pItem);
 int32_t __stdcall GetTxtItemTypesStaffmods(struct UNIT * pUnit);

@@ -88,15 +88,15 @@ static int32_t __stdcall sRiskAssignmentBaal(::UNIT * pUnit, ::UNIT * pTarget, D
     uint32_t nRightAttackRank = 0;
     D2SkillStrc* pSkill = D2Common::Units::GetLeftSkill(pTarget);
     if (pSkill) {
-      nLeftSkillLevel = D2Common::Skills::GetSkillLevel(pTarget, pSkill, 1);
-      eD2Skills eSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\Ai\\AiBaal.cpp", 0x75);
+      nLeftSkillLevel = D2Common::Skills::SkillsGetLevel(pTarget, pSkill, 1);
+      eD2Skills eSkillId = D2Common::Skills::SkillsGetType(pSkill, ".\\Ai\\AiBaal.cpp", 0x75);
       nLeftAttackRank = ((int)eSkillId >= 0 && (int)eSkillId < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId : nullptr)->attackrank;
     }
 
     D2SkillStrc* pRightSkill = D2Common::Units::GetRightSkill(pTarget);
     if (pRightSkill) {
-      nRightSkillLevel = D2Common::Skills::GetSkillLevel(pTarget, pRightSkill, 1);
-      eD2Skills eSkillId = D2Common::Skills::GetSkillId(pRightSkill, ".\\Ai\\AiBaal.cpp", 0x7b);
+      nRightSkillLevel = D2Common::Skills::SkillsGetLevel(pTarget, pRightSkill, 1);
+      eD2Skills eSkillId = D2Common::Skills::SkillsGetType(pRightSkill, ".\\Ai\\AiBaal.cpp", 0x7b);
       nRightAttackRank = ((int)eSkillId >= 0 && (int)eSkillId < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId : nullptr)->attackrank;
     }
 
@@ -243,8 +243,8 @@ uint32_t __fastcall IsUnitInRange(::UNIT * pBaal, int * pTarget) {
         return 0;
       }
 
-      nLine = D2Common::Units::GetYPosFromDynamicPathUnit(pBaal);
-      nDist = GetCollisionDistanceFromXY((::UNIT*)pTarget, D2Common::Units::GetXPosFromDynamicPathUnit(pBaal), nLine);
+      nLine = D2Common::Units::UnitGetGameY(pBaal);
+      nDist = GetCollisionDistanceFromXY((::UNIT*)pTarget, D2Common::Units::UnitGetGameX(pBaal), nLine);
       return (uint32_t)(nDist < 0x3fc);
     }
 }
@@ -256,17 +256,17 @@ static BOOL sIsSkillPowerful(::UNIT * pUnit, D2SkillStrc * pSkill) {
       return 0;
     }
 
-    eD2Skills eSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\Ai\\AiBaal.cpp", 0x131);
+    eD2Skills eSkillId = D2Common::Skills::SkillsGetType(pSkill, ".\\Ai\\AiBaal.cpp", 0x131);
     if (eSkillId == SKILL_BLIZZARD || eSkillId == SKILL_METEOR) {
       return 1;
     }
 
     if (eSkillId == SKILL_FIREWALL) {
-      if (D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1) > 3) {
+      if (D2Common::Skills::SkillsGetLevel(pUnit, pSkill, 1) > 3) {
         return 1;
       }
     } else if (eSkillId == SKILL_IMMOLATIONARROW) {
-      if (D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1) > 7) {
+      if (D2Common::Skills::SkillsGetLevel(pUnit, pSkill, 1) > 7) {
         return 1;
       }
     }
@@ -281,16 +281,16 @@ static BOOL sHasPowerfulSkill(::UNIT * pUnit) {
     D2SkillStrc* pSkill = D2Common::Units::GetRightSkill(pUnit);
     if (pSkill) {
       eD2Skills eSkillId;
-      eSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\Ai\\AiBaal.cpp", 0x131);
+      eSkillId = D2Common::Skills::SkillsGetType(pSkill, ".\\Ai\\AiBaal.cpp", 0x131);
       if (eSkillId == SKILL_BLIZZARD || eSkillId == SKILL_METEOR) {
         return 1;
       }
       if (eSkillId == SKILL_FIREWALL) {
-        nSkillLevel = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1);
+        nSkillLevel = D2Common::Skills::SkillsGetLevel(pUnit, pSkill, 1);
         if (nSkillLevel > 3) {
           return 1;
         }
-      } else if (eSkillId == SKILL_IMMOLATIONARROW && (nSkillLevel = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1) , nSkillLevel > 7)) {
+      } else if (eSkillId == SKILL_IMMOLATIONARROW && (nSkillLevel = D2Common::Skills::SkillsGetLevel(pUnit, pSkill, 1) , nSkillLevel > 7)) {
         return 1;
       }
     }
@@ -667,7 +667,7 @@ static bool __stdcall sSpawnClone(::SGAMEDATA * pGame, D2AiGeneralStrc * pAiGene
       Ai::AiGeneral::AssignMinionOwner(pGame, pUnit, D2Common::Units::GetGUIDInline(pUnit), D2Common::Units::GetTypeInline(pUnit), 1, 0);
       Ai::AiGeneral::AddMinionToList(pGame, pUnit, pClone);
       Ai::AiGeneral::AssignMinionOwner(pGame, pClone, D2Common::Units::GetGUIDInline(pUnit), D2Common::Units::GetTypeInline(pUnit), 1, 0);
-      D2Common::Stats::StatsEx::SetUnitStat(pClone, STATS_MAXHP, D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pUnit) / 3, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pClone, STATS_MAXHP, D2Common::Stats::StatsEx::StatsGetCurrentMaxHP(pUnit) / 3, 0);
       D2Common::Stats::StatsEx::SetUnitStat(pClone, STATS_HITPOINTS, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_HITPOINTS, 0) / 3, 0);
       D2Common::Stats::StatsEx::SetUnitStat(pClone, STATS_HPREGEN, 0, 0);
       D2Common::Units::StoreOwner(pClone, pUnit);
@@ -734,7 +734,7 @@ void __fastcall ExecuteAction(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiGeneralSt
           return;
         }
 
-        if (pMonStats->aSkill[5] > 0 && (D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pTarget) > D2Common::Stats::StatsEx::GetMaxManaFromUnit(pTarget) || UnitGetType(pTarget) != UNIT_PLAYER)) {
+        if (pMonStats->aSkill[5] > 0 && (D2Common::Stats::StatsEx::StatsGetCurrentMaxHP(pTarget) > D2Common::Stats::StatsEx::GetMaxManaFromUnit(pTarget) || UnitGetType(pTarget) != UNIT_PLAYER)) {
           UnitCastSkill(pGame, pUnit, pMonStats->aSkMode[5], pMonStats->aSkill[5], pTarget, 0, 0);
         } else if (pMonStats->aSkill[6] > 0 && UnitGetType(pTarget) == UNIT_PLAYER) {
           UnitCastSkill(pGame, pUnit, pMonStats->aSkMode[6], pMonStats->aSkill[6], pTarget, 0, 0);
@@ -747,10 +747,10 @@ void __fastcall ExecuteAction(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiGeneralSt
             return;
           }
 
-          int32_t nUnitX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-          int32_t nUnitY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-          int32_t nTargetX = D2Common::Units::GetXPosFromDynamicPathUnit(pTarget);
-          int32_t nTargetY = D2Common::Units::GetYPosFromDynamicPathUnit(pTarget);
+          int32_t nUnitX = D2Common::Units::UnitGetGameX(pUnit);
+          int32_t nUnitY = D2Common::Units::UnitGetGameY(pUnit);
+          int32_t nTargetX = D2Common::Units::UnitGetGameX(pTarget);
+          int32_t nTargetY = D2Common::Units::UnitGetGameY(pTarget);
           int32_t nDistance = D2Common::Collision::GetCollisionDistance(pUnit, pTarget);
           if (!nDistance) {
             nDistance = 1;
@@ -979,8 +979,8 @@ void __fastcall ThinkBaalCrabClone(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiPara
         pAiCmd = Ai::AiGeneral::FindMonsterAiCmd(pUnit, CMD_HOME, 0);
         if (!pAiCmd) {
           anchorCmdArgs.nCmdArg[0] = CMD_HOME;
-          anchorCmdArgs.nCmdArg[1] = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-          anchorCmdArgs.nCmdArg[2] = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+          anchorCmdArgs.nCmdArg[1] = D2Common::Units::UnitGetGameX(pUnit);
+          anchorCmdArgs.nCmdArg[2] = D2Common::Units::UnitGetGameY(pUnit);
           D2_UNWRITTEN_CMD_ARGS(0x5fd2b1, anchorCmdArgs, 3, 4);  // ThinkBaalCrabClone: args 0..2 stored
           Ai::AiGeneral::CreateAiCmdAndFill(pGame, pUnit, &anchorCmdArgs);
           pAiCmd = Ai::AiGeneral::FindMonsterAiCmd(pUnit, CMD_HOME, 0);

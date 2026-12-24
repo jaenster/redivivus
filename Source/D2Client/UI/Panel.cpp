@@ -254,12 +254,12 @@ void __stdcall DrawHostileIndicator() {
       return;
     }
 
-    bUIFlag = ui::GetUIFlag(UI_STASH);
-    if (bUIFlag || (bUIFlag = ui::GetUIFlag(UI_NPCSHOP) , bUIFlag != 0) || (bUIFlag = ui::GetUIFlag(UI_MSGLOG) , bUIFlag != 0) || (bUIFlag = ui::GetUIFlag(UI_INVENTORY) , bUIFlag || (bUIFlag = ui::GetUIFlag(UI_SKILLTREE) , bUIFlag != 0))) {
+    bUIFlag = ui::UIVisible(UI_STASH);
+    if (bUIFlag || (bUIFlag = ui::UIVisible(UI_NPCSHOP) , bUIFlag != 0) || (bUIFlag = ui::UIVisible(UI_MSGLOG) , bUIFlag != 0) || (bUIFlag = ui::UIVisible(UI_INVENTORY) , bUIFlag || (bUIFlag = ui::UIVisible(UI_SKILLTREE) , bUIFlag != 0))) {
       bSuppressed = 1;
     }
 
-    bUIFlag = ui::GetUIFlag(UI_MPTRADE);
+    bUIFlag = ui::UIVisible(UI_MPTRADE);
     if (bUIFlag) {
       int nTradeStatus;
       nTradeStatus = ui::TradeGetTradeStatus();
@@ -274,7 +274,7 @@ void __stdcall DrawHostileIndicator() {
     sGfxData.pDC6 = hostilepic;
     sGfxData.nDirection = 0;
     sGfxData.nFrameNumber = 0;
-    bUIFlag = ui::GetUIFlag(UI_AUTOMAP);
+    bUIFlag = ui::UIVisible(UI_AUTOMAP);
     if (bUIFlag) {
       nYOffset = 0x46;
     }
@@ -299,7 +299,7 @@ void __fastcall DrawSkillIcon(::UNIT * pUnit, D2SkillStrc * pSkill, int32_t nScr
       ROOM* pRoom;
       pRoom = D2Common::Units::UnitGetRoom(pUnit);
       if (pRoom) {
-        bInTown = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom);
+        bInTown = D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(pRoom);
         if (bInTown) {
           ePalette = PALETTE_RED;
         }
@@ -311,7 +311,7 @@ void __fastcall DrawSkillIcon(::UNIT * pUnit, D2SkillStrc * pSkill, int32_t nScr
     int32_t nIconCell = -1;
     bInTown = D2Common::Skills::GetSkillData(pSkill, &nIconCell, nullptr, &nSkillLevel, &nReqLevel);
     if (!bInTown) {
-      nSkillLevel = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1);
+      nSkillLevel = D2Common::Skills::SkillsGetLevel(pUnit, pSkill, 1);
     }
 
     int32_t nQuantity = 0;
@@ -340,11 +340,11 @@ void __stdcall DrawSkillIcons() {
 
     D2SkillStrc* pSkill = D2Common::Units::GetLeftSkill(pUnit);
     if (pSkill) {
-      nSkillLevel = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1);
+      nSkillLevel = D2Common::Skills::SkillsGetLevel(pUnit, pSkill, 1);
       if (nSkillLevel <= 0) {
         nLine = 0x289;
         pszContext = ".\\UI\\panel.cpp";
-        D2Common::Skills::RemoveSkillCallback(pUnit, D2Common::Skills::GetSkillId(pSkill, ".\\UI\\panel.cpp", 0x289), pszContext, nLine);
+        D2Common::Skills::RemoveSkillCallback(pUnit, D2Common::Skills::SkillsGetType(pSkill, ".\\UI\\panel.cpp", 0x289), pszContext, nLine);
         D2Common::Skills::SelectSkillLeft(pUnit, SKILL_ATTACK, -1);
         pSkill = D2Common::Units::GetLeftSkill(pUnit);
       }
@@ -353,11 +353,11 @@ void __stdcall DrawSkillIcons() {
     Panel::DrawSkillIcon(pUnit, pSkill, 0x75, Inv::ScreenSizeY, 1);
     pSkill = D2Common::Units::GetRightSkill(pUnit);
     if (pSkill) {
-      nSkillLevel = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1);
+      nSkillLevel = D2Common::Skills::SkillsGetLevel(pUnit, pSkill, 1);
       if (nSkillLevel <= 0) {
         nLine = 0x294;
         pszContext = ".\\UI\\panel.cpp";
-        D2Common::Skills::RemoveSkillCallback(pUnit, D2Common::Skills::GetSkillId(pSkill, ".\\UI\\panel.cpp", 0x294), pszContext, nLine);
+        D2Common::Skills::RemoveSkillCallback(pUnit, D2Common::Skills::SkillsGetType(pSkill, ".\\UI\\panel.cpp", 0x294), pszContext, nLine);
         D2Common::Skills::SelectSkillRight(pUnit, 0, -1);
         pSkill = D2Common::Units::GetRightSkill(pUnit);
       }
@@ -379,7 +379,7 @@ static int32_t sGetSmoothedStatValue(eD2UnitStat eUnitStat) {
     switch (eUnitStat) {
       case STATS_HITPOINTS:
         {
-          nMaxValue = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pUnit);
+          nMaxValue = D2Common::Stats::StatsEx::StatsGetCurrentMaxHP(pUnit);
           nSlotOffset = 0;
           bSkipLowClamp = false;
           break;
@@ -402,7 +402,7 @@ static int32_t sGetSmoothedStatValue(eD2UnitStat eUnitStat) {
       return 0;
     }
 
-    uint32_t nFrameIndex = GAME::Game::GetEntryIndex();
+    uint32_t nFrameIndex = GAME::Game::GameGetFrame();
     if (nFrameIndex <= 1) {
       gaPanelImageLoadFlags[nSlotOffset * 4 + 2] = nCurValue;
       gaPanelImageLoadFlags[nSlotOffset * 4] = nCurValue;
@@ -410,7 +410,7 @@ static int32_t sGetSmoothedStatValue(eD2UnitStat eUnitStat) {
     if (!bSkipLowClamp && nCurValue < gaPanelImageLoadFlags[nSlotOffset * 4]) {
       gaPanelImageLoadFlags[nSlotOffset * 4 + 2] = nCurValue;
       gaPanelImageLoadFlags[nSlotOffset * 4] = nCurValue;
-      nNow = GAME::Game::GetEntryIndex();
+      nNow = GAME::Game::GameGetFrame();
       gaPanelImageLoadFlags[nSlotOffset * 4 + 1] = nNow;
       gaPanelImageLoadFlags[nSlotOffset * 4 + 3] = nNow;
     }
@@ -421,7 +421,7 @@ static int32_t sGetSmoothedStatValue(eD2UnitStat eUnitStat) {
       nAbsDiff = nDiff < 0 ? -nDiff : nDiff;
       if (!(nAbsDiff < nMaxValue / 8)) {
         gaPanelImageLoadFlags[nSlotOffset * 4 + 2] = nCurValue;
-        nNow = GAME::Game::GetEntryIndex();
+        nNow = GAME::Game::GameGetFrame();
         gaPanelImageLoadFlags[nSlotOffset * 4 + 3] = nNow;
       } else {
         gaPanelImageLoadFlags[nSlotOffset * 4 + 3] = gaPanelImageLoadFlags[nSlotOffset * 4 + 1];
@@ -433,12 +433,12 @@ static int32_t sGetSmoothedStatValue(eD2UnitStat eUnitStat) {
       }
 
       gaPanelImageLoadFlags[nSlotOffset * 4] = nCurValue;
-      nNow = GAME::Game::GetEntryIndex();
+      nNow = GAME::Game::GameGetFrame();
       gaPanelImageLoadFlags[nSlotOffset * 4 + 1] = nNow;
     }
 
     int nStartTime = gaPanelImageLoadFlags[nSlotOffset * 4 + 1];
-    nAbsDiff = GAME::Game::GetEntryIndex();
+    nAbsDiff = GAME::Game::GameGetFrame();
     nAbsDiff -= nStartTime;
     int nDuration = nStartTime - gaPanelImageLoadFlags[nSlotOffset * 4 + 3];
     if (nDuration < 7) {
@@ -466,7 +466,7 @@ void __stdcall DrawHealthOrb() {
     D2GfxDataStrc sGfxData;
     ::UNIT* pUnit = UNIT::Player::GetPlayerUnitUI();
     int32_t nLife = sGetSmoothedStatValue(STATS_HITPOINTS);
-    int32_t nMaxLife = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pUnit);
+    int32_t nMaxLife = D2Common::Stats::StatsEx::StatsGetCurrentMaxHP(pUnit);
     if (!nMaxLife) {
       return;
     }
@@ -598,7 +598,7 @@ void __stdcall ShowRunButtonTooltip() {
 
     uint16_t* pwszCursor = D2Lang::StrTable::strtable::StrGetStringByIndex(0x1053);
     D2Lang::Unicode::UNISYS::strcpy(wszTooltip, pwszCursor);
-    uint16_t nKeyCode = CmdTbl::GetKeyForCommand(0x23, 1);
+    uint16_t nKeyCode = CmdTbl::CmdTblGetCmd(0x23, 1);
     if (nKeyCode != 0xffff) {
       memset(wszKeyLine, 0, sizeof(wszKeyLine));
       pwszCursor = CmdTbl::GetKeyDescForCommand(0x23, 1);
@@ -606,7 +606,7 @@ void __stdcall ShowRunButtonTooltip() {
       D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, wszKeyLine);
     }
 
-    nKeyCode = CmdTbl::GetKeyForCommand(0x23, 0);
+    nKeyCode = CmdTbl::CmdTblGetCmd(0x23, 0);
     if (nKeyCode != 0xffff) {
       memset(wszKeyLine, 0, sizeof(wszKeyLine));
       pwszCursor = CmdTbl::GetKeyDescForCommand(0x23, 0);
@@ -733,7 +733,7 @@ void __stdcall DrawMenuButton() {
     sGfxData.pDC6 = menubutton;
     sGfxData.nDirection = 0;
     BOOL bMiniPanel;
-    bMiniPanel = ui::GetUIFlag(UI_MINIPANEL);
+    bMiniPanel = ui::UIVisible(UI_MINIPANEL);
     if (bMiniPanel) {
       if (gpPanelMenuButton) {
         nMouseY = Cursor::GetMouseY();
@@ -790,7 +790,7 @@ static void sHandleBeltSlotClick(D2InventoryStrc * pInventory) {
     ::UNIT* nSlotItem = D2Common::INVENTORY::Inventory::GetItemInBeltSlot(pInventory, gnBeltSlotUnderCursor);
     if (!nSlotItem) {
       int32_t bIsBeltable;
-      bIsBeltable = D2Common::ITEMS::Items::GetTxtItemTypesBeltable(pCursorItem_lcl);
+      bIsBeltable = D2Common::ITEMS::Items::ITEMSIsBeltable(pCursorItem_lcl);
       if (bIsBeltable) {
         sHighlightBeltSlot(gnBeltSlotUnderCursor, 1);
         return;
@@ -881,7 +881,7 @@ void __stdcall DrawExperienceBar() {
     }
 
     Inv::GetItemName(gpPanelBeltHoverItem, wszItemName, 0x80);
-    iTmp = D2Common::ITEMS::Items::GetItemQuality(gpPanelBeltHoverItem);
+    iTmp = D2Common::ITEMS::Items::ITEMSDataGetModType(gpPanelBeltHoverItem);
     if (iTmp != 3) {
       SkillDesc::AppendStatBuffText(gpPanelBeltHoverItem, wszStatText, 0x100, 1, nullptr);
     }
@@ -929,7 +929,7 @@ void __stdcall DrawBeltSlots(int32_t nFrameNumber) {
     sGfxData.pDC6 = Invwarn;
     sGfxData.nDirection = 0;
     sGfxData.nFrameNumber = nFrameNumber;
-    BOOL bAnyHostile = ui::GetUIFlag(UI_AUTOMAP);
+    BOOL bAnyHostile = ui::UIVisible(UI_AUTOMAP);
     if (bAnyHostile) {
       bAnyHostile = GAME::Roster::CheckAnyPlayerHostileToMe();
       if (bAnyHostile) {
@@ -986,7 +986,7 @@ static void __stdcall sDrawEquipmentNeedToRepairBody1(int32_t nRepairState, int3
     sGfxData.pDC6 = DuroIcon;
     sGfxData.nDirection = 0;
     sGfxData.nFrameNumber = nIconFrame;
-    BOOL bAutomapShown = ui::GetUIFlag(UI_AUTOMAP);
+    BOOL bAutomapShown = ui::UIVisible(UI_AUTOMAP);
     if (bAutomapShown) {
       bAutomapShown = GAME::Roster::CheckAnyPlayerHostileToMe();
       if (bAutomapShown) {
@@ -1125,7 +1125,7 @@ void __stdcall DrawEquipmentNeedToRepairBody() {
         continue;
       }
 
-      int nMaxDurability = D2Common::Stats::StatsEx::GetMaxDurabilityFromUnit(pItem);
+      int nMaxDurability = D2Common::Stats::StatsEx::StatsGetCurrentMaxDurability(pItem);
       if (!nMaxDurability) {
         continue;
       }
@@ -1138,7 +1138,7 @@ void __stdcall DrawEquipmentNeedToRepairBody() {
           int32_t bIsQuiver = 0;
           if (pItem) {
             if (D2Common::ITEMS::Items::CheckIfItemHasDurability(pItem) && !D2Common::ITEMS::Items::IsStackable(pItem)) {
-              int nMaxDurability = D2Common::Stats::StatsEx::GetMaxDurabilityFromUnit(pItem);
+              int nMaxDurability = D2Common::Stats::StatsEx::StatsGetCurrentMaxDurability(pItem);
               bIsShield = D2Common::ITEMS::Items::ITEMSIsA(pItem, ITEMTYPE_AnyShield);
               bIsQuiver = D2Common::ITEMS::Items::GetTxtItemTypesQuiver(pItem);
               if (nMaxDurability) {
@@ -1185,7 +1185,7 @@ void __stdcall DrawPanelLayout() {
 
     if (bShowHpText || nMouseX >= 0x1e && nMouseX <= 0x1e + 0x50 && nMouseY >= Inv::ScreenSizeY - 0x4b && nMouseY <= Inv::ScreenSizeY - 0xf) {
       int nLife = sGetSmoothedStatValue(STATS_HITPOINTS) >> 8;
-      int nMaxLife = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pPlayer) >> 8;
+      int nMaxLife = D2Common::Stats::StatsEx::StatsGetCurrentMaxHP(pPlayer) >> 8;
       ::UNIT* pUnit = UNIT::Player::GetPlayerUnitUI();
       if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && UnitGetMode(pUnit) != PMODE_DEAD && nLife >= 0 && nLife <= 1) {
         nLife = 1;
@@ -1224,7 +1224,7 @@ void __stdcall DrawLife() {
       return;
     }
 
-    if (ui::GetUIFlag(UI_MINIPANEL)) {
+    if (ui::UIVisible(UI_MINIPANEL)) {
       D2Win::Src::D2WinFont::TextTooltipSetAttributes(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1048), ui::ScreenSizeX / 2 - 1, Inv::ScreenSizeY - 0x27, 0, 1);
     } else {
       D2Win::Src::D2WinFont::TextTooltipSetAttributes(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1047), ui::ScreenSizeX / 2 - 1, Inv::ScreenSizeY - 0x27, 0, 1);
@@ -1366,7 +1366,7 @@ static void __stdcall sClickBelt(D2InventoryStrc * pInventory, int32_t nMouseX, 
       return;
     }
 
-    if (pCursorItem && D2Common::ITEMS::Items::GetTxtItemTypesBeltable(pCursorItem)) {
+    if (pCursorItem && D2Common::ITEMS::Items::ITEMSIsBeltable(pCursorItem)) {
       BOOL bUninterruptable = UNIT::PlayerIsUnInterruptable(pCursorItem);
       if (pBeltItem) {
         if (!bUninterruptable) {
@@ -1420,7 +1420,7 @@ static void sHandleBeltMouseDown(D2InventoryStrc * pInventory, int32_t nMouseX, 
       int32_t nItemXPos;
       gpPanelBeltSlot = 1;
       if (pItem != gpPanelBeltLastHoverItem) {
-        nItemXPos = D2Common::Units::GetXPosFromDynamicPathUnit(pItem);
+        nItemXPos = D2Common::Units::UnitGetGameX(pItem);
         D2Common::DATATBLS::BeltsTbls::GetInvRectFromBeltsTxt(gnBeltPanelState, Inv::nScreenMode, aInvRect, nItemXPos);
         gpPanelBeltHoverItem = pItem;
         gpPanelBeltLastHoverItem = pItem;
@@ -1466,7 +1466,7 @@ static void __stdcall sClickBeltRight(uint32_t nBeltSlot, ::UNIT * pUnit, D2Inve
       return;
     }
 
-    bClickable = ui::GetUIFlag(UI_ESCMENU);
+    bClickable = ui::UIVisible(UI_ESCMENU);
     if (bClickable) {
       return;
     }
@@ -1721,11 +1721,11 @@ void __stdcall DrawBottomPanel() {
       gnBeltPanelState = 2;
     }
 
-    if (!ui::GetUIFlag(UI_BELTROWS) && !gbPanelBeltAnimating) {
+    if (!ui::UIVisible(UI_BELTROWS) && !gbPanelBeltAnimating) {
       gnPanelBeltRowsExpanded = 0;
     }
 
-    if (ui::GetUIFlag(UI_ESCMENU)) {
+    if (ui::UIVisible(UI_ESCMENU)) {
       gnPanelBeltRowsExpanded = 0;
     }
 
@@ -1793,7 +1793,7 @@ void __stdcall DrawBottomPanel() {
             nBeltState = 0;
           }
 
-          bUiFlag = D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEM_FLAG_CURSOR, 0x5d5, ".\\UI\\panel.cpp");
+          bUiFlag = D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pItem, ITEM_FLAG_CURSOR, 0x5d5, ".\\UI\\panel.cpp");
           if (!bUiFlag && (nRectXorLen = D2Common::ITEMS::Items::IsUseable(pItem) , nRectXorLen != 0) && (bUiFlag = UNIT::PlayerIsUnInterruptable(pItem) , !bUiFlag)) {
             if (pItem == gpPanelBeltHoverItem && gpPanelBeltSlot) {
               InitBeltColors();
@@ -1826,8 +1826,8 @@ void __stdcall DrawBottomPanel() {
                 awsHotkeyText[nBeltState] = L'\0';
               }
 
-              nKeyCode = CmdTbl::GetKeyForCommand(gaaBeltSlotHotkeyCommands[nSlotIndex], 1);
-              if (nKeyCode != 0xffff || (nKeyCode = CmdTbl::GetKeyForCommand(gaaBeltSlotHotkeyCommands[nSlotIndex], 0) , nKeyCode != 0xffff)) {
+              nKeyCode = CmdTbl::CmdTblGetCmd(gaaBeltSlotHotkeyCommands[nSlotIndex], 1);
+              if (nKeyCode != 0xffff || (nKeyCode = CmdTbl::CmdTblGetCmd(gaaBeltSlotHotkeyCommands[nSlotIndex], 0) , nKeyCode != 0xffff)) {
                 pwsKeyDesc = CmdTbl::GetKeyDescForCommand(gaaBeltSlotHotkeyCommands[nSlotIndex], 1);
                 D2Lang::Unicode::UNISYS::strcpy(awsHotkeyText, pwsKeyDesc);
                 nRectXorLen = D2Lang::Unicode::UNISYS::strlen(awsHotkeyText);
@@ -1850,7 +1850,7 @@ void __stdcall DrawBottomPanel() {
         nSlotIndex++;
       } while ((int)nSlotIndex < (int)(uint32_t)(uint8_t)sBeltsTxt.nBoxes);
     }
-    if (!(gnBeltPanelState == 2 || (bUiFlag = ui::GetUIFlag(UI_BELTROWS) , bUiFlag != 0) || gnPanelBeltRowsExpanded)) {
+    if (!(gnBeltPanelState == 2 || (bUiFlag = ui::UIVisible(UI_BELTROWS) , bUiFlag != 0) || gnPanelBeltRowsExpanded)) {
       return;
     }
 
@@ -1979,7 +1979,7 @@ void __stdcall InputPanelLeftClickUp(PARAMS * pMsg) {
           pMsg->result = 0;
           Storm::SMsgBreakHandlerChain(pMsg);
         } else if (nX >= ui::ScreenSizeX / 2 - 8 && nX <= ui::ScreenSizeX / 2 + 5 && nY >= Inv::ScreenSizeY - 39 && nY <= Inv::ScreenSizeY - 13) {
-          if (ui::GetUIFlag(UI_MINIPANEL)) {
+          if (ui::UIVisible(UI_MINIPANEL)) {
             ui::SetUIFlag(UI_MINIPANEL, UI_RESET, 0);
           } else {
             ui::SetUIFlag(UI_MINIPANEL, UI_TOGGLE, 0);
@@ -2008,7 +2008,7 @@ void __stdcall InputPanelLeftClickUp(PARAMS * pMsg) {
           } else if (Cursor::GetItemType() == 8) {
             GAME::Msg::D2GSSendInt(0x4c, -1);
           }
-          if (ui::GetUIFlag(UI_SKILLSELECT)) {
+          if (ui::UIVisible(UI_SKILLSELECT)) {
             ui::SetUIFlag(UI_SKILLSELECT, UI_RESET, 0);
           } else {
             ui::SetUIFlag(UI_SKILLSELECT, UI_SET, 0);
@@ -2020,7 +2020,7 @@ void __stdcall InputPanelLeftClickUp(PARAMS * pMsg) {
           } else if (Cursor::GetItemType() == 8) {
             GAME::Msg::D2GSSendInt(0x4c, -1);
           }
-          if (ui::GetUIFlag(UI_SKILLSELECT)) {
+          if (ui::UIVisible(UI_SKILLSELECT)) {
             ui::SetUIFlag(UI_SKILLSELECT, UI_RESET, 0);
           } else {
             ui::SetUIFlag(UI_SKILLSELECT, UI_SET, 0);
@@ -2029,7 +2029,7 @@ void __stdcall InputPanelLeftClickUp(PARAMS * pMsg) {
         } else if (nX >= ui::ScreenSizeX / 2 - 145 && nX <= ui::ScreenSizeX / 2 - 128 && nY >= Inv::ScreenSizeY - 28 && nY <= Inv::ScreenSizeY - 8) {
           GAME::Game::SetGlobalAlwaysRun(!GAME::Game::GetGlobalAlwaysRun());
         } else if (nX >= ui::ScreenSizeX / 2 - 8 && nX <= ui::ScreenSizeX / 2 + 5 && nY >= Inv::ScreenSizeY - 39 && nY <= Inv::ScreenSizeY - 13) {
-          if (ui::GetUIFlag(UI_MINIPANEL)) {
+          if (ui::UIVisible(UI_MINIPANEL)) {
             ui::SetUIFlag(UI_MINIPANEL, UI_RESET, 0);
           } else {
             ui::SetUIFlag(UI_MINIPANEL, UI_TOGGLE, 0);
@@ -2049,7 +2049,7 @@ void __stdcall InputPanelLeftClickUp(PARAMS * pMsg) {
     } else {
       if ((nX >= 117 && nX <= 165 && nY >= Inv::ScreenSizeY - 48 && nY <= Inv::ScreenSizeY)
         || (nX >= ui::ScreenSizeX - 165 && nX <= ui::ScreenSizeX - 117 && nY >= Inv::ScreenSizeY - 48 && nY <= Inv::ScreenSizeY)) {
-        if (ui::GetUIFlag(UI_SKILLSELECT)) {
+        if (ui::UIVisible(UI_SKILLSELECT)) {
           ui::SetUIFlag(UI_SKILLSELECT, UI_RESET, 0);
         }
       }
@@ -2070,7 +2070,7 @@ void __stdcall UpdatePanelFromMode(PARAMS * pMsg) {
       }
       if (gnPanelBeltRowsExpanded) {
         if (CalcBeltSlotIndex(pMsg)) {
-          if (ui::GetUIFlag(UI_BELTROWS)) {
+          if (ui::UIVisible(UI_BELTROWS)) {
             pMsg->useresult = 1;
             pMsg->result = 0;
           }
@@ -2078,7 +2078,7 @@ void __stdcall UpdatePanelFromMode(PARAMS * pMsg) {
           sHandleBeltMouseDown(pPlayer->pInventory, nMouseX, nMouseY);
           return;
         }
-        if (!ui::GetUIFlag(UI_BELTROWS)) {
+        if (!ui::UIVisible(UI_BELTROWS)) {
           gnPanelBeltRowsExpanded = 0;
         }
 

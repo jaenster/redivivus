@@ -158,13 +158,13 @@ TEST_CASE("quests: A1Q4 InitTristramObjects restores Cain at his start spot and 
     // the start object exists: InitFuncCainStartPosition records it and, pending and no Cain,
     // spawns Cain (0x109); then the portal object 0xbd goes up at Cain's feet
     UNIT * pMarker = D2Game::UNIT::SUnit::SpawnUnitByType(tPlayer.pGame, D2Common::Units::UnitGetRoom(tPlayer.pUnit), UNIT_OBJECT, 29,
-                                                                D2Common::Units::GetXPosFromDynamicPathUnit(tPlayer.pUnit) + 3,
-                                                                D2Common::Units::GetYPosFromDynamicPathUnit(tPlayer.pUnit) + 3, 0, 0);
+                                                                D2Common::Units::UnitGetGameX(tPlayer.pUnit) + 3,
+                                                                D2Common::Units::UnitGetGameY(tPlayer.pUnit) + 3, 0, 0);
     REQUIRE(pMarker);
     pData->sSub.nCainSpawnObjectGUID = (int)pMarker->dwId;
     pData->nCainTownPortalGUID = 0;
     A1Q4::InitTristramObjects(tPlayer.pGame, tPlayer.pUnit);
-    CHECK(pData->sSub.nCainStartX == D2Common::Units::GetXPosFromDynamicPathUnit(pMarker));
+    CHECK(pData->sSub.nCainStartX == D2Common::Units::UnitGetGameX(pMarker));
     UNIT * pCain = AddedOfClass(tPlayer.pGame, tSpawn, UNIT_MONSTER, 0x109);
     REQUIRE(pCain);
     CHECK(pData->sSub.bCairnMonsterSaved == 1);
@@ -287,7 +287,7 @@ TEST_CASE("quests: A1Q4 Akara's reward is a rare level 30 ring in Nightmare and 
         CHECK(pQuest->nStateFlagPrev == 0xd);
         CHECK(pQuest->nStateFlag == 6);
         REQUIRE(pRing);
-        CHECK(D2Common::ITEMS::Items::GetItemQuality(pRing) == QUALITY_RARE);
+        CHECK(D2Common::ITEMS::Items::ITEMSDataGetModType(pRing) == QUALITY_RARE);
         CHECK(D2Common::ITEMS::Items::GetItemDataItemLevel(pRing) == aLevel[d - 1]);
         Q::RemoveQuestItemFromPlayer(tPlayer.pGame, tPlayer.pUnit, Code4('r', 'i', 'n', ' '));
     }

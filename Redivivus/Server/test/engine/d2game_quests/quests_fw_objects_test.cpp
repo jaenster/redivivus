@@ -124,7 +124,7 @@ TEST_CASE("quests: framework DispatchObjectEvent routes each object class to its
         if (pA2Q4->bPortalJerhynSpawned) {
             REQUIRE(aBlockers.size() == 1);
             CHECK(pA2Q4->nJerhynObjectGUID == (int)aBlockers[0]->dwId);
-            CHECK(pA2Q4->nHaremBlockerX == Units::GetXPosFromDynamicPathUnit(pHarem) - 2);
+            CHECK(pA2Q4->nHaremBlockerX == Units::UnitGetGameX(pHarem) - 2);
         } else {
             CHECK(aBlockers.empty());
         }

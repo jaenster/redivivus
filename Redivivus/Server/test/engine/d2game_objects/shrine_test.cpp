@@ -37,7 +37,7 @@ UNIT * SpawnShrine(UNIT * pPlayer, int nCode) {
 
 // Life and mana at half, so the refills and exchanges have room to move.
 void HalfLifeAndMana(UNIT * pPlayer) {
-    SetStat(pPlayer, STATS_HITPOINTS, StatsEx::GetMaxLifeFromUnit(pPlayer) / 2);
+    SetStat(pPlayer, STATS_HITPOINTS, StatsEx::StatsGetCurrentMaxHP(pPlayer) / 2);
     SetStat(pPlayer, STATS_MANA, StatsEx::GetMaxManaFromUnit(pPlayer) / 2);
 }
 
@@ -65,7 +65,7 @@ TEST_CASE("d2game objects: a refill shrine fills life and mana and marks the shr
     REQUIRE(pShrine != nullptr);
     HalfLifeAndMana(tHero.pUnit);
     CHECK(Operate(tHero.pUnit, pShrine));
-    CHECK(Stat(tHero.pUnit, STATS_HITPOINTS) == StatsEx::GetMaxLifeFromUnit(tHero.pUnit));
+    CHECK(Stat(tHero.pUnit, STATS_HITPOINTS) == StatsEx::StatsGetCurrentMaxHP(tHero.pUnit));
     CHECK(Stat(tHero.pUnit, STATS_MANA) == StatsEx::GetMaxManaFromUnit(tHero.pUnit));
     // OperateFuncActivateShrine: activating GUID + 1, mode 1 (operating), the update flag.
     CHECK(pShrine->uTypeData.pUnitDataObject->nActivatingPlayerGUID == (int32_t)tHero.pUnit->dwId + 1);
@@ -75,7 +75,7 @@ TEST_CASE("d2game objects: a refill shrine fills life and mana and marks the shr
     // A used shrine refuses a second activation (the nActivatingPlayerGUID guard).
     HalfLifeAndMana(tHero.pUnit);
     CHECK_FALSE(Operate(tHero.pUnit, pShrine));
-    CHECK(Stat(tHero.pUnit, STATS_HITPOINTS) == StatsEx::GetMaxLifeFromUnit(tHero.pUnit) / 2);
+    CHECK(Stat(tHero.pUnit, STATS_HITPOINTS) == StatsEx::StatsGetCurrentMaxHP(tHero.pUnit) / 2);
 }
 
 TEST_CASE("d2game objects: health and mana boost shrines top up their own pool only") {
@@ -87,7 +87,7 @@ TEST_CASE("d2game objects: health and mana boost shrines top up their own pool o
     UNIT * pMana = SpawnShrine(tHero.pUnit, 3);
     REQUIRE(pHealth != nullptr);
     REQUIRE(pMana != nullptr);
-    const int32_t nMaxLife = StatsEx::GetMaxLifeFromUnit(tHero.pUnit);
+    const int32_t nMaxLife = StatsEx::StatsGetCurrentMaxHP(tHero.pUnit);
     const int32_t nMaxMana = StatsEx::GetMaxManaFromUnit(tHero.pUnit);
     HalfLifeAndMana(tHero.pUnit);
     CHECK(Operate(tHero.pUnit, pHealth));
@@ -257,7 +257,7 @@ TEST_CASE("d2game objects: a storm shrine takes Arg0 percent of the player's lif
     UnitScope tScope;
     UNIT * pShrine = SpawnShrine(tHero.pUnit, 19);
     REQUIRE(pShrine != nullptr);
-    const int32_t nMaxLife = StatsEx::GetMaxLifeFromUnit(tHero.pUnit);
+    const int32_t nMaxLife = StatsEx::StatsGetCurrentMaxHP(tHero.pUnit);
     SetStat(tHero.pUnit, STATS_HITPOINTS, nMaxLife);
     CHECK(Operate(tHero.pUnit, pShrine));
     // Storm shrine: "all players and monsters lose 1/2 current HP" (shrines.txt Arg0 50).
@@ -280,7 +280,7 @@ TEST_CASE("d2game objects: a portal shrine used in town opens no portal") {
     REQUIRE(pShrine != nullptr);
     CHECK(Operate(tHero.pUnit, pShrine));
     // ShrinesPortalShrineFunc asks SpawnPortal for objects.txt 0x3b (59, Portal), which refuses a
-    // caster standing in town (DrlgRoomIsRoomInTown) for any destination but the cow level and
+    // caster standing in town (DungeonTestRoomTown) for any destination but the cow level and
     // Uber rooms with class 0x3c. The shrine itself is used all the same.
     int nPortals = 0;
     for (UNIT * p : AddedOfType(tScope, UNIT_OBJECT)) {
@@ -310,8 +310,8 @@ TEST_CASE("d2game objects: CanTargetMonster accepts only a hostile living monste
     REQUIRE(tPlayer.Ok());
     UNIT * p = tPlayer.pUnit;
     UnitScope tScope;
-    const int nX = D2Common::Units::GetXPosFromDynamicPathUnit(p);
-    const int nY = D2Common::Units::GetYPosFromDynamicPathUnit(p);
+    const int nX = D2Common::Units::UnitGetGameX(p);
+    const int nY = D2Common::Units::UnitGetGameY(p);
     UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(Town().pGame, D2Common::Units::UnitGetRoom(p), 0, nX + 2, nY, MMODE_NEUTRAL);
     REQUIRE(pMon != nullptr);
     using D2Game::Objects::ObjectsMode::CanTargetMonster;
@@ -336,8 +336,8 @@ TEST_CASE("d2game objects: the monster shrine makes the nearest hostile monster 
     REQUIRE(tPlayer.Ok());
     UNIT * p = tPlayer.pUnit;
     UnitScope tScope;
-    const int nX = D2Common::Units::GetXPosFromDynamicPathUnit(p);
-    const int nY = D2Common::Units::GetYPosFromDynamicPathUnit(p);
+    const int nX = D2Common::Units::UnitGetGameX(p);
+    const int nY = D2Common::Units::UnitGetGameY(p);
     UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(Town().pGame, D2Common::Units::UnitGetRoom(p), 0, nX + 2, nY + 1, MMODE_NEUTRAL);
     REQUIRE(pMon != nullptr);
     REQUIRE(D2Game::Objects::ObjectsMode::CanTargetMonster(pMon, p) == 1u);
@@ -346,7 +346,7 @@ TEST_CASE("d2game objects: the monster shrine makes the nearest hostile monster 
     UNIT * pShrine = SpawnShrine(p, 20);
     REQUIRE(pShrine != nullptr);
     Operate(p, pShrine);
-    // GetNearestTestedUnit with CanTargetMonster finds it; PromoteToUnique sets the unique type bit
+    // UnitFindNearestXY with CanTargetMonster finds it; PromoteToUnique sets the unique type bit
     // (eMonsterType |= 1) and the summoner flag.
     CHECK((pMon->uTypeData.ptMonsterInfo->eMonsterType & 1) != 0);
     CHECK((pMon->eUnitFlags & UNITFLAG_SUMMONER) != 0);

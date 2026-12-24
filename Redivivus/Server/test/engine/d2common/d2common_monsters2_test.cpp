@@ -368,7 +368,7 @@ TEST_CASE("d2common: a monster's light radius is its brightest drawn item") {
                 continue;
             }
             int nItem = -1;
-            D2ItemsTxt * pItem = D2Common::DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(nCode, &nItem);
+            D2ItemsTxt * pItem = D2Common::DATATBLS::ItemTbls::DataTablesGetItemStatsByCode(nCode, &nItem);
             if (pItem && (int)(uint8_t)pItem->bLightRadius > nExpected) {
                 nExpected = (uint8_t)pItem->bLightRadius;
             }

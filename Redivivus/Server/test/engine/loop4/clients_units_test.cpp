@@ -41,11 +41,11 @@ namespace SUnit = D2Game::UNIT::SUnit;
 namespace Dungeon = D2Common::DUNGEON::Dungeon;
 
 int X(UNIT * p) {
-    return D2Common::Units::GetXPosFromDynamicPathUnit(p);
+    return D2Common::Units::UnitGetGameX(p);
 }
 
 int Y(UNIT * p) {
-    return D2Common::Units::GetYPosFromDynamicPathUnit(p);
+    return D2Common::Units::UnitGetGameY(p);
 }
 
 // The level of the room the unit stands in (the client's own room follows on its next update).

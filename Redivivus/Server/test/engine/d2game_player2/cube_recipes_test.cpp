@@ -92,7 +92,7 @@ TEST_CASE("d2game player: cube three magic rings make a magic amulet and back") 
         UNIT * pOut = c.Only();
         REQUIRE(pOut != nullptr);
         CHECK(pOut->nClassId == ClassIdOf("amu"));
-        CHECK(CItems::GetItemQuality(pOut) == QUALITY_MAGIC);
+        CHECK(CItems::ITEMSDataGetModType(pOut) == QUALITY_MAGIC);
     }
     {
         Cube c;
@@ -104,7 +104,7 @@ TEST_CASE("d2game player: cube three magic rings make a magic amulet and back") 
         UNIT * pOut = c.Only();
         REQUIRE(pOut != nullptr);
         CHECK(pOut->nClassId == ClassIdOf("rin"));
-        CHECK(CItems::GetItemQuality(pOut) == QUALITY_MAGIC);
+        CHECK(CItems::ITEMSDataGetModType(pOut) == QUALITY_MAGIC);
     }
     // Normal-quality rings do not exist, but rare ones do: "mag" refuses them.
     {
@@ -132,7 +132,7 @@ TEST_CASE("d2game player: cube item-type inputs make a new normal item") {
         UNIT * pOut = c.Only();
         REQUIRE(pOut != nullptr);
         CHECK(pOut->nClassId == ClassIdOf(r[2]));
-        CHECK(CItems::GetItemQuality(pOut) == QUALITY_NORMAL);
+        CHECK(CItems::ITEMSDataGetModType(pOut) == QUALITY_NORMAL);
     }
 }
 
@@ -151,7 +151,7 @@ TEST_CASE("d2game player: cube the garnet ring recipe forces its prefix") {
     REQUIRE(pOut != nullptr);
     CHECK(UnitGetId(pOut) != nOld);
     CHECK(pOut->nClassId == ClassIdOf("rin"));
-    CHECK(CItems::GetItemQuality(pOut) == QUALITY_MAGIC);
+    CHECK(CItems::ITEMSDataGetModType(pOut) == QUALITY_MAGIC);
     // The engine numbers affixes over one table, suffixes first; the row it names is magicprefix.txt
     // row 372, "Garnet".
     const D2MagicAffixTxt * pAffix = D2Common::DATATBLS::ItemTbls::MagicaffixesGetLine(CItems::GetMagicPrefix(pOut, 0));
@@ -176,7 +176,7 @@ TEST_CASE("d2game player: cube three perfect gems reroll a magic item of the sam
     REQUIRE(pOut != nullptr);
     CHECK(UnitGetId(pOut) != nOld);
     CHECK(pOut->nClassId == ClassIdOf("ssd"));
-    CHECK(CItems::GetItemQuality(pOut) == QUALITY_MAGIC);
+    CHECK(CItems::ITEMSDataGetModType(pOut) == QUALITY_MAGIC);
 }
 
 // Row 61: "any,rar" + "skz,qty=6" -> "usetype,rar".
@@ -196,7 +196,7 @@ TEST_CASE("d2game player: cube six perfect skulls reroll a rare item") {
     UNIT * pOut = c.Only();
     REQUIRE(pOut != nullptr);
     CHECK(pOut->nClassId == ClassIdOf("rin"));
-    CHECK(CItems::GetItemQuality(pOut) == QUALITY_RARE);
+    CHECK(CItems::ITEMSDataGetModType(pOut) == QUALITY_RARE);
 }
 
 // Row 71: "ring,mag" + jew + r11 + gpb -> "usetype,crf" (the hit power ring), mods thorns 3..6 and
@@ -213,7 +213,7 @@ TEST_CASE("d2game player: cube a crafting recipe makes a crafted item with its r
     UNIT * pOut = c.Only();
     REQUIRE(pOut != nullptr);
     CHECK(pOut->nClassId == ClassIdOf("rin"));
-    CHECK(CItems::GetItemQuality(pOut) == QUALITY_CRAFTED);
+    CHECK(CItems::ITEMSDataGetModType(pOut) == QUALITY_CRAFTED);
     const int32_t nThorns = Stat(pOut, STATS_ITEM_ATTACKERTAKESDAMAGE);
     CHECK(nThorns >= 3);
     CHECK(nThorns <= 6);
@@ -234,7 +234,7 @@ TEST_CASE("d2game player: cube a low quality weapon becomes a normal one") {
             UNIT * pOut = c.Only();
             REQUIRE(pOut != nullptr);
             CHECK(pOut->nClassId == ClassIdOf("ssd"));
-            CHECK(CItems::GetItemQuality(pOut) == QUALITY_NORMAL);
+            CHECK(CItems::ITEMSDataGetModType(pOut) == QUALITY_NORMAL);
         } else {
             CHECK(c.Contents().size() == 3);
         }
@@ -344,7 +344,7 @@ TEST_CASE("d2game player: cube a basic unique weapon is upgraded to its exceptio
     REQUIRE(c.Ok());
     UNIT * pAxe = c.Put("hax", QUALITY_UNIQUE);
     REQUIRE(pAxe != nullptr);
-    REQUIRE(CItems::GetItemQuality(pAxe) == QUALITY_UNIQUE);
+    REQUIRE(CItems::ITEMSDataGetModType(pAxe) == QUALITY_UNIQUE);
     for (const char * sz : {"r08", "r12", "gpg"}) {
         REQUIRE(c.Put(sz) != nullptr);
     }
@@ -352,7 +352,7 @@ TEST_CASE("d2game player: cube a basic unique weapon is upgraded to its exceptio
     UNIT * pOut = c.Only();
     REQUIRE(pOut != nullptr);
     CHECK(pOut->nClassId == ClassIdOf("9ha"));
-    CHECK(CItems::GetItemQuality(pOut) == QUALITY_UNIQUE);
+    CHECK(CItems::ITEMSDataGetModType(pOut) == QUALITY_UNIQUE);
 }
 
 // Rows 15 and 147: "weap,sock" + "gem2,qty=3" and "weap,mag" + "gem0,qty=3" -> "usetype,mag" with
@@ -381,7 +381,7 @@ TEST_CASE("d2game player: cube three gems make a magic weapon with one or two so
         UNIT * pOut = c.Only();
         REQUIRE(pOut != nullptr);
         CHECK(pOut->nClassId == ClassIdOf("lsd"));
-        CHECK(CItems::GetItemQuality(pOut) == QUALITY_MAGIC);
+        CHECK(CItems::ITEMSDataGetModType(pOut) == QUALITY_MAGIC);
         CHECK(CItems::GetSocketsCount(pOut) >= 1);
         CHECK(CItems::GetSocketsCount(pOut) <= 2);
     }
@@ -446,7 +446,7 @@ TEST_CASE("d2game player: cube an item-type output picks a random polearm") {
     UNIT * pOut = c.Only();
     REQUIRE(pOut != nullptr);
     CHECK(CItems::ITEMSIsA(pOut, ITEMTYPE_Polearm) != 0);
-    CHECK(CItems::GetItemQuality(pOut) == QUALITY_MAGIC);
+    CHECK(CItems::ITEMSDataGetModType(pOut) == QUALITY_MAGIC);
     const D2MagicAffixTxt * pAffix = D2Common::DATATBLS::ItemTbls::MagicaffixesGetLine(CItems::GetMagicPrefix(pOut, 0));
     REQUIRE(pAffix != nullptr);
     CHECK(strcmp(pAffix->name, "Savage") == 0);

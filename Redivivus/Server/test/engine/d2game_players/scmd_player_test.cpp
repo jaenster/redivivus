@@ -465,10 +465,10 @@ TEST_CASE("d2game clients: the id and name tables find the joined client") {
     CHECK(Clients::GetPlayerNameByClientId((int32_t)t.nClientId, szOut) == 0);
     CHECK(strcmp(szOut, "ClientLookup") == 0);
     CHECK(Clients::GetPlayerNameByClientId(0x7ffffffe, nullptr) == 1);
-    // GetClientByToken holds the id table's lock on success; LeaveCriticalSectionClientById drops it.
-    CHECK(Clients::GetClientByToken(t.nClientId) == t.pClient);
+    // ClientOpenFromId holds the id table's lock on success; LeaveCriticalSectionClientById drops it.
+    CHECK(Clients::ClientOpenFromId(t.nClientId) == t.pClient);
     Clients::LeaveCriticalSectionClientById(t.nClientId);
-    CHECK(Clients::GetClientByToken(0x7ffffffd) == nullptr);
+    CHECK(Clients::ClientOpenFromId(0x7ffffffd) == nullptr);
     // The fixture leaves the client fully joined, connection state 4.
     CHECK(Clients::QServerIsClientAllowedToJoin(t.nClientId, 4) == 1);
     CHECK(Clients::QServerIsClientAllowedToJoin(t.nClientId, 3) == 0);

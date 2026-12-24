@@ -4,7 +4,7 @@
   "file": "Source/D2Common/DataTbls/ItemStats.cpp",
   "functions": [
     {
-      "name": "ItemStatCostGetLine",
+      "name": "DataTablesGetStatsDesc",
       "address": "0045c4f0",
       "lines": [
         {
@@ -15,7 +15,7 @@
       "namespace": "D2Common::DATATBLS::ItemStats",
       "definedIn": "D2Common/DATATBLS/ItemStats.inline.h",
       "calledFunctions": [
-        "ItemStatCostGetLine"
+        "DataTablesGetStatsDesc"
       ],
       "usedTypes": [
         "D2ItemStatCostTxt",
@@ -133,7 +133,7 @@
       ]
     },
     {
-      "name": "GetStateGfxFlag",
+      "name": "StatsTestStateChanged",
       "address": "00639e90",
       "lines": [
         {
@@ -143,7 +143,7 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemStats",
       "calledFunctions": [
-        "GetStateGfxFlag",
+        "StatsTestStateChanged",
         "GetUnitGfxFlags"
       ],
       "usedTypes": [
@@ -702,7 +702,7 @@
       ]
     },
     {
-      "name": "UnitsIsShapeshifted",
+      "name": "StatsUnitIsDisguised",
       "address": "0063a400",
       "lines": [
         {
@@ -712,7 +712,7 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemStats",
       "calledFunctions": [
-        "UnitsIsShapeshifted"
+        "StatsUnitIsDisguised"
       ],
       "usedTypes": [
         "UNIT"

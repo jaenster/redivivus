@@ -106,8 +106,8 @@ TEST_CASE("items4: the companion chests are objects 0xa2 on the chest and 0xa0 o
     UnitScope tScope;
     UNIT * pChest = Chest(tPlayer.pUnit, 0);
     REQUIRE(pChest != nullptr);
-    const int nX = D2Common::Units::GetXPosFromDynamicPathUnit(pChest);
-    const int nY = D2Common::Units::GetYPosFromDynamicPathUnit(pChest);
+    const int nX = D2Common::Units::UnitGetGameX(pChest);
+    const int nY = D2Common::Units::UnitGetGameY(pChest);
     // 0x00582380: CreateUnit(2, 0xa2, x, y) then, when x+1 is inside the room, CreateUnit(2, 0xa0, x+1, y);
     // SetSparklyChestFlag(2) on each.
     OMode::ObjmodeSpawnCompanionChests(tPlayer.pGame, pChest);
@@ -115,10 +115,10 @@ TEST_CASE("items4: the companion chests are objects 0xa2 on the chest and 0xa0 o
     std::vector<UNIT *> aA0 = AddedOfClass(tScope, UNIT_OBJECT, 0xa0);
     REQUIRE(aA2.size() == 1u);
     REQUIRE(aA0.size() == 1u);
-    CHECK(D2Common::Units::GetXPosFromDynamicPathUnit(aA2[0]) == nX);
-    CHECK(D2Common::Units::GetYPosFromDynamicPathUnit(aA2[0]) == nY);
-    CHECK(D2Common::Units::GetXPosFromDynamicPathUnit(aA0[0]) == nX + 1);
-    CHECK(D2Common::Units::GetYPosFromDynamicPathUnit(aA0[0]) == nY);
+    CHECK(D2Common::Units::UnitGetGameX(aA2[0]) == nX);
+    CHECK(D2Common::Units::UnitGetGameY(aA2[0]) == nY);
+    CHECK(D2Common::Units::UnitGetGameX(aA0[0]) == nX + 1);
+    CHECK(D2Common::Units::UnitGetGameY(aA0[0]) == nY);
     CHECK(D2Game::UNIT::SUnit::GetSparklyChestFlag(aA2[0]) == 2);
     CHECK(D2Game::UNIT::SUnit::GetSparklyChestFlag(aA0[0]) == 2);
 }

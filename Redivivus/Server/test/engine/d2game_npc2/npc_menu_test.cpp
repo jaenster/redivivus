@@ -197,8 +197,8 @@ TEST_CASE("npc2: Charsi imbues a normal item into a rare of the same class at cl
     CHECK(D2Game::UNIT::SUnit::FindUnitFromTable(tPlayer.pGame, UNIT_ITEM, nItem) == nullptr);
     UNIT * pRare = FindCarried(tPlayer, nClass, aBefore);
     REQUIRE(pRare != nullptr);
-    CHECK(It::CItems::GetItemQuality(pRare) == QUALITY_RARE);
-    CHECK(It::CItems::CheckItemFlag(pRare, ITEM_FLAG_IDENTIFIED, __LINE__, (char *)__FILE__) != 0);
+    CHECK(It::CItems::ITEMSDataGetModType(pRare) == QUALITY_RARE);
+    CHECK(It::CItems::ITEMSDataTestFlagsDebug(pRare, ITEM_FLAG_IDENTIFIED, __LINE__, (char *)__FILE__) != 0);
     CHECK(It::CItems::GetItemDataItemLevel(pRare) == 34);
     // DeactivateToolsOfTrade: completed, the pending reward cleared.
     CHECK(QT::Has(pRecord, QUEST_ToolsOfTheTrade, QUESTSTATE_Completed));
@@ -241,7 +241,7 @@ TEST_CASE("npc2: Akara's respec refunds the spent stat and skill points") {
     // ClearSkills (00570360): the class skill's levels into newskills.
     CHECK(SX::GetUnitStat(pUnit, STATS_NEWSKILLS, 0) == 3);
     D2SkillStrc * pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, (eD2Skills)6, -1);
-    CHECK((pSkill == nullptr || D2Common::Skills::GetSkillLevel(pUnit, pSkill, 0) == 0));
+    CHECK((pSkill == nullptr || D2Common::Skills::SkillsGetLevel(pUnit, pSkill, 0) == 0));
     // DeactivateRespecQuest (0058fd50).
     CHECK(QT::Has(pRecord, QUEST_Respec, QUESTSTATE_Completed));
     CHECK_FALSE(QT::Has(pRecord, QUEST_Respec, QUESTSTATE_RewardAwaits));
@@ -291,8 +291,8 @@ TEST_CASE("npc2: Larzuk sockets a normal item to its maximum and a rare with one
         CHECK(HandItem(tPlayer) == nullptr);
         UNIT * pNew = FindCarried(tPlayer, nClass, aBefore);
         REQUIRE(pNew != nullptr);
-        CHECK(It::CItems::GetItemQuality(pNew) == r.eQuality);
-        CHECK(It::CItems::CheckItemFlag(pNew, ITEM_FLAG_SOCKETED, __LINE__, (char *)__FILE__) != 0);
+        CHECK(It::CItems::ITEMSDataGetModType(pNew) == r.eQuality);
+        CHECK(It::CItems::ITEMSDataTestFlagsDebug(pNew, ITEM_FLAG_SOCKETED, __LINE__, (char *)__FILE__) != 0);
         CHECK(It::Stat(pNew, STATS_ITEM_NUMSOCKETS) == r.nSockets);
         // A5Q1 ClaimReward: completed, reward cleared.
         CHECK(QT::Has(pRecord, QUEST_SiegeOnHaggorath, QUESTSTATE_Completed));
@@ -333,7 +333,7 @@ TEST_CASE("npc2: Anya writes the player's name on a nameable item") {
     CHECK(FindAccept(tPlayer.Drain()).nType == 6);
     UNIT * pNamed = FindCarried(tPlayer, nClass, aBefore);
     REQUIRE(pNamed != nullptr);
-    CHECK((It::CItems::GetItemDataD2ItemFlag(pNamed) & ITEM_FLAG_PLAYERNAME) != 0);
+    CHECK((It::CItems::ITEMSDataGetFlags(pNamed) & ITEM_FLAG_PLAYERNAME) != 0);
     CHECK(strcmp(It::CItems::GetItemDataPlayerName(pNamed), D2Common::Units::UnitGetPlayerInfo(tPlayer.pUnit)->szCharName) == 0);
     CHECK(QT::Has(pRecord, QUEST_BetrayalOfHaggorath, QUESTSTATE_Completed));
     CHECK_FALSE(QT::Has(pRecord, QUEST_BetrayalOfHaggorath, QUESTSTATE_RewardAwaits));

@@ -531,7 +531,7 @@
       "namespace": "D2Game::ITEMS::Items::Drop",
       "calledFunctions": [
         "IsUniqueAlreadyDropped",
-        "GetItemQuality",
+        "ITEMSDataGetModType",
         "GetItemDataFileIndex"
       ],
       "usedTypes": [
@@ -729,7 +729,7 @@
       "calledFunctions": [
         "UnitGetModuloFromSeed",
         "RollSocketCount",
-        "GetItemQuality",
+        "ITEMSDataGetModType",
         "GetItemsTxtHasInv",
         "IsStackable",
         "GetMaxSockCount",
@@ -780,7 +780,7 @@
         "sApplyEthereal",
         "ITEMSIsA",
         "CheckIfItemHasDurability",
-        "GetItemQuality",
+        "ITEMSDataGetModType",
         "IsQuestItem",
         "GetItemSeed",
         "UnitGetModuloFromSeed",
@@ -1209,7 +1209,7 @@
         "IsQuestItem",
         "CheckItemDataItemQualityIsMagicOrBetter",
         "GetTxtItemTypesRare",
-        "GetItemQuality",
+        "ITEMSDataGetModType",
         "IsUnique",
         "GetTxtItemTypesNormal",
         "GetItemSeed",
@@ -1320,7 +1320,7 @@
         "ITEMSIsA",
         "IsStackable",
         "GetItemsTxtMinStack",
-        "GetMaxStack",
+        "ITEMSGetMaxStack",
         "GetItemsTxtSpawnStack",
         "RandomRandomNumberSelector",
         "CheckItemDataItemQualityIsMagicOrBetter",
@@ -1331,7 +1331,7 @@
         "RollBetweenMinAndMax",
         "SetItemDataVariant",
         "ApplyQualityAndAffixes",
-        "GetStatListByStateOrFlagsIfNotExists",
+        "StatsGetListWithStateOrFlag",
         "AllocStatList",
         "AttachStatListToUnit",
         "D2AddStatToStatsListEx",
@@ -1696,7 +1696,7 @@
         "memset",
         "GetItemDataItemVersion",
         "GetItemDataItemLevel",
-        "GetItemQuality",
+        "ITEMSDataGetModType",
         "GetXPos",
         "GetYPos",
         "ITEMSGetType",
@@ -1707,11 +1707,11 @@
         "exit",
         "GetModSeed",
         "GetItemDataFileIndex",
-        "GetItemDataD2ItemFlag",
+        "ITEMSDataGetFlags",
         "GetUnitStat",
         "GetItemDataPlayerName",
         "GetItemDataEarLevel",
-        "CheckItemFlag"
+        "ITEMSDataTestFlagsDebug"
       ],
       "usedTypes": [
         "D2ItemGenContextStrc",
@@ -2050,7 +2050,7 @@
       "calledFunctions": [
         "CalcDespawnTimer",
         "IsQuestItem",
-        "GetItemQuality",
+        "ITEMSDataGetModType",
         "ITEMSGetType",
         "StatsGetCurrentStat",
         "IsSocketable"
@@ -2201,10 +2201,10 @@
       "namespace": "D2Game::ITEMS::Items::Drop",
       "calledFunctions": [
         "RemoveRuneword",
-        "GetItemDataD2ItemFlag",
+        "ITEMSDataGetFlags",
         "EditItemDataItemFlag",
         "SetMagixPrefix",
-        "GetStatListByStateOrFlagsIfNotExists",
+        "StatsGetListWithStateOrFlag",
         "RemoveAndRecalc",
         "FreeStatList"
       ],
@@ -2319,7 +2319,7 @@
         "CheckFlag",
         "GetItemDataItemVersion",
         "ITEMSIsA",
-        "GetItemDataD2ItemFlag",
+        "ITEMSDataGetFlags",
         "GetMaxSockCount",
         "GetModSeed",
         "RollSocketCount",
@@ -2437,7 +2437,7 @@
         "SpawnGoldInRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "LevelsGetMonLvlForDifficulty",
-        "ConvertItemCodeToClassIdAndGetItemsTxtLine",
+        "DataTablesGetItemStatsByCode",
         "DungeonFindRoomGame",
         "memset",
         "CreateItemInstance",
@@ -2602,7 +2602,7 @@
       "calledFunctions": [
         "SpawnMiscItem",
         "DrlgRoomGetLevelIdFromRoom",
-        "DrlgRoomIsRoomInTown",
+        "DungeonTestRoomTown",
         "LevelsGetMonLvlForDifficulty",
         "RollMiscItemClass",
         "DungeonFindRoomGame",
@@ -2821,15 +2821,15 @@
         "CheckIfItemHasDurability",
         "GetTxtItemTypesThrowable",
         "StatsGetCurrentStat",
-        "CheckItemFlag",
+        "ITEMSDataTestFlagsDebug",
         "BreakItem",
         "GetItemDataItemVersion",
         "SetUnitStat",
         "UnitGetClient",
         "SendUpdateItemStats",
         "PlrModesCheckWeaponQuantityAndDurability",
-        "GetMaxDurabilityFromUnit",
-        "GetMaxStack",
+        "StatsGetCurrentMaxDurability",
+        "ITEMSGetMaxStack",
         "RefreshDurability"
       ],
       "usedTypes": [
@@ -2869,7 +2869,7 @@
       "namespace": "D2Game::ITEMS::Items::Drop",
       "calledFunctions": [
         "SpawnGoldPiles",
-        "ConvertItemCodeToClassIdAndGetItemsTxtLine",
+        "DataTablesGetItemStatsByCode",
         "UnitGetRoom",
         "GetCoords",
         "DungeonFindRoomGame",
@@ -2929,7 +2929,7 @@
       "namespace": "D2Game::ITEMS::Items::Drop",
       "calledFunctions": [
         "DropEarOnPvpDeath",
-        "ConvertItemCodeToClassIdAndGetItemsTxtLine",
+        "DataTablesGetItemStatsByCode",
         "GetCoords",
         "UnitGetRoom",
         "FindBestSpotToSpawnItem",

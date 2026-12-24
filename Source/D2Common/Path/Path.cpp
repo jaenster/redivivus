@@ -616,7 +616,7 @@ static uint32_t sCanMonsterPathInArea(UNIT * pUnit, uint16_t * pPathData) {
       pRoom = Collision::DungeonFindRoomGame(pRoom, nTargetX, nTargetY);
     }
 
-    return !DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom);
+    return !DUNGEON::Dungeon::DungeonTestRoomTown(pRoom);
 }
 
 // 1.14d mac: 001802ee
@@ -674,7 +674,7 @@ int32_t __stdcall GetInteractSize(UNIT * pUnit, int32_t nSizeX) {
     int nSize;
     if ((uint32_t)nSizeX <= 3) {
       nSize = gaUnitTypeInteractSizes[nSizeX];
-      if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) == UNIT_MONSTER && Monsters::MONSTERS::CanBeInTown(pUnit) && !DATATBLS::MonsterTbls::MonStatsGetFlagsByBitOffset(UnitGetClass(pUnit), MONFLAG_INTERACT)) {
+      if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) == UNIT_MONSTER && Monsters::MONSTERS::CanBeInTown(pUnit) && !DATATBLS::MonsterTbls::MonsterClassTestFlag(UnitGetClass(pUnit), MONFLAG_INTERACT)) {
         switch (nSize) {
           case 1:
             nSize = 3;
@@ -1550,7 +1550,7 @@ void __stdcall AddUnitCollision(UNIT * pUnit) {
         }
         case UNIT_OBJECT: {
           int32_t nCollisionType = Units::GetCollisionType(pUnit);
-          Collision::AddCollisionVector(Units::UnitGetRoom(pUnit), Units::GetXPosFromDynamicPathUnit(pUnit), Units::GetYPosFromDynamicPathUnit(pUnit), Units::GetUnitSizeX(pUnit), Units::GetUnitSizeY(pUnit), nCollisionType);
+          Collision::AddCollisionVector(Units::UnitGetRoom(pUnit), Units::UnitGetGameX(pUnit), Units::UnitGetGameY(pUnit), Units::UnitCalculateSizeX(pUnit), Units::UnitCalculateSizeY(pUnit), nCollisionType);
           return;
         }
       }
@@ -1558,7 +1558,7 @@ void __stdcall AddUnitCollision(UNIT * pUnit) {
 
     int32_t nPosY = Units::GetYPosFromDynamicPathUnitInline(pUnit);
     int32_t nPosX = Units::GetXPosFromDynamicPathUnitInline(pUnit);
-    Collision::AddCollisionWidth(Units::UnitGetRoom(pUnit), nPosX, nPosY, Units::GetUnitSizeX(pUnit), Units::GetCollisionType(pUnit));
+    Collision::AddCollisionWidth(Units::UnitGetRoom(pUnit), nPosX, nPosY, Units::UnitCalculateSizeX(pUnit), Units::GetCollisionType(pUnit));
 }
 
 // Removes a unit's collision footprint from its room's collision grid, choosing the removal method by unit type. For players (Dead anim) and monsters (Kick/Death anim), and any unit when forced via bForce, it removes using the dynamic path's target coords + nUnitWidth (RemoveCollisionType). For objects it removes a size-X box at the unit's position (RemoveCollisionWidth). For other unit types it removes a full sizeX-by-sizeY rectangle (RemoveCollisionVector). Objects/monsters that have no collision and aren't forced (bForce==0) return 0 without acting. Position is read from the static path (objects/types 4-5) or dynamic path Get X/YPos. Returns 1 if collision was removed, 0 if skipped. Called before moving a unit so its old footprint is cleared.
@@ -1593,7 +1593,7 @@ BOOL __stdcall RemoveUnitCollision(UNIT * pUnit, int32_t bForce) {
         if (Units::HasCollision(pUnit) || bForce) {
           nPosY = Units::GetYPosFromDynamicPathUnitInline(pUnit);
           nPosX = Units::GetXPosFromDynamicPathUnitInline(pUnit);
-          Collision::RemoveCollisionVector(Units::UnitGetRoom(pUnit), nPosX, nPosY, Units::GetUnitSizeX(pUnit), Units::GetUnitSizeY(pUnit), Units::GetCollisionType(pUnit));
+          Collision::RemoveCollisionVector(Units::UnitGetRoom(pUnit), nPosX, nPosY, Units::UnitCalculateSizeX(pUnit), Units::UnitCalculateSizeY(pUnit), Units::GetCollisionType(pUnit));
           return 1;
         }
         return 0;
@@ -1601,7 +1601,7 @@ BOOL __stdcall RemoveUnitCollision(UNIT * pUnit, int32_t bForce) {
         {
           nPosY = Units::GetYPosFromDynamicPathUnitInline(pUnit);
           nPosX = Units::GetXPosFromDynamicPathUnitInline(pUnit);
-          Collision::RemoveCollisionWidth(Units::UnitGetRoom(pUnit), nPosX, nPosY, Units::GetUnitSizeX(pUnit), Units::GetCollisionType(pUnit));
+          Collision::RemoveCollisionWidth(Units::UnitGetRoom(pUnit), nPosX, nPosY, Units::UnitCalculateSizeX(pUnit), Units::GetCollisionType(pUnit));
           return 1;
         }
     }
@@ -1756,7 +1756,7 @@ uint32_t __stdcall CalcPath(D2DynamicPathStrc * pPath, UNIT * pUnit, int32_t bIg
     D2_STALE_TARGET_READ("CalcPath", pPath);
     pPath->eCollisionFlag = 0;
     if (pTargetUnit) {
-      if (!Units::GetXPosFromDynamicPathUnit(pTargetUnit) || !Units::GetYPosFromDynamicPathUnit(pTargetUnit)) {
+      if (!Units::UnitGetGameX(pTargetUnit) || !Units::UnitGetGameY(pTargetUnit)) {
         return 0;
       }
     }
@@ -1789,7 +1789,7 @@ uint32_t __stdcall CalcPath(D2DynamicPathStrc * pPath, UNIT * pUnit, int32_t bIg
               pTargetUnit = pPath->hTarget;
               BOOL bTargetCollisionRemoved = FALSE;
               RemoveUnitCollision(pUnit, 0);
-              if (pTargetUnit && Units::GetUnitSizeX(pTargetUnit) && (pPath->dwFlags & 0x800)) {
+              if (pTargetUnit && Units::UnitCalculateSizeX(pTargetUnit) && (pPath->dwFlags & 0x800)) {
                 bTargetCollisionRemoved = RemoveUnitCollision(pTargetUnit, 0);
               }
 
@@ -1890,7 +1890,7 @@ void __stdcall AllocDynamicPath(D2PoolManagerStrc * pMemory, ROOM * pRoom, int32
 
     pUnit->pPath.pDynamicPath = pDynamicPath;
     pDynamicPath->hUnit = pUnit;
-    pDynamicPath->nUnitSize = Units::GetUnitSizeX(pUnit);
+    pDynamicPath->nUnitSize = Units::UnitCalculateSizeX(pUnit);
     pDynamicPath->nCollisionPattern = GetInteractSize(pUnit, pDynamicPath->nUnitSize);
 
     pDynamicPath->Coords.tFixed.x = (nX << 16) + 0x8000;
@@ -1930,7 +1930,7 @@ void __stdcall AllocDynamicPath(D2PoolManagerStrc * pMemory, ROOM * pRoom, int32
           exit(-1);
         }
 
-        int32_t nBaseId = DATATBLS::MonsterTbls::MonStatsGetBaseId(pUnit);
+        int32_t nBaseId = DATATBLS::MonsterTbls::MonsterGetClassBase(pUnit);
         if (nBaseId >= 0 && nBaseId < ITEMS::Items::sgptDataTable->nMonsterStats) {
           switch (nBaseId) {
             case MonsterUnitGhost1:
@@ -2022,7 +2022,7 @@ void __stdcall SetCorpseCollision(UNIT * pUnit, int32_t bServer) {
     Path::SnapPositionToTile(pDynamicPath);
 }
 
-// Restores a monster's collision footprint after it was temporarily suppressed (nCollisionFlag==0x8000). Recomputes the effective unit width via GetUnitSizeX/GetInteractSize, then overrides it to 5 for specific large-body monster classes (base IDs 0x26, 0x9D, 0x9E, 0x13F). Removes the old collision cell, updates nUnitWidth, changes the collision type back to COLLIDE_MONSTER, and re-adds the unit. No-ops if bSkip!=0, unit is not a monster, or path is missing.
+// Restores a monster's collision footprint after it was temporarily suppressed (nCollisionFlag==0x8000). Recomputes the effective unit width via UnitCalculateSizeX/GetInteractSize, then overrides it to 5 for specific large-body monster classes (base IDs 0x26, 0x9D, 0x9E, 0x13F). Removes the old collision cell, updates nUnitWidth, changes the collision type back to COLLIDE_MONSTER, and re-adds the unit. No-ops if bSkip!=0, unit is not a monster, or path is missing.
 // 1.14d mac: 00180a66
 void __stdcall RestoreMonsterCollision(UNIT * pUnit, int32_t bSkip) {
     if (bSkip) {
@@ -2038,8 +2038,8 @@ void __stdcall RestoreMonsterCollision(UNIT * pUnit, int32_t bSkip) {
       return;
     }
 
-    eD2CollisionShapeType ePattern = GetInteractSize(pUnit, Units::GetUnitSizeX(pUnit));
-    int32_t nMonBaseId = DATATBLS::MonsterTbls::MonStatsGetBaseId(pUnit);
+    eD2CollisionShapeType ePattern = GetInteractSize(pUnit, Units::UnitCalculateSizeX(pUnit));
+    int32_t nMonBaseId = DATATBLS::MonsterTbls::MonsterGetClassBase(pUnit);
     if (nMonBaseId >= 0 && nMonBaseId < ITEMS::Items::sgptDataTable->nMonsterStats) {
       switch (nMonBaseId) {
         case 0x26:

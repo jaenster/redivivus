@@ -2088,8 +2088,8 @@
         "GetNext",
         "GetGame",
         "AllocServerMemory",
-        "GetSkillLevel",
-        "GetSkillId",
+        "SkillsGetLevel",
+        "SkillsGetType",
         "sQueuePacketForClient",
         "FreeServerMemory",
         "GetInstructionPointer",
@@ -2808,8 +2808,8 @@
         "sDispatchUnitPartyData",
         "sQueuePacketForClient",
         "GetCollisionDistance",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit"
+        "UnitGetGameX",
+        "UnitGetGameY"
       ],
       "usedTypes": [
         "SCLIENT",
@@ -2845,7 +2845,7 @@
       "calledFunctions": [
         "SendItemUnitEx",
         "GetItemComponent",
-        "GetItemDataD2ItemFlag",
+        "ITEMSDataGetFlags",
         "EditItemDataItemFlag",
         "SerializeItem",
         "sQueuePacketForClient",
@@ -5851,7 +5851,7 @@
         "SendItemEx",
         "ClientGetControlUnit",
         "GetItemComponent",
-        "GetItemDataD2ItemFlag",
+        "ITEMSDataGetFlags",
         "EditItemDataItemFlag",
         "memset",
         "SerializeItem",
@@ -6365,7 +6365,7 @@
       "calledFunctions": [
         "SendItemHandleInShop",
         "CheckItemDataItemQualityIsMagicOrBetter",
-        "CheckItemFlag",
+        "ITEMSDataTestFlagsDebug",
         "SendItemEx",
         "GetContainingInventoryPage",
         "GetItemDataPreviousPage",

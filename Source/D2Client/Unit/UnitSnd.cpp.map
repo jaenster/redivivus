@@ -1345,11 +1345,11 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "MonStatsGetBaseId",
+        "MonsterGetClassBase",
         "sTxtGetSoundIdLineFromUnit",
         "sGetSfxTicks",
         "UnitGetRoom",
-        "DrlgRoomIsRoomInTown",
+        "DungeonTestRoomTown",
         "IsUnitDistanceLowerThan700",
         "RollRandomNumerUpToArgument",
         "RollRandomNumber"

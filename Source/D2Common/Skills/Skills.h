@@ -1289,8 +1289,8 @@ namespace D2Common::Skills {
 __attribute__((noinline)) inline struct D2SkillsTxt * __fastcall GetLine(eD2Skills eSkill);
 __attribute__((noinline)) inline void __fastcall StoreLastSkillHit(eSkillEType pSkill, struct UNIT * pUnit, UNIT_TYPE nUnitType, uint32_t nUid);
 inline struct D2SkillDescTxt * __fastcall GetSkillDescription(eD2Skills eSkillId);
-__attribute__((noinline)) inline int32_t __fastcall GetMaxLevelForSkill(int32_t skillId);
-inline int32_t __fastcall GetManaCostMultiplier(int32_t nSkillId);
+__attribute__((noinline)) inline int32_t __fastcall DataTablesGetSkillMax(int32_t skillId);
+inline int32_t __fastcall SkillGetSkillParam1(int32_t nSkillId);
 inline int32_t __fastcall MissileGetBoltSpeed(int32_t nSkillId, int32_t nSkillLevel);
 __attribute__((noinline)) inline int32_t __fastcall GetSkillRange(eD2Skills eSkill, int32_t pnSkillLevel);
 inline int32_t __fastcall GetSkilParam1(eD2Skills eSkill);
@@ -1309,15 +1309,15 @@ struct D2SkillStrc * __fastcall GetSkillByIdAndOwner(struct UNIT * pUnit, eD2Ski
 // Thin wrapper around UNIT_GetSkill. Takes (eSkill, pUnit) in fastcall register order and calls UNIT_GetSkill(pUnit, eSkill). Called from 82+ sites including skill spawn, hit calculation, etc.
 struct D2SkillStrc * __fastcall GetSkillByEnum(struct UNIT * pUnit, eD2Skills eSkill);
 struct D2LightMapStrc * __stdcall SwapLightMap(struct UNIT * pUnit, struct D2LightMapStrc * pLight);
-int32_t __stdcall GetOwnerGUID(struct D2SkillStrc * pSkill);
+int32_t __stdcall SkillsGetItemId(struct D2SkillStrc * pSkill);
 // Extracts skill data fields from a skill record structure. Returns skill ID at offset 0x34 (or 0 if -1), and optionally fills output pointers with values at offsets 0x0, 0x28, and 0x38. Used by skill selection and AI code.
 BOOL __stdcall GetSkillData(struct D2SkillStrc * pSkill, int32_t * pOwnerGUID, eD2Skills * pSkillId, int32_t * pLevel, int32_t * pCharges);
 void __stdcall SelectSkillLeft(struct UNIT * pUnit, eD2Skills eSkill, int32_t nOwnerGUID);
 void __stdcall SelectSkillRight(struct UNIT * pUnit, int32_t nSkillId, int32_t nOwnerGUID);
-eD2Skills __stdcall GetSkillId(struct D2SkillStrc * pSkill, char * szName, int32_t nLine);
+eD2Skills __stdcall SkillsGetType(struct D2SkillStrc * pSkill, char * szName, int32_t nLine);
 struct D2SkillsTxt * __fastcall GetSkillsTxt(struct D2SkillStrc * pSkill);
 // Returns the effective level of a skill, optionally including level bonuses. Clamps result between 0 and max experience table level.
-int __stdcall GetSkillLevel(struct UNIT * pUnit, struct D2SkillStrc * pSkill, BOOL bApplyBonus);
+int __stdcall SkillsGetLevel(struct UNIT * pUnit, struct D2SkillStrc * pSkill, BOOL bApplyBonus);
 int32_t __stdcall GetSkillBonus(struct UNIT * pUnit, eD2Skills eSkill);
 void __stdcall SetSkillMode(struct D2SkillStrc * pSkill, uint32_t nMode);
 int32_t __stdcall GetMode(struct D2SkillStrc * pSkill);

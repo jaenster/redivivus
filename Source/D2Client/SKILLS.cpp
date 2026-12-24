@@ -193,7 +193,7 @@ BOOL __fastcall CltDoFuncMultiMissileDirected(::UNIT * pUnit, eD2Skills eSkill, 
 
     ROOM* pRoom;
     pRoom = D2Common::Units::UnitGetRoom(pUnit);
-    if (!pRoom || D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom)) {
+    if (!pRoom || D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(pRoom)) {
       bInTown = 1;
     } else {
       bInTown = 0;
@@ -345,7 +345,7 @@ BOOL __fastcall CltDoFuncDualMissileAtCoords(::UNIT * pUnit, eD2Skills eSkill, i
 
 // 1.14d mac: 000865e3
 BOOL __fastcall CltStFuncCheckTargetIsMonsterOrPlayer(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    ::UNIT* pTargetUnit = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
+    ::UNIT* pTargetUnit = UNIT::CUnit::UnitGetEnemy(pUnit);
     if (!pTargetUnit) {
       return 0;
     }
@@ -404,10 +404,10 @@ BOOL __fastcall CltDoFuncAuraLevelMissileAtTarget(::UNIT * pUnit, eD2Skills eSki
       nPrgCalc = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->aurarangecalc, eSkill, nSkillLvl);
     }
 
-    ::UNIT* pTargetUnit = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
+    ::UNIT* pTargetUnit = UNIT::CUnit::UnitGetEnemy(pUnit);
     if (pTargetUnit) {
-      nPosX = D2Common::Units::GetXPosFromDynamicPathUnit(pTargetUnit);
-      nPosY = D2Common::Units::GetYPosFromDynamicPathUnit(pTargetUnit);
+      nPosX = D2Common::Units::UnitGetGameX(pTargetUnit);
+      nPosY = D2Common::Units::UnitGetGameY(pTargetUnit);
     } else {
       BOOL bHasCoords;
       bHasCoords = Skills::GetCooordinates(pUnit, (int32_t*)&nPosX, &nPosY);
@@ -885,7 +885,7 @@ BOOL __fastcall CltDoFuncAuraLevelMissilesOnTargetVelocity(::UNIT * pUnit, eD2Sk
       return 0;
     }
 
-    ::UNIT* pTargetUnit = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
+    ::UNIT* pTargetUnit = UNIT::CUnit::UnitGetEnemy(pUnit);
     if (!pTargetUnit) {
       return 0;
     }
@@ -907,7 +907,7 @@ BOOL __fastcall CltDoFuncAuraLevelCltCreateMissileAtTarget(::UNIT * pUnit, eD2Sk
       return 0;
     }
 
-    ::UNIT* pTargetUnit = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
+    ::UNIT* pTargetUnit = UNIT::CUnit::UnitGetEnemy(pUnit);
     if (!pTargetUnit) {
       return 0;
     }
@@ -918,8 +918,8 @@ BOOL __fastcall CltDoFuncAuraLevelCltCreateMissileAtTarget(::UNIT * pUnit, eD2Sk
     }
 
     uint32_t pOwnerUnit = pUnit->nInitSeed;
-    int32_t nTargetX = D2Common::Units::GetXPosFromDynamicPathUnit(pTargetUnit);
-    int32_t nTargetY = D2Common::Units::GetYPosFromDynamicPathUnit(pTargetUnit);
+    int32_t nTargetX = D2Common::Units::UnitGetGameX(pTargetUnit);
+    int32_t nTargetY = D2Common::Units::UnitGetGameY(pTargetUnit);
     sCltCreateMissileAtTarget(nMissileId, pOwnerUnit, pUnit, nMissileId, nTargetX, nTargetY, nSkillLvl, nPrgCalc, eSkill);
     return 1;
 }
@@ -936,7 +936,7 @@ BOOL __fastcall CltDoFuncAuraLevelMissileAtTargetExtendedPath(::UNIT * pUnit, eD
       return 0;
     }
 
-    ::UNIT* pTargetUnit = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
+    ::UNIT* pTargetUnit = UNIT::CUnit::UnitGetEnemy(pUnit);
     if (!pTargetUnit) {
       return 0;
     }
@@ -947,8 +947,8 @@ BOOL __fastcall CltDoFuncAuraLevelMissileAtTargetExtendedPath(::UNIT * pUnit, eD
     }
 
     int32_t nInitSeed = pUnit->nInitSeed;
-    int32_t nTargetX = D2Common::Units::GetXPosFromDynamicPathUnit(pTargetUnit);
-    int32_t nTargetY = D2Common::Units::GetYPosFromDynamicPathUnit(pTargetUnit);
+    int32_t nTargetX = D2Common::Units::UnitGetGameX(pTargetUnit);
+    int32_t nTargetY = D2Common::Units::UnitGetGameY(pTargetUnit);
     sCltCreateMissileSpreadAtTargetExtendedPath(nMissileId, nInitSeed, pUnit, nMissileId, nTargetX, nTargetY, nSkillLvl, nPrgCalc, eSkill);
     return 1;
 }
@@ -967,7 +967,7 @@ BOOL __fastcall CltDoFuncAuraStateOverlayOnTarget(::UNIT * pUnit, eD2Skills eSki
     }
 
     ::UNIT* pTargetUnit;
-    pTargetUnit = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
+    pTargetUnit = UNIT::CUnit::UnitGetEnemy(pUnit);
     if (!pTargetUnit) {
       return 0;
     }

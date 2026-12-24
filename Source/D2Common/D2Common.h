@@ -1391,7 +1391,7 @@ struct D2DynamicPathStrc {
     /* 0x038 */ int nSavedPathPoints; // Saved path point count, cleared during recalc
     /* 0x03C */ int eType; // eD2PathTypes - current path type
     /* 0x040 */ int ePrevType; // eD2PathTypes - previous path type
-    /* 0x044 */ int nUnitSize; // Unit collision size (from GetUnitSizeX)
+    /* 0x044 */ int nUnitSize; // Unit collision size (from UnitCalculateSizeX)
     /* 0x048 */ eD2CollisionShapeType nCollisionPattern; // Unit interaction width
     /* 0x04C */ int nCollisionFlag; // Collision flag for this unit type (0x80=player, 0x100=monster)
     /* 0x050 */ int nMoveTestCollisionMask; // Collision check pattern / AI flags
@@ -3416,7 +3416,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SkillArgStrc {
     /* 0x00 */ int nFlags;
     /* 0x04 */ struct UNIT * pOwner;
     /* 0x08 */ struct UNIT * hSpawnLocation;
-    /* 0x0C */ struct UNIT * pTarget; // target unit; MakeMissile/CreatingMissile pass it to GetXPos/GetYPosFromDynamicPathUnit
+    /* 0x0C */ struct UNIT * pTarget; // target unit; MakeMissile/CreatingMissile pass it to GetXPos/UnitGetGameY
     /* 0x10 */ eMissilesId nMissileTxtNo;
     /* 0x14 */ int nX;
     /* 0x18 */ int nY;
@@ -4371,7 +4371,7 @@ void __stdcall FreeTables();
 void __stdcall InitTxtFiles(struct D2PoolManagerStrc * pMemory, int32_t nZero2, int32_t bGametypeIsOBNetHost);
 } // namespace D2Common::DATATBLS::DataTbls
 namespace D2Common::DATATBLS::ItemStats {
-__attribute__((noinline)) inline struct D2ItemStatCostTxt * __fastcall ItemStatCostGetLine(eD2UnitStat eUnitStat);
+__attribute__((noinline)) inline struct D2ItemStatCostTxt * __fastcall DataTablesGetStatsDesc(eD2UnitStat eUnitStat);
 void __stdcall SetState(struct UNIT * pUnit, eD2States eState, int32_t bSet);
 // No register arguments: ECX is loaded from pUnit [EBP+8] at 00639df3 before any use (1.14d asm).
 BOOL __stdcall StatsGetState(struct UNIT * pUnit, eD2States eState);
@@ -4394,7 +4394,7 @@ BOOL __stdcall StatesHasDamRedFlagState(struct UNIT * pUnit);
 BOOL __stdcall StatesHasAttBlueFlagState(struct UNIT * pUnit);
 BOOL __stdcall StatesHasAttRedFlagState(struct UNIT * pUnit);
 // Returns (pUnit->eUnitFlagsEx >> 3) & 1, the UNITFLAGEX_ISSHAPESHIFTED bit; 0 for a NULL unit. Evidence: 0063a40e MOV EAX,[EAX+0xc8]; SHR 3; AND 1.
-BOOL __stdcall UnitsIsShapeshifted(struct UNIT * pUnit);
+BOOL __stdcall StatsUnitIsDisguised(struct UNIT * pUnit);
 uint32_t __stdcall CheckStateFlagArray11(eD2States eState);
 uint32_t __stdcall CheckStateFlagArray12(uint32_t nStateId);
 uint32_t __stdcall StatesDoesStateStayOnDeath(struct UNIT * pUnit, int nStateId);
@@ -4425,7 +4425,7 @@ inline struct D2UniqueItemsTxt * __fastcall InvGetUniqueItemsTxtLine(int32_t nFi
 struct D2ItemsTableStrc * __stdcall ItemsGetSize();
 uint32_t __stdcall MapOldItemIndexToCurrent(int32_t nOldItemIndex);
 struct D2ItemsTxt * __stdcall ItemsGetLine(uint32_t nItemClassId);
-struct D2ItemsTxt * __stdcall ConvertItemCodeToClassIdAndGetItemsTxtLine(uint32_t dwItemCode, int * pClassId);
+struct D2ItemsTxt * __stdcall DataTablesGetItemStatsByCode(uint32_t dwItemCode, int * pClassId);
 int32_t __stdcall ItemsConvertItemCodeToItemClassId(uint32_t szTag);
 // Returns the magic-affix table record - the 20-byte run at 0096ca7c holding {nSize, pTable, pSuffixStart, pPrefixStart, pAutoMagicStart}, not a lone int.
 // RollMagicAffix/Classic picks its candidate range straight out of this record: automagic uses [pAutoMagicStart, pTable + nSize*0x90), prefix uses [pPrefixStart, pAutoMagicStart), suffix uses [pSuffixStart, pPrefixStart). With only the first dword named, the emitter produced five independent globals the linker may lay out in any order, so every one of those ranges was garbage.
@@ -4475,8 +4475,8 @@ int32_t __stdcall CalcVelocity(int32_t nMissileId, int32_t nLevel);
 namespace D2Common::DATATBLS::MonsterTbls {
 __attribute__((noinline)) inline struct D2MonStatsTxt * __fastcall MonStatsGetLine(int32_t nMonStatsId);
 __attribute__((noinline)) inline struct D2MonStats2Txt * __fastcall MonStatsGetMonStats2(int32_t nClassId);
-inline BOOL __fastcall MonStatsGetFlagsByBitOffset(int32_t nMonStatsId, TxtMonStatsField0x0c nBitOffset);
-__attribute__((noinline)) inline int32_t __fastcall MonStatsGetBaseId(struct UNIT * pUnit);
+inline BOOL __fastcall MonsterClassTestFlag(int32_t nMonStatsId, TxtMonStatsField0x0c nBitOffset);
+__attribute__((noinline)) inline int32_t __fastcall MonsterGetClassBase(struct UNIT * pUnit);
 // The parameter arrives in a whole register; typing it from the single byte the body reads made the decompiler splice the indeterminate upper bytes back in as an uninitialised local, which then indexed an array with garbage in its high bits.
 __attribute__((noinline)) inline BOOL __fastcall MonStatsMonStats2GetFlagsByBitOffset(int32_t nMonStatsId, TXTMonStats2Field0x04DWORD nBitOffset);
 __attribute__((noinline)) inline int32_t __fastcall CheckClassId(int32_t nClassId);
@@ -4628,7 +4628,7 @@ struct DRLG * __stdcall GetDrlgFromAct(struct ACT * pAct);
 int32_t __stdcall GetInitSeedFromAct(struct ACT * pDrlgAct);
 struct DRLG_ROOM * __fastcall GetRoomExFromRoom(struct ROOM * pRoom);
 BOOL __stdcall IsTownLevelId(int32_t nLevelId);
-BOOL __stdcall DrlgRoomIsRoomInTown(struct ROOM * pRoom);
+BOOL __stdcall DungeonTestRoomTown(struct ROOM * pRoom);
 int32_t __stdcall Unknown1(struct ROOM * pRoom);
 eD2LevelId __stdcall GetTownLevelIdFromActNo(uint8_t nAct);
 // Checks whether a room has an outdoor border by examining its RoomEx preset type and outdoor border flag. Returns true for outdoor-type rooms with border flags set.
@@ -4680,9 +4680,9 @@ struct D2InventoryStrc * __stdcall CreatePlayerInventory(struct D2PoolManagerStr
 // Destroys a D2InventoryStrc and frees all associated memory. Removes the cursor item and every item in the linked list via RemoveItemFromInventory, frees each grid cell array, the grids array itself, the pending-update list, and the corpse-delete list, then frees the inventory struct itself. Clears the back-pointer on the owner unit. Guards on dwDebugMagicTag == 0x1020304.
 // @sourcefile .\INVENTORY\Inventory.cpp
 void __stdcall FreeInventory(struct D2InventoryStrc * pInventory);
-BOOL __stdcall CheckDoItemBelongToInventory(struct D2InventoryStrc * pInventory, struct UNIT * pUnit);
+BOOL __stdcall INVENTORYHasItemTest(struct D2InventoryStrc * pInventory, struct UNIT * pUnit);
 struct UNIT * __stdcall RemoveItem(struct D2InventoryStrc * pInventory, struct UNIT * pItem);
-BOOL __stdcall PutItemInInventory(struct D2InventoryStrc * pInventory, struct UNIT * pUnit, uint32_t dwUnused);
+BOOL __stdcall INVENTORYAddItem(struct D2InventoryStrc * pInventory, struct UNIT * pUnit, uint32_t dwUnused);
 struct UNIT * __stdcall GetFirstItem(struct D2InventoryStrc * pInventory);
 // Finds a valid grid position in pInventory for pUnit (must be UNIT_ITEM) on the inventory page eInvPage. Queries the item's width/height via GetItemsTxtWidthAndHeight, retrieves or creates the grid via ReinitializeInventoryGrid, then dispatches to sFindPlacementSlot, sFindGridPositionByOwner, sFindGridPositionByOwner2, or sFindGridPositionByOwner3 depending on item/inventory size class. Returns 0 on any validation failure.
 // @sourcefile .\INVENTORY\Inventory.cpp
@@ -4710,7 +4710,7 @@ struct UNIT * __stdcall GetEquipedWeapon(struct D2InventoryStrc * pInventory);
 struct UNIT * __stdcall GetPrimaryWeapon(struct D2InventoryStrc * pInventory);
 // Searches all equipped body slots (11 slots, stride 4) for an item matching nItemType. For weapon-animation-class items (anim 2, 3, or 0xC), type 6 returns the non-primary weapon and type 5 returns the primary weapon. For other items, matches via GetItemsTxtComponent against nItemType. Returns the first matching UNIT* or NULL. Used to locate worn items by visual/functional category (e.g. right-arm vs left-arm weapon).
 struct UNIT * __stdcall FindWornItemByType(struct D2InventoryStrc * pInventory, uint32_t nItemType);
-uint32_t __stdcall IsItemLocationValid(struct D2InventoryStrc * pInventory, struct UNIT * pItem);
+uint32_t __stdcall INVENTORYGetItemBodyLocation(struct D2InventoryStrc * pInventory, struct UNIT * pItem);
 int32_t __stdcall GetItemXPosition(struct D2InventoryStrc * pInventory, struct UNIT * pUnit);
 void __stdcall SetCursorItem(struct D2InventoryStrc * pInventory, struct UNIT * pItem);
 // @blizzard INVENTORYGetHandItem
@@ -4752,7 +4752,7 @@ void __stdcall SwapPrimaryWeaponOnRemoval(struct D2InventoryStrc * pInventory, s
 // Determines the equipped-weapon handedness for a unit. Returns -1 (no weapon), 1 (dual-wield / Barbarian dual-handed), or 2 (two-handed weapon). Reads the left-arm (slot 5) and right-arm (slot 4) body-location cells from the equipment grid, checks IsTwoHanded and BARBARIAN_CheckItemData for each combination.
 int __stdcall GetWeaponHandedness(struct UNIT * pUnit, struct D2InventoryStrc * pInventory);
 void __stdcall SetOwnerGUID(struct D2InventoryStrc * pInventory, int32_t nUnitGUID);
-int32_t __stdcall GetOwnerGUID(struct D2InventoryStrc * pInventory);
+int32_t __stdcall INVENTORYGetLinkUnitId(struct D2InventoryStrc * pInventory);
 // @sourcefile .\INVENTORY\Inventory.cpp
 // Appends a D2CorpseStrc {eUnitType, nUnitGUID, dwFlags, pNext} to pInventory->pCorpse/pCorpseLast and counts non-player corpses. The first arg carries the 0x1020304 inventory signature.
 void __stdcall AddCorpse(struct D2InventoryStrc * pInventory, int32_t nUnitGUID, uint32_t dwFlags, UNIT_TYPE eUnitType);
@@ -4817,7 +4817,7 @@ void __stdcall ResetItemSeed(struct UNIT * pUnit);
 uint32_t __stdcall GetModSeed(struct UNIT * pUnit);
 void __stdcall SetModSeed(struct UNIT * pItem, int32_t nModSeed);
 // Returns nQuality from D2UnitDataItemStrc. Returns 2 (NORMAL) if unit is null, not an item, or has no item data. Thirty-seven bytes reading the unit from [EBP+8] and touching EAX only, so it preserves ECX; CalculateTransactionCost_Impl carries a magic-or-better flag there across this call.
-int __stdcall GetItemQuality(struct UNIT * pUnit);
+int __stdcall ITEMSDataGetModType(struct UNIT * pUnit);
 void __stdcall SetItemQuality(struct UNIT * pUnit, eD2ItemQuality eItemQuality);
 uint16_t __stdcall GetMagicPrefix(struct UNIT * pUnit, int32_t nIndex);
 void __stdcall SetMagixPrefix(struct UNIT * pUnit, int16_t wMagicPrefix, int32_t nIndex);
@@ -4831,9 +4831,9 @@ uint16_t __stdcall GetRarePrefix(struct UNIT * pUnit);
 void __stdcall SetRarePrefix(struct UNIT * pUnit, int16_t wRarePrefix);
 uint16_t __stdcall GetRareSuffix(struct UNIT * pUnit);
 void __stdcall SetRareSuffix(struct UNIT * pUnit, int16_t wRareSuffix);
-BOOL __stdcall CheckItemFlag(struct UNIT * pUnit, eD2ItemFlag neD2ItemFlag, int32_t nLine, char * szText);
+BOOL __stdcall ITEMSDataTestFlagsDebug(struct UNIT * pUnit, eD2ItemFlag neD2ItemFlag, int32_t nLine, char * szText);
 void __stdcall EditItemDataItemFlag(struct UNIT * pUnit, eD2ItemFlag eItemFlag, BOOL bSet);
-eD2ItemFlag __stdcall GetItemDataD2ItemFlag(struct UNIT * pUnit);
+eD2ItemFlag __stdcall ITEMSDataGetFlags(struct UNIT * pUnit);
 uint32_t __stdcall ITEMSDataTestCmdFlags(struct UNIT * pUnit, eD2ItemCmd eItemCmd);
 void __stdcall EditItemDataD2ItemCmd(struct UNIT * pUnit, eD2ItemCmd eItemCmd, BOOL bRemove);
 int32_t __stdcall GetItemDataItemLevel(struct UNIT * pUnit);
@@ -4870,7 +4870,7 @@ int32_t __stdcall IsUseable(struct UNIT * pUnit);
 int32_t __stdcall IsUnique(struct UNIT * pItem);
 int32_t __stdcall IsQuestItem(struct UNIT * pItem);
 // Returns max stack size (base from ItemsTxt + stat bonus), capped at 511. Halts if unit is null or not an item.
-int __stdcall GetMaxStack(struct UNIT * pItem);
+int __stdcall ITEMSGetMaxStack(struct UNIT * pItem);
 int32_t __stdcall GetItemsTxtSpawnStack(struct UNIT * pItem);
 int32_t __stdcall GetItemsTxtMinStack(struct UNIT * pItem);
 uint8_t __stdcall GetItemsTxtQntWarning(struct UNIT * pItem);
@@ -4882,7 +4882,7 @@ uint32_t __stdcall CheckIfItemHasDurability(struct UNIT * pUnit);
 uint8_t __stdcall GetSocketsCount(struct UNIT * pItem);
 // Returns the full 32-bit gem/rune apply type: 00629a79 tail-calls 00629a00 and returns its EAX unchanged. Typed bool, the decompiler split EAX into a byte plus a phantom upper-24-bit local, and callers composed the index from an unassigned value.
 uint32_t __stdcall GetItemsTxtGemApplyType(struct UNIT * pItem);
-uint32_t __stdcall ItemTypesCheckEquivalence(uint32_t nItemClassId, eD2ItemTypes eItemType);
+uint32_t __stdcall ITEMSIsAByIndex(uint32_t nItemClassId, eD2ItemTypes eItemType);
 uint32_t __stdcall CheckItemTypeEquivalence(eD2ItemTypes eItemType1, eD2ItemTypes eItemType2);
 // @blizzard ITEMSIsA
 uint32_t __stdcall ITEMSIsA(struct UNIT * pUnit, eD2ItemTypes eItemType);
@@ -4926,7 +4926,7 @@ eD2ItemTypes __stdcall ITEMSGetType(struct UNIT * pItem);
 uint32_t __stdcall GetRequiredLevel(struct UNIT * pUnit, struct UNIT * pUnit2);
 // Returns a full 32-bit value: every return path writes all of EAX (MOV EAX,imm32 / XOR EAX,EAX / MOVZX EAX,<narrow>).
 int32_t __stdcall GetTxtItemTypesThrowable(struct UNIT * pUnit);
-int32_t __stdcall GetTxtItemTypesBeltable(struct UNIT * pUnit);
+int32_t __stdcall ITEMSIsBeltable(struct UNIT * pUnit);
 // Returns the spell-icon index for a scroll or book item (used for skill-icon display). For scrolls/books reads the icon byte from the Books.txt entry indexed by wMagicSuffix[0]; for other item types returns bSpellIcon from Items.txt. Returns -1 when BooksGetLine fails (0062bbb3). Halts on null or non-item unit.
 int __stdcall GetSpellIcon(struct UNIT * pItem);
 int32_t __stdcall GetTxtItemTypesStaffmods(struct UNIT * pUnit);
@@ -5017,7 +5017,7 @@ eMissilesId __stdcall GetMissileForAnimEvent(struct UNIT * pUnit, int32_t pCurre
 uint8_t __stdcall GetGfxOffsetTable2(uint8_t byDirection);
 void __stdcall GetCompositeDimensions(uint8_t nDirection, int * pnOffsetX, int * pnOffsetY);
 void __fastcall SetSuperUniqueName(struct UNIT * pUnit, uint16_t * wszText);
-BOOL __stdcall IsSandLeaper(struct UNIT * pUnit, int32_t bSkip);
+BOOL __stdcall MonsterUtilTestModeMove(struct UNIT * pUnit, int32_t bSkip);
 uint32_t __stdcall IsDemon(struct UNIT * pUnit);
 BOOL __stdcall IsMonsterUndead(struct UNIT * pUnit);
 uint32_t __stdcall UnitIsMarkedBoss(struct D2MonStatsTxt * pMonStatsTxt, struct UNIT * pUnit);
@@ -5118,7 +5118,7 @@ void __stdcall AllocDynamicPath(struct D2PoolManagerStrc * pMemory, struct ROOM 
 void __stdcall SetDirectionToTarget(struct D2DynamicPathStrc * pDynamicPath, int32_t nTargetX, int32_t nTargetY, int32_t bImmediate);
 void __stdcall RemoveCollision(struct UNIT * pUnit);
 void __stdcall SetCorpseCollision(struct UNIT * pUnit, int32_t bServer);
-// Restores a monster's collision footprint after it was temporarily suppressed (nCollisionFlag==0x8000). Recomputes the effective unit width via GetUnitSizeX/GetInteractSize, then overrides it to 5 for specific large-body monster classes (base IDs 0x26, 0x9D, 0x9E, 0x13F). Removes the old collision cell, updates nUnitWidth, changes the collision type back to COLLIDE_MONSTER, and re-adds the unit. No-ops if bSkip!=0, unit is not a monster, or path is missing.
+// Restores a monster's collision footprint after it was temporarily suppressed (nCollisionFlag==0x8000). Recomputes the effective unit width via UnitCalculateSizeX/GetInteractSize, then overrides it to 5 for specific large-body monster classes (base IDs 0x26, 0x9D, 0x9E, 0x13F). Removes the old collision cell, updates nUnitWidth, changes the collision type back to COLLIDE_MONSTER, and re-adds the unit. No-ops if bSkip!=0, unit is not a monster, or path is missing.
 void __stdcall RestoreMonsterCollision(struct UNIT * pUnit, int32_t bSkip);
 void __stdcall AddUnitCollisionThunk(struct UNIT * pUnit);
 } // namespace D2Common::PATH::DynamicPath
@@ -5164,8 +5164,8 @@ namespace D2Common::Skills {
 __attribute__((noinline)) inline struct D2SkillsTxt * __fastcall GetLine(eD2Skills eSkill);
 __attribute__((noinline)) inline void __fastcall StoreLastSkillHit(eSkillEType pSkill, struct UNIT * pUnit, UNIT_TYPE nUnitType, uint32_t nUid);
 inline struct D2SkillDescTxt * __fastcall GetSkillDescription(eD2Skills eSkillId);
-__attribute__((noinline)) inline int32_t __fastcall GetMaxLevelForSkill(int32_t skillId);
-inline int32_t __fastcall GetManaCostMultiplier(int32_t nSkillId);
+__attribute__((noinline)) inline int32_t __fastcall DataTablesGetSkillMax(int32_t skillId);
+inline int32_t __fastcall SkillGetSkillParam1(int32_t nSkillId);
 inline int32_t __fastcall MissileGetBoltSpeed(int32_t nSkillId, int32_t nSkillLevel);
 __attribute__((noinline)) inline int32_t __fastcall GetSkillRange(eD2Skills eSkill, int32_t pnSkillLevel);
 inline int32_t __fastcall GetSkilParam1(eD2Skills eSkill);
@@ -5184,15 +5184,15 @@ struct D2SkillStrc * __fastcall GetSkillByIdAndOwner(struct UNIT * pUnit, eD2Ski
 // Thin wrapper around UNIT_GetSkill. Takes (eSkill, pUnit) in fastcall register order and calls UNIT_GetSkill(pUnit, eSkill). Called from 82+ sites including skill spawn, hit calculation, etc.
 struct D2SkillStrc * __fastcall GetSkillByEnum(struct UNIT * pUnit, eD2Skills eSkill);
 struct D2LightMapStrc * __stdcall SwapLightMap(struct UNIT * pUnit, struct D2LightMapStrc * pLight);
-int32_t __stdcall GetOwnerGUID(struct D2SkillStrc * pSkill);
+int32_t __stdcall SkillsGetItemId(struct D2SkillStrc * pSkill);
 // Extracts skill data fields from a skill record structure. Returns skill ID at offset 0x34 (or 0 if -1), and optionally fills output pointers with values at offsets 0x0, 0x28, and 0x38. Used by skill selection and AI code.
 BOOL __stdcall GetSkillData(struct D2SkillStrc * pSkill, int32_t * pOwnerGUID, eD2Skills * pSkillId, int32_t * pLevel, int32_t * pCharges);
 void __stdcall SelectSkillLeft(struct UNIT * pUnit, eD2Skills eSkill, int32_t nOwnerGUID);
 void __stdcall SelectSkillRight(struct UNIT * pUnit, int32_t nSkillId, int32_t nOwnerGUID);
-eD2Skills __stdcall GetSkillId(struct D2SkillStrc * pSkill, char * szName, int32_t nLine);
+eD2Skills __stdcall SkillsGetType(struct D2SkillStrc * pSkill, char * szName, int32_t nLine);
 struct D2SkillsTxt * __fastcall GetSkillsTxt(struct D2SkillStrc * pSkill);
 // Returns the effective level of a skill, optionally including level bonuses. Clamps result between 0 and max experience table level.
-int __stdcall GetSkillLevel(struct UNIT * pUnit, struct D2SkillStrc * pSkill, BOOL bApplyBonus);
+int __stdcall SkillsGetLevel(struct UNIT * pUnit, struct D2SkillStrc * pSkill, BOOL bApplyBonus);
 int32_t __stdcall GetSkillBonus(struct UNIT * pUnit, eD2Skills eSkill);
 void __stdcall SetSkillMode(struct D2SkillStrc * pSkill, uint32_t nMode);
 int32_t __stdcall GetMode(struct D2SkillStrc * pSkill);
@@ -5307,7 +5307,7 @@ int32_t __stdcall GetStatBonusFromLists(struct UNIT * pUnit, eD2UnitStat eUnitSt
 struct D2StatListExStrc * __stdcall GetStatsByState(struct UNIT * pUnit, eD2States eState);
 struct D2StatListExStrc * __stdcall FindStatListWithFlags(struct D2StatListExStrc * pStatList, uint32_t nFlags);
 struct D2StatListExStrc * __stdcall GetStatsByFlags(struct UNIT * pUnit, uint32_t nStatListFlags);
-struct D2StatListExStrc * __stdcall GetStatListByStateOrFlagsIfNotExists(struct UNIT * pUnit, eD2States eState, uint32_t nStatListFlags);
+struct D2StatListExStrc * __stdcall StatsGetListWithStateOrFlag(struct UNIT * pUnit, eD2States eState, uint32_t nStatListFlags);
 struct D2StatListExStrc * __stdcall GetStatList(struct UNIT * pUnit, eD2States eState, uint32_t eStatListFlags);
 struct UNIT * __stdcall SeverItemGetOwner(struct UNIT * pUnit, uint32_t * pbStatNotDynamic);
 // For a unit whose StatsEx has the root flag, binary-searches the changed-stat list for eUnitStat. If not found in the changed set, binary-searches the base stat array and invokes pfnCallback as a callback(nStatValue, pUnit2) with the current unchanged stat value.
@@ -5322,10 +5322,10 @@ int32_t __stdcall GetStatByState(struct D2StatListExStrc * pStatList, eD2UnitSta
 int32_t __stdcall CopyStatsToBuffer(struct D2StatListExStrc * pStatListEx, struct D2StatStrc * pOutput, int32_t nOutputSize);
 void __stdcall SetExpireFunc(struct D2StatListExStrc * pStatsEx, PFN_StatExpireCallback pfnExpire);
 int __stdcall GetBaseStatValue(struct D2StatListExStrc * pStatList, eD2UnitStat eUnitStat, uint32_t nLayer);
-int32_t __stdcall GetMaxLifeFromUnit(struct UNIT * pUnit);
+int32_t __stdcall StatsGetCurrentMaxHP(struct UNIT * pUnit);
 int32_t __stdcall GetMaxManaFromUnit(struct UNIT * pUnit);
 int32_t __stdcall GetMaxStaminaFromUnit(struct UNIT * pUnit);
-int32_t __stdcall GetMaxDurabilityFromUnit(struct UNIT * pUnit);
+int32_t __stdcall StatsGetCurrentMaxDurability(struct UNIT * pUnit);
 int32_t __stdcall GetMaxDamageFromUnit(struct UNIT * pUnit, BOOL bCheckSecondaryDamage);
 int32_t __stdcall GetMinDamageFromUnit(struct UNIT * pUnit, BOOL bCheckSecondaryDamage);
 int32_t __stdcall GetDefenseFromUnit(struct UNIT * pUnit);
@@ -5406,12 +5406,12 @@ void __stdcall DrlgRoomClearUnitRoomLink(struct UNIT * pUnit);
 } // namespace D2Common::Unit
 namespace D2Common::Units {
 inline UNIT_TYPE __fastcall GetType(struct UNIT * pUnit);
-__attribute__((noinline)) inline uint32_t __fastcall CheckFlags(struct UNIT * pUnit, eD2UnitFlags nFlagsC4);
+__attribute__((noinline)) inline uint32_t __fastcall UnitTestFlag(struct UNIT * pUnit, eD2UnitFlags nFlagsC4);
 __attribute__((noinline)) inline int32_t __fastcall GetGUID(struct UNIT * pUnit);
 __attribute__((noinline)) inline int32_t __fastcall GetClassId(struct UNIT * pUnit);
 inline eD2PlayerAnimMode __fastcall GetAnimMode(struct UNIT * pUnit);
-__attribute__((noinline)) inline int32_t __fastcall GetXPosFromDynamicPathUnit(struct UNIT * pUnit);
-__attribute__((noinline)) inline int32_t __fastcall GetYPosFromDynamicPathUnit(struct UNIT * pUnit);
+__attribute__((noinline)) inline int32_t __fastcall UnitGetGameX(struct UNIT * pUnit);
+__attribute__((noinline)) inline int32_t __fastcall UnitGetGameY(struct UNIT * pUnit);
 __attribute__((noinline)) inline uint32_t __fastcall CheckFlagWithMask(struct UNIT * pUnit, uint32_t dwMask);
 inline struct D2PoolManagerStrc * __fastcall GetMemPool(struct UNIT * pUnit);
 uint8_t __stdcall GetDirection(struct UNIT * pUnit);
@@ -5428,14 +5428,14 @@ int32_t __stdcall GetPrecisionX(struct UNIT * pUnit);
 int32_t __stdcall GetPrecisionY(struct UNIT * pUnit);
 void __stdcall SetXForStaticUnit(struct UNIT * pUnit, int32_t nX);
 void __stdcall SetYForStaticUnit(struct UNIT * pUnit, int32_t nY);
-int32_t __stdcall GetUnitSizeX(struct UNIT * pUnit);
-int32_t __stdcall GetUnitSizeY(struct UNIT * pUnit);
+int32_t __stdcall UnitCalculateSizeX(struct UNIT * pUnit);
+int32_t __stdcall UnitCalculateSizeY(struct UNIT * pUnit);
 int32_t __stdcall GetScreenX(struct UNIT * pUnit);
 int32_t __stdcall GetScreenY(struct UNIT * pUnit);
 // NOTE: Return type changed void→short int (1 callers, MEDIUM confidence)
 void __stdcall GetCoords(struct UNIT * pUnit, POINT * pPoint);
 void __stdcall GetScreenCoords(struct UNIT * pUnit, POINT * pPoint);
-// Returns nothing: every exit leaves AddCollisionVector's or GetUnitSizeY's EAX, and none of the 17 call sites reads it.
+// Returns nothing: every exit leaves AddCollisionVector's or UnitCalculateSizeY's EAX, and none of the 17 call sites reads it.
 void __stdcall BlockCollisionPath(struct UNIT * pUnit, struct ROOM * pRoom, int32_t nX, int32_t nY);
 void __stdcall InitStaticPath(struct UNIT * pUnit, struct ROOM * pRoom, int32_t nX, int32_t nY);
 // @blizzard UnitGetRoom
@@ -5490,7 +5490,7 @@ int32_t __stdcall GetOverlayHeight(struct UNIT * pUnit);
 // Computes the effective defense rating for a unit. Starts from STATS_ARMORCLASS, adds dex/4, then applies skill_armor_percent and item_armor_percent bonuses. If the unit has the Holy Shield state active and a shield equipped, adds the Holy Shield calc[0] bonus. Applies armor_override_percent on top. Returns total defense; returns at least 0 (negative base is divided, not floored).
 int32_t __stdcall GetDefense(struct UNIT * pUnit);
 int32_t __stdcall GetAttackRate(struct UNIT * pUnit);
-// Returns the effective block chance (0–75, capped at 0x4B) for a unit. For players: requires a shield equipped; sums STATS_TOBLOCK with the class BlockFactor from CharStats.txt; in Expansion mode applies the dex/level scaling formula ((dex-15)*toblock)/(level*2). For monsters: uses STATS_TOBLOCK if the monster has NoShldBlock set or HasShield returns true. Returns 0 for all other unit types.
+// Returns the effective block chance (0–75, capped at 0x4B) for a unit. For players: requires a shield equipped; sums STATS_TOBLOCK with the class BlockFactor from CharStats.txt; in Expansion mode applies the dex/level scaling formula ((dex-15)*toblock)/(level*2). For monsters: uses STATS_TOBLOCK if the monster has NoShldBlock set or MonsterIsShieldEquipped returns true. Returns 0 for all other unit types.
 int32_t __stdcall GetBlockRate(struct UNIT * pUnit, BOOL bExpansion);
 int32_t __stdcall GetMeleeRange(struct UNIT * pUnit);
 BOOL __stdcall TestCollisionByCoordinates(struct UNIT * pUnit, int32_t nX, int32_t nY, int32_t eCollisionFlag);
@@ -5529,7 +5529,7 @@ struct D2TimerArgStrc * __fastcall GetTimerArg(struct UNIT * pUnit);
 void __stdcall AllocStaticPath(struct UNIT * pUnit);
 // @sourcefile .\UNITS\Units.cpp
 void __stdcall FreeStaticPath(struct UNIT * pUnit);
-BOOL __stdcall CanDualWield(struct UNIT * pUnit);
+BOOL __stdcall UnitCanCarryTwoWeapons(struct UNIT * pUnit);
 BOOL __stdcall IsCorpseUseable(struct UNIT * pUnit);
 // Returns TRUE if pUnit is close enough to interact with object pObject. pObject must be UNIT_OBJECT or returns FALSE. Returns TRUE immediately if distance is 0. Otherwise compares both units' world positions (static or dynamic path), centering the object by its X/Y size, and tests against a +/-1 or +/-2 tile bounding box depending on whether the object has a positive footprint and on the unit's own X size. Pure geometric range check; no side effects.
 BOOL __stdcall IsObjectInInteractRange(struct UNIT * pUnit, struct UNIT * pObject);
@@ -5613,7 +5613,7 @@ BOOL __stdcall AreUnitsInNeighboredRooms(struct UNIT * pDestUnit, struct UNIT * 
 // Searches all rooms adjacent to pRoom for a unit matching eUnitType and nClassId. Gets the adjacent room list via DrlgRoomGetAdjacentRoomsList, then iterates each room's pUnitList chain comparing eUnitType and nClassId. Returns the first matching UNIT*, or NULL if not found. Halts with an internal error if pRoom is null.
 struct UNIT * __stdcall FindUnitInNeighboredRooms(struct ROOM * pRoom, UNIT_TYPE eUnitType, int32_t nClassId);
 // Searches all rooms adjacent to pUnit's room for the nearest unit passing a caller-supplied predicate (fpUnitTest). Iterates each room's unit list, computes distance via GetDistanceToXY, and returns the closest unit within nRoomIdx tiles (0 = unlimited). Returns NULL if no candidate passes. Halts on bad function pointer.
-struct UNIT * __stdcall GetNearestTestedUnit(struct UNIT * pUnit, int32_t nX, int32_t nY, int32_t nRoomIdx, fpUnitTest nfpUnitTest);
+struct UNIT * __stdcall UnitFindNearestXY(struct UNIT * pUnit, int32_t nX, int32_t nY, int32_t nRoomIdx, fpUnitTest nfpUnitTest);
 // @sourcefile .\UNITS\UnitFinds.cpp
 void __stdcall InitUnitFindData(struct D2PoolManagerStrc * pMemPool, struct D2UnitFindDataStrc * ufData, struct ROOM * pRoom, int32_t nX, int32_t nY, int32_t nDistance, UNITFINDTEST nfpUnitTest, struct D2UnitFindArgStrc * pUnitFindArg);
 // @sourcefile .\UNITS\UnitFinds.cpp
@@ -5626,8 +5626,8 @@ int32_t __stdcall UnitFindCullRange(struct D2UnitFindDataStrc * ufData);
 } // namespace D2Common::Units::UnitFinds
 namespace D2Common::Waypoints {
 BOOL __stdcall FindLevelIdByWaypointId(uint16_t nWaypointId, eD2LevelId * pLevelId);
-BOOL __stdcall FindWaypointIdByLevelId(eD2LevelId eLevel, int16_t * pWaypointId);
-uint32_t __stdcall CheckWaypoint(struct D2WaypointStrc * pHistory, uint16_t wField);
+BOOL __stdcall WaypointRecordConvertLevelId(eD2LevelId eLevel, int16_t * pWaypointId);
+uint32_t __stdcall WaypointRecordTestFlag(struct D2WaypointStrc * pHistory, uint16_t wField);
 void __stdcall EnableWaypoint(struct D2WaypointStrc * pHistory, uint16_t wField);
 // @sourcefile .\WayPoint\Waypoint.cpp
 struct D2WaypointStrc * __stdcall Alloc(struct D2PoolManagerStrc * pMemory);
@@ -5693,7 +5693,7 @@ inline int32_t __fastcall GetSkillParam4(eD2Skills eSkill) {
 namespace D2Common::DATATBLS::ItemStats {
 #ifndef D2_DEFINED_INLINE_0045c4f0
 #define D2_DEFINED_INLINE_0045c4f0
-__attribute__((noinline)) inline D2ItemStatCostTxt * __fastcall ItemStatCostGetLine(eD2UnitStat eUnitStat) {
+__attribute__((noinline)) inline D2ItemStatCostTxt * __fastcall DataTablesGetStatsDesc(eD2UnitStat eUnitStat) {
     if ((int)eUnitStat >= 0 && (int)eUnitStat < ITEMS::Items::sgptDataTable->nNumStats) {
       return ITEMS::Items::sgptDataTable->pTxtItemStatCost + eUnitStat;
     }
@@ -5759,7 +5759,7 @@ __attribute__((noinline)) inline D2MonStatsTxt * __fastcall MonStatsGetLine(int3
 #endif // D2_DEFINED_INLINE_00451f80
 #ifndef D2_DEFINED_INLINE_00457490
 #define D2_DEFINED_INLINE_00457490
-inline BOOL __fastcall MonStatsGetFlagsByBitOffset(int32_t nMonStatsId, TxtMonStatsField0x0c nBitOffset) {
+inline BOOL __fastcall MonsterClassTestFlag(int32_t nMonStatsId, TxtMonStatsField0x0c nBitOffset) {
     D2MonStatsTxt* pMonStatsTxt = nMonStatsId >= 0 && nMonStatsId < ITEMS::Items::sgptDataTable->nMonsterStats ? ITEMS::Items::sgptDataTable->ptMonsterStats + nMonStatsId : nullptr;
     if (!pMonStatsTxt) {
       return 0;
@@ -5879,7 +5879,7 @@ inline D2SkillDescTxt * __fastcall GetSkillDescription(eD2Skills eSkillId) {
 #endif // D2_DEFINED_INLINE_004a89d0
 #ifndef D2_DEFINED_INLINE_004aa8b0
 #define D2_DEFINED_INLINE_004aa8b0
-__attribute__((noinline)) inline int32_t __fastcall GetMaxLevelForSkill(int32_t skillId) {
+__attribute__((noinline)) inline int32_t __fastcall DataTablesGetSkillMax(int32_t skillId) {
     int32_t nMaxLevel;
     if (!(skillId < 0 || skillId >= ITEMS::Items::sgptDataTable->nNumSkills || (nMaxLevel = (int32_t)ITEMS::Items::sgptDataTable->pTxtSkills[skillId].maxlvl , nMaxLevel <= 0))) {
       return nMaxLevel;
@@ -5891,7 +5891,7 @@ __attribute__((noinline)) inline int32_t __fastcall GetMaxLevelForSkill(int32_t 
 #endif // D2_DEFINED_INLINE_004aa8b0
 #ifndef D2_DEFINED_INLINE_004c9460
 #define D2_DEFINED_INLINE_004c9460
-inline int32_t __fastcall GetManaCostMultiplier(int32_t nSkillId) {
+inline int32_t __fastcall SkillGetSkillParam1(int32_t nSkillId) {
     D2SkillsTxt* pSkillsTxt = nSkillId >= 0 && nSkillId < ITEMS::Items::sgptDataTable->nNumSkills ? ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
     if (!pSkillsTxt) {
       return 0;

@@ -53,7 +53,7 @@
         "GetDistanceBetweenUnits",
         "GetXPos",
         "GetYPos",
-        "GetUnitSizeX"
+        "UnitCalculateSizeX"
       ],
       "usedTypes": [
         "UNIT",
@@ -87,7 +87,7 @@
         "GetCollisionDistance",
         "GetXPos",
         "GetYPos",
-        "GetUnitSizeX"
+        "UnitCalculateSizeX"
       ],
       "usedTypes": [
         "UNIT",
@@ -230,10 +230,10 @@
       "namespace": "D2Common::Collision::Collision",
       "calledFunctions": [
         "FindNearbyUnitByCallback",
-        "GetUnitSizeX",
+        "UnitCalculateSizeX",
         "UnitGetRoom",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "DrlgRoomGetAdjacentRoomsList",
         "sCoordIsInRoom",
         "GetXPos",
@@ -277,7 +277,7 @@
         "CallCollisionFunc",
         "DrlgRoomGetAdjacentRoomsList",
         "sCoordIsInRoom",
-        "GetUnitSizeX",
+        "UnitCalculateSizeX",
         "GetXPos",
         "GetYPos"
       ],

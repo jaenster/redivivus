@@ -142,8 +142,8 @@ public:
         ROOM * pRoom = D2Common::Units::UnitGetRoom(tPlayer.pUnit);
         if (pRoom) {
             const std::vector<uint32_t> aBefore = Monsters();
-            mpUnit = Q::SpawnMonsterNearCoords(mpGame, D2Common::Units::GetXPosFromDynamicPathUnit(tPlayer.pUnit) + 3,
-                                               D2Common::Units::GetYPosFromDynamicPathUnit(tPlayer.pUnit) + 3, pRoom, 0, nClass);
+            mpUnit = Q::SpawnMonsterNearCoords(mpGame, D2Common::Units::UnitGetGameX(tPlayer.pUnit) + 3,
+                                               D2Common::Units::UnitGetGameY(tPlayer.pUnit) + 3, pRoom, 0, nClass);
             // Some npcs spawn with company (minions, escorts): those go when the npc goes.
             for (uint32_t nGuid : Monsters()) {
                 if ((!mpUnit || nGuid != UnitGetId(mpUnit)) && std::find(aBefore.begin(), aBefore.end(), nGuid) == aBefore.end()) {

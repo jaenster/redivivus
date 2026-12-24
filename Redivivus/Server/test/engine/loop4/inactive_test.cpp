@@ -39,11 +39,11 @@ UNIT * Find(int eType, uint32_t nGuid) {
 }
 
 int X(UNIT * p) {
-    return D2Common::Units::GetXPosFromDynamicPathUnit(p);
+    return D2Common::Units::UnitGetGameX(p);
 }
 
 int Y(UNIT * p) {
-    return D2Common::Units::GetYPosFromDynamicPathUnit(p);
+    return D2Common::Units::UnitGetGameY(p);
 }
 
 // The room's start subtile: the key a corpse record answers to in CheckDeadMonsterAtCoords.
@@ -344,7 +344,7 @@ TEST_CASE("loop4 inactive: a well refills by the frames its room was away") {
         CHECK((int)pBack->uTypeData.pUnitDataObject->nShrineId == nAway);
         CHECK((int)pBack->eAnimMode.eObjectMode == 2 - nAway);
         std::vector<int> tFrames;
-        for (D2TimerStrc * t = SUnit::GetTimerList(pBack); t; t = t->pNextTimerOnUnit) {
+        for (D2TimerStrc * t = SUnit::UnitGetEventList(pBack); t; t = t->pNextTimerOnUnit) {
             const int nType = t->nTimerType;
             if (nType == 2) {
                 tFrames.push_back(t->nFrame);

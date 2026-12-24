@@ -28,8 +28,8 @@ using d2game_items3::LevelOf;
 
 // The larger of the x and y distance in subtiles.
 inline int Distance(UNIT * a, UNIT * b) {
-    const int dx = D2Common::Units::GetXPosFromDynamicPathUnit(a) - D2Common::Units::GetXPosFromDynamicPathUnit(b);
-    const int dy = D2Common::Units::GetYPosFromDynamicPathUnit(a) - D2Common::Units::GetYPosFromDynamicPathUnit(b);
+    const int dx = D2Common::Units::UnitGetGameX(a) - D2Common::Units::UnitGetGameX(b);
+    const int dy = D2Common::Units::UnitGetGameY(a) - D2Common::Units::UnitGetGameY(b);
     const int ax = dx < 0 ? -dx : dx;
     const int ay = dy < 0 ? -dy : dy;
     return ax > ay ? ax : ay;

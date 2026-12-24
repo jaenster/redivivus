@@ -170,7 +170,7 @@
         "sNPCBeginInteraction",
         "GetInteractedNpc",
         "GetPlayerTradeTickOrBusy",
-        "MonStatsGetFlagsByBitOffset",
+        "MonsterClassTestFlag",
         "IsTristramActive",
         "UnitGetClient",
         "AllocServerMemory",

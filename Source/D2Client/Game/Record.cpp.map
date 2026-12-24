@@ -35,7 +35,7 @@
       "calledFunctions": [
         "AddGameEntry",
         "AllocGameRecord",
-        "GetEntryIndex"
+        "GameGetFrame"
       ],
       "usedTypes": [
         "D2GameRecordEntryStrc",
@@ -103,7 +103,7 @@
       "namespace": "D2Client::GAME::Record",
       "calledFunctions": [
         "SaveGameRecordToFile",
-        "GetEntryIndex",
+        "GameGetFrame",
         "GetInitSeedFromAct"
       ],
       "usedTypes": [
@@ -167,7 +167,7 @@
       "namespace": "D2Client::GAME::Record",
       "calledFunctions": [
         "ReplayRecordedWindowMessage",
-        "GetEntryIndex",
+        "GameGetFrame",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -352,7 +352,7 @@
       "namespace": "D2Client::GAME::Record",
       "calledFunctions": [
         "RecordCurrentStep",
-        "GetEntryIndex",
+        "GameGetFrame",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",

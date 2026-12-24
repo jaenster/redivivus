@@ -33,7 +33,7 @@ TEST_CASE("d2game objects: a well heals Parm1/256 of maximum life and mana and s
     CHECK(nCharges == (uint8_t)(pTxt->Param[2] * 2));
 
     UNIT * p = tPlayer.pUnit;
-    const uint32_t nMaxLife = (uint32_t)StatsEx::GetMaxLifeFromUnit(p);
+    const uint32_t nMaxLife = (uint32_t)StatsEx::StatsGetCurrentMaxHP(p);
     const uint32_t nMaxMana = (uint32_t)StatsEx::GetMaxManaFromUnit(p);
     SetStat(p, STATS_HITPOINTS, 1 << 8);
     SetStat(p, STATS_MANA, 0);
@@ -174,7 +174,7 @@ TEST_CASE("d2game objects: an item given to an obelisk is used up and its bonus 
     const uint32_t nGemGuid = pGem->dwId;
     const int nSubType = d2game_items::ItemsTxt("gcv")->bSubType;
     const int32_t nMaxMana = StatsEx::GetMaxManaFromUnit(p);
-    const int32_t nMaxLife = StatsEx::GetMaxLifeFromUnit(p);
+    const int32_t nMaxLife = StatsEx::StatsGetCurrentMaxHP(p);
     tPlayer.Drain();
     CHECK(D2Game::Objects::ObjectsMode::ReceiveItemToObject(pGame, p->dwId, pObelisk->dwId, nGemGuid, 3) == 1);
     REQUIRE(FindItemAccept(tPlayer.Drain(), pObelisk->dwId, &nType, &nState));

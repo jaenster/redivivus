@@ -51,7 +51,7 @@ int32_t ClassOf(const char * szCode) {
 
 bool Broken(UNIT * pItem) {
     char szFile[] = "modes_weapon_test";
-    return D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEM_FLAG_BROKEN, 0, szFile) != 0;
+    return D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pItem, ITEM_FLAG_BROKEN, 0, szFile) != 0;
 }
 
 // The stat list's "no bonus" bit (0x40000000): set while an item's stats do not count for its owner.
@@ -68,7 +68,7 @@ bool LeaveTown(::SGAMEDATA * pGame, UNIT * pUnit) {
     }
     D2Game::UNIT::SUnit::RelocateUnit(pGame, pUnit, pWorld->pRoom, pWorld->nX, pWorld->nY, 0, 0);
     ROOM * pRoom = D2Common::Units::UnitGetRoom(pUnit);
-    return pRoom && !D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom);
+    return pRoom && !D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(pRoom);
 }
 
 }  // namespace D2GamePlayer2Weapon
@@ -94,7 +94,7 @@ TEST_CASE("d2game player: an empty javelin stack is taken from the hand") {
     D2Game::SKILLS::SkillsServer::SelectSkill(pUnit, 0, (eD2Skills)1, 0xffffffffu);
     REQUIRE(D2Common::Units::GetRightSkill(pUnit) != nullptr);
     char szFile[] = "modes_weapon_test";
-    REQUIRE(D2Common::Skills::GetSkillId(D2Common::Units::GetRightSkill(pUnit), szFile, 0) == 1);
+    REQUIRE(D2Common::Skills::SkillsGetType(D2Common::Units::GetRightSkill(pUnit), szFile, 0) == 1);
     // At 0 the normal-quality stack is taken off the body (no reload stack is carried) and the
     // owner put to mode 1.
     StatsEx::SetUnitStat(pJav, STATS_QUANTITY, 0, 0);
@@ -103,7 +103,7 @@ TEST_CASE("d2game player: an empty javelin stack is taken from the hand") {
     CHECK(Inv::INVENTORYGetBodyItemByLocation(pUnit->pInventory, kRightArm) == nullptr);
     CHECK(UnitGetMode(pUnit) == PMODE_TOWNNEUTRAL);
     REQUIRE(D2Common::Units::GetRightSkill(pUnit) != nullptr);
-    CHECK(D2Common::Skills::GetSkillId(D2Common::Units::GetRightSkill(pUnit), szFile, 0) == 1);
+    CHECK(D2Common::Skills::SkillsGetType(D2Common::Units::GetRightSkill(pUnit), szFile, 0) == 1);
     // Not a player: nothing.
     Modes::PlrModesCheckWeaponQuantityAndDurability(pGame, nullptr);
     Modes::PlrModesBreakZeroDurabilityWeapons(pGame, nullptr);
@@ -138,7 +138,7 @@ TEST_CASE("d2game player: the weapon a skill uses follows Skills.txt weapsel") {
     TestPlayer tPlayer(4, "TestP2Weapsel");
     REQUIRE(tPlayer.Ok());
     UNIT * pUnit = tPlayer.pUnit;
-    REQUIRE(D2Common::Units::CanDualWield(pUnit));
+    REQUIRE(D2Common::Units::UnitCanCarryTwoWeapons(pUnit));
     // CharStats.txt: the barbarian's hand axe ("hax") in the right hand, a buckler in the left.
     UNIT * pAxe = Inv::INVENTORYGetBodyItemByLocation(pUnit->pInventory, kRightArm);
     REQUIRE(pAxe != nullptr);
@@ -200,7 +200,7 @@ TEST_CASE("d2game player: the weapon stat helpers switch the hand axe's stat lis
     REQUIRE(tSorc.Ok());
     UNIT * pStaff = Inv::INVENTORYGetBodyItemByLocation(tSorc.pUnit->pInventory, kRightArm);
     REQUIRE(pStaff != nullptr);
-    REQUIRE_FALSE(D2Common::Units::CanDualWield(tSorc.pUnit));
+    REQUIRE_FALSE(D2Common::Units::UnitCanCarryTwoWeapons(tSorc.pUnit));
     Player::EquipmentRecalcDualWieldWeaponStats(tSorc.pUnit, 1);
     CHECK(StatsInactive(pStaff));
     Player::WeaponApplyEquippedWeaponStats(tSorc.pUnit, 1);

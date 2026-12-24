@@ -80,7 +80,7 @@
         "SendPong",
         "FindMe6EHandler",
         "QServerAlternativeDisconnect",
-        "GetClientByToken",
+        "ClientOpenFromId",
         "LeaveCriticalSectionClientById"
       ],
       "usedTypes": [

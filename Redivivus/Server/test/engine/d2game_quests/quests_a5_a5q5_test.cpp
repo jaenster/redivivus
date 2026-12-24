@@ -28,8 +28,8 @@ constexpr int16_t kStatueTalic = 0x1db;   // slot 0
 constexpr int16_t kStatueKorlic = 0x1dc;  // slot 2
 
 UNIT * MakeObject(TestPlayer & t, int nClass, int nDx, int nDy) {
-    return D2Game::UNIT::SUnit::CreateUnit(UNIT_OBJECT, nClass, D2Common::Units::GetXPosFromDynamicPathUnit(t.pUnit) + nDx,
-                                           D2Common::Units::GetYPosFromDynamicPathUnit(t.pUnit) + nDy, t.pGame,
+    return D2Game::UNIT::SUnit::CreateUnit(UNIT_OBJECT, nClass, D2Common::Units::UnitGetGameX(t.pUnit) + nDx,
+                                           D2Common::Units::UnitGetGameY(t.pUnit) + nDy, t.pGame,
                                            D2Common::Units::UnitGetRoom(t.pUnit), 1, 0, 0);
 }
 

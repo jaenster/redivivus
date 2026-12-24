@@ -311,7 +311,7 @@ TEST_CASE("d2game player: the carry-one flag is read from a unique's UniqueItems
     CHECK(Pets::GetCarry1FlagOfitem(pItem) == 0);
     // Made unique (quality 7) with each UniqueItems.txt row in turn: in 1.14d only the three unique
     // charms (Annihilus, Hellfire Torch, Gheed's Fortune) may be carried once; a negative row is 0.
-    const int nSavedQuality = D2Common::ITEMS::Items::GetItemQuality(pItem);
+    const int nSavedQuality = D2Common::ITEMS::Items::ITEMSDataGetModType(pItem);
     const int nSavedIndex = D2Common::ITEMS::Items::GetItemDataFileIndex(pItem);
     D2Common::ITEMS::Items::SetItemQuality(pItem, QUALITY_UNIQUE);
     D2Common::ITEMS::Items::SetItemDataFileIndex(pItem, (DWORD)-1);

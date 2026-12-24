@@ -384,7 +384,7 @@ uint32_t __fastcall CanBeInTown(UNIT * pUnit) {
 }
 
 // 1.14d mac: 0017c356
-BOOL __stdcall IsSandLeaper(UNIT * pUnit, int32_t bSkip) {
+BOOL __stdcall MonsterUtilTestModeMove(UNIT * pUnit, int32_t bSkip) {
     int nBaseId;
     if (!pUnit || UnitGetType(pUnit) != UNIT_MONSTER) {
       nBaseId = -1;
@@ -475,10 +475,10 @@ int32_t __stdcall SummonOrSpawnMode(UNIT * pUnit, int32_t bUseMonStatsSpawn, int
       pSkillsTxt = nSkillId >= 0 && nSkillId < ITEMS::Items::sgptDataTable->nNumSkills ? ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
       if (pSkillsTxt && pSkillsTxt->wSummon >= 0 && (int)pSkillsTxt->wSummon < ITEMS::Items::sgptDataTable->nMonsterStats) {
         if (pnSpawnX) {
-          *pnSpawnX = Units::GetXPosFromDynamicPathUnit(pUnit);
+          *pnSpawnX = Units::UnitGetGameX(pUnit);
         }
         if (pnSpawnY) {
-          *pnSpawnY = Units::GetYPosFromDynamicPathUnit(pUnit);
+          *pnSpawnY = Units::UnitGetGameY(pUnit);
         }
         if (pnMode) {
           nSumModeOrSpawnMode = (int)pSkillsTxt->summode;
@@ -497,10 +497,10 @@ int32_t __stdcall SummonOrSpawnMode(UNIT * pUnit, int32_t bUseMonStatsSpawn, int
       if (pMonStatsTxt) {
         nSpawnId = pMonStatsTxt->spawn;
         if (pnSpawnX) {
-          *pnSpawnX = Units::GetXPosFromDynamicPathUnit(pUnit) + pMonStatsTxt->spawnx;
+          *pnSpawnX = Units::UnitGetGameX(pUnit) + pMonStatsTxt->spawnx;
         }
         if (pnSpawnY) {
-          *pnSpawnY = Units::GetYPosFromDynamicPathUnit(pUnit) + pMonStatsTxt->spawny;
+          *pnSpawnY = Units::UnitGetGameY(pUnit) + pMonStatsTxt->spawny;
         }
         if (pnMode) {
           nSumModeOrSpawnMode = (int)pMonStatsTxt->spawnmode;
@@ -545,7 +545,7 @@ uint8_t __stdcall GetMaxLightRadiusFromEquipment(UNIT * pUnit) {
         uint32_t dwItemCode = DATATBLS::OverlayTbls::MonsterGetComponentOverlay(pUnit, nComponent, pComponents[nComponent]);
         if (dwItemCode && dwItemCode != 0x2074696c && dwItemCode != 0x2064656d && dwItemCode != 0x20797668) {
           int nItemId;
-          D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(dwItemCode, &nItemId);
+          D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::DataTablesGetItemStatsByCode(dwItemCode, &nItemId);
           if (pItemsTxt && (uint8_t)pItemsTxt->bLightRadius > nMaxLightRadius) {
             nMaxLightRadius = (uint8_t)pItemsTxt->bLightRadius;
           }
@@ -744,15 +744,15 @@ void __stdcall GetSpawnParameters(UNIT * pUnit, int * pnMonId, uint32_t * pnPosX
       case MonsterUnitFoulCrowNest:
         DATATBLS::MonsterTbls::GetUpgradeDataByMonStatsId(Units::GetClassIdInline(pUnit), nullptr, &nChainId);
         *pnMonId = GetMonsterClassByDifficulty(ValidateClassIdInline(MonsterUnitFoulCrow), nChainId);
-        *pnPosX = Units::GetXPosFromDynamicPathUnit(pUnit);
-        *pnPosY = Units::GetYPosFromDynamicPathUnit(pUnit) + 3;
+        *pnPosX = Units::UnitGetGameX(pUnit);
+        *pnPosY = Units::UnitGetGameY(pUnit) + 3;
         *pdwSpawnMode = MMODE_NEUTRAL;
         return;
 
       case MonsterUnitMummyGenerator:
         *pnMonId = GetMonsterBaseId(Units::UnitGetRoom(pUnit), ValidateClassIdInline(MonsterUnitDriedCorpse));
-        *pnPosX = Units::GetXPosFromDynamicPathUnit(pUnit);
-        *pnPosY = Units::GetYPosFromDynamicPathUnit(pUnit) + 2;
+        *pnPosX = Units::UnitGetGameX(pUnit);
+        *pnPosY = Units::UnitGetGameY(pUnit) + 2;
         *pdwSpawnMode = MMODE_NEUTRAL;
         return;
 
@@ -767,8 +767,8 @@ void __stdcall GetSpawnParameters(UNIT * pUnit, int * pnMonId, uint32_t * pnPosX
       case MonsterUnitSandMaggotQueen:
         DATATBLS::MonsterTbls::GetUpgradeDataByMonStatsId(Units::GetClassIdInline(pUnit), nullptr, &nChainId);
         *pnMonId = GetMonsterClassByDifficulty(ValidateClassIdInline(MonsterUnitSandMaggot), nChainId);
-        *pnPosX = Units::GetXPosFromDynamicPathUnit(pUnit) + 8;
-        *pnPosY = Units::GetYPosFromDynamicPathUnit(pUnit);
+        *pnPosX = Units::UnitGetGameX(pUnit) + 8;
+        *pnPosY = Units::UnitGetGameY(pUnit);
         *pdwSpawnMode = MMODE_SKILL1;
         return;
 
@@ -778,8 +778,8 @@ void __stdcall GetSpawnParameters(UNIT * pUnit, int * pnMonId, uint32_t * pnPosX
         } else {
           *pnMonId = ValidateClassIdInline(MonsterUnitFallen);
         }
-        *pnPosX = Units::GetXPosFromDynamicPathUnit(pUnit);
-        *pnPosY = Units::GetYPosFromDynamicPathUnit(pUnit);
+        *pnPosX = Units::UnitGetGameX(pUnit);
+        *pnPosY = Units::UnitGetGameY(pUnit);
         *pdwSpawnMode = MMODE_NEUTRAL;
         return;
 
@@ -803,8 +803,8 @@ void __stdcall GetSpawnParameters(UNIT * pUnit, int * pnMonId, uint32_t * pnPosX
       case MonsterUnitMinionSpawner:
         DATATBLS::MonsterTbls::GetUpgradeDataByMonStatsId(Units::GetClassIdInline(pUnit), nullptr, &nChainId);
         *pnMonId = GetMonsterClassByDifficulty(ValidateClassIdInline(MonsterUnitMinionexp), nChainId);
-        *pnPosX = Units::GetXPosFromDynamicPathUnit(pUnit);
-        *pnPosY = Units::GetYPosFromDynamicPathUnit(pUnit) + 3;
+        *pnPosX = Units::UnitGetGameX(pUnit);
+        *pnPosY = Units::UnitGetGameY(pUnit) + 3;
         *pdwSpawnMode = MMODE_NEUTRAL;
         return;
 
@@ -819,16 +819,16 @@ void __stdcall GetSpawnParameters(UNIT * pUnit, int * pnMonId, uint32_t * pnPosX
             exit(-1);
           }
         }
-        *pnPosX = Units::GetXPosFromDynamicPathUnit(pUnit) + 2;
-        *pnPosY = Units::GetYPosFromDynamicPathUnit(pUnit) + 2;
+        *pnPosX = Units::UnitGetGameX(pUnit) + 2;
+        *pnPosY = Units::UnitGetGameY(pUnit) + 2;
         *pdwSpawnMode = MMODE_NEUTRAL;
         return;
 
       case MonsterUnitAncientStatue1:
         DATATBLS::MonsterTbls::GetUpgradeDataByMonStatsId(Units::GetClassIdInline(pUnit), nullptr, &nChainId);
         *pnMonId = GetMonsterClassByDifficulty(ValidateClassIdInline(540), nChainId); // ancient barbarian
-        *pnPosX = Units::GetXPosFromDynamicPathUnit(pUnit);
-        *pnPosY = Units::GetYPosFromDynamicPathUnit(pUnit) + 2;
+        *pnPosX = Units::UnitGetGameX(pUnit);
+        *pnPosY = Units::UnitGetGameY(pUnit) + 2;
         *pdwSpawnMode = MMODE_NEUTRAL;
         DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_INVIS, 1);
         return;
@@ -837,14 +837,14 @@ void __stdcall GetSpawnParameters(UNIT * pUnit, int * pnMonId, uint32_t * pnPosX
         pSeed = &pUnit->sSeed;
         if (*pnMonId != ValidateClassIdInline(MonsterUnitClone)) {
           *pnMonId = GetMonsterClassByDifficulty(ValidateClassIdInline(MonsterUnitTentacle1), Seed::UnitGetModuloFromSeed(pSeed, 2) + nRandSeed);
-          *pnPosX = Units::GetXPosFromDynamicPathUnit(pUnit) + Seed::UnitGetModuloFromSeed(pSeed, 24) - 12;
-          *pnPosY = Units::GetYPosFromDynamicPathUnit(pUnit) + Seed::UnitGetModuloFromSeed(pSeed, 24) - 12;
+          *pnPosX = Units::UnitGetGameX(pUnit) + Seed::UnitGetModuloFromSeed(pSeed, 24) - 12;
+          *pnPosY = Units::UnitGetGameY(pUnit) + Seed::UnitGetModuloFromSeed(pSeed, 24) - 12;
           *pdwSpawnMode = MMODE_ATTACK1;
           return;
         }
 
-        *pnPosX = Units::GetXPosFromDynamicPathUnit(pUnit) + Seed::UnitGetModuloFromSeed(pSeed, 24) - 12;
-        *pnPosY = Units::GetYPosFromDynamicPathUnit(pUnit) + Seed::UnitGetModuloFromSeed(pSeed, 24) - 12;
+        *pnPosX = Units::UnitGetGameX(pUnit) + Seed::UnitGetModuloFromSeed(pSeed, 24) - 12;
+        *pnPosY = Units::UnitGetGameY(pUnit) + Seed::UnitGetModuloFromSeed(pSeed, 24) - 12;
         *pdwSpawnMode = MMODE_NEUTRAL;
         return;
 

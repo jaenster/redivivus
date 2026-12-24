@@ -177,7 +177,7 @@ int __fastcall GetDrlgTypeFromRoomEx(struct DRLG_ROOM * pRoomEx);
 // Retrieves the Vis array from the level definitions for the given level ID. Returns pointer to 8-entry vis array.
 int * __fastcall GetVisArrayFromLevelId(struct DRLG * pDrlg, eD2LevelId eLevelId);
 void __fastcall GetVisArrayFromLevel(struct DRLG_LEVEL * pLevel);
-struct DRLG * __fastcall GetDrlgFromRoomEx(struct DRLG_ROOM * pRoom);
+struct DRLG * __fastcall DrlgRoomGetDrlg(struct DRLG_ROOM * pRoom);
 // Fully tears down a DRLG_ROOM: frees tile data, nearby-room pointer array, outdoor or preset area data (by eRoomType), all preset units, all orth links (bidirectionally removing cross-references for type-1 orths), detaches the room from the level's linked list (decrementing nRoomExCount), frees room tiles and coord list, then frees the RoomEx struct itself from the pool.
 // @sourcefile .\DRLG\DrlgRoom.cpp
 void __fastcall FreeDrlgRoomEx2(struct DRLG_ROOM * pRoomEx);

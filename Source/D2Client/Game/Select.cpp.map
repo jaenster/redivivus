@@ -49,7 +49,7 @@
         "GetOverheadSpeakerUnit",
         "SetNpcMenuSelection",
         "ClearNpcMenuSelection",
-        "HitTestScreen",
+        "UnitTestSelect",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -436,7 +436,7 @@
         "IsActive",
         "GetXPos",
         "GetYPos",
-        "GetSkillId",
+        "SkillsGetType",
         "GetBitFieldAnd0x02",
         "memset",
         "UnitGetControlUnit",
@@ -444,7 +444,7 @@
         "InitUnitFindData",
         "UnitFindCullRange",
         "GetDistanceToXY",
-        "HitTestScreen",
+        "UnitTestSelect",
         "FreeUnitFindData"
       ],
       "usedTypes": [
@@ -612,8 +612,8 @@
         "GetPlayerUnitUI",
         "IsActive",
         "sSetSelectedUnitI",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "GetXPos",
         "GetYPos",
         "GetPositionNextToPlayerDirection",
@@ -688,7 +688,7 @@
       "calledFunctions": [
         "GetSelectedUnit",
         "UnitGetFromId",
-        "HitTestScreen"
+        "UnitTestSelect"
       ],
       "usedTypes": [
         "UNIT",
@@ -708,7 +708,7 @@
       "namespace": "D2Client::GAME::Select",
       "calledFunctions": [
         "UpdateUnitSelection",
-        "HitTestScreen",
+        "UnitTestSelect",
         "sSetSelectedUnitI"
       ],
       "usedTypes": [
@@ -737,12 +737,12 @@
         "UpdateSelectedUnit",
         "sHandleMouseInput",
         "GetSelectedUnit",
-        "HitTestScreen",
+        "UnitTestSelect",
         "sSetSelectedUnitI",
         "GetPlayerUnitUI",
         "UnitGetRoom",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "CoordsMapToScreen",
         "DrlgRoomGetAdjacentRoomsList",
         "GetInstructionPointer",

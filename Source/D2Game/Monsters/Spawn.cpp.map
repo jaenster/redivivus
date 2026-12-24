@@ -233,8 +233,8 @@
         "SpawnMonsterInRoomCoordList",
         "MonStatsMonStats2GetFlagsByBitOffset",
         "CheckClassId",
-        "GetYPosFromDynamicPathUnit",
-        "GetXPosFromDynamicPathUnit",
+        "UnitGetGameY",
+        "UnitGetGameX",
         "CreateUnit",
         "RandomRandomNumberSelector",
         "SpawnMonsterAtCoordList"
@@ -521,8 +521,8 @@
         "MonStatsMonStats2GetFlagsByBitOffset",
         "SpawnMonsterAtRoomPos",
         "sCanRetrySpawn",
-        "GetYPosFromDynamicPathUnit",
-        "GetXPosFromDynamicPathUnit",
+        "UnitGetGameY",
+        "UnitGetGameX",
         "CreateUnit",
         "CheckClassId"
       ],

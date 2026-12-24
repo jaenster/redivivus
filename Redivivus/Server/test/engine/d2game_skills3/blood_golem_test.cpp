@@ -80,8 +80,8 @@ TEST_CASE("skills3: the Blood Golem's stolen life goes Param3 percent to its own
     // 0x005c6530: phys * Drain / 100 (capped at the target's life), times the skill's diminishing
     // Param1 percent; the owner gets Param3 percent of that (capped at its maximum), the golem the rest,
     // the owner whatever the golem cannot hold.
-    const int32_t nOwnerMax = StatsEx::GetMaxLifeFromUnit(pNec);
-    const int32_t nGolemMax = StatsEx::GetMaxLifeFromUnit(pGolem);
+    const int32_t nOwnerMax = StatsEx::StatsGetCurrentMaxHP(pNec);
+    const int32_t nGolemMax = StatsEx::StatsGetCurrentMaxHP(pGolem);
     StatsEx::SetUnitStat(pNec, STATS_HITPOINTS, 0x100, 0);
     StatsEx::SetUnitStat(pGolem, STATS_HITPOINTS, 0x100, 0);
     D2DamageStrc tDmg;
@@ -140,7 +140,7 @@ TEST_CASE("skills3: a hit on the Blood Golem costs its owner nothing in 1.14d, t
     D2SkillsTxt * pRow = D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + pMon->aSkill[0];
     REQUIRE(pRow->Param[4] == 0);
     {
-        const int32_t nOwnerMax = StatsEx::GetMaxLifeFromUnit(pNec);
+        const int32_t nOwnerMax = StatsEx::StatsGetCurrentMaxHP(pNec);
         StatsEx::SetUnitStat(pNec, STATS_HITPOINTS, nOwnerMax, 0);
         D2DamageStrc tDmg;
         memset(&tDmg, 0, sizeof(tDmg));
@@ -153,7 +153,7 @@ TEST_CASE("skills3: a hit on the Blood Golem costs its owner nothing in 1.14d, t
     const int32_t nParam4 = 40;
     pRow->Param[4] = nParam4;
     // 0x005c6690: the owner loses total * Param4 / 100 (never under 1 life), the hit drops by as much.
-    const int32_t nOwnerMax = StatsEx::GetMaxLifeFromUnit(pNec);
+    const int32_t nOwnerMax = StatsEx::StatsGetCurrentMaxHP(pNec);
     StatsEx::SetUnitStat(pNec, STATS_HITPOINTS, nOwnerMax, 0);
     D2DamageStrc tDmg;
     memset(&tDmg, 0, sizeof(tDmg));

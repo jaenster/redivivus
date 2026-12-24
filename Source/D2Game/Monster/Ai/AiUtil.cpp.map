@@ -37,7 +37,7 @@
         "GetDistance",
         "GetXPos",
         "GetYPos",
-        "GetUnitSizeX"
+        "UnitCalculateSizeX"
       ],
       "usedTypes": [
         "UNIT",
@@ -70,7 +70,7 @@
         "GetWeightedDistanceToPoint",
         "GetXPos",
         "GetYPos",
-        "GetUnitSizeX"
+        "UnitCalculateSizeX"
       ],
       "usedTypes": [
         "UNIT",
@@ -354,8 +354,8 @@
         "sCanTargetUnit",
         "CheckForModeZeroDeath",
         "UnitGetRoom",
-        "DrlgRoomIsRoomInTown",
-        "CheckFlags",
+        "DungeonTestRoomTown",
+        "UnitTestFlag",
         "StatsGetState",
         "UnitGetModuloFromSeed",
         "IsInMeleeRange",
@@ -436,8 +436,8 @@
         "StatsGetAlignment",
         "CheckIfMonsterIsDead",
         "GetAiGeneral",
-        "GetYPosFromDynamicPathUnit",
-        "GetXPosFromDynamicPathUnit",
+        "UnitGetGameY",
+        "UnitGetGameX",
         "UnitGetRoom",
         "GetGridIndex",
         "GetDistance",
@@ -834,7 +834,7 @@
         "CheckForModeZeroDeath",
         "UnitGetRoom",
         "DrlgRoomGetAdjacentRoomsList",
-        "DrlgRoomIsRoomInTown"
+        "DungeonTestRoomTown"
       ],
       "usedTypes": [
         "D2MonsterAiParameterStruct",
@@ -1207,7 +1207,7 @@
       ]
     },
     {
-      "name": "HasSkillInSlots",
+      "name": "AiHasSkill",
       "address": "005dd2d0",
       "lines": [
         {
@@ -1217,7 +1217,7 @@
       ],
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
-        "HasSkillInSlots"
+        "AiHasSkill"
       ],
       "usedTypes": [
         "UNIT",
@@ -1328,7 +1328,7 @@
         "CanSwitchAi2",
         "StatsGetState",
         "CanSwitchAI",
-        "CheckFlags",
+        "UnitTestFlag",
         "CheckForModeZeroDeath",
         "CheckMonsterType",
         "MonStatsGetLine",
@@ -1425,8 +1425,8 @@
         "StatsGetAlignment",
         "RngGetRandomInRange",
         "SetAlignment",
-        "GetYPosFromDynamicPathUnit",
-        "GetXPosFromDynamicPathUnit",
+        "UnitGetGameY",
+        "UnitGetGameX",
         "UnitGetRoom",
         "GetGridIndex",
         "ForEach",
@@ -1490,12 +1490,12 @@
         "DrlgRoomCheckLOSDraw",
         "sFindSwitchAiTarget",
         "StatsGetAlignment",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "DrlgRoomIsRoomInTown",
+        "DungeonTestRoomTown",
         "GetCollisionDistanceFromXY",
         "CheckForModeZeroDeath",
         "TestCollisionWithUnit",
@@ -1602,7 +1602,7 @@
         "CheckForModeZeroDeath",
         "StatsGetState",
         "CanSwitchAI",
-        "CheckFlags",
+        "UnitTestFlag",
         "CheckMonsterType",
         "MonStatsGetLine",
         "CanSwitchAi",

@@ -1026,9 +1026,9 @@ void __fastcall SendSetAllSkills(SCLIENT * pClient, ::UNIT * pUnit) {
       *(int*)(pPktBuf + 2) = GetGUIDInline(pUnit);
       pSkill = D2Common::Skills::GetFirstSkill(pSkillInfo);
       while (pSkill) {
-        nSkills = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 0);
+        nSkills = D2Common::Skills::SkillsGetLevel(pUnit, pSkill, 0);
         pSkillEntryBuf[2] = (uint8_t)nSkills;
-        eSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\GAME\\SCmd.cpp", 0x576);
+        eSkillId = D2Common::Skills::SkillsGetType(pSkill, ".\\GAME\\SCmd.cpp", 0x576);
         *(short int*)pSkillEntryBuf = (short int)eSkillId;
         pSkill = D2Common::Skills::GetNext(pSkill);
         pSkillEntryBuf += 3;
@@ -1369,8 +1369,8 @@ void __fastcall SendAllyPartyInfo0x90PartyAutoMapInfo(SCLIENT * pClient, ::UNIT 
       memset(&tPacket90, 0, sizeof(tPacket90));
       tPacket90.nPacketId = 0x90;
       tPacket90.nPlayerGUID = UnitGetId(pUnit);
-      tPacket90.nPlayerX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-      tPacket90.nPlayerY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+      tPacket90.nPlayerX = D2Common::Units::UnitGetGameX(pUnit);
+      tPacket90.nPlayerY = D2Common::Units::UnitGetGameY(pUnit);
       sQueuePacketForClient(pClient, (uint8_t*)&tPacket90, sizeof(tPacket90));
     }
 }
@@ -1406,7 +1406,7 @@ void __fastcall SendItemUnitEx(SCLIENT * pClient, ::UNIT * pUnit, ::UNIT * pItem
 
     sPacket.nOwnerGUID = nOwnerGUID;
 
-    eD2ItemFlag eSavedItemFlag = D2Common::ITEMS::Items::GetItemDataD2ItemFlag(pItem);
+    eD2ItemFlag eSavedItemFlag = D2Common::ITEMS::Items::ITEMSDataGetFlags(pItem);
     D2Common::ITEMS::Items::EditItemDataItemFlag(pItem, eItemFlag, 1);
     int32_t nSerializedLen = D2Common::ITEMS::Items::SerializeItem(pItem, sPacket.aBitStream, 0xf4, nullptr, 0, bSerializeFull);
     uint32_t len = nSerializedLen + 0xd;
@@ -2573,7 +2573,7 @@ void __fastcall SendItemEx(SCLIENT * pClient, ::UNIT * pUnit, uint8_t nItemActio
 
       sPacket.nItemGUID = nItemGUIDValue;
       sPacket.nCategory = D2Common::Units::GetItemComponent(pPlayerUnit_lcl, pUnit);
-      eSavedItemFlags = D2Common::ITEMS::Items::GetItemDataD2ItemFlag(pUnit);
+      eSavedItemFlags = D2Common::ITEMS::Items::ITEMSDataGetFlags(pUnit);
       D2Common::ITEMS::Items::EditItemDataItemFlag(pUnit, eItemFlag, 1);
       memset(sPacket.aBitStream, 0, sizeof(sPacket.aBitStream));
       nLine = D2Common::ITEMS::Items::SerializeItem(pUnit, (uint8_t*)sPacket.aBitStream, 0xf4, nullptr, 0, bIsCrude);
@@ -2712,7 +2712,7 @@ void __fastcall SendItemHandleInShop(SCLIENT * pClient, ::UNIT * pPlayer, ::UNIT
           nUnidentifiedFlag = 0;
           bMagicOrBetter = D2Common::ITEMS::Items::CheckItemDataItemQualityIsMagicOrBetter(pUnit);
           if (bMagicOrBetter) {
-            bIsIdentified = D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEM_FLAG_IDENTIFIED, 0x9c2, ".\\GAME\\SCmd.cpp");
+            bIsIdentified = D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pUnit, ITEM_FLAG_IDENTIFIED, 0x9c2, ".\\GAME\\SCmd.cpp");
             if (!bIsIdentified) {
               nUnidentifiedFlag = 1;
             }

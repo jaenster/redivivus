@@ -70,7 +70,7 @@ TEST_CASE("unitgame: outside town a player gets hit or blocks by the result flag
     ResetSeed(0xb001);
     UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, kSkeleton, w->nX, w->nY, MMODE_NEUTRAL);
     REQUIRE(pMon != nullptr);
-    const int32_t nMax = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(p);
+    const int32_t nMax = D2Common::Stats::StatsEx::StatsGetCurrentMaxHP(p);
 
     // In town nothing reacts; out here a heavy hit (a whole max life, past every roll in
     // DamageShouldSkipHitRecovery) starts GetHit (mode 4) through PlrModesMoveToLocation.
@@ -126,7 +126,7 @@ TEST_CASE("unitgame: a player's life and mana leech scale by percent, the victim
     D2Common::Stats::StatsEx::SetUnitStat(pMon, STATS_HITPOINTS, 2000 << 8, 0);
     D2Common::Stats::StatsEx::SetUnitStat(p, STATS_HITPOINTS, 1 << 8, 0);
     D2Common::Stats::StatsEx::SetUnitStat(p, STATS_MANA, 0, 0);
-    const int32_t nMaxHp = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(p);
+    const int32_t nMaxHp = D2Common::Stats::StatsEx::StatsGetCurrentMaxHP(p);
     const int32_t nMaxMana = D2Common::Stats::StatsEx::GetMaxManaFromUnit(p);
     D2DamageStrc d;
     memset(&d, 0, sizeof(d));

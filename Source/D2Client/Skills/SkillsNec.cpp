@@ -189,7 +189,7 @@ BOOL __fastcall CltStFuncCheckCorpseSetPositionParams(::UNIT * pUnit, eD2Skills 
       return 0;
     }
 
-    ::UNIT* pTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
+    ::UNIT* pTarget = UNIT::CUnit::UnitGetEnemy(pUnit);
     if (!pTarget) {
       return 0;
     }
@@ -199,9 +199,9 @@ BOOL __fastcall CltStFuncCheckCorpseSetPositionParams(::UNIT * pUnit, eD2Skills 
       return 0;
     }
 
-    int32_t nPos = D2Common::Units::GetXPosFromDynamicPathUnit(pTarget);
+    int32_t nPos = D2Common::Units::UnitGetGameX(pTarget);
     D2Common::Skills::SetParam1(pSkill, nPos);
-    nPos = D2Common::Units::GetYPosFromDynamicPathUnit(pTarget);
+    nPos = D2Common::Units::UnitGetGameY(pTarget);
     D2Common::Skills::SetParam2(pSkill, nPos);
     return 1;
 }
@@ -249,7 +249,7 @@ BOOL __fastcall CltStFuncCheckSelectableCorpseSetParams(::UNIT * pUnit, eD2Skill
       return 0;
     }
 
-    ::UNIT* pTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
+    ::UNIT* pTarget = UNIT::CUnit::UnitGetEnemy(pUnit);
     if (!pTarget) {
       return 0;
     }
@@ -359,7 +359,7 @@ int __fastcall CltCreateTeethMissiles(::UNIT * pUnit, eD2Skills eSkill, int32_t 
       UNIT::Missile::CreateMissile(&sSkillArg);
     }
 
-    ::UNIT* pConfirmedTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
+    ::UNIT* pConfirmedTarget = UNIT::CUnit::UnitGetEnemy(pUnit);
     if (!pConfirmedTarget && pTargetUnit && pSkillsTxt->tgtsound > 0) {
       Sound::SoundPlaySound((int)pSkillsTxt->tgtsound, pTargetUnit, 0, 0, 0);
     }
@@ -427,7 +427,7 @@ int __fastcall CltCreateBoneSpearMissile(::UNIT * pUnit, eD2Skills eSkill, int32
           UNIT::Missile::CreateRadialBurst(pMissileUnit, (eMissilesId)nBurstMissile, 0, 2, 0);
         }
 
-        pConfirmedTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
+        pConfirmedTarget = UNIT::CUnit::UnitGetEnemy(pUnit);
         if (!pConfirmedTarget && pSkillTxt->tgtsound > 0) {
           Sound::SoundPlaySound((int)pSkillTxt->tgtsound, pMissileUnit, 0, 0, 0);
         }
@@ -476,7 +476,7 @@ BOOL __fastcall CltStFuncCheckCasterRoomNotInTownNec(::UNIT * pUnit, eD2Skills e
     if (!pRoom) {
       return 0;
     }
-    if (!(pSkillTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]) && D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom)) {
+    if (!(pSkillTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]) && D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(pRoom)) {
       return 0;
     }
 
@@ -486,7 +486,7 @@ BOOL __fastcall CltStFuncCheckCasterRoomNotInTownNec(::UNIT * pUnit, eD2Skills e
 // @sourcefile .\SKILLS\SkillsNec.cpp
 // 1.14d mac: 00090bdc
 BOOL __fastcall CltStFuncCheckTargetIsUnclaimedGroundItem(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    ::UNIT* pTargetItem = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
+    ::UNIT* pTargetItem = UNIT::CUnit::UnitGetEnemy(pUnit);
     if (!pTargetItem) {
       return 0;
     }
@@ -502,7 +502,7 @@ BOOL __fastcall CltStFuncCheckTargetIsUnclaimedGroundItem(::UNIT * pUnit, eD2Ski
       return 0;
     }
 
-    BOOL bIsIdentified = D2Common::ITEMS::Items::CheckItemFlag(pTargetItem, ITEM_FLAG_IDENTIFIED, 0x22c, ".\\SKILLS\\SkillsNec.cpp");
+    BOOL bIsIdentified = D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pTargetItem, ITEM_FLAG_IDENTIFIED, 0x22c, ".\\SKILLS\\SkillsNec.cpp");
     if (!bIsIdentified) {
       return 0;
     }
@@ -517,7 +517,7 @@ BOOL __fastcall CltStFuncCheckTargetIsUnclaimedGroundItem(::UNIT * pUnit, eD2Ski
 }
 
 ::UNIT * __fastcall GetRevivableTarget(::UNIT * pUnit) {
-    ::UNIT* pTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
+    ::UNIT* pTarget = UNIT::CUnit::UnitGetEnemy(pUnit);
     if (!pTarget) {
       return nullptr;
     }
@@ -547,7 +547,7 @@ BOOL __fastcall CltStFuncSelectReviveMissileByMonsterSize(::UNIT * pUnit, eD2Ski
       return 0;
     }
 
-    ::UNIT* pCorpse = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
+    ::UNIT* pCorpse = UNIT::CUnit::UnitGetEnemy(pUnit);
     if ((pCorpse ? UnitGetType(pCorpse) : NUM_UNITTYPE) != UNIT_MONSTER) {
       return 0;
     }

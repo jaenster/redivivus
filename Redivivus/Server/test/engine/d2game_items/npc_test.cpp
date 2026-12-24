@@ -72,7 +72,7 @@ TEST_CASE("d2game items: a vendor's stock stays within the store level and quali
         // or superior, the magic pass magic: never rare, set or unique.
         for (UNIT * pItem = Inv::GetFirstItem(InvOf(tNpc.pNpc)); pItem; pItem = Inv::GetNextItem(pItem)) {
             const D2ItemsTxt * pTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(pItem->nClassId);
-            const int nQuality = CItems::GetItemQuality(pItem);
+            const int nQuality = CItems::ITEMSDataGetModType(pItem);
             CHECK((nQuality == QUALITY_NORMAL || nQuality == QUALITY_SUPERIOR || nQuality == QUALITY_MAGIC));
             if (nQuality != QUALITY_NORMAL || pTxt->nLevel > 1) {
                 CHECK(pTxt->nLevel <= 30 + 5);
@@ -99,7 +99,7 @@ TEST_CASE("d2game items: Charsi's superior stock carries its QualityItems.txt mo
         tNpc.Talk(tHero.pPlayer);
         tNpc.Menu(tHero.pPlayer, 1);
         for (UNIT * pItem = Inv::GetFirstItem(InvOf(tNpc.pNpc)); pItem; pItem = Inv::GetNextItem(pItem)) {
-            if (CItems::GetItemQuality(pItem) != QUALITY_SUPERIOR) {
+            if (CItems::ITEMSDataGetModType(pItem) != QUALITY_SUPERIOR) {
                 continue;
             }
             nSuperior++;
@@ -270,7 +270,7 @@ TEST_CASE("d2game items: Charsi's repair restores durability at the npc.txt repa
     Prepare(tHero, 10000);
     UNIT * pAxe = GiveItem(tHero.pPlayer, "hax", 0, 0);
     REQUIRE(pAxe != nullptr);
-    const int32_t nMax = D2Common::Stats::StatsEx::GetMaxDurabilityFromUnit(pAxe);
+    const int32_t nMax = D2Common::Stats::StatsEx::StatsGetCurrentMaxDurability(pAxe);
     REQUIRE(nMax > 2);
     SetStat(pAxe, STATS_DURABILITY, 1);
     Npc tNpc(kCharsi);
@@ -310,7 +310,7 @@ TEST_CASE("d2game items: repair all mends the worn items for the summed cost") {
     // class over items.txt maxac.
     int32_t nTotal = 0;
     for (UNIT * pItem : {pSword, pCap}) {
-        const int32_t nMax = D2Common::Stats::StatsEx::GetMaxDurabilityFromUnit(pItem);
+        const int32_t nMax = D2Common::Stats::StatsEx::StatsGetCurrentMaxDurability(pItem);
         const int32_t nDur = Stat(pItem, STATS_DURABILITY);
         const D2ItemsTxt * pTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(pItem->nClassId);
         int32_t nBase = pTxt->dwCost;
@@ -322,8 +322,8 @@ TEST_CASE("d2game items: repair all mends the worn items for the summed cost") {
     }
     // The high bit of the repair packet's last field asks for every item.
     NPC::ProcessRepair(Town().pGame, tHero.pPlayer, tNpc.Guid(), 0, 0, 0x80000000u);
-    CHECK(Stat(pSword, STATS_DURABILITY) == D2Common::Stats::StatsEx::GetMaxDurabilityFromUnit(pSword));
-    CHECK(Stat(pCap, STATS_DURABILITY) == D2Common::Stats::StatsEx::GetMaxDurabilityFromUnit(pCap));
+    CHECK(Stat(pSword, STATS_DURABILITY) == D2Common::Stats::StatsEx::StatsGetCurrentMaxDurability(pSword));
+    CHECK(Stat(pCap, STATS_DURABILITY) == D2Common::Stats::StatsEx::StatsGetCurrentMaxDurability(pCap));
     CHECK(Stat(pLoose, STATS_DURABILITY) == 1);
     CHECK(Stat(tHero.pPlayer, STATS_GOLD) == 10000 - nTotal);
     // Nothing left to mend: free.
@@ -378,7 +378,7 @@ TEST_CASE("d2game items: Gheed's gamble stock is bought at the gamble price and 
     REQUIRE(CountItems(tHero.pPlayer) == 1);
     UNIT * pGot = Inv::GetFirstItem(InvOf(tHero.pPlayer));
     // A gambled item rolls magic or better (the gamble roll never leaves it normal or superior).
-    CHECK(CItems::GetItemQuality(pGot) >= QUALITY_MAGIC);
+    CHECK(CItems::ITEMSDataGetModType(pGot) >= QUALITY_MAGIC);
     CHECK(pGot->nClassId == pOffer->nClassId);
     tNpc.Close(tHero.pPlayer);
 }

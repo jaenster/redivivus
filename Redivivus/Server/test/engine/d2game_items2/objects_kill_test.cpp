@@ -181,10 +181,10 @@ TEST_CASE("d2game items2: ObjmodeDropItemAtPosition drops the asked class and qu
     REQUIRE(pItem != nullptr);
     CHECK((int32_t)pItem->nClassId == nCap);
     // The fourth argument is the generation context's eQuality.
-    CHECK(D2Common::ITEMS::Items::GetItemQuality(pItem) == QUALITY_MAGIC);
+    CHECK(D2Common::ITEMS::Items::ITEMSDataGetModType(pItem) == QUALITY_MAGIC);
     CHECK(d2game_items::ModeOf(pItem) == ITEM_MODE_GROUND);
     // FindBestSpotToSpawnItem with radius 1 around the object.
-    const int nDx = D2Common::Units::GetXPosFromDynamicPathUnit(pItem) - D2Common::Units::GetXPosFromDynamicPathUnit(pObject);
-    const int nDy = D2Common::Units::GetYPosFromDynamicPathUnit(pItem) - D2Common::Units::GetYPosFromDynamicPathUnit(pObject);
+    const int nDx = D2Common::Units::UnitGetGameX(pItem) - D2Common::Units::UnitGetGameX(pObject);
+    const int nDy = D2Common::Units::UnitGetGameY(pItem) - D2Common::Units::UnitGetGameY(pObject);
     CHECK(nDx * nDx + nDy * nDy <= 8 * 8);
 }

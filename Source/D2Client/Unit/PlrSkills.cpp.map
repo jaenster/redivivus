@@ -42,7 +42,7 @@
         "CheckSkillWhipAndLeap",
         "GetCurrentSkill",
         "sStatesIsUnitTransformable",
-        "GetSkillId",
+        "SkillsGetType",
         "GetFlags",
         "DrawChargeTrail",
         "DrawUnitAtRotatedAngle"
@@ -102,7 +102,7 @@
         "DrawSkillTrailSecondary",
         "GetCurrentSkill",
         "sStatesIsUnitTransformable",
-        "GetSkillId",
+        "SkillsGetType",
         "GetFlags",
         "DrawChargeTrail",
         "DrawUnitAtRotatedAngle"
@@ -297,8 +297,8 @@
         "GetStatsByState",
         "GetBaseStatValue",
         "GetSkillByIdAndOwner",
-        "GetSkillLevel",
-        "GetMaxLevelForSkill",
+        "SkillsGetLevel",
+        "DataTablesGetSkillMax",
         "AddSkill",
         "SetSkillLevelBonus"
       ],
@@ -402,8 +402,8 @@
         "GetBaseStatValue",
         "TransformToClassId",
         "SetAnimMode",
-        "GetYPosFromDynamicPathUnit",
-        "GetXPosFromDynamicPathUnit",
+        "UnitGetGameY",
+        "UnitGetGameX",
         "SetDirectionToTarget"
       ],
       "usedTypes": [
@@ -795,7 +795,7 @@
       "calledFunctions": [
         "RemFuncUninterruptable",
         "GetCurrentSkill",
-        "GetSkillId",
+        "SkillsGetType",
         "GetParam2",
         "GetParam3",
         "SetParam2",
@@ -1546,7 +1546,7 @@
         "CanUseSkillCheck",
         "CanUseSkill",
         "UnitGetControlUnit",
-        "GetEntryIndex",
+        "GameGetFrame",
         "GetSkillDelayEndFrame"
       ],
       "usedTypes": [

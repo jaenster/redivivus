@@ -164,7 +164,7 @@ void __stdcall StaffModRollStaffModSkills(::UNIT * pUnit, int32_t nItemLevel, in
         nTier = 1;
       }
 
-      if (D2Common::ITEMS::Items::GetItemQuality(pUnit) == QUALITY_LOW && nTier >= 4) {
+      if (D2Common::ITEMS::Items::ITEMSDataGetModType(pUnit) == QUALITY_LOW && nTier >= 4) {
         nTier = 4;
       }
 
@@ -186,7 +186,7 @@ void __stdcall StaffModRollStaffModSkills(::UNIT * pUnit, int32_t nItemLevel, in
       } while (nTries > 0);
 
       int nSkillLevel = 1;
-      if (D2Common::ITEMS::Items::GetItemDataItemVersion(pUnit) < 100 || D2Common::ITEMS::Items::GetItemQuality(pUnit) != QUALITY_LOW) {
+      if (D2Common::ITEMS::Items::GetItemDataItemVersion(pUnit) < 100 || D2Common::ITEMS::Items::ITEMSDataGetModType(pUnit) != QUALITY_LOW) {
         nRoll = nLevelBonus / 2 + D2_SeedRoll(D2Common::ITEMS::Items::GetItemSeed(pUnit)) % 100;
         if (nRoll >= 90) {
           nSkillLevel = 3;
@@ -411,7 +411,7 @@ uint16_t __stdcall RollMagicAffix(::UNIT * pItem, int32_t bSpawnableOnly, int32_
           }
         }
         if (!pAffix->rare) {
-          switch (D2Common::ITEMS::Items::GetItemQuality(pItem)) {
+          switch (D2Common::ITEMS::Items::ITEMSDataGetModType(pItem)) {
             case QUALITY_RARE:
             case QUALITY_CRAFTED:
             case QUALITY_TAMPERED:

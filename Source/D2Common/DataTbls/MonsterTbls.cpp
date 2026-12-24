@@ -903,8 +903,8 @@ void __stdcall TcGenerateAutoItemTypeTreasureClasses() {
                   do {
                     pItemsTxt = ItemTbls::ItemsGetLine(nItemClassIdx);
                     if (pItemsTxt && pItemsTxt->bQuest == '\0' && pItemsTxt->bSpawnable != '\0') {
-                      bTypeMatch = ITEMS::Items::ItemTypesCheckEquivalence(nItemClassIdx, nRecordId);
-                      if (bTypeMatch && (nItemTypeStride == 38 || (bIsMissilePotion = ITEMS::Items::ItemTypesCheckEquivalence(nItemClassIdx, ITEMTYPE_MissilePotion) , !bIsMissilePotion)) && (int)(uint32_t)(uint8_t)pItemsTxt->nLevel > nLevelStep - 3 && (int)(uint32_t)(uint8_t)pItemsTxt->nLevel <= nLevelStep) {
+                      bTypeMatch = ITEMS::Items::ITEMSIsAByIndex(nItemClassIdx, nRecordId);
+                      if (bTypeMatch && (nItemTypeStride == 38 || (bIsMissilePotion = ITEMS::Items::ITEMSIsAByIndex(nItemClassIdx, ITEMTYPE_MissilePotion) , !bIsMissilePotion)) && (int)(uint32_t)(uint8_t)pItemsTxt->nLevel > nLevelStep - 3 && (int)(uint32_t)(uint8_t)pItemsTxt->nLevel <= nLevelStep) {
                         pItemTypesTxt = ITEMS::Items::GetLine((int)pItemsTxt->wType);
                         if (pItemTypesTxt) {
                           if ((uint8_t)pItemTypesTxt->rarity > 1) {
@@ -1013,7 +1013,7 @@ static int32_t __stdcall sTcParseTreasureClassEntry(D2ParsedTreasureClassStrc * 
       uint32_t dwItemCode;
       sFilterNameString(szItem, (char*)&dwItemCode);
       int nItemClassId;
-      D2ItemsTxt* pItemsTxt = ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(dwItemCode, &nItemClassId);
+      D2ItemsTxt* pItemsTxt = ItemTbls::DataTablesGetItemStatsByCode(dwItemCode, &nItemClassId);
       if (pItemsTxt) {
         pTCEntry = AddOneParsedTCEntry(pParsedTC);
         pTCEntry->nItemClassId = (int16_t)nItemClassId;
@@ -1040,7 +1040,7 @@ static int32_t __stdcall sTcParseTreasureClassEntry(D2ParsedTreasureClassStrc * 
       } else if (sgtDataTables.pTxtUniqueItemsLink && (nNodeId = Fog::Src::Excel::GetLinkNodeIndex(sgtDataTables.pTxtUniqueItemsLink, szItem, 0)) > 0) {
         pTCEntry = AddOneParsedTCEntry(pParsedTC);
         int nUniqueClassId;
-        ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(sgtDataTables.pTxtUniqueItems[nNodeId].dwItemCode, &nUniqueClassId);
+        ItemTbls::DataTablesGetItemStatsByCode(sgtDataTables.pTxtUniqueItems[nNodeId].dwItemCode, &nUniqueClassId);
         pTCEntry->nItemClassId = (int16_t)nUniqueClassId;
         pTCEntry->nFlags |= TC_Unique;
         pTCEntry->nItemLinkNodeId = (int16_t)nNodeId;
@@ -1048,7 +1048,7 @@ static int32_t __stdcall sTcParseTreasureClassEntry(D2ParsedTreasureClassStrc * 
       } else if (sgtDataTables.pTxtSetItemsLink && (nNodeId = Fog::Src::Excel::GetLinkNodeIndex(sgtDataTables.pTxtSetItemsLink, szItem, 0)) >= 0) {
         pTCEntry = AddOneParsedTCEntry(pParsedTC);
         int nSetClassId;
-        ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(sgtDataTables.pTxtSetItems[nNodeId].dwItemCode, &nSetClassId);
+        ItemTbls::DataTablesGetItemStatsByCode(sgtDataTables.pTxtSetItems[nNodeId].dwItemCode, &nSetClassId);
         pTCEntry->nItemClassId = (int16_t)nSetClassId;
         pTCEntry->nFlags |= TC_Set;
         pTCEntry->nItemLinkNodeId = (int16_t)nNodeId;

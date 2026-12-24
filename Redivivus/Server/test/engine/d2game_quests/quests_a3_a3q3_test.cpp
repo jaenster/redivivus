@@ -250,7 +250,7 @@ TEST_CASE("quests: A3Q3 Ormus takes the Gidbinn, credits the party and locks the
     CHECK(Has(pRecord, QUEST_BladeOfTheOldReligion, QUESTSTATE_Step0x08));
     UNIT * pRing = D2Game::ITEMS::Items::Drop::HasQuestItem(tPlayer.pGame, tPlayer.pUnit, 0x206e6972);
     REQUIRE(pRing != nullptr);
-    CHECK(D2Common::ITEMS::Items::GetItemQuality(pRing) == QUALITY_RARE);
+    CHECK(D2Common::ITEMS::Items::ITEMSDataGetModType(pRing) == QUALITY_RARE);
     CHECK_FALSE(Has(pRecord, QUEST_BladeOfTheOldReligion, QUESTSTATE_Completed));
     TakeQuestItem(tPlayer, 0x206e6972);
     // A second 0x251 does nothing (Step0x08 already set).

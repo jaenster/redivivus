@@ -248,7 +248,7 @@ void __fastcall RescheduleThink(::SGAMEDATA * pGame, ::UNIT * pUnit) {
       }
     }
 
-    eD2MonsterClassId nMonBaseId = D2Common::DATATBLS::MonsterTbls::MonStatsGetBaseId(pUnit);
+    eD2MonsterClassId nMonBaseId = D2Common::DATATBLS::MonsterTbls::MonsterGetClassBase(pUnit);
     switch (dummy_ClampIndex(nMonBaseId)) {
       case MonsterUnitCarrionBird1:
 
@@ -414,7 +414,7 @@ void __fastcall CreateAndEquipItem(::SGAMEDATA * pGame, ::UNIT * pUnit, D2MonEqu
     }
 
     D2MonEquipEntryStrc* pItemCodeEntry = ppItemId;
-    D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(ppItemId->dwItemCode, &nItemClassId);
+    D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::DataTablesGetItemStatsByCode(ppItemId->dwItemCode, &nItemClassId);
     if (!pItemsTxt) {
       return;
     }
@@ -438,7 +438,7 @@ void __fastcall CreateAndEquipItem(::SGAMEDATA * pGame, ::UNIT * pUnit, D2MonEqu
       return;
     }
 
-    D2Common::Stats::StatsEx::SetUnitStat(pItemUnit, STATS_DURABILITY, D2Common::Stats::StatsEx::GetMaxDurabilityFromUnit(pItemUnit), 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pItemUnit, STATS_DURABILITY, D2Common::Stats::StatsEx::StatsGetCurrentMaxDurability(pItemUnit), 0);
 }
 
 // Force-kills all living, non-boss, neutral-alignment monsters of class nAltMonClassId or nAltMonClassId2 in the specified level (or all rooms of the act if eLevel==LEVEL_ID_NONE). For each match, sets the Death skill and executes the lifecycle transition via ExecuteLifecycleTransition.

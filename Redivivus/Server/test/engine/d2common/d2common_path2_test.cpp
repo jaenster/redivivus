@@ -244,7 +244,7 @@ TEST_CASE("d2common: a freshly allocated path sits at the centre of its tile") {
     CHECK(tSaved.nX == 20);
     CHECK(tSaved.nY == 10);
     const int nUnitSize = p->nUnitSize;
-    CHECK(nUnitSize == 2);        // GetUnitSizeX: players are 2
+    CHECK(nUnitSize == 2);        // UnitCalculateSizeX: players are 2
     const uint8_t nDistMax = p->bDistMax;
     CHECK(nDistMax == 73);
     // Fixed 0x148000 >> 11 = 656 and 0xa8000 >> 11 = 336; screen x = (656 - 336) >> 1 = 160,

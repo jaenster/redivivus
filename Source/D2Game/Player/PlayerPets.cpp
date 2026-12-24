@@ -1174,8 +1174,8 @@ void __fastcall PetsRecalculateAllPetLimits(::SGAMEDATA * pGame, ::UNIT * pUnit)
     while (pCurSkillIter) {
       eD2Skills eSkill;
       pNextSkillIter = D2Common::Skills::GetNext(pSkill);
-      eSkill = D2Common::Skills::GetSkillId(pSkill, ".\\PLAYER\\PlayerPets.cpp", 0x473);
-      nSkillLvl = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1);
+      eSkill = D2Common::Skills::SkillsGetType(pSkill, ".\\PLAYER\\PlayerPets.cpp", 0x473);
+      nSkillLvl = D2Common::Skills::SkillsGetLevel(pUnit, pSkill, 1);
       pSkill = pNextSkillIter;
       pCurSkillIter = pNextSkillIter;
       if ((int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills) {
@@ -1451,7 +1451,7 @@ uint32_t __fastcall GetCarry1FlagOfitem(::UNIT * pUnit) {
       return 0;
     }
 
-    int nFileIndex = D2Common::ITEMS::Items::GetItemQuality(pUnit);
+    int nFileIndex = D2Common::ITEMS::Items::ITEMSDataGetModType(pUnit);
     if (nFileIndex != 7) {
       return 0;
     }

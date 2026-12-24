@@ -560,12 +560,12 @@ TEST_CASE("d2common: monsters' overlay height, melee range, hit class and softne
 
 TEST_CASE("d2common: block rate is capped at 75 and needs a shield or NoShldBlock") {
     ENGINE_TEST_REQUIRE_DATA();
-    // HasShield (00191a17): Diablo always, the first wolf never.
+    // MonsterIsShieldEquipped (00191a17): Diablo always, the first wolf never.
     D2cTestUnit * pDiablo = D2cMakeUnit(UNIT_MONSTER, MonsterUnitDiablo, 1);
-    CHECK(Units::HasShield(&pDiablo->u) == 1);
+    CHECK(Units::MonsterIsShieldEquipped(&pDiablo->u) == 1);
     free(pDiablo);
     D2cTestUnit * pWolf = D2cMakeUnit(UNIT_MONSTER, MonsterUnitWolf1, 1);
-    CHECK(Units::HasShield(&pWolf->u) == 0);
+    CHECK(Units::MonsterIsShieldEquipped(&pWolf->u) == 0);
     free(pWolf);
     // monstats.txt NoShldBlock: Andariel (156) blocks without a shield.
     D2cTestUnit * pAndy = MakeStatUnit(UNIT_MONSTER, 156);

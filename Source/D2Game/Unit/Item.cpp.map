@@ -37,7 +37,7 @@
         "SendItemToCursor",
         "SendItemWeaponSwitch",
         "SendItemMoveToBodyLoc",
-        "CheckItemFlag",
+        "ITEMSDataTestFlagsDebug",
         "SendUpdateItemPacket",
         "SendSetItemBroken",
         "SendItemAutoUnequip"
@@ -199,7 +199,7 @@
         "ClearBodyLocForPendingCmd",
         "CheckItemDataD2ItemCmd",
         "SetBodyLoc",
-        "CheckItemFlag"
+        "ITEMSDataTestFlagsDebug"
       ],
       "usedTypes": [
         "UNIT"
@@ -230,7 +230,7 @@
         "FindUnitFromTable",
         "CheckItemDataD2ItemCmd",
         "SetBodyLoc",
-        "CheckItemFlag",
+        "ITEMSDataTestFlagsDebug",
         "ClearFlagsAndCommands",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",

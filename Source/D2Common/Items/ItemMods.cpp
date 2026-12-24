@@ -302,14 +302,14 @@ int32_t __stdcall GetQualityField3(int32_t nPlayerClass, int32_t nSkillTab, int3
 static D2StatListExStrc * __stdcall sGetOrCreateStatList(UNIT * pUnit, UNIT * pItem, int32_t nState, uint32_t nFlags) {
     D2StatListExStrc* pStatsList;
     if (pUnit) {
-      pStatsList = Stats::StatsEx::GetStatListByStateOrFlagsIfNotExists(pUnit, nState, nFlags);
+      pStatsList = Stats::StatsEx::StatsGetListWithStateOrFlag(pUnit, nState, nFlags);
       if (!pStatsList) {
         pStatsList = (D2StatListExStrc*)Stats::StatsEx::AllocStatList(Units::GetMemPool(pUnit), nFlags, 0, UNIT_ITEM, Units::GetGUIDInline(pUnit));
         Stats::StatsEx::AttachStatListToUnit(pUnit, pStatsList, 1);
         Stats::StatsEx::SetState(pStatsList, nState);
       }
     } else {
-      pStatsList = Stats::StatsEx::GetStatListByStateOrFlagsIfNotExists(pItem, nState, nFlags);
+      pStatsList = Stats::StatsEx::StatsGetListWithStateOrFlag(pItem, nState, nFlags);
       if (!pStatsList) {
         pStatsList = (D2StatListExStrc*)Stats::StatsEx::AllocStatList(Units::GetMemPool(pItem), nFlags, 0, UNIT_ITEM, Units::GetGUIDInline(pItem));
         Stats::StatsEx::AttachStatListToUnit(pItem, pStatsList, 1);
@@ -344,7 +344,7 @@ static void __stdcall sMaximizeStatForEnhanced(eD2UnitStat eEnhancedProp, UNIT *
     int nNewAC;
     int nItemClassId;
     int* pnItemClassId = &nItemClassId;
-    D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(Items::GetItemsTxtCode(pUnit), pnItemClassId);
+    D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::DataTablesGetItemStatsByCode(Items::GetItemsTxtCode(pUnit), pnItemClassId);
     if (!(pItemsTxt && true)) {
       return;
     }
@@ -935,7 +935,7 @@ int32_t __fastcall PropertyFuncCharges(int32_t nType, UNIT * pUnit, UNIT * pItem
       int nSkillLevel = pProperty->nModMax;
       if (!nSkillLevel) {
         nSkillLevel = (Items::GetItemDataItemLevel(pItemUnit) - Skills::GetReqLevel(eSkill)) / 4 + 1;
-        nSkillLevel = (nSkillLevel > 1 ? nSkillLevel : 1) < Skills::GetMaxLevelForSkill(eSkill) ? (nSkillLevel > 1 ? nSkillLevel : 1) : Skills::GetMaxLevelForSkill(eSkill);
+        nSkillLevel = (nSkillLevel > 1 ? nSkillLevel : 1) < Skills::DataTablesGetSkillMax(eSkill) ? (nSkillLevel > 1 ? nSkillLevel : 1) : Skills::DataTablesGetSkillMax(eSkill);
       } else if (nSkillLevel < 0) {
         const int nReqLevel = Skills::GetReqLevel(eSkill);
         int nLevelsPerSkillLevel = 99 - nReqLevel;
@@ -1817,7 +1817,7 @@ uint32_t __fastcall AddMaxDamage(uint32_t nType, UNIT * pUnit, UNIT * pUnit2, D2
     return nRolledValue;
 }
 
-// Item-property applier for the Enhanced-Damage (% damage) affix. If no pre-rolled value (nPercent) is supplied, rolls one from the property's min/max range. For weapon item units, seeds base min/max (and 2-handed/throwable variants) damage stats from the base ItemsTxt line via ConvertItemCodeToClassIdAndGetItemsTxtLine. Computes the effective max damage and, when D2ApplyPercent of the ED% would overflow to a non-increasing value, delegates to AddMaxDamage instead. Otherwise writes the ED% as stat 0x12 and 0x11 on the item via AddStatToItem. Returns the applied value (or 0 on bad inputs).
+// Item-property applier for the Enhanced-Damage (% damage) affix. If no pre-rolled value (nPercent) is supplied, rolls one from the property's min/max range. For weapon item units, seeds base min/max (and 2-handed/throwable variants) damage stats from the base ItemsTxt line via DataTablesGetItemStatsByCode. Computes the effective max damage and, when D2ApplyPercent of the ED% would overflow to a non-increasing value, delegates to AddMaxDamage instead. Otherwise writes the ED% as stat 0x12 and 0x11 on the item via AddStatToItem. Returns the applied value (or 0 on bad inputs).
 // 1.14d mac: 0016c84c
 uint32_t __fastcall AddEnhancedDamage(uint32_t nType, UNIT * pUnit, UNIT * pUnit2, D2SetsTxtFStrc * pProperty, int32_t nSet, int32_t nStatId, uint32_t nVal, uint32_t nPercent, int32_t nState, uint32_t dwFlags, UNIT * pContextUnit) {
     UNIT* pItem = pUnit2;
@@ -1841,7 +1841,7 @@ uint32_t __fastcall AddEnhancedDamage(uint32_t nType, UNIT * pUnit, UNIT * pUnit
     }
 
     int nBaseClassId;
-    D2ItemsTxt* pBaseTxt = DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(Items::GetItemsTxtCode(pItem), &nBaseClassId);
+    D2ItemsTxt* pBaseTxt = DATATBLS::ItemTbls::DataTablesGetItemStatsByCode(Items::GetItemsTxtCode(pItem), &nBaseClassId);
     if (pBaseTxt && Items::ITEMSIsA(pItem, ITEMTYPE_WEAPON_TYPE)) {
       if (pBaseTxt->nMinDam) {
         Stats::StatsEx::SetUnitStat(pItem, STATS_MINDAMAGE, pBaseTxt->nMinDam, 0);
@@ -1854,7 +1854,7 @@ uint32_t __fastcall AddEnhancedDamage(uint32_t nType, UNIT * pUnit, UNIT * pUnit
       }
     }
 
-    pBaseTxt = DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(Items::GetItemsTxtCode(pItem), &nBaseClassId);
+    pBaseTxt = DATATBLS::ItemTbls::DataTablesGetItemStatsByCode(Items::GetItemsTxtCode(pItem), &nBaseClassId);
     if (pBaseTxt && Items::ITEMSIsA(pItem, ITEMTYPE_WEAPON_TYPE)) {
       if (pBaseTxt->nMaxDam) {
         Stats::StatsEx::SetUnitStat(pItem, STATS_MAXDAMAGE, pBaseTxt->nMaxDam, 0);
@@ -1867,10 +1867,10 @@ uint32_t __fastcall AddEnhancedDamage(uint32_t nType, UNIT * pUnit, UNIT * pUnit
       }
     }
 
-    DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(Items::GetItemsTxtCode(pItem), &nBaseClassId);
-    DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(Items::GetItemsTxtCode(pItem), &nBaseClassId);
-    DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(Items::GetItemsTxtCode(pItem), &nBaseClassId);
-    DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(Items::GetItemsTxtCode(pItem), &nBaseClassId);
+    DATATBLS::ItemTbls::DataTablesGetItemStatsByCode(Items::GetItemsTxtCode(pItem), &nBaseClassId);
+    DATATBLS::ItemTbls::DataTablesGetItemStatsByCode(Items::GetItemsTxtCode(pItem), &nBaseClassId);
+    DATATBLS::ItemTbls::DataTablesGetItemStatsByCode(Items::GetItemsTxtCode(pItem), &nBaseClassId);
+    DATATBLS::ItemTbls::DataTablesGetItemStatsByCode(Items::GetItemsTxtCode(pItem), &nBaseClassId);
     int nMaxDam = pItemsTxt->n2HandMaxDam > pItemsTxt->nMaxDam ? pItemsTxt->n2HandMaxDam : pItemsTxt->nMaxDam;
     if (Items::ITEMSIsA(pItem, ITEMTYPE_WEAPON_TYPE) && DATATBLS::DataTbls::D2ApplyPercent(nMaxDam, nPercent, 100) + nMaxDam <= nMaxDam) {
       return AddMaxDamage(nType, pUnit, pItem, pProperty, nSet, nStatId, 0, 1, nState, dwFlags, pContextUnit);
@@ -1970,7 +1970,7 @@ uint32_t __fastcall AddSkillOnEvent(uint32_t nType, UNIT * pUnit, UNIT * pUnit2,
       nReqLevel = Skills::GetReqLevel(eSkill);
       nItemLevel = Items::GetItemDataItemLevel(pUnit2);
       nSkillLevel = (nItemLevel - nReqLevel) / 4 + 1;
-      nSkillLevel = min(max(nSkillLevel, 1), Skills::GetMaxLevelForSkill(eSkill)); // steer-ok: windef.h min/max macros
+      nSkillLevel = min(max(nSkillLevel, 1), Skills::DataTablesGetSkillMax(eSkill)); // steer-ok: windef.h min/max macros
     } else if (nSkillLevel < 0) {
       int nScaleDivisor;
       nReqLevel = Skills::GetReqLevel(eSkill);
@@ -2054,7 +2054,7 @@ uint32_t __fastcall AddSkillCharges(uint32_t nType, UNIT * pUnit, UNIT * pUnit2,
     int nSkillLevel = pProperty->nModMax;
     if (!nSkillLevel) {
       nSkillLevel = (Items::GetItemDataItemLevel(pUnit2) - Skills::GetReqLevel(eSkill)) / 4 + 1;
-      nSkillLevel = (nSkillLevel > 1 ? nSkillLevel : 1) < Skills::GetMaxLevelForSkill(eSkill) ? (nSkillLevel > 1 ? nSkillLevel : 1) : Skills::GetMaxLevelForSkill(eSkill);
+      nSkillLevel = (nSkillLevel > 1 ? nSkillLevel : 1) < Skills::DataTablesGetSkillMax(eSkill) ? (nSkillLevel > 1 ? nSkillLevel : 1) : Skills::DataTablesGetSkillMax(eSkill);
     } else if (nSkillLevel < 0) {
       const int nReqLevel = Skills::GetReqLevel(eSkill);
       int nLevelsPerSkillLevel = 99 - nReqLevel;
@@ -2246,7 +2246,7 @@ uint32_t __fastcall AddStatWithMaxDurabilityReset(int32_t nType, UNIT * pUnit, U
     int32_t nMaxDurability = RollRandomValue(pUnit2, nPropPtr->nModMin, nPropPtr->nModMax);
     uint32_t uRetVal = AddStatToItem(pUnit2, nStatLayer, pUnit, nPropPtr, nSet, (short int)nStatId, 0, nMaxDurability, nState);
     if (uRetVal) {
-      nMaxDurability = Stats::StatsEx::GetMaxDurabilityFromUnit(pUnit2);
+      nMaxDurability = Stats::StatsEx::StatsGetCurrentMaxDurability(pUnit2);
       if (nMaxDurability > 0) {
         Stats::StatsEx::SetUnitStat(pUnit2, STATS_DURABILITY, nMaxDurability, 0);
       }
@@ -3440,7 +3440,7 @@ int __stdcall RollRunewordMostlikely(UNIT * pUnit, UNIT * pUnit2, uint32_t dwUnu
       return 0;
     }
 
-    D2StatListExStrc* pStatList = Stats::StatsEx::GetStatListByStateOrFlagsIfNotExists(pUnit, UNIT_STATE_RUNEWORD, 0x40);
+    D2StatListExStrc* pStatList = Stats::StatsEx::StatsGetListWithStateOrFlag(pUnit, UNIT_STATE_RUNEWORD, 0x40);
     if (pStatList) {
       return 0;
     }
@@ -3468,7 +3468,7 @@ void __fastcall ApplySetBonuses(UNIT * pUnit, UNIT * pUnit2, int32_t nApplyFlags
       return;
     }
 
-    int nFileIndex = Items::GetItemQuality(pUnit2);
+    int nFileIndex = Items::ITEMSDataGetModType(pUnit2);
     if (nFileIndex != 5) {
       return;
     }
@@ -3527,7 +3527,7 @@ void __stdcall ApplyRunewordProperties(UNIT * pUnit, D2SetsTxtFStrc * pProperty,
     }
 
     sApplyPropertyToUnitStats(7, nullptr, pUnit, pProperty, 0, 0, 0, pProperty, 0, 0x40, nullptr);
-    BOOL bIsEthereal = Items::CheckItemFlag(pUnit, ITEM_FLAG_ETHEREAL, 0x858, ".\\ITEMS\\ItemMods.cpp");
+    BOOL bIsEthereal = Items::ITEMSDataTestFlagsDebug(pUnit, ITEM_FLAG_ETHEREAL, 0x858, ".\\ITEMS\\ItemMods.cpp");
     if (!bIsEthereal) {
       return;
     }

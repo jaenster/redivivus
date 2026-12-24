@@ -1974,7 +1974,7 @@ static uint32_t sGetUnitColor(::UNIT * pUnit, uint8_t * pbColorOut) {
         {
           if (pUnit && UnitGetMode(pUnit) == PMODE_DEAD) {
             D2InventoryStrc* pInventory = pUnit->pInventory;
-            if (!pInventory || D2Common::INVENTORY::Inventory::GetOwnerGUID(pInventory) != UnitGetId(pUnit)) {
+            if (!pInventory || D2Common::INVENTORY::Inventory::INVENTORYGetLinkUnitId(pInventory) != UnitGetId(pUnit)) {
               return 0;
             }
 
@@ -2006,7 +2006,7 @@ static uint32_t sGetUnitColor(::UNIT * pUnit, uint8_t * pbColorOut) {
             }
           }
 
-          if (D2Common::DATATBLS::MonsterTbls::MonStatsGetFlagsByBitOffset(D2Common::Units::GetClassIdInline(pUnit), MONFLAG_INTERACT)) {
+          if (D2Common::DATATBLS::MonsterTbls::MonsterClassTestFlag(D2Common::Units::GetClassIdInline(pUnit), MONFLAG_INTERACT)) {
             if (pUnit) {
               int nClassId = UnitGetClass(pUnit);
               if (nClassId == 0x219 || nClassId == 0x21a || nClassId == 0x21b) {
@@ -2038,7 +2038,7 @@ static uint32_t sGetUnitColor(::UNIT * pUnit, uint8_t * pbColorOut) {
             case 3:
               return 0;
             case 1:
-              if (D2Common::Units::CheckFlags(pUnit, UNITFLAG_ISMERC)) {
+              if (D2Common::Units::UnitTestFlag(pUnit, UNITFLAG_ISMERC)) {
                 *pbColorOut = nAutoMapColorMerc;
                 return 1;
               }
@@ -2622,7 +2622,7 @@ static void sDrawUnitMarker(::UNIT * pUnit) {
           break;
         }
 
-        if (D2Common::DATATBLS::MonsterTbls::MonStatsGetFlagsByBitOffset(D2Common::Units::GetClassIdInline(pUnit), MONFLAG_INTERACT)) {
+        if (D2Common::DATATBLS::MonsterTbls::MonsterClassTestFlag(D2Common::Units::GetClassIdInline(pUnit), MONFLAG_INTERACT)) {
           int32_t nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(6);
           uint16_t* wszName = UNIT::CUnit::GetName(pUnit);
           D2Win::Src::D2WinFont::D2WinFontDrawText(wszName, nX - D2Win::Src::D2WinFont::DrawText0(wszName) / 2, nY - 10, 4, 0);

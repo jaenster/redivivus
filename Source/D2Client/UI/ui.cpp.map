@@ -811,7 +811,7 @@
         "GetPlayerUnitUI",
         "CanInteractWith",
         "GetRosterPerHPPercent",
-        "GetMaxLifeFromUnit",
+        "StatsGetCurrentMaxHP",
         "StatsGetCurrentStat"
       ],
       "usedTypes": [
@@ -871,8 +871,8 @@
       "calledFunctions": [
         "FormatItemNameWithQuality",
         "GetName",
-        "GetItemQuality",
-        "CheckItemFlag",
+        "ITEMSDataGetModType",
+        "ITEMSDataTestFlagsDebug",
         "ItemsGetLine",
         "ITEMSIsA",
         "ITEMSGetType",
@@ -1266,7 +1266,7 @@
       "calledFunctions": [
         "sSetButtonKeyBinding",
         "IsCommandBound",
-        "GetKeyForCommand"
+        "CmdTblGetCmd"
       ],
       "usedTypes": [
         "D2UIKeyBindingSetStrc",
@@ -1311,7 +1311,7 @@
       "calledFunctions": [
         "sSetMultipleButtonKeyBindings",
         "IsCommandBound",
-        "GetKeyForCommand",
+        "CmdTblGetCmd",
         "D2CheckExpansionGame"
       ],
       "usedTypes": [
@@ -1328,7 +1328,7 @@
       ]
     },
     {
-      "name": "GetUIFlag",
+      "name": "UIVisible",
       "address": "004538d0",
       "lines": [
         {
@@ -1338,7 +1338,7 @@
       ],
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
-        "GetUIFlag",
+        "UIVisible",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2320,7 +2320,7 @@
         "toUnicode",
         "GetName",
         "UnitGetRoom",
-        "DrlgRoomIsRoomInTown",
+        "DungeonTestRoomTown",
         "GetLanguageCode",
         "CONTAINER_InitializeBuffer",
         "win2Unicode",
@@ -2388,7 +2388,7 @@
         "MonStatsGetLine",
         "GetLocaleString",
         "SetSuperUniqueName",
-        "CheckFlags",
+        "UnitTestFlag",
         "sGetRosterPlayerInfoForDisplay",
         "DrawMonsterHealthBar",
         "sShowMonsterNameBar",

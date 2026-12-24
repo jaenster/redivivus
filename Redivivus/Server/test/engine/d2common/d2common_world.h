@@ -263,11 +263,11 @@ inline UNIT * D2cFire(UNIT * pShooter, int nMissile, int nLevel, int nTargetX, i
 }
 
 inline int32_t D2cX(UNIT * pUnit) {
-    return D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+    return D2Common::Units::UnitGetGameX(pUnit);
 }
 
 inline int32_t D2cY(UNIT * pUnit) {
-    return D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+    return D2Common::Units::UnitGetGameY(pUnit);
 }
 
 inline int32_t D2cStat(UNIT * pUnit, eD2UnitStat eStat) {

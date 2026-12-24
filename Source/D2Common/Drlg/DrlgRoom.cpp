@@ -1121,7 +1121,7 @@ void __fastcall GetVisArrayFromLevel(DRLG_LEVEL * pLevel) {
     GetVisArrayFromLevelId(pLevel->ptDrlg, pLevel->eLevelId);
 }
 
-DRLG * __fastcall GetDrlgFromRoomEx(DRLG_ROOM * pRoom) {
+DRLG * __fastcall DrlgRoomGetDrlg(DRLG_ROOM * pRoom) {
     DRLG* pDrlg;
     if (!pRoom) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x42b);

@@ -1026,7 +1026,7 @@ int32_t __fastcall GetSpecialParamValueForSkillMissile(eD2Skills eSkill, uint8_t
       D2SkillStrc* pSkill;
       pSkill = Skills::GetSkillByEnum(pMissileCalc->pOwner, eSkill);
       if (pSkill) {
-        nSkillLevel = Skills::GetSkillLevel(pMissileCalc->pOwner, pSkill, 1);
+        nSkillLevel = Skills::SkillsGetLevel(pMissileCalc->pOwner, pSkill, 1);
       }
     }
 

@@ -54,14 +54,14 @@ void __stdcall UpdateNewStatSkillIcons() {
     int32_t nPointsAvailable;
     eD2UIvarsSetType neD2UIvarsSetType;
     BOOL bUIFlag;
-    bUIFlag = GetUIFlag(UI_CONFIG);
+    bUIFlag = UIVisible(UI_CONFIG);
     if (bUIFlag) {
       return;
     }
 
     ::UNIT* pUnit;
     pUnit = UNIT::Player::GetPlayerUnitUI();
-    bUIFlag = GetUIFlag(UI_NEWSTATS);
+    bUIFlag = UIVisible(UI_NEWSTATS);
     if (bUIFlag) {
       nPointsAvailable = D2Common::Stats::StatsEx::GetUnitStat(pUnit, STATS_STATPTS, 0);
       if (nPointsAvailable) {
@@ -71,7 +71,7 @@ void __stdcall UpdateNewStatSkillIcons() {
       neD2UIvarsSetType = UI_RESET;
     } else {
       nPointsAvailable = D2Common::Stats::StatsEx::GetUnitStat(pUnit, STATS_STATPTS, 0);
-      if (!nPointsAvailable || (bUIFlag = GetUIFlag(UI_STATSCREEN) , bUIFlag != 0)) {
+      if (!nPointsAvailable || (bUIFlag = UIVisible(UI_STATSCREEN) , bUIFlag != 0)) {
         goto update_new_skills_icon;
       }
 
@@ -80,7 +80,7 @@ void __stdcall UpdateNewStatSkillIcons() {
 
     SetUIFlag(UI_NEWSTATS, neD2UIvarsSetType, 0);
     update_new_skills_icon:
-    bUIFlag = GetUIFlag(UI_NEWSKILLS);
+    bUIFlag = UIVisible(UI_NEWSKILLS);
     if (bUIFlag) {
       nPointsAvailable = D2Common::Stats::StatsEx::GetUnitStat(pUnit, STATS_NEWSKILLS, 0);
       if (nPointsAvailable <= 0) {
@@ -90,7 +90,7 @@ void __stdcall UpdateNewStatSkillIcons() {
     } else {
       nPointsAvailable = D2Common::Stats::StatsEx::GetUnitStat(pUnit, STATS_NEWSKILLS, 0);
       if (nPointsAvailable > 0) {
-        bUIFlag = GetUIFlag(UI_SKILLTREE);
+        bUIFlag = UIVisible(UI_SKILLTREE);
         if (!bUIFlag) {
           SetUIFlag(UI_NEWSKILLS, UI_SET, 0);
         }
@@ -160,7 +160,7 @@ void __stdcall InputStatScreenButtonDown(PARAMS * pMsg) {
     int nMouseX = pMsg->lparam.sMousePos.nMouseX;
     int nMouseY = pMsg->lparam.sMousePos.nMouseY;
     DWORD eResMode = D2gfx::D2GFX::GetResolutionMode();
-    if (eResMode == 2 && GetUIFlag(UI_ESCMENU)) {
+    if (eResMode == 2 && UIVisible(UI_ESCMENU)) {
       return;
     }
 
@@ -200,7 +200,7 @@ void __stdcall InputSkillTreeButtonDown(PARAMS * pMsg) {
     int nMouseX = pMsg->lparam.sMousePos.nMouseX;
     int nMouseY = pMsg->lparam.sMousePos.nMouseY;
     DWORD eResMode = D2gfx::D2GFX::GetResolutionMode();
-    if (eResMode == 2 && GetUIFlag(UI_ESCMENU)) {
+    if (eResMode == 2 && UIVisible(UI_ESCMENU)) {
       return;
     }
 
@@ -243,7 +243,7 @@ void __stdcall InputStatScreenButtonUp(PARAMS * pMsg) {
     uint32_t nMouseY = (uint32_t)pMsg->lparam.sMousePos.nMouseY;
     DWORD eResMode = D2gfx::D2GFX::GetResolutionMode();
     if (eResMode == 2) {
-      bEscMenuOpen = GetUIFlag(UI_ESCMENU);
+      bEscMenuOpen = UIVisible(UI_ESCMENU);
       if (bEscMenuOpen) {
         return;
       }
@@ -292,7 +292,7 @@ void __stdcall InputSkillTreeButtonUp(PARAMS * pMsg) {
     int nMouseY = pMsg->lparam.sMousePos.nMouseY;
     DWORD eResMode = D2gfx::D2GFX::GetResolutionMode();
     if (eResMode == 2) {
-      bEscMenuOpen = GetUIFlag(UI_ESCMENU);
+      bEscMenuOpen = UIVisible(UI_ESCMENU);
       if (bEscMenuOpen) {
         return;
       }
@@ -338,28 +338,28 @@ bool __stdcall CanAllocStatPoint(int32_t nBorderType) {
       return true;
     }
 
-    BOOL bUIFlag = GetUIFlag(UI_STATSCREEN);
+    BOOL bUIFlag = UIVisible(UI_STATSCREEN);
     if (bUIFlag) {
       return true;
     }
 
-    bUIFlag = GetUIFlag(UI_PARTYSCREEN);
+    bUIFlag = UIVisible(UI_PARTYSCREEN);
     if (bUIFlag) {
-      bUIFlag = GetUIFlag(UI_INVENTORY);
+      bUIFlag = UIVisible(UI_INVENTORY);
       if (bUIFlag) {
         return true;
       }
     }
 
-    bUIFlag = GetUIFlag(UI_PARTYSCREEN);
+    bUIFlag = UIVisible(UI_PARTYSCREEN);
     if (bUIFlag) {
-      bUIFlag = GetUIFlag(UI_SKILLTREE);
+      bUIFlag = UIVisible(UI_SKILLTREE);
       if (bUIFlag) {
         return true;
       }
     }
 
-    bUIFlag = GetUIFlag(UI_NPCSHOP);
+    bUIFlag = UIVisible(UI_NPCSHOP);
     return bUIFlag;
 }
 
@@ -378,7 +378,7 @@ void __stdcall DrawLevelUpButtonLeft() {
     int bHasPoints = GetNewStatPointsCount();
     if (bHasPoints) {
       BOOL bEscMenuOpen;
-      bEscMenuOpen = GetUIFlag(UI_ESCMENU);
+      bEscMenuOpen = UIVisible(UI_ESCMENU);
       if (!bEscMenuOpen) {
         D2Win::Src::D2WinFont::TextTooltipSetAttributes(D2Lang::StrTable::strtable::StrGetStringByIndex(0xf92), ScreenSizeX / 2 - 0xb3, Inv::ScreenSizeY - 0x32, bEscMenuOpen, true);
       }
@@ -437,7 +437,7 @@ void __stdcall DrawNewStatPointsII() {
       return;
     }
 
-    if (GetNewStatPointsCount() && !GetUIFlag(UI_ESCMENU)) {
+    if (GetNewStatPointsCount() && !UIVisible(UI_ESCMENU)) {
       D2Win::Src::D2WinFont::TextTooltipSetAttributes(D2Lang::StrTable::strtable::StrGetStringByIndex(0xf92), ScreenSizeX / 2 - 0xb3, Inv::ScreenSizeY - 0x32, 0, 1);
     }
     D2gfx::D2GFX::DrawImage(&sGfxData, ScreenSizeX / 2 - 0xc2, Inv::ScreenSizeY - 8, -1, DRAW_SOLID, nullptr);
@@ -449,15 +449,15 @@ bool __stdcall GetNewSkillPointsForClass(int32_t nCharClass) {
       return true;
     }
 
-    if (GetUIFlag(UI_SKILLTREE)) {
+    if (UIVisible(UI_SKILLTREE)) {
       return true;
     }
 
-    if (GetUIFlag(UI_NPCSHOP)) {
+    if (UIVisible(UI_NPCSHOP)) {
       return true;
     }
 
-    if (GetUIFlag(UI_PARTYSCREEN) && GetUIFlag(UI_INVENTORY)) {
+    if (UIVisible(UI_PARTYSCREEN) && UIVisible(UI_INVENTORY)) {
       return true;
     }
 
@@ -479,7 +479,7 @@ void __stdcall DrawLevelUpButtonRight() {
     int bHasPoints = GetNewSkillPointsCount();
     if (bHasPoints) {
       BOOL bEscMenuOpen;
-      bEscMenuOpen = GetUIFlag(UI_ESCMENU);
+      bEscMenuOpen = UIVisible(UI_ESCMENU);
       if (!bEscMenuOpen) {
         D2Win::Src::D2WinFont::TextTooltipSetAttributes(D2Lang::StrTable::strtable::StrGetStringByIndex(0xf93), ScreenSizeX / 2 + 0xb2, Inv::ScreenSizeY - 0x32, bEscMenuOpen, true);
       }
@@ -538,7 +538,7 @@ void __stdcall DrawUINewStatPoints() {
       return;
     }
 
-    if (GetNewSkillPointsCount() && !GetUIFlag(UI_ESCMENU)) {
+    if (GetNewSkillPointsCount() && !UIVisible(UI_ESCMENU)) {
       D2Win::Src::D2WinFont::TextTooltipSetAttributes(D2Lang::StrTable::strtable::StrGetStringByIndex(0xf93), ScreenSizeX / 2 + 0xb2, Inv::ScreenSizeY - 0x32, 0, 1);
     }
     D2gfx::D2GFX::DrawImage(&sGfxData, ScreenSizeX / 2 + 0xa3, Inv::ScreenSizeY - 8, -1, DRAW_SOLID, nullptr);

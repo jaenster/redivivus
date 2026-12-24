@@ -163,8 +163,8 @@ TEST_CASE("quests: Quest40 the Harrogath Anya preset spawns her once rescued") {
     D2QuestDataStrc * pPrison = Quest(pGame, QUESTINT_PrisonOfIce);
     D2QuestDataA5Q3Strc * pBlock = pPrison->pQuestSpecificData.pA5Q3;
     D2QuestDataA5Q4Strc * pBetrayal = Quest(pGame, QUESTINT_BetrayalOfHaggorath)->pQuestSpecificData.pA5Q4;
-    UNIT * pObject = D2Game::UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0x1db, D2Common::Units::GetXPosFromDynamicPathUnit(p->pUnit) + 4,
-                                                           D2Common::Units::GetYPosFromDynamicPathUnit(p->pUnit) + 4, pGame,
+    UNIT * pObject = D2Game::UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0x1db, D2Common::Units::UnitGetGameX(p->pUnit) + 4,
+                                                           D2Common::Units::UnitGetGameY(p->pUnit) + 4, pGame,
                                                            D2Common::Units::UnitGetRoom(p->pUnit), 1, 0, 0);
     REQUIRE(pObject != nullptr);
     D2ObjectInitFnArg tInit;
@@ -172,8 +172,8 @@ TEST_CASE("quests: Quest40 the Harrogath Anya preset spawns her once rescued") {
     tInit.pGame = pGame;
     tInit.pObject = pObject;
     tInit.pRoom = D2Common::Units::UnitGetRoom(pObject);
-    tInit.nX = D2Common::Units::GetXPosFromDynamicPathUnit(pObject);
-    tInit.nY = D2Common::Units::GetYPosFromDynamicPathUnit(pObject);
+    tInit.nX = D2Common::Units::UnitGetGameX(pObject);
+    tInit.nY = D2Common::Units::UnitGetGameY(pObject);
 
     // Anya rescued (state 2), not yet in town: the preset records itself, runs the Prison of Ice chain and
     // spawns the town Anya (0x200) at the preset.

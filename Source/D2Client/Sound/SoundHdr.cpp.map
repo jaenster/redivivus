@@ -99,7 +99,7 @@
       "dh": "1d2c280e"
     },
     {
-      "name": "GetTxtSoundEnvironSize",
+      "name": "SoundGetNumSoundEnviron",
       "address": "004817e0",
       "lines": [
         {
@@ -109,7 +109,7 @@
       ],
       "namespace": "D2Client::Sound::SoundHdr",
       "calledFunctions": [
-        "GetTxtSoundEnvironSize"
+        "SoundGetNumSoundEnviron"
       ],
       "dh": "2cf25061"
     },

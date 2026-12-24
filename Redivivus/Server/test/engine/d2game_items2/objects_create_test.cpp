@@ -172,8 +172,8 @@ TEST_CASE("d2game items2: PopulateGridObjects fills the grid on a 2-subtile stri
     for (UNIT * p : tAdded) {
         CAPTURE(p->nClassId);
         CHECK((p->nClassId == 7 || p->nClassId == 0xb));
-        const int nObjX = D2Common::Units::GetXPosFromDynamicPathUnit(p);
-        const int nObjY = D2Common::Units::GetYPosFromDynamicPathUnit(p);
+        const int nObjX = D2Common::Units::UnitGetGameX(p);
+        const int nObjY = D2Common::Units::UnitGetGameY(p);
         CHECK((nObjX - sBounds.nBackCornerGameX) % 2 == 0);
         CHECK((nObjY - sBounds.nBackCornerGameY) % 2 == 0);
         CHECK(nObjX > sBounds.nBackCornerGameX + 2);
@@ -253,7 +253,7 @@ TEST_CASE("d2game items2: SpawnRandomItemInRoom reports the generation context i
         CHECK(sCtx.pGame == pGame);
         CHECK(d2game_items::ModeOf(pItem) == ITEM_MODE_GROUND);
         // FindBestSpotToSpawnItem puts it at the spot written back.
-        CHECK(D2Common::Units::GetXPosFromDynamicPathUnit(pItem) == (int)sCtx.nPosX);
-        CHECK(D2Common::Units::GetYPosFromDynamicPathUnit(pItem) == (int)sCtx.nPosY);
+        CHECK(D2Common::Units::UnitGetGameX(pItem) == (int)sCtx.nPosX);
+        CHECK(D2Common::Units::UnitGetGameY(pItem) == (int)sCtx.nPosY);
     }
 }

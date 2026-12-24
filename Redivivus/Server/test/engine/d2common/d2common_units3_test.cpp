@@ -68,8 +68,8 @@ TEST_CASE("d2common: a monster's size comes from monstats2.txt") {
         REQUIRE(pUnit != nullptr);
         D2MonStats2Txt * p = MonStats2(nClass);
         REQUIRE(p != nullptr);
-        CHECK(Units::GetUnitSizeX(pUnit) == p->SizeX);
-        CHECK(Units::GetUnitSizeY(pUnit) == p->SizeY);
+        CHECK(Units::UnitCalculateSizeX(pUnit) == p->SizeX);
+        CHECK(Units::UnitCalculateSizeY(pUnit) == p->SizeY);
     }
 }
 
@@ -140,7 +140,7 @@ TEST_CASE("d2common: monsters move in walk and run; base 110 also in its two ski
     UNIT * pVulture = D2cSpawnMonster(kVulture, 4, 0);
     REQUIRE(pSkeleton != nullptr);
     REQUIRE(pVulture != nullptr);
-    REQUIRE(MT::MonStatsGetBaseId(pVulture) == kVulture);
+    REQUIRE(MT::MonsterGetClassBase(pVulture) == kVulture);
     for (UNIT * p : {pSkeleton, pVulture}) {
         const int nSaved = Mode(p);
         const bool bBase110 = p == pVulture;
@@ -327,7 +327,7 @@ TEST_CASE("d2common: melee reach is monstats2 MeleeRng + 1, + 8 against a water 
     CHECK(Units::IsInMeleeRange(pA, pFar, nFar) == 1);
     CHECK(Units::IsInMeleeRange(pA, pFar, nFar - nRange - 2) == 0);
     // A water watcher (base 258) is in reach up to MeleeRng + 7 away.
-    REQUIRE(MT::MonStatsGetBaseId(pLimb) == kWaterWatcherLimb);
+    REQUIRE(MT::MonsterGetClassBase(pLimb) == kWaterWatcherLimb);
     REQUIRE(nLimb > nRange + 1);
     REQUIRE(nLimb < nRange + 8);
     CHECK(Units::IsInMeleeRange(pA, pLimb, 0) == 1);
@@ -399,7 +399,7 @@ TEST_CASE("d2common: TestUnit's undead, missile, town and line-of-sight filters 
     pArrow->nClassId = nClass;
 
     // 0x100: not in town. 0x200: in sight of pCoords, across open ground here.
-    const bool bTown = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(Units::UnitGetRoom(pFallen)) != 0;
+    const bool bTown = D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(Units::UnitGetRoom(pFallen)) != 0;
     arg.nFlags = 2 | 0x100;
     CHECK(Finds::TestUnit(pFallen, &arg) == (bTown ? 0 : 1));
     POINT tFrom;
@@ -419,7 +419,7 @@ TEST_CASE("d2common: a range cull with flag 0x2000 skips the town's rooms") {
     int nY = 0;
     ROOM * pTown = D2Common::DUNGEON::Dungeon::SpawnUnit(pWorld->pGame->pAct[0], LEVEL_RogueEncampment, 0, &nX, &nY, 1);
     REQUIRE(pTown != nullptr);
-    REQUIRE(D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pTown) != 0);
+    REQUIRE(D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(pTown) != 0);
     UNIT * pUnit = D2Game::Monsters::Spawn::SpawnMonster(pWorld->pGame, pTown, kFallen, nX, nY, MMODE_NEUTRAL);
     REQUIRE(pUnit != nullptr);
     D2UnitFindArgStrc arg;
@@ -492,8 +492,8 @@ TEST_CASE("d2common: size, overlay, corpse and walk speed of a monster whose row
 
     // A class past monstats.txt has no monstats2 row: size 0, overlay height 0, no corpse, speed 0.
     pUnit->nClassId = D2Common::ITEMS::Items::sgptDataTable->nMonsterStats;
-    CHECK(Units::GetUnitSizeX(pUnit) == 0);
-    CHECK(Units::GetUnitSizeY(pUnit) == 0);
+    CHECK(Units::UnitCalculateSizeX(pUnit) == 0);
+    CHECK(Units::UnitCalculateSizeY(pUnit) == 0);
     CHECK(Units::GetOverlayHeight(pUnit) == 0);
     SetMode(pUnit, kDead);
     CHECK(Units::IsCorpseUseable(pUnit) == 0);

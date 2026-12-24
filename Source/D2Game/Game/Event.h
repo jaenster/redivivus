@@ -380,7 +380,7 @@ namespace D2Game::GAME::Event {
 void __fastcall SetEvent(::SGAMEDATA * pGame, struct UNIT * pUnit, int eTimerType, int nDelay, int32_t nEventKey, int32_t nEventData);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-// Walks pUnit's timer list (UNIT::SUnit::GetTimerList, then pNextTimerOnUnit) and
+// Walks pUnit's timer list (UNIT::SUnit::UnitGetEventList, then pNextTimerOnUnit) and
 // removes and recycles (sRemoveAndRecycleTimer) every timer whose nTimerType equals
 // nTimerType and, when nEventKey != 0, whose nEventKey (D2TimerStrc+0x14) equals nEventKey. It fires
 // nothing; callers that want an immediate run call TriggerImmediate afterwards.

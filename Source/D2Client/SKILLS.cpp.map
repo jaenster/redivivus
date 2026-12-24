@@ -120,7 +120,7 @@
       "calledFunctions": [
         "CltDoFuncMultiMissileDirected",
         "UnitGetRoom",
-        "DrlgRoomIsRoomInTown",
+        "DungeonTestRoomTown",
         "GetMissileSound",
         "SoundPlaySound",
         "StopUnitSoundByIndex",
@@ -244,7 +244,7 @@
       "namespace": "D2Client::SKILLS",
       "calledFunctions": [
         "CltStFuncCheckTargetIsMonsterOrPlayer",
-        "GetConfirmedTargetUnit"
+        "UnitGetEnemy"
       ],
       "usedTypes": [
         "UNIT",
@@ -346,10 +346,10 @@
         "GetCltMissileByAuraLevel",
         "GetPrgCalcByAuraLevel",
         "D2GetSkillCalc",
-        "GetConfirmedTargetUnit",
+        "UnitGetEnemy",
         "GetCooordinates",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "CreateMissileWithGfx"
       ],
       "usedTypes": [
@@ -612,7 +612,7 @@
       "calledFunctions": [
         "CltDoFuncAuraLevelMissilesOnTargetVelocity",
         "GetCltMissileByAuraLevel",
-        "GetConfirmedTargetUnit",
+        "UnitGetEnemy",
         "CalcVelocity",
         "SpawnMissilesAtTarget"
       ],
@@ -651,11 +651,11 @@
       "calledFunctions": [
         "CltDoFuncAuraLevelCltCreateMissileAtTarget",
         "GetCltMissileByAuraLevel",
-        "GetConfirmedTargetUnit",
+        "UnitGetEnemy",
         "GetPrgCalcByAuraLevel",
         "D2GetSkillCalc",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "sCltCreateMissileAtTarget"
       ],
       "usedTypes": [
@@ -694,11 +694,11 @@
       "calledFunctions": [
         "CltDoFuncAuraLevelMissileAtTargetExtendedPath",
         "GetCltMissileByAuraLevel",
-        "GetConfirmedTargetUnit",
+        "UnitGetEnemy",
         "GetPrgCalcByAuraLevel",
         "D2GetSkillCalc",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "sCltCreateMissileSpreadAtTargetExtendedPath"
       ],
       "usedTypes": [
@@ -736,7 +736,7 @@
       "namespace": "D2Client::SKILLS",
       "calledFunctions": [
         "CltDoFuncAuraStateOverlayOnTarget",
-        "GetConfirmedTargetUnit",
+        "UnitGetEnemy",
         "GetStatsByState",
         "GetBaseStatValue",
         "AddOverlayToUnit",

@@ -200,7 +200,7 @@ void __stdcall DeleteCriticalSections() {
 }
 
 // 1.14d mac: 001a7db3
-SCLIENT * __fastcall GetClientByToken(uint32_t nToken) {
+SCLIENT * __fastcall ClientOpenFromId(uint32_t nToken) {
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gQServerClientByIdCs);
     SCLIENT* pClient = QServerClientBucketById[nToken & 0xff];
     while (true) {
@@ -620,8 +620,8 @@ void __fastcall CollectNearbyUnitPositions(SCLIENT * pClient, uint32_t nUnitLimi
         return;
       }
 
-      nX = D2Common::Units::GetXPosFromDynamicPathUnit(pPlayerUnit_lcl);
-      nY = D2Common::Units::GetYPosFromDynamicPathUnit(pPlayerUnit_lcl);
+      nX = D2Common::Units::UnitGetGameX(pPlayerUnit_lcl);
+      nY = D2Common::Units::UnitGetGameY(pPlayerUnit_lcl);
       pnMaxDist = 0;
       pClient->nPacketBuffer.nCount = 0;
       aProximityNodes[0].nNext = 0;
@@ -1647,7 +1647,7 @@ void __fastcall PlacePlayerInRoom(SCLIENT * pClient, ::UNIT * pUnit, ::SGAMEDATA
     int32_t nSpawnY;
     if (!pRoom) {
       const eD2LevelId eTownLevelId = (eD2LevelId)D2Common::DUNGEON::Dungeon::GetTownLevelIdFromAct(pGame->pAct[bActNo]);
-      pRoom = D2Common::DUNGEON::Dungeon::SpawnUnit(pGame->pAct[bActNo], eTownLevelId, 0, &nSpawnX, &nSpawnY, D2Common::Units::GetUnitSizeX(pUnit));
+      pRoom = D2Common::DUNGEON::Dungeon::SpawnUnit(pGame->pAct[bActNo], eTownLevelId, 0, &nSpawnX, &nSpawnY, D2Common::Units::UnitCalculateSizeX(pUnit));
       if (!pRoom) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1a1);
         exit(-1);
@@ -1685,7 +1685,7 @@ void __fastcall PlacePlayerInRoom(SCLIENT * pClient, ::UNIT * pUnit, ::SGAMEDATA
           const eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::GetTownLevelIdFromActNo(bActNo);
           int32_t nCorpseX = 0;
           int32_t nCorpseY = 0;
-          ROOM* pCorpseRoom = D2Common::DUNGEON::Dungeon::SpawnUnit(pGame->pAct[bActNo], eLevelId, 0, &nCorpseX, &nCorpseY, D2Common::Units::GetUnitSizeX(pCorpsePlayer));
+          ROOM* pCorpseRoom = D2Common::DUNGEON::Dungeon::SpawnUnit(pGame->pAct[bActNo], eLevelId, 0, &nCorpseX, &nCorpseY, D2Common::Units::UnitCalculateSizeX(pCorpsePlayer));
           POINT ptCorpsePos;
           ptCorpsePos.x = nCorpseX;
           ptCorpsePos.y = nCorpseY;
@@ -1703,9 +1703,9 @@ void __fastcall PlacePlayerInRoom(SCLIENT * pClient, ::UNIT * pUnit, ::SGAMEDATA
       if (pGolemItem) {
         D2SkillStrc* pSkill = D2Common::Skills::GetSkillByEnum(pUnit, SKILL_IRONGOLEM);
         if (pSkill) {
-          const int32_t nSkillLevel = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1);
-          D2Common::Units::SetXForStaticUnit(pGolemItem, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit));
-          D2Common::Units::SetYForStaticUnit(pGolemItem, D2Common::Units::GetYPosFromDynamicPathUnit(pUnit));
+          const int32_t nSkillLevel = D2Common::Skills::SkillsGetLevel(pUnit, pSkill, 1);
+          D2Common::Units::SetXForStaticUnit(pGolemItem, D2Common::Units::UnitGetGameX(pUnit));
+          D2Common::Units::SetYForStaticUnit(pGolemItem, D2Common::Units::UnitGetGameY(pUnit));
           D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, pGolemItem);
           SKILLS::SkillsServer::SpawnMissileFunc(pGame, pUnit, SKILL_IRONGOLEM, nSkillLevel, 1, 0, 0);
         }
