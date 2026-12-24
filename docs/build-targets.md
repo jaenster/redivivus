@@ -63,7 +63,7 @@ clone ([.github/workflows/](../.github/workflows/)).
 - **Status:** works; it passes the engine and map tests under Wine, and the server
   starts and creates games (the server test plays its joins on macOS and Linux only). See
   [building-x64.md](building-x64.md) for what replaces the 32-bit DLLs. CI job
-  `mingw-x86_64-d2host` links `d2host` and checks it is a PE32+ file.
+  `mingw-x86_64-d2host` links `d2host`, checks it is a PE32+ file and runs the tests under Wine.
 
 ## Visual Studio
 

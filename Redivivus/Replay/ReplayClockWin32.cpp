@@ -242,6 +242,15 @@ const Import kImports[] = {
     {"_time32", (void *)&HookTime32, (void **)&gpfnTime32},
 };
 
+#if defined(__x86_64__) && !defined(_UCRT)
+// The slot d2_crt_x64.cpp fills where msvcrt's import library has no _time32: it is not in the
+// import table, so Install() points it at the hook by itself.
+extern "C" __time32_t(__cdecl * __imp__time32)(__time32_t *);
+#define REPLAY_CLOCK_TIME32_SLOT 1
+#else
+#define REPLAY_CLOCK_TIME32_SLOT 0
+#endif
+
 void SetSlot(void ** ppSlot, void * p) {
     DWORD nOld = 0;
     if (VirtualProtect(ppSlot, sizeof(void *), PAGE_READWRITE, &nOld)) {
@@ -299,6 +308,16 @@ bool Install(HookFn pfnHook) {
             }
         }
     }
+#if REPLAY_CLOCK_TIME32_SLOT
+    if ((void *)__imp__time32 != (void *)&HookTime32) {
+        void ** ppSlot = (void **)&__imp__time32;
+        if (!gpfnTime32) {
+            gpfnTime32 = __imp__time32;
+        }
+        gpPatched->push_back(Patched{ppSlot, *ppSlot});
+        SetSlot(ppSlot, (void *)&HookTime32);
+    }
+#endif
     return true;
 }
 
