@@ -3839,7 +3839,7 @@ eD2ServerIncomingStatus __fastcall ReceiveResurrect(::SGAMEDATA * pGame, ::UNIT 
     }
 
     SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrMsg.cpp", 0x11e3);
-    uint32_t nStatVal = GAME::Clients::TestFileFlags(pClient, 4);
+    uint32_t nStatVal = GAME::Clients::ClientTestFlag(pClient, SAVE_FLAG_HARDCORE);
     if (nStatVal) {
       GAME::Server::DisconnectClient(pGame, pClient, '\x03');
       return SERVERSTATUS_OK;

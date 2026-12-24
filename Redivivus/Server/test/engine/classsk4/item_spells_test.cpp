@@ -96,7 +96,7 @@ TEST_CASE("classsk4: the fireball item spell casts Fire Ball at the target or th
     d2game_units::UnitScope tScope;
     UNIT * pItem = d2game_items::NewItem("hp1");
     REQUIRE(pItem != nullptr);
-    const int nMissile = SkillTxt(kFireBall)->srvmissile[0];
+    const int nMissile = SkillTxt(kFireBall)->srvmissile;
     REQUIRE(nMissile >= 0);
     // ItemCastFireballOnTarget (mac 0025c4db): no item, no items.txt row: FALSE.
     CHECK_FALSE(SkItem::ItemCastFireballOnTarget(Game(), pUnit, nullptr, nullptr, 0, 0, 0));

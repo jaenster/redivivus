@@ -2252,7 +2252,7 @@ void __fastcall RemoveRuneword(::SGAMEDATA * pGame, ::UNIT * pUnit) {
         D2Common::ITEMS::Items::SetItemDataEarLevel(pNewItem, D2Common::Stats::StatsEx::StatsGetCurrentStat(pItemGenCtx->hSpawner, STATS_LEVEL, 0));
         SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pItemGenCtx->hSpawner, ".\\ITEMS\\Items.cpp", 0x880);
         if (pClient) {
-          D2Common::ITEMS::Items::EditItemDataItemFlag(pNewItem, ITEM_FLAG_HARDCORE, GAME::Clients::TestFileFlags(pClient, 4));
+          D2Common::ITEMS::Items::EditItemDataItemFlag(pNewItem, ITEM_FLAG_HARDCORE, GAME::Clients::ClientTestFlag(pClient, SAVE_FLAG_HARDCORE));
         }
       }
     }

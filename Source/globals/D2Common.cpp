@@ -341,7 +341,7 @@ int gnAct5OuterWallGridOffsetByType[24] = {
     0x1
 }; D2_GLOBAL_GUARD(gnAct5OuterWallGridOffsetByType, "D2Common::Drlg::OutSiege::gnAct5OuterWallGridOffsetByType");
 
-int gaAct5SceneryPresetTable_0[15][7] = {
+D2Act5SceneryPresetStrc scppnPresetChart[15] = {
     { 0x6f, 0x3bb, 0x3bc, 0x0, 0x19, 0x1, 0x1 },
     { 0x70, 0x3bb, 0x3bc, 0x0, 0x19, 0x1, 0x1 },
     { 0x75, 0x3bb, 0x3bc, 0x1, 0x19, 0x1, 0x1 },
@@ -357,13 +357,13 @@ int gaAct5SceneryPresetTable_0[15][7] = {
     { 0x75, 0x3b5, 0x3b5, -0x1, 0x9, 0x4, 0x0 },
     { 0x75, 0x3b6, 0x3b6, -0x1, 0x9, 0x4, 0x0 },
     { 0x75, 0x3b7, 0x3b7, -0x1, 0x5, 0x3, 0x0 }
-}; D2_GLOBAL_GUARD(gaAct5SceneryPresetTable_0, "D2Common::Drlg::OutSiege::gaAct5SceneryPresetTable_0");
+}; D2_GLOBAL_GUARD(scppnPresetChart, "D2Common::Drlg::OutSiege::scppnPresetChart");
 
 // =============================================================================
 // Initialized scalars
 // =============================================================================
 
-int gaAct5SceneryPresetTable_0_0__1_[15][7] = {}; D2_GLOBAL_GUARD(gaAct5SceneryPresetTable_0_0__1_, "D2Common::Drlg::OutSiege::gaAct5SceneryPresetTable_0_0__1_");
+int scppnPresetChart_0__1_[15][7] = {}; D2_GLOBAL_GUARD(scppnPresetChart_0__1_, "D2Common::Drlg::OutSiege::scppnPresetChart_0__1_");
 
 } // namespace D2Common::Drlg::OutSiege
 

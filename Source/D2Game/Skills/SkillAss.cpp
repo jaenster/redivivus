@@ -538,21 +538,21 @@ int32_t __fastcall GetChargeUpMissile(::UNIT * pUnit, int32_t nSkillId) {
       return -1;
     }
     if (!(pSkillTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2])) {
-      return (int)pSkillTxt->srvmissile[1];
+      return (int)pSkillTxt->wSrvMissileEx[0];
     }
 
     short int eAuraState = pSkillTxt->wAuraState;
     if (!(eAuraState >= 0 && (int)eAuraState < D2Common::ITEMS::Items::sgptDataTable->nStates && pSkillTxt->wAuraStat[0] >= 0 && (int)pSkillTxt->wAuraStat[0] < D2Common::ITEMS::Items::sgptDataTable->nNumStats)) {
-      return (int)pSkillTxt->srvmissile[1];
+      return (int)pSkillTxt->wSrvMissileEx[0];
     }
 
     D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, (int)eAuraState);
     if (!pStatList) {
-      return (int)pSkillTxt->srvmissile[1];
+      return (int)pSkillTxt->wSrvMissileEx[0];
     }
 
     int nChargeLevel = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, (int)pSkillTxt->wAuraStat[0], 0);
-    return (int)pSkillTxt->srvmissile[min(max(nChargeLevel, 1), 3)]; // steer-ok: windef.h min/max macros
+    return (int)pSkillTxt->wSrvMissileEx[min(max(nChargeLevel, 1), 3) - 1]; // steer-ok: windef.h min/max macros
 }
 
 // Returns the charge-level-indexed prgcalc value for a charge-up skill. If the skill has the charge-up flag (bit 2) and a valid aurastate with an active stat list, selects prgcalc[0..2] by clamped charge level (1/2/3); otherwise falls back to prgcalc[0]. Returns 0 if skill id is out of range.

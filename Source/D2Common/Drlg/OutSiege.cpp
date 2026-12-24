@@ -363,27 +363,27 @@ void __stdcall PlaceAct5SceneryPresets(DRLG_LEVEL * pLevel) {
     BOOL bSuccess;
     int32_t nPresetId;
     BOOL bTaller = pLevel->sCoordinatesAndSize.nSizeTileX < pLevel->sCoordinatesAndSize.nSizeTileY;
-    for (int i = 0; i < (int)_countof(gaAct5SceneryPresetTable_0); i++) {
-      if (pLevel->eLevelId == gaAct5SceneryPresetTable_0[i][0]) {
+    for (int i = 0; i < (int)_countof(scppnPresetChart); i++) {
+      if (pLevel->eLevelId == scppnPresetChart[i].eLevelId) {
         if (bTaller) {
-          nPresetId = gaAct5SceneryPresetTable_0[i][1];
+          nPresetId = scppnPresetChart[i].nLvlPrestVert;
         } else {
-          nPresetId = gaAct5SceneryPresetTable_0[i][2];
+          nPresetId = scppnPresetChart[i].nLvlPrestHorz;
         }
 
-        int32_t nErrCode = gaAct5SceneryPresetTable_0[i][3];
+        int32_t nPresetArg = scppnPresetChart[i].nPresetArg;
         int nCount = 0;
-        if (gaAct5SceneryPresetTable_0[i][5] > 0) {
+        if (scppnPresetChart[i].nCount > 0) {
           do {
-            bSuccess = Outdoors::SpawnOutdoorLevelPreset(pLevel, nPresetId, nErrCode, 0, 0xf);
+            bSuccess = Outdoors::SpawnOutdoorLevelPreset(pLevel, nPresetId, nPresetArg, 0, 0xf);
             nCount++;
-          } while (nCount < gaAct5SceneryPresetTable_0[i][5]);
+          } while (nCount < scppnPresetChart[i].nCount);
 
           if (bSuccess) {
             continue;
           }
         }
-        if (gaAct5SceneryPresetTable_0[i][6]) {
+        if (scppnPresetChart[i].fMustHave) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x219);
           exit(-1);
         }

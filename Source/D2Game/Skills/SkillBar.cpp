@@ -528,16 +528,16 @@ BOOL __fastcall SrvDoFuncGrimWard(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills
       return 0;
     }
 
-    eMissilesId eMissileId = (eMissilesId)pSkillsTxt->srvmissile[1];
+    eMissilesId eMissileId = (eMissilesId)pSkillsTxt->wSrvMissileEx[0];
     D2MonStats2Txt* pMonStats2 = D2Common::DATATBLS::MonsterTbls::MonStatsGetMonStats2(UnitGetClass(pCorpse));
     if (!pMonStats2) {
       return 0;
     }
     if (Fog::BitBuffer::gadwBitMasks[3] & pMonStats2->aFlagBytes[1]) {
-      eMissileId = (eMissilesId)pSkillsTxt->srvmissile[3];
+      eMissileId = (eMissilesId)pSkillsTxt->wSrvMissileEx[2];
     } else {
       if (Fog::BitBuffer::gadwBitMasks[2] & pMonStats2->aFlagBytes[1]) {
-        eMissileId = (eMissilesId)pSkillsTxt->srvmissile[2];
+        eMissileId = (eMissilesId)pSkillsTxt->wSrvMissileEx[1];
       }
     }
     if ((int)eMissileId >= 0 && (int)eMissileId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {

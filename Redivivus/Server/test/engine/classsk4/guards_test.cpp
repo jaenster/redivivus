@@ -140,7 +140,7 @@ TEST_CASE("classsk4: handlers that need a missile, state or summon refuse the em
     Probe t;
     REQUIRE(t.Ok());
     // skills.txt row 0 (Attack): srvmissile, srvmissilea, aurastate, summon and pettype all empty.
-    REQUIRE(SkillTxt(0)->srvmissile[0] < 0);
+    REQUIRE(SkillTxt(0)->srvmissile < 0);
     REQUIRE(SkillTxt(0)->wSummon < 0);
     Aim(t.Unit(), nullptr, X(t.Unit()) + 3, Y(t.Unit()));
     for (const Handler & h : kNeedsColumn) {

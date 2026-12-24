@@ -6037,13 +6037,13 @@ void __fastcall ThinkBladeCreeper(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParam
     }
 
     if (!pAiGeneral->nArgs[2]) {
-      if (pSkillTxt->srvmissile[1] >= 0 && pSkillTxt->srvmissile[1] < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
+      if (pSkillTxt->wSrvMissileEx[0] >= 0 && pSkillTxt->wSrvMissileEx[0] < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
         ::UNIT* pOwner = Ai::AiGeneral::GetOwnerUnit(pUnit);
         if (!pOwner) {
           pOwner = pUnit;
         }
 
-        ::UNIT* pMissile = SKILLS::SkillsServer::CreateMissileAtTarget(pGame, pOwner, eSkill, nSkillLvl, pSkillTxt->srvmissile[1], D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit));
+        ::UNIT* pMissile = SKILLS::SkillsServer::CreateMissileAtTarget(pGame, pOwner, eSkill, nSkillLvl, pSkillTxt->wSrvMissileEx[0], D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit));
         if (pMissile) {
           D2Common::Units::StoreOwner(pMissile, pUnit);
           const int32_t nAttackRate = D2Common::Units::GetAttackRate(pOwner);
@@ -7071,8 +7071,8 @@ void __fastcall ThinkShadowMaster(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParam
             if (!bLineOfSight) {
               break;
             }
-            if (pSkillTxt->srvmissile[0] < 0) {
-              int nMissileId = pSkillTxt->srvmissile[1];
+            if (pSkillTxt->srvmissile < 0) {
+              int nMissileId = pSkillTxt->wSrvMissileEx[0];
               D2MissilesTxt* pMissileTxt = nMissileId < 0 ? nullptr : D2Common::DATATBLS::MissileTbls::GetMissleById(nMissileId);
               if (pMissileTxt && nDistToTarget >= (pMissileTxt->Range - 1) * (pMissileTxt->Range - 1)) {
                 break;
@@ -7141,8 +7141,8 @@ void __fastcall ThinkShadowMaster(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParam
             if (!bLineOfSight) {
               break;
             }
-            if (pSkillTxt->srvmissile[0] < 0) {
-              int nMissileId = pSkillTxt->srvmissile[1];
+            if (pSkillTxt->srvmissile < 0) {
+              int nMissileId = pSkillTxt->wSrvMissileEx[0];
               D2MissilesTxt* pMissileTxt = nMissileId < 0 ? nullptr : D2Common::DATATBLS::MissileTbls::GetMissleById(nMissileId);
               if (pMissileTxt && nDistToTarget >= (pMissileTxt->Range - 1) * (pMissileTxt->Range - 1)) {
                 break;

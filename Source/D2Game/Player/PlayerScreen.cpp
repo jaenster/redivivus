@@ -102,8 +102,8 @@ void __fastcall PartyScreenSetCorpseLootPermission(::SGAMEDATA * pGame, ::UNIT *
     int nPartyEventCode;
     uint8_t bEventType;
     SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PartyScreen.cpp", 0x4a);
-    uint32_t bIsConnectedFlag = GAME::Clients::TestFileFlags(pClient, 4);
-    if (!bIsConnectedFlag) {
+    uint32_t bHardcore = GAME::Clients::ClientTestFlag(pClient, SAVE_FLAG_HARDCORE);
+    if (!bHardcore) {
       return;
     }
 

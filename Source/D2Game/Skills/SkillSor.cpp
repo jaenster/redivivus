@@ -174,7 +174,7 @@ BOOL __fastcall SrvStFuncInfernoChannel(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2
       }
     }
 
-    eMissilesId eSrvMissileId = (eMissilesId)pSkillTxt->srvmissile[1];
+    eMissilesId eSrvMissileId = (eMissilesId)pSkillTxt->wSrvMissileEx[0];
     if (!((int)eSrvMissileId >= 0 && (int)eSrvMissileId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize)) {
       return 0;
     }
@@ -432,7 +432,7 @@ BOOL __fastcall SrvDoFuncInferno(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills 
     D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (pSkillsTxt) {
       eMissilesId eMissileId;
-      eMissileId = (eMissilesId)pSkillsTxt->srvmissile[1];
+      eMissileId = (eMissilesId)pSkillsTxt->wSrvMissileEx[0];
       if ((int)eMissileId >= 0 && (int)eMissileId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
         bResult = InfernoCastInfernoTick(pGame, pUnit, eSkill, nSkillLvl, eMissileId);
         return bResult;
@@ -708,7 +708,7 @@ void __fastcall BlazePath(::SGAMEDATA * pGame, ::UNIT * pUnit) {
       return;
     }
 
-    eMissilesId eSrvMissileId = (eMissilesId)pSkillTxt->srvmissile[1];
+    eMissilesId eSrvMissileId = (eMissilesId)pSkillTxt->wSrvMissileEx[0];
     if (!((int)eSrvMissileId >= 0 && (int)eSrvMissileId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize)) {
       return;
     }
@@ -740,7 +740,7 @@ BOOL __fastcall SrvDoFuncFireWall(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills
       return 0;
     }
 
-    const int32_t nMissileId = pSkillTxt->srvmissile[1];
+    const int32_t nMissileId = pSkillTxt->wSrvMissileEx[0];
     if (nMissileId < 0 || nMissileId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize || !SkillsServer::CheckMissileCollision(pGame, pUnit, (eMissilesId)nMissileId)) {
       return 0;
     }
@@ -785,7 +785,7 @@ BOOL __fastcall SrvDoFuncFireWall(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills
     sSkillArg.nUnitX = nX + nDiffY;
     sSkillArg.nUnitY = nY - nDiffX;
     MISSILES::Missiles::CreatingMissile(pGame, &sSkillArg);
-    const int32_t nMissileIdB = pSkillTxt->srvmissile[2];
+    const int32_t nMissileIdB = pSkillTxt->wSrvMissileEx[1];
     if (nMissileIdB >= 0 && nMissileIdB < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
       sSkillArg.nUnitX = 0;
       sSkillArg.nUnitY = 0;
@@ -869,7 +869,7 @@ BOOL __fastcall SrvDoFuncChainLighting(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2S
       return 0;
     }
 
-    eMissilesId eMissileId = (eMissilesId)pSkillTxt->srvmissile[1];
+    eMissilesId eMissileId = (eMissilesId)pSkillTxt->wSrvMissileEx[0];
     if (!((int)eMissileId >= 0 && (int)eMissileId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize)) {
       return 0;
     }
@@ -895,7 +895,7 @@ BOOL __fastcall SrvDoFuncFireDirectionalMissile(::SGAMEDATA * pGame, ::UNIT * pU
       return 0;
     }
 
-    eMissilesId eMissileId = (eMissilesId)pSkillTxt->srvmissile[1];
+    eMissilesId eMissileId = (eMissilesId)pSkillTxt->wSrvMissileEx[0];
     if (!((int)eMissileId >= 0 && (int)eMissileId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize)) {
       return 0;
     }
@@ -957,7 +957,7 @@ BOOL __fastcall SrvDoFuncMeteorBlizzard(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2
       return 0;
     }
 
-    eMissilesId eMissileId = (eMissilesId)pSkillsTxt->srvmissile[1];
+    eMissilesId eMissileId = (eMissilesId)pSkillsTxt->wSrvMissileEx[0];
     if (!((int)eMissileId >= 0 && (int)eMissileId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize)) {
       return 0;
     }
@@ -1007,7 +1007,7 @@ BOOL __fastcall SrvDoFuncThunderStorm(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Sk
       return 0;
     }
 
-    const eMissilesId eMissileId = (eMissilesId)pSkillsTxt->srvmissile[1];
+    const eMissilesId eMissileId = (eMissilesId)pSkillsTxt->wSrvMissileEx[0];
     if ((int)eMissileId < 0 || (int)eMissileId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize || pSkillsTxt->wAuraState < 0 || pSkillsTxt->wAuraState >= D2Common::ITEMS::Items::sgptDataTable->nStates) {
       return 0;
     }

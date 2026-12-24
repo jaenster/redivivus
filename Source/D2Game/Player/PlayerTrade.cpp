@@ -1520,7 +1520,7 @@ static void __stdcall sSetStatsOnEar(BOOL bHardcore, ::UNIT * pUnit, ::UNIT * pO
 // @sourcefile .\PLAYER\PlrTrade.cpp
 // 1.14d mac: 00212e8f
 static uint8_t __stdcall sLoopsOverAllItemsAndPutInInventory(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pUnit2) {
-    const BOOL bHardcore = GAME::Clients::TestFileFlags(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0x9bb), 4);
+    const BOOL bHardcore = GAME::Clients::ClientTestFlag(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0x9bb), SAVE_FLAG_HARDCORE);
     ::UNIT* pItemNode = D2Common::INVENTORY::Inventory::GetFirstItem(pUnit->pInventory);
     if (pItemNode) {
       do {

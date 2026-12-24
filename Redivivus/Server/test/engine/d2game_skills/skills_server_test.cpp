@@ -104,7 +104,7 @@ TEST_CASE("skills: CheckTargetFlags filters by reach, the hit state, allies and 
     memset(&tArg, 0, sizeof(tArg));
     tArg.pOwner = pUnit;
     tArg.hSpawnLocation = pUnit;
-    tArg.nMissileTxtNo = (eMissilesId)SkillTxt(kFireBolt)->srvmissile[0];
+    tArg.nMissileTxtNo = (eMissilesId)SkillTxt(kFireBolt)->srvmissile;
     tArg.nUnitX = X(pFar);
     tArg.nUnitY = Y(pFar);
     tArg.eSkillNo = (eD2Skills)kFireBolt;

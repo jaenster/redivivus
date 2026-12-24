@@ -818,7 +818,7 @@ static void __stdcall sRoomInitMonsters(::SGAMEDATA * pGame, ROOM * pRoom) {
           D2Game::Monster::AI::AttachCorrectAiFuncToMonster(pGame, pMonster, GetAiGeneralInline(pMonster), pRecord->nAiCmdType);
           sRestoreMonsterStateFromInactive(pGame, pRecord, pMonster);
           if (pRecord->nTypeFlags & 0x400) {
-            if (eOldAlign == 2) {
+            if (eOldAlign == ALIGNMENT_GOOD) {
               GAME::Targets::AddNodeToTable(pGame, pMonster, nullptr, D2_UNIT_NODES_GOOD);
             } else {
               if (eOldAlign != ALIGNMENT_NEUTRAL) {

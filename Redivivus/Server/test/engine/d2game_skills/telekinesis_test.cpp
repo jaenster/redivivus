@@ -88,7 +88,7 @@ TEST_CASE("skills: Blaze leaves fire along the path the caster walks") {
     REQUIRE(HasState(pUnit, UNIT_STATE_BLAZE));
     // PlrModesModeCallbackWalkRunBlock calls BlazePath each moving frame under UNIT_STATE_BLAZE; BlazePath
     // drops skills.txt Blaze srvmissileb at the caster's feet.
-    const int nFire = SkillTxt(kBlaze)->srvmissile[1];
+    const int nFire = SkillTxt(kBlaze)->wSrvMissileEx[0];
     REQUIRE(nFire >= 0);
     std::set<std::pair<int, uint32_t>> tSeen = d2game_units::AllUnits();
     D2SkillStrc * pSkill = D2Common::Skills::GetSkillByEnum(pUnit, (eD2Skills)0);

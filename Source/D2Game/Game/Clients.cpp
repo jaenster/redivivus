@@ -947,7 +947,7 @@ void __fastcall SetFlagIf(SCLIENT * pClient, uint16_t nFlag, BOOL nSet) {
 }
 
 // 1.14d mac: 001a88e2
-uint32_t __fastcall TestFileFlags(SCLIENT * pClient, uint16_t fFileFlag) {
+uint32_t __fastcall ClientTestFlag(SCLIENT * pClient, uint16_t fFileFlag) {
     return (uint32_t)(pClient->wPlayerFlags & fFileFlag);
 }
 

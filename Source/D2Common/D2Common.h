@@ -3628,7 +3628,8 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SkillsTxt {
     /* 0x038 */ int prgcalc[3];
     /* 0x044 */ uint8_t prgdam;
     /* 0x045 */ uint8_t field_0x45;
-    /* 0x046 */ short srvmissile[4];
+    /* 0x046 */ short srvmissile;
+    /* 0x048 */ short wSrvMissileEx[3]; // srvmissilea, srvmissileb, srvmissilec
     /* 0x04E */ short srvoverlay;
     /* 0x050 */ int aurafilter;
     /* 0x054 */ short wAuraStat[6];

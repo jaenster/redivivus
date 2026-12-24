@@ -3916,7 +3916,7 @@ int32_t __fastcall SpawnMissileFunc(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skil
       nResult = pfnDoFunc(pGame, pUnit, eSkill, nSkillLvl);
     }
 
-    if (pSkillsTxt->srvmissile[0] >= 0 && D2Common::DATATBLS::MissileTbls::GetMissleById(pSkillsTxt->srvmissile[0])) {
+    if (pSkillsTxt->srvmissile >= 0 && D2Common::DATATBLS::MissileTbls::GetMissleById(pSkillsTxt->srvmissile)) {
       pUnit->eUnitFlags |= UNITFLAG_SKSRVDOFUNC;
       uint32_t nOffsetX = 0;
       uint32_t nOffsetY = 0;
@@ -3935,9 +3935,9 @@ int32_t __fastcall SpawnMissileFunc(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skil
       }
 
       if (pSkillsTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) {
-        CreateMissileFromUnit(pGame, pSkillsTxt->srvmissile[0], pUnit, eSkill, nSkillLvl, nOffsetX, nOffsetY, nTargetX, nTargetY, 0);
+        CreateMissileFromUnit(pGame, pSkillsTxt->srvmissile, pUnit, eSkill, nSkillLvl, nOffsetX, nOffsetY, nTargetX, nTargetY, 0);
       } else {
-        CreatingAMissile(pGame, pSkillsTxt->srvmissile[0], pUnit, eSkill, nSkillLvl, nOffsetX, nOffsetY, nTargetX, nTargetY, 0);
+        CreatingAMissile(pGame, pSkillsTxt->srvmissile, pUnit, eSkill, nSkillLvl, nOffsetX, nOffsetY, nTargetX, nTargetY, 0);
       }
 
       nResult = 1;

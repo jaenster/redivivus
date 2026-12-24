@@ -102,8 +102,8 @@ void MonsterModeSweep(int nDistance) {
         const D2SkillsTxt * pTxt = SkillTxt(t.nSkill);
         // ImpFireball (283): the first monster with it is minionspawner8 (monstats row 492), a spawner
         // whose cast mode makes no missile here; the direct sweep checks the missile.
-        if (nDistance == 2 && pTxt->srvmissile[0] >= 0 && pTxt->srvmissile[0] < MissileCount() && t.nSkill != 283) {
-            CHECK(Contains(t.aMissiles, pTxt->srvmissile[0]));
+        if (nDistance == 2 && pTxt->srvmissile >= 0 && pTxt->srvmissile < MissileCount() && t.nSkill != 283) {
+            CHECK(Contains(t.aMissiles, pTxt->srvmissile));
         }
     }
     CHECK(nStarted >= 60);
