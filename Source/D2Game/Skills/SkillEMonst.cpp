@@ -688,7 +688,7 @@ BOOL __fastcall CanImpregnateTarget(::UNIT * pUnit, ::UNIT * pTarget) {
           bIsDead = D2Common::DATATBLS::ItemStats::StatsGetState(pTarget, UNIT_STATE_PREGNANT);
           if (!bIsDead) {
             nAlignment = D2Common::Stats::StatsEx::StatsGetAlignment(pTarget);
-            return (uint32_t)(nAlignment != 2);
+            return (uint32_t)(nAlignment != ALIGNMENT_GOOD);
           }
         }
       case 0x222:

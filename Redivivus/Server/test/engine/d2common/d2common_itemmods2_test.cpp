@@ -114,7 +114,7 @@ int32_t InState(UNIT * pUnit, eD2States eState, eD2UnitStat eStat) {
 
 bool StateDisabled(UNIT * pUnit, eD2States eState) {
     D2StatListExStrc * pList = SE::GetStatsByState(pUnit, eState);
-    const uint32_t nFlags = pList ? pList->sStatList.nFlags : 0;
+    const uint32_t nFlags = pList ? pList->sStatList.dwFlags : 0;
     return (nFlags & 0x2000) != 0;
 }
 

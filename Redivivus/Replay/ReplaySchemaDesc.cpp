@@ -37,6 +37,8 @@ const struct {
     const char * szOld;
     const char * szNew;
 } kRenamedFields[] = {
+    {"D2StatListExStrc", "pStateFlags", "pdwState"},
+    {"D2StatListStrc", "nFlags", "dwFlags"},
     {"DRLG_ROOM", "eRoomExFlags", "dwFlags"},
     {"DRLG_ROOM", "nPresetType", "eRoomType"},
     {"D2ObjectRngShrines", "nShrinesCount", "NumShrineSubTypes"},

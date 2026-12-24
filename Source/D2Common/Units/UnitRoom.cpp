@@ -253,7 +253,7 @@ BOOL __stdcall DrlgRoomAddUnitToRoomList(UNIT * pUnit, ROOM * pRoom, UNIT_TYPE n
             case UNIT_MONSTER:
               {
                 nLine = Stats::StatsEx::StatsGetAlignment(pUnit);
-                if (nLine != 2) {
+                if (nLine != ALIGNMENT_GOOD) {
                   return 1;
                 }
               }
@@ -313,7 +313,7 @@ void __stdcall RemoveUnitFromRoom(UNIT * pUnit) {
               DUNGEON::Dungeon::DrlgRoomDecreaseAlliedCount(pRoom);
               break;
             case UNIT_MONSTER:
-              if (Stats::StatsEx::StatsGetAlignment(pUnit) == 2) {
+              if (Stats::StatsEx::StatsGetAlignment(pUnit) == ALIGNMENT_GOOD) {
                 DUNGEON::Dungeon::DrlgRoomDecreaseAlliedCount(pRoom);
               }
               break;

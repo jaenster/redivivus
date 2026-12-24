@@ -2275,7 +2275,7 @@ struct D2SCmdNewMonsterExStrc {
     /* 0x09 */ uint16_t nPosY;
     /* 0x0B */ uint8_t nLifePercent;
     /* 0x0C */ uint8_t nPacketSize;
-    /* 0x0D */ uint8_t aBitStream[0xf4];
+    /* 0x0D */ uint8_t aBitStream[SCMD_NEWMONSTER_BUF_SIZE];
 };
 #pragma pack(pop)
 static_assert(sizeof(D2SCmdNewMonsterExStrc) == 0x101, "D2SCmdNewMonsterExStrc is 0x101 bytes");

@@ -1686,7 +1686,7 @@ void __fastcall ThinkMummy(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc * 
     }
 
     int32_t nDistance = D2Common::Stats::StatsEx::StatsGetAlignment(pCandidate);
-    if (!(nDistance != 2 && FlagBit_D2UnitStrc_eUnitFlags_1(pCandidate))) {
+    if (!(nDistance != ALIGNMENT_GOOD && FlagBit_D2UnitStrc_eUnitFlags_1(pCandidate))) {
       return 0;
     }
 
@@ -3857,7 +3857,7 @@ void __fastcall ThinkZakarumZealot(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiPara
       bIsAlly = D2Common::PATH::Path::IsAllyOf(pUnit, pCandidate);
       if (bIsAlly) {
         nTmpVal = D2Common::Stats::StatsEx::StatsGetAlignment(pCandidate);
-        if (nTmpVal != 2) {
+        if (nTmpVal != ALIGNMENT_GOOD) {
           bIsAlly = D2Common::Monsters::MONSTERS::CheckIfMonsterIsDead(pCandidate);
           if (!bIsAlly) {
             nTmpVal = D2Common::DATATBLS::MonsterTbls::MonStatsGetBaseId(pCandidate);

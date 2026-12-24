@@ -70,15 +70,15 @@ TEST_CASE("d2common: a unit without a root stat list reads no stats and keeps no
     UNIT * pUnit = D2cNewUnit(UNIT_MONSTER, 0, 2);
     SE::SetUnitStat(pUnit, STATS_STRENGTH, 9, 0);
     REQUIRE(SE::GetUnitStat(pUnit, STATS_STRENGTH, 0) == 9);
-    const uint32_t nFlags = pUnit->pStatsEx->sStatList.nFlags;
+    const uint32_t nFlags = pUnit->pStatsEx->sStatList.dwFlags;
     REQUIRE((nFlags & kRootList) != 0);
-    pUnit->pStatsEx->sStatList.nFlags = nFlags & ~kRootList;
+    pUnit->pStatsEx->sStatList.dwFlags = nFlags & ~kRootList;
     CheckWithoutRootList(pUnit);
     CHECK(SE::GetUnitGfxFlags(pUnit) == nullptr);
     // A child list is not attached to a unit whose list is not a root.
     D2StatListExStrc * pChild = (D2StatListExStrc *)SE::AllocStatList(nullptr, 0, 0, UNIT_MONSTER, 2);
     SE::AttachStatListToUnit(pUnit, pChild, 1);
-    pUnit->pStatsEx->sStatList.nFlags = nFlags;
+    pUnit->pStatsEx->sStatList.dwFlags = nFlags;
     CHECK(SE::GetUnitStat(pUnit, STATS_STRENGTH, 0) == 9);
     CHECK(SE::StatsGetCurrentStat(pUnit, STATS_STRENGTH, 0) == 9);
     SE::FreeStatList(&pChild->sStatList);

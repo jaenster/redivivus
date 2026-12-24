@@ -188,7 +188,7 @@ static int32_t sBinarySearchChangedInsertPos(D2ChangedStatArrayStrc * pStatInfo,
 // Records a changed stat into the D2StatListExStrc dirty-tracking array so it can be saved later. Guards: only runs if the stat-list has the dirty-tracking flag (bit 31), skips volatile stats (hp/mana/stamina/exp/gold), skips stats not in ItemStatCost or lacking the SAVED flag. Finds the sorted insertion position via binary search; if the changed-stat array is full, reallocates it (+4 slots via Fog ReAllocServerMemory). Shifts existing entries and inserts the shifted-stat id, then increments wCount.
 // 1.14d mac: 00195e9c
 static void __stdcall sTrackChangedStat(int32_t nShiftedStat, D2StatListExStrc * pStatEx) {
-    if (!(pStatEx->sStatList.nFlags & 0x80000000U)) {
+    if (!(pStatEx->sStatList.dwFlags & (1 << STATS_UNITSTATS_FLAG))) {
       return;
     }
 
@@ -244,7 +244,7 @@ static int32_t __stdcall sFindBaseStatWithMinAccr(D2StatListExStrc * pStatList, 
     }
 
     int nLo = pStat->nStatValue;
-    if (pItemStatCostLine && pItemStatCostLine->aItemStatFlags[1] & Fog::BitBuffer::gadwBitMasks[2] && pStatList->sStatList.nFlags & 0x80000000U) {
+    if (pItemStatCostLine && pItemStatCostLine->aItemStatFlags[1] & Fog::BitBuffer::gadwBitMasks[2] && pStatList->sStatList.dwFlags & (1 << STATS_UNITSTATS_FLAG)) {
       UNIT* pOwner;
       pOwner = pStatList->pOwner;
       if ((pOwner && UnitGetType(pOwner) == UNIT_PLAYER || pStatList->pOwner && UnitGetType(pStatList->pOwner) == UNIT_MONSTER) && nLo < pItemStatCostLine->minaccr) {
@@ -256,7 +256,7 @@ static int32_t __stdcall sFindBaseStatWithMinAccr(D2StatListExStrc * pStatList, 
 }
 
 static D2StatInfoStrc * sGetEffectiveStatsArray(D2StatListExStrc * pStatList) {
-    if (pStatList->sStatList.nFlags & 0x80000000U) {
+    if (pStatList->sStatList.dwFlags & (1 << STATS_UNITSTATS_FLAG)) {
       return &pStatList->sFullStats;
     }
 
@@ -265,8 +265,8 @@ static D2StatInfoStrc * sGetEffectiveStatsArray(D2StatListExStrc * pStatList) {
 
 // Binary-searches pStatEx's stat array for the packed stat key (wStatIndex:wSubIndex == nStatKey), returns its nStatValue. If the ItemStatCost record has ITEMSTATCOSTFLAG_FMIN set and the owning unit is a player or monster and the found value is below minaccr, returns minaccr left-shifted by valshift instead. Returns 0 if stat not found.
 static int32_t __stdcall sGetStatValueByKey(D2StatListExStrc * pStatEx, int32_t nStatKey, D2ItemStatCostTxt * pItemStatCostLine) {
-    const uint32_t nListFlags = pStatEx->sStatList.nFlags;
-    D2StatInfoStrc* pStatInfoArray = (nListFlags & 0x80000000) ? &pStatEx->sFullStats : &pStatEx->sStatList.sBaseStats;
+    const uint32_t nListFlags = pStatEx->sStatList.dwFlags;
+    D2StatInfoStrc* pStatInfoArray = (nListFlags & (1 << STATS_UNITSTATS_FLAG)) ? &pStatEx->sFullStats : &pStatEx->sStatList.sBaseStats;
 
     D2StatStrc* pStatInfoRecord = FindStatByKeyInline(nStatKey, pStatInfoArray);
     if (!pStatInfoRecord) {
@@ -274,7 +274,7 @@ static int32_t __stdcall sGetStatValueByKey(D2StatListExStrc * pStatEx, int32_t 
     }
 
     int nLo = pStatInfoRecord->nStatValue;
-    if (pItemStatCostLine && pItemStatCostLine->aItemStatFlags[1] & Fog::BitBuffer::gadwBitMasks[2] && (nListFlags & 0x80000000)) {
+    if (pItemStatCostLine && pItemStatCostLine->aItemStatFlags[1] & Fog::BitBuffer::gadwBitMasks[2] && (nListFlags & (1 << STATS_UNITSTATS_FLAG))) {
       UNIT* pUnit;
       pUnit = pStatEx->pOwner;
       if (pUnit && (UnitGetType(pUnit) == UNIT_PLAYER || pStatEx->pOwner && UnitGetType(pStatEx->pOwner) == UNIT_MONSTER) && nLo < pItemStatCostLine->minaccr) {
@@ -326,13 +326,13 @@ static int32_t __stdcall sCalcFullStatFromChildren(int32_t nStatId, D2ItemStatCo
     int32_t nTotalValue = !pStat ? 0 : pStat->nStatValue;
 
     BOOL bDirectStat = pTxtItemStatCostLine->aItemStatFlags[0] & Fog::BitBuffer::gadwBitMasks[2];
-    if (!(pStatListEx->sStatList.nFlags & 0x80000000U)) {
+    if (!(pStatListEx->sStatList.dwFlags & (1 << STATS_UNITSTATS_FLAG))) {
       return nTotalValue;
     }
 
     for (D2StatListExStrc* pChild = pStatListEx->pActiveHead; pChild; pChild = pChild->sStatList.pPrevLink) {
-      if (!bDirectStat || !(pChild->sStatList.nFlags & 0x40000000U)) {
-        D2StatInfoStrc* pChildStatArray = (pChild->sStatList.nFlags & 0x80000000U) ? &pChild->sFullStats : &pChild->sStatList.sBaseStats;
+      if (!bDirectStat || !(pChild->sStatList.dwFlags & 0x40000000U)) {
+        D2StatInfoStrc* pChildStatArray = (pChild->sStatList.dwFlags & (1 << STATS_UNITSTATS_FLAG)) ? &pChild->sFullStats : &pChild->sStatList.sBaseStats;
         int nHigh = pChildStatArray->wStatCount;
         D2StatStrc* pEntries = pChildStatArray->pStatInfo;
         int nLow = 0;
@@ -372,7 +372,7 @@ static int32_t __stdcall sPropagateStatDelta(int32_t nShiftedStat, int32_t nDelt
     int nNewValue = nOldValue + nDelta;
     pStatEntry->nStatValue = nNewValue;
     if (nNewValue > 0 && pItemStatCostTxt->bHasOp4Or5Dependency) {
-      pSkillsTxt->sStatList.nFlags |= 0x20000000;
+      pSkillsTxt->sStatList.dwFlags |= 0x20000000;
     }
     if (!pStatEntry->nStatValue && pItemStatCostTxt->keepzero == '\0') {
       D2PoolManagerStrc* pPoolManager1;
@@ -408,7 +408,7 @@ static void __stdcall sSetFullStatValue(int32_t nStatKey, int32_t nNewValue, D2I
     } else {
       pStatEntry->nStatValue = nNewValue;
       if (pItemStatCostTxt->bHasOp4Or5Dependency) {
-        pSkillsTxt->sStatList.nFlags |= 0x20000000;
+        pSkillsTxt->sStatList.dwFlags |= 0x20000000;
       }
     }
     if (!(nOldValue != nNewValue && pSkillsTxt->fpCallback && pItemStatCostTxt->aItemStatFlags[1] & Fog::BitBuffer::gadwBitMasks[3])) {
@@ -426,7 +426,7 @@ D2StatListStrc * __stdcall AllocStatList(D2PoolManagerStrc * pMemory, int32_t nF
     pNewStatList->eOwnerType = eUnitType;
     pNewStatList->pMemory = pMemory;
     pNewStatList->nOwnerGUID = dwUnitGUID;
-    pNewStatList->nFlags = nFlags;
+    pNewStatList->dwFlags = nFlags;
     pNewStatList->nTimeout = nFrame;
     return pNewStatList;
 }
@@ -490,7 +490,7 @@ void __stdcall SetTimeoutWithFlag(D2StatListExStrc * pStatList, int32_t nTimeout
       return;
     }
     if (nTimeout > 0) {
-      pStatList->sStatList.nFlags |= 2;
+      pStatList->sStatList.dwFlags |= 2;
     }
 
     pStatList->sStatList.nTimeout = nTimeout;
@@ -615,14 +615,14 @@ D2StatListExStrc * __stdcall GetStatListByState(D2StatListExStrc * pStatsEx, eD2
     if (eState == UNIT_STATE_NONE) {
       return nullptr;
     }
-    if (pStatsEx->sStatList.nFlags & 0x80000000) {
+    if (pStatsEx->sStatList.dwFlags & (1 << STATS_UNITSTATS_FLAG)) {
       for (pCurList = pStatsEx->pActiveHead; pCurList; pCurList = pCurList->sStatList.pPrevLink) {
         if (pCurList->sStatList.eState == eState) {
           return pCurList;
         }
       }
     }
-    if (!(pStatsEx->sStatList.nFlags & 0x80000000)) {
+    if (!(pStatsEx->sStatList.dwFlags & (1 << STATS_UNITSTATS_FLAG))) {
       return nullptr;
     }
 
@@ -641,7 +641,7 @@ D2StatListExStrc * __stdcall GetStatsByState(UNIT * pUnit, eD2States eState) {
     if (!pStatsEx) {
       return nullptr;
     }
-    if (!(pStatsEx->sStatList.nFlags & 0x80000000U)) {
+    if (!(pStatsEx->sStatList.dwFlags & (1 << STATS_UNITSTATS_FLAG))) {
       return nullptr;
     }
 
@@ -654,7 +654,7 @@ D2StatListExStrc * __stdcall GetStatListByFlags(D2StatListExStrc * pStatsEx, uin
     if (!pStatsEx) {
       return nullptr;
     }
-    if (pStatsEx->sStatList.nFlags & 0x80000000U) {
+    if (pStatsEx->sStatList.dwFlags & (1 << STATS_UNITSTATS_FLAG)) {
       if (nStatListFlags & 0x2000) {
         pStatsEx = pStatsEx->pInactiveHead;
       } else {
@@ -664,7 +664,7 @@ D2StatListExStrc * __stdcall GetStatListByFlags(D2StatListExStrc * pStatsEx, uin
 
     nStatListFlags &= ~0x2000;
     for (; pStatsEx; pStatsEx = pStatsEx->sStatList.pPrevLink) {
-      if (pStatsEx->sStatList.nFlags & nStatListFlags) {
+      if (pStatsEx->sStatList.dwFlags & nStatListFlags) {
         return pStatsEx;
       }
     }
@@ -680,7 +680,7 @@ D2StatListExStrc * __stdcall FindStatListWithFlags(D2StatListExStrc * pStatList,
     }
 
     for (pCurList = pStatList->sStatList.pPrevLink; pCurList; pCurList = pCurList->sStatList.pPrevLink) {
-      if (pCurList->sStatList.nFlags & nFlags) {
+      if (pCurList->sStatList.dwFlags & nFlags) {
         return pCurList;
       }
     }
@@ -694,7 +694,7 @@ D2StatListExStrc * __stdcall GetStatsByFlags(UNIT * pUnit, uint32_t nStatListFla
     if (!pStatsEx) {
       return nullptr;
     }
-    if (!(pStatsEx->sStatList.nFlags & 0x80000000U)) {
+    if (!(pStatsEx->sStatList.dwFlags & (1 << STATS_UNITSTATS_FLAG))) {
       return nullptr;
     }
 
@@ -708,7 +708,7 @@ D2StatListExStrc * __stdcall GetStatListByStateOrFlagsIfNotExists(UNIT * pUnit, 
     if (!pStatListEx) {
       return nullptr;
     }
-    if (!(pStatListEx->sStatList.nFlags & 0x80000000U)) {
+    if (!(pStatListEx->sStatList.dwFlags & (1 << STATS_UNITSTATS_FLAG))) {
       return nullptr;
     }
     if (eState != UNIT_STATE_NONE) {
@@ -723,7 +723,7 @@ D2StatListExStrc * __stdcall GetStatListByStateOrFlagsIfNotExists(UNIT * pUnit, 
 // 1.14d mac: 0019675e
 D2StatListExStrc * __stdcall GetStatList(UNIT * pUnit, eD2States eState, uint32_t eStatListFlags) {
     D2StatListExStrc* pStatsEx = pUnit->pStatsEx;
-    if (!(pStatsEx && pStatsEx->sStatList.nFlags & 0x80000000U)) {
+    if (!(pStatsEx && pStatsEx->sStatList.dwFlags & (1 << STATS_UNITSTATS_FLAG))) {
       return nullptr;
     }
 
@@ -738,7 +738,7 @@ D2StatListExStrc * __stdcall GetStatList(UNIT * pUnit, eD2States eState, uint32_
         if (!eStatListFlags) {
           return pCurList;
         }
-        if (pCurList->sStatList.nFlags & eStatListFlags) {
+        if (pCurList->sStatList.dwFlags & eStatListFlags) {
           return pCurList;
         }
       }
@@ -772,7 +772,7 @@ UNIT * __stdcall SeverItemGetOwner(UNIT * pUnit, uint32_t * pbStatNotDynamic) {
       return nullptr;
     }
 
-    if (!(pParentList->sStatList.nFlags & 0x80000000U)) {
+    if (!(pParentList->sStatList.dwFlags & (1 << STATS_UNITSTATS_FLAG))) {
       if (pbStatNotDynamic) {
         *pbStatNotDynamic = 0;
       }
@@ -780,7 +780,7 @@ UNIT * __stdcall SeverItemGetOwner(UNIT * pUnit, uint32_t * pbStatNotDynamic) {
     }
 
     if (pbStatNotDynamic) {
-      *pbStatNotDynamic = !(pStatList->sStatList.nFlags & 0x40000000U);
+      *pbStatNotDynamic = !(pStatList->sStatList.dwFlags & 0x40000000U);
     }
 
     return pParentList->pOwner;
@@ -794,7 +794,7 @@ void __stdcall DispatchUnchangedStatToCallback(UNIT * pUnit, UNIT * pUnit2, eD2U
     }
 
     D2StatListExStrc* pStatListEx = pUnit->pStatsEx;
-    if (!(pStatListEx && pStatListEx->sStatList.nFlags & 0x80000000U)) {
+    if (!(pStatListEx && pStatListEx->sStatList.dwFlags & (1 << STATS_UNITSTATS_FLAG))) {
       return;
     }
 
@@ -820,7 +820,7 @@ void __stdcall IterateChangedStats(UNIT * pUnit, UNIT * pUnit2, pfnStatChangedCb
     }
 
     D2StatListExStrc* pStatsEx = pUnit->pStatsEx;
-    if (!(pStatsEx && pStatsEx->sStatList.nFlags & 0x80000000U)) {
+    if (!(pStatsEx && pStatsEx->sStatList.dwFlags & (1 << STATS_UNITSTATS_FLAG))) {
       return;
     }
 
@@ -842,7 +842,7 @@ void __stdcall ClearChangedStatFlags(UNIT * pUnit) {
     }
 
     D2StatListExStrc* pStatsEx = pUnit->pStatsEx;
-    if (!(pStatsEx && pStatsEx->sStatList.nFlags & 0x80000000U)) {
+    if (!(pStatsEx && pStatsEx->sStatList.dwFlags & (1 << STATS_UNITSTATS_FLAG))) {
       return;
     }
 
@@ -884,7 +884,7 @@ void __stdcall SetOverlayPending(UNIT * pUnit) {
       return;
     }
 
-    int* pnStatListFlags = &pUnit->pStatsEx->sStatList.nFlags;
+    int* pnStatListFlags = &pUnit->pStatsEx->sStatList.dwFlags;
     *pnStatListFlags |= 0x100;
 }
 
@@ -897,7 +897,7 @@ uint32_t __stdcall IsOverlayPending(UNIT * pUnit) {
       return 0;
     }
 
-    return (uint32_t)pUnit->pStatsEx->sStatList.nFlags >> 8 & 1;
+    return (uint32_t)pUnit->pStatsEx->sStatList.dwFlags >> 8 & 1;
 }
 
 // 1.14d mac: 00196d41
@@ -913,15 +913,15 @@ void __stdcall SetUnitState(UNIT * pUnit, eD2States eState, int32_t bSet) {
     }
 
     D2StatListExStrc* pStatsEx = pUnit->pStatsEx;
-    if (!(pStatsEx && pStatsEx->sStatList.nFlags & 0x80000000U)) {
+    if (!(pStatsEx && pStatsEx->sStatList.dwFlags & (1 << STATS_UNITSTATS_FLAG))) {
       return;
     }
 
-    uint32_t dwWasSet = pStatsEx->pStateFlags[(int)eState >> 5] & Fog::BitBuffer::gadwBitMasks[eState & 0x1f];
+    uint32_t dwWasSet = pStatsEx->pdwState[(int)eState >> 5] & Fog::BitBuffer::gadwBitMasks[eState & 0x1f];
     if (bSet) {
-      pStatsEx->pStateFlags[(int)eState >> 5] |= Fog::BitBuffer::gadwBitMasks[eState & 0x1f];
+      pStatsEx->pdwState[(int)eState >> 5] |= Fog::BitBuffer::gadwBitMasks[eState & 0x1f];
     } else {
-      pStatsEx->pStateFlags[(int)eState >> 5] &= Fog::BitBuffer::gadwInvBitMasks[eState & 0x1f];
+      pStatsEx->pdwState[(int)eState >> 5] &= Fog::BitBuffer::gadwInvBitMasks[eState & 0x1f];
     }
     if (!dwWasSet) {
       if (!bSet) {
@@ -931,7 +931,7 @@ void __stdcall SetUnitState(UNIT * pUnit, eD2States eState, int32_t bSet) {
       return;
     }
 
-    pStatsEx->pStateFlags[(ITEMS::Items::sgptDataTable->nStates + 0x1f) / 32 + ((int)eState >> 5)] |= Fog::BitBuffer::gadwBitMasks[eState & 0x1f];
+    pStatsEx->pdwState[(ITEMS::Items::sgptDataTable->nStates + 0x1f) / 32 + ((int)eState >> 5)] |= Fog::BitBuffer::gadwBitMasks[eState & 0x1f];
     D2StatesTxt* pStatesTxtLine = DATATBLS::DataTbls::StatesGetLine(eState);
     if (!pStatesTxtLine) {
       return;
@@ -952,11 +952,11 @@ eD2States __stdcall GetStateBitFlag(UNIT * pUnit, eD2States eState) {
     }
 
     D2StatListExStrc* pStatList = pUnit->pStatsEx;
-    if ((pStatList && pStatList->sStatList.nFlags & 0x80000000U) == 0) {
+    if ((pStatList && pStatList->sStatList.dwFlags & (1 << STATS_UNITSTATS_FLAG)) == 0) {
       return UNIT_STATE_NONE;
     }
 
-    return pStatList->pStateFlags[(int)eState >> 5] & Fog::BitBuffer::gadwBitMasks[eState & UNIT_STATE_VENOMCLAWS];
+    return pStatList->pdwState[(int)eState >> 5] & Fog::BitBuffer::gadwBitMasks[eState & UNIT_STATE_VENOMCLAWS];
 }
 
 // 1.14d mac: 00196f20
@@ -969,11 +969,11 @@ int * __stdcall GetStateFlags(UNIT * pUnit) {
     if (!pStatsEx) {
       return nullptr;
     }
-    if (!(pStatsEx->sStatList.nFlags & 0x80000000U)) {
+    if (!(pStatsEx->sStatList.dwFlags & (1 << STATS_UNITSTATS_FLAG))) {
       return nullptr;
     }
 
-    return pStatsEx->pStateFlags;
+    return pStatsEx->pdwState;
 }
 
 // 1.14d mac: 00196f3e
@@ -986,12 +986,12 @@ int * __stdcall GetUnitGfxFlags(UNIT * pUnit) {
     if (!pStatsEx) {
       return nullptr;
     }
-    if (!(pStatsEx->sStatList.nFlags & 0x80000000U)) {
+    if (!(pStatsEx->sStatList.dwFlags & (1 << STATS_UNITSTATS_FLAG))) {
       return nullptr;
     }
 
     int nStatesSize = ITEMS::Items::sgptDataTable->nStates + 0x1f;
-    return pStatsEx->pStateFlags + nStatesSize / 32;
+    return pStatsEx->pdwState + nStatesSize / 32;
 }
 
 int32_t __stdcall CopyStatsToBuffer2(UNIT * pUnit, D2StatStrc * pStatBuf, int32_t nMaxCount) {
@@ -1003,7 +1003,7 @@ int32_t __stdcall CopyStatsToBuffer2(UNIT * pUnit, D2StatStrc * pStatBuf, int32_
     if (!pStatsEx) {
       return 0;
     }
-    if (!(pStatsEx->sStatList.nFlags & 0x80000000U)) {
+    if (!(pStatsEx->sStatList.dwFlags & (1 << STATS_UNITSTATS_FLAG))) {
       return 0;
     }
 
@@ -1213,7 +1213,7 @@ void __stdcall SetStatListTimeout(D2StatListExStrc * pStatList, int32_t nTimeout
       return;
     }
     if (nTimeout > 0) {
-      pStatList->sStatList.nFlags |= 2;
+      pStatList->sStatList.dwFlags |= 2;
     }
 
     pStatList->sStatList.nTimeout = nTimeout;
@@ -1245,7 +1245,7 @@ static int __stdcall sCopyStatPairsByStatIndex(D2StatStrc * pOutStatPairs, uint3
       return 0;
     }
 
-    D2StatInfoStrc* pStatsInfoArr = pStatList->sStatList.nFlags & 0x80000000U ? &pStatList->sFullStats : &pStatList->sStatList.sBaseStats;
+    D2StatInfoStrc* pStatsInfoArr = pStatList->sStatList.dwFlags & (1 << STATS_UNITSTATS_FLAG) ? &pStatList->sFullStats : &pStatList->sStatList.sBaseStats;
     int32_t nStatIdx = sBinarySearchStatInfoArray(nStatId << 0x10, pStatsInfoArr);
     if (nStatIdx < 0) {
       return 0;
@@ -1285,7 +1285,7 @@ int32_t __stdcall GetItemStatBonusValues(UNIT * pItem, uint32_t nStatIndex, D2St
     if (!pStatsEx) {
       return 0;
     }
-    if (!(pStatsEx->sStatList.nFlags & 0x80000000U)) {
+    if (!(pStatsEx->sStatList.dwFlags & (1 << STATS_UNITSTATS_FLAG))) {
       return 0;
     }
 
@@ -1335,7 +1335,7 @@ int32_t __fastcall CalcCombinedStatValue(D2StatListExStrc * pStatList, int32_t n
         case 2:
           if (pStatList->sStatList.eOwnerType == UNIT_PLAYER || pStatList->sStatList.eOwnerType == UNIT_MONSTER) {
             const uint16_t wBaseStat = pOpRelation->nOpBaseStat;
-            if (wBaseStat != 0xffff) {
+            if (wBaseStat != INVALID_STATMOD) {
               D2ItemStatCostTxt* pBaseStatCostLine = DATATBLS::ItemStats::ItemStatCostGetLine((eD2UnitStat)wBaseStat);
               if (pBaseStatCostLine) {
                 const int32_t nBaseValue = sGetStatValueByKey(pStatList, (uint32_t)wBaseStat << 0x10, nullptr) >> D2_SHIFT_COUNT(pBaseStatCostLine->valshift);
@@ -1354,7 +1354,7 @@ int32_t __fastcall CalcCombinedStatValue(D2StatListExStrc * pStatList, int32_t n
         case 3:
           if (pStatList->sStatList.eOwnerType == UNIT_PLAYER || pStatList->sStatList.eOwnerType == UNIT_MONSTER) {
             const uint16_t wBaseStat = pOpRelation->nOpBaseStat;
-            if (wBaseStat != 0xffff) {
+            if (wBaseStat != INVALID_STATMOD) {
               D2ItemStatCostTxt* pBaseStatCostLine = DATATBLS::ItemStats::ItemStatCostGetLine((eD2UnitStat)wBaseStat);
               if (pBaseStatCostLine) {
                 const int32_t nBaseValue = sGetStatValueByKey(pStatList, (uint32_t)wBaseStat << 0x10, nullptr) >> D2_SHIFT_COUNT(pBaseStatCostLine->valshift);
@@ -1373,7 +1373,7 @@ int32_t __fastcall CalcCombinedStatValue(D2StatListExStrc * pStatList, int32_t n
         case 4:
           if (pStatList->sStatList.pUnitAttached && (UnitGetType(pStatList->sStatList.pUnitAttached) == UNIT_PLAYER || UnitGetType(pStatList->sStatList.pUnitAttached) == UNIT_MONSTER)) {
             const uint16_t wBaseStat = pOpRelation->nOpBaseStat;
-            if (wBaseStat != 0xffff) {
+            if (wBaseStat != INVALID_STATMOD) {
               D2ItemStatCostTxt* pBaseStatCostLine = DATATBLS::ItemStats::ItemStatCostGetLine((eD2UnitStat)wBaseStat);
               if (pBaseStatCostLine) {
                 UNIT* const pUnit = pStatList->sStatList.pUnitAttached;
@@ -1393,7 +1393,7 @@ int32_t __fastcall CalcCombinedStatValue(D2StatListExStrc * pStatList, int32_t n
         case 5:
           if (pStatList->sStatList.pUnitAttached && (UnitGetType(pStatList->sStatList.pUnitAttached) == UNIT_PLAYER || UnitGetType(pStatList->sStatList.pUnitAttached) == UNIT_MONSTER)) {
             const uint16_t wBaseStat = pOpRelation->nOpBaseStat;
-            if (wBaseStat != 0xffff) {
+            if (wBaseStat != INVALID_STATMOD) {
               D2ItemStatCostTxt* pBaseStatCostLine = DATATBLS::ItemStats::ItemStatCostGetLine((eD2UnitStat)wBaseStat);
               if (pBaseStatCostLine) {
                 UNIT* const pUnit = pStatList->sStatList.pUnitAttached;
@@ -1535,7 +1535,7 @@ int32_t __fastcall ApplyComplexStatFormula(D2StatListExStrc * pStatList, int32_t
         case STATOP_BY_STAT_PERCENT:
           if (pStatList->sStatList.eOwnerType == UNIT_PLAYER || pStatList->sStatList.eOwnerType == UNIT_MONSTER) {
             uint16_t wOpBase = pOpRelation->nOpBaseStat;
-            if (wOpBase != 0xffff && sGetStatValueByKey(pStatList, wOpBase << 0x10, nullptr) > 0) {
+            if (wOpBase != INVALID_STATMOD && sGetStatValueByKey(pStatList, wOpBase << 0x10, nullptr) > 0) {
               bUpdate = FALSE;
             }
           }
@@ -1545,7 +1545,7 @@ int32_t __fastcall ApplyComplexStatFormula(D2StatListExStrc * pStatList, int32_t
         case STATOP_BY_ATTACHED_STAT_PERCENT:
           if (pStatList->sStatList.pUnitAttached && (UnitGetType(pStatList->sStatList.pUnitAttached) == UNIT_PLAYER || UnitGetType(pStatList->sStatList.pUnitAttached) == UNIT_MONSTER)) {
             uint16_t wOpBase = pOpRelation->nOpBaseStat;
-            if (wOpBase != 0xffff && StatsGetCurrentStat(pStatList->sStatList.pUnitAttached, wOpBase, 0) > 0) {
+            if (wOpBase != INVALID_STATMOD && StatsGetCurrentStat(pStatList->sStatList.pUnitAttached, wOpBase, 0) > 0) {
               bUpdate = FALSE;
             }
           }
@@ -1608,14 +1608,14 @@ void __fastcall PropagateStatChange(D2StatListExStrc * pStatsEx, int32_t nShifte
       return;
     }
 
-    uint32_t dwFlags = pStatsEx->sStatList.nFlags;
+    uint32_t dwFlags = pStatsEx->sStatList.dwFlags;
     if (dwFlags & 0x2000) {
       return;
     }
 
     uint32_t dwNoParentWalk = pItemStatCostLine->aItemStatFlags[0] & Fog::BitBuffer::gadwBitMasks[2];
     D2StatListExStrc* pList = pStatsEx;
-    if (!(dwFlags & 0x80000000)) {
+    if (!(dwFlags & (1 << STATS_UNITSTATS_FLAG))) {
       pList = pStatsEx->sStatList.pParent;
     }
 
@@ -1628,7 +1628,7 @@ void __fastcall PropagateStatChange(D2StatListExStrc * pStatsEx, int32_t nShifte
 
       D2StatListExStrc* pPrev = pList;
       pList = pList->sStatList.pParent;
-      dwFlags = pPrev->sStatList.nFlags;
+      dwFlags = pPrev->sStatList.dwFlags;
       if (dwFlags & 0x2000) {
         return;
       }
@@ -1648,7 +1648,7 @@ void __stdcall DetachAndRecalc(D2StatListExStrc * pStatListEx) {
 
     D2StatListExStrc* pParent = pStatListEx->sStatList.pParent;
     if (pParent) {
-      if (pParent->sStatList.nFlags & 0x80000000U) {
+      if (pParent->sStatList.dwFlags & (1 << STATS_UNITSTATS_FLAG)) {
         if (pParent->pActiveHead == pStatListEx) {
           pParent->pActiveHead = pStatListEx->sStatList.pPrevLink;
         }
@@ -1670,16 +1670,16 @@ void __stdcall DetachAndRecalc(D2StatListExStrc * pStatListEx) {
     pStatListEx->sStatList.pNextLink = nullptr;
     UNIT* pUnitAttached = pStatListEx->sStatList.pUnitAttached;
     pStatListEx->sStatList.pUnitAttached = nullptr;
-    if (pStatListEx->sStatList.nFlags & 0x2000) {
+    if (pStatListEx->sStatList.dwFlags & 0x2000) {
       return;
     }
 
     UNIT* pOwner = nullptr;
-    if (pStatListEx->sStatList.nFlags & 0x80000000U) {
+    if (pStatListEx->sStatList.dwFlags & (1 << STATS_UNITSTATS_FLAG)) {
       pOwner = pStatListEx->pOwner;
     }
 
-    if (pStatListEx->sStatList.nFlags & 0x80000000U && pStatListEx->sStatList.nFlags & 0x20000000) {
+    if (pStatListEx->sStatList.dwFlags & (1 << STATS_UNITSTATS_FLAG) && pStatListEx->sStatList.dwFlags & 0x20000000) {
       int32_t nOp45Count = 0;
       D2StatStrc* pStat = pStatListEx->sFullStats.pStatInfo;
       D2StatStrc* pStatEnd = &pStat[pStatListEx->sFullStats.wStatCount];
@@ -1700,8 +1700,8 @@ void __stdcall DetachAndRecalc(D2StatListExStrc * pStatListEx) {
     }
 
     if (pParent) {
-      int32_t bNoDamageStats = pStatListEx->sStatList.nFlags & 0x40000000;
-      D2StatInfoStrc* pStatsArray = pStatListEx->sStatList.nFlags & 0x80000000U ? &pStatListEx->sFullStats : &pStatListEx->sStatList.sBaseStats;
+      int32_t bNoDamageStats = pStatListEx->sStatList.dwFlags & 0x40000000;
+      D2StatInfoStrc* pStatsArray = pStatListEx->sStatList.dwFlags & (1 << STATS_UNITSTATS_FLAG) ? &pStatListEx->sFullStats : &pStatListEx->sStatList.sBaseStats;
       D2StatStrc* pStat = pStatsArray->pStatInfo;
       D2StatStrc* pStatEnd = &pStat[pStatsArray->wStatCount];
       if (bNoDamageStats) {
@@ -1733,14 +1733,14 @@ void __fastcall FreeAnyStatList(D2StatListExStrc * pPlayerStatsEx) {
     if (pStatInfoToFree) {
       D2_FREE_POOL_AT(pPlayerStatsEx->sStatList.pMemory, pStatInfoToFree, ".\\Stats\\StatsEx.cpp", 0x4d8);
     }
-    if (pPlayerStatsEx->sStatList.nFlags & 0x80000000U) {
+    if (pPlayerStatsEx->sStatList.dwFlags & (1 << STATS_UNITSTATS_FLAG)) {
       int* pChangedStatIdsToFree;
       pChildNext = pPlayerStatsEx->pActiveHead;
       while (pChildStatsEx = pChildNext) {
         pChildNext = pChildStatsEx->sStatList.pPrevLink;
         pChildStatsEx->sStatList.pParent = 0;
         pChildStatsEx->sStatList.pUnitAttached = 0;
-        if (!(pChildStatsEx->sStatList.nFlags & 0x80000000U)) {
+        if (!(pChildStatsEx->sStatList.dwFlags & (1 << STATS_UNITSTATS_FLAG))) {
           if (pPlayerStatsEx->pActiveHead == pChildStatsEx) {
             pPlayerStatsEx->pActiveHead = pChildNext;
           }
@@ -1760,7 +1760,7 @@ void __fastcall FreeAnyStatList(D2StatListExStrc * pPlayerStatsEx) {
         D2_FREE_POOL_AT(pPlayerStatsEx->sStatList.pMemory, pChangedStatIdsToFree, ".\\Stats\\StatsEx.cpp", 0x4f7);
       }
 
-      D2_FREE_POOL_AT(pPlayerStatsEx->sStatList.pMemory, pPlayerStatsEx->pStateFlags, ".\\Stats\\StatsEx.cpp", 0x4fa);
+      D2_FREE_POOL_AT(pPlayerStatsEx->sStatList.pMemory, pPlayerStatsEx->pdwState, ".\\Stats\\StatsEx.cpp", 0x4fa);
     }
 
     D2_FREE_POOL_AT(pPlayerStatsEx->sStatList.pMemory, pPlayerStatsEx, ".\\Stats\\StatsEx.cpp", 0x502);
@@ -1768,7 +1768,7 @@ void __fastcall FreeAnyStatList(D2StatListExStrc * pPlayerStatsEx) {
 
 // 1.14d mac: 0019561c
 void __stdcall FreeStatList(D2StatListStrc * pStatList) {
-    if (!(pStatList && !(pStatList->nFlags & 0x80000000U))) {
+    if (!(pStatList && !(pStatList->dwFlags & (1 << STATS_UNITSTATS_FLAG)))) {
       return;
     }
 
@@ -1776,7 +1776,7 @@ void __stdcall FreeStatList(D2StatListStrc * pStatList) {
 }
 
 void __fastcall FreeStatListEx(D2StatListExStrc * pStatListEx) {
-    if (!(pStatListEx && pStatListEx->sStatList.nFlags & 0x80000000U)) {
+    if (!(pStatListEx && pStatListEx->sStatList.dwFlags & (1 << STATS_UNITSTATS_FLAG))) {
       return;
     }
 
@@ -1789,7 +1789,7 @@ void __stdcall FreeStatListMemory(UNIT * pUnit) {
     if (!pPlayerStatsEx) {
       return;
     }
-    if (pPlayerStatsEx->sStatList.nFlags & 0x80000000U) {
+    if (pPlayerStatsEx->sStatList.dwFlags & (1 << STATS_UNITSTATS_FLAG)) {
       FreeAnyStatList(pPlayerStatsEx);
     }
 
@@ -1800,7 +1800,7 @@ void __stdcall FreeStatListMemory(UNIT * pUnit) {
 D2StatListExStrc * __stdcall AllocStatListEx(UNIT * pUnit, uint32_t dwFlags, fpStatListExChangeCb pfnStatChangeCb, ::SGAMEDATA * pGame) {
     D2StatListExStrc* pStatsExAlloc = pUnit->pStatsEx;
     if (pStatsExAlloc) {
-      if (pStatsExAlloc->sStatList.nFlags & 0x80000000U) {
+      if (pStatsExAlloc->sStatList.dwFlags & (1 << STATS_UNITSTATS_FLAG)) {
         FreeAnyStatList(pStatsExAlloc);
       }
 
@@ -1812,14 +1812,14 @@ D2StatListExStrc * __stdcall AllocStatListEx(UNIT * pUnit, uint32_t dwFlags, fpS
     pStatsEx->sStatList.pMemory = pUnit->pMemory;
     pStatsEx->sStatList.eOwnerType = !pUnit ? NUM_UNITTYPE : UnitGetType(pUnit);
     pStatsEx->sStatList.nOwnerGUID = !pUnit ? -1 : UnitGetId(pUnit);
-    pStatsEx->sStatList.nFlags = dwFlags & 1 | 0x80000000;
+    pStatsEx->sStatList.dwFlags = dwFlags & 1 | (1 << STATS_UNITSTATS_FLAG);
     pStatsEx->fpCallback = pfnStatChangeCb;
     pStatsEx->pGame = pGame;
     pStatsEx->pOwner = pUnit;
     int nStatesSizePadded = ITEMS::Items::sgptDataTable->nStates + 0x1f;
     size_t nStateFlagsAllocSize = nStatesSizePadded / 32 * 8;
     int* pStateFlags = (int*)D2_ALLOC_POOL_AT(pUnit->pMemory, nStateFlagsAllocSize, ".\\Stats\\StatsEx.cpp", 0x593);
-    pStatsEx->pStateFlags = pStateFlags;
+    pStatsEx->pdwState = pStateFlags;
     pStatsExAlloc = (D2StatListExStrc*)memset(pStateFlags, 0, nStateFlagsAllocSize);
     pUnit->pStatsEx = pStatsEx;
     return pStatsExAlloc;
@@ -1829,7 +1829,7 @@ D2StatListExStrc * __stdcall AllocStatListEx(UNIT * pUnit, uint32_t dwFlags, fpS
 // 1.14d mac: 00195990
 void __stdcall AttachStatListToUnit(UNIT * pOp45Owner, D2StatListExStrc * pStatsEx, int32_t bActive) {
     D2StatListExStrc* pUnitStatsEx = pOp45Owner->pStatsEx;
-    if (!pUnitStatsEx || !(pUnitStatsEx->sStatList.nFlags & 0x80000000U)) {
+    if (!pUnitStatsEx || !(pUnitStatsEx->sStatList.dwFlags & (1 << STATS_UNITSTATS_FLAG))) {
       return;
     }
 
@@ -1840,11 +1840,11 @@ void __stdcall AttachStatListToUnit(UNIT * pOp45Owner, D2StatListExStrc * pStats
       }
     }
 
-    if (pStatsEx->sStatList.nFlags & 4) {
-      pUnitStatsEx->sStatList.nFlags |= 2;
+    if (pStatsEx->sStatList.dwFlags & 4) {
+      pUnitStatsEx->sStatList.dwFlags |= 2;
     }
 
-    if (pStatsEx->sStatList.nFlags & 0x2000) {
+    if (pStatsEx->sStatList.dwFlags & 0x2000) {
       pStatsEx->sStatList.pPrevLink = pUnitStatsEx->pInactiveHead;
       if (pUnitStatsEx->pInactiveHead) {
         pUnitStatsEx->pInactiveHead->sStatList.pNextLink = pStatsEx;
@@ -1866,11 +1866,11 @@ void __stdcall AttachStatListToUnit(UNIT * pOp45Owner, D2StatListExStrc * pStats
     pStatsEx->sStatList.pUnitAttached = pOp45Owner;
 
     UNIT* pOwner = nullptr;
-    if (pStatsEx->sStatList.nFlags & 0x80000000U) {
+    if (pStatsEx->sStatList.dwFlags & (1 << STATS_UNITSTATS_FLAG)) {
       pOwner = pStatsEx->pOwner;
     }
 
-    if (pStatsEx->sStatList.nFlags & 0x80000000U && pStatsEx->sStatList.nFlags & 0x20000000) {
+    if (pStatsEx->sStatList.dwFlags & (1 << STATS_UNITSTATS_FLAG) && pStatsEx->sStatList.dwFlags & 0x20000000) {
       int32_t anOp45Stats[16];
       D2StatInfoStrc* pEffectiveStats = sGetEffectiveStatsArray(pStatsEx);
       D2StatStrc* pStat = pEffectiveStats->pStatInfo;
@@ -1893,17 +1893,17 @@ void __stdcall AttachStatListToUnit(UNIT * pOp45Owner, D2StatListExStrc * pStats
       }
     }
 
-    uint32_t dwListFlags = pStatsEx->sStatList.nFlags;
-    D2StatInfoStrc* pStatsArray = dwListFlags & 0x80000000 ? &pStatsEx->sFullStats : &pStatsEx->sStatList.sBaseStats;
+    uint32_t dwListFlags = pStatsEx->sStatList.dwFlags;
+    D2StatInfoStrc* pStatsArray = dwListFlags & (1 << STATS_UNITSTATS_FLAG) ? &pStatsEx->sFullStats : &pStatsEx->sStatList.sBaseStats;
     D2StatStrc* pStat = pStatsArray->pStatInfo;
     D2StatStrc* pStatEnd = &pStat[pStatsArray->wStatCount];
     if (bActive) {
-      pStatsEx->sStatList.nFlags = dwListFlags & ~0x40000000;
+      pStatsEx->sStatList.dwFlags = dwListFlags & ~0x40000000;
       for (; pStat < pStatEnd; pStat++) {
         PropagateStatChange(pUnitStatsEx, pStat->uKey.nPackedStatId, pStat->nStatValue, pOwner);
       }
     } else {
-      pStatsEx->sStatList.nFlags = dwListFlags | 0x40000000;
+      pStatsEx->sStatList.dwFlags = dwListFlags | 0x40000000;
       for (; pStat < pStatEnd; pStat++) {
         int32_t nPackedStatId = pStat->uKey.nPackedStatId;
         D2ItemStatCostTxt* pItemStatCostTxt = ITEMS::Items::TXT_ItemStatCost_GetLineInline(nPackedStatId >> 16 & 0xffff);
@@ -1939,7 +1939,7 @@ void __stdcall AddStatValue(D2StatListExStrc * pStatsEx, eD2UnitStat eUnitStat, 
     }
 
     PropagateStatChange(pStatsEx, nShiftedStat, nValue, nullptr);
-    if (!(pStatsEx->sStatList.nFlags & 0x80000000U && pStatsEx->sStatList.eOwnerType == UNIT_PLAYER)) {
+    if (!(pStatsEx->sStatList.dwFlags & (1 << STATS_UNITSTATS_FLAG) && pStatsEx->sStatList.eOwnerType == UNIT_PLAYER)) {
       return;
     }
 
@@ -1980,7 +1980,7 @@ BOOL __stdcall SetStatValue(D2StatListExStrc * pStatEx, eD2UnitStat eUnitStat, i
     }
 
     PropagateStatChange(pStatEx, nShiftedStat, nValueDelta, nullptr);
-    if (pStatEx->sStatList.nFlags & 0x80000000U && pStatEx->sStatList.eOwnerType == UNIT_PLAYER) {
+    if (pStatEx->sStatList.dwFlags & (1 << STATS_UNITSTATS_FLAG) && pStatEx->sStatList.eOwnerType == UNIT_PLAYER) {
       sTrackChangedStat(nShiftedStat, pStatEx);
     }
 
@@ -2028,7 +2028,7 @@ BOOL __stdcall SetStatValueInBaseArray(D2StatListExStrc * pStatList, eD2UnitStat
     }
 
     PropagateStatChange(pStatList, nShiftedStat, nValueDelta, pUnit);
-    if (pStatList->sStatList.nFlags & 0x80000000U && pStatList->sStatList.eOwnerType == UNIT_PLAYER) {
+    if (pStatList->sStatList.dwFlags & (1 << STATS_UNITSTATS_FLAG) && pStatList->sStatList.eOwnerType == UNIT_PLAYER) {
       sTrackChangedStat(nShiftedStat, pStatList);
     }
 
@@ -2076,19 +2076,19 @@ void __stdcall MarkUnitStatsChanged(UNIT * pUnit) {
     eD2States eState;
     D2StatListExStrc* pActiveStatList;
     D2StatListExStrc* pStatsExRoot = pUnit->pStatsEx;
-    if (!(pStatsExRoot && pStatsExRoot->sStatList.nFlags & 2)) {
+    if (!(pStatsExRoot && pStatsExRoot->sStatList.dwFlags & 2)) {
       return;
     }
 
     D2StatListExStrc* pActiveNext = pStatsExRoot->pActiveHead;
     while (pActiveStatList = pActiveNext) {
       pActiveNext = pActiveStatList->sStatList.pPrevLink;
-      if (pActiveStatList->sStatList.nFlags & 4) {
+      if (pActiveStatList->sStatList.dwFlags & 4) {
         eState = pActiveStatList->sStatList.eState;
         if (eState != UNIT_STATE_NONE) {
           DATATBLS::ItemStats::SetState(pUnit, eState, 0);
         }
-        if (!(pActiveStatList->sStatList.nFlags & 0x80000000U)) {
+        if (!(pActiveStatList->sStatList.dwFlags & (1 << STATS_UNITSTATS_FLAG))) {
           FreeAnyStatList(pActiveStatList);
         }
 
@@ -2096,7 +2096,7 @@ void __stdcall MarkUnitStatsChanged(UNIT * pUnit) {
       }
     }
 
-    pStatsExRoot->sStatList.nFlags &= -3;
+    pStatsExRoot->sStatList.dwFlags &= -3;
 }
 
 // Iteratively removes all stats from pStatList whose value is non-zero (treating them as child-list references). For each iteration, binary-searches the base stat array for the first stat entry, removes it via sRemoveStatFromArray, propagates the negated value through PropagateStatChange, and if the owner is a player notifies the stat tracking system. Loops until no stats remain. No-op on NULL input.
@@ -2124,9 +2124,9 @@ void __stdcall RemoveAllStatsFromOverlay(UNIT * pUnit) {
       return;
     }
 
-    pStatsEx->sStatList.nFlags &= -257;
+    pStatsEx->sStatList.dwFlags &= -257;
     pStatsEx = pUnit->pStatsEx;
-    if (!(pStatsEx && pStatsEx->sStatList.nFlags & 0x80000000U)) {
+    if (!(pStatsEx && pStatsEx->sStatList.dwFlags & (1 << STATS_UNITSTATS_FLAG))) {
       return;
     }
 
@@ -2148,17 +2148,17 @@ void __stdcall RemoveStatListAfterTimeout(UNIT * pUnit, int32_t nFrameNumber) {
     }
 
     D2StatListExStrc* pStatsExRoot = pUnit->pStatsEx;
-    if (!(pStatsExRoot && pStatsExRoot->sStatList.nFlags & 0x80000000U)) {
+    if (!(pStatsExRoot && pStatsExRoot->sStatList.dwFlags & (1 << STATS_UNITSTATS_FLAG))) {
       return;
     }
 
     D2StatListExStrc* pStatList = pStatsExRoot->pActiveHead;
     if (nFrameNumber) {
       for (; pStatList; pStatList = pNextStatList) {
-        nFlags = pStatList->sStatList.nFlags;
+        nFlags = pStatList->sStatList.dwFlags;
         pNextStatList = pStatList->sStatList.pPrevLink;
         if (nFlags & 2 && pStatList->sStatList.nTimeout <= nFrameNumber) {
-          if (!(nFlags & 0x80000000U)) {
+          if (!(nFlags & (1 << STATS_UNITSTATS_FLAG))) {
             FreeAnyStatList(pStatList);
           }
           pNextStatList = pStatsExRoot->pActiveHead;
@@ -2166,12 +2166,12 @@ void __stdcall RemoveStatListAfterTimeout(UNIT * pUnit, int32_t nFrameNumber) {
       }
     } else {
       for (; pStatList; pStatList = pNextStatList) {
-        nFlags = pStatList->sStatList.nFlags;
+        nFlags = pStatList->sStatList.dwFlags;
         pNextStatList = pStatList->sStatList.pPrevLink;
         if (nFlags & 2) {
           --pStatList->sStatList.nTimeout;
           if (pStatList->sStatList.nTimeout <= 0) {
-            if (!(nFlags & 0x80000000U)) {
+            if (!(nFlags & (1 << STATS_UNITSTATS_FLAG))) {
               FreeAnyStatList(pStatList);
             }
             pNextStatList = pStatsExRoot->pActiveHead;
@@ -2204,17 +2204,17 @@ void __stdcall RecalcAfterRemove(UNIT * pUnit) {
     }
 
     D2StatListExStrc* pStatsExRoot = pUnit->pStatsEx;
-    if (!(pStatsExRoot && pStatsExRoot->sStatList.nFlags & 0x80000000U)) {
+    if (!(pStatsExRoot && pStatsExRoot->sStatList.dwFlags & (1 << STATS_UNITSTATS_FLAG))) {
       return;
     }
 
     D2StatListExStrc* pActiveNext = pStatsExRoot->pActiveHead;
     while (pPlayerStatsEx = pActiveNext) {
       pActiveNext = pPlayerStatsEx->sStatList.pPrevLink;
-      if (pPlayerStatsEx->sStatList.eOwnerType != UNIT_ITEM && !(pPlayerStatsEx->sStatList.nFlags & 0x181U)) {
+      if (pPlayerStatsEx->sStatList.eOwnerType != UNIT_ITEM && !(pPlayerStatsEx->sStatList.dwFlags & 0x181U)) {
         _bIsStateActive = DATATBLS::ItemStats::StatesDoesStateStayOnDeath(pUnit, pPlayerStatsEx->sStatList.eState);
         if (!_bIsStateActive) {
-          if (!(pPlayerStatsEx->sStatList.nFlags & 0x80000000U)) {
+          if (!(pPlayerStatsEx->sStatList.dwFlags & (1 << STATS_UNITSTATS_FLAG))) {
             FreeAnyStatList(pPlayerStatsEx);
           }
 
@@ -2270,7 +2270,7 @@ void __stdcall ItemUpdateStatsAfterSocketing(UNIT * pUnit, UNIT * pUnit2) {
     }
 
     D2StatListExStrc* pItemStatsEx = pUnit2->pStatsEx;
-    if (!pItemStatsEx || !(pItemStatsEx->sStatList.nFlags & 0x80000000U)) {
+    if (!pItemStatsEx || !(pItemStatsEx->sStatList.dwFlags & (1 << STATS_UNITSTATS_FLAG))) {
       return;
     }
 
@@ -2324,7 +2324,7 @@ int32_t __stdcall UnitsCalcCombinedStatValue(UNIT * pUnit, eD2UnitStat eUnitStat
     if (!pStatsEx) {
       return 0;
     }
-    if (!(pStatsEx->sStatList.nFlags & 0x80000000U)) {
+    if (!(pStatsEx->sStatList.dwFlags & (1 << STATS_UNITSTATS_FLAG))) {
       return 0;
     }
 
@@ -2355,10 +2355,10 @@ BOOL __stdcall ActivateItemStats(UNIT * pUnit, UNIT * pItem) {
     } else {
       D2StatStrc* pStatEnd;
       pStatsEx = pUnit->pStatsEx;
-      if (pStatsEx && pStatsEx->sStatList.nFlags & 0x80000000U) {
-        nFlags = pItemStatsEx->sStatList.nFlags;
+      if (pStatsEx && pStatsEx->sStatList.dwFlags & (1 << STATS_UNITSTATS_FLAG)) {
+        nFlags = pItemStatsEx->sStatList.dwFlags;
         if (nFlags & 0x40000000) {
-          pItemStatsEx->sStatList.nFlags = nFlags & 0xbfffffff;
+          pItemStatsEx->sStatList.dwFlags = nFlags & 0xbfffffff;
           pEffectiveStats = sGetEffectiveStatsArray(pItemStatsEx);
           pStatEntry = pEffectiveStats->pStatInfo;
           pStatEnd = pStatEntry + pEffectiveStats->wStatCount;
@@ -2398,12 +2398,12 @@ void __stdcall SetItemStatActive(UNIT * pUnit, UNIT * pItem, int32_t bActive) {
     }
     if (pStatsEx->sStatList.pUnitAttached == pUnit) {
       if (bActive) {
-        if (pStatsEx->sStatList.nFlags & 0x40000000U) {
+        if (pStatsEx->sStatList.dwFlags & 0x40000000U) {
           ActivateItemStats(pUnit, pItem);
           return;
         }
       } else {
-        if (!(pStatsEx->sStatList.nFlags & 0x40000000U)) {
+        if (!(pStatsEx->sStatList.dwFlags & 0x40000000U)) {
           DeactivateItemStats(pUnit, pItem);
           return;
         }
@@ -2421,22 +2421,22 @@ BOOL __stdcall ToggleStateDisabled(UNIT * pUnit, eD2States eState, int32_t bDisa
     }
 
     D2StatListExStrc* pStateStatList = pUnit->pStatsEx;
-    if (pStateStatList && pStateStatList->sStatList.nFlags & 0x80000000U) {
+    if (pStateStatList && pStateStatList->sStatList.dwFlags & (1 << STATS_UNITSTATS_FLAG)) {
       pStateStatList = GetStatListByState(pStateStatList, eState);
       if (!pStateStatList) {
         return 0;
       }
       if (bDisabled) {
-        if (!(pStateStatList->sStatList.nFlags & 0x2000U)) {
+        if (!(pStateStatList->sStatList.dwFlags & 0x2000U)) {
           DetachAndRecalc(pStateStatList);
-          pStateStatList->sStatList.nFlags |= 0x2000;
+          pStateStatList->sStatList.dwFlags |= 0x2000;
           AttachStatListToUnit(pUnit, pStateStatList, 1);
           return 1;
         }
       } else {
-        if (pStateStatList->sStatList.nFlags & 0x2000U) {
+        if (pStateStatList->sStatList.dwFlags & 0x2000U) {
           DetachAndRecalc(pStateStatList);
-          pStateStatList->sStatList.nFlags &= -8193;
+          pStateStatList->sStatList.dwFlags &= -8193;
           AttachStatListToUnit(pUnit, pStateStatList, 1);
           return 1;
         }
@@ -2469,10 +2469,10 @@ BOOL __stdcall DeactivateItemStats(UNIT * pUnit, UNIT * pItem) {
     } else {
       D2StatStrc* pStatEnd;
       pStatsEx = pUnit->pStatsEx;
-      if (pStatsEx && pStatsEx->sStatList.nFlags & 0x80000000U) {
-        nFlags = pItemStatsEx->sStatList.nFlags;
+      if (pStatsEx && pStatsEx->sStatList.dwFlags & (1 << STATS_UNITSTATS_FLAG)) {
+        nFlags = pItemStatsEx->sStatList.dwFlags;
         if (!(nFlags & 0x40000000)) {
-          pItemStatsEx->sStatList.nFlags = nFlags | 0x40000000;
+          pItemStatsEx->sStatList.dwFlags = nFlags | 0x40000000;
           pEffectiveStats = sGetEffectiveStatsArray(pItemStatsEx);
           pStatEntry = pEffectiveStats->pStatInfo;
           pStatEnd = pStatEntry + pEffectiveStats->wStatCount;

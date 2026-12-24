@@ -56,7 +56,7 @@ bool Broken(UNIT * pItem) {
 
 // The stat list's "no bonus" bit (0x40000000): set while an item's stats do not count for its owner.
 bool StatsInactive(UNIT * pItem) {
-    return pItem->pStatsEx && (pItem->pStatsEx->sStatList.nFlags & 0x40000000u) != 0;
+    return pItem->pStatsEx && (pItem->pStatsEx->sStatList.dwFlags & 0x40000000u) != 0;
 }
 
 // Moves the player out of town into the units world's Blood Moor room (RelocateUnit, as the

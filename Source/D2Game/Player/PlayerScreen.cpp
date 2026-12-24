@@ -460,7 +460,7 @@ void __fastcall SendAllPlayersPartyInfo(::SGAMEDATA * pGame, ::UNIT * pUnit) {
 // 1.14d mac: 001f5f36
 eD2ServerIncomingStatus __fastcall PartyScreenDispatchAction(::SGAMEDATA * pGame, ::UNIT * pUnit, int nActionIndex, uint32_t dwTargetUnitId, uint32_t bOn) {
     // Static local variables (originally global data)
-    static pfnPartyScreenAction gaPartyScreenActionTable[10] = {
+    static pfnPartyScreenAction sgcptPartyCommands[10] = {
     nullptr,
     &D2Game::PLAYER::PlayerScreen::PartyScreenSetCorpseLootPermission,
     &D2Game::PLAYER::PlayerScreen::PartyScreenUpdateMuteRelation,
@@ -471,19 +471,19 @@ eD2ServerIncomingStatus __fastcall PartyScreenDispatchAction(::SGAMEDATA * pGame
     &D2Game::PLAYER::PlayerScreen::PartyScreenCancelPartyInvite,
     &D2Game::PLAYER::PlayerScreen::PartyScreenAcceptPartyInvite,
     &D2Game::PLAYER::PlayerScreen::PartyScreenLeaveParty
-}; D2_STATIC_GUARD(gaPartyScreenActionTable, "D2Game::PLAYER::PlayerScreen::PartyScreenDispatchAction::gaPartyScreenActionTable");
+}; D2_STATIC_GUARD(sgcptPartyCommands, "D2Game::PLAYER::PlayerScreen::PartyScreenDispatchAction::sgcptPartyCommands");
 
     int nError = 0;
     ::UNIT* pActingUnit = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, dwTargetUnitId);
     if (!pActingUnit) {
       return SERVERSTATUS_OK;
     }
-    if (gaPartyScreenActionTable[nActionIndex]) {
-      if (IsBadCodePtr((FARPROC)gaPartyScreenActionTable[nActionIndex])) {
+    if (sgcptPartyCommands[nActionIndex]) {
+      if (IsBadCodePtr((FARPROC)sgcptPartyCommands[nActionIndex])) {
         return SERVERSTATUS_BAD_PARAMS;
       }
 
-      (*gaPartyScreenActionTable[nActionIndex])(pGame, pUnit, pActingUnit, bOn, &nError);
+      (*sgcptPartyCommands[nActionIndex])(pGame, pUnit, pActingUnit, bOn, &nError);
       if (nError) {
         return SERVERSTATUS_BAD_PARAMS;
       }

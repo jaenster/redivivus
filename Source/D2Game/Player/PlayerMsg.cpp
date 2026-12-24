@@ -4861,7 +4861,7 @@ eD2ServerIncomingStatus __fastcall ReceiveWardenResponseReturnOk(::SGAMEDATA * p
 // Validates fpHandler with IsBadCodePtr before call.
 eD2ServerIncomingStatus __fastcall HandleIncomingPacketAfterClientCheck(::SGAMEDATA * pGame, ::UNIT * pUnit, char * pBytes, uint32_t nSize) {
     uint8_t bCmd = *pBytes;
-    if (!bCmd || bCmd >= 0x67) {
+    if (!bCmd || bCmd >= NUM_CCMDS) {
       return SERVERSTATUS_BAD_PARAMS;
     }
     if (!sgcptIncomingMessageChart[bCmd].pfnProcess) {

@@ -650,7 +650,7 @@ static void __stdcall sDeactivateMonster(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     }
 
     const int nAlignment = D2Common::Stats::StatsEx::StatsGetAlignment(pUnit);
-    if (nAlignment == 2) {
+    if (nAlignment == ALIGNMENT_GOOD) {
       pInactiveRec->nTypeFlags |= 0x100;
     } else if (nAlignment == 0) {
       pInactiveRec->nTypeFlags |= 0x200;
@@ -1265,7 +1265,7 @@ static void __stdcall sProcessDeadOrInactiveMonster(::SGAMEDATA * pGame, ::UNIT 
       if (D2Common::DATATBLS::ItemStats::StatesHasUdeadFlagState(pUnit)) {
         bShouldSave = FALSE;
       }
-      if (D2Common::Stats::StatsEx::StatsGetAlignment(pUnit) == 2) {
+      if (D2Common::Stats::StatsEx::StatsGetAlignment(pUnit) == ALIGNMENT_GOOD) {
         bShouldSave = FALSE;
       }
     }
