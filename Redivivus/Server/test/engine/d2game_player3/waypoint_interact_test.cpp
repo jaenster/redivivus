@@ -75,9 +75,9 @@ TEST_CASE("player3: a waypoint request is checked for the hostile delay, the way
     D2WaypointStrc * pFound = PM::GetWaypointsForCurrentDifficulty(Town().pGame, tPlayer.pUnit);
     REQUIRE(pFound != nullptr);
     int16_t nColdPlainsWp = -1;
-    REQUIRE(D2Common::Waypoints::FindWaypointIdByLevelId((eD2LevelId)kColdPlains, &nColdPlainsWp));
+    REQUIRE(D2Common::Waypoints::WaypointRecordConvertLevelId((eD2LevelId)kColdPlains, &nColdPlainsWp));
     CHECK(nColdPlainsWp == 1);
-    REQUIRE_FALSE(D2Common::Waypoints::CheckWaypoint(pFound, (uint16_t)nColdPlainsWp));
+    REQUIRE_FALSE(D2Common::Waypoints::WaypointRecordTestFlag(pFound, (uint16_t)nColdPlainsWp));
     CHECK(Operate(tPlayer.pUnit, pWp));
     CHECK(Operate(tPlayer.pUnit, pWp));
     REQUIRE(Interacting(tPlayer.pUnit, pWp));

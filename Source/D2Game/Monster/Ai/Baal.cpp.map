@@ -21,8 +21,8 @@
         "StatsGetState",
         "GetCurrentLifePercentage",
         "GetLeftSkill",
-        "GetSkillLevel",
-        "GetSkillId",
+        "SkillsGetLevel",
+        "SkillsGetType",
         "GetRightSkill",
         "CollisionWithWall"
       ],
@@ -126,8 +126,8 @@
       "namespace": "D2Game::Monster::AI::Baal",
       "calledFunctions": [
         "IsUnitInRange",
-        "GetYPosFromDynamicPathUnit",
-        "GetXPosFromDynamicPathUnit",
+        "UnitGetGameY",
+        "UnitGetGameX",
         "GetCollisionDistanceFromXY",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -162,8 +162,8 @@
       "namespace": "D2Game::Monster::AI::Baal",
       "calledFunctions": [
         "sIsSkillPowerful",
-        "GetSkillId",
-        "GetSkillLevel"
+        "SkillsGetType",
+        "SkillsGetLevel"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -195,8 +195,8 @@
       "calledFunctions": [
         "sHasPowerfulSkill",
         "GetRightSkill",
-        "GetSkillId",
-        "GetSkillLevel",
+        "SkillsGetType",
+        "SkillsGetLevel",
         "GetLeftSkill",
         "sIsSkillPowerful"
       ],
@@ -543,7 +543,7 @@
         "RestartAiThink",
         "AssignMinionOwner",
         "AddMinionToList",
-        "GetMaxLifeFromUnit",
+        "StatsGetCurrentMaxHP",
         "SetUnitStat",
         "StatsGetCurrentStat",
         "StoreOwner",
@@ -599,13 +599,13 @@
         "UnitCastSkill",
         "ChangeModeAndTargetUnit",
         "AddSkill",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "GetCollisionDistance",
         "UnitGetRoom",
         "FindRandomPositionForMonster",
         "sSpawnClone",
-        "GetMaxLifeFromUnit",
+        "StatsGetCurrentMaxHP",
         "GetMaxManaFromUnit"
       ],
       "usedTypes": [
@@ -828,8 +828,8 @@
         "CheckForModeZeroDeath",
         "sSelectTargetBaal",
         "FindMonsterAiCmd",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "CreateAiCmdAndFill",
         "sEvaluateCombatAction",
         "ExecuteAction",

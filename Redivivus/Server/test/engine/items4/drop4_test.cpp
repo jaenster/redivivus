@@ -131,18 +131,18 @@ TEST_CASE("items4: RemoveRuneword takes the runeword flag, name and stats off an
     CItems::SetSocketCount(pArmor, 2);
     REQUIRE(Socket(pGame, pUnit, "r07", pArmor));
     REQUIRE(Socket(pGame, pUnit, "r05", pArmor));
-    REQUIRE(CItems::CheckItemFlag(pArmor, ITEM_FLAG_RUNEWORD, __LINE__, (char *)__FILE__));
+    REQUIRE(CItems::ITEMSDataTestFlagsDebug(pArmor, ITEM_FLAG_RUNEWORD, __LINE__, (char *)__FILE__));
     REQUIRE(D2Common::Stats::StatsEx::GetStatsByState(pArmor, UNIT_STATE_RUNEWORD) != nullptr);
     // 0x00558c50 RemoveRuneword: flag off, SetMagixPrefix(0, 0), the UNIT_STATE_RUNEWORD list removed and freed.
     Drop::RemoveRuneword(pGame, pArmor);
-    CHECK_FALSE(CItems::CheckItemFlag(pArmor, ITEM_FLAG_RUNEWORD, __LINE__, (char *)__FILE__));
+    CHECK_FALSE(CItems::ITEMSDataTestFlagsDebug(pArmor, ITEM_FLAG_RUNEWORD, __LINE__, (char *)__FILE__));
     CHECK(CItems::GetMagicPrefix(pArmor, 0) == 0);
     CHECK(D2Common::Stats::StatsEx::GetStatsByState(pArmor, UNIT_STATE_RUNEWORD) == nullptr);
     // A second call and a non-item return at once.
     Drop::RemoveRuneword(pGame, pArmor);
     Drop::RemoveRuneword(pGame, pUnit);
     Drop::RemoveRuneword(pGame, nullptr);
-    CHECK_FALSE(CItems::CheckItemFlag(pArmor, ITEM_FLAG_RUNEWORD, __LINE__, (char *)__FILE__));
+    CHECK_FALSE(CItems::ITEMSDataTestFlagsDebug(pArmor, ITEM_FLAG_RUNEWORD, __LINE__, (char *)__FILE__));
 }
 
 TEST_CASE("items4: DuplicateFromSerializedData clones a socketed item with its fillings when asked") {
@@ -199,12 +199,12 @@ TEST_CASE("items4: a tampered item takes a magic prefix and suffix into its rare
         UNIT * pItem = Drop::CreateFromTemplate(nullptr, d2game_items::ClassIdOf("lsd"), d2game_items::Town().pGame, 0,
                                                       QUALITY_TAMPERED, FALSE, FALSE, 30, 1, 0x1234 + i, 0x5678 + i);
         REQUIRE(pItem != nullptr);
-        if (CItems::GetItemQuality(pItem) == QUALITY_TAMPERED) {
+        if (CItems::ITEMSDataGetModType(pItem) == QUALITY_TAMPERED) {
             nTampered++;
             CHECK(CItems::GetRarePrefix(pItem) != 0);
             CHECK(CItems::GetRareSuffix(pItem) != 0);
         } else {
-            CHECK(CItems::GetItemQuality(pItem) == QUALITY_NORMAL);
+            CHECK(CItems::ITEMSDataGetModType(pItem) == QUALITY_NORMAL);
         }
         d2game_items::FreeItem(pItem);
     }

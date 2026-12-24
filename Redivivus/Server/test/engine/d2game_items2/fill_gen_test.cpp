@@ -68,7 +68,7 @@ TEST_CASE("d2game items2: FillItemGenerationData copies a ground item's level, c
     CHECK(nFromCustom == 0);
     CHECK(nOne == 1);
     CHECK(nFormat == (int)CItems::GetItemDataItemVersion(pCap));
-    CHECK(nFlags == (uint32_t)CItems::GetItemDataD2ItemFlag(pCap));
+    CHECK(nFlags == (uint32_t)CItems::ITEMSDataGetFlags(pCap));
     const char cName = s.szCustomName[0];
     CHECK(cName == '\0');
 

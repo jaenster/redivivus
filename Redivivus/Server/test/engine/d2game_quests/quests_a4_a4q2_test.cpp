@@ -57,8 +57,8 @@ D2ObjectInitFnArg Init(::SGAMEDATA * pGame, UNIT * pObject) {
     t.pObject = pObject;
     if (pObject) {
         t.pRoom = D2Common::Units::UnitGetRoom(pObject);
-        t.nX = D2Common::Units::GetXPosFromDynamicPathUnit(pObject);
-        t.nY = D2Common::Units::GetYPosFromDynamicPathUnit(pObject);
+        t.nX = D2Common::Units::UnitGetGameX(pObject);
+        t.nY = D2Common::Units::UnitGetGameY(pObject);
     }
     return t;
 }
@@ -699,10 +699,10 @@ TEST_CASE("quests: A4Q2 per-player completion, notify and the enter-game packets
 
     // EnableHarrogathWaypoint: the Harrogath waypoint (Levels.txt 109) turns on.
     int16_t nWp = 0;
-    REQUIRE(D2Common::Waypoints::FindWaypointIdByLevelId(LEVEL_Harrogath, &nWp));
+    REQUIRE(D2Common::Waypoints::WaypointRecordConvertLevelId(LEVEL_Harrogath, &nWp));
     D2WaypointStrc * pWp = D2Common::Units::UnitGetPlayerInfo(tPlayer.pUnit)->pWaypoint[pGame->bDifficultyLevel];
     A4Q2::EnableHarrogathWaypoint(pGame, tPlayer.pUnit);
-    CHECK(D2Common::Waypoints::CheckWaypoint(pWp, (uint16_t)nWp) != 0);
+    CHECK(D2Common::Waypoints::WaypointRecordTestFlag(pWp, (uint16_t)nWp) != 0);
 
     // PlayerJoinedGameCallback / PlayerStartedGameCallback: a stale Step0x09 without AbleGoToAct5 is
     // cleared; kept when Act V is open.

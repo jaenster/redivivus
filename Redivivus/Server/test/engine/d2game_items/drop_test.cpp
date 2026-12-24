@@ -169,7 +169,7 @@ TEST_CASE("d2game items: wear takes one durability point at the item kind's odds
         INFO(k.szCode);
         UNIT * pItem = NewItem(k.szCode);
         REQUIRE(pItem != nullptr);
-        const int nMax = D2Common::Stats::StatsEx::GetMaxDurabilityFromUnit(pItem);
+        const int nMax = D2Common::Stats::StatsEx::StatsGetCurrentMaxDurability(pItem);
         REQUIRE(nMax > 2);
         int nLost = 0;
         for (int i = 0; i < 2000; i++) {

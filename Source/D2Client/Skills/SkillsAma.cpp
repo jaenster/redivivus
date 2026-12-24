@@ -64,7 +64,7 @@ BOOL __fastcall CltStFuncCheckAmmoFindClosestTarget(::UNIT * pUnit, eD2Skills eS
     }
 
     int32_t nAuraRange = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->aurarangecalc, eSkill, nSkillLvl);
-    ::UNIT* pConfirmedTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
+    ::UNIT* pConfirmedTarget = UNIT::CUnit::UnitGetEnemy(pUnit);
     int32_t pFoundTarget = 0;
     if (!pConfirmedTarget) {
       pConfirmedTarget = Skills::FindClosestTargetWithStats(pUnit, 0, 0, nAuraRange, 3, -1, (uint32_t*)&pFoundTarget);
@@ -90,7 +90,7 @@ BOOL __fastcall CltStFuncCheckAmmoFindClosestTarget(::UNIT * pUnit, eD2Skills eS
     }
 
     if (pConfirmedTarget) {
-      D2Common::PATH::DynamicPath::SetDirectionToTarget(pUnit->pPath.pDynamicPath, D2Common::Units::GetXPosFromDynamicPathUnit(pConfirmedTarget), D2Common::Units::GetYPosFromDynamicPathUnit(pConfirmedTarget), 0);
+      D2Common::PATH::DynamicPath::SetDirectionToTarget(pUnit->pPath.pDynamicPath, D2Common::Units::UnitGetGameX(pConfirmedTarget), D2Common::Units::UnitGetGameY(pConfirmedTarget), 0);
     }
 
     return 1;
@@ -113,7 +113,7 @@ BOOL __fastcall CltStFuncFindClosestMeleeTargetSetParams(::UNIT * pUnit, eD2Skil
     }
 
     int32_t nMeleeRange = Skills::GetMeleeRangePlusFour(pUnit);
-    ::UNIT* pConfirmedTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
+    ::UNIT* pConfirmedTarget = UNIT::CUnit::UnitGetEnemy(pUnit);
     uint32_t pFoundTarget = 0;
     if (!pConfirmedTarget) {
       pConfirmedTarget = Skills::FindClosestTargetWithStats(pUnit, 0, 0, nMeleeRange, 0x20003, -1, &pFoundTarget);
@@ -173,7 +173,7 @@ BOOL __fastcall CltStFuncFindMeleeTargetSetCalcParam(::UNIT * pUnit, eD2Skills e
     }
 
     int32_t nMeleeRange = Skills::GetMeleeRangePlusFour(pUnit);
-    ::UNIT* pConfirmedTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
+    ::UNIT* pConfirmedTarget = UNIT::CUnit::UnitGetEnemy(pUnit);
     if (!pConfirmedTarget) {
       pConfirmedTarget = Skills::FindClosestTargetWithStats(pUnit, 0, 0, nMeleeRange, 0x20003, -1, nullptr);
       if (!pConfirmedTarget) {
@@ -257,8 +257,8 @@ BOOL __fastcall CltDoFuncAmaMultiShotArrows(::UNIT * pUnit, eD2Skills eSkill, in
     int32_t nArrowCount = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[0], eSkill, nSkillLvl);
     BOOL bGotCoords = Skills::GetCooordinates(pUnit, &nTargetX, &nTargetY);
     if (bGotCoords) {
-      nDirX = nTargetX - D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-      nDirY = nTargetY - D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+      nDirX = nTargetX - D2Common::Units::UnitGetGameX(pUnit);
+      nDirY = nTargetY - D2Common::Units::UnitGetGameY(pUnit);
       Skills::ScaleUpVelocityVector(&nDirX, &nDirY);
       Skills::CalcPerpendicularUnitVector(&nDirX, &nDirY);
       nTargetX -= nDirX * nArrowCount / 2;
@@ -312,7 +312,7 @@ BOOL __fastcall CltDoFuncAmaGuidedArrow(::UNIT * pUnit, eD2Skills eSkill, int32_
       return 0;
     }
 
-    ::UNIT* pTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
+    ::UNIT* pTarget = UNIT::CUnit::UnitGetEnemy(pUnit);
     memset(&sSkillArg, 0, sizeof(sSkillArg));
     sSkillArg.nUnitX = nTargetX;
     sSkillArg.nFlags = 0x20;
@@ -335,8 +335,8 @@ BOOL __fastcall CltDoFuncAmaGuidedArrow(::UNIT * pUnit, eD2Skills eSkill, int32_
         D2Common::Units::Missile::SetTargetX(pMissile, 2);
       }
 
-      uint16_t nOffsetX = nTargetX - D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-      uint16_t nOffsetY = nTargetY - D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+      uint16_t nOffsetX = nTargetX - D2Common::Units::UnitGetGameX(pUnit);
+      uint16_t nOffsetY = nTargetY - D2Common::Units::UnitGetGameY(pUnit);
       D2Common::Units::Missile::SetTargetY(pMissile, ((short)nOffsetY << 16) + (short)nOffsetX);
     }
 
@@ -352,17 +352,17 @@ BOOL __fastcall CltDoFuncAmaLinearMissileSpray(::UNIT * pUnit, eD2Skills eSkill,
       return 0;
     }
 
-    ::UNIT* pConfirmedTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
+    ::UNIT* pConfirmedTarget = UNIT::CUnit::UnitGetEnemy(pUnit);
     if (!pConfirmedTarget) {
       return 0;
     }
 
     eMissilesId eMissileId = SkillsAss::GetCltMissileByAuraLevel(pUnit, eSkill);
     if ((int)eMissileId >= 0 && (int)eMissileId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
-      int32_t nTargetX = D2Common::Units::GetXPosFromDynamicPathUnit(pConfirmedTarget);
-      int32_t nTargetY = D2Common::Units::GetYPosFromDynamicPathUnit(pConfirmedTarget);
-      int32_t nUnitX = nTargetX * 2 - D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-      int32_t nUnitY = nTargetY * 2 - D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+      int32_t nTargetX = D2Common::Units::UnitGetGameX(pConfirmedTarget);
+      int32_t nTargetY = D2Common::Units::UnitGetGameY(pConfirmedTarget);
+      int32_t nUnitX = nTargetX * 2 - D2Common::Units::UnitGetGameX(pUnit);
+      int32_t nUnitY = nTargetY * 2 - D2Common::Units::UnitGetGameY(pUnit);
       int32_t nMissileCount = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[0], eSkill, nSkillLvl);
       memset(&sSkillArg, 0, sizeof(sSkillArg));
       sSkillArg.nUnitX = nUnitX;
@@ -436,8 +436,8 @@ BOOL __fastcall CltDoFuncAmaStrafe(::UNIT * pUnit, eD2Skills eSkill, int32_t nSk
     memset(&sSkillArg, 0, sizeof(sSkillArg));
     sSkillArg.nFlags = 0x21;
     sSkillArg.pOwner = pUnit;
-    sSkillArg.nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-    sSkillArg.nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+    sSkillArg.nX = D2Common::Units::UnitGetGameX(pUnit);
+    sSkillArg.nY = D2Common::Units::UnitGetGameY(pUnit);
     sSkillArg.eSkillNo = eCurrentSkill;
     sSkillArg.nSkillLevel = nSkillLvl;
     sSkillArg.nMissileTxtNo = eMissileId;
@@ -460,7 +460,7 @@ BOOL __fastcall CltDoFuncAmaStrafe(::UNIT * pUnit, eD2Skills eSkill, int32_t nSk
       return 0;
     }
 
-    D2Common::PATH::DynamicPath::SetDirectionToTarget(pUnit->pPath.pDynamicPath, D2Common::Units::GetXPosFromDynamicPathUnit(pNextTarget), D2Common::Units::GetYPosFromDynamicPathUnit(pNextTarget), 0);
+    D2Common::PATH::DynamicPath::SetDirectionToTarget(pUnit->pPath.pDynamicPath, D2Common::Units::UnitGetGameX(pNextTarget), D2Common::Units::UnitGetGameY(pNextTarget), 0);
     D2Common::Skills::SetParam2(pSkill, UnitGetType(pNextTarget));
     D2Common::Skills::SetParam3(pSkill, GetGUIDInline(pNextTarget));
     nShotsLeft = D2Common::Skills::GetTxtSkillParam5(eCurrentSkill);
@@ -513,10 +513,10 @@ BOOL __fastcall CltDoFuncAmaFend(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkil
       return 0;
     }
 
-    D2Common::PATH::DynamicPath::SetDirectionToTarget(pUnit->pPath.pDynamicPath, D2Common::Units::GetXPosFromDynamicPathUnit(pNextTarget), D2Common::Units::GetYPosFromDynamicPathUnit(pNextTarget), 0);
+    D2Common::PATH::DynamicPath::SetDirectionToTarget(pUnit->pPath.pDynamicPath, D2Common::Units::UnitGetGameX(pNextTarget), D2Common::Units::UnitGetGameY(pNextTarget), 0);
     D2Common::Skills::SetParam2(pSkill, GetTypeInline(pNextTarget));
     D2Common::Skills::SetParam3(pSkill, GetGUIDInline(pNextTarget));
-    eD2Skills eCurrentSkill = D2Common::Skills::GetSkillId(pSkill, ".\\SKILLS\\SkillsAma.cpp", 0x250);
+    eD2Skills eCurrentSkill = D2Common::Skills::SkillsGetType(pSkill, ".\\SKILLS\\SkillsAma.cpp", 0x250);
     nShotsLeft = D2Common::Skills::GetSkilParam1(eCurrentSkill);
     Skills::ApplyDamageReduction(pUnit, nShotsLeft);
     uint32_t nHitSound = D2Common::Units::GetHitClassForPlayerOrMonster(pUnit);
@@ -541,14 +541,14 @@ BOOL __fastcall CltDoFuncAmaPiercingShot(::UNIT * pUnit, eD2Skills eSkill, int32
       return 0;
     }
 
-    ::UNIT* pConfirmedTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
+    ::UNIT* pConfirmedTarget = UNIT::CUnit::UnitGetEnemy(pUnit);
     if (!pConfirmedTarget) {
       return 0;
     }
 
     int32_t nSearchRange = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[0], eSkill, nSkillLvl);
     int nExcludeGUID = UnitGetId(pConfirmedTarget);
-    ::UNIT* pSecondaryTarget = Skills::FindClosestTargetWithStats(pUnit, D2Common::Units::GetXPosFromDynamicPathUnit(pConfirmedTarget), D2Common::Units::GetYPosFromDynamicPathUnit(pConfirmedTarget), nSearchRange, 3, nExcludeGUID, 0);
+    ::UNIT* pSecondaryTarget = Skills::FindClosestTargetWithStats(pUnit, D2Common::Units::UnitGetGameX(pConfirmedTarget), D2Common::Units::UnitGetGameY(pConfirmedTarget), nSearchRange, 3, nExcludeGUID, 0);
     if (!pSecondaryTarget) {
       return 0;
     }
@@ -561,8 +561,8 @@ BOOL __fastcall CltDoFuncAmaPiercingShot(::UNIT * pUnit, eD2Skills eSkill, int32
     sSkillArg.eSkillNo = eSkill;
     sSkillArg.nSkillLevel = nSkillLvl;
     sSkillArg.nMissileTxtNo = eCltMissileId;
-    sSkillArg.nUnitX = D2Common::Units::GetXPosFromDynamicPathUnit(pSecondaryTarget);
-    sSkillArg.nUnitY = D2Common::Units::GetYPosFromDynamicPathUnit(pSecondaryTarget);
+    sSkillArg.nUnitX = D2Common::Units::UnitGetGameX(pSecondaryTarget);
+    sSkillArg.nUnitY = D2Common::Units::UnitGetGameY(pSecondaryTarget);
     pConfirmedTarget = UNIT::Missile::CreateMissile(&sSkillArg);
     if (pConfirmedTarget) {
       D2Common::Units::Missile::SetTargetX(pConfirmedTarget, nSearchRange);

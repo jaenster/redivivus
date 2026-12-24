@@ -72,7 +72,7 @@ TEST_CASE("d2game items2: each unique of a base drops once per game, then the ro
         for (int nTry = 0; nTry < (int)tRows.size() + 2 && !bFellBack; nTry++) {
             UNIT * pItem = Make(szCode, QUALITY_UNIQUE, 99, 0x200 + nTry);
             REQUIRE(pItem != nullptr);
-            if (CItems::GetItemQuality(pItem) == QUALITY_UNIQUE) {
+            if (CItems::ITEMSDataGetModType(pItem) == QUALITY_UNIQUE) {
                 const int nRow = (int)CItems::GetItemDataFileIndex(pItem);
                 CAPTURE(nRow);
                 // A candidate row, not one this game dropped already, and now marked as dropped.
@@ -85,7 +85,7 @@ TEST_CASE("d2game items2: each unique of a base drops once per game, then the ro
                 // Every row of the base dropped: RollUniqueItem fails, ApplyQualityAndAffixes
                 // triples the durability (capped at 0xff) and falls back to rare.
                 CHECK(tSeen.size() == tRows.size());
-                CHECK(CItems::GetItemQuality(pItem) == QUALITY_RARE);
+                CHECK(CItems::ITEMSDataGetModType(pItem) == QUALITY_RARE);
                 const int32_t nWant = 3 * nBaseDur < 0xff ? 3 * nBaseDur : 0xff;
                 CHECK(D2Common::Stats::StatsEx::GetUnitStat(pItem, STATS_MAXDURABILITY, 0) >= nWant);
                 bFellBack = true;
@@ -113,7 +113,7 @@ TEST_CASE("d2game items2: a unique roll below every row's level falls back witho
         UNIT * pItem = Make(szCode, QUALITY_UNIQUE, 1, 0x300);
         REQUIRE(pItem != nullptr);
         // No candidate: the file index is set to -1 and the roll falls back.
-        CHECK(CItems::GetItemQuality(pItem) != QUALITY_UNIQUE);
+        CHECK(CItems::ITEMSDataGetModType(pItem) != QUALITY_UNIQUE);
         FreeItem(pItem);
         uint32_t nAny = 0;
         for (int i = 0; i < 128; i++) {
@@ -145,7 +145,7 @@ TEST_CASE("d2game items2: a set item takes a setitems.txt row of its base, else 
         FreeItem(pNormal);
         UNIT * pItem = Make(szCode, QUALITY_SET, 99, 0x500);
         REQUIRE(pItem != nullptr);
-        if (CItems::GetItemQuality(pItem) == QUALITY_SET) {
+        if (CItems::ITEMSDataGetModType(pItem) == QUALITY_SET) {
             const int nRow = (int)CItems::GetItemDataFileIndex(pItem);
             REQUIRE(nRow >= 0);
             REQUIRE(nRow < (int)pTables->nNumSetItems);
@@ -157,7 +157,7 @@ TEST_CASE("d2game items2: a set item takes a setitems.txt row of its base, else 
         } else {
             // No set row for the base: durability doubled (capped at 0xff), then magic.
             CHECK(nRows == 0);
-            CHECK(CItems::GetItemQuality(pItem) == QUALITY_MAGIC);
+            CHECK(CItems::ITEMSDataGetModType(pItem) == QUALITY_MAGIC);
             const int32_t nWant = 2 * nBaseDur < 0xff ? 2 * nBaseDur : 0xff;
             CHECK(D2Common::Stats::StatsEx::GetUnitStat(pItem, STATS_MAXDURABILITY, 0) >= nWant);
             nFallback++;

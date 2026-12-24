@@ -205,9 +205,9 @@ struct D2InventoryStrc * __stdcall CreatePlayerInventory(struct D2PoolManagerStr
 // Destroys a D2InventoryStrc and frees all associated memory. Removes the cursor item and every item in the linked list via RemoveItemFromInventory, frees each grid cell array, the grids array itself, the pending-update list, and the corpse-delete list, then frees the inventory struct itself. Clears the back-pointer on the owner unit. Guards on dwDebugMagicTag == 0x1020304.
 // @sourcefile .\INVENTORY\Inventory.cpp
 void __stdcall FreeInventory(struct D2InventoryStrc * pInventory);
-BOOL __stdcall CheckDoItemBelongToInventory(struct D2InventoryStrc * pInventory, struct UNIT * pUnit);
+BOOL __stdcall INVENTORYHasItemTest(struct D2InventoryStrc * pInventory, struct UNIT * pUnit);
 struct UNIT * __stdcall RemoveItem(struct D2InventoryStrc * pInventory, struct UNIT * pItem);
-BOOL __stdcall PutItemInInventory(struct D2InventoryStrc * pInventory, struct UNIT * pUnit, uint32_t dwUnused);
+BOOL __stdcall INVENTORYAddItem(struct D2InventoryStrc * pInventory, struct UNIT * pUnit, uint32_t dwUnused);
 struct UNIT * __stdcall GetFirstItem(struct D2InventoryStrc * pInventory);
 // Finds a valid grid position in pInventory for pUnit (must be UNIT_ITEM) on the inventory page eInvPage. Queries the item's width/height via GetItemsTxtWidthAndHeight, retrieves or creates the grid via ReinitializeInventoryGrid, then dispatches to sFindPlacementSlot, sFindGridPositionByOwner, sFindGridPositionByOwner2, or sFindGridPositionByOwner3 depending on item/inventory size class. Returns 0 on any validation failure.
 // @sourcefile .\INVENTORY\Inventory.cpp
@@ -235,7 +235,7 @@ struct UNIT * __stdcall GetEquipedWeapon(struct D2InventoryStrc * pInventory);
 struct UNIT * __stdcall GetPrimaryWeapon(struct D2InventoryStrc * pInventory);
 // Searches all equipped body slots (11 slots, stride 4) for an item matching nItemType. For weapon-animation-class items (anim 2, 3, or 0xC), type 6 returns the non-primary weapon and type 5 returns the primary weapon. For other items, matches via GetItemsTxtComponent against nItemType. Returns the first matching UNIT* or NULL. Used to locate worn items by visual/functional category (e.g. right-arm vs left-arm weapon).
 struct UNIT * __stdcall FindWornItemByType(struct D2InventoryStrc * pInventory, uint32_t nItemType);
-uint32_t __stdcall IsItemLocationValid(struct D2InventoryStrc * pInventory, struct UNIT * pItem);
+uint32_t __stdcall INVENTORYGetItemBodyLocation(struct D2InventoryStrc * pInventory, struct UNIT * pItem);
 int32_t __stdcall GetItemXPosition(struct D2InventoryStrc * pInventory, struct UNIT * pUnit);
 void __stdcall SetCursorItem(struct D2InventoryStrc * pInventory, struct UNIT * pItem);
 // @blizzard INVENTORYGetHandItem
@@ -277,7 +277,7 @@ void __stdcall SwapPrimaryWeaponOnRemoval(struct D2InventoryStrc * pInventory, s
 // Determines the equipped-weapon handedness for a unit. Returns -1 (no weapon), 1 (dual-wield / Barbarian dual-handed), or 2 (two-handed weapon). Reads the left-arm (slot 5) and right-arm (slot 4) body-location cells from the equipment grid, checks IsTwoHanded and BARBARIAN_CheckItemData for each combination.
 int __stdcall GetWeaponHandedness(struct UNIT * pUnit, struct D2InventoryStrc * pInventory);
 void __stdcall SetOwnerGUID(struct D2InventoryStrc * pInventory, int32_t nUnitGUID);
-int32_t __stdcall GetOwnerGUID(struct D2InventoryStrc * pInventory);
+int32_t __stdcall INVENTORYGetLinkUnitId(struct D2InventoryStrc * pInventory);
 // @sourcefile .\INVENTORY\Inventory.cpp
 // Appends a D2CorpseStrc {eUnitType, nUnitGUID, dwFlags, pNext} to pInventory->pCorpse/pCorpseLast and counts non-player corpses. The first arg carries the 0x1020304 inventory signature.
 void __stdcall AddCorpse(struct D2InventoryStrc * pInventory, int32_t nUnitGUID, uint32_t dwFlags, UNIT_TYPE eUnitType);
@@ -322,7 +322,7 @@ BOOL __stdcall CheckHasArmorEquipped(struct D2InventoryStrc * pInventory);
 BOOL __stdcall IsInToBeUpdatedList(struct D2InventoryStrc * pInventory, int32_t nUnitGuid);
 // Iterates the main inventory grid linked list to find the first item of the given eD2ItemTypes, optionally starting after pAfterItem. Returns the matching UNIT* or NULL. Only searches items with X position &lt; 11 (main grid) and validates the page signature (0x1020304) first.
 struct UNIT * __stdcall GetEquippedItemByType(struct D2InventoryStrc * pInventory, eD2ItemTypes nItemTypeToFind, struct UNIT * pAfterItem);
-// Searches the player's main inventory grid (page 0, grid index 0x4F) for an item matching nItemCode (4-char item code). Converts the code to a class id via ConvertItemCodeToClassIdAndGetItemsTxtLine, then walks the item linked list starting after pAfterItem (NULL = from the beginning). Returns the first matching UNIT* whose nClassId matches and whose X position is below column 11, or NULL if not found.
+// Searches the player's main inventory grid (page 0, grid index 0x4F) for an item matching nItemCode (4-char item code). Converts the code to a class id via DataTablesGetItemStatsByCode, then walks the item linked list starting after pAfterItem (NULL = from the beginning). Returns the first matching UNIT* whose nClassId matches and whose X position is below column 11, or NULL if not found.
 struct UNIT * __stdcall FindItemByCodeInMain(struct D2InventoryStrc * pInventory, uint32_t nItemCode, struct UNIT * pAfterItem);
 // Same logic as FindItemByCodeInMain but targets the stash grid (page index 2, grid 0x4F). Searches the stash item linked list for the first item whose class id matches nItemCode and X position is below column 11, optionally starting after pAfterItem. Returns the matching UNIT* or NULL.
 struct UNIT * __stdcall FindItemByCodeInStash(struct D2InventoryStrc * pInventory, uint32_t nItemCode, struct UNIT * pAfterItem);

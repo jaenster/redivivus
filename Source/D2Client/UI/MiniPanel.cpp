@@ -193,35 +193,35 @@ BOOL __stdcall IsLeftScreenOpen() {
     bool bIsOpen;
     _bIsOpen = 0;
     BOOL bFlagSet;
-    bFlagSet = ui::GetUIFlag(UI_MPTRADE);
+    bFlagSet = ui::UIVisible(UI_MPTRADE);
     if (!bFlagSet) {
-      bFlagSet = ui::GetUIFlag(UI_STASH);
+      bFlagSet = ui::UIVisible(UI_STASH);
       if (!bFlagSet) {
-        bFlagSet = ui::GetUIFlag(UI_CUBE);
+        bFlagSet = ui::UIVisible(UI_CUBE);
         if (!bFlagSet) {
-          bFlagSet = ui::GetUIFlag(UI_NPCSHOP);
+          bFlagSet = ui::UIVisible(UI_NPCSHOP);
           if (!bFlagSet) {
-            bFlagSet = ui::GetUIFlag(UI_GUILDVAULT);
+            bFlagSet = ui::UIVisible(UI_GUILDVAULT);
             if (!bFlagSet) {
-              bFlagSet = ui::GetUIFlag(UI_0x1D);
+              bFlagSet = ui::UIVisible(UI_0x1D);
               if (!bFlagSet) {
-                bFlagSet = ui::GetUIFlag(UI_MSGLOG);
+                bFlagSet = ui::UIVisible(UI_MSGLOG);
                 if (!bFlagSet) {
-                  bFlagSet = ui::GetUIFlag(UI_SKILLSELECT);
+                  bFlagSet = ui::UIVisible(UI_SKILLSELECT);
                   if (!bFlagSet) {
-                    bFlagSet = ui::GetUIFlag(UI_QUESTSCROLL);
+                    bFlagSet = ui::UIVisible(UI_QUESTSCROLL);
                     if (!bFlagSet) {
-                      bFlagSet = ui::GetUIFlag(UI_PARTYSCREEN);
+                      bFlagSet = ui::UIVisible(UI_PARTYSCREEN);
                       if (!bFlagSet) {
-                        bFlagSet = ui::GetUIFlag(UI_MERCINV);
+                        bFlagSet = ui::UIVisible(UI_MERCINV);
                         if (!bFlagSet) {
-                          bFlagSet = ui::GetUIFlag(UI_STATSCREEN);
+                          bFlagSet = ui::UIVisible(UI_STATSCREEN);
                           if (!bFlagSet) {
-                            bFlagSet = ui::GetUIFlag(UI_QUESTSCREEN);
+                            bFlagSet = ui::UIVisible(UI_QUESTSCREEN);
                             if (!bFlagSet) {
-                              bFlagSet = ui::GetUIFlag(UI_WAYPOINT);
+                              bFlagSet = ui::UIVisible(UI_WAYPOINT);
                               if (!bFlagSet) {
-                                bFlagSet = ui::GetUIFlag(UI_STEEGSTONE);
+                                bFlagSet = ui::UIVisible(UI_STEEGSTONE);
                                 if (!bFlagSet) {
                                   goto store_and_check_merc;
                                 }
@@ -243,7 +243,7 @@ BOOL __stdcall IsLeftScreenOpen() {
     _bIsOpen = 1;
     store_and_check_merc:
     gnMiniPanelLeftScreen = _bIsOpen;
-    bFlagSet = ui::GetUIFlag(UI_MERCINV);
+    bFlagSet = ui::UIVisible(UI_MERCINV);
     if (bFlagSet) {
       _bIsOpen = 1;
       gnMiniPanelLeftScreen = _bIsOpen;
@@ -257,39 +257,39 @@ BOOL __stdcall IsRightScreenOpen() {
     bool bIsOpen;
     _bIsOpen = 0;
     BOOL bFlagSet;
-    bFlagSet = ui::GetUIFlag(UI_MPTRADE);
+    bFlagSet = ui::UIVisible(UI_MPTRADE);
     if (!bFlagSet) {
-      bFlagSet = ui::GetUIFlag(UI_STASH);
+      bFlagSet = ui::UIVisible(UI_STASH);
       if (bFlagSet) {
         goto right_panel_open;
       }
 
-      bFlagSet = ui::GetUIFlag(UI_GUILDVAULT);
+      bFlagSet = ui::UIVisible(UI_GUILDVAULT);
       if (bFlagSet) {
         goto right_panel_open;
       }
 
-      bFlagSet = ui::GetUIFlag(UI_CUBE);
+      bFlagSet = ui::UIVisible(UI_CUBE);
       if (bFlagSet) {
         goto right_panel_open;
       }
 
-      bFlagSet = ui::GetUIFlag(UI_NPCSHOP);
+      bFlagSet = ui::UIVisible(UI_NPCSHOP);
       if (bFlagSet) {
         goto right_panel_open;
       }
 
-      bFlagSet = ui::GetUIFlag(UI_MSGLOG);
+      bFlagSet = ui::UIVisible(UI_MSGLOG);
       if (bFlagSet) {
         goto right_panel_open;
       }
 
-      bFlagSet = ui::GetUIFlag(UI_STEEGSTONE);
+      bFlagSet = ui::UIVisible(UI_STEEGSTONE);
       if (bFlagSet) {
         goto right_panel_open;
       }
 
-      bFlagSet = ui::GetUIFlag(UI_SKILLSELECT);
+      bFlagSet = ui::UIVisible(UI_SKILLSELECT);
       if (bFlagSet) {
         goto right_panel_open;
       }
@@ -299,7 +299,7 @@ BOOL __stdcall IsRightScreenOpen() {
       gnMiniPanelRightScreen = 1;
     }
 
-    bFlagSet = ui::GetUIFlag(UI_BELTROWS);
+    bFlagSet = ui::UIVisible(UI_BELTROWS);
     if (!bFlagSet) {
       uint32_t bBeltHover;
       bBeltHover = Panel::GetBeltSlotHoverFlag();
@@ -316,7 +316,7 @@ BOOL __stdcall IsRightScreenOpen() {
     }
 
     check_inv_or_skilltree:
-    if (ui::GetUIFlag(UI_INVENTORY) || ui::GetUIFlag(UI_SKILLTREE)) {
+    if (ui::UIVisible(UI_INVENTORY) || ui::UIVisible(UI_SKILLTREE)) {
       _bIsOpen = 1;
       gnMiniPanelRightScreen = 1;
     } else {
@@ -328,7 +328,7 @@ BOOL __stdcall IsRightScreenOpen() {
 int __fastcall Unknown1(int bCheckTradeFlag) {
     if (bCheckTradeFlag) {
       BOOL bTradeFlagSet;
-      bTradeFlagSet = ui::GetUIFlag(UI_MPTRADE);
+      bTradeFlagSet = ui::UIVisible(UI_MPTRADE);
       if (!bTradeFlagSet) {
         return 1;
       }
@@ -345,7 +345,7 @@ static void sHandleButtonClick(int32_t nButtonId) {
     eD2UIvars eUI;
     switch (nButtonId) {
       case 0:
-        bFlagSet = ui::GetUIFlag(UI_STATSCREEN);
+        bFlagSet = ui::UIVisible(UI_STATSCREEN);
       if (bFlagSet) {
         ui::SetUIFlag(UI_STATSCREEN, UI_RESET, 0);
         return;
@@ -354,7 +354,7 @@ static void sHandleButtonClick(int32_t nButtonId) {
       ui::SetUIFlag(UI_STATSCREEN, UI_TOGGLE, 0);
       break;
       case 1:
-        bFlagSet = ui::GetUIFlag(UI_INVENTORY);
+        bFlagSet = ui::UIVisible(UI_INVENTORY);
       if (bFlagSet) {
         ui::SetUIFlag(UI_INVENTORY, UI_RESET, 0);
         return;
@@ -362,7 +362,7 @@ static void sHandleButtonClick(int32_t nButtonId) {
       ui::SetUIFlag(UI_INVENTORY, UI_TOGGLE, 0);
       return;
       case 2:
-        _bFlagActive = ui::GetUIFlag(UI_SKILLTREE);
+        _bFlagActive = ui::UIVisible(UI_SKILLTREE);
       eUI = UI_SKILLTREE;
       if (_bFlagActive) {
         ui::SetUIFlag(eUI, UI_RESET, 0);
@@ -373,7 +373,7 @@ static void sHandleButtonClick(int32_t nButtonId) {
       case 3:
         eGameType = GAME::Game::GetD2GSGameType();
       if (eGameType != GT_SINGLE_PLAYER) {
-        _bFlagActive = ui::GetUIFlag(UI_PARTYSCREEN);
+        _bFlagActive = ui::UIVisible(UI_PARTYSCREEN);
         eUI = UI_PARTYSCREEN;
         if (_bFlagActive) {
           ui::SetUIFlag(eUI, UI_RESET, 0);
@@ -385,7 +385,7 @@ static void sHandleButtonClick(int32_t nButtonId) {
 
       break;
       case 4:
-        _bFlagActive = ui::GetUIFlag(UI_AUTOMAP);
+        _bFlagActive = ui::UIVisible(UI_AUTOMAP);
       eUI = UI_AUTOMAP;
       if (_bFlagActive) {
         ui::SetUIFlag(eUI, UI_RESET, 0);
@@ -394,12 +394,12 @@ static void sHandleButtonClick(int32_t nButtonId) {
       }
       return;
       case 5:
-        bFlagSet = ui::GetUIFlag(UI_BELTROWS);
+        bFlagSet = ui::UIVisible(UI_BELTROWS);
       if (bFlagSet) {
         ui::SetUIFlag(UI_BELTROWS, UI_RESET, 0);
       }
 
-      _bFlagActive = ui::GetUIFlag(UI_MSGLOG);
+      _bFlagActive = ui::UIVisible(UI_MSGLOG);
       eUI = UI_MSGLOG;
       if (_bFlagActive) {
         ui::SetUIFlag(eUI, UI_RESET, 0);
@@ -585,7 +585,7 @@ void __stdcall InputMiniPanelMouseDown(PARAMS * pMsg) {
         goto consume_click;
       }
 
-      bEscMenuOpen = ui::GetUIFlag(UI_ESCMENU);
+      bEscMenuOpen = ui::UIVisible(UI_ESCMENU);
       if (bEscMenuOpen) {
         eGameType = GAME::Game::GetD2GSGameType();
         if (eGameType == GT_SINGLE_PLAYER) {
@@ -678,10 +678,10 @@ BOOL __stdcall WaypointIsMouseInMiniPanel() {
     int nButtonCount;
     int nMouseX = Cursor::GetMouseX();
     int nMouseY = Cursor::GetMouseY();
-    BOOL bFlagSet = ui::GetUIFlag(UI_WAYPOINT);
+    BOOL bFlagSet = ui::UIVisible(UI_WAYPOINT);
     if (bFlagSet) {
       int nPanelX;
-      bFlagSet = ui::GetUIFlag(UI_MINIPANEL);
+      bFlagSet = ui::UIVisible(UI_MINIPANEL);
       if (bFlagSet) {
         if (gbMiniPanelSinglePlayer) {
           nPanelX = ui::ScreenSizeX / 2 + 0x38;
@@ -761,7 +761,7 @@ static void __stdcall sShowTooltip(int32_t nX, int32_t nY, int32_t nButtonFrame)
     if (bHasCommand && nCommandId != 0x39) {
       uint16_t wszKeyText[30];
       Fog::File::CONTAINER_InitializeBuffer(wszKeyText, 2, 0x1e, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
-      nStringIndex = CmdTbl::GetKeyForCommand(nCommandId, 1);
+      nStringIndex = CmdTbl::CmdTblGetCmd(nCommandId, 1);
       if (nStringIndex != 0xffff) {
         memset(wszKeyText, 0, sizeof(wszKeyText));
         pLocaleStr = CmdTbl::GetKeyNameForCommand(nCommandId, 1);
@@ -769,7 +769,7 @@ static void __stdcall sShowTooltip(int32_t nX, int32_t nY, int32_t nButtonFrame)
         D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, wszKeyText);
       }
 
-      nStringIndex = CmdTbl::GetKeyForCommand(nCommandId, 0);
+      nStringIndex = CmdTbl::CmdTblGetCmd(nCommandId, 0);
       if (nStringIndex != 0xffff) {
         memset(wszKeyText, 0, sizeof(wszKeyText));
         pLocaleStr = CmdTbl::GetKeyNameForCommand(nCommandId, 0);

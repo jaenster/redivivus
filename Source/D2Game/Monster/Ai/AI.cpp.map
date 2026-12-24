@@ -235,8 +235,8 @@
         "ThinkFallen",
         "RemoveUnitTimersByType",
         "UnitGetRoom",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "DrlgRoomGetAdjacentRoomsList",
         "FindUnitFromTable",
         "GetCollisionDistanceFromXY",
@@ -611,7 +611,7 @@
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
         "FindFallenForRevival",
-        "MonStatsGetBaseId",
+        "MonsterGetClassBase",
         "StatsGetAlignment",
         "StatesHasUdeadFlagState",
         "StatesHasHideFlagState",
@@ -798,8 +798,8 @@
       "calledFunctions": [
         "ThinkClawViper",
         "SetState",
-        "GetYPosFromDynamicPathUnit",
-        "GetXPosFromDynamicPathUnit",
+        "UnitGetGameY",
+        "UnitGetGameX",
         "CheckSkillAtPosition",
         "UnitCastSkill",
         "CommandWalkToUnit",
@@ -846,8 +846,8 @@
         "SetState",
         "ChangeModeAndTargetUnit",
         "PlanNextAiMove",
-        "GetYPosFromDynamicPathUnit",
-        "GetXPosFromDynamicPathUnit",
+        "UnitGetGameY",
+        "UnitGetGameX",
         "CheckSkillAtPosition",
         "UnitCastSkill",
         "CommandWalkToUnit"
@@ -1118,7 +1118,7 @@
         "GetDistanceBetween",
         "StatesHasHideFlagState",
         "StatsGetCurrentStat",
-        "GetMaxLifeFromUnit"
+        "StatsGetCurrentMaxHP"
       ],
       "usedTypes": [
         "D2AiResurrectScanStrc",
@@ -1296,7 +1296,7 @@
         "CheckIfMonsterIsDead",
         "GetDistanceBetween",
         "StatsGetCurrentStat",
-        "GetMaxLifeFromUnit"
+        "StatsGetCurrentMaxHP"
       ],
       "usedTypes": [
         "D2AiLowLifeScanStrc",
@@ -1354,7 +1354,7 @@
         "RandomRandomNumberSelector",
         "SetPathOverrides",
         "CommandMoveToPosition",
-        "GetUnitSizeX",
+        "UnitCalculateSizeX",
         "GetFreeCoordinatesWithNeighboorRooms",
         "ChangeModeAndTargetUnit",
         "SetCombatStateAndApproachTarget"
@@ -1446,7 +1446,7 @@
       "calledFunctions": [
         "IsSpecificMonsterAlive",
         "CheckIfMonsterIsDead",
-        "MonStatsGetBaseId"
+        "MonsterGetClassBase"
       ],
       "usedTypes": [
         "D2UnitFindArgStrc",
@@ -1492,8 +1492,8 @@
         "ChangeModeAndTargetUnit",
         "CommandWalkToUnit",
         "WalkRandomOffset",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "GetDistanceToCoords",
         "CommandSkillAtPosition",
         "CommandSkillInPlace",
@@ -2215,8 +2215,8 @@
         "ThinkFoulCrowNest",
         "PlanNextAiMove",
         "CommandSkillAtPosition",
-        "GetYPosFromDynamicPathUnit",
-        "GetXPosFromDynamicPathUnit",
+        "UnitGetGameY",
+        "UnitGetGameX",
         "UnitGetRoom",
         "CanSpawnMonsterAt",
         "UnitCastSkill"
@@ -2305,8 +2305,8 @@
         "ThinkSarcophagus",
         "PlanNextAiMove",
         "CommandSkillAtPosition",
-        "GetYPosFromDynamicPathUnit",
-        "GetXPosFromDynamicPathUnit",
+        "UnitGetGameY",
+        "UnitGetGameX",
         "UnitGetRoom",
         "CanSpawnMonsterAt",
         "UnitCastSkill"
@@ -2530,7 +2530,7 @@
         "IsAllyOf",
         "StatsGetAlignment",
         "CheckIfMonsterIsDead",
-        "MonStatsGetBaseId",
+        "MonsterGetClassBase",
         "CheckClassId",
         "GetDistanceBetween",
         "GetCurrentLifePercentage"
@@ -2576,8 +2576,8 @@
         "ThinkZakarumPriest",
         "GetCurrentLifePercentage",
         "IsMonsterAttacking",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "CheckSkillAtPosition",
         "UnitCastSkill",
         "ChangeModeAndTargetUnit",
@@ -3347,7 +3347,7 @@
         "FetishShamanFindFetishCallback",
         "StatesHasUdeadFlagState",
         "GetOwnerUnit",
-        "MonStatsGetBaseId",
+        "MonsterGetClassBase",
         "CheckClassId",
         "StatsGetAlignment",
         "CheckMonsterType",
@@ -3393,7 +3393,7 @@
       "calledFunctions": [
         "ThinkFetishShaman",
         "GetSkillByIdAndOwner",
-        "GetSkillLevel",
+        "SkillsGetLevel",
         "StatsGetState",
         "CreateMinion",
         "UnitCastSkill",
@@ -3446,8 +3446,8 @@
       "calledFunctions": [
         "ThinkSandMaggotQueen",
         "PlanNextAiMove",
-        "GetYPosFromDynamicPathUnit",
-        "GetXPosFromDynamicPathUnit",
+        "UnitGetGameY",
+        "UnitGetGameX",
         "CommandMoveToPosition",
         "RestartAiThink",
         "GetSpawnParameters",
@@ -3869,7 +3869,7 @@
       "calledFunctions": [
         "OblivionKnightScanCallback",
         "CheckIfMonsterIsDead",
-        "MonStatsGetBaseId",
+        "MonsterGetClassBase",
         "GetDistanceBetween",
         "IsAllyOf",
         "StatsGetAlignment",

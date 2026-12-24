@@ -43,7 +43,7 @@ int Base(UNIT * pItem, eD2UnitStat eStat, uint16_t nLayer = 0) {
 
 // The item's list of a state (UNIT_STATE_NONE: its affix list), made as DeserializeFromBitBuffer makes it.
 D2StatListExStrc * List(UNIT * pItem, eD2States eState = UNIT_STATE_NONE, uint32_t nFlags = 0x40) {
-    D2StatListExStrc * p = SE::GetStatListByStateOrFlagsIfNotExists(pItem, eState, nFlags & ~0x2000u);
+    D2StatListExStrc * p = SE::StatsGetListWithStateOrFlag(pItem, eState, nFlags & ~0x2000u);
     if (p && eState != UNIT_STATE_NONE) {
         return p;
     }
@@ -62,7 +62,7 @@ void Mod(UNIT * pItem, eD2UnitStat eStat, int32_t nValue, uint16_t nLayer = 0) {
 
 int ModOf(UNIT * pItem, eD2UnitStat eStat, uint16_t nLayer = 0, eD2States eState = UNIT_STATE_NONE,
           uint32_t nFlags = 0x40) {
-    D2StatListExStrc * p = eState == UNIT_STATE_NONE ? SE::GetStatListByStateOrFlagsIfNotExists(pItem, eState, nFlags)
+    D2StatListExStrc * p = eState == UNIT_STATE_NONE ? SE::StatsGetListWithStateOrFlag(pItem, eState, nFlags)
                                                 : SE::GetStatList(pItem, eState, nFlags);
     return p ? SE::GetBaseStatValue(p, eStat, nLayer) : -12345;
 }
@@ -147,7 +147,7 @@ struct Writer {
 
 
 const D2ItemStatCostTxt * StatCost(eD2UnitStat eStat) {
-    const D2ItemStatCostTxt * p = D2Common::DATATBLS::ItemStats::ItemStatCostGetLine(eStat);
+    const D2ItemStatCostTxt * p = D2Common::DATATBLS::ItemStats::DataTablesGetStatsDesc(eStat);
     REQUIRE(p != nullptr);
     return p;
 }
@@ -240,7 +240,7 @@ TEST_CASE("d2common: a magic weapon with paired damage and skill stats survives 
 
     Blob b;
     UNIT * pCopy = RoundTrip(pAxe, b);
-    CHECK(CItems::GetItemQuality(pCopy) == QUALITY_MAGIC);
+    CHECK(CItems::ITEMSDataGetModType(pCopy) == QUALITY_MAGIC);
     CHECK(CItems::GetItemDataItemLevel(pCopy) == 30);
     CHECK(CItems::GetItemDataItemVersion(pCopy) == 101);
     CHECK(pCopy->nInitSeed == 0x01234567u);
@@ -297,7 +297,7 @@ TEST_CASE("d2common: a personalized rare shield keeps its names, affixes, realm 
 
     Blob b;
     UNIT * pCopy = RoundTrip(pShield, b);
-    CHECK(CItems::GetItemQuality(pCopy) == QUALITY_RARE);
+    CHECK(CItems::ITEMSDataGetModType(pCopy) == QUALITY_RARE);
     CHECK(CItems::GetRarePrefix(pCopy) == 12);
     CHECK(CItems::GetRareSuffix(pCopy) == 34);
     CHECK(CItems::GetMagicPrefix(pCopy, 0) == nPrefixOffset + 3);
@@ -323,12 +323,12 @@ TEST_CASE("d2common: a personalized rare shield keeps its names, affixes, realm 
     // Crafted takes the rare layout; tampered only the two name ids.
     CItems::SetItemQuality(pShield, QUALITY_CRAFTED);
     pCopy = RoundTrip(pShield, b);
-    CHECK(CItems::GetItemQuality(pCopy) == QUALITY_CRAFTED);
+    CHECK(CItems::ITEMSDataGetModType(pCopy) == QUALITY_CRAFTED);
     CHECK(CItems::GetMagicSuffix(pCopy, 2) == 11);
     D2cFreeItem(pCopy);
     CItems::SetItemQuality(pShield, QUALITY_TAMPERED);
     pCopy = RoundTrip(pShield, b);
-    CHECK(CItems::GetItemQuality(pCopy) == QUALITY_TAMPERED);
+    CHECK(CItems::ITEMSDataGetModType(pCopy) == QUALITY_TAMPERED);
     CHECK(CItems::GetRarePrefix(pCopy) == 12);
     CHECK(CItems::GetRareSuffix(pCopy) == 34);
     CHECK(CItems::GetMagicSuffix(pCopy, 0) == 0);
@@ -344,7 +344,7 @@ TEST_CASE("d2common: unique, set, superior and low quality items keep their file
     D2cItemFlag(pUnique, ITEM_FLAG_IDENTIFIED);
     CItems::SetItemDataFileIndex(pUnique, 3);
     UNIT * pCopy = RoundTrip(pUnique, b);
-    CHECK(CItems::GetItemQuality(pCopy) == QUALITY_UNIQUE);
+    CHECK(CItems::ITEMSDataGetModType(pCopy) == QUALITY_UNIQUE);
     CHECK(CItems::GetItemDataFileIndex(pCopy) == 3);
     D2cFreeItem(pCopy);
     D2cFreeItem(pUnique);
@@ -365,7 +365,7 @@ TEST_CASE("d2common: unique, set, superior and low quality items keep their file
     SE::SetStatValue(pBonus3, STATS_DEXTERITY, 9, 0);
     Mod(pSet, STATS_ENERGY, 2);
     pCopy = RoundTrip(pSet, b);
-    CHECK(CItems::GetItemQuality(pCopy) == QUALITY_SET);
+    CHECK(CItems::ITEMSDataGetModType(pCopy) == QUALITY_SET);
     CHECK(CItems::GetItemDataFileIndex(pCopy) == 0);
     CHECK(ModOf(pCopy, STATS_ENERGY) == 2);
     CHECK(ModOf(pCopy, STATS_STRENGTH, 0, UNIT_STATE_ITEMSET1, 0x2040) == 7);
@@ -474,7 +474,7 @@ TEST_CASE("d2common: a normal charm saves one affix and a bad quality saves as n
     UNIT * pOdd = D2cNewItemOfCode("hax", QUALITY_INVALID);
     Mod(pOdd, STATS_STRENGTH, 5);
     Save(pOdd, b);
-    CHECK(CItems::GetItemQuality(pOdd) == QUALITY_NORMAL);
+    CHECK(CItems::ITEMSDataGetModType(pOdd) == QUALITY_NORMAL);
     Blob bNormal;
     Save(pOdd, bNormal);        // now normal: the strength mod is written
     CHECK(bNormal.n > b.n);
@@ -482,7 +482,7 @@ TEST_CASE("d2common: a normal charm saves one affix and a bad quality saves as n
     int nError = 0;
     CHECK(CItems::LoadFromSaveData(pBad, b.a, (size_t)b.n, 1, nullptr, kVersion, &nError) == b.n);
     CHECK(nError == 1);
-    CHECK(CItems::GetItemQuality(pBad) == QUALITY_INVALID);
+    CHECK(CItems::ITEMSDataGetModType(pBad) == QUALITY_INVALID);
     D2cFreeItem(pBad);
     D2cFreeItem(pOdd);
 }
@@ -499,8 +499,8 @@ TEST_CASE("d2common: a runeword saves its socketed runes after it and its runewo
     UNIT * pTir = D2cNewItemOfCode("r03");
     UNIT * pEl = D2cNewItemOfCode("r01");
     REQUIRE(Inv::CreatePlayerInventory(nullptr, pAxe) != nullptr);
-    REQUIRE(Inv::PutItemInInventory(pAxe->pInventory, pTir, 1) == 1);
-    REQUIRE(Inv::PutItemInInventory(pAxe->pInventory, pEl, 1) == 1);
+    REQUIRE(Inv::INVENTORYAddItem(pAxe->pInventory, pTir, 1) == 1);
+    REQUIRE(Inv::INVENTORYAddItem(pAxe->pInventory, pEl, 1) == 1);
     const D2RuneTableStrc * pSteel = CItems::CalcRunewordByItem(pAxe);
     REQUIRE(pSteel != nullptr);
     const uint16_t wName = pSteel->wNameStr;
@@ -535,8 +535,8 @@ TEST_CASE("d2common: a runeword saves its socketed runes after it and its runewo
     CHECK(pRune2->nClassId == D2cItemClassOf("r01"));
     // Socketed again, the copy writes the same bytes.
     REQUIRE(Inv::CreatePlayerInventory(nullptr, pCopy) != nullptr);
-    REQUIRE(Inv::PutItemInInventory(pCopy->pInventory, pRune1, 1) == 1);
-    REQUIRE(Inv::PutItemInInventory(pCopy->pInventory, pRune2, 1) == 1);
+    REQUIRE(Inv::INVENTORYAddItem(pCopy->pInventory, pRune1, 1) == 1);
+    REQUIRE(Inv::INVENTORYAddItem(pCopy->pInventory, pRune2, 1) == 1);
     Blob b2;
     Save(pCopy, b2, TRUE);
     CHECK(b2.n == b.n);
@@ -705,9 +705,9 @@ TEST_CASE("d2common: a crude item saves only its normal-grade code and loads as 
     UNIT * pCopy = Load(b.a, b.n, &nRead);
     CHECK(nRead == b.n);
     CHECK(pCopy->nClassId == D2cItemClassOf("cap"));
-    CHECK(CItems::GetItemQuality(pCopy) == QUALITY_LOW);
+    CHECK(CItems::ITEMSDataGetModType(pCopy) == QUALITY_LOW);
     CHECK(CItems::GetItemDataItemLevel(pCopy) == 1);
-    CHECK(CItems::CheckItemFlag(pCopy, ITEM_FLAG_CRUDE, 0, nullptr) == 0);   // the loader strips it
+    CHECK(CItems::ITEMSDataTestFlagsDebug(pCopy, ITEM_FLAG_CRUDE, 0, nullptr) == 0);   // the loader strips it
     D2cFreeItem(pCopy);
     D2cFreeItem(pHat);
 }
@@ -965,7 +965,7 @@ TEST_CASE("d2common: a version 0x57 rare stream adds one to its affix ids and re
     int32_t nRead = 0;
     UNIT * pItem = Load(w.a, nSize, &nRead, nullptr, 0x57);
     CHECK(nRead == nSize);
-    CHECK(CItems::GetItemQuality(pItem) == QUALITY_RARE);
+    CHECK(CItems::ITEMSDataGetModType(pItem) == QUALITY_RARE);
     CHECK(CItems::GetAutoMagic(pItem) == 0);
     CHECK(CItems::GetRarePrefix(pItem) == 21);
     CHECK(CItems::GetRareSuffix(pItem) == 43);
@@ -1006,8 +1006,8 @@ TEST_CASE("d2common: a version 0x58 set stream finds its set item by set and cod
     for (int i = 3; i > 0 && szCode[i] == ' '; --i) {
         szCode[i] = '\0';
     }
-    const bool bArmor = CItems::ItemTypesCheckEquivalence((uint32_t)nClass, ITEMTYPE_AnyArmor) != 0;
-    const bool bWeapon = CItems::ItemTypesCheckEquivalence((uint32_t)nClass, ITEMTYPE_WEAPON_TYPE) != 0;
+    const bool bArmor = CItems::ITEMSIsAByIndex((uint32_t)nClass, ITEMTYPE_AnyArmor) != 0;
+    const bool bWeapon = CItems::ITEMSIsAByIndex((uint32_t)nClass, ITEMTYPE_WEAPON_TYPE) != 0;
 
     for (int nPass = 0; nPass < 2; ++nPass) {
         CAPTURE(nPass);

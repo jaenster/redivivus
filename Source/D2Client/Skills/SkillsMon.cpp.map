@@ -53,12 +53,12 @@
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "DrlgGetActNum",
-        "GetYPosFromDynamicPathUnit",
-        "GetXPosFromDynamicPathUnit",
+        "UnitGetGameY",
+        "UnitGetGameX",
         "CreateMissileAtXY",
         "GetXPos",
         "GetYPos",
-        "GetUnitSizeX",
+        "UnitCalculateSizeX",
         "GetFreeCoordinatesWithNeighboorRooms",
         "GetCollisionTypeAt",
         "AddCollisionType"
@@ -180,7 +180,7 @@
       "namespace": "D2Client::SKILLS::SkillsMon",
       "calledFunctions": [
         "CltStFuncSetParamsFromTargetPosition",
-        "GetConfirmedTargetUnit",
+        "UnitGetEnemy",
         "GetCurrentSkill",
         "GetXPos",
         "SetParam1",
@@ -228,8 +228,8 @@
         "GetCooordinates",
         "GetDirectionToCoords",
         "GetGfxOffsetTable2",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "GetCompositeDimensions",
         "GetShiftedFrameMetrics",
         "CreateMissileAtXY"
@@ -271,7 +271,7 @@
       "namespace": "D2Client::SKILLS::SkillsMon",
       "calledFunctions": [
         "CltStFuncCalcPathToTargetSetFlag",
-        "GetConfirmedTargetUnit",
+        "UnitGetEnemy",
         "GetCurrentSkill",
         "OverwriteDistanceAndMaxDistance",
         "SetPathType",
@@ -443,9 +443,9 @@
       "namespace": "D2Client::SKILLS::SkillsMon",
       "calledFunctions": [
         "CltDoFuncMonJumpMissileTowardTarget",
-        "GetConfirmedTargetUnit",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetEnemy",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "memset",
         "GetDirectionToCoords",
         "SetDirectionAndNewDirection",
@@ -771,7 +771,7 @@
       "namespace": "D2Client::SKILLS::SkillsMon",
       "calledFunctions": [
         "CltStFuncCheckTargetClearNodrawFlag",
-        "GetConfirmedTargetUnit"
+        "UnitGetEnemy"
       ],
       "usedTypes": [
         "UNIT",
@@ -807,8 +807,8 @@
       "calledFunctions": [
         "CltDoFuncMonRingMissileSpray",
         "memset",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "D2GetSkillCalc",
         "CreateMissile"
       ],
@@ -964,10 +964,10 @@
       "calledFunctions": [
         "CltDoFuncMonDirectionalBeam",
         "memset",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "D2GetSkillCalc",
-        "GetConfirmedTargetUnit",
+        "UnitGetEnemy",
         "GetXSP1",
         "GetYSP1",
         "SetDirectionToTarget",
@@ -1054,8 +1054,8 @@
         "CltDoFuncMonRandomScatterMissiles",
         "D2GetSkillCalc",
         "memset",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "GetCooordinates",
         "CreateMissile"
       ],
@@ -1184,8 +1184,8 @@
       "calledFunctions": [
         "CltDoFuncMonLineMissileSpread",
         "GetCooordinates",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "D2GetSkillCalc",
         "memset",
         "CreateMissile"
@@ -1226,11 +1226,11 @@
       "namespace": "D2Client::SKILLS::SkillsMon",
       "calledFunctions": [
         "CltDoFuncMonRadialMissileExplosion",
-        "GetConfirmedTargetUnit",
+        "UnitGetEnemy",
         "CalcVelocity",
         "memset",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "CreateMissile",
         "SetStoppedWithFade",
         "SetReverseDirection",
@@ -1274,7 +1274,7 @@
       "calledFunctions": [
         "CltStFuncSetRandomParamFromCalcRange",
         "GetCurrentSkill",
-        "GetConfirmedTargetUnit",
+        "UnitGetEnemy",
         "InitDefault",
         "InitSeedParam666",
         "D2GetSkillCalc",
@@ -1402,8 +1402,8 @@
       "calledFunctions": [
         "CltDoFuncMonScatterDoubleMissile",
         "memset",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "CreateMissileScatter"
       ],
       "usedTypes": [
@@ -1692,7 +1692,7 @@
         "CltCreateSpiderLay",
         "Get8FlagsFromDynamicPath",
         "GetSkillByEnum",
-        "GetSkillLevel",
+        "SkillsGetLevel",
         "UnitGetRoom",
         "GetXPos",
         "GetYPos",
@@ -1700,7 +1700,7 @@
         "GetGfxOffsetTable2",
         "GetCompositeDimensions",
         "DungeonFindRoomGame",
-        "DrlgRoomIsRoomInTown",
+        "DungeonTestRoomTown",
         "memset",
         "CreateMissile",
         "SoundPlaySound"

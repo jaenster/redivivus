@@ -644,7 +644,7 @@ static void __stdcall sHandlePortalOpen(int32_t bTargetable, int32_t nParam2, ::
       D2Common::Units::ChangeAnimMode(pUnit, OBJECT_MODE_SPECIAL0);
       Engine::Gfx::LoadUnitModeCof(pUnit, 0);
       pUnit->eUnitFlags &= ~UNITFLAG_TARGETABLE;
-      D2Common::Units::BlockCollisionPath(pUnit, D2Common::Units::UnitGetRoom(pUnit), D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit));
+      D2Common::Units::BlockCollisionPath(pUnit, D2Common::Units::UnitGetRoom(pUnit), D2Common::Units::UnitGetGameX(pUnit), D2Common::Units::UnitGetGameY(pUnit));
     } else if (nParam2 == OBJECT_MODE_OPENED && UnitGetMode(pUnit) == OBJECT_MODE_NEUTRAL && nOpenFrames != 0x100) {
       D2Common::Units::ChangeAnimMode(pUnit, OBJECT_MODE_OPERATING);
       Engine::Gfx::LoadUnitModeCof(pUnit, 0);
@@ -664,7 +664,7 @@ static void __stdcall sHandlePortalOpen(int32_t bTargetable, int32_t nParam2, ::
             D2Common::Units::RemoveCollisionVector(pUnit);
           }
         } else if (nParam2 == OBJECT_MODE_NEUTRAL && eCurAnimMode != OBJECT_MODE_NEUTRAL) {
-          D2Common::Units::BlockCollisionPath(pUnit, D2Common::Units::UnitGetRoom(pUnit), D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit));
+          D2Common::Units::BlockCollisionPath(pUnit, D2Common::Units::UnitGetRoom(pUnit), D2Common::Units::UnitGetGameX(pUnit), D2Common::Units::UnitGetGameY(pUnit));
         }
 
         D2Common::Units::ChangeAnimMode(pUnit, nParam2);

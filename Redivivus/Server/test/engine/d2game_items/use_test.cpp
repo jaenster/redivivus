@@ -10,7 +10,7 @@ using namespace d2game_items;
 namespace {
 
 bool Identified(UNIT * pItem) {
-    return CItems::CheckItemFlag(pItem, ITEM_FLAG_IDENTIFIED, __LINE__, (char *)__FILE__) != 0;
+    return CItems::ITEMSDataTestFlagsDebug(pItem, ITEM_FLAG_IDENTIFIED, __LINE__, (char *)__FILE__) != 0;
 }
 
 // A magic ring in the pack with its identified flag clear, as a monster drop has it.

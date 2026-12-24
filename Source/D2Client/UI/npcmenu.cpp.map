@@ -52,7 +52,7 @@
       "paramStorage": []
     },
     {
-      "name": "GetInteractedUnit",
+      "name": "UINPCMenuGetActive",
       "address": "004b1620",
       "lines": [
         {
@@ -62,7 +62,7 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "GetInteractedUnit",
+        "UINPCMenuGetActive",
         "UnitGetFromId"
       ],
       "usedTypes": [
@@ -572,7 +572,7 @@
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
         "sIsItemIdentified",
-        "CheckItemFlag"
+        "ITEMSDataTestFlagsDebug"
       ],
       "usedTypes": [
         "UNIT"
@@ -600,10 +600,10 @@
         "ITEMSGetType",
         "CanBeRepaired",
         "CheckIfItemHasDurability",
-        "GetMaxDurabilityFromUnit",
+        "StatsGetCurrentMaxDurability",
         "StatsGetCurrentStat",
         "IsStackable",
-        "GetMaxStack",
+        "ITEMSGetMaxStack",
         "CheckChargedSkillFullyCharged"
       ],
       "usedTypes": [
@@ -1204,9 +1204,9 @@
         "GetDificulity",
         "UnitGetControlUnit",
         "CalcTransactionCostThunk",
-        "GetInteractedUnit",
+        "UINPCMenuGetActive",
         "ItemsGetLine",
-        "CheckItemFlag",
+        "ITEMSDataTestFlagsDebug",
         "GetQuestState",
         "IsRepairMode",
         "GetLocaleString",
@@ -1654,7 +1654,7 @@
         "CalcTransactionCostThunk",
         "IsRepairMode",
         "sCanItemBeRepaired",
-        "CheckItemFlag",
+        "ITEMSDataTestFlagsDebug",
         "CheckItemDataD2ItemFlagMonster",
         "SoundPlaySound",
         "ShowTransactionConfirmDialog"
@@ -2122,7 +2122,7 @@
         "HandleGambleMessage",
         "GetTickCount",
         "FreeDialogStrc",
-        "GetInteractedUnit",
+        "UINPCMenuGetActive",
         "RandomRandomNumberSelector",
         "SoundPlaySound",
         "GetD2GSGameType",
@@ -2281,7 +2281,7 @@
         "toUnicode",
         "GetDificulity",
         "StatsGetCurrentStat",
-        "GetMaxLifeFromUnit",
+        "StatsGetCurrentMaxHP",
         "GetHealingCost"
       ],
       "usedTypes": [
@@ -2392,7 +2392,7 @@
         "CloseAndResetAll",
         "ShowMainMenuDialog",
         "CheckSpeachVersusInteractedUnit",
-        "GetInteractedUnit",
+        "UINPCMenuGetActive",
         "SelectNpcGreetingSound",
         "StopAllSkillSounds",
         "SoundPlaySound"
@@ -3121,7 +3121,7 @@
         "D2GSSendIntInt",
         "sFindMenuIndexByNpcId",
         "sInlineNPCIsInteractableSideNpc",
-        "GetInteractedUnit",
+        "UINPCMenuGetActive",
         "sHandleMenuSelection",
         "CloseAndResetAll",
         "ResetHoverAndContextState",
@@ -3240,7 +3240,7 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "OverheadGetMessageType0",
-        "MonStatsGetFlagsByBitOffset",
+        "MonsterClassTestFlag",
         "FacePlayer",
         "INVENTORYGetHandItem",
         "CloseNpcInteraction",

@@ -607,7 +607,7 @@ static void sClearCursorFlagAndNotifyClient(::UNIT * pUnit) {
     for (pUnitTmp = D2Common::INVENTORY::Inventory::GetFirstItem(pUnit->pInventory); pUnitTmp; pUnitTmp = D2Common::INVENTORY::Inventory::GetNextItem(pUnitTmp)) {
       ::UNIT* pUnitTmp2;
       pUnitTmp2 = D2Common::INVENTORY::Inventory::GetCarriedItem(pUnitTmp);
-      bHasCursorFlag = D2Common::ITEMS::Items::CheckItemFlag(pUnitTmp2, ITEM_FLAG_CURSOR, 0x77, ".\\SKILLS\\SkillItem.cpp");
+      bHasCursorFlag = D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pUnitTmp2, ITEM_FLAG_CURSOR, 0x77, ".\\SKILLS\\SkillItem.cpp");
       if (bHasCursorFlag) {
         D2Common::ITEMS::Items::EditItemDataItemFlag(pUnitTmp2, ITEM_FLAG_CURSOR, 0);
         GAME::SCmd::SendSetSpellIcon(UNIT::SUnit::UnitGetClient(pUnit, ".\\SKILLS\\SkillItem.cpp", 0x7a), pUnitTmp2, 0xff, 1, 0, 0xffff);
@@ -623,7 +623,7 @@ BOOL __fastcall IdentifyScrollSpell(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT 
       return 0;
     }
 
-    BOOL bIsIdentified = D2Common::ITEMS::Items::CheckItemFlag(pTarget, ITEM_FLAG_IDENTIFIED, 0x93, ".\\SKILLS\\SkillItem.cpp");
+    BOOL bIsIdentified = D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pTarget, ITEM_FLAG_IDENTIFIED, 0x93, ".\\SKILLS\\SkillItem.cpp");
     if (bIsIdentified) {
       return 0;
     }
@@ -662,7 +662,7 @@ BOOL __fastcall TownPortalScrollSpell(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNI
     eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     nAct = D2Common::Drlg::DrlgGetActNum(eLevelId);
     eLevelId = D2Common::DUNGEON::Dungeon::GetTownLevelIdFromActNo(nAct);
-    bInTown = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom);
+    bInTown = D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(pRoom);
     if (!bInTown) {
       eD2LevelId eLevelId2;
       eLevelId2 = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
@@ -672,7 +672,7 @@ BOOL __fastcall TownPortalScrollSpell(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNI
         nPortalObjId = 0x3b;
         ppNewPortal = &pNewPortal;
         pNewPortal = 0;
-        bInTown = SkillsServer::SpawnPortal(pGame, pUnit, pRoom, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), eLevelId, ppNewPortal, nPortalObjId, bInTown);
+        bInTown = SkillsServer::SpawnPortal(pGame, pUnit, pRoom, D2Common::Units::UnitGetGameX(pUnit), D2Common::Units::UnitGetGameY(pUnit), eLevelId, ppNewPortal, nPortalObjId, bInTown);
         UNIT::SUnit::InitUpdateEventAttachEventSound(pUnit, UNITEVENTCALLBACK_MONUMOD, nullptr);
         if (bInTown) {
           if (!pNewPortal) {
@@ -1140,7 +1140,7 @@ BOOL __fastcall ItemApplyTimedBuffStats(::SGAMEDATA * pGame, ::UNIT * pUnit, ::U
     for (nPrevBuffFrames = 0; nPrevBuffFrames < 3; nPrevBuffFrames++) {
       eUnitStat = (eD2UnitStat)*pStatIdPtr;
       if ((int)eUnitStat >= 0 && (int)eUnitStat < D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
-        pStatCost = D2Common::DATATBLS::ItemStats::ItemStatCostGetLine(eUnitStat);
+        pStatCost = D2Common::DATATBLS::ItemStats::DataTablesGetStatsDesc(eUnitStat);
         if (pStatCost) {
           nItemDuration = D2Common::ITEMS::Items::EvaluateItemFormula(pUnit, pItem, *pCalcPtr);
           if (nItemDuration) {
@@ -1366,7 +1366,7 @@ int32_t __fastcall DispatchItemSpell(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT
     run_spell_func:
     if (nSpellIdx < sgnItemSpellTblSize) {
       if (sgtItemSpellTbl[nSpellIdx].pfnSpellInit) {
-        _bHasCursorFlag = D2Common::ITEMS::Items::CheckItemFlag(pSpellItem, ITEM_FLAG_CURSOR, 0x46a, ".\\SKILLS\\SkillItem.cpp");
+        _bHasCursorFlag = D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pSpellItem, ITEM_FLAG_CURSOR, 0x46a, ".\\SKILLS\\SkillItem.cpp");
         if (!_bHasCursorFlag) {
           _bHasCursorFlag = sgtItemSpellTbl[nSpellIdx].pfnSpellInit(pGame, pUnit, pSpellItem, nullptr, nX, nY, nItem);
           if (_bHasCursorFlag) {
@@ -1445,7 +1445,7 @@ BOOL __fastcall SrvDoFuncUseScrollOrBook(::SGAMEDATA * pGame, ::UNIT * pUnit, eD
 
                     bUseMerc = 0;
                     peSkill = &eSkill;
-                    ITEMS::ItemMode::UseItemAtCoords(pGame, pUnit, dwItemGUID, D2Common::Units::GetXPosFromDynamicPathUnit(pItem), D2Common::Units::GetYPosFromDynamicPathUnit(pItem), (int32_t*)peSkill, bUseMerc);
+                    ITEMS::ItemMode::UseItemAtCoords(pGame, pUnit, dwItemGUID, D2Common::Units::UnitGetGameX(pItem), D2Common::Units::UnitGetGameY(pItem), (int32_t*)peSkill, bUseMerc);
                     return 1;
                   }
                 case 1:
@@ -1457,7 +1457,7 @@ BOOL __fastcall SrvDoFuncUseScrollOrBook(::SGAMEDATA * pGame, ::UNIT * pUnit, eD
                     }
 
                     peSkill = &eSkill;
-                    ITEMS::ItemMode::SpecialItemsBonuses(pGame, pUnit, dwItemGUID, D2Common::Units::GetXPosFromDynamicPathUnit(pItem), D2Common::Units::GetYPosFromDynamicPathUnit(pItem), (BOOL*)peSkill);
+                    ITEMS::ItemMode::SpecialItemsBonuses(pGame, pUnit, dwItemGUID, D2Common::Units::UnitGetGameX(pItem), D2Common::Units::UnitGetGameY(pItem), (BOOL*)peSkill);
                     return 1;
                   }
               }
@@ -1979,7 +1979,7 @@ BOOL __fastcall ItemEventReplenishLifeFlat(::SGAMEDATA * pGame, uint32_t nUnitEv
       return 0;
     }
 
-    int nMaxLife = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pUnit);
+    int nMaxLife = D2Common::Stats::StatsEx::StatsGetCurrentMaxHP(pUnit);
     int nCurLife = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_HITPOINTS, 0);
     if (nCurLife >= nMaxLife) {
       return 0;
@@ -2003,7 +2003,7 @@ BOOL __fastcall ItemEventLifeDrainDemon(::SGAMEDATA * pGame, uint32_t nUnitEvent
       return 0;
     }
 
-    int nMaxLife = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pUnit);
+    int nMaxLife = D2Common::Stats::StatsEx::StatsGetCurrentMaxHP(pUnit);
     int nCurLife = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_HITPOINTS, 0);
     if (nCurLife >= nMaxLife) {
       return 0;
@@ -2252,9 +2252,9 @@ BOOL __fastcall ReanimateMonsterCallback(::SGAMEDATA * pGame, uint32_t nUnitEven
       return 0;
     }
 
-    int32_t nCollY = D2Common::Units::GetXPosFromDynamicPathUnit(pAttacker);
+    int32_t nCollY = D2Common::Units::UnitGetGameX(pAttacker);
     int32_t nCorpseSpawnX = nCollY;
-    int32_t nCorpseY = D2Common::Units::GetYPosFromDynamicPathUnit(pAttacker);
+    int32_t nCorpseY = D2Common::Units::UnitGetGameY(pAttacker);
     ROOM* pTargetRoom = D2Common::Units::UnitGetRoom(pAttacker);
     pTargetRoom = D2Common::Collision::DungeonFindRoomGame(pTargetRoom, nCollY, nCorpseY);
     if (!pTargetRoom) {
@@ -2266,7 +2266,7 @@ BOOL __fastcall ReanimateMonsterCallback(::SGAMEDATA * pGame, uint32_t nUnitEven
       return 0;
     }
 
-    D2Common::Collision::RemoveCollisionType(D2Common::Units::UnitGetRoom(pAttacker), D2Common::Units::GetXPosFromDynamicPathUnit(pAttacker), D2Common::Units::GetYPosFromDynamicPathUnit(pAttacker), D2Common::PATH::DynamicPath::GetUnitCollisionPattern(pAttacker), 0x8000);
+    D2Common::Collision::RemoveCollisionType(D2Common::Units::UnitGetRoom(pAttacker), D2Common::Units::UnitGetGameX(pAttacker), D2Common::Units::UnitGetGameY(pAttacker), D2Common::PATH::DynamicPath::GetUnitCollisionPattern(pAttacker), 0x8000);
     ::UNIT* pRevived = Monster::Create::SpawnMonsterAtRoomPos(pGame, pTargetRoom, nCorpseSpawnX, nCorpseY, nMonsterClassId, MMODE_NEUTRAL, -1, 0x4a);
     if (!pRevived) {
       return 0;
@@ -2379,8 +2379,8 @@ BOOL __fastcall ItemEventLaunchMissileOnOwner(::SGAMEDATA * pGame, uint32_t nUni
       sSkillArg.eSkillNo = eSkill;
       sSkillArg.nSkillLevel = nUnit;
       sSkillArg.nMissileTxtNo = eMissileIdA;
-      sSkillArg.nUnitX = D2Common::Units::GetXPosFromDynamicPathUnit(pOwner);
-      sSkillArg.nUnitY = D2Common::Units::GetYPosFromDynamicPathUnit(pOwner);
+      sSkillArg.nUnitX = D2Common::Units::UnitGetGameX(pOwner);
+      sSkillArg.nUnitY = D2Common::Units::UnitGetGameY(pOwner);
       MISSILES::Missiles::CreatingMissile(pGame, &sSkillArg);
       return 1;
     }

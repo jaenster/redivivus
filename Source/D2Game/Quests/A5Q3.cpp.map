@@ -1026,8 +1026,8 @@
         "SpawnFrozenAnya",
         "GetQuestDataByQuestNoInternal",
         "UnitGetRoom",
-        "GetYPosFromDynamicPathUnit",
-        "GetXPosFromDynamicPathUnit",
+        "UnitGetGameY",
+        "UnitGetGameX",
         "CreateUnit",
         "SetEvent"
       ],
@@ -1558,8 +1558,8 @@
         "SetQuestState",
         "NotifyPlayersAboutEvent",
         "IteratePlayerOrMonsterUnits",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "AddQuestTimer",
         "UnitGetRoom",
         "ToggleHasPortalFlagRoom"

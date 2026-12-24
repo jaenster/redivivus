@@ -11,7 +11,7 @@
 //
 // A player's session: validate_join hands the engine a per-join cookie as the client's
 // player data (FindPlayerToken's second out argument, pClient->dwPlayerData); the engine
-// gives it back on the character delivery (OnDatabaseCharacterReceived checks it),
+// gives it back on the character delivery (SrvRecvDatabaseCharacter checks it),
 // on every save and on the leave. The session keeps the account and the game for the
 // notifications whose engine arguments lack them.
 #include <cstddef>
@@ -617,8 +617,8 @@ static int32_t __fastcall Chat(::SGAMEDATA * pGame, UNIT * pUnit, const char * s
     t.char_status = pClient->wPlayerFlags;
     t.act = pClient->bAct;
     t.area = pRoom ? (uint32_t)D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom) : 0;
-    t.x = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-    t.y = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+    t.x = D2Common::Units::UnitGetGameX(pUnit);
+    t.y = D2Common::Units::UnitGetGameY(pUnit);
     char szAreaName[RD_AREA_NAME_MAX];
     AreaName(t.area, szAreaName, sizeof(szAreaName));
     t.area_name = szAreaName;
@@ -718,11 +718,11 @@ void DeliverCharacter(rd_request_id nRequestId, const uint8_t * pData, uint32_t 
     int aFileTime[2] = {(int)aNow[0], (int)aNow[1]};
     uint8_t aNoData[2] = {0, 0};
     if (bRefuse) {
-        GS::OnDatabaseCharacterReceived(nClientId, aNoData, 0, 0, 1, 0, aFileTime, nCookie);
+        GS::SrvRecvDatabaseCharacter(nClientId, aNoData, 0, 0, 1, 0, aFileTime, nCookie);
         Log(RD_LOG_INFO, "character for client %u refused, the client is dropped", (unsigned)nClientId);
         return;
     }
-    GS::OnDatabaseCharacterReceived(nClientId, (void *)pData, (uint16_t)nSize, (uint16_t)nSize, 0, 0, aFileTime, nCookie);
+    GS::SrvRecvDatabaseCharacter(nClientId, (void *)pData, (uint16_t)nSize, (uint16_t)nSize, 0, 0, aFileTime, nCookie);
 }
 
 }  // namespace Redivivus::Server

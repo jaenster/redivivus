@@ -199,7 +199,7 @@
       "calledFunctions": [
         "DrlgRoomExActivateRoomEx",
         "sDrlgRoomExInitRoomExData",
-        "CheckFlag0x1",
+        "DrlgTestClient",
         "sDrlgRoomExMoveToActivationList"
       ],
       "usedTypes": [
@@ -425,7 +425,7 @@
       "calledFunctions": [
         "ClearRoomExIfFlag0x01",
         "sDrlgRoomExRecalcPriority",
-        "CheckFlag0x1",
+        "DrlgTestClient",
         "FreeRoomEx"
       ],
       "usedTypes": [
@@ -790,7 +790,7 @@
       "namespace": "D2Common::DUNGEON::Dungeon",
       "calledFunctions": [
         "DrlgRoomExUpdateClientRoomExActivation",
-        "CheckFlag0x1",
+        "DrlgTestClient",
         "sDrlgRoomExInitRoomExData"
       ],
       "usedTypes": [
@@ -843,8 +843,8 @@
       "namespace": "D2Common::DUNGEON::Dungeon",
       "calledFunctions": [
         "DrlgRoomExTestCanUntile",
-        "GetDrlgFromRoomEx",
-        "CheckFlag0x1",
+        "DrlgRoomGetDrlg",
+        "DrlgTestClient",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",

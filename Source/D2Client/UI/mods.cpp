@@ -1881,7 +1881,7 @@ void __fastcall BuildStatBuffDesc(::UNIT * pUnit, uint16_t * wszOutputBuffer, in
       // codegen-chosen: the class id read into a local first
       const int nItemClassId = UnitGetClass(pUnit);
       D2ItemsTxt* pItemsTxtLine = D2Common::DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
-      if (!pItemsTxtLine->bNoDurability && pItemsTxtLine->bDurability && D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_ITEM_INDESCTRUCTIBLE, 0) <= 0 && !D2Common::Stats::StatsEx::GetMaxDurabilityFromUnit(pUnit)) {
+      if (!pItemsTxtLine->bNoDurability && pItemsTxtLine->bDurability && D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_ITEM_INDESCTRUCTIBLE, 0) <= 0 && !D2Common::Stats::StatsEx::StatsGetCurrentMaxDurability(pUnit)) {
         uint16_t* const wszLocaleStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0x52f8);
         if (bHasLine && !bAppendNewline) {
           D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszSpace);
@@ -1955,7 +1955,7 @@ void __fastcall AppendItemBuffText(::UNIT * pUnit, ::UNIT * pItem, uint16_t * ws
       return;
     }
 
-    int nItemQuality = D2Common::ITEMS::Items::GetItemQuality(pItem);
+    int nItemQuality = D2Common::ITEMS::Items::ITEMSDataGetModType(pItem);
     if (nItemQuality != 5) {
       return;
     }
@@ -2014,7 +2014,7 @@ void __fastcall AppendItemBuffText(::UNIT * pUnit, ::UNIT * pItem, uint16_t * ws
 // 1.14d mac: 000c50a9
 void __fastcall AppendSetBonusTextByStateValue(::UNIT * pUnit, ::UNIT * pUnit2, uint16_t * wszOutputBuffer, int32_t nMaxBufferSize) {
     int nSetValue;
-    int nFileIndex = D2Common::ITEMS::Items::GetItemQuality(pUnit2);
+    int nFileIndex = D2Common::ITEMS::Items::ITEMSDataGetModType(pUnit2);
     if (nFileIndex != 5) {
       return;
     }
@@ -2058,7 +2058,7 @@ void __fastcall FormatMagicPrefixDesc(::UNIT * pUnit, D2GemsTxt * pD2MagicAffixT
     AppendStatBuffText(pUnit, wszStatDescBuf, nMaxBufferSize, 1, wszText2);
     D2Lang::Unicode::UNISYS::toUnicode(wszText1, wszStatDescBuf);
 
-    D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatListByStateOrFlagsIfNotExists(pUnit, UNIT_STATE_NONE, 0x40);
+    D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::StatsGetListWithStateOrFlag(pUnit, UNIT_STATE_NONE, 0x40);
     if (pStatList) {
       D2Common::Stats::StatsEx::RemoveAndRecalc(pUnit, pStatList);
       D2Common::Stats::StatsEx::FreeStatList(&pStatList->sStatList);
@@ -2075,7 +2075,7 @@ void __fastcall FormatMagicSuffixDesc(::UNIT * pUnit, D2GemsTxt * pD2MagicAffixT
     D2Common::ITEMS::ItemMods::ApplyRuneAndGemStats(2, nullptr, pUnit, (D2MagicAffixTxt*)pD2MagicAffixTxt, nMagicAffixId, 0);
     AppendStatBuffText(pUnit, wszText1, nMaxBufferSize, 0, wszText2);
 
-    D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatListByStateOrFlagsIfNotExists(pUnit, UNIT_STATE_NONE, 0x40);
+    D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::StatsGetListWithStateOrFlag(pUnit, UNIT_STATE_NONE, 0x40);
     if (pStatList) {
       D2Common::Stats::StatsEx::RemoveAndRecalc(pUnit, pStatList);
       D2Common::Stats::StatsEx::FreeStatList(&pStatList->sStatList);

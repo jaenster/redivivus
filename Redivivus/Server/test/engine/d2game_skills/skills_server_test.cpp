@@ -26,7 +26,7 @@ void SetStat(UNIT * pUnit, eD2UnitStat eStat, int32_t nValue) {
 
 int BaseLevel(UNIT * pUnit, int nSkill) {
     D2SkillStrc * pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, (eD2Skills)nSkill, -1);
-    return pSkill ? D2Common::Skills::GetSkillLevel(pUnit, pSkill, 0) : 0;
+    return pSkill ? D2Common::Skills::SkillsGetLevel(pUnit, pSkill, 0) : 0;
 }
 
 }  // namespace
@@ -202,7 +202,7 @@ TEST_CASE("skills: DropItemByCode drops an item of the code beside the unit") {
     // The code as the game packs it: four characters, little-endian ("hp1 ").
     const uint32_t nCode = (uint32_t)'h' | ((uint32_t)'p' << 8) | ((uint32_t)'1' << 16) | ((uint32_t)' ' << 24);
     int nClass = -1;
-    REQUIRE(D2Common::DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(nCode, &nClass) != nullptr);
+    REQUIRE(D2Common::DATATBLS::ItemTbls::DataTablesGetItemStatsByCode(nCode, &nClass) != nullptr);
     UNIT * pItem = SkSrv::DropItemByCode(Game(), pUnit, nCode, QUALITY_NORMAL);
     REQUIRE(pItem != nullptr);
     CHECK(pItem->eType == UNIT_ITEM);

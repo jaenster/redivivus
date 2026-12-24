@@ -4442,7 +4442,7 @@
       ],
       "namespace": "D2Game::GAME::Server",
       "calledFunctions": [
-        "LoadCharacterAndSendGameData",
+        "ClientAddPlayerToGame",
         "LoadActAndSetState2",
         "PlacePlayerInRoom",
         "SrvJoinAct",
@@ -4688,7 +4688,7 @@
       "dh": "7fb8ce99"
     },
     {
-      "name": "OnDatabaseCharacterReceived",
+      "name": "SrvRecvDatabaseCharacter",
       "address": "005306e0",
       "lines": [
         {
@@ -4698,7 +4698,7 @@
       ],
       "namespace": "D2Game::GAME::Server",
       "calledFunctions": [
-        "OnDatabaseCharacterReceived",
+        "SrvRecvDatabaseCharacter",
         "SrvLog",
         "AccumulateSaveData",
         "QServerClientDisconnectCallback",

@@ -145,7 +145,7 @@ void __fastcall ProcessClientMessageGameSetup(D2GSClientMsgEnvelopeStrc * pPacke
         break;
 
       case 'p': {
-        /* D2GS Unknown (might be another disconnect) */ SCLIENT* pClient = Clients::GetClientByToken(nClientId);
+        /* D2GS Unknown (might be another disconnect) */ SCLIENT* pClient = Clients::ClientOpenFromId(nClientId);
         if (pClient) {
           pClient->tQServerExt.nForceTimeoutDisconnect = 1;
           Clients::LeaveCriticalSectionClientById(nClientId);

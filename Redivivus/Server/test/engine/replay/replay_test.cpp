@@ -154,7 +154,7 @@ struct Session {
         }
         Clients::SetFileFlags(pClient, 0x20);
         Clients::SetAct(pClient, 0);
-        if (Clients::LoadCharacterAndSendGameData(pClient, pGame, 0, nullptr, 0, 0)) {
+        if (Clients::ClientAddPlayerToGame(pClient, pGame, 0, nullptr, 0, 0)) {
             return false;
         }
         D2Game::GAME::Server::LoadActAndSetState2(pGame, pClient);
@@ -1646,7 +1646,7 @@ TEST_CASE_FIXTURE(ReplayIsolation, "replay: a send that fails is no outgoing pac
     s.Frame();
     // Half the player's life, and the ticker at 0x14: the flush queues the vital stats
     // (SendPlayerVitalStats, as loop4's flush case): something to send.
-    const int32_t nMax = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(s.pUnit);
+    const int32_t nMax = D2Common::Stats::StatsEx::StatsGetCurrentMaxHP(s.pUnit);
     const int32_t nHp = D2Common::Stats::StatsEx::GetUnitStat(s.pUnit, STATS_HITPOINTS, 0);
     D2Common::Stats::StatsEx::SetUnitStat(s.pUnit, STATS_HITPOINTS, (nMax / 2) & ~0xff, 0);
     s.pClient->dwRoomTicker = 0x14;

@@ -242,7 +242,7 @@ void __stdcall ToggleHelpScreen() {
 // 1.14d mac: 000a09b9
 void __stdcall CmdToggleAutomap() {
     UI::ui::SetUIFlag(UI_AUTOMAP, UI_TOGGLE, 0);
-    BOOL bAutomapOpen = UI::ui::GetUIFlag(UI_AUTOMAP);
+    BOOL bAutomapOpen = UI::ui::UIVisible(UI_AUTOMAP);
     if (bAutomapOpen) {
       return;
     }
@@ -318,7 +318,7 @@ static void __stdcall CmdSelectSkillHotkeySlot(int nSlot) {
       exit(-1);
     }
 
-    bResult = UI::ui::GetUIFlag(UI_SKILLSELECT);
+    bResult = UI::ui::UIVisible(UI_SKILLSELECT);
     if (bResult) {
       UI::SpellSel::HandleSkillSelection(nSlot);
       return;
@@ -340,7 +340,7 @@ void __stdcall CmdActivateSkillSlotF1() {
       return;
     }
 
-    bResult = UI::ui::GetUIFlag(UI_SKILLSELECT);
+    bResult = UI::ui::UIVisible(UI_SKILLSELECT);
     if (bResult) {
       UI::SpellSel::HandleSkillSelection(0);
       return;
@@ -361,7 +361,7 @@ void __stdcall CmdActivateSkillSlotF2() {
       return;
     }
 
-    bResult = UI::ui::GetUIFlag(UI_SKILLSELECT);
+    bResult = UI::ui::UIVisible(UI_SKILLSELECT);
     if (bResult) {
       UI::SpellSel::HandleSkillSelection(1);
       return;
@@ -382,7 +382,7 @@ void __stdcall CmdActivateSkillSlotF3() {
       return;
     }
 
-    bResult = UI::ui::GetUIFlag(UI_SKILLSELECT);
+    bResult = UI::ui::UIVisible(UI_SKILLSELECT);
     if (bResult) {
       UI::SpellSel::HandleSkillSelection(2);
       return;
@@ -403,7 +403,7 @@ void __stdcall CmdActivateSkillSlotF4() {
       return;
     }
 
-    bResult = UI::ui::GetUIFlag(UI_SKILLSELECT);
+    bResult = UI::ui::UIVisible(UI_SKILLSELECT);
     if (bResult) {
       UI::SpellSel::HandleSkillSelection(3);
       return;
@@ -424,7 +424,7 @@ void __stdcall CmdActivateSkillSlotF5() {
       return;
     }
 
-    bResult = UI::ui::GetUIFlag(UI_SKILLSELECT);
+    bResult = UI::ui::UIVisible(UI_SKILLSELECT);
     if (bResult) {
       UI::SpellSel::HandleSkillSelection(4);
       return;
@@ -445,7 +445,7 @@ void __stdcall CmdActivateSkillSlotF6() {
       return;
     }
 
-    bResult = UI::ui::GetUIFlag(UI_SKILLSELECT);
+    bResult = UI::ui::UIVisible(UI_SKILLSELECT);
     if (bResult) {
       UI::SpellSel::HandleSkillSelection(5);
       return;
@@ -466,7 +466,7 @@ void __stdcall CmdActivateSkillSlotF7() {
       return;
     }
 
-    bResult = UI::ui::GetUIFlag(UI_SKILLSELECT);
+    bResult = UI::ui::UIVisible(UI_SKILLSELECT);
     if (bResult) {
       UI::SpellSel::HandleSkillSelection(6);
       return;
@@ -487,7 +487,7 @@ void __stdcall CmdActivateSkillSlotF8() {
       return;
     }
 
-    bResult = UI::ui::GetUIFlag(UI_SKILLSELECT);
+    bResult = UI::ui::UIVisible(UI_SKILLSELECT);
     if (bResult) {
       UI::SpellSel::HandleSkillSelection(7);
       return;
@@ -508,7 +508,7 @@ void __stdcall CmdActivateSkillSlotF9() {
       return;
     }
 
-    bResult = UI::ui::GetUIFlag(UI_SKILLSELECT);
+    bResult = UI::ui::UIVisible(UI_SKILLSELECT);
     if (bResult) {
       UI::SpellSel::HandleSkillSelection(8);
       return;
@@ -534,7 +534,7 @@ void __stdcall CmdActivateSkillSlotF10() {
       return;
     }
 
-    bResult = UI::ui::GetUIFlag(UI_SKILLSELECT);
+    bResult = UI::ui::UIVisible(UI_SKILLSELECT);
     if (bResult) {
       UI::SpellSel::HandleSkillSelection(9);
       return;
@@ -560,7 +560,7 @@ void __stdcall CmdActivateSkillSlotF11() {
       return;
     }
 
-    bResult = UI::ui::GetUIFlag(UI_SKILLSELECT);
+    bResult = UI::ui::UIVisible(UI_SKILLSELECT);
     if (bResult) {
       UI::SpellSel::HandleSkillSelection(10);
       return;
@@ -586,7 +586,7 @@ void __stdcall CmdActivateSkillSlotF12() {
       return;
     }
 
-    bResult = UI::ui::GetUIFlag(UI_SKILLSELECT);
+    bResult = UI::ui::UIVisible(UI_SKILLSELECT);
     if (bResult) {
       UI::SpellSel::HandleSkillSelection(0xb);
       return;
@@ -612,7 +612,7 @@ void __stdcall CmdActivateSkillSlotF13() {
       return;
     }
 
-    bResult = UI::ui::GetUIFlag(UI_SKILLSELECT);
+    bResult = UI::ui::UIVisible(UI_SKILLSELECT);
     if (bResult) {
       UI::SpellSel::HandleSkillSelection(0xc);
       return;
@@ -638,7 +638,7 @@ void __stdcall CmdActivateSkillSlotF14() {
       return;
     }
 
-    bResult = UI::ui::GetUIFlag(UI_SKILLSELECT);
+    bResult = UI::ui::UIVisible(UI_SKILLSELECT);
     if (bResult) {
       UI::SpellSel::HandleSkillSelection(0xd);
       return;
@@ -664,7 +664,7 @@ void __stdcall CmdActivateSkillSlotF15() {
       return;
     }
 
-    bResult = UI::ui::GetUIFlag(UI_SKILLSELECT);
+    bResult = UI::ui::UIVisible(UI_SKILLSELECT);
     if (bResult) {
       UI::SpellSel::HandleSkillSelection(0xe);
       return;
@@ -690,7 +690,7 @@ void __stdcall CmdActivateSkillSlotF16() {
       return;
     }
 
-    bResult = UI::ui::GetUIFlag(UI_SKILLSELECT);
+    bResult = UI::ui::UIVisible(UI_SKILLSELECT);
     if (bResult) {
       UI::SpellSel::HandleSkillSelection(0xf);
       return;

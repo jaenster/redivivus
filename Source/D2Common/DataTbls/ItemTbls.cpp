@@ -422,7 +422,7 @@ D2ItemsTxt * __stdcall ItemsGetLine(uint32_t nItemClassId) {
 }
 
 // 1.14d mac: 00142bfd
-D2ItemsTxt * __stdcall ConvertItemCodeToClassIdAndGetItemsTxtLine(uint32_t dwItemCode, int * pClassId) {
+D2ItemsTxt * __stdcall DataTablesGetItemStatsByCode(uint32_t dwItemCode, int * pClassId) {
     int32_t nItemClassId = Fog::Src::Excel::GetClassIdFromName(MonsterTbls::sgtDataTables.sTxtItemsLink, dwItemCode, 0);
     if (nItemClassId < 0) {
       *pClassId = 0;

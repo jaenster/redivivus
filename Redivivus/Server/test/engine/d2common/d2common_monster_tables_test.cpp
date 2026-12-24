@@ -182,17 +182,17 @@ TEST_CASE("d2common: monster flags for demons, undead, bosses and townsfolk") {
     CHECK(Mon::UnitIsMarkedBoss(nullptr, &player) == 0);
 }
 
-// IsSandLeaper compares the base class with sandleaper1 (row 78), whose variants are 78..82.
+// MonsterUtilTestModeMove compares the base class with sandleaper1 (row 78), whose variants are 78..82.
 TEST_CASE("d2common: every sand leaper variant counts as a sand leaper") {
     ENGINE_TEST_REQUIRE_DATA();
     for (int i = 0; i < 5; ++i) {
         UNIT u = MakeMonster(kSandLeaper + i);
         CAPTURE(i);
-        CHECK(Mon::IsSandLeaper(&u, 0) == 1);
-        CHECK(Mon::IsSandLeaper(&u, 1) == 0);
+        CHECK(Mon::MonsterUtilTestModeMove(&u, 0) == 1);
+        CHECK(Mon::MonsterUtilTestModeMove(&u, 1) == 0);
     }
     UNIT z = MakeMonster(kZombie);
-    CHECK(Mon::IsSandLeaper(&z, 0) == 0);
+    CHECK(Mon::MonsterUtilTestModeMove(&z, 0) == 0);
 }
 
 // superuniques.txt rows and their Class (monstats row): 10 Radament (radament, 229),

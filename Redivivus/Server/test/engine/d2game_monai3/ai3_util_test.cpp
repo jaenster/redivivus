@@ -211,7 +211,7 @@ TEST_CASE("ai3 monmode: the death update puts a monster that is no sand leaper i
     REQUIRE(f.Ok());
     UNIT * pMon = f.Spawn(kFallen, 5, 2, 0x5330);
     REQUIRE(pMon != nullptr);
-    REQUIRE_FALSE(D2Common::Monsters::MONSTERS::IsSandLeaper(pMon, 0));
+    REQUIRE_FALSE(D2Common::Monsters::MONSTERS::MonsterUtilTestModeMove(pMon, 0));
     // 005a7350: not a sand leaper, FreeCombatAndChangeAnimMode(0xc) and 1.
     CHECK(D2Game::Monster::MonsterMode::MonmodeUpdateDeath(f.Game(), pMon) == 1);
     CHECK(Mode(pMon) == kModeDead);

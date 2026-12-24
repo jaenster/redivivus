@@ -795,7 +795,7 @@ void __fastcall ParsePresetsOfDrlgFile(D2DrlgFileStrc * pFile, D2PoolManagerStrc
 
               uint32_t dwCode = 0;
               PadItemCode((char*)&dwCode, szCode);
-              DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(dwCode, &nIndex);
+              DATATBLS::ItemTbls::DataTablesGetItemStatsByCode(dwCode, &nIndex);
             }
 
             nMode = 3;

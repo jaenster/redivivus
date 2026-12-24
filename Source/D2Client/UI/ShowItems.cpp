@@ -333,7 +333,7 @@ void __stdcall DrawAltItems() {
           int nColorIdx = 0;
           pLabel->nColorKey = 0;
           pLabel->nDrawPosition = 1;
-          switch (D2Common::ITEMS::Items::GetItemQuality(pItem)) {
+          switch (D2Common::ITEMS::Items::ITEMSDataGetModType(pItem)) {
             case 4:
               nColorIdx = 3;
               break;
@@ -353,7 +353,7 @@ void __stdcall DrawAltItems() {
               nColorIdx = 2;
               break;
             default:
-              if ((D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEM_FLAG_SOCKETED, 0x106, ".\\UI\\showitems.cpp") && D2Common::ITEMS::Items::GetItemsTxtHasInv(pItem) && D2Common::ITEMS::Items::GetMaxSockCount(pItem) > 0) || D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEM_FLAG_ETHEREAL, 0x10c, ".\\UI\\showitems.cpp")) {
+              if ((D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pItem, ITEM_FLAG_SOCKETED, 0x106, ".\\UI\\showitems.cpp") && D2Common::ITEMS::Items::GetItemsTxtHasInv(pItem) && D2Common::ITEMS::Items::GetMaxSockCount(pItem) > 0) || D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pItem, ITEM_FLAG_ETHEREAL, 0x10c, ".\\UI\\showitems.cpp")) {
                 nColorIdx = 5;
               }
               break;

@@ -323,7 +323,7 @@ int32_t __fastcall GetDistance(::UNIT * pUnit, ::UNIT * pUnit2) {
       nAbsDiffY = -nAbsDiffY;
     }
 
-    nSizeX = D2Common::Units::GetUnitSizeX(pUnit);
+    nSizeX = D2Common::Units::UnitCalculateSizeX(pUnit);
     nDiffX -= nSizeX;
     nAbsDiffY -= nSizeX;
     if (nDiffX < 0) {
@@ -353,7 +353,7 @@ int32_t __fastcall GetWeightedDistanceToPoint(::UNIT * pUnit, int32_t nTargetX, 
       nDiffY = -nDiffY;
     }
 
-    int nHalfSize = ((uint32_t)D2Common::Units::GetUnitSizeX(pUnit) >> 1) + 1;
+    int nHalfSize = ((uint32_t)D2Common::Units::UnitCalculateSizeX(pUnit) >> 1) + 1;
     nDiffX -= nHalfSize;
     nDiffY -= nHalfSize;
     if (nDiffX < 0) {
@@ -584,12 +584,12 @@ static uint32_t __stdcall sCanTargetUnit(::SGAMEDATA * pGame, ::UNIT * pUnit, ::
     }
 
     ROOM* pTargetRoom = D2Common::Units::UnitGetRoom(pTarget);
-    bCheckResult = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pTargetRoom);
+    bCheckResult = D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(pTargetRoom);
     if (bCheckResult) {
       return 0;
     }
 
-    _bAttackable = D2Common::Units::CheckFlags(pTarget, UNITFLAG_CANBEATTACKED);
+    _bAttackable = D2Common::Units::UnitTestFlag(pTarget, UNITFLAG_CANBEATTACKED);
     if (!_bAttackable) {
       return 0;
     }
@@ -661,8 +661,8 @@ static uint32_t __stdcall sIsValidTarget(::SGAMEDATA * pGame, ::UNIT * pUnit, ::
           if (!_bIsDead) {
             pAiGeneral = UNIT::Monster::GetAiGeneral(pOther);
             if (pAiGeneral->nAiFlags & 8) {
-              pGridIndex = D2Common::Units::GetYPosFromDynamicPathUnit(pOther);
-              pGridIndex = D2Common::DUNGEON::Dungeon::GetGridIndex(D2Common::Units::UnitGetRoom(pOther), D2Common::Units::GetXPosFromDynamicPathUnit(pOther), pGridIndex);
+              pGridIndex = D2Common::Units::UnitGetGameY(pOther);
+              pGridIndex = D2Common::DUNGEON::Dungeon::GetGridIndex(D2Common::Units::UnitGetRoom(pOther), D2Common::Units::UnitGetGameX(pOther), pGridIndex);
               if (pScan->nGridIndex == pGridIndex) {
                 *(uint16_t*)&pAiGeneral->nAiFlags |= 8;
                 pScan->bNeedLOS = 0;
@@ -946,7 +946,7 @@ static ::UNIT * __stdcall sForEachCallType2(::SGAMEDATA * pGame, D2MonsterAiPara
     D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppRoomList, (int*)&nRoomCount);
     for (nRoomIndex = 0; nRoomIndex < nRoomCount; nRoomIndex++) {
       // codegen-chosen: the room re-read from the list and its client count tested against itself
-      if (!D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(ppRoomList[nRoomIndex]) && (ppRoomList[nRoomIndex]->nNumClients & ppRoomList[nRoomIndex]->nNumClients)) {
+      if (!D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(ppRoomList[nRoomIndex]) && (ppRoomList[nRoomIndex]->nNumClients & ppRoomList[nRoomIndex]->nNumClients)) {
         for (pOther = ppRoomList[nRoomIndex]->pUnitList; pOther; pOther = pOther->ptRoomNext) {
           nCallbackResult = (*pFunc)(pGame, pUnit, pOther, pParams);
           if (nCallbackResult) {
@@ -1196,7 +1196,7 @@ BOOL __fastcall IsMonsterAttacking(::UNIT * pUnit) {
 }
 
 // 1.14d mac: 001a69b8
-BOOL __fastcall HasSkillInSlots(::UNIT * pUnit, int32_t nSkillId) {
+BOOL __fastcall AiHasSkill(::UNIT * pUnit, int32_t nSkillId) {
     D2MonStatsTxt* pMonStatsTxt = nullptr;
     if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) == UNIT_MONSTER) {
       int nClassId = UnitGetClass(pUnit);
@@ -1302,7 +1302,7 @@ BOOL __fastcall CanSwitchAi2(::UNIT * pUnit, int32_t nAiSpecialState) {
       return 0;
     }
 
-    if (!D2Common::Units::CheckFlags(pUnit, UNITFLAG_CANBEATTACKED) && !UnitIsDead(pUnit)) {
+    if (!D2Common::Units::UnitTestFlag(pUnit, UNITFLAG_CANBEATTACKED) && !UnitIsDead(pUnit)) {
       return 0;
     }
 
@@ -1453,7 +1453,7 @@ static BOOL __stdcall sFindSwitchAiTarget(int32_t bNeedLOS, int32_t bRequireLOS,
         if (!bRequireLOS) {
           sAiParams.sThreat.pBestUnit = nullptr;
           sAiParams.sThreat.nBestDistance = 0x7fffffff;
-          const int32_t nGridIndex = D2Common::DUNGEON::Dungeon::GetGridIndex(D2Common::Units::UnitGetRoom(pUnit), D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit));
+          const int32_t nGridIndex = D2Common::DUNGEON::Dungeon::GetGridIndex(D2Common::Units::UnitGetRoom(pUnit), D2Common::Units::UnitGetGameX(pUnit), D2Common::Units::UnitGetGameY(pUnit));
           sAiParams.sThreat.bNeedLOS = bNeedLOS;
           sAiParams.sThreat.nMaxScanRadius = 35;
           sAiParams.sThreat.nGridIndex = nGridIndex;
@@ -1549,8 +1549,8 @@ static BOOL __stdcall sFindSwitchAiTarget(int32_t bNeedLOS, int32_t bRequireLOS,
         }
 
         const eAct nAct = pUnit->nAct;
-        const int32_t nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-        const int32_t nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+        const int32_t nX = D2Common::Units::UnitGetGameX(pUnit);
+        const int32_t nY = D2Common::Units::UnitGetGameY(pUnit);
         for (int32_t i = 0; i < D2_MAX_PLAYERS; i++) {
           if (pNode) {
             ::UNIT* pPlayer = pNode->hUnit;
@@ -1560,7 +1560,7 @@ static BOOL __stdcall sFindSwitchAiTarget(int32_t bNeedLOS, int32_t bRequireLOS,
             }
 
             // Only the list's head is checked for town and death; the rest of its list follows it.
-            if (nAct == pPlayer->nAct && D2Common::Units::UnitGetRoom(pPlayer) && !D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(D2Common::Units::UnitGetRoom(pPlayer))) {
+            if (nAct == pPlayer->nAct && D2Common::Units::UnitGetRoom(pPlayer) && !D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(D2Common::Units::UnitGetRoom(pPlayer))) {
               uint32_t nDist = GetCollisionDistanceFromXY(pPlayer, nX, nY);
               if (nDist < nNearestPlayerDist) {
                 nNearestPlayerDist = nDist;
@@ -1627,7 +1627,7 @@ static BOOL __stdcall sFindSwitchAiTarget(int32_t bNeedLOS, int32_t bRequireLOS,
         }
       } else {
         D2AiThreatScanStrc sThreat;
-        const int32_t nGridIndex = D2Common::DUNGEON::Dungeon::GetGridIndex(pRoom, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit));
+        const int32_t nGridIndex = D2Common::DUNGEON::Dungeon::GetGridIndex(pRoom, D2Common::Units::UnitGetGameX(pUnit), D2Common::Units::UnitGetGameY(pUnit));
         sThreat.pBestUnit = nullptr;
         sThreat.nBestDistance = 0x7fffffff;
         sThreat.bNeedLOS = bNeedLOS;
@@ -1729,7 +1729,7 @@ void __fastcall ApplyTerrorToMonster(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT
       return;
     }
 
-    uint32_t nCheckResult = D2Common::Units::CheckFlags(pTargetMonster, UNITFLAG_CANBEATTACKED);
+    uint32_t nCheckResult = D2Common::Units::UnitTestFlag(pTargetMonster, UNITFLAG_CANBEATTACKED);
     if (!nCheckResult) {
       bIsDead = UnitIsDead(pTargetMonster);
       if (!bIsDead) {

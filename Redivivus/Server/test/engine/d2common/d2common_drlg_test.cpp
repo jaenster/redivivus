@@ -511,7 +511,7 @@ TEST_CASE("d2common: loaded rooms report their rects and minimap corners and the
             CHECK(nB == pDefs->ColorInfo.Blue);
             CHECK(Drlg::DrlgRoom::GetDrlgTypeFromRoomEx(pRoomEx) == (int)pDefs->DrlgType);
             DRLG * pActDrlg = WorldAct()->pDrlg;
-            CHECK(Drlg::DrlgRoom::GetDrlgFromRoomEx(pRoomEx) == pActDrlg);
+            CHECK(Drlg::DrlgRoom::DrlgRoomGetDrlg(pRoomEx) == pActDrlg);
             // A preset room names its picked .ds1, any other "None".
             const char * szFile = Dun::GetPickedLevelPrestFilePathFromRoom(pRoom);
             REQUIRE(szFile != nullptr);
@@ -684,7 +684,7 @@ TEST_CASE("d2common: spawn locations land in their level and at the waypoint whe
         ROOM * pRoom = Drlg::DrlgRoom::FindSpawnLocationInLevel(pDrlg, LEVEL_RogueEncampment, aModes[m], &nX, &nY);
         REQUIRE(pRoom != nullptr);
         CHECK(Dun::DrlgRoomGetLevelIdFromRoom(pRoom) == LEVEL_RogueEncampment);
-        CHECK(Dun::DrlgRoomIsRoomInTown(pRoom));
+        CHECK(Dun::DungeonTestRoomTown(pRoom));
         if (aModes[m] == 0xd) {
             CHECK(Dun::HasWaypoint(pRoom));
         }

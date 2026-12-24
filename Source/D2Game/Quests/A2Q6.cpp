@@ -445,7 +445,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
         ppSpawnedPortal = 0;
         pSpecificData->bPortalSpawnInProgress = 1;
         eLevel = LEVEL_LutGholein;
-        bPortalSpawned = SKILLS::SkillsServer::SpawnPortal(pQuestData->pGame, pQuestArgs->pPlayer, D2Common::Units::UnitGetRoom(pQuestArgs->pPlayer), D2Common::Units::GetXPosFromDynamicPathUnit(pQuestArgs->pPlayer), D2Common::Units::GetYPosFromDynamicPathUnit(pQuestArgs->pPlayer), eLevel, ppSpawnedPortal, nPortalClassId, bPortalSpawned);
+        bPortalSpawned = SKILLS::SkillsServer::SpawnPortal(pQuestData->pGame, pQuestArgs->pPlayer, D2Common::Units::UnitGetRoom(pQuestArgs->pPlayer), D2Common::Units::UnitGetGameX(pQuestArgs->pPlayer), D2Common::Units::UnitGetGameY(pQuestArgs->pPlayer), eLevel, ppSpawnedPortal, nPortalClassId, bPortalSpawned);
         if (bPortalSpawned) {
           SetStateFlag(pQuestData, 4, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q6.cpp", 0x241);
           UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestArgs->pGame, 0, pQuestArgs->pTarget, (::fpExecuteOnUnitFunction)CheckDurielLairAndComplete);
@@ -1070,8 +1070,8 @@ uint8_t __fastcall TimerCreatePortal(::SGAMEDATA * pGame, D2QuestDataStrc * pQue
       if (pQuestSpecific->bOrificeObjectPresent) {
         pChamberObject = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_OBJECT, pQuestSpecific->nOrificeObjectGUID);
         if (pChamberObject) {
-          nOrificeX = D2Common::Units::GetXPosFromDynamicPathUnit(pChamberObject) - 0xd;
-          nOrificeY = D2Common::Units::GetYPosFromDynamicPathUnit(pChamberObject) + 3;
+          nOrificeX = D2Common::Units::UnitGetGameX(pChamberObject) - 0xd;
+          nOrificeY = D2Common::Units::UnitGetGameY(pChamberObject) + 3;
           pNearbyRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pChamberObject), nOrificeX, nOrificeY);
           if (pNearbyRoom) {
             pUnit = UNIT::SUnit::CreateUnit(UNIT_OBJECT, 100, nOrificeX, nOrificeY, pGame, pNearbyRoom, 1, OBJECT_MODE_OPERATING, 0);

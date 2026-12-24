@@ -183,7 +183,7 @@ TEST_CASE("items4: an identify scroll used from the belt identifies a pack item 
         }
     }
     REQUIRE(pOut != nullptr);
-    const int nSlot = D2Common::Units::GetXPosFromDynamicPathUnit(pOut);
+    const int nSlot = D2Common::Units::UnitGetGameX(pOut);
     Inv::RemoveItem(pUnit->pInventory, pOut);
     d2game_items::FreeItem(pOut);
     // charstats.txt gives every class a starting isc in the pack; take it out so the belt scroll is
@@ -203,18 +203,18 @@ TEST_CASE("items4: an identify scroll used from the belt identifies a pack item 
     UNIT * pCap = d2game_items::GiveItem(pUnit, "cap", 0, 0, true, QUALITY_MAGIC);
     REQUIRE(pCap != nullptr);
     D2Common::ITEMS::Items::EditItemDataItemFlag(pCap, ITEM_FLAG_IDENTIFIED, 0);
-    REQUIRE_FALSE(D2Common::ITEMS::Items::CheckItemFlag(pCap, ITEM_FLAG_IDENTIFIED, __LINE__, __FILE__));
+    REQUIRE_FALSE(D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pCap, ITEM_FLAG_IDENTIFIED, __LINE__, __FILE__));
     // The client's two steps. First the scroll is used: books.txt isc has scrollskill 217 (Identify);
     // SrvDoFuncUseScrollOrBook (0x005bf3d0) finds it, its grid type 2 (belt) routes to
     // UseItemAtCoords, the spell's init arms the scroll, and it answers 1.
     CHECK(D2Game::SKILLS::SkillItem::SrvDoFuncUseScrollOrBook(tPlayer.pGame, pUnit, (eD2Skills)217, 1));
-    CHECK(D2Common::ITEMS::Items::CheckItemFlag(pScroll, ITEM_FLAG_CURSOR, __LINE__, __FILE__));
+    CHECK(D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pScroll, ITEM_FLAG_CURSOR, __LINE__, __FILE__));
     // Then it is used on the item. Game fact: an identify scroll used from the belt on an unidentified
     // item identifies it and is consumed. UseItemOnItem (0x00561ed0): a belt item must be a Scroll;
     // the belt branch of the spell success path consumes it (ConsumeItemAndRemove).
     BOOL bResult = 7;
     CHECK(D2Game::ITEMS::ItemMode::UseItemOnItem(tPlayer.pGame, pUnit, (int32_t)UnitGetId(pCap), (int32_t)nScrollGuid, &bResult));
-    CHECK(D2Common::ITEMS::Items::CheckItemFlag(pCap, ITEM_FLAG_IDENTIFIED, __LINE__, __FILE__));
+    CHECK(D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pCap, ITEM_FLAG_IDENTIFIED, __LINE__, __FILE__));
     CHECK(SUnit::FindUnitFromTable(tPlayer.pGame, UNIT_ITEM, nScrollGuid) == nullptr);
     D2GamePlayersTest::RemoveGroundItemsExcept(tPlayer.pGame, aKeep);
 }

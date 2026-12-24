@@ -111,7 +111,7 @@ TEST_CASE("d2common: synergy steps grow by the level formula or by one a level")
     CHECK(SK::CalcSynergyValueRecursive(2, 0, 2) == 3);
 }
 
-// Throw by a class that dual-wields (HasRequiredWeaponOrQuantity case 2, CanDualWield): the weapon
+// Throw by a class that dual-wields (HasRequiredWeaponOrQuantity case 2, UnitCanCarryTwoWeapons): the weapon
 // GetEquippedWeaponInfo finds first (the right arm) is thrown when it is the primary weapon, else
 // the other arm's; it must be throwable (itemtypes.txt tkni Throwable).
 TEST_CASE("d2common: a barbarian throws the primary of his two weapons") {

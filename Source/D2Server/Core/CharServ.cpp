@@ -155,7 +155,7 @@ int __fastcall CS_OnReply_GameLoad(uint8_t * pBuf, int nLength) {
     // the client's player data, which the 1.00 reply does not carry: no flags, a zero
     // time, and player data 0 (1.14d drops the client when that differs from its own).
     int aFileTime[2] = { 0, 0 };
-    D2Game::GAME::Server::OnDatabaseCharacterReceived(*(uint32_t *)(pBuf + 0x05), pBuf + 0x11, *(uint16_t *)(pBuf + 0x09),
+    D2Game::GAME::Server::SrvRecvDatabaseCharacter(*(uint32_t *)(pBuf + 0x05), pBuf + 0x11, *(uint16_t *)(pBuf + 0x09),
                                                       *(uint16_t *)(pBuf + 0x0B), *(int32_t *)(pBuf + 0x0D), 0, aFileTime, 0);
     return 1;
 }

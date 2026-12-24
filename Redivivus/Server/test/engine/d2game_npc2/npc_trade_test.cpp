@@ -272,8 +272,8 @@ TEST_CASE("npc2: a sold magic weapon goes on the vendor's shelf at full durabili
         }
     }
     REQUIRE(pResale != nullptr);
-    CHECK(Stat(pResale, STATS_DURABILITY) == D2Common::Stats::StatsEx::GetMaxDurabilityFromUnit(pResale));
-    CHECK(CItems::GetItemQuality(pResale) == QUALITY_MAGIC);
+    CHECK(Stat(pResale, STATS_DURABILITY) == D2Common::Stats::StatsEx::StatsGetCurrentMaxDurability(pResale));
+    CHECK(CItems::ITEMSDataGetModType(pResale) == QUALITY_MAGIC);
     tNpc.Close(tHero.pPlayer);
 }
 

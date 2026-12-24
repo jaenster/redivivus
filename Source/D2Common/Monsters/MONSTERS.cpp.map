@@ -285,7 +285,7 @@
       ]
     },
     {
-      "name": "IsSandLeaper",
+      "name": "MonsterUtilTestModeMove",
       "address": "0063e8d0",
       "lines": [
         {
@@ -295,7 +295,7 @@
       ],
       "namespace": "D2Common::Monsters::MONSTERS",
       "calledFunctions": [
-        "IsSandLeaper"
+        "MonsterUtilTestModeMove"
       ],
       "usedTypes": [
         "UNIT",
@@ -429,8 +429,8 @@
       "namespace": "D2Common::Monsters::MONSTERS",
       "calledFunctions": [
         "SummonOrSpawnMode",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit"
+        "UnitGetGameX",
+        "UnitGetGameY"
       ],
       "usedTypes": [
         "D2MonStatsTxt",
@@ -511,7 +511,7 @@
       "calledFunctions": [
         "GetMaxLightRadiusFromEquipment",
         "MonsterGetComponentOverlay",
-        "ConvertItemCodeToClassIdAndGetItemsTxtLine"
+        "DataTablesGetItemStatsByCode"
       ],
       "usedTypes": [
         "D2ItemsTxt",
@@ -705,8 +705,8 @@
         "GetSpawnParameters",
         "GetUpgradeDataByMonStatsId",
         "GetMonsterClassByDifficulty",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",

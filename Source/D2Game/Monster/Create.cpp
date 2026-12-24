@@ -89,7 +89,7 @@ static void __fastcall EquipFromClassTable(::UNIT * pUnit) {
     int nCount = 4;
     do {
       D2MonEquipEntryStrc sEquipEntry = *pEquipEntry;
-      D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(pEquipEntry->dwItemCode, &nItemId);
+      D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::DataTablesGetItemStatsByCode(pEquipEntry->dwItemCode, &nItemId);
       switch (pGame->bDifficultyLevel) {
         case DIFFICULTY_NIGHTMARE:
           sEquipEntry.dwItemCode = pItemsTxt->dwUberCode;
@@ -131,7 +131,7 @@ static void __fastcall OnCreateAttachQuests(D2UnknownCreateMonsterStrc * pQuestE
         Monsters::InitUmods(pGame, pMonster, 0x12, 1);
         return;
       case MONSTERCLASS_WARRIVACT2:
-        Quests::QUESTS::DispatchMonsterCreateToA2Q4(pGame, pRoom, D2Common::Units::GetXPosFromDynamicPathUnit(pMonster), D2Common::Units::GetYPosFromDynamicPathUnit(pMonster), D2Common::DATATBLS::MonsterTbls::ValidateClassIdInline(MONSTERCLASS_WARRIVACT2));
+        Quests::QUESTS::DispatchMonsterCreateToA2Q4(pGame, pRoom, D2Common::Units::UnitGetGameX(pMonster), D2Common::Units::UnitGetGameY(pMonster), D2Common::DATATBLS::MonsterTbls::ValidateClassIdInline(MONSTERCLASS_WARRIVACT2));
         return;
       case MonsterUnitSummoner:
         Quests::QUESTS::AttachToUnitByQuestId(pGame, pMonster, QUESTINT_TheSummoner);

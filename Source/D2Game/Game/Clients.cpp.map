@@ -37,7 +37,7 @@
       "dh": "822d407e"
     },
     {
-      "name": "GetClientByToken",
+      "name": "ClientOpenFromId",
       "address": "00537760",
       "lines": [
         {
@@ -47,7 +47,7 @@
       ],
       "namespace": "D2Game::GAME::Clients",
       "calledFunctions": [
-        "GetClientByToken"
+        "ClientOpenFromId"
       ],
       "usedTypes": [
         "SCLIENT",
@@ -579,8 +579,8 @@
         "CollectNearbyUnitPositions",
         "DrlgRoomGetAdjacentRoomsList",
         "ClientGetControlUnit",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "sAddUnitToProximitySortedList",
         "sPopulateVisibilityPacketBuffer",
         "GetInstructionPointer",
@@ -2955,7 +2955,7 @@
         "PlacePlayerInRoom",
         "GetAct",
         "GetTownLevelIdFromAct",
-        "GetUnitSizeX",
+        "UnitCalculateSizeX",
         "SpawnUnit",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -2979,10 +2979,10 @@
         "PlaceCorpse",
         "UpdateHirelingPosition",
         "GetSkillByEnum",
-        "GetSkillLevel",
-        "GetXPosFromDynamicPathUnit",
+        "SkillsGetLevel",
+        "UnitGetGameX",
         "SetXForStaticUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameY",
         "SetYForStaticUnit",
         "SetTargetUnitForDynamicUnit",
         "SpawnMissileFunc"
@@ -3030,7 +3030,7 @@
       ]
     },
     {
-      "name": "LoadCharacterAndSendGameData",
+      "name": "ClientAddPlayerToGame",
       "address": "00539760",
       "lines": [
         {
@@ -3040,7 +3040,7 @@
       ],
       "namespace": "D2Game::GAME::Clients",
       "calledFunctions": [
-        "LoadCharacterAndSendGameData",
+        "ClientAddPlayerToGame",
         "GetCharName",
         "TraceToModuleLog",
         "LoadOrCreatePlayerUnit",
@@ -3325,7 +3325,7 @@
         "GetYPos",
         "AllocDrlgDelete",
         "FreeServerUnit",
-        "LoadCharacterAndSendGameData",
+        "ClientAddPlayerToGame",
         "PlacePlayerInRoom",
         "sOnClientRoomChange",
         "GetInstructionPointer",
@@ -3371,7 +3371,7 @@
         "GetYPos",
         "AllocDrlgDelete",
         "FreeServerUnit",
-        "LoadCharacterAndSendGameData",
+        "ClientAddPlayerToGame",
         "PlacePlayerInRoom"
       ],
       "usedTypes": [

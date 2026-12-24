@@ -545,7 +545,7 @@
       "namespace": "D2Client::UI::QuestLog",
       "calledFunctions": [
         "sGetDrawPosition",
-        "GetUIFlag",
+        "UIVisible",
         "GetResolutionMode"
       ],
       "usedTypes": [
@@ -633,7 +633,7 @@
         "IsPlayerDead",
         "SetUIFlag",
         "DrawGetTypeOfBorder",
-        "GetUIFlag",
+        "UIVisible",
         "memset",
         "sGetDrawPosition",
         "GetDC6BlockFromGfxData",
@@ -751,7 +751,7 @@
         "FindQuestIndexById",
         "SetUIFlag",
         "SelectQuestByIndex",
-        "GetUIFlag",
+        "UIVisible",
         "CheckExpansion",
         "InvSetItemDescHighlight",
         "ShowEndGameCutscene",
@@ -1056,7 +1056,7 @@
         "IsPlayerDead",
         "FreeQuestImages",
         "SetUIFlag",
-        "GetUIFlag",
+        "UIVisible",
         "InvGetItemDescDirtyFlag",
         "CloseQuestLogWeird",
         "LoadQuestimages",

@@ -55,7 +55,7 @@ void __stdcall D2StatesTogglegfx(UNIT * pUnit, int32_t nStateId, int32_t bSet) {
     Unit::RoomLinkUnitToUpdateList(pUnit);
 }
 
-uint32_t __stdcall GetStateGfxFlag(UNIT * pUnit, eD2States eState) {
+uint32_t __stdcall StatsTestStateChanged(UNIT * pUnit, eD2States eState) {
     if (!((int)eState >= 0 && (int)eState < ITEMS::Items::sgptDataTable->nStates)) {
       return 0;
     }
@@ -260,7 +260,7 @@ BOOL __stdcall StatesHasAttRedFlagState(UNIT * pUnit) {
 
 // Returns (pUnit->eUnitFlagsEx >> 3) & 1, the UNITFLAGEX_ISSHAPESHIFTED bit; 0 for a NULL unit. Evidence: 0063a40e MOV EAX,[EAX+0xc8]; SHR 3; AND 1.
 // 1.14d mac: 0018a68a
-BOOL __stdcall UnitsIsShapeshifted(UNIT * pUnit) {
+BOOL __stdcall StatsUnitIsDisguised(UNIT * pUnit) {
     if (!pUnit) {
       return 0;
     }

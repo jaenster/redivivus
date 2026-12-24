@@ -28,8 +28,8 @@ public:
         ROOM * pRoom = D2Common::Units::UnitGetRoom(tPlayer.pUnit);
         if (pRoom) {
             mpUnit = D2Game::UNIT::SUnit::SpawnUnitByType(mpGame, pRoom, UNIT_OBJECT, nClass,
-                                                          D2Common::Units::GetXPosFromDynamicPathUnit(tPlayer.pUnit) + nDx,
-                                                          D2Common::Units::GetYPosFromDynamicPathUnit(tPlayer.pUnit) + nDy, 0, 0);
+                                                          D2Common::Units::UnitGetGameX(tPlayer.pUnit) + nDx,
+                                                          D2Common::Units::UnitGetGameY(tPlayer.pUnit) + nDy, 0, 0);
         }
     }
     ~ScopedObject() {

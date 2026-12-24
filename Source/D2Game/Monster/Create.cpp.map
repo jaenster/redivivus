@@ -113,7 +113,7 @@
         "EquipFromClassTable",
         "GetGamePointer",
         "StatsGetCurrentStat",
-        "ConvertItemCodeToClassIdAndGetItemsTxtLine",
+        "DataTablesGetItemStatsByCode",
         "CreateAndEquipItem"
       ],
       "usedTypes": [
@@ -145,8 +145,8 @@
         "AttachToUnitByQuestId",
         "EquipFromClassTable",
         "InitUmods",
-        "GetYPosFromDynamicPathUnit",
-        "GetXPosFromDynamicPathUnit",
+        "UnitGetGameY",
+        "UnitGetGameX",
         "DispatchMonsterCreateToA2Q4",
         "SetUnsetSummonerFlags",
         "SetState"

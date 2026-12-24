@@ -32,8 +32,8 @@ D2ObjectInitFnArg InitArg(TestPlayer & t, UNIT * pObject) {
 }
 
 UNIT * MakeObject(TestPlayer & t, int nClass) {
-    return D2Game::UNIT::SUnit::CreateUnit(UNIT_OBJECT, nClass, D2Common::Units::GetXPosFromDynamicPathUnit(t.pUnit) + 4,
-                                           D2Common::Units::GetYPosFromDynamicPathUnit(t.pUnit) + 4, t.pGame,
+    return D2Game::UNIT::SUnit::CreateUnit(UNIT_OBJECT, nClass, D2Common::Units::UnitGetGameX(t.pUnit) + 4,
+                                           D2Common::Units::UnitGetGameY(t.pUnit) + 4, t.pGame,
                                            D2Common::Units::UnitGetRoom(t.pUnit), 1, 0, 0);
 }
 

@@ -292,7 +292,7 @@
       ]
     },
     {
-      "name": "GetItemQuality",
+      "name": "ITEMSDataGetModType",
       "address": "00627e70",
       "lines": [
         {
@@ -302,7 +302,7 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "GetItemQuality"
+        "ITEMSDataGetModType"
       ],
       "usedTypes": [
         "UNIT"
@@ -634,7 +634,7 @@
       ]
     },
     {
-      "name": "CheckItemFlag",
+      "name": "ITEMSDataTestFlagsDebug",
       "address": "006280a0",
       "lines": [
         {
@@ -644,7 +644,7 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "CheckItemFlag"
+        "ITEMSDataTestFlagsDebug"
       ],
       "usedTypes": [
         "UNIT",
@@ -706,7 +706,7 @@
       ]
     },
     {
-      "name": "GetItemDataD2ItemFlag",
+      "name": "ITEMSDataGetFlags",
       "address": "00628110",
       "lines": [
         {
@@ -716,7 +716,7 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "GetItemDataD2ItemFlag"
+        "ITEMSDataGetFlags"
       ],
       "usedTypes": [
         "UNIT",
@@ -2171,7 +2171,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "ConvertItemCodeToClassIdAndGetItemsTxtLine"
+        "DataTablesGetItemStatsByCode"
       ],
       "usedTypes": [
         "D2ItemsTxt",
@@ -2223,7 +2223,7 @@
       ]
     },
     {
-      "name": "GetMaxStack",
+      "name": "ITEMSGetMaxStack",
       "address": "006295b0",
       "lines": [
         {
@@ -2233,7 +2233,7 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "GetMaxStack",
+        "ITEMSGetMaxStack",
         "ItemsGetMaxStack",
         "StatsGetCurrentStat",
         "GetInstructionPointer",
@@ -2581,7 +2581,7 @@
       "calledFunctions": [
         "CheckIfItemHasDurability",
         "ItemsGetLine",
-        "GetMaxDurabilityFromUnit",
+        "StatsGetCurrentMaxDurability",
         "StatsGetCurrentStat"
       ],
       "usedTypes": [
@@ -2713,7 +2713,7 @@
       ]
     },
     {
-      "name": "ItemTypesCheckEquivalence",
+      "name": "ITEMSIsAByIndex",
       "address": "00629a90",
       "lines": [
         {
@@ -2723,7 +2723,7 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "ItemTypesCheckEquivalence",
+        "ITEMSIsAByIndex",
         "ItemsGetLine",
         "GetType"
       ],
@@ -3473,7 +3473,7 @@
         "CheckItemQuantity",
         "StatsGetCurrentStat",
         "UnitGetStatValueUnchecked",
-        "GetMaxStack",
+        "ITEMSGetMaxStack",
         "SetUnitStat"
       ],
       "usedTypes": [
@@ -3535,8 +3535,8 @@
         "GetNextItem",
         "ItemGetItemDataD2InventoryGridType",
         "GetCarriedItem",
-        "GetItemQuality",
-        "CheckItemFlag"
+        "ITEMSDataGetModType",
+        "ITEMSDataTestFlagsDebug"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -3933,11 +3933,11 @@
         "SetMagicSuffix",
         "SetItemDataFileIndex",
         "GetItemsTxtCode",
-        "ConvertItemCodeToClassIdAndGetItemsTxtLine",
+        "DataTablesGetItemStatsByCode",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "GetStatListByStateOrFlagsIfNotExists",
+        "StatsGetListWithStateOrFlag",
         "AllocStatList",
         "AttachStatListToUnit",
         "D2AddStatToStatsListEx",
@@ -4124,8 +4124,8 @@
         "ItemsGetLine",
         "GetItemDataItemVersion",
         "WriteValueToBitBuffer",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "GetXPos",
         "GetYPos",
         "GetItemsTxtCode",
@@ -4276,7 +4276,7 @@
       "calledFunctions": [
         "CheckIfUpgradeable",
         "ItemsGetLine",
-        "ItemTypesCheckEquivalence",
+        "ITEMSIsAByIndex",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -4441,7 +4441,7 @@
       ]
     },
     {
-      "name": "GetTxtItemTypesBeltable",
+      "name": "ITEMSIsBeltable",
       "address": "0062bad0",
       "lines": [
         {
@@ -4451,7 +4451,7 @@
       ],
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
-        "GetTxtItemTypesBeltable",
+        "ITEMSIsBeltable",
         "ITEMSGetType"
       ],
       "usedTypes": [
@@ -4832,8 +4832,8 @@
         "ItemsGetLine",
         "GetItemsTxtCode",
         "sHasSocketedItems",
-        "CheckItemFlag",
-        "GetItemQuality"
+        "ITEMSDataTestFlagsDebug",
+        "ITEMSDataGetModType"
       ],
       "usedTypes": [
         "D2ItemsTxt",
@@ -4867,8 +4867,8 @@
         "exit",
         "GetType",
         "ITEMSGetType",
-        "CheckItemFlag",
-        "GetItemDataD2ItemFlag",
+        "ITEMSDataTestFlagsDebug",
+        "ITEMSDataGetFlags",
         "sGetCompactSaveFlag",
         "ItemsGetLine"
       ],
@@ -4906,7 +4906,7 @@
         "ItemsGetLine",
         "GetItemsTxtCode",
         "sHasSocketedItems",
-        "CheckItemFlag",
+        "ITEMSDataTestFlagsDebug",
         "GetMaxSockCount",
         "GetSocketsCount"
       ],
@@ -4941,7 +4941,7 @@
         "GetItemDataFileIndex",
         "IsStackable",
         "GetItemDataD2ItemFlagIsEthereal",
-        "GetItemQuality",
+        "ITEMSDataGetModType",
         "sQualityCanHaveSockets",
         "StatsGetCurrentStat",
         "GetSocketsCount"
@@ -4978,7 +4978,7 @@
         "SetUnitStat",
         "sResolvePercentStatToBaseValue",
         "GetItemsTxtCode",
-        "ConvertItemCodeToClassIdAndGetItemsTxtLine",
+        "DataTablesGetItemStatsByCode",
         "ITEMSIsA",
         "GetUnitStat",
         "GetTxtItemTypesThrowable"
@@ -5025,7 +5025,7 @@
         "MagicAffixesGetTableInfo",
         "SetItemDataFileIndex",
         "ITEMSIsA",
-        "GetItemDataD2ItemFlag",
+        "ITEMSDataGetFlags",
         "SetMagicSuffix",
         "SetMagixPrefix",
         "GetSetsLine",
@@ -5035,7 +5035,7 @@
         "SetUnknown1",
         "ItemsGetLine",
         "SetUnitStat",
-        "GetItemQuality",
+        "ITEMSDataGetModType",
         "GetItemDataD2ItemFlagIsEthereal",
         "GetUnitStat",
         "GetInstructionPointer",
@@ -5043,7 +5043,7 @@
         "exit",
         "IsStackable",
         "SetSocketCount",
-        "GetStatListByStateOrFlagsIfNotExists",
+        "StatsGetListWithStateOrFlag",
         "GetGUID",
         "GetMemPool",
         "AllocStatList",
@@ -5054,7 +5054,7 @@
         "sResolvePercentStatToBaseValue",
         "SetStatValue",
         "UnpackSkillAndLevel",
-        "ItemStatCostGetLine",
+        "DataTablesGetStatsDesc",
         "SkillsCheckSkillDescIndex",
         "UnpackSkillTab",
         "UnpackSkillLevelChance",
@@ -5770,20 +5770,20 @@
         "ItemsConvertItemCodeToItemClassId",
         "sCalcGamblePrice",
         "D2ApplyPercent",
-        "GetItemDataD2ItemFlag",
+        "ITEMSDataGetFlags",
         "ITEMSIsA",
         "GetTxtItemTypesQuiver",
         "IsStackable",
-        "GetMaxStack",
+        "ITEMSGetMaxStack",
         "GetMagicSuffix",
         "BooksGetLine",
         "GetItemDataFileIndex",
         "MonStatsGetLine",
         "GetItemDataEarLevel",
         "GetUnitStat",
-        "CheckItemFlag",
+        "ITEMSDataTestFlagsDebug",
         "CheckItemDataItemQualityIsMagicOrBetter",
-        "GetItemQuality",
+        "ITEMSDataGetModType",
         "sCalcStaffModsPriceModifier",
         "GetAutoMagic",
         "MagicaffixesGetLine",
@@ -5794,7 +5794,7 @@
         "ItemTypesCheckClass",
         "GetItemDataD2ItemFlagIsEthereal",
         "CheckIfItemHasDurability",
-        "GetMaxDurabilityFromUnit",
+        "StatsGetCurrentMaxDurability",
         "GetTxtItemTypesThrowable",
         "NpcGetLine",
         "GetQuestState",
@@ -5939,10 +5939,10 @@
         "GetItemByGridOffset",
         "CanBeRepaired",
         "CheckIfItemHasDurability",
-        "GetMaxDurabilityFromUnit",
+        "StatsGetCurrentMaxDurability",
         "StatsGetCurrentStat",
         "sIsReplenishable",
-        "GetMaxStack",
+        "ITEMSGetMaxStack",
         "CheckChargedSkillFullyCharged",
         "CalcTransactionCost"
       ],
@@ -6032,15 +6032,15 @@
         "WriteValueToBitBuffer",
         "GetXPos",
         "GetYPos",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "IItemGetItemsTxtNormCode",
         "GetItemsTxtCode",
         "sCountContainerItems",
         "GetTxtItemTypesVarinvgfx",
         "MagicAffixesGetTableInfo",
         "ITEMSIsA",
-        "GetItemDataD2ItemFlag",
+        "ITEMSDataGetFlags",
         "GetMagicSuffix",
         "GetItemDataFileIndex",
         "GetMagicPrefix",
@@ -6053,10 +6053,10 @@
         "WriteClampedValueToBitBuffer",
         "IsStackable",
         "GetStatList",
-        "GetStatListByStateOrFlagsIfNotExists",
+        "StatsGetListWithStateOrFlag",
         "memset",
         "CopyStatsToBuffer",
-        "ItemStatCostGetLine",
+        "DataTablesGetStatsDesc",
         "GetBaseStatValue"
       ],
       "usedTypes": [

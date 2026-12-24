@@ -615,7 +615,7 @@ BOOL __fastcall SrvDoFuncFeralRage(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skill
     if (!pSkill) {
       return 0;
     }
-    if (D2Common::Skills::GetSkillId(pSkill, ".\\SKILLS\\SkillDruid.cpp", 0x2af) != eSkill) {
+    if (D2Common::Skills::SkillsGetType(pSkill, ".\\SKILLS\\SkillDruid.cpp", 0x2af) != eSkill) {
       return 0;
     }
     if (pUnit) {
@@ -667,7 +667,7 @@ BOOL __fastcall SrvStFuncRabies(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills e
     }
 
     D2SkillStrc* pSkill = D2Common::Units::GetCurrentSkill(pUnit);
-    if (!pSkill || D2Common::Skills::GetSkillId(pSkill, ".\\SKILLS\\SkillDruid.cpp", 0x2f1) != eSkill) {
+    if (!pSkill || D2Common::Skills::SkillsGetType(pSkill, ".\\SKILLS\\SkillDruid.cpp", 0x2f1) != eSkill) {
       return 0;
     }
 
@@ -937,7 +937,7 @@ BOOL __fastcall SrvDoFuncArmageddon(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skil
       return 0;
     }
 
-    eD2Skills eCurrentSkill = D2Common::Skills::GetSkillId(pSkill, ".\\SKILLS\\SkillDruid.cpp", 0x48b);
+    eD2Skills eCurrentSkill = D2Common::Skills::SkillsGetType(pSkill, ".\\SKILLS\\SkillDruid.cpp", 0x48b);
     if (eCurrentSkill != eSkill) {
       return 0;
     }
@@ -992,7 +992,7 @@ BOOL __fastcall SrvDoFuncHurricane(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skill
     }
     if (!(pSkillTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0])) {
       ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
-      if (pRoom && D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom)) {
+      if (pRoom && D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(pRoom)) {
         D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, (int)pSkillTxt->wAuraState);
         if (pStatList) {
           D2Common::Stats::StatsEx::RemoveAndRecalc(pUnit, pStatList);
@@ -1015,7 +1015,7 @@ BOOL __fastcall SrvDoFuncHurricane(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skill
     GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_ACTIVESTATE, eSkill);
     GAME::Event::SetEvent(pGame, pUnit, 5, nFrame, eSkill, nSkillLvl);
     ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
-    if (!pRoom || D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom)) {
+    if (!pRoom || D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(pRoom)) {
       return 0;
     }
 
@@ -1042,7 +1042,7 @@ BOOL __fastcall SrvDoFuncArmageddonTick(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2
     }
     if (!(pSkillTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0])) {
       ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
-      if (pRoom && D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom)) {
+      if (pRoom && D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(pRoom)) {
         D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, (int)pSkillTxt->wAuraState);
         if (pStatList) {
           D2Common::Stats::StatsEx::RemoveAndRecalc(pUnit, pStatList);
@@ -1078,23 +1078,23 @@ BOOL __fastcall SrvDoFuncArmageddonTick(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2
     GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_ACTIVESTATE, eSkill);
     GAME::Event::SetEvent(pGame, pUnit, 5, nFrame, eSkill, nSkillLvl);
     ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
-    if (!pRoom || D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom)) {
+    if (!pRoom || D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(pRoom)) {
       return 0;
     }
 
     D2Common::Seed::InitSeedParam666(pSeed, D2Common::Skills::GetParam1(pSkill));
     D2Common::Skills::SetParam1(pSkill, D2Common::Seed::UnitGetModuloFromSeed(pSeed, 1000000));
-    D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-    D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+    D2Common::Units::UnitGetGameX(pUnit);
+    D2Common::Units::UnitGetGameY(pUnit);
     int nX;
     int nY;
     int nTry = 0;
     for (; nTry < 5; ++nTry) {
       const int nMax = 2 * nRange + 1;
       nX = D2Common::Seed::UnitGetModuloFromSeed(pSeed, nMax) - nRange;
-      nX += D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+      nX += D2Common::Units::UnitGetGameX(pUnit);
       nY = D2Common::Seed::UnitGetModuloFromSeed(pSeed, nMax) - nRange;
-      nY += D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+      nY += D2Common::Units::UnitGetGameY(pUnit);
       if (D2Common::Skills::HasLineOfSightToUnit(nX, nY, pUnit, 0x805)) {
         pRoom = D2Common::Collision::DungeonFindRoomGame(pRoom, nX, nY);
         if (pRoom && !D2Common::Collision::CheckCollisionBlockPlayerMissile(pRoom, nX, nY, COLLIDE_BLOCK_PLAYER)) {
@@ -1249,7 +1249,7 @@ BOOL __fastcall SrvDoFuncRabies(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills e
       return 0;
     }
 
-    eD2Skills eCurrentSkill = D2Common::Skills::GetSkillId(pSkill, ".\\SKILLS\\SkillDruid.cpp", 0x3c7);
+    eD2Skills eCurrentSkill = D2Common::Skills::SkillsGetType(pSkill, ".\\SKILLS\\SkillDruid.cpp", 0x3c7);
     if (eCurrentSkill != eSkill) {
       return 0;
     }

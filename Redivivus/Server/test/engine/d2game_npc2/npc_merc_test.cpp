@@ -280,7 +280,7 @@ TEST_CASE("npc2: Kashya revives a dead hireling for 15 x level squared / 2 gold"
     CHECK(t.nGuid == UnitGetId(pMerc));
     CHECK(SX::GetUnitStat(tPlayer.pUnit, STATS_GOLD, 0) == 1000);
     CHECK(Pets::GetUnitPetByTypeId(tPlayer.pGame, tPlayer.pUnit, kHireable, 0) == pMerc);
-    CHECK(SX::StatsGetCurrentStat(pMerc, STATS_HITPOINTS, 0) == SX::GetMaxLifeFromUnit(pMerc));
+    CHECK(SX::StatsGetCurrentStat(pMerc, STATS_HITPOINTS, 0) == SX::StatsGetCurrentMaxHP(pMerc));
     CHECK((pMerc->eUnitFlags & UNITFLAG_ISDEAD) == 0);
 }
 
@@ -302,7 +302,7 @@ TEST_CASE("npc2: Akara heals the hireling with the player") {
     REQUIRE(D2Game::UNIT::SUnit::GetInteractedNpc(tPlayer.pGame, tPlayer.pUnit) == pAkara);
 
     UNIT * pMerc = tHire.pMerc;
-    const int32_t nMax = SX::GetMaxLifeFromUnit(pMerc);
+    const int32_t nMax = SX::StatsGetCurrentMaxHP(pMerc);
     REQUIRE(nMax > 512);
     SX::SetUnitStat(pMerc, STATS_HITPOINTS, 256, 0);
     // OnInteractHeal heals for Akara (0x94); HealByPlayerByNPC runs HealByPlayerPetsByNPC over the
@@ -343,7 +343,7 @@ TEST_CASE("npc2: 0x61 gives the rogue hireling a bow and takes it back") {
     REQUIRE(pBow != nullptr);
     const int32_t nBowClass = pBow->nClassId;
     REQUIRE(It::PickUp(tPlayer.pUnit, pBow));
-    REQUIRE(It::CItems::CheckItemFlag(pBow, ITEM_FLAG_IDENTIFIED, __LINE__, (char *)__FILE__) != 0);
+    REQUIRE(It::CItems::ITEMSDataTestFlagsDebug(pBow, ITEM_FLAG_IDENTIFIED, __LINE__, (char *)__FILE__) != 0);
     CHECK(Send(tPlayer, aGive) == kOk);
     CHECK(It::Inv::INVENTORYGetHandItem(tPlayer.pUnit->pInventory) == nullptr);
     UNIT * pWorn = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pMerc->pInventory, INVBODYLOC_RARM);

@@ -3633,7 +3633,7 @@ int __stdcall EmptyDialogDrawHandler() {
 }
 
 
-::UNIT * __stdcall GetInteractedUnit() {
+::UNIT * __stdcall UINPCMenuGetActive() {
     if (sgUIState.bInteractingWithNpc) {
       ::UNIT* pUnit;
       pUnit = UNIT::CUnit::UnitGetFromId(sgUIState.nCurrentInteractedNpcGUID, UNIT_MONSTER);
@@ -4002,7 +4002,7 @@ void __stdcall HireMerc() {
 }
 
 static BOOL sIsItemIdentified(::UNIT * pUnit) {
-    BOOL bIdentified = D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEM_FLAG_IDENTIFIED, 0x999, ".\\UI\\npcmenu.cpp");
+    BOOL bIdentified = D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pUnit, ITEM_FLAG_IDENTIFIED, 0x999, ".\\UI\\npcmenu.cpp");
     return bIdentified;
 }
 
@@ -4024,7 +4024,7 @@ static int sCanItemBeRepaired(::UNIT * pUnit) {
     bCanRepair = D2Common::ITEMS::Items::CheckIfItemHasDurability(pUnit);
     if (bCanRepair) {
       int32_t nMaxDurability;
-      nMaxDurability = D2Common::Stats::StatsEx::GetMaxDurabilityFromUnit(pUnit);
+      nMaxDurability = D2Common::Stats::StatsEx::StatsGetCurrentMaxDurability(pUnit);
       if (nMaxDurability) {
         nCurrentDurability = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_DURABILITY, 0);
         if (nCurrentDurability < nMaxDurability) {
@@ -4036,7 +4036,7 @@ static int sCanItemBeRepaired(::UNIT * pUnit) {
     int nIsStackable = D2Common::ITEMS::Items::IsStackable(pUnit);
     if (nIsStackable) {
       nCurrentDurability = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_QUANTITY, 0);
-      nMaxStack = D2Common::ITEMS::Items::GetMaxStack(pUnit);
+      nMaxStack = D2Common::ITEMS::Items::ITEMSGetMaxStack(pUnit);
       if (nCurrentDurability < nMaxStack) {
         return 1;
       }
@@ -4558,14 +4558,14 @@ BOOL __fastcall CalcItemTransactionCost(::UNIT * pUnit, int32_t nTransactionMode
         return 0;
       }
 
-      ::UNIT* pNpc = GetInteractedUnit();
+      ::UNIT* pNpc = UINPCMenuGetActive();
       const uint32_t nNpcClassId = !pNpc ? -1 : UnitGetClass(pNpc);
       D2Common::DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
       switch (nNpcClassId) {
         case 0xf4:
         case 0xf5:
         case 0x109:
-          if (D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEM_FLAG_IDENTIFIED, 0x999, ".\\UI\\npcmenu.cpp") == 1) {
+          if (D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pUnit, ITEM_FLAG_IDENTIFIED, 0x999, ".\\UI\\npcmenu.cpp") == 1) {
             memset(pszBuffer, 0, 2 * sizeof(*pszBuffer));
             return 1;
           }
@@ -4579,7 +4579,7 @@ BOOL __fastcall CalcItemTransactionCost(::UNIT * pUnit, int32_t nTransactionMode
         case 0x101:
         case 0x1ff:
           if (Inv::IsRepairMode()) {
-            if (!D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEM_FLAG_IDENTIFIED, 0x147b, ".\\UI\\npcmenu.cpp")) {
+            if (!D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pUnit, ITEM_FLAG_IDENTIFIED, 0x147b, ".\\UI\\npcmenu.cpp")) {
               D2Lang::Unicode::UNISYS::toUnicode(pszBuffer, D2Lang::StrTable::strtable::StrGetStringByIndex(0xfb6));
               ui::AppendAsWideChar(pszBuffer, 1);
               return 1;
@@ -4587,7 +4587,7 @@ BOOL __fastcall CalcItemTransactionCost(::UNIT * pUnit, int32_t nTransactionMode
             if (!sCanItemBeRepaired(pUnit)) {
               return 0;
             }
-            ::UNIT* pVendor = GetInteractedUnit();
+            ::UNIT* pVendor = UINPCMenuGetActive();
             *pTransactionCost = D2Common::ITEMS::Items::CalcTransactionCostThunk(UNIT::Player::UnitGetControlUnit(), pUnit, GAME::Game::GetDificulity(), sgUIState.pBitBuffer, !pVendor ? -1 : UnitGetClass(pVendor), 3);
             nStrTableId = 0xd02;
             break;
@@ -4609,7 +4609,7 @@ BOOL __fastcall CalcItemTransactionCost(::UNIT * pUnit, int32_t nTransactionMode
           if (!D2Common::ITEMS::Items::CheckItemDataD2ItemFlagMonster(pUnit)) {
             return 0;
           }
-          ::UNIT* pVendor = GetInteractedUnit();
+          ::UNIT* pVendor = UINPCMenuGetActive();
           *pTransactionCost = D2Common::ITEMS::Items::CalcTransactionCostThunk(UNIT::Player::UnitGetControlUnit(), pUnit, GAME::Game::GetDificulity(), sgUIState.pBitBuffer, !pVendor ? -1 : UnitGetClass(pVendor), 1);
           nStrTableId = 0xd03;
           break;
@@ -5032,7 +5032,7 @@ int __fastcall ShopAction(::UNIT * pUnit, ::UNIT * pItem, DWORD dwSell, DWORD un
           case 0xf6:
           case 0x109:
           case 0x208:
-            if (D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEM_FLAG_IDENTIFIED, 0x999, ".\\UI\\npcmenu.cpp") == 1) {
+            if (D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pItem, ITEM_FLAG_IDENTIFIED, 0x999, ".\\UI\\npcmenu.cpp") == 1) {
               return 0;
             }
             sgUIState.Transaction = 4;
@@ -5460,9 +5460,9 @@ void DrawInteraction() {
       return;
     }
     if (sgUIState.hDialogWaiting) {
-      pNpcUnit = GetInteractedUnit();
+      pNpcUnit = UINPCMenuGetActive();
       if (pNpcUnit) {
-        pNpcUnit = GetInteractedUnit();
+        pNpcUnit = UINPCMenuGetActive();
         if (pNpcUnit && UnitGetClass(pNpcUnit) == 0x202 && !sgUIState.nDialogX) {
           if (!sgUIState.nDialogY) {
             sgUIState.nDialogY = 1;
@@ -5664,7 +5664,7 @@ void __stdcall OpenInteractionDialog() {
         D2Lang::Unicode::UNISYS::sprintf(0x200, wszOptionText, D2Lang::StrTable::strtable::StrGetStringByIndex(0x58a8), pwszMercName, D2Client::Merc::nMercReviveCost);
       } else if (nStringId == 0xd09) {
         const int nHitpoints = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), STATS_HITPOINTS, 0);
-        if (nHitpoints >= D2Common::Stats::StatsEx::GetMaxLifeFromUnit(UNIT::Player::GetPlayerUnitUI())) {
+        if (nHitpoints >= D2Common::Stats::StatsEx::StatsGetCurrentMaxHP(UNIT::Player::GetPlayerUnitUI())) {
           continue;
         }
 
@@ -5860,7 +5860,7 @@ void __stdcall OpenInteraction(::UNIT * pUnit) {
       return;
     }
 
-    ESOUND nSoundId = GAME::Sound::SelectNpcGreetingSound(GetInteractedUnit(), 1);
+    ESOUND nSoundId = GAME::Sound::SelectNpcGreetingSound(UINPCMenuGetActive(), 1);
     if (nSoundId != ESOUND_NONE) {
       UNIT::UnitSnd::StopAllSkillSounds(pUnit);
       Sound::SoundPlaySound(nSoundId, UNIT::Player::GetPlayerUnitUI(), 0, 1, 0);
@@ -6905,12 +6905,12 @@ int __fastcall OnScrollComplete(void * pUserParam, int32_t nReason, int32_t nScr
       if (!nReason || !nScrollState) {
         bIsSideNpc = sInlineNPCIsInteractableSideNpc(sgUIState.nCurrentInteractedNpcClassId);
         if (!bIsSideNpc && nMenuIndex >= 0) {
-          pNpcUnit = GetInteractedUnit();
+          pNpcUnit = UINPCMenuGetActive();
           if (pNpcUnit && nMenuIndex < NPC::D2NpcMenuOptionsCount && NPC::D2NpcMenuOptions[nMenuIndex].bEnabled) {
             sgUIState.CurrentState = NPCUI_MENU;
-            pNpcUnit = GetInteractedUnit();
+            pNpcUnit = UINPCMenuGetActive();
             if (pNpcUnit) {
-              sHandleMenuSelection(GetInteractedUnit(), 1);
+              sHandleMenuSelection(UINPCMenuGetActive(), 1);
               return 1;
             }
 
@@ -7039,7 +7039,7 @@ void __fastcall HandleNpcInteractionPacket(uint8_t nUpdateType, int32_t nUnitGUI
 
     nMessage = D2Common::Text::OverheadGetMessageType0(pOverheadTextPtr, 0);
     nLine = UnitGetClass(pNpcUnit);
-    bMonInteractFlag = D2Common::DATATBLS::MonsterTbls::MonStatsGetFlagsByBitOffset(nLine, MONFLAG_INTERACT);
+    bMonInteractFlag = D2Common::DATATBLS::MonsterTbls::MonsterClassTestFlag(nLine, MONFLAG_INTERACT);
     if (bMonInteractFlag && nLine != 0x219 && nLine != 0x21a && nLine != 0x21b && nLine != 0x20f) {
       UNIT::CUnit::FacePlayer(pNpcUnit);
     }
@@ -7089,7 +7089,7 @@ void __fastcall HandleNpcInteractionPacket(uint8_t nUpdateType, int32_t nUnitGUI
     }
 
     nLine = UnitGetClass(pNpcUnit);
-    bMonInteractFlag = D2Common::DATATBLS::MonsterTbls::MonStatsGetFlagsByBitOffset(nLine, MONFLAG_INTERACT);
+    bMonInteractFlag = D2Common::DATATBLS::MonsterTbls::MonsterClassTestFlag(nLine, MONFLAG_INTERACT);
     if (bMonInteractFlag) {
       bIsSideNpc = sInlineNPCIsInteractableSideNpc(nLine);
       if (bIsSideNpc) {

@@ -18,8 +18,8 @@
         "GetCltMissileByAuraLevel",
         "D2GetSkillCalc",
         "memset",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "GetCooordinates",
         "CreateMissile"
       ],
@@ -217,13 +217,13 @@
       "namespace": "D2Client::SKILLS::SkillsSor",
       "calledFunctions": [
         "CltStFuncCheckTargetInAuraRange",
-        "GetConfirmedTargetUnit",
+        "UnitGetEnemy",
         "D2GetSkillCalc",
         "GetYPos",
         "GetXPos",
         "GetDistanceSquaredXY",
         "UnitGetRoom",
-        "DrlgRoomIsRoomInTown",
+        "DungeonTestRoomTown",
         "CanInteractWith"
       ],
       "usedTypes": [
@@ -307,10 +307,10 @@
         "CheckMissileCollisionAtTarget",
         "UnitGetRoom",
         "DungeonFindRoomGame",
-        "DrlgRoomIsRoomInTown",
+        "DungeonTestRoomTown",
         "memset",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "CreateMissile"
       ],
       "usedTypes": [
@@ -393,9 +393,9 @@
         "CltDoFuncSorOffsetMissileCount",
         "GetCltMissileByAuraLevel",
         "D2GetSkillCalc",
-        "GetConfirmedTargetUnit",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetEnemy",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "memset",
         "GetCooordinates",
         "CreateMissile",
@@ -479,7 +479,7 @@
         "UnitGetRoom",
         "GetCooordinates",
         "DungeonFindRoomGame",
-        "DrlgRoomIsRoomInTown"
+        "DungeonTestRoomTown"
       ],
       "usedTypes": [
         "ROOM",
@@ -557,9 +557,9 @@
         "GetBaseStatValue",
         "GetLine",
         "UnitGetRoom",
-        "DrlgRoomIsRoomInTown",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "DungeonTestRoomTown",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "memset",
         "UnitGetModuloFromSeed",
         "CreateMissile"
@@ -595,10 +595,10 @@
       "calledFunctions": [
         "InitBlizzardState",
         "CltDoFuncSorThunderStormBolt",
-        "GetConfirmedTargetUnit",
+        "UnitGetEnemy",
         "memset",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "CreateMissile",
         "SetPosVectorShifted",
         "SetOffsetVector",
@@ -645,8 +645,8 @@
         "GetMissleById",
         "GetLine",
         "memset",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "CreateMissile",
         "AddOverlayToUnit"
       ],
@@ -706,8 +706,8 @@
         "GetParam1",
         "SetParam1",
         "UnitGetModuloFromSeed",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "CreateFromUnitWithOffset"
       ],
       "usedTypes": [

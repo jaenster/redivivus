@@ -238,7 +238,7 @@ static uint32_t __stdcall sNPCBeginInteraction(::SGAMEDATA * pGame, D2MonsterAiS
       return 0;
     }
 
-    BOOL bInteractable = D2Common::DATATBLS::MonsterTbls::MonStatsGetFlagsByBitOffset(UnitGetClass(pNpcUnit), MONFLAG_INTERACT);
+    BOOL bInteractable = D2Common::DATATBLS::MonsterTbls::MonsterClassTestFlag(UnitGetClass(pNpcUnit), MONFLAG_INTERACT);
     if (!bInteractable) {
       return 1;
     }

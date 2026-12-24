@@ -96,7 +96,7 @@
       ]
     },
     {
-      "name": "GetMaxLevelForSkill",
+      "name": "DataTablesGetSkillMax",
       "address": "004aa8b0",
       "lines": [
         {
@@ -107,7 +107,7 @@
       "namespace": "D2Common::Skills::Skills",
       "definedIn": "D2Common/Txt/Skills.inline.h",
       "calledFunctions": [
-        "GetMaxLevelForSkill"
+        "DataTablesGetSkillMax"
       ],
       "usedTypes": [
         "int32_t"
@@ -121,7 +121,7 @@
       ]
     },
     {
-      "name": "GetManaCostMultiplier",
+      "name": "SkillGetSkillParam1",
       "address": "004c9460",
       "lines": [
         {
@@ -132,7 +132,7 @@
       "namespace": "D2Common::Skills::Skills",
       "definedIn": "D2Common/Txt/Skills.inline.h",
       "calledFunctions": [
-        "GetManaCostMultiplier"
+        "SkillGetSkillParam1"
       ],
       "usedTypes": [
         "int32_t"
@@ -1086,7 +1086,7 @@
       ]
     },
     {
-      "name": "GetOwnerGUID",
+      "name": "SkillsGetItemId",
       "address": "00643ad0",
       "lines": [
         {
@@ -1096,7 +1096,7 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "GetOwnerGUID",
+        "SkillsGetItemId",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1270,7 +1270,7 @@
       ]
     },
     {
-      "name": "GetSkillId",
+      "name": "SkillsGetType",
       "address": "00643ce0",
       "lines": [
         {
@@ -1280,7 +1280,7 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "GetSkillId"
+        "SkillsGetType"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -1379,10 +1379,10 @@
       "calledFunctions": [
         "sCheckItemTypeRequirement",
         "ITEMSIsA",
-        "CheckItemFlag",
+        "ITEMSDataTestFlagsDebug",
         "GetTxtItemTypesShoots",
         "UnitGetStatValueUnchecked",
-        "GetMaxStack",
+        "ITEMSGetMaxStack",
         "StatsGetCurrentStat"
       ],
       "usedTypes": [
@@ -1598,7 +1598,7 @@
       ]
     },
     {
-      "name": "GetSkillLevel",
+      "name": "SkillsGetLevel",
       "address": "006442a0",
       "lines": [
         {
@@ -1608,7 +1608,7 @@
       ],
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
-        "GetSkillLevel",
+        "SkillsGetLevel",
         "sGetLevelBonus",
         "ExperienceGetMaxLevel"
       ],
@@ -3595,7 +3595,7 @@
         "sIsCoordInTown",
         "UnitGetRoom",
         "DungeonFindRoomGame",
-        "DrlgRoomIsRoomInTown"
+        "DungeonTestRoomTown"
       ],
       "usedTypes": [
         "ROOM",
@@ -3642,7 +3642,7 @@
         "exit",
         "GetUnitCollisionPattern",
         "CheckCollisionBlockPlayerType",
-        "GetUnitSizeX",
+        "UnitCalculateSizeX",
         "GetFreeCoordinatesWithNeighboorRooms",
         "HasLineOfSight",
         "sIsCoordInTown"
@@ -3743,7 +3743,7 @@
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
         "StatesRemoveDisguiseStates",
-        "UnitsIsShapeshifted",
+        "StatsUnitIsDisguised",
         "StatsGetState",
         "GetStatsByState",
         "RemoveAndRecalc",
@@ -3847,7 +3847,7 @@
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
         "CalcAttackFrames",
-        "UnitsIsShapeshifted",
+        "StatsUnitIsDisguised",
         "GetWeaponBySkill",
         "CalcWeaponAttackSpeed"
       ],
@@ -3971,7 +3971,7 @@
         "GetParam45WithDiminishing",
         "CalcSkillParam",
         "CalcDiminishingReturns",
-        "GetManaCostMultiplier",
+        "SkillGetSkillParam1",
         "GetSkilParam1",
         "GetSkilParam2",
         "GetSkilParam3",
@@ -3988,7 +3988,7 @@
         "MaxDamage",
         "StatsGetCurrentStat",
         "sGetSkill",
-        "GetSkillLevel",
+        "SkillsGetLevel",
         "EvaluateCalcExpression"
       ],
       "usedTypes": [
@@ -4067,7 +4067,7 @@
       "calledFunctions": [
         "EvalSkillDescCalcCurrentLevel",
         "sGetSkill",
-        "GetSkillLevel",
+        "SkillsGetLevel",
         "EvalDescCalcValue"
       ],
       "usedTypes": [
@@ -4234,7 +4234,7 @@
         "UpdatePassiveSkillStats",
         "sGetSkill",
         "StatsGetState",
-        "GetSkillLevel",
+        "SkillsGetLevel",
         "sGetOrAllocStateStatList",
         "GetBaseStatValue",
         "D2GetSkillCalc",
@@ -4393,7 +4393,7 @@
         "GetPassiveState",
         "SetState",
         "GetFirstSkill",
-        "GetMaxLevelForSkill",
+        "DataTablesGetSkillMax",
         "UpdatePassiveSkillStats",
         "AllocServerMemory",
         "memset"
@@ -4585,7 +4585,7 @@
         "sGetLevelBonus",
         "ExperienceGetMaxLevel",
         "StatsGetState",
-        "UnitsIsShapeshifted",
+        "StatsUnitIsDisguised",
         "StatsGetCurrentStat",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -4624,7 +4624,7 @@
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
         "HasRequiredWeaponOrQuantity",
-        "CanDualWield",
+        "UnitCanCarryTwoWeapons",
         "GetEquippedWeaponInfo",
         "GetTxtItemTypesThrowable",
         "UnitGetStatValueUnchecked",
@@ -4662,7 +4662,7 @@
       "namespace": "D2Common::Skills::Skills",
       "calledFunctions": [
         "sCheckItemChargesRemaining",
-        "GetSkillLevel",
+        "SkillsGetLevel",
         "GetFirstItem",
         "GetCarriedItem",
         "GetNextItem",
@@ -4699,7 +4699,7 @@
       "calledFunctions": [
         "sIsDelayExpired",
         "StatsGetState",
-        "GetSkillLevel",
+        "SkillsGetLevel",
         "D2GetSkillCalc"
       ],
       "usedTypes": [
@@ -4736,7 +4736,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "GetSkillLevel",
+        "SkillsGetLevel",
         "HasRequiredWeaponOrQuantity",
         "sCheckWeaponRequirements",
         "sHasEnoughManaForSkill",

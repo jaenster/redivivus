@@ -864,7 +864,7 @@ void __fastcall SetTimerListIfUnitExists(::UNIT * pUnit, D2TimerStrc * pTimer) {
 }
 
 // 1.14d mac: 0027a244
-D2TimerStrc * __fastcall GetTimerList(::UNIT * pUnit) {
+D2TimerStrc * __fastcall UnitGetEventList(::UNIT * pUnit) {
     if (!pUnit) {
       return nullptr;
     }
@@ -1401,7 +1401,7 @@ void __fastcall SetAlignment(::UNIT * pUnit, uint8_t nAlignment, int32_t nOldAli
     }
 
     int nClassId = UnitGetClass(pUnit);
-    if (!(nClassId == 0x15f || nClassId == 0x160 || nClassId == 0x161 || eAlignNew != 0 || (_bIsRevive = D2Common::Units::CheckFlags(pUnit, UNITFLAG_ISREVIVE) , !_bIsRevive))) {
+    if (!(nClassId == 0x15f || nClassId == 0x160 || nClassId == 0x161 || eAlignNew != 0 || (_bIsRevive = D2Common::Units::UnitTestFlag(pUnit, UNITFLAG_ISREVIVE) , !_bIsRevive))) {
       return;
     }
 
@@ -1932,7 +1932,7 @@ BOOL __fastcall RelocateUnit(::SGAMEDATA * pGame, ::UNIT * pUnit, ROOM * pRoom, 
         }
       }
       if (!bFindFreeSpace) {
-        pRoom = D2Common::Collision::GetFreeCoordinatesWithNeighboorRooms(pRoom, &ptTarget, D2Common::Units::GetUnitSizeX(pUnit), 0x1c09, 0);
+        pRoom = D2Common::Collision::GetFreeCoordinatesWithNeighboorRooms(pRoom, &ptTarget, D2Common::Units::UnitCalculateSizeX(pUnit), 0x1c09, 0);
       }
       if (!pRoom) {
         return 0;
@@ -2028,14 +2028,14 @@ void __fastcall TakeStairs(::SGAMEDATA * pGame, ::UNIT * pTarget, ::UNIT * pObje
 
     pDestRoom = D2Common::Units::UnitGetRoom(pStaircaseUnit);
     sD2SUnitStairs.pRoom = pDestRoom;
-    sD2SUnitStairs.nX = D2Common::Units::GetXPosFromDynamicPathUnit(pStaircaseUnit);
-    sD2SUnitStairs.nY = D2Common::Units::GetYPosFromDynamicPathUnit(pStaircaseUnit);
+    sD2SUnitStairs.nX = D2Common::Units::UnitGetGameX(pStaircaseUnit);
+    sD2SUnitStairs.nY = D2Common::Units::UnitGetGameY(pStaircaseUnit);
     if (UnitGetType(pTarget) != UNIT_PLAYER) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x15c);
       exit(-1);
     }
 
-    pFreeRoom = D2Common::Collision::GetFreeCoordinatesWithNeighboorRooms(pDestRoom, (POINT*)&sD2SUnitStairs, D2Common::Units::GetUnitSizeX(pTarget), 0x1c09, 1);
+    pFreeRoom = D2Common::Collision::GetFreeCoordinatesWithNeighboorRooms(pDestRoom, (POINT*)&sD2SUnitStairs, D2Common::Units::UnitCalculateSizeX(pTarget), 0x1c09, 1);
     if (!pFreeRoom) {
       return;
     }
@@ -2549,7 +2549,7 @@ void __fastcall FreeInventoryItems(::SGAMEDATA * pGame, ::UNIT * pUnit) {
         ITEMS::ItemMode::UnequipItemStats(pGame, pItem, pUnit, 0, 1);
         nTemp = D2Common::INVENTORY::Inventory::ItemGetItemDataD2InventoryGridType(pRemovedItem);
         if (nTemp == 3) {
-          nInvValidResult = D2Common::INVENTORY::Inventory::IsItemLocationValid(pInventory, pItem);
+          nInvValidResult = D2Common::INVENTORY::Inventory::INVENTORYGetItemBodyLocation(pInventory, pItem);
           D2Common::INVENTORY::Inventory::Unknown5(pInventory, nInvValidResult);
         } else {
           bIsActiveCharmResult = D2Common::ITEMS::Items::IsActiveCharm(pItem, pUnit);

@@ -12,7 +12,7 @@
 
 namespace D2Common::Units {
 
-// GetXPosFromDynamicPathUnit as its callers expanded it: forced inline where the original computed the value in place.
+// UnitGetGameX as its callers expanded it: forced inline where the original computed the value in place.
 static D2_FORCEINLINE int32_t GetXPosFromDynamicPathUnitInline(UNIT * pUnit) {
   int32_t nUnitType = pUnit->eType;
   switch (nUnitType) {
@@ -29,7 +29,7 @@ static D2_FORCEINLINE int32_t GetXPosFromDynamicPathUnitInline(UNIT * pUnit) {
   return 0;
 }
 
-// GetYPosFromDynamicPathUnit as its callers expanded it: forced inline where the original computed the value in place.
+// UnitGetGameY as its callers expanded it: forced inline where the original computed the value in place.
 static D2_FORCEINLINE int32_t GetYPosFromDynamicPathUnitInline(UNIT * pUnit) {
   int32_t nUnitType = pUnit->eType;
   switch (nUnitType) {
@@ -58,7 +58,7 @@ static inline UNIT_TYPE GetTypeInline(UNIT * pUnit) {
     return pUnit->eType;
 }
 
-// CheckFlags as the game inlines it at its call sites.
+// UnitTestFlag as the game inlines it at its call sites.
 static inline uint32_t CheckFlagsInline(UNIT * pUnit, eD2UnitFlags nFlags) {
     if (!pUnit) {
       return 0;

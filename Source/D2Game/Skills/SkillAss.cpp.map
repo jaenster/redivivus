@@ -42,7 +42,7 @@
         "SrvStFuncPsychicHammer",
         "GetTargetEx",
         "UnitGetRoom",
-        "DrlgRoomIsRoomInTown"
+        "DungeonTestRoomTown"
       ],
       "usedTypes": [
         "ROOM",
@@ -340,7 +340,7 @@
         "sHandleWarCryStun",
         "GetBaseStatValue",
         "GetSkillByEnum",
-        "GetSkillLevel",
+        "SkillsGetLevel",
         "D2GetSkillCalc",
         "GetGamePointer",
         "GetTargetEx",
@@ -385,7 +385,7 @@
         "AddChargeUpDamageRange",
         "GetBaseStatValue",
         "GetSkillByEnum",
-        "GetSkillLevel",
+        "SkillsGetLevel",
         "GetSkillRange"
       ],
       "usedTypes": [
@@ -427,7 +427,7 @@
         "ApplyChargeUpDamage",
         "GetBaseStatValue",
         "GetSkillByEnum",
-        "GetSkillLevel",
+        "SkillsGetLevel",
         "SetDamageOnEvent",
         "GetSkilParam1"
       ],
@@ -469,7 +469,7 @@
         "sApplyChargeUpConvertDamage",
         "GetBaseStatValue",
         "GetSkillByEnum",
-        "GetSkillLevel",
+        "SkillsGetLevel",
         "SetDamageOnEvent",
         "GetSkillParam4",
         "D2GetSkillCalc",
@@ -1276,7 +1276,7 @@
         "GetBaseStatValue",
         "GetLine",
         "GetSkillByEnum",
-        "GetSkillLevel",
+        "SkillsGetLevel",
         "GetSeed",
         "RollRandomSeed",
         "SetSeed",
@@ -1679,7 +1679,7 @@
         "GetTargetOrCursorPos",
         "UnitGetRoom",
         "DungeonFindRoomGame",
-        "DrlgRoomIsRoomInTown",
+        "DungeonTestRoomTown",
         "CreateSummon",
         "SetSummonBaseStats",
         "ApplySummonBuffs",
@@ -1750,8 +1750,8 @@
         "CreateSummon",
         "StatsGetCurrentStat",
         "SetUnitStat",
-        "GetYPosFromDynamicPathUnit",
-        "GetXPosFromDynamicPathUnit",
+        "UnitGetGameY",
+        "UnitGetGameX",
         "UnitGetRoom",
         "RelocateUnit",
         "CreateAiCmdAndFill",
@@ -2314,7 +2314,7 @@
       "namespace": "D2Game::SKILLS::SkillAss",
       "calledFunctions": [
         "sApplyLevelScaledBuffs",
-        "GetMaxLifeFromUnit",
+        "StatsGetCurrentMaxHP",
         "D2ApplyPercent",
         "SetUnitStat",
         "AllocStatList",
@@ -2483,8 +2483,8 @@
         "D2GetSkillCalc",
         "StatsGetCurrentStat",
         "D2ApplyPercent",
-        "GetYPosFromDynamicPathUnit",
-        "GetXPosFromDynamicPathUnit",
+        "UnitGetGameY",
+        "UnitGetGameX",
         "ApplyAreaDamage"
       ],
       "usedTypes": [
@@ -2572,7 +2572,7 @@
         "MonsterFreeUnitNodes",
         "GetStatsByState",
         "GetBaseStatValue",
-        "GetMaxLifeFromUnit",
+        "StatsGetCurrentMaxHP",
         "StatsGetCurrentStat",
         "D2ApplyPercent",
         "SetUnitStat",
@@ -2632,7 +2632,7 @@
         "FreeStatList",
         "SetTargetUnitForDynamicUnit",
         "StatsGetCurrentStat",
-        "GetMaxLifeFromUnit",
+        "StatsGetCurrentMaxHP",
         "D2AddStatToStatsListEx",
         "D2ApplyPercent",
         "SetUnitStat"
@@ -3009,7 +3009,7 @@
         "SrvDoFuncBladeShieldActivate",
         "GetSkillByEnum",
         "UnitGetRoom",
-        "DrlgRoomIsRoomInTown",
+        "DungeonTestRoomTown",
         "SrvDoFuncBladeShieldSpinDamage"
       ],
       "usedTypes": [

@@ -3012,7 +3012,7 @@ void __stdcall QServerClientDisconnectCallback(int32_t nClientId, char * szFile,
     D2Net::Game::Server::AddClientToHackList(nClientId, szFile, nLine);
 }
 
-// Server join handler: finds game by token, verifies client membership, calls LoadCharacterAndSendGameData (state 1), LoadActAndSetState2 (state 2), PlacePlayerInRoom (state 3). On validation failure sends 0xB4 ConnectionRefused and adds to hack list. Final log "[JOIN 5] Added to game".
+// Server join handler: finds game by token, verifies client membership, calls ClientAddPlayerToGame (state 1), LoadActAndSetState2 (state 2), PlacePlayerInRoom (state 3). On validation failure sends 0xB4 ConnectionRefused and adds to hack list. Final log "[JOIN 5] Added to game".
 // @sourcefile .\GAME\Game.cpp
 // 1.14d mac: 001ac90e
 void __fastcall SrvJoinAct(int32_t nClientId) {
@@ -3027,7 +3027,7 @@ void __fastcall SrvJoinAct(int32_t nClientId) {
         Server::Unlock(pGame);
       } else {
         pClient = Clients::GetClientFromGmeByClientId(pGame, nClientId);
-        pDrlgActNull = Clients::LoadCharacterAndSendGameData(pClient, pGame, 1, nullptr, 0, 0);
+        pDrlgActNull = Clients::ClientAddPlayerToGame(pClient, pGame, 1, nullptr, 0, 0);
         if (pDrlgActNull) {
           ServerCmd::SendConnectionRefused(nClientId, pDrlgActNull);
           Clients::CleanUpClient(pGame, nClientId, 1);
@@ -3207,7 +3207,7 @@ int __stdcall QServerInitServerState() {
 
 // Callback invoked when the character-server (CS) delivers save data for a joining client (JOIN step 3). Accumulates chunked save data; on completion with nCsResult==0 stores file-time fields into pClient and sends state-command 2 to advance the join sequence. On CS error or stale dwPlayerData, triggers disconnect.
 // @sourcefile .\GAME\Game.cpp
-uint32_t __stdcall OnDatabaseCharacterReceived(uint32_t nClientId, void * pSaveData, uint16_t nChunkSize, uint16_t nTotalSize, int32_t nCsResult, uint32_t dwCharFlags, int * pFileTimeData, uint32_t dwPlayerData) {
+uint32_t __stdcall SrvRecvDatabaseCharacter(uint32_t nClientId, void * pSaveData, uint16_t nChunkSize, uint16_t nTotalSize, int32_t nCsResult, uint32_t dwCharFlags, int * pFileTimeData, uint32_t dwPlayerData) {
     ::SGAMEDATA* pGame;
     SCLIENT* pClient;
     SrvLog(6, "[JOIN 3] %d clientid, %d csresult - Recv\'ed char from CS", nClientId, nCsResult);

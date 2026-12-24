@@ -95,8 +95,8 @@ inline UNIT * MonsterNear(TestPlayer & tPlayer, uint32_t nClass, int nDx = 3, in
     if (!pRoom) {
         return nullptr;
     }
-    return D2Game::Quests::QUESTS::SpawnMonsterNearCoords(tPlayer.pGame, D2Common::Units::GetXPosFromDynamicPathUnit(tPlayer.pUnit) + nDx,
-                                                          D2Common::Units::GetYPosFromDynamicPathUnit(tPlayer.pUnit) + nDy, pRoom, 0, nClass);
+    return D2Game::Quests::QUESTS::SpawnMonsterNearCoords(tPlayer.pGame, D2Common::Units::UnitGetGameX(tPlayer.pUnit) + nDx,
+                                                          D2Common::Units::UnitGetGameY(tPlayer.pUnit) + nDy, pRoom, 0, nClass);
 }
 
 // An object of objects.txt row nClass spawned beside the player (SpawnUnitByType, as the room
@@ -106,8 +106,8 @@ inline UNIT * ObjectNear(TestPlayer & tPlayer, int nClass, int nDx = 4, int nDy 
     if (!pRoom) {
         return nullptr;
     }
-    return D2Game::UNIT::SUnit::SpawnUnitByType(tPlayer.pGame, pRoom, UNIT_OBJECT, nClass, D2Common::Units::GetXPosFromDynamicPathUnit(tPlayer.pUnit) + nDx,
-                                                D2Common::Units::GetYPosFromDynamicPathUnit(tPlayer.pUnit) + nDy, 0, 0);
+    return D2Game::UNIT::SUnit::SpawnUnitByType(tPlayer.pGame, pRoom, UNIT_OBJECT, nClass, D2Common::Units::UnitGetGameX(tPlayer.pUnit) + nDx,
+                                                D2Common::Units::UnitGetGameY(tPlayer.pUnit) + nDy, 0, 0);
 }
 
 // True when the unit's quest event list holds pQuest.

@@ -41,11 +41,11 @@ namespace SUnit = D2Game::UNIT::SUnit;
 namespace Dungeon = D2Common::DUNGEON::Dungeon;
 
 int X(UNIT * p) {
-    return D2Common::Units::GetXPosFromDynamicPathUnit(p);
+    return D2Common::Units::UnitGetGameX(p);
 }
 
 int Y(UNIT * p) {
-    return D2Common::Units::GetYPosFromDynamicPathUnit(p);
+    return D2Common::Units::UnitGetGameY(p);
 }
 
 // The level of the room the unit stands in (the client's own room follows on its next update).
@@ -149,7 +149,7 @@ TEST_CASE("loop4 clients: ClientJoinGame2 rebuilds the client's player as the gi
     const int nY = Y(tPlayer.pUnit);
     tPlayer.Drain();
     // ClientJoinGame2 (and ClientJoinGame): the old unit is freed (its collision stays: out first),
-    // a new character of the class is made (LoadCharacterAndSendGameData, not from a save: 0x0B
+    // a new character of the class is made (ClientAddPlayerToGame, not from a save: 0x0B
     // handshake) and placed on the old spot (PlacePlayerInRoom: 0x15 reassign at x, y).
     D2GamePlayersTest::ClearUnitCollision(tPlayer.pUnit);
     Clients::ClientJoinGame2(tPlayer.pGame, tPlayer.pClient, 3);

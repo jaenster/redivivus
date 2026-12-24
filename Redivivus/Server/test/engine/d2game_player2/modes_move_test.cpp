@@ -278,7 +278,7 @@ TEST_CASE("d2game player: periodic regeneration of life, stamina and mana") {
     Modes::PlrModesSetIdleMode(pGame, pUnit, PMODE_NEUTRAL, 0, 0);
     REQUIRE(UnitGetMode(pUnit) == kTownNeutral);
     // Sorceress, CharStats.txt: 40 life, 35 mana, 74 stamina (8 fraction bits).
-    const int32_t nMaxHp = StatsEx::GetMaxLifeFromUnit(pUnit);
+    const int32_t nMaxHp = StatsEx::StatsGetCurrentMaxHP(pUnit);
     const int32_t nMaxMana = StatsEx::GetMaxManaFromUnit(pUnit);
     const int32_t nMaxStamina = StatsEx::GetMaxStaminaFromUnit(pUnit);
     REQUIRE(nMaxHp == 40 << 8);

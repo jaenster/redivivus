@@ -357,7 +357,7 @@
         "DrawHelpButtonTooltip",
         "GetLocaleString",
         "strcpy",
-        "GetKeyForCommand",
+        "CmdTblGetCmd",
         "memset",
         "GetKeyDescForCommand",
         "sprintf",
@@ -383,7 +383,7 @@
       "namespace": "D2Client::UI::Help",
       "calledFunctions": [
         "DrawHelpButton",
-        "GetUIFlag",
+        "UIVisible",
         "GetSeenHelpMenuValue",
         "memset",
         "DrawHelpButtonTooltip",
@@ -549,7 +549,7 @@
       "namespace": "D2Client::UI::Help",
       "calledFunctions": [
         "DrawBackgroundHelpMenu",
-        "GetUIFlag",
+        "UIVisible",
         "SetUIFlag",
         "GetResolutionMode",
         "DrawBorderXpac",

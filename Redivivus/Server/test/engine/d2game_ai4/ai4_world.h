@@ -28,7 +28,7 @@ inline int32_t CastSkill(UNIT * pMon) {
     if (!pSkill) {
         return -1;
     }
-    return (int32_t)D2Common::Skills::GetSkillId(pSkill, (char *)__FILE__, __LINE__);
+    return (int32_t)D2Common::Skills::SkillsGetType(pSkill, (char *)__FILE__, __LINE__);
 }
 
 // The think through ExecuteAiFunc (AiThink 0x005d4160 area): the stun and door checks, AiDecideTarget

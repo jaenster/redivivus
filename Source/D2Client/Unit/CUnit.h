@@ -67,7 +67,7 @@ void __fastcall SetDeadFlag(struct UNIT * pUnit);
 int __fastcall IsActive(struct UNIT * pUnit);
 // Returns true if the unit is in a "dead/dying" animation state, per unit type: player=Dead anim, monster=Kick anim (unless unflatDead flag set), object=DrawUnder flags or Walk+flag, missile=UNITFLAG_ISDEAD, item=Run anim. Returns false for null unit or no match.
 int32_t __fastcall IsAlive(struct UNIT * pUnit);
-struct UNIT * __fastcall GetConfirmedTargetUnit(struct UNIT * pUnit);
+struct UNIT * __fastcall UnitGetEnemy(struct UNIT * pUnit);
 void __fastcall FreeLightMap(struct UNIT * pUnit);
 void __fastcall IterateServerUnitsWithCallback(fnUnitIterCallback pfnUnitFunction);
 void __fastcall IterateMissilesWithCallback(fnUnitIterCallback pfnUnitFunction);
@@ -116,7 +116,7 @@ struct UNIT * __fastcall CreateMissileOrMonster(int32_t nMonstatId, int32_t nX, 
 void __fastcall CreateUnitsForMissiles(struct ROOM * pRoom);
 // Client-side hit-test: determines whether a screen-space click at (nClickX,nClickY) lands on the given unit and whether that unit is a valid selection/interaction target for the local player. Honors split-screen border halves, skips uninteractable/hidden units, validates interactability (CanInteractWith / owned-pet / allied / active-skill select proc), then performs geometric containment using monster hit-test rectangle (monstats2 noGfxHitTest box), object collision/door sprite bounds, item run-mode + hold-alt rules, warp click areas, or per-piece sprite-bounds iteration for multi-piece gfx. Returns nonzero if the click selects the unit, 0 otherwise. pObjectsTxt out-param scratch.
 // @sourcefile .\UNIT\CUnit.cpp
-uint32_t __fastcall HitTestScreen(struct UNIT * pUnit, int32_t nClickX, int32_t nClickY, struct D2ObjectsTxt * pObjectsTxt);
+uint32_t __fastcall UnitTestSelect(struct UNIT * pUnit, int32_t nClickX, int32_t nClickY, struct D2ObjectsTxt * pObjectsTxt);
 // Removes all items from pUnit's inventory: for each item, strips its stats from the owner via RemoveItemStatsFromOwner, then removes it from the server-side hash table. If bCheckInventory!=0, skips items that are genuinely still in the inventory. Halts on type mismatch or broken inventory linkage.
 void __fastcall FreeInventory(struct UNIT * pUnit, int32_t bCheckInventory);
 #endif // D2_MODULE_D2Client

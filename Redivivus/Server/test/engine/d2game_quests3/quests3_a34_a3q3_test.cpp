@@ -89,7 +89,7 @@ TEST_CASE("quests: A3Q3 Ormus' ring is level 0x23 in Nightmare and 0x4b in Hell"
         UNIT * pRing = D2Game::ITEMS::Items::Drop::HasQuestItem(pGame, tPlayer.pUnit, kRing);
         REQUIRE(pRing);
         CHECK(D2Common::ITEMS::Items::GetItemDataItemLevel(pRing) == 0x23);
-        CHECK(D2Common::ITEMS::Items::GetItemQuality(pRing) == QUALITY_RARE);
+        CHECK(D2Common::ITEMS::Items::ITEMSDataGetModType(pRing) == QUALITY_RARE);
         // Step0x07 missing: no completion yet
         CHECK_FALSE(Has(pRecord, QUEST_BladeOfTheOldReligion, QUESTSTATE_Completed));
         TakeQuestItem(tPlayer, kRing);

@@ -305,7 +305,7 @@ void __stdcall PopulateList() {
       gaWaypointVisited[WaypointCurrentSelectedAct].bInitialized = 1;
       for (int eLevel = gaWaypointVisited[WaypointCurrentSelectedAct].eFirstLevel; eLevel <= (int)gaWaypointVisited[WaypointCurrentSelectedAct].eLastLevel; ++eLevel) {
         int16_t nWaypointId;
-        if (D2Common::Waypoints::FindWaypointIdByLevelId(eLevel, &nWaypointId)) {
+        if (D2Common::Waypoints::WaypointRecordConvertLevelId(eLevel, &nWaypointId)) {
           uint8_t nWaypoint = (uint8_t)nWaypointId;
           if (gaWaypointVisited[WaypointCurrentSelectedAct].nMinWaypoint == 0xff) {
             gaWaypointVisited[WaypointCurrentSelectedAct].nMinWaypoint = nWaypoint;
@@ -318,7 +318,7 @@ void __stdcall PopulateList() {
 
     for (int i = gaWaypointVisited[WaypointCurrentSelectedAct].nMinWaypoint; i <= gaWaypointVisited[WaypointCurrentSelectedAct].nMaxWaypoint; ++i) {
       uint16_t nWaypointId = (uint16_t)i;
-      if (D2Common::Waypoints::CheckWaypoint(D2Client::Waypoint::pWaypoint, nWaypointId)) {
+      if (D2Common::Waypoints::WaypointRecordTestFlag(D2Client::Waypoint::pWaypoint, nWaypointId)) {
         eD2LevelId eLevel;
         if (D2Common::Waypoints::FindLevelIdByWaypointId(nWaypointId, &eLevel)) {
           gaWaypointListEntries[MaximumAmountOfWaypointInSelectedAct].eLevelId = eLevel;

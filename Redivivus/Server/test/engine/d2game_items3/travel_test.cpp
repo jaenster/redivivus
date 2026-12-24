@@ -19,7 +19,7 @@ constexpr int kTownPortal = 0x3b;
 
 int16_t WaypointId(eD2LevelId eLevel) {
     int16_t nId = -1;
-    REQUIRE(D2Common::Waypoints::FindWaypointIdByLevelId(eLevel, &nId));
+    REQUIRE(D2Common::Waypoints::WaypointRecordConvertLevelId(eLevel, &nId));
     return nId;
 }
 
@@ -48,10 +48,10 @@ TEST_CASE("d2game items3: 0x49 takes an enabled waypoint to its level and back t
     CHECK(WaypointId(LEVEL_RogueEncampment) == 0);
 
     // sPlayerCanInteractWithWaypoint: an unknown GUID is bad target, a level past levels.txt bad
-    // params, a waypoint the player has not found bad data (CheckWaypoint answers 0).
+    // params, a waypoint the player has not found bad data (WaypointRecordTestFlag answers 0).
     CHECK(Send(tPlayer, TakeWaypoint(0x7fffff00, LEVEL_ColdPlains)) == kBadTarget);
     CHECK(Send(tPlayer, TakeWaypoint(pWp->dwId, 0x7fff)) == kBadParams);
-    if (!D2Common::Waypoints::CheckWaypoint(pWaypoints, (uint16_t)nColdPlains)) {
+    if (!D2Common::Waypoints::WaypointRecordTestFlag(pWaypoints, (uint16_t)nColdPlains)) {
         CHECK(Send(tPlayer, TakeWaypoint(pWp->dwId, LEVEL_ColdPlains)) == kBadData);
         CHECK(LevelOf(pUnit) == LEVEL_RogueEncampment);
     }

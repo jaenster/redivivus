@@ -21,11 +21,11 @@ namespace msg4_net {
 namespace PlayerMsg = D2Game::PLAYER::PlayerMsg;
 
 uint16_t X(UNIT * p) {
-    return (uint16_t)D2Common::Units::GetXPosFromDynamicPathUnit(p);
+    return (uint16_t)D2Common::Units::UnitGetGameX(p);
 }
 
 uint16_t Y(UNIT * p) {
-    return (uint16_t)D2Common::Units::GetYPosFromDynamicPathUnit(p);
+    return (uint16_t)D2Common::Units::UnitGetGameY(p);
 }
 
 }  // namespace msg4_net
@@ -96,7 +96,7 @@ TEST_CASE("msg4: cast net messages carry the current skill at the target or the 
     // The left skill, Attack (skill 0, level 1 on a new character).
     D2SkillStrc * pAttack = D2Common::Skills::GetLeftSkill(tB.pUnit->pSkillsList);
     REQUIRE(pAttack != nullptr);
-    REQUIRE(D2Common::Skills::GetSkillId(pAttack, (char *)__FILE__, __LINE__) == 0);
+    REQUIRE(D2Common::Skills::SkillsGetType(pAttack, (char *)__FILE__, __LINE__) == 0);
     D2Common::Units::SetCurrentSkill(tB.pUnit, pAttack);
     D2Common::Units::SetTargetUnitForPlayerOrMonster(tB.pUnit, nullptr);
     // No target: 0x4d [4d][type][guid][skill u32][level][x][y][unused] at B's path step.

@@ -208,8 +208,8 @@ TEST_CASE("d2common: warps keep their position and target on the static path") {
     Units::SetTargetXYForWarp(&w->u, 900, 901);
     CHECK(w->stat.nScreenX == 900);
     CHECK(w->stat.nScreenY == 901);
-    CHECK(Units::GetUnitSizeX(&w->u) == 0);
-    CHECK(Units::GetUnitSizeY(&w->u) == 0);
+    CHECK(Units::UnitCalculateSizeX(&w->u) == 0);
+    CHECK(Units::UnitCalculateSizeY(&w->u) == 0);
     CHECK(Units::GetCollisionType(&w->u) == 1);
     free(w);
 }
@@ -218,15 +218,15 @@ TEST_CASE("d2common: unit sizes and collision types by unit type") {
     D2cTestUnit * pl = D2cMakeUnitAt(UNIT_PLAYER, 0, 0);
     D2cTestUnit * it = D2cMakeUnitAt(UNIT_ITEM, 0, 0);
     D2cTestUnit * ob = D2cMakeUnitAt(UNIT_OBJECT, 0, 0);
-    CHECK(Units::GetUnitSizeX(&pl->u) == 2);
-    CHECK(Units::GetUnitSizeY(&pl->u) == 2);
-    CHECK(Units::GetUnitSizeX(&it->u) == 1);
-    CHECK(Units::GetUnitSizeY(&it->u) == 1);
-    CHECK(Units::GetUnitSizeX(nullptr) == 0);
+    CHECK(Units::UnitCalculateSizeX(&pl->u) == 2);
+    CHECK(Units::UnitCalculateSizeY(&pl->u) == 2);
+    CHECK(Units::UnitCalculateSizeX(&it->u) == 1);
+    CHECK(Units::UnitCalculateSizeY(&it->u) == 1);
+    CHECK(Units::UnitCalculateSizeX(nullptr) == 0);
     ob->objTxt.SizeX = 3;
     ob->objTxt.SizeY = 4;
-    CHECK(Units::GetUnitSizeX(&ob->u) == 3);
-    CHECK(Units::GetUnitSizeY(&ob->u) == 4);
+    CHECK(Units::UnitCalculateSizeX(&ob->u) == 3);
+    CHECK(Units::UnitCalculateSizeY(&ob->u) == 4);
 
     CHECK(Units::GetCollisionType(&it->u) == 0x200);
     pl->dyn.nCollisionFlag = 0x80;
@@ -469,11 +469,11 @@ TEST_CASE("d2common: dual wielding is for barbarians and assassins; the stash ho
     for (int nClass = 0; nClass < 7; ++nClass) {
         pl->u.nClassId = nClass;
         CAPTURE(nClass);
-        CHECK(Units::CanDualWield(&pl->u) == aExpected[nClass]);
+        CHECK(Units::UnitCanCarryTwoWeapons(&pl->u) == aExpected[nClass]);
     }
-    CHECK(Units::CanDualWield(nullptr) == 0);
+    CHECK(Units::UnitCanCarryTwoWeapons(nullptr) == 0);
     D2cTestUnit * it = D2cMakeUnitAt(UNIT_ITEM, 0, 0);
-    CHECK(Units::CanDualWield(&it->u) == 0);
+    CHECK(Units::UnitCanCarryTwoWeapons(&it->u) == 0);
     // The 1.13c/1.14d stash gold cap, whatever the unit.
     CHECK(Units::GetStashGoldLimit(&pl->u) == 2500000);
     CHECK(Units::GetStashGoldLimit(nullptr) == 2500000);
@@ -685,11 +685,11 @@ TEST_CASE("d2common: the nearest unit passing a test is found across the near ro
     Link(&r.a, near1);
     Link(&r.b, near2);
     Link(&r.a, item);
-    CHECK(Finds::GetNearestTestedUnit(&self->u, 110, 210, 0, AcceptOtherMonsters) == &near1->u);
+    CHECK(Finds::UnitFindNearestXY(&self->u, 110, 210, 0, AcceptOtherMonsters) == &near1->u);
     // From (121,210) the one in room B is nearer.
-    CHECK(Finds::GetNearestTestedUnit(&self->u, 121, 210, 0, AcceptOtherMonsters) == &near2->u);
+    CHECK(Finds::UnitFindNearestXY(&self->u, 121, 210, 0, AcceptOtherMonsters) == &near2->u);
     // A range of 3 leaves none: (114,210) is 4 away.
-    CHECK(Finds::GetNearestTestedUnit(&self->u, 110, 210, 3, AcceptOtherMonsters) == nullptr);
+    CHECK(Finds::UnitFindNearestXY(&self->u, 110, 210, 3, AcceptOtherMonsters) == nullptr);
     free(self);
     free(near1);
     free(near2);

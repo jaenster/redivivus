@@ -68,7 +68,7 @@ inline D2SkillDescTxt * __fastcall GetSkillDescription(eD2Skills eSkillId) {
 
 #ifndef D2_DEFINED_INLINE_004aa8b0
 #define D2_DEFINED_INLINE_004aa8b0
-__attribute__((noinline)) inline int32_t __fastcall GetMaxLevelForSkill(int32_t skillId) {
+__attribute__((noinline)) inline int32_t __fastcall DataTablesGetSkillMax(int32_t skillId) {
     int32_t nMaxLevel;
     if (!(skillId < 0 || skillId >= ITEMS::Items::sgptDataTable->nNumSkills || (nMaxLevel = (int32_t)ITEMS::Items::sgptDataTable->pTxtSkills[skillId].maxlvl , nMaxLevel <= 0))) {
       return nMaxLevel;
@@ -81,7 +81,7 @@ __attribute__((noinline)) inline int32_t __fastcall GetMaxLevelForSkill(int32_t 
 
 #ifndef D2_DEFINED_INLINE_004c9460
 #define D2_DEFINED_INLINE_004c9460
-inline int32_t __fastcall GetManaCostMultiplier(int32_t nSkillId) {
+inline int32_t __fastcall SkillGetSkillParam1(int32_t nSkillId) {
     D2SkillsTxt* pSkillsTxt = nSkillId >= 0 && nSkillId < ITEMS::Items::sgptDataTable->nNumSkills ? ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
     if (!pSkillsTxt) {
       return 0;

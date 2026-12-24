@@ -24,7 +24,7 @@ typedef uint32_t eD2UnitStat;
 namespace D2Common::DATATBLS::ItemStats {
 
 // Function declarations
-__attribute__((noinline)) inline struct D2ItemStatCostTxt * __fastcall ItemStatCostGetLine(eD2UnitStat eUnitStat);
+__attribute__((noinline)) inline struct D2ItemStatCostTxt * __fastcall DataTablesGetStatsDesc(eD2UnitStat eUnitStat);
 void __stdcall SetState(struct UNIT * pUnit, eD2States eState, int32_t bSet);
 // No register arguments: ECX is loaded from pUnit [EBP+8] at 00639df3 before any use (1.14d asm).
 BOOL __stdcall StatsGetState(struct UNIT * pUnit, eD2States eState);
@@ -47,7 +47,7 @@ BOOL __stdcall StatesHasDamRedFlagState(struct UNIT * pUnit);
 BOOL __stdcall StatesHasAttBlueFlagState(struct UNIT * pUnit);
 BOOL __stdcall StatesHasAttRedFlagState(struct UNIT * pUnit);
 // Returns (pUnit->eUnitFlagsEx >> 3) & 1, the UNITFLAGEX_ISSHAPESHIFTED bit; 0 for a NULL unit. Evidence: 0063a40e MOV EAX,[EAX+0xc8]; SHR 3; AND 1.
-BOOL __stdcall UnitsIsShapeshifted(struct UNIT * pUnit);
+BOOL __stdcall StatsUnitIsDisguised(struct UNIT * pUnit);
 uint32_t __stdcall CheckStateFlagArray11(eD2States eState);
 uint32_t __stdcall CheckStateFlagArray12(uint32_t nStateId);
 uint32_t __stdcall StatesDoesStateStayOnDeath(struct UNIT * pUnit, int nStateId);
@@ -70,7 +70,7 @@ BOOL __stdcall StatesHasGreenFlagState(struct UNIT * pUnit);
 BOOL __stdcall CheckUnitHasStateFlagIndex(struct UNIT * pUnit, uint32_t nFlagArrayIdx);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
-uint32_t __stdcall GetStateGfxFlag(struct UNIT * pUnit, eD2States eState);
+uint32_t __stdcall StatsTestStateChanged(struct UNIT * pUnit, eD2States eState);
 void __stdcall StatesMoveToGfxFlags(struct UNIT * pUnit, uint32_t * pMaskWords);
 uint32_t __stdcall CheckStateFlagArray4(eD2States eState);
 uint32_t __stdcall CheckStateFlagArray2(eD2States eState);

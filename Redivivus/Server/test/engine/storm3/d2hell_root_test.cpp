@@ -321,7 +321,7 @@ TEST_CASE("d2hell: the archive file wrappers read and seek books.bin") {
     REQUIRE(D2Hell::CheckIfFileExists(nullptr, szName, &pFile, 0));
     REQUIRE(pFile != nullptr);
     DWORD dwHigh = 0xdead;
-    CHECK(D2Hell::D2FileGetFileSize(nullptr, pFile, &dwHigh) == 100u);
+    CHECK(D2Hell::ArchiveGetFileSize(nullptr, pFile, &dwHigh) == 100u);
     CHECK(dwHigh == 0u);
     CHECK(D2Hell::D2FileSeekFile(nullptr, pFile, 60, nullptr, 0) == 60u);
     uint8_t aTail[40];

@@ -1005,7 +1005,7 @@
       ]
     },
     {
-      "name": "GetTimerList",
+      "name": "UnitGetEventList",
       "address": "00553980",
       "lines": [
         {
@@ -1015,7 +1015,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnit",
       "calledFunctions": [
-        "GetTimerList"
+        "UnitGetEventList"
       ],
       "usedTypes": [
         "D2TimerStrc",
@@ -1689,7 +1689,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "CheckFlags",
+        "UnitTestFlag",
         "GetStatsByState",
         "AllocStatList",
         "SetState",
@@ -2260,7 +2260,7 @@
         "RelocateUnit",
         "UnitGetRoom",
         "DungeonFindRoomGame",
-        "GetUnitSizeX",
+        "UnitCalculateSizeX",
         "GetFreeCoordinatesWithNeighboorRooms",
         "GetCollisionMaskAt",
         "RoomLinkUnitToUpdateList",
@@ -2338,9 +2338,9 @@
         "TakeStairs",
         "UnitGetRoom",
         "TakeStairsInternal",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
-        "GetUnitSizeX",
+        "UnitGetGameX",
+        "UnitGetGameY",
+        "UnitCalculateSizeX",
         "GetFreeCoordinatesWithNeighboorRooms",
         "DrlgRoomGetLevelIdFromRoom",
         "CheckSpecialLevelCondition",
@@ -2787,7 +2787,7 @@
         "GetCarriedItem",
         "UnequipItemStats",
         "ItemGetItemDataD2InventoryGridType",
-        "IsItemLocationValid",
+        "INVENTORYGetItemBodyLocation",
         "Unknown5",
         "IsActiveCharm",
         "GetContainingInventoryPage",

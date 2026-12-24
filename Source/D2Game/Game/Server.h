@@ -509,7 +509,7 @@ void __fastcall SetGameName(::SGAMEDATA * pGame, char * szGameName, uint32_t dwF
 void __fastcall SrvJoinGame(int32_t nClientId, uint16_t nGameToken, uint8_t byCharClass, char * szPlayerName, uint32_t dwCharFlags, char * pAccountName, uint32_t dwRealmData, uint8_t byLanguage, uint32_t dwCharData1, uint32_t dwCharData2, uint32_t dwCharData3, uint32_t dwCharData4, uint32_t dwCharData5);
 ::SGAMEDATA * __fastcall FindGameByClientId(int32_t nClientId);
 void __stdcall QServerClientDisconnectCallback(int32_t nClientId, char * szFile, int32_t nLine);
-// Server join handler: finds game by token, verifies client membership, calls LoadCharacterAndSendGameData (state 1), LoadActAndSetState2 (state 2), PlacePlayerInRoom (state 3). On validation failure sends 0xB4 ConnectionRefused and adds to hack list. Final log "[JOIN 5] Added to game".
+// Server join handler: finds game by token, verifies client membership, calls ClientAddPlayerToGame (state 1), LoadActAndSetState2 (state 2), PlacePlayerInRoom (state 3). On validation failure sends 0xB4 ConnectionRefused and adds to hack list. Final log "[JOIN 5] Added to game".
 // @sourcefile .\GAME\Game.cpp
 void __fastcall SrvJoinAct(int32_t nClientId);
 void __fastcall QServerAlternativeDisconnect(uint32_t nClientId, uint32_t nDisconnectReason);
@@ -522,7 +522,7 @@ void __fastcall LeaveServer2(uint32_t nClientId, int32_t bBroadcastLeave);
 void __fastcall LeaveServer(::SGAMEDATA * pQServer, struct SCLIENT * nClientToken);
 // Callback invoked when the character-server (CS) delivers save data for a joining client (JOIN step 3). Accumulates chunked save data; on completion with nCsResult==0 stores file-time fields into pClient and sends state-command 2 to advance the join sequence. On CS error or stale dwPlayerData, triggers disconnect.
 // @sourcefile .\GAME\Game.cpp
-uint32_t __stdcall OnDatabaseCharacterReceived(uint32_t nClientId, void * pSaveData, uint16_t nChunkSize, uint16_t nTotalSize, int32_t nCsResult, uint32_t dwCharFlags, int * pFileTimeData, uint32_t dwPlayerData);
+uint32_t __stdcall SrvRecvDatabaseCharacter(uint32_t nClientId, void * pSaveData, uint16_t nChunkSize, uint16_t nTotalSize, int32_t nCsResult, uint32_t dwCharFlags, int * pFileTimeData, uint32_t dwPlayerData);
 // CreateBattleNetGame - Creates BNet multiplayer game. Same subsystem init as SP but with 0x8000 pool size. Registers token on QSERVER, sets game metadata (name/pass/desc/difficulty/expansion/itemformat/seed).
 // @sourcefile .\GAME\Game.cpp
 uint32_t __stdcall CreateBattleNetGame(char * szGameName, char * szGamePassword, char * szGameDescription, eD2ArenaFlags flags, uint8_t bTemplate, uint8_t bReserved, uint8_t bLadder, uint16_t * pServerTokenOut);

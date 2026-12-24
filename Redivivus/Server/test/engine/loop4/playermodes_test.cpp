@@ -65,11 +65,11 @@ TEST_CASE("loop4 modes: an emptied magic javelin stack breaks instead of leaving
     REQUIRE(CItems::CheckItemDataItemQualityIsMagicOrBetter(pHand));
     char szFile[] = "loop4_modes";
     SetStat(pHand, STATS_QUANTITY, 0);
-    REQUIRE_FALSE(CItems::CheckItemFlag(pHand, ITEM_FLAG_BROKEN, __LINE__, szFile));
+    REQUIRE_FALSE(CItems::ITEMSDataTestFlagsDebug(pHand, ITEM_FLAG_BROKEN, __LINE__, szFile));
     // A weapon of magic quality or better: BreakItem (ITEM_FLAG_BROKEN), and it stays in the slot.
     Modes::PlrModesCheckWeaponQuantityAndDurability(Town().pGame, tHero.pPlayer);
     CHECK(InHand(tHero.pPlayer) == pHand);
-    CHECK(CItems::CheckItemFlag(pHand, ITEM_FLAG_BROKEN, __LINE__, szFile));
+    CHECK(CItems::ITEMSDataTestFlagsDebug(pHand, ITEM_FLAG_BROKEN, __LINE__, szFile));
 }
 
 TEST_CASE("loop4 modes: the weapon check leaves the selected skills selected") {
@@ -86,8 +86,8 @@ TEST_CASE("loop4 modes: the weapon check leaves the selected skills selected") {
     D2Game::SKILLS::SkillsServer::SelectSkill(tHero.pPlayer, 1, (eD2Skills)kMagicArrow, (uint32_t)-1);
     REQUIRE(D2Common::Units::GetRightSkill(tHero.pPlayer) != nullptr);
     REQUIRE(D2Common::Units::GetLeftSkill(tHero.pPlayer) != nullptr);
-    CHECK((int)D2Common::Skills::GetSkillId(D2Common::Units::GetRightSkill(tHero.pPlayer), szFile, __LINE__) == kJab);
+    CHECK((int)D2Common::Skills::SkillsGetType(D2Common::Units::GetRightSkill(tHero.pPlayer), szFile, __LINE__) == kJab);
     Modes::PlrModesCheckWeaponQuantityAndDurability(Town().pGame, tHero.pPlayer);
-    CHECK((int)D2Common::Skills::GetSkillId(D2Common::Units::GetRightSkill(tHero.pPlayer), szFile, __LINE__) == kJab);
-    CHECK((int)D2Common::Skills::GetSkillId(D2Common::Units::GetLeftSkill(tHero.pPlayer), szFile, __LINE__) == kMagicArrow);
+    CHECK((int)D2Common::Skills::SkillsGetType(D2Common::Units::GetRightSkill(tHero.pPlayer), szFile, __LINE__) == kJab);
+    CHECK((int)D2Common::Skills::SkillsGetType(D2Common::Units::GetLeftSkill(tHero.pPlayer), szFile, __LINE__) == kMagicArrow);
 }

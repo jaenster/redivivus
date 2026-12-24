@@ -203,8 +203,8 @@ TEST_CASE("units4: processing the update list clears the commands and deletes it
     // 0x20 2 8 0x80 0x40 1 0x200 0x40000 - not ITEM_FLAG_BROKEN (0x100), which stays.
     UItem::ProcessInventoryUpdates(pGame, tHero.pPlayer);
     CHECK(CItems::GetItemDataD2ItemCmd(pItem) == 0u);
-    CHECK(CItems::CheckItemFlag(pItem, ITEM_FLAG_RECREATE, 0, (char *)"") == 0);
-    CHECK(CItems::CheckItemFlag(pItem, ITEM_FLAG_BROKEN, 0, (char *)"") != 0);
+    CHECK(CItems::ITEMSDataTestFlagsDebug(pItem, ITEM_FLAG_RECREATE, 0, (char *)"") == 0);
+    CHECK(CItems::ITEMSDataTestFlagsDebug(pItem, ITEM_FLAG_BROKEN, 0, (char *)"") != 0);
     CItems::EditItemDataItemFlag(pItem, ITEM_FLAG_BROKEN, 0);
     CHECK(Inv::GetUpdates(pInv) == nullptr);
     CHECK_FALSE(UItem::HasPendingInventoryUpdates(pGame, tHero.pPlayer));

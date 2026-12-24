@@ -907,7 +907,7 @@
         "SkillSelectProcIsConvertibleCorpse",
         "D2CheckIfCorpseIsConsumable",
         "CanBeConverted",
-        "MonStatsGetBaseId"
+        "MonsterGetClassBase"
       ],
       "usedTypes": [
         "UNIT",
@@ -974,7 +974,7 @@
       "calledFunctions": [
         "sSkillCheckActiveSkillSelectProc",
         "GetLeftSkill",
-        "GetSkillId",
+        "SkillsGetType",
         "sSkillExecuteSelectProc",
         "GetRightSkill"
       ],
@@ -1432,7 +1432,7 @@
       ]
     },
     {
-      "name": "GetConfirmedTargetUnit",
+      "name": "UnitGetEnemy",
       "address": "004648f0",
       "lines": [
         {
@@ -1442,7 +1442,7 @@
       ],
       "namespace": "D2Client::UNIT::CUnit",
       "calledFunctions": [
-        "GetConfirmedTargetUnit",
+        "UnitGetEnemy",
         "ConfirmTarget",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -1931,7 +1931,7 @@
       "calledFunctions": [
         "SkillIsTargetOwnedPet",
         "GetLeftSkill",
-        "GetSkillId",
+        "SkillsGetType",
         "GetLine",
         "GetRightSkill",
         "GetRosterOwnerGUID"
@@ -1968,7 +1968,7 @@
       "calledFunctions": [
         "SkillIsTargetAlliedUnit",
         "GetLeftSkill",
-        "GetSkillId",
+        "SkillsGetType",
         "GetRightSkill",
         "GetRosterOwnerGUID",
         "CheckPlayersInSameParty"
@@ -2017,7 +2017,7 @@
         "GetFlags",
         "SetFlags",
         "SetOrClearFlag0x2000",
-        "DrlgRoomIsRoomInTown",
+        "DungeonTestRoomTown",
         "ChangeAnimMode"
       ],
       "usedTypes": [
@@ -2127,7 +2127,7 @@
         "LoadActPalette",
         "PaletteSetAct",
         "GetCollisionMaskAt",
-        "GetUnitSizeX",
+        "UnitCalculateSizeX",
         "GetFreeCoordinatesWithNeighboorRooms",
         "GetCollisionTypeAt",
         "SetRefreshDelay",
@@ -2306,8 +2306,8 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "GetTargetUnit",
-        "GetYPosFromDynamicPathUnit",
-        "GetXPosFromDynamicPathUnit",
+        "UnitGetGameY",
+        "UnitGetGameX",
         "SetDirectionToTarget"
       ],
       "usedTypes": [
@@ -2341,7 +2341,7 @@
         "IsAllyOf",
         "CanInteractWith",
         "UnitGetRoom",
-        "DrlgRoomIsRoomInTown",
+        "DungeonTestRoomTown",
         "GetRosterOwnerGUID",
         "IsActive",
         "CheckPlayerCanLoot",
@@ -2951,7 +2951,7 @@
       ]
     },
     {
-      "name": "HitTestScreen",
+      "name": "UnitTestSelect",
       "address": "00466870",
       "lines": [
         {
@@ -2961,7 +2961,7 @@
       ],
       "namespace": "D2Client::UNIT::CUnit",
       "calledFunctions": [
-        "HitTestScreen",
+        "UnitTestSelect",
         "GetMouseX",
         "DrawGetTypeOfBorder",
         "CanInteractWith",
@@ -2969,7 +2969,7 @@
         "SkillIsTargetAlliedUnit",
         "sSkillCheckActiveSkillSelectProc",
         "IsActive",
-        "CheckFlags",
+        "UnitTestFlag",
         "GetAnimOrSeqMode",
         "GetStateTransformGfx",
         "GetScreenX",
@@ -2977,7 +2977,7 @@
         "MonStatsGetMonStats2",
         "IsUnitInsideBounds",
         "ObjectsGetLine",
-        "GetUIFlag",
+        "UIVisible",
         "WarpIsPointInClickArea",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",

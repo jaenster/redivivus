@@ -248,7 +248,7 @@ void __stdcall InputDialogMouseUp(PARAMS * pMsg) {
     D2DialogStrc* pDialog = sgpActiveDialog;
     int nMouseX = pMsg->lparam.sMousePos.nMouseX;
     int nMouseY = pMsg->lparam.sMousePos.nMouseY;
-    BOOL bMiniPanelFlag = ui::GetUIFlag(UI_MINIPANEL);
+    BOOL bMiniPanelFlag = ui::UIVisible(UI_MINIPANEL);
     if (!bMiniPanelFlag || (bMiniPanelFlag = MiniPanel::IsMouseInArea(nMouseX, nMouseY) , !bMiniPanelFlag)) {
       ::UIWidget* self;
       pMsg->useresult = 1;
@@ -354,7 +354,7 @@ void __stdcall InputDialogMouseDown(PARAMS * pMsg) {
       iResult = pDialog->pCoords2.x;
       nMouseY = (int32_t)pMsg->lparam.sMousePos.nMouseY;
       if (nMouseX < iResult - 4 || nMouseX > pDialog->nBackgroundWidth + 4 + iResult || (iResult = pDialog->pCoords2.y , nMouseY < iResult - 4) || nMouseY > pDialog->nBackgroundHeight + 4 + iResult) {
-        bMiniPanelFlag = ui::GetUIFlag(UI_MINIPANEL);
+        bMiniPanelFlag = ui::UIVisible(UI_MINIPANEL);
         if (bMiniPanelFlag) {
           bMiniPanelFlag = MiniPanel::IsMouseInArea(nMouseX, nMouseY);
           if (bMiniPanelFlag) {
@@ -367,7 +367,7 @@ void __stdcall InputDialogMouseDown(PARAMS * pMsg) {
             return;
           }
 
-          bMiniPanelFlag = ui::GetUIFlag(UI_NEWSTATS);
+          bMiniPanelFlag = ui::UIVisible(UI_NEWSTATS);
           if (bMiniPanelFlag) {
             bMiniPanelFlag = ui::IsMouseOnStatButton(Path::DrawGetTypeOfBorder(), nMouseX, nMouseY);
             if (bMiniPanelFlag) {
@@ -377,7 +377,7 @@ void __stdcall InputDialogMouseDown(PARAMS * pMsg) {
             }
           }
 
-          bMiniPanelFlag = ui::GetUIFlag(UI_NEWSKILLS);
+          bMiniPanelFlag = ui::UIVisible(UI_NEWSKILLS);
           if (!bMiniPanelFlag) {
             return;
           }
@@ -427,7 +427,7 @@ void __stdcall InputDialogEscapeKey(PARAMS * pMsg) {
     D2DialogStrc* pDialogActual = sgpActiveDialog;
     if (!sgpActiveDialog->bEscapeOverChat) {
       BOOL bChatBoxFlag;
-      bChatBoxFlag = ui::GetUIFlag(UI_CHATBOX);
+      bChatBoxFlag = ui::UIVisible(UI_CHATBOX);
       if (bChatBoxFlag) {
         return;
       }
@@ -633,7 +633,7 @@ static int sHandleEnterKeyEvent(void * pDialog, uint32_t nKeyCode) {
       uint16_t wKeyCode;
       dwCmdBound = CmdTbl::IsCommandBound(5, 1);
       if (dwCmdBound) {
-        wKeyCode = CmdTbl::GetKeyForCommand(5, 1);
+        wKeyCode = CmdTbl::CmdTblGetCmd(5, 1);
         if (wKeyCode == nKeyCode) {
           return 1;
         }
@@ -641,7 +641,7 @@ static int sHandleEnterKeyEvent(void * pDialog, uint32_t nKeyCode) {
 
       dwCmdBound = CmdTbl::IsCommandBound(5, 0);
       if (dwCmdBound) {
-        wKeyCode = CmdTbl::GetKeyForCommand(5, 0);
+        wKeyCode = CmdTbl::CmdTblGetCmd(5, 0);
         if (wKeyCode == nKeyCode) {
           return 1;
         }
@@ -783,7 +783,7 @@ void __stdcall RegisterHandler() {
     uint16_t nBoundKey;
     uint32_t nKeyCode = CmdTbl::IsCommandBound(0x26, 1);
     if (nKeyCode) {
-      nBoundKey = CmdTbl::GetKeyForCommand(0x26, 1);
+      nBoundKey = CmdTbl::CmdTblGetCmd(0x26, 1);
       if (nBoundKey != 0xffff && nBoundKey <= 0xdf) {
         gsUIDialogFlagInit[0].nMessageOrKeyCode = (int32_t)nBoundKey;
       }
@@ -794,7 +794,7 @@ void __stdcall RegisterHandler() {
       return;
     }
 
-    nBoundKey = CmdTbl::GetKeyForCommand(0x26, 0);
+    nBoundKey = CmdTbl::CmdTblGetCmd(0x26, 0);
     if (!(nBoundKey != 0xffff && nBoundKey <= 0xdf)) {
       return;
     }

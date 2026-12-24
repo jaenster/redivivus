@@ -97,7 +97,7 @@ TEST_CASE("d2common: a sorceress gains 2 mana, 2 life and 1 stamina per bonus po
     CHECK(SE::UnitsCalcCombinedStatValue(sorc, STATS_MAXHP) == (40 << 8) + (6 * 8 << 6));
     CHECK(SE::UnitsCalcCombinedStatValue(sorc, STATS_MAXSTAMINA) == (74 << 8) + (6 * 4 << 6));
     CHECK(SE::GetMaxManaFromUnit(sorc) == (50 << 8) + (10 * 8 << 6));
-    CHECK(SE::GetMaxLifeFromUnit(sorc) == (40 << 8) + (6 * 8 << 6));
+    CHECK(SE::StatsGetCurrentMaxHP(sorc) == (40 << 8) + (6 * 8 << 6));
     CHECK(SE::GetMaxStaminaFromUnit(sorc) == (74 << 8) + (6 * 4 << 6));
 
     // A monster has no charstats row: ops 8 and 9 do nothing for it.
@@ -306,7 +306,7 @@ TEST_CASE("d2common: a spawned monster's caps and an expiring list over frames")
     UNIT * mon = D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, 0, w->nX, w->nY, MMODE_NEUTRAL);
     REQUIRE(mon != nullptr);
     const int nMaxHp = SE::GetUnitStat(mon, STATS_MAXHP, 0);
-    CHECK(SE::GetMaxLifeFromUnit(mon) == nMaxHp);
+    CHECK(SE::StatsGetCurrentMaxHP(mon) == nMaxHp);
     CHECK(SE::StatsGetCurrentStat(mon, STATS_HITPOINTS, 0) == nMaxHp);
     SE::SetUnitStat(mon, STATS_HITPOINTS, nMaxHp + (5 << 8), 0);
     SE::UpdateResourceStats(mon);

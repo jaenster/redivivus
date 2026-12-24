@@ -139,8 +139,8 @@ static void __stdcall sCalcPierce(::UNIT * pUnit, ::UNIT * pUnit2) {
         return nullptr;
       }
 
-      nPosX = D2Common::Units::GetXPosFromDynamicPathUnit(pArgs->hSpawnLocation);
-      nPosY = D2Common::Units::GetYPosFromDynamicPathUnit(pArgs->hSpawnLocation);
+      nPosX = D2Common::Units::UnitGetGameX(pArgs->hSpawnLocation);
+      nPosY = D2Common::Units::UnitGetGameY(pArgs->hSpawnLocation);
     }
 
     ROOM* pSpawnRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pArgs->pOwner), nPosX, nPosY);
@@ -191,8 +191,8 @@ static void __stdcall sCalcPierce(::UNIT * pUnit, ::UNIT * pUnit2) {
           ++nTargetY;
         }
       } else if (pTargetUnit != pArgs->pOwner) {
-        int nOwnerX = D2Common::Units::GetXPosFromDynamicPathUnit(pArgs->pOwner);
-        if (D2Common::Units::GetXPosFromDynamicPathUnit(pTargetUnit) == nOwnerX && D2Common::Units::GetYPosFromDynamicPathUnit(pTargetUnit) == D2Common::Units::GetYPosFromDynamicPathUnit(pArgs->pOwner)) {
+        int nOwnerX = D2Common::Units::UnitGetGameX(pArgs->pOwner);
+        if (D2Common::Units::UnitGetGameX(pTargetUnit) == nOwnerX && D2Common::Units::UnitGetGameY(pTargetUnit) == D2Common::Units::UnitGetGameY(pArgs->pOwner)) {
           pTargetUnit = nullptr;
           ++nTargetX;
           ++nTargetY;
@@ -202,8 +202,8 @@ static void __stdcall sCalcPierce(::UNIT * pUnit, ::UNIT * pUnit2) {
       int nDestX = nTargetX;
       int nDestY = nTargetY;
       if (pTargetUnit) {
-        nDestX = D2Common::Units::GetXPosFromDynamicPathUnit(pTargetUnit);
-        nDestY = D2Common::Units::GetYPosFromDynamicPathUnit(pTargetUnit);
+        nDestX = D2Common::Units::UnitGetGameX(pTargetUnit);
+        nDestY = D2Common::Units::UnitGetGameY(pTargetUnit);
       }
 
       int nDeltaX = nDestX - nPosX;
@@ -348,8 +348,8 @@ void __fastcall SendMissilePacket(SCLIENT * pClient, ::SGAMEDATA * pGame, ::UNIT
     memset(&sPacket, 0, sizeof(sPacket));
     sPacket.nPacketId = 0x73;
     sPacket.nMissileClassId = D2Common::Units::Missile::GetClassId(pUnit);
-    sPacket.nMissileX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-    sPacket.nMissileY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+    sPacket.nMissileX = D2Common::Units::UnitGetGameX(pUnit);
+    sPacket.nMissileY = D2Common::Units::UnitGetGameY(pUnit);
     if (nVelocity) {
       sPacket.nTargetX = D2Common::PATH::DynamicPath::GetXSP1(pUnit->pPath.pDynamicPath);
       sPacket.nTargetY = D2Common::PATH::DynamicPath::GetYSP1(pUnit->pPath.pDynamicPath);

@@ -182,7 +182,7 @@
         "PlrModesTryCancelModeAndMoveToLocation",
         "StatsGetState",
         "GetCurrentSkill",
-        "GetSkillId",
+        "SkillsGetType",
         "GetLine",
         "GetStatsByState",
         "GetBaseStatValue",
@@ -237,7 +237,7 @@
       "calledFunctions": [
         "PlrModesSetIdleMode",
         "UnitGetRoom",
-        "DrlgRoomIsRoomInTown",
+        "DungeonTestRoomTown",
         "ClearAnimTimerEvents",
         "FreeCombatAndChangeAnimMode",
         "SetCurrentSkill"
@@ -366,7 +366,7 @@
         "RestoreVelocityAndPathType",
         "StatsGetCurrentStat",
         "UnitGetRoom",
-        "DrlgRoomIsRoomInTown",
+        "DungeonTestRoomTown",
         "SetPathType",
         "SetDistance",
         "CalcPath",
@@ -505,7 +505,7 @@
       "calledFunctions": [
         "sPlrModesDrainStamina",
         "UnitGetRoom",
-        "DrlgRoomIsRoomInTown",
+        "DungeonTestRoomTown",
         "GetItemByGridOffset",
         "ItemsGetLine",
         "UnitGetStatValueUnchecked",
@@ -842,7 +842,7 @@
         "DuplicateFromSerializedData",
         "GetInventoryRecordId",
         "AutoPlaceItemInGrid",
-        "PutItemInInventory",
+        "INVENTORYAddItem",
         "EditItemDataD2ItemCmd",
         "UpsertToUpdateList",
         "RefreshInventory",
@@ -906,7 +906,7 @@
       "namespace": "D2Game::PLAYER::PlayerModes",
       "calledFunctions": [
         "sPlrModesIsCorpseOwnedByPlayer",
-        "GetOwnerGUID",
+        "INVENTORYGetLinkUnitId",
         "FindUnitFromTable",
         "GetFlagsMasked",
         "GetInstructionPointer",
@@ -949,7 +949,7 @@
         "PlrModesPickupCorpse",
         "StatsGetState",
         "sPlrModesIsCorpseOwnedByPlayer",
-        "GetOwnerGUID",
+        "INVENTORYGetLinkUnitId",
         "StatsGetCurrentStat",
         "SetUnitStat",
         "DamageAwardKillExperience",
@@ -1319,7 +1319,7 @@
         "GetWeaponGUID",
         "FindUnitFromTable",
         "GetContainingInventoryPage",
-        "CheckDoItemBelongToInventory",
+        "INVENTORYHasItemTest",
         "FindBestBodyLocForItem",
         "GetItemByGridOffset",
         "GetInstructionPointer",
@@ -1381,7 +1381,7 @@
         "EditItemDataD2ItemCmd",
         "FindItemByType",
         "GetClassId",
-        "CheckItemFlag",
+        "ITEMSDataTestFlagsDebug",
         "GetItemByGridOffset",
         "EquipStoredItem",
         "sPlrModesReequipWeaponAfterThrow",
@@ -1424,8 +1424,8 @@
       "calledFunctions": [
         "sPlrModesCheckSwapWeaponSkill",
         "GetLeftSkill",
-        "GetOwnerGUID",
-        "GetSkillId",
+        "SkillsGetItemId",
+        "SkillsGetType",
         "GetRightSkill"
       ],
       "usedTypes": [
@@ -1534,7 +1534,7 @@
         "ITEMSIsA",
         "CheckIfItemHasDurability",
         "StatsGetCurrentStat",
-        "CheckItemFlag",
+        "ITEMSDataTestFlagsDebug",
         "ChangeAnimMode",
         "BreakItem"
       ],
@@ -1646,7 +1646,7 @@
       "calledFunctions": [
         "PlrModesGetHpPercent128",
         "StatsGetCurrentStat",
-        "GetMaxLifeFromUnit"
+        "StatsGetCurrentMaxHP"
       ],
       "usedTypes": [
         "UNIT",
@@ -1674,7 +1674,7 @@
       "calledFunctions": [
         "sPlrModesRegenHp",
         "StatsGetCurrentStat",
-        "GetMaxLifeFromUnit",
+        "StatsGetCurrentMaxHP",
         "GetStatsByState",
         "RemoveAndRecalc",
         "FreeStatList",
@@ -2199,7 +2199,7 @@
       "calledFunctions": [
         "PlrModesOnModeComplete",
         "GetCurrentSkill",
-        "GetSkillId",
+        "SkillsGetType",
         "PlrModesCheckWeaponQuantityAndDurability",
         "PlrModesBreakZeroDurabilityWeapons",
         "PlrModesHandlePlayerDeath",

@@ -495,7 +495,7 @@ int16_t __fastcall GetPartyIdFromUnit(::SGAMEDATA * pGame, ::UNIT * pPlayer) {
       nSearchGUID = UnitGetId(pPlayer);
     }
     if (pPlayer->pInventory) {
-      nSearchGUID = D2Common::INVENTORY::Inventory::GetOwnerGUID(pPlayer->pInventory);
+      nSearchGUID = D2Common::INVENTORY::Inventory::INVENTORYGetLinkUnitId(pPlayer->pInventory);
     }
     if (UnitGetType(pPlayer) != UNIT_PLAYER) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x27b);

@@ -73,7 +73,7 @@ struct ActPlayer {
         }
         Clients::SetFileFlags(pClient, 0x20);
         Clients::SetAct(pClient, nAct);
-        nJoinResult = Clients::LoadCharacterAndSendGameData(pClient, pGame, 0, nullptr, 0, 0);
+        nJoinResult = Clients::ClientAddPlayerToGame(pClient, pGame, 0, nullptr, 0, 0);
         if (nJoinResult) {
             Clients::CleanUpClient(pGame, nClientId, 0);
             pClient = nullptr;
@@ -256,8 +256,8 @@ inline UNIT * SpawnNear(::SGAMEDATA * pGame, UNIT * pNear, uint32_t nClass, int 
     if (!pRoom) {
         return nullptr;
     }
-    return Q::SpawnMonsterNearCoords(pGame, D2Common::Units::GetXPosFromDynamicPathUnit(pNear) + nDx,
-                                     D2Common::Units::GetYPosFromDynamicPathUnit(pNear) + nDy, pRoom, 0, nClass);
+    return Q::SpawnMonsterNearCoords(pGame, D2Common::Units::UnitGetGameX(pNear) + nDx,
+                                     D2Common::Units::UnitGetGameY(pNear) + nDy, pRoom, 0, nClass);
 }
 
 // An object of objects.txt row nClass beside pNear (SUnit::CreateUnit, as the quests create theirs).

@@ -40,8 +40,8 @@ inline int FirstWithOperateFn(int nOperateFn, int nFrom = 0) {
 
 // An object of the class spawned (dx, dy) from the player, in the player's room.
 inline UNIT * SpawnObject(UNIT * pPlayer, int nClass, int nDx = 3, int nDy = 3) {
-    const int nX = D2Common::Units::GetXPosFromDynamicPathUnit(pPlayer);
-    const int nY = D2Common::Units::GetYPosFromDynamicPathUnit(pPlayer);
+    const int nX = D2Common::Units::UnitGetGameX(pPlayer);
+    const int nY = D2Common::Units::UnitGetGameY(pPlayer);
     return D2Game::UNIT::SUnit::SpawnUnitByType(Town().pGame, D2Common::Units::UnitGetRoom(pPlayer), UNIT_OBJECT, nClass,
                                                 nX + nDx, nY + nDy, 0, 0);
 }

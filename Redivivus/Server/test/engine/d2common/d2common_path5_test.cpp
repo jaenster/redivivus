@@ -260,7 +260,7 @@ TEST_CASE("d2common: the listed base ids restore their corpse with the small no-
             continue;  // not every row spawns as a plain monster
         }
         ++nTried;
-        CHECK(D2Common::DATATBLS::MonsterTbls::MonStatsGetBaseId(pMon) == aBase[i]);
+        CHECK(D2Common::DATATBLS::MonsterTbls::MonsterGetClassBase(pMon) == aBase[i]);
         D2DynamicPathStrc * p = pMon->pPath.pDynamicPath;
         Dyn::SetCorpseCollision(pMon, 0);
         CHECK(Dyn::GetCollisionType(p) == 0x8000);

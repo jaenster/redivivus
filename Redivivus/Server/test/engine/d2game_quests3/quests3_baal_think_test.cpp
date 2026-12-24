@@ -50,7 +50,7 @@ const D2MonStatsTxt * MonStats(int nClass) {
 }
 
 int AttackRank(D2SkillStrc * pSkill) {
-    const int n = (int)D2Common::Skills::GetSkillId(pSkill, (char *)__FILE__, __LINE__);
+    const int n = (int)D2Common::Skills::SkillsGetType(pSkill, (char *)__FILE__, __LINE__);
     return D2Common::ITEMS::Items::sgptDataTable->pTxtSkills[n].attackrank;
 }
 
@@ -82,11 +82,11 @@ int Risk(UNIT * pBaal, UNIT * pTarget, const Anchor & a) {
     int nLeftLvl = 0;
     int nRightLvl = 0;
     if (D2SkillStrc * p = D2Common::Units::GetLeftSkill(pTarget)) {
-        nLeftLvl = D2Common::Skills::GetSkillLevel(pTarget, p, 1);
+        nLeftLvl = D2Common::Skills::SkillsGetLevel(pTarget, p, 1);
         nLeft = (uint32_t)AttackRank(p);
     }
     if (D2SkillStrc * p = D2Common::Units::GetRightSkill(pTarget)) {
-        nRightLvl = D2Common::Skills::GetSkillLevel(pTarget, p, 1);
+        nRightLvl = D2Common::Skills::SkillsGetLevel(pTarget, p, 1);
         nRight = (uint32_t)AttackRank(p);
     }
     int nThreat = (int)(nRight * (uint32_t)nRightLvl + nLeft * (uint32_t)nLeftLvl) / 4;
@@ -162,15 +162,15 @@ bool SkillPowerful(UNIT * pUnit, D2SkillStrc * pSkill) {
     if (!pSkill) {
         return false;
     }
-    const int n = (int)D2Common::Skills::GetSkillId(pSkill, (char *)__FILE__, __LINE__);
+    const int n = (int)D2Common::Skills::SkillsGetType(pSkill, (char *)__FILE__, __LINE__);
     if (n == SKILL_BLIZZARD || n == SKILL_METEOR) {
         return true;
     }
     if (n == SKILL_FIREWALL) {
-        return D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1) > 3;
+        return D2Common::Skills::SkillsGetLevel(pUnit, pSkill, 1) > 3;
     }
     if (n == SKILL_IMMOLATIONARROW) {
-        return D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1) > 7;
+        return D2Common::Skills::SkillsGetLevel(pUnit, pSkill, 1) > 7;
     }
     return false;
 }
@@ -360,7 +360,7 @@ bool ModeFits(int nClass, UNIT * pTarget, int nAction, uint32_t eMode) {
             const short nSk5 = pTxt->aSkill[5];
             const short nSk6 = pTxt->aSkill[6];
             const bool bPlayer = UnitGetType(pTarget) == UNIT_PLAYER;
-            if (nSk5 > 0 && (Stats::GetMaxLifeFromUnit(pTarget) > Stats::GetMaxManaFromUnit(pTarget) || !bPlayer)) {
+            if (nSk5 > 0 && (Stats::StatsGetCurrentMaxHP(pTarget) > Stats::GetMaxManaFromUnit(pTarget) || !bPlayer)) {
                 return eMode == (uint32_t)pTxt->aSkMode[5];
             }
             if (nSk6 > 0 && bPlayer) {
@@ -588,7 +588,7 @@ TEST_CASE("quests: Baal AI the think in melee reach weighs a wounded and chilled
     CHECK(t.nMisfits == 0);
     // under a third of life: weight 10 (Attack2) becomes 200; chilled: 8, 11 and 13 drop to 0
     UNIT * pPl = f.Player();
-    Stats::SetUnitStat(pPl, STATS_HITPOINTS, Stats::GetMaxLifeFromUnit(pPl) / 10, 0);
+    Stats::SetUnitStat(pPl, STATS_HITPOINTS, Stats::StatsGetCurrentMaxHP(pPl) / 10, 0);
     D2Common::DATATBLS::ItemStats::SetState(pPl, UNIT_STATE_COLD, 1);
     t = RunThinks(f, s, 0x56000, 20);
     CHECK(t.nMisfits == 0);
@@ -653,7 +653,7 @@ TEST_CASE("quests: Baal AI the target's powerful skills move the weights") {
             pPl->pSkillsList->pLeftSkill = pSkill;
             pPl->pSkillsList->pRightSkill = tSwap.pLeft;
         }
-        const int nLevel = D2Common::Skills::GetSkillLevel(pPl, pSkill, 1);
+        const int nLevel = D2Common::Skills::SkillsGetLevel(pPl, pSkill, 1);
         const bool bExpect = (c.eSkill == SKILL_BLIZZARD || c.eSkill == SKILL_METEOR) || (c.eSkill == SKILL_FIREWALL && nLevel > 3) ||
                              (c.eSkill == SKILL_IMMOLATIONARROW && nLevel > 7);
         CHECK(bExpect == c.bPowerful);
@@ -870,8 +870,8 @@ TEST_CASE("quests: Baal AI ExecuteAction's fallbacks, the idle delay by difficul
     // 8 at a player whose mana is above its life: Skill7 when the row has one
     UNIT * pPl = f.Player();
     const int nMana = Stats::GetMaxManaFromUnit(pPl);
-    Stats::SetUnitStat(pPl, STATS_MAXMANA, (Stats::GetMaxLifeFromUnit(pPl) + (64 << 8)), 0);
-    REQUIRE(Stats::GetMaxManaFromUnit(pPl) > Stats::GetMaxLifeFromUnit(pPl));
+    Stats::SetUnitStat(pPl, STATS_MAXMANA, (Stats::StatsGetCurrentMaxHP(pPl) + (64 << 8)), 0);
+    REQUIRE(Stats::GetMaxManaFromUnit(pPl) > Stats::StatsGetCurrentMaxHP(pPl));
     Baal::ExecuteAction(pGame, pBaal, AiOf(pBaal), pPl, 8, nullptr);
     CHECK(ModeFits(kBaalCrab, pPl, 8, Mode(pBaal)));
     Stats::SetUnitStat(pPl, STATS_MAXMANA, nMana, 0);

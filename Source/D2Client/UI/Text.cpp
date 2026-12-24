@@ -2758,7 +2758,7 @@ void __stdcall DrawChatMessages() {
     int32_t nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(0xd);
     ScreenMessage_t* pMessage = sgTextState.GlobalMessageDisplayList.pHead;
     int32_t nBaseY = 0x14;
-    if (ui::GetUIFlag(UI_HIREABLES)) {
+    if (ui::UIVisible(UI_HIREABLES)) {
       nBaseY = 0x5f;
     }
 
@@ -2854,7 +2854,7 @@ void __stdcall DrawPartyMessages() {
     int32_t nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(0xd);
     ScreenMessage_t* pMessage = sgTextState.QuickMessageDisplayList.pHead;
     int32_t nScreenX = 15;
-    if (ui::GetUIFlag(UI_NEWSTATS) || ui::GetUIFlag(UI_QUESTLOG)) {
+    if (ui::UIVisible(UI_NEWSTATS) || ui::UIVisible(UI_QUESTLOG)) {
       nScreenX = 100;
     }
 
@@ -3106,7 +3106,7 @@ void __fastcall PrintGameString(uint16_t * wMessage, uint8_t nColor) {
     }
 
     Sound::SoundPlaySound(ESOUND_CURSOR_SWITCH, nullptr, 0, 0, 0);
-    if (ui::GetUIFlag(UI_MSGLOG) && sgTextState.pTextMessageLogHead) {
+    if (ui::UIVisible(UI_MSGLOG) && sgTextState.pTextMessageLogHead) {
       sgTextState.pTextMessageLogHead->pVtable->Clear(sgTextState.pTextMessageLogHead);
       DrawAllMessageLog();
     }
@@ -3193,7 +3193,7 @@ void __fastcall PrintPartyMessage(uint16_t * wszText, uint8_t byColor) {
       sgTextState.QuickMessageDisplayList.nCount--;
     }
 
-    bIsLineBreak = ui::GetUIFlag(UI_MSGLOG);
+    bIsLineBreak = ui::UIVisible(UI_MSGLOG);
     if (bIsLineBreak && sgTextState.pTextMessageLogHead) {
       sgTextState.pTextMessageLogHead->pVtable->Clear(sgTextState.pTextMessageLogHead);
       DrawAllMessageLog();
@@ -6714,7 +6714,7 @@ void __fastcall DrawMessageLogAndOverhead(TVIEWDATA * pGameView) {
     }
 
     sgTextState.bTextScrollBoxAnimating = 0;
-    BOOL bMsgLogOpen = ui::GetUIFlag(UI_MSGLOG);
+    BOOL bMsgLogOpen = ui::UIVisible(UI_MSGLOG);
     if (!bMsgLogOpen) {
       DrawChatMessages();
       DrawPartyMessages();
@@ -7024,7 +7024,7 @@ void __stdcall InputTextKeyHandler(PARAMS * pMsg) {
     uint32_t bIsBound = CmdTbl::IsCommandBound(7, 1);
     if (bIsBound) {
       uint16_t wBoundKey;
-      wBoundKey = CmdTbl::GetKeyForCommand(7, 1);
+      wBoundKey = CmdTbl::CmdTblGetCmd(7, 1);
       if (wBoundKey != 0xffff && wBoundKey <= 0xdf && pMsg->wparam == (uint32_t)wBoundKey) {
         return;
       }

@@ -179,8 +179,8 @@ TEST_CASE("quests: A5Q4 Anya gives the quest, opens the temple portal and takes 
     bool bRedPortal = false;
     for (UNIT * pObject : aNew) {
         bRedPortal = bRedPortal || (UnitGetClass(pObject) == 0x3c &&
-                                    D2Common::Units::GetXPosFromDynamicPathUnit(pObject) == D2Common::Units::GetXPosFromDynamicPathUnit(tAnya.Get()) + 10 &&
-                                    D2Common::Units::GetYPosFromDynamicPathUnit(pObject) == D2Common::Units::GetYPosFromDynamicPathUnit(tAnya.Get()) + 5);
+                                    D2Common::Units::UnitGetGameX(pObject) == D2Common::Units::UnitGetGameX(tAnya.Get()) + 10 &&
+                                    D2Common::Units::UnitGetGameY(pObject) == D2Common::Units::UnitGetGameY(tAnya.Get()) + 5);
     }
     CHECK(bRedPortal);
     // Spawned once: SpawnNihlathakPortalTimer with a pending notice re-arms event 7 on the unit instead.

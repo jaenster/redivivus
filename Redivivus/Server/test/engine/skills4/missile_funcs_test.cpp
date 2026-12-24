@@ -249,7 +249,7 @@ TEST_CASE("skills4: a Holy Bolt hit heals the caster's own monster by the skill'
     UNIT * pMissile = Shoot(pUnit, kHolyBoltMissile, kHolyBolt, 1, X(pPet), Y(pPet));
     REQUIRE(pMissile != nullptr);
     REQUIRE(D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles[kHolyBoltMissile].sHitPar1 != 0);
-    const int nMax = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pPet);
+    const int nMax = D2Common::Stats::StatsEx::StatsGetCurrentMaxHP(pPet);
     REQUIRE(nMax > 4 * 256);
     D2Common::Stats::StatsEx::SetUnitStat(pPet, STATS_HITPOINTS, 256, 0);
     // 0x005a9fb0: the pet is the owner's (CheckSkillTargetAlignment), so it heals by a roll in

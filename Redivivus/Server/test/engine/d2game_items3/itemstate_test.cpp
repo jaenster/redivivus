@@ -25,7 +25,7 @@ void SetStat(UNIT * pUnit, eD2UnitStat eStat, int32_t nValue) {
 }
 
 bool Flag(UNIT * pItem, eD2ItemFlag eFlag) {
-    return CItems::CheckItemFlag(pItem, eFlag, __LINE__, (char *)__FILE__) != 0;
+    return CItems::ITEMSDataTestFlagsDebug(pItem, eFlag, __LINE__, (char *)__FILE__) != 0;
 }
 
 // The gold lying in the game's rooms, in piles not in aBefore.
@@ -92,7 +92,7 @@ TEST_CASE("d2game items3: a broken weapon is restored to full durability by the 
     UNIT * pUnit = tPlayer.pUnit;
     UNIT * pWeapon = Inv::INVENTORYGetBodyItemByLocation(pUnit->pInventory, INVBODYLOC_RARM);
     REQUIRE(pWeapon != nullptr);
-    const int32_t nMax = StatsEx::GetMaxDurabilityFromUnit(pWeapon);
+    const int32_t nMax = StatsEx::StatsGetCurrentMaxDurability(pWeapon);
     REQUIRE(nMax > 0);
     REQUIRE_FALSE(Flag(pWeapon, ITEM_FLAG_BROKEN));
 
@@ -122,7 +122,7 @@ TEST_CASE("d2game items3: the replenish stats add one durability or one quantity
     UNIT * pUnit = tPlayer.pUnit;
     UNIT * pWeapon = Inv::INVENTORYGetBodyItemByLocation(pUnit->pInventory, INVBODYLOC_RARM);
     REQUIRE(pWeapon != nullptr);
-    const int32_t nMax = StatsEx::GetMaxDurabilityFromUnit(pWeapon);
+    const int32_t nMax = StatsEx::StatsGetCurrentMaxDurability(pWeapon);
     REQUIRE(nMax > 2);
 
     // No item_replenish_durability: sReplenishItemStat returns at once, nothing changes.
@@ -137,7 +137,7 @@ TEST_CASE("d2game items3: the replenish stats add one durability or one quantity
     CHECK(Stat(pWeapon, STATS_DURABILITY) == nMax);
     IMode::ReplenishItem(pGame, pWeapon);
     CHECK(Stat(pWeapon, STATS_DURABILITY) == nMax);
-    // A broken item is skipped for durability (CheckItemFlag ITEM_FLAG_BROKEN first).
+    // A broken item is skipped for durability (ITEMSDataTestFlagsDebug ITEM_FLAG_BROKEN first).
     IMode::BreakItem(pGame, pUnit, pWeapon);
     IMode::ReplenishItem(pGame, pWeapon);
     CHECK(Stat(pWeapon, STATS_DURABILITY) == 0);
@@ -148,7 +148,7 @@ TEST_CASE("d2game items3: the replenish stats add one durability or one quantity
     UNIT * pQuiver = d2game_items::NewItem("aqv");
     REQUIRE(pQuiver != nullptr);
     REQUIRE(CItems::IsStackable(pQuiver));
-    CHECK(CItems::GetMaxStack(pQuiver) == 350);
+    CHECK(CItems::ITEMSGetMaxStack(pQuiver) == 350);
     SetStat(pQuiver, STATS_QUANTITY, 349);
     SetStat(pQuiver, STATS_ITEM_REPLENISH_QUANTITY, 5);
     IMode::ReplenishItem(pGame, pQuiver);
@@ -178,7 +178,7 @@ TEST_CASE("d2game items3: dropping the Horadric Cube empties its page into the p
     // The cube lies on the ground; the gem left the cube page for the pack (ItemToInventory with
     // auto placement), still carried by the player.
     CHECK(UnitGetMode(pCube) == ITEM_MODE_GROUND);
-    CHECK(Inv::CheckDoItemBelongToInventory(pUnit->pInventory, pGem) != 0);
+    CHECK(Inv::INVENTORYHasItemTest(pUnit->pInventory, pGem) != 0);
     CHECK(CItems::GetContainingInventoryPage(pGem) == INVPAGE_INVENTORY);
     CHECK(UnitGetMode(pGem) == ITEM_MODE_INVGRID);
     D2GamePlayersTest::RemoveGroundItemsExcept(pGame, aBefore);

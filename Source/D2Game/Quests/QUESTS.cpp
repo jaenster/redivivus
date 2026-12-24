@@ -2396,7 +2396,7 @@ using ::D2Common::Units::GetGUIDInline;
     int32_t nFindRadius;
     ROOM** pRoomsNear;
     ROOM* pRoomNear;
-    D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(szRewardCode, &szRewardCode);
+    D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::DataTablesGetItemStatsByCode(szRewardCode, &szRewardCode);
     if (pItemsTxt) {
       int nItemLvl = ITEMS::Items::Drop::GetLevel(pUnit, LEVEL_ID_NONE);
       if (nRewardLevel) {
@@ -2408,7 +2408,7 @@ using ::D2Common::Units::GetGUIDInline;
         return nullptr;
       }
 
-      int32_t nMaxDurability = D2Common::Stats::StatsEx::GetMaxDurabilityFromUnit(pRewardItem);
+      int32_t nMaxDurability = D2Common::Stats::StatsEx::StatsGetCurrentMaxDurability(pRewardItem);
       if (nMaxDurability > 0) {
         D2Common::Stats::StatsEx::SetUnitStat(pRewardItem, STATS_DURABILITY, nMaxDurability, 0);
       }
@@ -2417,7 +2417,7 @@ using ::D2Common::Units::GetGUIDInline;
       _bInventoryPlaced = ITEMS::ItemMode::ItemToInventory(".\\QUESTS\\QUESTS.CPP", 0x9cf, pGame, pUnit, GetGUIDInline(pRewardItem), 0, 0, 1, 1, nullptr);
       if (_bInventoryPlaced) {
         BOOL bIsIdentified;
-        bIsIdentified = D2Common::ITEMS::Items::CheckItemFlag(pRewardItem, ITEM_FLAG_IDENTIFIED, 0x9d2, ".\\QUESTS\\QUESTS.CPP");
+        bIsIdentified = D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pRewardItem, ITEM_FLAG_IDENTIFIED, 0x9d2, ".\\QUESTS\\QUESTS.CPP");
         if (!bIsIdentified) {
           ITEMS::ItemMode::IdentifyItem(pGame, pUnit, pRewardItem);
         }

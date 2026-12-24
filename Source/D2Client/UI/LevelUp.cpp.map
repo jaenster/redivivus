@@ -47,7 +47,7 @@
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
         "UpdateNewStatSkillIcons",
-        "GetUIFlag",
+        "UIVisible",
         "GetPlayerUnitUI",
         "GetUnitStat",
         "SetUIFlag"
@@ -170,7 +170,7 @@
       "calledFunctions": [
         "InputStatScreenButtonDown",
         "GetResolutionMode",
-        "GetUIFlag",
+        "UIVisible",
         "DrawGetTypeOfBorder",
         "GetNewStatPointsCount",
         "IsMouseOnStatButton",
@@ -205,7 +205,7 @@
       "calledFunctions": [
         "InputSkillTreeButtonDown",
         "GetResolutionMode",
-        "GetUIFlag",
+        "UIVisible",
         "DrawGetTypeOfBorder",
         "GetNewSkillPointsCount",
         "IsMouseOnSkillButton",
@@ -240,7 +240,7 @@
       "calledFunctions": [
         "InputStatScreenButtonUp",
         "GetResolutionMode",
-        "GetUIFlag",
+        "UIVisible",
         "UIHandleCursorMouseUp",
         "GetNewStatPointsCount",
         "SetUIFlag",
@@ -273,7 +273,7 @@
       "calledFunctions": [
         "InputSkillTreeButtonUp",
         "GetResolutionMode",
-        "GetUIFlag",
+        "UIVisible",
         "UIHandleCursorMouseUp",
         "GetNewSkillPointsCount",
         "SetUIFlag",
@@ -306,7 +306,7 @@
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
         "CanAllocStatPoint",
-        "GetUIFlag"
+        "UIVisible"
       ],
       "usedTypes": [
         "int32_t"
@@ -334,7 +334,7 @@
         "GetResolutionMode",
         "memset",
         "GetNewStatPointsCount",
-        "GetUIFlag",
+        "UIVisible",
         "GetLocaleString",
         "TextTooltipSetAttributes",
         "DrawImage"
@@ -372,7 +372,7 @@
         "GetMouseY",
         "GetMouseX",
         "IsMouseOnStatButton",
-        "GetUIFlag",
+        "UIVisible",
         "TextTooltipSetAttributes"
       ],
       "usedTypes": [
@@ -396,7 +396,7 @@
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
         "GetNewSkillPointsForClass",
-        "GetUIFlag"
+        "UIVisible"
       ],
       "usedTypes": [
         "int32_t"
@@ -424,7 +424,7 @@
         "GetResolutionMode",
         "memset",
         "GetNewSkillPointsCount",
-        "GetUIFlag",
+        "UIVisible",
         "GetLocaleString",
         "TextTooltipSetAttributes",
         "DrawImage"
@@ -462,7 +462,7 @@
         "GetMouseY",
         "GetMouseX",
         "IsMouseOnSkillButton",
-        "GetUIFlag",
+        "UIVisible",
         "TextTooltipSetAttributes"
       ],
       "usedTypes": [

@@ -192,8 +192,8 @@ TEST_CASE("d2game player: a version 0x5b save loads through the old-format reade
         D2SkillStrc * pFire = D2Common::Skills::GetSkillByEnum(pUnit, (eD2Skills)7);
         REQUIRE(pMagic != nullptr);
         REQUIRE(pFire != nullptr);
-        CHECK(D2Common::Skills::GetSkillLevel(pUnit, pMagic, 0) == 3);
-        CHECK(D2Common::Skills::GetSkillLevel(pUnit, pFire, 0) == 1);
+        CHECK(D2Common::Skills::SkillsGetLevel(pUnit, pMagic, 0) == 3);
+        CHECK(D2Common::Skills::SkillsGetLevel(pUnit, pFire, 0) == 1);
         CHECK(D2Common::Units::UnitGetPlayerInfo(pUnit)->eRightSkillId == 6);
         int nSkill = 0;
         uint32_t nHand = 0;
@@ -340,7 +340,7 @@ TEST_CASE("d2game player: an old save's merc record makes the merc") {
         REQUIRE(pPet != nullptr);
         CHECK(pPet->nSeed == 0x00abcdef);
         CHECK(pPet->nType == 0);
-        CHECK(Stat(pMerc, STATS_HITPOINTS) == D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pMerc));
+        CHECK(Stat(pMerc, STATS_HITPOINTS) == D2Common::Stats::StatsEx::StatsGetCurrentMaxHP(pMerc));
         if (nVersion == 0x5b) {
             CHECK(Stat(pMerc, STATS_EXPERIENCE) == 110000);
             CHECK(Stat(pMerc, STATS_LEVEL) == 10);
@@ -556,10 +556,10 @@ TEST_CASE("d2game player: a 0x47 save restores old item records by their mode") 
     UNIT * pCap = Carried(tLoaded.pUnit, "cap");
     REQUIRE(pCap != nullptr);
     CHECK(UnitGetMode(pCap) == ITEM_MODE_INVGRID);
-    CHECK(D2Common::Units::GetXPosFromDynamicPathUnit(pCap) == 2);
-    CHECK(D2Common::Units::GetYPosFromDynamicPathUnit(pCap) == 1);
+    CHECK(D2Common::Units::UnitGetGameX(pCap) == 2);
+    CHECK(D2Common::Units::UnitGetGameY(pCap) == 1);
     CHECK(D2Common::ITEMS::Items::GetItemDataItemLevel(pCap) == 17);
-    CHECK(D2Common::ITEMS::Items::GetItemQuality(pCap) == QUALITY_NORMAL);
+    CHECK(D2Common::ITEMS::Items::ITEMSDataGetModType(pCap) == QUALITY_NORMAL);
     UNIT * pSword = Carried(tLoaded.pUnit, "lsd");
     REQUIRE(pSword != nullptr);
     CHECK(UnitGetMode(pSword) == ITEM_MODE_INVBODY);
@@ -567,7 +567,7 @@ TEST_CASE("d2game player: a 0x47 save restores old item records by their mode") 
     UNIT * pPotion = Carried(tLoaded.pUnit, "hp1");
     REQUIRE(pPotion != nullptr);
     CHECK(UnitGetMode(pPotion) == ITEM_MODE_INVBELT);
-    CHECK(D2Common::Units::GetXPosFromDynamicPathUnit(pPotion) == 1);
+    CHECK(D2Common::Units::UnitGetGameX(pPotion) == 1);
     UNIT * pScroll = D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(tLoaded.pUnit->pInventory);
     REQUIRE(pScroll != nullptr);
     CHECK(UnitGetClass(pScroll) == D2Common::DATATBLS::ItemTbls::ItemsConvertItemCodeToItemClassId(Code("isc")));
@@ -629,7 +629,7 @@ TEST_CASE("d2game player: a 0x47 corpse restores its grid items and drops a corp
         REQUIRE(pCorpse != nullptr);
         UNIT * pSword = Carried(pCorpse, "lsd");
         REQUIRE(pSword != nullptr);
-        CHECK(D2Common::Units::GetXPosFromDynamicPathUnit(pSword) == 3);
+        CHECK(D2Common::Units::UnitGetGameX(pSword) == 3);
         CHECK(Carried(tLoaded.pUnit, "lsd") == nullptr);
         // PlrSaveSerializeCorpseData writes it back: "JM", count 1, the 12-byte record (its x and y at
         // 4 and 8), then the corpse's item list, here "JM", 1 and the sword's record; 16 + the list.
@@ -643,8 +643,8 @@ TEST_CASE("d2game player: a 0x47 corpse restores its grid items and drops a corp
         CHECK(aOut[0] == 'J');
         CHECK(aOut[1] == 'M');
         CHECK(ReadU16(&aOut[2]) == 1);
-        CHECK((int32_t)ReadU32(&aOut[8]) == D2Common::Units::GetXPosFromDynamicPathUnit(pCorpse));
-        CHECK((int32_t)ReadU32(&aOut[12]) == D2Common::Units::GetYPosFromDynamicPathUnit(pCorpse));
+        CHECK((int32_t)ReadU32(&aOut[8]) == D2Common::Units::UnitGetGameX(pCorpse));
+        CHECK((int32_t)ReadU32(&aOut[12]) == D2Common::Units::UnitGetGameY(pCorpse));
         CHECK(std::vector<uint8_t>(aOut.begin() + 16, aOut.begin() + n) == aList);
     }
     {

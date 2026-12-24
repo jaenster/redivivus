@@ -200,13 +200,13 @@ int32_t __fastcall SaveHeader(::SGAMEDATA * pGame, ::UNIT * pUnit, uint8_t * * p
 
     D2SkillStrc* pSkill = D2Common::Units::GetLeftSkill(pUnit);
     if (pSkill) {
-      sSaveHeader.pLeftHand.nSkillId = (short)D2Common::Skills::GetSkillId(pSkill, ".\\PLAYER\\PlrSave2.cpp", 0x1f5);
-      sSaveHeader.pLeftHand.nItemIndex = GetItemIndexInList(pGame, pUnit, D2Common::Skills::GetOwnerGUID(pSkill));
+      sSaveHeader.pLeftHand.nSkillId = (short)D2Common::Skills::SkillsGetType(pSkill, ".\\PLAYER\\PlrSave2.cpp", 0x1f5);
+      sSaveHeader.pLeftHand.nItemIndex = GetItemIndexInList(pGame, pUnit, D2Common::Skills::SkillsGetItemId(pSkill));
     }
 
     pSkill = D2Common::Units::GetRightSkill(pUnit);
-    sSaveHeader.pRightHand.nSkillId = (short)D2Common::Skills::GetSkillId(pSkill, ".\\PLAYER\\PlrSave2.cpp", 0x1fc);
-    sSaveHeader.pRightHand.nItemIndex = GetItemIndexInList(pGame, pUnit, D2Common::Skills::GetOwnerGUID(pSkill));
+    sSaveHeader.pRightHand.nSkillId = (short)D2Common::Skills::SkillsGetType(pSkill, ".\\PLAYER\\PlrSave2.cpp", 0x1fc);
+    sSaveHeader.pRightHand.nItemIndex = GetItemIndexInList(pGame, pUnit, D2Common::Skills::SkillsGetItemId(pSkill));
 
     eD2Skills eSwapSkillId;
     D2Common::Units::GetShiftLeftSkillData(pUnit, &eSwapSkillId, &nItemGUID);
@@ -399,7 +399,7 @@ int __fastcall SaveSkills(::SGAMEDATA * pGame, ::UNIT * pUnit, uint8_t * * pStar
 
     for (int i = 0; i < D2Common::Skills::AmountOfSkillsByClassId(nClassId); i++) {
       eD2Skills eSkill = D2Common::Skills::GetClassSkillByIndex(nClassId, i);
-      *pCursor = (uint8_t)D2Common::Skills::GetSkillLevel(pUnit, D2Common::Skills::GetSkillByIdAndOwner(pUnit, eSkill, -1), 0);
+      *pCursor = (uint8_t)D2Common::Skills::SkillsGetLevel(pUnit, D2Common::Skills::GetSkillByIdAndOwner(pUnit, eSkill, -1), 0);
       pCursor++;
     }
 
@@ -471,8 +471,8 @@ int __fastcall SaveCorpseItems(::SGAMEDATA * pGame, ::UNIT * pUnit, uint8_t * * 
       }
 
       D2SaveCorpseStrc sCorpse;
-      sCorpse.nPosX = D2Common::Units::GetXPosFromDynamicPathUnit(pSavedCorpse);
-      sCorpse.nPosY = D2Common::Units::GetYPosFromDynamicPathUnit(pSavedCorpse);
+      sCorpse.nPosX = D2Common::Units::UnitGetGameX(pSavedCorpse);
+      sCorpse.nPosY = D2Common::Units::UnitGetGameY(pSavedCorpse);
       *(D2SaveCorpseStrc*)pWritePtr = sCorpse;
       pWritePtr += sizeof(D2SaveCorpseStrc);
       if (SaveItems(pGame, pSavedCorpse, &pWritePtr, pEndAddress, 0, bPage1, bPage2)) {
@@ -1249,7 +1249,7 @@ int __fastcall LoadMerc2(::SGAMEDATA * pGame, ::UNIT * pPlayer, ::UNIT * pUnit, 
       ITEMS::ItemMode::OnInventoryRefreshed(pGame, pUnit, 0);
       bIsDead = UnitIsDead(pUnit);
       if (!bIsDead) {
-        D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_HITPOINTS, D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pUnit), (uint16_t)bIsDead);
+        D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_HITPOINTS, D2Common::Stats::StatsEx::StatsGetCurrentMaxHP(pUnit), (uint16_t)bIsDead);
       }
     }
 
@@ -1298,7 +1298,7 @@ BOOL __fastcall CreateItemIronGolemItem(::SGAMEDATA * pGame, ::UNIT * pUnit, ::U
       }
     }
 
-    if (D2Common::ITEMS::Items::GetItemDataD2ItemFlag(pGolemItem) & ITEM_FLAG_RUNEWORD && !D2Common::ITEMS::Items::CalcRunewordByItem(pGolemItem)) {
+    if (D2Common::ITEMS::Items::ITEMSDataGetFlags(pGolemItem) & ITEM_FLAG_RUNEWORD && !D2Common::ITEMS::Items::CalcRunewordByItem(pGolemItem)) {
       ITEMS::ItemMode::RemoveItemFromCurrentLocation(pGame, pUnit, pGolemItem);
       pGolemItem = nullptr;
     }

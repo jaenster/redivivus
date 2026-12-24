@@ -346,8 +346,8 @@ TEST_CASE("d2game items2: the tower chest spawner breaks its chest and then drop
 
     // Frame 24 with TargetY set: one gold pile on the ground near the missile.
     D2Common::Units::Missile::SetCurrentFrame(pMissile, 24);
-    const int nMx = D2Common::Units::GetXPosFromDynamicPathUnit(pMissile);
-    const int nMy = D2Common::Units::GetYPosFromDynamicPathUnit(pMissile);
+    const int nMx = D2Common::Units::UnitGetGameX(pMissile);
+    const int nMy = D2Common::Units::UnitGetGameY(pMissile);
     MMode::SrvDoFuncTowerChestSpawner(t.pGame, pMissile);
     std::vector<UNIT *> tPiles;
     for (UNIT * p : UnitsOfType(UNIT_ITEM)) {
@@ -357,8 +357,8 @@ TEST_CASE("d2game items2: the tower chest spawner breaks its chest and then drop
     }
     REQUIRE(tPiles.size() == 1);
     CHECK((int)UnitGetMode(tPiles[0]) == (int)ITEM_MODE_GROUND);
-    const int nDx = D2Common::Units::GetXPosFromDynamicPathUnit(tPiles[0]) - nMx;
-    const int nDy = D2Common::Units::GetYPosFromDynamicPathUnit(tPiles[0]) - nMy;
+    const int nDx = D2Common::Units::UnitGetGameX(tPiles[0]) - nMx;
+    const int nDy = D2Common::Units::UnitGetGameY(tPiles[0]) - nMy;
     CHECK(nDx * nDx + nDy * nDy <= 8 * 8);
 
     // TargetY 0 off the break frame: nothing.

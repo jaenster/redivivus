@@ -29,7 +29,7 @@ bounds:*AllocTxtQualityitems*
 bounds:*AllocTxtGems*
 bounds:*InitGridsFromDS1File*
 bounds:*MonStatsMonStats2GetFlagsByBitOffset*
-bounds:*MonStatsGetFlagsByBitOffset*
+bounds:*MonsterClassTestFlag*
 bounds:*sDeserializeSingleStat*
 bounds:*sSpawnMinionGroup*
 bounds:*sGetPropertyFromAffix*

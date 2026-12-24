@@ -237,7 +237,7 @@ void __fastcall PlayerStatsLevelUp(::SGAMEDATA * pGame, ::UNIT * pUnit) {
       D2CharStatsTxt* pCharStats = D2Common::DATATBLS::DataTbls::INV_GetCharStatsTxtLineInline(nClassId);
       const int nMaxHp = D2Common::Stats::StatsEx::GetUnitStat(pUnit, STATS_MAXHP, 0) + (pCharStats->LifePerLevel * nGained << 6);
       D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_MAXHP, nMaxHp, 0);
-      const int nMaxLife = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pUnit);
+      const int nMaxLife = D2Common::Stats::StatsEx::StatsGetCurrentMaxHP(pUnit);
       if ((int)D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_HITPOINTS, 0) > 0) {
         D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_HITPOINTS, nMaxLife, 0);
       }
@@ -884,7 +884,7 @@ void __fastcall UnitQueuePacketSend(::UNIT * pUnit, SCLIENT * pClient) {
           GAME::SCmd::SendProgressiveSkill(pClient, pMsg->uArgs.sA3.nProgressParam, pMsg->uArgs.sA3.nSkillId, pMsg->uArgs.sA3.nSkillLevel, pMsg->uArgs.sA3.eUnitType, pMsg->uArgs.sA3.nUnitGUID, pMsg->uArgs.sA3.eTargetType, pMsg->uArgs.sA3.nTargetGUID, pMsg->uArgs.sA3.dwTargetX, pMsg->uArgs.sA3.dwTargetY);
         break;
         case 0xab:
-          bUpgradedLife = D2Common::Units::CheckFlags(pUnit, UNITFLAG_UPGRLIFENHITCLASS);
+          bUpgradedLife = D2Common::Units::UnitTestFlag(pUnit, UNITFLAG_UPGRLIFENHITCLASS);
         if (!bUpgradedLife) {
           pUnitEx = GAME::Clients::ClientGetControlUnit(pClient, 0);
           if (pUnitEx) {
@@ -946,7 +946,7 @@ void __fastcall SendInitUnitPacket(::SGAMEDATA * pGame, ::UNIT * pUnit, SCLIENT 
         break;
       case UNIT_ITEM:
         if (FlagBit_D2UnitStrc_eUnitFlags_4(pUnit)) {
-          if (UnitGetMode(pUnit) == ITEM_MODE_GROUND && D2Common::Units::CheckFlags(pUnit, UNITFLAG_SENDREFRESHMSG)) {
+          if (UnitGetMode(pUnit) == ITEM_MODE_GROUND && D2Common::Units::UnitTestFlag(pUnit, UNITFLAG_SENDREFRESHMSG)) {
             GAME::SCmd::SendItemDroppedToGround(pClient, pPlayer, pUnit, 0);
           } else {
             GAME::SCmd::SendItemAddToGround(pClient, pUnit, 0);
@@ -987,7 +987,7 @@ void __fastcall SendInitUnitPacket(::SGAMEDATA * pGame, ::UNIT * pUnit, SCLIENT 
                 if ((int16_t)nSkillId >= 0 && (int16_t)nSkillId < D2Common::ITEMS::Items::sgptDataTable->nNumSkills) {
                   D2SkillStrc* pSkill = D2Common::Skills::GetSkillByEnum(pUnit, (int16_t)nSkillId);
                   if (pSkill) {
-                    GAME::SCmd::SendSetSkillLevel(pClient, pUnit, nSkillId, D2Common::Skills::GetSkillLevel(pUnit, pSkill, 0), 0);
+                    GAME::SCmd::SendSetSkillLevel(pClient, pUnit, nSkillId, D2Common::Skills::SkillsGetLevel(pUnit, pSkill, 0), 0);
                   }
                 }
               }
@@ -1011,7 +1011,7 @@ void __fastcall SendInitUnitPacket(::SGAMEDATA * pGame, ::UNIT * pUnit, SCLIENT 
       case UNIT_PLAYER:
         PLAYER::PlayerMsg::SendInitUpdateAttributes(pUnit, pClient);
         if (UnitIsDead(pUnit) && D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_PLAYERBODY)) {
-          ::UNIT* pOwner = SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, D2Common::INVENTORY::Inventory::GetOwnerGUID(!pUnit ? nullptr : pUnit->pInventory));
+          ::UNIT* pOwner = SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, D2Common::INVENTORY::Inventory::INVENTORYGetLinkUnitId(!pUnit ? nullptr : pUnit->pInventory));
           if (!pOwner) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb8);
             exit(-1);

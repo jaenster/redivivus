@@ -593,7 +593,7 @@ int __fastcall SkillSelectProcIsConvertibleCorpse(::UNIT * pUnit, ::UNIT * pTarg
       return 0;
     }
 
-    int32_t nMonStatsId = D2Common::DATATBLS::MonsterTbls::MonStatsGetBaseId(pTargetUnit);
+    int32_t nMonStatsId = D2Common::DATATBLS::MonsterTbls::MonsterGetClassBase(pTargetUnit);
     if (!(nMonStatsId < 0 || nMonStatsId >= D2Common::ITEMS::Items::sgptDataTable->nMonsterStats || nMonStatsId != 0x4e)) {
       return 0;
     }
@@ -628,7 +628,7 @@ static uint32_t __stdcall sSkillExecuteSelectProc(::UNIT * pUnit, eD2Skills eSki
     return 0;
 }
 
-// pTargetUnit is the hovered unit (HitTestScreen sets ESI from it at 00466913) and must be a monster (dwUnitType == 1 at 00464316); pUnit is the player whose left then right skill's SelectProc is tried.
+// pTargetUnit is the hovered unit (UnitTestSelect sets ESI from it at 00466913) and must be a monster (dwUnitType == 1 at 00464316); pUnit is the player whose left then right skill's SelectProc is tried.
 // @sourcefile .\UNIT\CUnit.cpp
 static uint32_t sSkillCheckActiveSkillSelectProc(::UNIT * pUnit, ::UNIT * pTargetUnit) {
     if ((pTargetUnit ? UnitGetType(pTargetUnit) : NUM_UNITTYPE) != UNIT_MONSTER) {
@@ -637,14 +637,14 @@ static uint32_t sSkillCheckActiveSkillSelectProc(::UNIT * pUnit, ::UNIT * pTarge
 
     int32_t nErrorLine = 0x68a;
     char* szSrcFile = ".\\UNIT\\CUnit.cpp";
-    uint32_t nProcResult = sSkillExecuteSelectProc(pUnit, D2Common::Skills::GetSkillId(D2Common::Units::GetLeftSkill(pUnit), szSrcFile, nErrorLine), pTargetUnit);
+    uint32_t nProcResult = sSkillExecuteSelectProc(pUnit, D2Common::Skills::SkillsGetType(D2Common::Units::GetLeftSkill(pUnit), szSrcFile, nErrorLine), pTargetUnit);
     if (nProcResult) {
       return 1;
     }
 
     int32_t nRightSkillLine = 0x68e;
     szSrcFile = ".\\UNIT\\CUnit.cpp";
-    uint32_t nRightProcResult = sSkillExecuteSelectProc(pUnit, D2Common::Skills::GetSkillId(D2Common::Units::GetRightSkill(pUnit), szSrcFile, nRightSkillLine), pTargetUnit);
+    uint32_t nRightProcResult = sSkillExecuteSelectProc(pUnit, D2Common::Skills::SkillsGetType(D2Common::Units::GetRightSkill(pUnit), szSrcFile, nRightSkillLine), pTargetUnit);
     return (uint32_t)(nRightProcResult != 0);
 }
 
@@ -985,7 +985,7 @@ int32_t __fastcall IsAlive(::UNIT * pUnit) {
 }
 
 // 1.14d mac: 000ff8e6
-::UNIT * __fastcall GetConfirmedTargetUnit(::UNIT * pUnit) {
+::UNIT * __fastcall UnitGetEnemy(::UNIT * pUnit) {
     Path::ConfirmTarget(pUnit);
     if (!pUnit->pPath.pDynamicPath) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x946);
@@ -1279,7 +1279,7 @@ uint32_t __fastcall SkillIsTargetOwnedPet(::UNIT * pUnit, ::UNIT * pTarget) {
 
     D2SkillStrc* pSkill = D2Common::Units::GetLeftSkill(pUnit);
     if (pSkill) {
-      D2SkillsTxt* pSkillsTxt = D2Common::Skills::GetLine(D2Common::Skills::GetSkillId(pSkill, ".\\UNIT\\CUnit.cpp", 0xb4a));
+      D2SkillsTxt* pSkillsTxt = D2Common::Skills::GetLine(D2Common::Skills::SkillsGetType(pSkill, ".\\UNIT\\CUnit.cpp", 0xb4a));
       if (pSkillsTxt && pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) {
         bHasPetSkill = TRUE;
       }
@@ -1287,7 +1287,7 @@ uint32_t __fastcall SkillIsTargetOwnedPet(::UNIT * pUnit, ::UNIT * pTarget) {
 
     pSkill = D2Common::Units::GetRightSkill(pUnit);
     if (pSkill) {
-      D2SkillsTxt* pSkillsTxt = D2Common::Skills::GetLine(D2Common::Skills::GetSkillId(pSkill, ".\\UNIT\\CUnit.cpp", 0xb55));
+      D2SkillsTxt* pSkillsTxt = D2Common::Skills::GetLine(D2Common::Skills::SkillsGetType(pSkill, ".\\UNIT\\CUnit.cpp", 0xb55));
       if (pSkillsTxt && pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) {
         bHasPetSkill = TRUE;
       }
@@ -1314,7 +1314,7 @@ uint32_t __fastcall SkillIsTargetAlliedUnit(::UNIT * pUnit, ::UNIT * pTarget) {
 
     D2SkillStrc* pSkill = D2Common::Units::GetLeftSkill(pUnit);
     if (pSkill) {
-      eSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\UNIT\\CUnit.cpp", 0xb7f);
+      eSkillId = D2Common::Skills::SkillsGetType(pSkill, ".\\UNIT\\CUnit.cpp", 0xb7f);
       D2SkillsTxt* pSkillsTxt;
       if ((pSkillsTxt = (int)eSkillId >= 0 && (int)eSkillId < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId : nullptr) && pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2]) {
         bHasAlliedSkill = 1;
@@ -1323,7 +1323,7 @@ uint32_t __fastcall SkillIsTargetAlliedUnit(::UNIT * pUnit, ::UNIT * pTarget) {
 
     pSkill = D2Common::Units::GetRightSkill(pUnit);
     if (pSkill) {
-      eSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\UNIT\\CUnit.cpp", 0xb88);
+      eSkillId = D2Common::Skills::SkillsGetType(pSkill, ".\\UNIT\\CUnit.cpp", 0xb88);
       D2SkillsTxt* pSkillsTxt = (int)eSkillId >= 0 && (int)eSkillId < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId : nullptr;
       if (pSkillsTxt && pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2]) {
         bHasAlliedSkill = 1;
@@ -1432,7 +1432,7 @@ void __fastcall SyncPathFromServer(::UNIT * pUnit) {
               switch (eMode) {
                 case PMODE_NEUTRAL:
                 case PMODE_TOWNNEUTRAL:
-                  if (D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(D2Common::Units::UnitGetRoom(pUnit))) {
+                  if (D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(D2Common::Units::UnitGetRoom(pUnit))) {
                     D2Common::Units::ChangeAnimMode(pUnit, PMODE_TOWNWALK);
                   } else {
                     D2Common::Units::ChangeAnimMode(pUnit, PMODE_WALK);
@@ -1455,7 +1455,7 @@ void __fastcall SyncPathFromServer(::UNIT * pUnit) {
                 case PMODE_WALK:
                 case PMODE_RUN:
                 case PMODE_TOWNWALK:
-                  if (D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(D2Common::Units::UnitGetRoom(pUnit))) {
+                  if (D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(D2Common::Units::UnitGetRoom(pUnit))) {
                     D2Common::Units::ChangeAnimMode(pUnit, PMODE_TOWNNEUTRAL);
                   } else {
                     D2Common::Units::ChangeAnimMode(pUnit, PMODE_NEUTRAL);
@@ -1674,7 +1674,7 @@ void __fastcall TeleportUnitToPosition(::UNIT * pUnit, int32_t nX, int32_t nY, i
       if (!nCollisionType) {
         ptFreePos.x = nXSaved;
         ptFreePos.y = nY;
-        nLine = D2Common::Units::GetUnitSizeX(pUnit);
+        nLine = D2Common::Units::UnitCalculateSizeX(pUnit);
         D2Common::Collision::GetFreeCoordinatesWithNeighboorRooms(pRoom, &ptFreePos, nLine, 0x1c09, 1);
         nLine = D2Common::PATH::Path::GetCollisionTypeAt(pDynamicPathCast, pUnit, pRoom, ptFreePos.x, ptFreePos.y);
         if (!nLine) {
@@ -1944,7 +1944,7 @@ void __fastcall FaceTarget(::UNIT * pUnit, int32_t bImmediate) {
       exit(-1);
     }
 
-    D2Common::PATH::DynamicPath::SetDirectionToTarget(pPath, D2Common::Units::GetXPosFromDynamicPathUnit(pTarget), D2Common::Units::GetYPosFromDynamicPathUnit(pTarget), bImmediate);
+    D2Common::PATH::DynamicPath::SetDirectionToTarget(pPath, D2Common::Units::UnitGetGameX(pTarget), D2Common::Units::UnitGetGameY(pTarget), bImmediate);
 }
 
 // Determines whether pUnit may interact with / target pUnit2 (hostility & targetability check). Returns nonzero if interaction allowed, 0 if not. Resolves pets to their player owner via RosterPets::GetRosterOwnerGUID and charmed/owned units. In town: only allows player-vs-player when CheckPlayerCanLoot permits looting a dead party member. Out of town: rejects self/same-unit; player-vs-player uses loot rights then PlayerList party flag (8); against monsters consults MonStats2 alSel/noSel flags (always-selectable / never-selectable); players may always interact with items and objects; otherwise falls back to Path::IsAllyOf (returns true only if NOT an ally). Also blocks a player from interacting with an enemy pet they don't own.
@@ -1985,7 +1985,7 @@ uint32_t __fastcall CanInteractWith(::UNIT * pUnit, ::UNIT * pUnit2) {
 
     UNIT_TYPE eUnitType2 = !pUnit2 ? NUM_UNITTYPE : UnitGetType(pUnit2);
     DWORD nUnitGUID2 = !pUnit2 ? -1 : UnitGetId(pUnit2);
-    if (D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(D2Common::Units::UnitGetRoom(pUnit))) {
+    if (D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(D2Common::Units::UnitGetRoom(pUnit))) {
       // codegen-chosen: the dead test is IsActive's body expanded in place, as the original does here
       if ((!pUnit2 ? NUM_UNITTYPE : UnitGetType(pUnit2)) == UNIT_PLAYER && CUNIT_IsActiveInline(pUnit2) && !GAME::Roster::CheckPlayerCanLoot(nUnitGUID1, UnitGetId(pUnit2))) {
         return 0;
@@ -2496,7 +2496,7 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_7(::UNIT * p) {
 // Client-side hit-test: determines whether a screen-space click at (nClickX,nClickY) lands on the given unit and whether that unit is a valid selection/interaction target for the local player. Honors split-screen border halves, skips uninteractable/hidden units, validates interactability (CanInteractWith / owned-pet / allied / active-skill select proc), then performs geometric containment using monster hit-test rectangle (monstats2 noGfxHitTest box), object collision/door sprite bounds, item run-mode + hold-alt rules, warp click areas, or per-piece sprite-bounds iteration for multi-piece gfx. Returns nonzero if the click selects the unit, 0 otherwise. pObjectsTxt out-param scratch.
 // @sourcefile .\UNIT\CUnit.cpp
 // 1.14d mac: 000fe9d5
-uint32_t __fastcall HitTestScreen(::UNIT * pUnit, int32_t nClickX, int32_t nClickY, D2ObjectsTxt * pObjectsTxt) {
+uint32_t __fastcall UnitTestSelect(::UNIT * pUnit, int32_t nClickX, int32_t nClickY, D2ObjectsTxt * pObjectsTxt) {
     int nMouseX = Cursor::GetMouseX();
     switch (UI::Path::DrawGetTypeOfBorder()) {
       case 3:
@@ -2527,7 +2527,7 @@ uint32_t __fastcall HitTestScreen(::UNIT * pUnit, int32_t nClickX, int32_t nClic
       if (!pUnit) {
         return 0;
       }
-      if (FlagBit_D2UnitStrc_eUnitFlags_1(pUnit) || (UnitGetType(pUnit) == UNIT_MONSTER && IsActive(pUnit) && D2Common::Units::CheckFlags(pUnit, UNITFLAG_CANBEATTACKED))) {
+      if (FlagBit_D2UnitStrc_eUnitFlags_1(pUnit) || (UnitGetType(pUnit) == UNIT_MONSTER && IsActive(pUnit) && D2Common::Units::UnitTestFlag(pUnit, UNITFLAG_CANBEATTACKED))) {
         bSelectable = 1;
       }
     } else {
@@ -2584,7 +2584,7 @@ uint32_t __fastcall HitTestScreen(::UNIT * pUnit, int32_t nClickX, int32_t nClic
         }
         break;
       case UNIT_ITEM:
-        if (UnitGetMode(pUnit) != ITEM_MODE_GROUND || UI::ui::GetUIFlag(UI_HOLDALT)) {
+        if (UnitGetMode(pUnit) != ITEM_MODE_GROUND || UI::ui::UIVisible(UI_HOLDALT)) {
           return 0;
         }
         break;

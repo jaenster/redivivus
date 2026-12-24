@@ -271,7 +271,7 @@ void __fastcall OnStatChanged(uint32_t dwUnused, ::UNIT * pUnit, ::UNIT * pItem,
           int nSkillId = (uint16_t)dwStatIdAndSubIndex;
           D2SkillStrc* pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, nSkillId, -1);
           if (!nValue) {
-            if (pSkill && D2Common::Skills::GetSkillLevel(pUnit, pSkill, 0) <= 0) {
+            if (pSkill && D2Common::Skills::SkillsGetLevel(pUnit, pSkill, 0) <= 0) {
               D2Common::Skills::RemoveSkillCallback(pUnit, nSkillId, ".\\UNIT\\Player.cpp", 0xdd);
             }
           } else if (!pSkill) {
@@ -319,7 +319,7 @@ void __fastcall JoinRoomSetup(::UNIT * pUnit, ROOM * pRoom, int32_t nX, int32_t 
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_ATTACKRATE, 100, 0);
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_VELOCITYPERCENT, 100, 0);
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_OTHER_ANIMRATE, 100, 0);
-    gbPlayerInTown = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom);
+    gbPlayerInTown = D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(pRoom);
     D2Common::Units::ChangeAnimMode(pUnit, PMODE_TOWNNEUTRAL);
     pUnit->eUnitFlags = pUnit->eUnitFlags & ~UNITFLAG_DRAWSHADOW | UNITFLAG_ISVALIDTARGET | UNITFLAG_CANBEATTACKED | UNITFLAG_TARGETABLE;
     if (UnitGetMode(pUnit) == PMODE_DEAD || UnitGetMode(pUnit) == PMODE_DEATH) {
@@ -403,7 +403,7 @@ static void sOnPlayerEnterRoom(::UNIT * pUnit) {
     D2Common::Units::SetPlayerPortalFlags(pUnit, nPortalFlags);
     ROOM* pCurrentRoom = D2Common::Units::UnitGetRoom(pUnit);
     D2Common::DUNGEON::Dungeon::InitRoomTileAnimation(GAME::Game::ghAct, D2Common::PATH::DynamicPath::GetNextRoom(pUnit->pPath.pDynamicPath), pCurrentRoom);
-    BOOL bIsInTown = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom);
+    BOOL bIsInTown = D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(pRoom);
     uint32_t bInTownUint = (uint32_t)(bIsInTown != 0);
     if (gbPlayerInTown != bInTownUint && !bInTownUint) {
       UI::npcmenu::HandlePlayerInteractionEnd(pUnit);
@@ -458,7 +458,7 @@ static void sResolvePlayerCollision(::UNIT * pUnit) {
             if (pRoom) {
               eCollideResult = D2Common::Collision::CheckCollisionBlockAllType(pRoom, sTilePos.x, sTilePos.y, D2Common::PATH::DynamicPath::GetUnitCollisionPattern(pUnit), 0xc01);
               if (eCollideResult != COLLIDE_NONE) {
-                D2Common::Collision::GetFreeCoordinatesWithNeighboorRooms(pRoom, &sTilePos, D2Common::Units::GetUnitSizeX(pUnit), 0xc01, 1);
+                D2Common::Collision::GetFreeCoordinatesWithNeighboorRooms(pRoom, &sTilePos, D2Common::Units::UnitCalculateSizeX(pUnit), 0xc01, 1);
                 CUnit::TeleportUnitToPosition(pUnit, sTilePos.x, sTilePos.y, 0);
               }
             }
@@ -580,7 +580,7 @@ static uint32_t __stdcall sCheckSkillMessage(int * pnUsabilityCode, ::UNIT * pUn
     }
 
     eD2Skills eOrigSkillId = pServerMessageHandle->nSkillId;
-    eD2Skills eResolvedSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\UNIT\\Player.cpp", 0x32c);
+    eD2Skills eResolvedSkillId = D2Common::Skills::SkillsGetType(pSkill, ".\\UNIT\\Player.cpp", 0x32c);
     pServerMessageHandle->nSkillId = eResolvedSkillId;
     if (eResolvedSkillId != eOrigSkillId) {
       pServerMessageHandle->nItemId = -1;
@@ -644,7 +644,7 @@ BOOL __fastcall PlayerMessage(int32_t nMessageType, ::UNIT * pUnit, D2ServerMess
     D2Common::PATH::DynamicPath::RestoreVelocityAndPathType(pDynamicPath);
     eD2PlayerAnimMode eIdleMode;
     eD2PlayerAnimMode eMoveMode;
-    if (D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(D2Common::Units::UnitGetRoom(pUnit))) {
+    if (D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(D2Common::Units::UnitGetRoom(pUnit))) {
       eIdleMode = PMODE_TOWNNEUTRAL;
       eMoveMode = PMODE_TOWNWALK;
     } else {
@@ -701,7 +701,7 @@ BOOL __fastcall PlayerMessage(int32_t nMessageType, ::UNIT * pUnit, D2ServerMess
       case 0x13:
         pUnit->dwLastHitClass = pMessage->nTargetUnitType;
         UnitMode::ShowElementalHitOverlay(pUnit, PMODE_KNOCKBACK);
-        if (D2Common::DATATBLS::ItemStats::UnitsIsShapeshifted(pUnit)) {
+        if (D2Common::DATATBLS::ItemStats::StatsUnitIsDisguised(pUnit)) {
           UnitSnd::DispatchModeChangeSound(pUnit, MMODE_GETHIT, 1);
         } else {
           UnitSnd::DispatchModeChangeSound(pUnit, PMODE_KNOCKBACK, 1);
@@ -927,7 +927,7 @@ uint32_t __fastcall SkillCheckAuraRange(D2SkillStrc * pSkill, ::UNIT * pUnit, in
       D2SkillsTxt* pSkillsTxt = D2Common::Skills::GetSkillsTxt(pSkill);
       if (pSkillsTxt) {
         int nSkillLvl;
-        nSkillLvl = D2Common::Skills::GetSkillLevel(pPlayerUnit_lcl, pSkill, 1);
+        nSkillLvl = D2Common::Skills::SkillsGetLevel(pPlayerUnit_lcl, pSkill, 1);
         nCalcResult = D2Common::Skills::D2GetSkillCalc(pPlayerUnit_lcl, pSkillsTxt->aurarangecalc, (int)pSkillsTxt->skill, nSkillLvl);
         *pnMinX = nCalcResult;
         nCalcResult = D2Common::Collision::GetCollisionDistance(pPlayerUnit_lcl, pUnit);
@@ -983,10 +983,10 @@ static int sExecuteSkillWithAura(D2UnderMouseStrc * pMouse, UNIT_TYPE eTargetUni
           exit(-1);
         }
 
-        nSrcXPos = D2Common::Units::GetXPosFromDynamicPathUnit(pMouse->hUnit);
-        int32_t nSrcYPos = D2Common::Units::GetYPosFromDynamicPathUnit(pMouse->hUnit);
-        nDstX = D2Common::Units::GetXPosFromDynamicPathUnit(pMouse->hSelected) - nSrcXPos;
-        nDstY = D2Common::Units::GetYPosFromDynamicPathUnit(pMouse->hSelected) - nSrcYPos;
+        nSrcXPos = D2Common::Units::UnitGetGameX(pMouse->hUnit);
+        int32_t nSrcYPos = D2Common::Units::UnitGetGameY(pMouse->hUnit);
+        nDstX = D2Common::Units::UnitGetGameX(pMouse->hSelected) - nSrcXPos;
+        nDstY = D2Common::Units::UnitGetGameY(pMouse->hSelected) - nSrcYPos;
         nDstY = nDstY * nDR / nDist;
         nDstX = nDstX * nDR / nDist;
         nSrcYPos += nDstY;
@@ -1099,8 +1099,8 @@ static void __stdcall sInteractWithUnitByType(UNIT_TYPE eTargetUnitType, int32_t
             if (CheckPendingInteraction(eTargetUnitType, nTargetGUID)) {
               return;
             }
-            const int32_t nTargetY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnderMouse->hSelected);
-            sMovePlayerToPosition(pUnderMouse->nMoveActionType, pUnderMouse->hUnit, D2Common::Units::GetXPosFromDynamicPathUnit(pUnderMouse->hSelected), nTargetY);
+            const int32_t nTargetY = D2Common::Units::UnitGetGameY(pUnderMouse->hSelected);
+            sMovePlayerToPosition(pUnderMouse->nMoveActionType, pUnderMouse->hUnit, D2Common::Units::UnitGetGameX(pUnderMouse->hSelected), nTargetY);
             if (bCanInteract) {
               D2Common::Skills::StoreLastSkillHit(0x13, pUnderMouse->hUnit, eTargetUnitType, nTargetGUID);
               GAME::Game::SetMouseButtonEventPending();
@@ -1176,8 +1176,8 @@ check_range:
         pTargetUnit = pUnderMouse->hSelected;
         const int nUnitId = !pTargetUnit ? -1 : UnitGetId(pTargetUnit);
         const UNIT_TYPE eUnitType = !pUnderMouse->hSelected ? NUM_UNITTYPE : UnitGetType(pUnderMouse->hSelected);
-        const int32_t nTargetY = D2Common::Units::GetYPosFromDynamicPathUnit(pTargetUnit);
-        GAME::Msg::D2GSSendIntIntIntInt(0x59, eUnitType, nUnitId, D2Common::Units::GetXPosFromDynamicPathUnit(pUnderMouse->hSelected), nTargetY);
+        const int32_t nTargetY = D2Common::Units::UnitGetGameY(pTargetUnit);
+        GAME::Msg::D2GSSendIntIntIntInt(0x59, eUnitType, nUnitId, D2Common::Units::UnitGetGameX(pUnderMouse->hSelected), nTargetY);
         pTargetUnit = pUnderMouse->hSelected;
         if (pTargetUnit && UnitGetType(pTargetUnit) == UNIT_MONSTER && pTargetUnit->uTypeData.ptMonsterInfo) {
           pTargetUnit->uTypeData.ptMonsterInfo->pAiGeneralOrClientFlags.wClientFlags |= 1;
@@ -1244,7 +1244,7 @@ static uint32_t sInputCheckSkillAction(D2UnderMouseStrc * pUnderMouse) {
 
       pRoom = D2Common::Units::UnitGetRoom(pUnderMouse->hUnit);
       if (!(pSkillsTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0])) {
-        bRoomInTown = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom);
+        bRoomInTown = D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(pRoom);
         if (bRoomInTown) {
           UnitSnd::PlayPlayerSound(pUnderMouse->hUnit, 0x18);
           return 0;
@@ -1304,7 +1304,7 @@ static void sInputContinuePlayerMovement(D2UnderMouseStrc * pMouse) {
       return;
     }
 
-    if (CUnit::GetConfirmedTargetUnit(pUnit)) {
+    if (CUnit::UnitGetEnemy(pUnit)) {
       return;
     }
 
@@ -1374,7 +1374,7 @@ static BOOL __stdcall sCalcMovementTarget(::UNIT * pPlayerUnit, D2UnderMouseStrc
 
     pMouseCtx->nX = sSrcCoord.nX + nDeltaX;
     pMouseCtx->nY = sSrcCoord.nY + nDeltaY;
-    const uint32_t nEntryIndex = GAME::Game::GetEntryIndex();
+    const uint32_t nEntryIndex = GAME::Game::GameGetFrame();
     if (UnitGetType(pPlayerUnit) == UNIT_PLAYER && (pMouseCtx->flags & 8)) {
       switch (UnitGetMode(pPlayerUnit)) {
         case PMODE_WALK:
@@ -1396,7 +1396,7 @@ static uint32_t sSkillIsPassiveSkill(D2SkillStrc * pSkill) {
     D2SkillsTxt* pSkillsTxt;
     if (pSkill) {
       eD2Skills eSkillId;
-      eSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\UNIT\\Player.cpp", 0x75a);
+      eSkillId = D2Common::Skills::SkillsGetType(pSkill, ".\\UNIT\\Player.cpp", 0x75a);
       if ((int)eSkillId < 0 || (int)eSkillId >= D2Common::ITEMS::Items::sgptDataTable->nNumSkills) {
         pSkillsTxt = 0;
       } else {
@@ -1469,7 +1469,7 @@ cast_or_move_to_point:
           return;
         }
         D2SkillStrc* pSkill = *ppSkill;
-        if (pSkill && D2Common::Skills::GetSkillId(pSkill, ".\\UNIT\\Player.cpp", 0x7af) == SKILL_ATTACK && nUseState == 1 && !bNoTarget) {
+        if (pSkill && D2Common::Skills::SkillsGetType(pSkill, ".\\UNIT\\Player.cpp", 0x7af) == SKILL_ATTACK && nUseState == 1 && !bNoTarget) {
           if (!sCalcMovementTarget(pUnderMouse->hUnit, pUnderMouse)) {
             return;
           }
@@ -1534,7 +1534,7 @@ use_on_target_unit:
             }
 
             if (nTargetType == UNIT_PLAYER) {
-              if (D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(D2Common::Units::UnitGetRoom(pUnit)) && D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(D2Common::Units::UnitGetRoom(pPlayerUnit_lcl))) {
+              if (D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(D2Common::Units::UnitGetRoom(pUnit)) && D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(D2Common::Units::UnitGetRoom(pPlayerUnit_lcl))) {
                 sInteractWithUnit(pUnderMouse, nTargetUnitGUID);
                 return;
               }
@@ -1542,7 +1542,7 @@ use_on_target_unit:
               return;
             }
 
-            if (D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(D2Common::Units::UnitGetRoom(pUnit))) {
+            if (D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(D2Common::Units::UnitGetRoom(pUnit))) {
               if (!sSkillIsPassiveSkill(*ppSkill)) {
                 return;
               }
@@ -1712,7 +1712,7 @@ static uint32_t sWalkToCoordOrUnit(D2UnderMouseStrc * pMouse) {
     }
 
     if (pMouse->hSelected) {
-      pPlayerUnit_lcl = CUnit::GetConfirmedTargetUnit(pMouse->hUnit);
+      pPlayerUnit_lcl = CUnit::UnitGetEnemy(pMouse->hUnit);
       if (pMouse->hSelected != pPlayerUnit_lcl || bRunWalkMismatch) {
         D2Common::PATH::DynamicPath::SetTarget(pDynamicPath, pMouse->hSelected);
         pMouse->flags |= 0x80;
@@ -1761,7 +1761,7 @@ static BOOL sClickMapRightSkill(D2UnderMouseStrc * pUnderMouse) {
       pUnderMouse->pSkill = pRightSkill;
       bCanAct = CUnit::PlayerCanBeInterrupted(pUnderMouse->hUnit, pRightSkill);
       if (bCanAct) {
-        eSkillId = D2Common::Skills::GetSkillId(pUnderMouse->pSkill, ".\\UNIT\\Player.cpp", 0x9dd);
+        eSkillId = D2Common::Skills::SkillsGetType(pUnderMouse->pSkill, ".\\UNIT\\Player.cpp", 0x9dd);
         if ((int)eSkillId < 0 || (int)eSkillId >= D2Common::ITEMS::Items::sgptDataTable->nNumSkills) {
           pSkillsTxt = 0;
         } else {
@@ -1793,7 +1793,7 @@ static BOOL sInputHandleRightClickRepeat(D2UnderMouseStrc * pUnderMouse) {
       pUnderMouse->pSkill = pRightSkill;
       bCanAct = CUnit::PlayerCanBeInterrupted(pUnderMouse->hUnit, pRightSkill);
       if (bCanAct) {
-        eSkillId = D2Common::Skills::GetSkillId(pUnderMouse->pSkill, ".\\UNIT\\Player.cpp", 0x9fd);
+        eSkillId = D2Common::Skills::SkillsGetType(pUnderMouse->pSkill, ".\\UNIT\\Player.cpp", 0x9fd);
         if ((int)eSkillId < 0 || (int)eSkillId >= D2Common::ITEMS::Items::sgptDataTable->nNumSkills) {
           pSkillsTxt = 0;
         } else {
@@ -1840,7 +1840,7 @@ static BOOL sInputHandleRightClickWithPet(D2UnderMouseStrc * pUnderMouse) {
 // 1.14d mac: 0012243a
 int __fastcall ClickMap(int32_t clickType, int32_t nX, int32_t nY, uint16_t mouseEventFlags) {
     int nXConverted = nX;
-    BOOL bEscOpen = UI::ui::GetUIFlag(UI_ESCMENU);
+    BOOL bEscOpen = UI::ui::UIVisible(UI_ESCMENU);
     if (bEscOpen) {
       return 0;
     }
@@ -1861,8 +1861,8 @@ int __fastcall ClickMap(int32_t clickType, int32_t nX, int32_t nY, uint16_t mous
       switch (UnitGetType(mouse.hSelected)) {
         case UNIT_OBJECT:
         case UNIT_ITEM:
-          mouse.nX = D2Common::Units::GetXPosFromDynamicPathUnit(mouse.hSelected);
-          mouse.nY = D2Common::Units::GetYPosFromDynamicPathUnit(mouse.hSelected);
+          mouse.nX = D2Common::Units::UnitGetGameX(mouse.hSelected);
+          mouse.nY = D2Common::Units::UnitGetGameY(mouse.hSelected);
           break;
       }
     }
@@ -1985,7 +1985,7 @@ void __fastcall HandlePlayerDeath(D2SCmdSynchDeadBodyStrc * pDeathMsg) {
       pDynamicPath = pKillerOrCorpse->pPath.pDynamicPath;
       D2Common::PATH::DynamicPath::SetMoveTestCollisionMask(pDynamicPath, 0);
       D2Common::PATH::DynamicPath::SetUnitCollisionPattern(pKillerOrCorpse, 5);
-      fRet = D2Common::PATH::Path::GetCollisionMaskAt(pDynamicPath, pKillerOrCorpse, D2Common::Units::UnitGetRoom(pUnit), D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit));
+      fRet = D2Common::PATH::Path::GetCollisionMaskAt(pDynamicPath, pKillerOrCorpse, D2Common::Units::UnitGetRoom(pUnit), D2Common::Units::UnitGetGameX(pUnit), D2Common::Units::UnitGetGameY(pUnit));
       if (!fRet) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xaba);
         exit(-1);
@@ -2072,7 +2072,7 @@ void __fastcall WarpPlayerAndContinueMove(::UNIT * pUnit, ROOM * pRoom, uint16_t
     int32_t nDestY = 0;
     if ((int)eAnimMode >= 2 && ((int)eAnimMode <= 3 || eAnimMode == PMODE_TOWNWALK)) {
       bWasMoveMode = 1;
-      pTargetUnit = CUnit::GetConfirmedTargetUnit(pUnit);
+      pTargetUnit = CUnit::UnitGetEnemy(pUnit);
       if (!pTargetUnit) {
         SKILLS::Skills::GetCooordinates(pUnit, &nDestX, &nDestY);
       }
@@ -2106,7 +2106,7 @@ static void sCancelRunAndWalk(::UNIT * pUnit) {
     D2ServerMessageHandleStrc tMessage;
     memset(&tMessage, 0, sizeof(tMessage));
     D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
-    ::UNIT* pTargetUnit = CUnit::GetConfirmedTargetUnit(pUnit);
+    ::UNIT* pTargetUnit = CUnit::UnitGetEnemy(pUnit);
     if (D2Common::PATH::DynamicPath::GetTargetUnit(pDynamicPath)) {
       tMessage.nSkillId = D2Common::Units::GetTypeInline(pTargetUnit);
       tMessage.nItemId = D2Common::Units::GetGUIDInline(pTargetUnit);

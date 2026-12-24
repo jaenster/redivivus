@@ -77,7 +77,7 @@ UNIT * NewItem(uint32_t nCode, uint32_t nGuid, int nVersion = kExpansion, int nL
 
 // The value a stat has in the item's mod list (flag 0x40), as the affix wrote it.
 int32_t Mod(UNIT * pUnit, eD2UnitStat eStat, uint32_t nLayer = 0) {
-    D2StatListExStrc * pList = SE::GetStatListByStateOrFlagsIfNotExists(pUnit, UNIT_STATE_NONE, kModFlags);
+    D2StatListExStrc * pList = SE::StatsGetListWithStateOrFlag(pUnit, UNIT_STATE_NONE, kModFlags);
     return pList ? SE::GetBaseStatValue(pList, eStat, nLayer) : 0;
 }
 
@@ -379,7 +379,7 @@ TEST_CASE("d2common: sockets clamp to the base item's limit") {
     UNIT * sword = NewItem(kTwoHander, 7016);
     Apply(sword, Prop(133, 0, 5, 5));
     CHECK(Root(sword, STATS_ITEM_NUMSOCKETS) == 3);
-    CHECK(CItems::CheckItemFlag(sword, ITEM_FLAG_SOCKETED, 0, (char *)"") != 0);
+    CHECK(CItems::ITEMSDataTestFlagsDebug(sword, ITEM_FLAG_SOCKETED, 0, (char *)"") != 0);
     D2cFreeItem(sword);
 
     UNIT * sword2 = NewItem(kTwoHander, 7017);
@@ -395,7 +395,7 @@ TEST_CASE("d2common: sockets clamp to the base item's limit") {
     UNIT * ring = NewItem(kRing, 7018);
     p = Prop(133, 0, 2, 2);
     CHECK(IM::SetSockets(0, nullptr, ring, &p, 0, 194, 0, 0, 0, kModFlags, nullptr) == 0u);
-    CHECK(CItems::CheckItemFlag(ring, ITEM_FLAG_SOCKETED, 0, (char *)"") == 0);
+    CHECK(CItems::ITEMSDataTestFlagsDebug(ring, ITEM_FLAG_SOCKETED, 0, (char *)"") == 0);
     CHECK(IM::SetSockets(0, nullptr, ring, nullptr, 0, 194, 0, 0, 0, kModFlags, nullptr) == 0u);
     D2cFreeItem(ring);
 }
@@ -423,7 +423,7 @@ TEST_CASE("d2common: ethereal raises damage or defense by half on items with dur
     SE::SetUnitStat(axe, STATS_MAXDAMAGE, 6, 0);
     SE::SetUnitStat(axe, STATS_MAXDURABILITY, 28, 0);
     Apply(axe, Prop(264, 0, 0, 0));
-    CHECK(CItems::CheckItemFlag(axe, ITEM_FLAG_ETHEREAL, 0, (char *)"") != 0);
+    CHECK(CItems::ITEMSDataTestFlagsDebug(axe, ITEM_FLAG_ETHEREAL, 0, (char *)"") != 0);
     CHECK(Root(axe, STATS_MINDAMAGE) == 4);
     CHECK(Root(axe, STATS_MAXDAMAGE) == 9);
     // Already ethereal: no second bonus.
@@ -442,7 +442,7 @@ TEST_CASE("d2common: ethereal raises damage or defense by half on items with dur
     // items.txt nodurability: a ring never turns ethereal.
     UNIT * ring = NewItem(kRing, 7022);
     CHECK(IM::ApplyEthereal(0, nullptr, ring, &p, 0, -1, 0, 0, 0, kModFlags, nullptr) == 0u);
-    CHECK(CItems::CheckItemFlag(ring, ITEM_FLAG_ETHEREAL, 0, (char *)"") == 0);
+    CHECK(CItems::ITEMSDataTestFlagsDebug(ring, ITEM_FLAG_ETHEREAL, 0, (char *)"") == 0);
     D2cFreeItem(ring);
 }
 
@@ -462,7 +462,7 @@ TEST_CASE("d2common: charged skills roll their charges and can be found and rech
     D2StatListExStrc * pList = nullptr;
     CHECK(IM::FindChargedSkill(staff, kTeleport, 3, &nFound, &pList) == 1);
     CHECK(nFound == nCharges);
-    CHECK(pList == SE::GetStatListByStateOrFlagsIfNotExists(staff, UNIT_STATE_NONE, kModFlags));
+    CHECK(pList == SE::StatsGetListWithStateOrFlag(staff, UNIT_STATE_NONE, kModFlags));
     // Another level, an unknown skill, a level outside 1..63: not found, outputs cleared.
     CHECK(IM::FindChargedSkill(staff, kTeleport, 4, &nFound, &pList) == 0);
     CHECK(nFound == 0);

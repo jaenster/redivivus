@@ -166,7 +166,7 @@ int32_t __stdcall GetTestedUnitsFromRoom(ROOM * pRoom, UNIT * * ppUnitList, UNIT
 
 // Searches all rooms adjacent to pUnit's room for the nearest unit passing a caller-supplied predicate (fpUnitTest). Iterates each room's unit list, computes distance via GetDistanceToXY, and returns the closest unit within nRoomIdx tiles (0 = unlimited). Returns NULL if no candidate passes. Halts on bad function pointer.
 // 1.14d mac: 0018d8e1
-UNIT * __stdcall GetNearestTestedUnit(UNIT * pUnit, int32_t nX, int32_t nY, int32_t nRoomIdx, fpUnitTest nfpUnitTest) {
+UNIT * __stdcall UnitFindNearestXY(UNIT * pUnit, int32_t nX, int32_t nY, int32_t nRoomIdx, fpUnitTest nfpUnitTest) {
     int32_t nDistToUnit;
     int nDist;
     UNIT* pBestUnit;
@@ -388,15 +388,15 @@ int32_t __stdcall TestUnit(UNIT * pUnit, D2UnitFindArgStrc * pUnitFindArg) {
     }
 
     nSearchFlags = pArgs->nFlags;
-    if (!(!(nSearchFlags & 0x80) || (bAttackable = CheckFlags(pTestUnit, UNITFLAG_CANBEATTACKED) , bAttackable != 0))) {
+    if (!(!(nSearchFlags & 0x80) || (bAttackable = UnitTestFlag(pTestUnit, UNITFLAG_CANBEATTACKED) , bAttackable != 0))) {
       return 0;
     }
-    if (!(!(nSearchFlags & 0x400) || (bValidTarget = CheckFlags(pTestUnit, UNITFLAG_ISVALIDTARGET) , bValidTarget != 0))) {
+    if (!(!(nSearchFlags & 0x400) || (bValidTarget = UnitTestFlag(pTestUnit, UNITFLAG_ISVALIDTARGET) , bValidTarget != 0))) {
       return 0;
     }
     if (nSearchFlags & 0x100) {
       pTownRoom = UnitGetRoom(pTestUnit);
-      bInTown = DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pTownRoom);
+      bInTown = DUNGEON::Dungeon::DungeonTestRoomTown(pTownRoom);
       if (bInTown) {
         return 0;
       }
@@ -449,7 +449,7 @@ int32_t __stdcall UnitFindCullRange(D2UnitFindDataStrc * ufData) {
 
     int32_t nCount = 0;
     for (uint32_t i = 0; i < nRoomCount; ++i) {
-      if ((ufData->nFlags & 0x2000U) && DUNGEON::Dungeon::DrlgRoomIsRoomInTown(ppRoomList[i])) {
+      if ((ufData->nFlags & 0x2000U) && DUNGEON::Dungeon::DungeonTestRoomTown(ppRoomList[i])) {
         continue;
       }
       if (!sCheckRoomIfInRange(ppRoomList[i], ufData->nX, ufData->nY, ufData->nDistance)) {

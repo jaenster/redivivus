@@ -21,8 +21,8 @@ D2QuestDataStrc * Prison(::SGAMEDATA * pGame) {
 }
 
 UNIT * SpawnBeside(TestPlayer & t, uint32_t nClass, int nDx = 3) {
-    return Q::SpawnMonsterNearCoords(t.pGame, D2Common::Units::GetXPosFromDynamicPathUnit(t.pUnit) + nDx,
-                                     D2Common::Units::GetYPosFromDynamicPathUnit(t.pUnit) + 3, D2Common::Units::UnitGetRoom(t.pUnit), 0, nClass);
+    return Q::SpawnMonsterNearCoords(t.pGame, D2Common::Units::UnitGetGameX(t.pUnit) + nDx,
+                                     D2Common::Units::UnitGetGameY(t.pUnit) + 3, D2Common::Units::UnitGetRoom(t.pUnit), 0, nClass);
 }
 
 D2ObjectInitFnArg InitArg(TestPlayer & t, UNIT * pObject) {
@@ -31,8 +31,8 @@ D2ObjectInitFnArg InitArg(TestPlayer & t, UNIT * pObject) {
     tArg.pGame = t.pGame;
     tArg.pObject = pObject;
     tArg.pRoom = D2Common::Units::UnitGetRoom(t.pUnit);
-    tArg.nX = D2Common::Units::GetXPosFromDynamicPathUnit(t.pUnit) + 4;
-    tArg.nY = D2Common::Units::GetYPosFromDynamicPathUnit(t.pUnit) + 4;
+    tArg.nX = D2Common::Units::UnitGetGameX(t.pUnit) + 4;
+    tArg.nY = D2Common::Units::UnitGetGameY(t.pUnit) + 4;
     return tArg;
 }
 
@@ -565,11 +565,11 @@ TEST_CASE("quests: A5Q3 the frozen Anya objects, the escort and the rescue porta
     CHECK(A5Q3::IsFrozenAnyaAlive(pGame) == 0);
     pBlock->bAnyaPositionStored = 0;
     CHECK(A5Q3::GetAnyaOrPortalCoords(pGame, pAnyaUnit, &tAt) == 1);
-    CHECK(tAt.x == D2Common::Units::GetXPosFromDynamicPathUnit(pAnyaUnit));
+    CHECK(tAt.x == D2Common::Units::UnitGetGameX(pAnyaUnit));
     // StoreAnyaPosition keeps the unit's coordinates.
     CHECK(A5Q3::StoreAnyaPosition(pGame, p->pUnit) == 1);
     CHECK(pBlock->bAnyaPositionValid == 1);
-    CHECK((int32_t)pBlock->sAnyaPosition.x == D2Common::Units::GetXPosFromDynamicPathUnit(p->pUnit));
+    CHECK((int32_t)pBlock->sAnyaPosition.x == D2Common::Units::UnitGetGameX(p->pUnit));
     // SpawnPortalNearAnya: a portal object (0xbd) at the stored spot, once.
     const std::vector<uint32_t> aObjects = D2GamePlayersTest::UnitGuids(pGame, UNIT_OBJECT);
     pBlock->bAnyaPositionStored = 0;

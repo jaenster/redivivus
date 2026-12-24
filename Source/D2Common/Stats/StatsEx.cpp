@@ -703,7 +703,7 @@ D2StatListExStrc * __stdcall GetStatsByFlags(UNIT * pUnit, uint32_t nStatListFla
 }
 
 // 1.14d mac: 0019671b
-D2StatListExStrc * __stdcall GetStatListByStateOrFlagsIfNotExists(UNIT * pUnit, eD2States eState, uint32_t nStatListFlags) {
+D2StatListExStrc * __stdcall StatsGetListWithStateOrFlag(UNIT * pUnit, eD2States eState, uint32_t nStatListFlags) {
     D2StatListExStrc* pStatListEx = pUnit->pStatsEx;
     if (!pStatListEx) {
       return nullptr;
@@ -1061,7 +1061,7 @@ int __stdcall GetBaseStatValue(D2StatListExStrc * pStatList, eD2UnitStat eUnitSt
 }
 
 // 1.14d mac: 001972ef
-int32_t __stdcall GetMaxLifeFromUnit(UNIT * pUnit) {
+int32_t __stdcall StatsGetCurrentMaxHP(UNIT * pUnit) {
     if (!pUnit) {
       return 0;
     }
@@ -1100,7 +1100,7 @@ int32_t __stdcall GetMaxStaminaFromUnit(UNIT * pUnit) {
 }
 
 // 1.14d mac: 001975ac
-int32_t __stdcall GetMaxDurabilityFromUnit(UNIT * pUnit) {
+int32_t __stdcall StatsGetCurrentMaxDurability(UNIT * pUnit) {
     if (!GetUnitStat(pUnit, STATS_MAXDURABILITY, 0)) {
       return 0;
     }
@@ -1336,7 +1336,7 @@ int32_t __fastcall CalcCombinedStatValue(D2StatListExStrc * pStatList, int32_t n
           if (pStatList->sStatList.eOwnerType == UNIT_PLAYER || pStatList->sStatList.eOwnerType == UNIT_MONSTER) {
             const uint16_t wBaseStat = pOpRelation->nOpBaseStat;
             if (wBaseStat != INVALID_STATMOD) {
-              D2ItemStatCostTxt* pBaseStatCostLine = DATATBLS::ItemStats::ItemStatCostGetLine((eD2UnitStat)wBaseStat);
+              D2ItemStatCostTxt* pBaseStatCostLine = DATATBLS::ItemStats::DataTablesGetStatsDesc((eD2UnitStat)wBaseStat);
               if (pBaseStatCostLine) {
                 const int32_t nBaseValue = sGetStatValueByKey(pStatList, (uint32_t)wBaseStat << 0x10, nullptr) >> D2_SHIFT_COUNT(pBaseStatCostLine->valshift);
                 if (nBaseValue > 0) {
@@ -1355,7 +1355,7 @@ int32_t __fastcall CalcCombinedStatValue(D2StatListExStrc * pStatList, int32_t n
           if (pStatList->sStatList.eOwnerType == UNIT_PLAYER || pStatList->sStatList.eOwnerType == UNIT_MONSTER) {
             const uint16_t wBaseStat = pOpRelation->nOpBaseStat;
             if (wBaseStat != INVALID_STATMOD) {
-              D2ItemStatCostTxt* pBaseStatCostLine = DATATBLS::ItemStats::ItemStatCostGetLine((eD2UnitStat)wBaseStat);
+              D2ItemStatCostTxt* pBaseStatCostLine = DATATBLS::ItemStats::DataTablesGetStatsDesc((eD2UnitStat)wBaseStat);
               if (pBaseStatCostLine) {
                 const int32_t nBaseValue = sGetStatValueByKey(pStatList, (uint32_t)wBaseStat << 0x10, nullptr) >> D2_SHIFT_COUNT(pBaseStatCostLine->valshift);
                 if (nBaseValue > 0) {
@@ -1374,7 +1374,7 @@ int32_t __fastcall CalcCombinedStatValue(D2StatListExStrc * pStatList, int32_t n
           if (pStatList->sStatList.pUnitAttached && (UnitGetType(pStatList->sStatList.pUnitAttached) == UNIT_PLAYER || UnitGetType(pStatList->sStatList.pUnitAttached) == UNIT_MONSTER)) {
             const uint16_t wBaseStat = pOpRelation->nOpBaseStat;
             if (wBaseStat != INVALID_STATMOD) {
-              D2ItemStatCostTxt* pBaseStatCostLine = DATATBLS::ItemStats::ItemStatCostGetLine((eD2UnitStat)wBaseStat);
+              D2ItemStatCostTxt* pBaseStatCostLine = DATATBLS::ItemStats::DataTablesGetStatsDesc((eD2UnitStat)wBaseStat);
               if (pBaseStatCostLine) {
                 UNIT* const pUnit = pStatList->sStatList.pUnitAttached;
                 const int32_t nBaseValue = StatsGetCurrentStat(pUnit, (eD2UnitStat)wBaseStat, 0) >> D2_SHIFT_COUNT(pBaseStatCostLine->valshift);
@@ -1394,7 +1394,7 @@ int32_t __fastcall CalcCombinedStatValue(D2StatListExStrc * pStatList, int32_t n
           if (pStatList->sStatList.pUnitAttached && (UnitGetType(pStatList->sStatList.pUnitAttached) == UNIT_PLAYER || UnitGetType(pStatList->sStatList.pUnitAttached) == UNIT_MONSTER)) {
             const uint16_t wBaseStat = pOpRelation->nOpBaseStat;
             if (wBaseStat != INVALID_STATMOD) {
-              D2ItemStatCostTxt* pBaseStatCostLine = DATATBLS::ItemStats::ItemStatCostGetLine((eD2UnitStat)wBaseStat);
+              D2ItemStatCostTxt* pBaseStatCostLine = DATATBLS::ItemStats::DataTablesGetStatsDesc((eD2UnitStat)wBaseStat);
               if (pBaseStatCostLine) {
                 UNIT* const pUnit = pStatList->sStatList.pUnitAttached;
                 const int32_t nBaseValue = StatsGetCurrentStat(pUnit, (eD2UnitStat)wBaseStat, 0) >> D2_SHIFT_COUNT(pBaseStatCostLine->valshift);
@@ -1886,7 +1886,7 @@ void __stdcall AttachStatListToUnit(UNIT * pOp45Owner, D2StatListExStrc * pStats
 
       for (int32_t nOp45Idx = 0; nOp45Idx < nOp45Count; nOp45Idx++) {
         int32_t nPackedStatId = anOp45Stats[nOp45Idx];
-        D2ItemStatCostTxt* pItemStatCostTxt = DATATBLS::ItemStats::ItemStatCostGetLine(nPackedStatId >> 16 & 0xffff);
+        D2ItemStatCostTxt* pItemStatCostTxt = DATATBLS::ItemStats::DataTablesGetStatsDesc(nPackedStatId >> 16 & 0xffff);
         if (pItemStatCostTxt) {
           ApplyComplexStatFormula(pStatsEx, nPackedStatId, pItemStatCostTxt, nullptr);
         }
@@ -2253,7 +2253,7 @@ void __stdcall UpdateResourceStats(UNIT * pUnit) {
 
     pStatsEx = pUnit->pStatsEx;
     nValue = StatsGetCurrentStat(pUnit, STATS_HITPOINTS, 0);
-    nMaxValue = GetMaxLifeFromUnit(pUnit);
+    nMaxValue = StatsGetCurrentMaxHP(pUnit);
     if (nValue > nMaxValue) {
       const int32_t nDiff = nMaxValue - nValue;
       if (nDiff) {
@@ -2364,7 +2364,7 @@ BOOL __stdcall ActivateItemStats(UNIT * pUnit, UNIT * pItem) {
           pStatEnd = pStatEntry + pEffectiveStats->wStatCount;
           for (; pStatEntry < pStatEnd; pStatEntry++) {
             nShiftedStat = pStatEntry->uKey.nPackedStatId;
-            pStatCostTxt = DATATBLS::ItemStats::ItemStatCostGetLine(nShiftedStat >> 0x10 & 0xffff);
+            pStatCostTxt = DATATBLS::ItemStats::DataTablesGetStatsDesc(nShiftedStat >> 0x10 & 0xffff);
             if (pStatCostTxt && pStatCostTxt->aItemStatFlags[0] & Fog::BitBuffer::gadwBitMasks[2]) {
               PropagateStatChange(pStatsEx, nShiftedStat, pStatEntry->nStatValue, pItem);
             }
@@ -2478,7 +2478,7 @@ BOOL __stdcall DeactivateItemStats(UNIT * pUnit, UNIT * pItem) {
           pStatEnd = pStatEntry + pEffectiveStats->wStatCount;
           for (; pStatEntry < pStatEnd; pStatEntry++) {
             nShiftedStat = pStatEntry->uKey.nPackedStatId;
-            pStatCostTxt = DATATBLS::ItemStats::ItemStatCostGetLine(nShiftedStat >> 0x10 & 0xffff);
+            pStatCostTxt = DATATBLS::ItemStats::DataTablesGetStatsDesc(nShiftedStat >> 0x10 & 0xffff);
             if (pStatCostTxt && pStatCostTxt->aItemStatFlags[0] & Fog::BitBuffer::gadwBitMasks[2]) {
               PropagateStatChange(pStatsEx, nShiftedStat, -pStatEntry->nStatValue, pItem);
             }

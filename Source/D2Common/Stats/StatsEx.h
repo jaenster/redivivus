@@ -74,7 +74,7 @@ int32_t __stdcall GetStatBonusFromLists(struct UNIT * pUnit, eD2UnitStat eUnitSt
 struct D2StatListExStrc * __stdcall GetStatsByState(struct UNIT * pUnit, eD2States eState);
 struct D2StatListExStrc * __stdcall FindStatListWithFlags(struct D2StatListExStrc * pStatList, uint32_t nFlags);
 struct D2StatListExStrc * __stdcall GetStatsByFlags(struct UNIT * pUnit, uint32_t nStatListFlags);
-struct D2StatListExStrc * __stdcall GetStatListByStateOrFlagsIfNotExists(struct UNIT * pUnit, eD2States eState, uint32_t nStatListFlags);
+struct D2StatListExStrc * __stdcall StatsGetListWithStateOrFlag(struct UNIT * pUnit, eD2States eState, uint32_t nStatListFlags);
 struct D2StatListExStrc * __stdcall GetStatList(struct UNIT * pUnit, eD2States eState, uint32_t eStatListFlags);
 struct UNIT * __stdcall SeverItemGetOwner(struct UNIT * pUnit, uint32_t * pbStatNotDynamic);
 // For a unit whose StatsEx has the root flag, binary-searches the changed-stat list for eUnitStat. If not found in the changed set, binary-searches the base stat array and invokes pfnCallback as a callback(nStatValue, pUnit2) with the current unchanged stat value.
@@ -89,10 +89,10 @@ int32_t __stdcall GetStatByState(struct D2StatListExStrc * pStatList, eD2UnitSta
 int32_t __stdcall CopyStatsToBuffer(struct D2StatListExStrc * pStatListEx, struct D2StatStrc * pOutput, int32_t nOutputSize);
 void __stdcall SetExpireFunc(struct D2StatListExStrc * pStatsEx, PFN_StatExpireCallback pfnExpire);
 int __stdcall GetBaseStatValue(struct D2StatListExStrc * pStatList, eD2UnitStat eUnitStat, uint32_t nLayer);
-int32_t __stdcall GetMaxLifeFromUnit(struct UNIT * pUnit);
+int32_t __stdcall StatsGetCurrentMaxHP(struct UNIT * pUnit);
 int32_t __stdcall GetMaxManaFromUnit(struct UNIT * pUnit);
 int32_t __stdcall GetMaxStaminaFromUnit(struct UNIT * pUnit);
-int32_t __stdcall GetMaxDurabilityFromUnit(struct UNIT * pUnit);
+int32_t __stdcall StatsGetCurrentMaxDurability(struct UNIT * pUnit);
 int32_t __stdcall GetMaxDamageFromUnit(struct UNIT * pUnit, BOOL bCheckSecondaryDamage);
 int32_t __stdcall GetMinDamageFromUnit(struct UNIT * pUnit, BOOL bCheckSecondaryDamage);
 int32_t __stdcall GetDefenseFromUnit(struct UNIT * pUnit);

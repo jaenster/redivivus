@@ -30,11 +30,11 @@ UNIT * Monster(uint32_t nGuid) {
 }
 
 int X(UNIT * p) {
-    return D2Common::Units::GetXPosFromDynamicPathUnit(p);
+    return D2Common::Units::UnitGetGameX(p);
 }
 
 int Y(UNIT * p) {
-    return D2Common::Units::GetYPosFromDynamicPathUnit(p);
+    return D2Common::Units::UnitGetGameY(p);
 }
 
 // The units of a type standing in a room, of one class.
@@ -289,7 +289,7 @@ TEST_CASE("unitgame: a ground item saved with its room comes back with its class
     bool bSame = false;
     for (UNIT * p : tAfter) {
         bSame = bSame || (p->nInitSeed == nSeed && p->uTypeData.pUnitDataItem->nItemLevel == nLevel &&
-                          D2Common::ITEMS::Items::GetItemQuality(p) == QUALITY_SUPERIOR);
+                          D2Common::ITEMS::Items::ITEMSDataGetModType(p) == QUALITY_SUPERIOR);
     }
     CHECK(bSame);
 }

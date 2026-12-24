@@ -31,7 +31,7 @@ bool HasInteraction(D2GameNpcStrc * pData, UNIT * pPlayer) {
 int CountQuality(UNIT * pNpc, int nQuality) {
     int n = 0;
     for (UNIT * pItem = Inv::GetFirstItem(InvOf(pNpc)); pItem; pItem = Inv::GetNextItem(pItem)) {
-        n += CItems::GetItemQuality(pItem) == nQuality ? 1 : 0;
+        n += CItems::ITEMSDataGetModType(pItem) == nQuality ? 1 : 0;
     }
     return n;
 }

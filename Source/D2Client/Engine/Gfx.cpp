@@ -1219,7 +1219,7 @@ static uint8_t sGetUnitHealthBarColor(::UNIT * pUnit) {
       return gbHealthBarColorBlue;
     }
 
-    const int32_t nMaxHp = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pUnit);
+    const int32_t nMaxHp = D2Common::Stats::StatsEx::StatsGetCurrentMaxHP(pUnit);
     if (!nMaxHp) {
       return gbHealthBarColorGreen;
     }
@@ -1275,7 +1275,7 @@ uint32_t __fastcall DrawItemGfx(::UNIT * pUnit, int32_t nX, int32_t nY) {
 
     D2GamePalShiftGreenBloodStrc* pPalette = (D2GamePalShiftGreenBloodStrc*)D2Common::ITEMS::Items::GetItemColor(nullptr, pUnit, &byColorOut, 1);
     DRAWMODE eDrawMode = DRAW_SOLID;
-    BOOL bEthereal = D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEM_FLAG_ETHEREAL, 0xac2, ".\\ENGINE\\Gfx.cpp");
+    BOOL bEthereal = D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pUnit, ITEM_FLAG_ETHEREAL, 0xac2, ".\\ENGINE\\Gfx.cpp");
     if (bEthereal) {
       eDrawMode = DRAW_TRANSPARENT;
     }

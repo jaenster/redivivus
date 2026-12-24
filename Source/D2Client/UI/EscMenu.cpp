@@ -59457,11 +59457,11 @@ void __fastcall ShowMenu(int32_t bHideUI, int32_t nMenuIndex) {
         gaEscMenuUIFlags[uTableFlags].nSavedState = 0;
         if (gaEscMenuUIFlags[uTableFlags].nEnabled) {
           if (gaEscMenuUIFlags[uTableFlags].nHideable) {
-            bShouldHideUI = ui::GetUIFlag(ePrevUIMode);
+            bShouldHideUI = ui::UIVisible(ePrevUIMode);
             gaEscMenuUIFlags[uTableFlags].nSavedState = bShouldHideUI;
           }
 
-          bShouldHideUI = ui::GetUIFlag(ePrevUIMode);
+          bShouldHideUI = ui::UIVisible(ePrevUIMode);
           if (bShouldHideUI) {
             ui::SetUIFlag(ePrevUIMode, UI_RESET, 0);
           }
@@ -59518,7 +59518,7 @@ void __fastcall ShowMenu(int32_t bHideUI, int32_t nMenuIndex) {
 
 // 1.14d mac: 000da2bb
 void __fastcall RestoreUIState(int32_t bRestoreFlags) {
-    BOOL bEscMenuActive = ui::GetUIFlag(UI_ESCMENU);
+    BOOL bEscMenuActive = ui::UIVisible(UI_ESCMENU);
     if (bEscMenuActive) {
       ui::SetUIFlag(UI_ESCMENU, UI_RESET, 0);
     }
@@ -59714,7 +59714,7 @@ void __fastcall SwitchToExpansionSaveExitMenu(D2EscMenuItemStrc * pItem, PARAMS 
 
 // 1.14d mac: 000dbdd4
 void __fastcall ShowControlConfig(D2EscMenuItemStrc * pItem, PARAMS * pMsg) {
-    BOOL bEscMenuOpen = ui::GetUIFlag(UI_ESCMENU);
+    BOOL bEscMenuOpen = ui::UIVisible(UI_ESCMENU);
     if (bEscMenuOpen) {
       ui::SetUIFlag(UI_ESCMENU, UI_RESET, 0);
     }

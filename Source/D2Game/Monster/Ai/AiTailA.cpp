@@ -342,7 +342,7 @@ uint32_t __fastcall CheckSkillAtPosition(::SGAMEDATA * pGame, ::UNIT * pUnit, in
       }
 
       const eD2CollisionShapeType eCollisionPattern = D2Common::PATH::DynamicPath::GetUnitCollisionPattern(pTargetUnit);
-      return !D2Common::Collision::CheckCollisionBlockPlayerType(D2Common::Units::UnitGetRoom(pTargetUnit), D2Common::Units::GetXPosFromDynamicPathUnit(pTargetUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pTargetUnit), eCollisionPattern, 0x3c01);
+      return !D2Common::Collision::CheckCollisionBlockPlayerType(D2Common::Units::UnitGetRoom(pTargetUnit), D2Common::Units::UnitGetGameX(pTargetUnit), D2Common::Units::UnitGetGameY(pTargetUnit), eCollisionPattern, 0x3c01);
     }
 
     if (nSkillId == SKILL_ANDRIALSPRAY) {
@@ -360,12 +360,12 @@ uint32_t __fastcall CheckSkillAtPosition(::SGAMEDATA * pGame, ::UNIT * pUnit, in
         }
 
         ROOM* pRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), nCastX, nCastY);
-        if (!pRoom || D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom) || D2Common::Collision::CheckCollisionBlockPlayerType(pRoom, nCastX, nCastY, D2Common::PATH::DynamicPath::GetUnitCollisionPattern(pUnit), 0x3c01)) {
+        if (!pRoom || D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(pRoom) || D2Common::Collision::CheckCollisionBlockPlayerType(pRoom, nCastX, nCastY, D2Common::PATH::DynamicPath::GetUnitCollisionPattern(pUnit), 0x3c01)) {
           return 0;
         }
 
-        const int32_t nUnitX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-        const int32_t nUnitY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+        const int32_t nUnitX = D2Common::Units::UnitGetGameX(pUnit);
+        const int32_t nUnitY = D2Common::Units::UnitGetGameY(pUnit);
         return D2Common::Skills::HasLineOfSight(nUnitX, nUnitY, nCastX, nCastY, pRoom, 0xc01) != 0;
       }
 
@@ -375,12 +375,12 @@ uint32_t __fastcall CheckSkillAtPosition(::SGAMEDATA * pGame, ::UNIT * pUnit, in
         }
 
         ROOM* pRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), nCastX, nCastY);
-        if (!pRoom || D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom)) {
+        if (!pRoom || D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(pRoom)) {
           return 0;
         }
 
-        const int32_t nUnitX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-        const int32_t nUnitY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+        const int32_t nUnitX = D2Common::Units::UnitGetGameX(pUnit);
+        const int32_t nUnitY = D2Common::Units::UnitGetGameY(pUnit);
         return D2Common::Skills::HasLineOfSight(nUnitX, nUnitY, nCastX, nCastY, pRoom, 0xc01) != 0;
       }
 
@@ -390,12 +390,12 @@ uint32_t __fastcall CheckSkillAtPosition(::SGAMEDATA * pGame, ::UNIT * pUnit, in
         }
 
         ROOM* pRoom = D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), nCastX, nCastY);
-        if (!pRoom || D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom)) {
+        if (!pRoom || D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(pRoom)) {
           return 0;
         }
 
-        const int32_t nUnitX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-        const int32_t nUnitY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+        const int32_t nUnitX = D2Common::Units::UnitGetGameX(pUnit);
+        const int32_t nUnitY = D2Common::Units::UnitGetGameY(pUnit);
         return D2Common::Skills::HasLineOfSight(nUnitX, nUnitY, nCastX, nCastY, pRoom, 0x805) != 0;
       }
 
@@ -409,22 +409,22 @@ uint32_t __fastcall CheckSkillAtPosition(::SGAMEDATA * pGame, ::UNIT * pUnit, in
       return 0;
     }
 
-    const int32_t nUnitX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-    const int32_t nUnitY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+    const int32_t nUnitX = D2Common::Units::UnitGetGameX(pUnit);
+    const int32_t nUnitY = D2Common::Units::UnitGetGameY(pUnit);
     // codegen-chosen: the mirrored X is the target X plus its distance from the caster
-    const int32_t nOldTargetX = D2Common::Units::GetXPosFromDynamicPathUnit(pTargetUnit);
+    const int32_t nOldTargetX = D2Common::Units::UnitGetGameX(pTargetUnit);
     const int32_t nDiffX = nOldTargetX - nUnitX;
     const int32_t nTargetX = nOldTargetX + nDiffX;
-    const int32_t nTargetY = 2 * D2Common::Units::GetYPosFromDynamicPathUnit(pTargetUnit) - nUnitY;
+    const int32_t nTargetY = 2 * D2Common::Units::UnitGetGameY(pTargetUnit) - nUnitY;
     POINT spawnPoint;
     spawnPoint.x = nTargetX;
     spawnPoint.y = nTargetY;
-    ROOM* pRoom = D2Common::Collision::GetFreeCoordinatesWithNeighboorRooms(D2Common::Units::UnitGetRoom(pUnit), &spawnPoint, D2Common::Units::GetUnitSizeX(pUnit), 0x3c01, 0);
+    ROOM* pRoom = D2Common::Collision::GetFreeCoordinatesWithNeighboorRooms(D2Common::Units::UnitGetRoom(pUnit), &spawnPoint, D2Common::Units::UnitCalculateSizeX(pUnit), 0x3c01, 0);
     // codegen-chosen: the failed checks jump into the last check's return, which the original lays out inline
     if (!pRoom) {
       goto reflection_failed;
     }
-    if (D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom)) {
+    if (D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(pRoom)) {
       goto reflection_failed;
     }
     if (D2Common::Collision::CheckCollisionBlockPlayerType(pRoom, nTargetX, nTargetY, D2Common::PATH::DynamicPath::GetUnitCollisionPattern(pUnit), 0x3c01)) {

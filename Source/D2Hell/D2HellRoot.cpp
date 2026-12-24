@@ -170,7 +170,7 @@ void __fastcall D2FileCloseFile(D2PoolManagerStrc * pMemory, FILEREC * pFile) {
 
 // Gets a file size from a Storm handle. Returns the size in EAX via its GuardStack tail; D2FileAllocAndLoadD2File reads it with MOV ESI,EAX at 005170a0 and uses it as the allocation size. Typed void, that caller allocated from an unassigned register and malloc failed.
 // 1.14d mac: 002b661f
-DWORD __fastcall D2FileGetFileSize(D2PoolManagerStrc * pMemory, FILEREC * pFile, LPDWORD pFileSizeOut) {
+DWORD __fastcall ArchiveGetFileSize(D2PoolManagerStrc * pMemory, FILEREC * pFile, LPDWORD pFileSizeOut) {
     DWORD dwFileSizeResult;
     char szArchivePath[260];
     if (!pFile) {
@@ -236,7 +236,7 @@ void __stdcall D2FileReadFileHaltTail(int nLine) {
 uint32_t __fastcall D2FileOpenAndReadFile(D2PoolManagerStrc * pMemory, char * szText, void * pBuffer, uint32_t nBufSize) {
     FILEREC* pFile;
     CheckIfFileExists(pMemory, szText, &pFile, 0);
-    DWORD dwFileSize = D2FileGetFileSize(pMemory, pFile, (LPDWORD)0x0);
+    DWORD dwFileSize = ArchiveGetFileSize(pMemory, pFile, (LPDWORD)0x0);
     if (nBufSize < dwFileSize) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa5);
       exit(-1);
@@ -256,7 +256,7 @@ void * __fastcall D2FileAllocAndLoadD2File(D2PoolManagerStrc * pMemory, char * s
       return nullptr;
     }
 
-    DWORD dwFileSize = D2FileGetFileSize(pMemory, pFile, &dwFileSizeHigh);
+    DWORD dwFileSize = ArchiveGetFileSize(pMemory, pFile, &dwFileSizeHigh);
     void* pBuffer = D2_ALLOC_AT(dwFileSize + 800, ".\\SRC\\Archive.cpp", 0xcf);
     if (!pBuffer) {
       return nullptr;

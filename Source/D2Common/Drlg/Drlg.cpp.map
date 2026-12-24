@@ -325,11 +325,11 @@
       "calledFunctions": [
         "InitLevel",
         "InitSeedParam666",
-        "GenerateLevel",
+        "MazeLevelGenerate",
         "InitRoomEx",
         "sApplyRoomExStateFlags",
         "sInitLevelWarpCoordinates",
-        "GenerateLevel"
+        "MazeLevelGenerate"
       ],
       "usedTypes": [
         "DRLG_LEVEL"
@@ -766,7 +766,7 @@
       ]
     },
     {
-      "name": "CheckFlag0x1",
+      "name": "DrlgTestClient",
       "address": "00642a00",
       "lines": [
         {
@@ -776,7 +776,7 @@
       ],
       "namespace": "D2Common::Drlg::Drlg",
       "calledFunctions": [
-        "CheckFlag0x1",
+        "DrlgTestClient",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"

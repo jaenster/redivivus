@@ -228,7 +228,7 @@ static ::UNIT * __stdcall sSpawnMonsterWithMinions(::SGAMEDATA * pGame, ROOM * p
           nMinionCount = 0;
           nObjClassId = 0;
           bActive = true;
-          UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0x232, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), pGame, pRoom, bActive, nObjClassId, nMinionCount);
+          UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0x232, D2Common::Units::UnitGetGameX(pUnit), D2Common::Units::UnitGetGameY(pUnit), pGame, pRoom, bActive, nObjClassId, nMinionCount);
         }
       }
 
@@ -450,14 +450,14 @@ static ::UNIT * __stdcall sSpawnMonsterWithCollisionObj(::SGAMEDATA * pGame, ROO
     }
     if (nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats && nClassId == 0x1b0) {
       _bRescueQuestDone = 0;
-      UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0x23b, D2Common::Units::GetXPosFromDynamicPathUnit(pMonster), D2Common::Units::GetYPosFromDynamicPathUnit(pMonster), pGame, pRoom, true, OBJECT_MODE_NEUTRAL, _bRescueQuestDone);
+      UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0x23b, D2Common::Units::UnitGetGameX(pMonster), D2Common::Units::UnitGetGameY(pMonster), pGame, pRoom, true, OBJECT_MODE_NEUTRAL, _bRescueQuestDone);
       return pMonster;
     }
 
     int32_t nValidatedClassId = D2Common::DATATBLS::MonsterTbls::CheckClassId(nClassId);
     if (nValidatedClassId == 0x1b1) {
       _bRescueQuestDone = 0;
-      UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0x23c, D2Common::Units::GetXPosFromDynamicPathUnit(pMonster), D2Common::Units::GetYPosFromDynamicPathUnit(pMonster), pGame, pRoom, true, OBJECT_MODE_NEUTRAL, _bRescueQuestDone);
+      UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0x23c, D2Common::Units::UnitGetGameX(pMonster), D2Common::Units::UnitGetGameY(pMonster), pGame, pRoom, true, OBJECT_MODE_NEUTRAL, _bRescueQuestDone);
     }
 
     return pMonster;

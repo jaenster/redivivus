@@ -898,7 +898,7 @@
       "namespace": "D2Game::Monsters::Monsters::Umod",
       "calledFunctions": [
         "sIncreaseMonsterHp",
-        "GetMaxLifeFromUnit",
+        "StatsGetCurrentMaxHP",
         "_alldiv",
         "SetUnitStat"
       ],
@@ -1013,7 +1013,7 @@
         "SetUnitStat",
         "GetUnitStat",
         "GetDifficultyLevels",
-        "MonStatsGetBaseId",
+        "MonsterGetClassBase",
         "CheckClassId",
         "AddUnitStat"
       ],
@@ -1172,7 +1172,7 @@
         "GetGamePointer",
         "sIncreaseMonsterHp",
         "GetDifficultyLevels",
-        "MonStatsGetBaseId",
+        "MonsterGetClassBase",
         "CheckClassId",
         "AddUnitStat"
       ],
@@ -1362,7 +1362,7 @@
         "ExtraStrong",
         "GetGamePointer",
         "GetDifficultyLevels",
-        "MonStatsGetBaseId",
+        "MonsterGetClassBase",
         "AddUnitStat"
       ],
       "usedTypes": [
@@ -2005,7 +2005,7 @@
         "ShadowDeathNova",
         "GetOwnerUnit",
         "GetSkillByEnum",
-        "GetSkillLevel",
+        "SkillsGetLevel",
         "GetCurrentLifePercentage",
         "CalcVelocity",
         "CreateMissileRing"
@@ -2529,7 +2529,7 @@
         "exit",
         "EditItemDataItemFlag",
         "DropItem",
-        "GetXPosFromDynamicPathUnit",
+        "UnitGetGameX",
         "ConsumeItemAndRemove",
         "SortBeltColumn"
       ],
@@ -2675,8 +2675,8 @@
         "GetTargetEx",
         "GetXSP1",
         "GetYSP1",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "InitDefault",
         "InitSeedParam666",
         "GetLevel",
@@ -2852,8 +2852,8 @@
         "CheckForModeZeroDeath",
         "StatesHasUdeadFlagState",
         "StatsGetAlignment",
-        "GetYPosFromDynamicPathUnit",
-        "GetXPosFromDynamicPathUnit",
+        "UnitGetGameY",
+        "UnitGetGameX",
         "UnitGetRoom",
         "CheckCollisionBlockAllType",
         "SetEvent",
@@ -4162,7 +4162,7 @@
       "calledFunctions": [
         "GetHpPercent128",
         "StatsGetCurrentStat",
-        "GetMaxLifeFromUnit"
+        "StatsGetCurrentMaxHP"
       ],
       "usedTypes": [
         "UNIT",

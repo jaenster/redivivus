@@ -99,7 +99,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "PutItemInInventory",
+        "INVENTORYAddItem",
         "ApplyItemStats"
       ],
       "usedTypes": [
@@ -497,7 +497,7 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "StatsGetCurrentStat",
-        "GetMaxLifeFromUnit",
+        "StatsGetCurrentMaxHP",
         "GetMonsterArea",
         "GetMonUModList",
         "GetAndRemoveMinionList",

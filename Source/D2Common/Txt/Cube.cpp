@@ -150,7 +150,7 @@ static D2_FORCEINLINE BOOL CUBE_FindUniqueOrSetInputItem(D2CubeInputStrc * pInpu
     }
 
     if (nLinkIndex >= 0) {
-      DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(DATATBLS::MonsterTbls::sgtDataTables.pTxtUniqueItems[nLinkIndex].dwItemCode, pnItemClassId);
+      DATATBLS::ItemTbls::DataTablesGetItemStatsByCode(DATATBLS::MonsterTbls::sgtDataTables.pTxtUniqueItems[nLinkIndex].dwItemCode, pnItemClassId);
       pInput->wFlagsAndUpgrade |= 0x41;
       pInput->nQuality = QUALITY_UNIQUE;
       pInput->nUniqueItemId = nLinkIndex + 1;
@@ -167,7 +167,7 @@ static D2_FORCEINLINE BOOL CUBE_FindUniqueOrSetInputItem(D2CubeInputStrc * pInpu
       return FALSE;
     }
 
-    DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(DATATBLS::MonsterTbls::sgtDataTables.pTxtSetItems[nSetIndex].dwItemCode, pnItemClassId);
+    DATATBLS::ItemTbls::DataTablesGetItemStatsByCode(DATATBLS::MonsterTbls::sgtDataTables.pTxtSetItems[nSetIndex].dwItemCode, pnItemClassId);
     pInput->wFlagsAndUpgrade |= 0x41;
     pInput->nQuality = QUALITY_SET;
     pInput->nUniqueItemId = nSetIndex + 1;
@@ -175,7 +175,7 @@ static D2_FORCEINLINE BOOL CUBE_FindUniqueOrSetInputItem(D2CubeInputStrc * pInpu
     return TRUE;
 }
 
-// Parses one cube-recipe input-item token from cubemain.txt into a D2CubeInputStrc. Strips quotes, splits the leading code on the type-flag delimiters, and resolves it in order: "any" (wildcard, classid 0xffff), an item-type via GetClassIdFromName, an item code via ConvertItemCodeToClassIdAndGetItemsTxtLine, else a unique/set item by link-table lookup (sets quality 7/5 and nUniqueItemId). Then iterates the remaining comma/flag-separated tokens setting nQuality (low/nor/hiq/mag/set/rar/uni/crf/tmp = 1..9), quantity ("qty"=N), and the wFlagsAndUpgrade bitmask (nos/sock/noe/eth/upg/bas/exc/eli/nru). Returns 1 on success, 0 if the code cannot be resolved. Custom convention: pszField in EAX, pInput on stack.
+// Parses one cube-recipe input-item token from cubemain.txt into a D2CubeInputStrc. Strips quotes, splits the leading code on the type-flag delimiters, and resolves it in order: "any" (wildcard, classid 0xffff), an item-type via GetClassIdFromName, an item code via DataTablesGetItemStatsByCode, else a unique/set item by link-table lookup (sets quality 7/5 and nUniqueItemId). Then iterates the remaining comma/flag-separated tokens setting nQuality (low/nor/hiq/mag/set/rar/uni/crf/tmp = 1..9), quantity ("qty"=N), and the wFlagsAndUpgrade bitmask (nos/sock/noe/eth/upg/bas/exc/eli/nru). Returns 1 on success, 0 if the code cannot be resolved. Custom convention: pszField in EAX, pInput on stack.
 // 1.14d mac: 001411d7
 static BOOL __stdcall sParseInputItem(char * pszField, D2CubeInputStrc * pInput) {
     // Static local variables (originally global data)
@@ -208,7 +208,7 @@ static BOOL __stdcall sParseInputItem(char * pszField, D2CubeInputStrc * pInput)
       if (nItemTypeId >= 0) {
         pInput->wFlagsAndUpgrade |= 2;
         pInput->nItemClassId = nItemTypeId;
-      } else if (strlen(pszField) <= 4 && DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(CUBE_StringToCode(pszField), &nItemClassId)) {
+      } else if (strlen(pszField) <= 4 && DATATBLS::ItemTbls::DataTablesGetItemStatsByCode(CUBE_StringToCode(pszField), &nItemClassId)) {
         pInput->wFlagsAndUpgrade |= 1;
         pInput->nItemClassId = nItemClassId;
       } else if (!CUBE_FindUniqueOrSetInputItem(pInput, pszField, &nItemClassId)) {
@@ -300,7 +300,7 @@ static inline char * NextToken(char * * ppszText, const char * szSet) {
 
 static D2_FORCEINLINE BOOL CUBE_SetOutputItemByCode(D2CubeOutputStrc * pOutput, char * szText) {
     int nItemClassId;
-    if (strlen(szText) <= 4 && DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(CUBE_StringToCode(szText), &nItemClassId)) {
+    if (strlen(szText) <= 4 && DATATBLS::ItemTbls::DataTablesGetItemStatsByCode(CUBE_StringToCode(szText), &nItemClassId)) {
       pOutput->nType = 0xfc;
       pOutput->nItemClassId = nItemClassId;
       return TRUE;
@@ -324,7 +324,7 @@ static D2_FORCEINLINE BOOL CUBE_SetOutputItemByName(D2CubeOutputStrc * pOutput, 
 
     if (nLinkIndex >= 0) {
       int nItemClassId;
-      DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(DATATBLS::MonsterTbls::sgtDataTables.pTxtUniqueItems[nLinkIndex].dwItemCode, &nItemClassId);
+      DATATBLS::ItemTbls::DataTablesGetItemStatsByCode(DATATBLS::MonsterTbls::sgtDataTables.pTxtUniqueItems[nLinkIndex].dwItemCode, &nItemClassId);
       pOutput->wFlagsAndUpgrade |= 8;
       pOutput->nType = 0xfc;
       pOutput->nQuality = QUALITY_UNIQUE;
@@ -341,7 +341,7 @@ static D2_FORCEINLINE BOOL CUBE_SetOutputItemByName(D2CubeOutputStrc * pOutput, 
 
     if (nLinkIndex >= 0) {
       int nItemClassId;
-      DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(DATATBLS::MonsterTbls::sgtDataTables.pTxtSetItems[nLinkIndex].dwItemCode, &nItemClassId);
+      DATATBLS::ItemTbls::DataTablesGetItemStatsByCode(DATATBLS::MonsterTbls::sgtDataTables.pTxtSetItems[nLinkIndex].dwItemCode, &nItemClassId);
       pOutput->wFlagsAndUpgrade |= 8;
       pOutput->nType = 0xfc;
       pOutput->nQuality = QUALITY_SET;

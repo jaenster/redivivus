@@ -1446,7 +1446,7 @@
       ]
     },
     {
-      "name": "GenerateLevel",
+      "name": "MazeLevelGenerate",
       "address": "00673b30",
       "lines": [
         {
@@ -1456,7 +1456,7 @@
       ],
       "namespace": "D2Common::Drlg::Maze",
       "calledFunctions": [
-        "GenerateLevel",
+        "MazeLevelGenerate",
         "AllocRoomEx",
         "AddRoomExToLevel",
         "ActualLevelGeneration",

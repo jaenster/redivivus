@@ -321,7 +321,7 @@ uint32_t __fastcall AreUnitsHostile(::UNIT * pUnit, ::UNIT * pRosterUnit) {
 }
 
 // 1.14d mac: 000767ca
-int32_t __fastcall CountRostersForUnitFilterBySkill(::UNIT * pUnit, int32_t nSkillId) {
+int32_t __fastcall RosterPetsCountOfType(::UNIT * pUnit, int32_t nSkillId) {
     int nUnitGUID;
     D2RosterPetStrc* pRosterPet = RosterPets::pRosterPet;
     if (!pUnit) {
@@ -364,7 +364,7 @@ int32_t __fastcall GetRosterPetGUID(::UNIT * pUnit, int32_t nSkillId, int32_t bA
 }
 
 // 1.14d mac: 0007685e
-BOOL __fastcall CheckIfUnitHasRosterPet(::UNIT * pUnit) {
+BOOL __fastcall RosterPetsHasPets(::UNIT * pUnit) {
     int nUnitGUID;
     D2RosterPetStrc* pRosterIter = pRosterPet;
     if (!pUnit) {
@@ -434,7 +434,7 @@ void __fastcall UpdateLifeAndArea(DWORD nRosterGUID, int32_t nHpPercent, uint16_
       return;
     }
 
-    D2Common::Stats::StatsEx::SetUnitStat(pRosterUnit, STATS_HITPOINTS, D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pRosterUnit) * nHpPercent / 100, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pRosterUnit, STATS_HITPOINTS, D2Common::Stats::StatsEx::StatsGetCurrentMaxHP(pRosterUnit) * nHpPercent / 100, 0);
 }
 
 // 1.14d mac: 000769a3

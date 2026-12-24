@@ -190,8 +190,8 @@ TEST_CASE("quests: A3Q7 the Dark Wanderer's spawn point and his spawn") {
     CHECK(tOut.nY == 2000 - 0x14);
     // From the player toward a point far outside the docks: one of the six candidates of the asm
     // (y-20; y-11; x+2,y-11; x-2,y-11; y-8; y-3), stored back.
-    const int nX = D2Common::Units::GetXPosFromDynamicPathUnit(tPlayer.pUnit) + 400;
-    const int nY = D2Common::Units::GetYPosFromDynamicPathUnit(tPlayer.pUnit) + 400;
+    const int nX = D2Common::Units::UnitGetGameX(tPlayer.pUnit) + 400;
+    const int nY = D2Common::Units::UnitGetGameY(tPlayer.pUnit) + 400;
     pBlock->bCoordsAdjusted = false;
     pBlock->tDarkWandererCoords.nX = nX;
     pBlock->tDarkWandererCoords.nY = nY;

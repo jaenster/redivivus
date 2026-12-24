@@ -54,8 +54,8 @@ inline UNIT * MonsterBeside(TestPlayer & tPlayer, uint32_t nClass, int nDx, int 
     if (!pRoom) {
         return nullptr;
     }
-    return Q::SpawnMonsterNearCoords(tPlayer.pGame, D2Common::Units::GetXPosFromDynamicPathUnit(tPlayer.pUnit) + nDx,
-                                     D2Common::Units::GetYPosFromDynamicPathUnit(tPlayer.pUnit) + nDy, pRoom, 0, nClass);
+    return Q::SpawnMonsterNearCoords(tPlayer.pGame, D2Common::Units::UnitGetGameX(tPlayer.pUnit) + nDx,
+                                     D2Common::Units::UnitGetGameY(tPlayer.pUnit) + nDy, pRoom, 0, nClass);
 }
 
 inline bool HasUmod(UNIT * pMonster, uint8_t nUmod) {

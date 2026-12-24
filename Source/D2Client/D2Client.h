@@ -2171,7 +2171,7 @@ struct D2ItemWeaponClassCodeStrc {
 D2_PACKED_BEGIN struct __attribute__((packed)) D2KeyBindStrc {
     /* 0x00 */ int32_t eCmd; // command index (0..0x38); every access is a dword (CMP dword [EAX-6] in the lookup loops, MOV EAX,[ESI*2+0x7a6f90])
     /* 0x04 */ uint16_t wKeyCode; // VK code of bound key; 0xFFFF = unbound
-    /* 0x06 */ int32_t nSlot; // binding slot 0 or 1, unaligned dword (CMP dword [EAX] at +6 in GetKeyForCommand 00469aad and siblings)
+    /* 0x06 */ int32_t nSlot; // binding slot 0 or 1, unaligned dword (CMP dword [EAX] at +6 in CmdTblGetCmd 00469aad and siblings)
 }; D2_PACKED_END
 #endif // D2_DEFINED_D2KeyBindStrc
 #ifndef D2_DEFINED_D2LightMapCellStrc

@@ -640,7 +640,7 @@
       "namespace": "D2Game::UNIT::Party",
       "calledFunctions": [
         "GetPartyIdFromUnit",
-        "GetOwnerGUID",
+        "INVENTORYGetLinkUnitId",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"

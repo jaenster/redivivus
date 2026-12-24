@@ -1699,9 +1699,9 @@ void __stdcall CloseAndFreeImages() {
 // 1.14d mac: 000d864b
 static uint32_t sGetDrawPosition(int32_t nBorderType) {
     DWORD nResolutionMode_lcl;
-    BOOL bUIFlag = ui::GetUIFlag(UI_NEWSTATS);
+    BOOL bUIFlag = ui::UIVisible(UI_NEWSTATS);
     if (bUIFlag) {
-      bUIFlag = ui::GetUIFlag(UI_STATSCREEN);
+      bUIFlag = ui::UIVisible(UI_STATSCREEN);
       if (!bUIFlag) {
         nResolutionMode_lcl = D2gfx::D2GFX::GetResolutionMode();
         if (nBorderType != 2) {
@@ -1715,7 +1715,7 @@ static uint32_t sGetDrawPosition(int32_t nBorderType) {
     nResolutionMode_lcl = D2gfx::D2GFX::GetResolutionMode();
     if (nBorderType == 2) {
       if (nResolutionMode_lcl != 2) {
-        bUIFlag = ui::GetUIFlag(UI_STATSCREEN);
+        bUIFlag = ui::UIVisible(UI_STATSCREEN);
         if (!bUIFlag) {
           return 3;
         }
@@ -1777,7 +1777,7 @@ void __stdcall DrawQuestLogButton() {
     }
 
     BOOL bUIFlag;
-    bUIFlag = ui::GetUIFlag(UI_QUESTSCREEN);
+    bUIFlag = ui::UIVisible(UI_QUESTSCREEN);
     if (bUIFlag) {
       return;
     }
@@ -2019,7 +2019,7 @@ void __fastcall HandleQuestStatePacket(uint32_t dwUnused, D2SCmdQuestAlertStrc *
         return;
       }
     } else {
-      bQuestState = ui::GetUIFlag(UI_QUESTSCREEN);
+      bQuestState = ui::UIVisible(UI_QUESTSCREEN);
       if (bQuestState) {
         nQuestIndex = FindQuestIndexById((uint32_t)pPacket->nQuestId);
         if (nQuestIndex != -1) {
@@ -2349,7 +2349,7 @@ void __stdcall DrawQuest() {
       ui::SetUIFlag(UI_QUESTSCREEN, UI_RESET, 0);
       return;
     }
-    if (ui::GetUIFlag(UI_NODRAW)) {
+    if (ui::UIVisible(UI_NODRAW)) {
       CloseQuestLogWeird(0);
       return;
     }

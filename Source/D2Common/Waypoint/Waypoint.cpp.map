@@ -35,7 +35,7 @@
       ]
     },
     {
-      "name": "FindWaypointIdByLevelId",
+      "name": "WaypointRecordConvertLevelId",
       "address": "00660e00",
       "lines": [
         {
@@ -45,7 +45,7 @@
       ],
       "namespace": "D2Common::Waypoints",
       "calledFunctions": [
-        "FindWaypointIdByLevelId",
+        "WaypointRecordConvertLevelId",
         "LevelsGetLine"
       ],
       "usedTypes": [
@@ -67,7 +67,7 @@
       ]
     },
     {
-      "name": "CheckWaypoint",
+      "name": "WaypointRecordTestFlag",
       "address": "00660e50",
       "lines": [
         {
@@ -77,7 +77,7 @@
       ],
       "namespace": "D2Common::Waypoints",
       "calledFunctions": [
-        "CheckWaypoint",
+        "WaypointRecordTestFlag",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"

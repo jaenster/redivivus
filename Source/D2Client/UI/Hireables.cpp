@@ -299,7 +299,7 @@ void __stdcall DrawOverlayPetsAndPartyMembers() {
 
     ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
     BOOL bHasRosterPet = 0;
-    if (GAME::RosterPets::CheckIfUnitHasRosterPet(pPlayer)) {
+    if (GAME::RosterPets::RosterPetsHasPets(pPlayer)) {
       bHasRosterPet = 1;
     }
 
@@ -312,14 +312,14 @@ void __stdcall DrawOverlayPetsAndPartyMembers() {
         gnHireIconHoverIndex = 0;
       }
 
-      if (!ui::GetUIFlag(UI_HIREABLES)) {
+      if (!ui::UIVisible(UI_HIREABLES)) {
         ui::SetUIFlag(UI_HIREABLES, UI_SET, 0);
       }
     } else {
       gnHireIconHoverIndex = 0;
       gnHireIconHoverY = 0;
       gnHireIconHoverX = 0;
-      if (ui::GetUIFlag(UI_HIREABLES)) {
+      if (ui::UIVisible(UI_HIREABLES)) {
         ui::SetUIFlag(UI_HIREABLES, UI_RESET, 0);
       }
     }
@@ -388,7 +388,7 @@ int32_t __stdcall CheckItemCanEquipToHireling(int32_t bPlaySound) {
       return 0;
     }
 
-    if (!D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEM_FLAG_IDENTIFIED, 0x3bb, ".\\UI\\Hireables.cpp") || D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEM_FLAG_BROKEN, 0x3bb, ".\\UI\\Hireables.cpp")) {
+    if (!D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pItem, ITEM_FLAG_IDENTIFIED, 0x3bb, ".\\UI\\Hireables.cpp") || D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pItem, ITEM_FLAG_BROKEN, 0x3bb, ".\\UI\\Hireables.cpp")) {
       if (bPlaySound) {
         UNIT::UnitSnd::PlaySoundForMercenary(nMercGUID, '\x01', 0x56);
       }
@@ -577,7 +577,7 @@ void __stdcall InputHireableLongPress(PARAMS * pMsg) {
     pMsg->useresult = 1;
     pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
-    if (!ui::GetUIFlag(UI_HIREICONS) || ui::GetUIFlag(UI_MERCINV)) {
+    if (!ui::UIVisible(UI_HIREICONS) || ui::UIVisible(UI_MERCINV)) {
       return;
     }
 
@@ -768,7 +768,7 @@ static BOOL __stdcall sHirelingDrawPetIcon(::UNIT * pUnit, int * nX, int * pnYTo
 static BOOL __stdcall sHirelingDrawSummonIcon(::UNIT * pUnit, int32_t * nY, int * pnYToggle, uint32_t nSkillId, int32_t * nX) {
     D2GfxDataStrc sGfxData;
     int32_t nRosterGUIDOut;
-    int32_t nRosterCount = GAME::RosterPets::CountRostersForUnitFilterBySkill(pUnit, nSkillId);
+    int32_t nRosterCount = GAME::RosterPets::RosterPetsCountOfType(pUnit, nSkillId);
     if (!nRosterCount) {
       return 0;
     }
@@ -822,8 +822,8 @@ void __stdcall DrawHireableIcons() {
     int nYToggle = 0;
     int nX = 0xf;
     uint32_t nBorderType = Path::DrawGetTypeOfBorder();
-    if (nBorderType != 3 && nBorderType != 2 && !ui::GetUIFlag(UI_ESCMENU) && !ui::GetUIFlag(UI_CONFIG) && gnHireDisplayMode != 2) {
-      if (GAME::Game::CheckExpansion() && !ui::GetUIFlag(UI_HIREICONS) && gnHireDisplayMode != 2 && GAME::RosterPets::GetRosterPetGUID(pPlayer, 7, 0) != -1) {
+    if (nBorderType != 3 && nBorderType != 2 && !ui::UIVisible(UI_ESCMENU) && !ui::UIVisible(UI_CONFIG) && gnHireDisplayMode != 2) {
+      if (GAME::Game::CheckExpansion() && !ui::UIVisible(UI_HIREICONS) && gnHireDisplayMode != 2 && GAME::RosterPets::GetRosterPetGUID(pPlayer, 7, 0) != -1) {
         ui::SetUIFlag(UI_HIREICONS, UI_SET, 0);
       }
 
@@ -852,7 +852,7 @@ void __stdcall DrawHireableIcons() {
         ui::SetUIFlag(UI_HIREABLES, UI_RESET, 0);
       }
 
-      if (gbHireIconsVisible && !ui::GetUIFlag(UI_MERCINV) && ui::SetUIFlag(UI_MERCINV, UI_SET, 0)) {
+      if (gbHireIconsVisible && !ui::UIVisible(UI_MERCINV) && ui::SetUIFlag(UI_MERCINV, UI_SET, 0)) {
         Storm::Source::SReg::SRegSaveValue("Diablo II", "PopupHireling", 0, 1);
         gbHireIconsVisible = 0;
       }

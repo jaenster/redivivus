@@ -47,7 +47,7 @@ std::vector<Placed> Inventory(UNIT * pPlayer) {
         t.nX = d2game_items::GridX(p);
         t.nY = d2game_items::GridY(p);
         t.nMode = (int32_t)UnitGetMode(p);
-        t.nQuality = (int32_t)d2game_items::CItems::GetItemQuality(p);
+        t.nQuality = (int32_t)d2game_items::CItems::ITEMSDataGetModType(p);
         a.push_back(t);
     }
     std::sort(a.begin(), a.end());
@@ -148,7 +148,7 @@ TEST_CASE("d2game player: items on every page and in sockets survive a save and 
         d2game_items::CItems::SetSocketCount(pArmor, 2);
         REQUIRE(SocketInto(pUnit, "r07", pArmor));
         REQUIRE(SocketInto(pUnit, "r05", pArmor));
-        REQUIRE((d2game_items::CItems::GetItemDataD2ItemFlag(pArmor) & ITEM_FLAG_RUNEWORD) != 0);
+        REQUIRE((d2game_items::CItems::ITEMSDataGetFlags(pArmor) & ITEM_FLAG_RUNEWORD) != 0);
         aBefore = Inventory(pUnit);
         aSave = tPlayer.Save();
     }
@@ -174,7 +174,7 @@ TEST_CASE("d2game player: items on every page and in sockets survive a save and 
     CHECK(d2game_items::CItems::GetSocketsCount(pSword) == 2);
     CHECK(Filled(pSword) == 1);
     CHECK(Filled(pArmor) == 2);
-    CHECK((d2game_items::CItems::GetItemDataD2ItemFlag(pArmor) & ITEM_FLAG_RUNEWORD) != 0);
+    CHECK((d2game_items::CItems::ITEMSDataGetFlags(pArmor) & ITEM_FLAG_RUNEWORD) != 0);
     // New items carry the "new since the last save" flag (0x2000) in the first image only; from the
     // first load on, a load and a save are a fixed point (the save time aside).
     const std::vector<uint8_t> aSecond = tLoaded.Save();
@@ -305,7 +305,7 @@ TEST_CASE("d2game player: the header's merc record makes the merc and jf gives i
         UNIT * pWorn = d2game_items::Inv::INVENTORYGetBodyItemByLocation(pMerc->pInventory, INVBODYLOC_HEAD);
         REQUIRE(pWorn != nullptr);
         CHECK(pWorn->nClassId == ClassIdOf("cap"));
-        CHECK(d2game_items::Stat(pMerc, STATS_HITPOINTS) == D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pMerc));
+        CHECK(d2game_items::Stat(pMerc, STATS_HITPOINTS) == D2Common::Stats::StatsEx::StatsGetCurrentMaxHP(pMerc));
         aResave = tLoaded.Save();
     }
     // SaveMercData writes the record back with the name as an offset from hireling.txt NameFirst.
@@ -366,7 +366,7 @@ TEST_CASE("d2game player: the kf golem item loads only for an iron golem caster"
         }
         REQUIRE(pRing != nullptr);
         CHECK(UnitGetMode(pRing) == ITEM_MODE_GROUND);
-        CHECK(d2game_items::CItems::GetItemQuality(pRing) == QUALITY_MAGIC);
+        CHECK(d2game_items::CItems::ITEMSDataGetModType(pRing) == QUALITY_MAGIC);
         // No golem pet stands in the game (no frame ran to raise it), so SaveGolemItems writes "kf" 0.
         CHECK(D2Game::PLAYER::PlayerPets::GetUnitPetByTypeId(pGame, tLoaded.pUnit, EPETTYPE_GOLEM, 1) == nullptr);
         CHECK(HasEmptyTail(tLoaded.Save()));

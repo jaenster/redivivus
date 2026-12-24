@@ -576,8 +576,8 @@ void __fastcall MakeFireExposionAttack(::UNIT * pUnit, int32_t nUMod, int32_t bA
       return;
     }
 
-    int32_t nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-    int32_t nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+    int32_t nX = D2Common::Units::UnitGetGameX(pUnit);
+    int32_t nY = D2Common::Units::UnitGetGameY(pUnit);
     Missile::CastAttack(pUnit, MISSILE_FIREEXPLOSION, nX, nY, SKILL_ATTACK, 1);
     int nYp1 = nY + 1;
     Missile::CastAttack(pUnit, MISSILE_FIREEXPLOSION, nX + 1, nYp1, SKILL_ATTACK, 1);
@@ -600,8 +600,8 @@ void __fastcall MakeMonsterCorpseExplodeAttack(::UNIT * pUnit, int32_t nUMod, in
       return;
     }
 
-    int32_t nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-    int32_t nY2 = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+    int32_t nX = D2Common::Units::UnitGetGameX(pUnit);
+    int32_t nY2 = D2Common::Units::UnitGetGameY(pUnit);
     Missile::CastAttack(pUnit, MISSILE_MONSTERCORPSEEXPLODE, nX, nY2, SKILL_ATTACK, 1);
     int nYp1 = nY2 + 1;
     int32_t nXp1 = nX + 1;
@@ -733,7 +733,7 @@ void __fastcall SpawnDeathMissile(::UNIT * pUnit, int32_t eModifier, int32_t bAp
       int nLevel;
       nLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_LEVEL, 0);
       eSkill = SKILL_ATTACK;
-      Missile::CreateMissileAtXY(pUnit, MISSILE_CORPSEPOISONCLOUD, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), eSkill, nLevel);
+      Missile::CreateMissileAtXY(pUnit, MISSILE_CORPSEPOISONCLOUD, D2Common::Units::UnitGetGameX(pUnit), D2Common::Units::UnitGetGameY(pUnit), eSkill, nLevel);
       return;
     }
     if (eModifier != 0x12) {
@@ -769,8 +769,8 @@ void __fastcall DurielDeathAndSpawn(::UNIT * pUnit, int32_t nUMod, int32_t nUnus
     } else if (UnitGetMode(pUnit) == MMODE_DEAD) {
       sNewSeed = D2_SeedRoll(&pUnit->sSeed);
       if (sNewSeed % 100 == 0 && pMonData->nDurielUnk < 100) {
-        D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-        D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+        D2Common::Units::UnitGetGameX(pUnit);
+        D2Common::Units::UnitGetGameY(pUnit);
         Source::ClientEngine::SpawnMonstersAroundUnit(pUnit, 0xe3, 4);
         pMonData->nDurielUnk += 4;
       }
@@ -892,21 +892,21 @@ void __fastcall ApplyModifierNihlathak(::UNIT * pUnit, int32_t nUMod, int32_t bI
     }
 
     D2DynamicPathStrc* pMissilePath = pUnit->pPath.pDynamicPath;
-    ::UNIT* pTargetUnit = CUnit::GetConfirmedTargetUnit(pOwnerUnit);
+    ::UNIT* pTargetUnit = CUnit::UnitGetEnemy(pOwnerUnit);
     if (!pTargetUnit) {
       nMissileTargetX = D2Common::PATH::DynamicPath::GetXSP1(pMissilePath);
       nMissileTargetY = D2Common::PATH::DynamicPath::GetYSP1(pMissilePath);
     } else {
-      nMissileTargetX = D2Common::Units::GetXPosFromDynamicPathUnit(pTargetUnit);
-      nMissileTargetY = D2Common::Units::GetYPosFromDynamicPathUnit(pTargetUnit);
+      nMissileTargetX = D2Common::Units::UnitGetGameX(pTargetUnit);
+      nMissileTargetY = D2Common::Units::UnitGetGameY(pTargetUnit);
     }
 
     D2Common::Seed::InitDefault(&sSeed);
     D2Common::Seed::InitSeedParam666(&sSeed, 0x53454953);
     sSeed.nSeedHigh = UnitGetId(pOwnerUnit);
-    int32_t nOwnerPos = D2Common::Units::GetXPosFromDynamicPathUnit(pOwnerUnit);
+    int32_t nOwnerPos = D2Common::Units::UnitGetGameX(pOwnerUnit);
     int nDirY = nOwnerPos - nMissileTargetX;
-    nOwnerPos = D2Common::Units::GetYPosFromDynamicPathUnit(pOwnerUnit);
+    nOwnerPos = D2Common::Units::UnitGetGameY(pOwnerUnit);
     int nDirX = nOwnerPos - nMissileTargetY;
     if (nDirY < 0) {
       nDirY = -1;
@@ -1001,7 +1001,7 @@ void __fastcall SpawnSuicideExplosion(::UNIT * pUnit, int32_t nUMod, uint32_t nU
     if (nClassId == 1) {
       eSkill = SKILL_ATTACK;
       eMissileId = MISSILE_SUICIDEFIREEXPLODE;
-      Missile::CreateMissileAtXY(pUnit, eMissileId, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), eSkill, nClassId);
+      Missile::CreateMissileAtXY(pUnit, eMissileId, D2Common::Units::UnitGetGameX(pUnit), D2Common::Units::UnitGetGameY(pUnit), eSkill, nClassId);
     } else {
       if (nClassId < 2) {
         goto spawn_corpse_explosion;
@@ -1010,7 +1010,7 @@ void __fastcall SpawnSuicideExplosion(::UNIT * pUnit, int32_t nUMod, uint32_t nU
       nClassId = 1;
       eSkill = SKILL_ATTACK;
       eMissileId = MISSILE_SUICIDEICEEXPLODE;
-      Missile::CreateMissileAtXY(pUnit, eMissileId, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), eSkill, nClassId);
+      Missile::CreateMissileAtXY(pUnit, eMissileId, D2Common::Units::UnitGetGameX(pUnit), D2Common::Units::UnitGetGameY(pUnit), eSkill, nClassId);
     }
 
     spawn_corpse_explosion:

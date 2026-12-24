@@ -64,7 +64,7 @@
         "CalcCounterAttackDamage",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
-        "DrlgRoomIsRoomInTown",
+        "DungeonTestRoomTown",
         "TestCollisionBetweenInteractingUnits",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",

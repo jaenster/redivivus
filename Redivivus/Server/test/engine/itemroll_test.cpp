@@ -221,7 +221,7 @@ void ProbeItem(const std::string & sLine, UNIT * pItem) {
     ItemProbe t;
     t.sLine = sLine;
     t.bIndestructibleStat = D2Common::Stats::StatsEx::StatsGetCurrentStat(pItem, STATS_ITEM_INDESCTRUCTIBLE, 0) > 0;
-    t.nMaxDurability = D2Common::Stats::StatsEx::GetMaxDurabilityFromUnit(pItem);
+    t.nMaxDurability = D2Common::Stats::StatsEx::StatsGetCurrentMaxDurability(pItem);
     const D2ItemsTxt * pTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(pItem->nClassId);
     const bool bDurableBase = pTxt && !pTxt->bNoDurability && pTxt->bDurability;
     t.bShowsIndestructible = t.bIndestructibleStat || (bDurableBase && !t.nMaxDurability);
@@ -252,12 +252,12 @@ std::string ItemLine(const std::string & sKey, UNIT * pItem) {
     char sz[512];
     snprintf(sz, sizeof(sz),
         " code=%s q=%d ilvl=%d file=%d pre=%u,%u,%u suf=%u,%u,%u rare=%u,%u flags=%08x sock=%u seed=%08x,%08x",
-        Code(pItem->nClassId).c_str(), CItems::GetItemQuality(pItem), CItems::GetItemDataItemLevel(pItem),
+        Code(pItem->nClassId).c_str(), CItems::ITEMSDataGetModType(pItem), CItems::GetItemDataItemLevel(pItem),
         CItems::GetItemDataFileIndex(pItem),
         CItems::GetMagicPrefix(pItem, 0), CItems::GetMagicPrefix(pItem, 1), CItems::GetMagicPrefix(pItem, 2),
         CItems::GetMagicSuffix(pItem, 0), CItems::GetMagicSuffix(pItem, 1), CItems::GetMagicSuffix(pItem, 2),
         CItems::GetRarePrefix(pItem), CItems::GetRareSuffix(pItem),
-        (unsigned)CItems::GetItemDataD2ItemFlag(pItem), (unsigned)CItems::GetSocketsCount(pItem),
+        (unsigned)CItems::ITEMSDataGetFlags(pItem), (unsigned)CItems::GetSocketsCount(pItem),
         (unsigned)pItem->nInitSeed, (unsigned)CItems::GetModSeed(pItem));
     const std::string sLine = sKey + sz + " stats=" + StatDigest(pItem) + " bits=" + (nBytes > 0 ? Hex(aBits, nBytes) : std::string("error"));
     if (gpProbe) {
@@ -298,8 +298,8 @@ uint32_t MixSeed(uint32_t a, uint32_t b) {
 // The qualities a server asks for an item of this class: the rest are never asked for, and the
 // original halts on some of them (a rare rune finds no affix and reads affix 0's row).
 bool QualityApplies(int32_t nClassId, int nQuality) {
-    const BOOL bGear = CItems::ItemTypesCheckEquivalence((uint32_t)nClassId, ITEMTYPE_WEAPON_TYPE) ||
-        CItems::ItemTypesCheckEquivalence((uint32_t)nClassId, ITEMTYPE_AnyArmor);
+    const BOOL bGear = CItems::ITEMSIsAByIndex((uint32_t)nClassId, ITEMTYPE_WEAPON_TYPE) ||
+        CItems::ITEMSIsAByIndex((uint32_t)nClassId, ITEMTYPE_AnyArmor);
     const int32_t nType = (int32_t)CItems::GetType((uint32_t)nClassId);
     D2ItemTypesTxt * pType = nType >= 0 && nType < CItems::sgptDataTable->nTxtItemTypesSize ?
         CItems::sgptDataTable->pTxtItemTypes + nType : nullptr;
@@ -836,7 +836,7 @@ TEST_CASE("item: a magic item from fixed seeds has the same affixes") {
         UNIT * pItem = Drop::CreateFromTemplate(nullptr, nRing, gEngine.pGame, 0, QUALITY_MAGIC, FALSE, FALSE,
             60, 1, 0x1234, 0x5678);
         REQUIRE(pItem != nullptr);
-        CHECK(CItems::GetItemQuality(pItem) == QUALITY_MAGIC);
+        CHECK(CItems::ITEMSDataGetModType(pItem) == QUALITY_MAGIC);
         CHECK((CItems::GetMagicPrefix(pItem, 0) || CItems::GetMagicSuffix(pItem, 0)));
         const std::string s = ItemLine("ring", pItem);
         if (nPass == 0) {
@@ -1140,7 +1140,7 @@ Libd2Item FromTree(UNIT * pItem) {
     t.sCode = Code(pItem->nClassId);
     const bool bGold = t.sCode == "gld";
     t.nKind = bGold ? 1 : 2;
-    t.nQuality = bGold ? 0 : CItems::GetItemQuality(pItem);
+    t.nQuality = bGold ? 0 : CItems::ITEMSDataGetModType(pItem);
     t.nItemLevel = bGold ? 0 : CItems::GetItemDataItemLevel(pItem);
     if (!bGold) {
         for (int i = 0; i < 3; i++) {
@@ -1152,7 +1152,7 @@ Libd2Item FromTree(UNIT * pItem) {
         const int q = t.nQuality;
         t.nFileIndex = (q == 7 || q == 5 || q == 3 || q == 1) ? CItems::GetItemDataFileIndex(pItem) : 0;
         t.nSockets = (int)CItems::GetSocketsCount(pItem);
-        t.nEthereal = (CItems::GetItemDataD2ItemFlag(pItem) & ITEM_FLAG_ETHEREAL) ? 1 : 0;
+        t.nEthereal = (CItems::ITEMSDataGetFlags(pItem) & ITEM_FLAG_ETHEREAL) ? 1 : 0;
     }
     t.nQuantity = D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pItem, bGold ? STATS_GOLD : STATS_QUANTITY, 0);
     return t;

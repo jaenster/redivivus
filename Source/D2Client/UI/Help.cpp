@@ -335,7 +335,7 @@ void __stdcall DrawHelpButtonTooltip() {
 
     uint16_t* pKeyDescPrimary = D2Lang::StrTable::strtable::StrGetStringByIndex(0x1051);
     D2Lang::Unicode::UNISYS::strcpy(wszTooltip, pKeyDescPrimary);
-    uint16_t nKeyCode = CmdTbl::GetKeyForCommand(6, 1);
+    uint16_t nKeyCode = CmdTbl::CmdTblGetCmd(6, 1);
     if (nKeyCode != 0xffff) {
       memset(wszKeyLine, 0, sizeof(wszKeyLine));
       pKeyDescPrimary = CmdTbl::GetKeyDescForCommand(6, 1);
@@ -343,7 +343,7 @@ void __stdcall DrawHelpButtonTooltip() {
       D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, wszKeyLine);
     }
 
-    nKeyCode = CmdTbl::GetKeyForCommand(6, 0);
+    nKeyCode = CmdTbl::CmdTblGetCmd(6, 0);
     if (nKeyCode != 0xffff) {
       memset(wszKeyLine, 0, sizeof(wszKeyLine));
       pKeyDescPrimary = CmdTbl::GetKeyDescForCommand(6, 0);
@@ -358,7 +358,7 @@ void __stdcall DrawHelpButtonTooltip() {
 // 1.14d mac: 000a871f
 void __stdcall DrawHelpButton() {
     D2GfxDataStrc sGfxData;
-    if (ui::GetUIFlag(UI_SKILLTREE) || ui::GetUIFlag(UI_SKILLSELECT) || ui::GetUIFlag(UI_INVENTORY) || ui::GetUIFlag(UI_NPCSHOP) || ui::GetUIFlag(UI_MPTRADE) || ui::GetUIFlag(UI_STASH)) {
+    if (ui::UIVisible(UI_SKILLTREE) || ui::UIVisible(UI_SKILLSELECT) || ui::UIVisible(UI_INVENTORY) || ui::UIVisible(UI_NPCSHOP) || ui::UIVisible(UI_MPTRADE) || ui::UIVisible(UI_STASH)) {
       gpHelpScrollButtonUp = 1;
       return;
     }
@@ -876,7 +876,7 @@ void __stdcall DrawHelpClassic() {
 
 // 1.14d mac: 000a5e3d
 void __stdcall DrawBackgroundHelpMenu() {
-    BOOL bMiniPanelShown = ui::GetUIFlag(UI_MINIPANEL);
+    BOOL bMiniPanelShown = ui::UIVisible(UI_MINIPANEL);
     if (!bMiniPanelShown) {
       ui::SetUIFlag(UI_MINIPANEL, UI_SET, 0);
       gbMiniPanel = 1;

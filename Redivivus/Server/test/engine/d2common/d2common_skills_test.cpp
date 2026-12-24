@@ -144,11 +144,11 @@ TEST_CASE("d2common: skill struct accessors") {
     CHECK(SK::GetSkillsTxt(nullptr) == nullptr);
     CHECK(SK::GetRangeType(&tSkill) == 3);
     CHECK(SK::GetRangeType(nullptr) == 0);
-    CHECK(SK::GetSkillId(&tSkill, nullptr, 0) == 54);
-    CHECK(SK::GetSkillId(nullptr, nullptr, 0) == SKILL_ATTACK);
+    CHECK(SK::SkillsGetType(&tSkill, nullptr, 0) == 54);
+    CHECK(SK::SkillsGetType(nullptr, nullptr, 0) == SKILL_ATTACK);
     CHECK(SK::GetNext(nullptr) == nullptr);
     // An innate skill (owner -1) has no item data and takes no charges.
-    CHECK(SK::GetOwnerGUID(&tSkill) == -1);
+    CHECK(SK::SkillsGetItemId(&tSkill) == -1);
     CHECK(SK::GetSkillData(&tSkill, nullptr, nullptr, nullptr, nullptr) == 0);
     CHECK(SK::SetCharges(&tSkill, 3) == 0);
     CHECK(tSkill.bItemSkill == 0);
@@ -514,7 +514,7 @@ TEST_CASE("d2common: item skills are kept apart from the innate ones") {
     CHECK(SK::GetSkillByIdAndOwner(pUnit, SKILL_FIREBOLT, 500) == pItemSkill);
     CHECK(pItemSkill->nLevel == 9);
     CHECK(pItemSkill->nCharges == 12);
-    CHECK(SK::GetSkillLevel(pUnit, pItemSkill, 1) == 9);
+    CHECK(SK::SkillsGetLevel(pUnit, pItemSkill, 1) == 9);
     // Level 0 and non-players are ignored.
     SK::AddOrRemoveItemSkill(pUnit, 501, SKILL_FIREBALL, 0, 1, 0);
     CHECK(SK::GetSkillByIdAndOwner(pUnit, SKILL_FIREBALL, 501) == nullptr);
@@ -562,17 +562,17 @@ TEST_CASE("d2common: skill level bonuses from items, shrines and the skill itsel
     SK::SetSkillLevelBonus(pUnit, SKILL_FIREBALL, 1);
     CHECK(pBall->nLevelBonus == 1);
     // Hard points 4 + bonus 13.
-    CHECK(SK::GetSkillLevel(pUnit, pBall, 0) == 4);
-    CHECK(SK::GetSkillLevel(pUnit, pBall, 1) == 17);
+    CHECK(SK::SkillsGetLevel(pUnit, pBall, 0) == 4);
+    CHECK(SK::SkillsGetLevel(pUnit, pBall, 1) == 17);
     CHECK(SK::GetTotalSkillLevel(pUnit, SKILL_FIREBALL) == 17);
     // Levels are clamped to experience.txt's MaxLvl, 99.
     pBall->nLevel = 95;
-    CHECK(SK::GetSkillLevel(pUnit, pBall, 1) == 99);
+    CHECK(SK::SkillsGetLevel(pUnit, pBall, 1) == 99);
     CHECK(SK::GetTotalSkillLevel(pUnit, SKILL_FIREBALL) == 99);
     pBall->nLevel = -30;
-    CHECK(SK::GetSkillLevel(pUnit, pBall, 1) == 0);
-    CHECK(SK::GetSkillLevel(nullptr, pBall, 1) == 0);
-    CHECK(SK::GetSkillLevel(pUnit, nullptr, 1) == 0);
+    CHECK(SK::SkillsGetLevel(pUnit, pBall, 1) == 0);
+    CHECK(SK::SkillsGetLevel(nullptr, pBall, 1) == 0);
+    CHECK(SK::SkillsGetLevel(pUnit, nullptr, 1) == 0);
     CHECK(SK::GetTotalSkillLevel(pUnit, SKILL_TELEPORT) == 0);
     CHECK(SK::GetTotalSkillLevel(nullptr, SKILL_FIREBALL) == 0);
     CHECK(SK::GetSkillBonus(nullptr, SKILL_FIREBALL) == 0);
@@ -717,10 +717,10 @@ TEST_CASE("d2common: StatesRemoveDisguiseStates ends a werewolf form") {
     SE::SetStatValue(pWolf, STATS_STRENGTH, 10, 0);
     SE::AttachStatListToUnit(pUnit, pWolf, 1);
     IS::SetState(pUnit, UNIT_STATE_WOLF, 1);
-    CHECK(IS::UnitsIsShapeshifted(pUnit) == 1);
+    CHECK(IS::StatsUnitIsDisguised(pUnit) == 1);
     CHECK(SE::StatsGetCurrentStat(pUnit, STATS_STRENGTH, 0) == 10);
     CHECK(SK::StatesRemoveDisguiseStates(pUnit) == 1);
-    CHECK(IS::UnitsIsShapeshifted(pUnit) == 0);
+    CHECK(IS::StatsUnitIsDisguised(pUnit) == 0);
     CHECK(IS::StatsGetState(pUnit, UNIT_STATE_WOLF) == 0);
     CHECK(SE::GetStatsByState(pUnit, UNIT_STATE_WOLF) == nullptr);
     CHECK(SE::StatsGetCurrentStat(pUnit, STATS_STRENGTH, 0) == 0);

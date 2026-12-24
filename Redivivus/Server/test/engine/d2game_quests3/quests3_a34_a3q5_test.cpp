@@ -40,8 +40,8 @@ UNIT * Wield(TestPlayer & tPlayer, uint32_t dwCode) {
         return nullptr;
     }
     D2Game::ITEMS::Items::Drop::DropItem(tPlayer.pGame, nullptr, pItem, D2Common::Units::UnitGetRoom(tPlayer.pUnit),
-                                         D2Common::Units::GetXPosFromDynamicPathUnit(tPlayer.pUnit),
-                                         D2Common::Units::GetYPosFromDynamicPathUnit(tPlayer.pUnit));
+                                         D2Common::Units::UnitGetGameX(tPlayer.pUnit),
+                                         D2Common::Units::UnitGetGameY(tPlayer.pUnit));
     uint32_t nResult = 0;
     D2Game::ITEMS::ItemMode::PickToCursor(tPlayer.pGame, tPlayer.pUnit, UnitGetId(pItem), &nResult);
     if (D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(tPlayer.pUnit->pInventory) != pItem) {

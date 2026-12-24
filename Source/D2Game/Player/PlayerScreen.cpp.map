@@ -677,7 +677,7 @@
       "calledFunctions": [
         "PartyScreenToggleHostile",
         "UnitGetRoom",
-        "DrlgRoomIsRoomInTown",
+        "DungeonTestRoomTown",
         "GetUnitStat",
         "AddPlayerEntry",
         "GetFlagsMasked",

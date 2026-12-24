@@ -176,7 +176,7 @@
         "sCanMonsterPathInArea",
         "CanBeInTown",
         "DungeonFindRoomGame",
-        "DrlgRoomIsRoomInTown"
+        "DungeonTestRoomTown"
       ],
       "usedTypes": [
         "ROOM",
@@ -290,7 +290,7 @@
       "calledFunctions": [
         "GetInteractSize",
         "CanBeInTown",
-        "MonStatsGetFlagsByBitOffset"
+        "MonsterClassTestFlag"
       ],
       "usedTypes": [
         "UNIT",
@@ -2568,10 +2568,10 @@
         "GetXPos",
         "GetCollisionType",
         "UnitGetRoom",
-        "GetUnitSizeY",
-        "GetUnitSizeX",
-        "GetYPosFromDynamicPathUnit",
-        "GetXPosFromDynamicPathUnit"
+        "UnitCalculateSizeY",
+        "UnitCalculateSizeX",
+        "UnitGetGameY",
+        "UnitGetGameX"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -2604,11 +2604,11 @@
         "GetYPos",
         "GetXPos",
         "GetCollisionType",
-        "GetUnitSizeX",
+        "UnitCalculateSizeX",
         "UnitGetRoom",
         "RemoveCollisionWidth",
         "HasCollision",
-        "GetUnitSizeY",
+        "UnitCalculateSizeY",
         "RemoveCollisionVector",
         "RemoveCollisionType"
       ],
@@ -2729,12 +2729,12 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "sCalcMissilePath",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "sResolveTargetPosition",
         "DungeonFindRoomGame",
         "RemoveUnitCollision",
-        "GetUnitSizeX",
+        "UnitCalculateSizeX",
         "CheckCollisionBlockPlayerType",
         "sFindAlternateAroundObstacle",
         "AddUnitCollision",
@@ -2810,10 +2810,10 @@
         "AllocDynamicPath",
         "AllocServerMemory",
         "memset",
-        "GetUnitSizeX",
+        "UnitCalculateSizeX",
         "GetInteractSize",
         "SetPathType",
-        "MonStatsGetBaseId",
+        "MonsterGetClassBase",
         "sGetMoveTestCollisionMaskFromMonStats",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -2975,9 +2975,9 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "GetUnitSizeX",
+        "UnitCalculateSizeX",
         "GetInteractSize",
-        "MonStatsGetBaseId",
+        "MonsterGetClassBase",
         "UnitGetRoom",
         "ChangeCollisionType",
         "RemoveUnitCollision",

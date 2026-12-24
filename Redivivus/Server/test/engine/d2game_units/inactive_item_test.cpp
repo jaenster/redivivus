@@ -67,7 +67,7 @@ TEST_CASE("units: a ground item saved with its room comes back with its class, q
     UNIT * pBack = nullptr;
     for (UNIT * p : tAfter) {
         if ((uint32_t)p->nInitSeed == nSeed && p->uTypeData.pUnitDataItem->nItemLevel == nLevel &&
-            D2Common::ITEMS::Items::GetItemQuality(p) == QUALITY_SUPERIOR) {
+            D2Common::ITEMS::Items::ITEMSDataGetModType(p) == QUALITY_SUPERIOR) {
             pBack = p;
         }
     }

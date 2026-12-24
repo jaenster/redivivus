@@ -24,7 +24,7 @@ void SetStat(UNIT * pUnit, eD2UnitStat eStat, int32_t nValue) {
 }
 
 bool Broken(UNIT * pItem) {
-    return CItems::CheckItemFlag(pItem, ITEM_FLAG_BROKEN, __LINE__, (char *)__FILE__) != 0;
+    return CItems::ITEMSDataTestFlagsDebug(pItem, ITEM_FLAG_BROKEN, __LINE__, (char *)__FILE__) != 0;
 }
 
 // The shared game as a classic game for the scope's lifetime: no expansion, item format 0.
@@ -83,8 +83,8 @@ TEST_CASE("d2game items3: armour wears at 10 in 100 hits, weapons at 4, from the
     const int kRolls = 3000;
     int nAxeHits = 0;
     int nCapHits = 0;
-    const int32_t nAxeMax = StatsEx::GetMaxDurabilityFromUnit(pAxe);
-    const int32_t nCapMax = StatsEx::GetMaxDurabilityFromUnit(pCap);
+    const int32_t nAxeMax = StatsEx::StatsGetCurrentMaxDurability(pAxe);
+    const int32_t nCapMax = StatsEx::StatsGetCurrentMaxDurability(pCap);
     REQUIRE(nAxeMax > 1);
     REQUIRE(nCapMax > 1);
     for (int i = 0; i < kRolls; i++) {
@@ -137,7 +137,7 @@ TEST_CASE("d2game items3: a throwing weapon at its last point gives up one of it
     REQUIRE(pJav != nullptr);
     REQUIRE(CItems::GetTxtItemTypesThrowable(pJav));
     REQUIRE(CItems::IsStackable(pJav));
-    const int32_t nMax = StatsEx::GetMaxDurabilityFromUnit(pJav);
+    const int32_t nMax = StatsEx::StatsGetCurrentMaxDurability(pJav);
     REQUIRE(nMax > 0);
     D2Common::Seed::InitSeedParam666(&pUnit->sSeed, 0x7654321);
 
@@ -206,7 +206,7 @@ TEST_CASE("d2game items3: a classic game makes version-0 items and refuses expan
         UNIT * pAxe = Make("hax", QUALITY_INVALID, nSeed);
         REQUIRE(pAxe != nullptr);
         CHECK(CItems::GetItemDataItemVersion(pAxe) == 0);
-        const int nQuality = CItems::GetItemQuality(pAxe);
+        const int nQuality = CItems::ITEMSDataGetModType(pAxe);
         CHECK(nQuality >= QUALITY_LOW);
         CHECK(nQuality <= QUALITY_UNIQUE);
         d2game_items::FreeItem(pAxe);
@@ -226,7 +226,7 @@ TEST_CASE("d2game items3: a classic unique hand axe is The Gnasher, uniqueitems.
         ClassicGame tClassic(pGame);
         UNIT * pAxe = Make("hax", QUALITY_UNIQUE, 3);
         REQUIRE(pAxe != nullptr);
-        CHECK(CItems::GetItemQuality(pAxe) == QUALITY_UNIQUE);
+        CHECK(CItems::ITEMSDataGetModType(pAxe) == QUALITY_UNIQUE);
         CHECK(CItems::GetItemDataFileIndex(pAxe) == 0);
         d2game_items::FreeItem(pAxe);
     }

@@ -132,7 +132,7 @@
         "GetOwnerGUID",
         "SoundPlaySound",
         "AddOverlayToUnit",
-        "GetInteractedUnit",
+        "UINPCMenuGetActive",
         "GetQuestState",
         "IterateItemsWithCallback"
       ],
@@ -183,7 +183,7 @@
         "GetRosterPetGUID",
         "CheckExpansion",
         "HireMerc",
-        "CountRostersForUnitFilterBySkill",
+        "RosterPetsCountOfType",
         "ResurrectMerc"
       ],
       "usedTypes": [

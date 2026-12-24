@@ -675,8 +675,8 @@
         "memset",
         "CreatingMissile",
         "SetTargetX",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "SetTargetY"
       ],
       "usedTypes": [
@@ -783,8 +783,8 @@
         "GetTargetOrCursorPos",
         "GetWeaponClass",
         "memset",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "CreatingMissile",
         "SetParam1",
         "SetParam2",
@@ -909,8 +909,8 @@
         "GetXPos",
         "FindNextUnitInAreaByGUID",
         "memset",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "CreatingMissile"
       ],
       "usedTypes": [
@@ -960,7 +960,7 @@
         "D2GetSkillCalc",
         "CreateSummon",
         "StoreOwner",
-        "GetMaxLifeFromUnit",
+        "StatsGetCurrentMaxHP",
         "D2ApplyPercent",
         "SetUnitStat",
         "StatsGetCurrentStat",

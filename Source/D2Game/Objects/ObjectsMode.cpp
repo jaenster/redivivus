@@ -836,8 +836,8 @@ BOOL __fastcall OperateFuncToggleDoor(D2ObjectOperateFnArg * pOperation) {
     ROOM* pRoom = D2Common::Units::UnitGetRoom(pOperation->sArg.hObject);
     POINT ptCoords;
     D2Common::Units::GetCoords(pOperation->sArg.hObject, &ptCoords);
-    uint32_t nSizeX = D2Common::Units::GetUnitSizeX(pOperation->sArg.hObject);
-    uint32_t nSizeY = D2Common::Units::GetUnitSizeY(pOperation->sArg.hObject);
+    uint32_t nSizeX = D2Common::Units::UnitCalculateSizeX(pOperation->sArg.hObject);
+    uint32_t nSizeY = D2Common::Units::UnitCalculateSizeY(pOperation->sArg.hObject);
     DWORD dwTickNow = GetTickCount();
     const eD2ObjectAnimMode eAnimMode = GetAnimModeInline(pOperation->sArg.hObject);
     if (dwTickNow < pOperation->sArg.hObject->dwTickCount + 500) {
@@ -889,8 +889,8 @@ BOOL __fastcall OperateFuncUseStairway(D2ObjectOperateFnArg * pOperation) {
     POINT ptCoords;
     D2Common::Units::UnitGetRoom(pOperation->sArg.hObject);
     D2Common::Units::GetCoords(pOperation->sArg.hObject, &ptCoords);
-    D2Common::Units::GetUnitSizeX(pOperation->sArg.hObject);
-    D2Common::Units::GetUnitSizeY(pOperation->sArg.hObject);
+    D2Common::Units::UnitCalculateSizeX(pOperation->sArg.hObject);
+    D2Common::Units::UnitCalculateSizeY(pOperation->sArg.hObject);
     ::UNIT* pUnit = pOperation->sArg.hObject;
     if (!pUnit) {
       eAnimMode = OBJECT_MODE_NEUTRAL;
@@ -943,8 +943,8 @@ BOOL __fastcall OperateFuncUseWaygate(D2ObjectOperateFnArg * pOperation) {
     ROOM* pRoom;
     pRoom = D2Common::Units::UnitGetRoom(pOperation->sArg.hObject);
     D2Common::Units::GetCoords(pOperation->sArg.hObject, &ptCoords);
-    D2Common::Units::GetUnitSizeX(pOperation->sArg.hObject);
-    D2Common::Units::GetUnitSizeY(pOperation->sArg.hObject);
+    D2Common::Units::UnitCalculateSizeX(pOperation->sArg.hObject);
+    D2Common::Units::UnitCalculateSizeY(pOperation->sArg.hObject);
     ::UNIT* pWarpUnit;
     pWarpUnit = pOperation->sArg.hObject;
     if (!pWarpUnit) {
@@ -1006,8 +1006,8 @@ BOOL __fastcall OperateFuncOpenTimedDoor(D2ObjectOperateFnArg * pOperation) {
     ::UNIT* pVictimUnit;
     ROOM* pRoom = D2Common::Units::UnitGetRoom(pOperation->sArg.hObject);
     D2Common::Units::GetCoords(pOperation->sArg.hObject, &ptCoords);
-    D2Common::Units::GetUnitSizeX(pOperation->sArg.hObject);
-    D2Common::Units::GetUnitSizeY(pOperation->sArg.hObject);
+    D2Common::Units::UnitCalculateSizeX(pOperation->sArg.hObject);
+    D2Common::Units::UnitCalculateSizeY(pOperation->sArg.hObject);
     DWORD dwTickNow = GetTickCount();
     ::UNIT* pVictimUnit2 = pOperation->sArg.hObject;
     if (!pVictimUnit2) {
@@ -1404,7 +1404,7 @@ D2StatListExStrc * __fastcall ApplyShrineBonus(::UNIT * pUnit, ::UNIT * pAttacke
 // 1.14d mac: 001f3b76
 void __fastcall ShrinesHealthBoostFunc(D2ObjectOperateFnArg * pArguments, D2ShrinesTxt * pTxtShrines) {
     int nCurrentHp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pArguments->hPlayer, STATS_HITPOINTS, 0);
-    int32_t nMaxHp = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pArguments->hPlayer);
+    int32_t nMaxHp = D2Common::Stats::StatsEx::StatsGetCurrentMaxHP(pArguments->hPlayer);
     if (!(nMaxHp - nCurrentHp)) {
       return;
     }
@@ -1426,7 +1426,7 @@ void __fastcall ShrinesManaBoostFunc(D2ObjectOperateFnArg * pArguments, D2Shrine
 // 1.14d mac: 001f3b55
 void __fastcall ShrinesRefillFunc(D2ObjectOperateFnArg * pArguments, D2ShrinesTxt * pTxtShrines) {
     int nCurrentStat = D2Common::Stats::StatsEx::StatsGetCurrentStat(pArguments->hPlayer, STATS_HITPOINTS, 0);
-    int32_t nMaxStat = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pArguments->hPlayer);
+    int32_t nMaxStat = D2Common::Stats::StatsEx::StatsGetCurrentMaxHP(pArguments->hPlayer);
     if (nMaxStat - nCurrentStat) {
       D2Common::Stats::StatsEx::AddUnitStat(pArguments->hPlayer, STATS_HITPOINTS, nMaxStat - nCurrentStat, 0);
     }
@@ -1765,7 +1765,7 @@ void __fastcall ShrinesWarpingShrineFunc(D2ObjectOperateFnArg * pArguments, D2Sh
       nAttackerPosX = 0;
     }
 
-    pUnit = D2Common::Units::UnitFinds::GetNearestTestedUnit(pArguments->hPlayer, nAttackerPosX, nAttackerPosY, 0, (fpUnitTest)CanTargetMonster);
+    pUnit = D2Common::Units::UnitFinds::UnitFindNearestXY(pArguments->hPlayer, nAttackerPosX, nAttackerPosY, 0, (fpUnitTest)CanTargetMonster);
     if (!pUnit) {
       return;
     }
@@ -2584,8 +2584,8 @@ void __fastcall UpdateCollisionOnModeChange(::SGAMEDATA * pGame, ::UNIT * pPlaye
 
     ROOM* pRoom = D2Common::Units::UnitGetRoom(pObject);
     D2Common::Units::GetCoords(pObject, &ptPos);
-    uint32_t nVectorX = D2Common::Units::GetUnitSizeX(pObject);
-    uint32_t nVectorY = D2Common::Units::GetUnitSizeY(pObject);
+    uint32_t nVectorX = D2Common::Units::UnitCalculateSizeX(pObject);
+    uint32_t nVectorY = D2Common::Units::UnitCalculateSizeY(pObject);
     eD2ObjectAnimMode eAnimMode = UnitGetMode(pObject);
     switch (eAnimMode) {
       case OBJECT_MODE_NEUTRAL:
@@ -2656,7 +2656,7 @@ BOOL __fastcall OperateFuncPortalToAct4(D2ObjectOperateFnArg * pOperation) {
     Quests::QUESTS::HellPortalActChange(pOperation->sArg.pGame, pOperation->hPlayer, eLevelId, pOperation->sArg.hObject);
     if (eLevelId == LEVEL_DuranceOfHateLevel3) {
       D2WaypointStrc* pWaypoint = PLAYER::PlayerMsg::GetWaypointsForCurrentDifficulty(pOperation->sArg.pGame, pOperation->hPlayer);
-      if (D2Common::Waypoints::FindWaypointIdByLevelId(LEVEL_ThePandemoniumFortress, (int16_t*)&nWaypointId)) {
+      if (D2Common::Waypoints::WaypointRecordConvertLevelId(LEVEL_ThePandemoniumFortress, (int16_t*)&nWaypointId)) {
         D2Common::Waypoints::EnableWaypoint(pWaypoint, (uint16_t)nWaypointId);
       }
 
@@ -2764,18 +2764,18 @@ BOOL __fastcall OperateFuncPortal(D2ObjectOperateFnArg * pObjectParam) {
       ptDest.x = nSpawnX;
       ptDest.y = nSpawnY;
     } else {
-      ptDest.x = D2Common::Units::GetXPosFromDynamicPathUnit(pPairedPortal);
-      ptDest.y = D2Common::Units::GetYPosFromDynamicPathUnit(pPairedPortal);
+      ptDest.x = D2Common::Units::UnitGetGameX(pPairedPortal);
+      ptDest.y = D2Common::Units::UnitGetGameY(pPairedPortal);
       pRoom = D2Common::Units::UnitGetRoom(pPairedPortal);
     }
 
     uint8_t nPortalFlags = D2Common::Units::GetObjectPortalFlags(pObjectParam->sArg.hObject) | 5;
     D2Common::Units::SetObjectPortalFlags(pObjectParam->sArg.hObject, nPortalFlags);
-    if (D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(D2Common::Units::UnitGetRoom(pObjectParam->hPlayer))) {
+    if (D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(D2Common::Units::UnitGetRoom(pObjectParam->hPlayer))) {
       Quests::QUESTS::OnPlayerEnteredArea(pObjectParam->sArg.pGame, D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(D2Common::Units::UnitGetRoom(pObjectParam->hPlayer)), D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom), pObjectParam->hPlayer);
     }
 
-    pRoom = D2Common::Collision::GetFreeCoordinatesWithNeighboorRooms(pRoom, &ptDest, D2Common::Units::GetUnitSizeX(pObjectParam->hPlayer), 0x1c09, 0);
+    pRoom = D2Common::Collision::GetFreeCoordinatesWithNeighboorRooms(pRoom, &ptDest, D2Common::Units::UnitCalculateSizeX(pObjectParam->hPlayer), 0x1c09, 0);
     if (!pRoom) {
       return 0;
     }
@@ -2856,7 +2856,7 @@ BOOL __fastcall OperateFuncActivatePortalObject(D2ObjectOperateFnArg * pObjectPa
       exit(-1);
     }
 
-    ROOM* pRoomDest = D2Common::DUNGEON::Dungeon::SpawnUnit(pObjectParam->sArg.pGame->pAct[bAct], eLevel, 0, &nSpawnX, &nSpawnY, D2Common::Units::GetUnitSizeX(pObjectParam->hPlayer));
+    ROOM* pRoomDest = D2Common::DUNGEON::Dungeon::SpawnUnit(pObjectParam->sArg.pGame->pAct[bAct], eLevel, 0, &nSpawnX, &nSpawnY, D2Common::Units::UnitCalculateSizeX(pObjectParam->hPlayer));
     if (!pRoomDest) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfcd);
       exit(-1);
@@ -2865,7 +2865,7 @@ BOOL __fastcall OperateFuncActivatePortalObject(D2ObjectOperateFnArg * pObjectPa
     POINT ptDest;
     ptDest.x = nSpawnX;
     ptDest.y = nSpawnY;
-    pRoomDest = D2Common::Collision::GetFreeCoordinatesWithNeighboorRooms(pRoomDest, &ptDest, D2Common::Units::GetUnitSizeX(pObjectParam->hPlayer), 0x1c09, 0);
+    pRoomDest = D2Common::Collision::GetFreeCoordinatesWithNeighboorRooms(pRoomDest, &ptDest, D2Common::Units::UnitCalculateSizeX(pObjectParam->hPlayer), 0x1c09, 0);
     if (pRoomDest) {
       if (!UNIT::SUnit::RelocateUnit(pObjectParam->sArg.pGame, pObjectParam->hPlayer, pRoomDest, ptDest.x, ptDest.y, 0, 0)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfd9);
@@ -2876,7 +2876,7 @@ BOOL __fastcall OperateFuncActivatePortalObject(D2ObjectOperateFnArg * pObjectPa
     return 0;
 }
 
-// Object operate callback invoked when a player interacts with a waypoint object. Unlocks the corresponding waypoint in the player's per-difficulty save data via FindWaypointIdByLevelId/EnableWaypoint, then either plays the activation animation (if the object is in Death/Neutral mode) or opens the waypoint menu packet (NET_D2GS_SERVER_Send_0x63_WaypointMenu) and sets the player's interact-info if the player is idle/walking and not trade-busy.
+// Object operate callback invoked when a player interacts with a waypoint object. Unlocks the corresponding waypoint in the player's per-difficulty save data via WaypointRecordConvertLevelId/EnableWaypoint, then either plays the activation animation (if the object is in Death/Neutral mode) or opens the waypoint menu packet (NET_D2GS_SERVER_Send_0x63_WaypointMenu) and sets the player's interact-info if the player is idle/walking and not trade-busy.
 // @sourcefile .\OBJECTS\ObjMode.cpp
 // 1.14d mac: 001eff9a
 BOOL __fastcall OperateFuncActivateWaypoint(D2ObjectOperateFnArg * pOperation) {
@@ -2884,7 +2884,7 @@ BOOL __fastcall OperateFuncActivateWaypoint(D2ObjectOperateFnArg * pOperation) {
     ROOM* pRoom = D2Common::Units::UnitGetRoom(pOperation->sArg.hObject);
     eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     D2WaypointStrc* pWaypoint = PLAYER::PlayerMsg::GetWaypointsForCurrentDifficulty(pOperation->sArg.pGame, pOperation->hPlayer);
-    if (D2Common::Waypoints::FindWaypointIdByLevelId(eLevel, nWaypointId)) {
+    if (D2Common::Waypoints::WaypointRecordConvertLevelId(eLevel, nWaypointId)) {
       D2Common::Waypoints::EnableWaypoint(pWaypoint, nWaypointId[0]);
     }
 
@@ -2937,12 +2937,12 @@ void __fastcall TakeWaypoint(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD nwpId, u
     }
 
     D2WaypointStrc* pWaypointData = PLAYER::PlayerMsg::GetWaypointsForCurrentDifficulty(pGame, pUnit);
-    BOOL bFound = D2Common::Waypoints::FindWaypointIdByLevelId(eLevel, &eWaypointLevelId);
+    BOOL bFound = D2Common::Waypoints::WaypointRecordConvertLevelId(eLevel, &eWaypointLevelId);
     if (!bFound) {
       return;
     }
 
-    uint32_t bWaypointEnabled = D2Common::Waypoints::CheckWaypoint(pWaypointData, eWaypointLevelId);
+    uint32_t bWaypointEnabled = D2Common::Waypoints::WaypointRecordTestFlag(pWaypointData, eWaypointLevelId);
     if (!bWaypointEnabled) {
       return;
     }
@@ -3011,7 +3011,7 @@ uint32_t __fastcall ObjmodeShrineStrengthBoost(::SGAMEDATA * pGame, ::UNIT * pUn
 
 // 1.14d mac: 001f0769
 uint32_t __fastcall ObjmodeShrineHealthRefill(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nBoostAmount) {
-    int32_t nMaxHp = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pUnit);
+    int32_t nMaxHp = D2Common::Stats::StatsEx::StatsGetCurrentMaxHP(pUnit);
     int nValue = nMaxHp + nBoostAmount * 0x100;
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_HITPOINTS, nValue, 0);
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_MAXHP, nValue, 0);
@@ -3328,7 +3328,7 @@ void __stdcall ObjmodeFinalizePortalLinkHaltTail(int nLine) {
 // 1.14d mac: 001f3a53
 void __fastcall HandleUnitRevival(::SGAMEDATA * pGame, ::UNIT * pOwner, ::UNIT * pUnit, bool * pbRevived) {
     int nCurHp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_HITPOINTS, 0);
-    int32_t nValue = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pUnit);
+    int32_t nValue = D2Common::Stats::StatsEx::StatsGetCurrentMaxHP(pUnit);
     if (nCurHp < nValue) {
       D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_HITPOINTS, nValue, 0);
       *pbRevived = true;
@@ -3352,7 +3352,7 @@ void __fastcall HandleUnitRevival(::SGAMEDATA * pGame, ::UNIT * pOwner, ::UNIT *
 // Object-mode handler that applies well/shrine healing to a player unit. Reads D2ObjectsTxt Parm flags (bit 1=HP, bit 0=mana) and a percentage scalar, then restores HP, mana, and stamina up to their maximums and sends attribute-update packets for each. Also removes poison and freeze state lists. Revives any dead hireable mercenary via SUNITNPC_HandleHireableAction, then iterates pets via PetsForEach/HandleUnitRevival. Returns UNIT_MONSTER (1) if anything was healed/cured, UNIT_PLAYER (0) if nothing changed.
 static BOOL __stdcall sObjmodeApplyWellHealing(::SGAMEDATA * pGame, D2ObjectsTxt * pTxtObjects, ::UNIT * pUnit) {
     BOOL eHealed = 0;
-    uint32_t nMaxStat = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pUnit);
+    uint32_t nMaxStat = D2Common::Stats::StatsEx::StatsGetCurrentMaxHP(pUnit);
     uint32_t nCurStat = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_HITPOINTS, 0);
     uint32_t dwWellFlags = pTxtObjects->Param[3];
     if (nCurStat < nMaxStat && dwWellFlags & 2) {

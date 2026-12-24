@@ -295,7 +295,7 @@
       ]
     },
     {
-      "name": "ConvertItemCodeToClassIdAndGetItemsTxtLine",
+      "name": "DataTablesGetItemStatsByCode",
       "address": "00633640",
       "lines": [
         {
@@ -305,7 +305,7 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemTbls",
       "calledFunctions": [
-        "ConvertItemCodeToClassIdAndGetItemsTxtLine",
+        "DataTablesGetItemStatsByCode",
         "GetClassIdFromName"
       ],
       "usedTypes": [

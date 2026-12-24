@@ -111,7 +111,7 @@ TEST_CASE("quests: A1Q4 Akara starts the quest, deciphers the scroll and rewards
     CHECK(Q::HasPlayerParticipated(pQuest, UnitGetId(tPlayer.pUnit)));
     UNIT * pRing = D2Game::ITEMS::Items::Drop::HasQuestItem(tPlayer.pGame, tPlayer.pUnit, kRing);
     REQUIRE(pRing != nullptr);
-    CHECK(D2Common::ITEMS::Items::GetItemQuality(pRing) == QUALITY_MAGIC);
+    CHECK(D2Common::ITEMS::Items::ITEMSDataGetModType(pRing) == QUALITY_MAGIC);
     CHECK(D2Common::ITEMS::Items::GetItemDataItemLevel(pRing) == 7);
     bool bAlert = false;
     for (const auto & a : QuestStatePackets(tPlayer.Drain(), 4)) {

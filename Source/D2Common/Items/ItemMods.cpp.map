@@ -555,7 +555,7 @@
       "namespace": "D2Common::ITEMS::ItemMods",
       "calledFunctions": [
         "sGetOrCreateStatList",
-        "GetStatListByStateOrFlagsIfNotExists",
+        "StatsGetListWithStateOrFlag",
         "AllocStatList",
         "AttachStatListToUnit",
         "SetState",
@@ -626,7 +626,7 @@
       "calledFunctions": [
         "sMaximizeStatForEnhanced",
         "GetItemsTxtCode",
-        "ConvertItemCodeToClassIdAndGetItemsTxtLine",
+        "DataTablesGetItemStatsByCode",
         "ITEMSIsA",
         "GetUnitStat",
         "SetUnitStat",
@@ -1686,7 +1686,7 @@
         "PropertyFuncCharges",
         "GetReqLevel",
         "GetItemDataItemLevel",
-        "GetMaxLevelForSkill",
+        "DataTablesGetSkillMax",
         "GetItemSeed",
         "RandomRandomNumberSelector",
         "sGetOrCreateStatList",
@@ -3042,7 +3042,7 @@
         "RollRandomValue",
         "ItemsGetLine",
         "GetItemsTxtCode",
-        "ConvertItemCodeToClassIdAndGetItemsTxtLine",
+        "DataTablesGetItemStatsByCode",
         "ITEMSIsA",
         "SetUnitStat",
         "GetTxtItemTypesThrowable",
@@ -3397,7 +3397,7 @@
         "AddSkillOnEvent",
         "GetReqLevel",
         "GetItemDataItemLevel",
-        "GetMaxLevelForSkill",
+        "DataTablesGetSkillMax",
         "AddStatToItem"
       ],
       "usedTypes": [
@@ -3543,7 +3543,7 @@
         "GetLine",
         "GetReqLevel",
         "GetItemDataItemLevel",
-        "GetMaxLevelForSkill",
+        "DataTablesGetSkillMax",
         "GetItemSeed",
         "RandomRandomNumberSelector",
         "sGetOrCreateStatList",
@@ -4246,7 +4246,7 @@
         "sMaximizeStatForEnhanced",
         "RollRandomValue",
         "AddStatToItem",
-        "GetMaxDurabilityFromUnit",
+        "StatsGetCurrentMaxDurability",
         "SetUnitStat"
       ],
       "usedTypes": [
@@ -4579,7 +4579,7 @@
       "calledFunctions": [
         "RollRunewordMostlikely",
         "CalcRunewordByItem",
-        "GetStatListByStateOrFlagsIfNotExists",
+        "StatsGetListWithStateOrFlag",
         "EditItemDataItemFlag",
         "ApplyPropertyToUnitStatsExpansion"
       ],
@@ -4620,7 +4620,7 @@
       "calledFunctions": [
         "sApplyPropertyToUnitStats",
         "ApplySetBonuses",
-        "GetItemQuality",
+        "ITEMSDataGetModType",
         "GetItemDataFileIndex",
         "GetSetItemsLine",
         "GetSetsLine",
@@ -4663,7 +4663,7 @@
       "calledFunctions": [
         "ApplyRunewordProperties",
         "sApplyPropertyToUnitStats",
-        "CheckItemFlag",
+        "ITEMSDataTestFlagsDebug",
         "ApplyEtherealBonus"
       ],
       "usedTypes": [

@@ -34,8 +34,8 @@ UNIT * MonsterNextRoom(d2game_quests_a4::ActPlayer & tPlayer) {
     for (int32_t i = 0; i < 8; i++) {
         for (int32_t nAxis = 0; nAxis < 2; nAxis++) {
             UNIT * pMonster = Q::SpawnMonsterNearCoords(
-                tPlayer.pGame, D2Common::Units::GetXPosFromDynamicPathUnit(tPlayer.pUnit) + (nAxis ? 0 : aDx[i]),
-                D2Common::Units::GetYPosFromDynamicPathUnit(tPlayer.pUnit) + (nAxis ? aDx[i] : 0), pRoom, 0, MonsterUnitSkeleton1);
+                tPlayer.pGame, D2Common::Units::UnitGetGameX(tPlayer.pUnit) + (nAxis ? 0 : aDx[i]),
+                D2Common::Units::UnitGetGameY(tPlayer.pUnit) + (nAxis ? aDx[i] : 0), pRoom, 0, MonsterUnitSkeleton1);
             if (!pMonster) {
                 continue;
             }
@@ -67,8 +67,8 @@ TEST_CASE("quests: A4Q1 Izual's death credits a player in his room or the next o
     D2BitBufferStrc * pRecord = tPlayer.Record();
 
     // the same room: JustCompleted + RewardAwaits
-    UNIT * pHere = Q::SpawnMonsterNearCoords(pGame, D2Common::Units::GetXPosFromDynamicPathUnit(tPlayer.pUnit),
-                                                   D2Common::Units::GetYPosFromDynamicPathUnit(tPlayer.pUnit) + 1,
+    UNIT * pHere = Q::SpawnMonsterNearCoords(pGame, D2Common::Units::UnitGetGameX(tPlayer.pUnit),
+                                                   D2Common::Units::UnitGetGameY(tPlayer.pUnit) + 1,
                                                    D2Common::Units::UnitGetRoom(tPlayer.pUnit), 0, MonsterUnitSkeleton1);
     REQUIRE(pHere);
     REQUIRE(D2Common::Units::UnitGetRoom(pHere) == D2Common::Units::UnitGetRoom(tPlayer.pUnit));

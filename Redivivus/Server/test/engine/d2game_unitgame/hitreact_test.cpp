@@ -70,7 +70,7 @@ TEST_CASE("unitgame: a heavy hit puts a monster with a get-hit mode into GetHit"
     Pair t(0xd001);
     REQUIRE(t.Ok());
     REQUIRE(Mode(t.pVictim) != MMODE_GETHIT);
-    const int32_t nMax = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(t.pVictim);
+    const int32_t nMax = D2Common::Stats::StatsEx::StatsGetCurrentMaxHP(t.pVictim);
     // Hit class 1 (physical) divides max life by 16; a hit of a whole max life is past every roll in
     // DamageShouldSkipHitRecovery, so only the monstats2 get-hit flag decides.
     D2DamageStrc d = Hit(1 | 4, nMax);
@@ -100,7 +100,7 @@ TEST_CASE("unitgame: knockback and block results follow the monster's monstats2 
     {
         Pair t(0xd003);
         REQUIRE(t.Ok());
-        const int32_t nMax = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(t.pVictim);
+        const int32_t nMax = D2Common::Stats::StatsEx::StatsGetCurrentMaxHP(t.pVictim);
         D2DamageStrc d = Hit(1 | 8, nMax);
         Dmg::GetHitCalculation(GetWorld()->pGame, t.pAttacker, t.pVictim, &d);
         if (HasFlag(kSkeleton, 13)) {
@@ -190,7 +190,7 @@ TEST_CASE("unitgame: a monster's life leech heals it by the leech, scaled by the
     D2MonStatsTxt * pTxt = MonStats(kSkeleton);
     REQUIRE(pTxt != nullptr);
     const int nDrain = pTxt->aDrain[0];
-    const int32_t nMax = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(t.pAttacker);
+    const int32_t nMax = D2Common::Stats::StatsEx::StatsGetCurrentMaxHP(t.pAttacker);
     REQUIRE(nMax > 0x400);
     SetStat(t.pAttacker, STATS_HITPOINTS, 0x100);
     SetStat(t.pVictim, STATS_HITPOINTS, 50 << 8);

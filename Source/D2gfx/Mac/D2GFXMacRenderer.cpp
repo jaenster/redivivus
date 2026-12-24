@@ -80,7 +80,7 @@ MacRendererFunctions* g_apMacRenderers[8] = {0, 0, 0, 0, 0, (MacRendererFunction
 // The binary has it in D2GFX.cpp's unit: it lies between Init (002b4975) and
 // Release (002b4d0c) and reads that unit's renderer selector (003c817c) and helper
 // table (003c815c) directly, where this file can only reach them through pointer cells.
-int D2GFX_SwitchModule(int eMode, int bWindowed, int nStep) {
+int D2GfxSwitchModule(int eMode, int bWindowed, int nStep) {
     const char* szFormat;
     BOOL bResult;
     if (nStep == 2) {
@@ -133,7 +133,7 @@ int D2GFX_SwitchModule(int eMode, int bWindowed, int nStep) {
 }
 
 // 1.14d mac: 002b4d60
-// What D2GFX_SwitchModule stored from its second argument.
+// What D2GfxSwitchModule stored from its second argument.
 int MacIsWindowed(void) {
     return g_bMacWindowed;
 }

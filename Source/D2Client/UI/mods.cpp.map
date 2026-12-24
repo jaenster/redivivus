@@ -471,7 +471,7 @@
         "GetBaseStatValue",
         "ItemsGetLine",
         "StatsGetCurrentStat",
-        "GetMaxDurabilityFromUnit",
+        "StatsGetCurrentMaxDurability",
         "FreeStatList"
       ],
       "usedTypes": [
@@ -586,7 +586,7 @@
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
         "AppendItemBuffText",
-        "GetItemQuality",
+        "ITEMSDataGetModType",
         "GetSetItemsLine",
         "GetEquippedSetItemsMask",
         "GetTxtSetItemsSetIndex",
@@ -631,7 +631,7 @@
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
         "AppendSetBonusTextByStateValue",
-        "GetItemQuality",
+        "ITEMSDataGetModType",
         "GetItemDataFileIndex",
         "GetStatsByState",
         "GetBaseStatValue",
@@ -679,7 +679,7 @@
         "ApplyRuneAndGemStats",
         "AppendStatBuffText",
         "toUnicode",
-        "GetStatListByStateOrFlagsIfNotExists",
+        "StatsGetListWithStateOrFlag",
         "RemoveAndRecalc",
         "FreeStatList",
         "strlen"
@@ -734,7 +734,7 @@
         "FormatMagicSuffixDesc",
         "ApplyRuneAndGemStats",
         "AppendStatBuffText",
-        "GetStatListByStateOrFlagsIfNotExists",
+        "StatsGetListWithStateOrFlag",
         "RemoveAndRecalc",
         "FreeStatList",
         "strlen"

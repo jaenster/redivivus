@@ -219,7 +219,7 @@
         "GetDistanceSquaredXY",
         "CheckIfCanAttackTarget",
         "UnitGetRoom",
-        "DrlgRoomIsRoomInTown"
+        "DungeonTestRoomTown"
       ],
       "usedTypes": [
         "ROOM",
@@ -306,7 +306,7 @@
         "UnitGetRoom",
         "GetTargetOrCursorPos",
         "DungeonFindRoomGame",
-        "DrlgRoomIsRoomInTown"
+        "DungeonTestRoomTown"
       ],
       "usedTypes": [
         "ROOM",
@@ -391,8 +391,8 @@
         "GetChargeUpMissile",
         "D2GetSkillCalc",
         "memset",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "GetTargetOrCursorPos",
         "CreatingMissile"
       ],
@@ -575,7 +575,7 @@
         "SrvDoFuncStatic",
         "ApplyStaticFieldToUnit",
         "StatsGetCurrentStat",
-        "GetMaxLifeFromUnit",
+        "StatsGetCurrentMaxHP",
         "D2ApplyPercent",
         "memset",
         "AppendDamageToUnitEvent",
@@ -666,7 +666,7 @@
         "GetTargetEx",
         "CheckIfCanAttackTarget",
         "UnitGetRoom",
-        "DrlgRoomIsRoomInTown",
+        "DungeonTestRoomTown",
         "UnitGetModuloFromSeed",
         "GetSkilParam1",
         "memset",
@@ -818,9 +818,9 @@
         "GetBaseStatValue",
         "GetLine",
         "UnitGetRoom",
-        "DrlgRoomIsRoomInTown",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "DungeonTestRoomTown",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "memset",
         "CreatingMissile"
       ],
@@ -865,11 +865,11 @@
         "GetTargetEx",
         "GetXSP1",
         "GetYSP1",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "UnitGetRoom",
         "DungeonFindRoomGame",
-        "DrlgRoomIsRoomInTown",
+        "DungeonTestRoomTown",
         "memset",
         "CreatingMissile"
       ],
@@ -1011,8 +1011,8 @@
         "SrvDoFuncFireDirectionalMissile",
         "D2GetSkillCalc",
         "GetTargetEx",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "CreatingAMissile",
         "SetTargetX"
       ],
@@ -1148,9 +1148,9 @@
       "calledFunctions": [
         "sCreateMissileAtTarget",
         "UnitGetRoom",
-        "DrlgRoomIsRoomInTown",
-        "GetYPosFromDynamicPathUnit",
-        "GetXPosFromDynamicPathUnit",
+        "DungeonTestRoomTown",
+        "UnitGetGameY",
+        "UnitGetGameX",
         "CreateMissileAtTarget"
       ],
       "usedTypes": [
@@ -1268,8 +1268,8 @@
         "GetMercType",
         "D2ApplyPercent",
         "SetUnitStat",
-        "GetYPosFromDynamicPathUnit",
-        "GetXPosFromDynamicPathUnit",
+        "UnitGetGameY",
+        "UnitGetGameX",
         "GetDirectionToCoords",
         "GetGfxOffsetTable2",
         "SetOverlay",
@@ -1335,7 +1335,7 @@
         "UnitGetRoom",
         "GetTargetOrCursorPos",
         "DungeonFindRoomGame",
-        "DrlgRoomIsRoomInTown",
+        "DungeonTestRoomTown",
         "GetMercType",
         "GetOwnerUnit",
         "GetSkillRange",

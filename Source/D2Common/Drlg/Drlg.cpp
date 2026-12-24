@@ -575,7 +575,7 @@ void __stdcall InitLevel(DRLG_LEVEL * pLevel) {
     switch (drlgType) {
       case DRLG_TYPE_MAZE:
         {
-          Maze::GenerateLevel(pLevel);
+          Maze::MazeLevelGenerate(pLevel);
           break;
         }
       case DRLG_TYPE_PRESET:
@@ -846,7 +846,7 @@ eAct __stdcall LvlTypesGetActFromLvlTypeId(int32_t nLvlTypeId) {
 }
 
 // 1.14d mac: 0014cee7
-BOOL __fastcall CheckFlag0x1(DRLG * pDrlg) {
+BOOL __fastcall DrlgTestClient(DRLG * pDrlg) {
     if (!pDrlg) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x42e);
       exit(-1);

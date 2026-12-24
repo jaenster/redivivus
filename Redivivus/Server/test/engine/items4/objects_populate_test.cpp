@@ -15,8 +15,8 @@ namespace {
 namespace Objects = D2Game::Objects;
 
 bool Inside(UNIT * p, const D2DrlgRoomCoordsStrc & c) {
-    const int nX = D2Common::Units::GetXPosFromDynamicPathUnit(p);
-    const int nY = D2Common::Units::GetYPosFromDynamicPathUnit(p);
+    const int nX = D2Common::Units::UnitGetGameX(p);
+    const int nY = D2Common::Units::UnitGetGameY(p);
     return nX >= c.nBackCornerGameX && nX < c.nBackCornerGameX + c.nSizeGameX && nY >= c.nBackCornerGameY && nY < c.nBackCornerGameY + c.nSizeGameY;
 }
 
@@ -51,8 +51,8 @@ TEST_CASE("items4: the armor stand and weapon rack rows line one rack class alon
             }
             const int nClass = (int)aNew[0]->nClassId;
             CHECK((nClass == r.nClassA || nClass == r.nClassB));
-            const int nX0 = D2Common::Units::GetXPosFromDynamicPathUnit(aNew[0]);
-            const int nY0 = D2Common::Units::GetYPosFromDynamicPathUnit(aNew[0]);
+            const int nX0 = D2Common::Units::UnitGetGameX(aNew[0]);
+            const int nY0 = D2Common::Units::UnitGetGameY(aNew[0]);
             const bool bRow = nY0 == (int)tCoords.nBackCornerGameY + 1;
             const bool bColumn = nX0 == (int)tCoords.nBackCornerGameX + 1;
             CHECK((bRow || bColumn));
@@ -60,9 +60,9 @@ TEST_CASE("items4: the armor stand and weapon rack rows line one rack class alon
                 CHECK((int)p->nClassId == nClass);
                 CHECK(Inside(p, tCoords));
                 if (bRow) {
-                    CHECK(D2Common::Units::GetYPosFromDynamicPathUnit(p) == nY0);
+                    CHECK(D2Common::Units::UnitGetGameY(p) == nY0);
                 } else {
-                    CHECK(D2Common::Units::GetXPosFromDynamicPathUnit(p) == nX0);
+                    CHECK(D2Common::Units::UnitGetGameX(p) == nX0);
                 }
             }
         }

@@ -52,7 +52,7 @@ TEST_CASE("player3: a repair the gold cannot cover repairs as many points as the
     REQUIRE(tHero.pPlayer != nullptr);
     UNIT * pAxe = GiveItem(tHero.pPlayer, "gax", 0, 0, true);
     REQUIRE(pAxe != nullptr);
-    const int32_t nMax = D2Common::Stats::StatsEx::GetMaxDurabilityFromUnit(pAxe);
+    const int32_t nMax = D2Common::Stats::StatsEx::StatsGetCurrentMaxDurability(pAxe);
     REQUIRE(nMax > 4);
     SetStat(pAxe, STATS_DURABILITY, 1);
     Npc tNpc(kCharsi);
@@ -88,7 +88,7 @@ TEST_CASE("player3: a repair takes what the carried gold lacks from the stash") 
     REQUIRE(tHero.pPlayer != nullptr);
     UNIT * pAxe = GiveItem(tHero.pPlayer, "gax", 0, 0, true);
     REQUIRE(pAxe != nullptr);
-    const int32_t nMax = D2Common::Stats::StatsEx::GetMaxDurabilityFromUnit(pAxe);
+    const int32_t nMax = D2Common::Stats::StatsEx::StatsGetCurrentMaxDurability(pAxe);
     SetStat(pAxe, STATS_DURABILITY, 1);
     Npc tNpc(kCharsi);
     const int32_t nCost = RepairCost(tNpc, "gax", nMax, 1);
@@ -153,10 +153,10 @@ TEST_CASE("player3: a smith refills a throwing stack") {
     Prepare(tHero, 100000);
     UNIT * pKnives = GiveItem(tHero.pPlayer, "tkf", 0, 0, true);
     REQUIRE(pKnives != nullptr);
-    const int32_t nMaxStack = CItems::GetMaxStack(pKnives);
+    const int32_t nMaxStack = CItems::ITEMSGetMaxStack(pKnives);
     REQUIRE(nMaxStack > 2);
     SetStat(pKnives, STATS_QUANTITY, 2);
-    SetStat(pKnives, STATS_DURABILITY, D2Common::Stats::StatsEx::GetMaxDurabilityFromUnit(pKnives));
+    SetStat(pKnives, STATS_DURABILITY, D2Common::Stats::StatsEx::StatsGetCurrentMaxDurability(pKnives));
     Npc tNpc(kCharsi);
     tNpc.Talk(tHero.pPlayer);
     tNpc.Menu(tHero.pPlayer, 1);
@@ -180,7 +180,7 @@ TEST_CASE("player3: the unused pray service heals for level times the missing li
     UNIT * p = tHero.pPlayer;
     // A player made without a join has no life yet: give it 100 points (stored << 8).
     SetStat(p, STATS_MAXHP, 100 << 8);
-    const int32_t nMaxLife = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(p);
+    const int32_t nMaxLife = D2Common::Stats::StatsEx::StatsGetCurrentMaxHP(p);
     REQUIRE(nMaxLife == 100 << 8);
     SetStat(p, STATS_HITPOINTS, nMaxLife);
     SetStat(p, STATS_MANA, D2Common::Stats::StatsEx::GetMaxManaFromUnit(p));

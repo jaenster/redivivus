@@ -43,8 +43,8 @@ Volley MakeVolley() {
 
 UNIT * FireAt(Volley & t, int nMissile, int nSkillLevel) {
     World * pWorld = GetWorld();
-    const int nX = D2Common::Units::GetXPosFromDynamicPathUnit(t.pTarget);
-    const int nY = D2Common::Units::GetYPosFromDynamicPathUnit(t.pTarget);
+    const int nX = D2Common::Units::UnitGetGameX(t.pTarget);
+    const int nY = D2Common::Units::UnitGetGameY(t.pTarget);
     return D2Game::SKILLS::SkillsServer::CreateMissileFromUnit(pWorld->pGame, nMissile, t.pShooter, 0, nSkillLevel, 0, 0, nX, nY, 0);
 }
 

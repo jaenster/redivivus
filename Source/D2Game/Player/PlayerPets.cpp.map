@@ -1297,8 +1297,8 @@
         "memset",
         "GetFirstSkill",
         "GetNext",
-        "GetSkillId",
-        "GetSkillLevel",
+        "SkillsGetType",
+        "SkillsGetLevel",
         "D2GetSkillCalc",
         "PetsSetMaxAndTrimExcess",
         "GetPetTypeTxtById"
@@ -1605,7 +1605,7 @@
       "namespace": "D2Game::PLAYER::PlayerPets",
       "calledFunctions": [
         "GetCarry1FlagOfitem",
-        "GetItemQuality",
+        "ITEMSDataGetModType",
         "GetItemDataFileIndex",
         "InvGetUniqueItemsTxtLine"
       ],

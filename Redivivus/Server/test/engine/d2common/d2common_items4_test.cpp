@@ -43,7 +43,7 @@ void Stat(UNIT * pUnit, eD2UnitStat eStat, int32_t nValue, uint16_t nLayer = 0) 
 
 // A stat in the item's affix list (state none, flag 0x40), where the price and charge code look.
 void Mod(UNIT * pItem, eD2UnitStat eStat, int32_t nValue, uint16_t nLayer = 0) {
-    D2StatListExStrc * p = SE::GetStatListByStateOrFlagsIfNotExists(pItem, UNIT_STATE_NONE, 0x40);
+    D2StatListExStrc * p = SE::StatsGetListWithStateOrFlag(pItem, UNIT_STATE_NONE, 0x40);
     if (!p) {
         p = (D2StatListExStrc *)SE::AllocStatList(nullptr, 0x40, 0, UNIT_ITEM, 1);
         SE::AttachStatListToUnit(pItem, p, 1);
@@ -63,7 +63,7 @@ void Socket(UNIT * pItem, UNIT * pChild) {
     if (!pItem->pInventory) {
         REQUIRE(Inv::CreatePlayerInventory(nullptr, pItem) != nullptr);
     }
-    REQUIRE(Inv::PutItemInInventory(pItem->pInventory, pChild, 1) == 1);
+    REQUIRE(Inv::INVENTORYAddItem(pItem->pInventory, pChild, 1) == 1);
 }
 
 const D2SkillsTxt * SkillTxt(int nSkill) {
@@ -71,7 +71,7 @@ const D2SkillsTxt * SkillTxt(int nSkill) {
 }
 
 const D2ItemStatCostTxt * StatCost(eD2UnitStat eStat) {
-    const D2ItemStatCostTxt * p = D2Common::DATATBLS::ItemStats::ItemStatCostGetLine(eStat);
+    const D2ItemStatCostTxt * p = D2Common::DATATBLS::ItemStats::DataTablesGetStatsDesc(eStat);
     REQUIRE(p != nullptr);
     return p;
 }
@@ -629,7 +629,7 @@ TEST_CASE("d2common: a stack of throwing knives is repaired by the missing count
     UNIT * pKnives = D2cNewItemOfCode(szCode);
     D2cItemFlag(pKnives, ITEM_FLAG_IDENTIFIED);
     REQUIRE(CItems::CanBeRepaired(pKnives) == 1u);
-    const int nMax = CItems::GetMaxStack(pKnives);
+    const int nMax = CItems::ITEMSGetMaxStack(pKnives);
     REQUIRE(nMax > 4);
     const int nQty = nMax - 4;
     Stat(pKnives, STATS_QUANTITY, nQty);

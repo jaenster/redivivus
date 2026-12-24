@@ -337,8 +337,8 @@
         "exit",
         "ChangeAnimMode",
         "LoadUnitModeCof",
-        "GetYPosFromDynamicPathUnit",
-        "GetXPosFromDynamicPathUnit",
+        "UnitGetGameY",
+        "UnitGetGameX",
         "UnitGetRoom",
         "BlockCollisionPath",
         "RemoveCollisionVector"

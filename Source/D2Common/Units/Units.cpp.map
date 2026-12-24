@@ -30,7 +30,7 @@
       ]
     },
     {
-      "name": "CheckFlags",
+      "name": "UnitTestFlag",
       "address": "00451f30",
       "lines": [
         {
@@ -41,7 +41,7 @@
       "namespace": "D2Common::Units::Units",
       "definedIn": "D2Common/Units.inline.h",
       "calledFunctions": [
-        "CheckFlags"
+        "UnitTestFlag"
       ],
       "usedTypes": [
         "UNIT",
@@ -139,7 +139,7 @@
       ]
     },
     {
-      "name": "GetXPosFromDynamicPathUnit",
+      "name": "UnitGetGameX",
       "address": "0045adf0",
       "lines": [
         {
@@ -150,7 +150,7 @@
       "namespace": "D2Common::Units::Units",
       "definedIn": "D2Common/Units.inline.h",
       "calledFunctions": [
-        "GetXPosFromDynamicPathUnit",
+        "UnitGetGameX",
         "GetXPos"
       ],
       "usedTypes": [
@@ -167,7 +167,7 @@
       ]
     },
     {
-      "name": "GetYPosFromDynamicPathUnit",
+      "name": "UnitGetGameY",
       "address": "0045ae20",
       "lines": [
         {
@@ -178,7 +178,7 @@
       "namespace": "D2Common::Units::Units",
       "definedIn": "D2Common/Units.inline.h",
       "calledFunctions": [
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameY",
         "GetYPos"
       ],
       "usedTypes": [
@@ -687,7 +687,7 @@
       ]
     },
     {
-      "name": "GetUnitSizeX",
+      "name": "UnitCalculateSizeX",
       "address": "00620510",
       "lines": [
         {
@@ -697,7 +697,7 @@
       ],
       "namespace": "D2Common::Units::Units",
       "calledFunctions": [
-        "GetUnitSizeX",
+        "UnitCalculateSizeX",
         "MonStatsGetMonStats2",
         "GetMissleById"
       ],
@@ -716,7 +716,7 @@
       ]
     },
     {
-      "name": "GetUnitSizeY",
+      "name": "UnitCalculateSizeY",
       "address": "006205a0",
       "lines": [
         {
@@ -726,7 +726,7 @@
       ],
       "namespace": "D2Common::Units::Units",
       "calledFunctions": [
-        "GetUnitSizeY",
+        "UnitCalculateSizeY",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -1085,8 +1085,8 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "GetUnitSizeX",
-        "GetUnitSizeY",
+        "UnitCalculateSizeX",
+        "UnitCalculateSizeY",
         "GetCollisionType",
         "AddCollisionVector"
       ],
@@ -2015,7 +2015,7 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "GetCurrentSkill",
-        "GetSkillId",
+        "SkillsGetType",
         "GetLine"
       ],
       "usedTypes": [
@@ -2093,7 +2093,7 @@
       "calledFunctions": [
         "sIsAnimSpeedSetByCastRate",
         "GetCurrentSkill",
-        "GetSkillId",
+        "SkillsGetType",
         "GetLine"
       ],
       "usedTypes": [
@@ -2875,7 +2875,7 @@
       "calledFunctions": [
         "GetCurrentLifePercentage",
         "StatsGetCurrentStat",
-        "GetMaxLifeFromUnit"
+        "StatsGetCurrentMaxHP"
       ],
       "usedTypes": [
         "UNIT",
@@ -3359,7 +3359,7 @@
       ]
     },
     {
-      "name": "HasShield",
+      "name": "MonsterIsShieldEquipped",
       "address": "006225f0",
       "lines": [
         {
@@ -3369,9 +3369,9 @@
       ],
       "namespace": "D2Common::Units::Units",
       "calledFunctions": [
-        "HasShield",
+        "MonsterIsShieldEquipped",
         "MonsterGetComponentOverlay",
-        "ConvertItemCodeToClassIdAndGetItemsTxtLine"
+        "DataTablesGetItemStatsByCode"
       ],
       "usedTypes": [
         "D2ItemsTxt",
@@ -3402,7 +3402,7 @@
         "GetBlockRate",
         "GetEquippedShield",
         "StatsGetCurrentStat",
-        "HasShield"
+        "MonsterIsShieldEquipped"
       ],
       "usedTypes": [
         "D2CharStatsTxt",
@@ -3551,7 +3551,7 @@
         "UnitGetRoom",
         "GetXPos",
         "GetYPos",
-        "GetUnitSizeX",
+        "UnitCalculateSizeX",
         "TestCollision"
       ],
       "usedTypes": [
@@ -3593,9 +3593,9 @@
       "calledFunctions": [
         "TestCollisionWithUnit",
         "UnitGetRoom",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
-        "GetUnitSizeX",
+        "UnitGetGameX",
+        "UnitGetGameY",
+        "UnitCalculateSizeX",
         "TestCollision",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -3635,11 +3635,11 @@
       "calledFunctions": [
         "TestCollisionBetweenInteractingUnits",
         "UnitGetRoom",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "GetCollisionType",
         "RemoveUnitCollision",
-        "GetUnitSizeX",
+        "UnitCalculateSizeX",
         "TestCollision",
         "AddUnitCollision"
       ],
@@ -3677,7 +3677,7 @@
       "namespace": "D2Common::Units::Units",
       "calledFunctions": [
         "IsInMeleeRange",
-        "MonStatsGetBaseId",
+        "MonsterGetClassBase",
         "GetDistanceBetweenUnits",
         "GetMeleeRange",
         "TestCollisionWithUnit"
@@ -3715,7 +3715,7 @@
       "calledFunctions": [
         "IsInMovingMode",
         "GetAnimOrSeqMode",
-        "MonStatsGetBaseId",
+        "MonsterGetClassBase",
         "CheckClassId",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -3772,7 +3772,7 @@
       "namespace": "D2Common::Units::Units",
       "calledFunctions": [
         "GetHealingCost",
-        "GetMaxLifeFromUnit",
+        "StatsGetCurrentMaxHP",
         "GetMaxManaFromUnit",
         "StatsGetCurrentStat"
       ],
@@ -3860,8 +3860,8 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "GetRightSkill",
-        "GetSkillId",
-        "GetOwnerGUID"
+        "SkillsGetType",
+        "SkillsGetItemId"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -3894,8 +3894,8 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "GetLeftSkill",
-        "GetSkillId",
-        "GetOwnerGUID"
+        "SkillsGetType",
+        "SkillsGetItemId"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -3928,8 +3928,8 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "GetRightSkill",
-        "GetSkillId",
-        "GetOwnerGUID"
+        "SkillsGetType",
+        "SkillsGetItemId"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -3962,8 +3962,8 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "GetLeftSkill",
-        "GetSkillId",
-        "GetOwnerGUID"
+        "SkillsGetType",
+        "SkillsGetItemId"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -4511,7 +4511,7 @@
       ]
     },
     {
-      "name": "CanDualWield",
+      "name": "UnitCanCarryTwoWeapons",
       "address": "006235a0",
       "lines": [
         {
@@ -4521,7 +4521,7 @@
       ],
       "namespace": "D2Common::Units::Units",
       "calledFunctions": [
-        "CanDualWield"
+        "UnitCanCarryTwoWeapons"
       ],
       "usedTypes": [
         "UNIT",
@@ -4578,8 +4578,8 @@
         "GetDistanceBetweenUnits",
         "GetXPos",
         "GetYPos",
-        "GetUnitSizeX",
-        "GetUnitSizeY"
+        "UnitCalculateSizeX",
+        "UnitCalculateSizeY"
       ],
       "usedTypes": [
         "UNIT",
@@ -4614,8 +4614,8 @@
         "GetYPos",
         "GetXPos",
         "GetCollisionType",
-        "GetUnitSizeY",
-        "GetUnitSizeX",
+        "UnitCalculateSizeY",
+        "UnitCalculateSizeX",
         "UnitGetRoom"
       ],
       "usedTypes": [
@@ -4683,7 +4683,7 @@
       "calledFunctions": [
         "GetWeaponBySkill",
         "GetEquippedWeaponInfo",
-        "CanDualWield",
+        "UnitCanCarryTwoWeapons",
         "GetCurrentSkill",
         "GetSkillsTxt",
         "GetFlags",
@@ -4727,7 +4727,7 @@
         "GetFrameBonus",
         "GetWeaponBySkill",
         "GetWeaponAnimClass",
-        "CanDualWield"
+        "UnitCanCarryTwoWeapons"
       ],
       "usedTypes": [
         "UNIT",
@@ -4814,7 +4814,7 @@
       "namespace": "D2Common::Units::Units",
       "calledFunctions": [
         "UpdateDualWieldStats",
-        "CanDualWield",
+        "UnitCanCarryTwoWeapons",
         "GetWeaponBySkill",
         "GetEquipedWeapon",
         "SeverItemGetOwner",
@@ -4853,7 +4853,7 @@
         "GetItemByGridOffset",
         "CheckIfItemIsNotBrokenAndNotDisabled",
         "IsTwoHanded",
-        "CanDualWield",
+        "UnitCanCarryTwoWeapons",
         "GetEquipedWeapon",
         "GetItemsTxtComponent"
       ],
@@ -4927,7 +4927,7 @@
         "sGetBaseWalkVelocity",
         "CanAnimModeUseAttackRate",
         "UpdateDualWieldStats",
-        "CanDualWield",
+        "UnitCanCarryTwoWeapons",
         "GetItemByGridOffset",
         "CheckIfItemIsNotBrokenAndNotDisabled",
         "ITEMSIsA",
@@ -4976,7 +4976,7 @@
         "sAddRunVelocityBonus",
         "UpdateAnimSpeed",
         "InitSequence",
-        "UnitsIsShapeshifted",
+        "StatsUnitIsDisguised",
         "ObjectsGetLine",
         "RandomRandomNumberSelector",
         "GetMissleById",

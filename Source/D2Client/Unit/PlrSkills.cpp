@@ -64,7 +64,7 @@ void __fastcall CheckSkillWhipAndLeap(::UNIT * pUnit, uint32_t nGamma) {
       return;
     }
 
-    eD2Skills eSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\UNIT\\PlrSkills.cpp", 0x26);
+    eD2Skills eSkillId = D2Common::Skills::SkillsGetType(pSkill, ".\\UNIT\\PlrSkills.cpp", 0x26);
     D2SkillsTxt* pSkillsTxt = (int)eSkillId >= 0 && (int)eSkillId < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId : nullptr;
     if (!pSkillsTxt) {
       return;
@@ -106,7 +106,7 @@ void __fastcall DrawSkillTrailSecondary(::UNIT * pUnit, uint32_t nGamma) {
       return;
     }
 
-    eD2Skills eSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\UNIT\\PlrSkills.cpp", 0x4f);
+    eD2Skills eSkillId = D2Common::Skills::SkillsGetType(pSkill, ".\\UNIT\\PlrSkills.cpp", 0x4f);
     D2SkillsTxt* pSkillsTxt = (int)eSkillId >= 0 && (int)eSkillId < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId : nullptr;
     if (!pSkillsTxt) {
       return;
@@ -223,7 +223,7 @@ void __fastcall SetFuncBlaze(::UNIT * pUnit, eD2States eState) {
     int nSkillLevel = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, STATS_MODIFIERLIST_LEVEL, 0);
     D2SkillStrc* pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, eSkill, -1);
     if (pSkill) {
-      nCurSkillLvl = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1);
+      nCurSkillLvl = D2Common::Skills::SkillsGetLevel(pUnit, pSkill, 1);
     } else {
       nCurSkillLvl = 0;
     }
@@ -231,7 +231,7 @@ void __fastcall SetFuncBlaze(::UNIT * pUnit, eD2States eState) {
       return;
     }
 
-    int32_t nMaxLevel = D2Common::Skills::GetMaxLevelForSkill(eSkill);
+    int32_t nMaxLevel = D2Common::Skills::DataTablesGetSkillMax(eSkill);
     if (nSkillLevel > nMaxLevel) {
       D2Common::Skills::AddSkill(pUnit, eSkill, nMaxLevel, 0, ".\\UNIT\\PlrSkills.cpp", 0x11b);
       D2Common::Skills::SetSkillLevelBonus(pUnit, eSkill, nSkillLevel - nMaxLevel);
@@ -283,7 +283,7 @@ void __fastcall SetFuncChangeClass(::UNIT * pUnit, eD2States eState) {
     }
     if (nMonClassId == 0x21f) {
       D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
-      D2Common::PATH::DynamicPath::SetDirectionToTarget(pDynamicPath, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit) + 10, 1);
+      D2Common::PATH::DynamicPath::SetDirectionToTarget(pDynamicPath, D2Common::Units::UnitGetGameX(pUnit), D2Common::Units::UnitGetGameY(pUnit) + 10, 1);
     }
 }
 
@@ -629,7 +629,7 @@ void __fastcall RemFuncUninterruptable(::UNIT * pUnit, eD2States eState) {
       return;
     }
 
-    eD2Skills eSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\UNIT\\PlrSkills.cpp", 0x2f7);
+    eD2Skills eSkillId = D2Common::Skills::SkillsGetType(pSkill, ".\\UNIT\\PlrSkills.cpp", 0x2f7);
     if (eSkillId != SKILL_NEST) {
       return;
     }
@@ -1249,7 +1249,7 @@ int32_t __fastcall CanUseSkillCheck(::UNIT * pUnit, D2SkillStrc * pSkill) {
     ::UNIT* pPlayerUnit_lcl = Player::UnitGetControlUnit();
     if (pUnit == pPlayerUnit_lcl) {
       uint32_t nEntryIdx;
-      nEntryIdx = GAME::Game::GetEntryIndex();
+      nEntryIdx = GAME::Game::GameGetFrame();
       nMaxEntries = GAME::Game::GetSkillDelayEndFrame();
       if (nEntryIdx < nMaxEntries) {
         return 8;

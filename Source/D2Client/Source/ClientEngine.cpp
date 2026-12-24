@@ -217,8 +217,8 @@ void __stdcall QuestEventCairnStonesPortal() {
       return;
     }
 
-    int32_t nX = D2Common::Units::GetXPosFromDynamicPathUnit(pCairnStone);
-    int32_t nY = D2Common::Units::GetYPosFromDynamicPathUnit(pCairnStone);
+    int32_t nX = D2Common::Units::UnitGetGameX(pCairnStone);
+    int32_t nY = D2Common::Units::UnitGetGameY(pCairnStone);
     UNIT::Missile::CastAttack(pUnit, MISSILE_CAIRNSTONES, nX, nY, SKILL_ATTACK, 1);
     if (D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize <= 0x120) {
       pMissilesTxt = 0;
@@ -307,8 +307,8 @@ void __stdcall QuestEventPlaceHoradricStaff() {
     }
 
     GAME::Wall2::ScheduleSoundSequence(0x1252, 0, 0x2d5, 1, 0, 0, 0);
-    int32_t nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-    int32_t nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+    int32_t nX = D2Common::Units::UnitGetGameX(pUnit);
+    int32_t nY = D2Common::Units::UnitGetGameY(pUnit);
     pPlayer = UNIT::Missile::CastAttack(pPlayer, MISSILE_HORADRICSTAFF, nX, nY, SKILL_ATTACK, 1);
     if (pPlayer) {
       Engine::Particle::SetPosVectorShifted(pPlayer, 0, 0, 0x28);
@@ -382,8 +382,8 @@ void __stdcall QuestEventDiabloSpawnInChaosSanctuary() {
       return;
     }
 
-    int32_t nX = D2Common::Units::GetXPosFromDynamicPathUnit(pPlayer);
-    int32_t nY = D2Common::Units::GetYPosFromDynamicPathUnit(pPlayer);
+    int32_t nX = D2Common::Units::UnitGetGameX(pPlayer);
+    int32_t nY = D2Common::Units::UnitGetGameY(pPlayer);
     UNIT::Missile::CastAttack(pPlayer, MISSILE_DIABLOAPPEARS, nX, nY, SKILL_ATTACK, 1);
     Engine::Gfx::PrecacheMonsterAllModes(0xf3, 1);
 }
@@ -407,8 +407,8 @@ void __stdcall QuestEventHoradricForge() {
 
     GAME::Wall2::ScheduleSoundSequence(0x1251, 0, 0x15e, 0, 0, 0, 0);
     Sound::SoundPlaySound(ESOUND_QUEST_RADAMENT_HOLYBOLT_1, pUnit, 0, 0, 0);
-    int32_t nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-    int32_t nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+    int32_t nX = D2Common::Units::UnitGetGameX(pUnit);
+    int32_t nY = D2Common::Units::UnitGetGameY(pUnit);
     pPlayer = UNIT::Missile::CastAttack(pPlayer, MISSILE_HFCONTROL, nX, nY, SKILL_ATTACK, 1);
     if (!pPlayer) {
       return;
@@ -478,7 +478,7 @@ void __stdcall QuestEventFreeAnyaFromIce() {
 
     int32_t nSkillLevel = 1;
     eD2Skills eSkill = SKILL_ATTACK;
-    pPlayer = UNIT::Missile::CastAttack(pPlayer, MISSILE_ANYACENTER, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), eSkill, nSkillLevel);
+    pPlayer = UNIT::Missile::CastAttack(pPlayer, MISSILE_ANYACENTER, D2Common::Units::UnitGetGameX(pUnit), D2Common::Units::UnitGetGameY(pUnit), eSkill, nSkillLevel);
     if (!pPlayer) {
       return;
     }
@@ -503,8 +503,8 @@ void __stdcall QuestEventNihlathakTransformation() {
       return;
     }
 
-    int32_t nX = D2Common::Units::GetXPosFromDynamicPathUnit(pNihlathak);
-    int32_t nY = D2Common::Units::GetYPosFromDynamicPathUnit(pNihlathak);
+    int32_t nX = D2Common::Units::UnitGetGameX(pNihlathak);
+    int32_t nY = D2Common::Units::UnitGetGameY(pNihlathak);
     UNIT::Missile::CastAttack(pPlayer, MISSILE_NEHLITHAKCONTROL, nX, nY, SKILL_ATTACK, 1);
     UNIT::Missile::CastAttack(pPlayer, MISSILE_NIHLITHAK1, nX, nY, SKILL_ATTACK, 1);
     pNihlathak->eUnitFlagsEx |= UNITFLAGEX_NODRAW;
@@ -2115,7 +2115,7 @@ void __fastcall DispatchMonsterAiBehavior(::UNIT * pUnit) {
       return;
     }
 
-    if (D2Common::DATATBLS::MonsterTbls::MonStatsGetFlagsByBitOffset(UnitGetClass(pUnit), zoo)) {
+    if (D2Common::DATATBLS::MonsterTbls::MonsterClassTestFlag(UnitGetClass(pUnit), zoo)) {
       sMonsterProcessPathCallback(pUnit, pTarget);
       return;
     }

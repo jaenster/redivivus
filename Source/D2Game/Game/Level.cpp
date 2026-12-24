@@ -434,7 +434,7 @@ void __fastcall WarpToAct(::SGAMEDATA * pGame, SCLIENT * pClient, eD2LevelId eLe
       }
 
       D2Common::Skills::StatesRemoveDisguiseStates(pUnit);
-      bIsArena = D2Common::Units::GetUnitSizeX(pUnit);
+      bIsArena = D2Common::Units::UnitCalculateSizeX(pUnit);
       pSpawnRoom = D2Common::DUNGEON::Dungeon::SpawnUnit(*ppSpawnActOut, eLevel, nSpawnTypeOrMode, &nSpawnX, &nSpawnY, bIsArena);
       if (!pSpawnRoom) {
         return;
@@ -444,7 +444,7 @@ void __fastcall WarpToAct(::SGAMEDATA * pGame, SCLIENT * pClient, eD2LevelId eLe
       eCollisionFlag = 0x1c89;
       ptSpawnPos.x = nSpawnX;
       ptSpawnPos.y = nSpawnY;
-      pSpawnRoom = D2Common::Collision::GetFreeCoordinatesWithIncrementValue(pSpawnRoom, &ptSpawnPos, D2Common::Units::GetUnitSizeX(pUnit), eCollisionFlag, nSearchRadius);
+      pSpawnRoom = D2Common::Collision::GetFreeCoordinatesWithIncrementValue(pSpawnRoom, &ptSpawnPos, D2Common::Units::UnitCalculateSizeX(pUnit), eCollisionFlag, nSearchRadius);
       if (!pSpawnRoom) {
         return;
       }
@@ -481,7 +481,7 @@ void __fastcall WarpToAct(::SGAMEDATA * pGame, SCLIENT * pClient, eD2LevelId eLe
         return;
       }
 
-      PLAYER::PlayerPets::PetsManagePetsByType(pGameSave, pUnit, (uint16_t)D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), (uint16_t)D2Common::Units::GetYPosFromDynamicPathUnit(pUnit));
+      PLAYER::PlayerPets::PetsManagePetsByType(pGameSave, pUnit, (uint16_t)D2Common::Units::UnitGetGameX(pUnit), (uint16_t)D2Common::Units::UnitGetGameY(pUnit));
       return;
     }
 }
@@ -511,7 +511,7 @@ void __fastcall InitLevel(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2LevelId eLevel
       return;
     }
 
-    uint32_t uUnitSizeX = D2Common::Units::GetUnitSizeX(pUnit);
+    uint32_t uUnitSizeX = D2Common::Units::UnitCalculateSizeX(pUnit);
     ROOM* pSpawnRoom = D2Common::DUNGEON::Dungeon::SpawnUnit(pGame->pAct[eDestAct], eLevel, nMasks, (int*)&nSpawnX, (int*)&nSpawnY, uUnitSizeX);
     if (!pSpawnRoom) {
       return;

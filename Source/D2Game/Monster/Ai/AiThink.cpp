@@ -284,8 +284,8 @@ void __fastcall ThinkIdle(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc * p
     uint32_t pDistSqAsPtr;
     if (pCandidate && UnitGetType(pCandidate) == UNIT_MONSTER && pUnit != pCandidate) {
       int32_t nBaseIdUnit;
-      nBaseIdUnit = D2Common::DATATBLS::MonsterTbls::MonStatsGetBaseId(pUnit);
-      nBaseIdCandidate = D2Common::DATATBLS::MonsterTbls::MonStatsGetBaseId(pCandidate);
+      nBaseIdUnit = D2Common::DATATBLS::MonsterTbls::MonsterGetClassBase(pUnit);
+      nBaseIdCandidate = D2Common::DATATBLS::MonsterTbls::MonsterGetClassBase(pCandidate);
       if (nBaseIdUnit == nBaseIdCandidate) {
         bIsDead = D2Common::Monsters::MONSTERS::CheckIfMonsterIsDead(pCandidate);
         if (!bIsDead) {
@@ -540,9 +540,9 @@ BOOL __fastcall CheckIfBossNeedsToTeleport(::SGAMEDATA * pGame, ::UNIT * pUnit, 
       return 0;
     }
 
-    const int nId = D2Common::DATATBLS::MonsterTbls::MonStatsGetBaseId(pUnit);
+    const int nId = D2Common::DATATBLS::MonsterTbls::MonsterGetClassBase(pUnit);
     const int nBaseMonId = nId >= 0 && nId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? nId : -1;
-    BOOL bNoHeal = D2Common::DATATBLS::MonsterTbls::MonStatsGetFlagsByBitOffset(!pUnit ? -1 : UnitGetClass(pUnit), isMelee);
+    BOOL bNoHeal = D2Common::DATATBLS::MonsterTbls::MonsterClassTestFlag(!pUnit ? -1 : UnitGetClass(pUnit), isMelee);
     if (nBaseMonId == 10 || nBaseMonId == 0x159 || nBaseMonId == 0x22d) {
       bNoHeal = 1;
     }
@@ -560,16 +560,16 @@ BOOL __fastcall CheckIfBossNeedsToTeleport(::SGAMEDATA * pGame, ::UNIT * pUnit, 
 
     if ((int)D2Common::Seed::UnitGetModuloFromSeed(&pUnit->sSeed, 100) < 0xf) {
       ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
-      D2RoomCoordListStrc* pRoomCoordList = D2Common::DUNGEON::Dungeon::DrlgRoomGetCoordListFromSubtilePos(pRoom, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit));
+      D2RoomCoordListStrc* pRoomCoordList = D2Common::DUNGEON::Dungeon::DrlgRoomGetCoordListFromSubtilePos(pRoom, D2Common::Units::UnitGetGameX(pUnit), D2Common::Units::UnitGetGameY(pUnit));
       int32_t nSpawnX;
       int32_t nSpawnY;
       if (Monsters::Spawn::FindRandomPositionForMonster(pGame, pRoom, pRoomCoordList, nBaseMonId, &nSpawnX, &nSpawnY, 0)) {
         ROOM* pTargetRoom = D2Common::Collision::DungeonFindRoomGame(pRoom, nSpawnX, nSpawnY);
-        if (pTargetRoom && !D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pTargetRoom)) {
+        if (pTargetRoom && !D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(pTargetRoom)) {
           if (nLifePct < 0x1e && (int)D2Common::Seed::UnitGetModuloFromSeed(&pUnit->sSeed, 100) < 0x19 && !D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_PREVENTHEAL)) {
             int nHeal = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_LEVEL, 0) << 8;
             const int nCurrentHp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_HITPOINTS, 0);
-            const int32_t nMaxHp = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pUnit);
+            const int32_t nMaxHp = D2Common::Stats::StatsEx::StatsGetCurrentMaxHP(pUnit);
             if (nCurrentHp + nHeal > nMaxHp) {
               nHeal = nMaxHp - nCurrentHp;
             }
@@ -619,7 +619,7 @@ BOOL __fastcall DistanceAndCollisionChecks(::SGAMEDATA * pGame, ::UNIT * pUnit, 
       nClassId = UnitGetClass(pUnit);
     }
 
-    bBossTeleported = D2Common::DATATBLS::MonsterTbls::MonStatsGetFlagsByBitOffset(nClassId, isMelee);
+    bBossTeleported = D2Common::DATATBLS::MonsterTbls::MonsterClassTestFlag(nClassId, isMelee);
     if (!bBossTeleported) {
       return 0;
     }

@@ -170,7 +170,7 @@
       "namespace": "D2Client::UI::Dialog",
       "calledFunctions": [
         "InputDialogMouseUp",
-        "GetUIFlag",
+        "UIVisible",
         "IsMouseInArea",
         "SMsgBreakHandlerChain",
         "GetInstructionPointer",
@@ -213,7 +213,7 @@
         "GetTickCount",
         "SMsgBreakHandlerChain",
         "sHandleMouseDownEvent",
-        "GetUIFlag",
+        "UIVisible",
         "IsMouseInArea",
         "DrawGetTypeOfBorder",
         "IsMouseOnStatButton",
@@ -278,7 +278,7 @@
       "namespace": "D2Client::UI::Dialog",
       "calledFunctions": [
         "InputDialogEscapeKey",
-        "GetUIFlag",
+        "UIVisible",
         "sHandleEscapeKeyEvent"
       ],
       "usedTypes": [
@@ -498,7 +498,7 @@
       "calledFunctions": [
         "sHandleEnterKeyEvent",
         "IsCommandBound",
-        "GetKeyForCommand"
+        "CmdTblGetCmd"
       ],
       "usedTypes": [
         "uint16_t",
@@ -699,7 +699,7 @@
       "calledFunctions": [
         "RegisterHandler",
         "IsCommandBound",
-        "GetKeyForCommand"
+        "CmdTblGetCmd"
       ],
       "usedTypes": [
         "uint32_t"

@@ -981,8 +981,8 @@ void __fastcall CreateTownPortalFromScroolTree(::SGAMEDATA * pGame, ::UNIT * pUn
 
       pQuestSpecificData->sSub.nCairnAnimState = 3;
       D2Common::Units::ChangeAnimMode(pUnit, OBJECT_MODE_SPECIAL0);
-      int32_t nSpawnX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit) + 3;
-      int32_t nSpawnY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit) + 3;
+      int32_t nSpawnX = D2Common::Units::UnitGetGameX(pUnit) + 3;
+      int32_t nSpawnY = D2Common::Units::UnitGetGameY(pUnit) + 3;
       ROOM* pUnitRoom = D2Common::Units::UnitGetRoom(pUnit);
       /* DeckardCain */ ::UNIT* pCainUnit = Monster::Create::SpawnMonsterAtRoomPos(pGame, pUnitRoom, nSpawnX, nSpawnY, 0x92, MMODE_NEUTRAL, -1, 0);
       if (!pCainUnit) {
@@ -1887,8 +1887,8 @@ void __fastcall InitTristramObjects(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     sInitArgGame.pObject = pFoundUnit;
     sInitArgGame.pGame = pGame;
     sInitArgGame.pRoom = D2Common::Units::UnitGetRoom(pFoundUnit);
-    sInitArgGame.nX = D2Common::Units::GetXPosFromDynamicPathUnit(pFoundUnit);
-    sInitArgGame.nY = D2Common::Units::GetYPosFromDynamicPathUnit(pFoundUnit);
+    sInitArgGame.nX = D2Common::Units::UnitGetGameX(pFoundUnit);
+    sInitArgGame.nY = D2Common::Units::UnitGetGameY(pFoundUnit);
     InitFuncCainStartPosition(&sInitArgGame);
     if (pA1Q4Data->sSub.bCairnMonsterSaved != '\x01') {
       return;
@@ -2117,8 +2117,8 @@ void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
       if (pA1Q4SubCast->sSub.bCairnObjectSaved) {
         pUnit = UNIT::SUnit::FindUnitFromTable(pQuestArgs->pGame, UNIT_OBJECT, pA1Q4SubCast->sSub.nCainSpawnObjectGUID);
         if (pUnit && pA1Q4SubCast->sSub.bPendingCairnActivation == '\x01' && pA1Q4SubCast->sSub.bCairnMonsterSaved == '\0') {
-          nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-          SpawnDeckardCainNpc(pQuestArgs->pGame, D2Common::Units::UnitGetRoom(pUnit), D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), nY);
+          nY = D2Common::Units::UnitGetGameY(pUnit);
+          SpawnDeckardCainNpc(pQuestArgs->pGame, D2Common::Units::UnitGetRoom(pUnit), D2Common::Units::UnitGetGameX(pUnit), nY);
           return;
         }
       }

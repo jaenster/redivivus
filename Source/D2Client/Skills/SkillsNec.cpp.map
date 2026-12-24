@@ -185,11 +185,11 @@
       "calledFunctions": [
         "CltStFuncCheckCorpseSetPositionParams",
         "GetCurrentSkill",
-        "GetConfirmedTargetUnit",
+        "UnitGetEnemy",
         "D2CheckIfCorpseIsConsumable",
-        "GetXPosFromDynamicPathUnit",
+        "UnitGetGameX",
         "SetParam1",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameY",
         "SetParam2"
       ],
       "usedTypes": [
@@ -273,7 +273,7 @@
       "calledFunctions": [
         "CltStFuncCheckSelectableCorpseSetParams",
         "GetCurrentSkill",
-        "GetConfirmedTargetUnit",
+        "UnitGetEnemy",
         "GetPlayerUnitUI",
         "IsSelectableCorpse2",
         "GetXPos",
@@ -323,7 +323,7 @@
         "CreateMissileScatter",
         "GetMissleById",
         "CreateMissile",
-        "GetConfirmedTargetUnit",
+        "UnitGetEnemy",
         "SoundPlaySound"
       ],
       "usedTypes": [
@@ -420,7 +420,7 @@
         "memset",
         "CreateMissile",
         "CreateRadialBurst",
-        "GetConfirmedTargetUnit",
+        "UnitGetEnemy",
         "SoundPlaySound"
       ],
       "usedTypes": [
@@ -514,7 +514,7 @@
         "UnitGetRoom",
         "GetCooordinates",
         "DungeonFindRoomGame",
-        "DrlgRoomIsRoomInTown"
+        "DungeonTestRoomTown"
       ],
       "usedTypes": [
         "ROOM",
@@ -551,9 +551,9 @@
       "namespace": "D2Client::SKILLS::SkillsNec",
       "calledFunctions": [
         "CltStFuncCheckTargetIsUnclaimedGroundItem",
-        "GetConfirmedTargetUnit",
+        "UnitGetEnemy",
         "GetBitFieldAnd0x02",
-        "CheckItemFlag",
+        "ITEMSDataTestFlagsDebug",
         "UnitGetRoom",
         "SeverItemGetOwner"
       ],
@@ -592,7 +592,7 @@
       "namespace": "D2Client::SKILLS::SkillsNec",
       "calledFunctions": [
         "GetRevivableTarget",
-        "GetConfirmedTargetUnit",
+        "UnitGetEnemy",
         "MonStatsMonStats2GetFlagsByBitOffset",
         "D2CheckIfCorpseIsConsumable",
         "CanBeConverted"
@@ -620,7 +620,7 @@
       "namespace": "D2Client::SKILLS::SkillsNec",
       "calledFunctions": [
         "CltStFuncSelectReviveMissileByMonsterSize",
-        "GetConfirmedTargetUnit",
+        "UnitGetEnemy",
         "MonStatsMonStats2GetFlagsByBitOffset",
         "D2CheckIfCorpseIsConsumable",
         "CanBeConverted",

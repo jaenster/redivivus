@@ -79,7 +79,7 @@ TEST_CASE("skills3: SpawnWeaponForHand fills an empty hand and leaves a weapon h
     UNIT * pLeft = Hand(pUnit, INVBODYLOC_LARM);
     REQUIRE(pLeft != nullptr);
     CHECK((int)pLeft->nClassId == d2game_items::ClassIdOf("ssd"));
-    CHECK(D2Common::ITEMS::Items::GetItemQuality(pLeft) == QUALITY_NORMAL);
+    CHECK(D2Common::ITEMS::Items::ITEMSDataGetModType(pLeft) == QUALITY_NORMAL);
     // Both hands full now: nothing more.
     CHECK(SkSrv::SpawnWeaponForHand(Game(), pUnit, Code("ssd")) == 0);
 
@@ -134,7 +134,7 @@ TEST_CASE("skills3: AllocSkillAndUpdatePassives adds a skill and FreeSkillAndUpd
     D2SkillStrc * pSkill = SkSrv::AllocSkillAndUpdatePassives(pUnit, (eD2Skills)kTeeth);
     REQUIRE(pSkill != nullptr);
     CHECK(D2Common::Skills::GetSkillByEnum(pUnit, (eD2Skills)kTeeth) == pSkill);
-    CHECK(D2Common::Skills::GetSkillId(pSkill, __FILE__, __LINE__) == kTeeth);
+    CHECK(D2Common::Skills::SkillsGetType(pSkill, __FILE__, __LINE__) == kTeeth);
     SkSrv::FreeSkillAndUpdatePassives(pUnit, (eD2Skills)kTeeth);
     CHECK(D2Common::Skills::GetSkillByEnum(pUnit, (eD2Skills)kTeeth) == nullptr);
 }

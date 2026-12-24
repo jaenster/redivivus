@@ -22,11 +22,11 @@ constexpr int kSkeleton = 0;
 constexpr int kCasket = 1;
 
 int X(UNIT * p) {
-    return D2Common::Units::GetXPosFromDynamicPathUnit(p);
+    return D2Common::Units::UnitGetGameX(p);
 }
 
 int Y(UNIT * p) {
-    return D2Common::Units::GetYPosFromDynamicPathUnit(p);
+    return D2Common::Units::UnitGetGameY(p);
 }
 
 // The anim-event loop of InitAnimTimerEvents* (SUnit.cpp, 0027a4a4 and siblings): from a start

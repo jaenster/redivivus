@@ -15,7 +15,7 @@
       "namespace": "D2Client::SKILLS::SkillsBar",
       "calledFunctions": [
         "CltStFuncCheckTargetCorpseForRevive",
-        "GetConfirmedTargetUnit",
+        "UnitGetEnemy",
         "IsCorpseValidForRevive"
       ],
       "usedTypes": [
@@ -52,7 +52,7 @@
       "namespace": "D2Client::SKILLS::SkillsBar",
       "calledFunctions": [
         "CltDoFuncBarBloodParticlesOnTarget",
-        "GetConfirmedTargetUnit",
+        "UnitGetEnemy",
         "SpawnBloodParticles"
       ],
       "usedTypes": [
@@ -128,9 +128,9 @@
         "GetHitClassForPlayerOrMonster",
         "GetSkillCastSound",
         "SoundPlaySound",
-        "GetConfirmedTargetUnit",
-        "GetYPosFromDynamicPathUnit",
-        "GetXPosFromDynamicPathUnit",
+        "UnitGetEnemy",
+        "UnitGetGameY",
+        "UnitGetGameX",
         "SetDirectionToTarget"
       ],
       "usedTypes": [
@@ -212,7 +212,7 @@
       "namespace": "D2Client::SKILLS::SkillsBar",
       "calledFunctions": [
         "CltStFuncCheckTargetIsSelectableCorpse",
-        "GetConfirmedTargetUnit",
+        "UnitGetEnemy",
         "IsSelectableCorpse"
       ],
       "usedTypes": [
@@ -248,7 +248,7 @@
       "namespace": "D2Client::SKILLS::SkillsBar",
       "calledFunctions": [
         "CltDoFuncBarSoftMonsterBloodParticles",
-        "GetConfirmedTargetUnit",
+        "UnitGetEnemy",
         "IsSoftMonster",
         "SpawnBloodParticles"
       ],
@@ -285,10 +285,10 @@
       "namespace": "D2Client::SKILLS::SkillsBar",
       "calledFunctions": [
         "CltDoFuncBarGrimWard",
-        "GetConfirmedTargetUnit",
+        "UnitGetEnemy",
         "IsSoftMonster",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "UnitGetRoom",
         "DungeonFindRoomGame",
         "GetFreeCoordinatesWithNeighboorRooms",
@@ -341,7 +341,7 @@
         "GetDistanceToXY",
         "UnitGetRoom",
         "DungeonFindRoomGame",
-        "GetUnitSizeX",
+        "UnitCalculateSizeX",
         "GetFreeCoordinatesWithNeighboorRooms",
         "GetUnitCollisionPattern",
         "CheckCollisionBlockPlayerType",
@@ -398,7 +398,7 @@
         "sCanUseAtLocation",
         "UnitGetRoom",
         "DungeonFindRoomGame",
-        "DrlgRoomIsRoomInTown"
+        "DungeonTestRoomTown"
       ],
       "usedTypes": [
         "ROOM",
@@ -442,16 +442,16 @@
         "GetCurrentSkill",
         "GetPlayerUnitUI",
         "StatsGetState",
-        "GetSkillId",
+        "SkillsGetType",
         "GetFlags",
         "GetCooordinates",
         "sCanUseAtLocation",
         "sCheckTeleportDestination",
-        "GetConfirmedTargetUnit",
+        "UnitGetEnemy",
         "SetParam4",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
-        "GetUnitSizeX",
+        "UnitGetGameX",
+        "UnitGetGameY",
+        "UnitCalculateSizeX",
         "UnitGetRoom",
         "GetFreeCoordinatesWithNeighboorRooms",
         "DungeonFindRoomGame",
@@ -599,7 +599,7 @@
         "GetYPos",
         "UnitGetRoom",
         "DungeonFindRoomGame",
-        "DrlgRoomIsRoomInTown",
+        "DungeonTestRoomTown",
         "SetSP1",
         "SetPathType",
         "SetDistance",
@@ -829,9 +829,9 @@
         "GetSkillByEnum",
         "GetPlayerUnitUI",
         "StatsGetState",
-        "GetSkillId",
+        "SkillsGetType",
         "GetFlags",
-        "GetConfirmedTargetUnit",
+        "UnitGetEnemy",
         "FindTeleportPosition",
         "IsInMeleeRange",
         "StartNormalAttackOnTarget",
@@ -989,11 +989,11 @@
         "CltStFuncCalcWhirlwindDestViaPathfind",
         "GetSkillByEnum",
         "GetPlayerUnitUI",
-        "GetSkillId",
+        "SkillsGetType",
         "GetFlags",
         "StatsGetState",
         "GetCooordinates",
-        "GetConfirmedTargetUnit",
+        "UnitGetEnemy",
         "IsInMeleeRange",
         "StartNormalAttackOnTarget",
         "SetMoveTestCollisionMask",

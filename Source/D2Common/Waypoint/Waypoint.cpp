@@ -172,7 +172,7 @@ BOOL __stdcall FindLevelIdByWaypointId(uint16_t nWaypointId, eD2LevelId * pLevel
 }
 
 // 1.14d mac: 00193b52
-BOOL __stdcall FindWaypointIdByLevelId(eD2LevelId eLevel, int16_t * pWaypointId) {
+BOOL __stdcall WaypointRecordConvertLevelId(eD2LevelId eLevel, int16_t * pWaypointId) {
     *pWaypointId = 0xff;
     if ((int)eLevel < ITEMS::Items::sgptDataTable->nTxtLevelsSize) {
       D2LevelsTxt* pLevelsTxt;
@@ -189,7 +189,7 @@ BOOL __stdcall FindWaypointIdByLevelId(eD2LevelId eLevel, int16_t * pWaypointId)
 }
 
 // 1.14d mac: 00193ba4
-uint32_t __stdcall CheckWaypoint(D2WaypointStrc * pHistory, uint16_t wField) {
+uint32_t __stdcall WaypointRecordTestFlag(D2WaypointStrc * pHistory, uint16_t wField) {
     if (!pHistory) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdd);
       exit(-1);

@@ -33,12 +33,12 @@ namespace D2Common::Units {
 
 // Function declarations
 inline UNIT_TYPE __fastcall GetType(struct UNIT * pUnit);
-__attribute__((noinline)) inline uint32_t __fastcall CheckFlags(struct UNIT * pUnit, eD2UnitFlags nFlagsC4);
+__attribute__((noinline)) inline uint32_t __fastcall UnitTestFlag(struct UNIT * pUnit, eD2UnitFlags nFlagsC4);
 __attribute__((noinline)) inline int32_t __fastcall GetGUID(struct UNIT * pUnit);
 __attribute__((noinline)) inline int32_t __fastcall GetClassId(struct UNIT * pUnit);
 inline eD2PlayerAnimMode __fastcall GetAnimMode(struct UNIT * pUnit);
-__attribute__((noinline)) inline int32_t __fastcall GetXPosFromDynamicPathUnit(struct UNIT * pUnit);
-__attribute__((noinline)) inline int32_t __fastcall GetYPosFromDynamicPathUnit(struct UNIT * pUnit);
+__attribute__((noinline)) inline int32_t __fastcall UnitGetGameX(struct UNIT * pUnit);
+__attribute__((noinline)) inline int32_t __fastcall UnitGetGameY(struct UNIT * pUnit);
 __attribute__((noinline)) inline uint32_t __fastcall CheckFlagWithMask(struct UNIT * pUnit, uint32_t dwMask);
 inline struct D2PoolManagerStrc * __fastcall GetMemPool(struct UNIT * pUnit);
 uint8_t __stdcall GetDirection(struct UNIT * pUnit);
@@ -55,14 +55,14 @@ int32_t __stdcall GetPrecisionX(struct UNIT * pUnit);
 int32_t __stdcall GetPrecisionY(struct UNIT * pUnit);
 void __stdcall SetXForStaticUnit(struct UNIT * pUnit, int32_t nX);
 void __stdcall SetYForStaticUnit(struct UNIT * pUnit, int32_t nY);
-int32_t __stdcall GetUnitSizeX(struct UNIT * pUnit);
-int32_t __stdcall GetUnitSizeY(struct UNIT * pUnit);
+int32_t __stdcall UnitCalculateSizeX(struct UNIT * pUnit);
+int32_t __stdcall UnitCalculateSizeY(struct UNIT * pUnit);
 int32_t __stdcall GetScreenX(struct UNIT * pUnit);
 int32_t __stdcall GetScreenY(struct UNIT * pUnit);
 // NOTE: Return type changed void→short int (1 callers, MEDIUM confidence)
 void __stdcall GetCoords(struct UNIT * pUnit, POINT * pPoint);
 void __stdcall GetScreenCoords(struct UNIT * pUnit, POINT * pPoint);
-// Returns nothing: every exit leaves AddCollisionVector's or GetUnitSizeY's EAX, and none of the 17 call sites reads it.
+// Returns nothing: every exit leaves AddCollisionVector's or UnitCalculateSizeY's EAX, and none of the 17 call sites reads it.
 void __stdcall BlockCollisionPath(struct UNIT * pUnit, struct ROOM * pRoom, int32_t nX, int32_t nY);
 void __stdcall InitStaticPath(struct UNIT * pUnit, struct ROOM * pRoom, int32_t nX, int32_t nY);
 // @blizzard UnitGetRoom
@@ -117,7 +117,7 @@ int32_t __stdcall GetOverlayHeight(struct UNIT * pUnit);
 // Computes the effective defense rating for a unit. Starts from STATS_ARMORCLASS, adds dex/4, then applies skill_armor_percent and item_armor_percent bonuses. If the unit has the Holy Shield state active and a shield equipped, adds the Holy Shield calc[0] bonus. Applies armor_override_percent on top. Returns total defense; returns at least 0 (negative base is divided, not floored).
 int32_t __stdcall GetDefense(struct UNIT * pUnit);
 int32_t __stdcall GetAttackRate(struct UNIT * pUnit);
-// Returns the effective block chance (0–75, capped at 0x4B) for a unit. For players: requires a shield equipped; sums STATS_TOBLOCK with the class BlockFactor from CharStats.txt; in Expansion mode applies the dex/level scaling formula ((dex-15)*toblock)/(level*2). For monsters: uses STATS_TOBLOCK if the monster has NoShldBlock set or HasShield returns true. Returns 0 for all other unit types.
+// Returns the effective block chance (0–75, capped at 0x4B) for a unit. For players: requires a shield equipped; sums STATS_TOBLOCK with the class BlockFactor from CharStats.txt; in Expansion mode applies the dex/level scaling formula ((dex-15)*toblock)/(level*2). For monsters: uses STATS_TOBLOCK if the monster has NoShldBlock set or MonsterIsShieldEquipped returns true. Returns 0 for all other unit types.
 int32_t __stdcall GetBlockRate(struct UNIT * pUnit, BOOL bExpansion);
 int32_t __stdcall GetMeleeRange(struct UNIT * pUnit);
 BOOL __stdcall TestCollisionByCoordinates(struct UNIT * pUnit, int32_t nX, int32_t nY, int32_t eCollisionFlag);
@@ -156,7 +156,7 @@ struct D2TimerArgStrc * __fastcall GetTimerArg(struct UNIT * pUnit);
 void __stdcall AllocStaticPath(struct UNIT * pUnit);
 // @sourcefile .\UNITS\Units.cpp
 void __stdcall FreeStaticPath(struct UNIT * pUnit);
-BOOL __stdcall CanDualWield(struct UNIT * pUnit);
+BOOL __stdcall UnitCanCarryTwoWeapons(struct UNIT * pUnit);
 BOOL __stdcall IsCorpseUseable(struct UNIT * pUnit);
 // Returns TRUE if pUnit is close enough to interact with object pObject. pObject must be UNIT_OBJECT or returns FALSE. Returns TRUE immediately if distance is 0. Otherwise compares both units' world positions (static or dynamic path), centering the object by its X/Y size, and tests against a +/-1 or +/-2 tile bounding box depending on whether the object has a positive footprint and on the unit's own X size. Pure geometric range check; no side effects.
 BOOL __stdcall IsObjectInInteractRange(struct UNIT * pUnit, struct UNIT * pObject);
@@ -207,7 +207,7 @@ int32_t __stdcall GetEventFrameInfo(struct UNIT * pUnit, int32_t nFrame);
 struct D2SkillStrc * __stdcall GetSkillFromSkillId(struct UNIT * pUnit, eD2Skills eSkill);
 BOOL __fastcall CheckIfObjectOrientationIs1(struct UNIT * pUnit);
 // Returns 1 if the monster unit is considered to have a shield for block/defense purposes. Hard-codes TRUE for Diablo, DoomKnight, and DiabloClone; FALSE for Wolf. For other monsters, reads the body component slot 7 code, resolves it via MonsterGetComponentOverlay, then looks up the item code: returns 1 if the resolved item's wType is 2 (shield base type). Returns 0 on any lookup failure.
-BOOL __fastcall HasShield(struct UNIT * pUnit);
+BOOL __fastcall MonsterIsShieldEquipped(struct UNIT * pUnit);
 struct UNIT * __stdcall GetEquippedWeapon(struct UNIT * pUnit);
 void __stdcall Unknown7(struct UNIT * pUnit, int32_t nUnused);
 // Activates/deactivates item stat lists for dual-wield players based on the skill currently being cast. Calls GetWeaponBySkill to determine the active weapon, compares it to the equipped weapon, and calls SetItemStatActive to mark the correct weapon's stat list active (1) and the other inactive (0). No-ops if the unit cannot dual-wield.

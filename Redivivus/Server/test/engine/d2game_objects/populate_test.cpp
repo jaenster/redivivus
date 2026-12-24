@@ -75,8 +75,8 @@ std::vector<ROOM *> WildRooms(int nPerLevel = 2) {
 bool InRoom(ROOM * pRoom, UNIT * pUnit) {
     D2DrlgRoomCoordsStrc tCoords;
     Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &tCoords);
-    const int nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-    const int nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+    const int nX = D2Common::Units::UnitGetGameX(pUnit);
+    const int nY = D2Common::Units::UnitGetGameY(pUnit);
     return nX >= tCoords.nBackCornerGameX && nX < tCoords.nBackCornerGameX + tCoords.nSizeGameX && nY >= tCoords.nBackCornerGameY &&
            nY < tCoords.nBackCornerGameY + tCoords.nSizeGameY;
 }
@@ -149,8 +149,8 @@ TEST_CASE("d2game objects: a populated well records its position as a level excl
             nPlaced++;
             CHECK(pUnit->nClassId == nWell);
             CHECK(pRng->nPointsSize2 == 1);
-            CHECK(pRng->aPoints2[0].x == D2Common::Units::GetXPosFromDynamicPathUnit(pUnit));
-            CHECK(pRng->aPoints2[0].y == D2Common::Units::GetYPosFromDynamicPathUnit(pUnit));
+            CHECK(pRng->aPoints2[0].x == D2Common::Units::UnitGetGameX(pUnit));
+            CHECK(pRng->aPoints2[0].y == D2Common::Units::UnitGetGameY(pUnit));
             // objects.txt Selectable0 decides the targetable flag of the placed well.
             CHECK(((pUnit->eUnitFlags & UNITFLAG_TARGETABLE) != 0) == ObjTxt(nWell)->Selectable[0]);
             // With all four exclusion points used CheckPoints2Capacity refuses another well.

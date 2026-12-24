@@ -1556,7 +1556,7 @@
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
         "ShowMenu",
-        "GetUIFlag",
+        "UIVisible",
         "SetUIFlag",
         "D2CheckExpansionGame"
       ],
@@ -1589,7 +1589,7 @@
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
         "RestoreUIState",
-        "GetUIFlag",
+        "UIVisible",
         "SetUIFlag"
       ],
       "usedTypes": [
@@ -1882,7 +1882,7 @@
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
         "ShowControlConfig",
-        "GetUIFlag",
+        "UIVisible",
         "SetUIFlag"
       ],
       "usedTypes": [

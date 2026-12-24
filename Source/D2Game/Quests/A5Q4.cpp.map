@@ -717,8 +717,8 @@
       "calledFunctions": [
         "PlayerStartedGameCallback",
         "GetPlayerData",
-        "FindWaypointIdByLevelId",
-        "CheckWaypoint",
+        "WaypointRecordConvertLevelId",
+        "WaypointRecordTestFlag",
         "GetQuestState",
         "SetStateAndBroadcast",
         "SetStateFlag"

@@ -103,8 +103,8 @@ D2MonsterAiCmdStrc * Anchor(::SGAMEDATA * pGame, UNIT * pUnit) {
     if (!pAnchor) {
         D2MonsterAiCmdStrc tCommand = {};
         tCommand.nCmdArg[0] = kAnchorCommand;
-        tCommand.nCmdArg[1] = Units::GetXPosFromDynamicPathUnit(pUnit);
-        tCommand.nCmdArg[2] = Units::GetYPosFromDynamicPathUnit(pUnit);
+        tCommand.nCmdArg[1] = Units::UnitGetGameX(pUnit);
+        tCommand.nCmdArg[2] = Units::UnitGetGameY(pUnit);
         AiGeneral::CreateAiCmdAndFill(pGame, pUnit, &tCommand);
         pAnchor = AiGeneral::FindMonsterAiCmd(pUnit, kAnchorCommand, 0);
     }
@@ -117,8 +117,8 @@ int32_t BaalDecideAction(::SGAMEDATA * pGame, D2AiGeneralStrc * pAiGeneral, UNIT
         return pAiGeneral->nArgs[0];
     }
     if (!pTarget) {
-        if (D2Common::Collision::CheckCollisionBlockPlayerType(Units::UnitGetRoom(pUnit), Units::GetXPosFromDynamicPathUnit(pUnit),
-                                                               Units::GetYPosFromDynamicPathUnit(pUnit),
+        if (D2Common::Collision::CheckCollisionBlockPlayerType(Units::UnitGetRoom(pUnit), Units::UnitGetGameX(pUnit),
+                                                               Units::UnitGetGameY(pUnit),
                                                                COLLISION_PATTERN_BIG_UNIT_PRESENCE, 0x40)) {
             return 4;
         }
@@ -171,7 +171,7 @@ bool CoversPortal(::SGAMEDATA * pGame, UNIT * pPlayer, const POINT & ptPlace) {
     for (UNIT * pFirst : pGame->pUnitList[UNIT_OBJECT]) {
         for (UNIT * p = pFirst; p; p = SUnit::GetNextUnit(p)) {
             if ((int32_t)p->nClassId == kRedPortal && LevelOf(p) == eLevel &&
-                Rules::Covers(ptPlace.x - Units::GetXPosFromDynamicPathUnit(p), ptPlace.y - Units::GetYPosFromDynamicPathUnit(p))) {
+                Rules::Covers(ptPlace.x - Units::UnitGetGameX(p), ptPlace.y - Units::UnitGetGameY(p))) {
                 return true;
             }
         }
@@ -321,7 +321,7 @@ void ThinkBaal(::SGAMEDATA * pGame, UNIT * pUnit, D2AiParamStrc * pAiParam) {
     if (Units::TestCollisionWithUnit(pUnit, pTarget, 6)) {
         // Something solid is between them: he teleports onto the target.
         AI::UnitCastSkill(pGame, pUnit, pMonStats->aSkMode[4], pMonStats->aSkill[4], nullptr,
-                          Units::GetXPosFromDynamicPathUnit(pTarget), Units::GetYPosFromDynamicPathUnit(pTarget));
+                          Units::UnitGetGameX(pTarget), Units::UnitGetGameY(pTarget));
         return;
     }
     AI::Baal::ExecuteAction(pGame, pUnit, pAiGeneral, pTarget, nAction, pAnchor);

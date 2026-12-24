@@ -338,7 +338,7 @@
         "ObjectsGetLine",
         "SetEvent",
         "FreeServerMemory",
-        "DrlgRoomIsRoomInTown"
+        "DungeonTestRoomTown"
       ],
       "usedTypes": [
         "D2ObjectControlStrc",

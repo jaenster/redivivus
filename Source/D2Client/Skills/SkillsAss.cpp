@@ -29,19 +29,19 @@ namespace D2Client::SKILLS::SkillsAss {
 
 // 1.14d mac: 00085ae9
 BOOL __fastcall CltStFuncCheckTargetLivingAndOutOfTown(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    ::UNIT* pTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
+    ::UNIT* pTarget = UNIT::CUnit::UnitGetEnemy(pUnit);
     if (!pTarget) {
       return 0;
     }
 
     ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
-    BOOL bIsInTown = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom);
+    BOOL bIsInTown = D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(pRoom);
     if (bIsInTown) {
       return 0;
     }
 
     pRoom = D2Common::Units::UnitGetRoom(pTarget);
-    bIsInTown = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom);
+    bIsInTown = D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(pRoom);
     if (!bIsInTown && UnitGetType(pTarget) <= UNIT_MONSTER) {
       uint32_t bCanInteract;
       bCanInteract = UNIT::CUnit::CanInteractWith(pUnit, pTarget);
@@ -57,8 +57,8 @@ BOOL __fastcall CltDoFuncAssMeleeTargetValidate(::UNIT * pUnit, eD2Skills eSkill
     // target's type.
     // codegen-chosen: the expanded target check written in place with a result flag and a switch
     BOOL bValid = 0;
-    ::UNIT* pTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
-    if (pTarget && !D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(D2Common::Units::UnitGetRoom(pUnit)) && !D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(D2Common::Units::UnitGetRoom(pTarget))) {
+    ::UNIT* pTarget = UNIT::CUnit::UnitGetEnemy(pUnit);
+    if (pTarget && !D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(D2Common::Units::UnitGetRoom(pUnit)) && !D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(D2Common::Units::UnitGetRoom(pTarget))) {
       switch ((int32_t)pTarget->eType) {
         case UNIT_PLAYER:
         case UNIT_MONSTER:
@@ -84,7 +84,7 @@ BOOL __fastcall CltStFuncSetParam1FromCalc(::UNIT * pUnit, eD2Skills eSkill, int
       return 0;
     }
 
-    ::UNIT* pTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
+    ::UNIT* pTarget = UNIT::CUnit::UnitGetEnemy(pUnit);
     D2SkillStrc* pSkill = D2Common::Units::GetCurrentSkill(pUnit);
     if (!pSkill) {
       return 0;
@@ -106,7 +106,7 @@ BOOL __fastcall CltDoFuncAssBladeDecrementCharge(::UNIT * pUnit, eD2Skills eSkil
       return 0;
     }
 
-    ::UNIT* pTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
+    ::UNIT* pTarget = UNIT::CUnit::UnitGetEnemy(pUnit);
     if (!pTarget) {
       return 0;
     }
@@ -342,7 +342,7 @@ BOOL __fastcall CltStFuncAllocStatListByParam3(::UNIT * pUnit, eD2Skills eSkill,
 
 // 1.14d mac: 0008641b
 BOOL __fastcall CltDoFuncAssAuraLevelCastAttackTarget(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    ::UNIT* pTargetUnit = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
+    ::UNIT* pTargetUnit = UNIT::CUnit::UnitGetEnemy(pUnit);
     if (!pTargetUnit) {
       return 0;
     }

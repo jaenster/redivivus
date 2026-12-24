@@ -3522,7 +3522,7 @@ void __fastcall UpdateUnitSfxOnModeChange(::UNIT * pUnit) {
     }
 
     int nBaseId;
-    nBaseId = D2Common::DATATBLS::MonsterTbls::MonStatsGetBaseId(pUnit);
+    nBaseId = D2Common::DATATBLS::MonsterTbls::MonsterGetClassBase(pUnit);
     if (nBaseId < 0 || nBaseId >= D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
       nBaseId = -1;
     }
@@ -3580,7 +3580,7 @@ void __fastcall UpdateUnitSfxOnModeChange(::UNIT * pUnit) {
     }
 
     ROOM* pUnitRoom = D2Common::Units::UnitGetRoom(pUnit);
-    if (!(!pUnitRoom || (bIsInTown = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pUnitRoom) , !bIsInTown))) {
+    if (!(!pUnitRoom || (bIsInTown = D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(pUnitRoom) , !bIsInTown))) {
       return;
     }
 

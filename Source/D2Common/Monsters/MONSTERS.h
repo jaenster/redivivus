@@ -34,7 +34,7 @@ eMissilesId __stdcall GetMissileForAnimEvent(struct UNIT * pUnit, int32_t pCurre
 uint8_t __stdcall GetGfxOffsetTable2(uint8_t byDirection);
 void __stdcall GetCompositeDimensions(uint8_t nDirection, int * pnOffsetX, int * pnOffsetY);
 void __fastcall SetSuperUniqueName(struct UNIT * pUnit, uint16_t * wszText);
-BOOL __stdcall IsSandLeaper(struct UNIT * pUnit, int32_t bSkip);
+BOOL __stdcall MonsterUtilTestModeMove(struct UNIT * pUnit, int32_t bSkip);
 uint32_t __stdcall IsDemon(struct UNIT * pUnit);
 BOOL __stdcall IsMonsterUndead(struct UNIT * pUnit);
 uint32_t __stdcall UnitIsMarkedBoss(struct D2MonStatsTxt * pMonStatsTxt, struct UNIT * pUnit);

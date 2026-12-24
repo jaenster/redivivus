@@ -679,7 +679,7 @@ void __stdcall HandleMouseButtonEvent(PARAMS * pMouseEvent) {
     } else {
       uint32_t vKey = UI::CmdTbl::IsCommandBound(0x22, 1);
       if (vKey) {
-        /* int vKey for GetAsyncKeyState */ keyState = GetAsyncKeyState((uint32_t)UI::CmdTbl::GetKeyForCommand(0x22, 1));
+        /* int vKey for GetAsyncKeyState */ keyState = GetAsyncKeyState((uint32_t)UI::CmdTbl::CmdTblGetCmd(0x22, 1));
         if (!(keyState & 0x8000)) {
           gRunKeyDown = 0;
         }
@@ -1151,7 +1151,7 @@ void __stdcall UpdateMouseModifierKeyState() {
     SHORT nKeyState;
     uint32_t keyCode = UI::CmdTbl::IsCommandBound(0x24, 1);
     /* int vKey for GetAsyncKeyState */ if (keyCode) {
-      wVirtualKey = UI::CmdTbl::GetKeyForCommand(0x24, 1);
+      wVirtualKey = UI::CmdTbl::CmdTblGetCmd(0x24, 1);
       if (wVirtualKey != 0xffff) {
         nKeyState = GetAsyncKeyState((uint32_t)wVirtualKey);
         if (nKeyState & 0x8000) {
@@ -1163,7 +1163,7 @@ void __stdcall UpdateMouseModifierKeyState() {
 
     keyCode = UI::CmdTbl::IsCommandBound(0x24, 0);
     /* int vKey for GetAsyncKeyState */ if (keyCode) {
-      wVirtualKey = UI::CmdTbl::GetKeyForCommand(0x24, 0);
+      wVirtualKey = UI::CmdTbl::CmdTblGetCmd(0x24, 0);
       if (wVirtualKey != 0xffff) {
         nKeyState = GetAsyncKeyState((uint32_t)wVirtualKey);
         if (nKeyState & 0x8000) {
@@ -1898,7 +1898,7 @@ void __stdcall ClearQueuedClicks() {
 }
 
 // 1.14d mac: 000715ac
-int32_t __stdcall GetEntryIndex() {
+int32_t __stdcall GameGetFrame() {
     return gClientGameData.gnRecordEntryIndex;
 }
 
@@ -3009,7 +3009,7 @@ static uint32_t gdwHostGameThreadId; D2_STATIC_GUARD_BSS(gdwHostGameThreadId, "D
 #if !defined(_WIN32)
     // The Mac build goes from UIFreeCursor straight to ClientAppModeQueue (000712db-000712e7):
     // it never clears the renderer caches here. D2OpenGL's ClearCaches deletes its texture
-    // manager, which only OGL_OpenOpenGLWindow makes again, and the menus' 1<->2 resolution
+    // manager, which only sOpenOpenGLWindow makes again, and the menus' 1<->2 resolution
     // change does not reopen the window, so the next menu image drew through a NULL manager.
 #else
     D2Win::D2GFX::ClearCachesThunk();

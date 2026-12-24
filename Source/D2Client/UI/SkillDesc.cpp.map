@@ -1898,7 +1898,7 @@
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
         "sGetPrimaryWeapon",
-        "CanDualWield",
+        "UnitCanCarryTwoWeapons",
         "GetEquipedWeapon",
         "GetBodyLocation",
         "GetItemByGridOffset",
@@ -1933,7 +1933,7 @@
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
         "sGetSecondaryWeapon",
-        "CanDualWield",
+        "UnitCanCarryTwoWeapons",
         "GetEquipedWeapon",
         "GetBodyLocation",
         "GetItemByGridOffset",
@@ -1967,7 +1967,7 @@
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
         "sCalcDualWieldDamage",
-        "CanDualWield",
+        "UnitCanCarryTwoWeapons",
         "GetItemByGridOffset",
         "CheckIfItemIsNotBrokenAndNotDisabled",
         "ITEMSIsA",
@@ -2095,7 +2095,7 @@
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
         "CalcDualWieldWithAR",
-        "CanDualWield",
+        "UnitCanCarryTwoWeapons",
         "sCalcDualWieldDamage",
         "GetEquipedWeapon",
         "sCalcAttackRateBonus"
@@ -2666,7 +2666,7 @@
       "calledFunctions": [
         "DrawSkillDmgWithElem",
         "GetSkillDescription",
-        "GetSkillId",
+        "SkillsGetType",
         "EvalDescCalcBytecode",
         "sCalcWeaponDamageRange",
         "CalcElemDamageRange",
@@ -2732,8 +2732,8 @@
       "calledFunctions": [
         "DrawSkillDmgType1",
         "GetSkillDescription",
-        "CanDualWield",
-        "GetSkillId",
+        "UnitCanCarryTwoWeapons",
+        "SkillsGetType",
         "EvalDescCalcBytecode",
         "sDrawSkillDmgPhysical",
         "DrawSkillDmgWithElem"
@@ -2792,8 +2792,8 @@
       "calledFunctions": [
         "DrawSkillDmgType2",
         "GetSkillDescription",
-        "CanDualWield",
-        "GetSkillId",
+        "UnitCanCarryTwoWeapons",
+        "SkillsGetType",
         "EvalDescCalcBytecode",
         "sDrawSkillDmgPhysical",
         "DrawSkillDmgWithElem"
@@ -2852,8 +2852,8 @@
       "calledFunctions": [
         "DrawSkillDmgType3",
         "GetSkillDescription",
-        "CanDualWield",
-        "GetSkillId",
+        "UnitCanCarryTwoWeapons",
+        "SkillsGetType",
         "EvalDescCalcBytecode",
         "sDrawSkillDmgPhysical",
         "DrawDamageWithRange",
@@ -3514,7 +3514,7 @@
         "MinDamage",
         "MaxDamage",
         "sElemTypeToColorIndex",
-        "GetSkillId",
+        "SkillsGetType",
         "EvalDescCalcBytecode",
         "sDrawDamageNumbers"
       ],
@@ -3632,7 +3632,7 @@
         "ItemsGetLine",
         "GetSkillByIdAndOwner",
         "StatsGetState",
-        "GetSkillLevel",
+        "SkillsGetLevel",
         "CalcMinDamage",
         "CalcMaxDamage",
         "MissileGetBoltSpeed",
@@ -3814,7 +3814,7 @@
       "calledFunctions": [
         "DrawSkillDmgTrap",
         "sCalcWeaponDamageRange",
-        "GetSkillId",
+        "SkillsGetType",
         "CalcElemDamageRange",
         "sDrawDamageNumbers"
       ],
@@ -5091,7 +5091,7 @@
         "HasAnyClassSkill",
         "GetClassId",
         "GetSkillByIdAndOwner",
-        "GetSkillLevel"
+        "SkillsGetLevel"
       ],
       "usedTypes": [
         "D2DataTableTxtStrc",
@@ -5136,8 +5136,8 @@
       "calledFunctions": [
         "DrawSkillInfo",
         "GetSkillsTxt",
-        "GetSkillLevel",
-        "GetSkillId",
+        "SkillsGetLevel",
+        "SkillsGetType",
         "GetSkillDescription",
         "SetAndReturnLastFont",
         "sGetAltSkillDescription",
@@ -5225,7 +5225,7 @@
         "GetLeftSkill",
         "GetSkillsTxt",
         "GetSkillDescription",
-        "GetSkillLevel"
+        "SkillsGetLevel"
       ],
       "usedTypes": [
         "D2SkillDescTxt",
@@ -5582,10 +5582,10 @@
       "calledFunctions": [
         "BuildSkillTooltip",
         "GetSkillByIdAndOwner",
-        "GetSkillLevel",
+        "SkillsGetLevel",
         "GetLocaleString",
         "strcpy",
-        "GetMaxLevelForSkill",
+        "DataTablesGetSkillMax",
         "ProcessDescLine",
         "toUnicode",
         "toUnicode",
@@ -5644,7 +5644,7 @@
       "calledFunctions": [
         "BuildSkillTooltipNoMaxLevelCheck",
         "GetSkillByIdAndOwner",
-        "GetSkillLevel",
+        "SkillsGetLevel",
         "GetLocaleString",
         "strcpy",
         "ProcessDescLine",

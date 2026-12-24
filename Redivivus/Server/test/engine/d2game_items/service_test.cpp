@@ -20,7 +20,7 @@ D2BitBufferStrc * QuestsOf(UNIT * pPlayer) {
 }
 
 bool Identified(UNIT * pItem) {
-    return CItems::CheckItemFlag(pItem, ITEM_FLAG_IDENTIFIED, __LINE__, (char *)__FILE__) != 0;
+    return CItems::ITEMSDataTestFlagsDebug(pItem, ITEM_FLAG_IDENTIFIED, __LINE__, (char *)__FILE__) != 0;
 }
 
 // A magic ring and amulet in the pack, unidentified as a monster drop is (the identified flag clear;

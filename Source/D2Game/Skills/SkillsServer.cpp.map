@@ -20,7 +20,7 @@
         "CheckMonStatFlag0xcBit7",
         "GetMissleById",
         "UnitGetRoom",
-        "DrlgRoomIsRoomInTown",
+        "DungeonTestRoomTown",
         "GetGamePointer",
         "GetOwnerUnit",
         "SkillCanUnitTargetAlly",
@@ -28,8 +28,8 @@
         "CheckIfCanAttackTarget",
         "IsInMeleeRange",
         "StatsGetState",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "TestCollision"
       ],
       "usedTypes": [
@@ -70,7 +70,7 @@
       "namespace": "D2Game::SKILLS::SkillsServer",
       "calledFunctions": [
         "ClampHpManaStamina",
-        "GetMaxLifeFromUnit",
+        "StatsGetCurrentMaxHP",
         "StatsGetCurrentStat",
         "SetUnitStat",
         "GetMaxManaFromUnit",
@@ -180,16 +180,16 @@
       "calledFunctions": [
         "ApplyAreaEffect",
         "UnitGetRoom",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "DrlgRoomGetAdjacentRoomsList",
-        "DrlgRoomIsRoomInTown",
+        "DungeonTestRoomTown",
         "sIsRoomInRange",
         "GetYPos",
         "GetXPos",
         "GetDistanceSquaredXY",
         "CheckTargetFlags",
-        "MonStatsGetFlagsByBitOffset"
+        "MonsterClassTestFlag"
       ],
       "usedTypes": [
         "ROOM",
@@ -644,7 +644,7 @@
         "GetPetTypeTxtById",
         "GetLine",
         "GetSkillByEnum",
-        "GetSkillLevel",
+        "SkillsGetLevel",
         "D2GetSkillCalc",
         "PetsSetMaxAndTrimExcess"
       ],
@@ -687,8 +687,8 @@
       "calledFunctions": [
         "sUseChargedSkillCharge",
         "FindUnitFromTable",
-        "GetSkillId",
-        "GetSkillLevel",
+        "SkillsGetType",
+        "SkillsGetLevel",
         "FindChargedSkill",
         "GetBaseStatValue",
         "SetStatValueInBaseArraySafe",
@@ -737,8 +737,8 @@
       "calledFunctions": [
         "CalcManaUse",
         "GetCurrentSkill",
-        "GetSkillId",
-        "GetOwnerGUID",
+        "SkillsGetType",
+        "SkillsGetItemId",
         "sUseChargedSkillCharge",
         "StatsGetState",
         "ProcessBloodMana",
@@ -820,10 +820,10 @@
       "calledFunctions": [
         "CheckManaForCast",
         "GetCurrentSkill",
-        "GetOwnerGUID",
+        "SkillsGetItemId",
         "GetSkillsTxt",
-        "GetSkillLevel",
-        "UnitsIsShapeshifted",
+        "SkillsGetLevel",
+        "StatsUnitIsDisguised",
         "StatsGetCurrentStat"
       ],
       "usedTypes": [
@@ -975,7 +975,7 @@
         "RefreshQuantity",
         "UnitGetClient",
         "SendUpdateItemStats",
-        "GetMaxDurabilityFromUnit",
+        "StatsGetCurrentMaxDurability",
         "PlrModesCheckWeaponQuantityAndDurability"
       ],
       "usedTypes": [
@@ -1056,7 +1056,7 @@
         "GetActiveWeaponForSkill",
         "GetCurrentSkill",
         "GetTxtItemTypesShoots",
-        "GetSkillId",
+        "SkillsGetType",
         "UnitGetStatValueUnchecked",
         "GetItemByGridOffset",
         "IsStackable",
@@ -1833,7 +1833,7 @@
       "namespace": "D2Game::SKILLS::SkillsServer",
       "calledFunctions": [
         "SpawnPortal",
-        "DrlgRoomIsRoomInTown",
+        "DungeonTestRoomTown",
         "InitUpdateEventAttachEventSound",
         "DrlgGetActNum",
         "DrlgRoomGetLevelIdFromRoom",
@@ -2720,7 +2720,7 @@
       "calledFunctions": [
         "IsSkillEquipped",
         "GetRightSkill",
-        "GetSkillId",
+        "SkillsGetType",
         "GetLeftSkill"
       ],
       "usedTypes": [
@@ -2754,7 +2754,7 @@
         "ApplyAllPassiveStates",
         "GetFirstSkill",
         "GetNext",
-        "GetSkillId",
+        "SkillsGetType",
         "GetPassiveState",
         "SetState",
         "UpdatePassiveSkillStats"
@@ -3109,8 +3109,8 @@
       "namespace": "D2Game::SKILLS::SkillsServer",
       "calledFunctions": [
         "FindNearbyCorpse",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "memset",
         "GetGamePointer",
         "UnitGetRoom",
@@ -3543,7 +3543,7 @@
         "UnitGetRoom",
         "DungeonFindRoomGame",
         "DrlgRoomGetAdjacentRoomsList",
-        "DrlgRoomIsRoomInTown",
+        "DungeonTestRoomTown",
         "sIsRoomInRange",
         "GetYPos",
         "GetXPos",
@@ -4266,7 +4266,7 @@
         "SrvStartSkill",
         "UnitGetRoom",
         "CheckManaForCast",
-        "DrlgRoomIsRoomInTown",
+        "DungeonTestRoomTown",
         "SetCurrentSkill",
         "PlrModesMoveToLocation",
         "GetTargetOrCursorPos",
@@ -4323,17 +4323,17 @@
         "GetCurrentSkill",
         "GetFlags",
         "UnitGetRoom",
-        "DrlgRoomIsRoomInTown",
+        "DungeonTestRoomTown",
         "SetCurrentSkill",
         "PlrModesMoveToLocation",
-        "GetSkillId",
-        "GetSkillLevel",
+        "SkillsGetType",
+        "SkillsGetLevel",
         "GetSkillByEnum",
         "CheckManaForCast",
         "GetMissleById",
         "GetTargetOrCursorPos",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "CreatingAMissile",
         "CalcManaUse",
         "RemoveQuanityOnUse",
@@ -4396,15 +4396,15 @@
       "calledFunctions": [
         "StartCurrentSkill",
         "GetCurrentSkill",
-        "GetSkillId",
+        "SkillsGetType",
         "sCheckSkillTarget",
         "PlrModesMoveToLocation",
-        "GetSkillLevel",
+        "SkillsGetLevel",
         "GetSkillData",
         "GetTargetEx",
         "CanUseSkillOnTarget",
         "UnitGetRoom",
-        "DrlgRoomIsRoomInTown",
+        "DungeonTestRoomTown",
         "SetCurrentSkill",
         "SrvStartSkill"
       ],
@@ -4444,8 +4444,8 @@
       "calledFunctions": [
         "PeriodicSkillSpawnAndTimer",
         "GetCurrentSkill",
-        "GetSkillId",
-        "GetSkillLevel",
+        "SkillsGetType",
+        "SkillsGetLevel",
         "SpawnMissileFunc",
         "SetPeriodicSkillTimer"
       ],
@@ -4487,8 +4487,8 @@
         "SetPeriodicSkillTimer",
         "RemoveUnitTimersByType",
         "GetRightSkill",
-        "GetSkillId",
-        "GetSkillLevel",
+        "SkillsGetType",
+        "SkillsGetLevel",
         "CheckForModeZeroDeath"
       ],
       "usedTypes": [
@@ -4576,7 +4576,7 @@
       "calledFunctions": [
         "sInitAuraSkill",
         "GetSkillByEnum",
-        "GetSkillLevel",
+        "SkillsGetLevel",
         "SetState",
         "GetStatsByState",
         "AllocStatList",
@@ -4626,7 +4626,7 @@
       "calledFunctions": [
         "AllocSkillPoint",
         "GetSkillByIdAndOwner",
-        "GetSkillLevel",
+        "SkillsGetLevel",
         "D2GetSkillCalc",
         "GetUnitStat",
         "AddUnitStat",
@@ -4684,7 +4684,7 @@
         "GetSkillData",
         "UnitGetClient",
         "SendSetSkill",
-        "GetSkillId",
+        "SkillsGetType",
         "GetLine",
         "GetStatsByState",
         "RemoveAndRecalc",
@@ -4740,7 +4740,7 @@
         "AmountOfSkillsByClassId",
         "GetClassSkillByIndex",
         "GetSkillByIdAndOwner",
-        "GetSkillLevel",
+        "SkillsGetLevel",
         "SetSkill",
         "UnitGetClient",
         "SendSetSkillLevel",

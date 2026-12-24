@@ -103,7 +103,7 @@ TEST_CASE("skills4: GetHitCalculation turns knockback on a monster without a kno
     UNIT * pVictim = nullptr;
     for (int nClass = 0; nClass < 200 && !pVictim; nClass++) {
         if (D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(nClass, 0xd) || !d2game_units::MonStats(nClass) ||
-            !D2Common::DATATBLS::MonsterTbls::MonStatsGetFlagsByBitOffset(nClass, killable)) {
+            !D2Common::DATATBLS::MonsterTbls::MonsterClassTestFlag(nClass, killable)) {
             continue;
         }
         pVictim = SpawnNear(pUnit, nClass, 4, 0);

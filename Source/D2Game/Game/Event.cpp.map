@@ -242,7 +242,7 @@
       "calledFunctions": [
         "sAllocTimerToUnit",
         "sGetTimerOrAllocNew",
-        "GetTimerList",
+        "UnitGetEventList",
         "SetTimerListIfUnitExists"
       ],
       "usedTypes": [
@@ -275,7 +275,7 @@
       "namespace": "D2Game::GAME::Event",
       "calledFunctions": [
         "RemoveUnitTimersByType",
-        "GetTimerList",
+        "UnitGetEventList",
         "sRemoveAndRecycleTimer"
       ],
       "usedTypes": [
@@ -317,7 +317,7 @@
       "namespace": "D2Game::GAME::Event",
       "calledFunctions": [
         "RemoveCustomTimer",
-        "GetTimerList",
+        "UnitGetEventList",
         "sRemoveAndRecycleTimer"
       ],
       "usedTypes": [
@@ -359,7 +359,7 @@
       "namespace": "D2Game::GAME::Event",
       "calledFunctions": [
         "FreeAllTimersForUnit",
-        "GetTimerList",
+        "UnitGetEventList",
         "sRemoveAndRecycleTimer",
         "SetTimerListIfUnitExists"
       ],
@@ -392,7 +392,7 @@
       "namespace": "D2Game::GAME::Event",
       "calledFunctions": [
         "ClearTimerList",
-        "GetTimerList",
+        "UnitGetEventList",
         "FreeAllTimersForUnit",
         "SetTimerListIfUnitExists"
       ],
@@ -714,7 +714,7 @@
       "namespace": "D2Game::GAME::Event",
       "calledFunctions": [
         "GetTimerFrame",
-        "GetTimerList"
+        "UnitGetEventList"
       ],
       "usedTypes": [
         "D2TimerStrc",

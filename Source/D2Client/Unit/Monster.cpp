@@ -375,7 +375,7 @@ void __fastcall InitLightMap(::UNIT * pUnit) {
 
     ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-    if (eLevelId == LEVEL_DenOfEvil && (bResult = GetQuestAvailabilityByIndex(0, 1) , bResult != 0) && (bResult = D2Common::Units::CheckFlags(pUnit, UNITFLAG_ISASYNC) , !bResult && (cAlign = pMonStatsTxt->Align , cAlign != '\x01' && cAlign != '\x02'))) {
+    if (eLevelId == LEVEL_DenOfEvil && (bResult = GetQuestAvailabilityByIndex(0, 1) , bResult != 0) && (bResult = D2Common::Units::UnitTestFlag(pUnit, UNITFLAG_ISASYNC) , !bResult && (cAlign = pMonStatsTxt->Align , cAlign != '\x01' && cAlign != '\x02'))) {
       byFinalLightRadius = 3;
     } else if (!byFinalLightRadius) {
       return;
@@ -552,14 +552,14 @@ static void sInitSpecialMonster(::UNIT * pUnit, int32_t nClassId) {
         sSpawnRandomAttachedMissile(pUnit);
         break;
       case MonsterUnitCreeper: {
-        ::UNIT* pMissile = Missile::CastAttack(pUnit, MISSILE_BLADECREEPER, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), SKILL_ATTACK, 1);
+        ::UNIT* pMissile = Missile::CastAttack(pUnit, MISSILE_BLADECREEPER, D2Common::Units::UnitGetGameX(pUnit), D2Common::Units::UnitGetGameY(pUnit), SKILL_ATTACK, 1);
         if (pMissile) {
           D2Common::Units::StoreOwner(pMissile, pUnit);
         }
         break;
       }
       case MonsterUnitClone:
-        Missile::CastAttack(pUnit, MISSILE_BAALTELEPORT, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), SKILL_ATTACK, 1);
+        Missile::CastAttack(pUnit, MISSILE_BAALTELEPORT, D2Common::Units::UnitGetGameX(pUnit), D2Common::Units::UnitGetGameY(pUnit), SKILL_ATTACK, 1);
         break;
     }
 }
@@ -586,9 +586,9 @@ uint32_t __fastcall CheckCatapultFiringPosition(::UNIT * pUnit, ::UNIT * pUnit2,
     int nDimX;
     int nDimY;
     D2Common::Monsters::MONSTERS::GetCompositeDimensions(byFacing, &nDimX, &nDimY);
-    int32_t nFiringX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit2) + 3 * nDimX;
-    int32_t nFiringY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit2) + 3 * nDimY;
-    if (nFiringX == D2Common::Units::GetXPosFromDynamicPathUnit(pUnit) && nFiringY == D2Common::Units::GetYPosFromDynamicPathUnit(pUnit)) {
+    int32_t nFiringX = D2Common::Units::UnitGetGameX(pUnit2) + 3 * nDimX;
+    int32_t nFiringY = D2Common::Units::UnitGetGameY(pUnit2) + 3 * nDimY;
+    if (nFiringX == D2Common::Units::UnitGetGameX(pUnit) && nFiringY == D2Common::Units::UnitGetGameY(pUnit)) {
       return byDirection;
     }
 
@@ -943,7 +943,7 @@ static void sCastMissileAtTarget(::UNIT * pUnit) {
     sSkillArg.hSpawnLocation = pUnit;
     sSkillArg.nMissileTxtNo = eMissileId;
     sSkillArg.nSkillLevel = 1;
-    ::UNIT* pTargetUnit = CUnit::GetConfirmedTargetUnit(pUnit);
+    ::UNIT* pTargetUnit = CUnit::UnitGetEnemy(pUnit);
     if (!pTargetUnit) {
       D2DynamicPathStrc* pDynamicPath;
       pDynamicPath = pUnit->pPath.pDynamicPath;
@@ -954,8 +954,8 @@ static void sCastMissileAtTarget(::UNIT * pUnit) {
       sSkillArg.nUnitX = D2Common::PATH::DynamicPath::GetXSP1(pDynamicPath);
       sSkillArg.nUnitY = D2Common::PATH::DynamicPath::GetYSP1(pDynamicPath);
     } else {
-      sSkillArg.nUnitX = D2Common::Units::GetXPosFromDynamicPathUnit(pTargetUnit);
-      sSkillArg.nUnitY = D2Common::Units::GetYPosFromDynamicPathUnit(pTargetUnit);
+      sSkillArg.nUnitX = D2Common::Units::UnitGetGameX(pTargetUnit);
+      sSkillArg.nUnitY = D2Common::Units::UnitGetGameY(pTargetUnit);
     }
     if (eMissileId == MISSILE_PANTHERPOTORANGE || eMissileId == MISSILE_PANTHERPOTGREEN) {
       if (pTargetUnit) {
@@ -1161,7 +1161,7 @@ static D2ClientMonAnimModeEntryStrc * sGetAnimModeDataEntry(::UNIT * pUnit) {
       return gaMonsterAnimModeData + nMode;
     }
 
-    if (!nMode && D2Common::Monsters::MONSTERS::IsSandLeaper(pUnit, nMode)) {
+    if (!nMode && D2Common::Monsters::MONSTERS::MonsterUtilTestModeMove(pUnit, nMode)) {
       return gaMonsterAnimModeData;
     }
 
@@ -1179,7 +1179,7 @@ static void sProcessSkillAnimation(::UNIT * pUnit) {
       return;
     }
 
-    eD2Skills eSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\UNIT\\Monster.cpp", 0x3b5);
+    eD2Skills eSkillId = D2Common::Skills::SkillsGetType(pSkill, ".\\UNIT\\Monster.cpp", 0x3b5);
     D2SkillsTxt* pSkillTxt = (int)eSkillId >= 0 && (int)eSkillId < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId : nullptr;
     if (!pSkillTxt) {
       return;
@@ -1199,7 +1199,7 @@ static void sProcessSkillAnimation(::UNIT * pUnit) {
 
     int32_t nActionFrame = pUnit->nActionFrame;
     if (nActionFrame != 4) {
-      if (!bCheckFrame || D2Common::Units::CheckFlags(pUnit, UNITFLAG_SKSRVDOFUNC) || nActionFrame != 1 && nActionFrame != 2 && nActionFrame != 3) {
+      if (!bCheckFrame || D2Common::Units::UnitTestFlag(pUnit, UNITFLAG_SKSRVDOFUNC) || nActionFrame != 1 && nActionFrame != 2 && nActionFrame != 3) {
         switch (pSkillTxt->srvdofunc) {
           case 0x5f: {
             D2MonStats2Txt* pMonStats2 = D2Common::DATATBLS::MonsterTbls::MonStatsGetMonStats2(UnitGetClass(pUnit));
@@ -1262,7 +1262,7 @@ static void sHandleSkillAnimEnd(::UNIT * pUnit) {
       return;
     }
 
-    int nBaseId = D2Common::DATATBLS::MonsterTbls::MonStatsGetBaseId(pUnit);
+    int nBaseId = D2Common::DATATBLS::MonsterTbls::MonsterGetClassBase(pUnit);
     int nMonsterId = nBaseId >= 0 && nBaseId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? nBaseId : -1;
     if (eAnimMode == MMODE_KNOCKBACK && nMonsterId != 0x4e) {
       D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
@@ -1275,7 +1275,7 @@ static void sHandleSkillAnimEnd(::UNIT * pUnit) {
       return;
     }
 
-    if (CUnit::GetConfirmedTargetUnit(pUnit)) {
+    if (CUnit::UnitGetEnemy(pUnit)) {
       CUnit::FaceTarget(pUnit, 0);
     }
 
@@ -1687,7 +1687,7 @@ void __fastcall MonsterMessage(int32_t nMessageType, ::UNIT * pUnit, D2ServerMes
     }
 
     const int32_t nMonStatsCount = D2Common::ITEMS::Items::sgptDataTable->nMonsterStats;
-    const int32_t nBaseId = D2Common::DATATBLS::MonsterTbls::MonStatsGetBaseId(pUnit);
+    const int32_t nBaseId = D2Common::DATATBLS::MonsterTbls::MonsterGetClassBase(pUnit);
     if (nBaseId >= 0 && nBaseId < nMonStatsCount) {
       nMonId = nBaseId;
     } else {
@@ -1759,7 +1759,7 @@ void __fastcall MonsterMessage(int32_t nMessageType, ::UNIT * pUnit, D2ServerMes
 
         CUnit::SetTargetByTypeAndGUID(pUnit, nValue, pParams->nItemId);
         if (nMonId == 0x130 && nMessageType == 10) {
-          ::UNIT* pTarget = CUnit::GetConfirmedTargetUnit(pUnit);
+          ::UNIT* pTarget = CUnit::UnitGetEnemy(pUnit);
           CUnit::UnitDoOverlay(pTarget, OVERLAY_fingermageflames, 0);
         }
 
@@ -1806,7 +1806,7 @@ void __fastcall MonsterMessage(int32_t nMessageType, ::UNIT * pUnit, D2ServerMes
 
         D2Common::PATH::DynamicPath::SetOrClearFlag0x2000(pUnit, 0);
         D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, nullptr);
-        if ((pParams->nSkillId || pParams->nItemId) && (pParams->nSkillId != D2Common::Units::GetXPosFromDynamicPathUnit(pUnit) || pParams->nItemId != D2Common::Units::GetYPosFromDynamicPathUnit(pUnit))) {
+        if ((pParams->nSkillId || pParams->nItemId) && (pParams->nSkillId != D2Common::Units::UnitGetGameX(pUnit) || pParams->nItemId != D2Common::Units::UnitGetGameY(pUnit))) {
           D2Common::Units::UpdateDirectionAndSpeed(pUnit, pParams->nSkillId, pParams->nItemId);
         }
 
@@ -1948,7 +1948,7 @@ void __fastcall MonsterMessage(int32_t nMessageType, ::UNIT * pUnit, D2ServerMes
         switch (pMonStats->SplEndDeath) {
           case 1:
             if (pMonStats->minion1 >= 0 && pMonStats->minion1 < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
-              ::UNIT* pSpawned = CUnit::CreateMissileOrMonster(nValue, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), UNIT_MONSTER, 0);
+              ::UNIT* pSpawned = CUnit::CreateMissileOrMonster(nValue, D2Common::Units::UnitGetGameX(pUnit), D2Common::Units::UnitGetGameY(pUnit), UNIT_MONSTER, 0);
               if (pSpawned) {
                 pSpawned->eUnitFlags &= ~UNITFLAG_TARGETABLE;
               }
@@ -2089,7 +2089,7 @@ void __fastcall MonsterMessage(int32_t nMessageType, ::UNIT * pUnit, D2ServerMes
           case 0x1a9:
           case 0x1aa:
           case 0x1ab:
-            Missile::CastAttack(pUnit, MISSILE_VINEBEASTDEATH, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), SKILL_ATTACK, 1);
+            Missile::CastAttack(pUnit, MISSILE_VINEBEASTDEATH, D2Common::Units::UnitGetGameX(pUnit), D2Common::Units::UnitGetGameY(pUnit), SKILL_ATTACK, 1);
             UnitMode::SetAnimMode(pUnit, MMODE_DEATH);
             Sound::SoundPlaySound(ESOUND_GOLEMFIRE_HIT_2, pUnit, 0, 0, 0);
             pUnit->eUnitFlags &= ~UNITFLAG_TARGETABLE;
@@ -2124,7 +2124,7 @@ void __fastcall MonsterMessage(int32_t nMessageType, ::UNIT * pUnit, D2ServerMes
             goto set_death_mode;
 
           case 0x23a:
-            Missile::CastAttack(pUnit, MISSILE_BAALCLONEDEATH, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), SKILL_ATTACK, 1);
+            Missile::CastAttack(pUnit, MISSILE_BAALCLONEDEATH, D2Common::Units::UnitGetGameX(pUnit), D2Common::Units::UnitGetGameY(pUnit), SKILL_ATTACK, 1);
           case 0x22f:
             pUnit->eUnitFlagsEx |= UNITFLAGEX_NODRAW;
             pUnit->eUnitFlags |= UNITFLAG_DRAWSHADOW;
@@ -2147,7 +2147,7 @@ void __fastcall MonsterMessage(int32_t nMessageType, ::UNIT * pUnit, D2ServerMes
         }
 
         D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_HITPOINTS, 0, 0);
-        if (CUnit::GetConfirmedTargetUnit(pPlayer) == pUnit) {
+        if (CUnit::UnitGetEnemy(pPlayer) == pUnit) {
           D2Common::Units::SetTargetUnitForDynamicUnit(pPlayer, nullptr);
         }
 
@@ -2163,7 +2163,7 @@ void __fastcall MonsterMessage(int32_t nMessageType, ::UNIT * pUnit, D2ServerMes
         }
 
         if (nMonId == 0x1b3) {
-          CUnit::SetDeadFlag(Missile::CastAttack(pUnit, MISSILE_TOWERDEATH, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), SKILL_ATTACK, 1));
+          CUnit::SetDeadFlag(Missile::CastAttack(pUnit, MISSILE_TOWERDEATH, D2Common::Units::UnitGetGameX(pUnit), D2Common::Units::UnitGetGameY(pUnit), SKILL_ATTACK, 1));
         }
 
         switch (nMonId) {
@@ -2192,7 +2192,7 @@ void __fastcall MonsterMessage(int32_t nMessageType, ::UNIT * pUnit, D2ServerMes
           D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_HITPOINTS, pParams->nTargetUnitType << 8, 0);
         }
 
-        if (D2Common::Units::CheckFlags(pUnit, UNITFLAG_ISMERC)) {
+        if (D2Common::Units::UnitTestFlag(pUnit, UNITFLAG_ISMERC)) {
           pUnit->eUnitFlags |= UNITFLAG_TARGETABLE;
         } else {
           SetMonsterFlags(pUnit, UNITFLAG_TARGETABLE, pMonStats2->aFlagBytes[0] & Fog::BitBuffer::gadwBitMasks[3]);
@@ -2206,13 +2206,13 @@ void __fastcall MonsterMessage(int32_t nMessageType, ::UNIT * pUnit, D2ServerMes
         }
 
         Path::MoveUnitToPoint(pUnit, (uint16_t)pParams->nSkillId, (uint16_t)pParams->nItemId, 0, 0, 0);
-        int32_t nDeltaX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit) - pParams->nSkillId;
+        int32_t nDeltaX = D2Common::Units::UnitGetGameX(pUnit) - pParams->nSkillId;
         if (nDeltaX < 0) {
           nDeltaX = -nDeltaX;
         }
 
         if (nDeltaX <= 1) {
-          int32_t nDeltaY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit) - pParams->nItemId;
+          int32_t nDeltaY = D2Common::Units::UnitGetGameY(pUnit) - pParams->nItemId;
           if (nDeltaY < 0) {
             nDeltaY = -nDeltaY;
           }
@@ -2570,7 +2570,7 @@ void __fastcall UpdateUnitNameplate(::UNIT * pDynamicPath) {
     if (pMonStats->aFlagBytes[MONFLAG_INTERACT >> 3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[MONFLAG_INTERACT & 7]) {
       bIsCritter = D2Common::DATATBLS::MonsterTbls::MonStatsMonStats2GetFlagsByBitOffset(nClassId, TXTMonStats2Field0x04DWORD_ns::critter);
       if (!bIsCritter && UnitGetMode(pDynamicPath) == MMODE_NEUTRAL) {
-        nCheckResult = D2Common::Units::CheckFlags(pDynamicPath, UNITFLAG_ISMERC);
+        nCheckResult = D2Common::Units::UnitTestFlag(pDynamicPath, UNITFLAG_ISMERC);
         if (!nCheckResult && nClassId != 0x219 && nClassId != 0x21a && nClassId != 0x21b) {
           pTargetUnit = Player::GetPlayerUnitUI();
           if (pTargetUnit) {
@@ -2580,7 +2580,7 @@ void __fastcall UpdateUnitNameplate(::UNIT * pDynamicPath) {
               if ((int)nCheckResult < 10) {
                 pUnitDynamicPath = pDynamicPath->pPath.pDynamicPath;
                 if (pUnitDynamicPath) {
-                  D2Common::PATH::DynamicPath::SetDirectionToTarget(pUnitDynamicPath, D2Common::Units::GetXPosFromDynamicPathUnit(pTargetUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pTargetUnit), 0);
+                  D2Common::PATH::DynamicPath::SetDirectionToTarget(pUnitDynamicPath, D2Common::Units::UnitGetGameX(pTargetUnit), D2Common::Units::UnitGetGameY(pTargetUnit), 0);
                 }
               }
             }
@@ -2615,12 +2615,12 @@ void __fastcall UpdateUnitNameplate(::UNIT * pDynamicPath) {
       sHandleSkillAnimEnd(pDynamicPath);
     }
     if (UnitGetMode(pDynamicPath) == MMODE_DEATH && UnitGetClass(pDynamicPath) == 0x210) {
-      nCheckResult = D2Common::Units::CheckFlags(pDynamicPath, UNITFLAG_DOUPDATE);
+      nCheckResult = D2Common::Units::UnitTestFlag(pDynamicPath, UNITFLAG_DOUPDATE);
       if (nCheckResult) {
         pDynamicPath->eUnitFlags &= ~UNITFLAG_DOUPDATE;
         nZero = 0;
         eUnitType = UNIT_OBJECT;
-        CUnit::CreateMissileOrMonster(0x1de, D2Common::Units::GetXPosFromDynamicPathUnit(pDynamicPath), D2Common::Units::GetYPosFromDynamicPathUnit(pDynamicPath), eUnitType, nZero);
+        CUnit::CreateMissileOrMonster(0x1de, D2Common::Units::UnitGetGameX(pDynamicPath), D2Common::Units::UnitGetGameY(pDynamicPath), eUnitType, nZero);
       }
     }
 

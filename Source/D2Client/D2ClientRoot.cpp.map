@@ -327,7 +327,7 @@
       "calledFunctions": [
         "CmdToggleAutomap",
         "SetUIFlag",
-        "GetUIFlag",
+        "UIVisible",
         "CenterOnPlayer"
       ],
       "dh": "bcf5fa5b"
@@ -476,7 +476,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "GetUIFlag",
+        "UIVisible",
         "ActivateSkillSlot",
         "HandleSkillSelection"
       ],
@@ -505,7 +505,7 @@
         "CmdActivateSkillSlotF1",
         "GetExitFlag3",
         "IsPlayerDead",
-        "GetUIFlag",
+        "UIVisible",
         "HandleSkillSelection",
         "ActivateSkillSlot"
       ],
@@ -528,7 +528,7 @@
         "CmdActivateSkillSlotF2",
         "GetExitFlag3",
         "IsPlayerDead",
-        "GetUIFlag",
+        "UIVisible",
         "HandleSkillSelection",
         "ActivateSkillSlot"
       ],
@@ -551,7 +551,7 @@
         "CmdActivateSkillSlotF3",
         "GetExitFlag3",
         "IsPlayerDead",
-        "GetUIFlag",
+        "UIVisible",
         "HandleSkillSelection",
         "ActivateSkillSlot"
       ],
@@ -574,7 +574,7 @@
         "CmdActivateSkillSlotF4",
         "GetExitFlag3",
         "IsPlayerDead",
-        "GetUIFlag",
+        "UIVisible",
         "HandleSkillSelection",
         "ActivateSkillSlot"
       ],
@@ -597,7 +597,7 @@
         "CmdActivateSkillSlotF5",
         "GetExitFlag3",
         "IsPlayerDead",
-        "GetUIFlag",
+        "UIVisible",
         "HandleSkillSelection",
         "ActivateSkillSlot"
       ],
@@ -620,7 +620,7 @@
         "CmdActivateSkillSlotF6",
         "GetExitFlag3",
         "IsPlayerDead",
-        "GetUIFlag",
+        "UIVisible",
         "HandleSkillSelection",
         "ActivateSkillSlot"
       ],
@@ -643,7 +643,7 @@
         "CmdActivateSkillSlotF7",
         "GetExitFlag3",
         "IsPlayerDead",
-        "GetUIFlag",
+        "UIVisible",
         "HandleSkillSelection",
         "ActivateSkillSlot"
       ],
@@ -666,7 +666,7 @@
         "CmdActivateSkillSlotF8",
         "GetExitFlag3",
         "IsPlayerDead",
-        "GetUIFlag",
+        "UIVisible",
         "HandleSkillSelection",
         "ActivateSkillSlot"
       ],
@@ -689,7 +689,7 @@
         "CmdActivateSkillSlotF9",
         "GetExitFlag3",
         "IsPlayerDead",
-        "GetUIFlag",
+        "UIVisible",
         "HandleSkillSelection",
         "ActivateSkillSlot"
       ],
@@ -713,7 +713,7 @@
         "GetExitFlag3",
         "IsPlayerDead",
         "CheckExpansion",
-        "GetUIFlag",
+        "UIVisible",
         "HandleSkillSelection",
         "ActivateSkillSlot"
       ],
@@ -737,7 +737,7 @@
         "GetExitFlag3",
         "IsPlayerDead",
         "CheckExpansion",
-        "GetUIFlag",
+        "UIVisible",
         "HandleSkillSelection",
         "ActivateSkillSlot"
       ],
@@ -761,7 +761,7 @@
         "GetExitFlag3",
         "IsPlayerDead",
         "CheckExpansion",
-        "GetUIFlag",
+        "UIVisible",
         "HandleSkillSelection",
         "ActivateSkillSlot"
       ],
@@ -785,7 +785,7 @@
         "GetExitFlag3",
         "IsPlayerDead",
         "CheckExpansion",
-        "GetUIFlag",
+        "UIVisible",
         "HandleSkillSelection",
         "ActivateSkillSlot"
       ],
@@ -809,7 +809,7 @@
         "GetExitFlag3",
         "IsPlayerDead",
         "CheckExpansion",
-        "GetUIFlag",
+        "UIVisible",
         "HandleSkillSelection",
         "ActivateSkillSlot"
       ],
@@ -833,7 +833,7 @@
         "GetExitFlag3",
         "IsPlayerDead",
         "CheckExpansion",
-        "GetUIFlag",
+        "UIVisible",
         "HandleSkillSelection",
         "ActivateSkillSlot"
       ],
@@ -857,7 +857,7 @@
         "GetExitFlag3",
         "IsPlayerDead",
         "CheckExpansion",
-        "GetUIFlag",
+        "UIVisible",
         "HandleSkillSelection",
         "ActivateSkillSlot"
       ],

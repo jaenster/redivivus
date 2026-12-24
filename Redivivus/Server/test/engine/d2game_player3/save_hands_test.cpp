@@ -123,7 +123,7 @@ TEST_CASE("player3: a save writes the bow hand before the quiver hand, the curso
     UNIT * pCursor = It::Inv::INVENTORYGetHandItem(tLoaded.pUnit->pInventory);
     REQUIRE(pCursor != nullptr);
     CHECK(pCursor->nClassId == It::ClassIdOf("rin"));
-    CHECK(It::CItems::GetItemQuality(pCursor) == QUALITY_MAGIC);
+    CHECK(It::CItems::ITEMSDataGetModType(pCursor) == QUALITY_MAGIC);
     It::Inv::SetCursorItem(tLoaded.pUnit->pInventory, nullptr);
     It::SUnit::FreeServerUnit(tLoaded.pGame, pCursor);
 }

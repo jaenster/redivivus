@@ -44,18 +44,18 @@ TEST_CASE("d2common: a new inventory is signed, empty and tied to its owner") {
     CHECK(inv->dwDebugMagicTag == 0x1020304);
     CHECK(inv->pOwner == pl);
     CHECK(pl->pInventory == inv);
-    CHECK(Inv::GetOwnerGUID(inv) == 77);
+    CHECK(Inv::INVENTORYGetLinkUnitId(inv) == 77);
     CHECK(Inv::GetFirstItem(inv) == nullptr);
     CHECK(Inv::GetLastItem(inv) == nullptr);
     CHECK(Inv::ItemItemsInItem(inv) == 0);
     CHECK(Inv::INVENTORYGetHandItem(inv) == nullptr);
     CHECK(Inv::GetCorpseCount(inv) == 0);
     Inv::SetOwnerGUID(inv, 5);
-    CHECK(Inv::GetOwnerGUID(inv) == 5);
+    CHECK(Inv::INVENTORYGetLinkUnitId(inv) == 5);
 
     // A wrong signature makes every accessor refuse.
     inv->dwDebugMagicTag = 0;
-    CHECK(Inv::GetOwnerGUID(inv) == -1);
+    CHECK(Inv::INVENTORYGetLinkUnitId(inv) == -1);
     Inv::SetOwnerGUID(inv, 9);
     CHECK(inv->nOwnerGUID == 5);
     CHECK(Inv::GetFirstItem(inv) == nullptr);
@@ -66,7 +66,7 @@ TEST_CASE("d2common: a new inventory is signed, empty and tied to its owner") {
 
     Inv::FreeInventory(inv);
     CHECK(pl->pInventory == nullptr);
-    CHECK(Inv::GetOwnerGUID(nullptr) == -1);
+    CHECK(Inv::INVENTORYGetLinkUnitId(nullptr) == -1);
     Inv::FreeInventory(nullptr);
 
     D2InventoryStrc * loose = Inv::CreatePlayerInventory(nullptr, nullptr);
@@ -169,12 +169,12 @@ TEST_CASE("d2common: the cursor item belongs to the inventory until it is let go
     D2InventoryStrc * inv = Inv::CreatePlayerInventory(nullptr, nullptr);
     D2InventoryStrc * other = Inv::CreatePlayerInventory(nullptr, nullptr);
     D2cTestItem * it = D2cMakeItem(0, 55);
-    CHECK(Inv::CheckDoItemBelongToInventory(inv, &it->u) == 0);
+    CHECK(Inv::INVENTORYHasItemTest(inv, &it->u) == 0);
     Inv::SetCursorItem(inv, &it->u);
     CHECK(Inv::INVENTORYGetHandItem(inv) == &it->u);
     CHECK(Node(it).hContainer == inv);
-    CHECK(Inv::CheckDoItemBelongToInventory(inv, &it->u) == 1);
-    CHECK(Inv::CheckDoItemBelongToInventory(other, &it->u) == 0);
+    CHECK(Inv::INVENTORYHasItemTest(inv, &it->u) == 1);
+    CHECK(Inv::INVENTORYHasItemTest(other, &it->u) == 0);
     CHECK(Inv::IsItemOwnedBy(inv, &it->u) == &it->u);
     CHECK(Inv::IsItemOwnedBy(other, &it->u) == nullptr);
     CHECK(Inv::RemoveItem(other, &it->u) == nullptr);
@@ -185,14 +185,14 @@ TEST_CASE("d2common: the cursor item belongs to the inventory until it is let go
     CHECK(Inv::INVENTORYGetHandItem(inv) == nullptr);
     CHECK(Node(it).hContainer == nullptr);
     CHECK(it->data.nPlayerGUID == -1);
-    CHECK(Inv::CheckDoItemBelongToInventory(inv, &it->u) == 0);
+    CHECK(Inv::INVENTORYHasItemTest(inv, &it->u) == 0);
 
     // A non-item is ignored.
     UNIT * pl = MakePlayer(0, 1);
     Inv::SetCursorItem(inv, pl);
     CHECK(Inv::INVENTORYGetHandItem(inv) == nullptr);
-    CHECK(Inv::CheckDoItemBelongToInventory(inv, pl) == 0);
-    CHECK(Inv::CheckDoItemBelongToInventory(nullptr, &it->u) == 0);
+    CHECK(Inv::INVENTORYHasItemTest(inv, pl) == 0);
+    CHECK(Inv::INVENTORYHasItemTest(nullptr, &it->u) == 0);
     Inv::SetCursorItem(inv, &it->u);
     Inv::FreeInventory(inv);   // frees with the cursor item still held
     CHECK(Node(it).hContainer == nullptr);
@@ -218,16 +218,16 @@ TEST_CASE("d2common: the primary weapon GUID follows SetOrClearCursorItem") {
     free(b);
 }
 
-// PutItemInInventory only lists items in an item's own inventory (sockets): x is the slot number.
+// INVENTORYAddItem only lists items in an item's own inventory (sockets): x is the slot number.
 TEST_CASE("d2common: items put into an item's inventory are chained in order") {
     D2cTestItem * host = D2cMakeItem(0, 1);
     D2InventoryStrc * inv = Inv::CreatePlayerInventory(nullptr, &host->u);
     D2cTestItem * r1 = D2cMakeItem(0, 2);
     D2cTestItem * r2 = D2cMakeItem(0, 3);
     D2cTestItem * r3 = D2cMakeItem(0, 4);
-    CHECK(Inv::PutItemInInventory(inv, &r1->u, 0) == 1);
-    CHECK(Inv::PutItemInInventory(inv, &r2->u, 0) == 1);
-    CHECK(Inv::PutItemInInventory(inv, &r3->u, 0) == 1);
+    CHECK(Inv::INVENTORYAddItem(inv, &r1->u, 0) == 1);
+    CHECK(Inv::INVENTORYAddItem(inv, &r2->u, 0) == 1);
+    CHECK(Inv::INVENTORYAddItem(inv, &r3->u, 0) == 1);
     CHECK(Inv::ItemItemsInItem(inv) == 3);
     CHECK(Inv::GetFirstItem(inv) == &r1->u);
     CHECK(Inv::GetLastItem(inv) == &r3->u);
@@ -251,21 +251,21 @@ TEST_CASE("d2common: items put into an item's inventory are chained in order") {
 
     // Putting an item listed elsewhere moves it.
     D2InventoryStrc * inv2 = Inv::CreatePlayerInventory(nullptr, &r2->u);
-    CHECK(Inv::PutItemInInventory(inv2, &r3->u, 0) == 1);
+    CHECK(Inv::INVENTORYAddItem(inv2, &r3->u, 0) == 1);
     CHECK(Inv::ItemItemsInItem(inv) == 1);
     CHECK(Inv::GetLastItem(inv) == &r1->u);
-    CHECK(Inv::CheckDoItemBelongToInventory(inv2, &r3->u) == 1);
+    CHECK(Inv::INVENTORYHasItemTest(inv2, &r3->u) == 1);
 
     // A player's or an ownerless inventory takes nothing this way, yet answers 1.
     UNIT * pl = MakePlayer(0, 9);
     D2InventoryStrc * plInv = Inv::CreatePlayerInventory(nullptr, pl);
-    CHECK(Inv::PutItemInInventory(plInv, &r2->u, 0) == 1);
+    CHECK(Inv::INVENTORYAddItem(plInv, &r2->u, 0) == 1);
     CHECK(Inv::ItemItemsInItem(plInv) == 0);
     D2InventoryStrc * loose = Inv::CreatePlayerInventory(nullptr, nullptr);
-    CHECK(Inv::PutItemInInventory(loose, &r2->u, 0) == 1);
+    CHECK(Inv::INVENTORYAddItem(loose, &r2->u, 0) == 1);
     CHECK(Inv::ItemItemsInItem(loose) == 0);
-    CHECK(Inv::PutItemInInventory(inv, pl, 0) == 0);
-    CHECK(Inv::PutItemInInventory(nullptr, &r2->u, 0) == 0);
+    CHECK(Inv::INVENTORYAddItem(inv, pl, 0) == 0);
+    CHECK(Inv::INVENTORYAddItem(nullptr, &r2->u, 0) == 0);
 
     // FreeRecursiveInventorysWithChilds empties the list and clears the cursor and weapon.
     inv->dwPrimaryWeaponGUID = 2;
@@ -304,12 +304,12 @@ TEST_CASE("d2common: small item helpers on inventories") {
 
     D2InventoryStrc * inv = Inv::CreatePlayerInventory(nullptr, nullptr);
     it->path.nPosX = 6;
-    CHECK(Inv::IsItemLocationValid(inv, &it->u) == 6);
+    CHECK(Inv::INVENTORYGetItemBodyLocation(inv, &it->u) == 6);
     CHECK(Inv::GetItemXPosition(inv, &it->u) == 6);
     it->path.nPosX = 11;   // the swap slots (x 11 and 12) are not body locations
-    CHECK(Inv::IsItemLocationValid(inv, &it->u) == 0);
+    CHECK(Inv::INVENTORYGetItemBodyLocation(inv, &it->u) == 0);
     CHECK(Inv::GetItemXPosition(inv, &it->u) == 11);
-    CHECK(Inv::IsItemLocationValid(inv, pl) == 0);
+    CHECK(Inv::INVENTORYGetItemBodyLocation(inv, pl) == 0);
     CHECK(Inv::INVENTORYGetBodyItemByLocation(inv, 13) == nullptr);
     CHECK(Inv::INVENTORYGetBodyItemByLocation(inv, 4) == nullptr);   // allocates the empty body grid
     CHECK(inv->nGridCount == 1);

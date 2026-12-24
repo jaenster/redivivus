@@ -154,7 +154,7 @@ TEST_CASE("d2game players: 0x3B raises a skill only with a point and its require
     CHECK(Send(tPlayer, {0x3b, 37, 0}) == kOk);  // Warmth (37), level 1
     D2SkillStrc * pWarmth = D2Common::Skills::GetSkillByEnum(pUnit, (eD2Skills)37);
     REQUIRE(pWarmth != nullptr);
-    CHECK(D2Common::Skills::GetSkillLevel(pUnit, pWarmth, 0) == 1);
+    CHECK(D2Common::Skills::SkillsGetLevel(pUnit, pWarmth, 0) == 1);
     CHECK(Stat(pUnit, STATS_NEWSKILLS) == 1);
     CHECK(Send(tPlayer, {0x3b, 64, 0}) != kOk);
     CHECK(D2Common::Skills::GetSkillByEnum(pUnit, (eD2Skills)64) == nullptr);

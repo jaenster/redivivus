@@ -162,7 +162,7 @@ TEST_CASE("skills: an identify scroll identifies an unidentified item the player
     UNIT * pItem = d2game_items::GiveItem(tHero.pPlayer, "hax", 0, 0, true, QUALITY_MAGIC);
     REQUIRE(pItem != nullptr);
     D2Common::ITEMS::Items::EditItemDataItemFlag(pItem, ITEM_FLAG_IDENTIFIED, 0);
-    REQUIRE_FALSE(D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEM_FLAG_IDENTIFIED, 0, (char *)__FILE__));
+    REQUIRE_FALSE(D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pItem, ITEM_FLAG_IDENTIFIED, 0, (char *)__FILE__));
     // misc.txt isc: pSpell 1. Used from the inventory, DispatchItemSpell runs the spell's init
     // (ItemSpellInitUseStackable: the scroll goes to the cursor) and returns 0; the click on the target
     // then runs IdentifyScrollSpell, which identifies an unidentified item in the user's inventory and
@@ -170,7 +170,7 @@ TEST_CASE("skills: an identify scroll identifies an unidentified item the player
     UNIT * pScroll = d2game_items::NewItem("isc");
     REQUIRE(pScroll != nullptr);
     CHECK(SkItem::IdentifyScrollSpell(Game(), tHero.pPlayer, pScroll, pItem, 0, 0, (eD2Skills)0));
-    CHECK(D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEM_FLAG_IDENTIFIED, 0, (char *)__FILE__));
+    CHECK(D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pItem, ITEM_FLAG_IDENTIFIED, 0, (char *)__FILE__));
     CHECK_FALSE(SkItem::IdentifyScrollSpell(Game(), tHero.pPlayer, pScroll, pItem, 0, 0, (eD2Skills)0));
     d2game_items::FreeItem(pScroll);
 }

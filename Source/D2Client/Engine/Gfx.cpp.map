@@ -1109,7 +1109,7 @@
         "GetColorFromCurrentPallete",
         "GetAnimOrSeqMode",
         "GetStateTransformGfx",
-        "GetMaxLifeFromUnit",
+        "StatsGetCurrentMaxHP",
         "StatsGetCurrentStat"
       ],
       "usedTypes": [
@@ -1147,7 +1147,7 @@
         "GetDC6Height",
         "IsDC6BlockOnScreen",
         "GetItemColor",
-        "CheckItemFlag",
+        "ITEMSDataTestFlagsDebug",
         "DrawImage",
         "GetDC6Width",
         "DrawUnitStates"

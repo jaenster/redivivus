@@ -67,9 +67,9 @@ ROOM * __fastcall DungeonFindRoomGame(ROOM * pRoom, int32_t nX, int32_t nY) {
 
 // The two units' half sizes added, as the distance tests use it.
 static inline int32_t GetUnitsHalfSizeSum(UNIT * pUnit, UNIT * pUnit2) {
-    uint32_t nUnitSize = Units::GetUnitSizeX(pUnit);
+    uint32_t nUnitSize = Units::UnitCalculateSizeX(pUnit);
     uint32_t nUnitHalfSize = nUnitSize / 2;
-    uint32_t nUnit2Size = Units::GetUnitSizeX(pUnit2);
+    uint32_t nUnit2Size = Units::UnitCalculateSizeX(pUnit2);
     uint32_t nUnit2HalfSize = nUnit2Size / 2;
     int32_t nHalfSizeSum = nUnitHalfSize + nUnit2HalfSize;
     return nHalfSizeSum < 0 ? -nHalfSizeSum : nHalfSizeSum;
@@ -153,8 +153,8 @@ int32_t __stdcall GetDistanceBetweenUnits(UNIT * pUnit, UNIT * pUnit2) {
       nAbsY = -nAbsY;
     }
 
-    int32_t nUnitSize = Units::GetUnitSizeX(pUnit);
-    int32_t nUnit2Size = Units::GetUnitSizeX(pUnit2);
+    int32_t nUnitSize = Units::UnitCalculateSizeX(pUnit);
+    int32_t nUnit2Size = Units::UnitCalculateSizeX(pUnit2);
     if (nAbsX < 8 && nAbsY < 8 && nUnitSize < 4 && nUnit2Size < 4) {
       int32_t nDistance = gnCollisionGridMaxNodes[nAbsX + 8 * nAbsY];
       if (nDistance < 0) {
@@ -192,8 +192,8 @@ int32_t __stdcall GetCollisionDistance(UNIT * pUnit, UNIT * pTarget) {
     int32_t nAbsX = nDistX >= 0 ? nDistX : -nDistX;
     int32_t nDistY = Units::GetYPosFromDynamicPathUnitInline(pTarget) - Units::GetYPosFromDynamicPathUnitInline(pUnit);
     int32_t nAbsY = nDistY < 0 ? -nDistY : nDistY;
-    int32_t nUnitSize = Units::GetUnitSizeX(pUnit);
-    int32_t nTargetSize = Units::GetUnitSizeX(pTarget);
+    int32_t nUnitSize = Units::UnitCalculateSizeX(pUnit);
+    int32_t nTargetSize = Units::UnitCalculateSizeX(pTarget);
     nAbsX = nAbsX - nUnitSize / 2 - nTargetSize / 2;
     nAbsY = nAbsY - nUnitSize / 2 - nTargetSize / 2;
     if (nAbsX < 0) {
@@ -320,7 +320,7 @@ static D2_FORCEINLINE int COLLISION_ScanAbs(int n) {
 }
 
 UNIT * __stdcall FindNearbyUnitByCallback(UNIT * pUnit, pfnUnitProximityTest pfnCallback, void * pCallbackParam) {
-    const int nUnitSizeX = Units::GetUnitSizeX(pUnit);
+    const int nUnitSizeX = Units::UnitCalculateSizeX(pUnit);
     if (nUnitSizeX < 1 || nUnitSizeX > 3) {
       return nullptr;
     }
@@ -331,8 +331,8 @@ UNIT * __stdcall FindNearbyUnitByCallback(UNIT * pUnit, pfnUnitProximityTest pfn
       return nullptr;
     }
 
-    int nPosX = Units::GetXPosFromDynamicPathUnit(pUnit);
-    int nPosY = Units::GetYPosFromDynamicPathUnit(pUnit);
+    int nPosX = Units::UnitGetGameX(pUnit);
+    int nPosY = Units::UnitGetGameY(pUnit);
     ROOM** ppAdjacentRooms;
     int32_t nAdjacentRoomCount;
     DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pUnitRoom, &ppAdjacentRooms, &nAdjacentRoomCount);
@@ -346,7 +346,7 @@ UNIT * __stdcall FindNearbyUnitByCallback(UNIT * pUnit, pfnUnitProximityTest pfn
           continue;
         }
 
-        int nCandidateSizeX = Units::GetUnitSizeX(pCandidate);
+        int nCandidateSizeX = Units::UnitCalculateSizeX(pCandidate);
         if (nCandidateSizeX >= 3) {
           nCandidateSizeX = 3;
         } else if (nCandidateSizeX <= 0) {
@@ -446,7 +446,7 @@ UNIT * __stdcall CallCollisionFunc(ROOM * pRoom, int32_t nX, int32_t nY, fpMissi
 
       for (UNIT* pUnit = ppAdjRooms[nRoom]->pUnitList; pUnit; pUnit = pUnit->ptRoomNext) {
         if (IsUnitTargetable(pUnit)) {
-          int32_t nUnitSize = Units::GetUnitSizeX(pUnit);
+          int32_t nUnitSize = Units::UnitCalculateSizeX(pUnit);
           if (nUnitSize >= 3) {
             nUnitSize = 3;
           } else if (nUnitSize <= 0) {

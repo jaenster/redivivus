@@ -17,7 +17,7 @@ namespace {
 
 namespace MM = D2Game::Monster::MonsterMode;
 
-// monstats.txt rows: zombie1, sandleaper1 (BaseId 78, the one IsSandLeaper takes), siegebeast1
+// monstats.txt rows: zombie1, sandleaper1 (BaseId 78, the one MonsterUtilTestModeMove takes), siegebeast1
 // (BaseId 441 MonsterUnitBeast: Skill1 Siege Beast Stomp in Sk1mode A2).
 constexpr int kZombie = 5;
 constexpr int kSandLeaper = 78;
@@ -98,7 +98,7 @@ TEST_CASE("ai4 mode: the death update ends at once, a sand leaper's only at its 
     Field f(1, "ai4mod3");
     REQUIRE(f.Ok());
     ::SGAMEDATA * pGame = f.Game();
-    // MonmodeUpdateDeath (mac 001dc90c): not a sand leaper (IsSandLeaper, BaseId 0x4e) goes to Dead
+    // MonmodeUpdateDeath (mac 001dc90c): not a sand leaper (MonsterUtilTestModeMove, BaseId 0x4e) goes to Dead
     // (0xc) on the first call.
     UNIT * pZombie = f.Spawn(kZombie, 4, -1, 0x4503);
     REQUIRE(pZombie != nullptr);
@@ -108,7 +108,7 @@ TEST_CASE("ai4 mode: the death update ends at once, a sand leaper's only at its 
     // A sand leaper plays its death cycle out first.
     UNIT * pLeaper = f.Spawn(kSandLeaper, -4, 1, 0x4504);
     REQUIRE(pLeaper != nullptr);
-    REQUIRE(D2Common::Monsters::MONSTERS::IsSandLeaper(pLeaper, 0));
+    REQUIRE(D2Common::Monsters::MONSTERS::MonsterUtilTestModeMove(pLeaper, 0));
     ToMode(pGame, pLeaper, kModeDeath);
     int nCalls = 0;
     while (Mode(pLeaper) == kModeDeath && nCalls < 512) {
