@@ -17,7 +17,7 @@ D2ItemTypesTxt * TypeRow(int nType) {
     return nType >= 0 && nType < pTables->nTxtItemTypesSize ? pTables->pTxtItemTypes + nType : nullptr;
 }
 
-D2UnitStrc * Make(int32_t nClassId) {
+UNIT * Make(int32_t nClassId) {
     return Drop::CreateFromTemplate(nullptr, nClassId, Town().pGame, 0, QUALITY_NORMAL, FALSE, FALSE, 30, 1, 0x1234, 0x5678);
 }
 
@@ -39,11 +39,11 @@ TEST_CASE("d2game objects: auto-equip puts every items.txt row on its itemtypes.
             continue;
         }
         CAPTURE(nClass);
-        D2UnitStrc * pItem = Make(nClass);
+        UNIT * pItem = Make(nClass);
         if (!pItem) {
             continue;
         }
-        CItems::EditItemDataItemFlag(pItem, ITEMFLAG_IDENTIFIED, 1);
+        CItems::EditItemDataItemFlag(pItem, ITEM_FLAG_IDENTIFIED, 1);
         uint32_t nLoc = 0;
         const BOOL bFound = IMode::FindBestBodyLocForItem(tHero.pPlayer, pItem, &nLoc, 1);
         // FindBestBodyLocForItem with bAutoEquip: no slot for a type whose BodyLoc1 is none, for a
@@ -59,14 +59,14 @@ TEST_CASE("d2game objects: auto-equip puts every items.txt row on its itemtypes.
         REQUIRE(bFound);
         CHECK(nLoc == pType->bodyloc1);
         REQUIRE(IMode::EquipItemAtBestBodyLoc(Town().pGame, tHero.pPlayer, pItem, 1));
-        CHECK(Inv::GetItemByGridOffset(pInv, (eD2BodyLoc)nLoc) == pItem);
-        CHECK(ModeOf(pItem) == eD2ItemAnimMode_ns::Equipment);
+        CHECK(Inv::INVENTORYGetBodyItemByLocation(pInv, (EINVBODYLOC)nLoc) == pItem);
+        CHECK(ModeOf(pItem) == ITEM_MODE_INVBODY);
         CHECK((pItem->eUnitFlags & UNITFLAG_TARGETABLE) == 0);
         nWorn++;
         uint32_t bBad = 0;
-        REQUIRE(IMode::TakeItemFromBodyLoc(Town().pGame, tHero.pPlayer, (eD2BodyLoc)nLoc, 0, &bBad));
+        REQUIRE(IMode::TakeItemFromBodyLoc(Town().pGame, tHero.pPlayer, (EINVBODYLOC)nLoc, 0, &bBad));
         CHECK(Inv::INVENTORYGetHandItem(pInv) == pItem);
-        CHECK(Inv::GetItemByGridOffset(pInv, (eD2BodyLoc)nLoc) == nullptr);
+        CHECK(Inv::INVENTORYGetBodyItemByLocation(pInv, (EINVBODYLOC)nLoc) == nullptr);
         Inv::SetCursorItem(pInv, nullptr);
         FreeItem(pItem);
     }
@@ -83,13 +83,13 @@ TEST_CASE("d2game objects: a second ring goes to the other hand and a third find
     // itemtypes.txt Ring: BodyLoc1 rrin (6), BodyLoc2 lrin (7).
     CHECK(pType->bodyloc1 == 6);
     CHECK(pType->bodyloc2 == 7);
-    D2UnitStrc * aRings[3];
+    UNIT * aRings[3];
     uint32_t aLoc[3] = {0, 0, 0};
     BOOL aFound[3];
     for (int i = 0; i < 3; i++) {
         aRings[i] = NewItem("rin");
         REQUIRE(aRings[i] != nullptr);
-        CItems::EditItemDataItemFlag(aRings[i], ITEMFLAG_IDENTIFIED, 1);
+        CItems::EditItemDataItemFlag(aRings[i], ITEM_FLAG_IDENTIFIED, 1);
         aFound[i] = IMode::FindBestBodyLocForItem(tHero.pPlayer, aRings[i], &aLoc[i], 1);
         if (aFound[i]) {
             REQUIRE(IMode::EquipItemAtBestBodyLoc(Town().pGame, tHero.pPlayer, aRings[i], 1));

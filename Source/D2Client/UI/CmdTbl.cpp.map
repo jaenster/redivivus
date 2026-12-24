@@ -75,7 +75,7 @@
         "ShowEscMenu",
         "IsAnyNpcDialogOpen",
         "IsScrollingTextActive",
-        "GetUIFlag",
+        "UIVisible",
         "RestoreUIState",
         "CloseActivePanels",
         "ShowMenu"
@@ -139,7 +139,7 @@
       "namespace": "D2Client::UI::CmdTbl",
       "calledFunctions": [
         "SwapWeaponSet",
-        "GetUIFlag",
+        "UIVisible",
         "SwapWeaponSet"
       ],
       "dh": "4ce14854"
@@ -537,7 +537,7 @@
       ]
     },
     {
-      "name": "GetKeyForCommand",
+      "name": "CmdTblGetCmd",
       "address": "00469aa0",
       "lines": [
         {
@@ -547,7 +547,7 @@
       ],
       "namespace": "D2Client::UI::CmdTbl",
       "calledFunctions": [
-        "GetKeyForCommand"
+        "CmdTblGetCmd"
       ],
       "usedTypes": [
         "PD2KeyBindSlot",
@@ -832,7 +832,7 @@
       ],
       "usedTypes": [
         "D2KeyBindStrc",
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "int32_t"
       ],
       "dh": "e6b0dde1",
@@ -862,7 +862,7 @@
       ],
       "usedTypes": [
         "D2KeyBindStrc",
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "int32_t"
       ],
       "dh": "65fb929e",

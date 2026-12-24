@@ -84,7 +84,7 @@ void SetOption(int nOption, intptr_t nValue);
 }
 using D2gfx::D2GFX::SetOption;
 // 1.14d mac: 002b4b72
-int D2GFX_SwitchModule(int nVideoMode, int bFullScreen, int nStage);
+int D2GfxSwitchModule(int nVideoMode, int bFullScreen, int nStage);
 // 1.14d mac: 002b4d60
 // The display state D2gfx is in: 1 full screen, 0 windowed.
 int FUN_002b4d60(void);
@@ -203,7 +203,7 @@ int FUN_0019c96e(Boolean bFullScreen) {
     }
     if (bFullScreen) {
         int nVideoMode = g_nMacVideoMode;
-        if (!D2GFX_SwitchModule(nVideoMode, 1, 1))
+        if (!D2GfxSwitchModule(nVideoMode, 1, 1))
             MAC_ResetVideoSettingsAndExit();
         CLIENT_SetRendererMode(nVideoMode, 1);
         g_tMacDisplayState.b0A = 0;
@@ -212,12 +212,12 @@ int FUN_0019c96e(Boolean bFullScreen) {
         g_tMacDisplayState.b0D = 0;
         g_tMacDisplayState.bFullScreen = 1;
         MAC_ApplyDisplayModuleSettings();
-        if (!D2GFX_SwitchModule(nVideoMode, 1, 2))
+        if (!D2GfxSwitchModule(nVideoMode, 1, 2))
             MAC_ResetVideoSettingsAndExit();
     } else {
-        if (!D2GFX_SwitchModule(g_nMacVideoMode, 0, 1)) {
+        if (!D2GfxSwitchModule(g_nMacVideoMode, 0, 1)) {
             g_nMacVideoMode = 2;
-            if (!D2GFX_SwitchModule(2, 0, 1))
+            if (!D2GfxSwitchModule(2, 0, 1))
                 MAC_ResetVideoSettingsAndExit();
         }
         CLIENT_SetRendererMode(g_nMacVideoMode, 0);
@@ -227,7 +227,7 @@ int FUN_0019c96e(Boolean bFullScreen) {
         g_tMacDisplayState.b0D = 0;
         g_tMacDisplayState.bFullScreen = 0;
         MAC_ApplyDisplayModuleSettings();
-        if (!D2GFX_SwitchModule(g_nMacVideoMode, 0, 2))
+        if (!D2GfxSwitchModule(g_nMacVideoMode, 0, 2))
             MAC_ResetVideoSettingsAndExit();
     }
     D2Win::Src::D2WinSmack::SetKeepTempFile();

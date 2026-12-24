@@ -29,7 +29,7 @@ public:
     /* 0x0C */ int nCurGatewayIdx; // Current gateway index; returned by CurGateway(), set by SetCurGateway()
     /* 0x10 */ char * pGatewayData; // Allocated buffer containing raw registry gateway list data
     /* 0x14 */ uint32_t nGatewayDataSize; // Size in bytes of pGatewayData buffer
-    /* 0x18 */ uint32_t nFormatVersion; // Parsed version number from list header; must be >= 1000 or list is auto-deleted
+    /* 0x18 */ uint32_t regionListVersion; // Parsed version number from list header; must be >= 1000 or list is auto-deleted
     /* 0x1C */ int bIsOverride; // 1 = loaded from Override Battle.net gateways key; 0 = default Diablo II key
     /* 0x20 */ void * pRealmsData; // Realms.bin loaded into memory; iterated as double-null-terminated string list
 
@@ -54,7 +54,7 @@ private:
     int32_t GetSystemTimeZone();
     const char * Nth(int nIndex);
     // Reads the gateway REG_MULTI_SZ via Storm SRegLoadData(key="Configuration",
-    // value=szValueName) into pGatewayData, nGatewayDataSize and nFormatVersion (strtoul of the
+    // value=szValueName) into pGatewayData, nGatewayDataSize and regionListVersion (strtoul of the
     // first string). Two clients sharing one wineprefix contend on HKCU user.reg -> the 2nd reads
     // EMPTY -> Load falls to UpdateGatewaysFromIni -> assert (see 0x518850).
     void GetGatewayList(const char * szValueName);

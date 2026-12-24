@@ -23,8 +23,8 @@ namespace Trade = D2Game::PLAYER::PlayerTrade;
 constexpr int32_t kCancel = 2;
 constexpr int32_t kAcceptRequest = 3;
 
-D2UnitDataPlayerStrc * Data(D2UnitStrc * pPlayer) {
-    return D2Common::Units::GetPlayerData(pPlayer);
+D2UnitDataPlayerStrc * Data(UNIT * pPlayer) {
+    return D2Common::Units::UnitGetPlayerInfo(pPlayer);
 }
 
 bool Has(const std::string & s, std::initializer_list<uint8_t> aBytes) {
@@ -34,8 +34,8 @@ bool Has(const std::string & s, std::initializer_list<uint8_t> aBytes) {
 struct TradePair {
     Hero tA{0, "tradera"};
     Hero tB{1, "traderb"};
-    D2UnitStrc * A() { return tA.pPlayer; }
-    D2UnitStrc * B() { return tB.pPlayer; }
+    UNIT * A() { return tA.pPlayer; }
+    UNIT * B() { return tB.pPlayer; }
     bool Ok() const { return tA.pPlayer && tB.pPlayer; }
     // A asks, B accepts: both get a trade copy (sInitCopyInventoryForTrade) and state 3.
     void Open() {
@@ -65,11 +65,11 @@ TEST_CASE("d2game player: moving an item in an open trade resets both sides") {
     ITEMS_TEST_REQUIRE_TOWN();
     TradePair t;
     REQUIRE(t.Ok());
-    D2UnitStrc * pSword = GiveItem(t.A(), "ssd", 0, 0);
+    UNIT * pSword = GiveItem(t.A(), "ssd", 0, 0);
     REQUIRE(pSword != nullptr);
     t.Open();
-    REQUIRE(Data(t.A())->pTradeCopyInventory != nullptr);
-    REQUIRE(Data(t.B())->pTradeCopyInventory != nullptr);
+    REQUIRE(Data(t.A())->hTrade != nullptr);
+    REQUIRE(Data(t.B())->hTrade != nullptr);
     t.Drain();
     CHECK(Trade::PlrTradeCheckAndInitiateTrade(Town().pGame, t.A(), pSword) == 1);
     CHECK(Data(t.A())->dwTradeState == 7);
@@ -89,10 +89,10 @@ TEST_CASE("d2game player: monster items, held quest items and a full cube cannot
     ITEMS_TEST_REQUIRE_TOWN();
     TradePair t;
     REQUIRE(t.Ok());
-    D2UnitStrc * pRing = GiveItem(t.A(), "rin", 0, 0, true, QUALITY_MAGIC);
-    D2UnitStrc * pViper = GiveItem(t.A(), "vip", 0, 0, true);
-    D2UnitStrc * pStaff = GiveItem(t.A(), "msf", 0, 0, true);
-    D2UnitStrc * pCube = GiveItem(t.A(), "box", 0, 0, true);
+    UNIT * pRing = GiveItem(t.A(), "rin", 0, 0, true, QUALITY_MAGIC);
+    UNIT * pViper = GiveItem(t.A(), "vip", 0, 0, true);
+    UNIT * pStaff = GiveItem(t.A(), "msf", 0, 0, true);
+    UNIT * pCube = GiveItem(t.A(), "box", 0, 0, true);
     REQUIRE(pRing != nullptr);
     REQUIRE(pViper != nullptr);
     REQUIRE(pStaff != nullptr);
@@ -103,9 +103,9 @@ TEST_CASE("d2game player: monster items, held quest items and a full cube cannot
     t.Drain();
     CHECK(Trade::PlrTradeCheckAndInitiateTrade(Town().pGame, t.A(), pViper) == 1);
     CHECK(Trade::PlrTradeCheckAndInitiateTrade(Town().pGame, t.A(), pStaff) == 0);
-    CItems::EditItemDataItemFlag(pRing, ITEMFLAG_MONSTER, 1);
+    CItems::EditItemDataItemFlag(pRing, ITEM_FLAG_MONSTER, 1);
     CHECK(Trade::PlrTradeCheckAndInitiateTrade(Town().pGame, t.A(), pRing) == 0);
-    CItems::EditItemDataItemFlag(pRing, ITEMFLAG_MONSTER, 0);
+    CItems::EditItemDataItemFlag(pRing, ITEM_FLAG_MONSTER, 0);
     t.Drain();
     CHECK(Trade::PlrTradeCheckAndInitiateTrade(Town().pGame, t.A(), pCube) == 0);
     const std::string s = t.tA.TakePackets();
@@ -120,7 +120,7 @@ TEST_CASE("d2game player: the trade item check outside an open trade") {
     ITEMS_TEST_REQUIRE_TOWN();
     TradePair t;
     REQUIRE(t.Ok());
-    D2UnitStrc * pSword = GiveItem(t.A(), "ssd", 0, 0);
+    UNIT * pSword = GiveItem(t.A(), "ssd", 0, 0);
     REQUIRE(pSword != nullptr);
     CHECK(Trade::PlrTradeCheckAndInitiateTrade(Town().pGame, t.A(), pSword) == 1);
     Data(t.A())->dwTradeState = 5;
@@ -133,7 +133,7 @@ TEST_CASE("d2game player: the trade item check outside an open trade") {
     D2Game::UNIT::SUnit::ClearInteractInfo(t.A());
     Trade::CheckIfCanStartTradeWithPlayer(Town().pGame, t.A(), t.B());
     REQUIRE(Trade::IsInteractingWithPlayer(Town().pGame, t.A(), 0) == 1);
-    REQUIRE(Data(t.B())->pTradeCopyInventory == nullptr);
+    REQUIRE(Data(t.B())->hTrade == nullptr);
     CHECK(Trade::PlrTradeCheckAndInitiateTrade(Town().pGame, t.A(), pSword) == 0);
     Trade::ClickButton(Town().pGame, t.B(), kCancel, 0);
     CHECK(Trade::IsInteractingWithPlayer(Town().pGame, t.A(), 0) == 0);
@@ -147,13 +147,13 @@ TEST_CASE("d2game player: taking an item off the trade screen locks the accept f
     TradePair t;
     REQUIRE(t.Ok());
     t.Open();
-    REQUIRE(Data(t.A())->pTradeCopyInventory != nullptr);
+    REQUIRE(Data(t.A())->hTrade != nullptr);
     t.Drain();
     const uint32_t nBefore = GetTickCount();
     Trade::TradeTransferItemToCursor(Town().pGame, t.A(), nullptr);
     const uint32_t nAfter = GetTickCount();
-    for (D2UnitStrc * p : {t.A(), t.B()}) {
-        const uint32_t nLock = Data(p)->pTradeCopyInventory->dwAcceptLockEndTick;
+    for (UNIT * p : {t.A(), t.B()}) {
+        const uint32_t nLock = Data(p)->hTrade->dwAcceptLockEndTick;
         CHECK(nLock - nBefore >= 10000u);
         CHECK(nLock - nBefore <= 10000u + (nAfter - nBefore));
     }
@@ -170,7 +170,7 @@ TEST_CASE("d2game player: taking an item off the trade screen locks the accept f
     // A player busy with an item.
     Hero tC(2, "traderc");
     REQUIRE(tC.pPlayer != nullptr);
-    D2UnitStrc * pSword = GiveItem(tC.pPlayer, "ssd", 0, 0);
+    UNIT * pSword = GiveItem(tC.pPlayer, "ssd", 0, 0);
     REQUIRE(pSword != nullptr);
     D2Game::UNIT::SUnit::SetInteractInfo(tC.pPlayer, UNIT_ITEM, UnitGetId(pSword));
     tC.TakePackets();
@@ -185,7 +185,7 @@ TEST_CASE("d2game player: a trading player with belt items fails the trade item 
     ITEMS_TEST_REQUIRE_TOWN();
     TradePair t;
     REQUIRE(t.Ok());
-    D2UnitStrc * pPotion = GiveItem(t.A(), "hp1", 0, 0, true);
+    UNIT * pPotion = GiveItem(t.A(), "hp1", 0, 0, true);
     REQUIRE(pPotion != nullptr);
     CHECK(Trade::IsInteractingWithPlayer(Town().pGame, t.A(), 0) == 0);
     D2Game::UNIT::SUnit::SetInteractInfo(t.A(), UNIT_PLAYER, UnitGetId(t.B()));
@@ -195,7 +195,7 @@ TEST_CASE("d2game player: a trading player with belt items fails the trade item 
     REQUIRE(IMode::TakeItemToCursor(Town().pGame, t.A(), UnitGetId(pPotion), &nResult, 1, 0, nullptr, 0));
     BOOL bBad = 0;
     REQUIRE(D2Game::ITEMS::ItemMode::TryPlaceInBelt(Town().pGame, t.A(), UnitGetId(pPotion), 0, 1, &bBad));
-    REQUIRE(UnitGetMode(pPotion) == eD2ItemAnimMode_ns::Belt);
+    REQUIRE(UnitGetMode(pPotion) == ITEM_MODE_INVBELT);
     CHECK(Trade::CheckNoEquippedTradeItems(Town().pGame, t.A()) == 0);
     // A partner GUID that names no player.
     D2Game::UNIT::SUnit::ClearInteractInfo(t.A());

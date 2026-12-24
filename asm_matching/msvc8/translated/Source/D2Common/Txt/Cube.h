@@ -16,7 +16,7 @@
 
 // Forward declarations
 struct D2PoolManagerStrc;
-struct D2UnitStrc;
+struct UNIT;
 
 // Data types
 #ifndef D2_DEFINED_D2CubeInputStrc
@@ -96,41 +96,41 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2CubeMainTxt {
 
 namespace D2Common { namespace Txt { namespace Cube {
 
-extern struct D2CubeMainTxt * pTxtCubeMain;
+extern struct D2CubeMainTxt * sgptCubeRecipes;
 
 }}} // namespace D2Common::Txt::Cube
 
 namespace D2Common { namespace Txt { namespace Cube {
 
 // Function declarations
-// Returns a pointer to a cube recipe by index. Validates index against nTxtCubeMainSize and returns pTxtCubeMain[index]. Returns NULL if index is out of bounds.
+// Returns a pointer to a cube recipe by index. Validates index against sgnNumCubeRecipes and returns sgptCubeRecipes[index]. Returns NULL if index is out of bounds.
 struct D2CubeMainTxt * __stdcall GetRecipeByIndex(int32_t nIndex);
-// Returns the total number of cube recipes loaded from CubMain.txt. Returns nTxtCubeMainSize global.
+// Returns the total number of cube recipes loaded from CubMain.txt. Returns sgnNumCubeRecipes global.
 int32_t __stdcall GetRecipeCount();
-void __stdcall DebugTraceHitRoll(struct D2UnitStrc * pUnit, uint32_t dwParam2);
+void __stdcall DebugTraceHitRoll(struct UNIT * pUnit, uint32_t dwParam2);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
-void __fastcall FieldTblsFreePlayerData(struct D2UnitStrc * pUnit);
-void __fastcall FieldTblsFreePlayerData2(struct D2UnitStrc * pUnit);
-void __fastcall FieldTblsFreePlayerData3(struct D2UnitStrc * pUnit);
-void __fastcall FieldTblsFreePlayerData4(struct D2UnitStrc * pUnit);
-void __fastcall FieldTblsFreePlayerData5(struct D2UnitStrc * pUnit);
-void __fastcall FieldTblsFreePlayerData6(struct D2UnitStrc * pUnit);
-void __fastcall FieldTblsFreePlayerData7(struct D2UnitStrc * pUnit);
-void __stdcall FieldTblsAllocPlayerData(struct D2UnitStrc * dwUnused);
+void __fastcall FieldTblsFreePlayerData(struct UNIT * pUnit);
+void __fastcall FieldTblsFreePlayerData2(struct UNIT * pUnit);
+void __fastcall FieldTblsFreePlayerData3(struct UNIT * pUnit);
+void __fastcall FieldTblsFreePlayerData4(struct UNIT * pUnit);
+void __fastcall FieldTblsFreePlayerData5(struct UNIT * pUnit);
+void __fastcall FieldTblsFreePlayerData6(struct UNIT * pUnit);
+void __fastcall FieldTblsFreePlayerData7(struct UNIT * pUnit);
+void __stdcall FieldTblsAllocPlayerData(struct UNIT * dwUnused);
 int32_t __stdcall GetCharTemplateTxtRecordCount();
 // Wrapper for parsing a single input item field from CubMain.txt. Calls sParseInputItem to populate a D2CubeInputStrc at the specified index in the recipe's pInputItem array. Used during CubMain.txt loading.
 void __fastcall ParseInputItemField(char * pszField, struct D2CubeMainTxt * pLine, int32_t index, uint32_t dwUnused1, uint32_t dwUnused2, uint32_t dwUnused3);
 // Wrapper for parsing a single output item field from CubMain.txt. Calls sParseOutputItem to populate a D2CubeOutputStrc at the specified index in the recipe's pOutputItem array. Used during CubMain.txt loading.
 void __fastcall ParseOutputItemField(char * pszField, struct D2CubeMainTxt * pLine, int32_t index, uint32_t dwUnused1, uint32_t dwUnused2, uint32_t dwUnused3);
 void __fastcall DataTblsLinkerItemStatCost(char * pszStatName, int32_t * pnStatId, int32_t nParam3, int32_t nParam4, int32_t nParam5, int32_t nParam6);
-// Loads and parses CubMain.txt (or cubeserver.txt/bin) into the pTxtCubeMain table. Allocates D2CubeMainTxt array, parses each line with 50+ fields including enabled, ladder, difficulty, class, op/param/value (conditions), nNumInputs, wVersion, 7 input descriptors (item code, quality, quantity, sockets, ethereal, etc.), and 3 output descriptors (type, level, quality, affixes, mods). Handles both text and binary formats. Stores result in pTxtCubeMain global.
+// Loads and parses CubMain.txt (or cubeserver.txt/bin) into the sgptCubeRecipes table. Allocates D2CubeMainTxt array, parses each line with 50+ fields including enabled, ladder, difficulty, class, op/param/value (conditions), nNumInputs, wVersion, 7 input descriptors (item code, quality, quantity, sockets, ethereal, etc.), and 3 output descriptors (type, level, quality, affixes, mods). Handles both text and binary formats. Stores result in sgptCubeRecipes global.
 void __fastcall LoadCubeMainTable(struct D2PoolManagerStrc * pMemory);
 // Frees the CubMain.txt table from memory. Called during game shutdown to clean up cube recipe data.
 void __stdcall FreeCubeMainTable();
-void __stdcall Unknown1(struct D2UnitStrc * pUnit, uint32_t dwParam2);
-void __stdcall FieldTblsAllocPlayerData2(struct D2UnitStrc * dwUnused);
-void __fastcall FieldTblsFreePlayerData8(struct D2UnitStrc * pUnit);
+void __stdcall Unknown1(struct UNIT * pUnit, uint32_t dwParam2);
+void __stdcall FieldTblsAllocPlayerData2(struct UNIT * dwUnused);
+void __fastcall FieldTblsFreePlayerData8(struct UNIT * pUnit);
 void __fastcall FieldTblsInitTxtFiles(struct D2PoolManagerStrc * pMemory);
 void __stdcall FieldTblsFreeTables();
 // Body is only the halt at line 101.

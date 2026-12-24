@@ -18,13 +18,13 @@
 struct D2ModeChangeStrc;
 struct D2MonsterPathParamStrc;
 struct D2ObjectOperateFnArg;
-struct D2UnitStrc;
+struct UNIT;
 struct SGAMEDATA;
 typedef uint32_t eD2MonsterAnimMode;
 typedef uint32_t eMissilesId;
 #ifndef RECON_FPTD_fnD2MonModeEnd
 #define RECON_FPTD_fnD2MonModeEnd
-typedef void (__fastcall *fnD2MonModeEnd)(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
+typedef void (__fastcall *fnD2MonModeEnd)(::SGAMEDATA * pGame, struct UNIT * pUnit);
 #endif
 #ifndef RECON_FPTD_fnD2MonModeStart
 #define RECON_FPTD_fnD2MonModeStart
@@ -32,7 +32,7 @@ typedef BOOL (__fastcall *fnD2MonModeStart)(::SGAMEDATA * pGame, struct D2ModeCh
 #endif
 #ifndef RECON_FPTD_fnD2MonModeUpdate
 #define RECON_FPTD_fnD2MonModeUpdate
-typedef BOOL (__fastcall *fnD2MonModeUpdate)(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
+typedef BOOL (__fastcall *fnD2MonModeUpdate)(::SGAMEDATA * pGame, struct UNIT * pUnit);
 #endif
 
 // Data types
@@ -40,8 +40,8 @@ typedef BOOL (__fastcall *fnD2MonModeUpdate)(::SGAMEDATA * pGame, struct D2UnitS
 #define D2_DEFINED_D2MonModeTableRowStrc
 struct D2MonModeTableRowStrc {
     /* 0x00 */ BOOL (__fastcall *pfnStart)(::SGAMEDATA *, struct D2ModeChangeStrc *);
-    /* 0x04 */ BOOL (__fastcall *pfnUpdate)(::SGAMEDATA *, struct D2UnitStrc *);
-    /* 0x08 */ void (__fastcall *pfnEnd)(::SGAMEDATA *, struct D2UnitStrc *);
+    /* 0x04 */ BOOL (__fastcall *pfnDo)(::SGAMEDATA *, struct UNIT *);
+    /* 0x08 */ void (__fastcall *pfnEnd)(::SGAMEDATA *, struct UNIT *);
     /* 0x0C */ BOOL bScheduleEvents;
 };
 
@@ -51,8 +51,8 @@ namespace D2Game { namespace Monster { namespace MonsterMode {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-struct D2MonsterPathParamStrc * __fastcall GetAiParamFromUnit(struct D2UnitStrc * pUnit);
-void __fastcall ResetEngagedCombatAndStats(struct D2UnitStrc * pUnit);
+struct D2MonsterPathParamStrc * __fastcall GetAiParamFromUnit(struct UNIT * pUnit);
+void __fastcall ResetEngagedCombatAndStats(struct UNIT * pUnit);
 void __fastcall GetStoredPosition(struct D2MonsterPathParamStrc * pMonData, int32_t * pOutStoredX, int32_t * pOutStoredY, uint8_t * pOutStoredFlags);
 int __fastcall Unknown1(int nValue);
 void __fastcall SetPathOverrides(struct D2MonsterPathParamStrc * pPathParam, int32_t nPathType, int32_t nVelocity, uint8_t nSteps);
@@ -60,45 +60,45 @@ void __fastcall SetPathOverrides(struct D2MonsterPathParamStrc * pPathParam, int
 struct D2MonsterPathParamStrc * __fastcall AllocAiParam(::SGAMEDATA * pGame);
 // @sourcefile .\MONSTER\MonsterMode.cpp
 void __fastcall FreeMonsterMode(::SGAMEDATA * pGame, struct D2MonsterPathParamStrc * pPathParam);
-void __stdcall ItemDecideDrops(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, BOOL bIsItemFindDrop, struct D2ModeChangeStrc * pUnitKill);
+void __stdcall ItemDecideDrops(::SGAMEDATA * pGame, struct UNIT * pUnit, BOOL bIsItemFindDrop, struct D2ModeChangeStrc * pUnitKill);
 // Drops the dead monster's treasure: validates the victim unit from pUnitKill->sArg.pVictim, skips units with flag bit 0x11 set and classId 0x158 (bonewall), checks COLLISION_ITEMS at the victim's position, then calls ItemDecideDrops. Called once from OnDeathDispatch (0x005a7027).
 void __fastcall TryDropTreasure(::SGAMEDATA * pGame, struct D2ModeChangeStrc * pUnitKill, uint32_t dwParam);
-// Periodic server HP-regen/poison-tick event handler for a unit (reschedules itself each game frame). Computes net HP regen (subtracting the server-side hpregen component when a progressive state applies); unless STATE_preventheal blocks healing, applies the delta to UNITSTAT_hitpoints clamped to TxtMaxHp. Town rooms skip damage so you don't die in town. When the HP% changes by more than the threshold it broadcasts packet 0xAB and updates last_sent_hp_pct. If HP reaches zero (and not already dying), it locates the poison/state attacker via GetStatsByState/owner-GUID lookup and either sets STATE_death_delay (if uninterruptable) or calls KillMonster and dispatches death (event 10) and kill-credit (event 9) events.
-void __fastcall RegenAndPsnDecreaser(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nArg1, int32_t nArg2);
+// Periodic server HP-regen/poison-tick event handler for a unit (reschedules itself each game frame). Computes net HP regen (subtracting the server-side hpregen component when a progressive state applies); unless UNIT_STATE_PREVENTHEAL blocks healing, applies the delta to STATS_HITPOINTS clamped to TxtMaxHp. Town rooms skip damage so you don't die in town. When the HP% changes by more than the threshold it broadcasts packet 0xAB and updates last_sent_hp_pct. If HP reaches zero (and not already dying), it locates the poison/state attacker via GetStatsByState/owner-GUID lookup and either sets UNIT_STATE_DEATH_DELAY (if uninterruptable) or calls KillMonster and dispatches death (event 10) and kill-credit (event 9) events.
+void __fastcall RegenAndPsnDecreaser(::SGAMEDATA * pGame, struct UNIT * pUnit, int32_t nArg1, int32_t nArg2);
 // A quill rat fires at offsets around its target or, without a target, around the saved path point.
-void __stdcall MissileSpawnFromMaggot(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eMissilesId eMissileId);
-BOOL __fastcall FireSpecialMissile(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nSkillLevel);
-BOOL __fastcall MonmodeRemoveModeChangeTimer(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
+void __stdcall MissileSpawnFromMaggot(::SGAMEDATA * pGame, struct UNIT * pUnit, eMissilesId eMissileId);
+BOOL __fastcall FireSpecialMissile(::SGAMEDATA * pGame, struct UNIT * pUnit, int32_t nSkillLevel);
+BOOL __fastcall MonmodeRemoveModeChangeTimer(::SGAMEDATA * pGame, struct UNIT * pUnit);
 // Timer callback for summoned/owned monsters. Resolves pUnit's owner, finds a free spawn coordinate near the owner, and attempts to cast the owner's primary skill (pMonStats->Skill1 at Sk1mode) via UnitCastSkill. On success triggers an AITHINK event; if the cast fails or no free tile exists, kills the owner via KillMonster.
-void __stdcall MonmodeOwnerCastOrDie(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
+void __stdcall MonmodeOwnerCastOrDie(::SGAMEDATA * pGame, struct UNIT * pUnit);
 // The live monster-death dispatcher.
 BOOL __fastcall OnDeathDispatch(::SGAMEDATA * pGame, struct D2ModeChangeStrc * pMonsterKill);
-void __fastcall MonmodeHandleSpecialEndDeath(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
-BOOL __fastcall MonmodeUpdateDeath(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
+void __fastcall MonmodeHandleSpecialEndDeath(::SGAMEDATA * pGame, struct UNIT * pUnit);
+BOOL __fastcall MonmodeUpdateDeath(::SGAMEDATA * pGame, struct UNIT * pUnit);
 BOOL __fastcall MonmodeStartDead(::SGAMEDATA * pGame, struct D2ModeChangeStrc * pMonsterKill);
 // Schedules the deferred death animation for a monster. Clears combat state via FreeCombatAndChangeAnimMode, then if no AITHINK timer is pending: if the unit is stunned, schedules the death event 45 frames out; otherwise reads aidel from MonStatsTxt (SP) or TreasureClass offset by difficulty (MP/BNet) as the death-animation delay, defaulting to 15 frames if zero.
 BOOL __fastcall MonmodeStartNeutral(::SGAMEDATA * pGame, struct D2ModeChangeStrc * pMonsterKill);
 BOOL __fastcall MonmodeStartSkill3(::SGAMEDATA * pGame, struct D2ModeChangeStrc * pMonsterKill);
-BOOL __fastcall MonmodeUpdateSkill3(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
-void __fastcall Mode10OnEndFrame(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
+BOOL __fastcall MonmodeUpdateSkill3(::SGAMEDATA * pGame, struct UNIT * pUnit);
+void __fastcall Mode10OnEndFrame(::SGAMEDATA * pGame, struct UNIT * pUnit);
 BOOL __fastcall MonmodeStartSkill4(::SGAMEDATA * pGame, struct D2ModeChangeStrc * pMonsterKill);
 BOOL __fastcall MonmodeStartWalking(::SGAMEDATA * pGame, struct D2ModeChangeStrc * pMonsterKill);
 BOOL __fastcall MonmodeStartRunning(::SGAMEDATA * pGame, struct D2ModeChangeStrc * pMonsterKill);
 BOOL __fastcall MonmodeStartGetHit(::SGAMEDATA * pGame, struct D2ModeChangeStrc * pMonsterKill);
 BOOL __fastcall MonmodeStartAttackOrSkill(::SGAMEDATA * pGame, struct D2ModeChangeStrc * pMonsterKill);
 // Monster animation-mode tick for the skill-cast frame cycle (called from the game event dispatcher). If no current skill: advances the anim frame, fires a special missile at the action frame (or end-of-cycle), falls back to AttackTarget + DamageProcessCombatQueueEntry. If a skill is active and flagged as in-motion (flag bit 0): calls GetTarget + ProcessUnitMovement; on reaching the destination (result 2) marks skill flag bit 1, runs PeriodicSkillSpawnAndTimer, and advances the frame at the action point. Otherwise calls PeriodicSkillSpawnAndTimer and advances. Returns 1 normally, 2 at end-of-cycle.
-BOOL __fastcall MonmodeProcessSkillCast(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
+BOOL __fastcall MonmodeProcessSkillCast(::SGAMEDATA * pGame, struct UNIT * pUnit);
 BOOL __fastcall MonmodeStartBlock(::SGAMEDATA * pGame, struct D2ModeChangeStrc * pMonsterKill);
 // Attempts to make a monster flee from its current target. Checks MonStatsTxt flags 3 and 0xD (flee-capable); if both set and unit is not in Death mode, sets path type 8 (flee), calculates flee distance (10 for classId 0x4E/Andariel, else 5), computes a new path, and transitions to Flee anim mode (0xD). Returns 1 if flee was attempted, 0 if monster cannot flee.
 BOOL __fastcall MonmodeStartKnockback(::SGAMEDATA * pGame, struct D2ModeChangeStrc * pMonsterKill);
 BOOL __fastcall MonmodeStartSequence(::SGAMEDATA * pGame, struct D2ModeChangeStrc * pMonsterKill);
 // Looks up the death/drop event-dispatch callback record for a monster. Given a UNIT_MONSTER and an event index nParam (0..0xF), returns a pointer into the global DropHandlerArray. Returns NULL for non-monsters, out-of-range class ids, or nParam>0xF. Most monsters map directly (DropHandlerArray + nParam), but special bosses override specific events by class id: Diablo / DiabloClone / UberDiablo and Baal variants (Throne/Uber) redirect their death/drop events to dedicated handler slots (e.g. +7, +0x10, +0x11), TrappedSoul to +0x12/+0x13, and Warrior/Master act-boss minions event 0xB to +0x14. Used by the monster event dispatcher to pick the correct on-death behavior.
-struct D2MonModeTableRowStrc * __fastcall MonmodeGetModeTableRow(struct D2UnitStrc * pUnit, uint32_t nAnimMode);
-void __fastcall MonmodeEventModeUpdate(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nArg1, int32_t nArg2);
-void __fastcall MonmodeEventEndAnimation(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nArg1, int32_t nArg2);
+struct D2MonModeTableRowStrc * __fastcall MonmodeGetModeTableRow(struct UNIT * pUnit, uint32_t nAnimMode);
+void __fastcall MonmodeEventModeUpdate(::SGAMEDATA * pGame, struct UNIT * pUnit, int32_t nArg1, int32_t nArg2);
+void __fastcall MonmodeEventEndAnimation(::SGAMEDATA * pGame, struct UNIT * pUnit, int32_t nArg1, int32_t nArg2);
 // Server-side monster mode/lifecycle transition driver. Given a D2MonsterKillStrc (victim, attacker/target, requested nUnitMode), validates the victim is a monster, halts on a stuck uninterruptable state, then for non-GetHit modes sets the dynamic-path target/SP and recomputes combat stats & UMod-on-spawn. Looks up the per-mode AI drop/death handler (GetDropHandler) and invokes its pFn1; on a 0 result clears the current skill and schedules execution (PlanExecutionOfMonster). Flags MONMODEISCHANGING, re-inits the anim frame, applies velocity%, dispatches UMod-on-death, then re-resolves the handler for the unit's actual anim mode to (re)arm or clear anim timer events. Returns pFn1's result, or 0 (falling through to MONSTER_InitiateDefaultDeath) when no actual-mode handler exists. __stdcall(pGame,pMonsterKill,nParam).
 int32_t __stdcall ExecuteLifecycleTransition(::SGAMEDATA * pGame, struct D2ModeChangeStrc * pMonsterKill, int32_t bResetSkillOnSameMode);
-void __stdcall MonmodeInitModeChange(struct D2UnitStrc * pUnit, int32_t nUnitMode, struct D2ModeChangeStrc * pModeChange);
+void __stdcall MonmodeInitModeChange(struct UNIT * pUnit, int32_t nUnitMode, struct D2ModeChangeStrc * pModeChange);
 #endif // D2_MODULE_D2Game
 // 9 internal functions (defined in .cpp)
 

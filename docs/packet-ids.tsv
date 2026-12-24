@@ -11,7 +11,7 @@ server	0x03	SCMD_NEWACT	D2R	yes	SCmdNewAct -> Game::AllocAct(act, map seed, auto
 server	0x04	SCMD_STARTACT	D2R	yes	SCmdStartAct sets ServerLoadingComplete=1, clears pending interact/skill/target; SendStateCommand(4); size 1
 server	0x05	SCMD_ENDACT	D2R	yes	SCmdUnloadComplete frees weather DC6, resets mem pools, ServerLoadingComplete=0; SendStateCommand(5) Level.cpp/Server.cpp; size 1
 server	0x06	SCMD_ENDGAME	D2R	yes	SCmdEndGame sets exit flag, ConnectionRefused(7/8) by game type; SendStateCommand(6) after 5 on game end; size 1
-server	0x07	SCMD_NEWROOM	D2R	yes	SCmdNewRoom reads x/y/level, Dungeon::AddRoomData on sgpDrlgAct; sender SendMapReveal size 6
+server	0x07	SCMD_NEWROOM	D2R	yes	SCmdNewRoom reads x/y/level, Dungeon::AddRoomData on ghAct; sender SendMapReveal size 6
 server	0x08	SCMD_REMOVEROOM	D2R	yes	SCmdRemoveRoom reads x/y/level, Dungeon::RemoveRoomData; sender SendRemoveRoom size 6
 server	0x09	SCMD_NEWUNIT	D2R	yes	SCmdAssignLevelWarp -> CUnit::CreateWarp = AllocUnit(any type)+init at x/y; server SendNewUnit only in default case (room tiles/warps); size 11
 server	0x0A	SCMD_REMOVEUNIT	D2R	yes	SCmdRemoveObject reads type+GUID, RemoveObjectFromServerObjectTable (skips own pet); sender SendRemoveUnit(10) size 6
@@ -129,7 +129,7 @@ server	0x79	SCMD_TRADEGOLD	D2R	yes	TradeHandleTradeComplete: stores offered gold
 server	0x7A	SCMD_UPDATEPET	D2R	yes	SCmdUpdatePet: AddRosterPet / RemoveRosterPet by action; sender SendUpdatePet 0053cb30
 server	0x7B	SCMD_SYNCHOTKEYS	D2R	yes	SCmdSyncHotkeys: SpellSel::SetSkillSlot(slot, skill, hand bit); sender SendSyncHotkeys 0053db20
 server	0x7C	SCMD_SETITEMUNUSED	D2R	yes	HandleServerItemAction: clears uninterruptable in-use state on the item; sent via SendCmdByteInt after scroll/charge use (ItemMode, SkillItem)
-server	0x7D	SCMD_SETITEMBROKEN	D2R	yes	HandleItemRepairBreak: 0x100 set ITEMFLAG_BROKEN and unequip, 0x200 repair; sender SendSetItemBroken 0053d440
+server	0x7D	SCMD_SETITEMBROKEN	D2R	yes	HandleItemRepairBreak: 0x100 set ITEM_FLAG_BROKEN and unequip, 0x200 repair; sender SendSetItemBroken 0053d440
 server	0x7E	SCMD_LOADMONSTERCOFS	house	no	SCmdLoadMonsterCofs ignores payload, LoadMonsterCofArchive(act); SendLoadMonsterCof 0053db70 never writes a seed. D2R reuses 0x7E as POPULATESEED
 server	0x7F	SCMD_PARTYSTATUPDATE	D2R	yes	SCmdPartyMemberUpdate: SetRosterHpAndArea or pet UpdateLifeAndArea; sender SendAllyPartyInfo 0053cdf0
 server	0x80		none	n/a	table handler nullptr, size 4; no 1.14d sender found
@@ -169,7 +169,7 @@ server	0xA1	SCMD_STATCHANGE_MONSTER_BYTE_DELTA	D2R	yes	SCmdUpdateMonsterStat: Ad
 server	0xA2	SCMD_STATCHANGE_MONSTER_WORD_DELTA	D2R	yes	SCmdUpdateMonsterStat: AddUnitStat on monster, word value; sender SendMercExperience 0053bfd0
 server	0xA3	SCMD_PROGRESSIVE_SKILL	D2R	yes	SCmdProgressiveSkill: ExecuteClientProgressFunc / WithAura(caster, target, skill, level, x, y); sender 0053c0e0
 server	0xA4	SCMD_PRELOAD_MONSTER	D2R	yes	SCmdPreloadMonster: PrecacheMonsterAllModes(monstats id); sender SendPreloadMonster 0053e1a0 (Baal waves)
-server	0xA5	SCMD_FORCESTOPSKILL	D2R	yes	SCmdForceStopSkill: stops skill by srvdofunc, clears STATE_skill_move; sender SendForceStopSkill 0053c190
+server	0xA5	SCMD_FORCESTOPSKILL	D2R	yes	SCmdForceStopSkill: stops skill by srvdofunc, clears UNIT_STATE_SKILL_MOVE; sender SendForceStopSkill 0053c190
 server	0xA6	SCMD_DATATABLEUPDATE	D2R	yes	SCmdCopyRunewordRecord: CopyRunewordRecord(index, record) from stream; sender SendDataTableUpdate 0053e1c0
 server	0xA7	SCMD_UNITSTATE_ON_EX	D2R	yes	SCmdSetUnitState: StatesSetStateOnUnit + DispatchSetFunc; sender SendUnitStateOnEx 0053e260
 server	0xA8	SCMD_UNITSTATE_ONVAL_EX	D2R	yes	SCmdUnitStateOnValEx: sets state plus bit-packed stat list; sender PlayerSendStateDeltaToClient
@@ -203,7 +203,7 @@ client	0x0E	CCMD_RSTARTSKILLIDSHIFT	D2R	yes	ReceiveRightSkillOnEntityEx @0x0054a
 client	0x0F	CCMD_RPATHSKILLXY	D2R	yes	ReceiveRightSkillOnLocationEx @0x0054a140: held-mouse repeat of right skill at x,y
 client	0x10	CCMD_RPATHSKILLID	D2R	yes	ReceiveCheckRangeThenRightSkillOnEntity @0x0054a1a0: held-mouse repeat, right skill on unit
 client	0x11	CCMD_RPATHSKILLIDSHIFT	D2R	yes	ReceiveRightSkillOnEntityEx3 @0x0054a200: held+shift repeat, right skill on unit
-client	0x12	CCMD_STOPCHANNELSKILL	house	no	ReceiveCancelChanneledSkill @0x0054a260: 1 byte, clears STATE_inferno (ends channelled skill); no client sender found. D2R slot: CCMD_ATTACKSKILLID
+client	0x12	CCMD_STOPCHANNELSKILL	house	no	ReceiveCancelChanneledSkill @0x0054a260: 1 byte, clears UNIT_STATE_INFERNO (ends channelled skill); no client sender found. D2R slot: CCMD_ATTACKSKILLID
 client	0x13	CCMD_INTERACT	house	no	ReceiveInteractWithEntity @0x0054aa90: InteractOrPick on any unit type+GUID (NPC, object, warp...); client sends it. D2R slot: CCMD_LOOTCORPSE
 client	0x14	CCMD_OVERHEADMESSAGE	house	no	ReceiveOverheadMessage @0x0054a290: hover text over the player (D2HoverTextStrc, FREEHOVER event). D2R slot: CCMD_SWAPITEMSHAREDSTASH
 client	0x15	CCMD_CHATMESSAGE	house	no	ReceiveChatMessage @0x0054a5d0: game chat/whisper broadcast, no cheat parsing. D2R slot: CCMD_DEBUGCHEAT

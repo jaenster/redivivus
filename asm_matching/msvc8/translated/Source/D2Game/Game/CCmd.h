@@ -17,7 +17,7 @@
 // Forward declarations
 typedef uint32_t eD2ArenaFlags;
 typedef uint8_t eD2HostGameType;
-typedef uint8_t eD2PlayerClassID;
+typedef uint8_t PLAYER_CLASS;
 
 // Data types
 #ifndef D2_DEFINED_D2GSMsg67GameLogonSPStrc
@@ -26,7 +26,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSMsg67GameLogonSPStrc {
     /* 0x00 */ uint8_t nOpcode; // 0x67
     /* 0x01 */ char szGameName[16];
     /* 0x11 */ eD2HostGameType eHostGameType;
-    /* 0x12 */ eD2PlayerClassID ePlayerClass;
+    /* 0x12 */ PLAYER_CLASS ePlayerClass;
     /* 0x13 */ uint8_t nTemplate;
     /* 0x14 */ uint8_t nDifficulty;
     /* 0x15 */ char szCharName[16];
@@ -63,7 +63,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSMsg68GameLogonMultiStrc {
 D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GSMsg6CUploadSaveStrc {
     /* 0x00 */ uint8_t nOpcode; // 0x6C
     /* 0x01 */ uint8_t nChunkSize;
-    /* 0x02 */ uint32_t nTotalSize; // halts if >= 0x2000
+    /* 0x02 */ uint32_t dwTotalSize; // halts if >= 0x2000
     /* 0x06 */ uint8_t aData[0]; // nChunkSize bytes
 }; __pragma(pack(pop)) D2_PACKED_END
 

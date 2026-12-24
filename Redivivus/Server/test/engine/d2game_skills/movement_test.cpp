@@ -26,12 +26,12 @@ struct Move {
     int nY = 0;
 };
 
-void Toughen(D2UnitStrc * pMonster) {
-    D2Common::Stats::StatsEx::SetUnitStat(pMonster, UNITSTAT_maxhp, 1000000 << 8, 0);
-    D2Common::Stats::StatsEx::SetUnitStat(pMonster, UNITSTAT_hitpoints, 1000000 << 8, 0);
+void Toughen(UNIT * pMonster) {
+    D2Common::Stats::StatsEx::SetUnitStat(pMonster, STATS_MAXHP, 1000000 << 8, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pMonster, STATS_HITPOINTS, 1000000 << 8, 0);
     // The monster regenerates a share of its life each frame (hpregen, set from maxhp at spawn),
     // which would hide a hit within a frame or two.
-    D2Common::Stats::StatsEx::SetUnitStat(pMonster, UNITSTAT_hpregen, 0, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pMonster, STATS_HPREGEN, 0, 0);
 }
 
 // A player of the class able to use the skill (a weapon class that fits it), at full mana.
@@ -45,12 +45,12 @@ struct Mover {
             if (!p->Ok()) {
                 return;
             }
-            D2Common::Stats::StatsEx::SetUnitStat(p->Unit(), UNITSTAT_maxmana, 5000 << 8, 0);
+            D2Common::Stats::StatsEx::SetUnitStat(p->Unit(), STATS_MAXMANA, 5000 << 8, 0);
             p->Reset();
             // Sure hits (the to-hit chance caps at 95%) and a weapon-free damage floor.
-            D2Common::Stats::StatsEx::SetUnitStat(p->Unit(), UNITSTAT_tohit, 100000, 0);
-            D2Common::Stats::StatsEx::SetUnitStat(p->Unit(), UNITSTAT_mindamage, 20, 0);
-            D2Common::Stats::StatsEx::SetUnitStat(p->Unit(), UNITSTAT_maxdamage, 30, 0);
+            D2Common::Stats::StatsEx::SetUnitStat(p->Unit(), STATS_TOHIT, 100000, 0);
+            D2Common::Stats::StatsEx::SetUnitStat(p->Unit(), STATS_MINDAMAGE, 20, 0);
+            D2Common::Stats::StatsEx::SetUnitStat(p->Unit(), STATS_MAXDAMAGE, 30, 0);
             SkSrv::SetSkill(p->Unit(), (eD2Skills)nSkill, kSweepLevel, 1);
             const int nUse = D2Common::Skills::CanUseSkill(p->Unit(), D2Common::Skills::GetSkillByEnum(p->Unit(), (eD2Skills)nSkill));
             if (nUse == 0 || nUse == 1) {
@@ -61,7 +61,7 @@ struct Mover {
     }
 };
 
-Move Run(D2UnitStrc * pUnit, int nSkill, D2UnitStrc * pTarget, int nX, int nY) {
+Move Run(UNIT * pUnit, int nSkill, UNIT * pTarget, int nX, int nY) {
     Move t;
     ::SGAMEDATA * pGame = Game();
     D2SkillStrc * pSkill = D2Common::Skills::GetSkillByEnum(pUnit, (eD2Skills)nSkill);
@@ -72,7 +72,7 @@ Move Run(D2UnitStrc * pUnit, int nSkill, D2UnitStrc * pTarget, int nX, int nY) {
     Modes::PlrModesSetIdleMode(pGame, pUnit, kNeutral, 0, 0);
     for (int i = 0; i < 8 && !t.bStarted; i++) {
         if (pTarget) {
-            Modes::StartModeID(pGame, pUnit, pSkill, nMode, (eD2UnitType)pTarget->eUnitType, pTarget->nUnitGUID, 0);
+            Modes::StartModeID(pGame, pUnit, pSkill, nMode, (UNIT_TYPE)pTarget->eType, pTarget->dwId, 0);
         } else {
             Modes::PlrModesMoveToLocation(pGame, pUnit, pSkill, nMode, nX, nY, 0);
         }
@@ -105,7 +105,7 @@ TEST_CASE("skills: the charging skills cross the distance and end beside their t
         CAPTURE(nSkill);
         Mover tMover(tRow[0], nSkill);
         REQUIRE(tMover.pPlayer != nullptr);
-        D2UnitStrc * pUnit = tMover.pPlayer->Unit();
+        UNIT * pUnit = tMover.pPlayer->Unit();
         d2game_units::UnitScope tScope;
         const std::vector<bool> aBefore = States(pUnit);
         // Every run must close in on the skeleton. The blow lands only from melee range (SrvDoFuncCharge:
@@ -123,10 +123,10 @@ TEST_CASE("skills: the charging skills cross the distance and end beside their t
         for (int nTry = 0; nTry < 8 && nRuns < 4; nTry++) {
             d2game_units::UnitScope tRun;
             D2Game::UNIT::SUnit::RelocateUnit(Game(), pUnit, D2Common::Units::UnitGetRoom(pUnit), nX0, nY0, 1, 0);
-            D2UnitStrc * pTarget = SpawnNear(pUnit, 0, kAway * aDirs[nTry][0], kAway * aDirs[nTry][1]);
+            UNIT * pTarget = SpawnNear(pUnit, 0, kAway * aDirs[nTry][0], kAway * aDirs[nTry][1]);
             REQUIRE(pTarget != nullptr);
             Toughen(pTarget);
-            SkSrv::ApplyStunState(Game(), pUnit, pTarget, STATE_stunned);
+            SkSrv::ApplyStunState(Game(), pUnit, pTarget, UNIT_STATE_STUNNED);
             const int nStart = Distance(X(pUnit), Y(pUnit), X(pTarget), Y(pTarget));
             if (nStart < 4) {
                 tRun.FreeAdded();
@@ -145,7 +145,7 @@ TEST_CASE("skills: the charging skills cross the distance and end beside their t
             // Closer to where the skeleton stood than it started (a wall on the way may stop it short;
             // Charge's blow knocks the skeleton back, so its old spot is the measure).
             CHECK(Distance(t.nX, t.nY, nTX, nTY) < nStart);
-            nStruck += Stat(pTarget, UNITSTAT_hitpoints) < (1000000 << 8) ? 1 : 0;
+            nStruck += Stat(pTarget, STATS_HITPOINTS) < (1000000 << 8) ? 1 : 0;
             nAdjacent += Distance(t.nX, t.nY, nTX, nTY) <= 1 ? 1 : 0;
             Modes::PlrModesSetIdleMode(Game(), pUnit, kNeutral, 0, 0);
             tRun.FreeAdded();
@@ -172,7 +172,7 @@ TEST_CASE("skills: Whirlwind and Teleport take the player to the point") {
         CAPTURE(nSkill);
         Mover tMover(tRow[0], nSkill);
         REQUIRE(tMover.pPlayer != nullptr);
-        D2UnitStrc * pUnit = tMover.pPlayer->Unit();
+        UNIT * pUnit = tMover.pPlayer->Unit();
         d2game_units::UnitScope tScope;
         const std::vector<bool> aBefore = States(pUnit);
         // Monsters along the way for Whirlwind to hit; it picks its victims as it passes, so some
@@ -183,12 +183,12 @@ TEST_CASE("skills: Whirlwind and Teleport take the player to the point") {
         for (int nRun = 0; nRun < 4; nRun++) {
             d2game_units::UnitScope tRun;
             D2Game::UNIT::SUnit::RelocateUnit(Game(), pUnit, D2Common::Units::UnitGetRoom(pUnit), nX0, nY0, 1, 0);
-            std::vector<D2UnitStrc *> aCrowd;
+            std::vector<UNIT *> aCrowd;
             for (int d = 2; d <= 4; d += 2) {
-                D2UnitStrc * p = SpawnNear(pUnit, 0, d, 1);
+                UNIT * p = SpawnNear(pUnit, 0, d, 1);
                 if (p) {
                     Toughen(p);
-                    SkSrv::ApplyStunState(Game(), pUnit, p, STATE_stunned);
+                    SkSrv::ApplyStunState(Game(), pUnit, p, UNIT_STATE_STUNNED);
                     aCrowd.push_back(p);
                 }
             }
@@ -200,8 +200,8 @@ TEST_CASE("skills: Whirlwind and Teleport take the player to the point") {
             CHECK(t.bEnded);
             // On the point, or nearer it when the point or the way is blocked.
             CHECK(Distance(t.nX, t.nY, nX, nY) < kAway);
-            for (D2UnitStrc * p : aCrowd) {
-                nHit += Stat(p, UNITSTAT_hitpoints) < (1000000 << 8) ? 1 : 0;
+            for (UNIT * p : aCrowd) {
+                nHit += Stat(p, STATS_HITPOINTS) < (1000000 << 8) ? 1 : 0;
             }
             Modes::PlrModesSetIdleMode(Game(), pUnit, kNeutral, 0, 0);
             tRun.FreeAdded();

@@ -79,7 +79,7 @@ static char * g_szAssignments = 0; D2_STATIC_GUARD(g_szAssignments, "g_szAssignm
 D2SystemInfoStrc gSystemInfo = {0}; D2_GLOBAL_GUARD(gSystemInfo, "gSystemInfo");
 static char gszCrashReportProcessPath[2048] = {0}; D2_STATIC_GUARD(gszCrashReportProcessPath, "gszCrashReportProcessPath");
 static uint32_t g_dwErrorState = 0; D2_STATIC_GUARD(g_dwErrorState, "g_dwErrorState");
-static uint32_t gbFogErrorManagerInitialized = 0; D2_STATIC_GUARD(gbFogErrorManagerInitialized, "gbFogErrorManagerInitialized");
+static uint32_t sgfInitialized = 0; D2_STATIC_GUARD(sgfInitialized, "sgfInitialized");
 
 namespace Fog { namespace Src { namespace ErrorManager {
 
@@ -109,26 +109,26 @@ void __fastcall InitFileSystem(BOOL bResult, BOOL bSeekOptimization) {
 }
 
 // 1.14d mac: 002ef50d
-int32_t __fastcall SFileOpenFileThunk(char * szFilename, D2MPQFileStrc * * ppFile) {
+int32_t __fastcall SFileOpenFileThunk(char * szFilename, FILEREC * * ppFile) {
     int32_t nResult = Storm::Source::SFile::SFileOpenFile(szFilename, ppFile);
     return nResult;
 }
 
 // 1.14d mac: 002ef516
-void __fastcall ErrorManagerFCloseFile(D2MPQFileStrc * pMPQFile) {
+void __fastcall ErrorManagerFCloseFile(FILEREC * pMPQFile) {
     Storm::Source::SFile::SFileCloseFile(pMPQFile);
 }
 
-// NOTE: Register params: pFileHandle (ECX): D2MPQFileStrc *, pOutputBuffer (EDX): void *
+// NOTE: Register params: pFileHandle (ECX): FILEREC *, pOutputBuffer (EDX): void *
 // 1.14d mac: 002ef51f
-int __fastcall ErrorManagerFReadFile(D2MPQFileStrc * pFileHandle, void * pOutputBuffer, uint32_t nBytesToRead, uint32_t * pBytesRead, LPOVERLAPPED lpOverlapped, D2StormAsyncCompletionStrc * pCompletion, int dwReadFlags) {
+int __fastcall ErrorManagerFReadFile(FILEREC * pFileHandle, void * pOutputBuffer, uint32_t nBytesToRead, uint32_t * pBytesRead, LPOVERLAPPED lpOverlapped, TASYNCPARAMBLOCK * pCompletion, int dwReadFlags) {
     int nResult = Storm::Source::SFile::SFileReadFileEx2(pFileHandle, pOutputBuffer, nBytesToRead, pBytesRead, lpOverlapped, dwReadFlags, pCompletion);
     return nResult;
 }
 
 // Thunk to Storm's SFILE_GetFileSize. PUSH EDX; PUSH ECX; CALL 00416370; RET - it tail-calls and returns that DWORD in EAX. Typed void, its callers dropped the result and tested an unassigned local, which fired the line-95 assert in the file-size path non-deterministically.
 // 1.14d mac: 002ef55f
-DWORD __fastcall ErrorManagerFGetFileSize(D2MPQFileStrc * pFileHandle, LPDWORD pdwFileSize) {
+DWORD __fastcall ErrorManagerFGetFileSize(FILEREC * pFileHandle, LPDWORD pdwFileSize) {
     DWORD dwResult = Storm::Source::SFile::SFileGetFileSize(pFileHandle, pdwFileSize);
     return dwResult;
 }
@@ -136,7 +136,7 @@ DWORD __fastcall ErrorManagerFGetFileSize(D2MPQFileStrc * pFileHandle, LPDWORD p
 // @wasnamed SFILE_SeekFileWrapper
 // @basis internal. NOT an exported Storm symbol. Renamed only to follow its callee: a __fastcall thunk whose entire body forwards to SFileSetFilePointer (004165a0) and discards the result.
 // 1.14d mac: 002ef568
-DWORD __fastcall SetFilePointerThunk(D2MPQFileStrc * pFileHandle, int32_t nOffset, int * pnOffsetHigh, uint32_t dwMoveMethod) {
+DWORD __fastcall SetFilePointerThunk(FILEREC * pFileHandle, int32_t nOffset, int * pnOffsetHigh, uint32_t dwMoveMethod) {
     DWORD dwResult = Storm::Source::SFile::SFileSetFilePointer(pFileHandle, nOffset, pnOffsetHigh, dwMoveMethod);
     return dwResult;
 }
@@ -1057,7 +1057,7 @@ void __stdcall InitSystemInfo() {
 // Registered with atexit. Tears down the Fog error/log subsystem and deletes the two critical sections at 0074c830 and 0074d848. Takes no arguments: the earlier EAX/ESI "parameters" were a callee-save PUSH ESI / POP ESI pair misread as inputs.
 // 1.14d mac: 002ef08e
 void ExitAtExit() {
-    if (!gbFogErrorManagerInitialized) {
+    if (!sgfInitialized) {
       return;
     }
 
@@ -1067,7 +1067,7 @@ void ExitAtExit() {
     LogManager::ExitOrCrashCleanup();
     LogManager::DeleteHighResTimerLock();
     LogManager::StopLogWriterThread();
-    /* LPCRITICAL_SECTION lpCriticalSection for DeleteCriticalSection */ gbFogErrorManagerInitialized = 0;
+    /* LPCRITICAL_SECTION lpCriticalSection for DeleteCriticalSection */ sgfInitialized = 0;
     DeleteCriticalSection(&lpCriticalSection_0074c830);
     /* LPCRITICAL_SECTION lpCriticalSection for DeleteCriticalSection */ DeleteCriticalSection(&lpCriticalSection_0074d848);
 }
@@ -1727,7 +1727,7 @@ void __fastcall ShowUnrecoverableErrorDialog(int32_t eErrorType, char * szText, 
 }
 
 #if defined(_WIN32)
-// Initializes Fog error manager and debugging subsystems on first call. Sets up project metadata (ID 0x108, "Diablo II", version "D2 1.14d"), retrieves executable directory via GetExecutableDirectory into a 4096-byte buffer, initializes two critical sections for thread safety, starts the log writer thread, validates gadwBitMasks/gadwInvBitMasks lookup tables, and registers the exit handler. On subsequent calls with bLogGameStrartupInfo=TRUE, only logs startup info via LogFileStoreGameStartupInfo.
+// Initializes Fog error manager and debugging subsystems on first call. Sets up project metadata (ID 0x108, "Diablo II", version "D2 1.14d"), retrieves executable directory via GetExecutableDirectory into a 4096-byte buffer, initializes two critical sections for thread safety, starts the log writer thread, validates gdwBitMasks/gdwInvBitMasks lookup tables, and registers the exit handler. On subsequent calls with bLogGameStrartupInfo=TRUE, only logs startup info via LogFileStoreGameStartupInfo.
 void __fastcall InitErrorManager(char * dwUnused1, char * szText, BOOL bLogGameStrartupInfo) {
     // Static local variables (originally global data)
     static char gszFogCrashReportCustomMessage[4096] = {
@@ -5842,7 +5842,7 @@ void __fastcall InitErrorManager(char * dwUnused1, char * szText, BOOL bLogGameS
     __frame0_t __frame0;
     uint32_t uCookie;
     void* nBadAddr;
-    if (gbFogErrorManagerInitialized) {
+    if (sgfInitialized) {
       if (bLogGameStrartupInfo) {
         Source::SFile::LogFileStoreGameStartupInfo();
         return;
@@ -5873,7 +5873,7 @@ void __fastcall InitErrorManager(char * dwUnused1, char * szText, BOOL bLogGameS
       gbFogErrorManagerPadding = LogManager::IsWindowsNT();
       /* LPCRITICAL_SECTION lpCriticalSection for InitializeCriticalSection */ InitializeCriticalSection(&lpCriticalSection_0074c830);
       /* LPCRITICAL_SECTION lpCriticalSection for InitializeCriticalSection */ InitializeCriticalSection(&lpCriticalSection_0074d848);
-      gbFogErrorManagerInitialized = 1;
+      sgfInitialized = 1;
       LogManager::InitHighResTimer();
       __frame0.bTraceUnfreedMemory = 0;
       Storm::Source::SReg::SRegLoadValue("Diablo II", "TraceUnfreedMemory", 0, &__frame0.bTraceUnfreedMemory);
@@ -5883,14 +5883,14 @@ void __fastcall InitErrorManager(char * dwUnused1, char * szText, BOOL bLogGameS
       iBitIdx = 0;
       do {
         uCookie = 1 << D2_SHIFT_COUNT(iBitIdx);
-        if (BitBuffer::gadwBitMasks[iBitIdx] != uCookie) {
+        if (BitBuffer::gdwBitMasks[iBitIdx] != uCookie) {
           nBadAddr = GetInstructionPointer();
           Safesock::WSACleanup();
           ErrorHandler(ERROR_Halt, "", 0x576, "Unrecoverable internal error %08x", nBadAddr);
           LogManager::ExitOrCrashCleanUpJmp();
           exit(-1);
         }
-        if (BitBuffer::gadwInvBitMasks[iBitIdx] != ~uCookie) {
+        if (BitBuffer::gdwInvBitMasks[iBitIdx] != ~uCookie) {
           nBadAddr = GetInstructionPointer();
           Safesock::WSACleanup();
           ErrorHandler(ERROR_Halt, "", 0x577, "Unrecoverable internal error %08x", nBadAddr);
@@ -6010,7 +6010,7 @@ void SERR_SetDisplayErrorCallback(pfnBlizzardError pfnCallback) __asm__("__Z28SE
 // 1.14d mac: 002eed78
 void FOG_InitErrorManager(void* pUnused, char* szText, int bStoreStartupInfo) {
     char szSharedSupportPath[0x400];
-    if (gbFogErrorManagerInitialized) {
+    if (sgfInitialized) {
       if (bStoreStartupInfo) {
         Source::SFile::LogFileStoreGameStartupInfo();
       }
@@ -6039,13 +6039,13 @@ void FOG_InitErrorManager(void* pUnused, char* szText, int bStoreStartupInfo) {
 
     InitializeCriticalSection(&lpCriticalSection_0074c830);
     InitializeCriticalSection(&lpCriticalSection_0074d848);
-    gbFogErrorManagerInitialized = 1;
+    sgfInitialized = 1;
     LogManager::InitHighResTimer();
     Memory::InitPoolSystem(nullptr, "Global Pool System", 0x40000, 0x8000);
     SMem::InitPerfCounters();
-    for (int nBit = 0; nBit < (int)_countof(BitBuffer::gadwBitMasks); nBit++) {
+    for (int nBit = 0; nBit < (int)_countof(BitBuffer::gdwBitMasks); nBit++) {
       uint32_t nMask = 1u << nBit;
-      if (BitBuffer::gadwBitMasks[nBit] != nMask || BitBuffer::gadwInvBitMasks[nBit] != ~nMask) {
+      if (BitBuffer::gdwBitMasks[nBit] != nMask || BitBuffer::gdwInvBitMasks[nBit] != ~nMask) {
         return;
       }
     }
@@ -6094,7 +6094,7 @@ static void ERRORMANAGER_OnPosixCrash(int nSignal, void* pFaultAddress) {
 void __fastcall InitErrorManager(char * dwUnused1, char * szText, BOOL bLogGameStrartupInfo) {
     static char gszFogCrashReportCustomMessage[0x400] = {0};
     static char gszFogVersionString[16] = {0};
-    if (gbFogErrorManagerInitialized) {
+    if (sgfInitialized) {
       if (bLogGameStrartupInfo) {
         Source::SFile::LogFileStoreGameStartupInfo();
       }
@@ -6118,13 +6118,13 @@ void __fastcall InitErrorManager(char * dwUnused1, char * szText, BOOL bLogGameS
 
     InitializeCriticalSection(&lpCriticalSection_0074c830);
     InitializeCriticalSection(&lpCriticalSection_0074d848);
-    gbFogErrorManagerInitialized = 1;
+    sgfInitialized = 1;
     LogManager::InitHighResTimer();
     Memory::InitPoolSystem(nullptr, (char*)"Global Pool System", 0x40000, 0x8000);
     SMem::InitPerfCounters();
-    for (int nBit = 0; nBit < (int)_countof(BitBuffer::gadwBitMasks); nBit++) {
+    for (int nBit = 0; nBit < (int)_countof(BitBuffer::gdwBitMasks); nBit++) {
       uint32_t nMask = 1u << nBit;
-      if (BitBuffer::gadwBitMasks[nBit] != nMask || BitBuffer::gadwInvBitMasks[nBit] != ~nMask) {
+      if (BitBuffer::gdwBitMasks[nBit] != nMask || BitBuffer::gdwInvBitMasks[nBit] != ~nMask) {
         return;
       }
     }

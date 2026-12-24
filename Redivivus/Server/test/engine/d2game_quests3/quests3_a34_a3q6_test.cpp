@@ -49,9 +49,9 @@ TEST_CASE("quests: A3Q6 the hell gate portal on the Outer Steppes is only set to
     D2QuestDataA3Q6Strc * pBlock = Quest(pGame, QUESTINT_TheGuardian)->pQuestSpecificData.pA3Q6;
     pBlock->bBridgeObjectValid = false;
     pBlock->nBridgeObjectGUID = 0;
-    D2UnitStrc * pObject = D2Game::UNIT::SUnit::SpawnUnitByType(
-        pGame, D2Common::Units::UnitGetRoom(tPlayer.pUnit), UNIT_OBJECT, 0x182, D2Common::Units::GetXPosFromDynamicPathUnit(tPlayer.pUnit),
-        D2Common::Units::GetYPosFromDynamicPathUnit(tPlayer.pUnit), 0, 0);
+    UNIT * pObject = D2Game::UNIT::SUnit::SpawnUnitByType(
+        pGame, D2Common::Units::UnitGetRoom(tPlayer.pUnit), UNIT_OBJECT, 0x182, D2Common::Units::UnitGetGameX(tPlayer.pUnit),
+        D2Common::Units::UnitGetGameY(tPlayer.pUnit), 0, 0);
     REQUIRE(pObject);
     {
         EngineTest::WildernessScope tWild(pGame, tPlayer.pUnit, LEVEL_OuterSteppes);
@@ -64,7 +64,7 @@ TEST_CASE("quests: A3Q6 the hell gate portal on the Outer Steppes is only set to
         tInit.nX = tWild.X();
         tInit.nY = tWild.Y();
         A3Q6::InitFuncHellGatePortal(&tInit);
-        CHECK(UnitGetMode(pObject) == 2);
+        CHECK(UnitGetMode(pObject) == OBJECT_MODE_OPENED);
         // returned before the block
         CHECK_FALSE(pBlock->bBridgeObjectValid);
         CHECK(pBlock->nBridgeObjectGUID == 0);

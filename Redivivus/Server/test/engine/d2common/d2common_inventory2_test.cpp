@@ -40,11 +40,11 @@ const int kSwapRight = 11;
 
 // Equip at a body location, also recording it in the item data as the game does.
 void Equip(D2InventoryStrc * inv, D2cTestItem * t, int nLoc) {
-    t->data.eBodyLoc = (eD2BodyLoc)nLoc;
+    t->data.eBodyLoc = (EINVBODYLOC)nLoc;
     REQUIRE(Inv::GetItemAtBodyLoc(inv, &t->u, nLoc) == 1);
 }
 
-D2UnitStrc * MakePlayer(int32_t nClass) {
+UNIT * MakePlayer(int32_t nClass) {
     return &D2cMakeUnit(UNIT_PLAYER, nClass)->u;
 }
 
@@ -58,10 +58,10 @@ TEST_CASE("d2common: the equipped weapon and shield are read from the arms") {
     D2cTestItem * axe = D2cMakeItemByCode(kHandAxe, 1);
     D2cTestItem * buckler = D2cMakeItemByCode(kBuckler, 2);
 
-    D2UnitStrc * pShield = &axe->u;
+    UNIT * pShield = &axe->u;
     CHECK(Inv::GetEquippedShield(inv, &pShield) == 0);
     CHECK(pShield == nullptr);
-    D2UnitStrc * pWeapon = &axe->u;
+    UNIT * pWeapon = &axe->u;
     int nLoc = -1;
     BOOL bPrimary = 7;
     CHECK(Inv::GetEquippedWeaponInfo(inv, &pWeapon, &nLoc, &bPrimary) == 0);
@@ -89,10 +89,10 @@ TEST_CASE("d2common: the equipped weapon and shield are read from the arms") {
     // GetPrimaryWeapon returns the weapon in the other hand: there is none.
     CHECK(Inv::GetPrimaryWeapon(inv) == nullptr);
 
-    // A broken shield (ITEMFLAG_BROKEN 0x100) is no shield; a broken weapon is no weapon.
+    // A broken shield (ITEM_FLAG_BROKEN 0x100) is no shield; a broken weapon is no weapon.
     buckler->data.dwItemFlags = (eD2ItemFlag)0x100;
     CHECK(Inv::GetEquippedShield(inv, &pShield) == 0);
-    axe->data.dwItemFlags = (eD2ItemFlag)0x4000;   // ITEMFLAG_DISABLED
+    axe->data.dwItemFlags = (eD2ItemFlag)0x4000;   // ITEM_FLAG_DISABLED
     CHECK(Inv::GetEquippedWeaponInfo(inv, &pWeapon, &nLoc, &bPrimary) == 0);
     CHECK(pWeapon == nullptr);
 
@@ -160,7 +160,7 @@ TEST_CASE("d2common: an equipped weapon claims the primary role when it is free"
     Equip(inv, cap, kHead);
     Inv::UpdatePrimaryWeapon(inv, &cap->u);
     CHECK(inv->dwPrimaryWeaponGUID == -1);
-    other->data.eBodyLoc = (eD2BodyLoc)kTorso;   // not an arm
+    other->data.eBodyLoc = (EINVBODYLOC)kTorso;   // not an arm
     Inv::UpdatePrimaryWeapon(inv, &other->u);
     CHECK(inv->dwPrimaryWeaponGUID == -1);
     Inv::UpdatePrimaryWeapon(nullptr, &other->u);
@@ -174,7 +174,7 @@ TEST_CASE("d2common: an equipped weapon claims the primary role when it is free"
 // non-barbarian (Amazon, class 0).
 TEST_CASE("d2common: a two-handed weapon makes the hands two-handed") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * pAmazon = MakePlayer(0);
+    UNIT * pAmazon = MakePlayer(0);
     D2InventoryStrc * inv = Inv::CreatePlayerInventory(nullptr, nullptr);
     D2cTestItem * sword = D2cMakeItemByCode(kTwoHander, 31);
     D2cTestItem * axe = D2cMakeItemByCode(kHandAxe, 32);
@@ -234,7 +234,7 @@ TEST_CASE("d2common: worn items are found by item type and by code") {
     // itemtypes.txt: a helm is "Any Armor" (armo, 50) but not body armor (tors, 3).
     CHECK(Inv::GetEquippedItemByType(inv, ITEMTYPE_AnyArmor, nullptr) == &cap->u);
     CHECK(Inv::GetEquippedItemByType(inv, ITEMTYPE_Armor, nullptr) == nullptr);
-    CHECK(Inv::GetEquippedItemByType(inv, ITEMTYPE_Weapon, nullptr) == nullptr);  // swap slot only
+    CHECK(Inv::GetEquippedItemByType(inv, ITEMTYPE_WEAPON_TYPE, nullptr) == nullptr);  // swap slot only
     // Resuming starts at the given item itself.
     CHECK(Inv::GetEquippedItemByType(inv, ITEMTYPE_Ring, &cap->u) == &ring2->u);
     CHECK(Inv::GetEquippedItemByType(inv, ITEMTYPE_Ring, &ring1->u) == &ring1->u);

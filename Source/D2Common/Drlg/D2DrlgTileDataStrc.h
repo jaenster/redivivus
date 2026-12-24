@@ -29,7 +29,7 @@ struct D2DrlgTileDataStrc {
     /* 0x10 */ struct D2RoomCoordListStrc * pRoomCoordList; // Room coord-list entry this wall tile belongs to (from the coord-index grid), NULL when the room has none; used for player-occlusion tests
     /* 0x14 */ int nFlags; // Tile draw flags: 0x400 hidden while alpha is 0, 0x8 hidden after a fade-to-hide, 0x1c000 render-layer mask, 0x20000 drawn this frame (dWallPass)
     /* 0x18 */ struct D2TileLibraryEntryStrc * pTileLibraryEntry; // Pointer to DT1 tile library entry
-    /* 0x1C */ int nTileType; // Tile orientation/type (0=floor, 3=left wall, 4=right wall, 0xD=shadow, etc)
+    /* 0x1C */ int eTileType; // eD2TileType
     /* 0x20 */ struct D2DrlgTileDataStrc * pNext; // Next tile in linked list (or next in array when no links)
     /* 0x24 */ int nTransitionFlags; // Bit0 = wall currently faded for player occlusion (selects aIntensityTable_Mode1 in dWallPass), bit1 = fade in progress, bit2 = hide when the fade ends (sAddWallTile, dWallPass)
     /* 0x28 */ uint8_t nCurrentAlpha; // Current wall alpha (0xFF opaque, 0 hidden); drawn via DrawTransWallTile when not 0xFF, interpolated nAlphaStart->nAlphaEnd while nTransitionFlags bit1 is set (dWallPass, Wall2DrawWallTilesWithAlpha)

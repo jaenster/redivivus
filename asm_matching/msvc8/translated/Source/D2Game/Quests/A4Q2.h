@@ -22,8 +22,8 @@ struct D2QuestArgStrc;
 struct D2QuestDataA4Q1Strc;
 struct D2QuestDataA4Q2Strc;
 struct D2QuestDataStrc;
-struct D2RoomStrc;
-struct D2UnitStrc;
+struct ROOM;
+struct UNIT;
 struct SGAMEDATA;
 
 // Data types
@@ -46,55 +46,55 @@ namespace D2Game { namespace Quests { namespace QUESTS { namespace A4Q2 {
 // [A4Q3 Terror's End — kill Diablo] Q26 Izual-kill notify (shared A4Q1 helper reused here): on Izual death, if The Fallen Angel quest is in intro state and step<2, advance its internal nStateFlag to 2 and broadcast via PlayerNotifyCompleted. NOTE: Q26_* belong to A4Q1 (Izual); they live here because A4Q2.cpp bundles the Act4 Diablo questline.
 void __fastcall NotifyIzualKilledToPlayers(::SGAMEDATA * pGame);
 // [A4Q1 Izual helper] Per-unit IterateAllUnits callback: if this unit is within collision-distance 5 of the tracked target (Izual), set the "near" flag in the iteration context.
-void __fastcall CheckIzualProximity(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2QuestDataA4Q1Strc * pQuestSpecificData);
+void __fastcall CheckIzualProximity(::SGAMEDATA * pGame, struct UNIT * pUnit, struct D2QuestDataA4Q1Strc * pQuestSpecificData);
 // [A4Q1 Izual helper] Returns true if NO player is near Izual: looks up The Fallen Angel quest data, then iterates all units via CheckIzualProximity to test proximity.
 // Returns a full 32-bit value: every return path writes all of EAX (MOV EAX,imm32 / XOR EAX,EAX / MOVZX EAX,<narrow>).
-BOOL __fastcall CheckIzualNearPlayer(::SGAMEDATA * pGame, struct D2UnitStrc * pIzual);
+BOOL __fastcall CheckIzualNearPlayer(::SGAMEDATA * pGame, struct UNIT * pIzual);
 // [A4Q1 Izual helper] Plays the Izual-complete sound to every player/monster unit in the game.
 void __fastcall PlayIzualCompleteSoundToAll(::SGAMEDATA * pGame);
 // [A4Q3 Terror's End] ActiveFilter for the Tyrael/Hadriel gossip NPCs (classId 0x16f=Tyrael, 0xf6=Hadriel/Hand-of-Justice angel). Decides whether a quest gossip entry is currently "active" for the NPC, gated on QUEST_TerrorsEnd states: Completed/FinishedInPreviousGame plus the per-NPC dialog-tracking steps 0x06/0x07 (classic) and 0x08/0x09 (expansion).
-bool __fastcall ActiveFilter(struct D2QuestDataStrc * pQuestData, int32_t nTargetClassId, struct D2UnitStrc * pUnit, struct D2BitBufferStrc * pBitBuffer, struct D2UnitStrc * pUnitEx);
+bool __fastcall ActiveFilter(struct D2QuestDataStrc * pQuestData, int32_t nTargetClassId, struct UNIT * pUnit, struct D2BitBufferStrc * pBitBuffer, struct UNIT * pUnitEx);
 // [A4Q3 Terror's End] SequenceFilter: when the quest log is first opened and quest not yet started (nStateFlag==0) but introduced, bump internal nStateFlag to 1 (quest now in-progress / step0x02 displayable).
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a4q2.cpp
 bool __fastcall SequenceFilter(struct D2QuestDataStrc * pQuestData);
 // [A4Q3 Terror's End] Per-player: mirror the internal nStateFlag progress into the persisted QUEST_TerrorsEnd record. nStateFlag 2 -> set Step0x02; nStateFlag 3 -> Step0x03 (if prev set) else Step0x04. No-op once quest Completed.
-BOOL __fastcall PlayerUpdateTerrorsEndState(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+BOOL __fastcall PlayerUpdateTerrorsEndState(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // A4Q2 \"Terror's End\" — NPC gossip dispatch (callback slot 0x0b). Routes Tyrael (NPC 0x16f) and Hadriel (0xf6) dialog string IDs to quest effects: Tyrael str 0x2a9 sets bTyraelTalked, bumps nStateFlag=2, updates all players; str 0x2ac clears Step0x07; str 20000 (expansion) sets Step0x09 and spawns the Pandemonium portal via SpawnDiabloPortal. Hadriel str 0x2ad clears Step0x06; str 0x4e21 sets Step0x08.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a4q2.cpp
-void __fastcall ScrollMessageCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
+void __fastcall ScrollMessageCallback(struct D2QuestDataStrc * pQuestInfo, struct D2QuestArgStrc * pQuestArgs);
 // [A4Q3 Terror's End] Gossip-text builder (callback slot 0x00). Reads QUEST_TerrorsEnd states (Completed/JustCompleted + per-NPC steps 0x06-0x09) plus internal nStateFlag and emits the appropriate Tyrael(0x16f)/Hadriel(0xf6) gossip line for the current quest stage. Classic vs expansion paths differ.
 void __fastcall NpcActivateCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
 // [A4Q3 Terror's End] Per-player: if QUEST_TerrorsEnd not yet Completed, mark it CannotCompleteQuestInGame (you joined after Diablo was already killed) and send quest-state packet 0x17. Iterated over party on Diablo death.
-BOOL __fastcall PartyMemberSetCannotComplete(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+BOOL __fastcall PartyMemberSetCannotComplete(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // [A4Q3 Terror's End] Per-player: if QUEST_TerrorsEnd is JustCompleted, send 0x5D quest-state update (quest 0x17, state 2) to that client and queue the completion sound/event. nParam is the SGAMEDATA (nDifficulty at +0x6d).
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a4q2.cpp
-BOOL __fastcall PlayerCheckCompletionSendState(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+BOOL __fastcall PlayerCheckCompletionSendState(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // [A4Q3 Terror's End] Player-enters-game handler. Cancels interaction, stores pPlayerUnit into the A4Q2 quest-specific struct. If QUEST_TerrorsEnd is JustCompleted -> warp to Pandemonium Fortress + send 0x5D state packet (Diablo already dead this game). Otherwise send 0x50 quest-special packet (quest 0x17). Stack-cookie guarded (DEFAULT_SECURITY_COOKIE).
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a4q2.cpp
-BOOL __fastcall PlayerEnterGame(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+BOOL __fastcall PlayerEnterGame(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // [A4Q3 Terror's End] Spawn Diablo (monster class 0xf3) at the given room/pos; retries with monster-level params -1/5/10. Marks the unit resurrect+init and sets the "Diablo spawned" flag in quest data.
-struct D2UnitStrc * __fastcall SpawnDiablo(::SGAMEDATA * pGame, struct D2RoomStrc * pRoom, int nX, int nY, struct D2QuestDataA4Q2Strc * pQuestData);
+struct UNIT * __fastcall SpawnDiablo(::SGAMEDATA * pGame, struct ROOM * pRoom, int nX, int nY, struct D2QuestDataA4Q2Strc * pQuestData);
 // Already documented: [A4Q3 Terror's End] Quest timer tick after Diablo's death. Two phases: (a) spawn-Diablo retry loop once seals are active; (b) post-kill teardown — after ~75s sends savefile to client, after ~90s re-runs PlayerEnterGame on the party, after ~95s leaves the server (classic D2 auto-quits ~roll-credits).
 uint8_t __fastcall QuitGameAfterDia(::SGAMEDATA * pGame, struct D2QuestDataStrc * pQuestData);
 // [A4Q3 Terror's End] Party-member callback: if QUEST_TerrorsEnd not Completed for this player and they are physically in Act IV, complete the quest via SetTerrorsEndCompleted. nParam is the SGAMEDATA.
-void __fastcall PartyMemberSetCompleted(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+void __fastcall PartyMemberSetCompleted(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // [A4Q3 Terror's End] If this player has QUEST_TerrorsEnd JustCompleted, propagate completion to every party member (ExecuteFunctionForEveryPartyMember -> PartyMemberSetCompleted).
-BOOL __fastcall PropagateCompletionToParty(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+BOOL __fastcall PropagateCompletionToParty(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // [A4Q3 Terror's End] Per-player notify: send quest-update packet (quest 0x17) only when the quest is Completed/FinishedInPreviousGame AND freshly transitioned (JustCompleted or CannotCompleteQuestInGame); otherwise no-op. Used as the broadcast callback for SetStateAndBroadcast.
-BOOL __fastcall PlayerNotifyCompleted(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+BOOL __fastcall PlayerNotifyCompleted(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // [A4Q3 Terror's End] Gossip-choice handler (callback slot 0x03). On dialog index 0x67 (when nStateFlag==2) or 0x6c: if not yet Completed, bump internal nStateFlag to 3 and, if step not previously set, transition to RewardAwaits (state 1) broadcasting PlayerNotifyCompleted; then push record states via PlayerUpdateTerrorsEndState. This is Tyrael describing/accepting the kill-Diablo task.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a4q2.cpp
 void __fastcall ChangedLevelCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
 // [A4Q3 Terror's End] Talk-to-Tyrael handler (callback slot 0x02). When talking to Tyrael (0x16f): if bTyraelTalked, transition quest to RewardAwaits (state 1) via broadcast and clear the flag; in expansion, if bExpansionPortalCheck set and portal not yet spawned, spawn the Pandemonium portal.
 void __fastcall NpcDeactivateCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
 // [A5 helper, lives in A4Q2.cpp] Enable the Harrogath (Act 5 town) waypoint for the player: resolve waypoint id from LEVEL_Harrogath and call EnableWaypoint. Fired when the Pandemonium portal grants Act5 access.
-void __stdcall EnableHarrogathWaypoint(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
+void __stdcall EnableHarrogathWaypoint(::SGAMEDATA * pGame, struct UNIT * pUnit);
 // [A4Q3 Terror's End — expansion] Callback slot 0x0e. Cleanup: if Step0x09 (Diablo portal/go-to-act5 flag) is set but QUEST_AbleGoToAct5 not yet Completed, clear Step0x09. Keeps the portal-state flag consistent.
 void __fastcall PlayerJoinedGameCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
 // [A4Q3 Terror's End] Load/restore handler (callback slot 0x0d). Expansion: same Step0x09 vs QUEST_AbleGoToAct5 cleanup as slot 0x0e. Then, if quest not Completed/FinishedInPreviousGame, rebuild the in-memory nStateFlag/nStateFlagPrev from persisted record steps: Step0x04 -> (3,prev2); Step0x03 -> (3,prev1); Step0x02 -> (2,prev1).
 void __fastcall PlayerStartedGameCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
 // [A4Q3 Terror's End] Per-player: if QUEST_TerrorsEnd not Completed and the player's room is the room (or adjacent to the room) where Diablo died, and quest is not Completed/RewardAwaits, complete it via SetTerrorsEndCompleted. Credits the kill only to players near the corpse.
-BOOL __fastcall PlayerCheckNearDiablo(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+BOOL __fastcall PlayerCheckNearDiablo(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // [A4Q3 Terror's End] Getter: returns the "all five Chaos Sanctuary seals activated" flag (bAllSealsActivated) from the A4Q2 quest-specific struct.
 BOOL __fastcall GetAllSealsActivated(::SGAMEDATA * pGame);
 // [A4Q3 Terror's End] Monster-kill handler (callback slot 0x08). If the killed unit is Diablo (0xf3): notify (classic), record Diablo's room, mark quest completed in the A4Q2 struct, set state 0xd (JustCompleted) & broadcast, then iterate players to credit/propagate completion and send state (PlayerCheckNearDiablo / PropagateCompletionToParty / SetCannotComplete / CheckCompletionSendState), and arm the QuitGameAfterDia timer. If a non-Diablo seal-boss dies: count it; once 3 bosses + all 5 seals are down, trigger ActivateAllSealsKillChaos and arm the spawn-Diablo timer.

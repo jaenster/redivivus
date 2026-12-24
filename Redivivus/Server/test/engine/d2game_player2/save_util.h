@@ -75,7 +75,7 @@ inline bool HasEmptyTail(const std::vector<uint8_t> & a) {
 }
 
 // One item's save record as the save writer serializes it.
-inline std::vector<uint8_t> ItemRecord(::SGAMEDATA * pGame, D2UnitStrc * pOwner, D2UnitStrc * pItem) {
+inline std::vector<uint8_t> ItemRecord(::SGAMEDATA * pGame, UNIT * pOwner, UNIT * pItem) {
     std::vector<uint8_t> a(0x2000);
     const int32_t n = D2Game::PLAYER::PlayerSave::SaveSerializeItemIfValid(pGame, pOwner, pItem, (char *)a.data(), a.size(), 0, 0, 0);
     a.resize(n > 0 ? (size_t)n : 0);
@@ -101,7 +101,7 @@ inline std::vector<uint32_t> NewGuids(const std::vector<uint32_t> & aBefore, con
 inline int32_t FreeNew(::SGAMEDATA * pGame, int32_t nType, const std::vector<uint32_t> & aBefore) {
     const std::vector<uint32_t> aNew = NewGuids(aBefore, D2GamePlayersTest::UnitGuids(pGame, nType));
     for (uint32_t n : aNew) {
-        D2UnitStrc * pUnit = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, (eD2UnitType)nType, n);
+        UNIT * pUnit = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, (UNIT_TYPE)nType, n);
         if (pUnit) {
             D2Game::UNIT::SUnit::FreeServerUnit(pGame, pUnit);
         }

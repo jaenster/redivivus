@@ -8,7 +8,7 @@
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
 
-template uint32_t TSGrowableArray<TSExplicitList<::MappingEntryNode, -572662307>>::CalcChunkSize(uint32_t nCount);
+template uint32_t TSGrowableArray<TSExplicitList<::MappingEntryNode, -572662307>>::CalcChunkSize(uint32_t count);
 
 template<> uint32_t __stdcall TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::RoundToMultiple(uint32_t nValue, uint32_t nMultiple) {
     if (nValue % nMultiple) {
@@ -32,7 +32,7 @@ template<> void TSExplicitList<MappingEntryNode, -572662307>::Assign(TSExplicitL
     this->m_terminator.m_next = ~(uintptr_t)pNextPtr;
 }
 
-template void TSExplicitList<MappingEntryNode, -572662307>::SetLinkOffset(int32_t nLinkOffset);
+template void TSExplicitList<MappingEntryNode, -572662307>::SetLinkOffset(int32_t linkoffset);
 
 template<> TSLink<::MappingEntryNode>* TSExplicitList<MappingEntryNode, -572662307>::Link(::MappingEntryNode * pNode) {
     if (pNode) {

@@ -89,7 +89,7 @@
       "usedTypes": [
         "D2DrlgCoordListStrc",
         "D2DrlgVertexStrc",
-        "D2RoomExStrc"
+        "DRLG_ROOM"
       ],
       "dh": "d9653b6e",
       "paramStorage": [
@@ -129,7 +129,7 @@
       "usedTypes": [
         "D2DrlgCoordListStrc",
         "D2PoolManagerStrc",
-        "D2RoomExStrc"
+        "DRLG_ROOM"
       ],
       "dh": "79b79102",
       "paramStorage": [
@@ -199,7 +199,7 @@
         "D2DrlgCoordListStrc",
         "D2PoolManagerStrc",
         "D2RoomCoordListStrc",
-        "D2RoomExStrc"
+        "DRLG_ROOM"
       ],
       "dh": "a808c24a",
       "paramStorage": [
@@ -225,7 +225,7 @@
       "usedTypes": [
         "D2DrlgCoordListStrc",
         "D2RoomCoordListStrc",
-        "D2RoomExStrc"
+        "DRLG_ROOM"
       ],
       "dh": "8913e319",
       "paramStorage": [
@@ -265,7 +265,7 @@
         "D2DrlgGridStrc",
         "D2DrlgTileDataStrc",
         "D2DrlgTileGridStrc",
-        "D2RoomExStrc",
+        "DRLG_ROOM",
         "uint32_t"
       ],
       "dh": "b9de2571",
@@ -324,7 +324,7 @@
         "D2DrlgTileDataStrc",
         "D2DrlgTileGridStrc",
         "D2DrlgTileLinkStrc",
-        "D2RoomExStrc",
+        "DRLG_ROOM",
         "uint32_t"
       ],
       "dh": "d58b465e",
@@ -357,7 +357,7 @@
         "D2DrlgCoordListStrc",
         "D2DrlgTileDataStrc",
         "D2DrlgTileGridStrc",
-        "D2RoomExStrc",
+        "DRLG_ROOM",
         "uint32_t"
       ],
       "dh": "6d5dd3bd",
@@ -390,7 +390,7 @@
         "D2DrlgCoordListStrc",
         "D2PoolManagerStrc",
         "D2RoomCoordListStrc",
-        "D2RoomExStrc",
+        "DRLG_ROOM",
         "uint32_t"
       ],
       "dh": "f55f403b",
@@ -422,10 +422,10 @@
       ],
       "usedTypes": [
         "D2DrlgCoordListStrc",
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "D2PoolManagerStrc",
         "D2RoomCoordListStrc",
-        "D2RoomExStrc"
+        "DRLG_ROOM"
       ],
       "dh": "14fdef09",
       "paramStorage": [
@@ -454,7 +454,7 @@
       ],
       "usedTypes": [
         "D2RoomCoordListStrc",
-        "D2RoomExStrc"
+        "DRLG_ROOM"
       ],
       "dh": "71acf728",
       "paramStorage": [
@@ -490,7 +490,7 @@
         "GetGridFlags"
       ],
       "usedTypes": [
-        "D2RoomExStrc"
+        "DRLG_ROOM"
       ],
       "dh": "86e9bb1b",
       "paramStorage": [
@@ -528,7 +528,7 @@
       "usedTypes": [
         "D2DrlgCoordListStrc",
         "D2RoomCoordListStrc",
-        "D2RoomExStrc",
+        "DRLG_ROOM",
         "int32_t"
       ],
       "dh": "93724e8c",
@@ -567,7 +567,7 @@
       "usedTypes": [
         "D2DrlgCoordListStrc",
         "D2RoomCoordListStrc",
-        "D2RoomExStrc",
+        "DRLG_ROOM",
         "int32_t"
       ],
       "dh": "3ea3820a",
@@ -604,7 +604,7 @@
       ],
       "usedTypes": [
         "D2RoomCoordListStrc",
-        "D2RoomExStrc",
+        "DRLG_ROOM",
         "int32_t"
       ],
       "dh": "8f7fc3df",
@@ -637,7 +637,7 @@
       "usedTypes": [
         "D2DrlgCoordListStrc",
         "D2RoomCoordListStrc",
-        "D2RoomExStrc",
+        "DRLG_ROOM",
         "int32_t",
         "uint32_t"
       ],
@@ -677,7 +677,7 @@
         "sLinkCoordListEntry"
       ],
       "usedTypes": [
-        "D2RoomExStrc"
+        "DRLG_ROOM"
       ],
       "dh": "fc2f4686",
       "paramStorage": [
@@ -715,9 +715,9 @@
         "D2DrlgCoordIndexCtxStrc",
         "D2DrlgCoordListStrc",
         "D2DrlgGridStrc",
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "D2RoomCoordListStrc",
-        "D2RoomExStrc"
+        "DRLG_ROOM"
       ],
       "dh": "8af4fd3a",
       "paramStorage": [

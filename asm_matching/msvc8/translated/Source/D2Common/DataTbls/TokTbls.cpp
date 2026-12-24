@@ -30,12 +30,12 @@ unsigned int nTxtPlrTypeModeSize = {0}; D2_GLOBAL_GUARD(nTxtPlrTypeModeSize, "nT
 static D2PlrTypeModeTxt * pTxtPlrTypeMode1 = 0; D2_STATIC_GUARD(pTxtPlrTypeMode1, "pTxtPlrTypeMode1");
 static D2PlrTypeModeTxt * pTxtPlrTypeMode2 = 0; D2_STATIC_GUARD(pTxtPlrTypeMode2, "pTxtPlrTypeMode2");
 static D2PlrTypeModeTxt * pTxtPlrTypeMode3 = 0; D2_STATIC_GUARD(pTxtPlrTypeMode3, "pTxtPlrTypeMode3");
-static D2ArmTypeTxt * pTxtArmType = 0; D2_STATIC_GUARD(pTxtArmType, "pTxtArmType");
-static D2CompositTxt * pTxtComposit = 0; D2_STATIC_GUARD(pTxtComposit, "pTxtComposit");
+static D2ArmTypeTxt * sgptArmorTokenStats = 0; D2_STATIC_GUARD(sgptArmorTokenStats, "sgptArmorTokenStats");
+static D2CompositTxt * sgptComponentTokenStats = 0; D2_STATIC_GUARD(sgptComponentTokenStats, "sgptComponentTokenStats");
 
 namespace D2Common { namespace DATATBLS { namespace TokTbls {
 
-// Loads and merges plrtype.txt and plrmode.txt token tables into a single contiguous server allocation. Compiles both tables (fields: name/ASCII, token/RAW4) via CompileTxt, concatenates them, frees the intermediate bins, and stores the combined pointer in pTxtPlrTypeMode1/2/3 with total count in nTxtPlrTypeModeSize.
+// Loads and merges plrtype.txt and plrmode.txt token tables into a single contiguous server allocation. Compiles both tables (fields: name/ASCII, token/RAW4) via CompileTxt, concatenates them, frees the intermediate bins, and stores the combined pointer in sgtPlayerTokenDataTblDesc with total count in nTxtPlrTypeModeSize.
 // @sourcefile .\DATATBLS\TokTbls.cpp
 // 1.14d mac: 0014b27b
 void __fastcall AllocTxtPlrmodePlrtype(D2PoolManagerStrc * pMemory) {
@@ -49,24 +49,24 @@ void __fastcall AllocTxtPlrmodePlrtype(D2PoolManagerStrc * pMemory) {
     int nTxtPlrModeSize;
     D2PlrTypeModeTxt* pTxtPlrMode = (D2PlrTypeModeTxt*)DataTbls::CompileTxt(pMemory, "plrmode", plr, &nTxtPlrModeSize, sizeof(D2PlrTypeModeTxt));
     uint32_t nTotalSize = nTxtPlrModeSize + nTxtPlrTypeSize;
-    D2PlrTypeModeTxt* pTxtPlrTypeMode = (D2PlrTypeModeTxt*)D2_ALLOC_POOL_AT(nullptr, nTotalSize * sizeof(*pTxtPlrType), ".\\DATATBLS\\TokTbls.cpp", 0x37);
-    if (!pTxtPlrTypeMode) {
+    D2PlrTypeModeTxt* pTokenStats = (D2PlrTypeModeTxt*)D2_ALLOC_POOL_AT(nullptr, nTotalSize * sizeof(*pTxtPlrType), ".\\DATATBLS\\TokTbls.cpp", 0x37);
+    if (!pTokenStats) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x38);
       exit(-1);
     }
 
-    memcpy(pTxtPlrTypeMode, pTxtPlrType, nTxtPlrTypeSize * sizeof(*pTxtPlrType));
-    D2PlrTypeModeTxt* pMode = pTxtPlrTypeMode + nTxtPlrTypeSize;
+    memcpy(pTokenStats, pTxtPlrType, nTxtPlrTypeSize * sizeof(*pTxtPlrType));
+    D2PlrTypeModeTxt* pMode = pTokenStats + nTxtPlrTypeSize;
     memcpy(pMode, pTxtPlrMode, nTxtPlrModeSize * sizeof(*pTxtPlrMode));
     DataTbls::UnloadBin(pTxtPlrType);
     DataTbls::UnloadBin(pTxtPlrMode);
     pTxtPlrTypeMode3 = pMode;
-    pTxtPlrTypeMode1 = pTxtPlrTypeMode;
-    pTxtPlrTypeMode2 = pTxtPlrTypeMode;
+    pTxtPlrTypeMode1 = pTokenStats;
+    pTxtPlrTypeMode2 = pTokenStats;
     nTxtPlrTypeModeSize = nTotalSize;
 }
 
-// Defines the field schema for the monmode.txt data table and compiles it. Builds a D2BinFieldInputStrc array (name, token, and the per-mode direction-count bytes DT/NU/WL/GH/A1/A2/BL/SC/S1-S4/DD/KB/SQ/RN_Dir) describing each monster animation mode, then calls CompileTxt to load and pack the rows into a struct of stride 0x34. Stores the result and row count into the global pTxtMonMode1/2/3 and nTxtMonModeSize.
+// Defines the field schema for the monmode.txt data table and compiles it. Builds a D2BinFieldInputStrc array (name, token, and the per-mode direction-count bytes DT/NU/WL/GH/A1/A2/BL/SC/S1-S4/DD/KB/SQ/RN_Dir) describing each monster animation mode, then calls CompileTxt to load and pack the rows into a struct of stride 0x34. Stores the result and row count into the global sgtMonsterTokenDataTblDesc and nTxtMonModeSize.
 // 1.14d mac: 0014b429
 void __fastcall AllocTxtMonmode(D2PoolManagerStrc * pMemory) {
     uint32_t nMonModeSize;
@@ -111,20 +111,20 @@ void __fastcall AllocTxtObjtypeObjmode(D2PoolManagerStrc * pMemory) {
     int nObjModeSize;
     D2ObjModeTxt* pTxtObjModeRows = (D2ObjModeTxt*)DataTbls::CompileTxt(pMemory, "objmode", obj, &nObjModeSize, sizeof(D2ObjModeTxt));
     uint32_t nTotalSize = nObjModeSize + nObjTypeSize;
-    D2ObjTypeTxt* pTxtObjType2 = (D2ObjTypeTxt*)D2_ALLOC_POOL_AT(nullptr, nTotalSize * sizeof(D2ObjTypeTxt), ".\\DATATBLS\\TokTbls.cpp", 0x94);
-    if (!pTxtObjType2) {
+    D2ObjTypeTxt* pTokenStats = (D2ObjTypeTxt*)D2_ALLOC_POOL_AT(nullptr, nTotalSize * sizeof(D2ObjTypeTxt), ".\\DATATBLS\\TokTbls.cpp", 0x94);
+    if (!pTokenStats) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x95);
       exit(-1);
     }
 
-    memcpy(pTxtObjType2, pTxtObjTypeRows, nObjTypeSize * sizeof(D2ObjTypeTxt));
-    D2ObjModeTxt* pModes = (D2ObjModeTxt*)(pTxtObjType2 + nObjTypeSize);
+    memcpy(pTokenStats, pTxtObjTypeRows, nObjTypeSize * sizeof(D2ObjTypeTxt));
+    D2ObjModeTxt* pModes = (D2ObjModeTxt*)(pTokenStats + nObjTypeSize);
     memcpy(pModes, pTxtObjModeRows, nObjModeSize * sizeof(D2ObjModeTxt));
     DataTbls::UnloadBin(pTxtObjTypeRows);
     DataTbls::UnloadBin(pTxtObjModeRows);
     pTxtObjMode = pModes;
-    pTxtObjTypeMode = pTxtObjType2;
-    pTxtObjType = pTxtObjType2;
+    pTxtObjTypeMode = pTokenStats;
+    pTxtObjType = pTokenStats;
     nTxtObjTypeModeSize = nTotalSize;
 }
 
@@ -135,7 +135,7 @@ void __fastcall AllocTxtComposit(D2PoolManagerStrc * pMemory) {
       {"token", FIELDTYPE_RAW4, 0, 0x20, 0},
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
-    pTxtComposit = (D2CompositTxt*)DataTbls::CompileTxt(pMemory, "composit", composit, nullptr, 0x34);
+    sgptComponentTokenStats = (D2CompositTxt*)DataTbls::CompileTxt(pMemory, "composit", composit, nullptr, 0x34);
 }
 
 // 1.14d mac: 0014b736
@@ -145,7 +145,7 @@ void __fastcall AllocTxtArmtype(D2PoolManagerStrc * pMemory) {
       {"token", FIELDTYPE_RAW4, 0, 0x20, 0},
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
-    pTxtArmType = (D2ArmTypeTxt*)DataTbls::CompileTxt(pMemory, "armtype", armtype, nullptr, 0x34);
+    sgptArmorTokenStats = (D2ArmTypeTxt*)DataTbls::CompileTxt(pMemory, "armtype", armtype, nullptr, 0x34);
 }
 
 // @sourcefile .\DATATBLS\TokTbls.cpp
@@ -166,16 +166,16 @@ void __stdcall FreeTokenTables() {
     }
 
     pTxtObjTypeMode = 0;
-    if (pTxtComposit) {
-      DataTbls::UnloadBin(pTxtComposit);
+    if (sgptComponentTokenStats) {
+      DataTbls::UnloadBin(sgptComponentTokenStats);
     }
 
-    pTxtComposit = 0;
-    if (pTxtArmType) {
-      DataTbls::UnloadBin(pTxtArmType);
+    sgptComponentTokenStats = 0;
+    if (sgptArmorTokenStats) {
+      DataTbls::UnloadBin(sgptArmorTokenStats);
     }
 
-    pTxtArmType = 0;
+    sgptArmorTokenStats = 0;
 }
 
 }}} // namespace D2Common::DATATBLS::TokTbls
@@ -299,23 +299,23 @@ D2ObjTypeTxt * __stdcall TxtGetObjTypeModeLine(uint32_t nId, int32_t nModeIndex)
 }
 
 // 1.14d mac: 0014badc
-D2CompositTxt * __stdcall TxtCompositGetLine(int32_t nId) {
-    if (!(pTxtComposit + nId)) {
+D2CompositTxt * __stdcall TxtCompositGetLine(int32_t eComponent) {
+    if (!(sgptComponentTokenStats + eComponent)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x147);
       exit(-1);
     }
 
-    return pTxtComposit + nId;
+    return sgptComponentTokenStats + eComponent;
 }
 
 // 1.14d mac: 0014bb2a
-D2ArmTypeTxt * __stdcall TxtGetArmTypeLine(int32_t nId) {
-    if (!(pTxtArmType + nId)) {
+D2ArmTypeTxt * __stdcall TxtGetArmTypeLine(int32_t nIndex) {
+    if (!(sgptArmorTokenStats + nIndex)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x150);
       exit(-1);
     }
 
-    return pTxtArmType + nId;
+    return sgptArmorTokenStats + nIndex;
 }
 
 }}} // namespace D2Common::DATATBLS::TokTbls

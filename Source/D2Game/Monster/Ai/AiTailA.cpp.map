@@ -19,7 +19,7 @@
         "CheckCollisionBlockAllWidth"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "eCollisionFlags",
         "int32_t"
       ],
@@ -60,12 +60,12 @@
       "calledFunctions": [
         "CheckSkillAtPosition",
         "CheckIfMonsterIsDead",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
-        "GetUnitSizeX",
+        "UnitGetGameX",
+        "UnitGetGameY",
+        "UnitCalculateSizeX",
         "UnitGetRoom",
         "GetFreeCoordinatesWithNeighboorRooms",
-        "DrlgRoomIsRoomInTown",
+        "DungeonTestRoomTown",
         "GetUnitCollisionPattern",
         "CheckCollisionBlockPlayerType",
         "HasLineOfSight",
@@ -73,9 +73,9 @@
         "DungeonFindRoomGame"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "POINT",
         "SGAMEDATA",
         "eD2CollisionShapeType",
@@ -128,7 +128,7 @@
       ],
       "usedTypes": [
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint16_t",
         "uint32_t"

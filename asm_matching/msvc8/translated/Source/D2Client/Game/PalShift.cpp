@@ -16,6 +16,7 @@
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
+#include "Source/D2Headers/D2OriginalLimits.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -48,7 +49,7 @@ namespace D2Client { namespace GAME { namespace PalShift {
 void __stdcall AllocPalShiftGreenBlood() {
     BOOL _bFileExists;
     bool bFileExists;
-    D2MPQFileStrc* pFileHandle;
+    FILEREC* pFileHandle;
     _bFileExists = D2Hell::CheckIfFileExists(nullptr, "Data\\Global\\Monsters\\GreenBlood.dat", &pFileHandle, 1);
     if (!_bFileExists) {
       return;
@@ -65,13 +66,13 @@ void __stdcall AllocPalShiftGreenBlood() {
 // 1.14d mac: 00073d3b
 void __stdcall InitPal() {
     int i;
-    D2MPQFileStrc* pGreenBloodFile;
-    D2MPQFileStrc* pRandTransformFile;
-    size_t nAllocSize = D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize * sizeof(D2MonsterPalShiftSlotStrc);
+    FILEREC* pGreenBloodFile;
+    FILEREC* pRandTransformFile;
+    size_t nAllocSize = D2Common::ITEMS::Items::sgptDataTable->nMonsterStats * sizeof(D2MonsterPalShiftSlotStrc);
     D2MonsterPalShiftSlotStrc* pPalShiftList = (D2MonsterPalShiftSlotStrc*)D2_ALLOC_AT(nAllocSize, ".\\GAME\\PalShift.cpp", 99);
     gpMonsterPalShiftList = pPalShiftList;
     memset(pPalShiftList, 0, nAllocSize);
-    int nMonStatsCount = D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize;
+    int nMonStatsCount = D2Common::ITEMS::Items::sgptDataTable->nMonsterStats;
     for (i = 0; i < nMonStatsCount; i++) {
       pPalShiftList[i].nMonsterId = i;
     }
@@ -165,7 +166,7 @@ D2_VC8_OPTIMIZE("", off)
 // 1.14d mac: 00073f83
 void __fastcall LoadMonsterPalShift(int32_t nMonsterId) {
     D2PalShiftEntryStrc* pPalShiftEntry;
-    D2MPQFileStrc* pFileHandle;
+    FILEREC* pFileHandle;
     {
     char szMonsterCode[4];
     {
@@ -218,7 +219,7 @@ void __stdcall InitPalShiftTable() {
       gpPalShiftEntryListHead = pEntry;
     }
 
-    const int nTxtMonStatsCount = D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize;
+    const int nTxtMonStatsCount = D2Common::ITEMS::Items::sgptDataTable->nMonsterStats;
     D2MonsterPalShiftSlotStrc* pPalShiftList = gpMonsterPalShiftList;
     const size_t nPalShiftBytes = nTxtMonStatsCount * sizeof(*pPalShiftList);
     if (!pPalShiftList) {
@@ -238,21 +239,21 @@ void __stdcall InitPalShiftTable() {
 
 // Returns a pointer into the monster's palette-shift transform table for the given unit's current pal-shift index. Returns null for non-monster units or those without a palette-shift entry. For random transforms (index 8-37) uses PalShift_RandTransform; for blood-palette indices (2-7) returns the green-blood sub-table offset if blood is enabled and the monster uses local blood; otherwise returns the base palette-shift offset. Halts if the random index is out of the 30-entry range.
 // 1.14d mac: 0007428f
-D2GamePalShiftRandTransformStrc * * __fastcall GetMonsterTransform(D2UnitStrc * pUnit) {
-    if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) == UNIT_MONSTER) {
+D2GamePalShiftRandTransformStrc * * __fastcall GetMonsterTransform(::UNIT * pUnit) {
+    if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) == UNIT_MONSTER) {
       D2PalShiftEntryStrc* pPalShiftEntry = gpMonsterPalShiftList[UnitGetClass(pUnit)].pPalShift;
       if (!pPalShiftEntry) {
         return nullptr;
       }
 
-      int32_t nPalShiftIndex = UNIT::CUnit::GetPalShiftIndex(pUnit);
-      switch (nPalShiftIndex) {
+      int32_t eTransform = UNIT::CUnit::GetPalShiftIndex(pUnit);
+      switch (eTransform) {
         case 0:
         case 1:
           switch (UnitGetClass(pUnit)) {
             case 0x16b:
             case 0x16c:
-              return (D2GamePalShiftRandTransformStrc**)&pPalShiftEntry->aPalShifts[nPalShiftIndex * 0x100];
+              return (D2GamePalShiftRandTransformStrc**)&pPalShiftEntry->aPalShifts[eTransform * 0x100];
           }
           return nullptr;
         case 2:
@@ -264,13 +265,13 @@ D2GamePalShiftRandTransformStrc * * __fastcall GetMonsterTransform(D2UnitStrc * 
           break;
         default:
           if (gbPalShiftRandTransformLoaded) {
-            nPalShiftIndex -= 8;
-            if (!(nPalShiftIndex >= 0 && nPalShiftIndex < 0x1e)) {
+            eTransform -= 8;
+            if (!(eTransform >= 0 && eTransform < NUM_RANDTABLES)) {
               Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x160);
               exit(-1);
             }
 
-            return (D2GamePalShiftRandTransformStrc**)&PalShift_RandTransform[nPalShiftIndex * 0x100];
+            return (D2GamePalShiftRandTransformStrc**)&PalShift_RandTransform[eTransform * 0x100];
           }
           break;
       }
@@ -278,11 +279,11 @@ D2GamePalShiftRandTransformStrc * * __fastcall GetMonsterTransform(D2UnitStrc * 
       if (Game::GetBloodFlag()) {
         D2MonStats2Txt* pMonStats2 = D2Common::DATATBLS::MonsterTbls::MonStatsGetMonStats2(UnitGetClass(pUnit));
         if (pMonStats2 && pMonStats2->byLocalBlood == 2) {
-          return (D2GamePalShiftRandTransformStrc**)&pPalShiftEntry->aPalShifts[nPalShiftIndex * 0x100 + 0x800];
+          return (D2GamePalShiftRandTransformStrc**)&pPalShiftEntry->aPalShifts[eTransform * 0x100 + 0x800];
         }
       }
 
-      return (D2GamePalShiftRandTransformStrc**)&pPalShiftEntry->aPalShifts[nPalShiftIndex * 0x100];
+      return (D2GamePalShiftRandTransformStrc**)&pPalShiftEntry->aPalShifts[eTransform * 0x100];
     }
 
     return nullptr;
@@ -291,7 +292,7 @@ D2GamePalShiftRandTransformStrc * * __fastcall GetMonsterTransform(D2UnitStrc * 
 using ::D2Common::Units::GetClassId;
 
 // 1.14d mac: 000743c6
-int32_t __fastcall GenerateShiftDuration(D2UnitStrc * pUnitSeedBase, uint16_t nSeedInput) {
+int32_t __fastcall GenerateShiftDuration(::UNIT * pUnitSeedBase, uint16_t nSeedInput) {
     if (!pUnitSeedBase) {
       return 9;
     }

@@ -42,7 +42,7 @@
         "GetCompositePaletteIndex"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "uint8_t"
       ],
       "dh": "cc6f0493",
@@ -105,7 +105,7 @@
       ],
       "usedTypes": [
         "D2GfxDataStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "035f6ecf",
       "paramStorage": [
@@ -248,8 +248,8 @@
       ],
       "usedTypes": [
         "D2ObjTypeTxt",
-        "D2UnitStrc",
-        "eD2UnitType",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "980167b3",
@@ -282,7 +282,7 @@
         "NormalizeItemMode"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "1d4ed01b",
@@ -316,7 +316,7 @@
       "usedTypes": [
         "D2InventoryStrc",
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t",
         "uint8_t"
       ],
@@ -396,12 +396,12 @@
         "sSetItemGfxFile",
         "GetEffectiveClassId",
         "ItemsGetLine",
-        "GetItemQuality",
+        "ITEMSDataGetModType",
         "GetItemDataFileIndex",
         "InvGetUniqueItemsTxtLine",
         "GetSetItemsLine",
         "GetItemDataVariant",
-        "CheckItemFlag",
+        "ITEMSDataTestFlagsDebug",
         "GetTxtItemTypesVarinvgfx",
         "GetTxtItemTypesInvgfx"
       ],
@@ -410,7 +410,7 @@
         "D2ItemsTxt",
         "D2SetItemsTxt",
         "D2UniqueItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t",
         "uint8_t"
       ],
@@ -487,7 +487,7 @@
       "usedTypes": [
         "D2InventoryStrc",
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -523,8 +523,8 @@
       "usedTypes": [
         "D2MonStats2Txt",
         "D2ObjectsTxt",
-        "D2UnitStrc",
-        "eD2UnitType",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -562,8 +562,8 @@
         "D2MissilesTxt",
         "D2MonStats2Txt",
         "D2MonsterCofStatusEntryStrc",
-        "D2UnitStrc",
-        "eD2UnitType",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -772,7 +772,7 @@
         "IsValidUnitType"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "5f8070bc",
       "paramStorage": [
@@ -798,7 +798,7 @@
       ],
       "usedTypes": [
         "D2GfxInfoStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint8_t"
       ],
@@ -830,7 +830,7 @@
       ],
       "usedTypes": [
         "D2GfxInfoStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint8_t"
       ],
@@ -867,8 +867,8 @@
         "SetDirectionAndNewDirection"
       ],
       "usedTypes": [
-        "D2UnitStrc",
-        "eD2UnitType",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t",
         "uint8_t"
       ],
@@ -948,7 +948,7 @@
         "GetFrameDecodeHandlerReverse"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -1008,7 +1008,7 @@
         "StatsGetCurrentStat",
         "GetFirstItem",
         "GetCarriedItem",
-        "CheckItemFlag",
+        "ITEMSDataTestFlagsDebug",
         "GetNextItem",
         "ItemsGetLine",
         "CheckUnitHasStateFlagIndex",
@@ -1018,8 +1018,8 @@
       "usedTypes": [
         "D2InventoryStrc",
         "D2ItemsTxt",
-        "D2UnitStrc",
-        "eD2UnitType",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -1060,14 +1060,14 @@
         "MissileGetOwnerUnit",
         "FindWornItemByType",
         "DoesBodyHaveAppearanceColors",
-        "CheckItemFlag",
+        "ITEMSDataTestFlagsDebug",
         "GetItemsTxtAlternateGfxIfExists",
         "GetItemColor"
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
-        "eD2UnitType",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t",
         "uint8_t"
       ],
@@ -1121,7 +1121,7 @@
       "usedTypes": [
         "D2GfxInfoUnkStrc",
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -1171,7 +1171,7 @@
         "GetItemsTxtAlternateGfxIfExists",
         "GetBodyPartTransform",
         "sPadTokenString",
-        "ConvertItemCodeToClassIdAndGetItemsTxtLine",
+        "DataTablesGetItemStatsByCode",
         "sSetMissileCelFile",
         "NormalizeItemMode",
         "sSetItemGfxFile"
@@ -1181,9 +1181,9 @@
         "D2GfxInfoStrc",
         "D2GfxInfoUnkStrc",
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "GFXUTIL_BuildCofParams_Slotmc",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -1224,7 +1224,7 @@
       ],
       "usedTypes": [
         "D2GfxDataStrc",
-        "D2UnitStrc",
+        "UNIT",
         "DC6",
         "int32_t",
         "uint8_t"
@@ -1314,7 +1314,7 @@
           "Stack[0x10]:4"
         ],
         [
-          "nWeaponClass",
+          "dwWClass",
           "EAX:4"
         ],
         [
@@ -1411,7 +1411,7 @@
       ],
       "usedTypes": [
         "D2GfxDataStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -1464,7 +1464,7 @@
       "usedTypes": [
         "D2GfxDataStrc",
         "D2GfxUnknown_0xa8",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -1501,7 +1501,7 @@
       ],
       "usedTypes": [
         "D2GfxDataStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -1553,7 +1553,7 @@
       ],
       "usedTypes": [
         "D2GfxDataStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t",
         "uint8_t"

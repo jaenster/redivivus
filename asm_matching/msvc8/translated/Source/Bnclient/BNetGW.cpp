@@ -14,6 +14,7 @@
 #include "Source/D2Client/BNGatewayAccess.h"
 #include "Source/Fog/Fog.h"
 #include "Source/D2Headers/d2_platform.h"
+#include "Source/D2Headers/D2OriginalLimits.h"
 static_assert(sizeof(void*) != 4 || sizeof(_TIME_ZONE_INFORMATION) == 0xac, "_TIME_ZONE_INFORMATION is 0xac bytes on x86");
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
@@ -72,7 +73,7 @@ const char * BNGatewayAccess::Nth(int nIndex) {
     }
 
     int nFieldIdx = 1;
-    int nTargetField = nIndex * 3;
+    int nTargetField = nIndex * ENTRIES_PER_GATEWAY;
     int nOffset = 0;
     char* szDataCursor = szGatewayData;
     while (nFieldIdx < nTargetField && nOffset < (int)nGatewayDataSize) {
@@ -184,7 +185,7 @@ void BNGatewayAccess::GetGatewayList(const char * szValueName) {
       nGatewayDataSize = 0;
     }
 
-    nFormatVersion = 0;
+    regionListVersion = 0;
     if (!pGatewayData) {
       return;
     }
@@ -192,12 +193,12 @@ void BNGatewayAccess::GetGatewayList(const char * szValueName) {
     char* pVersionEnd = pGatewayData;
 
     uint32_t nVersion = strtoul(pVersionEnd, &pVersionEnd, 10);
-    nFormatVersion = nVersion;
+    regionListVersion = nVersion;
     if (pGatewayData != pVersionEnd) {
       return;
     }
 
-    nFormatVersion = 0;
+    regionListVersion = 0;
 }
 
 // 1.14d mac: 00054afa
@@ -375,7 +376,7 @@ void __stdcall BNGatewayAccess::Load() {
     pRealmsData = 0;
     pGatewayData = 0;
     nGatewayDataSize = 0;
-    nFormatVersion = 0;
+    regionListVersion = 0;
     *(uint8_t*)&nCurrentGateway = 0;
     GetBattlenetRealmsList();
     bIsOverride = 0;
@@ -386,8 +387,8 @@ void __stdcall BNGatewayAccess::Load() {
       GetGatewayList("Diablo II Battle.net gateways");
     }
 
-    if (pGatewayData && nFormatVersion < 1000) {
-      Bnclient::Bnet::WriteLine("Obsolete gateway list (%d) - autodeleting", nFormatVersion);
+    if (pGatewayData && regionListVersion < 1000) {
+      Bnclient::Bnet::WriteLine("Obsolete gateway list (%d) - autodeleting", regionListVersion);
       bDirty = 0;
       SaveAndUnload();
       Storm::Source::SReg::SRegDeleteValue("Configuration", "Diablo II Battle.net gateways", 2);
@@ -402,7 +403,7 @@ void __stdcall BNGatewayAccess::Load() {
       }
     }
 
-    if (nFormatVersion < 1000) {
+    if (regionListVersion < 1000) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5b);
       exit(-1);
     }
@@ -417,12 +418,12 @@ void __stdcall BNGatewayAccess::Load() {
     }
 
     nEntryCount--;
-    if (nEntryCount % 3 != 0) {
+    if (nEntryCount % ENTRIES_PER_GATEWAY != 0) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6c);
       exit(-1);
     }
 
-    nGatewayCount = nEntryCount / 3;
+    nGatewayCount = nEntryCount / ENTRIES_PER_GATEWAY;
     char* pData = pGatewayData;
     pData += Storm::Source::SSTR::SStrLen(pData) + 1;
     char* pEndPtr;
@@ -464,7 +465,7 @@ void __stdcall BNGatewayAccess::UpdateGatewaysFromIni(char * szText) {
     pBuffer = 0;
     {
       char* pOut = 0;
-      if (nIniVersion <= nFormatVersion) {
+      if (nIniVersion <= regionListVersion) {
         return;
       } else {
         char* szGatewayName = 0;
@@ -478,7 +479,7 @@ void __stdcall BNGatewayAccess::UpdateGatewaysFromIni(char * szText) {
           }
           bDirty = 0;
           SaveAndUnload();
-          nFormatVersion = nIniVersion;
+          regionListVersion = nIniVersion;
           bIsOverride = 0;
           bDirty = 1;
 

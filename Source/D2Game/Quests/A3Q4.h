@@ -18,7 +18,7 @@
 struct D2BitBufferStrc;
 struct D2QuestArgStrc;
 struct D2QuestDataStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct SGAMEDATA;
 
 namespace D2Game::Quests::QUESTS::A3Q4 {
@@ -34,12 +34,12 @@ namespace D2Game::Quests::QUESTS::A3Q4 {
 //   target 0x108 = bird/jade interact obj: active if player carries Jade Figurine ("j34"=0x2034336a).
 //   target 0xf5 = Meshif: active if holds Jade and NOT yet Step0x02, OR holds Golden Bird and NOT yet Step0x04.
 // Quest items: j34=Jade Figurine, g34=Golden Bird. Reward (later) xyz=Potion of Life.
-bool __fastcall ActiveFilter(struct D2QuestDataStrc * pQuestData, int32_t nTargetClassId, struct D2UnitStrc * pUnit, struct D2BitBufferStrc * pBitBuffer, struct D2UnitStrc * pUnitEx);
+bool __fastcall ActiveFilter(struct D2QuestDataStrc * pQuestData, int32_t nTargetClassId, struct UNIT * pUnit, struct D2BitBufferStrc * pBitBuffer, struct UNIT * pUnitEx);
 // PlayerNotifyCompleted -- Golden Bird per-player completion-notify broadcast callback.
 // Sends quest-update msg 0x12 to the player IFF the quest is truly finished and not in a
 // transient/blocked sub-state: requires (Completed OR FinishedInPreviousGame) AND NOT JustCompleted
 // AND NOT CannotCompleteQuestInGame. Used as the broadcast fn arg to SetStateAndBroadcast.
-BOOL __fastcall PlayerNotifyCompleted(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+BOOL __fastcall PlayerNotifyCompleted(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // A3Q4 (Golden Bird) gossip-line selector, quest handler index 0. Reads quest state and which quest item the player holds (Golden Bird "g34" or Jade Figurine "j34") to pick the correct NPC gossip line (0–7) via AddGossipMessageOnMonster. Branches on Completed/RewardAwaits/Step flags and NPC id (Meshif=0xf5, Cain=0xfc, Alkor=0xfe). Read-only on quest record; no state changes.
 void __fastcall NpcActivateCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
 // Q21_Callback_03 -- Golden Bird quest-state-3 handler. When the gossip text-control id == 0x4b
@@ -56,13 +56,13 @@ void __fastcall NpcDeactivateCallback(struct D2QuestDataStrc * pQuestData, struc
 //   holds Golden Bird -> 3, +1 if Step0x04 (4).  holds Jade -> 1, +1 if Step0x02 (2).
 //   else if quest active (bIsNotIntroduction): clamps nStateFlagPrev, >5 -> 6 (+1 if multiplayer).
 // Always returns true (out byte written).
-bool __fastcall StatusFilter(struct D2QuestDataStrc * pQuestData, struct D2UnitStrc * pUnit, struct D2BitBufferStrc * pBitBuffer, struct D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode);
+bool __fastcall StatusFilter(struct D2QuestDataStrc * pQuestData, struct UNIT * pUnit, struct D2BitBufferStrc * pBitBuffer, struct D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode);
 // PlayerSetGoldenBirdQuestState -- per-party-member Golden Bird progress sync (callback for
 // ExecuteFunctionForEveryPartyMember). For a member whose quest is neither Completed nor RewardAwaits,
 // copies the quest-leader's golden-bird sub-state (pA3Q4->sQuestGUID.aPlayerGUID[6], the cached
 // nGoldenBirdState 0/1/2/4) into that member's QuestRecord via SetQuestState. Keeps the whole party's
 // log step in lockstep when one member advances (talked to Meshif / gave bird to Alkor).
-void __fastcall PlayerSetGoldenBirdQuestState(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+void __fastcall PlayerSetGoldenBirdQuestState(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // Q21_Callback_11 (__fastcall) -- MAIN Golden Bird NPC-dialog state machine (quest event 0xb).
 // Dispatches on (NPC id, dialog message id). Bails if quest already Completed. Transitions:
 //   Meshif(0xf5) msg 0x20f (give Jade): SetState Step0x02; advance flag->2; sync party; cache state=2.
@@ -75,7 +75,7 @@ void __fastcall PlayerSetGoldenBirdQuestState(::SGAMEDATA * pGame, struct D2Unit
 //   Object 0x108 msg 0x211 (Jade in cairn/altar): if has "j34" -> remove Jade, reward Golden Bird "g34", flag->3.
 // Item codes: g34=Golden Bird, j34=Jade Figurine, xyz=Potion of Life.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a3q4.cpp
-void __fastcall ScrollMessageCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
+void __fastcall ScrollMessageCallback(struct D2QuestDataStrc * pQuestInfo, struct D2QuestArgStrc * pQuestArgs);
 // A3Q4 Golden Bird quest event callback for slot 4 (item acquired). Fires when the player picks up a quest item; bails silently if quest is already Completed or RewardAwaits. Identifies the picked-up item by its 4-char code: \"g34\" (Golden Bird) advances stateFlag to 3 and broadcasts via PlayerNotifyCompleted; \"j34\" (Jade Figurine) broadcasts stateFlag 1, sets stateFlag to 1, and on first pickup sets Step0x06 and fires the bird-attach sound event (0x48). No-op for any other item code.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a3q4.cpp
 void __fastcall ItemPickedUpCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
@@ -92,7 +92,7 @@ bool __fastcall SequenceFilter(struct D2QuestDataStrc * pQuestData);
 //   holds Jade ("j34"): nStateFlag/prev = 1 (Step0x02 unset) or 2 (set/given to Meshif).
 // No QuestRecord writes; read-only restore.
 void __fastcall PlayerStartedGameCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
-// Q21_Callback_10 -- Golden Bird quest event 10 handler (registered as fpQuestStateHandler[10] in
+// Q21_Callback_10 -- Golden Bird quest event 10 handler (registered as pCallback[10] in
 // InitData). 5-byte THUNK (jmp to the shared impl). On the Mac build the body checks the bird-killer
 // GUID vs the player and flags the kill; on Win it tail-jumps into that shared monster-kill tracking
 // routine. No QuestRecord (Get/Set)QuestState calls in this stub.
@@ -113,7 +113,7 @@ void __fastcall PlayerJoinedGameCallback(struct D2QuestDataStrc * pQuestData, st
 // 0x1c-byte D2QuestDataA3Q4Strc, installs the NPC gossip table (aNpcGossipData: Meshif 0xf5 str 0x20f
 // menu1, Cain 0xfc str 0x210 menu2), and wires all handlers into the quest dispatch table:
 //   nQuestIdReal = QUEST_TheGoldenBird; nSequenceQuestId = QUEST_SpokeToHratli (prereq).
-//   fpActiveFilter=ActiveFilter, fpStatusFilter=StatusFilter, fpSequenceFilter=SequenceFilter.
+//   pActiveFilter=ActiveFilter, pStatusFilter=StatusFilter, pSequence=SequenceFilter.
 //   state handlers: [0]=Callback_00(talk) [3]=Callback_03 [4]=Callback_04(item-gained)
 //   [9]=Callback_09(item-lost) [10]=Callback_10 [0xb]=Callback_11(NPC dialog SM)
 //   [0xd]=Callback_13(load-restore) [0xe]=Callback_14(item-recount).

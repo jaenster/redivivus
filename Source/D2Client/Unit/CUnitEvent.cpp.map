@@ -21,7 +21,7 @@
       "usedTypes": [
         "D2CUnitEventStrc",
         "D2PoolManagerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "ca278cc3",
@@ -48,7 +48,7 @@
       ],
       "usedTypes": [
         "D2CUnitEventStrc",
-        "D2UnitStrc",
+        "UNIT",
         "fnCUnitEventCallback"
       ],
       "dh": "71057839",
@@ -101,7 +101,7 @@
       "usedTypes": [
         "D2CUnitEventStrc",
         "D2PoolManagerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "8297c1a1",

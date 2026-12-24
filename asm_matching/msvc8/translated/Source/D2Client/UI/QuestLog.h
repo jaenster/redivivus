@@ -17,8 +17,8 @@
 // Forward declarations
 struct D2SCmdQuestAlertStrc;
 struct D2SCmdQuestDataStrc;
-struct D2UIMouseMsgStrc;
-struct D2UnitStrc;
+struct PARAMS;
+struct UNIT;
 struct DC6;
 
 // Data types
@@ -68,7 +68,7 @@ struct D2QuestLogPanelRectStrc {
 D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2QuestLogStrc {
     /* 0x000 */ uint32_t bQuestLogOpen;
     /* 0x004 */ uint32_t dwUnused04; // no references
-    /* 0x008 */ int nQuestLogQuestCount;
+    /* 0x008 */ int nPageActiveButtonCount;
     /* 0x00C */ int MonstersleftInDenOfEvil;
     /* 0x010 */ int32_t nQuestLogSpecialState;
     /* 0x014 */ uint32_t pQuestLogData;
@@ -120,15 +120,15 @@ void __stdcall FreeQuestImagesThunk();
 int __stdcall CloseQuestLogWeird(DWORD bAdjustMouse);
 void __fastcall AcknowledgeNewQuests(int32_t nAct);
 int __fastcall ScrollCompleteCallbackClearButton(void * pUserParam, uint32_t nReason, int bDismissed);
-void __stdcall OnCloseClick(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall OnCloseClick(struct PARAMS * pMsg);
 void __fastcall HandleSpecialPacket(struct D2SCmdQuestDataStrc * pPacket);
 void __stdcall CloseAndFreeImages();
 bool __stdcall IsPointInQuestLog(int32_t nX, int32_t nY);
-void __stdcall OnQuestLogMouseDown(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall OnQuestLogMouseDown(struct PARAMS * pMsg);
 void __stdcall DrawQuestLogButton();
 void __fastcall SelectQuestByIndex(int32_t nQuestId);
-void __fastcall ClearMissileFlagCallbackMissile146(struct D2UnitStrc * pUnit);
-void __fastcall ClearMissileFlagCallbackMissile527(struct D2UnitStrc * pUnit);
+void __fastcall ClearMissileFlagCallbackMissile146(struct UNIT * pUnit);
+void __fastcall ClearMissileFlagCallbackMissile527(struct UNIT * pUnit);
 // QuestLog.cpp - Client handler for 0x5D quest state packets, plays sounds and updates UI
 void __fastcall HandleQuestStatePacket(uint32_t dwUnused, struct D2SCmdQuestAlertStrc * pPacket);
 void __stdcall ResetNpcDialogState();
@@ -148,13 +148,13 @@ void __stdcall GameOverWtf();
 void __stdcall DrawQuest();
 // QuestLog.cpp - Main mouse down handler for quest screen: act tabs, quest icons, buttons
 // sHitTestCloseButton returns a bool; only AL is tested after the call (004a3f9d).
-void __stdcall OnMouseDown(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall OnMouseDown(struct PARAMS * pMsg);
 void __fastcall ToggleQuestScreen(DWORD bAdjustMouse);
 void __fastcall SCmdQuestStatus(char * pBytes);
-void __stdcall OnButtonMouseUp(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall OnButtonMouseUp(struct PARAMS * pMsg);
 // Checks quest availability by index. Scans gQuestIconsPerActTable to map index to quest ID, validates quest state (not just completed, reward awaits, can complete). Returns 1 if quest is available for interaction.
 BOOL __fastcall IsQuestAvailableForInteraction(int32_t nQuestIconIndex);
-void __stdcall OnMouseUp(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall OnMouseUp(struct PARAMS * pMsg);
 void StaticInitGaQuestLogPanelRects();
 void StaticInitGQuestLog();
 #endif // D2_MODULE_D2Client

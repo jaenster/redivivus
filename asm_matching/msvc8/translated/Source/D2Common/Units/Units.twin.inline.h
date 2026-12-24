@@ -12,13 +12,13 @@
 
 namespace D2Common { namespace Units {
 
-// GetXPosFromDynamicPathUnit as its callers expanded it: forced inline where the original computed the value in place.
-static D2_FORCEINLINE int32_t GetXPosFromDynamicPathUnitInline(D2UnitStrc * pUnit) {
-  int32_t nUnitType = pUnit->eUnitType;
+// UnitGetGameX as its callers expanded it: forced inline where the original computed the value in place.
+static D2_FORCEINLINE int32_t GetXPosFromDynamicPathUnitInline(UNIT * pUnit) {
+  int32_t nUnitType = pUnit->eType;
   switch (nUnitType) {
     case UNIT_OBJECT:
     case UNIT_ITEM:
-    case UNIT_WARP:
+    case UNIT_ROOMTILE:
       return pUnit->pPath.pStaticPath->nPosX;
   }
 
@@ -29,13 +29,13 @@ static D2_FORCEINLINE int32_t GetXPosFromDynamicPathUnitInline(D2UnitStrc * pUni
   return 0;
 }
 
-// GetYPosFromDynamicPathUnit as its callers expanded it: forced inline where the original computed the value in place.
-static D2_FORCEINLINE int32_t GetYPosFromDynamicPathUnitInline(D2UnitStrc * pUnit) {
-  int32_t nUnitType = pUnit->eUnitType;
+// UnitGetGameY as its callers expanded it: forced inline where the original computed the value in place.
+static D2_FORCEINLINE int32_t GetYPosFromDynamicPathUnitInline(UNIT * pUnit) {
+  int32_t nUnitType = pUnit->eType;
   switch (nUnitType) {
     case UNIT_OBJECT:
     case UNIT_ITEM:
-    case UNIT_WARP:
+    case UNIT_ROOMTILE:
       return pUnit->pPath.pStaticPath->nPosY;
   }
 
@@ -47,12 +47,12 @@ static D2_FORCEINLINE int32_t GetYPosFromDynamicPathUnitInline(D2UnitStrc * pUni
 }
 
 // GetGUID as the game inlines it at its call sites.
-static inline uint32_t GetGUIDInline(D2UnitStrc * pUnit) {
+static inline uint32_t GetGUIDInline(UNIT * pUnit) {
     if (!pUnit) {
       return -1;
     }
 
-    return pUnit->nUnitGUID;
+    return pUnit->dwId;
 }
 
 }} // namespace D2Common::Units

@@ -24,8 +24,8 @@ namespace D2Common { namespace Drlg { namespace TileSub {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
-// Ensures pLvlSubTxtRecord->pDrlgFile is loaded, then initializes per-layer grids (wall/floor/shadow) from the DS1 tile-type layers. Also applies a per-wall-layer flag mask and validates that substitution groups exist.
-void __fastcall InitDrlgFile(struct D2PoolManagerStrc * pMemory, struct D2LvlSubTxt * pLvlSubTxtRecord);
+// Ensures pTileSub->pDrlgFile is loaded, then initializes per-layer grids (wall/floor/shadow) from the DS1 tile-type layers. Also applies a per-wall-layer flag mask and validates that substitution groups exist.
+void __fastcall InitDrlgFile(struct D2PoolManagerStrc * pMemory, struct D2LvlSubTxt * pTileSub);
 void __fastcall AddSecondaryBorder(struct D2UnkOutdoorStrc * pOutdoorCtx);
 #endif // D2_MODULE_D2Common
 // 1 internal function (defined in .cpp)

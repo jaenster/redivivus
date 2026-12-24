@@ -497,7 +497,7 @@
       "dh": "55771c7d",
       "paramStorage": [
         [
-          "pTxtLink",
+          "pIndex",
           "Stack[0x4]:4"
         ],
         [
@@ -632,11 +632,11 @@
           "Stack[0xc]:4"
         ],
         [
-          "nLinesCount",
+          "nMemHgt",
           "Stack[0x10]:4"
         ],
         [
-          "nEndOffset",
+          "nMemSpan",
           "Stack[0x14]:4"
         ]
       ]

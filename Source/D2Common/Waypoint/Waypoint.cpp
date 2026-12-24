@@ -8,6 +8,7 @@
 #include "Source/D2Common/D2Common.globals.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/Waypoints.data.h"
+#include "Source/D2Headers/D2OriginalLimits.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -27,7 +28,7 @@ static_assert(sizeof(void*) != 4 || sizeof(::D2WaypointStrc) == 0x10, "D2_NEW_AT
 
 
 namespace D2Common::Waypoints {
-int32_t nWaypointsBitMasksSize = 0x70; D2_GLOBAL_GUARD(nWaypointsBitMasksSize, "D2Common::Waypoints::nWaypointsBitMasksSize");
+int32_t sgNumAddress = MAX_WAYPOINT_FIELDS; D2_GLOBAL_GUARD(sgNumAddress, "D2Common::Waypoints::sgNumAddress");
 uint16_t aaWaypointsBitMasks[112][2] = {
     { 0x1, 0x1 },
     { 0x1, 0x2 },
@@ -149,7 +150,7 @@ namespace D2Common::Waypoints {
 
 // 1.14d mac: 00193af0
 BOOL __stdcall FindLevelIdByWaypointId(uint16_t nWaypointId, eD2LevelId * pLevelId) {
-    *pLevelId = LEVEL_None;
+    *pLevelId = LEVEL_ID_NONE;
     if (nWaypointId < 0xff) {
       eD2LevelId eLevel = LEVEL_RogueEncampment;
       if (1 >= ITEMS::Items::sgptDataTable->nTxtLevelsSize) {
@@ -172,7 +173,7 @@ BOOL __stdcall FindLevelIdByWaypointId(uint16_t nWaypointId, eD2LevelId * pLevel
 }
 
 // 1.14d mac: 00193b52
-BOOL __stdcall FindWaypointIdByLevelId(eD2LevelId eLevel, int16_t * pWaypointId) {
+BOOL __stdcall WaypointRecordConvertLevelId(eD2LevelId eLevel, int16_t * pWaypointId) {
     *pWaypointId = 0xff;
     if ((int)eLevel < ITEMS::Items::sgptDataTable->nTxtLevelsSize) {
       D2LevelsTxt* pLevelsTxt;
@@ -189,38 +190,38 @@ BOOL __stdcall FindWaypointIdByLevelId(eD2LevelId eLevel, int16_t * pWaypointId)
 }
 
 // 1.14d mac: 00193ba4
-uint32_t __stdcall CheckWaypoint(D2WaypointStrc * pWaypoint, uint16_t nWaypointId) {
-    if (!pWaypoint) {
+uint32_t __stdcall WaypointRecordTestFlag(D2WaypointStrc * pHistory, uint16_t wField) {
+    if (!pHistory) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdd);
       exit(-1);
-    } else if (nWaypointsBitMasksSize != 0x70) {
+    } else if (sgNumAddress != MAX_WAYPOINT_FIELDS) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xde);
       exit(-1);
     } else {
-      if (!(nWaypointId < 112)) {
+      if (!(wField < MAX_WAYPOINT_FIELDS)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe1);
         exit(-1);
       }
 
-      return (uint32_t)(pWaypoint->aWaypointBits[aaWaypointsBitMasks[nWaypointId][0] - 1] & aaWaypointsBitMasks[nWaypointId][1]);
+      return (uint32_t)(pHistory->aWaypointBits[aaWaypointsBitMasks[wField][0] - 1] & aaWaypointsBitMasks[wField][1]);
     }
 }
 
 // 1.14d mac: 00193c28
-void __stdcall EnableWaypoint(D2WaypointStrc * pWaypoint, uint16_t nWaypointId) {
-    if (!pWaypoint) {
+void __stdcall EnableWaypoint(D2WaypointStrc * pHistory, uint16_t wField) {
+    if (!pHistory) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xed);
       exit(-1);
-    } else if (nWaypointsBitMasksSize != 0x70) {
+    } else if (sgNumAddress != MAX_WAYPOINT_FIELDS) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xee);
       exit(-1);
     } else {
-      if (!(nWaypointId < 0x70)) {
+      if (!(wField < MAX_WAYPOINT_FIELDS)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf1);
         exit(-1);
       }
 
-      pWaypoint->aWaypointBits[aaWaypointsBitMasks[nWaypointId][0] - 1] |= aaWaypointsBitMasks[nWaypointId][1];
+      pHistory->aWaypointBits[aaWaypointsBitMasks[wField][0] - 1] |= aaWaypointsBitMasks[wField][1];
       return;
     }
 }

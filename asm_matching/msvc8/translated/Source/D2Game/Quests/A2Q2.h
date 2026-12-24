@@ -20,7 +20,7 @@ struct D2ObjectInitFnArg;
 struct D2ObjectOperateFnArg;
 struct D2QuestArgStrc;
 struct D2QuestDataStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct SGAMEDATA;
 
 namespace D2Game { namespace Quests { namespace QUESTS { namespace A2Q2 {
@@ -33,7 +33,7 @@ namespace D2Game { namespace Quests { namespace QUESTS { namespace A2Q2 {
 // advances Radament internal quest-data state: sets nStateFlag=3, and if first
 // kill (nStateFlagPrev<2) flips to broadcast state 2 (saves Cain flag) + notifies
 // all players. Uses the internal D2QuestDataStrc state machine, NOT QuestRecord bits.
-void __fastcall AICallbackGreaterMummy(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
+void __fastcall AICallbackGreaterMummy(::SGAMEDATA * pGame, struct UNIT * pUnit);
 // IsRadamentCompleted. Predicate: returns true if Radament's Lair (A2Q0)
 // internal quest-data is absent/uninitialized OR its nStateFlag==5 (fully done).
 // Gate used so The Horadric Staff dialog/flow only proceeds once Radament is dealt with.
@@ -41,22 +41,22 @@ bool __fastcall IsRadamentCompleted(::SGAMEDATA * pGame);
 // ActiveFilter. Quest-active filter for NPC 0xf4 (Drognan). Returns true (show
 // this quest's dialog) only for classId 0xf4 AND when either RewardAwaits bit is set
 // OR CheckQuestItemsForDialog finds a relevant quest item. Read-only.
-bool __fastcall ActiveFilter(struct D2QuestDataStrc * pQuestData, int32_t nTargetClassId, struct D2UnitStrc * pUnit, struct D2BitBufferStrc * pBitBuffer, struct D2UnitStrc * pUnitEx);
+bool __fastcall ActiveFilter(struct D2QuestDataStrc * pQuestData, int32_t nTargetClassId, struct UNIT * pUnit, struct D2BitBufferStrc * pBitBuffer, struct UNIT * pUnitEx);
 // Q10_OnScrollPickup. Per-player iterate callback used when dropping the Book of
 // Skill scroll ('rt1 '). For each player who does NOT already hold the scroll and is
 // not past Step0x03, bumps a counter in A2Q2 quest-specific data so the portal-drop
 // loop knows how many scrolls to spawn. No QuestRecord writes.
-BOOL __fastcall CountPlayersNeedingScroll(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+BOOL __fastcall CountPlayersNeedingScroll(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // Q10_OnStaffOrViperPickup. Per-player iterate callback for the Amulet-of-the-Viper
 // ('msf ') drop path. For each player not yet Completed who holds neither 'msf ' nor
 // 'tsh ' (Staff of Kings), bumps the A2Q2 drop counter. No QuestRecord writes.
-BOOL __fastcall CountPlayersNeedingStaff(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+BOOL __fastcall CountPlayersNeedingStaff(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // Q10_OnHoradricCubePickup. Per-player iterate callback for the Horadric Cube
 // ('box ') drop path. Bumps the A2Q2 drop counter for each player not already
 // holding the cube. No QuestRecord writes.
-BOOL __fastcall CountPlayersNeedingCube(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+BOOL __fastcall CountPlayersNeedingCube(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // A2Q2 (Horadric Staff) NPC-gossip callback for Drognan (classId 0xf4). Dispatches on dialog message index: 0x14f removes the Staff of Kings item from inventory and sets Step0x03; 0x150/0x151/0x152 set the corresponding step bit plus Step0x03; 0x153 (told-everything) clears RewardAwaits, registers the player GUID in the quest list, sets Step0x10+0x04+0x06+0x05+0x03, and sends an NPC gossip packet. Early-exits if NPC is not Drognan.
-void __fastcall ScrollMessageCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
+void __fastcall ScrollMessageCallback(struct D2QuestDataStrc * pQuestInfo, struct D2QuestArgStrc * pQuestArgs);
 // Q10_Callback_00. Drognan (NPC 0xf4) gossip-MENU builder. Picks which gossip line
 // to offer based on quest state, then AddGossipMessageOnMonster. Read-only on quest
 // state. Selection: RewardAwaits -> msg 4; else if a quest item is held -> item msg
@@ -86,15 +86,15 @@ void __fastcall ItemDroppedCallback(struct D2QuestDataStrc * pQuestData, struct 
 // counter at sQuestGUID.aPlayerGUID[9] (the 'vip'/viper-piece slot). Used by the
 // drop/pickup bookkeeping. No QuestRecord access.
 void __fastcall AdjustStaffPieceCount(struct D2QuestDataStrc * pQuestArg, int nCountDelta);
-BOOL __fastcall LacksHoradricStaff(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
-// A2Q2 Horadric Scroll chest operate fn (OperateFn 40). Opens the chest, sets the drop item code 'rt1 ', counts eligible players via Q10_OnScrollPickup, drops that many scrolls, then rolls gold. No QuestRecord writes.
-// Slot from objects.txt OperateFn 40.
+BOOL __fastcall LacksHoradricStaff(::SGAMEDATA * pGame, struct UNIT * pUnit);
+// A2Q2 Horadric Scroll chest operate fn (bOperateFunction 40). Opens the chest, sets the drop item code 'rt1 ', counts eligible players via Q10_OnScrollPickup, drops that many scrolls, then rolls gold. No QuestRecord writes.
+// Slot from objects.txt bOperateFunction 40.
 BOOL __fastcall OperateFuncOpenHoradricScrollChest(struct D2ObjectOperateFnArg * pOperation);
-// A2Q2 Staff of Kings chest operate fn (OperateFn 41). Opens the chest, sets the drop item code 'msf ', counts eligible players via Q10_OnStaffOrViperPickup, drops that many identified reward items (bumps nMsfCount/bHasViperAmulet), then rolls gold. No QuestRecord writes.
-// Slot from objects.txt OperateFn 41.
+// A2Q2 Staff of Kings chest operate fn (bOperateFunction 41). Opens the chest, sets the drop item code 'msf ', counts eligible players via Q10_OnStaffOrViperPickup, drops that many identified reward items (bumps nMsfCount/bHasViperAmulet), then rolls gold. No QuestRecord writes.
+// Slot from objects.txt bOperateFunction 41.
 BOOL __fastcall OperateFuncOpenStaffOfKingsChest(struct D2ObjectOperateFnArg * pOperation);
-// A2Q2 Horadric Cube chest operate fn (OperateFn 39). Opens the chest, counts eligible players via Q10_OnHoradricCubePickup, drops that many cubes ('box ', bumps nBoxCount/bHasCube), then rolls gold. No QuestRecord writes.
-// Slot from objects.txt OperateFn 39.
+// A2Q2 Horadric Cube chest operate fn (bOperateFunction 39). Opens the chest, counts eligible players via Q10_OnHoradricCubePickup, drops that many cubes ('box ', bumps nBoxCount/bHasCube), then rolls gold. No QuestRecord writes.
+// Slot from objects.txt bOperateFunction 39.
 BOOL __fastcall OperateFuncOpenHoradricCubeChest(struct D2ObjectOperateFnArg * pOperation);
 // InitFuncHoradricCubeChest. Empty object init fn (no-op stub) for an A2Q2 quest object.
 void __fastcall InitFuncHoradricCubeChest(struct D2ObjectInitFnArg * pInitArg);
@@ -112,7 +112,7 @@ void __fastcall GetQuestInfo(::SGAMEDATA * pGame, uint32_t * pdwBoxCount, bool *
 // count, records assembling player's GUID, pushes quest info to the unit, sets
 // QuestRecord Step0x11 (staff-built), then tail-calls A2Q4::OnHoradricStaffAssembled
 // to progress the Tainted Sun / Seven Tombs chain.
-void __fastcall OnStaffAssembledViaCube(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
+void __fastcall OnStaffAssembledViaCube(::SGAMEDATA * pGame, struct UNIT * pUnit);
 // StatusFilter. Computes the quest-log STATUS byte (*nUnknown) shown to the
 // client for The Horadric Staff, read-only over QuestRecord. Gates:
 //  - If QUEST_AbleGoToAct2 not Completed -> status 0 (not started/locked).
@@ -121,7 +121,7 @@ void __fastcall OnStaffAssembledViaCube(::SGAMEDATA * pGame, struct D2UnitStrc *
 //  - Else (in progress) it inspects held items (rt1/msf/box/vip/tsh) and the
 //    Step0x03/04/05/06/10 bits to pick status 1,2,3,4,6,9. Status 9 = "ready to
 //    build staff" (has cube+amulet pieces, counts satisfied / TaintedSun flag).
-bool __fastcall StatusFilter(struct D2QuestDataStrc * pQuestData, struct D2UnitStrc * pUnit, struct D2BitBufferStrc * pBitBuffer, struct D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode);
+bool __fastcall StatusFilter(struct D2QuestDataStrc * pQuestData, struct UNIT * pUnit, struct D2BitBufferStrc * pBitBuffer, struct D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode);
 // A2Q2 (Horadric Staff) inventory-recount handler, handler index 0xd. Increments per-piece counters in D2QuestDataA2Q2Strc for each staff component (msf/box/vip/tsh) the player currently holds. If quest not Completed, Seven Tombs introduced, Izual not set, and player lacks the Staff of Kings, clears step bits Step0x04/0x05/0x06 so the relevant dialog re-offers.
 void __fastcall PlayerStartedGameCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
 // Q10_Callback_14. Item-gained handler (handler[0xe]). Increments the A2Q2 per-piece
@@ -137,8 +137,8 @@ void __fastcall PlayerJoinedGameCallback(struct D2QuestDataStrc * pQuestData, st
 void __fastcall PlayerDroppedWithQuestItemCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
 // InitData. Per-game initializer for The Horadric Staff quest. Allocates the
 // 0x30-byte A2Q2 quest-specific struct, zeroes the state-function table, installs the
-// NPC gossip table (Drognan 0xf4, string 0x14f), wires fpStatusFilter=StatusFilter
-// and fpActiveFilter=ActiveFilter, and registers the state handlers:
+// NPC gossip table (Drognan 0xf4, string 0x14f), wires pStatusFilter=StatusFilter
+// and pActiveFilter=ActiveFilter, and registers the state handlers:
 //  [0]=Callback_00 (gossip menu)  [3]=Callback_03  [4]=Callback_04 (pickup)
 //  [5]=Callback_05 (drop)  [8]=Callback_08 (stub)  [9]=Callback_09 (item lost)
 //  [0xa]=Callback_10  [0xb]=Callback_11 (dialog advance)  [0xd]=Callback_13 (recount)

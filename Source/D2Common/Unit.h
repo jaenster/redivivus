@@ -21,14 +21,14 @@
 struct D2AiGeneralStrc;
 struct D2BitBufferStrc;
 struct D2CUnitEventStrc;
-struct D2ClientStrc;
+struct SCLIENT;
 struct D2LightMapStrc;
 struct D2MissileStreamStrc;
 struct D2MonStatsTxt;
 struct D2MonsterPathParamStrc;
 struct D2PartyDataStrc;
 struct D2PoolManagerStrc;
-struct D2RoomStrc;
+struct ROOM;
 struct D2SUnitEventStrc;
 struct D2ShrinesTxt;
 struct D2SoundListNodeStrc;
@@ -39,7 +39,7 @@ struct D2UnitDataPlayerPetsStrc;
 struct D2UnitFindArgStrc;
 struct D2UnitPlayerListStrc;
 struct D2UnitQuestDataListStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct D2WaypointStrc;
 struct SGAMEDATA;
 typedef int eD2ItemFlag;
@@ -47,12 +47,12 @@ typedef uint32_t eD2ItemQuality;
 typedef uint32_t eD2LevelId;
 typedef uint32_t eD2Skills;
 typedef uint32_t eD2UnitStat;
-typedef uint32_t eD2UnitType;
+typedef uint32_t UNIT_TYPE;
 typedef uint32_t eSkillEType;
 typedef uint8_t eInventoryPage;
 #ifndef RECON_FPTD_UNITFINDTEST
 #define RECON_FPTD_UNITFINDTEST
-typedef int (__fastcall *UNITFINDTEST)(struct D2UnitStrc * pUnit, struct D2UnitFindArgStrc * pUnitFindArg);
+typedef int (__fastcall *UNITFINDTEST)(struct UNIT * pUnit, struct D2UnitFindArgStrc * pUnitFindArg);
 #endif
 
 struct D2UnitFindsStrc;
@@ -61,7 +61,7 @@ struct D2UnitFindsStrc;
 #ifndef D2_DEFINED_D2StaticPathStrc
 #define D2_DEFINED_D2StaticPathStrc
 struct D2StaticPathStrc {
-    /* 0x00 */ struct D2RoomStrc * pRoom; // Room the static unit is in
+    /* 0x00 */ struct ROOM * pRoom; // Room the static unit is in
     /* 0x04 */ int nScreenX; // Screen X coord (warp target X for warps)
     /* 0x08 */ int nScreenY; // Screen Y coord (warp target Y for warps)
     /* 0x0C */ int nPosX; // World tile X position
@@ -126,7 +126,7 @@ struct D2UnitDataItemStrc {
     /* 0x36 */ uint16_t wAutoMagic; // Automagic affix index
     /* 0x38 */ uint16_t wMagicPrefix[3]; // Magic prefix indices (up to 3)
     /* 0x3E */ uint16_t wMagicSuffix[3]; // Magic suffix indices (up to 3)
-    /* 0x44 */ eD2BodyLoc eBodyLoc; // Body location when equipped
+    /* 0x44 */ EINVBODYLOC eBodyLoc; // Body location when equipped
     /* 0x45 */ eInventoryPage ePage; // Current inventory page
     /* 0x46 */ uint8_t eExchangePage; // Exchange/trade page
     /* 0x47 */ uint8_t ePreviousPage; // Previous page before move
@@ -151,9 +151,9 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2UnitDataMissileStrc {
     /* 0x10 */ int16_t nCurrentFrame; // Current animation frame
     /* 0x12 */ int16_t unk0x12;
     /* 0x14 */ uint32_t dwMissileFlags; // Missile behavior flags
-    /* 0x18 */ eD2UnitType eOwnerType; // Unit type of the missile owner
+    /* 0x18 */ UNIT_TYPE eOwnerType; // Unit type of the missile owner
     /* 0x1C */ int32_t nOwnerGUID; // GUID of the owner unit, -1 if none
-    /* 0x20 */ eD2UnitType eTargetType; // Unit type of the target
+    /* 0x20 */ UNIT_TYPE eTargetType; // Unit type of the target
     /* 0x24 */ int32_t nTargetGUID; // GUID of the target unit
     /* 0x28 */ int nHomeStatus; // Homing status
     /* 0x2C */ int sCoords; // Target/origin coordinates (packed short x,y)
@@ -185,7 +185,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2UnitDataMonsterStrc {
     /* 0x14 */ uint16_t nNameSeed; // Seed for random unique name generation
     /* 0x16 */ uint16_t eMonsterType; // Flags: 0x02=SUPERUNIQUE,0x08=UNIQUE,0x10=MINION,0x20=POSSESSED,0x40=GHOSTLY,0x80=MULTISHOT,0x100=MSG
     /* 0x18 */ int nDurielUnk; // Unknown field 0x18, possibly related to anim mode
-    /* 0x1C */ uint8_t MonUModList[9]; // Monster unique modifier list, 9 entries
+    /* 0x1C */ uint8_t MonUModList[9]; // Monster unique modifier list, 9 entries, UNIQUE_MAX_MODS
     /* 0x25 */ uint8_t pad0x25; // Padding before nBossNo
     /* 0x26 */ int16_t nBossNo; // SuperUnique boss index
     /* 0x28 */ D2MonsterAiGeneralOrClientFlagsUnion pAiGeneralOrClientFlags; // Server: struct D2AiGeneralStrc*. Client: uint16_t flag word.
@@ -230,7 +230,7 @@ struct D2UnitDataObjectStrc {
 D2_PACKED_BEGIN struct __attribute__((packed)) D2UnitDataPlayerSkillUnknown {
     /* 0x00 */ BOOL bUnknown;
     /* 0x04 */ eSkillEType eSkill;
-    /* 0x08 */ eD2UnitType nUnitType;
+    /* 0x08 */ UNIT_TYPE nUnitType;
     /* 0x0C */ uint32_t nUid;
 }; D2_PACKED_END
 
@@ -249,11 +249,11 @@ struct D2UnitDataPlayerStrc {
     /* 0x040 */ uint32_t nNecroPet;
     /* 0x044 */ struct D2UnitDataPlayerPetsStrc * pPets; // struct D2UnitDataPlayerPetsStrc*
     /* 0x048 */ uint32_t dwUniqueId; // Unique player id
-    /* 0x04C */ int32_t bCutscenePending; // Cutscene-pending flag: set to 1 before S2C 0x61 (and on Q27 game entry), cleared by C2S 0x48 via ClearCutsceneFlag; 0 in AllocPlayerData
+    /* 0x04C */ int32_t bBusy; // Cutscene-pending flag: set to 1 before S2C 0x61 (and on Q27 game entry), cleared by C2S 0x48 via ClearCutsceneFlag; 0 in AllocPlayerData
     /* 0x050 */ int dwTradeState; // Trade state/action flags
     /* 0x054 */ uint32_t nAiState;
     /* 0x058 */ uint32_t nAcceptTradeTick; // Trade-accept timestamp/tick
-    /* 0x05C */ struct D2TradeRecordStrc * pTradeCopyInventory; // Trade snapshot copy
+    /* 0x05C */ struct D2TradeRecordStrc * hTrade; // Trade snapshot copy
     /* 0x060 */ struct D2UnitDataPlayerInteractedNPCStrc * pInteractedNPCs[3]; // struct D2UnitDataPlayerInteractedNPCStrc* per difficulty
     /* 0x06C */ int nInteractedNPCsRelated;
     /* 0x070 */ eD2Skills eRightSkillId; // Current right skill id
@@ -267,7 +267,7 @@ struct D2UnitDataPlayerStrc {
     /* 0x090 */ int nWeaponGUID; // Equipped weapon GUID
     /* 0x094 */ eD2Skills eUnknownSkill; // Secondary/aux skill slot
     /* 0x098 */ struct D2PartyDataStrc * pPartyData; // struct D2PartyDataStrc*
-    /* 0x09C */ struct D2ClientStrc * pClient; // struct D2ClientStrc*
+    /* 0x09C */ struct SCLIENT * pClient; // struct SCLIENT*
     /* 0x0A0 */ uint8_t nPosHistoryIndex; // ring index into aPosHistory (0..19); PlrModesModeCallbackWalkRunBlock increments it as a byte. Was nHostileDelay (that field lives in D2UnitPlayerListStrc)
     /* 0x0A1 */ uint8_t pad_0xA1[3];
     /* 0x0A4 */ uint32_t dwPosHistoryTick; // tick of the last aPosHistory write; WalkRunBlock samples every 0x19 ticks
@@ -288,11 +288,11 @@ struct D2UnitDataPlayerStrc {
 #define D2_DEFINED_D2UnitDataServerSide
 D2_PACKED_BEGIN struct __attribute__((packed)) D2UnitDataServerSide {
     /* 0x00 */ uint32_t dwInteractGUID; // GUID of the unit being interacted with (-1 = none)
-    /* 0x04 */ eD2UnitType dwInteractType; // eD2UnitType of the interacted unit (6 = none)
+    /* 0x04 */ UNIT_TYPE dwInteractType; // UNIT_TYPE of the interacted unit (6 = none)
     /* 0x08 */ uint8_t bInteracting; // 1 if currently interacting with an NPC/object
     /* 0x09 */ uint8_t field_0x9;
     /* 0x0A */ int16_t nEventSound; // event sound (timer update type) set by InitUpdateEventAttachEventSound, sent by SendSoundPacketToClient
-    /* 0x0C */ struct D2UnitStrc * pUpdateUnit; // Pointer to the unit being updated
+    /* 0x0C */ struct UNIT * pUpdateUnit; // Pointer to the unit being updated
     /* 0x10 */ struct D2UnitQuestDataListStrc * pQuestEventList; // Linked list of quest event data attached to this unit
     /* 0x14 */ uint8_t bSparkChest; // True if this is a sparkly chest
     /* 0x15 */ uint8_t field_0x15;
@@ -334,9 +334,9 @@ union D2UnitEvent {
 #define D2_DEFINED_D2UnitFindDataStrc
 struct D2UnitFindDataStrc {
     /* 0x00 */ struct D2PoolManagerStrc * pMemory;
-    /* 0x04 */ struct D2UnitFindsStrc * pUnitsArray;
-    /* 0x08 */ struct D2RoomStrc * pRoom;
-    /* 0x0C */ int (__fastcall *fpUnitTest)(struct D2UnitStrc *, struct D2UnitFindArgStrc *);
+    /* 0x04 */ struct D2UnitFindsStrc * phUnitsArray;
+    /* 0x08 */ struct ROOM * pRoom;
+    /* 0x0C */ int (__fastcall *pfnUnitTest)(struct UNIT *, struct D2UnitFindArgStrc *);
     /* 0x10 */ struct D2UnitFindArgStrc * pUnitFindArg;
     /* 0x14 */ int nFlags;
     /* 0x18 */ int nCountedUnits;
@@ -350,7 +350,7 @@ struct D2UnitFindDataStrc {
 #ifndef D2_DEFINED_D2UnitFindsStrc
 #define D2_DEFINED_D2UnitFindsStrc
 struct D2UnitFindsStrc {
-    /* 0x00 */ struct D2UnitStrc * aFoundUnitsList[15];
+    /* 0x00 */ struct UNIT * aFoundUnitsList[15];
 };
 
 #endif // D2_DEFINED_D2UnitFindsStrc
@@ -366,24 +366,24 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2UnitStatDiminishedEntryStrc {
 namespace D2Common::Unit {
 
 // Function declarations
-void __stdcall RoomLinkUnitToUpdateList(struct D2UnitStrc * pUnit);
-void __stdcall RoomClearUnitUpdateList(struct D2RoomStrc * pRoom);
+void __stdcall RoomLinkUnitToUpdateList(struct UNIT * pUnit);
+void __stdcall RoomClearUnitUpdateList(struct ROOM * pRoom);
 // DrlgRoomIsUnitInRoom - Checks whether a unit exists in a given room's unit list by iterating the pRoomFirstUnit chain. Returns 1 if found, 0 otherwise.
-BOOL __stdcall DrlgRoomIsUnitInRoom(struct D2RoomStrc * pRoom, struct D2UnitStrc * pUnit);
+BOOL __stdcall DrlgRoomIsUnitInRoom(struct ROOM * pRoom, struct UNIT * pUnit);
 // DrlgRoomAddUnitToRoomList - Core function that prepends a unit to a room's unit linked list. Checks collision flags, links via pRoomFirstUnit, increments allied count for players/allied monsters.
-BOOL __stdcall DrlgRoomAddUnitToRoomList(struct D2UnitStrc * pUnit, struct D2RoomStrc * pRoom, eD2UnitType nUnitType);
+BOOL __stdcall DrlgRoomAddUnitToRoomList(struct UNIT * pUnit, struct ROOM * pRoom, UNIT_TYPE nUnitType);
 // DrlgRoomAddUnitToRoom - Adds a unit to a room's unit list. Wrapper for DrlgRoomAddUnitToRoomList with bUpdate=1. Called by DropItem, AllocDynamicPath, AllocObjectData.
-void __stdcall DrlgRoomAddUnitToRoom(struct D2UnitStrc * pUnit, struct D2RoomStrc * pRoom);
+void __stdcall DrlgRoomAddUnitToRoom(struct UNIT * pUnit, struct ROOM * pRoom);
 // Unlinks pUnit from its current room's unit linked-list and clears its room reference. Walks the room's unit list via pRoomNext, patches the predecessor's link when found, then calls DrlgRoomDecreaseAlliedCount if the unit is a player or an allied monster. Also removes the unit from the room update list and clears UNITFLAG_ISLINKREFRESHMSG. Halts with an internal error if pUnit is null or if it has a pRoomNext but no room pointer.
-void __stdcall RemoveUnitFromRoom(struct D2UnitStrc * pUnit);
+void __stdcall RemoveUnitFromRoom(struct UNIT * pUnit);
 // DrlgRoomClearUnitRoomLink - Clears a unit's association with its current room. For dynamic path units, clears path position. For static path units (objects/items), removes from room and nullifies room pointer.
-void __stdcall DrlgRoomClearUnitRoomLink(struct D2UnitStrc * pUnit);
+void __stdcall DrlgRoomClearUnitRoomLink(struct UNIT * pUnit);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
 // Sorts the room's unit linked list (pRoom->pUnitList via pRoomNext) in ascending order of target Y coordinate using an in-place bubble sort. Used to establish rendering/update draw order for units in a room tile.
-void __stdcall SortUnitListByTargetY(struct D2RoomStrc * pRoom);
+void __stdcall SortUnitListByTargetY(struct ROOM * pRoom);
 // DrlgRoomRemoveUnitFromUpdateList - Removes a unit from the room's update-tracking linked list (pUnitNext_0 chain). Unlinks the unit from the singly-linked list maintained via GetUnitUpdateListFromRoom.
-void __stdcall DrlgRoomRemoveUnitFromUpdateList(struct D2UnitStrc * pUnit);
+void __stdcall DrlgRoomRemoveUnitFromUpdateList(struct UNIT * pUnit);
 #endif // D2_MODULE_D2Common
 // 1 internal function (defined in .cpp)
 

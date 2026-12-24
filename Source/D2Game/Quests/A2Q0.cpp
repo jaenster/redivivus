@@ -6,6 +6,7 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Game/Quests/QUESTS.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
+#include "Source/D2Headers/D2OriginalLimits.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -31,7 +32,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     if (nNPCNo == 0xc9) {
       if (nMessageIndex == 0xfd) {
         pPlayerData = pQuestArgs->pGame;
-        D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer)->pQuestRecord[pPlayerData->nDifficulty];
+        D2BitBufferStrc* pQuestRecord = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer)->pQuestRecord[pPlayerData->bDifficultyLevel];
         D2Common::QuestRecord::SetQuestState(pQuestRecord, QUEST_SpokeToJerhyn, QUESTSTATE_Completed);
         SetQuestRecordState(pQuestArgs->pGame, QUEST_SpokeToJerhyn, QUESTSTATE_JustCompleted);
       }
@@ -55,8 +56,8 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
     }
 
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer);
-    D2BitBufferStrc* const pQuestRecord = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer);
+    D2BitBufferStrc* const pQuestRecord = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     if (nTargetClassId == 0xc9) {
       /* GetQuestState(rec, QUEST_SpokeToJerhyn, QUESTSTATE_Completed=0) — if NOT
                          done, show Jerhyn's gossip line */ bResult = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_SpokeToJerhyn, QUESTSTATE_Completed);
@@ -86,15 +87,15 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
     }
 }
 
-// A2Q0 QUEST_SpokeToJerhyn — fpStatusFilter. Always returns false: this pseudo-quest has no journal/status entry to filter.
+// A2Q0 QUEST_SpokeToJerhyn — pStatusFilter. Always returns false: this pseudo-quest has no journal/status entry to filter.
 // 1.14d mac: 002220be
-bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode) {
+bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, ::UNIT * pUnit, D2BitBufferStrc * pBitBuffer, D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode) {
     return false;
 }
 
-// A2Q0 QUEST_SpokeToJerhyn — fpActiveFilter. For Jerhyn (nTargetClassId 0xc9): quest is "active" (return true) only while SpokeToJerhyn is not yet Completed. All other NPCs / completed -> false.
+// A2Q0 QUEST_SpokeToJerhyn — pActiveFilter. For Jerhyn (nTargetClassId 0xc9): quest is "active" (return true) only while SpokeToJerhyn is not yet Completed. All other NPCs / completed -> false.
 // 1.14d mac: 002220c5
-bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx) {
+bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, ::UNIT * pUnit, D2BitBufferStrc * pBitBuffer, ::UNIT * pUnitEx) {
     if (nTargetClassId == 0xc9) {
       BOOL bQuestCompleted;
       /* GetQuestState(pBitBuffer, QUEST_SpokeToJerhyn, QUESTSTATE_Completed=0) —
@@ -119,7 +120,7 @@ void __fastcall PlayerLeavesGameCallback(D2QuestDataStrc * pQuestData, D2QuestAr
 void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
     /* GetQuestState(rec, QUEST_SpokeToJerhyn, QUESTSTATE_Completed=0) — if
-                         already done, re-fire JustCompleted */ D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer)->pQuestRecord[pGame->nDifficulty];
+                         already done, re-fire JustCompleted */ D2BitBufferStrc* pQuestRecord = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer)->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_SpokeToJerhyn, QUESTSTATE_Completed);
     if (bQuestState != 1) {
       return;
@@ -134,18 +135,18 @@ void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestA
 void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     memset(&pQuestData->sStateFunctions, 0, sizeof(pQuestData->sStateFunctions));
     ::SGAMEDATA* pGameData = pQuestData->pGame;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xb] = ScrollMessageCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0] = NpcActivateCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[10] = PlayerLeavesGameCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xd] = PlayerStartedGameCallback;
+    pQuestData->sStateFunctions.pCallback[0xb] = ScrollMessageCallback;
+    pQuestData->sStateFunctions.pCallback[0] = NpcActivateCallback;
+    pQuestData->sStateFunctions.pCallback[10] = PlayerLeavesGameCallback;
+    pQuestData->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERSTARTEDGAME] = PlayerStartedGameCallback;
     pQuestData->pNpcMessages = A2Q0::aNpcGossipData;
     pQuestData->bIsActive = '\x01';
     pQuestData->nStateFlag = 0;
     pQuestData->nStateFlagPrev = 0;
     pQuestData->pQuestSpecificData.pA2Q0 = 0;
-    pQuestData->nQuestIdReal = QUEST_SpokeToJerhyn;
-    pQuestData->fpStatusFilter = StatusFilter;
-    pQuestData->fpActiveFilter = ActiveFilter;
+    pQuestData->eFilter = QUEST_SpokeToJerhyn;
+    pQuestData->pStatusFilter = StatusFilter;
+    pQuestData->pActiveFilter = ActiveFilter;
     D2QuestDataA2Q0Strc* pQuestSpecificData = D2_NEW_POOL_AT(pGameData->pMemoryPool, D2QuestDataA2Q0Strc, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q0.cpp", 0xac);
     pQuestData->pQuestSpecificData.pA2Q0 = pQuestSpecificData;
     SetPlayerCountToZero(&pQuestSpecificData->sQuestGUID);

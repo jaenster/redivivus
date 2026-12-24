@@ -26,20 +26,20 @@ struct D2LangTableEntryStrc {
     /* 0x08 */ char * pszLangNameEng;
     /* 0x0C */ char * pszLangAbbrev;
     /* 0x10 */ char szLangTag[4];
-    /* 0x14 */ uint32_t dwLangId;
+    /* 0x14 */ uint32_t eLanguage;
 };
 
 #endif // D2_DEFINED_D2LangTableEntryStrc
 #ifndef D2_DEFINED_D2StringTableTblFileStrc
 #define D2_DEFINED_D2StringTableTblFileStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2StringTableTblFileStrc {
-    /* 0x00 */ uint16_t wCRC; // CRC16-CCITT over [dwDataStartOffset, dwFileSize). Compared at 00525954 (CMP AX, word ptr [ESI])
-    /* 0x02 */ uint16_t wIndexCount; // Number of ushort entries in the index array at 0x15. 00525978 MOVZX ECX,[ESI+2]; LEA EAX,[ESI+ECX*2+0x15]. Index bound at 00524930.
-    /* 0x04 */ int nNodeCount; // Hash table size = number of 17-byte nodes. Signed loop bound at 0052597c; hash modulus in HashString (00524c60) and (idx+1)%[+4].
+    /* 0x00 */ uint16_t usCRC; // CRC16-CCITT over [dwDataStartOffset, dwFileSize). Compared at 00525954 (CMP AX, word ptr [ESI])
+    /* 0x02 */ uint16_t usNumElements; // Number of ushort entries in the index array at 0x15. 00525978 MOVZX ECX,[ESI+2]; LEA EAX,[ESI+ECX*2+0x15]. Index bound at 00524930.
+    /* 0x04 */ int iHashTableSize; // Hash table size = number of 17-byte nodes. Signed loop bound at 0052597c; hash modulus in HashString (00524c60) and (idx+1)%[+4].
     /* 0x08 */ uint8_t bVersion; // Not read by any 1.14d reader found; byte-sized gap between nNodeCount (0x04) and the unaligned dword at 0x09. Canonically the TBL version byte.
     /* 0x09 */ uint32_t dwDataStartOffset; // Unaligned. CRC start offset - 3rd arg to CalcCRC at 00525941 (MOV ECX,[ESI+9]).
     /* 0x0D */ int nHashMaxTries; // Unaligned. Probe limit in sFindStringByKey: loop guard *(int*)(pTbl+0xd)!=0 and while(nProbeCount < *(uint*)(pTbl+0xd)).
-    /* 0x11 */ uint32_t dwFileSize; // Unaligned. CRC end offset (4th arg, 0052593e MOV EAX,[ESI+0x11]) and the buffer bound every node offset is checked against (00525990/00525995, 00524930).
+    /* 0x11 */ uint32_t dwFileLen; // Unaligned. CRC end offset (4th arg, 0052593e MOV EAX,[ESI+0x11]) and the buffer bound every node offset is checked against (00525990/00525995, 00524930).
 }; D2_PACKED_END
 
 #endif // D2_DEFINED_D2StringTableTblFileStrc
@@ -55,7 +55,7 @@ struct D2UntranslatedStringCacheNodeStrc {
 namespace D2Lang::StrTable::strtable {
 
 // Function declarations
-uint16_t * __fastcall GetLocaleString(uint16_t nStringIndex);
+uint16_t * __fastcall StrGetStringByIndex(uint16_t nStringIndex);
 uint16_t __stdcall FindString(uint8_t * pbKey, uint16_t * * ppwszText);
 uint16_t * __fastcall GetStringByKey(uint8_t * szKey);
 // @sourcefile .\StrTable\strtable.cpp
@@ -64,8 +64,8 @@ void __stdcall StringTableFreeStringTables();
 int32_t __stdcall GetLanguageCode();
 uint32_t __stdcall GetRegistryLanguage();
 void __stdcall TablesGetLangAbbreviation(char * szOutAbbrev, int32_t nFormat);
-void __stdcall FormatNumber(uint16_t * wszText, uint32_t nValue, int32_t nMaxLen);
-void __stdcall FormatUInt64WithAbbrev(uint16_t * wszText, uint64_t nValue, int32_t nMaxLen);
+void __stdcall FormatNumber(uint16_t * wszText, uint32_t nValue, int32_t nMaxLength);
+void __stdcall FormatUInt64WithAbbrev(uint16_t * wszText, uint64_t nValue, int32_t nMaxLength);
 // @sourcefile .\StrTable\strtable.cpp
 int __fastcall TablesLoadStrings(struct D2PoolManagerStrc * pPoolManager, char * szText, int32_t isXpac);
 // Module-private: no other module references these
@@ -80,10 +80,10 @@ uint16_t * __fastcall GetTranslatedString(uint8_t * pbKey);
 void InitCRC(uint16_t * pwCRC);
 void UpdateCRC(uint16_t * pwCRC, uint8_t byData);
 uint16_t __fastcall Unknown1(uint16_t wValue);
-void __stdcall CalcCRC(uint16_t * pwCRC, uint8_t * pBuffer, uint32_t nOffset, uint32_t nEndOffset);
+void __stdcall CalcCRC(uint16_t * pwCRC, uint8_t * pBuffer, uint32_t dwIndexStart, uint32_t dwIndexEnd);
 void __fastcall NormalizeLanguageCode(char * szText);
 uint32_t __fastcall GetLanguageId(char * szText);
-void __stdcall FormatInt64(uint16_t * wszText, int64_t nValue, int32_t nMaxLen);
+void __stdcall FormatInt64(uint16_t * wszText, int64_t nValue, int32_t nMaxLength);
 #endif // D2_MODULE_D2Lang
 // 4 internal functions (defined in .cpp)
 

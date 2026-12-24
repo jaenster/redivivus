@@ -83,14 +83,14 @@ TEST_CASE("d2game player: the save CRC skips the checksum, times and seed of a c
 }
 
 // SaveGameAllGameTypes: an open-bnet or LAN game saves to the client's buffer, a realm game
-// (BattleNetServerService set) through SaveToFileBnet, which hands a changed image to the realm and
+// (pEventCallbackTable set) through SaveToFileBnet, which hands a changed image to the realm and
 // keeps it as the client's save and checksum, and returns 0 for an image equal to the last one.
 TEST_CASE("d2game player: the realm save stores a changed image and skips an unchanged one") {
     ENGINE_TEST_REQUIRE_DATA();
     ::SGAMEDATA * pGame = EngineTest::SharedGame();
     REQUIRE(pGame != nullptr);
     const bool bBuffer = pGame->nGameType == SGAMETYPE_OBNET_HOST || pGame->nGameType == SGAMETYPE_LAN_HOST;
-    if (!bBuffer && !BattleNetServerService) {
+    if (!bBuffer && !pEventCallbackTable) {
         MESSAGE("this server would write the save to disk; skipped");
         return;
     }
@@ -117,7 +117,7 @@ TEST_CASE("d2game player: the realm save stores a changed image and skips an unc
     CHECK((uint32_t)D2Game::ITEMS::ItemMode::GetSaveChecksum(tPlayer.pClient) == PlayerSave::CalcChecksum((D2SaveFileHeaderStrc *)aStored.data(), (int32_t)aStored.size()));
     // Unchanged: 0. With more gold: stored again.
     CHECK(PlayerSave::SaveGameAllGameTypes(pGame, tPlayer.pUnit, szName, 0) == 0);
-    D2Common::Stats::StatsEx::SetUnitStat(tPlayer.pUnit, UNITSTAT_gold, 777, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(tPlayer.pUnit, STATS_GOLD, 777, 0);
     CHECK(PlayerSave::SaveGameAllGameTypes(pGame, tPlayer.pUnit, szName, 0) == 1);
     CHECK(D2Game::GAME::Clients::GetSaveGameSize(tPlayer.pClient) >= nStored);
 }

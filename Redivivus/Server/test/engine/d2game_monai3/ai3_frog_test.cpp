@@ -23,7 +23,7 @@ constexpr int kHost = 19;
 
 constexpr uint32_t kTargetFlags = UNITFLAG_ISVALIDTARGET | UNITFLAG_CANBEATTACKED | UNITFLAG_TARGETABLE;
 
-int32_t Pattern(D2UnitStrc * p) {
+int32_t Pattern(UNIT * p) {
     return D2Common::PATH::DynamicPath::GetUnitCollisionPattern(p);
 }
 
@@ -34,7 +34,7 @@ TEST_CASE("ai3 frog: far off, state 0 submerges and clears its collision; then e
     UnitScope tScope;
     Field f(1, "ai3frog1");
     REQUIRE(f.Ok());
-    D2UnitStrc * pMon = SpawnRaw(f, kFrog, 4, 0, 0x5101);
+    UNIT * pMon = SpawnRaw(f, kFrog, 4, 0, 0x5101);
     REQUIRE(pMon != nullptr);
     D2AiGeneralStrc * pAi = AiOf(pMon);
     REQUIRE(Aip(pMon, f.Game(), 8) > 3);
@@ -61,7 +61,7 @@ TEST_CASE("ai3 frog: state 1 out of reach waits 24 frames and counts the wait in
     UnitScope tScope;
     Field f(1, "ai3frog2");
     REQUIRE(f.Ok());
-    D2UnitStrc * pMon = SpawnRaw(f, kFrog, 5, 0, 0x5102);
+    UNIT * pMon = SpawnRaw(f, kFrog, 5, 0, 0x5102);
     REQUIRE(pMon != nullptr);
     D2AiGeneralStrc * pAi = AiOf(pMon);
     pAi->nArgs[1] = 3;
@@ -94,7 +94,7 @@ TEST_CASE("ai3 frog: state 0 near a surfaced frog stands, near a submerged one e
     UnitScope tScope;
     Field f(1, "ai3frog3");
     REQUIRE(f.Ok());
-    D2UnitStrc * pMon = SpawnRaw(f, kFrog, 4, 2, 0x5103);
+    UNIT * pMon = SpawnRaw(f, kFrog, 4, 2, 0x5103);
     REQUIRE(pMon != nullptr);
     D2AiGeneralStrc * pAi = AiOf(pMon);
     REQUIRE(Pattern(pMon) == 1);
@@ -121,7 +121,7 @@ TEST_CASE("ai3 frog: surfaced, the engaged and the open-field picks follow aip1 
     UnitScope tScope;
     Field f(1, "ai3frog4");
     REQUIRE(f.Ok());
-    D2UnitStrc * pMon = SpawnRaw(f, kFrog, 1, 0, 0x5104);
+    UNIT * pMon = SpawnRaw(f, kFrog, 1, 0, 0x5104);
     REQUIRE(pMon != nullptr);
     D2AiGeneralStrc * pAi = AiOf(pMon);
     ::SGAMEDATA * pGame = f.Game();
@@ -198,7 +198,7 @@ TEST_CASE("ai3 frog: the secondary think re-submerges a surfaced frog and otherw
     UnitScope tScope;
     Field f(1, "ai3frog5");
     REQUIRE(f.Ok());
-    D2UnitStrc * pMon = SpawnRaw(f, kFrog, 5, -2, 0x5105);
+    UNIT * pMon = SpawnRaw(f, kFrog, 5, -2, 0x5105);
     REQUIRE(pMon != nullptr);
     D2AiGeneralStrc * pAi = AiOf(pMon);
     const int nFunctionId = pAi->nFunctionId;
@@ -231,7 +231,7 @@ TEST_CASE("ai3 beast: the elemental beast closes, bursts when engaged, and dies 
     Field f(1, "ai3beast");
     REQUIRE(f.Ok());
     // CreateUnit refuses the firebeast row (enabled is empty); a fallen carries its think.
-    D2UnitStrc * pMon = f.Spawn(kHost, 6, 0, 0x5106);
+    UNIT * pMon = f.Spawn(kHost, 6, 0, 0x5106);
     REQUIRE(pMon != nullptr);
     D2AiGeneralStrc * pAi = AiOf(pMon);
     ::SGAMEDATA * pGame = f.Game();

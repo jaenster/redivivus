@@ -24,8 +24,8 @@
       ],
       "usedTypes": [
         "D2ObjectOperateFnArg",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "POINT",
         "int32_t"
       ],
@@ -65,7 +65,7 @@
         "D2ObjectOperateFnArg",
         "D2QuestDataA4Q2Strc",
         "D2QuestDataStrc",
-        "D2UnitStrc",
+        "UNIT",
         "POINT"
       ],
       "dh": "8a47d9bf",
@@ -96,7 +96,7 @@
         "D2ObjectOperateFnArg",
         "D2QuestDataA4Q2Strc",
         "D2QuestDataStrc",
-        "D2UnitStrc",
+        "UNIT",
         "POINT"
       ],
       "dh": "ed6c40cb",
@@ -127,7 +127,7 @@
         "D2ObjectOperateFnArg",
         "D2QuestDataA4Q2Strc",
         "D2QuestDataStrc",
-        "D2UnitStrc",
+        "UNIT",
         "POINT"
       ],
       "dh": "cc38f31f",

@@ -93,7 +93,7 @@ struct COGLAGPTextures {
     /* 0x001C */ int nBytesPerPixel;
     /* 0x0020 */ int field_0x20[6];
     /* 0x0038 */ void * pStagingAlloc;
-    /* 0x003C */ BYTE * pStaging;
+    /* 0x003C */ BYTE * mScratchBuffer;
     /* 0x0040 */ int nUsedBytes;
     /* 0x0044 */ struct D2TextureNodeStrc * pNodes;
     /* 0x0048 */ int nNodeCount;
@@ -106,7 +106,7 @@ struct COGLAGPTextures {
     /* 0x0061 */ uint8_t field_0x61;
     /* 0x0062 */ uint8_t field_0x62;
     /* 0x0063 */ uint8_t field_0x63;
-    /* 0x0064 */ GLenum eTarget;
+    /* 0x0064 */ GLenum mTargetTexture;
     /* 0x0068 */ void * pArenaAlloc;
     /* 0x006C */ BYTE * pArena;
     /* 0x0070 */ int nArenaSize;
@@ -154,7 +154,7 @@ bool COGLAGPTEXTURES_AllocTextureEntry(::COGLAGPTextures * pThis, struct D2Textu
 bool UploadTexture(::COGLAGPTextures * pThis, struct D2TextureNodeStrc * pNode, void * pPixels); // 1.14d mac: 002e68c4
 // Releases a texture entry: clears its texture id, detaches any 2D texture it held by marking the matching extra-texture slots unowned, marks the entry's slot in its size bucket unowned, then frees the entry's record. Halts if the entry or its record is null.
 // Described from the Mac body (no Windows twin).
-void ReleaseTexture(::COGLAGPTextures * pThis, struct D2TextureNodeStrc * pNode); // 1.14d mac: 002e69e2
+void ReleaseTexture(::COGLAGPTextures * pThis, struct D2TextureNodeStrc * texItem); // 1.14d mac: 002e69e2
 // Marks the entry's texture in use and records its texture id as the current one; binds the entry's 2D texture if it has one, otherwise binds the id on the object's texture target, and sets a global flag recording which kind was bound.
 // Described from the Mac body (no Windows twin).
 void BindTexture(::COGLAGPTextures * pThis, struct D2TextureNodeStrc * pNode); // 1.14d mac: 002e6bb4
@@ -163,7 +163,7 @@ void BindTexture(::COGLAGPTextures * pThis, struct D2TextureNodeStrc * pNode); /
 bool IsTextureBound(::COGLAGPTextures * pThis, struct D2TextureNodeStrc * pNode); // 1.14d mac: 002e6c18
 // Converts 8-bit palette-indexed pixels, four at a time, into the staging texture memory through a palette lookup table, writing 32-bit pixels or packed 16-bit pixels depending on the object's pixel-format flag. The rows are placed in the bottom rows of the destination and written top to bottom. Halts if the staging memory is missing or the pitch or width is not a multiple of 4.
 // Described from the Mac body (no Windows twin).
-void ConvertPixels(::COGLAGPTextures * pThis, int nTexWidth, int nTexHeight, int nSrcWidth, int nSrcHeight, BYTE * pSrc); // 1.14d mac: 002e6c32
+void ConvertPixels(::COGLAGPTextures * pThis, int texWidth, int nTexHeight, int imageWidth, int nSrcHeight, BYTE * pSrc); // 1.14d mac: 002e6c32
 // Creates a texture entry for a sprite: picks the smallest size bucket that fits, frees a slot in it, converts the pixels into that slot's staging memory, uploads them and appends the entry to the list. Returns the entry id.
 // Described from the Mac body (no Windows twin).
 int CreateTexture(::COGLAGPTextures * pThis, void * pPixels, int nWidth, int nHeight, int nOwnerType, void * pOwner, int nOwnerIndex, intptr_t nOwnerKey); // 1.14d mac: 002e6e00

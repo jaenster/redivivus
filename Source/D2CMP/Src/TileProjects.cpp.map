@@ -100,7 +100,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
+        "FILEREC",
         "D2TileLibraryHashStrc",
         "D2TileLibraryHashStrc *",
         "D2TileLibraryHeaderStrc",

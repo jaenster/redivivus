@@ -12,15 +12,15 @@ constexpr int kSkeleton = 0;
 constexpr int kWerewolf = 223;
 constexpr int kWerebear = 228;
 
-void SetStat(D2UnitStrc * pUnit, eD2UnitStat eStat, int32_t nValue) {
+void SetStat(UNIT * pUnit, eD2UnitStat eStat, int32_t nValue) {
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, eStat, nValue, 0);
 }
 
-void Toughen(D2UnitStrc * pMonster) {
-    SetStat(pMonster, UNITSTAT_maxhp, 1000000 << 8);
-    SetStat(pMonster, UNITSTAT_hitpoints, 1000000 << 8);
+void Toughen(UNIT * pMonster) {
+    SetStat(pMonster, STATS_MAXHP, 1000000 << 8);
+    SetStat(pMonster, STATS_HITPOINTS, 1000000 << 8);
     // The monster's own regeneration (hpregen, from maxhp at spawn) would hide a hit.
-    SetStat(pMonster, UNITSTAT_hpregen, 0);
+    SetStat(pMonster, STATS_HPREGEN, 0);
 }
 
 }  // namespace
@@ -37,15 +37,15 @@ TEST_CASE("skills: every Druid shape skill strikes from its shape") {
         FieldPlayer tPlayer(5, "SkillShape", Loadout{"hax", nullptr});
         REQUIRE(tPlayer.Ok());
         d2game_units::UnitScope tScope;
-        D2UnitStrc * pUnit = tPlayer.Unit();
+        UNIT * pUnit = tPlayer.Unit();
         const std::vector<bool> aBefore = States(pUnit);
-        SetStat(pUnit, UNITSTAT_tohit, 100000);
-        SetStat(pUnit, UNITSTAT_maxmana, 5000 << 8);
-        SetStat(pUnit, UNITSTAT_mana, 5000 << 8);
+        SetStat(pUnit, STATS_TOHIT, 100000);
+        SetStat(pUnit, STATS_MAXMANA, 5000 << 8);
+        SetStat(pUnit, STATS_MANA, 5000 << 8);
         Aim(pUnit, nullptr, X(pUnit), Y(pUnit));
         Cast(pUnit, tRow[0], 10);
-        REQUIRE(HasState(pUnit, SkillTxt(tRow[0])->aurastate));
-        D2UnitStrc * pMonster = SpawnNear(pUnit, kSkeleton, 1, 0);
+        REQUIRE(HasState(pUnit, SkillTxt(tRow[0])->wAuraState));
+        UNIT * pMonster = SpawnNear(pUnit, kSkeleton, 1, 0);
         REQUIRE(pMonster != nullptr);
         D2Game::UNIT::SUnit::RelocateUnit(Game(), pUnit, D2Common::Units::UnitGetRoom(pMonster), X(pMonster) - 1, Y(pMonster), 1, 0);
         bool bHit = false;
@@ -55,21 +55,21 @@ TEST_CASE("skills: every Druid shape skill strikes from its shape") {
             Cast(pUnit, nSkill, 10);
             // Shock Wave hits through its missile, which flies on the game's timers.
             d2game_units::Tick(8);
-            bHit = Stat(pMonster, UNITSTAT_hitpoints) < (1000000 << 8);
+            bHit = Stat(pMonster, STATS_HITPOINTS) < (1000000 << 8);
         }
         CHECK(bHit);
         const D2SkillsTxt * pTxt = SkillTxt(nSkill);
         // Rabies poisons its victim under its auratargetstate; Feral Rage and Maul build their
         // aurastate on the Druid.
-        if (pTxt->auratargetstate > 0) {
-            CHECK(HasState(pMonster, pTxt->auratargetstate));
+        if (pTxt->wAuraTargetState > 0) {
+            CHECK(HasState(pMonster, pTxt->wAuraTargetState));
         }
-        if (pTxt->aurastate > 0) {
-            CHECK(HasState(pUnit, pTxt->aurastate));
+        if (pTxt->wAuraState > 0) {
+            CHECK(HasState(pUnit, pTxt->wAuraState));
         }
         // What the hit left (the poison, the burning) plays out.
         d2game_units::Tick(50);
-        SetStat(pUnit, UNITSTAT_tohit, 0);
+        SetStat(pUnit, STATS_TOHIT, 0);
         Uncast(pUnit, aBefore);
         tPlayer.Reset();
     }

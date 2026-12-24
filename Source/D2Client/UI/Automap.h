@@ -18,11 +18,11 @@
 // Forward declarations
 struct D2AutomapLayerStrc;
 struct D2DrlgTileDataStrc;
-struct D2RoomExStrc;
-struct D2RoomStrc;
+struct DRLG_ROOM;
+struct ROOM;
 struct D2RosterStrc;
-struct D2UIMouseMsgStrc;
-struct D2UnitStrc;
+struct PARAMS;
+struct UNIT;
 struct DC6;
 typedef uint16_t eCollisionFlags;
 typedef uint32_t eD2LevelId;
@@ -55,10 +55,10 @@ struct D2AutomapFileEntryStrc {
     /* 0x00 */ int nLayer;
     /* 0x04 */ int nTileCount;
     /* 0x08 */ int nMapType;
-    /* 0x0C */ uint32_t dwFloorDataSize; // read from the .map file with a 4-byte ReadFile (LoadLayerFromFile)
-    /* 0x10 */ uint32_t dwWallDataSize; // read from the .map file with a 4-byte ReadFile (LoadLayerFromFile)
-    /* 0x14 */ uint32_t dwObjectDataSize; // read from the .map file with a 4-byte ReadFile (LoadLayerFromFile)
-    /* 0x18 */ uint32_t dwExtraDataSize; // read from the .map file with a 4-byte ReadFile (LoadLayerFromFile)
+    /* 0x0C */ uint32_t dwFloorSize; // read from the .map file with a 4-byte ReadFile (LoadLayerFromFile)
+    /* 0x10 */ uint32_t dwWallsSize; // read from the .map file with a 4-byte ReadFile (LoadLayerFromFile)
+    /* 0x14 */ uint32_t dwUnitsSize; // read from the .map file with a 4-byte ReadFile (LoadLayerFromFile)
+    /* 0x18 */ uint32_t dwExtraSize; // read from the .map file with a 4-byte ReadFile (LoadLayerFromFile)
     /* 0x1C */ void * pFloorData; // serialized floor cells (SaveCurrentLayer); written after the header by sSaveLayerToFile, not stored in the file
     /* 0x20 */ void * pWallData; // serialized wall cells; save side only
     /* 0x24 */ void * pObjectData; // serialized object cells; save side only
@@ -125,11 +125,11 @@ namespace D2Client::UI::Automap {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
-void __stdcall MoveY16Plus(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall MoveY16Minus(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall MoveX16Plus(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall MoveX16Minus(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall OnKeyDownEnd(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall MoveY16Plus(struct PARAMS * pMsg);
+void __stdcall MoveY16Minus(struct PARAMS * pMsg);
+void __stdcall MoveX16Plus(struct PARAMS * pMsg);
+void __stdcall MoveX16Minus(struct PARAMS * pMsg);
+void __stdcall OnKeyDownEnd(struct PARAMS * pMsg);
 void __stdcall InitPosition();
 void __fastcall CenterOnPlayer(int32_t bForceCenter);
 int32_t __stdcall GetFade();
@@ -150,7 +150,7 @@ void __stdcall RebalanceTreeLeft(struct D2AutomapCellStrc * * ppCell);
 int __fastcall CompareCells(struct D2AutomapCellStrc * pCellA, struct D2AutomapCellStrc * pCellB);
 // InsertCellIntoTree - Inserts an automap cell into an AVL tree.
 // Cells are sorted by (yPixel, xPixel, cellNo) with AVL self-balancing
-// using wWeight as the balance factor (-1, 0, +1).
+// using sBalence as the balance factor (-1, 0, +1).
 // Duplicate cells at the same position with equivalent priority are rejected.
 // Source: .\\UI\\automap.cpp
 int32_t __fastcall InsertCellIntoTree(struct D2AutomapCellStrc * pAutomapCell1, struct D2AutomapCellStrc * * pAutomapCell2);
@@ -169,13 +169,13 @@ void __stdcall LoadLayerFromFile();
 void __stdcall SwitchLayer(struct D2AutomapLayerStrc * pAutomapLayer);
 // @sourcefile .\UI\automap.cpp
 void __stdcall AllocLayer(int32_t nLayer);
-void __stdcall RevealUnitsInRoom(struct D2RoomStrc * pRoom, struct D2AutomapCellStrc * * pAutomapCell);
+void __stdcall RevealUnitsInRoom(struct ROOM * pRoom, struct D2AutomapCellStrc * * pAutomapCell);
 // RevealRoom - Reveals all tiles and units in a room on the automap.
 // Iterates floor tiles and wall tiles, checking visibility flags (0x20000).
 // Floor tiles go into pFloors tree, wall tiles into pWalls tree.
 // Then calls RevealUnitsInRoom to add object/monster markers.
 // Source: .\\UI\\automap.cpp
-void __stdcall RevealRoom(struct D2RoomStrc * pRoom, int32_t bForceReveal, struct D2AutomapLayerStrc * pAutomapLayer);
+void __stdcall RevealRoom(struct ROOM * pRoom, int32_t bForceReveal, struct D2AutomapLayerStrc * pAutomapLayer);
 // AUTOMAP_UpdateCurrentLocation - Periodic automap cell reveal.
 // Called each frame from ClientSideGameLoop.
 // Checks if player has moved >39 world units from last update;
@@ -186,8 +186,8 @@ void __stdcall RevealRoom(struct D2RoomStrc * pRoom, int32_t bForceReveal, struc
 // @blizzard AutoMapUpdate
 void __stdcall AutoMapUpdate();
 void __stdcall SetRefreshDelay();
-void __stdcall RevealRoomCallback(struct D2RoomStrc * pRoom);
-void __stdcall AutoMapAddTown(eD2LevelId eLevel, uint32_t nCellNo, int32_t nX, int32_t nY);
+void __stdcall RevealRoomCallback(struct ROOM * pRoom);
+void __stdcall AutoMapAddTown(eD2LevelId eLevel, uint32_t nCelNum, int32_t nX, int32_t nY);
 // Recursively draws automap cell tree using AVL node traversal. Applies fade effects, draws tiles with alpha based on game state. Checks viewport clipping and player proximity for highlight.
 void __fastcall DrawCellTree(struct D2AutomapCellStrc * pCell, struct D2AutomapDrawCtxStrc * apDC6Layers);
 // DrawMap - Renders all automap cell sprites.

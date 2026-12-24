@@ -37,7 +37,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2ParsedTreasureClassEntriesStrc 
 struct D2ParsedTreasureClassStrc {
     /* 0x00 */ int16_t nGroup;
     /* 0x02 */ int16_t nLevel;
-    /* 0x04 */ int32_t nEntriesCount;
+    /* 0x04 */ int32_t nNumEntries;
     /* 0x08 */ int32_t nTotalWeightClassic; // Sum of all entry weights (Classic mode)
     /* 0x0C */ int32_t nTotalWeightExpansion; // Sum of all entry weights (Expansion mode)
     /* 0x10 */ int32_t nProb; // Picks per roll (negative = pick once)

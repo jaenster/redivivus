@@ -20,7 +20,7 @@
 #define D2_DEFINED_D2MagicAffixTxt
 D2_PACKED_BEGIN struct __attribute__((packed)) D2MagicAffixTxt {
     /* 0x00 */ char name[32];
-    /* 0x20 */ uint16_t wNameStr; // string table ID for affix name (GetLocaleString index)
+    /* 0x20 */ uint16_t wNameStr; // string table ID for affix name (StrGetStringByIndex index)
     /* 0x22 */ short version;
     /* 0x24 */ D2MagixAffixModStrc mod[3];
     /* 0x54 */ bool spawnable;

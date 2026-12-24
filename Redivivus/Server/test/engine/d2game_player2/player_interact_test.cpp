@@ -6,7 +6,7 @@
 #include "Redivivus/Server/test/engine/d2game_items/items_fixture.h"
 
 #include "Source/globals/globals.h"
-#include "Source/D2Client/D2ClientStrc.h"
+#include "Source/D2Client/SCLIENT.h"
 #include "Source/D2Client/Game/Game/SGAMEDATA.h"
 #include "Source/D2Common/D2UnitStrc.h"
 #include "Source/D2Common/Inventory/Inventory.h"
@@ -15,6 +15,7 @@
 #include "Source/D2Game/Unit/SUnit.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 #include "Redivivus/Server/test/engine/engine_test.h"
+#include "Source/D2Headers/D2OriginalModes.h"
 
 #include <vector>
 
@@ -25,8 +26,8 @@ namespace D2GamePlayer2Interact {
 namespace Player = D2Game::PLAYER::Player;
 namespace SUnit = D2Game::UNIT::SUnit;
 
-bool Interacting(D2UnitStrc * pUnit, eD2UnitType * peType = nullptr, uint32_t * pnGuid = nullptr) {
-    eD2UnitType eType = UNIT_COUNT;
+bool Interacting(UNIT * pUnit, UNIT_TYPE * peType = nullptr, uint32_t * pnGuid = nullptr) {
+    UNIT_TYPE eType = NUM_UNITTYPE;
     uint32_t nGuid = 0;
     const BOOL bHas = SUnit::GetInteractInfo(pUnit, &eType, &nGuid);
     if (peType) {
@@ -58,14 +59,14 @@ TEST_CASE("d2game player: cancelling a Horadric Cube interaction closes it and t
     TestPlayer tPlayer(3, "TestP2Cube");
     REQUIRE(tPlayer.Ok());
     ::SGAMEDATA * pGame = tPlayer.pGame;
-    D2UnitStrc * pUnit = tPlayer.pUnit;
-    D2UnitStrc * pCube = d2game_items::GiveItem(pUnit, "box", 0, 0, true);
+    UNIT * pUnit = tPlayer.pUnit;
+    UNIT * pCube = d2game_items::GiveItem(pUnit, "box", 0, 0, true);
     REQUIRE(pCube != nullptr);
     const uint32_t nCube = UnitGetId(pCube);
     // CancelInteraction with the cube (ItemsTxt code "box ", 0x20786f62): CubeOnCubeInteractionEnd
     // clears the interaction and 0x62 names the cube (type 4).
     SUnit::SetInteractInfo(pUnit, UNIT_ITEM, nCube);
-    eD2UnitType eType = UNIT_COUNT;
+    UNIT_TYPE eType = NUM_UNITTYPE;
     uint32_t nGuid = 0;
     REQUIRE(Interacting(pUnit, &eType, &nGuid));
     CHECK(eType == UNIT_ITEM);
@@ -84,7 +85,7 @@ TEST_CASE("d2game player: cancelling a Horadric Cube interaction closes it and t
     CHECK_FALSE(Interacting(pUnit));
     CHECK(NoInteractStop(tPlayer.Drain()));
     // Any other item: both return without touching the interaction, and no 0x62 goes out.
-    D2UnitStrc * pWeapon = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pUnit->pInventory, 4);
+    UNIT * pWeapon = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pUnit->pInventory, 4);
     REQUIRE(pWeapon != nullptr);
     SUnit::SetInteractInfo(pUnit, UNIT_ITEM, UnitGetId(pWeapon));
     Player::CancelInteraction(pGame, pUnit);
@@ -100,28 +101,28 @@ TEST_CASE("d2game player: ending an object interaction resets the object and cle
     TestPlayer tPlayer(2, "TestP2Object");
     REQUIRE(tPlayer.Ok());
     ::SGAMEDATA * pGame = tPlayer.pGame;
-    D2UnitStrc * pUnit = tPlayer.pUnit;
+    UNIT * pUnit = tPlayer.pUnit;
     POINT tAt;
     D2Common::Units::GetCoords(pUnit, &tAt);
-    D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM * pRoom = D2Common::Units::UnitGetRoom(pUnit);
     // Object class 0x98: ObjmodeHandleObjectDeactivation puts it back to mode 0 (its
     // ChangeAnimMode(pObject, 0) branch for 0x98).
-    D2UnitStrc * pObject = SUnit::CreateUnit(UNIT_OBJECT, 0x98, tAt.x + 2, tAt.y + 2, pGame, pRoom, 1, 1, 0);
+    UNIT * pObject = SUnit::CreateUnit(UNIT_OBJECT, 0x98, tAt.x + 2, tAt.y + 2, pGame, pRoom, 1, OBJECT_MODE_OPERATING, 0);
     REQUIRE(pObject != nullptr);
     const uint32_t nObject = UnitGetId(pObject);
-    D2Common::Units::ChangeAnimMode(pObject, 1);
+    D2Common::Units::ChangeAnimMode(pObject, OBJECT_MODE_OPERATING);
     SUnit::SetInteractInfo(pUnit, UNIT_OBJECT, nObject);
     REQUIRE(Interacting(pUnit));
     Player::EndInteraction(pGame, pUnit);
     CHECK_FALSE(Interacting(pUnit));
-    CHECK(UnitGetMode(pObject) == 0);
+    CHECK(UnitGetMode(pObject) == OBJECT_MODE_NEUTRAL);
     // Cancelling does the same and then sends 0x62 for the object (type 2).
-    D2Common::Units::ChangeAnimMode(pObject, 1);
+    D2Common::Units::ChangeAnimMode(pObject, OBJECT_MODE_OPERATING);
     SUnit::SetInteractInfo(pUnit, UNIT_OBJECT, nObject);
     tPlayer.Drain();
     Player::CancelInteraction(pGame, pUnit);
     CHECK_FALSE(Interacting(pUnit));
-    CHECK(UnitGetMode(pObject) == 0);
+    CHECK(UnitGetMode(pObject) == OBJECT_MODE_NEUTRAL);
     const std::vector<uint8_t> aStop = FindFramedPacket(tPlayer.Drain(), 0x62, 7);
     REQUIRE(aStop.size() == 7);
     CHECK(aStop[1] == UNIT_OBJECT);
@@ -173,7 +174,7 @@ TEST_CASE("d2game player: ClearTargetIfMatch clears only the matching target") {
     TestPlayer tOther(1, "TestP2Target2", tPlayer);
     REQUIRE(tOther.Ok());
     ::SGAMEDATA * pGame = tPlayer.pGame;
-    D2UnitStrc * pUnit = tPlayer.pUnit;
+    UNIT * pUnit = tPlayer.pUnit;
     D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, tOther.pUnit);
     REQUIRE(SUnit::GetTargetEx(pGame, pUnit) == tOther.pUnit);
     Player::ClearTargetIfMatch(pGame, pUnit, pUnit);

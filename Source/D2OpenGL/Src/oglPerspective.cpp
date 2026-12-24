@@ -146,7 +146,7 @@ void OGL_FillPerspectiveTable() {
 // Described from the Mac body (no Windows twin).
 // 1.14d mac: 002e1ede
 BOOL OGL_IsPerspectiveEnabled() {
-    BOOL bEnabled = !PTR_005e9e14->bPerspectiveCapable ? 0 : PTR_005e9e14->bPerspectiveEnabled;
+    BOOL bEnabled = !PTR_005e9e14->bPerspectiveCapable ? 0 : PTR_005e9e14->fPerspective;
     return bEnabled;
 }
 

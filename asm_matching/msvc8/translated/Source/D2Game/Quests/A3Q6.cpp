@@ -12,6 +12,8 @@
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
+#include "Source/D2Headers/D2OriginalLimits.h"
+#include "Source/D2Headers/D2OriginalModes.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -28,7 +30,7 @@ static_assert(sizeof(void*) != 4 || sizeof(::D2QuestDataA3Q6Strc) == 0x34, "D2_N
 
 #ifndef RECON_FPTD_fpExecuteOnUnitFunction
 #define RECON_FPTD_fpExecuteOnUnitFunction
-typedef BOOL (__fastcall *fpExecuteOnUnitFunction)(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg);
+typedef BOOL (__fastcall *fpExecuteOnUnitFunction)(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg);
 #endif
 
 namespace D2Game { namespace Quests { namespace QUESTS { namespace A3Q6 {
@@ -50,9 +52,9 @@ uint8_t __fastcall IsBlackenedTempleNotDone(::SGAMEDATA * pGame) {
 // Blackened-Temple quest AI flag is already active; else returns !bOrbSmashed. Gates whether to keep
 // running the Mephisto approach/spawn logic on Durance L2.
 // 1.14d mac: 002326cf
-uint32_t __fastcall CheckDuranceOfHateLevel2(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+uint32_t __fastcall CheckDuranceOfHateLevel2(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheBlackenedTemple);
-    D2RoomStrc* pUnitRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pUnitRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (pUnitRoom) {
       eD2LevelId eLevelId;
       eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pUnitRoom);
@@ -71,7 +73,7 @@ uint32_t __fastcall CheckDuranceOfHateLevel2(::SGAMEDATA * pGame, D2UnitStrc * p
 // returns true when the quest is Completed, OR target is the generic NPC (0xff), OR no state flag set,
 // falling through to also check the Step0x11 ("quest finalized / Act4 unlocked") state.
 // 1.14d mac: 00232723
-bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx) {
+bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, ::UNIT * pUnit, D2BitBufferStrc * pBitBuffer, ::UNIT * pUnitEx) {
     bool bResult;
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheGuardian, QUESTSTATE_Completed);
     if (bQuestState || nTargetClassId != 0xff || (bResult = true , pQuestData->nStateFlag != 1)) {
@@ -85,10 +87,10 @@ bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassI
 
 // Per-player iterator callback for A3Q6 The Guardian: syncs an individual player's QuestRecord journal sub-steps to the shared quest's nStateFlag/nStateFlagPrev. Skips players whose quest is already Completed or at Step0x11. Maps nStateFlag 2→Step0x02, 3→Step0x03; for state 4/5 further branches on nStateFlagPrev (2/3/4) to write Step0x04-Step0x09, reflecting which Cain/Ormus dialog steps Mephisto-quest progress has reached.
 // 1.14d mac: 00233feb
-BOOL __fastcall PlayerUpdateGuardianSteps(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall PlayerUpdateGuardianSteps(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     uint8_t byStateFlagPrev;
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheGuardian, QUESTSTATE_Completed);
     /* GetQuestState(Guardian=0x16, Step0x11=0x0b): bail if quest finalized (Act4
                          unlocked) */ if (bQuestState == 1) {
@@ -153,11 +155,11 @@ BOOL __fastcall PlayerUpdateGuardianSteps(::SGAMEDATA * pGame, D2UnitStrc * pUni
 // SetClientStatus(3) to flag the client as able-to-progress (the gate that opens travel to Pandemonium/Act4).
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a3q6.cpp
 // 1.14d mac: 0023280d
-static void __stdcall SetGuardianQuestComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer) {
+static void __stdcall SetGuardianQuestComplete(::SGAMEDATA * pGame, ::UNIT * pUnit, D2BitBufferStrc * pBitBuffer) {
     D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TheGuardian, QUESTSTATE_JustCompleted);
     D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TheGuardian, QUESTSTATE_Completed);
     D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TheGuardian, QUESTSTATE_Step0x11);
-    GAME::Clients::SetClientStatus(UNIT::SUnit::UnitGetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q6.cpp", 0xcc), 3, (uint32_t)pGame->nDifficulty);
+    GAME::Clients::SetClientStatus(UNIT::SUnit::UnitGetClientDebug(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q6.cpp", 0xcc), 3, (uint32_t)pGame->bDifficultyLevel);
 }
 
 // [The Guardian (Q23)] Per-player iterator run after Mephisto dies. If this player is standing in
@@ -165,12 +167,12 @@ static void __stdcall SetGuardianQuestComplete(::SGAMEDATA * pGame, D2UnitStrc *
 // SetGuardianQuestComplete to mark JustCompleted/Completed/Step0x11 and bumps the participation
 // counter. This is how the killing-area players get individual quest credit.
 // 1.14d mac: 00234130
-BOOL __fastcall PlayerCheckDuranceLevel3Complete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall PlayerCheckDuranceLevel3Complete(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     BOOL _bQuestState;
     bool bQuestState;
     D2QuestDataStrc* pGuardianQuestData;
-    D2BitBufferStrc* pBitBuffer = D2Common::Units::GetPlayerData(pUnit)->pQuestRecord[pGame->nDifficulty];
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    D2BitBufferStrc* pBitBuffer = D2Common::Units::UnitGetPlayerInfo(pUnit)->pQuestRecord[pGame->bDifficultyLevel];
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (pRoom) {
       eD2LevelId eLevelId;
       /* GetQuestState(Guardian=0x16, Completed=0): skip players who already finished
@@ -197,9 +199,9 @@ BOOL __fastcall PlayerCheckDuranceLevel3Complete(::SGAMEDATA * pGame, D2UnitStrc
 // CannotCompleteQuestInGame=0xe), push quest-update packet 0x14 to the player's client so the journal
 // and "Act4 available" UI refresh. Otherwise no-op.
 // 1.14d mac: 00233838
-BOOL __fastcall PlayerNotifyCompleted(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+BOOL __fastcall PlayerNotifyCompleted(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheGuardian, QUESTSTATE_Completed);
     /* GetQuestState(Guardian=0x16, FinishedInPreviousGame=0x0f) */ /* GetQuestState(Guardian=0x16, JustCompleted=0x0d): is there a pending "just
                          completed" notify? */ /* GetQuestState(Guardian=0x16, CannotCompleteQuestInGame=0x0e): pending "cannot
@@ -235,8 +237,8 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
     int32_t nTargetClassId;
     uint32_t nGossipLineIdx;
     ::SGAMEDATA* pGameInner = pQuestArgs->pGame;
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGameInner->nDifficulty];
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer);
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGameInner->bDifficultyLevel];
     /* GetQuestState(Guardian=0x16, Completed=0) */ _bStep11 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheGuardian, QUESTSTATE_Completed);
     /* GetQuestState(nQuestIdReal=Guardian, Step0x11=0x0d? NOTE imm 0xd here):
                          finalized-state probe for dialog branch */ _bCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheGuardian, QUESTSTATE_JustCompleted);
@@ -246,7 +248,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
       nTargetClassId = UnitGetClass(pQuestArgs->pTarget);
     }
 
-    _bJustCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Step0x11);
+    _bJustCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_Step0x11);
     if (_bJustCompleted) {
       AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nTargetClassId, 5);
       return;
@@ -300,7 +302,7 @@ void __fastcall NpcDeactivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     pQuestData->nQuestPacketFlags = '\0';
     SetStateAndBroadcast(pQuestData, 2, nullptr, (::fpExecuteOnUnitFunction)PlayerNotifyCompleted, 1);
     pA1Q2Data->bAcceptedQuest = '\0';
-    pQuestData->sStateFunctions.fpQuestStateHandler[2] = (QUESTCALLBACKFN)0x0;
+    pQuestData->sStateFunctions.pCallback[2] = (QUESTCALLBACKFN)0x0;
 }
 
 // [The Guardian (Q23)] Quest-state handler slot[3]: main progression driver for the Cain/Ormus dialog
@@ -325,11 +327,11 @@ void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
       RemovePlayerFromQuest(pQuestData, pQuestArgs);
       if (pQuestData->nStateFlag > 1 && pQuestData->nStateFlag <= 3) {
         ::SGAMEDATA* pGame = pQuestArgs->pGame;
-        D2BitBufferStrc* pBitBuffer = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer)->pQuestRecord[pGame->nDifficulty];
-        if (D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Completed) == 1) {
+        D2BitBufferStrc* pBitBuffer = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer)->pQuestRecord[pGame->bDifficultyLevel];
+        if (D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_Completed) == 1) {
           return;
         }
-        if (D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Step0x11) == 1) {
+        if (D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_Step0x11) == 1) {
           return;
         }
 
@@ -348,9 +350,9 @@ void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
       }
     }
 
-    if (nNewLevel >= 0x62 && pQuestData->bIsNotIntroduction && !pQuestData->nStateFlag) {
+    if (nNewLevel >= 0x62 && pQuestData->bInThisGame && !pQuestData->nStateFlag) {
       pQuestData->nStateFlag = 1;
-      pQuestData->sStateFunctions.fpQuestStateHandler[2] = NpcDeactivateCallback;
+      pQuestData->sStateFunctions.pCallback[2] = NpcDeactivateCallback;
     }
 
     if (nNewLevel == 100) {
@@ -491,21 +493,21 @@ uint8_t __fastcall QuestUpdate(::SGAMEDATA * pGame, D2QuestDataStrc * pQuestData
 // in Act III, mark the Guardian quest complete (SetGuardianQuestComplete) and bump participation
 // count. Gives nearby party members Mephisto-kill credit. (Called via ExecuteFunctionForEveryPartyMember.)
 // 1.14d mac: 00232783
-void __fastcall PartyMemberSetCompleted(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+void __fastcall PartyMemberSetCompleted(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bAlreadyCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheGuardian, QUESTSTATE_Completed);
     if (bAlreadyCompleted == 1) {
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return;
     }
 
     eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-    eAct neAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
+    eAct neAct = D2Common::Drlg::DrlgGetActNum(eLevel);
     if (neAct != ACT_III) {
       return;
     }
@@ -522,7 +524,7 @@ void __fastcall PartyMemberSetCompleted(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
 // [The Guardian (Q23)] Per-player iterator: if THIS player just completed (JustCompleted set), find
 // their party and propagate Mephisto-kill completion to every party member via PartyMemberSetCompleted.
 // 1.14d mac: 002341d1
-BOOL __fastcall PropagateCompletionToParty(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall PropagateCompletionToParty(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     /* GetQuestState(Guardian=0x16, JustCompleted=0x0d): only propagate from a
                          player who just completed */ D2BitBufferStrc* pQuestRecord = GetQuestBitBuffer(pGame, pUnit);
     BOOL bJustCompleted = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_TheGuardian, QUESTSTATE_JustCompleted);
@@ -542,9 +544,9 @@ BOOL __fastcall PropagateCompletionToParty(::SGAMEDATA * pGame, D2UnitStrc * pUn
 // players who were NOT present for the Mephisto kill so they get the "can't complete in this game" journal
 // entry rather than credit.
 // 1.14d mac: 0023424e
-BOOL __fastcall PartyMemberSetCannotComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+BOOL __fastcall PartyMemberSetCannotComplete(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheGuardian, QUESTSTATE_Completed);
     if (bQuestState != 1) {
       /* GetQuestState(Guardian=0x16, Step0x11=0x0b): skip if finalized (got credit)
@@ -562,9 +564,9 @@ BOOL __fastcall PartyMemberSetCannotComplete(::SGAMEDATA * pGame, D2UnitStrc * p
 // [The Guardian (Q23)] Per-player iterator: if THIS player just completed (JustCompleted), play the
 // quest-complete moo/sound event (0x42) on them. Cosmetic completion feedback.
 // 1.14d mac: 002342df
-BOOL __fastcall PartyMemberPlayCompleteSound(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall PartyMemberPlayCompleteSound(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     /* GetQuestState(Guardian=0x16, JustCompleted=0x0d): only play sound for players
-                         who just completed */ D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pUnit)->pQuestRecord[pGame->nDifficulty];
+                         who just completed */ D2BitBufferStrc* pQuestRecord = D2Common::Units::UnitGetPlayerInfo(pUnit)->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bJustCompleted = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_TheGuardian, QUESTSTATE_JustCompleted);
     if (bJustCompleted) {
       UNIT::SUnit::InitUpdateEventAttachEventSound(pUnit, 0x42, pUnit);
@@ -587,9 +589,9 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     int32_t nDroppedItemGUID;
     DebugPrint(pQuestData->pGame, "killed boss for quest", "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q6.cpp", 0x26b);
     SetStateFlag(pQuestData, 6, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q6.cpp", 0x26c);
-    pQuestData->sStateFunctions.fpQuestStateHandler[10] = PlayerLeavesGameCallback;
+    pQuestData->sStateFunctions.pCallback[10] = PlayerLeavesGameCallback;
     D2QuestDataA3Q6Strc* pQuestSpecificData = pQuestData->pQuestSpecificData.pA3Q6;
-    if (pQuestData->bIsNotIntroduction) {
+    if (pQuestData->bInThisGame) {
       if (pQuestArgs->pPlayer && !D2Common::QuestRecord::GetQuestState(GetQuestBitBuffer(pQuestData->pGame, pQuestArgs->pPlayer), QUEST_TheGuardian, QUESTSTATE_Completed)) {
         Unknown4(pQuestData, pQuestArgs, 0x3e);
         if (!D2Common::QuestRecord::GetQuestState(GetQuestBitBuffer(pQuestData->pGame, pQuestArgs->pPlayer), QUEST_TheGuardian, QUESTSTATE_Step0x11)) {
@@ -611,9 +613,9 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
 
     SetQuestRecordState(pQuestArgs->pGame, QUEST_TheGuardian, QUESTSTATE_JustCompleted);
     if (pQuestSpecificData->bBridgeObjectValid) {
-      D2UnitStrc* pBridgeObject = UNIT::SUnit::FindUnitFromTable(pQuestData->pGame, UNIT_OBJECT, pQuestSpecificData->nBridgeObjectGUID);
+      ::UNIT* pBridgeObject = UNIT::SUnit::FindUnitFromTable(pQuestData->pGame, UNIT_OBJECT, pQuestSpecificData->nBridgeObjectGUID);
       if (pBridgeObject) {
-        D2Common::Units::ChangeAnimMode(pBridgeObject, 1);
+        D2Common::Units::ChangeAnimMode(pBridgeObject, OBJECT_MODE_OPERATING);
         const int32_t nObjectClassId = UnitGetClass(pBridgeObject);
         D2ObjectsTxt* pBridgeObjectTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(nObjectClassId);
         GAME::Event::SetEvent(pQuestData->pGame, pBridgeObject, 1, pQuestData->pGame->dwGameFrame + (pBridgeObjectTxt->FrameCnt[1] >> 8), 0, 0);
@@ -638,27 +640,27 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
 // anim mode (Death->Neutral wake, Neutral->Walk + drop collision) and re-arms the event (id 7) ~0x18
 // frames later to keep him advancing. Pure scripted-cinematic movement, no quest-state writes.
 // 1.14d mac: 002328a9
-void __fastcall TimerCallbackMephistoApproach(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit) {
+void __fastcall TimerCallbackMephistoApproach(D2QuestDataStrc * pQuestData, ::UNIT * pUnit) {
     D2QuestDataA3Q6Strc* pA3Q6Data = pQuestData->pQuestSpecificData.pA3Q6;
     if (pA3Q6Data->nMephistoApproachMode == 2) {
       const uint32_t eAnimMode = D2Common::Units::GetAnimMode(pUnit);
-      if (eAnimMode == Walk) {
+      if (eAnimMode == OBJECT_MODE_OPENED) {
         return;
       }
 
-      for (D2UnitStrc* pRoomUnit = D2Common::Units::UnitGetRoom(pUnit)->pUnitList; pRoomUnit; pRoomUnit = pRoomUnit->pRoomNext) {
+      for (::UNIT* pRoomUnit = D2Common::Units::UnitGetRoom(pUnit)->pUnitList; pRoomUnit; pRoomUnit = pRoomUnit->ptRoomNext) {
         if (D2Common::Units::GetType(pRoomUnit) != UNIT_PLAYER) {
           continue;
         }
 
         const uint32_t nDist = D2Common::Collision::GetDistanceBetweenUnits(pRoomUnit, pUnit);
         if (nDist < 0x12) {
-          if (eAnimMode == Death) {
+          if (eAnimMode == OBJECT_MODE_NEUTRAL) {
             pA3Q6Data->nMephistoAnimMode = 2;
-            D2Common::Units::ChangeAnimMode(pUnit, eD2MonsterAnimMode_ns::Neutral);
-          } else if (eAnimMode == eD2MonsterAnimMode_ns::Neutral) {
+            D2Common::Units::ChangeAnimMode(pUnit, OBJECT_MODE_OPERATING);
+          } else if (eAnimMode == OBJECT_MODE_OPERATING) {
             pA3Q6Data->nMephistoAnimMode = 2;
-            D2Common::Units::ChangeAnimMode(pUnit, Walk);
+            D2Common::Units::ChangeAnimMode(pUnit, OBJECT_MODE_OPENED);
             D2Common::Units::RemoveCollisionVector(pUnit);
           }
 
@@ -708,7 +710,7 @@ void __fastcall InitFuncHellGatePortal(D2ObjectInitFnArg * pInitArg) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pInitArg->pGame, QUESTINT_TheGuardian);
     eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pInitArg->pRoom);
     if (eLevelId == LEVEL_OuterSteppes) {
-      D2Common::Units::ChangeAnimMode(pInitArg->pObject, 2);
+      D2Common::Units::ChangeAnimMode(pInitArg->pObject, OBJECT_MODE_OPENED);
       return;
     }
     if (!pQuestData) {
@@ -721,13 +723,13 @@ void __fastcall InitFuncHellGatePortal(D2ObjectInitFnArg * pInitArg) {
     D2Common::Units::ChangeAnimMode(pInitArg->pObject, pA3Q6Data->nMephistoApproachMode);
 }
 
-// [The Guardian (Q23)] fpSequenceFilter: when the player has the intro done (bIsNotIntroduction) but no
+// [The Guardian (Q23)] pSequence: when the player has the intro done (bIsNotIntroduction) but no
 // state flag yet, sets nStateFlag=1 and arms slot[2] (Q23_Callback_02). Bootstraps the acceptance step.
 // 1.14d mac: 002336ca
 bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
-    if (!pQuestData->nStateFlag && pQuestData->bIsNotIntroduction != '\0') {
+    if (!pQuestData->nStateFlag && pQuestData->bInThisGame != '\0') {
       pQuestData->nStateFlag = 1;
-      pQuestData->sStateFunctions.fpQuestStateHandler[2] = NpcDeactivateCallback;
+      pQuestData->sStateFunctions.pCallback[2] = NpcDeactivateCallback;
     }
 
     return true;
@@ -741,8 +743,8 @@ bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
 // 1.14d mac: 002334e0
 void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer);
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheGuardian, QUESTSTATE_Completed);
     /* GetQuestState(Guardian=0x16, Step0x11=0x0b): finalized -> skip rebuild */ /* GetQuestState(AbleGoToAct4=0x17, Completed=0): if Act4 already unlocked ->
                          skip rebuild */ if (bQuestState == 1 || (bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheGuardian, QUESTSTATE_Step0x11) , bQuestState == 1) || (bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_AbleGoToAct4, QUESTSTATE_Completed) , bQuestState == 1)) {
@@ -822,7 +824,7 @@ void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestA
 // the state-function table, installs the NPC gossip message table (NPC 0xff / string 0x274 = Mephisto-quest
 // dialog), and wires the handler slots: [0]=Callback_00 (dialog), [2 via filter]=Callback_02 (accept),
 // [3]=Callback_03 (progress), [8]=Callback_08 (Mephisto death + soulstone reward), [0xa]=Callback_10,
-// [0xb]=Callback_11 (accept/finalize), [0xd]=Callback_13 (reload rebuild); fpSequenceFilter, fpActiveFilter.
+// [0xb]=Callback_11 (accept/finalize), [0xd]=Callback_13 (reload rebuild); pSequence, pActiveFilter.
 // Sets nQuestIdReal=QUEST_TheGuardian (this confirms the file is "The Guardian", kill Mephisto, opens Act4).
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a3q6.cpp
 // 1.14d mac: 00232a8a
@@ -831,18 +833,18 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     ::SGAMEDATA* pGame = pQuestData->pGame;
     pQuestData->pNpcMessages = A3Q6::aNpcGossipData;
     pQuestData->bIsActive = '\x01';
-    pQuestData->sStateFunctions.fpQuestStateHandler[8] = MonsterKilledCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0] = NpcActivateCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xb] = ScrollMessageCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[3] = ChangedLevelCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xd] = PlayerStartedGameCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[10] = PlayerLeavesGameCallback;
-    pQuestData->fpSequenceFilter = SequenceFilter;
+    pQuestData->sStateFunctions.pCallback[8] = MonsterKilledCallback;
+    pQuestData->sStateFunctions.pCallback[0] = NpcActivateCallback;
+    pQuestData->sStateFunctions.pCallback[0xb] = ScrollMessageCallback;
+    pQuestData->sStateFunctions.pCallback[QUESTCALLBACK_CHANGEDLEVEL] = ChangedLevelCallback;
+    pQuestData->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERSTARTEDGAME] = PlayerStartedGameCallback;
+    pQuestData->sStateFunctions.pCallback[10] = PlayerLeavesGameCallback;
+    pQuestData->pSequence = SequenceFilter;
     pQuestData->nStateFlag = 0;
-    pQuestData->nQuestIdReal = QUEST_TheGuardian;
+    pQuestData->eFilter = QUEST_TheGuardian;
     pQuestData->nInitNo = 6;
-    pQuestData->fpStatusFilter = 0;
-    pQuestData->fpActiveFilter = ActiveFilter;
+    pQuestData->pStatusFilter = 0;
+    pQuestData->pActiveFilter = ActiveFilter;
     D2QuestDataA3Q6Strc* pQuestSpecificData = D2_NEW_POOL_AT(pGame->pMemoryPool, D2QuestDataA3Q6Strc, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q6.cpp", 0x380);
     pQuestData->pQuestSpecificData.pA3Q6 = pQuestSpecificData;
     memset(pQuestSpecificData, 0, sizeof(*pQuestSpecificData));

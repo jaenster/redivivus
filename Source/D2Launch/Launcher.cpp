@@ -36,21 +36,21 @@ namespace D2Launch::Launcher {
 // 1.14d mac: 002ba4fc
 int __fastcall InitNetworkLobbyQueue(D2IniConfigStrc * pIniConfig) {
     if (!pIniConfig->pBNetClientCallbacks) {
-      gpBNetCallbacks = Bnclient::GetCallbacks();
-      if (!gpBNetCallbacks) {
+      gptComInt = Bnclient::GetCallbacks();
+      if (!gptComInt) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x94);
         exit(-1);
       }
 
-      pIniConfig->pBNetClientCallbacks = gpBNetCallbacks;
-      gpBNetCallbacks->pfnSetLoggingFlag(pIniConfig);
+      pIniConfig->pBNetClientCallbacks = gptComInt;
+      gptComInt->pfnSetLoggingFlag(pIniConfig);
     }
 
     return 1;
 }
 
 void __stdcall ClearBNetCallbacksAndShutdown() {
-    gpBNetCallbacks = 0;
+    gptComInt = 0;
     Bnclient::ShutdownThunk();
 }
 
@@ -75,7 +75,7 @@ BOOL __stdcall IsBnetConnectInProgress() {
 
 // 1.14d mac: 002ba5b0
 int __stdcall CheckRevisionAndShowDialog(int nFrameIndex) {
-    int nDownloadProgress = gpBNetCallbacks->pfnGetDownloadProgress();
+    int nDownloadProgress = gptComInt->pfnGetDownloadProgress();
     if (nDownloadProgress != 0x65) {
       BOOL bPatchDownload;
       bPatchDownload = MainMenus::GetPatchDownloadFlag();
@@ -95,12 +95,12 @@ namespace D2Launch::MainMenus {
 
 // 1.14d mac: 002ba5e9
 int __stdcall PollBNConnectionPump(int nFrameIndex) {
-    BOOL bResult = Launcher::gpBNetCallbacks->pfnWaitForLogonResponse();
+    BOOL bResult = Launcher::gptComInt->pfnWaitForLogonResponse();
     if (bResult) {
       D2Win::Src::D2WinMain::ClearMessageLoopFlag();
     }
     if (!gnBusyFlag) {
-      bResult = Launcher::gpBNetCallbacks->pfnIsSocketConnected();
+      bResult = Launcher::gptComInt->pfnIsSocketConnected();
       if (bResult) {
         bResult = GetGlobalValue2();
         if (!bResult) {
@@ -120,12 +120,12 @@ namespace D2Launch::Launcher {
 // 1.14d mac: 002ba636
 int __stdcall HandleBnetConnect1(int nFrameIndex) {
     uint32_t dwResponseCtx;
-    BOOL bIsConnected = gpBNetCallbacks->pfnWaitForCreateAccountResponse(&dwResponseCtx);
+    BOOL bIsConnected = gptComInt->pfnWaitForCreateAccountResponse(&dwResponseCtx);
     if (bIsConnected) {
       D2Win::Src::D2WinMain::ClearMessageLoopFlag();
     }
     if (!gnBusyFlag) {
-      bIsConnected = gpBNetCallbacks->pfnIsSocketConnected();
+      bIsConnected = gptComInt->pfnIsSocketConnected();
       if (bIsConnected) {
         bIsConnected = MainMenus::GetGlobalValue2();
         if (!bIsConnected) {
@@ -134,7 +134,7 @@ int __stdcall HandleBnetConnect1(int nFrameIndex) {
       }
     }
 
-    gpBNetCallbacks->pfnDisconnect();
+    gptComInt->pfnDisconnect();
     D2Win::Src::D2WinMain::ClearMessageLoopFlag();
     return 1;
 }
@@ -142,12 +142,12 @@ int __stdcall HandleBnetConnect1(int nFrameIndex) {
 // 1.14d mac: 002ba694
 int __stdcall PumpChangePasswordResponse(int nFrameIndex) {
     uint32_t dwResponseCtx;
-    BOOL bIsConnected = gpBNetCallbacks->pfnWaitForChangePasswordResponse(&dwResponseCtx);
+    BOOL bIsConnected = gptComInt->pfnWaitForChangePasswordResponse(&dwResponseCtx);
     if (bIsConnected) {
       D2Win::Src::D2WinMain::ClearMessageLoopFlag();
     }
     if (!gnBusyFlag) {
-      bIsConnected = gpBNetCallbacks->pfnIsSocketConnected();
+      bIsConnected = gptComInt->pfnIsSocketConnected();
       if (bIsConnected) {
         bIsConnected = MainMenus::GetGlobalValue2();
         if (!bIsConnected) {
@@ -156,28 +156,28 @@ int __stdcall PumpChangePasswordResponse(int nFrameIndex) {
       }
     }
 
-    gpBNetCallbacks->pfnDisconnect();
+    gptComInt->pfnDisconnect();
     D2Win::Src::D2WinMain::ClearMessageLoopFlag();
     return 1;
 }
 
 // 1.14d mac: 002bb2dd
 void __stdcall DisconnectFromBnet() {
-    if (!gpBNetCallbacks) {
+    if (!gptComInt) {
       return;
     }
 
     nCharacterSelectionIndex = 1;
-    MainMenus::D2IniData_launcher->szChannel[0] = 0;
-    /* LPCSTR lpOutputString for OutputDebugStringA */ MainMenus::D2IniData_launcher->szFirstChannel[0] = 0;
+    MainMenus::gptParams->szChannel[0] = 0;
+    /* LPCSTR lpOutputString for OutputDebugStringA */ MainMenus::gptParams->szFirstChannel[0] = 0;
     OutputDebugStringA("Disconnect from BNET\n");
     D2MCPClient::McpConnect::FreeMCP();
-    gpBNetCallbacks->pfnDisconnect();
+    gptComInt->pfnDisconnect();
 }
 
 // Displays out-of-game error/message dialogs. Error code determines which localized string to show. Custom data used for character names or custom messages.
 // 1.14d mac: 002ba973
-int __fastcall ShowOogErrorDialog(D2OogErrorDataStrc * pErrorData) {
+int __fastcall ShowOogErrorDialog(D2OogErrorDataStrc * errInfo) {
     // Static local variables (originally global data)
     static int gnBnetAccountLoginFailCount = 0x1; D2_STATIC_GUARD(gnBnetAccountLoginFailCount, "D2Launch::Launcher::ShowOogErrorDialog::gnBnetAccountLoginFailCount");
     static char gszOogLastIniStringCache[16] = {}; D2_STATIC_GUARD(gszOogLastIniStringCache, "D2Launch::Launcher::ShowOogErrorDialog::gszOogLastIniStringCache");
@@ -190,7 +190,7 @@ int __fastcall ShowOogErrorDialog(D2OogErrorDataStrc * pErrorData) {
     int nTitleStrId;
     int nBodyStrId;
     int nPopupType;
-    eOogErrorCode eErrorCode = pErrorData->eErrorCode;
+    eOogErrorCode eErrorCode = errInfo->eErrorCode;
     for (nTitleStrId = 0; nTitleStrId < (int)_countof(awszBody); nTitleStrId++) {
       awszBody[nTitleStrId] = L'\0';
     }
@@ -246,15 +246,15 @@ int __fastcall ShowOogErrorDialog(D2OogErrorDataStrc * pErrorData) {
 
       case OOG_ERROR_CHAR_NAME_DIALOG_2:
         Fog::File::CONTAINER_InitializeBuffer(awszCharName, 2, 0x200, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
-      if (!pErrorData->pCustomData) {
+      if (!errInfo->parm) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2ad);
         exit(-1);
       }
 
-      D2Lang::Unicode::UNISYS::win2Unicode(awszCharName, (char*)pErrorData->pCustomData, _countof(awszCharName));
-      D2Lang::Unicode::UNISYS::strncpy(awszTitle, D2Lang::StrTable::strtable::GetLocaleString(0x147f), _countof(awszTitle));
-      D2Lang::Unicode::UNISYS::strncpy(awszBody, D2Lang::StrTable::strtable::GetLocaleString(pErrorData->eErrorCode != OOG_ERROR_CHAR_NAME_DIALOG ? 0x2aa2 : 0x1450), _countof(awszBody));
-      D2Lang::Unicode::UNISYS::strncpy(awszFooter, D2Lang::StrTable::strtable::GetLocaleString(0x1451), _countof(awszFooter));
+      D2Lang::Unicode::UNISYS::win2Unicode(awszCharName, (char*)errInfo->parm, _countof(awszCharName));
+      D2Lang::Unicode::UNISYS::strncpy(awszTitle, D2Lang::StrTable::strtable::StrGetStringByIndex(0x147f), _countof(awszTitle));
+      D2Lang::Unicode::UNISYS::strncpy(awszBody, D2Lang::StrTable::strtable::StrGetStringByIndex(errInfo->eErrorCode != OOG_ERROR_CHAR_NAME_DIALOG ? 0x2aa2 : 0x1450), _countof(awszBody));
+      D2Lang::Unicode::UNISYS::strncpy(awszFooter, D2Lang::StrTable::strtable::StrGetStringByIndex(0x1451), _countof(awszFooter));
       MainMenus::UIMenuCrashingCantTestIt(awszTitle, awszBody, awszCharName, awszFooter, MainMenus::UIMenuMainMenu);
       return 0;
       case OOG_ERROR_11:
@@ -332,12 +332,12 @@ int __fastcall ShowOogErrorDialog(D2OogErrorDataStrc * pErrorData) {
       pfnOnClose = MainMenus::UIMenuMainMenuAgain;
       break;
       case OOG_ERROR_BNET_ACCOUNT_CHECK:
-        nErrorAddress = Storm::Source::SSTR::SStrCmp(gszOogLastIniStringCache, MainMenus::D2IniData_launcher->szLastBnetAccount, 0x7fffffff);
+        nErrorAddress = Storm::Source::SSTR::SStrCmp(gszOogLastIniStringCache, MainMenus::gptParams->szLastBnetAccount, 0x7fffffff);
       if (!nErrorAddress) {
         gnBnetAccountLoginFailCount++;
       } else {
         gnBnetAccountLoginFailCount = 1;
-        Storm::Source::SSTR::SStrCopy(gszOogLastIniStringCache, MainMenus::D2IniData_launcher->szLastBnetAccount, sizeof(gszOogLastIniStringCache));
+        Storm::Source::SSTR::SStrCopy(gszOogLastIniStringCache, MainMenus::gptParams->szLastBnetAccount, sizeof(gszOogLastIniStringCache));
       }
 
       nTitleStrId = 0x147c;
@@ -375,8 +375,8 @@ int __fastcall ShowOogErrorDialog(D2OogErrorDataStrc * pErrorData) {
       nPopupType = 1;
       break;
       case OOG_ERROR_CUSTOM_MESSAGE:
-        D2Lang::Unicode::UNISYS::StringConvertCharToWchar(awszBody, (char*)pErrorData->pCustomData, 0x200);
-      D2Lang::Unicode::UNISYS::strncpy(awszTitle, D2Lang::StrTable::strtable::GetLocaleString(0x147c), _countof(awszTitle));
+        D2Lang::Unicode::UNISYS::StringConvertCharToWchar(awszBody, (char*)errInfo->parm, 0x200);
+      D2Lang::Unicode::UNISYS::strncpy(awszTitle, D2Lang::StrTable::strtable::StrGetStringByIndex(0x147c), _countof(awszTitle));
       MainMenus::UIMenuCreatePopupWithContent(awszTitle, awszBody, MainMenus::UIMenuMainMenuAgain);
       return 0;
       default:
@@ -386,12 +386,12 @@ int __fastcall ShowOogErrorDialog(D2OogErrorDataStrc * pErrorData) {
       nPopupType = 2;
     }
 
-    D2Lang::Unicode::UNISYS::strncpy(awszBody, D2Lang::StrTable::strtable::GetLocaleString(nBodyStrId), _countof(awszBody));
+    D2Lang::Unicode::UNISYS::strncpy(awszBody, D2Lang::StrTable::strtable::StrGetStringByIndex(nBodyStrId), _countof(awszBody));
     if (nFooterStrId != -1) {
-      D2Lang::Unicode::UNISYS::strncpy(awszFooter, D2Lang::StrTable::strtable::GetLocaleString((uint16_t)nFooterStrId), _countof(awszFooter));
+      D2Lang::Unicode::UNISYS::strncpy(awszFooter, D2Lang::StrTable::strtable::StrGetStringByIndex((uint16_t)nFooterStrId), _countof(awszFooter));
     }
     if (nTitleStrId != -1) {
-      D2Lang::Unicode::UNISYS::strncpy(awszTitle, D2Lang::StrTable::strtable::GetLocaleString((uint16_t)nTitleStrId), _countof(awszTitle));
+      D2Lang::Unicode::UNISYS::strncpy(awszTitle, D2Lang::StrTable::strtable::StrGetStringByIndex((uint16_t)nTitleStrId), _countof(awszTitle));
     }
     if (!nPopupType) {
       MainMenus::ShowPopupWithCancel(awszBody, pfnOnClose);
@@ -402,7 +402,7 @@ int __fastcall ShowOogErrorDialog(D2OogErrorDataStrc * pErrorData) {
     }
     if (bDisconnectOnClose) {
       D2MCPClient::McpConnect::FreeMCP();
-      gpBNetCallbacks->pfnDisconnect();
+      gptComInt->pfnDisconnect();
     }
 
     return 0;
@@ -411,13 +411,13 @@ int __fastcall ShowOogErrorDialog(D2OogErrorDataStrc * pErrorData) {
 static void __fastcall ShowOogErrorDialogForEnterEmail(eOogErrorCode eErrorCode, void * pCustomData) {
     D2OogErrorDataStrc sErrorData;
     sErrorData.eErrorCode = eErrorCode;
-    sErrorData.pCustomData = pCustomData;
+    sErrorData.parm = pCustomData;
     ShowOogErrorDialog(&sErrorData);
 }
 
 uint32_t __stdcall ConnectToBattleNet() {
     // Static local variables (originally global data)
-    static uint32_t gnBNetConnectInProgress; D2_STATIC_GUARD_BSS(gnBNetConnectInProgress, "D2Launch::Launcher::ConnectToBattleNet::gnBNetConnectInProgress");
+    static uint32_t sgfConnecting; D2_STATIC_GUARD_BSS(sgfConnecting, "D2Launch::Launcher::ConnectToBattleNet::sgfConnecting");
 
     uint32_t nErrorResult;
     int nResult;
@@ -426,24 +426,24 @@ uint32_t __stdcall ConnectToBattleNet() {
     D2OogErrorDataStrc sBNetConnectState;
     D2OogErrorDataStrc sOogErrorPrepatchFail;
     D2OogErrorDataStrc sOogError;
-    if (!gpBNetCallbacks) {
+    if (!gptComInt) {
       return 0;
     }
-    if (gnBNetConnectInProgress) {
+    if (sgfConnecting) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x128);
       exit(-1);
     }
 
-    gnBNetConnectInProgress = 1;
+    sgfConnecting = 1;
     nCharacterSelectionIndex = 1;
     MainMenus::ClearPatchDownloadFlag();
     /* LPCSTR lpOutputString for OutputDebugStringA */ OutputDebugStringA("------------------\nConnect to Battle.net\n------------------\n");
     D2MCPClient::McpConnect::FreeMCP();
-    BOOL bDisconnected = gpBNetCallbacks->pfnDisconnect();
+    BOOL bDisconnected = gptComInt->pfnDisconnect();
     if (!bDisconnected) {
-      gnBNetConnectInProgress = 0;
+      sgfConnecting = 0;
       sOogError.eErrorCode = 0;
-      sOogError.pCustomData = 0;
+      sOogError.parm = 0;
       nErrorResult = ShowOogErrorDialog(&sOogError);
       return nErrorResult;
     }
@@ -454,26 +454,26 @@ uint32_t __stdcall ConnectToBattleNet() {
     if (gnBusyFlag) {
       gnBNetBusyFlag = 1;
       MainMenus::FormsFreeListJmp();
-      gpBNetCallbacks->pfnDisconnect();
-      gnBNetConnectInProgress = 0;
+      gptComInt->pfnDisconnect();
+      sgfConnecting = 0;
       return 0;
     }
 
-    nResult = gpBNetCallbacks->pfnGetDownloadProgress();
+    nResult = gptComInt->pfnGetDownloadProgress();
     if (nResult != 0x66) {
       MainMenus::UIMenuDownloadingPatch();
       D2Win::Src::D2WinMain::MessagePump(CheckRevisionAndShowDialog);
       bDisconnected = MainMenus::GetPatchDownloadFlag();
-      if (bDisconnected || (nResult = gpBNetCallbacks->pfnGetDownloadProgress() , nResult != 0x65)) {
-        gpBNetCallbacks->pfnDisconnect();
-        gnBNetConnectInProgress = 0;
+      if (bDisconnected || (nResult = gptComInt->pfnGetDownloadProgress() , nResult != 0x65)) {
+        gptComInt->pfnDisconnect();
+        sgfConnecting = 0;
         MainMenus::UIMenuMainMenu();
         return 0;
       }
 
-      sOogError.pCustomData = 0;
-      nResult = gpBNetCallbacks->pfnApplyPrepatch((int*)&sOogError.pCustomData);
-      if (sOogError.pCustomData) {
+      sOogError.parm = 0;
+      nResult = gptComInt->pfnApplyPrepatch((int*)&sOogError.parm);
+      if (sOogError.parm) {
         bSkipToOpen = 0;
         if (MainMenus::OogCurrentCharSelectionMode == CHAR_SELECTION_BNET_OPEN_Unsure) {
           bSkipToOpen = 1;
@@ -482,40 +482,40 @@ uint32_t __stdcall ConnectToBattleNet() {
         Storm::Source::SReg::SRegSaveValue("Diablo II", "Skip To Open", 0, bSkipToOpen);
 #if D2_OS_MAC
         // 1.14d mac: 002ba6f5 asks the window to close instead of ending the process
-        gpBNetCallbacks->pfnDisconnect();
-        gnBNetConnectInProgress = 0;
-        pGatewayAccess = (BNGatewayAccess*)gpBNetCallbacks->pfnBnetLoadAndReturn();
+        gptComInt->pfnDisconnect();
+        sgfConnecting = 0;
+        pGatewayAccess = (BNGatewayAccess*)gptComInt->pfnBnetLoadAndReturn();
         pGatewayAccess->SaveAndUnload();
         PostMessage(D2gfx::D2GFX::GetHwnd(), 0x10, 0, 0);
         return 0;
 #else
         D2Win::D2GFX::ShutdownSpriteCacheAndWindow();
-        gpBNetCallbacks->pfnDisconnect();
-        gnBNetConnectInProgress = 0;
-        pGatewayAccess = (BNGatewayAccess*)gpBNetCallbacks->pfnBnetLoadAndReturn();
+        gptComInt->pfnDisconnect();
+        sgfConnecting = 0;
+        pGatewayAccess = (BNGatewayAccess*)gptComInt->pfnBnetLoadAndReturn();
         pGatewayAccess->SaveAndUnload();
         TerminateProcess(GetCurrentProcess(), 0);
         return 0;
 #endif
       }
       if (!nResult) {
-        gnBNetConnectInProgress = 0;
+        sgfConnecting = 0;
         sOogErrorPrepatchFail.eErrorCode = OOG_ERROR_CONNECT_18;
-        sOogErrorPrepatchFail.pCustomData = 0;
+        sOogErrorPrepatchFail.parm = 0;
         nErrorResult = ShowOogErrorDialog(&sOogErrorPrepatchFail);
         return nErrorResult;
       }
     }
 
     MainMenus::FormsFreeListJmp();
-    gpBNetCallbacks->pfnGetStateAndClear((intptr_t*)&sBNetConnectState);
-    gnBNetConnectInProgress = 0;
+    gptComInt->pfnGetStateAndClear((intptr_t*)&sBNetConnectState);
+    sgfConnecting = 0;
     if (sBNetConnectState.eErrorCode) {
       nErrorResult = ShowOogErrorDialog(&sBNetConnectState);
       return nErrorResult;
     }
 
-    bDisconnected = gpBNetCallbacks->pfnIsSocketConnected();
+    bDisconnected = gptComInt->pfnIsSocketConnected();
     return (uint32_t)(bDisconnected != 0);
 }
 
@@ -526,9 +526,9 @@ int __fastcall EnterEmailMessagePumper(D2IniConfigStrc * pIniConfig, int32_t bCr
     D2OogErrorDataStrc sConnectTimeoutError;
     D2OogErrorDataStrc sBnetErrorState;
     BOOL bSocketConnected;
-    bSocketConnected = gpBNetCallbacks->pfnIsSocketConnected();
+    bSocketConnected = gptComInt->pfnIsSocketConnected();
     if (!bSocketConnected) {
-      pwszPopupText = D2Lang::StrTable::strtable::GetLocaleString(0x14e3);
+      pwszPopupText = D2Lang::StrTable::strtable::StrGetStringByIndex(0x14e3);
       MainMenus::ShowPopupWithCancel(pwszPopupText, MainMenus::UIMenuMainMenu);
       return 0;
     }
@@ -537,18 +537,18 @@ int __fastcall EnterEmailMessagePumper(D2IniConfigStrc * pIniConfig, int32_t bCr
     }
 
     MainMenus::UIMenuPleaseWaitWithCancelButton();
-    gpBNetCallbacks->pfnGetStateAndClear((intptr_t*)&sBnetErrorState);
+    gptComInt->pfnGetStateAndClear((intptr_t*)&sBnetErrorState);
     if (bCreateAccount && !sBnetErrorState.eErrorCode) {
-      gpBNetCallbacks->pfnSendCreateAccountRequest(pIniConfig->szLastBnetAccount, pIniConfig->szBnetPassword);
+      gptComInt->pfnSendCreateAccountRequest(pIniConfig->szLastBnetAccount, pIniConfig->szBnetPassword);
       D2Win::Src::D2WinMain::MessagePump(HandleBnetConnect1);
       if (gnBusyFlag) {
         MainMenus::FormsFreeListJmp();
         return 0;
       }
 
-      gpBNetCallbacks->pfnWaitForCreateAccountResponse((uint32_t*)&nResponseCode);
+      gptComInt->pfnWaitForCreateAccountResponse((uint32_t*)&nResponseCode);
       if (nResponseCode) {
-        bSocketConnected = gpBNetCallbacks->pfnIsSocketConnected();
+        bSocketConnected = gptComInt->pfnIsSocketConnected();
         if (bSocketConnected) {
           switch (nResponseCode) {
             case 2:
@@ -581,16 +581,16 @@ int __fastcall EnterEmailMessagePumper(D2IniConfigStrc * pIniConfig, int32_t bCr
       }
     } else {
       if (nResponseCode && !sBnetErrorState.eErrorCode) {
-        gpBNetCallbacks->pfnSendChangePasswordRequest(pIniConfig->szLastBnetAccount, gszPasswordChangeNewPasswordMB, pIniConfig->szBnetPassword);
+        gptComInt->pfnSendChangePasswordRequest(pIniConfig->szLastBnetAccount, gszPasswordChangeNewPasswordMB, pIniConfig->szBnetPassword);
         D2Win::Src::D2WinMain::MessagePump(PumpChangePasswordResponse);
         if (gnBusyFlag) {
           MainMenus::FormsFreeListJmp();
         return 0;
         }
 
-        gpBNetCallbacks->pfnWaitForChangePasswordResponse((uint32_t*)&nResponseCode);
+        gptComInt->pfnWaitForChangePasswordResponse((uint32_t*)&nResponseCode);
         if (nResponseCode != 1) {
-          bSocketConnected = gpBNetCallbacks->pfnIsSocketConnected();
+          bSocketConnected = gptComInt->pfnIsSocketConnected();
           if (bSocketConnected) {
             ShowOogErrorDialogForEnterEmail(OOG_ERROR_BNET_ACCOUNT_CHECK, nullptr);
             return 0;
@@ -599,11 +599,11 @@ int __fastcall EnterEmailMessagePumper(D2IniConfigStrc * pIniConfig, int32_t bCr
       }
     }
 
-    bSocketConnected = gpBNetCallbacks->pfnIsSocketConnected();
+    bSocketConnected = gptComInt->pfnIsSocketConnected();
     if (bSocketConnected && !sBnetErrorState.eErrorCode) {
       char* szPass;
       szPass = pIniConfig->szBnetPassword;
-      gpBNetCallbacks->pfnSendLogonRequest(pIniConfig->szLastBnetAccount, szPass);
+      gptComInt->pfnSendLogonRequest(pIniConfig->szLastBnetAccount, szPass);
       memset(szPass, 0, sizeof(pIniConfig->szBnetPassword));
       D2Win::Src::D2WinMain::MessagePump(MainMenus::PollBNConnectionPump);
       if (gnBusyFlag || (bSocketConnected = MainMenus::GetGlobalValue2() , bSocketConnected != 0)) {
@@ -612,7 +612,7 @@ int __fastcall EnterEmailMessagePumper(D2IniConfigStrc * pIniConfig, int32_t bCr
       }
     }
 
-    gpBNetCallbacks->pfnGetStateAndClear((intptr_t*)&sBnetErrorState);
+    gptComInt->pfnGetStateAndClear((intptr_t*)&sBnetErrorState);
     MainMenus::FormsFreeListJmp();
     if (sBnetErrorState.eErrorCode) {
       nResult = ShowOogErrorDialog(&sBnetErrorState);
@@ -620,9 +620,9 @@ int __fastcall EnterEmailMessagePumper(D2IniConfigStrc * pIniConfig, int32_t bCr
     }
 
     gbLauncherBnetConnectInProgress = 1;
-    bSocketConnected = gpBNetCallbacks->pfnIsSocketConnected();
+    bSocketConnected = gptComInt->pfnIsSocketConnected();
     if (bSocketConnected) {
-      bNeedsEmail = gpBNetCallbacks->pfnIsEmailRequested();
+      bNeedsEmail = gptComInt->pfnIsEmailRequested();
       if (bNeedsEmail) {
         MainMenus::UIMenuEnterEmailAddress();
         D2Win::Src::D2WinMain::MessagePump(MainMenus::EnterEmailAddressPump);
@@ -630,12 +630,12 @@ int __fastcall EnterEmailMessagePumper(D2IniConfigStrc * pIniConfig, int32_t bCr
         bSocketConnected = MainMenus::EnterEmailCallback();
         if (bSocketConnected) {
           D2MCPClient::McpConnect::FreeMCP();
-          gpBNetCallbacks->pfnDisconnect();
+          gptComInt->pfnDisconnect();
           MainMenus::UIMenuMainMenu();
           return 0;
         }
 
-        bSocketConnected = gpBNetCallbacks->pfnIsSocketConnected();
+        bSocketConnected = gptComInt->pfnIsSocketConnected();
       }
       if (bSocketConnected) {
         MainMenus::SetGlobalValue3(0);
@@ -644,7 +644,7 @@ int __fastcall EnterEmailMessagePumper(D2IniConfigStrc * pIniConfig, int32_t bCr
     }
 
     sConnectTimeoutError.eErrorCode = OOG_ERROR_CONNECT_18;
-    sConnectTimeoutError.pCustomData = 0;
+    sConnectTimeoutError.parm = 0;
     ShowOogErrorDialog(&sConnectTimeoutError);
     return 0;
 }

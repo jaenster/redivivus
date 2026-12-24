@@ -23,7 +23,7 @@ struct D2WinTextBox;
 struct FORMS_AnimFrameStrc;
 typedef uint16_t eD2PlayerStatus;
 typedef uint32_t DRAWMODE;
-typedef uint8_t eD2PlayerClassID;
+typedef uint8_t PLAYER_CLASS;
 struct D2ControlMsg;
 #ifndef RECON_FPTD_OnPress
 #define RECON_FPTD_OnPress
@@ -43,7 +43,7 @@ typedef void (__stdcall *pfnUIMenuInstance)();
 #define D2_DEFINED_D2BNetRealmEntryStrc
 struct D2BNetRealmEntryStrc {
     /* 0x00 */ char * szName; // realm name, AllocClientMemory copy (QueryAndBuildRealmList 0x119f); qsort key of CompareRealmNames
-    /* 0x04 */ char * szDescription; // realm description (0x11a4)
+    /* 0x04 */ char * pszDescription; // realm description (0x11a4)
 };
 
 #endif // D2_DEFINED_D2BNetRealmEntryStrc
@@ -107,8 +107,8 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2ControlMsg {
     /* 0x00 */ struct D2ControlStrc * pControl;
     /* 0x04 */ int uMsg;
     /* 0x08 */ WPARAM wParam;
-    /* 0x0C */ D2UIMsgLParamUnion uLParam; // LPARAM; same slot as D2UIMouseMsgStrc.uLParam
-    /* 0x10 */ uint32_t nCmdCode; // WM_COMMAND notification code; same slot as D2UIMouseMsgStrc.nCmdCode
+    /* 0x0C */ D2UIMsgLParamUnion uLParam; // LPARAM; same slot as PARAMS.uLParam
+    /* 0x10 */ uint32_t nCmdCode; // WM_COMMAND notification code; same slot as PARAMS.nCmdCode
     /* 0x14 */ uint32_t dwReserved; // Zeroed by the stack builders (HandleMouseWheel); no forms handler reads it
     /* 0x18 */ uint32_t bHandled; // Handler sets 1 to mark the message consumed
     /* 0x1C */ uint32_t dwResult; // Handler result
@@ -231,12 +231,12 @@ void __stdcall SetExitAppModeResult();
 BOOL __stdcall AddRealmToList(struct D2BNetRealmEntryStrc * pRealmEntry);
 // @sourcefile .\Src\MainMenus.cpp
 BOOL __stdcall FreeRealmList();
-// qsort comparator for the realm list (g_pBNetRealmList elements): strcmp of the two entries' szName.
+// qsort comparator for the realm list (sgptShardArray elements): strcmp of the two entries' szName.
 // Provenance: asm 00430b00 (loads [[arg]]), qsort callback pushed at 004341cc.
 int CompareRealmNames(LPCVOID pRealmA, LPCVOID pRealmB);
 int __stdcall GetRealmCount();
 char * __fastcall GetRealmName(int32_t nIndex);
-// Returns the description string of realm entry nIndex (g_pBNetRealmList[nIndex][1], filled by QueryAndBuildRealmList); halts (MainMenus.cpp line 4450) on an empty slot.
+// Returns the description string of realm entry nIndex (sgptShardArray[nIndex][1], filled by QueryAndBuildRealmList); halts (MainMenus.cpp line 4450) on an empty slot.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 char * __fastcall GetRealmDescription(int nIndex);
 int __stdcall MenuFrameCallback(int nControlIndex);
@@ -329,7 +329,7 @@ BOOL __stdcall OnPressDestroyListsAndReturnToMainMenu(struct D2ControlMsg * pCon
 BOOL __stdcall UIMenuConnectToServerCallback(struct D2ControlStrc * pUnusedArg);
 BOOL __fastcall DeleteCharacterOnRealm(struct D2CharSelStrc * pCharSel, uint8_t * pszRealm);
 uint32_t __fastcall UpgradeCharacterToExpansion(struct D2CharSelStrc * pCharSel, uint8_t * pszRealm);
-int __fastcall SelectedCharBnetSingleTcpIp(struct D2CharSelStrc * charName, eD2PlayerStatus pPlayerStatus, eD2PlayerClassID nClassId, char * pRealm);
+int __fastcall SelectedCharBnetSingleTcpIp(struct D2CharSelStrc * charName, eD2PlayerStatus pPlayerStatus, PLAYER_CLASS nClassId, char * pRealm);
 BOOL __stdcall UIMenuPlayIntroAndReturnToMainScreen(struct D2ControlMsg * pControlMsg);
 BOOL __stdcall UIMenuMainMenuThunk(struct D2ControlMsg * pControlMsg);
 BOOL __stdcall OnPressReturnToMainMenu(struct D2ControlMsg * pControlMsg);

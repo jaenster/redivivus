@@ -15,7 +15,7 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Forward declarations
-struct D2UnitStrc;
+struct UNIT;
 typedef uint32_t eD2Skills;
 
 namespace D2Client::SKILLS::SkillsAss {
@@ -23,24 +23,24 @@ namespace D2Client::SKILLS::SkillsAss {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
-BOOL __fastcall CltStFuncCheckTargetLivingAndOutOfTown(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
-BOOL __fastcall CltDoFuncAssMeleeTargetValidate(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
-BOOL __fastcall CltStFuncSetParam1FromCalc(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
-BOOL __fastcall CltDoFuncAssBladeDecrementCharge(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
-int32_t __fastcall GetCltMissileByAuraLevel(struct D2UnitStrc * pUnit, int32_t nSkillId);
+BOOL __fastcall CltStFuncCheckTargetLivingAndOutOfTown(struct UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
+BOOL __fastcall CltDoFuncAssMeleeTargetValidate(struct UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
+BOOL __fastcall CltStFuncSetParam1FromCalc(struct UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
+BOOL __fastcall CltDoFuncAssBladeDecrementCharge(struct UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
+int32_t __fastcall GetCltMissileByAuraLevel(struct UNIT * pUnit, int32_t nSkillId);
 // Assassin skill helper: returns the appropriate progressive-calc value (prgcalc[0..2]) for a charge-up/aura skill based on the current aura level stored in the active state's aurastat[0]. If the skill is not an aura (flags bit 2 clear) or the state is absent, falls back to prgcalc[0].
-uint32_t __fastcall GetPrgCalcByAuraLevel(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
-BOOL __fastcall CltDoFuncAssAuraLevelSpawnMissileRandom(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
-BOOL __fastcall CltStFuncCheckAuraStateInactive(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
-// Client-side function that initialises or refreshes the Assassin charge-up state (STATE_inferno) on a unit. On first charge: plays the skill's progress overlay and sound, allocates a permanent stat list, attaches it with SkillsAssStatExpireCallbackClearState as the expire callback, and sets STATE_inferno. On subsequent charges: advances the sequence frame (seqinput - 1), resets the frame counter to 0x800, and refreshes the stat list timeout to 7 frames. Returns 1 on success, 0 if the skill txt entry is missing or alloc fails.
-BOOL __fastcall CltSetChargeUpState(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nUnused);
-BOOL __fastcall CltStFuncSetChargeUpState(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
+uint32_t __fastcall GetPrgCalcByAuraLevel(struct UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
+BOOL __fastcall CltDoFuncAssAuraLevelSpawnMissileRandom(struct UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
+BOOL __fastcall CltStFuncCheckAuraStateInactive(struct UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
+// Client-side function that initialises or refreshes the Assassin charge-up state (UNIT_STATE_INFERNO) on a unit. On first charge: plays the skill's progress overlay and sound, allocates a permanent stat list, attaches it with SkillsAssStatExpireCallbackClearState as the expire callback, and sets UNIT_STATE_INFERNO. On subsequent charges: advances the sequence frame (seqinput - 1), resets the frame counter to 0x800, and refreshes the stat list timeout to 7 frames. Returns 1 on success, 0 if the skill txt entry is missing or alloc fails.
+BOOL __fastcall CltSetChargeUpState(struct UNIT * pUnit, eD2Skills eSkill, int32_t nUnused);
+BOOL __fastcall CltStFuncSetChargeUpState(struct UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
 // Client-side DoFunc for the Assassin charge-up aura level skill. Clears UNITFLAG_SKSRVDOFUNC, resolves the aura-level missile via GetCltMissileByAuraLevel, and if the charge counter (skill param1) is zero spawns a client missile at the unit's position with a shifted particle effect. Decrements the charge counter via SetParam1; advances the unit sequence frame if the inferno state is active.
-BOOL __fastcall CltDoFuncAssAuraLevelSpawnMissileCharge(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
-BOOL __fastcall CltStFuncAllocStatListByParam3(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
-BOOL __fastcall CltDoFuncAssAuraLevelCastAttackTarget(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
+BOOL __fastcall CltDoFuncAssAuraLevelSpawnMissileCharge(struct UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
+BOOL __fastcall CltStFuncAllocStatListByParam3(struct UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
+BOOL __fastcall CltDoFuncAssAuraLevelCastAttackTarget(struct UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
 // Assassin skill client do-func: spawns a client-side stream missile for a charge-up aura. Resolves caster coordinates, computes aura range via aurarangecalc, creates a missile from cltmissilea at the caster's position, then configures it with the stream-missile type (cltmissileb) and calculated range.
-BOOL __fastcall CltDoFuncAssAuraLevelStreamMissile(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
+BOOL __fastcall CltDoFuncAssAuraLevelStreamMissile(struct UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
 #endif // D2_MODULE_D2Client
 
 } // namespace D2Client::SKILLS::SkillsAss

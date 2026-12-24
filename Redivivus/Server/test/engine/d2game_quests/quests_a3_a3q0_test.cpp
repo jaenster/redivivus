@@ -9,6 +9,7 @@
 #include "Source/D2Game/Quests/A3Q1.h"
 #include "Source/D2Game/Quests/Quests/Quest39.h"
 #include "Source/D2Game/Player/PlayerIntro.h"
+#include "Source/D2Headers/D2OriginalLimits.h"
 
 using namespace D2GamePlayersQuestTest;
 using namespace d2game_quests_a3;
@@ -28,7 +29,7 @@ TEST_CASE("quests: A3Q0 a waypoint warp puts the fixture player in Kurast Docks"
     REQUIRE(tPlayer.Ok());
     REQUIRE(ToKurast(tPlayer));
     // Levels.txt: Kurast Docks (75) is in Act III.
-    CHECK(D2Common::Drlg::GetActNoFromLevelNumber((eD2LevelId)LevelOf(tPlayer.pUnit)) == ACT_III);
+    CHECK(D2Common::Drlg::DrlgGetActNum((eD2LevelId)LevelOf(tPlayer.pUnit)) == ACT_III);
 }
 
 TEST_CASE("quests: A3Q0 Hratli's greeting is offered until the intro message completes it") {
@@ -93,7 +94,7 @@ TEST_CASE("quests: A3Q0 other classes hear row 0 and a loaded completion resyncs
 
     // PlayerStartedGameCallback: not Completed -> the game record is left alone; Completed -> the
     // game's JustCompleted is set.
-    D2Common::QuestRecord::UnsetQuestState(tPlayer.pGame->pQuestControl->pQuestFlags, QUEST_SpokeToHratli, QUESTSTATE_JustCompleted);
+    D2Common::QuestRecord::UnsetQuestState(tPlayer.pGame->hsQuestList->pQuestFlags, QUEST_SpokeToHratli, QUESTSTATE_JustCompleted);
     D2Common::QuestRecord::UnsetQuestState(pRecord, QUEST_SpokeToHratli, QUESTSTATE_Completed);
     D2QuestArgStrc tStart = MakeArg(tPlayer.pGame, 0xd, tPlayer.pUnit, nullptr);
     A3Q0::PlayerStartedGameCallback(pQuest, &tStart);
@@ -113,14 +114,14 @@ TEST_CASE("quests: A3Q0 InitData installs the three handlers and both filters") 
     D2QuestDataA3Q0Strc * pKeep = pQuest->pQuestSpecificData.pA3Q0;
     A3Q0::InitData(pQuest);
     // a3q0.cpp InitData: slots 0, 0xb, 0xd; record 16; active; a fresh zeroed block.
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[0] == A3Q0::NpcActivateCallback);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[0xb] == A3Q0::ScrollMessageCallback);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[0xd] == A3Q0::PlayerStartedGameCallback);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[3] == nullptr);
-    CHECK(pQuest->nQuestIdReal == QUEST_SpokeToHratli);
+    CHECK(pQuest->sStateFunctions.pCallback[0] == A3Q0::NpcActivateCallback);
+    CHECK(pQuest->sStateFunctions.pCallback[0xb] == A3Q0::ScrollMessageCallback);
+    CHECK(pQuest->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERSTARTEDGAME] == A3Q0::PlayerStartedGameCallback);
+    CHECK(pQuest->sStateFunctions.pCallback[QUESTCALLBACK_CHANGEDLEVEL] == nullptr);
+    CHECK(pQuest->eFilter == QUEST_SpokeToHratli);
     CHECK(pQuest->bIsActive == 1);
-    CHECK(pQuest->fpStatusFilter == A3Q0::StatusFilter);
-    CHECK(pQuest->fpActiveFilter == A3Q0::ActiveFilter);
+    CHECK(pQuest->pStatusFilter == A3Q0::StatusFilter);
+    CHECK(pQuest->pActiveFilter == A3Q0::ActiveFilter);
     REQUIRE(pQuest->pQuestSpecificData.pA3Q0 != nullptr);
     CHECK(pQuest->pQuestSpecificData.pA3Q0->bHratliSpawned == 0);
     // The scope restores the block pointer; the new block stays in the game's pool.
@@ -205,9 +206,9 @@ TEST_CASE("quests: A3Q0 Quest39 InitData wires the intro slot to record 42") {
     D2QuestDataStrc * pQuest = Quest(pGame, QUESTINT_SimpleQuest3);
     REQUIRE(pQuest != nullptr);
     Quest39::InitData(pQuest);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[0] == Quest39::NpcActivateCallback);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[0xb] == Quest39::ScrollMessageCallback);
-    CHECK(pQuest->nQuestIdReal == QUEST_ActIntroduced);
+    CHECK(pQuest->sStateFunctions.pCallback[0] == Quest39::NpcActivateCallback);
+    CHECK(pQuest->sStateFunctions.pCallback[0xb] == Quest39::ScrollMessageCallback);
+    CHECK(pQuest->eFilter == QUEST_ActIntroduced);
     CHECK(pQuest->pQuestSpecificData.pA1Q1 == nullptr);
-    CHECK(pQuest->fpActiveFilter == Quest39::ActiveFilter);
+    CHECK(pQuest->pActiveFilter == Quest39::ActiveFilter);
 }

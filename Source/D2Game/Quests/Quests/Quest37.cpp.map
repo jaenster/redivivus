@@ -52,7 +52,7 @@
       "usedTypes": [
         "D2QuestArgStrc",
         "D2QuestDataStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "c7c07019",
       "paramStorage": [
@@ -82,7 +82,7 @@
       "usedTypes": [
         "D2BitBufferStrc",
         "D2QuestDataStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "1bd6f809",
       "paramStorage": [
@@ -128,7 +128,7 @@
         "D2BitBufferStrc",
         "D2QuestDataStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],

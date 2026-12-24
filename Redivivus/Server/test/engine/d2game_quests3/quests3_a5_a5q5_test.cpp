@@ -22,7 +22,7 @@ namespace {
 
 namespace A5Q5 = D2Game::Quests::QUESTS::A5Q5;
 
-int32_t Stat(D2UnitStrc * pUnit, int nStat) {
+int32_t Stat(UNIT * pUnit, int nStat) {
     return D2Common::Stats::StatsEx::GetUnitStat(pUnit, nStat, 0);
 }
 
@@ -70,23 +70,23 @@ TEST_CASE("quests: A5Q5 the Ancients' fall credits level 20 players on the summi
     // 1,400,000 on normal capped to one level), and the party member in Act V (Harrogath) shares it.
     SetLevel(pA->pUnit, 20);
     SetLevel(pB->pUnit, 20);
-    const int32_t nExpA = Stat(pA->pUnit, UNITSTAT_experience);
-    const int32_t nExpB = Stat(pB->pUnit, UNITSTAT_experience);
+    const int32_t nExpA = Stat(pA->pUnit, STATS_EXPERIENCE);
+    const int32_t nExpB = Stat(pB->pUnit, STATS_EXPERIENCE);
     {
         ScopedParty tParty(pGame, pA->pUnit, pB->pUnit);
         A5Q5::OnAncientsDefeated(pGame, pA->pUnit, nullptr);
     }
     CHECK(Has(pRecA, QUEST_RiteOfPassage, QUESTSTATE_Completed));
     CHECK(Has(pRecA, QUEST_RiteOfPassage, QUESTSTATE_JustCompleted));
-    CHECK(Stat(pA->pUnit, UNITSTAT_experience) > nExpA);
+    CHECK(Stat(pA->pUnit, STATS_EXPERIENCE) > nExpA);
     CHECK(Has(pRecB, QUEST_RiteOfPassage, QUESTSTATE_Completed));
     CHECK(Has(pRecB, QUEST_RiteOfPassage, QUESTSTATE_JustCompleted));
-    CHECK(Stat(pB->pUnit, UNITSTAT_experience) > nExpB);
+    CHECK(Stat(pB->pUnit, STATS_EXPERIENCE) > nExpB);
 
     // Already Completed: no second reward.
-    const int32_t nExpA2 = Stat(pA->pUnit, UNITSTAT_experience);
+    const int32_t nExpA2 = Stat(pA->pUnit, STATS_EXPERIENCE);
     A5Q5::OnAncientsDefeated(pGame, pA->pUnit, nullptr);
-    CHECK(Stat(pA->pUnit, UNITSTAT_experience) == nExpA2);
+    CHECK(Stat(pA->pUnit, STATS_EXPERIENCE) == nExpA2);
 
     // The party share has the same level gate.
     ClearQuest(pRecB, QUEST_RiteOfPassage);
@@ -158,7 +158,7 @@ TEST_CASE("quests: A5Q5 the arena resets only when no living player stays on the
     D2QuestDataA5Q5Strc * pBlock = pQuest->pQuestSpecificData.pA5Q5;
     EngineTest::WildernessScope tWild(*p, LEVEL_ArreatSummit);
     REQUIRE(tWild.Ok());
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     DetachArena(pBlock);
     pBlock->nResurrectionCount = 0;
     pBlock->bAncientsDefeated = 0;
@@ -176,10 +176,10 @@ TEST_CASE("quests: A5Q5 the arena resets only when no living player stays on the
     CHECK(pBlock->nPlayersOnSummit == 7);
     // Closed quest: same.
     pBlock->nResurrectionCount = 0;
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     A5Q5::OnPlayerLeavesSummit(pGame, p->pUnit);
     CHECK(pBlock->nPlayersOnSummit == 7);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
 
     // The player still stands on the summit alive: the recount finds one, so no reset.
     A5Q5::OnPlayerLeavesSummit(pGame, p->pUnit);
@@ -204,7 +204,7 @@ TEST_CASE("quests: A5Q5 the last player off the summit mid-fight puts the arena 
     D2QuestDataStrc * pQuest = Quest(pGame, QUESTINT_RiteOfPassage);
     D2QuestDataA5Q5Strc * pBlock = pQuest->pQuestSpecificData.pA5Q5;
     // A unit left standing on the summit after the player went home (the hook reads only its room).
-    D2UnitStrc * pLeaver = nullptr;
+    UNIT * pLeaver = nullptr;
     {
         EngineTest::WildernessScope tWild(*p, LEVEL_ArreatSummit);
         REQUIRE(tWild.Ok());
@@ -212,7 +212,7 @@ TEST_CASE("quests: A5Q5 the last player off the summit mid-fight puts the arena 
     }
     REQUIRE(pLeaver);
     REQUIRE(d2game_quests_a5::LevelOf(pLeaver) == LEVEL_ArreatSummit);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     DetachArena(pBlock);
     pBlock->nResurrectionCount = 0;
     pBlock->bAncientsDefeated = 0;
@@ -253,9 +253,9 @@ TEST_CASE("quests: A5Q5 each Ancient's death marks its own slot and the last one
     pBlock->bResetTimerAdded = 1;  // no ResetAncientsStatues timer
     pBlock->bAncientsDefeated = 0;
     pBlock->nAncientsAlive = 3;
-    D2UnitStrc * pKorlic = MonsterBeside(*p, 0x21d, 3, 3);
-    D2UnitStrc * pMadawc = MonsterBeside(*p, 0x21e, -3, 3);
-    D2UnitStrc * pTalic = MonsterBeside(*p, 0x21c, 3, -3);
+    UNIT * pKorlic = MonsterBeside(*p, 0x21d, 3, 3);
+    UNIT * pMadawc = MonsterBeside(*p, 0x21e, -3, 3);
+    UNIT * pTalic = MonsterBeside(*p, 0x21c, 3, -3);
     REQUIRE((pKorlic && pMadawc && pTalic));
 
     // 0x21d sets abAncientDead[0], 0x21e abAncientDead[1]; each takes one off nAncientsAlive.
@@ -271,7 +271,7 @@ TEST_CASE("quests: A5Q5 each Ancient's death marks its own slot and the last one
     CHECK(pBlock->bAncientsDefeated == 0);
 
     // The last (0x21c, slot 2) on a closed quest: bAncientsDefeated, then the return before any credit.
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     pQuest->nStateFlag = 3;
     tKill.pTarget = pTalic;
     A5Q5::MonsterKilledCallback(pQuest, &tKill);
@@ -282,7 +282,7 @@ TEST_CASE("quests: A5Q5 each Ancient's death marks its own slot and the last one
 
     // Live quest whose journal already shows 0xd: state 5 and the Worldstone portal 0x231 at the
     // kill, but no second broadcast (nStateFlagPrev stays 0xd); a level 1 killer gets no credit.
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlagPrev = 0xd;
     pQuest->nQuestPacketFlags = 0x55;
     pBlock->nAncientsAlive = 1;
@@ -323,7 +323,7 @@ TEST_CASE("quests: A5Q5 the Worldstone portal and stairs open once the Ancients 
     pBlock->bAncientsDefeated = 1;
     pBlock->bAncientsSpawned = 1;
     pBlock->nSummitDoorObjectMode = 2;
-    D2Common::Units::ChangeAnimMode(tPortal.Get(), 2);
+    D2Common::Units::ChangeAnimMode(tPortal.Get(), OBJECT_MODE_OPENED);
     CHECK(A5Q5::OperateFuncWorldstoneStairPortal(&tOp) == 0);
     CHECK(tPortal.Get()->eAnimMode.field_1c == 0);
     CHECK(pBlock->nSummitDoorObjectMode == 0);
@@ -334,9 +334,9 @@ TEST_CASE("quests: A5Q5 the Worldstone portal and stairs open once the Ancients 
 
     // The portal: Completed record, Ancients dead, quest closed -> the Opened arm takes the stairs.
     Set(pRec, QUEST_RiteOfPassage, QUESTSTATE_Completed);
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     pBlock->bAncientsSpawned = 0;
-    D2Common::Units::ChangeAnimMode(tPortal.Get(), 2);
+    D2Common::Units::ChangeAnimMode(tPortal.Get(), OBJECT_MODE_OPENED);
     CHECK(A5Q5::OperateFuncWorldstonePortalActivate(&tOp) == 0);
     CHECK(tPortal.Get()->eAnimMode.field_1c == 2);
     CHECK(d2game_quests_a5::LevelOf(p->pUnit) == LEVEL_Harrogath);

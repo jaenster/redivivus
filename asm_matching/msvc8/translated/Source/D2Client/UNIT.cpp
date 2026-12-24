@@ -9,7 +9,7 @@
 
 namespace D2Client { namespace UNIT {
 
-void __fastcall SetMonsterFlags(D2UnitStrc * pUnit, eD2UnitFlags neD2UnitFlags, BOOL bSet) {
+void __fastcall SetMonsterFlags(::UNIT * pUnit, eD2UnitFlags neD2UnitFlags, BOOL bSet) {
     if (!pUnit) {
       return;
     }

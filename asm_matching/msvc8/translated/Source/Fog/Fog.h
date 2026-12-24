@@ -15,7 +15,7 @@
 #include "Source/Storm/Storm.h"
 
 // Forward declarations
-struct D2ArchiveStrc;
+struct ARCHIVEREC;
 struct D2AsyncDataCallbackStrc;
 struct D2AsyncDataSlotStrc;
 struct D2AsyncData_Line0x128;
@@ -24,7 +24,7 @@ struct D2BinFieldInputStrc;
 struct D2BitBufferStrc;
 struct D2DataArrayStrc;
 struct D2ItemsEventMethodStrc;
-struct D2MPQFileStrc;
+struct FILEREC;
 struct D2MercSaveDataStrc;
 struct D2NetDataStrc;
 struct D2PoolBlockEntryStrc;
@@ -46,7 +46,7 @@ struct D2QServerWorkerTelemetryStrc;
 struct D2SaveHandSkillStrc;
 struct D2SaveHotKeyStrc;
 struct D2SockaddrInStrc;
-struct D2StormAsyncCompletionStrc;
+struct TASYNCPARAMBLOCK;
 struct D2SystemInfoStrc;
 struct D2TxtLinkStrc;
 struct deflate_state;
@@ -105,15 +105,15 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2AsyncDataCallbackStrc {
 #ifndef D2_DEFINED_D2AsyncData_Line0x128
 #define D2_DEFINED_D2AsyncData_Line0x128
 D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2AsyncData_Line0x128 {
-    /* 0x00 */ struct D2MPQFileStrc * pFile; // open MPQ file handle (set by SFileOpenFileThunk, read as struct D2MPQFileStrc* for seek/read/close)
+    /* 0x00 */ struct FILEREC * pFile; // open MPQ file handle (set by SFileOpenFileThunk, read as struct FILEREC* for seek/read/close)
     /* 0x04 */ struct D2PoolManagerStrc * pMemory;
     /* 0x08 */ _OVERLAPPED tOverlapped; // Offset = file position, hEvent = slot event (0040a77d/0040a787)
     /* 0x1C */ D2AsyncDataCallbackStrc tCallback; // copy of the caller's completion block
     /* 0x38 */ struct D2AsyncDataSlotStrc * pSlot;
-    /* 0x3C */ void * pReadBuffer; // result/read buffer; GetResult returns this. Also the key SetRequestPriorityByBuffer matches against each Storm request's buffer base (request +0x24, IssueRequest)
+    /* 0x3C */ void * ptBuffer; // result/read buffer; GetResult returns this. Also the key SetRequestPriorityByBuffer matches against each Storm request's buffer base (request +0x24, IssueRequest)
     /* 0x40 */ uint32_t nReadSize;
     /* 0x44 */ int nPriority; // Storm read priority, always <= 0 here (SetPriority halts on > 0, 0040a88d); WaitForCompletion passes 1 directly to SetRequestPriorityByBuffer to mark the reads urgent.
-    /* 0x48 */ int nFlags;
+    /* 0x48 */ int dwFlags;
     /* 0x4C */ int nPriorityBeforeDefer; // nPriority saved when SetPriority defers a change (0040a8b3); DeferPriorityUpdates re-applies nPriority on flush only if it differs (0040a933)
     /* 0x50 */ struct D2AsyncData_Line0x128 * pNextDeferred; // Next entry in the gpAsyncDataDeferredList list of deferred requests (nFlags & 8): pushed at 0040a8c1, unlinked by Free (0040ab58), walked at 0040a936
 }; __pragma(pack(pop)) D2_PACKED_END
@@ -190,12 +190,12 @@ struct D2CrashReportStrc {
 #define D2_DEFINED_D2DataArrayStrc
 struct D2DataArrayStrc {
     /* 0x000 */ char szName[256];
-    /* 0x100 */ int numObjects; // Total capacity
+    /* 0x100 */ int nMaximumCount; // Total capacity
     /* 0x104 */ int nObjectSize; // Size of each element in bytes
-    /* 0x108 */ int bInitialized; // 0=uninitialized, 1=initialized; InitDataArray checks this
+    /* 0x108 */ int fValid; // 0=uninitialized, 1=initialized; InitDataArray checks this
     /* 0x10C */ int nNextFreeIndex; // Zeroed on init
     /* 0x110 */ int nHighestUsedIndex; // Set to -1 on init (free list head?)
-    /* 0x114 */ int nUsedCount; // Zeroed on init
+    /* 0x114 */ int nTotalCount; // Zeroed on init
     /* 0x118 */ short nMagic; // Set to 0x8000 on init
     /* 0x11A */ short pad_0x11A; // Padding
     /* 0x11C */ uint8_t * pData; // Points to inline data buffer (allocated at this+1 in CreateDataArray)
@@ -204,7 +204,7 @@ struct D2DataArrayStrc {
 #ifndef D2_DEFINED_D2FogArchiveStrc
 #define D2_DEFINED_D2FogArchiveStrc
 struct D2FogArchiveStrc {
-    /* 0x00 */ struct D2ArchiveStrc * hArchive; // Storm archive opened by FindMpqFromDiskOrCd; ArchiveFreeMpqFile passes it to SFileCloseArchive
+    /* 0x00 */ struct ARCHIVEREC * hArchive; // Storm archive opened by FindMpqFromDiskOrCd; ArchiveFreeMpqFile passes it to SFileCloseArchive
     /* 0x04 */ char szArchivePath[260]; // full path FindMpqFromDiskOrCd resolved (written at +4)
 };
 #endif // D2_DEFINED_D2FogArchiveStrc
@@ -239,7 +239,7 @@ struct D2HighResTimestampStrc {
 D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2PoolStrc {
     /* 0x00 */ CRITICAL_SECTION pSync;
     /* 0x18 */ uint32_t nBlockSize;
-    /* 0x1C */ int32_t nBlocks;
+    /* 0x1C */ int32_t nMemBlocksPerPool;
     /* 0x20 */ uint32_t nSize;
     /* 0x24 */ size_t nAllocBlock;
     /* 0x28 */ struct D2PoolBlockStrc * pBlocks;
@@ -252,7 +252,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2PoolManagerStrc {
     /* 0x0000 */ int nPoolId; // related to pool count..
     /* 0x0004 */ CRITICAL_SECTION pSync;
     /* 0x001C */ uint32_t nPools;
-    /* 0x0020 */ D2PoolStrc pPools[40];
+    /* 0x0020 */ D2PoolStrc pPools[40]; // D2POOL_MAX_POOLS
     /* 0x07A0 */ uint32_t nBlocks;
     /* 0x07A4 */ uint32_t nTotalBlocks;
     /* 0x07A8 */ struct D2PoolBlockEntryStrc * pBlocks;
@@ -267,7 +267,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2MemoryManagerStrc {
     /* 0x0000 */ BOOL bInit;
     /* 0x0004 */ CRITICAL_SECTION pSync;
     /* 0x001C */ D2PoolManagerStrc pManagers[8];
-    /* 0xBE7C */ int nManagers;
+    /* 0xBE7C */ int nPoolSystems;
     /* 0xBE80 */ size_t nManagerIndex[8];
     /* 0xBEA0 */ size_t nFreeManagerIndex;
 }; __pragma(pack(pop)) D2_PACKED_END
@@ -309,7 +309,7 @@ struct D2PoolBlockEntryStrc {
 #define D2_DEFINED_D2PoolBlockStrc
 D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2PoolBlockStrc {
     /* 0x00 */ BYTE * pCommit;
-    /* 0x04 */ DWORD * pUsage;
+    /* 0x04 */ DWORD * pUsageTable;
     /* 0x08 */ uint32_t nBlocks;
     /* 0x0C */ struct D2PoolBlockStrc * pPrev;
     /* 0x10 */ struct D2PoolBlockStrc * pNext;
@@ -328,7 +328,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SockaddrInStrc {
 #ifndef D2_DEFINED_D2QServerClientConnectionStrc
 #define D2_DEFINED_D2QServerClientConnectionStrc
 D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2QServerClientConnectionStrc {
-    /* 0x00 */ int nClientToken;
+    /* 0x00 */ int clientID;
     /* 0x04 */ struct D2QServerClientConnectionStrc * pNextByToken;
     /* 0x08 */ int nRefCount;
     /* 0x0C */ int bClosePending;
@@ -340,10 +340,10 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2QServerClientConnectionStrc {
     /* 0x24 */ uint32_t dwSpamWindowStartTick;
     /* 0x28 */ int nSpamBytesAccum;
     /* 0x2C */ CRITICAL_SECTION clientLock;
-    /* 0x44 */ _OVERLAPPED ovRead;
-    /* 0x58 */ D2QServerClientReadFlags dwReadFlags;
+    /* 0x44 */ _OVERLAPPED tReadOverlapped;
+    /* 0x58 */ D2QServerClientReadFlags readOverlappedTag;
     /* 0x5C */ _OVERLAPPED ovWrite;
-    /* 0x70 */ D2QServerClientWriteFlags dwWriteFlags;
+    /* 0x70 */ D2QServerClientWriteFlags writeOverlappedTag;
     /* 0x74 */ struct D2QServerClientPacketStrc * pSendQueueHead;
     /* 0x78 */ D2SockaddrInStrc localSockaddr;
     /* 0x88 */ D2SockaddrInStrc peerSockaddr;
@@ -351,7 +351,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2QServerClientConnectionStrc {
     /* 0x9C */ uint32_t dwLastRecvTick;
     /* 0xA0 */ uint32_t dwLastSendTick;
     /* 0xA4 */ uint32_t dwReservedInitTickA4;
-    /* 0xA8 */ int nBytesRead;
+    /* 0xA8 */ int nMsgBuffSize;
     /* 0xAC */ uint32_t dwReadTransferSize;
     /* 0xB0 */ char aRecvBuffer[1460];
 }; __pragma(pack(pop)) D2_PACKED_END
@@ -467,7 +467,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2QServerStrc {
     /* 0x870 */ struct D2QServerModePacketNodeStrc * * ppModePacketQueueHeads; // Per-mode queue heads for pending packets
     /* 0x874 */ struct D2QServerModePacketNodeStrc * * ppModePacketQueueTails; // Per-mode queue tails for pending packets
     /* 0x878 */ struct D2QServerModePacketNodeStrc * pModePacketFreeList; // Free-list for D2QServerModePacketNodeStrc nodes
-    /* 0x87C */ int nModeCount; // Number of mode entries allocated for per-mode arrays
+    /* 0x87C */ int nNumMsgLists; // Number of mode entries allocated for per-mode arrays
     /* 0x880 */ int nConnectedClients; // Current active client count
     /* 0x884 */ int nPerIpConnectionLimit; // Max simultaneous connections allowed per IP
     /* 0x888 */ uint32_t dwLastHacklistSweepTick; // GetTickCount snapshot used by NET_HACK_HackList
@@ -494,7 +494,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2QServerStrc {
     /* 0xBE8 */ uint32_t aAcceptThreadIds[4];
     /* 0xBF8 */ int aAcceptThreadStopFlags[4]; // BOOL[4] - per-worker stop flags
     /* 0xC08 */ HANDLE aIoCompletionPorts[4];
-    /* 0xC18 */ int bUseDedicatedIoWorkers; // BOOL - 0 = pump IO from caller thread, non-zero = dedicated IO worker threads
+    /* 0xC18 */ int readInThread; // BOOL - 0 = pump IO from caller thread, non-zero = dedicated IO worker threads
     /* 0xC1C */ HANDLE aIoWorkerThreadHandles[4];
     /* 0xC2C */ uint32_t aIoWorkerThreadIds[4];
     /* 0xC3C */ int aIoWorkerStopFlags[4]; // BOOL[4] - per-IO-worker stop flags
@@ -531,7 +531,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2QSSocketStrc {
     /* 0x120 */ int nHeaderLeadByte; // Third argument of SetCallbackHandler2; no use site found.
     /* 0x124 */ int bStopRequested; // Set to 1 by BlockSocket; polled by ReceiveLoopCallback to exit the receive loop. Was mis-named szName - the name buffer is at 0x128.
     /* 0x128 */ char szName[64]; // SStrCopy target in D2QSSocketInit; defaults to "UNKNOWN". Runs to 0x168.
-    /* 0x168 */ int (__fastcall *pfnPacketHandler)(uint8_t *, int, void *); // Set by SetCallbackHandler1. When non-null ProcessReceivedData calls it with pHandlerContext; a zero return means "not consumed, enqueue it".
+    /* 0x168 */ int (__fastcall *fpDispatcher)(uint8_t *, int, void *); // Set by SetCallbackHandler1. When non-null ProcessReceivedData calls it with pHandlerContext; a zero return means "not consumed, enqueue it".
     /* 0x16C */ void * pHandlerContext; // Second argument of SetCallbackHandler1; the sole argument passed to pfnPacketHandler.
     /* 0x170 */ D2QSQueueStrc aQueue; // Inbound message queue. Init(&this) in D2QSSocketInit, EnqueueMessage(&this,...) in ProcessReceivedData, D2QSQueue::Free(&this) in FreeD2QSSocket. Runs to the 0x194 allocation size; no named struct exists for it yet.
 }; __pragma(pack(pop)) D2_PACKED_END
@@ -586,13 +586,13 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SaveFileHeaderStrc {
 }; __pragma(pack(pop)) D2_PACKED_END
 static_assert(sizeof(D2SaveFileHeaderStrc) == 0x14F, "the .d2s header is 0x14F bytes on every ABI");
 #endif // D2_DEFINED_D2SaveFileHeaderStrc
-#ifndef D2_DEFINED_D2SFileSignatureKeyStrc
-#define D2_DEFINED_D2SFileSignatureKeyStrc
-struct D2SFileSignatureKeyStrc {
-    /* 0x00 */ char * szKeyResourceName; // resource name of the public key blob passed to FindResourceA ("BLIZZARDKEY")
-    /* 0x04 */ uint32_t dwAuthResult; // value written to *pdwAuthResult when the signature verifies with this key (5)
+#ifndef D2_DEFINED_AUTHCOMPANYINFO
+#define D2_DEFINED_AUTHCOMPANYINFO
+struct AUTHCOMPANYINFO {
+    /* 0x00 */ char * keyname; // resource name of the public key blob passed to FindResourceA ("BLIZZARDKEY")
+    /* 0x04 */ uint32_t authresult; // value written to *pdwAuthResult when the signature verifies with this key (5)
 };
-#endif // D2_DEFINED_D2SFileSignatureKeyStrc
+#endif // D2_DEFINED_AUTHCOMPANYINFO
 #ifndef D2_DEFINED_D2SSCompDeflateBlockEntryStrc
 #define D2_DEFINED_D2SSCompDeflateBlockEntryStrc
 struct D2SSCompDeflateBlockEntryStrc {
@@ -662,7 +662,7 @@ void __stdcall SetBitAtOffset(char * pBuffer, uint32_t nOffset);
 BOOL __stdcall CheckBitAtOffset(char * pBuffer, int32_t nOffset);
 // NOTE: Return type changed void→uint8_t (1 callers, MEDIUM confidence)
 void __stdcall UnsetBitAtOffset(char * pBuffer, int32_t nOffset);
-void __stdcall InitBitBuffer(struct D2BitBufferStrc * pBitBuffer, uint8_t * pBytes, uint32_t nSize);
+void __stdcall InitBitBuffer(struct D2BitBufferStrc * pBuffer, uint8_t * pBytes, uint32_t nSize);
 int32_t __stdcall GetNextPositon(struct D2BitBufferStrc * pBitBuffer);
 void __stdcall WriteValueToBitBuffer(struct D2BitBufferStrc * pBitBuffer, int32_t nValue, int32_t nSizeInBits);
 uint32_t __stdcall ReadUnsigned(struct D2BitBufferStrc * pBitBuffer, int32_t nSize);
@@ -724,15 +724,15 @@ uint16_t __stdcall HashForName(char * szText);
 }} // namespace Fog::SMem
 namespace Fog { namespace Source { namespace SFile {
 void __fastcall InitFileSystem(BOOL bResult, BOOL bSeekOptimization);
-int32_t __fastcall SFileOpenFileThunk(char * szFilename, struct D2MPQFileStrc * * ppFile);
-void __fastcall ErrorManagerFCloseFile(struct D2MPQFileStrc * pMPQFile);
-// NOTE: Register params: pFileHandle (ECX): D2MPQFileStrc *, pOutputBuffer (EDX): void *
-int __fastcall ErrorManagerFReadFile(struct D2MPQFileStrc * pFileHandle, void * pOutputBuffer, uint32_t nBytesToRead, uint32_t * pBytesRead, LPOVERLAPPED lpOverlapped, struct D2StormAsyncCompletionStrc * pCompletion, int dwReadFlags);
+int32_t __fastcall SFileOpenFileThunk(char * szFilename, struct FILEREC * * ppFile);
+void __fastcall ErrorManagerFCloseFile(struct FILEREC * pMPQFile);
+// NOTE: Register params: pFileHandle (ECX): FILEREC *, pOutputBuffer (EDX): void *
+int __fastcall ErrorManagerFReadFile(struct FILEREC * pFileHandle, void * pOutputBuffer, uint32_t nBytesToRead, uint32_t * pBytesRead, LPOVERLAPPED lpOverlapped, struct TASYNCPARAMBLOCK * pCompletion, int dwReadFlags);
 // Thunk to Storm's SFILE_GetFileSize. PUSH EDX; PUSH ECX; CALL 00416370; RET - it tail-calls and returns that DWORD in EAX. Typed void, its callers dropped the result and tested an unassigned local, which fired the line-95 assert in the file-size path non-deterministically.
-DWORD __fastcall ErrorManagerFGetFileSize(struct D2MPQFileStrc * pFileHandle, LPDWORD pdwFileSize);
+DWORD __fastcall ErrorManagerFGetFileSize(struct FILEREC * pFileHandle, LPDWORD pdwFileSize);
 // @wasnamed SFILE_SeekFileWrapper
 // @basis internal. NOT an exported Storm symbol. Renamed only to follow its callee: a __fastcall thunk whose entire body forwards to SFileSetFilePointer (004165a0) and discards the result.
-DWORD __fastcall SetFilePointerThunk(struct D2MPQFileStrc * pFileHandle, int32_t nOffset, int * pnOffsetHigh, uint32_t dwMoveMethod);
+DWORD __fastcall SetFilePointerThunk(struct FILEREC * pFileHandle, int32_t nOffset, int * pnOffsetHigh, uint32_t dwMoveMethod);
 HANDLE __fastcall CreateFileAThunk(LPCSTR lpFileName, DWORD dwDesiredAccess, DWORD dwShareMode, LPSECURITY_ATTRIBUTES lpSecurityAttributes, DWORD dwCreationDisposition, DWORD dwFlagsAndAttributes, HANDLE hTemplateFile);
 void __fastcall DeleteFileAThunk(LPCSTR szText);
 // @wasnamed CloseHandle - a function named after the Win32 API it calls, so the body read as infinite
@@ -775,7 +775,7 @@ int __stdcall SwapWorkerSlotValue(struct D2QServerStrc * pQServer, int nWorkerIn
 int __stdcall GetConnectedClients(struct D2QServerStrc * pQServer);
 void __stdcall SetPerIpConnectionLimit(struct D2QServerStrc * pQServer, int nPerIpConnectionLimit);
 DWORD __stdcall WaitForEmptyEvent(struct D2QServerStrc * pQServer, DWORD dwTimeoutMs);
-int __stdcall DequeueModePacket(struct D2QServerStrc * pQServer, int nMode, char * pBytes, uint32_t nSize);
+int __stdcall DequeueModePacket(struct D2QServerStrc * pQServer, int nMode, char * pBytes, uint32_t dwBuffSize);
 // Variant of WaitForEmptyEvent 006be4e0 with the same parameter list (D2QServerStrc*, DWORD). It handles pQServer->bUseNtLocalMode by calling
 // QServerNT::PumpIoCompletionQueues(pQServer, dwParam) instead of bailing out, and it narrows
 // the result to BOOL - (WaitForSingleObject(hEmptyEvent, dwParam) == WAIT_OBJECT_0).
@@ -857,10 +857,10 @@ struct D2DataArrayStrc * __fastcall CreateDataArray(char * pszName, int numObjec
 // @sourcefile .\Src\DataArrays.cpp
 void __fastcall FreeWeatherPointer(void * pDataArray);
 void __fastcall InitDataArray(struct D2DataArrayStrc * pDataArray);
-uint32_t __fastcall GetMissileField(struct D2DataArrayStrc * pMissilesTxt);
+uint32_t __fastcall GetMissileField(struct D2DataArrayStrc * lptDataArray);
 void __fastcall CloseDataArray(struct D2DataArrayStrc * pDataArray);
 void __fastcall ArrayFreeAtIndex(struct D2DataArrayStrc * pDataArray, int nHandle);
-void __fastcall FillArrayWithRandomInts(int nArrayOffset, uint32_t * pArrayData, double fParam, int nElementSize, int nCount, int nMaxValue);
+void __fastcall FillArrayWithRandomInts(int nGammaValue, uint32_t * pArrayData, double flPercentLinear, int nGammaTableEntrySize, int nCount, int nMaxValue);
 }}} // namespace Fog::Src::DataArrays
 namespace Fog { namespace Src { namespace ErrorManager {
 void __stdcall CrashGame();
@@ -872,7 +872,7 @@ void * __stdcall GetInstructionPointer();
 void ErrorHandler(eFOG_ErrorType eErrorType, char * szFile, int32_t nLine, char * szReasonFormat, ...);
 // Tail-calls ErrorHandler(ERROR_Halt=6, "", nLine, "Unrecoverable internal error %08x", nAddress). Byte-identical to UnrecoverableInternalErrorAssertionFailure (00408a30, type 5) and _Warning (00408a90, type 7) apart from the error-type immediate, so the three share one parameter layout. Arg 2 is the call-site instruction pointer produced by GetInstructionPointer (00408090), NOT a line number; arg 3 is __LINE__. Arg 1 is the assertion message, stripped to "" (0x6cc837) in this release build and ignored by the body, which substitutes that same empty string for ErrorHandler's szFile. __cdecl: call sites clean 12 bytes with ADD ESP,0xC. Fog ordinal #10024 @ RVA 0x8A60.
 void UnrecoverableInternalErrorHalt(char * szMessage, void * nAddress, int32_t nLine);
-// Initializes Fog error manager and debugging subsystems on first call. Sets up project metadata (ID 0x108, "Diablo II", version "D2 1.14d"), retrieves executable directory via GetExecutableDirectory into a 4096-byte buffer, initializes two critical sections for thread safety, starts the log writer thread, validates gadwBitMasks/gadwInvBitMasks lookup tables, and registers the exit handler. On subsequent calls with bLogGameStrartupInfo=TRUE, only logs startup info via LogFileStoreGameStartupInfo.
+// Initializes Fog error manager and debugging subsystems on first call. Sets up project metadata (ID 0x108, "Diablo II", version "D2 1.14d"), retrieves executable directory via GetExecutableDirectory into a 4096-byte buffer, initializes two critical sections for thread safety, starts the log writer thread, validates gdwBitMasks/gdwInvBitMasks lookup tables, and registers the exit handler. On subsequent calls with bLogGameStrartupInfo=TRUE, only logs startup info via LogFileStoreGameStartupInfo.
 void __fastcall InitErrorManager(char * dwUnused1, char * szText, BOOL bLogGameStrartupInfo);
 }}} // namespace Fog::Src::ErrorManager
 namespace Fog { namespace Src { namespace Excel {
@@ -887,12 +887,12 @@ BOOL __stdcall GetTxtLinkRecord(struct D2TxtLinkStrc * pTxtLink, int nRecordId, 
 uint32_t __stdcall AddTxtLinkRecord(struct D2TxtLinkStrc * pTxtLink, uint32_t nItemCode);
 int32_t __stdcall GetLinkNodeIndex(struct D2TxtLinkStrc * pLink, char * szItemCode, uint32_t dwParam3);
 // @sourcefile .\Src\Excel\Excel.cpp
-int __stdcall ParseStringField(struct D2TxtLinkStrc * pTxtLink, char * szText);
+int __stdcall ParseStringField(struct D2TxtLinkStrc * pIndex, char * szText);
 // @sourcefile .\Src\Excel\Excel.cpp
 struct D2BinFieldExcelStrc * __stdcall CreateBinFieldExcelAndFillData(char * pD2Archive, size_t nSize);
 // Two passes over the txt rows: pass 1 resolves link-type columns (CODE*/NAME_I*), pass 2 parses every
 // mapped column into the record and pass 2b default-fills the mapped fields that had no column.
-void __stdcall ParseDataAndPutIntoStructure(struct D2BinFieldExcelStrc * pBinFieldExcel, struct D2BinFieldInputStrc * pBinFieldInput, char * pRecord, uint32_t nLinesCount, int nEndOffset);
+void __stdcall ParseDataAndPutIntoStructure(struct D2BinFieldExcelStrc * pBinFieldExcel, struct D2BinFieldInputStrc * pBinFieldInput, char * pRecord, uint32_t nMemHgt, int nMemSpan);
 }}} // namespace Fog::Src::Excel
 namespace Fog { namespace Src { namespace LogManager {
 BOOL __stdcall GetLoggerState();
@@ -901,7 +901,7 @@ BOOL __stdcall GetLoggerState();
 // so the parameter is void* - the specific type cannot be carried through the generic helper.
 void * __fastcall InitCriticalSection(void * pElement);
 extern "C" void LogFileWriteStringToFile(char * Format, ...);
-extern "C" void TraceToModuleLog(char * szModule, char * szFormatString, ...);
+extern "C" void TraceToModuleLog(char * szModule, char * format, ...);
 // Returns the current wall-clock second count in EAX (base seconds + elapsed ticks/1000). Takes no arguments: the former EBX parameter was a phantom propagated from AtomicExchange64's don't-care comparand.
 uint32_t GetHighResolutionTime();
 }}} // namespace Fog::Src::LogManager
@@ -936,9 +936,9 @@ extern char gszCrashLogTempDir[1024];
 extern _RTL_CRITICAL_SECTION gDbgHelpCritSect;
 namespace Fog { namespace BitBuffer {
 // Bit masks 1<<n for n=0..31 (0x1..0x80000000); 622 references, used with OR to set a bit and TEST/AND to test one (e.g. SetControlVisible 004f96f8); InitErrorManager checks every entry against 1<<n at startup (00408e58).
-extern uint32_t gadwBitMasks[32];
+extern uint32_t gdwBitMasks[32];
 // Inverted bit masks ~(1<<n) for n=0..31 (0xfffffffe..0x7fffffff); 37 of the 38 references AND with it to clear a bit (e.g. SetControlVisible 004f9701); the 38th is the startup self-check CMP in InitErrorManager (00408e63).
-extern uint32_t gadwInvBitMasks[32];
+extern uint32_t gdwInvBitMasks[32];
 }} // namespace Fog::BitBuffer
 namespace Fog { namespace Debug {
 extern HMODULE hDbgHelpDll;

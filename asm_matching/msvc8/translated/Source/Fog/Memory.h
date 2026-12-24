@@ -28,7 +28,7 @@ struct D2PoolStrc;
 #define D2_DEFINED_D2PoolBlockStrc
 D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2PoolBlockStrc {
     /* 0x00 */ BYTE * pCommit;
-    /* 0x04 */ DWORD * pUsage;
+    /* 0x04 */ DWORD * pUsageTable;
     /* 0x08 */ uint32_t nBlocks;
     /* 0x0C */ struct D2PoolBlockStrc * pPrev;
     /* 0x10 */ struct D2PoolBlockStrc * pNext;
@@ -41,7 +41,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2PoolBlockStrc {
 D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2PoolStrc {
     /* 0x00 */ CRITICAL_SECTION pSync;
     /* 0x18 */ uint32_t nBlockSize;
-    /* 0x1C */ int32_t nBlocks;
+    /* 0x1C */ int32_t nMemBlocksPerPool;
     /* 0x20 */ uint32_t nSize;
     /* 0x24 */ size_t nAllocBlock;
     /* 0x28 */ struct D2PoolBlockStrc * pBlocks;

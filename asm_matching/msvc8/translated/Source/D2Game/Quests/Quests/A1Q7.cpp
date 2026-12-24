@@ -32,11 +32,11 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
 
     D2QuestDataStrc* pQ1Data = GetQuestDataByQuestNoInternal(pQuestData->pGame, QUESTINT_DenOfEvil);
     int bDenJustCompleted = GetQuestRecordState(pQuestArgs->pGame, QUEST_DenOfEvil, 0xd);
-    if (!bDenJustCompleted && pQ1Data->bIsNotIntroduction != '\0') {
+    if (!bDenJustCompleted && pQ1Data->bInThisGame != '\0') {
       D2UnitDataPlayerStrc* pPlayerData;
       pGame = pQuestArgs->pGame;
-      pPlayerData = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer);
-      pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+      pPlayerData = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer);
+      pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
       /* GetQuestState(player, Q1 DenOfEvil, QUESTSTATE_Completed=0): is Q1 fully done
                          for self player? */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_DenOfEvil, QUESTSTATE_Completed);
       if (!bQuestState) {
@@ -68,13 +68,13 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
 
 // A1Q7 StatusFilter: always returns false. This hidden Akara-gossip slot has no quest-log/status-panel entry, so it never reports a displayable status. Trivial stub.
 // 1.14d mac: 00220476
-bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode) {
+bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, ::UNIT * pUnit, D2BitBufferStrc * pBitBuffer, D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode) {
     return false;
 }
 
 // A1Q7 ActiveFilter: decides whether this slot's Akara gossip is "active" (selectable). Mirror of Callback_00's gate. Active (return true) ONLY when target is Akara (0x10a), Q1 DenOfEvil is past intro, Q1 not flagged JustCompleted-in-game (record state 0xd), and for THIS player Q1 is not Completed/JustCompleted/RewardAwaits — i.e. while the Den of Evil quest is still open. Once Q1 is finished, returns false and Akara stops offering this chatter. Reads only; writes no state.
 // 1.14d mac: 0022047d
-bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx) {
+bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, ::UNIT * pUnit, D2BitBufferStrc * pBitBuffer, ::UNIT * pUnitEx) {
     int nQ1RecordState;
     D2UnitDataPlayerStrc* pPlayerData;
     BOOL bQuestState;
@@ -83,14 +83,14 @@ bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassI
     if (nTargetClassId == 0x10a) {
       D2QuestDataStrc* pQ1Data;
       pQ1Data = GetQuestDataByQuestNoInternal(pQuestData->pGame, QUESTINT_DenOfEvil);
-      /* If not introduction to Q1 */ if (pQ1Data->bIsNotIntroduction != '\0') {
+      /* If not introduction to Q1 */ if (pQ1Data->bInThisGame != '\0') {
         /* GetQuestRecordState(Q1 DenOfEvil, 0xd): game-wide JustCompleted-in-game
                          flag; if set, gossip inactive. */ /* Check if game quest state for Q1 contains 13 (completed and reward used in
                          same game ?) */ nQ1RecordState = GetQuestRecordState(pQuestData->pGame, QUEST_DenOfEvil, 0xd);
         /* If yes ? */ if (!nQ1RecordState) {
           pGame = pQuestData->pGame;
-          pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-          pPlayerBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+          pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
+          pPlayerBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
           /* GetQuestState(player, Q1 DenOfEvil, QUESTSTATE_Completed=0): Q1 fully done
                          for self player? */ bQuestState = D2Common::QuestRecord::GetQuestState(pPlayerBitBuffer, QUEST_DenOfEvil, QUESTSTATE_Completed);
           /* If NPC quest 1 state is different of just completed, completed, reward
@@ -117,15 +117,15 @@ bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassI
 // 1.14d mac: 002202ad
 void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     memset(&pQuestData->sStateFunctions, 0, sizeof(pQuestData->sStateFunctions));
-    pQuestData->sStateFunctions.fpQuestStateHandler[0] = NpcActivateCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[8] = MonsterKilledCallback;
+    pQuestData->sStateFunctions.pCallback[0] = NpcActivateCallback;
+    pQuestData->sStateFunctions.pCallback[8] = MonsterKilledCallback;
     pQuestData->pNpcMessages = A1Q7::aNpcGossipData;
     pQuestData->bIsActive = '\x01';
     pQuestData->nStateFlag = 0;
     pQuestData->nStateFlagPrev = 0;
-    pQuestData->nQuestIdReal = QUEST_UnknownDuplicate2;
-    pQuestData->fpStatusFilter = StatusFilter;
-    pQuestData->fpActiveFilter = ActiveFilter;
+    pQuestData->eFilter = QUEST_UnknownDuplicate2;
+    pQuestData->pStatusFilter = StatusFilter;
+    pQuestData->pActiveFilter = ActiveFilter;
 }
 
 }}}} // namespace D2Game::Quests::QUESTS::A1Q7

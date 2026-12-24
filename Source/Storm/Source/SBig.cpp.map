@@ -422,7 +422,7 @@
           "ECX:4"
         ],
         [
-          "nValue",
+          "count",
           "Stack[0x4]:4"
         ]
       ]
@@ -3028,15 +3028,15 @@
       "dh": "57fc947d",
       "paramStorage": [
         [
-          "pResult",
+          "a",
           "Stack[0x4]:4"
         ],
         [
-          "pBigA",
+          "b",
           "Stack[0x8]:4"
         ],
         [
-          "pBigB",
+          "c",
           "Stack[0xc]:4"
         ]
       ]
@@ -3061,15 +3061,15 @@
       "dh": "6e39dec3",
       "paramStorage": [
         [
-          "pResult",
+          "a",
           "Stack[0x4]:4"
         ],
         [
-          "pBigA",
+          "b",
           "Stack[0x8]:4"
         ],
         [
-          "pBigB",
+          "c",
           "Stack[0xc]:4"
         ]
       ]
@@ -3095,11 +3095,11 @@
       "dh": "27ba7b4b",
       "paramStorage": [
         [
-          "pDst",
+          "a",
           "Stack[0x4]:4"
         ],
         [
-          "pSrc",
+          "b",
           "Stack[0x8]:4"
         ]
       ]
@@ -3124,11 +3124,11 @@
       "dh": "62e89266",
       "paramStorage": [
         [
-          "pDstBignum",
+          "a",
           "Stack[0x4]:4"
         ],
         [
-          "pSrcBignum",
+          "b",
           "Stack[0x8]:4"
         ]
       ]
@@ -3185,15 +3185,15 @@
       "dh": "257daaf4",
       "paramStorage": [
         [
-          "pDstBignum",
+          "num",
           "Stack[0x4]:4"
         ],
         [
-          "pSrcBytes",
+          "data",
           "Stack[0x8]:4"
         ],
         [
-          "nByteCount",
+          "bytes",
           "Stack[0xc]:4"
         ]
       ]
@@ -3218,11 +3218,11 @@
       "dh": "d6e7e8a2",
       "paramStorage": [
         [
-          "pDstBignum",
+          "num",
           "Stack[0x4]:4"
         ],
         [
-          "szText",
+          "str",
           "Stack[0x8]:4"
         ]
       ]
@@ -3249,19 +3249,19 @@
       "dh": "745b3072",
       "paramStorage": [
         [
-          "pDstBignum",
+          "num",
           "Stack[0x4]:4"
         ],
         [
-          "pSrc",
+          "data",
           "Stack[0x8]:4"
         ],
         [
-          "nMaxLen",
+          "maxBytes",
           "Stack[0xc]:4"
         ],
         [
-          "pnBytesRead",
+          "bytes",
           "Stack[0x10]:4"
         ]
       ]
@@ -3287,11 +3287,11 @@
       "dh": "09ddf4c4",
       "paramStorage": [
         [
-          "pDstBignum",
+          "num",
           "Stack[0x4]:4"
         ],
         [
-          "dwValue",
+          "val",
           "Stack[0x8]:4"
         ]
       ]
@@ -3316,11 +3316,11 @@
       "dh": "29e9eb22",
       "paramStorage": [
         [
-          "pDstBignum",
+          "a",
           "Stack[0x4]:4"
         ],
         [
-          "pSrcBignum",
+          "b",
           "Stack[0x8]:4"
         ]
       ]
@@ -3345,7 +3345,7 @@
       "dh": "c7605b99",
       "paramStorage": [
         [
-          "pBigNum",
+          "a",
           "Stack[0x4]:4"
         ]
       ]
@@ -3370,7 +3370,7 @@
       "dh": "1939b89e",
       "paramStorage": [
         [
-          "pBigNum",
+          "a",
           "Stack[0x4]:4"
         ]
       ]
@@ -3395,7 +3395,7 @@
       "dh": "c0e3ff14",
       "paramStorage": [
         [
-          "pBigNum",
+          "a",
           "Stack[0x4]:4"
         ]
       ]
@@ -3423,7 +3423,7 @@
       "dh": "0a4ff6ad",
       "paramStorage": [
         [
-          "ppBigData",
+          "num",
           "Stack[0x4]:4"
         ]
       ]
@@ -3448,11 +3448,11 @@
       "dh": "21097589",
       "paramStorage": [
         [
-          "pResult",
+          "a",
           "Stack[0x4]:4"
         ],
         [
-          "pBigSrc",
+          "b",
           "Stack[0x8]:4"
         ]
       ]
@@ -3477,15 +3477,15 @@
       "dh": "b1eb07bf",
       "paramStorage": [
         [
-          "pResult",
+          "a",
           "Stack[0x4]:4"
         ],
         [
-          "pBigA",
+          "b",
           "Stack[0x8]:4"
         ],
         [
-          "pBigB",
+          "c",
           "Stack[0xc]:4"
         ]
       ]
@@ -3511,11 +3511,11 @@
       "dh": "3096bdc4",
       "paramStorage": [
         [
-          "pResult",
+          "a",
           "Stack[0x4]:4"
         ],
         [
-          "nBitIndex",
+          "b",
           "Stack[0x8]:4"
         ]
       ]
@@ -3540,7 +3540,7 @@
       "dh": "ea378b48",
       "paramStorage": [
         [
-          "pResult",
+          "a",
           "Stack[0x4]:4"
         ]
       ]
@@ -3566,7 +3566,7 @@
       "dh": "ba329545",
       "paramStorage": [
         [
-          "pResult",
+          "a",
           "Stack[0x4]:4"
         ]
       ]
@@ -3592,15 +3592,15 @@
       "dh": "d1094175",
       "paramStorage": [
         [
-          "pnDst",
+          "a",
           "Stack[0x4]:4"
         ],
         [
-          "pnSrc",
+          "b",
           "Stack[0x8]:4"
         ],
         [
-          "nShift",
+          "c",
           "Stack[0xc]:4"
         ]
       ]
@@ -3626,15 +3626,15 @@
       "dh": "9a932519",
       "paramStorage": [
         [
-          "pnDst",
+          "a",
           "Stack[0x4]:4"
         ],
         [
-          "pnSrc",
+          "b",
           "Stack[0x8]:4"
         ],
         [
-          "nShift",
+          "c",
           "Stack[0xc]:4"
         ]
       ]
@@ -3659,15 +3659,15 @@
       "dh": "353d644e",
       "paramStorage": [
         [
-          "pResult",
+          "a",
           "Stack[0x4]:4"
         ],
         [
-          "pBigA",
+          "b",
           "Stack[0x8]:4"
         ],
         [
-          "pBigB",
+          "c",
           "Stack[0xc]:4"
         ]
       ]
@@ -3696,15 +3696,15 @@
       "dh": "3847b5e5",
       "paramStorage": [
         [
-          "pBigData",
+          "num",
           "Stack[0x4]:4"
         ],
         [
-          "pDestArray",
+          "array",
           "Stack[0x8]:4"
         ],
         [
-          "bAppend",
+          "append",
           "Stack[0xc]:4"
         ]
       ]
@@ -3731,19 +3731,19 @@
       "dh": "df2a3f66",
       "paramStorage": [
         [
-          "pBigData",
+          "num",
           "Stack[0x4]:4"
         ],
         [
-          "pDest",
+          "data",
           "Stack[0x8]:4"
         ],
         [
-          "nMaxBytes",
+          "maxBytes",
           "Stack[0xc]:4"
         ],
         [
-          "pnSize",
+          "bytes",
           "Stack[0x10]:4"
         ]
       ]
@@ -3770,15 +3770,15 @@
       "dh": "15060983",
       "paramStorage": [
         [
-          "pBigData",
+          "num",
           "Stack[0x4]:4"
         ],
         [
-          "ppBufferOut",
+          "data",
           "Stack[0x8]:4"
         ],
         [
-          "pnSizeOut",
+          "bytes",
           "Stack[0xc]:4"
         ]
       ]
@@ -3806,15 +3806,15 @@
       "dh": "37eed830",
       "paramStorage": [
         [
-          "pBigData",
+          "num",
           "Stack[0x4]:4"
         ],
         [
-          "pDestArray",
+          "array",
           "Stack[0x8]:4"
         ],
         [
-          "bAppend",
+          "append",
           "Stack[0xc]:4"
         ]
       ]
@@ -3841,15 +3841,15 @@
       "dh": "bf834ff7",
       "paramStorage": [
         [
-          "pBigData",
+          "num",
           "Stack[0x4]:4"
         ],
         [
-          "szText",
+          "str",
           "Stack[0x8]:4"
         ],
         [
-          "nDestLen",
+          "chars",
           "Stack[0xc]:4"
         ]
       ]
@@ -3875,11 +3875,11 @@
       "dh": "26428946",
       "paramStorage": [
         [
-          "pBigData",
+          "num",
           "Stack[0x4]:4"
         ],
         [
-          "ppStringOut",
+          "str",
           "Stack[0x8]:4"
         ]
       ]
@@ -3907,15 +3907,15 @@
       "dh": "7501bf39",
       "paramStorage": [
         [
-          "pBigData",
+          "num",
           "Stack[0x4]:4"
         ],
         [
-          "pDestArray",
+          "array",
           "Stack[0x8]:4"
         ],
         [
-          "bAppend",
+          "append",
           "Stack[0xc]:4"
         ]
       ]
@@ -3942,19 +3942,19 @@
       "dh": "c0caeed0",
       "paramStorage": [
         [
-          "pBigData",
+          "num",
           "Stack[0x4]:4"
         ],
         [
-          "pDest",
+          "data",
           "Stack[0x8]:4"
         ],
         [
-          "nMaxBytes",
+          "maxBytes",
           "Stack[0xc]:4"
         ],
         [
-          "pnSize",
+          "bytes",
           "Stack[0x10]:4"
         ]
       ]
@@ -3981,15 +3981,15 @@
       "dh": "521cf27a",
       "paramStorage": [
         [
-          "pBigData",
+          "num",
           "Stack[0x4]:4"
         ],
         [
-          "ppBufferOut",
+          "data",
           "Stack[0x8]:4"
         ],
         [
-          "pnSizeOut",
+          "bytes",
           "Stack[0xc]:4"
         ]
       ]
@@ -4014,15 +4014,15 @@
       "dh": "4e6e72e2",
       "paramStorage": [
         [
-          "pResult",
+          "a",
           "Stack[0x4]:4"
         ],
         [
-          "pBigA",
+          "b",
           "Stack[0x8]:4"
         ],
         [
-          "pBigB",
+          "c",
           "Stack[0xc]:4"
         ]
       ]
@@ -4361,7 +4361,7 @@
       "dh": "c9f65c88",
       "paramStorage": [
         [
-          "pBigData",
+          "num",
           "Stack[0x4]:4"
         ]
       ]
@@ -4387,15 +4387,15 @@
       "dh": "234b63aa",
       "paramStorage": [
         [
-          "pResult",
+          "a",
           "Stack[0x4]:4"
         ],
         [
-          "pBigA",
+          "b",
           "Stack[0x8]:4"
         ],
         [
-          "pBigB",
+          "c",
           "Stack[0xc]:4"
         ]
       ]
@@ -4420,15 +4420,15 @@
       "dh": "943695ff",
       "paramStorage": [
         [
-          "pResult",
+          "a",
           "Stack[0x4]:4"
         ],
         [
-          "pBigA",
+          "b",
           "Stack[0x8]:4"
         ],
         [
-          "pBigB",
+          "c",
           "Stack[0xc]:4"
         ]
       ]
@@ -4454,15 +4454,15 @@
       "dh": "b9b42925",
       "paramStorage": [
         [
-          "pResult",
+          "a",
           "Stack[0x4]:4"
         ],
         [
-          "pBigA",
+          "b",
           "Stack[0x8]:4"
         ],
         [
-          "pBigB",
+          "c",
           "Stack[0xc]:4"
         ]
       ]
@@ -4487,15 +4487,15 @@
       "dh": "c6a2792b",
       "paramStorage": [
         [
-          "pResult",
+          "a",
           "Stack[0x4]:4"
         ],
         [
-          "pBigA",
+          "b",
           "Stack[0x8]:4"
         ],
         [
-          "pBigB",
+          "c",
           "Stack[0xc]:4"
         ]
       ]
@@ -4520,19 +4520,19 @@
       "dh": "020e6423",
       "paramStorage": [
         [
-          "pResult",
+          "a",
           "Stack[0x4]:4"
         ],
         [
-          "pBigA",
+          "b",
           "Stack[0x8]:4"
         ],
         [
-          "pBigB",
+          "c",
           "Stack[0xc]:4"
         ],
         [
-          "pModulus",
+          "d",
           "Stack[0x10]:4"
         ]
       ]
@@ -4558,15 +4558,15 @@
       "dh": "3970d11a",
       "paramStorage": [
         [
-          "pResult",
+          "a",
           "Stack[0x4]:4"
         ],
         [
-          "pBigBase",
+          "b",
           "Stack[0x8]:4"
         ],
         [
-          "nExponent",
+          "c",
           "Stack[0xc]:4"
         ]
       ]
@@ -4591,15 +4591,15 @@
       "dh": "a4e4eda5",
       "paramStorage": [
         [
-          "pResult",
+          "a",
           "Stack[0x4]:4"
         ],
         [
-          "pModulus",
+          "b",
           "Stack[0x8]:4"
         ],
         [
-          "pInput",
+          "seed",
           "Stack[0xc]:4"
         ]
       ]
@@ -4624,11 +4624,11 @@
       "dh": "ca3de515",
       "paramStorage": [
         [
-          "pResult",
+          "a",
           "Stack[0x4]:4"
         ],
         [
-          "pBigSrc",
+          "b",
           "Stack[0x8]:4"
         ]
       ]
@@ -4747,15 +4747,15 @@
       "dh": "c21dfb1c",
       "paramStorage": [
         [
-          "pResult",
+          "a",
           "Stack[0x4]:4"
         ],
         [
-          "pInput",
+          "b",
           "Stack[0x8]:4"
         ],
         [
-          "pModulus",
+          "c",
           "Stack[0xc]:4"
         ]
       ]
@@ -4780,19 +4780,19 @@
       "dh": "1cf774d5",
       "paramStorage": [
         [
-          "pResult",
+          "a",
           "Stack[0x4]:4"
         ],
         [
-          "pBase",
+          "b",
           "Stack[0x8]:4"
         ],
         [
-          "pExponent",
+          "c",
           "Stack[0xc]:4"
         ],
         [
-          "pModulus",
+          "d",
           "Stack[0x10]:4"
         ]
       ]
@@ -4861,7 +4861,7 @@
       "dh": "30408539",
       "paramStorage": [
         [
-          "pBigNum",
+          "a",
           "Stack[0x4]:4"
         ]
       ]
@@ -4941,19 +4941,19 @@
       "dh": "4faedebc",
       "paramStorage": [
         [
-          "pResult",
+          "a",
           "Stack[0x4]:4"
         ],
         [
-          "nBitLength",
+          "b",
           "Stack[0x8]:4"
         ],
         [
-          "pLowerBound",
+          "c",
           "Stack[0xc]:4"
         ],
         [
-          "pCoprimeWith",
+          "d",
           "Stack[0x10]:4"
         ]
       ]

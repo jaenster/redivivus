@@ -156,16 +156,16 @@ void SpinnerImplementation::Draw() {
 
     memset(&sGfxData, 0, sizeof(sGfxData));
     sGfxData.pDC6 = this->pDC6;
-    sGfxData.nFrameNumber = this->bUpPressed * 2;
+    sGfxData.dwCel = this->bUpPressed * 2;
     sGfxData.nDirection = 0;
     D2gfx::D2GFX::DrawImage(&sGfxData, this->nUpButtonX, this->nUpButtonY, -1, DRAW_SOLID, nullptr);
-    sGfxData.nFrameNumber = this->bDownPressed * 2 + 1;
+    sGfxData.dwCel = this->bDownPressed * 2 + 1;
     D2gfx::D2GFX::DrawImage(&sGfxData, this->nDownButtonX, this->nDownButtonY, -1, DRAW_SOLID, nullptr);
 }
 
-BOOL SpinnerImplementation::IsMouseOnUpButton(D2UIMouseMsgStrc * pMsg) {
-    uint32_t nMouseX = (uint32_t)pMsg->uLParam.sMousePos.nMouseX;
-    uint32_t nMouseY = (uint32_t)pMsg->uLParam.sMousePos.nMouseY;
+BOOL SpinnerImplementation::IsMouseOnUpButton(PARAMS * pMsg) {
+    uint32_t nMouseX = (uint32_t)pMsg->lparam.sMousePos.nMouseX;
+    uint32_t nMouseY = (uint32_t)pMsg->lparam.sMousePos.nMouseY;
     if ((int)nMouseX > this->nUpButtonX && (int)nMouseX < this->nButtonWidth + this->nUpButtonX && (int)nMouseY > this->nUpButtonY - this->nButtonHeight && (int)nMouseY <= this->nUpButtonY) {
       return 1;
     }
@@ -173,9 +173,9 @@ BOOL SpinnerImplementation::IsMouseOnUpButton(D2UIMouseMsgStrc * pMsg) {
     return 0;
 }
 
-BOOL SpinnerImplementation::IsMouseOnDownButton(D2UIMouseMsgStrc * pMsg) {
-    uint32_t nMouseX = (uint32_t)pMsg->uLParam.sMousePos.nMouseX;
-    uint32_t nMouseY = (uint32_t)pMsg->uLParam.sMousePos.nMouseY;
+BOOL SpinnerImplementation::IsMouseOnDownButton(PARAMS * pMsg) {
+    uint32_t nMouseX = (uint32_t)pMsg->lparam.sMousePos.nMouseX;
+    uint32_t nMouseY = (uint32_t)pMsg->lparam.sMousePos.nMouseY;
     if ((int)nMouseX > this->nDownButtonX && (int)nMouseX < this->nButtonWidth + this->nDownButtonX && (int)nMouseY > this->nDownButtonY - this->nButtonHeight && (int)nMouseY < this->nDownButtonY) {
       return 1;
     }
@@ -234,9 +234,9 @@ int SpinnerImplementation::GetRepeatDelta() {
 }
 
 // 1.14d mac: 000ee874 D2Client::UI::Spinner::SpinnerImplementation::OnMouseWheel
-int SpinnerImplementation::OnMouseWheel(D2UIMouseMsgStrc * pMsg) {
+int SpinnerImplementation::OnMouseWheel(PARAMS * pMsg) {
     short int nWheelDelta;
-    nWheelDelta = *(short int*)((intptr_t)&pMsg->nWParam + 2);
+    nWheelDelta = *(short int*)((intptr_t)&pMsg->wparam + 2);
     if (nWheelDelta > 0) {
       this->bUpPressed = 1;
       this->bDownPressed = 0;
@@ -251,18 +251,18 @@ int SpinnerImplementation::OnMouseWheel(D2UIMouseMsgStrc * pMsg) {
 
     this->bSingleStep = 1;
     consume_wheel:
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
     return 1;
 }
 
 // 1.14d mac: 000ee8d2 D2Client::UI::Spinner::SpinnerImplementation::OnMouseDown
-int SpinnerImplementation::OnMouseDown(D2UIMouseMsgStrc * pMsg) {
+int SpinnerImplementation::OnMouseDown(PARAMS * pMsg) {
     DWORD dwNow;
     this->bMouseCaptured = 1;
-    int32_t nMouseX = (int32_t)pMsg->uLParam.sMousePos.nMouseX;
-    int32_t nMouseY = (int32_t)pMsg->uLParam.sMousePos.nMouseY;
+    int32_t nMouseX = (int32_t)pMsg->lparam.sMousePos.nMouseX;
+    int32_t nMouseY = (int32_t)pMsg->lparam.sMousePos.nMouseY;
     if (nMouseX > this->nUpButtonX && nMouseX < this->nButtonWidth + this->nUpButtonX && nMouseY > this->nUpButtonY - this->nButtonHeight && nMouseY <= this->nUpButtonY) {
       dwNow = GetTickCount();
       this->dwPressStartTick = dwNow;
@@ -273,8 +273,8 @@ int SpinnerImplementation::OnMouseDown(D2UIMouseMsgStrc * pMsg) {
       return 1;
     }
 
-    uint32_t nCursorX = LOWORD(pMsg->uLParam.nLParam); // steer-ok: windef.h LOWORD, both words are read again here
-    uint32_t nCursorY = HIWORD(pMsg->uLParam.nLParam); // steer-ok: windef.h HIWORD
+    uint32_t nCursorX = LOWORD(pMsg->lparam.nLParam); // steer-ok: windef.h LOWORD, both words are read again here
+    uint32_t nCursorY = HIWORD(pMsg->lparam.nLParam); // steer-ok: windef.h HIWORD
     if ((int)nCursorX > this->nDownButtonX && (int)nCursorX < this->nButtonWidth + this->nDownButtonX && (int)nCursorY > this->nDownButtonY - this->nButtonHeight && (int)nCursorY < this->nDownButtonY) {
       dwNow = GetTickCount();
       this->dwPressStartTick = dwNow;
@@ -289,7 +289,7 @@ int SpinnerImplementation::OnMouseDown(D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 000ee94a D2Client::UI::Spinner::SpinnerImplementation::OnMouseUp
-int SpinnerImplementation::OnMouseUp(D2UIMouseMsgStrc * pMsg) {
+int SpinnerImplementation::OnMouseUp(PARAMS * pMsg) {
     if (this->bMouseCaptured) {
       this->nRepeatStep = 0;
       this->bMouseCaptured = 0;
@@ -307,32 +307,32 @@ int SpinnerImplementation::OnMouseUp(D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 000ee98a D2Client::UI::Spinner::SpinnerImplementation::OnChar
-int SpinnerImplementation::OnChar(D2UIMouseMsgStrc * pMsg) {
+int SpinnerImplementation::OnChar(PARAMS * pMsg) {
     return 0;
 }
 
 // 1.14d mac: 000ee992 D2Client::UI::Spinner::SpinnerImplementation::OnMouseMove
-int SpinnerImplementation::OnMouseMove(D2UIMouseMsgStrc * pMsg) {
+int SpinnerImplementation::OnMouseMove(PARAMS * pMsg) {
     return 0;
 }
 
 // 1.14d mac: 000ee99a D2Client::UI::Spinner::SpinnerImplementation::OnUpArrow
-int SpinnerImplementation::OnUpArrow(D2UIMouseMsgStrc * pMsg) {
+int SpinnerImplementation::OnUpArrow(PARAMS * pMsg) {
     return 0;
 }
 
 // 1.14d mac: 000ee9a2 D2Client::UI::Spinner::SpinnerImplementation::OnDownArrow
-int SpinnerImplementation::OnDownArrow(D2UIMouseMsgStrc * pMsg) {
+int SpinnerImplementation::OnDownArrow(PARAMS * pMsg) {
     return 0;
 }
 
 // 1.14d mac: 000ee9aa D2Client::UI::Spinner::SpinnerImplementation::OnRightArrow
-int SpinnerImplementation::OnRightArrow(D2UIMouseMsgStrc * pMsg) {
+int SpinnerImplementation::OnRightArrow(PARAMS * pMsg) {
     return 0;
 }
 
 // 1.14d mac: 000ee9b2 D2Client::UI::Spinner::SpinnerImplementation::OnLeftArrow
-int SpinnerImplementation::OnLeftArrow(D2UIMouseMsgStrc * pMsg) {
+int SpinnerImplementation::OnLeftArrow(PARAMS * pMsg) {
     return 0;
 }
 
@@ -355,7 +355,7 @@ SpinnerImplementation::SpinnerImplementation(int nPosX, int nPosY, BOOL bHorizon
     memset(&sGfxData, 0, sizeof(sGfxData));
     sGfxData.pDC6 = pImage;
     sGfxData.nDirection = 0;
-    sGfxData.nFrameNumber = 0;
+    sGfxData.dwCel = 0;
     DC6Block* pDC6Block = D2CMP::SRC::CelCmp::GetDC6BlockFromGfxData(&sGfxData);
     nButtonHeight = D2CMP::SRC::CelCmp::GetDC6Height(pDC6Block);
     nButtonWidth = D2CMP::SRC::CelCmp::GetDC6Width(pDC6Block);

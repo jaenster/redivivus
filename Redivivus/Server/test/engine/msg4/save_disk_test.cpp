@@ -70,7 +70,7 @@ TEST_CASE("msg4: an offline load of a character without a .d2s file answers 0xe"
     // sReadAndLoadSaveFile leaves no unit and LoadPlayerFromDisk answers 0xe.
     char szName[24];
     strcpy(szName, "Msg4#NoSuchSave#");
-    D2UnitStrc * pLoaded = tPlayer.pUnit;
+    UNIT * pLoaded = tPlayer.pUnit;
     CHECK(PlayerSave::LoadOrCreatePlayerUnit(tPlayer.pGame, tPlayer.pClient, szName, 1, &pLoaded, nullptr, 0, 0) == 0xe);
     CHECK(pLoaded == nullptr);
 }

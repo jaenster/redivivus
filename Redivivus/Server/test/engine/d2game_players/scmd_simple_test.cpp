@@ -5,7 +5,7 @@
 // 1.14d client reads. Sizes are docs/packets.md's S->C table (the client parser's
 // NET_D2GS_CLIENT_INCOMING_SIZE); field offsets are the client handlers' reads listed per opcode in
 // docs/packets/scmd-world.md, scmd-items-ui.md and gap.md. None needs the tables.
-#include "Source/D2Client/D2ClientStrc.h"
+#include "Source/D2Client/SCLIENT.h"
 #include "Source/D2Game/Game/Clients.h"
 #include "Source/D2Game/Game/SCmd.h"
 #include "Redivivus/Server/test/engine/engine_test.h"
@@ -21,7 +21,7 @@ namespace SCmd = D2Game::GAME::SCmd;
 
 // A client with no game; the queued bytes land in its one free packet list.
 struct Capture {
-    D2ClientStrc sClient;
+    SCLIENT sClient;
     D2PacketListStrc sList;
 
     Capture() { Reset(); }
@@ -342,7 +342,7 @@ TEST_CASE("d2game scmd: 0x8F pong is the opcode and 32 zero bytes") {
 
 TEST_CASE("d2game scmd: item packets with no unit carry type 6 and guid -1") {
     Capture c;
-    // 0x42 DESTROYHANDITEM, 6: type @1, guid @2; no unit is UNIT_COUNT (6) and -1.
+    // 0x42 DESTROYHANDITEM, 6: type @1, guid @2; no unit is NUM_UNITTYPE (6) and -1.
     SCmd::SendDestroyHandItem(&c.sClient, nullptr);
     CHECK(c.Take() == Bytes().u8(0x42).u8(6).u32(0xffffffff).a);
     // 0x47 ITEMUPDATEMODIFIERS, 11: type @1, byte @2, guid @3, then zeros.
@@ -451,8 +451,8 @@ TEST_CASE("d2game scmd: 0x26 chat is the header, the name and the message, each 
 TEST_CASE("d2game scmd: 0x59 new player unit carries guid, class, name and position") {
     ENGINE_TEST_REQUIRE_DATA();  // looks the guid up in the client's game
     Capture c;
-    c.sClient.pGame = EngineTest::SharedGame();
-    REQUIRE(c.sClient.pGame != nullptr);
+    c.sClient.ptGame = EngineTest::SharedGame();
+    REQUIRE(c.sClient.ptGame != nullptr);
     // 0x59 NEWPLAYERUNIT, 26: guid @1, class @5, name[16] @6, x @22, y @24 (SCmdNewPlayerUnit 0045e4c0).
     char szName[16] = "Somebody";
     SCmd::SendAssignPlayer(&c.sClient, 0x7ffffff0, 3, szName, 5100, 5200);

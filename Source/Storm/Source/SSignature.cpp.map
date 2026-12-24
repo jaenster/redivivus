@@ -82,7 +82,7 @@
           "EDX:4"
         ],
         [
-          "pBuffer",
+          "data",
           "Stack[0x4]:4"
         ],
         [
@@ -109,7 +109,7 @@
         "__security_check_cookie"
       ],
       "usedTypes": [
-        "D2Sha1ContextStrc",
+        "Sha1",
         "uint32_t",
         "uint8_t"
       ],
@@ -145,8 +145,8 @@
         "Sha1Init"
       ],
       "usedTypes": [
-        "D2SsigContextStrc",
-        "D2SsigContextStrc *",
+        "SSignatureData",
+        "SSignatureData *",
         "uint32_t",
         "uint8_t"
       ],
@@ -180,7 +180,7 @@
         "VerifyStreamGetSignatureLength"
       ],
       "usedTypes": [
-        "D2SsigContextStrc",
+        "SSignatureData",
         "uint32_t"
       ],
       "dh": "09532965",
@@ -208,7 +208,7 @@
         "SMemMove"
       ],
       "usedTypes": [
-        "D2SsigContextStrc",
+        "SSignatureData",
         "uint32_t",
         "uint8_t"
       ],
@@ -298,35 +298,35 @@
       "dh": "1c45aa38",
       "paramStorage": [
         [
-          "pData",
+          "data",
           "ECX:4"
         ],
         [
-          "pnDataLen",
+          "size",
           "EDX:4"
         ],
         [
-          "pModulusBytes",
+          "modulus",
           "Stack[0x4]:4"
         ],
         [
-          "nKeySize",
+          "modulusSize",
           "Stack[0x8]:4"
         ],
         [
-          "pPrivateExponent",
+          "privExponent",
           "Stack[0xc]:4"
         ],
         [
-          "nPrivateExponentLen",
+          "privExponentSize",
           "Stack[0x10]:4"
         ],
         [
-          "pPublicExponent",
+          "pubExponent",
           "Stack[0x14]:4"
         ],
         [
-          "nPublicExponentLen",
+          "pubExponentSize",
           "Stack[0x18]:4"
         ]
       ]
@@ -356,7 +356,7 @@
       ],
       "usedTypes": [
         "BigData",
-        "D2SsigContextStrc",
+        "SSignatureData",
         "uint32_t"
       ],
       "dh": "e20abb0b",
@@ -398,27 +398,27 @@
       "dh": "efbca9d9",
       "paramStorage": [
         [
-          "pData",
+          "data",
           "ECX:4"
         ],
         [
-          "nDataLen",
+          "size",
           "EDX:4"
         ],
         [
-          "pModulusBytes",
+          "modulus",
           "Stack[0x4]:4"
         ],
         [
-          "nModulusLen",
+          "modulusSize",
           "Stack[0x8]:4"
         ],
         [
-          "pExponentBytes",
+          "pubExponent",
           "Stack[0xc]:4"
         ],
         [
-          "nExponentLen",
+          "pubExponentSize",
           "Stack[0x10]:4"
         ]
       ]
@@ -444,19 +444,19 @@
       "dh": "080df563",
       "paramStorage": [
         [
-          "pbData",
+          "buffer",
           "ECX:4"
         ],
         [
-          "nLength",
+          "len",
           "EDX:4"
         ],
         [
-          "pdwCrc",
+          "pcrc",
           "Stack[0x4]:4"
         ],
         [
-          "byFlags",
+          "stage",
           "Stack[0x8]:1"
         ]
       ]

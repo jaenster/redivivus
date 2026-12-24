@@ -163,13 +163,13 @@ namespace {
 // act-head sequence filters run (Den of Evil, Radament's Lair, The Golden Bird, The Fallen Angel,
 // Siege on Haggorath). The rest of that function only sends the joiner its packets.
 void PickQuestSet(::SGAMEDATA * pGame) {
-    pGame->pQuestControl->bPickedSet = 1;
+    pGame->hsQuestList->bPickedSet = 1;
     static const eD2QuestsInternal aHeads[] = {QUESTINT_DenOfEvil, QUESTINT_RadamentsLair, QUESTINT_TheGoldenBird,
                                                QUESTINT_TheFallenAngel, QUESTINT_SiegeOnHaggorath};
     for (eD2QuestsInternal nQuest : aHeads) {
         D2QuestDataStrc * pQuest = D2Game::Quests::QUESTS::GetQuestDataByQuestNoInternal(pGame, nQuest);
-        if (pQuest && pQuest->fpSequenceFilter) {
-            pQuest->fpSequenceFilter(pQuest);
+        if (pQuest && pQuest->pSequence) {
+            pQuest->pSequence(pQuest);
         }
     }
 }

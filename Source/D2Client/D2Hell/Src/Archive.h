@@ -22,37 +22,37 @@ struct StormLinkedListStrc;
 
 // Data types
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client) || defined(D2_MODULE_Storm)
-struct SMemBlockDetailsStrc {
-    /* 0x00 */ DWORD dwSize; // set to sizeof by the caller (0x1c on x86), SMemFindNextBlock checks it
-    /* 0x04 */ void * pBlock;
-    /* 0x08 */ BOOL bAllocated;
-    /* 0x0C */ BOOL bValid;
-    /* 0x10 */ int nBlockSize;
-    /* 0x14 */ int nOverhead;
+struct SMEMBLOCKDETAILS {
+    /* 0x00 */ DWORD size; // set to sizeof by the caller (0x1c on x86), SMemFindNextBlock checks it
+    /* 0x04 */ void * ptr;
+    /* 0x08 */ BOOL allocated;
+    /* 0x0C */ BOOL valid;
+    /* 0x10 */ int bytes;
+    /* 0x14 */ int overhead;
     /* 0x18 */ uint32_t dwField18;
 };
 
 #endif // D2_MODULE_D2Client
-#ifndef D2_DEFINED_SMemHeapDetailsStrc
-#define D2_DEFINED_SMemHeapDetailsStrc
-struct SMemHeapDetailsStrc {
-    /* 0x000 */ uint32_t dwSize; // set to sizeof by the caller (0x128)
-    /* 0x004 */ uint32_t hHeap;
-    /* 0x008 */ char szFilename[260];
-    /* 0x10C */ int32_t nLineNumber;
-    /* 0x110 */ uint32_t nRegions;
-    /* 0x114 */ uint32_t dwCommittedBytes;
-    /* 0x118 */ uint32_t dwReservedBytes;
-    /* 0x11C */ uint32_t dwMaximumSize;
-    /* 0x120 */ uint32_t nAllocatedBlocks;
-    /* 0x124 */ uint32_t dwAllocatedBytes; // summed per region like the fields before it
+#ifndef D2_DEFINED_SMEMHEAPDETAILS
+#define D2_DEFINED_SMEMHEAPDETAILS
+struct SMEMHEAPDETAILS {
+    /* 0x000 */ uint32_t size; // set to sizeof by the caller (0x128)
+    /* 0x004 */ uint32_t handle;
+    /* 0x008 */ char filename[260];
+    /* 0x10C */ int32_t linenumber;
+    /* 0x110 */ uint32_t regions;
+    /* 0x114 */ uint32_t committedbytes;
+    /* 0x118 */ uint32_t reservedbytes;
+    /* 0x11C */ uint32_t maximumsize;
+    /* 0x120 */ uint32_t allocatedblocks;
+    /* 0x124 */ uint32_t allocatedbytes; // summed per region like the fields before it
 };
 
-#endif // D2_DEFINED_SMemHeapDetailsStrc
+#endif // D2_DEFINED_SMEMHEAPDETAILS
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
 D2_PACKED_BEGIN struct __attribute__((packed)) TALLOCREC {
     /* 0x00 */ TSLink<TALLOCREC> m_link;
-    /* 0x08 */ SMemHeapDetailsStrc sHeapDetails;
+    /* 0x08 */ SMEMHEAPDETAILS sHeapDetails;
 }; D2_PACKED_END
 
 #endif // D2_MODULE_D2Client

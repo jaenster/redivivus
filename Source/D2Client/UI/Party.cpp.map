@@ -454,7 +454,7 @@
         "FreeClientMemory"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "WCHAR",
         "int32_t",
         "uint32_t"
@@ -499,7 +499,7 @@
         "IsHardcoreCharacter",
         "DrawImage",
         "UnitGetRoom",
-        "DrlgRoomIsRoomInTown",
+        "DungeonTestRoomTown",
         "GetGUID",
         "GetFlag",
         "GetNextRosterPlayer",
@@ -509,7 +509,7 @@
       ],
       "usedTypes": [
         "D2GfxDataStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2RosterStrc",
         "D2UiPartyStrc",
         "int32_t",
@@ -867,7 +867,7 @@
         "GetPlayerUnitUI",
         "UnitGetRoom",
         "GetColorFromCurrentPallete",
-        "DrlgRoomIsRoomInTown",
+        "DungeonTestRoomTown",
         "GetMouseX",
         "GetMouseY",
         "GetRosterLevel",
@@ -886,10 +886,10 @@
         "sRosterDrawPlayerTooltip"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2RosterStrc",
         "D2UiPartyStrc",
-        "D2UnitStrc",
+        "UNIT",
         "WCHAR",
         "int32_t",
         "uint16_t",
@@ -1010,15 +1010,15 @@
         "GetMouseY",
         "GetRosterLevel",
         "UnitGetRoom",
-        "DrlgRoomIsRoomInTown",
+        "DungeonTestRoomTown",
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2RosterStrc",
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "D2UiPartyStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "92d92570",
@@ -1049,7 +1049,7 @@
         "GetRosterPartyId",
         "GetRosterLevel",
         "UnitGetRoom",
-        "DrlgRoomIsRoomInTown",
+        "DungeonTestRoomTown",
         "sClickPartyII",
         "sHandlePartyButtonClick",
         "LeaveParty",
@@ -1058,11 +1058,11 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2RosterStrc",
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "D2UiPartyStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint16_t",
         "uint32_t"
       ],

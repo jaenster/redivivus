@@ -47,32 +47,32 @@ BOOL __fastcall FormsFreeD2WinAnimImage(::D2WinAnimImage * pWinAnimImage) {
     return Src::D2WinMain::FormsFreeControl(&pWinAnimImage->sControl);
 }
 
-// Returns the current animation state (field 0x14) from D2WinAnimImage. Validates form type is FORM_Image (2).
+// Returns the current animation state (field 0x14) from D2WinAnimImage. Validates form type is D2WIN_IMAGE (2).
 // 1.14d mac: 0003e8dd
-int32_t __fastcall GetCurrentState(::D2WinAnimImage * pAnimImage) {
-    if (pAnimImage->sControl.neD2FormType != FORM_Image) {
+int32_t __fastcall GetCurrentState(::D2WinAnimImage * pAnim) {
+    if (pAnim->sControl.eType != D2WIN_IMAGE) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x50);
       exit(-1);
     }
 
-    return pAnimImage->nAnimState;
+    return pAnim->nAnimState;
 }
 
 // Attempts to transition animation from state 3 (loaded) to state 4 (playing). Resets frame counter and updates tick timestamp. Returns 1 if transitioned, 0 if already playing or stopped.
 // 1.14d mac: 0003e91c
-BOOL __fastcall TryAdvanceToPlaying(::D2WinAnimImage * pAnimImage) {
+BOOL __fastcall TryAdvanceToPlaying(::D2WinAnimImage * pAnim) {
     DWORD dwTick;
-    if (pAnimImage->sControl.neD2FormType != FORM_Image) {
+    if (pAnim->sControl.eType != D2WIN_IMAGE) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5c);
       exit(-1);
     }
 
-    int nAnimState = pAnimImage->nAnimState;
+    int nAnimState = pAnim->nAnimState;
     if (nAnimState == 3) {
-      pAnimImage->nAnimState = 4;
-      pAnimImage->nCurrentFrame = 0;
+      pAnim->nAnimState = 4;
+      pAnim->nCurrentFrame = 0;
       dwTick = GetTickCount();
-      pAnimImage->dwAnimStartTick = dwTick;
+      pAnim->dwAnimStartTick = dwTick;
     } else if (!(nAnimState != 2 && nAnimState != 4)) {
       return 0;
     }
@@ -81,18 +81,18 @@ BOOL __fastcall TryAdvanceToPlaying(::D2WinAnimImage * pAnimImage) {
 }
 
 // 1.14d mac: 0003e7e2
-BOOL __fastcall HitTest(::D2WinAnimImage * pAnimImage) {
+BOOL __fastcall HitTest(::D2WinAnimImage * pAnim) {
     D2GfxDataStrc sGfxData;
     int nPosX;
     int nPosY;
-    if (pAnimImage->sControl.neD2FormType != FORM_Image) {
+    if (pAnim->sControl.eType != D2WIN_IMAGE) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x73);
       exit(-1);
     }
 
     int nMouseY = Src::D2WinMain::gptMouse.y;
     int nMouseX = Src::D2WinMain::gptMouse.x;
-    DC6** pFrameEntry = pAnimImage->pAnimFrames[pAnimImage->nAnimState].ppBaseImage;
+    DC6** pFrameEntry = pAnim->pAnimFrames[pAnim->nAnimState].ppBaseImage;
     DC6* pDC6 = 0;
     if (pFrameEntry) {
       pDC6 = *pFrameEntry;
@@ -101,10 +101,10 @@ BOOL __fastcall HitTest(::D2WinAnimImage * pAnimImage) {
     memset(&sGfxData, 0, sizeof(sGfxData));
     sGfxData.pDC6 = pDC6;
     sGfxData.nDirection = 0;
-    sGfxData.nFrameNumber = 0;
+    sGfxData.dwCel = 0;
     DC6Block* pDC6Block = D2CMP::SRC::CelCmp::GetDC6BlockFromGfxData(&sGfxData);
-    nPosX = pAnimImage->sControl.dwPosX;
-    nPosY = pAnimImage->sControl.dwPosY;
+    nPosX = pAnim->sControl.dwPosX;
+    nPosY = pAnim->sControl.dwPosY;
     const int nDC6Width = D2CMP::SRC::CelCmp::GetDC6Width(pDC6Block);
     const int nDC6Height = D2CMP::SRC::CelCmp::GetDC6Height(pDC6Block);
     nMouseX -= D2CMP::SRC::CelCmp::GetDC6OffsetX(pDC6Block);
@@ -116,71 +116,71 @@ BOOL __fastcall HitTest(::D2WinAnimImage * pAnimImage) {
 }
 
 // Per-frame animation update. Advances frame counter, handles state transitions (looping vs one-shot), invokes frame change callbacks. Returns 1 on success.
-static BOOL sUpdateFrame(::D2WinAnimImage * pAnimImage) {
-    if (pAnimImage->sControl.neD2FormType != FORM_Image) {
+static BOOL sUpdateFrame(::D2WinAnimImage * pAnim) {
+    if (pAnim->sControl.eType != D2WIN_IMAGE) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9a);
       exit(-1);
     }
-    if (!pAnimImage->pAnimFrames) {
+    if (!pAnim->pAnimFrames) {
       return FALSE;
     }
 
-    int nAnimState = pAnimImage->nAnimState;
+    int nAnimState = pAnim->nAnimState;
     int nPrevAnimState = nAnimState;
     if (nAnimState == 0 || nAnimState == 1) {
-      nAnimState = HitTest(pAnimImage) != 0;
-      pAnimImage->nAnimState = nAnimState;
+      nAnimState = HitTest(pAnim) != 0;
+      pAnim->nAnimState = nAnimState;
       if (nPrevAnimState != nAnimState) {
         D2ControlMsg sMsg;
-        sMsg.pControl = &pAnimImage->sControl;
+        sMsg.pControl = &pAnim->sControl;
         sMsg.uLParam.bState = nAnimState == 1;
-        if (pAnimImage->pfnOnStateChange) {
-          pAnimImage->pfnOnStateChange(&sMsg);
+        if (pAnim->pfnOnStateChange) {
+          pAnim->pfnOnStateChange(&sMsg);
         }
       }
     }
 
     int nFrames = 1;
-    DC6** ppBaseImage = pAnimImage->pAnimFrames[pAnimImage->nAnimState].ppBaseImage;
+    DC6** ppBaseImage = pAnim->pAnimFrames[pAnim->nAnimState].ppBaseImage;
     if (ppBaseImage && *ppBaseImage) {
       nFrames = D2CMP::SRC::CelCmp::ImageGetFramesCount(*ppBaseImage);
     }
 
-    nAnimState = pAnimImage->nAnimState;
-    switch (pAnimImage->nAnimState) {
+    nAnimState = pAnim->nAnimState;
+    switch (pAnim->nAnimState) {
       case 4:
-        if (pAnimImage->nCurrentFrame >= nFrames - 2) {
-          pAnimImage->nAnimState = 1;
-          pAnimImage->nCurrentFrame = 0;
-          pAnimImage->dwAnimStartTick = GetTickCount();
+        if (pAnim->nCurrentFrame >= nFrames - 2) {
+          pAnim->nAnimState = 1;
+          pAnim->nCurrentFrame = 0;
+          pAnim->dwAnimStartTick = GetTickCount();
         }
         break;
       case 2:
-        if (pAnimImage->nCurrentFrame >= nFrames - 2) {
-          pAnimImage->nAnimState = 3;
-          pAnimImage->nCurrentFrame = 0;
-          pAnimImage->dwAnimStartTick = GetTickCount();
+        if (pAnim->nCurrentFrame >= nFrames - 2) {
+          pAnim->nAnimState = 3;
+          pAnim->nCurrentFrame = 0;
+          pAnim->dwAnimStartTick = GetTickCount();
         }
         break;
     }
 
-    if (nAnimState != pAnimImage->nAnimState) {
-      DC6** ppNewBaseImage = pAnimImage->pAnimFrames[pAnimImage->nAnimState].ppBaseImage;
+    if (nAnimState != pAnim->nAnimState) {
+      DC6** ppNewBaseImage = pAnim->pAnimFrames[pAnim->nAnimState].ppBaseImage;
       if (ppNewBaseImage && *ppNewBaseImage) {
         D2CMP::SRC::CelCmp::ImageGetFramesCount(*ppNewBaseImage);
       }
     }
 
-    if (pAnimImage->nCurrentFrame > nFrames) {
-      pAnimImage->nCurrentFrame = 0;
-      pAnimImage->dwAnimStartTick = GetTickCount();
+    if (pAnim->nCurrentFrame > nFrames) {
+      pAnim->nCurrentFrame = 0;
+      pAnim->dwAnimStartTick = GetTickCount();
     }
 
     return TRUE;
 }
 
 // 1.14d mac: 0003e418 D2Win::D2WinAnimImage::Draw
-BOOL __fastcall Draw(::D2WinAnimImage * pAnimImage) {
+BOOL __fastcall Draw(::D2WinAnimImage * pAnim) {
     DC6Block* pFirstDC6Block;
     int pDC6Block;
     DWORD dwTick;
@@ -190,26 +190,26 @@ BOOL __fastcall Draw(::D2WinAnimImage * pAnimImage) {
     int nFrameCount;
     DC6** pOverlayEntry;
     int32_t nLine;
-    if (pAnimImage->sControl.neD2FormType != FORM_Image) {
+    if (pAnim->sControl.eType != D2WIN_IMAGE) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf9);
       exit(-1);
     }
 
     memset(&sGfxData, 0, sizeof(sGfxData));
     sGfxData.nDirection = 0;
-    if (!(pAnimImage->sControl.pDC6 || pAnimImage->pAnimFrames)) {
+    if (!(pAnim->sControl.pDC6 || pAnim->pAnimFrames)) {
       return 1;
     }
 
-    int32_t nPosX = pAnimImage->sControl.dwPosX;
-    int32_t nPosY = pAnimImage->sControl.dwPosY;
-    sUpdateFrame(pAnimImage);
-    FORMS_AnimFrameStrc* eFrameType = pAnimImage->pAnimFrames;
+    int32_t nPosX = pAnim->sControl.dwPosX;
+    int32_t nPosY = pAnim->sControl.dwPosY;
+    sUpdateFrame(pAnim);
+    FORMS_AnimFrameStrc* eFrameType = pAnim->pAnimFrames;
     DC6* pDC6 = 0;
     DC6* pOverlayDC6 = 0;
     if (eFrameType) {
-      pOverlayEntry = eFrameType[pAnimImage->nAnimState].ppBaseImage;
-      DC6** ppOverlay = eFrameType[pAnimImage->nAnimState].ppOverlayImage;
+      pOverlayEntry = eFrameType[pAnim->nAnimState].ppBaseImage;
+      DC6** ppOverlay = eFrameType[pAnim->nAnimState].ppOverlayImage;
       if (pOverlayEntry) {
         pDC6 = *pOverlayEntry;
       }
@@ -217,20 +217,20 @@ BOOL __fastcall Draw(::D2WinAnimImage * pAnimImage) {
         pOverlayDC6 = *ppOverlay;
       }
 
-      eOverlayDrawMode = eFrameType[pAnimImage->nAnimState].nDrawMode;
-      nDrawMode = pAnimImage->eDrawMode;
+      eOverlayDrawMode = eFrameType[pAnim->nAnimState].nDrawMode;
+      nDrawMode = pAnim->eDrawMode;
       nFrameCount = D2CMP::SRC::CelCmp::ImageGetFramesCount(pDC6);
-      pDC6Block = pAnimImage->pAnimFrames[pAnimImage->nAnimState].nFrameDelay;
+      pDC6Block = pAnim->pAnimFrames[pAnim->nAnimState].nFrameDelay;
     } else {
-      pDC6 = pAnimImage->sControl.pDC6;
+      pDC6 = pAnim->sControl.pDC6;
       pOverlayDC6 = 0;
-      nDrawMode = pAnimImage->eDrawMode;
+      nDrawMode = pAnim->eDrawMode;
       eOverlayDrawMode = nDrawMode;
       nFrameCount = D2CMP::SRC::CelCmp::ImageGetFramesCount(pDC6);
-      pDC6Block = pAnimImage->nStaticFrameDelay;
+      pDC6Block = pAnim->nStaticFrameDelay;
       sGfxData.pDC6 = pDC6;
       sGfxData.nDirection = 0;
-      sGfxData.nFrameNumber = 0;
+      sGfxData.dwCel = 0;
       pFirstDC6Block = D2CMP::SRC::CelCmp::GetDC6BlockFromGfxData(&sGfxData);
       nLine = D2CMP::SRC::CelCmp::GetDC6OffsetY(pFirstDC6Block);
       nPosY -= nLine;
@@ -238,39 +238,39 @@ BOOL __fastcall Draw(::D2WinAnimImage * pAnimImage) {
       nPosX -= nLine;
     }
     if (pDC6) {
-      sGfxData.nFrameNumber = pAnimImage->nCurrentFrame;
+      sGfxData.dwCel = pAnim->nCurrentFrame;
       sGfxData.pDC6 = pDC6;
       D2gfx::D2GFX::DrawImage(&sGfxData, nPosX, nPosY, -1, nDrawMode, nullptr);
     }
     if (pOverlayDC6) {
       sGfxData.pDC6 = pOverlayDC6;
-      sGfxData.nFrameNumber = pAnimImage->nCurrentFrame;
+      sGfxData.dwCel = pAnim->nCurrentFrame;
       D2gfx::D2GFX::DrawImage(&sGfxData, nPosX, nPosY, -1, eOverlayDrawMode, nullptr);
     }
-    if (!(pDC6Block && nFrameCount > 1 && pAnimImage->bAnimate)) {
+    if (!(pDC6Block && nFrameCount > 1 && pAnim->bAnimate)) {
       return 1;
     }
 
     uint32_t nFrameIntervalMs = pDC6Block * 1000 / 0x19;
-    switch (pAnimImage->nAnimState) {
+    switch (pAnim->nAnimState) {
       case 2:
         case 4:
           {
             dwTick = GetTickCount();
-            nFrameIntervalMs = (dwTick - pAnimImage->dwAnimStartTick) / nFrameIntervalMs;
-            pAnimImage->nCurrentFrame = nFrameIntervalMs;
+            nFrameIntervalMs = (dwTick - pAnim->dwAnimStartTick) / nFrameIntervalMs;
+            pAnim->nCurrentFrame = nFrameIntervalMs;
             int nLastFrame = nFrameCount - 1;
             if ((int)nFrameIntervalMs >= nLastFrame) {
               nFrameIntervalMs = nLastFrame;
             }
 
-            pAnimImage->nCurrentFrame = nFrameIntervalMs;
+            pAnim->nCurrentFrame = nFrameIntervalMs;
             break;
           }
       default:
         {
           dwTick = GetTickCount();
-          pAnimImage->nCurrentFrame = (int)((dwTick - pAnimImage->dwAnimStartTick) / nFrameIntervalMs % (uint32_t)(nFrameCount - 1));
+          pAnim->nCurrentFrame = (int)((dwTick - pAnim->dwAnimStartTick) / nFrameIntervalMs % (uint32_t)(nFrameCount - 1));
           return 1;
         }
     }
@@ -281,38 +281,38 @@ BOOL __fastcall Draw(::D2WinAnimImage * pAnimImage) {
 // 1.14d mac: 0003e75e D2Win::D2WinAnimImage::Push
 BOOL __stdcall Push(D2ControlMsg * pControlMsg) {
     BOOL nOnPressResult;
-    ::D2WinAnimImage* pAnimImage = (::D2WinAnimImage*)pControlMsg->pControl;
-    if (pAnimImage->sControl.neD2FormType != FORM_Image) {
+    ::D2WinAnimImage* pAnim = (::D2WinAnimImage*)pControlMsg->pControl;
+    if (pAnim->sControl.eType != D2WIN_IMAGE) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x15a);
       exit(-1);
     }
 
-    OnPress pfnOnPress = pAnimImage->sControl.fpOnPress;
+    OnPress pfnOnPress = pAnim->sControl.fpOnPress;
     nOnPressResult = pfnOnPress ? pfnOnPress(pControlMsg) : 0;
     if (nOnPressResult) {
-      if (pAnimImage->nAnimState == 3) {
-        pAnimImage->nAnimState = 4;
-      } else if (pAnimImage->nAnimState == 1) {
-        pAnimImage->nAnimState = 2;
+      if (pAnim->nAnimState == 3) {
+        pAnim->nAnimState = 4;
+      } else if (pAnim->nAnimState == 1) {
+        pAnim->nAnimState = 2;
       } else {
         return nOnPressResult;
       }
-      pAnimImage->nCurrentFrame = 0;
-      pAnimImage->dwAnimStartTick = GetTickCount();
+      pAnim->nCurrentFrame = 0;
+      pAnim->dwAnimStartTick = GetTickCount();
     }
     return nOnPressResult;
 }
 
-// Sets bAnimate (+0x5c): while it is 0, Draw keeps nCurrentFrame where it is. Returns 1; halts if the control is not FORM_Image.
+// Sets bAnimate (+0x5c): while it is 0, Draw keeps nCurrentFrame where it is. Returns 1; halts if the control is not D2WIN_IMAGE.
 // Provenance: asm 00500810 (RET 8); callers pass 0 for create-account forms 6 and 7 (004303a2, 004325c5).
 // 1.14d mac: 0003e987
-BOOL __stdcall SetAnimate(::D2WinAnimImage * pAnimImage, BOOL bAnimate) {
-    if (pAnimImage->sControl.neD2FormType != FORM_Image) {
+BOOL __stdcall SetAnimate(::D2WinAnimImage * pAnim, BOOL bAnimate) {
+    if (pAnim->sControl.eType != D2WIN_IMAGE) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x183);
       exit(-1);
     }
 
-    pAnimImage->bAnimate = bAnimate;
+    pAnim->bAnimate = bAnimate;
     return 1;
 }
 
@@ -323,9 +323,9 @@ BOOL __stdcall SetAnimate(::D2WinAnimImage * pAnimImage, BOOL bAnimate) {
     DWORD dwTick;
     ::D2WinAnimImage* pNewAnimImage = D2_NEW_AT(::D2WinAnimImage, ".\\D2WinAnimImage.cpp", 0x1c);
     memset(pNewAnimImage, 0, sizeof(*pNewAnimImage));
-    pNewAnimImage->sControl.neD2FormType = FORM_Image;
-    pNewAnimImage->sControl.dwState |= Fog::BitBuffer::gadwBitMasks[0];
-    dwState = pNewAnimImage->sControl.dwState | Fog::BitBuffer::gadwBitMasks[2];
+    pNewAnimImage->sControl.eType = D2WIN_IMAGE;
+    pNewAnimImage->sControl.dwState |= Fog::BitBuffer::gdwBitMasks[0];
+    dwState = pNewAnimImage->sControl.dwState | Fog::BitBuffer::gdwBitMasks[2];
     pNewAnimImage->sControl.pDC6 = pDC6;
     pNewAnimImage->sControl.dwState = dwState;
     pNewAnimImage->sControl.dwPosX = nPosX;

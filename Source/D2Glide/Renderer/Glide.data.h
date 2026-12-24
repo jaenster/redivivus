@@ -77,8 +77,8 @@ extern grConstantColorValue GLIDEDLL_grConstantColorValue_4;
 extern HMODULE lpGLIDE3x_dll;
 extern uint32_t gbGlideIsDebugBuild;
 extern int gnGlideSecondaryTMUCount[2];
-extern uint32_t ghGlideWindow;
-extern uint32_t gbGlideInitialized;
+namespace D2Glide { extern uint32_t sgfWindowOpen; }
+extern uint32_t sgfInitialized;
 extern uint32_t gbPlayingCutScene;
 extern int gbWINDOWED;
 extern uint32_t gnGlideColorCombineMode;
@@ -101,8 +101,8 @@ extern FxI32 gnGlideTextureMemoryMask;
 extern uint32_t gbGlidePerspectiveMode;
 extern uint32_t gnGlideSpriteSecondaryTMUEnabled;
 extern uint32_t gnGlideTMUIndex;
-extern uint8_t * gpGlideSpriteBuffer;
-extern void * gpGlideSpritePixelBuffer;
+extern uint8_t * sgpbDecompressionBuffer;
+extern void * sgpbHighlightBuffer;
 extern GrTexInfo gTexInfoDebugFontGlide;
 extern GrTexInfo gTexInfoBlocks0Glide;
 extern GrTexInfo gTexInfoBlocks1Glide;
@@ -133,7 +133,7 @@ extern grBufferSwap GLIDEDLL_grBufferSwap_4;
 extern uint32_t gaGlideDebugFontTexStartAddrs[96];
 // Advance widths filled by GetCharWidthA for 0x20..0x7f
 extern int gaGlideDebugFontCharWidths[96];
-extern void * gpGlideDebugFontTexture;
+extern void * sgpbCharMapBase;
 extern uint8_t * * gpnLightmapRowPointers;
 // @data gapGlideGroundStripVertexPtrs
 // @wasnamed gapGlideTileVertexPtrs
@@ -152,7 +152,7 @@ extern uint8_t (*gpGlideSmackerTexBuf0)[32768];
 extern uint8_t (*gpGlideSmackerTexBuf1)[32768];
 extern uint32_t gnGlideSmackTex1StartAddr;
 extern uint32_t gnGlideSmackTex2StartAddr;
-extern uint8_t (*gpGlideSmackerTexBuf2)[32768];
+extern uint8_t (*sgbSmack8BitBuffer)[32768];
 extern uint32_t gnGlideTMUHandle;
 } // namespace D2Glide::Renderer::Glide
 

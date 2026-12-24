@@ -33,7 +33,7 @@ namespace D2VideoTest {
 #pragma pack(push, 1)
 
 // One display mode a device passed with: which of the program's modes it is (a bit
-// from Fog's gadwBitMasks), and the mode itself.
+// from Fog's gdwBitMasks), and the mode itself.
 struct D2VideoModeStrc {
     uint32_t dwModeFlags;           // 0x00
     uint32_t dwBitsPerPixel;        // 0x04

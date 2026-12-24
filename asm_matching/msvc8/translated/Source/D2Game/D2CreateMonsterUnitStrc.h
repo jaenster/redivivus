@@ -15,7 +15,7 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Forward declarations
-typedef uint32_t eD2UnitType;
+typedef uint32_t UNIT_TYPE;
 
 // Data types
 #ifndef D2_DEFINED_D2CreateMonsterUnitStrc
@@ -27,7 +27,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2CreateMonsterUnitStrc {
     /* 0x0C */ int32_t nY;
     /* 0x10 */ int32_t eMonsterType;
     /* 0x14 */ int32_t nOwnerGUID;
-    /* 0x18 */ eD2UnitType eUnitType;
+    /* 0x18 */ UNIT_TYPE eUnitType;
 }; __pragma(pack(pop)) D2_PACKED_END
 
 #endif // D2_DEFINED_D2CreateMonsterUnitStrc

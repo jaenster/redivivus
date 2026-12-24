@@ -15,10 +15,10 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Forward declarations
-struct D2UnitStrc;
+struct UNIT;
 #ifndef RECON_FPTD_fnCUnitEventCallback
 #define RECON_FPTD_fnCUnitEventCallback
-typedef int32_t (__fastcall *fnCUnitEventCallback)(int nClientEvent, struct D2UnitStrc * pOwnerUnit, struct D2UnitStrc * pMissile, uint32_t dwArg2, uint32_t dwEventData1, uint32_t dwEventData2);
+typedef int32_t (__fastcall *fnCUnitEventCallback)(int nClientEvent, struct UNIT * pOwnerUnit, struct UNIT * pMissile, uint32_t dwArg2, uint32_t dwEventData1, uint32_t dwEventData2);
 #endif
 
 // Data types
@@ -30,7 +30,7 @@ struct D2CUnitEventStrc {
     /* 0x08 */ int nEventState;
     /* 0x0C */ uint32_t dwEventData1;
     /* 0x10 */ uint32_t dwEventData2;
-    /* 0x14 */ int32_t (__fastcall *pfnCallback)(int, struct D2UnitStrc *, struct D2UnitStrc *, uint32_t, uint32_t, uint32_t); // dispatched event callback (__fastcall: ECX=pUnit, EDX=pOwnerUnit)
+    /* 0x14 */ int32_t (__fastcall *pfnCallback)(int, struct UNIT *, struct UNIT *, uint32_t, uint32_t, uint32_t); // dispatched event callback (__fastcall: ECX=pUnit, EDX=pOwnerUnit)
     /* 0x18 */ struct D2CUnitEventStrc * pNext;
     /* 0x1C */ struct D2CUnitEventStrc * pPrev;
 };
@@ -42,11 +42,11 @@ namespace D2Client { namespace UNIT { namespace CUnitEvent {
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
 // @sourcefile .\UNIT\CUnitEvent.cpp
-void __fastcall FreeEventList(struct D2UnitStrc * pUnit);
+void __fastcall FreeEventList(struct UNIT * pUnit);
 // @sourcefile .\UNIT\CUnitEvent.cpp
-struct D2CUnitEventStrc * __fastcall Alloc(struct D2UnitStrc * pUnit, int nClientEvent, uint32_t dwEventData1, uint32_t dwEventData2, fnCUnitEventCallback pfnCallback, int nEventType, int nEventState);
+struct D2CUnitEventStrc * __fastcall Alloc(struct UNIT * pUnit, int nClientEvent, uint32_t dwEventData1, uint32_t dwEventData2, fnCUnitEventCallback pfnCallback, int nEventType, int nEventState);
 // @sourcefile .\UNIT\CUnitEvent.cpp
-void __fastcall RemoveByTypeAndState(struct D2UnitStrc * pUnit, int32_t nEventType, int32_t nEventState);
+void __fastcall RemoveByTypeAndState(struct UNIT * pUnit, int32_t nEventType, int32_t nEventState);
 #endif // D2_MODULE_D2Client
 
 }}} // namespace D2Client::UNIT::CUnitEvent

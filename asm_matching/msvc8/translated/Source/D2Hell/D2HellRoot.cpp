@@ -154,7 +154,7 @@ char __fastcall D2FileVerifyFileSignature(LPCSTR szText) {
 #endif
 
 // 1.14d mac: 002b6584
-BOOL __fastcall CheckIfFileExists(D2PoolManagerStrc * pMemory, char * szFilename, D2MPQFileStrc * * ppFile, BOOL bDontLogError) {
+BOOL __fastcall CheckIfFileExists(D2PoolManagerStrc * pMemory, char * szFilename, FILEREC * * ppFile, BOOL bDontLogError) {
     BOOL bFileExists;
     int32_t hFileHandle = Fog::Source::SFile::SFileOpenFileThunk(szFilename, ppFile);
     if (hFileHandle) {
@@ -175,7 +175,7 @@ BOOL __fastcall CheckIfFileExists(D2PoolManagerStrc * pMemory, char * szFilename
 // Closes an open Storm file (ErrorManagerFCloseFile) and halts on line 0x49 if pFile is null. ECX pMemory is unused; callers pass their pool or 0.
 // Provenance: 1.14d asm 00516e84..00516ea6.
 // 1.14d mac: 002b65dc
-void __fastcall D2FileCloseFile(D2PoolManagerStrc * pMemory, D2MPQFileStrc * pFile) {
+void __fastcall D2FileCloseFile(D2PoolManagerStrc * pMemory, FILEREC * pFile) {
     if (!pFile) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x49);
       exit(-1);
@@ -186,7 +186,7 @@ void __fastcall D2FileCloseFile(D2PoolManagerStrc * pMemory, D2MPQFileStrc * pFi
 
 // Gets a file size from a Storm handle. Returns the size in EAX via its GuardStack tail; D2FileAllocAndLoadD2File reads it with MOV ESI,EAX at 005170a0 and uses it as the allocation size. Typed void, that caller allocated from an unassigned register and malloc failed.
 // 1.14d mac: 002b661f
-DWORD __fastcall D2FileGetFileSize(D2PoolManagerStrc * pMemory, D2MPQFileStrc * pFile, LPDWORD pFileSizeOut) {
+DWORD __fastcall ArchiveGetFileSize(D2PoolManagerStrc * pMemory, FILEREC * pFile, LPDWORD pFileSizeOut) {
     DWORD dwFileSizeResult;
     char szArchivePath[260];
     if (!pFile) {
@@ -205,7 +205,7 @@ DWORD __fastcall D2FileGetFileSize(D2PoolManagerStrc * pMemory, D2MPQFileStrc * 
 }
 
 // 1.14d mac: 002b66d5
-DWORD __fastcall D2FileSeekFile(D2PoolManagerStrc * pMemory, D2MPQFileStrc * pFile, int32_t nDistanceToMove, int * pnNewPos, DWORD dwMoveMethod) {
+DWORD __fastcall D2FileSeekFile(D2PoolManagerStrc * pMemory, FILEREC * pFile, int32_t nDistanceToMove, int * pnNewPos, DWORD dwMoveMethod) {
     char szArchivePath[260];
     if (!pFile) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x70);
@@ -222,52 +222,52 @@ DWORD __fastcall D2FileSeekFile(D2PoolManagerStrc * pMemory, D2MPQFileStrc * pFi
     exit(-1);
 }
 
-// Reads nBytesToRead from an open MPQ file into pBuffer and halts if the handle is null or the read is short. ESI is callee-saved scratch (00516f98 PUSH ESI, 00516f99 MOV ESI,EDX), not an argument. Each halt pushes its __LINE__ (0x87 at 00516fa5, 0x8f at 00516fef, 0x92 at 00517000) and enters the shared halt tail at 00516faa.
+// Reads dwBytesToRead from an open MPQ file into pBuffer and halts if the handle is null or the read is short. ESI is callee-saved scratch (00516f98 PUSH ESI, 00516f99 MOV ESI,EDX), not an argument. Each halt pushes its __LINE__ (0x87 at 00516fa5, 0x8f at 00516fef, 0x92 at 00517000) and enters the shared halt tail at 00516faa.
 // 1.14d mac: 002b678f
-void __fastcall D2FileReadFile(D2PoolManagerStrc * pMemory, D2MPQFileStrc * pFile, void * pBuffer, uint32_t nBytesToRead) {
-    uint32_t nBytesRead;
+void __fastcall D2FileReadFile(D2PoolManagerStrc * pMemory, FILEREC * pFile, void * pBuffer, uint32_t dwBytesToRead) {
+    uint32_t dwBytes;
     char szArchivePath[260];
     if (!pFile) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x87);
       exit(-1);
     }
 
-    int bReadOk = Fog::Source::SFile::ErrorManagerFReadFile(pFile, pBuffer, nBytesToRead, &nBytesRead, (LPOVERLAPPED)0x0, nullptr, 0);
+    int bReadOk = Fog::Source::SFile::ErrorManagerFReadFile(pFile, pBuffer, dwBytesToRead, &dwBytes, (LPOVERLAPPED)0x0, nullptr, 0);
     if (!bReadOk) {
       Storm::Source::SFile::SFileGetFileName(pFile, szArchivePath, 0x104);
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8f);
       exit(-1);
     }
-    if (nBytesToRead != nBytesRead) {
+    if (dwBytesToRead != dwBytes) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x92);
       exit(-1);
     }
 }
 
-uint32_t __fastcall D2FileOpenAndReadFile(D2PoolManagerStrc * pMemory, char * szText, void * pBuffer, uint32_t nBufSize) {
-    D2MPQFileStrc* pFile;
+uint32_t __fastcall D2FileOpenAndReadFile(D2PoolManagerStrc * pMemory, char * szText, void * pBuffer, uint32_t dwDestSize) {
+    FILEREC* pFile;
     CheckIfFileExists(pMemory, szText, &pFile, 0);
-    DWORD dwFileSize = D2FileGetFileSize(pMemory, pFile, (LPDWORD)0x0);
-    if (nBufSize < dwFileSize) {
+    DWORD dwFileSize = ArchiveGetFileSize(pMemory, pFile, (LPDWORD)0x0);
+    if (dwDestSize < dwFileSize) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa5);
       exit(-1);
     }
 
-    D2FileReadFile(pMemory, pFile, pBuffer, nBufSize);
+    D2FileReadFile(pMemory, pFile, pBuffer, dwDestSize);
     D2FileCloseFile(pMemory, pFile);
-    return nBufSize;
+    return dwDestSize;
 }
 
 // @sourcefile .\SRC\Archive.cpp
 // 1.14d mac: 002b6888
 void * __fastcall D2FileAllocAndLoadD2File(D2PoolManagerStrc * pMemory, char * szFilename, uint32_t * pSize, char * szFile, int32_t nLine) {
-    D2MPQFileStrc* pFile;
+    FILEREC* pFile;
     DWORD dwFileSizeHigh;
     if (!CheckIfFileExists(pMemory, szFilename, &pFile, 0)) {
       return nullptr;
     }
 
-    DWORD dwFileSize = D2FileGetFileSize(pMemory, pFile, &dwFileSizeHigh);
+    DWORD dwFileSize = ArchiveGetFileSize(pMemory, pFile, &dwFileSizeHigh);
     void* pBuffer = D2_ALLOC_AT(dwFileSize + 800, ".\\SRC\\Archive.cpp", 0xcf);
     if (!pBuffer) {
       return nullptr;
@@ -296,7 +296,7 @@ static inline void sGetModuleDirectory(LPSTR szText) {
     *pszLastSlash = '\0';
 }
 
-static int __stdcall sFindMPQOnCd(char * pszMpqName, uint32_t nPriority, D2ArchiveStrc * * ppArchive, LPSTR szText) {
+static int __stdcall sFindMPQOnCd(char * pszMpqName, uint32_t nPriority, ARCHIVEREC * * ppArchive, LPSTR szText) {
     // First the directory the game was started from.
     sGetModuleDirectory(szText);
     Storm::Source::SSTR::SStrPack(szText, "\\", 0x7fffffff);
@@ -336,7 +336,7 @@ static int __stdcall sFindMPQOnCd(char * pszMpqName, uint32_t nPriority, D2Archi
 #endif
 
 #if defined(_WIN32) || !D2_MAC_CARBON
-static D2ArchiveStrc * __stdcall sFindMpqFromDiskOrCd(char * pszMpqName, uint32_t nPriority, D2ArchiveStrc * pArchive, LPSTR szText) {
+static ARCHIVEREC * __stdcall sFindMpqFromDiskOrCd(char * pszMpqName, uint32_t nPriority, ARCHIVEREC * pArchive, LPSTR szText) {
     uint32_t nFlags = 2;
     if (pArchive) { // on entry the slot is the "also search the CD" flag
       nFlags = 3;
@@ -379,8 +379,8 @@ D2FogArchiveStrc * __fastcall ArchiveLoadMPQ(char * szMpqFileName, int32_t nZero
     D2FogArchiveStrc* pFogArchive = D2_NEW_AT(D2FogArchiveStrc, ".\\SRC\\Archive.cpp", 0x20a);
     pFogArchive->hArchive = 0;
     while (true) {
-      D2ArchiveStrc* pArchive;
-      pArchive = sFindMpqFromDiskOrCd(szMpqFileName, nTimeTBC, (D2ArchiveStrc*)(intptr_t)nZero, pFogArchive->szArchivePath);
+      ARCHIVEREC* pArchive;
+      pArchive = sFindMpqFromDiskOrCd(szMpqFileName, nTimeTBC, (ARCHIVEREC*)(intptr_t)nZero, pFogArchive->szArchivePath);
       pFogArchive->hArchive = pArchive;
       if (pArchive) {
         return pFogArchive;
@@ -964,7 +964,7 @@ Different:
 }
 
 // 1.14d mac: 002b6eb6
-int32_t D2MemFindLowestSetBit(uint32_t dwMask) {
+int32_t GetFirstBit(uint32_t dwMask) {
     if (!dwMask) {
       return 0;
     }
@@ -1130,7 +1130,7 @@ bool __fastcall D2FileGetSignerOrganization(LPCSTR szFilePath, LPSTR szOrgOut, i
 }
 #endif
 
-uint32_t __fastcall CRC32Calc(uint8_t * pbData, int nLen) {
+uint32_t __fastcall CRC32Calc(uint8_t * pbData, int dwSize) {
     // Static local variables (originally global data)
     static uint32_t CRC32_LookupTable[2084] = {
     0x0,
@@ -3219,7 +3219,7 @@ uint32_t __fastcall CRC32Calc(uint8_t * pbData, int nLen) {
     0x6e1520c0
 }; D2_STATIC_GUARD(CRC32_LookupTable, "D2Hell::CRC32Calc::CRC32_LookupTable");
 
-    if (!nLen) {
+    if (!dwSize) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x40);
       exit(-1);
     }
@@ -3227,9 +3227,9 @@ uint32_t __fastcall CRC32Calc(uint8_t * pbData, int nLen) {
     uint32_t uCRC = -1;
     do {
       uCRC = uCRC >> 8 ^ CRC32_LookupTable[(uint32_t)*pbData ^ (uint8_t)uCRC];
-      nLen--;
+      dwSize--;
       pbData++;
-    } while (nLen);
+    } while (dwSize);
 
     return ~uCRC;
 }
@@ -3746,7 +3746,7 @@ D2FogArchiveStrc* D2Hell::ArchiveLoadMPQ(char* szMpqFileName, int32_t nZero, ::f
     uint32_t nFlags = (nZero != 0) | 2;
     char* szPath = pFogArchive->szArchivePath;
     do {
-        D2ArchiveStrc* pArchive;
+        ARCHIVEREC* pArchive;
         Storm::Source::SSTR::SStrCopy(szPath, szMpqFileName, 0x7fffffff);
         int bOpened = Storm::Source::SFile::SFileOpenArchive(szPath, nTimeTBC, nFlags, &pArchive);
         if (!bOpened) {

@@ -35,14 +35,14 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2TileLibraryEntryStrc {
     /* 0x24 */ int transparentColorRGB24; // Transparent colour, RGB24
     /* 0x28 */ BYTE abSubTileFlags[25]; // 25 subtile flag bytes (5x5, +0x28..+0x40); sSerializeTileSet copies them as 6 dwords + 1 byte (00609c82..00609c92) from D2TileCmpTileSetStrc.abSubTileFlags; TileGetTileFlags returns this array.
     /* 0x41 */ uint8_t field_0x41;
-    /* 0x42 */ short nTextureCacheIndex; // 1-based floor-texture cache slot, 0 = not cached: word [tile+0x42] in LoadFloorTileTexture, DrawFloorTileToTexture, EvictLRU/InvalidateByIndex, D3DFLOOR_InvalidateByTilePtr/Free/EnsureAvailableNode.
-    /* 0x44 */ int field14_0x44;
+    /* 0x42 */ short sCacheIndex; // 1-based floor-texture cache slot, 0 = not cached: word [tile+0x42] in LoadFloorTileTexture, DrawFloorTileToTexture, EvictLRU/InvalidateByIndex, D3DFLOOR_InvalidateByTilePtr/Free/EnsureAvailableNode.
+    /* 0x44 */ int field14_0x44; // the byte at 0x46 is the original bTypeFlag
     /* 0x48 */ int dwBlockDataOffset; // Archive byte offset of tile block data; passed to D2FileSeekFile in AllocEntry
     /* 0x4C */ int nBlockDataSize;
-    /* 0x50 */ int nSubTiles; // subtile record count; every tile renderer loops 0..nSubTiles over pSubTiles
-    /* 0x54 */ struct D2GroundSubTileStrc * pSubTiles; // 0x14-byte subtile records (x,y at +0/+2, flags at +8, pixel data at +0x10) (D2GroundSubTileStrc; the renderers index it by byte offset)
+    /* 0x50 */ int nCompCount; // subtile record count; every tile renderer loops 0..nSubTiles over pSubTiles
+    /* 0x54 */ struct D2GroundSubTileStrc * ptCompArray; // 0x14-byte subtile records (x,y at +0/+2, flags at +8, pixel data at +0x10) (D2GroundSubTileStrc; the renderers index it by byte offset)
     /* 0x58 */ char * szFilePath; // DT1 file path; AllocEntry passes it to CheckIfFileExists and reads nBlockDataSize bytes from it into pSubTiles
-    /* 0x5C */ struct D2LRUCacheNodeStrc * pLruNode; // sprite-cache LRU node; AllocEntry moves it to front, FreeEntry frees it
+    /* 0x5C */ struct D2LRUCacheNodeStrc * ptLRUCache; // sprite-cache LRU node; AllocEntry moves it to front, FreeEntry frees it
 }; __pragma(pack(pop)) D2_PACKED_END
 
 #endif // D2_DEFINED_D2TileLibraryEntryStrc

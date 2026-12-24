@@ -171,7 +171,7 @@ TEST_CASE("d2common: experience thresholds and levels from experience") {
 // difficultylevels.txt (1.13c/1.14d): ResistPenalty 0/-40/-100, DeathExpPenalty 0/5/10.
 TEST_CASE("d2common: difficulty rows are clamped to normal..hell") {
     ENGINE_TEST_REQUIRE_DATA();
-    REQUIRE(Data()->nTxtDifficultyLevelsSize == 3);
+    REQUIRE(Data()->nNumDifficultyLevels == 3);
     D2DifficultyLevelsTxt * pNormal = Tbls::GetDifficultyLevels(0);
     D2DifficultyLevelsTxt * pNightmare = Tbls::GetDifficultyLevels(1);
     D2DifficultyLevelsTxt * pHell = Tbls::GetDifficultyLevels(2);
@@ -206,7 +206,7 @@ TEST_CASE("d2common: names of unit classes by type") {
     const int nRing = D2Common::DATATBLS::ItemTbls::ItemsConvertItemCodeToItemClassId(0x206e6972);
     CHECK(strcmp(Tbls::GetNameByClassIdAndType(UNIT_ITEM, (int16_t)nRing, sz, sizeof(sz)), "Ring") == 0);
     strcpy(sz, "junk");
-    CHECK(Tbls::GetNameByClassIdAndType(UNIT_WARP, 0, sz, sizeof(sz))[0] == '\0');
+    CHECK(Tbls::GetNameByClassIdAndType(UNIT_ROOMTILE, 0, sz, sizeof(sz))[0] == '\0');
 
     // The name is cut to the buffer.
     char szSmall[4];
@@ -214,24 +214,24 @@ TEST_CASE("d2common: names of unit classes by type") {
     CHECK(strcmp(Tbls::GetNameByClassIdAndType(UNIT_MISSILE, 123, szSmall, sizeof(szSmall)), "mis") == 0);
 
     // GetUnitClassIdToName reads the type and class from the unit.
-    D2UnitStrc u;
+    UNIT u;
     memset(&u, 0, sizeof(u));
-    u.eUnitType = UNIT_PLAYER;
+    u.eType = UNIT_PLAYER;
     u.nClassId = 1;
     CHECK(strcmp(Tbls::GetUnitClassIdToName(&u, sz, sizeof(sz)), "Sorceress") == 0);
-    u.eUnitType = UNIT_MISSILE;
+    u.eType = UNIT_MISSILE;
     u.nClassId = 5;
     CHECK(strcmp(Tbls::GetUnitClassIdToName(&u, sz, sizeof(sz)), "missile 5") == 0);
-    u.eUnitType = UNIT_MONSTER;
+    u.eType = UNIT_MONSTER;
     u.nClassId = kSkeleton1;
     CHECK(strcmp(Tbls::GetUnitClassIdToName(&u, sz, sizeof(sz)), "Skeleton") == 0);
-    u.eUnitType = UNIT_ITEM;
+    u.eType = UNIT_ITEM;
     u.nClassId = nRing;
     CHECK(strcmp(Tbls::GetUnitClassIdToName(&u, sz, sizeof(sz)), "Ring") == 0);
-    u.eUnitType = UNIT_OBJECT;
+    u.eType = UNIT_OBJECT;
     u.nClassId = 2;
     CHECK(strcmp(Tbls::GetUnitClassIdToName(&u, sz, sizeof(sz)), pObject->Name) == 0);
-    u.eUnitType = UNIT_WARP;
+    u.eType = UNIT_ROOMTILE;
     CHECK(Tbls::GetUnitClassIdToName(&u, sz, sizeof(sz))[0] == '\0');
     CHECK(Tbls::GetUnitClassIdToName(nullptr, sz, sizeof(sz))[0] == '\0');
 }
@@ -402,9 +402,9 @@ TEST_CASE("d2common: overlay rows read back through their getters") {
 // monstats2.txt component variants: a variant below the count names a compcode, others give 0.
 TEST_CASE("d2common: monster component variants resolve to component codes") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc u;
+    UNIT u;
     memset(&u, 0, sizeof(u));
-    u.eUnitType = UNIT_MONSTER;
+    u.eType = UNIT_MONSTER;
     u.nClassId = kSkeleton1;
     int nTotal = 0;
     for (int nComp = 0; nComp < 16; ++nComp) {
@@ -433,7 +433,7 @@ TEST_CASE("d2common: monster component variants resolve to component codes") {
     CHECK(Ovl::MonsterGetComponentOverlay(&u, 16, 0) == 0u);
     CHECK(Ovl::GetComponentsData(nullptr, 0) == 0u);
     CHECK(Ovl::MonsterGetComponentOverlay(nullptr, 0, 0) == 0u);
-    u.eUnitType = UNIT_PLAYER;
+    u.eType = UNIT_PLAYER;
     CHECK(Ovl::GetComponentsData(&u, 0) == 0u);
     CHECK(Ovl::MonsterGetComponentOverlay(&u, 0, 0) == 0u);
 }
@@ -501,8 +501,8 @@ TEST_CASE("d2common: hireling rows by act, seller and name id") {
     // Name ids: the rogue rows span a range of merc name strings.
     D2HirelingTxt * pRogue = MonTbls::GetHirelingEntryByClassId(TRUE, kRogueHire, nullptr);
     REQUIRE(pRogue != nullptr);
-    const uint16_t nFirst = pRogue->nNameFirst;
-    const uint16_t nLast = pRogue->nNameLast;
+    const uint16_t nFirst = pRogue->wNameFirst;
+    const uint16_t nLast = pRogue->wNameLast;
     CHECK(nFirst <= nLast);
     for (int nName = nFirst; nName <= nLast; nName += (nLast - nFirst) / 2 + 1) {
         D2HirelingTxt * p = MonTbls::GetHirelingEntryByNameId(TRUE, (uint16_t)nName, nullptr);
@@ -540,7 +540,7 @@ TEST_CASE("d2common: monster upgrade chains are numbered") {
     CHECK(MonTbls::GetUpgradeDataByMonStatsId(-1, &nMax, &nChain) == 0);
     CHECK(nMax == 0u);
     CHECK(nChain == 0);
-    CHECK(MonTbls::GetUpgradeDataByMonStatsId(Data()->nTxtMonStatsSize, nullptr, nullptr) == 0);
+    CHECK(MonTbls::GetUpgradeDataByMonStatsId(Data()->nMonsterStats, nullptr, nullptr) == 0);
 }
 
 // CalcLevelScaledStats (1.14d mac 00147118): monlvl.txt percentages of the monstats.txt values,
@@ -551,7 +551,7 @@ TEST_CASE("d2common: level-scaled monster stats follow monlvl and clamp their in
     D2MonStatsInitStrc tOut;
     memset(&tOut, 0x5a, sizeof(tOut));
     CHECK(MonTbls::CalcLevelScaledStats(-1, 0, 0, 1, 0x1ff, &tOut) == 0);
-    CHECK(MonTbls::CalcLevelScaledStats(Data()->nTxtMonStatsSize, 0, 0, 1, 0x1ff, &tOut) == 0);
+    CHECK(MonTbls::CalcLevelScaledStats(Data()->nMonsterStats, 0, 0, 1, 0x1ff, &tOut) == 0);
     CHECK(MonTbls::CalcLevelScaledStats(kZombie1, 0, 0, -1, 0x1ff, &tOut) == 0);   // no monlvl row
     CHECK(tOut.nMinHP == 0x5a5a5a5a);
 
@@ -621,7 +621,7 @@ TEST_CASE("d2common: level-scaled monster stats follow monlvl and clamp their in
     }
 
     // A NoRatio monster takes its monstats.txt numbers as they are.
-    for (int i = 0; i < Data()->nTxtMonStatsSize; ++i) {
+    for (int i = 0; i < Data()->nMonsterStats; ++i) {
         D2MonStatsTxt * p = MonTbls::MonStatsGetLine(i);
         if (!(p->aFlagBytes[0] & 4) || p->aMaxHP[1] <= 0) {
             continue;
@@ -646,7 +646,7 @@ TEST_CASE("d2common: level-scaled monster stats follow monlvl and clamp their in
 // level does not exceed the asked one; ungrouped classes and level 0 give the class itself.
 TEST_CASE("d2common: treasure class groups pick the highest member at or below the level") {
     ENGINE_TEST_REQUIRE_DATA();
-    const int nTCs = Data()->nParsedTreasureClassSize;
+    const int nTCs = Data()->nTreasureClassExTbl;
     D2ParsedTreasureClassStrc * pBase = Data()->pParsedTreasureClass;
     REQUIRE(nTCs > 100);
     int nGroups = 0;
@@ -713,21 +713,21 @@ TEST_CASE("d2common: small monster table getters check their range") {
     D2MonStatsTxt * pZombie = MonTbls::MonStatsGetLine(kZombie1);
     const int nSound = pZombie->MonSound;
     CHECK(MonTbls::GetMonSoundsTxtRecord(kZombie1) == MonTbls::TxtGetMonSoundsLine(nSound));
-    CHECK(MonTbls::GetMonSoundsTxtRecord(Data()->nTxtMonStatsSize) == nullptr);
+    CHECK(MonTbls::GetMonSoundsTxtRecord(Data()->nMonsterStats) == nullptr);
 }
 
 // The random unique-monster names come from uniqueprefix/suffix/appellation.txt by the unit's
 // seed: the same seed always gives the same name.
 TEST_CASE("d2common: random unique monster names follow the unit seed") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc a;
-    D2UnitStrc b;
+    UNIT a;
+    UNIT b;
     memset(&a, 0, sizeof(a));
     memset(&b, 0, sizeof(b));
     a.sSeed.nSeedLow = 0x1234;
     a.sSeed.nSeedHigh = 0x666;
     b.sSeed = a.sSeed;
-    typedef uint16_t * (__fastcall * NameFn)(D2UnitStrc *);
+    typedef uint16_t * (__fastcall * NameFn)(UNIT *);
     const NameFn aFns[] = {
         MonTbls::GetRandomUniquePrefix, MonTbls::GetRandomUniquePrefix2, MonTbls::GetRandomUniqueSuffix,
         MonTbls::GetRandomUniqueAppelation,

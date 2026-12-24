@@ -78,10 +78,10 @@ static_assert(sizeof(void*) != 4 || sizeof(::D2UnitDataItemStrc) == 0x74, "D2_NE
 
 #ifndef RECON_FPTD_pfnItemTransactionCb
 #define RECON_FPTD_pfnItemTransactionCb
-typedef void (__fastcall *pfnItemTransactionCb)(::SGAMEDATA * pGame, D2UnitStrc * pItem, D2UnitStrc * pPlayer);
+typedef void (__fastcall *pfnItemTransactionCb)(::SGAMEDATA * pGame, UNIT * pItem, UNIT * pPlayer);
 #endif
 
-static eD2States aSetItemsStateList[5] = { STATE_itemset1, STATE_itemset2, STATE_itemset3, STATE_itemset4, STATE_itemset5 }; D2_STATIC_GUARD(aSetItemsStateList, "aSetItemsStateList");
+static eD2States aSetItemsStateList[5] = { UNIT_STATE_ITEMSET1, UNIT_STATE_ITEMSET2, UNIT_STATE_ITEMSET3, UNIT_STATE_ITEMSET4, UNIT_STATE_ITEMSET5 }; D2_STATIC_GUARD(aSetItemsStateList, "aSetItemsStateList");
 
 namespace D2Common { namespace ITEMS { namespace Items {
 
@@ -94,7 +94,7 @@ D2ItemTypesTxt * __fastcall GetLine(int32_t nItemType) {
 }
 
 // 1.14d mac: 0016f76d
-uint32_t __stdcall EvaluateItemFormula(D2UnitStrc * pUnit, D2UnitStrc * pItem, uint32_t nOffset) {
+uint32_t __stdcall EvaluateItemFormula(UNIT * pUnit, UNIT * pItem, uint32_t nOffset) {
     // Static local variables (originally global data)
     static D2ItemsEventMethodStrc aItemsEventMethod[4] = {
     {
@@ -132,7 +132,7 @@ uint32_t __stdcall EvaluateItemFormula(D2UnitStrc * pUnit, D2UnitStrc * pItem, u
 
 // @sourcefile .\ITEMS\Items.cpp
 // 1.14d mac: 0016f7e7
-void __stdcall CreateDataItem(D2PoolManagerStrc * pMemory, D2UnitStrc * pUnit) {
+void __stdcall CreateDataItem(D2PoolManagerStrc * pMemory, UNIT * pUnit) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_ITEM)) {
       return;
     }
@@ -145,146 +145,146 @@ void __stdcall CreateDataItem(D2PoolManagerStrc * pMemory, D2UnitStrc * pUnit) {
 
     memset(pUnitDataItem, 0, sizeof(D2UnitDataItemStrc));
     pUnitDataItem->nPlayerGUID = -1;
-    pUnit->pUnitData.pUnitDataItem = pUnitDataItem;
+    pUnit->uTypeData.pUnitDataItem = pUnitDataItem;
 }
 
 // @sourcefile .\ITEMS\Items.cpp
 // 1.14d mac: 0016f876
-void __stdcall Free(D2PoolManagerStrc * pMemory, D2UnitStrc * pUnit) {
+void __stdcall Free(D2PoolManagerStrc * pMemory, UNIT * pUnit) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_ITEM)) {
       return;
     }
 
     INVENTORY::Inventory::RemoveItemFromInventory(pUnit);
-    if (!pUnit->pUnitData.pUnitDataItem) {
+    if (!pUnit->uTypeData.pUnitDataItem) {
       return;
     }
 
-    D2_FREE_POOL_AT(pMemory, pUnit->pUnitData.pUnitDataItem, ".\\ITEMS\\Items.cpp", 0x10a);
+    D2_FREE_POOL_AT(pMemory, pUnit->uTypeData.pUnitDataItem, ".\\ITEMS\\Items.cpp", 0x10a);
 }
 
 // 1.14d mac: 0016f8cf
-D2_INLINE eD2BodyLoc __stdcall GetBodyLocation(D2UnitStrc * pUnit) {
-    if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
-      return pUnit->pUnitData.pUnitDataItem->eBodyLoc;
+D2_INLINE EINVBODYLOC __stdcall GetBodyLocation(UNIT * pUnit) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->uTypeData.pUnitDataItem) {
+      return pUnit->uTypeData.pUnitDataItem->eBodyLoc;
     }
 
-    return BODYLOC_NONE;
+    return INVBODYLOC_NONE;
 }
 
 // 1.14d mac: 0016f8ef
-D2_INLINE void __stdcall SetBodyLoc(D2UnitStrc * pUnit, eD2BodyLoc eBodyLoc) {
-    if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
-      pUnit->pUnitData.pUnitDataItem->eBodyLoc = eBodyLoc;
+D2_INLINE void __stdcall SetBodyLoc(UNIT * pUnit, EINVBODYLOC eBodyLoc) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->uTypeData.pUnitDataItem) {
+      pUnit->uTypeData.pUnitDataItem->eBodyLoc = eBodyLoc;
     }
 }
 
 // 1.14d mac: 0016f90d
-D2SeedStrc * __stdcall GetItemSeed(D2UnitStrc * pUnit) {
-    if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
-      return &pUnit->pUnitData.pUnitDataItem->sSeed;
+D2SeedStrc * __stdcall GetItemSeed(UNIT * pUnit) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->uTypeData.pUnitDataItem) {
+      return &pUnit->uTypeData.pUnitDataItem->sSeed;
     }
 
     return nullptr;
 }
 
 // 1.14d mac: 0016f92c
-void __stdcall ResetItemSeed(D2UnitStrc * pUnit) {
-    if (!(pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem)) {
+void __stdcall ResetItemSeed(UNIT * pUnit) {
+    if (!(pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->uTypeData.pUnitDataItem)) {
       return;
     }
 
-    Seed::InitDefault(&pUnit->pUnitData.pUnitDataItem->sSeed);
+    Seed::InitDefault(&pUnit->uTypeData.pUnitDataItem->sSeed);
 }
 
 // 1.14d mac: 0016f955
-uint32_t __stdcall GetModSeed(D2UnitStrc * pUnit) {
-    if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
-      return pUnit->pUnitData.pUnitDataItem->nModSeed;
+uint32_t __stdcall GetModSeed(UNIT * pUnit) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->uTypeData.pUnitDataItem) {
+      return pUnit->uTypeData.pUnitDataItem->nModSeed;
     }
 
     return 0;
 }
 
 // 1.14d mac: 0016f972
-void __stdcall SetModSeed(D2UnitStrc * pUnit, int32_t nModSeed) {
-    if (!pUnit) {
+void __stdcall SetModSeed(UNIT * pItem, int32_t nModSeed) {
+    if (!pItem) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x187);
       exit(-1);
-    } else if (UnitGetType(pUnit) != UNIT_ITEM) {
+    } else if (UnitGetType(pItem) != UNIT_ITEM) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x188);
       exit(-1);
     } else {
-      if (!pUnit->pUnitData.pUnitDataItem) {
+      if (!pItem->uTypeData.pUnitDataItem) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x18b);
         exit(-1);
       }
 
-      pUnit->pUnitData.pUnitDataItem->nModSeed = nModSeed;
+      pItem->uTypeData.pUnitDataItem->nModSeed = nModSeed;
       return;
     }
 }
 
 // Returns nQuality from D2UnitDataItemStrc. Returns 2 (NORMAL) if unit is null, not an item, or has no item data. Thirty-seven bytes reading the unit from [EBP+8] and touching EAX only, so it preserves ECX; CalculateTransactionCost_Impl carries a magic-or-better flag there across this call.
-// An item's quality; QUALITY_NORMAL for a non-item. Not a twin of GetItemQuality: the binary has two
+// An item's quality; QUALITY_NORMAL for a non-item. Not a twin of ITEMSDataGetModType: the binary has two
 // functions. GetEquippedSetItemsMask (0062a413) and CalcTransactionCost call the
-// out-of-line GetItemQuality (00627e70) and keep ECX live across the call, which VC8 does only for a
+// out-of-line ITEMSDataGetModType (00627e70) and keep ECX live across the call, which VC8 does only for a
 // non-inline callee in the same file; the first check in GetEquippedSetItemsMask (0062a381),
 // RollSocketCount, GetItemColor, SerializeComplexItem and most of DeserializeFromBitBuffer
 // expand this body. Neither form has an assert, so nothing tells an inline function from a macro;
 // a function is the default.
-static inline int ITEMS_GetItemQuality(D2UnitStrc * pUnit) {
-    if (Units::GetType(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
-      return pUnit->pUnitData.pUnitDataItem->eQuality;
+static inline int ITEMS_GetItemQuality(UNIT * pUnit) {
+    if (Units::GetType(pUnit) == UNIT_ITEM && pUnit->uTypeData.pUnitDataItem) {
+      return pUnit->uTypeData.pUnitDataItem->eQuality;
     }
 
     return QUALITY_NORMAL;
 }
 
 // 1.14d mac: 0016fa01
-int __stdcall GetItemQuality(D2UnitStrc * pUnit) {
-    if (Units::GetType(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
-      return pUnit->pUnitData.pUnitDataItem->eQuality;
+int __stdcall ITEMSDataGetModType(UNIT * pUnit) {
+    if (Units::GetType(pUnit) == UNIT_ITEM && pUnit->uTypeData.pUnitDataItem) {
+      return pUnit->uTypeData.pUnitDataItem->eQuality;
     }
 
     return QUALITY_NORMAL;
 }
 
 // 1.14d mac: 0016fa20
-D2_INLINE void __stdcall SetItemQuality(D2UnitStrc * pUnit, eD2ItemQuality eItemQuality) {
-    if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
-      pUnit->pUnitData.pUnitDataItem->eQuality = eItemQuality;
+D2_INLINE void __stdcall SetItemQuality(UNIT * pUnit, eD2ItemQuality eItemQuality) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->uTypeData.pUnitDataItem) {
+      pUnit->uTypeData.pUnitDataItem->eQuality = eItemQuality;
     }
 }
 
 // 1.14d mac: 0016fa3d
-D2_INLINE uint16_t __stdcall GetMagicPrefix(D2UnitStrc * pUnit, int32_t nIndex) {
-    if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
-      return pUnit->pUnitData.pUnitDataItem->wMagicPrefix[nIndex];
+D2_INLINE uint16_t __stdcall GetMagicPrefix(UNIT * pUnit, int32_t nIndex) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->uTypeData.pUnitDataItem) {
+      return pUnit->uTypeData.pUnitDataItem->wMagicPrefix[nIndex];
     }
 
     return 0;
 }
 
 // 1.14d mac: 0016fa62
-void __stdcall SetMagixPrefix(D2UnitStrc * pUnit, int16_t wMagicPrefix, int32_t nIndex) {
+void __stdcall SetMagixPrefix(UNIT * pUnit, int16_t wMagicPrefix, int32_t nIndex) {
     SetMagixPrefixInline(pUnit, wMagicPrefix, nIndex);
 }
 
 // Returns nAutoMagic (offset 0x36) from D2UnitDataItemStrc. Returns 0 if unit is null, not an item, or has no item data.
 // 1.14d mac: 0016fa86
-D2_INLINE uint16_t __stdcall GetAutoMagic(D2UnitStrc * pUnit) {
-    if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
-      return pUnit->pUnitData.pUnitDataItem->wAutoMagic;
+D2_INLINE uint16_t __stdcall GetAutoMagic(UNIT * pUnit) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->uTypeData.pUnitDataItem) {
+      return pUnit->uTypeData.pUnitDataItem->wAutoMagic;
     }
 
     return 0;
 }
 
 // 1.14d mac: 0016faa7
-D2_INLINE void __stdcall SetAutoMagic(D2UnitStrc * pUnit, int16_t wAutoMagic) {
-    if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
-      pUnit->pUnitData.pUnitDataItem->wAutoMagic = wAutoMagic;
+D2_INLINE void __stdcall SetAutoMagic(UNIT * pUnit, int16_t wAutoMagic) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->uTypeData.pUnitDataItem) {
+      pUnit->uTypeData.pUnitDataItem->wAutoMagic = wAutoMagic;
     }
 }
 
@@ -292,80 +292,80 @@ D2_INLINE void __stdcall SetAutoMagic(D2UnitStrc * pUnit, int16_t wAutoMagic) {
 // Not inline: SerializeComplexItem keeps the prefix in EDX across its call to this function
 // (0063067d..00630685), which VC8 does only for a non-inline callee compiled earlier in the file.
 // 1.14d mac: 0016fac7
-uint16_t __stdcall GetMagicSuffix(D2UnitStrc * pUnit, int nIndex) {
-    if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
-      return pUnit->pUnitData.pUnitDataItem->wMagicSuffix[nIndex];
+uint16_t __stdcall GetMagicSuffix(UNIT * pUnit, int nIndex) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->uTypeData.pUnitDataItem) {
+      return pUnit->uTypeData.pUnitDataItem->wMagicSuffix[nIndex];
     }
 
     return 0;
 }
 
 // GetMagicSuffix as GetSpellIcon and GetItemColor expand it.
-static inline uint16_t GetMagicSuffixInline(D2UnitStrc * pUnit, int nIndex) {
-    if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
-      return pUnit->pUnitData.pUnitDataItem->wMagicSuffix[nIndex];
+static inline uint16_t GetMagicSuffixInline(UNIT * pUnit, int nIndex) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->uTypeData.pUnitDataItem) {
+      return pUnit->uTypeData.pUnitDataItem->wMagicSuffix[nIndex];
     }
 
     return 0;
 }
 
 // 1.14d mac: 0016faec
-D2_INLINE void __stdcall SetMagicSuffix(D2UnitStrc * pUnit, int16_t wMagicSuffix, int32_t nIndex) {
-    if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
-      pUnit->pUnitData.pUnitDataItem->wMagicSuffix[nIndex] = wMagicSuffix;
+D2_INLINE void __stdcall SetMagicSuffix(UNIT * pUnit, int16_t wMagicSuffix, int32_t nIndex) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->uTypeData.pUnitDataItem) {
+      pUnit->uTypeData.pUnitDataItem->wMagicSuffix[nIndex] = wMagicSuffix;
     }
 }
 
 // 1.14d mac: 0016fb10
-uint16_t __stdcall GetRarePrefix(D2UnitStrc * pUnit) {
-    if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
-      return pUnit->pUnitData.pUnitDataItem->wRarePrefix;
+uint16_t __stdcall GetRarePrefix(UNIT * pUnit) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->uTypeData.pUnitDataItem) {
+      return pUnit->uTypeData.pUnitDataItem->wRarePrefix;
     }
 
     return 0;
 }
 
-void __stdcall SetRarePrefix(D2UnitStrc * pUnit, int16_t wRarePrefix) {
-    if (!(pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem)) {
+void __stdcall SetRarePrefix(UNIT * pUnit, int16_t wRarePrefix) {
+    if (!(pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->uTypeData.pUnitDataItem)) {
       return;
     }
 
-    pUnit->pUnitData.pUnitDataItem->wRarePrefix = wRarePrefix;
+    pUnit->uTypeData.pUnitDataItem->wRarePrefix = wRarePrefix;
 }
 
 // 1.14d mac: 0016fb51
-uint16_t __stdcall GetRareSuffix(D2UnitStrc * pUnit) {
-    if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
-      return pUnit->pUnitData.pUnitDataItem->wRareSuffix;
+uint16_t __stdcall GetRareSuffix(UNIT * pUnit) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->uTypeData.pUnitDataItem) {
+      return pUnit->uTypeData.pUnitDataItem->wRareSuffix;
     }
 
     return 0;
 }
 
-void __stdcall SetRareSuffix(D2UnitStrc * pUnit, int16_t wRareSuffix) {
-    if (!(pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem)) {
+void __stdcall SetRareSuffix(UNIT * pUnit, int16_t wRareSuffix) {
+    if (!(pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->uTypeData.pUnitDataItem)) {
       return;
     }
 
-    pUnit->pUnitData.pUnitDataItem->wRareSuffix = wRareSuffix;
+    pUnit->uTypeData.pUnitDataItem->wRareSuffix = wRareSuffix;
 }
 
 // 1.14d mac: 0016fb92
-BOOL __stdcall CheckItemFlag(D2UnitStrc * pUnit, eD2ItemFlag neD2ItemFlag, int32_t nLine, char * szText) {
-    if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
-      return pUnit->pUnitData.pUnitDataItem->dwItemFlags & neD2ItemFlag;
+BOOL __stdcall ITEMSDataTestFlagsDebug(UNIT * pUnit, eD2ItemFlag neD2ItemFlag, int32_t nLine, char * szText) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->uTypeData.pUnitDataItem) {
+      return pUnit->uTypeData.pUnitDataItem->dwItemFlags & neD2ItemFlag;
     }
 
     return 0;
 }
 
 // 1.14d mac: 0016fbb2
-D2_INLINE void __stdcall EditItemDataItemFlag(D2UnitStrc * pUnit, eD2ItemFlag eItemFlag, BOOL bSet) {
+D2_INLINE void __stdcall EditItemDataItemFlag(UNIT * pUnit, eD2ItemFlag eItemFlag, BOOL bSet) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_ITEM)) {
       return;
     }
 
-    D2UnitDataItemStrc* pItemData = pUnit->pUnitData.pUnitDataItem;
+    D2UnitDataItemStrc* pItemData = pUnit->uTypeData.pUnitDataItem;
     if (!pItemData) {
       return;
     }
@@ -378,30 +378,30 @@ D2_INLINE void __stdcall EditItemDataItemFlag(D2UnitStrc * pUnit, eD2ItemFlag eI
 }
 
 // 1.14d mac: 0016fbde
-eD2ItemFlag __stdcall GetItemDataD2ItemFlag(D2UnitStrc * pUnit) {
-    if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
-      return pUnit->pUnitData.pUnitDataItem->dwItemFlags;
+eD2ItemFlag __stdcall ITEMSDataGetFlags(UNIT * pUnit) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->uTypeData.pUnitDataItem) {
+      return pUnit->uTypeData.pUnitDataItem->dwItemFlags;
     }
 
-    return ~(ITEMFLAG_TAGGED | ITEMFLAG_DROW | ITEMFLAG_CURSED | ITEMFLAG_STAFFMODS | ITEMFLAG_MAGICAL | ITEMFLAG_RUNEWORD | ITEMFLAG_CRUDE | ITEMFLAG_PLAYERNAME | ITEMFLAG_SAVED | ITEMFLAG_ETHEREAL | ITEMFLAG_COMPACT | ITEMFLAG_100000 | ITEMFLAG_SERVER | ITEMFLAG_RESTRICT | ITEMFLAG_BEGINNER | ITEMFLAG_BODYPART | ITEMFLAG_HARDCORE | ITEMFLAG_DISABLED | ITEMFLAG_NEW | ITEMFLAG_MONSTER | ITEMFLAG_SOCKETED | ITEMFLAG_SORTED | ITEMFLAG_RESTORED | ITEMFLAG_BROKEN | ITEMFLAG_TAKEN | ITEMFLAG_ADDED | ITEMFLAG_REMOVED | ITEMFLAG_IDENTIFIED | ITEMFLAG_IGNORE | ITEMFLAG_CURSOR | ITEMFLAG_BOUGHT | ITEMFLAG_RELOAD);
+    return ~(ITEM_FLAG_TAGGED | ITEM_FLAG_DROW | ITEM_FLAG_CURSED | ITEM_FLAG_STAFFMODS | ITEM_FLAG_MAGICAL | ITEM_FLAG_RUNEWORD | ITEM_FLAG_CRUDE | ITEM_FLAG_PLAYERNAME | ITEM_FLAG_SAVED | ITEM_FLAG_ETHEREAL | ITEM_FLAG_COMPACT | ITEM_FLAG_100000 | ITEM_FLAG_SERVER | ITEM_FLAG_RESTRICT | ITEM_FLAG_BEGINNER | ITEM_FLAG_BODYPART | ITEM_FLAG_HARDCORE | ITEM_FLAG_DISABLED | ITEM_FLAG_NEW | ITEM_FLAG_MONSTER | ITEM_FLAG_SOCKETED | ITEM_FLAG_SORTED | ITEM_FLAG_RESTORED | ITEM_FLAG_BROKEN | ITEM_FLAG_TAKEN | ITEM_FLAG_ADDED | ITEM_FLAG_REMOVED | ITEM_FLAG_IDENTIFIED | ITEM_FLAG_IGNORE | ITEM_FLAG_CURSOR | ITEM_FLAG_BOUGHT | ITEM_FLAG_RECREATE);
 }
 
 // 1.14d mac: 0016fbfb
-uint32_t __stdcall CheckItemDataD2ItemCmd(D2UnitStrc * pUnit, eD2ItemCmd eItemCmd) {
-    if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
-      return pUnit->pUnitData.pUnitDataItem->eItemCmd & eItemCmd;
+uint32_t __stdcall ITEMSDataTestCmdFlags(UNIT * pUnit, eD2ItemCmd eItemCmd) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->uTypeData.pUnitDataItem) {
+      return pUnit->uTypeData.pUnitDataItem->eItemCmd & eItemCmd;
     }
 
     return 0;
 }
 
 // 1.14d mac: 0016fc1b
-void __stdcall EditItemDataD2ItemCmd(D2UnitStrc * pUnit, eD2ItemCmd eItemCmd, BOOL bRemove) {
+void __stdcall EditItemDataD2ItemCmd(UNIT * pUnit, eD2ItemCmd eItemCmd, BOOL bRemove) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_ITEM)) {
       return;
     }
 
-    D2UnitDataItemStrc* itemData = pUnit->pUnitData.pUnitDataItem;
+    D2UnitDataItemStrc* itemData = pUnit->uTypeData.pUnitDataItem;
     if (!itemData) {
       return;
     }
@@ -413,9 +413,9 @@ void __stdcall EditItemDataD2ItemCmd(D2UnitStrc * pUnit, eD2ItemCmd eItemCmd, BO
     itemData->eItemCmd &= ~eItemCmd;
 }
 
-eD2ItemCmd __stdcall GetItemDataD2ItemCmd(D2UnitStrc * pUnit) {
-    if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
-      return pUnit->pUnitData.pUnitDataItem->eItemCmd;
+eD2ItemCmd __stdcall GetItemDataD2ItemCmd(UNIT * pUnit) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->uTypeData.pUnitDataItem) {
+      return pUnit->uTypeData.pUnitDataItem->eItemCmd;
     }
 
     return 0;
@@ -427,9 +427,9 @@ eD2ItemCmd __stdcall GetItemDataD2ItemCmd(D2UnitStrc * pUnit) {
 // same file; SerializeComplexItem expands this body twice through min() (006302e5, 00630307).
 // Neither form has an assert, so nothing tells an inline function from a macro; a function is the
 // default.
-static inline int32_t ITEMS_GetItemLevel(D2UnitStrc * pUnit) {
+static inline int32_t ITEMS_GetItemLevel(UNIT * pUnit) {
     if (pUnit && UnitGetType(pUnit) == UNIT_ITEM) {
-      D2UnitDataItemStrc* pItemData = pUnit->pUnitData.pUnitDataItem;
+      D2UnitDataItemStrc* pItemData = pUnit->uTypeData.pUnitDataItem;
       if (!pItemData) {
         return 1;
       }
@@ -445,9 +445,9 @@ static inline int32_t ITEMS_GetItemLevel(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 0016fc48
-int32_t __stdcall GetItemDataItemLevel(D2UnitStrc * pUnit) {
-    if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
-      D2UnitDataItemStrc* pItemData = pUnit->pUnitData.pUnitDataItem;
+int32_t __stdcall GetItemDataItemLevel(UNIT * pUnit) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->uTypeData.pUnitDataItem) {
+      D2UnitDataItemStrc* pItemData = pUnit->uTypeData.pUnitDataItem;
       if (pItemData->nItemLevel < 1) {
         pItemData->nItemLevel = 1;
       }
@@ -461,86 +461,86 @@ int32_t __stdcall GetItemDataItemLevel(D2UnitStrc * pUnit) {
 using ::D2Common::Units::GetType;
 
 // 1.14d mac: 0016fc73
-D2_INLINE void __stdcall SetItemDataItemLevel(D2UnitStrc * pUnit, int32_t nLevel) {
-    if (!(GetType(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem)) {
+D2_INLINE void __stdcall SetItemDataItemLevel(UNIT * pUnit, int32_t nLevel) {
+    if (!(GetType(pUnit) == UNIT_ITEM && pUnit->uTypeData.pUnitDataItem)) {
       return;
     }
     if (nLevel < 1) {
       nLevel = 1;
     }
 
-    pUnit->pUnitData.pUnitDataItem->nItemLevel = nLevel;
+    pUnit->uTypeData.pUnitDataItem->nItemLevel = nLevel;
 }
 
 // 1.14d mac: 0016fc9b
-D2_INLINE eInventoryPage __stdcall GetContainingInventoryPage(D2UnitStrc * pUnit) {
-    if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
-      return pUnit->pUnitData.pUnitDataItem->ePage;
+D2_INLINE eInventoryPage __stdcall GetContainingInventoryPage(UNIT * pUnit) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->uTypeData.pUnitDataItem) {
+      return pUnit->uTypeData.pUnitDataItem->ePage;
     }
 
-    return INVPAGE_None;
+    return INV_NO_PAGE;
 }
 
 // 1.14d mac: 0016fcbb
-D2_INLINE void __stdcall SetItemDataPage(D2UnitStrc * pUnit, eInventoryPage ePage) {
-    if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
-      pUnit->pUnitData.pUnitDataItem->ePage = ePage;
+D2_INLINE void __stdcall SetItemDataPage(UNIT * pUnit, eInventoryPage ePage) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->uTypeData.pUnitDataItem) {
+      pUnit->uTypeData.pUnitDataItem->ePage = ePage;
     }
 }
 
-uint8_t __stdcall GetItemDataExchangePage(D2UnitStrc * pUnit) {
-    if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
-      return pUnit->pUnitData.pUnitDataItem->eExchangePage;
+uint8_t __stdcall GetItemDataExchangePage(UNIT * pUnit) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->uTypeData.pUnitDataItem) {
+      return pUnit->uTypeData.pUnitDataItem->eExchangePage;
     }
 
     return 0xff;
 }
 
 // 1.14d mac: 0016fcd9
-void __stdcall SetItemDataExchangePage(D2UnitStrc * pUnit, uint8_t eExchangePage) {
-    if (!(pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem)) {
+void __stdcall SetItemDataExchangePage(UNIT * pUnit, uint8_t eExchangePage) {
+    if (!(pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->uTypeData.pUnitDataItem)) {
       return;
     }
 
-    pUnit->pUnitData.pUnitDataItem->eExchangePage = eExchangePage;
+    pUnit->uTypeData.pUnitDataItem->eExchangePage = eExchangePage;
 }
 
 // 1.14d mac: 0016fcf7
-uint8_t __stdcall GetItemDataPreviousPage(D2UnitStrc * pUnit) {
-    if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
-      return pUnit->pUnitData.pUnitDataItem->ePreviousPage;
+uint8_t __stdcall GetItemDataPreviousPage(UNIT * pUnit) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->uTypeData.pUnitDataItem) {
+      return pUnit->uTypeData.pUnitDataItem->ePreviousPage;
     }
 
     return 0xff;
 }
 
 // 1.14d mac: 0016fd17
-void __stdcall SetItemDataPreviousPage(D2UnitStrc * pUnit, uint8_t ePreviousPage) {
-    if (!(pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem)) {
+void __stdcall SetItemDataPreviousPage(UNIT * pUnit, uint8_t ePreviousPage) {
+    if (!(pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->uTypeData.pUnitDataItem)) {
       return;
     }
 
-    pUnit->pUnitData.pUnitDataItem->ePreviousPage = ePreviousPage;
+    pUnit->uTypeData.pUnitDataItem->ePreviousPage = ePreviousPage;
 }
 
 // 1.14d mac: 0016fd35
-D2_INLINE char * __stdcall GetItemDataPlayerName(D2UnitStrc * pUnit) {
-    if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
-      return pUnit->pUnitData.pUnitDataItem->szPlayerName;
+D2_INLINE char * __stdcall GetItemDataPlayerName(UNIT * pUnit) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->uTypeData.pUnitDataItem) {
+      return pUnit->uTypeData.pUnitDataItem->szPlayerName;
     }
 
     return nullptr;
 }
 
 // 1.14d mac: 0016fd54
-void __stdcall SetPlayerName(D2UnitStrc * pItem, char * szName) {
-    if (!(pItem && UnitGetType(pItem) == UNIT_ITEM && pItem->pUnitData.pUnitDataItem)) {
+void __stdcall SetPlayerName(UNIT * pItem, char * szName) {
+    if (!(pItem && UnitGetType(pItem) == UNIT_ITEM && pItem->uTypeData.pUnitDataItem)) {
       return;
     }
 
     char cCh;
     char* pSrc = szName;
-    char* pDstName = pItem->pUnitData.pUnitDataItem->szPlayerName;
+    char* pDstName = pItem->uTypeData.pUnitDataItem->szPlayerName;
     do {
       cCh = *pSrc;
       pDstName[pSrc - szName] = cCh;
@@ -549,34 +549,34 @@ void __stdcall SetPlayerName(D2UnitStrc * pItem, char * szName) {
 }
 
 // 1.14d mac: 0016fd84
-D2_INLINE uint8_t __stdcall GetItemDataEarLevel(D2UnitStrc * pUnit) {
-    if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
-      return pUnit->pUnitData.pUnitDataItem->nEarLevel;
+D2_INLINE uint8_t __stdcall GetItemDataEarLevel(UNIT * pUnit) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->uTypeData.pUnitDataItem) {
+      return pUnit->uTypeData.pUnitDataItem->nEarLevel;
     }
 
     return 1;
 }
 
 // 1.14d mac: 0016fda4
-D2_INLINE void __stdcall SetItemDataEarLevel(D2UnitStrc * pUnit, uint8_t nEarLevel) {
-    if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
-      pUnit->pUnitData.pUnitDataItem->nEarLevel = nEarLevel;
+D2_INLINE void __stdcall SetItemDataEarLevel(UNIT * pUnit, uint8_t nEarLevel) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->uTypeData.pUnitDataItem) {
+      pUnit->uTypeData.pUnitDataItem->nEarLevel = nEarLevel;
     }
 }
 
 // 1.14d mac: 0016fdc2
-D2_INLINE uint8_t __stdcall GetItemDataVariant(D2UnitStrc * pUnit) {
-    if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
-      return pUnit->pUnitData.pUnitDataItem->bVariant;
+D2_INLINE uint8_t __stdcall GetItemDataVariant(UNIT * pUnit) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->uTypeData.pUnitDataItem) {
+      return pUnit->uTypeData.pUnitDataItem->bVariant;
     }
 
     return 0;
 }
 
 // 1.14d mac: 0016fde2
-D2_INLINE void __stdcall SetItemDataVariant(D2UnitStrc * pUnit, BYTE bVariant) {
-    if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
-      pUnit->pUnitData.pUnitDataItem->bVariant = bVariant;
+D2_INLINE void __stdcall SetItemDataVariant(UNIT * pUnit, BYTE bVariant) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->uTypeData.pUnitDataItem) {
+      pUnit->uTypeData.pUnitDataItem->bVariant = bVariant;
     }
 }
 
@@ -609,7 +609,7 @@ BOOL __stdcall IsAutostack(int32_t nItemType) {
 }
 
 // 1.14d mac: 001704c7
-int32_t __stdcall GetItemsTxtWClass(D2UnitStrc * pUnit) {
+int32_t __stdcall GetItemsTxtWClass(UNIT * pUnit) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_ITEM)) {
       return 0;
     }
@@ -623,94 +623,94 @@ int32_t __stdcall GetItemsTxtWClass(D2UnitStrc * pUnit) {
     return 0;
 }
 
-int32_t __stdcall GetItemsTxtDw2HandedWClass(D2UnitStrc * pUnit) {
-    D2ItemsTxt* pItemsTxt;
-    if (!pUnit) {
+int32_t __stdcall GetItemsTxtDw2HandedWClass(UNIT * pItem) {
+    D2ItemsTxt* pStats;
+    if (!pItem) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x608);
       exit(-1);
-    } else if (UnitGetType(pUnit) != UNIT_ITEM) {
+    } else if (UnitGetType(pItem) != UNIT_ITEM) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x609);
       exit(-1);
     } else {
-      int nClassId = UnitGetClass(pUnit);
-      pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(nClassId);
-      if (!pItemsTxt) {
+      int nClassId = UnitGetClass(pItem);
+      pStats = DATATBLS::ItemTbls::ItemsGetLine(nClassId);
+      if (!pStats) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x60c);
         exit(-1);
       }
 
-      return pItemsTxt->dw2HandedWClass;
+      return pStats->dw2HandedWClass;
     }
 }
 
 // 1.14d mac: 00170597
-uint32_t __stdcall GetItemsTxtCode(D2UnitStrc * pUnit) {
-    D2ItemsTxt* pItemsTxt;
-    if (!pUnit) {
+uint32_t __stdcall GetItemsTxtCode(UNIT * pItem) {
+    D2ItemsTxt* pStats;
+    if (!pItem) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x61a);
       exit(-1);
-    } else if (UnitGetType(pUnit) != UNIT_ITEM) {
+    } else if (UnitGetType(pItem) != UNIT_ITEM) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x61b);
       exit(-1);
     } else {
-      int nClassId = UnitGetClass(pUnit);
-      pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(nClassId);
-      if (!pItemsTxt) {
+      int nClassId = UnitGetClass(pItem);
+      pStats = DATATBLS::ItemTbls::ItemsGetLine(nClassId);
+      if (!pStats) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x61e);
         exit(-1);
       }
 
-      return pItemsTxt->dwCode;
+      return pStats->dwCode;
     }
 }
 
 // 1.14d mac: 00170637
-int32_t __stdcall GetItemsTxtAlternateGfxIfExists(D2UnitStrc * pUnit) {
-    D2ItemsTxt* pItemsTxt;
-    if (!pUnit) {
+int32_t __stdcall GetItemsTxtAlternateGfxIfExists(UNIT * pItem) {
+    D2ItemsTxt* pStats;
+    if (!pItem) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x627);
       exit(-1);
-    } else if (UnitGetType(pUnit) != UNIT_ITEM) {
+    } else if (UnitGetType(pItem) != UNIT_ITEM) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x628);
       exit(-1);
     } else {
-      int nClassId = UnitGetClass(pUnit);
-      pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(nClassId);
-      if (!pItemsTxt) {
+      int nClassId = UnitGetClass(pItem);
+      pStats = DATATBLS::ItemTbls::ItemsGetLine(nClassId);
+      if (!pStats) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x62b);
         exit(-1);
       }
-      if (pItemsTxt->dwAlternateGfx) {
-        return pItemsTxt->dwAlternateGfx;
+      if (pStats->dwAlternateGfx) {
+        return pStats->dwAlternateGfx;
       }
 
-      return pItemsTxt->dwCode;
+      return pStats->dwCode;
     }
 }
 
 // 1.14d mac: 001706e1
-uint8_t __stdcall GetItemsTxtComponent(D2UnitStrc * pUnit) {
-    D2ItemsTxt* pItemsTxt;
-    if (!pUnit) {
+uint8_t __stdcall GetItemsTxtComponent(UNIT * pItem) {
+    D2ItemsTxt* pStats;
+    if (!pItem) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x634);
       exit(-1);
-    } else if (UnitGetType(pUnit) != UNIT_ITEM) {
+    } else if (UnitGetType(pItem) != UNIT_ITEM) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x635);
       exit(-1);
     } else {
-      int nClassId = UnitGetClass(pUnit);
-      pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(nClassId);
-      if (!pItemsTxt) {
+      int nClassId = UnitGetClass(pItem);
+      pStats = DATATBLS::ItemTbls::ItemsGetLine(nClassId);
+      if (!pStats) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x638);
         exit(-1);
       }
 
-      return pItemsTxt->bComponent;
+      return pStats->bComponent;
     }
 }
 
 // 1.14d mac: 00170782
-void __stdcall GetItemsTxtWidthAndHeight(D2UnitStrc * pUnit, char * pWidth, char * pHeight, char * szSourceFile, int32_t dwUnused2) {
+void __stdcall GetItemsTxtWidthAndHeight(UNIT * pUnit, char * pWidth, char * pHeight, char * szSourceFile, int32_t dwUnused2) {
     ITEM_GetItemsTxt_nWidthAndHeightInline(pUnit, (uint8_t*)pWidth, (uint8_t*)pHeight);
 }
 
@@ -726,28 +726,28 @@ eD2ItemTypes __stdcall GetType(uint32_t nItemClassId) {
 }
 
 // 1.14d mac: 00170875
-uint8_t __stdcall GetItemsTxtLevel(D2UnitStrc * pUnit) {
-    D2ItemsTxt* pItemsTxt;
-    if (!pUnit) {
+uint8_t __stdcall GetItemsTxtLevel(UNIT * pItem) {
+    D2ItemsTxt* pStats;
+    if (!pItem) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x696);
       exit(-1);
-    } else if (UnitGetType(pUnit) != UNIT_ITEM) {
+    } else if (UnitGetType(pItem) != UNIT_ITEM) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x697);
       exit(-1);
     } else {
-      int nClassId = UnitGetClass(pUnit);
-      pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(nClassId);
-      if (!pItemsTxt) {
+      int nClassId = UnitGetClass(pItem);
+      pStats = DATATBLS::ItemTbls::ItemsGetLine(nClassId);
+      if (!pStats) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x69a);
         exit(-1);
       }
 
-      return pItemsTxt->nLevel;
+      return pStats->nLevel;
     }
 }
 
 // 1.14d mac: 00170916
-uint32_t __stdcall CheckFlag(eD2ItemFlag neD2ItemFlag, eD2ItemFlag eD2ItemFlag2) {
+uint32_t __stdcall ITEMSTestFlags(eD2ItemFlag neD2ItemFlag, eD2ItemFlag eD2ItemFlag2) {
     return neD2ItemFlag & eD2ItemFlag2;
 }
 
@@ -762,19 +762,19 @@ void __stdcall SetServerSideFlag(uint32_t * bFlagsByte, uint32_t nFlagMask, int3
 }
 
 // 1.14d mac: 00170ee2
-int32_t __stdcall IItemGetItemsTxtNormCode(D2UnitStrc * pUnit) {
-    if (!pUnit) {
+int32_t __stdcall IItemGetItemsTxtNormCode(UNIT * pItem) {
+    if (!pItem) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x797);
       exit(-1);
     } else {
       D2ItemsTxt* pItemsTxt;
-      if (UnitGetType(pUnit) != UNIT_ITEM) {
+      if (UnitGetType(pItem) != UNIT_ITEM) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x798);
         exit(-1);
       }
 
       {
-        int nClassId = UnitGetClass(pUnit);
+        int nClassId = UnitGetClass(pItem);
         pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(nClassId);
         if (pItemsTxt->dwNormCode) {
           return pItemsTxt->dwNormCode;
@@ -785,7 +785,7 @@ int32_t __stdcall IItemGetItemsTxtNormCode(D2UnitStrc * pUnit) {
     }
 }
 
-static inline int __stdcall AccumulateAffixLevelRequirement(int nMaxLvlReq, D2MagicAffixTxt * pAffixTxt, D2UnitStrc * pPlayer) {
+static inline int __stdcall AccumulateAffixLevelRequirement(int nMaxLvlReq, D2MagicAffixTxt * pAffixTxt, UNIT * pPlayer) {
     if (!pAffixTxt) {
       return nMaxLvlReq;
     }
@@ -812,7 +812,7 @@ BOOL __stdcall ItemTypesCheckIfTypeIsThrowable(int32_t nItemType) {
 }
 
 // 1.14d mac: 0017166a
-uint32_t __stdcall GetItemsTxtMissileType(D2UnitStrc * pUnit) {
+uint32_t __stdcall GetItemsTxtMissileType(UNIT * pUnit) {
     if (pUnit && UnitGetType(pUnit) == UNIT_ITEM) {
       D2ItemsTxt* pItemsTxt;
       int nClassId = UnitGetClass(pUnit);
@@ -823,7 +823,7 @@ uint32_t __stdcall GetItemsTxtMissileType(D2UnitStrc * pUnit) {
     return -1;
 }
 
-uint8_t __stdcall GetItemsTxtRangeAdder(D2UnitStrc * pUnit) {
+uint8_t __stdcall GetItemsTxtRangeAdder(UNIT * pUnit) {
     if (pUnit && UnitGetType(pUnit) == UNIT_ITEM) {
       D2ItemsTxt* pItemsTxt;
       int nClassId = UnitGetClass(pUnit);
@@ -835,16 +835,16 @@ uint8_t __stdcall GetItemsTxtRangeAdder(D2UnitStrc * pUnit) {
 }
 
 BOOL __stdcall ConfirmWClass(uint32_t nClassId, int32_t dwWClass) {
-    D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(nClassId);
-    if (!pItemsTxt) {
+    D2ItemsTxt* pItemStats = DATATBLS::ItemTbls::ItemsGetLine(nClassId);
+    if (!pItemStats) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8eb);
       exit(-1);
     }
 
-    return (uint32_t)(pItemsTxt->dwWClass == dwWClass);
+    return (uint32_t)(pItemStats->dwWClass == dwWClass);
 }
 
-BOOL __stdcall HasWeaponClass(D2UnitStrc * pUnit, int32_t dwWClass) {
+BOOL __stdcall HasWeaponClass(UNIT * pUnit, int32_t dwWClass) {
     if (pUnit && UnitGetType(pUnit) == UNIT_ITEM) {
       BOOL bResult;
       int nClassId = UnitGetClass(pUnit);
@@ -857,17 +857,17 @@ BOOL __stdcall HasWeaponClass(D2UnitStrc * pUnit, int32_t dwWClass) {
 
 // 1.14d mac: 001716c8
 BOOL __stdcall Getb2Handed(uint32_t nClassId) {
-    D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(nClassId);
-    if (!pItemsTxt) {
+    D2ItemsTxt* pItemStats = DATATBLS::ItemTbls::ItemsGetLine(nClassId);
+    if (!pItemStats) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x906);
       exit(-1);
     }
 
-    return (uint32_t)pItemsTxt->b2Handed;
+    return (uint32_t)pItemStats->b2Handed;
 }
 
 // Returns a full 32-bit value: every return path writes all of EAX (MOV EAX,imm32 / XOR EAX,EAX / MOVZX EAX,<narrow>).
-BOOL __stdcall IsTwoHanded(D2UnitStrc * pUnit) {
+BOOL __stdcall IsTwoHanded(UNIT * pUnit) {
     if (pUnit && UnitGetType(pUnit) == UNIT_ITEM) {
       BOOL bIsTwoHanded;
       int nClassId = UnitGetClass(pUnit);
@@ -880,17 +880,17 @@ BOOL __stdcall IsTwoHanded(D2UnitStrc * pUnit) {
 
 // Returns bStackable from D2ItemsTxt for the given item unit. Halts if ItemsTxt lookup fails.
 // 1.14d mac: 0017173a
-BOOL __stdcall IsStackable(D2UnitStrc * pUnit) {
+BOOL __stdcall IsStackable(UNIT * pUnit) {
     if (pUnit && UnitGetType(pUnit) == UNIT_ITEM) {
-      D2ItemsTxt* pItemsTxt;
+      D2ItemsTxt* pItemStats;
       int nClassId = UnitGetClass(pUnit);
-      pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(nClassId);
-      if (!pItemsTxt) {
+      pItemStats = DATATBLS::ItemTbls::ItemsGetLine(nClassId);
+      if (!pItemStats) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x922);
         exit(-1);
       }
 
-      return (uint32_t)pItemsTxt->bStackable;
+      return (uint32_t)pItemStats->bStackable;
     }
 
     return 0;
@@ -898,7 +898,7 @@ BOOL __stdcall IsStackable(D2UnitStrc * pUnit) {
 
 // Tests whether two item units are the "same kind" of potion for stacking/auto-fill purposes. Returns 1 immediately if the two items share a class id; otherwise looks up each item's ItemsTxt line and checks whether BOTH item codes appear together within the same potion-code group. Scans three configured code-group tables (health, mana, and a third group) held in UINT_ARRAY_00744660 (each preceded by a count); returns 1 if both items fall into any one group, else 0. Returns 0 if either unit pointer is null.
 // 1.14d mac: 001717ec
-BOOL __stdcall CheckIfBothItemsAreSameTypeOfPotions(D2UnitStrc * pUnit, D2UnitStrc * pItemEx) {
+BOOL __stdcall CheckIfBothItemsAreSameTypeOfPotions(UNIT * pUnit, UNIT * pItemEx) {
     // Static local variables (originally global data)
     static uint32_t gadwRejuvPotionCodes[2] = { 0x206c7672, 0x20737672 }; D2_STATIC_GUARD(gadwRejuvPotionCodes, "D2Common::ITEMS::Items::CheckIfBothItemsAreSameTypeOfPotions::gadwRejuvPotionCodes");
     static uint32_t gnRejuvPotionCodeCount = 0x2; D2_STATIC_GUARD(gnRejuvPotionCodeCount, "D2Common::ITEMS::Items::CheckIfBothItemsAreSameTypeOfPotions::gnRejuvPotionCodeCount");
@@ -968,23 +968,23 @@ BOOL __stdcall CheckIfBothItemsAreSameTypeOfPotions(D2UnitStrc * pUnit, D2UnitSt
 using ::D2Common::Units::GetClassId;
 
 // 1.14d mac: 00171932
-BOOL __stdcall InventoryCheckIfItemCanBeAutoBelted(D2InventoryStrc * pInventory, D2UnitStrc * pUnit) {
-    D2ItemsTxt* pItemsTxt;
+BOOL __stdcall InventoryCheckIfItemCanBeAutoBelted(D2InventoryStrc * pInventory, UNIT * pItem) {
+    D2ItemsTxt* pItemStats;
     BOOL bCanAutoBelt;
-    if (!pUnit) {
+    if (!pItem) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9a6);
       exit(-1);
-    } else if (UnitGetType(pUnit) != UNIT_ITEM) {
+    } else if (UnitGetType(pItem) != UNIT_ITEM) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9a7);
       exit(-1);
     } else {
-      pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(GetClassId(pUnit));
-      if (!pItemsTxt) {
+      pItemStats = DATATBLS::ItemTbls::ItemsGetLine(GetClassId(pItem));
+      if (!pItemStats) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9a9);
         exit(-1);
       }
-      if (pItemsTxt->bAutoBelt == '\0') {
-        bCanAutoBelt = INVENTORY::Inventory::CanAutoBeltItem(pInventory, pUnit);
+      if (pItemStats->bAutoBelt == '\0') {
+        bCanAutoBelt = INVENTORY::Inventory::CanAutoBeltItem(pInventory, pItem);
         if (bCanAutoBelt == -1) {
           return 0;
         }
@@ -996,69 +996,69 @@ BOOL __stdcall InventoryCheckIfItemCanBeAutoBelted(D2InventoryStrc * pInventory,
 
 // Returns a full 32-bit value: every return path writes all of EAX (MOV EAX,imm32 / XOR EAX,EAX / MOVZX EAX,<narrow>).
 // 1.14d mac: 001719f6
-int32_t __stdcall IsUseable(D2UnitStrc * pUnit) {
+int32_t __stdcall IsUseable(UNIT * pUnit) {
     if (pUnit && UnitGetType(pUnit) == UNIT_ITEM) {
-      D2ItemsTxt* pItemsTxt;
+      D2ItemsTxt* pItemStats;
       int nClassId = UnitGetClass(pUnit);
-      pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(nClassId);
-      if (!pItemsTxt) {
+      pItemStats = DATATBLS::ItemTbls::ItemsGetLine(nClassId);
+      if (!pItemStats) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9c4);
         exit(-1);
       }
 
-      return (uint32_t)pItemsTxt->bUseable;
+      return (uint32_t)pItemStats->bUseable;
     }
 
     return 0;
 }
 
 // 1.14d mac: 00171a50
-int32_t __stdcall IsUnique(D2UnitStrc * pUnit) {
-    D2ItemsTxt* pItemsTxt;
-    if (!pUnit) {
+int32_t __stdcall IsUnique(UNIT * pItem) {
+    D2ItemsTxt* pItemStats;
+    if (!pItem) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9cd);
       exit(-1);
-    } else if (UnitGetType(pUnit) != UNIT_ITEM) {
+    } else if (UnitGetType(pItem) != UNIT_ITEM) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9ce);
       exit(-1);
     } else {
-      int nClassId = UnitGetClass(pUnit);
-      pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(nClassId);
-      if (!pItemsTxt) {
+      int nClassId = UnitGetClass(pItem);
+      pItemStats = DATATBLS::ItemTbls::ItemsGetLine(nClassId);
+      if (!pItemStats) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9d1);
         exit(-1);
       }
 
-      return (uint32_t)pItemsTxt->bUnique;
+      return (uint32_t)pItemStats->bUnique;
     }
 }
 
 // 1.14d mac: 00171af1
-int32_t __stdcall IsQuestItem(D2UnitStrc * pUnit) {
-    D2ItemsTxt* pItemsTxt;
-    if (!pUnit) {
+int32_t __stdcall IsQuestItem(UNIT * pItem) {
+    D2ItemsTxt* pItemStats;
+    if (!pItem) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9da);
       exit(-1);
-    } else if (UnitGetType(pUnit) != UNIT_ITEM) {
+    } else if (UnitGetType(pItem) != UNIT_ITEM) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9db);
       exit(-1);
     } else {
-      int nClassId = UnitGetClass(pUnit);
-      pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(nClassId);
-      if (!pItemsTxt) {
+      int nClassId = UnitGetClass(pItem);
+      pItemStats = DATATBLS::ItemTbls::ItemsGetLine(nClassId);
+      if (!pItemStats) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9de);
         exit(-1);
       }
 
-      return (uint32_t)pItemsTxt->bQuest;
+      return (uint32_t)pItemStats->bQuest;
     }
 }
 
 // Computes the repair-price premium for all charged-skill stats (stat 0xCC) on an item. For each charged stat, if charges are not full, adds (maxCharges-curCharges)/maxCharges * (skillLevelCost * multiplier + costmult/costadd from Skills.txt) to the total. Returns total modifier to be added to item sell/repair price.
 // 1.14d mac: 00171b92
-int32_t __fastcall CalcChargedSkillPriceModifier(D2UnitStrc * pUnit, int32_t nMultiplier) {
+int32_t __fastcall CalcChargedSkillPriceModifier(UNIT * pUnit, int32_t nMultiplier) {
     D2StatStrc aStats[64];
-    int32_t nStats = Stats::StatsEx::GetItemStatBonusValues(pUnit, UNITSTAT_item_charged_skill, aStats, _countof(aStats));
+    int32_t nStats = Stats::StatsEx::GetItemStatBonusValues(pUnit, STATS_ITEM_CHARGED_SKILL, aStats, _countof(aStats));
     int nCost = 0;
     int i = 0;
     if (nStats > 0) {
@@ -1094,7 +1094,7 @@ int32_t __fastcall CalcChargedSkillPriceModifier(D2UnitStrc * pUnit, int32_t nMu
 // Adds an item's stat-driven cost to its three prices. Copies the item's stats (up to 511), and for each nonzero stat (shifted by ItemStatCost valshift) takes cost multiply/add from its ItemStatCost row by encode: 1 = SkillsTxt costmult/costadd of the stat's skill, 2/3 = same for a charged skill (packed sub-index), 4 = ITEMMODS_CalculateRepairCost min/max average, otherwise ItemStatCost multiply/add. The per-stat cost scales the incoming sell price (>>10), buy price (>>12 for skill encodes, >>10 otherwise) and repair price (>>10); each sum is divided by nDivisor and added to *pnSellPrice, *pnBuyPrice and *pnRepairPrice.
 // Provenance: 1.14d asm 00628e70; sole caller CalcTransactionCost 0062f81a passes (pItem, &nSellPrice, &nBuyPrice, &nRepairPrice, nMaxStack).
 // 1.14d mac: 00171d23
-void __fastcall AddStatCostsToPrices(D2UnitStrc * pItem, int * pnSellPrice, int * pnBuyPrice, int * pnRepairPrice, uint32_t nDivisor) {
+void __fastcall AddStatCostsToPrices(UNIT * pItem, int * pnSellPrice, int * pnBuyPrice, int * pnRepairPrice, uint32_t nDivisor) {
     // One stat's cost: scale each incoming price by nValue, then by the cost multiplier. Large
     // products divide before multiplying so they stay in range.
 #define ITEM_ADD_STAT_COST(nMultiply, nAdd, nValue, nBuyDivisor)                         \
@@ -1134,7 +1134,7 @@ void __fastcall AddStatCostsToPrices(D2UnitStrc * pItem, int * pnSellPrice, int 
         continue;
       }
 
-      pStatCostTxt = DATATBLS::ItemStats::ItemStatCostGetLine(eUnitStat);
+      pStatCostTxt = DATATBLS::ItemStats::DataTablesGetStatsDesc(eUnitStat);
       if (!pStatCostTxt) {
         continue;
       }
@@ -1178,7 +1178,7 @@ void __fastcall AddStatCostsToPrices(D2UnitStrc * pItem, int * pnSellPrice, int 
 #undef ITEM_ADD_STAT_COST
 }
 
-static void __stdcall sAddInventoryValueToTotal(int * pTotal1, int * pTotal2, int * pTotal3, D2UnitStrc * pOwnerUnit) {
+static void __stdcall sAddInventoryValueToTotal(int * pTotal1, int * pTotal2, int * pTotal3, UNIT * pOwnerUnit) {
     D2ItemsTxt* pItemsTxt;
     int nHalfCost;
     int nCostSum2 = 0;
@@ -1188,9 +1188,9 @@ static void __stdcall sAddInventoryValueToTotal(int * pTotal1, int * pTotal2, in
       return;
     }
 
-    D2UnitStrc* pUnit = INVENTORY::Inventory::GetFirstItem(pOwnerUnit->pInventory);
+    UNIT* pUnit = INVENTORY::Inventory::GetFirstItem(pOwnerUnit->pInventory);
     while (pUnit) {
-      D2UnitStrc* pCarriedItem;
+      UNIT* pCarriedItem;
       pCarriedItem = INVENTORY::Inventory::GetCarriedItem(pUnit);
       pUnit = INVENTORY::Inventory::GetNextItem(pUnit);
       if (pCarriedItem) {
@@ -1209,15 +1209,15 @@ static void __stdcall sAddInventoryValueToTotal(int * pTotal1, int * pTotal2, in
 }
 
 // Computes the gold cost to gamble an item at a vendor. Resolves the item's normal-quality base via normcode, then looks up uber and ultra upgrade tiers. Weights each tier by how many levels above its minimum level requirement the player is (clamped to 0). Combines a level-scaled base formula with a weighted average of base/uber/ultra costs and stack size. Ring and amulet items ("rin " / "amu " codes) bypass the calculation and return the fixed GambleCost field directly.
-static int32_t __stdcall sCalcGamblePrice(int32_t nLevel, D2UnitStrc * pItem) {
-    D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(DATATBLS::ItemTbls::ItemsConvertItemCodeToItemClassId(IItemGetItemsTxtNormCode(pItem)));
-    if (!pItemsTxt) {
+static int32_t __stdcall sCalcGamblePrice(int32_t nLevel, UNIT * pItem) {
+    D2ItemsTxt* pItemStats = DATATBLS::ItemTbls::ItemsGetLine(DATATBLS::ItemTbls::ItemsConvertItemCodeToItemClassId(IItemGetItemsTxtNormCode(pItem)));
+    if (!pItemStats) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb1a);
       exit(-1);
     }
 
-    uint32_t dwUberCode = pItemsTxt->dwUberCode;
-    uint32_t dwUltraCode = pItemsTxt->dwUltraCode;
+    uint32_t dwUberCode = pItemStats->dwUberCode;
+    uint32_t dwUltraCode = pItemStats->dwUltraCode;
     int32_t nUberClassId = 0;
     int32_t nUltraClassId = 0;
     int32_t nUberChance = 0;
@@ -1225,20 +1225,20 @@ static int32_t __stdcall sCalcGamblePrice(int32_t nLevel, D2UnitStrc * pItem) {
     int32_t nUberCost = 0;
     int32_t nUltraCost = 0;
 
-    if (pItemsTxt->dwCode == 0x206e6972 || pItemsTxt->dwCode == 0x20756d61) {
-      return pItemsTxt->dwGambleCost;
+    if (pItemStats->dwCode == 0x206e6972 || pItemStats->dwCode == 0x20756d61) {
+      return pItemStats->dwGambleCost;
     }
 
-    int32_t nCount = (pItemsTxt->dwMaxStack + pItemsTxt->dwMinStack) / 2;
+    int32_t nCount = (pItemStats->dwMaxStack + pItemStats->dwMinStack) / 2;
     if (nCount < 1) {
       nCount = 1;
     }
 
-    int32_t nBaseCost = nCount * pItemsTxt->dwCost;
-    int32_t nItemLevel = pItemsTxt->nLevel;
+    int32_t nBaseCost = nCount * pItemStats->dwCost;
+    int32_t nItemLevel = pItemStats->nLevel;
 
-    if (dwUberCode && pItemsTxt->dwUberCode != 0x20202030) {
-      D2ItemsTxt* pUberItemsTxt = DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(dwUberCode, &nUberClassId);
+    if (dwUberCode && pItemStats->dwUberCode != 0x20202030) {
+      D2ItemsTxt* pUberItemsTxt = DATATBLS::ItemTbls::DataTablesGetItemStatsByCode(dwUberCode, &nUberClassId);
       if (pUberItemsTxt) {
         nUberChance = 100 * (nLevel - pUberItemsTxt->nLevel) / 2 + 1;
         if (nUberChance < 0) {
@@ -1248,8 +1248,8 @@ static int32_t __stdcall sCalcGamblePrice(int32_t nLevel, D2UnitStrc * pItem) {
       }
     }
 
-    if (dwUltraCode && pItemsTxt->dwUltraCode != 0x20202030) {
-      D2ItemsTxt* pUltraItemsTxt = DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(dwUltraCode, &nUltraClassId);
+    if (dwUltraCode && pItemStats->dwUltraCode != 0x20202030) {
+      D2ItemsTxt* pUltraItemsTxt = DATATBLS::ItemTbls::DataTablesGetItemStatsByCode(dwUltraCode, &nUltraClassId);
       if (pUltraItemsTxt) {
         nUltraChance = 100 * (nLevel - pUltraItemsTxt->nLevel) / 4 + 1;
         if (nUltraChance < 0) {
@@ -1268,29 +1268,29 @@ static int32_t __stdcall sCalcGamblePrice(int32_t nLevel, D2UnitStrc * pItem) {
 }
 
 int32_t __stdcall ItemsGetMaxStack(uint32_t nItemClassId) {
-    D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
-    if (!pItemsTxt) {
+    D2ItemsTxt* pItemStats = DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
+    if (!pItemStats) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd4f);
       exit(-1);
     }
 
-    return pItemsTxt->dwMaxStack;
+    return pItemStats->dwMaxStack;
 }
 
 // Returns max stack size (base from ItemsTxt + stat bonus), capped at 511. Halts if unit is null or not an item.
-int __stdcall GetMaxStack(D2UnitStrc * pUnit) {
+int __stdcall ITEMSGetMaxStack(UNIT * pItem) {
     int nMaxStack;
-    if (!pUnit) {
+    if (!pItem) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd5a);
       exit(-1);
     }
-    if (UnitGetType(pUnit) != UNIT_ITEM) {
+    if (UnitGetType(pItem) != UNIT_ITEM) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd5b);
       exit(-1);
     }
 
-    nMaxStack = ItemsGetMaxStack(UnitGetClass(pUnit));
-    nMaxStack += Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_item_extra_stack, 0);
+    nMaxStack = ItemsGetMaxStack(UnitGetClass(pItem));
+    nMaxStack += Stats::StatsEx::StatsGetCurrentStat(pItem, STATS_ITEM_EXTRA_STACK, 0);
     if (nMaxStack >= 0x1ff) {
       nMaxStack = 0x1ff;
     }
@@ -1300,29 +1300,29 @@ int __stdcall GetMaxStack(D2UnitStrc * pUnit) {
 
 // 1.14d mac: 00173d4b
 int32_t __stdcall GetSpawnStack(uint32_t nItemClassId) {
-    D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
-    if (!pItemsTxt) {
+    D2ItemsTxt* pItemStats = DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
+    if (!pItemStats) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd6c);
       exit(-1);
     }
 
-    return pItemsTxt->dwSpawnStack;
+    return pItemStats->dwSpawnStack;
 }
 
 // 1.14d mac: 00173d96
-int32_t __stdcall GetItemsTxtSpawnStack(D2UnitStrc * pUnit) {
+int32_t __stdcall GetItemsTxtSpawnStack(UNIT * pItem) {
     int32_t nLine;
-    if (!pUnit) {
+    if (!pItem) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd7b);
       exit(-1);
     } else {
-      if (UnitGetType(pUnit) != UNIT_ITEM) {
+      if (UnitGetType(pItem) != UNIT_ITEM) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd7c);
         exit(-1);
       }
 
       {
-        int nClassId = UnitGetClass(pUnit);
+        int nClassId = UnitGetClass(pItem);
         nLine = GetSpawnStack(nClassId);
         return nLine;
       }
@@ -1331,97 +1331,97 @@ int32_t __stdcall GetItemsTxtSpawnStack(D2UnitStrc * pUnit) {
 
 // 1.14d mac: 00173e0b
 int32_t __stdcall GetMinStack(uint32_t nItemClassId) {
-    D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
-    if (!pItemsTxt) {
+    D2ItemsTxt* pItemStats = DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
+    if (!pItemStats) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd8a);
       exit(-1);
     }
 
-    return pItemsTxt->dwMinStack;
+    return pItemStats->dwMinStack;
 }
 
 // 1.14d mac: 00173e56
-int32_t __stdcall GetItemsTxtMinStack(D2UnitStrc * pUnit) {
+int32_t __stdcall GetItemsTxtMinStack(UNIT * pItem) {
     int32_t nLine;
-    if (!pUnit) {
+    if (!pItem) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd93);
       exit(-1);
     } else {
-      if (UnitGetType(pUnit) != UNIT_ITEM) {
+      if (UnitGetType(pItem) != UNIT_ITEM) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd94);
         exit(-1);
       }
 
       {
-        int nClassId = UnitGetClass(pUnit);
+        int nClassId = UnitGetClass(pItem);
         nLine = GetMinStack(nClassId);
         return nLine;
       }
     }
 }
 
-uint32_t __stdcall GetBitFieldAnd0x08(D2UnitStrc * pUnit) {
-    D2ItemsTxt* pItemsTxt;
-    if (!pUnit) {
+uint32_t __stdcall GetBitFieldAnd0x08(UNIT * pItem) {
+    D2ItemsTxt* pItemStats;
+    if (!pItem) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd9d);
       exit(-1);
-    } else if (UnitGetType(pUnit) != UNIT_ITEM) {
+    } else if (UnitGetType(pItem) != UNIT_ITEM) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd9e);
       exit(-1);
     } else {
-      int nClassId = UnitGetClass(pUnit);
-      pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(nClassId);
-      if (!pItemsTxt) {
+      int nClassId = UnitGetClass(pItem);
+      pItemStats = DATATBLS::ItemTbls::ItemsGetLine(nClassId);
+      if (!pItemStats) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xda0);
         exit(-1);
       }
 
-      return pItemsTxt->dwBitfield1 & 8;
+      return pItemStats->dwBitfield1 & 8;
     }
 }
 
-uint8_t __stdcall GetItemsTxtDurWarning(D2UnitStrc * pUnit) {
-    D2ItemsTxt* pItemsTxt;
-    if (!pUnit) {
+uint8_t __stdcall GetItemsTxtDurWarning(UNIT * pItem) {
+    D2ItemsTxt* pItemStats;
+    if (!pItem) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdc3);
       exit(-1);
-    } else if (UnitGetType(pUnit) != UNIT_ITEM) {
+    } else if (UnitGetType(pItem) != UNIT_ITEM) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdc4);
       exit(-1);
     } else {
-      int nClassId = UnitGetClass(pUnit);
-      pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(nClassId);
-      if (!pItemsTxt) {
+      int nClassId = UnitGetClass(pItem);
+      pItemStats = DATATBLS::ItemTbls::ItemsGetLine(nClassId);
+      if (!pItemStats) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdc6);
         exit(-1);
       }
 
-      return pItemsTxt->bDurWarning;
+      return pItemStats->bDurWarning;
     }
 }
 
-uint8_t __stdcall GetItemsTxtQntWarning(D2UnitStrc * pUnit) {
-    D2ItemsTxt* pItemsTxt;
-    if (!pUnit) {
+uint8_t __stdcall GetItemsTxtQntWarning(UNIT * pItem) {
+    D2ItemsTxt* pItemStats;
+    if (!pItem) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdcf);
       exit(-1);
-    } else if (UnitGetType(pUnit) != UNIT_ITEM) {
+    } else if (UnitGetType(pItem) != UNIT_ITEM) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdd0);
       exit(-1);
     } else {
-      int nClassId = UnitGetClass(pUnit);
-      pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(nClassId);
-      if (!pItemsTxt) {
+      int nClassId = UnitGetClass(pItem);
+      pItemStats = DATATBLS::ItemTbls::ItemsGetLine(nClassId);
+      if (!pItemStats) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdd2);
         exit(-1);
       }
 
-      return pItemsTxt->bQntWarning;
+      return pItemStats->bQntWarning;
     }
 }
 
 // 1.14d mac: 00174069
-int16_t __stdcall GetItemsTxtStrBonus(D2UnitStrc * pUnit) {
+int16_t __stdcall GetItemsTxtStrBonus(UNIT * pUnit) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_ITEM)) {
       return 100;
     }
@@ -1436,7 +1436,7 @@ int16_t __stdcall GetItemsTxtStrBonus(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 001740a9
-int16_t __stdcall GetItemsTxtDexBonus(D2UnitStrc * pUnit) {
+int16_t __stdcall GetItemsTxtDexBonus(UNIT * pUnit) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_ITEM)) {
       return 100;
     }
@@ -1461,7 +1461,7 @@ BOOL __stdcall GetHavInv(uint32_t nItemClassId) {
 
 // Returns a full 32-bit value: every return path writes all of EAX (MOV EAX,imm32 / XOR EAX,EAX / MOVZX EAX,<narrow>).
 // 1.14d mac: 001740ea
-D2_INLINE int32_t __stdcall GetItemsTxtHasInv(D2UnitStrc * pUnit) {
+D2_INLINE int32_t __stdcall GetItemsTxtHasInv(UNIT * pUnit) {
     if (Units::GetType(pUnit) != UNIT_ITEM) {
       return 0;
     }
@@ -1475,7 +1475,7 @@ D2_INLINE int32_t __stdcall GetItemsTxtHasInv(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 00170036
-uint32_t __stdcall CheckIfItemHasDurability(D2UnitStrc * pUnit) {
+uint32_t __stdcall CheckIfItemHasDurability(UNIT * pUnit) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_ITEM)) {
       return 0;
     }
@@ -1485,10 +1485,10 @@ uint32_t __stdcall CheckIfItemHasDurability(D2UnitStrc * pUnit) {
       return 0;
     }
 
-    int32_t nMaxDurability = Stats::StatsEx::GetMaxDurabilityFromUnit(pUnit);
+    int32_t nMaxDurability = Stats::StatsEx::StatsGetCurrentMaxDurability(pUnit);
     if (nMaxDurability) {
       int nMaxDurabilityFromStats;
-      nMaxDurabilityFromStats = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_item_indesctructible, 0);
+      nMaxDurabilityFromStats = Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_ITEM_INDESCTRUCTIBLE, 0);
       return (uint32_t)(nMaxDurabilityFromStats <= 0);
     }
 
@@ -1507,46 +1507,46 @@ inline uint8_t __stdcall GetGemSockets(uint32_t nItemClassId) {
 }
 
 // 1.14d mac: 00174230
-uint8_t __stdcall GetSocketsCount(D2UnitStrc * pUnit) {
-    if (!pUnit) {
+uint8_t __stdcall GetSocketsCount(UNIT * pItem) {
+    if (!pItem) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xea6);
       exit(-1);
     } else {
       int nSocketCount;
-      if (UnitGetType(pUnit) != UNIT_ITEM) {
+      if (UnitGetType(pItem) != UNIT_ITEM) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xea7);
         exit(-1);
       }
 
-      nSocketCount = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_item_numsockets, 0);
+      nSocketCount = Stats::StatsEx::StatsGetCurrentStat(pItem, STATS_ITEM_NUMSOCKETS, 0);
       return (uint8_t)nSocketCount;
     }
 }
 
 uint32_t __stdcall GetGemApplyType(uint32_t nItemClassId) {
-    D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
-    if (!pItemsTxt) {
+    D2ItemsTxt* pItemStats = DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
+    if (!pItemStats) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf28);
       exit(-1);
     }
 
-    return (uint32_t)pItemsTxt->bGemApplyType;
+    return (uint32_t)pItemStats->bGemApplyType;
 }
 
 // Returns the full 32-bit gem/rune apply type: 00629a79 tail-calls 00629a00 and returns its EAX unchanged. Typed bool, the decompiler split EAX into a byte plus a phantom upper-24-bit local, and callers composed the index from an unassigned value.
-uint32_t __stdcall GetItemsTxtGemApplyType(D2UnitStrc * pUnit) {
-    if (!pUnit) {
+uint32_t __stdcall GetItemsTxtGemApplyType(UNIT * pItem) {
+    if (!pItem) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf3d);
       exit(-1);
     } else {
       uint32_t nApplyType;
-      if (UnitGetType(pUnit) != UNIT_ITEM) {
+      if (UnitGetType(pItem) != UNIT_ITEM) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf3e);
         exit(-1);
       }
 
       {
-        int nClassId = UnitGetClass(pUnit);
+        int nClassId = UnitGetClass(pItem);
         nApplyType = GetGemApplyType(nClassId);
         return nApplyType;
       }
@@ -1554,7 +1554,7 @@ uint32_t __stdcall GetItemsTxtGemApplyType(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 00170e1e
-uint32_t __stdcall ItemTypesCheckEquivalence(uint32_t nItemClassId, eD2ItemTypes eItemType) {
+uint32_t __stdcall ITEMSIsAByIndex(uint32_t nItemClassId, eD2ItemTypes eItemType) {
     if ((int)eItemType < 0 || (int)eItemType >= sgptDataTable->nTxtItemTypesSize) {
       return 0;
     }
@@ -1568,13 +1568,13 @@ uint32_t __stdcall ItemTypesCheckEquivalence(uint32_t nItemClassId, eD2ItemTypes
     if (!((int)eType1 >= 0 && (int)eType1 < sgptDataTable->nTxtItemTypesSize)) {
       return 0;
     }
-    if (*(uint32_t*)((uint8_t*)sgptDataTable->pTxtItemTypesUnknown + (sgptDataTable->nItemTypesEquivRowDwords * eType1 + ((int)eItemType >> 5)) * 4) & Fog::BitBuffer::gadwBitMasks[eItemType & ITEMTYPE_Hammer]) {
+    if (*(uint32_t*)((uint8_t*)sgptDataTable->pTxtItemTypesUnknown + (sgptDataTable->nItemTypesEquivRowDwords * eType1 + ((int)eItemType >> 5)) * 4) & Fog::BitBuffer::gdwBitMasks[eItemType & ITEMTYPE_Hammer]) {
       return 1;
     }
 
     eD2ItemTypes eSecondaryType = (eD2ItemTypes)pItemsTxt->wType2;
     if (eSecondaryType != ITEMTYPE_None1 && (int)eSecondaryType < sgptDataTable->nTxtItemTypesSize) {
-      return *(uint32_t*)((uint8_t*)sgptDataTable->pTxtItemTypesUnknown + (sgptDataTable->nItemTypesEquivRowDwords * eSecondaryType + ((int)eItemType >> 5)) * 4) & Fog::BitBuffer::gadwBitMasks[eItemType & ITEMTYPE_Hammer];
+      return *(uint32_t*)((uint8_t*)sgptDataTable->pTxtItemTypesUnknown + (sgptDataTable->nItemTypesEquivRowDwords * eSecondaryType + ((int)eItemType >> 5)) * 4) & Fog::BitBuffer::gdwBitMasks[eItemType & ITEMTYPE_Hammer];
     }
 
     return 0;
@@ -1583,7 +1583,7 @@ uint32_t __stdcall ItemTypesCheckEquivalence(uint32_t nItemClassId, eD2ItemTypes
 // 1.14d mac: 0017474d
 uint32_t __stdcall CheckItemTypeEquivalence(eD2ItemTypes eItemType1, eD2ItemTypes eItemType2) {
     if ((int)eItemType1 >= 0 && (int)eItemType1 < sgptDataTable->nTxtItemTypesSize && (int)eItemType2 >= 0 && (int)eItemType2 < sgptDataTable->nTxtItemTypesSize) {
-      return *(uint32_t*)((uint8_t*)sgptDataTable->pTxtItemTypesUnknown + (sgptDataTable->nItemTypesEquivRowDwords * eItemType1 + ((int)eItemType2 >> 5)) * 4) & Fog::BitBuffer::gadwBitMasks[eItemType2 & ITEMTYPE_Hammer];
+      return *(uint32_t*)((uint8_t*)sgptDataTable->pTxtItemTypesUnknown + (sgptDataTable->nItemTypesEquivRowDwords * eItemType1 + ((int)eItemType2 >> 5)) * 4) & Fog::BitBuffer::gdwBitMasks[eItemType2 & ITEMTYPE_Hammer];
     }
 
     return 0;
@@ -1591,7 +1591,7 @@ uint32_t __stdcall CheckItemTypeEquivalence(eD2ItemTypes eItemType1, eD2ItemType
 
 // @blizzard ITEMSIsA
 // 1.14d mac: 00173807
-uint32_t __stdcall ITEMSIsA(D2UnitStrc * pUnit, eD2ItemTypes eItemType) {
+uint32_t __stdcall ITEMSIsA(UNIT * pUnit, eD2ItemTypes eItemType) {
     D2ItemsTxt* pItemsTxt;
     short int eType2;
     if (!pUnit) {
@@ -1600,7 +1600,7 @@ uint32_t __stdcall ITEMSIsA(D2UnitStrc * pUnit, eD2ItemTypes eItemType) {
     if ((int)eItemType >= 0 && (int)eItemType < sgptDataTable->nTxtItemTypesSize) {
       eD2ItemTypes eItemType1;
       eItemType1 = GetType(GetClassId(pUnit));
-      if (Fog::BitBuffer::gadwBitMasks[eItemType & ITEMTYPE_Hammer] & *(uint32_t*)((uint8_t*)sgptDataTable->pTxtItemTypesUnknown + (sgptDataTable->nItemTypesEquivRowDwords * eItemType1 + ((int)eItemType >> 5)) * 4)) {
+      if (Fog::BitBuffer::gdwBitMasks[eItemType & ITEMTYPE_Hammer] & *(uint32_t*)((uint8_t*)sgptDataTable->pTxtItemTypesUnknown + (sgptDataTable->nItemTypesEquivRowDwords * eItemType1 + ((int)eItemType >> 5)) * 4)) {
         return 1;
       }
 
@@ -1608,7 +1608,7 @@ uint32_t __stdcall ITEMSIsA(D2UnitStrc * pUnit, eD2ItemTypes eItemType) {
       if (pItemsTxt) {
         eType2 = pItemsTxt->wType2;
         if (eType2 > 0 && (int)eType2 < sgptDataTable->nTxtItemTypesSize) {
-          return *(uint32_t*)((uint8_t*)sgptDataTable->pTxtItemTypesUnknown + (sgptDataTable->nItemTypesEquivRowDwords * (int)eType2 + ((int)eItemType >> 5)) * 4) & Fog::BitBuffer::gadwBitMasks[eItemType & ITEMTYPE_Hammer];
+          return *(uint32_t*)((uint8_t*)sgptDataTable->pTxtItemTypesUnknown + (sgptDataTable->nItemTypesEquivRowDwords * (int)eType2 + ((int)eItemType >> 5)) * 4) & Fog::BitBuffer::gdwBitMasks[eItemType & ITEMTYPE_Hammer];
         }
       }
 
@@ -1620,44 +1620,44 @@ uint32_t __stdcall ITEMSIsA(D2UnitStrc * pUnit, eD2ItemTypes eItemType) {
 
 // 1.14d mac: 001747a7
 uint32_t __stdcall GetBitFieldAnd0x01(uint32_t nItemClassId) {
-    D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
-    if (!pItemsTxt) {
+    D2ItemsTxt* pItemStats = DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
+    if (!pItemStats) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1040);
       exit(-1);
     }
 
-    return pItemsTxt->dwBitfield1 & 1;
+    return pItemStats->dwBitfield1 & 1;
 }
 
 // 1.14d mac: 001747f5
 uint32_t __stdcall GetBitFieldAnd0x02(uint32_t nItemClassId) {
-    D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
-    if (!pItemsTxt) {
+    D2ItemsTxt* pItemStats = DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
+    if (!pItemStats) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x104a);
       exit(-1);
     }
 
-    return pItemsTxt->dwBitfield1 & 2;
+    return pItemStats->dwBitfield1 & 2;
 }
 
 uint32_t __stdcall GetBitFieldAnd0x04(uint32_t nItemClassId) {
-    D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
-    if (!pItemsTxt) {
+    D2ItemsTxt* pItemStats = DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
+    if (!pItemStats) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1054);
       exit(-1);
     }
 
-    return pItemsTxt->dwBitfield1 & 4;
+    return pItemStats->dwBitfield1 & 4;
 }
 
 // 1.14d mac: 00174845
 uint32_t __stdcall IsNotQuestOrHammerType(uint32_t nItemClassId) {
-    D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
-    if (!pItemsTxt) {
+    D2ItemsTxt* pItemStats = DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
+    if (!pItemStats) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x105e);
       exit(-1);
     }
-    if (pItemsTxt->bQuest < 1 && pItemsTxt->wType != 0x27) {
+    if (pItemStats->bQuest < 1 && pItemStats->wType != 0x27) {
       return 1;
     }
 
@@ -1666,47 +1666,47 @@ uint32_t __stdcall IsNotQuestOrHammerType(uint32_t nItemClassId) {
 
 // Returns dwFileIndex (offset 0x28) from D2UnitDataItemStrc. Halts if unit is null, not an item, or has no item data.
 // 1.14d mac: 001738c1
-int __stdcall GetItemDataFileIndex(D2UnitStrc * pUnit) {
-    if (!pUnit) {
+int __stdcall GetItemDataFileIndex(UNIT * pItem) {
+    if (!pItem) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1070);
       exit(-1);
-    } else if (UnitGetType(pUnit) != UNIT_ITEM) {
+    } else if (UnitGetType(pItem) != UNIT_ITEM) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1071);
       exit(-1);
     } else {
-      if (!pUnit->pUnitData.pUnitDataItem) {
+      if (!pItem->uTypeData.pUnitDataItem) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1073);
         exit(-1);
       }
 
-      return pUnit->pUnitData.pUnitDataItem->nFileIndex;
+      return pItem->uTypeData.pUnitDataItem->nFileIndex;
     }
 }
 
 // 1.14d mac: 001748a1
-void __stdcall SetItemDataFileIndex(D2UnitStrc * pUnit, DWORD dwFileIndex) {
-    if (!pUnit) {
+void __stdcall SetItemDataFileIndex(UNIT * pItem, DWORD dwFileIndex) {
+    if (!pItem) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x107c);
       exit(-1);
-    } else if (UnitGetType(pUnit) != UNIT_ITEM) {
+    } else if (UnitGetType(pItem) != UNIT_ITEM) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x107d);
       exit(-1);
     } else {
-      if (!pUnit->pUnitData.pUnitDataItem) {
+      if (!pItem->uTypeData.pUnitDataItem) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x107f);
         exit(-1);
       }
 
-      pUnit->pUnitData.pUnitDataItem->nFileIndex = dwFileIndex;
+      pItem->uTypeData.pUnitDataItem->nFileIndex = dwFileIndex;
       return;
     }
 }
 
 // 1.14d mac: 00174930
-void __stdcall GetUnknown1(D2UnitStrc * pUnit, int * pnRealmData0, int * pnRealmData1) {
+void __stdcall GetUnknown1(UNIT * pUnit, int * pnRealmData0, int * pnRealmData1) {
     if (pUnit && UnitGetType(pUnit) == UNIT_ITEM) {
       D2UnitDataItemStrc* pItemData;
-      pItemData = pUnit->pUnitData.pUnitDataItem;
+      pItemData = pUnit->uTypeData.pUnitDataItem;
       if (!pItemData) {
         *pnRealmData0 = 0;
         *pnRealmData1 = 0;
@@ -1722,12 +1722,12 @@ void __stdcall GetUnknown1(D2UnitStrc * pUnit, int * pnRealmData0, int * pnRealm
     *pnRealmData1 = 0;
 }
 
-void __stdcall SetUnknown1(D2UnitStrc * pUnit, int32_t nRealmData0, int32_t nRealmData1) {
+void __stdcall SetUnknown1(UNIT * pUnit, int32_t nRealmData0, int32_t nRealmData1) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_ITEM)) {
       return;
     }
 
-    D2UnitDataItemStrc* pItemData = pUnit->pUnitData.pUnitDataItem;
+    D2UnitDataItemStrc* pItemData = pUnit->uTypeData.pUnitDataItem;
     if (!pItemData) {
       return;
     }
@@ -1737,38 +1737,38 @@ void __stdcall SetUnknown1(D2UnitStrc * pUnit, int32_t nRealmData0, int32_t nRea
 }
 
 // 1.14d mac: 00174968
-void __stdcall SetItemDataPlayerGUID(D2UnitStrc * pUnit, int32_t nPlayerGUID) {
-    if (!pUnit) {
+void __stdcall SetItemDataPlayerGUID(UNIT * pItem, int32_t nPlayerGUID) {
+    if (!pItem) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x10bc);
       exit(-1);
-    } else if (UnitGetType(pUnit) != UNIT_ITEM) {
+    } else if (UnitGetType(pItem) != UNIT_ITEM) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x10bd);
       exit(-1);
     } else {
-      if (!pUnit->pUnitData.pUnitDataItem) {
+      if (!pItem->uTypeData.pUnitDataItem) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x10bf);
         exit(-1);
       }
 
-      pUnit->pUnitData.pUnitDataItem->nPlayerGUID = nPlayerGUID;
+      pItem->uTypeData.pUnitDataItem->nPlayerGUID = nPlayerGUID;
       return;
     }
 }
 
-int32_t __stdcall GetItemDataPlayerGUID(D2UnitStrc * pUnit) {
-    if (!pUnit) {
+int32_t __stdcall GetItemDataPlayerGUID(UNIT * pItem) {
+    if (!pItem) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x10c7);
       exit(-1);
-    } else if (UnitGetType(pUnit) != UNIT_ITEM) {
+    } else if (UnitGetType(pItem) != UNIT_ITEM) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x10c8);
       exit(-1);
     } else {
-      if (!pUnit->pUnitData.pUnitDataItem) {
+      if (!pItem->uTypeData.pUnitDataItem) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x10ca);
         exit(-1);
       }
 
-      return pUnit->pUnitData.pUnitDataItem->nPlayerGUID;
+      return pItem->uTypeData.pUnitDataItem->nPlayerGUID;
     }
 }
 
@@ -1790,7 +1790,7 @@ BOOL __stdcall CheckIfHasClass(uint32_t nItemClassId) {
 }
 
 // 1.14d mac: 00174b55
-uint16_t __stdcall GetWeaponAnimClass(D2UnitStrc * pUnit) {
+uint16_t __stdcall GetWeaponAnimClass(UNIT * pUnit) {
     // Static local variables (originally global data)
     static D2ItemWeaponClassCodeStrc gaItemWeaponClassCodes[8] = {
     {
@@ -1836,14 +1836,14 @@ uint16_t __stdcall GetWeaponAnimClass(D2UnitStrc * pUnit) {
       nClassId = UnitGetClass(pUnit);
     }
 
-    D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(nClassId);
-    if (!pItemsTxt) {
+    D2ItemsTxt* pItemStats = DATATBLS::ItemTbls::ItemsGetLine(nClassId);
+    if (!pItemStats) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1145);
       exit(-1);
     }
 
     for (i = 0; i < gnItemWeaponClassCodeCount; i++) {
-      if (pItemsTxt->dwWClass == gaItemWeaponClassCodes[i].dwCode) {
+      if (pItemStats->dwWClass == gaItemWeaponClassCodes[i].dwCode) {
         return (int16_t)gaItemWeaponClassCodes[i].nWeaponClass;
       }
     }
@@ -1852,29 +1852,29 @@ uint16_t __stdcall GetWeaponAnimClass(D2UnitStrc * pUnit) {
 }
 
 BOOL __stdcall CheckTransmogrify(uint32_t nItemClassId) {
-    D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
-    if (!pItemsTxt) {
+    D2ItemsTxt* pItemStats = DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
+    if (!pItemStats) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1155);
       exit(-1);
     }
 
-    return (uint32_t)(pItemsTxt->bTransmogrify != '\0');
+    return (uint32_t)(pItemStats->bTransmogrify != '\0');
 }
 
 // Returns a full 32-bit value: every return path writes all of EAX (MOV EAX,imm32 / XOR EAX,EAX / MOVZX EAX,<narrow>).
-int32_t __stdcall CheckItemsTxtTransmogrify(D2UnitStrc * pUnit) {
-    if (!pUnit) {
+int32_t __stdcall CheckItemsTxtTransmogrify(UNIT * pItem) {
+    if (!pItem) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1162);
       exit(-1);
     } else {
       BOOL bCanTransmogrify;
-      if (UnitGetType(pUnit) != UNIT_ITEM) {
+      if (UnitGetType(pItem) != UNIT_ITEM) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1163);
         exit(-1);
       }
 
       {
-        int nClassId = UnitGetClass(pUnit);
+        int nClassId = UnitGetClass(pItem);
         bCanTransmogrify = CheckTransmogrify(nClassId);
         return bCanTransmogrify;
       }
@@ -1884,9 +1884,9 @@ int32_t __stdcall CheckItemsTxtTransmogrify(D2UnitStrc * pUnit) {
 // Returns 1 when the unit is an item whose quality is Magic or better (quality in [4,9]), 0 otherwise.
 // Returns a FULL 32-bit value: the only two paths are MOV EAX,0x1 at 0062a113 and XOR EAX,EAX at 0062a11c.
 // 1.14d mac: 001739eb
-int32_t __stdcall CheckItemDataItemQualityIsMagicOrBetter(D2UnitStrc * pUnit) {
-    if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
-      if ((int)pUnit->pUnitData.pUnitDataItem->eQuality >= 4 && (int)pUnit->pUnitData.pUnitDataItem->eQuality <= 9) {
+int32_t __stdcall CheckItemDataItemQualityIsMagicOrBetter(UNIT * pUnit) {
+    if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) == UNIT_ITEM && pUnit->uTypeData.pUnitDataItem) {
+      if ((int)pUnit->uTypeData.pUnitDataItem->eQuality >= 4 && (int)pUnit->uTypeData.pUnitDataItem->eQuality <= 9) {
         return 1;
       }
     }
@@ -1894,10 +1894,10 @@ int32_t __stdcall CheckItemDataItemQualityIsMagicOrBetter(D2UnitStrc * pUnit) {
     return 0;
 }
 
-static inline BOOL CheckItemFlagInline(D2UnitStrc * pUnit, eD2ItemFlag eItemFlag);
+static inline BOOL CheckItemFlagInline(UNIT * pUnit, eD2ItemFlag eItemFlag);
 
-BOOL __stdcall CheckItemDataD2ItemFlagMonster(D2UnitStrc * pUnit) {
-    if (!CheckItemFlagInline(pUnit, ITEMFLAG_MONSTER) && IsNotQuestOrHammerType(!pUnit ? -1 : UnitGetClass(pUnit))) {
+BOOL __stdcall CheckItemDataD2ItemFlagMonster(UNIT * pUnit) {
+    if (!CheckItemFlagInline(pUnit, ITEM_FLAG_MONSTER) && IsNotQuestOrHammerType(!pUnit ? -1 : UnitGetClass(pUnit))) {
       return 1;
     }
 
@@ -1905,44 +1905,44 @@ BOOL __stdcall CheckItemDataD2ItemFlagMonster(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 00174cd4
-uint8_t __stdcall GetItemsTxtHitClass(D2UnitStrc * pUnit) {
-    D2ItemsTxt* pItemsTxt;
-    if (!pUnit) {
+uint8_t __stdcall GetItemsTxtHitClass(UNIT * pItem) {
+    D2ItemsTxt* pStats;
+    if (!pItem) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x118f);
       exit(-1);
-    } else if (UnitGetType(pUnit) != UNIT_ITEM) {
+    } else if (UnitGetType(pItem) != UNIT_ITEM) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1190);
       exit(-1);
     } else {
-      int nClassId = UnitGetClass(pUnit);
-      pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(nClassId);
-      if (!pItemsTxt) {
+      int nClassId = UnitGetClass(pItem);
+      pStats = DATATBLS::ItemTbls::ItemsGetLine(nClassId);
+      if (!pStats) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1192);
         exit(-1);
       }
 
-      return pItemsTxt->bHitClass;
+      return pStats->bHitClass;
     }
 }
 
 // 1.14d mac: 00174d75
-int32_t __stdcall BarbarianCheckItemDataB1or2HandedIsTrue(D2UnitStrc * pUnit, D2UnitStrc * pItem) {
+int32_t __stdcall BarbarianCheckItemDataB1or2HandedIsTrue(UNIT * pPlayer, UNIT * pItem) {
     if (!pItem) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x119b);
       exit(-1);
     } else {
-      D2ItemsTxt* pItemsTxt;
-      if (!pUnit) {
+      D2ItemsTxt* pItemStats;
+      if (!pPlayer) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x119d);
         exit(-1);
       }
-      if (UnitGetType(pUnit) == UNIT_PLAYER && UnitGetClass(pUnit) == 4) {
-        pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(UnitGetClass(pItem));
-        if (!pItemsTxt) {
+      if (UnitGetType(pPlayer) == UNIT_PLAYER && UnitGetClass(pPlayer) == 4) {
+        pItemStats = DATATBLS::ItemTbls::ItemsGetLine(UnitGetClass(pItem));
+        if (!pItemStats) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x11a5);
           exit(-1);
         }
-        if (pItemsTxt->b1or2Handed) {
+        if (pItemStats->b1or2Handed) {
           return 1;
         }
       }
@@ -1962,11 +1962,11 @@ static D2_INLINE char sCheckItemQualityCode(int32_t nCode, uint32_t nQuality) {
 }
 
 // 1.14d mac: 00175426
-static BOOL sHasSocketedItems(D2UnitStrc * pItem) {
+static BOOL sHasSocketedItems(UNIT * pItem) {
     D2InventoryStrc* pInventory = pItem->pInventory;
-    D2UnitStrc* pCurItem = INVENTORY::Inventory::GetFirstItem(pInventory);
+    UNIT* pCurItem = INVENTORY::Inventory::GetFirstItem(pInventory);
     while (true) {
-      D2UnitStrc* pSocketedItem;
+      UNIT* pSocketedItem;
       if (!pCurItem) {
         return 0;
       }
@@ -1983,7 +1983,7 @@ static BOOL sHasSocketedItems(D2UnitStrc * pItem) {
 }
 
 // 1.14d mac: 00175516
-static BOOL sGetCompactSaveFlag(D2UnitStrc * pItem) {
+static BOOL sGetCompactSaveFlag(UNIT * pItem) {
     uint32_t nItemClassId;
     if (!pItem) {
       nItemClassId = -1;
@@ -2001,7 +2001,7 @@ static BOOL sGetCompactSaveFlag(D2UnitStrc * pItem) {
 }
 
 static BOOL sQualityCanHaveSockets(eD2ItemQuality eQuality) {
-    if (eQuality != QUALITY_INVALID && ((int)eQuality <= 3 || (int)eQuality > 9)) {
+    if (eQuality != ITEMMODTYPE_ANY && ((int)eQuality <= 3 || (int)eQuality > 9)) {
       return 1;
     }
 
@@ -2009,20 +2009,20 @@ static BOOL sQualityCanHaveSockets(eD2ItemQuality eQuality) {
 }
 
 // 1.14d mac: 00175a1c
-BOOL __stdcall CheckItemQuantity(D2UnitStrc * pUnit) {
+BOOL __stdcall CheckItemQuantity(UNIT * pUnit) {
     if (pUnit) {
-      int nQuantity = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_quantity, 0);
+      int nQuantity = Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_QUANTITY, 0);
       if (nQuantity > 0) {
         return 1;
       }
 
-      int32_t nThrowableMinVal = Stats::StatsEx::UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_throwable, 0);
+      int32_t nThrowableMinVal = Stats::StatsEx::UnitGetStatValueUnchecked(pUnit, STATS_ITEM_THROWABLE, 0);
       if (nThrowableMinVal) {
-        Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_quantity, 0, 0);
+        Stats::StatsEx::SetUnitStat(pUnit, STATS_QUANTITY, 0, 0);
         return 1;
       }
 
-      nQuantity = GetMaxStack(pUnit);
+      nQuantity = ITEMSGetMaxStack(pUnit);
       if (nQuantity <= 0) {
         return 1;
       }
@@ -2032,16 +2032,16 @@ BOOL __stdcall CheckItemQuantity(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 00175aa1
-BOOL __stdcall Unknown1(D2UnitStrc * pUnit, D2UnitStrc * pItem) {
+BOOL __stdcall Unknown1(UNIT * pUnit, UNIT * pItem) {
     return 0;
 }
 
 // Returns a bitmask of which set-item slots (by setIndex) the player has equipped from the same set as pItem. Iterates all equipped/body-loc items; for each set-quality, non-disabled, non-broken item from the same set, sets bit (1 &lt;&lt; setIndex). Returns 0 if pItem is not a set item or unit has no inventory.
 // @sourcefile .\ITEMS\Items.cpp
 // 1.14d mac: 00175aa8
-uint32_t __stdcall GetEquippedSetItemsMask(D2UnitStrc * pUnit, D2UnitStrc * pItem, int32_t bIncludeItem) {
-    D2UnitStrc* pCurItem;
-    D2UnitStrc* pCarriedItem;
+uint32_t __stdcall GetEquippedSetItemsMask(UNIT * pUnit, UNIT * pItem, int32_t bIncludeItem) {
+    UNIT* pCurItem;
+    UNIT* pCarriedItem;
     BOOL bItemNotDisabledOrBroken;
     D2SetItemsTxt* pCurSetItemsTxt;
     if (!pUnit || !pItem) {
@@ -2073,11 +2073,11 @@ uint32_t __stdcall GetEquippedSetItemsMask(D2UnitStrc * pUnit, D2UnitStrc * pIte
       if (nGridType == 3) {
         pCarriedItem = INVENTORY::Inventory::GetCarriedItem(pCurItem);
         if (pCarriedItem && UnitGetType(pCarriedItem) == UNIT_ITEM && (bIncludeItem || pCarriedItem != pItem)) {
-          nFileIndex = GetItemQuality(pCarriedItem);
+          nFileIndex = ITEMSDataGetModType(pCarriedItem);
           if (nFileIndex == 5) {
-            bItemNotDisabledOrBroken = CheckItemFlag(pCarriedItem, ITEMFLAG_DISABLED, 0x144e, ".\\ITEMS\\Items.cpp");
+            bItemNotDisabledOrBroken = ITEMSDataTestFlagsDebug(pCarriedItem, ITEM_FLAG_DISABLED, 0x144e, ".\\ITEMS\\Items.cpp");
             if (!bItemNotDisabledOrBroken) {
-              bItemNotDisabledOrBroken = CheckItemFlag(pCarriedItem, ITEMFLAG_BROKEN, 0x144f, ".\\ITEMS\\Items.cpp");
+              bItemNotDisabledOrBroken = ITEMSDataTestFlagsDebug(pCarriedItem, ITEM_FLAG_BROKEN, 0x144f, ".\\ITEMS\\Items.cpp");
               if (!bItemNotDisabledOrBroken) {
                 nFileIndex = GetItemDataFileIndex(pCarriedItem);
                 pCurSetItemsTxt = DATATBLS::ItemTbls::GetSetItemsLine(nFileIndex);
@@ -2095,13 +2095,13 @@ uint32_t __stdcall GetEquippedSetItemsMask(D2UnitStrc * pUnit, D2UnitStrc * pIte
 }
 
 // 1.14d mac: 00175c1f
-D2SetItemsTxt * __stdcall GetSetItemsLine(D2UnitStrc * pUnit) {
+D2SetItemsTxt * __stdcall GetSetItemsLine(UNIT * pUnit) {
     if (!(GetType(pUnit) == UNIT_ITEM && ITEMS_GetItemQuality(pUnit) == QUALITY_SET)) {
       return nullptr;
     }
 
     int nSetItemId = GetItemDataFileIndex(pUnit);
-    if (nSetItemId >= 0 && nSetItemId < sgptDataTable->nTxtSetItemsSize) {
+    if (nSetItemId >= 0 && nSetItemId < sgptDataTable->nNumSetItems) {
       return sgptDataTable->pTxtSetItems + nSetItemId;
     }
 
@@ -2109,17 +2109,17 @@ D2SetItemsTxt * __stdcall GetSetItemsLine(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 00175c78
-D2_INLINE BOOL __stdcall CheckIfItemIsNotBrokenAndNotDisabled(D2UnitStrc * pUnit) {
-    if (pUnit && !(GetType(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem ? pUnit->pUnitData.pUnitDataItem->dwItemFlags & ITEMFLAG_BROKEN : 0) && !(GetType(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem ? pUnit->pUnitData.pUnitDataItem->dwItemFlags & ITEMFLAG_DISABLED : 0)) {
+D2_INLINE BOOL __stdcall CheckIfItemIsNotBrokenAndNotDisabled(UNIT * pUnit) {
+    if (pUnit && !(GetType(pUnit) == UNIT_ITEM && pUnit->uTypeData.pUnitDataItem ? pUnit->uTypeData.pUnitDataItem->dwItemFlags & ITEM_FLAG_BROKEN : 0) && !(GetType(pUnit) == UNIT_ITEM && pUnit->uTypeData.pUnitDataItem ? pUnit->uTypeData.pUnitDataItem->dwItemFlags & ITEM_FLAG_DISABLED : 0)) {
       return 1;
     }
 
     return 0;
 }
 
-// CheckItemFlag as the game inlines it at its call sites (CanBeRepaired 0062e660).
-static inline BOOL CheckItemFlagInline(D2UnitStrc * pUnit, eD2ItemFlag eItemFlag) {
-    D2UnitDataItemStrc* pItemData = GetType(pUnit) == UNIT_ITEM ? pUnit->pUnitData.pUnitDataItem : nullptr;
+// ITEMSDataTestFlagsDebug as the game inlines it at its call sites (CanBeRepaired 0062e660).
+static inline BOOL CheckItemFlagInline(UNIT * pUnit, eD2ItemFlag eItemFlag) {
+    D2UnitDataItemStrc* pItemData = GetType(pUnit) == UNIT_ITEM ? pUnit->uTypeData.pUnitDataItem : nullptr;
     if (pItemData) {
       return pItemData->dwItemFlags & eItemFlag;
     }
@@ -2127,18 +2127,18 @@ static inline BOOL CheckItemFlagInline(D2UnitStrc * pUnit, eD2ItemFlag eItemFlag
     return 0;
 }
 
-// Counts unidentified items in a player's inventory and equipped slots. Iterates all inventory slots; counts carried items on INVENTORY_GRID_TYPE_INVENTORY pages (INVPAGE_INVENTORY or INVPAGE_CUBE) and body-loc slots whose ITEMFLAG_IDENTIFIED is not set. Returns the count.
+// Counts unidentified items in a player's inventory and equipped slots. Iterates all inventory slots; counts carried items on INVENTORY_GRID_TYPE_INVENTORY pages (INVPAGE_INVENTORY or INVPAGE_CUBE) and body-loc slots whose ITEM_FLAG_IDENTIFIED is not set. Returns the count.
 // 1.14d mac: 00175d39
-int32_t __stdcall PlayerGetUnidentifiedItemsCount(D2UnitStrc * pUnit) {
+int32_t __stdcall PlayerGetUnidentifiedItemsCount(UNIT * pUnit) {
     int32_t nGridType;
     int32_t nCount = 0;
     D2InventoryStrc* pInventory = pUnit->pInventory;
-    D2UnitStrc* pCurItem = INVENTORY::Inventory::GetFirstItem(pInventory);
+    UNIT* pCurItem = INVENTORY::Inventory::GetFirstItem(pInventory);
     if (pCurItem) {
-      D2UnitStrc* pCarriedItem;
+      UNIT* pCarriedItem;
       do {
         pCarriedItem = INVENTORY::Inventory::GetCarriedItem(pCurItem);
-        if (!CheckItemFlagInline(pCarriedItem, ITEMFLAG_IDENTIFIED)) {
+        if (!CheckItemFlagInline(pCarriedItem, ITEM_FLAG_IDENTIFIED)) {
           nGridType = INVENTORY::Inventory::ItemGetItemDataD2InventoryGridType(pCurItem);
           if (nGridType == INVENTORY_GRID_TYPE_INVENTORY) {
             if (GetContainingInventoryPage(pCarriedItem) == INVPAGE_INVENTORY || GetContainingInventoryPage(pCarriedItem) == INVPAGE_CUBE) {
@@ -2157,7 +2157,7 @@ int32_t __stdcall PlayerGetUnidentifiedItemsCount(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 00175dc6
-int32_t __stdcall GetBonusLifeBasedOnClass(D2UnitStrc * pPlayer, int32_t nValue) {
+int32_t __stdcall GetBonusLifeBasedOnClass(UNIT * pPlayer, int32_t nValue) {
     int32_t nResult = nValue;
     if (pPlayer && UnitGetType(pPlayer) == UNIT_PLAYER) {
       switch (UnitGetClass(pPlayer)) {
@@ -2177,7 +2177,7 @@ int32_t __stdcall GetBonusLifeBasedOnClass(D2UnitStrc * pPlayer, int32_t nValue)
 }
 
 // 1.14d mac: 00175e18
-int32_t __stdcall GetBonusManaBasedOnClass(D2UnitStrc * pPlayer, int32_t nValue) {
+int32_t __stdcall GetBonusManaBasedOnClass(UNIT * pPlayer, int32_t nValue) {
     int32_t nResult = nValue;
     if (pPlayer && UnitGetType(pPlayer) == UNIT_PLAYER) {
       switch (UnitGetClass(pPlayer)) {
@@ -2197,91 +2197,91 @@ int32_t __stdcall GetBonusManaBasedOnClass(D2UnitStrc * pPlayer, int32_t nValue)
 }
 
 // 1.14d mac: 0017377c
-D2_INLINE uint16_t __stdcall GetItemDataItemVersion(D2UnitStrc * pUnit) {
-    if (!pUnit) {
+D2_INLINE uint16_t __stdcall GetItemDataItemVersion(UNIT * pItem) {
+    if (!pItem) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1504);
       exit(-1);
     }
 
-    if (UnitGetType(pUnit) != UNIT_ITEM) {
+    if (UnitGetType(pItem) != UNIT_ITEM) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1505);
       exit(-1);
     }
 
-    if (!pUnit->pUnitData.pUnitDataItem) {
+    if (!pItem->uTypeData.pUnitDataItem) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1507);
       exit(-1);
     }
 
-    return pUnit->pUnitData.pUnitDataItem->wItemVersion;
+    return pItem->uTypeData.pUnitDataItem->wItemVersion;
 }
 
 // 1.14d mac: 00175e52
-void __stdcall SetItemDataItemVersion(D2UnitStrc * pUnit, int16_t wItemVersion) {
-    if (!pUnit) {
+void __stdcall SetItemDataItemVersion(UNIT * pItem, int16_t wItemVersion) {
+    if (!pItem) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x150f);
       exit(-1);
-    } else if (UnitGetType(pUnit) != UNIT_ITEM) {
+    } else if (UnitGetType(pItem) != UNIT_ITEM) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1510);
       exit(-1);
     } else {
-      if (!pUnit->pUnitData.pUnitDataItem) {
+      if (!pItem->uTypeData.pUnitDataItem) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1512);
         exit(-1);
       }
 
-      pUnit->pUnitData.pUnitDataItem->wItemVersion = wItemVersion;
+      pItem->uTypeData.pUnitDataItem->wItemVersion = wItemVersion;
       return;
     }
 }
 
-// Calculates frames-per-attack for a weapon held by pUnit. Builds the COF path from unit/inventory state, looks up frame count and animation speed via ANIMDATA, then computes (frames&lt;&lt;8) / (((IAS+baseAttackRate+100)*animSpeed)/100). Halts with internal error if item is not a weapon or COF data is missing.
+// Calculates frames-per-attack for a weapon held by pControlUnit. Builds the COF path from unit/inventory state, looks up frame count and animation speed via ANIMDATA, then computes (frames&lt;&lt;8) / (((IAS+baseAttackRate+100)*animSpeed)/100). Halts with internal error if item is not a weapon or COF data is missing.
 // 1.14d mac: 00175ee3
-int __stdcall CalcWeaponAttackSpeed(D2UnitStrc * pUnit, D2UnitStrc * pItem) {
+int __stdcall CalcWeaponAttackSpeed(UNIT * pControlUnit, UNIT * pItem) {
     if (Units::GetType(pItem) != UNIT_ITEM) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x151d);
       exit(-1);
     }
-    if (!ITEMSIsA(pItem, ITEMTYPE_Weapon)) {
+    if (!ITEMSIsA(pItem, ITEMTYPE_WEAPON_TYPE)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x151e);
       exit(-1);
     }
-    if (!pUnit) {
+    if (!pControlUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x151f);
       exit(-1);
     }
 
     char szCofPath[8];
-    uint32_t nFrames = 0;
+    uint32_t nLength = 0;
     int32_t nAnimSpeed = 0;
     uint32_t nTrigger = 0;
     int32_t nWClass = GetItemsTxtWClass(pItem);
 
-    COMPOSIT::Composit::BuildCofPath(pUnit, Units::GetClassId(pUnit), 7, Units::GetType(pUnit), pUnit->pInventory, szCofPath, &nWClass, 0, 0);
-    if (!DATATBLS::AnimTbls::AnimDataGetFramesSpeedAndTrigger(szCofPath, &nFrames, &nAnimSpeed, &nTrigger)) {
+    COMPOSIT::Composit::BuildCofPath(pControlUnit, Units::GetClassId(pControlUnit), 7, Units::GetType(pControlUnit), pControlUnit->pInventory, szCofPath, &nWClass, 0, 0);
+    if (!DATATBLS::AnimTbls::AnimDataGetFramesSpeedAndTrigger(szCofPath, &nLength, &nAnimSpeed, &nTrigger)) {
       return 45;
     }
 
-    if (!nFrames) {
+    if (!nLength) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1538);
       exit(-1);
     }
 
-    int32_t nSpeed = Stats::StatsEx::UnitGetStatValueUnchecked(pItem, UNITSTAT_item_fasterattackrate, 0) + 100;
-    nSpeed += Stats::StatsEx::StatsGetCurrentStat(pItem, UNITSTAT_attackrate, 0);
-    return (int32_t)(nFrames << 8) / (nAnimSpeed * nSpeed / 100);
+    int32_t nSpeed = Stats::StatsEx::UnitGetStatValueUnchecked(pItem, STATS_ITEM_FASTERATTACKRATE, 0) + 100;
+    nSpeed += Stats::StatsEx::StatsGetCurrentStat(pItem, STATS_ATTACKRATE, 0);
+    return (int32_t)(nLength << 8) / (nAnimSpeed * nSpeed / 100);
 }
 
 // Checks whether all charged-skill stats (stat 0xCC) on pItem are at full charges. Returns true if the item has at least one charged stat and all are fully charged. Optionally writes a 4-byte result struct to pOutFullyCharged: byte[0]=hasChargedSkills, byte[1..3]=false if any charge is depleted.
 // 1.14d mac: 0016febd
-BOOL __stdcall CheckChargedSkillFullyCharged(D2UnitStrc * pItem, BOOL * pOutFullyCharged) {
+BOOL __stdcall CheckChargedSkillFullyCharged(UNIT * pItem, BOOL * pOutFullyCharged) {
     D2StatStrc aChargeStats[64];
     if (pOutFullyCharged) {
       *pOutFullyCharged = TRUE;
     }
 
     BOOL bHasCharges = FALSE;
-    int nStatCount = Stats::StatsEx::GetItemStatBonusValues(pItem, UNITSTAT_item_charged_skill, aChargeStats, _countof(aChargeStats));
+    int nStatCount = Stats::StatsEx::GetItemStatBonusValues(pItem, STATS_ITEM_CHARGED_SKILL, aChargeStats, _countof(aChargeStats));
     if (nStatCount > 0) {
       bHasCharges = TRUE;
       if (pOutFullyCharged) {
@@ -2298,15 +2298,15 @@ BOOL __stdcall CheckChargedSkillFullyCharged(D2UnitStrc * pItem, BOOL * pOutFull
 }
 
 // 1.14d mac: 00173cd5
-uint32_t __stdcall GetItemDataD2ItemFlagIsEthereal(D2UnitStrc * pUnit) {
-    if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
-      return pUnit->pUnitData.pUnitDataItem->dwItemFlags & ITEMFLAG_ETHEREAL;
+uint32_t __stdcall GetItemDataD2ItemFlagIsEthereal(UNIT * pUnit) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->uTypeData.pUnitDataItem) {
+      return pUnit->uTypeData.pUnitDataItem->dwItemFlags & ITEM_FLAG_ETHEREAL;
     }
 
     return 0;
 }
 
-static int32_t sCountContainerItems(D2UnitStrc * pItem) {
+static int32_t sCountContainerItems(UNIT * pItem) {
     int nCount = 0;
     if (!GetItemsTxtHasInv(pItem)) {
       return 0;
@@ -2317,7 +2317,7 @@ static int32_t sCountContainerItems(D2UnitStrc * pItem) {
       return 0;
     }
 
-    D2UnitStrc* pUnit = INVENTORY::Inventory::GetFirstItem(pInventory);
+    UNIT* pUnit = INVENTORY::Inventory::GetFirstItem(pInventory);
     if (!pUnit) {
       return 0;
     }
@@ -2331,22 +2331,22 @@ static int32_t sCountContainerItems(D2UnitStrc * pItem) {
 }
 
 // Deserializes an item's header from a bit-buffer (save/network item blob) into pItem. Reads the 10-bit item version, a 3-bit location code (3/5 = absolute X/Y world coords for ground/static placement, else body-loc + grid X/Y + inventory page), and the owner/flags. For normal items reads a 4-char item code (resolving nClassId), special-cases gold (12- or 32-bit amount stat) and identified scrolls; for ear/personalized items reads the inscribed player name. For file versions > 0x5c attaches a quest-item-difficulty stat when the item is a quest item with diff-check. Optionally reads ground-placement seeds (ver > 0x56/0x5d). Resets seed/init-seed state. Returns 1 on success, -1 if the item code can't be resolved (uses custom register args: pItem in EAX, pBitBuffer in EDI).
-static int __stdcall sDeserializeItemHeader(int32_t bIsOnGround, uint32_t nFileVersion, D2UnitStrc * pItem, D2BitBufferStrc * pBitBuffer) {
+static int __stdcall sDeserializeItemHeader(int32_t bIsOnGround, uint32_t nFileVersion, UNIT * pItem, D2BitBufferStrc * pBitBuffer) {
     SetItemDataItemVersion(pItem, (int16_t)BitManipReadInline(pBitBuffer, 10));
 
     uint32_t nAnimMode = BitManipReadInline(pBitBuffer, 3);
-    if (nAnimMode == 3 || nAnimMode == 5) {
+    if (nAnimMode == ITEM_MODE_GROUND || nAnimMode == ITEM_MODE_FLIPPY) {
       Units::SetXForStaticUnit(pItem, BitManipReadInline(pBitBuffer, 16));
       Units::SetYForStaticUnit(pItem, BitManipReadInline(pBitBuffer, 16));
     } else {
-      SetBodyLoc(pItem, (eD2BodyLoc)BitManipReadInline(pBitBuffer, 4));
+      SetBodyLoc(pItem, (EINVBODYLOC)BitManipReadInline(pBitBuffer, 4));
       Units::SetXForStaticUnit(pItem, BitManipReadInline(pBitBuffer, 4));
       Units::SetYForStaticUnit(pItem, BitManipReadInline(pBitBuffer, 4));
       SetItemDataPage(pItem, (eInventoryPage)(BitManipReadInline(pBitBuffer, 3) - 1));
     }
     Units::ChangeAnimMode(pItem, nAnimMode);
 
-    if (ITEM_GetItemData_eD2ItemFlagInline(pItem) & ITEMFLAG_BODYPART) {
+    if (ITEM_GetItemData_eD2ItemFlagInline(pItem) & ITEM_FLAG_BODYPART) {
       char* szName = GetItemDataPlayerName(pItem);
       SetItemDataFileIndex(pItem, BitManipReadInline(pBitBuffer, 3));
       SetItemDataEarLevel(pItem, (uint8_t)BitManipReadInline(pBitBuffer, 7));
@@ -2360,11 +2360,11 @@ static int __stdcall sDeserializeItemHeader(int32_t bIsOnGround, uint32_t nFileV
         pItem->nClassId = nClassId;
       }
 
-      if (ITEMSIsA(pItem, ITEMTYPE_Gold)) {
+      if (ITEMSIsA(pItem, ITEMTYPE_GOLD)) {
         if (BitManipReadInline(pBitBuffer, 1)) {
-          Stats::StatsEx::SetUnitStat(pItem, UNITSTAT_gold, BitManipReadInline(pBitBuffer, 32), 0);
+          Stats::StatsEx::SetUnitStat(pItem, STATS_GOLD, BitManipReadInline(pBitBuffer, 32), 0);
         } else {
-          Stats::StatsEx::SetUnitStat(pItem, UNITSTAT_gold, BitManipReadInline(pBitBuffer, 12), 0);
+          Stats::StatsEx::SetUnitStat(pItem, STATS_GOLD, BitManipReadInline(pBitBuffer, 12), 0);
         }
       }
 
@@ -2379,24 +2379,24 @@ static int __stdcall sDeserializeItemHeader(int32_t bIsOnGround, uint32_t nFileV
 
     if (nFileVersion > 0x5c) {
       int32_t nItemClassId;
-      D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(GetItemsTxtCode(pItem), &nItemClassId);
+      D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::DataTablesGetItemStatsByCode(GetItemsTxtCode(pItem), &nItemClassId);
       if (!pItemsTxt) {
         return -1;
       }
 
       if (pItemsTxt->bQuest && pItemsTxt->bQuestDiffCheck) {
-        D2ItemStatCostTxt* pStatCostTxt = DATATBLS::ItemStats::ItemStatCostGetLine(UNITSTAT_questitemdifficulty);
-        if (!pStatCostTxt) {
+        D2ItemStatCostTxt* pStatsDesc = DATATBLS::ItemStats::DataTablesGetStatsDesc(STATS_QUESTITEMDIFFICULTY);
+        if (!pStatsDesc) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1607);
           exit(-1);
         }
-        int32_t nQuestDifficulty = BitManipReadInline(pBitBuffer, pStatCostTxt->saveBits[0]) - pStatCostTxt->saveAdd[0] << D2_SHIFT_COUNT(pStatCostTxt->valshift);
-        D2StatListExStrc* pStatList = Stats::StatsEx::GetStatListByStateOrFlagsIfNotExists(pItem, STATE_none, 0x40);
+        int32_t nQuestDifficulty = BitManipReadInline(pBitBuffer, pStatsDesc->saveBits[0]) - pStatsDesc->saveAdd[0] << D2_SHIFT_COUNT(pStatsDesc->valshift);
+        D2StatListExStrc* pStatList = Stats::StatsEx::StatsGetListWithStateOrFlag(pItem, UNIT_STATE_NONE, 0x40);
         if (!pStatList) {
           pStatList = (D2StatListExStrc*)Stats::StatsEx::AllocStatList(!pItem ? nullptr : pItem->pMemory, 0x40, 0, UNIT_ITEM, !pItem ? -1 : UnitGetId(pItem));
           Stats::StatsEx::AttachStatListToUnit(pItem, pStatList, 1);
         }
-        Stats::StatsEx::D2AddStatToStatsListEx(pStatList, UNITSTAT_questitemdifficulty, nQuestDifficulty, 0);
+        Stats::StatsEx::D2AddStatToStatsListEx(pStatList, STATS_QUESTITEMDIFFICULTY, nQuestDifficulty, 0);
       }
     }
 
@@ -2411,8 +2411,8 @@ static int __stdcall sDeserializeItemHeader(int32_t bIsOnGround, uint32_t nFileV
     pItem->nInitSeed = 0;
     Seed::InitSeedParam666(&pItem->sSeed, 0);
     SetItemDataItemLevel(pItem, 1);
-    if (UnitGetType(pItem) == UNIT_ITEM && pItem->pUnitData.pUnitDataItem) {
-      pItem->pUnitData.pUnitDataItem->eQuality = QUALITY_NORMAL;
+    if (UnitGetType(pItem) == UNIT_ITEM && pItem->uTypeData.pUnitDataItem) {
+      pItem->uTypeData.pUnitDataItem->eQuality = QUALITY_NORMAL;
     }
     return 1;
 }
@@ -2426,80 +2426,80 @@ static void __stdcall sDeserializeSingleStat(D2BitBufferStrc * pBitBuffer, D2Sta
     int32_t nSaveAdd = pItemStatCost->saveAdd[nStatIndex];
     int32_t nParamLo = 0;
     switch (eUnitStat) {
-      case UNITSTAT_secondary_mindamage:
+      case STATS_SECONDARY_MINDAMAGE:
         if (nFileVersion <= 0x59) {
           nSaveBits = 5;
         }
       break;
-      case UNITSTAT_secondary_maxdamage:
+      case STATS_SECONDARY_MAXDAMAGE:
         if (nFileVersion <= 0x59) {
           nSaveBits = 6;
         }
       break;
-      case UNITSTAT_hpregen:
+      case STATS_HPREGEN:
         if (nFileVersion <= 0x59) {
           nSaveBits = 5;
           nSaveAdd = 10;
         }
       break;
-      case UNITSTAT_item_goldbonus:
+      case STATS_ITEM_GOLDBONUS:
         if (nFileVersion <= 0x59) {
           nSaveBits = 8;
           nSaveAdd = 0x14;
         }
       break;
-      case UNITSTAT_item_magicbonus:
+      case STATS_ITEM_MAGICBONUS:
         if (nFileVersion <= 0x59) {
           nSaveBits = 7;
           nSaveAdd = 0x14;
         }
       break;
-      case UNITSTAT_item_fasterattackrate:
+      case STATS_ITEM_FASTERATTACKRATE:
 
-      case UNITSTAT_item_fastermovevelocity:
+      case STATS_ITEM_FASTERMOVEVELOCITY:
 
-      case UNITSTAT_item_fastergethitrate:
+      case STATS_ITEM_FASTERGETHITRATE:
 
-      case UNITSTAT_item_fasterblockrate:
+      case STATS_ITEM_FASTERBLOCKRATE:
 
-      case UNITSTAT_item_fastercastrate:
+      case STATS_ITEM_FASTERCASTRATE:
         if (nFileVersion <= 0x57) {
           nSaveBits = 6;
         }
       break;
-      case UNITSTAT_item_levelreq:
+      case STATS_ITEM_LEVELREQ:
 
-      case UNITSTAT_item_levelreqpct:
+      case STATS_ITEM_LEVELREQPCT:
         if (nFileVersion < 0x5d) {
-          eUnitStat = UNITSTAT_item_fasterattackrate;
+          eUnitStat = STATS_ITEM_FASTERATTACKRATE;
         }
       break;
-      case UNITSTAT_lastblockframe:
+      case STATS_LASTBLOCKFRAME:
 
-      case UNITSTAT_item_nonclassskill:
+      case STATS_ITEM_NONCLASSSKILL:
         if (nFileVersion < 0x5d) {
-          eUnitStat = UNITSTAT_item_fastermovevelocity;
+          eUnitStat = STATS_ITEM_FASTERMOVEVELOCITY;
         }
       break;
-      case UNITSTAT_state:
+      case STATS_STATE:
 
-      case UNITSTAT_monster_playercount:
+      case STATS_MONSTER_PLAYERCOUNT:
         if (nFileVersion < 0x5d) {
-          eUnitStat = UNITSTAT_item_fastergethitrate;
+          eUnitStat = STATS_ITEM_FASTERGETHITRATE;
         }
       break;
-      case UNITSTAT_skill_poison_override_length:
+      case STATS_SKILL_POISON_OVERRIDE_LENGTH:
 
-      case UNITSTAT_skill_bypass_undead:
+      case STATS_SKILL_BYPASS_UNDEAD:
         if (nFileVersion < 0x5d) {
-          eUnitStat = UNITSTAT_item_fasterblockrate;
+          eUnitStat = STATS_ITEM_FASTERBLOCKRATE;
         }
       break;
-      case UNITSTAT_skill_bypass_demons:
+      case STATS_SKILL_BYPASS_DEMONS:
 
-      case UNITSTAT_skill_bypass_beasts:
+      case STATS_SKILL_BYPASS_BEASTS:
         if (nFileVersion < 0x5d) {
-          eUnitStat = UNITSTAT_item_fastercastrate;
+          eUnitStat = STATS_ITEM_FASTERCASTRATE;
         }
     }
 
@@ -2530,7 +2530,7 @@ BOOL __stdcall ITEMSReadInfoFromStreamVersioned(uint8_t * pBytesAfterId, size_t 
     /* ignore version & first 2 bits of destination */ Fog::BitBuffer::ReadUnsigned(&bitBuffer, 10);
     uint32_t t = Fog::BitBuffer::ReadUnsigned(&bitBuffer, 3);
     uint8_t itemDestination = (uint8_t)t;
-    itemData->nAnimMode = itemDestination;
+    itemData->bMode = itemDestination;
     if (itemDestination == 3 || itemDestination == 5) {
       t = Fog::BitBuffer::ReadUnsigned(&bitBuffer, 0x10);
       itemData->x = (uint16_t)t;
@@ -2544,11 +2544,11 @@ BOOL __stdcall ITEMSReadInfoFromStreamVersioned(uint8_t * pBytesAfterId, size_t 
       t = Fog::BitBuffer::ReadUnsigned(&bitBuffer, 4);
       itemData->y = (uint16_t)t;
       t = Fog::BitBuffer::ReadUnsigned(&bitBuffer, 3);
-      itemData->nInvPage = (char)t - 1;
+      itemData->bPage = (char)t - 1;
     }
 
     uint32_t t2;
-    /* is item not an ear? */ if ((itemFlags & ITEMFLAG_BODYPART) != ~(ITEMFLAG_TAGGED | ITEMFLAG_DROW | ITEMFLAG_CURSED | ITEMFLAG_STAFFMODS | ITEMFLAG_MAGICAL | ITEMFLAG_RUNEWORD | ITEMFLAG_CRUDE | ITEMFLAG_PLAYERNAME | ITEMFLAG_SAVED | ITEMFLAG_ETHEREAL | ITEMFLAG_COMPACT | ITEMFLAG_100000 | ITEMFLAG_SERVER | ITEMFLAG_RESTRICT | ITEMFLAG_BEGINNER | ITEMFLAG_BODYPART | ITEMFLAG_HARDCORE | ITEMFLAG_DISABLED | ITEMFLAG_NEW | ITEMFLAG_MONSTER | ITEMFLAG_SOCKETED | ITEMFLAG_SORTED | ITEMFLAG_RESTORED | ITEMFLAG_BROKEN | ITEMFLAG_TAKEN | ITEMFLAG_ADDED | ITEMFLAG_REMOVED | ITEMFLAG_IDENTIFIED | ITEMFLAG_IGNORE | ITEMFLAG_CURSOR | ITEMFLAG_BOUGHT | ITEMFLAG_RELOAD)) {
+    /* is item not an ear? */ if ((itemFlags & ITEM_FLAG_BODYPART) != ~(ITEM_FLAG_TAGGED | ITEM_FLAG_DROW | ITEM_FLAG_CURSED | ITEM_FLAG_STAFFMODS | ITEM_FLAG_MAGICAL | ITEM_FLAG_RUNEWORD | ITEM_FLAG_CRUDE | ITEM_FLAG_PLAYERNAME | ITEM_FLAG_SAVED | ITEM_FLAG_ETHEREAL | ITEM_FLAG_COMPACT | ITEM_FLAG_100000 | ITEM_FLAG_SERVER | ITEM_FLAG_RESTRICT | ITEM_FLAG_BEGINNER | ITEM_FLAG_BODYPART | ITEM_FLAG_HARDCORE | ITEM_FLAG_DISABLED | ITEM_FLAG_NEW | ITEM_FLAG_MONSTER | ITEM_FLAG_SOCKETED | ITEM_FLAG_SORTED | ITEM_FLAG_RESTORED | ITEM_FLAG_BROKEN | ITEM_FLAG_TAKEN | ITEM_FLAG_ADDED | ITEM_FLAG_REMOVED | ITEM_FLAG_IDENTIFIED | ITEM_FLAG_IGNORE | ITEM_FLAG_CURSOR | ITEM_FLAG_BOUGHT | ITEM_FLAG_RECREATE)) {
       /* ear */ t = 0x20726165;
       t2 = DATATBLS::ItemTbls::ItemsConvertItemCodeToItemClassId(t);
     } else {
@@ -2562,7 +2562,7 @@ BOOL __stdcall ITEMSReadInfoFromStreamVersioned(uint8_t * pBytesAfterId, size_t 
 
     itemData->classId = t2;
     t = 0;
-    /* read sockets */ if ((itemFlags & (ITEMFLAG_CRUDE | ITEMFLAG_COMPACT)) == ~(ITEMFLAG_TAGGED | ITEMFLAG_DROW | ITEMFLAG_CURSED | ITEMFLAG_STAFFMODS | ITEMFLAG_MAGICAL | ITEMFLAG_RUNEWORD | ITEMFLAG_CRUDE | ITEMFLAG_PLAYERNAME | ITEMFLAG_SAVED | ITEMFLAG_ETHEREAL | ITEMFLAG_COMPACT | ITEMFLAG_100000 | ITEMFLAG_SERVER | ITEMFLAG_RESTRICT | ITEMFLAG_BEGINNER | ITEMFLAG_BODYPART | ITEMFLAG_HARDCORE | ITEMFLAG_DISABLED | ITEMFLAG_NEW | ITEMFLAG_MONSTER | ITEMFLAG_SOCKETED | ITEMFLAG_SORTED | ITEMFLAG_RESTORED | ITEMFLAG_BROKEN | ITEMFLAG_TAKEN | ITEMFLAG_ADDED | ITEMFLAG_REMOVED | ITEMFLAG_IDENTIFIED | ITEMFLAG_IGNORE | ITEMFLAG_CURSOR | ITEMFLAG_BOUGHT | ITEMFLAG_RELOAD)) {
+    /* read sockets */ if ((itemFlags & (ITEM_FLAG_CRUDE | ITEM_FLAG_COMPACT)) == ~(ITEM_FLAG_TAGGED | ITEM_FLAG_DROW | ITEM_FLAG_CURSED | ITEM_FLAG_STAFFMODS | ITEM_FLAG_MAGICAL | ITEM_FLAG_RUNEWORD | ITEM_FLAG_CRUDE | ITEM_FLAG_PLAYERNAME | ITEM_FLAG_SAVED | ITEM_FLAG_ETHEREAL | ITEM_FLAG_COMPACT | ITEM_FLAG_100000 | ITEM_FLAG_SERVER | ITEM_FLAG_RESTRICT | ITEM_FLAG_BEGINNER | ITEM_FLAG_BODYPART | ITEM_FLAG_HARDCORE | ITEM_FLAG_DISABLED | ITEM_FLAG_NEW | ITEM_FLAG_MONSTER | ITEM_FLAG_SOCKETED | ITEM_FLAG_SORTED | ITEM_FLAG_RESTORED | ITEM_FLAG_BROKEN | ITEM_FLAG_TAKEN | ITEM_FLAG_ADDED | ITEM_FLAG_REMOVED | ITEM_FLAG_IDENTIFIED | ITEM_FLAG_IGNORE | ITEM_FLAG_CURSOR | ITEM_FLAG_BOUGHT | ITEM_FLAG_RECREATE)) {
       t = Fog::BitBuffer::ReadUnsigned(&bitBuffer, 3);
     }
 
@@ -2580,7 +2580,7 @@ static inline void __stdcall WriteClampedValueToBitBuffer(D2BitBufferStrc * pBit
 }
 
 // Serializes the "simple"/header portion of an item unit into a D2BitBuffer for the item save/network format. The item arrives in EAX (0062af85 MOV ESI,EAX) and the bit buffer in EBX; both were modelled as locals, so the reconstruction serialised items through uninitialised pointers. Writes item version (10 bits, clamped 0x3ff), anim mode (3 bits), and position - full 16-bit world X/Y for dropped items, otherwise 4-bit grid X/Y plus a 3-bit body-loc/inv-page. Then for non-player-owned items the 32-bit type code, and for gold a 1-bit large flag plus a clamped amount; for ear items the file index (3 bits), ear level (7 bits) and 7-bit-per-char name.
-static void __stdcall SerializeSimpleItem(D2UnitStrc * pItem, D2BitBufferStrc * pBitBuffer, D2StatListExStrc * pStatListEx) {
+static void __stdcall SerializeSimpleItem(UNIT * pItem, D2BitBufferStrc * pBitBuffer, D2StatListExStrc * pStatListEx) {
     D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(!pItem ? -1 : UnitGetClass(pItem));
     if (!pItemsTxt) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1c4c);
@@ -2589,17 +2589,17 @@ static void __stdcall SerializeSimpleItem(D2UnitStrc * pItem, D2BitBufferStrc * 
 
     WriteClampedValueToBitBuffer(pBitBuffer, GetItemDataItemVersion(pItem), 10);
     WriteClampedValueToBitBuffer(pBitBuffer, Units::GetAnimMode(pItem), 3);
-    if (Units::GetAnimMode(pItem) != Ground && Units::GetAnimMode(pItem) != Dropped) {
+    if (Units::GetAnimMode(pItem) != ITEM_MODE_GROUND && Units::GetAnimMode(pItem) != ITEM_MODE_FLIPPY) {
       WriteClampedValueToBitBuffer(pBitBuffer, GetBodyLocation(pItem), 4);
-      WriteClampedValueToBitBuffer(pBitBuffer, min(max((uint32_t)Units::GetXPosFromDynamicPathUnit(pItem), 0), 15), 4);
-      WriteClampedValueToBitBuffer(pBitBuffer, min(max((uint32_t)Units::GetYPosFromDynamicPathUnit(pItem), 0), 15), 4);
+      WriteClampedValueToBitBuffer(pBitBuffer, min(max((uint32_t)Units::UnitGetGameX(pItem), 0), 15), 4);
+      WriteClampedValueToBitBuffer(pBitBuffer, min(max((uint32_t)Units::UnitGetGameY(pItem), 0), 15), 4);
       WriteClampedValueToBitBuffer(pBitBuffer, (char)(GetContainingInventoryPage(pItem) + 1), 3);
     } else {
-      WriteClampedValueToBitBuffer(pBitBuffer, Units::GetXPosFromDynamicPathUnit(pItem), 16);
-      WriteClampedValueToBitBuffer(pBitBuffer, Units::GetYPosFromDynamicPathUnit(pItem), 16);
+      WriteClampedValueToBitBuffer(pBitBuffer, Units::UnitGetGameX(pItem), 16);
+      WriteClampedValueToBitBuffer(pBitBuffer, Units::UnitGetGameY(pItem), 16);
     }
 
-    if (ITEM_GetItemData_eD2ItemFlagInline(pItem) & ITEMFLAG_BODYPART) {
+    if (ITEM_GetItemData_eD2ItemFlagInline(pItem) & ITEM_FLAG_BODYPART) {
       char* szPlayerName = GetItemDataPlayerName(pItem);
       WriteClampedValueToBitBuffer(pBitBuffer, GetItemDataFileIndex(pItem), 3);
       WriteClampedValueToBitBuffer(pBitBuffer, GetItemDataEarLevel(pItem), 7);
@@ -2608,21 +2608,21 @@ static void __stdcall SerializeSimpleItem(D2UnitStrc * pItem, D2BitBufferStrc * 
       } while (*szPlayerName++);
     } else {
       WriteClampedValueToBitBuffer(pBitBuffer, GetItemsTxtCode(pItem), 32);
-      if (ITEMSIsA(pItem, ITEMTYPE_Gold)) {
-        int nGold = Stats::StatsEx::StatsGetCurrentStat(pItem, UNITSTAT_gold, 0);
+      if (ITEMSIsA(pItem, ITEMTYPE_GOLD)) {
+        int nGold = Stats::StatsEx::StatsGetCurrentStat(pItem, STATS_GOLD, 0);
         WriteClampedValueToBitBuffer(pBitBuffer, nGold >= 0x1000, 1);
         WriteClampedValueToBitBuffer(pBitBuffer, nGold, nGold >= 0x1000 ? 32 : 12);
       }
     }
 
     if (pItemsTxt->bQuest && pItemsTxt->bQuestDiffCheck) {
-      D2ItemStatCostTxt* pStatCostTxt = DATATBLS::ItemStats::ItemStatCostGetLine(UNITSTAT_questitemdifficulty);
+      D2ItemStatCostTxt* pStatCostTxt = DATATBLS::ItemStats::DataTablesGetStatsDesc(STATS_QUESTITEMDIFFICULTY);
       if (!pStatCostTxt) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1c7a);
         exit(-1);
       }
 
-      int nQuestDifficulty = (Stats::StatsEx::StatsGetCurrentStat(pItem, UNITSTAT_questitemdifficulty, 0) >> D2_SHIFT_COUNT(pStatCostTxt->valshift)) + pStatCostTxt->saveAdd[0];
+      int nQuestDifficulty = (Stats::StatsEx::StatsGetCurrentStat(pItem, STATS_QUESTITEMDIFFICULTY, 0) >> D2_SHIFT_COUNT(pStatCostTxt->valshift)) + pStatCostTxt->saveAdd[0];
       WriteClampedValueToBitBuffer(pBitBuffer, nQuestDifficulty, pStatCostTxt->saveBits[0]);
     }
 
@@ -2642,13 +2642,13 @@ static void __stdcall SerializeSimpleItem(D2UnitStrc * pItem, D2BitBufferStrc * 
 }
 
 // 1.14d mac: 001795d5
-int32_t __stdcall GetTxtSetItemsSetIndex(D2UnitStrc * pUnit) {
+int32_t __stdcall GetTxtSetItemsSetIndex(UNIT * pUnit) {
     if (!(GetType(pUnit) == UNIT_ITEM && ITEMS_GetItemQuality(pUnit) == QUALITY_SET)) {
       return -1;
     }
 
     int nFileIndex = GetItemDataFileIndex(pUnit);
-    D2SetItemsTxt* pSetItemsTxt = nFileIndex >= 0 && nFileIndex < sgptDataTable->nTxtSetItemsSize ? sgptDataTable->pTxtSetItems + nFileIndex : nullptr;
+    D2SetItemsTxt* pSetItemsTxt = nFileIndex >= 0 && nFileIndex < sgptDataTable->nNumSetItems ? sgptDataTable->pTxtSetItems + nFileIndex : nullptr;
     if (pSetItemsTxt) {
       return (int)pSetItemsTxt->setIndex;
     }
@@ -2657,28 +2657,28 @@ int32_t __stdcall GetTxtSetItemsSetIndex(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 0016ff60
-D2_INLINE eD2ItemTypes __stdcall GetItemDataType(D2UnitStrc * pUnit) {
-    if (!pUnit) {
+D2_INLINE eD2ItemTypes __stdcall ITEMSGetType(UNIT * pItem) {
+    if (!pItem) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x67d);
       exit(-1);
     }
-    if (GetType(pUnit) != UNIT_ITEM) {
+    if (GetType(pItem) != UNIT_ITEM) {
       return ITEMTYPE_None1;
     }
 
-    int nClassId = UnitGetClass(pUnit);
+    int nClassId = UnitGetClass(pItem);
     eD2ItemTypes eItemType = GetType(nClassId);
     return eItemType;
 }
 
 // 1.14d mac: 00170cbc
-static void __stdcall sSumSocketedItemStats(eD2UnitStat eUnitStat, int * pOutTotal, D2UnitStrc * pItem) {
+static void __stdcall sSumSocketedItemStats(eD2UnitStat eUnitStat, int * pOutTotal, UNIT * pItem) {
     *pOutTotal = 0;
     if (pItem && UnitGetType(pItem) == UNIT_ITEM && GetItemsTxtHasInv(pItem)) {
       D2InventoryStrc* pInventory = pItem->pInventory;
-      for (D2UnitStrc* pNode = INVENTORY::Inventory::GetFirstItem(pInventory); pNode; pNode = INVENTORY::Inventory::GetNextItem(pNode)) {
-        D2UnitStrc* pSocketed = INVENTORY::Inventory::GetCarriedItem(pNode);
-        if (Units::GetAnimMode(pItem) == eD2ItemAnimMode_ns::Equipment) {
+      for (UNIT* pNode = INVENTORY::Inventory::GetFirstItem(pInventory); pNode; pNode = INVENTORY::Inventory::GetNextItem(pNode)) {
+        UNIT* pSocketed = INVENTORY::Inventory::GetCarriedItem(pNode);
+        if (Units::GetAnimMode(pItem) == ITEM_MODE_INVBODY) {
           *pOutTotal += Stats::StatsEx::StatsGetCurrentStat(pSocketed, eUnitStat, 0);
         }
       }
@@ -2688,9 +2688,9 @@ static void __stdcall sSumSocketedItemStats(eD2UnitStat eUnitStat, int * pOutTot
 // 1.14d mac: 00170da0
 uint32_t __stdcall CheckIfUpgradeable(uint32_t nItemClassId) {
     D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
-    uint32_t bIsArmorOrWeapon = ItemTypesCheckEquivalence(nItemClassId, ITEMTYPE_AnyArmor);
+    uint32_t bIsArmorOrWeapon = ITEMSIsAByIndex(nItemClassId, ITEMTYPE_AnyArmor);
     if (!bIsArmorOrWeapon) {
-      bIsArmorOrWeapon = ItemTypesCheckEquivalence(nItemClassId, ITEMTYPE_Weapon);
+      bIsArmorOrWeapon = ITEMSIsAByIndex(nItemClassId, ITEMTYPE_WEAPON_TYPE);
       if (!bIsArmorOrWeapon) {
         return 0;
       }
@@ -2711,31 +2711,31 @@ uint32_t __stdcall CheckIfUpgradeable(uint32_t nItemClassId) {
     return (uint32_t)(pItemsTxt->bQuest == '\0');
 }
 
-uint32_t __stdcall CheckAndGetClass(D2UnitStrc * pUnit) {
-    if (!pUnit) {
+uint32_t __stdcall CheckAndGetClass(UNIT * pItem) {
+    if (!pItem) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x78c);
       exit(-1);
     } else {
       uint32_t bIsUpgradeable;
-      if (UnitGetType(pUnit) != UNIT_ITEM) {
+      if (UnitGetType(pItem) != UNIT_ITEM) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x78d);
         exit(-1);
       }
 
       {
-        int nClassId = UnitGetClass(pUnit);
+        int nClassId = UnitGetClass(pItem);
         bIsUpgradeable = CheckIfUpgradeable(nClassId);
         return bIsUpgradeable;
       }
     }
 }
 
-static inline uint16_t ITEMS_GetMagicPrefixInline(D2UnitStrc * pUnit, int32_t nIndex);
-static inline uint16_t ITEMS_GetMagicSuffixLocalInline(D2UnitStrc * pUnit, int nIndex);
+static inline uint16_t ITEMS_GetMagicPrefixInline(UNIT * pUnit, int32_t nIndex);
+static inline uint16_t ITEMS_GetMagicSuffixLocalInline(UNIT * pUnit, int nIndex);
 
 // Computes the effective required character level to use an item (pUnit), optionally relative to a player (pUnit2) for class-specific affix requirements. Takes the max over: the item-quality contribution (magic prefix/suffix/automagic, set/unique/crafted lvlReq, rare affix level requirements using classlevelreq when the affix is class-restricted and matches the player class), the base Items.txt level requirement, the requirements of all socketed/contained items (recursive), the reqlevel of any +skill stats on the item (stat 0x6b) and +skilltab stats (stat 0x61, +6 unless the tab matches the player's class), plus the item_levelreq stat bonus. Returns the clamped (>=0) result. __fastcall, recursive over inventory contents.
 // 1.14d mac: 00170f69
-uint32_t __fastcall CalcRequiredLevel(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
+uint32_t __fastcall CalcRequiredLevel(UNIT * pUnit, UNIT * pUnit2) {
     const eD2ItemQuality eQuality = ITEMS_GetItemQuality(pUnit);
     int nMaxLvlReq = 0;
     switch (eQuality) {
@@ -2829,8 +2829,8 @@ uint32_t __fastcall CalcRequiredLevel(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
     }
 
     if (pUnit->pInventory) {
-      for (D2UnitStrc* pItem = INVENTORY::Inventory::GetFirstItem(pUnit->pInventory); pItem; pItem = INVENTORY::Inventory::GetNextItem(pItem)) {
-        D2UnitStrc* pSocketed = INVENTORY::Inventory::GetCarriedItem(pItem);
+      for (UNIT* pItem = INVENTORY::Inventory::GetFirstItem(pUnit->pInventory); pItem; pItem = INVENTORY::Inventory::GetNextItem(pItem)) {
+        UNIT* pSocketed = INVENTORY::Inventory::GetCarriedItem(pItem);
         if (!pSocketed) {
           break;
         }
@@ -2843,7 +2843,7 @@ uint32_t __fastcall CalcRequiredLevel(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
     }
 
     D2StatStrc aStats[64];
-    const int nSingleSkillCount = Stats::StatsEx::GetItemStatBonusValues(pUnit, UNITSTAT_item_singleskill, aStats, _countof(aStats));
+    const int nSingleSkillCount = Stats::StatsEx::GetItemStatBonusValues(pUnit, STATS_ITEM_SINGLESKILL, aStats, _countof(aStats));
     for (int i = 0; i < nSingleSkillCount; i++) {
       D2SkillsTxt* pSkillsTxt = Skills::TXT_Skills_GetLineInline(aStats[i].uKey.sKey.wSubIndex);
       if (pSkillsTxt && pSkillsTxt->reqlevel > nMaxLvlReq) {
@@ -2851,7 +2851,7 @@ uint32_t __fastcall CalcRequiredLevel(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
       }
     }
 
-    const int nNonClassSkillCount = Stats::StatsEx::GetItemStatBonusValues(pUnit, UNITSTAT_item_nonclassskill, aStats, _countof(aStats));
+    const int nNonClassSkillCount = Stats::StatsEx::GetItemStatBonusValues(pUnit, STATS_ITEM_NONCLASSSKILL, aStats, _countof(aStats));
     for (int i = 0; i < nNonClassSkillCount; i++) {
       D2SkillsTxt* pSkillsTxt = Skills::TXT_Skills_GetLineInline(aStats[i].uKey.sKey.wSubIndex);
       if (!pSkillsTxt) {
@@ -2872,24 +2872,24 @@ uint32_t __fastcall CalcRequiredLevel(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
       }
     }
 
-    nMaxLvlReq += Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_item_levelreq, 0);
+    nMaxLvlReq += Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_ITEM_LEVELREQ, 0);
     return nMaxLvlReq > 0 ? nMaxLvlReq : 0;
 }
 
 // 1.14d mac: 00170d2f
-uint32_t __stdcall GetRequiredLevel(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
+uint32_t __stdcall GetRequiredLevel(UNIT * pUnit, UNIT * pUnit2) {
     uint32_t nRequiredLevel = CalcRequiredLevel(pUnit, pUnit2);
     return nRequiredLevel;
 }
 
 // Returns a full 32-bit value: every return path writes all of EAX (MOV EAX,imm32 / XOR EAX,EAX / MOVZX EAX,<narrow>).
 // 1.14d mac: 00171612
-int32_t __stdcall GetTxtItemTypesThrowable(D2UnitStrc * pUnit) {
+int32_t __stdcall GetTxtItemTypesThrowable(UNIT * pUnit) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_ITEM)) {
       return 0;
     }
 
-    eD2ItemTypes eItemType = GetItemDataType(pUnit);
+    eD2ItemTypes eItemType = ITEMSGetType(pUnit);
     D2ItemTypesTxt* pItemTypesTxt = (int)eItemType >= 0 && (int)eItemType < sgptDataTable->nTxtItemTypesSize ? sgptDataTable->pTxtItemTypes + eItemType : nullptr;
     if (pItemTypesTxt) {
       return (uint32_t)pItemTypesTxt->throwable;
@@ -2899,12 +2899,12 @@ int32_t __stdcall GetTxtItemTypesThrowable(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 00171794
-int32_t __stdcall GetTxtItemTypesBeltable(D2UnitStrc * pUnit) {
+int32_t __stdcall ITEMSIsBeltable(UNIT * pUnit) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_ITEM)) {
       return 0;
     }
 
-    eD2ItemTypes eItemType = GetItemDataType(pUnit);
+    eD2ItemTypes eItemType = ITEMSGetType(pUnit);
     D2ItemTypesTxt* pItemTypesTxt = (int)eItemType >= 0 && (int)eItemType < sgptDataTable->nTxtItemTypesSize ? sgptDataTable->pTxtItemTypes + eItemType : nullptr;
     if (pItemTypesTxt) {
       return (uint32_t)pItemTypesTxt->beltable;
@@ -2915,43 +2915,43 @@ int32_t __stdcall GetTxtItemTypesBeltable(D2UnitStrc * pUnit) {
 
 // Returns the spell-icon index for a scroll or book item (used for skill-icon display). For scrolls/books reads the icon byte from the Books.txt entry indexed by wMagicSuffix[0]; for other item types returns bSpellIcon from Items.txt. Returns -1 when BooksGetLine fails (0062bbb3). Halts on null or non-item unit.
 // 1.14d mac: 00173ece
-int __stdcall GetSpellIcon(D2UnitStrc * pUnit) {
-    if (!pUnit) {
+int __stdcall GetSpellIcon(UNIT * pItem) {
+    if (!pItem) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdac);
       exit(-1);
     }
-    if (Units::GetType(pUnit) != UNIT_ITEM) {
+    if (Units::GetType(pItem) != UNIT_ITEM) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdad);
       exit(-1);
     }
 
     uint8_t nSpellIcon;
-    if (ITEMSIsA(pUnit, ITEMTYPE_Scroll) || ITEMSIsA(pUnit, ITEMTYPE_Book)) {
-      D2BooksTxt* pBooksTxt = DATATBLS::ItemTbls::BooksGetLine(GetMagicSuffixInline(pUnit, 0));
+    if (ITEMSIsA(pItem, ITEMTYPE_Scroll) || ITEMSIsA(pItem, ITEMTYPE_BOOK)) {
+      D2BooksTxt* pBooksTxt = DATATBLS::ItemTbls::BooksGetLine(GetMagicSuffixInline(pItem, 0));
       if (!pBooksTxt) {
         return -1;
       }
 
       nSpellIcon = pBooksTxt->spellicon;
     } else {
-      D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(Units::GetClassId(pUnit));
-      if (!pItemsTxt) {
+      D2ItemsTxt* pItemStats = DATATBLS::ItemTbls::ItemsGetLine(Units::GetClassId(pItem));
+      if (!pItemStats) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdb8);
         exit(-1);
       }
-      nSpellIcon = pItemsTxt->bSpellIcon;
+      nSpellIcon = pItemStats->bSpellIcon;
     }
 
     return nSpellIcon;
 }
 
 // 1.14d mac: 0017411b
-D2_INLINE int32_t __stdcall GetTxtItemTypesStaffmods(D2UnitStrc * pUnit) {
+D2_INLINE int32_t __stdcall GetTxtItemTypesStaffmods(UNIT * pUnit) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_ITEM)) {
       return CLASS_COUNT;
     }
 
-    eD2ItemTypes eItemType = GetItemDataType(pUnit);
+    eD2ItemTypes eItemType = ITEMSGetType(pUnit);
     D2ItemTypesTxt* pItemTypesTxt = (int)eItemType >= 0 && (int)eItemType < sgptDataTable->nTxtItemTypesSize ? sgptDataTable->pTxtItemTypes + eItemType : nullptr;
     if (pItemTypesTxt) {
       return pItemTypesTxt->staffmods;
@@ -2961,9 +2961,9 @@ D2_INLINE int32_t __stdcall GetTxtItemTypesStaffmods(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 00174179
-uint8_t __stdcall GetMaxSockCount(D2UnitStrc * pUnit) {
+uint8_t __stdcall GetMaxSockCount(UNIT * pUnit) {
     if (pUnit && UnitGetType(pUnit) == UNIT_ITEM) {
-      eD2ItemTypes eItemType = GetItemDataType(pUnit);
+      eD2ItemTypes eItemType = ITEMSGetType(pUnit);
       D2ItemTypesTxt* pItemTypesTxt = (int)eItemType >= 0 && (int)eItemType < sgptDataTable->nTxtItemTypesSize ? sgptDataTable->pTxtItemTypes + eItemType : nullptr;
       if (!pItemTypesTxt) {
         return 0;
@@ -2988,9 +2988,9 @@ uint8_t __stdcall GetMaxSockCount(D2UnitStrc * pUnit) {
     return 0;
 }
 
-// Determines and assigns the socket count for an item unit during socketing. Computes the maximum allowed sockets from the item's grid area (width*height, capped at 6), then clamps further by item quality (magic=4, rare=2, crafted/tampered=3, set/unique use existing stat or force 1). Calls GetMaxSockCount for a hard cap, rolls the final count, sets ITEMFLAG_SOCKETED, and writes UNITSTAT_item_numsockets via SetUnitStat.
+// Determines and assigns the socket count for an item unit during socketing. Computes the maximum allowed sockets from the item's grid area (width*height, capped at 6), then clamps further by item quality (magic=4, rare=2, crafted/tampered=3, set/unique use existing stat or force 1). Calls GetMaxSockCount for a hard cap, rolls the final count, sets ITEM_FLAG_SOCKETED, and writes STATS_ITEM_NUMSOCKETS via SetUnitStat.
 // 1.14d mac: 001742ac D2Common::ITEMS::Items::RollSocketCount
-void __stdcall RollSocketCount(D2UnitStrc * pUnit, int nMaxSocksRandom) {
+void __stdcall RollSocketCount(UNIT * pUnit, int nMaxSocksRandom) {
     if (GetType(pUnit) != UNIT_ITEM) {
       return;
     }
@@ -3011,7 +3011,7 @@ void __stdcall RollSocketCount(D2UnitStrc * pUnit, int nMaxSocksRandom) {
     switch (nQuality) {
       case QUALITY_SET:
       case QUALITY_UNIQUE: {
-        int nStatSockets = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_item_numsockets, 0);
+        int nStatSockets = Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_ITEM_NUMSOCKETS, 0);
         if (nStatSockets > 0) {
           nMaxSocksRandom = nStatSockets;
         } else if (nMaxSockets >= 1) {
@@ -3046,13 +3046,13 @@ void __stdcall RollSocketCount(D2UnitStrc * pUnit, int nMaxSocksRandom) {
       return;
     }
 
-    EditItemDataItemFlag(pUnit, ITEMFLAG_SOCKETED, TRUE);
-    Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_item_numsockets, nMaxSocksRandom, 0);
+    EditItemDataItemFlag(pUnit, ITEM_FLAG_SOCKETED, TRUE);
+    Stats::StatsEx::SetUnitStat(pUnit, STATS_ITEM_NUMSOCKETS, nMaxSocksRandom, 0);
 }
 
-// Sets the socket count on an item, clamping to [1, min(6, itemArea, GetMaxSockCount)]. Only acts on UNIT_ITEM with nonzero grid area (width*height). Sets ITEMFLAG_SOCKETED on item flags and writes UNITSTAT_item_numsockets via SetUnitStat.
+// Sets the socket count on an item, clamping to [1, min(6, itemArea, GetMaxSockCount)]. Only acts on UNIT_ITEM with nonzero grid area (width*height). Sets ITEM_FLAG_SOCKETED on item flags and writes STATS_ITEM_NUMSOCKETS via SetUnitStat.
 // 1.14d mac: 001743fc
-void __stdcall SetSocketCount(D2UnitStrc * pUnit, int nSockCount) {
+void __stdcall SetSocketCount(UNIT * pUnit, int nSockCount) {
     if (GetType(pUnit) != UNIT_ITEM) {
       return;
     }
@@ -3078,24 +3078,24 @@ void __stdcall SetSocketCount(D2UnitStrc * pUnit, int nSockCount) {
       nSockCount = nMaxSockets;
     }
 
-    EditItemDataItemFlag(pUnit, ITEMFLAG_SOCKETED, TRUE);
-    Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_item_numsockets, nSockCount, 0);
+    EditItemDataItemFlag(pUnit, ITEM_FLAG_SOCKETED, TRUE);
+    Stats::StatsEx::SetUnitStat(pUnit, STATS_ITEM_NUMSOCKETS, nSockCount, 0);
 }
 
 // 1.14d mac: 00174572
-uint32_t __stdcall IsSocketable(D2UnitStrc * pUnit) {
-    uint32_t bIsSocketFiller = ITEMSIsA(pUnit, ITEMTYPE_SocketFiller);
+uint32_t __stdcall IsSocketable(UNIT * pUnit) {
+    uint32_t bIsSocketFiller = ITEMSIsA(pUnit, ITEMTYPE_SOCKETFILLER_TYPE);
     return bIsSocketFiller;
 }
 
 // Determines which runeword (if any) an item currently forms from its socketed runes. Collects the class-ids of the items socketed into pItem, then scans the runes.txt rune table for a completed row whose rune sequence exactly matches the socketed runes (in order, count == socket count) and whose itype/etype constraints the base item satisfies (must be of an allowed itype and not of any excluded etype) via IsOfType. Returns the matching D2RuneTableStrc row, or NULL if none / the item is ineligible (not a normal-quality non-quest socketed item, or has no inventory). Read-only lookup, no state change.
-D2RuneTableStrc * __stdcall CalcRunewordByItem(D2UnitStrc * pItem) {
+D2RuneTableStrc * __stdcall CalcRunewordByItem(UNIT * pItem) {
     if (!pItem) {
       return nullptr;
     }
 
-    if (GetType(pItem) == UNIT_ITEM && pItem->pUnitData.pUnitDataItem) {
-      switch (pItem->pUnitData.pUnitDataItem->eQuality) {
+    if (GetType(pItem) == UNIT_ITEM && pItem->uTypeData.pUnitDataItem) {
+      switch (pItem->uTypeData.pUnitDataItem->eQuality) {
       case QUALITY_MAGIC:
       case QUALITY_SET:
       case QUALITY_RARE:
@@ -3113,7 +3113,7 @@ D2RuneTableStrc * __stdcall CalcRunewordByItem(D2UnitStrc * pItem) {
       return nullptr;
     }
 
-    D2UnitStrc* pSocketNode = INVENTORY::Inventory::GetFirstItem(pItem->pInventory);
+    UNIT* pSocketNode = INVENTORY::Inventory::GetFirstItem(pItem->pInventory);
     if (!pSocketNode) {
       return nullptr;
     }
@@ -3121,7 +3121,7 @@ D2RuneTableStrc * __stdcall CalcRunewordByItem(D2UnitStrc * pItem) {
     int anSocketedClassIds[6];
     int nSocketedItemCount = 0;
     do {
-      D2UnitStrc* pSocketedItem = INVENTORY::Inventory::GetCarriedItem(pSocketNode);
+      UNIT* pSocketedItem = INVENTORY::Inventory::GetCarriedItem(pSocketNode);
       if (!pSocketedItem) {
         return nullptr;
       }
@@ -3193,12 +3193,12 @@ D2RuneTableStrc * __stdcall CalcRunewordByItem(D2UnitStrc * pItem) {
 }
 
 // 1.14d mac: 00173c78
-int32_t __stdcall ItemTypesCheckClass(D2UnitStrc * pUnit) {
+int32_t __stdcall ItemTypesCheckClass(UNIT * pUnit) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_ITEM)) {
       return 0;
     }
 
-    eD2ItemTypes eItemType = GetItemDataType(pUnit);
+    eD2ItemTypes eItemType = ITEMSGetType(pUnit);
     D2ItemTypesTxt* pItemTypesTxt = (int)eItemType >= 0 && (int)eItemType < sgptDataTable->nTxtItemTypesSize ? sgptDataTable->pTxtItemTypes + eItemType : nullptr;
     if (pItemTypesTxt) {
       return (uint32_t)((uint8_t)pItemTypesTxt->_class < 7);
@@ -3209,12 +3209,12 @@ int32_t __stdcall ItemTypesCheckClass(D2UnitStrc * pUnit) {
 
 // Returns a full 32-bit value: every return path writes all of EAX (MOV EAX,imm32 / XOR EAX,EAX / MOVZX EAX,<narrow>).
 // 1.14d mac: 00170d3e
-eD2PlayerClassIDDWORD __stdcall ItemTypesGetClass(D2UnitStrc * pUnit) {
+eD2PlayerClassIDDWORD __stdcall ItemTypesGetClass(UNIT * pUnit) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_ITEM)) {
       return CLASS_COUNT;
     }
 
-    eD2ItemTypes eItemType = GetItemDataType(pUnit);
+    eD2ItemTypes eItemType = ITEMSGetType(pUnit);
     D2ItemTypesTxt* pItemTypesTxt = (int)eItemType >= 0 && (int)eItemType < sgptDataTable->nTxtItemTypesSize ? sgptDataTable->pTxtItemTypes + eItemType : nullptr;
     if (!pItemTypesTxt) {
       return CLASS_COUNT;
@@ -3230,7 +3230,7 @@ eD2PlayerClassIDDWORD __stdcall ItemTypesGetClass(D2UnitStrc * pUnit) {
 
 // Resolves the display/transform color (palette index) of an item and writes the raw transform-color code to *pColor. Priority order: (1) owner-unit states whose itemtype matches the item (states.txt itemtrans) override the color; otherwise by quality: magic/rare scan the item's prefix/suffix and automagic affixes for the first MagicAffix with a valid transformcolor; set uses SetItems.txt chrtransform/invtransform; unique uses UniqueItems.txt chrtransform/invtransform; normal socketed items derive color from the first socketed gem (Gems.txt). nTransType selects char (0) vs inventory (nonzero) palette via PaletteGetItemPalette, combining the item's bTransform/bInvTrans base. Returns the palette pointer/index, or 0 if no color applies. __stdcall.
 // 1.14d mac: 00174e30
-uint8_t * __stdcall GetItemColor(D2UnitStrc * pUnit, D2UnitStrc * pItem, char * pColor, int32_t nTransType) {
+uint8_t * __stdcall GetItemColor(UNIT * pUnit, UNIT * pItem, char * pColor, int32_t nTransType) {
     D2MagicAffixTxt* pAffix;
     int nAffix;
     if (pItem) {
@@ -3337,19 +3337,19 @@ uint8_t * __stdcall GetItemColor(D2UnitStrc * pUnit, D2UnitStrc * pItem, char * 
           return D2CMP::Pallete::PaletteGetItemPalette(pItemsTxt->bTransform, pSetItemTxt->chrtransform);
         }
         default:
-          if (GetItemsTxtHasInv(pItem) && GetMaxSockCount(pItem) > 0 && CheckItemFlagInline(pItem, ITEMFLAG_SOCKETED)) {
+          if (GetItemsTxtHasInv(pItem) && GetMaxSockCount(pItem) > 0 && CheckItemFlagInline(pItem, ITEM_FLAG_SOCKETED)) {
             D2InventoryStrc* pInventory = pItem->pInventory;
-            D2UnitStrc* pSocketed = INVENTORY::Inventory::GetFirstItem(pInventory);
+            UNIT* pSocketed = INVENTORY::Inventory::GetFirstItem(pInventory);
             if (pSocketed) {
               pSocketed = INVENTORY::Inventory::GetCarriedItem(pSocketed);
-              if (pSocketed && ITEMSIsA(pSocketed, ITEMTYPE_Gem)) {
-                D2ItemsTxt* pGemItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(Units::GetClassId(pSocketed));
-                if (!pGemItemsTxt) {
+              if (pSocketed && ITEMSIsA(pSocketed, ITEMTYPE_GEM)) {
+                D2ItemsTxt* pGemItemStats = DATATBLS::ItemTbls::ItemsGetLine(Units::GetClassId(pSocketed));
+                if (!pGemItemStats) {
                   Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1271);
                   exit(-1);
                 }
 
-                D2GemsTxt* pGemsTxt = DATATBLS::ItemTbls::GemsGetLine(pGemItemsTxt->dwGemOffset);
+                D2GemsTxt* pGemsTxt = DATATBLS::ItemTbls::GemsGetLine(pGemItemStats->dwGemOffset);
                 D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(Units::GetClassId(pItem));
                 *pColor = sCheckItemQualityCode(pItemsTxt->bTransform, (uint8_t)pGemsTxt->transform);
                 if (nTransType) {
@@ -3378,11 +3378,11 @@ uint8_t * __stdcall GetItemColor(D2UnitStrc * pUnit, D2UnitStrc * pItem, char * 
     return nullptr;
 }
 
-// Returns 1 if pUnit is a valid target for the Imbue quest reward (Charsi). Rejects: NULL (fatal error), gold, monster-dropped items (ITEMFLAG_MONSTER set), non-equippable item types. For equippable items also rejects: non-ethereal throwables, quest items (except "leg"), items with sockets or socket flag, and quality other than normal (not set/unique/magic/rare/crafted/tempered).
+// Returns 1 if pUnit is a valid target for the Imbue quest reward (Charsi). Rejects: NULL (fatal error), gold, monster-dropped items (ITEM_FLAG_MONSTER set), non-equippable item types. For equippable items also rejects: non-ethereal throwables, quest items (except "leg"), items with sockets or socket flag, and quality other than normal (not set/unique/magic/rare/crafted/tempered).
 // @sourcefile .\ITEMS\Items.cpp
 // 1.14d mac: 0017533c
-BOOL __stdcall IsValidImbumeItem(D2UnitStrc * pUnit) {
-    if (GetItemDataType(pUnit) != ITEMTYPE_Gold && !CheckItemFlagInline(pUnit, ITEMFLAG_MONSTER)) {
+BOOL __stdcall IsValidImbumeItem(UNIT * pUnit) {
+    if (ITEMSGetType(pUnit) != ITEMTYPE_GOLD && !CheckItemFlagInline(pUnit, ITEM_FLAG_MONSTER)) {
       const int nClassId = UnitGetClass(pUnit);
       if (!GetBitFieldAnd0x01(nClassId)) {
         return 0;
@@ -3396,11 +3396,11 @@ BOOL __stdcall IsValidImbumeItem(D2UnitStrc * pUnit) {
       if (sHasSocketedItems(pUnit)) {
         return 0;
       }
-      if (CheckItemFlag(pUnit, ITEMFLAG_SOCKETED, 0x12c7, ".\\ITEMS\\Items.cpp")) {
+      if (ITEMSDataTestFlagsDebug(pUnit, ITEM_FLAG_SOCKETED, 0x12c7, ".\\ITEMS\\Items.cpp")) {
         return 0;
       }
 
-      const int nQuality = GetItemQuality(pUnit);
+      const int nQuality = ITEMSDataGetModType(pUnit);
       if (nQuality == QUALITY_SET || nQuality == QUALITY_MAGIC || nQuality == QUALITY_RARE || nQuality == QUALITY_CRAFTED || nQuality == QUALITY_UNIQUE || nQuality == QUALITY_TAMPERED) {
         return 0;
       }
@@ -3411,12 +3411,12 @@ BOOL __stdcall IsValidImbumeItem(D2UnitStrc * pUnit) {
     return 0;
 }
 
-// Returns true if the item is eligible to receive a custom player name. Rejects gold, body-parts, quivers, broken items, items already named (ITEMFLAG_PLAYERNAME set), compact-save items, and items whose Items.txt bNameable flag is false.
+// Returns true if the item is eligible to receive a custom player name. Rejects gold, body-parts, quivers, broken items, items already named (ITEM_FLAG_PLAYERNAME set), compact-save items, and items whose Items.txt bNameable flag is false.
 // @sourcefile .\ITEMS\Items.cpp
 // 1.14d mac: 00175463
-BOOL __stdcall CheckIfItemCanBeNamed(D2UnitStrc * pUnit) {
-    if (GetItemDataType(pUnit) != ITEMTYPE_Gold && !CheckItemFlagInline(pUnit, ITEMFLAG_MONSTER)) {
-      if (GetItemDataType(pUnit) != ITEMTYPE_PlayerBodyPart && GetItemDataType(pUnit) != ITEMTYPE_BowQuiver && GetItemDataType(pUnit) != ITEMTYPE_CrossbowQuiver && !CheckItemFlag(pUnit, ITEMFLAG_BROKEN, 0x12f7, ".\\ITEMS\\Items.cpp") && !(GetItemDataD2ItemFlag(pUnit) & ITEMFLAG_PLAYERNAME) && !sGetCompactSaveFlag(pUnit)) {
+BOOL __stdcall CheckIfItemCanBeNamed(UNIT * pUnit) {
+    if (ITEMSGetType(pUnit) != ITEMTYPE_GOLD && !CheckItemFlagInline(pUnit, ITEM_FLAG_MONSTER)) {
+      if (ITEMSGetType(pUnit) != ITEMTYPE_PlayerBodyPart && ITEMSGetType(pUnit) != ITEMTYPE_BowQuiver && ITEMSGetType(pUnit) != ITEMTYPE_CrossbowQuiver && !ITEMSDataTestFlagsDebug(pUnit, ITEM_FLAG_BROKEN, 0x12f7, ".\\ITEMS\\Items.cpp") && !(ITEMSDataGetFlags(pUnit) & ITEM_FLAG_PLAYERNAME) && !sGetCompactSaveFlag(pUnit)) {
         D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(GetClassId(pUnit));
         return pItemsTxt->bNameable != 0;
       }
@@ -3425,13 +3425,13 @@ BOOL __stdcall CheckIfItemCanBeNamed(D2UnitStrc * pUnit) {
     return 0;
 }
 
-// Returns true if the item is eligible to receive sockets (e.g. via Larzuk quest or cube recipe). Rejects gold, quest items (unless code is 'leg'), items that already have socketed children, already have ITEMFLAG_SOCKETED, or have GetMaxSockCount==0. Returns true only when current socket count is 0.
+// Returns true if the item is eligible to receive sockets (e.g. via Larzuk quest or cube recipe). Rejects gold, quest items (unless code is 'leg'), items that already have socketed children, already have ITEM_FLAG_SOCKETED, or have GetMaxSockCount==0. Returns true only when current socket count is 0.
 // @sourcefile .\ITEMS\Items.cpp
 // 1.14d mac: 0017556b
-BOOL __stdcall CheckIfItemCanHaveSockets(D2UnitStrc * pUnit) {
-    if (GetItemDataType(pUnit) != ITEMTYPE_Gold && !CheckItemFlagInline(pUnit, ITEMFLAG_MONSTER)) {
+BOOL __stdcall CheckIfItemCanHaveSockets(UNIT * pUnit) {
+    if (ITEMSGetType(pUnit) != ITEMTYPE_GOLD && !CheckItemFlagInline(pUnit, ITEM_FLAG_MONSTER)) {
       D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(GetClassId(pUnit));
-      if ((!pItemsTxt->bQuest || GetItemsTxtCode(pUnit) == 0x2067656c) && !CheckItemFlagInline(pUnit, ITEMFLAG_BROKEN) && !sHasSocketedItems(pUnit) && !CheckItemFlag(pUnit, ITEMFLAG_SOCKETED, 0x132b, ".\\ITEMS\\Items.cpp") && GetMaxSockCount(pUnit)) {
+      if ((!pItemsTxt->bQuest || GetItemsTxtCode(pUnit) == 0x2067656c) && !CheckItemFlagInline(pUnit, ITEM_FLAG_BROKEN) && !sHasSocketedItems(pUnit) && !ITEMSDataTestFlagsDebug(pUnit, ITEM_FLAG_SOCKETED, 0x132b, ".\\ITEMS\\Items.cpp") && GetMaxSockCount(pUnit)) {
         return (char)GetSocketsCount(pUnit) == '\0';
       }
     }
@@ -3441,7 +3441,7 @@ BOOL __stdcall CheckIfItemCanHaveSockets(D2UnitStrc * pUnit) {
 
 // Tests whether two item units are "identical enough" to be socketed/stacked together. Returns TRUE only if both items match on: class id, item quality (defaulting to 2 if not an item or no item data), file index (variant), stackable flag (must be stackable), ethereal flag, both qualities can-have-sockets, all damage stats (min/max, secondary min/max, throw min/max), and both have zero sockets. Returns FALSE on any mismatch. Pure comparison predicate, no side effects.
 // 1.14d mac: 00175780
-BOOL __stdcall AreStackablesEqual(D2UnitStrc * pItem1, D2UnitStrc * pItem2) {
+BOOL __stdcall AreStackablesEqual(UNIT * pItem1, UNIT * pItem2) {
     int nClassId2;
     eD2ItemQuality pItemData2;
     uint32_t bEthereal;
@@ -3464,15 +3464,15 @@ BOOL __stdcall AreStackablesEqual(D2UnitStrc * pItem1, D2UnitStrc * pItem2) {
     if (nClassId != nClassId2) {
       return 0;
     }
-    if (!pItem1 || UnitGetType(pItem1) != UNIT_ITEM || !pItem1->pUnitData.pUnitDataItem) {
+    if (!pItem1 || UnitGetType(pItem1) != UNIT_ITEM || !pItem1->uTypeData.pUnitDataItem) {
       pItemData = QUALITY_NORMAL;
     } else {
-      pItemData = pItem1->pUnitData.pUnitDataItem->eQuality;
+      pItemData = pItem1->uTypeData.pUnitDataItem->eQuality;
     }
-    if (!pItem2 || UnitGetType(pItem2) != UNIT_ITEM || !pItem2->pUnitData.pUnitDataItem) {
+    if (!pItem2 || UnitGetType(pItem2) != UNIT_ITEM || !pItem2->uTypeData.pUnitDataItem) {
       pItemData2 = QUALITY_NORMAL;
     } else {
-      pItemData2 = pItem2->pUnitData.pUnitDataItem->eQuality;
+      pItemData2 = pItem2->uTypeData.pUnitDataItem->eQuality;
     }
     if (pItemData != pItemData2) {
       return 0;
@@ -3487,29 +3487,29 @@ BOOL __stdcall AreStackablesEqual(D2UnitStrc * pItem1, D2UnitStrc * pItem2) {
         bEthereal = GetItemDataD2ItemFlagIsEthereal(pItem1);
         bIsEthereal2 = GetItemDataD2ItemFlagIsEthereal(pItem2);
         if (bEthereal == bIsEthereal2) {
-          eQuality = GetItemQuality(pItem1);
+          eQuality = ITEMSDataGetModType(pItem1);
           bIsStackable = sQualityCanHaveSockets(eQuality);
           if (bIsStackable) {
-            eQuality = GetItemQuality(pItem2);
+            eQuality = ITEMSDataGetModType(pItem2);
             bIsStackable = sQualityCanHaveSockets(eQuality);
             if (bIsStackable) {
-              nClassId = Stats::StatsEx::StatsGetCurrentStat(pItem1, UNITSTAT_mindamage, 0);
-              nClassId2 = Stats::StatsEx::StatsGetCurrentStat(pItem2, UNITSTAT_mindamage, 0);
+              nClassId = Stats::StatsEx::StatsGetCurrentStat(pItem1, STATS_MINDAMAGE, 0);
+              nClassId2 = Stats::StatsEx::StatsGetCurrentStat(pItem2, STATS_MINDAMAGE, 0);
               if (nClassId == nClassId2) {
-                nClassId = Stats::StatsEx::StatsGetCurrentStat(pItem1, UNITSTAT_maxdamage, 0);
-                nClassId2 = Stats::StatsEx::StatsGetCurrentStat(pItem2, UNITSTAT_maxdamage, 0);
+                nClassId = Stats::StatsEx::StatsGetCurrentStat(pItem1, STATS_MAXDAMAGE, 0);
+                nClassId2 = Stats::StatsEx::StatsGetCurrentStat(pItem2, STATS_MAXDAMAGE, 0);
                 if (nClassId == nClassId2) {
-                  nClassId = Stats::StatsEx::StatsGetCurrentStat(pItem1, UNITSTAT_secondary_mindamage, 0);
-                  nClassId2 = Stats::StatsEx::StatsGetCurrentStat(pItem2, UNITSTAT_secondary_mindamage, 0);
+                  nClassId = Stats::StatsEx::StatsGetCurrentStat(pItem1, STATS_SECONDARY_MINDAMAGE, 0);
+                  nClassId2 = Stats::StatsEx::StatsGetCurrentStat(pItem2, STATS_SECONDARY_MINDAMAGE, 0);
                   if (nClassId == nClassId2) {
-                    nClassId = Stats::StatsEx::StatsGetCurrentStat(pItem1, UNITSTAT_secondary_maxdamage, 0);
-                    nClassId2 = Stats::StatsEx::StatsGetCurrentStat(pItem2, UNITSTAT_secondary_maxdamage, 0);
+                    nClassId = Stats::StatsEx::StatsGetCurrentStat(pItem1, STATS_SECONDARY_MAXDAMAGE, 0);
+                    nClassId2 = Stats::StatsEx::StatsGetCurrentStat(pItem2, STATS_SECONDARY_MAXDAMAGE, 0);
                     if (nClassId == nClassId2) {
-                      nClassId = Stats::StatsEx::StatsGetCurrentStat(pItem1, UNITSTAT_item_throw_mindamage, 0);
-                      nClassId2 = Stats::StatsEx::StatsGetCurrentStat(pItem2, UNITSTAT_item_throw_mindamage, 0);
+                      nClassId = Stats::StatsEx::StatsGetCurrentStat(pItem1, STATS_ITEM_THROW_MINDAMAGE, 0);
+                      nClassId2 = Stats::StatsEx::StatsGetCurrentStat(pItem2, STATS_ITEM_THROW_MINDAMAGE, 0);
                       if (nClassId == nClassId2) {
-                        nClassId = Stats::StatsEx::StatsGetCurrentStat(pItem1, UNITSTAT_item_throw_maxdamage, 0);
-                        nClassId2 = Stats::StatsEx::StatsGetCurrentStat(pItem2, UNITSTAT_item_throw_maxdamage, 0);
+                        nClassId = Stats::StatsEx::StatsGetCurrentStat(pItem1, STATS_ITEM_THROW_MAXDAMAGE, 0);
+                        nClassId2 = Stats::StatsEx::StatsGetCurrentStat(pItem2, STATS_ITEM_THROW_MAXDAMAGE, 0);
                         if (nClassId == nClassId2) {
                           nSockets = GetSocketsCount(pItem1);
                           if ((uint8_t)(char)nSockets <= '\0') {
@@ -3533,9 +3533,9 @@ BOOL __stdcall AreStackablesEqual(D2UnitStrc * pItem1, D2UnitStrc * pItem2) {
     return 0;
 }
 
-// Item-load helper called by DeserializeFromBitBuffer: given an eD2UnitStat percent-stat selector (item_armor_percent 0x10/0x1f, item_maxdamage_percent 0x11/0x16, item_mindamage_percent 0x12/0x15), resolves the corresponding absolute base value from the item's D2ItemsTxt caps (dwMaxAc, nMaxDam/n2HandMaxDam/nMaxMisDam, nMinDam/n2HandMinDam/nMinMisDam) and writes it onto pUnit via SetUnitStat (UNITSTAT_armorclass / max/mindamage, secondary, and throw variants). Not a cube recipe transform.
+// Item-load helper called by DeserializeFromBitBuffer: given an eD2UnitStat percent-stat selector (item_armor_percent 0x10/0x1f, item_maxdamage_percent 0x11/0x16, item_mindamage_percent 0x12/0x15), resolves the corresponding absolute base value from the item's D2ItemsTxt caps (dwMaxAc, nMaxDam/n2HandMaxDam/nMaxMisDam, nMinDam/n2HandMinDam/nMinMisDam) and writes it onto pUnit via SetUnitStat (STATS_ARMORCLASS / max/mindamage, secondary, and throw variants). Not a cube recipe transform.
 // 1.14d mac: 0017af04
-static void __stdcall sResolvePercentStatToBaseValue(eD2UnitStat nRecipeType, D2UnitStrc * pUnit) {
+static void __stdcall sResolvePercentStatToBaseValue(eD2UnitStat nRecipeType, UNIT * pUnit) {
     uint32_t bIsType;
     int32_t nCurStat;
     int nValue;
@@ -3543,104 +3543,104 @@ static void __stdcall sResolvePercentStatToBaseValue(eD2UnitStat nRecipeType, D2
     int nClassId;
     uint8_t nTxtMax;
     int* pnClassId = &nClassId;
-    D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(GetItemsTxtCode(pUnit), pnClassId);
+    D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::DataTablesGetItemStatsByCode(GetItemsTxtCode(pUnit), pnClassId);
     if (!pItemsTxt) {
       return;
     }
 
     switch (nRecipeType) {
-      case UNITSTAT_item_armor_percent:
+      case STATS_ITEM_ARMOR_PERCENT:
 
-      case UNITSTAT_armorclass:
+      case STATS_ARMORCLASS:
         bIsType = ITEMSIsA(pUnit, ITEMTYPE_AnyArmor);
       if (bIsType && pItemsTxt->dwMaxAc) {
-        nValue = Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_armorclass, 0);
+        nValue = Stats::StatsEx::GetUnitStat(pUnit, STATS_ARMORCLASS, 0);
         nValue += 1;
         if (nValue <= pItemsTxt->dwMaxAc) {
           nValue = pItemsTxt->dwMaxAc + 1;
         }
 
-        Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_armorclass, nValue, 0);
+        Stats::StatsEx::SetUnitStat(pUnit, STATS_ARMORCLASS, nValue, 0);
         return;
       }
 
       break;
-      case UNITSTAT_item_maxdamage_percent:
+      case STATS_ITEM_MAXDAMAGE_PERCENT:
 
-      case UNITSTAT_maxdamage:
-        bIsType = ITEMSIsA(pUnit, ITEMTYPE_Weapon);
+      case STATS_MAXDAMAGE:
+        bIsType = ITEMSIsA(pUnit, ITEMTYPE_WEAPON_TYPE);
       if (bIsType) {
-        nCurStat = Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_maxdamage, 0);
+        nCurStat = Stats::StatsEx::GetUnitStat(pUnit, STATS_MAXDAMAGE, 0);
         nTxtMax = pItemsTxt->nMaxDam;
         if (nTxtMax && nCurStat < (int)(uint32_t)nTxtMax) {
-          Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_maxdamage, (uint32_t)nTxtMax, 0);
+          Stats::StatsEx::SetUnitStat(pUnit, STATS_MAXDAMAGE, (uint32_t)nTxtMax, 0);
         }
 
-        nCurStat = Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_secondary_maxdamage, 0);
+        nCurStat = Stats::StatsEx::GetUnitStat(pUnit, STATS_SECONDARY_MAXDAMAGE, 0);
         nTxtMax = pItemsTxt->n2HandMaxDam;
         if (nTxtMax && nCurStat < (int)(uint32_t)nTxtMax) {
-          Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_secondary_maxdamage, (uint32_t)nTxtMax, 0);
+          Stats::StatsEx::SetUnitStat(pUnit, STATS_SECONDARY_MAXDAMAGE, (uint32_t)nTxtMax, 0);
         }
 
-        nCurStat = Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_item_throw_maxdamage, 0);
+        nCurStat = Stats::StatsEx::GetUnitStat(pUnit, STATS_ITEM_THROW_MAXDAMAGE, 0);
         bThrowable = GetTxtItemTypesThrowable(pUnit);
         if (bThrowable) {
           nTxtMax = pItemsTxt->nMaxMisDam;
           if (nTxtMax && nCurStat < (int)(uint32_t)nTxtMax) {
-            Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_item_throw_maxdamage, (uint32_t)nTxtMax, 0);
+            Stats::StatsEx::SetUnitStat(pUnit, STATS_ITEM_THROW_MAXDAMAGE, (uint32_t)nTxtMax, 0);
             return;
           }
         }
       }
 
       break;
-      case UNITSTAT_item_mindamage_percent:
+      case STATS_ITEM_MINDAMAGE_PERCENT:
 
-      case UNITSTAT_mindamage:
-        bIsType = ITEMSIsA(pUnit, ITEMTYPE_Weapon);
+      case STATS_MINDAMAGE:
+        bIsType = ITEMSIsA(pUnit, ITEMTYPE_WEAPON_TYPE);
       if (bIsType) {
-        nCurStat = Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_mindamage, 0);
+        nCurStat = Stats::StatsEx::GetUnitStat(pUnit, STATS_MINDAMAGE, 0);
         nTxtMax = pItemsTxt->nMinDam;
         if (nTxtMax && nCurStat < (int)(uint32_t)nTxtMax) {
-          Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_mindamage, (uint32_t)nTxtMax, 0);
+          Stats::StatsEx::SetUnitStat(pUnit, STATS_MINDAMAGE, (uint32_t)nTxtMax, 0);
         }
 
-        nCurStat = Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_secondary_mindamage, 0);
+        nCurStat = Stats::StatsEx::GetUnitStat(pUnit, STATS_SECONDARY_MINDAMAGE, 0);
         nTxtMax = pItemsTxt->n2HandMinDam;
         if (nTxtMax && nCurStat < (int)(uint32_t)nTxtMax) {
-          Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_secondary_mindamage, (uint32_t)nTxtMax, 0);
+          Stats::StatsEx::SetUnitStat(pUnit, STATS_SECONDARY_MINDAMAGE, (uint32_t)nTxtMax, 0);
         }
 
-        nCurStat = Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_item_throw_mindamage, 0);
+        nCurStat = Stats::StatsEx::GetUnitStat(pUnit, STATS_ITEM_THROW_MINDAMAGE, 0);
         bThrowable = GetTxtItemTypesThrowable(pUnit);
         if (bThrowable) {
           nTxtMax = pItemsTxt->nMinMisDam;
           if (nTxtMax && nCurStat < (int)(uint32_t)nTxtMax) {
-            Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_item_throw_mindamage, (uint32_t)nTxtMax, 0);
+            Stats::StatsEx::SetUnitStat(pUnit, STATS_ITEM_THROW_MINDAMAGE, (uint32_t)nTxtMax, 0);
           }
         }
       }
 
       break;
-      case UNITSTAT_tohit:
+      case STATS_TOHIT:
 
-      case UNITSTAT_toblock:
+      case STATS_TOBLOCK:
 
-      case UNITSTAT_secondary_mindamage:
+      case STATS_SECONDARY_MINDAMAGE:
 
-      case UNITSTAT_secondary_maxdamage:
+      case STATS_SECONDARY_MAXDAMAGE:
 
-      case UNITSTAT_damagepercent:
+      case STATS_DAMAGEPERCENT:
 
-      case UNITSTAT_manarecovery:
+      case STATS_MANARECOVERY:
 
-      case UNITSTAT_manarecoverybonus:
+      case STATS_MANARECOVERYBONUS:
 
-      case UNITSTAT_staminarecoverybonus:
+      case STATS_STAMINARECOVERYBONUS:
 
-      case UNITSTAT_lastexp:
+      case STATS_LASTEXP:
 
-      case UNITSTAT_nextexp:
+      case STATS_NEXTEXP:
         break;
       default:
         return;
@@ -3649,11 +3649,11 @@ static void __stdcall sResolvePercentStatToBaseValue(eD2UnitStat nRecipeType, D2
 
 // Canonical D2 item bit-stream reader: deserializes one item from a D2BitBufferStrc into pUnit's item data + stat list (inverse of SerializeComplexItem). Reads version(10b), location code (ground=X/Y 16b each; else bodyloc+cell+inv page), item code (resolved to ClassId), flags, quality (switch over eD2ItemQuality decoding magic/set/rare/unique/crafted affix IDs, automod, charm), GUID/level/personalized char name, runeword and ear/bodypart data, then base stats (gold, defense, weapon min/max dmg with ethereal*3/2 and low-quality*3/4 scaling, durability) and a property/stat-list loop (9-bit stat IDs, grouped set/charge/on-hit-skill/skill-tab stats) via SetUnitStat. Field bit widths gated by item save/wire version (nParam2: <0x5d/<0x60 compact). __stdcall; returns 1 on success, -1 on parse error.
 // 1.14d mac: 001768b4
-static int32_t __stdcall DeserializeFromBitBuffer(D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, uint32_t nParam1, int32_t bIsExtended, uint32_t * pnSocketedItemCount, uint32_t nFileVersion)
+static int32_t __stdcall DeserializeFromBitBuffer(UNIT * pUnit, D2BitBufferStrc * pBitBuffer, uint32_t nParam1, int32_t bIsExtended, uint32_t * pnSocketedItemCount, uint32_t nFileVersion)
 {
     int bError = 0;
     D2ItemStatCostTxt* pStatCostTxt;
-    D2ItemsTxt* pItemsTxt;
+    D2ItemsTxt* pItemStats;
     D2StatListExStrc* pStatsEx;
     char* szPlayerName;
     char cNameChar;
@@ -3683,7 +3683,7 @@ static int32_t __stdcall DeserializeFromBitBuffer(D2UnitStrc * pUnit, D2BitBuffe
     SetItemDataItemVersion(pUnit, BitManipReadInline(pBitBuffer, 10));
 
     uint32_t nAnimMode = BitManipReadInline(pBitBuffer, 3);
-    if (nAnimMode != eD2ItemAnimMode_ns::Ground && nAnimMode != eD2ItemAnimMode_ns::Dropped) {
+    if (nAnimMode != ITEM_MODE_GROUND && nAnimMode != ITEM_MODE_FLIPPY) {
       SetBodyLoc(pUnit, BitManipReadInline(pBitBuffer, 4));
       Units::SetXForStaticUnit(pUnit, BitManipReadInline(pBitBuffer, 4));
       Units::SetYForStaticUnit(pUnit, BitManipReadInline(pBitBuffer, 4));
@@ -3730,8 +3730,8 @@ static int32_t __stdcall DeserializeFromBitBuffer(D2UnitStrc * pUnit, D2BitBuffe
     }
 
     D2MagicAffixTableStrc* pAffixTable = DATATBLS::ItemTbls::MagicAffixesGetTableInfo();
-    int nPrefixOffset = pAffixTable->pPrefixStart - pAffixTable->pTable;
-    int nAutoMagicOffset = pAffixTable->pAutoMagicStart - pAffixTable->pTable;
+    int nPrefixOffset = pAffixTable->pPrefixStart - pAffixTable->ptItemMods;
+    int nAutoMagicOffset = pAffixTable->pAutoMagicStart - pAffixTable->ptItemMods;
     switch (nFileVersion) {
       case 0x48:
       case 0x49:
@@ -3781,8 +3781,8 @@ static int32_t __stdcall DeserializeFromBitBuffer(D2UnitStrc * pUnit, D2BitBuffe
         SetItemDataFileIndex(pUnit, BitManipReadInline(pBitBuffer, 3));
         break;
       case QUALITY_NORMAL:
-        if (ITEMSIsA(pUnit, ITEMTYPE_Charm)) {
-          if (nParam1 || GetItemDataD2ItemFlag(pUnit) & ITEMFLAG_IDENTIFIED) {
+        if (ITEMSIsA(pUnit, ITEMTYPE_CHARM)) {
+          if (nParam1 || ITEMSDataGetFlags(pUnit) & ITEM_FLAG_IDENTIFIED) {
             if (BitManipReadInline(pBitBuffer, 1)) {
               uint16_t wPrefix = BitManipReadInline(pBitBuffer, 0xb);
               if (wPrefix > 0) {
@@ -3799,13 +3799,13 @@ static int32_t __stdcall DeserializeFromBitBuffer(D2UnitStrc * pUnit, D2BitBuffe
           SetItemDataFileIndex(pUnit, BitManipReadInline(pBitBuffer, 10));
         }
 
-        if (ITEMSIsA(pUnit, ITEMTYPE_Scroll) || ITEMSIsA(pUnit, ITEMTYPE_Book)) {
+        if (ITEMSIsA(pUnit, ITEMTYPE_Scroll) || ITEMSIsA(pUnit, ITEMTYPE_BOOK)) {
           SetMagicSuffix(pUnit, BitManipReadInline(pBitBuffer, 5), 0);
         }
         break;
       case QUALITY_RARE:
       case QUALITY_CRAFTED:
-        if (nParam1 || GetItemDataD2ItemFlag(pUnit) & ITEMFLAG_IDENTIFIED) {
+        if (nParam1 || ITEMSDataGetFlags(pUnit) & ITEM_FLAG_IDENTIFIED) {
           SetRarePrefix(pUnit, BitManipReadInline(pBitBuffer, 8));
           SetRareSuffix(pUnit, BitManipReadInline(pBitBuffer, 8));
         }
@@ -3836,13 +3836,13 @@ static int32_t __stdcall DeserializeFromBitBuffer(D2UnitStrc * pUnit, D2BitBuffe
         }
         break;
       case QUALITY_TAMPERED:
-        if (nParam1 || GetItemDataD2ItemFlag(pUnit) & ITEMFLAG_IDENTIFIED) {
+        if (nParam1 || ITEMSDataGetFlags(pUnit) & ITEM_FLAG_IDENTIFIED) {
           SetRarePrefix(pUnit, BitManipReadInline(pBitBuffer, 8));
           SetRareSuffix(pUnit, BitManipReadInline(pBitBuffer, 8));
         }
         break;
       case QUALITY_MAGIC:
-        if (nParam1 || GetItemDataD2ItemFlag(pUnit) & ITEMFLAG_IDENTIFIED) {
+        if (nParam1 || ITEMSDataGetFlags(pUnit) & ITEM_FLAG_IDENTIFIED) {
           uint16_t wPrefix = BitManipReadInline(pBitBuffer, 0xb);
           if (wPrefix > 0) {
             wPrefix += nPrefixOffset;
@@ -3854,19 +3854,19 @@ static int32_t __stdcall DeserializeFromBitBuffer(D2UnitStrc * pUnit, D2BitBuffe
         }
         break;
       case QUALITY_UNIQUE:
-        if (nParam1 || GetItemDataD2ItemFlag(pUnit) & ITEMFLAG_IDENTIFIED) {
+        if (nParam1 || ITEMSDataGetFlags(pUnit) & ITEM_FLAG_IDENTIFIED) {
           int nFileIndex = BitManipReadInline(pBitBuffer, 0xc);
           if (nFileIndex < 0) {
             nFileIndex = -1;
           }
-          if (nFileIndex >= sgptDataTable->nTxtUniqueItemsSize) {
+          if (nFileIndex >= sgptDataTable->nNumUniqueItems) {
             nFileIndex = -1;
           }
           SetItemDataFileIndex(pUnit, nFileIndex);
         }
         break;
       case QUALITY_SET:
-        if (nParam1 || GetItemDataD2ItemFlag(pUnit) & ITEMFLAG_IDENTIFIED) {
+        if (nParam1 || ITEMSDataGetFlags(pUnit) & ITEM_FLAG_IDENTIFIED) {
           int nSetId = BitManipReadInline(pBitBuffer, 0xc);
           if (nFileVersion <= 0x5c) {
             D2SetsTxt* pSetsTxt = DATATBLS::ItemTbls::GetSetsLine(nSetId);
@@ -3903,12 +3903,12 @@ static int32_t __stdcall DeserializeFromBitBuffer(D2UnitStrc * pUnit, D2BitBuffe
     }
 
     int bRuneword = 0;
-    if (ITEM_GetItemData_eD2ItemFlagInline(pUnit) & ITEMFLAG_RUNEWORD) {
+    if (ITEM_GetItemData_eD2ItemFlagInline(pUnit) & ITEM_FLAG_RUNEWORD) {
       bRuneword = 1;
       SetMagixPrefixInline(pUnit, BitManipReadInline(pBitBuffer, 0x10), 0);
     }
 
-    if (ITEM_GetItemData_eD2ItemFlagInline(pUnit) & ITEMFLAG_BODYPART) {
+    if (ITEM_GetItemData_eD2ItemFlagInline(pUnit) & ITEM_FLAG_BODYPART) {
       szPlayerName = GetItemDataPlayerName(pUnit);
       SetItemDataFileIndex(pUnit, BitManipReadInline(pBitBuffer, 3));
       SetItemDataEarLevel(pUnit, BitManipReadInline(pBitBuffer, 7));
@@ -3916,7 +3916,7 @@ static int32_t __stdcall DeserializeFromBitBuffer(D2UnitStrc * pUnit, D2BitBuffe
         cNameChar = BitManipReadInline(pBitBuffer, 7);
         *szPlayerName++ = cNameChar;
       } while (cNameChar);
-    } else if (ITEM_GetItemData_eD2ItemFlagInline(pUnit) & ITEMFLAG_PLAYERNAME) {
+    } else if (ITEM_GetItemData_eD2ItemFlagInline(pUnit) & ITEM_FLAG_PLAYERNAME) {
       szPlayerName = GetItemDataPlayerName(pUnit);
       do {
         cNameChar = BitManipReadInline(pBitBuffer, 7);
@@ -3939,135 +3939,135 @@ static int32_t __stdcall DeserializeFromBitBuffer(D2UnitStrc * pUnit, D2BitBuffe
     }
 
     if (ITEMSIsA(pUnit, ITEMTYPE_AnyArmor)) {
-      pStatCostTxt = ITEMS_GetItemStatCostTxtInline(UNITSTAT_armorclass);
+      pStatCostTxt = ITEMS_GetItemStatCostTxtInline(STATS_ARMORCLASS);
       nValue = BitManipReadInline(pBitBuffer, pStatCostTxt->saveBits[nStatIndex]) - pStatCostTxt->saveAdd[nStatIndex];
-      Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_armorclass, nValue, 0);
+      Stats::StatsEx::SetUnitStat(pUnit, STATS_ARMORCLASS, nValue, 0);
 
-      pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(Units::GetClassId(pUnit));
-      if (!pItemsTxt) {
+      pItemStats = DATATBLS::ItemTbls::ItemsGetLine(Units::GetClassId(pUnit));
+      if (!pItemStats) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x18b6);
         exit(-1);
       }
 
-      Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_toblock, pItemsTxt->bBlock, 0);
-      Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_velocitypercent, -pItemsTxt->dwSpeed, 0);
+      Stats::StatsEx::SetUnitStat(pUnit, STATS_TOBLOCK, pItemStats->bBlock, 0);
+      Stats::StatsEx::SetUnitStat(pUnit, STATS_VELOCITYPERCENT, -pItemStats->dwSpeed, 0);
 
-      pStatCostTxt = ITEMS_GetItemStatCostTxtInline(UNITSTAT_maxdurability);
+      pStatCostTxt = ITEMS_GetItemStatCostTxtInline(STATS_MAXDURABILITY);
       nValue = BitManipReadInline(pBitBuffer, pStatCostTxt->saveBits[nStatIndex]) - pStatCostTxt->saveAdd[nStatIndex];
-      Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_maxdurability, nValue, 0);
+      Stats::StatsEx::SetUnitStat(pUnit, STATS_MAXDURABILITY, nValue, 0);
       if (nValue) {
-        pStatCostTxt = ITEMS_GetItemStatCostTxtInline(UNITSTAT_durability);
+        pStatCostTxt = ITEMS_GetItemStatCostTxtInline(STATS_DURABILITY);
         nBits = pStatCostTxt->saveBits[nStatIndex];
         if (nFileVersion <= 0x5f) {
           nBits = 8;
         }
         nValue = BitManipReadInline(pBitBuffer, nBits) - pStatCostTxt->saveAdd[nStatIndex];
-        Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_durability, nValue, 0);
+        Stats::StatsEx::SetUnitStat(pUnit, STATS_DURABILITY, nValue, 0);
       }
-    } else if (ITEMSIsA(pUnit, ITEMTYPE_Weapon)) {
-      pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(Units::GetClassId(pUnit));
-      if (!pItemsTxt) {
+    } else if (ITEMSIsA(pUnit, ITEMTYPE_WEAPON_TYPE)) {
+      pItemStats = DATATBLS::ItemTbls::ItemsGetLine(Units::GetClassId(pUnit));
+      if (!pItemStats) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x18cd);
         exit(-1);
       }
 
-      Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_attackrate, -pItemsTxt->dwSpeed, 0);
-      if (GetItemQuality(pUnit) == QUALITY_LOW) {
-        if (pItemsTxt->nMaxDam) {
-          nValue = pItemsTxt->nMaxDam * 3 / 4;
+      Stats::StatsEx::SetUnitStat(pUnit, STATS_ATTACKRATE, -pItemStats->dwSpeed, 0);
+      if (ITEMSDataGetModType(pUnit) == QUALITY_LOW) {
+        if (pItemStats->nMaxDam) {
+          nValue = pItemStats->nMaxDam * 3 / 4;
           if (nValue < 2) {
             nValue = 2;
           }
-          Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_maxdamage, nValue, 0);
+          Stats::StatsEx::SetUnitStat(pUnit, STATS_MAXDAMAGE, nValue, 0);
         }
-        if (pItemsTxt->nMinDam) {
-          nValue = pItemsTxt->nMinDam * 3 / 4;
+        if (pItemStats->nMinDam) {
+          nValue = pItemStats->nMinDam * 3 / 4;
           if (nValue < 1) {
             nValue = 1;
           }
-          Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_mindamage, nValue, 0);
+          Stats::StatsEx::SetUnitStat(pUnit, STATS_MINDAMAGE, nValue, 0);
         }
-        if (pItemsTxt->n2HandMaxDam) {
-          nValue = pItemsTxt->n2HandMaxDam * 3 / 4;
+        if (pItemStats->n2HandMaxDam) {
+          nValue = pItemStats->n2HandMaxDam * 3 / 4;
           if (nValue < 2) {
             nValue = 2;
           }
-          Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_secondary_maxdamage, nValue, 0);
+          Stats::StatsEx::SetUnitStat(pUnit, STATS_SECONDARY_MAXDAMAGE, nValue, 0);
         }
-        if (pItemsTxt->n2HandMinDam) {
-          nValue = pItemsTxt->n2HandMinDam * 3 / 4;
+        if (pItemStats->n2HandMinDam) {
+          nValue = pItemStats->n2HandMinDam * 3 / 4;
           if (nValue < 1) {
             nValue = 1;
           }
-          Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_secondary_mindamage, nValue, 0);
+          Stats::StatsEx::SetUnitStat(pUnit, STATS_SECONDARY_MINDAMAGE, nValue, 0);
         }
-        if (pItemsTxt->nMaxMisDam) {
-          nValue = pItemsTxt->nMinMisDam * 3 / 4;
+        if (pItemStats->nMaxMisDam) {
+          nValue = pItemStats->nMinMisDam * 3 / 4;
           if (nValue < 1) {
             nValue = 1;
           }
-          Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_item_throw_mindamage, nValue, 0);
+          Stats::StatsEx::SetUnitStat(pUnit, STATS_ITEM_THROW_MINDAMAGE, nValue, 0);
 
-          nValue = pItemsTxt->nMaxMisDam * 3 / 4;
+          nValue = pItemStats->nMaxMisDam * 3 / 4;
           if (nValue < 2) {
             nValue = 2;
           }
-          Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_item_throw_maxdamage, nValue, 0);
+          Stats::StatsEx::SetUnitStat(pUnit, STATS_ITEM_THROW_MAXDAMAGE, nValue, 0);
         }
       } else {
-        Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_maxdamage, pItemsTxt->nMaxDam, 0);
-        Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_mindamage, pItemsTxt->nMinDam, 0);
-        Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_secondary_maxdamage, pItemsTxt->n2HandMaxDam, 0);
-        Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_secondary_mindamage, pItemsTxt->n2HandMinDam, 0);
-        if (pItemsTxt->nMaxMisDam) {
-          Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_item_throw_mindamage, pItemsTxt->nMinMisDam, 0);
-          Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_item_throw_maxdamage, pItemsTxt->nMaxMisDam, 0);
+        Stats::StatsEx::SetUnitStat(pUnit, STATS_MAXDAMAGE, pItemStats->nMaxDam, 0);
+        Stats::StatsEx::SetUnitStat(pUnit, STATS_MINDAMAGE, pItemStats->nMinDam, 0);
+        Stats::StatsEx::SetUnitStat(pUnit, STATS_SECONDARY_MAXDAMAGE, pItemStats->n2HandMaxDam, 0);
+        Stats::StatsEx::SetUnitStat(pUnit, STATS_SECONDARY_MINDAMAGE, pItemStats->n2HandMinDam, 0);
+        if (pItemStats->nMaxMisDam) {
+          Stats::StatsEx::SetUnitStat(pUnit, STATS_ITEM_THROW_MINDAMAGE, pItemStats->nMinMisDam, 0);
+          Stats::StatsEx::SetUnitStat(pUnit, STATS_ITEM_THROW_MAXDAMAGE, pItemStats->nMaxMisDam, 0);
         }
       }
 
       if (GetItemDataD2ItemFlagIsEthereal(pUnit)) {
-        Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_mindamage, Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_mindamage, 0) * 3 / 2, 0);
-        Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_maxdamage, Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_maxdamage, 0) * 3 / 2, 0);
-        Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_secondary_mindamage, Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_secondary_mindamage, 0) * 3 / 2, 0);
-        Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_secondary_maxdamage, Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_secondary_maxdamage, 0) * 3 / 2, 0);
-        Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_item_throw_mindamage, Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_item_throw_mindamage, 0) * 3 / 2, 0);
-        Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_item_throw_maxdamage, Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_item_throw_maxdamage, 0) * 3 / 2, 0);
+        Stats::StatsEx::SetUnitStat(pUnit, STATS_MINDAMAGE, Stats::StatsEx::GetUnitStat(pUnit, STATS_MINDAMAGE, 0) * 3 / 2, 0);
+        Stats::StatsEx::SetUnitStat(pUnit, STATS_MAXDAMAGE, Stats::StatsEx::GetUnitStat(pUnit, STATS_MAXDAMAGE, 0) * 3 / 2, 0);
+        Stats::StatsEx::SetUnitStat(pUnit, STATS_SECONDARY_MINDAMAGE, Stats::StatsEx::GetUnitStat(pUnit, STATS_SECONDARY_MINDAMAGE, 0) * 3 / 2, 0);
+        Stats::StatsEx::SetUnitStat(pUnit, STATS_SECONDARY_MAXDAMAGE, Stats::StatsEx::GetUnitStat(pUnit, STATS_SECONDARY_MAXDAMAGE, 0) * 3 / 2, 0);
+        Stats::StatsEx::SetUnitStat(pUnit, STATS_ITEM_THROW_MINDAMAGE, Stats::StatsEx::GetUnitStat(pUnit, STATS_ITEM_THROW_MINDAMAGE, 0) * 3 / 2, 0);
+        Stats::StatsEx::SetUnitStat(pUnit, STATS_ITEM_THROW_MAXDAMAGE, Stats::StatsEx::GetUnitStat(pUnit, STATS_ITEM_THROW_MAXDAMAGE, 0) * 3 / 2, 0);
       }
 
-      pStatCostTxt = ITEMS_GetItemStatCostTxtInline(UNITSTAT_maxdurability);
+      pStatCostTxt = ITEMS_GetItemStatCostTxtInline(STATS_MAXDURABILITY);
       nValue = BitManipReadInline(pBitBuffer, pStatCostTxt->saveBits[nStatIndex]) - pStatCostTxt->saveAdd[nStatIndex];
-      Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_maxdurability, nValue, 0);
+      Stats::StatsEx::SetUnitStat(pUnit, STATS_MAXDURABILITY, nValue, 0);
       if (nValue) {
-        pStatCostTxt = ITEMS_GetItemStatCostTxtInline(UNITSTAT_durability);
+        pStatCostTxt = ITEMS_GetItemStatCostTxtInline(STATS_DURABILITY);
         nBits = pStatCostTxt->saveBits[nStatIndex];
         if (nFileVersion <= 0x5f) {
           nBits = 8;
         }
         nValue = BitManipReadInline(pBitBuffer, nBits) - pStatCostTxt->saveAdd[nStatIndex];
-        Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_durability, nValue, 0);
+        Stats::StatsEx::SetUnitStat(pUnit, STATS_DURABILITY, nValue, 0);
       }
-    } else if (ITEMSIsA(pUnit, ITEMTYPE_Gold)) {
+    } else if (ITEMSIsA(pUnit, ITEMTYPE_GOLD)) {
       if (BitManipReadInline(pBitBuffer, 1)) {
-        Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_gold, BitManipReadInline(pBitBuffer, 0x20), 0);
+        Stats::StatsEx::SetUnitStat(pUnit, STATS_GOLD, BitManipReadInline(pBitBuffer, 0x20), 0);
       } else {
-        Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_gold, BitManipReadInline(pBitBuffer, 0xc), 0);
+        Stats::StatsEx::SetUnitStat(pUnit, STATS_GOLD, BitManipReadInline(pBitBuffer, 0xc), 0);
       }
     }
 
     if (IsStackable(pUnit)) {
       if (nFileVersion <= 0x50) {
-        Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_quantity, BitManipReadInline(pBitBuffer, 8), 0);
+        Stats::StatsEx::SetUnitStat(pUnit, STATS_QUANTITY, BitManipReadInline(pBitBuffer, 8), 0);
       } else {
-        Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_quantity, BitManipReadInline(pBitBuffer, 9), 0);
+        Stats::StatsEx::SetUnitStat(pUnit, STATS_QUANTITY, BitManipReadInline(pBitBuffer, 9), 0);
       }
     }
 
-    if (ITEM_GetItemData_eD2ItemFlagInline(pUnit) & ITEMFLAG_SOCKETED) {
-      pStatCostTxt = ITEMS_GetItemStatCostTxtInline(UNITSTAT_item_numsockets);
+    if (ITEM_GetItemData_eD2ItemFlagInline(pUnit) & ITEM_FLAG_SOCKETED) {
+      pStatCostTxt = ITEMS_GetItemStatCostTxtInline(STATS_ITEM_NUMSOCKETS);
       SetSocketCount(pUnit, BitManipReadInline(pBitBuffer, pStatCostTxt->saveBits[nStatIndex]));
     }
 
-    if (nParam1 || ITEM_GetItemData_eD2ItemFlagInline(pUnit) & ITEMFLAG_IDENTIFIED) {
+    if (nParam1 || ITEM_GetItemData_eD2ItemFlagInline(pUnit) & ITEM_FLAG_IDENTIFIED) {
       int nStatListCount = 0;
       uint32_t nSetBitMask = 0;
       if (nFileVersion > 0x54 && ITEMS_GetItemQuality(pUnit) == QUALITY_SET) {
@@ -4083,10 +4083,10 @@ static int32_t __stdcall DeserializeFromBitBuffer(D2UnitStrc * pUnit, D2BitBuffe
         eD2States eState;
         uint32_t nStatListFlags;
         if (nStatList < 0) {
-          eState = STATE_none;
+          eState = UNIT_STATE_NONE;
           nStatListFlags = 0x40;
         } else if (bRuneword && nStatList == nStatListCount - 1) {
-          eState = STATE_runeword;
+          eState = UNIT_STATE_RUNEWORD;
           nStatListFlags = 0x40;
         } else if (nSetBitMask & (1 << nStatList)) {
           eState = aSetItemsStateList[nStatList];
@@ -4095,7 +4095,7 @@ static int32_t __stdcall DeserializeFromBitBuffer(D2UnitStrc * pUnit, D2BitBuffe
           continue;
         }
 
-        pStatsEx = Stats::StatsEx::GetStatListByStateOrFlagsIfNotExists(pUnit, eState, nStatListFlags);
+        pStatsEx = Stats::StatsEx::StatsGetListWithStateOrFlag(pUnit, eState, nStatListFlags);
         if (!pStatsEx) {
           pStatsEx = (D2StatListExStrc*)Stats::StatsEx::AllocStatList(Units::GetMemPool(pUnit), nStatListFlags, 0, UNIT_ITEM, Units::GetGUID(pUnit));
           Stats::StatsEx::AttachStatListToUnit(pUnit, pStatsEx, 1);
@@ -4106,7 +4106,7 @@ static int32_t __stdcall DeserializeFromBitBuffer(D2UnitStrc * pUnit, D2BitBuffe
         eStatId = BitManipReadInline(pBitBuffer, 9);
         if (eStatId != 0x1ff) {
           do {
-            if (eStatId == UNITSTAT_strength && eLastStatId == UNITSTAT_strength) {
+            if (eStatId == STATS_STRENGTH && eLastStatId == STATS_STRENGTH) {
               bError = 1;
               break;
             }
@@ -4118,265 +4118,265 @@ static int32_t __stdcall DeserializeFromBitBuffer(D2UnitStrc * pUnit, D2BitBuffe
             }
 
             switch (eStatId) {
-              case UNITSTAT_strength:
-              case UNITSTAT_dexterity:
+              case STATS_STRENGTH:
+              case STATS_DEXTERITY:
                 nValue = BitManipReadInline(pBitBuffer, pStatCostTxt->saveBits[nStatIndex]) - pStatCostTxt->saveAdd[nStatIndex];
                 Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, eStatId, nValue, 0);
                 break;
-              case UNITSTAT_vitality:
+              case STATS_VITALITY:
                 nValue = BitManipReadInline(pBitBuffer, pStatCostTxt->saveBits[nStatIndex]) - pStatCostTxt->saveAdd[nStatIndex];
-                Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_vitality, nValue, 0);
+                Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, STATS_VITALITY, nValue, 0);
                 if (nFileVersion <= 0x55) {
-                  pStatCostTxt = ITEMS_GetStatCostRecordInline(UNITSTAT_maxhp);
+                  pStatCostTxt = ITEMS_GetStatCostRecordInline(STATS_MAXHP);
                   nValue = BitManipReadInline(pBitBuffer, pStatCostTxt->saveBits[nStatIndex]) - pStatCostTxt->saveAdd[nStatIndex];
-                  Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_maxhp, nValue << 8, 0);
+                  Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, STATS_MAXHP, nValue << 8, 0);
                 }
                 break;
-              case UNITSTAT_energy:
+              case STATS_ENERGY:
                 nValue = BitManipReadInline(pBitBuffer, pStatCostTxt->saveBits[nStatIndex]) - pStatCostTxt->saveAdd[nStatIndex];
-                Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_energy, nValue, 0);
+                Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, STATS_ENERGY, nValue, 0);
                 if (nFileVersion <= 0x55) {
-                  pStatCostTxt = ITEMS_GetStatCostRecordInline(UNITSTAT_maxmana);
+                  pStatCostTxt = ITEMS_GetStatCostRecordInline(STATS_MAXMANA);
                   nValue = BitManipReadInline(pBitBuffer, pStatCostTxt->saveBits[nStatIndex]) - pStatCostTxt->saveAdd[nStatIndex];
-                  Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_maxmana, nValue, 0);
+                  Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, STATS_MAXMANA, nValue, 0);
                 }
                 break;
-              case UNITSTAT_item_maxdamage_percent:
-                sResolvePercentStatToBaseValue(UNITSTAT_item_maxdamage_percent, pUnit);
+              case STATS_ITEM_MAXDAMAGE_PERCENT:
+                sResolvePercentStatToBaseValue(STATS_ITEM_MAXDAMAGE_PERCENT, pUnit);
                 nValue = BitManipReadInline(pBitBuffer, pStatCostTxt->saveBits[nStatIndex]) - pStatCostTxt->saveAdd[nStatIndex];
-                Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_item_maxdamage_percent, nValue, 0);
-                sResolvePercentStatToBaseValue(UNITSTAT_item_mindamage_percent, pUnit);
-                pStatCostTxt = ITEMS_GetStatCostRecordInline(UNITSTAT_item_mindamage_percent);
+                Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, STATS_ITEM_MAXDAMAGE_PERCENT, nValue, 0);
+                sResolvePercentStatToBaseValue(STATS_ITEM_MINDAMAGE_PERCENT, pUnit);
+                pStatCostTxt = ITEMS_GetStatCostRecordInline(STATS_ITEM_MINDAMAGE_PERCENT);
                 nValue = BitManipReadInline(pBitBuffer, pStatCostTxt->saveBits[nStatIndex]) - pStatCostTxt->saveAdd[nStatIndex];
-                Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_item_mindamage_percent, nValue, 0);
+                Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, STATS_ITEM_MINDAMAGE_PERCENT, nValue, 0);
                 break;
-              case UNITSTAT_firemindam:
+              case STATS_FIREMINDAM:
                 nBits = pStatCostTxt->saveBits[nStatIndex];
                 if (nFileVersion <= 0x51) {
                   nBits = 6;
                 }
                 nValue = BitManipReadInline(pBitBuffer, nBits) - pStatCostTxt->saveAdd[nStatIndex];
-                Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_firemindam, nValue, 0);
-                pStatCostTxt = ITEMS_GetStatCostRecordInline(UNITSTAT_firemaxdam);
+                Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, STATS_FIREMINDAM, nValue, 0);
+                pStatCostTxt = ITEMS_GetStatCostRecordInline(STATS_FIREMAXDAM);
                 nBits = pStatCostTxt->saveBits[nStatIndex];
                 if (nFileVersion <= 0x51) {
                   nBits = 7;
                 }
                 nValue = BitManipReadInline(pBitBuffer, nBits) - pStatCostTxt->saveAdd[nStatIndex];
-                Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_firemaxdam, nValue, 0);
+                Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, STATS_FIREMAXDAM, nValue, 0);
                 break;
-              case UNITSTAT_lightmindam:
+              case STATS_LIGHTMINDAM:
                 nValue = BitManipReadInline(pBitBuffer, pStatCostTxt->saveBits[nStatIndex]) - pStatCostTxt->saveAdd[nStatIndex];
-                Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_lightmindam, nValue, 0);
-                pStatCostTxt = ITEMS_GetStatCostRecordInline(UNITSTAT_lightmaxdam);
+                Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, STATS_LIGHTMINDAM, nValue, 0);
+                pStatCostTxt = ITEMS_GetStatCostRecordInline(STATS_LIGHTMAXDAM);
                 nBits = pStatCostTxt->saveBits[nStatIndex];
                 if (nFileVersion <= 0x51) {
                   nBits = 7;
                 }
                 nValue = BitManipReadInline(pBitBuffer, nBits) - pStatCostTxt->saveAdd[nStatIndex];
-                Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_lightmaxdam, nValue, 0);
+                Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, STATS_LIGHTMAXDAM, nValue, 0);
                 break;
-              case UNITSTAT_magicmindam:
+              case STATS_MAGICMINDAM:
                 nValue = BitManipReadInline(pBitBuffer, pStatCostTxt->saveBits[nStatIndex]) - pStatCostTxt->saveAdd[nStatIndex];
-                Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_magicmindam, nValue, 0);
-                pStatCostTxt = ITEMS_GetStatCostRecordInline(UNITSTAT_magicmaxdam);
+                Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, STATS_MAGICMINDAM, nValue, 0);
+                pStatCostTxt = ITEMS_GetStatCostRecordInline(STATS_MAGICMAXDAM);
                 nValue = BitManipReadInline(pBitBuffer, pStatCostTxt->saveBits[nStatIndex]) - pStatCostTxt->saveAdd[nStatIndex];
-                Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_magicmaxdam, nValue, 0);
+                Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, STATS_MAGICMAXDAM, nValue, 0);
                 break;
-              case UNITSTAT_coldmindam:
+              case STATS_COLDMINDAM:
                 nValue = BitManipReadInline(pBitBuffer, pStatCostTxt->saveBits[nStatIndex]) - pStatCostTxt->saveAdd[nStatIndex];
-                Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_coldmindam, nValue, 0);
-                pStatCostTxt = ITEMS_GetStatCostRecordInline(UNITSTAT_coldmaxdam);
+                Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, STATS_COLDMINDAM, nValue, 0);
+                pStatCostTxt = ITEMS_GetStatCostRecordInline(STATS_COLDMAXDAM);
                 nBits = pStatCostTxt->saveBits[nStatIndex];
                 if (nFileVersion <= 0x51) {
                   nBits = 7;
                 }
                 nValue = BitManipReadInline(pBitBuffer, nBits) - pStatCostTxt->saveAdd[nStatIndex];
-                Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_coldmaxdam, nValue, 0);
-                pStatCostTxt = ITEMS_GetStatCostRecordInline(UNITSTAT_coldlength);
+                Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, STATS_COLDMAXDAM, nValue, 0);
+                pStatCostTxt = ITEMS_GetStatCostRecordInline(STATS_COLDLENGTH);
                 nValue = BitManipReadInline(pBitBuffer, pStatCostTxt->saveBits[nStatIndex]) - pStatCostTxt->saveAdd[nStatIndex];
-                Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_coldlength, nValue, 0);
+                Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, STATS_COLDLENGTH, nValue, 0);
                 break;
-              case UNITSTAT_poisonmindam:
+              case STATS_POISONMINDAM:
                 nBits = pStatCostTxt->saveBits[nStatIndex];
                 if (nFileVersion <= 0x51) {
                   nBits = 7;
                 }
                 nValue = BitManipReadInline(pBitBuffer, nBits) - pStatCostTxt->saveAdd[nStatIndex];
-                Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_poisonmindam, nValue, 0);
-                pStatCostTxt = ITEMS_GetStatCostRecordInline(UNITSTAT_poisonmaxdam);
+                Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, STATS_POISONMINDAM, nValue, 0);
+                pStatCostTxt = ITEMS_GetStatCostRecordInline(STATS_POISONMAXDAM);
                 nBits = pStatCostTxt->saveBits[nStatIndex];
                 if (nFileVersion <= 0x51) {
                   nBits = 8;
                 }
                 nValue = BitManipReadInline(pBitBuffer, nBits) - pStatCostTxt->saveAdd[nStatIndex];
-                Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_poisonmaxdam, nValue, 0);
-                pStatCostTxt = ITEMS_GetStatCostRecordInline(UNITSTAT_poisonlength);
+                Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, STATS_POISONMAXDAM, nValue, 0);
+                pStatCostTxt = ITEMS_GetStatCostRecordInline(STATS_POISONLENGTH);
                 nValue = BitManipReadInline(pBitBuffer, pStatCostTxt->saveBits[nStatIndex]) - pStatCostTxt->saveAdd[nStatIndex];
-                Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_poisonlength, nValue, 0);
-                Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_poison_count, 1, 0);
+                Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, STATS_POISONLENGTH, nValue, 0);
+                Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, STATS_POISON_COUNT, 1, 0);
                 break;
-              case UNITSTAT_item_freeze:
+              case STATS_ITEM_FREEZE:
                 if (nFileVersion <= 0x59) {
                   BitManipReadInline(pBitBuffer, 0x10);
-                  Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_item_freeze, 1, 0);
+                  Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, STATS_ITEM_FREEZE, 1, 0);
                 } else {
-                  sDeserializeSingleStat(pBitBuffer, pStatsEx, pStatCostTxt, UNITSTAT_item_freeze, nFileVersion, nStatIndex);
+                  sDeserializeSingleStat(pBitBuffer, pStatsEx, pStatCostTxt, STATS_ITEM_FREEZE, nFileVersion, nStatIndex);
                 }
                 break;
-              case UNITSTAT_item_addclassskills:
+              case STATS_ITEM_ADDCLASSSKILLS:
                 if (nFileVersion <= 0x5c) {
                   nValue = BitManipReadInline(pBitBuffer, 3);
-                  Stats::StatsEx::SetStatValue(pStatsEx, UNITSTAT_item_addclassskills, nValue, 0);
+                  Stats::StatsEx::SetStatValue(pStatsEx, STATS_ITEM_ADDCLASSSKILLS, nValue, 0);
                 } else {
-                  sDeserializeSingleStat(pBitBuffer, pStatsEx, pStatCostTxt, UNITSTAT_item_addclassskills, nFileVersion, nStatIndex);
+                  sDeserializeSingleStat(pBitBuffer, pStatsEx, pStatCostTxt, STATS_ITEM_ADDCLASSSKILLS, nFileVersion, nStatIndex);
                 }
                 break;
-              case UNITSTAT_unsentparam1:
+              case STATS_UNSENTPARAM1:
                 if (nFileVersion <= 0x5c) {
                   nValue = BitManipReadInline(pBitBuffer, 3);
-                  Stats::StatsEx::SetStatValue(pStatsEx, UNITSTAT_item_addclassskills, nValue, 3);
+                  Stats::StatsEx::SetStatValue(pStatsEx, STATS_ITEM_ADDCLASSSKILLS, nValue, 3);
                 } else {
-                  sDeserializeSingleStat(pBitBuffer, pStatsEx, pStatCostTxt, UNITSTAT_unsentparam1, nFileVersion, nStatIndex);
+                  sDeserializeSingleStat(pBitBuffer, pStatsEx, pStatCostTxt, STATS_UNSENTPARAM1, nFileVersion, nStatIndex);
                 }
                 break;
-              case UNITSTAT_item_addexperience:
+              case STATS_ITEM_ADDEXPERIENCE:
                 if (nFileVersion <= 0x5c) {
                   nValue = BitManipReadInline(pBitBuffer, 3);
-                  Stats::StatsEx::SetStatValue(pStatsEx, UNITSTAT_item_addclassskills, nValue, 2);
+                  Stats::StatsEx::SetStatValue(pStatsEx, STATS_ITEM_ADDCLASSSKILLS, nValue, 2);
                 } else {
-                  sDeserializeSingleStat(pBitBuffer, pStatsEx, pStatCostTxt, UNITSTAT_item_addexperience, nFileVersion, nStatIndex);
+                  sDeserializeSingleStat(pBitBuffer, pStatsEx, pStatCostTxt, STATS_ITEM_ADDEXPERIENCE, nFileVersion, nStatIndex);
                 }
                 break;
-              case UNITSTAT_item_healafterkill:
+              case STATS_ITEM_HEALAFTERKILL:
                 if (nFileVersion <= 0x5c) {
                   nValue = BitManipReadInline(pBitBuffer, 3);
-                  Stats::StatsEx::SetStatValue(pStatsEx, UNITSTAT_item_addclassskills, nValue, 1);
+                  Stats::StatsEx::SetStatValue(pStatsEx, STATS_ITEM_ADDCLASSSKILLS, nValue, 1);
                 } else {
-                  sDeserializeSingleStat(pBitBuffer, pStatsEx, pStatCostTxt, UNITSTAT_item_healafterkill, nFileVersion, nStatIndex);
+                  sDeserializeSingleStat(pBitBuffer, pStatsEx, pStatCostTxt, STATS_ITEM_HEALAFTERKILL, nFileVersion, nStatIndex);
                 }
                 break;
-              case UNITSTAT_item_reducedprices:
+              case STATS_ITEM_REDUCEDPRICES:
                 if (nFileVersion <= 0x5c) {
                   nValue = BitManipReadInline(pBitBuffer, 3);
-                  Stats::StatsEx::SetStatValue(pStatsEx, UNITSTAT_item_addclassskills, nValue, 4);
+                  Stats::StatsEx::SetStatValue(pStatsEx, STATS_ITEM_ADDCLASSSKILLS, nValue, 4);
                 } else {
-                  sDeserializeSingleStat(pBitBuffer, pStatsEx, pStatCostTxt, UNITSTAT_item_reducedprices, nFileVersion, nStatIndex);
+                  sDeserializeSingleStat(pBitBuffer, pStatsEx, pStatCostTxt, STATS_ITEM_REDUCEDPRICES, nFileVersion, nStatIndex);
                 }
                 break;
-              case UNITSTAT_attack_vs_montype:
+              case STATS_ATTACK_VS_MONTYPE:
                 if (nFileVersion <= 0x5c) {
                   nValue = BitManipReadInline(pBitBuffer, 3);
-                  Stats::StatsEx::SetStatValue(pStatsEx, UNITSTAT_item_addclassskills, nValue, 5);
+                  Stats::StatsEx::SetStatValue(pStatsEx, STATS_ITEM_ADDCLASSSKILLS, nValue, 5);
                 } else {
-                  sDeserializeSingleStat(pBitBuffer, pStatsEx, pStatCostTxt, UNITSTAT_attack_vs_montype, nFileVersion, nStatIndex);
+                  sDeserializeSingleStat(pBitBuffer, pStatsEx, pStatCostTxt, STATS_ATTACK_VS_MONTYPE, nFileVersion, nStatIndex);
                 }
                 break;
-              case UNITSTAT_damage_vs_montype:
+              case STATS_DAMAGE_VS_MONTYPE:
                 if (nFileVersion <= 0x5c) {
                   nValue = BitManipReadInline(pBitBuffer, 3);
-                  Stats::StatsEx::SetStatValue(pStatsEx, UNITSTAT_item_addclassskills, nValue, 6);
+                  Stats::StatsEx::SetStatValue(pStatsEx, STATS_ITEM_ADDCLASSSKILLS, nValue, 6);
                 } else {
-                  sDeserializeSingleStat(pBitBuffer, pStatsEx, pStatCostTxt, UNITSTAT_damage_vs_montype, nFileVersion, nStatIndex);
+                  sDeserializeSingleStat(pBitBuffer, pStatsEx, pStatCostTxt, STATS_DAMAGE_VS_MONTYPE, nFileVersion, nStatIndex);
                 }
                 break;
-              case UNITSTAT_item_addskill_tab:
-              case UNITSTAT_unused189:
-              case UNITSTAT_unused190:
-              case UNITSTAT_unused191:
-              case UNITSTAT_unused192:
-              case UNITSTAT_unused193:
+              case STATS_ITEM_ADDSKILL_TAB:
+              case STATS_UNUSED189:
+              case STATS_UNUSED190:
+              case STATS_UNUSED191:
+              case STATS_UNUSED192:
+              case STATS_UNUSED193:
                 if (nFileVersion <= 0x5c) {
                   nValue = BitManipReadInline(pBitBuffer, 10);
                   ItemMods::UnpackSkillTab(nValue, &nSkillTabGroup, &nSkillTabIdx, &nSkillTabLevel);
                   if ((int)nSkillTabLevel > 7) {
                     nSkillTabLevel = 7;
                   }
-                  Stats::StatsEx::SetStatValue(pStatsEx, UNITSTAT_item_addskill_tab, nSkillTabLevel, nSkillTabIdx + nSkillTabGroup * 8);
+                  Stats::StatsEx::SetStatValue(pStatsEx, STATS_ITEM_ADDSKILL_TAB, nSkillTabLevel, nSkillTabIdx + nSkillTabGroup * 8);
                 } else {
                   sDeserializeSingleStat(pBitBuffer, pStatsEx, pStatCostTxt, eStatId, nFileVersion, nStatIndex);
                 }
                 break;
-              case UNITSTAT_item_elemskill:
+              case STATS_ITEM_ELEMSKILL:
                 if (nFileVersion <= 0x5c) {
                   nValue = BitManipReadInline(pBitBuffer, 4);
-                  Stats::StatsEx::SetStatValue(pStatsEx, UNITSTAT_item_elemskill, nValue, 1);
+                  Stats::StatsEx::SetStatValue(pStatsEx, STATS_ITEM_ELEMSKILL, nValue, 1);
                 } else {
-                  sDeserializeSingleStat(pBitBuffer, pStatsEx, pStatCostTxt, UNITSTAT_item_elemskill, nFileVersion, nStatIndex);
+                  sDeserializeSingleStat(pBitBuffer, pStatsEx, pStatCostTxt, STATS_ITEM_ELEMSKILL, nFileVersion, nStatIndex);
                 }
                 break;
-              case UNITSTAT_item_singleskill:
-              case UNITSTAT_item_restinpeace:
-              case UNITSTAT_curse_resistance:
-              case UNITSTAT_fade:
-              case UNITSTAT_armor_override_percent:
-              case UNITSTAT_unused183:
-              case UNITSTAT_unused184:
-              case UNITSTAT_unused185:
-              case UNITSTAT_unused186:
-              case UNITSTAT_unused187:
+              case STATS_ITEM_SINGLESKILL:
+              case STATS_ITEM_RESTINPEACE:
+              case STATS_CURSE_RESISTANCE:
+              case STATS_FADE:
+              case STATS_ARMOR_OVERRIDE_PERCENT:
+              case STATS_UNUSED183:
+              case STATS_UNUSED184:
+              case STATS_UNUSED185:
+              case STATS_UNUSED186:
+              case STATS_UNUSED187:
                 if (nFileVersion <= 0x5c) {
                   nValue = BitManipReadInline(pBitBuffer, 0xe);
                   ItemMods::UnpackSkillAndLevel(nValue, &nSkillId, &nSkillLevel);
 
                   int nMaxLevel = 7;
-                  D2ItemStatCostTxt* pSingleSkillTxt = DATATBLS::ItemStats::ItemStatCostGetLine(UNITSTAT_item_singleskill);
+                  D2ItemStatCostTxt* pSingleSkillTxt = DATATBLS::ItemStats::DataTablesGetStatsDesc(STATS_ITEM_SINGLESKILL);
                   if (pSingleSkillTxt) {
                     nMaxLevel = (1 << pSingleSkillTxt->saveBits[0]) - 1;
                   }
 
                   if ((int)nSkillLevel > 0 && (int)nSkillLevel <= nMaxLevel) {
                     if (Stats::StatsEx::SkillsCheckSkillDescIndex(nSkillId)) {
-                      Stats::StatsEx::SetStatValue(pStatsEx, UNITSTAT_item_singleskill, nSkillLevel, nSkillId);
+                      Stats::StatsEx::SetStatValue(pStatsEx, STATS_ITEM_SINGLESKILL, nSkillLevel, nSkillId);
                     }
                   }
                 } else {
                   sDeserializeSingleStat(pBitBuffer, pStatsEx, pStatCostTxt, eStatId, nFileVersion, nStatIndex);
                 }
                 break;
-              case UNITSTAT_item_skillonattack:
-              case UNITSTAT_item_skillonkill:
-              case UNITSTAT_item_skillondeath:
+              case STATS_ITEM_SKILLONATTACK:
+              case STATS_ITEM_SKILLONKILL:
+              case STATS_ITEM_SKILLONDEATH:
                 if (nFileVersion <= 0x5c) {
                   nValue = BitManipReadInline(pBitBuffer, 0x15);
                   ItemMods::UnpackSkillLevelChance(nValue, &nOnAttackSkillId, &nOnAttackSkillLevel, &nOnAttackChance);
-                  Stats::StatsEx::SetStatValue(pStatsEx, UNITSTAT_item_skillonattack, nOnAttackChance, (nOnAttackSkillLevel & 0x3f) + ((uint16_t)nOnAttackSkillId << 6));
+                  Stats::StatsEx::SetStatValue(pStatsEx, STATS_ITEM_SKILLONATTACK, nOnAttackChance, (nOnAttackSkillLevel & 0x3f) + ((uint16_t)nOnAttackSkillId << 6));
                 } else {
                   sDeserializeSingleStat(pBitBuffer, pStatsEx, pStatCostTxt, eStatId, nFileVersion, nStatIndex);
                 }
                 break;
-              case UNITSTAT_item_skillonhit:
-              case UNITSTAT_item_skillonlevelup:
-              case UNITSTAT_unused200:
+              case STATS_ITEM_SKILLONHIT:
+              case STATS_ITEM_SKILLONLEVELUP:
+              case STATS_UNUSED200:
                 if (nFileVersion <= 0x5c) {
                   nValue = BitManipReadInline(pBitBuffer, 0x15);
                   ItemMods::UnpackSkillLevelChance(nValue, &nOnHitSkillId, &nOnHitSkillLevel, &nOnHitChance);
-                  Stats::StatsEx::SetStatValue(pStatsEx, UNITSTAT_item_skillonhit, nOnHitChance, (nOnHitSkillLevel & 0x3f) + ((uint16_t)nOnHitSkillId << 6));
+                  Stats::StatsEx::SetStatValue(pStatsEx, STATS_ITEM_SKILLONHIT, nOnHitChance, (nOnHitSkillLevel & 0x3f) + ((uint16_t)nOnHitSkillId << 6));
                 } else {
                   sDeserializeSingleStat(pBitBuffer, pStatsEx, pStatCostTxt, eStatId, nFileVersion, nStatIndex);
                 }
                 break;
-              case UNITSTAT_item_skillongethit:
-              case UNITSTAT_unused202:
-              case UNITSTAT_unused203:
+              case STATS_ITEM_SKILLONGETHIT:
+              case STATS_UNUSED202:
+              case STATS_UNUSED203:
                 if (nFileVersion <= 0x5c) {
                   nValue = BitManipReadInline(pBitBuffer, 0x15);
                   ItemMods::UnpackSkillLevelChance(nValue, &nOnGetHitSkillId, &nOnGetHitSkillLevel, &nOnGetHitChance);
-                  Stats::StatsEx::SetStatValue(pStatsEx, UNITSTAT_item_skillongethit, nOnGetHitChance, (nOnGetHitSkillLevel & 0x3f) + ((uint16_t)nOnGetHitSkillId << 6));
+                  Stats::StatsEx::SetStatValue(pStatsEx, STATS_ITEM_SKILLONGETHIT, nOnGetHitChance, (nOnGetHitSkillLevel & 0x3f) + ((uint16_t)nOnGetHitSkillId << 6));
                 } else {
                   sDeserializeSingleStat(pBitBuffer, pStatsEx, pStatCostTxt, eStatId, nFileVersion, nStatIndex);
                 }
                 break;
-              case UNITSTAT_item_charged_skill:
-              case UNITSTAT_unused204:
-              case UNITSTAT_unused205:
-              case UNITSTAT_unused206:
-              case UNITSTAT_unused207:
-              case UNITSTAT_unused208:
-              case UNITSTAT_unused209:
-              case UNITSTAT_unused210:
-              case UNITSTAT_unused211:
-              case UNITSTAT_unused212:
+              case STATS_ITEM_CHARGED_SKILL:
+              case STATS_UNUSED204:
+              case STATS_UNUSED205:
+              case STATS_UNUSED206:
+              case STATS_UNUSED207:
+              case STATS_UNUSED208:
+              case STATS_UNUSED209:
+              case STATS_UNUSED210:
+              case STATS_UNUSED211:
+              case STATS_UNUSED212:
                 if (nFileVersion <= 0x5c) {
                   if (nFileVersion <= 0x49) {
                     nValue = BitManipReadInline(pBitBuffer, 0x1d);
@@ -4384,7 +4384,7 @@ static int32_t __stdcall DeserializeFromBitBuffer(D2UnitStrc * pUnit, D2BitBuffe
                     nValue = BitManipReadInline(pBitBuffer, 0x1e);
                   }
                   ItemMods::UnpackChargedSkill(nValue, &nChargeSkillId, &nChargeSkillLevel, &nCharges, &nMaxCharges);
-                  Stats::StatsEx::SetStatValue(pStatsEx, UNITSTAT_item_charged_skill, (nCharges & 0xff) + (nMaxCharges << 8), (nChargeSkillLevel & (uint16_t)sgptDataTable->dwChargedSkillLevelMask) + ((uint16_t)nChargeSkillId << sgptDataTable->nChargedSkillLevelBits));
+                  Stats::StatsEx::SetStatValue(pStatsEx, STATS_ITEM_CHARGED_SKILL, (nCharges & 0xff) + (nMaxCharges << 8), (nChargeSkillLevel & (uint16_t)sgptDataTable->dwChargedSkillLevelMask) + ((uint16_t)nChargeSkillId << sgptDataTable->nChargedSkillLevelBits));
                 } else {
                   sDeserializeSingleStat(pBitBuffer, pStatsEx, pStatCostTxt, eStatId, nFileVersion, nStatIndex);
                 }
@@ -4397,17 +4397,17 @@ static int32_t __stdcall DeserializeFromBitBuffer(D2UnitStrc * pUnit, D2BitBuffe
         }
 
         if (nFileVersion <= 0x5c) {
-          int nAddClassSkills = Stats::StatsEx::GetBaseStatValue(pStatsEx, UNITSTAT_item_addclassskills, 0);
+          int nAddClassSkills = Stats::StatsEx::GetBaseStatValue(pStatsEx, STATS_ITEM_ADDCLASSSKILLS, 0);
           if (nAddClassSkills > 0) {
-            if (nAddClassSkills == Stats::StatsEx::GetBaseStatValue(pStatsEx, UNITSTAT_item_addclassskills, 1)
-              && nAddClassSkills == Stats::StatsEx::GetBaseStatValue(pStatsEx, UNITSTAT_item_addclassskills, 2)
-              && nAddClassSkills == Stats::StatsEx::GetBaseStatValue(pStatsEx, UNITSTAT_item_addclassskills, 3)
-              && nAddClassSkills == Stats::StatsEx::GetBaseStatValue(pStatsEx, UNITSTAT_item_addclassskills, 4)) {
+            if (nAddClassSkills == Stats::StatsEx::GetBaseStatValue(pStatsEx, STATS_ITEM_ADDCLASSSKILLS, 1)
+              && nAddClassSkills == Stats::StatsEx::GetBaseStatValue(pStatsEx, STATS_ITEM_ADDCLASSSKILLS, 2)
+              && nAddClassSkills == Stats::StatsEx::GetBaseStatValue(pStatsEx, STATS_ITEM_ADDCLASSSKILLS, 3)
+              && nAddClassSkills == Stats::StatsEx::GetBaseStatValue(pStatsEx, STATS_ITEM_ADDCLASSSKILLS, 4)) {
               for (int nClass = 0; nClass < 7; nClass++) {
-                Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_item_addclassskills, 0, nClass);
+                Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, STATS_ITEM_ADDCLASSSKILLS, 0, nClass);
               }
 
-              Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, UNITSTAT_item_allskills, nAddClassSkills, 0);
+              Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, STATS_ITEM_ALLSKILLS, nAddClassSkills, 0);
             }
           }
         }
@@ -4424,7 +4424,7 @@ void __stdcall ExtractItemDetails(uint8_t * pBytesAfterId, size_t size, BOOL isS
 
 // Deserialises an item unit from a binary save-data bit buffer into pUnit. Validates the 0x4D4A ("JM") magic header when nParam1 is set, reads the 32-bit item flags word, strips invalid flags, resets all affix/prefix/suffix fields on the unit to clean state, then delegates to DeserializeFromBitBuffer (full items) or sDeserializeItemHeader (compact items). Returns the number of bits consumed.
 // 1.14d mac: 00176299
-int32_t __stdcall LoadFromSaveData(D2UnitStrc * pUnit, uint8_t * pSaveData, size_t nSize, uint32_t bCheckHeader, uint32_t * pnSocketedItemCount, uint32_t nVersion, int * pUnitDataItemDetails) {
+int32_t __stdcall LoadFromSaveData(UNIT * pUnit, uint8_t * pSaveData, size_t nSize, uint32_t bCheckHeader, uint32_t * pnSocketedItemCount, uint32_t nVersion, int * pUnitDataItemDetails) {
     BOOL bIsExtended = FALSE;
     int32_t nBitsConsumed;
     int32_t nDeserializeResult;
@@ -4440,59 +4440,59 @@ int32_t __stdcall LoadFromSaveData(D2UnitStrc * pUnit, uint8_t * pSaveData, size
 
     *pUnitDataItemDetails = 0;
     eD2ItemFlag eItemFlags = Fog::BitBuffer::ReadUnsigned(&sBitBuffer, 0x20);
-    if (eItemFlags & ITEMFLAG_CRUDE) {
+    if (eItemFlags & ITEM_FLAG_CRUDE) {
       bIsExtended = TRUE;
-      eItemFlags &= ITEMFLAG_TAGGED | ITEMFLAG_DROW | ITEMFLAG_CURSED | ITEMFLAG_STAFFMODS | ITEMFLAG_MAGICAL | ITEMFLAG_RUNEWORD | ITEMFLAG_PLAYERNAME | ITEMFLAG_SAVED | ITEMFLAG_ETHEREAL | ITEMFLAG_COMPACT | ITEMFLAG_100000 | ITEMFLAG_SERVER | ITEMFLAG_RESTRICT | ITEMFLAG_BEGINNER | ITEMFLAG_BODYPART | ITEMFLAG_HARDCORE | ITEMFLAG_DISABLED | ITEMFLAG_NEW | ITEMFLAG_MONSTER | ITEMFLAG_SOCKETED | ITEMFLAG_SORTED | ITEMFLAG_RESTORED | ITEMFLAG_BROKEN | ITEMFLAG_TAKEN | ITEMFLAG_ADDED | ITEMFLAG_REMOVED | ITEMFLAG_IDENTIFIED | ITEMFLAG_IGNORE | ITEMFLAG_CURSOR | ITEMFLAG_BOUGHT | ITEMFLAG_RELOAD;
+      eItemFlags &= ITEM_FLAG_TAGGED | ITEM_FLAG_DROW | ITEM_FLAG_CURSED | ITEM_FLAG_STAFFMODS | ITEM_FLAG_MAGICAL | ITEM_FLAG_RUNEWORD | ITEM_FLAG_PLAYERNAME | ITEM_FLAG_SAVED | ITEM_FLAG_ETHEREAL | ITEM_FLAG_COMPACT | ITEM_FLAG_100000 | ITEM_FLAG_SERVER | ITEM_FLAG_RESTRICT | ITEM_FLAG_BEGINNER | ITEM_FLAG_BODYPART | ITEM_FLAG_HARDCORE | ITEM_FLAG_DISABLED | ITEM_FLAG_NEW | ITEM_FLAG_MONSTER | ITEM_FLAG_SOCKETED | ITEM_FLAG_SORTED | ITEM_FLAG_RESTORED | ITEM_FLAG_BROKEN | ITEM_FLAG_TAKEN | ITEM_FLAG_ADDED | ITEM_FLAG_REMOVED | ITEM_FLAG_IDENTIFIED | ITEM_FLAG_IGNORE | ITEM_FLAG_CURSOR | ITEM_FLAG_BOUGHT | ITEM_FLAG_RECREATE;
     }
     if (pUnit) {
       eD2ItemFlag* pItemFlags;
-      if (GetType(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
-        pUnit->pUnitData.pUnitDataItem->dwItemFlags = ~(ITEMFLAG_TAGGED | ITEMFLAG_DROW | ITEMFLAG_CURSED | ITEMFLAG_STAFFMODS | ITEMFLAG_MAGICAL | ITEMFLAG_RUNEWORD | ITEMFLAG_CRUDE | ITEMFLAG_PLAYERNAME | ITEMFLAG_SAVED | ITEMFLAG_ETHEREAL | ITEMFLAG_COMPACT | ITEMFLAG_100000 | ITEMFLAG_SERVER | ITEMFLAG_RESTRICT | ITEMFLAG_BEGINNER | ITEMFLAG_BODYPART | ITEMFLAG_HARDCORE | ITEMFLAG_DISABLED | ITEMFLAG_NEW | ITEMFLAG_MONSTER | ITEMFLAG_SOCKETED | ITEMFLAG_SORTED | ITEMFLAG_RESTORED | ITEMFLAG_BROKEN | ITEMFLAG_TAKEN | ITEMFLAG_ADDED | ITEMFLAG_REMOVED | ITEMFLAG_IDENTIFIED | ITEMFLAG_IGNORE | ITEMFLAG_CURSOR | ITEMFLAG_BOUGHT | ITEMFLAG_RELOAD);
+      if (GetType(pUnit) == UNIT_ITEM && pUnit->uTypeData.pUnitDataItem) {
+        pUnit->uTypeData.pUnitDataItem->dwItemFlags = ~(ITEM_FLAG_TAGGED | ITEM_FLAG_DROW | ITEM_FLAG_CURSED | ITEM_FLAG_STAFFMODS | ITEM_FLAG_MAGICAL | ITEM_FLAG_RUNEWORD | ITEM_FLAG_CRUDE | ITEM_FLAG_PLAYERNAME | ITEM_FLAG_SAVED | ITEM_FLAG_ETHEREAL | ITEM_FLAG_COMPACT | ITEM_FLAG_100000 | ITEM_FLAG_SERVER | ITEM_FLAG_RESTRICT | ITEM_FLAG_BEGINNER | ITEM_FLAG_BODYPART | ITEM_FLAG_HARDCORE | ITEM_FLAG_DISABLED | ITEM_FLAG_NEW | ITEM_FLAG_MONSTER | ITEM_FLAG_SOCKETED | ITEM_FLAG_SORTED | ITEM_FLAG_RESTORED | ITEM_FLAG_BROKEN | ITEM_FLAG_TAKEN | ITEM_FLAG_ADDED | ITEM_FLAG_REMOVED | ITEM_FLAG_IDENTIFIED | ITEM_FLAG_IGNORE | ITEM_FLAG_CURSOR | ITEM_FLAG_BOUGHT | ITEM_FLAG_RECREATE);
       }
       if (UnitGetType(pUnit) == UNIT_ITEM) {
-        if (pUnit->pUnitData.pUnitDataItem) {
-          pItemFlags = &pUnit->pUnitData.pUnitDataItem->dwItemFlags;
+        if (pUnit->uTypeData.pUnitDataItem) {
+          pItemFlags = &pUnit->uTypeData.pUnitDataItem->dwItemFlags;
           *pItemFlags |= eItemFlags;
         }
         if (UnitGetType(pUnit) == UNIT_ITEM) {
-          if (pUnit->pUnitData.pUnitDataItem) {
-            pItemFlags = &pUnit->pUnitData.pUnitDataItem->dwItemFlags;
-            *pItemFlags &= ITEMFLAG_TAGGED | ITEMFLAG_DROW | ITEMFLAG_CURSED | ITEMFLAG_STAFFMODS | ITEMFLAG_MAGICAL | ITEMFLAG_RUNEWORD | ITEMFLAG_CRUDE | ITEMFLAG_PLAYERNAME | ITEMFLAG_SAVED | ITEMFLAG_ETHEREAL | ITEMFLAG_COMPACT | ITEMFLAG_100000 | ITEMFLAG_RESTRICT | ITEMFLAG_BEGINNER | ITEMFLAG_BODYPART | ITEMFLAG_HARDCORE | ITEMFLAG_DISABLED | ITEMFLAG_NEW | ITEMFLAG_MONSTER | ITEMFLAG_SOCKETED | ITEMFLAG_SORTED | ITEMFLAG_RESTORED | ITEMFLAG_BROKEN | ITEMFLAG_TAKEN | ITEMFLAG_ADDED | ITEMFLAG_REMOVED | ITEMFLAG_IDENTIFIED | ITEMFLAG_IGNORE | ITEMFLAG_CURSOR | ITEMFLAG_BOUGHT | ITEMFLAG_RELOAD;
+          if (pUnit->uTypeData.pUnitDataItem) {
+            pItemFlags = &pUnit->uTypeData.pUnitDataItem->dwItemFlags;
+            *pItemFlags &= ITEM_FLAG_TAGGED | ITEM_FLAG_DROW | ITEM_FLAG_CURSED | ITEM_FLAG_STAFFMODS | ITEM_FLAG_MAGICAL | ITEM_FLAG_RUNEWORD | ITEM_FLAG_CRUDE | ITEM_FLAG_PLAYERNAME | ITEM_FLAG_SAVED | ITEM_FLAG_ETHEREAL | ITEM_FLAG_COMPACT | ITEM_FLAG_100000 | ITEM_FLAG_RESTRICT | ITEM_FLAG_BEGINNER | ITEM_FLAG_BODYPART | ITEM_FLAG_HARDCORE | ITEM_FLAG_DISABLED | ITEM_FLAG_NEW | ITEM_FLAG_MONSTER | ITEM_FLAG_SOCKETED | ITEM_FLAG_SORTED | ITEM_FLAG_RESTORED | ITEM_FLAG_BROKEN | ITEM_FLAG_TAKEN | ITEM_FLAG_ADDED | ITEM_FLAG_REMOVED | ITEM_FLAG_IDENTIFIED | ITEM_FLAG_IGNORE | ITEM_FLAG_CURSOR | ITEM_FLAG_BOUGHT | ITEM_FLAG_RECREATE;
           }
           if (UnitGetType(pUnit) == UNIT_ITEM) {
-            if (pUnit->pUnitData.pUnitDataItem) {
-              pUnit->pUnitData.pUnitDataItem->nItemLevel = 1;
+            if (pUnit->uTypeData.pUnitDataItem) {
+              pUnit->uTypeData.pUnitDataItem->nItemLevel = 1;
             }
             if (UnitGetType(pUnit) == UNIT_ITEM) {
-              if (pUnit->pUnitData.pUnitDataItem) {
-                pUnit->pUnitData.pUnitDataItem->wMagicPrefix[0] = 0;
+              if (pUnit->uTypeData.pUnitDataItem) {
+                pUnit->uTypeData.pUnitDataItem->wMagicPrefix[0] = 0;
               }
               if (UnitGetType(pUnit) == UNIT_ITEM) {
-                if (pUnit->pUnitData.pUnitDataItem) {
-                  pUnit->pUnitData.pUnitDataItem->wMagicSuffix[0] = 0;
+                if (pUnit->uTypeData.pUnitDataItem) {
+                  pUnit->uTypeData.pUnitDataItem->wMagicSuffix[0] = 0;
                 }
                 if (UnitGetType(pUnit) == UNIT_ITEM) {
-                  if (pUnit->pUnitData.pUnitDataItem) {
-                    pUnit->pUnitData.pUnitDataItem->wMagicPrefix[1] = 0;
+                  if (pUnit->uTypeData.pUnitDataItem) {
+                    pUnit->uTypeData.pUnitDataItem->wMagicPrefix[1] = 0;
                   }
                   if (UnitGetType(pUnit) == UNIT_ITEM) {
-                    if (pUnit->pUnitData.pUnitDataItem) {
-                      pUnit->pUnitData.pUnitDataItem->wMagicSuffix[1] = 0;
+                    if (pUnit->uTypeData.pUnitDataItem) {
+                      pUnit->uTypeData.pUnitDataItem->wMagicSuffix[1] = 0;
                     }
                     if (UnitGetType(pUnit) == UNIT_ITEM) {
-                      if (pUnit->pUnitData.pUnitDataItem) {
-                        pUnit->pUnitData.pUnitDataItem->wMagicPrefix[2] = 0;
+                      if (pUnit->uTypeData.pUnitDataItem) {
+                        pUnit->uTypeData.pUnitDataItem->wMagicPrefix[2] = 0;
                       }
                       if (UnitGetType(pUnit) == UNIT_ITEM) {
-                        if (pUnit->pUnitData.pUnitDataItem) {
-                          pUnit->pUnitData.pUnitDataItem->wMagicSuffix[2] = 0;
+                        if (pUnit->uTypeData.pUnitDataItem) {
+                          pUnit->uTypeData.pUnitDataItem->wMagicSuffix[2] = 0;
                         }
                         if (UnitGetType(pUnit) == UNIT_ITEM) {
-                          if (pUnit->pUnitData.pUnitDataItem) {
-                            pUnit->pUnitData.pUnitDataItem->wRarePrefix = 0;
+                          if (pUnit->uTypeData.pUnitDataItem) {
+                            pUnit->uTypeData.pUnitDataItem->wRarePrefix = 0;
                           }
-                          if (UnitGetType(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
-                            pUnit->pUnitData.pUnitDataItem->wRareSuffix = 0;
+                          if (UnitGetType(pUnit) == UNIT_ITEM && pUnit->uTypeData.pUnitDataItem) {
+                            pUnit->uTypeData.pUnitDataItem->wRareSuffix = 0;
                           }
                         }
                       }
@@ -4505,7 +4505,7 @@ int32_t __stdcall LoadFromSaveData(D2UnitStrc * pUnit, uint8_t * pSaveData, size
         }
       }
     }
-    if ((eItemFlags & ITEMFLAG_COMPACT) != ~(ITEMFLAG_TAGGED | ITEMFLAG_DROW | ITEMFLAG_CURSED | ITEMFLAG_STAFFMODS | ITEMFLAG_MAGICAL | ITEMFLAG_RUNEWORD | ITEMFLAG_CRUDE | ITEMFLAG_PLAYERNAME | ITEMFLAG_SAVED | ITEMFLAG_ETHEREAL | ITEMFLAG_COMPACT | ITEMFLAG_100000 | ITEMFLAG_SERVER | ITEMFLAG_RESTRICT | ITEMFLAG_BEGINNER | ITEMFLAG_BODYPART | ITEMFLAG_HARDCORE | ITEMFLAG_DISABLED | ITEMFLAG_NEW | ITEMFLAG_MONSTER | ITEMFLAG_SOCKETED | ITEMFLAG_SORTED | ITEMFLAG_RESTORED | ITEMFLAG_BROKEN | ITEMFLAG_TAKEN | ITEMFLAG_ADDED | ITEMFLAG_REMOVED | ITEMFLAG_IDENTIFIED | ITEMFLAG_IGNORE | ITEMFLAG_CURSOR | ITEMFLAG_BOUGHT | ITEMFLAG_RELOAD)) {
+    if ((eItemFlags & ITEM_FLAG_COMPACT) != ~(ITEM_FLAG_TAGGED | ITEM_FLAG_DROW | ITEM_FLAG_CURSED | ITEM_FLAG_STAFFMODS | ITEM_FLAG_MAGICAL | ITEM_FLAG_RUNEWORD | ITEM_FLAG_CRUDE | ITEM_FLAG_PLAYERNAME | ITEM_FLAG_SAVED | ITEM_FLAG_ETHEREAL | ITEM_FLAG_COMPACT | ITEM_FLAG_100000 | ITEM_FLAG_SERVER | ITEM_FLAG_RESTRICT | ITEM_FLAG_BEGINNER | ITEM_FLAG_BODYPART | ITEM_FLAG_HARDCORE | ITEM_FLAG_DISABLED | ITEM_FLAG_NEW | ITEM_FLAG_MONSTER | ITEM_FLAG_SOCKETED | ITEM_FLAG_SORTED | ITEM_FLAG_RESTORED | ITEM_FLAG_BROKEN | ITEM_FLAG_TAKEN | ITEM_FLAG_ADDED | ITEM_FLAG_REMOVED | ITEM_FLAG_IDENTIFIED | ITEM_FLAG_IGNORE | ITEM_FLAG_CURSOR | ITEM_FLAG_BOUGHT | ITEM_FLAG_RECREATE)) {
       nDeserializeResult = sDeserializeItemHeader(bCheckHeader, nVersion, pUnit, &sBitBuffer);
       if (pnSocketedItemCount) {
         *pnSocketedItemCount = 0;
@@ -4526,8 +4526,8 @@ int32_t __stdcall LoadFromSaveData(D2UnitStrc * pUnit, uint8_t * pSaveData, size
 
 // Returns 1 if pUnit (item) is replenishable (throwable, stackable, non-ethereal, and its ItemTypesTxt entry has the repair flag set). Returns 0 for non-item units or items that fail any condition. Halts on null pUnit.
 // 1.14d mac: 0016ffad
-static BOOL sIsReplenishable(D2UnitStrc * pUnit) {
-    D2ItemTypesTxt* pItemTypesTxt = ItemTypes_GetLineInline(GetItemDataType(pUnit));
+static BOOL sIsReplenishable(UNIT * pUnit) {
+    D2ItemTypesTxt* pItemTypesTxt = ItemTypes_GetLineInline(ITEMSGetType(pUnit));
     if (!pItemTypesTxt || !pItemTypesTxt->repair) {
       return 0;
     }
@@ -4544,8 +4544,8 @@ static BOOL sIsReplenishable(D2UnitStrc * pUnit) {
 
 // Returns 1 if the item unit can be repaired at an NPC. Checks: must be an identified, non-ethereal item whose ItemTypesTxt entry has the repair flag, is not replenishable, and has durability. Also passes if the item's charged skills are not fully charged.
 // 1.14d mac: 0016fe00
-uint32_t __stdcall CanBeRepaired(D2UnitStrc * pUnit) {
-    if (!CheckItemFlagInline(pUnit, ITEMFLAG_IDENTIFIED) || CheckItemFlagInline(pUnit, ITEMFLAG_ETHEREAL)) {
+uint32_t __stdcall CanBeRepaired(UNIT * pUnit) {
+    if (!CheckItemFlagInline(pUnit, ITEM_FLAG_IDENTIFIED) || CheckItemFlagInline(pUnit, ITEM_FLAG_ETHEREAL)) {
       return 0;
     }
 
@@ -4554,7 +4554,7 @@ uint32_t __stdcall CanBeRepaired(D2UnitStrc * pUnit) {
       return 1;
     }
 
-    D2ItemTypesTxt* pItemTypesTxt = GetLine(GetItemDataType(pUnit));
+    D2ItemTypesTxt* pItemTypesTxt = GetLine(ITEMSGetType(pUnit));
     if (!pItemTypesTxt || !pItemTypesTxt->repair) {
       return 0;
     }
@@ -4567,12 +4567,12 @@ uint32_t __stdcall CanBeRepaired(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 001700a3
-int32_t __stdcall GetTxtItemTypesShoots(D2UnitStrc * pUnit) {
+int32_t __stdcall GetTxtItemTypesShoots(UNIT * pUnit) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_ITEM)) {
       return 0;
     }
 
-    eD2ItemTypes eItemType = GetItemDataType(pUnit);
+    eD2ItemTypes eItemType = ITEMSGetType(pUnit);
     D2ItemTypesTxt* pItemTypesTxt = (int)eItemType >= 0 && (int)eItemType < sgptDataTable->nTxtItemTypesSize ? sgptDataTable->pTxtItemTypes + eItemType : nullptr;
     if (pItemTypesTxt) {
       return (int)pItemTypesTxt->shoots;
@@ -4582,12 +4582,12 @@ int32_t __stdcall GetTxtItemTypesShoots(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 00170138
-int32_t __stdcall GetTxtItemTypesQuiver(D2UnitStrc * pUnit) {
+int32_t __stdcall GetTxtItemTypesQuiver(UNIT * pUnit) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_ITEM)) {
       return 0;
     }
 
-    eD2ItemTypes eItemType = GetItemDataType(pUnit);
+    eD2ItemTypes eItemType = ITEMSGetType(pUnit);
     D2ItemTypesTxt* pItemTypesTxt = (int)eItemType >= 0 && (int)eItemType < sgptDataTable->nTxtItemTypesSize ? sgptDataTable->pTxtItemTypes + eItemType : nullptr;
     if (pItemTypesTxt) {
       return (int)pItemTypesTxt->quiver;
@@ -4597,12 +4597,12 @@ int32_t __stdcall GetTxtItemTypesQuiver(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 00170191
-uint32_t __stdcall GetTxtItemTypesAutostack(D2UnitStrc * pUnit) {
+uint32_t __stdcall GetTxtItemTypesAutostack(UNIT * pUnit) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_ITEM)) {
       return 0;
     }
 
-    eD2ItemTypes eItemType = GetItemDataType(pUnit);
+    eD2ItemTypes eItemType = ITEMSGetType(pUnit);
     D2ItemTypesTxt* pItemTypesTxt = (int)eItemType >= 0 && (int)eItemType < sgptDataTable->nTxtItemTypesSize ? sgptDataTable->pTxtItemTypes + eItemType : nullptr;
     if (pItemTypesTxt) {
       return (uint32_t)pItemTypesTxt->autostack;
@@ -4612,12 +4612,12 @@ uint32_t __stdcall GetTxtItemTypesAutostack(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 001701e9
-uint32_t __stdcall GetTxtItemTypesReload(D2UnitStrc * pUnit) {
+uint32_t __stdcall GetTxtItemTypesReload(UNIT * pUnit) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_ITEM)) {
       return 0;
     }
 
-    eD2ItemTypes eItemType = GetItemDataType(pUnit);
+    eD2ItemTypes eItemType = ITEMSGetType(pUnit);
     D2ItemTypesTxt* pItemTypesTxt = (int)eItemType >= 0 && (int)eItemType < sgptDataTable->nTxtItemTypesSize ? sgptDataTable->pTxtItemTypes + eItemType : nullptr;
     if (pItemTypesTxt) {
       return (uint32_t)pItemTypesTxt->reload;
@@ -4627,12 +4627,12 @@ uint32_t __stdcall GetTxtItemTypesReload(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 00170241
-uint32_t __stdcall GetTxtItemTypesReequip(D2UnitStrc * pUnit) {
+uint32_t __stdcall GetTxtItemTypesReequip(UNIT * pUnit) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_ITEM)) {
       return 0;
     }
 
-    eD2ItemTypes eItemType = GetItemDataType(pUnit);
+    eD2ItemTypes eItemType = ITEMSGetType(pUnit);
     D2ItemTypesTxt* pItemTypesTxt = (int)eItemType >= 0 && (int)eItemType < sgptDataTable->nTxtItemTypesSize ? sgptDataTable->pTxtItemTypes + eItemType : nullptr;
     if (pItemTypesTxt) {
       return (uint32_t)pItemTypesTxt->reequip;
@@ -4642,12 +4642,12 @@ uint32_t __stdcall GetTxtItemTypesReequip(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 00170299
-uint8_t __stdcall GetTxtItemTypesStorepage(D2UnitStrc * pUnit) {
+uint8_t __stdcall GetTxtItemTypesStorepage(UNIT * pUnit) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_ITEM)) {
       return 0xff;
     }
 
-    eD2ItemTypes eItemType = GetItemDataType(pUnit);
+    eD2ItemTypes eItemType = ITEMSGetType(pUnit);
     D2ItemTypesTxt* pItemTypesTxt = (int)eItemType >= 0 && (int)eItemType < sgptDataTable->nTxtItemTypesSize ? sgptDataTable->pTxtItemTypes + eItemType : nullptr;
     if (!pItemTypesTxt) {
       return 0xff;
@@ -4662,22 +4662,22 @@ uint8_t __stdcall GetTxtItemTypesStorepage(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 001702f1
-uint8_t __stdcall GetTxtItemTypesVarinvgfx(D2UnitStrc * pUnit) {
+uint8_t __stdcall GetTxtItemTypesVarinvgfx(UNIT * pUnit) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_ITEM)) {
       return 0;
     }
 
-    eD2ItemTypes eItemType = GetItemDataType(pUnit);
+    eD2ItemTypes eItemType = ITEMSGetType(pUnit);
     D2ItemTypesTxt* pItemTypesTxt = (int)eItemType >= 0 && (int)eItemType < sgptDataTable->nTxtItemTypesSize ? sgptDataTable->pTxtItemTypes + eItemType : nullptr;
     if (pItemTypesTxt) {
-      return pItemTypesTxt->varinvgfx;
+      return pItemTypesTxt->bVarInvGfx;
     }
 
     return 0;
 }
 
 // 1.14d mac: 00170349
-D2Row_char_32 * __stdcall GetTxtItemTypesInvgfx(D2UnitStrc * pUnit, uint32_t nGfxIndex) {
+D2Row_char_32 * __stdcall GetTxtItemTypesInvgfx(UNIT * pUnit, uint32_t nGfxIndex) {
     // Static local variables (originally global data)
     static char * gpszItemNoInvGfx = (char*)""; D2_STATIC_GUARD(gpszItemNoInvGfx, "D2Common::ITEMS::Items::GetTxtItemTypesInvgfx::gpszItemNoInvGfx");
 
@@ -4685,22 +4685,22 @@ D2Row_char_32 * __stdcall GetTxtItemTypesInvgfx(D2UnitStrc * pUnit, uint32_t nGf
       return (D2Row_char_32*)(char (*)[32])gpszItemNoInvGfx;
     }
 
-    eD2ItemTypes eItemType = GetItemDataType(pUnit);
+    eD2ItemTypes eItemType = ITEMSGetType(pUnit);
     D2ItemTypesTxt* pItemTypesTxt = (int)eItemType >= 0 && (int)eItemType < sgptDataTable->nTxtItemTypesSize ? sgptDataTable->pTxtItemTypes + eItemType : nullptr;
     if (pItemTypesTxt) {
-      return pItemTypesTxt->invgfx + min(max((int)nGfxIndex, 0), (uint8_t)pItemTypesTxt->varinvgfx - 1); // steer-ok: windef.h min/max macros
+      return pItemTypesTxt->invgfx + min(max((int)nGfxIndex, 0), (uint8_t)pItemTypesTxt->bVarInvGfx - 1); // steer-ok: windef.h min/max macros
     }
 
     return (D2Row_char_32*)(char (*)[32])gpszItemNoInvGfx;
 }
 
 // 1.14d mac: 001703bc
-uint32_t __stdcall GetTxtItemTypesRare(D2UnitStrc * pUnit) {
+uint32_t __stdcall GetTxtItemTypesRare(UNIT * pUnit) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_ITEM)) {
       return 0;
     }
 
-    eD2ItemTypes eItemType = GetItemDataType(pUnit);
+    eD2ItemTypes eItemType = ITEMSGetType(pUnit);
     D2ItemTypesTxt* pItemTypesTxt = (int)eItemType >= 0 && (int)eItemType < sgptDataTable->nTxtItemTypesSize ? sgptDataTable->pTxtItemTypes + eItemType : nullptr;
     if (pItemTypesTxt) {
       return (uint32_t)(uint8_t)pItemTypesTxt->rare;
@@ -4710,12 +4710,12 @@ uint32_t __stdcall GetTxtItemTypesRare(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 00170414
-uint32_t __stdcall GetTxtItemTypesMagic(D2UnitStrc * pUnit) {
+uint32_t __stdcall GetTxtItemTypesMagic(UNIT * pUnit) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_ITEM)) {
       return 0;
     }
 
-    eD2ItemTypes eItemType = GetItemDataType(pUnit);
+    eD2ItemTypes eItemType = ITEMSGetType(pUnit);
     D2ItemTypesTxt* pItemTypesTxt = (int)eItemType >= 0 && (int)eItemType < sgptDataTable->nTxtItemTypesSize ? sgptDataTable->pTxtItemTypes + eItemType : nullptr;
     if (pItemTypesTxt) {
       return (uint32_t)(uint8_t)pItemTypesTxt->magic;
@@ -4725,12 +4725,12 @@ uint32_t __stdcall GetTxtItemTypesMagic(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 0017046c
-uint32_t __stdcall GetTxtItemTypesNormal(D2UnitStrc * pUnit) {
+uint32_t __stdcall GetTxtItemTypesNormal(UNIT * pUnit) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_ITEM)) {
       return 1;
     }
 
-    eD2ItemTypes eItemType = GetItemDataType(pUnit);
+    eD2ItemTypes eItemType = ITEMSGetType(pUnit);
     D2ItemTypesTxt* pItemTypesTxt = (int)eItemType >= 0 && (int)eItemType < sgptDataTable->nTxtItemTypesSize ? sgptDataTable->pTxtItemTypes + eItemType : nullptr;
     if (pItemTypesTxt) {
       return (uint32_t)pItemTypesTxt->normal;
@@ -4740,19 +4740,19 @@ uint32_t __stdcall GetTxtItemTypesNormal(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 001707be
-void __stdcall GetTxtItemTypesBodyLoc1andBodyLoc2(D2UnitStrc * pUnit, eD2BodyLoc * nBodyLoc1, eD2BodyLoc * nBodyLoc2) {
+void __stdcall GetTxtItemTypesBodyLoc1andBodyLoc2(UNIT * pUnit, EINVBODYLOC * nBodyLoc1, EINVBODYLOC * nBodyLoc2) {
     D2ItemTypesTxt* pItemTypesTxt;
     if (!pUnit || UnitGetType(pUnit) != UNIT_ITEM) {
-      *nBodyLoc1 = BODYLOC_NONE;
-      *nBodyLoc2 = BODYLOC_NONE;
+      *nBodyLoc1 = INVBODYLOC_NONE;
+      *nBodyLoc2 = INVBODYLOC_NONE;
       return;
     }
 
-    eD2ItemTypes eItemType = GetItemDataType(pUnit);
+    eD2ItemTypes eItemType = ITEMSGetType(pUnit);
     pItemTypesTxt = (int)eItemType >= 0 && (int)eItemType < sgptDataTable->nTxtItemTypesSize ? sgptDataTable->pTxtItemTypes + eItemType : nullptr;
     if (!pItemTypesTxt) {
-      *nBodyLoc1 = BODYLOC_NONE;
-      *nBodyLoc2 = BODYLOC_NONE;
+      *nBodyLoc1 = INVBODYLOC_NONE;
+      *nBodyLoc2 = INVBODYLOC_NONE;
       return;
     }
 
@@ -4763,7 +4763,7 @@ void __stdcall GetTxtItemTypesBodyLoc1andBodyLoc2(D2UnitStrc * pUnit, eD2BodyLoc
 
 // Checks whether pCharUnit meets the strength/dexterity/level/class requirements to equip item pUnit. Reads Items.txt reqstr/reqdex, applies the item_req_percent stat modifier and the -10 ethereal reduction, compares against the character's strength/dexterity (optionally subtracting socketed-item contributions when bIncludeSocketedStats) and required level (CalcRequiredLevel vs unit level). Optional out-params pnStrength/pnDexterity/pnLevel each receive the per-requirement pass flag (1/0). Also enforces class restriction (item type class vs char class, with Assassin/Druid hand-to-hand and Barbarian exceptions) and book-quantity. Returns 1 if fully equippable, else 0.
 // 1.14d mac: 0017093c
-BOOL __stdcall CheckEquipRequirements(D2UnitStrc * pUnit, D2UnitStrc * pCharUnit, int32_t bIncludeSocketedStats, int * pnStrength, int * pnDexterity, int * pnLevel) {
+BOOL __stdcall CheckEquipRequirements(UNIT * pUnit, UNIT * pCharUnit, int32_t bIncludeSocketedStats, int * pnStrength, int * pnDexterity, int * pnLevel) {
     // codegen-chosen: the socketed-strength and base-dexterity locals declared at the top, for the original frame slots
     int bIdentified;
     int nSocketedStr;
@@ -4779,7 +4779,7 @@ BOOL __stdcall CheckEquipRequirements(D2UnitStrc * pUnit, D2UnitStrc * pCharUnit
       *pnLevel = 0;
     }
 
-    const int nItemType = pUnit ? UnitGetType(pUnit) : UNIT_COUNT;
+    const int nItemType = pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE;
     D2ItemsTxt* pItemsTxt = nItemType == UNIT_ITEM ? DATATBLS::ItemTbls::ItemsGetLine(!pUnit ? -1 : UnitGetClass(pUnit)) : nullptr;
     if (!pItemsTxt) {
       return 0;
@@ -4789,9 +4789,9 @@ BOOL __stdcall CheckEquipRequirements(D2UnitStrc * pUnit, D2UnitStrc * pCharUnit
     BOOL bDexOk = 1;
     BOOL bLevelOk = 1;
     if (UnitGetType(pUnit) == UNIT_ITEM) {
-      const D2UnitDataItemStrc* pItemData = pUnit->pUnitData.pUnitDataItem;
+      const D2UnitDataItemStrc* pItemData = pUnit->uTypeData.pUnitDataItem;
       if (pItemData) {
-        bIdentified = pItemData->dwItemFlags & ITEMFLAG_IDENTIFIED;
+        bIdentified = pItemData->dwItemFlags & ITEM_FLAG_IDENTIFIED;
       } else {
         bIdentified = 0;
       }
@@ -4803,17 +4803,17 @@ BOOL __stdcall CheckEquipRequirements(D2UnitStrc * pUnit, D2UnitStrc * pCharUnit
     nBaseReqDex = pItemsTxt->wReqDex;
     int nStrAdjust = 0;
     int nDexAdjust = 0;
-    if (const int nReqPercent = Stats::StatsEx::UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_req_percent, 0)) {
+    if (const int nReqPercent = Stats::StatsEx::UnitGetStatValueUnchecked(pUnit, STATS_ITEM_REQ_PERCENT, 0)) {
       nStrAdjust = DATATBLS::DataTbls::D2ApplyPercent(nBaseReqStr, nReqPercent, 100);
       nDexAdjust = DATATBLS::DataTbls::D2ApplyPercent(nBaseReqDex, nReqPercent, 100);
     }
 
-    if (CheckItemFlagInline(pUnit, ITEMFLAG_ETHEREAL)) {
+    if (CheckItemFlagInline(pUnit, ITEM_FLAG_ETHEREAL)) {
       nStrAdjust -= 10;
       nDexAdjust -= 10;
     }
 
-    const int nStrength = Stats::StatsEx::StatsGetCurrentStat(pCharUnit, UNITSTAT_strength, 0);
+    const int nStrength = Stats::StatsEx::StatsGetCurrentStat(pCharUnit, STATS_STRENGTH, 0);
     if (nStrength <= 0) {
       bStrOk = 0;
     } else {
@@ -4822,7 +4822,7 @@ BOOL __stdcall CheckEquipRequirements(D2UnitStrc * pUnit, D2UnitStrc * pCharUnit
         bStrOk = 0;
       } else if (bIncludeSocketedStats && Stats::StatsEx::SeverItemGetOwner(pUnit, nullptr)) {
         nSocketedStr = 0;
-        sSumSocketedItemStats(UNITSTAT_strength, &nSocketedStr, pUnit);
+        sSumSocketedItemStats(STATS_STRENGTH, &nSocketedStr, pUnit);
         const int nOwnStrength = nStrength - nSocketedStr;
         if (nOwnStrength <= 0) {
           bStrOk = 0;
@@ -4832,7 +4832,7 @@ BOOL __stdcall CheckEquipRequirements(D2UnitStrc * pUnit, D2UnitStrc * pCharUnit
       }
     }
 
-    const int nDexterity = Stats::StatsEx::StatsGetCurrentStat(pCharUnit, UNITSTAT_dexterity, 0);
+    const int nDexterity = Stats::StatsEx::StatsGetCurrentStat(pCharUnit, STATS_DEXTERITY, 0);
     if (nDexterity <= 0) {
       bDexOk = 0;
     } else {
@@ -4841,7 +4841,7 @@ BOOL __stdcall CheckEquipRequirements(D2UnitStrc * pUnit, D2UnitStrc * pCharUnit
         bDexOk = 0;
       } else if (bIncludeSocketedStats) {
         int nSocketedDex = 0;
-        sSumSocketedItemStats(UNITSTAT_dexterity, &nSocketedDex, pUnit);
+        sSumSocketedItemStats(STATS_DEXTERITY, &nSocketedDex, pUnit);
         const int nOwnDexterity = nDexterity - nSocketedDex;
         if (nOwnDexterity <= 0) {
           bDexOk = 0;
@@ -4853,7 +4853,7 @@ BOOL __stdcall CheckEquipRequirements(D2UnitStrc * pUnit, D2UnitStrc * pCharUnit
     }
 
     const int nReqLevel = CalcRequiredLevel(pUnit, pCharUnit);
-    if (nReqLevel != -1 && Stats::StatsEx::StatsGetCurrentStat(pCharUnit, UNITSTAT_level, 0) < nReqLevel) {
+    if (nReqLevel != -1 && Stats::StatsEx::StatsGetCurrentStat(pCharUnit, STATS_LEVEL, 0) < nReqLevel) {
       bLevelOk = 0;
     }
 
@@ -4868,7 +4868,7 @@ BOOL __stdcall CheckEquipRequirements(D2UnitStrc * pUnit, D2UnitStrc * pCharUnit
     }
 
     if (bStrOk && bDexOk && bLevelOk && bIdentified) {
-      if (GetItemDataType(pUnit) == ITEMTYPE_Book && Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_quantity, 0) <= 0) {
+      if (ITEMSGetType(pUnit) == ITEMTYPE_BOOK && Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_QUANTITY, 0) <= 0) {
         return 0;
       }
 
@@ -4880,8 +4880,8 @@ BOOL __stdcall CheckEquipRequirements(D2UnitStrc * pUnit, D2UnitStrc * pCharUnit
         return 0;
       }
 
-      const eD2UnitType eUnitType = UnitGetType(pCharUnit);
-      if (UnitGetType(pCharUnit) == UNIT_MONSTER && eClass == CLASS_BARBARIAN) {
+      const UNIT_TYPE eUnitType = UnitGetType(pCharUnit);
+      if (UnitGetType(pCharUnit) == UNIT_MONSTER && eClass == PLAYERCLASS_BARBARIAN) {
         const int nBaseId = DATATBLS::MonsterTbls::CheckClassId(UnitGetClass(pCharUnit));
         if (nBaseId >= MonsterUnitHs1 && nBaseId <= MonsterUnitH2) {
           return 1;
@@ -4896,11 +4896,11 @@ BOOL __stdcall CheckEquipRequirements(D2UnitStrc * pUnit, D2UnitStrc * pCharUnit
 }
 
 // 1.14d mac: 00171560
-int32_t __stdcall CheckBodyLocationFit(D2UnitStrc * pItem, uint32_t eBodyLoc) {
-    if ((pItem ? UnitGetType(pItem) : UNIT_COUNT) == UNIT_ITEM) {
+int32_t __stdcall CheckBodyLocationFit(UNIT * pItem, uint32_t eBodyLoc) {
+    if ((pItem ? UnitGetType(pItem) : NUM_UNITTYPE) == UNIT_ITEM) {
       uint8_t nBodyLoc1 = 0;
       uint8_t nBodyLoc2 = 0;
-      GetTxtItemTypesBodyLoc1andBodyLoc2(pItem, (eD2BodyLoc*)&nBodyLoc1, (eD2BodyLoc*)&nBodyLoc2);
+      GetTxtItemTypesBodyLoc1andBodyLoc2(pItem, (EINVBODYLOC*)&nBodyLoc1, (EINVBODYLOC*)&nBodyLoc2);
       if (nBodyLoc1 == eBodyLoc || nBodyLoc2 == eBodyLoc) {
         return 1;
       }
@@ -4914,13 +4914,13 @@ int32_t __stdcall CheckBodyLocationFit(D2UnitStrc * pItem, uint32_t eBodyLoc) {
 
 // Adjusts buy/sell/repair prices in-place for items whose type has a staffmods class restriction. Iterates the item's skill-bonus stat list (stat 0x6b), and for each qualifying skill entry scales the price deltas using the skill's costmult/costadd fields and the skill level (2*lvl-1). The accumulated deltas are divided by nDivisor before being added to *pBuy, *pSell, and *pRepair. No-ops if pItem is null, not an item unit, or the item type has no staffmods class.
 // 1.14d mac: 00173a13
-static void __stdcall sCalcStaffModsPriceModifier(D2UnitStrc * pItem, int * pSellPrice, int * pBuyPrice, int * pRepairPrice, uint32_t nDivisor) {
+static void __stdcall sCalcStaffModsPriceModifier(UNIT * pItem, int * pSellPrice, int * pBuyPrice, int * pRepairPrice, uint32_t nDivisor) {
     D2StatStrc aStats[64];
     if (GetTxtItemTypesStaffmods(pItem) != CLASS_COUNT) {
       uint32_t nSellDelta = 0;
       uint32_t nBuyDelta = 0;
       uint32_t nRepairDelta = 0;
-      const int nStats = Stats::StatsEx::GetItemStatBonusValues(pItem, UNITSTAT_item_singleskill, aStats, _countof(aStats));
+      const int nStats = Stats::StatsEx::GetItemStatBonusValues(pItem, STATS_ITEM_SINGLESKILL, aStats, _countof(aStats));
       for (int i = 0; i < nStats; i++) {
         const int nSkillId = (uint16_t)aStats[i].uKey.sKey.wSubIndex;
         const int nSkillLevel = aStats[i].nStatValue;
@@ -4947,32 +4947,32 @@ static void __stdcall sCalcStaffModsPriceModifier(D2UnitStrc * pItem, int * pSel
 
 // Calculate NPC transaction cost (buy/sell/repair/gamble). Applies base cost, quality multipliers (magic/rare/set/unique), stack multipliers, discount (if any), NPC profit margin, quest completion discounts, and difficulty scaling.
 // @sourcefile .\ITEMS\Items.cpp
-int32_t __fastcall CalcTransactionCost(D2UnitStrc * pUnit, D2UnitStrc * pItem, int32_t nDifficulty, D2BitBufferStrc * pQuestBitBuffer, int32_t nNpcId, int32_t nTransactionType) {
+int32_t __fastcall CalcTransactionCost(UNIT * pUnit, UNIT * pItem, int32_t nDifficulty, D2BitBufferStrc * pQuestBitBuffer, int32_t nNpcId, int32_t nTransactionType) {
     int nSellPrice;
     int nBuyPrice;
     int nRepairPrice;
     int nDivisor;
 
-    if (!pUnit || (pItem ? UnitGetType(pItem) : UNIT_COUNT) != UNIT_ITEM) {
+    if (!pUnit || (pItem ? UnitGetType(pItem) : NUM_UNITTYPE) != UNIT_ITEM) {
       return 0x7fffffff;
     }
 
-    const int nPlayerLevel = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
+    const int nPlayerLevel = Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_LEVEL, 0);
     if (nTransactionType == 3 && !CanBeRepaired(pItem)) {
       return 0;
     }
-    if (ITEM_CheckItemDataFlagInline(pItem, ITEMFLAG_BEGINNER)) {
+    if (ITEM_CheckItemDataFlagInline(pItem, ITEM_FLAG_BEGINNER)) {
       return 1;
     }
 
     const int nClassId = UnitGetClass(pItem);
     D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(nClassId);
-    int nQuantity = Stats::StatsEx::StatsGetCurrentStat(pItem, UNITSTAT_quantity, 0);
+    int nQuantity = Stats::StatsEx::StatsGetCurrentStat(pItem, STATS_QUANTITY, 0);
     if (nQuantity <= 0) {
       nQuantity = 1;
     }
 
-    int nReducedPrices = Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_item_reducedprices, 0);
+    int nReducedPrices = Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_ITEM_REDUCEDPRICES, 0);
     if (nReducedPrices >= 99) {
       nReducedPrices = 99;
     }
@@ -4992,31 +4992,31 @@ int32_t __fastcall CalcTransactionCost(D2UnitStrc * pUnit, D2UnitStrc * pItem, i
 
     nRepairPrice = 0;
     nDivisor = 1;
-    if (GetItemDataD2ItemFlag(pItem) & ITEMFLAG_BODYPART) {
+    if (ITEMSDataGetFlags(pItem) & ITEM_FLAG_BODYPART) {
       nSellPrice = GetItemDataEarLevel(pItem) * pItemsTxt->dwCost;
       nBuyPrice = nSellPrice;
     } else if (ITEMSIsA(pItem, ITEMTYPE_BodyPart)) {
       D2MonStatsTxt* pMonStatsTxt = DATATBLS::MonsterTbls::MonStatsGetLine(GetItemDataFileIndex(pItem));
       nSellPrice = pItemsTxt->dwCost + (pMonStatsTxt ? 8 * pMonStatsTxt->aLevel[nDifficulty] : 0);
       nBuyPrice = nSellPrice;
-    } else if (ITEMSIsA(pItem, ITEMTYPE_Book)) {
-      D2BooksTxt* pBooksTxt = DATATBLS::ItemTbls::BooksGetLine(GetMagicSuffix(pItem, 0));
-      if (!pBooksTxt) {
+    } else if (ITEMSIsA(pItem, ITEMTYPE_BOOK)) {
+      D2BooksTxt* pBookMods = DATATBLS::ItemTbls::BooksGetLine(GetMagicSuffix(pItem, 0));
+      if (!pBookMods) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xbba);
         exit(-1);
       }
 
-      nSellPrice = pBooksTxt->costpercharge * nQuantity + pItemsTxt->dwCost;
+      nSellPrice = pBookMods->costpercharge * nQuantity + pItemsTxt->dwCost;
       nBuyPrice = nSellPrice;
     } else if (GetTxtItemTypesQuiver(pItem)) {
       nSellPrice = pItemsTxt->dwCost * nQuantity / 1024;
       nBuyPrice = nSellPrice;
-      nRepairPrice = GetMaxStack(pItem) * pItemsTxt->dwCost / 1024;
+      nRepairPrice = ITEMSGetMaxStack(pItem) * pItemsTxt->dwCost / 1024;
     } else if (IsStackable(pItem)) {
       nSellPrice = pItemsTxt->dwCost;
       nBuyPrice = nSellPrice;
       nRepairPrice = nSellPrice;
-      nDivisor = GetMaxStack(pItem) > 1 ? GetMaxStack(pItem) : 1;
+      nDivisor = ITEMSGetMaxStack(pItem) > 1 ? ITEMSGetMaxStack(pItem) : 1;
     } else {
       nSellPrice = pItemsTxt->dwCost;
       nRepairPrice = nSellPrice;
@@ -5024,7 +5024,7 @@ int32_t __fastcall CalcTransactionCost(D2UnitStrc * pUnit, D2UnitStrc * pItem, i
     }
 
     if (ITEMSIsA(pItem, ITEMTYPE_AnyArmor)) {
-      const int nArmorClass = Stats::StatsEx::GetUnitStat(pItem, UNITSTAT_armorclass, 0);
+      const int nArmorClass = Stats::StatsEx::GetUnitStat(pItem, STATS_ARMORCLASS, 0);
       if (pItemsTxt->dwMaxAc - pItemsTxt->dwMinAc + 1 != 0 && pItemsTxt->dwMaxAc) {
         nSellPrice = pItemsTxt->dwCost * nArmorClass / pItemsTxt->dwMaxAc;
         nBuyPrice = pItemsTxt->dwCost * nArmorClass / pItemsTxt->dwMaxAc;
@@ -5032,9 +5032,9 @@ int32_t __fastcall CalcTransactionCost(D2UnitStrc * pUnit, D2UnitStrc * pItem, i
       }
     }
 
-    const BOOL bIdentified = CheckItemFlag(pItem, ITEMFLAG_IDENTIFIED, 0xbe4, ".\\ITEMS\\Items.cpp");
+    const BOOL bIdentified = ITEMSDataTestFlagsDebug(pItem, ITEM_FLAG_IDENTIFIED, 0xbe4, ".\\ITEMS\\Items.cpp");
     const int bMagicOrBetter = CheckItemDataItemQualityIsMagicOrBetter(pItem);
-    const eD2ItemQuality eItemQuality = GetItemQuality(pItem);
+    const eD2ItemQuality eItemQuality = ITEMSDataGetModType(pItem);
     if (!bMagicOrBetter) {
       sCalcStaffModsPriceModifier(pItem, &nSellPrice, &nBuyPrice, &nRepairPrice, nDivisor);
     }
@@ -5174,7 +5174,7 @@ int32_t __fastcall CalcTransactionCost(D2UnitStrc * pUnit, D2UnitStrc * pItem, i
     }
 
     sAddInventoryValueToTotal(&nSellPrice, &nBuyPrice, &nRepairPrice, pItem);
-    if (CheckItemFlag(pItem, ITEMFLAG_ETHEREAL, 0xca3, ".\\ITEMS\\Items.cpp")) {
+    if (ITEMSDataTestFlagsDebug(pItem, ITEM_FLAG_ETHEREAL, 0xca3, ".\\ITEMS\\Items.cpp")) {
       nBuyPrice /= 4;
     }
     if (ItemTypesCheckClass(pItem)) {
@@ -5184,8 +5184,8 @@ int32_t __fastcall CalcTransactionCost(D2UnitStrc * pUnit, D2UnitStrc * pItem, i
     switch (nTransactionType) {
       case 1:
         if (GetItemDataD2ItemFlagIsEthereal(pItem) && CheckIfItemHasDurability(pItem)) {
-          const int nMaxDurability = Stats::StatsEx::GetMaxDurabilityFromUnit(pItem);
-          const int nDurability = Stats::StatsEx::StatsGetCurrentStat(pItem, UNITSTAT_durability, 0);
+          const int nMaxDurability = Stats::StatsEx::StatsGetCurrentMaxDurability(pItem);
+          const int nDurability = Stats::StatsEx::StatsGetCurrentStat(pItem, STATS_DURABILITY, 0);
           if (nMaxDurability && nDurability <= 0) {
             nBuyPrice = 0;
           }
@@ -5194,10 +5194,10 @@ int32_t __fastcall CalcTransactionCost(D2UnitStrc * pUnit, D2UnitStrc * pItem, i
 
       case 3:
         if (!GetTxtItemTypesQuiver(pItem) && !GetTxtItemTypesThrowable(pItem) && CheckIfItemHasDurability(pItem)) {
-          const int nDurability = Stats::StatsEx::StatsGetCurrentStat(pItem, UNITSTAT_durability, 0);
-          const int nMaxDurability = Stats::StatsEx::GetMaxDurabilityFromUnit(pItem);
+          const int nDurability = Stats::StatsEx::StatsGetCurrentStat(pItem, STATS_DURABILITY, 0);
+          const int nMaxDurability = Stats::StatsEx::StatsGetCurrentMaxDurability(pItem);
           if (nMaxDurability && nDurability < nMaxDurability) {
-            if (Stats::StatsEx::StatsGetCurrentStat(pItem, UNITSTAT_item_replenish_durability, 0)) {
+            if (Stats::StatsEx::StatsGetCurrentStat(pItem, STATS_ITEM_REPLENISH_DURABILITY, 0)) {
               if (nDurability >= nMaxDurability - 1) {
                 nRepairPrice = 0;
               } else {
@@ -5213,59 +5213,59 @@ int32_t __fastcall CalcTransactionCost(D2UnitStrc * pUnit, D2UnitStrc * pItem, i
         break;
     }
 
-    D2NpcTxt* pNpcTxt = DATATBLS::MonsterTbls::NpcGetLine(nNpcId);
-    if (!pNpcTxt) {
+    D2NpcTxt* pNpcStats = DATATBLS::MonsterTbls::NpcGetLine(nNpcId);
+    if (!pNpcStats) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xcdc);
       exit(-1);
     }
 
-    if (nSellPrice > 0xffff && pNpcTxt->sellMult) {
-      nSellPrice = nSellPrice / 1024 * pNpcTxt->sellMult;
+    if (nSellPrice > 0xffff && pNpcStats->sellMult) {
+      nSellPrice = nSellPrice / 1024 * pNpcStats->sellMult;
     } else {
-      nSellPrice = pNpcTxt->sellMult * nSellPrice / 1024;
+      nSellPrice = pNpcStats->sellMult * nSellPrice / 1024;
     }
     // The game tests sellMult, not buyMult, before the scaled buy multiply (the Mac build does too).
-    if (nBuyPrice > 0xffff && pNpcTxt->sellMult) {
-      nBuyPrice = nBuyPrice / 1024 * pNpcTxt->buyMult;
+    if (nBuyPrice > 0xffff && pNpcStats->sellMult) {
+      nBuyPrice = nBuyPrice / 1024 * pNpcStats->buyMult;
     } else {
-      nBuyPrice = pNpcTxt->buyMult * nBuyPrice / 1024;
+      nBuyPrice = pNpcStats->buyMult * nBuyPrice / 1024;
     }
-    if (nRepairPrice > 0xffff && pNpcTxt->repMult) {
-      nRepairPrice = nRepairPrice / 1024 * pNpcTxt->repMult;
+    if (nRepairPrice > 0xffff && pNpcStats->repMult) {
+      nRepairPrice = nRepairPrice / 1024 * pNpcStats->repMult;
     } else {
-      nRepairPrice = pNpcTxt->repMult * nRepairPrice / 1024;
+      nRepairPrice = pNpcStats->repMult * nRepairPrice / 1024;
     }
 
     // npc.txt keeps the three quest columns of each kind as one array (the loop walks them by index);
     // D2NpcTxt names them A/B/C, so they are indexed from the first.
-    for (int nQuest = 0; nQuest < (int)_countof(pNpcTxt->questflag); ++nQuest) {
-      if (pNpcTxt->questflag[nQuest] && (QuestRecord::GetQuestState(pQuestBitBuffer, pNpcTxt->questflag[nQuest], QUESTSTATE_Completed) == 1 || QuestRecord::GetQuestState(pQuestBitBuffer, pNpcTxt->questflag[nQuest], QUESTSTATE_RewardAwaits) == 1)) {
-        if (nSellPrice > 0xffff && pNpcTxt->questsellmult[nQuest]) {
-          nSellPrice = nSellPrice / 1024 * pNpcTxt->questsellmult[nQuest];
+    for (int nQuest = 0; nQuest < (int)_countof(pNpcStats->questflag); ++nQuest) {
+      if (pNpcStats->questflag[nQuest] && (QuestRecord::GetQuestState(pQuestBitBuffer, pNpcStats->questflag[nQuest], QUESTSTATE_Completed) == 1 || QuestRecord::GetQuestState(pQuestBitBuffer, pNpcStats->questflag[nQuest], QUESTSTATE_RewardAwaits) == 1)) {
+        if (nSellPrice > 0xffff && pNpcStats->questsellmult[nQuest]) {
+          nSellPrice = nSellPrice / 1024 * pNpcStats->questsellmult[nQuest];
         } else {
-          nSellPrice = pNpcTxt->questsellmult[nQuest] * nSellPrice / 1024;
+          nSellPrice = pNpcStats->questsellmult[nQuest] * nSellPrice / 1024;
         }
-        if (nBuyPrice > 0xffff && pNpcTxt->questbuymult[nQuest]) {
-          nBuyPrice = nBuyPrice / 1024 * pNpcTxt->questbuymult[nQuest];
+        if (nBuyPrice > 0xffff && pNpcStats->questbuymult[nQuest]) {
+          nBuyPrice = nBuyPrice / 1024 * pNpcStats->questbuymult[nQuest];
         } else {
-          nBuyPrice = pNpcTxt->questbuymult[nQuest] * nBuyPrice / 1024;
+          nBuyPrice = pNpcStats->questbuymult[nQuest] * nBuyPrice / 1024;
         }
-        if (nRepairPrice > 0xffff && pNpcTxt->questrepmult[nQuest]) {
-          nRepairPrice = nRepairPrice / 1024 * pNpcTxt->questrepmult[nQuest];
+        if (nRepairPrice > 0xffff && pNpcStats->questrepmult[nQuest]) {
+          nRepairPrice = nRepairPrice / 1024 * pNpcStats->questrepmult[nQuest];
         } else {
-          nRepairPrice = pNpcTxt->questrepmult[nQuest] * nRepairPrice / 1024;
+          nRepairPrice = pNpcStats->questrepmult[nQuest] * nRepairPrice / 1024;
         }
       }
     }
 
-    if (!ITEMSIsA(pItem, ITEMTYPE_Book) && !GetTxtItemTypesQuiver(pItem)) {
+    if (!ITEMSIsA(pItem, ITEMTYPE_BOOK) && !GetTxtItemTypesQuiver(pItem)) {
       nSellPrice *= nQuantity;
       if (IsStackable(pItem) && CanBeRepaired(pItem)) {
-        const int nMaxStack = GetMaxStack(pItem);
+        const int nMaxStack = ITEMSGetMaxStack(pItem);
         if (nQuantity > nMaxStack) {
           nQuantity = nMaxStack;
         }
-        if (nQuantity < nMaxStack && !Stats::StatsEx::StatsGetCurrentStat(pItem, UNITSTAT_item_replenish_quantity, 0)) {
+        if (nQuantity < nMaxStack && !Stats::StatsEx::StatsGetCurrentStat(pItem, STATS_ITEM_REPLENISH_QUANTITY, 0)) {
           nRepairPrice *= nMaxStack - nQuantity;
         } else {
           nRepairPrice = 0;
@@ -5280,8 +5280,8 @@ int32_t __fastcall CalcTransactionCost(D2UnitStrc * pUnit, D2UnitStrc * pItem, i
       nRepairPrice += CalcChargedSkillPriceModifier(pItem, 10000);
     }
 
-    if (nBuyPrice > pNpcTxt->maxBuy[nDifficulty]) {
-      nBuyPrice = pNpcTxt->maxBuy[nDifficulty];
+    if (nBuyPrice > pNpcStats->maxBuy[nDifficulty]) {
+      nBuyPrice = pNpcStats->maxBuy[nDifficulty];
     }
 
     switch (nTransactionType) {
@@ -5303,26 +5303,26 @@ int32_t __fastcall CalcTransactionCost(D2UnitStrc * pUnit, D2UnitStrc * pItem, i
 }
 
 // 1.14d mac: 00173cf7
-int32_t __stdcall CalcTransactionCostThunk(D2UnitStrc * pUnit, D2UnitStrc * pItem, int32_t nDifficulty, D2BitBufferStrc * pQuestBitBuffer, int32_t nNpcId, int32_t nTransactionType) {
+int32_t __stdcall CalcTransactionCostThunk(UNIT * pUnit, UNIT * pItem, int32_t nDifficulty, D2BitBufferStrc * pQuestBitBuffer, int32_t nNpcId, int32_t nTransactionType) {
     int32_t nCost = CalcTransactionCost(pUnit, pItem, nDifficulty, pQuestBitBuffer, nNpcId, nTransactionType);
     return nCost;
 }
 
 // Takes only pItem. The prologue's PUSH ECX reserves the 4-byte slot for the second body location byte ([EBP-1]); ECX is not an argument.
 // 1.14d mac: 00174a81
-uint32_t __stdcall GetRequiredBodyType(D2UnitStrc * pItem) {
+uint32_t __stdcall GetRequiredBodyType(UNIT * pItem) {
     if (!(pItem && UnitGetType(pItem) == UNIT_ITEM)) {
       return 0;
     }
 
-    eD2BodyLoc nBodyLoc1 = 0;
-    eD2BodyLoc nBodyLoc2 = 0;
+    EINVBODYLOC nBodyLoc1 = 0;
+    EINVBODYLOC nBodyLoc2 = 0;
     GetTxtItemTypesBodyLoc1andBodyLoc2(pItem, &nBodyLoc1, &nBodyLoc2);
     if (!nBodyLoc1 && !nBodyLoc2) {
       return 0;
     }
 
-    eD2ItemTypes eItemType = GetItemDataType(pItem);
+    eD2ItemTypes eItemType = ITEMSGetType(pItem);
     D2ItemTypesTxt* pItemTypesTxt = (int)eItemType >= 0 && (int)eItemType < sgptDataTable->nTxtItemTypesSize ? sgptDataTable->pTxtItemTypes + eItemType : nullptr;
     if (pItemTypesTxt) {
       return (uint32_t)pItemTypesTxt->body;
@@ -5333,7 +5333,7 @@ uint32_t __stdcall GetRequiredBodyType(D2UnitStrc * pItem) {
 
 // Computes the total gold cost to repair (and restock replenishable/charged items in) all 13 equipped slots of a player. For each slot item that needs repair, restocking, or recharging, calls CalculateTransactionCost with mode 3 and accumulates the sum. Invokes an optional pfnCallback after pricing each item. Returns total cost, or 0 if the player or inventory is null.
 // 1.14d mac: 00175623
-int32_t __stdcall CalcRepairAllCost(::SGAMEDATA * unk, D2UnitStrc * pPlayer, int32_t nNpcId, int32_t nDifficulty, D2BitBufferStrc * pBitBuffer, pfnItemTransactionCb pfnCallback) {
+int32_t __stdcall CalcRepairAllCost(::SGAMEDATA * unk, UNIT * pPlayer, int32_t nNpcId, int32_t nDifficulty, D2BitBufferStrc * pBitBuffer, pfnItemTransactionCb pfnCallback) {
     uint32_t bCanRepair;
     int32_t nRepairCost;
     int nMaxStack;
@@ -5353,16 +5353,16 @@ int32_t __stdcall CalcRepairAllCost(::SGAMEDATA * unk, D2UnitStrc * pPlayer, int
 
     int nGridOffset = 0;
     do {
-      D2UnitStrc* pItem;
-      pItem = INVENTORY::Inventory::GetItemByGridOffset(pInventory, nGridOffset);
+      UNIT* pItem;
+      pItem = INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, nGridOffset);
       if (pItem) {
         bRepairNeeded = FALSE;
         bCanRepair = CanBeRepaired(pItem);
         if (bCanRepair) {
           bCanRepair = CheckIfItemHasDurability(pItem);
           if (bCanRepair) {
-            nRepairCost = Stats::StatsEx::GetMaxDurabilityFromUnit(pItem);
-            nMaxStack = Stats::StatsEx::StatsGetCurrentStat(pItem, UNITSTAT_durability, 0);
+            nRepairCost = Stats::StatsEx::StatsGetCurrentMaxDurability(pItem);
+            nMaxStack = Stats::StatsEx::StatsGetCurrentStat(pItem, STATS_DURABILITY, 0);
             if (nRepairCost && nMaxStack != nRepairCost) {
               bRepairNeeded = TRUE;
             }
@@ -5371,8 +5371,8 @@ int32_t __stdcall CalcRepairAllCost(::SGAMEDATA * unk, D2UnitStrc * pPlayer, int
 
         bTemp = sIsReplenishable(pItem);
         if (bTemp) {
-          nMaxStack = GetMaxStack(pItem);
-          nCurStack = Stats::StatsEx::StatsGetCurrentStat(pItem, UNITSTAT_quantity, 0);
+          nMaxStack = ITEMSGetMaxStack(pItem);
+          nCurStack = Stats::StatsEx::StatsGetCurrentStat(pItem, STATS_QUANTITY, 0);
           if (nCurStack < nMaxStack) {
             bRepairNeeded = TRUE;
           }
@@ -5396,22 +5396,22 @@ int32_t __stdcall CalcRepairAllCost(::SGAMEDATA * unk, D2UnitStrc * pPlayer, int
 }
 
 // 1.14d mac: 00175cb6
-uint32_t __stdcall IsActiveCharm(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
+uint32_t __stdcall IsActiveCharm(UNIT * pUnit, UNIT * pUnit2) {
     if (!CheckIfItemIsNotBrokenAndNotDisabled(pUnit)) {
       return 0;
     }
 
-    uint32_t bIsCharm = ITEMSIsA(pUnit, ITEMTYPE_Charm);
+    uint32_t bIsCharm = ITEMSIsA(pUnit, ITEMTYPE_CHARM);
     if (!bIsCharm) {
       return 0;
     }
     if (UnitGetType(pUnit) != UNIT_ITEM) {
       return 0;
     }
-    if (!pUnit->pUnitData.pUnitDataItem) {
+    if (!pUnit->uTypeData.pUnitDataItem) {
       return 0;
     }
-    if (pUnit->pUnitData.pUnitDataItem->ePage != INVPAGE_INVENTORY) {
+    if (pUnit->uTypeData.pUnitDataItem->ePage != INVPAGE_INVENTORY) {
       return 0;
     }
 
@@ -5432,20 +5432,20 @@ static D2_FORCEINLINE void ITEMS_WriteBitsInline(D2BitBufferStrc * pBitBuffer, u
 
 // codegen-chosen: the item data read into a local, as SerializeComplexItem's suffix reads pick
 // their operand order from it.
-static inline uint16_t ITEMS_GetMagicSuffixLocalInline(D2UnitStrc * pUnit, int nIndex) {
-    D2UnitDataItemStrc* pItemData = pUnit && UnitGetType(pUnit) == UNIT_ITEM ? pUnit->pUnitData.pUnitDataItem : nullptr;
+static inline uint16_t ITEMS_GetMagicSuffixLocalInline(UNIT * pUnit, int nIndex) {
+    D2UnitDataItemStrc* pItemData = pUnit && UnitGetType(pUnit) == UNIT_ITEM ? pUnit->uTypeData.pUnitDataItem : nullptr;
     return pItemData ? pItemData->wMagicSuffix[nIndex] : 0;
 }
 
-static inline D2UnitDataItemStrc * ITEMS_GetItemDataInline(D2UnitStrc * pUnit) {
+static inline D2UnitDataItemStrc * ITEMS_GetItemDataInline(UNIT * pUnit) {
     if (Units::GetType(pUnit) == UNIT_ITEM) {
-      return pUnit->pUnitData.pUnitDataItem;
+      return pUnit->uTypeData.pUnitDataItem;
     }
 
     return nullptr;
 }
 
-static inline uint16_t ITEMS_GetItemVersionInline(D2UnitStrc * pUnit) {
+static inline uint16_t ITEMS_GetItemVersionInline(UNIT * pUnit) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1504);
       exit(-1);
@@ -5465,7 +5465,7 @@ static inline uint16_t ITEMS_GetItemVersionInline(D2UnitStrc * pUnit) {
     return pItemData->wItemVersion;
 }
 
-static inline int ITEMS_GetQualityByTypeInline(D2UnitStrc * pUnit) {
+static inline int ITEMS_GetQualityByTypeInline(UNIT * pUnit) {
     if (D2UnitDataItemStrc* pItemData = ITEMS_GetItemDataInline(pUnit)) {
       return pItemData->eQuality;
     }
@@ -5473,27 +5473,27 @@ static inline int ITEMS_GetQualityByTypeInline(D2UnitStrc * pUnit) {
     return QUALITY_NORMAL;
 }
 
-static inline uint8_t ITEMS_GetInvPageInline(D2UnitStrc * pUnit) {
+static inline uint8_t ITEMS_GetInvPageInline(UNIT * pUnit) {
     if (pUnit && UnitGetType(pUnit) == UNIT_ITEM) {
-      D2UnitDataItemStrc* pItemData = pUnit->pUnitData.pUnitDataItem;
+      D2UnitDataItemStrc* pItemData = pUnit->uTypeData.pUnitDataItem;
       if (!pItemData) {
-        return INVPAGE_None;
+        return INV_NO_PAGE;
       }
 
       return pItemData->ePage;
     }
 
-    return INVPAGE_None;
+    return INV_NO_PAGE;
 }
 
-static inline uint16_t ITEMS_GetMagicPrefixInline(D2UnitStrc * pUnit, int32_t nIndex) {
-    D2UnitDataItemStrc* pItemData = pUnit && UnitGetType(pUnit) == UNIT_ITEM ? pUnit->pUnitData.pUnitDataItem : nullptr;
+static inline uint16_t ITEMS_GetMagicPrefixInline(UNIT * pUnit, int32_t nIndex) {
+    D2UnitDataItemStrc* pItemData = pUnit && UnitGetType(pUnit) == UNIT_ITEM ? pUnit->uTypeData.pUnitDataItem : nullptr;
     return pItemData ? pItemData->wMagicPrefix[nIndex] : 0;
 }
 
-static inline uint8_t ITEMS_GetEarLevelInline(D2UnitStrc * pUnit) {
+static inline uint8_t ITEMS_GetEarLevelInline(UNIT * pUnit) {
     if (pUnit && UnitGetType(pUnit) == UNIT_ITEM) {
-      D2UnitDataItemStrc* pItemData = pUnit->pUnitData.pUnitDataItem;
+      D2UnitDataItemStrc* pItemData = pUnit->uTypeData.pUnitDataItem;
       if (!pItemData) {
         return 1;
       }
@@ -5504,7 +5504,7 @@ static inline uint8_t ITEMS_GetEarLevelInline(D2UnitStrc * pUnit) {
     return 1;
 }
 
-static inline uint16_t ITEMS_GetRunewordNameInline(D2UnitStrc * pUnit) {
+static inline uint16_t ITEMS_GetRunewordNameInline(UNIT * pUnit) {
     D2RuneTableStrc* pRunewordTxt = CalcRunewordByItem(pUnit);
     return pRunewordTxt ? pRunewordTxt->wNameStr : 0xffff;
 }
@@ -5513,22 +5513,22 @@ static inline uint16_t ITEMS_GetRunewordNameInline(D2UnitStrc * pUnit) {
 // 1.14d mac: 0017963c
 // codegen-chosen: static, as its only caller is SerializeItemToBitBuffer below; external
 // linkage moves its register allocation.
-static void __stdcall SerializeComplexItem(D2UnitStrc * pItemUnit, D2BitBufferStrc * pBitBuffer, D2StatListExStrc * pStatListEx, uint32_t bIncludeNorm) {
+static void __stdcall SerializeComplexItem(UNIT * pItemUnit, D2BitBufferStrc * pBitBuffer, D2StatListExStrc * pStatListEx, uint32_t bIncludeNorm) {
     D2StatStrc aStat[511];
     int anStatSeenValues[511];
     BOOL bQualityReset = FALSE;
 
     ITEMS_WriteBitsInline(pBitBuffer, ITEMS_GetItemVersionInline(pItemUnit), 10);
     ITEMS_WriteBitsInline(pBitBuffer, Units::GetAnimMode(pItemUnit), 3);
-    if (Units::GetAnimMode(pItemUnit) != Ground && Units::GetAnimMode(pItemUnit) != Dropped) {
+    if (Units::GetAnimMode(pItemUnit) != ITEM_MODE_GROUND && Units::GetAnimMode(pItemUnit) != ITEM_MODE_FLIPPY) {
       ITEMS_WriteBitsInline(pBitBuffer, GetBodyLocation(pItemUnit), 4);
       // min(max(x, 0), 15) with the first of its four reads expanded and the others called.
-      ITEMS_WriteBitsInline(pBitBuffer, (((uint32_t)Units::GetXPosFromDynamicPathUnit(pItemUnit) > 0u ? (uint32_t)Units::GetXPosFromDynamicPathUnit(pItemUnit) : 0u) < 15u) ? ((uint32_t)Units::GetXPosFromDynamicPathUnit(pItemUnit) > 0u ? (uint32_t)Units::GetXPosFromDynamicPathUnit(pItemUnit) : 0u) : 15u, 4);
-      ITEMS_WriteBitsInline(pBitBuffer, (((uint32_t)Units::GetYPosFromDynamicPathUnit(pItemUnit) > 0u ? (uint32_t)Units::GetYPosFromDynamicPathUnit(pItemUnit) : 0u) < 15u) ? ((uint32_t)Units::GetYPosFromDynamicPathUnit(pItemUnit) > 0u ? (uint32_t)Units::GetYPosFromDynamicPathUnit(pItemUnit) : 0u) : 15u, 4);
+      ITEMS_WriteBitsInline(pBitBuffer, (((uint32_t)Units::UnitGetGameX(pItemUnit) > 0u ? (uint32_t)Units::UnitGetGameX(pItemUnit) : 0u) < 15u) ? ((uint32_t)Units::UnitGetGameX(pItemUnit) > 0u ? (uint32_t)Units::UnitGetGameX(pItemUnit) : 0u) : 15u, 4);
+      ITEMS_WriteBitsInline(pBitBuffer, (((uint32_t)Units::UnitGetGameY(pItemUnit) > 0u ? (uint32_t)Units::UnitGetGameY(pItemUnit) : 0u) < 15u) ? ((uint32_t)Units::UnitGetGameY(pItemUnit) > 0u ? (uint32_t)Units::UnitGetGameY(pItemUnit) : 0u) : 15u, 4);
       ITEMS_WriteBitsInline(pBitBuffer, (char)(ITEMS_GetInvPageInline(pItemUnit) + 1), 3);
     } else {
-      ITEMS_WriteBitsInline(pBitBuffer, Units::GetXPosFromDynamicPathUnit(pItemUnit), 16);
-      ITEMS_WriteBitsInline(pBitBuffer, Units::GetYPosFromDynamicPathUnit(pItemUnit), 16);
+      ITEMS_WriteBitsInline(pBitBuffer, Units::UnitGetGameX(pItemUnit), 16);
+      ITEMS_WriteBitsInline(pBitBuffer, Units::UnitGetGameY(pItemUnit), 16);
     }
 
     if (bIncludeNorm) {
@@ -5550,8 +5550,8 @@ static void __stdcall SerializeComplexItem(D2UnitStrc * pItemUnit, D2BitBufferSt
     }
 
     D2MagicAffixTableStrc* pMagicAffixTable = DATATBLS::ItemTbls::MagicAffixesGetTableInfo();
-    const int32_t nPrefixOffset = pMagicAffixTable->pPrefixStart - pMagicAffixTable->pTable;
-    const int32_t nAutoMagicOffset = pMagicAffixTable->pAutoMagicStart - pMagicAffixTable->pTable;
+    const int32_t nPrefixOffset = pMagicAffixTable->pPrefixStart - pMagicAffixTable->ptItemMods;
+    const int32_t nAutoMagicOffset = pMagicAffixTable->pAutoMagicStart - pMagicAffixTable->ptItemMods;
     uint16_t wAutoMagic = GetAutoMagic(pItemUnit);
     if (wAutoMagic > nAutoMagicOffset) {
       wAutoMagic -= nAutoMagicOffset;
@@ -5571,12 +5571,12 @@ static void __stdcall SerializeComplexItem(D2UnitStrc * pItemUnit, D2BitBufferSt
         break;
       case QUALITY_RARE:
       case QUALITY_CRAFTED:
-        if (pStatListEx || GetItemDataD2ItemFlag(pItemUnit) & ITEMFLAG_IDENTIFIED) {
+        if (pStatListEx || ITEMSDataGetFlags(pItemUnit) & ITEM_FLAG_IDENTIFIED) {
           ITEMS_WriteBitsInline(pBitBuffer, GetRarePrefix(pItemUnit), 8);
           ITEMS_WriteBitsInline(pBitBuffer, GetRareSuffix(pItemUnit), 8);
         }
 
-        for (int32_t i = 0; i < (int32_t)_countof(pItemUnit->pUnitData.pUnitDataItem->wMagicPrefix); ++i) {
+        for (int32_t i = 0; i < (int32_t)_countof(pItemUnit->uTypeData.pUnitDataItem->wMagicPrefix); ++i) {
           uint16_t wPrefix = ITEMS_GetMagicPrefixInline(pItemUnit, i);
           if (wPrefix > nPrefixOffset) {
             wPrefix -= nPrefixOffset;
@@ -5599,13 +5599,13 @@ static void __stdcall SerializeComplexItem(D2UnitStrc * pItemUnit, D2BitBufferSt
         }
         break;
       case QUALITY_TAMPERED:
-        if (pStatListEx || GetItemDataD2ItemFlag(pItemUnit) & ITEMFLAG_IDENTIFIED) {
+        if (pStatListEx || ITEMSDataGetFlags(pItemUnit) & ITEM_FLAG_IDENTIFIED) {
           ITEMS_WriteBitsInline(pBitBuffer, GetRarePrefix(pItemUnit), 8);
           ITEMS_WriteBitsInline(pBitBuffer, GetRareSuffix(pItemUnit), 8);
         }
         break;
       case QUALITY_MAGIC:
-        if (pStatListEx || GetItemDataD2ItemFlag(pItemUnit) & ITEMFLAG_IDENTIFIED) {
+        if (pStatListEx || ITEMSDataGetFlags(pItemUnit) & ITEM_FLAG_IDENTIFIED) {
           uint16_t wPrefix = GetMagicPrefix(pItemUnit, 0);
           const uint16_t wSuffix = GetMagicSuffix(pItemUnit, 0);
           if (wPrefix > nPrefixOffset) {
@@ -5618,7 +5618,7 @@ static void __stdcall SerializeComplexItem(D2UnitStrc * pItemUnit, D2BitBufferSt
         break;
       case QUALITY_SET:
       case QUALITY_UNIQUE:
-        if (pStatListEx || GetItemDataD2ItemFlag(pItemUnit) & ITEMFLAG_IDENTIFIED) {
+        if (pStatListEx || ITEMSDataGetFlags(pItemUnit) & ITEM_FLAG_IDENTIFIED) {
           int32_t nFileIndex = GetItemDataFileIndex(pItemUnit);
           if (nFileIndex < 0) {
             nFileIndex = 0xfff;
@@ -5633,8 +5633,8 @@ static void __stdcall SerializeComplexItem(D2UnitStrc * pItemUnit, D2BitBufferSt
           bQualityReset = TRUE;
         }
 
-        if (ITEMSIsA(pItemUnit, ITEMTYPE_Charm)) {
-          if (pStatListEx || GetItemDataD2ItemFlag(pItemUnit) & ITEMFLAG_IDENTIFIED) {
+        if (ITEMSIsA(pItemUnit, ITEMTYPE_CHARM)) {
+          if (pStatListEx || ITEMSDataGetFlags(pItemUnit) & ITEM_FLAG_IDENTIFIED) {
             uint16_t wPrefix = ITEMS_GetMagicPrefixInline(pItemUnit, 0);
             if (wPrefix > nPrefixOffset) {
               wPrefix -= nPrefixOffset;
@@ -5653,24 +5653,24 @@ static void __stdcall SerializeComplexItem(D2UnitStrc * pItemUnit, D2BitBufferSt
           ITEMS_WriteBitsInline(pBitBuffer, GetItemDataFileIndex(pItemUnit), 10);
         }
 
-        if (ITEMSIsA(pItemUnit, ITEMTYPE_Scroll) || ITEMSIsA(pItemUnit, ITEMTYPE_Book)) {
+        if (ITEMSIsA(pItemUnit, ITEMTYPE_Scroll) || ITEMSIsA(pItemUnit, ITEMTYPE_BOOK)) {
           ITEMS_WriteBitsInline(pBitBuffer, ITEMS_GetMagicSuffixLocalInline(pItemUnit, 0), 5);
         }
         break;
     }
 
-    if (ITEM_GetItemData_eD2ItemFlagInline(pItemUnit) & ITEMFLAG_RUNEWORD) {
+    if (ITEM_GetItemData_eD2ItemFlagInline(pItemUnit) & ITEM_FLAG_RUNEWORD) {
       ITEMS_WriteBitsInline(pBitBuffer, ITEMS_GetRunewordNameInline(pItemUnit), 16);
     }
 
-    if (ITEM_GetItemData_eD2ItemFlagInline(pItemUnit) & ITEMFLAG_BODYPART) {
+    if (ITEM_GetItemData_eD2ItemFlagInline(pItemUnit) & ITEM_FLAG_BODYPART) {
       char* szPlayerName = GetItemDataPlayerName(pItemUnit);
       ITEMS_WriteBitsInline(pBitBuffer, GetItemDataFileIndex(pItemUnit), 3);
       ITEMS_WriteBitsInline(pBitBuffer, ITEMS_GetEarLevelInline(pItemUnit), 7);
       do {
         ITEMS_WriteBitsInline(pBitBuffer, *szPlayerName, 7);
       } while (*szPlayerName++);
-    } else if (ITEM_GetItemData_eD2ItemFlagInline(pItemUnit) & ITEMFLAG_PLAYERNAME) {
+    } else if (ITEM_GetItemData_eD2ItemFlagInline(pItemUnit) & ITEM_FLAG_PLAYERNAME) {
       char* szPlayerName = GetItemDataPlayerName(pItemUnit);
       do {
         ITEMS_WriteBitsInline(pBitBuffer, *szPlayerName, 7);
@@ -5692,39 +5692,39 @@ static void __stdcall SerializeComplexItem(D2UnitStrc * pItemUnit, D2BitBufferSt
     }
 
     if (ITEMSIsA(pItemUnit, ITEMTYPE_AnyArmor)) {
-      D2ItemStatCostTxt* pStatCostTxt = ITEMS_GetItemStatCostTxtInline(UNITSTAT_armorclass);
-      ITEMS_WriteBitsInline(pBitBuffer, Stats::StatsEx::GetUnitStat(pItemUnit, UNITSTAT_armorclass, 0) + pStatCostTxt->saveAdd[0], pStatCostTxt->saveBits[0]);
-      pStatCostTxt = ITEMS_GetItemStatCostTxtInline(UNITSTAT_maxdurability);
-      const int nMaxDurability = Stats::StatsEx::GetUnitStat(pItemUnit, UNITSTAT_maxdurability, 0);
+      D2ItemStatCostTxt* pStatCostTxt = ITEMS_GetItemStatCostTxtInline(STATS_ARMORCLASS);
+      ITEMS_WriteBitsInline(pBitBuffer, Stats::StatsEx::GetUnitStat(pItemUnit, STATS_ARMORCLASS, 0) + pStatCostTxt->saveAdd[0], pStatCostTxt->saveBits[0]);
+      pStatCostTxt = ITEMS_GetItemStatCostTxtInline(STATS_MAXDURABILITY);
+      const int nMaxDurability = Stats::StatsEx::GetUnitStat(pItemUnit, STATS_MAXDURABILITY, 0);
       ITEMS_WriteBitsInline(pBitBuffer, pStatCostTxt->saveAdd[0] + nMaxDurability, pStatCostTxt->saveBits[0]);
       if (nMaxDurability) {
-        pStatCostTxt = ITEMS_GetItemStatCostTxtInline(UNITSTAT_durability);
-        ITEMS_WriteBitsInline(pBitBuffer, Stats::StatsEx::StatsGetCurrentStat(pItemUnit, UNITSTAT_durability, 0) + pStatCostTxt->saveAdd[0], pStatCostTxt->saveBits[0]);
+        pStatCostTxt = ITEMS_GetItemStatCostTxtInline(STATS_DURABILITY);
+        ITEMS_WriteBitsInline(pBitBuffer, Stats::StatsEx::StatsGetCurrentStat(pItemUnit, STATS_DURABILITY, 0) + pStatCostTxt->saveAdd[0], pStatCostTxt->saveBits[0]);
       }
-    } else if (ITEMSIsA(pItemUnit, ITEMTYPE_Weapon)) {
-      D2ItemStatCostTxt* pStatCostTxt = ITEMS_GetItemStatCostTxtInline(UNITSTAT_maxdurability);
-      const int nMaxDurability = Stats::StatsEx::GetUnitStat(pItemUnit, UNITSTAT_maxdurability, 0);
+    } else if (ITEMSIsA(pItemUnit, ITEMTYPE_WEAPON_TYPE)) {
+      D2ItemStatCostTxt* pStatCostTxt = ITEMS_GetItemStatCostTxtInline(STATS_MAXDURABILITY);
+      const int nMaxDurability = Stats::StatsEx::GetUnitStat(pItemUnit, STATS_MAXDURABILITY, 0);
       ITEMS_WriteBitsInline(pBitBuffer, pStatCostTxt->saveAdd[0] + nMaxDurability, pStatCostTxt->saveBits[0]);
       if (nMaxDurability) {
-        pStatCostTxt = ITEMS_GetItemStatCostTxtInline(UNITSTAT_durability);
-        WriteClampedValueToBitBuffer(pBitBuffer, Stats::StatsEx::StatsGetCurrentStat(pItemUnit, UNITSTAT_durability, 0) + pStatCostTxt->saveAdd[0], pStatCostTxt->saveBits[0]);
+        pStatCostTxt = ITEMS_GetItemStatCostTxtInline(STATS_DURABILITY);
+        WriteClampedValueToBitBuffer(pBitBuffer, Stats::StatsEx::StatsGetCurrentStat(pItemUnit, STATS_DURABILITY, 0) + pStatCostTxt->saveAdd[0], pStatCostTxt->saveBits[0]);
       }
-    } else if (ITEMSIsA(pItemUnit, ITEMTYPE_Gold)) {
-      const int nGold = Stats::StatsEx::StatsGetCurrentStat(pItemUnit, UNITSTAT_gold, 0);
+    } else if (ITEMSIsA(pItemUnit, ITEMTYPE_GOLD)) {
+      const int nGold = Stats::StatsEx::StatsGetCurrentStat(pItemUnit, STATS_GOLD, 0);
       ITEMS_WriteBitsInline(pBitBuffer, nGold >= 0x1000, 1);
       WriteClampedValueToBitBuffer(pBitBuffer, nGold, nGold >= 0x1000 ? 32 : 12);
     }
 
     if (IsStackable(pItemUnit)) {
-      ITEMS_WriteBitsInline(pBitBuffer, Stats::StatsEx::StatsGetCurrentStat(pItemUnit, UNITSTAT_quantity, 0), 9);
+      ITEMS_WriteBitsInline(pBitBuffer, Stats::StatsEx::StatsGetCurrentStat(pItemUnit, STATS_QUANTITY, 0), 9);
     }
 
-    if (ITEM_GetItemData_eD2ItemFlagInline(pItemUnit) & ITEMFLAG_SOCKETED) {
-      D2ItemStatCostTxt* pStatCostTxt = ITEMS_GetItemStatCostTxtInline(UNITSTAT_item_numsockets);
-      ITEMS_WriteBitsInline(pBitBuffer, Stats::StatsEx::GetUnitStat(pItemUnit, UNITSTAT_item_numsockets, 0), pStatCostTxt->saveBits[0]);
+    if (ITEM_GetItemData_eD2ItemFlagInline(pItemUnit) & ITEM_FLAG_SOCKETED) {
+      D2ItemStatCostTxt* pStatCostTxt = ITEMS_GetItemStatCostTxtInline(STATS_ITEM_NUMSOCKETS);
+      ITEMS_WriteBitsInline(pBitBuffer, Stats::StatsEx::GetUnitStat(pItemUnit, STATS_ITEM_NUMSOCKETS, 0), pStatCostTxt->saveBits[0]);
     }
 
-    if (!pStatListEx && !(ITEM_GetItemData_eD2ItemFlagInline(pItemUnit) & ITEMFLAG_IDENTIFIED)) {
+    if (!pStatListEx && !(ITEM_GetItemData_eD2ItemFlagInline(pItemUnit) & ITEM_FLAG_IDENTIFIED)) {
       return;
     }
 
@@ -5748,7 +5748,7 @@ static void __stdcall SerializeComplexItem(D2UnitStrc * pItemUnit, D2BitBufferSt
     }
 
     BOOL bRuneword = FALSE;
-    if (ITEM_CheckItemDataFlagInline(pItemUnit, ITEMFLAG_RUNEWORD)) {
+    if (ITEM_CheckItemDataFlagInline(pItemUnit, ITEM_FLAG_RUNEWORD)) {
       ++nStatLists;
       bRuneword = TRUE;
     }
@@ -5756,9 +5756,9 @@ static void __stdcall SerializeComplexItem(D2UnitStrc * pItemUnit, D2BitBufferSt
     for (int32_t nList = -1; nList < nStatLists; ++nList) {
       D2StatListExStrc* pStatList = nullptr;
       if (nList < 0) {
-        pStatList = Stats::StatsEx::GetStatList(pItemUnit, STATE_none, 0x40);
+        pStatList = Stats::StatsEx::GetStatList(pItemUnit, UNIT_STATE_NONE, 0x40);
       } else if (bRuneword && nList == nStatLists - 1) {
-        pStatList = Stats::StatsEx::GetStatListByStateOrFlagsIfNotExists(pItemUnit, STATE_runeword, 0x40);
+        pStatList = Stats::StatsEx::StatsGetListWithStateOrFlag(pItemUnit, UNIT_STATE_RUNEWORD, 0x40);
       } else {
         pStatList = Stats::StatsEx::GetStatList(pItemUnit, aSetItemsStateList[nList], 0x2040);
         if (!pStatList) {
@@ -5784,7 +5784,7 @@ static void __stdcall SerializeComplexItem(D2UnitStrc * pItemUnit, D2BitBufferSt
               goto NoRecord;
             }
           }
-          if (nStatId < sgptDataTable->nTxtItemStatCostSize) {
+          if (nStatId < sgptDataTable->nNumStats) {
             pStatCostTxt = sgptDataTable->pTxtItemStatCost + nStatId;
           } else {
 NoRecord:
@@ -5801,13 +5801,13 @@ NoRecord:
           }
 
           ITEMS_WriteBitsInline(pBitBuffer, nStatId, 9);
-          if (nStatId <= (int)UNITSTAT_firemindam) {
-            if (nStatId != UNITSTAT_firemindam) {
-              if (nStatId == UNITSTAT_item_maxdamage_percent) {
+          if (nStatId <= (int)STATS_FIREMINDAM) {
+            if (nStatId != STATS_FIREMINDAM) {
+              if (nStatId == STATS_ITEM_MAXDAMAGE_PERCENT) {
                 ITEMS_WriteBitsInline(pBitBuffer, pStatCostTxt->saveAdd[0] + nValue, pStatCostTxt->saveBits[0]);
-                D2ItemStatCostTxt* pNextStatCostTxt = DATATBLS::ItemStats::ItemStatCostGetLine(UNITSTAT_item_mindamage_percent);
-                anStatSeenValues[UNITSTAT_item_mindamage_percent] = Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_item_mindamage_percent, 0);
-                ITEMS_WriteBitsInline(pBitBuffer, pNextStatCostTxt->saveAdd[0] + anStatSeenValues[UNITSTAT_item_mindamage_percent], pNextStatCostTxt->saveBits[0]);
+                D2ItemStatCostTxt* pNextStatCostTxt = DATATBLS::ItemStats::DataTablesGetStatsDesc(STATS_ITEM_MINDAMAGE_PERCENT);
+                anStatSeenValues[STATS_ITEM_MINDAMAGE_PERCENT] = Stats::StatsEx::GetBaseStatValue(pStatList, STATS_ITEM_MINDAMAGE_PERCENT, 0);
+                ITEMS_WriteBitsInline(pBitBuffer, pNextStatCostTxt->saveAdd[0] + anStatSeenValues[STATS_ITEM_MINDAMAGE_PERCENT], pNextStatCostTxt->saveBits[0]);
               } else {
                 if (pStatCostTxt->saveParamBits > 0) {
                   ITEMS_WriteBitsInline(pBitBuffer, wLayer, pStatCostTxt->saveParamBits);
@@ -5819,47 +5819,47 @@ NoRecord:
               }
             } else {
               ITEMS_WriteBitsInline(pBitBuffer, pStatCostTxt->saveAdd[0] + nValue, pStatCostTxt->saveBits[0]);
-              D2ItemStatCostTxt* pNextStatCostTxt = DATATBLS::ItemStats::ItemStatCostGetLine(UNITSTAT_firemaxdam);
-              anStatSeenValues[UNITSTAT_firemaxdam] = Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_firemaxdam, 0);
-              ITEMS_WriteBitsInline(pBitBuffer, pNextStatCostTxt->saveAdd[0] + anStatSeenValues[UNITSTAT_firemaxdam], pNextStatCostTxt->saveBits[0]);
+              D2ItemStatCostTxt* pNextStatCostTxt = DATATBLS::ItemStats::DataTablesGetStatsDesc(STATS_FIREMAXDAM);
+              anStatSeenValues[STATS_FIREMAXDAM] = Stats::StatsEx::GetBaseStatValue(pStatList, STATS_FIREMAXDAM, 0);
+              ITEMS_WriteBitsInline(pBitBuffer, pNextStatCostTxt->saveAdd[0] + anStatSeenValues[STATS_FIREMAXDAM], pNextStatCostTxt->saveBits[0]);
             }
           } else {
             switch (nStatId) {
-              case UNITSTAT_lightmindam: {
+              case STATS_LIGHTMINDAM: {
                 WriteClampedValueToBitBuffer(pBitBuffer, pStatCostTxt->saveAdd[0] + nValue, pStatCostTxt->saveBits[0]);
-                D2ItemStatCostTxt* pNextStatCostTxt = DATATBLS::ItemStats::ItemStatCostGetLine(UNITSTAT_lightmaxdam);
-                anStatSeenValues[UNITSTAT_lightmaxdam] = Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_lightmaxdam, 0);
-                WriteClampedValueToBitBuffer(pBitBuffer, pNextStatCostTxt->saveAdd[0] + anStatSeenValues[UNITSTAT_lightmaxdam], pNextStatCostTxt->saveBits[0]);
+                D2ItemStatCostTxt* pNextStatCostTxt = DATATBLS::ItemStats::DataTablesGetStatsDesc(STATS_LIGHTMAXDAM);
+                anStatSeenValues[STATS_LIGHTMAXDAM] = Stats::StatsEx::GetBaseStatValue(pStatList, STATS_LIGHTMAXDAM, 0);
+                WriteClampedValueToBitBuffer(pBitBuffer, pNextStatCostTxt->saveAdd[0] + anStatSeenValues[STATS_LIGHTMAXDAM], pNextStatCostTxt->saveBits[0]);
                 break;
               }
-              case UNITSTAT_magicmindam: {
+              case STATS_MAGICMINDAM: {
                 WriteClampedValueToBitBuffer(pBitBuffer, pStatCostTxt->saveAdd[0] + nValue, pStatCostTxt->saveBits[0]);
-                D2ItemStatCostTxt* pNextStatCostTxt = DATATBLS::ItemStats::ItemStatCostGetLine(UNITSTAT_magicmaxdam);
-                anStatSeenValues[UNITSTAT_magicmaxdam] = Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_magicmaxdam, 0);
-                WriteClampedValueToBitBuffer(pBitBuffer, pNextStatCostTxt->saveAdd[0] + anStatSeenValues[UNITSTAT_magicmaxdam], pNextStatCostTxt->saveBits[0]);
+                D2ItemStatCostTxt* pNextStatCostTxt = DATATBLS::ItemStats::DataTablesGetStatsDesc(STATS_MAGICMAXDAM);
+                anStatSeenValues[STATS_MAGICMAXDAM] = Stats::StatsEx::GetBaseStatValue(pStatList, STATS_MAGICMAXDAM, 0);
+                WriteClampedValueToBitBuffer(pBitBuffer, pNextStatCostTxt->saveAdd[0] + anStatSeenValues[STATS_MAGICMAXDAM], pNextStatCostTxt->saveBits[0]);
                 break;
               }
-              case UNITSTAT_coldmindam: {
+              case STATS_COLDMINDAM: {
                 WriteClampedValueToBitBuffer(pBitBuffer, pStatCostTxt->saveAdd[0] + nValue, pStatCostTxt->saveBits[0]);
-                D2ItemStatCostTxt* pNextStatCostTxt = DATATBLS::ItemStats::ItemStatCostGetLine(UNITSTAT_coldmaxdam);
-                anStatSeenValues[UNITSTAT_coldmaxdam] = Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_coldmaxdam, 0);
-                WriteClampedValueToBitBuffer(pBitBuffer, pNextStatCostTxt->saveAdd[0] + anStatSeenValues[UNITSTAT_coldmaxdam], pNextStatCostTxt->saveBits[0]);
-                pNextStatCostTxt = DATATBLS::ItemStats::ItemStatCostGetLine(UNITSTAT_coldlength);
-                anStatSeenValues[UNITSTAT_coldlength] = Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_coldlength, 0);
-                WriteClampedValueToBitBuffer(pBitBuffer, pNextStatCostTxt->saveAdd[0] + anStatSeenValues[UNITSTAT_coldlength], pNextStatCostTxt->saveBits[0]);
+                D2ItemStatCostTxt* pNextStatCostTxt = DATATBLS::ItemStats::DataTablesGetStatsDesc(STATS_COLDMAXDAM);
+                anStatSeenValues[STATS_COLDMAXDAM] = Stats::StatsEx::GetBaseStatValue(pStatList, STATS_COLDMAXDAM, 0);
+                WriteClampedValueToBitBuffer(pBitBuffer, pNextStatCostTxt->saveAdd[0] + anStatSeenValues[STATS_COLDMAXDAM], pNextStatCostTxt->saveBits[0]);
+                pNextStatCostTxt = DATATBLS::ItemStats::DataTablesGetStatsDesc(STATS_COLDLENGTH);
+                anStatSeenValues[STATS_COLDLENGTH] = Stats::StatsEx::GetBaseStatValue(pStatList, STATS_COLDLENGTH, 0);
+                WriteClampedValueToBitBuffer(pBitBuffer, pNextStatCostTxt->saveAdd[0] + anStatSeenValues[STATS_COLDLENGTH], pNextStatCostTxt->saveBits[0]);
                 break;
               }
-              case UNITSTAT_poisonmindam: {
+              case STATS_POISONMINDAM: {
                 WriteClampedValueToBitBuffer(pBitBuffer, pStatCostTxt->saveAdd[0] + nValue, pStatCostTxt->saveBits[0]);
-                D2ItemStatCostTxt* pNextStatCostTxt = DATATBLS::ItemStats::ItemStatCostGetLine(UNITSTAT_poisonmaxdam);
-                anStatSeenValues[UNITSTAT_poisonmaxdam] = Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_poisonmaxdam, 0);
-                WriteClampedValueToBitBuffer(pBitBuffer, pNextStatCostTxt->saveAdd[0] + anStatSeenValues[UNITSTAT_poisonmaxdam], pNextStatCostTxt->saveBits[0]);
-                pNextStatCostTxt = DATATBLS::ItemStats::ItemStatCostGetLine(UNITSTAT_poisonlength);
-                anStatSeenValues[UNITSTAT_poisonlength] = Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_poisonlength, 0);
-                WriteClampedValueToBitBuffer(pBitBuffer, pNextStatCostTxt->saveAdd[0] + anStatSeenValues[UNITSTAT_poisonlength], pNextStatCostTxt->saveBits[0]);
+                D2ItemStatCostTxt* pNextStatCostTxt = DATATBLS::ItemStats::DataTablesGetStatsDesc(STATS_POISONMAXDAM);
+                anStatSeenValues[STATS_POISONMAXDAM] = Stats::StatsEx::GetBaseStatValue(pStatList, STATS_POISONMAXDAM, 0);
+                WriteClampedValueToBitBuffer(pBitBuffer, pNextStatCostTxt->saveAdd[0] + anStatSeenValues[STATS_POISONMAXDAM], pNextStatCostTxt->saveBits[0]);
+                pNextStatCostTxt = DATATBLS::ItemStats::DataTablesGetStatsDesc(STATS_POISONLENGTH);
+                anStatSeenValues[STATS_POISONLENGTH] = Stats::StatsEx::GetBaseStatValue(pStatList, STATS_POISONLENGTH, 0);
+                WriteClampedValueToBitBuffer(pBitBuffer, pNextStatCostTxt->saveAdd[0] + anStatSeenValues[STATS_POISONLENGTH], pNextStatCostTxt->saveBits[0]);
                 break;
               }
-              case UNITSTAT_poison_count:
+              case STATS_POISON_COUNT:
                 break;
               default:
                 if (pStatCostTxt->saveParamBits > 0) {
@@ -5883,8 +5883,8 @@ NoRecord:
 
 // Serializes a single item unit to a bit buffer for network/save transmission. Writes the 0x4d4a item header (if pStatListEx present), item flags word, then delegates to SerializeComplexItem or SerializeSimpleItem based on COMPACT flag. Recursively serializes socketed child items when bAllItems is set. bIsCrude forces the CRUDE flag.
 // 1.14d mac: 00178e76
-void __fastcall SerializeItemToBitBuffer(D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2StatListExStrc * pStatListEx, BOOL bAllItems, BOOL bIsCrude) {
-    uint32_t dwFlags = !pUnit || UnitGetType(pUnit) != UNIT_ITEM || !pUnit->pUnitData.pUnitDataItem ? 0 : pUnit->pUnitData.pUnitDataItem->dwItemFlags;
+void __fastcall SerializeItemToBitBuffer(UNIT * pUnit, D2BitBufferStrc * pBitBuffer, D2StatListExStrc * pStatListEx, BOOL bAllItems, BOOL bIsCrude) {
+    uint32_t dwFlags = !pUnit || UnitGetType(pUnit) != UNIT_ITEM || !pUnit->uTypeData.pUnitDataItem ? 0 : pUnit->uTypeData.pUnitDataItem->dwItemFlags;
     dwFlags = dwFlags & 0xfff7ffff | 0x800000;
     D2ItemsTxt* txtLine = DATATBLS::ItemTbls::ItemsGetLine(!pUnit ? -1 : UnitGetClass(pUnit));
     if (!txtLine) {
@@ -5910,8 +5910,8 @@ void __fastcall SerializeItemToBitBuffer(D2UnitStrc * pUnit, D2BitBufferStrc * p
       SerializeComplexItem(pUnit, pBitBuffer, pStatListEx, bIsCrude);
     }
     if (!bIsCrude && bAllItems && pUnit->pInventory) {
-      for (D2UnitStrc* pNode = INVENTORY::Inventory::GetFirstItem(pUnit->pInventory); pNode; pNode = INVENTORY::Inventory::GetNextItem(pNode)) {
-        D2UnitStrc* pItem = INVENTORY::Inventory::GetCarriedItem(pNode);
+      for (UNIT* pNode = INVENTORY::Inventory::GetFirstItem(pUnit->pInventory); pNode; pNode = INVENTORY::Inventory::GetNextItem(pNode)) {
+        UNIT* pItem = INVENTORY::Inventory::GetCarriedItem(pNode);
         Fog::BitBuffer::BitBufferEndCurrentByte(pBitBuffer);
         SerializeItemToBitBuffer(pItem, pBitBuffer, pStatListEx, bAllItems, 0);
       }
@@ -5921,7 +5921,7 @@ void __fastcall SerializeItemToBitBuffer(D2UnitStrc * pUnit, D2BitBufferStrc * p
 }
 
 // 1.14d mac: 00178e20
-int32_t __stdcall SerializeItem(D2UnitStrc * pUnit, uint8_t * pBitStream, size_t nBitStreamSize, D2StatListExStrc * pStatListEx, BOOL bAllItems, BOOL bIsCrude) {
+int32_t __stdcall SerializeItem(UNIT * pUnit, uint8_t * pBitStream, size_t nBitStreamSize, D2StatListExStrc * pStatListEx, BOOL bAllItems, BOOL bIsCrude) {
     D2BitBufferStrc bitBuffer;
     Fog::BitBuffer::InitBitBuffer(&bitBuffer, pBitStream, (uint32_t)nBitStreamSize);
     SerializeItemToBitBuffer(pUnit, &bitBuffer, pStatListEx, bAllItems, bIsCrude);
@@ -5933,15 +5933,15 @@ int32_t __stdcall SerializeItem(D2UnitStrc * pUnit, uint8_t * pBitStream, size_t
     return nBitsWritten;
 }
 
-BOOL __stdcall Unknown2(D2UnitStrc * pUnit, D2UnitStrc * pItem) {
+BOOL __stdcall Unknown2(UNIT * pUnit, UNIT * pItem) {
     return 0;
 }
 
-BOOL __stdcall Unknown4(D2UnitStrc * pUnit, D2UnitStrc * pItem) {
+BOOL __stdcall Unknown4(UNIT * pUnit, UNIT * pItem) {
     return 0;
 }
 
-BOOL __stdcall Unknown5(D2UnitStrc * pUnit, D2UnitStrc * pItem) {
+BOOL __stdcall Unknown5(UNIT * pUnit, UNIT * pItem) {
     return 0;
 }
 

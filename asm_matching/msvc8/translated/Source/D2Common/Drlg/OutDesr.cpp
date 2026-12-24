@@ -2,7 +2,7 @@
 
 #include "Source/D2Common/Drlg/OutDesr.h"
 #include "Source/D2Common/DataTbls/LvlTbls.h"
-#include "Source/D2Common/Drlg/D2DrlgLevelStrc.h"
+#include "Source/D2Common/Drlg/DRLG_LEVEL.h"
 #include "Source/D2Common/Drlg/D2DrlgOrthStrc.h"
 #include "Source/D2Common/Drlg/Drlg.h"
 #include "Source/D2Common/Drlg/OutPlace.h"
@@ -121,7 +121,7 @@ namespace D2Common { namespace Drlg { namespace OutDesr {
 
 // Given an array of nVariants preset IDs, rolls the level seed to pick a starting index, then iterates all variants calling SpawnOutdoorLevelPreset for each. If bIterateFiles is set, expands each preset ID to all its LvlPrest file entries and spawns each file separately.
 // 1.14d mac: 00154308
-static void __stdcall sPlacePresetVariants(D2DrlgLevelStrc * pLevel, D2LvlPrestId * pLevelPrestIds, uint32_t nVariants, BOOL bIterateFiles) {
+static void __stdcall sPlacePresetVariants(DRLG_LEVEL * pLevel, D2LvlPrestId * pLevelPrestIds, uint32_t nVariants, BOOL bIterateFiles) {
     D2LvlPrestTxt* pLvlPrest;
     int nRandVariantIdx;
     int nFileIdx;
@@ -150,11 +150,11 @@ static void __stdcall sPlacePresetVariants(D2DrlgLevelStrc * pLevel, D2LvlPrestI
 }
 
 // Places the Lut Gholein exit preset in Act 2 desert levels. Searches the outdoor room linked list for the town connection (level 0x28), then spawns the appropriate exit preset (0x16A or 0x16B) based on the connection direction.
-void __fastcall PlaceAct2CanyonExitPresets(D2DrlgLevelStrc * pLevel) {
+void __fastcall PlaceAct2CanyonExitPresets(DRLG_LEVEL * pLevel) {
     D2DrlgLevelDataWildernessLevel* pLevelData = pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData;
     D2DrlgOrthStrc* pOutdoorRoom = pLevelData->pOrthData;
     while (pOutdoorRoom) {
-      if (pOutdoorRoom->pLink.pLevel->eD2LevelId == 0x28) {
+      if (pOutdoorRoom->pLink.pLevel->eLevelId == 0x28) {
         break;
       }
 
@@ -172,7 +172,7 @@ void __fastcall PlaceAct2CanyonExitPresets(D2DrlgLevelStrc * pLevel) {
     Outdoors::SpawnOutdoorLevelPresetEx(pLevel, pLevelData->nGridCoordsWidth - 1, 0, 0x16a, -1, 0);
 }
 
-static void sPlaceCliffs(D2DrlgLevelStrc * pLevel) {
+static void sPlaceCliffs(DRLG_LEVEL * pLevel) {
     // Static local variables (originally global data)
     static uint32_t gaCliffWallGridOffsets[160] = {
     0x178,
@@ -348,16 +348,16 @@ static void sPlaceCliffs(D2DrlgLevelStrc * pLevel) {
 }
 
 // 1.14d mac: 0015408c
-static void sAddAct124SecondaryBorderSubId213(D2DrlgLevelStrc * pLevel) {
+static void sAddAct124SecondaryBorderSubId213(DRLG_LEVEL * pLevel) {
     Outdoors::AddAct124SecondaryBorder(pLevel, 2, 0x16c);
     Outdoors::AddAct124SecondaryBorder(pLevel, 1, 0x16c);
     Outdoors::AddAct124SecondaryBorder(pLevel, 3, 0x16c);
 }
 
 // 1.14d mac: 001540e3
-void __fastcall AddExits(D2DrlgLevelStrc * pLevel) {
+void __fastcall sAddTheExitsAndStuff(DRLG_LEVEL * pLevel) {
     int32_t nLine;
-    switch (pLevel->eD2LevelId) {
+    switch (pLevel->eLevelId) {
       case 0x29:
 
       case 0x2a:
@@ -379,8 +379,8 @@ void __fastcall AddExits(D2DrlgLevelStrc * pLevel) {
         }
     }
 
-    BOOL bSpawnResult = Outdoors::SpawnOutdoorLevelPreset(pLevel, nLine, -1, 0, 0xf);
-    if (!bSpawnResult) {
+    BOOL fDone = Outdoors::SpawnOutdoorLevelPreset(pLevel, nLine, -1, 0, 0xf);
+    if (!fDone) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xaa);
       exit(-1);
     }
@@ -388,7 +388,7 @@ void __fastcall AddExits(D2DrlgLevelStrc * pLevel) {
     return;
 }
 
-static void sPlaceFillsInRockyWaste(D2DrlgLevelStrc * pLevel) {
+static void sPlaceFillsInRockyWaste(DRLG_LEVEL * pLevel) {
     D2LvlPrestId nPresetId0[7];
     nPresetId0[0] = LVLPREST_ACT_2_DESERT_OASIS_1;
     nPresetId0[1] = 0x19b;
@@ -400,7 +400,7 @@ static void sPlaceFillsInRockyWaste(D2DrlgLevelStrc * pLevel) {
     sPlacePresetVariants(pLevel, nPresetId0, 7, 0);
 }
 
-static void sPlaceFillsInDryHills(D2DrlgLevelStrc * pLevel) {
+static void sPlaceFillsInDryHills(DRLG_LEVEL * pLevel) {
     D2LvlPrestId nPresetId0[8];
     nPresetId0[4] = 0x18b;
     nPresetId0[5] = 0x19b;
@@ -415,14 +415,14 @@ static void sPlaceFillsInDryHills(D2DrlgLevelStrc * pLevel) {
 }
 
 // Places Act 2 desert scenery variant presets (0x18C and 0x18D) using the PlacePresetVariants system. Simple wrapper that configures the preset ID array and delegates.
-static inline void sPlaceAct2DesertVariants(D2DrlgLevelStrc * pLevel) {
+static inline void sPlaceAct2DesertVariants(DRLG_LEVEL * pLevel) {
     D2LvlPrestId nPresetId0[2];
     nPresetId0[0] = LVLPREST_ACT_2_DESERT_OASIS_2;
     nPresetId0[1] = 0x18d;
     sPlacePresetVariants(pLevel, nPresetId0, 2, 0);
 }
 
-static void sPlaceFillsInFarOasis(D2DrlgLevelStrc * pLevel) {
+static void sPlaceFillsInFarOasis(DRLG_LEVEL * pLevel) {
     D2LvlPrestId nPresetIds[4];
     D2LvlPrestId nPresetIdBonus[1];
     nPresetIds[0] = LVLPREST_ACT_2_DESERT_RUINS_08X08;
@@ -435,7 +435,7 @@ static void sPlaceFillsInFarOasis(D2DrlgLevelStrc * pLevel) {
     sPlacePresetVariants(pLevel, nPresetIdBonus, 1, 1);
 }
 
-static void sPlaceRuinsInLostCity(D2DrlgLevelStrc * pLevel) {
+static void sPlaceRuinsInLostCity(DRLG_LEVEL * pLevel) {
     D2LvlPrestId nPresetId0[4];
     nPresetId0[0] = LVLPREST_ACT_2_DESERT_RUINS_ELDER;
     nPresetId0[1] = 0x198;
@@ -444,7 +444,7 @@ static void sPlaceRuinsInLostCity(D2DrlgLevelStrc * pLevel) {
     sPlacePresetVariants(pLevel, nPresetId0, 4, 0);
 }
 
-static void sPlaceFillsInLostCity(D2DrlgLevelStrc * pLevel) {
+static void sPlaceFillsInLostCity(DRLG_LEVEL * pLevel) {
     D2LvlPrestId nPresetId0[6];
     nPresetId0[0] = LVLPREST_ACT_2_DESERT_OASIS_1;
     nPresetId0[1] = 400;
@@ -457,7 +457,7 @@ static void sPlaceFillsInLostCity(D2DrlgLevelStrc * pLevel) {
     sPlacePresetVariants(pLevel, nPresetId0 + 5, 1, 1);
 }
 
-static void sPlaceTombEntriesInCanyon(D2DrlgLevelStrc * pLevel) {
+static void sPlaceTombEntriesInCanyon(DRLG_LEVEL * pLevel) {
     for (int i = 0; i < (int)(sizeof(gaTombCanyonPresetOffsets.aTombEntries) / sizeof(gaTombCanyonPresetOffsets.aTombEntries[0])); i++) {
       const D2TombCanyonPresetStrc* pEntry = &gaTombCanyonPresetOffsets.aTombEntries[i];
       Outdoors::SpawnOutdoorLevelPresetEx(pLevel, pEntry->nX, pEntry->nY, pEntry->nPresetId, pEntry->nVariant, 0);
@@ -467,7 +467,7 @@ static void sPlaceTombEntriesInCanyon(D2DrlgLevelStrc * pLevel) {
 }
 
 // 1.14d mac: 00154277
-static void sPlaceFillsInCanyon(D2DrlgLevelStrc * pLevel) {
+static void sPlaceFillsInCanyon(DRLG_LEVEL * pLevel) {
     D2LvlPrestId nPresetId0[7];
     nPresetId0[0] = LVLPREST_ACT_2_DESERT_FILL_BONE_1;
     nPresetId0[1] = 0x192;
@@ -482,22 +482,22 @@ static void sPlaceFillsInCanyon(D2DrlgLevelStrc * pLevel) {
 
 // DRLG outdoor-level generator dispatcher for Act 2 wilderness levels. Applies common outdoor setup (SetOutGridLinkFlags, PlaceAct1245OutdoorBorders) then switches on pLevel->eD2LevelId to run the per-level placement for Rocky Waste (0x29), Dry Hills (0x2a), Far Oasis (0x2b), Lost City (0x2c), Canyon of the Magi (0x2e), etc.: placing cliffs/ruins/tomb-entries/preset variants, secondary borders, exits, waypoints, Act1/2 shrines, and level-specific fills. Level 0x86 spawns an extra outdoor preset. Out-of-range/intermediate ids fall through to a no-op return.
 // 1.14d mac: 00153bbc
-void __fastcall InitAct2OutdoorLevel(D2DrlgLevelStrc * pLevel) {
+void __fastcall InitAct2OutdoorLevel(DRLG_LEVEL * pLevel) {
     D2LvlPrestId nPresetId0[2];
     OutPlace::SetOutGridLinkFlags(pLevel);
     OutPlace::PlaceAct1245OutdoorBorders(pLevel);
-    switch (pLevel->eD2LevelId) {
+    switch (pLevel->eLevelId) {
       case 0x29:
         PlaceAct2CanyonExitPresets(pLevel);
       sAddAct124SecondaryBorderSubId213(pLevel);
-      AddExits(pLevel);
+      sAddTheExitsAndStuff(pLevel);
       Outdoors::SpawnAct12Shrines(pLevel, 5);
       sPlaceFillsInRockyWaste(pLevel);
       return;
       case 0x2a:
         sPlaceCliffs(pLevel);
       sAddAct124SecondaryBorderSubId213(pLevel);
-      AddExits(pLevel);
+      sAddTheExitsAndStuff(pLevel);
       Outdoors::SpawnAct12Waypoint(pLevel);
       Outdoors::SpawnAct12Shrines(pLevel, 5);
       sPlaceFillsInDryHills(pLevel);
@@ -505,7 +505,7 @@ void __fastcall InitAct2OutdoorLevel(D2DrlgLevelStrc * pLevel) {
       case 0x2b:
         sPlaceCliffs(pLevel);
       sAddAct124SecondaryBorderSubId213(pLevel);
-      AddExits(pLevel);
+      sAddTheExitsAndStuff(pLevel);
       sPlaceAct2DesertVariants(pLevel);
       Outdoors::SpawnAct12Waypoint(pLevel);
       Outdoors::SpawnAct12Shrines(pLevel, 5);
@@ -514,14 +514,14 @@ void __fastcall InitAct2OutdoorLevel(D2DrlgLevelStrc * pLevel) {
       case 0x2c:
         sPlaceCliffs(pLevel);
       sAddAct124SecondaryBorderSubId213(pLevel);
-      AddExits(pLevel);
+      sAddTheExitsAndStuff(pLevel);
       sPlaceRuinsInLostCity(pLevel);
       Outdoors::SpawnAct12Waypoint(pLevel);
       Outdoors::SpawnAct12Shrines(pLevel, 5);
       sPlaceFillsInLostCity(pLevel);
       return;
       case 0x2d:
-        AddExits(pLevel);
+        sAddTheExitsAndStuff(pLevel);
       return;
       case 0x2e:
         sPlaceTombEntriesInCanyon(pLevel);

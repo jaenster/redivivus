@@ -11,7 +11,7 @@
 
 #include "Source/globals/globals.h"
 #include "Source/D2Client/D2BattleNetEventCallbackTable.h"
-#include "Source/D2Client/D2ClientStrc.h"
+#include "Source/D2Client/SCLIENT.h"
 #include "Source/D2Client/Game/Game/SGAMEDATA.h"
 #include "Source/D2Common/D2UnitStrc.h"
 #include "Source/D2Common/Inventory/Inventory.h"
@@ -46,7 +46,7 @@ int32_t SendBytes(TestPlayer & tPlayer, const std::vector<uint8_t> & aBytes) {
 }
 
 int32_t TradeState(const TestPlayer & tPlayer) {
-    return D2Common::Units::GetPlayerData(tPlayer.pUnit)->dwTradeState;
+    return D2Common::Units::UnitGetPlayerInfo(tPlayer.pUnit)->dwTradeState;
 }
 
 }  // namespace harness_clients
@@ -55,13 +55,13 @@ using namespace harness_clients;
 
 TEST_CASE("harness: SystemMsgScope lets 0x01 and 0xFD reach the system-info source, and hands the table back") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2BattleNetEventCallbackTable * pRealm = BattleNetServerService;
+    D2BattleNetEventCallbackTable * pRealm = pEventCallbackTable;
     const BOOL bIsBnet = IsBattleNetServer;
     {
         EngineTest::SystemMsgScope tScope;
-        REQUIRE(BattleNetServerService != nullptr);
-        CHECK(BattleNetServerService->fpReserved2_systemMsg != nullptr);
-        CHECK(BattleNetServerService->fpServerLogMessage != nullptr);
+        REQUIRE(pEventCallbackTable != nullptr);
+        CHECK(pEventCallbackTable->fpReserved2_systemMsg != nullptr);
+        CHECK(pEventCallbackTable->fpServerLogMessage != nullptr);
         CHECK(tScope.Calls() == 0);
         // ProcessClientMessageSystem: subtypes 0x01 and 0xFD ask fpReserved2_systemMsg for the 0xFF01
         // reply; 0xFA and 0xFC only look the client's address up; 0xFB also kills the connection.
@@ -78,14 +78,14 @@ TEST_CASE("harness: SystemMsgScope lets 0x01 and 0xFD reach the system-info sour
         SendSystem(0x7ffffff0u, 0x02);
         CHECK(tScope.Calls() == 2);
     }
-    CHECK(BattleNetServerService == pRealm);
+    CHECK(pEventCallbackTable == pRealm);
     CHECK(IsBattleNetServer == bIsBnet);
     try {
         EngineTest::SystemMsgScope tScope;
         throw std::runtime_error("a failed REQUIRE");
     } catch (const std::runtime_error &) {
     }
-    CHECK(BattleNetServerService == pRealm);
+    CHECK(pEventCallbackTable == pRealm);
     std::vector<uint8_t> a = EngineTest::SystemMsgScope::Message(0x01020304u, 0xfd);
     REQUIRE(a.size() == 16);
     CHECK(a[0] == 0x04);
@@ -130,21 +130,21 @@ TEST_CASE("harness: PickUpDuringTrade puts a ground item on the cursor with a tr
     CHECK(SendBytes(tA, {0x13, 0, 0, 0, 0, (uint8_t)nB, (uint8_t)(nB >> 8), (uint8_t)(nB >> 16), (uint8_t)(nB >> 24)}) == 0);
     CHECK(SendBytes(tB, {0x4f, 3, 0, 0, 0, 0, 0}) == 0);
     REQUIRE(TradeState(tA) == 3);
-    eD2UnitType eType = UNIT_COUNT;
+    UNIT_TYPE eType = NUM_UNITTYPE;
     uint32_t nGuid = 0;
     const BOOL bBusy = D2Game::UNIT::SUnit::GetInteractInfo(tA.pUnit, &eType, &nGuid);
     REQUIRE(bBusy);
-    D2UnitStrc * pItem = d2game_items::GroundItem("hp1");
+    UNIT * pItem = d2game_items::GroundItem("hp1");
     REQUIRE(pItem != nullptr);
     // PickToCursor returns at once while GetPlayerTradeTickOrBusy is nonzero.
     CHECK_FALSE(d2game_items::PickUp(tA.pUnit, pItem));
-    CHECK(UnitGetMode(pItem) == eD2ItemAnimMode_ns::Ground);
+    CHECK(UnitGetMode(pItem) == ITEM_MODE_GROUND);
     CHECK(EngineTest::PickUpDuringTrade(tA.pGame, tA.pUnit, pItem));
     CHECK(D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(tA.pUnit->pInventory) == pItem);
     // PickToCursor sets the cursor mode (4) on the item.
-    CHECK(UnitGetMode(pItem) == 4);
+    CHECK(UnitGetMode(pItem) == ITEM_MODE_HAND);
     CHECK(TradeState(tA) == 3);
-    eD2UnitType eAfter = UNIT_COUNT;
+    UNIT_TYPE eAfter = NUM_UNITTYPE;
     uint32_t nAfter = 0;
     CHECK(D2Game::UNIT::SUnit::GetInteractInfo(tA.pUnit, &eAfter, &nAfter) == bBusy);
     CHECK(eAfter == eType);
@@ -158,15 +158,15 @@ TEST_CASE("harness: SettleItemCommands clears the commands a GiveItem leaves que
     TestPlayer tPlayer(0, "hsettle1");
     REQUIRE(tPlayer.Ok());
     EngineTest::SettleItemCommands(tPlayer.pGame, tPlayer.pUnit);
-    D2UnitStrc * pItem = d2game_items::GiveItem(tPlayer.pUnit, "hp1", 0, 0, true);
+    UNIT * pItem = d2game_items::GiveItem(tPlayer.pUnit, "hp1", 0, 0, true);
     REQUIRE(pItem != nullptr);
     // PickToCursor set ITEMCMD_CURSOR_PICKUP_ITEM and queued the item on the update list.
-    CHECK(D2Common::ITEMS::Items::CheckItemDataD2ItemCmd(pItem, ITEMCMD_CURSOR_PICKUP_ITEM) != 0);
+    CHECK(D2Common::ITEMS::Items::ITEMSDataTestCmdFlags(pItem, ITEMCMD_CURSOR_PICKUP_ITEM) != 0);
     CHECK(D2Common::INVENTORY::Inventory::GetUpdates(tPlayer.pUnit->pInventory) != nullptr);
     EngineTest::SettleItemCommands(tPlayer.pGame, tPlayer.pUnit);
     // ClearFlagsAndCommands clears every command but ITEMCMD_DELETE (1), which the item lacks;
     // FreeUpdatesFromInventory empties the list. The item stays in the grid.
     CHECK((uint32_t)D2Common::ITEMS::Items::GetItemDataD2ItemCmd(pItem) == 0);
     CHECK(D2Common::INVENTORY::Inventory::GetUpdates(tPlayer.pUnit->pInventory) == nullptr);
-    CHECK(UnitGetMode(pItem) == eD2ItemAnimMode_ns::Container);
+    CHECK(UnitGetMode(pItem) == ITEM_MODE_INVGRID);
 }

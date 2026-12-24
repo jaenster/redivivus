@@ -31,21 +31,21 @@ struct SavedTarget {
 
 // CalcPath from pMon's dynamic path toward pTarget (path type 2, toward), returning the target
 // cell it stored in tSavedTargetCoord; the path's own fields are put back afterwards.
-SavedTarget AimAt(D2UnitStrc * pMon, D2UnitStrc * pTarget) {
+SavedTarget AimAt(UNIT * pMon, UNIT * pTarget) {
     D2DynamicPathStrc * p = pMon->pPath.pDynamicPath;
-    const int nType = p->ePathType;
-    const uint32_t nFlags = p->nFlags;
-    p->ePathType = 2;
-    p->nFlags &= ~(0x800u | 0x1000u);
-    p->pTargetUnit = pTarget;
+    const int nType = p->eType;
+    const uint32_t nFlags = p->dwFlags;
+    p->eType = 2;
+    p->dwFlags &= ~(0x800u | 0x1000u);
+    p->hTarget = pTarget;
     p->tSavedTargetCoord.nX = 0;
     p->tSavedTargetCoord.nY = 0;
     Dyn::CalcPath(p, pMon, 1);
     SavedTarget t = {p->tSavedTargetCoord.nX, p->tSavedTargetCoord.nY};
-    p->pTargetUnit = nullptr;
-    p->ePathType = nType;
-    p->nFlags = nFlags;
-    p->dwPathPoints = 0;
+    p->hTarget = nullptr;
+    p->eType = nType;
+    p->dwFlags = nFlags;
+    p->nPathLength = 0;
     p->nPathPointIndex = 0;
     return t;
 }
@@ -54,35 +54,35 @@ SavedTarget AimAt(D2UnitStrc * pMon, D2UnitStrc * pTarget) {
 // toward (nTx, nTy) with walls (collision flag 1) at (nTx, nTy) and (nWx, nWy). The path tests
 // only flag 1 on the single cell (pattern none, which also adds and removes no collision of the
 // walker's own). Returns tSavedTargetCoord; puts everything back.
-SavedTarget AroundWall(D2UnitStrc * pMon, int nTx, int nTy, int nWx, int nWy) {
+SavedTarget AroundWall(UNIT * pMon, int nTx, int nTy, int nWx, int nWy) {
     D2DynamicPathStrc * p = pMon->pPath.pDynamicPath;
-    D2RoomStrc * pRoom = p->pRoom;
-    const int nType = p->ePathType;
-    const uint32_t nFlags = p->nFlags;
+    ROOM * pRoom = p->pRoom;
+    const int nType = p->eType;
+    const uint32_t nFlags = p->dwFlags;
     const eD2CollisionShapeType ePattern = p->nCollisionPattern;
     const int nMask = p->nMoveTestCollisionMask;
     D2Common::Collision::AddCollision(pRoom, nTx, nTy, (eCollisionFlags)1);
     D2Common::Collision::AddCollision(pRoom, nWx, nWy, (eCollisionFlags)1);
-    p->ePathType = 2;
-    p->nFlags = (nFlags & ~0x800u) | 0x1000u;
+    p->eType = 2;
+    p->dwFlags = (nFlags & ~0x800u) | 0x1000u;
     p->nCollisionPattern = COLLISION_PATTERN_NONE;
     p->nMoveTestCollisionMask = 1;
-    p->pTargetUnit = nullptr;
+    p->hTarget = nullptr;
     p->tTargetCoord.nX = (uint16_t)nTx;
     p->tTargetCoord.nY = (uint16_t)nTy;
     p->tSavedTargetCoord.nX = 0;
     p->tSavedTargetCoord.nY = 0;
-    pMon->eUnitType = UNIT_PLAYER;
+    pMon->eType = UNIT_PLAYER;
     Dyn::CalcPath(p, pMon, 1);
-    pMon->eUnitType = UNIT_MONSTER;
+    pMon->eType = UNIT_MONSTER;
     SavedTarget t = {p->tSavedTargetCoord.nX, p->tSavedTargetCoord.nY};
     D2Common::Collision::RemoveCollision(pRoom, nWx, nWy, 1);
     D2Common::Collision::RemoveCollision(pRoom, nTx, nTy, 1);
-    p->ePathType = nType;
-    p->nFlags = nFlags;
+    p->eType = nType;
+    p->dwFlags = nFlags;
     p->nCollisionPattern = ePattern;
     p->nMoveTestCollisionMask = nMask;
-    p->dwPathPoints = 0;
+    p->nPathLength = 0;
     p->nPathPointIndex = 0;
     return t;
 }
@@ -92,9 +92,9 @@ SavedTarget AroundWall(D2UnitStrc * pMon, int nTx, int nTy, int nWx, int nWy) {
 // room seeds, which spawning advances and the scope does not restore, are put back so later
 // cases spawn as they would without this one.
 struct RestoresGround {
-    std::vector<std::pair<D2RoomStrc *, D2SeedStrc>> tSeeds;
+    std::vector<std::pair<ROOM *, D2SeedStrc>> tSeeds;
     RestoresGround() {
-        for (D2RoomStrc * r : D2cActRooms()) {
+        for (ROOM * r : D2cActRooms()) {
             tSeeds.push_back(std::make_pair(r, r->sSeed));
         }
     }
@@ -111,14 +111,14 @@ struct RestoresGround {
 
 D2cTestUnit * Door(int nX, int nY, int nOrientation) {
     D2cTestUnit * t = D2cMakeUnitAt(UNIT_OBJECT, nX, nY);
-    t->objTxt.IsDoor = 1;
+    t->objTxt.UnitIsDoor = 1;
     t->objTxt.Orientation = (uint8_t)nOrientation;
     return t;
 }
 
 }  // namespace c6path
 
-// sResolveTargetPosition takes the target unit's cell; for a door (objects.txt IsDoor) it aims
+// sResolveTargetPosition takes the target unit's cell; for a door (objects.txt UnitIsDoor) it aims
 // two subtiles past it on the side the unit stands (AimAtDoorSide): along y for orientation 1,
 // along x otherwise, minus 2 when the unit is before the door, plus 2 when not. Another object
 // and an item are aimed at as they stand.
@@ -130,7 +130,7 @@ TEST_CASE("d2common: c6 path a path at a door aims two subtiles to the walker's 
     REQUIRE(D2cSpawnBase().bFound);
     const int bx = D2cSpawnBase().nX;
     const int by = D2cSpawnBase().nY;
-    D2UnitStrc * pMon = D2cSpawnMonster(kZombie1, 3, 2);
+    UNIT * pMon = D2cSpawnMonster(kZombie1, 3, 2);
     REQUIRE(pMon != nullptr);
     REQUIRE(D2cX(pMon) == bx + 3);
     REQUIRE(D2cY(pMon) == by + 2);
@@ -187,7 +187,7 @@ TEST_CASE("d2common: c6 path a player's blocked target steps aside and extends e
     REQUIRE(D2cSpawnBase().bFound);
     const int bx = D2cSpawnBase().nX;
     const int by = D2cSpawnBase().nY;
-    D2UnitStrc * pMon = D2cSpawnMonster(kZombie1, 4, 2);
+    UNIT * pMon = D2cSpawnMonster(kZombie1, 4, 2);
     REQUIRE(pMon != nullptr);
     REQUIRE(D2cX(pMon) == bx + 4);
     REQUIRE(D2cY(pMon) == by + 2);
@@ -207,7 +207,7 @@ TEST_CASE("d2common: c6 path a player's blocked target steps aside and extends w
     REQUIRE(D2cSpawnBase().bFound);
     const int bx = D2cSpawnBase().nX;
     const int by = D2cSpawnBase().nY;
-    D2UnitStrc * pMon = D2cSpawnMonster(kZombie1, 4, 2);
+    UNIT * pMon = D2cSpawnMonster(kZombie1, 4, 2);
     REQUIRE(pMon != nullptr);
     REQUIRE(D2cX(pMon) == bx + 4);
     REQUIRE(D2cY(pMon) == by + 2);

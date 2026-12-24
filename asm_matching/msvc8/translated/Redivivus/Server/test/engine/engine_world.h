@@ -17,16 +17,16 @@
 
 struct D2BattleNetEventCallbackTable;
 struct D2BNetSystemInfoStrc;
-struct D2ClientStrc;
-struct D2DrlgActStrc;
-struct D2DrlgLevelStrc;
+struct SCLIENT;
+struct ACT;
+struct DRLG_LEVEL;
 struct D2InactiveUnitListStrc;
 struct D2MissilesTxt;
 struct D2MonStats2Txt;
 struct D2MonStatsTxt;
 struct D2SkillsTxt;
-struct D2RoomStrc;
-struct D2UnitStrc;
+struct ROOM;
+struct UNIT;
 struct D2MonsterRegionStrc;
 struct SGAMEDATA;
 
@@ -55,7 +55,7 @@ public:
 
 private:
     struct Saved {
-        D2RoomStrc * pRoom;
+        ROOM * pRoom;
         int32_t nX;
         int32_t nY;
         uint8_t aSeed[8];
@@ -80,7 +80,7 @@ constexpr int32_t kSpawnAtWaypoint = 0xd;
 // client to load the act, and Ok() is false for it.
 class WildernessScope {
 public:
-    WildernessScope(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, int32_t eLevel, int32_t nSpawnMasks = kSpawnDefault);
+    WildernessScope(::SGAMEDATA * pGame, UNIT * pPlayer, int32_t eLevel, int32_t nSpawnMasks = kSpawnDefault);
     WildernessScope(const D2GamePlayersTest::TestPlayer & tPlayer, int32_t eLevel, int32_t nSpawnMasks = kSpawnDefault);
     ~WildernessScope();
     WildernessScope(const WildernessScope &) = delete;
@@ -88,7 +88,7 @@ public:
 
     // The player stands in a room of the asked level.
     bool Ok() const { return m_bMoved; }
-    D2RoomStrc * Room() const;
+    ROOM * Room() const;
     int32_t X() const;
     int32_t Y() const;
 
@@ -96,9 +96,9 @@ private:
     void Enter(int32_t eLevel, int32_t nSpawnMasks);
 
     ::SGAMEDATA * m_pGame = nullptr;
-    D2UnitStrc * m_pPlayer = nullptr;
-    D2ClientStrc * m_pClient = nullptr;
-    D2RoomStrc * m_pHomeRoom = nullptr;
+    UNIT * m_pPlayer = nullptr;
+    SCLIENT * m_pClient = nullptr;
+    ROOM * m_pHomeRoom = nullptr;
     int32_t m_nHomeX = 0;
     int32_t m_nHomeY = 0;
     uint32_t m_nHomeFlagsEx = 0;
@@ -107,24 +107,24 @@ private:
 };
 
 // The room the player's client stands in, and its level, as the engine sees them.
-int32_t PlayerLevel(D2UnitStrc * pPlayer);
+int32_t PlayerLevel(UNIT * pPlayer);
 // Whether the game has an active room at subtile (nX, nY), searched from pNear and its neighbours
 // (DungeonFindRoomGame): what a unit needs to be placed or to path there.
-bool RoomLoadedAt(D2RoomStrc * pNear, int32_t nX, int32_t nY);
+bool RoomLoadedAt(ROOM * pNear, int32_t nX, int32_t nY);
 
 // The monster region of a level (pGame->pMonsterRegion, made for every levels.txt row when the game
 // was created) and a room the spawner reads it through. The spawn paths that roll a monster from the
 // region (SpawnMonster codes 2 and 3, the random spawns) look the region up by the room's populated
-// level (GetLevelIdFromPopulatedRoom), which is LEVEL_None, and so no region, for a town room.
+// level (GetLevelIdFromPopulatedRoom), which is LEVEL_ID_NONE, and so no region, for a town room.
 D2MonsterRegionStrc * MonsterRegion(::SGAMEDATA * pGame, int32_t eLevel);
 // A room of eLevel in a populated level with a monster region that can roll a monster, and a free
 // spot in it; null when the level is a town or its act could not be loaded. The room is activated
 // as SpawnUnit activates one, without a player in it.
-D2RoomStrc * PopulatedRoom(::SGAMEDATA * pGame, int32_t eLevel, int32_t * pX, int32_t * pY);
+ROOM * PopulatedRoom(::SGAMEDATA * pGame, int32_t eLevel, int32_t * pX, int32_t * pY);
 
-// The first object in pRoom or its adjacent rooms whose objects.txt OperateFn is nOperateFn (23 is
+// The first object in pRoom or its adjacent rooms whose objects.txt bOperateFunction is nOperateFn (23 is
 // the waypoint), null when there is none.
-D2UnitStrc * FindObjectNear(D2RoomStrc * pRoom, int32_t nOperateFn);
+UNIT * FindObjectNear(ROOM * pRoom, int32_t nOperateFn);
 constexpr int32_t kOperateFnWaypoint = 23;
 
 // Populates pRoom and its adjacent rooms as the server populates a newly activated room
@@ -136,7 +136,7 @@ constexpr int32_t kOperateFnWaypoint = 23;
 // which advance; what spawns besides the presets differs between runs in different orders.
 class PopulateScope {
 public:
-    PopulateScope(::SGAMEDATA * pGame, D2RoomStrc * pRoom);
+    PopulateScope(::SGAMEDATA * pGame, ROOM * pRoom);
     ~PopulateScope();
     PopulateScope(const PopulateScope &) = delete;
     PopulateScope & operator=(const PopulateScope &) = delete;
@@ -150,7 +150,7 @@ private:
         std::vector<uint8_t> aBytes;
     };
     ::SGAMEDATA * m_pGame = nullptr;
-    std::vector<D2RoomStrc *> m_aRooms;
+    std::vector<ROOM *> m_aRooms;
     std::vector<Region> m_aRegions;
     std::set<std::pair<int32_t, uint32_t>> m_tBefore;
     RoomSeedScope m_tSeeds;
@@ -162,7 +162,7 @@ std::set<std::pair<int32_t, uint32_t>> GameUnits(::SGAMEDATA * pGame);
 void FreeUnitsExcept(::SGAMEDATA * pGame, const std::set<std::pair<int32_t, uint32_t>> & tKeep);
 
 // Runs the scope's joins as a server without a Battle.net realm: InitAsBnetServer(null), which the
-// engine's open-game mode sets (BattleNetServerService and IsBattleNetServer both cleared), so
+// engine's open-game mode sets (pEventCallbackTable and IsBattleNetServer both cleared), so
 // IsValidChecks skips the realm's token lookup. The destructor hands the realm table back through
 // InitAsBnetServer.
 class NoBattleNetScope {
@@ -212,20 +212,20 @@ public:
     // unused items); returns how many ran.
     int32_t RunUntilPeriod(uint32_t nPeriod);
     // Keeps a room activated after the scope began as the pinned ones: not freed, not populated.
-    void Pin(D2RoomStrc * pRoom);
+    void Pin(ROOM * pRoom);
     // Whether pRoom is pinned: active when the scope began, or Pin()ned since.
-    bool Pinned(D2RoomStrc * pRoom) const;
+    bool Pinned(ROOM * pRoom) const;
     // Whether pRoom is still on its act's active room list (FreeIdleRooms takes it off).
-    bool RoomActive(D2DrlgActStrc * pAct, D2RoomStrc * pRoom) const;
+    bool RoomActive(ACT * pAct, ROOM * pRoom) const;
 
 private:
     struct PinnedRoom {
-        D2RoomStrc * pRoom;
+        ROOM * pRoom;
         int32_t nIdleTicks;
         int32_t nFlags;
     };
     struct PinnedLevel {
-        D2DrlgLevelStrc * pLevel;
+        DRLG_LEVEL * pLevel;
         int32_t nInactiveFrames;
     };
     struct Region {
@@ -255,7 +255,7 @@ D2MissilesTxt * MissilesRow(int32_t nMissile);
 
 // Saves a txt row's bytes when made and writes them back when destroyed, also when a REQUIRE throws:
 // a case edits the row through Row() for the scope. T must be complete where the scope is made.
-//   EngineTest::TxtRowScope<D2SkillsTxt> tRow(EngineTest::SkillsRow(SKILL_FireBolt));
+//   EngineTest::TxtRowScope<D2SkillsTxt> tRow(EngineTest::SkillsRow(SKILL_FIREBOLT));
 //   tRow.Row()->wSrvStartFunc = 0;
 template <typename T>
 class TxtRowScope {
@@ -308,7 +308,7 @@ private:
 // AiGeneral::GetOwnerUnit looks the owner up through, then StoreOwner (the owner info and the
 // UNITFLAGEX_STOREOWNERINFO bit SUnit::GetOwnerUnit tests). A monster owner also gets the monster on
 // its minion list (AddMinionToList), as a boss's minions are. Freeing the units undoes it.
-void SetMonsterOwner(::SGAMEDATA * pGame, D2UnitStrc * pMonster, D2UnitStrc * pOwner);
+void SetMonsterOwner(::SGAMEDATA * pGame, UNIT * pMonster, UNIT * pOwner);
 
 // Puts the realm's callback table back with a system-info source while in scope, so a 0x01 or 0xFD
 // system message reaches ProcessClientMessageSystem's 0xFF01 reply (it needs fpReserved2_systemMsg
@@ -340,19 +340,19 @@ private:
 // interaction): PickToCursor refuses then (GetPlayerTradeTickOrBusy is nonzero while
 // bInteracting is set). The interaction and the cutscene flag are taken off for the pick-up and put
 // back after, so the trade stays open with the item on the cursor. True when the item is on it.
-bool PickUpDuringTrade(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2UnitStrc * pItem);
+bool PickUpDuringTrade(::SGAMEDATA * pGame, UNIT * pPlayer, UNIT * pItem);
 
 // A room of eLevel to spawn in and a free spot in it: PopulatedRoom's when the level has one, else
 // the level's entry room and the free spot Dungeon::SpawnUnit gives (the way InitLevel places a unit:
 // FindSpawnLocationInLevel, then GetFreeCoordinatesWithNeighboorRooms with mask 0x1c09), which also
 // serves a town or a level whose monster region rolls nothing. *pPopulated says which one it was.
-D2RoomStrc * SpawnRoom(::SGAMEDATA * pGame, int32_t eLevel, int32_t * pX, int32_t * pY, bool * pPopulated = nullptr);
+ROOM * SpawnRoom(::SGAMEDATA * pGame, int32_t eLevel, int32_t * pX, int32_t * pY, bool * pPopulated = nullptr);
 
 // The deferred inventory pass the frame's unit update runs (ProcessInventoryUpdates, from
 // ClearUpdateData): clears the pick-up and put commands (ITEMCMD_*) and flags the item moves left on
 // each item on pUnit's update list, deletes the ones marked ITEMCMD_DELETE and empties the list.
 // After a GiveItem the item is then as it is a frame later.
-void SettleItemCommands(::SGAMEDATA * pGame, D2UnitStrc * pUnit);
+void SettleItemCommands(::SGAMEDATA * pGame, UNIT * pUnit);
 
 // A real player in the shared game: a joined client (TestPlayer, class nClass) moved from the Rogue
 // Encampment to level eLevel of Act I as WildernessScope moves one (Blood Moor, 2, by default: the
@@ -372,10 +372,10 @@ public:
 
     bool Ok() const;
     ::SGAMEDATA * Game() const;
-    D2UnitStrc * Unit() const;
-    D2ClientStrc * Client() const;
+    UNIT * Unit() const;
+    SCLIENT * Client() const;
     D2GamePlayersTest::TestPlayer & Player() const { return *m_pPlayer; }
-    D2RoomStrc * Room() const;
+    ROOM * Room() const;
     int32_t X() const;
     int32_t Y() const;
     // Moves the player to subtile (nX, nY) (RelocateUnit, the spot kept as given if free, else the

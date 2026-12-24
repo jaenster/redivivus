@@ -6,6 +6,7 @@
 #include "Source/D2Common/D2TileLibraryEntryStrc.h"
 #include "Source/Fog/Fog.h"
 #include "Source/D2Headers/d2_platform.h"
+#include "Source/D2Headers/D2OriginalLimits.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -14,30 +15,30 @@ namespace D2CMP { namespace DUNGEON { namespace Dungeon {
 
 // Tail-calls TileProjects::Alloc (already int* returning) and passes its result straight through unmodified to RET.
 // 1.14d mac: 001353c2
-int * __stdcall TileProjectAllocSlot(void * pTileProject, char * szFilename) {
+int * __stdcall TileProjectAllocSlot(void * pTileLibrary, char * szName) {
     int i;
-    if (!pTileProject) {
+    if (!pTileLibrary) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1c);
       exit(-1);
     }
-    if (!szFilename) {
+    if (!szName) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1d);
       exit(-1);
     }
 
     D2TileLibraryHeaderStrc* pTileLibHeader;
-    for (i = 0; i < 0x20; i++) {
-      if (!((D2TileLibraryHashStrc**)pTileProject)[i]) {
-        pTileLibHeader = SRC::TileProjects::Alloc((D2TileLibraryHashStrc**)pTileProject + i, szFilename);
+    for (i = 0; i < MAX_TILEPROJECT; i++) {
+      if (!((D2TileLibraryHashStrc**)pTileLibrary)[i]) {
+        pTileLibHeader = SRC::TileProjects::Alloc((D2TileLibraryHashStrc**)pTileLibrary + i, szName);
         break;
       }
     }
-    if (!(i < 0x20)) {
+    if (!(i < MAX_TILEPROJECT)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2a);
       exit(-1);
     }
 
-    return &pTileLibHeader->nVersion;
+    return &pTileLibHeader->dwVersion;
 }
 
 void __stdcall TileProjectFreeSlot(D2TileLibraryHashStrc * * ppProjectSlots, D2TileLibraryHeaderStrc * pTileLibrary) {
@@ -53,7 +54,7 @@ void __stdcall TileProjectFreeSlot(D2TileLibraryHashStrc * * ppProjectSlots, D2T
     int nSlotIndex = 0;
     while (ppProjectSlots[nSlotIndex] != pProjectId) {
       nSlotIndex++;
-      if (nSlotIndex < 0x20) {
+      if (nSlotIndex < MAX_TILEPROJECT) {
         continue;
       }
 
@@ -63,9 +64,9 @@ void __stdcall TileProjectFreeSlot(D2TileLibraryHashStrc * * ppProjectSlots, D2T
     ppProjectSlots[nSlotIndex] = 0;
 }
 
-uint32_t __stdcall TileProjectFindTilesInAllProjects(void * * ppProjects, int32_t nTileType, int32_t nTileSubType, int32_t nSubIndex, D2TileLibraryEntryStrc * * pnFoundTiles, uint32_t nMaxTiles) {
+uint32_t __stdcall TileProjectFindTilesInAllProjects(void * * pTileLibrary, int32_t nTileType, int32_t nTileSubType, int32_t nSubIndex, D2TileLibraryEntryStrc * * pnFoundTiles, uint32_t nMaxTiles) {
     int32_t nTotalFound;
-    if (!ppProjects) {
+    if (!pTileLibrary) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5d);
       exit(-1);
     }
@@ -74,11 +75,11 @@ uint32_t __stdcall TileProjectFindTilesInAllProjects(void * * ppProjects, int32_
     int iProjectIdx = 0;
     uint32_t nRemaining = nMaxTiles;
     do {
-      if (!ppProjects[iProjectIdx]) {
+      if (!pTileLibrary[iProjectIdx]) {
         break;
       }
 
-      nTotalFound = SRC::FindTiles::Find((D2TileLibraryHashStrc*)ppProjects[iProjectIdx], pnFoundTiles + nFoundInProjectAccum, nRemaining, nTileType, nTileSubType, nSubIndex);
+      nTotalFound = SRC::FindTiles::Find((D2TileLibraryHashStrc*)pTileLibrary[iProjectIdx], pnFoundTiles + nFoundInProjectAccum, nRemaining, nTileType, nTileSubType, nSubIndex);
       nRemaining -= nTotalFound;
       nFoundInProjectAccum += nTotalFound;
       if (!nRemaining) {
@@ -86,67 +87,67 @@ uint32_t __stdcall TileProjectFindTilesInAllProjects(void * * ppProjects, int32_
       }
 
       iProjectIdx++;
-    } while (iProjectIdx < 0x20);
+    } while (iProjectIdx < MAX_TILEPROJECT);
 
     return nMaxTiles - nRemaining;
 }
 
 // 1.14d mac: 00135500
-int32_t __stdcall GetOrientation(D2TileLibraryEntryStrc * pTileLibraryEntry) {
-    if (!pTileLibraryEntry) {
+int32_t __stdcall GetOrientation(D2TileLibraryEntryStrc * pTile) {
+    if (!pTile) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x79);
       exit(-1);
     }
 
-    return pTileLibraryEntry->nOrientation;
+    return pTile->nOrientation;
 }
 
 // 1.14d mac: 0013553e
-int32_t __stdcall GetIndex(D2TileLibraryEntryStrc * pTileLibraryEntry) {
-    if (!pTileLibraryEntry) {
+int32_t __stdcall GetIndex(D2TileLibraryEntryStrc * pTile) {
+    if (!pTile) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7a);
       exit(-1);
     }
 
-    return pTileLibraryEntry->nIndex;
+    return pTile->nIndex;
 }
 
 // 1.14d mac: 0013557c
-uint32_t __stdcall TileProjectGetTileCount(D2TileLibraryEntryStrc * pTileEntry) {
-    if (!pTileEntry) {
+uint32_t __stdcall TileProjectGetTileCount(D2TileLibraryEntryStrc * pTile) {
+    if (!pTile) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7b);
       exit(-1);
     }
 
-    return (uint32_t)(uint16_t)pTileEntry->nFlags;
+    return (uint32_t)(uint16_t)pTile->nFlags;
 }
 
-int __stdcall TileProjectGetTileDataPtr(D2TileLibraryEntryStrc * pTileLibraryEntry) {
-    if (!pTileLibraryEntry) {
+int __stdcall TileProjectGetTileDataPtr(D2TileLibraryEntryStrc * pTile) {
+    if (!pTile) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7c);
       exit(-1);
     }
 
-    return pTileLibraryEntry->nWidth;
+    return pTile->nWidth;
 }
 
-int __stdcall TileProjectGetAnimatedTileDataPtr(D2TileLibraryEntryStrc * pTileLibraryEntry) {
-    if (!pTileLibraryEntry) {
+int __stdcall TileProjectGetAnimatedTileDataPtr(D2TileLibraryEntryStrc * pTile) {
+    if (!pTile) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7d);
       exit(-1);
     }
 
-    return pTileLibraryEntry->nFrame_Rarity;
+    return pTile->nFrame_Rarity;
 }
 
 // 1.14d mac: 001355f9
-int32_t __stdcall GetSubIndex(D2TileLibraryEntryStrc * pTileLibraryEntry) {
-    if (!pTileLibraryEntry) {
+int32_t __stdcall GetSubIndex(D2TileLibraryEntryStrc * pTile) {
+    if (!pTile) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7e);
       exit(-1);
     }
 
-    return pTileLibraryEntry->nSubIndex;
+    return pTile->nSubIndex;
 }
 
 int __stdcall TileProjectGetTileOrientationIndex(D2TileLibraryEntryStrc * pTileLibraryEntry) {
@@ -159,23 +160,23 @@ int __stdcall TileProjectGetTileOrientationIndex(D2TileLibraryEntryStrc * pTileL
 }
 
 // 1.14d mac: 00135637
-int __stdcall TileProjectGetRoofHeightIndex(D2TileLibraryEntryStrc * pTileLibraryEntry) {
-    if (!pTileLibraryEntry) {
+int __stdcall TileProjectGetRoofHeightIndex(D2TileLibraryEntryStrc * pTile) {
+    if (!pTile) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x80);
       exit(-1);
     }
 
-    return pTileLibraryEntry->nHeight;
+    return pTile->nHeight;
 }
 
 // 1.14d mac: 00135675
-BYTE * __stdcall TileGetTileFlags(D2TileLibraryEntryStrc * pTileLibraryEntry) {
-    if (!pTileLibraryEntry) {
+BYTE * __stdcall TileGetTileFlags(D2TileLibraryEntryStrc * pTile) {
+    if (!pTile) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x81);
       exit(-1);
     }
 
-    return pTileLibraryEntry->abSubTileFlags;
+    return pTile->abSubTileFlags;
 }
 
 }}} // namespace D2CMP::DUNGEON::Dungeon

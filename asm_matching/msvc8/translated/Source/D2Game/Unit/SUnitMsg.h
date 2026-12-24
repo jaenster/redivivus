@@ -15,10 +15,10 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Forward declarations
-struct D2ClientStrc;
-struct D2UnitStrc;
+struct SCLIENT;
+struct UNIT;
 struct SGAMEDATA;
-typedef uint32_t eD2UnitType;
+typedef uint32_t UNIT_TYPE;
 
 // Data types
 #ifndef D2_DEFINED_D2SUnitMsg23Strc
@@ -88,9 +88,9 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SUnitMsgA3Strc {
     /* 0x04 */ uint16_t nSkillLevel;
     /* 0x06 */ uint8_t field_0x6;
     /* 0x07 */ uint8_t field_0x7;
-    /* 0x08 */ eD2UnitType eUnitType;
+    /* 0x08 */ UNIT_TYPE eUnitType;
     /* 0x0C */ int32_t nUnitGUID;
-    /* 0x10 */ eD2UnitType eTargetType;
+    /* 0x10 */ UNIT_TYPE eTargetType;
     /* 0x14 */ int32_t nTargetGUID;
     /* 0x18 */ uint32_t dwParam1;
     /* 0x1C */ uint32_t dwParam2;
@@ -171,50 +171,50 @@ namespace D2Game { namespace UNIT { namespace SUnitMsg {
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
 // Sets all base stats for a newly created player unit from CharStats.txt (str, dex, vit, energy, HP, mana, stamina at fixed-point *256, level=1, nextexp for level 1, attack/velocity/animrate=100). If nAct != 0, also raises the unit to gaStartingLevelByAct[nAct] via DamageSetUnitToLevel. The third argument is the act (both call sites pass D2Game::Game::Clients::GetAct(pClient)), not a character class.
-void __fastcall PlayerInitBaseStats(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint8_t nAct);
-void __fastcall SendPlayerPartyInfoThunk(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pOtherUnit);
-// Server-side level-up handler: recomputes pUnit's level from accumulated experience, updates UNITSTAT_level and UNITSTAT_nextexp, then — if the unit gained one or more levels — scales up max HP/mana/stamina (and restores them to max), awards stat points and skill points, refreshes NPC gamble inventories, broadcasts party info (0x75) to all players, recalculates equipped item stats, and calls the BattleNet UpdateGameInformation callback. Called from the SUnitMsg message-processing layer.
-void __fastcall PlayerStatsLevelUp(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
-void __fastcall ClearStats(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
-BOOL __fastcall PlayerAssignStatPoint(struct D2UnitStrc * pUnit, uint32_t eStatType);
+void __fastcall PlayerInitBaseStats(::SGAMEDATA * pGame, struct UNIT * pUnit, uint8_t nAct);
+void __fastcall SendPlayerPartyInfoThunk(::SGAMEDATA * pGame, struct UNIT * pUnit, struct UNIT * pOtherUnit);
+// Server-side level-up handler: recomputes pUnit's level from accumulated experience, updates STATS_LEVEL and STATS_NEXTEXP, then — if the unit gained one or more levels — scales up max HP/mana/stamina (and restores them to max), awards stat points and skill points, refreshes NPC gamble inventories, broadcasts party info (0x75) to all players, recalculates equipped item stats, and calls the BattleNet UpdateGameInformation callback. Called from the SUnitMsg message-processing layer.
+void __fastcall PlayerStatsLevelUp(::SGAMEDATA * pGame, struct UNIT * pUnit);
+void __fastcall ClearStats(::SGAMEDATA * pGame, struct UNIT * pUnit);
+BOOL __fastcall PlayerAssignStatPoint(struct UNIT * pUnit, uint32_t eStatType);
 // Send all active buff/debuff states for unit to client. Iterates state flags, encodes state list via bit buffer with per-state stat lists using ItemStatCost config. Sends via 0xA8 opcode.
-void __fastcall PlayerSendStateListToClient(struct D2UnitStrc * pUnit, struct D2ClientStrc * pClient);
+void __fastcall PlayerSendStateListToClient(struct UNIT * pUnit, struct SCLIENT * pClient);
 // Send stat changes (buffs/debuffs) to client. Iterates state flags, checks which are new/ending, encodes changed stats into bit buffer with ItemStatCost config, sends via 0xA7/0xA8/0xA9 opcodes.
-void __fastcall PlayerSendStateDeltaToClient(struct D2UnitStrc * pUnit, struct D2ClientStrc * pClient);
-void __fastcall PlayerSendStateUpdate(struct D2UnitStrc * pUnit, struct D2ClientStrc * pClient, int32_t nStateUpdateType);
-void __fastcall PlayerSendOverlayToClient(struct D2UnitStrc * pUnit, struct D2ClientStrc * pClient);
-void __fastcall SendRemoveObject(struct D2UnitStrc * pItem, struct D2ClientStrc * pClient);
+void __fastcall PlayerSendStateDeltaToClient(struct UNIT * pUnit, struct SCLIENT * pClient);
+void __fastcall PlayerSendStateUpdate(struct UNIT * pUnit, struct SCLIENT * pClient, int32_t nStateUpdateType);
+void __fastcall PlayerSendOverlayToClient(struct UNIT * pUnit, struct SCLIENT * pClient);
+void __fastcall SendRemoveObject(struct UNIT * pItem, struct SCLIENT * pClient);
 // Sends a unit's hover-text (name tag) to a specific client. If the unit has a D2HoverTextStrc, checks whether the viewing player has hostile/party relationship flags; if allowed, formats a 0x26 chat packet with language code and copies the hover message string. If the unit has no hover text, falls back to sending a 0x76 unit-type/GUID packet to clear the hover display.
-void __fastcall PlayerSendHoverTextToClient(struct D2UnitStrc * pUnit, struct D2ClientStrc * pClient);
-void __fastcall SendSoundPacketToClient(struct D2UnitStrc * pUnit, struct D2ClientStrc * pClient);
+void __fastcall PlayerSendHoverTextToClient(struct UNIT * pUnit, struct SCLIENT * pClient);
+void __fastcall SendSoundPacketToClient(struct UNIT * pUnit, struct SCLIENT * pClient);
 // @sourcefile .\UNIT\SUnitMsg.cpp
-void __fastcall QueueUseSkillOnTarget(struct D2UnitStrc * pUnit, int32_t nSkillId, uint8_t byArg1, uint8_t byArg2, uint32_t dwTargetGUID, uint8_t bParam);
+void __fastcall QueueUseSkillOnTarget(struct UNIT * pUnit, int32_t nSkillId, uint8_t byArg1, uint8_t byArg2, uint32_t dwTargetGUID, uint8_t bParam);
 // @sourcefile .\UNIT\SUnitMsg.cpp
-void __fastcall QueueUseSkillOnPoint(struct D2UnitStrc * pUnit, int32_t nSkillId, uint8_t byArg1, uint16_t wArg2, uint16_t wTargetY, uint8_t bParam);
+void __fastcall QueueUseSkillOnPoint(struct UNIT * pUnit, int32_t nSkillId, uint8_t byArg1, uint16_t wArg2, uint16_t wTargetY, uint8_t bParam);
 // Allocates a 0x14-byte D2SUnitMsgStrc with packet id 0x9E (stat update) and enqueues it on pUnit's message list. Payload: unit GUID (4B), stat id (1B), new stat value (4B). Asserts eUnitStat <= 0xFE. Calls RoomLinkUnitToUpdateList to mark unit dirty.
 // @sourcefile .\UNIT\SUnitMsg.cpp
-void __fastcall QueueUnitStat(struct D2UnitStrc * pUnit, uint16_t eUnitStat, uint32_t dwStatValue);
+void __fastcall QueueUnitStat(struct UNIT * pUnit, uint16_t eUnitStat, uint32_t dwStatValue);
 // Allocates a 0x18-byte D2SUnitMsgStrc with packet id 0xA1 (stat change notification) and enqueues it on pUnit's message list only if nOldValue != nNewValue. Payload: unit GUID, nParam (1B), old value (4B), new value (4B). Asserts nParam <= 0xFE. Marks unit dirty via RoomLinkUnitToUpdateList.
 // @sourcefile .\UNIT\SUnitMsg.cpp
-void __fastcall QueueUnitStatChange(struct D2UnitStrc * pUnit, uint16_t nStatId, int32_t nOldValue, int32_t nNewValue);
+void __fastcall QueueUnitStatChange(struct UNIT * pUnit, uint16_t nStatId, int32_t nOldValue, int32_t nNewValue);
 // @sourcefile .\UNIT\SUnitMsg.cpp
-void __fastcall QueueUnitLifePercent(struct D2UnitStrc * pUnit, uint8_t nHpPercent128);
+void __fastcall QueueUnitLifePercent(struct UNIT * pUnit, uint8_t nHpPercent128);
 // Allocates one 0x28-byte D2SUnitMsgStrc from pUnit->pMemory with packet id 0xA3 (unit message) and enqueues it on pUnit's message list (pMsgFirst/pMsgLast, +0xEC/+0xF0). First block carries wArg1/wArg2/byParam and the source unit's type+GUID; second block carries dwParam1/dwParam2 and the target unit (pTarget) type+GUID, or GUID -1 when pTarget is NULL. Marks pUnit dirty via RoomLinkUnitToUpdateList.
 // @sourcefile .\UNIT\SUnitMsg.cpp
-void __fastcall SendUnitMessagePacket(struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget, uint16_t wArg1, uint16_t wArg2, uint32_t dwParam1, uint32_t dwParam2, uint8_t byParam);
-// Clears STATE_skill_move on pUnit, allocates a D2SUnitMsgStrc (packet 0xA5) from the unit's memory pool, fills in the unit type, GUID, and wParam, appends it to the unit's message queue (pMsgFirst/pMsgLast), then calls RoomLinkUnitToUpdateList to schedule the unit for a network update.
+void __fastcall SendUnitMessagePacket(struct UNIT * pUnit, struct UNIT * pTarget, uint16_t wArg1, uint16_t wArg2, uint32_t dwParam1, uint32_t dwParam2, uint8_t byParam);
+// Clears UNIT_STATE_SKILL_MOVE on pUnit, allocates a D2SUnitMsgStrc (packet 0xA5) from the unit's memory pool, fills in the unit type, GUID, and wParam, appends it to the unit's message queue (pMsgFirst/pMsgLast), then calls RoomLinkUnitToUpdateList to schedule the unit for a network update.
 // @sourcefile .\UNIT\SUnitMsg.cpp
-void __fastcall QueueEndSkillMove(struct D2UnitStrc * pUnit, int wSkillId);
+void __fastcall QueueEndSkillMove(struct UNIT * pUnit, int wSkillId);
 // @sourcefile .\UNIT\SUnitMsg.cpp
-void __fastcall QueueBaalWave(struct D2UnitStrc * pUnit, int32_t nClassId);
+void __fastcall QueueBaalWave(struct UNIT * pUnit, int32_t nClassId);
 // @sourcefile .\UNIT\SUnitMsg.cpp
-void __fastcall QueueSetSkill(struct D2UnitStrc * pMemory, int byTypeId, uint16_t wCoords, uint32_t dwData);
+void __fastcall QueueSetSkill(struct UNIT * pMemory, int byTypeId, uint16_t wCoords, uint32_t dwData);
 // Drains a unit's outbound message queue and sends each pending packet to the given client. Iterates pUnit->pMsgFirst, dispatching on nPacketId: 0x23=SetSkill, 0x99=UnitCastSkill (targeted), 0x9A=UnitCastSkill (XY), 0x9E=MercAttribute, 0xA1=MercExperience, 0xA3=SkillAuraStat, 0xA4=BaalWaves, 0xA5=StateSkillMove, 0xAB=NpcHeal (only if attacker can legally attack the unit).
-void __fastcall UnitQueuePacketSend(struct D2UnitStrc * pUnit, struct D2ClientStrc * pClient);
+void __fastcall UnitQueuePacketSend(struct UNIT * pUnit, struct SCLIENT * pClient);
 // @sourcefile .\UNIT\SUnitMsg.cpp
-void __fastcall UnitQueuePacketFree(struct D2UnitStrc * pUnit);
+void __fastcall UnitQueuePacketFree(struct UNIT * pUnit);
 // Server-side: sends the full set of init packets describing one unit (pUnit) to a single client when the unit enters that client's view. Switches on unit type: players get 0x59 AssignPlayer; monsters get 0xAC AddMonster plus seeded pierce stat, optional 0x98 EvilHut, and 0x21 oskill grants for each SendSkills bit; objects get 0x51 WorldObject and, for portals, 0x60 state and 0x82 ownership; missiles get a missile packet; ground items get 0x9C add/refresh. A second switch then sends follow-up state: player attributes/items/corpse-assign/state-list/mode/hover-text, monster updates and item lists, item drop packets. Halts via Fog ErrorManager if a player corpse's cursor item owner can't be found.
-void __fastcall SendInitUnitPacket(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2ClientStrc * pClient);
+void __fastcall SendInitUnitPacket(::SGAMEDATA * pGame, struct UNIT * pUnit, struct SCLIENT * pClient);
 #endif // D2_MODULE_D2Game
 // 3 internal functions (defined in .cpp)
 

@@ -96,7 +96,7 @@ reports each such cast:
 |Warning|Meaning|Example|
 |-|-|-|
 |C4311|a pointer converted to an integer narrower than a pointer on x64|`(int)pUnit`|
-|C4312|an integer converted to a pointer larger than it|`(D2UnitStrc*)nValue`|
+|C4312|an integer converted to a pointer larger than it|`(UNIT*)nValue`|
 
 Each one is a value typed as an integer that carries a pointer. The fix is the type, made in the
 Ghidra database the tree is generated from: the real pointer type, or `intptr_t` where the original

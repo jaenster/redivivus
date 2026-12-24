@@ -15,18 +15,18 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Forward declarations
-struct D2DrlgLevelStrc;
+struct DRLG_LEVEL;
 
 namespace D2Common { namespace Drlg { namespace OutJung {
 
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
-// Populates jungle-area outdoor levels (Spider Forest 0x4C, Flayer Jungle 0x4D, Great Marsh 0x4E) by iterating preset-grid cells from pLevel->pAutomapEx. Applies per-difficulty SizeX/SizeY from LevelDefs.txt, spawns special presets at row/column boundaries using a seed-derived random offset, and calls SpawnOutdoorLevelPresetEx for each non-zero preset id. Halts on invalid preset count (>2 specials) or null automap pointer.
-void __fastcall BuildJungle(struct D2DrlgLevelStrc * pLevel);
+// Populates jungle-area outdoor levels (Spider Forest 0x4C, Flayer Jungle 0x4D, Great Marsh 0x4E) by iterating preset-grid cells from pDrlgLevel->pnJungleDefs. Applies per-difficulty SizeX/SizeY from LevelDefs.txt, spawns special presets at row/column boundaries using a seed-derived random offset, and calls SpawnOutdoorLevelPresetEx for each non-zero preset id. Halts on invalid preset count (>2 specials) or null automap pointer.
+void __fastcall BuildJungle(struct DRLG_LEVEL * pDrlgLevel);
 // DRLG outdoor-jungle generator: scatters random level presets (preset ids nLevelPrestId1..nLevelPrestId2) across every cell of the level's DRLG grid. Allocates a temp (x,y) cell list from the server memory pool, Fisher-Yates shuffles it with the level seed, then for each cell rolls a random preset id in range and, if TestOutdoorLevelPreset passes, places it via SpawnOutdoorLevelPresetEx. Stops after a4 placements (if a4>0). Frees the temp buffer on exit. Side-effects: advances pLevel->sSeed, spawns DS1 presets into the level.
 // @sourcefile .\DRLG\OutJung.cpp
-void __fastcall SpawnRandomPreset(struct D2DrlgLevelStrc * pLevel, int32_t nLevelPrestId1, int32_t nLevelPrestId2, int32_t a4);
+void __fastcall SpawnRandomPreset(struct DRLG_LEVEL * pLevel, int32_t nLevelPrestId1, int32_t nLevelPrestId2, int32_t a4);
 #endif // D2_MODULE_D2Common
 
 }}} // namespace D2Common::Drlg::OutJung

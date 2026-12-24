@@ -31,7 +31,7 @@ inline D2ObjectsTxt * ObjTxt(int nClass) {
 inline int FirstWithOperateFn(int nOperateFn, int nFrom = 0) {
     const int nRows = D2Common::DATATBLS::ObjectTbls::nTxtObjectsSize;
     for (int i = nFrom; i < nRows; i++) {
-        if ((uint8_t)ObjTxt(i)->OperateFn == nOperateFn) {
+        if ((uint8_t)ObjTxt(i)->bOperateFunction == nOperateFn) {
             return i;
         }
     }
@@ -39,36 +39,36 @@ inline int FirstWithOperateFn(int nOperateFn, int nFrom = 0) {
 }
 
 // An object of the class spawned (dx, dy) from the player, in the player's room.
-inline D2UnitStrc * SpawnObject(D2UnitStrc * pPlayer, int nClass, int nDx = 3, int nDy = 3) {
-    const int nX = D2Common::Units::GetXPosFromDynamicPathUnit(pPlayer);
-    const int nY = D2Common::Units::GetYPosFromDynamicPathUnit(pPlayer);
+inline UNIT * SpawnObject(UNIT * pPlayer, int nClass, int nDx = 3, int nDy = 3) {
+    const int nX = D2Common::Units::UnitGetGameX(pPlayer);
+    const int nY = D2Common::Units::UnitGetGameY(pPlayer);
     return D2Game::UNIT::SUnit::SpawnUnitByType(Town().pGame, D2Common::Units::UnitGetRoom(pPlayer), UNIT_OBJECT, nClass,
                                                 nX + nDx, nY + nDy, 0, 0);
 }
 
 // The player operates the object as the interact handler does; the handler's result.
-inline BOOL Operate(D2UnitStrc * pPlayer, D2UnitStrc * pObject) {
+inline BOOL Operate(UNIT * pPlayer, UNIT * pObject) {
     int nFlags = 0;
-    return D2Game::Objects::ObjectsMode::InteractWithObject(Town().pGame, pPlayer, UNIT_OBJECT, pObject->nUnitGUID, &nFlags);
+    return D2Game::Objects::ObjectsMode::InteractWithObject(Town().pGame, pPlayer, UNIT_OBJECT, pObject->dwId, &nFlags);
 }
 
-inline uint32_t ModeOf(D2UnitStrc * pObject) {
+inline uint32_t ModeOf(UNIT * pObject) {
     return pObject->eAnimMode.eObjectMode;
 }
 
-inline int32_t Stat(D2UnitStrc * pUnit, eD2UnitStat eStat) {
+inline int32_t Stat(UNIT * pUnit, eD2UnitStat eStat) {
     return D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, eStat, 0);
 }
 
-inline void SetStat(D2UnitStrc * pUnit, eD2UnitStat eStat, int32_t nValue) {
+inline void SetStat(UNIT * pUnit, eD2UnitStat eStat, int32_t nValue) {
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, eStat, nValue, 0);
 }
 
 // The game's units of the type that the scope did not have when it was made.
-inline std::vector<D2UnitStrc *> AddedOfType(const UnitScope & tScope, int eType) {
-    std::vector<D2UnitStrc *> tOut;
-    for (D2UnitStrc * p : d2game_units::UnitsOfType(eType)) {
-        if (!tScope.tBefore.count(std::make_pair(eType, p->nUnitGUID))) {
+inline std::vector<UNIT *> AddedOfType(const UnitScope & tScope, int eType) {
+    std::vector<UNIT *> tOut;
+    for (UNIT * p : d2game_units::UnitsOfType(eType)) {
+        if (!tScope.tBefore.count(std::make_pair(eType, p->dwId))) {
             tOut.push_back(p);
         }
     }

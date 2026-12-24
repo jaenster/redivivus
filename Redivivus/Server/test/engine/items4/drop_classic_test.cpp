@@ -15,14 +15,14 @@ namespace CItems = D2Common::ITEMS::Items;
 // Restores the game's expansion flag however the case leaves.
 class ClassicScope {
 public:
-    explicit ClassicScope(::SGAMEDATA * pGame) : m_pGame(pGame), m_bWas(pGame->bExpansion) { pGame->bExpansion = 0; }
-    ~ClassicScope() { m_pGame->bExpansion = m_bWas; }
+    explicit ClassicScope(::SGAMEDATA * pGame) : m_pGame(pGame), m_bWas(pGame->fExpansion) { pGame->fExpansion = 0; }
+    ~ClassicScope() { m_pGame->fExpansion = m_bWas; }
     ClassicScope(const ClassicScope &) = delete;
     ClassicScope & operator=(const ClassicScope &) = delete;
 
 private:
     ::SGAMEDATA * m_pGame;
-    decltype(SGAMEDATA::bExpansion) m_bWas;
+    decltype(SGAMEDATA::fExpansion) m_bWas;
 };
 
 }  // namespace
@@ -33,7 +33,7 @@ TEST_CASE("items4: a classic game's treasure classes drop no expansion item and 
     REQUIRE(tPlayer.Ok());
     ::SGAMEDATA * pGame = tPlayer.pGame;
     const std::vector<uint32_t> aKeep = D2GamePlayersTest::UnitGuids(pGame, UNIT_ITEM);
-    const int nTCs = CItems::sgptDataTable->nParsedTreasureClassSize;
+    const int nTCs = CItems::sgptDataTable->nTreasureClassExTbl;
     REQUIRE(nTCs > 1);
     int nItems = 0;
     {
@@ -43,13 +43,13 @@ TEST_CASE("items4: a classic game's treasure classes drop no expansion item and 
             if (!pTC || !pTC->nTotalWeightClassic) {
                 continue;
             }
-            D2UnitStrc * aItems[6] = {};
+            UNIT * aItems[6] = {};
             int nCount = 0;
             // A fixed quality keeps the once-per-game unique bookkeeping of the shared game untouched.
             D2Game::ITEMS::Items::Drop::RollItemToDrop(pGame, tPlayer.pUnit, tPlayer.pUnit, pTC, QUALITY_NORMAL, 1, 0, aItems, &nCount, 6);
             REQUIRE(nCount <= 6);
             for (int i = 0; i < nCount; i++) {
-                D2UnitStrc * pItem = aItems[i];
+                UNIT * pItem = aItems[i];
                 REQUIRE(pItem != nullptr);
                 CAPTURE(nTC);
                 CAPTURE(pItem->nClassId);

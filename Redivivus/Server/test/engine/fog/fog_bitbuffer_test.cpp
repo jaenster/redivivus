@@ -31,9 +31,9 @@ TEST_CASE("fog: bit buffer init starts at bit 0 of the given bytes") {
     memset(&tBuf, 0xcc, sizeof(tBuf));
     BitBuffer::InitBitBuffer(&tBuf, aBytes, sizeof(aBytes));
     CHECK(tBuf.pBuffer == aBytes);
-    CHECK(tBuf.nBitsInBuffer == 48u);
-    CHECK(tBuf.nCurrentPos == 0u);
-    CHECK(tBuf.nBitsAtPos == 0u);
+    CHECK(tBuf.nBitLength == 48u);
+    CHECK(tBuf.nCurByte == 0u);
+    CHECK(tBuf.nCurBit == 0u);
     CHECK(tBuf.bEnd == 0);
     CHECK(BitBuffer::GetNextPositon(&tBuf) == 0);
 }
@@ -46,13 +46,13 @@ TEST_CASE("fog: bit buffer packs values from the low bit up") {
     BitBuffer::WriteValueToBitBuffer(&tBuf, 5, 3);       // 101
     BitBuffer::WriteValueToBitBuffer(&tBuf, 0x1f, 5);    // 11111 above it
     CHECK(aBytes[0] == 0xfd);
-    CHECK(tBuf.nCurrentPos == 1u);
-    CHECK(tBuf.nBitsAtPos == 0u);
+    CHECK(tBuf.nCurByte == 1u);
+    CHECK(tBuf.nCurBit == 0u);
     BitBuffer::WriteValueToBitBuffer(&tBuf, 0x2ab, 12);  // low byte, then 4 bits
     CHECK(aBytes[1] == 0xab);
     CHECK(aBytes[2] == 0x02);
-    CHECK(tBuf.nCurrentPos == 2u);
-    CHECK(tBuf.nBitsAtPos == 4u);
+    CHECK(tBuf.nCurByte == 2u);
+    CHECK(tBuf.nCurBit == 4u);
     // A partial byte counts as the next position.
     CHECK(BitBuffer::GetNextPositon(&tBuf) == 3);
     // Bits above the width are not written.
@@ -73,7 +73,7 @@ TEST_CASE("fog: bit buffer round-trips odd widths at odd offsets") {
         nTotal += f.nBits;
     }
     CHECK(tWrite.bEnd == 0);
-    CHECK((int32_t)(tWrite.nCurrentPos * 8 + tWrite.nBitsAtPos) == nTotal);
+    CHECK((int32_t)(tWrite.nCurByte * 8 + tWrite.nCurBit) == nTotal);
 
     D2BitBufferStrc tRead;
     BitBuffer::InitBitBuffer(&tRead, aBytes, sizeof(aBytes));
@@ -81,8 +81,8 @@ TEST_CASE("fog: bit buffer round-trips odd widths at odd offsets") {
         CHECK(BitBuffer::ReadUnsigned(&tRead, f.nBits) == ((uint32_t)f.nValue & Mask(f.nBits)));
     }
     CHECK(tRead.bEnd == 0);
-    CHECK((uint32_t)tRead.nCurrentPos == (uint32_t)tWrite.nCurrentPos);
-    CHECK((uint32_t)tRead.nBitsAtPos == (uint32_t)tWrite.nBitsAtPos);
+    CHECK((uint32_t)tRead.nCurByte == (uint32_t)tWrite.nCurByte);
+    CHECK((uint32_t)tRead.nCurBit == (uint32_t)tWrite.nCurBit);
 }
 
 TEST_CASE("fog: bit buffer signed reads extend the top bit") {
@@ -122,8 +122,8 @@ TEST_CASE("fog: bit buffer stops at its end") {
     // 10 + 7 > 16: nothing is written and the position goes to the end.
     BitBuffer::WriteValueToBitBuffer(&tBuf, 0x7f, 7);
     CHECK(tBuf.bEnd == 1);
-    CHECK(tBuf.nCurrentPos == 2u);
-    CHECK(tBuf.nBitsAtPos == 0u);
+    CHECK(tBuf.nCurByte == 2u);
+    CHECK(tBuf.nCurBit == 0u);
     CHECK(aBytes[0] == 0xff);
     CHECK(aBytes[1] == 0x03);
     CHECK(aBytes[2] == 0x99);
@@ -142,7 +142,7 @@ TEST_CASE("fog: bit buffer stops at its end") {
     CHECK(tBuf.bEnd == 0);
     CHECK(BitBuffer::ReadUnsigned(&tBuf, 8) == 0xbu);
     CHECK(tBuf.bEnd == 1);
-    CHECK(tBuf.nCurrentPos == 2u);
+    CHECK(tBuf.nCurByte == 2u);
 }
 
 TEST_CASE("fog: bit buffer end-of-byte moves to the next whole byte") {
@@ -151,11 +151,11 @@ TEST_CASE("fog: bit buffer end-of-byte moves to the next whole byte") {
     BitBuffer::InitBitBuffer(&tBuf, aBytes, sizeof(aBytes));
     // At a byte boundary it does nothing.
     BitBuffer::BitBufferEndCurrentByte(&tBuf);
-    CHECK(tBuf.nCurrentPos == 0u);
+    CHECK(tBuf.nCurByte == 0u);
     BitBuffer::WriteValueToBitBuffer(&tBuf, 1, 3);
     BitBuffer::BitBufferEndCurrentByte(&tBuf);
-    CHECK(tBuf.nCurrentPos == 1u);
-    CHECK(tBuf.nBitsAtPos == 0u);
+    CHECK(tBuf.nCurByte == 1u);
+    CHECK(tBuf.nCurBit == 0u);
     // The next byte is cleared for the writer.
     CHECK(aBytes[1] == 0);
     BitBuffer::WriteValueToBitBuffer(&tBuf, 0x5, 4);
@@ -172,7 +172,7 @@ TEST_CASE("fog: bit buffer dword-pair write takes the value and width of entry n
     BitBuffer::InitBitBuffer(&tBuf, aBytes, sizeof(aBytes));
     BitBuffer::WriteDwordPair(&tBuf, aPairs, 1);
     BitBuffer::WriteDwordPair(&tBuf, aPairs, 2);
-    CHECK(tBuf.nCurrentPos * 8 + tBuf.nBitsAtPos == 12u);
+    CHECK(tBuf.nCurByte * 8 + tBuf.nCurBit == 12u);
     BitBuffer::InitBitBuffer(&tBuf, aBytes, sizeof(aBytes));
     CHECK(BitBuffer::ReadUnsigned(&tBuf, 3) == 6u);
     CHECK(BitBuffer::ReadUnsigned(&tBuf, 9) == 0x1ffu);
@@ -252,7 +252,7 @@ TEST_CASE("fog: Huffman reader walks the tree one bit at a time") {
     CHECK(BitBuffer::ReadHuffmanValue(&tBuf, aTree) == 3);
     CHECK(BitBuffer::ReadHuffmanValue(&tBuf, aTree) == 4);
     CHECK(BitBuffer::ReadHuffmanValue(&tBuf, aTree) == 7);
-    CHECK(tBuf.nBitsAtPos == 6u);
+    CHECK(tBuf.nCurBit == 6u);
     // Crossing into the next byte.
     aBytes[0] = 0x00;
     aBytes[1] = 0x01;
@@ -260,6 +260,6 @@ TEST_CASE("fog: Huffman reader walks the tree one bit at a time") {
     for (int i = 0; i < 4; i++) {
         CHECK(BitBuffer::ReadHuffmanValue(&tBuf, aTree) == 3);
     }
-    CHECK(tBuf.nCurrentPos == 1u);
+    CHECK(tBuf.nCurByte == 1u);
     CHECK(BitBuffer::ReadHuffmanValue(&tBuf, aTree) == 7);
 }

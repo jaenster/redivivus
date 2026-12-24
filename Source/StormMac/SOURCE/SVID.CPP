@@ -11,12 +11,12 @@
 #include "Source/StormMac/H/StormApi.h"
 
 // 1.14d mac: 00010bb3
-void SErrReportResourceLeak(const char* szMessage);
+void SErrReportResourceLeak(const char* handlename);
 // 1.14d mac: 0000e610
 struct SCodeStream;
 int SCodeDelete(SCodeStream* pCodeStream);
 // 1.14d mac: 0001b087
-void SRgnDelete(int hRgn);
+void SRgnDelete(int handle);
 // 1.14d mac: 00029fec
 int FreeLibrary(int hModule);
 // 1.14d mac: 00029e4b
@@ -95,7 +95,7 @@ static int SVID_IsVideoInList(SVid* pVideo) {
 SVid* SVID_DeleteVideoNode(SVidList* pList, SVid* pNode) {
     SVid* pNext = pList->Next(pNode);
     pNode->~SVid();
-    SMemFree(pNode, "", -2, 0);
+    SMemFree(pNode, "", SERR_LINECODE_OBJECT, 0);
     return pNext;
 }
 

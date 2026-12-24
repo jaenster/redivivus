@@ -8,6 +8,7 @@
 #include "Source/D2Game/Ai/AiGeneral.h"
 #include "Source/D2Game/Quests/A5Q3.h"
 #include "Source/D2Game/Quests/Quests/Quest40.h"
+#include "Source/D2Headers/D2OriginalModes.h"
 
 using namespace D2GamePlayersQuestTest;
 using namespace d2game_quests_a5;
@@ -20,29 +21,29 @@ D2QuestDataStrc * Prison(::SGAMEDATA * pGame) {
     return Quest(pGame, QUESTINT_PrisonOfIce);
 }
 
-D2UnitStrc * SpawnBeside(TestPlayer & t, uint32_t nClass, int nDx = 3) {
-    return Q::SpawnMonsterNearCoords(t.pGame, D2Common::Units::GetXPosFromDynamicPathUnit(t.pUnit) + nDx,
-                                     D2Common::Units::GetYPosFromDynamicPathUnit(t.pUnit) + 3, D2Common::Units::UnitGetRoom(t.pUnit), 0, nClass);
+UNIT * SpawnBeside(TestPlayer & t, uint32_t nClass, int nDx = 3) {
+    return Q::SpawnMonsterNearCoords(t.pGame, D2Common::Units::UnitGetGameX(t.pUnit) + nDx,
+                                     D2Common::Units::UnitGetGameY(t.pUnit) + 3, D2Common::Units::UnitGetRoom(t.pUnit), 0, nClass);
 }
 
-D2ObjectInitFnArg InitArg(TestPlayer & t, D2UnitStrc * pObject) {
+D2ObjectInitFnArg InitArg(TestPlayer & t, UNIT * pObject) {
     D2ObjectInitFnArg tArg;
     memset(&tArg, 0, sizeof(tArg));
     tArg.pGame = t.pGame;
     tArg.pObject = pObject;
     tArg.pRoom = D2Common::Units::UnitGetRoom(t.pUnit);
-    tArg.nX = D2Common::Units::GetXPosFromDynamicPathUnit(t.pUnit) + 4;
-    tArg.nY = D2Common::Units::GetYPosFromDynamicPathUnit(t.pUnit) + 4;
+    tArg.nX = D2Common::Units::UnitGetGameX(t.pUnit) + 4;
+    tArg.nY = D2Common::Units::UnitGetGameY(t.pUnit) + 4;
     return tArg;
 }
 
 // The unit's full stat value: base plus every attached list (GetUnitStat reads the base array only).
-int32_t Stat(D2UnitStrc * pUnit, eD2UnitStat eStat) {
+int32_t Stat(UNIT * pUnit, eD2UnitStat eStat) {
     return D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pUnit, eStat, 0);
 }
 
-bool IsDead(D2UnitStrc * pUnit) {
-    return UnitGetMode(pUnit) == eD2MonsterAnimMode_ns::Dead || UnitGetMode(pUnit) == eD2MonsterAnimMode_ns::Death;
+bool IsDead(UNIT * pUnit) {
+    return UnitGetMode(pUnit) == MMODE_DEAD || UnitGetMode(pUnit) == MMODE_DEATH;
 }
 
 }  // namespace
@@ -115,18 +116,18 @@ TEST_CASE("quests: A5Q3 level changes open the quest, clean up and lock out on t
     D2QuestDataStrc * pQuest = Prison(pGame);
     D2QuestDataA5Q3Strc * pBlock = pQuest->pQuestSpecificData.pA5Q3;
     D2BitBufferStrc * pRecord = Record(*p);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
 
     // Entering 0x70 at state 0 opens the quest (1) and runs the clean-up: the rescued Anya monster
     // (0x200) is killed and taken out of its room, the 0x202 unit is killed instantly (hit points 0),
     // the object it names gets event 7 next frame, and the clean-up is marked done.
-    D2UnitStrc * pAnyaUnit = SpawnBeside(*p, kAnya);
-    D2UnitStrc * pGuard = SpawnBeside(*p, kNihlathakTown, 5);
+    UNIT * pAnyaUnit = SpawnBeside(*p, kAnya);
+    UNIT * pGuard = SpawnBeside(*p, kNihlathakTown, 5);
     REQUIRE(pAnyaUnit != nullptr);
     REQUIRE(pGuard != nullptr);
     pBlock->bFrozenAnyaSpawning = 0;
     A5Q3::SpawnFrozenAnya(pGame, p->pUnit);
-    D2UnitStrc * pObject = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_OBJECT, pBlock->nFrozenAnyaObjectGUID);
+    UNIT * pObject = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_OBJECT, pBlock->nFrozenAnyaObjectGUID);
     REQUIRE(pObject != nullptr);
     pBlock->bFrozenAnyaSpawned = 1;
     pBlock->nAnyaState = 0;
@@ -143,7 +144,7 @@ TEST_CASE("quests: A5Q3 level changes open the quest, clean up and lock out on t
     CHECK(D2Common::Units::UnitGetRoom(pAnyaUnit) == nullptr);
     CHECK(IsDead(pAnyaUnit));
     CHECK(pBlock->bAnyaMonsterAlive == 0);
-    CHECK(Stat(pGuard, UNITSTAT_hitpoints) == 0);
+    CHECK(Stat(pGuard, STATS_HITPOINTS) == 0);
     CHECK(IsDead(pGuard));
     CHECK(pBlock->nAnyaStateExtra == 1);
     // Units gone from the table: the clean-up removes their inactive records instead.
@@ -226,7 +227,7 @@ TEST_CASE("quests: A5Q3 npc gossip rows follow the state and the record") {
     ScopedNpc tQual(*p, kQualKehk);
     REQUIRE(tMalah.Get() != nullptr);
     REQUIRE(tQual.Get() != nullptr);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pBlock->nIceItemCount = 0;
 
     // Malah at state 4, the scroll not yet given in this game: row 3.
@@ -248,9 +249,9 @@ TEST_CASE("quests: A5Q3 npc gossip rows follow the state and the record") {
     pQuest->nStateFlag = 5;
     CHECK(Gossip(A5Q3::NpcActivateCallback, pQuest, *p, tQual.Get()).empty());
     pQuest->nStateFlag = 2;
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     CHECK(Gossip(A5Q3::NpcActivateCallback, pQuest, *p, tQual.Get()).empty());
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     // A participant hears row 6.
     Q::AddPlayerToList(&pQuest->sQuestGUID, UnitGetId(p->pUnit));
     CHECK(Gossip(A5Q3::NpcActivateCallback, pQuest, *p, tQual.Get()) == GossipStrings(pQuest, 6, kQualKehk));
@@ -265,7 +266,7 @@ TEST_CASE("quests: A5Q3 npc gossip rows follow the state and the record") {
     ClearQuest(pRecord, QUEST_PrisonOfIce);
 
     // The thawed Anya (0x20f) talked to at state 6 is killed; at another state left alone.
-    D2UnitStrc * pThawed = SpawnBeside(*p, kFrozenAnya);
+    UNIT * pThawed = SpawnBeside(*p, kFrozenAnya);
     REQUIRE(pThawed != nullptr);
     pQuest->nStateFlag = 5;
     Gossip(A5Q3::NpcActivateCallback, pQuest, *p, pThawed);
@@ -298,7 +299,7 @@ TEST_CASE("quests: A5Q3 Anya's weapon tier follows difficulty and character leve
     D2QuestDataStrc * pQuest = Prison(pGame);
     ScopedNpc tAnya(*p, kAnya);
     REQUIRE(tAnya.Get() != nullptr);
-    const uint8_t nDifficulty = pGame->nDifficulty;
+    const uint8_t nDifficulty = pGame->bDifficultyLevel;
     // Nightmare above level 45: the exceptional barbarian helms ba6..baa; Hell above 65: the elite
     // bab..baf (the 1.14d tables ScrollMessageCallback picks for difficulty 1 and 2).
     struct Tier {
@@ -311,7 +312,7 @@ TEST_CASE("quests: A5Q3 Anya's weapon tier follows difficulty and character leve
         {2, 66, {"bab ", "bac ", "bad ", "bae ", "baf "}},
     };
     for (const Tier & t : aTiers) {
-        pGame->nDifficulty = t.nDifficulty;
+        pGame->bDifficultyLevel = t.nDifficulty;
         D2BitBufferStrc * pRecord = Record(*p);
         ClearQuest(pRecord, QUEST_PrisonOfIce);
         Set(pRecord, QUEST_PrisonOfIce, QUESTSTATE_RewardAwaits);
@@ -319,7 +320,7 @@ TEST_CASE("quests: A5Q3 Anya's weapon tier follows difficulty and character leve
         const std::vector<uint32_t> aItems = D2GamePlayersTest::UnitGuids(pGame, UNIT_ITEM);
         D2QuestArgStrc tWeapon = NpcMessage(pGame, p->pUnit, tAnya.Get(), kAnya, 0x4ea8);
         A5Q3::ScrollMessageCallback(pQuest, &tWeapon);
-        std::vector<D2UnitStrc *> aNew = NewUnits(pGame, UNIT_ITEM, aItems);
+        std::vector<UNIT *> aNew = NewUnits(pGame, UNIT_ITEM, aItems);
         CHECK(aNew.size() == 1);
         if (aNew.size() == 1) {
             const uint32_t nCode = (uint32_t)D2Common::DATATBLS::ItemTbls::ItemsGetLine(UnitGetClass(aNew[0]))->dwCode;
@@ -339,7 +340,7 @@ TEST_CASE("quests: A5Q3 Anya's weapon tier follows difficulty and character leve
         CHECK(NewUnits(pGame, UNIT_ITEM, aItems2).empty());
         ClearQuest(pRecord, QUEST_PrisonOfIce);
     }
-    pGame->nDifficulty = nDifficulty;
+    pGame->bDifficultyLevel = nDifficulty;
 }
 
 TEST_CASE("quests: A5Q3 the read Scroll of Resistance adds 10 resistance per difficulty") {
@@ -347,29 +348,29 @@ TEST_CASE("quests: A5Q3 the read Scroll of Resistance adds 10 resistance per dif
     std::unique_ptr<TestPlayer> p = MakeAct5Player(4, "qa5q3Resist");
     REQUIRE(p);
     REQUIRE(p->Ok());
-    D2UnitDataPlayerStrc * pData = D2Common::Units::GetPlayerData(p->pUnit);
-    const int32_t nFire = Stat(p->pUnit, UNITSTAT_fireresist);
-    const int32_t nLight = Stat(p->pUnit, UNITSTAT_lightresist);
-    const int32_t nCold = Stat(p->pUnit, UNITSTAT_coldresist);
-    const int32_t nPoison = Stat(p->pUnit, UNITSTAT_poisonresist);
+    D2UnitDataPlayerStrc * pData = D2Common::Units::UnitGetPlayerInfo(p->pUnit);
+    const int32_t nFire = Stat(p->pUnit, STATS_FIRERESIST);
+    const int32_t nLight = Stat(p->pUnit, STATS_LIGHTRESIST);
+    const int32_t nCold = Stat(p->pUnit, STATS_COLDRESIST);
+    const int32_t nPoison = Stat(p->pUnit, STATS_POISONRESIST);
     // None read: nothing.
     A5Q3::CalcBonusResistances(p->pGame, p->pUnit);
-    CHECK(Stat(p->pUnit, UNITSTAT_fireresist) == nFire);
+    CHECK(Stat(p->pUnit, STATS_FIRERESIST) == nFire);
     // Step0x07 on normal and hell: +20 to all four (CalcBonusResistances sums 10 per record).
     Set(pData->pQuestRecord[0], QUEST_PrisonOfIce, QUESTSTATE_Step0x07);
     Set(pData->pQuestRecord[2], QUEST_PrisonOfIce, QUESTSTATE_Step0x07);
     p->Drain();
     A5Q3::CalcBonusResistances(p->pGame, p->pUnit);
-    CHECK(Stat(p->pUnit, UNITSTAT_fireresist) == nFire + 20);
-    CHECK(Stat(p->pUnit, UNITSTAT_lightresist) == nLight + 20);
-    CHECK(Stat(p->pUnit, UNITSTAT_coldresist) == nCold + 20);
-    CHECK(Stat(p->pUnit, UNITSTAT_poisonresist) == nPoison + 20);
+    CHECK(Stat(p->pUnit, STATS_FIRERESIST) == nFire + 20);
+    CHECK(Stat(p->pUnit, STATS_LIGHTRESIST) == nLight + 20);
+    CHECK(Stat(p->pUnit, STATS_COLDRESIST) == nCold + 20);
+    CHECK(Stat(p->pUnit, STATS_POISONRESIST) == nPoison + 20);
     CHECK(!p->Drain().empty());
     // Nightmare too: +30 more in one list.
     Set(pData->pQuestRecord[1], QUEST_PrisonOfIce, QUESTSTATE_Step0x07);
     A5Q3::CalcBonusResistances(p->pGame, p->pUnit);
-    CHECK(Stat(p->pUnit, UNITSTAT_fireresist) == nFire + 50);
-    CHECK(Stat(p->pUnit, UNITSTAT_poisonresist) == nPoison + 50);
+    CHECK(Stat(p->pUnit, STATS_FIRERESIST) == nFire + 50);
+    CHECK(Stat(p->pUnit, STATS_POISONRESIST) == nPoison + 50);
 }
 
 TEST_CASE("quests: A5Q3 join handlers restore the stage and lock Betrayal until the rescue") {
@@ -385,7 +386,7 @@ TEST_CASE("quests: A5Q3 join handlers restore the stage and lock Betrayal until 
     D2BitBufferStrc * pRecord = Record(*p);
     D2QuestArgStrc tStart = MakeArg(pGame, 0xd, p->pUnit, nullptr);
     pBlock->nIceItemCount = 0;
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     // Step0x03 -> state 3, journal 1; Step0x02 -> state 2, journal 1.
     Set(pRecord, QUEST_PrisonOfIce, QUESTSTATE_Step0x03);
     pQuest->nStateFlag = 0;
@@ -399,7 +400,7 @@ TEST_CASE("quests: A5Q3 join handlers restore the stage and lock Betrayal until 
     A5Q3::PlayerStartedGameCallback(pQuest, &tStart);
     CHECK(pQuest->nStateFlag == 2);
     // Closed for the game: nothing restored.
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     pQuest->nStateFlag = 0;
     A5Q3::PlayerStartedGameCallback(pQuest, &tStart);
     CHECK(pQuest->nStateFlag == 0);
@@ -408,7 +409,7 @@ TEST_CASE("quests: A5Q3 join handlers restore the stage and lock Betrayal until 
     // Event 14 once Prison is closed (or past state 5) with Betrayal live: a joiner without the rescue
     // gets Betrayal CannotComplete; with Prison done, not.
     D2QuestArgStrc tJoin = MakeArg(pGame, 0xe, p->pUnit, nullptr);
-    pBetrayal->bIsNotIntroduction = 1;
+    pBetrayal->bInThisGame = 1;
     A5Q3::PlayerJoinedGameCallback(pQuest, &tJoin);
     CHECK(Has(pRecord, QUEST_BetrayalOfHaggorath, QUESTSTATE_CannotCompleteQuestInGame));
     ClearQuest(pRecord, QUEST_BetrayalOfHaggorath);
@@ -420,7 +421,7 @@ TEST_CASE("quests: A5Q3 join handlers restore the stage and lock Betrayal until 
         ClearQuest(pRecord, QUEST_PrisonOfIce);
     }
     // Betrayal closed too: nothing.
-    pBetrayal->bIsNotIntroduction = 0;
+    pBetrayal->bInThisGame = 0;
     A5Q3::PlayerJoinedGameCallback(pQuest, &tJoin);
     CHECK_FALSE(Has(pRecord, QUEST_BetrayalOfHaggorath, QUESTSTATE_CannotCompleteQuestInGame));
     // A party scan with nobody holding the scroll leaves the flag clear.
@@ -439,20 +440,20 @@ TEST_CASE("quests: A5Q3 the frozen Anya objects, the escort and the rescue porta
     ::SGAMEDATA * pGame = p->pGame;
     D2QuestDataStrc * pQuest = Prison(pGame);
     D2QuestDataA5Q3Strc * pBlock = pQuest->pQuestSpecificData.pA5Q3;
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
 
     // SpawnFrozenAnya: closed quest or already spawning -> nothing.
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     pBlock->bFrozenAnyaSpawning = 0;
     A5Q3::SpawnFrozenAnya(pGame, p->pUnit);
     CHECK(pBlock->bFrozenAnyaSpawning == 0);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     A5Q3::SpawnFrozenAnya(pGame, p->pUnit);
     REQUIRE(pBlock->bFrozenAnyaSpawning == 1);
     const int32_t nIce = pBlock->nFrozenAnyaObjectGUID;
     A5Q3::SpawnFrozenAnya(pGame, p->pUnit);
     CHECK(pBlock->nFrozenAnyaObjectGUID == nIce);
-    D2UnitStrc * pIce = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_OBJECT, nIce);
+    UNIT * pIce = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_OBJECT, nIce);
     REQUIRE(pIce != nullptr);
 
     // The object init of the start spot records its GUID (and schedules nothing once spawning).
@@ -483,7 +484,7 @@ TEST_CASE("quests: A5Q3 the frozen Anya objects, the escort and the rescue porta
     A5Q3::InitFuncNihlathakStartInTown(&tInit);
     CHECK(pBlock->nNihlathakObjectGUID == nIce);
     REQUIRE(pBlock->bAnyaMonsterAlive == 1);
-    D2UnitStrc * pTownUnit = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, pBlock->nAnyaCorpseGUID);
+    UNIT * pTownUnit = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, pBlock->nAnyaCorpseGUID);
     REQUIRE(pTownUnit != nullptr);
     CHECK(UnitGetClass(pTownUnit) == kNihlathakTown);
     // The rescued-Anya map AI arriving afterwards goes to that unit once (OnPresetObjectLoad2).
@@ -497,11 +498,11 @@ TEST_CASE("quests: A5Q3 the frozen Anya objects, the escort and the rescue porta
     CHECK(pBlock->pAnyaRescuedDrlgMap == nullptr);
     D2MapAIStrc * pTaken = *D2Game::Ai::AiGeneral::GetMonsterMapAi(pTownUnit);
     REQUIRE(pTaken != nullptr);
-    CHECK(pTaken->nSize == 2);
+    CHECK(pTaken->nNodes == 2);
     CHECK(pTaken->pPosition[1].nXpos == 30);
     // KillAnyaMonsterTimer kills it instantly.
     A5Q3::KillAnyaMonsterTimer(pGame, nullptr);
-    CHECK(Stat(pTownUnit, UNITSTAT_hitpoints) == 0);
+    CHECK(Stat(pTownUnit, STATS_HITPOINTS) == 0);
     CHECK(IsDead(pTownUnit));
     // Spawned once: a second init spawns nothing more.
     const int32_t nTown = pBlock->nAnyaCorpseGUID;
@@ -513,7 +514,7 @@ TEST_CASE("quests: A5Q3 the frozen Anya objects, the escort and the rescue porta
     pBlock->bNihlathakSpawned = 0;
     A5Q3::InitFuncNihlathakStartOutsideTown(&tInit);
     CHECK(pBlock->bNihlathakSpawned == 1);
-    D2UnitStrc * pBoss = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, pBlock->nNihlathakGUID);
+    UNIT * pBoss = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, pBlock->nNihlathakGUID);
     REQUIRE(pBoss != nullptr);
     // SpawnMonster resolves the superunique id to its base class: Nihlathak is MonStats row 526
     // (nihlathakboss, SuperUniques.txt "Nihlathak").
@@ -521,23 +522,23 @@ TEST_CASE("quests: A5Q3 the frozen Anya objects, the escort and the rescue porta
 
     // The escort timer: Neutral -> Walk; Walk in Harrogath counts ticks and runs (GetHit mode) after 5;
     // GetHit -> Attack1. Every call re-arms it.
-    D2UnitStrc * pAnyaUnit = SpawnBeside(*p, kAnya, 6);
+    UNIT * pAnyaUnit = SpawnBeside(*p, kAnya, 6);
     REQUIRE(pAnyaUnit != nullptr);
-    D2Common::Units::ChangeAnimMode(pAnyaUnit, eD2MonsterAnimMode_ns::Neutral);
+    D2Common::Units::ChangeAnimMode(pAnyaUnit, MMODE_NEUTRAL);
     A5Q3::AnyaTimerCallback(pQuest, pAnyaUnit);
-    CHECK(UnitGetMode(pAnyaUnit) == eD2MonsterAnimMode_ns::Walk);
+    CHECK(UnitGetMode(pAnyaUnit) == MMODE_WALK);
     pBlock->nWalkTickCount = 0;
     pBlock->bAnyaCanRun = 0;
     for (int i = 0; i < 5; i++) {
         A5Q3::AnyaTimerCallback(pQuest, pAnyaUnit);
     }
     CHECK(pBlock->nWalkTickCount == 5);
-    CHECK(UnitGetMode(pAnyaUnit) == eD2MonsterAnimMode_ns::Walk);
+    CHECK(UnitGetMode(pAnyaUnit) == MMODE_WALK);
     A5Q3::AnyaTimerCallback(pQuest, pAnyaUnit);
     CHECK(pBlock->bAnyaCanRun == 1);
-    CHECK(UnitGetMode(pAnyaUnit) == eD2MonsterAnimMode_ns::GetHit);
+    CHECK(UnitGetMode(pAnyaUnit) == MMODE_GETHIT);
     A5Q3::AnyaTimerCallback(pQuest, pAnyaUnit);
-    CHECK(UnitGetMode(pAnyaUnit) == eD2MonsterAnimMode_ns::Attack1);
+    CHECK(UnitGetMode(pAnyaUnit) == MMODE_ATTACK1);
 
     // Coordinates: the portal spot only while the portal stands and Anya does not run.
     int32_t aXY[2] = {0, 0};
@@ -565,17 +566,17 @@ TEST_CASE("quests: A5Q3 the frozen Anya objects, the escort and the rescue porta
     CHECK(A5Q3::IsFrozenAnyaAlive(pGame) == 0);
     pBlock->bAnyaPositionStored = 0;
     CHECK(A5Q3::GetAnyaOrPortalCoords(pGame, pAnyaUnit, &tAt) == 1);
-    CHECK(tAt.x == D2Common::Units::GetXPosFromDynamicPathUnit(pAnyaUnit));
+    CHECK(tAt.x == D2Common::Units::UnitGetGameX(pAnyaUnit));
     // StoreAnyaPosition keeps the unit's coordinates.
     CHECK(A5Q3::StoreAnyaPosition(pGame, p->pUnit) == 1);
     CHECK(pBlock->bAnyaPositionValid == 1);
-    CHECK((int32_t)pBlock->sAnyaPosition.x == D2Common::Units::GetXPosFromDynamicPathUnit(p->pUnit));
+    CHECK((int32_t)pBlock->sAnyaPosition.x == D2Common::Units::UnitGetGameX(p->pUnit));
     // SpawnPortalNearAnya: a portal object (0xbd) at the stored spot, once.
     const std::vector<uint32_t> aObjects = D2GamePlayersTest::UnitGuids(pGame, UNIT_OBJECT);
     pBlock->bAnyaPositionStored = 0;
     CHECK(A5Q3::SpawnPortalNearAnya(pGame, p->pUnit) == 1);
     CHECK(pBlock->bAnyaPositionStored == 1);
-    D2UnitStrc * pPortal = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_OBJECT, pBlock->nAnyaPortalGUID);
+    UNIT * pPortal = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_OBJECT, pBlock->nAnyaPortalGUID);
     REQUIRE(pPortal != nullptr);
     CHECK(UnitGetClass(pPortal) == 0xbd);
     CHECK(A5Q3::SpawnPortalNearAnya(pGame, p->pUnit) == 1);
@@ -590,7 +591,7 @@ TEST_CASE("quests: A5Q3 the frozen Anya objects, the escort and the rescue porta
 
     // StartAnyaRescuePhase: reachable, rescued (2), and with the town preset object known the rescued
     // Anya (0x200) and a town portal (0xbd) appear at it; then the chain runs.
-    D2UnitStrc * pFrozenMonster = nullptr;
+    UNIT * pFrozenMonster = nullptr;
     pBlock->bObjectPresetLoaded = 1;
     pBlock->nPresetObjectGUID = nIce;
     pBlock->bFrozenAnyaSpawned = 0;

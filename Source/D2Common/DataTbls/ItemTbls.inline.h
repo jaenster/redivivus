@@ -21,7 +21,7 @@ namespace D2Common::DATATBLS::ItemTbls {
 #ifndef D2_DEFINED_INLINE_00483470
 #define D2_DEFINED_INLINE_00483470
 inline D2UniqueItemsTxt * __fastcall InvGetUniqueItemsTxtLine(int32_t nFileIndex) {
-    if (nFileIndex >= 0 && nFileIndex < ITEMS::Items::sgptDataTable->nTxtUniqueItemsSize) {
+    if (nFileIndex >= 0 && nFileIndex < ITEMS::Items::sgptDataTable->nNumUniqueItems) {
       return ITEMS::Items::sgptDataTable->pTxtUniqueItems + nFileIndex;
     }
 

@@ -24,8 +24,8 @@ constexpr int32_t kAcceptTrade = 4;
 constexpr int32_t kUnaccept = 7;
 constexpr int32_t kOfferGold = 8;
 
-D2UnitDataPlayerStrc * Data(D2UnitStrc * pPlayer) {
-    return D2Common::Units::GetPlayerData(pPlayer);
+D2UnitDataPlayerStrc * Data(UNIT * pPlayer) {
+    return D2Common::Units::UnitGetPlayerInfo(pPlayer);
 }
 
 std::string Bytes(std::initializer_list<uint8_t> a) {
@@ -39,8 +39,8 @@ bool Has(const std::string & s, std::initializer_list<uint8_t> a) {
 struct Deal {
     Hero tA{0, "payer"};
     Hero tB{1, "payee"};
-    D2UnitStrc * A() { return tA.pPlayer; }
-    D2UnitStrc * B() { return tB.pPlayer; }
+    UNIT * A() { return tA.pPlayer; }
+    UNIT * B() { return tB.pPlayer; }
     bool Ok() const { return tA.pPlayer && tB.pPlayer; }
     void Flush() {
         D2Game::UNIT::ProcessInventoryUpdates(Town().pGame, A());
@@ -51,7 +51,7 @@ struct Deal {
         Trade::CheckIfCanStartTradeWithPlayer(Town().pGame, A(), B());
         Trade::ClickButton(Town().pGame, B(), kAcceptRequest, 0);
     }
-    void Click(D2UnitStrc * pPlayer, int32_t nButton, int32_t nValue = 0) {
+    void Click(UNIT * pPlayer, int32_t nButton, int32_t nValue = 0) {
         Flush();
         Trade::ClickButton(Town().pGame, pPlayer, nButton, nValue);
     }
@@ -76,22 +76,22 @@ TEST_CASE("d2game player: a trade whose payer lost the offered gold is reset on 
     ITEMS_TEST_REQUIRE_TOWN();
     Deal t;
     REQUIRE(t.Ok());
-    SetStat(t.A(), UNITSTAT_level, 30);
-    SetStat(t.B(), UNITSTAT_level, 30);
-    SetStat(t.A(), UNITSTAT_gold, 1000);
+    SetStat(t.A(), STATS_LEVEL, 30);
+    SetStat(t.B(), STATS_LEVEL, 30);
+    SetStat(t.A(), STATS_GOLD, 1000);
     t.Open();
     t.Click(t.A(), kOfferGold, 600);
-    REQUIRE(Data(t.A())->pTradeCopyInventory != nullptr);
-    REQUIRE(Data(t.A())->pTradeCopyInventory->nGoldOffered == 600);
-    SetStat(t.A(), UNITSTAT_gold, 100);
+    REQUIRE(Data(t.A())->hTrade != nullptr);
+    REQUIRE(Data(t.A())->hTrade->nGoldOffered == 600);
+    SetStat(t.A(), STATS_GOLD, 100);
     t.Drain();
     t.Click(t.A(), kAcceptTrade);
     t.Click(t.B(), kAcceptTrade);
     CHECK(Data(t.A())->dwTradeState == 5);
     CHECK(Data(t.B())->dwTradeState == 5);
-    CHECK(Data(t.A())->pTradeCopyInventory->nGoldOffered == 0);
-    CHECK(Stat(t.A(), UNITSTAT_gold) == 1000);
-    CHECK(Stat(t.B(), UNITSTAT_gold) == 0);
+    CHECK(Data(t.A())->hTrade->nGoldOffered == 0);
+    CHECK(Stat(t.A(), STATS_GOLD) == 1000);
+    CHECK(Stat(t.B(), STATS_GOLD) == 0);
     const std::string sA = t.tA.TakePackets();
     CHECK(Has(sA, {0x79, 0, 0, 0, 0, 0}));
     CHECK(Has(sA, {0x79, 1, 0, 0, 0, 0}));
@@ -106,20 +106,20 @@ TEST_CASE("d2game player: a trade the receiver cannot hold the gold of is reset 
     ITEMS_TEST_REQUIRE_TOWN();
     Deal t;
     REQUIRE(t.Ok());
-    SetStat(t.A(), UNITSTAT_level, 30);
-    SetStat(t.B(), UNITSTAT_level, 1);
-    SetStat(t.A(), UNITSTAT_gold, 1000);
+    SetStat(t.A(), STATS_LEVEL, 30);
+    SetStat(t.B(), STATS_LEVEL, 1);
+    SetStat(t.A(), STATS_GOLD, 1000);
     t.Open();
     t.Click(t.A(), kOfferGold, 500);
-    REQUIRE(Data(t.A())->pTradeCopyInventory->nGoldOffered == 500);
+    REQUIRE(Data(t.A())->hTrade->nGoldOffered == 500);
     // Level 1: limit 10000.
-    SetStat(t.B(), UNITSTAT_gold, 9800);
+    SetStat(t.B(), STATS_GOLD, 9800);
     t.Drain();
     t.Click(t.A(), kAcceptTrade);
     t.Click(t.B(), kAcceptTrade);
     CHECK(Data(t.A())->dwTradeState == 5);
-    CHECK(Stat(t.A(), UNITSTAT_gold) == 1000);
-    CHECK(Stat(t.B(), UNITSTAT_gold) == 0);
+    CHECK(Stat(t.A(), STATS_GOLD) == 1000);
+    CHECK(Stat(t.B(), STATS_GOLD) == 0);
     CHECK(Has(t.tB.TakePackets(), {0x77, 9}));
     CHECK(Has(t.tA.TakePackets(), {0x77, 10}));
 }
@@ -135,7 +135,7 @@ TEST_CASE("d2game player: a trade the receiver has no room for is reset on accep
     for (int i = 0; i < 40; i++) {
         REQUIRE(GiveItem(t.B(), "rin", 0, 0, true, QUALITY_MAGIC) != nullptr);
     }
-    D2UnitStrc * pArmor = GiveItem(t.A(), "qui", 0, 0);
+    UNIT * pArmor = GiveItem(t.A(), "qui", 0, 0);
     REQUIRE(pArmor != nullptr);
     t.Open();
     uint32_t nResult = 0;
@@ -160,7 +160,7 @@ TEST_CASE("d2game player: accepting with a cursor item is refused and button 7 u
     ITEMS_TEST_REQUIRE_TOWN();
     Deal t;
     REQUIRE(t.Ok());
-    D2UnitStrc * pRing = GiveItem(t.A(), "rin", 0, 0, true, QUALITY_MAGIC);
+    UNIT * pRing = GiveItem(t.A(), "rin", 0, 0, true, QUALITY_MAGIC);
     REQUIRE(pRing != nullptr);
     t.Open();
     REQUIRE(Data(t.A())->dwTradeState == 3);
@@ -195,7 +195,7 @@ TEST_CASE("d2game player: a second accept-request cancels an open trade") {
     Deal t;
     REQUIRE(t.Ok());
     t.Open();
-    REQUIRE(Data(t.B())->pTradeCopyInventory != nullptr);
+    REQUIRE(Data(t.B())->hTrade != nullptr);
     t.Drain();
     t.Click(t.B(), kAcceptRequest);
     CHECK(Trade::IsInteractingWithPlayer(Town().pGame, t.A(), 0) == 0);

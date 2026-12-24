@@ -23,7 +23,7 @@ namespace Fog::BitBuffer {
 // =============================================================================
 
 // also labelled: BitMaskAnd
-uint32_t gadwBitMasks[32] = {
+uint32_t gdwBitMasks[32] = {
     0x1,
     0x2,
     0x4,
@@ -56,10 +56,10 @@ uint32_t gadwBitMasks[32] = {
     0x20000000,
     0x40000000,
     0x80000000
-}; D2_GLOBAL_GUARD(gadwBitMasks, "Fog::BitBuffer::gadwBitMasks");
+}; D2_GLOBAL_GUARD(gdwBitMasks, "Fog::BitBuffer::gdwBitMasks");
 
 // also labelled: BitMaskOr
-uint32_t gadwInvBitMasks[32] = {
+uint32_t gdwInvBitMasks[32] = {
     0xfffffffe,
     0xfffffffd,
     0xfffffffb,
@@ -92,7 +92,7 @@ uint32_t gadwInvBitMasks[32] = {
     0xdfffffff,
     0xbfffffff,
     0x7fffffff
-}; D2_GLOBAL_GUARD(gadwInvBitMasks, "Fog::BitBuffer::gadwInvBitMasks");
+}; D2_GLOBAL_GUARD(gdwInvBitMasks, "Fog::BitBuffer::gdwInvBitMasks");
 
 } // namespace Fog::BitBuffer
 

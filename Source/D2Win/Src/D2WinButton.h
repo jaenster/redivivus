@@ -30,10 +30,10 @@ typedef BOOL (__stdcall *OnPress)(struct D2ControlMsg * pControlMsg);
 namespace D2Win::Src::D2WinButton {
 
 // Function declarations
-// Returns TRUE when both bPressed and bPressedInside (+0x44/+0x48) are set: the toggle state of a toggle button (read only for the create-game level-restriction checkbox). Halts at line 0x65 if pButton is not FORM_Button.
+// Returns TRUE when both bPressed and bPressedInside (+0x44/+0x48) are set: the toggle state of a toggle button (read only for the create-game level-restriction checkbox). Halts at line 0x65 if pButton is not D2WIN_BUTTON.
 // Provenance: asm 00500960; 5 readers, all on gUIGameListLevelRestrictionCheckbox (00798c40): RefreshGameList 0044373c, OOGUTIL_RefreshGameListWithDelay 004451c6, MCPPrepareGameCreatePacket 00445771/0044599f, OnPressLevelRestrictionCheckbox 00445556.
 BOOL __fastcall IsPressed(::D2WinButton * pButton);
-// Sets the button's bPressed and bPressedInside (+0x44/+0x48) to bPressed; the ladder tabs and dialog buttons use it to show one button held down. Halts at line 0x72 if pButton is not FORM_Button.
+// Sets the button's bPressed and bPressedInside (+0x44/+0x48) to bPressed; the ladder tabs and dialog buttons use it to show one button held down. Halts at line 0x72 if pButton is not D2WIN_BUTTON.
 // Provenance: asm 005009a0..005009c7; callers pass 0/1 in EDX.
 void __fastcall SetPressed(::D2WinButton * pButton, BOOL bPressed);
 // Sets button text (wide string), font ID (field 0x18), and text color (field 0x99).
@@ -52,13 +52,13 @@ BOOL __stdcall Mouse(struct D2ControlMsg * pControlMsg);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Win)
 BOOL __fastcall FormsFreeD2WinButton(::D2WinButton * pButton);
-// Sets button text from string table ID, font ID (field 0x18), and text color (field 0x99). Wrapper around SetTextWithFont using GetLocaleString.
+// Sets button text from string table ID, font ID (field 0x18), and text color (field 0x99). Wrapper around SetTextWithFont using StrGetStringByIndex.
 void __fastcall SetLocalizedTextWithFont(::D2WinButton * pButton, int32_t nFontId, uint16_t wStringId, int32_t nTextColor);
 // Invokes button click callback (field 9) and optional secondary callback (field 10). Sets active flag (field 0x13) before callback dispatch. Uses global recursion counter INT_007d55c4.
 void __fastcall InvokeClickCallback(struct D2ControlMsg * ppButton);
 // Handles mouse wheel input for scrollable buttons. Checks scroll up/down flags (bits 3-4 of field 0x10), invokes wheel callback (field 0xd) if delta is non-zero. Uses global recursion counter.
 BOOL __fastcall HandleMouseWheel(::D2WinButton * pButton, int32_t nWheelDelta);
-// fpKey handler of a button with a hotkey: for any key message except WM_CHAR (0x102) whose wParam equals nHotkeyVK, sets nClickAnimState to 1, runs fpPush and then fpMouse (a message holding only pControl), so the key acts as a click. Returns fpPush's result, else 0. Halts if the control is not FORM_Button.
+// fpKey handler of a button with a hotkey: for any key message except WM_CHAR (0x102) whose wParam equals nHotkeyVK, sets nClickAnimState to 1, runs fpPush and then fpMouse (a message holding only pControl), so the key acts as a click. Returns fpPush's result, else 0. Halts if the control is not D2WIN_BUTTON.
 // Provenance: asm 005011f0..00501284 (RET 4); installed by D2WinButton at 005012f0 when nHotkeyVK != 0.
 BOOL __stdcall HandleHotkey(struct D2ControlMsg * pControlMsg);
 #endif // D2_MODULE_D2Win

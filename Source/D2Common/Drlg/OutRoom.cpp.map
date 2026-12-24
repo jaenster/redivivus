@@ -15,7 +15,7 @@
       "namespace": "D2Common::Drlg",
       "calledFunctions": [
         "AllocAndInitRoomGrids",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "LevelDefsGetLine",
         "InitGridCells",
         "AlterGridFlag",
@@ -31,7 +31,7 @@
         "D2DrlgOutdoorRoomStrc",
         "D2DrlgWallLayerGridsStrc",
         "D2LevelDefsTxt",
-        "D2RoomExStrc",
+        "DRLG_ROOM",
         "eAct",
         "eD2LevelId",
         "uint32_t",
@@ -63,7 +63,7 @@
       ],
       "usedTypes": [
         "D2PoolManagerStrc",
-        "D2RoomExStrc"
+        "DRLG_ROOM"
       ],
       "dh": "c947cfec",
       "paramStorage": [
@@ -91,7 +91,7 @@
       "usedTypes": [
         "D2DrlgOutdoorRoomStrc",
         "D2PoolManagerStrc",
-        "D2RoomExStrc"
+        "DRLG_ROOM"
       ],
       "dh": "8902e9f0",
       "paramStorage": [
@@ -118,7 +118,7 @@
       ],
       "usedTypes": [
         "D2DrlgOutdoorRoomStrc",
-        "D2RoomExStrc"
+        "DRLG_ROOM"
       ],
       "dh": "7cc4a040",
       "paramStorage": [

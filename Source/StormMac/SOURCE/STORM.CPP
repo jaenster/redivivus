@@ -108,7 +108,7 @@ uint32_t gnSSystemAsyncReadSize;
 // 1.14d mac: 00554e08
 uint32_t gbCompressionDebugOutput;
 // 1.14d mac: 00554e0c
-BOOL gbSSystemShutdownInProgress;
+BOOL s_suppress;
 
 // 1.14d mac: 0000973c
 BOOL SetSystemOption(uint32_t nOptionId, uint32_t* pValue, int32_t nValueSize) {

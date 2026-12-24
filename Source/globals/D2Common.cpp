@@ -18,11 +18,11 @@ namespace D2Common::DATATBLS::MonsterTbls {
 // the parts are contiguous (head 0, pointer +0xB98, link, count +0xBA0, then the rest,
 // split at +0xBA8 where the array alignment would leave a hole). The full table's name is
 // bound to the first part for the linker.
-// codegen-chosen: separate symbols for two members of sgtDataTable
-typedef char sgtDataTableSkillsAt0xB98[offsetof(D2DataTableTxtStrc, pTxtSkills) == 0xB98 && offsetof(D2DataTableTxtStrc, nTxtSkillsCount) == 0xBA0 ? 1 : -1];
+// codegen-chosen: separate symbols for two members of sgtDataTables
+typedef char sgtDataTableSkillsAt0xB98[offsetof(D2DataTableTxtStrc, pTxtSkills) == 0xB98 && offsetof(D2DataTableTxtStrc, nNumSkills) == 0xBA0 ? 1 : -1];
 namespace Parts {
 // The table's own name for the first part, which the data audit pairs by name.
-uint32_t sgtDataTable[0xB98 / 4] = {};
+uint32_t sgtDataTables[0xB98 / 4] = {};
 } // namespace Parts
 D2SkillsTxt * gpTxtSkills = 0;
 uint32_t sgtDataTableSkillsLink[1] = {};
@@ -368,7 +368,7 @@ int gnAct5OuterWallGridOffsetByType[24] = {
     0x1
 }; D2_GLOBAL_GUARD(gnAct5OuterWallGridOffsetByType, "D2Common::Drlg::OutSiege::gnAct5OuterWallGridOffsetByType");
 
-int gaAct5SceneryPresetTable_0[15][7] = {
+int scppnPresetChart[15][7] = {
     { 0x6f, 0x3bb, 0x3bc, 0x0, 0x19, 0x1, 0x1 },
     { 0x70, 0x3bb, 0x3bc, 0x0, 0x19, 0x1, 0x1 },
     { 0x75, 0x3bb, 0x3bc, 0x1, 0x19, 0x1, 0x1 },
@@ -384,13 +384,13 @@ int gaAct5SceneryPresetTable_0[15][7] = {
     { 0x75, 0x3b5, 0x3b5, -0x1, 0x9, 0x4, 0x0 },
     { 0x75, 0x3b6, 0x3b6, -0x1, 0x9, 0x4, 0x0 },
     { 0x75, 0x3b7, 0x3b7, -0x1, 0x5, 0x3, 0x0 }
-}; D2_GLOBAL_GUARD(gaAct5SceneryPresetTable_0, "D2Common::Drlg::OutSiege::gaAct5SceneryPresetTable_0");
+}; D2_GLOBAL_GUARD(scppnPresetChart, "D2Common::Drlg::OutSiege::scppnPresetChart");
 
 // =============================================================================
 // Initialized scalars
 // =============================================================================
 
-int gaAct5SceneryPresetTable_0_0__1_[15][7] = {}; D2_GLOBAL_GUARD(gaAct5SceneryPresetTable_0_0__1_, "D2Common::Drlg::OutSiege::gaAct5SceneryPresetTable_0_0__1_");
+int scppnPresetChart_0__1_[15][7] = {}; D2_GLOBAL_GUARD(scppnPresetChart_0__1_, "D2Common::Drlg::OutSiege::scppnPresetChart_0__1_");
 
 } // namespace D2Common::Drlg::OutSiege
 
@@ -4085,7 +4085,7 @@ namespace D2Common::DATATBLS::MonsterTbls {
 // =============================================================================
 
 #if !(defined(_MSC_VER) && _MSC_VER < 1800)
-D2DataTableTxtStrc sgtDataTable = {}; D2_GLOBAL_GUARD(sgtDataTable, "D2Common::DATATBLS::MonsterTbls::sgtDataTable");
+D2DataTableTxtStrc sgtDataTables = {}; D2_GLOBAL_GUARD(sgtDataTables, "D2Common::DATATBLS::MonsterTbls::sgtDataTables");
 #endif
 
 // =============================================================================

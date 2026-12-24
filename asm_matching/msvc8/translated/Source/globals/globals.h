@@ -64,8 +64,8 @@ struct D2ChatPlayerNameNodeStrc;
 struct D2ClassIconWithNameStrc;
 struct D2ClientGameDataStrc;
 struct D2ClientMonAnimModeEntryStrc;
-struct D2ClientSoundChannelStrc;
-struct D2ClientStrc;
+struct TSOUNDCHANNEL;
+struct SCLIENT;
 struct D2ClientTimerStrc;
 struct D2CodecFrameComponentStrc;
 struct D2CodecPixelBufferEntryStrc;
@@ -93,7 +93,7 @@ struct D2DrlgActEnvironmentData;
 struct D2DrlgFileStrc;
 struct D2DrlgLevelDataList;
 struct D2DrlgLevelPlacementStrc;
-struct D2DrlgLevelStrc;
+struct DRLG_LEVEL;
 struct D2DrlgPresetTypeTablesStrc;
 struct D2DrlgReplaceRoomStrc;
 struct D2DrlgRoomCoordsStrc;
@@ -114,7 +114,7 @@ struct D2GambleTableStrc;
 struct D2GameListEntryStrc;
 struct D2GameRecordFileHeaderStrc;
 struct D2GameRecordStrc;
-struct D2GameViewStrc;
+struct TVIEWDATA;
 struct D2GemsTxt;
 struct D2GfxHelperStrc;
 struct D2GfxLightExStrc;
@@ -252,13 +252,13 @@ struct D2RareAffixTableStrc;
 struct D2RareAffixTxt;
 struct D2RendererFunctionsStrc;
 struct D2ResistTableEntry;
-struct D2RoomExStrc;
-struct D2RoomStrc;
+struct DRLG_ROOM;
+struct ROOM;
 struct D2RunesTxt;
 struct D2RunesTxtTableStrc;
-struct D2SErrMessageSourceStrc;
-struct D2SFileSignatureKeyStrc;
-struct D2SLogStrc;
+struct MSGSRC;
+struct AUTHCOMPANYINFO;
+struct LOG;
 struct D2SMemTablesStrc;
 struct D2SSCompDeflateBlockEntryStrc;
 struct D2SaveFileHeaderStrc;
@@ -276,7 +276,7 @@ struct D2SkillStrc;
 struct D2SkillsHeaderTxt;
 struct D2SkillsPerClassCounter;
 struct D2SkillsTxt;
-struct D2SoundChannelStrc;
+struct TSOUNDINST;
 struct D2SoundEnvironTxt;
 struct D2SoundListNodeStrc;
 struct D2SoundSmpStrc;
@@ -305,14 +305,14 @@ struct D2TxtLinkStrc;
 struct D2UIConfigTabEntryStrc;
 struct D2UIFlagInitStrc;
 struct D2UIKeyBindingSetStrc;
-struct D2UIMouseMsgStrc;
+struct PARAMS;
 struct D2UberBossImmunityStrc;
 struct D2UnicodeKamapEntryStrc;
 struct D2UniqueCandidatePoolStrc;
 struct D2UniqueItemsTxt;
 struct D2UniqueNameTablesStrc;
 struct D2UnitStatDiminishedEntryStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct D2Utf8DecodeRowStrc;
 struct D2WardenModuleStrc;
 struct D2WarpChanceStrc;
@@ -352,9 +352,9 @@ struct IDirectSound;
 struct IDirectSoundBuffer;
 class IgnoreList;
 struct ListBoxWrapper;
-struct SCompCodecEntryStrc;
-struct SCompEncodeCodecEntryStrc;
-struct SErrAppFatalContextStrc;
+struct DECOMPRESSALGORITHM;
+struct COMPRESSALGORITHM;
+struct APPFATINFO;
 struct SGAMEDATA;
 struct SMemHeapStatsStrc;
 struct ScreenMessage_t;
@@ -365,21 +365,21 @@ struct ct_data;
 struct deflate_state;
 struct static_tree_desc;
 typedef BOOL (*fpRequiredUserAction)();
-typedef BOOL (__fastcall *D2CubeSpecialOutput)(::SGAMEDATA * pGame, D2UnitStrc * pUnit);
-typedef BOOL (__fastcall *D2ItemSpellDestroy)(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pItem, D2UnitStrc * pTarget, int nX, int nY, eD2Skills eD2Skill);
-typedef BOOL (__fastcall *D2ItemSpellInit)(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pItem, D2UnitStrc * pTarget, int nX, int nY, eD2Skills eD2Skill);
-typedef BOOL (__fastcall *D2ItemStatCostItemEventFunc)(::SGAMEDATA * pGame, uint32_t nUnitEvent, D2UnitStrc * pAttacker, D2UnitStrc * pTarget, D2DamageStrc * pDamage, eD2Skills eSkill, int nSkillLvl);
-typedef BOOL (__fastcall *D2MissileSrvHitFunc)(::SGAMEDATA * pGame, D2UnitStrc * pMissile, D2UnitStrc * pTarget);
+typedef BOOL (__fastcall *D2CubeSpecialOutput)(::SGAMEDATA * pGame, UNIT * pUnit);
+typedef BOOL (__fastcall *D2ItemSpellDestroy)(::SGAMEDATA * pGame, UNIT * pUnit, UNIT * pItem, UNIT * pTarget, int nX, int nY, eD2Skills eD2Skill);
+typedef BOOL (__fastcall *D2ItemSpellInit)(::SGAMEDATA * pGame, UNIT * pUnit, UNIT * pItem, UNIT * pTarget, int nX, int nY, eD2Skills eD2Skill);
+typedef BOOL (__fastcall *D2ItemStatCostItemEventFunc)(::SGAMEDATA * pGame, uint32_t nUnitEvent, UNIT * pAttacker, UNIT * pTarget, D2DamageStrc * pDamage, eD2Skills eSkill, int nSkillLvl);
+typedef BOOL (__fastcall *D2MissileSrvHitFunc)(::SGAMEDATA * pGame, UNIT * pMissile, UNIT * pTarget);
 typedef BOOL (__fastcall *D2NET_CLIENT_MCPtoCLT)(char * pBytes, uint32_t nSize);
 typedef BOOL (__fastcall *D2NET_CLIENT_SIDtoCLT)(char * pBytes, uint32_t nSize);
 typedef BOOL (__fastcall *D2ObjectOperateFnFunc)(D2ObjectOperateFnArg * pOperation);
-typedef BOOL (__fastcall *D2SkillCltDoFunc)(D2UnitStrc * pUnit, eD2Skills eD2Skill, int nSkillLvl);
-typedef BOOL (__fastcall *D2SkillCltStFunc)(D2UnitStrc * pUnit, eD2Skills eD2Skill, int nSkillLvl);
-typedef BOOL (__fastcall *D2SkillSrvStFunc)(::SGAMEDATA * pGame, D2UnitStrc * pAttacker, eD2Skills eD2Skill, int nSkillLvl);
+typedef BOOL (__fastcall *D2SkillCltDoFunc)(UNIT * pUnit, eD2Skills eD2Skill, int nSkillLvl);
+typedef BOOL (__fastcall *D2SkillCltStFunc)(UNIT * pUnit, eD2Skills eD2Skill, int nSkillLvl);
+typedef BOOL (__fastcall *D2SkillSrvStFunc)(::SGAMEDATA * pGame, UNIT * pAttacker, eD2Skills eD2Skill, int nSkillLvl);
 typedef BOOL (__fastcall *fnCacheReadData)(char * szKey, FILETIME * pFileTimeOut, uint32_t * * ppBuf, LPDWORD pSize);
 typedef BOOL (__fastcall *fnCacheWriteData)(char * szKey, void * pData, uint32_t nSize, FILETIME * pTime, uint32_t nExp, int nCacheExp);
 typedef BOOL (__fastcall *fnD2MonModeStart)(::SGAMEDATA * pGame, D2ModeChangeStrc * pModeChange);
-typedef BOOL (__fastcall *fnD2MonModeUpdate)(::SGAMEDATA * pGame, D2UnitStrc * pUnit);
+typedef BOOL (__fastcall *fnD2MonModeUpdate)(::SGAMEDATA * pGame, UNIT * pUnit);
 typedef BOOL (__fastcall *fnGetEnterChatFlags)(uint32_t * pFlags);
 typedef BOOL (__fastcall *fnSendChangeEmail)(char * szAcct, char * szOld, char * szNew);
 typedef BOOL (__fastcall *fnSendResetPassword)(char * szAcct, char * szEmail);
@@ -421,9 +421,9 @@ typedef BOOL (__stdcall *pfnSymUnloadModule64)(HANDLE hProcess, DWORD BaseOfDllL
 typedef BOOL (__stdcall *pfnSymUnloadModule64)(HANDLE hProcess, DWORD64 BaseOfDll);
 #endif
 typedef D2FontGlyphStrc * (__fastcall *pfnFontGetGlyphEntry)(int32_t nCharCode);
-typedef D2RoomExStrc * (__fastcall *fpDrlgMazeFindEdgeRoom)(D2DrlgLevelStrc * pLevel);
-typedef D2UnitStrc * (__fastcall *D2InitUnitObject)(::SGAMEDATA * pGame, D2RoomStrc * pRoom, int32_t nMonStatsId, int32_t nPosX, int32_t nPosY, BOOL bUseMonStats);
-typedef D2UnitStrc * (__fastcall *D2ObjectPopulateFnFunc)(::SGAMEDATA * pGame, D2RoomStrc * pRoom, uint8_t nDensity, int nObjectClassId, uint16_t nChancePercent);
+typedef DRLG_ROOM * (__fastcall *fpDrlgMazeFindEdgeRoom)(DRLG_LEVEL * pLevel);
+typedef UNIT * (__fastcall *D2InitUnitObject)(::SGAMEDATA * pGame, ROOM * pRoom, int32_t nMonStatsId, int32_t nPosX, int32_t nPosY, BOOL bUseMonStats);
+typedef UNIT * (__fastcall *D2ObjectPopulateFnFunc)(::SGAMEDATA * pGame, ROOM * pRoom, uint8_t nDensity, int nObjectClassId, uint16_t nChancePercent);
 typedef DWORD (__stdcall *fnGetUnknownFlag)();
 typedef DWORD (__stdcall *fnSendKeepAlive)();
 typedef DWORD (__stdcall *pfnSymGetOptions)();
@@ -434,18 +434,18 @@ typedef FxU32 (__stdcall *grTexMinAddress)(GrChipID_t tmu);
 typedef FxU32 (__stdcall *grTexTextureMemRequired)(FxU32 evenOdd, GrTexInfo * info);
 typedef GrProc (__stdcall *grGetProcAddress)(char * procName);
 typedef HANDLE (__fastcall *fnConnectToBattleNet)();
-typedef bool (__fastcall *fnObjectClientFn)(D2UnitStrc * pUnit);
-typedef bool (__fastcall *pfnAiMapDirectionHandler)(::SGAMEDATA * pGame, D2UnitStrc * pUnit, struct D2AiParamStrc * pAiParam, D2PathPosStrc * pPathPos);
+typedef bool (__fastcall *ptClientObjectProcess)(UNIT * pUnit);
+typedef bool (__fastcall *pfnAiMapDirectionHandler)(::SGAMEDATA * pGame, UNIT * pUnit, struct D2AiParamStrc * pAiParam, D2PathPosStrc * pPathPos);
 typedef char (__stdcall *fnGetProtocolVersionChar)();
 typedef char * (__fastcall *fnSendGetChannelList)(int nProduct);
 typedef char * (__fastcall *fnSendQueryAdURL)(uint32_t dwParam);
 typedef char * (__stdcall *grGetString)(FxU32 pname);
 typedef eD2ClientAppMode (__stdcall *fnClientAppModeProc)();
-typedef eD2ServerIncomingStatus (__fastcall *D2NET_SERVER_CLTtoD2GS)(::SGAMEDATA * pGame, D2UnitStrc * pUnit, char * pBytes, uint32_t nSize);
+typedef eD2ServerIncomingStatus (__fastcall *D2NET_SERVER_CLTtoD2GS)(::SGAMEDATA * pGame, UNIT * pUnit, char * pBytes, uint32_t nSize);
 typedef int (*fnLogIndent)(int nAction, int nParam);
-typedef int (__fastcall *D2MissileSrvDoFunc)(::SGAMEDATA * pGame, D2UnitStrc * pMissile);
+typedef int (__fastcall *D2MissileSrvDoFunc)(::SGAMEDATA * pGame, UNIT * pMissile);
 typedef int (__fastcall *D2PathTypeFunc)(D2PathTypeArg * pPathTypeArg);
-typedef int (__fastcall *SkillSelectProcFn)(D2UnitStrc * pUnit, D2UnitStrc * pTargetUnit);
+typedef int (__fastcall *SkillSelectProcFn)(UNIT * pUnit, UNIT * pTargetUnit);
 typedef int (__fastcall *fnApplyPrepatch)(int * pdw);
 typedef int (__fastcall *fnCacheFreeMem)(void * pMem, uint32_t dwSize);
 typedef int (__fastcall *fnDequeueMessage)(int * pTypeOut, void * pBufOut);
@@ -457,7 +457,7 @@ typedef int (__fastcall *fnSendClickAd)(uint32_t dwAdId, int nParam);
 typedef int (__fastcall *fnSendCreateAccount)(char * szUser, char * szPass);
 typedef int (__fastcall *fnSendLogonRequest)(char * szUser, char * szPass);
 typedef int (__fastcall *fnSendNewsInfo)(void (__fastcall * pfnNewsEntry)(uint32_t dwEntryId, char * szMessage), void (__stdcall * pfnNewsDone)());
-typedef int (__fastcall *fpMissileSrvDoFuncData)(D2UnitStrc * pUnit, void * pContext);
+typedef int (__fastcall *fpMissileSrvDoFuncData)(UNIT * pUnit, void * pContext);
 typedef int (__fastcall *pfnSkillCalcOp)(int32_t nOperand1, int32_t nOperand2, uint32_t nOperand3, void * pContext);
 typedef int (__fastcall *pfnTextScrollComplete)(void * pUserParam, uint32_t nReason, int bDismissed);
 typedef int (__stdcall *ChatDlgCallback)(D2ControlMsg * pControlMsg);
@@ -467,24 +467,24 @@ typedef int (__stdcall *fnGetGameVersion)();
 typedef int (__stdcall *fnSendCheckAd)();
 typedef int (__stdcall *fnSendLeaveChat)();
 typedef int (__stdcall *fnSendLeaveGame)();
-typedef int (__stdcall *pfnSFileReadError)(void * pnBytesRead, uint32_t dwLastError, int32_t nRetryCount);
+typedef int (__stdcall *SFILEERRORPROC)(void * pnBytesRead, uint32_t dwLastError, int32_t nRetryCount);
 typedef int32_t (*fpProfCoreInitCb)();
-typedef int32_t (__fastcall *D2MissileCltHitFunc)(D2UnitStrc * pMissile, D2UnitStrc * pTarget);
-typedef int32_t (__fastcall *D2ObjectPopulateFn)(::SGAMEDATA * pGame, D2RoomStrc * pRoom, D2DrlgRoomCoordsStrc * pRoomCoords);
-typedef int32_t (__fastcall *D2PropertyHandler_fn)(int32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pItemUnit, D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t nParam2, int32_t nParam3, uint32_t nParam, D2UnitStrc * pContextUnit);
+typedef int32_t (__fastcall *D2MissileCltHitFunc)(UNIT * pMissile, UNIT * pTarget);
+typedef int32_t (__fastcall *D2ObjectPopulateFn)(::SGAMEDATA * pGame, ROOM * pRoom, D2DrlgRoomCoordsStrc * pRoomCoords);
+typedef int32_t (__fastcall *D2PropertyHandler_fn)(int32_t nType, UNIT * pUnit, UNIT * pItemUnit, D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t nParam2, int32_t nParam3, uint32_t nParam, UNIT * pContextUnit);
 typedef int32_t (__fastcall *fnAppModeRun)(D2IniConfigStrc * pD2IniConfig);
 typedef fnAppModeRun * (__fastcall *D2AppModeInitFunc)(HMODULE hModule);
-typedef int32_t (__fastcall *fnCUnitEventCallback)(int nClientEvent, D2UnitStrc * pOwnerUnit, D2UnitStrc * pMissile, uint32_t dwArg2, uint32_t dwEventData1, uint32_t dwEventData2);
+typedef int32_t (__fastcall *fnCUnitEventCallback)(int nClientEvent, UNIT * pOwnerUnit, UNIT * pMissile, uint32_t dwArg2, uint32_t dwEventData1, uint32_t dwEventData2);
 typedef int32_t (__fastcall *pfnDeflateBlockFunc)(deflate_state * pDeflateState, int32_t nFlush);
-typedef int32_t (__fastcall *pfnPlrModeProcess)(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nArg1, int32_t nArg2);
-typedef uint32_t (__fastcall *D2ObjModeHandler_fn)(::SGAMEDATA * pGame, D2UnitStrc * pObject, int32_t nModeFlags);
-typedef uint32_t (__fastcall *EQUIP_Handler)(D2UnitStrc * pUnit, D2InventoryStrc * pInventory, uint32_t nBodySlot);
+typedef int32_t (__fastcall *pfnPlrModeProcess)(::SGAMEDATA * pGame, UNIT * pUnit, int32_t nArg1, int32_t nArg2);
+typedef uint32_t (__fastcall *D2ObjModeHandler_fn)(::SGAMEDATA * pGame, UNIT * pObject, int32_t nModeFlags);
+typedef uint32_t (__fastcall *EQUIP_Handler)(UNIT * pUnit, D2InventoryStrc * pInventory, uint32_t nBodySlot);
 typedef uint32_t (__fastcall *fnInitiatePatchDownload)(uint8_t * pbData, uint32_t nSize);
 typedef uint32_t (__fastcall *fnSendReadUserData)(char * szAccount, uint32_t nCount, uint32_t nRequestId, char * * pszKeys);
 typedef uint32_t (__fastcall *fnSendWriteUserData)(char * szAccount, uint32_t nCount, char * * pszKeys, char * * pszValues);
 typedef void (__fastcall *fpCelDecodeCachedByFormat)(::CELLIST * pDCCSrc, DC6 * pDCCDest);
-typedef D2UnitStrc * (__fastcall *fpMonsterAiForEach)(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pOther, D2MonsterAiParameterStruct * test);
-typedef uint32_t (__fastcall *fpProperties)(uint32_t nType, D2UnitStrc * pUnit, D2UnitStrc * pUnit2, D2SetsTxtFStrc * pProperty, uint32_t nSet, int nStatId, uint32_t nVal, uint32_t nRolledValue, int nState, uint32_t dwFlags, D2UnitStrc * pContextUnit);
+typedef UNIT * (__fastcall *fpMonsterAiForEach)(::SGAMEDATA * pGame, UNIT * pUnit, UNIT * pOther, D2MonsterAiParameterStruct * test);
+typedef uint32_t (__fastcall *fpProperties)(uint32_t nType, UNIT * pUnit, UNIT * pUnit2, D2SetsTxtFStrc * pProperty, uint32_t nSet, int nStatId, uint32_t nVal, uint32_t nRolledValue, int nState, uint32_t dwFlags, UNIT * pContextUnit);
 #if !(defined(_WIN64) || defined(__LP64__)) // 32-bit stdcall passes each DWORD64 as two DWORDs, low then high
 typedef uint64_t (__stdcall *pfnSymGetModuleBase64)(HANDLE hProcess, DWORD qwAddrLow, DWORD qwAddrHigh);
 #else
@@ -497,34 +497,34 @@ typedef uint64_t (__stdcall *pfnSymLoadModule64)(HANDLE hProcess, HANDLE hFile, 
 #endif
 typedef void (*fnLogWriteLine)(char * szFmt, ...);
 typedef void (*pfnUIConfigTabAction)();
-typedef void (__fastcall *AI_Init)(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam);
-typedef void (__fastcall *AI_Main)(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam);
-typedef void (__fastcall *AI_Secondary)(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam);
-typedef void (__fastcall *D2MissileCltDoFunc)(D2UnitStrc * pMissile);
-typedef void (__fastcall *D2MissileSrvDmgFunc)(::SGAMEDATA * pGame, D2UnitStrc * pMissile, D2UnitStrc * pTarget, D2DamageStrc * pDamage);
+typedef void (__fastcall *AI_Init)(::SGAMEDATA * pGame, UNIT * pUnit, D2AiParamStrc * pAiParam);
+typedef void (__fastcall *AI_Main)(::SGAMEDATA * pGame, UNIT * pUnit, D2AiParamStrc * pAiParam);
+typedef void (__fastcall *AI_Secondary)(::SGAMEDATA * pGame, UNIT * pUnit, D2AiParamStrc * pAiParam);
+typedef void (__fastcall *D2MissileCltDoFunc)(UNIT * pMissile);
+typedef void (__fastcall *D2MissileSrvDmgFunc)(::SGAMEDATA * pGame, UNIT * pMissile, UNIT * pTarget, D2DamageStrc * pDamage);
 typedef void (__fastcall *D2NET_CLIENT_D2GStoCLT)(char * pBytes);
-typedef void (__fastcall *D2NET_CLIENT_D2GStoCLT_Unit)(D2UnitStrc * pUnit, char * pBytes);
+typedef void (__fastcall *D2NET_CLIENT_D2GStoCLT_Unit)(UNIT * pUnit, char * pBytes);
 typedef void (__fastcall *D2ObjectsInitFnFunc)(D2ObjectInitFnArg * pInitArg);
-typedef void (__fastcall *D2SkillDescAttackFunc)(D2UnitStrc * pUnit, D2SkillStrc * pSkill, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t * pnMinDamage, int32_t * pnMinColor, int32_t * pnMaxDamage, int32_t * pnMaxColor);
-typedef void (__fastcall *D2StatesRemFunc)(D2UnitStrc * pUnit, eD2States eState);
-typedef void (__fastcall *D2StatesSetFunc)(D2UnitStrc * pUnit, eD2States eState);
+typedef void (__fastcall *D2SkillDescAttackFunc)(UNIT * pUnit, D2SkillStrc * pSkill, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t * pnMinDamage, int32_t * pnMinColor, int32_t * pnMaxDamage, int32_t * pnMaxColor);
+typedef void (__fastcall *D2StatesRemFunc)(UNIT * pUnit, eD2States eState);
+typedef void (__fastcall *D2StatesSetFunc)(UNIT * pUnit, eD2States eState);
 typedef void (__fastcall *D2UnitIdToNameFunc)(char * szText, int32_t nId);
-typedef void (__fastcall *PFN_ObjectOperateCallback)(::SGAMEDATA * pGame, D2UnitStrc * pUnit);
-typedef void (__fastcall *PFN_PlayerModeMoveFn)(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nModeIndex, int32_t nX, int32_t nY);
-typedef void (__fastcall *PFN_PlayerModeStartFn)(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nModeIndex, D2UnitStrc * pTargetUnit);
+typedef void (__fastcall *PFN_ObjectOperateCallback)(::SGAMEDATA * pGame, UNIT * pUnit);
+typedef void (__fastcall *PFN_PlayerModeMoveFn)(::SGAMEDATA * pGame, UNIT * pUnit, DWORD nModeIndex, int32_t nX, int32_t nY);
+typedef void (__fastcall *PFN_PlayerModeStartFn)(::SGAMEDATA * pGame, UNIT * pUnit, DWORD nModeIndex, UNIT * pTargetUnit);
 typedef void (__fastcall *QUESTINIT)(D2QuestDataStrc * pQuestData);
 typedef void (__fastcall *fnClientDrawProc)(int32_t nParam);
-typedef void (__fastcall *fnD2MonModeEnd)(::SGAMEDATA * pGame, D2UnitStrc * pUnit);
+typedef void (__fastcall *fnD2MonModeEnd)(::SGAMEDATA * pGame, UNIT * pUnit);
 typedef void (__fastcall *fnGetConnectionState)(int * pOut);
-typedef void (__fastcall *fnMonUniqueModCallback)(D2UnitStrc * pUnit, int32_t nUMod, int32_t bIsChampion);
+typedef void (__fastcall *fnMonUniqueModCallback)(UNIT * pUnit, int32_t nUMod, int32_t bIsChampion);
 typedef BOOL (__fastcall *fnSendChatCommand)(uint8_t * pbCmd);
 typedef void (__fastcall *fnSendGetFileTime)(char * szFile, uint32_t dwTime);
 typedef BOOL (__fastcall *fnSendJoinChannel)(char * szChan, int nFlags, int nParam);
 typedef void (__fastcall *fnSendNotifyJoin)(char * szName, char * szPass);
 typedef BOOL (__fastcall *fnSendStartAdvEx3)(char * szName, char * szPass, char * szDesc, int nFlags);
 typedef void (__fastcall *fnSetLoggingFlag)(D2IniConfigStrc * dwParam);
-typedef void (__fastcall *fnShrineClientOverlayUpdate)(D2UnitStrc * pUnit, D2ShrinesTxt * pShrinesTxt);
-typedef void (__fastcall *fnShrineServerActivate)(D2UnitStrc * pUnit, D2UnitStrc * pPlayer, D2ShrinesTxt * dwParam);
+typedef void (__fastcall *fnShrineClientOverlayUpdate)(UNIT * pUnit, D2ShrinesTxt * pShrinesTxt);
+typedef void (__fastcall *fnShrineServerActivate)(UNIT * pUnit, UNIT * pPlayer, D2ShrinesTxt * dwParam);
 typedef void (__fastcall *fnSpriteCacheEntryRelease)(void * pHashEntry);
 typedef void (__fastcall *fpCelAllocDecodedByFormat)(DC6 * pDCC, DC6 * pDCCDest, uint8_t * pPaletteRemapFunc, uint32_t dwColorKey);
 typedef void (__fastcall *fpCelDrawFrameByFormat)(uint8_t * pImageHeader, uint8_t * pbDecompressedOutput, int32_t nDrawX, int32_t nClipLeft, int32_t nClipRight, uint32_t nDstPitch, int32_t nStartRow, int32_t nRowCount, uint8_t * pLookupTable1, uint8_t * pBlendTable, uint8_t * pLookupTable2);
@@ -535,29 +535,29 @@ typedef void (__fastcall *fpDrawRoofTile)(uint8_t * a1, int a2, int a3, int * a4
 typedef void (__fastcall *fpDrawVisTile)(uint8_t * pbTileData, int32_t nScreenX, int32_t nScreenY);
 typedef void (__fastcall *fpDrawWallTile)(uint8_t * a1, int a2, int a3, int32_t * a4);
 typedef void (__fastcall *fpFillYBufferTable)(void * ppvBits, int nWidth, int nHeight, int a4);
-typedef void (__fastcall *fpMonsterUModHandler)(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t nUModId, int32_t bUnique);
+typedef void (__fastcall *fpMonsterUModHandler)(::SGAMEDATA * pGame, UNIT * pUnit, uint32_t nUModId, int32_t bUnique);
 typedef void (__fastcall *fpServerInitFunctions)(D2IniConfigStrc * pIni);
-typedef void (__fastcall *fpTimerFunctionEx)(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int nArg1, int nArg2);
-typedef void (__fastcall *fpUmodInit)(D2UnitStrc * pUnit, int32_t nIndex, BOOL bUnknown);
+typedef void (__fastcall *fpTimerFunctionEx)(::SGAMEDATA * pGame, UNIT * pUnit, int nArg1, int nArg2);
+typedef void (__fastcall *fpUmodInit)(UNIT * pUnit, int32_t nIndex, BOOL bUnknown);
 typedef void (__fastcall *fpUnknown)(int a1, int a2, int a3, int a4);
 typedef void (__fastcall *pfnBlizzardError)(const char * szMessage, const char * szTitle, const char * * const ppszButtonText, uint32_t dwFlags, uint32_t dwErrorCode, bool bIsFatal);
 typedef void (__fastcall *pfnCelPixelDataFree)(int * pPixelData);
-typedef void (__fastcall *pfnEscMenuItemAction)(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg);
+typedef void (__fastcall *pfnEscMenuItemAction)(D2EscMenuItemStrc * pItem, PARAMS * pMsg);
 typedef void (__fastcall *pfnLruFreeEntry)(void * pEntry);
 typedef void (__fastcall *pfnMCPGameListEntry)(uint32_t nEntryField0, uint32_t nEntryCount, uint32_t nEntryField2, uint8_t nListFlag, void * pEntryData);
 typedef void (__fastcall *pfnMCPMessage)(uint32_t nMessageId, uint32_t nDataLength, void * pMessageData);
-typedef void (__fastcall *pfnMonUniqueModInit)(D2UnitStrc * pUnit, int32_t eModifier, int32_t bApply);
+typedef void (__fastcall *pfnMonUniqueModInit)(UNIT * pUnit, int32_t eModifier, int32_t bApply);
 typedef void (__fastcall *pfnNewsEntryCallback)(uint32_t dwEntryId, char * szMessage);
-typedef void (__fastcall *pfnPartyScreenAction)(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget, uint32_t dwArg, int * pnError);
-typedef void (__fastcall *pfnPlayerModeNetMsg)(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2ClientStrc * pClient, int32_t nModeIndex);
-typedef void (__fastcall *pfnRoomExActivationHandler)(D2RoomExStrc * pRoomEx);
-typedef void (__fastcall *pfnRoomExDeactivationHandler)(D2RoomExStrc * pRoomEx);
+typedef void (__fastcall *pfnPartyScreenAction)(::SGAMEDATA * pGame, UNIT * pUnit, UNIT * pTarget, uint32_t dwArg, int * pnError);
+typedef void (__fastcall *pfnPlayerModeNetMsg)(::SGAMEDATA * pGame, UNIT * pUnit, SCLIENT * pClient, int32_t nModeIndex);
+typedef void (__fastcall *pfnRoomExActivationHandler)(DRLG_ROOM * pRoomEx);
+typedef void (__fastcall *pfnRoomExDeactivationHandler)(DRLG_ROOM * pRoomEx);
 typedef void (__fastcall *pfnSCompCodec)(void * pDst, uint32_t * pnDstLen, void * pSrc, uint32_t nSrcLen, void * pvParam);
 typedef void (__fastcall *pfnSCompEncodeCodec)(short * pDst, uint32_t * pnDstLen, short * pSrc, uint32_t nSrcLen, void * pUserData, uint32_t nBitsPerSample);
-typedef void (__fastcall *pfnSpriteCacheValidate)(eD2UnitType eUnitType, int32_t nClassId, int32_t nMode);
+typedef void (__fastcall *pfnSpriteCacheValidate)(UNIT_TYPE eUnitType, int32_t nClassId, int32_t nMode);
 typedef void (__stdcall *D2AppModeShutdownFunc)();
 typedef void (__stdcall *D2ClientQuestEventFn)();
-typedef void (__stdcall *fnD2InitUIFlagFunction)(D2UIMouseMsgStrc * pMouseMsg);
+typedef void (__stdcall *fnD2InitUIFlagFunction)(PARAMS * pMouseMsg);
 typedef void (__stdcall *fnDecodeCDKeys)();
 typedef void (__stdcall *fnSetDownloadCancelFlag)();
 typedef void (__stdcall *fpD2CursorDraw)();
@@ -602,18 +602,18 @@ struct D2AppModeBootstrapStrc {
 #ifndef D2_DEFINED_D2BodyClickTable
 #define D2_DEFINED_D2BodyClickTable
 struct D2BodyClickTable {
-    /* 0x00 */ uint32_t (__fastcall *NONE)(D2UnitStrc *, D2InventoryStrc *, uint32_t);
-    /* 0x04 */ uint32_t (__fastcall *head)(D2UnitStrc *, D2InventoryStrc *, uint32_t);
-    /* 0x08 */ uint32_t (__fastcall *neck)(D2UnitStrc *, D2InventoryStrc *, uint32_t);
-    /* 0x0C */ uint32_t (__fastcall *torso)(D2UnitStrc *, D2InventoryStrc *, uint32_t);
-    /* 0x10 */ uint32_t (__fastcall *rightArm)(D2UnitStrc *, D2InventoryStrc *, uint32_t);
-    /* 0x14 */ uint32_t (__fastcall *leftArm)(D2UnitStrc *, D2InventoryStrc *, uint32_t);
-    /* 0x18 */ uint32_t (__fastcall *rightRing)(D2UnitStrc *, D2InventoryStrc *, uint32_t);
-    /* 0x1C */ uint32_t (__fastcall *leftRing)(D2UnitStrc *, D2InventoryStrc *, uint32_t);
-    /* 0x20 */ uint32_t (__fastcall *belt)(D2UnitStrc *, D2InventoryStrc *, uint32_t);
-    /* 0x24 */ uint32_t (__fastcall *feet)(D2UnitStrc *, D2InventoryStrc *, uint32_t);
-    /* 0x28 */ uint32_t (__fastcall *gloves)(D2UnitStrc *, D2InventoryStrc *, uint32_t);
-    /* 0x2C */ uint32_t (__fastcall *rightSecondary)(D2UnitStrc *, D2InventoryStrc *, uint32_t);
+    /* 0x00 */ uint32_t (__fastcall *NONE)(UNIT *, D2InventoryStrc *, uint32_t);
+    /* 0x04 */ uint32_t (__fastcall *head)(UNIT *, D2InventoryStrc *, uint32_t);
+    /* 0x08 */ uint32_t (__fastcall *neck)(UNIT *, D2InventoryStrc *, uint32_t);
+    /* 0x0C */ uint32_t (__fastcall *torso)(UNIT *, D2InventoryStrc *, uint32_t);
+    /* 0x10 */ uint32_t (__fastcall *rightArm)(UNIT *, D2InventoryStrc *, uint32_t);
+    /* 0x14 */ uint32_t (__fastcall *leftArm)(UNIT *, D2InventoryStrc *, uint32_t);
+    /* 0x18 */ uint32_t (__fastcall *rightRing)(UNIT *, D2InventoryStrc *, uint32_t);
+    /* 0x1C */ uint32_t (__fastcall *leftRing)(UNIT *, D2InventoryStrc *, uint32_t);
+    /* 0x20 */ uint32_t (__fastcall *belt)(UNIT *, D2InventoryStrc *, uint32_t);
+    /* 0x24 */ uint32_t (__fastcall *feet)(UNIT *, D2InventoryStrc *, uint32_t);
+    /* 0x28 */ uint32_t (__fastcall *gloves)(UNIT *, D2InventoryStrc *, uint32_t);
+    /* 0x2C */ uint32_t (__fastcall *rightSecondary)(UNIT *, D2InventoryStrc *, uint32_t);
 };
 #endif // D2_DEFINED_D2BodyClickTable
 
@@ -648,8 +648,8 @@ struct D2ClientSpriteLoadStatusStrc {
 #ifndef D2_DEFINED_D2CmdBindingStrc
 #define D2_DEFINED_D2CmdBindingStrc
 struct D2CmdBindingStrc {
-    /* 0x00 */ void (__stdcall *pfnHandler)(); // primary key-command handler; the dispatcher reads it at base + 12*cmd
-    /* 0x04 */ void (__stdcall *pfnAltHandler)(); // alternate handler, assigned into the gpfnMouse*AltHandler globals
+    /* 0x00 */ void (__stdcall *FKeyDown)(); // primary key-command handler; the dispatcher reads it at base + 12*cmd
+    /* 0x04 */ void (__stdcall *FKeyLift)(); // alternate handler, assigned into the gpfnMouse*AltHandler globals
     /* 0x08 */ int32_t nHasParam; // non-zero if the command requires a parameter; checked before dispatch
 };
 #endif // D2_DEFINED_D2CmdBindingStrc
@@ -740,7 +740,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GameListEntryStrc {
 #define D2_DEFINED_D2GemsTableStrc
 struct D2GemsTableStrc {
     /* 0x00 */ int nSize;
-    /* 0x04 */ D2GemsTxt * pTable;
+    /* 0x04 */ D2GemsTxt * ptItemMods;
 };
 #endif // D2_DEFINED_D2GemsTableStrc
 
@@ -810,7 +810,7 @@ struct D2MonStatAnimEntryStrc {
 #ifndef D2_DEFINED_D2NET_SERVER_D2GS_ClientToServer
 #define D2_DEFINED_D2NET_SERVER_D2GS_ClientToServer
 struct D2NET_SERVER_D2GS_ClientToServer {
-    /* 0x00 */ eD2ServerIncomingStatus (__fastcall *fpHandler)(::SGAMEDATA *, D2UnitStrc *, char *, uint32_t);
+    /* 0x00 */ eD2ServerIncomingStatus (__fastcall *pfnProcess)(::SGAMEDATA *, UNIT *, char *, uint32_t);
     /* 0x04 */ BOOL field1_0x4;
 };
 #endif // D2_DEFINED_D2NET_SERVER_D2GS_ClientToServer
@@ -842,7 +842,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2NpcShopTabStrc {
 #ifndef D2_DEFINED_D2ObjModeFuncEntryStrc
 #define D2_DEFINED_D2ObjModeFuncEntryStrc
 struct D2ObjModeFuncEntryStrc {
-    /* 0x00 */ uint32_t (__fastcall *pfnHandler)(::SGAMEDATA *, D2UnitStrc *, int32_t); // Mode dispatch function pointer
+    /* 0x00 */ uint32_t (__fastcall *pPowerup)(::SGAMEDATA *, UNIT *, int32_t); // Mode dispatch function pointer
     /* 0x04 */ uint32_t nSpriteThreshold; // Sprite state threshold (percent or tick count)
     /* 0x08 */ uint32_t nModeFlags; // Mode flags/enabled
 };
@@ -851,7 +851,7 @@ struct D2ObjModeFuncEntryStrc {
 #ifndef D2_DEFINED_D2PropertyFuncEntryStrc
 #define D2_DEFINED_D2PropertyFuncEntryStrc
 struct D2PropertyFuncEntryStrc {
-    /* 0x00 */ int32_t (__fastcall *pfnHandler)(int32_t, D2UnitStrc *, D2UnitStrc *, D2SetsTxtFStrc *, eD2UnitStat, int32_t, int32_t, uint32_t, D2UnitStrc *); // Property function handler pointer
+    /* 0x00 */ int32_t (__fastcall *pfnFunction)(int32_t, UNIT *, UNIT *, D2SetsTxtFStrc *, eD2UnitStat, int32_t, int32_t, uint32_t, UNIT *); // Property function handler pointer
     /* 0x04 */ int32_t nStatCode; // Stat code parameter passed to handler
 };
 #endif // D2_DEFINED_D2PropertyFuncEntryStrc
@@ -873,7 +873,7 @@ struct D2Quest33RewardListStrc {
 
 #ifndef D2_DEFINED_D2QuestIconsPositionningStrc
 #define D2_DEFINED_D2QuestIconsPositionningStrc
-struct D2QuestIconsPositionningStrc {
+struct QUESTLOGBUTTONPOSITIONT {
     /* 0x00 */ int nImagePosX;
     /* 0x04 */ int nImagePosY;
     /* 0x08 */ int nClickAreaX;
@@ -884,7 +884,7 @@ struct D2QuestIconsPositionningStrc {
 #ifndef D2_DEFINED_D2QuestInitDataSimple
 #define D2_DEFINED_D2QuestInitDataSimple
 struct D2QuestInitDataSimple {
-    /* 0x00 */ void (__fastcall *fpQuestData)(D2QuestDataStrc *);
+    /* 0x00 */ void (__fastcall *pQuestInit)(D2QuestDataStrc *);
     /* 0x04 */ int nAct;
 };
 #endif // D2_DEFINED_D2QuestInitDataSimple
@@ -906,8 +906,8 @@ struct D2RenderStatisticsStrc {
 #ifndef D2_DEFINED_D2ShrineDispatchEntryStrc
 #define D2_DEFINED_D2ShrineDispatchEntryStrc
 struct D2ShrineDispatchEntryStrc {
-    /* 0x00 */ void (__fastcall *fpClientOverlayUpdate)(D2UnitStrc *, D2ShrinesTxt *); // Called by sDispatchShrineClientFunc on client tick — updates GFX overlay state
-    /* 0x04 */ void (__fastcall *fpServerActivate)(D2UnitStrc *, D2UnitStrc *, D2ShrinesTxt *); // Called by OBJECT_HandleWellOpen when player activates shrine/well — server-side spawn or effect
+    /* 0x00 */ void (__fastcall *fpClientOverlayUpdate)(UNIT *, D2ShrinesTxt *); // Called by sDispatchShrineClientFunc on client tick — updates GFX overlay state
+    /* 0x04 */ void (__fastcall *fpServerActivate)(UNIT *, UNIT *, D2ShrinesTxt *); // Called by OBJECT_HandleWellOpen when player activates shrine/well — server-side spawn or effect
     /* 0x08 */ int nOverlayIdActive; // GFX overlay ID shown when shrine is active/charged (-1 = none)
     /* 0x0C */ int nOverlayIdInactive; // GFX overlay ID shown when shrine is depleted/inactive (-1 = none)
     /* 0x10 */ int nSoundId; // Sound ID played when player activates shrine (0 = none)
@@ -1160,7 +1160,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2AuraEnchantedStrc {
 #ifndef D2_DEFINED_D2ShrinesTableEntryStrc
 #define D2_DEFINED_D2ShrinesTableEntryStrc
 D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2ShrinesTableEntryStrc {
-    /* 0x00 */ void (__fastcall *fpShrineHandler)(D2ObjectOperateFnArg *, D2ShrinesTxt *);
+    /* 0x00 */ void (__fastcall *pfnHandler)(D2ObjectOperateFnArg *, D2ShrinesTxt *);
     /* 0x04 */ eD2UnitStat eStat;
     /* 0x08 */ eD2States nState;
 }; __pragma(pack(pop)) D2_PACKED_END

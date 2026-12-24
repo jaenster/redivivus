@@ -42,6 +42,7 @@
 #define D2CRASH_COMPILER "gcc " __VERSION__
 #endif
 #include "D2Arch.h"
+#include "Source/D2Headers/D2OriginalLimits.h"
 
 // An address in the image. The 32-bit target keeps every one in a DWORD, as the
 // report has always printed them; the 64-bit build widens the same code.

@@ -113,20 +113,20 @@ struct D2TileCmpTileSetStrc * __stdcall AllocTileSet();
 // @sourcefile .\SRC\Tilecmp.cpp
 void __stdcall AllocTileLink(uint32_t dwTileRef, uint32_t dwLinkData);
 // @sourcefile .\SRC\Tilecmp.cpp
-void __stdcall FreeTileSetChain(struct D2TileCmpTileSetListStrc * pTileSetList);
-void __stdcall AddTileToSet(struct D2TileCmpTileSetListStrc * pTileSetList, uint16_t wFlags, uint16_t wRoofHeight, uint32_t nOrientation, uint32_t nMainIndex, uint32_t nSubIndex, uint32_t nRarity, uint32_t nDirection, uint32_t * pSubTileFlags);
+void __stdcall FreeTileSetChain(struct D2TileCmpTileSetListStrc * pList);
+void __stdcall AddTileToSet(struct D2TileCmpTileSetListStrc * pList, uint16_t wFlags, uint16_t wRoofHeight, uint32_t nOrientation, uint32_t nMainIndex, uint32_t nSubIndex, uint32_t nRarity, uint32_t nDirection, uint32_t * pSubTileFlags);
 // @sourcefile .\SRC\Tilecmp.cpp
-void __stdcall CacheTileData(struct D2TileCmpTileSetStrc * pTileMeasures, uint32_t * pTilePixels, int32_t nPitch, int32_t nOffsetX, int32_t nOffsetY);
-void __stdcall InitTileSetFromDT1(struct D2TileCmpTileSetStrc * pTileSet, void * nDT1Data);
+void __stdcall CacheTileData(struct D2TileCmpTileSetStrc * pTileAdd, uint32_t * pImage, int32_t nPitch, int32_t nOffsetX, int32_t nOffsetY);
+void __stdcall InitTileSetFromDT1(struct D2TileCmpTileSetStrc * pTileAdd, void * pImage);
 // @sourcefile .\SRC\Tilecmp.cpp
-void __stdcall FreeTileCache(struct D2TileLibraryHeaderStrc * pTileLibrary, int32_t nUnused);
+void __stdcall FreeTileCache(struct D2TileLibraryHeaderStrc * pProject, int32_t nUnused);
 // @sourcefile .\SRC\Tilecmp.cpp
-void __fastcall DeserializeAndFixup(int32_t pThis, int, struct D2TileLibraryHeaderStrc * pTileSetData, void * * ppDstBuffer, size_t * pSizeOut);
-void __stdcall FixupPointersInPlace(struct D2TileLibraryHeaderStrc * pTileCmpHdr, struct D2TileLibraryHeaderStrc * * ppTileCmpHdrOut, char * szText);
-void __stdcall FixupMinimalPointers(struct D2TileLibraryHeaderStrc * pTileCmpHdr, struct D2TileLibraryHeaderStrc * * ppTileCmpHdrOut, char * szText);
+void __fastcall DeserializeAndFixup(int32_t pThis, int, struct D2TileLibraryHeaderStrc * pProject, void * * ppData, size_t * pnSize);
+void __stdcall FixupPointersInPlace(struct D2TileLibraryHeaderStrc * pProject, struct D2TileLibraryHeaderStrc * * ppTileCmpHdrOut, char * szText);
+void __stdcall FixupMinimalPointers(struct D2TileLibraryHeaderStrc * pProject, struct D2TileLibraryHeaderStrc * * ppTileCmpHdrOut, char * szText);
 // Allocates the 128-slot tile hash table (AllocHashTable) and registers every tile of the loaded DT1 library, pTiles[0..nTiles) at a 0x60 stride, with Register; halts on line 0x3b9 (no table) or 0x3ba (null header). Returns the table, which TileProjects Alloc stores as the project node's pHash.
 // Provenance: asm 0060a440..0060a4b6; ECX = header, [ESI+0x10c] count, [ESI+0x110] tile array.
-struct D2TileLibraryHashStrc * __fastcall RegisterTilesForLookup(struct D2TileLibraryHeaderStrc * pTileCmpHdr);
+struct D2TileLibraryHashStrc * __fastcall RegisterTilesForLookup(struct D2TileLibraryHeaderStrc * pProject);
 // Turns each subtile's pPixelData from an offset into a pointer: adds pTile->pSubTiles to
 // pSubTiles[i].pPixelData for i < nSubTiles. AllocEntry calls it right after reading the
 // tile's block data into pSubTiles. Halts on line 0x3c9 if pTile is null.
@@ -144,9 +144,9 @@ void * __stdcall TILECMP_GetSubTileBlock(struct D2TileLibraryEntryStrc * pTile);
 // HASH alias pPixelCallback produces "Unable to use type for symbol", and typing the parameter would
 // turn "pNodeByteIter = (void *)0x0" into a void*-to-function-pointer assignment. Costs one
 // conversion error at Tilecmp.cpp:1044. Do not retype either half without solving both roles.
-void __stdcall ProcessAllTilePixels(struct D2TileLibraryHeaderStrc * pTileCmpHdr, void * pNodeByteIter);
+void __stdcall ProcessAllTilePixels(struct D2TileLibraryHeaderStrc * pProject, void * pNodeByteIter);
 // @sourcefile .\SRC\Tilecmp.cpp
-void __stdcall DeepCopyWithRecompression(struct D2TileLibraryHeaderStrc * pSrcTileCmpHdr, struct D2TileLibraryHeaderStrc * * ppDstTileCmpHdr, void * pPaletteContext);
+void __stdcall DeepCopyWithRecompression(struct D2TileLibraryHeaderStrc * pProject24, struct D2TileLibraryHeaderStrc * * ppDstTileCmpHdr, void * pPaletteContext);
 // @sourcefile .\SRC\Tilecmp.cpp
 void __stdcall ShallowCopyZeroPointers(struct D2TileLibraryHeaderStrc * pSrcDt1, void * * ppDt1Copy, size_t * pnSize);
 #endif // D2_MODULE_D2CMP

@@ -26,13 +26,13 @@
 #include "Source/Storm/Source/SSTR.h"
 
 namespace Fog::Memory {
-extern D2MemoryManagerStrc pGlobalPoolSystem;
+extern D2MemoryManagerStrc sgtMemorySystem;
 }  // namespace Fog::Memory
 
 // Memory.cpp's few neighbours, reduced to what it asks of them.
 namespace Fog::BitBuffer {
-uint32_t gadwBitMasks[32];
-uint32_t gadwInvBitMasks[32];
+uint32_t gdwBitMasks[32];
+uint32_t gdwInvBitMasks[32];
 }  // namespace Fog::BitBuffer
 
 namespace Fog::Src::ErrorManager {
@@ -87,8 +87,8 @@ bool IsTracked(D2PoolManagerStrc* pManager, void* pUser) {
 // A tracked block far above a pool region whose slot quotient truncates to slot 0.
 void TestTrackedBlockAboveTruncatedSlot() {
     for (uint32_t i = 0; i < 32; ++i) {
-        Fog::BitBuffer::gadwBitMasks[i] = 1u << i;
-        Fog::BitBuffer::gadwInvBitMasks[i] = ~(1u << i);
+        Fog::BitBuffer::gdwBitMasks[i] = 1u << i;
+        Fog::BitBuffer::gdwInvBitMasks[i] = ~(1u << i);
     }
 
     D2PoolManagerStrc* pManager = nullptr;
@@ -147,7 +147,7 @@ void TestTrackedBlockAboveTruncatedSlot() {
     }
     CHECK(bKept);
     CHECK(pBlock->nBlocks == 1);
-    CHECK((pBlock->pUsage[0] & 1) != 0);
+    CHECK((pBlock->pUsageTable[0] & 1) != 0);
 
     // The same guard on the way out.
     pBlock->pCommit = (BYTE*)((uintptr_t)pGrown - nDistance);
@@ -156,7 +156,7 @@ void TestTrackedBlockAboveTruncatedSlot() {
     Free(pManager, &pFree, g_szFile, __LINE__);
     CHECK(!IsTracked(pManager, pGrown));
     CHECK(pBlock->nBlocks == 1);
-    CHECK((pBlock->pUsage[0] & 1) != 0);
+    CHECK((pBlock->pUsageTable[0] & 1) != 0);
 
     pPool->nBlockSize = (uint32_t)nBlockSize;
     pBlock->pCommit = pRealCommit;

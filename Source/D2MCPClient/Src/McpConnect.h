@@ -18,6 +18,17 @@
 struct D2McpGameInfoStrc;
 struct MCPPacketSrv0x04;
 struct mcp0x03data;
+#ifndef D2_DEFINED_D2McpCharListStrc
+#define D2_DEFINED_D2McpCharListStrc
+D2_PACKED_BEGIN struct __attribute__((packed)) D2McpCharListStrc {
+    /* 0x00 */ uint8_t nPacketId;
+    /* 0x01 */ uint16_t maxCharsAllowed;
+    /* 0x03 */ uint16_t totalChars;
+    /* 0x05 */ uint16_t firstChar;
+    /* 0x07 */ uint16_t count;
+}; D2_PACKED_END
+
+#endif // D2_DEFINED_D2McpCharListStrc
 #ifndef RECON_FPTD_pfnMCPGameListEntry
 #define RECON_FPTD_pfnMCPGameListEntry
 typedef void (__fastcall *pfnMCPGameListEntry)(uint32_t nEntryField0, uint32_t nEntryCount, uint32_t nEntryField2, uint8_t nListFlag, void * pEntryData);

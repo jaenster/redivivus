@@ -31,7 +31,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
 
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
     /* SetQuestState(QUEST_Act2Guard5Gossip, QUESTSTATE_Completed): record that self
-                         guard's gossip line has been spoken (won't re-offer) */ D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer)->pQuestRecord[pGame->nDifficulty];
+                         guard's gossip line has been spoken (won't re-offer) */ D2BitBufferStrc* pQuestRecord = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer)->pQuestRecord[pGame->bDifficultyLevel];
     D2Common::QuestRecord::SetQuestState(pQuestRecord, QUEST_Act2Guard5Gossip, QUESTSTATE_Completed);
 }
 
@@ -40,7 +40,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
 void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     int nTargetClassId = !pQuestArgs->pTarget ? -1 : UnitGetClass(pQuestArgs->pTarget);
     ::SGAMEDATA* pGame = pQuestData->pGame;
-    D2BitBufferStrc* pBitBuffer = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer)->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pBitBuffer = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer)->pQuestRecord[pGame->bDifficultyLevel];
     if (nTargetClassId != 0x17a) {
       return;
     }
@@ -50,7 +50,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
     }
 
     D2QuestDataStrc* pPlayerData = GetQuestDataByQuestNoInternal(pQuestData->pGame, QUESTINT_TheTaintedSun);
-    if (!(!pPlayerData || pPlayerData->bIsNotIntroduction == '\0' || pPlayerData->nStateFlag >= 4)) {
+    if (!(!pPlayerData || pPlayerData->bInThisGame == '\0' || pPlayerData->nStateFlag >= 4)) {
       return;
     }
 
@@ -69,13 +69,13 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
 }
 
 // 1.14d mac: 0022ab03
-bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode) {
+bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, ::UNIT * pUnit, D2BitBufferStrc * pBitBuffer, D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode) {
     return false;
 }
 
 // ActiveFilter - A2Q8 gossip ELIGIBILITY predicate. Returns true (offer the guard 0x17a gossip) when: Seven Tombs active & stateFlag<2, Tainted Sun reached state 0xd (JustCompleted), and Seven Tombs reward NOT awaiting & NOT completed. Same window as Q16_Callback_00, used to decide whether the gossip topic is available. StatusFilter (0x59e4a0) is a hard stub returning false (no journal status).
 // 1.14d mac: 0022ab0a
-bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx) {
+bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, ::UNIT * pUnit, D2BitBufferStrc * pBitBuffer, ::UNIT * pUnitEx) {
     D2UnitDataPlayerStrc* pPlayerData;
     int nTaintedSunState;
     BOOL bQuestStateCheck;
@@ -83,8 +83,8 @@ bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassI
     if (nTargetClassId == 0x17a) {
       D2BitBufferStrc* pBitBuffer_00;
       pGame = pQuestData->pGame;
-      pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-      pBitBuffer_00 = pPlayerData->pQuestRecord[pGame->nDifficulty];
+      pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
+      pBitBuffer_00 = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
       if (!A2Q7::IsSevenTombsNotStarted(pQuestData->pGame)) {
         /* GetQuestRecordState(QUEST_TheTaintedSun, 0xd=JustCompleted): require
                          Tainted Sun just-finished before guard will gossip */ nTaintedSunState = GetQuestRecordState(pQuestData->pGame, QUEST_TheTaintedSun, 0xd);
@@ -110,8 +110,8 @@ bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassI
 void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     memset(&pQuestData->sStateFunctions, 0, sizeof(pQuestData->sStateFunctions));
     ::SGAMEDATA* pGame = pQuestData->pGame;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xb] = ScrollMessageCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0] = NpcActivateCallback;
+    pQuestData->sStateFunctions.pCallback[0xb] = ScrollMessageCallback;
+    pQuestData->sStateFunctions.pCallback[0] = NpcActivateCallback;
     pQuestData->pNpcMessages = A2Q8::aNpcGossipData;
     pQuestData->bIsActive = '\x01';
     pQuestData->nStateFlag = 0;
@@ -120,9 +120,9 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     pQuestData->pQuestSpecificData.pA2Q8 = pQuestSpecificData;
     pQuestSpecificData->field_0x0 = 0;
     pQuestSpecificData->field_0x1 = 0;
-    pQuestData->nQuestIdReal = QUEST_Act2Guard5Gossip;
-    pQuestData->fpStatusFilter = StatusFilter;
-    pQuestData->fpActiveFilter = ActiveFilter;
+    pQuestData->eFilter = QUEST_Act2Guard5Gossip;
+    pQuestData->pStatusFilter = StatusFilter;
+    pQuestData->pActiveFilter = ActiveFilter;
 }
 
 } // namespace D2Game::Quests::QUESTS::A2Q8

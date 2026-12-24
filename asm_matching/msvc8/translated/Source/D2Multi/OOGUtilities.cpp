@@ -46,7 +46,7 @@ typedef int (__stdcall *fpD2WinEditBoxFilter)(::D2WinEditBox * pEditBox, int nTe
 #endif
 
 static FORMS_PredefinedFormStrc FORMS_PredefinedFormStrc_0070e920 = {
-    /* .neD2FormType = */ FORM_Button,
+    /* .neD2FormType = */ D2WIN_BUTTON,
     /* .aParams = */ { 0x1b1, 0x1b1, 0x60, 0x20 },
     /* .nExtraParam = */ 0x0,
     /* .nLabelAsLocaleStringId = */ 0x13ef,
@@ -57,7 +57,7 @@ static FORMS_PredefinedFormStrc FORMS_PredefinedFormStrc_0070e920 = {
     /* .nFlagsOrType = */ 0x0
 }; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070e920, "FORMS_PredefinedFormStrc_0070e920");
 static FORMS_PredefinedFormStrc FORMS_PredefinedFormStrc_0070e950 = {
-    /* .neD2FormType = */ FORM_Button,
+    /* .neD2FormType = */ D2WIN_BUTTON,
     /* .aParams = */ { 0x29f, 0x1b1, 0x60, 0x20 },
     /* .nExtraParam = */ 0x0,
     /* .nLabelAsLocaleStringId = */ 0x13ee,
@@ -68,7 +68,7 @@ static FORMS_PredefinedFormStrc FORMS_PredefinedFormStrc_0070e950 = {
     /* .nFlagsOrType = */ 0x0
 }; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070e950, "FORMS_PredefinedFormStrc_0070e950");
 static FORMS_PredefinedFormStrc FORMS_PredefinedFormStrc_0070e980 = {
-    /* .neD2FormType = */ FORM_Button,
+    /* .neD2FormType = */ D2WIN_BUTTON,
     /* .aParams = */ { 0x228, 0x1b1, 0x60, 0x20 },
     /* .nExtraParam = */ 0x0,
     /* .nLabelAsLocaleStringId = */ 0x14c3,
@@ -211,7 +211,7 @@ int __stdcall SendChatMessageWide(uint16_t * wszText) {
     if (!D2Lang::Unicode::UNISYS::strlen(wszText)) {
       return 0;
     }
-    if (!pNetworkUnknown) {
+    if (!gptComInt) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x12c2);
       exit(-1);
     }
@@ -417,31 +417,31 @@ void __fastcall DisplayGameDetails(D2McpGameInfoStrc * pGameInfo) {
       if (pGameInfo->aszPlayerName[i][0]) {
         D2Win::Src::D2WinTextBox::SetTextFromAnsiSimple(gpOogGameListDetailsPanelControl, pGameInfo->aszPlayerName[i]);
         switch (pGameInfo->awPlayerClass[i]) {
-          case CLASS_AMAZON:
+          case PLAYERCLASS_AMAZON:
             sprintf(szLine, "Level %d Amazon", pGameInfo->awPlayerLevel[i]);
             D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpOogGameListDetailsPanelControl, szLine, 5);
             break;
-          case CLASS_SORCERESS:
+          case PLAYERCLASS_SORCERESS:
             sprintf(szLine, "Level %d Sorceress", pGameInfo->awPlayerLevel[i]);
             D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpOogGameListDetailsPanelControl, szLine, 5);
             break;
-          case CLASS_NECROMANCER:
+          case PLAYERCLASS_NECROMANCER:
             sprintf(szLine, "Level %d Necromancer", pGameInfo->awPlayerLevel[i]);
             D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpOogGameListDetailsPanelControl, szLine, 5);
             break;
-          case CLASS_PALADIN:
+          case PLAYERCLASS_PALADIN:
             sprintf(szLine, "Level %d Paladin", pGameInfo->awPlayerLevel[i]);
             D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpOogGameListDetailsPanelControl, szLine, 5);
             break;
-          case CLASS_BARBARIAN:
+          case PLAYERCLASS_BARBARIAN:
             sprintf(szLine, "Level %d Barbarian", pGameInfo->awPlayerLevel[i]);
             D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpOogGameListDetailsPanelControl, szLine, 5);
             break;
-          case CLASS_DRUID:
+          case PLAYERCLASS_DRUID:
             sprintf(szLine, "Level %d Druid", pGameInfo->awPlayerLevel[i]);
             D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpOogGameListDetailsPanelControl, szLine, 5);
             break;
-          case CLASS_ASSASSIN:
+          case PLAYERCLASS_ASSASSIN:
             sprintf(szLine, "Level %d Assassin", pGameInfo->awPlayerLevel[i]);
             D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpOogGameListDetailsPanelControl, szLine, 5);
             break;
@@ -727,7 +727,7 @@ void __stdcall SetJoinGameError() {
 // 1.14d mac: 002da3ac
 int __stdcall EnterChatPumpCallback(int nFrameIndex) {
     uint32_t bTmp;
-    BOOL nResult = pNetworkUnknown->pfnGetEnterChatResponseFlags(&bTmp);
+    BOOL nResult = gptComInt->pfnGetEnterChatResponseFlags(&bTmp);
     if (nResult) {
       D2Win::Src::D2WinMain::ClearMessageLoopFlag();
     }
@@ -760,7 +760,7 @@ int __stdcall PollMCPJoinD2GSPump(int nFrameIndex) {
     return 1;
 }
 
-// OnPress handler of the wait-in-line dialog button (form record 0070eb30, FORM_Button, string 0x13ef, created by UIMenuWaitInLine): restores the lobby buttons (UpdateButtonVisibility), sends MCP 0x13 CancelGameCreate (CancelGameCreate) and destroys the create-game/wait forms (UpdateGameListFilter); returns 1.
+// OnPress handler of the wait-in-line dialog button (form record 0070eb30, D2WIN_BUTTON, string 0x13ef, created by UIMenuWaitInLine): restores the lobby buttons (UpdateButtonVisibility), sends MCP 0x13 CancelGameCreate (CancelGameCreate) and destroys the create-game/wait forms (UpdateGameListFilter); returns 1.
 // Provenance: 1.14d asm 004438c0..004438d4, RET 4.
 // 1.14d mac: 002da41e
 BOOL __stdcall OnPressWaitInLineCancel(D2ControlMsg * pControlMsg) {
@@ -809,7 +809,7 @@ int32_t __fastcall HandleGameListEntry(char * szText1, char * szText2, D2LanGame
       }
     }
 
-    char* pQueryResult = (char*)pNetworkUnknown->pfnSendGetAdvListEx(szText1, szText2, dwFilterMin, dwFilterMax);
+    char* pQueryResult = (char*)gptComInt->pfnSendGetAdvListEx(szText1, szText2, dwFilterMin, dwFilterMax);
     if (pQueryResult) {
       int nGameCount = *(int*)pQueryResult;
       if (nGameCount >= 1) {
@@ -853,7 +853,7 @@ int __stdcall ProcessGameListEntry(D2ControlStrc * pControl) {
       if (bHasPeerName) {
         ChatDlg::JoinGame(0, (char*)aPassword, aGameName, nullptr);
         UIMenuDestroyLobbyAndJoinGameForms();
-        pwszLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(0x147b);
+        pwszLocaleStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0x147b);
         ChatDlg::UIMenuPrintSmallTitleOnCenterScreen(pwszLocaleStr, nullptr);
         return 1;
       }
@@ -867,7 +867,7 @@ int __stdcall ProcessGameListEntry(D2ControlStrc * pControl) {
             pbEntryName = Fog::Src::Safesock::MakeIPV4AddressHumanFriendly(gbLanGameListEntryNamePadding[nEntryIdx].dwIpAddr);
             ChatDlg::JoinGame(gbLanGameListEntryNamePadding[nEntryIdx].nJoinId, (char*)aPassword, aGameName, pbEntryName);
             UIMenuDestroyLobbyAndJoinGameForms();
-            pwszLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(0x147b);
+            pwszLocaleStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0x147b);
             ChatDlg::UIMenuPrintSmallTitleOnCenterScreen(pwszLocaleStr, nullptr);
             return 1;
           }
@@ -883,12 +883,12 @@ int __stdcall ProcessGameListEntry(D2ControlStrc * pControl) {
           pbEntryName = Fog::Src::Safesock::MakeIPV4AddressHumanFriendly(sGameEntry.dwIpAddress);
           ChatDlg::JoinGame(sGameEntry.nPort, (char*)aPassword, aGameName, pbEntryName);
           UIMenuDestroyLobbyAndJoinGameForms();
-          pwszLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(0x147b);
+          pwszLocaleStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0x147b);
           ChatDlg::UIMenuPrintSmallTitleOnCenterScreen(pwszLocaleStr, nullptr);
           return 1;
         }
       } else {
-        pwszLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(0x1411);
+        pwszLocaleStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0x1411);
         ChatDlg::UIMenuDrawTitleOnCenterSmaller(pwszLocaleStr, nullptr);
       }
     }
@@ -897,13 +897,13 @@ int __stdcall ProcessGameListEntry(D2ControlStrc * pControl) {
 }
 
 // OnPress handler that does nothing and returns 1.
-// Provenance: asm 00443c10 (MOV EAX,1; RET 4); fpOnPressCallback of the four 15x16 FORM_Button records 0070d7e0, 0070d810, 0070d840, 0070d870 (gaPredefinedForms_b).
+// Provenance: asm 00443c10 (MOV EAX,1; RET 4); fpOnPressCallback of the four 15x16 D2WIN_BUTTON records 0070d7e0, 0070d810, 0070d840, 0070d870 (gaPredefinedForms_b).
 // 1.14d mac: 002dab20
 BOOL __stdcall OnPressNoAction(D2ControlMsg * pControlMsg) {
     return 1;
 }
 
-// OnPress handler of the create-game Normal difficulty button gUIGameListDifficultyNormalButton (FORM_Button, toggle flag 0x2): presses it and releases the Nightmare and Hell buttons with SetPressed, then sets CreateGameDifflevel and D2IniData_multiplayer->nDifficulty (+0x210) to 0; returns 1.
+// OnPress handler of the create-game Normal difficulty button gUIGameListDifficultyNormalButton (D2WIN_BUTTON, toggle flag 0x2): presses it and releases the Nightmare and Hell buttons with SetPressed, then sets CreateGameDifflevel and D2IniData_multiplayer->nDifficulty (+0x210) to 0; returns 1.
 // Provenance: asm 00443c20..00443c62 (RET 4); fpOnPressCallback of form record 0070dd50, which had no function.
 // 1.14d mac: 002dab2a
 BOOL __stdcall OnPressDifficultyNormal(D2ControlMsg * pControlMsg) {
@@ -915,7 +915,7 @@ BOOL __stdcall OnPressDifficultyNormal(D2ControlMsg * pControlMsg) {
     return 1;
 }
 
-// OnPress handler of the create-game Nightmare difficulty button gUIGameListDifficultyNightmareButton (FORM_Button, toggle flag 0x2): presses it and releases the Normal and Hell buttons with SetPressed, then sets CreateGameDifflevel and D2IniData_multiplayer->nDifficulty (+0x210) to 1; returns 1.
+// OnPress handler of the create-game Nightmare difficulty button gUIGameListDifficultyNightmareButton (D2WIN_BUTTON, toggle flag 0x2): presses it and releases the Normal and Hell buttons with SetPressed, then sets CreateGameDifflevel and D2IniData_multiplayer->nDifficulty (+0x210) to 1; returns 1.
 // Provenance: asm 00443c70..00443cb5 (RET 4); fpOnPressCallback of form record 0070dd80, which had no function.
 // 1.14d mac: 002dab9d
 BOOL __stdcall OnPressDifficultyNightmare(D2ControlMsg * pControlMsg) {
@@ -927,7 +927,7 @@ BOOL __stdcall OnPressDifficultyNightmare(D2ControlMsg * pControlMsg) {
     return 1;
 }
 
-// OnPress handler of the create-game Hell difficulty button gUIGameListDifficultyHellButton (FORM_Button, toggle flag 0x2): presses it and releases the Normal and Nightmare buttons with SetPressed, then sets CreateGameDifflevel and D2IniData_multiplayer->nDifficulty (+0x210) to 2; returns 1.
+// OnPress handler of the create-game Hell difficulty button gUIGameListDifficultyHellButton (D2WIN_BUTTON, toggle flag 0x2): presses it and releases the Normal and Nightmare buttons with SetPressed, then sets CreateGameDifflevel and D2IniData_multiplayer->nDifficulty (+0x210) to 2; returns 1.
 // Provenance: asm 00443cc0..00443d05 (RET 4); fpOnPressCallback of form record 0070ddb0, which had no function.
 // 1.14d mac: 002dac10
 BOOL __stdcall OnPressDifficultyHell(D2ControlMsg * pControlMsg) {
@@ -953,7 +953,7 @@ static void __stdcall sSetProfileUser(int nHardcoreFlag, int nExpansionFlag, cha
 void __stdcall UIMenuPlayerProfileLabels() {
     // Static local variables (originally global data)
     static FORMS_PredefinedFormStrc FORMS_PredefinedFormStrc_0070e860 = {
-    /* .neD2FormType = */ FORM_TextBox,
+    /* .neD2FormType = */ D2WIN_TEXTBOX,
     /* .aParams = */ { 0x1a9, 0x81, 0xd9, 0xc },
     /* .nExtraParam = */ 0x0,
     /* .nLabelAsLocaleStringId = */ 0x0,
@@ -964,7 +964,7 @@ void __stdcall UIMenuPlayerProfileLabels() {
     /* .nFlagsOrType = */ 0x0
 }; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070e860, "D2Multi::OOGUtilities::UIMenuPlayerProfileLabels::FORMS_PredefinedFormStrc_0070e860");
     static FORMS_PredefinedFormStrc FORMS_PredefinedFormStrc_0070e890 = {
-    /* .neD2FormType = */ FORM_TextBox,
+    /* .neD2FormType = */ D2WIN_TEXTBOX,
     /* .aParams = */ { 0x2bc, 0x81, 0xd9, 0xc },
     /* .nExtraParam = */ 0x0,
     /* .nLabelAsLocaleStringId = */ 0x0,
@@ -975,7 +975,7 @@ void __stdcall UIMenuPlayerProfileLabels() {
     /* .nFlagsOrType = */ 0x0
 }; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070e890, "D2Multi::OOGUtilities::UIMenuPlayerProfileLabels::FORMS_PredefinedFormStrc_0070e890");
     static FORMS_PredefinedFormStrc FORMS_PredefinedFormStrc_0070e8c0 = {
-    /* .neD2FormType = */ FORM_TextBox,
+    /* .neD2FormType = */ D2WIN_TEXTBOX,
     /* .aParams = */ { 0x1a9, 0xb4, 0xd9, 0xc },
     /* .nExtraParam = */ 0x0,
     /* .nLabelAsLocaleStringId = */ 0x0,
@@ -986,7 +986,7 @@ void __stdcall UIMenuPlayerProfileLabels() {
     /* .nFlagsOrType = */ 0x0
 }; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070e8c0, "D2Multi::OOGUtilities::UIMenuPlayerProfileLabels::FORMS_PredefinedFormStrc_0070e8c0");
     static FORMS_PredefinedFormStrc FORMS_PredefinedFormStrc_0070e8f0 = {
-    /* .neD2FormType = */ FORM_TextBox,
+    /* .neD2FormType = */ D2WIN_TEXTBOX,
     /* .aParams = */ { 0x1a9, 0xe6, 0xd9, 0xc },
     /* .nExtraParam = */ 0x0,
     /* .nLabelAsLocaleStringId = */ 0x0,
@@ -997,7 +997,7 @@ void __stdcall UIMenuPlayerProfileLabels() {
     /* .nFlagsOrType = */ 0x0
 }; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070e8f0, "D2Multi::OOGUtilities::UIMenuPlayerProfileLabels::FORMS_PredefinedFormStrc_0070e8f0");
     static FORMS_PredefinedFormStrc FORMS_PredefinedFormStrc_0070e9b0 = {
-    /* .neD2FormType = */ FORM_TextBox,
+    /* .neD2FormType = */ D2WIN_TEXTBOX,
     /* .aParams = */ { 0x190, 0x70, 0x190, 0x16 },
     /* .nExtraParam = */ 0x0,
     /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1009,19 +1009,19 @@ void __stdcall UIMenuPlayerProfileLabels() {
 }; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070e9b0, "D2Multi::OOGUtilities::UIMenuPlayerProfileLabels::FORMS_PredefinedFormStrc_0070e9b0");
 
     gUIPlayerProfileCharacterNameLabel = (::D2WinTextBox*)D2Win::Src::D2WinMain::FormsCreateAnyForm(&FORMS_PredefinedFormStrc_0070e860);
-    uint16_t* pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x1493);
+    uint16_t* pwszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(0x1493);
     D2Win::Src::D2WinImage::SetTextW(gUIPlayerProfileCharacterNameLabel, pwszLabel);
     gUIPlayerProfileCharacterLevelLabel = (::D2WinTextBox*)D2Win::Src::D2WinMain::FormsCreateAnyForm(&FORMS_PredefinedFormStrc_0070e890);
-    pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x1494);
+    pwszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(0x1494);
     D2Win::Src::D2WinImage::SetTextW(gUIPlayerProfileCharacterLevelLabel, pwszLabel);
     gUIPlayerProfileCharacterClassLabel = (::D2WinTextBox*)D2Win::Src::D2WinMain::FormsCreateAnyForm(&FORMS_PredefinedFormStrc_0070e8c0);
-    pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x1496);
+    pwszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(0x1496);
     D2Win::Src::D2WinImage::SetTextW(gUIPlayerProfileCharacterClassLabel, pwszLabel);
     gUIPlayerProfileExperienceLabel = (::D2WinTextBox*)D2Win::Src::D2WinMain::FormsCreateAnyForm(&FORMS_PredefinedFormStrc_0070e8f0);
-    pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x1497);
+    pwszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(0x1497);
     D2Win::Src::D2WinImage::SetTextW(gUIPlayerProfileExperienceLabel, pwszLabel);
     gUIPlayerProfilePlaytimeLabel = (::D2WinTextBox*)D2Win::Src::D2WinMain::FormsCreateAnyForm(&FORMS_PredefinedFormStrc_0070e9b0);
-    pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x1492);
+    pwszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(0x1492);
     D2Win::Src::D2WinImage::SetTextW(gUIPlayerProfilePlaytimeLabel, pwszLabel);
 }
 
@@ -1126,7 +1126,7 @@ BOOL __stdcall OnPressProfileOK(D2ControlMsg * pControlMsg) {
 int __stdcall UIMenuDialogWindowChatCommands() {
     // Static local variables (originally global data)
     static FORMS_PredefinedFormStrc FORMS_PredefinedFormStrc_0070e9e0 = {
-    /* .neD2FormType = */ FORM_Image,
+    /* .neD2FormType = */ D2WIN_IMAGE,
     /* .aParams = */ { 0x19f, 0x1bf, 0x175, 0x175 },
     /* .nExtraParam = */ 0x0,
     /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1137,7 +1137,7 @@ int __stdcall UIMenuDialogWindowChatCommands() {
     /* .nFlagsOrType = */ 0x0
 }; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070e9e0, "D2Multi::OOGUtilities::UIMenuDialogWindowChatCommands::FORMS_PredefinedFormStrc_0070e9e0");
     static FORMS_PredefinedFormStrc FORMS_PredefinedFormStrc_0070ea10 = {
-    /* .neD2FormType = */ FORM_TextBox,
+    /* .neD2FormType = */ D2WIN_TEXTBOX,
     /* .aParams = */ { 0x190, 0x70, 0x190, 0x16 },
     /* .nExtraParam = */ 0x0,
     /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1148,7 +1148,7 @@ int __stdcall UIMenuDialogWindowChatCommands() {
     /* .nFlagsOrType = */ 0x2
 }; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070ea10, "D2Multi::OOGUtilities::UIMenuDialogWindowChatCommands::FORMS_PredefinedFormStrc_0070ea10");
     static FORMS_PredefinedFormStrc FORMS_PredefinedFormStrc_0070ea40 = {
-    /* .neD2FormType = */ FORM_TextBox,
+    /* .neD2FormType = */ D2WIN_TEXTBOX,
     /* .aParams = */ { 0x1bf, 0x18e, 0x122, 0x10d },
     /* .nExtraParam = */ 0x0,
     /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1159,7 +1159,7 @@ int __stdcall UIMenuDialogWindowChatCommands() {
     /* .nFlagsOrType = */ 0x4
 }; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070ea40, "D2Multi::OOGUtilities::UIMenuDialogWindowChatCommands::FORMS_PredefinedFormStrc_0070ea40");
     static FORMS_PredefinedFormStrc FORMS_PredefinedFormStrc_0070ea70 = {
-    /* .neD2FormType = */ FORM_Button,
+    /* .neD2FormType = */ D2WIN_BUTTON,
     /* .aParams = */ { 0x29f, 0x1b1, 0x60, 0x20 },
     /* .nExtraParam = */ 0xd,
     /* .nLabelAsLocaleStringId = */ 0x13ee,
@@ -1178,275 +1178,275 @@ int __stdcall UIMenuDialogWindowChatCommands() {
     D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyLadderButton, 0);
     gpChatCommandsBackground = D2Win::Src::D2WinMain::FormsCreateAnyForm(&FORMS_PredefinedFormStrc_0070e9e0);
     gpChatCommandsTitle = (::D2WinTextBox*)D2Win::Src::D2WinMain::FormsCreateAnyForm(&FORMS_PredefinedFormStrc_0070ea10);
-    uint16_t* pwszLine = D2Lang::StrTable::strtable::GetLocaleString(bIsExpansion ? 0x14bc : 0x2ae);
+    uint16_t* pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(bIsExpansion ? 0x14bc : 0x2ae);
     D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTitle, pwszLine);
     gpChatCommandsTextBox = (::D2WinTextBox*)D2Win::Src::D2WinMain::FormsCreateAnyForm(&FORMS_PredefinedFormStrc_0070ea40);
     if (!bIsExpansion) {
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2af);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2af);
       D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2b0);
-      D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
-      D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpChatCommandsTextBox, " ", 0);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2b1);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b0);
       D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
       D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpChatCommandsTextBox, " ", 0);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2b2);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b1);
       D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
       D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpChatCommandsTextBox, " ", 0);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2b3);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b2);
       D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
       D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpChatCommandsTextBox, " ", 0);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2b4);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b3);
       D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
       D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpChatCommandsTextBox, " ", 0);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2b5);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b4);
       D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
       D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpChatCommandsTextBox, " ", 0);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2b6);
-      D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2b7);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b5);
       D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
       D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpChatCommandsTextBox, " ", 0);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2b8);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b6);
       D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2b34);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b7);
       D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2b9);
+      D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpChatCommandsTextBox, " ", 0);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b8);
       D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2ba);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b34);
       D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(699);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b9);
       D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2b35);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2ba);
       D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2bd);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(699);
+      D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b35);
+      D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2bd);
       D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
       D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpChatCommandsTextBox, " ", 0);
     }
 
-    pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2be);
+    pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2be);
     D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
-    pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2bf);
-    D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
-    D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpChatCommandsTextBox, " ", 0);
-    pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2c0);
-    D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
-    pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2c1);
+    pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2bf);
     D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
     D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpChatCommandsTextBox, " ", 0);
-    pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2c2);
+    pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2c0);
+    D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
+    pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2c1);
     D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
     D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpChatCommandsTextBox, " ", 0);
-    pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2c3);
+    pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2c2);
     D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
     D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpChatCommandsTextBox, " ", 0);
-    pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2c4);
+    pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2c3);
     D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
     D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpChatCommandsTextBox, " ", 0);
-    pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2c5);
+    pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2c4);
     D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
     D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpChatCommandsTextBox, " ", 0);
-    pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2c6);
-    D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
-    pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2c7);
+    pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2c5);
     D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
     D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpChatCommandsTextBox, " ", 0);
-    pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2c8);
+    pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2c6);
+    D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
+    pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2c7);
     D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
     D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpChatCommandsTextBox, " ", 0);
-    pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2c9);
-    D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
-    pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2ca);
-    D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
-    pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2cb);
+    pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2c8);
     D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
     D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpChatCommandsTextBox, " ", 0);
-    pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2cc);
+    pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2c9);
     D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
-    pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2cd);
+    pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2ca);
     D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
-    pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2ce);
-    D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
-    D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpChatCommandsTextBox, " ", 0);
-    pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2cf);
-    D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
-    pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2d0);
+    pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2cb);
     D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
     D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpChatCommandsTextBox, " ", 0);
-    pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2d1);
+    pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2cc);
+    D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
+    pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2cd);
+    D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
+    pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2ce);
     D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
     D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpChatCommandsTextBox, " ", 0);
-    pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2d2);
+    pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2cf);
+    D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
+    pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2d0);
     D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
     D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpChatCommandsTextBox, " ", 0);
-    pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x276c);
+    pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2d1);
     D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
     D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpChatCommandsTextBox, " ", 0);
-    pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x276d);
+    pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2d2);
     D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
     D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpChatCommandsTextBox, " ", 0);
-    pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2d3);
+    pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x276c);
+    D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
+    D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpChatCommandsTextBox, " ", 0);
+    pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x276d);
+    D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
+    D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpChatCommandsTextBox, " ", 0);
+    pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2d3);
     D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
     D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpChatCommandsTextBox, " ", 0);
     if (!bIsExpansion) {
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2d4);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2d4);
       D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2b26);
-      D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
-      D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpChatCommandsTextBox, " ", 0);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2b27);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b26);
       D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
       D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpChatCommandsTextBox, " ", 0);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2b28);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b27);
       D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
       D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpChatCommandsTextBox, " ", 0);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2714);
-      D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2715);
-      D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2da);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b28);
       D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
       D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpChatCommandsTextBox, " ", 0);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2b21);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2714);
       D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2b22);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2715);
       D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
-      D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpChatCommandsTextBox, " ", 0);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2db);
-      D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2dc);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2da);
       D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
       D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpChatCommandsTextBox, " ", 0);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2716);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b21);
       D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2717);
-      D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2df);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b22);
       D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
       D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpChatCommandsTextBox, " ", 0);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2718);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2db);
       D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2719);
-      D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2e2);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2dc);
       D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
       D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpChatCommandsTextBox, " ", 0);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2e3);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2716);
       D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2e4);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2717);
       D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
-      D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpChatCommandsTextBox, " ", 0);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2e5);
-      D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2e6);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2df);
       D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
       D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpChatCommandsTextBox, " ", 0);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2e7);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2718);
       D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2e8);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2719);
       D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
-      D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpChatCommandsTextBox, " ", 0);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2e9);
-      D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2ea);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2e2);
       D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
       D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpChatCommandsTextBox, " ", 0);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x271a);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2e3);
       D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2ec);
-      D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
-      D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpChatCommandsTextBox, " ", 0);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2ed);
-      D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2ee);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2e4);
       D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
       D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpChatCommandsTextBox, " ", 0);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x271b);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2e5);
       D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2f0);
-      D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
-      D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpChatCommandsTextBox, " ", 0);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x271c);
-      D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2f2);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2e6);
       D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
       D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpChatCommandsTextBox, " ", 0);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2f3);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2e7);
       D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2f4);
-      D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
-      D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpChatCommandsTextBox, " ", 0);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x271d);
-      D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x271e);
-      D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2f7);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2e8);
       D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
       D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpChatCommandsTextBox, " ", 0);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2f8);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2e9);
       D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2f9);
-      D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
-      D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpChatCommandsTextBox, " ", 0);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2fa);
-      D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2fb);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2ea);
       D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
       D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpChatCommandsTextBox, " ", 0);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2fc);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x271a);
       D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2fd);
-      D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
-      D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpChatCommandsTextBox, " ", 0);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2fe);
-      D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2ff);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2ec);
       D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
       D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpChatCommandsTextBox, " ", 0);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x300);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2ed);
       D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x301);
-      D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
-      D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpChatCommandsTextBox, " ", 0);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x271f);
-      D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x303);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2ee);
       D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
       D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpChatCommandsTextBox, " ", 0);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x304);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x271b);
+      D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2f0);
       D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
       D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpChatCommandsTextBox, " ", 0);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x305);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x271c);
+      D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2f2);
       D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
       D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpChatCommandsTextBox, " ", 0);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x306);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2f3);
+      D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2f4);
       D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
       D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpChatCommandsTextBox, " ", 0);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x307);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x271d);
       D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x2b23);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x271e);
       D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x309);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2f7);
       D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x30a);
+      D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpChatCommandsTextBox, " ", 0);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2f8);
       D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x30b);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2f9);
       D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x30c);
+      D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpChatCommandsTextBox, " ", 0);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2fa);
       D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x30d);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2fb);
       D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x30e);
+      D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpChatCommandsTextBox, " ", 0);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2fc);
       D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x30f);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2fd);
       D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x310);
+      D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpChatCommandsTextBox, " ", 0);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2fe);
       D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x311);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2ff);
       D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x312);
+      D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpChatCommandsTextBox, " ", 0);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x300);
       D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
-      pwszLine = D2Lang::StrTable::strtable::GetLocaleString(0x313);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x301);
+      D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
+      D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpChatCommandsTextBox, " ", 0);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x271f);
+      D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x303);
+      D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
+      D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpChatCommandsTextBox, " ", 0);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x304);
+      D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
+      D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpChatCommandsTextBox, " ", 0);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x305);
+      D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
+      D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpChatCommandsTextBox, " ", 0);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x306);
+      D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
+      D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpChatCommandsTextBox, " ", 0);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x307);
+      D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b23);
+      D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x309);
+      D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x30a);
+      D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x30b);
+      D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x30c);
+      D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x30d);
+      D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x30e);
+      D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x30f);
+      D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x310);
+      D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x311);
+      D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x312);
+      D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
+      pwszLine = D2Lang::StrTable::strtable::StrGetStringByIndex(0x313);
       D2Win::Src::D2WinImage::SetTextW(gpChatCommandsTextBox, pwszLine);
       D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpChatCommandsTextBox, " ", 0);
     }
@@ -1491,7 +1491,7 @@ void __stdcall RequestGameListFromServer() {
       }
     }
 
-    char* pQueryResult = (char*)pNetworkUnknown->pfnSendGetAdvListEx(nullptr, nullptr, dwFilterMin, dwFilterMax);
+    char* pQueryResult = (char*)gptComInt->pfnSendGetAdvListEx(nullptr, nullptr, dwFilterMin, dwFilterMax);
     if (pQueryResult) {
       nGameListDifficultyFilter = *(int*)pQueryResult;
       pQueryResult += 4;
@@ -1618,9 +1618,9 @@ void __stdcall UpdateLevelRestrictionControls() {
       D2Win::Src::D2WinMain::SetControlVisible(&gUILevelRestrictionEditBox->sControl, 1);
       D2Win::Src::D2WinMain::SetControlVisible(gUIGameListLevelRestrictionUpButton, 1);
       D2Win::Src::D2WinMain::SetControlVisible(&gUIGameListLevelRestrictionDownButton->sControl, 1);
-      D2Win::Src::D2WinTextBox::SetText(gUIGameListLevelRestrictionLabel, D2Lang::StrTable::strtable::GetLocaleString(0x148b), 4, (bool)0, 0);
+      D2Win::Src::D2WinTextBox::SetText(gUIGameListLevelRestrictionLabel, D2Lang::StrTable::strtable::StrGetStringByIndex(0x148b), 4, (bool)0, 0);
       nTextAlign = 4;
-      D2Win::Src::D2WinTextBox::SetText(gUIGameListLevelRestrictionLevelsLabel, D2Lang::StrTable::strtable::GetLocaleString(0x148c), 4, false, 0);
+      D2Win::Src::D2WinTextBox::SetText(gUIGameListLevelRestrictionLevelsLabel, D2Lang::StrTable::strtable::StrGetStringByIndex(0x148c), 4, false, 0);
     } else {
       D2Win::Src::D2WinMain::SetControlActive(gUIGameListLevelRestrictionInactiveImage, 1);
       D2Win::Src::D2WinMain::SetControlActive(gUIGameListLevelRestrictionInactiveArrowButton, 1);
@@ -1629,9 +1629,9 @@ void __stdcall UpdateLevelRestrictionControls() {
       D2Win::Src::D2WinMain::SetControlVisible(&gUILevelRestrictionEditBox->sControl, 0);
       D2Win::Src::D2WinMain::SetControlVisible(gUIGameListLevelRestrictionUpButton, 0);
       D2Win::Src::D2WinMain::SetControlVisible(&gUIGameListLevelRestrictionDownButton->sControl, 0);
-      D2Win::Src::D2WinTextBox::SetText(gUIGameListLevelRestrictionLabel, D2Lang::StrTable::strtable::GetLocaleString(0x148b), 5, false, 0);
+      D2Win::Src::D2WinTextBox::SetText(gUIGameListLevelRestrictionLabel, D2Lang::StrTable::strtable::StrGetStringByIndex(0x148b), 5, false, 0);
       nTextAlign = 5;
-      D2Win::Src::D2WinTextBox::SetText(gUIGameListLevelRestrictionLevelsLabel, D2Lang::StrTable::strtable::GetLocaleString(0x148c), 5, false, 0);
+      D2Win::Src::D2WinTextBox::SetText(gUIGameListLevelRestrictionLevelsLabel, D2Lang::StrTable::strtable::StrGetStringByIndex(0x148c), 5, false, 0);
     }
 
     RefreshGameList();
@@ -1663,7 +1663,7 @@ void __stdcall LoadLevelRestrictionSetting() {
 void __stdcall UIMenuWaitInLine() {
     // Static local variables (originally global data)
     static FORMS_PredefinedFormStrc FORMS_PredefinedFormStrc_0070eaa0 = {
-    /* .neD2FormType = */ FORM_TextBox,
+    /* .neD2FormType = */ D2WIN_TEXTBOX,
     /* .aParams = */ { 0x1f0, 0x79, 0xc8, 0x16 },
     /* .nExtraParam = */ 0x0,
     /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1674,7 +1674,7 @@ void __stdcall UIMenuWaitInLine() {
     /* .nFlagsOrType = */ 0x2
 }; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070eaa0, "D2Multi::OOGUtilities::UIMenuWaitInLine::FORMS_PredefinedFormStrc_0070eaa0");
     static FORMS_PredefinedFormStrc FORMS_PredefinedFormStrc_0070ead0 = {
-    /* .neD2FormType = */ FORM_TextBox,
+    /* .neD2FormType = */ D2WIN_TEXTBOX,
     /* .aParams = */ { 0x1ab, 0xea, 0x12c, 0x64 },
     /* .nExtraParam = */ 0x0,
     /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1685,7 +1685,7 @@ void __stdcall UIMenuWaitInLine() {
     /* .nFlagsOrType = */ 0x0
 }; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070ead0, "D2Multi::OOGUtilities::UIMenuWaitInLine::FORMS_PredefinedFormStrc_0070ead0");
     static FORMS_PredefinedFormStrc FORMS_PredefinedFormStrc_0070eb30 = {
-    /* .neD2FormType = */ FORM_Button,
+    /* .neD2FormType = */ D2WIN_BUTTON,
     /* .aParams = */ { 0x1b1, 0x1b1, 0x60, 0x20 },
     /* .nExtraParam = */ 0xd,
     /* .nLabelAsLocaleStringId = */ 0x13ef,
@@ -1696,7 +1696,7 @@ void __stdcall UIMenuWaitInLine() {
     /* .nFlagsOrType = */ 0x0
 }; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070eb30, "D2Multi::OOGUtilities::UIMenuWaitInLine::FORMS_PredefinedFormStrc_0070eb30");
     static FORMS_PredefinedFormStrc FORMS_PredefinedFormStrc_0070eb60 = {
-    /* .neD2FormType = */ FORM_Timer,
+    /* .neD2FormType = */ D2WIN_TIMER,
     /* .aParams = */ { 0x2, 0x0, 0x0, 0x0 },
     /* .nExtraParam = */ 0x0,
     /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1715,12 +1715,12 @@ void __stdcall UIMenuWaitInLine() {
     uint16_t wszSingleChar[3];
     gpCtlCreateGameDlgBackground = D2Win::Src::D2WinMain::FormsCreateAnyForm(gaPredefinedForms_b + 0x19);
     /* Create game */ gpCtlCreateGameDlgTitle = (::D2WinTextBox*)D2Win::Src::D2WinMain::FormsCreateAnyForm(&FORMS_PredefinedFormStrc_0070eaa0);
-    uint16_t* pwszClearCursor = D2Lang::StrTable::strtable::GetLocaleString(0x141e);
+    uint16_t* pwszClearCursor = D2Lang::StrTable::strtable::StrGetStringByIndex(0x141e);
     D2Win::Src::D2WinImage::SetTextW(gpCtlCreateGameDlgTitle, pwszClearCursor);
     /* locale 11023 - You are in line to create a game. Try joining a game to avoid
                          waiting.
                           */ gpCtlGameNameLabelOrQueueStatus = (::D2WinTextBox*)D2Win::Src::D2WinMain::FormsCreateAnyForm(&FORMS_PredefinedFormStrc_0070ead0);
-    pwszClearCursor = D2Lang::StrTable::strtable::GetLocaleString(0x2b0f);
+    pwszClearCursor = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b0f);
     D2Win::Src::D2WinImage::SetTextW(gpCtlGameNameLabelOrQueueStatus, pwszClearCursor);
     D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpCtlGameNameLabelOrQueueStatus, " ", 0);
     for (nClearIter = 0; nClearIter < (int)_countof(wszMessageBuffer); nClearIter++) {
@@ -1734,9 +1734,9 @@ void __stdcall UIMenuWaitInLine() {
     uint32_t dwJoinTimestamp = D2MCPClient::McpConnect::GetJoinTimestamp();
     sprintf(szTimestampBuffer, "%d ", dwJoinTimestamp);
     D2Lang::toUnicode(wszPositionString, szTimestampBuffer, 0x32);
-    /* locale 11026 - Your position in line is: */ pwszClearCursor = D2Lang::StrTable::strtable::GetLocaleString(0x2b12);
+    /* locale 11026 - Your position in line is: */ pwszClearCursor = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b12);
     D2Lang::Unicode::UNISYS::strcpy(wszMessageBuffer, pwszClearCursor);
-    pwszClearCursor = D2Lang::StrTable::strtable::GetLocaleString(0xf9a);
+    pwszClearCursor = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9a);
     D2Lang::Unicode::UNISYS::toUnicode(wszMessageBuffer, pwszClearCursor);
     /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wszSingleChar[0] = L'\0';
     wszSingleChar[1] = L'\0';
@@ -1752,7 +1752,7 @@ void __stdcall UIMenuWaitInLine() {
     ChatDlg::LauncherSetGameListCacheActive(0);
 }
 
-// Callback of the FORM_Timer record 0070eb60 (created by UIMenuWaitInLine): destroys all chat forms (FreeAllForms) and rebuilds the wait-in-line dialog (UIMenuWaitInLine), refreshing the queue position; returns 1.
+// Callback of the D2WIN_TIMER record 0070eb60 (created by UIMenuWaitInLine): destroys all chat forms (FreeAllForms) and rebuilds the wait-in-line dialog (UIMenuWaitInLine), refreshing the queue position; returns 1.
 // Provenance: 1.14d asm 00445530..0044553f, RET 4.
 BOOL __stdcall OnTimerRefreshWaitInLine(D2ControlMsg * pControlMsg) {
     ChatDlg::FreeAllForms();
@@ -1760,7 +1760,7 @@ BOOL __stdcall OnTimerRefreshWaitInLine(D2ControlMsg * pControlMsg) {
     return 1;
 }
 
-// OnPress handler of the create-game level-restriction checkbox gUIGameListLevelRestrictionCheckbox (FORM_Button, toggle flag 0x2). Same body as UpdateLevelRestrictionControls: checked makes gUILevelRestrictionEditBox and gUIGameListLevelRestrictionUp/DownButton visible and active and gUIGameListLevelRestrictionInactiveImage/InactiveArrowButton inactive, unchecked the reverse; re-sets string 0x148b on gUIGameListLevelRestrictionLabel and 0x148c ("Levels") on gUIGameListLevelRestrictionLevelsLabel (alignment 4 checked, 5 unchecked), then calls RefreshGameList; returns 1.
+// OnPress handler of the create-game level-restriction checkbox gUIGameListLevelRestrictionCheckbox (D2WIN_BUTTON, toggle flag 0x2). Same body as UpdateLevelRestrictionControls: checked makes gUILevelRestrictionEditBox and gUIGameListLevelRestrictionUp/DownButton visible and active and gUIGameListLevelRestrictionInactiveImage/InactiveArrowButton inactive, unchecked the reverse; re-sets string 0x148b on gUIGameListLevelRestrictionLabel and 0x148c ("Levels") on gUIGameListLevelRestrictionLevelsLabel (alignment 4 checked, 5 unchecked), then calls RefreshGameList; returns 1.
 // Provenance: asm 00445550..00445691 (RET 4); fpOnPressCallback of form record 0070dcf0, created at 00446240 and stored in 00798c40.
 // 1.14d mac: 002d9dc8
 BOOL __stdcall OnPressLevelRestrictionCheckbox(D2ControlMsg * pControlMsg) {
@@ -1774,9 +1774,9 @@ BOOL __stdcall OnPressLevelRestrictionCheckbox(D2ControlMsg * pControlMsg) {
       D2Win::Src::D2WinMain::SetControlVisible(&gUILevelRestrictionEditBox->sControl, 1);
       D2Win::Src::D2WinMain::SetControlVisible(gUIGameListLevelRestrictionUpButton, 1);
       D2Win::Src::D2WinMain::SetControlVisible(&gUIGameListLevelRestrictionDownButton->sControl, 1);
-      D2Win::Src::D2WinTextBox::SetText(gUIGameListLevelRestrictionLabel, D2Lang::StrTable::strtable::GetLocaleString(0x148b), 4, (bool)0, 0);
+      D2Win::Src::D2WinTextBox::SetText(gUIGameListLevelRestrictionLabel, D2Lang::StrTable::strtable::StrGetStringByIndex(0x148b), 4, (bool)0, 0);
       nTextAlign = 4;
-      D2Win::Src::D2WinTextBox::SetText(gUIGameListLevelRestrictionLevelsLabel, D2Lang::StrTable::strtable::GetLocaleString(0x148c), 4, false, 0);
+      D2Win::Src::D2WinTextBox::SetText(gUIGameListLevelRestrictionLevelsLabel, D2Lang::StrTable::strtable::StrGetStringByIndex(0x148c), 4, false, 0);
     } else {
       D2Win::Src::D2WinMain::SetControlActive(gUIGameListLevelRestrictionInactiveImage, 1);
       D2Win::Src::D2WinMain::SetControlActive(gUIGameListLevelRestrictionInactiveArrowButton, 1);
@@ -1785,9 +1785,9 @@ BOOL __stdcall OnPressLevelRestrictionCheckbox(D2ControlMsg * pControlMsg) {
       D2Win::Src::D2WinMain::SetControlVisible(&gUILevelRestrictionEditBox->sControl, 0);
       D2Win::Src::D2WinMain::SetControlVisible(gUIGameListLevelRestrictionUpButton, 0);
       D2Win::Src::D2WinMain::SetControlVisible(&gUIGameListLevelRestrictionDownButton->sControl, 0);
-      D2Win::Src::D2WinTextBox::SetText(gUIGameListLevelRestrictionLabel, D2Lang::StrTable::strtable::GetLocaleString(0x148b), 5, false, 0);
+      D2Win::Src::D2WinTextBox::SetText(gUIGameListLevelRestrictionLabel, D2Lang::StrTable::strtable::StrGetStringByIndex(0x148b), 5, false, 0);
       nTextAlign = 5;
-      D2Win::Src::D2WinTextBox::SetText(gUIGameListLevelRestrictionLevelsLabel, D2Lang::StrTable::strtable::GetLocaleString(0x148c), 5, false, 0);
+      D2Win::Src::D2WinTextBox::SetText(gUIGameListLevelRestrictionLevelsLabel, D2Lang::StrTable::strtable::StrGetStringByIndex(0x148c), 5, false, 0);
     }
 
     RefreshGameList();
@@ -1882,14 +1882,14 @@ BOOL __stdcall MCPPrepareGameCreatePacket(D2ControlStrc * pControl) {
           nFlags |= 8;
         }
 
-        pNetworkUnknown->pfnSendStartAdvEx3(sGameCreatePacket.szGameName, sGameCreatePacket.szGamePassword, szDifficultyAndDescription, nFlags);
-        /* Please Wait */ ChatDlg::UIMenuPrintSmallTitleOnCenterScreen(D2Lang::StrTable::strtable::GetLocaleString(0x147b), nullptr);
+        gptComInt->pfnSendStartAdvEx3(sGameCreatePacket.szGameName, sGameCreatePacket.szGamePassword, szDifficultyAndDescription, nFlags);
+        /* Please Wait */ ChatDlg::UIMenuPrintSmallTitleOnCenterScreen(D2Lang::StrTable::strtable::StrGetStringByIndex(0x147b), nullptr);
         D2Win::Src::D2WinMain::MessagePump(EnterChatPumpCallback);
         ChatDlg::FormsFreeListEx();
         uint32_t dwResponseFlags;
-        pNetworkUnknown->pfnGetEnterChatResponseFlags(&dwResponseFlags);
+        gptComInt->pfnGetEnterChatResponseFlags(&dwResponseFlags);
         if (!dwResponseFlags) {
-          /* A Game Already Exists With That Name */ ChatDlg::UIMenuPrintSmallTitleOnCenterScreen(D2Lang::StrTable::strtable::GetLocaleString(0x1412), nullptr);
+          /* A Game Already Exists With That Name */ ChatDlg::UIMenuPrintSmallTitleOnCenterScreen(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1412), nullptr);
           return 1;
         }
       } else {
@@ -1909,13 +1909,13 @@ BOOL __stdcall MCPPrepareGameCreatePacket(D2ControlStrc * pControl) {
 
       ChatDlg::CreateGame(&sGameCreatePacket, Fog::Src::Safesock::GetLocalIp());
       if (!D2MCPClient::McpConnect::HasPeerName()) {
-        ChatDlg::UIMenuPrintSmallTitleOnCenterScreen(D2Lang::StrTable::strtable::GetLocaleString(0x147b), nullptr);
+        ChatDlg::UIMenuPrintSmallTitleOnCenterScreen(D2Lang::StrTable::strtable::StrGetStringByIndex(0x147b), nullptr);
         UpdateGameListFilter();
         return 1;
       }
 
       gnMCPCreateGamePendingFlag = 0;
-      ChatDlg::UIMenuPrintSmallTitleOnCenterScreen(D2Lang::StrTable::strtable::GetLocaleString(0x147b), (ChatDlgCallback)UIMenuTitleClickCallback);
+      ChatDlg::UIMenuPrintSmallTitleOnCenterScreen(D2Lang::StrTable::strtable::StrGetStringByIndex(0x147b), (ChatDlgCallback)UIMenuTitleClickCallback);
       D2Win::Src::D2WinMain::MessagePump(PollMCPJoinD2GSPump);
       ChatDlg::FormsFreeListEx();
       if (gnMCPCreateGamePendingFlag) {
@@ -1936,7 +1936,7 @@ BOOL __stdcall MCPPrepareGameCreatePacket(D2ControlStrc * pControl) {
 void __fastcall CreateEditProfileDialog(char * szCharacterName, int nHardcoreFlag, int nExpansionFlag) {
     // Static local variables (originally global data)
     static FORMS_PredefinedFormStrc FORMS_PredefinedFormStrc_0070e680 = {
-    /* .neD2FormType = */ FORM_Image,
+    /* .neD2FormType = */ D2WIN_IMAGE,
     /* .aParams = */ { 0x19f, 0x1bf, 0x175, 0x175 },
     /* .nExtraParam = */ 0x0,
     /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1947,7 +1947,7 @@ void __fastcall CreateEditProfileDialog(char * szCharacterName, int nHardcoreFla
     /* .nFlagsOrType = */ 0x0
 }; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070e680, "D2Multi::OOGUtilities::CreateEditProfileDialog::FORMS_PredefinedFormStrc_0070e680");
     static FORMS_PredefinedFormStrc FORMS_PredefinedFormStrc_0070e6b0 = {
-    /* .neD2FormType = */ FORM_TextBox,
+    /* .neD2FormType = */ D2WIN_TEXTBOX,
     /* .aParams = */ { 0x1b0, 0x93, 0x9b, 0xc },
     /* .nExtraParam = */ 0x0,
     /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1958,7 +1958,7 @@ void __fastcall CreateEditProfileDialog(char * szCharacterName, int nHardcoreFla
     /* .nFlagsOrType = */ 0x0
 }; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070e6b0, "D2Multi::OOGUtilities::CreateEditProfileDialog::FORMS_PredefinedFormStrc_0070e6b0");
     static FORMS_PredefinedFormStrc FORMS_PredefinedFormStrc_0070e6e0 = {
-    /* .neD2FormType = */ FORM_EditBox,
+    /* .neD2FormType = */ D2WIN_EDITBOX,
     /* .aParams = */ { 0x2c3, 0x9b, 0x37, 0x14 },
     /* .nExtraParam = */ 0x0,
     /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1969,7 +1969,7 @@ void __fastcall CreateEditProfileDialog(char * szCharacterName, int nHardcoreFla
     /* .nFlagsOrType = */ 0x0
 }; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070e6e0, "D2Multi::OOGUtilities::CreateEditProfileDialog::FORMS_PredefinedFormStrc_0070e6e0");
     static FORMS_PredefinedFormStrc FORMS_PredefinedFormStrc_0070e710 = {
-    /* .neD2FormType = */ FORM_EditBox,
+    /* .neD2FormType = */ D2WIN_EDITBOX,
     /* .aParams = */ { 0x1b0, 0xcf, 0x103, 0x14 },
     /* .nExtraParam = */ 0x0,
     /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1980,7 +1980,7 @@ void __fastcall CreateEditProfileDialog(char * szCharacterName, int nHardcoreFla
     /* .nFlagsOrType = */ 0x0
 }; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070e710, "D2Multi::OOGUtilities::CreateEditProfileDialog::FORMS_PredefinedFormStrc_0070e710");
     static FORMS_PredefinedFormStrc FORMS_PredefinedFormStrc_0070e740 = {
-    /* .neD2FormType = */ FORM_EditBox,
+    /* .neD2FormType = */ D2WIN_EDITBOX,
     /* .aParams = */ { 0x1b0, 0x183, 0x147, 0x96 },
     /* .nExtraParam = */ 0x0,
     /* .nLabelAsLocaleStringId = */ 0x0,
@@ -2045,7 +2045,7 @@ void __fastcall CreateEditProfileDialog(char * szCharacterName, int nHardcoreFla
 void __fastcall CreateViewProfileDialog(char * szUserName, char * szCharacterName, int nHardcoreFlag, int nExpansionFlag) {
     // Static local variables (originally global data)
     static FORMS_PredefinedFormStrc FORMS_PredefinedFormStrc_0070e770 = {
-    /* .neD2FormType = */ FORM_Image,
+    /* .neD2FormType = */ D2WIN_IMAGE,
     /* .aParams = */ { 0x19f, 0x1bf, 0x175, 0x175 },
     /* .nExtraParam = */ 0x0,
     /* .nLabelAsLocaleStringId = */ 0x0,
@@ -2056,7 +2056,7 @@ void __fastcall CreateViewProfileDialog(char * szUserName, char * szCharacterNam
     /* .nFlagsOrType = */ 0x0
 }; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070e770, "D2Multi::OOGUtilities::CreateViewProfileDialog::FORMS_PredefinedFormStrc_0070e770");
     static FORMS_PredefinedFormStrc FORMS_PredefinedFormStrc_0070e7a0 = {
-    /* .neD2FormType = */ FORM_TextBox,
+    /* .neD2FormType = */ D2WIN_TEXTBOX,
     /* .aParams = */ { 0x1b0, 0x93, 0x9b, 0xc },
     /* .nExtraParam = */ 0x0,
     /* .nLabelAsLocaleStringId = */ 0x0,
@@ -2067,7 +2067,7 @@ void __fastcall CreateViewProfileDialog(char * szUserName, char * szCharacterNam
     /* .nFlagsOrType = */ 0x0
 }; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070e7a0, "D2Multi::OOGUtilities::CreateViewProfileDialog::FORMS_PredefinedFormStrc_0070e7a0");
     static FORMS_PredefinedFormStrc FORMS_PredefinedFormStrc_0070e7d0 = {
-    /* .neD2FormType = */ FORM_TextBox,
+    /* .neD2FormType = */ D2WIN_TEXTBOX,
     /* .aParams = */ { 0x2c3, 0x93, 0x37, 0xc },
     /* .nExtraParam = */ 0x0,
     /* .nLabelAsLocaleStringId = */ 0x0,
@@ -2078,7 +2078,7 @@ void __fastcall CreateViewProfileDialog(char * szUserName, char * szCharacterNam
     /* .nFlagsOrType = */ 0x22
 }; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070e7d0, "D2Multi::OOGUtilities::CreateViewProfileDialog::FORMS_PredefinedFormStrc_0070e7d0");
     static FORMS_PredefinedFormStrc FORMS_PredefinedFormStrc_0070e800 = {
-    /* .neD2FormType = */ FORM_TextBox,
+    /* .neD2FormType = */ D2WIN_TEXTBOX,
     /* .aParams = */ { 0x1b0, 0xc7, 0x103, 0xc },
     /* .nExtraParam = */ 0x0,
     /* .nLabelAsLocaleStringId = */ 0x0,
@@ -2089,7 +2089,7 @@ void __fastcall CreateViewProfileDialog(char * szUserName, char * szCharacterNam
     /* .nFlagsOrType = */ 0x20
 }; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070e800, "D2Multi::OOGUtilities::CreateViewProfileDialog::FORMS_PredefinedFormStrc_0070e800");
     static FORMS_PredefinedFormStrc FORMS_PredefinedFormStrc_0070e830 = {
-    /* .neD2FormType = */ FORM_TextBox,
+    /* .neD2FormType = */ D2WIN_TEXTBOX,
     /* .aParams = */ { 0x1b0, 0x183, 0x147, 0x96 },
     /* .nExtraParam = */ 0x0,
     /* .nLabelAsLocaleStringId = */ 0x0,
@@ -2149,23 +2149,23 @@ void __stdcall UIMenuJoinGame() {
     uint16_t* pwszLocale;
     int nServerDownState = ChatDlg::IsServerDown();
     if (nServerDownState == -1) {
-      pwszLocale = D2Lang::StrTable::strtable::GetLocaleString(0x1413);
+      pwszLocale = D2Lang::StrTable::strtable::StrGetStringByIndex(0x1413);
       ChatDlg::UIMenuDrawSpecificJoinGameError(pwszLocale, nullptr);
       return;
     }
 
     gpOOGJoinGameButton = D2Win::Src::D2WinMain::FormsCreateAnyForm(gaPredefinedForms_b + 0x2a);
     /* Join game label */ gpCtlJoinGameLabel = (::D2WinTextBox*)D2Win::Src::D2WinMain::FormsCreateAnyForm(gaPredefinedForms_b + 0x2b);
-    pwszLocale = D2Lang::StrTable::strtable::GetLocaleString(0x141f);
+    pwszLocale = D2Lang::StrTable::strtable::StrGetStringByIndex(0x141f);
     D2Win::Src::D2WinImage::SetTextW(gpCtlJoinGameLabel, pwszLocale);
     /* Game name box */ pUIGameUsername = (::D2WinTextBox*)D2Win::Src::D2WinMain::FormsCreateAnyForm(gaPredefinedForms_b + 0x2c);
-    pwszLocale = D2Lang::StrTable::strtable::GetLocaleString(0x149a);
+    pwszLocale = D2Lang::StrTable::strtable::StrGetStringByIndex(0x149a);
     D2Win::Src::D2WinImage::SetTextW(pUIGameUsername, pwszLocale);
     /* game password box */ pUIGamePassword = (::D2WinTextBox*)D2Win::Src::D2WinMain::FormsCreateAnyForm(gaPredefinedForms_b + 0x2d);
-    pwszLocale = D2Lang::StrTable::strtable::GetLocaleString(0x1469);
+    pwszLocale = D2Lang::StrTable::strtable::StrGetStringByIndex(0x1469);
     D2Win::Src::D2WinImage::SetTextW(pUIGamePassword, pwszLocale);
     /* Game name players labewl */ pUIGamePlayers = (::D2WinTextBox*)D2Win::Src::D2WinMain::FormsCreateAnyForm(gaPredefinedForms_b + 0x2e);
-    pwszLocale = D2Lang::StrTable::strtable::GetLocaleString(0x149b);
+    pwszLocale = D2Lang::StrTable::strtable::StrGetStringByIndex(0x149b);
     D2Win::Src::D2WinImage::SetTextW(pUIGamePlayers, pwszLocale);
     gpCtlGameListStatus = D2Win::Src::D2WinMain::FormsCreateAnyForm(gaPredefinedForms_b + 0x32);
     gpOOGLobbyControl2 = D2Win::Src::D2WinMain::FormsCreateAnyForm(gaPredefinedForms_b + 100);
@@ -2206,7 +2206,7 @@ void __stdcall OpenCreateGameDialog() {
     uint16_t* pwszLocale;
     int bRegReadOk = ChatDlg::IsServerDown();
     if (bRegReadOk == -1) {
-      pwszLocale = D2Lang::StrTable::strtable::GetLocaleString(0x1413);
+      pwszLocale = D2Lang::StrTable::strtable::StrGetStringByIndex(0x1413);
       ChatDlg::UIMenuDrawSpecificJoinGameError(pwszLocale, nullptr);
       return;
     }
@@ -2220,21 +2220,21 @@ void __stdcall OpenCreateGameDialog() {
     D2IniData_multiplayer->nDifficulty = 0;
     gpCtlCreateGameDlgBackground = D2Win::Src::D2WinMain::FormsCreateAnyForm(gaPredefinedForms_b + 0x40);
     gpCtlCreateGameDlgTitle = (::D2WinTextBox*)D2Win::Src::D2WinMain::FormsCreateAnyForm(gaPredefinedForms_b + 0x41);
-    /* CREATE GAME */ pwszLocale = D2Lang::StrTable::strtable::GetLocaleString(0x141e);
+    /* CREATE GAME */ pwszLocale = D2Lang::StrTable::strtable::StrGetStringByIndex(0x141e);
     D2Win::Src::D2WinImage::SetTextW(gpCtlCreateGameDlgTitle, pwszLocale);
     gpCtlGameNameLabelOrQueueStatus = (::D2WinTextBox*)D2Win::Src::D2WinMain::FormsCreateAnyForm(gaPredefinedForms_b + 0x42);
-    pwszLocale = D2Lang::StrTable::strtable::GetLocaleString(0x149a);
+    pwszLocale = D2Lang::StrTable::strtable::StrGetStringByIndex(0x149a);
     D2Win::Src::D2WinImage::SetTextW(gpCtlGameNameLabelOrQueueStatus, pwszLocale);
     gpCtlCreateGamePasswordLabel = (::D2WinTextBox*)D2Win::Src::D2WinMain::FormsCreateAnyForm(gaPredefinedForms_b + 0x43);
-    pwszLocale = D2Lang::StrTable::strtable::GetLocaleString(0x1488);
+    pwszLocale = D2Lang::StrTable::strtable::StrGetStringByIndex(0x1488);
     D2Win::Src::D2WinImage::SetTextW(gpCtlCreateGamePasswordLabel, pwszLocale);
     gUIGameListServerMessageText = (::D2WinTextBox*)D2Win::Src::D2WinMain::FormsCreateAnyForm(gaPredefinedForms_b + 0x44);
-    pwszLocale = D2Lang::StrTable::strtable::GetLocaleString(0x1489);
+    pwszLocale = D2Lang::StrTable::strtable::StrGetStringByIndex(0x1489);
     D2Win::Src::D2WinImage::SetTextW(gUIGameListServerMessageText, pwszLocale);
     int32_t bHasPeerName = D2MCPClient::McpConnect::HasPeerName();
     if (bHasPeerName) {
       gUIGameListMaxPlayersLabel = (::D2WinTextBox*)D2Win::Src::D2WinMain::FormsCreateAnyForm(gaPredefinedForms_b + 0x45);
-      /* Max. Number of Players: */ pwszLocale = D2Lang::StrTable::strtable::GetLocaleString(0x148a);
+      /* Max. Number of Players: */ pwszLocale = D2Lang::StrTable::strtable::StrGetStringByIndex(0x148a);
       D2Win::Src::D2WinImage::SetTextW(gUIGameListMaxPlayersLabel, pwszLocale);
     }
 
@@ -2270,9 +2270,9 @@ void __stdcall OpenCreateGameDialog() {
       D2Win::Src::D2WinEditBox::SetChangeCallback(gUILevelRestrictionEditBox, EditBoxInputRefreshGameListForLevelRestriction);
       D2Win::Src::D2WinMain::SetControlVisible(&gUILevelRestrictionEditBox->sControl, 0);
       gUIGameListLevelRestrictionLabel = (::D2WinTextBox*)D2Win::Src::D2WinMain::FormsCreateAnyForm(gaPredefinedForms_b + 0x46);
-      D2Win::Src::D2WinTextBox::SetText(gUIGameListLevelRestrictionLabel, D2Lang::StrTable::strtable::GetLocaleString(0x148b), 5, (bool)0, 0);
+      D2Win::Src::D2WinTextBox::SetText(gUIGameListLevelRestrictionLabel, D2Lang::StrTable::strtable::StrGetStringByIndex(0x148b), 5, (bool)0, 0);
       gUIGameListLevelRestrictionLevelsLabel = (::D2WinTextBox*)D2Win::Src::D2WinMain::FormsCreateAnyForm(gaPredefinedForms_b + 0x47);
-      D2Win::Src::D2WinTextBox::SetText(gUIGameListLevelRestrictionLevelsLabel, D2Lang::StrTable::strtable::GetLocaleString(0x148c), 5, (bool)0, 0);
+      D2Win::Src::D2WinTextBox::SetText(gUIGameListLevelRestrictionLevelsLabel, D2Lang::StrTable::strtable::StrGetStringByIndex(0x148c), 5, (bool)0, 0);
       gUIGameListMaxPlayersUpButton = D2Win::Src::D2WinMain::FormsCreateAnyForm(gaPredefinedForms_b + 0x56);
       gUIGameListMaxPlayersDownButton = (::D2WinButton*)D2Win::Src::D2WinMain::FormsCreateAnyForm(gaPredefinedForms_b + 0x57);
       gUIGameListLevelRestrictionUpButton = D2Win::Src::D2WinMain::FormsCreateAnyForm(gaPredefinedForms_b + 0x58);
@@ -2298,11 +2298,11 @@ void __stdcall OpenCreateGameDialog() {
       D2Win::Src::D2WinEditBox::LinkTabOrder(gUIGameListGameNameEditBox, gUIGameListGamePasswordEditBox);
       D2Win::Src::D2WinEditBox::LinkTabOrder(gUIGameListGamePasswordEditBox, gpOogGameNameEditControl);
       gUIGameListMaxPlayersLabel = (::D2WinTextBox*)D2Win::Src::D2WinMain::FormsCreateAnyForm(gaPredefinedForms_b + 0x45);
-      D2Win::Src::D2WinTextBox::SetText(gUIGameListMaxPlayersLabel, D2Lang::StrTable::strtable::GetLocaleString(0x148a), 5, (bool)0, 0);
+      D2Win::Src::D2WinTextBox::SetText(gUIGameListMaxPlayersLabel, D2Lang::StrTable::strtable::StrGetStringByIndex(0x148a), 5, (bool)0, 0);
       gUIGameListLevelRestrictionLabel = (::D2WinTextBox*)D2Win::Src::D2WinMain::FormsCreateAnyForm(gaPredefinedForms_b + 0x46);
-      D2Win::Src::D2WinTextBox::SetText(gUIGameListLevelRestrictionLabel, D2Lang::StrTable::strtable::GetLocaleString(0x148b), 5, false, 0);
+      D2Win::Src::D2WinTextBox::SetText(gUIGameListLevelRestrictionLabel, D2Lang::StrTable::strtable::StrGetStringByIndex(0x148b), 5, false, 0);
       gUIGameListLevelRestrictionLevelsLabel = (::D2WinTextBox*)D2Win::Src::D2WinMain::FormsCreateAnyForm(gaPredefinedForms_b + 0x47);
-      D2Win::Src::D2WinTextBox::SetText(gUIGameListLevelRestrictionLevelsLabel, D2Lang::StrTable::strtable::GetLocaleString(0x148c), 5, false, 0);
+      D2Win::Src::D2WinTextBox::SetText(gUIGameListLevelRestrictionLevelsLabel, D2Lang::StrTable::strtable::StrGetStringByIndex(0x148c), 5, false, 0);
       gUIGameListLevelRestrictionInactiveImage = D2Win::Src::D2WinMain::FormsCreateAnyForm(gaPredefinedForms_b + 0x4f);
       D2Win::Src::D2WinMain::SetControlActive(gUIGameListLevelRestrictionInactiveImage, 1);
       gUIGameListLevelRestrictionInactiveArrowButton = D2Win::Src::D2WinMain::FormsCreateAnyForm(gaPredefinedForms_b + 0x5a);
@@ -2329,7 +2329,7 @@ void __stdcall OpenCreateGameDialog() {
     gUIGameListPlayerListText = (::D2WinTextBox*)D2Win::Src::D2WinMain::FormsCreateAnyForm(gaPredefinedForms_b + 0x54);
     int nExpansion = *(uint8_t*)&D2IniData_multiplayer->eCTEMP_eD2PlayerStatus & 0x20;
     if (!nExpansion && nActLevel >= 8 || nActLevel >= 10) {
-      D2Win::Src::D2WinTextBox::SetText(gUIGameListActLabel, D2Lang::StrTable::strtable::GetLocaleString(0x2720), 4, false, 0);
+      D2Win::Src::D2WinTextBox::SetText(gUIGameListActLabel, D2Lang::StrTable::strtable::StrGetStringByIndex(0x2720), 4, false, 0);
       if (nRegValue == 2) {
         D2Win::Src::D2WinButton::SetPressed(gUIGameListDifficultyHellButton, 1);
         CreateGameDifflevel = 2;
@@ -2337,12 +2337,12 @@ void __stdcall OpenCreateGameDialog() {
         nDifficultySelected = 1;
       }
     } else {
-      D2Win::Src::D2WinTextBox::SetText(gUIGameListActLabel, D2Lang::StrTable::strtable::GetLocaleString(0x2720), 5, false, 0);
+      D2Win::Src::D2WinTextBox::SetText(gUIGameListActLabel, D2Lang::StrTable::strtable::StrGetStringByIndex(0x2720), 5, false, 0);
       ChatDlg::SetControlParent(&gUIGameListDifficultyHellButton->sControl);
     }
 
     if (!nExpansion && nActLevel >= 4 || nActLevel >= 5) {
-      D2Win::Src::D2WinTextBox::SetText(gUIGameListPlayerListText, D2Lang::StrTable::strtable::GetLocaleString(0x2721), 4, false, 0);
+      D2Win::Src::D2WinTextBox::SetText(gUIGameListPlayerListText, D2Lang::StrTable::strtable::StrGetStringByIndex(0x2721), 4, false, 0);
       if (nRegValue == 1) {
         D2Win::Src::D2WinButton::SetPressed(gUIGameListDifficultyNightmareButton, 1);
         CreateGameDifflevel = 1;
@@ -2350,12 +2350,12 @@ void __stdcall OpenCreateGameDialog() {
         nDifficultySelected = 1;
       }
     } else {
-      D2Win::Src::D2WinTextBox::SetText(gUIGameListPlayerListText, D2Lang::StrTable::strtable::GetLocaleString(0x2721), 5, false, 0);
+      D2Win::Src::D2WinTextBox::SetText(gUIGameListPlayerListText, D2Lang::StrTable::strtable::StrGetStringByIndex(0x2721), 5, false, 0);
       ChatDlg::SetControlParent(&gUIGameListDifficultyNightmareButton->sControl);
     }
 
     gUIGameListStatusLabel = (::D2WinTextBox*)D2Win::Src::D2WinMain::FormsCreateAnyForm(gaPredefinedForms_b + 0x53);
-    D2Win::Src::D2WinTextBox::SetText(gUIGameListStatusLabel, D2Lang::StrTable::strtable::GetLocaleString(0x2722), 4, false, 0);
+    D2Win::Src::D2WinTextBox::SetText(gUIGameListStatusLabel, D2Lang::StrTable::strtable::StrGetStringByIndex(0x2722), 4, false, 0);
     gUIGameListDifficultyNormalButton = (::D2WinButton*)D2Win::Src::D2WinMain::FormsCreateAnyForm(gaPredefinedForms_b + 0x50);
     if (!nDifficultySelected) {
       D2Win::Src::D2WinButton::SetPressed(gUIGameListDifficultyNormalButton, 1);
@@ -2523,15 +2523,15 @@ int __stdcall CheckUsername4(DWORD dwParam) {
 
     gdwLastChatSendTick = dwTickNow;
     sprintf((char*)szMessage, "/away Away from the keyboard.");
-    BOOL bNetReady = pNetworkUnknown->pfnIsSocketConnected();
+    BOOL bNetReady = gptComInt->pfnIsSocketConnected();
     if (!bNetReady) {
       uint16_t* wszTitle;
-      wszTitle = D2Lang::StrTable::strtable::GetLocaleString(0x14e7);
+      wszTitle = D2Lang::StrTable::strtable::StrGetStringByIndex(0x14e7);
       ChatDlg::UIMenuDrawTitleOnCenterSmaller(wszTitle, OOG::DrawCallbackSetModeAndClearMsgLoop);
       return 0;
     }
 
-    pNetworkUnknown->pfnSendChatCommand(szMessage);
+    gptComInt->pfnSendChatCommand(szMessage);
     D2Win::Src::D2WinEditBox::SetTextWide(gpChatDlgInputEditBox, nullptr);
     return 1;
 }
@@ -2548,7 +2548,7 @@ void __stdcall AppendChatText(uint16_t * wszText) {
 
     {
       uint16_t* pwszNewlineToken;
-      pwszNewlineToken = D2Lang::StrTable::strtable::GetLocaleString(0xf9a);
+      pwszNewlineToken = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9a);
       nLength = D2Lang::Unicode::UNISYS::strlen(pwszNewlineToken);
       pwszMatch = (uint16_t*)D2Lang::Unicode::UNISYS::strstr((uint16_t*)wszText, (uint16_t*)pwszNewlineToken);
       while (pwszMatch && pwszMatch[nLength] != L'\0') {

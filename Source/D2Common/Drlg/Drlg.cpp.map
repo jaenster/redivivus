@@ -18,7 +18,7 @@
         "StoreLastSkillHit"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "int32_t"
       ],
@@ -59,7 +59,7 @@
         "__security_check_cookie"
       ],
       "usedTypes": [
-        "D2DrlgStrc",
+        "DRLG",
         "uint8_t"
       ],
       "dh": "aab2ddf9",
@@ -93,9 +93,9 @@
       ],
       "usedTypes": [
         "D2DrlgLevelLinkNodeStrc",
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "D2PoolManagerStrc",
-        "D2RoomExStrc"
+        "DRLG_ROOM"
       ],
       "dh": "34da3ddc",
       "paramStorage": [
@@ -130,8 +130,8 @@
       ],
       "usedTypes": [
         "D2DrlgActWarpsInfoStrc",
-        "D2DrlgLevelStrc",
-        "D2DrlgStrc"
+        "DRLG_LEVEL",
+        "DRLG"
       ],
       "dh": "abb7629d",
       "paramStorage": [
@@ -155,7 +155,7 @@
         "GetHoradricStaffTombLevelId"
       ],
       "usedTypes": [
-        "D2DrlgStrc",
+        "DRLG",
         "eD2LevelId"
       ],
       "dh": "97c98669",
@@ -213,10 +213,10 @@
       ],
       "usedTypes": [
         "D2DrlgRoomCoordsStrc",
-        "D2DrlgStrc",
+        "DRLG",
         "D2DrlgTileGridStrc",
-        "D2RoomExStrc",
-        "D2RoomStrc",
+        "DRLG_ROOM",
+        "ROOM",
         "D2SeedStrc",
         "int32_t"
       ],
@@ -247,7 +247,7 @@
       ],
       "usedTypes": [
         "D2DrlgLevelWarpCoordinatesStrc",
-        "D2RoomExStrc"
+        "DRLG_ROOM"
       ],
       "dh": "6459f399",
       "paramStorage": [
@@ -271,8 +271,8 @@
         "sApplyRoomExStateFlags"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
-        "D2RoomExStrc"
+        "DRLG_LEVEL",
+        "DRLG_ROOM"
       ],
       "dh": "90c9e2ce",
       "paramStorage": [
@@ -298,8 +298,8 @@
         "GetWarpDestinationFromArray"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
-        "D2RoomExStrc",
+        "DRLG_LEVEL",
+        "DRLG_ROOM",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -325,14 +325,14 @@
       "calledFunctions": [
         "InitLevel",
         "InitSeedParam666",
-        "GenerateLevel",
+        "MazeLevelGenerate",
         "InitRoomEx",
         "sApplyRoomExStateFlags",
         "sInitLevelWarpCoordinates",
-        "GenerateLevel"
+        "MazeLevelGenerate"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc"
+        "DRLG_LEVEL"
       ],
       "dh": "bda3893c",
       "paramStorage": [
@@ -356,8 +356,8 @@
         "GetMinAndMaxCoordinatesFromLevel"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
-        "D2RoomExStrc"
+        "DRLG_LEVEL",
+        "DRLG_ROOM"
       ],
       "dh": "6f082544",
       "paramStorage": [
@@ -401,14 +401,14 @@
         "exit"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
-        "D2RoomExStrc",
+        "DRLG_LEVEL",
+        "DRLG_ROOM",
         "int32_t"
       ],
       "dh": "d79cb389",
       "paramStorage": [
         [
-          "pLevel",
+          "pDrlgLevel",
           "ECX:4"
         ]
       ]
@@ -431,14 +431,14 @@
         "exit"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
-        "D2RoomExStrc",
+        "DRLG_LEVEL",
+        "DRLG_ROOM",
         "int32_t"
       ],
       "dh": "b22570ac",
       "paramStorage": [
         [
-          "pLevel",
+          "pDrlgLevel",
           "ECX:4"
         ],
         [
@@ -568,8 +568,8 @@
         "AreXYInsideCoordinates"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
-        "D2DrlgStrc",
+        "DRLG_LEVEL",
+        "DRLG",
         "int32_t"
       ],
       "dh": "3153ca27",
@@ -589,7 +589,7 @@
       ]
     },
     {
-      "name": "GetActNoFromLevelNumber",
+      "name": "DrlgGetActNum",
       "address": "006427f0",
       "lines": [
         {
@@ -599,7 +599,7 @@
       ],
       "namespace": "D2Common::Drlg::Drlg",
       "calledFunctions": [
-        "GetActNoFromLevelNumber"
+        "DrlgGetActNum"
       ],
       "usedTypes": [
         "eAct",
@@ -684,7 +684,7 @@
       ],
       "usedTypes": [
         "D2DrlgActWarpsInfoStrc",
-        "D2DrlgStrc",
+        "DRLG",
         "D2LevelDefsTxt",
         "eD2LevelId"
       ],
@@ -766,7 +766,7 @@
       ]
     },
     {
-      "name": "CheckFlag0x1",
+      "name": "DrlgTestClient",
       "address": "00642a00",
       "lines": [
         {
@@ -776,13 +776,13 @@
       ],
       "namespace": "D2Common::Drlg::Drlg",
       "calledFunctions": [
-        "CheckFlag0x1",
+        "DrlgTestClient",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
-        "D2DrlgStrc",
+        "DRLG",
         "int32_t"
       ],
       "dh": "3667a495",
@@ -813,7 +813,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2DrlgStrc",
+        "DRLG",
         "D2DrlgTileDataStrc",
         "D2TileLibraryEntryStrc",
         "int32_t",
@@ -827,7 +827,7 @@
           "ECX:4"
         ],
         [
-          "pDrlgActSub18",
+          "pTile",
           "EDX:4"
         ]
       ]
@@ -853,8 +853,8 @@
         "InitWithWildernessLevel"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
-        "D2DrlgStrc",
+        "DRLG_LEVEL",
+        "DRLG",
         "D2LevelDefsTxt",
         "eD2DrlgType",
         "eD2LevelId"
@@ -886,8 +886,8 @@
         "AllocDrlgLevel"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
-        "D2DrlgStrc"
+        "DRLG_LEVEL",
+        "DRLG"
       ],
       "dh": "cd451d47",
       "paramStorage": [
@@ -916,9 +916,9 @@
         "AllocDrlgLevel"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
-        "D2DrlgStrc",
-        "D2RoomExStrc",
+        "DRLG_LEVEL",
+        "DRLG",
+        "DRLG_ROOM",
         "eD2LevelId",
         "int32_t"
       ],
@@ -953,9 +953,9 @@
         "GetRoomOfCoord"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
-        "D2DrlgStrc",
-        "D2RoomExStrc",
+        "DRLG_LEVEL",
+        "DRLG",
+        "DRLG_ROOM",
         "eD2LevelId",
         "int32_t"
       ],
@@ -999,8 +999,8 @@
         "AllocDrlgLevel"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
-        "D2DrlgStrc",
+        "DRLG_LEVEL",
+        "DRLG",
         "D2LevelDefsTxt"
       ],
       "dh": "2d9f88c9",
@@ -1038,9 +1038,9 @@
         "InitLevel"
       ],
       "usedTypes": [
-        "D2DrlgActStrc",
-        "D2DrlgLevelStrc",
-        "D2DrlgStrc",
+        "ACT",
+        "DRLG_LEVEL",
+        "DRLG",
         "D2PoolManagerStrc",
         "SGAMEDATA",
         "eAct",
@@ -1111,7 +1111,7 @@
         "AllocDrlgLevel"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "eD2LevelId",
         "int32_t"
       ],
@@ -1142,8 +1142,8 @@
         "AddActiveCountToDrlgLevel"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
-        "D2RoomExStrc"
+        "DRLG_LEVEL",
+        "DRLG_ROOM"
       ],
       "dh": "988f6a6c",
       "paramStorage": [
@@ -1175,9 +1175,9 @@
         "FreeServerMemory"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "D2PoolManagerStrc",
-        "D2RoomExStrc",
+        "DRLG_ROOM",
         "eD2LevelId",
         "int32_t",
         "uint32_t"
@@ -1206,8 +1206,8 @@
         "sFreeLevelSubStructs"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
-        "D2DrlgStrc",
+        "DRLG_LEVEL",
+        "DRLG",
         "D2PoolManagerStrc"
       ],
       "dh": "efdb7cf6",
@@ -1276,7 +1276,7 @@
       ],
       "usedTypes": [
         "D2LvlSubTxt",
-        "D2RoomExStrc",
+        "DRLG_ROOM",
         "D2SeedStrc",
         "int32_t",
         "uint32_t"
@@ -1352,8 +1352,8 @@
         "D2DrlgLevelDataList",
         "D2DrlgLevelDataPresetArea",
         "D2DrlgLevelPlacementStrc",
-        "D2DrlgLevelStrc",
-        "D2DrlgStrc",
+        "DRLG_LEVEL",
+        "DRLG",
         "D2LevelDefsTxt",
         "eD2DrlgType",
         "eD2LevelId",
@@ -1437,7 +1437,7 @@
       ],
       "usedTypes": [
         "D2DrlgTileGridStrc",
-        "D2RoomExStrc"
+        "DRLG_ROOM"
       ],
       "dh": "516c469b",
       "paramStorage": [
@@ -1461,7 +1461,7 @@
         "HasOutdoorBorderFlag"
       ],
       "usedTypes": [
-        "D2RoomExStrc",
+        "DRLG_ROOM",
         "uint32_t"
       ],
       "dh": "debf68f9",
@@ -1682,11 +1682,11 @@
       "usedTypes": [
         "D2DrlgCoordsStrc",
         "D2DrlgLevelDataWildernessLevel",
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "D2DrlgOutdoorRoomStrc",
         "D2DrlgVertexStrc",
         "D2DrlgVertexStrc *",
-        "D2RoomExStrc"
+        "DRLG_ROOM"
       ],
       "dh": "20824d78",
       "paramStorage": [
@@ -1718,7 +1718,7 @@
       ],
       "usedTypes": [
         "D2DrlgGridStrc",
-        "D2RoomExStrc"
+        "DRLG_ROOM"
       ],
       "dh": "d63a42db",
       "paramStorage": [
@@ -1745,8 +1745,8 @@
         "CalcWallOrientations"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
-        "D2RoomExStrc"
+        "DRLG_LEVEL",
+        "DRLG_ROOM"
       ],
       "dh": "e7bd8da0",
       "paramStorage": [
@@ -1774,7 +1774,7 @@
         "sSnapVertexToGrid"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc"
+        "DRLG_LEVEL"
       ],
       "dh": "345c9dab",
       "paramStorage": [
@@ -1811,7 +1811,7 @@
       "usedTypes": [
         "D2DrlgExitPointStrc",
         "D2DrlgLevelDataWildernessLevel",
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "D2DrlgOrthStrc",
         "uint32_t"
       ],
@@ -1842,7 +1842,7 @@
       "usedTypes": [
         "D2DrlgExitPointStrc",
         "D2DrlgLevelDataWildernessLevel",
-        "D2DrlgLevelStrc"
+        "DRLG_LEVEL"
       ],
       "dh": "395656c7",
       "paramStorage": [
@@ -1868,7 +1868,7 @@
       ],
       "usedTypes": [
         "D2DrlgLevelDataWildernessLevel",
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "D2DrlgVertexStrc",
         "D2PoolManagerStrc",
         "D2SeedStrc"
@@ -1905,7 +1905,7 @@
       ],
       "usedTypes": [
         "D2DrlgLevelDataWildernessLevel",
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "D2DrlgVertexStrc *"
       ],
       "dh": "394a2fef",
@@ -2052,7 +2052,7 @@
       ],
       "usedTypes": [
         "D2DrlgLevelDataWildernessLevel",
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "D2DrlgOutRoomPathNodeStrc",
         "uint32_t"
       ],
@@ -2097,7 +2097,7 @@
         "sAdvancePathDirection"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "D2DrlgOutRoomPathNodeStrc",
         "D2DrlgOutRoomPathPoolStrc",
         "int32_t",
@@ -2141,7 +2141,7 @@
       ],
       "usedTypes": [
         "D2DrlgLevelDataWildernessLevel",
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "D2DrlgOutRoomPathNodeStrc",
         "D2DrlgOutRoomPathPoolStrc",
         "D2DrlgVertexStrc",

@@ -15,15 +15,15 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Forward declarations
-struct D2UnitStrc;
+struct UNIT;
 
 namespace D2Client { namespace Units {
 
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
-void __fastcall IfPlayer(struct D2UnitStrc * pUnit);
-BOOL __fastcall IsUnitDistanceLowerThan700(struct D2UnitStrc * pUnit);
+void __fastcall IfPlayer(struct UNIT * pUnit);
+BOOL __fastcall IsUnitDistanceLowerThan700(struct UNIT * pUnit);
 #endif // D2_MODULE_D2Client
 
 }} // namespace D2Client::Units

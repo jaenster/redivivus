@@ -19,15 +19,15 @@ namespace {
 
 namespace AI = D2Game::Monster::AI;
 
-void Own(Field & f, D2UnitStrc * p) {
-    D2Game::Ai::AiGeneral::AssignMinionOwner(f.Game(), p, (int32_t)f.Player()->nUnitGUID, UNIT_PLAYER, 0, 0);
+void Own(Field & f, UNIT * p) {
+    D2Game::Ai::AiGeneral::AssignMinionOwner(f.Game(), p, (int32_t)f.Player()->dwId, UNIT_PLAYER, 0, 0);
 }
 
-void Wound(D2UnitStrc * p, int nPercent) {
-    const int nMax = Stat(p, UNITSTAT_maxhp);
+void Wound(UNIT * p, int nPercent) {
+    const int nMax = Stat(p, STATS_MAXHP);
     if (nMax > 0) {
         const int32_t n = (int32_t)((int64_t)nMax * nPercent / 100);
-        D2Common::Stats::StatsEx::SetUnitStat(p, UNITSTAT_hitpoints, n < 0x100 ? 0x100 : n, 0);
+        D2Common::Stats::StatsEx::SetUnitStat(p, STATS_HITPOINTS, n < 0x100 ? 0x100 : n, 0);
     }
 }
 
@@ -38,14 +38,14 @@ struct Outcome {
 };
 
 // The pet beside a hostile skeleton (monstats.txt 0) for nFrames, wounded to nLife% after half.
-Outcome Fight(Field & f, D2UnitStrc * pPet, int nFrames, int nLife, uint32_t nSeed) {
+Outcome Fight(Field & f, UNIT * pPet, int nFrames, int nLife, uint32_t nSeed) {
     Outcome t;
-    const uint32_t nPet = pPet->nUnitGUID;
-    D2UnitStrc * pFoe = f.Spawn(0, 4, 3, nSeed);
-    const uint32_t nFoe = pFoe ? pFoe->nUnitGUID : 0;
-    const int nFoeMax = pFoe ? Stat(pFoe, UNITSTAT_maxhp) : 0;
+    const uint32_t nPet = pPet->dwId;
+    UNIT * pFoe = f.Spawn(0, 4, 3, nSeed);
+    const uint32_t nFoe = pFoe ? pFoe->dwId : 0;
+    const int nFoeMax = pFoe ? Stat(pFoe, STATS_MAXHP) : 0;
     for (int i = 0; i < nFrames; i++) {
-        D2UnitStrc * p = FindMonster(nPet);
+        UNIT * p = FindMonster(nPet);
         if (!p) {
             break;
         }
@@ -60,11 +60,11 @@ Outcome Fight(Field & f, D2UnitStrc * pPet, int nFrames, int nLife, uint32_t nSe
         const uint32_t e = Mode(p);
         t.bCast = t.bCast || (e >= 4 && e <= 11 && e != 6);
         t.bSound = t.bSound && D2Common::Units::UnitGetRoom(p) != nullptr;
-        D2UnitStrc * q = nFoe ? FindMonster(nFoe) : nullptr;
+        UNIT * q = nFoe ? FindMonster(nFoe) : nullptr;
         if (q) {
-            t.bFoeHurt = t.bFoeHurt || UnitIsDead(q) || Stat(q, UNITSTAT_hitpoints) < nFoeMax;
+            t.bFoeHurt = t.bFoeHurt || UnitIsDead(q) || Stat(q, STATS_HITPOINTS) < nFoeMax;
             // Kept alive so the pet always has a target.
-            D2Common::Stats::StatsEx::SetUnitStat(q, UNITSTAT_hitpoints, nFoeMax, 0);
+            D2Common::Stats::StatsEx::SetUnitStat(q, STATS_HITPOINTS, nFoeMax, 0);
         }
     }
     return t;
@@ -84,9 +84,9 @@ TEST_CASE("ai2 pets: the shadow master scores its assassin skills by aitype and 
         Field f(6, "ai2sm");
         REQUIRE(f.Ok());
         // monstats.txt 418 shadowmaster, AI ShadowMaster.
-        D2UnitStrc * pSm = f.Spawn(418, 2, 2, 0x3000 + (uint32_t)nLife);
+        UNIT * pSm = f.Spawn(418, 2, 2, 0x3000 + (uint32_t)nLife);
         REQUIRE(pSm != nullptr);
-        REQUIRE(V(AiOf(pSm)->fpFunction) == &AI::ThinkShadowMaster);
+        REQUIRE(V(AiOf(pSm)->pfnAi) == &AI::ThinkShadowMaster);
         Own(f, pSm);
         for (int nSkill : kSkills) {
             D2Common::Skills::AddSkill(pSm, (eD2Skills)nSkill, 5, 0, (char *)__FILE__, __LINE__);
@@ -111,7 +111,7 @@ TEST_CASE("ai2 pets: the druid's wolves, bear and vines fight beside their owner
             UnitScope tScope;
             Field f(5, "ai2druid");
             REQUIRE(f.Ok());
-            D2UnitStrc * pPet = f.Spawn(nClass, 2, -2, 0x3100 + (uint32_t)(nClass * 4 + nLife));
+            UNIT * pPet = f.Spawn(nClass, 2, -2, 0x3100 + (uint32_t)(nClass * 4 + nLife));
             REQUIRE(pPet != nullptr);
             Own(f, pPet);
             REQUIRE(D2Game::Ai::AiGeneral::GetOwnerUnit(pPet) == f.Player());
@@ -123,7 +123,7 @@ TEST_CASE("ai2 pets: the druid's wolves, bear and vines fight beside their owner
                 CHECK(t.bCast);
             }
             // A pet never leaves its owner's level.
-            D2UnitStrc * p = FindMonster(pPet->nUnitGUID);
+            UNIT * p = FindMonster(pPet->dwId);
             if (p) {
                 CHECK(Distance(p, f.Player()) < 60);
             }
@@ -138,13 +138,13 @@ TEST_CASE("ai2 pets: the invisible pet keeps by its player owner") {
     REQUIRE(f.Ok());
     // monstats.txt 414 invisopet; ThinkInvisoPet reads the owner's attack rate, so the owner is the
     // player (another owner halts, Units.cpp GetAttackRate).
-    D2UnitStrc * pPet = f.Spawn(414, 8, 0, 0x3200);
+    UNIT * pPet = f.Spawn(414, 8, 0, 0x3200);
     REQUIRE(pPet != nullptr);
     Own(f, pPet);
-    const uint32_t nPet = pPet->nUnitGUID;
+    const uint32_t nPet = pPet->dwId;
     const Outcome t = Fight(f, pPet, 200, 100, 0x3201);
     CHECK(t.bSound);
-    D2UnitStrc * p = FindMonster(nPet);
+    UNIT * p = FindMonster(nPet);
     REQUIRE(p != nullptr);
     CHECK(Distance(p, f.Player()) <= 8 + 2);
 }
@@ -160,11 +160,11 @@ TEST_CASE("ai2 pets: a shadow master's queued skill counts down, and a crowd or 
         UnitScope tScope;
         Field f(6, "ai2sm2");
         REQUIRE(f.Ok());
-        D2UnitStrc * pSm = f.Spawn(418, nDx, 0, 0x3700 + (uint32_t)nDx);
+        UNIT * pSm = f.Spawn(418, nDx, 0, 0x3700 + (uint32_t)nDx);
         if (!pSm) {
             continue;
         }
-        const uint32_t nSm = pSm->nUnitGUID;
+        const uint32_t nSm = pSm->dwId;
         Own(f, pSm);
         // 254 Tiger Strike, 259 Fists of Fire, 264 Cloak of Shadows (skills.txt aitype 4, 4, 2).
         for (int nSkill : {254, 259, 264}) {
@@ -176,9 +176,9 @@ TEST_CASE("ai2 pets: a shadow master's queued skill counts down, and a crowd or 
         const POINT tSm = Coords(pSm);
         const POINT tPl = Coords(f.Player());
         for (int i = 0; i < 5; i++) {
-            D2UnitStrc * q = f.Spawn(0, tSm.x - tPl.x + kAround[i][0], tSm.y - tPl.y + kAround[i][1], 0x3710 + (uint32_t)i);
+            UNIT * q = f.Spawn(0, tSm.x - tPl.x + kAround[i][0], tSm.y - tPl.y + kAround[i][1], 0x3710 + (uint32_t)i);
             if (q) {
-                aCrowd.push_back(q->nUnitGUID);
+                aCrowd.push_back(q->dwId);
             }
         }
         D2AiGeneralStrc * pAi = AiOf(pSm);
@@ -188,7 +188,7 @@ TEST_CASE("ai2 pets: a shadow master's queued skill counts down, and a crowd or 
         bool bCounted = false;
         for (int i = 0; i < 300; i++) {
             f.Run(1);
-            D2UnitStrc * p = FindMonster(nSm);
+            UNIT * p = FindMonster(nSm);
             REQUIRE(p != nullptr);
             MakeSturdy(p);
             const int n = V(AiOf(p)->nArgs[0]);
@@ -199,7 +199,7 @@ TEST_CASE("ai2 pets: a shadow master's queued skill counts down, and a crowd or 
             nLast = n;
             CHECK(D2Common::Units::UnitGetRoom(p) != nullptr);
             for (uint32_t g : aCrowd) {
-                D2UnitStrc * q = FindMonster(g);
+                UNIT * q = FindMonster(g);
                 if (q) {
                     MakeSturdy(q);
                 }

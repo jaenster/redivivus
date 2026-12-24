@@ -44,13 +44,13 @@ const int kLeftArm = 5;
 const int kAmazon = 0;
 const int kBarbarian = 4;
 
-D2UnitStrc * NewPlayer(int32_t nClass, int32_t nGuid) {
-    D2UnitStrc * p = &D2cMakeUnit(UNIT_PLAYER, nClass, (uint32_t)nGuid)->u;
+UNIT * NewPlayer(int32_t nClass, int32_t nGuid) {
+    UNIT * p = &D2cMakeUnit(UNIT_PLAYER, nClass, (uint32_t)nGuid)->u;
     Inv::CreatePlayerInventory(nullptr, p);
     return p;
 }
 
-int Action(D2UnitStrc * pPlayer, int nLoc, D2UnitStrc * pItem) {
+int Action(UNIT * pPlayer, int nLoc, UNIT * pItem) {
     return Inv::GetEquipActionForBodySlot(pPlayer, (eD2BodyLocDWORD)nLoc, pItem, 1);
 }
 
@@ -63,26 +63,26 @@ const D2ItemsTxt * Txt(uint32_t nCode) {
 // Every reader checks the 0x01020304 signature and sees no items in an inventory without it.
 TEST_CASE("d2common: the weapon and shield readers see nothing in an inventory with a bad signature") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * pl = NewPlayer(kBarbarian, 1);
-    D2UnitStrc * axe = D2cNewItemByCode(kHandAxe, 20);
-    D2UnitStrc * buckler = D2cNewItemByCode(kBuckler, 21);
+    UNIT * pl = NewPlayer(kBarbarian, 1);
+    UNIT * axe = D2cNewItemByCode(kHandAxe, 20);
+    UNIT * buckler = D2cNewItemByCode(kBuckler, 21);
     D2cWear(pl, axe, kRightArm);
     D2cWear(pl, buckler, kLeftArm);
     pl->pInventory->dwPrimaryWeaponGUID = 20;
     D2InventoryStrc * pInv = pl->pInventory;
     // With the signature: the axe and the shield are seen.
     REQUIRE(Inv::HasEquippedWeaponClass(pInv, kClass1hs) == 1);
-    D2UnitStrc * pShield = nullptr;
+    UNIT * pShield = nullptr;
     REQUIRE(Inv::GetEquippedShield(pInv, &pShield) == 1);
     REQUIRE(pShield == buckler);
 
-    const uint32_t nMagic = pInv->nSignatureMagic;
-    pInv->nSignatureMagic = 0x04030201;
+    const uint32_t nMagic = pInv->dwDebugMagicTag;
+    pInv->dwDebugMagicTag = 0x04030201;
     CHECK(Inv::HasEquippedWeaponClass(pInv, kClass1hs) == 0);
     pShield = buckler;
     CHECK(Inv::GetEquippedShield(pInv, &pShield) == 0);
     CHECK(pShield == nullptr);
-    D2UnitStrc * pWeapon = axe;
+    UNIT * pWeapon = axe;
     int32_t nLoc = -1;
     BOOL bPrimary = 7;
     CHECK(Inv::GetEquippedWeaponInfo(pInv, &pWeapon, &nLoc, &bPrimary) == 0);
@@ -98,7 +98,7 @@ TEST_CASE("d2common: the weapon and shield readers see nothing in an inventory w
     Inv::SaveCharAppearance(pl, a1, a2);
     CHECK(a1[5] == 0x55);
     CHECK(a2[6] == 0x55);
-    pInv->nSignatureMagic = nMagic;
+    pInv->dwDebugMagicTag = nMagic;
     CHECK(Inv::HasEquippedWeaponClass(nullptr, kClass1hs) == 0);
 
     D2cFreeItem(buckler);
@@ -109,8 +109,8 @@ TEST_CASE("d2common: the weapon and shield readers see nothing in an inventory w
 // HasEquippedWeaponClass looks at the left arm, then the right one, for the items.txt wclass.
 TEST_CASE("d2common: an equipped weapon class is found in either hand") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * pl = NewPlayer(kAmazon, 1);
-    D2UnitStrc * axe = D2cNewItemByCode(kHandAxe, 20);
+    UNIT * pl = NewPlayer(kAmazon, 1);
+    UNIT * axe = D2cNewItemByCode(kHandAxe, 20);
     CHECK(Inv::HasEquippedWeaponClass(pl->pInventory, kClass1hs) == 0);
     D2cWear(pl, axe, kRightArm);
     CHECK(Inv::HasEquippedWeaponClass(pl->pInventory, kClass1hs) == 1);
@@ -118,8 +118,8 @@ TEST_CASE("d2common: an equipped weapon class is found in either hand") {
     D2cFreeItem(axe);
     D2cFreeUnit(pl);
 
-    D2UnitStrc * pl2 = NewPlayer(kAmazon, 2);
-    D2UnitStrc * bow = D2cNewItemByCode(kShortBow, 30);
+    UNIT * pl2 = NewPlayer(kAmazon, 2);
+    UNIT * bow = D2cNewItemByCode(kShortBow, 30);
     D2cWear(pl2, bow, kLeftArm);
     CHECK(Inv::HasEquippedWeaponClass(pl2->pInventory, kClassBow) == 1);
     CHECK(Inv::HasEquippedWeaponClass(pl2->pInventory, kClass1hs) == 0);
@@ -131,10 +131,10 @@ TEST_CASE("d2common: an equipped weapon class is found in either hand") {
 // the primary weapon (GetEquipedWeapon, by dwPrimaryWeaponGUID).
 TEST_CASE("d2common: a weapon held only in the left hand is reported at body location 5") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * pl = NewPlayer(kBarbarian, 1);
-    D2UnitStrc * axe = D2cNewItemByCode(kHandAxe, 21);
+    UNIT * pl = NewPlayer(kBarbarian, 1);
+    UNIT * axe = D2cNewItemByCode(kHandAxe, 21);
     D2cWear(pl, axe, kLeftArm);
-    D2UnitStrc * pWeapon = nullptr;
+    UNIT * pWeapon = nullptr;
     int32_t nLoc = -1;
     BOOL bPrimary = 7;
     pl->pInventory->dwPrimaryWeaponGUID = -1;
@@ -146,8 +146,8 @@ TEST_CASE("d2common: a weapon held only in the left hand is reported at body loc
     CHECK(Inv::GetEquippedWeaponInfo(pl->pInventory, &pWeapon, &nLoc, &bPrimary) == 1);
     CHECK(bPrimary == 1);
     // A shield in the left hand is no weapon.
-    D2UnitStrc * pl2 = NewPlayer(kBarbarian, 2);
-    D2UnitStrc * buckler = D2cNewItemByCode(kBuckler, 22);
+    UNIT * pl2 = NewPlayer(kBarbarian, 2);
+    UNIT * buckler = D2cNewItemByCode(kBuckler, 22);
     D2cWear(pl2, buckler, kLeftArm);
     CHECK(Inv::GetEquippedWeaponInfo(pl2->pInventory, &pWeapon, &nLoc, &bPrimary) == 0);
     CHECK(pWeapon == nullptr);
@@ -161,21 +161,21 @@ TEST_CASE("d2common: a weapon held only in the left hand is reported at body loc
 // null when that hand holds no weapon.
 TEST_CASE("d2common: GetPrimaryWeapon gives the other hand's weapon") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * barb = NewPlayer(kBarbarian, 1);
-    D2UnitStrc * right = D2cNewItemByCode(kHandAxe, 20);
+    UNIT * barb = NewPlayer(kBarbarian, 1);
+    UNIT * right = D2cNewItemByCode(kHandAxe, 20);
     D2cWear(barb, right, kRightArm);
     barb->pInventory->dwPrimaryWeaponGUID = 20;
     CHECK(Inv::GetPrimaryWeapon(barb->pInventory) == nullptr);   // the left hand is empty
-    D2UnitStrc * buckler = D2cNewItemByCode(kBuckler, 21);
+    UNIT * buckler = D2cNewItemByCode(kBuckler, 21);
     D2cWear(barb, buckler, kLeftArm);
     CHECK(Inv::GetPrimaryWeapon(barb->pInventory) == nullptr);   // a shield is no weapon
     D2cFreeItem(buckler);
     D2cFreeItem(right);
     D2cFreeUnit(barb);
 
-    D2UnitStrc * dual = NewPlayer(kBarbarian, 2);
-    D2UnitStrc * r = D2cNewItemByCode(kHandAxe, 30);
-    D2UnitStrc * l = D2cNewItemByCode(kHandAxe, 31);
+    UNIT * dual = NewPlayer(kBarbarian, 2);
+    UNIT * r = D2cNewItemByCode(kHandAxe, 30);
+    UNIT * l = D2cNewItemByCode(kHandAxe, 31);
     D2cWear(dual, r, kRightArm);
     D2cWear(dual, l, kLeftArm);
     dual->pInventory->dwPrimaryWeaponGUID = 30;
@@ -196,10 +196,10 @@ TEST_CASE("d2common: GetPrimaryWeapon gives the other hand's weapon") {
 // and a two-hander worn by anyone but a Barbarian (1or2handed) leaves no room for a shield.
 TEST_CASE("d2common: ammunition, quivers and two-handers beside the other hand") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * ama = NewPlayer(kAmazon, 1);
-    D2UnitStrc * bow = D2cNewItemByCode(kShortBow, 20);
-    D2UnitStrc * arrows = D2cNewItemByCode(kArrows, 21);
-    D2UnitStrc * bolts = D2cNewItemByCode(kBolts, 22);
+    UNIT * ama = NewPlayer(kAmazon, 1);
+    UNIT * bow = D2cNewItemByCode(kShortBow, 20);
+    UNIT * arrows = D2cNewItemByCode(kArrows, 21);
+    UNIT * bolts = D2cNewItemByCode(kBolts, 22);
     D2cWear(ama, bow, kRightArm);
     CHECK(Action(ama, kLeftArm, arrows) == 1);
     CHECK(Action(ama, kLeftArm, bolts) == 2);
@@ -208,16 +208,16 @@ TEST_CASE("d2common: ammunition, quivers and two-handers beside the other hand")
     D2cFreeItem(bow);
     D2cFreeUnit(ama);
 
-    D2UnitStrc * ama2 = NewPlayer(kAmazon, 2);
-    D2UnitStrc * sword = D2cNewItemByCode(kTwoHander, 30);
-    D2UnitStrc * buckler = D2cNewItemByCode(kBuckler, 31);
+    UNIT * ama2 = NewPlayer(kAmazon, 2);
+    UNIT * sword = D2cNewItemByCode(kTwoHander, 30);
+    UNIT * buckler = D2cNewItemByCode(kBuckler, 31);
     D2cWear(ama2, sword, kRightArm);
     CHECK(Action(ama2, kLeftArm, buckler) == 2);
     D2cFreeItem(sword);
     D2cFreeUnit(ama2);
 
-    D2UnitStrc * barb = NewPlayer(kBarbarian, 3);
-    D2UnitStrc * sword2 = D2cNewItemByCode(kTwoHander, 40);
+    UNIT * barb = NewPlayer(kBarbarian, 3);
+    UNIT * sword2 = D2cNewItemByCode(kTwoHander, 40);
     D2cWear(barb, sword2, kRightArm);
     CHECK(Action(barb, kLeftArm, buckler) == 1);
     D2cFreeItem(buckler);
@@ -232,9 +232,9 @@ TEST_CASE("d2common: a crossbow fills both hand parts with its own gfx slot") {
     ENGINE_TEST_REQUIRE_DATA();
     const int nComponent = Txt(kLightXbow)->bComponent;
     REQUIRE((nComponent == 5 || nComponent == 6));
-    D2UnitStrc * pl = NewPlayer(kAmazon, 1);
+    UNIT * pl = NewPlayer(kAmazon, 1);
     pl->eAnimMode.field_1c = 1;   // NU: the weapon class follows the item
-    D2UnitStrc * xbow = D2cNewItemByCode(kLightXbow, 20);
+    UNIT * xbow = D2cNewItemByCode(kLightXbow, 20);
     D2cWear(pl, xbow, kRightArm);
     pl->pInventory->dwPrimaryWeaponGUID = 20;
     char a1[16];

@@ -112,7 +112,7 @@
       "dh": "3dad5be1",
       "paramStorage": [
         [
-          "pDCC",
+          "pSrc",
           "ECX:4"
         ],
         [
@@ -924,11 +924,11 @@
           "Stack[0x10]:4"
         ],
         [
-          "nStartRow",
+          "nLinesToSkip",
           "Stack[0x14]:4"
         ],
         [
-          "nRowCount",
+          "nLinesToDraw",
           "Stack[0x18]:4"
         ],
         [
@@ -1100,7 +1100,7 @@
       "dh": "402434b4",
       "paramStorage": [
         [
-          "pDCCSrc",
+          "pList",
           "ECX:4"
         ],
         [

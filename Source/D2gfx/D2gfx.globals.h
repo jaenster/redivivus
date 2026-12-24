@@ -18,8 +18,8 @@
 // Forward declarations
 struct D2GfxHelperStrc;
 
-extern int RENDERER_nWindowWidth;
-extern int RENDERER_nWindowHeight;
+extern int gnBufferWidth;
+extern int gnBufferHeight;
 extern ::D2GfxHelperStrc * D2GfxRendereInitFunctionsStrc;
 namespace D2gfx::D2GFX {
 extern eD2RendererMode eRendererMode;

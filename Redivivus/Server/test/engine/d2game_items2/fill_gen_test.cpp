@@ -12,7 +12,7 @@ using namespace d2game_items;
 
 namespace d2game_items2_fill {
 
-D2ItemGenContextStrc Fill(D2UnitStrc * pItem) {
+D2ItemGenContextStrc Fill(UNIT * pItem) {
     D2ItemGenContextStrc s;
     memset(&s, 0xcd, sizeof(s));
     Drop::FillItemGenerationData(Town().pGame, &s, pItem);
@@ -25,9 +25,9 @@ using namespace d2game_items2_fill;
 
 TEST_CASE("d2game items2: FillItemGenerationData copies a ground item's level, class, mode, place, seeds and durability") {
     ITEMS_TEST_REQUIRE_TOWN();
-    D2UnitStrc * pCap = GroundItem("cap", QUALITY_MAGIC, 17);
+    UNIT * pCap = GroundItem("cap", QUALITY_MAGIC, 17);
     REQUIRE(pCap != nullptr);
-    SetStat(pCap, UNITSTAT_durability, 7);
+    SetStat(pCap, STATS_DURABILITY, 7);
     const D2ItemGenContextStrc s = Fill(pCap);
     const int nLevel = s.nItemLevel;
     const int nClass = s.nItemClassid;
@@ -51,7 +51,7 @@ TEST_CASE("d2game items2: FillItemGenerationData copies a ground item's level, c
     CHECK(pCtxSeed == &pCap->sSeed);
     CHECK(nLevel == 17);
     CHECK(nClass == ClassIdOf("cap"));
-    CHECK(nMode == eD2ItemAnimMode_ns::Ground);
+    CHECK(nMode == ITEM_MODE_GROUND);
     CHECK(nQuality == QUALITY_MAGIC);
     // An item has a static path: the position is its nPosX / nPosY.
     const int nWantX = pCap->pPath.pStaticPath->nPosX;
@@ -61,14 +61,14 @@ TEST_CASE("d2game items2: FillItemGenerationData copies a ground item's level, c
     // Neither gold nor stackable: the quantity stays as the memset left it (0).
     CHECK(nQuantity == 0);
     CHECK(nDur == 7u);
-    CHECK(nMaxDur == (uint32_t)D2Common::Stats::StatsEx::GetUnitStat(pCap, UNITSTAT_maxdurability, 0));
+    CHECK(nMaxDur == (uint32_t)D2Common::Stats::StatsEx::GetUnitStat(pCap, STATS_MAXDURABILITY, 0));
     CHECK(nFile == CItems::GetItemDataFileIndex(pCap));
     CHECK(nInit == (int)pCap->nInitSeed);
     CHECK(nMod == (int)CItems::GetModSeed(pCap));
     CHECK(nFromCustom == 0);
     CHECK(nOne == 1);
     CHECK(nFormat == (int)CItems::GetItemDataItemVersion(pCap));
-    CHECK(nFlags == (uint32_t)CItems::GetItemDataD2ItemFlag(pCap));
+    CHECK(nFlags == (uint32_t)CItems::ITEMSDataGetFlags(pCap));
     const char cName = s.szCustomName[0];
     CHECK(cName == '\0');
 
@@ -82,18 +82,18 @@ TEST_CASE("d2game items2: FillItemGenerationData copies a ground item's level, c
 
 TEST_CASE("d2game items2: FillItemGenerationData takes gold's amount and a stack's quantity") {
     ITEMS_TEST_REQUIRE_TOWN();
-    D2UnitStrc * pGold = GroundItem("gld");
+    UNIT * pGold = GroundItem("gld");
     REQUIRE(pGold != nullptr);
-    SetStat(pGold, UNITSTAT_gold, 1234);
+    SetStat(pGold, STATS_GOLD, 1234);
     const D2ItemGenContextStrc sGold = Fill(pGold);
     const int nGold = sGold.nQuantity;
     CHECK(nGold == 1234);
     FreeGround(pGold);
 
-    D2UnitStrc * pArrows = GroundItem("aqv");
+    UNIT * pArrows = GroundItem("aqv");
     REQUIRE(pArrows != nullptr);
     REQUIRE(CItems::IsStackable(pArrows));
-    SetStat(pArrows, UNITSTAT_quantity, 77);
+    SetStat(pArrows, STATS_QUANTITY, 77);
     const D2ItemGenContextStrc sArrows = Fill(pArrows);
     const int nArrows = sArrows.nQuantity;
     CHECK(nArrows == 77);
@@ -103,18 +103,18 @@ TEST_CASE("d2game items2: FillItemGenerationData takes gold's amount and a stack
 TEST_CASE("d2game items2: FillItemGenerationData copies the owner name of a personalised item") {
     ITEMS_TEST_REQUIRE_TOWN();
     char szName[16] = "Rakanishu";
-    // Not a body part: the name only with ITEMFLAG_PLAYERNAME. (An ear cannot be made from the
+    // Not a body part: the name only with ITEM_FLAG_PLAYERNAME. (An ear cannot be made from the
     // template, CreateFromTemplate refuses it, so the body-part branch is left to the save tests.)
-    D2UnitStrc * pCap = GroundItem("cap");
+    UNIT * pCap = GroundItem("cap");
     REQUIRE(pCap != nullptr);
     CItems::SetPlayerName(pCap, szName);
-    CItems::EditItemDataItemFlag(pCap, ITEMFLAG_PLAYERNAME, 0);
+    CItems::EditItemDataItemFlag(pCap, ITEM_FLAG_PLAYERNAME, 0);
     const D2ItemGenContextStrc sNo = Fill(pCap);
     const char cNoName = sNo.szCustomName[0];
     CHECK(cNoName == '\0');
     const int nNoGrade = sNo.bGrade;
     CHECK(nNoGrade == 0);
-    CItems::EditItemDataItemFlag(pCap, ITEMFLAG_PLAYERNAME, 1);
+    CItems::EditItemDataItemFlag(pCap, ITEM_FLAG_PLAYERNAME, 1);
     const D2ItemGenContextStrc sYes = Fill(pCap);
     CHECK(strcmp(sYes.szCustomName, "Rakanishu") == 0);
     FreeGround(pCap);

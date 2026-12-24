@@ -53,7 +53,7 @@
       "usedTypes": [
         "D2QuestArgStrc",
         "D2QuestDataStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2MonsterClassId"
       ],
       "dh": "97acd4f5",
@@ -84,7 +84,7 @@
       "usedTypes": [
         "D2BitBufferStrc",
         "D2QuestDataStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "dc70d71e",
       "paramStorage": [
@@ -126,7 +126,7 @@
       "usedTypes": [
         "D2BitBufferStrc",
         "D2QuestDataStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "8ec79bf9",

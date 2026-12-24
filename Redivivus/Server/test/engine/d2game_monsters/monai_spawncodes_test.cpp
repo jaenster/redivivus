@@ -10,6 +10,7 @@
 #include "Source/D2Common/D2MonStatsTxt.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.h"
 #include "Source/D2Game/Monster/Monsters.h"
+#include "Source/D2Headers/D2OriginalModes.h"
 
 using namespace d2game_monsters;
 using namespace d2game_units;
@@ -23,13 +24,13 @@ int Base(int nClass) {
 // A spot beside the player whose 7x7 subtiles, all in the player's room, carry none of the bits the
 // spawner tests (0x3c01, Monster/Create.cpp's default spawn mask): other cases leave units and
 // their collision about this room, and a code spawned with no search radius needs its spot free.
-POINT FreeSpotBeside(D2RoomStrc * pRoom, POINT tAt) {
+POINT FreeSpotBeside(ROOM * pRoom, POINT tAt) {
     for (int nY = tAt.y; nY <= tAt.y + 8; nY++) {
         for (int nX = tAt.x + 4; nX <= tAt.x + 12; nX++) {
             bool bFree = true;
             for (int dy = -3; dy <= 3 && bFree; dy++) {
                 for (int dx = -3; dx <= 3 && bFree; dx++) {
-                    D2RoomStrc * p = D2Common::Collision::DungeonFindRoomGame(pRoom, nX + dx, nY + dy);
+                    ROOM * p = D2Common::Collision::DungeonFindRoomGame(pRoom, nX + dx, nY + dy);
                     bFree = p == pRoom && D2Common::Collision::CheckCollisionBlockAllWidth(p, nX + dx, nY + dy, COLLISION_UNIT_SIZE_POINT, 0x3c01) == COLLIDE_NONE;
                 }
             }
@@ -50,9 +51,9 @@ POINT FreeSpotBeside(D2RoomStrc * pRoom, POINT tAt) {
 struct Code {
     Arena tArena;
     UnitScope tScope;
-    D2RoomStrc * pRoom = nullptr;
+    ROOM * pRoom = nullptr;
     D2SeedStrc tRoomSeed;
-    D2UnitStrc * pMon = nullptr;
+    UNIT * pMon = nullptr;
     explicit Code(int nCode, int nSeed) : tArena(1, "SpawnCode"), pRoom(tArena.Ok() ? D2Common::Units::UnitGetRoom(tArena.Player()) : nullptr) {
         ResetSeed(nSeed);
         // The spawner's spot search steps by the room's own seed (Monster/Create.cpp), which every
@@ -61,9 +62,9 @@ struct Code {
             tRoomSeed = pRoom->sSeed;
             D2Common::Seed::InitSeedParam666(&pRoom->sSeed, nSeed);
         }
-        const int nFirst = D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize + D2Common::DATATBLS::MonsterTbls::GetSuperUniquesTxtCount();
+        const int nFirst = D2Common::ITEMS::Items::sgptDataTable->nMonsterStats + D2Common::DATATBLS::MonsterTbls::GetSuperUniquesTxtCount();
         const POINT tAt = pRoom ? FreeSpotBeside(pRoom, Coords(tArena.Player())) : POINT();
-        pMon = D2Game::Monsters::Spawn::SpawnMonster(GetWorld()->pGame, pRoom, nFirst + nCode, tAt.x, tAt.y, 1);
+        pMon = D2Game::Monsters::Spawn::SpawnMonster(GetWorld()->pGame, pRoom, nFirst + nCode, tAt.x, tAt.y, MMODE_NEUTRAL);
     }
     ~Code() {
         if (pRoom) {
@@ -74,8 +75,8 @@ struct Code {
     Code & operator=(const Code &) = delete;
     int NewMonsters() {
         int n = 0;
-        for (D2UnitStrc * p : UnitsOfType(UNIT_MONSTER)) {
-            n += tScope.tBefore.count(std::make_pair((int)UNIT_MONSTER, p->nUnitGUID)) ? 0 : 1;
+        for (UNIT * p : UnitsOfType(UNIT_MONSTER)) {
+            n += tScope.tBefore.count(std::make_pair((int)UNIT_MONSTER, p->dwId)) ? 0 : 1;
         }
         return n;
     }
@@ -85,7 +86,7 @@ struct Code {
 
 TEST_CASE("monai: the fixed preset spawn codes make their monster") {
     UNITS_TEST_REQUIRE_WORLD();
-    REQUIRE(GetWorld()->pGame->nDifficulty == 0);
+    REQUIRE(GetWorld()->pGame->bDifficultyLevel == 0);
     // Code -> class from the SpawnMonster switch (1.14d mac, Monsters/Spawn): 4 0x10a, 5 0x10b, 8 0x11c,
     // 10 and 11 the Blood Moor's own step of 0x105 (no step outside the jungle and sewer levels).
     const int kFixed[5][2] = {{4, 0x10a}, {5, 0x10b}, {8, 0x11c}, {10, 0x105}, {11, 0x105}};
@@ -147,7 +148,7 @@ TEST_CASE("monai: the corpse preset codes rise in mode 12 flagged as resurrected
 
 TEST_CASE("monai: the group preset codes spawn a group on normal difficulty") {
     UNITS_TEST_REQUIRE_WORLD();
-    REQUIRE(GetWorld()->pGame->nDifficulty == 0);
+    REQUIRE(GetWorld()->pGame->bDifficultyLevel == 0);
     // 0x18 and 0x1a call sSpawnMonsterGroup and return no unit.
     for (int nCode : {0x18, 0x1a}) {
         CAPTURE(nCode);

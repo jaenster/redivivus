@@ -18,15 +18,15 @@
 
 namespace D2Common { namespace Units {
 
-inline eD2UnitType __fastcall GetType(D2UnitStrc * pUnit) {
+inline UNIT_TYPE __fastcall GetType(UNIT * pUnit) {
     if (!pUnit) {
-      return UNIT_COUNT;
+      return NUM_UNITTYPE;
     }
 
-    return pUnit->eUnitType;
+    return pUnit->eType;
 }
 
-inline uint32_t __fastcall CheckFlags(D2UnitStrc * pUnit, eD2UnitFlags nFlagsC4) {
+inline uint32_t __fastcall UnitTestFlag(UNIT * pUnit, eD2UnitFlags nFlagsC4) {
     if (!pUnit) {
       return 0;
     }
@@ -34,15 +34,15 @@ inline uint32_t __fastcall CheckFlags(D2UnitStrc * pUnit, eD2UnitFlags nFlagsC4)
     return (uint32_t)((pUnit->eUnitFlags & nFlagsC4) != 0);
 }
 
-__declspec(noinline) inline int32_t __fastcall GetGUID(D2UnitStrc * pUnit) {
+__declspec(noinline) inline int32_t __fastcall GetGUID(UNIT * pUnit) {
     if (!pUnit) {
       return -1;
     }
 
-    return pUnit->nUnitGUID;
+    return pUnit->dwId;
 }
 
-inline int32_t __fastcall GetClassId(D2UnitStrc * pUnit) {
+inline int32_t __fastcall GetClassId(UNIT * pUnit) {
     if (!pUnit) {
       return -1;
     }
@@ -50,16 +50,16 @@ inline int32_t __fastcall GetClassId(D2UnitStrc * pUnit) {
     return pUnit->nClassId;
 }
 
-inline eD2PlayerAnimMode __fastcall GetAnimMode(D2UnitStrc * pUnit) {
+inline eD2PlayerAnimMode __fastcall GetAnimMode(UNIT * pUnit) {
     if (!pUnit) {
-      return Death;
+      return MMODE_DEATH; // PMODE_DEATH, the same 0
     }
 
     return pUnit->eAnimMode.ePlayerMode;
 }
 
-inline int32_t __fastcall GetXPosFromDynamicPathUnit(D2UnitStrc * pUnit) {
-    eD2UnitType eUnitType = pUnit->eUnitType;
+inline int32_t __fastcall UnitGetGameX(UNIT * pUnit) {
+    UNIT_TYPE eUnitType = pUnit->eType;
     if (eUnitType != UNIT_OBJECT && ((int)eUnitType <= 3 || (int)eUnitType > 5)) {
       int32_t nXPos;
       if (pUnit->pPath.pDynamicPath) {
@@ -73,8 +73,8 @@ inline int32_t __fastcall GetXPosFromDynamicPathUnit(D2UnitStrc * pUnit) {
     return pUnit->pPath.pStaticPath->nPosX;
 }
 
-inline int32_t __fastcall GetYPosFromDynamicPathUnit(D2UnitStrc * pUnit) {
-    eD2UnitType eUnitType = pUnit->eUnitType;
+inline int32_t __fastcall UnitGetGameY(UNIT * pUnit) {
+    UNIT_TYPE eUnitType = pUnit->eType;
     if (eUnitType != UNIT_OBJECT && ((int)eUnitType <= 3 || (int)eUnitType > 5)) {
       int32_t nYPos;
       if (pUnit->pPath.pDynamicPath) {
@@ -88,7 +88,7 @@ inline int32_t __fastcall GetYPosFromDynamicPathUnit(D2UnitStrc * pUnit) {
     return pUnit->pPath.pStaticPath->nPosY;
 }
 
-inline uint32_t __fastcall CheckFlagWithMask(D2UnitStrc * pUnit, uint32_t dwMask) {
+inline uint32_t __fastcall CheckFlagWithMask(UNIT * pUnit, uint32_t dwMask) {
     if (!pUnit) {
       return 0;
     }
@@ -96,7 +96,7 @@ inline uint32_t __fastcall CheckFlagWithMask(D2UnitStrc * pUnit, uint32_t dwMask
     return (uint32_t)((pUnit->eUnitFlagsEx & dwMask) != 0);
 }
 
-inline D2PoolManagerStrc * __fastcall GetMemPool(D2UnitStrc * pUnit) {
+inline D2PoolManagerStrc * __fastcall GetMemPool(UNIT * pUnit) {
     if (!pUnit) {
       return nullptr;
     }

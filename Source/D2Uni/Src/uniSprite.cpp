@@ -28,7 +28,7 @@ static const int gaUniPaletteTableKinds[7] = {2, 2, 2, 1, 1, 0, 1}; // 104420f8
 
 static inline DC6Block * UniGetCel(D2GfxDataStrc * pData) {
 #if D2_BACKEND_POSIX
-    return pData->pDC6Block;
+    return pData->hCel;
 #else
     return *(DC6Block **)pData;
 #endif
@@ -71,16 +71,16 @@ BOOL __fastcall UniDrawShadowTile(D2TileLibraryEntryStrc * pTile, int nPosX, int
         nClipLeft = 0x120;
     }
 
-    for (int i = 0; i < pTile->nSubTiles; i++) {
-        D2GroundSubTileStrc * pSubTile = &pTile->pSubTiles[i];
+    for (int i = 0; i < pTile->nCompCount; i++) {
+        D2GroundSubTileStrc * pSubTile = &pTile->ptCompArray[i];
         int nX = nPosX + pSubTile->nOffsetX;
         int nY = nPosY + pSubTile->nOffsetY;
         if (nX >= nClipLeft && nX < nClipRight && nY > -0x21 && nY < nClipBottom + 0x20) {
             bDrawn = 1;
             if (!UniAreBlendedShadowsEnabled()) {
-                gpUniHelpers->nfpDrawVisTile(pSubTile->pPixelData, nX, nY);
+                gpUniHelpers->nfpDrawVisTile(pSubTile->ptData, nX, nY);
             } else {
-                gpUniHelpers->nfpDrawBlendedVisTile(pSubTile->pPixelData, nX, nY, 0xC0);
+                gpUniHelpers->nfpDrawBlendedVisTile(pSubTile->ptData, nX, nY, 0xC0);
             }
         }
     }
@@ -107,8 +107,8 @@ BOOL __fastcall UniDrawTransWallTile(D2TileLibraryEntryStrc * pTile, int nPosX, 
     }
 
     const DWORD * pColumnLight = (const DWORD *)pLight;
-    for (int i = 0; i < pTile->nSubTiles; i++) {
-        D2GroundSubTileStrc * pSubTile = &pTile->pSubTiles[i];
+    for (int i = 0; i < pTile->nCompCount; i++) {
+        D2GroundSubTileStrc * pSubTile = &pTile->ptCompArray[i];
         int nX = nPosX + pSubTile->nOffsetX;
         int nY = nPosY + pSubTile->nOffsetY;
         if (nX >= nClipLeft && nX < nClipRight && nY > -0x21 && nY < nClipBottom + 0x20) {
@@ -118,7 +118,7 @@ BOOL __fastcall UniDrawTransWallTile(D2TileLibraryEntryStrc * pTile, int nPosX, 
             aCornerLight[1] = pEntry[1] & 0xFF;
             aCornerLight[2] = aCornerLight[1];
             aCornerLight[3] = aCornerLight[0];
-            gpUniHelpers->nfpDrawRoofTile(pSubTile->pPixelData, nX, nY, aCornerLight, nAlpha);
+            gpUniHelpers->nfpDrawRoofTile(pSubTile->ptData, nX, nY, aCornerLight, nAlpha);
         }
     }
     return bDrawn;
@@ -143,8 +143,8 @@ BOOL __fastcall UniDrawWallTile(D2TileLibraryEntryStrc * pTile, int nPosX, int n
     }
 
     const DWORD * pColumnLight = (const DWORD *)pLight;
-    for (int i = 0; i < pTile->nSubTiles; i++) {
-        D2GroundSubTileStrc * pSubTile = &pTile->pSubTiles[i];
+    for (int i = 0; i < pTile->nCompCount; i++) {
+        D2GroundSubTileStrc * pSubTile = &pTile->ptCompArray[i];
         int nX = nPosX + pSubTile->nOffsetX;
         int nY = nPosY + pSubTile->nOffsetY;
         if (nX >= nClipLeft && nX < nClipRight && nY > -0x21 && nY < nClipBottom + 0x20) {
@@ -154,7 +154,7 @@ BOOL __fastcall UniDrawWallTile(D2TileLibraryEntryStrc * pTile, int nPosX, int n
             aCornerLight[1] = pEntry[1] & 0xFF;
             aCornerLight[2] = aCornerLight[1];
             aCornerLight[3] = aCornerLight[0];
-            gpUniHelpers->nfpDrawWallTile(pSubTile->pPixelData, nX, nY, aCornerLight);
+            gpUniHelpers->nfpDrawWallTile(pSubTile->ptData, nX, nY, aCornerLight);
         }
     }
     return bDrawn;

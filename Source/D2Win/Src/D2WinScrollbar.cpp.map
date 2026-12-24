@@ -233,7 +233,7 @@
         "ScrollToLine"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "D2WinScrollbar",
         "int32_t"
       ],
@@ -403,7 +403,7 @@
       "dh": "d1b73609",
       "paramStorage": [
         [
-          "pScrollbar",
+          "pChild",
           "ECX:4"
         ]
       ]

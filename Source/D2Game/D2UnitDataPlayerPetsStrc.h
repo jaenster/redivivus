@@ -22,7 +22,7 @@ struct D2PetStrc;
 #define D2_DEFINED_D2PetListStrc
 struct D2PetListStrc {
     /* 0x00 */ struct D2PetStrc * pPets;
-    /* 0x04 */ int nPets2;
+    /* 0x04 */ int nCurrent;
     /* 0x08 */ int nMax;
 };
 

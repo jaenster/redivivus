@@ -28,17 +28,17 @@ struct D2MonStats2Txt;
 struct D2MonStatsTxt;
 struct D2ParsedTreasureClassStrc;
 struct D2PoolManagerStrc;
-struct D2RoomStrc;
+struct ROOM;
 struct D2SkillListStrc;
 struct D2SkillStrc;
 struct D2SkillsTxt;
 struct D2StatListExStrc;
 struct D2TxtLinkNodeStrc;
-struct D2UnitStrc;
+struct UNIT;
 typedef uint32_t eD2ElementalDamageTypeDWORD;
 typedef uint32_t eD2Skills;
 typedef uint32_t eD2States;
-typedef uint32_t eD2UnitType;
+typedef uint32_t UNIT_TYPE;
 typedef uint32_t eSkillEType;
 
 struct D2TxtLinkSub0x08Strc;
@@ -65,7 +65,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2AnimDataBucketStrc {
 #ifndef D2_DEFINED_D2AnimDataStrc
 #define D2_DEFINED_D2AnimDataStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2AnimDataStrc {
-    /* 0x000 */ struct D2AnimDataRecordStrc * pRecords;
+    /* 0x000 */ struct D2AnimDataRecordStrc * pbMemBlock;
     /* 0x004 */ struct D2AnimDataBucketStrc * pHashTable[256]; // 256 buckets indexed by the name hash; each points into the loaded AnimData.d2 image
     /* 0x404 */ D2AnimDataRecordStrc pDefaultRecord;
 }; D2_PACKED_END
@@ -129,7 +129,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2HirelingTxt {
     /* 0x000 */ uint16_t version;
     /* 0x002 */ uint8_t field_0x2;
     /* 0x003 */ uint8_t field_0x3;
-    /* 0x004 */ int id;
+    /* 0x004 */ int nId;
     /* 0x008 */ int classId;
     /* 0x00C */ int act;
     /* 0x010 */ int difficulty;
@@ -161,15 +161,15 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2HirelingTxt {
     /* 0x078 */ int nSkillId[6];
     /* 0x090 */ int nSkillChance[6];
     /* 0x0A8 */ int nSkillChanceRerLvl[6];
-    /* 0x0C0 */ uint8_t nSkillMode[6];
+    /* 0x0C0 */ uint8_t bSkillMode[6];
     /* 0x0C6 */ uint8_t nSkillLevel[6];
     /* 0x0CC */ uint8_t nSkillLvlPerLvl[6];
     /* 0x0D2 */ uint8_t hiredesc;
     /* 0x0D3 */ char namefirst[32];
     /* 0x0F3 */ char namelast[32];
     /* 0x113 */ char namelastNul; // the NUL CompileTxt writes after column namelast
-    /* 0x114 */ uint16_t nNameFirst;
-    /* 0x116 */ uint16_t nNameLast;
+    /* 0x114 */ uint16_t wNameFirst;
+    /* 0x116 */ uint16_t wNameLast;
 }; D2_PACKED_END
 static_assert(sizeof(D2HirelingTxt) == 0x118, "D2HirelingTxt is 0x118 bytes");
 
@@ -230,7 +230,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2ItemTypesTxt {
     /* 0x20 */ char costformula;
     /* 0x21 */ char _class;
     /* 0x22 */ char storepage;
-    /* 0x23 */ char varinvgfx;
+    /* 0x23 */ char bVarInvGfx;
     /* 0x24 */ char invgfx[6][32];
 }; D2_PACKED_END
 
@@ -271,7 +271,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2LevelsTxt {
     /* 0x030 */ char Quest;
     /* 0x031 */ char rangedspawn;
     /* 0x032 */ uint8_t NumMon;
-    /* 0x033 */ uint8_t nValidMonCount;
+    /* 0x033 */ uint8_t bMonTot;
     /* 0x034 */ uint8_t nValinNMonCount;
     /* 0x035 */ char nValidUMonCount;
     /* 0x036 */ short mon[25];
@@ -647,7 +647,7 @@ struct D2SetsTxtPStrc {
 #endif // D2_DEFINED_D2SetsTxtPStrc
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
 D2_PACKED_BEGIN struct __attribute__((packed)) D2SkillCalcContextStrc {
-    /* 0x00 */ struct D2UnitStrc * pUnit;
+    /* 0x00 */ struct UNIT * pUnit;
     /* 0x04 */ eD2Skills nSkillId;
     /* 0x08 */ int32_t nSkillLevel;
 }; D2_PACKED_END
@@ -685,7 +685,7 @@ struct D2SkillDescTxt {
     /* 0x023 */ uint8_t field_0x23;
     /* 0x024 */ uint32_t dmmin[3];
     /* 0x030 */ uint32_t dmmax[3];
-    /* 0x03C */ short descmissile[3];
+    /* 0x03C */ short wDescMissile[3];
     /* 0x042 */ uint8_t descline[6];
     /* 0x048 */ uint8_t dsc2line[4];
     /* 0x04C */ uint8_t dsc3line[7];
@@ -875,8 +875,8 @@ struct D2SuperUniquesTxt {
 struct D2TxtLinkStrc {
     /* 0x00 */ int nRecords;
     /* 0x04 */ int nCapacity; // Current capacity of pEntries array (doubles on realloc)
-    /* 0x08 */ struct D2TxtLinkSub0x08Strc * pTxtLinkSub0x08;
-    /* 0x0C */ struct D2TxtLinkNodeStrc * pTxtLinkNode;
+    /* 0x08 */ struct D2TxtLinkSub0x08Strc * pTbl;
+    /* 0x0C */ struct D2TxtLinkNodeStrc * pStrTbl;
 };
 
 #endif // D2_DEFINED_D2TxtLinkStrc
@@ -903,11 +903,11 @@ struct D2UniqueSetItemsTxtEntry {
 D2_PACKED_BEGIN struct __attribute__((packed)) D2ItemStatCostTxt {
     /* 0x000 */ uint16_t stat;
     /* 0x002 */ uint16_t pad_02;
-    /* 0x004 */ uint8_t aItemStatFlags[4]; // bit array: aItemStatFlags[n >> 3] & gadwBitMasks[n & 7]; bit n is D2ItemStatCostFlags (1 << n)
-    /* 0x008 */ uint8_t sendBits;
-    /* 0x009 */ uint8_t sendParamBits;
-    /* 0x00A */ char csvbits;
-    /* 0x00B */ char csvparam;
+    /* 0x004 */ uint8_t aItemStatFlags[4]; // bit array: aItemStatFlags[n >> 3] & gdwBitMasks[n & 7]; bit n is D2ItemStatCostFlags (1 << n)
+    /* 0x008 */ uint8_t bSendBits;
+    /* 0x009 */ uint8_t bSendParamBits;
+    /* 0x00A */ char bCSaveBits;
+    /* 0x00B */ char bCSaveParamBits;
     /* 0x00C */ int divide;
     /* 0x010 */ int multiply;
     /* 0x014 */ int add;
@@ -920,7 +920,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2ItemStatCostTxt {
     /* 0x02C */ int minaccr;
     /* 0x030 */ uint8_t encode;
     /* 0x031 */ uint8_t pad_31;
-    /* 0x032 */ uint16_t maxstat;
+    /* 0x032 */ uint16_t wMaxStat;
     /* 0x034 */ short descpriority;
     /* 0x036 */ uint8_t descfunc;
     /* 0x037 */ char descval;
@@ -1014,7 +1014,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SetsTxt {
     /* 0x00C */ int nTxtSetItemsCount;
     /* 0x010 */ D2SetsTxtPStrc aPartialBonus[4];
     /* 0x090 */ D2SetsTxtFStrc aFullBonus[8];
-    /* 0x110 */ struct D2SetItemsTxt * pTxtSetItems[6];
+    /* 0x110 */ struct D2SetItemsTxt * pTxtSetItems[6]; // MAX_ITEMS_PER_SET
 }; D2_PACKED_END
 
 #endif // D2_DEFINED_D2SetsTxt
@@ -1147,7 +1147,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DataTableTxtStrc {
     /* 0x0B8 */ struct D2TxtLinkStrc * pTxtHireDescLink;
     /* 0x0BC */ struct D2StatesTxt * pTxtStates;
     /* 0x0C0 */ struct D2TxtLinkStrc * pTxtStatesLink;
-    /* 0x0C4 */ int nTxtStatesSize;
+    /* 0x0C4 */ int nStates;
     /* 0x0C8 */ struct D2StatesDataTbls * pStatesDataTbls;
     /* 0x0CC */ struct D2StatesDataTbls * pSingleStateDataTbl[40];
     /* 0x16C */ struct D2AllStatesDataTbl * pAllStatesDataTblFlag0x04;
@@ -1173,7 +1173,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DataTableTxtStrc {
     /* 0x194 */ struct D2SoundsTxtSmall * pTxtSounds;
     /* 0x198 */ struct D2TxtLinkStrc * pTxtSoundsLink;
     /* 0x19C */ int nTxtSoundsSize;
-    /* 0x1A0 */ struct D2HirelingTxt * pTxtHireling;
+    /* 0x1A0 */ struct D2HirelingTxt * ptHirelingStats;
     /* 0x1A4 */ int nTxtHirelingSize;
     /* 0x1A8 */ int nTxtHirelingIdLines[512];
     /* 0x9A8 */ struct D2NpcTxt * pTxtNpc;
@@ -1182,11 +1182,11 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DataTableTxtStrc {
     /* 0x9B4 */ struct D2TxtLinkStrc * pTxtColorsLink;
     /* 0x9B8 */ struct D2TxtLinkStrc * pTxtMonsterTblsLink;
     /* 0x9BC */ struct D2ParsedTreasureClassStrc * pParsedTreasureClass;
-    /* 0x9C0 */ int nParsedTreasureClassSize;
+    /* 0x9C0 */ int nTreasureClassExTbl;
     /* 0x9C4 */ D2ParsedDifficultyTreasureClassStrc pParsedTreasureClassDiffActChestABC;
-    /* 0xA78 */ struct D2MonStatsTxt * pTxtMonStats;
+    /* 0xA78 */ struct D2MonStatsTxt * ptMonsterStats;
     /* 0xA7C */ struct D2TxtLinkStrc * pTxtMonStatsLink;
-    /* 0xA80 */ int nTxtMonStatsSize;
+    /* 0xA80 */ int nMonsterStats;
     /* 0xA84 */ struct D2MonSoundsTxt * pTxtMonSounds;
     /* 0xA88 */ struct D2TxtLinkStrc * pTxtMonSoundsLink;
     /* 0xA8C */ int nTxtMonSoundsSize;
@@ -1202,7 +1202,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DataTableTxtStrc {
     /* 0xAD4 */ struct D2SuperUniquesTxt * pTxtSuperUniques;
     /* 0xAD8 */ struct D2TxtLinkStrc * pTxtSuperUniquesLink;
     /* 0xADC */ int nTxtSuperUniquesSize;
-    /* 0xAE0 */ uint16_t aTxtSuperUniquesHardcoded[66];
+    /* 0xAE0 */ uint16_t pwSuperUniqueLookup[66];
     /* 0xB64 */ struct D2MissilesTxt * pTxtMissiles;
     /* 0xB68 */ struct D2TxtLinkStrc * pTxtMissilesLink;
     /* 0xB6C */ int nTxtMissilesSize;
@@ -1215,10 +1215,10 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DataTableTxtStrc {
     /* 0xB88 */ int nMonSeqMonsterTblsSize;
     /* 0xB8C */ struct D2SkillDescTxt * pTxtSkillDesc;
     /* 0xB90 */ struct D2TxtLinkStrc * pTxtSkillDescLink;
-    /* 0xB94 */ int nTxtSkillDescSize;
+    /* 0xB94 */ int nNumSkillDesc;
     /* 0xB98 */ struct D2SkillsTxt * pTxtSkills;
     /* 0xB9C */ struct D2TxtLinkStrc * pTxtSkillsLink;
-    /* 0xBA0 */ int nTxtSkillsCount;
+    /* 0xBA0 */ int nNumSkills;
     /* 0xBA4 */ struct D2SkillsPerClassCounter * pSkillsPerClassCounter;
     /* 0xBA8 */ int nSkillCountMaxPerClass;
     /* 0xBAC */ int16_t * pSkillsPerClassStrc;
@@ -1231,14 +1231,14 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DataTableTxtStrc {
     /* 0xBC8 */ int nTxtCharStatsSize;
     /* 0xBCC */ struct D2ItemStatCostTxt * pTxtItemStatCost;
     /* 0xBD0 */ struct D2TxtLinkStrc * pTxtItemStatCostLink;
-    /* 0xBD4 */ int nTxtItemStatCostSize;
+    /* 0xBD4 */ int nNumStats;
     /* 0xBD8 */ short * pItemStatCostDescPriority;
     /* 0xBDC */ int nItemStatCostDescPrioritySize;
     /* 0xBE0 */ struct D2MonEquipTxt * pTxtMonEquip;
-    /* 0xBE4 */ int nTxtMonEquipSize;
+    /* 0xBE4 */ int nMonEquip;
     /* 0xBE8 */ struct D2PetTypeTxt * pTxtPetType;
     /* 0xBEC */ struct D2TxtLinkStrc * pTxtPetTypeLink;
-    /* 0xBF0 */ int nTxtPetTypeSize;
+    /* 0xBF0 */ int nPetTypes;
     /* 0xBF4 */ struct D2TxtLinkStrc * pTxtItemTypesLink;
     /* 0xBF8 */ struct D2ItemTypesTxt * pTxtItemTypes;
     /* 0xBFC */ int nTxtItemTypesSize;
@@ -1246,13 +1246,13 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DataTableTxtStrc {
     /* 0xC04 */ void * pTxtItemTypesUnknown;
     /* 0xC08 */ struct D2TxtLinkStrc * pTxtSetsLink;
     /* 0xC0C */ struct D2SetsTxt * pTxtSets;
-    /* 0xC10 */ int nTxtSetsSize;
+    /* 0xC10 */ int nNumSets;
     /* 0xC14 */ struct D2TxtLinkStrc * pTxtSetItemsLink;
     /* 0xC18 */ struct D2SetItemsTxt * pTxtSetItems;
-    /* 0xC1C */ int nTxtSetItemsSize;
+    /* 0xC1C */ int nNumSetItems;
     /* 0xC20 */ struct D2TxtLinkStrc * pTxtUniqueItemsLink;
     /* 0xC24 */ struct D2UniqueItemsTxt * pTxtUniqueItems;
-    /* 0xC28 */ int nTxtUniqueItemsSize;
+    /* 0xC28 */ int nNumUniqueItems;
     /* 0xC2C */ struct D2TxtLinkStrc * pTxtMonPropLink;
     /* 0xC30 */ struct D2MonPropTxt * pTxtMonProp; // structure need to be checked if it spawns properly
     /* 0xC34 */ int nTxtMonPropSize;
@@ -1274,12 +1274,12 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DataTableTxtStrc {
     /* 0xC74 */ struct D2AnimDataStrc * pAnimTbls;
     /* 0xC78 */ struct D2ExperienceTxt * pTxtExperience;
     /* 0xC7C */ struct D2DifficultyLevelsTxt * pTxtDifficultyLevels;
-    /* 0xC80 */ int nTxtDifficultyLevelsSize;
+    /* 0xC80 */ int nNumDifficultyLevels;
     /* 0xC84 */ BOOL bUseTxt;
-    /* 0xC88 */ int nRoomDataGenerationB; // copied from D2DrlgStrc.nRoomDataGeneration; a counter, not a pointer
-    /* 0xC8C */ int nRoomDataFreeGenerationB; // copied from D2DrlgStrc.nRoomDataFreeGeneration in DrlgRoomExUpdateClientRoomExActivation; a counter, not a pointer
-    /* 0xC90 */ int nRoomDataFreeGenerationA; // copied from D2DrlgStrc.nRoomDataFreeGeneration in DrlgRoomExUpdateClientRoomExActivation; a counter, not a pointer
-    /* 0xC94 */ int nRoomDataGenerationA; // copied from D2DrlgStrc.nRoomDataGeneration in DrlgRoomExUpdateClientRoomExActivation; a counter, not a pointer
+    /* 0xC88 */ int nRoomDataGenerationB; // copied from DRLG.nRoomDataGeneration; a counter, not a pointer
+    /* 0xC8C */ int nRoomDataFreeGenerationB; // copied from DRLG.nRoomDataFreeGeneration in DrlgRoomExUpdateClientRoomExActivation; a counter, not a pointer
+    /* 0xC90 */ int nRoomDataFreeGenerationA; // copied from DRLG.nRoomDataFreeGeneration in DrlgRoomExUpdateClientRoomExActivation; a counter, not a pointer
+    /* 0xC94 */ int nRoomDataGenerationA; // copied from DRLG.nRoomDataGeneration in DrlgRoomExUpdateClientRoomExActivation; a counter, not a pointer
 }; D2_PACKED_END
 
 #endif // D2_DEFINED_D2DataTableTxtStrc
@@ -1287,10 +1287,10 @@ namespace D2Common::Skills {
 
 // Function declarations
 __attribute__((noinline)) inline struct D2SkillsTxt * __fastcall GetLine(eD2Skills eSkill);
-void __fastcall StoreLastSkillHit(eSkillEType pSkill, struct D2UnitStrc * pUnit, eD2UnitType nUnitType, uint32_t nUid);
+void __fastcall StoreLastSkillHit(eSkillEType pSkill, struct UNIT * pUnit, UNIT_TYPE nUnitType, uint32_t nUid);
 inline struct D2SkillDescTxt * __fastcall GetSkillDescription(eD2Skills eSkillId);
-int32_t __fastcall GetMaxLevelForSkill(int32_t skillId);
-inline int32_t __fastcall GetManaCostMultiplier(int32_t nSkillId);
+int32_t __fastcall DataTablesGetSkillMax(int32_t skillId);
+inline int32_t __fastcall SkillGetSkillParam1(int32_t nSkillId);
 inline int32_t __fastcall MissileGetBoltSpeed(int32_t nSkillId, int32_t nSkillLevel);
 inline int32_t __fastcall GetSkillRange(eD2Skills eSkill, int32_t pnSkillLevel);
 inline int32_t __fastcall GetSkilParam1(eD2Skills eSkill);
@@ -1300,25 +1300,25 @@ inline int32_t __fastcall GetSkillParam4(int32_t nSkillId, int32_t nSkillLevel);
 inline int32_t __fastcall GetTxtSkillParam5(int32_t nSkillId);
 // Returns the passivestate field from D2SkillsTxt for the given skill ID. Returns 0 if invalid or no passive state.
 int __stdcall GetPassiveState(int nSkillId);
-int __stdcall GetSkillMode(struct D2UnitStrc * pUnit, struct D2SkillStrc * pSkill);
+int __stdcall GetSkillMode(struct UNIT * pUnit, struct D2SkillStrc * pSkill);
 // @sourcefile .\SKILLS\Skills.cpp
 struct D2SkillListStrc * __stdcall CreateSkillsList(struct D2PoolManagerStrc * pMemory);
 struct D2SkillStrc * __stdcall GetNext(struct D2SkillStrc * pSkill);
 struct D2SkillStrc * __stdcall GetFirstSkill(struct D2SkillListStrc * pSkillsList);
-struct D2SkillStrc * __fastcall GetSkillByIdAndOwner(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nOwnerGUID);
+struct D2SkillStrc * __fastcall GetSkillByIdAndOwner(struct UNIT * pUnit, eD2Skills eSkill, int32_t nOwnerGUID);
 // Thin wrapper around UNIT_GetSkill. Takes (eSkill, pUnit) in fastcall register order and calls UNIT_GetSkill(pUnit, eSkill). Called from 82+ sites including skill spawn, hit calculation, etc.
-struct D2SkillStrc * __fastcall GetSkillByEnum(struct D2UnitStrc * pUnit, eD2Skills eSkill);
-struct D2LightMapStrc * __stdcall SwapLightMap(struct D2UnitStrc * pUnit, struct D2LightMapStrc * pLight);
-int32_t __stdcall GetOwnerGUID(struct D2SkillStrc * pSkill);
+struct D2SkillStrc * __fastcall GetSkillByEnum(struct UNIT * pUnit, eD2Skills eSkill);
+struct D2LightMapStrc * __stdcall SwapLightMap(struct UNIT * pUnit, struct D2LightMapStrc * pLight);
+int32_t __stdcall SkillsGetItemId(struct D2SkillStrc * pSkill);
 // Extracts skill data fields from a skill record structure. Returns skill ID at offset 0x34 (or 0 if -1), and optionally fills output pointers with values at offsets 0x0, 0x28, and 0x38. Used by skill selection and AI code.
 BOOL __stdcall GetSkillData(struct D2SkillStrc * pSkill, int32_t * pOwnerGUID, eD2Skills * pSkillId, int32_t * pLevel, int32_t * pCharges);
-void __stdcall SelectSkillLeft(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nOwnerGUID);
-void __stdcall SelectSkillRight(struct D2UnitStrc * pUnit, int32_t nSkillId, int32_t nOwnerGUID);
-eD2Skills __stdcall GetSkillId(struct D2SkillStrc * pSkill, char * szName, int32_t nLine);
+void __stdcall SelectSkillLeft(struct UNIT * pUnit, eD2Skills eSkill, int32_t nOwnerGUID);
+void __stdcall SelectSkillRight(struct UNIT * pUnit, int32_t nSkillId, int32_t nOwnerGUID);
+eD2Skills __stdcall SkillsGetType(struct D2SkillStrc * pSkill, char * szName, int32_t nLine);
 struct D2SkillsTxt * __fastcall GetSkillsTxt(struct D2SkillStrc * pSkill);
 // Returns the effective level of a skill, optionally including level bonuses. Clamps result between 0 and max experience table level.
-int __stdcall GetSkillLevel(struct D2UnitStrc * pUnit, struct D2SkillStrc * pSkill, BOOL bApplyBonus);
-int32_t __stdcall GetSkillBonus(struct D2UnitStrc * pUnit, eD2Skills eSkill);
+int __stdcall SkillsGetLevel(struct UNIT * pUnit, struct D2SkillStrc * pSkill, BOOL bApplyBonus);
+int32_t __stdcall GetSkillBonus(struct UNIT * pUnit, eD2Skills eSkill);
 void __stdcall SetSkillMode(struct D2SkillStrc * pSkill, uint32_t nMode);
 int32_t __stdcall GetMode(struct D2SkillStrc * pSkill);
 int32_t __stdcall GetParam1(struct D2SkillStrc * pSkill);
@@ -1332,10 +1332,10 @@ void __stdcall SetParam4(struct D2SkillStrc * pSkill, int32_t nPar4);
 void __stdcall SetFlags(struct D2SkillStrc * pSkill, int32_t nFlags);
 int32_t __stdcall GetFlags(struct D2SkillStrc * pSkill);
 // Returns 1 if pUnit meets all prerequisites to skill-point-invest in eSkill, 0 otherwise. Checks: skill index in range and txt entry valid; unit level >= required level; up to three prerequisite skills (reqskill[0..2]) each owned and at level >= 1. Used by the skill tree UI/server to gate skill point allocation.
-BOOL __stdcall SkillCalcIfWeCanSkillThisSkill(struct D2UnitStrc * pUnit, eD2Skills eSkill);
-uint32_t __stdcall CheckRequiredAttributes(struct D2UnitStrc * pUnit, eD2Skills eSkill);
-uint32_t __stdcall CalcToHit(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLevel);
-int32_t __stdcall GetTotalSkillLevel(struct D2UnitStrc * pUnit, eD2Skills eSkill);
+BOOL __stdcall SkillCalcIfWeCanSkillThisSkill(struct UNIT * pUnit, eD2Skills eSkill);
+uint32_t __stdcall CheckRequiredAttributes(struct UNIT * pUnit, eD2Skills eSkill);
+uint32_t __stdcall CalcToHit(struct UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLevel);
+int32_t __stdcall GetTotalSkillLevel(struct UNIT * pUnit, eD2Skills eSkill);
 // SKILLCALC VM: Evaluates Skills.txt calc[0-5] expressions.
 // Stack-based bytecode VM with operators: +, -, *, /, min, max, if
 // Reads: skill level, synergies (SERVER_Synergy1), masteries, +skills gear
@@ -1346,69 +1346,69 @@ int32_t __stdcall GetTotalSkillLevel(struct D2UnitStrc * pUnit, eD2Skills eSkill
 // Heart of skill scaling system.
 int32_t __stdcall CalcManaCost(eD2Skills eSkillId, int32_t nSkillLevel);
 // Calculates the minimum elemental damage for a skill at a given level. Looks up the skill in sgptDataTable, computes base min damage from EMinLev breakpoints and EMin, then optionally evaluates the EDmgSymPerCalc formula via SKILLS_CompileSkillFormula, and if bApplyMastery is set, further scales by the caster's elemental mastery passive stat. Returns 0 if skill ID or level is invalid.
-int32_t __stdcall MinDamage(struct D2UnitStrc * pUnit, int32_t eSkillId, int32_t nSkillLevel, BOOL bApplyMastery);
-int32_t __stdcall MaxDamage(struct D2UnitStrc * pUnit, int32_t eSkillId, int32_t nSkillLevel, int32_t bApplyElemBonus);
+int32_t __stdcall MinDamage(struct UNIT * pUnit, int32_t eSkillId, int32_t nSkillLevel, BOOL bApplyMastery);
+int32_t __stdcall MaxDamage(struct UNIT * pUnit, int32_t eSkillId, int32_t nSkillLevel, int32_t bApplyElemBonus);
 // Computes the synergy duration/length bonus for a skill at a given level. Uses the ELevLen breakpoint array (three tiers: levels 1-8, 9-16, 17+) to compute a scaled length offset added to ELen, then optionally evaluates ELenSymPerCalc formula for a percent modifier. Used to calculate e.g. cold duration granted by a synergy skill. Returns 0 if skill or level is invalid.
-int32_t __stdcall GetElementalLength(struct D2UnitStrc * pUnit, int32_t eSkillId, int32_t nSkillLevel, int32_t nUnused);
+int32_t __stdcall GetElementalLength(struct UNIT * pUnit, int32_t eSkillId, int32_t nSkillLevel, int32_t nUnused);
 int32_t __stdcall GetCharClassFromSkillId(int32_t eSkillId);
-uint32_t __stdcall GetCharClassFromSkillIdValidated(int32_t eSkillId, int * pOutCharClass);
+uint32_t __stdcall GetCharClassFromSkillIdValidated(int32_t eSkillId, int * pnPlayerClass);
 int32_t __stdcall GetQuantity(struct D2SkillStrc * pSkill);
 void __stdcall SetQuantity(struct D2SkillStrc * pSkill, int32_t nQuantity);
 // Resolves the visual transform imposed on a unit by its active transformation state (flag 0x08 on eUnitFlagsEx). Iterates the global transform-state list; for each active state with gfxtype==1 (monster form) or gfxtype==2 (player form), writes the target unit type and gfx class to the out-params, and remaps *pAnimMode for cross-type animation compatibility. Returns without writing if no transform state is active or the unit lacks the transform flag.
-void __stdcall GetStateTransformGfx(struct D2UnitStrc * pUnit, eD2UnitType * pUnitType, int * pGfxClass, int * pAnimMode, char * szFile, int32_t nLine);
-int32_t __stdcall GetSkillWeaponClass(struct D2UnitStrc * pUnit, struct D2SkillStrc * pSkill);
-uint32_t __stdcall D2CheckIfCorpseIsConsumable(struct D2UnitStrc * pUnit, int32_t bCheckDead);
-uint32_t __stdcall IsCorpseValidForRevive(struct D2UnitStrc * pUnit);
-int __stdcall IsSelectableCorpse(struct D2UnitStrc * pUnit);
-uint32_t __stdcall CanReviveMonster(struct D2UnitStrc * pUnit);
-int __stdcall IsSelectableCorpse2(struct D2UnitStrc * pUnit);
-int __stdcall IsSelectableCorpse3(struct D2UnitStrc * pUnit);
+void __stdcall GetStateTransformGfx(struct UNIT * pUnit, UNIT_TYPE * pUnitType, int * pGfxClass, int * pAnimMode, char * szFile, int32_t nLine);
+int32_t __stdcall GetSkillWeaponClass(struct UNIT * pUnit, struct D2SkillStrc * pSkill);
+uint32_t __stdcall D2CheckIfCorpseIsConsumable(struct UNIT * pUnit, int32_t bCheckDead);
+uint32_t __stdcall IsCorpseValidForRevive(struct UNIT * pUnit);
+int __stdcall IsSelectableCorpse(struct UNIT * pUnit);
+uint32_t __stdcall CanReviveMonster(struct UNIT * pUnit);
+int __stdcall IsSelectableCorpse2(struct UNIT * pUnit);
+int __stdcall IsSelectableCorpse3(struct UNIT * pUnit);
 // Returns the best matching thrown-weapon bonus value for a unit's equipped throwable item and the given skill. Queries stats 0x159/0x15A/0x15B (min/max/bonus depending on nParam 0/1/2) via GetItemStatBonusValues, then iterates entries to find the highest value whose item type matches pUnit1. Returns 0 if the item is not throwable, the skill has no applicable range-2 throwable type, or nParam is out of range.
-int32_t __stdcall GetThrownWeaponBonus(struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit1, struct D2SkillStrc * pSkill, int32_t nThrowBonusType, struct D2UnitStrc * pUnit2);
+int32_t __stdcall GetThrownWeaponBonus(struct UNIT * pUnit, struct UNIT * pUnit1, struct D2SkillStrc * pSkill, int32_t nThrowBonusType, struct UNIT * pUnit2);
 // Returns the highest item-type-specific bonus damage for the caster's active skill against a target item. Checks for a thrown weapon bonus first via GetThrownWeaponBonus; if none, queries stat 0x156/0x157/0x158 (min/max/elemental bonus per item type) from the caster's stat list and finds the best matching entry where the item passes IsOfType. nDamageType selects min(0)/max(1)/elemental(2).
-int32_t __stdcall GetItemBonusDamage(struct D2UnitStrc * pUnit, struct D2UnitStrc * pItem, struct D2SkillStrc * pSkill, int32_t nDamageType);
+int32_t __stdcall GetItemBonusDamage(struct UNIT * pUnit, struct UNIT * pItem, struct D2SkillStrc * pSkill, int32_t nDamageType);
 // HasLineOfSight - Tests line-of-sight between two coordinate pairs by calling Collision::TestCollision. Returns 1 if the path is clear (no collision), 0 if blocked. Used by skill targeting and missile pathing.
-uint32_t __stdcall HasLineOfSight(LONG nSrcX, LONG nSrcY, LONG nDestX, LONG nDestY, struct D2RoomStrc * pRoom, int32_t eCollisionFlag);
+uint32_t __stdcall HasLineOfSight(LONG nSrcX, LONG nSrcY, LONG nDestX, LONG nDestY, struct ROOM * pRoom, int32_t eCollisionFlag);
 // HasLineOfSightToUnit - Tests line-of-sight from a coordinate pair to a unit's current position. Gets the unit's position from its path structure and calls Collision::TestCollision. Returns 1 if clear, 0 if blocked.
-uint32_t __stdcall HasLineOfSightToUnit(LONG nSrcX, LONG nSrcY, struct D2UnitStrc * pUnit, int32_t eCollisionFlag);
+uint32_t __stdcall HasLineOfSightToUnit(LONG nSrcX, LONG nSrcY, struct UNIT * pUnit, int32_t eCollisionFlag);
 int32_t __stdcall CalcManaCostShifted(int32_t eSkillId, int32_t nSkillLevel);
 int32_t __stdcall GetParam01WithDiminishing(int32_t nLevel, int32_t nSkillId);
 int32_t __stdcall GetParam45WithDiminishing(int32_t nLevel, int32_t nSkillId);
 // Computes a valid teleport/leap destination for pUnit. Returns 0 immediately if pUnit2 is given and already in melee range. Otherwise derives a target point (pUnit2's position, or the caster's SP1 target if pUnit2 is null), extends 2 tiles past it along the caster->target vector, and validates it: if the cell blocks players (CheckCollisionBlockPlayerType) it searches for free coordinates in the room/neighbors (GetFreeCoordinatesWithNeighboorRooms), failing with 0 if none. Then requires line of sight (HasLineOfSight, COLLISION_LOS_WALL) from caster to the point. On success writes the chosen tile to *pnDestX/*pnDestY and returns whether that coordinate is inside town (sIsCoordInTown). Returns 0 on any failure. Halts via ErrorManager if the caster has no room.
-uint32_t __stdcall FindTeleportPosition(struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, uint32_t * pnDestX, uint32_t * pnDestY);
-// Returns the arrow-modifier skill ID active on pUnit (player or monster with bow/xbow): checks UNITSTAT_item_magicarrow and UNITSTAT_item_explosivearrow stats; writes the stat level to *pnParam if provided. Returns 0x1b (Magic Arrow), 0x29 (Explosive Arrow), 0x1f (default), or 0/–1 if no bow or not applicable.
-int __stdcall GetArrowModifierSkill(struct D2UnitStrc * pUnit, int * pnStatLevel);
+uint32_t __stdcall FindTeleportPosition(struct UNIT * pUnit, struct UNIT * pUnit2, uint32_t * pnDestX, uint32_t * pnDestY);
+// Returns the arrow-modifier skill ID active on pUnit (player or monster with bow/xbow): checks STATS_ITEM_MAGICARROW and STATS_ITEM_EXPLOSIVEARROW stats; writes the stat level to *pnParam if provided. Returns 0x1b (Magic Arrow), 0x29 (Explosive Arrow), 0x1f (default), or 0/–1 if no bow or not applicable.
+int __stdcall GetArrowModifierSkill(struct UNIT * pUnit, int * pnStatLevel);
 uint32_t __stdcall CheckSkillFlagBit1(int32_t nSkillId);
 // Removes the disguise (shapeshift) states from a unit. Iterates sgptDataTable->pAllStatesDataTblFlag0x10 (the list built with bit index 0x10, the disguise states), and for each state currently active on pUnit, removes the associated stat list via RemoveAndRecalc + FreeStatList and clears the state via SetState. Returns 1 if the unit type is eligible (ITEMSTATS_CheckItemStatCostFlag200Bit3), 0 otherwise.
-BOOL __stdcall StatesRemoveDisguiseStates(struct D2UnitStrc * pUnit);
+BOOL __stdcall StatesRemoveDisguiseStates(struct UNIT * pUnit);
 eD2Skills __stdcall GetClassSkillByIndex(uint32_t nClassId, int32_t nSkillIndex);
 int32_t __stdcall AmountOfSkillsByClassId(uint32_t nClassId);
-int32_t __stdcall GetConcentrationDamageBonus(struct D2UnitStrc * pUnit, int32_t nSkillId);
+int32_t __stdcall GetConcentrationDamageBonus(struct UNIT * pUnit, int32_t nSkillId);
 // Computes the kick (Assassin Dragon Talon etc.) damage range and bonus and accumulates it into the three out-params (min/max/bonus). Reads item_kickdamage stat, temporarily marks the equipped weapon and off-hand weapon item-stats active, then derives base min/max from the equipped boots' ItemsTxt nMinDam/nMaxDam plus strength/dexterity %-bonuses (D2ApplyPercent) and the damagepercent/maxdamage_percent stats. Clamps damage% to >= -90. Server-side; no return value, results written through pnParam1/2/3.
-void __stdcall CalcKickDamage(struct D2UnitStrc * pUnit, int * pnMinDamage, int * pnMaxDamage, int * pnDamagePercent);
-int32_t __stdcall D2GetSkillCalc(struct D2UnitStrc * pUnit, int32_t calc, eD2Skills eSkill, int32_t nSkillLvl);
-uint32_t __stdcall EvalDescCalcBytecode(struct D2UnitStrc * pUnit, uint32_t nCalcOffset, eD2Skills eSkillId, int32_t nSkillLevel);
+void __stdcall CalcKickDamage(struct UNIT * pUnit, int * pnMinDamage, int * pnMaxDamage, int * pnDamagePercent);
+int32_t __stdcall D2GetSkillCalc(struct UNIT * pUnit, int32_t calc, eD2Skills eSkill, int32_t nSkillLvl);
+uint32_t __stdcall EvalDescCalcBytecode(struct UNIT * pUnit, uint32_t nCalcOffset, eD2Skills eSkillId, int32_t nSkillLevel);
 // Recalculates and applies passive-skill stat bonuses for the given skill on pUnit. If the passive state is not yet set, allocates or retrieves the state stat list and writes all passivestat/passivecalc entries at the current skill level; if the level hasn't changed, returns early. If a conflicting passive aura state exists, removes and frees it instead.
-void __stdcall UpdatePassiveSkillStats(struct D2UnitStrc * pUnit, eD2Skills eSkill);
-void __stdcall UpdateAllPassiveSkills(struct D2UnitStrc * pUnit);
-void __stdcall RemoveSkillCallback(struct D2UnitStrc * pUnit, eD2Skills eSkill, char * szSourceFile, int32_t nLine);
+void __stdcall UpdatePassiveSkillStats(struct UNIT * pUnit, eD2Skills eSkill);
+void __stdcall UpdateAllPassiveSkills(struct UNIT * pUnit);
+void __stdcall RemoveSkillCallback(struct UNIT * pUnit, eD2Skills eSkill, char * szSourceFile, int32_t nLine);
 // Grants a skill to a unit. If the unit already owns the skill (pRecord match, nOwnerGUID==-1), increments its level up to the txt-defined max (uncapped for monsters) and refreshes passive stats. Otherwise allocates a new D2SkillStrc from the unit's skill memory pool, sets anim mode (monster vs. player; special-case Druid Left-Hand Swing = 0x10), level=1, and appends it to the skill list. Activates any passive state from the skill txt record.
 // @sourcefile .\SKILLS\Skills.cpp
-struct D2SkillStrc * __stdcall AllocSkill(struct D2UnitStrc * pUnit, eD2Skills eSkill);
-void __stdcall AddSkill(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLevel, int32_t bRemoveAtZero, char * szFile, int32_t nLine);
-void __stdcall AddOrRemoveItemSkillThunk(struct D2UnitStrc * pUnit, int32_t nOwnerGUID, int32_t eSkill, int32_t nLevel, int32_t nCharges, int32_t bRemove);
+struct D2SkillStrc * __stdcall AllocSkill(struct UNIT * pUnit, eD2Skills eSkill);
+void __stdcall AddSkill(struct UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLevel, int32_t bRemoveAtZero, char * szFile, int32_t nLine);
+void __stdcall AddOrRemoveItemSkillThunk(struct UNIT * pUnit, int32_t nOwnerGUID, int32_t eSkill, int32_t nLevel, int32_t nCharges, int32_t bRemove);
 // Validates whether pUnit can currently activate pSkill. Returns an error code: 0=ok/can use (via sIsDelayExpired returning non-zero producing 8), 1=not enough mana or start-mana check failed, 2=no item charges or missing required weapon/quantity, 3=skill record missing or flag2 bit2 clear (not usable), 4=restriction check failed, 5=skill flag bit4 set, 6=skill flag bit5 set, 7=skill level zero. Halts with an internal error if pSkill is null.
-int32_t __stdcall CanUseSkill(struct D2UnitStrc * pUnit, struct D2SkillStrc * pSkill);
+int32_t __stdcall CanUseSkill(struct UNIT * pUnit, struct D2SkillStrc * pSkill);
 // Sets the nLevelBonus field on a unit's skill entry for item-granted skill bonuses (nOwnerGUID == -1). If the skill doesn't exist yet and the bonus is positive, allocates it via AllocSkill and initialises its level to 0. Ignores non-item-owned skills (nOwnerGUID != -1). Calls UpdatePassiveSkillStats after any change to propagate passive stat recalculations.
-void __stdcall SetSkillLevelBonus(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nLevelBonus);
+void __stdcall SetSkillLevelBonus(struct UNIT * pUnit, eD2Skills eSkill, int32_t nLevelBonus);
 // Adjusts the +skill-level bonus (nLevelBonus) for the given skill on a unit's innate skill list (owner GUID -1). Searches the unit's skill list for the matching skill; if absent and nDelta>0, allocates it (initializing nLevel to 0 and updating passive stats). Adds nDelta to nLevelBonus, clamping the result to a floor of 0. No-op for negative delta when the skill isn't present.
-void __stdcall AdjustSkillLevelBonus(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nDelta);
+void __stdcall AdjustSkillLevelBonus(struct UNIT * pUnit, eD2Skills eSkill, int32_t nDelta);
 // Calculates the minimum damage for a skill at a given level. For kick skills (skills.txt Kick flag, D2SkillsTxt byte +5 mask 0x2), derives base from STR+DEX-20 (player) or level×3 (non-player), floored at 1, returned as /4 shifted left 8. For other skills, optionally sources weapon min-damage (SrcDam scaled by percentage) using two-handed detection; adds MinDam txt value plus level-breakpoint bonus (MinLevDam). If DmgSymPerCalc is set, adds a skill-calc percentage bonus. Returns the result shifted left by HitShift bits.
-int32_t __stdcall CalcMinDamage(struct D2UnitStrc * pUnit, int32_t nSkillId, int32_t nSkillLevel, int32_t bUseWeaponDamage);
+int32_t __stdcall CalcMinDamage(struct UNIT * pUnit, int32_t nSkillId, int32_t nSkillLevel, int32_t bUseWeaponDamage);
 // Calculates the maximum damage for a skill at a given level. For kick skills (skills.txt Kick flag, D2SkillsTxt byte +5 mask 0x2), delegates to sCalcBaseDamageFromStats: STR+DEX-20 (player) or level×3, floored at 1, /3 shifted left 8. Otherwise, optionally scales weapon max damage by SrcDam (handling two-handed weapons), adds MaxLev breakpoint bonus and MaxDam base, optionally applies DmgSymPerCalc formula percent modifier, and finally left-shifts by HitShift. bUseWeaponDamage controls whether weapon damage contributes.
-int32_t __stdcall CalcMaxDamage(struct D2UnitStrc * pUnit, int32_t nSkillId, int32_t nSkillLevel, int32_t bUseWeaponDamage);
+int32_t __stdcall CalcMaxDamage(struct UNIT * pUnit, int32_t nSkillId, int32_t nSkillLevel, int32_t bUseWeaponDamage);
 // Initialises a unit's skill list with class default skills if not already populated. Checks whether the base Attack skill (skill 0, nOwnerGUID -1) is present; if not, allocates it plus all class-specific skills from CharStats.txt (up to 10 entries). Also ensures left and right skill slots are assigned, defaulting to Attack (left) and skill 0 (right) if unset.
-void __stdcall FillSkillsList(struct D2UnitStrc * pUnit);
+void __stdcall FillSkillsList(struct UNIT * pUnit);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
 // Calculates a skill parameter value using Param[6] and Param[7] from SkillsTxt. Formula: (level - 1) * Param[7] + Param[6]. Returns 0 if skill ID or level is invalid.
@@ -1419,49 +1419,49 @@ int __fastcall Min(int nLeft, int nRight, uint32_t nOperand3, void * pContext);
 int __fastcall Max(int nLeft, int nRight, uint32_t nOperand3, void * pContext);
 int __fastcall RandomRange(int32_t pnMinVal, int32_t nRange, uint32_t nUnused, struct D2SkillCalcContextStrc * pnSeed);
 int __fastcall GetMissileSpecialParam(int32_t nParamIndex, uint8_t bParamType, uint32_t nUnused, struct D2SkillCalcContextStrc * ppContext);
-int32_t __fastcall GetUnitStatValue(eD2UnitStat eUnitStat, int32_t nShiftCount, uint32_t nUnused, struct D2UnitStrc * * ppContext);
+int32_t __fastcall GetUnitStatValue(eD2UnitStat eUnitStat, int32_t nShiftCount, uint32_t nUnused, struct UNIT * * ppContext);
 int32_t __stdcall GetRangeType(struct D2SkillStrc * pSkill);
 struct D2SkillStrc * __fastcall GetLeftSkill(struct D2SkillListStrc * pSkillsList);
 struct D2SkillStrc * __fastcall GetRightSkill(struct D2SkillListStrc * pSkillsList);
 void __fastcall SetCurrentSkill(struct D2SkillListStrc * pPlayerSkills, struct D2SkillStrc * pSkill);
 struct D2SkillStrc * __fastcall GetCurrentSkill(struct D2SkillListStrc * pSkillsList);
-struct D2LightMapStrc * __stdcall GetLightMap(struct D2UnitStrc * pUnit);
+struct D2LightMapStrc * __stdcall GetLightMap(struct UNIT * pUnit);
 // Frees the entire skill list on a unit. Iterates through pFirstSkill linked list, freeing each D2SkillStrc, then frees the D2SkillListStrc itself. Sets pUnit->pSkillsList to NULL. Called by FreeUnit.
 // @sourcefile .\SKILLS\Skills.cpp
-void __stdcall FreeSkillList(struct D2UnitStrc * pUnit);
+void __stdcall FreeSkillList(struct UNIT * pUnit);
 BOOL __stdcall SetCharges(struct D2SkillStrc * pSkill, int32_t nCharges);
-uint32_t __fastcall GetSequenceId(struct D2UnitStrc * pUnit, struct D2SkillStrc * pSkill);
-int32_t __stdcall GetShrineBonus(struct D2UnitStrc * pUnit);
+uint32_t __fastcall GetSequenceId(struct UNIT * pUnit, struct D2SkillStrc * pSkill);
+int32_t __stdcall GetShrineBonus(struct UNIT * pUnit);
 int __stdcall GetUnknown1(struct D2SkillStrc * pSkill);
 void __stdcall SetUnknown1(struct D2SkillStrc * pSkill, int32_t nTargetInfo);
 int __stdcall GetUnknown2(struct D2SkillStrc * pSkill);
 void __stdcall SetUnknown2(struct D2SkillStrc * pSkill, int32_t nTargetType);
 void __stdcall ClearUnknown1(struct D2SkillStrc * pSkill);
 int32_t __stdcall GetReqLevel(eD2Skills eSkill);
-int32_t __stdcall GetRequiredLevel(struct D2UnitStrc * pUnit, eD2Skills eSkill);
-int32_t __fastcall GetSkillLevelById(struct D2UnitStrc * pUnit, eD2Skills eSkill);
+int32_t __stdcall GetRequiredLevel(struct UNIT * pUnit, eD2Skills eSkill);
+int32_t __fastcall GetSkillLevelById(struct UNIT * pUnit, eD2Skills eSkill);
 int32_t __fastcall GetValueByLevelBreakpoints(int32_t nLevel, int * pLevelArray);
 // Validates that a monster supports a given animation mode, falling back to a supported substitute if not. Checks the monster's MonStats2 byModeFlags bitfield; if the requested mode is unsupported, maps it to a nearby fallback (e.g. modes 5/7→4, 6→3, 9-11→8, 15→2, default→1). Used before playing a skill animation on a monster to avoid unsupported mode crashes.
 int __stdcall CheckAnimModeForMonster(int32_t eAnimMode, int32_t nMonId);
 // Initialises or advances a skill sequence entry for a unit. Searches the unit's sequence list for the entry matching nSeqId that has not yet been committed (pSeqEntry[0xd] == -1). Derives a position seed from the unit's dynamic path sub-positions (or player-specific fields). If the seed matches the stored seed, advances the sequence frame by 7; otherwise resets both seed and frame to the new value. Writes the resulting frame and constant 0x29A into the unit param array. Halts fatally if no matching sequence entry is found.
-void __stdcall InitSkillSequence(struct D2UnitStrc * pUnit, int32_t bIsPlayerUnit, int32_t nSeqId);
+void __stdcall InitSkillSequence(struct UNIT * pUnit, int32_t bIsPlayerUnit, int32_t nSeqId);
 int32_t __stdcall CalcDamageReduction(int32_t nParam);
 int32_t __fastcall CalcSynergyValueRecursive(int32_t nLevel, int32_t nMinVal, int32_t nMaxVal);
 int32_t __stdcall CalcDiminishingReturns(int32_t nLevel, int32_t nMinVal, int32_t nMaxVal);
 int32_t __stdcall GetParam23WithDiminishing(int32_t nLevel, int32_t nSkillId);
 void __stdcall Unknown1(int nUnused1, int nUnused2, int nUnused3);
-int __stdcall CalcAttackFrames(struct D2UnitStrc * pUnit);
+int __stdcall CalcAttackFrames(struct UNIT * pUnit);
 // Evaluates one skill-description calc code (bParam selects which, 0..0x48) for skill eSkill at level/param nParam, optionally for unit pUnit; returns the computed value. Dispatches a large switch over the calc selector to skill range, mana cost (and shifted variants), to-hit, min/max/synergy damage (>>8 for display scaling), per-element min/max damage and length from the skill's descmissile entries, missile range, unit level/skill-level, aura/passive radii, and the raw skills.txt calc-column fields (auralencalc, calc[0..3], aurarangecalc, aurastatcalc[0..5], passivecalc[0..4], petmax, skpoints). For the raw-field cases it then runs the value through SKILLS_CompileSkillFormula against the skills calc-code blob. Bounds-checks eSkill; returns 0 on invalid skill/missile or out-of-range selector.
-uint32_t __stdcall EvalDescCalcValue(struct D2UnitStrc * pUnit, uint8_t byCalcType, eD2Skills eSkill, int nSkillLevel);
+uint32_t __stdcall EvalDescCalcValue(struct UNIT * pUnit, uint8_t byCalcType, eD2Skills eSkill, int nSkillLevel);
 uint32_t __fastcall DescCalcCallbackEval(uint8_t nCalcCode, struct D2SkillCalcContextStrc * pCalcCtx);
-int __fastcall EvalSkillDescCalcCurrentLevel(eD2Skills eSkill, uint8_t byCalcType, uint32_t nUnused, struct D2UnitStrc * * ppUnit);
+int __fastcall EvalSkillDescCalcCurrentLevel(eD2Skills eSkill, uint8_t byCalcType, uint32_t nUnused, struct UNIT * * ppUnit);
 uint32_t __fastcall EvalSkillDescCalcChained(eD2Skills eSkill, uint8_t byInnerCalcType, uint8_t bCalcIndex, struct D2SkillCalcContextStrc * ppUnit);
 // Adds or removes an item-granted skill on a player unit's skill list, keyed by (nOwnerGUID, skill record). bRemove!=0: deselects the skill if it is the current left/right/active skill, then unlinks and frees the matching D2SkillStrc node from the player's skill list. bRemove==0: if a matching item-skill node already exists it just updates its level/charges; otherwise allocates a new 0x40-byte D2SkillStrc, sets its anim-derived mode (defaults 10), level, charges, bItemSkill=1, owner GUID, and appends it to the list. No-op for non-player units, level<1, or out-of-range eSkill.
 // @sourcefile .\SKILLS\Skills.cpp
-void __stdcall AddOrRemoveItemSkill(struct D2UnitStrc * pUnit, int32_t nOwnerGUID, eD2Skills eSkill, int32_t nLevel, int32_t nCharges, int32_t bRemove);
-// Checks whether the unit satisfies a skill's weapon/ammo requirement before the skill can be used. If the skill record has flag 0x10 set it instead checks the skill's nQuantity (charge/ammo count > 0). Otherwise it branches on the skill record's weapon-requirement code: 2 and 4 require an equipped throwable weapon (or its item_throwable stat) in main/alt hand via GetEquippedWeaponInfo + sGetWeaponByHand; 5 requires a melee weapon of ITEMTYPE_Weapon and dual-wield capability. Any other code returns 1 (no requirement). Returns nonzero if the requirement is met, 0 otherwise.
+void __stdcall AddOrRemoveItemSkill(struct UNIT * pUnit, int32_t nOwnerGUID, eD2Skills eSkill, int32_t nLevel, int32_t nCharges, int32_t bRemove);
+// Checks whether the unit satisfies a skill's weapon/ammo requirement before the skill can be used. If the skill record has flag 0x10 set it instead checks the skill's nQuantity (charge/ammo count > 0). Otherwise it branches on the skill record's weapon-requirement code: 2 and 4 require an equipped throwable weapon (or its item_throwable stat) in main/alt hand via GetEquippedWeaponInfo + sGetWeaponByHand; 5 requires a melee weapon of ITEMTYPE_WEAPON_TYPE and dual-wield capability. Any other code returns 1 (no requirement). Returns nonzero if the requirement is met, 0 otherwise.
 // Evaluates a passive skill's elemental calc value for a specific element type (0=min fire/0x156, 1=min cold/0x157, 2=min lightning/0x158). Searches the skill's passivestat array for the matching stat ID, then calls D2GetSkillCalc on the corresponding passivecalc slot. Returns 0 if the skill/level is invalid or the element type is not found in passivestat.
-uint32_t __stdcall GetPassiveElementCalc(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLevel, int32_t nElementType);
+uint32_t __stdcall GetPassiveElementCalc(struct UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLevel, int32_t nElementType);
 #endif // D2_MODULE_D2Common
 // 18 internal functions (defined in .cpp)
 

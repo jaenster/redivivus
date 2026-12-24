@@ -17,7 +17,7 @@
 // Forward declarations
 class ButtonImplementation;
 class ButtonWrapper;
-struct D2UIMouseMsgStrc;
+struct PARAMS;
 #ifndef RECON_FPTD_fpButtonOnActivate
 #define RECON_FPTD_fpButtonOnActivate
 typedef int (*fpButtonOnActivate)();

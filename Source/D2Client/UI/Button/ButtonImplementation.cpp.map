@@ -18,7 +18,7 @@
       ],
       "usedTypes": [
         "ButtonImplementation",
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "bb83a55d",
       "paramStorage": [
@@ -95,7 +95,7 @@
       ],
       "usedTypes": [
         "ButtonImplementation",
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "uint32_t"
       ],
       "dh": "1af4815b",
@@ -178,7 +178,7 @@
       ],
       "usedTypes": [
         "ButtonImplementation",
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "int32_t"
       ],
       "dh": "aa93fc4d",
@@ -208,7 +208,7 @@
       ],
       "usedTypes": [
         "ButtonImplementation",
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "int32_t"
       ],
       "dh": "402a1087",
@@ -238,7 +238,7 @@
       ],
       "usedTypes": [
         "ButtonImplementation",
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "b66af4a1",
       "paramStorage": [
@@ -267,7 +267,7 @@
       ],
       "usedTypes": [
         "ButtonImplementation",
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "86ed40c0",
       "paramStorage": [
@@ -296,7 +296,7 @@
       ],
       "usedTypes": [
         "ButtonImplementation",
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "58c1ebe8",
       "paramStorage": [
@@ -325,7 +325,7 @@
       ],
       "usedTypes": [
         "ButtonImplementation",
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "0d77ab27",
       "paramStorage": [
@@ -354,7 +354,7 @@
       ],
       "usedTypes": [
         "ButtonImplementation",
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "8b8970dd",
       "paramStorage": [
@@ -383,7 +383,7 @@
       ],
       "usedTypes": [
         "ButtonImplementation",
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "f0fce154",
       "paramStorage": [
@@ -412,7 +412,7 @@
       ],
       "usedTypes": [
         "ButtonImplementation",
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "d64769bc",
       "paramStorage": [

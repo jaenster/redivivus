@@ -4,7 +4,7 @@
 #include "Source/D2Common/D2UnkOutdoorStrc.h"
 #include "Source/D2Common/DataTbls/LvlTbls.h"
 #include "Source/D2Common/Drlg/D2DrlgFileStrc.h"
-#include "Source/D2Common/Drlg/D2DrlgLevelStrc.h"
+#include "Source/D2Common/Drlg/DRLG_LEVEL.h"
 #include "Source/D2Common/Drlg/Drlg.h"
 #include "Source/D2Common/Drlg/DrlgGrid.h"
 #include "Source/D2Common/Drlg/Outdoors.h"
@@ -21,9 +21,9 @@
 namespace D2Common::Drlg::TileSub {
 
 static void __stdcall sApplySubstitutionGroup(D2UnkOutdoorStrc * pUnkOutdoor, D2LvlSubTxt * pLvlSub) {
-    D2DrlgFileStrc* pFile = pLvlSub->pDrlgFile;
-    D2DrlgLevelStrc* pLevel = pUnkOutdoor->pLevel;
-    int nModulo = pFile->nSubstGroups;
+    D2DrlgFileStrc* pFile = pLvlSub->ptFile;
+    DRLG_LEVEL* pLevel = pUnkOutdoor->pLevel;
+    int nModulo = pFile->nClusters;
     int nRandStartGroup = 0;
     if (!nModulo) {
       return;
@@ -41,44 +41,44 @@ static void __stdcall sApplySubstitutionGroup(D2UnkOutdoorStrc * pUnkOutdoor, D2
     }
 }
 
-// Ensures pLvlSubTxtRecord->pDrlgFile is loaded, then initializes per-layer grids (wall/floor/shadow) from the DS1 tile-type layers. Also applies a per-wall-layer flag mask and validates that substitution groups exist.
+// Ensures pTileSub->pDrlgFile is loaded, then initializes per-layer grids (wall/floor/shadow) from the DS1 tile-type layers. Also applies a per-wall-layer flag mask and validates that substitution groups exist.
 // 1.14d mac: 00163a99
-void __fastcall InitDrlgFile(D2PoolManagerStrc * pMemory, D2LvlSubTxt * pLvlSubTxtRecord) {
+void __fastcall InitDrlgFile(D2PoolManagerStrc * pMemory, D2LvlSubTxt * pTileSub) {
     D2DrlgCoordStrc tDrlgCoord;
     int nGridWidth;
     int nGridHeight;
     int i;
-    if (pLvlSubTxtRecord->pDrlgFile) {
+    if (pTileSub->ptFile) {
       return;
     }
 
-    Preset::AllocDrlgFile(&pLvlSubTxtRecord->pDrlgFile, pMemory, pLvlSubTxtRecord->File);
-    nGridWidth = pLvlSubTxtRecord->pDrlgFile->nWidth + 1;
-    nGridHeight = pLvlSubTxtRecord->pDrlgFile->nHeight + 1;
+    Preset::AllocDrlgFile(&pTileSub->ptFile, pMemory, pTileSub->File);
+    nGridWidth = pTileSub->ptFile->nSizeX + 1;
+    nGridHeight = pTileSub->ptFile->nSizeY + 1;
     tDrlgCoord.nPosX = 0;
     tDrlgCoord.nPosY = 0;
     tDrlgCoord.nWidth = nGridWidth;
     tDrlgCoord.nHeight = nGridHeight;
-    if (!pLvlSubTxtRecord->pDrlgFile->nSubstGroups) {
+    if (!pTileSub->ptFile->nClusters) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2b6);
       exit(-1);
     }
 
-    for (i = 0; i < pLvlSubTxtRecord->pDrlgFile->nWallLayers; i++) {
-      DrlgGrid::InitGridFromTileData(nullptr, &pLvlSubTxtRecord->pWallGrid[i], (eD2GridCellFlags*)pLvlSubTxtRecord->pDrlgFile->pWallLayer[i], &tDrlgCoord, nGridWidth);
-      DrlgGrid::InitGridFromTileData(nullptr, &pLvlSubTxtRecord->pTileTypeGrid[i], (eD2GridCellFlags*)pLvlSubTxtRecord->pDrlgFile->pTileTypeLayer[i], &tDrlgCoord, nGridWidth);
+    for (i = 0; i < pTileSub->ptFile->nWallLayers; i++) {
+      DrlgGrid::InitGridFromTileData(nullptr, &pTileSub->pWallGrid[i], (eD2GridCellFlags*)pTileSub->ptFile->pWallLayer[i], &tDrlgCoord, nGridWidth);
+      DrlgGrid::InitGridFromTileData(nullptr, &pTileSub->pTileTypeGrid[i], (eD2GridCellFlags*)pTileSub->ptFile->pTileTypeLayer[i], &tDrlgCoord, nGridWidth);
     }
 
-    for (i = 1; i < pLvlSubTxtRecord->pDrlgFile->nWallLayers; i++) {
-      DrlgGrid::AlterAllGridFlags(&pLvlSubTxtRecord->pWallGrid[i], i << 18, 0);
+    for (i = 1; i < pTileSub->ptFile->nWallLayers; i++) {
+      DrlgGrid::AlterAllGridFlags(&pTileSub->pWallGrid[i], i << 18, 0);
     }
 
-    if (pLvlSubTxtRecord->pDrlgFile->nFloorLayers) {
-      DrlgGrid::InitGridFromTileData(nullptr, &pLvlSubTxtRecord->pFloorGrid, (eD2GridCellFlags*)pLvlSubTxtRecord->pDrlgFile->pFloorLayer[0], &tDrlgCoord, nGridWidth);
+    if (pTileSub->ptFile->nFloorLayers) {
+      DrlgGrid::InitGridFromTileData(nullptr, &pTileSub->pFloorGrid, (eD2GridCellFlags*)pTileSub->ptFile->pFloorLayer[0], &tDrlgCoord, nGridWidth);
     }
 
-    if (pLvlSubTxtRecord->pDrlgFile->pShadowLayer) {
-      DrlgGrid::InitGridFromTileData(nullptr, &pLvlSubTxtRecord->pShadowGrid, (eD2GridCellFlags*)pLvlSubTxtRecord->pDrlgFile->pShadowLayer, &tDrlgCoord, nGridWidth);
+    if (pTileSub->ptFile->pShadowLayer) {
+      DrlgGrid::InitGridFromTileData(nullptr, &pTileSub->pShadowGrid, (eD2GridCellFlags*)pTileSub->ptFile->pShadowLayer, &tDrlgCoord, nGridWidth);
     }
 }
 
@@ -86,7 +86,7 @@ void __fastcall InitDrlgFile(D2PoolManagerStrc * pMemory, D2LvlSubTxt * pLvlSubT
 void __fastcall AddSecondaryBorder(D2UnkOutdoorStrc * pOutdoorCtx) {
     D2LvlSubTxt* pLvlSubTxtNext;
     D2LvlSubTxt* pLvlSubTxtRecord = DATATBLS::LvlTbls::LvlSubGetLineFromSubType(pOutdoorCtx->nLvlSubId);
-    D2PoolManagerStrc* pMemory = pOutdoorCtx->pLevel->pDrlg->pDS1MemPool;
+    D2PoolManagerStrc* pMemory = pOutdoorCtx->pLevel->ptDrlg->pDS1MemPool;
     if (pLvlSubTxtRecord->Type != pOutdoorCtx->nLvlSubId) {
       return;
     }

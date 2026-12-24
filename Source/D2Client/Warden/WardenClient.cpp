@@ -4915,7 +4915,7 @@ static inline uint32_t __stdcall sCheckSignatureMagic(uint32_t nTotalLen, uint32
 
 static void __stdcall sCalcModuleHash(char * szModuleName, uint8_t * pHashOut, uint8_t * pModuleData, uint32_t nSplitOffset, uint32_t nTotalLen) {
     uint8_t szUpperName[1024];
-    D2Sha1ContextStrc sha1Ctx;
+    Sha1 sha1Ctx;
     Storm::Source::SSignature::Sha1Init(&sha1Ctx);
     if (nSplitOffset) {
       Storm::Source::SSignature::Sha1Append(&sha1Ctx, pModuleData + nSplitOffset, nTotalLen - nSplitOffset);

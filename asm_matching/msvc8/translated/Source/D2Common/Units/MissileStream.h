@@ -15,14 +15,14 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Forward declarations
-struct D2UnitStrc;
+struct UNIT;
 #ifndef RECON_FPTD_fpCreate
 #define RECON_FPTD_fpCreate
-typedef int (__fastcall *fpCreate)(struct D2UnitStrc *, int, int, int, int, int, uint8_t nDirection);
+typedef int (__fastcall *fpCreate)(struct UNIT *, int, int, int, int, int, uint8_t nDirection);
 #endif
 #ifndef RECON_FPTD_fpHit
 #define RECON_FPTD_fpHit
-typedef void (__fastcall *fpHit)(struct D2UnitStrc *, struct D2UnitStrc *);
+typedef void (__fastcall *fpHit)(struct UNIT *, struct UNIT *);
 #endif
 #ifndef RECON_FPTD_fpUnknownMissileStream
 #define RECON_FPTD_fpUnknownMissileStream
@@ -40,15 +40,15 @@ union MissileStream_Update_Slotm14 {
 namespace D2Common { namespace Units { namespace MissileStream {
 
 // Function declarations
-void __stdcall FreeMissileStream(struct D2UnitStrc * pUnit);
+void __stdcall FreeMissileStream(struct UNIT * pUnit);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
-void __stdcall AllocMissileStream(struct D2UnitStrc * pUnit);
-int32_t __fastcall CanHitUnit(struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2);
+void __stdcall AllocMissileStream(struct UNIT * pUnit);
+int32_t __fastcall CanHitUnit(struct UNIT * pUnit, struct UNIT * pUnit2);
 // Advances a missile along its computed path and calls a hit callback for each blocked tile that contains a hittable unit. Sets path type 0x10, recalculates the path, iterates each path point: checks tile collision width via CheckCollisionBlockAllWidth, finds a unit at that tile via CallCollisionFunction, validates the callback pointer via IsBadCodePtr (halts on bad ptr), then invokes fpHit(pUnit, pHitUnit). Used by MissileStream to deliver damage along a projectile's trajectory.
-void __stdcall ExecuteHit(struct D2UnitStrc * pUnit, int32_t eCollisionFlag, uint32_t nWidth, fpHit nfpHit);
+void __stdcall ExecuteHit(struct UNIT * pUnit, int32_t eCollisionFlag, uint32_t nWidth, fpHit nfpHit);
 // Server-side per-frame update for a missile "stream" (e.g. lightning/firewall-like spread). Computes the dynamic path for pMissile, then walks path segments creating child missiles via the fpCreate callback into the unit's persistent D2MissileStreamStrc array (allocated/grown from the game-pool). Distributes nParam1 damage across segments in steps of nParam2 and spreads extra missiles using a spacing remainder so the stream covers the gap evenly. Recycles unused stream slots via fpUnknown. Halts with Fog error 0x8a if the stream struct is missing, 0xa9 if fpCreate is a bad code ptr.
-void __stdcall Update(struct D2UnitStrc * pUnit, struct D2UnitStrc * pMissile, int32_t nParam1, int32_t nParam2, fpCreate nfpCreate, fpUnknownMissileStream nfpUnknown);
+void __stdcall Update(struct UNIT * pUnit, struct UNIT * pMissile, int32_t nParam1, int32_t nParam2, fpCreate nfpCreate, fpUnknownMissileStream nfpUnknown);
 #endif // D2_MODULE_D2Common
 
 }}} // namespace D2Common::Units::MissileStream

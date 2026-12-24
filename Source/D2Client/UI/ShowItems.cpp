@@ -2,21 +2,21 @@
 
 #include "Source/D2Client/UI/ShowItems.h"
 #include "Source/D2Client/Engine/Cursor.h"
-#include "Source/D2Client/D2ClientStrc.h"
+#include "Source/D2Client/SCLIENT.h"
 #include "Source/D2Client/Game/Select.h"
 #include "Source/D2Client/UI/Path.h"
 #include "Source/D2Client/UI/ui.h"
 #include "Source/D2Client/Unit/Player.h"
 #include "Source/D2Common/D2Common.h"
 #include "Source/D2Common/D2InventoryStrc.h"
-#include "Source/D2Common/D2RoomExStrc.h"
-#include "Source/D2Common/D2RoomStrc.h"
+#include "Source/D2Common/DRLG_ROOM.h"
+#include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/D2StatListExStrc.h"
 #include "Source/D2Common/D2UnitStrc.h"
 #include "Source/D2Common/DataTbls/AnimTbls.h"
 #include "Source/D2Common/DataTbls/ItemTbls.h"
 #include "Source/D2Common/Dungeon/Dungeon.h"
-#include "Source/D2Common/Drlg/D2DrlgActStrc.h"
+#include "Source/D2Common/Drlg/ACT.h"
 #include "Source/D2Common/Drlg/D2DrlgDeleteStrc.h"
 #include "Source/D2Common/Items/Items.h"
 #include "Source/D2Common/Merc.h"
@@ -137,12 +137,13 @@
 #include "Source/D2Lang/Unicode/UNISYS.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
+#include "Source/D2Headers/D2OriginalLimits.h"
 
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
 
-static int gItemDrawFlags = 0; D2_STATIC_GUARD(gItemDrawFlags, "gItemDrawFlags");
+static int sgnNumShowItems = 0; D2_STATIC_GUARD(sgnNumShowItems, "sgnNumShowItems");
 static D2GroundItemLabelStrc gaGroundItemLabels[32] = {}; D2_STATIC_GUARD(gaGroundItemLabels, "gaGroundItemLabels");
 
 namespace D2Client::UI::ShowItems {
@@ -169,12 +170,12 @@ BOOL __fastcall DrawGroundItemTooltip(int * pnX, int * pnY, int * pnRight, int *
       *pnY -= nDelta;
     }
 
-    if (gItemDrawFlags >= 0x20) {
+    if (sgnNumShowItems >= MAX_SHOW_ITEMS) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x47);
       exit(-1);
     }
 
-    for (int i = 0; i < gItemDrawFlags; i++) {
+    for (int i = 0; i < sgnNumShowItems; i++) {
       BOOL bOverlapX = *pnX <= gaGroundItemLabels[i].nRight && *pnRight >= gaGroundItemLabels[i].nLeft;
       BOOL bOverlapY = *pnY <= gaGroundItemLabels[i].nBottom && *pnBottom >= gaGroundItemLabels[i].nTop;
       if (bOverlapX && bOverlapY) {
@@ -208,32 +209,32 @@ BOOL __fastcall DrawGroundItemTooltip(int * pnX, int * pnY, int * pnRight, int *
 // 1.14d mac: 000dceef
 void __stdcall DrawAltItems() {
     const uint32_t bPerspectiveActive = D2gfx::D2GFX::IsPerspectiveActive();
-    D2UnitStrc* pPlayerUnit = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pPlayerUnit = UNIT::Player::GetPlayerUnitUI();
     if (!pPlayerUnit) {
       return;
     }
 
-    D2RoomStrc* pPlayerRoom = D2Common::Units::UnitGetRoom(pPlayerUnit);
+    ROOM* pPlayerRoom = D2Common::Units::UnitGetRoom(pPlayerUnit);
     if (!pPlayerRoom) {
       return;
     }
 
-    D2UnitStrc* pSelectedUnit = GAME::Select::GetSelectedUnit();
+    ::UNIT* pSelectedUnit = GAME::Select::GetSelectedUnit();
     const int nMouseX = Cursor::GetMouseX();
     const int nMouseY = Cursor::GetMouseY();
-    D2RoomStrc** pRoomList;
+    ROOM** pRoomList;
     uint32_t nRoomCount;
     D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pPlayerRoom, &pRoomList, (int*)&nRoomCount);
     const uint8_t bColorKey = D2Win::Src::D2WinPalette::GetColorFromCurrentPallete(0, 0x40, 0x80);
-    gItemDrawFlags = 0;
+    sgnNumShowItems = 0;
     BOOL bFoundMatch = FALSE;
     for (uint32_t nRoomIndex = 0; nRoomIndex < nRoomCount; nRoomIndex++) {
-      for (D2UnitStrc* pItem = pRoomList[nRoomIndex]->pUnitList; pItem; pItem = pItem->pRoomNext) {
-        if (!D2Common::Units::CheckFlagWithMask(pItem, UNITFLAGEX_ISINLOS) || UnitGetType(pItem) != UNIT_ITEM || gItemDrawFlags >= 0x20) {
+      for (::UNIT* pItem = pRoomList[nRoomIndex]->pUnitList; pItem; pItem = pItem->ptRoomNext) {
+        if (!D2Common::Units::CheckFlagWithMask(pItem, UNITFLAGEX_ISINLOS) || UnitGetType(pItem) != UNIT_ITEM || sgnNumShowItems >= 0x20) {
           continue;
         }
 
-        D2GroundItemLabelStrc* pLabel = &gaGroundItemLabels[gItemDrawFlags];
+        D2GroundItemLabelStrc* pLabel = &gaGroundItemLabels[sgnNumShowItems];
         pLabel->pItem = pItem;
         int nX;
         int nY;
@@ -325,7 +326,7 @@ void __stdcall DrawAltItems() {
           int nColorIdx = 0;
           pLabel->nColorKey = 0;
           pLabel->nDrawPosition = 1;
-          switch (D2Common::ITEMS::Items::GetItemQuality(pItem)) {
+          switch (D2Common::ITEMS::Items::ITEMSDataGetModType(pItem)) {
             case 4:
               nColorIdx = 3;
               break;
@@ -345,7 +346,7 @@ void __stdcall DrawAltItems() {
               nColorIdx = 2;
               break;
             default:
-              if ((D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_SOCKETED, 0x106, ".\\UI\\showitems.cpp") && D2Common::ITEMS::Items::GetItemsTxtHasInv(pItem) && D2Common::ITEMS::Items::GetMaxSockCount(pItem) > 0) || D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_ETHEREAL, 0x10c, ".\\UI\\showitems.cpp")) {
+              if ((D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pItem, ITEM_FLAG_SOCKETED, 0x106, ".\\UI\\showitems.cpp") && D2Common::ITEMS::Items::GetItemsTxtHasInv(pItem) && D2Common::ITEMS::Items::GetMaxSockCount(pItem) > 0) || D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pItem, ITEM_FLAG_ETHEREAL, 0x10c, ".\\UI\\showitems.cpp")) {
                 nColorIdx = 5;
               }
               break;
@@ -359,11 +360,11 @@ void __stdcall DrawAltItems() {
           pLabel->nTextColor = nColorIdx;
         }
 
-        gItemDrawFlags++;
+        sgnNumShowItems++;
       }
     }
 
-    for (int i = 0; i < gItemDrawFlags; i++) {
+    for (int i = 0; i < sgnNumShowItems; i++) {
       D2GroundItemLabelStrc* pLabel = &gaGroundItemLabels[i];
       D2Win::Src::D2WinFont::DrawTextWithBackgroundRect(pLabel->wszName, pLabel->nLeft, pLabel->nBottom, pLabel->nColorKey, pLabel->nDrawPosition, pLabel->nTextColor);
     }

@@ -25,7 +25,7 @@ struct MonsterRow {
 
 // The monstats slot of the first monster with the skill (MonsterWithSkill picks the same row).
 int SkillSlot(int nMonster, int nSkill) {
-    const D2MonStatsTxt * pTxt = &D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nMonster];
+    const D2MonStatsTxt * pTxt = &D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats[nMonster];
     for (int k = 0; k < 8; k++) {
         if (pTxt->aSkill[k] == nSkill) {
             return k;
@@ -39,7 +39,7 @@ int SkillSlot(int nMonster, int nSkill) {
 void MonsterModeSweep(int nDistance) {
     FieldPlayer tPlayer(4, "SkillMonMode");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pUnit = tPlayer.Unit();
+    UNIT * pUnit = tPlayer.Unit();
     const std::vector<bool> aBefore = States(pUnit);
     std::vector<MonsterRow> aRows;
     for (int nSkill = 0; nSkill < SkillCount(); nSkill++) {
@@ -51,12 +51,12 @@ void MonsterModeSweep(int nDistance) {
             continue;
         }
         const int nSlot = SkillSlot(nMonster, nSkill);
-        const int nMode = (uint8_t)D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nMonster].aSkMode[nSlot];
+        const int nMode = (uint8_t)D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats[nMonster].aSkMode[nSlot];
         if (nMode <= 1 || nMode >= 0x10) {
             continue;  // a skill used in Neutral or no mode at all: not a cast animation
         }
         d2game_units::UnitScope tScope;
-        D2UnitStrc * pMonster = SpawnNear(pUnit, nMonster, nDistance, 0);
+        UNIT * pMonster = SpawnNear(pUnit, nMonster, nDistance, 0);
         if (!pMonster) {
             continue;
         }
@@ -70,12 +70,12 @@ void MonsterModeSweep(int nDistance) {
         while (t.bStarted && t.nFrames < kMaxFrames) {
             d2game_units::Tick(1);
             t.nFrames++;
-            for (D2UnitStrc * p : d2game_units::UnitsOfType(UNIT_MISSILE)) {
-                if (tSeen.insert(std::make_pair((int)UNIT_MISSILE, p->nUnitGUID)).second) {
+            for (UNIT * p : d2game_units::UnitsOfType(UNIT_MISSILE)) {
+                if (tSeen.insert(std::make_pair((int)UNIT_MISSILE, p->dwId)).second) {
                     t.aMissiles.push_back(p->nClassId);
                 }
             }
-            if (!D2Game::UNIT::SUnit::FindUnitFromTable(Game(), UNIT_MONSTER, pMonster->nUnitGUID) ||
+            if (!D2Game::UNIT::SUnit::FindUnitFromTable(Game(), UNIT_MONSTER, pMonster->dwId) ||
                 pMonster->eAnimMode.eMonsterMode != (eD2MonsterAnimMode)nMode) {
                 t.bLeft = true;
                 break;

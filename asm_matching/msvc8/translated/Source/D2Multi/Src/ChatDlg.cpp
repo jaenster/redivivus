@@ -144,7 +144,7 @@ FORMS_AnimFrameStrc gaMultiLogoAnimFrames[5] = {
 namespace D2Multi { namespace OOGUtilities {
 FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x1b, 0x1d6, 0x50, 0x14 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x14b9,
@@ -155,7 +155,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x6b, 0x1d6, 0x50, 0x14 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x14ba,
@@ -166,7 +166,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0xbb, 0x1d6, 0x50, 0x14 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x14bc,
@@ -177,7 +177,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x1b, 0x1ea, 0x48, 0x14 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x14bb,
@@ -188,7 +188,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x63, 0x1ea, 0x60, 0x14 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x14be,
@@ -199,7 +199,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0xc3, 0x1ea, 0x48, 0x14 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x14bd,
@@ -210,7 +210,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x215, 0x1d5, 0x78, 0x14 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x14c0,
@@ -221,7 +221,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x1
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x217, 0x1ea, 0x50, 0x14 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x14c2,
@@ -232,7 +232,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x1
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x28c, 0x1d5, 0x78, 0x14 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x14c1,
@@ -243,7 +243,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x1
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x266, 0x1ea, 0x50, 0x14 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x14c3,
@@ -254,7 +254,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x1
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x2b5, 0x1ea, 0x50, 0x14 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x14c4,
@@ -265,7 +265,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x2d5, 0x247, 0x19, 0x1e },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -276,7 +276,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x2ef, 0x247, 0x19, 0x1e },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -287,7 +287,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x2d5, 0x210, 0x19, 0x1e },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -298,7 +298,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x2ef, 0x210, 0x19, 0x1e },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -309,7 +309,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Image,
+        /* .neD2FormType = */ D2WIN_IMAGE,
         /* .aParams = */ { 0x91, 0x45, 0x1fe, 0x3c },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -320,7 +320,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Smack,
+        /* .neD2FormType = */ D2WIN_SMACK,
         /* .aParams = */ { 0x91, 0x45, 0x1fe, 0x3c },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -331,7 +331,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x1b, 0x1e0, 0x78, 0x14 },
         /* .nExtraParam = */ 0xd,
         /* .nLabelAsLocaleStringId = */ 0x2b76,
@@ -342,7 +342,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x92, 0x1e0, 0x78, 0x14 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x14bc,
@@ -353,7 +353,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x8f, 0x24c, 0xe6, 0x57 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -364,7 +364,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_AccountList,
+        /* .neD2FormType = */ D2WIN_ACCOUNTLIST,
         /* .aParams = */ { 0x28, 0x24f, 0x2d0, 0x4b },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -375,7 +375,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x1c, 0x19a, 0x162, 0x12a },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -386,7 +386,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x4
     },
     {
-        /* .neD2FormType = */ FORM_EditBox,
+        /* .neD2FormType = */ D2WIN_EDITBOX,
         /* .aParams = */ { 0x1c, 0x1c2, 0x14f, 0x20 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -397,7 +397,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x16
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x1c, 0x8a, 0x162, 0x3c },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -419,7 +419,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Image,
+        /* .neD2FormType = */ D2WIN_IMAGE,
         /* .aParams = */ { 0x19f, 0x1bf, 0x175, 0x175 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -430,7 +430,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x1bf, 0x18e, 0x122, 0x10d },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -452,7 +452,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x18e, 0x1da, 0xc, 0xd },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -463,7 +463,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x4
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x1b6, 0x12c, 0x146, 0x96 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -474,7 +474,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x2
     },
     {
-        /* .neD2FormType = */ FORM_List,
+        /* .neD2FormType = */ D2WIN_LIST,
         /* .aParams = */ { 0x1b6, 0xf0, 0x146, 0x32 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -485,7 +485,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x2
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x1b6, 0xc8, 0x146, 0x32 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -496,7 +496,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x2
     },
     {
-        /* .neD2FormType = */ FORM_List,
+        /* .neD2FormType = */ D2WIN_LIST,
         /* .aParams = */ { 0x1b6, 0xf0, 0x146, 0x32 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -507,7 +507,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x2
     },
     {
-        /* .neD2FormType = */ FORM_Image,
+        /* .neD2FormType = */ D2WIN_IMAGE,
         /* .aParams = */ { 0x10c, 0x15e, 0x108, 0xb0 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -518,7 +518,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x15f, 0x151, 0x60, 0x20 },
         /* .nExtraParam = */ 0xd,
         /* .nLabelAsLocaleStringId = */ 0x13ee,
@@ -529,7 +529,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x2
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x15f, 0x151, 0x60, 0x20 },
         /* .nExtraParam = */ 0xd,
         /* .nLabelAsLocaleStringId = */ 0x13ef,
@@ -540,7 +540,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x2
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x10c, 0x140, 0x108, 0x78 },
         /* .nExtraParam = */ 0xa,
         /* .nLabelAsLocaleStringId = */ 0x8,
@@ -551,7 +551,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x2
     },
     {
-        /* .neD2FormType = */ FORM_Image,
+        /* .neD2FormType = */ D2WIN_IMAGE,
         /* .aParams = */ { 0x9e, 0x1cc, 0x1e5, 0x122 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -562,7 +562,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0xcd, 0x1b8, 0x80, 0x23 },
         /* .nExtraParam = */ 0xd,
         /* .nLabelAsLocaleStringId = */ 0x13ef,
@@ -573,7 +573,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x150, 0x1c6, 0x80, 0x23 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x13ee,
@@ -584,7 +584,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x9e, 0xf0, 0x1e5, 0x28 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -595,7 +595,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x2
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0xac, 0x1a4, 0x1c9, 0xb4 },
         /* .nExtraParam = */ 0xa,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -606,7 +606,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Image,
+        /* .neD2FormType = */ D2WIN_IMAGE,
         /* .aParams = */ { 0x19f, 0x1bf, 0x175, 0x175 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -617,7 +617,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x1f0, 0x6a, 0xc8, 0x16 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -628,7 +628,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x2
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x1ac, 0x79, 0x96, 0xc },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -639,7 +639,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x25a, 0x79, 0x96, 0xc },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -650,7 +650,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x1af, 0xd4, 0xc8, 0xc },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -661,7 +661,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_EditBox,
+        /* .neD2FormType = */ D2WIN_EDITBOX,
         /* .aParams = */ { 0x1b0, 0x94, 0x9b, 0x14 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -672,7 +672,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_EditBox,
+        /* .neD2FormType = */ D2WIN_EDITBOX,
         /* .aParams = */ { 0x25e, 0x94, 0x9b, 0x14 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -683,7 +683,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x1
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x1b0, 0x189, 0xa0, 0xad },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -694,7 +694,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x5
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x252, 0x1b1, 0xac, 0x20 },
         /* .nExtraParam = */ 0xd,
         /* .nLabelAsLocaleStringId = */ 0x141f,
@@ -705,7 +705,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x1d7, 0xb9, 0xf, 0x10 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -716,7 +716,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x2
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x22a, 0xb9, 0xf, 0x10 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -727,7 +727,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x2
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x26e, 0xb9, 0xf, 0x10 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -738,7 +738,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x2
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x2c9, 0xb9, 0xf, 0x10 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -749,7 +749,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x2
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x261, 0x189, 0x8f, 0xc2 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -760,7 +760,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x6
     },
     {
-        /* .neD2FormType = */ FORM_Image,
+        /* .neD2FormType = */ D2WIN_IMAGE,
         /* .aParams = */ { 0x19f, 0x1bf, 0x175, 0x175 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -771,7 +771,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x1f0, 0x72, 0xc8, 0x16 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -782,7 +782,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x2
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x1ab, 0x87, 0x96, 0xc },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -793,7 +793,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x1ab, 0xbb, 0x96, 0xc },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -804,7 +804,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_EditBox,
+        /* .neD2FormType = */ D2WIN_EDITBOX,
         /* .aParams = */ { 0x1b0, 0xa2, 0x9b, 0x14 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -815,7 +815,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_EditBox,
+        /* .neD2FormType = */ D2WIN_EDITBOX,
         /* .aParams = */ { 0x25e, 0xa2, 0x9e, 0x14 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -826,7 +826,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x1b0, 0x18d, 0x141, 0xc8 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -837,7 +837,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x5
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x29f, 0x1b1, 0x60, 0x20 },
         /* .nExtraParam = */ 0xd,
         /* .nLabelAsLocaleStringId = */ 0x13ee,
@@ -848,7 +848,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Image,
+        /* .neD2FormType = */ D2WIN_IMAGE,
         /* .aParams = */ { 0x19f, 0x1bf, 0x175, 0x175 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -859,7 +859,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x1f0, 0x6f, 0xc8, 0x16 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -870,7 +870,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x2
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x1ab, 0x86, 0x96, 0xc },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -881,7 +881,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x1ab, 0xbc, 0x12c, 0xc },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -892,7 +892,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x1ab, 0xf3, 0x12c, 0xc },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -903,7 +903,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x278, 0x132, 0x12c, 0xc },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -914,7 +914,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x10
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x278, 0x156, 0x12c, 0xc },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -925,7 +925,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x10
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x2c1, 0x156, 0x96, 0xc },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -936,7 +936,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_EditBox,
+        /* .neD2FormType = */ D2WIN_EDITBOX,
         /* .aParams = */ { 0x1b0, 0xa2, 0x9e, 0x14 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -947,7 +947,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_EditBox,
+        /* .neD2FormType = */ D2WIN_EDITBOX,
         /* .aParams = */ { 0x1b0, 0xd9, 0x9e, 0x14 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -958,7 +958,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x1
     },
     {
-        /* .neD2FormType = */ FORM_EditBox,
+        /* .neD2FormType = */ D2WIN_EDITBOX,
         /* .aParams = */ { 0x1b0, 0x10c, 0x14d, 0x14 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -969,7 +969,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_EditBox,
+        /* .neD2FormType = */ D2WIN_EDITBOX,
         /* .aParams = */ { 0x291, 0x134, 0x1b, 0x14 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -980,7 +980,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_EditBox,
+        /* .neD2FormType = */ D2WIN_EDITBOX,
         /* .aParams = */ { 0x291, 0x156, 0x1b, 0x14 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -991,7 +991,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x252, 0x1b1, 0xac, 0x20 },
         /* .nExtraParam = */ 0xd,
         /* .nLabelAsLocaleStringId = */ 0x141e,
@@ -1002,7 +1002,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x1af, 0x155, 0xf, 0x10 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1013,7 +1013,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x2
     },
     {
-        /* .neD2FormType = */ FORM_Image,
+        /* .neD2FormType = */ D2WIN_IMAGE,
         /* .aParams = */ { 0x287, 0x15a, 0x21, 0x1a },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1024,7 +1024,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x1ae, 0x17d, 0x10, 0x10 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1035,7 +1035,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x2
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x22b, 0x17d, 0x10, 0x10 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1046,7 +1046,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x2
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x2ba, 0x17d, 0x10, 0x10 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1057,7 +1057,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x2
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x1cb, 0x17c, 0x96, 0xc },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1068,7 +1068,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x243, 0x17c, 0x96, 0xc },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1079,7 +1079,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x2d3, 0x17c, 0x96, 0xc },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1090,7 +1090,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x2a9, 0x128, 0xf, 0xc },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1101,7 +1101,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x2a9, 0x136, 0xf, 0xc },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1112,7 +1112,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x2a9, 0x14c, 0xf, 0xc },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1123,7 +1123,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x2a9, 0x15a, 0xf, 0xc },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1134,7 +1134,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x2a9, 0x15a, 0xf, 0x1a },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1145,7 +1145,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Image,
+        /* .neD2FormType = */ D2WIN_IMAGE,
         /* .aParams = */ { 0x287, 0x137, 0x21, 0x1a },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1156,7 +1156,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x2a9, 0x137, 0xf, 0x1a },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1167,7 +1167,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Image,
+        /* .neD2FormType = */ D2WIN_IMAGE,
         /* .aParams = */ { 0x19f, 0x1bf, 0x175, 0x175 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1178,7 +1178,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x1f0, 0x70, 0xc8, 0x16 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1189,7 +1189,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x2
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x1cf, 0xee, 0x110, 0x20 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x14c6,
@@ -1200,7 +1200,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x1cf, 0xee, 0x110, 0x23 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x678,
@@ -1211,7 +1211,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x1cf, 0xbc, 0x110, 0x20 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x14c5,
@@ -1222,7 +1222,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x1cf, 0x152, 0x110, 0x20 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x276b,
@@ -1233,7 +1233,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x1cf, 0x120, 0x110, 0x20 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x276a,
@@ -1244,7 +1244,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x1b1, 0x1b1, 0x60, 0x20 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x13ef,
@@ -1255,7 +1255,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Image,
+        /* .neD2FormType = */ D2WIN_IMAGE,
         /* .aParams = */ { 0x19f, 0x1bf, 0x175, 0x175 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1266,7 +1266,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x1a5, 0x88, 0x15e, 0x32 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1277,7 +1277,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x2
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x1b2, 0xa2, 0xd9, 0xc },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1288,7 +1288,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x1d4, 0xa2, 0xd9, 0xc },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1299,7 +1299,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x254, 0xa2, 0xd9, 0xc },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1310,7 +1310,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x280, 0xa2, 0xd9, 0xc },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1321,7 +1321,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x2bf, 0xa2, 0xd9, 0xc },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1332,7 +1332,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x1b2, 0x187, 0x139, 0xda },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1343,7 +1343,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x4
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x1b1, 0x1b1, 0x60, 0x20 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x13ef,
@@ -1354,7 +1354,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x1ab, 0x95, 0x55, 0x1d },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1365,7 +1365,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x2
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x201, 0x95, 0x24, 0x1d },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1376,7 +1376,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x2
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x226, 0x95, 0x24, 0x1d },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1387,7 +1387,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x2
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x24b, 0x95, 0x24, 0x1d },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1398,7 +1398,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x2
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x270, 0x95, 0x24, 0x1d },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1409,7 +1409,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x2
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x295, 0x95, 0x24, 0x1d },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1420,7 +1420,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x2
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x2ba, 0x95, 0x24, 0x1d },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1431,7 +1431,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x2
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x2df, 0x95, 0x24, 0x1d },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1442,7 +1442,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x2
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x1ab, 0x9d, 0x55, 0x1d },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1453,7 +1453,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x2
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x201, 0x9d, 0x24, 0x1d },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1464,7 +1464,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x2
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x226, 0x9d, 0x24, 0x1d },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1475,7 +1475,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x2
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x24b, 0x9d, 0x24, 0x1d },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1486,7 +1486,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x2
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x270, 0x9d, 0x24, 0x1d },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1497,7 +1497,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x2
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x295, 0x9d, 0x24, 0x1d },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1508,7 +1508,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x2
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x2ba, 0x9d, 0x24, 0x1d },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1519,7 +1519,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x2
     },
     {
-        /* .neD2FormType = */ FORM_TextBox,
+        /* .neD2FormType = */ D2WIN_TEXTBOX,
         /* .aParams = */ { 0x2df, 0x9d, 0x24, 0x1d },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1530,7 +1530,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x2
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x277, 0x1b1, 0x46, 0x20 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1541,7 +1541,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Button,
+        /* .neD2FormType = */ D2WIN_BUTTON,
         /* .aParams = */ { 0x2bd, 0x1b1, 0x46, 0x20 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1552,7 +1552,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nFlagsOrType = */ 0x0
     },
     {
-        /* .neD2FormType = */ FORM_Timer,
+        /* .neD2FormType = */ D2WIN_TIMER,
         /* .aParams = */ { 0x64, 0x0, 0x0, 0x0 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
@@ -1570,7 +1570,8 @@ static int32_t gnLadderEntryTotal = 0; D2_STATIC_GUARD(gnLadderEntryTotal, "gnLa
 static int32_t gnLadderListRowCount = 0; D2_STATIC_GUARD(gnLadderListRowCount, "gnLadderListRowCount");
 ::D2WinButton * gaChatUserListButtonArray[11] = {0}; D2_GLOBAL_GUARD(gaChatUserListButtonArray, "gaChatUserListButtonArray");
 uint32_t gbChatOptionButtonState = 0; D2_GLOBAL_GUARD(gbChatOptionButtonState, "gbChatOptionButtonState");
-static D2ControlStrc * FORMS_pListEx[32] = {0}; D2_STATIC_GUARD(FORMS_pListEx, "FORMS_pListEx");
+enum { MAX_CHILDREN = 0x20 };
+static D2ControlStrc * FORMS_pListEx[MAX_CHILDREN] = {0}; D2_STATIC_GUARD(FORMS_pListEx, "FORMS_pListEx");
 namespace D2Multi { namespace ChatDlg {
 _RTL_CRITICAL_SECTION gChatDlgCritSect = {0}; D2_GLOBAL_GUARD(gChatDlgCritSect, "D2Multi::ChatDlg::gChatDlgCritSect");
 }} // namespace D2Multi::ChatDlg
@@ -1580,14 +1581,14 @@ char gszOogChatInputBuffer[512] = {0}; D2_GLOBAL_GUARD(gszOogChatInputBuffer, "D
 static char gszLadderCharNameFilter[16] = {0}; D2_STATIC_GUARD(gszLadderCharNameFilter, "gszLadderCharNameFilter");
 static D2ControlStrc * gpCtlLobbyChat[2] = {0}; D2_STATIC_GUARD(gpCtlLobbyChat, "gpCtlLobbyChat");
 D2LobbyControlsStrc gpLobbyForm0 = {0}; D2_GLOBAL_GUARD(gpLobbyForm0, "gpLobbyForm0");
-D2BNetClientCallbacksStrc * pNetworkUnknown = 0; D2_GLOBAL_GUARD(pNetworkUnknown, "pNetworkUnknown");
+D2BNetClientCallbacksStrc * gptComInt = 0; D2_GLOBAL_GUARD(gptComInt, "gptComInt");
 static int gnLadderScrollPageSize = 0; D2_STATIC_GUARD(gnLadderScrollPageSize, "gnLadderScrollPageSize");
 uint32_t ghBannerAdProcess = 0; D2_GLOBAL_GUARD(ghBannerAdProcess, "ghBannerAdProcess");
 // also labelled: gbOogOptionButtonActive
 static char * gapszProfileReadBuffers[3] = {0}; D2_STATIC_GUARD(gapszProfileReadBuffers, "gapszProfileReadBuffers");
 char gszOogReplyCommandBuffer[256] = {0}; D2_GLOBAL_GUARD(gszOogReplyCommandBuffer, "gszOogReplyCommandBuffer");
 static char gaChatDlgHistoryBuffer[10][256] = {0}; D2_STATIC_GUARD(gaChatDlgHistoryBuffer, "gaChatDlgHistoryBuffer");
-static int FORMS_nListExCount = 0; D2_STATIC_GUARD(FORMS_nListExCount, "FORMS_nListExCount");
+static int sgnNumSubChildren = 0; D2_STATIC_GUARD(sgnNumSubChildren, "sgnNumSubChildren");
 static uint32_t gbLadderNewsExpanded = 0; D2_STATIC_GUARD(gbLadderNewsExpanded, "gbLadderNewsExpanded");
 uint32_t gdwGameJoinRequestTick = 0; D2_GLOBAL_GUARD(gdwGameJoinRequestTick, "gdwGameJoinRequestTick");
 static uint32_t gnLadderScrollPos = 0; D2_STATIC_GUARD(gnLadderScrollPos, "gnLadderScrollPos");
@@ -2068,7 +2069,7 @@ BOOL __stdcall LauncherGenerateJoinGameRequestId(D2ControlMsg * pControlMsg) {
 }
 
 // OnPress of the chat-lobby user-list page-back button gpCtlLobbyUserListPrevPageButton: ScrollChannelUserList(-10); returns 1.
-// Provenance: asm 0043d9e0 (RET 4); fpOnPressCallback of form record 0070d060 (FORM_Button), created in CreateAllForms at 0043fce8.
+// Provenance: asm 0043d9e0 (RET 4); fpOnPressCallback of form record 0070d060 (D2WIN_BUTTON), created in CreateAllForms at 0043fce8.
 // 1.14d mac: 002cdcf3
 BOOL __stdcall OnPressUserListPrevPage(D2ControlMsg * pControlMsg) {
     ComCallback::ScrollChannelUserList(-10);
@@ -2076,7 +2077,7 @@ BOOL __stdcall OnPressUserListPrevPage(D2ControlMsg * pControlMsg) {
 }
 
 // OnPress of the chat-lobby user-list page-forward button gpCtlLobbyUserListNextPageButton: ScrollChannelUserList(10); returns 1.
-// Provenance: asm 0043da00 (RET 4); fpOnPressCallback of form record 0070d090 (FORM_Button), created in CreateAllForms at 0043fcf7.
+// Provenance: asm 0043da00 (RET 4); fpOnPressCallback of form record 0070d090 (D2WIN_BUTTON), created in CreateAllForms at 0043fcf7.
 // 1.14d mac: 002cdd0f
 BOOL __stdcall OnPressUserListNextPage(D2ControlMsg * pControlMsg) {
     ComCallback::ScrollChannelUserList(10);
@@ -2084,7 +2085,7 @@ BOOL __stdcall OnPressUserListNextPage(D2ControlMsg * pControlMsg) {
 }
 
 // OnPress of the chat-lobby user-list line-back button gpCtlLobbyUserListPrevLineButton: ScrollChannelUserList(-1); returns 1.
-// Provenance: asm 0043da20 (RET 4); fpOnPressCallback of form record 0070d0c0 (FORM_Button), created in CreateAllForms at 0043fd06.
+// Provenance: asm 0043da20 (RET 4); fpOnPressCallback of form record 0070d0c0 (D2WIN_BUTTON), created in CreateAllForms at 0043fd06.
 // 1.14d mac: 002cdd2b
 BOOL __stdcall OnPressUserListPrevLine(D2ControlMsg * pControlMsg) {
     ComCallback::ScrollChannelUserList(-1);
@@ -2092,7 +2093,7 @@ BOOL __stdcall OnPressUserListPrevLine(D2ControlMsg * pControlMsg) {
 }
 
 // OnPress of the chat-lobby user-list line-forward button gpCtlLobbyUserListNextLineButton: ScrollChannelUserList(1); returns 1.
-// Provenance: asm 0043da30 (RET 4); fpOnPressCallback of form record 0070d0f0 (FORM_Button), created in CreateAllForms at 0043fd15.
+// Provenance: asm 0043da30 (RET 4); fpOnPressCallback of form record 0070d0f0 (D2WIN_BUTTON), created in CreateAllForms at 0043fd15.
 // 1.14d mac: 002cdd47
 BOOL __stdcall OnPressUserListNextLine(D2ControlMsg * pControlMsg) {
     ComCallback::ScrollChannelUserList(1);
@@ -2281,35 +2282,35 @@ static void sLauncherGetDifficultyNameStringId(int32_t nDifficulty, uint16_t * w
     uint16_t* pwszLocaleStr;
     switch (nDifficulty) {
       case 0:
-        pwszLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(0xfab);
+        pwszLocaleStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0xfab);
       D2Lang::Unicode::UNISYS::strcpy(wszText, pwszLocaleStr);
       return;
       case 1:
-        pwszLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(0xfaa);
+        pwszLocaleStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0xfaa);
       D2Lang::Unicode::UNISYS::strcpy(wszText, pwszLocaleStr);
       return;
       case 2:
-        pwszLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(0xfa9);
+        pwszLocaleStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0xfa9);
       D2Lang::Unicode::UNISYS::strcpy(wszText, pwszLocaleStr);
       return;
       case 3:
-        pwszLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(0xfa8);
+        pwszLocaleStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0xfa8);
       D2Lang::Unicode::UNISYS::strcpy(wszText, pwszLocaleStr);
       return;
       case 4:
-        pwszLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(0xfa7);
+        pwszLocaleStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0xfa7);
       D2Lang::Unicode::UNISYS::strcpy(wszText, pwszLocaleStr);
       return;
       case 5:
-        pwszLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(0x2771);
+        pwszLocaleStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2771);
       D2Lang::Unicode::UNISYS::strcpy(wszText, pwszLocaleStr);
       return;
       case 6:
-        pwszLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(0x2772);
+        pwszLocaleStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2772);
       D2Lang::Unicode::UNISYS::strcpy(wszText, pwszLocaleStr);
       return;
       default:
-        pwszLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(0x1507);
+        pwszLocaleStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0x1507);
       D2Lang::Unicode::UNISYS::strcpy(wszText, pwszLocaleStr);
       return;
     }
@@ -2361,30 +2362,30 @@ void __stdcall UIMenuCantTestItBeacuseItCrash() {
     uint8_t nLevel = OOGUtilities::D2IniData_multiplayer->nSelCharLevel;
     sprintf(szText, " %d ", nLevel ? nLevel : 1);
     D2Lang::Unicode::UNISYS::win2Unicode(wszLevel, szText, _countof(aLevel) - 1);
-    D2Lang::Unicode::UNISYS::strcpy(wszLevelLine, D2Lang::StrTable::strtable::GetLocaleString(0xfd9));
+    D2Lang::Unicode::UNISYS::strcpy(wszLevelLine, D2Lang::StrTable::strtable::StrGetStringByIndex(0xfd9));
     D2Lang::Unicode::UNISYS::toUnicode(wszLevelLine, wszLevel);
     D2Lang::Unicode::UNISYS::toUnicode(wszLevelLine, wszClassName);
     D2Win::Src::D2WinTextBox::SetText(gpCtlConfirmDialog, wszLevelLine, 0, false, 0);
-    /* Last Difficulty Setting Completed: */ D2Win::Src::D2WinTextBox::SetText(gpCtlConfirmDialog, D2Lang::StrTable::strtable::GetLocaleString(0x2b74), 0, false, 0);
+    /* Last Difficulty Setting Completed: */ D2Win::Src::D2WinTextBox::SetText(gpCtlConfirmDialog, D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b74), 0, false, 0);
     // codegen-chosen: the status read twice from the record in the switch, without a local
     switch ((OOGUtilities::D2IniData_multiplayer->eCTEMP_eD2PlayerStatus >> 8 & 0x1f) / (OOGUtilities::D2IniData_multiplayer->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Expansion ? 5 : 4)) {
       case 0:
-        /* None */ D2Win::Src::D2WinTextBox::SetText(gpCtlConfirmDialog, D2Lang::StrTable::strtable::GetLocaleString(0x2b75), 0, false, 0);
+        /* None */ D2Win::Src::D2WinTextBox::SetText(gpCtlConfirmDialog, D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b75), 0, false, 0);
         break;
       case 1:
-        /* Normal */ D2Win::Src::D2WinTextBox::SetText(gpCtlConfirmDialog, D2Lang::StrTable::strtable::GetLocaleString(0x1424), 0, false, 0);
+        /* Normal */ D2Win::Src::D2WinTextBox::SetText(gpCtlConfirmDialog, D2Lang::StrTable::strtable::StrGetStringByIndex(0x1424), 0, false, 0);
         break;
       case 2:
-        /* Nightmare */ D2Win::Src::D2WinTextBox::SetText(gpCtlConfirmDialog, D2Lang::StrTable::strtable::GetLocaleString(0x1423), 0, false, 0);
+        /* Nightmare */ D2Win::Src::D2WinTextBox::SetText(gpCtlConfirmDialog, D2Lang::StrTable::strtable::StrGetStringByIndex(0x1423), 0, false, 0);
         break;
       default:
-        /* Hell */ D2Win::Src::D2WinTextBox::SetText(gpCtlConfirmDialog, D2Lang::StrTable::strtable::GetLocaleString(0x1422), 0, false, 0);
+        /* Hell */ D2Win::Src::D2WinTextBox::SetText(gpCtlConfirmDialog, D2Lang::StrTable::strtable::StrGetStringByIndex(0x1422), 0, false, 0);
         break;
     }
 
     BattleNetNews = (::D2WinTextBox*)D2Win::Src::D2WinMain::FormsCreateAnyForm(OOGUtilities::gaPredefinedForms_b + 0x17);
     if (BattleNetNews) {
-      /* Battle.net News Updates */ D2Win::Src::D2WinTextBox::SetText(BattleNetNews, D2Lang::StrTable::strtable::GetLocaleString(0x2b73), 3, false, 0);
+      /* Battle.net News Updates */ D2Win::Src::D2WinTextBox::SetText(BattleNetNews, D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b73), 3, false, 0);
     }
 }
 
@@ -2814,31 +2815,31 @@ BOOL __stdcall DetectCDKeyInString(char * szText) {
 
 // 1.14d mac: 002d2da5
 static D2ControlStrc * sFormsCreateAnyFormFromListEx(int32_t nFormIndex) {
-    if (FORMS_nListExCount >= 0x20) {
+    if (sgnNumSubChildren >= MAX_CHILDREN) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1475);
       exit(-1);
     }
 
     D2ControlStrc* pForm = D2Win::Src::D2WinMain::FormsCreateAnyForm(OOGUtilities::gaPredefinedForms_b + nFormIndex);
-    FORMS_pListEx[FORMS_nListExCount] = pForm;
-    FORMS_nListExCount++;
+    FORMS_pListEx[sgnNumSubChildren] = pForm;
+    sgnNumSubChildren++;
     return pForm;
 }
 
 // 1.14d mac: 002ceab7
 void __stdcall FormsFreeListEx() {
     int nIndex = 0;
-    if (FORMS_nListExCount > 0) {
+    if (sgnNumSubChildren > 0) {
       D2ControlStrc** pForm;
       pForm = FORMS_pListEx;
       do {
         D2Win::Src::D2WinMain::FormsFreeAnyForm(pForm);
         nIndex++;
         pForm++;
-      } while (nIndex < FORMS_nListExCount);
+      } while (nIndex < sgnNumSubChildren);
     }
 
-    FORMS_nListExCount = 0;
+    sgnNumSubChildren = 0;
     D2Win::Src::D2WinMain::ControlSetEscapeButton(gpLobbyForm0.pCtlLobbyGameModePanel);
     gdwGameJoinRequestTick = 0;
 }
@@ -2880,7 +2881,7 @@ BOOL __stdcall InvokeCallbackIfSet(D2ControlMsg * pControlMsg) {
 void __stdcall OpenLadderTypeMenu() {
     sFormsCreateAnyFormFromListEx(0x5d);
     ::D2WinTextBox* pTextBox = (::D2WinTextBox*)sFormsCreateAnyFormFromListEx(0x5e);
-    uint16_t* pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x14c5);
+    uint16_t* pwszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(0x14c5);
     D2Win::Src::D2WinImage::SetTextW(pTextBox, pwszLabel);
     sFormsCreateAnyFormFromListEx(0x5f);
     sFormsCreateAnyFormFromListEx(0x61);
@@ -2997,7 +2998,7 @@ void __stdcall UIMenuLadderBoardPrintClassButtonLabels() {
     gpCtlLadderBtnOverall = (::D2WinButton*)sFormsCreateAnyFormFromListEx(0x6e);
     D2Win::Src::D2WinButton::SetPressed(gpCtlLadderBtnOverall, 1);
     ::D2WinTextBox* pTextBox = (::D2WinTextBox*)sFormsCreateAnyFormFromListEx(0x76);
-    uint16_t* pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x14ce);
+    uint16_t* pwszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(0x14ce);
     D2Win::Src::D2WinImage::SetTextW(pTextBox, pwszLabel);
     gpCtlLadderBtnAmazon = (::D2WinButton*)sFormsCreateAnyFormFromListEx(0x6f);
     D2Win::Src::D2WinButton::SetPressed(gpCtlLadderBtnAmazon, 0);
@@ -3286,7 +3287,7 @@ int __stdcall PollUserProfileReply(int nFrameIndex) {
     anBufferSizes[0] = 8;
     anBufferSizes[1] = 0x28;
     anBufferSizes[2] = 200;
-    int bReplyStored = pNetworkUnknown->pfnGetStoredReadUserData(3, 1, gapszProfileReadBuffers, anBufferSizes);
+    int bReplyStored = gptComInt->pfnGetStoredReadUserData(3, 1, gapszProfileReadBuffers, anBufferSizes);
     if (bReplyStored || gbChatOptionButtonState) {
       D2Win::Src::D2WinMain::ClearMessageLoopFlag();
     }
@@ -3299,7 +3300,7 @@ uint32_t __fastcall SendProfileData(char * szAccount, char * szSex, char * szLoc
     aszProfileValues[1] = szLocation;
     aszProfileValues[0] = szSex;
     aszProfileValues[2] = szDescription;
-    uint32_t nResult = pNetworkUnknown->pfnSendWriteUserData(szAccount, 3, gaszChatDlgProfileKeys, aszProfileValues);
+    uint32_t nResult = gptComInt->pfnSendWriteUserData(szAccount, 3, gaszChatDlgProfileKeys, aszProfileValues);
     return nResult;
 }
 
@@ -3315,26 +3316,26 @@ BOOL __stdcall ToggleLadderNews(D2ControlMsg * pControlMsg) {
     if (gbLadderNewsExpanded) {
       D2Win::Src::D2WinButton::SetImageIndex(gpCtlLobbyLadderNewsToggle, 0);
       gbLadderNewsExpanded = 0;
-      CHATDLG_PrintChatText(D2Lang::StrTable::strtable::GetLocaleString(0x14d7), 0xb);
+      CHATDLG_PrintChatText(D2Lang::StrTable::strtable::StrGetStringByIndex(0x14d7), 0xb);
     } else {
       D2Win::Src::D2WinButton::SetImageIndex(gpCtlLobbyLadderNewsToggle, 2);
       gbLadderNewsExpanded = 1;
       if (rand() % 1000 == 0) {
-        CHATDLG_PrintChatText(D2Lang::StrTable::strtable::GetLocaleString(0x14d8), 0xb);
+        CHATDLG_PrintChatText(D2Lang::StrTable::strtable::StrGetStringByIndex(0x14d8), 0xb);
       } else if (rand() % 1000 == 0 && rand() % 1000 == 0) {
         uint16_t awszMessage[20];
         Fog::File::CONTAINER_InitializeBuffer(awszMessage, 2, 0x14, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
         D2Lang::toUnicode(awszMessage, "Moooooooo!", 0xc);
         CHATDLG_PrintChatText(awszMessage, 9);
       } else {
-        CHATDLG_PrintChatText(D2Lang::StrTable::strtable::GetLocaleString(0x14d6), 0xb);
+        CHATDLG_PrintChatText(D2Lang::StrTable::strtable::StrGetStringByIndex(0x14d6), 0xb);
       }
     }
 
     return 1;
 }
 
-// OnPress handler of the chat-commands dialog button (form record 0070ea70, FORM_Button, string 0x13ee, created by UIMenuDialogWindowChatCommands): calls FreeChatCommandsDialog; returns 1.
+// OnPress handler of the chat-commands dialog button (form record 0070ea70, D2WIN_BUTTON, string 0x13ee, created by UIMenuDialogWindowChatCommands): calls FreeChatCommandsDialog; returns 1.
 // Provenance: 1.14d asm 0043f720 CALL 00444e20; MOV EAX,1; RET 4.
 // 1.14d mac: 002ce985
 BOOL __stdcall OnPressChatCommandsOK(D2ControlMsg * pControlMsg) {
@@ -3494,8 +3495,8 @@ int __stdcall HandleTabCompletion(::D2WinEditBox * pEditBox, int nSize, char * s
       char szArgPrefix[256];
       char szArgRemainder[256];
       uint16_t* pwszInput = D2Win::Src::D2WinEditBox::FormsTextInputGetValue(&gpChatDlgInputEditBox->sControl);
-      if (pwszInput && gpCurrentChatRoomContext) {
-        OOGUtilities::CopyChannelName(gpCurrentChatRoomContext->szUsername, szChannelName);
+      if (pwszInput && gptSelectedUnit) {
+        OOGUtilities::CopyChannelName(gptSelectedUnit->szUsername, szChannelName);
         uint16_t wszResult[256];
         Fog::File::CONTAINER_InitializeBuffer(wszResult, 2, 0x100, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
         D2Lang::Unicode::UNISYS::WideToMultiByte(szInputText, pwszInput, 0x100);
@@ -3642,7 +3643,7 @@ uint32_t __fastcall CreateGame(mcp0x03data * pMcpData, char * szServerIp) {
       }
 
       OOGUtilities::gpChatFormList = 0;
-      /* No new games can be created right now, Please Join a game or try later. */ pwszError = D2Lang::StrTable::strtable::GetLocaleString(0x2b0c);
+      /* No new games can be created right now, Please Join a game or try later. */ pwszError = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b0c);
       UIMenuDrawSpecificJoinGameError(pwszError, OOGUtilities::DisableControlCallback);
       return 0;
     }
@@ -3677,7 +3678,7 @@ BOOL __fastcall JoinGame(int16_t nJoinId, char * szGameName, char * szPassword, 
       }
 
       OOGUtilities::gpChatFormList = 0;
-      UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x1413), OOGUtilities::DisableControlCallback);
+      UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1413), OOGUtilities::DisableControlCallback);
       return FALSE;
     }
 
@@ -3737,7 +3738,7 @@ void __fastcall UIMenuPrintSmallTitleOnCenterScreen(uint16_t * wszText, ChatDlgC
 }
 
 // OnPress handler: UpdateButtonVisibility, then FreeAllForms; returns 1.
-// Provenance: asm 00440240 (RET 4); fpOnPressCallback of form record 0070e110 (FORM_Button, string 0x13ef), gaPredefinedForms_b[100], the CANCEL shared by OpenCreateGameDialog, OpenChannelDialog, UIMenuJoinGame and OpenLadderTypeMenu (form 0x64).
+// Provenance: asm 00440240 (RET 4); fpOnPressCallback of form record 0070e110 (D2WIN_BUTTON, string 0x13ef), gaPredefinedForms_b[100], the CANCEL shared by OpenCreateGameDialog, OpenChannelDialog, UIMenuJoinGame and OpenLadderTypeMenu (form 0x64).
 // 1.14d mac: 002ce458
 BOOL __stdcall OnPressCloseDialog(D2ControlMsg * pControlMsg) {
     UpdateButtonVisibility();
@@ -3745,7 +3746,7 @@ BOOL __stdcall OnPressCloseDialog(D2ControlMsg * pControlMsg) {
     return 1;
 }
 
-// OnPress handler of the ladder-board button gaPredefinedForms_b[0x6d] (0070e2c0, FORM_Button, string 0x13ef), created by UIMenuLadderBoardPrintClassesAndTableHeaders: releases gpCtlLobbyChannelButton, gpCtlLobbyCreateButton and gpCtlLobbyJoinButton, destroys the chat forms (FreeAllForms) and reopens the ladder type menu (OpenLadderTypeMenu); returns 1.
+// OnPress handler of the ladder-board button gaPredefinedForms_b[0x6d] (0070e2c0, D2WIN_BUTTON, string 0x13ef), created by UIMenuLadderBoardPrintClassesAndTableHeaders: releases gpCtlLobbyChannelButton, gpCtlLobbyCreateButton and gpCtlLobbyJoinButton, destroys the chat forms (FreeAllForms) and reopens the ladder type menu (OpenLadderTypeMenu); returns 1.
 // Provenance: asm 00440260 (RET 4); sFormsCreateAnyFormFromListEx(0x6d) at 004406fb.
 // 1.14d mac: 002ce472
 BOOL __stdcall OnPressCloseLadderBoard(D2ControlMsg * pControlMsg) {
@@ -3780,7 +3781,7 @@ BOOL __stdcall UpdateChatRoomList() {
     return 0;
 }
 
-// Callback of the FORM_Timer record gaPredefinedForms_b[0x80] (0070e650), created by UIMenuLadderBoardPrintClassesAndTableHeaders: once gdwLadderRankRequestTimeout has passed and the ladder board text box exists, if the chat-room list changed (UpdateChatRoomList) or a filter change is pending and the selection moved, sends MCP 0x11 RequestLadderData for the selected rank and throttles the next request by 1000 ms; returns 1.
+// Callback of the D2WIN_TIMER record gaPredefinedForms_b[0x80] (0070e650), created by UIMenuLadderBoardPrintClassesAndTableHeaders: once gdwLadderRankRequestTimeout has passed and the ladder board text box exists, if the chat-room list changed (UpdateChatRoomList) or a filter change is pending and the selection moved, sends MCP 0x11 RequestLadderData for the selected rank and throttles the next request by 1000 ms; returns 1.
 // Provenance: 1.14d asm 00440350, called as fpOnPress by D2WinTimer DrawEx 004fd8d2.
 // 1.14d mac: 002ce8eb
 BOOL __stdcall OnTimerRequestLadderData(D2ControlMsg * pControlMsg) {
@@ -3920,22 +3921,22 @@ void __stdcall UIMenuLadderBoardPrintClassesAndTableHeaders() {
     ::D2WinTextBox* pHeaderBox = (::D2WinTextBox*)sFormsCreateAnyFormFromListEx(0x67);
     uint16_t* pwszLabel;
     if (D2Lang::StrTable::strtable::GetLanguageCode() == 3) {
-      pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x2b54);
+      pwszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b54);
     } else {
-      pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x14c8);
+      pwszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(0x14c8);
     }
     D2Win::Src::D2WinImage::SetTextW(pHeaderBox, pwszLabel);
     pHeaderBox = (::D2WinTextBox*)sFormsCreateAnyFormFromListEx(0x68);
-    pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x14c9);
+    pwszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(0x14c9);
     D2Win::Src::D2WinImage::SetTextW(pHeaderBox, pwszLabel);
     pHeaderBox = (::D2WinTextBox*)sFormsCreateAnyFormFromListEx(0x69);
-    pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x14ca);
+    pwszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(0x14ca);
     D2Win::Src::D2WinImage::SetTextW(pHeaderBox, pwszLabel);
     pHeaderBox = (::D2WinTextBox*)sFormsCreateAnyFormFromListEx(0x6b);
-    pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x14cc);
+    pwszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(0x14cc);
     D2Win::Src::D2WinImage::SetTextW(pHeaderBox, pwszLabel);
     pHeaderBox = (::D2WinTextBox*)sFormsCreateAnyFormFromListEx(0x6a);
-    pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0xfd9);
+    pwszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(0xfd9);
     D2Win::Src::D2WinImage::SetTextW(pHeaderBox, pwszLabel);
     g_pLadderBoardTextBox = (::D2WinTextBox*)sFormsCreateAnyFormFromListEx(0x6c);
     D2Win::Src::D2WinTextBox::SetScrollbarStyle(g_pLadderBoardTextBox, 0x10);
@@ -3974,7 +3975,7 @@ void __stdcall OpenLadderClassicSoftcore() {
       int32_t nHasPeer;
       nHasPeer = D2MCPClient::McpConnect::HasPeerName();
       if (!nHasPeer) {
-        pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x1413);
+        pwszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(0x1413);
         UIMenuDrawSpecificJoinGameError(pwszLabel, nullptr);
         return;
       }
@@ -3982,7 +3983,7 @@ void __stdcall OpenLadderClassicSoftcore() {
 
     sFormsCreateAnyFormFromListEx(0x65);
     ::D2WinTextBox* pHeaderBox = (::D2WinTextBox*)sFormsCreateAnyFormFromListEx(0x66);
-    pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x14c5);
+    pwszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(0x14c5);
     D2Win::Src::D2WinImage::SetTextW(pHeaderBox, pwszLabel);
     UIMenuLadderBoardPrintClassesAndTableHeaders();
     gnLadderScrollPos = -2;
@@ -4010,7 +4011,7 @@ void __stdcall OpenLadderClassicHardcore() {
       int32_t nHasPeer;
       nHasPeer = D2MCPClient::McpConnect::HasPeerName();
       if (!nHasPeer) {
-        pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x1413);
+        pwszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(0x1413);
         UIMenuDrawSpecificJoinGameError(pwszLabel, nullptr);
         return;
       }
@@ -4018,7 +4019,7 @@ void __stdcall OpenLadderClassicHardcore() {
 
     sFormsCreateAnyFormFromListEx(0x65);
     ::D2WinTextBox* pHeaderBox = (::D2WinTextBox*)sFormsCreateAnyFormFromListEx(0x66);
-    pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x14c6);
+    pwszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(0x14c6);
     D2Win::Src::D2WinImage::SetTextW(pHeaderBox, pwszLabel);
     UIMenuLadderBoardPrintClassesAndTableHeaders();
     gnLadderScrollPos = -2;
@@ -4046,7 +4047,7 @@ void __stdcall OpenLadderExpansionSoftcore() {
       int32_t nHasPeer;
       nHasPeer = D2MCPClient::McpConnect::HasPeerName();
       if (!nHasPeer) {
-        pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x1413);
+        pwszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(0x1413);
         UIMenuDrawSpecificJoinGameError(pwszLabel, nullptr);
         return;
       }
@@ -4054,7 +4055,7 @@ void __stdcall OpenLadderExpansionSoftcore() {
 
     sFormsCreateAnyFormFromListEx(0x65);
     ::D2WinTextBox* pHeaderBox = (::D2WinTextBox*)sFormsCreateAnyFormFromListEx(0x66);
-    pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x276a);
+    pwszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(0x276a);
     D2Win::Src::D2WinImage::SetTextW(pHeaderBox, pwszLabel);
     UIMenuLadderBoardPrintClassesAndTableHeaders();
     gnLadderScrollPos = -2;
@@ -4082,7 +4083,7 @@ void __stdcall OpenLadderExpansionHardcore() {
       int32_t nHasPeer;
       nHasPeer = D2MCPClient::McpConnect::HasPeerName();
       if (!nHasPeer) {
-        pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x1413);
+        pwszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(0x1413);
         UIMenuDrawSpecificJoinGameError(pwszLabel, nullptr);
         return;
       }
@@ -4090,7 +4091,7 @@ void __stdcall OpenLadderExpansionHardcore() {
 
     sFormsCreateAnyFormFromListEx(0x65);
     ::D2WinTextBox* pHeaderBox = (::D2WinTextBox*)sFormsCreateAnyFormFromListEx(0x66);
-    pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x276b);
+    pwszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(0x276b);
     D2Win::Src::D2WinImage::SetTextW(pHeaderBox, pwszLabel);
     UIMenuLadderBoardPrintClassesAndTableHeaders();
     gnLadderScrollPos = -2;
@@ -4140,9 +4141,9 @@ uint32_t __fastcall ReadUserProfile(char * szAccount, char * szSex, char * szLoc
     gapszProfileReadBuffers[1] = szLocation;
     gapszProfileReadBuffers[0] = szSex;
     gapszProfileReadBuffers[2] = szDescription;
-    pNetworkUnknown->pfnSendReadUserData(szAccount, 3, 1, gaszChatDlgProfileKeys);
+    gptComInt->pfnSendReadUserData(szAccount, 3, 1, gaszChatDlgProfileKeys);
     gbChatOptionButtonState = 0;
-    uint16_t* pwszTitle = D2Lang::StrTable::strtable::GetLocaleString(0x147b);
+    uint16_t* pwszTitle = D2Lang::StrTable::strtable::StrGetStringByIndex(0x147b);
     UIMenuPrintSmallTitleOnCenterScreen(pwszTitle, (ChatDlgCallback)OOG::ChatDlg::PrintCallbackSetFlag);
     D2Win::Src::D2WinMain::MessagePump(PollUserProfileReply);
     FormsFreeListEx();
@@ -4199,7 +4200,7 @@ namespace D2Multi {
 
 // 1.14d mac: 002cdcb0
 BOOL __stdcall ChatDlgShowGatewaySelectTitle(D2ControlMsg * pControlMsg) {
-    uint16_t* wszText = D2Lang::StrTable::strtable::GetLocaleString(0x147b);
+    uint16_t* wszText = D2Lang::StrTable::strtable::StrGetStringByIndex(0x147b);
     ChatDlg::UIMenuPrintSmallTitleOnCenterScreen(wszText, nullptr);
     gnOpenBNetMode = 4;
     D2Win::Src::D2WinMain::ClearMessageLoopFlag();
@@ -4219,18 +4220,18 @@ namespace D2Multi { namespace OOGUtilities {
 // 1.14d mac: 002cdd63
 int __stdcall OpenBrowserWithURL(D2ControlMsg * pControlMsg) {
     char* pszUrl;
-    pszUrl = pNetworkUnknown->pfnSendQueryAdURL(ghBannerAdProcess);
+    pszUrl = gptComInt->pfnSendQueryAdURL(ghBannerAdProcess);
     if (!pszUrl || !*pszUrl) {
       return 1;
     }
 
     if (::STORM_LaunchURL(pszUrl)) {
-      pNetworkUnknown->pfnSendClickAd(ghBannerAdProcess, 1);
-      ChatDlg::UIMenuDrawTitleOnCenterSmaller(D2Lang::StrTable::strtable::GetLocaleString(0x14dc), nullptr);
+      gptComInt->pfnSendClickAd(ghBannerAdProcess, 1);
+      ChatDlg::UIMenuDrawTitleOnCenterSmaller(D2Lang::StrTable::strtable::StrGetStringByIndex(0x14dc), nullptr);
       return 0;
     }
 
-    pNetworkUnknown->pfnSendClickAd(ghBannerAdProcess, 0);
+    gptComInt->pfnSendClickAd(ghBannerAdProcess, 0);
     return 1;
 }
 #else
@@ -4243,7 +4244,7 @@ int __stdcall OpenBrowserWithURL(D2ControlMsg * pControlMsg) {
     _PROCESS_INFORMATION sProcessInfo;
     DWORD dwBytesRead;
     char* pszUrl;
-    pszUrl = pNetworkUnknown->pfnSendQueryAdURL(ghBannerAdProcess);
+    pszUrl = gptComInt->pfnSendQueryAdURL(ghBannerAdProcess);
     if (!pszUrl) {
       return 1;
     }
@@ -4272,9 +4273,9 @@ int __stdcall OpenBrowserWithURL(D2ControlMsg * pControlMsg) {
     }
 
     if (!bLaunched) {
-      ChatDlg::UIMenuDrawTitleOnCenterSmaller(D2Lang::StrTable::strtable::GetLocaleString(0x14dc), nullptr);
+      ChatDlg::UIMenuDrawTitleOnCenterSmaller(D2Lang::StrTable::strtable::StrGetStringByIndex(0x14dc), nullptr);
     }
-    pNetworkUnknown->pfnSendClickAd(ghBannerAdProcess, (uint32_t)!bLaunched);
+    gptComInt->pfnSendClickAd(ghBannerAdProcess, (uint32_t)!bLaunched);
     return 1;
 }
 #endif
@@ -4287,13 +4288,13 @@ void __stdcall OpenChannelDialog() {
     uint8_t* pbCmpB;
     gpCtlChannelDlgBackground = D2Win::Src::D2WinMain::FormsCreateAnyForm(gaPredefinedForms_b + 0x38);
     gpCtlChannelDlgTitle = (::D2WinTextBox*)D2Win::Src::D2WinMain::FormsCreateAnyForm(gaPredefinedForms_b + 0x39);
-    uint16_t* pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x148d);
+    uint16_t* pwszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(0x148d);
     D2Win::Src::D2WinImage::SetTextW(gpCtlChannelDlgTitle, pwszLabel);
     gpCtlChannelNameLabel = (::D2WinTextBox*)D2Win::Src::D2WinMain::FormsCreateAnyForm(gaPredefinedForms_b + 0x3a);
-    pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x148e);
+    pwszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(0x148e);
     D2Win::Src::D2WinImage::SetTextW(gpCtlChannelNameLabel, pwszLabel);
     gpCtlChannelListLabel = (::D2WinTextBox*)D2Win::Src::D2WinMain::FormsCreateAnyForm(gaPredefinedForms_b + 0x3b);
-    pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x148f);
+    pwszLabel = D2Lang::StrTable::strtable::StrGetStringByIndex(0x148f);
     D2Win::Src::D2WinImage::SetTextW(gpCtlChannelListLabel, pwszLabel);
     gpCtlChannelOkButton = D2Win::Src::D2WinMain::FormsCreateAnyForm(gaPredefinedForms_b + 0x3f);
     gpCtlChannelDlgCancelButton = D2Win::Src::D2WinMain::FormsCreateAnyForm(gaPredefinedForms_b + 100);
@@ -4303,7 +4304,7 @@ void __stdcall OpenChannelDialog() {
     D2Win::Src::D2WinEditBox::SetFilterCallback(gpCtlChannelNameEditBox, EditboxCallbackD2WinTextBoxSetSelectedLine);
     D2Win::Src::D2WinEditBox::SetChangeCallback(gpCtlChannelNameEditBox, ChatDlg::EditboxCallbackChatDlgUpdateChannelOkButtonState);
     gpCtlChannelList = (::D2WinTextBox*)D2Win::Src::D2WinMain::FormsCreateAnyForm(gaPredefinedForms_b + 0x3e);
-    uint8_t* pbChannelList = (uint8_t*)pNetworkUnknown->pfnSendGetChannelList((uint8_t)(char)D2IniData_multiplayer->eCTEMP_eD2PlayerStatus & 0x20);
+    uint8_t* pbChannelList = (uint8_t*)gptComInt->pfnSendGetChannelList((uint8_t)(char)D2IniData_multiplayer->eCTEMP_eD2PlayerStatus & 0x20);
     if (D2IniData_multiplayer->szFirstChannel[0]) {
       D2Win::Src::D2WinTextBox::SetTextFromAnsiSimple(gpCtlChannelList, D2IniData_multiplayer->szFirstChannel);
     }
@@ -4346,7 +4347,7 @@ void __stdcall OpenChannelDialog() {
 
 // 1.14d mac: 002cffdc
 void __fastcall JoinChannelAndFreeForms(char * szChannelName) {
-    pNetworkUnknown->pfnSendJoinChannel(szChannelName, 0, 0);
+    gptComInt->pfnSendJoinChannel(szChannelName, 0, 0);
     ChatDlg::FreeAllForms();
     D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyChannelButton, 0);
     D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyCreateButton, 0);
@@ -4375,13 +4376,13 @@ int __stdcall JoinChannelFromInput(D2ControlStrc * dwUnused) {
 // 1.14d mac: 002cddf2
 int __stdcall JoinDefaultChannel(D2ControlMsg * pControlMsg) {
     char szDefaultChannel[32];
-    BOOL nIsConnected = pNetworkUnknown->pfnIsSocketConnected();
+    BOOL nIsConnected = gptComInt->pfnIsSocketConnected();
     if (!nIsConnected) {
       uint16_t* wszTitle;
-      wszTitle = D2Lang::StrTable::strtable::GetLocaleString(0x14e7);
+      wszTitle = D2Lang::StrTable::strtable::StrGetStringByIndex(0x14e7);
       ChatDlg::UIMenuDrawTitleOnCenterSmaller(wszTitle, OOG::DrawCallbackSetModeAndClearMsgLoop);
     } else {
-      pNetworkUnknown->pfnNewsShutdown();
+      gptComInt->pfnNewsShutdown();
       ChatDlg::EnqueueClearMessage();
       ChatDlg::CreateAllForms();
       int32_t bRegLoaded = Storm::Source::SReg::SRegLoadString("Diablo II", "Default Channel", 0, szDefaultChannel, sizeof(szDefaultChannel));
@@ -4448,13 +4449,13 @@ void __stdcall AbleToJoinGameOrBanned(int32_t bBanned) {
       int32_t bHasPeer;
       bHasPeer = D2MCPClient::McpConnect::HasPeerName();
       if (!bHasPeer) {
-        /*  Lost Connection to battle.net. */ pwszMessage = D2Lang::StrTable::strtable::GetLocaleString(0x14e7);
+        /*  Lost Connection to battle.net. */ pwszMessage = D2Lang::StrTable::strtable::StrGetStringByIndex(0x14e7);
         ChatDlg::UIMenuDrawTitleOnCenterSmaller(pwszMessage, OOG::DrawCallbackSetModeAndClearMsgLoop);
         return;
       }
 
       gpChatFormList = 0;
-      /* No new games can be created right now, Please Join a game or try later. */ pwszMessage = D2Lang::StrTable::strtable::GetLocaleString(0x2b0c);
+      /* No new games can be created right now, Please Join a game or try later. */ pwszMessage = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b0c);
       ChatDlg::UIMenuDrawSpecificJoinGameError(pwszMessage, DisableControlCallback);
       if (pGameListCache) {
         D2Win::Src::D2WinMain::SetControlActive(&pGameListCache->sControl, 0);
@@ -4512,7 +4513,7 @@ int __stdcall JoinOrCreateGame(DWORD dwUnused) {
       if (GetTickCount() - gdwGameJoinRequestTick > 30000) {
         gpChatFormList = 0;
         /* Join Failed */
-        ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x1415), nullptr);
+        ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1415), nullptr);
         gdwGameJoinRequestTick = 0;
       }
     }
@@ -4573,7 +4574,7 @@ int __stdcall JoinOrCreateGame(DWORD dwUnused) {
                   } while (cIpChar != '\0');
 
                   gnOpenBNetMode = 1;
-                  pNetworkUnknown->pfnSendNotifyJoin(D2IniData_multiplayer->szGAMENAME, D2IniData_multiplayer->szGamePassword);
+                  gptComInt->pfnSendNotifyJoin(D2IniData_multiplayer->szGAMENAME, D2IniData_multiplayer->szGamePassword);
                   D2Win::Src::D2WinMain::SetCursorDC6(nullptr);
                   D2Win::Src::D2WinMain::ClearMessageLoopFlag();
                   return 1;
@@ -4581,72 +4582,72 @@ int __stdcall JoinOrCreateGame(DWORD dwUnused) {
                 case 0x2a:
                   gpChatFormList = 0;
                   /* Game does not exist. */
-                  ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x1427), DisableControlCallback);
+                  ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1427), DisableControlCallback);
                   break;
                 case 0x29:
                   gpChatFormList = 0;
                   /* Game name and password don't match. */
-                  ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x1428), DisableControlCallback);
+                  ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1428), DisableControlCallback);
                   break;
                 case 0x2b:
                   gpChatFormList = 0;
                   /* Game is Full. */
-                  ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x1429), DisableControlCallback);
+                  ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1429), DisableControlCallback);
                   break;
                 case 0x2c:
                   gpChatFormList = 0;
                   /* You do not meet the level restrictions for this game. */
-                  ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x142a), DisableControlCallback);
+                  ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::StrGetStringByIndex(0x142a), DisableControlCallback);
                   break;
                 case 0x73:
                   gpChatFormList = 0;
                   if (D2IniData_multiplayer->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Expansion) {
                     /* Your character must kill Baal to play in a Nightmare game. */
-                    ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x5522), DisableControlCallback);
+                    ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::StrGetStringByIndex(0x5522), DisableControlCallback);
                   } else {
                     /* Your character must kill Diablo to play in a Nightmare game. */
-                    ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x14f4), DisableControlCallback);
+                    ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::StrGetStringByIndex(0x14f4), DisableControlCallback);
                   }
                   break;
                 case 0x74:
                   gpChatFormList = 0;
                   if (D2IniData_multiplayer->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Expansion) {
                     /* Your character must kill Baal in Nightmare difficulty to play in a Hell game. */
-                    ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x5521), DisableControlCallback);
+                    ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::StrGetStringByIndex(0x5521), DisableControlCallback);
                   } else {
                     /* Your character must kill Diablo in Nightmare difficulty to play in a Hell game. */
-                    ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x14f3), DisableControlCallback);
+                    ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::StrGetStringByIndex(0x14f3), DisableControlCallback);
                   }
                   break;
                 case 0x7d:
                   gpChatFormList = 0;
                   if (D2IniData_multiplayer->isLadder) {
                     /* A Non-Ladder character cannot join a game created by a Ladder character. */
-                    ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x2ab1), DisableControlCallback);
+                    ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::StrGetStringByIndex(0x2ab1), DisableControlCallback);
                   } else {
                     /* A Ladder character cannot join a game created by a Non-Ladder character. */
-                    ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x2ab2), DisableControlCallback);
+                    ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::StrGetStringByIndex(0x2ab2), DisableControlCallback);
                   }
                   break;
                 case 0x71:
                   gpChatFormList = 0;
                   /* Hardcore and Normal Characters may not be in the same game. */
-                  ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x1426), DisableControlCallback);
+                  ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1426), DisableControlCallback);
                   break;
                 case 0x78:
                   gpChatFormList = 0;
                   /* A Diablo II character cannot join a game created by a Diablo II Expansion character. */
-                  ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x2775), DisableControlCallback);
+                  ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::StrGetStringByIndex(0x2775), DisableControlCallback);
                   break;
                 case 0x79:
                   gpChatFormList = 0;
                   /* A Diablo II Expansion character cannot join a game created by a Diablo II character. */
-                  ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x2776), DisableControlCallback);
+                  ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::StrGetStringByIndex(0x2776), DisableControlCallback);
                   break;
                 default:
                   gpChatFormList = 0;
                   /* Join Failed */
-                  ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x1415), DisableControlCallback);
+                  ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1415), DisableControlCallback);
                   break;
               }
             }
@@ -4666,27 +4667,27 @@ int __stdcall JoinOrCreateGame(DWORD dwUnused) {
 
                   D2MCPClient::McpConnect::SendJoinGame(D2IniData_multiplayer->szGAMENAME, D2IniData_multiplayer->szGamePassword, CreateJoinGameRequestId);
                   LastGameRequestId = CreateJoinGameRequestId;
-                  pNetworkUnknown->pfnSendStartAdvEx3(D2IniData_multiplayer->szGAMENAME, D2IniData_multiplayer->szGamePassword, "", 0);
+                  gptComInt->pfnSendStartAdvEx3(D2IniData_multiplayer->szGAMENAME, D2IniData_multiplayer->szGamePassword, "", 0);
                   break;
                 case 0x1e:
                   gpChatFormList = 0;
                   /* Invalid Game Name */
-                  ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x1411), DisableControlCallback);
+                  ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1411), DisableControlCallback);
                   break;
                 case 0x1f:
                   gpChatFormList = 0;
                   /* A Game Already Exists With That Name */
-                  ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x1412), DisableControlCallback);
+                  ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1412), DisableControlCallback);
                   break;
                 case 0x20:
                   gpChatFormList = 0;
                   /* Server Down */
-                  ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x1413), DisableControlCallback);
+                  ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1413), DisableControlCallback);
                   break;
                 default:
                   gpChatFormList = 0;
                   /* Error Creating Game */
-                  ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x1414), DisableControlCallback);
+                  ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1414), DisableControlCallback);
                   break;
               }
             }
@@ -4699,7 +4700,7 @@ int __stdcall JoinOrCreateGame(DWORD dwUnused) {
       if (dwElapsed >= 15000) {
         gdwLastNetworkHeartbeatTick += dwElapsed;
         bPolled = 1;
-        pNetworkUnknown->pfnSendCheckAd();
+        gptComInt->pfnSendCheckAd();
         const uint16_t nPlayerStatus = D2IniData_multiplayer->eCTEMP_eD2PlayerStatus;
         if (!(nPlayerStatus & PLAYERSTATUS_Died) || !(nPlayerStatus & PLAYERSTATUS_Hardcore)) {
           int bCanJoin = 0;
@@ -4738,11 +4739,11 @@ uint32_t __stdcall RestoreMCPConnection() {
     if (D2IniData_multiplayer->szCharacterRealm[0] == '\0') {
       return 1;
     }
-    if (!pNetworkUnknown) {
+    if (!gptComInt) {
       return 0;
     }
 
-    BOOL bConnected = pNetworkUnknown->pfnIsSocketConnected();
+    BOOL bConnected = gptComInt->pfnIsSocketConnected();
     if (!bConnected) {
       return 0;
     }
@@ -4753,9 +4754,9 @@ uint32_t __stdcall RestoreMCPConnection() {
     }
 
     gnMCPConnectionRestoreResult = nResult;
-    uint16_t* pwszMessage = D2Lang::StrTable::strtable::GetLocaleString(0x147b);
+    uint16_t* pwszMessage = D2Lang::StrTable::strtable::StrGetStringByIndex(0x147b);
     ChatDlg::UIMenuPrintSmallTitleOnCenterScreen(pwszMessage, OOG::PrintCallbackSetFlag);
-    uint32_t* pPeerData = (uint32_t*)pNetworkUnknown->pfnSendLogonRealmEx(D2IniData_multiplayer->szCharacterRealm, "password");
+    uint32_t* pPeerData = (uint32_t*)gptComInt->pfnSendLogonRealmEx(D2IniData_multiplayer->szCharacterRealm, "password");
     if (!(pPeerData && *pPeerData > 8)) {
       return 0;
     }
@@ -4807,13 +4808,13 @@ int __fastcall RunChatLobbyScreen(D2IniConfigStrc * pD2IniConfig) {
     OOGUtilities::gpChatFormList = 0;
     gnOpenBNetMode = 0;
     gbLobbyInitialized = 1;
-    pNetworkUnknown = pD2IniConfig->pBNetClientCallbacks;
-    if (!pNetworkUnknown) {
+    gptComInt = pD2IniConfig->pBNetClientCallbacks;
+    if (!gptComInt) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xce7);
       exit(-1);
     }
 
-    if (!pNetworkUnknown->pfnIsSocketConnected()) {
+    if (!gptComInt->pfnIsSocketConnected()) {
       gnOpenBNetMode = 4;
     } else {
     ImageLoadPredefinedImagesExEx();
@@ -4909,20 +4910,20 @@ int __fastcall RunChatLobbyScreen(D2IniConfigStrc * pD2IniConfig) {
         dwFlags |= 2;
       }
 
-      pNetworkUnknown->pfnEnterChatAndJoinChannel(pD2IniConfig->szNAME, szRealmAndName, (char*)0x25, pD2IniConfig->szChannel, dwFlags);
+      gptComInt->pfnEnterChatAndJoinChannel(pD2IniConfig->szNAME, szRealmAndName, (char*)0x25, pD2IniConfig->szChannel, dwFlags);
     } else {
       Fog::Src::LogManager::LogFileWriteStringToFile("[D2MULTI]  Could not restore MCP connection.");
-      pNetworkUnknown->pfnDisconnect();
+      gptComInt->pfnDisconnect();
     }
 
-    if (pNetworkUnknown->pfnIsSocketConnected()) {
+    if (gptComInt->pfnIsSocketConnected()) {
       D2MCPClient::McpConnect::SetIsMPCJoinSuccesfull(0);
       /* LPCRITICAL_SECTION lpCriticalSection for InitializeCriticalSection */ InitializeCriticalSection(&gChatDlgCritSect);
       if (!OOGUtilities::D2IniData_multiplayer->szChannel[0]) {
         // Both callbacks return int here; the news sender takes void-returning ones and ignores the result.
         typedef void (__fastcall *fnNewsEntryCallback)(uint32_t, char *);
         typedef void (__stdcall *fnNewsDoneCallback)();
-        pNetworkUnknown->pfnSendNewsInfo((fnNewsEntryCallback)DisplayTimestampedMessage, (fnNewsDoneCallback)EnqueueClearMessage);
+        gptComInt->pfnSendNewsInfo((fnNewsEntryCallback)DisplayTimestampedMessage, (fnNewsDoneCallback)EnqueueClearMessage);
       }
 
       /* Wait until game is either created or failed */ D2Win::Src::D2WinMain::MessagePump((pfnFramePump)OOGUtilities::JoinOrCreateGame);
@@ -4931,11 +4932,11 @@ int __fastcall RunChatLobbyScreen(D2IniConfigStrc * pD2IniConfig) {
         D2MCPClient::McpConnect::SetIsMPCJoinSuccesfull(0);
       }
       if (!OOGUtilities::D2IniData_multiplayer->szChannel[0]) {
-        pNetworkUnknown->pfnNewsShutdown();
+        gptComInt->pfnNewsShutdown();
       }
 
       /* LPCRITICAL_SECTION lpCriticalSection for DeleteCriticalSection */ DeleteCriticalSection(&gChatDlgCritSect);
-      pNetworkUnknown->pfnSendLeaveChat();
+      gptComInt->pfnSendLeaveChat();
       if (gnOpenBNetMode != 4) {
         D2MCPClient::McpConnect::FreeMCP();
       }
@@ -5079,13 +5080,13 @@ static uint32_t sHandleReplyCommand(char * szText, char * szCommand) {
 
           return 1;
         }
-        if (!pNetworkUnknown->pfnIsSocketConnected()) {
-          UIMenuDrawTitleOnCenterSmaller(D2Lang::StrTable::strtable::GetLocaleString(0x14e7), OOG::DrawCallbackSetModeAndClearMsgLoop);
+        if (!gptComInt->pfnIsSocketConnected()) {
+          UIMenuDrawTitleOnCenterSmaller(D2Lang::StrTable::strtable::StrGetStringByIndex(0x14e7), OOG::DrawCallbackSetModeAndClearMsgLoop);
           return 1;
         }
 
         sprintf(szMessageBuffer, "/w *%s %s", gszOogReplyCommandBuffer, szMessage);
-        pNetworkUnknown->pfnSendChatCommand((uint8_t*)szMessageBuffer);
+        gptComInt->pfnSendChatCommand((uint8_t*)szMessageBuffer);
         return 1;
       }
     }
@@ -5143,9 +5144,9 @@ void __fastcall HandleChatCommands(char * szText) {
     if (!sSomeStrCompare(szText, "/ignorepersist")) {
       D2Common::Chat::Ignorelist::GetIgnorelist()->SavePersistentSetting(!D2Common::Chat::Ignorelist::GetIgnorelist()->GetPersistentSetting());
       if (D2Common::Chat::Ignorelist::GetIgnorelist()->GetPersistentSetting()) {
-        AppendTextToTextBox(D2Lang::StrTable::strtable::GetLocaleString(0x2ba1), 3);
+        AppendTextToTextBox(D2Lang::StrTable::strtable::StrGetStringByIndex(0x2ba1), 3);
       } else {
-        AppendTextToTextBox(D2Lang::StrTable::strtable::GetLocaleString(0x2ba2), 3);
+        AppendTextToTextBox(D2Lang::StrTable::strtable::StrGetStringByIndex(0x2ba2), 3);
       }
       return;
     }
@@ -5165,9 +5166,9 @@ void __fastcall HandleChatCommands(char * szText) {
 
       D2Lang::toUnicode(wszNameWide, szName, _countof(wszNameWide));
       if (D2Common::Chat::Ignorelist::GetIgnorelist()->AddByPattern(szName)) {
-        D2Lang::Unicode::UNISYS::sprintf(0x208, wszFormatBuffer, D2Lang::StrTable::strtable::GetLocaleString(0x2ba3), wszNameWide);
+        D2Lang::Unicode::UNISYS::sprintf(0x208, wszFormatBuffer, D2Lang::StrTable::strtable::StrGetStringByIndex(0x2ba3), wszNameWide);
       } else {
-        D2Lang::Unicode::UNISYS::sprintf(0x208, wszFormatBuffer, D2Lang::StrTable::strtable::GetLocaleString(0x2ba4), wszNameWide);
+        D2Lang::Unicode::UNISYS::sprintf(0x208, wszFormatBuffer, D2Lang::StrTable::strtable::StrGetStringByIndex(0x2ba4), wszNameWide);
       }
       D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszFormatBuffer);
       AppendTextToTextBox(wszOutputBuffer, 3);
@@ -5185,9 +5186,9 @@ void __fastcall HandleChatCommands(char * szText) {
       sParseCommandArgument(0x11, szText, szName);
       D2Lang::toUnicode(wszNameWide, szName, _countof(wszNameWide));
       if (D2Common::Chat::Ignorelist::GetIgnorelist()->RemoveByPattern(szName)) {
-        D2Lang::Unicode::UNISYS::sprintf(0x208, wszFormatBuffer, D2Lang::StrTable::strtable::GetLocaleString(0x2ba5), wszNameWide);
+        D2Lang::Unicode::UNISYS::sprintf(0x208, wszFormatBuffer, D2Lang::StrTable::strtable::StrGetStringByIndex(0x2ba5), wszNameWide);
       } else {
-        D2Lang::Unicode::UNISYS::sprintf(0x208, wszFormatBuffer, D2Lang::StrTable::strtable::GetLocaleString(0x2ba6), wszNameWide);
+        D2Lang::Unicode::UNISYS::sprintf(0x208, wszFormatBuffer, D2Lang::StrTable::strtable::StrGetStringByIndex(0x2ba6), wszNameWide);
       }
       D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszFormatBuffer);
       AppendTextToTextBox(wszOutputBuffer, 3);
@@ -5198,9 +5199,9 @@ void __fastcall HandleChatCommands(char * szText) {
       char szFilter[0x104];
       sParseCommandArgument(0x104, szText, szFilter);
       if (D2Common::Chat::Ignorelist::GetIgnorelist()->AddByAccountName(szFilter)) {
-        AppendTextToTextBox(D2Lang::StrTable::strtable::GetLocaleString(0x2ba7), 3);
+        AppendTextToTextBox(D2Lang::StrTable::strtable::StrGetStringByIndex(0x2ba7), 3);
       } else {
-        AppendTextToTextBox(D2Lang::StrTable::strtable::GetLocaleString(0x2ba8), 3);
+        AppendTextToTextBox(D2Lang::StrTable::strtable::StrGetStringByIndex(0x2ba8), 3);
       }
       return;
     }
@@ -5209,9 +5210,9 @@ void __fastcall HandleChatCommands(char * szText) {
       char szFilter[0x104];
       sParseCommandArgument(0x104, szText, szFilter);
       if (D2Common::Chat::Ignorelist::GetIgnorelist()->RemoveByAccountName(szFilter)) {
-        AppendTextToTextBox(D2Lang::StrTable::strtable::GetLocaleString(0x2ba9), 3);
+        AppendTextToTextBox(D2Lang::StrTable::strtable::StrGetStringByIndex(0x2ba9), 3);
       } else {
-        AppendTextToTextBox(D2Lang::StrTable::strtable::GetLocaleString(0x2baa), 3);
+        AppendTextToTextBox(D2Lang::StrTable::strtable::StrGetStringByIndex(0x2baa), 3);
       }
       return;
     }
@@ -5227,19 +5228,19 @@ void __fastcall HandleChatCommands(char * szText) {
       char szChannelName[0x20];
       if (Storm::Source::SReg::SRegLoadString("Diablo II", "Default Channel", 0, szChannelName, sizeof(szChannelName))) {
 #if !defined(_WIN32) && D2_OS_MAC
-        pNetworkUnknown->pfnSendJoinChannel(szChannelName, 0, 0);
+        gptComInt->pfnSendJoinChannel(szChannelName, 0, 0);
 #endif
         OOGUtilities::JoinChannelAndFreeForms(szChannelName);
       }
       return;
     }
 
-    if (!pNetworkUnknown->pfnIsSocketConnected()) {
-      UIMenuDrawTitleOnCenterSmaller(D2Lang::StrTable::strtable::GetLocaleString(0x14e7), OOG::DrawCallbackSetModeAndClearMsgLoop);
+    if (!gptComInt->pfnIsSocketConnected()) {
+      UIMenuDrawTitleOnCenterSmaller(D2Lang::StrTable::strtable::StrGetStringByIndex(0x14e7), OOG::DrawCallbackSetModeAndClearMsgLoop);
       return;
     }
 
-    pNetworkUnknown->pfnSendChatCommand((uint8_t*)szText);
+    gptComInt->pfnSendChatCommand((uint8_t*)szText);
 }
 
 }} // namespace D2Multi::ChatDlg
@@ -5253,14 +5254,14 @@ int __stdcall ChatSendOutOfGameMessage() {
       ChatDlg::HandleChatCommands(gszOogChatInputBuffer);
     } else {
       BOOL bConnected;
-      bConnected = pNetworkUnknown->pfnIsSocketConnected();
+      bConnected = gptComInt->pfnIsSocketConnected();
       if (!bConnected) {
-        wszTitle = D2Lang::StrTable::strtable::GetLocaleString(0x14e7);
+        wszTitle = D2Lang::StrTable::strtable::StrGetStringByIndex(0x14e7);
         ChatDlg::UIMenuDrawTitleOnCenterSmaller(wszTitle, OOG::DrawCallbackSetModeAndClearMsgLoop);
         return 1;
       }
 
-      pNetworkUnknown->pfnSendChatCommand((uint8_t*)gszOogChatInputBuffer);
+      gptComInt->pfnSendChatCommand((uint8_t*)gszOogChatInputBuffer);
       ComCallback::BroadcastChatMessage(gszOogChatInputBuffer);
     }
 
@@ -5291,20 +5292,20 @@ namespace D2Multi { namespace ChatDlg {
 int __fastcall SendChatMessage(char * szText, int32_t bUseChannelPrefix) {
     BOOL bIsCommand = *szText == '/';
     Storm::Source::SMem::SMemZero(OOGUtilities::gszOogChatInputBuffer, sizeof(OOGUtilities::gszOogChatInputBuffer));
-    if (bUseChannelPrefix && !bIsCommand && gpCurrentChatRoomContext) {
-      sprintf(OOGUtilities::gszOogChatInputBuffer, "/whisper *%s %s", OOGUtilities::GetAccountName(gpCurrentChatRoomContext->szUsername), szText);
+    if (bUseChannelPrefix && !bIsCommand && gptSelectedUnit) {
+      sprintf(OOGUtilities::gszOogChatInputBuffer, "/whisper *%s %s", OOGUtilities::GetAccountName(gptSelectedUnit->szUsername), szText);
     } else {
       strcpy(OOGUtilities::gszOogChatInputBuffer, szText);
     }
 
     if (sFindSubstringMatch(szText, *(int32_t*)OOGUtilities::D2IniData_multiplayer->abPasswordHashAndLength, *(int32_t*)(OOGUtilities::D2IniData_multiplayer->abPasswordHashAndLength + 4))) {
-      UIMenuDrawTitleAndSubtitleOnCenterScreen(D2Lang::StrTable::strtable::GetLocaleString(0x2b37), D2Lang::StrTable::strtable::GetLocaleString(0x2b38));
+      UIMenuDrawTitleAndSubtitleOnCenterScreen(D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b37), D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b38));
       OOGUtilities::gszOogChatInputBuffer[0] = '\0';
       return 0;
     }
 
     if (DetectCDKeyInString(szText)) {
-      UIMenuDrawTitleAndSubtitleOnCenterScreen(D2Lang::StrTable::strtable::GetLocaleString(0x2b7a), D2Lang::StrTable::strtable::GetLocaleString(0x2b7b));
+      UIMenuDrawTitleAndSubtitleOnCenterScreen(D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b7a), D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b7b));
       OOGUtilities::gszOogChatInputBuffer[0] = '\0';
       return 0;
     }

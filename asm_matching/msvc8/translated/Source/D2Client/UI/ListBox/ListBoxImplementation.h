@@ -15,7 +15,7 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Forward declarations
-struct D2UIMouseMsgStrc;
+struct PARAMS;
 class ListBoxImplementation;
 #ifndef RECON_FPTD_fpListBoxItemActivated
 #define RECON_FPTD_fpListBoxItemActivated
@@ -32,12 +32,12 @@ namespace D2Client { namespace UI { namespace ListBox { namespace ListBoxImpleme
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
-int __fastcall OnRightArrow2(::ListBoxImplementation * pThis, int, struct D2UIMouseMsgStrc * pMsg);
-int __fastcall OnRightArrow3(::ListBoxImplementation * pThis, int, struct D2UIMouseMsgStrc * pMsg);
-int __fastcall OnRightArrow4(::ListBoxImplementation * pThis, int, struct D2UIMouseMsgStrc * pMsg);
-int __fastcall OnRightArrow5(::ListBoxImplementation * pThis, int, struct D2UIMouseMsgStrc * pMsg);
-int __fastcall OnRightArrow6(::ListBoxImplementation * pThis, int, struct D2UIMouseMsgStrc * pMsg);
-int __fastcall OnRightArrow7(::ListBoxImplementation * pThis, int, struct D2UIMouseMsgStrc * pMsg);
+int __fastcall OnRightArrow2(::ListBoxImplementation * pThis, int, struct PARAMS * pMsg);
+int __fastcall OnRightArrow3(::ListBoxImplementation * pThis, int, struct PARAMS * pMsg);
+int __fastcall OnRightArrow4(::ListBoxImplementation * pThis, int, struct PARAMS * pMsg);
+int __fastcall OnRightArrow5(::ListBoxImplementation * pThis, int, struct PARAMS * pMsg);
+int __fastcall OnRightArrow6(::ListBoxImplementation * pThis, int, struct PARAMS * pMsg);
+int __fastcall OnRightArrow7(::ListBoxImplementation * pThis, int, struct PARAMS * pMsg);
 #endif // D2_MODULE_D2Client
 
 }}}} // namespace D2Client::UI::ListBox::ListBoxImplementation

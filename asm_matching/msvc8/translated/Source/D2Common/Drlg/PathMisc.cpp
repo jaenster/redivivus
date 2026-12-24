@@ -9,6 +9,7 @@
 #include "Source/D2Common/Path/Path.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
+#include "Source/D2Headers/D2OriginalLimits.h"
 static_assert(sizeof(void*) != 4 || sizeof(D2DrlgPathNodeStrc) == 0x38, "D2DrlgPathNodeStrc is 0x38 bytes on x86");
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
@@ -33,41 +34,41 @@ namespace D2Common { namespace Drlg { namespace Path {
 
 // Applies a directional offset to a missile's position based on the owner's facing direction and an offset radius. Uses sin/cos lookup tables to compute the X/Y displacement.
 // 1.14d mac: 0018261f
-void __fastcall ApplyMissileOffset(D2DynamicPathStrc * pDynamicPath) {
-    if (!pDynamicPath) {
+void __fastcall ApplyMissileOffset(D2DynamicPathStrc * pPath) {
+    if (!pPath) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ea);
       exit(-1);
     }
-    if (!pDynamicPath->pTargetUnit) {
+    if (!pPath->hTarget) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1eb);
       exit(-1);
     }
 
-    int nAngle = PATH::DynamicPath::GetDirection(pDynamicPath->pTargetUnit->pPath.pDynamicPath) * 8;
-    nAngle = (nAngle - (pDynamicPath->nMissileOffset << 8)) & 0x1ff;
-    const float fOffsetRadius = pDynamicPath->nMissileOffset;
-    pDynamicPath->tTargetCoord.nX += (short int)(Fog::MathSinTableF32GetOffset(nAngle) * fOffsetRadius);
-    pDynamicPath->tTargetCoord.nY += (short int)(Fog::MathSinTableF32Get(nAngle) * fOffsetRadius);
+    int nAngle = PATH::DynamicPath::GetDirection(pPath->hTarget->pPath.pDynamicPath) * 8;
+    nAngle = (nAngle - (pPath->nMissileOffset << 8)) & 0x1ff;
+    const float fOffsetRadius = pPath->nMissileOffset;
+    pPath->tTargetCoord.nX += (short int)(Fog::MathSinTableF32GetOffset(nAngle) * fOffsetRadius);
+    pPath->tTargetCoord.nY += (short int)(Fog::MathSinTableF32Get(nAngle) * fOffsetRadius);
 }
 
 // Writes the effective target position (pOutPos->nX, pOutPos->nY) for a missile by reading its owner unit's position via pGfxDataCopy (static or dynamic path). If the missile carries a non-zero offset radius in uSideData[4], applies a direction-based polar offset using the sinTable, allowing missiles to spiral or orbit around their target point.
 // 1.14d mac: 001826f7
-void __fastcall GetMissileTargetPosition(D2PathPointStrc * pOutPos, D2DynamicPathStrc * pDynamicPath) {
-    if (!pDynamicPath) {
+void __fastcall GetMissileTargetPosition(D2PathPointStrc * pOutPos, D2DynamicPathStrc * pPath) {
+    if (!pPath) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x201);
       exit(-1);
     }
-    if (!pDynamicPath->pTargetUnit) {
+    if (!pPath->hTarget) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x202);
       exit(-1);
     }
 
-    pOutPos->nX = D2Common::Units::GetXPosFromDynamicPathUnit(pDynamicPath->pTargetUnit);
-    pOutPos->nY = D2Common::Units::GetYPosFromDynamicPathUnit(pDynamicPath->pTargetUnit);
-    if (pDynamicPath->nMissileOffset) {
-      int nAngle = PATH::DynamicPath::GetDirection(pDynamicPath->pTargetUnit->pPath.pDynamicPath) * 8;
-      nAngle = (nAngle - (pDynamicPath->nMissileOffset << 8)) & 0x1ff;
-      const float fOffsetRadius = pDynamicPath->nMissileOffset;
+    pOutPos->nX = D2Common::Units::UnitGetGameX(pPath->hTarget);
+    pOutPos->nY = D2Common::Units::UnitGetGameY(pPath->hTarget);
+    if (pPath->nMissileOffset) {
+      int nAngle = PATH::DynamicPath::GetDirection(pPath->hTarget->pPath.pDynamicPath) * 8;
+      nAngle = (nAngle - (pPath->nMissileOffset << 8)) & 0x1ff;
+      const float fOffsetRadius = pPath->nMissileOffset;
       pOutPos->nX += (short int)(Fog::MathSinTableF32GetOffset(nAngle) * fOffsetRadius);
       pOutPos->nY += (short int)(Fog::MathSinTableF32Get(nAngle) * fOffsetRadius);
     }
@@ -169,38 +170,38 @@ int32_t __stdcall GetWeightedDistancePacked(uint32_t nPackedPos1, uint32_t nPack
 
 // Given a triplet of candidate directions (from GetPathDirectionTriplet), checks each against collision and returns the first non-blocked direction. Used by path smoothing and movement.
 // 1.14d mac: 001815fb
-static BOOL __stdcall sFindNonBlockedDirectionFromTriplet(D2PathPointStrc tPoint, int * pnDirTriplet, int * pnChosenDir, D2PathTypeArg * pPathTypeArg) {
-    if (!(Units::GetType(pPathTypeArg->pDynamicPath->pOwner) == UNIT_PLAYER || Units::GetType(pPathTypeArg->pDynamicPath->pOwner) == UNIT_MONSTER)) {
+static BOOL __stdcall sFindNonBlockedDirectionFromTriplet(D2PathPointStrc tPoint, int * pnTestDir, int * pnChosenDir, D2PathTypeArg * pPathInfo) {
+    if (!(Units::GetType(pPathInfo->ptPath->hUnit) == UNIT_PLAYER || Units::GetType(pPathInfo->ptPath->hUnit) == UNIT_MONSTER)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x34);
       exit(-1);
     }
 
-    D2RoomStrc* pRoom = pPathTypeArg->pRoom;
-    const eD2CollisionShapeType nCollisionPattern = pPathTypeArg->nCollisionPattern;
-    const int nCollisionMask = pPathTypeArg->nCollisionMask;
-    const int nX0 = (uint16_t)(tPoint.nX + gPathDirectionOffsetsX[pnDirTriplet[0]].x);
-    const int nY0 = (uint16_t)(tPoint.nY + gPathDirectionOffsetsX[pnDirTriplet[0]].y);
+    ROOM* pRoom = pPathInfo->hRoomStart;
+    const eD2CollisionShapeType nCollisionPattern = pPathInfo->nCollisionPattern;
+    const int nCollisionMask = pPathInfo->nCollisionMask;
+    const int nX0 = (uint16_t)(tPoint.nX + gPathDirectionOffsetsX[pnTestDir[0]].x);
+    const int nY0 = (uint16_t)(tPoint.nY + gPathDirectionOffsetsX[pnTestDir[0]].y);
     if (!Collision::CheckCollisionBlockPlayerType(pRoom, nX0, nY0, nCollisionPattern, nCollisionMask)) {
-      *pnChosenDir = pnDirTriplet[0];
+      *pnChosenDir = pnTestDir[0];
       return 1;
     }
 
-    const int nX1 = (uint16_t)(tPoint.nX + gPathDirectionOffsetsX[pnDirTriplet[1]].x);
-    const int nY1 = (uint16_t)(tPoint.nY + gPathDirectionOffsetsX[pnDirTriplet[1]].y);
+    const int nX1 = (uint16_t)(tPoint.nX + gPathDirectionOffsetsX[pnTestDir[1]].x);
+    const int nY1 = (uint16_t)(tPoint.nY + gPathDirectionOffsetsX[pnTestDir[1]].y);
     if (!Collision::CheckCollisionBlockPlayerType(pRoom, nX1, nY1, nCollisionPattern, nCollisionMask)) {
-      *pnChosenDir = pnDirTriplet[1];
+      *pnChosenDir = pnTestDir[1];
       return 1;
     }
 
-    if (pnDirTriplet[2] == 0xff) {
+    if (pnTestDir[2] == PATH_DIR_NULL) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4c);
       exit(-1);
     }
 
-    const int nX2 = (uint16_t)(tPoint.nX + gPathDirectionOffsetsX[pnDirTriplet[2]].x);
-    const int nY2 = (uint16_t)(tPoint.nY + gPathDirectionOffsetsX[pnDirTriplet[2]].y);
+    const int nX2 = (uint16_t)(tPoint.nX + gPathDirectionOffsetsX[pnTestDir[2]].x);
+    const int nY2 = (uint16_t)(tPoint.nY + gPathDirectionOffsetsX[pnTestDir[2]].y);
     if (!Collision::CheckCollisionBlockPlayerType(pRoom, nX2, nY2, nCollisionPattern, nCollisionMask)) {
-      *pnChosenDir = pnDirTriplet[2];
+      *pnChosenDir = pnTestDir[2];
       return 1;
     }
 
@@ -210,7 +211,7 @@ static BOOL __stdcall sFindNonBlockedDirectionFromTriplet(D2PathPointStrc tPoint
 // Raycasts a straight line from a packed source coord (nParam, hi/lo = x/y) toward a packed destination coord (*pnParam) in fixed-point 16.16, stepping by the normalized velocity vector (pVelocity[0]/[1]) along the major axis. At each cell transition it calls Collision::CheckCollisionBlockPlayerType with the path's unit width and collision pattern. Returns 1 if the line is clear; on a blocked cell returns 0 and writes the last free position back into *pnParam. Degenerate inputs trigger UnrecoverableInternalErrorHalt.
 // Stack-slot reuse: the nParam slot holds the packed current cell (Y << 16 | X) passed to CheckCollisionBlockPlayerType.
 static BOOL __stdcall sRaycastCollisionLine(D2DynamicPathStrc * pPathArg, POINT * pVelocity, D2PathPointStrc tStartCoord, D2PathPointStrc * pDestination) {
-    D2RoomStrc* pRoom = pPathArg->pRoom;
+    ROOM* pRoom = pPathArg->pRoom;
     eD2CollisionShapeType nCollisionPattern = pPathArg->nCollisionPattern;
     int32_t nCollisionMask = pPathArg->nMoveTestCollisionMask;
     D2PathPointStrc tPrevPoint = tStartCoord;
@@ -277,7 +278,7 @@ static BOOL __stdcall sRaycastCollisionLine(D2DynamicPathStrc * pPathArg, POINT 
 // Performs a Bresenham line raycast between two packed positions, checking collision at each step. Handles all octant cases (X-major, Y-major, diagonal). Returns 0 if blocked, 1 if path is clear.
 // 1.14d mac: 00181dfb
 static BOOL __stdcall sRaycastBresenhamLine(D2PathPointStrc tStartCoord, D2PathPointStrc * pTargetPos, D2DynamicPathStrc * pDynamicPath) {
-    D2RoomStrc* pRoom = pDynamicPath->pRoom;
+    ROOM* pRoom = pDynamicPath->pRoom;
     eD2CollisionShapeType nCollisionPattern = pDynamicPath->nCollisionPattern;
     int32_t nCollisionMask = pDynamicPath->nMoveTestCollisionMask;
     const D2PathPointStrc tTargetPoint = *pTargetPos;
@@ -384,52 +385,52 @@ static BOOL __stdcall sRaycastBresenhamLine(D2PathPointStrc tStartCoord, D2PathP
 
 // Checks if a target position is reachable from a unit's current dynamic path position. Validates unit type (player/monster), handles zero-velocity case, and performs a Bresenham line collision check.
 // 1.14d mac: 001819a2
-static BOOL sCheckTargetReachable(D2PathPointStrc * pTargetPos, D2DynamicPathStrc * pDynamicPath) {
+static BOOL sCheckTargetReachable(D2PathPointStrc * pGameCoord, D2DynamicPathStrc * pPath) {
     D2PathPointStrc tPoint;
-    if (!(Units::GetType(pDynamicPath->pOwner) == UNIT_PLAYER || Units::GetType(pDynamicPath->pOwner) == UNIT_MONSTER)) {
+    if (!(Units::GetType(pPath->hUnit) == UNIT_PLAYER || Units::GetType(pPath->hUnit) == UNIT_MONSTER)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x144);
       exit(-1);
     }
 
-    if (pDynamicPath->ePathType == PATHTYPE_MISSILE) {
+    if (pPath->eType == PATH_TYPE_MISSILE) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x145);
       exit(-1);
     }
 
-    if (!pTargetPos->nX) {
+    if (!pGameCoord->nX) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x146);
       exit(-1);
     }
 
-    if (!pTargetPos->nY) {
+    if (!pGameCoord->nY) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x147);
       exit(-1);
     }
 
-    if (!pDynamicPath->dwVelocity) {
-      pTargetPos->nX = pDynamicPath->Coords.tSubtile.nPosX;
-      pTargetPos->nY = pDynamicPath->Coords.tSubtile.nPosY;
+    if (!pPath->dwVelocity) {
+      pGameCoord->nX = pPath->tGameCoord.tSubtile.nPosX;
+      pGameCoord->nY = pPath->tGameCoord.tSubtile.nPosY;
       return 0;
     }
 
-    PATH::Path::DrlgPathAdvanceAlongPathPoints(pDynamicPath, 1, 1);
-    if (!pDynamicPath->dwVelocity) {
-      pTargetPos->nX = pDynamicPath->Coords.tSubtile.nPosX;
-      pTargetPos->nY = pDynamicPath->Coords.tSubtile.nPosY;
+    PATH::Path::DrlgPathAdvanceAlongPathPoints(pPath, 1, 1);
+    if (!pPath->dwVelocity) {
+      pGameCoord->nX = pPath->tGameCoord.tSubtile.nPosX;
+      pGameCoord->nY = pPath->tGameCoord.tSubtile.nPosY;
       return 0;
     }
 
-    tPoint.nX = pDynamicPath->Coords.tSubtile.nPosX;
-    tPoint.nY = pDynamicPath->Coords.tSubtile.nPosY;
-    return sRaycastBresenhamLine(tPoint, pTargetPos, pDynamicPath);
+    tPoint.nX = pPath->tGameCoord.tSubtile.nPosX;
+    tPoint.nY = pPath->tGameCoord.tSubtile.nPosY;
+    return sRaycastBresenhamLine(tPoint, pGameCoord, pPath);
 }
 
 // Smooths a path by iterating through waypoints, choosing the best non-blocked direction at each step using direction triplets and collision checks. Builds a refined path with fewer unnecessary turns. Returns the waypoint count, which it also stores into pDynamicPath->dwPathPoints - the tail is MOV [ECX+0x28],EAX at 00679c71, so the count is live in EAX at the RET. FindPathToward tail-returns it for the nDirOffset case; typing this void made that caller return an uninitialised local, which reached CalcPath as a waypoint count of ~2e9 and indexed PathPoints[] off the end.
 // 1.14d mac: 0018141b
 int32_t __fastcall SmoothPathPoints(D2PathTypeArg * pPathTypeArg) {
-    D2DynamicPathStrc* pDynamicPath = pPathTypeArg->pDynamicPath;
+    D2DynamicPathStrc* pDynamicPath = pPathTypeArg->ptPath;
     int nPrevDir = 0xff;
-    int nPathPoints = pDynamicPath->dwPathPoints;
+    int nPathPoints = pDynamicPath->nPathLength;
     int nDistMax = pPathTypeArg->nDistMax;
     D2PathPointStrc tSegmentEnd = pPathTypeArg->tStartCoord;
     int nDirOffset = pDynamicPath->nDirOffset;
@@ -470,16 +471,16 @@ int32_t __fastcall SmoothPathPoints(D2PathTypeArg * pPathTypeArg) {
       ++nPathPoints;
     }
 
-    pDynamicPath->dwPathPoints = nPathPoints;
+    pDynamicPath->nPathLength = nPathPoints;
     return nPathPoints;
 }
 
 // Builds a coarse dynamic path from the unit's current position toward the target stored in pPathTypeArg, writing waypoints into pDynamicPath->PathPoints and returning the count. If a direction offset is already set, delegates to SmoothPathPoints. Otherwise: if the target is directly reachable (CheckTargetReachable) or within the IDA* distance threshold, emits a single waypoint; else walks step-by-step toward the target via GetPathDirectionTripletPacked + FindNonBlockedDirectionFromTriplet (using gPathDirectionOffsetsX/Y), recording a waypoint each time the chosen direction changes, bounded by nDistMax iterations and anti-backtracking.
 // 1.14d mac: 00181779
 int32_t __fastcall FindPathToward(D2PathTypeArg * pPathTypeArg) {
-    D2DynamicPathStrc* pDynamicPath = pPathTypeArg->pDynamicPath;
+    D2DynamicPathStrc* pDynamicPath = pPathTypeArg->ptPath;
     pDynamicPath->nPathPointIndex = 0;
-    pDynamicPath->dwPathPoints = 0;
+    pDynamicPath->nPathLength = 0;
     if (pDynamicPath->nDirOffset) {
       return SmoothPathPoints(pPathTypeArg);
     }
@@ -487,31 +488,31 @@ int32_t __fastcall FindPathToward(D2PathTypeArg * pPathTypeArg) {
     D2PathPointStrc ptNext = pPathTypeArg->tTargetCoord;
     pDynamicPath->PathPoints[0] = ptNext;
     if (sCheckTargetReachable(&ptNext, pDynamicPath)) {
-      pDynamicPath->PathPoints[pDynamicPath->dwPathPoints] = ptNext;
-      pDynamicPath->dwPathPoints++;
-      return pDynamicPath->dwPathPoints;
+      pDynamicPath->PathPoints[pDynamicPath->nPathLength] = ptNext;
+      pDynamicPath->nPathLength++;
+      return pDynamicPath->nPathLength;
     }
 
     if (GetWeightedDistancePacked(ptNext, pPathTypeArg->tTargetCoord) <= (int)(uint32_t)pPathTypeArg->nIdaStarVariable) {
-      pDynamicPath->PathPoints[pDynamicPath->dwPathPoints] = ptNext;
-      pDynamicPath->dwPathPoints++;
-      return pDynamicPath->dwPathPoints;
+      pDynamicPath->PathPoints[pDynamicPath->nPathLength] = ptNext;
+      pDynamicPath->nPathLength++;
+      return pDynamicPath->nPathLength;
     }
 
     D2PathPointStrc ptCur = pPathTypeArg->tStartCoord;
     if (ptCur.nX != ptNext.nX || ptCur.nY != ptNext.nY) {
-      pDynamicPath->PathPoints[pDynamicPath->dwPathPoints++] = ptNext;
+      pDynamicPath->PathPoints[pDynamicPath->nPathLength++] = ptNext;
       ptCur = ptNext;
     }
 
     uint32_t nPrevDir = 0xff;
-    int nPointCount = pDynamicPath->dwPathPoints;
+    int nPointCount = pDynamicPath->nPathLength;
     const int nDistMax = pPathTypeArg->nDistMax;
     BOOL bTurned = FALSE;
     ptNext = pPathTypeArg->tTargetCoord;
     int nSteps = 0;
     if (nDistMax > 0) {
-      D2PathPointStrc* pPointOut = &pDynamicPath->PathPoints[pDynamicPath->dwPathPoints];
+      D2PathPointStrc* pPointOut = &pDynamicPath->PathPoints[pDynamicPath->nPathLength];
       do {
         if (ptCur.nX == ptNext.nX && ptCur.nY == ptNext.nY) {
           break;
@@ -547,20 +548,20 @@ int32_t __fastcall FindPathToward(D2PathTypeArg * pPathTypeArg) {
       }
     }
 
-    pDynamicPath->dwPathPoints = nPointCount;
+    pDynamicPath->nPathLength = nPointCount;
     return nPointCount;
 }
 
 // 1.14d mac: 00181ab3
 int32_t __fastcall FindPathTowardFromStart(D2PathTypeArg * pPathTypeArg) {
-    pPathTypeArg->pDynamicPath->nPathPointIndex = 0;
+    pPathTypeArg->ptPath->nPathPointIndex = 0;
     int32_t nResult = FindPathToward(pPathTypeArg);
     return nResult;
 }
 
 // 1.14d mac: 00181ac9
 int32_t __fastcall FindPathSmoothed(D2PathTypeArg * pPathTypeArg) {
-    D2DynamicPathStrc* pDynamicPath = pPathTypeArg->pDynamicPath;
+    D2DynamicPathStrc* pDynamicPath = pPathTypeArg->ptPath;
     pDynamicPath->nPathPointIndex = 0;
     pDynamicPath->nDirOffset = -4;
     int32_t nSmoothedCount1 = SmoothPathPoints(pPathTypeArg);
@@ -568,7 +569,7 @@ int32_t __fastcall FindPathSmoothed(D2PathTypeArg * pPathTypeArg) {
       return 0;
     }
 
-    pDynamicPath->dwPathPoints = nSmoothedCount1;
+    pDynamicPath->nPathLength = nSmoothedCount1;
     pDynamicPath->nDirOffset = -2;
     int32_t nSmoothedCount2 = SmoothPathPoints(pPathTypeArg);
     int nCountDelta = nSmoothedCount2 - nSmoothedCount1;
@@ -585,9 +586,9 @@ int32_t __fastcall FindPathSmoothed(D2PathTypeArg * pPathTypeArg) {
 // Finds a path from source to destination by first trying FindPathToward (greedy/directional). If the result doesn't reach the destination and the straight-line distance is short enough (squared distance &lt; 0x145), falls back to PATH_FindPathAStarAlt; if A* also fails, retries the directional search. Returns the waypoint count.
 // 1.14d mac: 00181b42
 int32_t __fastcall FindPathTowardWithAStarFallback(D2PathTypeArg * pPathTypeArg) {
-    D2DynamicPathStrc* pDynamicPath = pPathTypeArg->pDynamicPath;
+    D2DynamicPathStrc* pDynamicPath = pPathTypeArg->ptPath;
     pDynamicPath->nPathPointIndex = 0;
-    pDynamicPath->dwPathPoints = 0;
+    pDynamicPath->nPathLength = 0;
     int32_t nPathPoints = FindPathToward(pPathTypeArg);
     if (nPathPoints) {
       D2PathPointStrc tLastPoint = pDynamicPath->PathPoints[nPathPoints - 1];
@@ -617,7 +618,7 @@ int32_t __fastcall FindPathTowardWithAStarFallback(D2PathTypeArg * pPathTypeArg)
 
 // 1.14d mac: 00181c17
 int32_t __fastcall FindPathSingleStep(D2PathTypeArg * pPathTypeArg) {
-    D2DynamicPathStrc* pDynamicPath = pPathTypeArg->pDynamicPath;
+    D2DynamicPathStrc* pDynamicPath = pPathTypeArg->ptPath;
     pDynamicPath->nPathPointIndex = 0;
     D2PathPointStrc ptTarget = pPathTypeArg->tTargetCoord;
     pDynamicPath->PathPoints[0] = ptTarget;
@@ -627,13 +628,13 @@ int32_t __fastcall FindPathSingleStep(D2PathTypeArg * pPathTypeArg) {
     }
 
     pDynamicPath->PathPoints[0] = ptTarget;
-    pDynamicPath->dwPathPoints = 1;
+    pDynamicPath->nPathLength = 1;
     return 1;
 }
 
 // 1.14d mac: 00181c73
 int32_t __fastcall FindPathForceMove(D2PathTypeArg * pPathTypeArg) {
-    D2DynamicPathStrc* pDynamicPath = pPathTypeArg->pDynamicPath;
+    D2DynamicPathStrc* pDynamicPath = pPathTypeArg->ptPath;
     pDynamicPath->nPathPointIndex = 0;
     pDynamicPath->PathPoints[0] = pPathTypeArg->tTargetCoord;
     sCheckTargetReachable(pDynamicPath->PathPoints, pDynamicPath);
@@ -643,15 +644,15 @@ int32_t __fastcall FindPathForceMove(D2PathTypeArg * pPathTypeArg) {
 // Pathfinding callback that computes a knockback destination for a unit. Derives displacement from source to target using the dominant-axis normalisation scaled by half the path's nDist, then raycasts (Bresenham) the resulting endpoint back through collision geometry. Writes the final reachable point into pDynamicPath->PathPoints[0] and sets dwPathPoints=1. Returns 1 if the unit actually moved, 0 if blocked at source.
 // 1.14d mac: 00181ca4
 int32_t __fastcall FindPathKnockback(D2PathTypeArg * pPathTypeArg) {
-    D2DynamicPathStrc* pDynamicPath = pPathTypeArg->pDynamicPath;
+    D2DynamicPathStrc* pDynamicPath = pPathTypeArg->ptPath;
     int nDeltaX = 0;
     int nDeltaY = 0;
     const int nKnockDist = (pDynamicPath->nDist >> 1) + 1;
     D2PathPointStrc tFinal;
-    if (pDynamicPath->pTargetUnit) {
+    if (pDynamicPath->hTarget) {
       tFinal = pPathTypeArg->tStartCoord;
-      const int nTargetX = Units::GetXPosFromDynamicPathUnit(pDynamicPath->pTargetUnit);
-      const int nTargetY = Units::GetYPosFromDynamicPathUnit(pDynamicPath->pTargetUnit);
+      const int nTargetX = Units::UnitGetGameX(pDynamicPath->hTarget);
+      const int nTargetY = Units::UnitGetGameY(pDynamicPath->hTarget);
       nDeltaX = pPathTypeArg->tStartCoord.nX - nTargetX;
       nDeltaY = pPathTypeArg->tStartCoord.nY - nTargetY;
       if (const int nMax = (nDeltaX < 0 ? -nDeltaX : nDeltaX) > (nDeltaY < 0 ? -nDeltaY : nDeltaY) ? (nDeltaX < 0 ? -nDeltaX : nDeltaX) : (nDeltaY < 0 ? -nDeltaY : nDeltaY)) {
@@ -672,14 +673,14 @@ int32_t __fastcall FindPathKnockback(D2PathTypeArg * pPathTypeArg) {
     }
 
     pDynamicPath->PathPoints[0] = tFinal;
-    pDynamicPath->dwPathPoints = 1;
-    return pDynamicPath->dwPathPoints;
+    pDynamicPath->nPathLength = 1;
+    return pDynamicPath->nPathLength;
 }
 
 // Builds a circular set of path points around the origin using sin/cos lookup tables. Generates up to 77 waypoints in a spiral pattern, stored in the static path structure. Used for circular movement patterns.
 // 1.14d mac: 00182162
 int32_t __fastcall BuildCircularPathPoints(D2DynamicPathStrc * pStaticPath, D2SeedStrc * pSeed) {
-    const POINT tCenter = pStaticPath->Coords.tFixed;
+    const POINT tCenter = pStaticPath->tGameCoord.tFixed;
     POINT tPrev = tCenter;
     int nAngle = 0;
     int nRadius = 0;
@@ -707,7 +708,7 @@ int32_t __fastcall BuildCircularPathPoints(D2DynamicPathStrc * pStaticPath, D2Se
       }
     } while (nPoints < 77);
 
-    pStaticPath->dwPathPoints = nPoints;
+    pStaticPath->nPathLength = nPoints;
     return nPoints;
 }
 
@@ -728,11 +729,11 @@ int __fastcall BuildRandomizedPathPoints(D2DynamicPathStrc * pPathStrc, D2SeedSt
       -1, 1,
     };
 
-    int nMaxPathPoints = pPathStrc->nDistMax >> 1;
+    int nMaxPathPoints = pPathStrc->bDistMax >> 1;
     int nPointIndex = 0;
     D2PathPointStrc tPoint;
-    tPoint.nX = pPathStrc->Coords.tSubtile.nPosX;
-    tPoint.nY = pPathStrc->Coords.tSubtile.nPosY;
+    tPoint.nX = pPathStrc->tGameCoord.tSubtile.nPosX;
+    tPoint.nY = pPathStrc->tGameCoord.tSubtile.nPosY;
 
     int aDirTriplet[3];
     vc8_thiscall(GetPathDirectionTripletPacked)(aDirTriplet, tPoint, pPathStrc->tTargetCoord);
@@ -747,18 +748,18 @@ int __fastcall BuildRandomizedPathPoints(D2DynamicPathStrc * pPathStrc, D2SeedSt
 
     pPathStrc->PathPoints[nPointIndex] = tPoint;
     nPointIndex++;
-    pPathStrc->dwPathPoints = nPointIndex;
+    pPathStrc->nPathLength = nPointIndex;
     return nPointIndex;
 }
 
 // Scales a direction vector by a velocity factor (fixed-point). Computes a normalized velocity direction and validates the resulting magnitude does not exceed 0x200000.
-void __fastcall ScaleVelocityVector(int32_t nVelocityScale, POINT * pPoint, uint32_t nPackedSrc, uint32_t nPackedDst) {
-    PATH::Path::DrlgPathCalcPathDirection(pPoint, &nPackedDst, nPackedSrc, nPackedDst);
-    int nVelX = pPoint->x * nVelocityScale >> 8;
-    int nVelY = pPoint->y * nVelocityScale >> 8;
-    pPoint->x = nVelX;
-    pPoint->y = nVelY;
-    if (((nVelX < 0 ? -nVelX : nVelX) > (nVelY < 0 ? -nVelY : nVelY) ? (nVelX < 0 ? -nVelX : nVelX) : (nVelY < 0 ? -nVelY : nVelY)) >= 0x200000) {
+void __fastcall ScaleVelocityVector(int32_t nVelocityScale, POINT * pStep, uint32_t nPackedSrc, uint32_t nPackedDst) {
+    PATH::Path::DrlgPathCalcPathDirection((POINT*)pStep, &nPackedDst, nPackedSrc, nPackedDst);
+    int nVelX = pStep->x * nVelocityScale >> 8;
+    int nVelY = pStep->y * nVelocityScale >> 8;
+    pStep->x = nVelX;
+    pStep->y = nVelY;
+    if (((nVelX < 0 ? -nVelX : nVelX) > (nVelY < 0 ? -nVelY : nVelY) ? (nVelX < 0 ? -nVelX : nVelX) : (nVelY < 0 ? -nVelY : nVelY)) >= (32 << GAME_FIXED_SHIFT)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x331);
       exit(-1);
     }
@@ -771,31 +772,31 @@ static BOOL __stdcall sCheckRayCollisionToTarget(D2PathPointStrc tStartCoord, D2
       return 0;
     }
 
-    POINT ptVelocity;
-    ScaleVelocityVector(pDynamicPath->dwVelocity, &ptVelocity, tStartCoord, tTargetCoord);
-    if (!((ptVelocity.x < 0 ? -ptVelocity.x : ptVelocity.x) > 0 || (ptVelocity.y < 0 ? -ptVelocity.y : ptVelocity.y) > 0)) {
+    POINT tVelocity;
+    ScaleVelocityVector(pDynamicPath->dwVelocity, &tVelocity, tStartCoord, tTargetCoord);
+    if (!((tVelocity.x < 0 ? -tVelocity.x : tVelocity.x) > 0 || (tVelocity.y < 0 ? -tVelocity.y : tVelocity.y) > 0)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x342);
       exit(-1);
     }
 
-    NormalizeFixedPointPair((int*)&ptVelocity.x, (int*)&ptVelocity.y);
-    return sRaycastCollisionLine(pDynamicPath, &ptVelocity, tStartCoord, &tTargetCoord);
+    NormalizeFixedPointPair((int*)&tVelocity.x, (int*)&tVelocity.y);
+    return sRaycastCollisionLine(pDynamicPath, &tVelocity, tStartCoord, &tTargetCoord);
 }
 
 // Validates an entire path by checking collision between each consecutive pair of waypoints. For adjacent tiles, does a direct collision check; for distant tiles, uses ray collision testing. Returns 1 if valid, 0 if any segment is blocked.
 uint32_t __fastcall CheckFullPath(D2PathTypeArg * pPathTypeArgs) {
     D2PathPointStrc tPrev = pPathTypeArgs->tStartCoord;
-    D2DynamicPathStrc* pDynamicPath = pPathTypeArgs->pDynamicPath;
+    D2DynamicPathStrc* pDynamicPath = pPathTypeArgs->ptPath;
     // codegen-chosen: the loop state lives in one stack record, laid out as the original's slots
     struct {
       int nPointCount;
-      D2RoomStrc* pRoom;
+      ROOM* pRoom;
       int nCollisionPattern;
       int nCollisionMask;
       int nPointIdx;
     } sLoop;
     sLoop.pRoom = pDynamicPath->pRoom;
-    sLoop.nPointCount = pDynamicPath->dwPathPoints;
+    sLoop.nPointCount = pDynamicPath->nPathLength;
     sLoop.nCollisionPattern = pDynamicPath->nCollisionPattern;
     sLoop.nCollisionMask = pDynamicPath->nMoveTestCollisionMask;
     sLoop.nPointIdx = 0;

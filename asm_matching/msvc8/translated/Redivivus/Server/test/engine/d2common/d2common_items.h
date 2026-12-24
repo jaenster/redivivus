@@ -40,18 +40,18 @@ inline D2DataTableTxtStrc * D2cTables() {
     return D2Common::ITEMS::Items::sgptDataTable;
 }
 
-inline void D2cItemFlag(D2UnitStrc * pItem, eD2ItemFlag eFlag, bool bSet = true) {
+inline void D2cItemFlag(UNIT * pItem, eD2ItemFlag eFlag, bool bSet = true) {
     D2Common::ITEMS::Items::EditItemDataItemFlag(pItem, eFlag, bSet ? TRUE : FALSE);
 }
 
 // An item of this items.txt class with item data and a root stat list, as every game item has
 // (needs the tables). Free it with D2cFreeItem.
-inline D2UnitStrc * D2cNewItemOfClass(int32_t nClass, eD2ItemQuality eQuality = QUALITY_NORMAL) {
+inline UNIT * D2cNewItemOfClass(int32_t nClass, eD2ItemQuality eQuality = QUALITY_NORMAL) {
     REQUIRE(nClass >= 0);
     return D2cNewItem(nClass, 1, eQuality, true);
 }
 
-inline D2UnitStrc * D2cNewItemOfCode(const char * szCode, eD2ItemQuality eQuality = QUALITY_NORMAL) {
+inline UNIT * D2cNewItemOfCode(const char * szCode, eD2ItemQuality eQuality = QUALITY_NORMAL) {
     return D2cNewItemOfClass(D2cItemClassOf(szCode), eQuality);
 }
 

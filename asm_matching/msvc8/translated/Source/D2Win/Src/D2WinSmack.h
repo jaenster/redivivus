@@ -29,7 +29,7 @@ namespace D2Win { namespace Src { namespace D2WinSmack {
 char * __stdcall D2CompGetTitleFromProgress(int nCharClass, int32_t nActsCompleted, int32_t bHardcore, int32_t bIsExpansion);
 // Loads and decodes Smacker video file into D2WinSmack control. Copies file path to field 0x40, closes previous smacker context, decodes new smacker to field 0x140. Stores path in global gpSmackerVideoBuffer and flags in gbSmackerVideoFlags.
 BOOL __stdcall LoadAndDecodeSmacker(::D2WinSmack * pSmack, char * szFilePath, int32_t nFlags);
-// Closes smacker context and optionally deletes temporary file. Checks form type is FORM_Smack (9), closes smacker context at pContext field, deletes file at field 0x40 if gbSmackerKeepTempFile is zero.
+// Closes smacker context and optionally deletes temporary file. Checks form type is D2WIN_SMACK (9), closes smacker context at pContext field, deletes file at field 0x40 if gbSmackerKeepTempFile is zero.
 BOOL __stdcall CloseAndDeleteFile(::D2WinSmack * pSmack);
 BOOL __fastcall Draw(::D2WinSmack * pSmack);
 BOOL __stdcall Push(struct D2ControlMsg * pControlMsg);
@@ -37,7 +37,7 @@ BOOL __stdcall Push(struct D2ControlMsg * pControlMsg);
 ::D2WinSmack * __fastcall D2WinSmack(int32_t nPosX, int32_t nPosY, int32_t nWidth, int32_t nHeight, OnPress pfnOnPress);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Win)
-// Sets the smacker control's position: nPosX/nPosY go to the control header's dwPosX/dwPosY (+0x0C/+0x10) and to the smacker frame's draw position (+0x148/+0x14C). The size is not touched. Validates form type is FORM_Smack.
+// Sets the smacker control's position: nPosX/nPosY go to the control header's dwPosX/dwPosY (+0x0C/+0x10) and to the smacker frame's draw position (+0x148/+0x14C). The size is not touched. Validates form type is D2WIN_SMACK.
 BOOL __stdcall SetPosition(::D2WinSmack * pSmack, int32_t nPosX, int32_t nPosY);
 BOOL __fastcall FormsFreeD2WinSmack(::D2WinSmack * pSmack);
 void __stdcall SetKeepTempFile();

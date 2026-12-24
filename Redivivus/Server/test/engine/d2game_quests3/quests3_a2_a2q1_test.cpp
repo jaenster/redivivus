@@ -98,7 +98,7 @@ TEST_CASE("quests: A2Q1 the record mirror and the active filter follow the quest
 
     // Active filter: only Atma; Completed false; live state 1 true unless finished before, then only
     // RewardAwaits makes it true.
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 1;
     CHECK_FALSE(A2Q1::ActiveFilter(pQuest, 0x9a, tPlayer.pUnit, pRecord, nullptr));
     CHECK(A2Q1::ActiveFilter(pQuest, kAtma, tPlayer.pUnit, pRecord, nullptr));
@@ -143,7 +143,7 @@ TEST_CASE("quests: A2Q1 Atma's dialog closing and the level change move the ques
 
     // Deactivate: another npc or no marker -> nothing; Atma with the marker -> journal 1, marker
     // cleared, slot 2 unhooked (a2q1.cpp Callback_02).
-    pQuest->sStateFunctions.fpQuestStateHandler[2] = A2Q1::NpcDeactivateCallback;
+    pQuest->sStateFunctions.pCallback[2] = A2Q1::NpcDeactivateCallback;
     pQuest->nStateFlagPrev = 0;
     pBlock->bSpokeToAtma = 1;
     D2QuestArgStrc tOtherArg = MakeArg(pGame, 2, tPlayer.pUnit, tOther.Get());
@@ -152,12 +152,12 @@ TEST_CASE("quests: A2Q1 Atma's dialog closing and the level change move the ques
     D2QuestArgStrc tAtmaArg = MakeArg(pGame, 2, tPlayer.pUnit, tAtma.Get());
     pBlock->bSpokeToAtma = 0;
     A2Q1::NpcDeactivateCallback(pQuest, &tAtmaArg);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[2] != nullptr);
+    CHECK(pQuest->sStateFunctions.pCallback[2] != nullptr);
     pBlock->bSpokeToAtma = 1;
     A2Q1::NpcDeactivateCallback(pQuest, &tAtmaArg);
     CHECK(pQuest->nStateFlagPrev == 1);
     CHECK(pBlock->bSpokeToAtma == 0);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[2] == nullptr);
+    CHECK(pQuest->sStateFunctions.pCallback[2] == nullptr);
 
     // Level change: only leaving Lut Gholein (0x28) and only from state 2 without Completed or
     // RewardAwaits moves to 3 (a2q1.cpp:0x227), which writes Step0x03 with journal 1.
@@ -183,7 +183,7 @@ TEST_CASE("quests: A2Q1 Atma's dialog closing and the level change move the ques
     CHECK(pQuest->nStateFlag == 4);
 
     // Monster killed while the quest is closed for the game: nothing.
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     pQuest->nStateFlag = 2;
     D2QuestArgStrc tKill = MakeArg(pGame, 8, tPlayer.pUnit, tOther.Get());
     A2Q1::MonsterKilledCallback(pQuest, &tKill);
@@ -260,24 +260,24 @@ TEST_CASE("quests: A2Q1 the reward answer completes the quest and opens the next
 
     // RewardAwaits + JustCompleted below 5: journal 0xd, state 5, slot 2 unhooked; the record turns
     // RewardAwaits into Completed and the player joins the participant list.
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 4;
     pQuest->sQuestGUID.nPlayerCount = 0;
-    pQuest->sStateFunctions.fpQuestStateHandler[2] = A2Q1::NpcDeactivateCallback;
+    pQuest->sStateFunctions.pCallback[2] = A2Q1::NpcDeactivateCallback;
     Set(pRecord, QUEST_RadamentsLair, QUESTSTATE_RewardAwaits);
     Set(pRecord, QUEST_RadamentsLair, QUESTSTATE_JustCompleted);
     Answer(kAtma, 0x14e);
     CHECK(pQuest->nStateFlagPrev == 0xd);
     CHECK(pQuest->nStateFlag == 5);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[2] == nullptr);
+    CHECK(pQuest->sStateFunctions.pCallback[2] == nullptr);
     CHECK(Has(pRecord, QUEST_RadamentsLair, QUESTSTATE_Completed));
     CHECK_FALSE(Has(pRecord, QUEST_RadamentsLair, QUESTSTATE_RewardAwaits));
     CHECK(Q::HasPlayerParticipated(pQuest, (int32_t)UnitGetId(tPlayer.pUnit)));
 
     // Closed for the game (bIsNotIntroduction 0): the game record gets JustCompleted instead.
     Clear(pRecord, QUEST_RadamentsLair);
-    D2Common::QuestRecord::UnsetQuestState(pGame->pQuestControl->pQuestFlags, QUEST_RadamentsLair, QUESTSTATE_JustCompleted);
-    pQuest->bIsNotIntroduction = 0;
+    D2Common::QuestRecord::UnsetQuestState(pGame->hsQuestList->pQuestFlags, QUEST_RadamentsLair, QUESTSTATE_JustCompleted);
+    pQuest->bInThisGame = 0;
     Set(pRecord, QUEST_RadamentsLair, QUESTSTATE_RewardAwaits);
     Set(pRecord, QUEST_RadamentsLair, QUESTSTATE_JustCompleted);
     Answer(kAtma, 0x14e);
@@ -289,7 +289,7 @@ TEST_CASE("quests: A2Q1 the reward answer completes the quest and opens the next
     Clear(pRecord, QUEST_RadamentsLair);
     D2QuestDataStrc * pNext = Quest(pGame, (eD2QuestsInternal)pQuest->nSequenceQuestId);
     REQUIRE(pNext);
-    pNext->bIsNotIntroduction = 1;
+    pNext->bInThisGame = 1;
     pNext->nStateFlag = 0;
     pBlock->bRewardPending = 1;
     Set(pRecord, QUEST_RadamentsLair, QUESTSTATE_RewardAwaits);

@@ -24,18 +24,18 @@ typedef uint32_t eD2Quests;
 namespace D2Common { namespace QuestRecord {
 
 // Function declarations
-BOOL __stdcall GetQuestState(struct D2BitBufferStrc * pBitBuffer, eD2Quests nQuestId, eD2QuestState eQuestState);
-void __stdcall SetQuestState(struct D2BitBufferStrc * pBitBuffer, eD2Quests nQuestId, eD2QuestState eQuestState);
-void __stdcall UnsetQuestState(struct D2BitBufferStrc * pBitBuffer, eD2Quests nQuestId, eD2QuestState eQuestState);
-void __stdcall UnsetQuestStepStates(struct D2BitBufferStrc * pBitBuffer, eD2Quests nQuestId);
+BOOL __stdcall GetQuestState(struct D2BitBufferStrc * pQuestRecord, eD2Quests nQuestId, eD2QuestState eQuestState);
+void __stdcall SetQuestState(struct D2BitBufferStrc * pQuestRecord, eD2Quests nQuestId, eD2QuestState eQuestState);
+void __stdcall UnsetQuestState(struct D2BitBufferStrc * pQuestRecord, eD2Quests nQuestId, eD2QuestState eQuestState);
+void __stdcall UnsetQuestStepStates(struct D2BitBufferStrc * pQuestRecord, eD2Quests nQuestId);
 // @sourcefile .\QuestRecord\QuestRecord.cpp
 struct D2BitBufferStrc * __stdcall CreateBitBuffer(struct D2PoolManagerStrc * pMemory);
 // @sourcefile .\QuestRecord\QuestRecord.cpp
 void __stdcall FreeQuestRecordPool(struct D2PoolManagerStrc * pMemory, struct D2BitBufferStrc * pBitBuffer);
-// Copies the 0x60-byte quest record from szText into pBitBuffer (0x18 dwords; halts if nSize != 0x60). If nParam is non-zero, for each 16-bit quest slot (bit offsets 0..0x2ae, stride 16) clears QUESTSTATE_JustCompleted (13) and QUESTSTATE_CannotCompleteQuestInGame (14) and sets QUESTSTATE_FinishedInPreviousGame (15) when QUESTSTATE_RewardAwaits (1) is set.
+// Copies the 0x60-byte quest record from szText into pBitBuffer (0x18 dwords; halts if wBufSize != 0x60). If nParam is non-zero, for each 16-bit quest slot (bit offsets 0..0x2ae, stride 16) clears QUESTSTATE_JustCompleted (13) and QUESTSTATE_CannotCompleteQuestInGame (14) and sets QUESTSTATE_FinishedInPreviousGame (15) when QUESTSTATE_RewardAwaits (1) is set.
 // Bit numbers from the 1.14d asm 0065c50e-0065c54d (ESI = slot base + 14) and the program's eD2QuestState enum.
-void __stdcall ReadQuestRecordFromBuffer(struct D2BitBufferStrc * pBitBuffer, char * szText, int16_t nSize, int32_t bResetQuestFlags);
-void __stdcall CopyQuestBitBuffer(struct D2BitBufferStrc * pBitBuffer, uint8_t * pOutputBuffer, int16_t nLength, uint32_t dwParam);
+void __stdcall ReadQuestRecordFromBuffer(struct D2BitBufferStrc * pBitBuffer, char * szText, int16_t wBufSize, int32_t bResetQuestFlags);
+void __stdcall CopyQuestBitBuffer(struct D2BitBufferStrc * pBitBuffer, uint8_t * pOutputBuffer, int16_t wBufSize, uint32_t dwParam);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
 struct D2PropertiesTxt * __fastcall GetPropertiesTxtLine(int32_t nPropertyIndex);

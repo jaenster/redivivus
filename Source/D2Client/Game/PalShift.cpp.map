@@ -23,7 +23,7 @@
       ],
       "usedTypes": [
         "D2GamePalShiftGreenBloodStrc",
-        "D2MPQFileStrc"
+        "FILEREC"
       ],
       "dh": "59353a79"
     },
@@ -47,7 +47,7 @@
       ],
       "usedTypes": [
         "D2GamePalShiftGreenBloodStrc",
-        "D2MPQFileStrc",
+        "FILEREC",
         "D2MonsterPalShiftSlotStrc"
       ],
       "dh": "23c25d75"
@@ -149,7 +149,7 @@
         "GetTxtMonStatsSize"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
+        "FILEREC",
         "D2PalShiftEntryStrc",
         "int32_t",
         "uint32_t"
@@ -207,7 +207,7 @@
         "D2GamePalShiftRandTransformStrc *",
         "D2MonStats2Txt",
         "D2PalShiftEntryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "e7b24266",
@@ -234,7 +234,7 @@
       ],
       "usedTypes": [
         "D2SeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint16_t"
       ],

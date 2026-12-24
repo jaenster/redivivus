@@ -242,7 +242,7 @@ void __stdcall GlSmackAllocBuffers() {
     gaGlideSmackerVertices[3].dwColor = -1;
     gpGlideSmackerTexBuf0 = (D2Row_uint8_t_32768*)D2_ALLOC_AT(sizeof(D2Row_uint8_t_32768), ".\\Src\\glSmack.cpp", 0x47);
     gpGlideSmackerTexBuf1 = (D2Row_uint8_t_32768*)D2_ALLOC_AT(sizeof(D2Row_uint8_t_32768), ".\\Src\\glSmack.cpp", 0x48);
-    gpGlideSmackerTexBuf2 = (D2Row_uint8_t_32768*)D2_ALLOC_AT(sizeof(D2Row_uint8_t_32768), ".\\Src\\glSmack.cpp", 0x49);
+    sgbSmack8BitBuffer = (D2Row_uint8_t_32768*)D2_ALLOC_AT(sizeof(D2Row_uint8_t_32768), ".\\Src\\glSmack.cpp", 0x49);
 }
 
 // @sourcefile .\Src\glSmack.cpp
@@ -255,12 +255,12 @@ void __stdcall GlSmackFreeBuffers() {
       D2_FREE_AT(gpGlideSmackerTexBuf1, ".\\Src\\glSmack.cpp", 0x5b);
       gpGlideSmackerTexBuf1 = 0;
     }
-    if (!gpGlideSmackerTexBuf2) {
+    if (!sgbSmack8BitBuffer) {
       return;
     }
 
-    D2_FREE_AT(gpGlideSmackerTexBuf2, ".\\Src\\glSmack.cpp", 0x60);
-    gpGlideSmackerTexBuf2 = 0;
+    D2_FREE_AT(sgbSmack8BitBuffer, ".\\Src\\glSmack.cpp", 0x60);
+    sgbSmack8BitBuffer = 0;
 }
 
 int32_t __fastcall GlSmackAllocTextureMemory(uint32_t dwBaseAddr, uint32_t dwTexSize) {
@@ -299,7 +299,7 @@ static inline uint16_t GLSMACK_PackRgb565(uint8_t nRed, uint8_t nGreen, uint8_t 
 }
 
 void __fastcall GlSmackConvertPaletteToRGB565(uint8_t * pRgbPalette) {
-    uint8_t* pbSrc = *gpGlideSmackerTexBuf2;
+    uint8_t* pbSrc = *sgbSmack8BitBuffer;
     uint16_t* pwLeft = (uint16_t*)*gpGlideSmackerTexBuf0;
     uint16_t* pwRight = (uint16_t*)*gpGlideSmackerTexBuf1;
     for (int nRow = 0; nRow < 64; nRow++) {
@@ -389,12 +389,12 @@ static void __stdcall sGlSmackDrawSmackerQuad(D2SmackerContextStrc * pSmackerDat
 
 // @sourcefile .\Src\glSmack.cpp
 void __fastcall DecodeSmacker(char * szSmacker, D2SmackerContextStrc * pBuffer, int32_t nVersion) {
-    if (!gpGlideSmackerTexBuf2) {
+    if (!sgbSmack8BitBuffer) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8e);
       exit(-1);
     }
 
-    memset(gpGlideSmackerTexBuf2, 0, sizeof(*gpGlideSmackerTexBuf2));
+    memset(sgbSmack8BitBuffer, 0, sizeof(*sgbSmack8BitBuffer));
     memset(gpGlideSmackerTexBuf0, 0, sizeof(*gpGlideSmackerTexBuf0));
     memset(gpGlideSmackerTexBuf1, 0, sizeof(*gpGlideSmackerTexBuf1));
     if (!gnRenderState) {
@@ -413,7 +413,7 @@ void __fastcall DecodeSmacker(char * szSmacker, D2SmackerContextStrc * pBuffer, 
           break;
         }
 
-        SmackToBuffer(pBuffer->hSmack, 0, 0, 0x200, 0x40, gpGlideSmackerTexBuf2, 0);
+        SmackToBuffer(pBuffer->hSmack, 0, 0, 0x200, 0x40, sgbSmack8BitBuffer, 0);
         return;
 
       case 'p': {
@@ -427,7 +427,7 @@ void __fastcall DecodeSmacker(char * szSmacker, D2SmackerContextStrc * pBuffer, 
         uint32_t nImgWidth;
         uint32_t nImgHeight;
         uint32_t nImgBpp;
-        const int bDecoded = Storm::Source::SBMP::SBmpDecodeImage(2, pFileData, dwFileSize, abImgPalette, *gpGlideSmackerTexBuf2, 0x6db0, &nImgWidth, &nImgHeight, &nImgBpp);
+        const int bDecoded = Storm::Source::SBMP::SBmpDecodeImage(2, pFileData, dwFileSize, abImgPalette, *sgbSmack8BitBuffer, 0x6db0, &nImgWidth, &nImgHeight, &nImgBpp);
         Storm::Source::SMem::SMemFree(pFileData, ".\\Src\\glSmack.cpp", 0xdb, 0);
         if (!bDecoded || nImgWidth != 468 || nImgHeight != 60 || nImgBpp != 8) {
           break;
@@ -441,7 +441,7 @@ void __fastcall DecodeSmacker(char * szSmacker, D2SmackerContextStrc * pBuffer, 
         }
 
         for (int y = 59; y > 0; --y) {
-          memmove(*gpGlideSmackerTexBuf2 + y * 0x200, *gpGlideSmackerTexBuf2 + y * nImgWidth, nImgWidth);
+          memmove(*sgbSmack8BitBuffer + y * 0x200, *sgbSmack8BitBuffer + y * nImgWidth, nImgWidth);
         }
 
         GlSmackConvertPaletteToRGB565(abPalBuf);

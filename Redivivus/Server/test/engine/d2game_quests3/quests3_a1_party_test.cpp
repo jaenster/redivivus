@@ -20,7 +20,7 @@ namespace {
 // Two players in one party (CreateParty, AddUnitToParty), left again at the end.
 class Party {
 public:
-    Party(::SGAMEDATA * pGame, D2UnitStrc * pA, D2UnitStrc * pB) : mpGame(pGame), mpA(pA), mpB(pB) {
+    Party(::SGAMEDATA * pGame, UNIT * pA, UNIT * pB) : mpGame(pGame), mpA(pA), mpB(pB) {
         const int16_t nParty = D2Game::UNIT::Party::CreateParty(pGame);
         D2Game::UNIT::Party::AddUnitToParty(pGame, nParty, pA);
         D2Game::UNIT::Party::AddUnitToParty(pGame, nParty, pB);
@@ -36,8 +36,8 @@ public:
 
 private:
     ::SGAMEDATA * mpGame;
-    D2UnitStrc * mpA;
-    D2UnitStrc * mpB;
+    UNIT * mpA;
+    UNIT * mpB;
 };
 
 void Clear(D2BitBufferStrc * p, eD2Quests nQuest) {
@@ -46,7 +46,7 @@ void Clear(D2BitBufferStrc * p, eD2Quests nQuest) {
     }
 }
 
-typedef BOOL(__fastcall * PropagateFn)(::SGAMEDATA *, D2UnitStrc *, void *);
+typedef BOOL(__fastcall * PropagateFn)(::SGAMEDATA *, UNIT *, void *);
 
 }  // namespace
 
@@ -138,8 +138,8 @@ TEST_CASE("quests: A1Q5 leaving town after the Countess drops the player from th
     QuestScope tScope(tPlayer.pGame);
     D2QuestDataStrc * pQuest = Quest(tPlayer.pGame, QUESTINT_ForgottenTower);
     D2QuestDataA1Q5Strc * pData = pQuest->pQuestSpecificData.pA1Q5;
-    const int32_t nMe = (int32_t)tPlayer.pUnit->nUnitGUID;
-    pQuest->bIsNotIntroduction = 1;
+    const int32_t nMe = (int32_t)tPlayer.pUnit->dwId;
+    pQuest->bInThisGame = 1;
     pQuest->bIsActive = 1;
     pQuest->nStateFlag = 5;
     D2QuestArgStrc tArg = MakeLevelArg(tPlayer.pGame, tPlayer.pUnit, LEVEL_RogueEncampment, LEVEL_BloodMoor);

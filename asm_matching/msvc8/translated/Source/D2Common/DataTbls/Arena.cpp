@@ -7,13 +7,14 @@
 #include "Source/D2Common/DataTbls/DataTbls.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/DataTbls/ArenaTbls.data.h"
+#include "Source/D2Headers/D2OriginalLimits.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
 
 static int sgCharTemplateLevelIndex[64] = {0}; D2_STATIC_GUARD(sgCharTemplateLevelIndex, "sgCharTemplateLevelIndex");
 static D2CharTemplateTxt * sgpTxtCharTemplate = 0; D2_STATIC_GUARD(sgpTxtCharTemplate, "sgpTxtCharTemplate");
-int nTxtCharTemplateSize = 0; D2_GLOBAL_GUARD(nTxtCharTemplateSize, "nTxtCharTemplateSize");
+int sgnCharTemplates = 0; D2_GLOBAL_GUARD(sgnCharTemplates, "sgnCharTemplates");
 static D2ArenaTxt * sgpTxtArena = 0; D2_STATIC_GUARD(sgpTxtArena, "sgpTxtArena");
 
 namespace D2Common { namespace DATATBLS { namespace ArenaTbls {
@@ -36,7 +37,7 @@ void __fastcall LoadArenaTxt(D2PoolManagerStrc * pMemory) {
 
 // 1.14d mac: 0013a06d
 D2ArenaTxt * __fastcall GetArenaTxtRecord(int32_t nArenaType) {
-    if (nArenaType >= 1) {
+    if (nArenaType >= NUM_ARENA_TYPES) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x41);
       exit(-1);
     }
@@ -159,8 +160,8 @@ void __fastcall LoadCharTemplateTxt(D2PoolManagerStrc * pMemory) {
       {"item15count", FIELDTYPE_CHAR, 0, 0xed, 0},
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
-    sgpTxtCharTemplate = (D2CharTemplateTxt*)DataTbls::CompileTxt(pMemory, "chartemplate", chartemplate, &nTxtCharTemplateSize, 0xf0);
-    sBuildCharTemplateLevelIndex(sgpTxtCharTemplate, nTxtCharTemplateSize);
+    sgpTxtCharTemplate = (D2CharTemplateTxt*)DataTbls::CompileTxt(pMemory, "chartemplate", chartemplate, &sgnCharTemplates, 0xf0);
+    sBuildCharTemplateLevelIndex(sgpTxtCharTemplate, sgnCharTemplates);
 }
 
 // 1.14d mac: 0013b1ae
@@ -169,7 +170,7 @@ void __stdcall FreeCharTemplateTxt() {
     sgpTxtCharTemplate = 0;
 }
 
-// Returns sgpTxtCharTemplate[sgCharTemplateLevelIndex[nLevelIndex] + nTemplate - 1]; halts (Arena.cpp line 245, nTemplate > 0) when nTemplate < 1 and (line 248) past nTxtCharTemplateSize.
+// Returns sgpTxtCharTemplate[sgCharTemplateLevelIndex[nLevelIndex] + nTemplate - 1]; halts (Arena.cpp line 245, nTemplate > 0) when nTemplate < 1 and (line 248) past sgnCharTemplates.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 // 1.14d mac: 0013b1d7
 D2CharTemplateTxt * __fastcall CharTemplateGetLine(int nTemplate, int nLevelIndex) {
@@ -179,7 +180,7 @@ D2CharTemplateTxt * __fastcall CharTemplateGetLine(int nTemplate, int nLevelInde
     } else {
       int nTemplateRow;
       nTemplateRow = sgCharTemplateLevelIndex[nLevelIndex] - 1 + nTemplate;
-      if (!(nTemplateRow < nTxtCharTemplateSize)) {
+      if (!(nTemplateRow < sgnCharTemplates)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf8);
         exit(-1);
       }
@@ -196,7 +197,7 @@ uint32_t __fastcall GetClassFromCharTemplateTxt(int32_t nTemplate, int32_t nLeve
     } else {
       int nRowIdx;
       nRowIdx = sgCharTemplateLevelIndex[nLevel] - 1 + nTemplate;
-      if (!(nRowIdx < nTxtCharTemplateSize)) {
+      if (!(nRowIdx < sgnCharTemplates)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf8);
         exit(-1);
       }

@@ -22,7 +22,7 @@
 namespace D2Sound::Src::D2SoundFast {
 // The ambient count belongs to this file alone: the original keeps it file-static, which lets VC8
 // keep the count read for the random pick live into the next scan (PlayNextAmbientSound).
-static int gnAmbientSoundEntryCount = 0x8; D2_STATIC_GUARD(gnAmbientSoundEntryCount, "D2Sound::Src::D2SoundFast::gnAmbientSoundEntryCount");
+static int sgnStreamTrackCount = 0x8; D2_STATIC_GUARD(sgnStreamTrackCount, "D2Sound::Src::D2SoundFast::gnAmbientSoundEntryCount");
 D2AmbientSoundEntryStrc gAmbientSoundTable[8] = {
     { (char*)"data\\global\\music\\common\\options.wav", 0x0 },
     { (char*)"data\\global\\music\\act1\\caves.wav", 0x0 },
@@ -43,7 +43,7 @@ D2AmbientSoundEntryStrc gaAmbientSoundEntryTable[8] = {
     { (char*)"data\\global\\music\\act3\\kurastsewer.wav", 0x0 },
     { (char*)"data\\global\\music\\act4\\diablo.wav", 0x0 }
 }; D2_GLOBAL_GUARD(gaAmbientSoundEntryTable, "D2Sound::Src::D2SoundFast::gaAmbientSoundEntryTable");
-uint32_t gnAmbientSoundCount = 0x8; D2_GLOBAL_GUARD(gnAmbientSoundCount, "D2Sound::Src::D2SoundFast::gnAmbientSoundCount");
+uint32_t sgnStreamTrackCountEx = 0x8; D2_GLOBAL_GUARD(sgnStreamTrackCountEx, "D2Sound::Src::D2SoundFast::gnAmbientSoundCount");
 // The music stream buffer belongs to this file alone (00881794, beside its other statics): the
 // original keeps it file-static, so VC8 may read it ahead of a store through an entry pointer
 // (PlayNextAmbientSound). The Mac reaches it by direct PIC from the same unit too; the tree's
@@ -85,14 +85,14 @@ static D2AmbientSoundEntryStrc * sGetAmbientSoundEntry(int32_t nIndex) {
 
     return pAmbientEntry + nIndex;
 #else
-    if (gnAmbientSoundEntryCount != gnAmbientSoundCount) {
+    if (sgnStreamTrackCount != sgnStreamTrackCountEx) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x52);
       exit(-1);
     }
 
     {
       D2AmbientSoundEntryStrc* pAmbientEntry;
-      if (!(nIndex < gnAmbientSoundEntryCount)) {
+      if (!(nIndex < sgnStreamTrackCount)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x53);
         exit(-1);
       }
@@ -199,7 +199,7 @@ void __stdcall ResetAmbientSoundFlags() {
 #else
 void __stdcall ResetAmbientSoundFlags() {
     int i = 0;
-    if (gnAmbientSoundEntryCount <= 0) {
+    if (sgnStreamTrackCount <= 0) {
       return;
     }
 
@@ -212,11 +212,11 @@ void __stdcall ResetAmbientSoundFlags() {
         dwLangCode = GetLanguageCode();
         gnAmbientSoundLanguageCode = dwLangCode;
       }
-      if (gnAmbientSoundEntryCount != gnAmbientSoundCount) {
+      if (sgnStreamTrackCount != sgnStreamTrackCountEx) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x52);
         exit(-1);
       }
-      if (i >= gnAmbientSoundEntryCount) {
+      if (i >= sgnStreamTrackCount) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x53);
         exit(-1);
       }
@@ -228,7 +228,7 @@ void __stdcall ResetAmbientSoundFlags() {
 
       i++;
       pEntry->bPlayed = 0;
-    } while (i < gnAmbientSoundEntryCount);
+    } while (i < sgnStreamTrackCount);
 }
 #endif
 
@@ -340,7 +340,7 @@ int __stdcall PlayNextAmbientSound() {
 
     BOOL bResetDone = FALSE;
     while (true) {
-      for (nAmbientIdx = 0; nAmbientIdx < gnAmbientSoundEntryCount; nAmbientIdx++) {
+      for (nAmbientIdx = 0; nAmbientIdx < sgnStreamTrackCount; nAmbientIdx++) {
         pAmbientEntry = sGetAmbientSoundEntry(nAmbientIdx);
         if (!pAmbientEntry->bPlayed) {
           goto play_unplayed_track;
@@ -359,17 +359,17 @@ int __stdcall PlayNextAmbientSound() {
         pAmbientEntry = sGetAmbientSoundEntry(0);
         gbSoundFastPathActive = 0;
       } else {
-        int nRandIdx = rand() % gnAmbientSoundEntryCount;
+        int nRandIdx = rand() % sgnStreamTrackCount;
         while (true) {
           if (!gbAmbientSoundLangInitialized) {
             gbAmbientSoundLangInitialized = 1;
             gnAmbientSoundLanguageCode = GetLanguageCode();
           }
-          if (gnAmbientSoundEntryCount != gnAmbientSoundCount) {
+          if (sgnStreamTrackCount != sgnStreamTrackCountEx) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x52);
             exit(-1);
           }
-          if (nRandIdx >= gnAmbientSoundEntryCount) {
+          if (nRandIdx >= sgnStreamTrackCount) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x53);
             exit(-1);
           }
@@ -381,7 +381,7 @@ int __stdcall PlayNextAmbientSound() {
           if (!pAmbientEntry->bPlayed) {
             break;
           }
-          if (++nRandIdx >= gnAmbientSoundEntryCount) {
+          if (++nRandIdx >= sgnStreamTrackCount) {
             nRandIdx = 0;
           }
         }

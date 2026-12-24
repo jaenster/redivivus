@@ -16,18 +16,18 @@
 
 // Forward declarations
 struct D2DrlgTileDataStrc;
-struct D2GameViewStrc;
-struct D2RoomStrc;
-struct D2UnitStrc;
+struct TVIEWDATA;
+struct ROOM;
+struct UNIT;
 struct D2Wall2CellStrc;
 struct D2Wall2DrawListStrc;
 
 // Data types
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
 D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2Wall2DrawContextStrc {
-    /* 0x00 */ struct D2GameViewStrc * pGameView;
+    /* 0x00 */ struct TVIEWDATA * pGameView;
     /* 0x04 */ RECT rcCull;
-    /* 0x14 */ struct D2RoomStrc * pRoom;
+    /* 0x14 */ struct ROOM * pRoom;
     /* 0x18 */ uint32_t nTickCount;
 }; __pragma(pack(pop)) D2_PACKED_END
 
@@ -38,7 +38,7 @@ struct D2Wall2DrawEntryStrc {
     /* 0x00 */ uint32_t dwType; // 0 unit, 1 tile, 2 unit shadow (dShadowPass tests bits 0/1); 1 for sAddLowerWallTile
     /* 0x04 */ int nX; // screen x (tile/unit position * 8)
     /* 0x08 */ int nY; // screen y
-    /* 0x0C */ void * pData; // struct D2UnitStrc* for units, struct D2DrlgTileDataStrc* for tiles
+    /* 0x0C */ void * pData; // struct UNIT* for units, struct D2DrlgTileDataStrc* for tiles
     /* 0x10 */ struct D2Wall2DrawEntryStrc * pNext; // next entry in the cell list
 };
 
@@ -48,24 +48,24 @@ namespace D2Client { namespace GAME { namespace Wall2 {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
-void __fastcall InitUnitGfx(struct D2UnitStrc * pUnit);
+void __fastcall InitUnitGfx(struct UNIT * pUnit);
 // Debug visualisation: draws a screen-space diamond (4 lines, colour 0xFF blue) centred on pUnit's last-click screen coordinates, then renders a small solid rectangle at the unit's current world target position. Converts map coordinates to screen via CoordsMapToScreen and adjusts by world offsets. Halts with an internal error if pUnit is null.
-void __fastcall DrawDebugUnitDiamond(struct D2UnitStrc * pUnit);
+void __fastcall DrawDebugUnitDiamond(struct UNIT * pUnit);
 // Client-side world-render entry for a single unit. Performs visibility culling first: skips drawing if the no-draw flag is set, a dead player whose body has no playerbody state, or a player/merc with attached/invis state; honors perspective bounds and a line-of-sight check. Computes screen X/Y (perspective-scaled with world offsets, or target X/Y otherwise) then dispatches by unit type to the gfx draw routine DrawWorldUnit1: players run the whip/leap skill-trail pre/post hooks; monsters pass an IsMonsterGhostly palette-shift flag and run charge-trail hooks; missiles apply the MissilesTxt x/y/z offsets. On a successful draw sets UNITFLAG_AUTOMAP on the unit. Restores the default perspective factor on exit when perspective was active.
-void __fastcall DrawWorldUnit(struct D2UnitStrc * pUnit, uint32_t nGamma, uint32_t bForce);
+void __fastcall DrawWorldUnit(struct UNIT * pUnit, uint32_t nGamma, uint32_t bForce);
 void __stdcall ResetAmbientSound();
 // Per-frame ambient/level music driver (called with the current GetTickCount). Resolves the current level's SoundEnviron line (via SoundHdr GetSoundEnv) to a Song id, gated by the global song-id range; tracks level changes (gdwAmbientMusicLevelChangeTick / geAmbientMusicLevelId). Honors master+music volume (stops music when either is 0), and after a debounce delay switches/starts the ambient track (SoundPlaySound/StopMusic/FadeOutMusic). Also services the scripted sound-sequence state machine (gbSoundSequenceActive: pending sequence sound, delayed player sound keyed off the client recording index, and end-of-sequence fade-out) and stores the resumed music position back into the SoundHdr global-2 table. Client-side audio; no game-state mutation.
 void __fastcall UpdateAmbientMusic(uint32_t nTickCount);
 // Schedules a cutscene/ambient sound sequence for deferred playback. Stops any active ambient music and saves the current block offset, then records the sequence sound ID, resume index (recordingIdx + nParam1), end index (recordingIdx + nSequenceDuration), a delayed secondary sound ID, and its play index (recordingIdx + nParam2). Sets gbSoundSequenceActive and gbPendingSoundSequencePlay/gbPendingDelayedSoundPlay flags for the game loop to act on.
 void __fastcall ScheduleSoundSequence(uint32_t dwSoundId, int32_t nResumeOffset, int32_t nSequenceDuration, int32_t nBlockIdx, uint32_t dwDelayedSoundId, int32_t nDelayedSoundOffset, uint32_t bPlayDelayed);
 void __fastcall UpdateScheduledSound(int32_t nDelayedSoundOffset, int32_t bPlayDelayed);
-void __fastcall ResetWall2Data(struct D2GameViewStrc * pGameView);
+void __fastcall ResetWall2Data(struct TVIEWDATA * pGameView);
 // @sourcefile .\GAME\Wall2.cpp
-void __fastcall FreeWall2(struct D2GameViewStrc * pGameView);
+void __fastcall FreeWall2(struct TVIEWDATA * pGameView);
 // Client-side draw-list builder for a single dungeon room within the wall2 (low-perspective wall/roof culling) view. Given pRoom and pnParam (game-view ptr + screen cull rectangle), early-rejects rooms outside the minimap rect, then walks the room's wall tiles and roof tiles: for each on-screen tile it computes iso grid coords (OrthToIsoCoordsDiv160), clears the grid cell's dwFlags, and dispatches to sAddShadowPassTile/AddRoofTile/AddLowerWallTile/AddWallTile by tile type/flags. Then (when pnParam[6]==0) inserts each unit in the room into its grid cell (draw/draw-below/shadow) based on alive state and unit flags. Halts via Fog error if a unit's grid index is out of range. Always returns 1.
-BOOL __stdcall CollectRoomTilesAndUnits(struct D2RoomStrc * pRoom, struct D2Wall2DrawContextStrc * pDrawContext);
+BOOL __stdcall CollectRoomTilesAndUnits(struct ROOM * pRoom, struct D2Wall2DrawContextStrc * pDrawContext);
 // Client render-prep: rebuilds the per-frame "wall2" tile/unit draw list for the given game view. Allocates the draw list, computes the visible screen rect (expanding by 0x30 in perspective mode) and caches it in the RECT_* globals, then resets the wall2 entry/alloc counters and zero-fills the grid cell array. Maps the view center to iso grid coords (OrthToIsoCoordsDiv160), seeds each grid cell's iso row/col, caches the local player's tile coords (UNIT_CenterX/YCoordsDiv5, gnPlayerTileGridIndex), then walks the current room tree via CallRoomCallback(CollectRoomTilesAndUnits) to gather drawable tiles/units. Halts via Fog error if the wall2 buffer or the player unit is missing. Side effects: mutates view draw-list fields and several render globals.
-void __fastcall BuildSceneDrawList(struct D2GameViewStrc * pGameView, uint32_t nTickCount);
+void __fastcall BuildSceneDrawList(struct TVIEWDATA * pGameView, uint32_t nTickCount);
 intptr_t __fastcall Unknown1(intptr_t pObject);
 void __stdcall OnAllocGameView();
 void __fastcall OnAllocGameView2(uint8_t * * pPalPointerTable, uint8_t * pPalByteTable32x16);

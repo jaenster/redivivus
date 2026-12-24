@@ -27,8 +27,8 @@ struct D3DTextureCacheNodeStrc {
     /* 0x04 */ struct D2GfxCellNodeStrc * pAssociatedTilePtr; // the cel frame whose texture this node holds
     /* 0x08 */ int32_t nTileSlotIndex; // its D2GfxCellNodeStrc::aModes slot
     /* 0x0C */ void * pPalette;
-    /* 0x10 */ struct IDirectDrawSurface7 * pSurface;
-    /* 0x14 */ struct IDirect3DTexture2 * pTexture;
+    /* 0x10 */ struct IDirectDrawSurface7 * lpddsDeviceSurface;
+    /* 0x14 */ struct IDirect3DTexture2 * lptexDevice;
     /* 0x18 */ struct D3DTextureCacheNodeStrc * pNext;
     /* 0x1C */ struct D3DTextureCacheNodeStrc * pPrev;
 };
@@ -37,8 +37,8 @@ struct D3DTextureCacheNodeStrc {
 #ifndef D2_DEFINED_D3DTextureCacheStrc
 #define D2_DEFINED_D3DTextureCacheStrc
 struct D3DTextureCacheStrc {
-    /* 0x00 */ int nMaxNodes;
-    /* 0x04 */ int nUsedCount;
+    /* 0x00 */ int nMaxNumItems;
+    /* 0x04 */ int nNumItems;
     /* 0x08 */ struct D3DTextureCacheNodeStrc * pUsedHead;
     /* 0x0C */ struct D3DTextureCacheNodeStrc * pUsedTail;
     /* 0x10 */ struct D3DTextureCacheNodeStrc * pFreeHead;
@@ -57,10 +57,10 @@ namespace D2Direct3D { namespace d3dTextureCache {
 int __fastcall RendererInitTextureCachePool(struct D3DTextureCacheStrc * pCache, int nBaseMemoryUsed, int nAvailableMemory, int nTextureWidth, int nTextureHeight);
 void __fastcall D3DTexCacheSetPalette(struct D3DTextureCacheStrc * pCache, void * pPalette);
 struct D3DTextureCacheNodeStrc * __fastcall RemoveNodeByIndex(struct D3DTextureCacheStrc * pCache, int nIndex);
-void __fastcall InvalidateByIndex(struct D3DTextureCacheStrc * pCache, int nIndex);
+void __fastcall InvalidateByIndex(struct D3DTextureCacheStrc * tCache, int nIndex);
 void __fastcall InvalidateByTilePtr(struct D3DTextureCacheStrc * pCache);
 // @sourcefile .\Src\d3dTextureCache.cpp
-void __fastcall Free(struct D3DTextureCacheStrc * pCache, BOOL bInvalidateAll);
+void __fastcall Free(struct D3DTextureCacheStrc * tCache, BOOL bInvalidateAll);
 int32_t __fastcall EnsureAvailableNode(struct D3DTextureCacheStrc * pCache);
 #endif // D2_MODULE_D2Direct3D
 // 2 internal functions (defined in .cpp)

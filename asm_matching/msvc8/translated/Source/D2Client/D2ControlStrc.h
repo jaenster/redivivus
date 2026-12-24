@@ -56,7 +56,7 @@ typedef BOOL (__stdcall *Push)(struct D2ControlMsg * pControlMsg);
 #ifndef D2_DEFINED_D2ControlStrc
 #define D2_DEFINED_D2ControlStrc
 D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2ControlStrc {
-    /* 0x00 */ eD2FormType neD2FormType;
+    /* 0x00 */ eD2FormType eType;
     /* 0x04 */ struct DC6 * pDC6;
     /* 0x08 */ int dwState;
     /* 0x0C */ int dwPosX;

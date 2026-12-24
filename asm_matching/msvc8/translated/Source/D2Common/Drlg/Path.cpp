@@ -9,6 +9,7 @@
 #include "Source/D2Common/Path/Path.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
+#include "Source/D2Headers/D2OriginalLimits.h"
 static_assert(sizeof(void*) != 4 || sizeof(D2DrlgPathNodeStrc) == 0x38, "D2DrlgPathNodeStrc is 0x38 bytes on x86");
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
@@ -750,7 +751,7 @@ uint32_t __fastcall StepPathWithCollisionCheck(D2PathTypeArg * pPathTypeArg, D2P
       nStep = nStepY >= 0 ? nStepY : -nStepY;
     }
 
-    D2RoomStrc* pRoom = pPathTypeArg->pRoom;
+    ROOM* pRoom = pPathTypeArg->hRoomStart;
     const eD2CollisionUnitSize nUnitSize = pPathTypeArg->nUnitSize;
     const int32_t nCollisionMask = pPathTypeArg->nCollisionMask;
     while (true) {
@@ -764,8 +765,8 @@ uint32_t __fastcall StepPathWithCollisionCheck(D2PathTypeArg * pPathTypeArg, D2P
 
       const int nNewX = nX + nStepX;
       const int nNewY = nY + nStepY;
-      if ((short)(nX >> 16) != (short)(nNewX >> 16) || (short)(nY >> 16) != (short)(nNewY >> 16)) {
-        if (Collision::CheckCollisionBlockAllWidth(pRoom, (uint16_t)(nNewX >> 16), (uint16_t)(nNewY >> 16), nUnitSize, nCollisionMask)) {
+      if ((short)(nX >> GAME_FIXED_SHIFT) != (short)(nNewX >> GAME_FIXED_SHIFT) || (short)(nY >> GAME_FIXED_SHIFT) != (short)(nNewY >> GAME_FIXED_SHIFT)) {
+        if (Collision::CheckCollisionBlockAllWidth(pRoom, (uint16_t)(nNewX >> GAME_FIXED_SHIFT), (uint16_t)(nNewY >> GAME_FIXED_SHIFT), nUnitSize, nCollisionMask)) {
           return 0;
         }
       }
@@ -796,41 +797,41 @@ int32_t __fastcall FindPathAStar2(D2PathTypeArg * pPathTypeArg) {
     int* pCoordsIter;
     int aCoordsSnapshot[8];
     D2DrlgRoomCoordsStrc aCurRoomCoords;
-    D2RoomStrc* pNextRoom;
+    ROOM* pNextRoom;
     pPathTypeArg->nIdaStarVariable *= '\x02';
-    DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pPathTypeArg->pRoom, &aCurRoomCoords);
+    DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pPathTypeArg->hRoomStart, &aCurRoomCoords);
     pNextRoom = pPathTypeArg->pRoomNext;
     pNextRoomCoords = &aCurRoomCoords;
     pCoordsIter = aCoordsSnapshot;
     memcpy(pCoordsIter, pNextRoomCoords, sizeof(aCoordsSnapshot));
-    if (pNextRoom && pPathTypeArg->pRoom != pNextRoom) {
+    if (pNextRoom && pPathTypeArg->hRoomStart != pNextRoom) {
       D2DrlgRoomCoordsStrc aNextRoomCoords;
       DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pNextRoom, &aNextRoomCoords);
-      if (aNextRoomCoords.dwXStart < aCoordsSnapshot[0]) {
-        aCurRoomCoords.dwXStart = aNextRoomCoords.dwXStart;
-        aCurRoomCoords.dwXSize = aCoordsSnapshot[2] - aNextRoomCoords.dwXStart + aCoordsSnapshot[0];
+      if (aNextRoomCoords.nBackCornerGameX < aCoordsSnapshot[0]) {
+        aCurRoomCoords.nBackCornerGameX = aNextRoomCoords.nBackCornerGameX;
+        aCurRoomCoords.nSizeGameX = aCoordsSnapshot[2] - aNextRoomCoords.nBackCornerGameX + aCoordsSnapshot[0];
       } else {
-        aCurRoomCoords.dwXStart = aCoordsSnapshot[0];
-        aCurRoomCoords.dwXSize = aNextRoomCoords.dwXSize - aCoordsSnapshot[0] + aNextRoomCoords.dwXStart;
+        aCurRoomCoords.nBackCornerGameX = aCoordsSnapshot[0];
+        aCurRoomCoords.nSizeGameX = aNextRoomCoords.nSizeGameX - aCoordsSnapshot[0] + aNextRoomCoords.nBackCornerGameX;
       }
-      if (aNextRoomCoords.dwYStart < aCoordsSnapshot[1]) {
-        aCurRoomCoords.dwYStart = aNextRoomCoords.dwYStart;
-        aCurRoomCoords.dwYSize = aCoordsSnapshot[3] - aNextRoomCoords.dwYStart + aCoordsSnapshot[1];
+      if (aNextRoomCoords.nBackCornerGameY < aCoordsSnapshot[1]) {
+        aCurRoomCoords.nBackCornerGameY = aNextRoomCoords.nBackCornerGameY;
+        aCurRoomCoords.nSizeGameY = aCoordsSnapshot[3] - aNextRoomCoords.nBackCornerGameY + aCoordsSnapshot[1];
       } else {
-        aCurRoomCoords.dwYStart = aCoordsSnapshot[1];
-        aCurRoomCoords.dwYSize = aNextRoomCoords.dwYSize - aCoordsSnapshot[1] + aNextRoomCoords.dwYStart;
+        aCurRoomCoords.nBackCornerGameY = aCoordsSnapshot[1];
+        aCurRoomCoords.nSizeGameY = aNextRoomCoords.nSizeGameY - aCoordsSnapshot[1] + aNextRoomCoords.nBackCornerGameY;
       }
-      if (aCurRoomCoords.dwXSize != aCoordsSnapshot[2]) {
+      if (aCurRoomCoords.nSizeGameX != aCoordsSnapshot[2]) {
         goto pad_y_and_search;
       }
     }
 
-    aCurRoomCoords.dwXStart += -10;
-    aCurRoomCoords.dwXSize += 0x14;
+    aCurRoomCoords.nBackCornerGameX += -10;
+    aCurRoomCoords.nSizeGameX += 0x14;
     pad_y_and_search:
-    if (aCurRoomCoords.dwYSize == aCoordsSnapshot[3]) {
-      aCurRoomCoords.dwYStart += -10;
-      aCurRoomCoords.dwYSize += 0x14;
+    if (aCurRoomCoords.nSizeGameY == aCoordsSnapshot[3]) {
+      aCurRoomCoords.nBackCornerGameY += -10;
+      aCurRoomCoords.nSizeGameY += 0x14;
     }
     nPathLen = vc8_thiscall(FindPathAStar)(&aCurRoomCoords, pPathTypeArg);
     return nPathLen;
@@ -1085,7 +1086,7 @@ static BOOL __stdcall GenerateSucc(D2DrlgPathSearchCtxStrc * nOpenList, D2PathPo
 
 // Already documented: "Expands all 8 directional neighbors of a node in the A* grid search. For each neighbor (diagonal and cardinal), checks collision and calls TryExpandNeighborNode. Called by PathTypeFunc_01."
 static BOOL __stdcall sExpandAllNeighbors(D2PathTypeArg * pPathTypeArg, D2DrlgPathSearchCtxStrc * pOpenList, D2PathPointStrc tTarget, D2DrlgPathNodeStrc * pCurNode) {
-    D2RoomStrc* pRoom = pPathTypeArg->pRoom;
+    ROOM* pRoom = pPathTypeArg->hRoomStart;
     const int32_t nCollisionPattern = pPathTypeArg->nCollisionPattern;
     const int32_t nCollisionMask = pPathTypeArg->nCollisionMask;
     D2PathPointStrc tNeighbor;
@@ -1143,7 +1144,7 @@ static BOOL __stdcall sExpandAllNeighbors(D2PathTypeArg * pPathTypeArg, D2DrlgPa
 
 // Extracts a path from the A* grid search result by walking parent pointers. Similar to ExtractPathFromResult but used by the grid-based A* (PathTypeFunc_01). Returns the number of waypoints (max 77).
 static int32_t sExtractPathFromResult2(D2PathTypeArg * pPathTypeArg, D2DrlgPathNodeStrc * pCurNode) {
-    D2PathPointStrc* pPathPoints = pPathTypeArg->pDynamicPath->PathPoints;
+    D2PathPointStrc* pPathPoints = pPathTypeArg->ptPath->PathPoints;
     D2PathPointStrc aPathPoints[78];
     int nPointCount = 0;
     int nPrevDeltaX = -2;
@@ -1174,12 +1175,12 @@ static int32_t sExtractPathFromResult2(D2PathTypeArg * pPathTypeArg, D2DrlgPathN
 // Already has a meaningful description.
 static int32_t sCheckSurroundingCollisions(D2PathTypeArg * pPathTypeArg) {
     eCollisionFlags eCollisionFlag;
-    if (!pPathTypeArg->pDynamicPath->pTargetUnit) {
+    if (!pPathTypeArg->ptPath->hTarget) {
       return 1;
     }
 
     uint32_t nX = (uint32_t)pPathTypeArg->tTargetCoord.nX;
-    D2RoomStrc* pRoom = pPathTypeArg->pRoom;
+    ROOM* pRoom = pPathTypeArg->hRoomStart;
     int32_t nType = pPathTypeArg->nCollisionPattern;
     int32_t nTemp = pPathTypeArg->nCollisionMask;
     uint32_t nY = (uint32_t)pPathTypeArg->tTargetCoord.nY;

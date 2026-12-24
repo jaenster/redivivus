@@ -17,13 +17,13 @@ namespace {
 
 namespace A3Q7 = D2Game::Quests::QUESTS::A3Q7;
 
-bool Blocked(D2UnitStrc * pUnit, int32_t nX, int32_t nY) {
+bool Blocked(UNIT * pUnit, int32_t nX, int32_t nY) {
     return D2Common::Units::TestCollisionByCoordinates(pUnit, nX, nY, 0x3c01) != 0;
 }
 
 // The candidate GetDarkWandererSpawnCoords settles on from (nX, nY), in its probe order:
 // 0 y-20, 1 y-11, 2 x+2 y-11, 3 x-2 y-11, 4 y-8, 5 y-3 (stored without a probe).
-int32_t Candidate(D2UnitStrc * pUnit, int32_t nX, int32_t nY) {
+int32_t Candidate(UNIT * pUnit, int32_t nX, int32_t nY) {
     const int32_t aDx[5] = {0, 0, 2, -2, 0};
     const int32_t aDy[5] = {-20, -11, -11, -11, -8};
     for (int32_t i = 0; i < 5; i++) {
@@ -49,7 +49,7 @@ TEST_CASE("quests: A3Q7 Natalya takes the preset map AI from her init and from I
     D2PathPosStrc tPos;
     memset(&tPos, 0, sizeof(tPos));
     D2MapAIStrc tMap;
-    tMap.nSize = 1;
+    tMap.nNodes = 1;
     tMap.pPosition = &tPos;
     pBlock->pDrlgMap = &tMap;
     D2ObjectInitFnArg tInit = MakeInitArg(tPlayer, nullptr);
@@ -57,7 +57,7 @@ TEST_CASE("quests: A3Q7 Natalya takes the preset map AI from her init and from I
     // spawned with a map waiting: TransferMapAI hands it to her
     A3Q7::InitFuncNatalyaStart(&tInit);
     REQUIRE(pBlock->nDarkWandererMapAiState == 1);
-    D2UnitStrc * pNatalya = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, (uint32_t)pBlock->nDarkWandererGUID);
+    UNIT * pNatalya = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, (uint32_t)pBlock->nDarkWandererGUID);
     REQUIRE(pNatalya);
     CHECK(UnitGetClass(pNatalya) == 0x129);
     D2MapAIStrc ** ppMapAi = D2Game::Ai::AiGeneral::GetMonsterMapAi(pNatalya);
@@ -68,7 +68,7 @@ TEST_CASE("quests: A3Q7 Natalya takes the preset map AI from her init and from I
 
     // InitDarkWandererMapAi: stores the map; taken already -> kept on the block
     D2MapAIStrc tMap2;
-    tMap2.nSize = 1;
+    tMap2.nNodes = 1;
     tMap2.pPosition = &tPos;
     A3Q7::InitDarkWandererMapAi(pGame, &tMap2);
     CHECK(pBlock->pDrlgMap == &tMap2);
@@ -92,8 +92,8 @@ TEST_CASE("quests: A3Q7 the Dark Wanderer's spawn point walks past blocked candi
     ::SGAMEDATA * pGame = tPlayer.pGame;
     D2QuestDataA3Q7Strc * pBlock = Quest(pGame, QUESTINT_UnknownDuplicate1)->pQuestSpecificData.pA3Q7;
     memset(pBlock, 0, sizeof(*pBlock));
-    const int32_t nPx = D2Common::Units::GetXPosFromDynamicPathUnit(tPlayer.pUnit);
-    const int32_t nPy = D2Common::Units::GetYPosFromDynamicPathUnit(tPlayer.pUnit);
+    const int32_t nPx = D2Common::Units::UnitGetGameX(tPlayer.pUnit);
+    const int32_t nPy = D2Common::Units::UnitGetGameY(tPlayer.pUnit);
     const int32_t aDx[5] = {0, 0, 2, -2, 0};
     const int32_t aDy[5] = {-20, -11, -11, -11, -8};
 

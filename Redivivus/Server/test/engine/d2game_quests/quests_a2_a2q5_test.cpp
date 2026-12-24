@@ -35,7 +35,7 @@ TEST_CASE("quests: A2Q5 Summoner gossip and the reward exclamation") {
     auto Talk = [&]() { return Gossip(A2Q5::NpcActivateCallback, pQuest, tPlayer, tDrognan.Get()); };
 
     // gdwQ11QuestStateMessages {-1,0,1,2}: state 1 -> row 0; 2 and 3 only with JustCompleted.
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 0;
     CHECK(Talk().empty());
     pQuest->nStateFlag = 1;
@@ -55,7 +55,7 @@ TEST_CASE("quests: A2Q5 Summoner gossip and the reward exclamation") {
     CHECK(Talk().empty());
     Unset(pRecord, QUEST_TheSummoner, QUESTSTATE_Completed);
     // Closed: silent.
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     CHECK(Talk().empty());
     // RewardAwaits: row 1; a participant: row 2.
     Set(pRecord, QUEST_TheSummoner, QUESTSTATE_RewardAwaits);
@@ -82,7 +82,7 @@ TEST_CASE("quests: A2Q5 the reward answers complete the quest once") {
     ::SGAMEDATA * pGame = tPlayer.pGame;
     D2QuestDataStrc * pQuest = Quest(pGame, QUESTINT_TheSummoner);
     D2BitBufferStrc * pRecord = Record(tPlayer);
-    D2BitBufferStrc * pFlags = pGame->pQuestControl->pQuestFlags;
+    D2BitBufferStrc * pFlags = pGame->hsQuestList->pQuestFlags;
     ScopedNpc tDrognan(tPlayer, kDrognan);
     REQUIRE(tDrognan.Get() != nullptr);
     const int32_t nGuid = (int32_t)UnitGetId(tPlayer.pUnit);
@@ -119,14 +119,14 @@ TEST_CASE("quests: A2Q5 the reward answers complete the quest once") {
 
     // Leaving Lut Gholein for Act II (old 0x28, new >= 0x28): off the list; other changes keep it.
     D2QuestArgStrc tAct1 = MakeLevelArg(pGame, tPlayer.pUnit, 0x28, 0x1);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     A2Q5::ChangedLevelCallback(pQuest, &tAct1);
     CHECK(Q::HasPlayerParticipated(pQuest, nGuid));
     D2QuestArgStrc tLeave = MakeLevelArg(pGame, tPlayer.pUnit, 0x28, 0x29);
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     A2Q5::ChangedLevelCallback(pQuest, &tLeave);
     CHECK(Q::HasPlayerParticipated(pQuest, nGuid));
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     A2Q5::ChangedLevelCallback(pQuest, &tLeave);
     CHECK_FALSE(Q::HasPlayerParticipated(pQuest, nGuid));
     // Leaving the game: SetRewardAndFinishFlags.
@@ -144,7 +144,7 @@ TEST_CASE("quests: A2Q5 the record helpers and the rejoin state") {
     D2QuestDataStrc * pQuest = Quest(pGame, QUESTINT_TheSummoner);
     D2QuestDataA2Q5Strc * pBlock = pQuest->pQuestSpecificData.pA2Q5;
     D2BitBufferStrc * pRecord = Record(tPlayer);
-    D2UnitStrc * pUnit = tPlayer.pUnit;
+    UNIT * pUnit = tPlayer.pUnit;
 
     // UpdateQuestRecord: Step0x02 at state 1 only, not once done.
     pQuest->nStateFlag = 2;
@@ -241,8 +241,8 @@ TEST_CASE("quests: A2Q5 the record helpers and the rejoin state") {
     pBlock->pSummonerRoom = nullptr;
     A2Q5::CheckSummonerKillAndReward(pGame, pUnit, nullptr);
     CHECK_FALSE(Has(pRecord, QUEST_TheSummoner, QUESTSTATE_RewardAwaits));
-    D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(pUnit);
-    D2RoomStrc ** ppNear = nullptr;
+    ROOM * pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM ** ppNear = nullptr;
     int nNear = 0;
     D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppNear, &nNear);
     for (int i = 0; i < nNear; i++) {
@@ -281,7 +281,7 @@ TEST_CASE("quests: A2Q5 the Summoner's death credits the players near him and ar
     D2QuestArgStrc tKill = MakeArg(pGame, 8, tPlayer.pUnit, tVictim.Get());
 
     // Closed quest: only the 0x89 event 7.
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     pQuest->nStateFlag = 0;
     tPlayer.Drain();
     A2Q5::MonsterKilledCallback(pQuest, &tKill);
@@ -291,23 +291,23 @@ TEST_CASE("quests: A2Q5 the Summoner's death credits the players near him and ar
     CHECK(aEvent[1] == 7);
 
     // Live: state 2, one end timer, the Summoner's room kept, the player in that room credited.
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pBlock->bEndCallbackScheduled = 0;
     pBlock->bCompletionSoundPlayed = 1;
-    D2QuestTimerStrc * pHead = pGame->pQuestControl->pTimer;
+    D2QuestTimerStrc * pHead = pGame->hsQuestList->pTimer;
     A2Q5::MonsterKilledCallback(pQuest, &tKill);
     CHECK(pQuest->nStateFlag == 2);
     CHECK(pBlock->bEndCallbackScheduled == 1);
     CHECK(pBlock->bCompletionSoundPlayed == 0);
     CHECK(pBlock->bSummonerKilled == 1);
     CHECK(pBlock->pSummonerRoom == D2Common::Units::UnitGetRoom(tVictim.Get()));
-    CHECK(pGame->pQuestControl->pTimer != pHead);
+    CHECK(pGame->hsQuestList->pTimer != pHead);
     CHECK(Has(pRecord, QUEST_TheSummoner, QUESTSTATE_RewardAwaits));
     CHECK(Has(pRecord, QUEST_TheSummoner, QUESTSTATE_JustCompleted));
     CHECK_FALSE(Has(pRecord, QUEST_TheSummoner, QUESTSTATE_CannotCompleteQuestInGame));
-    D2QuestTimerStrc * pArmed = pGame->pQuestControl->pTimer;
+    D2QuestTimerStrc * pArmed = pGame->hsQuestList->pTimer;
     A2Q5::MonsterKilledCallback(pQuest, &tKill);
-    CHECK(pGame->pQuestControl->pTimer == pArmed);
+    CHECK(pGame->hsQuestList->pTimer == pArmed);
 
     // OnEndCallbackAndNotify: first the completion sound pass (returns 0), then journal 4 (returns 1).
     pBlock->bCompletionSoundPlayed = 0;

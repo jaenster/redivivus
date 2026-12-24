@@ -220,8 +220,8 @@ void __fastcall DrawString(int nPosX, int nPosY, char * szFormat, va_list va);
 void __fastcall DrawLight(DWORD * pLight, DWORD * pPlayerLight, int nPosX, int nPosY);
 // Windowed GDI renderer helper functions - DIB section allocation, palette conversion, line drawing (Bresenham), crop rect calculation, Smacker video blitting
 BOOL __stdcall CheckBlendedShadowsEnabled();
-void __fastcall DrawSolidRectEx(int nXStart, int nYStart, int nXEnd, int nYEnd, BYTE dwColor, int nDrawMode);
-void __fastcall DrawSolidRectAlpha(int nXStart, int nYStart, int nXEnd, int nYEnd, DWORD dwColor, BYTE nAlpha);
+void __fastcall DrawSolidRectEx(int nXStart, int nY1, int nXEnd, int nY2, BYTE dwColor, int nDrawMode);
+void __fastcall DrawSolidRectAlpha(int nXStart, int nY1, int nXEnd, int nY2, DWORD dwColor, BYTE nAlpha);
 // Windowed GDI renderer helper functions - DIB section allocation, palette conversion, line drawing (Bresenham), crop rect calculation, Smacker video blitting
 void __fastcall DrawPixel(int nPosX, int nPosY, BYTE byColor);
 void __fastcall DrawLine(int nXStart, int nYStart, int nXEnd, int nYEnd, BYTE dwColor, BYTE nAlpha);

@@ -25,21 +25,21 @@ void ClearFallenAngel(D2BitBufferStrc * pRecord) {
 
 // A monster spawned east of the player in a room adjacent to (not the same as) the player's; null when
 // none of the probed spots landed there.
-D2UnitStrc * MonsterNextRoom(d2game_quests_a4::ActPlayer & tPlayer) {
-    D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(tPlayer.pUnit);
-    D2RoomStrc ** ppAdjacent = nullptr;
+UNIT * MonsterNextRoom(d2game_quests_a4::ActPlayer & tPlayer) {
+    ROOM * pRoom = D2Common::Units::UnitGetRoom(tPlayer.pUnit);
+    ROOM ** ppAdjacent = nullptr;
     int nAdjacent = 0;
     D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppAdjacent, &nAdjacent);
     const int32_t aDx[8] = {8, -8, 16, -16, 24, -24, 32, -32};
     for (int32_t i = 0; i < 8; i++) {
         for (int32_t nAxis = 0; nAxis < 2; nAxis++) {
-            D2UnitStrc * pMonster = Q::SpawnMonsterNearCoords(
-                tPlayer.pGame, D2Common::Units::GetXPosFromDynamicPathUnit(tPlayer.pUnit) + (nAxis ? 0 : aDx[i]),
-                D2Common::Units::GetYPosFromDynamicPathUnit(tPlayer.pUnit) + (nAxis ? aDx[i] : 0), pRoom, 0, MonsterUnitSkeleton1);
+            UNIT * pMonster = Q::SpawnMonsterNearCoords(
+                tPlayer.pGame, D2Common::Units::UnitGetGameX(tPlayer.pUnit) + (nAxis ? 0 : aDx[i]),
+                D2Common::Units::UnitGetGameY(tPlayer.pUnit) + (nAxis ? aDx[i] : 0), pRoom, 0, MonsterUnitSkeleton1);
             if (!pMonster) {
                 continue;
             }
-            D2RoomStrc * pThere = D2Common::Units::UnitGetRoom(pMonster);
+            ROOM * pThere = D2Common::Units::UnitGetRoom(pMonster);
             if (pThere == pRoom) {
                 continue;
             }
@@ -67,8 +67,8 @@ TEST_CASE("quests: A4Q1 Izual's death credits a player in his room or the next o
     D2BitBufferStrc * pRecord = tPlayer.Record();
 
     // the same room: JustCompleted + RewardAwaits
-    D2UnitStrc * pHere = Q::SpawnMonsterNearCoords(pGame, D2Common::Units::GetXPosFromDynamicPathUnit(tPlayer.pUnit),
-                                                   D2Common::Units::GetYPosFromDynamicPathUnit(tPlayer.pUnit) + 1,
+    UNIT * pHere = Q::SpawnMonsterNearCoords(pGame, D2Common::Units::UnitGetGameX(tPlayer.pUnit),
+                                                   D2Common::Units::UnitGetGameY(tPlayer.pUnit) + 1,
                                                    D2Common::Units::UnitGetRoom(tPlayer.pUnit), 0, MonsterUnitSkeleton1);
     REQUIRE(pHere);
     REQUIRE(D2Common::Units::UnitGetRoom(pHere) == D2Common::Units::UnitGetRoom(tPlayer.pUnit));
@@ -90,7 +90,7 @@ TEST_CASE("quests: A4Q1 Izual's death credits a player in his room or the next o
     CHECK_FALSE(Has(pRecord, QUEST_TheFallenAngel, QUESTSTATE_RewardAwaits));
 
     // the next room: credited through the adjacent list
-    D2UnitStrc * pNext = MonsterNextRoom(tPlayer);
+    UNIT * pNext = MonsterNextRoom(tPlayer);
     REQUIRE(pNext);
     ClearFallenAngel(pRecord);
     pBlock->pIzualUnit = pNext;
@@ -133,7 +133,7 @@ TEST_CASE("quests: A4Q1 the party completion skips Completed players and those o
 
     CHECK(d2game_quests_a4::Gossip(A4Q1::NpcActivateCallback, pQuest, pGame, tPlayer.pUnit, nullptr).empty());
     pQuest->nStateFlag = 5;
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     pQuest->nSequenceQuestId = (eD2Quests)77;
     CHECK_FALSE(A4Q1::SequenceFilter(pQuest));
 }

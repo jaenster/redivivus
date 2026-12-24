@@ -16,7 +16,7 @@ using namespace d2game_skills;
 
 namespace classsk4 {
 
-typedef BOOL(__fastcall * SkillFn)(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
+typedef BOOL(__fastcall * SkillFn)(::SGAMEDATA * pGame, UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
 
 struct Handler {
     const char * szName;
@@ -30,7 +30,7 @@ namespace Dru = D2Game::SKILLS::SkillDruid;
 
 #define CLASSSK4_H(ns, fn) {#fn, (SkillFn)ns::fn}
 
-// Every handler whose first test is the skills.txt row (the `eSkill < nTxtSkillsCount ? row : null`
+// Every handler whose first test is the skills.txt row (the `eSkill < nNumSkills ? row : null`
 // lookup followed by `if (!row) return 0`, or SrvDoFuncInferno's `if (row) {..} return 0`).
 const Handler kRowFirst[] = {
     CLASSSK4_H(Pal, SrvStFuncSacrifice), CLASSSK4_H(Pal, SrvDoFuncSacrifice), CLASSSK4_H(Pal, SrvDoFuncSmite),
@@ -99,7 +99,7 @@ struct Probe {
     UnitSet tUnits;
     Probe() : tPlayer(1, "Sk4Guard") {}
     bool Ok() const { return tPlayer.Ok(); }
-    D2UnitStrc * Unit() const { return tPlayer.Unit(); }
+    UNIT * Unit() const { return tPlayer.Unit(); }
     void Mark() {
         aStates = States(Unit());
         tUnits = d2game_units::AllUnits();
@@ -107,7 +107,7 @@ struct Probe {
     bool Unchanged() const { return States(Unit()) == aStates && d2game_units::AllUnits() == tUnits; }
 };
 
-void ClearDoFlag(D2UnitStrc * pUnit, bool bHad) {
+void ClearDoFlag(UNIT * pUnit, bool bHad) {
     if (!bHad) {
         pUnit->eUnitFlags &= ~UNITFLAG_SKSRVDOFUNC;
     }
@@ -141,13 +141,13 @@ TEST_CASE("classsk4: handlers that need a missile, state or summon refuse the em
     REQUIRE(t.Ok());
     // skills.txt row 0 (Attack): srvmissile, srvmissilea, aurastate, summon and pettype all empty.
     REQUIRE(SkillTxt(0)->srvmissile[0] < 0);
-    REQUIRE(SkillTxt(0)->summon < 0);
+    REQUIRE(SkillTxt(0)->wSummon < 0);
     Aim(t.Unit(), nullptr, X(t.Unit()) + 3, Y(t.Unit()));
     for (const Handler & h : kNeedsColumn) {
         CAPTURE(h.szName);
         const bool bHad = (t.Unit()->eUnitFlags & UNITFLAG_SKSRVDOFUNC) != 0;
         t.Mark();
-        CHECK_FALSE(h.pfn(Game(), t.Unit(), SKILL_Attack, 1));
+        CHECK_FALSE(h.pfn(Game(), t.Unit(), SKILL_ATTACK, 1));
         CHECK(t.Unchanged());
         ClearDoFlag(t.Unit(), bHad);
     }

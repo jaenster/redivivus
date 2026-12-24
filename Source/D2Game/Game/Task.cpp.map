@@ -80,7 +80,7 @@
           "ECX:4"
         ],
         [
-          "pNode",
+          "pLink",
           "EDX:4"
         ]
       ]
@@ -145,7 +145,7 @@
           "ECX:4"
         ],
         [
-          "pNode",
+          "pLink",
           "EDX:4"
         ]
       ]
@@ -249,7 +249,7 @@
       "dh": "08b12732",
       "paramStorage": [
         [
-          "pSlot",
+          "pTaskQ",
           "EAX:4"
         ]
       ]
@@ -355,7 +355,7 @@
         "FreeClientMemory"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2TaskNodeStrc",
         "D2TaskQueueSlotStrc",
         "PD2TaskNodeLink",
@@ -430,7 +430,7 @@
         "Unknown1"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "799ef606",
       "paramStorage": [
@@ -641,7 +641,7 @@
         "Unknown3"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "8a03763d",
       "paramStorage": [

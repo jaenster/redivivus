@@ -27,15 +27,15 @@ constexpr int32_t kBadTarget = 1;
 constexpr int32_t kBadData = 2;
 constexpr int32_t kBadParams = 3;
 
-inline int32_t LevelOf(D2UnitStrc * pUnit) {
-    D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(pUnit);
+inline int32_t LevelOf(UNIT * pUnit) {
+    ROOM * pRoom = D2Common::Units::UnitGetRoom(pUnit);
     return pRoom ? (int32_t)D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom) : -1;
 }
 
 // The game's objects of the class, in level eLevel (any level for -1).
-inline std::vector<D2UnitStrc *> ObjectsOf(int nClass, int32_t eLevel = -1) {
-    std::vector<D2UnitStrc *> tOut;
-    for (D2UnitStrc * p : d2game_units::UnitsOfType(UNIT_OBJECT)) {
+inline std::vector<UNIT *> ObjectsOf(int nClass, int32_t eLevel = -1) {
+    std::vector<UNIT *> tOut;
+    for (UNIT * p : d2game_units::UnitsOfType(UNIT_OBJECT)) {
         if ((int)p->nClassId == nClass && (eLevel < 0 || LevelOf(p) == eLevel)) {
             tOut.push_back(p);
         }

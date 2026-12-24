@@ -14,9 +14,9 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Forward declarations
-struct D2UIMouseMsgStrc;
+struct PARAMS;
 struct D2WinWndHandlerStrc;
-typedef void (__stdcall *D2WinWndHandlerFn)(D2UIMouseMsgStrc * pMsg);
+typedef void (__stdcall *D2WinWndHandlerFn)(PARAMS * pMsg);
 typedef void (__stdcall *pfnVoidNoArgCallback)();
 
 extern D2WinWndHandlerStrc gaUIWindowHandlers[33];

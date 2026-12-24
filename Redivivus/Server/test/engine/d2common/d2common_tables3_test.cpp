@@ -29,7 +29,7 @@ D2DataTableTxtStrc * Data() {
 
 // A name link GetLinkNodeIndex can search without halting: one with records has its node tree.
 bool LinkSearchable(D2TxtLinkStrc * pLink) {
-    return pLink && (pLink->nRecords == 0 || pLink->pTxtLinkNode);
+    return pLink && (pLink->nRecords == 0 || pLink->pStrTbl);
 }
 
 // A treasure class of three entries weighing 10, 20 and 30 in both modes.
@@ -45,7 +45,7 @@ struct ThreeEntryTc {
         e[0].nCumulativeWeightExpansion = 0;
         e[1].nCumulativeWeightExpansion = 10;
         e[2].nCumulativeWeightExpansion = 30;
-        tc.nEntriesCount = 3;
+        tc.nNumEntries = 3;
         tc.nTotalWeightClassic = 60;
         tc.nTotalWeightExpansion = 60;
         tc.pEntries = e;
@@ -126,7 +126,7 @@ TEST_CASE("d2common: monster type nesting stops at the end of the table") {
 TEST_CASE("d2common: monster velocity is set by monstats row and restored") {
     ENGINE_TEST_REQUIRE_DATA();
     const int kZombie1 = 7;  // monstats.txt hcIdx
-    D2MonStatsTxt * pZombie = Data()->pTxtMonStats + kZombie1;
+    D2MonStatsTxt * pZombie = Data()->ptMonsterStats + kZombie1;
     const short nOld = pZombie->Velocity;
     MonTbls::SetVelocityByIndex(kZombie1, 13);
     const short nSet = pZombie->Velocity;
@@ -135,10 +135,10 @@ TEST_CASE("d2common: monster velocity is set by monstats row and restored") {
     CHECK(nSet == 13);
     CHECK(nBack == nOld);
     // Out of range: ignored.
-    const short nFirst = Data()->pTxtMonStats[0].Velocity;
+    const short nFirst = Data()->ptMonsterStats[0].Velocity;
     MonTbls::SetVelocityByIndex(-1, 99);
-    MonTbls::SetVelocityByIndex(Data()->nTxtMonStatsSize, 99);
-    const short nFirstAfter = Data()->pTxtMonStats[0].Velocity;
+    MonTbls::SetVelocityByIndex(Data()->nMonsterStats, 99);
+    const short nFirstAfter = Data()->ptMonsterStats[0].Velocity;
     CHECK(nFirstAfter == nFirst);
 }
 

@@ -14,7 +14,7 @@ namespace GItems = D2Game::SKILLS::Items;
 
 namespace {
 
-D2UnitStrc * Make(const char * szCode, int nSeed) {
+UNIT * Make(const char * szCode, int nSeed) {
     const int32_t nClassId = d2game_items::ClassIdOf(szCode);
     if (nClassId < 0) {
         return nullptr;
@@ -22,7 +22,7 @@ D2UnitStrc * Make(const char * szCode, int nSeed) {
     return d2game_items::Drop::CreateFromTemplate(nullptr, nClassId, Game(), 0, QUALITY_NORMAL, FALSE, FALSE, 30, 1, 0x3000 + nSeed * 7919, 0x4000 + nSeed * 104729);
 }
 
-int32_t Base(D2UnitStrc * pItem, eD2UnitStat eStat) {
+int32_t Base(UNIT * pItem, eD2UnitStat eStat) {
     return D2Common::Stats::StatsEx::GetUnitStat(pItem, eStat, 0);
 }
 
@@ -39,29 +39,29 @@ TEST_CASE("skills: the legacy crude quality cuts damage or defence to 75% and du
     // damage * 75 / 100 (max at least 2, min at least 1), an armour's defence * 75 / 100.
     for (int nSeed = 0; nSeed < 6; nSeed++) {
         CAPTURE(nSeed);
-        D2UnitStrc * pAxe = Make("hax", nSeed);
+        UNIT * pAxe = Make("hax", nSeed);
         REQUIRE(pAxe != nullptr);
-        const int32_t nMax = Base(pAxe, UNITSTAT_maxdamage);
-        const int32_t nMin = Base(pAxe, UNITSTAT_mindamage);
+        const int32_t nMax = Base(pAxe, STATS_MAXDAMAGE);
+        const int32_t nMin = Base(pAxe, STATS_MINDAMAGE);
         CHECK(GItems::ApplyCrudeQuality(pAxe, &tCtx));
         CHECK(D2Common::DATATBLS::ItemTbls::LowQualityItemsGetLine(D2Common::ITEMS::Items::GetItemDataFileIndex(pAxe)) != nullptr);
-        CHECK(Base(pAxe, UNITSTAT_maxdamage) == (nMax * 75 / 100 < 2 ? 2 : nMax * 75 / 100));
-        CHECK(Base(pAxe, UNITSTAT_mindamage) == (nMin * 75 / 100 < 1 ? 1 : nMin * 75 / 100));
+        CHECK(Base(pAxe, STATS_MAXDAMAGE) == (nMax * 75 / 100 < 2 ? 2 : nMax * 75 / 100));
+        CHECK(Base(pAxe, STATS_MINDAMAGE) == (nMin * 75 / 100 < 1 ? 1 : nMin * 75 / 100));
         const int nThird = D2Common::DATATBLS::ItemTbls::ItemsGetLine(pAxe->nClassId)->bDurability / 3;
-        CHECK(Base(pAxe, UNITSTAT_maxdurability) == nThird);
-        CHECK(Base(pAxe, UNITSTAT_durability) >= nThird / 2);
-        CHECK(Base(pAxe, UNITSTAT_durability) <= nThird);
+        CHECK(Base(pAxe, STATS_MAXDURABILITY) == nThird);
+        CHECK(Base(pAxe, STATS_DURABILITY) >= nThird / 2);
+        CHECK(Base(pAxe, STATS_DURABILITY) <= nThird);
         d2game_items::FreeItem(pAxe);
 
-        D2UnitStrc * pCap = Make("cap", nSeed);
+        UNIT * pCap = Make("cap", nSeed);
         REQUIRE(pCap != nullptr);
-        const int32_t nAc = Base(pCap, UNITSTAT_armorclass);
+        const int32_t nAc = Base(pCap, STATS_ARMORCLASS);
         CHECK(GItems::ApplyCrudeQuality(pCap, &tCtx));
-        CHECK(Base(pCap, UNITSTAT_armorclass) == (nAc * 75 / 100 <= 0 ? 1 : nAc * 75 / 100));
+        CHECK(Base(pCap, STATS_ARMORCLASS) == (nAc * 75 / 100 <= 0 ? 1 : nAc * 75 / 100));
         d2game_items::FreeItem(pCap);
     }
     // A ring is neither weapon nor armour: FALSE.
-    D2UnitStrc * pRing = Make("rin", 0);
+    UNIT * pRing = Make("rin", 0);
     REQUIRE(pRing != nullptr);
     CHECK_FALSE(GItems::ApplyCrudeQuality(pRing, &tCtx));
     d2game_items::FreeItem(pRing);
@@ -73,20 +73,20 @@ TEST_CASE("skills: the legacy set pick names a set item of the base and doubles 
     // GenerateLegacySetItem: durability and maxdurability double (at most 255), then a pre-expansion
     // set (sets.txt version below 100) with a set item of this base gives the file index. Gothic
     // Plate is Sigon's Shelter (setitems.txt, classic Sigon's Complete Steel).
-    D2UnitStrc * pPlate = Make("gth", 0);
+    UNIT * pPlate = Make("gth", 0);
     REQUIRE(pPlate != nullptr);
-    const int32_t nDur = Base(pPlate, UNITSTAT_durability);
-    const int32_t nMaxDur = Base(pPlate, UNITSTAT_maxdurability);
+    const int32_t nDur = Base(pPlate, STATS_DURABILITY);
+    const int32_t nMaxDur = Base(pPlate, STATS_MAXDURABILITY);
     REQUIRE(GItems::GenerateLegacySetItem(pPlate));
-    CHECK(Base(pPlate, UNITSTAT_durability) == (2 * nDur >= 255 ? 255 : 2 * nDur));
-    CHECK(Base(pPlate, UNITSTAT_maxdurability) == (2 * nMaxDur >= 255 ? 255 : 2 * nMaxDur));
+    CHECK(Base(pPlate, STATS_DURABILITY) == (2 * nDur >= 255 ? 255 : 2 * nDur));
+    CHECK(Base(pPlate, STATS_MAXDURABILITY) == (2 * nMaxDur >= 255 ? 255 : 2 * nMaxDur));
     const int nIndex = D2Common::ITEMS::Items::GetItemDataFileIndex(pPlate);
     REQUIRE(nIndex >= 0);
-    REQUIRE(nIndex < (int)pTables->nTxtSetItemsSize);
+    REQUIRE(nIndex < (int)pTables->nNumSetItems);
     CHECK(pTables->pTxtSetItems[nIndex].dwItemCode == D2Common::DATATBLS::ItemTbls::ItemsGetLine(pPlate->nClassId)->dwCode);
     d2game_items::FreeItem(pPlate);
     // An orb (an expansion base) is in no classic set.
-    D2UnitStrc * pOrb = Make("ob1", 0);
+    UNIT * pOrb = Make("ob1", 0);
     REQUIRE(pOrb != nullptr);
     CHECK_FALSE(GItems::GenerateLegacySetItem(pOrb));
     d2game_items::FreeItem(pOrb);
@@ -101,18 +101,18 @@ TEST_CASE("skills: the classic staff mods give up to three class skills of level
     int nWithSkills = 0;
     for (int nSeed = 0; nSeed < 12; nSeed++) {
         CAPTURE(nSeed);
-        D2UnitStrc * pStaff = Make("sst", nSeed);
+        UNIT * pStaff = Make("sst", nSeed);
         REQUIRE(pStaff != nullptr);
-        D2StatListExStrc * pBefore = D2Common::Stats::StatsEx::GetStatList(pStaff, STATE_none, 0x40);
+        D2StatListExStrc * pBefore = D2Common::Stats::StatsEx::GetStatList(pStaff, UNIT_STATE_NONE, 0x40);
         std::vector<int> aOld;
         for (int s = nFirst; s < nFirst + 25; s++) {
-            aOld.push_back(pBefore ? D2Common::Stats::StatsEx::GetBaseStatValue(pBefore, UNITSTAT_item_singleskill, s) : 0);
+            aOld.push_back(pBefore ? D2Common::Stats::StatsEx::GetBaseStatValue(pBefore, STATS_ITEM_SINGLESKILL, s) : 0);
         }
         GItems::RollStaffModSkills(pStaff, 30, nFirst);
-        D2StatListExStrc * pMods = D2Common::Stats::StatsEx::GetStatList(pStaff, STATE_none, 0x40);
+        D2StatListExStrc * pMods = D2Common::Stats::StatsEx::GetStatList(pStaff, UNIT_STATE_NONE, 0x40);
         int nAdded = 0;
         for (int s = nFirst; s < nFirst + 25 && pMods; s++) {
-            const int nGain = D2Common::Stats::StatsEx::GetBaseStatValue(pMods, UNITSTAT_item_singleskill, s) - aOld[s - nFirst];
+            const int nGain = D2Common::Stats::StatsEx::GetBaseStatValue(pMods, STATS_ITEM_SINGLESKILL, s) - aOld[s - nFirst];
             if (nGain != 0) {
                 CHECK(nGain >= 1);
                 CHECK(nGain <= 3);
@@ -139,7 +139,7 @@ TEST_CASE("skills: version-0 items roll rare names and affixes the legacy way") 
         for (int nSeed = 0; nSeed < 8; nSeed++) {
             CAPTURE(szCode);
             CAPTURE(nSeed);
-            D2UnitStrc * pItem = Make(szCode, nSeed);
+            UNIT * pItem = Make(szCode, nSeed);
             REQUIRE(pItem != nullptr);
             // An item from a pre-expansion save: version 0 (RollRareAffixes then takes sRollPrefixes,
             // RollMagicAffixVersioned takes RollMagicAffixLegacy).

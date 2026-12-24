@@ -8,6 +8,7 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Game/Quests/QUESTS.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
+#include "Source/D2Headers/D2OriginalLimits.h"
 
 static_assert(sizeof(void*) != 4 || sizeof(D2QuestDataA1Q1Strc) == 0x8c, "the A1Q1 quest data is 0x8c bytes");
 
@@ -20,7 +21,7 @@ static_assert(sizeof(void*) != 4 || sizeof(D2QuestDataA1Q1Strc) == 0x8c, "the A1
 
 #ifndef RECON_FPTD_fpExecuteOnUnitFunction
 #define RECON_FPTD_fpExecuteOnUnitFunction
-typedef BOOL (__fastcall *fpExecuteOnUnitFunction)(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg);
+typedef BOOL (__fastcall *fpExecuteOnUnitFunction)(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg);
 #endif
 
 namespace D2Game::Quests::QUESTS::A1Q1 {
@@ -28,9 +29,9 @@ namespace D2Game::Quests::QUESTS::A1Q1 {
 // A1Q1 (Den of Evil) -- "should I push the quest log/journal update to this player?" predicate, run via SetStateAndBroadcast.
 // Reads the player's QUEST_DenOfEvil record. Returns 0 (suppress the per-player journal/state broadcast) when the quest is already fully resolved for that player: i.e. when (Completed OR FinishedInPreviousGame) AND NOT JustCompleted AND NOT CannotCompleteQuestInGame. Otherwise it calls SendQuestUpdateToPlayer to refresh that client's quest log. This is the broadcast-filter handed to every SetStateAndBroadcast call in this file.
 // 1.14d mac: 002217dc
-BOOL __fastcall MarkCompleteQuest(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+BOOL __fastcall MarkCompleteQuest(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_DenOfEvil, QUESTSTATE_Completed);
     if (bQuestState || (bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_DenOfEvil, QUESTSTATE_FinishedInPreviousGame) , bQuestState != 0)) {
       bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_DenOfEvil, QUESTSTATE_JustCompleted);
@@ -61,13 +62,13 @@ void __fastcall NpcDeactivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     pQuestData->nQuestPacketFlags = '\0';
     SetStateAndBroadcast(pQuestData, 1, nullptr, (::fpExecuteOnUnitFunction)MarkCompleteQuest, 1);
     pQuestSpecificA1Q1->bAcceptedQuest = '\0';
-    pQuestData->sStateFunctions.fpQuestStateHandler[2] = (QUESTCALLBACKFN)0x0;
+    pQuestData->sStateFunctions.pCallback[2] = (QUESTCALLBACKFN)0x0;
 }
 
 // A1Q1 (Den of Evil) -- per-player quest-step sync (SyncQuestStepToPlayer), an IteratePlayerOrMonsterUnits callback. For each player, mirrors the server-side quest progress flag (nStateFlag) into that player's QUEST_DenOfEvil record as the journal "step" sub-states, so every client's quest log shows the right progress text. Does nothing once the quest is Completed or RewardAwaits. Mapping: nStateFlag==2 -> Step0x02 ("talked to Akara, go to the Den"); nStateFlag==3 with nStateFlagPrev==1 -> Step0x03 ("entered the Den"); nStateFlag==3 otherwise -> Step0x04 ("den cleared, return to Akara").
-BOOL __fastcall SyncQuestStepToPlayer(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+BOOL __fastcall SyncQuestStepToPlayer(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_DenOfEvil, QUESTSTATE_Completed);
     if (bQuestState == 1) {
       return 0;
@@ -103,9 +104,9 @@ BOOL __fastcall SyncQuestStepToPlayer(::SGAMEDATA * pGame, D2UnitStrc * pUnit, v
 
 // Sub-quest helper: grants the Den-of-Evil free-respec reward record (QUEST_Respec). Sets QUESTSTATE_JustCompleted and QUESTSTATE_RewardAwaits on the player's Respec quest record so Akara will offer the "reset stats/skills" dialog. The Respec quest is the nSubQuestId of Den of Evil (set in InitData) and rides along with quest completion.
 // 1.14d mac: 00217633
-void __fastcall RespecGrantRespecReward(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+void __fastcall RespecGrantRespecReward(::SGAMEDATA * pGame, ::UNIT * pUnit) {
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     /* SetQuestState Respec(0x29), JustCompleted(0xd) -- grant free-respec reward
                          record */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_Respec, QUESTSTATE_JustCompleted);
     /* SetQuestState Respec(0x29), RewardAwaits(0x1) -- Akara will offer the
@@ -115,9 +116,9 @@ void __fastcall RespecGrantRespecReward(::SGAMEDATA * pGame, D2UnitStrc * pUnit)
 // Sub-quest helper: closes out the Den-of-Evil free-respec (QUEST_Respec) after Akara grants it. Sets QUESTSTATE_Completed and clears QUESTSTATE_RewardAwaits on the player's Respec record. If the respec was not already finished in a previous game, it also marks the in-memory Respec quest record inactive (bIsActive=false) so it stops being offered, and logs "deactivated respec quest".
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a1q1.cpp
 // 1.14d mac: 00217686
-void __fastcall DeactivateRespecQuest(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+void __fastcall DeactivateRespecQuest(::SGAMEDATA * pGame, ::UNIT * pUnit) {
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_Respec, QUESTSTATE_Completed);
     D2Common::QuestRecord::UnsetQuestState(pBitBuffer, QUEST_Respec, QUESTSTATE_RewardAwaits);
     BOOL bFinishedInPrev = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_Respec, QUESTSTATE_FinishedInPreviousGame);
@@ -137,7 +138,7 @@ void __fastcall DeactivateRespecQuest(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 
 // A1Q1 (Den of Evil) state-0x0b callback (Q01_Callback_11) -- the Akara dialog handler. Only acts on NPC 0x94 (Akara).
 // - Gossip msg 0x40 (player accepts the quest): sets bAcceptedQuest, advances server quest flag to 2, re-syncs steps to all players (SyncQuestStepToPlayer), and sends the gossip packet.
-// - Gossip msg 0x4c (player returns for the reward, only if RewardAwaits is set): if also JustCompleted and not yet at state 5, finalizes the quest (runs the sequence filter to unlock the next quest, broadcasts final state 0x0d). Then on the player's record it sets QUESTSTATE_Completed, clears QUESTSTATE_RewardAwaits, and on the Respec sub-quest sets JustCompleted+RewardAwaits, clears the Den step sub-states, and grants the actual reward: AddUnitStat(UNITSTAT_newskills, +1) -- the free skill point Akara gives for clearing the Den. Records the player GUID and sends the gossip packet.
+// - Gossip msg 0x4c (player returns for the reward, only if RewardAwaits is set): if also JustCompleted and not yet at state 5, finalizes the quest (runs the sequence filter to unlock the next quest, broadcasts final state 0x0d). Then on the player's record it sets QUESTSTATE_Completed, clears QUESTSTATE_RewardAwaits, and on the Respec sub-quest sets JustCompleted+RewardAwaits, clears the Den step sub-states, and grants the actual reward: AddUnitStat(STATS_NEWSKILLS, +1) -- the free skill point Akara gives for clearing the Den. Records the player GUID and sends the gossip packet.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a1q1.cpp
 // 1.14d mac: 0021809f
 void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
@@ -160,32 +161,32 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
       return;
     }
 
-    if (D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_RewardAwaits) != 1) {
+    if (D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_RewardAwaits) != 1) {
       return;
     }
 
-    if (D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_JustCompleted)) {
+    if (D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_JustCompleted)) {
       if (pQuestData->nStateFlag != 5) {
         SetStateFlag(pQuestData, 5, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q1.cpp", 0x109);
-        if (IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter)) {
+        if (IsBadCodePtr((FARPROC)pQuestData->pSequence)) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x10a);
           exit(-1);
         }
 
-        pQuestData->fpSequenceFilter(pQuestData);
+        pQuestData->pSequence(pQuestData);
         pQuestData->nQuestPacketFlags = '\0';
         SetStateAndBroadcast(pQuestData, 0xd, nullptr, (::fpExecuteOnUnitFunction)MarkCompleteQuest, 0);
       }
 
-      pQuestData->sStateFunctions.fpQuestStateHandler[2] = (QUESTCALLBACKFN)0x0;
+      pQuestData->sStateFunctions.pCallback[2] = (QUESTCALLBACKFN)0x0;
     }
 
-    D2Common::QuestRecord::SetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Completed);
-    D2Common::QuestRecord::UnsetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_RewardAwaits);
+    D2Common::QuestRecord::SetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_Completed);
+    D2Common::QuestRecord::UnsetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_RewardAwaits);
     D2Common::QuestRecord::SetQuestState(pBitBuffer, pQuestData->nSubQuestId, QUESTSTATE_JustCompleted);
     D2Common::QuestRecord::SetQuestState(pBitBuffer, pQuestData->nSubQuestId, QUESTSTATE_RewardAwaits);
-    D2Common::QuestRecord::UnsetQuestStepStates(pBitBuffer, pQuestData->nQuestIdReal);
-    D2Common::Stats::StatsEx::AddUnitStat(pQuestArgs->pPlayer, UNITSTAT_newskills, 1, 0);
+    D2Common::QuestRecord::UnsetQuestStepStates(pBitBuffer, pQuestData->eFilter);
+    D2Common::Stats::StatsEx::AddUnitStat(pQuestArgs->pPlayer, STATS_NEWSKILLS, 1, 0);
     AddPlayerToList(&pQuestData->sQuestGUID, !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer));
     SendNpcGossipPacket(pQuestArgs->pGame, pQuestArgs->pPlayer, pQuestArgs->pTarget);
 }
@@ -200,17 +201,17 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
     int32_t iTargetClassId;
     uint32_t nMessageIndex;
     ::SGAMEDATA* pGameData = pQuestData->pGame;
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGameData->nDifficulty];
-    BOOL bQuestCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Completed);
-    BOOL bQuestJustCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_JustCompleted);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer);
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGameData->bDifficultyLevel];
+    BOOL bQuestCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_Completed);
+    BOOL bQuestJustCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_JustCompleted);
     if (!pQuestArgs->pTarget) {
       iTargetClassId = -1;
     } else {
       iTargetClassId = UnitGetClass(pQuestArgs->pTarget);
     }
 
-    BOOL bRewardAwaits = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_RewardAwaits);
+    BOOL bRewardAwaits = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_RewardAwaits);
     if (bRewardAwaits) {
       nMessageIndex = 3;
       AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, iTargetClassId, nMessageIndex);
@@ -227,7 +228,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
       if (pQuestData->nStateFlag >= 4 && !bQuestJustCompleted) {
         return;
       }
-      if (pQuestData->bIsNotIntroduction == '\0') {
+      if (pQuestData->bInThisGame == '\0') {
         return;
       }
 
@@ -245,9 +246,9 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
 
 // A1Q1 (Den of Evil) -- per-player "you missed the completion" marker (SetCannotCompleteInGame), an IteratePlayerOrMonsterUnits callback run when the Den is cleared. For each player whose QUEST_DenOfEvil record is neither Completed nor RewardAwaits (i.e. they were not present/credited for the kill), it sets QUESTSTATE_CannotCompleteQuestInGame so this player can no longer get the reward in this game, then pushes the updated quest state/info to that client.
 // 1.14d mac: 00221906
-BOOL __fastcall SetCannotCompleteInGame(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+BOOL __fastcall SetCannotCompleteInGame(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_DenOfEvil, QUESTSTATE_Completed);
     if (bQuestState != 1) {
       bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_DenOfEvil, QUESTSTATE_RewardAwaits);
@@ -264,8 +265,8 @@ BOOL __fastcall SetCannotCompleteInGame(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
 
 // A1Q1 (Den of Evil) -- completion-sound callback (PlayCompletionSound), an IteratePlayerOrMonsterUnits callback run when the Den is cleared. If this player's QUEST_DenOfEvil record has QUESTSTATE_JustCompleted, plays the quest-complete sound/event (event sound 0x23) on that player.
 // 1.14d mac: 002219a5
-BOOL __fastcall PlayCompletionSound(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
-    D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pUnit)->pQuestRecord[pGame->nDifficulty];
+BOOL __fastcall PlayCompletionSound(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
+    D2BitBufferStrc* pQuestRecord = D2Common::Units::UnitGetPlayerInfo(pUnit)->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bIsJustCompleted = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_DenOfEvil, QUESTSTATE_JustCompleted);
     if (bIsJustCompleted) {
       UNIT::SUnit::InitUpdateEventAttachEventSound(pUnit, 0x23, pUnit);
@@ -276,9 +277,9 @@ BOOL __fastcall PlayCompletionSound(::SGAMEDATA * pGame, D2UnitStrc * pUnit, voi
 
 // A1Q1 (Den of Evil) -- per-party-member reward grant (SetPartyMemberRewardStates), called via ExecuteFunctionForEveryPartyMember from PropagateRewardToParty. For each party member whose QUEST_DenOfEvil record is not yet Completed or RewardAwaits, and who is currently in an Act I level (so they share credit for the kill), sets QUESTSTATE_JustCompleted and QUESTSTATE_RewardAwaits -- this is how every nearby party member, not just the killer, gets credited for clearing the Den and earns the skill point from Akara. Note nParam is the game struct accessed as a byte blob ([0x6d] = nDifficulty).
 // 1.14d mac: 0021775c
-void __fastcall SetPartyMemberRewardStates(::SGAMEDATA * nParam, D2UnitStrc * pUnit, ::SGAMEDATA * pGame) {
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[nParam->nDifficulty];
+void __fastcall SetPartyMemberRewardStates(::SGAMEDATA * nParam, ::UNIT * pUnit, ::SGAMEDATA * pGame) {
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[nParam->bDifficultyLevel];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_DenOfEvil, QUESTSTATE_Completed);
     if (bQuestState == 1) {
       return;
@@ -289,17 +290,17 @@ void __fastcall SetPartyMemberRewardStates(::SGAMEDATA * nParam, D2UnitStrc * pU
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return;
     }
 
     eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-    if (eLevelId == LEVEL_None) {
+    if (eLevelId == LEVEL_ID_NONE) {
       return;
     }
 
-    eAct eUnitAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevelId);
+    eAct eUnitAct = D2Common::Drlg::DrlgGetActNum(eLevelId);
     if (eUnitAct != ACT_I) {
       return;
     }
@@ -310,7 +311,7 @@ void __fastcall SetPartyMemberRewardStates(::SGAMEDATA * nParam, D2UnitStrc * pU
 
 // A1Q1 (Den of Evil) -- reward propagation (PropagateRewardToParty), an IteratePlayerOrMonsterUnits callback run when the Den is cleared. For each player whose QUEST_DenOfEvil record has QUESTSTATE_JustCompleted, fans the reward out to that player's whole party via ExecuteFunctionForEveryPartyMember(SetPartyMemberRewardStates), so all party members in Act I get JustCompleted+RewardAwaits.
 // 1.14d mac: 00221889
-BOOL __fastcall PropagateRewardToParty(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall PropagateRewardToParty(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     D2BitBufferStrc* pQuestRecord = GetQuestBitBuffer(pGame, pUnit);
     BOOL bIsJustCompleted = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_DenOfEvil, QUESTSTATE_JustCompleted);
     if (bIsJustCompleted) {
@@ -359,18 +360,18 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     BOOL bFound;
     int32_t nPopulatedRooms;
     eD2Quests eDenQuestId;
-    if (pQuestData->bIsNotIntroduction == '\0') {
+    if (pQuestData->bInThisGame == '\0') {
       return;
     }
 
     D2QuestDataA1Q1Strc* pQuestGUID = pQuestData->pQuestSpecificData.pA1Q1;
-    D2MonsterRegionStrc* pMonsterRegion = Monster::MonsterRegion::ReturnMonsterRegionEntryForLevel(pQuestArgs->pGame->pMonsterRegion, LEVEL_DenOfEvil);
-    if (!pMonsterRegion) {
+    D2MonsterRegionStrc* pRegionStats = Monster::MonsterRegion::ReturnMonsterRegionEntryForLevel(pQuestArgs->pGame->pMonsterRegion, LEVEL_DenOfEvil);
+    if (!pRegionStats) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1e4);
       exit(-1);
     }
 
-    pQuestGUID->nDenMonstersLeftToKillCount = pMonsterRegion->dwMonSpawnCount - pMonsterRegion->dwMonKillCount;
+    pQuestGUID->nDenMonstersLeftToKillCount = pRegionStats->dwMonSpawnCount - pRegionStats->dwMonKillCount;
     if (pQuestArgs->pPlayer) {
       nPopulatedRooms = UnitGetId(pQuestArgs->pPlayer);
       bFound = SearchForValueInIntArray32(&pQuestGUID->sQuestGUID, nPopulatedRooms);
@@ -380,18 +381,18 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     }
 
     eD2LevelId eLevel = LEVEL_DenOfEvil;
-    nPopulatedRooms = D2Common::DUNGEON::Dungeon::GetNumberOfPopulatedRoomsInLevel(pQuestArgs->pGame->pAct[D2Common::Drlg::GetActNoFromLevelNumber(LEVEL_DenOfEvil)], eLevel);
-    int nMonsterRegionRoomCount = pMonsterRegion->nRoomsCount;
+    nPopulatedRooms = D2Common::DUNGEON::Dungeon::GetNumberOfPopulatedRoomsInLevel(pQuestArgs->pGame->pAct[D2Common::Drlg::DrlgGetActNum(LEVEL_DenOfEvil)], eLevel);
+    int nMonsterRegionRoomCount = pRegionStats->nRoomsCount;
     if (nPopulatedRooms <= nMonsterRegionRoomCount) {
-      if (pMonsterRegion->dwMonKillCount == pMonsterRegion->dwMonSpawnCount) {
+      if (pRegionStats->dwMonKillCount == pRegionStats->dwMonSpawnCount) {
         DebugPrint(pQuestData->pGame, "Finished quest", "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q1.cpp", 0x1f7);
         pQuestGUID->bQuestCompleted = true;
-        pQuestData->sStateFunctions.fpQuestStateHandler[2] = (QUESTCALLBACKFN)0x0;
+        pQuestData->sStateFunctions.pCallback[2] = (QUESTCALLBACKFN)0x0;
         SetStateFlag(pQuestData, 4, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q1.cpp", 0x1fa);
-        eDenQuestId = pQuestData->nQuestIdReal;
-        pQuestData->sStateFunctions.fpQuestStateHandler[8] = (QUESTCALLBACKFN)0x0;
+        eDenQuestId = pQuestData->eFilter;
+        pQuestData->sStateFunctions.pCallback[8] = (QUESTCALLBACKFN)0x0;
         SetQuestRecordState(pQuestArgs->pGame, eDenQuestId, QUESTSTATE_JustCompleted);
-        SetSuccessFinishStates(pQuestArgs->pGame, &pQuestGUID->sQuestGUID, pQuestData->nQuestIdReal, 0);
+        SetSuccessFinishStates(pQuestArgs->pGame, &pQuestGUID->sQuestGUID, pQuestData->eFilter, 0);
         UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestArgs->pGame, 0, pQuestArgs->pTarget, (::fpExecuteOnUnitFunction)PropagateRewardToParty);
         UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestArgs->pGame, 0, pQuestArgs->pTarget, (::fpExecuteOnUnitFunction)SetCannotCompleteInGame);
         UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestArgs->pGame, 0, pQuestArgs->pTarget, (::fpExecuteOnUnitFunction)PlayCompletionSound);
@@ -406,11 +407,11 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
       }
     }
 
-    nMonsterRegionRoomCount = pMonsterRegion->nRoomsCount;
+    nMonsterRegionRoomCount = pRegionStats->nRoomsCount;
     if (nPopulatedRooms <= nMonsterRegionRoomCount && pQuestGUID->nDenMonstersLeftToKillCount <= 5) {
       pQuestData->nQuestPacketFlags = ' ';
       SetStateAndBroadcast(pQuestData, 4, nullptr, (::fpExecuteOnUnitFunction)MarkCompleteQuest, 1);
-      pQuestData->sStateFunctions.fpQuestStateHandler[2] = (QUESTCALLBACKFN)0x0;
+      pQuestData->sStateFunctions.pCallback[2] = (QUESTCALLBACKFN)0x0;
       return;
     }
     if (!(pQuestData->nStateFlagPrev == 4 && 5 < pQuestGUID->nDenMonstersLeftToKillCount)) {
@@ -428,7 +429,7 @@ void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
     int nOldLevel = pQuestArgs->sQuestArgs.sLevelChange.nOldLevel; // steer-ok: the original reads the old level on entry, before the new-level compare
     D2QuestDataA1Q1Strc* pQuestDataA1Q1 = pQuestData->pQuestSpecificData.pA1Q1;
     if (pQuestArgs->sQuestArgs.sLevelChange.nNewLevel == 8) {
-      if (pQuestData->bIsNotIntroduction != '\0') {
+      if (pQuestData->bInThisGame != '\0') {
         bool bDidSetStateFlag = false;
         if (pQuestData->nStateFlag == 1 || pQuestData->nStateFlag == 2) {
           SetStateFlag(pQuestData, 3, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q1.cpp", 0x259);
@@ -439,7 +440,7 @@ void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
         if (pQuestData->nStateFlagPrev < 2) {
           pQuestData->nQuestPacketFlags = '\0';
           SetStateAndBroadcast(pQuestData, 2, nullptr, (::fpExecuteOnUnitFunction)MarkCompleteQuest, 1);
-          pQuestData->sStateFunctions.fpQuestStateHandler[2] = (QUESTCALLBACKFN)0x0;
+          pQuestData->sStateFunctions.pCallback[2] = (QUESTCALLBACKFN)0x0;
         } else if (!bDidSetStateFlag) {
           return;
         }
@@ -458,10 +459,10 @@ void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
     }
 
     D2BitBufferStrc* pBitBuffer = GetQuestBitBuffer(pQuestArgs->pGame, pQuestArgs->pPlayer);
-    if (D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Completed) == 1) {
+    if (D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_Completed) == 1) {
       return;
     }
-    if (D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_RewardAwaits) == 1) {
+    if (D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_RewardAwaits) == 1) {
       return;
     }
 
@@ -470,28 +471,28 @@ void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
     if (pQuestData->nStateFlagPrev != 1) {
       pQuestData->nQuestPacketFlags = '\0';
       SetStateAndBroadcast(pQuestData, 1, nullptr, (::fpExecuteOnUnitFunction)MarkCompleteQuest, 1);
-      pQuestData->sStateFunctions.fpQuestStateHandler[2] = (QUESTCALLBACKFN)0x0;
+      pQuestData->sStateFunctions.pCallback[2] = (QUESTCALLBACKFN)0x0;
     }
 }
 
-// A1Q1 (Den of Evil) active-filter (ActiveFilter, fpActiveFilter) -- decides whether the quest icon/dialog is "active" for Akara (NPC 0x94). Reads the player's QUEST_DenOfEvil record. Returns false if QUESTSTATE_Completed. Returns true if the quest has been introduced (bIsNotIntroduction) and is in progress (nStateFlag != 0) and the reward is not yet awaiting; also returns true if QUESTSTATE_RewardAwaits (player should return to Akara). Otherwise / for any other NPC, returns false.
+// A1Q1 (Den of Evil) active-filter (ActiveFilter, pActiveFilter) -- decides whether the quest icon/dialog is "active" for Akara (NPC 0x94). Reads the player's QUEST_DenOfEvil record. Returns false if QUESTSTATE_Completed. Returns true if the quest has been introduced (bIsNotIntroduction) and is in progress (nStateFlag != 0) and the reward is not yet awaiting; also returns true if QUESTSTATE_RewardAwaits (player should return to Akara). Otherwise / for any other NPC, returns false.
 // 1.14d mac: 00217820
-bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx) {
+bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, ::UNIT * pUnit, D2BitBufferStrc * pBitBuffer, ::UNIT * pUnitEx) {
     /* If target is Akara */ if (nTargetClassId == 0x94) {
       BOOL bIsQuestInState;
-      /* If quest state is completed: inactive */ bIsQuestInState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Completed);
+      /* If quest state is completed: inactive */ bIsQuestInState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_Completed);
       if (bIsQuestInState == 1) {
         return false;
       }
       /* If quest has been given by NPC (status 1) and reward is not yet available:
-                         active */ if (pQuestData->bIsNotIntroduction == '\x01' && pQuestData->nStateFlag == 1) {
-        bIsQuestInState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_RewardAwaits);
+                         active */ if (pQuestData->bInThisGame == '\x01' && pQuestData->nStateFlag == 1) {
+        bIsQuestInState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_RewardAwaits);
         if (!bIsQuestInState) {
           return true;
         }
       }
 
-      /* If reward is available: active */ bIsQuestInState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_RewardAwaits);
+      /* If reward is available: active */ bIsQuestInState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_RewardAwaits);
       if (bIsQuestInState == 1) {
         return true;
       }
@@ -500,22 +501,22 @@ bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassI
     /* Otherwise: inactive */ return false;
 }
 
-// A1Q1 (Den of Evil) sequence-filter (SequenceFilter, fpSequenceFilter) -- chains quest activation. Only proceeds once Den of Evil is finished (nStateFlag==5 or fully introduced); then looks up the next quest in the chain (nSequenceQuestId = QUEST_SistersBurialGrounds, set in InitData) and invokes its sequence filter, so completing the Den unlocks/advances A1Q2. No direct quest-record state ops; it drives quest progression via the chain.
+// A1Q1 (Den of Evil) sequence-filter (SequenceFilter, pSequence) -- chains quest activation. Only proceeds once Den of Evil is finished (nStateFlag==5 or fully introduced); then looks up the next quest in the chain (nSequenceQuestId = QUEST_SistersBurialGrounds, set in InitData) and invokes its sequence filter, so completing the Den unlocks/advances A1Q2. No direct quest-record state ops; it drives quest progression via the chain.
 // 1.14d mac: 002183f3
 bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
-    if (pQuestData->nStateFlag != 5 && pQuestData->bIsNotIntroduction != '\0') {
+    if (pQuestData->nStateFlag != 5 && pQuestData->bInThisGame != '\0') {
       return true;
     }
 
     D2QuestDataStrc* pNextQuestData = GetQuestDataByQuestNoInternal(pQuestData->pGame, pQuestData->nSequenceQuestId);
     if (pNextQuestData) {
-      BOOL bBadFnPtr = IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter);
+      BOOL bBadFnPtr = IsBadCodePtr((FARPROC)pQuestData->pSequence);
       if (bBadFnPtr) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2a7);
         exit(-1);
       }
 
-      bool bResult = pNextQuestData->fpSequenceFilter(pNextQuestData);
+      bool bResult = pNextQuestData->pSequence(pNextQuestData);
       return bResult;
     }
 
@@ -526,14 +527,14 @@ bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
 // 1.14d mac: 0021831c
 void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
-    BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Completed);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer);
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
+    BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_Completed);
     if (bQuestState) {
       return;
     }
 
-    bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_FinishedInPreviousGame);
+    bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_FinishedInPreviousGame);
     if (bQuestState) {
       return;
     }
@@ -561,30 +562,30 @@ void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestA
     pQuestData->nStateFlagPrev = 1;
 }
 
-// A1Q1 (Den of Evil) init (InitData) -- registers the quest. Allocates the A1Q1-specific data block, wires up the state-handler callback table (slot 0=Q01_Callback_00 gossip-line, 2=Q01_Callback_02 accept-ack, 3=Q01_Callback_03 entered-Den, 8=Q01_Callback_08 monster-kill/clear, 0x0a=Q01_Callback_10 player-left, 0x0b=Q01_Callback_11 Akara-dialog, 0x0d=Q01_Callback_13 reload), sets the Akara gossip table (NPC 0x94, string 0x40), and configures: nQuestIdReal=QUEST_DenOfEvil, nSubQuestId=QUEST_Respec (free respec), fpActiveFilter=ActiveFilter, fpSequenceFilter=SequenceFilter, nSequenceQuestId=QUEST_SistersBurialGrounds (next quest), initial nStateFlag=1. No quest-record state ops here -- pure registration.
+// A1Q1 (Den of Evil) init (InitData) -- registers the quest. Allocates the A1Q1-specific data block, wires up the state-handler callback table (slot 0=Q01_Callback_00 gossip-line, 2=Q01_Callback_02 accept-ack, 3=Q01_Callback_03 entered-Den, 8=Q01_Callback_08 monster-kill/clear, 0x0a=Q01_Callback_10 player-left, 0x0b=Q01_Callback_11 Akara-dialog, 0x0d=Q01_Callback_13 reload), sets the Akara gossip table (NPC 0x94, string 0x40), and configures: nQuestIdReal=QUEST_DenOfEvil, nSubQuestId=QUEST_Respec (free respec), pActiveFilter=ActiveFilter, pSequence=SequenceFilter, nSequenceQuestId=QUEST_SistersBurialGrounds (next quest), initial nStateFlag=1. No quest-record state ops here -- pure registration.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a1q1.cpp
 // 1.14d mac: 002178b1
 void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     memset(&pQuestData->sStateFunctions, 0, sizeof(pQuestData->sStateFunctions));
     ::SGAMEDATA* pGame = pQuestData->pGame;
-    pQuestData->sStateFunctions.fpQuestStateHandler[10] = PlayerLeavesGameCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[3] = ChangedLevelCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[8] = MonsterKilledCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0] = NpcActivateCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[2] = NpcDeactivateCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xb] = ScrollMessageCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xd] = PlayerStartedGameCallback;
+    pQuestData->sStateFunctions.pCallback[10] = PlayerLeavesGameCallback;
+    pQuestData->sStateFunctions.pCallback[QUESTCALLBACK_CHANGEDLEVEL] = ChangedLevelCallback;
+    pQuestData->sStateFunctions.pCallback[8] = MonsterKilledCallback;
+    pQuestData->sStateFunctions.pCallback[0] = NpcActivateCallback;
+    pQuestData->sStateFunctions.pCallback[2] = NpcDeactivateCallback;
+    pQuestData->sStateFunctions.pCallback[0xb] = ScrollMessageCallback;
+    pQuestData->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERSTARTEDGAME] = PlayerStartedGameCallback;
     pQuestData->pNpcMessages = A1Q1::aNpcGossipData;
     pQuestData->bIsActive = '\x01';
     pQuestData->nStateFlag = 1;
     D2QuestDataA1Q1Strc** pQuestSpecificData = (D2QuestDataA1Q1Strc**)D2_ALLOC_POOL_AT(pGame->pMemoryPool, sizeof(D2QuestDataA1Q1Strc), "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q1.cpp", 0x2ee);
     pQuestData->pQuestSpecificData.pA1Q1 = (D2QuestDataA1Q1Strc*)pQuestSpecificData;
-    pQuestData->nQuestIdReal = QUEST_DenOfEvil;
+    pQuestData->eFilter = QUEST_DenOfEvil;
     pQuestData->nSubQuestId = QUEST_Respec;
-    pQuestData->fpStatusFilter = 0;
+    pQuestData->pStatusFilter = 0;
     pQuestData->nInitNo = 4;
-    pQuestData->fpActiveFilter = ActiveFilter;
-    pQuestData->fpSequenceFilter = SequenceFilter;
+    pQuestData->pActiveFilter = ActiveFilter;
+    pQuestData->pSequence = SequenceFilter;
     pQuestData->nSequenceQuestId = QUEST_SistersBurialGrounds;
     memset(pQuestSpecificData, 0, sizeof(D2QuestDataA1Q1Strc));
     SetPlayerCountToZero((D2QuestGUIDStrc*)pQuestSpecificData);

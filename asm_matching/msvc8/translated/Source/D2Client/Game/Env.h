@@ -27,7 +27,7 @@ struct D2WeatherBubbleStrc {
     /* 0x02 */ short _pad0; // Padding
     /* 0x04 */ int nPosX; // Screen X position
     /* 0x08 */ int nPosY; // Screen Y position
-    /* 0x0C */ int nDC6Index; // Index into pDC6Table for sprite selection
+    /* 0x0C */ int nWhichRain; // Index into pDC6Table for sprite selection
     /* 0x10 */ int nFrameNumber; // DC6 animation frame number
     /* 0x14 */ int _pad1; // Padding to 24 bytes
 };
@@ -71,7 +71,7 @@ float Abs2(float fValue);
 void __stdcall Init();
 void __stdcall Free();
 void __stdcall LoadCustomSettingsPerAreaAct5();
-// Re-initialises the pEnvironmentParticles data array and halts (Env.cpp line 347, spParticleData->nTotalCount == 0) if entries remain in use.
+// Re-initialises the spParticleData data array and halts (Env.cpp line 347, spParticleData->nTotalCount == 0) if entries remain in use.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 void __stdcall ResetEnvironmentParticles();
 void __stdcall InitRngParams();

@@ -55,7 +55,7 @@ struct _STARTUPINFOW {
     /* 0x0C */ LPWSTR lpTitle;
     /* 0x10 */ DWORD dwX;
     /* 0x14 */ DWORD dwY;
-    /* 0x18 */ DWORD dwXSize;
+    /* 0x18 */ DWORD nSizeGameX;
     /* 0x1C */ DWORD dwYSize;
     /* 0x20 */ DWORD dwXCountChars;
     /* 0x24 */ DWORD dwYCountChars;

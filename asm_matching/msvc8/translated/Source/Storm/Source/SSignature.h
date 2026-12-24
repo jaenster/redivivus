@@ -24,28 +24,28 @@ struct _CONTEXT;
 #endif // _WIN32
 
 // Data types
-#ifndef D2_DEFINED_D2Sha1ContextStrc
-#define D2_DEFINED_D2Sha1ContextStrc
-struct D2Sha1ContextStrc {
-    /* 0x00 */ uint64_t qwBitCount; // message length in bits; Sha1Append adds to it with add/adc (00425def)
-    /* 0x08 */ uint32_t aState[5]; // H0..H4; Sha1Init stores 0x67452301..0xc3d2e1f0
-    /* 0x1C */ uint8_t aBuffer[64]; // partial 64-byte block; Sha1Append buffers at ctx+0x1c
+#ifndef D2_DEFINED_Sha1
+#define D2_DEFINED_Sha1
+struct Sha1 {
+    /* 0x00 */ uint64_t m_size; // message length in bits; Sha1Append adds to it with add/adc (00425def)
+    /* 0x08 */ uint32_t m_hash[5]; // H0..H4; Sha1Init stores 0x67452301..0xc3d2e1f0
+    /* 0x1C */ uint8_t m_data[64]; // partial 64-byte block; Sha1Append buffers at ctx+0x1c
     /* 0x5C */ uint32_t dwUnknown5C;
 };
 
-#endif // D2_DEFINED_D2Sha1ContextStrc
+#endif // D2_DEFINED_Sha1
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Storm)
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SsigContextStrc {
-    /* 0x00 */ uint32_t nModulusLen; // RSA modulus length in bytes, also the signature length; Finish passes it to CryptRSAPrepare as nModulusLen
-    /* 0x04 */ uint32_t nExponentLen; // RSA public exponent length in bytes; Finish passes it to CryptRSAPrepare as nExponentLen
-    /* 0x08 */ uint32_t nBytesBuffered; // bytes currently in pDataBuffer
-    /* 0x0C */ uint32_t nBufferSize; // allocated buffer size == nModulusLen+4 ("SIGN" magic + signature); returned by VerifyStreamGetSignatureLength
-    /* 0x10 */ uint8_t * pDataBuffer; // rolling data window; SMemAlloc'd
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct SSignatureData {
+    /* 0x00 */ uint32_t modulusSize; // RSA modulus length in bytes, also the signature length; Finish passes it to CryptRSAPrepare as nModulusLen
+    /* 0x04 */ uint32_t pubExponentSize; // RSA public exponent length in bytes; Finish passes it to CryptRSAPrepare as nExponentLen
+    /* 0x08 */ uint32_t magicBufferUsed; // bytes currently in pDataBuffer
+    /* 0x0C */ uint32_t magicBufferSize; // allocated buffer size == nModulusLen+4 ("SIGN" magic + signature); returned by VerifyStreamGetSignatureLength
+    /* 0x10 */ uint8_t * magicBuffer; // rolling data window; SMemAlloc'd
     /* 0x14 */ uint8_t field_0x14;
     /* 0x15 */ uint8_t field_0x15;
     /* 0x16 */ uint8_t field_0x16;
     /* 0x17 */ uint8_t field_0x17;
-    /* 0x18 */ D2Sha1ContextStrc sSha1; // SHA-1 context; SSignatureVerifyStream_* pass &ctx+0x18 to Sha1_*
+    /* 0x18 */ Sha1 sha; // SHA-1 context; SSignatureVerifyStream_* pass &ctx+0x18 to Sha1_*
 }; __pragma(pack(pop)) D2_PACKED_END
 
 #endif // D2_MODULE_Storm
@@ -55,15 +55,15 @@ namespace Storm { namespace Source { namespace SSignature {
 // Storm SBig SHA-1 implementation - init, update, and finalize functions
 // @oracle 2026-08-28 pass 5. Oracle: Mac PPC 1.10b Storm.
 // Was SBIG_SHA1Init. Oracle ".Initialize__4Sha1Fv" @100a2e60. Basis: both take only 'this'; both write count[0]=count[1]=0 then the five SHA-1 IV words 0x67452301, 0xefcdab89, 0x98badcfe, 0x10325476, 0xc3d2e1f0 at +8..+0x18 (the PPC builds the same five constants with lis/addi pairs). SHA-1 confirmed by constant, not by name.
-void __fastcall Sha1Init(struct D2Sha1ContextStrc * pCtx);
+void __fastcall Sha1Init(struct Sha1 * pCtx);
 // Storm SBig SHA-1 implementation - init, update, and finalize functions
 // @oracle 2026-08-28 pass 5. Oracle: Mac PPC 1.10b Storm.
 // Was SBIG_SHA1Update. Oracle ".Append__4Sha1FPCvUl" @100a2c10 = Append(const void*, unsigned long). Basis: this+2 args in both; sole callee is Sha1Pump / Sha1::Pump in both; both update a 64-bit bit counter by (len<<3) with carry before buffering.
-void __fastcall Sha1Append(struct D2Sha1ContextStrc * pCtx, int, uint8_t * pData, uint32_t nLen);
+void __fastcall Sha1Append(struct Sha1 * pCtx, int, uint8_t * pData, uint32_t nLen);
 // Storm SBig SHA-1 implementation - init, update, and finalize functions
 // @oracle 2026-08-28 pass 5. Oracle: Mac PPC 1.10b Storm.
 // Was SBIG_SHA1Final. Oracle ".Finalize__4Sha1FPUc" @100a2ae0 = Finalize(unsigned char*). Basis: this+1 arg in both; sole callee is Sha1Append / Sha1::Append in both; both emit the 8-byte big-endian bit length and then the 5 state words.
-void __fastcall Sha1Finalize(struct D2Sha1ContextStrc * pCtx, int, uint8_t * pDigest);
+void __fastcall Sha1Finalize(struct Sha1 * pCtx, int, uint8_t * pDigest);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Storm)
 struct BigData * * __fastcall InitBigNum(struct BigData * * pBigNum);
@@ -71,24 +71,24 @@ void __fastcall FreeBigNum(void * * pBigNum);
 // @sourcefile .\SOURCE\SSignature.cpp
 // @oracle 2026-08-28 pass 5. Oracle: Mac PPC 1.10b Storm.
 // Was SSIG_AllocContext. Storm export, exact string "VerifyStreamBegin" (PPC export vector 100cdfc4 -> code 100a3c90). Basis: callee set {operator new / SMemAlloc, Sha1::Initialize} == 1.14d {SMemAlloc, Sha1Init}, and PPC reads exactly r3,r4,r5 = 3 args, matching this function's 3 params. Allocates the 0x78-byte verify-stream context and a nModulusLen+4 data buffer, and inits the embedded Sha1 at ctx+0x18.
-void __fastcall VerifyStreamBegin(struct D2SsigContextStrc * * ppContext, uint32_t nModulusLen, uint32_t nExponentLen);
+void __fastcall VerifyStreamBegin(struct SSignatureData * * ppContext, uint32_t nModulusLen, uint32_t nExponentLen);
 // @oracle 2026-08-28 pass 5. Oracle: Mac PPC 1.10b Storm.
 // Was SSIG_GetBufferSize. Storm export (PPC vector 100cdfcc -> 100a3c40). Basis: the PPC body is literally two instructions, "lwz r3,0xc(r3); blr" - one argument, returns field +0xc. This function is 4 bytes, 1 param, returns the same field. No other SSignature function has that shape.
-uint32_t __fastcall VerifyStreamGetSignatureLength(struct D2SsigContextStrc * pContext);
+uint32_t __fastcall VerifyStreamGetSignatureLength(struct SSignatureData * pContext);
 // @oracle 2026-08-28 pass 5. Oracle: Mac PPC 1.10b Storm.
 // Was SSIG_UpdateHash. Storm export (PPC vector 100cdfd4 -> 100a3af0). Basis: callee set {Sha1::Append, BlockMoveData} == 1.14d {Sha1Append, SSYSTEM_Memmove, STORM_Memcpy}; PPC reads r3,r4,r5 = 3 args == 3 params here.
-void __fastcall VerifyStreamProvideData(struct D2SsigContextStrc * pContext, uint8_t * pData, uint32_t nDataLen);
+void __fastcall VerifyStreamProvideData(struct SSignatureData * pContext, uint8_t * pData, uint32_t nDataLen);
 // @oracle 2026-08-28 pass 5. Oracle: Mac PPC 1.10b Storm.
 // Was SSIG_SignData. Storm export (PPC vector 100cdff4 -> 100a3570). Basis: PPC reads r3..r10 = 8 args == 8 params here (no other SSignature function takes 8). Callee set: PPC {Sha1::Initialize, Sha1::Append, Sha1::Finalize, BlockMoveData, SBigNew, Crypt::RSA::Prepare, Crypt::RSA::Process, SBigDel} == 1.14d {HashData (= Init/Append/Finalize factored out), STORM_Memcpy, RsaKey::RsaKey, CryptRSAPrepare, CryptRSAProcess, RsaKey::~RsaKey}. Both search for the "SIGN" magic 0x5349474e in the buffer first.
-int __fastcall SSignatureGenerate(uint8_t * pData, uint32_t * pnDataLen, void * pModulusBytes, int32_t nKeySize, void * pPrivateExponent, uint32_t nPrivateExponentLen, void * pPublicExponent, uint32_t nPublicExponentLen);
+int __fastcall SSignatureGenerate(uint8_t * data, uint32_t * size, void * modulus, int32_t modulusSize, void * privExponent, uint32_t privExponentSize, void * pubExponent, uint32_t pubExponentSize);
 // @sourcefile .\SOURCE\SSignature.cpp
 // @oracle 2026-08-28 pass 5. Oracle: Mac PPC 1.10b Storm.
 // Was SSIG_VerifySignature. Storm export (PPC vector 100cdfdc -> 100a3960). Basis: exact callee-set fingerprint. PPC {Sha1::Finalize, BlockMoveData, SBigNew, Crypt::RSA::Prepare, Crypt::RSA::Process, SBigDel, SMemFree} == 1.14d {Sha1Finalize, STORM_Memcpy, RsaKey::RsaKey (SBigNew), CryptRSAPrepare, CryptRSAProcess, RsaKey::~RsaKey (SBigDel), SMemFree}. PPC reads r3,r4,r5 = 3 args == 3 params here. Both builds also test the little-endian "SIGN" magic 0x5349474e before verifying. It is the only SSignature function that frees the context, which is what makes it Finish rather than the one-shot Verify.
-int __fastcall VerifyStreamFinish(struct D2SsigContextStrc * pContext, void * pModulusBytes, void * pExponentBytes);
+int __fastcall VerifyStreamFinish(struct SSignatureData * pContext, void * pModulusBytes, void * pExponentBytes);
 // @oracle 2026-08-28 pass 5. Oracle: Mac PPC 1.10b Storm.
 // Was SSIG_SignDataBlock. Storm export (PPC vector 100cdfe4 -> 100a3890). It is a VERIFY, not a sign. Basis: PPC body = inline Begin (operator new + SMemAlloc + Sha1::Initialize) then bl VerifyStreamProvideData then bl VerifyStreamFinish; this function = VerifyStreamBegin -> ...ProvideData -> ...Finish, the same three steps with MSVC keeping Begin out of line. PPC reads r3..r8 = 6 args == 6 params here.
-// Returns Finish's result in EAX (tail at 0041d7fe..0041d806 leaves it untouched): nonzero if the signature verifies. The nExponentLen stack slot is reused as the Begin context out-parameter.
-int __fastcall SSignatureVerify(uint8_t * pData, uint32_t nDataLen, void * pModulusBytes, uint32_t nModulusLen, void * pExponentBytes, uint32_t nExponentLen);
+// Returns Finish's result in EAX (tail at 0041d7fe..0041d806 leaves it untouched): nonzero if the signature verifies. The pubExponentSize stack slot is reused as the Begin context out-parameter.
+int __fastcall SSignatureVerify(uint8_t * data, uint32_t size, void * modulus, uint32_t modulusSize, void * pubExponent, uint32_t pubExponentSize);
 // @oracle 2026-08-28 pass 5. Oracle: Mac PPC 1.10b Storm.
 // Was SBIG_SHA1_Round1, filed under SBig. CONFIRMED CORRECT as to operation and ordering - one of the few Storm names in this database that survived checking. Body: E += rol(A,5) + ((~B & D) | (B & C)) + 0x5A827999 + W; B = rol(B,30). That is Ch with K1, i.e. SHA-1 rounds 0..19. No PPC counterpart: MWCC inlined every round into Sha1::Pump, so these four are MSVC out-of-line COMDAT copies with zero callers in this build. Kept the descriptive name (uppercase SHA1_, deliberately unlike the oracle-derived Sha1_ methods) and moved to the SSignature module.
 void __fastcall SHA1Round1(uint32_t nA, uint32_t * pnB, uint32_t nC, uint32_t nD, uint32_t * pnE, uint32_t * pnW);

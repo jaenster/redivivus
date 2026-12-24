@@ -8,6 +8,7 @@
 #include "Redivivus/Server/test/engine/d2game_quests/quests_a2_fixture.h"
 
 #include "Source/D2Game/Quests/A2Q4.h"
+#include "Source/D2Headers/D2OriginalModes.h"
 
 using namespace quests3;
 
@@ -42,7 +43,7 @@ public:
     bool Ok() const { return mpMove->Moved() && d2game_quests_a1::LevelOf(mpPlayer) == meLevel; }
 
 private:
-    D2UnitStrc * mpPlayer;
+    UNIT * mpPlayer;
     eD2LevelId meLevel;
     d2game_quests_a1::ScopedMove * mpMove = nullptr;
 };
@@ -62,7 +63,7 @@ TEST_CASE("quests: A2Q4 the journal's portal opens outside town and marks the ga
     SpawnScope tSpawn(pGame);
     d2game_quests_a2::ClearGameFlag(pGame, QUEST_TheArcaneSanctuary, QUESTSTATE_JustCompleted);
 
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlagPrev = 5;
     pBlock->bPortalSpawned = false;
     pBlock->pPortalSpawnRoom = D2Common::Units::UnitGetRoom(tPlayer.pUnit);
@@ -71,7 +72,7 @@ TEST_CASE("quests: A2Q4 the journal's portal opens outside town and marks the ga
     d2game_quests_a2::Message(A2Q4::ScrollMessageCallback, pQuest, tPlayer, 0x14c, 0x18c, nullptr);
     CHECK(pBlock->bPortalSpawned);
     CHECK(tSpawn.AddedOfClass(UNIT_OBJECT, 0x3c) >= 1);
-    CHECK(D2Common::QuestRecord::GetQuestState(pGame->pQuestControl->pQuestFlags, QUEST_TheArcaneSanctuary, QUESTSTATE_JustCompleted));
+    CHECK(D2Common::QuestRecord::GetQuestState(pGame->hsQuestList->pQuestFlags, QUEST_TheArcaneSanctuary, QUESTSTATE_JustCompleted));
     // Spawned already: no second portal.
     const int nPortals = tSpawn.AddedOfClass(UNIT_OBJECT, 0x3c);
     d2game_quests_a2::Message(A2Q4::ScrollMessageCallback, pQuest, tPlayer, 0x14c, 0x18c, nullptr);
@@ -90,20 +91,20 @@ TEST_CASE("quests: A2Q4 opening the journal opens the harem blocker when it is s
     D2QuestDataA2Q4Strc * pBlock = pQuest->pQuestSpecificData.pA2Q4;
     d2game_quests_a2::ScopedObject tBlocker(tPlayer, 0x40);
     REQUIRE(tBlocker.Get());
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
 
     // Blocker spawned but its GUID unknown: the hook stops after the record pass.
-    D2Common::Units::ChangeAnimMode(tBlocker.Get(), 0);
+    D2Common::Units::ChangeAnimMode(tBlocker.Get(), OBJECT_MODE_NEUTRAL);
     pBlock->bPortalJerhynSpawned = 1;
     pBlock->nJerhynObjectGUID = 0x7ffffff0;
     pBlock->nPortalPlacedState = 2;
     A2Q4::OnHoradricStaffAssembled(pGame);
     CHECK(pBlock->nPortalPlacedState == 2);
-    CHECK(UnitGetMode(tBlocker.Get()) == 0);
+    CHECK(UnitGetMode(tBlocker.Get()) == OBJECT_MODE_NEUTRAL);
     // Found: mode 2.
     pBlock->nJerhynObjectGUID = (int32_t)UnitGetId(tBlocker.Get());
     A2Q4::OnHoradricStaffAssembled(pGame);
-    CHECK(UnitGetMode(tBlocker.Get()) == 2);
+    CHECK(UnitGetMode(tBlocker.Get()) == OBJECT_MODE_OPENED);
 }
 
 TEST_CASE("quests: A2Q4 the record mirror skips a pending reward and the filter tolerates no successor") {
@@ -126,7 +127,7 @@ TEST_CASE("quests: A2Q4 the record mirror skips a pending reward and the filter 
     Clear(pRecord, QUEST_TheArcaneSanctuary);
 
     // First activation with an unknown successor slot: state 1, still true.
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 0;
     pQuest->nSequenceQuestId = (eD2Quests)77;
     CHECK(A2Q4::SequenceFilter(pQuest));
@@ -149,10 +150,10 @@ TEST_CASE("quests: A2Q4 Jerhyn steps past the harem blocker once he reaches it")
     d2game_quests_a2::ScopedObject tBlocker(tPlayer, 0x40, 6, 0);
     REQUIRE(tBlocker.Get());
 
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pBlock->bShouldSpawnJerhyn = 1;
     pBlock->bJerhynRelocated = 0;
-    pTombs->bIsNotIntroduction = 1;
+    pTombs->bInThisGame = 1;
     pTombs->nStateFlag = 0;
     pBlock->bJerhynWalkPending = 1;
     pBlock->bJerhynWalkIssued = 1;

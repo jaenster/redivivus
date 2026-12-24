@@ -11,7 +11,7 @@
 
 #include "Source/globals/globals.h"
 #include "Source/D2Client/D2BattleNetEventCallbackTable.h"
-#include "Source/D2Client/D2ClientStrc.h"
+#include "Source/D2Client/SCLIENT.h"
 #include "Source/D2Client/Game/Game/SGAMEDATA.h"
 #include "Source/D2Common/D2Common.h"
 #include "Source/D2Common/D2UnitStrc.h"
@@ -73,7 +73,7 @@ void __fastcall RecordLadder(char * szName, uint16_t nClass, uint32_t nLevel, ui
 
 class RealmScope {
 public:
-    RealmScope() : m_pSaved(BattleNetServerService), m_bSaved(IsBattleNetServer) {
+    RealmScope() : m_pSaved(pEventCallbackTable), m_bSaved(IsBattleNetServer) {
         memset(&m_tTable, 0, sizeof(m_tTable));
         if (m_pSaved) {
             memcpy(&m_tTable, m_pSaved, sizeof(m_tTable));
@@ -84,7 +84,7 @@ public:
         Server::InitAsBnetServer(&m_tTable);
     }
     ~RealmScope() {
-        BattleNetServerService = m_pSaved;
+        pEventCallbackTable = m_pSaved;
         IsBattleNetServer = m_bSaved;
     }
     RealmScope(const RealmScope &) = delete;
@@ -97,7 +97,7 @@ private:
 };
 
 void KeepAlive(::SGAMEDATA * pGame) {
-    for (D2ClientStrc * p = pGame->pClient; p; p = p->pNext) {
+    for (SCLIENT * p = pGame->pClient; p; p = p->pNext) {
         p->dwTimeOut = (int)GetTickCount();
     }
 }
@@ -175,7 +175,7 @@ TEST_CASE("loop4 server: SaveAllPlayers stores every player's save and reports e
     ::SGAMEDATA * pGame = EngineTest::SharedGame();
     REQUIRE(pGame != nullptr);
     const bool bBuffer = pGame->nGameType == SGAMETYPE_OBNET_HOST || pGame->nGameType == SGAMETYPE_LAN_HOST;
-    if (!bBuffer && !BattleNetServerService) {
+    if (!bBuffer && !pEventCallbackTable) {
         MESSAGE("this server would write the save to disk; skipped");
         return;
     }
@@ -184,7 +184,7 @@ TEST_CASE("loop4 server: SaveAllPlayers stores every player's save and reports e
     TestPlayer tB(6, "l4saveB", tA);
     REQUIRE(tB.Ok());
     RealmScope tRealm;
-    D2Common::Stats::StatsEx::SetUnitStat(tB.pUnit, UNITSTAT_experience, 600, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(tB.pUnit, STATS_EXPERIENCE, 600, 0);
     Server::SaveAllPlayers(pGame);
     // SaveGameAllGameTypes keeps the image on each client (save_misc_test.cpp), of the size
     // CreateSaveFile makes.
@@ -192,7 +192,7 @@ TEST_CASE("loop4 server: SaveAllPlayers stores every player's save and reports e
     CHECK(Clients::GetSaveGameSize(tA.pClient) == tA.Save().size());
     REQUIRE(Clients::GetSaveGame(tB.pClient) != nullptr);
     CHECK(Clients::GetSaveGameSize(tB.pClient) == tB.Save().size());
-    if (pGame->eGameType == GAMETYPE_SINGLEPLAYER) {
+    if (pGame->eGameType == GT_SINGLE_PLAYER) {
         // The ladder callback is skipped for a single-player game.
         CHECK(gtCalls.nLadder == 0);
         return;
@@ -211,11 +211,11 @@ TEST_CASE("loop4 server: the packet flush sends the vital stats and keeps the li
     REQUIRE(tPlayer.Ok());
     ::SGAMEDATA * pGame = tPlayer.pGame;
     REQUIRE(tPlayer.pClient->ConnectionState == 4);
-    const int32_t nMax = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(tPlayer.pUnit);
-    const int32_t nHp = D2Common::Stats::StatsEx::GetUnitStat(tPlayer.pUnit, UNITSTAT_hitpoints, 0);
+    const int32_t nMax = D2Common::Stats::StatsEx::StatsGetCurrentMaxHP(tPlayer.pUnit);
+    const int32_t nHp = D2Common::Stats::StatsEx::GetUnitStat(tPlayer.pUnit, STATS_HITPOINTS, 0);
     REQUIRE(nMax > 0x200);
     // Half its life: the last life the client was told differs, so the update goes out.
-    D2Common::Stats::StatsEx::SetUnitStat(tPlayer.pUnit, UNITSTAT_hitpoints, (nMax / 2) & ~0xff, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(tPlayer.pUnit, STATS_HITPOINTS, (nMax / 2) & ~0xff, 0);
     tPlayer.Drain();
     tPlayer.pClient->dwRoomTicker = 0x14;
     tPlayer.pClient->dwPacketsInList = 0;
@@ -231,20 +231,20 @@ TEST_CASE("loop4 server: the packet flush sends the vital stats and keeps the li
     const std::vector<uint8_t> a95 = D2GamePlayersTest::FindFramedPacket(aStream, 0x95, 13);
     REQUIRE(a95.size() == 13);
     CHECK(Bits(a95, 8, 15) == (uint32_t)(((nMax / 2) & ~0xff) >> 8));
-    CHECK(Bits(a95, 53, 16) == (uint32_t)D2Common::Units::GetXPosFromDynamicPathUnit(tPlayer.pUnit));
-    CHECK(Bits(a95, 69, 16) == (uint32_t)D2Common::Units::GetYPosFromDynamicPathUnit(tPlayer.pUnit));
+    CHECK(Bits(a95, 53, 16) == (uint32_t)D2Common::Units::UnitGetGameX(tPlayer.pUnit));
+    CHECK(Bits(a95, 69, 16) == (uint32_t)D2Common::Units::UnitGetGameY(tPlayer.pUnit));
     // Nothing queued: the flush returns at once and counts nothing.
     Server::FlushAllClientPackets(pGame, 0);
     tPlayer.Drain();
     tPlayer.pClient->dwPacketsInList = 0;
-    D2Common::Stats::StatsEx::SetUnitStat(tPlayer.pUnit, UNITSTAT_hitpoints, nHp, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(tPlayer.pUnit, STATS_HITPOINTS, nHp, 0);
 }
 
 TEST_CASE("loop4 server: RemoveObject tells a client of a unit in its rooms, and RemoveObjects frees it") {
     ENGINE_TEST_REQUIRE_DATA();
     TestPlayer tPlayer(0, "l4remove1");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pItem = d2game_items::GroundItem("hp1");
+    UNIT * pItem = d2game_items::GroundItem("hp1");
     REQUIRE(pItem != nullptr);
     const uint32_t nGuid = UnitGetId(pItem);
     tPlayer.Drain();

@@ -25,7 +25,7 @@ extern uint32_t gdwDDrawInitFlags;
 extern GUID gGlideOpenWindowConfig;
 extern uint32_t gnDDrawSurfaceHeight;
 extern uint32_t gnCutSceneActiveFlag;
-extern IDirectDraw1 * pWindowHandleBuffer;
+extern IDirectDraw1 * sglpDD;
 extern IDirectDrawSurface1 * gpDDrawPrimarySurface;
 extern IDirectDrawSurface1 * gpDDrawBackBuffer;
 extern IDirectDrawSurface1 * pDirectDrawSurface;

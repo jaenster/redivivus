@@ -35,6 +35,7 @@
 
 #include "3rdparty/libbacktrace/backtrace.h"
 #include "Redivivus/d2_trace.h"
+#include "Source/D2Headers/D2OriginalLimits.h"
 
 #ifndef REDIVIVUS_BUILD_ID
 #define REDIVIVUS_BUILD_ID "unknown"

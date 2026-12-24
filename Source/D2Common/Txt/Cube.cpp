@@ -28,41 +28,41 @@ static uint8_t gaCubeRecipeItemTypeFlags_10 = 0x71; D2_STATIC_GUARD(gaCubeRecipe
 static char gaCubeRecipeItemTypeFlags_9[3] = { '=', ',', '\x00' }; D2_STATIC_GUARD(gaCubeRecipeItemTypeFlags_9, "gaCubeRecipeItemTypeFlags_9");
 static char gaCubeRecipeItemTypeFlags_7[2] = { ',', '\x00' }; D2_STATIC_GUARD(gaCubeRecipeItemTypeFlags_7, "gaCubeRecipeItemTypeFlags_7");
 namespace D2Common::Txt::Cube {
-int nTxtCubeMainSize = 0; D2_GLOBAL_GUARD(nTxtCubeMainSize, "D2Common::Txt::Cube::nTxtCubeMainSize");
+int sgnNumCubeRecipes = 0; D2_GLOBAL_GUARD(sgnNumCubeRecipes, "D2Common::Txt::Cube::sgnNumCubeRecipes");
 } // namespace D2Common::Txt::Cube
 
 namespace D2Common::Txt::Cube {
 
-void __fastcall FieldTblsFreePlayerData(D2UnitStrc * pUnit) {
+void __fastcall FieldTblsFreePlayerData(UNIT * pUnit) {
 
 }
 
-void __fastcall FieldTblsFreePlayerData2(D2UnitStrc * pUnit) {
+void __fastcall FieldTblsFreePlayerData2(UNIT * pUnit) {
 
 }
 
-void __fastcall FieldTblsFreePlayerData3(D2UnitStrc * pUnit) {
+void __fastcall FieldTblsFreePlayerData3(UNIT * pUnit) {
 
 }
 
-void __fastcall FieldTblsFreePlayerData4(D2UnitStrc * pUnit) {
+void __fastcall FieldTblsFreePlayerData4(UNIT * pUnit) {
 
 }
 
-void __fastcall FieldTblsFreePlayerData5(D2UnitStrc * pUnit) {
+void __fastcall FieldTblsFreePlayerData5(UNIT * pUnit) {
 
 }
 
-void __fastcall FieldTblsFreePlayerData6(D2UnitStrc * pUnit) {
+void __fastcall FieldTblsFreePlayerData6(UNIT * pUnit) {
 
 }
 
-void __fastcall FieldTblsFreePlayerData7(D2UnitStrc * pUnit) {
+void __fastcall FieldTblsFreePlayerData7(UNIT * pUnit) {
 
 }
 
 int32_t __stdcall GetCharTemplateTxtRecordCount() {
-    return nTxtCharTemplateSize;
+    return sgnCharTemplates;
 }
 
 // Pads item code strings with spaces to 4 characters. Copies input string to output buffer and fills remaining characters with spaces (0x20). Used when parsing cube recipe item codes from CubMain.txt to normalize them for comparison.
@@ -143,7 +143,7 @@ static inline uint32_t CUBE_StringToCode(char * szText) {
     return dwCode;
 }
 
-// Parses one cube-recipe input-item token from cubemain.txt into a D2CubeInputStrc. Strips quotes, splits the leading code on the type-flag delimiters, and resolves it in order: "any" (wildcard, classid 0xffff), an item-type via GetClassIdFromName, an item code via ConvertItemCodeToClassIdAndGetItemsTxtLine, else a unique/set item by link-table lookup (sets quality 7/5 and nUniqueItemId). Then iterates the remaining comma/flag-separated tokens setting nQuality (low/nor/hiq/mag/set/rar/uni/crf/tmp = 1..9), quantity ("qty"=N), and the wFlagsAndUpgrade bitmask (nos/sock/noe/eth/upg/bas/exc/eli/nru). Returns 1 on success, 0 if the code cannot be resolved. Custom convention: pszField in EAX, pInput on stack.
+// Parses one cube-recipe input-item token from cubemain.txt into a D2CubeInputStrc. Strips quotes, splits the leading code on the type-flag delimiters, and resolves it in order: "any" (wildcard, classid 0xffff), an item-type via GetClassIdFromName, an item code via DataTablesGetItemStatsByCode, else a unique/set item by link-table lookup (sets quality 7/5 and nUniqueItemId). Then iterates the remaining comma/flag-separated tokens setting nQuality (low/nor/hiq/mag/set/rar/uni/crf/tmp = 1..9), quantity ("qty"=N), and the wFlagsAndUpgrade bitmask (nos/sock/noe/eth/upg/bas/exc/eli/nru). Returns 1 on success, 0 if the code cannot be resolved. Custom convention: pszField in EAX, pInput on stack.
 // 1.14d mac: 001411d7
 static BOOL __stdcall sParseInputItem(char * pszField, D2CubeInputStrc * pInput) {
     // Static local variables (originally global data)
@@ -170,26 +170,26 @@ static BOOL __stdcall sParseInputItem(char * pszField, D2CubeInputStrc * pInput)
     } else {
       int nItemTypeId = -1;
       if (strlen(pszField) <= 4) {
-        nItemTypeId = Fog::Src::Excel::GetClassIdFromName(DATATBLS::MonsterTbls::sgtDataTable.pTxtItemTypesLink, CUBE_StringToCode(pszField), 0);
+        nItemTypeId = Fog::Src::Excel::GetClassIdFromName(DATATBLS::MonsterTbls::sgtDataTables.pTxtItemTypesLink, CUBE_StringToCode(pszField), 0);
       }
       if (nItemTypeId >= 0) {
         pInput->wFlagsAndUpgrade |= 2;
         pInput->nItemClassId = nItemTypeId;
-      } else if (strlen(pszField) <= 4 && DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(CUBE_StringToCode(pszField), &nItemClassId)) {
+      } else if (strlen(pszField) <= 4 && DATATBLS::ItemTbls::DataTablesGetItemStatsByCode(CUBE_StringToCode(pszField), &nItemClassId)) {
         pInput->wFlagsAndUpgrade |= 1;
         pInput->nItemClassId = nItemClassId;
       } else {
-        int nLinkIndex = sFindNamedItem(DATATBLS::MonsterTbls::sgtDataTable.pTxtUniqueItemsLink, pszField);
+        int nLinkIndex = sFindNamedItem(DATATBLS::MonsterTbls::sgtDataTables.pTxtUniqueItemsLink, pszField);
         if (nLinkIndex >= 0) {
-          DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(DATATBLS::MonsterTbls::sgtDataTable.pTxtUniqueItems[nLinkIndex].dwItemCode, &nItemClassId);
+          DATATBLS::ItemTbls::DataTablesGetItemStatsByCode(DATATBLS::MonsterTbls::sgtDataTables.pTxtUniqueItems[nLinkIndex].dwItemCode, &nItemClassId);
           pInput->wFlagsAndUpgrade |= 0x41;
           pInput->nQuality = QUALITY_UNIQUE;
           pInput->nUniqueItemId = nLinkIndex + 1;
           pInput->nItemClassId = nItemClassId;
         } else {
-          nLinkIndex = sFindNamedItem(DATATBLS::MonsterTbls::sgtDataTable.pTxtSetItemsLink, pszField);
+          nLinkIndex = sFindNamedItem(DATATBLS::MonsterTbls::sgtDataTables.pTxtSetItemsLink, pszField);
           if (nLinkIndex >= 0) {
-            DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(DATATBLS::MonsterTbls::sgtDataTable.pTxtSetItems[nLinkIndex].dwItemCode, &nItemClassId);
+            DATATBLS::ItemTbls::DataTablesGetItemStatsByCode(DATATBLS::MonsterTbls::sgtDataTables.pTxtSetItems[nLinkIndex].dwItemCode, &nItemClassId);
             pInput->wFlagsAndUpgrade |= 0x41;
             pInput->nQuality = QUALITY_SET;
             pInput->nUniqueItemId = nLinkIndex + 1;
@@ -287,7 +287,7 @@ static inline char * NextToken(char * * ppszText, const char * szSet) {
 
 static inline BOOL sSetOutputItemByCode(D2CubeOutputStrc * pOutput, char * szText) {
     int nItemClassId;
-    if (strlen(szText) <= 4 && DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(CUBE_StringToCode(szText), &nItemClassId)) {
+    if (strlen(szText) <= 4 && DATATBLS::ItemTbls::DataTablesGetItemStatsByCode(CUBE_StringToCode(szText), &nItemClassId)) {
       pOutput->nType = 0xfc;
       pOutput->nItemClassId = nItemClassId;
       return TRUE;
@@ -337,36 +337,36 @@ static BOOL __stdcall sParseOutputItem(D2CubeOutputStrc * pOutput, char * pszFie
 
       if (!sSetOutputItemByCode(pOutput, szText)) {
         int nLinkIndex;
-        if (strlen(szText) <= 4 && (nLinkIndex = Fog::Src::Excel::GetClassIdFromName(DATATBLS::MonsterTbls::sgtDataTable.pTxtItemTypesLink, CUBE_StringToCode(szText), 0)) >= 0) {
+        if (strlen(szText) <= 4 && (nLinkIndex = Fog::Src::Excel::GetClassIdFromName(DATATBLS::MonsterTbls::sgtDataTables.pTxtItemTypesLink, CUBE_StringToCode(szText), 0)) >= 0) {
           pOutput->nType = 0xfd;
           pOutput->nItemClassId = nLinkIndex;
           break;
         }
 
-        nLinkIndex = sFindNamedItem(DATATBLS::MonsterTbls::sgtDataTable.pTxtUniqueItemsLink, szText);
+        nLinkIndex = sFindNamedItem(DATATBLS::MonsterTbls::sgtDataTables.pTxtUniqueItemsLink, szText);
         if (nLinkIndex >= 0) {
           int nItemClassId;
-          DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(DATATBLS::MonsterTbls::sgtDataTable.pTxtUniqueItems[nLinkIndex].dwItemCode, &nItemClassId);
+          DATATBLS::ItemTbls::DataTablesGetItemStatsByCode(DATATBLS::MonsterTbls::sgtDataTables.pTxtUniqueItems[nLinkIndex].dwItemCode, &nItemClassId);
           pOutput->wFlagsAndUpgrade |= 8;
           pOutput->nType = 0xfc;
           pOutput->nQuality = QUALITY_UNIQUE;
           pOutput->nUniqueItemId = nLinkIndex + 1;
           pOutput->nItemClassId = nItemClassId;
-          pOutput->nILvl = DATATBLS::MonsterTbls::sgtDataTable.pTxtUniqueItems[nLinkIndex].lvl;
+          pOutput->nILvl = DATATBLS::MonsterTbls::sgtDataTables.pTxtUniqueItems[nLinkIndex].lvl;
           break;
         }
 
         // A set name fills the output and returns FALSE before parsing modifiers.
-        nLinkIndex = sFindNamedItem(DATATBLS::MonsterTbls::sgtDataTable.pTxtSetItemsLink, szText);
+        nLinkIndex = sFindNamedItem(DATATBLS::MonsterTbls::sgtDataTables.pTxtSetItemsLink, szText);
         if (nLinkIndex >= 0) {
           int nItemClassId;
-          DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(DATATBLS::MonsterTbls::sgtDataTable.pTxtSetItems[nLinkIndex].dwItemCode, &nItemClassId);
+          DATATBLS::ItemTbls::DataTablesGetItemStatsByCode(DATATBLS::MonsterTbls::sgtDataTables.pTxtSetItems[nLinkIndex].dwItemCode, &nItemClassId);
           pOutput->wFlagsAndUpgrade |= 8;
           pOutput->nType = 0xfc;
           pOutput->nQuality = QUALITY_SET;
           pOutput->nUniqueItemId = nLinkIndex + 1;
           pOutput->nItemClassId = nItemClassId;
-          pOutput->nILvl = DATATBLS::MonsterTbls::sgtDataTable.pTxtSetItems[nLinkIndex].lvl;
+          pOutput->nILvl = DATATBLS::MonsterTbls::sgtDataTables.pTxtSetItems[nLinkIndex].lvl;
         }
         return FALSE;
       }
@@ -472,12 +472,12 @@ void __fastcall DataTblsLinkerItemStatCost(char * pszStatName, int32_t * pnStatI
     if (cFirstChar == '-' || cFirstChar >= '0' && cFirstChar <= '9') {
       nStatIndex = atoi(pszStatName);
     } else {
-      if (!DATATBLS::MonsterTbls::sgtDataTable.pTxtItemStatCostLink) {
+      if (!DATATBLS::MonsterTbls::sgtDataTables.pTxtItemStatCostLink) {
         *pnStatId = 0;
         return;
       }
 
-      nStatIndex = Fog::Src::Excel::GetLinkNodeIndex(DATATBLS::MonsterTbls::sgtDataTable.pTxtItemStatCostLink, pszStatName, 0);
+      nStatIndex = Fog::Src::Excel::GetLinkNodeIndex(DATATBLS::MonsterTbls::sgtDataTables.pTxtItemStatCostLink, pszStatName, 0);
       if (nStatIndex < 0) {
         *pnStatId = 0;
         return;
@@ -487,7 +487,7 @@ void __fastcall DataTblsLinkerItemStatCost(char * pszStatName, int32_t * pnStatI
     *pnStatId = nStatIndex;
 }
 
-// Loads and parses CubMain.txt (or cubeserver.txt/bin) into the pTxtCubeMain table. Allocates D2CubeMainTxt array, parses each line with 50+ fields including enabled, ladder, difficulty, class, op/param/value (conditions), nNumInputs, wVersion, 7 input descriptors (item code, quality, quantity, sockets, ethereal, etc.), and 3 output descriptors (type, level, quality, affixes, mods). Handles both text and binary formats. Stores result in pTxtCubeMain global.
+// Loads and parses CubMain.txt (or cubeserver.txt/bin) into the sgptCubeRecipes table. Allocates D2CubeMainTxt array, parses each line with 50+ fields including enabled, ladder, difficulty, class, op/param/value (conditions), nNumInputs, wVersion, 7 input descriptors (item code, quality, quantity, sockets, ethereal, etc.), and 3 output descriptors (type, level, quality, affixes, mods). Handles both text and binary formats. Stores result in sgptCubeRecipes global.
 // 1.14d mac: 00141ff0
 void __fastcall LoadCubeMainTable(D2PoolManagerStrc * pMemory) {
     BOOL _bFileExists;
@@ -501,7 +501,7 @@ void __fastcall LoadCubeMainTable(D2PoolManagerStrc * pMemory) {
       {"op", FIELDTYPE_CHAR, 0, 4, 0},
       {"param", FIELDTYPE_INT, 0, 8, (void*)DataTblsLinkerItemStatCost},
       {"value", FIELDTYPE_INT, 0, 0xc, 0},
-      {"class", FIELDTYPE_CODE_CHAR, 0, 3, &DATATBLS::MonsterTbls::sgtDataTable.pTxtPlayerClassLink},
+      {"class", FIELDTYPE_CODE_CHAR, 0, 3, &DATATBLS::MonsterTbls::sgtDataTables.pTxtPlayerClassLink},
       {"numinputs", FIELDTYPE_CHAR, 0, 0x10, 0},
       {"version", FIELDTYPE_SHORT, 0, 0x12, 0},
       {"input 1", FIELDTYPE_LINKER_BIT, 0, 0, (void*)ParseInputItemField},
@@ -515,27 +515,27 @@ void __fastcall LoadCubeMainTable(D2PoolManagerStrc * pMemory) {
       {"lvl", FIELDTYPE_CHAR, 0, 0x55, 0},
       {"plvl", FIELDTYPE_CHAR, 0, 0x56, 0},
       {"ilvl", FIELDTYPE_CHAR, 0, 0x57, 0},
-      {"mod 1", FIELDTYPE_NAME_INT, 0, 100, &DATATBLS::MonsterTbls::sgtDataTable.pTxtPropertiesLink},
+      {"mod 1", FIELDTYPE_NAME_INT, 0, 100, &DATATBLS::MonsterTbls::sgtDataTables.pTxtPropertiesLink},
       {"mod 1 chance", FIELDTYPE_CHAR, 0, 0x6e, 0},
       {"mod 1 param", FIELDTYPE_SHORT, 0, 0x68, 0},
       {"mod 1 min", FIELDTYPE_SHORT, 0, 0x6a, 0},
       {"mod 1 max", FIELDTYPE_SHORT, 0, 0x6c, 0},
-      {"mod 2", FIELDTYPE_NAME_INT, 0, 0x70, &DATATBLS::MonsterTbls::sgtDataTable.pTxtPropertiesLink},
+      {"mod 2", FIELDTYPE_NAME_INT, 0, 0x70, &DATATBLS::MonsterTbls::sgtDataTables.pTxtPropertiesLink},
       {"mod 2 chance", FIELDTYPE_CHAR, 0, 0x7a, 0},
       {"mod 2 param", FIELDTYPE_SHORT, 0, 0x74, 0},
       {"mod 2 min", FIELDTYPE_SHORT, 0, 0x76, 0},
       {"mod 2 max", FIELDTYPE_SHORT, 0, 0x78, 0},
-      {"mod 3", FIELDTYPE_NAME_INT, 0, 0x7c, &DATATBLS::MonsterTbls::sgtDataTable.pTxtPropertiesLink},
+      {"mod 3", FIELDTYPE_NAME_INT, 0, 0x7c, &DATATBLS::MonsterTbls::sgtDataTables.pTxtPropertiesLink},
       {"mod 3 chance", FIELDTYPE_CHAR, 0, 0x86, 0},
       {"mod 3 param", FIELDTYPE_SHORT, 0, 0x80, 0},
       {"mod 3 min", FIELDTYPE_SHORT, 0, 0x82, 0},
       {"mod 3 max", FIELDTYPE_SHORT, 0, 0x84, 0},
-      {"mod 4", FIELDTYPE_NAME_INT, 0, 0x88, &DATATBLS::MonsterTbls::sgtDataTable.pTxtPropertiesLink},
+      {"mod 4", FIELDTYPE_NAME_INT, 0, 0x88, &DATATBLS::MonsterTbls::sgtDataTables.pTxtPropertiesLink},
       {"mod 4 chance", FIELDTYPE_CHAR, 0, 0x92, 0},
       {"mod 4 param", FIELDTYPE_SHORT, 0, 0x8c, 0},
       {"mod 4 min", FIELDTYPE_SHORT, 0, 0x8e, 0},
       {"mod 4 max", FIELDTYPE_SHORT, 0, 0x90, 0},
-      {"mod 5", FIELDTYPE_NAME_INT, 0, 0x94, &DATATBLS::MonsterTbls::sgtDataTable.pTxtPropertiesLink},
+      {"mod 5", FIELDTYPE_NAME_INT, 0, 0x94, &DATATBLS::MonsterTbls::sgtDataTables.pTxtPropertiesLink},
       {"mod 5 chance", FIELDTYPE_CHAR, 0, 0x9e, 0},
       {"mod 5 param", FIELDTYPE_SHORT, 0, 0x98, 0},
       {"mod 5 min", FIELDTYPE_SHORT, 0, 0x9a, 0},
@@ -544,27 +544,27 @@ void __fastcall LoadCubeMainTable(D2PoolManagerStrc * pMemory) {
       {"b lvl", FIELDTYPE_CHAR, 0, 0xa9, 0},
       {"b plvl", FIELDTYPE_CHAR, 0, 0xaa, 0},
       {"b ilvl", FIELDTYPE_CHAR, 0, 0xab, 0},
-      {"b mod 1", FIELDTYPE_NAME_INT, 0, 0xb8, &DATATBLS::MonsterTbls::sgtDataTable.pTxtPropertiesLink},
+      {"b mod 1", FIELDTYPE_NAME_INT, 0, 0xb8, &DATATBLS::MonsterTbls::sgtDataTables.pTxtPropertiesLink},
       {"b mod 1 chance", FIELDTYPE_CHAR, 0, 0xc2, 0},
       {"b mod 1 param", FIELDTYPE_SHORT, 0, 0xbc, 0},
       {"b mod 1 min", FIELDTYPE_SHORT, 0, 0xbe, 0},
       {"b mod 1 max", FIELDTYPE_SHORT, 0, 0xc0, 0},
-      {"b mod 2", FIELDTYPE_NAME_INT, 0, 0xc4, &DATATBLS::MonsterTbls::sgtDataTable.pTxtPropertiesLink},
+      {"b mod 2", FIELDTYPE_NAME_INT, 0, 0xc4, &DATATBLS::MonsterTbls::sgtDataTables.pTxtPropertiesLink},
       {"b mod 2 chance", FIELDTYPE_CHAR, 0, 0xce, 0},
       {"b mod 2 param", FIELDTYPE_SHORT, 0, 200, 0},
       {"b mod 2 min", FIELDTYPE_SHORT, 0, 0xca, 0},
       {"b mod 2 max", FIELDTYPE_SHORT, 0, 0xcc, 0},
-      {"b mod 3", FIELDTYPE_NAME_INT, 0, 0xd0, &DATATBLS::MonsterTbls::sgtDataTable.pTxtPropertiesLink},
+      {"b mod 3", FIELDTYPE_NAME_INT, 0, 0xd0, &DATATBLS::MonsterTbls::sgtDataTables.pTxtPropertiesLink},
       {"b mod 3 chance", FIELDTYPE_CHAR, 0, 0xda, 0},
       {"b mod 3 param", FIELDTYPE_SHORT, 0, 0xd4, 0},
       {"b mod 3 min", FIELDTYPE_SHORT, 0, 0xd6, 0},
       {"b mod 3 max", FIELDTYPE_SHORT, 0, 0xd8, 0},
-      {"b mod 4", FIELDTYPE_NAME_INT, 0, 0xdc, &DATATBLS::MonsterTbls::sgtDataTable.pTxtPropertiesLink},
+      {"b mod 4", FIELDTYPE_NAME_INT, 0, 0xdc, &DATATBLS::MonsterTbls::sgtDataTables.pTxtPropertiesLink},
       {"b mod 4 chance", FIELDTYPE_CHAR, 0, 0xe6, 0},
       {"b mod 4 param", FIELDTYPE_SHORT, 0, 0xe0, 0},
       {"b mod 4 min", FIELDTYPE_SHORT, 0, 0xe2, 0},
       {"b mod 4 max", FIELDTYPE_SHORT, 0, 0xe4, 0},
-      {"b mod 5", FIELDTYPE_NAME_INT, 0, 0xe8, &DATATBLS::MonsterTbls::sgtDataTable.pTxtPropertiesLink},
+      {"b mod 5", FIELDTYPE_NAME_INT, 0, 0xe8, &DATATBLS::MonsterTbls::sgtDataTables.pTxtPropertiesLink},
       {"b mod 5 chance", FIELDTYPE_CHAR, 0, 0xf2, 0},
       {"b mod 5 param", FIELDTYPE_SHORT, 0, 0xec, 0},
       {"b mod 5 min", FIELDTYPE_SHORT, 0, 0xee, 0},
@@ -573,27 +573,27 @@ void __fastcall LoadCubeMainTable(D2PoolManagerStrc * pMemory) {
       {"c lvl", FIELDTYPE_CHAR, 0, 0xfd, 0},
       {"c plvl", FIELDTYPE_CHAR, 0, 0xfe, 0},
       {"c ilvl", FIELDTYPE_CHAR, 0, 0xff, 0},
-      {"c mod 1", FIELDTYPE_NAME_INT, 0, 0x10c, &DATATBLS::MonsterTbls::sgtDataTable.pTxtPropertiesLink},
+      {"c mod 1", FIELDTYPE_NAME_INT, 0, 0x10c, &DATATBLS::MonsterTbls::sgtDataTables.pTxtPropertiesLink},
       {"c mod 1 chance", FIELDTYPE_CHAR, 0, 0x116, 0},
       {"c mod 1 param", FIELDTYPE_SHORT, 0, 0x110, 0},
       {"c mod 1 min", FIELDTYPE_SHORT, 0, 0x112, 0},
       {"c mod 1 max", FIELDTYPE_SHORT, 0, 0x114, 0},
-      {"c mod 2", FIELDTYPE_NAME_INT, 0, 0x118, &DATATBLS::MonsterTbls::sgtDataTable.pTxtPropertiesLink},
+      {"c mod 2", FIELDTYPE_NAME_INT, 0, 0x118, &DATATBLS::MonsterTbls::sgtDataTables.pTxtPropertiesLink},
       {"c mod 2 chance", FIELDTYPE_CHAR, 0, 0x122, 0},
       {"c mod 2 param", FIELDTYPE_SHORT, 0, 0x11c, 0},
       {"c mod 2 min", FIELDTYPE_SHORT, 0, 0x11e, 0},
       {"c mod 2 max", FIELDTYPE_SHORT, 0, 0x120, 0},
-      {"c mod 3", FIELDTYPE_NAME_INT, 0, 0x124, &DATATBLS::MonsterTbls::sgtDataTable.pTxtPropertiesLink},
+      {"c mod 3", FIELDTYPE_NAME_INT, 0, 0x124, &DATATBLS::MonsterTbls::sgtDataTables.pTxtPropertiesLink},
       {"c mod 3 chance", FIELDTYPE_CHAR, 0, 0x12e, 0},
       {"c mod 3 param", FIELDTYPE_SHORT, 0, 0x128, 0},
       {"c mod 3 min", FIELDTYPE_SHORT, 0, 0x12a, 0},
       {"c mod 3 max", FIELDTYPE_SHORT, 0, 300, 0},
-      {"c mod 4", FIELDTYPE_NAME_INT, 0, 0x130, &DATATBLS::MonsterTbls::sgtDataTable.pTxtPropertiesLink},
+      {"c mod 4", FIELDTYPE_NAME_INT, 0, 0x130, &DATATBLS::MonsterTbls::sgtDataTables.pTxtPropertiesLink},
       {"c mod 4 chance", FIELDTYPE_CHAR, 0, 0x13a, 0},
       {"c mod 4 param", FIELDTYPE_SHORT, 0, 0x134, 0},
       {"c mod 4 min", FIELDTYPE_SHORT, 0, 0x136, 0},
       {"c mod 4 max", FIELDTYPE_SHORT, 0, 0x138, 0},
-      {"c mod 5", FIELDTYPE_NAME_INT, 0, 0x13c, &DATATBLS::MonsterTbls::sgtDataTable.pTxtPropertiesLink},
+      {"c mod 5", FIELDTYPE_NAME_INT, 0, 0x13c, &DATATBLS::MonsterTbls::sgtDataTables.pTxtPropertiesLink},
       {"c mod 5 chance", FIELDTYPE_CHAR, 0, 0x146, 0},
       {"c mod 5 param", FIELDTYPE_SHORT, 0, 0x140, 0},
       {"c mod 5 min", FIELDTYPE_SHORT, 0, 0x142, 0},
@@ -601,20 +601,20 @@ void __fastcall LoadCubeMainTable(D2PoolManagerStrc * pMemory) {
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
     wsprintfA(szFilePath, "%s\\%s", "DATA\\GLOBAL\\EXCEL", "cubeserver.bin");
-    _bFileExists = D2Hell::CheckIfFileExists(pMemory, szFilePath, (D2MPQFileStrc**)&pFileData, 1);
+    _bFileExists = D2Hell::CheckIfFileExists(pMemory, szFilePath, (FILEREC**)&pFileData, 1);
     if (_bFileExists) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2f0);
       exit(-1);
     }
 
     /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szFilePath, "%s\\%s", "DATA\\GLOBAL\\EXCEL", "cubeserver.txt");
-    _bFileExists = D2Hell::CheckIfFileExists(pMemory, szFilePath, (D2MPQFileStrc**)&pFileData, 1);
+    _bFileExists = D2Hell::CheckIfFileExists(pMemory, szFilePath, (FILEREC**)&pFileData, 1);
     if (_bFileExists) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2f4);
       exit(-1);
     }
 
-    pTxtCubeMain = (D2CubeMainTxt*)DATATBLS::DataTbls::CompileTxt(pMemory, "cubemain", cubemain, &nTxtCubeMainSize, 0x148);
+    sgptCubeRecipes = (D2CubeMainTxt*)DATATBLS::DataTbls::CompileTxt(pMemory, "cubemain", cubemain, &sgnNumCubeRecipes, 0x148);
 #if !defined(_WIN32) && D2_OS_MAC
     {
       int aSwapFields[] = {
@@ -624,7 +624,7 @@ void __fastcall LoadCubeMainTable(D2PoolManagerStrc * pMemory) {
         0xa2, 2, 0xa4, 2, 0xac, 2, 0xae, 2, 0xb0, 2, 0xb2, 2, 0xb4, 2, 0xb6, 2, 0xf4, 2, 0xf6, 2, 0xf8,
         2, 0x100, 2, 0x102, 2, 0x104, 2, 0x106, 2, 0x108, 2, 0x10a, 0, 0
       };
-      DATATBLS::DataTbls::DATATBLS_SwapTableRecords(aSwapFields, nTxtCubeMainSize, pTxtCubeMain, 0x148);
+      DATATBLS::DataTbls::DATATBLS_SwapTableRecords(aSwapFields, sgnNumCubeRecipes, sgptCubeRecipes, 0x148);
     }
 #endif
     return;
@@ -633,47 +633,47 @@ void __fastcall LoadCubeMainTable(D2PoolManagerStrc * pMemory) {
 // Frees the CubMain.txt table from memory. Called during game shutdown to clean up cube recipe data.
 // 1.14d mac: 0014219b
 void __stdcall FreeCubeMainTable() {
-    DATATBLS::DataTbls::UnloadBin(pTxtCubeMain);
+    DATATBLS::DataTbls::UnloadBin(sgptCubeRecipes);
 }
 
-// Returns a pointer to a cube recipe by index. Validates index against nTxtCubeMainSize and returns pTxtCubeMain[index]. Returns NULL if index is out of bounds.
+// Returns a pointer to a cube recipe by index. Validates index against sgnNumCubeRecipes and returns sgptCubeRecipes[index]. Returns NULL if index is out of bounds.
 // 1.14d mac: 001421ba
 D2CubeMainTxt * __stdcall GetRecipeByIndex(int32_t nIndex) {
-    if (!pTxtCubeMain) {
+    if (!sgptCubeRecipes) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x34e);
       exit(-1);
     } else {
-      if (!(nIndex < nTxtCubeMainSize)) {
+      if (!(nIndex < sgnNumCubeRecipes)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x34f);
         exit(-1);
       }
 
-      return pTxtCubeMain + nIndex;
+      return sgptCubeRecipes + nIndex;
     }
 }
 
-// Returns the total number of cube recipes loaded from CubMain.txt. Returns nTxtCubeMainSize global.
+// Returns the total number of cube recipes loaded from CubMain.txt. Returns sgnNumCubeRecipes global.
 // 1.14d mac: 00142230
 int32_t __stdcall GetRecipeCount() {
-    return nTxtCubeMainSize;
+    return sgnNumCubeRecipes;
 }
 
-void __stdcall Unknown1(D2UnitStrc * pUnit, uint32_t dwParam2) {
+void __stdcall Unknown1(UNIT * pUnit, uint32_t dwParam2) {
 
 }
 
 // 1.14d mac: 0017bef2 D2Common::Txt::Cube::DebugTraceHitRoll
-void __stdcall DebugTraceHitRoll(D2UnitStrc * pUnit, uint32_t dwParam2) {
+void __stdcall DebugTraceHitRoll(UNIT * pUnit, uint32_t dwParam2) {
 
 }
 
 // 1.14d mac: 0017bef7
-void __stdcall FieldTblsAllocPlayerData2(D2UnitStrc * dwUnused) {
+void __stdcall FieldTblsAllocPlayerData2(UNIT * dwUnused) {
 
 }
 
 // 1.14d mac: 0017befc
-void __fastcall FieldTblsFreePlayerData8(D2UnitStrc * pUnit) {
+void __fastcall FieldTblsFreePlayerData8(UNIT * pUnit) {
 
 }
 
@@ -716,6 +716,6 @@ namespace D2Common::Txt::Cube {
 
 // Initialized scalars
 
-D2CubeMainTxt * pTxtCubeMain = 0; D2_GLOBAL_GUARD(pTxtCubeMain, "D2Common::Txt::Cube::pTxtCubeMain");
+D2CubeMainTxt * sgptCubeRecipes = 0; D2_GLOBAL_GUARD(sgptCubeRecipes, "D2Common::Txt::Cube::sgptCubeRecipes");
 
 } // namespace D2Common::Txt::Cube

@@ -42,7 +42,7 @@
       ],
       "usedTypes": [
         "D2UnitNodeStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int *"
       ],
@@ -73,7 +73,7 @@
         "FindUnitInPartySlot"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int *",
         "int32_t",
@@ -113,13 +113,13 @@
         "EquipFromClassTable",
         "GetGamePointer",
         "StatsGetCurrentStat",
-        "ConvertItemCodeToClassIdAndGetItemsTxtLine",
+        "DataTablesGetItemStatsByCode",
         "CreateAndEquipItem"
       ],
       "usedTypes": [
         "D2ItemsTxt",
         "D2MonEquipEntryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "0cc7cad4",
@@ -145,14 +145,14 @@
         "AttachToUnitByQuestId",
         "EquipFromClassTable",
         "InitUmods",
-        "GetYPosFromDynamicPathUnit",
-        "GetXPosFromDynamicPathUnit",
+        "UnitGetGameY",
+        "UnitGetGameX",
         "DispatchMonsterCreateToA2Q4",
         "SetUnsetSummonerFlags",
         "SetState"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "D2UnknownCreateMonsterStrc",
         "int32_t"
       ],
@@ -183,7 +183,7 @@
         "InitUmods"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "D2UnknownCreateMonsterStrc",
         "SGAMEDATA",
         "int32_t"
@@ -218,11 +218,11 @@
         "CreateMonster"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "D2UnknownCreateMonsterStrc",
         "SGAMEDATA",
         "eD2MonsterAnimMode",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int16_t",
         "int32_t"
       ],
@@ -272,8 +272,8 @@
         "SpawnMonsterAtUnit"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "SGAMEDATA",
         "eD2LevelId",
         "eD2MonsterAnimMode",
@@ -325,7 +325,7 @@
         "AddMinionToList"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2MonsterAnimMode",
         "int16_t",
@@ -383,13 +383,13 @@
         "AddMinionToList"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2SeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "D2UnknownCreateMonsterStrc",
         "SGAMEDATA",
         "eD2MonsterAnimMode",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int16_t",
         "int32_t"
       ],
@@ -447,7 +447,7 @@
       "usedTypes": [
         "D2DrlgRoomCoordsStrc",
         "D2DrlgTileDataStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SeedStrc",
         "POINT",
         "eCollisionFlags",
@@ -492,10 +492,10 @@
       ],
       "usedTypes": [
         "D2MonStatsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "D2UnknownCreateMonsterStrc",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint16_t"
       ],
@@ -545,9 +545,9 @@
         "D2MonStats2Txt",
         "D2MonStatsTxt",
         "D2RoomCoordListStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "D2UnknownCreateMonsterStrc",
         "RECT",
         "eCollisionFlags",
@@ -579,8 +579,8 @@
         "CreateMonster"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "D2UnknownCreateMonsterStrc",
         "SGAMEDATA",
         "eD2MonsterAnimMode",
@@ -643,11 +643,11 @@
       ],
       "usedTypes": [
         "D2RoomCoordListStrc",
-        "D2UnitStrc",
+        "UNIT",
         "D2UnknownCreateMonsterStrc",
         "SGAMEDATA",
         "eD2MonsterAnimMode",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int16_t",
         "int32_t"
       ],
@@ -699,8 +699,8 @@
       ],
       "usedTypes": [
         "D2RoomCoordListStrc",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "D2UnknownCreateMonsterStrc",
         "SGAMEDATA",
         "eD2MonsterAnimMode",
@@ -763,8 +763,8 @@
         "SpawnMonsterAtRoomPosSimple"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "D2UnknownCreateMonsterStrc",
         "SGAMEDATA",
         "eD2MonsterAnimMode",
@@ -818,8 +818,8 @@
         "SpawnMonsterAtRoomPosGuid"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "D2UnknownCreateMonsterStrc",
         "SGAMEDATA",
         "eD2MonsterAnimMode",
@@ -882,8 +882,8 @@
         "AssignMinionOwner"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "D2UnknownCreateMonsterStrc",
         "SGAMEDATA",
         "eD2MonsterAnimMode",
@@ -948,8 +948,8 @@
         "AddMinionToList"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "D2UnknownCreateMonsterStrc",
         "SGAMEDATA",
         "eD2MonsterAnimMode",
@@ -1017,12 +1017,12 @@
         "AssignMinionOwner"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "D2UnknownCreateMonsterStrc",
         "SGAMEDATA",
         "eD2MonsterAnimMode",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint16_t",
         "uint32_t"
@@ -1084,10 +1084,10 @@
         "SpawnMonsterAtUnitOffset"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint16_t"
       ],
@@ -1146,9 +1146,9 @@
       "usedTypes": [
         "D2LevelsTxt",
         "D2MonStatsTxt",
-        "D2RoomStrc",
+        "ROOM",
         "D2SeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "D2UnknownCreateMonsterStrc",
         "SGAMEDATA",
         "eD2LevelId",

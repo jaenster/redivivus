@@ -11,8 +11,8 @@
 
 
 static uint64_t cSStrAtoDecimalPoint = 0x41f0000000000000; D2_STATIC_GUARD(cSStrAtoDecimalPoint, "cSStrAtoDecimalPoint");
-static int gdwUTF8ConversionTab[6] = { 0x0, 0x3080, 0xe2080, 0x3c82080, -0x5f7df80, -0x7df7df80 }; D2_STATIC_GUARD(gdwUTF8ConversionTab, "gdwUTF8ConversionTab");
-static uint8_t gaUTF8ByteCountTable[256] = {
+static int offsetsFromUTF8[6] = { 0x0, 0x3080, 0xe2080, 0x3c82080, -0x5f7df80, -0x7df7df80 }; D2_STATIC_GUARD(offsetsFromUTF8, "offsetsFromUTF8");
+static uint8_t bytesFromUTF8[256] = {
     0x0,
     0x0,
     0x0,
@@ -269,9 +269,9 @@ static uint8_t gaUTF8ByteCountTable[256] = {
     0x5,
     0x5,
     0x5
-}; D2_STATIC_GUARD(gaUTF8ByteCountTable, "gaUTF8ByteCountTable");
-int gaUTF8LeadByteMarks[8] = { 0x0, 0x0, 0xc0, 0xe0, 0xf0, 0xf8, 0xfc, 0x0 }; D2_GLOBAL_GUARD(gaUTF8LeadByteMarks, "gaUTF8LeadByteMarks");
-static uint16_t gszUnicodeLatin1_1[256] = {
+}; D2_STATIC_GUARD(bytesFromUTF8, "bytesFromUTF8");
+int firstByteMark[8] = { 0x0, 0x0, 0xc0, 0xe0, 0xf0, 0xf8, 0xfc, 0x0 }; D2_GLOBAL_GUARD(firstByteMark, "firstByteMark");
+static uint16_t CP1252[256] = {
     0x0,
     0x1,
     0x2,
@@ -528,8 +528,8 @@ static uint16_t gszUnicodeLatin1_1[256] = {
     0xfd,
     0xfe,
     0xff
-}; D2_STATIC_GUARD(gszUnicodeLatin1_1, "gszUnicodeLatin1_1");
-static uint16_t gszUnicodeLatin2_1[256] = {
+}; D2_STATIC_GUARD(CP1252, "CP1252");
+static uint16_t CP10000[256] = {
     0x0,
     0x1,
     0x2,
@@ -786,8 +786,8 @@ static uint16_t gszUnicodeLatin2_1[256] = {
     0x2dd,
     0x2db,
     0x2c7
-}; D2_STATIC_GUARD(gszUnicodeLatin2_1, "gszUnicodeLatin2_1");
-static uint16_t gszUnicodeKorean_1[256] = {
+}; D2_STATIC_GUARD(CP10000, "CP10000");
+static uint16_t CP437[256] = {
     0x0,
     0x1,
     0x2,
@@ -1044,10 +1044,10 @@ static uint16_t gszUnicodeKorean_1[256] = {
     0xb2,
     0x25a0,
     0xa0
-}; D2_STATIC_GUARD(gszUnicodeKorean_1, "gszUnicodeKorean_1");
+}; D2_STATIC_GUARD(CP437, "CP437");
 static unsigned int guStringAlignmentTemp = {0}; D2_STATIC_GUARD(guStringAlignmentTemp, "guStringAlignmentTemp");
-static uint32_t gbSStrConversionTablesInitialized = 0; D2_STATIC_GUARD(gbSStrConversionTablesInitialized, "gbSStrConversionTablesInitialized");
-static double gdPow10Table[200] = {0}; D2_STATIC_GUARD(gdPow10Table, "gdPow10Table");
+static uint32_t s_initialized = 0; D2_STATIC_GUARD(s_initialized, "s_initialized");
+static double s_realDigit[200] = {0}; D2_STATIC_GUARD(s_realDigit, "s_realDigit");
 
 namespace Storm { namespace Source { namespace SSTR {
 
@@ -1060,24 +1060,24 @@ namespace Storm { namespace Source { namespace SSTR {
 // SStrTokenize calls it three times to test a character against a delimiter set.
 // @sourcefile-storm .\SOURCE\SSTR.CPP  (first-party: SStrDup's own SMemAlloc call site names it)
 // @wasnamed STRING_CutStringBeginingTillFoundString
-char * __stdcall SStrChr(char * szText, char cTarget) {
+char * __stdcall SStrChr(char * string, char ch) {
     D2_CHECKS_BEGIN;
-    D2_CHECK(szText);
+    D2_CHECK(string);
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), nullptr);
-    char cCur = *szText;
+    char cCur = *string;
     while (true) {
       if (cCur == '\0') {
         return nullptr;
       }
-      if (cCur == cTarget) {
+      if (cCur == ch) {
         break;
       }
 
-      cCur = szText[1];
-      szText++;
+      cCur = string[1];
+      string++;
     }
 
-    return szText;
+    return string;
 }
 
 // @oracle PPC Mac Storm 1.10b export table (337 named TVector symbols), the authoritative Storm API.
@@ -1087,21 +1087,21 @@ char * __stdcall SStrChr(char * szText, char cTarget) {
 // they differ exactly as the two API names do.
 // @sourcefile-storm .\SOURCE\SSTR.CPP  (first-party: SStrDup's own SMemAlloc call site names it)
 // @wasnamed SSTR_FindLastChar
-char * __stdcall SStrChrR(char * szText, char cTarget) {
+char * __stdcall SStrChrR(char * string, char ch) {
     D2_CHECKS_BEGIN;
-    D2_CHECK(szText);
+    D2_CHECK(string);
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), nullptr);
     char* pLastMatch = 0;
-    char cCur = *szText;
+    char cCur = *string;
     while (cCur != '\0') {
       char* pNext;
-      if (cCur == cTarget) {
-        pLastMatch = szText;
+      if (cCur == ch) {
+        pLastMatch = string;
       }
 
-      pNext = szText + 1;
+      pNext = string + 1;
       cCur = *pNext;
-      szText++;
+      string++;
     }
 
     return pLastMatch;
@@ -1127,12 +1127,12 @@ char * __stdcall FindChar(char * szText, char cTarget, int32_t bFromEnd) {
 // call to the CRT strncmp. The case-sensitive half of the only Cmp/CmpI pair in the module.
 // @sourcefile-storm .\SOURCE\SSTR.CPP  (first-party: SStrDup's own SMemAlloc call site names it)
 // @wasnamed STRING_CompareTwoStringCaseSensitive
-int32_t __stdcall SStrCmp(char * str_1, char * str_2, uint32_t nMaxCount) {
+int32_t __stdcall SStrCmp(char * string1, char * string2, uint32_t maxchars) {
     D2_CHECKS_BEGIN;
-    D2_CHECK(str_1);
-    D2_CHECK(str_2);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), (int32_t)(str_1 - str_2));
-    int nResult = strncmp(str_1, str_2, nMaxCount);
+    D2_CHECK(string1);
+    D2_CHECK(string2);
+    D2_CHECKS_END(SErr::SErrSetLastError(0x57), (int32_t)(string1 - string2));
+    int nResult = strncmp(string1, string2, maxchars);
     return nResult;
 }
 
@@ -1141,12 +1141,12 @@ int32_t __stdcall SStrCmp(char * str_1, char * str_2, uint32_t nMaxCount) {
 // @oracle-basis Identical to SStrCmp except it calls _strnicmp. The case-insensitive half of the pair.
 // @sourcefile-storm .\SOURCE\SSTR.CPP  (first-party: SStrDup's own SMemAlloc call site names it)
 // @wasnamed STRING_CompareTwoStringNoCaseSensitive
-int32_t __stdcall SStrCmpI(char * str_1, char * str_2, uint32_t nMaxCount) {
+int32_t __stdcall SStrCmpI(char * string1, char * string2, uint32_t maxchars) {
     D2_CHECKS_BEGIN;
-    D2_CHECK(str_1);
-    D2_CHECK(str_2);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), (int32_t)(str_1 - str_2));
-    int nResult = _strnicmp(str_1, str_2, nMaxCount);
+    D2_CHECK(string1);
+    D2_CHECK(string2);
+    D2_CHECKS_END(SErr::SErrSetLastError(0x57), (int32_t)(string1 - string2));
+    int nResult = _strnicmp(string1, string2, maxchars);
     return nResult;
 }
 
@@ -1159,19 +1159,19 @@ int32_t __stdcall SStrCmpI(char * str_1, char * str_2, uint32_t nMaxCount) {
 // @wasnamed STRING_CopyStringWithSetLength
 // Control flow as in the 1997 Storm source (SOURCE/SSTR.CPP:254 SStrCopy, built from the
 // COPYLEADINGBYTES/COPYALIGNEDDWORDS/COPYTRAILINGBYTES macros at :164-226): the gotos are the original's.
-uint32_t __stdcall SStrCopy(char * szBufferOutput, char * szBufferInput, int32_t nBufferOutputLength) {
+uint32_t __stdcall SStrCopy(char * dest, char * source, int32_t destsize) {
     D2_CHECKS_BEGIN;
-    D2_CHECK(szBufferOutput);
-    D2_CHECK(szBufferInput);
+    D2_CHECK(dest);
+    D2_CHECK(source);
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
-    if (!nBufferOutputLength) {
+    if (!destsize) {
       return 0;
     }
 
-    char* pDstLast = szBufferOutput + nBufferOutputLength - 1;
-    int nOffset = (int)(szBufferOutput - pDstLast);
-    for (; ((uintptr_t)szBufferInput & 3) && nOffset; nOffset++) {
-      char cByte = *szBufferInput++;
+    char* pDstLast = dest + destsize - 1;
+    int nOffset = (int)(dest - pDstLast);
+    for (; ((uintptr_t)source & 3) && nOffset; nOffset++) {
+      char cByte = *source++;
       pDstLast[nOffset] = cByte;
       if (cByte == '\0') {
         goto copy_done;
@@ -1184,8 +1184,8 @@ uint32_t __stdcall SStrCopy(char * szBufferOutput, char * szBufferInput, int32_t
 
       uint32_t dwCarry = 0xffffffff;
       uint32_t dwZeroMask;
-      uint32_t dwWord = *(uint32_t*)szBufferInput;
-      szBufferInput += sizeof(dwWord);
+      uint32_t dwWord = *(uint32_t*)source;
+      source += sizeof(dwWord);
       while (true) {
         dwZeroMask = dwWord + 0x7efefeff;
         dwCarry -= dwWord;
@@ -1201,8 +1201,8 @@ uint32_t __stdcall SStrCopy(char * szBufferOutput, char * szBufferInput, int32_t
         if (nOffset >= 0) {
           goto aligned_done;
         }
-        dwWord = *(uint32_t*)szBufferInput;
-        szBufferInput += sizeof(dwWord);
+        dwWord = *(uint32_t*)source;
+        source += sizeof(dwWord);
       }
 
       for (;;) {
@@ -1231,8 +1231,8 @@ uint32_t __stdcall SStrCopy(char * szBufferOutput, char * szBufferInput, int32_t
         if (nOffset >= 0) {
           goto aligned_done;
         }
-        dwWord = *(uint32_t*)szBufferInput;
-        szBufferInput += sizeof(dwWord);
+        dwWord = *(uint32_t*)source;
+        source += sizeof(dwWord);
       }
 
 aligned_done:
@@ -1241,7 +1241,7 @@ aligned_done:
     nOffset -= sizeof(uint32_t) - 1;
 
     for (; nOffset; nOffset++) {
-      char cByte = *szBufferInput++;
+      char cByte = *source++;
       pDstLast[nOffset] = cByte;
       if (cByte == '\0') {
         goto copy_done;
@@ -1250,7 +1250,7 @@ aligned_done:
     *pDstLast = '\0';
 
 copy_done:
-    return (uint32_t)(pDstLast + nOffset - szBufferOutput);
+    return (uint32_t)(pDstLast + nOffset - dest);
 }
 
 // @oracle PPC Mac Storm 1.10b export table (337 named TVector symbols), the authoritative Storm API.
@@ -1258,15 +1258,15 @@ copy_done:
 // @oracle-basis One parameter. NULL guard then the word-at-a-time strlen. The only length function in the module.
 // @sourcefile-storm .\SOURCE\SSTR.CPP  (first-party: SStrDup's own SMemAlloc call site names it)
 // @wasnamed GetStringLength
-uint32_t __stdcall SStrLen(char * szText) {
+uint32_t __stdcall SStrLen(char * string) {
     D2_CHECKS_BEGIN;
-    D2_CHECK(szText);
+    D2_CHECK(string);
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
     uint32_t dwCarry = -1;
     char* pScan;
-    for (pScan = szText; (uintptr_t)pScan & 3; pScan++) {
+    for (pScan = string; (uintptr_t)pScan & 3; pScan++) {
       if (*pScan == '\0') {
-        return (uint32_t)(pScan - szText);
+        return (uint32_t)(pScan - string);
       }
     }
 
@@ -1299,7 +1299,7 @@ uint32_t __stdcall SStrLen(char * szText) {
       }
     }
 
-    return (uint32_t)(pScan - szText);
+    return (uint32_t)(pScan - string);
 }
 
 // @oracle PPC Mac Storm 1.10b export table (337 named TVector symbols), the authoritative Storm API.
@@ -1311,23 +1311,23 @@ uint32_t __stdcall SStrLen(char * szText) {
 // @wasnamed SSTR_AppendStringOptimized
 // Control flow as in the 1997 Storm source (SOURCE/SSTR.CPP:314 SStrPack: the SKIPLEADINGBYTES/SKIPALIGNEDDWORDS
 // macros at :123-158, then SStrCopy's copy macros at :164-226): the gotos are the original's.
-uint32_t __stdcall SStrPack(LPSTR szText, char * szSource, uint32_t nBufferLength) {
+uint32_t __stdcall SStrPack(LPSTR dest, char * source, uint32_t destsize) {
     // codegen-chosen: the check mask kept live to the return, seeded from the destination through a 64-bit
     // test; the last destination byte held as an address integer; the scans as unbounded loops
-    int nValid = (int64_t)(uintptr_t)szText ? -1 : 0;
-    nValid &= szSource ? -1 : 0;
+    int nValid = (int64_t)(uintptr_t)dest ? -1 : 0;
+    nValid &= source ? -1 : 0;
     if (!nValid) {
       SErr::SErrSetLastError(0x57);
       return 0;
     }
-    if (!nBufferLength) {
+    if (!destsize) {
       return 0;
     }
 
     uint32_t dwCarry = 0xffffffff;
-    const char* pScan = szText;
-    uintptr_t uDstLast = (uintptr_t)szText + nBufferLength - 1;
-    if (nBufferLength != 0x7fffffff) {
+    const char* pScan = dest;
+    uintptr_t uDstLast = (uintptr_t)dest + destsize - 1;
+    if (destsize != SSTR_UNBOUNDED) {
       *(char*)uDstLast = '\0';
     }
 
@@ -1367,11 +1367,11 @@ uint32_t __stdcall SStrPack(LPSTR szText, char * szSource, uint32_t nBufferLengt
 
 skip_done:
     int nOffset = (int)((uintptr_t)pScan - uDstLast);
-    while ((uintptr_t)szSource & 3) {
+    while ((uintptr_t)source & 3) {
       if (!nOffset) {
         break;
       }
-      char cByte = *szSource++;
+      char cByte = *source++;
       ((char*)uDstLast)[nOffset] = cByte;
       if (!cByte) {
         goto copy_done;
@@ -1382,8 +1382,8 @@ skip_done:
     nOffset += 3;
     if (nOffset < 0) {
       uDstLast -= 3;
-      uint32_t dwWord = *(const uint32_t*)szSource;
-      szSource += sizeof(dwWord);
+      uint32_t dwWord = *(const uint32_t*)source;
+      source += sizeof(dwWord);
       dwCarry -= dwWord;
       uint32_t dwZeroMask = (dwWord + 0x7efefeff) ^ dwCarry;
       dwCarry |= dwWord;
@@ -1394,8 +1394,8 @@ skip_done:
         if (nOffset >= 0) {
           goto aligned_done;
         }
-        dwWord = *(const uint32_t*)szSource;
-        szSource += sizeof(dwWord);
+        dwWord = *(const uint32_t*)source;
+        source += sizeof(dwWord);
         dwCarry -= dwWord;
         dwZeroMask = (dwWord + 0x7efefeff) ^ dwCarry;
         dwCarry |= dwWord;
@@ -1427,15 +1427,15 @@ skip_done:
         if (nOffset >= 0) {
           break;
         }
-        dwWord = *(const uint32_t*)szSource;
-        szSource += sizeof(dwWord);
+        dwWord = *(const uint32_t*)source;
+        source += sizeof(dwWord);
       }
 aligned_done:
       uDstLast += 3;
     }
     nOffset -= 3;
     while (nOffset) {
-      char cByte = *szSource++;
+      char cByte = *source++;
       ((char*)uDstLast)[nOffset] = cByte;
       if (!cByte) {
         goto copy_done;
@@ -1445,21 +1445,21 @@ aligned_done:
     *(char*)uDstLast = '\0';
 
 copy_done:
-    return nValid ? (uint32_t)(nOffset - (uintptr_t)szText + uDstLast) : 0;
+    return nValid ? (uint32_t)(nOffset - (uintptr_t)dest + uDstLast) : 0;
 }
 
-static uint32_t ISStrVPrintf(char * szFormat, size_t nSize, char * pBuffer, va_list pArgs) {
-    if (nSize) {
-      if (nSize != 0x7fffffff) {
-        uint32_t nWritten = vsnprintf(pBuffer, nSize, szFormat, pArgs);
-        if (nWritten >= nSize) {
-          const size_t nLast = nSize - 1;
-          pBuffer[nLast] = '\0';
+static uint32_t ISStrVPrintf(char * format, size_t maxchars, char * dest, va_list arglist) {
+    if (maxchars) {
+      if (maxchars != SSTR_UNBOUNDED) {
+        uint32_t nWritten = vsnprintf(dest, maxchars, format, arglist);
+        if (nWritten >= maxchars) {
+          const size_t nLast = maxchars - 1;
+          dest[nLast] = '\0';
           return (uint32_t)nLast;
         }
         return nWritten;
       }
-      return vsprintf(pBuffer, szFormat, pArgs);
+      return vsprintf(dest, format, arglist);
     }
     return 0;
 }
@@ -1471,14 +1471,14 @@ static uint32_t ISStrVPrintf(char * szFormat, size_t nSize, char * pBuffer, va_l
 // va_list and is SStrVPrintf.
 // @sourcefile-storm .\SOURCE\SSTR.CPP  (first-party: SStrDup's own SMemAlloc call site names it)
 // @wasnamed STRING_printfToPointer
-uint32_t SStrPrintf(char * szOutput, uint32_t nSize, char * Format, ...) {
+uint32_t SStrPrintf(char * dest, uint32_t maxchars, char * format, ...) {
     va_list __va;
-    va_start(__va, Format);
+    va_start(__va, format);
     D2_CHECKS_BEGIN;
-    D2_CHECK(szOutput);
-    D2_CHECK(Format);
+    D2_CHECK(dest);
+    D2_CHECK(format);
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
-    uint32_t nWritten = ISStrVPrintf(Format, nSize, szOutput, __va);
+    uint32_t nWritten = ISStrVPrintf(format, maxchars, dest, __va);
     return nWritten;
 }
 
@@ -1488,12 +1488,12 @@ uint32_t SStrPrintf(char * szOutput, uint32_t nSize, char * Format, ...) {
 // SStrPrintf. The va_list/varargs split is exactly what separates the two API names.
 // @sourcefile-storm .\SOURCE\SSTR.CPP  (first-party: SStrDup's own SMemAlloc call site names it)
 // @wasnamed SSTR_Vsnprintf
-uint32_t SStrVPrintf(char * szOutput, uint32_t nSize, char * szFormatString, va_list vaArgs) {
+uint32_t SStrVPrintf(char * dest, uint32_t maxchars, char * format, va_list arglist) {
     D2_CHECKS_BEGIN;
-    D2_CHECK(szOutput);
-    D2_CHECK(szFormatString);
+    D2_CHECK(dest);
+    D2_CHECK(format);
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
-    uint32_t nWritten = ISStrVPrintf(szFormatString, nSize, szOutput, vaArgs);
+    uint32_t nWritten = ISStrVPrintf(format, maxchars, dest, arglist);
     return nWritten;
 }
 
@@ -1503,21 +1503,21 @@ uint32_t SStrVPrintf(char * szOutput, uint32_t nSize, char * szFormatString, va_
 // Signed conversion. Its neighbour has no sign handling at all and is SStrToUnsigned.
 // @sourcefile-storm .\SOURCE\SSTR.CPP  (first-party: SStrDup's own SMemAlloc call site names it)
 // @wasnamed SSTR_AtoiSigned
-int32_t __stdcall SStrToInt(char * szText) {
+int32_t __stdcall SStrToInt(char * string) {
     D2_CHECKS_BEGIN;
-    D2_CHECK(szText);
+    D2_CHECK(string);
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
-    int bNegative = *szText == '-';
+    int bNegative = *string == '-';
     if (bNegative) {
-      szText++;
+      string++;
     }
 
-    uint32_t nValue = *szText - '0';
+    uint32_t nValue = *string - '0';
     if (nValue < 10) {
-      szText++;
+      string++;
       uint32_t nDigit;
-      while ((nDigit = *szText - '0') < 10) {
-        szText++;
+      while ((nDigit = *string - '0') < 10) {
+        string++;
         nValue = nValue * 10 + nDigit;
       }
     } else {
@@ -1537,17 +1537,17 @@ int32_t __stdcall SStrToInt(char * szText) {
 // a negative result. Unsigned conversion.
 // @sourcefile-storm .\SOURCE\SSTR.CPP  (first-party: SStrDup's own SMemAlloc call site names it)
 // @wasnamed SSTR_AtoiUnsigned
-uint32_t __stdcall SStrToUnsigned(char * szText) {
+uint32_t __stdcall SStrToUnsigned(char * string) {
     D2_CHECKS_BEGIN;
-    D2_CHECK(szText);
+    D2_CHECK(string);
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
-    uint32_t nValue = (int)*szText - 0x30;
+    uint32_t nValue = (int)*string - 0x30;
     if (nValue < 10) {
-      uint32_t nDigit = (int)*++szText - 0x30;
+      uint32_t nDigit = (int)*++string - 0x30;
       while (nDigit < 10) {
-        szText++;
+        string++;
         nValue = nValue * 10 + nDigit;
-        nDigit = (int)*szText - 0x30;
+        nDigit = (int)*string - 0x30;
       }
 
       return nValue;
@@ -1559,27 +1559,27 @@ uint32_t __stdcall SStrToUnsigned(char * szText) {
 // @oracle PPC Mac Storm 1.10b export table (337 named TVector symbols), the authoritative Storm API.
 // @oracle-signature SStrTokenize(const char **, char *, unsigned long, const char *, int *)
 // @oracle-basis Parameter-for-parameter with the API signature: (char **cursor, char *tokenOut, unsigned long maxLen,
-// const char *delimiters, int *pbWasQuoted). Advances *cursor past the token, honours quoting when the
+// const char *delimiters, int *quoted). Advances *cursor past the token, honours quoting when the
 // delimiter set contains '\"', writes the bounded token, and reports through the fifth argument whether
 // the token was quoted. Five parameters and there is no other tokenizer in the module.
 // @sourcefile-storm .\SOURCE\SSTR.CPP  (first-party: SStrDup's own SMemAlloc call site names it)
 // @wasnamed SSTR_ExtractQuotedToken
-void __stdcall SStrTokenize(char * * ppszCursor, char * szTokenOut, uint32_t nMaxLen, char * szDelimiters, uint32_t * pbWasQuoted) {
+void __stdcall SStrTokenize(char * * string, char * buffer, uint32_t bufferchars, char * whitespace, uint32_t * quoted) {
     D2_CHECKS_BEGIN;
-    D2_CHECK(ppszCursor);
-    D2_CHECKS_ASSUME_(ppszCursor);
-    D2_CHECK(*ppszCursor);
-    D2_CHECKS_ASSUME_(*ppszCursor);
-    D2_CHECK(szTokenOut || !nMaxLen);
-    D2_CHECK(szDelimiters);
+    D2_CHECK(string);
+    D2_CHECKS_ASSUME_(string);
+    D2_CHECK(*string);
+    D2_CHECKS_ASSUME_(*string);
+    D2_CHECK(buffer || !bufferchars);
+    D2_CHECK(whitespace);
     D2_CHECKS_END_VOID(SErr::SErrSetLastError(0x57));
 
-    BOOL bHasQuoteDelim = SStrChr(szDelimiters, '\"') != nullptr;
-    char* pRead = *ppszCursor;
+    BOOL bHasQuoteDelim = SStrChr(whitespace, '\"') != nullptr;
+    char* pRead = *string;
     BOOL bInQuote = FALSE;
     uint32_t bWasQuoted = 0;
 
-    while (*pRead && SStrChr(szDelimiters, *pRead)) {
+    while (*pRead && SStrChr(whitespace, *pRead)) {
       if (bHasQuoteDelim && *pRead == '\"') {
         bWasQuoted = 1;
         bInQuote = TRUE;
@@ -1605,30 +1605,30 @@ void __stdcall SStrTokenize(char * * ppszCursor, char * szTokenOut, uint32_t nMa
         continue;
       }
 
-      if (!bInQuote && SStrChr(szDelimiters, cCur)) {
+      if (!bInQuote && SStrChr(whitespace, cCur)) {
         pRead++;
         break;
       }
-      if (nWritten + 1 < nMaxLen) {
-        szTokenOut[nWritten++] = cCur;
+      if (nWritten + 1 < bufferchars) {
+        buffer[nWritten++] = cCur;
       }
       pRead++;
     }
 
-    if (nWritten < nMaxLen) {
-      szTokenOut[nWritten] = '\0';
+    if (nWritten < bufferchars) {
+      buffer[nWritten] = '\0';
     }
 
-    *ppszCursor = pRead;
-    if (pbWasQuoted) {
-      *pbWasQuoted = bWasQuoted;
+    *string = pRead;
+    if (quoted) {
+      *quoted = bWasQuoted;
     }
 }
 
 // @blizzard SStrHash (SSTR.CPP)
-uint32_t __stdcall SStrHash(char * pszText, uint8_t bCaseSensitive, uint32_t nSeed) {
+uint32_t __stdcall SStrHash(char * string, uint8_t flags, uint32_t seed) {
     // Static local variables (originally global data)
-    static uint32_t gnHashLowTable[16] = {
+    static uint32_t s_hashtable[16] = {
     0x486e26ee,
     0xdcaa16b3,
     0xe1918eef,
@@ -1645,25 +1645,25 @@ uint32_t __stdcall SStrHash(char * pszText, uint8_t bCaseSensitive, uint32_t nSe
     0xa39b0fa1,
     0x9797f25f,
     0xe4444563
-}; D2_STATIC_GUARD(gnHashLowTable, "Storm::Source::SSTR::SStrHash::gnHashLowTable");
+}; D2_STATIC_GUARD(s_hashtable, "Storm::Source::SSTR::SStrHash::s_hashtable");
 
     D2_CHECKS_BEGIN;
-    D2_CHECK(pszText);
+    D2_CHECK(string);
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
-    if (!nSeed) {
-      nSeed = 0x7fed7fed;
+    if (!seed) {
+      seed = 0x7fed7fed;
     }
 
     int nAccum = -0x11111112;
-    if (bCaseSensitive & 1) {
-      for (uint32_t nChar = (uint8_t)*pszText; nChar; nChar = (uint8_t)*pszText) {
-        pszText++;
-        nSeed = nSeed + nAccum ^ gnHashLowTable[nChar >> 4] - gnHashLowTable[nChar & 0xf];
-        nAccum = nAccum * 0x21 + nChar + 3 + nSeed;
+    if (flags & SSTR_HASH_CASESENSITIVE) {
+      for (uint32_t nChar = (uint8_t)*string; nChar; nChar = (uint8_t)*string) {
+        string++;
+        seed = seed + nAccum ^ s_hashtable[nChar >> 4] - s_hashtable[nChar & 0xf];
+        nAccum = nAccum * 0x21 + nChar + 3 + seed;
       }
     } else {
-      for (uint32_t nChar = (uint8_t)*pszText; nChar; nChar = (uint8_t)*pszText) {
-        pszText++;
+      for (uint32_t nChar = (uint8_t)*string; nChar; nChar = (uint8_t)*string) {
+        string++;
         if (nChar >= 'a' && nChar <= 'z') {
           nChar -= 0x20;
         }
@@ -1671,21 +1671,21 @@ uint32_t __stdcall SStrHash(char * pszText, uint8_t bCaseSensitive, uint32_t nSe
           nChar = '\\';
         }
 
-        nSeed = nSeed + nAccum ^ gnHashLowTable[nChar >> 4] - gnHashLowTable[nChar & 0xf];
-        nAccum = nAccum * 0x21 + nChar + 3 + nSeed;
+        seed = seed + nAccum ^ s_hashtable[nChar >> 4] - s_hashtable[nChar & 0xf];
+        nAccum = nAccum * 0x21 + nChar + 3 + seed;
       }
     }
-    if (nSeed) {
-      return nSeed;
+    if (seed) {
+      return seed;
     }
 
-    nSeed = 1;
-    return nSeed;
+    seed = 1;
+    return seed;
 }
 
-// Storm 64-bit string hash: hash = (table[c>>4]-table[c&15]) ^ (seed2+hash); seed2 = seed2*33 + c + hash + 3, per char (upper-cased and '/'->'\\' unless bCaseSensitive); qwSeed 0 means 0x7fed7fed7fed7fed; a 0 result becomes 1.
+// Storm 64-bit string hash: hash = (table[c>>4]-table[c&15]) ^ (seed2+hash); seed2 = seed2*33 + c + hash + 3, per char (upper-cased and '/'->'\\' unless flags); seed 0 means 0x7fed7fed7fed7fed; a 0 result becomes 1.
 // Provenance: 1.14d asm 00413dc0-00413f2c (SUB/SBB [c*8+0x6cee70]/[+0x6cee74], __allmul by 0x21, RET 0x10).
-ULONGLONG __stdcall SStrHash64(uint8_t * pszText, uint8_t bCaseSensitive, ULONGLONG qwSeed) {
+ULONGLONG __stdcall SStrHash64(uint8_t * string, uint8_t flags, ULONGLONG seed) {
     static uint64_t gaHashSeedTable[16] = {
         0x486e26eedcaa16b3,
         0xe1918eef202dafdb,
@@ -1706,21 +1706,21 @@ ULONGLONG __stdcall SStrHash64(uint8_t * pszText, uint8_t bCaseSensitive, ULONGL
     }; D2_STATIC_GUARD(gaHashSeedTable, "Storm::Source::SSTR::SStrHash64::gaHashSeedTable");
 
     D2_CHECKS_BEGIN;
-    D2_CHECK(pszText);
+    D2_CHECK(string);
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
 
-    uint64_t qwResult = qwSeed ? qwSeed : 0x7fed7fed7fed7fed;
+    uint64_t qwResult = seed ? seed : 0x7fed7fed7fed7fed;
     uint64_t qwAdjust = 0xeeeeeeeeeeeeeeee;
     uint32_t nChar;
-    if (bCaseSensitive & 1) {
-      while ((nChar = *pszText) != 0) {
-        pszText++;
+    if (flags & SSTR_HASH_CASESENSITIVE) {
+      while ((nChar = *string) != 0) {
+        string++;
         qwResult = (gaHashSeedTable[nChar >> 4] - gaHashSeedTable[nChar & 0xf]) ^ (qwAdjust + qwResult);
         qwAdjust = qwAdjust * 0x21 + nChar + qwResult + 3;
       }
     } else {
-      while ((nChar = *pszText) != 0) {
-        pszText++;
+      while ((nChar = *string) != 0) {
+        string++;
         if (nChar >= 'a' && nChar <= 'z') {
           nChar -= 0x20;
         }
@@ -1799,12 +1799,12 @@ uint32_t __fastcall Bjhash(uint8_t * pData, uint32_t nLength, uint32_t nInitVal)
 // Then it defers to the module's Jenkins hash with seed 0.
 // @sourcefile-storm .\SOURCE\SSTR.CPP  (first-party: SStrDup's own SMemAlloc call site names it)
 // @wasnamed SSTR_HashStringCaseInsensitive
-int __stdcall SStrHashHT(uint8_t * pszText) {
+int __stdcall SStrHashHT(uint8_t * string) {
     uint8_t szUpper[1024];
     uint8_t* pWrite = szUpper;
     uint32_t nLen;
     uint32_t nChar;
-    for (nLen = 0; (nChar = *pszText++) != 0 && nLen < 0x3ff; nLen++) {
+    for (nLen = 0; (nChar = *string++) != 0 && nLen < 0x3ff; nLen++) {
       if (nChar >= 'a' && nChar <= 'z') {
         nChar -= 0x20;
       } else if (nChar == '/') {
@@ -1821,15 +1821,15 @@ int __stdcall SStrHashHT(uint8_t * pszText) {
 // @renamed-from thunk___strupr (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC export vector SStrUpper__FPc -> 10047a10 is a 28-byte thunk whose only bl is ._strupr: no NULL guard, no SErrSetLastError, none of SSTR's house style. 1.14d 004141e0 is the same 19-byte bare thunk to __strupr. The shape that made passes 2 and 3 withhold is the shape the real export has.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-void __stdcall SStrUpper(char * szText) {
-    _strupr(szText);
+void __stdcall SStrUpper(char * string) {
+    _strupr(string);
 }
 
 // @renamed-from thunk___strlwr (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC export vector SStrLower__FPc -> 100479c0 is a 28-byte thunk whose only bl is ._strlwr. 1.14d 00414200 is the same 19-byte bare thunk to __strlwr.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-void __stdcall SStrLower(char * szText) {
-    _strlwr(szText);
+void __stdcall SStrLower(char * string) {
+    _strlwr(string);
 }
 
 double __fastcall _Pow_int(uint32_t nValue, double dBase) {
@@ -1867,7 +1867,7 @@ double PowDoubleInt(double dBase, int nExp) {
 void __stdcall InitializeFloatDigits() {
     for (int nExp = 0; nExp < 20; nExp++) {
       for (int nDigit = 0; nDigit < 10; nDigit++) {
-        gdPow10Table[nExp * 10 + nDigit] = pow(10.0, -(nExp + 1)) * nDigit;
+        s_realDigit[nExp * 10 + nDigit] = pow(10.0, -(nExp + 1)) * nDigit;
       }
     }
 }
@@ -1890,7 +1890,7 @@ char * __stdcall SStrDup(char * szText) {
 
 void __stdcall SStrInitialize() {
     InitializeFloatDigits();
-    gbSStrConversionTablesInitialized = 1;
+    s_initialized = 1;
 }
 
 // Converts a decimal string to a SIGNED 64-bit integer returned in EDX:EAX. Handles a
@@ -1911,28 +1911,28 @@ void __stdcall SStrInitialize() {
 // total.
 // @caveat PPC SStrToInt64 @10048440 is a 36-byte delegation to an MSL routine whereas 1.14d hand-rolls
 // the parse; the implementations diverge even though the contract does not.
-int64_t __stdcall SStrToInt64(char * pStr) {
+int64_t __stdcall SStrToInt64(char * string) {
     D2_CHECKS_BEGIN;
-    D2_CHECK(pStr);
+    D2_CHECK(string);
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
-    BOOL bNegative = *pStr == '-';
+    BOOL bNegative = *string == '-';
     if (bNegative) {
-      pStr++;
+      string++;
     }
 
-    uint32_t nAccum = *pStr - '0';
+    uint32_t nAccum = *string - '0';
     int64_t nResult = 0;
-    char* pStart = pStr;
+    char* pStart = string;
     if (nAccum < 10) {
-      pStr++;
+      string++;
       uint32_t nDigit;
-      while ((nDigit = *pStr - '0') < 10) {
+      while ((nDigit = *string - '0') < 10) {
         nAccum = nAccum * 10 + nDigit;
-        pStr++;
+        string++;
         if (nAccum >= 0x19999999) {
-          nResult = (int64_t)(pow(10.0, (int)(pStr - pStart)) + 0.5) * nResult + nAccum;
+          nResult = (int64_t)(pow(10.0, (int)(string - pStart)) + 0.5) * nResult + nAccum;
           nAccum = 0;
-          pStart = pStr;
+          pStart = string;
         }
       }
     } else {
@@ -1940,7 +1940,7 @@ int64_t __stdcall SStrToInt64(char * pStr) {
     }
 
     if (nResult) {
-      nResult = (int64_t)(pow(10.0, (int)(pStr - pStart)) + 0.5) * nResult + nAccum;
+      nResult = (int64_t)(pow(10.0, (int)(string - pStart)) + 0.5) * nResult + nAccum;
     } else {
       nResult = nAccum;
     }
@@ -1953,7 +1953,7 @@ int64_t __stdcall SStrToInt64(char * pStr) {
 
 // Builds the conversion tables on first use. Nothing in 1.14d calls it.
 void __stdcall EnsureInitialized() {
-    if (!gbSStrConversionTablesInitialized) {
+    if (!s_initialized) {
       SStrInitialize();
     }
 }
@@ -1972,32 +1972,32 @@ void __stdcall EnsureInitialized() {
 // @oracle Real Storm export name. The PEF loader export table of 1.10b Storm_ppc32 holds 936 exports
 // (923 tvect + 13 data) and the build carries 1999 traceback names. An earlier note here cited a
 // "337-name TVector export table" and 1228 names; both were wrong.
-double __stdcall SStrToDouble(char * pStr) {
+double __stdcall SStrToDouble(char * string) {
     D2_CHECKS_BEGIN;
-    D2_CHECK(pStr);
+    D2_CHECK(string);
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0.0);
-    if (!gbSStrConversionTablesInitialized) {
+    if (!s_initialized) {
       SStrInitialize();
     }
 
-    BOOL bNegative = *pStr == '-';
+    BOOL bNegative = *string == '-';
     if (bNegative) {
-      pStr++;
+      string++;
     }
 
     double dResult = 0.0;
-    uint32_t nAccum = *pStr - '0';
-    char* pStart = pStr;
+    uint32_t nAccum = *string - '0';
+    char* pStart = string;
     if (nAccum < 10) {
-      pStr++;
+      string++;
       uint32_t nDigit;
-      while ((nDigit = *pStr - '0') < 10) {
+      while ((nDigit = *string - '0') < 10) {
         nAccum = nAccum * 10 + nDigit;
-        pStr++;
+        string++;
         if (nAccum >= 0x19999999) {
-          dResult = pow(10.0, (int)(pStr - pStart)) * dResult + nAccum;
+          dResult = pow(10.0, (int)(string - pStart)) * dResult + nAccum;
           nAccum = 0;
-          pStart = pStr;
+          pStart = string;
         }
       }
     } else {
@@ -2005,30 +2005,30 @@ double __stdcall SStrToDouble(char * pStr) {
     }
 
     if (dResult != 0.0) {
-      dResult = pow(10.0, (int)(pStr - pStart)) * dResult + nAccum;
+      dResult = pow(10.0, (int)(string - pStart)) * dResult + nAccum;
     } else {
       dResult = nAccum;
     }
 
-    if (*pStr == '.') {
-      pStr++;
+    if (*string == '.') {
+      string++;
       uint32_t nDigit;
-      for (int nFracDigit = 0; (nDigit = *pStr - '0') < 10; nFracDigit++) {
-        pStr++;
+      for (int nFracDigit = 0; (nDigit = *string - '0') < 10; nFracDigit++) {
+        string++;
         if (nFracDigit >= 20) {
           dResult += pow(10.0, -1 - nFracDigit) * nDigit;
         } else {
-          dResult += gdPow10Table[nFracDigit * 10 + nDigit];
+          dResult += s_realDigit[nFracDigit * 10 + nDigit];
         }
       }
     }
 
-    if (*pStr == 'e' || *pStr == 'E') {
-      pStr++;
-      if (*pStr == '+') {
-        pStr++;
+    if (*string == 'e' || *string == 'E') {
+      string++;
+      if (*string == '+') {
+        string++;
       }
-      dResult *= pow(10.0, SStrToInt(pStr));
+      dResult *= pow(10.0, SStrToInt(string));
     }
 
     if (bNegative) {
@@ -2044,32 +2044,32 @@ double __stdcall SStrToDouble(char * pStr) {
 // leaving the narrowed result in ST(0), and the NULL path at 0041470f is FLDZ; RET 4. An x87 result is
 // returned in ST(0), never in EAX. That explicit 4-byte round-trip is also the evidence that its twin
 // SStrToDouble @004144c0, which has no such narrowing, returns a double.
-float __stdcall SStrToFloat(char * pStr) {
+float __stdcall SStrToFloat(char * string) {
     D2_CHECKS_BEGIN;
-    D2_CHECK(pStr);
+    D2_CHECK(string);
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0.0);
-    if (!gbSStrConversionTablesInitialized) {
+    if (!s_initialized) {
       SStrInitialize();
     }
 
-    BOOL bNegative = *pStr == '-';
+    BOOL bNegative = *string == '-';
     if (bNegative) {
-      pStr++;
+      string++;
     }
 
     double dResult = 0.0;
-    uint32_t nAccum = *pStr - '0';
-    char* pStart = pStr;
+    uint32_t nAccum = *string - '0';
+    char* pStart = string;
     if (nAccum < 10) {
-      pStr++;
+      string++;
       uint32_t nDigit;
-      while ((nDigit = *pStr - '0') < 10) {
+      while ((nDigit = *string - '0') < 10) {
         nAccum = nAccum * 10 + nDigit;
-        pStr++;
+        string++;
         if (nAccum >= 0x19999999) {
-          dResult = pow(10.0, (int)(pStr - pStart)) * dResult + nAccum;
+          dResult = pow(10.0, (int)(string - pStart)) * dResult + nAccum;
           nAccum = 0;
-          pStart = pStr;
+          pStart = string;
         }
       }
     } else {
@@ -2077,30 +2077,30 @@ float __stdcall SStrToFloat(char * pStr) {
     }
 
     if (dResult != 0.0) {
-      dResult = pow(10.0, (int)(pStr - pStart)) * dResult + nAccum;
+      dResult = pow(10.0, (int)(string - pStart)) * dResult + nAccum;
     } else {
       dResult = nAccum;
     }
 
-    if (*pStr == '.') {
-      pStr++;
+    if (*string == '.') {
+      string++;
       uint32_t nDigit;
-      for (int nFracDigit = 0; (nDigit = *pStr - '0') < 10; nFracDigit++) {
-        pStr++;
+      for (int nFracDigit = 0; (nDigit = *string - '0') < 10; nFracDigit++) {
+        string++;
         if (nFracDigit >= 20) {
           dResult += pow(10.0, -1 - nFracDigit) * nDigit;
         } else {
-          dResult += gdPow10Table[nFracDigit * 10 + nDigit];
+          dResult += s_realDigit[nFracDigit * 10 + nDigit];
         }
       }
     }
 
-    if (*pStr == 'e' || *pStr == 'E') {
-      pStr++;
-      if (*pStr == '+') {
-        pStr++;
+    if (*string == 'e' || *string == 'E') {
+      string++;
+      if (*string == '+') {
+        string++;
       }
-      dResult *= pow(10.0, SStrToInt(pStr));
+      dResult *= pow(10.0, SStrToInt(string));
     }
 
     if (bNegative) {
@@ -2119,7 +2119,7 @@ int __stdcall Utf16CalcUTF8Length(uint16_t * pszUTF16, int nMaxChars, int * pnCh
       nUTF8Len = -1;
     } else {
       uint16_t* pStart = pszUTF16;
-      uint16_t* pLimit = nMaxChars == 0x7fffffff ? (uint16_t*)-1 : pszUTF16 + nMaxChars;
+      uint16_t* pLimit = nMaxChars == SSTR_UNBOUNDED ? (uint16_t*)-1 : pszUTF16 + nMaxChars;
       nUTF8Len = 0;
       while (true) {
         if (pszUTF16 >= pLimit) {
@@ -2168,28 +2168,28 @@ int __stdcall Utf16CalcUTF8Length(uint16_t * pszUTF16, int nMaxChars, int * pnCh
 }
 
 // 1.14d mac: 0001d9b5
-int __stdcall SUniConvertUTF16to8(uint8_t * pbUTF8, int nOutMaxChars, uint16_t * pszUTF16Out, int nInBytes, int * pnCharsWritten, int * pnBytesRead) {
-    uint16_t* pSrcStart = pszUTF16Out;
-    uint8_t* pDestStart = pbUTF8;
-    uint16_t* pSrcEnd = nInBytes == 0x7fffffff ? (uint16_t*)-1 : pszUTF16Out + nInBytes;
+int __stdcall SUniConvertUTF16to8(uint8_t * dst, int dstMaxChars, uint16_t * src, int srcMaxChars, int * dstChars, int * srcChars) {
+    uint16_t* pSrcStart = src;
+    uint8_t* pDestStart = dst;
+    uint16_t* pSrcEnd = srcMaxChars == SSTR_UNBOUNDED ? (uint16_t*)-1 : src + srcMaxChars;
     int iResult = 0;
-    uint8_t* pDestEnd = pbUTF8 + nOutMaxChars;
+    uint8_t* pDestEnd = dst + dstMaxChars;
 
     for (;;) {
-      if (pszUTF16Out >= pSrcEnd) {
+      if (src >= pSrcEnd) {
         iResult = -1;
         break;
       }
 
-      uint32_t uCodepoint = *pszUTF16Out;
+      uint32_t uCodepoint = *src;
       int nUnits = 1;
       if (uCodepoint - 0xd800 <= 0x3ff) {
-        if (pszUTF16Out + 1 >= pSrcEnd) {
+        if (src + 1 >= pSrcEnd) {
           iResult = -1;
           break;
         }
 
-        uint32_t uLowSurrogate = pszUTF16Out[1];
+        uint32_t uLowSurrogate = src[1];
         if (uLowSurrogate - 0xdc00 <= 0x3ff) {
           uCodepoint = ((uCodepoint - 0xd800) << 10) + (uLowSurrogate - 0xdc00) + 0x10000;
           nUnits = 2;
@@ -2200,13 +2200,13 @@ int __stdcall SUniConvertUTF16to8(uint8_t * pbUTF8, int nOutMaxChars, uint16_t *
       if (uCodepoint < 0x80) {
         nBytes = 1;
         if (!uCodepoint) {
-          if (pbUTF8 >= pDestEnd) {
+          if (dst >= pDestEnd) {
             iResult = nBytes;
             break;
           }
 
-          *pbUTF8 = (uint8_t)uCodepoint;
-          pbUTF8 += nBytes;
+          *dst = (uint8_t)uCodepoint;
+          dst += nBytes;
           break;
         }
       } else if (uCodepoint < 0x800) {
@@ -2224,41 +2224,41 @@ int __stdcall SUniConvertUTF16to8(uint8_t * pbUTF8, int nOutMaxChars, uint16_t *
         nBytes = 2;
       }
 
-      if (pbUTF8 + nBytes > pDestEnd) {
+      if (dst + nBytes > pDestEnd) {
         iResult = nBytes;
         break;
       }
 
-      pbUTF8 += nBytes;
+      dst += nBytes;
       switch (nBytes) {
         case 6:
-          *--pbUTF8 = (uint8_t)((uCodepoint & 0x3f) | 0x80);
+          *--dst = (uint8_t)((uCodepoint & 0x3f) | 0x80);
           uCodepoint >>= 6;
         case 5:
-          *--pbUTF8 = (uint8_t)((uCodepoint & 0x3f) | 0x80);
+          *--dst = (uint8_t)((uCodepoint & 0x3f) | 0x80);
           uCodepoint >>= 6;
         case 4:
-          *--pbUTF8 = (uint8_t)((uCodepoint & 0x3f) | 0x80);
+          *--dst = (uint8_t)((uCodepoint & 0x3f) | 0x80);
           uCodepoint >>= 6;
         case 3:
-          *--pbUTF8 = (uint8_t)((uCodepoint & 0x3f) | 0x80);
+          *--dst = (uint8_t)((uCodepoint & 0x3f) | 0x80);
           uCodepoint >>= 6;
         case 2:
-          *--pbUTF8 = (uint8_t)((uCodepoint & 0x3f) | 0x80);
+          *--dst = (uint8_t)((uCodepoint & 0x3f) | 0x80);
           uCodepoint >>= 6;
         case 1:
-          *--pbUTF8 = (uint8_t)(gaUTF8LeadByteMarks[nBytes] | uCodepoint);
+          *--dst = (uint8_t)(firstByteMark[nBytes] | uCodepoint);
       }
 
-      pszUTF16Out += nUnits;
-      pbUTF8 += nBytes;
+      src += nUnits;
+      dst += nBytes;
     }
 
-    if (pnBytesRead) {
-      *pnBytesRead = (int)(pszUTF16Out - pSrcStart);
+    if (srcChars) {
+      *srcChars = (int)(src - pSrcStart);
     }
-    if (pnCharsWritten) {
-      *pnCharsWritten = (int)(pbUTF8 - pDestStart);
+    if (dstChars) {
+      *dstChars = (int)(dst - pDestStart);
     }
 
     return iResult;
@@ -2274,7 +2274,7 @@ int __stdcall Utf8CalcUTF16Length(char * szText, int nMaxBytes, int * pnBytesRea
     }
 
     char* pStart = szText;
-    char* pEnd = nMaxBytes == 0x7fffffff ? (char*)-1 : szText + nMaxBytes;
+    char* pEnd = nMaxBytes == SSTR_UNBOUNDED ? (char*)-1 : szText + nMaxBytes;
     int nUTF16Len = 0;
     while (true) {
       if (szText >= pEnd) {
@@ -2282,7 +2282,7 @@ int __stdcall Utf8CalcUTF16Length(char * szText, int nMaxBytes, int * pnBytesRea
         break;
       }
 
-      uint32_t nExtraBytes = gaUTF8ByteCountTable[*szText];
+      uint32_t nExtraBytes = bytesFromUTF8[*szText];
       if (szText + nExtraBytes >= pEnd) {
         nUTF16Len = -1 - nExtraBytes;
         break;
@@ -2309,7 +2309,7 @@ int __stdcall Utf8CalcUTF16Length(char * szText, int nMaxBytes, int * pnBytesRea
           uCodepoint += *szText++;
       }
 
-      uCodepoint -= gdwUTF8ConversionTab[nExtraBytes];
+      uCodepoint -= offsetsFromUTF8[nExtraBytes];
       if (uCodepoint <= 0xffff) {
         nUTF16Len++;
         if (!uCodepoint) {
@@ -2333,12 +2333,12 @@ int __stdcall Utf8CalcUTF16Length(char * szText, int nMaxBytes, int * pnBytesRea
 int __stdcall Utf8ToUTF16(WCHAR * pszUTF16Out, int nOutMaxCodeUnits, uint8_t * pbUTF8In, int nInBytes, int * pnCodeUnitsWritten, int * pnBytesRead) {
     uint8_t* pInStart = pbUTF8In;
     WCHAR* pOutStart = pszUTF16Out;
-    uint8_t* pInEnd = (nInBytes == 0x7fffffff) ? (uint8_t*)-1 : (pbUTF8In + nInBytes);
+    uint8_t* pInEnd = (nInBytes == SSTR_UNBOUNDED) ? (uint8_t*)-1 : (pbUTF8In + nInBytes);
     WCHAR* pOutEnd = pszUTF16Out + nOutMaxCodeUnits;
     int nResult = 0;
 
     while (pbUTF8In < pInEnd) {
-      uint32_t nExtra = gaUTF8ByteCountTable[*pbUTF8In];
+      uint32_t nExtra = bytesFromUTF8[*pbUTF8In];
       if (pbUTF8In + nExtra >= pInEnd) {
         nResult = -1 - nExtra;
         goto report_counts;
@@ -2355,7 +2355,7 @@ int __stdcall Utf8ToUTF16(WCHAR * pszUTF16Out, int nOutMaxCodeUnits, uint8_t * p
         case 0: ch += pbUTF8In[nRead++];
       }
 
-      ch -= gdwUTF8ConversionTab[nExtra];
+      ch -= offsetsFromUTF8[nExtra];
       if (pszUTF16Out >= pOutEnd) {
         nResult = 1;
         goto report_counts;
@@ -2452,40 +2452,40 @@ uint32_t __stdcall Utf8DecodeNextChar(uint8_t * pbText, int * pnBytesRead) {
     return dwCodepoint;
 }
 
-void __stdcall SUniSPutUTF8(uint32_t uCodepoint, uint8_t * pbOut) {
-    if (!pbOut) {
+void __stdcall SUniSPutUTF8(uint32_t c, uint8_t * strptr) {
+    if (!strptr) {
       return;
     }
-    if (uCodepoint < 0x80) {
-      *pbOut++ = (uint8_t)uCodepoint;
-    } else if (uCodepoint < 0x800) {
-      *pbOut++ = (uint8_t)(uCodepoint >> 6) | 0xc0;
-      *pbOut++ = (uint8_t)uCodepoint & 0x3f | 0x80;
-    } else if (uCodepoint < 0x10000) {
-      *pbOut++ = (uint8_t)(uCodepoint >> 0xc) | 0xe0;
-      *pbOut++ = (uint8_t)(uCodepoint >> 6) & 0x3f | 0x80;
-      *pbOut++ = (uint8_t)uCodepoint & 0x3f | 0x80;
-    } else if (uCodepoint < 0x200000) {
-      *pbOut++ = (uint8_t)(uCodepoint >> 0x12) | 0xf0;
-      *pbOut++ = (uint8_t)(uCodepoint >> 0xc) & 0x3f | 0x80;
-      *pbOut++ = (uint8_t)(uCodepoint >> 6) & 0x3f | 0x80;
-      *pbOut++ = (uint8_t)uCodepoint & 0x3f | 0x80;
-    } else if (uCodepoint < 0x400000) {
-      *pbOut++ = (uint8_t)(uCodepoint >> 0x18) | 0xf8;
-      *pbOut++ = (uint8_t)(uCodepoint >> 0x12) & 0x3f | 0x80;
-      *pbOut++ = (uint8_t)(uCodepoint >> 0xc) & 0x3f | 0x80;
-      *pbOut++ = (uint8_t)(uCodepoint >> 6) & 0x3f | 0x80;
-      *pbOut++ = (uint8_t)uCodepoint & 0x3f | 0x80;
-    } else if (uCodepoint < 0x80000000) {
-      *pbOut++ = (uint8_t)(uCodepoint >> 0x1e) | 0xfc;
-      *pbOut++ = (uint8_t)(uCodepoint >> 0x18) & 0x3f | 0x80;
-      *pbOut++ = (uint8_t)(uCodepoint >> 0x12) & 0x3f | 0x80;
-      *pbOut++ = (uint8_t)(uCodepoint >> 0xc) & 0x3f | 0x80;
-      *pbOut++ = (uint8_t)(uCodepoint >> 6) & 0x3f | 0x80;
-      *pbOut++ = (uint8_t)uCodepoint & 0x3f | 0x80;
+    if (c < 0x80) {
+      *strptr++ = (uint8_t)c;
+    } else if (c < 0x800) {
+      *strptr++ = (uint8_t)(c >> 6) | 0xc0;
+      *strptr++ = (uint8_t)c & 0x3f | 0x80;
+    } else if (c < 0x10000) {
+      *strptr++ = (uint8_t)(c >> 0xc) | 0xe0;
+      *strptr++ = (uint8_t)(c >> 6) & 0x3f | 0x80;
+      *strptr++ = (uint8_t)c & 0x3f | 0x80;
+    } else if (c < 0x200000) {
+      *strptr++ = (uint8_t)(c >> 0x12) | 0xf0;
+      *strptr++ = (uint8_t)(c >> 0xc) & 0x3f | 0x80;
+      *strptr++ = (uint8_t)(c >> 6) & 0x3f | 0x80;
+      *strptr++ = (uint8_t)c & 0x3f | 0x80;
+    } else if (c < 0x400000) {
+      *strptr++ = (uint8_t)(c >> 0x18) | 0xf8;
+      *strptr++ = (uint8_t)(c >> 0x12) & 0x3f | 0x80;
+      *strptr++ = (uint8_t)(c >> 0xc) & 0x3f | 0x80;
+      *strptr++ = (uint8_t)(c >> 6) & 0x3f | 0x80;
+      *strptr++ = (uint8_t)c & 0x3f | 0x80;
+    } else if (c < 0x80000000) {
+      *strptr++ = (uint8_t)(c >> 0x1e) | 0xfc;
+      *strptr++ = (uint8_t)(c >> 0x18) & 0x3f | 0x80;
+      *strptr++ = (uint8_t)(c >> 0x12) & 0x3f | 0x80;
+      *strptr++ = (uint8_t)(c >> 0xc) & 0x3f | 0x80;
+      *strptr++ = (uint8_t)(c >> 6) & 0x3f | 0x80;
+      *strptr++ = (uint8_t)c & 0x3f | 0x80;
     }
 
-    *pbOut = 0;
+    *strptr = 0;
 }
 
 static int __fastcall Utf8AdvanceToCharBoundary(uint8_t * pszBase, int nPosition, int nDirection) {
@@ -2592,31 +2592,31 @@ static int __fastcall TransTblSingleByteToUnicode(uint8_t * pbSrc, int nCount, u
 }
 
 void __stdcall TransTblUnicodeToLatin1(uint8_t * pbOut, uint16_t * pSrcUTF16, int nCount) {
-    TransTblUnicodeToSingleByte((uint16_t*)pSrcUTF16, 0, gszUnicodeLatin1_1, pbOut, nCount);
+    TransTblUnicodeToSingleByte((uint16_t*)pSrcUTF16, 0, CP1252, pbOut, nCount);
 }
 
 void __stdcall TransTblUnicodeToLatin2(uint8_t * pbOut, uint16_t * pSrcUTF16, int nCount) {
-    TransTblUnicodeToSingleByte((uint16_t*)pSrcUTF16, 0, gszUnicodeLatin2_1, pbOut, nCount);
+    TransTblUnicodeToSingleByte((uint16_t*)pSrcUTF16, 0, CP10000, pbOut, nCount);
 }
 
 void __stdcall TransTblUnicodeToKorean(uint8_t * pbOut, uint16_t * pSrcUTF16, int nCount) {
-    TransTblUnicodeToSingleByte((uint16_t*)pSrcUTF16, 0, gszUnicodeKorean_1, pbOut, nCount);
+    TransTblUnicodeToSingleByte((uint16_t*)pSrcUTF16, 0, CP437, pbOut, nCount);
 }
 
 // 1.14d mac: 0001ddd4
 int __stdcall TransTblLatin1ToUnicode(uint16_t * dest, uint8_t * src, int count) {
-    int nCharsWritten = TransTblSingleByteToUnicode(src, count, dest, gszUnicodeLatin1_1);
+    int nCharsWritten = TransTblSingleByteToUnicode(src, count, dest, CP1252);
     return nCharsWritten;
 }
 
 // ECX is not an argument: neither this body nor TransTblSingleByteToUnicode reads it.
 void __stdcall TransTblLatin2ToUnicode(uint16_t * dest, uint8_t * src, int count) {
-    TransTblSingleByteToUnicode(src, count, dest, gszUnicodeLatin2_1);
+    TransTblSingleByteToUnicode(src, count, dest, CP10000);
 }
 
 // ECX is not an argument: neither this body nor TransTblSingleByteToUnicode reads it.
 void __stdcall TransTblKoreanToUnicode(uint16_t * dest, uint8_t * src, int count) {
-    TransTblSingleByteToUnicode(src, count, dest, gszUnicodeKorean_1);
+    TransTblSingleByteToUnicode(src, count, dest, CP437);
 }
 
 }}} // namespace Storm::Source::SSTR

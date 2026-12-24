@@ -5,7 +5,7 @@
 #include "Redivivus/Server/test/engine/d2game_players/player_fixture.h"
 
 #include "Source/globals/globals.h"
-#include "Source/D2Client/D2ClientStrc.h"
+#include "Source/D2Client/SCLIENT.h"
 #include "Source/D2Client/Game/Game/SGAMEDATA.h"
 #include "Source/D2Common/D2UnitStrc.h"
 #include "Source/D2Common/Dungeon/Dungeon.h"
@@ -77,7 +77,7 @@ void TestPlayer::Join(const uint8_t * pSave, uint32_t nSize, uint8_t nClass, con
     if (pSave) {
         Clients::CopySafeBuffer(pClient, (void *)pSave, nSize);
     }
-    nJoinResult = Clients::LoadCharacterAndSendGameData(pClient, pGame, pSave ? 1 : 0, nullptr, 0, 0);
+    nJoinResult = Clients::ClientAddPlayerToGame(pClient, pGame, pSave ? 1 : 0, nullptr, 0, 0);
     if (nJoinResult) {
         Clients::CleanUpClient(pGame, nClientId, 0);
         pClient = nullptr;
@@ -155,7 +155,7 @@ int32_t UnitRow(int32_t nType) {
 std::vector<uint32_t> UnitGuids(::SGAMEDATA * pGame, int32_t nType) {
     std::vector<uint32_t> aGuids;
     for (int i = 0; i < 128; i++) {
-        for (D2UnitStrc * pUnit = pGame->pUnitList[UnitRow(nType)][i]; pUnit; pUnit = pUnit->pListNext) {
+        for (UNIT * pUnit = pGame->pUnitList[UnitRow(nType)][i]; pUnit; pUnit = pUnit->pListNext) {
             aGuids.push_back(UnitGetId(pUnit));
         }
     }
@@ -163,9 +163,9 @@ std::vector<uint32_t> UnitGuids(::SGAMEDATA * pGame, int32_t nType) {
 }
 
 int32_t RemoveGroundItemsExcept(::SGAMEDATA * pGame, const std::vector<uint32_t> & aKeep) {
-    std::vector<D2UnitStrc *> aRemove;
+    std::vector<UNIT *> aRemove;
     for (int i = 0; i < 128; i++) {
-        for (D2UnitStrc * pUnit = pGame->pUnitList[UnitRow(UNIT_ITEM)][i]; pUnit; pUnit = pUnit->pListNext) {
+        for (UNIT * pUnit = pGame->pUnitList[UnitRow(UNIT_ITEM)][i]; pUnit; pUnit = pUnit->pListNext) {
             bool bKeep = false;
             for (uint32_t n : aKeep) {
                 bKeep = bKeep || n == UnitGetId(pUnit);
@@ -175,7 +175,7 @@ int32_t RemoveGroundItemsExcept(::SGAMEDATA * pGame, const std::vector<uint32_t>
             }
         }
     }
-    for (D2UnitStrc * pUnit : aRemove) {
+    for (UNIT * pUnit : aRemove) {
         // Out of the room as the despawn takes it: its collision first (FreeServerUnit leaves it).
         D2Common::Units::RemoveCollisionVector(pUnit);
         D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UnitGetRoom(pUnit), UNIT_ITEM, UnitGetId(pUnit));
@@ -193,12 +193,12 @@ std::vector<uint8_t> FindPacket(const std::vector<uint8_t> & aStream, uint8_t nO
     return std::vector<uint8_t>();
 }
 
-void ClearUnitCollision(D2UnitStrc * pUnit) {
-    D2RoomStrc * pRoom = pUnit ? D2Common::Units::UnitGetRoom(pUnit) : nullptr;
+void ClearUnitCollision(UNIT * pUnit) {
+    ROOM * pRoom = pUnit ? D2Common::Units::UnitGetRoom(pUnit) : nullptr;
     if (!pRoom) {
         return;
     }
-    const eD2UnitType eType = UnitGetType(pUnit);
+    const UNIT_TYPE eType = UnitGetType(pUnit);
     const uint32_t eMode = pUnit->eAnimMode.eMonsterMode;
     // PlrMode.txt DT 0 / DD 17, MonMode.txt DT 0 / DD 12.
     const bool bCorpse = (eType == UNIT_PLAYER && (eMode == 0 || eMode == 17)) || (eType == UNIT_MONSTER && (eMode == 0 || eMode == 12));

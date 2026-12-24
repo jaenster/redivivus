@@ -51,7 +51,7 @@
       "dh": "f93c936f",
       "paramStorage": [
         [
-          "pAnimImage",
+          "pAnim",
           "ECX:4"
         ]
       ]
@@ -80,7 +80,7 @@
       "dh": "9465696e",
       "paramStorage": [
         [
-          "pAnimImage",
+          "pAnim",
           "ECX:4"
         ]
       ]
@@ -118,7 +118,7 @@
       "dh": "51d0660e",
       "paramStorage": [
         [
-          "pAnimImage",
+          "pAnim",
           "ECX:4"
         ]
       ]
@@ -153,7 +153,7 @@
       "dh": "d25109db",
       "paramStorage": [
         [
-          "pAnimImage",
+          "pAnim",
           "ESI:4"
         ]
       ]
@@ -196,7 +196,7 @@
       "dh": "540837a9",
       "paramStorage": [
         [
-          "pAnimImage",
+          "pAnim",
           "ECX:4"
         ]
       ]
@@ -254,7 +254,7 @@
       "dh": "24ced3f1",
       "paramStorage": [
         [
-          "pAnimImage",
+          "pAnim",
           "Stack[0x4]:4"
         ],
         [

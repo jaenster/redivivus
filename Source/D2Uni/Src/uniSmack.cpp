@@ -58,8 +58,8 @@ void __fastcall UniDecodeSmacker(char * szFile, D2SmackerContextStrc * pContext,
     BYTE abPalette[1024];
     void * pFileData;
     DWORD dwFileSize;
-    uint32_t nWidth;
-    uint32_t nHeight;
+    uint32_t pcxWidth;
+    uint32_t pcxHeight;
     uint32_t nBpp;
 
     pContext->eMode = (char)nMode;
@@ -96,9 +96,9 @@ void __fastcall UniDecodeSmacker(char * szFile, D2SmackerContextStrc * pContext,
             pFileData) {
             int bDecoded = Storm::Source::SBMP::SBmpDecodeImage(2, pFileData, dwFileSize, abPalette, gpUniSmackBuffer,
                                                                 UNISMACK_BANNER_WIDTH * UNISMACK_BANNER_HEIGHT,
-                                                                &nWidth, &nHeight, &nBpp);
+                                                                &pcxWidth, &pcxHeight, &nBpp);
             Storm::Source::SMem::SMemFree(pFileData, (char *)"uniSmack.cpp", 147, 0);
-            if (bDecoded && nWidth == UNISMACK_BANNER_WIDTH && nHeight == UNISMACK_BANNER_HEIGHT && nBpp == 8) {
+            if (bDecoded && pcxWidth == UNISMACK_BANNER_WIDTH && pcxHeight == UNISMACK_BANNER_HEIGHT && nBpp == 8) {
                 // PCX palette entries are 4 bytes (R, G, B, unused).
                 for (int i = 0; i < 256; i++) {
                     gabUniSmackRemap[i] = UniSmackNearestColor(&abPalette[i * 4]);

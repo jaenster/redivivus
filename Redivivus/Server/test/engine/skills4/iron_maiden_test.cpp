@@ -25,27 +25,27 @@ constexpr int kIronMaiden = 76;
 constexpr int kBloodGolem = 0x122;
 
 // The curse's stat list on pUnit, owned by pCaster (the state owner D2GetSkillCalc runs on).
-D2StatListExStrc * Curse(D2UnitStrc * pUnit, D2UnitStrc * pCaster) {
-    D2StatListExStrc * p = (D2StatListExStrc *)StatsEx::AllocStatList(Game()->pMemoryPool, 2, 0, UnitGetType(pCaster), (int32_t)pCaster->nUnitGUID);
+D2StatListExStrc * Curse(UNIT * pUnit, UNIT * pCaster) {
+    D2StatListExStrc * p = (D2StatListExStrc *)StatsEx::AllocStatList(Game()->pMemoryPool, 2, 0, UnitGetType(pCaster), (int32_t)pCaster->dwId);
     if (!p) {
         return nullptr;
     }
-    StatsEx::SetState(p, STATE_ironmaiden);
+    StatsEx::SetState(p, UNIT_STATE_IRONMAIDEN);
     StatsEx::AttachStatListToUnit(pUnit, p, 1);
-    D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_ironmaiden, 1);
+    D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_IRONMAIDEN, 1);
     return p;
 }
 
-// Sets the alignment StatsGetAlignment reads: UNITSTAT_alignment of the unit's STATE_alignment list
+// Sets the alignment StatsGetAlignment reads: STATS_ALIGNMENT of the unit's UNIT_STATE_ALIGNMENT list
 // (no list reads 0; D2AddStatToStatsListEx stores the value).
-void SetAlignment(D2UnitStrc * pUnit, int32_t nAlign) {
-    D2StatListExStrc * p = StatsEx::GetStatsByState(pUnit, STATE_alignment);
+void SetAlignment(UNIT * pUnit, int32_t nAlign) {
+    D2StatListExStrc * p = StatsEx::GetStatsByState(pUnit, UNIT_STATE_ALIGNMENT);
     if (!p) {
-        p = (D2StatListExStrc *)StatsEx::AllocStatList(Game()->pMemoryPool, 2, 0, UnitGetType(pUnit), (int32_t)pUnit->nUnitGUID);
-        StatsEx::SetState(p, STATE_alignment);
+        p = (D2StatListExStrc *)StatsEx::AllocStatList(Game()->pMemoryPool, 2, 0, UnitGetType(pUnit), (int32_t)pUnit->dwId);
+        StatsEx::SetState(p, UNIT_STATE_ALIGNMENT);
         StatsEx::AttachStatListToUnit(pUnit, p, 1);
     }
-    StatsEx::D2AddStatToStatsListEx(p, UNITSTAT_alignment, nAlign, 0);
+    StatsEx::D2AddStatToStatsListEx(p, STATS_ALIGNMENT, nAlign, 0);
 }
 
 D2DamageStrc Phys(int32_t n) {
@@ -56,14 +56,14 @@ D2DamageStrc Phys(int32_t n) {
 }
 
 // Runs the event for pUnit having hit pTarget for nPhys and returns the life pUnit lost.
-int32_t Reflect(D2UnitStrc * pUnit, D2UnitStrc * pTarget, int32_t nPhys, BOOL * pResult = nullptr) {
-    const int32_t nHp = Stat(pUnit, UNITSTAT_hitpoints);
+int32_t Reflect(UNIT * pUnit, UNIT * pTarget, int32_t nPhys, BOOL * pResult = nullptr) {
+    const int32_t nHp = Stat(pUnit, STATS_HITPOINTS);
     D2DamageStrc t = Phys(nPhys);
     const BOOL b = Nec::ItemEventAuraThornsWithLifeSteal(Game(), 0, pUnit, pTarget, &t, (eD2Skills)kIronMaiden, 1);
     if (pResult) {
         *pResult = b;
     }
-    return nHp - Stat(pUnit, UNITSTAT_hitpoints);
+    return nHp - Stat(pUnit, STATS_HITPOINTS);
 }
 
 }  // namespace skills4_maiden
@@ -75,10 +75,10 @@ TEST_CASE("skills4: Iron Maiden hands a cursed monster twice its damage back") {
     FieldPlayer tPlayer(2, "Sk4Maiden");
     REQUIRE(tPlayer.Ok());
     d2game_units::UnitScope tScope;
-    D2UnitStrc * pUnit = tPlayer.Unit();
+    UNIT * pUnit = tPlayer.Unit();
     SkSrv::SetSkill(pUnit, (eD2Skills)kIronMaiden, 1, 1);
-    REQUIRE(SkillTxt(kIronMaiden)->auratargetstate == STATE_ironmaiden);
-    D2UnitStrc * pSkeleton = SpawnNear(pUnit, 0, 3, 0);
+    REQUIRE(SkillTxt(kIronMaiden)->wAuraTargetState == UNIT_STATE_IRONMAIDEN);
+    UNIT * pSkeleton = SpawnNear(pUnit, 0, 3, 0);
     REQUIRE(pSkeleton != nullptr);
     // No curse: 0 and no damage; no damage dealt: 0.
     BOOL bResult = 1;
@@ -88,7 +88,7 @@ TEST_CASE("skills4: Iron Maiden hands a cursed monster twice its damage back") {
     CHECK(Reflect(pSkeleton, pUnit, 0, &bResult) == 0);
     CHECK(bResult == 0);
     // A monster (no player, no mercenary) uses calc1, 200 percent: 0x40 dealt, 0x80 back.
-    D2Common::Stats::StatsEx::SetUnitStat(pSkeleton, UNITSTAT_hitpoints, Stat(pSkeleton, UNITSTAT_maxhp), 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pSkeleton, STATS_HITPOINTS, Stat(pSkeleton, STATS_MAXHP), 0);
     const int32_t nLost = Reflect(pSkeleton, pUnit, 0x40, &bResult);
     CHECK(bResult == 1);
     CHECK(nLost > 0);
@@ -102,10 +102,10 @@ TEST_CASE("skills4: Iron Maiden on a player hitting a monster hands back calc3, 
     FieldPlayer tPlayer(2, "Sk4Maiden2");
     REQUIRE(tPlayer.Ok());
     d2game_units::UnitScope tScope;
-    D2UnitStrc * pUnit = tPlayer.Unit();
+    UNIT * pUnit = tPlayer.Unit();
     const std::vector<bool> aBefore = States(pUnit);
     SkSrv::SetSkill(pUnit, (eD2Skills)kIronMaiden, 1, 1);
-    D2UnitStrc * pSkeleton = SpawnNear(pUnit, 0, 3, 0);
+    UNIT * pSkeleton = SpawnNear(pUnit, 0, 3, 0);
     REQUIRE(pSkeleton != nullptr);
     REQUIRE(Curse(pUnit, pUnit) != nullptr);
     // calc3 (ln56/4) = 50 percent: 0x400 dealt, at most 0x200 back.
@@ -121,11 +121,11 @@ TEST_CASE("skills4: a cursed player hitting a hostile blood golem drains a fifth
     FieldPlayer tPlayer(2, "Sk4Maiden3");
     REQUIRE(tPlayer.Ok());
     d2game_units::UnitScope tScope;
-    D2UnitStrc * pUnit = tPlayer.Unit();
+    UNIT * pUnit = tPlayer.Unit();
     const std::vector<bool> aBefore = States(pUnit);
     SkSrv::SetSkill(pUnit, (eD2Skills)kIronMaiden, 1, 1);
-    D2UnitStrc * pSkeleton = SpawnNear(pUnit, 0, 3, 0);
-    D2UnitStrc * pGolem = SpawnNear(pUnit, kBloodGolem, -3, 0);
+    UNIT * pSkeleton = SpawnNear(pUnit, 0, 3, 0);
+    UNIT * pGolem = SpawnNear(pUnit, kBloodGolem, -3, 0);
     REQUIRE(pSkeleton != nullptr);
     REQUIRE(pGolem != nullptr);
     REQUIRE(d2game_units::MonStats(kBloodGolem)->aDrain[0] == 100);
@@ -134,19 +134,19 @@ TEST_CASE("skills4: a cursed player hitting a hostile blood golem drains a fifth
     // hit the player with the reflection.
     SetAlignment(pGolem, 0);
     REQUIRE(StatsEx::StatsGetAlignment(pGolem) == 0);
-    REQUIRE(Stat(pUnit, UNITSTAT_maxhp) > 0x1000);
+    REQUIRE(Stat(pUnit, STATS_MAXHP) > 0x1000);
     // calc3 50 percent of 0x1000 comes back either way; off the golem the player regains
     // D2ApplyPercent(reflected, 20, 100) of it (a player has no owner, so all of it goes to itself).
-    StatsEx::SetUnitStat(pUnit, UNITSTAT_hitpoints, Stat(pUnit, UNITSTAT_maxhp), 0);
+    StatsEx::SetUnitStat(pUnit, STATS_HITPOINTS, Stat(pUnit, STATS_MAXHP), 0);
     const int32_t nOffSkeleton = Reflect(pUnit, pSkeleton, 0x1000);
-    StatsEx::SetUnitStat(pUnit, UNITSTAT_hitpoints, Stat(pUnit, UNITSTAT_maxhp), 0);
+    StatsEx::SetUnitStat(pUnit, STATS_HITPOINTS, Stat(pUnit, STATS_MAXHP), 0);
     const int32_t nOffGolem = Reflect(pUnit, pGolem, 0x1000);
     CHECK(nOffSkeleton > 0);
     CHECK(nOffSkeleton - nOffGolem == nOffSkeleton * 20 / 100);
     // A golem of any other alignment drains nothing.
     SetAlignment(pGolem, 1);
     REQUIRE(StatsEx::StatsGetAlignment(pGolem) == 1);
-    StatsEx::SetUnitStat(pUnit, UNITSTAT_hitpoints, Stat(pUnit, UNITSTAT_maxhp), 0);
+    StatsEx::SetUnitStat(pUnit, STATS_HITPOINTS, Stat(pUnit, STATS_MAXHP), 0);
     const int32_t nOffAlly = Reflect(pUnit, pGolem, 0x1000);
     CHECK((nOffAlly == nOffSkeleton || nOffAlly == 0));
     Uncast(pUnit, aBefore);

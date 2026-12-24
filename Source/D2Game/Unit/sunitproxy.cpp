@@ -22,6 +22,7 @@
 #include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
+#include "Source/D2Headers/D2OriginalLimits.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -51,7 +52,7 @@ static_assert(sizeof(void*) != 4 || sizeof(::D2ItemsTxt) == 0x1a8, "BuildNpcItem
 
 #ifndef RECON_FPTD_fpSUnitIterateCallback
 #define RECON_FPTD_fpSUnitIterateCallback
-typedef void (__fastcall *fpSUnitIterateCallback)(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArgs);
+typedef void (__fastcall *fpSUnitIterateCallback)(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArgs);
 #endif
 
 int gnNpcControlInitCount = 0x2b; D2_GLOBAL_GUARD(gnNpcControlInitCount, "gnNpcControlInitCount");
@@ -68,24 +69,24 @@ static uint8_t gbaNpcItemTableBuilt[17] = {}; D2_STATIC_GUARD(gbaNpcItemTableBui
 
 namespace D2Game::UNIT::sunitproxy {
 
-D2MonsterAiStrc * __fastcall GetMonsterAI(D2UnitStrc * pUnit) {
-    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
-      return pUnit->pUnitData.pUnitDataMonster->pMonsterAi;
+D2MonsterAiStrc * __fastcall GetMonsterAI(::UNIT * pUnit) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.ptMonsterInfo) {
+      return pUnit->uTypeData.ptMonsterInfo->pMonsterAi;
     }
 
     return nullptr;
 }
 
 // 1.14d mac: 0028b940
-D2GameNpcStrc * __fastcall GetGameNpcbyClassId(::SGAMEDATA * pGame, int32_t nNpcClassId, int * pNpcIndex) {
+D2GameNpcStrc * __fastcall GetGameNpcbyClassId(::SGAMEDATA * pGame, int32_t mc, int * pNpcIndex) {
     D2GameNpcArrayStrc* pNpcArray = pGame->pNpcControl->pNpc;
     for (*pNpcIndex = 0; *pNpcIndex < 0x40; ++*pNpcIndex) {
-      if (pNpcArray->pNpc[*pNpcIndex].nMonStatsId == nNpcClassId) {
+      if (pNpcArray->pNpc[*pNpcIndex].nMonStatsId == mc) {
         return &pNpcArray->pNpc[*pNpcIndex];
       }
     }
 
-    if (!nNpcClassId) {
+    if (!mc) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x72);
       exit(-1);
     }
@@ -94,7 +95,7 @@ D2GameNpcStrc * __fastcall GetGameNpcbyClassId(::SGAMEDATA * pGame, int32_t nNpc
 }
 
 // 1.14d mac: 0028b9a5
-D2GameNpcStrc * __fastcall GetGameNpcByUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int * pNpcIndex) {
+D2GameNpcStrc * __fastcall GetGameNpcByUnit(::SGAMEDATA * pGame, ::UNIT * pUnit, int * pNpcIndex) {
     D2GameNpcStrc* pGameNpc;
     if (!pUnit) {
       pGameNpc = GetGameNpcbyClassId(pGame, -1, pNpcIndex);
@@ -107,9 +108,9 @@ D2GameNpcStrc * __fastcall GetGameNpcByUnit(::SGAMEDATA * pGame, D2UnitStrc * pU
 
 // @sourcefile .\UNIT\sunitproxy.cpp
 // 1.14d mac: 0028b9d7
-void __fastcall AddItemToNpcProxy(D2UnitStrc * pNpcUnit, ::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t dwTradeParam) {
+void __fastcall AddItemToNpcProxy(::UNIT * pNpcUnit, ::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t dwTradeParam) {
     int nLookupNpcClassId;
-    D2UnitStrc* nNpcIndex;
+    ::UNIT* nNpcIndex;
     D2SUnitProxyStrc_Line0x85* pProxyEntry = D2_NEW_POOL_AT(pGame->pMemoryPool, D2SUnitProxyStrc_Line0x85, ".\\UNIT\\sunitproxy.cpp", 0x85);
     if (!pNpcUnit) {
       nLookupNpcClassId = -1;
@@ -134,7 +135,7 @@ void __fastcall AddItemToNpcProxy(D2UnitStrc * pNpcUnit, ::SGAMEDATA * pGame, D2
 // 1.14d mac: 0028bf48
 static void sInitNpcTradeItems(int32_t nNpcTableIdx, ::SGAMEDATA * pGame, D2NpcItemTablesStrc * pTradeList) {
     void* nNpcTradeIdx;
-    if (nNpcTableIdx >= 0x11) {
+    if (nNpcTableIdx >= MAX_NPC_INVENTORY) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa4);
       exit(-1);
     }
@@ -465,39 +466,39 @@ void __fastcall AllocNpcControl(::SGAMEDATA * pGame) {
     pNpcControl = D2_NEW_POOL_AT(pGame->pMemoryPool, D2GameNpcControlStrc, ".\\UNIT\\sunitproxy.cpp", 0xb9);
     pNpcControl->pNpc = 0;
     pNpcControl->nNpcCount = 0;
-    pNpcControl->nNpcCount2 = 0;
+    pNpcControl->TxtCtr = 0;
     D2Common::Seed::InitDefault(&pNpcControl->sSeed);
     uint32_t seedComputed;
     seedComputed = D2_SeedRoll(&pGame->pGameSeed);
     D2Common::Seed::InitSeedParam666(&pNpcControl->sSeed, seedComputed);
     if (!SUNITNPC::gptItemCodeArmor) {
-      D2Common::DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(0x20767163, (int*)&SUNITNPC::gptItemCodeArmor);
+      D2Common::DATATBLS::ItemTbls::DataTablesGetItemStatsByCode(0x20767163, (int*)&SUNITNPC::gptItemCodeArmor);
     }
     if (!gptItemCodeSwordType) {
-      D2Common::DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(0x20767161, (int*)&gptItemCodeSwordType);
+      D2Common::DATATBLS::ItemTbls::DataTablesGetItemStatsByCode(0x20767161, (int*)&gptItemCodeSwordType);
     }
 
     D2Common::DATATBLS::ItemTbls::ItemsGetSize();
     // codegen-chosen: the original's loop shape - every monstats row visited with continue, the control-table search as a while loop with a found flag, and one switch over the trading NPCs with case 0x195 written before 0x93, so that VC8 merges the 0x93 and 0x200 arms into its tail.
-    int nNpcCount = 0;
-    const int nMonStatsTotal = D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize;
+    int nIndex = 0;
+    const int nMonStatsTotal = D2Common::ITEMS::Items::sgptDataTable->nMonsterStats;
     for (int nMonStatsIdx = 0; nMonStatsIdx < nMonStatsTotal; ++nMonStatsIdx) {
       D2MonStatsTxt* pMonStatsTxtEntry = nullptr;
-      if (nMonStatsIdx >= 0 && nMonStatsIdx < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-        pMonStatsTxtEntry = &D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nMonStatsIdx];
+      if (nMonStatsIdx >= 0 && nMonStatsIdx < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
+        pMonStatsTxtEntry = &D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats[nMonStatsIdx];
       }
       int bInteract = 0;
       if (pMonStatsTxtEntry) {
-        bInteract = pMonStatsTxtEntry->aFlagBytes[1] & Fog::BitBuffer::gadwBitMasks[1];
+        bInteract = pMonStatsTxtEntry->aFlagBytes[1] & Fog::BitBuffer::gdwBitMasks[1];
       }
       if (!bInteract) {
         continue;
       }
 
-      D2GameNpcStrc* pNpc = &pNpcArray->pNpc[nNpcCount];
+      D2GameNpcStrc* pNpc = &pNpcArray->pNpc[nIndex];
       pNpc->nMonStatsId = nMonStatsIdx;
       pNpc->bTrading = 0;
-      ++pNpcControl->nNpcCount2;
+      ++pNpcControl->TxtCtr;
       pNpc->pProxyQueue = 0;
       pNpc->sTrade.bStoreFilled = 0;
       pNpc->sTrade.bHirelingsInitialized = 0;
@@ -507,7 +508,7 @@ void __fastcall AllocNpcControl(::SGAMEDATA * pGame) {
       pNpc->pPlayerInteractions = 0;
       pNpc->pProxyInventories = 0;
       pNpc->bGambler = 0;
-      if (nNpcCount >= 0x40) {
+      if (nIndex >= MAX_NPC) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe6);
         exit(-1);
       }
@@ -614,7 +615,7 @@ void __fastcall AllocNpcControl(::SGAMEDATA * pGame) {
         }
       }
 
-      ++nNpcCount;
+      ++nIndex;
     }
 
     pNpcControl->pNpc = pNpcArray;
@@ -623,14 +624,14 @@ void __fastcall AllocNpcControl(::SGAMEDATA * pGame) {
 
 // 1.14d mac: 0028c92d
 static void __stdcall sFreeInventoryItems(::SGAMEDATA * pGame, D2InventoryStrc * pInventory) {
-    D2UnitStrc* pNextItem;
+    ::UNIT* pNextItem;
     if (!pInventory) {
       return;
     }
 
-    D2UnitStrc* pItem = D2Common::INVENTORY::Inventory::GetFirstItem(pInventory);
+    ::UNIT* pItem = D2Common::INVENTORY::Inventory::GetFirstItem(pInventory);
     while (pItem) {
-      D2UnitStrc* pCarriedItem;
+      ::UNIT* pCarriedItem;
       pCarriedItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pItem);
       pNextItem = D2Common::INVENTORY::Inventory::GetNextItem(pItem);
       if (!pCarriedItem) {
@@ -731,7 +732,7 @@ void __fastcall FreeNpcControl(::SGAMEDATA * pGame) {
 }
 
 // @sourcefile .\UNIT\sunitproxy.cpp
-static void __stdcall sAddTradeQueueEntry(D2UnitStrc * pUnit, uint32_t dwTradeParam, int32_t nAction, ::SGAMEDATA * pGame, D2GameNpcStrc * pNpc) {
+static void __stdcall sAddTradeQueueEntry(::UNIT * pUnit, uint32_t dwTradeParam, int32_t nAction, ::SGAMEDATA * pGame, D2GameNpcStrc * pNpc) {
     D2SUnitProxyStrc_Line0x85* pQueueEntry = D2_NEW_POOL_AT(pGame->pMemoryPool, D2SUnitProxyStrc_Line0x85, ".\\UNIT\\sunitproxy.cpp", 0x263);
     pQueueEntry->pNext = pNpc->pProxyQueue;
     pQueueEntry->pUnit = pUnit;
@@ -741,7 +742,7 @@ static void __stdcall sAddTradeQueueEntry(D2UnitStrc * pUnit, uint32_t dwTradePa
     pNpc->pProxyQueue = pQueueEntry;
 }
 
-void __fastcall QueueTradeAction(D2UnitStrc * pNpcUnit, ::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t dwTradeParam, uint32_t nTradeAction) {
+void __fastcall QueueTradeAction(::UNIT * pNpcUnit, ::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t dwTradeParam, uint32_t nTradeAction) {
     int nNpcIndex;
     D2NpcTradeStateStrc* pTrade;
     DWORD dwTickCount = GetTickCount();
@@ -760,8 +761,8 @@ void __fastcall QueueTradeAction(D2UnitStrc * pNpcUnit, ::SGAMEDATA * pGame, D2U
 // IterateAllUnits only walks pGame->pUnitList[0] (players, skipping state 7), so in practice it counts players.
 // Callers IterateNpcIntroUnits and SERVER_InitClassicTowns pass an {eLevelId, nCount} pair from their stack.
 // 1.14d mac: 0028c521
-void __fastcall CountPlayerInLevel(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2LevelPlayerCountArgStrc * pArgs) {
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+void __fastcall CountPlayerInLevel(::SGAMEDATA * pGame, ::UNIT * pUnit, D2LevelPlayerCountArgStrc * pArgs) {
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return;
     }
@@ -776,7 +777,7 @@ void __fastcall CountPlayerInLevel(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Le
 
 // @sourcefile .\UNIT\sunitproxy.cpp
 // 1.14d mac: 0028c71f
-void __fastcall RefreshGambleForAllNpcs(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nPlayerLevel) {
+void __fastcall RefreshGambleForAllNpcs(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nPlayerLevel) {
     D2SUnitProxyStrc_Line0x85* pNewQueueEntry;
     int nNpcIdx = 0;
     D2GameNpcControlStrc* pNpcCtrl = pGame->pNpcControl;
@@ -791,7 +792,7 @@ void __fastcall RefreshGambleForAllNpcs(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
         pNewQueueEntry = (D2SUnitProxyStrc_Line0x85*)D2_ALLOC_POOL_AT(pGame->pMemoryPool, sizeof(D2SUnitProxyStrc_Line0x85), ".\\UNIT\\sunitproxy.cpp", 0x263);
         pNewQueueEntry->pNext = pNpc->pProxyQueue;
         pNewQueueEntry->nEntryType = 0;
-        pNewQueueEntry->pUnit = (D2UnitStrc*)(intptr_t)nPlayerLevel;
+        pNewQueueEntry->pUnit = (::UNIT*)(intptr_t)nPlayerLevel;
         pNewQueueEntry->dwTradeParam = 1;
         pNewQueueEntry->nAction = 4;
         pNpc->pProxyQueue = pNewQueueEntry;
@@ -804,10 +805,10 @@ void __fastcall RefreshGambleForAllNpcs(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
 
 // Server-side: processes the pending item queue for the NPC associated with pUnit (vendor/merc interactions). Finds the D2GameNpcStrc for the unit's class id (GetGameNpcbyClassId). First pass: refills the NPC's gamble inventory — counts queue entries marked needing refill and, for each gambleable (quality==4) item carried by the player's inventory, fills the NPC inventory via SUNITNPC_FillNpcInventory. Second pass: walks the NPC item-transfer queue; for state==1 entries it moves the item into the NPC/merc inventory (ItemToInventory), flipping the item's inventory page between CORPSE and MERC on retry, then either confirms placement (SetItemForNpc) and unlinks+frees the queue node, or leaves it pending. Non-state-1 entries call DiscardTradeListRolls(entry+0, entry+4), which always returns 0, so the free-node branch at 00536aac never runs and the entry stays queued. Operates entirely by side effect on the NPC's queue and inventories; frees nodes from pGame->pMemoryPool.
 // @sourcefile .\UNIT\sunitproxy.cpp
-void __fastcall ProcessNpcItemQueue(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void __fastcall ProcessNpcItemQueue(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     D2SUnitProxyStrc_Line0x85* pMemoryToFree;
     eInventoryPage eInvPage;
-    D2UnitStrc* pCarriedItem;
+    ::UNIT* pCarriedItem;
     BOOL bResult;
     int nGambleRefillCount;
     int32_t nSourceLine;
@@ -820,7 +821,7 @@ void __fastcall ProcessNpcItemQueue(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
       nGambleRefillCount = UnitGetClass(pUnit);
     }
 
-    D2UnitStrc* pNpcUnit;
+    ::UNIT* pNpcUnit;
     pNpcUnit = pUnit;
     pFoundNpc = GetGameNpcbyClassId(pGame, nGambleRefillCount, (int*)&pFoundNpc);
     if (!pFoundNpc) {
@@ -832,7 +833,7 @@ void __fastcall ProcessNpcItemQueue(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     D2SUnitProxyStrc_Line0x85* pPrevQueueEntry;
     pPrevQueueEntry = 0;
     if (pQueueIter) {
-      D2UnitStrc* pInventoryItem;
+      ::UNIT* pInventoryItem;
       do {
         if (pQueueIter->dwTradeParam) {
           pQueueIter->dwTradeParam = 0;
@@ -849,7 +850,7 @@ void __fastcall ProcessNpcItemQueue(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
         while (pInventoryItem && nNpcIndex) {
           pCarriedItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pInventoryItem);
           pInventoryItem = D2Common::INVENTORY::Inventory::GetNextItem(pInventoryItem);
-          nGambleRefillCount = D2Common::ITEMS::Items::GetItemQuality(pCarriedItem);
+          nGambleRefillCount = D2Common::ITEMS::Items::ITEMSDataGetModType(pCarriedItem);
           if (nGambleRefillCount == 4) {
             SUNITNPC::RemoveStoreItem(pNpcUnit, pCarriedItem, pGame, 0);
             nNpcIndex--;
@@ -925,7 +926,7 @@ D2SeedStrc * __fastcall GetNpcControl(::SGAMEDATA * pGame) {
 // Server-side: removes a player (identified by pUnit->nUnitGUID, or -1 if null) from an NPC's proxy list and interaction list. Frees inventory items and the inventory struct if a proxy inventory existed, then frees the proxy and interaction list nodes from the game memory pool.
 // @sourcefile .\UNIT\sunitproxy.cpp
 // 1.14d mac: 0028c806
-void __fastcall RemovePlayerFromNpc(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2UnitStrc * pNpcUnit) {
+void __fastcall RemovePlayerFromNpc(::SGAMEDATA * pGame, ::UNIT * pPlayer, ::UNIT * pNpcUnit) {
     int32_t nPlayerClassId;
     D2NpcProxyInventoryStrc* pNextProxyEntry;
     D2NpcProxyInventoryStrc* pProxyEntry;
@@ -998,7 +999,7 @@ void __fastcall RemovePlayerFromNpc(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D
 }
 
 // 1.14d mac: 0028ca10
-D2InventoryStrc * __fastcall GetPlayerProxyInventory(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2UnitStrc * pNpcUnit) {
+D2InventoryStrc * __fastcall GetPlayerProxyInventory(::SGAMEDATA * pGame, ::UNIT * pPlayer, ::UNIT * pNpcUnit) {
     int nPlayerGuid;
     int32_t nNpcClassId;
     D2NpcProxyInventoryStrc* pProxyEntry;
@@ -1029,7 +1030,7 @@ D2InventoryStrc * __fastcall GetPlayerProxyInventory(::SGAMEDATA * pGame, D2Unit
 
 // Finds or creates this player's interaction node on an NPC proxy and RETURNS THE NODE. The node is the 12 bytes allocated at 00536cef with EDX = 0xc: player GUID at +0, a flag the trade path reads at +4, next at +8. On the found path the search loop at 00536cd0 jumps to the epilogue with the node still in EAX; on the allocate path the new node is in EAX and the code falls into the same epilogue, so both exits return it. It had been typed void, which left its caller OpenTradeScreen at 00579360 reading a declared-but-never-assigned local, taking the identified-item branch for the merchant's own unidentified stock and returning null - no vendor item ever reached the client.
 // 1.14d mac: 0028ca72
-D2NpcPlayerInteractionStrc * __fastcall AddPlayerInteraction(::SGAMEDATA * pGame, D2GameNpcStrc * pNpcProxy, D2UnitStrc * pPlayerUnit) {
+D2NpcPlayerInteractionStrc * __fastcall AddPlayerInteraction(::SGAMEDATA * pGame, D2GameNpcStrc * pNpcProxy, ::UNIT * pPlayerUnit) {
     int nPlayerGuid = !pPlayerUnit ? -1 : UnitGetId(pPlayerUnit);
     D2NpcPlayerInteractionStrc* pInteractionEntry = pNpcProxy->pPlayerInteractions;
     while (true) {
@@ -1051,7 +1052,7 @@ D2NpcPlayerInteractionStrc * __fastcall AddPlayerInteraction(::SGAMEDATA * pGame
 }
 
 // 1.14d mac: 0028cae6
-void __fastcall ResetNpcProxy(::SGAMEDATA * pGame, D2GameNpcStrc * pNpcProxy, D2UnitStrc * pUnit) {
+void __fastcall ResetNpcProxy(::SGAMEDATA * pGame, D2GameNpcStrc * pNpcProxy, ::UNIT * pUnit) {
     sFreeNpcProxyData(pGame, pNpcProxy);
     pNpcProxy->sTrade.bStoreFilled = 0;
     pNpcProxy->sTrade.dwLastTradeTick = 0;
@@ -1077,9 +1078,9 @@ void __stdcall BuildNpcItemTables(int32_t nNpcIndex) {
     int nTradeCount = 0;
     int nQuestCount = 0;
     for (int i = 0; i < pItemTblSize->nSize; i++) {
-      if (pItemTblSize->pItems[i].bSpawnable &&
-          ((&pItemTblSize->pItems[i].bAkaraMax)[nNpcIndex] || (&pItemTblSize->pItems[i].bAkaraMagicMax)[nNpcIndex])) {
-        if (!pItemTblSize->pItems[i].bPermStoreItem) {
+      if (pItemTblSize->ptItemStats[i].bSpawnable &&
+          ((&pItemTblSize->ptItemStats[i].bAkaraMax)[nNpcIndex] || (&pItemTblSize->ptItemStats[i].bAkaraMagicMax)[nNpcIndex])) {
+        if (!pItemTblSize->ptItemStats[i].bPermStoreItem) {
           nTradeCount++;
         } else {
           nQuestCount++;
@@ -1100,18 +1101,18 @@ void __stdcall BuildNpcItemTables(int32_t nNpcIndex) {
     int nTradeIdx = 0;
     int nQuestIdx = 0;
     for (int i = 0; i < pItemTblSize->nSize; i++) {
-      if (pItemTblSize->pItems[i].bSpawnable &&
-          ((&pItemTblSize->pItems[i].bAkaraMax)[nNpcIndex] || (&pItemTblSize->pItems[i].bAkaraMagicMax)[nNpcIndex])) {
-        if (!pItemTblSize->pItems[i].bPermStoreItem) {
-          ((D2NpcTradeItemStrc*)gaNpcItemTables[nNpcIndex].pTradeItems)[nTradeIdx].nMin = (&pItemTblSize->pItems[i].bAkaraMin)[nNpcIndex];
-          ((D2NpcTradeItemStrc*)gaNpcItemTables[nNpcIndex].pTradeItems)[nTradeIdx].nMax = (&pItemTblSize->pItems[i].bAkaraMax)[nNpcIndex];
-          ((D2NpcTradeItemStrc*)gaNpcItemTables[nNpcIndex].pTradeItems)[nTradeIdx].nMagicMin = (&pItemTblSize->pItems[i].bAkaraMagicMin)[nNpcIndex];
-          ((D2NpcTradeItemStrc*)gaNpcItemTables[nNpcIndex].pTradeItems)[nTradeIdx].nMagicMax = (&pItemTblSize->pItems[i].bAkaraMagicMax)[nNpcIndex];
-          ((D2NpcTradeItemStrc*)gaNpcItemTables[nNpcIndex].pTradeItems)[nTradeIdx].nMagicLvl = (&pItemTblSize->pItems[i].bAkaraMagicLvl)[nNpcIndex];
-          ((D2NpcTradeItemStrc*)gaNpcItemTables[nNpcIndex].pTradeItems)[nTradeIdx].dwItemCode = pItemTblSize->pItems[i].dwCode;
+      if (pItemTblSize->ptItemStats[i].bSpawnable &&
+          ((&pItemTblSize->ptItemStats[i].bAkaraMax)[nNpcIndex] || (&pItemTblSize->ptItemStats[i].bAkaraMagicMax)[nNpcIndex])) {
+        if (!pItemTblSize->ptItemStats[i].bPermStoreItem) {
+          ((D2NpcTradeItemStrc*)gaNpcItemTables[nNpcIndex].pTradeItems)[nTradeIdx].nMin = (&pItemTblSize->ptItemStats[i].bAkaraMin)[nNpcIndex];
+          ((D2NpcTradeItemStrc*)gaNpcItemTables[nNpcIndex].pTradeItems)[nTradeIdx].nMax = (&pItemTblSize->ptItemStats[i].bAkaraMax)[nNpcIndex];
+          ((D2NpcTradeItemStrc*)gaNpcItemTables[nNpcIndex].pTradeItems)[nTradeIdx].nMagicMin = (&pItemTblSize->ptItemStats[i].bAkaraMagicMin)[nNpcIndex];
+          ((D2NpcTradeItemStrc*)gaNpcItemTables[nNpcIndex].pTradeItems)[nTradeIdx].nMagicMax = (&pItemTblSize->ptItemStats[i].bAkaraMagicMax)[nNpcIndex];
+          ((D2NpcTradeItemStrc*)gaNpcItemTables[nNpcIndex].pTradeItems)[nTradeIdx].nMagicLvl = (&pItemTblSize->ptItemStats[i].bAkaraMagicLvl)[nNpcIndex];
+          ((D2NpcTradeItemStrc*)gaNpcItemTables[nNpcIndex].pTradeItems)[nTradeIdx].dwItemCode = pItemTblSize->ptItemStats[i].dwCode;
           nTradeIdx++;
         } else {
-          ((uint32_t*)gaNpcItemTables[nNpcIndex].pQuestItems)[nQuestIdx] = pItemTblSize->pItems[i].dwCode;
+          ((uint32_t*)gaNpcItemTables[nNpcIndex].pQuestItems)[nQuestIdx] = pItemTblSize->ptItemStats[i].dwCode;
           nQuestIdx++;
         }
       }
@@ -1120,57 +1121,57 @@ void __stdcall BuildNpcItemTables(int32_t nNpcIndex) {
 
 // One-time startup initializer that walks the full monster stats table and calls BuildNpcItemTables for every monster flagged as interactive (interact != 0). Maps well-known NPC monster IDs (Akara, Charsi, Gheed, Drognan, etc. through Act 5 vendors) to their fixed NPC item table indices (0..0x10). NPCs without a recognised ID are silently skipped.
 void __stdcall InitAllNpcItemTables() {
-    const int32_t nMonStatsCount = D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize;
+    const int32_t nMonStatsCount = D2Common::ITEMS::Items::sgptDataTable->nMonsterStats;
     for (int32_t nMonIdx = 0; nMonIdx < nMonStatsCount; ++nMonIdx) {
-      if (D2Common::DATATBLS::MonsterTbls::MONSTATS_TestFlagInline(D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(nMonIdx), interact)) {
+      if (D2Common::DATATBLS::MonsterTbls::MONSTATS_TestFlagInline(D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(nMonIdx), MONFLAG_INTERACT)) {
         switch (nMonIdx) {
-          case MonsterUnitHalbu:
+          case MONSTERCLASS_HALBU:
             BuildNpcItemTables(12);
             break;
-          case MonsterUnitAlkor:
+          case MONSTERCLASS_ALKOR:
             BuildNpcItemTables(7);
             break;
-          case MonsterUnitCharsi:
+          case MONSTERCLASS_CHARSI:
             BuildNpcItemTables(2);
             break;
-          case MonsterUnitFara:
+          case MONSTERCLASS_FARA:
             BuildNpcItemTables(3);
             break;
-          case MonsterUnitAsheara:
+          case MONSTERCLASS_ASHEARA:
             BuildNpcItemTables(10);
             break;
-          case MonsterUnitHratli:
+          case MONSTERCLASS_HRATLI:
             BuildNpcItemTables(6);
             break;
-          case MonsterUnitAkara:
+          case MONSTERCLASS_AKARA:
             BuildNpcItemTables(0);
             break;
-          case MonsterUnitDrognan:
+          case MONSTERCLASS_DROGNAN:
             BuildNpcItemTables(5);
             break;
-          case MonsterUnitLysander:
+          case MONSTERCLASS_LYSANDER:
             BuildNpcItemTables(4);
             break;
-          case MonsterUnitOrmus:
+          case MONSTERCLASS_ORMUS:
             BuildNpcItemTables(8);
             break;
-          case MonsterUnitGheed:
+          case MONSTERCLASS_GHEED:
             BuildNpcItemTables(1);
             break;
-          case MonsterUnitElzix:
+          case MONSTERCLASS_ELZIX:
             BuildNpcItemTables(9);
             break;
-          case MonsterUnitJamella:
+          case MONSTERCLASS_JAMELLA:
             BuildNpcItemTables(13);
             break;
-          case MonsterUnitDrehya1:
-          case MonsterUnitTown:
+          case MONSTERCLASS_DREHYA:
+          case MONSTERCLASS_NIHLATHAK_TOWN:
             BuildNpcItemTables(16);
             break;
-          case MonsterUnitMalah:
+          case MONSTERCLASS_MALAH:
             BuildNpcItemTables(14);
             break;
-          case MonsterUnitLarzuk:
+          case MONSTERCLASS_LARZUK:
             BuildNpcItemTables(15);
             break;
         }
@@ -1200,7 +1201,7 @@ void __stdcall FreeAllNpcItemTables() {
 // Removes a specific player's proxy trade inventory from an NPC's trade list. Looks up the NPC by pProxyUnit->nClassId, then searches the trade-node linked list (pProxyInventories) for the node matching pPlayerUnit->nUnitGUID. If found, unlinks the node, frees its inventory via sFreeInventoryItems + FreeInventory, and returns the memory to pGame->pMemoryPool.
 // @sourcefile .\UNIT\sunitproxy.cpp
 // 1.14d mac: 0028d036
-void __fastcall RemovePlayerProxyInventory(::SGAMEDATA * pGame, D2UnitStrc * pProxyUnit, D2UnitStrc * pPlayerUnit) {
+void __fastcall RemovePlayerProxyInventory(::SGAMEDATA * pGame, ::UNIT * pProxyUnit, ::UNIT * pPlayerUnit) {
     int nPlayerUnitId;
     ::SGAMEDATA* pGameTmp;
     if (!pProxyUnit) {
@@ -1246,7 +1247,7 @@ using ::D2Common::Units::GetClassId;
 // Refreshes all NPC proxies that belong to act nAct. When bResult==0 and 240 s have elapsed since last update, marks the proxy dirty. When bResult!=0, verifies the backing live monster still exists with the correct class; if not, resets the proxy inventory; if yes and no AI-counted monsters remain, resets via ResetNpcProxy; otherwise marks proxy dirty. Iterates pGame->pNpcControl->pNpc using GetTickCount for time checks.
 // 1.14d mac: 0028c553
 void __stdcall UpdateNpcProxiesForAct(::SGAMEDATA * pGame, char nAct, BOOL bResult) {
-    D2UnitStrc* pLiveUnit;
+    ::UNIT* pLiveUnit;
     D2MonsterAiStrc* pMonAi;
     int32_t nMonsterCount;
     D2GameNpcControlStrc* pNpcControl = pGame->pNpcControl;
@@ -1292,7 +1293,7 @@ void __stdcall UpdateNpcProxiesForAct(::SGAMEDATA * pGame, char nAct, BOOL bResu
 
 // Called when a player enters an act town level. For the town level (eLevel), counts the players already in that level (IterateAllUnits walks pUnitList[0], the player list) and updates the NPC proxy table for the corresponding act (acts I–V). For the destination level (eLevelIdTwo), fills the intro-NPC packet for the act; also force-starts Act I quest 4, The Search for Cain (A1Q4::ForceStartQuest, a1q4.cpp), when entering Lut Gholein.
 // 1.14d mac: 0028c367
-void __fastcall IterateNpcIntroUnits(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2LevelId eLevel, eD2LevelId eLevelIdTwo) {
+void __fastcall IterateNpcIntroUnits(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2LevelId eLevel, eD2LevelId eLevelIdTwo) {
     D2LevelPlayerCountArgStrc sArgs;
     sArgs.eLevelId = eLevel;
     sArgs.nCount = 0;
@@ -1336,14 +1337,14 @@ void __fastcall IterateNpcIntroUnits(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD
 }
 
 // 1.14d mac: 0028c688
-void __fastcall OnClientRemoved(::SGAMEDATA * pGame, D2UnitStrc * pPlayer) {
+void __fastcall OnClientRemoved(::SGAMEDATA * pGame, ::UNIT * pPlayer) {
     D2LevelPlayerCountArgStrc sArgs;
     char nActByte;
     if (pGame->nGameType == SGAMETYPE_SINGLEPLAYER) {
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pPlayer);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pPlayer);
     if (!pRoom) {
       return;
     }
@@ -1372,7 +1373,7 @@ void __fastcall OnClientRemoved(::SGAMEDATA * pGame, D2UnitStrc * pPlayer) {
 }
 
 // 1.14d mac: 0028c9b3
-void __fastcall SendProxyItemsToClient(::SGAMEDATA * pGame, D2UnitStrc * pNpc, D2UnitStrc * pPlayer, D2ClientStrc * pClient) {
+void __fastcall SendProxyItemsToClient(::SGAMEDATA * pGame, ::UNIT * pNpc, ::UNIT * pPlayer, SCLIENT * pClient) {
     SendUpdatedItemsToClient(pGame, pNpc, pClient, nullptr);
     D2InventoryStrc* pInventory = GetPlayerProxyInventory(pGame, pPlayer, pNpc);
     if (!pInventory) {

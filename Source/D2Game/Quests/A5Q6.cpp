@@ -18,6 +18,8 @@
 #include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
+#include "Source/D2Headers/D2OriginalLimits.h"
+#include "Source/D2Headers/D2OriginalModes.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -34,11 +36,11 @@ static_assert(sizeof(void*) != 4 || sizeof(::D2QuestDataA5Q6Strc) == 0xa8, "D2_N
 
 #ifndef RECON_FPTD_fpExecuteOnUnitFunction
 #define RECON_FPTD_fpExecuteOnUnitFunction
-typedef BOOL (__fastcall *fpExecuteOnUnitFunction)(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg);
+typedef BOOL (__fastcall *fpExecuteOnUnitFunction)(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg);
 #endif
 #ifndef RECON_FPTD_QUESTACTIVE
 #define RECON_FPTD_QUESTACTIVE
-typedef bool (__fastcall *QUESTACTIVE)(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx);
+typedef bool (__fastcall *QUESTACTIVE)(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, ::UNIT * pUnit, D2BitBufferStrc * pBitBuffer, ::UNIT * pUnitEx);
 #endif
 
 namespace D2Game::Quests::QUESTS::A5Q6 {
@@ -46,11 +48,11 @@ namespace D2Game::Quests::QUESTS::A5Q6 {
 // A5Q6 Eve of Destruction (final quest: kill Baal in the Worldstone Chamber). [orig: BaalsDeathNotificator]
 // Per-player iterate callback: pushes the quest UI/journal update (quest id 0x24) to a player IF their record is in a "Baal dealt with" state. Sends update only when quest is Completed OR FinishedInPreviousGame, but NOT yet flagged JustCompleted and NOT CannotCompleteQuestInGame; otherwise returns without sending. Used to sync Baal-death quest bits to clients.
 // 1.14d mac: 00243b98
-BOOL __fastcall SendQuestBitsIfNeeded(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall SendQuestBitsIfNeeded(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     BOOL _bQuestState;
     bool bQuestState;
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     /* GetQuestState(QUEST_EveOfDestruction, 0=Completed) — Baal quest already
                          done? */ _bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_EveOfDestruction, QUESTSTATE_Completed);
     /* GetQuestState(QUEST_EveOfDestruction, 0xf=FinishedInPreviousGame) —
@@ -72,9 +74,9 @@ BOOL __fastcall SendQuestBitsIfNeeded(::SGAMEDATA * pGame, D2UnitStrc * pUnit, v
 
 // A5Q6 Eve of Destruction. Per-player iterate callback: if the player is in LEVEL_TheWorldstoneChamber, spawn object class 0x235 (a Baal tentacle / channel object) ~5 tiles away. Helper for Q36_Callback_02's Baal-fight setup.
 // 1.14d mac: 0024421f
-BOOL __fastcall CreateObject0x235Tentacle4(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
-    D2RoomStrc* pSpawnRoom;
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+BOOL __fastcall CreateObject0x235Tentacle4(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
+    ROOM* pSpawnRoom;
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return 0;
     }
@@ -87,7 +89,7 @@ BOOL __fastcall CreateObject0x235Tentacle4(::SGAMEDATA * pGame, D2UnitStrc * pUn
       pSpawnRoom = D2Common::Units::UnitGetRoom(pUnit);
       FindSpawnableLocation(pRoom, &ptSpawnPos, 5, 0x400, &pSpawnRoom, 0x12, 100);
       if (pSpawnRoom) {
-        UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0x235, ptSpawnPos.x, ptSpawnPos.y, pGame, pSpawnRoom, 1, 1, 0);
+        UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0x235, ptSpawnPos.x, ptSpawnPos.y, pGame, pSpawnRoom, 1, OBJECT_MODE_OPERATING, 0);
       }
 
       return 1;
@@ -110,10 +112,10 @@ void __fastcall NpcDeactivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
 
 // A5Q6 Eve of Destruction. Per-player iterate callback: drives the journal "in progress" sub-steps. If the player's quest is neither Completed(0) nor RewardAwaits(1), and they are in Act V, read the live quest nStateFlag: nStateFlag==2 -> set record state Step0x02; nStateFlag==3 -> set record state Step0x03. Mirrors the server-side quest progression flag into the player's saved quest record bits.
 // 1.14d mac: 00244150
-BOOL __fastcall SetStep0x2And0x3(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall SetStep0x2And0x3(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     bool bQuestState;
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_EveOfDestruction, QUESTSTATE_Completed);
     if (bResult == 1) {
       return 0;
@@ -125,17 +127,17 @@ BOOL __fastcall SetStep0x2And0x3(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void *
       return 0;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return 0;
     }
 
     eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-    if (eLevel == LEVEL_None) {
+    if (eLevel == LEVEL_ID_NONE) {
       return 0;
     }
 
-    eAct neAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
+    eAct neAct = D2Common::Drlg::DrlgGetActNum(eLevel);
     if (neAct != ACT_V) {
       return 0;
     }
@@ -161,22 +163,22 @@ BOOL __fastcall SetStep0x2And0x3(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void *
 void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     switch (pQuestArgs->sQuestArgs.sNpcMessage.nMessageIndex) {
       case 0x4ed2:
-        D2Common::QuestRecord::SetQuestState(GetQuestBitBuffer(pQuestData->pGame, pQuestArgs->pPlayer), pQuestData->nQuestIdReal, QUESTSTATE_Step0x04);
+        D2Common::QuestRecord::SetQuestState(GetQuestBitBuffer(pQuestData->pGame, pQuestArgs->pPlayer), pQuestData->eFilter, QUESTSTATE_Step0x04);
         break;
       case 0x4ed1:
-        D2Common::QuestRecord::SetQuestState(GetQuestBitBuffer(pQuestData->pGame, pQuestArgs->pPlayer), pQuestData->nQuestIdReal, QUESTSTATE_Step0x05);
+        D2Common::QuestRecord::SetQuestState(GetQuestBitBuffer(pQuestData->pGame, pQuestArgs->pPlayer), pQuestData->eFilter, QUESTSTATE_Step0x05);
         break;
       case 0x4ed3:
-        D2Common::QuestRecord::SetQuestState(GetQuestBitBuffer(pQuestData->pGame, pQuestArgs->pPlayer), pQuestData->nQuestIdReal, QUESTSTATE_Step0x06);
+        D2Common::QuestRecord::SetQuestState(GetQuestBitBuffer(pQuestData->pGame, pQuestArgs->pPlayer), pQuestData->eFilter, QUESTSTATE_Step0x06);
         break;
       case 0x4ecf:
-        D2Common::QuestRecord::SetQuestState(GetQuestBitBuffer(pQuestData->pGame, pQuestArgs->pPlayer), pQuestData->nQuestIdReal, QUESTSTATE_Step0x07);
+        D2Common::QuestRecord::SetQuestState(GetQuestBitBuffer(pQuestData->pGame, pQuestArgs->pPlayer), pQuestData->eFilter, QUESTSTATE_Step0x07);
         break;
       case 0x4ed4:
-        D2Common::QuestRecord::SetQuestState(GetQuestBitBuffer(pQuestData->pGame, pQuestArgs->pPlayer), pQuestData->nQuestIdReal, QUESTSTATE_Step0x08);
+        D2Common::QuestRecord::SetQuestState(GetQuestBitBuffer(pQuestData->pGame, pQuestArgs->pPlayer), pQuestData->eFilter, QUESTSTATE_Step0x08);
         break;
       case 0x4ed0:
-        D2Common::QuestRecord::SetQuestState(GetQuestBitBuffer(pQuestData->pGame, pQuestArgs->pPlayer), pQuestData->nQuestIdReal, QUESTSTATE_Step0x09);
+        D2Common::QuestRecord::SetQuestState(GetQuestBitBuffer(pQuestData->pGame, pQuestArgs->pPlayer), pQuestData->eFilter, QUESTSTATE_Step0x09);
         break;
     }
 }
@@ -207,7 +209,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
 
     if (D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_EveOfDestruction, QUESTSTATE_Completed)) {
       switch (nNpcId) {
-        case MonsterUnitLarzuk:
+        case MONSTERCLASS_LARZUK:
           if (!D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_EveOfDestruction, QUESTSTATE_Step0x04)) {
             AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNpcId, 2);
           } else if (D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_EveOfDestruction, QUESTSTATE_JustCompleted)) {
@@ -215,7 +217,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
           }
           break;
         case MonsterUnitDeckardCain6:
-          if (!D2Common::QuestRecord::GetQuestState(pQuestRecord, pQuestData->nQuestIdReal, QUESTSTATE_Step0x10)) {
+          if (!D2Common::QuestRecord::GetQuestState(pQuestRecord, pQuestData->eFilter, QUESTSTATE_Step0x10)) {
             if (!D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_EveOfDestruction, QUESTSTATE_Step0x05)) {
               AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNpcId, 4);
             } else if (D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_EveOfDestruction, QUESTSTATE_JustCompleted)) {
@@ -223,7 +225,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
             }
           }
           break;
-        case MonsterUnitMalah:
+        case MONSTERCLASS_MALAH:
           if (!D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_EveOfDestruction, QUESTSTATE_Step0x06)) {
             AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNpcId, 2);
           } else if (D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_EveOfDestruction, QUESTSTATE_JustCompleted)) {
@@ -235,14 +237,14 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
             AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNpcId, 2);
           }
           break;
-        case MonsterUnitQualkehk:
+        case MONSTERCLASS_QUALKEHK:
           if (!D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_EveOfDestruction, QUESTSTATE_Step0x08)) {
             AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNpcId, 2);
           } else if (D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_EveOfDestruction, QUESTSTATE_JustCompleted)) {
             AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNpcId, 3);
           }
           break;
-        case MonsterUnitDrehya1:
+        case MONSTERCLASS_DREHYA:
           if (!D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_EveOfDestruction, QUESTSTATE_Step0x09)) {
             AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNpcId, 2);
           } else if (D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_EveOfDestruction, QUESTSTATE_JustCompleted)) {
@@ -264,10 +266,10 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
 // A5Q6 Eve of Destruction. Party-member iterate callback (invoked via ExecuteFunctionForEveryPartyMember after Baal dies). For each party member in Act V whose quest is not already Completed(0)/RewardAwaits(1): set record Completed(0) + JustCompleted(0xd) and push client status 5 (act-complete). Spreads Baal-kill credit to the whole party.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a5q6.cpp
 // 1.14d mac: 00242a67
-void __fastcall SetCompleteForPartyMember(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+void __fastcall SetCompleteForPartyMember(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     bool bQuestState;
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_EveOfDestruction, QUESTSTATE_Completed);
     if (bResult == 1) {
       return;
@@ -279,17 +281,17 @@ void __fastcall SetCompleteForPartyMember(::SGAMEDATA * pGame, D2UnitStrc * pUni
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return;
     }
 
     eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-    if (eLevel == LEVEL_None) {
+    if (eLevel == LEVEL_ID_NONE) {
       return;
     }
 
-    eAct neAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
+    eAct neAct = D2Common::Drlg::DrlgGetActNum(eLevel);
     if (neAct != ACT_V) {
       return;
     }
@@ -297,7 +299,7 @@ void __fastcall SetCompleteForPartyMember(::SGAMEDATA * pGame, D2UnitStrc * pUni
     /* SetQuestState(QUEST_EveOfDestruction, 0=Completed) — mark party member's
                          Baal quest complete */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_EveOfDestruction, QUESTSTATE_Completed);
     /* SetQuestState(QUEST_EveOfDestruction, 0xd=JustCompleted) — trigger self-session completion FX/notify */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_EveOfDestruction, QUESTSTATE_JustCompleted);
-    GAME::Clients::SetClientStatus(UNIT::SUnit::UnitGetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q6.cpp", 0x180), 5, (uint32_t)pGame->nDifficulty);
+    GAME::Clients::SetClientStatus(UNIT::SUnit::UnitGetClientDebug(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q6.cpp", 0x180), 5, (uint32_t)pGame->bDifficultyLevel);
 }
 
 // A5Q6 Eve of Destruction (state-fn slot 0xa). Player-leaves cleanup: remove the player's GUID from both the quest's and the A5Q6-specific participant GUID lists (uses -1 if no player). Keeps the Baal-fight participant tracking consistent on disconnect/leave.
@@ -311,12 +313,12 @@ void __fastcall PlayerLeavesGameCallback(D2QuestDataStrc * pQuestData, D2QuestAr
 
 // A5Q6 Eve of Destruction. Marks one player's quest fully complete: set record JustCompleted(0xd) + Completed(0), push client status 5 (act-V complete), and bump a counter on the quest-specific data. Called from CheckWorldstoneChamber when a player is present in the Worldstone Chamber as Baal dies.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a5q6.cpp
-static void __stdcall sCompleteQuestAndSetStatus(D2UnitStrc * pUnit, ::SGAMEDATA * pGame, D2BitBufferStrc * pBitBuffer) {
+static void __stdcall sCompleteQuestAndSetStatus(::UNIT * pUnit, ::SGAMEDATA * pGame, D2BitBufferStrc * pBitBuffer) {
     /* SetQuestState(QUEST_EveOfDestruction, 0xd=JustCompleted) — fire self-session Baal-kill completion */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_EveOfDestruction, QUESTSTATE_JustCompleted);
     /* SetQuestState(QUEST_EveOfDestruction, 0=Completed) — mark Baal quest
                          permanently complete */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_EveOfDestruction, QUESTSTATE_Completed);
-    uint32_t nDifficulty = (uint32_t)pGame->nDifficulty;
-    D2ClientStrc* pClient = UNIT::SUnit::UnitGetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q6.cpp", 0x1a2);
+    uint32_t nDifficulty = (uint32_t)pGame->bDifficultyLevel;
+    SCLIENT* pClient = UNIT::SUnit::UnitGetClientDebug(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q6.cpp", 0x1a2);
     GAME::Clients::SetClientStatus(pClient, 5, nDifficulty);
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_EveOfDestruction);
     if (!pQuestData) {
@@ -328,7 +330,7 @@ static void __stdcall sCompleteQuestAndSetStatus(D2UnitStrc * pUnit, ::SGAMEDATA
 
 // A5Q6 Eve of Destruction. Per-player iterate callback: if this player's quest is JustCompleted(0xd), look up their party and propagate Baal-kill credit to every party member via ExecuteFunctionForEveryPartyMember(SetCompleteForPartyMember).
 // 1.14d mac: 0024444e
-BOOL __fastcall PropagateCompleteToParty(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall PropagateCompleteToParty(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     /* GetQuestState(QUEST_EveOfDestruction, 0xd=JustCompleted) — only propagate
                          to party if self player just killed Baal */ D2BitBufferStrc* pQuestRecord = GetQuestBitBuffer(pGame, pUnit);
     BOOL bIsJustCompleted = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_EveOfDestruction, QUESTSTATE_JustCompleted);
@@ -345,11 +347,11 @@ BOOL __fastcall PropagateCompleteToParty(::SGAMEDATA * pGame, D2UnitStrc * pUnit
 
 // A5Q6 Eve of Destruction. Per-player iterate callback: for any player whose quest is not RewardAwaits(1), set record CannotCompleteQuestInGame(0xe) and send the quest-state packet (quest 0x24). Marks players who were not present for the Baal kill so they can't re-complete it in this game instance.
 // 1.14d mac: 002444cb
-BOOL __fastcall SetCannotComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall SetCannotComplete(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     BOOL _bQuestState;
     bool bQuestState;
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     /* GetQuestState(QUEST_EveOfDestruction, ==1 RewardAwaits) — skip if reward
                          pending; else mark CannotComplete */ _bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_EveOfDestruction, QUESTSTATE_Completed);
     if (_bQuestState != 1) {
@@ -364,15 +366,15 @@ BOOL __fastcall SetCannotComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void 
 // A5Q6 Eve of Destruction. Per-player iterate callback: if the player's quest is JustCompleted(0xd), send the 0x5d quest-state packet (quest 0x24, byte2=2) and trigger the on-unit completion event/sound (0x53). Pushes the Baal-completion FX to the client.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a5q6.cpp
 // 1.14d mac: 0024453f
-BOOL __fastcall SendCompletionNotification(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall SendCompletionNotification(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     BOOL _bJustCompleted;
     bool bJustCompleted;
     /* GetQuestState(QUEST_EveOfDestruction, 0xd=JustCompleted) — only send
-                         completion FX/packet if just killed Baal */ D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pUnit)->pQuestRecord[pGame->nDifficulty];
+                         completion FX/packet if just killed Baal */ D2BitBufferStrc* pQuestRecord = D2Common::Units::UnitGetPlayerInfo(pUnit)->pQuestRecord[pGame->bDifficultyLevel];
     _bJustCompleted = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_EveOfDestruction, QUESTSTATE_JustCompleted);
     if (_bJustCompleted) {
-      D2ClientStrc* pClient;
-      pClient = UNIT::SUnit::UnitGetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q6.cpp", 0x1d8);
+      SCLIENT* pClient;
+      pClient = UNIT::SUnit::UnitGetClientDebug(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q6.cpp", 0x1d8);
       D2SCmdQuestAlertStrc abyQuestPacket;
       memset(&abyQuestPacket, 0, sizeof(abyQuestPacket));
       abyQuestPacket.nPacketId = ']';
@@ -387,24 +389,24 @@ BOOL __fastcall SendCompletionNotification(::SGAMEDATA * pGame, D2UnitStrc * pUn
 
 // A5Q6 Eve of Destruction. Per-player iterate callback (called as Baal dies): if the player is not yet Completed(0) AND is standing in LEVEL_TheWorldstoneChamber (level id 0x84) and is neither Completed nor RewardAwaits, call sCompleteQuestAndSetStatus to give them the kill. This is the "present at the Baal kill" credit check.
 // 1.14d mac: 002442fe
-BOOL __fastcall CheckWorldstoneChamber(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall CheckWorldstoneChamber(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     BOOL _bQuestState;
     bool bQuestState;
     D2BitBufferStrc* pBitBuffer;
     /* GetQuestState(QUEST_EveOfDestruction, 0=Completed) — bail if already
-                         complete */ D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pUnit)->pQuestRecord[pGame->nDifficulty];
+                         complete */ D2BitBufferStrc* pQuestRecord = D2Common::Units::UnitGetPlayerInfo(pUnit)->pQuestRecord[pGame->bDifficultyLevel];
     _bQuestState = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_EveOfDestruction, QUESTSTATE_Completed);
     if (_bQuestState == 1) {
       return 0;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return 0;
     }
 
-    D2UnitDataPlayerStrc* pPlayerData2 = D2Common::Units::GetPlayerData(pUnit);
-    D2BitBufferStrc* pBitBuffer_00 = pPlayerData2->pQuestRecord[pGame->nDifficulty];
+    D2UnitDataPlayerStrc* pPlayerData2 = D2Common::Units::UnitGetPlayerInfo(pUnit);
+    D2BitBufferStrc* pBitBuffer_00 = pPlayerData2->pQuestRecord[pGame->bDifficultyLevel];
     eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     /* GetQuestState(QUEST_EveOfDestruction, 0=Completed) — re-check in Worldstone
                          Chamber (lvl 0x84) before crediting */ if (eLevelId != LEVEL_TheWorldstoneChamber) {
@@ -438,8 +440,8 @@ void __fastcall CompleteQuestCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     bool bPlayerNotYetComplete;
     D2QuestDataA5Q6Strc* pA5Q6Data = pQuestData->pQuestSpecificData.pA5Q6;
     NotifyPlayersAboutEvent(pQuestData->pGame, 0x13);
-    if (pQuestData->bIsNotIntroduction != '\0') {
-      D2RoomStrc* pRoom;
+    if (pQuestData->bInThisGame != '\0') {
+      ROOM* pRoom;
       bPlayerNotYetComplete = false;
       pRoom = D2Common::Units::UnitGetRoom(pQuestArgs->pTarget);
       pA5Q6Data->pRoomTarget = (uint8_t*)pRoom;
@@ -449,7 +451,7 @@ void __fastcall CompleteQuestCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
 
       SetStateAndBroadcast(pQuestData, 4, nullptr, (::fpExecuteOnUnitFunction)SendQuestBitsIfNeeded, 1);
       if (pQuestArgs->pPlayer) {
-        if (pQuestData->bIsNotIntroduction != '\0') {
+        if (pQuestData->bInThisGame != '\0') {
           /* GetQuestState(QUEST_EveOfDestruction, 0=Completed) — track if the
                          triggering player had not yet completed (gates gold reward) */ D2BitBufferStrc* pQuestRecord = GetQuestBitBuffer(pQuestArgs->pGame, pQuestArgs->pPlayer);
           _bQuestCompleted = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_EveOfDestruction, QUESTSTATE_Completed);
@@ -464,7 +466,7 @@ void __fastcall CompleteQuestCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
         UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestArgs->pGame, 0, pQuestArgs->pTarget, (::fpExecuteOnUnitFunction)SetCannotComplete);
         UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestArgs->pGame, 0, pQuestArgs->pTarget, (::fpExecuteOnUnitFunction)SendCompletionNotification);
         if (bPlayerNotYetComplete) {
-          nBaseGold = (uint32_t)pQuestData->pGame->nDifficulty * 6000;
+          nBaseGold = (uint32_t)pQuestData->pGame->bDifficultyLevel * 6000;
           int nMinGold = nBaseGold + 0x5dc;
           nGoldCap = nBaseGold + 3000;
           if (nGoldCap >= 0xffff) {
@@ -484,8 +486,8 @@ void __fastcall CompleteQuestCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
       }
     }
 
-    D2UnitStrc* pTargetUnit = pQuestArgs->pTarget;
-    eD2UnitType eUnitType = UnitGetType(pTargetUnit);
+    ::UNIT* pTargetUnit = pQuestArgs->pTarget;
+    UNIT_TYPE eUnitType = UnitGetType(pTargetUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nPosY = pTargetUnit->pPath.pStaticPath->nPosY;
     } else if (pTargetUnit->pPath.pDynamicPath) {
@@ -495,7 +497,7 @@ void __fastcall CompleteQuestCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     }
 
     pTargetUnit = pQuestArgs->pTarget;
-    eD2UnitType eTargetUnitType = UnitGetType(pTargetUnit);
+    UNIT_TYPE eTargetUnitType = UnitGetType(pTargetUnit);
     if (eTargetUnitType == UNIT_OBJECT || (int)eTargetUnitType > 3 && (int)eTargetUnitType <= 5) {
       nPosX = pTargetUnit->pPath.pStaticPath->nPosX;
     } else if (pTargetUnit->pPath.pDynamicPath) {
@@ -504,25 +506,25 @@ void __fastcall CompleteQuestCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
       nPosX = 0;
     }
 
-    D2UnitStrc* pMissile = SKILLS::SkillsServer::CreateMissileAtTarget(pQuestArgs->pGame, pQuestArgs->pTarget, SKILL_Attack, 1, MISSILE_BaalfxControl, nPosX, nPosY);
+    ::UNIT* pMissile = SKILLS::SkillsServer::CreateMissileAtTarget(pQuestArgs->pGame, pQuestArgs->pTarget, SKILL_ATTACK, 1, MISSILE_BAALFXCONTROL, nPosX, nPosY);
     if (!pMissile) {
       return;
     }
 
-    D2RoomStrc* pRoom_00 = D2Common::Units::UnitGetRoom(pMissile);
+    ROOM* pRoom_00 = D2Common::Units::UnitGetRoom(pMissile);
     D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(pRoom_00, 0);
 }
 
 // A5Q6 Eve of Destruction. Sends the 0x50 "quest special" packet (quest 0x24) to a player's client, carrying the A5Q6-specific field (the randomly-rolled monster id from Objects_InitFn79). Used to sync the quest's special data to the client.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a5q6.cpp
 // 1.14d mac: 002440e6
-static void sSendQuestSpecialPacket(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+static void sSendQuestSpecialPacket(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     int nSendResult;
     D2SCmdQuestDataStrc sPacket;
 #if D2_HARDENED
     memset(&sPacket, 0, sizeof(sPacket));
 #endif
-    D2ClientStrc* pClient = UNIT::SUnit::UnitGetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q6.cpp", 0x243);
+    SCLIENT* pClient = UNIT::SUnit::UnitGetClientDebug(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q6.cpp", 0x243);
     sPacket.nPacketId = 'P';
     sPacket.nMessageType = 0x24;
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_EveOfDestruction);
@@ -532,7 +534,7 @@ static void sSendQuestSpecialPacket(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 
 // A5Q6 Eve of Destruction. Thin per-player iterate wrapper around sSendQuestSpecialPacket (sends the 0x50 quest-special packet to each player).
 // 1.14d mac: 00244026
-BOOL __fastcall SendQuestSpecialPacketCallback(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+BOOL __fastcall SendQuestSpecialPacketCallback(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     sSendQuestSpecialPacket(pGame, pUnit);
     return 0;
 }
@@ -554,13 +556,13 @@ void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
       if (pQuestData->nStateFlag == 2) {
         pBitBuffer = GetQuestBitBuffer(pQuestArgs->pGame, pQuestArgs->pPlayer);
         /* GetQuestState(QUEST_EveOfDestruction, ==1 Completed) — abort
-                         accept-progression if already done */ _bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Completed);
+                         accept-progression if already done */ _bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_Completed);
         if (_bQuestState == 1) {
           return;
         }
 
         /* GetQuestState(QUEST_EveOfDestruction, ==1 RewardAwaits) — abort
-                         accept-progression if reward pending */ _bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_RewardAwaits);
+                         accept-progression if reward pending */ _bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_RewardAwaits);
         if (_bQuestState == 1) {
           return;
         }
@@ -577,7 +579,7 @@ void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
     if (nIndex < 0x83) {
       return;
     }
-    if (pQuestData->bIsNotIntroduction != '\0' && pQuestData->nStateFlagPrev < 2) {
+    if (pQuestData->bInThisGame != '\0' && pQuestData->nStateFlagPrev < 2) {
       pQuestData->nQuestPacketFlags = '\0';
       SetStateAndBroadcast(pQuestData, 2, nullptr, (::fpExecuteOnUnitFunction)SendQuestBitsIfNeeded, 1);
     }
@@ -585,9 +587,9 @@ void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
     UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)SetStep0x2And0x3);
 }
 
-// A5Q6 Eve of Destruction. fpActiveFilter: returns true if the given NPC/monster class should currently offer this quest's gossip (a "!" indicator). True for the Ancients statues 0x219..0x21b once A5Q5 cleared them and Anya not yet transformed; or, once quest Completed, for act-V NPCs (0x1ff/0x200/0x201/0x203/0x208/0x209) whose corresponding journal Step bit (Step0x04..Step0x09) is NOT yet set — i.e. the player still has someone to talk to about Baal. Class 0x208 also suppressed once Step0x10 set.
+// A5Q6 Eve of Destruction. pActiveFilter: returns true if the given NPC/monster class should currently offer this quest's gossip (a "!" indicator). True for the Ancients statues 0x219..0x21b once A5Q5 cleared them and Anya not yet transformed; or, once quest Completed, for act-V NPCs (0x1ff/0x200/0x201/0x203/0x208/0x209) whose corresponding journal Step bit (Step0x04..Step0x09) is NOT yet set — i.e. the player still has someone to talk to about Baal. Class 0x208 also suppressed once Step0x10 set.
 // 1.14d mac: 00242b5f
-bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, eD2MonsterClassId nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx) {
+bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, eD2MonsterClassId nTargetClassId, ::UNIT * pUnit, D2BitBufferStrc * pBitBuffer, ::UNIT * pUnitEx) {
     if (nTargetClassId >= MonsterUnitAncientStatue1 && nTargetClassId <= MonsterUnitAncientStatue1 + 0x2) {
       D2QuestDataStrc* pA5Q5QuestData;
       pA5Q5QuestData = GetQuestDataByQuestNoInternal(pQuestData->pGame, QUESTINT_RiteOfPassage);
@@ -598,7 +600,7 @@ bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, eD2MonsterClassId nTa
 
     if (D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_EveOfDestruction, QUESTSTATE_Completed)) {
       switch (nTargetClassId) {
-        case MonsterUnitLarzuk:
+        case MONSTERCLASS_LARZUK:
           if (!D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_EveOfDestruction, QUESTSTATE_Step0x04)) {
             return true;
           }
@@ -612,7 +614,7 @@ bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, eD2MonsterClassId nTa
             return true;
           }
           break;
-        case MonsterUnitMalah:
+        case MONSTERCLASS_MALAH:
           if (!D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_EveOfDestruction, QUESTSTATE_Step0x06)) {
             return true;
           }
@@ -622,12 +624,12 @@ bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, eD2MonsterClassId nTa
             return true;
           }
           break;
-        case MonsterUnitQualkehk:
+        case MONSTERCLASS_QUALKEHK:
           if (!D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_EveOfDestruction, QUESTSTATE_Step0x08)) {
             return true;
           }
           break;
-        case MonsterUnitDrehya1:
+        case MONSTERCLASS_DREHYA:
           if (!D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_EveOfDestruction, QUESTSTATE_Step0x09)) {
             return true;
           }
@@ -638,11 +640,11 @@ bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, eD2MonsterClassId nTa
     return false;
 }
 
-// A5Q6 Eve of Destruction. fpSequenceFilter (linked to prerequisite QUEST_PrisonOfIce / Anya rescue). When this quest is active and not yet started (nStateFlag==0), latch bAnyaTransformed, force live nStateFlag=2, broadcast "in progress" (state 1), and push sub-steps to all players. Kicks the final quest into motion once Anya/prereq conditions are met.
+// A5Q6 Eve of Destruction. pSequence (linked to prerequisite QUEST_PrisonOfIce / Anya rescue). When this quest is active and not yet started (nStateFlag==0), latch bAnyaTransformed, force live nStateFlag=2, broadcast "in progress" (state 1), and push sub-steps to all players. Kicks the final quest into motion once Anya/prereq conditions are met.
 // 1.14d mac: 00243a8b
 bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
     D2QuestDataStrc* pA5Q6EveQuestData = GetQuestDataByQuestNoInternal(pQuestData->pGame, QUESTINT_EveOfDestruction);
-    if (pA5Q6EveQuestData->bIsNotIntroduction != '\0' && !pA5Q6EveQuestData->nStateFlag) {
+    if (pA5Q6EveQuestData->bInThisGame != '\0' && !pA5Q6EveQuestData->nStateFlag) {
       pA5Q6EveQuestData->pQuestSpecificData.pA5Q6->bAnyaTransformed = 1;
       pA5Q6EveQuestData->nStateFlag = 2;
       pA5Q6EveQuestData->nQuestPacketFlags = '\0';
@@ -659,16 +661,16 @@ void __fastcall PlayerJoinedGameCallback(D2QuestDataStrc * pQuestData, D2QuestAr
     BOOL _bQuestCompleted;
     bool bQuestCompleted;
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer);
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     /* GetQuestState(QUEST_EveOfDestruction, 0=Completed) — only set Step0x10 once
-                         quest complete */ _bQuestCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Completed);
+                         quest complete */ _bQuestCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_Completed);
     if (!_bQuestCompleted) {
       return;
     }
 
     /* SetQuestState(QUEST_EveOfDestruction, 0xa=Step0x10) — mark act-V completion
-                         acknowledged */ D2Common::QuestRecord::SetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Step0x10);
+                         acknowledged */ D2Common::QuestRecord::SetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_Step0x10);
 }
 
 // A5Q6 Eve of Destruction (state-fn slot 0xd). Quest-load / late-join reconciliation. If the player has NOT completed (not Completed, not FinishedInPreviousGame, not RewardAwaits) but has progressed (Step0x03 set, or Step0x02 -> mark bAnyaTransformed): restore live quest nStateFlag to 3 (in-progress). If already completed/finished: set Step0x10 and push client status 5 (act done). Reconstructs quest progression for a joining/loading player.
@@ -678,25 +680,25 @@ void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestA
     BOOL _bQuestState;
     bool bQuestState;
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer);
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     /* GetQuestState(QUEST_EveOfDestruction, 0=Completed) — if done, jump to set
-                         Step0x10 + status 5 */ _bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Completed);
+                         Step0x10 + status 5 */ _bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_Completed);
     /* GetQuestState(QUEST_EveOfDestruction, 0xf=FinishedInPreviousGame) — also
                          treat as done */ if (!_bQuestState) {
-      _bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_FinishedInPreviousGame);
+      _bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_FinishedInPreviousGame);
       if (!_bQuestState) {
         /* GetQuestState(QUEST_EveOfDestruction, 1=RewardAwaits) — if pending reward,
-                         stop (no in-progress restore) */ _bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_RewardAwaits);
+                         stop (no in-progress restore) */ _bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_RewardAwaits);
         if (_bQuestState == 1) {
           return;
         }
 
         /* GetQuestState(QUEST_EveOfDestruction, 3=Step0x03) — progressed: restore
-                         live nStateFlag=3 */ _bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Step0x03);
+                         live nStateFlag=3 */ _bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_Step0x03);
         if (_bQuestState != 1) {
           /* GetQuestState(QUEST_EveOfDestruction, 2=Step0x02) — quest-started: also
-                         restore + set bAnyaTransformed */ _bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Step0x02);
+                         restore + set bAnyaTransformed */ _bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_Step0x02);
           if (_bQuestState != 1) {
             return;
           }
@@ -711,34 +713,34 @@ void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestA
     }
 
     /* SetQuestState(QUEST_EveOfDestruction, 0xa=Step0x10) — final "left act V"
-                         bit for already-completed loader */ D2Common::QuestRecord::SetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Step0x10);
-    GAME::Clients::SetClientStatus(UNIT::SUnit::UnitGetClient(pQuestArgs->pPlayer, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q6.cpp", 0x2fe), 5, (uint32_t)pQuestData->pGame->nDifficulty);
+                         bit for already-completed loader */ D2Common::QuestRecord::SetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_Step0x10);
+    GAME::Clients::SetClientStatus(UNIT::SUnit::UnitGetClientDebug(pQuestArgs->pPlayer, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q6.cpp", 0x2fe), 5, (uint32_t)pQuestData->pGame->bDifficultyLevel);
 }
 
-// A5Q6 Eve of Destruction — quest INIT (nInitNo=4). Allocates the 0xa8-byte A5Q6 quest-specific struct, wires up the state-handler vtable (slots: 0=Callback_00 gossip, 2=Callback_02 tentacle, 3=Callback_03 accept, 8=Callback_08 Baal death, 0xa=Callback_10 leave, 0xb=Callback_11 dialog, 0xd=Callback_13 load, 0xe=Callback_14), sets the act-V NPC gossip table (monstats 0x1ff/0x208/0x201/0x203/0x200), nQuestIdReal=QUEST_EveOfDestruction, fpActiveFilter=ActiveFilter, fpSequenceFilter=SequenceFilter, nSequenceQuestId=QUEST_PrisonOfIce. Zeroes the struct + GUID list.
+// A5Q6 Eve of Destruction — quest INIT (nInitNo=4). Allocates the 0xa8-byte A5Q6 quest-specific struct, wires up the state-handler vtable (slots: 0=Callback_00 gossip, 2=Callback_02 tentacle, 3=Callback_03 accept, 8=Callback_08 Baal death, 0xa=Callback_10 leave, 0xb=Callback_11 dialog, 0xd=Callback_13 load, 0xe=Callback_14), sets the act-V NPC gossip table (monstats 0x1ff/0x208/0x201/0x203/0x200), nQuestIdReal=QUEST_EveOfDestruction, pActiveFilter=ActiveFilter, pSequence=SequenceFilter, nSequenceQuestId=QUEST_PrisonOfIce. Zeroes the struct + GUID list.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a5q6.cpp
 // 1.14d mac: 00242c98
 void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     memset(&pQuestData->sStateFunctions, 0, sizeof(pQuestData->sStateFunctions));
     ::SGAMEDATA* pGame = pQuestData->pGame;
-    pQuestData->sStateFunctions.fpQuestStateHandler[10] = PlayerLeavesGameCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[3] = ChangedLevelCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[8] = CompleteQuestCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0] = NpcActivateCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[2] = NpcDeactivateCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xb] = ScrollMessageCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xd] = PlayerStartedGameCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xe] = PlayerJoinedGameCallback;
+    pQuestData->sStateFunctions.pCallback[10] = PlayerLeavesGameCallback;
+    pQuestData->sStateFunctions.pCallback[QUESTCALLBACK_CHANGEDLEVEL] = ChangedLevelCallback;
+    pQuestData->sStateFunctions.pCallback[8] = CompleteQuestCallback;
+    pQuestData->sStateFunctions.pCallback[0] = NpcActivateCallback;
+    pQuestData->sStateFunctions.pCallback[2] = NpcDeactivateCallback;
+    pQuestData->sStateFunctions.pCallback[0xb] = ScrollMessageCallback;
+    pQuestData->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERSTARTEDGAME] = PlayerStartedGameCallback;
+    pQuestData->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERJOINEDGAME] = PlayerJoinedGameCallback;
     pQuestData->pNpcMessages = A5Q6::aNpcGossipData;
     pQuestData->bIsActive = '\x01';
     pQuestData->nStateFlag = 0;
     D2QuestDataA5Q6Strc* pQuestSpecificData = D2_NEW_POOL_AT(pGame->pMemoryPool, D2QuestDataA5Q6Strc, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q6.cpp", 0x329);
     pQuestData->pQuestSpecificData.pA5Q6 = pQuestSpecificData;
-    pQuestData->nQuestIdReal = QUEST_EveOfDestruction;
-    pQuestData->fpStatusFilter = 0;
+    pQuestData->eFilter = QUEST_EveOfDestruction;
+    pQuestData->pStatusFilter = 0;
     pQuestData->nInitNo = 4;
-    pQuestData->fpActiveFilter = (QUESTACTIVE)ActiveFilter;
-    pQuestData->fpSequenceFilter = SequenceFilter;
+    pQuestData->pActiveFilter = (QUESTACTIVE)ActiveFilter;
+    pQuestData->pSequence = SequenceFilter;
     pQuestData->nSequenceQuestId = QUEST_PrisonOfIce;
     memset(pQuestSpecificData, 0, sizeof(*pQuestSpecificData));
     SetPlayerCountToZero(&pQuestSpecificData->sQuestGUID);
@@ -755,7 +757,7 @@ void __fastcall SetFlagToOpenedStairs(::SGAMEDATA * pGame) {
     }
 
     pQuestData->pQuestSpecificData.pA5Q6->bAcceptedQuest = 1;
-    if (!(pQuestData->bIsNotIntroduction != '\0' && pQuestData->nStateFlagPrev < 3)) {
+    if (!(pQuestData->bInThisGame != '\0' && pQuestData->nStateFlagPrev < 3)) {
       return;
     }
 
@@ -790,7 +792,7 @@ BOOL __fastcall OperateFuncWorldstoneLevelTransition(D2ObjectOperateFnArg * pOpe
       return 0;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pOperation->pAttacker);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pOperation->hPlayer);
     if (!pRoom) {
       return 0;
     }
@@ -798,11 +800,11 @@ BOOL __fastcall OperateFuncWorldstoneLevelTransition(D2ObjectOperateFnArg * pOpe
     eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     if (eLevelId == LEVEL_ThroneOfDestruction) {
       if (pQuestData->pQuestSpecificData.pA5Q6->bAcceptedQuest == 1) {
-        GAME::Level::InitLevel(pOperation->sArg.pGame, pOperation->pAttacker, LEVEL_TheWorldstoneChamber, 0xb);
+        GAME::Level::InitLevel(pOperation->sArg.pGame, pOperation->hPlayer, LEVEL_TheWorldstoneChamber, 0xb);
         return 0;
       }
     } else {
-      GAME::Level::InitLevel(pOperation->sArg.pGame, pOperation->pAttacker, LEVEL_ThroneOfDestruction, 0);
+      GAME::Level::InitLevel(pOperation->sArg.pGame, pOperation->hPlayer, LEVEL_ThroneOfDestruction, 0);
     }
 
     return 0;
@@ -829,28 +831,28 @@ BOOL __fastcall OperateFuncTyraelPortalToEnd(D2ObjectOperateFnArg * pOperation) 
     }
 
     ::SGAMEDATA* pGame = pOperation->sArg.pGame;
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pOperation->pAttacker);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pOperation->hPlayer);
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bJustCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_EveOfDestruction, QUESTSTATE_JustCompleted);
     if (bJustCompleted) {
-      D2ClientStrc* pClient;
-      GAME::Level::InitLevel(pOperation->sArg.pGame, pOperation->pAttacker, LEVEL_Harrogath, 0);
-      pClient = UNIT::SUnit::UnitGetClient(pOperation->pAttacker, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q6.cpp", 0x39b);
-      pPlayerData = D2Common::Units::GetPlayerData(pOperation->pAttacker);
+      SCLIENT* pClient;
+      GAME::Level::InitLevel(pOperation->sArg.pGame, pOperation->hPlayer, LEVEL_Harrogath, 0);
+      pClient = UNIT::SUnit::UnitGetClientDebug(pOperation->hPlayer, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q6.cpp", 0x39b);
+      pPlayerData = D2Common::Units::UnitGetPlayerInfo(pOperation->hPlayer);
       GAME::Server::SendSaveFileToClient(pQuestData->pGame);
       if (pClient) {
-        nTradeTick = PLAYER::Player::GetPlayerTradeTickOrBusy(pOperation->pAttacker);
+        nTradeTick = PLAYER::Player::GetPlayerTradeTickOrBusy(pOperation->hPlayer);
         if (!nTradeTick) {
-          UNIT::SUnit::ClearInteractInfo(pOperation->pAttacker);
-          pPlayerData->bCutscenePending = 1;
+          UNIT::SUnit::ClearInteractInfo(pOperation->hPlayer);
+          pPlayerData->bBusy = 1;
           GAME::SCmd::SendCanGoToAct(pClient, 7);
           /* SetQuestState(QUEST_EveOfDestruction, 0xa=Step0x10) — mark "returned to
-                         town via Tyrael's portal" */ D2Common::QuestRecord::SetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Step0x10);
+                         town via Tyrael's portal" */ D2Common::QuestRecord::SetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_Step0x10);
           return 0;
         }
       }
     } else {
-      UNIT::SUnit::InitUpdateEventAttachEventSound(pOperation->pAttacker, 0x13, pOperation->pAttacker);
+      UNIT::SUnit::InitUpdateEventAttachEventSound(pOperation->hPlayer, 0x13, pOperation->hPlayer);
     }
 
     return 0;
@@ -868,7 +870,7 @@ void __fastcall InitFuncZoo(D2ObjectInitFnArg * pInitArg) {
     }
 
     int nAttempt = 0;
-    int nMonStatsSize = D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize;
+    int nMonStatsSize = D2Common::ITEMS::Items::sgptDataTable->nMonsterStats;
     while (!pA5Q6Data->bZooInitialized) {
       if (nAttempt >= 10) {
         break;
@@ -879,7 +881,7 @@ void __fastcall InitFuncZoo(D2ObjectInitFnArg * pInitArg) {
       D2MonStatsTxt* pMonStatsTxt = MonStatsGetLine(pA5Q6Data->nZooMonsterId);
       int bZoo = 0;
       if (pMonStatsTxt) {
-        bZoo = pMonStatsTxt->aFlagBytes[2] & Fog::BitBuffer::gadwBitMasks[6];
+        bZoo = pMonStatsTxt->aFlagBytes[2] & Fog::BitBuffer::gdwBitMasks[6];
       }
 
       if (bZoo) {
@@ -899,9 +901,9 @@ void __fastcall InitFuncZoo(D2ObjectInitFnArg * pInitArg) {
 
 // A5Q6 Eve of Destruction. Spawns Tyrael (monster class 0x209... note: 0x209 here is the spawned NPC) as a Neutral monster ~5 tiles from the given unit in the Worldstone Chamber. Tyrael appears after Baal's death to open the portal home.
 // 1.14d mac: 0024403e
-void __fastcall SpawnTyrael(::SGAMEDATA * pGame, D2RoomStrc * pRoom, D2UnitStrc * pUnit) {
+void __fastcall SpawnTyrael(::SGAMEDATA * pGame, ROOM * pRoom, ::UNIT * pUnit) {
     POINT ptCoords;
-    D2RoomStrc* pSpawnRoom = 0;
+    ROOM* pSpawnRoom = 0;
     D2Common::Units::GetCoords(pUnit, &ptCoords);
     ptCoords.x += -5;
     ptCoords.y += -5;
@@ -910,7 +912,7 @@ void __fastcall SpawnTyrael(::SGAMEDATA * pGame, D2RoomStrc * pRoom, D2UnitStrc 
       return;
     }
 
-    Monster::Create::SpawnMonsterAtRoomPos(pGame, pSpawnRoom, ptCoords.x, ptCoords.y, 0x209, eD2MonsterAnimMode_ns::Neutral, 4, 0x42);
+    Monster::Create::SpawnMonsterAtRoomPos(pGame, pSpawnRoom, ptCoords.x, ptCoords.y, 0x209, MMODE_NEUTRAL, 4, 0x42);
 }
 
 } // namespace D2Game::Quests::QUESTS::A5Q6

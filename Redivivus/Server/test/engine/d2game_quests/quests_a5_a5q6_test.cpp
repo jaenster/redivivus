@@ -10,6 +10,7 @@
 
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 #include "Source/D2Game/Quests/A5Q6.h"
+#include "Source/D2Headers/D2OriginalModes.h"
 
 using namespace D2GamePlayersQuestTest;
 using namespace d2game_quests_a5;
@@ -22,7 +23,7 @@ D2QuestDataStrc * Eve(::SGAMEDATA * pGame) {
     return Quest(pGame, QUESTINT_EveOfDestruction);
 }
 
-D2ObjectInitFnArg InitArg(TestPlayer & t, D2UnitStrc * pObject) {
+D2ObjectInitFnArg InitArg(TestPlayer & t, UNIT * pObject) {
     D2ObjectInitFnArg tArg;
     memset(&tArg, 0, sizeof(tArg));
     tArg.pGame = t.pGame;
@@ -31,9 +32,9 @@ D2ObjectInitFnArg InitArg(TestPlayer & t, D2UnitStrc * pObject) {
     return tArg;
 }
 
-D2UnitStrc * MakeObject(TestPlayer & t, int nClass) {
-    return D2Game::UNIT::SUnit::CreateUnit(UNIT_OBJECT, nClass, D2Common::Units::GetXPosFromDynamicPathUnit(t.pUnit) + 4,
-                                           D2Common::Units::GetYPosFromDynamicPathUnit(t.pUnit) + 4, t.pGame,
+UNIT * MakeObject(TestPlayer & t, int nClass) {
+    return D2Game::UNIT::SUnit::CreateUnit(UNIT_OBJECT, nClass, D2Common::Units::UnitGetGameX(t.pUnit) + 4,
+                                           D2Common::Units::UnitGetGameY(t.pUnit) + 4, t.pGame,
                                            D2Common::Units::UnitGetRoom(t.pUnit), 1, 0, 0);
 }
 
@@ -63,7 +64,7 @@ TEST_CASE("quests: A5Q6 filters, the rejoin restore and the descent flag") {
     D2QuestDataA5Q6Strc * pBlock = pQuest->pQuestSpecificData.pA5Q6;
     D2QuestDataA5Q5Strc * pRite = Quest(pGame, QUESTINT_RiteOfPassage)->pQuestSpecificData.pA5Q5;
     D2BitBufferStrc * pRecord = Record(*p);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
 
     // ActiveFilter, the statues: the Ancients beaten (spawned, none alive), state 1, Anya not yet changed.
     pRite->bAncientsSpawned = 1;
@@ -80,7 +81,7 @@ TEST_CASE("quests: A5Q6 filters, the rejoin restore and the descent flag") {
     pRite->bAncientsSpawned = 0;
     CHECK_FALSE(A5Q6::ActiveFilter(pQuest, MonsterUnitAncientStatue2, p->pUnit, pRecord, nullptr));
     // Not Completed: no townsfolk.
-    CHECK_FALSE(A5Q6::ActiveFilter(pQuest, MonsterUnitLarzuk, p->pUnit, pRecord, nullptr));
+    CHECK_FALSE(A5Q6::ActiveFilter(pQuest, MONSTERCLASS_LARZUK, p->pUnit, pRecord, nullptr));
     // Completed: each npc until its own step (Larzuk 4, Cain 5 unless Step0x10, Malah 6, Tyrael 7,
     // Qual-Kehk 8, Anya 9).
     Set(pRecord, QUEST_EveOfDestruction, QUESTSTATE_Completed);
@@ -89,8 +90,8 @@ TEST_CASE("quests: A5Q6 filters, the rejoin restore and the descent flag") {
         eD2QuestState eStep;
     };
     const Npc aNpcs[6] = {
-        {MonsterUnitLarzuk, QUESTSTATE_Step0x04},  {MonsterUnitDeckardCain6, QUESTSTATE_Step0x05}, {MonsterUnitMalah, QUESTSTATE_Step0x06},
-        {MonsterUnitTyrael3, QUESTSTATE_Step0x07}, {MonsterUnitQualkehk, QUESTSTATE_Step0x08},     {MonsterUnitDrehya1, QUESTSTATE_Step0x09},
+        {MONSTERCLASS_LARZUK, QUESTSTATE_Step0x04},  {MonsterUnitDeckardCain6, QUESTSTATE_Step0x05}, {MONSTERCLASS_MALAH, QUESTSTATE_Step0x06},
+        {MonsterUnitTyrael3, QUESTSTATE_Step0x07}, {MONSTERCLASS_QUALKEHK, QUESTSTATE_Step0x08},     {MONSTERCLASS_DREHYA, QUESTSTATE_Step0x09},
     };
     for (const Npc & n : aNpcs) {
         CHECK(A5Q6::ActiveFilter(pQuest, n.nClass, p->pUnit, pRecord, nullptr));
@@ -100,7 +101,7 @@ TEST_CASE("quests: A5Q6 filters, the rejoin restore and the descent flag") {
     D2Common::QuestRecord::UnsetQuestState(pRecord, QUEST_EveOfDestruction, QUESTSTATE_Step0x05);
     Set(pRecord, QUEST_EveOfDestruction, QUESTSTATE_Step0x10);
     CHECK_FALSE(A5Q6::ActiveFilter(pQuest, MonsterUnitDeckardCain6, p->pUnit, pRecord, nullptr));
-    CHECK_FALSE(A5Q6::ActiveFilter(pQuest, MonsterUnitTown, p->pUnit, pRecord, nullptr));
+    CHECK_FALSE(A5Q6::ActiveFilter(pQuest, MONSTERCLASS_NIHLATHAK_TOWN, p->pUnit, pRecord, nullptr));
     ClearQuest(pRecord, QUEST_EveOfDestruction);
 
     // SequenceFilter: open at state 0 -> Anya changed, state 2, journal 1, Step0x02; always true.
@@ -184,11 +185,11 @@ TEST_CASE("quests: A5Q6 filters, the rejoin restore and the descent flag") {
     CHECK(pBlock->bAcceptedQuest == 1);
     CHECK(pQuest->nStateFlagPrev == 3);
     CHECK(A5Q6::IsBaalAlive(pGame) == 0);
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     pQuest->nStateFlagPrev = 1;
     A5Q6::SetFlagToOpenedStairs(pGame);
     CHECK(pQuest->nStateFlagPrev == 1);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
 
     // SendQuestBitsIfNeeded: the 0x5D of quest 0x24 unless done earlier without fresh news.
     p->Drain();
@@ -242,7 +243,7 @@ TEST_CASE("quests: A5Q6 gossip rows, the town lines and the level changes") {
     REQUIRE(tQual.Get() != nullptr);
     REQUIRE(tAnya.Get() != nullptr);
     REQUIRE(tStatue.Get() != nullptr);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
 
     // The statue: row 3 once the Ancients are beaten, at state 1 before Anya changes or state 2 after.
     // The A5Q6 gossip table has no statue rows (InitData: 0x1ff/0x208/0x201/0x203/0x200), so the row is
@@ -287,7 +288,7 @@ TEST_CASE("quests: A5Q6 gossip rows, the town lines and the level changes") {
     // Anya 3, Cain 5, Tyrael 2); step set without JustCompleted -> nothing; step missing -> the "first"
     // row (2, Cain 4). Cain says nothing at all once Step0x10 is set.
     struct Npc {
-        D2UnitStrc * pNpc;
+        UNIT * pNpc;
         int16_t nClass;
         eD2QuestState eStep;
         int nFirst;
@@ -391,7 +392,7 @@ TEST_CASE("quests: A5Q6 Baal's death locks out the absent and credits the party"
     ScopedNpc tVictim(*pA, kQualKehk);
     REQUIRE(tVictim.Get() != nullptr);
     PortalFlagReset tFlag(D2Common::Units::UnitGetRoom(tVictim.Get()));
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
 
     // A's record already Completed, B just completed (party credit spreads from B), the far player not.
     // The kill: event 0x13 (0x89), the room stored, journal 4, nobody in the chamber, so no gold; every
@@ -424,18 +425,18 @@ TEST_CASE("quests: A5Q6 Baal's death locks out the absent and credits the party"
     CHECK(HasAlert(pB->Drain(), 0x24, 2));
     CHECK_FALSE(Has(pRecA, QUEST_EveOfDestruction, QUESTSTATE_CannotCompleteQuestInGame));
     bool bFx = false;
-    for (D2UnitStrc * pMissile : NewUnits(pGame, UNIT_MISSILE, aMissiles)) {
-        bFx = bFx || UnitGetClass(pMissile) == MISSILE_BaalfxControl;
+    for (UNIT * pMissile : NewUnits(pGame, UNIT_MISSILE, aMissiles)) {
+        bFx = bFx || UnitGetClass(pMissile) == MISSILE_BAALFXCONTROL;
     }
     CHECK(bFx);
 
     // Closed quest: only the event and the missile; the state stays.
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     pQuest->nStateFlag = 3;
     D2QuestArgStrc tKill2 = MakeArg(pGame, 8, pA->pUnit, tVictim.Get());
     A5Q6::CompleteQuestCallback(pQuest, &tKill2);
     CHECK(pQuest->nStateFlag == 3);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     // No killer: journal 4 and state 5 but no player passes.
     pQuest->nStateFlagPrev = 3;
     ClearQuest(Record(tFar), QUEST_EveOfDestruction);
@@ -486,18 +487,18 @@ TEST_CASE("quests: A5Q6 the Worldstone objects, the zoo roll and Tyrael's arriva
     ::SGAMEDATA * pGame = p->pGame;
     D2QuestDataStrc * pQuest = Eve(pGame);
     D2QuestDataA5Q6Strc * pBlock = pQuest->pQuestSpecificData.pA5Q6;
-    D2UnitStrc * pObject = MakeObject(*p, 0x1db);
+    UNIT * pObject = MakeObject(*p, 0x1db);
     REQUIRE(pObject != nullptr);
     D2ObjectInitFnArg tInit = InitArg(*p, pObject);
 
     // Baal's portal and the last portal take their stored mode once, then store 2.
     pBlock->nBaalPortalObjectMode = 1;
     A5Q6::InitFuncBaalsPortal(&tInit);
-    CHECK(UnitGetMode(pObject) == 1);
+    CHECK(UnitGetMode(pObject) == OBJECT_MODE_OPERATING);
     CHECK(pBlock->nBaalPortalObjectMode == 2);
     pBlock->nLastPortalObjectMode = 0;
     A5Q6::InitFuncLastPortal(&tInit);
-    CHECK(UnitGetMode(pObject) == 0);
+    CHECK(UnitGetMode(pObject) == OBJECT_MODE_NEUTRAL);
     CHECK(pBlock->nLastPortalObjectMode == 2);
 
     // Tyrael's portal: not open (mode != 2) -> nothing; open without JustCompleted -> the locked sound
@@ -505,8 +506,8 @@ TEST_CASE("quests: A5Q6 the Worldstone objects, the zoo roll and Tyrael's arriva
     D2ObjectOperateFnArg tOp;
     memset(&tOp, 0, sizeof(tOp));
     tOp.sArg.pGame = pGame;
-    tOp.sArg.pVictim = pObject;
-    tOp.pAttacker = p->pUnit;
+    tOp.sArg.hObject = pObject;
+    tOp.hPlayer = p->pUnit;
     tOp.nObjectClassId = UnitGetClass(pObject);
     pBlock->nLastPortalObjectMode = 1;
     CHECK(A5Q6::OperateFuncTyraelPortalToEnd(&tOp) == 0);
@@ -525,11 +526,11 @@ TEST_CASE("quests: A5Q6 the Worldstone objects, the zoo roll and Tyrael's arriva
     CHECK(pBlock->bZooInitialized == 1);
     const int32_t nZoo = pBlock->nZooMonsterId;
     CHECK(nZoo >= 0);
-    CHECK(nZoo < (int32_t)D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize);
+    CHECK(nZoo < (int32_t)D2Common::ITEMS::Items::sgptDataTable->nMonsterStats);
     if (nZoo > 0) {
         D2MonStatsTxt * pLine = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(nZoo);
         REQUIRE(pLine != nullptr);
-        CHECK((pLine->aFlagBytes[2] & Fog::BitBuffer::gadwBitMasks[6]) != 0);
+        CHECK((pLine->aFlagBytes[2] & Fog::BitBuffer::gdwBitMasks[6]) != 0);
     }
     CHECK(HasSpecial(p->Drain(), (uint16_t)nZoo));
     A5Q6::InitFuncZoo(&tInit);
@@ -539,9 +540,9 @@ TEST_CASE("quests: A5Q6 the Worldstone objects, the zoo roll and Tyrael's arriva
     // Tyrael (0x209) appears in neutral mode about 5 tiles up-left of the unit.
     const std::vector<uint32_t> aMonsters = D2GamePlayersTest::UnitGuids(pGame, UNIT_MONSTER);
     A5Q6::SpawnTyrael(pGame, D2Common::Units::UnitGetRoom(p->pUnit), p->pUnit);
-    std::vector<D2UnitStrc *> aNew = NewUnits(pGame, UNIT_MONSTER, aMonsters);
+    std::vector<UNIT *> aNew = NewUnits(pGame, UNIT_MONSTER, aMonsters);
     bool bTyrael = false;
-    for (D2UnitStrc * pMonster : aNew) {
+    for (UNIT * pMonster : aNew) {
         bTyrael = bTyrael || UnitGetClass(pMonster) == kTyrael;
     }
     CHECK(bTyrael);

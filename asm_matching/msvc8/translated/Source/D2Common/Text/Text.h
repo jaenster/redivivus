@@ -57,11 +57,11 @@ int32_t __stdcall CountMessagesOfType2(struct D2SCmdPresetTalkMessageListStrc * 
 uint16_t __stdcall GetMessageByIndex(struct D2SCmdPresetTalkMessageListStrc * pMsgList, int32_t nTargetIndex);
 uint16_t __stdcall OverheadGetMessageType0(struct D2SCmdPresetTalkMessageListStrc * pGSPacketSrv0x27_Text, int32_t nIndex);
 uint16_t __stdcall OverheadGetMessageType1(struct D2SCmdPresetTalkMessageListStrc * pGSPacketSrv0x27_Text, int32_t nTargetIndex);
-void __stdcall BuildPacket0x27Messages(struct D2SCmdPresetTalkMessageListStrc * pTxtMsg, uint8_t * pOutMessageData);
+void __stdcall BuildPacket0x27Messages(struct D2SCmdPresetTalkMessageListStrc * pTextHead, uint8_t * pOutMessageData);
 // @sourcefile .\Text\Text.cpp
-void __stdcall StoreMessages(struct D2SCmdPresetTalkMessageListStrc * pGSPacketSrv0x27_Text, uint8_t * pPacketData);
+void __stdcall StoreMessages(struct D2SCmdPresetTalkMessageListStrc * pTextHead, uint8_t * pPacketData);
 // @sourcefile .\Text\Text.cpp
-void __stdcall SortMessageList(struct D2SCmdPresetTalkMessageListStrc * pGSPacketSrv0x27_Text);
+void __stdcall SortMessageList(struct D2SCmdPresetTalkMessageListStrc * pTextHead);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
 // @sourcefile .\Text\Text.cpp

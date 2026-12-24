@@ -77,7 +77,7 @@ TEST_CASE("units4: the 0x16 nearby-players packet lists the nearest players firs
     REQUIRE(tA.Ok());
     TestPlayer tB(3, "U4NearB", tA);
     REQUIRE(tB.Ok());
-    REQUIRE(tA.pClient->pRoom != nullptr);
+    REQUIRE(tA.pClient->hRoom != nullptr);
 
     // An empty buffer sends nothing (0053e130 returns on count 0).
     tA.Drain();
@@ -108,7 +108,7 @@ TEST_CASE("units4: the 0x16 nearby-players packet lists the nearest players firs
     POINT tAt;
     D2Common::Units::GetCoords(tA.pUnit, &tAt);
     CHECK(a[4] == UNIT_PLAYER);
-    CHECK(ReadU32(&a[5]) == tA.pUnit->nUnitGUID);
+    CHECK(ReadU32(&a[5]) == tA.pUnit->dwId);
     CHECK(ReadU16(&a[9]) == tAt.x);
     CHECK(ReadU16(&a[11]) == tAt.y);
     tA.pClient->nPacketBuffer.nCount = 0;

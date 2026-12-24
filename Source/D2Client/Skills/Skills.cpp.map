@@ -31,8 +31,8 @@
         "GetYPos"
       ],
       "usedTypes": [
-        "D2UnitStrc",
-        "eD2UnitType",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t",
         "uint8_t"
       ],
@@ -64,7 +64,7 @@
       "namespace": "D2Client::SKILLS::Skills",
       "calledFunctions": [
         "GetCooordinates",
-        "GetConfirmedTargetUnit",
+        "UnitGetEnemy",
         "GetXSP1",
         "GetYSP1",
         "GetXPos",
@@ -73,8 +73,8 @@
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
-        "D2UnitStrc",
-        "eD2UnitType",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -160,7 +160,7 @@
         "CreateMissileAtXY"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "eMissilesId",
         "int32_t"
@@ -198,13 +198,13 @@
       "calledFunctions": [
         "CastAttackWithDistanceCheck",
         "GetCooordinates",
-        "GetYPosFromDynamicPathUnit",
-        "GetXPosFromDynamicPathUnit",
+        "UnitGetGameY",
+        "UnitGetGameX",
         "GetDistanceSquaredXY",
         "CastAttack"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "eMissilesId",
         "int32_t"
@@ -244,7 +244,7 @@
         "GetWeaponBySkill",
         "GetTxtItemTypesShoots",
         "GetCurrentSkill",
-        "GetSkillId",
+        "SkillsGetType",
         "UnitGetStatValueUnchecked",
         "GetItemByGridOffset",
         "IsStackable",
@@ -254,7 +254,7 @@
       "usedTypes": [
         "D2InventoryStrc",
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "int32_t"
       ],
@@ -284,7 +284,7 @@
         "SetCurrentFrame"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "ee5e7261",
@@ -319,7 +319,7 @@
       "usedTypes": [
         "D2LightMapStrc",
         "D2MissilesTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "e2772256",
@@ -346,7 +346,7 @@
       "namespace": "D2Client::SKILLS::Skills",
       "calledFunctions": [
         "sPlayerChooseAttackAnimation",
-        "GetConfirmedTargetUnit",
+        "UnitGetEnemy",
         "MonStatsGetMonStats2",
         "HasWeaponDrawn",
         "GetEquippedWeaponInfo"
@@ -354,7 +354,7 @@
       "usedTypes": [
         "D2MonStats2Txt",
         "D2SeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2PlayerAnimMode",
         "int32_t"
       ],
@@ -385,9 +385,9 @@
       ],
       "usedTypes": [
         "D2SkillArgStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "eMissilesId",
         "int32_t"
       ],
@@ -439,11 +439,11 @@
       "namespace": "D2Client::SKILLS::Skills",
       "calledFunctions": [
         "sCanTargetDeadMonster",
-        "GetConfirmedTargetUnit"
+        "UnitGetEnemy"
       ],
       "usedTypes": [
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "int32_t"
       ],
@@ -475,7 +475,7 @@
         "CheckPlayersInSameParty"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "d4fc3cf6",
@@ -508,20 +508,20 @@
         "CheckMonStatFlag0xcBit7",
         "GetMissleById",
         "UnitGetRoom",
-        "DrlgRoomIsRoomInTown",
+        "DungeonTestRoomTown",
         "GetTargetTypeForSkill",
         "MonStatsGetLine",
         "IsInMeleeRange",
         "StatsGetState",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "TestCollision"
       ],
       "usedTypes": [
         "D2MissilesTxt",
         "D2MonStatsTxt",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "POINT",
         "eD2PlayerAnimMode",
         "uint32_t"
@@ -558,7 +558,7 @@
       ],
       "usedTypes": [
         "D2DrlgRoomCoordsStrc",
-        "D2RoomStrc",
+        "ROOM",
         "int32_t",
         "uint32_t"
       ],
@@ -595,22 +595,22 @@
       "calledFunctions": [
         "ForEachUnitInRadius",
         "UnitGetRoom",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "DrlgRoomGetAdjacentRoomsList",
-        "DrlgRoomIsRoomInTown",
+        "DungeonTestRoomTown",
         "sRoomIsPointInRadius",
         "GetYPos",
         "GetXPos",
         "GetDistanceSquaredXY",
         "CheckTarget",
-        "MonStatsGetFlagsByBitOffset"
+        "MonsterClassTestFlag"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "D2fpSkillFuncArg",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "fpSkillsFunc",
         "int32_t",
         "uint32_t"
@@ -665,7 +665,7 @@
         "RadiusCallbackIncrementCounter"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "D2fpSkillFuncArg"
       ],
       "dh": "3783c482",
@@ -695,7 +695,7 @@
         "ForEachUnitInRadius"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -738,7 +738,7 @@
       ],
       "usedTypes": [
         "D2SkillNextTargetSearchStrc",
-        "D2UnitStrc",
+        "UNIT",
         "D2fpSkillFuncArg",
         "uint32_t"
       ],
@@ -770,7 +770,7 @@
       ],
       "usedTypes": [
         "D2SkillNextTargetSearchStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -824,7 +824,7 @@
         "CltCheckThrowableAmmo"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "int32_t",
         "uint32_t"
@@ -861,7 +861,7 @@
         "GetWeaponBySkill"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "int32_t"
       ],
@@ -893,12 +893,12 @@
       "namespace": "D2Client::SKILLS::Skills",
       "calledFunctions": [
         "CltStFuncCheckTargetIsPetWithFlag",
-        "GetConfirmedTargetUnit",
+        "UnitGetEnemy",
         "GetRosterOwnerGUID",
         "GetSkillId"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "int32_t"
       ],
@@ -932,7 +932,7 @@
         "CltStFuncAlwaysAllow"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills"
       ],
       "dh": "4e87a584",
@@ -964,13 +964,13 @@
       "calledFunctions": [
         "CltDoFuncBowShootArrow",
         "HasWeaponDrawn",
-        "GetConfirmedTargetUnit",
+        "UnitGetEnemy",
         "AnimOnSkillCast",
         "GetArrowModifierSkill",
         "CreateMissileAtSkillTarget"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "eMissilesId",
         "int32_t"
@@ -1005,13 +1005,13 @@
         "CltDoFuncBowThrowItem",
         "GetWeaponBySkill",
         "GetItemsTxtMissileType",
-        "GetItemDataType",
+        "ITEMSGetType",
         "GetCooordinates",
         "CreateFromUnitWithOffset",
         "CreateMissileAtSkillTarget"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2ItemTypes",
         "eD2Skills",
         "eMissilesId",
@@ -1055,16 +1055,16 @@
         "AllocSkill",
         "GetPlayerUnitUI",
         "SetFlags",
-        "GetMaxLevelForSkill",
+        "DataTablesGetSkillMax",
         "AddSkill",
         "SetSkillLevelBonus",
         "SetCurrentSkill",
         "GetSkillData",
         "GetSkillLevel",
-        "GetConfirmedTargetUnit",
+        "UnitGetEnemy",
         "SkillIsTargetAlliedUnit",
         "UnitGetRoom",
-        "DrlgRoomIsRoomInTown",
+        "DungeonTestRoomTown",
         "HandleMessage",
         "PlayPlayerSound",
         "GetSkillMode",
@@ -1080,15 +1080,15 @@
         "AssignProperLight"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2ServerMessageHandleStrc",
         "D2SkillStrc",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eCollisionFlags",
         "eD2PlayerAnimMode",
         "eD2Skills",
-        "eD2Sounds",
+        "ESOUND",
         "eOverlayId",
         "int32_t",
         "uint32_t"
@@ -1128,7 +1128,7 @@
         "sCastSkillClient"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "int32_t",
         "uint32_t"
@@ -1166,24 +1166,24 @@
       "calledFunctions": [
         "ExecuteClientDoFunc",
         "GetCooordinates",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "CreateMissile",
         "CreateFromUnitWithOffset",
         "SwapLightMap",
         "FreeLightMap",
         "SoundPlaySound",
-        "GetConfirmedTargetUnit",
+        "UnitGetEnemy",
         "AddOverlayToUnit",
         "D2GetSkillCalc",
         "GetPlayerUnitUI",
-        "GetEntryIndex",
+        "GameGetFrame",
         "SetSkillDelayEndFrame"
       ],
       "usedTypes": [
         "D2LightMapStrc",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "int32_t",
         "uint32_t"
@@ -1221,13 +1221,13 @@
       "calledFunctions": [
         "CltSetSkillFromCurrent",
         "GetCurrentSkill",
-        "GetSkillId",
-        "GetSkillLevel",
+        "SkillsGetType",
+        "SkillsGetLevel",
         "ExecuteClientDoFunc"
       ],
       "usedTypes": [
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "uint32_t"
       ],
@@ -1252,7 +1252,7 @@
       "calledFunctions": [
         "ExecuteClientProgressFunc",
         "GetCooordinates",
-        "GetConfirmedTargetUnit",
+        "UnitGetEnemy",
         "SetSP1",
         "SetTargetUnitForDynamicUnit",
         "SoundPlaySound",
@@ -1260,7 +1260,7 @@
       ],
       "usedTypes": [
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "int16_t",
         "int32_t",
@@ -1316,7 +1316,7 @@
         "AttachStatListToUnit",
         "D2AddStatToStatsListEx",
         "GetCooordinates",
-        "GetConfirmedTargetUnit",
+        "UnitGetEnemy",
         "SetSP1",
         "SetTargetUnitForDynamicUnit",
         "CreateMissileAtSkillTarget",
@@ -1327,7 +1327,7 @@
       "usedTypes": [
         "D2SkillsTxt",
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SKILL_ExecuteClientProgressWithAura_Slotm",
         "eD2Skills",
         "int16_t",
@@ -1379,7 +1379,7 @@
         "sHandleDualWieldWeaponSwap",
         "GetItemByGridOffset",
         "CheckIfItemIsNotBrokenAndNotDisabled",
-        "GetItemDataType",
+        "ITEMSGetType",
         "ITEMSIsA",
         "GetSkillByIdAndOwner",
         "GetParam4",
@@ -1389,7 +1389,7 @@
       "usedTypes": [
         "D2InventoryStrc",
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2ItemTypes",
         "int32_t",
         "uint32_t"
@@ -1418,7 +1418,7 @@
       "namespace": "D2Client::SKILLS::Skills",
       "calledFunctions": [
         "CltStartSkillCast",
-        "CanDualWield",
+        "UnitCanCarryTwoWeapons",
         "sHandleDualWieldWeaponSwap",
         "UnitGetFromId",
         "SetTargetUnitForDynamicUnit",
@@ -1428,7 +1428,7 @@
         "LogLine"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "a81521d3",
@@ -1455,7 +1455,7 @@
       "namespace": "D2Client::SKILLS::Skills",
       "calledFunctions": [
         "ProcessCastFromPacket",
-        "CanDualWield",
+        "UnitCanCarryTwoWeapons",
         "sHandleDualWieldWeaponSwap",
         "SetSP1",
         "UpdateDirectionAndSpeed",
@@ -1465,7 +1465,7 @@
         "sCastSkillClient"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint8_t"
       ],
@@ -1498,7 +1498,7 @@
       "usedTypes": [
         "D2SeedStrc",
         "D2SkillArgStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "95ca1093",
       "paramStorage": [
@@ -1532,9 +1532,9 @@
       ],
       "usedTypes": [
         "D2SkillArgStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "eMissilesId",
         "int32_t"
       ],
@@ -1623,7 +1623,7 @@
       "usedTypes": [
         "D2StatListExStrc",
         "D2StatesTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "eD2States"
       ],
@@ -1653,7 +1653,7 @@
       ],
       "usedTypes": [
         "D2SkillArgStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "eMissilesId",
         "int32_t",
@@ -1702,7 +1702,7 @@
         "SetDirectionAndNewDirection"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "intptr_t"
       ],
       "dh": "3bdc0e63",
@@ -1734,7 +1734,7 @@
       "usedTypes": [
         "D2SeedStrc",
         "D2SkillArgStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "int64_t",
         "uint32_t"
@@ -1775,7 +1775,7 @@
       ],
       "usedTypes": [
         "D2ServerMessageHandleStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "4c5707a1",
       "paramStorage": [
@@ -1804,7 +1804,7 @@
         "GetWeaponClassWithTransform"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "acd079ef",
@@ -1829,7 +1829,7 @@
         "ApplyDamageReduction"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "f47130bf",
@@ -1865,9 +1865,9 @@
       ],
       "usedTypes": [
         "D2SeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "eMissilesId",
         "int32_t",
         "int64_t",
@@ -1916,7 +1916,7 @@
         "GetCurrentSkill",
         "StatsGetState",
         "GetFlags",
-        "GetSkillId",
+        "SkillsGetType",
         "StopAndClearUninterruptable",
         "StopAndClearSound",
         "HandleTeleportLanding"
@@ -1924,7 +1924,7 @@
       "usedTypes": [
         "D2SkillStrc",
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "uint32_t"
       ],
@@ -1962,8 +1962,8 @@
       ],
       "usedTypes": [
         "D2StatListExStrc",
-        "D2UnitStrc",
-        "eD2UnitType"
+        "UNIT",
+        "UNIT_TYPE"
       ],
       "dh": "aafafd46",
       "paramStorage": [
@@ -1987,10 +1987,10 @@
         "CltAdjustSkillTabBonuses",
         "GetFirstSkill",
         "GetNext",
-        "GetSkillId",
-        "GetSkillLevel",
+        "SkillsGetType",
+        "SkillsGetLevel",
         "CheckSkillFlagBit1",
-        "GetOwnerGUID",
+        "SkillsGetItemId",
         "AdjustSkillLevelBonus",
         "GetSkillByIdAndOwner",
         "RemoveSkillCallback",
@@ -2003,7 +2003,7 @@
         "D2SkillDescTxt",
         "D2SkillStrc",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "int32_t",
         "uint32_t",
@@ -2050,8 +2050,8 @@
       ],
       "usedTypes": [
         "D2MissilesTxt",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "eCollisionFlags",
         "int32_t",
         "uint32_t"
@@ -2083,7 +2083,7 @@
         "GetMeleeRange"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "1dc69e5b",
@@ -2113,8 +2113,8 @@
       ],
       "usedTypes": [
         "D2StatListExStrc",
-        "D2UnitStrc",
-        "eD2UnitType",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "204554b8",
@@ -2145,7 +2145,7 @@
       ],
       "usedTypes": [
         "D2CUnitEventStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],

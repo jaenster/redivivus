@@ -295,7 +295,7 @@
       ]
     },
     {
-      "name": "ConvertItemCodeToClassIdAndGetItemsTxtLine",
+      "name": "DataTablesGetItemStatsByCode",
       "address": "00633640",
       "lines": [
         {
@@ -305,7 +305,7 @@
       ],
       "namespace": "D2Common::DATATBLS::ItemTbls",
       "calledFunctions": [
-        "ConvertItemCodeToClassIdAndGetItemsTxtLine",
+        "DataTablesGetItemStatsByCode",
         "GetClassIdFromName"
       ],
       "usedTypes": [
@@ -1134,7 +1134,7 @@
           "Stack[0x8]:4"
         ],
         [
-          "nQualityTier",
+          "wVersion",
           "Stack[0xc]:2"
         ]
       ]
@@ -1453,7 +1453,7 @@
         "D2FileCloseFile"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
+        "FILEREC",
         "D2PoolManagerStrc",
         "uint32_t"
       ],

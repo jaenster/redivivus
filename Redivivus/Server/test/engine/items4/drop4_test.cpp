@@ -7,7 +7,7 @@
 
 namespace D2Game::ITEMS::Items::Drop {
 // Defined in Drop.cpp with external linkage, not declared in Drop.h.
-D2UnitStrc * __fastcall FindUniqueItemByFileIndex(D2UnitStrc * pUnit, int nFileIndex);
+::UNIT * __fastcall FindUniqueItemByFileIndex(::UNIT * pUnit, int nFileIndex);
 }  // namespace D2Game::ITEMS::Items::Drop
 
 using namespace items4;
@@ -19,8 +19,8 @@ namespace Inv = D2Common::INVENTORY::Inventory;
 namespace Drop = D2Game::ITEMS::Items::Drop;
 namespace IMode = D2Game::ITEMS::ItemMode;
 
-bool Socket(::SGAMEDATA * pGame, D2UnitStrc * pUnit, const char * szCode, D2UnitStrc * pInto) {
-    D2UnitStrc * pGem = d2game_items::GroundItem(szCode);
+bool Socket(::SGAMEDATA * pGame, UNIT * pUnit, const char * szCode, UNIT * pInto) {
+    UNIT * pGem = d2game_items::GroundItem(szCode);
     if (!pGem || !d2game_items::PickUp(pUnit, pGem)) {
         return false;
     }
@@ -59,8 +59,8 @@ TEST_CASE("items4: FindUniqueItemByFileIndex finds a unique by its row on the cu
     ITEMS_TEST_REQUIRE_TOWN();
     TestPlayer tPlayer(4, "I4FindUniq");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pUnit = tPlayer.pUnit;
-    D2UnitStrc * pUnique = d2game_items::GiveItem(pUnit, "hax", 0, 0, true, QUALITY_UNIQUE);
+    UNIT * pUnit = tPlayer.pUnit;
+    UNIT * pUnique = d2game_items::GiveItem(pUnit, "hax", 0, 0, true, QUALITY_UNIQUE);
     REQUIRE(pUnique != nullptr);
     // Uniques drop once per game, so an earlier case may have taken The Gnasher and this one fell back
     // to rare; force it (uniqueitems.txt row 0, The Gnasher, is a hax).
@@ -71,7 +71,7 @@ TEST_CASE("items4: FindUniqueItemByFileIndex finds a unique by its row on the cu
     CHECK(Drop::FindUniqueItemByFileIndex(pUnit, nRow + 1000) == nullptr);
     CHECK(Drop::FindUniqueItemByFileIndex(nullptr, nRow) == nullptr);
     // A magic item never matches, whatever its file index.
-    D2UnitStrc * pMagic = d2game_items::NewItem("hax", QUALITY_MAGIC);
+    UNIT * pMagic = d2game_items::NewItem("hax", QUALITY_MAGIC);
     REQUIRE(pMagic != nullptr);
     CItems::SetItemDataFileIndex(pMagic, nRow + 1);
     REQUIRE(d2game_items::PickUp(pUnit, d2game_items::OnGround(pMagic)));
@@ -79,7 +79,7 @@ TEST_CASE("items4: FindUniqueItemByFileIndex finds a unique by its row on the cu
     Inv::SetCursorItem(pUnit->pInventory, nullptr);
     d2game_items::FreeItem(pMagic);
     // The cursor item is checked first.
-    D2UnitStrc * pHeld = d2game_items::GroundItem("hax", QUALITY_UNIQUE);
+    UNIT * pHeld = d2game_items::GroundItem("hax", QUALITY_UNIQUE);
     REQUIRE(pHeld != nullptr);
     // (A second unique of the base may have fallen back to rare: uniques drop once per game.)
     CItems::SetItemQuality(pHeld, QUALITY_UNIQUE);
@@ -93,8 +93,8 @@ TEST_CASE("items4: FindUniqueItemByFileIndex finds a unique by its row on the cu
 TEST_CASE("items4: FreeUnusedItems frees the act's ground items whose despawn frame has come") {
     ITEMS_TEST_REQUIRE_TOWN();
     ::SGAMEDATA * pGame = d2game_items::Town().pGame;
-    D2UnitStrc * pOld = d2game_items::GroundItem("cap");
-    D2UnitStrc * pNew = d2game_items::GroundItem("cap");
+    UNIT * pOld = d2game_items::GroundItem("cap");
+    UNIT * pNew = d2game_items::GroundItem("cap");
     REQUIRE(pOld != nullptr);
     REQUIRE(pNew != nullptr);
     const uint32_t nOld = UnitGetId(pOld);
@@ -105,8 +105,8 @@ TEST_CASE("items4: FreeUnusedItems frees the act's ground items whose despawn fr
     if (pGame->dwGameFrame < 16) {
         pGame->dwGameFrame = 16;
     }
-    pOld->pUnitData.pUnitDataItem->nActionStamp = (int)pGame->dwGameFrame;
-    pNew->pUnitData.pUnitDataItem->nActionStamp = (int)pGame->dwGameFrame + 100000;
+    pOld->uTypeData.pUnitDataItem->nActionStamp = (int)pGame->dwGameFrame;
+    pNew->uTypeData.pUnitDataItem->nActionStamp = (int)pGame->dwGameFrame + 100000;
     // Another act that is not loaded is skipped.
     Drop::FreeUnusedItems(pGame, 4);
     if (!pGame->pAct[4]) {
@@ -123,42 +123,42 @@ TEST_CASE("items4: RemoveRuneword takes the runeword flag, name and stats off an
     ITEMS_TEST_REQUIRE_TOWN();
     TestPlayer tPlayer(4, "I4NoRw");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pUnit = tPlayer.pUnit;
+    UNIT * pUnit = tPlayer.pUnit;
     ::SGAMEDATA * pGame = tPlayer.pGame;
     // runes.txt Stealth: Tal (r07) + Eth (r05) in two-socket body armor.
-    D2UnitStrc * pArmor = d2game_items::GiveItem(pUnit, "qui", 0, 0, true);
+    UNIT * pArmor = d2game_items::GiveItem(pUnit, "qui", 0, 0, true);
     REQUIRE(pArmor != nullptr);
     CItems::SetSocketCount(pArmor, 2);
     REQUIRE(Socket(pGame, pUnit, "r07", pArmor));
     REQUIRE(Socket(pGame, pUnit, "r05", pArmor));
-    REQUIRE(CItems::CheckItemFlag(pArmor, ITEMFLAG_RUNEWORD, __LINE__, (char *)__FILE__));
-    REQUIRE(D2Common::Stats::StatsEx::GetStatsByState(pArmor, STATE_runeword) != nullptr);
-    // 0x00558c50 RemoveRuneword: flag off, SetMagixPrefix(0, 0), the STATE_runeword list removed and freed.
+    REQUIRE(CItems::ITEMSDataTestFlagsDebug(pArmor, ITEM_FLAG_RUNEWORD, __LINE__, (char *)__FILE__));
+    REQUIRE(D2Common::Stats::StatsEx::GetStatsByState(pArmor, UNIT_STATE_RUNEWORD) != nullptr);
+    // 0x00558c50 RemoveRuneword: flag off, SetMagixPrefix(0, 0), the UNIT_STATE_RUNEWORD list removed and freed.
     Drop::RemoveRuneword(pGame, pArmor);
-    CHECK_FALSE(CItems::CheckItemFlag(pArmor, ITEMFLAG_RUNEWORD, __LINE__, (char *)__FILE__));
+    CHECK_FALSE(CItems::ITEMSDataTestFlagsDebug(pArmor, ITEM_FLAG_RUNEWORD, __LINE__, (char *)__FILE__));
     CHECK(CItems::GetMagicPrefix(pArmor, 0) == 0);
-    CHECK(D2Common::Stats::StatsEx::GetStatsByState(pArmor, STATE_runeword) == nullptr);
+    CHECK(D2Common::Stats::StatsEx::GetStatsByState(pArmor, UNIT_STATE_RUNEWORD) == nullptr);
     // A second call and a non-item return at once.
     Drop::RemoveRuneword(pGame, pArmor);
     Drop::RemoveRuneword(pGame, pUnit);
     Drop::RemoveRuneword(pGame, nullptr);
-    CHECK_FALSE(CItems::CheckItemFlag(pArmor, ITEMFLAG_RUNEWORD, __LINE__, (char *)__FILE__));
+    CHECK_FALSE(CItems::ITEMSDataTestFlagsDebug(pArmor, ITEM_FLAG_RUNEWORD, __LINE__, (char *)__FILE__));
 }
 
 TEST_CASE("items4: DuplicateFromSerializedData clones a socketed item with its fillings when asked") {
     ITEMS_TEST_REQUIRE_TOWN();
     TestPlayer tPlayer(4, "I4DupSock");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pUnit = tPlayer.pUnit;
+    UNIT * pUnit = tPlayer.pUnit;
     ::SGAMEDATA * pGame = tPlayer.pGame;
-    D2UnitStrc * pSword = d2game_items::GiveItem(pUnit, "lsd", 0, 0, true);
+    UNIT * pSword = d2game_items::GiveItem(pUnit, "lsd", 0, 0, true);
     REQUIRE(pSword != nullptr);
     CItems::SetSocketCount(pSword, 2);
     REQUIRE(Socket(pGame, pUnit, "gcv", pSword));
     REQUIRE(Socket(pGame, pUnit, "gcr", pSword));
     // The save image carries usedSockets = 2 and the fillings after the item; each is created,
     // put on the cursor mode and socketed into the clone.
-    D2UnitStrc * pClone = Drop::DuplicateFromSerializedData(pGame, pSword, nullptr, 1);
+    UNIT * pClone = Drop::DuplicateFromSerializedData(pGame, pSword, nullptr, 1);
     REQUIRE(pClone != nullptr);
     CHECK(pClone != pSword);
     CHECK(pClone->nClassId == pSword->nClassId);
@@ -166,24 +166,24 @@ TEST_CASE("items4: DuplicateFromSerializedData clones a socketed item with its f
     CHECK(Inv::ItemItemsInItem(pClone->pInventory) == 2);
     int nCv = 0;
     int nCr = 0;
-    for (D2UnitStrc * p = Inv::GetFirstItem(pClone->pInventory); p; p = Inv::GetNextItem(p)) {
+    for (UNIT * p = Inv::GetFirstItem(pClone->pInventory); p; p = Inv::GetNextItem(p)) {
         nCv += D2GamePlayer2Msg::ItemCode(p) == D2GamePlayer2Msg::ItemCode("gcv") ? 1 : 0;
         nCr += D2GamePlayer2Msg::ItemCode(p) == D2GamePlayer2Msg::ItemCode("gcr") ? 1 : 0;
-        CHECK(UnitGetMode(p) == eD2ItemAnimMode_ns::InItem);
+        CHECK(UnitGetMode(p) == ITEM_MODE_ITEMINV);
     }
     CHECK(nCv == 1);
     CHECK(nCr == 1);
     // Without bCloneSockets the clone has no fillings.
-    D2UnitStrc * pBare = Drop::DuplicateFromSerializedData(pGame, pSword, nullptr, 0);
+    UNIT * pBare = Drop::DuplicateFromSerializedData(pGame, pSword, nullptr, 0);
     REQUIRE(pBare != nullptr);
     CHECK((pBare->pInventory == nullptr || Inv::ItemItemsInItem(pBare->pInventory) == 0));
     d2game_items::FreeItem(pBare);
     // The clone's fillings free with their owner inventory.
-    std::vector<D2UnitStrc *> aFill;
-    for (D2UnitStrc * p = Inv::GetFirstItem(pClone->pInventory); p; p = Inv::GetNextItem(p)) {
+    std::vector<UNIT *> aFill;
+    for (UNIT * p = Inv::GetFirstItem(pClone->pInventory); p; p = Inv::GetNextItem(p)) {
         aFill.push_back(p);
     }
-    for (D2UnitStrc * p : aFill) {
+    for (UNIT * p : aFill) {
         Inv::RemoveItem(pClone->pInventory, p);
         d2game_items::FreeItem(p);
     }
@@ -196,15 +196,15 @@ TEST_CASE("items4: a tampered item takes a magic prefix and suffix into its rare
     // the rare prefix and suffix; when either is 0 the item falls back to normal.
     int nTampered = 0;
     for (int i = 0; i < 8; i++) {
-        D2UnitStrc * pItem = Drop::CreateFromTemplate(nullptr, d2game_items::ClassIdOf("lsd"), d2game_items::Town().pGame, 0,
+        UNIT * pItem = Drop::CreateFromTemplate(nullptr, d2game_items::ClassIdOf("lsd"), d2game_items::Town().pGame, 0,
                                                       QUALITY_TAMPERED, FALSE, FALSE, 30, 1, 0x1234 + i, 0x5678 + i);
         REQUIRE(pItem != nullptr);
-        if (CItems::GetItemQuality(pItem) == QUALITY_TAMPERED) {
+        if (CItems::ITEMSDataGetModType(pItem) == QUALITY_TAMPERED) {
             nTampered++;
             CHECK(CItems::GetRarePrefix(pItem) != 0);
             CHECK(CItems::GetRareSuffix(pItem) != 0);
         } else {
-            CHECK(CItems::GetItemQuality(pItem) == QUALITY_NORMAL);
+            CHECK(CItems::ITEMSDataGetModType(pItem) == QUALITY_NORMAL);
         }
         d2game_items::FreeItem(pItem);
     }

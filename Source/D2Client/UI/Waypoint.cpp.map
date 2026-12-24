@@ -160,8 +160,8 @@
         "D2GSSendIntInt"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2UnitStrc"
+        "ROOM",
+        "UNIT"
       ],
       "dh": "4d9dccb1"
     },
@@ -184,8 +184,8 @@
         "FreeUiImages"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2UnitStrc"
+        "ROOM",
+        "UNIT"
       ],
       "dh": "a5e8d2a9"
     },
@@ -233,13 +233,13 @@
         "GetPlayerUnitUI",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
-        "FindWaypointIdByLevelId",
-        "CheckWaypoint",
+        "WaypointRecordConvertLevelId",
+        "WaypointRecordTestFlag",
         "FindLevelIdByWaypointId"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "eD2LevelId",
         "uint16_t",
         "uint32_t",
@@ -262,7 +262,7 @@
         "GetPlayerUnitUI",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "sSetWaypointArea",
         "PopulateList"
       ],
@@ -306,8 +306,8 @@
       "usedTypes": [
         "D2BitBufferStrc",
         "D2GfxDataStrc",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "DRAW_UI_Waypoint_Slotm",
         "WCHAR",
         "eD2LevelId",
@@ -337,9 +337,9 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2UIMouseMsgStrc",
-        "D2UnitStrc"
+        "ROOM",
+        "PARAMS",
+        "UNIT"
       ],
       "dh": "5dbd560d",
       "paramStorage": [
@@ -366,8 +366,8 @@
         "D2GSSendIntInt"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2UnitStrc"
+        "ROOM",
+        "UNIT"
       ],
       "dh": "f114fe23"
     },
@@ -388,14 +388,14 @@
         "GetPlayerUnitUI",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "sSetWaypointArea",
         "PopulateList",
         "CopyWaypointBits"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "eAct",
         "eD2LevelId",
         "uint8_t"
@@ -429,7 +429,7 @@
         "SoundPlaySound"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "int32_t",
         "uint32_t"
       ],
@@ -466,9 +466,9 @@
         "sGetWaypointIndexFromMouse"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2UIMouseMsgStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "PARAMS",
+        "UNIT",
         "int32_t"
       ],
       "dh": "ff524706",

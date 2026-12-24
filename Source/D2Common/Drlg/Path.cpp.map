@@ -488,7 +488,7 @@
       "usedTypes": [
         "D2DrlgRoomCoordsStrc",
         "D2PathTypeArg",
-        "D2RoomStrc",
+        "ROOM",
         "int32_t"
       ],
       "dh": "03beb451",
@@ -765,7 +765,7 @@
       "usedTypes": [
         "D2DrlgPathSearchCtxStrc",
         "D2PathTypeArg",
-        "D2RoomStrc",
+        "ROOM",
         "eCollisionFlags",
         "int32_t",
         "uint16_t",
@@ -839,7 +839,7 @@
       ],
       "usedTypes": [
         "D2PathTypeArg",
-        "D2RoomStrc",
+        "ROOM",
         "eCollisionFlags",
         "int32_t",
         "uint32_t"

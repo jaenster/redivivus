@@ -64,8 +64,8 @@ bool UploadTexture(::COGLTextures * pThis, D2TextureNodeStrc * pNode, void * pPi
     GLint internalformat;
     GLenum format;
     GLenum nPixelType;
-    glGenTextures(1, &pNode->uHandle.hTexture);
-    glBindTexture(0xde1, pNode->uHandle.hTexture);
+    glGenTextures(1, &pNode->texture.hTexture);
+    glBindTexture(0xde1, pNode->texture.hTexture);
     glTexParameterf(0xde1, 0x2801, 9728.0);
     glTexParameterf(0xde1, 0x2800, 9728.0);
     glTexParameterf(0xde1, 0x2802, 10496.0);
@@ -88,19 +88,19 @@ bool UploadTexture(::COGLTextures * pThis, D2TextureNodeStrc * pNode, void * pPi
 // Described from the Mac body (no Windows twin).
 // 1.14d mac: 002de4fa
 void ReleaseTexture(::COGLTextures * pThis, D2TextureNodeStrc * pNode) {
-    if (!pNode->uHandle.hTexture) {
+    if (!pNode->texture.hTexture) {
       return;
     }
 
-    glDeleteTextures(1, &pNode->uHandle.hTexture);
-    pNode->uHandle.hTexture = 0;
+    glDeleteTextures(1, &pNode->texture.hTexture);
+    pNode->texture.hTexture = 0;
 }
 
 // Binds the entry's GL texture and records it as the currently bound texture.
 // Described from the Mac body (no Windows twin).
 // 1.14d mac: 002de52a
 void BindTexture(::COGLTextures * pThis, D2TextureNodeStrc * pNode) {
-    GLuint nTextureId = pNode->uHandle.hTexture;
+    GLuint nTextureId = pNode->texture.hTexture;
     pThis->hBoundTexture = nTextureId;
     glBindTexture(0xde1, nTextureId);
 }
@@ -109,30 +109,30 @@ void BindTexture(::COGLTextures * pThis, D2TextureNodeStrc * pNode) {
 // Described from the Mac body (no Windows twin).
 // 1.14d mac: 002de552
 bool IsTextureBound(::COGLTextures * pThis, D2TextureNodeStrc * pNode) {
-    return pThis->hBoundTexture == pNode->uHandle.hTexture;
+    return pThis->hBoundTexture == pNode->texture.hTexture;
 }
 
 // Converts a block of 8-bit palette-index pixels into the texture's pixel buffer through a palette lookup table, writing 32-bit colours, or 16-bit colours when the packed-pixel format is in use.
 // Described from the Mac body (no Windows twin).
 // 1.14d mac: 002de56a
-void ConvertPixels(::COGLTextures * pThis, int nTexWidth, int nTexHeight, int nSrcWidth, int nSrcHeight, BYTE * pSrc) {
+void ConvertPixels(::COGLTextures * pThis, int texWidth, int nTexHeight, int imageWidth, int nSrcHeight, BYTE * pSrc) {
     uint32_t dwSrcQuad;
     uint16_t (*pPackedLut)[256];
     void* pInstruction;
     int nQuad;
     int nCol;
     int nRow;
-    uint8_t* pDst = pThis->pStaging + (nTexHeight - nSrcHeight) * nTexWidth * 4;
-    if (nTexWidth & 3U) {
+    uint8_t* pDst = pThis->mScratchBuffer + (nTexHeight - nSrcHeight) * texWidth * 4;
+    if (texWidth & 3U) {
       pInstruction = Fog::Src::ErrorManager::GetInstructionPointer();
       fp_fatal("Unrecoverable internal error %08x line %d", pInstruction, 0xd1);
     }
-    if (nSrcWidth & 3U) {
+    if (imageWidth & 3U) {
       pInstruction = Fog::Src::ErrorManager::GetInstructionPointer();
       fp_fatal("Unrecoverable internal error %08x line %d", pInstruction, 0xd2);
     }
 
-    int nQuads = nSrcWidth >> 2;
+    int nQuads = imageWidth >> 2;
     if (!pThis->bPackedPixels) {
       uint32_t (*pColorLut)[256];
       if (0 < nSrcHeight) {
@@ -155,7 +155,7 @@ void ConvertPixels(::COGLTextures * pThis, int nTexWidth, int nTexHeight, int nS
             pSrc += nQuads * 4;
           }
 
-          pDst += nTexWidth * 4;
+          pDst += texWidth * 4;
           nRow++;
         } while (nRow != nSrcHeight);
       }
@@ -175,7 +175,7 @@ void ConvertPixels(::COGLTextures * pThis, int nTexWidth, int nTexHeight, int nS
           pSrc += nQuads * 4;
         }
 
-        pDst += nTexWidth * 2;
+        pDst += texWidth * 2;
         nRow++;
       } while (nRow != nSrcHeight);
     }

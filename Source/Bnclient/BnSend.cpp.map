@@ -1259,7 +1259,7 @@
       "dh": "3375d265",
       "paramStorage": [
         [
-          "szText1",
+          "szEmail",
           "ECX:4"
         ],
         [
@@ -1681,7 +1681,7 @@
       "dh": "cda5e862",
       "paramStorage": [
         [
-          "pdwOutState",
+          "pState",
           "ECX:4"
         ]
       ]

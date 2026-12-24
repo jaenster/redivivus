@@ -20,7 +20,7 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/Storm/Storm.h"
 
-struct D2UIMouseMsgStrc;
+struct PARAMS;
 struct DC6;
 
 #ifndef D2_DEFINED_D2ListBoxItemStrc
@@ -49,15 +49,15 @@ class UIWidget {
 public:
     virtual ~UIWidget() = 0;
     virtual void Draw() = 0;
-    virtual int OnMouseWheel(D2UIMouseMsgStrc * pMsg) = 0;
-    virtual int OnMouseDown(D2UIMouseMsgStrc * pMsg) = 0;
-    virtual int OnMouseUp(D2UIMouseMsgStrc * pMsg) = 0;
-    virtual int OnMouseMove(D2UIMouseMsgStrc * pMsg) = 0;
-    virtual int OnChar(D2UIMouseMsgStrc * pMsg) = 0;
-    virtual int OnUpArrow(D2UIMouseMsgStrc * pMsg) = 0;
-    virtual int OnDownArrow(D2UIMouseMsgStrc * pMsg) = 0;
-    virtual int OnRightArrow(D2UIMouseMsgStrc * pMsg) = 0;
-    virtual int OnLeftArrow(D2UIMouseMsgStrc * pMsg) = 0;
+    virtual int OnMouseWheel(PARAMS * pMsg) = 0;
+    virtual int OnMouseDown(PARAMS * pMsg) = 0;
+    virtual int OnMouseUp(PARAMS * pMsg) = 0;
+    virtual int OnMouseMove(PARAMS * pMsg) = 0;
+    virtual int OnChar(PARAMS * pMsg) = 0;
+    virtual int OnUpArrow(PARAMS * pMsg) = 0;
+    virtual int OnDownArrow(PARAMS * pMsg) = 0;
+    virtual int OnRightArrow(PARAMS * pMsg) = 0;
+    virtual int OnLeftArrow(PARAMS * pMsg) = 0;
     virtual int GetValue() = 0;
 
     static void * operator new(size_t nSize) {
@@ -71,7 +71,7 @@ public:
     }
 #endif
 
-    /* 0x04 */ int (__fastcall *pfnCharFilter)(::UIWidget *, struct D2UIMouseMsgStrc *);
+    /* 0x04 */ int (__fastcall *pfnCharFilter)(::UIWidget *, struct PARAMS *);
 };
 #endif // D2_DEFINED_UIWidget
 
@@ -86,18 +86,18 @@ public:
     virtual ~ButtonImplementation() {
     }
     virtual void Draw();
-    virtual int OnMouseWheel(D2UIMouseMsgStrc * pMsg);
-    virtual int OnMouseDown(D2UIMouseMsgStrc * pMsg);
-    virtual int OnMouseUp(D2UIMouseMsgStrc * pMsg);
-    virtual int OnMouseMove(D2UIMouseMsgStrc * pMsg);
-    virtual int OnChar(D2UIMouseMsgStrc * pMsg);
-    virtual int OnUpArrow(D2UIMouseMsgStrc * pMsg);
-    virtual int OnDownArrow(D2UIMouseMsgStrc * pMsg);
-    virtual int OnRightArrow(D2UIMouseMsgStrc * pMsg);
-    virtual int OnLeftArrow(D2UIMouseMsgStrc * pMsg);
+    virtual int OnMouseWheel(PARAMS * pMsg);
+    virtual int OnMouseDown(PARAMS * pMsg);
+    virtual int OnMouseUp(PARAMS * pMsg);
+    virtual int OnMouseMove(PARAMS * pMsg);
+    virtual int OnChar(PARAMS * pMsg);
+    virtual int OnUpArrow(PARAMS * pMsg);
+    virtual int OnDownArrow(PARAMS * pMsg);
+    virtual int OnRightArrow(PARAMS * pMsg);
+    virtual int OnLeftArrow(PARAMS * pMsg);
     virtual int GetValue();
     virtual void SetAccelerator(BOOL bEnable);
-    BOOL IsMouseInBounds(D2UIMouseMsgStrc * pMsg);
+    BOOL IsMouseInBounds(PARAMS * pMsg);
 
     /* 0x08 */ int nPosX;
     /* 0x0C */ int nPosY;
@@ -122,15 +122,15 @@ public:
     ButtonWrapper(int nPosX, int nPosY, int nButtonKind, int (*pfnOnActivate)());
     virtual ~ButtonWrapper();
     virtual void Draw();
-    virtual int OnMouseWheel(D2UIMouseMsgStrc * pMsg);
-    virtual int OnMouseDown(D2UIMouseMsgStrc * pMsg);
-    virtual int OnMouseUp(D2UIMouseMsgStrc * pMsg);
-    virtual int OnMouseMove(D2UIMouseMsgStrc * pMsg);
-    virtual int OnChar(D2UIMouseMsgStrc * pMsg);
-    virtual int OnUpArrow(D2UIMouseMsgStrc * pMsg);
-    virtual int OnDownArrow(D2UIMouseMsgStrc * pMsg);
-    virtual int OnRightArrow(D2UIMouseMsgStrc * pMsg);
-    virtual int OnLeftArrow(D2UIMouseMsgStrc * pMsg);
+    virtual int OnMouseWheel(PARAMS * pMsg);
+    virtual int OnMouseDown(PARAMS * pMsg);
+    virtual int OnMouseUp(PARAMS * pMsg);
+    virtual int OnMouseMove(PARAMS * pMsg);
+    virtual int OnChar(PARAMS * pMsg);
+    virtual int OnUpArrow(PARAMS * pMsg);
+    virtual int OnDownArrow(PARAMS * pMsg);
+    virtual int OnRightArrow(PARAMS * pMsg);
+    virtual int OnLeftArrow(PARAMS * pMsg);
     virtual int GetValue();
     virtual void SetAccelerator(BOOL bEnable);
 
@@ -146,15 +146,15 @@ public:
     EditBoxImplementation(int nPosX, int nPosY, int nWidth, int nMaxLines, int nMaxValue, uint16_t nMaxLength, int (*pfnOnEnter)(), int nFont);
     virtual ~EditBoxImplementation();
     virtual void Draw();
-    virtual int OnMouseWheel(D2UIMouseMsgStrc * pMsg);
-    virtual int OnMouseDown(D2UIMouseMsgStrc * pMsg);
-    virtual int OnMouseUp(D2UIMouseMsgStrc * pMsg);
-    virtual int OnMouseMove(D2UIMouseMsgStrc * pMsg);
-    virtual int OnChar(D2UIMouseMsgStrc * pMsg);
-    virtual int OnUpArrow(D2UIMouseMsgStrc * pMsg);
-    virtual int OnDownArrow(D2UIMouseMsgStrc * pMsg);
-    virtual int OnRightArrow(D2UIMouseMsgStrc * pMsg);
-    virtual int OnLeftArrow(D2UIMouseMsgStrc * pMsg);
+    virtual int OnMouseWheel(PARAMS * pMsg);
+    virtual int OnMouseDown(PARAMS * pMsg);
+    virtual int OnMouseUp(PARAMS * pMsg);
+    virtual int OnMouseMove(PARAMS * pMsg);
+    virtual int OnChar(PARAMS * pMsg);
+    virtual int OnUpArrow(PARAMS * pMsg);
+    virtual int OnDownArrow(PARAMS * pMsg);
+    virtual int OnRightArrow(PARAMS * pMsg);
+    virtual int OnLeftArrow(PARAMS * pMsg);
     virtual int GetValue();
     virtual void GetText(char * szBuffer);
     virtual int GetRepeatDelta();
@@ -163,7 +163,7 @@ public:
     virtual void SetWidth(int nWidth);
     virtual void SetKeyRepeat(BOOL bAllow);
     virtual void SetNumericOnly(BOOL bNumericOnly);
-    void SetCharFilter(int (__fastcall *pfnCharFilter)(::UIWidget *, struct D2UIMouseMsgStrc *));
+    void SetCharFilter(int (__fastcall *pfnCharFilter)(::UIWidget *, struct PARAMS *));
 
     /* 0x08 */ int nPosX;
     /* 0x0C */ int nPosY;
@@ -198,15 +198,15 @@ public:
     EditBoxWrapper(int nPosX, int nPosY, int nWidth, int nMaxLines, int nMaxValue, uint16_t nMaxLength, int (*pfnOnEnter)(), int nFont);
     virtual ~EditBoxWrapper();
     virtual void Draw();
-    virtual int OnMouseWheel(D2UIMouseMsgStrc * pMsg);
-    virtual int OnMouseDown(D2UIMouseMsgStrc * pMsg);
-    virtual int OnMouseUp(D2UIMouseMsgStrc * pMsg);
-    virtual int OnMouseMove(D2UIMouseMsgStrc * pMsg);
-    virtual int OnChar(D2UIMouseMsgStrc * pMsg);
-    virtual int OnUpArrow(D2UIMouseMsgStrc * pMsg);
-    virtual int OnDownArrow(D2UIMouseMsgStrc * pMsg);
-    virtual int OnRightArrow(D2UIMouseMsgStrc * pMsg);
-    virtual int OnLeftArrow(D2UIMouseMsgStrc * pMsg);
+    virtual int OnMouseWheel(PARAMS * pMsg);
+    virtual int OnMouseDown(PARAMS * pMsg);
+    virtual int OnMouseUp(PARAMS * pMsg);
+    virtual int OnMouseMove(PARAMS * pMsg);
+    virtual int OnChar(PARAMS * pMsg);
+    virtual int OnUpArrow(PARAMS * pMsg);
+    virtual int OnDownArrow(PARAMS * pMsg);
+    virtual int OnRightArrow(PARAMS * pMsg);
+    virtual int OnLeftArrow(PARAMS * pMsg);
     virtual int GetValue();
     virtual int GetRepeatDelta(int nUnused);
     virtual void SetText(char * szText);
@@ -215,7 +215,7 @@ public:
     virtual void SetWidth(int nWidth);
     virtual void SetKeyRepeat(BOOL bAllow);
     virtual void SetNumericOnly(BOOL bNumericOnly);
-    void SetCharFilter(int (__fastcall *pfnCharFilter)(::UIWidget *, struct D2UIMouseMsgStrc *));
+    void SetCharFilter(int (__fastcall *pfnCharFilter)(::UIWidget *, struct PARAMS *));
 
     /* 0x08 */ ::EditBoxImplementation * pImplementation;
 };
@@ -229,19 +229,19 @@ public:
     SpinnerImplementation(int nPosX, int nPosY, BOOL bHorizontal, void (*pfnRepeatAction)());
     virtual ~SpinnerImplementation();
     virtual void Draw();
-    virtual int OnMouseWheel(D2UIMouseMsgStrc * pMsg);
-    virtual int OnMouseDown(D2UIMouseMsgStrc * pMsg);
-    virtual int OnMouseUp(D2UIMouseMsgStrc * pMsg);
-    virtual int OnMouseMove(D2UIMouseMsgStrc * pMsg);
-    virtual int OnChar(D2UIMouseMsgStrc * pMsg);
-    virtual int OnUpArrow(D2UIMouseMsgStrc * pMsg);
-    virtual int OnDownArrow(D2UIMouseMsgStrc * pMsg);
-    virtual int OnRightArrow(D2UIMouseMsgStrc * pMsg);
-    virtual int OnLeftArrow(D2UIMouseMsgStrc * pMsg);
+    virtual int OnMouseWheel(PARAMS * pMsg);
+    virtual int OnMouseDown(PARAMS * pMsg);
+    virtual int OnMouseUp(PARAMS * pMsg);
+    virtual int OnMouseMove(PARAMS * pMsg);
+    virtual int OnChar(PARAMS * pMsg);
+    virtual int OnUpArrow(PARAMS * pMsg);
+    virtual int OnDownArrow(PARAMS * pMsg);
+    virtual int OnRightArrow(PARAMS * pMsg);
+    virtual int OnLeftArrow(PARAMS * pMsg);
     virtual int GetValue();
     virtual int GetRepeatDelta();
-    BOOL IsMouseOnUpButton(D2UIMouseMsgStrc * pMsg);
-    BOOL IsMouseOnDownButton(D2UIMouseMsgStrc * pMsg);
+    BOOL IsMouseOnUpButton(PARAMS * pMsg);
+    BOOL IsMouseOnDownButton(PARAMS * pMsg);
 
     /* 0x08 */ uint32_t nX;
     /* 0x0C */ uint32_t nY;
@@ -273,15 +273,15 @@ public:
     SpinnerWrapper(int nPosX, int nPosY, BOOL bHorizontal, void (*pfnRepeatAction)());
     virtual ~SpinnerWrapper();
     virtual void Draw();
-    virtual int OnMouseWheel(D2UIMouseMsgStrc * pMsg);
-    virtual int OnMouseDown(D2UIMouseMsgStrc * pMsg);
-    virtual int OnMouseUp(D2UIMouseMsgStrc * pMsg);
-    virtual int OnMouseMove(D2UIMouseMsgStrc * pMsg);
-    virtual int OnChar(D2UIMouseMsgStrc * pMsg);
-    virtual int OnUpArrow(D2UIMouseMsgStrc * pMsg);
-    virtual int OnDownArrow(D2UIMouseMsgStrc * pMsg);
-    virtual int OnRightArrow(D2UIMouseMsgStrc * pMsg);
-    virtual int OnLeftArrow(D2UIMouseMsgStrc * pMsg);
+    virtual int OnMouseWheel(PARAMS * pMsg);
+    virtual int OnMouseDown(PARAMS * pMsg);
+    virtual int OnMouseUp(PARAMS * pMsg);
+    virtual int OnMouseMove(PARAMS * pMsg);
+    virtual int OnChar(PARAMS * pMsg);
+    virtual int OnUpArrow(PARAMS * pMsg);
+    virtual int OnDownArrow(PARAMS * pMsg);
+    virtual int OnRightArrow(PARAMS * pMsg);
+    virtual int OnLeftArrow(PARAMS * pMsg);
     virtual int GetValue();
     virtual int GetRepeatDelta(int nUnused);
 
@@ -302,15 +302,15 @@ D2_PACKED_BEGIN class __attribute__((packed)) ListBoxImplementation : public UIW
 public:
     ListBoxImplementation(int nPosX, int nPosY, int nWidth, int nHeight, int nItemSpacing, int nDefaultColor, int nDefaultFont, void (*pfnOnItemActivated)(), bool bTallRows);
     virtual void Draw();
-    virtual int OnMouseWheel(D2UIMouseMsgStrc * pMsg);
-    virtual int OnMouseDown(D2UIMouseMsgStrc * pMsg);
-    virtual int OnMouseUp(D2UIMouseMsgStrc * pMsg);
-    virtual int OnMouseMove(D2UIMouseMsgStrc * pMsg);
-    virtual int OnChar(D2UIMouseMsgStrc * pMsg);
-    virtual int OnUpArrow(D2UIMouseMsgStrc * pMsg);
-    virtual int OnDownArrow(D2UIMouseMsgStrc * pMsg);
-    virtual int OnRightArrow(D2UIMouseMsgStrc * pMsg);
-    virtual int OnLeftArrow(D2UIMouseMsgStrc * pMsg);
+    virtual int OnMouseWheel(PARAMS * pMsg);
+    virtual int OnMouseDown(PARAMS * pMsg);
+    virtual int OnMouseUp(PARAMS * pMsg);
+    virtual int OnMouseMove(PARAMS * pMsg);
+    virtual int OnChar(PARAMS * pMsg);
+    virtual int OnUpArrow(PARAMS * pMsg);
+    virtual int OnDownArrow(PARAMS * pMsg);
+    virtual int OnRightArrow(PARAMS * pMsg);
+    virtual int OnLeftArrow(PARAMS * pMsg);
     virtual int GetValue();
     virtual void DrawScrollbar();
     virtual int GetItemCount();
@@ -318,14 +318,14 @@ public:
     virtual void AddItem(uint16_t * wszLine0, uint16_t * wszLine1, uint16_t * wszLine2, uint16_t * wszLine3, uint16_t * wszLine4, uint16_t * wszLine5, uint32_t dwItemData, int nValue, BOOL bUseDefaultValue, int nAuxData);
     int GetVisibleItemCount();
     void DrawTruncatedText(uint16_t * wszText, int nX, int nY, int nColor);
-    BOOL IsMouseOnScrollUp(D2UIMouseMsgStrc * pMsg);
-    BOOL IsMouseOnScrollDown(D2UIMouseMsgStrc * pMsg);
-    BOOL IsMouseOnScrollTrack(D2UIMouseMsgStrc * pMsg);
-    BOOL IsMouseInBounds(D2UIMouseMsgStrc * pMsg);
+    BOOL IsMouseOnScrollUp(PARAMS * pMsg);
+    BOOL IsMouseOnScrollDown(PARAMS * pMsg);
+    BOOL IsMouseOnScrollTrack(PARAMS * pMsg);
+    BOOL IsMouseInBounds(PARAMS * pMsg);
     void EnsureSelectionVisible();
-    int HitTestItem(D2UIMouseMsgStrc * pMsg);
+    int HitTestItem(PARAMS * pMsg);
     uint32_t GetItemUserData(int nIndex);
-    int HandleScrollTrackClick(D2UIMouseMsgStrc * pMsg);
+    int HandleScrollTrackClick(PARAMS * pMsg);
 
     /* 0x000008 */ D2ListBoxItemStrc aItems[128]; // 128 entries of 0x300e
     /* 0x180708 */ int nPosX;
@@ -344,7 +344,7 @@ public:
     /* 0x18073C */ uint32_t nTotalLineCount; // AddItem increments it once per non-null column
     /* 0x180740 */ uint32_t nDefaultTextColor; // AddItem: the value used when bUseDefaultValue
     /* 0x180744 */ uint32_t nDefaultFont; // 004beed2 Draw
-    /* 0x180748 */ uint16_t nItemCount; // GetItemCount; AddItem guards < 0x80
+    /* 0x180748 */ uint16_t mNumEntries; // GetItemCount; AddItem guards < 0x80
     /* 0x18074A */ void (*pfnOnItemActivated)(); // called with no arguments by OnChar
     /* 0x18074E */ int nVisibleRows;
     /* 0x180752 */ int32_t nThumbStartSegment; // 004be12c DrawScrollbar
@@ -365,15 +365,15 @@ public:
     ListBoxWrapper(int nPosX, int nPosY, int nWidth, int nHeight, int nItemSpacing, int nDefaultColor, int nDefaultFont, void (*pfnOnItemActivated)(), bool bTallRows);
     virtual ~ListBoxWrapper();
     virtual void Draw();
-    virtual int OnMouseWheel(D2UIMouseMsgStrc * pMsg);
-    virtual int OnMouseDown(D2UIMouseMsgStrc * pMsg);
-    virtual int OnMouseUp(D2UIMouseMsgStrc * pMsg);
-    virtual int OnMouseMove(D2UIMouseMsgStrc * pMsg);
-    virtual int OnChar(D2UIMouseMsgStrc * pMsg);
-    virtual int OnUpArrow(D2UIMouseMsgStrc * pMsg);
-    virtual int OnDownArrow(D2UIMouseMsgStrc * pMsg);
-    virtual int OnRightArrow(D2UIMouseMsgStrc * pMsg);
-    virtual int OnLeftArrow(D2UIMouseMsgStrc * pMsg);
+    virtual int OnMouseWheel(PARAMS * pMsg);
+    virtual int OnMouseDown(PARAMS * pMsg);
+    virtual int OnMouseUp(PARAMS * pMsg);
+    virtual int OnMouseMove(PARAMS * pMsg);
+    virtual int OnChar(PARAMS * pMsg);
+    virtual int OnUpArrow(PARAMS * pMsg);
+    virtual int OnDownArrow(PARAMS * pMsg);
+    virtual int OnRightArrow(PARAMS * pMsg);
+    virtual int OnLeftArrow(PARAMS * pMsg);
     virtual int GetValue();
     virtual void AddItem(uint16_t * wszLine0, uint16_t * wszLine1, uint16_t * wszLine2, uint16_t * wszLine3, uint16_t * wszLine4, uint16_t * wszLine5, uint32_t dwItemData, int nValue, BOOL bUseDefaultValue, int nAuxData);
     virtual uint32_t GetItemUserData(int nIndex);

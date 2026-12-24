@@ -31,14 +31,14 @@ namespace D2Client { namespace UNIT { namespace PlayerList {
 // @sourcefile .\UNIT\PlayerList.cpp
 // 1.14d mac: 001245ed
 D2PlayerListStrc * __stdcall AllocPlayerList() {
-    D2PlayerListStrc* pPlayerList = D2_NEW_AT(D2PlayerListStrc, ".\\UNIT\\PlayerList.cpp", 0x25);
-    if (!pPlayerList) {
+    D2PlayerListStrc* pInfo = D2_NEW_AT(D2PlayerListStrc, ".\\UNIT\\PlayerList.cpp", 0x25);
+    if (!pInfo) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x27);
       exit(-1);
     }
 
-    pPlayerList->pEntry = 0;
-    return pPlayerList;
+    pInfo->pEntry = 0;
+    return pInfo;
 }
 
 // @sourcefile .\UNIT\PlayerList.cpp

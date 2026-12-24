@@ -13,6 +13,7 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Win/D2WinList.h"
 #include "Source/D2Win/Src/D2WinList.data.h"
+#include "Source/D2Headers/D2OriginalLimits.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -46,42 +47,42 @@ typedef BOOL (__stdcall *OnPress)(D2ControlMsg * pControlMsg);
 typedef BOOL (__fastcall *Draw)(D2ControlStrc * pControl);
 #endif
 
-DC6 * gpPentSpinCursorDC6 = 0; D2_GLOBAL_GUARD(gpPentSpinCursorDC6, "gpPentSpinCursorDC6");
+DC6 * sghPentagram = 0; D2_GLOBAL_GUARD(sghPentagram, "sghPentagram");
 
 namespace D2Win { namespace Src { namespace D2WinList {
 
 // 1.14d mac: 00049f3e
-BOOL __fastcall FormsFreeD2WinList(::D2WinList * pList) {
+BOOL __fastcall FormsFreeD2WinList(::D2WinList * pListData) {
     D2WinListEntry* pNextEntry;
-    if (pList->sControl.neD2FormType != FORM_List) {
+    if (pListData->sControl.eType != D2WIN_LIST) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x80);
       exit(-1);
     }
 
-    D2WinListEntry* pEntry = pList->sEntriesControl.pFirstEntry;
+    D2WinListEntry* pEntry = pListData->sEntriesControl.pFirstEntry;
     while (pEntry) {
       pNextEntry = pEntry->pNext;
       D2_FREE_AT(pEntry, ".\\Src\\D2WinList.cpp", 0x85);
       pEntry = pNextEntry;
     }
 
-    return D2WinMain::FormsFreeControl(&pList->sControl);
+    return D2WinMain::FormsFreeControl(&pListData->sControl);
 }
 
 // Adds item to D2WinList control. Allocates 0x224 byte entry, copies text (max 256 chars), calculates text width, updates max list width. Appends to linked list or prepends based on bPrepend flag. Updates item count and optional selection index.
-void __fastcall AddListItem(::D2WinList * pList, uint16_t * wszText, fpListEntryCallback nItemData, uint8_t bItemFlags, int32_t nUserData, int32_t bPrepend, int32_t bSelect) {
+void __fastcall AddListItem(::D2WinList * pListData, uint16_t * wszText, fpListEntryCallback nItemData, uint8_t bItemFlags, int32_t nUserData, int32_t bPrepend, int32_t bSelect) {
     int nTextHeight;
     int pTextWidth;
     int32_t nLine;
     D2WinListEntry* pTailEntry;
-    if (pList->sControl.neD2FormType != FORM_List) {
+    if (pListData->sControl.eType != D2WIN_LIST) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa1);
       exit(-1);
     }
 
     {
       D2WinListEntry* pNewEntry;
-      D2WinFont::SetAndReturnLastFont(pList->sEntriesControl.nFontId);
+      D2WinFont::SetAndReturnLastFont(pListData->sEntriesControl.nFontId);
       pNewEntry = D2_NEW_AT(D2WinListEntry, ".\\Src\\D2WinList.cpp", 0xa5);
       nLine = D2Lang::Unicode::UNISYS::strlen(wszText);
       if (!(nLine < 0x100)) {
@@ -92,8 +93,8 @@ void __fastcall AddListItem(::D2WinList * pList, uint16_t * wszText, fpListEntry
       D2Lang::Unicode::UNISYS::strcpy(pNewEntry->wszText, wszText);
       D2WinFont::TextCalcTextDimensions(wszText, &pTextWidth, &nTextHeight);
       pTextWidth += 8;
-      if (pTextWidth > pList->sEntriesControl.nMaxTextWidth) {
-        pList->sEntriesControl.nMaxTextWidth = pTextWidth;
+      if (pTextWidth > pListData->sEntriesControl.nMaxTextWidth) {
+        pListData->sEntriesControl.nMaxTextWidth = pTextWidth;
       }
 
       pNewEntry->nTextWidth = pTextWidth;
@@ -105,7 +106,7 @@ void __fastcall AddListItem(::D2WinList * pList, uint16_t * wszText, fpListEntry
       pNewEntry->bItemFlags = bItemFlags;
       pNewEntry->nUserData = nUserData;
       if (!bPrepend) {
-        pTailEntry = pList->sEntriesControl.pFirstEntry;
+        pTailEntry = pListData->sEntriesControl.pFirstEntry;
         if (pTailEntry) {
           while (pTailEntry->pNext) {
             pTailEntry = pTailEntry->pNext;
@@ -114,38 +115,38 @@ void __fastcall AddListItem(::D2WinList * pList, uint16_t * wszText, fpListEntry
           pTailEntry->pNext = pNewEntry;
           pNewEntry->pNext = 0;
         } else {
-          pList->sEntriesControl.pFirstEntry = pNewEntry;
+          pListData->sEntriesControl.pFirstEntry = pNewEntry;
           pNewEntry->pNext = 0;
         }
       } else {
-        pNewEntry->pNext = pList->sEntriesControl.pFirstEntry;
-        pList->sEntriesControl.pFirstEntry = pNewEntry;
+        pNewEntry->pNext = pListData->sEntriesControl.pFirstEntry;
+        pListData->sEntriesControl.pFirstEntry = pNewEntry;
       }
 
-      pList->sEntriesControl.nItemCount++;
+      pListData->sEntriesControl.nItemCount++;
       D2WinFont::SetAndReturnLastFont(1);
       if (!bSelect) {
         return;
       }
 
-      pList->sEntriesControl.pSelectedEntry = pNewEntry;
-      pList->sEntriesControl.nSelectedIndex = pList->sEntriesControl.nItemCount - 1;
+      pListData->sEntriesControl.pSelectedEntry = pNewEntry;
+      pListData->sEntriesControl.nSelectedIndex = pListData->sEntriesControl.nItemCount - 1;
       return;
     }
 }
 
 // Returns the position of pSelectedEntry in the entry chain (pNext), or -1 when nothing is selected; halts (D2WinList.cpp line 210, ptListData->eType == D2WIN_LIST) on a non-list control.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-int __fastcall GetSelectedIndex(::D2WinList * pList) {
-    if (pList->sControl.neD2FormType != FORM_List) {
+int __fastcall GetSelectedIndex(::D2WinList * pListData) {
+    if (pListData->sControl.eType != D2WIN_LIST) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd2);
       exit(-1);
     }
 
-    D2WinListEntry* pEntry = pList->sEntriesControl.pFirstEntry;
+    D2WinListEntry* pEntry = pListData->sEntriesControl.pFirstEntry;
     int nIndex = 0;
     while (pEntry) {
-      if (pList->sEntriesControl.pSelectedEntry == pEntry) {
+      if (pListData->sEntriesControl.pSelectedEntry == pEntry) {
         break;
       }
 
@@ -162,14 +163,14 @@ int __fastcall GetSelectedIndex(::D2WinList * pList) {
 
 // Returns entry nIndex of the list (walks pNext from pFirstEntry), or NULL; halts (D2WinList.cpp line 229, eType == D2WIN_LIST) on a non-list control.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-D2WinListEntry * __fastcall GetEntryByIndex(::D2WinList * pList, int nIndex) {
-    if (pList->sControl.neD2FormType != FORM_List) {
+D2WinListEntry * __fastcall GetEntryByIndex(::D2WinList * pListData, int nIndex) {
+    if (pListData->sControl.eType != D2WIN_LIST) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe5);
       exit(-1);
     }
 
     int nCurIndex = 0;
-    D2WinListEntry* pEntry = pList->sEntriesControl.pFirstEntry;
+    D2WinListEntry* pEntry = pListData->sEntriesControl.pFirstEntry;
     while (pEntry) {
       if (nCurIndex == nIndex) {
         break;
@@ -188,44 +189,44 @@ D2WinListEntry * __fastcall GetEntryByIndex(::D2WinList * pList, int nIndex) {
 
 // Returns the list's item count (+0x50 sEntriesControl.nItemCount, incremented by AddListItem); halts (D2WinList.cpp line 248, eType == D2WIN_LIST) on a non-list control.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-int __fastcall GetItemCount(::D2WinList * pList) {
-    if (pList->sControl.neD2FormType != FORM_List) {
+int __fastcall GetItemCount(::D2WinList * pListData) {
+    if (pListData->sControl.eType != D2WIN_LIST) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf8);
       exit(-1);
     }
 
-    return pList->sEntriesControl.nItemCount;
+    return pListData->sEntriesControl.nItemCount;
 }
 
-// Loads pentagram spinner cursor for list scrolling. Loads DC6 from DATA\GLOBAL\UI\CURSOR\Pentspin and stores in global gpPentSpinCursorDC6. Errors if already loaded.
+// Loads pentagram spinner cursor for list scrolling. Loads DC6 from DATA\GLOBAL\UI\CURSOR\Pentspin and stores in global sghPentagram. Errors if already loaded.
 void __stdcall LoadPentSpinCursor() {
     char szPentSpinCursorPath[260];
-    if (gpPentSpinCursorDC6) {
+    if (sghPentagram) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x103);
       exit(-1);
     }
 
     /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szPentSpinCursorPath, "%s\\UI\\CURSOR\\Pentspin", "DATA\\GLOBAL");
-    gpPentSpinCursorDC6 = D2WinArchive::ImageLoadDC6(szPentSpinCursorPath, 0);
+    sghPentagram = D2WinArchive::ImageLoadDC6(szPentSpinCursorPath, 0);
 }
 
-// Frees pentagram spinner cursor. Releases DC6 at gpPentSpinCursorDC6 and sets to NULL.
+// Frees pentagram spinner cursor. Releases DC6 at sghPentagram and sets to NULL.
 void __stdcall FreePentSpinCursor() {
-    D2WinArchive::ImageFreeImage(gpPentSpinCursorDC6);
-    gpPentSpinCursorDC6 = 0;
+    D2WinArchive::ImageFreeImage(sghPentagram);
+    sghPentagram = 0;
 }
 
 // 1.14d mac: 00049a45 D2Win::Src::D2WinList::Draw
-BOOL __fastcall Draw(::D2WinList * pList) {
-    if (pList->sControl.neD2FormType != FORM_List) {
+BOOL __fastcall Draw(::D2WinList * pListData) {
+    if (pListData->sControl.eType != D2WIN_LIST) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x119);
       exit(-1);
     }
 
-    D2WinFont::SetAndReturnLastFont(pList->sEntriesControl.nFontId);
-    int nY = pList->sEntriesControl.nRowPadding - pList->sControl.dwSizeY + pList->sEntriesControl.nFontHeight + pList->sControl.dwPosY;
-    D2WinListEntry* pEntry = pList->sEntriesControl.pFirstEntry;
-    for (int i = 0; i < pList->sEntriesControl.nTopIndex; i++) {
+    D2WinFont::SetAndReturnLastFont(pListData->sEntriesControl.nFontId);
+    int nY = pListData->sEntriesControl.nRowPadding - pListData->sControl.dwSizeY + pListData->sEntriesControl.nFontHeight + pListData->sControl.dwPosY;
+    D2WinListEntry* pEntry = pListData->sEntriesControl.pFirstEntry;
+    for (int i = 0; i < pListData->sEntriesControl.nTopIndex; i++) {
       if (pEntry) {
         pEntry = pEntry->pNext;
       }
@@ -233,35 +234,35 @@ BOOL __fastcall Draw(::D2WinList * pList) {
 
     D2GfxDataStrc sGfxData;
     memset(&sGfxData, 0, sizeof(sGfxData));
-    sGfxData.pDC6 = gpPentSpinCursorDC6;
+    sGfxData.pDC6 = sghPentagram;
     sGfxData.nDirection = 0;
-    sGfxData.nFrameNumber = pList->sEntriesControl.nCursorFrame;
-    for (; pEntry && nY < pList->sControl.dwPosY; pEntry = pEntry->pNext) {
-      int nSizeX = pList->sControl.dwSizeX;
-      int nTextX = (nSizeX - pEntry->nTextWidth >> 1) + pList->sControl.dwPosX; // steer-ok: the original computes the text x before the selected-entry check
-      if (pEntry == pList->sEntriesControl.pSelectedEntry) {
+    sGfxData.dwCel = pListData->sEntriesControl.nCursorFrame;
+    for (; pEntry && nY < pListData->sControl.dwPosY; pEntry = pEntry->pNext) {
+      int nSizeX = pListData->sControl.dwSizeX;
+      int nTextX = (nSizeX - pEntry->nTextWidth >> 1) + pListData->sControl.dwPosX; // steer-ok: the original computes the text x before the selected-entry check
+      if (pEntry == pListData->sEntriesControl.pSelectedEntry) {
         int nCursorY = nY + 3;
-        if (pList->sEntriesControl.nFontId == 2) {
+        if (pListData->sEntriesControl.nFontId == 2) {
           nCursorY += 6;
         }
 
-        int nCursorInset = nSizeX - pList->sEntriesControl.nMaxTextWidth >> 2;
-        int nRightX = pList->sControl.dwPosX - nCursorInset + nSizeX - 0x19; // steer-ok: the original computes the right cursor x before drawing the left cursor
-        D2gfx::D2GFX::DrawImage(&sGfxData, pList->sControl.dwPosX + nCursorInset - 0x19, nCursorY, -1, DRAW_SOLID, nullptr);
+        int nCursorInset = nSizeX - pListData->sEntriesControl.nMaxTextWidth >> 2;
+        int nRightX = pListData->sControl.dwPosX - nCursorInset + nSizeX - 0x19; // steer-ok: the original computes the right cursor x before drawing the left cursor
+        D2gfx::D2GFX::DrawImage(&sGfxData, pListData->sControl.dwPosX + nCursorInset - 0x19, nCursorY, -1, DRAW_SOLID, nullptr);
         D2gfx::D2GFX::DrawImage(&sGfxData, nRightX, nCursorY, -1, DRAW_SOLID, nullptr);
       }
 
       D2WinFont::D2WinFontDrawText(pEntry->wszText, nTextX, nY, 0, 0);
-      pEntry->nLeft = pList->sControl.dwPosX;
-      pEntry->nRight = pList->sControl.dwSizeX + pEntry->nLeft;
-      pEntry->nTop = nY - pList->sEntriesControl.nRowPadding - pList->sEntriesControl.nFontHeight;
-      pEntry->nBottom = pList->sEntriesControl.nRowPadding + nY;
-      nY += pList->sEntriesControl.nFontHeight + pList->sEntriesControl.nRowPadding * 2;
+      pEntry->nLeft = pListData->sControl.dwPosX;
+      pEntry->nRight = pListData->sControl.dwSizeX + pEntry->nLeft;
+      pEntry->nTop = nY - pListData->sEntriesControl.nRowPadding - pListData->sEntriesControl.nFontHeight;
+      pEntry->nBottom = pListData->sEntriesControl.nRowPadding + nY;
+      nY += pListData->sEntriesControl.nFontHeight + pListData->sEntriesControl.nRowPadding * 2;
     }
 
-    pList->sEntriesControl.nCursorFrame++;
-    if (pList->sEntriesControl.nCursorFrame >= 8) {
-      pList->sEntriesControl.nCursorFrame = 0;
+    pListData->sEntriesControl.nCursorFrame++;
+    if (pListData->sEntriesControl.nCursorFrame >= 8) {
+      pListData->sEntriesControl.nCursorFrame = 0;
     }
 
     D2WinFont::SetAndReturnLastFont(1);
@@ -275,8 +276,8 @@ BOOL __stdcall Push(D2ControlMsg * pControlMsg) {
 
     BOOL bCallbackResult;
     D2WinListEntry* pEntry;
-    ::D2WinList* pList = (::D2WinList*)pControlMsg->pControl;
-    if (pList->sControl.neD2FormType != FORM_List) {
+    ::D2WinList* pListData = (::D2WinList*)pControlMsg->pControl;
+    if (pListData->sControl.eType != D2WIN_LIST) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x154);
       exit(-1);
     }
@@ -284,21 +285,21 @@ BOOL __stdcall Push(D2ControlMsg * pControlMsg) {
     int nMouseX = D2WinMain::gptMouse.x;
     int nMouseY = D2WinMain::gptMouse.y;
     DWORD dwTickCount = GetTickCount();
-    for (pEntry = pList->sEntriesControl.pFirstEntry; pEntry; pEntry = pEntry->pNext) {
+    for (pEntry = pListData->sEntriesControl.pFirstEntry; pEntry; pEntry = pEntry->pNext) {
       if (nMouseX > pEntry->nLeft && nMouseX < pEntry->nRight && nMouseY > pEntry->nTop && nMouseY < pEntry->nBottom) {
-        if (pEntry == pList->sEntriesControl.pSelectedEntry && dwTickCount - gdwListLastClickTick < 300) {
+        if (pEntry == pListData->sEntriesControl.pSelectedEntry && dwTickCount - gdwListLastClickTick < 300) {
           if (pEntry->pfnOnActivate) {
             bCallbackResult = pEntry->pfnOnActivate(pControlMsg);
             return bCallbackResult;
           }
         } else {
-          pList->sEntriesControl.pSelectedEntry = pEntry;
+          pListData->sEntriesControl.pSelectedEntry = pEntry;
         }
       }
     }
 
     gdwListLastClickTick = dwTickCount;
-    OnPress pfnOnPress = pList->sControl.fpOnPress;
+    OnPress pfnOnPress = pListData->sControl.fpOnPress;
     if (pfnOnPress) {
       bCallbackResult = (*pfnOnPress)(pControlMsg);
       return bCallbackResult;
@@ -310,13 +311,13 @@ BOOL __stdcall Push(D2ControlMsg * pControlMsg) {
 // 1.14d mac: 00049d12
 BOOL __stdcall ListCheck(D2ControlMsg * pList) {
     BOOL bCallbackResult;
-    ::D2WinList* pControl = (::D2WinList*)pList->pControl;
-    if (pControl->sControl.neD2FormType != FORM_List) {
+    ::D2WinList* pListData = (::D2WinList*)pList->pControl;
+    if (pListData->sControl.eType != D2WIN_LIST) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x179);
       exit(-1);
     }
 
-    D2WinListEntry* nEntry = pControl->sEntriesControl.pFirstEntry;
+    D2WinListEntry* nEntry = pListData->sEntriesControl.pFirstEntry;
     while (nEntry) {
       if (nEntry->bItemFlags == (uint8_t)pList->wParam && nEntry->pfnOnActivate) {
         bCallbackResult = nEntry->pfnOnActivate(pList);
@@ -331,8 +332,8 @@ BOOL __stdcall ListCheck(D2ControlMsg * pList) {
 
 // 1.14d mac: 00049d87 D2Win::Src::D2WinList::Key
 BOOL __stdcall Key(D2ControlMsg * pControlMsg) {
-    ::D2WinList* pList = (::D2WinList*)pControlMsg->pControl;
-    if (pList->sControl.neD2FormType != FORM_List) {
+    ::D2WinList* pListData = (::D2WinList*)pControlMsg->pControl;
+    if (pListData->sControl.eType != D2WIN_LIST) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 399);
       exit(-1);
     }
@@ -343,16 +344,16 @@ BOOL __stdcall Key(D2ControlMsg * pControlMsg) {
     switch (pControlMsg->wParam) {
       case 0xd: {
         D2WinMain::SetFocusedControl(nullptr);
-        fpListEntryCallback pfnOnActivate = pList->sEntriesControl.pSelectedEntry->pfnOnActivate;
+        fpListEntryCallback pfnOnActivate = pListData->sEntriesControl.pSelectedEntry->pfnOnActivate;
         if (pfnOnActivate) {
           return pfnOnActivate(pControlMsg);
         }
         break;
       }
       case 0x26: {
-        D2WinListEntry* pPrevEntry = pList->sEntriesControl.pFirstEntry;
-        D2WinListEntry* pSelectedEntry = pList->sEntriesControl.pSelectedEntry;
-        if (pList->sEntriesControl.pFirstEntry == pSelectedEntry) {
+        D2WinListEntry* pPrevEntry = pListData->sEntriesControl.pFirstEntry;
+        D2WinListEntry* pSelectedEntry = pListData->sEntriesControl.pSelectedEntry;
+        if (pListData->sEntriesControl.pFirstEntry == pSelectedEntry) {
           while (pPrevEntry->pNext) {
             pPrevEntry = pPrevEntry->pNext;
           }
@@ -362,19 +363,19 @@ BOOL __stdcall Key(D2ControlMsg * pControlMsg) {
           }
         }
 
-        pList->sEntriesControl.pSelectedEntry = pPrevEntry;
-        pList->sEntriesControl.nSelectedIndex = 0;
-        for (D2WinListEntry* pEntry = pList->sEntriesControl.pFirstEntry; pEntry != pPrevEntry; pEntry = pEntry->pNext) {
-          pList->sEntriesControl.nSelectedIndex++;
+        pListData->sEntriesControl.pSelectedEntry = pPrevEntry;
+        pListData->sEntriesControl.nSelectedIndex = 0;
+        for (D2WinListEntry* pEntry = pListData->sEntriesControl.pFirstEntry; pEntry != pPrevEntry; pEntry = pEntry->pNext) {
+          pListData->sEntriesControl.nSelectedIndex++;
         }
 
-        int nSelectedIndex = pList->sEntriesControl.nSelectedIndex;
-        int nTopIndex = pList->sEntriesControl.nTopIndex;
+        int nSelectedIndex = pListData->sEntriesControl.nSelectedIndex;
+        int nTopIndex = pListData->sEntriesControl.nTopIndex;
         if (nTopIndex > nSelectedIndex) {
-          pList->sEntriesControl.nTopIndex = nSelectedIndex;
+          pListData->sEntriesControl.nTopIndex = nSelectedIndex;
         } else {
-          for (int nRow = nSelectedIndex - nTopIndex; nRow > pList->sEntriesControl.nMaxVisibleIndex; nRow--) {
-            pList->sEntriesControl.nTopIndex++;
+          for (int nRow = nSelectedIndex - nTopIndex; nRow > pListData->sEntriesControl.nMaxVisibleIndex; nRow--) {
+            pListData->sEntriesControl.nTopIndex++;
           }
         }
 
@@ -382,24 +383,24 @@ BOOL __stdcall Key(D2ControlMsg * pControlMsg) {
         return 1;
       }
       case 0x28: {
-        D2WinListEntry* pNextEntry = pList->sEntriesControl.pSelectedEntry->pNext;
+        D2WinListEntry* pNextEntry = pListData->sEntriesControl.pSelectedEntry->pNext;
         if (!pNextEntry) {
-          pNextEntry = pList->sEntriesControl.pFirstEntry;
+          pNextEntry = pListData->sEntriesControl.pFirstEntry;
         }
 
-        pList->sEntriesControl.pSelectedEntry = pNextEntry;
-        pList->sEntriesControl.nSelectedIndex = 0;
-        for (D2WinListEntry* pEntry = pList->sEntriesControl.pFirstEntry; pEntry != pNextEntry; pEntry = pEntry->pNext) {
-          pList->sEntriesControl.nSelectedIndex++;
+        pListData->sEntriesControl.pSelectedEntry = pNextEntry;
+        pListData->sEntriesControl.nSelectedIndex = 0;
+        for (D2WinListEntry* pEntry = pListData->sEntriesControl.pFirstEntry; pEntry != pNextEntry; pEntry = pEntry->pNext) {
+          pListData->sEntriesControl.nSelectedIndex++;
         }
 
-        int nSelectedIndex = pList->sEntriesControl.nSelectedIndex;
-        int nTopIndex = pList->sEntriesControl.nTopIndex;
+        int nSelectedIndex = pListData->sEntriesControl.nSelectedIndex;
+        int nTopIndex = pListData->sEntriesControl.nTopIndex;
         if (nTopIndex > nSelectedIndex) {
-          pList->sEntriesControl.nTopIndex = nSelectedIndex;
+          pListData->sEntriesControl.nTopIndex = nSelectedIndex;
         } else {
-          for (int nRow = nSelectedIndex - nTopIndex; nRow > pList->sEntriesControl.nMaxVisibleIndex; nRow--) {
-            pList->sEntriesControl.nTopIndex++;
+          for (int nRow = nSelectedIndex - nTopIndex; nRow > pListData->sEntriesControl.nMaxVisibleIndex; nRow--) {
+            pListData->sEntriesControl.nTopIndex++;
           }
         }
 
@@ -408,7 +409,7 @@ BOOL __stdcall Key(D2ControlMsg * pControlMsg) {
       }
     }
 
-    for (D2WinListEntry* pEntry = pList->sEntriesControl.pFirstEntry; pEntry; pEntry = pEntry->pNext) {
+    for (D2WinListEntry* pEntry = pListData->sEntriesControl.pFirstEntry; pEntry; pEntry = pEntry->pNext) {
       if ((uint16_t)pEntry->nUserData == pControlMsg->wParam && pEntry->pfnOnActivate) {
         return pEntry->pfnOnActivate(pControlMsg);
       }
@@ -449,9 +450,9 @@ static_assert(sizeof(void*) != 4 || sizeof(D2WinListItemDefStrc) == 0x10, "list 
 
     ::D2WinList* pList = D2_NEW_AT(::D2WinList, ".\\Src\\D2WinList.cpp", 0x2e);
     memset(pList, 0, sizeof(*pList));
-    pList->sControl.neD2FormType = FORM_List;
-    pList->sControl.dwState |= Fog::BitBuffer::gadwBitMasks[0];
-    pList->sControl.dwState |= Fog::BitBuffer::gadwBitMasks[2];
+    pList->sControl.eType = D2WIN_LIST;
+    pList->sControl.dwState |= Fog::BitBuffer::gdwBitMasks[0];
+    pList->sControl.dwState |= Fog::BitBuffer::gdwBitMasks[2];
     pList->sControl.dwPosX = nPosX;
     pList->sControl.dwPosY = nPosY;
     pList->sControl.dwSizeX = nSizeX;
@@ -479,16 +480,16 @@ static_assert(sizeof(void*) != 4 || sizeof(D2WinListItemDefStrc) == 0x10, "list 
 
     for (const D2WinListItemDefStrc* pItemDef = (const D2WinListItemDefStrc*)pnItemArray; pItemDef->nStringId; ++pItemDef) {
       D2WinListEntry* pNewEntry = D2_NEW_AT(D2WinListEntry, ".\\Src\\D2WinList.cpp", 0x56);
-      uint16_t* wszLocaleStr = D2Lang::StrTable::strtable::GetLocaleString((uint16_t)pItemDef->nStringId);
-      if (D2Lang::Unicode::UNISYS::strlen(wszLocaleStr) >= 0x100) {
+      uint16_t* pszStr = D2Lang::StrTable::strtable::StrGetStringByIndex((uint16_t)pItemDef->nStringId);
+      if (D2Lang::Unicode::UNISYS::strlen(pszStr) >= MAX_LIST_STRCHARS) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x58);
         exit(-1);
       }
-      D2Lang::Unicode::UNISYS::strcpy(pNewEntry->wszText, wszLocaleStr);
+      D2Lang::Unicode::UNISYS::strcpy(pNewEntry->wszText, pszStr);
 
       int nTextWidth;
       int nTextHeight;
-      D2WinFont::TextCalcTextDimensions(wszLocaleStr, &nTextWidth, &nTextHeight);
+      D2WinFont::TextCalcTextDimensions(pszStr, &nTextWidth, &nTextHeight);
       nTextWidth += 8;
       if (nTextWidth > pList->sEntriesControl.nMaxTextWidth) {
         pList->sEntriesControl.nMaxTextWidth = nTextWidth;

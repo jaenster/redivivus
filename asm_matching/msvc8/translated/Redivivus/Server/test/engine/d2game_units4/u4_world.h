@@ -7,7 +7,7 @@
 #include "Redivivus/Server/test/engine/d2game_units/units_world.h"
 #include "Redivivus/Server/test/engine/d2game_players/player_fixture.h"
 
-#include "Source/D2Client/D2ClientStrc.h"
+#include "Source/D2Client/SCLIENT.h"
 #include "Source/D2Game/Game/Clients.h"
 #include "Source/D2Game/Game/Level.h"
 
@@ -43,7 +43,7 @@ inline std::vector<std::vector<uint8_t>> PacketsOf(const std::vector<uint8_t> & 
 // the units' queued messages and empties the update lists (ProcessUnitUpdateFlags).
 inline std::vector<uint8_t> FlushRoomUpdates(TestPlayer & tP) {
     tP.Drain();
-    D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(tP.pUnit);
+    ROOM * pRoom = D2Common::Units::UnitGetRoom(tP.pUnit);
     if (pRoom) {
         D2Game::GAME::Level::SendAdjacentRoomUpdates(tP.pGame, pRoom, tP.pClient);
     }

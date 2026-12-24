@@ -70,7 +70,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2NpcMenuStateStrc {
     /* 0x000 */ uint8_t bInitialized;
     /* 0x001 */ uint8_t nActiveMode;
     /* 0x002 */ uint8_t bRandomDialogSeed;
-    /* 0x003 */ eD2NpcUiState eNpcUiState;
+    /* 0x003 */ eD2NpcUiState CurrentState;
     /* 0x007 */ uint32_t dwUnk0x07;
     /* 0x00B */ int nPlayerGold;
     /* 0x00F */ uint16_t nRepairCostGold;
@@ -82,7 +82,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2NpcMenuStateStrc {
     /* 0x0BD */ int nCurrentInteractedNpcGUID;
     /* 0x0C1 */ BOOL bInteractingWithNpc;
     /* 0x0C5 */ int nCurrentInteractedNpcClassId;
-    /* 0x0C9 */ uint32_t nTransactionType;
+    /* 0x0C9 */ uint32_t Transaction;
     /* 0x0CD */ uint32_t dwUnk0xCD;
     /* 0x0D1 */ BOOL bTransactionMode1;
     /* 0x0D5 */ short bTransactionMode2;
@@ -94,14 +94,14 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2NpcMenuStateStrc {
     /* 0x0EB */ uint32_t nCurrentNpcClassId;
     /* 0x0EF */ uint32_t nCurrentNpcGUID;
     /* 0x0F3 */ uint32_t nLastTransactionGold;
-    /* 0x0F7 */ D2DialogStrc * pTransactionConfirmDialog;
-    /* 0x0FB */ D2DialogStrc * pTradeErrorDialog;
-    /* 0x0FF */ D2DialogStrc * pTransactionWaitDialog;
-    /* 0x103 */ D2DialogStrc * pInteractionDialog;
-    /* 0x107 */ D2DialogStrc * pGossipDialog;
+    /* 0x0F7 */ D2DialogStrc * hDialogConfirm;
+    /* 0x0FB */ D2DialogStrc * hDialogResults;
+    /* 0x0FF */ D2DialogStrc * hDialogWaiting;
+    /* 0x103 */ D2DialogStrc * hDialogMainMenu;
+    /* 0x107 */ D2DialogStrc * hDialogTalkMenu;
     /* 0x10B */ D2DialogStrc * pActionConfirmDialog;
     /* 0x10F */ D2DialogStrc * pMercListDialog;
-    /* 0x113 */ D2DialogStrc * pMainMenuDialog;
+    /* 0x113 */ D2DialogStrc * hDialogInterrupt;
     /* 0x117 */ uint32_t nTransactionCost;
     /* 0x11B */ ::ListBoxWrapper * pMercListBox;
     /* 0x11F */ D2SCmdTransactionResultsStrc tTradePacket;
@@ -120,5 +120,5 @@ static_assert(sizeof(void*) != 4 || sizeof(D2NpcMenuStateStrc) == 0x160, "D2NpcM
 
 namespace D2Client { namespace UI { namespace npcmenu {
 extern uint16_t nMercNameId;
-extern D2NpcMenuStateStrc gNpcMenuState;
+extern D2NpcMenuStateStrc sgUIState;
 }}} // namespace D2Client::UI::npcmenu

@@ -28,7 +28,7 @@ uint32_t CodeOf(const char * szCode) {
     return nTag;
 }
 
-D2UnitStrc * Make(const char * szCode, eD2ItemQuality eQuality, int32_t nLevel, int32_t nSeed) {
+UNIT * Make(const char * szCode, eD2ItemQuality eQuality, int32_t nLevel, int32_t nSeed) {
     return Drop::CreateFromTemplate(nullptr, ClassIdOf(szCode), Town().pGame, 0, eQuality, FALSE, FALSE, nLevel, 1, nSeed, nSeed ^ 0x5a5a);
 }
 
@@ -37,7 +37,7 @@ D2UnitStrc * Make(const char * szCode, eD2ItemQuality eQuality, int32_t nLevel, 
 std::set<int> UniqueRows(uint32_t nCode, int32_t nLevel) {
     std::set<int> tRows;
     D2DataTableTxtStrc * pTables = CItems::sgptDataTable;
-    for (int i = 0; i < pTables->nTxtUniqueItemsSize; i++) {
+    for (int i = 0; i < pTables->nNumUniqueItems; i++) {
         const D2UniqueItemsTxt * p = pTables->pTxtUniqueItems + i;
         const uint8_t nFlags = p->aFlagBytes[0];
         const uint32_t nRowCode = p->dwItemCode;
@@ -64,15 +64,15 @@ TEST_CASE("d2game items2: each unique of a base drops once per game, then the ro
         const std::set<int> tRows = UniqueRows(CodeOf(szCode), 99);
         REQUIRE_FALSE(tRows.empty());
         std::set<int> tSeen;
-        D2UnitStrc * pNormal = Make(szCode, QUALITY_NORMAL, 99, 0x100);
+        UNIT * pNormal = Make(szCode, QUALITY_NORMAL, 99, 0x100);
         REQUIRE(pNormal != nullptr);
-        const int32_t nBaseDur = D2Common::Stats::StatsEx::GetUnitStat(pNormal, UNITSTAT_maxdurability, 0);
+        const int32_t nBaseDur = D2Common::Stats::StatsEx::GetUnitStat(pNormal, STATS_MAXDURABILITY, 0);
         FreeItem(pNormal);
         bool bFellBack = false;
         for (int nTry = 0; nTry < (int)tRows.size() + 2 && !bFellBack; nTry++) {
-            D2UnitStrc * pItem = Make(szCode, QUALITY_UNIQUE, 99, 0x200 + nTry);
+            UNIT * pItem = Make(szCode, QUALITY_UNIQUE, 99, 0x200 + nTry);
             REQUIRE(pItem != nullptr);
-            if (CItems::GetItemQuality(pItem) == QUALITY_UNIQUE) {
+            if (CItems::ITEMSDataGetModType(pItem) == QUALITY_UNIQUE) {
                 const int nRow = (int)CItems::GetItemDataFileIndex(pItem);
                 CAPTURE(nRow);
                 // A candidate row, not one this game dropped already, and now marked as dropped.
@@ -85,9 +85,9 @@ TEST_CASE("d2game items2: each unique of a base drops once per game, then the ro
                 // Every row of the base dropped: RollUniqueItem fails, ApplyQualityAndAffixes
                 // triples the durability (capped at 0xff) and falls back to rare.
                 CHECK(tSeen.size() == tRows.size());
-                CHECK(CItems::GetItemQuality(pItem) == QUALITY_RARE);
+                CHECK(CItems::ITEMSDataGetModType(pItem) == QUALITY_RARE);
                 const int32_t nWant = 3 * nBaseDur < 0xff ? 3 * nBaseDur : 0xff;
-                CHECK(D2Common::Stats::StatsEx::GetUnitStat(pItem, UNITSTAT_maxdurability, 0) >= nWant);
+                CHECK(D2Common::Stats::StatsEx::GetUnitStat(pItem, STATS_MAXDURABILITY, 0) >= nWant);
                 bFellBack = true;
             }
             FreeItem(pItem);
@@ -110,10 +110,10 @@ TEST_CASE("d2game items2: a unique roll below every row's level falls back witho
         }
         CAPTURE(szCode);
         nChecked++;
-        D2UnitStrc * pItem = Make(szCode, QUALITY_UNIQUE, 1, 0x300);
+        UNIT * pItem = Make(szCode, QUALITY_UNIQUE, 1, 0x300);
         REQUIRE(pItem != nullptr);
         // No candidate: the file index is set to -1 and the roll falls back.
-        CHECK(CItems::GetItemQuality(pItem) != QUALITY_UNIQUE);
+        CHECK(CItems::ITEMSDataGetModType(pItem) != QUALITY_UNIQUE);
         FreeItem(pItem);
         uint32_t nAny = 0;
         for (int i = 0; i < 128; i++) {
@@ -135,20 +135,20 @@ TEST_CASE("d2game items2: a set item takes a setitems.txt row of its base, else 
         CAPTURE(szCode);
         const uint32_t nCode = CodeOf(szCode);
         int nRows = 0;
-        for (int i = 0; i < pTables->nTxtSetItemsSize; i++) {
+        for (int i = 0; i < pTables->nNumSetItems; i++) {
             const uint32_t nRowCode = pTables->pTxtSetItems[i].dwItemCode;
             nRows += nRowCode == nCode ? 1 : 0;
         }
-        D2UnitStrc * pNormal = Make(szCode, QUALITY_NORMAL, 99, 0x400);
+        UNIT * pNormal = Make(szCode, QUALITY_NORMAL, 99, 0x400);
         REQUIRE(pNormal != nullptr);
-        const int32_t nBaseDur = D2Common::Stats::StatsEx::GetUnitStat(pNormal, UNITSTAT_maxdurability, 0);
+        const int32_t nBaseDur = D2Common::Stats::StatsEx::GetUnitStat(pNormal, STATS_MAXDURABILITY, 0);
         FreeItem(pNormal);
-        D2UnitStrc * pItem = Make(szCode, QUALITY_SET, 99, 0x500);
+        UNIT * pItem = Make(szCode, QUALITY_SET, 99, 0x500);
         REQUIRE(pItem != nullptr);
-        if (CItems::GetItemQuality(pItem) == QUALITY_SET) {
+        if (CItems::ITEMSDataGetModType(pItem) == QUALITY_SET) {
             const int nRow = (int)CItems::GetItemDataFileIndex(pItem);
             REQUIRE(nRow >= 0);
-            REQUIRE(nRow < (int)pTables->nTxtSetItemsSize);
+            REQUIRE(nRow < (int)pTables->nNumSetItems);
             const uint32_t nRowCode = pTables->pTxtSetItems[nRow].dwItemCode;
             const int nLvl = pTables->pTxtSetItems[nRow].lvl;
             CHECK(nRowCode == nCode);
@@ -157,9 +157,9 @@ TEST_CASE("d2game items2: a set item takes a setitems.txt row of its base, else 
         } else {
             // No set row for the base: durability doubled (capped at 0xff), then magic.
             CHECK(nRows == 0);
-            CHECK(CItems::GetItemQuality(pItem) == QUALITY_MAGIC);
+            CHECK(CItems::ITEMSDataGetModType(pItem) == QUALITY_MAGIC);
             const int32_t nWant = 2 * nBaseDur < 0xff ? 2 * nBaseDur : 0xff;
-            CHECK(D2Common::Stats::StatsEx::GetUnitStat(pItem, UNITSTAT_maxdurability, 0) >= nWant);
+            CHECK(D2Common::Stats::StatsEx::GetUnitStat(pItem, STATS_MAXDURABILITY, 0) >= nWant);
             nFallback++;
         }
         FreeItem(pItem);

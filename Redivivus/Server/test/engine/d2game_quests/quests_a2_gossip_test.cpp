@@ -118,29 +118,29 @@ TEST_CASE("quests: A2Q7 guard 4 gossip records the greeting and arms its one-sho
 
     // Not greeted, Radament untouched and live: the seeded roll picks row 0 or 1 (seed % 2).
     D2QuestDataStrc * pRada = Quest(pGame, QUESTINT_RadamentsLair);
-    pRada->bIsNotIntroduction = 1;
+    pRada->bInThisGame = 1;
     ClearGameFlag(pGame, QUEST_RadamentsLair, QUESTSTATE_JustCompleted);
     CHECK(IsOneOfRows(Gossip(A2Q7::NpcActivateCallback, pQuest, tPlayer, tGuard.Get()), pQuest, {0, 1}, kGuard4));
     CHECK(A2Q7::ActiveFilter(pQuest, kGuard4, tPlayer.pUnit, pRecord, nullptr));
     CHECK_FALSE(A2Q7::ActiveFilter(pQuest, kGuard5, tPlayer.pUnit, pRecord, nullptr));
     CHECK_FALSE(A2Q7::StatusFilter(pQuest, tPlayer.pUnit, nullptr, pRecord, nullptr));
     // Radament closed for the game (not introduced): rows 2..4.
-    pRada->bIsNotIntroduction = 0;
+    pRada->bInThisGame = 0;
     CHECK(IsOneOfRows(Gossip(A2Q7::NpcActivateCallback, pQuest, tPlayer, tGuard.Get()), pQuest, {2, 3, 4}, kGuard4));
-    pRada->bIsNotIntroduction = 1;
+    pRada->bInThisGame = 1;
     // Radament done by someone in this game: rows 2..4.
     Q::SetQuestRecordState(pGame, QUEST_RadamentsLair, QUESTSTATE_JustCompleted);
     CHECK(IsOneOfRows(Gossip(A2Q7::NpcActivateCallback, pQuest, tPlayer, tGuard.Get()), pQuest, {2, 3, 4}, kGuard4));
     ClearGameFlag(pGame, QUEST_RadamentsLair, QUESTSTATE_JustCompleted);
 
     // Messages of another npc are ignored; 0x3b sets JustCompleted and hooks slot 2.
-    pQuest->sStateFunctions.fpQuestStateHandler[2] = nullptr;
+    pQuest->sStateFunctions.pCallback[2] = nullptr;
     Message(A2Q7::ScrollMessageCallback, pQuest, tPlayer, kGuard5, 0x3b);
     CHECK_FALSE(Has(pRecord, QUEST_Act2Guard4Gossip, QUESTSTATE_JustCompleted));
     Message(A2Q7::ScrollMessageCallback, pQuest, tPlayer, kGuard4, 0x3b);
     CHECK(Has(pRecord, QUEST_Act2Guard4Gossip, QUESTSTATE_JustCompleted));
     CHECK_FALSE(Has(pRecord, QUEST_Act2Guard4Gossip, QUESTSTATE_Completed));
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[2] == A2Q7::NpcDeactivateCallback);
+    CHECK(pQuest->sStateFunctions.pCallback[2] == A2Q7::NpcDeactivateCallback);
     // JustCompleted greeted: no "!" until Radament is done, then rows 2..4.
     CHECK_FALSE(A2Q7::ActiveFilter(pQuest, kGuard4, tPlayer.pUnit, pRecord, nullptr));
     CHECK(IsOneOfRows(Gossip(A2Q7::NpcActivateCallback, pQuest, tPlayer, tGuard.Get()), pQuest, {2, 3, 4}, kGuard4));
@@ -170,7 +170,7 @@ TEST_CASE("quests: A2Q7 guard 4 gossip records the greeting and arms its one-sho
     D2QuestArgStrc tDeact = MakeArg(pGame, 2, tPlayer.pUnit, tGuard.Get());
     A2Q7::NpcDeactivateCallback(pQuest, &tDeact);
     CHECK(pQuest->pQuestSpecificData.pA2Q7->bGossipAwaits == 0);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[2] == nullptr);
+    CHECK(pQuest->sStateFunctions.pCallback[2] == nullptr);
     // Event 8 is an empty stub.
     D2QuestArgStrc tKill = MakeArg(pGame, 8, tPlayer.pUnit, tGuard.Get());
     A2Q7::MonsterKilledCallback(pQuest, &tKill);
@@ -187,7 +187,7 @@ TEST_CASE("quests: A2Q7 Seven Tombs predicates read the live stage and the Tyrae
     D2QuestDataA2Q6Strc * pBlock = pTombs->pQuestSpecificData.pA2Q6;
 
     // Introduced: AtState1 only at stage 1, Progressed false at 0/1, LessThanState4 false below 4.
-    pTombs->bIsNotIntroduction = 1;
+    pTombs->bInThisGame = 1;
     pTombs->nStateFlag = 1;
     CHECK(A2Q7::IsSevenTombsAtState1(pGame) == 1);
     CHECK_FALSE(A2Q7::IsSevenTombsProgressed(pGame));
@@ -200,7 +200,7 @@ TEST_CASE("quests: A2Q7 Seven Tombs predicates read the live stage and the Tyrae
     CHECK(A2Q7::IsSevenTombsProgressed(pGame));
     CHECK(A2Q7::IsSevenTombsLessThanState4(pGame));
     // Closed for the game: AtState1 0, the other two 1.
-    pTombs->bIsNotIntroduction = 0;
+    pTombs->bInThisGame = 0;
     pTombs->nStateFlag = 1;
     CHECK(A2Q7::IsSevenTombsAtState1(pGame) == 0);
     CHECK(A2Q7::IsSevenTombsProgressed(pGame));
@@ -209,7 +209,7 @@ TEST_CASE("quests: A2Q7 Seven Tombs predicates read the live stage and the Tyrae
     // GetPortalCreatedFlag: 1 when closed, else the block's bPortalCreated.
     D2QuestArgStrc tArg = MakeArg(pGame, 0, tPlayer.pUnit, nullptr);
     CHECK(A2Q7::GetPortalCreatedFlag(&tArg) == 1);
-    pTombs->bIsNotIntroduction = 1;
+    pTombs->bInThisGame = 1;
     pBlock->bPortalCreated = 0;
     CHECK(A2Q7::GetPortalCreatedFlag(&tArg) == 0);
     pBlock->bPortalCreated = 1;
@@ -228,7 +228,7 @@ TEST_CASE("quests: A2Q7 Seven Tombs predicates read the live stage and the Tyrae
     A2Q7::SetTyraelState(pTombs, 0);
     CHECK(pBlock->bIzualLocationSet == 0);
     pBlock->bStaffInserted = 0;
-    pTombs->bIsNotIntroduction = 0;
+    pTombs->bInThisGame = 0;
     A2Q7::SetTyraelState(pTombs, 0);
     CHECK(pBlock->bIzualLocationSet == 0);
 
@@ -253,7 +253,7 @@ TEST_CASE("quests: A2Q7 Seven Tombs predicates read the live stage and the Tyrae
     // GetTyraelSpawnCoords only works while the portal spawn is in progress.
     pBlock->bPortalSpawnInProgress = 0;
     POINT tPoint = {0, 0};
-    D2RoomStrc * pRoom = nullptr;
+    ROOM * pRoom = nullptr;
     CHECK(A2Q7::GetTyraelSpawnCoords(pGame, &tPoint, &pRoom) == 0);
     CHECK(pRoom == nullptr);
 }
@@ -273,20 +273,20 @@ TEST_CASE("quests: A2Q8 guard 5 gossips only between Tainted Sun and Duriel") {
     CHECK_FALSE(GossipStrings(pQuest, 0, kGuard5).empty());
 
     // Seven Tombs not started (closed): silent.
-    pTombs->bIsNotIntroduction = 0;
+    pTombs->bInThisGame = 0;
     CHECK(Gossip(A2Q8::NpcActivateCallback, pQuest, tPlayer, tGuard.Get()).empty());
     CHECK_FALSE(A2Q8::ActiveFilter(pQuest, kGuard5, tPlayer.pUnit, pRecord, nullptr));
     // Seven Tombs live at stage 1, Tainted Sun still running (stage 2): silent.
-    pTombs->bIsNotIntroduction = 1;
+    pTombs->bInThisGame = 1;
     pTombs->nStateFlag = 1;
-    pSun->bIsNotIntroduction = 1;
+    pSun->bInThisGame = 1;
     pSun->nStateFlag = 2;
     CHECK(Gossip(A2Q8::NpcActivateCallback, pQuest, tPlayer, tGuard.Get()).empty());
     // Tainted Sun past stage 4: row 0.
     pSun->nStateFlag = 4;
     CHECK(Gossip(A2Q8::NpcActivateCallback, pQuest, tPlayer, tGuard.Get()) == GossipStrings(pQuest, 0, kGuard5));
     // Tainted Sun closed counts as done too.
-    pSun->bIsNotIntroduction = 0;
+    pSun->bInThisGame = 0;
     pSun->nStateFlag = 2;
     CHECK(Gossip(A2Q8::NpcActivateCallback, pQuest, tPlayer, tGuard.Get()) == GossipStrings(pQuest, 0, kGuard5));
     // Another npc never.
@@ -332,7 +332,7 @@ TEST_CASE("quests: Quest38 Act II intros pick the class line and mark the npc me
     uint8_t nStatus = 0x77;
     CHECK_FALSE(Quest38::StatusFilter(pQuest, tPlayer.pUnit, nullptr, pRecord, &nStatus));
     CHECK(nStatus == 0);
-    CHECK_FALSE(Quest38::ActiveFilter(pQuest, MonsterUnitFara, tPlayer.pUnit, pRecord, nullptr));
+    CHECK_FALSE(Quest38::ActiveFilter(pQuest, MONSTERCLASS_FARA, tPlayer.pUnit, pRecord, nullptr));
 
     // npc, expected class, the two messages that mark it met (the second 0 when only one does).
     struct Row {
@@ -342,9 +342,9 @@ TEST_CASE("quests: Quest38 Act II intros pick the class line and mark the npc me
         uint16_t nMsgB;
     };
     const Row aRows[] = {
-        {MonsterUnitElzix, 2, 0xcc, 0xcb},   {MonsterUnitGeglash, 4, 0xe7, 0xe6}, {MonsterUnitMeshif, 0, 0xf2, 0xf1},
-        {MonsterUnitFara, 3, 0x108, 0x107},  {MonsterUnitDrognan, 1, 0x11e, 0x11d}, {MonsterUnitGreiz, 7, 0xbe, 0},
-        {MonsterUnitWarrivAct2, 7, 0xd7, 0}, {MonsterUnitLysander, 7, 0x112, 0},
+        {MONSTERCLASS_ELZIX, 2, 0xcc, 0xcb},   {MONSTERCLASS_GEGLASH, 4, 0xe7, 0xe6}, {MONSTERCLASS_MESHIF, 0, 0xf2, 0xf1},
+        {MONSTERCLASS_FARA, 3, 0x108, 0x107},  {MONSTERCLASS_DROGNAN, 1, 0x11e, 0x11d}, {MONSTERCLASS_GREIZ, 7, 0xbe, 0},
+        {MONSTERCLASS_WARRIVACT2, 7, 0xd7, 0}, {MONSTERCLASS_LYSANDER, 7, 0x112, 0},
     };
     for (const Row & r : aRows) {
         CAPTURE(r.nNpc);
@@ -372,9 +372,9 @@ TEST_CASE("quests: Quest38 Act II intros pick the class line and mark the npc me
         }
     }
     // An npc outside the list adds nothing.
-    ScopedNpc tAtma(tOther, MonsterUnitAtma);
+    ScopedNpc tAtma(tOther, MONSTERCLASS_ATMA);
     REQUIRE(tAtma.Get() != nullptr);
     CHECK(Gossip(Quest38::NpcActivateCallback, pQuest, tOther, tAtma.Get()).empty());
-    Message(Quest38::ScrollMessageCallback, pQuest, tOther, MonsterUnitAtma, 0xcc);
-    CHECK_FALSE(Intro::CheckIfSpokenWithNPC(tOther.pUnit, pGame, MonsterUnitAtma));
+    Message(Quest38::ScrollMessageCallback, pQuest, tOther, MONSTERCLASS_ATMA, 0xcc);
+    CHECK_FALSE(Intro::CheckIfSpokenWithNPC(tOther.pUnit, pGame, MONSTERCLASS_ATMA));
 }

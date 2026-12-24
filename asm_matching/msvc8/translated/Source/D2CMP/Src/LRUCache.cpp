@@ -32,21 +32,21 @@ namespace D2CMP { namespace SRC { namespace LRUCache {
 // 1.14d mac: 00131b2c
 void __fastcall Init(D2LRUCacheStrc * pCache, D2PoolManagerStrc * pMemory, uint32_t dwBufSize, pfnLruFreeEntry pfnFreeEntry, uint32_t nMaxCount) {
     pCache->pAllocator = pMemory;
-    pCache->dwBufSize = dwBufSize;
+    pCache->dwMaxAllocated = dwBufSize;
     pCache->nBytesUsed = 0;
     pCache->pfnFreeEntry = pfnFreeEntry;
     pCache->nMaxCount = nMaxCount;
     // codegen-chosen: the size and pool are re-read through pCache, as the original orders its stores
     uint32_t nBufferSize = pCache->nMaxCount * sizeof(D2LRUCacheNodeStrc);
-    pCache->pNodeBuffer = (D2LRUCacheNodeStrc*)D2_ALLOC_POOL_AT((D2PoolManagerStrc*)pCache->pAllocator, nBufferSize, ".\\SRC\\LRUCache.cpp", 0x30);
-    memset(pCache->pNodeBuffer, 0, nBufferSize);
+    pCache->ptBlocks = (D2LRUCacheNodeStrc*)D2_ALLOC_POOL_AT((D2PoolManagerStrc*)pCache->pAllocator, nBufferSize, ".\\SRC\\LRUCache.cpp", 0x30);
+    memset(pCache->ptBlocks, 0, nBufferSize);
     for (uint32_t nEntryIdx = 0; nEntryIdx < pCache->nMaxCount; ++nEntryIdx) {
-      D2LRUCacheNodeStrc* pNode = &pCache->pNodeBuffer[nEntryIdx];
+      D2LRUCacheNodeStrc* pNode = &pCache->ptBlocks[nEntryIdx];
       if (nEntryIdx < pCache->nMaxCount - 1U) {
-        pNode->pNext = &pCache->pNodeBuffer[nEntryIdx + 1];
+        pNode->pNext = &pCache->ptBlocks[nEntryIdx + 1];
       }
       if (nEntryIdx > 0) {
-        pNode->pPrev = &pCache->pNodeBuffer[nEntryIdx - 1];
+        pNode->pPrev = &pCache->ptBlocks[nEntryIdx - 1];
       }
       pNode->pBuf = 0;
       pNode->nBufSize = 0;
@@ -58,8 +58,8 @@ void __fastcall Init(D2LRUCacheStrc * pCache, D2PoolManagerStrc * pMemory, uint3
     pCache->pLRUTail = 0;
     pCache->nMissCount = 0;
     pCache->nHitCount = 0;
-    pCache->pFreeHead = pCache->pNodeBuffer;
-    pCache->pFreeTail = &pCache->pNodeBuffer[pCache->nMaxCount - 1];
+    pCache->pFreeHead = pCache->ptBlocks;
+    pCache->pFreeTail = &pCache->ptBlocks[pCache->nMaxCount - 1];
 }
 
 // Appends a node to the tail of the LRU list. Unreferenced in 1.14d.
@@ -174,20 +174,20 @@ static D2LRUCacheNodeStrc * sAllocEntry(D2LRUCacheStrc * pCache, int32_t nEntryS
     if (pCache->nCount == pCache->nMaxCount) {
       return nullptr;
     }
-    if ((uint32_t)(pCache->nBytesUsed + nEntrySize) > pCache->dwBufSize) {
+    if ((uint32_t)(pCache->nBytesUsed + nEntrySize) > pCache->dwMaxAllocated) {
       return nullptr;
     }
 
-    D2LRUCacheNodeStrc* pEntry = PopFreeHead(pCache);
-    AppendToLRUTail(pCache, pEntry);
-    if (!pEntry) {
+    D2LRUCacheNodeStrc* pBlock = PopFreeHead(pCache);
+    AppendToLRUTail(pCache, pBlock);
+    if (!pBlock) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9f);
       exit(-1);
     }
 
     pCache->nCount++;
     pCache->nBytesUsed += nEntrySize;
-    return pEntry;
+    return pBlock;
 }
 
 // @sourcefile .\SRC\LRUCache.cpp
@@ -219,19 +219,19 @@ void __fastcall FreeEntry(D2LRUCacheStrc * pCache, D2LRUCacheNodeStrc * pNode) {
 }
 
 // 1.14d mac: 00131f8d
-void __fastcall MoveToFront(D2LRUCacheStrc * pCache, D2LRUCacheNodeStrc * pNode) {
+void __fastcall MoveToFront(D2LRUCacheStrc * pCache, D2LRUCacheNodeStrc * pBlock) {
     if (!pCache->nCount) {
       return;
     }
 
     pCache->nHitCount++;
-    if (!pNode) {
+    if (!pBlock) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe9);
       exit(-1);
     }
 
-    sUnlink(pCache, pNode);
-    AppendToLRUTail(pCache, pNode);
+    sUnlink(pCache, pBlock);
+    AppendToLRUTail(pCache, pBlock);
 }
 
 // @sourcefile .\SRC\LRUCache.cpp
@@ -243,19 +243,19 @@ void __fastcall FreeAll(D2LRUCacheStrc * pCache) {
       nRemaining = pCache->nCount;
     }
 
-    if (!pCache->pNodeBuffer) {
+    if (!pCache->ptBlocks) {
       return;
     }
 
-    D2_FREE_POOL_AT((D2PoolManagerStrc*)pCache->pAllocator, pCache->pNodeBuffer, ".\\SRC\\LRUCache.cpp", 99);
-    pCache->pNodeBuffer = 0;
+    D2_FREE_POOL_AT((D2PoolManagerStrc*)pCache->pAllocator, pCache->ptBlocks, ".\\SRC\\LRUCache.cpp", 99);
+    pCache->ptBlocks = 0;
 }
 
 // @sourcefile .\SRC\LRUCache.cpp
 // 1.14d mac: 00131d65
 D2LRUCacheNodeStrc * __fastcall GetOrAlloc(D2LRUCacheStrc * pCache, uint32_t nEntrySize, void * pUserData) {
     void* nAddress;
-    if (!(nEntrySize < pCache->dwBufSize)) {
+    if (!(nEntrySize < pCache->dwMaxAllocated)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x76);
       exit(-1);
     }

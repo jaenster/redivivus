@@ -5,47 +5,62 @@
 #include "Source/Storm/Source/SMem.h"
 #include "Source/Storm/Source/SSTR.h"
 #include "Source/D2Headers/d2_platform.h"
-static_assert(sizeof(void*) != 4 || sizeof(D2GifLzwEncoderStrc) == 0x134, "SMemZero(sizeof(D2GifLzwEncoderStrc)): the 32-bit layout must be the 0x134 bytes 1.14d clears");
+static_assert(sizeof(void*) != 4 || sizeof(GIFCOMPRESSREC) == 0x134, "SMemZero(sizeof(GIFCOMPRESSREC)): the 32-bit layout must be the 0x134 bytes 1.14d clears");
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
+
+enum : int {
+    BMPSIGNATURE = 0x4d42,
+    PCXSIGNATURE = 0x50a,
+};
+
+enum : int {
+    SBMP_IMAGETYPE_BMP = 1,
+    SBMP_IMAGETYPE_PCX = 2,
+};
+
+enum : int {
+    MAX_LZW_BITS = 12,
+    LZW_TABLE_SIZE = 0x1000,
+};
 
 
 #ifndef RECON_FPTD_pfnSBmpAllocCallback
 #define RECON_FPTD_pfnSBmpAllocCallback
-typedef void * (__stdcall *pfnSBmpAllocCallback)(uint32_t nSize);
+typedef void * (__stdcall *SBMPALLOCPROC)(uint32_t nSize);
 #endif
 
 #define HSIZE 5003 // GIF LZW hash table size for 80% occupancy
 
 // One palette entry as GIF and PCX files store it.
-struct D2SBmpRgbTripleStrc {
-    uint8_t byRed;
-    uint8_t byGreen;
-    uint8_t byBlue;
+struct PCXRGBREC {
+    uint8_t red;
+    uint8_t green;
+    uint8_t blue;
 };
-static_assert(sizeof(D2SBmpRgbTripleStrc) == 3, "GIF/PCX palette entries are 3 bytes");
+static_assert(sizeof(PCXRGBREC) == 3, "GIF/PCX palette entries are 3 bytes");
 
 // The GIF87a logical screen header.
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SBmpGifHeaderStrc {
-    char aSignature[6];
-    uint16_t wWidth;
-    uint16_t wHeight;
-    uint8_t nFlags;
-    uint8_t nBackgroundIndex;
-    uint8_t nReserved;
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct GIFHEADERREC {
+    char signature[6];
+    uint16_t width;
+    uint16_t height;
+    uint8_t flags;
+    uint8_t bgidx;
+    uint8_t reserved;
 }; __pragma(pack(pop)) D2_PACKED_END
-static_assert(sizeof(D2SBmpGifHeaderStrc) == 13, "the GIF header is 13 bytes");
+static_assert(sizeof(GIFHEADERREC) == 13, "the GIF header is 13 bytes");
 
 // The GIF image descriptor that follows the ',' separator.
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SBmpGifImageDescStrc {
-    uint16_t wX;
-    uint16_t wY;
-    uint16_t wWidth;
-    uint16_t wHeight;
-    uint8_t nFlags;
-    uint8_t nCodeSize;
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct GIFIMAGEDESCREC {
+    uint16_t x;
+    uint16_t y;
+    uint16_t width;
+    uint16_t height;
+    uint8_t flags;
+    uint8_t codesize;
 }; __pragma(pack(pop)) D2_PACKED_END
-static_assert(sizeof(D2SBmpGifImageDescStrc) == 10, "the GIF image descriptor is 10 bytes");
+static_assert(sizeof(GIFIMAGEDESCREC) == 10, "the GIF image descriptor is 10 bytes");
 static_assert(sizeof(D2TgaHeaderStrc) == 0x12, "the TGA file header is 0x12 bytes");
 
 namespace Storm { namespace Source { namespace SBMP {
@@ -235,7 +250,7 @@ static BOOL __fastcall DecodeTgaImage(D2TgaHeaderStrc * pHeader, uint8_t * pSrcD
 // @sourcefile .\SOURCE\SBMP.CPP
 // Decodes a Targa file into a palette and pixel buffer.
 // Name from the PowerPC 1.13c Storm traceback table (static DecodeTgaFile @100078d0).
-static int __fastcall DecodeTgaFile(D2MPQFileStrc * hFile, void * palette, uint8_t * pixels, uint32_t * pWidth, int nMaxPixelBytes, uint32_t * pHeight, uint32_t * pBpp) {
+static int __fastcall DecodeTgaFile(FILEREC * hFile, void * palette, uint8_t * pixels, uint32_t * pWidth, int nMaxPixelBytes, uint32_t * pHeight, uint32_t * pBpp) {
     D2TgaHeaderStrc sTgaHeader;
     uint32_t nBytesRead;
     if (!SFile::SFileReadFile(hFile, &sTgaHeader, sizeof(sTgaHeader), &nBytesRead, nullptr) || nBytesRead != sizeof(sTgaHeader)) {
@@ -410,173 +425,173 @@ static int __stdcall WriteTGA(HANDLE hFile, uint8_t * pPixels, PALETTEENTRY * pP
 }
 
 // @blizzard FlipImage (SBMP.CPP)
-static void __stdcall FlipImage(void * dst, uint8_t * src, int dstSize, int rowWidth, int srcStride, int numRows) {
+static void __stdcall FlipImage(void * dest, uint8_t * source, int destbytes, int destwidth, int sourcewidth, int height) {
     D2_CHECKS_BEGIN;
-    D2_CHECK(dst);
-    D2_CHECKS_ASSUME_(dst);
-    D2_CHECK(src);
-    D2_CHECKS_ASSUME_(src);
-    D2_CHECK(dstSize);
-    D2_CHECKS_ASSUME_(dstSize);
-    D2_CHECK(rowWidth);
-    D2_CHECKS_ASSUME_(rowWidth);
-    D2_CHECK(srcStride);
-    D2_CHECKS_ASSUME_(srcStride);
-    D2_CHECK(numRows);
-    D2_CHECKS_ASSUME_(numRows);
+    D2_CHECK(dest);
+    D2_CHECKS_ASSUME_(dest);
+    D2_CHECK(source);
+    D2_CHECKS_ASSUME_(source);
+    D2_CHECK(destbytes);
+    D2_CHECKS_ASSUME_(destbytes);
+    D2_CHECK(destwidth);
+    D2_CHECKS_ASSUME_(destwidth);
+    D2_CHECK(sourcewidth);
+    D2_CHECKS_ASSUME_(sourcewidth);
+    D2_CHECK(height);
+    D2_CHECKS_ASSUME_(height);
     D2_CHECKS_END_VOID(SErr::SErrSetLastError(0x57));
-    src += (numRows - 1) * srcStride;
-    uint8_t* pDstEnd = (uint8_t*)dst + dstSize;
+    source += (height - 1) * sourcewidth;
+    uint8_t* pDstEnd = (uint8_t*)dest + destbytes;
     do {
-      int nRemaining = (int)(pDstEnd - (uint8_t*)dst);
-      numRows--;
-      int nCopySize = rowWidth;
-      if (rowWidth >= nRemaining) {
+      int nRemaining = (int)(pDstEnd - (uint8_t*)dest);
+      height--;
+      int nCopySize = destwidth;
+      if (destwidth >= nRemaining) {
         nCopySize = nRemaining;
       }
       if (!nCopySize) {
         break;
       }
 
-      SMem::SMemCopy(dst, src, nCopySize);
-      dst = (uint8_t*)dst + nCopySize;
-      src -= srcStride;
-    } while (numRows);
+      SMem::SMemCopy(dest, source, nCopySize);
+      dest = (uint8_t*)dest + nCopySize;
+      source -= sourcewidth;
+    } while (height);
 }
 
 // @blizzard FlushPacket (SBMP.CPP)
-static void __stdcall FlushPacket(D2GifLzwEncoderStrc * pState, uint8_t * * ppOutput) {
-    if (!pState->nBlockLen) {
+static void __stdcall FlushPacket(GIFCOMPRESSREC * compress, uint8_t * * dest) {
+    if (!compress->bytesinpkt) {
       return;
     }
 
-    pState->abBlock[0] = (uint8_t)pState->nBlockLen++;
-    SMem::SMemCopy(*ppOutput, pState->abBlock, pState->nBlockLen);
-    *ppOutput += pState->nBlockLen;
-    pState->nBlockLen = 0;
+    compress->packetbuf[0] = (uint8_t)compress->bytesinpkt++;
+    SMem::SMemCopy(*dest, compress->packetbuf, compress->bytesinpkt);
+    *dest += compress->bytesinpkt;
+    compress->bytesinpkt = 0;
 }
 
 // @blizzard Output (SBMP.CPP)
-static void __fastcall Output(D2GifLzwEncoderStrc * pState, uint8_t * * ppOutput, int value) {
+static void __fastcall Output(GIFCOMPRESSREC * compress, uint8_t * * dest, int code) {
     int nTotalBits;
-    pState->nBitAccum |= value << D2_SHIFT_COUNT(pState->nBitCount);
-    nTotalBits = pState->nCodeSize + pState->nBitCount;
-    pState->nBitCount = nTotalBits;
+    compress->cur_accum |= code << D2_SHIFT_COUNT(compress->cur_bits);
+    nTotalBits = compress->bits + compress->cur_bits;
+    compress->cur_bits = nTotalBits;
     while (nTotalBits >= 8) {
-      pState->nBlockLen++;
-      pState->abBlock[pState->nBlockLen] = (uint8_t)pState->nBitAccum;
-      if (pState->nBlockLen >= 0xff) {
-        FlushPacket(pState, ppOutput);
+      compress->bytesinpkt++;
+      compress->packetbuf[compress->bytesinpkt] = (uint8_t)compress->cur_accum;
+      if (compress->bytesinpkt >= 0xff) {
+        FlushPacket(compress, dest);
       }
 
-      pState->nBitAccum >>= 8;
-      pState->nBitCount += -8;
-      nTotalBits = pState->nBitCount;
+      compress->cur_accum >>= 8;
+      compress->cur_bits += -8;
+      nTotalBits = compress->cur_bits;
     }
 
-    if (pState->nNextCode <= pState->nMaxCode) {
+    if (compress->freecode <= compress->max_code) {
       return;
     }
 
-    pState->nCodeSize++;
-    if (pState->nCodeSize == 0xc) {
-      pState->nMaxCode = 0x1000;
+    compress->bits++;
+    if (compress->bits == MAX_LZW_BITS) {
+      compress->max_code = LZW_TABLE_SIZE;
       return;
     }
 
-    pState->nMaxCode = (1 << D2_SHIFT_COUNT(pState->nCodeSize)) - 1;
+    compress->max_code = (1 << D2_SHIFT_COUNT(compress->bits)) - 1;
 }
 
 // @blizzard CompressPcxRow (SBMP.CPP)
-static void CompressPcxRow(uint8_t * * ppDest, uint8_t * * ppSource, int nWidth) {
+static void CompressPcxRow(uint8_t * * dest, uint8_t * * source, int width) {
     do {
-      uint8_t byValue = *(*ppSource)++;
+      uint8_t byValue = *(*source)++;
       int nCount = 1;
-      --nWidth;
-      while (nWidth && byValue == **ppSource && nCount < 63) {
+      --width;
+      while (width && byValue == **source && nCount < 63) {
         ++nCount;
-        --nWidth;
-        ++*ppSource;
+        --width;
+        ++*source;
       }
       if (nCount > 1 || byValue >= 0xc0) {
         nCount |= 0xc0;
-        *(*ppDest)++ = (uint8_t)(nCount & 0xff);
+        *(*dest)++ = (uint8_t)(nCount & 0xff);
       }
-      *(*ppDest)++ = byValue;
-    } while (nWidth);
+      *(*dest)++ = byValue;
+    } while (width);
 }
 
 // Write bitmap data to PCX format file with RLE compression and palette
 // @sourcefile .\SOURCE\SBMP.CPP
 // @blizzard EncodePcx256File (SBMP.CPP)
 // The PCX trailing 256-colour palette: the 0x0C marker, then 256 RGB triples.
-struct D2PcxPaletteBlockStrc {
-    uint8_t byMarker;
-    D2SBmpRgbTripleStrc aColors[256];
+struct PCXEXTPALREC {
+    uint8_t number;
+    PCXRGBREC pal256[256];
 };
-static_assert(sizeof(D2PcxPaletteBlockStrc) == 0x301, "PCX palette block is 769 bytes");
+static_assert(sizeof(PCXEXTPALREC) == 0x301, "PCX palette block is 769 bytes");
 
-static BOOL __stdcall EncodePcx256File(HANDLE hFile, PALETTEENTRY * pPalette, uint8_t * pPixels, int nWidth, int nHeight) {
+static BOOL __stdcall EncodePcx256File(HANDLE file, PALETTEENTRY * paletteentries, uint8_t * bitmapbits, int width, int height) {
     {
       D2PcxHeaderStrc sPcxHeader;
       SMem::SMemZero(&sPcxHeader, sizeof(sPcxHeader));
-      sPcxHeader.wSignature = 0x050a;
-      sPcxHeader.byEncoding = 1;
-      sPcxHeader.byBitsPerPixel = 8;
-      sPcxHeader.wXMax = (uint16_t)(nWidth - 1);
-      sPcxHeader.wYMax = (uint16_t)(nHeight - 1);
+      sPcxHeader.signature = 0x050a;
+      sPcxHeader.encoding = 1;
+      sPcxHeader.bitsperpixel = 8;
+      sPcxHeader.x2 = (uint16_t)(width - 1);
+      sPcxHeader.y2 = (uint16_t)(height - 1);
       sPcxHeader.wHDpi = 72;
       sPcxHeader.wVDpi = 72;
-      sPcxHeader.byPlanes = 1;
-      sPcxHeader.wBytesPerLine = (uint16_t)nWidth;
+      sPcxHeader.planes = 1;
+      sPcxHeader.bytesperline = (uint16_t)width;
       DWORD dwBytesWritten;
-      WriteFile(hFile, &sPcxHeader, sizeof(sPcxHeader), &dwBytesWritten, nullptr);
+      WriteFile(file, &sPcxHeader, sizeof(sPcxHeader), &dwBytesWritten, nullptr);
     }
 
     {
-      uint8_t* pCompressed = (uint8_t*)SMem::SMemAlloc(nWidth * nHeight * 2, ".\\SOURCE\\SBMP.CPP", 0x4eb, 0);
-      uint8_t* pSource = pPixels;
+      uint8_t* pCompressed = (uint8_t*)SMem::SMemAlloc(width * height * 2, ".\\SOURCE\\SBMP.CPP", 0x4eb, 0);
+      uint8_t* pSource = bitmapbits;
       uint8_t* pDest = pCompressed;
-      for (int nRow = 0; nRow < nHeight; ++nRow) {
-        CompressPcxRow(&pDest, &pSource, nWidth);
+      for (int nRow = 0; nRow < height; ++nRow) {
+        CompressPcxRow(&pDest, &pSource, width);
       }
       DWORD dwBytesWritten;
-      WriteFile(hFile, pCompressed, (DWORD)(pDest - pCompressed), &dwBytesWritten, nullptr);
+      WriteFile(file, pCompressed, (DWORD)(pDest - pCompressed), &dwBytesWritten, nullptr);
       SMem::SMemFree(pCompressed, ".\\SOURCE\\SBMP.CPP", 0x4f2, 0);
     }
 
     {
-      D2PcxPaletteBlockStrc sPalette;
-      sPalette.byMarker = 12;
-      for (int i = 0; i < (int)_countof(sPalette.aColors); ++i) {
-        sPalette.aColors[i].byRed = pPalette[i].peRed;
-        sPalette.aColors[i].byGreen = pPalette[i].peGreen;
-        sPalette.aColors[i].byBlue = pPalette[i].peBlue;
+      PCXEXTPALREC sPalette;
+      sPalette.number = 12;
+      for (int i = 0; i < (int)_countof(sPalette.pal256); ++i) {
+        sPalette.pal256[i].red = paletteentries[i].peRed;
+        sPalette.pal256[i].green = paletteentries[i].peGreen;
+        sPalette.pal256[i].blue = paletteentries[i].peBlue;
       }
       DWORD dwBytesWritten;
-      WriteFile(hFile, &sPalette, sizeof(sPalette), &dwBytesWritten, nullptr);
+      WriteFile(file, &sPalette, sizeof(sPalette), &dwBytesWritten, nullptr);
     }
 
     return 1;
 }
 
 // @blizzard UncompressPcxImage (SBMP.CPP)
-static void __fastcall UncompressPcxImage(uint8_t * dst, uint8_t * src, uint32_t dstSize, uint32_t srcSize, uint32_t width, uint32_t stride, int nPlanes) {
-    uint8_t* pDstEnd = dst + dstSize;
-    uint8_t* pSrcEnd = src + srcSize;
+static void __fastcall UncompressPcxImage(uint8_t * dest, uint8_t * source, uint32_t destbytes, uint32_t sourcebytes, uint32_t width, uint32_t stride, int nPlanes) {
+    uint8_t* pDstEnd = dest + destbytes;
+    uint8_t* pSrcEnd = source + sourcebytes;
     int nRowBytes = width * nPlanes;
     uint32_t nColumn = 0;
     int nPlaneIdx = nPlanes - 1;
 
-    while (dst + nColumn < pDstEnd && src < pSrcEnd) {
-      uint8_t byToken = *src++;
+    while (dest + nColumn < pDstEnd && source < pSrcEnd) {
+      uint8_t byToken = *source++;
       if (byToken >= 0xc0) {
         uint32_t nCount = byToken & 0x3f;
-        if (nCount >= (uint32_t)(pDstEnd - dst)) {
-          nCount = (uint32_t)(pDstEnd - dst);
+        if (nCount >= (uint32_t)(pDstEnd - dest)) {
+          nCount = (uint32_t)(pDstEnd - dest);
         }
 
-        byToken = *src++;
+        byToken = *source++;
         do {
           if (nColumn >= width) {
             uint32_t nSkip = nCount < stride - nColumn ? nCount : stride - nColumn;
@@ -584,7 +599,7 @@ static void __fastcall UncompressPcxImage(uint8_t * dst, uint8_t * src, uint32_t
             if (nColumn >= stride) {
               nColumn -= stride;
               if (--nPlaneIdx < 0) {
-                dst += nRowBytes;
+                dest += nRowBytes;
                 nPlaneIdx = nPlanes - 1;
               }
             }
@@ -598,21 +613,21 @@ static void __fastcall UncompressPcxImage(uint8_t * dst, uint8_t * src, uint32_t
           int nRun = nCount < width - nColumn ? nCount : width - nColumn;
           switch (nPlanes) {
             case 1:
-              memset(dst + nColumn, byToken, nRun);
+              memset(dest + nColumn, byToken, nRun);
               break;
             case 3: {
               int nOffset = nColumn * 3 + nPlaneIdx;
-              int nEnd = nOffset + (pDstEnd - dst < nRun * 3 ? pDstEnd - dst : nRun * 3);
+              int nEnd = nOffset + (pDstEnd - dest < nRun * 3 ? pDstEnd - dest : nRun * 3);
               for (; nOffset < nEnd; nOffset += 3) {
-                dst[nOffset] = byToken;
+                dest[nOffset] = byToken;
               }
               break;
             }
             default: {
               int nOffset = nColumn * nPlanes + nPlaneIdx;
-              int nEnd = nOffset + (pDstEnd - dst < nRun * nPlanes ? pDstEnd - dst : nRun * nPlanes);
+              int nEnd = nOffset + (pDstEnd - dest < nRun * nPlanes ? pDstEnd - dest : nRun * nPlanes);
               for (; nOffset < nEnd; nOffset += nPlanes) {
-                dst[nOffset] = byToken;
+                dest[nOffset] = byToken;
               }
               break;
             }
@@ -622,7 +637,7 @@ static void __fastcall UncompressPcxImage(uint8_t * dst, uint8_t * src, uint32_t
           if (nColumn >= stride) {
             nColumn -= stride;
             if (--nPlaneIdx < 0) {
-              dst += nRowBytes;
+              dest += nRowBytes;
               nPlaneIdx = nPlanes - 1;
             }
           }
@@ -633,16 +648,16 @@ static void __fastcall UncompressPcxImage(uint8_t * dst, uint8_t * src, uint32_t
         if (nColumn < width) {
           switch (nPlanes) {
             case 1:
-              dst[nColumn] = byToken;
+              dest[nColumn] = byToken;
               break;
             case 3:
-              if (dst + (nColumn * 3 + nPlaneIdx) < pDstEnd) {
-                dst[nColumn * 3 + nPlaneIdx] = byToken;
+              if (dest + (nColumn * 3 + nPlaneIdx) < pDstEnd) {
+                dest[nColumn * 3 + nPlaneIdx] = byToken;
               }
               break;
             default:
-              if (dst + (nColumn * nPlanes + nPlaneIdx) < pDstEnd) {
-                dst[nColumn * nPlanes + nPlaneIdx] = byToken;
+              if (dest + (nColumn * nPlanes + nPlaneIdx) < pDstEnd) {
+                dest[nColumn * nPlanes + nPlaneIdx] = byToken;
               }
               break;
           }
@@ -652,7 +667,7 @@ static void __fastcall UncompressPcxImage(uint8_t * dst, uint8_t * src, uint32_t
         if (nColumn >= stride) {
           nColumn -= stride;
           if (--nPlaneIdx < 0) {
-            dst += nRowBytes;
+            dest += nRowBytes;
             nPlaneIdx = nPlanes - 1;
           }
         }
@@ -661,8 +676,8 @@ static void __fastcall UncompressPcxImage(uint8_t * dst, uint8_t * src, uint32_t
 }
 
 // @blizzard FindExtension (SBMP.CPP)
-static char * __stdcall FindExtension(char * path) {
-    char* pPath = path;
+static char * __stdcall FindExtension(char * filename) {
+    char* pPath = filename;
     while (SSTR::SStrChr(pPath, '\\')) {
       pPath = SSTR::SStrChr(pPath, '\\') + 1;
     }
@@ -676,69 +691,69 @@ static char * __stdcall FindExtension(char * path) {
 }
 
 // @blizzard DetermineImageType (SBMP.CPP)
-static int __stdcall DetermineImageType(uint16_t magic) {
-    switch (magic) {
-      case 0x50a:
-        return 2;
-      case 0x4d42:
-        return 1;
+static int __stdcall DetermineImageType(uint16_t signature) {
+    switch (signature) {
+      case PCXSIGNATURE:
+        return SBMP_IMAGETYPE_PCX;
+      case BMPSIGNATURE:
+        return SBMP_IMAGETYPE_BMP;
       default:
         return 3;
     }
 }
 
 // @blizzard DecodeBmpFile (SBMP.CPP)
-static int __stdcall DecodeBmpFile(D2MPQFileStrc * hFile, void * palette, void * pixels, int nDstStride, int * pWidth, int * pHeight, uint32_t * pBpp) {
+static int __stdcall DecodeBmpFile(FILEREC * file, void * paletteentries, void * bitmapbits, int nDstStride, int * width, int * height, uint32_t * bitdepth) {
     BITMAPFILEHEADER sBmpFileHeader;
     BITMAPINFOHEADER aBmpInfoExtraBuf;
-    int nResult = SFile::SFileReadFile(hFile, &sBmpFileHeader, 0xe, nullptr, (LPOVERLAPPED)0x0);
+    int nResult = SFile::SFileReadFile(file, &sBmpFileHeader, 0xe, nullptr, (LPOVERLAPPED)0x0);
     if (!nResult) {
       return 0;
     }
 
-    nResult = SFile::SFileReadFile(hFile, &aBmpInfoExtraBuf, 0x28, nullptr, (LPOVERLAPPED)0x0);
+    nResult = SFile::SFileReadFile(file, &aBmpInfoExtraBuf, 0x28, nullptr, (LPOVERLAPPED)0x0);
     if (!nResult) {
       return 0;
     }
-    if (pWidth) {
-      *pWidth = aBmpInfoExtraBuf.biWidth;
+    if (width) {
+      *width = aBmpInfoExtraBuf.biWidth;
     }
-    if (pHeight) {
-      *pHeight = aBmpInfoExtraBuf.biHeight;
+    if (height) {
+      *height = aBmpInfoExtraBuf.biHeight;
     }
-    if (pBpp) {
-      *pBpp = (uint32_t)aBmpInfoExtraBuf.biBitCount;
+    if (bitdepth) {
+      *bitdepth = (uint32_t)aBmpInfoExtraBuf.biBitCount;
     }
     if (aBmpInfoExtraBuf.biBitCount > 8) {
-      palette = 0;
+      paletteentries = 0;
     } else {
-      if (palette) {
+      if (paletteentries) {
         tagRGBQUAD aPaletteScratch[256];
-        nResult = SFile::SFileReadFile(hFile, aPaletteScratch, sizeof(aPaletteScratch), nullptr, (LPOVERLAPPED)0x0);
+        nResult = SFile::SFileReadFile(file, aPaletteScratch, sizeof(aPaletteScratch), nullptr, (LPOVERLAPPED)0x0);
         if (!nResult) {
           return 0;
         }
 
         for (nResult = 0; nResult < (int)(sizeof(aPaletteScratch) / sizeof(aPaletteScratch[0])); nResult++) {
-          ((uint8_t*)palette)[nResult * 4] = aPaletteScratch[nResult].rgbRed;
-          ((uint8_t*)palette)[nResult * 4 + 1] = aPaletteScratch[nResult].rgbGreen;
-          ((uint8_t*)palette)[nResult * 4 + 2] = aPaletteScratch[nResult].rgbBlue;
-          ((uint8_t*)palette)[nResult * 4 + 3] = 0;
+          ((uint8_t*)paletteentries)[nResult * 4] = aPaletteScratch[nResult].rgbRed;
+          ((uint8_t*)paletteentries)[nResult * 4 + 1] = aPaletteScratch[nResult].rgbGreen;
+          ((uint8_t*)paletteentries)[nResult * 4 + 2] = aPaletteScratch[nResult].rgbBlue;
+          ((uint8_t*)paletteentries)[nResult * 4 + 3] = 0;
         }
       }
     }
-    if (pixels) {
-      SFile::SFileSetFilePointer(hFile, sBmpFileHeader.bfOffBits - (palette ? 0x400 : 0) - 0x36, nullptr, 1);
+    if (bitmapbits) {
+      SFile::SFileSetFilePointer(file, sBmpFileHeader.bfOffBits - (paletteentries ? 0x400 : 0) - 0x36, nullptr, 1);
       uint32_t nHeight = 0x0;
       uint8_t* pRawBits = (uint8_t*)SMem::SMemAlloc(aBmpInfoExtraBuf.biSizeImage, ".\\SOURCE\\SBMP.CPP", 0x1ff, 0);
-      SFile::SFileReadFile(hFile, pRawBits, aBmpInfoExtraBuf.biSizeImage, &nHeight, (LPOVERLAPPED)0x0);
+      SFile::SFileReadFile(file, pRawBits, aBmpInfoExtraBuf.biSizeImage, &nHeight, (LPOVERLAPPED)0x0);
       uint32_t rowWidth = (int)((uint32_t)aBmpInfoExtraBuf.biBitCount * aBmpInfoExtraBuf.biWidth) >> 3;
       uint32_t srcStride = rowWidth;
       if (rowWidth & 3) {
         srcStride = rowWidth - (rowWidth & 3) + 4;
       }
 
-      FlipImage(pixels, pRawBits, nDstStride, rowWidth, srcStride, aBmpInfoExtraBuf.biHeight);
+      FlipImage(bitmapbits, pRawBits, nDstStride, rowWidth, srcStride, aBmpInfoExtraBuf.biHeight);
       SMem::SMemFree(pRawBits, ".\\SOURCE\\SBMP.CPP", 0x20b, 0);
       if ((uintptr_t)nHeight < aBmpInfoExtraBuf.biSizeImage) {
         return 0;
@@ -748,50 +763,50 @@ static int __stdcall DecodeBmpFile(D2MPQFileStrc * hFile, void * palette, void *
     return 1;
 }
 
-// Load a BMP from a raw in-memory file blob; pData points at the BITMAPFILEHEADER (14 bytes) followed immediately by BITMAPINFOHEADER and palette/pixel data
+// Load a BMP from a raw in-memory file blob; imagedata points at the BITMAPFILEHEADER (14 bytes) followed immediately by BITMAPINFOHEADER and palette/pixel data
 // @blizzard DecodeBmpMem (SBMP.CPP)
-static int __fastcall DecodeBmpMem(uint8_t * pData, uint8_t * pPalette, void * pixels, int dstSize, int * pWidth, int * pHeight, uint32_t * pBpp) {
-    BITMAPFILEHEADER* pFileHeader = (BITMAPFILEHEADER*)pData;
+static int __fastcall DecodeBmpMem(uint8_t * imagedata, uint8_t * paletteentries, void * bitmapbits, int buffersize, int * width, int * height, uint32_t * bitdepth) {
+    BITMAPFILEHEADER* pFileHeader = (BITMAPFILEHEADER*)imagedata;
     BITMAPINFOHEADER* pInfoHeader = (BITMAPINFOHEADER*)(pFileHeader + 1);
-    if (pWidth) {
-      *pWidth = pInfoHeader->biWidth;
+    if (width) {
+      *width = pInfoHeader->biWidth;
     }
-    if (pHeight) {
-      *pHeight = pInfoHeader->biHeight;
+    if (height) {
+      *height = pInfoHeader->biHeight;
     }
-    if (pBpp) {
-      *pBpp = pInfoHeader->biBitCount;
+    if (bitdepth) {
+      *bitdepth = pInfoHeader->biBitCount;
     }
 
     if (pInfoHeader->biBitCount > 8) {
-      pPalette = nullptr;
+      paletteentries = nullptr;
     }
-    if (pPalette) {
+    if (paletteentries) {
       RGBQUAD* pColors = (RGBQUAD*)(pInfoHeader + 1);
       for (int i = 0; i < 256; i++) {
-        pPalette[i * 4 + 0] = pColors[i].rgbRed;
-        pPalette[i * 4 + 1] = pColors[i].rgbGreen;
-        pPalette[i * 4 + 2] = pColors[i].rgbBlue;
-        pPalette[i * 4 + 3] = 0;
+        paletteentries[i * 4 + 0] = pColors[i].rgbRed;
+        paletteentries[i * 4 + 1] = pColors[i].rgbGreen;
+        paletteentries[i * 4 + 2] = pColors[i].rgbBlue;
+        paletteentries[i * 4 + 3] = 0;
       }
     }
 
-    if (pixels) {
-      uint32_t nOffset = pFileHeader->bfOffBits - sizeof(BITMAPFILEHEADER) - sizeof(BITMAPINFOHEADER) - (pPalette ? 256 * sizeof(RGBQUAD) : 0);
+    if (bitmapbits) {
+      uint32_t nOffset = pFileHeader->bfOffBits - sizeof(BITMAPFILEHEADER) - sizeof(BITMAPINFOHEADER) - (paletteentries ? 256 * sizeof(RGBQUAD) : 0);
       int rowWidth = (pInfoHeader->biWidth * pInfoHeader->biBitCount) >> 3;
       int srcStride = rowWidth;
       if (srcStride & 3) {
         srcStride += 4 - (srcStride & 3);
       }
 
-      FlipImage(pixels, pData + nOffset, dstSize, rowWidth, srcStride, pInfoHeader->biHeight);
+      FlipImage(bitmapbits, imagedata + nOffset, buffersize, rowWidth, srcStride, pInfoHeader->biHeight);
     }
 
     return 1;
 }
 
 // @blizzard EncodeBmp256File (SBMP.CPP)
-static int __stdcall EncodeBmp256File(uint8_t * nPalettePtr, uint32_t nSrcStride, HANDLE hFile, void * pixels, int height) {
+static int __stdcall EncodeBmp256File(uint8_t * paletteentries, uint32_t nSrcStride, HANDLE file, void * bitmapbits, int height) {
     RGBQUAD aPalette[256];
     DWORD dwPixelBytesWritten;
     BITMAPINFOHEADER sBmpInfoHdr;
@@ -800,28 +815,28 @@ static int __stdcall EncodeBmp256File(uint8_t * nPalettePtr, uint32_t nSrcStride
       DWORD dwBytesWritten;
       SMem::SMemZero(&sBmpFileHdr, sizeof(sBmpFileHdr));
       /* LPOVERLAPPED lpOverlapped for WriteFile */ /* LPDWORD lpNumberOfBytesWritten for WriteFile */ sBmpFileHdr.bfSize = nSrcStride * height + 0x436;
-      /* DWORD nNumberOfBytesToWrite for WriteFile */ /* LPCVOID lpBuffer for WriteFile */ /* HANDLE hFile for WriteFile */ sBmpFileHdr.bfType = 0x4d42;
+      /* DWORD nNumberOfBytesToWrite for WriteFile */ /* LPCVOID lpBuffer for WriteFile */ /* HANDLE file for WriteFile */ sBmpFileHdr.bfType = BMPSIGNATURE;
       sBmpFileHdr.bfOffBits = 0x436;
-      WriteFile(hFile, (LPCVOID)&sBmpFileHdr, 0xe, &dwBytesWritten, (LPOVERLAPPED)0x0);
+      WriteFile(file, (LPCVOID)&sBmpFileHdr, 0xe, &dwBytesWritten, (LPOVERLAPPED)0x0);
       SMem::SMemZero(&sBmpInfoHdr, sizeof(sBmpInfoHdr));
       /* LPOVERLAPPED lpOverlapped for WriteFile */ /* LPDWORD lpNumberOfBytesWritten for WriteFile */ sBmpInfoHdr.biHeight = height;
       /* DWORD nNumberOfBytesToWrite for WriteFile */ sBmpInfoHdr.biClrUsed = 0x100;
       sBmpInfoHdr.biClrImportant = 0x100;
-      /* LPCVOID lpBuffer for WriteFile */ /* HANDLE hFile for WriteFile */ sBmpInfoHdr.biSize = 0x28;
+      /* LPCVOID lpBuffer for WriteFile */ /* HANDLE file for WriteFile */ sBmpInfoHdr.biSize = 0x28;
       sBmpInfoHdr.biWidth = nSrcStride;
       sBmpInfoHdr.biPlanes = 1;
       sBmpInfoHdr.biBitCount = 8;
       sBmpInfoHdr.biCompression = 0;
       sBmpInfoHdr.biSizeImage = nSrcStride * height;
-      WriteFile(hFile, (LPCVOID)&sBmpInfoHdr, 0x28, &dwBytesWritten, (LPOVERLAPPED)0x0);
+      WriteFile(file, (LPCVOID)&sBmpInfoHdr, 0x28, &dwBytesWritten, (LPOVERLAPPED)0x0);
       for (int i = 0; i < (int)(sizeof(aPalette) / sizeof(aPalette[0])); i++) {
-        aPalette[i].rgbRed = ((PALETTEENTRY*)nPalettePtr)[i].peRed;
-        aPalette[i].rgbGreen = ((PALETTEENTRY*)nPalettePtr)[i].peGreen;
-        aPalette[i].rgbBlue = ((PALETTEENTRY*)nPalettePtr)[i].peBlue;
+        aPalette[i].rgbRed = ((PALETTEENTRY*)paletteentries)[i].peRed;
+        aPalette[i].rgbGreen = ((PALETTEENTRY*)paletteentries)[i].peGreen;
+        aPalette[i].rgbBlue = ((PALETTEENTRY*)paletteentries)[i].peBlue;
         aPalette[i].rgbReserved = 0;
     }
 
-    /* LPOVERLAPPED lpOverlapped for WriteFile */ /* LPDWORD lpNumberOfBytesWritten for WriteFile */ /* DWORD nNumberOfBytesToWrite for WriteFile */ /* LPCVOID lpBuffer for WriteFile */ /* HANDLE hFile for WriteFile */ WriteFile(hFile, (LPCVOID)aPalette, 0x400, &dwBytesWritten, (LPOVERLAPPED)0x0);
+    /* LPOVERLAPPED lpOverlapped for WriteFile */ /* LPDWORD lpNumberOfBytesWritten for WriteFile */ /* DWORD nNumberOfBytesToWrite for WriteFile */ /* LPCVOID lpBuffer for WriteFile */ /* HANDLE file for WriteFile */ WriteFile(file, (LPCVOID)aPalette, 0x400, &dwBytesWritten, (LPOVERLAPPED)0x0);
     }
     int nDstStride = nSrcStride;
     if (nDstStride & 3) {
@@ -829,41 +844,41 @@ static int __stdcall EncodeBmp256File(uint8_t * nPalettePtr, uint32_t nSrcStride
     }
 
     void* dst = SMem::SMemAlloc(nDstStride * height, ".\\SOURCE\\SBMP.CPP", 0x294, 0);
-    FlipImage(dst, (uint8_t*)pixels, nDstStride * height, nDstStride, nSrcStride, height);
-    /* LPOVERLAPPED lpOverlapped for WriteFile */ /* LPDWORD lpNumberOfBytesWritten for WriteFile */ /* DWORD nNumberOfBytesToWrite for WriteFile */ /* LPCVOID lpBuffer for WriteFile */ /* HANDLE hFile for WriteFile */ WriteFile(hFile, dst, nDstStride * height, &dwPixelBytesWritten, (LPOVERLAPPED)0x0);
+    FlipImage(dst, (uint8_t*)bitmapbits, nDstStride * height, nDstStride, nSrcStride, height);
+    /* LPOVERLAPPED lpOverlapped for WriteFile */ /* LPDWORD lpNumberOfBytesWritten for WriteFile */ /* DWORD nNumberOfBytesToWrite for WriteFile */ /* LPCVOID lpBuffer for WriteFile */ /* HANDLE file for WriteFile */ WriteFile(file, dst, nDstStride * height, &dwPixelBytesWritten, (LPOVERLAPPED)0x0);
     SMem::SMemFree(dst, ".\\SOURCE\\SBMP.CPP", 0x29c, 0);
     return 1;
 }
 
 // @blizzard ClearBlock (SBMP.CPP)
-static void __stdcall ClearBlock(D2GifLzwEncoderStrc * pState, uint8_t * * pDstBuf) {
-    SMem::SMemZero(pState->pHashTable, HSIZE * sizeof(*pState->pHashTable));
-    pState->nNextCode = pState->nClearCode + 2;
-    Output(pState, pDstBuf, pState->nClearCode);
-    pState->nCodeSize = pState->nInitCodeSize;
-    pState->nMaxCode = (1 << D2_SHIFT_COUNT(pState->nInitCodeSize)) - 1;
+static void __stdcall ClearBlock(GIFCOMPRESSREC * compress, uint8_t * * dest) {
+    SMem::SMemZero(compress->hash_code, HSIZE * sizeof(*compress->hash_code));
+    compress->freecode = compress->clearcode + 2;
+    Output(compress, dest, compress->clearcode);
+    compress->bits = compress->init_bits;
+    compress->max_code = (1 << D2_SHIFT_COUNT(compress->init_bits)) - 1;
 }
 
 // @blizzard CompressGifByte (SBMP.CPP)
-static void __stdcall CompressGifByte(D2GifLzwEncoderStrc * pState, uint8_t * * pDstBuf, uint32_t nNewCode) {
+static void __stdcall CompressGifByte(GIFCOMPRESSREC * compress, uint8_t * * dest, uint32_t val) {
     int nHashIndex;
     int nProbeStep;
     uint32_t nDictKey;
-    if (pState->bFirst) {
-      pState->nLastCode = nNewCode;
-      pState->bFirst = 0;
+    if (compress->first_byte) {
+      compress->waiting_code = val;
+      compress->first_byte = 0;
       return;
     }
 
-    nHashIndex = (nNewCode << 4) + pState->nLastCode;
+    nHashIndex = (val << 4) + compress->waiting_code;
     if (nHashIndex >= 0x138b) {
       nHashIndex -= 0x138b;
     }
 
-    nDictKey = pState->nLastCode << 8 | nNewCode;
-    if (pState->pHashTable[nHashIndex]) {
-      if (pState->pCodeTable[nHashIndex] == nDictKey) {
-        pState->nLastCode = pState->pHashTable[nHashIndex];
+    nDictKey = compress->waiting_code << 8 | val;
+    if (compress->hash_code[nHashIndex]) {
+      if (compress->hash_value[nHashIndex] == nDictKey) {
+        compress->waiting_code = compress->hash_code[nHashIndex];
         return;
       }
       if (nHashIndex == 0) {
@@ -876,165 +891,165 @@ static void __stdcall CompressGifByte(D2GifLzwEncoderStrc * pState, uint8_t * * 
         if (nHashIndex < 0) {
           nHashIndex += 0x138b;
         }
-        if (!pState->pHashTable[nHashIndex]) {
+        if (!compress->hash_code[nHashIndex]) {
           break;
         }
-        if (pState->pCodeTable[nHashIndex] == nDictKey) {
-          pState->nLastCode = pState->pHashTable[nHashIndex];
+        if (compress->hash_value[nHashIndex] == nDictKey) {
+          compress->waiting_code = compress->hash_code[nHashIndex];
           return;
         }
       }
     }
 
-    Output(pState, pDstBuf, pState->nLastCode);
-    if (pState->nNextCode < 0x1000) {
-      pState->pHashTable[nHashIndex] = pState->nNextCode++;
-      pState->pCodeTable[nHashIndex] = nDictKey;
+    Output(compress, dest, compress->waiting_code);
+    if (compress->freecode < LZW_TABLE_SIZE) {
+      compress->hash_code[nHashIndex] = compress->freecode++;
+      compress->hash_value[nHashIndex] = nDictKey;
     } else {
-      ClearBlock(pState, pDstBuf);
+      ClearBlock(compress, dest);
     }
-    pState->nLastCode = nNewCode;
+    compress->waiting_code = val;
 }
 
 // @blizzard CompressGifImage (SBMP.CPP)
-int __fastcall CompressGifImage(int nSrcLen, uint8_t * pSrcPixels, uint8_t * pDstBuf) {
-    uint8_t* pBaseDst = pDstBuf;
-    uint8_t* pSrc = pSrcPixels;
-    D2GifLzwEncoderStrc sEncoder;
+int __fastcall CompressGifImage(int sourcebytes, uint8_t * source, uint8_t * dest) {
+    uint8_t* pBaseDst = dest;
+    uint8_t* pSrc = source;
+    GIFCOMPRESSREC sEncoder;
     SMem::SMemZero(&sEncoder, sizeof(sEncoder));
-    sEncoder.nCodeSize = 9;
-    sEncoder.nInitCodeSize = 9;
-    sEncoder.nMaxCode = 0x1ff;
-    sEncoder.nClearCode = 0x100;
-    sEncoder.nEOFCode = 0x101;
-    sEncoder.nNextCode = 0x102;
-    sEncoder.bFirst = TRUE;
-    sEncoder.pHashTable = (int32_t*)SMem::SMemAlloc(HSIZE * sizeof(*sEncoder.pHashTable), ".\\SOURCE\\SBMP.CPP", 0x388, 8);
-    sEncoder.pCodeTable = (uint32_t*)SMem::SMemAlloc(HSIZE * sizeof(*sEncoder.pCodeTable), ".\\SOURCE\\SBMP.CPP", 0x389, 8);
-    Output(&sEncoder, &pDstBuf, sEncoder.nClearCode);
+    sEncoder.bits = 9;
+    sEncoder.init_bits = 9;
+    sEncoder.max_code = 0x1ff;
+    sEncoder.clearcode = 0x100;
+    sEncoder.EOFcode = 0x101;
+    sEncoder.freecode = 0x102;
+    sEncoder.first_byte = TRUE;
+    sEncoder.hash_code = (int32_t*)SMem::SMemAlloc(HSIZE * sizeof(*sEncoder.hash_code), ".\\SOURCE\\SBMP.CPP", 0x388, SMEM_FLAG_ZEROMEMORY);
+    sEncoder.hash_value = (uint32_t*)SMem::SMemAlloc(HSIZE * sizeof(*sEncoder.hash_value), ".\\SOURCE\\SBMP.CPP", 0x389, SMEM_FLAG_ZEROMEMORY);
+    Output(&sEncoder, &dest, sEncoder.clearcode);
 
-    while (nSrcLen--) {
-      CompressGifByte(&sEncoder, &pDstBuf, *pSrc);
+    while (sourcebytes--) {
+      CompressGifByte(&sEncoder, &dest, *pSrc);
       pSrc++;
     }
 
-    if (!sEncoder.bFirst) {
-      Output(&sEncoder, &pDstBuf, sEncoder.nLastCode);
+    if (!sEncoder.first_byte) {
+      Output(&sEncoder, &dest, sEncoder.waiting_code);
     }
-    Output(&sEncoder, &pDstBuf, sEncoder.nEOFCode);
-    if (sEncoder.nBitCount > 0) {
-      sEncoder.abBlock[++sEncoder.nBlockLen] = (uint8_t)sEncoder.nBitAccum;
+    Output(&sEncoder, &dest, sEncoder.EOFcode);
+    if (sEncoder.cur_bits > 0) {
+      sEncoder.packetbuf[++sEncoder.bytesinpkt] = (uint8_t)sEncoder.cur_accum;
     }
-    FlushPacket(&sEncoder, &pDstBuf);
+    FlushPacket(&sEncoder, &dest);
 
-    SMem::SMemFree(sEncoder.pHashTable, ".\\SOURCE\\SBMP.CPP", 0x3a4, 0);
-    SMem::SMemFree(sEncoder.pCodeTable, ".\\SOURCE\\SBMP.CPP", 0x3a5, 0);
-    return (int)(pDstBuf - pBaseDst);
+    SMem::SMemFree(sEncoder.hash_code, ".\\SOURCE\\SBMP.CPP", 0x3a4, 0);
+    SMem::SMemFree(sEncoder.hash_value, ".\\SOURCE\\SBMP.CPP", 0x3a5, 0);
+    return (int)(dest - pBaseDst);
 }
 
 // @blizzard EncodeGif256File (SBMP.CPP)
-static int __stdcall EncodeGif256File(HANDLE hFile, PALETTEENTRY * pPalette, uint8_t * pPixels, int nWidth, int nHeight) {
+static int __stdcall EncodeGif256File(HANDLE file, PALETTEENTRY * paletteentries, uint8_t * bitmapbits, int width, int height) {
     {
-      D2SBmpGifHeaderStrc sHeader;
-      sHeader.aSignature[0] = 'G';
-      sHeader.aSignature[1] = 'I';
-      sHeader.aSignature[2] = 'F';
-      sHeader.aSignature[3] = '8';
-      sHeader.aSignature[4] = '7';
-      sHeader.aSignature[5] = 'a';
-      sHeader.wWidth = (uint16_t)nWidth;
-      sHeader.wHeight = (uint16_t)nHeight;
+      GIFHEADERREC sHeader;
+      sHeader.signature[0] = 'G';
+      sHeader.signature[1] = 'I';
+      sHeader.signature[2] = 'F';
+      sHeader.signature[3] = '8';
+      sHeader.signature[4] = '7';
+      sHeader.signature[5] = 'a';
+      sHeader.width = (uint16_t)width;
+      sHeader.height = (uint16_t)height;
       // A global color table of 256 entries for a 256-color image.
-      sHeader.nFlags = 0x80 | 0x70 | 0x07;
-      sHeader.nBackgroundIndex = 0;
-      sHeader.nReserved = 0;
+      sHeader.flags = 0x80 | 0x70 | 0x07;
+      sHeader.bgidx = 0;
+      sHeader.reserved = 0;
       DWORD dwBytesWritten;
-      WriteFile(hFile, &sHeader, sizeof(sHeader), &dwBytesWritten, nullptr);
+      WriteFile(file, &sHeader, sizeof(sHeader), &dwBytesWritten, nullptr);
     }
     {
-      D2SBmpRgbTripleStrc aColors[256];
+      PCXRGBREC aColors[256];
       for (int nColor = 0; nColor < (int)_countof(aColors); ++nColor) {
-        aColors[nColor].byRed = pPalette[nColor].peRed;
-        aColors[nColor].byGreen = pPalette[nColor].peGreen;
-        aColors[nColor].byBlue = pPalette[nColor].peBlue;
+        aColors[nColor].red = paletteentries[nColor].peRed;
+        aColors[nColor].green = paletteentries[nColor].peGreen;
+        aColors[nColor].blue = paletteentries[nColor].peBlue;
       }
 
       DWORD dwBytesWritten;
-      WriteFile(hFile, aColors, sizeof(aColors), &dwBytesWritten, nullptr);
+      WriteFile(file, aColors, sizeof(aColors), &dwBytesWritten, nullptr);
     }
     {
       uint8_t nSeparator = ',';
       DWORD dwBytesWritten;
-      WriteFile(hFile, &nSeparator, sizeof(nSeparator), &dwBytesWritten, nullptr);
+      WriteFile(file, &nSeparator, sizeof(nSeparator), &dwBytesWritten, nullptr);
     }
     {
-      D2SBmpGifImageDescStrc sImageDesc;
-      sImageDesc.wX = 0;
-      sImageDesc.wY = 0;
-      sImageDesc.wWidth = (uint16_t)nWidth;
-      sImageDesc.wHeight = (uint16_t)nHeight;
-      sImageDesc.nFlags = 0;
-      sImageDesc.nCodeSize = 8;
+      GIFIMAGEDESCREC sImageDesc;
+      sImageDesc.x = 0;
+      sImageDesc.y = 0;
+      sImageDesc.width = (uint16_t)width;
+      sImageDesc.height = (uint16_t)height;
+      sImageDesc.flags = 0;
+      sImageDesc.codesize = 8;
       DWORD dwBytesWritten;
-      WriteFile(hFile, &sImageDesc, sizeof(sImageDesc), &dwBytesWritten, nullptr);
+      WriteFile(file, &sImageDesc, sizeof(sImageDesc), &dwBytesWritten, nullptr);
     }
     {
-      uint8_t* pCompressed = (uint8_t*)SMem::SMemAlloc(nWidth * nHeight * 2, ".\\SOURCE\\SBMP.CPP", 1000, 0);
-      DWORD nCompressedSize = CompressGifImage(nWidth * nHeight, pPixels, pCompressed);
+      uint8_t* pCompressed = (uint8_t*)SMem::SMemAlloc(width * height * 2, ".\\SOURCE\\SBMP.CPP", 1000, 0);
+      DWORD nCompressedSize = CompressGifImage(width * height, bitmapbits, pCompressed);
       DWORD dwBytesWritten;
-      WriteFile(hFile, pCompressed, nCompressedSize, &dwBytesWritten, nullptr);
+      WriteFile(file, pCompressed, nCompressedSize, &dwBytesWritten, nullptr);
       SMem::SMemFree(pCompressed, ".\\SOURCE\\SBMP.CPP", 0x3ee, 0);
     }
     {
       uint8_t nMarker = 0;
       DWORD dwBytesWritten;
-      WriteFile(hFile, &nMarker, sizeof(nMarker), &dwBytesWritten, nullptr);
+      WriteFile(file, &nMarker, sizeof(nMarker), &dwBytesWritten, nullptr);
       nMarker = ';';
-      WriteFile(hFile, &nMarker, sizeof(nMarker), &dwBytesWritten, nullptr);
+      WriteFile(file, &nMarker, sizeof(nMarker), &dwBytesWritten, nullptr);
     }
 
     return 1;
 }
 
 // @blizzard DecodePcxFile (SBMP.CPP)
-static int __fastcall DecodePcxFile(D2MPQFileStrc * hFile, uint8_t * palette, uint8_t * pixels, uint32_t nPixelBufferSize, uint32_t * pWidth, int * pHeight, int * pBpp) {
+static int __fastcall DecodePcxFile(FILEREC * file, uint8_t * paletteentries, uint8_t * bitmapbits, uint32_t buffersize, uint32_t * pWidth, int * height, int * bitdepth) {
     D2PcxHeaderStrc sPcxHeader;
-    if (!SFile::SFileReadFile(hFile, &sPcxHeader, sizeof(sPcxHeader), nullptr, nullptr)) {
+    if (!SFile::SFileReadFile(file, &sPcxHeader, sizeof(sPcxHeader), nullptr, nullptr)) {
       return 0;
     }
 
-    uint32_t width = sPcxHeader.wXMax - sPcxHeader.wXMin + 1;
-    int nHeight = sPcxHeader.wYMax - sPcxHeader.wYMin + 1;
-    int nBpp = sPcxHeader.byBitsPerPixel * sPcxHeader.byPlanes;
+    uint32_t width = sPcxHeader.x2 - sPcxHeader.x1 + 1;
+    int nHeight = sPcxHeader.y2 - sPcxHeader.y1 + 1;
+    int nBpp = sPcxHeader.bitsperpixel * sPcxHeader.planes;
     if (pWidth) {
       *pWidth = width;
     }
-    if (pHeight) {
-      *pHeight = nHeight;
+    if (height) {
+      *height = nHeight;
     }
-    if (pBpp) {
-      *pBpp = nBpp;
+    if (bitdepth) {
+      *bitdepth = nBpp;
     }
 
-    BOOL bReadPalette = palette && nBpp == 8;
-    if (pixels) {
-      uint32_t nSize = SFile::SFileGetFileSize(hFile, nullptr) - (nBpp == 8 ? 0x300 : 0) - SFile::SFileSetFilePointer(hFile, 0, nullptr, FILE_CURRENT);
+    BOOL bReadPalette = paletteentries && nBpp == 8;
+    if (bitmapbits) {
+      uint32_t nSize = SFile::SFileGetFileSize(file, nullptr) - (nBpp == 8 ? 0x300 : 0) - SFile::SFileSetFilePointer(file, 0, nullptr, FILE_CURRENT);
       uint8_t* src = (uint8_t*)SMem::SMemAlloc(nSize, ".\\SOURCE\\SBMP.CPP", 0x46b, 0);
-      SFile::SFileReadFile(hFile, src, nSize, nullptr, nullptr);
-      UncompressPcxImage(pixels, src, nPixelBufferSize, nSize - (nBpp == 8 ? 1 : 0), width, sPcxHeader.wBytesPerLine, sPcxHeader.byPlanes);
+      SFile::SFileReadFile(file, src, nSize, nullptr, nullptr);
+      UncompressPcxImage(bitmapbits, src, buffersize, nSize - (nBpp == 8 ? 1 : 0), width, sPcxHeader.bytesperline, sPcxHeader.planes);
       SMem::SMemFree(src, ".\\SOURCE\\SBMP.CPP", 0x474, 0);
     } else if (bReadPalette) {
-      SFile::SFileSetFilePointer(hFile, -0x300, nullptr, FILE_END);
+      SFile::SFileSetFilePointer(file, -0x300, nullptr, FILE_END);
     }
 
     if (bReadPalette) {
-      D2SBmpRgbTripleStrc aColors[256];
-      SFile::SFileReadFile(hFile, aColors, sizeof(aColors), nullptr, nullptr);
+      PCXRGBREC aColors[256];
+      SFile::SFileReadFile(file, aColors, sizeof(aColors), nullptr, nullptr);
       for (int i = 0; i < (int)_countof(aColors); i++) {
-        palette[i * 4 + 0] = aColors[i].byRed;
-        palette[i * 4 + 1] = aColors[i].byGreen;
-        palette[i * 4 + 2] = aColors[i].byBlue;
-        palette[i * 4 + 3] = 0;
+        paletteentries[i * 4 + 0] = aColors[i].red;
+        paletteentries[i * 4 + 1] = aColors[i].green;
+        paletteentries[i * 4 + 2] = aColors[i].blue;
+        paletteentries[i * 4 + 3] = 0;
       }
     }
 
@@ -1042,79 +1057,79 @@ static int __fastcall DecodePcxFile(D2MPQFileStrc * hFile, uint8_t * palette, ui
 }
 
 // @blizzard DecodePcxMem (SBMP.CPP)
-static int __fastcall DecodePcxMem(D2PcxHeaderStrc * pHeader, uint32_t dataSize, uint8_t * palette, uint8_t * pixels, uint32_t dstSize, uint32_t * pWidth, int * pHeight, int * pBpp) {
-    uint32_t width = pHeader->wXMax - pHeader->wXMin + 1;
-    int nHeight = pHeader->wYMax - pHeader->wYMin + 1;
-    int nBpp = pHeader->byBitsPerPixel * pHeader->byPlanes;
+static int __fastcall DecodePcxMem(D2PcxHeaderStrc * imagedata, uint32_t imagebytes, uint8_t * paletteentries, uint8_t * bitmapbits, uint32_t buffersize, uint32_t * pWidth, int * height, int * bitdepth) {
+    uint32_t width = imagedata->x2 - imagedata->x1 + 1;
+    int nHeight = imagedata->y2 - imagedata->y1 + 1;
+    int nBpp = imagedata->bitsperpixel * imagedata->planes;
     if (pWidth) {
       *pWidth = width;
     }
-    if (pHeight) {
-      *pHeight = nHeight;
+    if (height) {
+      *height = nHeight;
     }
-    if (pBpp) {
-      *pBpp = nBpp;
+    if (bitdepth) {
+      *bitdepth = nBpp;
     }
 
-    if (pixels) {
+    if (bitmapbits) {
       uint32_t nLimit = (nBpp + 7) / 8 * nHeight * width;
-      if (dstSize < nLimit) {
-        nLimit = dstSize;
+      if (buffersize < nLimit) {
+        nLimit = buffersize;
       }
 
-      UncompressPcxImage(pixels, (uint8_t*)(pHeader + 1), nLimit, dataSize - (nBpp == 8 ? 0x301 : 0) - sizeof(D2PcxHeaderStrc), width, pHeader->wBytesPerLine, pHeader->byPlanes);
+      UncompressPcxImage(bitmapbits, (uint8_t*)(imagedata + 1), nLimit, imagebytes - (nBpp == 8 ? 0x301 : 0) - sizeof(D2PcxHeaderStrc), width, imagedata->bytesperline, imagedata->planes);
     }
 
-    if (palette && nBpp == 8) {
-      D2SBmpRgbTripleStrc* pColors = (D2SBmpRgbTripleStrc*)((uint8_t*)pHeader + dataSize - sizeof(D2SBmpRgbTripleStrc) * 256);
+    if (paletteentries && nBpp == 8) {
+      PCXRGBREC* pColors = (PCXRGBREC*)((uint8_t*)imagedata + imagebytes - sizeof(PCXRGBREC) * 256);
       for (int i = 0; i < 256; i++) {
-        palette[i * 4 + 0] = pColors[i].byRed;
-        palette[i * 4 + 1] = pColors[i].byGreen;
-        palette[i * 4 + 2] = pColors[i].byBlue;
-        palette[i * 4 + 3] = 0;
+        paletteentries[i * 4 + 0] = pColors[i].red;
+        paletteentries[i * 4 + 1] = pColors[i].green;
+        paletteentries[i * 4 + 2] = pColors[i].blue;
+        paletteentries[i * 4 + 3] = 0;
       }
     }
 
     return 1;
 }
 
-// Decodes an image already held in memory. With nFormat 0 it sniffs the first two bytes via SBMP_DetectFormat, then dispatches to SBMP_LoadBMPFromMemory / SBMP_LoadGIFFromMemory / LoadFromMemory (TGA).
+// Decodes an image already held in memory. With imagetype 0 it sniffs the first two bytes via SBMP_DetectFormat, then dispatches to SBMP_LoadBMPFromMemory / SBMP_LoadGIFFromMemory / LoadFromMemory (TGA).
 // @oracle SBmpDecodeImage
 // @oracle-source Storm export vector SBmpDecodeImage @100cbc64 -> code 10004d00 = the traceback-named function .SBmpDecodeImage, in Mac PPC 1.10b Storm
 // @rename-basis Behaviour. The only SBmp entry point that touches no file at all: it takes a source pointer and a byte count instead of a path, and it is the only one with an explicit format-selector argument. SBmpAllocLoadImage 006c6e70 calls it twice - once with a NULL destination to probe the dimensions, once to decode - which is what a decode-from-memory primitive is for.
 // @former-name SBMP_LoadImageFromMemory
 // Returns BOOL. Selectors 1, 2 and 3 dispatch to the BMP, PCX and TGA memory decoders. The selector-2 branch calls DecodePcxMem at 006c6990.
-BOOL __stdcall SBmpDecodeImage(int nFormat, void * pData, uint32_t nDataSize, void * pPalette, uint8_t * pbPixels, int nPixelBufSize, uint32_t * pnWidth, uint32_t * pnHeight, uint32_t * pnBpp) {
-    if (pnWidth) {
-      *pnWidth = 0;
+BOOL __stdcall SBmpDecodeImage(int imagetype, void * imagedata, uint32_t imagebytes, void * paletteentries, uint8_t * bitmapbits, int buffersize, uint32_t * width, uint32_t * height, uint32_t * bitdepth) {
+    if (width) {
+      *width = 0;
     }
-    if (pnHeight) {
-      *pnHeight = 0;
+    if (height) {
+      *height = 0;
     }
-    if (pnBpp) {
-      *pnBpp = 0;
+    if (bitdepth) {
+      *bitdepth = 0;
     }
 
     int nValid = -1;
-    nValid &= pData ? -1 : 0;
-    nValid &= nDataSize ? -1 : 0;
-    nValid &= (nPixelBufSize || !pbPixels) ? -1 : 0;
+    nValid &= imagedata ? -1 : 0;
+    nValid &= imagebytes ? -1 : 0;
+    nValid &= (buffersize || !bitmapbits) ? -1 : 0;
     if (!nValid) {
       SErr::SErrSetLastError(0x57);
       return 0;
     }
 
-    if (!nFormat && nDataSize >= 2) {
-      nFormat = DetermineImageType(*(uint16_t*)pData);
+    if (!imagetype && imagebytes >= 2) {
+      imagetype = DetermineImageType(*(uint16_t*)imagedata);
     }
 
-    switch (nFormat) {
-      case 1:
-        return DecodeBmpMem((uint8_t*)pData, (uint8_t*)pPalette, pbPixels, nPixelBufSize, (int*)pnWidth, (int*)pnHeight, pnBpp);
-      case 2:
-        return DecodePcxMem((D2PcxHeaderStrc*)pData, nDataSize, (uint8_t*)pPalette, pbPixels, nPixelBufSize, pnWidth, (int*)pnHeight, (int*)pnBpp);
+    switch (imagetype) {
+      case SBMP_IMAGETYPE_BMP:
+        return DecodeBmpMem((uint8_t*)imagedata, (uint8_t*)paletteentries, bitmapbits, buffersize, (int*)width, (int*)height, bitdepth);
+      case SBMP_IMAGETYPE_PCX:
+        return DecodePcxMem((D2PcxHeaderStrc*)imagedata, imagebytes, (uint8_t*)paletteentries, bitmapbits, buffersize, width, (int*)height, (int*)bitdepth);
       case 3:
-        return LoadFromMemory((D2TgaHeaderStrc*)pData, nDataSize, (uint32_t*)pPalette, pbPixels, nPixelBufSize, pnWidth, pnHeight, pnBpp);
+        return LoadFromMemory((D2TgaHeaderStrc*)imagedata, imagebytes, (uint32_t*)paletteentries, bitmapbits, buffersize, width, height, bitdepth);
     }
 
     return 0;
@@ -1125,26 +1140,26 @@ BOOL __stdcall SBmpDecodeImage(int nFormat, void * pData, uint32_t nDataSize, vo
 // @oracle-source Storm export vector SBmpLoadImage @100cbc6c -> code 10004ae0 = the traceback-named function .SBmpLoadImage, in Mac PPC 1.10b Storm
 // @rename-basis Behaviour plus a cross-architecture body match. .SBmpLoadImage @10004ae0 reads r3..r9, i.e. exactly seven arguments, and this is the only SBmp entry point that takes a filename and writes into a caller-supplied bounded buffer. Discriminated from SBmpAllocLoadImage 006c6e70 (allocates the destination) and from SBmpDecodeImage 006c6a80 (takes a memory buffer plus length and an explicit format selector).
 // @former-name SBMP_LoadImageFromFile
-BOOL __stdcall SBmpLoadImage(char * pszPath, void * pPalette, void * pPixels, int nPixelBufferSize, uint32_t * pnWidth, uint32_t * pnHeight, uint32_t * pnBpp) {
-    if (pnWidth) {
-      *pnWidth = 0;
+BOOL __stdcall SBmpLoadImage(char * filename, void * paletteentries, void * bitmapbits, int buffersize, uint32_t * width, uint32_t * height, uint32_t * bitdepth) {
+    if (width) {
+      *width = 0;
     }
-    if (pnHeight) {
-      *pnHeight = 0;
+    if (height) {
+      *height = 0;
     }
-    if (pnBpp) {
-      *pnBpp = 0;
+    if (bitdepth) {
+      *bitdepth = 0;
     }
 
     D2_CHECKS_BEGIN;
-    D2_CHECK(pszPath);
-    D2_CHECKS_ASSUME_(pszPath);
-    D2_CHECK(*pszPath);
-    D2_CHECKS_ASSUME_(*pszPath);
-    D2_CHECK(nPixelBufferSize || !pPixels);
+    D2_CHECK(filename);
+    D2_CHECKS_ASSUME_(filename);
+    D2_CHECK(*filename);
+    D2_CHECKS_ASSUME_(*filename);
+    D2_CHECK(buffersize || !bitmapbits);
     D2_CHECKS_END_NO_ASSUME(SErr::SErrSetLastError(0x57), 0);
-    D2MPQFileStrc* pFile;
-    if (!SFile::SFileOpenFile(pszPath, &pFile)) {
+    FILEREC* pFile;
+    if (!SFile::SFileOpenFile(filename, &pFile)) {
       return 0;
     }
 
@@ -1159,14 +1174,14 @@ BOOL __stdcall SBmpLoadImage(char * pszPath, void * pPalette, void * pPixels, in
 
     BOOL bResult = 0;
     switch (nImageType) {
-      case 1:
-        bResult = DecodeBmpFile(pFile, pPalette, pPixels, nPixelBufferSize, (int*)pnWidth, (int*)pnHeight, pnBpp);
+      case SBMP_IMAGETYPE_BMP:
+        bResult = DecodeBmpFile(pFile, paletteentries, bitmapbits, buffersize, (int*)width, (int*)height, bitdepth);
         break;
-      case 2:
-        bResult = DecodePcxFile(pFile, (uint8_t*)pPalette, (uint8_t*)pPixels, nPixelBufferSize, pnWidth, (int*)pnHeight, (int*)pnBpp);
+      case SBMP_IMAGETYPE_PCX:
+        bResult = DecodePcxFile(pFile, (uint8_t*)paletteentries, (uint8_t*)bitmapbits, buffersize, width, (int*)height, (int*)bitdepth);
         break;
       case 3:
-        bResult = DecodeTgaFile(pFile, pPalette, (uint8_t*)pPixels, pnWidth, nPixelBufferSize, pnHeight, pnBpp);
+        bResult = DecodeTgaFile(pFile, paletteentries, (uint8_t*)bitmapbits, width, buffersize, height, bitdepth);
         break;
     }
 
@@ -1235,14 +1250,14 @@ int __stdcall SaveImageEx(LPCSTR szText, uint8_t * nPalette, uint8_t * pbPixels,
     return bResult;
 }
 
-// Loads an image from a named file into a buffer it allocates itself. Reads the whole file, probes width/height/bpp with a NULL-destination SBmpDecodeImage call, allocates width*height*bpp/8 through the caller's pfnAlloc (or SMemAlloc when that is NULL), decodes into it and hands the pointer back through ppBuffer.
+// Loads an image from a named file into a buffer it allocates itself. Reads the whole file, probes width/height/bpp with a NULL-destination SBmpDecodeImage call, allocates width*height*bpp/8 through the caller's allocproc (or SMemAlloc when that is NULL), decodes into it and hands the pointer back through ppBuffer.
 // @oracle SBmpAllocLoadImage
 // @oracle-source Storm export vector SBmpAllocLoadImage @100cbc5c -> code 10004ee0 in Mac PPC 1.10b Storm
 // @rename-basis Behaviour plus a cross-architecture body match. 10004ee0 reads r3..r10, i.e. exactly eight arguments, and its first act is to test r5 (the third argument) for NULL - the same ppBuffer NULL check that opens this function before SetLastError(0x57). This is the only SBmp entry that allocates the destination rather than being handed one, and the only one taking an allocator callback.
 // @former-name SBMP_LoadImageAllocated
 // Returns BOOL after the probe, depth check and pixel allocation. Zero depth selects the probe depth. A nonzero depth must match. The second SBmpDecodeImage call runs for its side effects and its result is discarded.
 // @sourcefile .\SOURCE\SBMP.CPP
-BOOL __stdcall SBmpAllocLoadImage(char * szText, void * pPalette, void * * ppOutputBuf, uint32_t * pnWidth, uint32_t * pnHeight, uint32_t * pnBpp, uint32_t nExpectedBpp, pfnSBmpAllocCallback pfnAlloc) {
+BOOL __stdcall SBmpAllocLoadImage(char * filename, void * paletteentries, void * * returnedbuffer, uint32_t * width, uint32_t * height, uint32_t * bitdepth, uint32_t requestedbitdepth, SBMPALLOCPROC allocproc) {
     DWORD nSize;
     void* pOutputBuffer;
     int iProbeResult;
@@ -1252,30 +1267,30 @@ BOOL __stdcall SBmpAllocLoadImage(char * szText, void * pPalette, void * * ppOut
     uint32_t nHeight;
     uint32_t nWidth;
     uint32_t nBpp;
-    D2MPQFileStrc* hArchiveFile;
-    if (ppOutputBuf) {
-      *ppOutputBuf = 0;
+    FILEREC* hArchiveFile;
+    if (returnedbuffer) {
+      *returnedbuffer = 0;
     }
-    if (pnWidth) {
-      *pnWidth = 0;
+    if (width) {
+      *width = 0;
     }
-    if (pnHeight) {
-      *pnHeight = 0;
+    if (height) {
+      *height = 0;
     }
-    if (pnBpp) {
-      *pnBpp = 0;
+    if (bitdepth) {
+      *bitdepth = 0;
     }
 
     D2_CHECKS_BEGIN;
-    D2_CHECK(szText);
-    D2_CHECKS_ASSUME_(szText);
-    D2_CHECK(*szText != '\0');
-    D2_CHECKS_ASSUME_(*szText != '\0');
-    D2_CHECK(ppOutputBuf);
-    D2_CHECKS_ASSUME_(ppOutputBuf);
+    D2_CHECK(filename);
+    D2_CHECKS_ASSUME_(filename);
+    D2_CHECK(*filename != '\0');
+    D2_CHECKS_ASSUME_(*filename != '\0');
+    D2_CHECK(returnedbuffer);
+    D2_CHECKS_ASSUME_(returnedbuffer);
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
     int32_t iOpenResult;
-    iOpenResult = SFile::SFileOpenFile(szText, &hArchiveFile);
+    iOpenResult = SFile::SFileOpenFile(filename, &hArchiveFile);
     if (iOpenResult) {
       nSize = SFile::SFileGetFileSize(hArchiveFile, (LPDWORD)0x0);
       pOutputBuffer = SMem::SMemAlloc(nSize, ".\\SOURCE\\SBMP.CPP", 0x5b6, 0);
@@ -1284,31 +1299,31 @@ BOOL __stdcall SBmpAllocLoadImage(char * szText, void * pPalette, void * * ppOut
       bSuccess = 0;
       iProbeResult = SBmpDecodeImage(0, pOutputBuffer, nSize, nullptr, nullptr, 0, &nWidth, &nHeight, &nBpp);
       if (iProbeResult) {
-        if (!nExpectedBpp) {
-          nExpectedBpp = nBpp;
-        } else if (nExpectedBpp != nBpp) {
+        if (!requestedbitdepth) {
+          requestedbitdepth = nBpp;
+        } else if (requestedbitdepth != nBpp) {
           goto cleanup;
         }
 
-        iProbeResult = nWidth * nHeight * nExpectedBpp;
+        iProbeResult = nWidth * nHeight * requestedbitdepth;
         nSize_00 = iProbeResult / 8;
-        if (pfnAlloc) {
-          pvAllocResult = (*pfnAlloc)(nSize_00);
-          *ppOutputBuf = pvAllocResult;
+        if (allocproc) {
+          pvAllocResult = (*allocproc)(nSize_00);
+          *returnedbuffer = pvAllocResult;
         } else {
-          pvAllocResult = SMem::SMemAlloc(nSize_00, szText, -4, 0);
-          *ppOutputBuf = pvAllocResult;
+          pvAllocResult = SMem::SMemAlloc(nSize_00, filename, SERR_LINECODE_FILE, 0);
+          *returnedbuffer = pvAllocResult;
         }
-        if (*ppOutputBuf) {
-          SBmpDecodeImage(0, pOutputBuffer, nSize, pPalette, (uint8_t*)*ppOutputBuf, nSize_00, nullptr, nullptr, nullptr);
-          if (pnWidth) {
-            *pnWidth = nWidth;
+        if (*returnedbuffer) {
+          SBmpDecodeImage(0, pOutputBuffer, nSize, paletteentries, (uint8_t*)*returnedbuffer, nSize_00, nullptr, nullptr, nullptr);
+          if (width) {
+            *width = nWidth;
           }
-          if (pnHeight) {
-            *pnHeight = nHeight;
+          if (height) {
+            *height = nHeight;
           }
-          if (pnBpp) {
-            *pnBpp = nExpectedBpp;
+          if (bitdepth) {
+            *bitdepth = requestedbitdepth;
           }
 
           bSuccess = 1;
@@ -1329,8 +1344,8 @@ BOOL __stdcall SBmpAllocLoadImage(char * szText, void * pPalette, void * * ppOut
 // @rename-basis Decisive, positive, cross-architecture. The PPC export vector for SBmpSaveImage does NOT point at the big extension-dispatching writer .SaveImageEx @100047c0; it points at 10004a90, an 80-byte function whose entire body is "li r9, 0x0; bl .SaveImageEx" - pass the six incoming argument registers straight through and supply 0 as the seventh. This function is that wrapper, instruction for instruction. Which of the pair is exported was the one thing that could not be settled from the Windows side (both are unreferenced in Game.exe); the PPC export table settles it by publishing an address.
 // @former-name SBMP_SaveImageSimple
 // @namespace-fix moved Global -> Storm::Source::SBMP
-int __stdcall SBmpSaveImage(LPCSTR szText, uint8_t * nPalette, uint8_t * pbPixels, int32_t nWidth, int nHeight, int nBpp) {
-    return SaveImageEx(szText, nPalette, pbPixels, nWidth, nHeight, nBpp, 0);
+int __stdcall SBmpSaveImage(LPCSTR filename, uint8_t * paletteentries, uint8_t * bitmapbits, int32_t width, int height, int bitdepth) {
+    return SaveImageEx(filename, paletteentries, bitmapbits, width, height, bitdepth, 0);
 }
 
 }}} // namespace Storm::Source::SBMP

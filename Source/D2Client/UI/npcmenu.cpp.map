@@ -52,7 +52,7 @@
       "paramStorage": []
     },
     {
-      "name": "GetInteractedUnit",
+      "name": "UINPCMenuGetActive",
       "address": "004b1620",
       "lines": [
         {
@@ -62,11 +62,11 @@
       ],
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
-        "GetInteractedUnit",
+        "UINPCMenuGetActive",
         "UnitGetFromId"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "547e4519"
     },
@@ -84,7 +84,7 @@
         "sSetInteractedUnitInfo"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "85cb10cb",
       "paramStorage": [
@@ -130,7 +130,7 @@
       "usedTypes": [
         "D2NPCSpeechStrc",
         "D2SeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t",
         "uint64_t"
       ],
@@ -406,7 +406,7 @@
       ],
       "usedTypes": [
         "D2SCmdPresetTalkMessageListStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "79da6a5c"
@@ -429,7 +429,7 @@
         "FreeDialogStrc"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "ce9e94cc"
     },
@@ -451,7 +451,7 @@
         "FreeDialogStrc"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "be20f811"
     },
@@ -473,7 +473,7 @@
         "GetCenterXY"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "POINT",
         "tagRECT"
       ],
@@ -572,10 +572,10 @@
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
         "sIsItemIdentified",
-        "CheckItemFlag"
+        "ITEMSDataTestFlagsDebug"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "61e34e64",
       "paramStorage": [
@@ -597,17 +597,17 @@
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
         "sCanItemBeRepaired",
-        "GetItemDataType",
+        "ITEMSGetType",
         "CanBeRepaired",
         "CheckIfItemHasDurability",
-        "GetMaxDurabilityFromUnit",
+        "StatsGetCurrentMaxDurability",
         "StatsGetCurrentStat",
         "IsStackable",
-        "GetMaxStack",
+        "ITEMSGetMaxStack",
         "CheckChargedSkillFullyCharged"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2ItemTypes",
         "int32_t",
         "uint32_t"
@@ -820,7 +820,7 @@
         "RemoveOverlayById"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "39d82add",
       "paramStorage": [
@@ -887,7 +887,7 @@
       ],
       "usedTypes": [
         "D2SCmdQuestDataStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "63f0d3ca",
@@ -968,7 +968,7 @@
       ],
       "usedTypes": [
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "POINT",
         "WCHAR",
         "eCollisionFlags",
@@ -1176,7 +1176,7 @@
         "ResetHoverAndContextState"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "df7bca54",
@@ -1199,14 +1199,14 @@
       "namespace": "D2Client::UI::npcmenu",
       "calledFunctions": [
         "CalcItemTransactionCost",
-        "GetItemDataType",
+        "ITEMSGetType",
         "UnitGetFromId",
         "GetDificulity",
         "UnitGetControlUnit",
         "CalcTransactionCostThunk",
-        "GetInteractedUnit",
+        "UINPCMenuGetActive",
         "ItemsGetLine",
-        "CheckItemFlag",
+        "ITEMSDataTestFlagsDebug",
         "GetQuestState",
         "IsRepairMode",
         "GetLocaleString",
@@ -1221,7 +1221,7 @@
       ],
       "usedTypes": [
         "D2BitBufferStrc",
-        "D2UnitStrc",
+        "UNIT",
         "WCHAR",
         "eD2ItemTypes",
         "int32_t",
@@ -1285,7 +1285,7 @@
       ],
       "usedTypes": [
         "D2NpcMenuOptions",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "e560bd89",
@@ -1367,7 +1367,7 @@
         "strcpy"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "WCHAR",
         "fpDialogFunc",
         "int32_t",
@@ -1451,7 +1451,7 @@
         "UnitGetFromId"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "e6ba21c7"
     },
@@ -1617,7 +1617,7 @@
         "StopById"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "bbb68bb3",
@@ -1646,7 +1646,7 @@
         "CalcRepairAllCost",
         "UpdateUnitSelection",
         "ExecuteShopTransaction",
-        "GetItemDataType",
+        "ITEMSGetType",
         "GetTickCount",
         "GetPlayerUnitUI",
         "INVENTORYGetHandItem",
@@ -1654,14 +1654,14 @@
         "CalcTransactionCostThunk",
         "IsRepairMode",
         "sCanItemBeRepaired",
-        "CheckItemFlag",
+        "ITEMSDataTestFlagsDebug",
         "CheckItemDataD2ItemFlagMonster",
         "SoundPlaySound",
         "ShowTransactionConfirmDialog"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2ItemTypes",
         "int32_t",
         "pfnItemTransactionCb",
@@ -1751,7 +1751,7 @@
       ],
       "usedTypes": [
         "D2AiGeneralStrc *",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "6aff1cf0",
@@ -1778,7 +1778,7 @@
         "UnitGetFromId"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "64de9525",
@@ -1809,7 +1809,7 @@
         "CloseNpcInteraction"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "07eade8a"
     },
@@ -1854,7 +1854,7 @@
         "SetUIFlag"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "4a767c63",
@@ -2002,7 +2002,7 @@
         "SetUIFlag"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "bb63046f",
@@ -2050,7 +2050,7 @@
         "sSendCainIdentifyItems"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "7dc4bba5"
     },
@@ -2093,7 +2093,7 @@
         "CloseNpcInteraction"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "cf468e60"
     },
@@ -2122,7 +2122,7 @@
         "HandleGambleMessage",
         "GetTickCount",
         "FreeDialogStrc",
-        "GetInteractedUnit",
+        "UINPCMenuGetActive",
         "RandomRandomNumberSelector",
         "SoundPlaySound",
         "GetD2GSGameType",
@@ -2134,7 +2134,7 @@
         "UIResetInputState"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2GSGameType",
         "uint32_t"
       ],
@@ -2240,7 +2240,7 @@
         "SetUIFlag"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "3a68331e"
     },
@@ -2281,13 +2281,13 @@
         "toUnicode",
         "GetDificulity",
         "StatsGetCurrentStat",
-        "GetMaxLifeFromUnit",
+        "StatsGetCurrentMaxHP",
         "GetHealingCost"
       ],
       "usedTypes": [
         "D2NpcMenuOptionFunc *",
         "D2NpcMenuOptions",
-        "D2UnitStrc",
+        "UNIT",
         "WCHAR",
         "eD2UnitStat",
         "fpDialogFunc",
@@ -2355,7 +2355,7 @@
       ],
       "usedTypes": [
         "D2SeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "POINT",
         "WCHAR",
         "fpDialogFunc",
@@ -2392,14 +2392,14 @@
         "CloseAndResetAll",
         "ShowMainMenuDialog",
         "CheckSpeachVersusInteractedUnit",
-        "GetInteractedUnit",
+        "UINPCMenuGetActive",
         "SelectNpcGreetingSound",
         "StopAllSkillSounds",
         "SoundPlaySound"
       ],
       "usedTypes": [
-        "D2UnitStrc",
-        "eD2Sounds",
+        "UNIT",
+        "ESOUND",
         "eD2UnitStat",
         "int32_t",
         "uint16_t"
@@ -2533,7 +2533,7 @@
         "CloseAndResetAll"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint8_t"
       ],
@@ -2585,7 +2585,7 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "WCHAR",
         "fpDialogFunc",
         "int32_t",
@@ -2621,7 +2621,7 @@
         "OpenInteractionDialog"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "WCHAR",
         "fpDialogFunc",
         "int32_t",
@@ -2698,7 +2698,7 @@
       ],
       "usedTypes": [
         "D2SCmdPresetTalkMessageListStrc",
-        "D2UnitStrc",
+        "UNIT",
         "POINT",
         "WCHAR",
         "fpDialogFunc",
@@ -2847,7 +2847,7 @@
       "usedTypes": [
         "D2HirelingHireData",
         "D2MercForHire",
-        "D2UnitStrc",
+        "UNIT",
         "ListBoxWrapper",
         "WCHAR",
         "eD2UnitStat",
@@ -2879,7 +2879,7 @@
       ],
       "usedTypes": [
         "D2SCmdTransactionResultsStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitStat",
         "uint16_t"
       ],
@@ -3034,8 +3034,8 @@
       ],
       "usedTypes": [
         "D2NPCSpeechStrc",
-        "D2UnitStrc",
-        "eD2Sounds",
+        "UNIT",
+        "ESOUND",
         "eD2UnitStat",
         "int32_t",
         "uint16_t",
@@ -3120,7 +3120,7 @@
         "D2GSSendIntInt",
         "sFindMenuIndexByNpcId",
         "sInlineNPCIsInteractableSideNpc",
-        "GetInteractedUnit",
+        "UINPCMenuGetActive",
         "sHandleMenuSelection",
         "CloseAndResetAll",
         "ResetHoverAndContextState",
@@ -3129,7 +3129,7 @@
         "ShowMainMenuDialog"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "bc7ebfcf",
@@ -3169,7 +3169,7 @@
         "SetUIFlag"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "38c04eec"
     },
@@ -3194,7 +3194,7 @@
         "SetUIFlag"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "a7baa2e7"
     },
@@ -3239,7 +3239,7 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "OverheadGetMessageType0",
-        "MonStatsGetFlagsByBitOffset",
+        "MonsterClassTestFlag",
         "FacePlayer",
         "INVENTORYGetHandItem",
         "CloseNpcInteraction",
@@ -3259,7 +3259,7 @@
       ],
       "usedTypes": [
         "D2SCmdPresetTalkMessageListStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint16_t",
         "uint8_t"

@@ -45,7 +45,7 @@
       ],
       "usedTypes": [
         "D2QuestDataA4Q1Strc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -140,7 +140,7 @@
       "usedTypes": [
         "D2BitBufferStrc",
         "D2QuestDataStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "1bd33971",
@@ -210,7 +210,7 @@
         "SetQuestState"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "0f27a4d8",
@@ -249,8 +249,8 @@
       "usedTypes": [
         "D2QuestArgStrc",
         "D2QuestDataA4Q2Strc",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "POINT",
         "int32_t"
       ],
@@ -361,7 +361,7 @@
         "SendQuestStatePacket"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "e1a5534a",
@@ -394,14 +394,14 @@
         "PlayerCheckCompletionSendState",
         "GetPlayerData",
         "GetQuestState",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendQuestState",
         "InitUpdateEventAttachEventSound"
       ],
       "usedTypes": [
         "D2SCmdQuestAlertStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "788577cf",
@@ -433,12 +433,12 @@
       "calledFunctions": [
         "InitPandemoniumAndSendState",
         "InitLevel",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendQuestState"
       ],
       "usedTypes": [
         "D2SCmdQuestAlertStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "1e4ef288",
@@ -470,18 +470,18 @@
         "GetQuestDataByQuestNoInternal",
         "GetQuestState",
         "InitLevel",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendQuestState",
         "__security_check_cookie",
         "SendQuestSpecial"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2GSPacketSrv0x",
         "D2SCmdQuestAlertStrc",
         "D2QuestDataStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "06406dfa",
@@ -516,8 +516,8 @@
       ],
       "usedTypes": [
         "D2QuestDataA4Q2Strc",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "80dc4229",
@@ -561,8 +561,8 @@
         "SendSaveFileToClient",
         "IteratePlayerOrMonsterUnits",
         "FindUnitFromTable",
-        "GetYPosFromDynamicPathUnit",
-        "GetXPosFromDynamicPathUnit",
+        "UnitGetGameY",
+        "UnitGetGameX",
         "UnitGetRoom",
         "SpawnDiablo"
       ],
@@ -598,14 +598,14 @@
         "SetTerrorsEndCompleted",
         "SetQuestState",
         "UnsetQuestStepStates",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SetClientStatus",
         "GetQuestDataByQuestNoInternal"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
         "D2QuestDataStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "346c4e18",
@@ -640,12 +640,12 @@
         "GetQuestState",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "SetTerrorsEndCompleted"
       ],
       "usedTypes": [
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eAct"
       ],
@@ -683,7 +683,7 @@
         "ExecuteFuncForEveryPartyMember"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "4054a514",
@@ -719,7 +719,7 @@
         "SendQuestUpdateToPlayer"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "e4ea441e",
@@ -815,12 +815,12 @@
       "namespace": "D2Game::Quests::QUESTS::A4Q2",
       "calledFunctions": [
         "EnableHarrogathWaypoint",
-        "FindWaypointIdByLevelId",
+        "WaypointRecordConvertLevelId",
         "GetPlayerData",
         "EnableWaypoint"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int16_t"
       ],
@@ -925,8 +925,8 @@
       ],
       "usedTypes": [
         "D2BitBufferStrc",
-        "D2RoomStrc *",
-        "D2UnitStrc",
+        "ROOM *",
+        "UNIT",
         "SGAMEDATA",
         "uint32_t"
       ],
@@ -995,7 +995,7 @@
       "usedTypes": [
         "D2ModeChangeStrc",
         "D2QuestDataA4Q2Strc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2LevelId",
         "int32_t"
@@ -1039,7 +1039,7 @@
         "D2QuestArgStrc",
         "D2QuestDataA4Q2Strc",
         "D2QuestDataStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitDataPlayerStrc",
         "SGAMEDATA"
       ],
@@ -1155,7 +1155,7 @@
       "usedTypes": [
         "D2ObjectOperateFnArg",
         "D2ObjectsTxt",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "a25042ca",
       "paramStorage": [
@@ -1212,7 +1212,7 @@
       "usedTypes": [
         "D2QuestDataA4Q2Strc",
         "D2QuestDataStrc",
-        "D2UnitStrc",
+        "UNIT",
         "POINT",
         "SGAMEDATA"
       ],
@@ -1298,9 +1298,9 @@
         "InitUpdateEventAttachEventSound",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "SetQuestState",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "GetPlayerTradeTickOrBusy",
         "ClearInteractInfo",
         "SendQuestState",
@@ -1311,10 +1311,10 @@
       ],
       "usedTypes": [
         "D2BitBufferStrc",
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SCmdQuestAlertStrc",
         "D2ObjectOperateFnArg",
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitDataPlayerStrc",
         "SGAMEDATA",
         "eAct",

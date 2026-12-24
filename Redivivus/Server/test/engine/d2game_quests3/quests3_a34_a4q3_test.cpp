@@ -11,6 +11,7 @@
 #include "Source/D2Common/Items/Items.h"
 #include "Source/D2Game/Game/Event.h"
 #include "Source/D2Game/Quests/A4Q3.h"
+#include "Source/D2Headers/D2OriginalModes.h"
 
 using namespace D2GamePlayersQuestTest;
 using namespace d2game_quests_a4;
@@ -24,7 +25,7 @@ namespace Event = D2Game::GAME::Event;
 int32_t ForgeClass() {
     for (int32_t i = 0; i < 600; i++) {
         D2ObjectsTxt * p = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(i);
-        if (p && p->OperateFn == 49 && p->InitFn == 48) {
+        if (p && p->bOperateFunction == 49 && p->bInitFunction == 48) {
             return i;
         }
     }
@@ -43,7 +44,7 @@ bool In(uint32_t n, const uint32_t * a, int32_t nCount) {
 // The ground items a scope added, by code.
 std::vector<uint32_t> GroundCodes(UnitScope & tUnits) {
     std::vector<uint32_t> a;
-    std::vector<D2UnitStrc *> aItems = tUnits.Added(UNIT_ITEM);
+    std::vector<UNIT *> aItems = tUnits.Added(UNIT_ITEM);
     for (size_t i = 0; i < aItems.size(); i++) {
         if (D2Common::Units::UnitGetRoom(aItems[i])) {
             a.push_back(D2Common::ITEMS::Items::GetItemsTxtCode(aItems[i]));
@@ -55,8 +56,8 @@ std::vector<uint32_t> GroundCodes(UnitScope & tUnits) {
 struct DifficultyScope {
     ::SGAMEDATA * pGame;
     uint8_t nWas;
-    DifficultyScope(::SGAMEDATA * p, uint8_t n) : pGame(p), nWas((uint8_t)p->nDifficulty) { pGame->nDifficulty = n; }
-    ~DifficultyScope() { pGame->nDifficulty = nWas; }
+    DifficultyScope(::SGAMEDATA * p, uint8_t n) : pGame(p), nWas((uint8_t)p->bDifficultyLevel) { pGame->bDifficultyLevel = n; }
+    ~DifficultyScope() { pGame->bDifficultyLevel = nWas; }
 };
 
 // aRunesListNightmare r12..r22 and aRunesListHell r15..r25.
@@ -76,12 +77,12 @@ TEST_CASE("quests: A4Q3 the forge's closing rune comes from the Nightmare and He
     quests3::UnitsKeep tKeepUnits(tPlayer.pGame);  // frees what the case leaves (objects, loose items)
     QuestScope tScope(tPlayer.pGame);
     ::SGAMEDATA * pGame = tPlayer.pGame;
-    REQUIRE(pGame->bExpansion);
+    REQUIRE(pGame->fExpansion);
     D2QuestDataStrc * pQuest = Quest(pGame, QUESTINT_HellsForge);
     D2QuestDataA4Q3Strc * pBlock = pQuest->pQuestSpecificData.pA4Q3;
     const int32_t nForge = ForgeClass();
     REQUIRE(nForge >= 0);
-    D2UnitStrc * pForge = ObjectNear(pGame, tPlayer.pUnit, nForge);
+    UNIT * pForge = ObjectNear(pGame, tPlayer.pUnit, nForge);
     REQUIRE(pForge);
     const uint8_t aDifficulty[2] = {1, 2};
     const uint32_t * aTables[2] = {kNightmareRunes, kHellRunes};
@@ -118,24 +119,24 @@ TEST_CASE("quests: A4Q3 the idle forge struck without the soulstone only opens a
     }
     const int32_t nForge = ForgeClass();
     REQUIRE(nForge >= 0);
-    D2UnitStrc * pForge = ObjectNear(pGame, tPlayer.pUnit, nForge);
+    UNIT * pForge = ObjectNear(pGame, tPlayer.pUnit, nForge);
     REQUIRE(pForge);
     const int32_t nModeWas = (int32_t)UnitGetMode(pForge);
-    D2Common::Units::ChangeAnimMode(pForge, 0);
+    D2Common::Units::ChangeAnimMode(pForge, OBJECT_MODE_NEUTRAL);
     D2ObjectOperateFnArg tOp;
     memset(&tOp, 0, sizeof(tOp));
     tOp.sArg.pGame = pGame;
-    tOp.sArg.pVictim = pForge;
-    tOp.pAttacker = tPlayer.pUnit;
+    tOp.sArg.hObject = pForge;
+    tOp.hPlayer = tPlayer.pUnit;
     tOp.nObjectClassId = nForge;
 
     // not introduced: the "can't" sound, the state kept
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     pQuest->nStateFlag = 0;
     CHECK(A4Q3::OperateFuncHellforgeSmash(&tOp) == 0);
     CHECK(pQuest->nStateFlag == 0);
     // introduced, already past 0: kept
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 2;
     CHECK(A4Q3::OperateFuncHellforgeSmash(&tOp) == 0);
     CHECK(pQuest->nStateFlag == 2);
@@ -143,7 +144,7 @@ TEST_CASE("quests: A4Q3 the idle forge struck without the soulstone only opens a
     pQuest->nStateFlag = 0;
     CHECK(A4Q3::OperateFuncHellforgeSmash(&tOp) == 0);
     CHECK(pQuest->nStateFlag == 1);
-    CHECK(UnitGetMode(pForge) == 0);
+    CHECK(UnitGetMode(pForge) == OBJECT_MODE_NEUTRAL);
     // RewardAwaits: returns before looking at the forge
     pQuest->nStateFlag = 0;
     D2GamePlayersQuestTest::Set(pRecord, QUEST_HellsForge, QUESTSTATE_RewardAwaits);
@@ -170,7 +171,7 @@ TEST_CASE("quests: A4Q3 Cain with no npc, and the sequence filter's dead end") {
     Unset(pRecord, QUEST_HellsForge, QUESTSTATE_RewardAwaits);
 
     pQuest->nStateFlag = 5;
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     pQuest->nSequenceQuestId = (eD2Quests)77;
     CHECK_FALSE(A4Q3::SequenceFilter(pQuest));
 }

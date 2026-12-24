@@ -19,7 +19,7 @@
 struct D2PlayerListStrc;
 struct D2RosterPartyListStrc;
 struct D2RosterStrc;
-struct D2UnitStrc;
+struct UNIT;
 typedef uint32_t eD2LevelId;
 
 // Data types
@@ -94,7 +94,7 @@ uint32_t __fastcall GetRosterLevel(struct D2RosterStrc * pRoster);
 int32_t __fastcall GetRosterCharType(struct D2RosterStrc * pRoster);
 struct D2RosterStrc * __fastcall GetRosterByGUID(int32_t nRosterGUID);
 uint16_t __fastcall GetRosterPartyId(struct D2RosterStrc * pRoster);
-int16_t __fastcall GetUnitPartyId(struct D2UnitStrc * pUnit);
+int16_t __fastcall GetUnitPartyId(struct UNIT * pUnit);
 uint32_t __fastcall GetLootFlag(struct D2RosterStrc * pRoster);
 uint32_t __fastcall GetListenFlag(struct D2RosterStrc * pRoster);
 uint32_t __fastcall GetMuteFlag(struct D2RosterStrc * pRoster);
@@ -121,10 +121,10 @@ eD2LevelId __fastcall GetRosterArea(struct D2RosterStrc * pRoster);
 // @evidence Calls GetRosterPlayerByGUID(nRosterGUID) then ->pRosterName, NULL-safe.
 // 004795c0 takes a D2RosterStrc* directly and halts on NULL. Different argument, different contract.
 char * __fastcall GetRosterNameByGUID(int32_t nRosterGUID);
-char * __fastcall GetPlayerRosterName(struct D2UnitStrc * pUnit);
+char * __fastcall GetPlayerRosterName(struct UNIT * pUnit);
 void __fastcall SetRosterPortalGuidAndDestArea(int32_t nRosterGUID, int32_t nPortalGUID1, int32_t nPortalGUID2);
 char * __fastcall GetPortalOwnerName(int32_t nPortalGUID);
-BOOL __fastcall CheckIfUnitHasPartiedRosters(struct D2UnitStrc * pUnit);
+BOOL __fastcall CheckIfUnitHasPartiedRosters(struct UNIT * pUnit);
 struct D2PlayerListStrc * __fastcall GetPlayerList(int32_t nRosterGUID);
 void __fastcall SetRosterPartyId(int32_t nRosterGUID, uint16_t nPartyId);
 void __fastcall SetRosterInParty(int32_t nRosterGUID, uint8_t bInParty);

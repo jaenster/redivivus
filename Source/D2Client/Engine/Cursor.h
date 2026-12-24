@@ -15,8 +15,8 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Forward declarations
-struct D2UIMouseMsgStrc;
-struct D2UnitStrc;
+struct PARAMS;
+struct UNIT;
 #ifndef RECON_FPTD_fpD2CursorDraw
 #define RECON_FPTD_fpD2CursorDraw
 typedef void (__stdcall *fpD2CursorDraw)();
@@ -41,14 +41,14 @@ namespace D2Client::Cursor {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
-void __stdcall UIHandleCursorMouseDown(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall UIHandleCursorMouseMove(struct D2UIMouseMsgStrc * pMsgEvent);
-void __stdcall UIHandleCursorMouseUp(struct D2UIMouseMsgStrc * pMsg);
-void __fastcall SetCursorItem(struct D2UnitStrc * pUnit, int32_t nAnimFrame);
+void __stdcall UIHandleCursorMouseDown(struct PARAMS * pMsg);
+void __stdcall UIHandleCursorMouseMove(struct PARAMS * pMsgEvent);
+void __stdcall UIHandleCursorMouseUp(struct PARAMS * pMsg);
+void __fastcall SetCursorItem(struct UNIT * pUnit, int32_t nAnimFrame);
 int32_t __stdcall GetAnimationFrame();
 void __fastcall UISetCursorToSpecialIcon(int32_t nAnimFrame, int32_t bAltIcon);
-void __fastcall ItemSetItemOnHand(struct D2UnitStrc * pUnit);
-struct D2UnitStrc * __stdcall GetCursorItem();
+void __fastcall ItemSetItemOnHand(struct UNIT * pUnit);
+struct UNIT * __stdcall GetCursorItem();
 int __fastcall UIInitCursor(int32_t nCursorType);
 void __stdcall UIFreeCursor();
 void __stdcall UIAnimateCursorForward();
@@ -65,7 +65,7 @@ int __stdcall GetMouseY();
 void __fastcall UISetMousePosition(int32_t nX, int32_t nY);
 void __fastcall SetMouseXY(int32_t x, int32_t y);
 int __stdcall GetItemType();
-void __stdcall UIHandleMousePositionUpdate(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall UIHandleMousePositionUpdate(struct PARAMS * pMsg);
 #endif // D2_MODULE_D2Client
 // 3 internal functions (defined in .cpp)
 

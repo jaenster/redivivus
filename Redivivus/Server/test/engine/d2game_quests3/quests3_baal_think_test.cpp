@@ -24,6 +24,7 @@
 #include "Source/D2Game/Monster/Monster.h"
 #include "Source/D2Game/Player/Player.h"
 #include "Source/D2Headers/D2UnitAccess.h"
+#include "Source/D2Headers/D2OriginalModes.h"
 
 #include <memory>
 #include <vector>
@@ -45,15 +46,15 @@ constexpr int kUberBaal = 709;
 constexpr uint32_t kAiThinkTimer = 2;  // SetEvent(pGame, pUnit, 2, ...) in PlanNextAiMove / RestartAiThink
 
 const D2MonStatsTxt * MonStats(int nClass) {
-    return D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClass;
+    return D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + nClass;
 }
 
 int AttackRank(D2SkillStrc * pSkill) {
-    const int n = (int)D2Common::Skills::GetSkillId(pSkill, (char *)__FILE__, __LINE__);
+    const int n = (int)D2Common::Skills::SkillsGetType(pSkill, (char *)__FILE__, __LINE__);
     return D2Common::ITEMS::Items::sgptDataTable->pTxtSkills[n].attackrank;
 }
 
-int StatOf(D2UnitStrc * p, int nStat) {
+int StatOf(UNIT * p, int nStat) {
     return Stats::StatsGetCurrentStat(p, nStat, 0);
 }
 
@@ -64,28 +65,28 @@ struct Anchor {
 };
 
 // sRiskAssignmentBaal (Baal.cpp:59).
-int Risk(D2UnitStrc * pBaal, D2UnitStrc * pTarget, const Anchor & a) {
+int Risk(UNIT * pBaal, UNIT * pTarget, const Anchor & a) {
     const BOOL bMelee = D2Common::Units::IsInMeleeRange(pBaal, pTarget, 0);
     int nAnchor = 0;
     if (a.bHas && AI::GetWeightedDistanceToPoint(pBaal, a.nX, a.nY) > 0x4b && AI::GetWeightedDistanceToPoint(pTarget, a.nX, a.nY) < 0x4b) {
         nAnchor = 100;
     }
-    int nRes = (StatOf(pTarget, UNITSTAT_coldresist) + StatOf(pTarget, UNITSTAT_lightresist) +
-                (StatOf(pTarget, UNITSTAT_damageresist) + StatOf(pTarget, UNITSTAT_magicresist) * 2) * 4 + StatOf(pTarget, UNITSTAT_fireresist)) / 0xf;
-    const int nDam = ((StatOf(pTarget, UNITSTAT_poisonmaxdam) >> 8) + StatOf(pTarget, UNITSTAT_coldmaxdam) + StatOf(pTarget, UNITSTAT_magicmaxdam) +
-                      StatOf(pTarget, UNITSTAT_lightmaxdam) + StatOf(pTarget, UNITSTAT_firemaxdam) + StatOf(pTarget, UNITSTAT_maxdamage)) / 2;
-    const int nCold = D2Common::DATATBLS::ItemStats::StatsGetState(pTarget, STATE_cold) ? 100 : 0;
+    int nRes = (StatOf(pTarget, STATS_COLDRESIST) + StatOf(pTarget, STATS_LIGHTRESIST) +
+                (StatOf(pTarget, STATS_DAMAGERESIST) + StatOf(pTarget, STATS_MAGICRESIST) * 2) * 4 + StatOf(pTarget, STATS_FIRERESIST)) / 0xf;
+    const int nDam = ((StatOf(pTarget, STATS_POISONMAXDAM) >> 8) + StatOf(pTarget, STATS_COLDMAXDAM) + StatOf(pTarget, STATS_MAGICMAXDAM) +
+                      StatOf(pTarget, STATS_LIGHTMAXDAM) + StatOf(pTarget, STATS_FIREMAXDAM) + StatOf(pTarget, STATS_MAXDAMAGE)) / 2;
+    const int nCold = D2Common::DATATBLS::ItemStats::StatsGetState(pTarget, UNIT_STATE_COLD) ? 100 : 0;
     const int nLife = D2Common::Units::GetCurrentLifePercentage(pTarget) < 0x14 ? 100 : 0;
     uint32_t nLeft = 0;
     uint32_t nRight = 0;
     int nLeftLvl = 0;
     int nRightLvl = 0;
     if (D2SkillStrc * p = D2Common::Units::GetLeftSkill(pTarget)) {
-        nLeftLvl = D2Common::Skills::GetSkillLevel(pTarget, p, 1);
+        nLeftLvl = D2Common::Skills::SkillsGetLevel(pTarget, p, 1);
         nLeft = (uint32_t)AttackRank(p);
     }
     if (D2SkillStrc * p = D2Common::Units::GetRightSkill(pTarget)) {
-        nRightLvl = D2Common::Skills::GetSkillLevel(pTarget, p, 1);
+        nRightLvl = D2Common::Skills::SkillsGetLevel(pTarget, p, 1);
         nRight = (uint32_t)AttackRank(p);
     }
     int nThreat = (int)(nRight * (uint32_t)nRightLvl + nLeft * (uint32_t)nLeftLvl) / 4;
@@ -99,8 +100,8 @@ int Risk(D2UnitStrc * pBaal, D2UnitStrc * pTarget, const Anchor & a) {
 }
 
 struct Choice {
-    D2UnitStrc * pTarget = nullptr;
-    D2UnitStrc * pAlt = nullptr;  // the table-9 candidate the path test may swap in
+    UNIT * pTarget = nullptr;
+    UNIT * pAlt = nullptr;  // the table-9 candidate the path test may swap in
     int nScore = 0;
     int nAltScore = 0;
     int nCount = 0;
@@ -109,19 +110,19 @@ struct Choice {
 
 // sSelectTargetBaal (Baal.cpp:127): player tables 0..7 gated by IsUnitInRange, table 8 by act, table
 // 9 the close secondary.
-Choice Select(::SGAMEDATA * pGame, D2UnitStrc * pBaal, const Anchor & a) {
+Choice Select(::SGAMEDATA * pGame, UNIT * pBaal, const Anchor & a) {
     Choice c;
     const POINT tBaal = Coords(pBaal);
     for (int i = 0; i < 8; i++) {
         D2UnitNodeStrc * pNode = pGame->pUnitNodes[i];
-        if (!pNode || !Baal::IsUnitInRange(pBaal, (int *)pNode->pUnit)) {
+        if (!pNode || !Baal::IsUnitInRange(pBaal, (int *)pNode->hUnit)) {
             continue;
         }
         bool bHead = true;
         for (; pNode; pNode = pNode->pPrev) {
-            D2UnitStrc * p = pNode->pUnit;
+            UNIT * p = pNode->hUnit;
             int n;
-            if (bHead && (UnitGetMode(p) == eD2PlayerAnimMode_ns::Dead || UnitGetMode(p) == 0)) {
+            if (bHead && (UnitGetMode(p) == PMODE_DEAD || UnitGetMode(p) == PMODE_DEATH)) {
                 n = 0;
             } else {
                 n = Risk(pBaal, p, a);
@@ -135,21 +136,21 @@ Choice Select(::SGAMEDATA * pGame, D2UnitStrc * pBaal, const Anchor & a) {
         }
     }
     for (D2UnitNodeStrc * pNode = pGame->pUnitNodes[8]; pNode; pNode = pNode->pPrev) {
-        if (V(pNode->pUnit->nAct) == V(pBaal->nAct)) {
-            const int n = Risk(pBaal, pNode->pUnit, a);
+        if (V(pNode->hUnit->nAct) == V(pBaal->nAct)) {
+            const int n = Risk(pBaal, pNode->hUnit, a);
             if (c.nScore < n) {
                 c.nScore = n;
-                c.pTarget = pNode->pUnit;
+                c.pTarget = pNode->hUnit;
             }
             c.nCount++;
         }
     }
     for (D2UnitNodeStrc * pNode = pGame->pUnitNodes[9]; pNode; pNode = pNode->pPrev) {
-        if (V(pNode->pUnit->nAct) == V(pBaal->nAct)) {
-            const int n = Risk(pBaal, pNode->pUnit, a);
+        if (V(pNode->hUnit->nAct) == V(pBaal->nAct)) {
+            const int n = Risk(pBaal, pNode->hUnit, a);
             if (c.nAltScore < n) {
                 c.nAltScore = n;
-                c.pAlt = pNode->pUnit;
+                c.pAlt = pNode->hUnit;
             }
         }
     }
@@ -157,25 +158,25 @@ Choice Select(::SGAMEDATA * pGame, D2UnitStrc * pBaal, const Anchor & a) {
     return c;
 }
 
-bool SkillPowerful(D2UnitStrc * pUnit, D2SkillStrc * pSkill) {
+bool SkillPowerful(UNIT * pUnit, D2SkillStrc * pSkill) {
     if (!pSkill) {
         return false;
     }
-    const int n = (int)D2Common::Skills::GetSkillId(pSkill, (char *)__FILE__, __LINE__);
-    if (n == SKILL_Blizzard || n == SKILL_Meteor) {
+    const int n = (int)D2Common::Skills::SkillsGetType(pSkill, (char *)__FILE__, __LINE__);
+    if (n == SKILL_BLIZZARD || n == SKILL_METEOR) {
         return true;
     }
-    if (n == SKILL_FireWall) {
-        return D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1) > 3;
+    if (n == SKILL_FIREWALL) {
+        return D2Common::Skills::SkillsGetLevel(pUnit, pSkill, 1) > 3;
     }
-    if (n == SKILL_ImmolationArrow) {
-        return D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1) > 7;
+    if (n == SKILL_IMMOLATIONARROW) {
+        return D2Common::Skills::SkillsGetLevel(pUnit, pSkill, 1) > 7;
     }
     return false;
 }
 
 // sHasPowerfulSkill: the right skill, then the left.
-bool Powerful(D2UnitStrc * p) {
+bool Powerful(UNIT * p) {
     return SkillPowerful(p, D2Common::Units::GetRightSkill(p)) || SkillPowerful(p, D2Common::Units::GetLeftSkill(p));
 }
 
@@ -199,7 +200,7 @@ int Pick(const int * w, D2SeedStrc * pSeed) {
 
 
 // sEvaluateCombatAction (Baal.cpp:519) with its pickers; advances the seed copy as the think does.
-int Evaluate(::SGAMEDATA * pGame, D2UnitStrc * pBaal, D2AiGeneralStrc * pAi, const Choice & c, D2UnitStrc * pTarget, const Anchor & a, D2SeedStrc * pSeed) {
+int Evaluate(::SGAMEDATA * pGame, UNIT * pBaal, D2AiGeneralStrc * pAi, const Choice & c, UNIT * pTarget, const Anchor & a, D2SeedStrc * pSeed) {
     if (V(pAi->nArgs[0])) {
         return V(pAi->nArgs[0]);
     }
@@ -212,7 +213,7 @@ int Evaluate(::SGAMEDATA * pGame, D2UnitStrc * pBaal, D2AiGeneralStrc * pAi, con
     }
     int bThrone = 0;
     if (UnitGetType(pTarget) == UNIT_PLAYER) {
-        D2UnitStrc * pObj = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_OBJECT, D2Game::PLAYER::Player::GetPlayerUniqueId(pTarget));
+        UNIT * pObj = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_OBJECT, D2Game::PLAYER::Player::GetPlayerUniqueId(pTarget));
         if (pObj && D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(D2Common::Units::UnitGetRoom(pObj)) == LEVEL_TheWorldstoneChamber &&
             (!a.bHas || (uint32_t)D2Common::Collision::GetDistanceToXY(pObj, a.nX, a.nY) < 0x4b)) {
             bThrone = 1;
@@ -231,7 +232,7 @@ int Evaluate(::SGAMEDATA * pGame, D2UnitStrc * pBaal, D2AiGeneralStrc * pAi, con
     if (bMelee) {
         // sCloneChooseAction (Baal.cpp:325)
         int w[16] = {0, 0x32, 0, 0, 0, 0, 0, 0, 0x14, 0x1e, 0x96, 10, 10, 0x46, 0x28, 0};
-        if (!pGame->nDifficulty) {
+        if (!pGame->bDifficultyLevel) {
             w[1] = 0x4b;
             w[0xd] = 0x2d;
         }
@@ -239,7 +240,7 @@ int Evaluate(::SGAMEDATA * pGame, D2UnitStrc * pBaal, D2AiGeneralStrc * pAi, con
             w[10] = 200;
         }
         w[1] += 100 - nBaalLife;
-        if (D2Common::DATATBLS::ItemStats::StatsGetState(pTarget, STATE_cold)) {
+        if (D2Common::DATATBLS::ItemStats::StatsGetState(pTarget, UNIT_STATE_COLD)) {
             w[8] = 0;
             w[0xd] = 0;
             w[0xb] = 0;
@@ -254,7 +255,7 @@ int Evaluate(::SGAMEDATA * pGame, D2UnitStrc * pBaal, D2AiGeneralStrc * pAi, con
     if (bWall) {
         // sSelectActionWeighted (Baal.cpp:421)
         int w[16] = {0, 100, 5, 5, 5, 0, 5, 0, 0x28, 0x28, 0, 0x46, 0x50, 0x3c, 0x14, 0};
-        if (!pGame->nDifficulty) {
+        if (!pGame->bDifficultyLevel) {
             w[1] = 0x7d;
             w[0xd] = 0x28;
         }
@@ -307,7 +308,7 @@ int Evaluate(::SGAMEDATA * pGame, D2UnitStrc * pBaal, D2AiGeneralStrc * pAi, con
     }
     // sThroneRoomChooseAction (Baal.cpp:372)
     int w[16] = {0, 100, 0x14, 0x14, 0x14, 0, 0x14, 0, 0x50, 0x46, 0, 0, 0, 0, 0, 0};
-    if (!pGame->nDifficulty) {
+    if (!pGame->bDifficultyLevel) {
         w[1] = 0x7d;
     }
     if (c.nCount < 2) {
@@ -334,7 +335,7 @@ int Evaluate(::SGAMEDATA * pGame, D2UnitStrc * pBaal, D2AiGeneralStrc * pAi, con
 // Whether Baal's mode after ExecuteAction(nAction) fits the action (Baal.cpp:681): the casts and the
 // attack have their mode, everything else ends walking or idle (PlanNextAiMove puts a non-neutral
 // monster back to neutral), 3 may attack at once, 14 may fall back to idling.
-bool ModeFits(int nClass, D2UnitStrc * pTarget, int nAction, uint32_t eMode) {
+bool ModeFits(int nClass, UNIT * pTarget, int nAction, uint32_t eMode) {
     const bool bIdle = eMode == 1 || eMode == 2 || eMode == 15;
     const D2MonStatsTxt * pTxt = MonStats(nClass);
     switch (nAction) {
@@ -359,7 +360,7 @@ bool ModeFits(int nClass, D2UnitStrc * pTarget, int nAction, uint32_t eMode) {
             const short nSk5 = pTxt->aSkill[5];
             const short nSk6 = pTxt->aSkill[6];
             const bool bPlayer = UnitGetType(pTarget) == UNIT_PLAYER;
-            if (nSk5 > 0 && (Stats::GetMaxLifeFromUnit(pTarget) > Stats::GetMaxManaFromUnit(pTarget) || !bPlayer)) {
+            if (nSk5 > 0 && (Stats::StatsGetCurrentMaxHP(pTarget) > Stats::GetMaxManaFromUnit(pTarget) || !bPlayer)) {
                 return eMode == (uint32_t)pTxt->aSkMode[5];
             }
             if (nSk6 > 0 && bPlayer) {
@@ -372,10 +373,10 @@ bool ModeFits(int nClass, D2UnitStrc * pTarget, int nAction, uint32_t eMode) {
     }
 }
 
-D2AiParamStrc Param(D2UnitStrc * pMon) {
+D2AiParamStrc Param(UNIT * pMon) {
     D2AiParamStrc t;
     memset(&t, 0, sizeof(t));
-    t.pMonsterAiGeneral = AiOf(pMon);
+    t.ptAi = AiOf(pMon);
     return t;
 }
 
@@ -390,14 +391,14 @@ struct Setup {
 
 // A monster at (dx, dy) from the player in whichever loaded room holds that spot (Field::Spawn only
 // searches the player's room), its seed set as Field::Spawn sets it.
-D2UnitStrc * SpawnAt(Field & f, int nClass, int nDx, int nDy, uint32_t nSeed) {
+UNIT * SpawnAt(Field & f, int nClass, int nDx, int nDy, uint32_t nSeed) {
     const POINT t = Coords(f.Player());
-    D2RoomStrc * pRoom = D2Common::Collision::DungeonFindRoomGame(f.Room(), t.x + nDx, t.y + nDy);
+    ROOM * pRoom = D2Common::Collision::DungeonFindRoomGame(f.Room(), t.x + nDx, t.y + nDy);
     if (!pRoom) {
         return nullptr;
     }
     d2game_units::ResetSeed(nSeed);
-    D2UnitStrc * p = D2Game::Monsters::Spawn::SpawnMonster(f.Game(), pRoom, nClass, t.x + nDx, t.y + nDy, 1);
+    UNIT * p = D2Game::Monsters::Spawn::SpawnMonster(f.Game(), pRoom, nClass, t.x + nDx, t.y + nDy, MMODE_NEUTRAL);
     if (p) {
         D2Common::Seed::InitSeedParam666(&p->sSeed, (int32_t)nSeed);
     }
@@ -417,7 +418,7 @@ Tally RunThinks(Field & f, const Setup & s, uint32_t nSeedBase, int nSeeds) {
     Tally t;
     for (int i = 0; i < nSeeds; i++) {
         const uint32_t nSeed = nSeedBase + (uint32_t)i * 7919u;
-        D2UnitStrc * pBaal = s.bReach ? f.SpawnInReach(kBaalCrab, nSeed) : SpawnAt(f, kBaalCrab, s.nDx, s.nDy, nSeed);
+        UNIT * pBaal = s.bReach ? f.SpawnInReach(kBaalCrab, nSeed) : SpawnAt(f, kBaalCrab, s.nDx, s.nDy, nSeed);
         if (!pBaal) {
             continue;
         }
@@ -471,10 +472,10 @@ Tally RunThinks(Field & f, const Setup & s, uint32_t nSeedBase, int nSeeds) {
 
 // Saves and restores a player's left and right skill.
 struct SkillSwap {
-    D2UnitStrc * p;
+    UNIT * p;
     D2SkillStrc * pLeft;
     D2SkillStrc * pRight;
-    explicit SkillSwap(D2UnitStrc * pUnit) : p(pUnit), pLeft(pUnit->pSkillsList->pLeftSkill), pRight(pUnit->pSkillsList->pRightSkill) {}
+    explicit SkillSwap(UNIT * pUnit) : p(pUnit), pLeft(pUnit->pSkillsList->pLeftSkill), pRight(pUnit->pSkillsList->pRightSkill) {}
     ~SkillSwap() {
         p->pSkillsList->pLeftSkill = pLeft;
         p->pSkillsList->pRightSkill = pRight;
@@ -488,13 +489,13 @@ struct SkillSwap {
 // Adds collision flag nFlag to the cells of a rectangle that lack it, and takes it off those cells
 // again when the scope ends (cells that had it keep it).
 struct FlagScope {
-    D2RoomStrc * pNear;
+    ROOM * pNear;
     int nFlag;
     std::vector<POINT> aAdded;
-    FlagScope(D2RoomStrc * pRoom, int nX0, int nY0, int nX1, int nY1, int nFlagIn) : pNear(pRoom), nFlag(nFlagIn) {
+    FlagScope(ROOM * pRoom, int nX0, int nY0, int nX1, int nY1, int nFlagIn) : pNear(pRoom), nFlag(nFlagIn) {
         for (int x = nX0; x <= nX1; x++) {
             for (int y = nY0; y <= nY1; y++) {
-                D2RoomStrc * pR = D2Common::Collision::DungeonFindRoomGame(pNear, x, y);
+                ROOM * pR = D2Common::Collision::DungeonFindRoomGame(pNear, x, y);
                 if (pR && !(D2Common::Collision::CheckCollisionBlockPlayerMissile(pR, x, y, (eCollisionFlags)nFlag) & nFlag)) {
                     D2Common::Collision::AddCollision(pR, x, y, (eCollisionFlags)nFlag);
                     POINT t;
@@ -507,7 +508,7 @@ struct FlagScope {
     }
     ~FlagScope() {
         for (size_t i = 0; i < aAdded.size(); i++) {
-            D2RoomStrc * pR = D2Common::Collision::DungeonFindRoomGame(pNear, aAdded[i].x, aAdded[i].y);
+            ROOM * pR = D2Common::Collision::DungeonFindRoomGame(pNear, aAdded[i].x, aAdded[i].y);
             if (pR) {
                 D2Common::Collision::RemoveCollision(pR, aAdded[i].x, aAdded[i].y, nFlag);
             }
@@ -568,9 +569,9 @@ TEST_CASE("quests: Baal AI behind a wall it takes the throne-room weights") {
     t = RunThinks(f, s, 0x54900, 12);
     CHECK(t.nMisfits == 0);
     s.nAnchorDx = 0;
-    D2UnitStrc * pPl = f.Player();
+    UNIT * pPl = f.Player();
     SkillSwap tSwap(pPl);
-    pPl->pSkillsList->pRightSkill = tSwap.Give(SKILL_Blizzard, 1);
+    pPl->pSkillsList->pRightSkill = tSwap.Give(SKILL_BLIZZARD, 1);
     t = RunThinks(f, s, 0x54a00, 12);
     CHECK(t.nMisfits == 0);
 }
@@ -586,9 +587,9 @@ TEST_CASE("quests: Baal AI the think in melee reach weighs a wounded and chilled
     CHECK(t.nThinks >= 16);
     CHECK(t.nMisfits == 0);
     // under a third of life: weight 10 (Attack2) becomes 200; chilled: 8, 11 and 13 drop to 0
-    D2UnitStrc * pPl = f.Player();
-    Stats::SetUnitStat(pPl, UNITSTAT_hitpoints, Stats::GetMaxLifeFromUnit(pPl) / 10, 0);
-    D2Common::DATATBLS::ItemStats::SetState(pPl, STATE_cold, 1);
+    UNIT * pPl = f.Player();
+    Stats::SetUnitStat(pPl, STATS_HITPOINTS, Stats::StatsGetCurrentMaxHP(pPl) / 10, 0);
+    D2Common::DATATBLS::ItemStats::SetState(pPl, UNIT_STATE_COLD, 1);
     t = RunThinks(f, s, 0x56000, 20);
     CHECK(t.nMisfits == 0);
     CHECK_FALSE(t.aSeen[8]);
@@ -598,9 +599,9 @@ TEST_CASE("quests: Baal AI the think in melee reach weighs a wounded and chilled
     // sSelectActionWeighted raises weight 8 to 0x46
     s.bReach = false;
     s.nDx = 10;
-    const int nMaxDam = StatOf(pPl, UNITSTAT_maxdamage);
-    Stats::SetUnitStat(pPl, UNITSTAT_maxdamage, 2000, 0);
-    D2UnitStrc * pProbe = SpawnAt(f, kBaalCrab, 10, 0, 0x56fff);
+    const int nMaxDam = StatOf(pPl, STATS_MAXDAMAGE);
+    Stats::SetUnitStat(pPl, STATS_MAXDAMAGE, 2000, 0);
+    UNIT * pProbe = SpawnAt(f, kBaalCrab, 10, 0, 0x56fff);
     REQUIRE(pProbe);
     const Anchor tAt = {true, Coords(pProbe).x, Coords(pProbe).y};
     CHECK(Risk(pProbe, pPl, tAt) > 0x3c);
@@ -610,8 +611,8 @@ TEST_CASE("quests: Baal AI the think in melee reach weighs a wounded and chilled
     s.nAnchorDx = 0x50;
     t = RunThinks(f, s, 0x57100, 8);
     CHECK(t.nMisfits == 0);
-    Stats::SetUnitStat(pPl, UNITSTAT_maxdamage, nMaxDam, 0);
-    D2Common::DATATBLS::ItemStats::SetState(pPl, STATE_cold, 0);
+    Stats::SetUnitStat(pPl, STATS_MAXDAMAGE, nMaxDam, 0);
+    D2Common::DATATBLS::ItemStats::SetState(pPl, UNIT_STATE_COLD, 0);
     MakeSturdy(pPl);
 }
 
@@ -620,7 +621,7 @@ TEST_CASE("quests: Baal AI the target's powerful skills move the weights") {
     Field f(1, "q3baal3");
     UnitScope tScope;
     REQUIRE(f.Ok());
-    D2UnitStrc * pPl = f.Player();
+    UNIT * pPl = f.Player();
     SkillSwap tSwap(pPl);
     Setup s;
     s.nDx = 10;  // out of reach with a clear line: sSelectActionWeighted reads sHasPowerfulSkill
@@ -631,11 +632,11 @@ TEST_CASE("quests: Baal AI the target's powerful skills move the weights") {
         bool bPowerful;  // sIsSkillPowerful: Blizzard, Meteor, Fire Wall above 3, Immolation Arrow above 7
     };
     const Case kCases[] = {
-        {SKILL_Blizzard, 1, true, true},        {SKILL_Meteor, 1, true, true},         {SKILL_FireWall, 3, true, false},
-        {SKILL_FireWall, 5, true, true},        {SKILL_ImmolationArrow, 7, true, false}, {SKILL_ImmolationArrow, 9, true, true},
-        {SKILL_Blizzard, 1, false, true},       {SKILL_Meteor, 1, false, true},        {SKILL_FireWall, 2, false, false},
-        {SKILL_FireWall, 6, false, true},       {SKILL_ImmolationArrow, 8, false, true}, {SKILL_ImmolationArrow, 4, false, false},
-        {SKILL_Attack, 1, false, false},
+        {SKILL_BLIZZARD, 1, true, true},        {SKILL_METEOR, 1, true, true},         {SKILL_FIREWALL, 3, true, false},
+        {SKILL_FIREWALL, 5, true, true},        {SKILL_IMMOLATIONARROW, 7, true, false}, {SKILL_IMMOLATIONARROW, 9, true, true},
+        {SKILL_BLIZZARD, 1, false, true},       {SKILL_METEOR, 1, false, true},        {SKILL_FIREWALL, 2, false, false},
+        {SKILL_FIREWALL, 6, false, true},       {SKILL_IMMOLATIONARROW, 8, false, true}, {SKILL_IMMOLATIONARROW, 4, false, false},
+        {SKILL_ATTACK, 1, false, false},
     };
     uint32_t nBase = 0x58000;
     for (const Case & c : kCases) {
@@ -652,9 +653,9 @@ TEST_CASE("quests: Baal AI the target's powerful skills move the weights") {
             pPl->pSkillsList->pLeftSkill = pSkill;
             pPl->pSkillsList->pRightSkill = tSwap.pLeft;
         }
-        const int nLevel = D2Common::Skills::GetSkillLevel(pPl, pSkill, 1);
-        const bool bExpect = (c.eSkill == SKILL_Blizzard || c.eSkill == SKILL_Meteor) || (c.eSkill == SKILL_FireWall && nLevel > 3) ||
-                             (c.eSkill == SKILL_ImmolationArrow && nLevel > 7);
+        const int nLevel = D2Common::Skills::SkillsGetLevel(pPl, pSkill, 1);
+        const bool bExpect = (c.eSkill == SKILL_BLIZZARD || c.eSkill == SKILL_METEOR) || (c.eSkill == SKILL_FIREWALL && nLevel > 3) ||
+                             (c.eSkill == SKILL_IMMOLATIONARROW && nLevel > 7);
         CHECK(bExpect == c.bPowerful);
         CHECK(Powerful(pPl) == c.bPowerful);
         Tally t = RunThinks(f, s, nBase, 8);
@@ -690,13 +691,13 @@ TEST_CASE("quests: Baal AI with four candidates and monsters in the node tables"
 
     // A dead player's own node scores 0; a bone wall (monstats threat 1) hung on a player's node list
     // as its summons hang scores 0 too (sRiskAssignmentBaal returns 0 for threat <= 1).
-    D2UnitStrc * pDead = aMore[0]->pUnit;
-    const uint32_t eDeadMode = pDead->eAnimMode.eMonsterMode;
-    pDead->eAnimMode.eMonsterMode = 0;  // PLAYERMODE Death
-    D2UnitStrc * pWall = f.Spawn(344, -3, 3, 0x5a003);
+    UNIT * pDead = aMore[0]->pUnit;
+    const uint32_t eDeadMode = pDead->eAnimMode.ePlayerMode;
+    pDead->eAnimMode.ePlayerMode = PMODE_DEATH;  // PLAYERMODE Death
+    UNIT * pWall = f.Spawn(344, -3, 3, 0x5a003);
     if (pWall) {
-        D2Game::GAME::Targets::CreateUnitNode(f.Game(), pWall, nullptr, V(aMore[1]->pUnit->nNodeTableIndex));
-        CHECK(V(pWall->nNodeTableIndex) == V(aMore[1]->pUnit->nNodeTableIndex));
+        D2Game::GAME::Targets::CreateUnitNode(f.Game(), pWall, nullptr, V(aMore[1]->pUnit->nListNo));
+        CHECK(V(pWall->nListNo) == V(aMore[1]->pUnit->nListNo));
         CHECK(MonStats(344)->threat <= 1);
     }
     t = RunThinks(f, s, 0x5a100, 12);
@@ -705,20 +706,20 @@ TEST_CASE("quests: Baal AI with four candidates and monsters in the node tables"
         D2Game::GAME::Targets::UnitFreeUnitNodes(f.Game(), pWall);
         f.Free(pWall);
     }
-    pDead->eAnimMode.eMonsterMode = eDeadMode;
+    pDead->eAnimMode.ePlayerMode = eDeadMode;
 
     // A monster in table 8 (same act) is one more candidate, and beside Baal it outscores the far
     // players; one in table 9 beside Baal is the secondary the path test may swap in.
     REQUIRE(f.Game()->pUnitNodes[8] == nullptr);
     REQUIRE(f.Game()->pUnitNodes[9] == nullptr);
     s.nDx = 12;
-    D2UnitStrc * pM8 = SpawnAt(f, MonsterUnitSkeleton1, 15, 0, 0x5a001);
-    D2UnitStrc * pM9 = SpawnAt(f, MonsterUnitSkeleton1, 12, 3, 0x5a002);
+    UNIT * pM8 = SpawnAt(f, MonsterUnitSkeleton1, 15, 0, 0x5a001);
+    UNIT * pM9 = SpawnAt(f, MonsterUnitSkeleton1, 12, 3, 0x5a002);
     REQUIRE((pM8 && pM9));
     D2Game::GAME::Targets::AddNodeToTable(f.Game(), pM8, nullptr, 8);
     D2Game::GAME::Targets::AddNodeToTable(f.Game(), pM9, nullptr, 9);
-    CHECK(V(pM8->nNodeTableIndex) == 8);
-    CHECK(V(pM9->nNodeTableIndex) == 9);
+    CHECK(V(pM8->nListNo) == 8);
+    CHECK(V(pM9->nListNo) == 9);
     t = RunThinks(f, s, 0x5b000, 16);
     CHECK(t.nMisfits == 0);
     // only the secondary left: the players far off, the table-9 monster within 5 of Baal, so the
@@ -741,7 +742,7 @@ TEST_CASE("quests: Baal AI with no target in its act it idles, wanders off a cro
     int nTentacle = 0;
     int nIdle = 0;
     for (uint32_t i = 0; i < 40; i++) {
-        D2UnitStrc * pBaal = f.Spawn(kBaalCrab, 5, 0, 0x5d000 + i * 131u);
+        UNIT * pBaal = f.Spawn(kBaalCrab, 5, 0, 0x5d000 + i * 131u);
         if (!pBaal) {
             continue;
         }
@@ -766,7 +767,7 @@ TEST_CASE("quests: Baal AI with no target in its act it idles, wanders off a cro
 
     // a 0x40 cell under Baal's spot: CheckCollisionBlockPlayerType answers and the action is 4
     for (uint32_t i = 0; i < 4; i++) {
-        D2UnitStrc * pBaal = f.Spawn(kBaalCrab, 5, 0, 0x5d900 + i);
+        UNIT * pBaal = f.Spawn(kBaalCrab, 5, 0, 0x5d900 + i);
         if (!pBaal) {
             continue;
         }
@@ -809,7 +810,7 @@ TEST_CASE("quests: Baal AI IsUnitInRange takes the same act within 0x3fc") {
     Field f(1, "q3baal7");
     UnitScope tScope;
     REQUIRE(f.Ok());
-    D2UnitStrc * pBaal = f.Spawn(kBaalCrab, 5, 0, 0x5f001);
+    UNIT * pBaal = f.Spawn(kBaalCrab, 5, 0, 0x5f001);
     REQUIRE(pBaal);
     CHECK(Baal::IsUnitInRange(pBaal, (int *)f.Player()) == 1);
     const uint8_t nAct = V(pBaal->nAct);
@@ -823,10 +824,10 @@ TEST_CASE("quests: Baal AI CountLivingMinions counts the living others only") {
     Field f(1, "q3baal8");
     UnitScope tScope;
     REQUIRE(f.Ok());
-    D2UnitStrc * pBaal = f.Spawn(kBaalCrab, 5, 0, 0x5f101);
-    D2UnitStrc * pOther = f.Spawn(MonsterUnitSkeleton1, -3, 0, 0x5f102);
+    UNIT * pBaal = f.Spawn(kBaalCrab, 5, 0, 0x5f101);
+    UNIT * pOther = f.Spawn(MonsterUnitSkeleton1, -3, 0, 0x5f102);
     REQUIRE((pBaal && pOther));
-    D2UnitStrc * pSelf = pBaal;
+    UNIT * pSelf = pBaal;
     int n = 0;
     Baal::CountLivingMinions(pBaal, &pSelf, &n);  // itself
     CHECK(n == 0);
@@ -835,7 +836,7 @@ TEST_CASE("quests: Baal AI CountLivingMinions counts the living others only") {
     Baal::CountLivingMinions(pOther, &pSelf, &n);
     CHECK(n == 1);
     const uint32_t eMode = Mode(pOther);
-    pOther->eAnimMode.eMonsterMode = 0;  // Death
+    pOther->eAnimMode.eMonsterMode = MMODE_DEATH;  // Death
     Baal::CountLivingMinions(pOther, &pSelf, &n);
     CHECK(n == 1);
     pOther->eAnimMode.eMonsterMode = eMode;
@@ -847,7 +848,7 @@ TEST_CASE("quests: Baal AI ExecuteAction's fallbacks, the idle delay by difficul
     UnitScope tScope;
     REQUIRE(f.Ok());
     ::SGAMEDATA * pGame = f.Game();
-    D2UnitStrc * pBaal = f.Spawn(kBaalCrab, 5, 0, 0x5f201);
+    UNIT * pBaal = f.Spawn(kBaalCrab, 5, 0, 0x5f201);
     REQUIRE(pBaal);
     // no unit: no monstats row, nothing happens
     const size_t nUnits = UnitsOfType(UNIT_MISSILE).size();
@@ -855,29 +856,29 @@ TEST_CASE("quests: Baal AI ExecuteAction's fallbacks, the idle delay by difficul
     CHECK(UnitsOfType(UNIT_MISSILE).size() == nUnits);
     // 8 without a target becomes 0: PlanNextAiMove(5)
     Baal::ExecuteAction(pGame, pBaal, AiOf(pBaal), nullptr, 8, nullptr);
-    CHECK(Mode(pBaal) == 1);
+    CHECK(Mode(pBaal) == MMODE_NEUTRAL);
     CHECK(D2Game::GAME::Event::GetTimerFrame(pGame, pBaal, kAiThinkTimer) == pGame->dwGameFrame + 5);
     // 1: 35 frames on normal, 15 on nightmare, 5 on hell
-    const uint8_t nDiff = V(pGame->nDifficulty);
+    const uint8_t nDiff = V(pGame->bDifficultyLevel);
     const int kDelay[3] = {35, 15, 5};
     for (int d = 0; d < 3; d++) {
-        pGame->nDifficulty = (decltype(pGame->nDifficulty))d;
+        pGame->bDifficultyLevel = (decltype(pGame->bDifficultyLevel))d;
         Baal::ExecuteAction(pGame, pBaal, AiOf(pBaal), f.Player(), 1, nullptr);
         CHECK(D2Game::GAME::Event::GetTimerFrame(pGame, pBaal, kAiThinkTimer) == pGame->dwGameFrame + (uint32_t)kDelay[d]);
     }
-    pGame->nDifficulty = (decltype(pGame->nDifficulty))nDiff;
+    pGame->bDifficultyLevel = (decltype(pGame->bDifficultyLevel))nDiff;
     // 8 at a player whose mana is above its life: Skill7 when the row has one
-    D2UnitStrc * pPl = f.Player();
+    UNIT * pPl = f.Player();
     const int nMana = Stats::GetMaxManaFromUnit(pPl);
-    Stats::SetUnitStat(pPl, UNITSTAT_maxmana, (Stats::GetMaxLifeFromUnit(pPl) + (64 << 8)), 0);
-    REQUIRE(Stats::GetMaxManaFromUnit(pPl) > Stats::GetMaxLifeFromUnit(pPl));
+    Stats::SetUnitStat(pPl, STATS_MAXMANA, (Stats::StatsGetCurrentMaxHP(pPl) + (64 << 8)), 0);
+    REQUIRE(Stats::GetMaxManaFromUnit(pPl) > Stats::StatsGetCurrentMaxHP(pPl));
     Baal::ExecuteAction(pGame, pBaal, AiOf(pBaal), pPl, 8, nullptr);
     CHECK(ModeFits(kBaalCrab, pPl, 8, Mode(pBaal)));
-    Stats::SetUnitStat(pPl, UNITSTAT_maxmana, nMana, 0);
+    Stats::SetUnitStat(pPl, STATS_MAXMANA, nMana, 0);
     f.Free(pBaal);
 
     // 14 on Uber Baal: Skill5 straight at the target's spot, no free-spot search
-    D2UnitStrc * pUber = f.Spawn(kUberBaal, 6, 0, 0x5f202);
+    UNIT * pUber = f.Spawn(kUberBaal, 6, 0, 0x5f202);
     REQUIRE(pUber);
     Baal::ExecuteAction(pGame, pUber, AiOf(pUber), pPl, 14, nullptr);
     CHECK(Mode(pUber) == (uint32_t)MonStats(kUberBaal)->aSkMode[4]);
@@ -890,13 +891,13 @@ TEST_CASE("quests: Baal AI only one clone at a time, and a clone without a livin
     UnitScope tScope;
     REQUIRE(f.Ok());
     ::SGAMEDATA * pGame = f.Game();
-    D2UnitStrc * pBaal = f.Spawn(kBaalCrab, 6, 0, 0x5f301);
+    UNIT * pBaal = f.Spawn(kBaalCrab, 6, 0, 0x5f301);
     REQUIRE(pBaal);
     D2AiGeneralStrc * pAi = AiOf(pBaal);
     Baal::ExecuteAction(pGame, pBaal, pAi, f.Player(), 15, nullptr);
-    std::vector<D2UnitStrc *> aClones;
-    for (D2UnitStrc * p : UnitsOfType(UNIT_MONSTER)) {
-        if ((int)p->nClassId == kBaalClone && !tScope.tBefore.count(std::make_pair((int)UNIT_MONSTER, p->nUnitGUID))) {
+    std::vector<UNIT *> aClones;
+    for (UNIT * p : UnitsOfType(UNIT_MONSTER)) {
+        if ((int)p->nClassId == kBaalClone && !tScope.tBefore.count(std::make_pair((int)UNIT_MONSTER, p->dwId))) {
             aClones.push_back(p);
         }
     }
@@ -905,20 +906,20 @@ TEST_CASE("quests: Baal AI only one clone at a time, and a clone without a livin
         const int nCount = V(pAi->nArgs[1]);
         Baal::ExecuteAction(pGame, pBaal, pAi, f.Player(), 15, nullptr);
         int nNow = 0;
-        for (D2UnitStrc * p : UnitsOfType(UNIT_MONSTER)) {
-            nNow += (int)p->nClassId == kBaalClone && !tScope.tBefore.count(std::make_pair((int)UNIT_MONSTER, p->nUnitGUID)) ? 1 : 0;
+        for (UNIT * p : UnitsOfType(UNIT_MONSTER)) {
+            nNow += (int)p->nClassId == kBaalClone && !tScope.tBefore.count(std::make_pair((int)UNIT_MONSTER, p->dwId)) ? 1 : 0;
         }
         CHECK(nNow == 1);
         CHECK(V(pAi->nArgs[1]) == nCount);
         CHECK(D2Game::GAME::Event::GetTimerFrame(pGame, pBaal, kAiThinkTimer) == pGame->dwGameFrame + 5);
 
         // the clone's think with a living owner: actions 7, 9, 14, 15 become 2, so never a tentacle
-        D2UnitStrc * pClone = aClones[0];
+        UNIT * pClone = aClones[0];
         for (int i = 0; i < 12; i++) {
             D2AiParamStrc tParam = Param(pClone);
             Baal::ThinkBaalCrabClone(pGame, pClone, &tParam);
-            CHECK(Mode(pClone) != 9);
-            pClone->eAnimMode.eMonsterMode = 1;
+            CHECK(Mode(pClone) != MMODE_SKILL2);
+            pClone->eAnimMode.eMonsterMode = MMODE_NEUTRAL;
         }
         // the owner dead (UNITFLAG_ISDEAD): KillMonster on the clone
         pBaal->eUnitFlags |= UNITFLAG_ISDEAD;
@@ -931,7 +932,7 @@ TEST_CASE("quests: Baal AI only one clone at a time, and a clone without a livin
     }
 
     // a clone with no owner at all dies on its first think
-    D2UnitStrc * pLone = f.Spawn(kBaalClone, -5, 0, 0x5f302);
+    UNIT * pLone = f.Spawn(kBaalClone, -5, 0, 0x5f302);
     REQUIRE(pLone);
     D2AiParamStrc tParam = Param(pLone);
     Baal::ThinkBaalCrabClone(pGame, pLone, &tParam);

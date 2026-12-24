@@ -158,12 +158,12 @@
         "GetPlayerUnitUI",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "sSetActiveAct"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "eD2LevelId"
       ],
       "dh": "2b33107b"
@@ -482,7 +482,7 @@
         "GetTickCount"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "ce43984c",
       "paramStorage": [
@@ -545,7 +545,7 @@
       "namespace": "D2Client::UI::QuestLog",
       "calledFunctions": [
         "sGetDrawPosition",
-        "GetUIFlag",
+        "UIVisible",
         "GetResolutionMode"
       ],
       "usedTypes": [
@@ -608,7 +608,7 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "2d480bba",
       "paramStorage": [
@@ -633,7 +633,7 @@
         "IsPlayerDead",
         "SetUIFlag",
         "DrawGetTypeOfBorder",
-        "GetUIFlag",
+        "UIVisible",
         "memset",
         "sGetDrawPosition",
         "GetDC6BlockFromGfxData",
@@ -715,7 +715,7 @@
         "ClearMissileFlagCallbackMissile527"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "d15c3faf",
       "paramStorage": [
@@ -751,7 +751,7 @@
         "FindQuestIndexById",
         "SetUIFlag",
         "SelectQuestByIndex",
-        "GetUIFlag",
+        "UIVisible",
         "CheckExpansion",
         "InvSetItemDescHighlight",
         "ShowEndGameCutscene",
@@ -925,7 +925,7 @@
         "FindServerSideUnit"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "23a695f3"
     },
@@ -946,7 +946,7 @@
       ],
       "usedTypes": [
         "D2SeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -1056,7 +1056,7 @@
         "IsPlayerDead",
         "FreeQuestImages",
         "SetUIFlag",
-        "GetUIFlag",
+        "UIVisible",
         "InvGetItemDescDirtyFlag",
         "CloseQuestLogWeird",
         "LoadQuestimages",
@@ -1123,7 +1123,7 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -1216,7 +1216,7 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "3e51fb6c",
       "paramStorage": [
@@ -1281,7 +1281,7 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "uint32_t"
       ],
       "dh": "34818458",

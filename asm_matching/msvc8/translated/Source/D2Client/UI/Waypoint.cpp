@@ -186,13 +186,13 @@ D2_INLINE void __stdcall SendClosePacket() {
       return;
     }
 
-    D2UnitStrc* pPlayerUnit_lcl = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pPlayerUnit_lcl = UNIT::Player::GetPlayerUnitUI();
     if (!pPlayerUnit_lcl) {
       return;
     }
 
     pPlayerUnit_lcl = UNIT::Player::GetPlayerUnitUI();
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pPlayerUnit_lcl);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pPlayerUnit_lcl);
     if (!pRoom) {
       return;
     }
@@ -290,7 +290,7 @@ void __stdcall PopulateList() {
     NoOtherWaypointAvailableBool = 0;
     eD2LevelId eCurrentLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(D2Common::Units::UnitGetRoom(UNIT::Player::GetPlayerUnitUI()));
     for (int i = 0; i < (int)_countof(gaWaypointListEntries); ++i) {
-      gaWaypointListEntries[i].eLevelId = LEVEL_None;
+      gaWaypointListEntries[i].eLevelId = LEVEL_ID_NONE;
       gaWaypointListEntries[i].bActivated = 0;
     }
 
@@ -303,7 +303,7 @@ void __stdcall PopulateList() {
       gaWaypointVisited[WaypointCurrentSelectedAct].bInitialized = 1;
       for (int eLevel = gaWaypointVisited[WaypointCurrentSelectedAct].eFirstLevel; eLevel <= (int)gaWaypointVisited[WaypointCurrentSelectedAct].eLastLevel; ++eLevel) {
         int16_t nWaypointId;
-        if (D2Common::Waypoints::FindWaypointIdByLevelId(eLevel, &nWaypointId)) {
+        if (D2Common::Waypoints::WaypointRecordConvertLevelId(eLevel, &nWaypointId)) {
           uint8_t nWaypoint = (uint8_t)nWaypointId;
           if (gaWaypointVisited[WaypointCurrentSelectedAct].nMinWaypoint == 0xff) {
             gaWaypointVisited[WaypointCurrentSelectedAct].nMinWaypoint = nWaypoint;
@@ -316,7 +316,7 @@ void __stdcall PopulateList() {
 
     for (int i = gaWaypointVisited[WaypointCurrentSelectedAct].nMinWaypoint; i <= gaWaypointVisited[WaypointCurrentSelectedAct].nMaxWaypoint; ++i) {
       uint16_t nWaypointId = (uint16_t)i;
-      if (D2Common::Waypoints::CheckWaypoint(D2Client::Waypoint::pWaypoint, nWaypointId)) {
+      if (D2Common::Waypoints::WaypointRecordTestFlag(D2Client::Waypoint::pWaypoint, nWaypointId)) {
         eD2LevelId eLevel;
         if (D2Common::Waypoints::FindLevelIdByWaypointId(nWaypointId, &eLevel)) {
           gaWaypointListEntries[MaximumAmountOfWaypointInSelectedAct].eLevelId = eLevel;
@@ -341,16 +341,16 @@ void __stdcall PopulateList() {
 }
 
 void __stdcall SetWaypointAreaToPlayerAct() {
-    D2RoomStrc* pRoom;
+    ROOM* pRoom;
     eD2LevelId eLevel;
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pUnit = UNIT::Player::GetPlayerUnitUI();
     if (pUnit) {
       eAct eActNo;
       pRoom = D2Common::Units::UnitGetRoom(pUnit);
       if (pRoom) {
         eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-        if (eLevel != LEVEL_None) {
-          eActNo = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
+        if (eLevel != LEVEL_ID_NONE) {
+          eActNo = D2Common::Drlg::DrlgGetActNum(eLevel);
           sSetWaypointArea((uint32_t)eActNo);
           PopulateList();
           return;
@@ -375,13 +375,13 @@ void __stdcall DrawWaypoint() {
     memset(&sGfxData, 0, sizeof(sGfxData));
     sGfxData.pDC6 = WaypointWayGateBackGround;
     sGfxData.nDirection = 0;
-    sGfxData.nFrameNumber = 0;
+    sGfxData.dwCel = 0;
     D2gfx::D2GFX::DrawImage(&sGfxData, Inv::gnPanelOffsetX, Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0xe0, -1, DRAW_SOLID, nullptr);
-    sGfxData.nFrameNumber = 1;
+    sGfxData.dwCel = 1;
     D2gfx::D2GFX::DrawImage(&sGfxData, Inv::gnPanelOffsetX + 0x100, Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0xe0, -1, DRAW_SOLID, nullptr);
-    sGfxData.nFrameNumber = 2;
+    sGfxData.dwCel = 2;
     D2gfx::D2GFX::DrawImage(&sGfxData, Inv::gnPanelOffsetX, Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x30, -1, DRAW_SOLID, nullptr);
-    sGfxData.nFrameNumber = 3;
+    sGfxData.dwCel = 3;
     D2gfx::D2GFX::DrawImage(&sGfxData, Inv::gnPanelOffsetX + 0x100, Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x30, -1, DRAW_SOLID, nullptr);
     int nMouseX = Cursor::GetMouseX();
     int nMouseY = Cursor::GetMouseY();
@@ -408,7 +408,7 @@ void __stdcall DrawWaypoint() {
 
     for (int nAct = 0; nAct < nActCount; ++nAct) {
       if (nAct == WaypointCurrentSelectedAct) {
-        sGfxData.nFrameNumber = nAct * 2;
+        sGfxData.dwCel = nAct * 2;
       } else {
         uint8_t bUnlocked = 1;
         switch (nAct) {
@@ -441,14 +441,14 @@ void __stdcall DrawWaypoint() {
           continue;
         }
 
-        sGfxData.nFrameNumber = nAct * 2 + 1;
+        sGfxData.dwCel = nAct * 2 + 1;
       }
 
       D2gfx::D2GFX::DrawImage(&sGfxData, anTabX[nAct] + Inv::gnPanelOffsetX, nTabYOffset - Inv::gnPanelOffsetY + 0x21, -1, DRAW_SOLID, nullptr);
     }
 
     sGfxData.pDC6 = ui::GetBuySellBtnDC6();
-    sGfxData.nFrameNumber = 10 + (gbWaypointButtonPressed != 0);
+    sGfxData.dwCel = 10 + (gbWaypointButtonPressed != 0);
     D2gfx::D2GFX::DrawImage(&sGfxData, Inv::gnPanelOffsetX + 0x111, 0x1a1 - Inv::gnPanelOffsetY, -1, DRAW_SOLID, nullptr);
     eD2LevelId eCurrentLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(D2Common::Units::UnitGetRoom(UNIT::Player::GetPlayerUnitUI()));
     sGfxData.pDC6 = WaypointWaygateIcons;
@@ -456,9 +456,9 @@ void __stdcall DrawWaypoint() {
       int nColor;
       if (gaWaypointListEntries[nRow].bActivated) {
         if (gaWaypointListEntries[nRow].eLevelId == eCurrentLevel) {
-          sGfxData.nFrameNumber = ClickingDownOnWaypointEntry == nRow;
+          sGfxData.dwCel = ClickingDownOnWaypointEntry == nRow;
         } else {
-          sGfxData.nFrameNumber = 3 + (ClickingDownOnWaypointEntry == nRow);
+          sGfxData.dwCel = 3 + (ClickingDownOnWaypointEntry == nRow);
         }
 
         D2gfx::D2GFX::DrawImage(&sGfxData, gaWaypointRowLayout[nRow].nIconX + Inv::gnPanelOffsetX, gaWaypointRowLayout[nRow].nIconY - Inv::gnPanelOffsetY, -1, DRAW_SOLID, nullptr);
@@ -473,7 +473,7 @@ void __stdcall DrawWaypoint() {
 
       if (gaWaypointListEntries[nRow].eLevelId == eCurrentLevel) {
         nColor = 3;
-        sGfxData.nFrameNumber = 0;
+        sGfxData.dwCel = 0;
         D2gfx::D2GFX::DrawImage(&sGfxData, gaWaypointRowLayout[nRow].nIconX + Inv::gnPanelOffsetX, gaWaypointRowLayout[nRow].nIconY - Inv::gnPanelOffsetY, -1, DRAW_SOLID, nullptr);
       }
 
@@ -481,33 +481,33 @@ void __stdcall DrawWaypoint() {
     }
 
     if (IsOnCloseButton(nMouseX, nMouseY)) {
-      uint16_t* pwszText = D2Lang::StrTable::strtable::GetLocaleString(0x1022);
+      uint16_t* pwszText = D2Lang::StrTable::strtable::StrGetStringByIndex(0x1022);
       int nWidth = D2Win::Src::D2WinFont::DrawText0(pwszText);
       D2gfx::D2GFX::DrawSolidRectEx(Inv::gnPanelOffsetX - nWidth / 2 + 0x11f, 0x172 - Inv::gnPanelOffsetY, nWidth / 2 + Inv::gnPanelOffsetX + 0x126, 0x183 - Inv::gnPanelOffsetY, 0, DRAW_LESSTRANSPARENT);
       D2Win::Src::D2WinFont::D2WinFontDrawText(pwszText, Inv::gnPanelOffsetX - nWidth / 2 + 0x124, 0x181 - Inv::gnPanelOffsetY, 0, 0);
     }
 
     if (!NoOtherWaypointAvailableBool) {
-      uint16_t* pwszText = D2Lang::StrTable::strtable::GetLocaleString(0xf97);
+      uint16_t* pwszText = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf97);
       int nWidth = D2Win::Src::D2WinFont::DrawText0(pwszText);
       D2Win::Src::D2WinFont::D2WinFontDrawText(pwszText, Inv::gnPanelOffsetX - nWidth / 2 + 0xa0, 0x30 - Inv::gnPanelOffsetY, 0, 0);
     } else {
-      uint16_t* pwszText = D2Lang::StrTable::strtable::GetLocaleString(0xf96);
+      uint16_t* pwszText = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf96);
       int nWidth = D2Win::Src::D2WinFont::DrawText0(pwszText);
       D2Win::Src::D2WinFont::D2WinFontDrawText(pwszText, Inv::gnPanelOffsetX - nWidth / 2 + 0xa0, 0x30 - Inv::gnPanelOffsetY, 0, 0);
     }
 }
 
 // 1.14d mac: 000fbd00
-void __stdcall InputWaypointTravel(D2UIMouseMsgStrc * pMsg) {
-    if (!((pMsg->uMsg != 0x102 || pMsg->nWParam != 9) && (pMsg->uMsg != 0x104 || pMsg->nWParam != 0x73))) {
+void __stdcall InputWaypointTravel(PARAMS * pMsg) {
+    if (!((pMsg->message != 0x102 || pMsg->wparam != 9) && (pMsg->message != 0x104 || pMsg->wparam != 0x73))) {
       return;
     }
     SendClosePacket();
 
     ui::SetUIFlag(UI_WAYPOINT, UI_RESET, 1);
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
@@ -516,13 +516,13 @@ void __stdcall SendOpenPacket() {
       return;
     }
 
-    D2UnitStrc* pPlayerUnit_lcl = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pPlayerUnit_lcl = UNIT::Player::GetPlayerUnitUI();
     if (!pPlayerUnit_lcl) {
       return;
     }
 
     pPlayerUnit_lcl = UNIT::Player::GetPlayerUnitUI();
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pPlayerUnit_lcl);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pPlayerUnit_lcl);
     if (!pRoom) {
       return;
     }
@@ -533,7 +533,7 @@ void __stdcall SendOpenPacket() {
 
 // 1.14d mac: 000fbd71
 void __fastcall Init(uint8_t * pPacket) {
-    D2RoomStrc* pRoom;
+    ROOM* pRoom;
     eD2LevelId eLevel;
     DWORD dwUiResult;
     dwUiResult = ui::SetUIFlag(UI_WAYPOINT, UI_SET, 1);
@@ -542,15 +542,15 @@ void __fastcall Init(uint8_t * pPacket) {
     }
 
     GAME::Game::UIResetInputState();
-    D2UnitStrc* pUnit;
+    ::UNIT* pUnit;
     pUnit = UNIT::Player::GetPlayerUnitUI();
     if (pUnit) {
       eAct neAct;
       pRoom = D2Common::Units::UnitGetRoom(pUnit);
       if (pRoom) {
         eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-        if (eLevel != LEVEL_None) {
-          neAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
+        if (eLevel != LEVEL_ID_NONE) {
+          neAct = D2Common::Drlg::DrlgGetActNum(eLevel);
           sSetWaypointArea((uint32_t)neAct);
           goto apply_waypoint_packet;
         }
@@ -566,10 +566,10 @@ void __fastcall Init(uint8_t * pPacket) {
     PopulateList();
 }
 
-void __stdcall InputWaypointMouseUp(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputWaypointMouseUp(PARAMS * pMsg) {
     // The cursor taken apart from the raw LPARAM. codegen-chosen: raw lParam words
-    int nMouseX = (uint16_t)pMsg->uLParam.nLParam;
-    int nMouseY = (uint16_t)((uint32_t)pMsg->uLParam.nLParam >> 16);
+    int nMouseX = (uint16_t)pMsg->lparam.nLParam;
+    int nMouseY = (uint16_t)((uint32_t)pMsg->lparam.nLParam >> 16);
     if (MiniPanel::WaypointIsMouseInMiniPanel()) {
       return;
     }
@@ -583,8 +583,8 @@ void __stdcall InputWaypointMouseUp(D2UIMouseMsgStrc * pMsg) {
           SendClosePacket();
         }
       } else if (ClickingDownOnWaypointEntry != -1 && ClickingDownOnWaypointEntry == sGetWaypointIndexFromMouse(nMouseX, nMouseY)) {
-        pMsg->bHandled = 1;
-        pMsg->dwResult = 0;
+        pMsg->useresult = 1;
+        pMsg->result = 0;
         Storm::SMsgBreakHandlerChain(pMsg);
         GAME::Msg::D2GSSendIntInt(0x49, D2Client::Waypoint::nWaypointSignature, gaWaypointListEntries[ClickingDownOnWaypointEntry].eLevelId);
         D2Client::Waypoint::bNeedAllocation = true;
@@ -592,17 +592,17 @@ void __stdcall InputWaypointMouseUp(D2UIMouseMsgStrc * pMsg) {
         gbWaypointButtonPressed = 0;
         ClickingDownOnWaypointEntry = -1;
         ui::SetUIFlag(UI_WAYPOINT, UI_RESET, 0);
-        Sound::SoundPlaySound(SOUND_HEAVY_RUN_DIRT_3, nullptr, 0, 0, 0);
-        pMsg->bHandled = 1;
-        pMsg->dwResult = 0;
+        Sound::SoundPlaySound(ESOUND_HEAVY_RUN_DIRT_3, nullptr, 0, 0, 0);
+        pMsg->useresult = 1;
+        pMsg->result = 0;
         Storm::SMsgBreakHandlerChain(pMsg);
         return;
       }
 
       gbWaypointButtonPressed = 0;
       ClickingDownOnWaypointEntry = -1;
-      pMsg->bHandled = 1;
-      pMsg->dwResult = 0;
+      pMsg->useresult = 1;
+      pMsg->result = 0;
       Storm::SMsgBreakHandlerChain(pMsg);
     } else {
       gbWaypointButtonPressed = 0;
@@ -611,9 +611,9 @@ void __stdcall InputWaypointMouseUp(D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 000fc1e0
-void __stdcall InputWaypointMouseDown(D2UIMouseMsgStrc * pMsg) {
-    int32_t nMouseX = pMsg->uLParam.sMousePos.nMouseX;
-    int32_t nMouseY = pMsg->uLParam.sMousePos.nMouseY;
+void __stdcall InputWaypointMouseDown(PARAMS * pMsg) {
+    int32_t nMouseX = pMsg->lparam.sMousePos.nMouseX;
+    int32_t nMouseY = pMsg->lparam.sMousePos.nMouseY;
     if (MiniPanel::WaypointIsMouseInMiniPanel()) {
       return;
     }
@@ -630,30 +630,30 @@ void __stdcall InputWaypointMouseDown(D2UIMouseMsgStrc * pMsg) {
     int32_t nAct = sGetActIndexFromMouse(nMouseX, nMouseY);
     if (nAct != -1) {
       if (nAct != WaypointCurrentSelectedAct) {
-        Sound::SoundPlaySound(SOUND_CURSOR_SWITCH, nullptr, 0, 0, 0);
+        Sound::SoundPlaySound(ESOUND_CURSOR_SWITCH, nullptr, 0, 0, 0);
       }
 
       sSetWaypointArea(nAct);
       PopulateList();
-      pMsg->bHandled = 1;
-      pMsg->dwResult = 0;
+      pMsg->useresult = 1;
+      pMsg->result = 0;
       Storm::SMsgBreakHandlerChain(pMsg);
     }
 
     ClickingDownOnWaypointEntry = -1;
     if (IsOnCloseButton(nMouseX, nMouseY)) {
       gbWaypointButtonPressed = 1;
-      Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
+      Sound::SoundPlaySound(ESOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
     } else {
       ClickingDownOnWaypointEntry = sGetWaypointIndexFromMouse(nMouseX, nMouseY);
       if (ClickingDownOnWaypointEntry != -1) {
-        Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
+        Sound::SoundPlaySound(ESOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
       }
     }
 
-    if (pMsg->uLParam.sMousePos.nMouseX <= ui::ScreenSizeX && HIWORD(pMsg->uLParam.nLParam) <= Inv::ScreenSizeY - 0x31) { // steer-ok: windef.h HIWORD
-      pMsg->bHandled = 1;
-      pMsg->dwResult = 0;
+    if (pMsg->lparam.sMousePos.nMouseX <= ui::ScreenSizeX && HIWORD(pMsg->lparam.nLParam) <= Inv::ScreenSizeY - 0x31) { // steer-ok: windef.h HIWORD
+      pMsg->useresult = 1;
+      pMsg->result = 0;
       Storm::SMsgBreakHandlerChain(pMsg);
     }
 }

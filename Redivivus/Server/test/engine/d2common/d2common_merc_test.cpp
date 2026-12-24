@@ -11,6 +11,7 @@
 #include "Source/D2Common/Merc.h"
 #include "Source/D2Common/Skills/Skills.h"
 #include "Source/D2Lang/D2Lang.h"
+#include "Source/D2Headers/D2OriginalModes.h"
 
 #include <string.h>
 
@@ -55,14 +56,14 @@ D2MercRolledStatsStrc Roll(int nSeed, int nClass, int nDifficulty, uint32_t * pR
 }
 
 D2HirelingTxt * Hireling(int nRow) {
-    return D2Common::ITEMS::Items::sgptDataTable->pTxtHireling + nRow;
+    return D2Common::ITEMS::Items::sgptDataTable->ptHirelingStats + nRow;
 }
 
 // The current skill of a monster, put back when done.
 struct CurrentSkill {
-    D2UnitStrc * pUnit;
+    UNIT * pUnit;
     D2SkillStrc * pSaved;
-    CurrentSkill(D2UnitStrc * p, D2SkillStrc * pSkill) : pUnit(p), pSaved(D2Common::Units::GetCurrentSkill(p)) {
+    CurrentSkill(UNIT * p, D2SkillStrc * pSkill) : pUnit(p), pSaved(D2Common::Units::GetCurrentSkill(p)) {
         D2Common::Units::SetCurrentSkill(p, pSkill);
     }
     ~CurrentSkill() { D2Common::Units::SetCurrentSkill(pUnit, pSaved); }
@@ -214,9 +215,9 @@ TEST_CASE("d2common: merc type strings and the hireling act by class or name") {
     CHECK(Merc::GetMercTypeString(0) == nullptr);
     CHECK(Merc::GetMercTypeString(9) == nullptr);
     CHECK(Merc::GetMercTypeString((uint32_t)-1) == nullptr);
-    CHECK(Merc::GetMercTypeString(1) == D2Lang::StrTable::strtable::GetLocaleString(0xd2b));
-    CHECK(Merc::GetMercTypeString(3) == D2Lang::StrTable::strtable::GetLocaleString(0x2b52));
-    CHECK(Merc::GetMercTypeString(8) == D2Lang::StrTable::strtable::GetLocaleString(0xd2f));
+    CHECK(Merc::GetMercTypeString(1) == D2Lang::StrTable::strtable::StrGetStringByIndex(0xd2b));
+    CHECK(Merc::GetMercTypeString(3) == D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b52));
+    CHECK(Merc::GetMercTypeString(8) == D2Lang::StrTable::strtable::StrGetStringByIndex(0xd2f));
     CHECK(Merc::GetMercTypeString(8) != nullptr);
     // hireling.txt Class: roguehire 271 act 1, act2hire 338 act 2, act3hire 359 act 3, act5hire2 561 act 5.
     CHECK(Merc::GetMercAct(1, 271, 0) == 0);
@@ -227,7 +228,7 @@ TEST_CASE("d2common: merc type strings and the hireling act by class or name") {
     // Not a hireling class: by the name id range instead (the first act 2 row), else act 1.
     D2HirelingTxt * pAct2 = Hireling(24);
     REQUIRE(pAct2->act == 2);
-    const uint16_t nName = pAct2->nNameFirst;
+    const uint16_t nName = pAct2->wNameFirst;
     CHECK(Merc::GetMercAct(0, 0, nName) == 1);
     CHECK(Merc::GetMercAct(1, 0, 0) == 0);
 }
@@ -235,30 +236,30 @@ TEST_CASE("d2common: merc type strings and the hireling act by class or name") {
 TEST_CASE("d2common: revive cost is level^2 / 2 * 15, at most 50000") {
     D2C_REQUIRE_WORLD();
     D2cScope tScope;
-    D2UnitStrc * pUnit = D2cSpawnMonster(271, 0, 0);
+    UNIT * pUnit = D2cSpawnMonster(271, 0, 0);
     REQUIRE(pUnit != nullptr);
-    const int32_t nLevel = D2cStat(pUnit, UNITSTAT_level);
-    SE::SetUnitStat(pUnit, UNITSTAT_level, 10, 0);
+    const int32_t nLevel = D2cStat(pUnit, STATS_LEVEL);
+    SE::SetUnitStat(pUnit, STATS_LEVEL, 10, 0);
     CHECK(Merc::GetReviveCost(pUnit) == 750);
-    SE::SetUnitStat(pUnit, UNITSTAT_level, 11, 0);
+    SE::SetUnitStat(pUnit, STATS_LEVEL, 11, 0);
     CHECK(Merc::GetReviveCost(pUnit) == 60 * 15);  // 121 / 2 = 60
-    SE::SetUnitStat(pUnit, UNITSTAT_level, 81, 0);
+    SE::SetUnitStat(pUnit, STATS_LEVEL, 81, 0);
     CHECK(Merc::GetReviveCost(pUnit) == 49200);
-    SE::SetUnitStat(pUnit, UNITSTAT_level, 82, 0);
+    SE::SetUnitStat(pUnit, STATS_LEVEL, 82, 0);
     CHECK(Merc::GetReviveCost(pUnit) == 50000);
-    SE::SetUnitStat(pUnit, UNITSTAT_level, nLevel, 0);
+    SE::SetUnitStat(pUnit, STATS_LEVEL, nLevel, 0);
 }
 
 TEST_CASE("d2common: RollMercStats picks a hireling.txt row and levels it to the buyer") {
     D2C_REQUIRE_WORLD();
     D2cScope tScope;
-    D2UnitStrc * pBuyer = D2cSpawnMonster(0, 0, 0);
+    UNIT * pBuyer = D2cSpawnMonster(0, 0, 0);
     REQUIRE(pBuyer != nullptr);
-    const int32_t nSavedLevel = D2cStat(pBuyer, UNITSTAT_level);
+    const int32_t nSavedLevel = D2cStat(pBuyer, STATS_LEVEL);
     // hireling.txt expansion act 1 normal at its first level (3): Rogue Scouts id 0 (gold 100) and 1 (150).
     bool aSeen[2] = {false, false};
     for (int nBuyerLevel : {1, 30}) {
-        SE::SetUnitStat(pBuyer, UNITSTAT_level, nBuyerLevel, 0);
+        SE::SetUnitStat(pBuyer, STATS_LEVEL, nBuyerLevel, 0);
         for (int nSeed = 1; nSeed <= 40; nSeed++) {
             CAPTURE(nBuyerLevel);
             CAPTURE(nSeed);
@@ -269,7 +270,7 @@ TEST_CASE("d2common: RollMercStats picks a hireling.txt row and levels it to the
             REQUIRE((nId == 0 || nId == 1));
             aSeen[nId] = true;
             D2HirelingTxt * p = Hireling(nId == 0 ? 12 : 15);
-            REQUIRE(p->id == nId);
+            REQUIRE(p->nId == nId);
             REQUIRE(p->level == 3);
             // The level is the buyer's minus 5 plus 0..4, at least 2.
             const int32_t nLevel = t.nLevel;
@@ -319,17 +320,17 @@ TEST_CASE("d2common: RollMercStats picks a hireling.txt row and levels it to the
     // hireling.txt has no act 4 hirelings.
     D2HirelingHireData t;
     CHECK(Merc::RollMercStats(1, pBuyer, 5, 3, 0, &t) == 0);
-    SE::SetUnitStat(pBuyer, UNITSTAT_level, nSavedLevel, 0);
+    SE::SetUnitStat(pBuyer, STATS_LEVEL, nSavedLevel, 0);
 }
 
 TEST_CASE("d2common: a monster's sequence skill gives its monseq frames and events") {
     D2C_REQUIRE_WORLD();
     D2cScope tScope;
     // monstats.txt skeleton1 (row 0): Skill1 158, Sk1mode SQ, Sk1seq 8.
-    D2MonStatsTxt * pTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats;
+    D2MonStatsTxt * pTxt = D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats;
     REQUIRE(pTxt->aSkill[0] == 158);
     REQUIRE(pTxt->aSkSeq[0] == 8);
-    D2UnitStrc * pUnit = D2cSpawnMonster(0, 0, 0);
+    UNIT * pUnit = D2cSpawnMonster(0, 0, 0);
     REQUIRE(pUnit != nullptr);
     // Without a current skill there is no sequence.
     {
@@ -350,8 +351,8 @@ TEST_CASE("d2common: a monster's sequence skill gives its monseq frames and even
 
     // Entering the sequence mode (14) starts the sequence: its frames, at frame 0, sped 0x100.
     const int32_t nMode = pUnit->eAnimMode.field_1c;
-    REQUIRE(D2Common::Units::ChangeAnimMode(pUnit, 14) == 1);
-    CHECK(pUnit->pAnimSeq == pTbl->pMonSeqTxt);
+    REQUIRE(D2Common::Units::ChangeAnimMode(pUnit, MMODE_SEQUENCE) == 1);
+    CHECK(pUnit->hAnimSequence == pTbl->pMonSeqTxt);
     const int32_t nSeqFrameCount = pUnit->nSeqFrameCount;
     const int32_t nFrameCount = pUnit->nFrameCount;
     const int32_t nSeqFrame = pUnit->nSeqFrame;
@@ -365,7 +366,7 @@ TEST_CASE("d2common: a monster's sequence skill gives its monseq frames and even
     }
     CHECK(D2Common::Units::GetEventFrameInfo(pUnit, 0x90) == 0);
     REQUIRE(D2Common::Units::ChangeAnimMode(pUnit, nMode) == 1);
-    CHECK(pUnit->pAnimSeq == nullptr);
+    CHECK(pUnit->hAnimSequence == nullptr);
 }
 
 // The Jab sequence tables' first two rows point at records in 1.14d's .data at 00746708 (13) and

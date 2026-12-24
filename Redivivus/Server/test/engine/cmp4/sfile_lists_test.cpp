@@ -10,9 +10,9 @@
 #include "Source/Storm/Source/SErr.h"
 #include "Source/Storm/Source/SMem.h"
 #include "Source/Storm/StormRoot.h"
-#include "Source/Storm/WindowHandle.h"
-#include "Source/Storm/D2ArchiveStrc.h"
-#include "Source/Storm/D2MPQFileStrc.h"
+#include "Source/Storm/Source/SMsg.h"
+#include "Source/Storm/ARCHIVEREC.h"
+#include "Source/Storm/FILEREC.h"
 #include "Redivivus/Server/test/engine/engine_test.h"
 
 #include <stdint.h>
@@ -44,14 +44,14 @@ namespace F = Storm::Source::SFile;
 // Three archive records on a list of the test's own; the record's link is its first two fields.
 struct Records {
     StormLinkedListStrc list;
-    D2ArchiveStrc * a[3];
+    ARCHIVEREC * a[3];
     Records() {
         list.nLinkOffset = 0;
         list.head.pPrevLink = &list.head;
         list.head.pNext = ~(intptr_t)&list.head;
         for (int i = 0; i < 3; i++) {
-            a[i] = (D2ArchiveStrc *)calloc(1, sizeof(D2ArchiveStrc));
-            a[i]->hFile = INVALID_HANDLE_VALUE;
+            a[i] = (ARCHIVEREC *)calloc(1, sizeof(ARCHIVEREC));
+            a[i]->handle = INVALID_HANDLE_VALUE;
             StormLinkStrc * pLink = (StormLinkStrc *)a[i];
             pLink->pPrevLink = list.head.pPrevLink;
             pLink->pNext = list.head.pPrevLink->pNext;
@@ -94,7 +94,7 @@ struct Records {
     }
 };
 
-typedef void(__fastcall * UnlinkFn)(D2ArchiveStrc *);
+typedef void(__fastcall * UnlinkFn)(ARCHIVEREC *);
 
 std::vector<int> Seq(int a, int b) {
     std::vector<int> v;
@@ -146,40 +146,40 @@ TEST_CASE("storm: the archive record's delete wrappers unlink it and free it on 
     }
     {
         // Flag 1 frees the record through SMemFree.
-        D2ArchiveStrc * p = (D2ArchiveStrc *)Storm::Source::SMem::SMemAlloc(sizeof(D2ArchiveStrc), "cmp4", 0, 8);
+        ARCHIVEREC * p = (ARCHIVEREC *)Storm::Source::SMem::SMemAlloc(sizeof(ARCHIVEREC), "cmp4", 0, 8);
         REQUIRE(p != nullptr);
-        p->hFile = INVALID_HANDLE_VALUE;
+        p->handle = INVALID_HANDLE_VALUE;
         CHECK(F::FreeArchiveRecord2(p, 1) == p);
-        D2ArchiveStrc * q = (D2ArchiveStrc *)Storm::Source::SMem::SMemAlloc(sizeof(D2ArchiveStrc), "cmp4", 0, 8);
+        ARCHIVEREC * q = (ARCHIVEREC *)Storm::Source::SMem::SMemAlloc(sizeof(ARCHIVEREC), "cmp4", 0, 8);
         REQUIRE(q != nullptr);
-        q->hFile = INVALID_HANDLE_VALUE;
+        q->handle = INVALID_HANDLE_VALUE;
         CHECK(F::FreeArchiveRecord1(q, 1) == q);
     }
 }
 
 TEST_CASE("storm: archive references count up and the last release frees the record") {
-    D2ArchiveStrc * p = (D2ArchiveStrc *)Storm::Source::SMem::SMemAlloc(sizeof(D2ArchiveStrc), "cmp4", 0, 8);
+    ARCHIVEREC * p = (ARCHIVEREC *)Storm::Source::SMem::SMemAlloc(sizeof(ARCHIVEREC), "cmp4", 0, 8);
     REQUIRE(p != nullptr);
-    p->hFile = INVALID_HANDLE_VALUE;
-    p->nRefCount = 1;
+    p->handle = INVALID_HANDLE_VALUE;
+    p->refcount = 1;
     F::AddRefArchiveRecord(p);
-    CHECK(p->nRefCount == 2);
+    CHECK(p->refcount == 2);
     F::AddRefArchiveRecord(nullptr);
     // DestroyFileRecord is the archive record's release: one reference left keeps it.
-    F::DestroyFileRecord((D2MPQFileStrc *)p);
-    CHECK(p->nRefCount == 1);
-    F::DestroyFileRecord((D2MPQFileStrc *)p);
+    F::DestroyFileRecord((FILEREC *)p);
+    CHECK(p->refcount == 1);
+    F::DestroyFileRecord((FILEREC *)p);
     F::DestroyFileRecord(nullptr);
 
     // The archive predicates read the base archive and the owning-file fields.
-    D2ArchiveStrc t;
+    ARCHIVEREC t;
     memset(&t, 0, sizeof(t));
     CHECK(F::CheckArchiveHasBaseArchive((intptr_t)&t) == 0);
     CHECK(F::CheckArchiveHasBaseArchive2((intptr_t)&t) == 0);
     CHECK(F::CheckArchiveDontCloseHandle((intptr_t)&t) == 0);
     CHECK(F::CheckArchiveDontCloseHandle2((intptr_t)&t) == 0);
-    t.pBaseArchive = &t;
-    t.bDontCloseHandle = (D2MPQFileStrc *)&t;
+    t.parentArchive = &t;
+    t.ownerarchivefile = (FILEREC *)&t;
     CHECK(F::CheckArchiveHasBaseArchive((intptr_t)&t) == 1);
     CHECK(F::CheckArchiveHasBaseArchive2((intptr_t)&t) == 1);
     CHECK(F::CheckArchiveDontCloseHandle((intptr_t)&t) == 1);
@@ -218,15 +218,15 @@ TEST_CASE("storm: SFILE's list and link constructors build empty lists and unlin
     CHECK(link.pNext == 0);
 
     // A file record starts unlinked, with no handle, archive, sector table or read buffer.
-    D2MPQFileStrc f;
+    FILEREC f;
     memset(&f, 0x5a, sizeof(f));
     CHECK(F::InitFileRecord(&f) == &f);
     CHECK(f.pPrevLink == nullptr);
     CHECK(f.pNext == nullptr);
-    CHECK(f.hFile == INVALID_HANDLE_VALUE);
-    CHECK(f.pArchive == nullptr);
-    CHECK(f.pSectorTable == nullptr);
-    CHECK(f.pReadBuffer == nullptr);
+    CHECK(f.handle == INVALID_HANDLE_VALUE);
+    CHECK(f.archive == nullptr);
+    CHECK(f.sectoroffsettable == nullptr);
+    CHECK(f.readaheadbuffer == nullptr);
 }
 
 TEST_CASE("storm: the four-dword helpers and the null-link fallbacks") {
@@ -273,10 +273,10 @@ TEST_CASE("storm: the async cancels refuse a null handle and find no request for
     // A null handle: 0x57 (ERROR_INVALID_PARAMETER) and 0.
     Storm::Source::SErr::SErrSetLastError(0);
     CHECK(F::CancelAsyncRequestWithStatus(nullptr) == 0);
-    CHECK(Storm::WindowHandle::SErrGetLastError() == 0x57u);
+    CHECK(Storm::Source::SMsg::SErrGetLastError() == 0x57u);
     Storm::Source::SErr::SErrSetLastError(0);
     F::CancelAsyncRequestNoReturn(nullptr);
-    CHECK(Storm::WindowHandle::SErrGetLastError() == 0x57u);
+    CHECK(Storm::Source::SMsg::SErrGetLastError() == 0x57u);
     // A buffer no queued request reads into: nothing is cancelled.
     char aBuffer[16];
     CHECK(F::CancelAsyncRequestWithStatus(aBuffer) == 0);

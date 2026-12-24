@@ -24,14 +24,15 @@
 #include "Source/globals/globals.h"
 #include "Source/D2Client/Game/Game/SGAMEDATA.h"
 #include "Source/D2Common/D2Common.h"
-#include "Source/D2Common/D2RoomExStrc.h"
+#include "Source/D2Common/DRLG_ROOM.h"
 #include "Source/D2Common/Drlg/D2DrlgStrc.h"
-#include "Source/D2Common/Drlg/D2DrlgActStrc.h"
+#include "Source/D2Common/Drlg/ACT.h"
 #include "Source/D2Common/Drlg/D2DrlgVertexStrc.h"
 #include "Source/D2Common/Drlg/Drlg.h"
 #include "Source/D2Common/Drlg/DrlgRoom.h"
 #include "Source/D2Common/Dungeon/Dungeon.h"
 #include "Redivivus/Server/test/engine/engine_test.h"
+#include "Source/D2Headers/D2OriginalLimits.h"
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -91,9 +92,9 @@ struct Line {
 // bubble pass (ReorderNearRoomList) leaves them. The dump called the engine's DefineRoomsNear on
 // every room; in the tree both are file-static in DrlgRoom.cpp, so this follows them with the
 // distance test they use (IsWithinDistance).
-std::vector<D2RoomExStrc *> NearRooms(D2RoomExStrc * pRoomEx) {
-    std::vector<D2RoomExStrc *> aNear;
-    for (D2RoomExStrc * p = pRoomEx->pLevel->pRoomExFirst; p; p = p->pRoomExNext) {
+std::vector<DRLG_ROOM *> NearRooms(DRLG_ROOM * pRoomEx) {
+    std::vector<DRLG_ROOM *> aNear;
+    for (DRLG_ROOM * p = pRoomEx->ptDrlgLevel->ptRoomFirst; p; p = p->pRoomExNext) {
         int nX;
         int nY;
         if (!D2Common::Drlg::DrlgRoom::IsWithinDistance(&pRoomEx->sCoords, &p->sCoords, 6, &nX, &nY)) {
@@ -103,8 +104,8 @@ std::vector<D2RoomExStrc *> NearRooms(D2RoomExStrc * pRoomEx) {
     const int n = (int)aNear.size();
     for (int nPass = n - 1; nPass > 0; nPass--) {
         for (int i = 0; i < n - 1; i++) {
-            D2RoomExStrc * pNext = aNear[i + 1];
-            D2RoomExStrc * pCur = aNear[i];
+            DRLG_ROOM * pNext = aNear[i + 1];
+            DRLG_ROOM * pCur = aNear[i];
             if (pCur->sCoords.WorldPosition.x >= pNext->sCoords.WorldSize.x + pNext->sCoords.WorldPosition.x ||
                 pCur->sCoords.WorldPosition.y >= pNext->sCoords.WorldSize.y + pNext->sCoords.WorldPosition.y) {
                 aNear[i] = pNext;
@@ -115,9 +116,9 @@ std::vector<D2RoomExStrc *> NearRooms(D2RoomExStrc * pRoomEx) {
     return aNear;
 }
 
-int RoomIndex(D2DrlgLevelStrc * pLevel, D2RoomExStrc * pTarget) {
+int RoomIndex(DRLG_LEVEL * pLevel, DRLG_ROOM * pTarget) {
     int i = 0;
-    for (D2RoomExStrc * p = pLevel->pRoomExFirst; p && i < kRoomCap; p = p->pRoomExNext, i++) {
+    for (DRLG_ROOM * p = pLevel->ptRoomFirst; p && i < kRoomCap; p = p->pRoomExNext, i++) {
         if (p == pTarget) {
             return i;
         }
@@ -125,14 +126,14 @@ int RoomIndex(D2DrlgLevelStrc * pLevel, D2RoomExStrc * pTarget) {
     return -1;
 }
 
-std::string LevelLine(D2DrlgLevelStrc * pLevel) {
+std::string LevelLine(DRLG_LEVEL * pLevel) {
     Line l;
     l.s.reserve(1 << 16);
     l.s += "{\"evt\":\"drlg_level\"";
-    l.Int("levelId", pLevel->eD2LevelId);
+    l.Int("levelId", pLevel->eLevelId);
     l.Int("drlgType", pLevel->eDrlgType);
     // The level's first seed: InitLevel seeds it from dwStartSeed plus the level id.
-    l.UInt("seed", pLevel->pDrlg->dwStartSeed + (uint32_t)pLevel->eD2LevelId);
+    l.UInt("seed", pLevel->ptDrlg->dwStartSeed + (uint32_t)pLevel->eLevelId);
     l.Int("roomCount", pLevel->nRoomExCount);
     l.Key("coords");
     l.s += '{';
@@ -144,7 +145,7 @@ std::string LevelLine(D2DrlgLevelStrc * pLevel) {
     l.Key("rooms");
     l.s += '[';
     int nIndex = 0;
-    for (D2RoomExStrc * pRoomEx = pLevel->pRoomExFirst; pRoomEx && nIndex < kRoomCap; pRoomEx = pRoomEx->pRoomExNext, nIndex++) {
+    for (DRLG_ROOM * pRoomEx = pLevel->ptRoomFirst; pRoomEx && nIndex < kRoomCap; pRoomEx = pRoomEx->pRoomExNext, nIndex++) {
         if (nIndex) {
             l.s += ',';
         }
@@ -156,8 +157,8 @@ std::string LevelLine(D2DrlgLevelStrc * pLevel) {
         l.UInt("seed", pRoomEx->sSeed.nSeedLow);
         // The dump's "nType" is the dword at 0x10: the activation counts awRoomsInList[2] and [3].
         l.Int("nType", (int32_t)((uint32_t)pRoomEx->awRoomsInList[2] | (uint32_t)pRoomEx->awRoomsInList[3] << 16));
-        l.Int("nPresetType", pRoomEx->nPresetType);
-        l.Int("flags", pRoomEx->eRoomExFlags);
+        l.Int("nPresetType", pRoomEx->eRoomType);
+        l.Int("flags", pRoomEx->dwFlags);
         // The dump ran before sApplyRoomExStateFlags, which sets bit 0 of the rooms the
         // level's state flags name; InitLevel has run it here, so take that bit back out.
         int32_t nOtherFlags = pRoomEx->dwOtherFlags;
@@ -166,19 +167,19 @@ std::string LevelLine(D2DrlgLevelStrc * pLevel) {
         }
         l.Int("oflags", nOtherFlags);
         l.Int("dt1mask", pRoomEx->nDT1Mask);
-        if (pRoomEx->nPresetType == 2 && pRoomEx->pRoomExData.pRoomExDataPreset) {
+        if (pRoomEx->eRoomType == DRLG_ROOM_TYPE_PRESET && pRoomEx->pRoomExData.pRoomExDataPreset) {
             const D2DrlgPresetRoomStrc * pData = pRoomEx->pRoomExData.pRoomExDataPreset;
             l.Int("def", pData->nLevelPrest);
             // The dump read the fourth dword, where AllocRoomExTypePreset stores the
             // picked file (the tree names that slot nFlags).
             l.Int("pickedFile", (int32_t)pData->nFlags);
-        } else if (pRoomEx->nPresetType == 1 && pRoomEx->pRoomExData.pRoomExDataOutdoorRoom) {
+        } else if (pRoomEx->eRoomType == 1 && pRoomEx->pRoomExData.pRoomExDataOutdoorRoom) {
             const D2DrlgOutdoorRoomStrc * pData = pRoomEx->pRoomExData.pRoomExDataOutdoorRoom;
             l.Int("subType", pData->nSubType);
             l.Int("subTheme", pData->nSubTheme);
             l.Int("subThemePicked", pData->nSubThemePicked);
         }
-        const std::vector<D2RoomExStrc *> aNear = NearRooms(pRoomEx);
+        const std::vector<DRLG_ROOM *> aNear = NearRooms(pRoomEx);
         l.Int("near", (int32_t)aNear.size());
         if (!aNear.empty()) {
             l.Key("adj");
@@ -247,10 +248,10 @@ void ActLevelRange(uint8_t nAct, int & nLo, int & nHi) {
 
 // Every level of the act that has rooms and has not been written yet. A level InitLevel made
 // while it made another is written once the outer call returns.
-void TakeNewLevels(D2DrlgStrc * pDrlg, std::map<int, std::string> & tLines) {
-    for (D2DrlgLevelStrc * pLevel = pDrlg->pLevel; pLevel; pLevel = pLevel->pLevelNext) {
-        if (pLevel->pRoomExFirst && !tLines.count(pLevel->eD2LevelId)) {
-            tLines[pLevel->eD2LevelId] = LevelLine(pLevel);
+void TakeNewLevels(DRLG * pDrlg, std::map<int, std::string> & tLines) {
+    for (DRLG_LEVEL * pLevel = pDrlg->pLevel; pLevel; pLevel = pLevel->pLevelNext) {
+        if (pLevel->ptRoomFirst && !tLines.count(pLevel->eLevelId)) {
+            tLines[pLevel->eLevelId] = LevelLine(pLevel);
         }
     }
 }
@@ -266,17 +267,17 @@ std::map<int, std::string> GenerateSeed(::SGAMEDATA * pGame, uint32_t nSeed) {
             pGame->pAct[nAct] = nullptr;
         }
         // InitDrlgAct (D2Game Level.cpp), less the quest state it also sets.
-        D2DrlgActStrc * pAct = Dungeon::AllocAct(nAct, pGame->pInitSeed.nSeedLow, FALSE, pGame, pGame->nDifficulty,
+        ACT * pAct = Dungeon::AllocAct(nAct, pGame->pInitSeed.nSeedLow, FALSE, pGame, pGame->bDifficultyLevel,
             pGame->pMemoryPool, Dungeon::GetTownLevelIdFromActNo(nAct), nullptr, nullptr);
         pGame->pAct[nAct] = pAct;
-        D2DrlgStrc * pDrlg = pAct->pDrlg;
+        DRLG * pDrlg = pAct->pDrlg;
         TakeNewLevels(pDrlg, tLines);
         int nLo;
         int nHi;
         ActLevelRange(nAct, nLo, nHi);
         for (int nLevel = nLo; nLevel <= nHi; nLevel++) {
-            D2DrlgLevelStrc * pLevel = Drlg::GetLevelAndAlloc(pDrlg, nLevel);
-            if (pLevel && !pLevel->pRoomExFirst) {
+            DRLG_LEVEL * pLevel = Drlg::GetLevelAndAlloc(pDrlg, nLevel);
+            if (pLevel && !pLevel->ptRoomFirst) {
                 Drlg::InitLevel(pLevel);
                 TakeNewLevels(pDrlg, tLines);
             }
@@ -622,12 +623,12 @@ bool LoadLibd2Drlg(Libd2DrlgApi & api) {
            api.level_drlg_type && api.level_origin && api.level_size && api.rooms;
 }
 
-D2DrlgLevelStrc * TreeLevel(::SGAMEDATA * pGame, int nAct, int nLevelId) {
+DRLG_LEVEL * TreeLevel(::SGAMEDATA * pGame, int nAct, int nLevelId) {
     if (!pGame->pAct[nAct]) {
         return nullptr;
     }
-    for (D2DrlgLevelStrc * pLevel = pGame->pAct[nAct]->pDrlg->pLevel; pLevel; pLevel = pLevel->pLevelNext) {
-        if (pLevel->eD2LevelId == nLevelId) {
+    for (DRLG_LEVEL * pLevel = pGame->pAct[nAct]->pDrlg->pLevel; pLevel; pLevel = pLevel->pLevelNext) {
+        if (pLevel->eLevelId == nLevelId) {
             return pLevel;
         }
     }
@@ -635,9 +636,9 @@ D2DrlgLevelStrc * TreeLevel(::SGAMEDATA * pGame, int nAct, int nLevelId) {
 }
 
 // The first field of one level where libd2 and the tree part, or empty.
-std::string Libd2LevelDiff(const Libd2DrlgApi & api, D2DrlgAct * pLibAct, int nIndex, D2DrlgLevelStrc * pLevel) {
+std::string Libd2LevelDiff(const Libd2DrlgApi & api, D2DrlgAct * pLibAct, int nIndex, DRLG_LEVEL * pLevel) {
     char aBuf[256];
-    if (!pLevel || !pLevel->pRoomExFirst) {
+    if (!pLevel || !pLevel->ptRoomFirst) {
         return "the tree did not generate it";
     }
     int32_t nX = 0, nY = 0, nW = 0, nH = 0;
@@ -658,7 +659,7 @@ std::string Libd2LevelDiff(const Libd2DrlgApi & api, D2DrlgAct * pLibAct, int nI
         return aBuf;
     }
     int i = 0;
-    for (D2RoomExStrc * pRoomEx = pLevel->pRoomExFirst; pRoomEx && i < nRooms; pRoomEx = pRoomEx->pRoomExNext, i++) {
+    for (DRLG_ROOM * pRoomEx = pLevel->ptRoomFirst; pRoomEx && i < nRooms; pRoomEx = pRoomEx->pRoomExNext, i++) {
         const D2DrlgRoom & r = aRooms[i];
         int32_t nPicked = -1;
         if (pRoomEx->nPresetType == 2 && pRoomEx->pRoomExData.pRoomExDataPreset) {

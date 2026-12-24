@@ -16,12 +16,12 @@
 
 // Forward declarations
 struct D2DamageStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct SGAMEDATA;
 typedef uint32_t eD2Skills;
 #ifndef RECON_FPTD_D2ItemStatCostItemEventFunc
 #define RECON_FPTD_D2ItemStatCostItemEventFunc
-typedef BOOL (__fastcall *D2ItemStatCostItemEventFunc)(::SGAMEDATA * pGame, uint32_t nUnitEvent, struct D2UnitStrc * pAttacker, struct D2UnitStrc * pTarget, struct D2DamageStrc * pDamage, eD2Skills eSkill, int nSkillLvl);
+typedef BOOL (__fastcall *D2ItemStatCostItemEventFunc)(::SGAMEDATA * pGame, uint32_t nUnitEvent, struct UNIT * pAttacker, struct UNIT * pTarget, struct D2DamageStrc * pDamage, eD2Skills eSkill, int nSkillLvl);
 #endif
 
 // Data types
@@ -35,7 +35,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SUnitEventStrc {
     /* 0x08 */ int32_t nOwnerKey; // integer match key: unit GUID, packed stat id or row id, per registering caller
     /* 0x0C */ eD2Skills eSkill; // callback arg 6: skill id, or packed stat id (layer<<16|stat) for item-stat events
     /* 0x10 */ int32_t nSkillLevel; // callback arg 7
-    /* 0x14 */ BOOL (__fastcall *fpItemEventFunc)(::SGAMEDATA *, uint32_t, struct D2UnitStrc *, struct D2UnitStrc *, struct D2DamageStrc *, eD2Skills, int);
+    /* 0x14 */ BOOL (__fastcall *fpItemEventFunc)(::SGAMEDATA *, uint32_t, struct UNIT *, struct UNIT *, struct D2DamageStrc *, eD2Skills, int);
     /* 0x18 */ struct D2SUnitEventStrc * pPrev; // back link toward the list head (Alloc stores new into old_head+0x18)
     /* 0x1C */ struct D2SUnitEventStrc * pNext; // forward link; every walker follows +0x1c
 }; __pragma(pack(pop)) D2_PACKED_END
@@ -47,19 +47,19 @@ namespace D2Game { namespace UNIT { namespace SUnitEvent {
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
 // @sourcefile .\UNIT\SUnitEvent.cpp
-void __fastcall FreeAllEvents(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
+void __fastcall FreeAllEvents(::SGAMEDATA * pGame, struct UNIT * pUnit);
 // @sourcefile .\UNIT\SUnitEvent.cpp
-struct D2SUnitEventStrc * __fastcall Alloc(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint8_t nUnitEvent, eD2Skills eSkill, int32_t nSkillLevel, D2ItemStatCostItemEventFunc fpItemEventFunc, int32_t nQueueNo, int32_t nOwnerKey);
+struct D2SUnitEventStrc * __fastcall Alloc(::SGAMEDATA * pGame, struct UNIT * pUnit, uint8_t nUnitEvent, eD2Skills eSkill, int32_t nSkillLevel, D2ItemStatCostItemEventFunc fpItemEventFunc, int32_t nQueueNo, int32_t nOwnerKey);
 // Removes every server-side unit event in pUnit's pSrvUnitEventList (+0x90 of the side data) whose nQueueNo (+4) and
 // nOwnerKey (+8) both match; an event that is executing (nFlags bit 0) is marked for deferred removal (bit 1) instead of being
 // unlinked and freed. Callers cancel aura, curse and buff events (DefaultExpireFunction, OnCurseExpire, ...).
 // It sets nothing; the loop at 005c0b70 only removes matches.
 // @sourcefile .\UNIT\SUnitEvent.cpp
-void __fastcall RemoveEventsByQueueAndOwner(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nQueueNo, int32_t nOwnerKey);
-struct D2SUnitEventStrc * __fastcall FindByCallbackParams(::SGAMEDATA * pGameStrc, struct D2UnitStrc * pUnit, int32_t nQueueNo, int32_t nOwnerKey, eD2Skills eSkill);
+void __fastcall RemoveEventsByQueueAndOwner(::SGAMEDATA * pGame, struct UNIT * pUnit, int32_t nQueueNo, int32_t nOwnerKey);
+struct D2SUnitEventStrc * __fastcall FindByCallbackParams(::SGAMEDATA * pGameStrc, struct UNIT * pUnit, int32_t nQueueNo, int32_t nOwnerKey, eD2Skills eSkill);
 // Iterates pUnit's pSrvUnitEventList and invokes fpItemEventFunc of every entry whose nUnitEvent matches eEventType, passing pGame, eEventType, pUnit, pOtherUnit, pDamage, eSkill and nSkillLevel. Sets the executing flag during the call; after, frees the entry if it was marked for removal or has nQueueNo==0 (one-shot). Returns the last callback's return value, or 0 if pUnit is null.
 // @sourcefile .\UNIT\SUnitEvent.cpp
-int32_t __fastcall DispatchEventsByType(::SGAMEDATA * pGame, uint32_t eEventType, struct D2UnitStrc * pUnit, struct D2UnitStrc * pOtherUnit, struct D2DamageStrc * pDamage);
+int32_t __fastcall DispatchEventsByType(::SGAMEDATA * pGame, uint32_t eEventType, struct UNIT * pUnit, struct UNIT * pOtherUnit, struct D2DamageStrc * pDamage);
 #endif // D2_MODULE_D2Game
 
 }}} // namespace D2Game::UNIT::SUnitEvent

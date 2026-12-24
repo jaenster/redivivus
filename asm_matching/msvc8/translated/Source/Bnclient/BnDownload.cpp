@@ -91,12 +91,12 @@ static void __stdcall sWriteFileWithTimestamp(LPCSTR pThis, LPCVOID pData, DWORD
     Fog::Source::SFile::Win32CloseHandle(hFile);
 }
 
-static BOOL __stdcall sCopyDllFromArchive(D2ArchiveStrc * pArchive, LPSTR szText, char * pszSrcFileName) {
+static BOOL __stdcall sCopyDllFromArchive(ARCHIVEREC * pArchive, LPSTR szText, char * pszSrcFileName) {
     void* lpBuffer;
     HANDLE hFile;
     char cTmp2;
     BOOL pMpqFile = 0;
-    D2MPQFileStrc* pMpqFileLocal = 0;
+    FILEREC* pMpqFileLocal = 0;
     char* pExtDot;
     int nStrLen;
     nStrLen = (int)strlen(pszSrcFileName);
@@ -196,7 +196,7 @@ int32_t __fastcall PerformCheckRevision(uint32_t * pdwVersionOut, uint32_t * pdw
       *pbResultOut = 0;
     }
 
-    D2ArchiveStrc* pArchive = nullptr;
+    ARCHIVEREC* pArchive = nullptr;
     char szDllPath[MAX_PATH] = { 0 };
     int32_t nCheckResult = 0;
     const DWORD dwStartTick = GetTickCount();
@@ -251,8 +251,8 @@ int32_t __fastcall PerformCheckRevision(uint32_t * pdwVersionOut, uint32_t * pdw
     return 1;
 }
 
-static void __fastcall ExtractFileFromArchive(char * szFileName, D2ArchiveStrc * pArchive, LPCSTR szFilePath) {
-    D2MPQFileStrc* pMpqFile;
+static void __fastcall ExtractFileFromArchive(char * szFileName, ARCHIVEREC * pArchive, LPCSTR szFilePath) {
+    FILEREC* pMpqFile;
     if (!Storm::Source::SFile::SFileOpenFileEx(pArchive, szFileName, 0, (void**)&pMpqFile)) {
       return;
     }
@@ -402,8 +402,8 @@ static int32_t __stdcall sReceiveFileFromSocket(SOCKET hSocket, LPCSTR pThis, FI
 
 // Processes BNet prepatch.lst from downloaded MPQ archive - executes patches, extracts files, launches updates
 #if defined(_WIN32) || !D2_MAC_CARBON
-int __fastcall ProcessPrepatchList(int * pResultOut) {
-    if (!pResultOut) {
+int __fastcall ProcessPrepatchList(int * upgradestatus) {
+    if (!upgradestatus) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4b5);
       exit(-1);
     }
@@ -419,7 +419,7 @@ int __fastcall ProcessPrepatchList(int * pResultOut) {
 
     char szPatches[1024] = "";
     if (!Storm::Source::SReg::SRegLoadData("Patch", "Patches", 2, (LPBYTE)szPatches, 0x3fe, nullptr) || !szPatches[0]) {
-      *pResultOut = 0;
+      *upgradestatus = 0;
       return 0;
     }
 
@@ -427,10 +427,10 @@ int __fastcall ProcessPrepatchList(int * pResultOut) {
     char* pRun = szRunList;
     char* szPatch = szPatches;
     while (*szPatch) {
-      D2ArchiveStrc* pArchive;
+      ARCHIVEREC* pArchive;
       if (!Storm::Source::SFile::SFileOpenArchive(szPatch, 0, 0, &pArchive)) {
         DeleteFileA(szPatch);
-        *pResultOut = -1;
+        *upgradestatus = -1;
         return 0;
       }
 
@@ -439,11 +439,11 @@ int __fastcall ProcessPrepatchList(int * pResultOut) {
       if (dwAuthResult && dwAuthResult < 5) {
         Storm::Source::SFile::SFileCloseArchive(pArchive);
         DeleteFileA(szPatch);
-        *pResultOut = -1;
+        *upgradestatus = -1;
         return 0;
       }
 
-      D2MPQFileStrc* pFile;
+      FILEREC* pFile;
       if (Storm::Source::SFile::SFileOpenFileEx(pArchive, "Prepatch.lst", 0, (void**)&pFile)) {
         DWORD nSize = Storm::Source::SFile::SFileGetFileSize(pFile, nullptr);
         char* pBuffer = (char*)Storm::Source::SMem::SMemAlloc(nSize, ".\\BnDownload.cpp", 0x4f3, 0);
@@ -510,11 +510,11 @@ int __fastcall ProcessPrepatchList(int * pResultOut) {
     *pRun = '\0';
     BnSend::ActualRealmInfo.SaveAndUnload();
     if (!sLaunchVerifiedExecutables(szRunList, szModulePath)) {
-      *pResultOut = -1;
+      *upgradestatus = -1;
       return 0;
     }
 
-    *pResultOut = 2;
+    *upgradestatus = 2;
     return 1;
 }
 #endif
@@ -554,9 +554,9 @@ int __fastcall ApplyPrepatch(BOOL * pbPatcherLaunched) {
     char szLine[256];
     char szFileName[260];
     char szTarget[260];
-    D2ArchiveStrc* pArchive;
-    D2MPQFileStrc* pListFile;
-    D2MPQFileStrc* pEntryFile;
+    ARCHIVEREC* pArchive;
+    FILEREC* pListFile;
+    FILEREC* pEntryFile;
     uint32_t dwAuthResult;
     int nResult = 0;
 
@@ -1067,8 +1067,8 @@ void __fastcall ProcessFile(int32_t nOpcode, uint32_t nDownloadFlags, uint32_t e
           break;
         }
       case -0x7ffffffa: {
-        D2ArchiveStrc* pArchive = nullptr;
-        D2MPQFileStrc* pLocaleFile = nullptr;
+        ARCHIVEREC* pArchive = nullptr;
+        FILEREC* pLocaleFile = nullptr;
         HMODULE hModule = nullptr;
         char szDllPath[260] = "";
         Debug::BnclientDebugTrace3("Processing ExtraWork file");

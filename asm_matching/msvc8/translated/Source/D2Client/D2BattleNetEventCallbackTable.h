@@ -16,7 +16,7 @@
 
 // Forward declarations
 struct D2BNetSystemInfoStrc;
-struct D2ClientStrc;
+struct SCLIENT;
 #ifndef RECON_FPTD_fnCloseGame
 #define RECON_FPTD_fnCloseGame
 typedef void (*fnCloseGame)(int nSpawnedPlayers, int nGameFrameDiv);
@@ -31,7 +31,7 @@ typedef int (*fnFindPlayerToken)(int nGameToken, void * pByRef1, void * pByRef2,
 #endif
 #ifndef RECON_FPTD_fnGetDatabaseCharacter
 #define RECON_FPTD_fnGetDatabaseCharacter
-typedef void (__fastcall *fnGetDatabaseCharacter)(struct D2ClientStrc * nClient, LPCSTR lpCharName, DWORD dwClientId, LPCSTR lpAccountName);
+typedef void (__fastcall *fnGetDatabaseCharacter)(struct SCLIENT * nClient, LPCSTR lpCharName, DWORD dwClientId, LPCSTR lpAccountName);
 #endif
 #ifndef RECON_FPTD_fnGetDatabaseFileTime
 #define RECON_FPTD_fnGetDatabaseFileTime
@@ -80,7 +80,7 @@ typedef void (__fastcall *fnUpdateGameInformation)(int nGameId, char * szCharNam
 struct D2BattleNetEventCallbackTable {
     /* 0x00 */ void (__fastcall *fpCloseGame)(uint32_t, uint32_t, uint32_t, uint32_t);
     /* 0x04 */ void (__fastcall *fpLeaveGame)(uint32_t *, int, int, int, int64_t, int, void *, void *, int, int, int, void *, int, int, int, int, int, int, void *); // ECX &pClient->pRealm, EDX pGame->nServerToken; 17 stack arguments (the experience takes two slots), callee pops (CleanUpClient 0053a1bb)
-    /* 0x08 */ void (__fastcall *fpGetDatabaseCharacter)(struct D2ClientStrc *, LPCSTR, DWORD, LPCSTR);
+    /* 0x08 */ void (__fastcall *fpGetDatabaseCharacter)(struct SCLIENT *, LPCSTR, DWORD, LPCSTR);
     /* 0x0C */ void (__fastcall *fpSaveDatabaseCharacter)(uint32_t *, char *, char *, void *, int, uint32_t); // offset 0x0C - saves character data to BNet database with account ID, save buffer, size, token
     /* 0x10 */ uint8_t * fpServerLogMessage;
     /* 0x14 */ void (__fastcall *fpEnterGame)(uint32_t, char *, uint16_t, uint32_t, uint32_t);

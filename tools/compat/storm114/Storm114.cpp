@@ -18,7 +18,7 @@
 #include "Source/Storm/Source/SBig.h"
 #include "Source/Storm/Source/SSignature.h"
 #include "Source/Storm/Source/SSystem.h"
-#include "Source/Storm/WindowHandle.h"
+#include "Source/Storm/Source/SMsg.h"
 #include "Storm114.h"
 
 namespace SMem = Storm::Source::SMem;
@@ -48,7 +48,7 @@ extern "C" __attribute__((constructor(200))) void Storm114StaticInitializers() {
     Storm::Source::SSystem::StaticInitSSystem();
     Storm::Source::SErr::StaticInitGStormErrorCallbackList();
     Storm::Source::SComp::StaticInitSCompCriticalSection();
-    Storm::WindowHandle::StaticInitGWndTrackingList();
+    Storm::Source::SMsg::StaticInitGWndTrackingList();
     Storm::Source::SEVT::StaticInitGSevtBreakCmdList();
     Storm::Source::SEVT::StaticInitSEvtCriticalSection();
     Storm::Source::StaticInitGStormCmdListBackslash();
@@ -75,7 +75,7 @@ void ErrSetLastError(uint32_t code) {
 
 // 1.14d has the global but no reconstructed SErrGetLastError export (Storm.h, the SErr notes).
 uint32_t ErrGetLastError() {
-    return dwLastErrorCode;
+    return s_lasterror;
 }
 
 int ErrGetErrorStr(uint32_t code, char *buffer, uint32_t size) {
@@ -112,8 +112,8 @@ int CmdRegisterArgument(uint32_t flags, uint32_t id, const char *name, void *var
 }
 
 int CmdProcess(char *cmdline, int skipfirst, CmdUnknownCallback unknown, CmdErrorCallback error) {
-    return Storm::Source::SCmdProcess(cmdline, skipfirst, (pfnSCmdUnknownArgCallback)unknown,
-                                      (pfnSCmdErrorCallback)error);
+    return Storm::Source::SCmdProcess(cmdline, skipfirst, (SCMDEXTRACALLBACK)unknown,
+                                      (SCMDERRORCALLBACK)error);
 }
 
 int CompCompress(void *dst, uint32_t *dstsize, const void *src, uint32_t srcsize, uint32_t types, uint32_t hint,
@@ -127,45 +127,45 @@ int CompDecompress(void *dst, uint32_t *dstsize, const void *src, uint32_t srcsi
 }
 
 int FileOpenArchive(const char *name, uint32_t priority, uint32_t flags, void **archive) {
-    return SFile::SFileOpenArchive(const_cast<char *>(name), priority, flags, (D2ArchiveStrc **)archive);
+    return SFile::SFileOpenArchive(const_cast<char *>(name), priority, flags, (ARCHIVEREC **)archive);
 }
 
 int FileCloseArchive(void *archive) {
-    return SFile::SFileCloseArchive((D2ArchiveStrc *)archive);
+    return SFile::SFileCloseArchive((ARCHIVEREC *)archive);
 }
 
 int FileOpenFile(const char *name, void **file) {
-    return SFile::SFileOpenFile(const_cast<char *>(name), (D2MPQFileStrc **)file);
+    return SFile::SFileOpenFile(const_cast<char *>(name), (FILEREC **)file);
 }
 
 int FileOpenFileEx(void *archive, const char *name, uint32_t scope, void **file) {
-    return SFile::SFileOpenFileEx((D2ArchiveStrc *)archive, const_cast<char *>(name), scope, file);
+    return SFile::SFileOpenFileEx((ARCHIVEREC *)archive, const_cast<char *>(name), scope, file);
 }
 
 int FileOpenFileAsArchive(void *archive, const char *name, uint32_t priority, uint32_t flags, void **result) {
-    return SFile::SFileOpenFileAsArchive((D2ArchiveStrc *)archive, const_cast<char *>(name), priority, flags,
-                                         (D2ArchiveStrc **)result);
+    return SFile::SFileOpenFileAsArchive((ARCHIVEREC *)archive, const_cast<char *>(name), priority, flags,
+                                         (ARCHIVEREC **)result);
 }
 
 int FileCloseFile(void *file) {
-    return SFile::SFileCloseFile((D2MPQFileStrc *)file);
+    return SFile::SFileCloseFile((FILEREC *)file);
 }
 
 int FileReadFile(void *file, void *buffer, uint32_t bytes, uint32_t *read, void *overlapped) {
-    return SFile::SFileReadFile((D2MPQFileStrc *)file, buffer, bytes, read, (LPOVERLAPPED)overlapped);
+    return SFile::SFileReadFile((FILEREC *)file, buffer, bytes, read, (LPOVERLAPPED)overlapped);
 }
 
 uint32_t FileGetFileSize(void *file, uint32_t *high) {
-    return SFile::SFileGetFileSize((D2MPQFileStrc *)file, (LPDWORD)high);
+    return SFile::SFileGetFileSize((FILEREC *)file, (LPDWORD)high);
 }
 
 uint32_t FileSetFilePointer(void *file, int32_t distance, int32_t *high, uint32_t method) {
-    return SFile::SFileSetFilePointer((D2MPQFileStrc *)file, distance, (int *)high, method);
+    return SFile::SFileSetFilePointer((FILEREC *)file, distance, (int *)high, method);
 }
 
 uint32_t FileLoadFileEx(void *archive, const char *name, void **buffer, uint32_t *bytes, uint32_t extra,
                         uint32_t scope, void *overlapped) {
-    return SFile::SFileLoadFileEx((D2ArchiveStrc *)archive, const_cast<char *>(name), buffer, (DWORD *)bytes, extra,
+    return SFile::SFileLoadFileEx((ARCHIVEREC *)archive, const_cast<char *>(name), buffer, (DWORD *)bytes, extra,
                                   scope, (LPOVERLAPPED)overlapped);
 }
 
@@ -182,7 +182,7 @@ void FileSetLocale(uint16_t lcid) {
 }
 
 int FileAuthenticateArchive(void *archive, uint32_t *result) {
-    return SFile::SFileAuthenticateArchive((D2ArchiveStrc *)archive, result);
+    return SFile::SFileAuthenticateArchive((ARCHIVEREC *)archive, result);
 }
 
 // 1.14d's GetFileTimestamp is the 2024 SFileGetFileTime: the disk file's last-write time, or the
@@ -190,8 +190,8 @@ int FileAuthenticateArchive(void *archive, uint32_t *result) {
 int FileGetFileTime(void *file, uint64_t *filetime) {
     FILETIME ft;
     if (!filetime)
-        return SFile::GetFileTimestamp((D2MPQFileStrc *)file, nullptr);
-    int result = SFile::GetFileTimestamp((D2MPQFileStrc *)file, &ft);
+        return SFile::GetFileTimestamp((FILEREC *)file, nullptr);
+    int result = SFile::GetFileTimestamp((FILEREC *)file, &ft);
     if (result)
         *filetime = ((uint64_t)ft.dwHighDateTime << 32) | ft.dwLowDateTime;
     return result;
@@ -200,10 +200,10 @@ int FileGetFileTime(void *file, uint64_t *filetime) {
 // 1.14d has no SFileGetFileCrc. 2024: 0 for no handle or a disk file, else the block entry's
 // (attributes) CRC32, which is 0 when the archive has no (attributes).
 uint32_t FileGetFileCrc(void *file) {
-    D2MPQFileStrc *pFile = (D2MPQFileStrc *)file;
-    if (!pFile || pFile->hFile != INVALID_HANDLE_VALUE || !pFile->pBlockEntry)
+    FILEREC *pFile = (FILEREC *)file;
+    if (!pFile || pFile->handle != INVALID_HANDLE_VALUE || !pFile->block)
         return 0;
-    return pFile->pBlockEntry->dwCRC32;
+    return pFile->block->crc;
 }
 
 // 2024 SFileReopenFileNative refuses an entry whose block flags have any of 0x1ff00 set (imploded,
@@ -211,35 +211,35 @@ uint32_t FileGetFileCrc(void *file) {
 // by the archive's path, positioned at the entry's data. 1.14d keeps the loose file's path in
 // szFilePath and the entry's position as the archive offset plus the block's dwFilePos.
 int FileNativeLocation(void *file, char *path, size_t pathsize, uint64_t *offset) {
-    D2MPQFileStrc *pFile = (D2MPQFileStrc *)file;
+    FILEREC *pFile = (FILEREC *)file;
     if (!pFile || !pathsize)
         return 0;
-    if (pFile->hFile != INVALID_HANDLE_VALUE) {
-        if (!pFile->szFilePath)
+    if (pFile->handle != INVALID_HANDLE_VALUE) {
+        if (!pFile->actualName)
             return 0;
-        Storm::Source::SSTR::SStrCopy(path, pFile->szFilePath, (int)pathsize);
+        Storm::Source::SSTR::SStrCopy(path, pFile->actualName, (int)pathsize);
         *offset = 0;
         return 1;
     }
-    if (!pFile->pBlockEntry || !pFile->pArchive || (pFile->pBlockEntry->dwFlags & 0x1ff00))
+    if (!pFile->block || !pFile->archive || (pFile->block->flags & 0x1ff00))
         return 0;
-    Storm::Source::SSTR::SStrCopy(path, pFile->pArchive->szArchivePath, (int)pathsize);
-    *offset = (uint64_t)pFile->pArchive->nArchiveOffset + pFile->pBlockEntry->dwFilePos;
+    Storm::Source::SSTR::SStrCopy(path, pFile->archive->archivename, (int)pathsize);
+    *offset = (uint64_t)pFile->archive->startinglocation + pFile->block->offset;
     return 1;
 }
 
-static_assert(sizeof(D2Sha1ContextStrc) <= kSha1ContextSize, "Sha1 context");
+static_assert(sizeof(Sha1) <= kSha1ContextSize, "Sha1 context");
 
 void Sha1Initialize(void *context) {
-    Storm::Source::SSignature::Sha1Init((D2Sha1ContextStrc *)context);
+    Storm::Source::SSignature::Sha1Init((Sha1 *)context);
 }
 
 void Sha1Append(void *context, const void *data, uint32_t bytes) {
-    Storm::Source::SSignature::Sha1Append((D2Sha1ContextStrc *)context, (uint8_t *)const_cast<void *>(data), bytes);
+    Storm::Source::SSignature::Sha1Append((Sha1 *)context, (uint8_t *)const_cast<void *>(data), bytes);
 }
 
 void Sha1Finalize(void *context, unsigned char *digest) {
-    Storm::Source::SSignature::Sha1Finalize((D2Sha1ContextStrc *)context, digest);
+    Storm::Source::SSignature::Sha1Finalize((Sha1 *)context, digest);
 }
 
 void RsaNew(void *key[2]) {
@@ -295,15 +295,15 @@ int FileDestroy() {
 }
 
 int FileGetArchiveInfo(void *archive, int *priority, uint32_t *flags) {
-    return SFile::SFileGetArchiveInfo((D2ArchiveStrc *)archive, priority, flags);
+    return SFile::SFileGetArchiveInfo((ARCHIVEREC *)archive, priority, flags);
 }
 
 int FileGetArchiveName(void *archive, char *buffer, uint32_t size) {
-    return SFile::SFileGetArchiveName((D2ArchiveStrc *)archive, buffer, (int32_t)size);
+    return SFile::SFileGetArchiveName((ARCHIVEREC *)archive, buffer, (int32_t)size);
 }
 
 int FileSetIoErrorMode(uint32_t mode, FileErrorCallback callback) {
-    return SFile::SFileSetIoErrorMode((int32_t)mode, (pfnSFileReadError)callback);
+    return SFile::SFileSetIoErrorMode((int32_t)mode, (SFILEERRORPROC)callback);
 }
 
 char *StrChrR(const char *text, char ch) {
@@ -326,20 +326,20 @@ int BmpDecodeImage(uint32_t format, const void *data, uint32_t bytes, void *pale
 
 int MsgDispatchMessage(void *window, uint32_t message, uintptr_t wparam, intptr_t lparam, int *useresult,
                        intptr_t *result) {
-    return Storm::WindowHandle::SMsgDispatchMessage((HWND)window, message, wparam, lparam, (BOOL *)useresult,
+    return Storm::Source::SMsg::SMsgDispatchMessage((HWND)window, message, wparam, lparam, (BOOL *)useresult,
                                                     (LRESULT *)result);
 }
 
 int MsgPushRegisterState(void *window) {
-    return (int)Storm::WindowHandle::SMsgPushRegisterState((HWND)window);
+    return (int)Storm::Source::SMsg::SMsgPushRegisterState((HWND)window);
 }
 
 void MsgRegisterMessage(void *window, uint32_t message, MsgHandler handler) {
-    Storm::WindowHandle::SMsgRegisterMessage((HWND)window, message, (pfnSEvtHandler)handler);
+    Storm::Source::SMsg::SMsgRegisterMessage((HWND)window, message, (SEVTHANDLER)handler);
 }
 
 void MsgUnregisterMessage(void *window, uint32_t message, MsgHandler handler) {
-    Storm::WindowHandle::SMsgUnregisterMessage((HWND)window, message, (pfnSEvtHandler)handler);
+    Storm::Source::SMsg::SMsgUnregisterMessage((HWND)window, message, (SEVTHANDLER)handler);
 }
 
 int EvtDestroy() {

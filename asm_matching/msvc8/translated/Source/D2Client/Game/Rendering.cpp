@@ -186,19 +186,19 @@ void __stdcall DrawUIFPSStats() {
       case RENDERED_DirectDraw:
         sprintf(szVideoMode, "DirectDraw");
       break;
-      case RENDERER_Glide:
+      case DISPLAYTYPE_GLIDE:
         sprintf(szVideoMode, "Glide");
       break;
-      case RENDERED_Unused5:
+      case DISPLAYTYPE_OPENGL:
         sprintf(szVideoMode, "OpenGL");
       break;
-      case RENDERER_Direct3D:
+      case DISPLAYTYPE_DIRECT3D:
         sprintf(szVideoMode, "Direct3D");
       break;
       case RENDERER_Unused2:
         sprintf(szVideoMode, "Software");
       break;
-      case RENDERER_COUNT:
+      case DISPLAYTYPE_RAVE:
         sprintf(szVideoMode, "RAVE");
       break;
       default:

@@ -5,7 +5,7 @@
 #include "Redivivus/Server/test/engine/d2game_players/player_fixture.h"
 
 #include "Source/globals/globals.h"
-#include "Source/D2Client/D2ClientStrc.h"
+#include "Source/D2Client/SCLIENT.h"
 #include "Source/D2Client/Game/Game/SGAMEDATA.h"
 #include "Source/D2Common/D2UnitStrc.h"
 #include "Source/D2Common/Stats/StatsEx.h"
@@ -18,7 +18,7 @@ using namespace D2GamePlayersTest;
 
 namespace {
 
-int32_t Stat(D2UnitStrc * pUnit, eD2UnitStat eStat) {
+int32_t Stat(UNIT * pUnit, eD2UnitStat eStat) {
     return D2Common::Stats::StatsEx::GetUnitStat(pUnit, eStat, 0);
 }
 
@@ -28,20 +28,20 @@ TEST_CASE("d2game players: a new sorceress starts with the CharStats.txt base st
     ENGINE_TEST_REQUIRE_DATA();
     TestPlayer tPlayer(1, "TestSorc");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pUnit = tPlayer.pUnit;
+    UNIT * pUnit = tPlayer.pUnit;
     CHECK(UnitGetType(pUnit) == UNIT_PLAYER);
     CHECK(UnitGetClass(pUnit) == 1);
     // CharStats.txt, Sorceress: str 10, dex 25, vit 10, int 35, hpadd 40 at level 1, mana 35, stamina 74.
-    CHECK(Stat(pUnit, UNITSTAT_strength) == 10);
-    CHECK(Stat(pUnit, UNITSTAT_dexterity) == 25);
-    CHECK(Stat(pUnit, UNITSTAT_vitality) == 10);
-    CHECK(Stat(pUnit, UNITSTAT_energy) == 35);
-    CHECK(Stat(pUnit, UNITSTAT_level) == 1);
-    CHECK(Stat(pUnit, UNITSTAT_experience) == 0);
+    CHECK(Stat(pUnit, STATS_STRENGTH) == 10);
+    CHECK(Stat(pUnit, STATS_DEXTERITY) == 25);
+    CHECK(Stat(pUnit, STATS_VITALITY) == 10);
+    CHECK(Stat(pUnit, STATS_ENERGY) == 35);
+    CHECK(Stat(pUnit, STATS_LEVEL) == 1);
+    CHECK(Stat(pUnit, STATS_EXPERIENCE) == 0);
     // Life, mana and stamina are fixed point with 8 fraction bits.
-    CHECK(Stat(pUnit, UNITSTAT_maxhp) == 40 << 8);
-    CHECK(Stat(pUnit, UNITSTAT_maxmana) == 35 << 8);
-    CHECK(Stat(pUnit, UNITSTAT_maxstamina) == 74 << 8);
+    CHECK(Stat(pUnit, STATS_MAXHP) == 40 << 8);
+    CHECK(Stat(pUnit, STATS_MAXMANA) == 35 << 8);
+    CHECK(Stat(pUnit, STATS_MAXSTAMINA) == 74 << 8);
 }
 
 TEST_CASE("d2game players: the save image has the 1.14d .d2s header") {
@@ -92,10 +92,10 @@ TEST_CASE("d2game players: a saved character loads back and saves the same image
         REQUIRE(tLoaded.Ok());
         CHECK(UnitGetClass(tLoaded.pUnit) == 4);
         // CharStats.txt, Barbarian: str 30, dex 20, vit 25, int 10.
-        CHECK(Stat(tLoaded.pUnit, UNITSTAT_strength) == 30);
-        CHECK(Stat(tLoaded.pUnit, UNITSTAT_dexterity) == 20);
-        CHECK(Stat(tLoaded.pUnit, UNITSTAT_vitality) == 25);
-        CHECK(Stat(tLoaded.pUnit, UNITSTAT_energy) == 10);
+        CHECK(Stat(tLoaded.pUnit, STATS_STRENGTH) == 30);
+        CHECK(Stat(tLoaded.pUnit, STATS_DEXTERITY) == 20);
+        CHECK(Stat(tLoaded.pUnit, STATS_VITALITY) == 25);
+        CHECK(Stat(tLoaded.pUnit, STATS_ENERGY) == 10);
         aSecond = tLoaded.Save();
     }
     REQUIRE(aSecond.size() == aFirst.size());

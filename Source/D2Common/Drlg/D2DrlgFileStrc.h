@@ -24,8 +24,8 @@ struct D2DrlgFileStrc {
     /* 0x00 */ int nAct; // DS1 act field (version >= 10). Values 1 or 2 enable tag/subst layer.
     /* 0x04 */ void * pDS1File; // Raw loaded DS1 file buffer. Freed with FreeClientMemory.
     /* 0x08 */ int unk0x08; // Unused/zeroed. Never written after memset init.
-    /* 0x0C */ int nWidth; // DS1 width in cells (from DS1 header DWORD at +0x04)
-    /* 0x10 */ int nHeight; // DS1 height in cells (from DS1 header DWORD at +0x08)
+    /* 0x0C */ int nSizeX; // DS1 width in cells (from DS1 header DWORD at +0x04)
+    /* 0x10 */ int nSizeY; // DS1 height in cells (from DS1 header DWORD at +0x08)
     /* 0x14 */ int nWallLayers; // Number of wall layers (1-4, capped at 4)
     /* 0x18 */ int nFloorLayers; // Number of floor layers (1-2, default 1)
     /* 0x1C */ void * pTileTypeLayer[4]; // Wall orientation/direction data pointers per wall layer
@@ -33,7 +33,7 @@ struct D2DrlgFileStrc {
     /* 0x3C */ void * pFloorLayer[2]; // Floor cell data pointers per floor layer
     /* 0x44 */ void * pShadowLayer; // Shadow layer data pointer
     /* 0x48 */ void * pSubstGroupTags; // Substitution group tag layer data. Present when nAct is 1 or 2.
-    /* 0x4C */ int nSubstGroups; // Number of substitution groups (version >= 12)
+    /* 0x4C */ int nClusters; // Number of substitution groups (version >= 12)
     /* 0x50 */ struct D2DrlgSubstGroupStrc * pSubstGroups; // Array of substitution groups. Separately allocated, freed with FreeServerMemory.
     /* 0x54 */ struct D2PresetUnitStrc * pPresetUnit; // Linked list head of preset units (objects, monsters, items parsed from DS1)
     /* 0x58 */ int unk0x58; // Unknown. Zeroed on init, no known writes.

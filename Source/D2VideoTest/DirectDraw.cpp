@@ -191,22 +191,22 @@ HRESULT __stdcall DDraw_EnumDisplayModeCallback(DDSURFACEDESC1 * pDesc, void * p
 
     uint32_t nBpp = pDesc->ddpfPixelFormat.dwRGBBitCount;
     if (nBpp == 32 && pDesc->dwWidth == 640 && pDesc->dwHeight == 480) {
-        dwModeFlags = Fog::BitBuffer::gadwBitMasks[0];
+        dwModeFlags = Fog::BitBuffer::gdwBitMasks[0];
     } else if (nBpp == 24 && pDesc->dwWidth == 640 && pDesc->dwHeight == 480) {
-        dwModeFlags = Fog::BitBuffer::gadwBitMasks[1];
+        dwModeFlags = Fog::BitBuffer::gdwBitMasks[1];
     } else if (nBpp == 16 && pDesc->dwWidth == 640 && pDesc->dwHeight == 480) {
-        dwModeFlags = Fog::BitBuffer::gadwBitMasks[2];
+        dwModeFlags = Fog::BitBuffer::gdwBitMasks[2];
     } else {
         if (nBpp != 8) {
             return 1;
         }
         if (pDesc->dwWidth == s_anDDrawModeWidths[0] && pDesc->dwHeight == s_anDDrawModeHeights[0]) {
-            dwModeFlags = Fog::BitBuffer::gadwBitMasks[4];
+            dwModeFlags = Fog::BitBuffer::gdwBitMasks[4];
         } else {
             if (nBpp != 8 || pDesc->dwWidth != s_anDDrawModeWidths[1] || pDesc->dwHeight != s_anDDrawModeHeights[1]) {
                 return 1;
             }
-            dwModeFlags = Fog::BitBuffer::gadwBitMasks[3];
+            dwModeFlags = Fog::BitBuffer::gdwBitMasks[3];
         }
     }
 
@@ -220,7 +220,7 @@ HRESULT __stdcall DDraw_EnumDisplayModeCallback(DDSURFACEDESC1 * pDesc, void * p
         LogDDrawError(hResult, "SetDisplayMode (mode enumeration) failed!");
         goto cleanup;
     }
-    if (!(Fog::BitBuffer::gadwBitMasks[3] & dwModeFlags) && !(Fog::BitBuffer::gadwBitMasks[4] & dwModeFlags)) {
+    if (!(Fog::BitBuffer::gdwBitMasks[3] & dwModeFlags) && !(Fog::BitBuffer::gdwBitMasks[4] & dwModeFlags)) {
         DDSURFACEDESC1 sDesc;
         sDesc.dwSize = sizeof(sDesc);
         memset(&sDesc.dwFlags, 0, sizeof(sDesc) - sizeof(sDesc.dwSize));
@@ -308,9 +308,9 @@ BOOL __stdcall sEnumerateDDrawDevices(GUID * pGuid, char * szDriverDescription, 
         D2DDrawDeviceSlotStrc * pSlot = &gaDDrawDeviceSlots[gnDDrawDeviceCount];
         memset(pSlot, 0, sizeof(*pSlot));
         if (pGuid == nullptr) {
-            pSlot->dwFlags |= Fog::BitBuffer::gadwBitMasks[0];
+            pSlot->dwFlags |= Fog::BitBuffer::gdwBitMasks[0];
         } else {
-            pSlot->dwFlags &= Fog::BitBuffer::gadwInvBitMasks[0];
+            pSlot->dwFlags &= Fog::BitBuffer::gdwInvBitMasks[0];
             pSlot->guid = *pGuid;
         }
 
@@ -359,28 +359,28 @@ BOOL __stdcall sEnumerateDDrawDevices(GUID * pGuid, char * szDriverDescription, 
             BOOL bInvalid = FALSE;
             for (int i = 0; i < nModes; i++) {
                 uint32_t dwModeFlags = pSlot->aModes[i].dwModeFlags;
-                if (Fog::BitBuffer::gadwBitMasks[0] & dwModeFlags) {
+                if (Fog::BitBuffer::gdwBitMasks[0] & dwModeFlags) {
                     b32Bit = TRUE;
                 }
-                if (Fog::BitBuffer::gadwBitMasks[1] & dwModeFlags) {
+                if (Fog::BitBuffer::gdwBitMasks[1] & dwModeFlags) {
                     b24Bit = TRUE;
                 }
-                if (Fog::BitBuffer::gadwBitMasks[2] & dwModeFlags) {
+                if (Fog::BitBuffer::gdwBitMasks[2] & dwModeFlags) {
                     b16Bit = TRUE;
                 }
-                if (Fog::BitBuffer::gadwBitMasks[3] & dwModeFlags) {
+                if (Fog::BitBuffer::gdwBitMasks[3] & dwModeFlags) {
                     bUIMode = TRUE;
                 }
-                if (Fog::BitBuffer::gadwBitMasks[4] & dwModeFlags) {
+                if (Fog::BitBuffer::gdwBitMasks[4] & dwModeFlags) {
                     bGameMode = TRUE;
                 }
             }
             if (b32Bit) {
                 D2VT_TRACE("\t\tSupports 32 bit cutscenes.");
-                pSlot->dwFlags |= Fog::BitBuffer::gadwBitMasks[1];
+                pSlot->dwFlags |= Fog::BitBuffer::gdwBitMasks[1];
             } else if (b24Bit) {
                 D2VT_TRACE("\t\tSupports 24 bit cutscenes.");
-                pSlot->dwFlags |= Fog::BitBuffer::gadwBitMasks[2];
+                pSlot->dwFlags |= Fog::BitBuffer::gdwBitMasks[2];
             } else if (!b16Bit) {
                 D2VT_TRACE("\t\tCouldn't find valid display mode for cutscenes.");
                 bInvalid = TRUE;
@@ -404,7 +404,7 @@ BOOL __stdcall sEnumerateDDrawDevices(GUID * pGuid, char * szDriverDescription, 
             goto cleanup;
         }
         if (!gbDDrawDirectX3Only) {
-            // Literal bits 3 and 4 here, not gadwBitMasks.
+            // Literal bits 3 and 4 here, not gdwBitMasks.
             if (sDDCaps.dwCaps2 & DDCAPS2_PRIMARYGAMMA) {
                 pSlot->dwFlags |= 8;
             }

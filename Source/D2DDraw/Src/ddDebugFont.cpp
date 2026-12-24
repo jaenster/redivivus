@@ -130,7 +130,7 @@ static int32_t __stdcall sDrawDebugFontChar(int32_t nX, char cCharacter, int32_t
     if (nCharOffset <= 0x5f) {
       uint8_t* pPixel;
       pFontData = &gpD2ddDebugFont->byGlyphPixels + gaD2ddDebugFontCharOffsets[(char)nCharOffset];
-      pPixel = gpRenderBackBufferBits + nX + RENDERER_nWindowWidth * nY;
+      pPixel = gpbOffscreenBuffer + nX + gnBufferWidth * nY;
       nRowCount = 0x10;
       do {
         nColCount = 8;
@@ -144,7 +144,7 @@ static int32_t __stdcall sDrawDebugFontChar(int32_t nX, char cCharacter, int32_t
         } while (nColCount);
 
         nRowCount--;
-        pPixel = pPixel + RENDERER_nWindowWidth - 8;
+        pPixel = pPixel + gnBufferWidth - 8;
       } while (nRowCount);
 
       return gaD2ddDebugFontCharWidths[(char)nCharOffset]; // steer-ok: file-static table of this unit
@@ -178,14 +178,14 @@ BOOL __stdcall AreBlendedShadowsEnabled() {
 void __fastcall DrawSolidRectEx(int32_t nXStart, int32_t nYStart, int32_t nXEnd, int32_t nYEnd, BYTE dwColor, int32_t nDrawMode) {
     int nDrawMode2;
     uint8_t* pBlendTable = GetPalettePointer(nDrawMode, (uint32_t*)&nDrawMode2);
-    const int nX1 = min(max(nXStart, 0), RENDERER_nWindowWidth - 1); // steer-ok: windef.h min/max macros
-    const int nX2 = min(max(nXEnd, 0), RENDERER_nWindowWidth - 1); // steer-ok: windef.h min/max macros
+    const int nX1 = min(max(nXStart, 0), gnBufferWidth - 1); // steer-ok: windef.h min/max macros
+    const int nX2 = min(max(nXEnd, 0), gnBufferWidth - 1); // steer-ok: windef.h min/max macros
     if (nX1 == nX2) {
       return;
     }
 
-    const int nY1 = min(max(nYStart, 0), RENDERER_nWindowHeight - 1); // steer-ok: windef.h min/max macros
-    const int nY2 = min(max(nYEnd, 0), RENDERER_nWindowHeight - 1); // steer-ok: windef.h min/max macros
+    const int nY1 = min(max(nYStart, 0), gnBufferHeight - 1); // steer-ok: windef.h min/max macros
+    const int nY2 = min(max(nYEnd, 0), gnBufferHeight - 1); // steer-ok: windef.h min/max macros
     if (nY2 == nY1) {
       return;
     }
@@ -194,13 +194,13 @@ void __fastcall DrawSolidRectEx(int32_t nXStart, int32_t nYStart, int32_t nXEnd,
       exit(-1);
     }
 
-    uint8_t* pScanline = gpRenderBackBufferBits + RENDERER_nWindowWidth * nY1 + nX1;
+    uint8_t* pScanline = gpbOffscreenBuffer + gnBufferWidth * nY1 + nX1;
     int nRows = nY2 - nY1;
     switch (nDrawMode2) {
       default:
         while (nRows--) {
           memset(pScanline, dwColor, nX2 - nX1);
-          pScanline += RENDERER_nWindowWidth;
+          pScanline += gnBufferWidth;
         }
         break;
 
@@ -213,7 +213,7 @@ void __fastcall DrawSolidRectEx(int32_t nXStart, int32_t nYStart, int32_t nXEnd,
             pRowPixel++;
           }
 
-          pScanline += RENDERER_nWindowWidth;
+          pScanline += gnBufferWidth;
         }
         break;
 
@@ -226,7 +226,7 @@ void __fastcall DrawSolidRectEx(int32_t nXStart, int32_t nYStart, int32_t nXEnd,
             pRowPixel++;
           }
 
-          pScanline += RENDERER_nWindowWidth;
+          pScanline += gnBufferWidth;
         }
         break;
     }
@@ -258,11 +258,11 @@ void __fastcall DrawSolidRectAlpha(int nXStart, int nYStart, int nXEnd, int nYEn
 
 // DirectDraw renderer internal helpers for sprite visibility testing, clip rect computation, debug font rendering, shadow quality query, pixel/line drawing primitives, and smacker video frame blitting.
 void __fastcall DrawPixel(int32_t nX, int32_t nY, BYTE nPaletteIndex) {
-    if (!(nX >= 0 && nX < RENDERER_nWindowWidth && nY >= 0 && nY < RENDERER_nWindowHeight)) {
+    if (!(nX >= 0 && nX < gnBufferWidth && nY >= 0 && nY < gnBufferHeight)) {
       return;
     }
 
-    gpRenderBackBufferBits[nX + RENDERER_nWindowWidth * nY] = nPaletteIndex;
+    gpbOffscreenBuffer[nX + gnBufferWidth * nY] = nPaletteIndex;
 }
 
 void __fastcall DrawLine(int32_t nXStart, int32_t nYStart, int32_t nXEnd, int32_t nYEnd, BYTE dwColor, BYTE nAlpha) {
@@ -284,8 +284,8 @@ void __fastcall DrawLine(int32_t nXStart, int32_t nYStart, int32_t nXEnd, int32_
     } else {
       nStepY = 1;
     }
-    if (nXStart >= 0 && nXStart < RENDERER_nWindowWidth && nYStart >= 0 && nYStart < RENDERER_nWindowHeight) {
-          gpRenderBackBufferBits[RENDERER_nWindowWidth * nYStart + nXStart] = dwColor;
+    if (nXStart >= 0 && nXStart < gnBufferWidth && nYStart >= 0 && nYStart < gnBufferHeight) {
+          gpbOffscreenBuffer[gnBufferWidth * nYStart + nXStart] = dwColor;
         }
 
     int nError = 0;
@@ -297,8 +297,8 @@ void __fastcall DrawLine(int32_t nXStart, int32_t nYStart, int32_t nXEnd, int32_
           nX += nStepX;
           nError -= nDeltaY;
         }
-        if (nX >= 0 && nX < RENDERER_nWindowWidth && nY >= 0 && nY < RENDERER_nWindowHeight) {
-          gpRenderBackBufferBits[RENDERER_nWindowWidth * nY + nX] = dwColor;
+        if (nX >= 0 && nX < gnBufferWidth && nY >= 0 && nY < gnBufferHeight) {
+          gpbOffscreenBuffer[gnBufferWidth * nY + nX] = dwColor;
         }
       }
     } else {
@@ -309,8 +309,8 @@ void __fastcall DrawLine(int32_t nXStart, int32_t nYStart, int32_t nXEnd, int32_
           nY += nStepY;
           nError -= nDeltaX;
         }
-        if (nX >= 0 && nX < RENDERER_nWindowWidth && nY >= 0 && nY < RENDERER_nWindowHeight) {
-          gpRenderBackBufferBits[RENDERER_nWindowWidth * nY + nX] = dwColor;
+        if (nX >= 0 && nX < gnBufferWidth && nY >= 0 && nY < gnBufferHeight) {
+          gpbOffscreenBuffer[gnBufferWidth * nY + nX] = dwColor;
         }
       }
     }
@@ -338,7 +338,7 @@ static void __stdcall DrawLine2(POINT * pStartPoint, POINT * pEndPoint, BYTE nPa
     int nCurrentY = pStartPoint->y;
     int nPixelsDrawn = 0;
 
-    while (!(nCurrentY >= 0 && nCurrentY < RENDERER_nWindowHeight && nCurrentX >= 0 && nCurrentX < RENDERER_nWindowWidth)) {
+    while (!(nCurrentY >= 0 && nCurrentY < gnBufferHeight && nCurrentX >= 0 && nCurrentX < gnBufferWidth)) {
       nAccumulatorX += nStepX;
       if (nAccumulatorX >= 0x10000 || nAccumulatorX <= -0x10000) {
         const int nStep = nAccumulatorX / 0x10000;
@@ -359,7 +359,7 @@ static void __stdcall DrawLine2(POINT * pStartPoint, POINT * pEndPoint, BYTE nPa
       ++nPixelsDrawn;
     }
 
-    uint8_t* pPixelDst = gpRenderBackBufferBits + nCurrentY * RENDERER_nWindowWidth + nCurrentX;
+    uint8_t* pPixelDst = gpbOffscreenBuffer + nCurrentY * gnBufferWidth + nCurrentX;
     *pPixelDst = nPaletteIndex;
 
     for (++nPixelsDrawn; nPixelsDrawn < nLineLength; ++nPixelsDrawn) {
@@ -371,7 +371,7 @@ static void __stdcall DrawLine2(POINT * pStartPoint, POINT * pEndPoint, BYTE nPa
         nAccumulatorX -= nStep * 0x10000;
       }
 
-      if (nCurrentX < 0 || nCurrentX >= RENDERER_nWindowWidth) {
+      if (nCurrentX < 0 || nCurrentX >= gnBufferWidth) {
         return;
       }
 
@@ -379,11 +379,11 @@ static void __stdcall DrawLine2(POINT * pStartPoint, POINT * pEndPoint, BYTE nPa
       if (nAccumulatorY >= 0x10000 || nAccumulatorY <= -0x10000) {
         const int nStep = nAccumulatorY / 0x10000;
         nCurrentY += nStep;
-        pPixelDst += nStep * RENDERER_nWindowWidth;
+        pPixelDst += nStep * gnBufferWidth;
         nAccumulatorY -= nStep * 0x10000;
       }
 
-      if (nCurrentY < 0 || nCurrentY >= RENDERER_nWindowHeight) {
+      if (nCurrentY < 0 || nCurrentY >= gnBufferHeight) {
         return;
       }
 
@@ -467,20 +467,20 @@ void __fastcall DrawSolidRect(RECT * pRect, BYTE nPaletteIndex) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x166);
       exit(-1);
     }
-    if (pRect->right < 0 || pRect->left >= RENDERER_nWindowWidth || pRect->bottom < 0 || pRect->top >= RENDERER_nWindowHeight) {
+    if (pRect->right < 0 || pRect->left >= gnBufferWidth || pRect->bottom < 0 || pRect->top >= gnBufferHeight) {
       return;
     }
     if (pRect->left < 0) {
       pRect->left = 0;
     }
-    if (pRect->right >= RENDERER_nWindowWidth) {
-      pRect->right = RENDERER_nWindowWidth - 1;
+    if (pRect->right >= gnBufferWidth) {
+      pRect->right = gnBufferWidth - 1;
     }
     if (pRect->top < 0) {
       pRect->top = 0;
     }
-    if (pRect->bottom >= RENDERER_nWindowHeight) {
-      pRect->bottom = RENDERER_nWindowHeight - 1;
+    if (pRect->bottom >= gnBufferHeight) {
+      pRect->bottom = gnBufferHeight - 1;
     }
 
     const uint32_t nFillWidth = pRect->right - pRect->left;
@@ -489,13 +489,13 @@ void __fastcall DrawSolidRect(RECT * pRect, BYTE nPaletteIndex) {
       return;
     }
 
-    uint8_t* pRowDst = gpRenderBackBufferBits + (pRect->top * RENDERER_nWindowWidth + pRect->left);
+    uint8_t* pRowDst = gpbOffscreenBuffer + (pRect->top * gnBufferWidth + pRect->left);
     while (nRowCount--) {
       for (uint32_t x = 0; x < nFillWidth; x++) {
         pRowDst[x] = nPaletteIndex;
       }
 
-      pRowDst += RENDERER_nWindowWidth;
+      pRowDst += gnBufferWidth;
     }
 }
 
@@ -523,11 +523,11 @@ void __fastcall ClearScreen(BOOL bPartial) {
     }
     if (nDDrawResult == -0x7789fe52) {
       if (bPartial) {
-        memset(gpRenderBackBufferBits, 0, RENDERER_nWindowWidth * (RENDERER_nWindowHeight - 0x2f));
+        memset(gpbOffscreenBuffer, 0, gnBufferWidth * (gnBufferHeight - 0x2f));
         return;
       }
 
-      memset(gpRenderBackBufferBits, 0, RENDERER_nWindowHeight * RENDERER_nWindowWidth);
+      memset(gpbOffscreenBuffer, 0, gnBufferHeight * gnBufferWidth);
       return;
     }
 

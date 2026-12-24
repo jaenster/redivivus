@@ -19,10 +19,10 @@
 struct DC6;
 typedef uint32_t DRAWMODE;
 struct D2EscMenuItemStrc;
-struct D2UIMouseMsgStrc;
+struct PARAMS;
 #ifndef RECON_FPTD_pfnEscMenuItemAction
 #define RECON_FPTD_pfnEscMenuItemAction
-typedef void (__fastcall *pfnEscMenuItemAction)(struct D2EscMenuItemStrc * pItem, struct D2UIMouseMsgStrc * pMsg);
+typedef void (__fastcall *pfnEscMenuItemAction)(struct D2EscMenuItemStrc * pItem, struct PARAMS * pMsg);
 #endif
 #ifndef RECON_FPTD_pfnEscMenuItemVisible
 #define RECON_FPTD_pfnEscMenuItemVisible
@@ -47,15 +47,15 @@ struct D2EscMenuItemStrc {
     /* 0x000 */ int nMenuItemType; // 0=centered, 1=split_dual, 2=progress_bar, -1=disabled
     /* 0x004 */ int nExpansionOnly; // 0=always visible, 1=expansion only
     /* 0x008 */ int nYPosition; // Calculated Y position on screen
-    /* 0x00C */ char szLocalizedImagePath[260]; // Path to main localized DC6 image
+    /* 0x00C */ char pcButtonFile[260]; // Path to main localized DC6 image
     /* 0x110 */ BOOL (__stdcall *fpVisibilityCheck)(); // Returns whether the row is available on this system; called with no arguments
-    /* 0x114 */ void (__fastcall *fpClickCallback)(struct D2EscMenuItemStrc *, struct D2UIMouseMsgStrc *); // Invoked when the item is activated; ClickMenuItem loads ECX with the item
-    /* 0x118 */ void (__fastcall *fpInitCallback)(struct D2EscMenuItemStrc *, struct D2UIMouseMsgStrc *); // Invoked once from LoadLocalizedImages to seed nImageIndex from the live setting
-    /* 0x11C */ void (__fastcall *fpDrawCallback)(struct D2EscMenuItemStrc *, struct D2UIMouseMsgStrc *); // Invoked every frame from DrawEscMenu to refresh nImageIndex before the row is drawn
-    /* 0x120 */ uint32_t nSubImageCount; // Number of sub-images (max 4)
+    /* 0x114 */ void (__fastcall *fpClickCallback)(struct D2EscMenuItemStrc *, struct PARAMS *); // Invoked when the item is activated; ClickMenuItem loads ECX with the item
+    /* 0x118 */ void (__fastcall *fpInitCallback)(struct D2EscMenuItemStrc *, struct PARAMS *); // Invoked once from LoadLocalizedImages to seed nImageIndex from the live setting
+    /* 0x11C */ void (__fastcall *fpDrawCallback)(struct D2EscMenuItemStrc *, struct PARAMS *); // Invoked every frame from DrawEscMenu to refresh nImageIndex before the row is drawn
+    /* 0x120 */ uint32_t dwCount; // Number of sub-images (max 4)
     /* 0x124 */ uint32_t nImageIndex; // Current image index or state
     /* 0x128 */ int bSelected; // Boolean: is this item selected
-    /* 0x12C */ char szSubImagePath[4][260]; // Paths of the sub-images (nSubImageCount of them, max 4)
+    /* 0x12C */ char pcChoiceFile[4][260]; // MAX_CHOICE: Paths of the sub-images (dwCount of them, max 4)
     /* 0x53C */ struct DC6 * pDC6Main; // Loaded main DC6 image
     /* 0x540 */ struct DC6 * pDC6SubImages[4]; // Array of loaded sub-image DC6 pointers
 };
@@ -70,18 +70,18 @@ struct D2EscMenuUIFlagStrc {
 };
 
 #endif // D2_DEFINED_D2EscMenuUIFlagStrc
-D2_PACKED_BEGIN struct __attribute__((packed)) D2UIMouseMsgStrc {
-    /* 0x00 */ HWND hWnd; // HWND the message was delivered to. Built by Storm::WindowHandle::WND_DispatchWindowMessage @00420b00 as its local hMsgWnd at Stack[-0x24], which it passes to SEvtDispatch as the opaque pData.
-    /* 0x04 */ uint32_t uMsg; // Windows message id. WND_DispatchWindowMessage local uMsgL at Stack[-0x20].
-    /* 0x08 */ WPARAM nWParam; // WPARAM. WND_DispatchWindowMessage local nMsgWParam at Stack[-0x1c]. Read as a byte virtual-key code by InputFormKeyHandler/INPUT_FormKeyUpHandler.
-    /* 0x0C */ D2UIMsgLParamUnion uLParam; // LPARAM. Built by Storm::WindowHandle::WND_DispatchWindowMessage @00420b00 as its local dwMsgLParam at Stack[-0x18]. For mouse messages the low half is the cursor x and the high half the cursor y (76 handlers read it as a ushort pair); for key messages the whole dword is the keyboard flag word, and 14 handlers test bit 30 (0x40000000, auto-repeat). Modelled as the raw LPARAM because that is the only reading true at every site.
-    /* 0x10 */ uint32_t nCmdCode; // WM_COMMAND notification code, HIWORD(wParam), else 0. WND_DispatchWindowMessage local nCmdCode at Stack[-0x14].
+D2_PACKED_BEGIN struct __attribute__((packed)) PARAMS {
+    /* 0x00 */ HWND window; // HWND the message was delivered to. Built by Storm::Source::SMsg::WND_DispatchWindowMessage @00420b00 as its local hMsgWnd at Stack[-0x24], which it passes to SEvtDispatch as the opaque pData.
+    /* 0x04 */ uint32_t message; // Windows message id. WND_DispatchWindowMessage local uMsgL at Stack[-0x20].
+    /* 0x08 */ WPARAM wparam; // WPARAM. WND_DispatchWindowMessage local nMsgWParam at Stack[-0x1c]. Read as a byte virtual-key code by InputFormKeyHandler/INPUT_FormKeyUpHandler.
+    /* 0x0C */ D2UIMsgLParamUnion lparam; // LPARAM. Built by Storm::Source::SMsg::WND_DispatchWindowMessage @00420b00 as its local dwMsgLParam at Stack[-0x18]. For mouse messages the low half is the cursor x and the high half the cursor y (76 handlers read it as a ushort pair); for key messages the whole dword is the keyboard flag word, and 14 handlers test bit 30 (0x40000000, auto-repeat). Modelled as the raw LPARAM because that is the only reading true at every site.
+    /* 0x10 */ uint32_t notifycode; // WM_COMMAND notification code, HIWORD(wParam), else 0. WND_DispatchWindowMessage local nCmdCode at Stack[-0x14].
     /* 0x14 */ uint8_t field_0x14;
     /* 0x15 */ uint8_t field_0x15;
     /* 0x16 */ uint8_t field_0x16;
     /* 0x17 */ uint8_t field_0x17;
-    /* 0x18 */ uint32_t bHandled; // Handler sets 1 to mark the message consumed. Returned to the caller through WND_DispatchWindowMessage's pdwResult1.
-    /* 0x1C */ LRESULT dwResult; // Handler result, returned through WND_DispatchWindowMessage's pdwResult2.
+    /* 0x18 */ uint32_t useresult; // Handler sets 1 to mark the message consumed. Returned to the caller through WND_DispatchWindowMessage's pdwResult1.
+    /* 0x1C */ LRESULT result; // Handler result, returned through WND_DispatchWindowMessage's pdwResult2.
 }; D2_PACKED_END
 
 namespace D2Client::UI::EscMenu {
@@ -89,71 +89,71 @@ namespace D2Client::UI::EscMenu {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
-void __fastcall SliderApplyMasterVolumeFromSlider(struct D2EscMenuItemStrc * pItem, struct D2UIMouseMsgStrc * pMsg);
-void __fastcall SliderApplyMasterVolume(struct D2EscMenuItemStrc * pItem, struct D2UIMouseMsgStrc * pMsg);
-void __fastcall SliderApplyMusicVolumeFromSlider(struct D2EscMenuItemStrc * pItem, struct D2UIMouseMsgStrc * pMsg);
-void __fastcall SliderApplyMusicVolume(struct D2EscMenuItemStrc * pItem, struct D2UIMouseMsgStrc * pMsg);
-void __fastcall Init3DSoundItem(struct D2EscMenuItemStrc * pItem, struct D2UIMouseMsgStrc * pMsg);
-void __fastcall SliderApplyPositionalBiasFromSlider(struct D2EscMenuItemStrc * pItem, struct D2UIMouseMsgStrc * pMsg);
-void __fastcall SliderApplyPositionalBias(struct D2EscMenuItemStrc * pItem, struct D2UIMouseMsgStrc * pMsg);
-void __fastcall InitEaxSoundItem(struct D2EscMenuItemStrc * pItem, struct D2UIMouseMsgStrc * pMsg);
-void __fastcall SliderApplyNpcSpeech(struct D2EscMenuItemStrc * pItem, struct D2UIMouseMsgStrc * pMsg);
-void __fastcall SliderLoadAndApplyNpcSpeech(struct D2EscMenuItemStrc * pItem, struct D2UIMouseMsgStrc * pMsg);
-void __fastcall SliderApplyLightQuality(struct D2EscMenuItemStrc * pItem, struct D2UIMouseMsgStrc * pMsg);
-void __fastcall SliderInitLightQuality(struct D2EscMenuItemStrc * pItem, struct D2UIMouseMsgStrc * pMsg);
-void __fastcall SliderApplyBlendedShadows(struct D2EscMenuItemStrc * pItem, struct D2UIMouseMsgStrc * pMsg);
-void __fastcall SliderInitBlendedShadows(struct D2EscMenuItemStrc * pItem, struct D2UIMouseMsgStrc * pMsg);
-void __fastcall SliderApplyResolution(struct D2EscMenuItemStrc * pItem, struct D2UIMouseMsgStrc * pMsg);
-void __fastcall SliderLoadAndApplyResolution(struct D2EscMenuItemStrc * pItem, struct D2UIMouseMsgStrc * pMsg);
-void __fastcall SliderApplyPerspective(struct D2EscMenuItemStrc * pItem, struct D2UIMouseMsgStrc * pMsg);
+void __fastcall SliderApplyMasterVolumeFromSlider(struct D2EscMenuItemStrc * pItem, struct PARAMS * pMsg);
+void __fastcall SliderApplyMasterVolume(struct D2EscMenuItemStrc * pItem, struct PARAMS * pMsg);
+void __fastcall SliderApplyMusicVolumeFromSlider(struct D2EscMenuItemStrc * pItem, struct PARAMS * pMsg);
+void __fastcall SliderApplyMusicVolume(struct D2EscMenuItemStrc * pItem, struct PARAMS * pMsg);
+void __fastcall Init3DSoundItem(struct D2EscMenuItemStrc * pItem, struct PARAMS * pMsg);
+void __fastcall SliderApplyPositionalBiasFromSlider(struct D2EscMenuItemStrc * pItem, struct PARAMS * pMsg);
+void __fastcall SliderApplyPositionalBias(struct D2EscMenuItemStrc * pItem, struct PARAMS * pMsg);
+void __fastcall InitEaxSoundItem(struct D2EscMenuItemStrc * pItem, struct PARAMS * pMsg);
+void __fastcall SliderApplyNpcSpeech(struct D2EscMenuItemStrc * pItem, struct PARAMS * pMsg);
+void __fastcall SliderLoadAndApplyNpcSpeech(struct D2EscMenuItemStrc * pItem, struct PARAMS * pMsg);
+void __fastcall SliderApplyLightQuality(struct D2EscMenuItemStrc * pItem, struct PARAMS * pMsg);
+void __fastcall SliderInitLightQuality(struct D2EscMenuItemStrc * pItem, struct PARAMS * pMsg);
+void __fastcall SliderApplyBlendedShadows(struct D2EscMenuItemStrc * pItem, struct PARAMS * pMsg);
+void __fastcall SliderInitBlendedShadows(struct D2EscMenuItemStrc * pItem, struct PARAMS * pMsg);
+void __fastcall SliderApplyResolution(struct D2EscMenuItemStrc * pItem, struct PARAMS * pMsg);
+void __fastcall SliderLoadAndApplyResolution(struct D2EscMenuItemStrc * pItem, struct PARAMS * pMsg);
+void __fastcall SliderApplyPerspective(struct D2EscMenuItemStrc * pItem, struct PARAMS * pMsg);
 // Reads the perspective setting from the registry, applies it via SetPerspective if the hardware supports it, and updates the view rectangle. (StorePerspective at 0047d187 was a stray entry inside this body.)
-void __fastcall SliderLoadAndApplyPerspective(struct D2EscMenuItemStrc * pItem, struct D2UIMouseMsgStrc * pMsg);
-void __fastcall StoreGamma(struct D2EscMenuItemStrc * pItem, struct D2UIMouseMsgStrc * pMsg);
-void __fastcall SliderInitGamma(struct D2EscMenuItemStrc * pItem, struct D2UIMouseMsgStrc * pMsg);
-void __fastcall SliderApplyContrast(struct D2EscMenuItemStrc * pItem, struct D2UIMouseMsgStrc * pMsg);
-void __fastcall SliderInitContrast(struct D2EscMenuItemStrc * pItem, struct D2UIMouseMsgStrc * pMsg);
-void __fastcall SliderApplyAutomapMode(struct D2EscMenuItemStrc * pItem, struct D2UIMouseMsgStrc * pMsg);
-void __fastcall SliderInitAutomapMode(struct D2EscMenuItemStrc * pItem, struct D2UIMouseMsgStrc * pMsg);
-void __fastcall SliderApplyAutomapFade(struct D2EscMenuItemStrc * pItem, struct D2UIMouseMsgStrc * pMsg);
-void __fastcall SliderInitAutomapFade(struct D2EscMenuItemStrc * pItem, struct D2UIMouseMsgStrc * pMsg);
-void __fastcall SliderApplyAutomapCenters(struct D2EscMenuItemStrc * pItem, struct D2UIMouseMsgStrc * pMsg);
-void __fastcall InitAutomapCenterItem(struct D2EscMenuItemStrc * pItem, struct D2UIMouseMsgStrc * pMsg);
-void __fastcall SliderApplyAutomapParty(struct D2EscMenuItemStrc * pItem, struct D2UIMouseMsgStrc * pMsg);
-void __fastcall InitAutomapPartyItem(struct D2EscMenuItemStrc * pItem, struct D2UIMouseMsgStrc * pMsg);
-void __fastcall SliderInitAutomapParty(struct D2EscMenuItemStrc * pItem, struct D2UIMouseMsgStrc * pMsg);
-void __stdcall InputEscMenuMouseDown(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall InputEscMenuMouseUp(struct D2UIMouseMsgStrc * pMsg);
-// Navigates to next menu item (down arrow key). Increments selected index in gpEscMenuItemCount, wrapping to 0 at end. Skips disabled items by checking enable callback. Plays navigation sound.
-void __stdcall InputEscMenuNavigateNext(struct D2UIMouseMsgStrc * pMsg);
-// Navigates to previous menu item (up arrow key). Decrements selected index in gpEscMenuItemCount, wrapping to last at beginning. Skips disabled items by checking enable callback. Plays navigation sound.
-void __stdcall InputEscMenuNavigatePrev(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall InputEscMenuOptionDecrease(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall InputEscMenuOptionIncrease(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall InputEscMenuExecuteSelection(struct D2UIMouseMsgStrc * pMsg);
+void __fastcall SliderLoadAndApplyPerspective(struct D2EscMenuItemStrc * pItem, struct PARAMS * pMsg);
+void __fastcall StoreGamma(struct D2EscMenuItemStrc * pItem, struct PARAMS * pMsg);
+void __fastcall SliderInitGamma(struct D2EscMenuItemStrc * pItem, struct PARAMS * pMsg);
+void __fastcall SliderApplyContrast(struct D2EscMenuItemStrc * pItem, struct PARAMS * pMsg);
+void __fastcall SliderInitContrast(struct D2EscMenuItemStrc * pItem, struct PARAMS * pMsg);
+void __fastcall SliderApplyAutomapMode(struct D2EscMenuItemStrc * pItem, struct PARAMS * pMsg);
+void __fastcall SliderInitAutomapMode(struct D2EscMenuItemStrc * pItem, struct PARAMS * pMsg);
+void __fastcall SliderApplyAutomapFade(struct D2EscMenuItemStrc * pItem, struct PARAMS * pMsg);
+void __fastcall SliderInitAutomapFade(struct D2EscMenuItemStrc * pItem, struct PARAMS * pMsg);
+void __fastcall SliderApplyAutomapCenters(struct D2EscMenuItemStrc * pItem, struct PARAMS * pMsg);
+void __fastcall InitAutomapCenterItem(struct D2EscMenuItemStrc * pItem, struct PARAMS * pMsg);
+void __fastcall SliderApplyAutomapParty(struct D2EscMenuItemStrc * pItem, struct PARAMS * pMsg);
+void __fastcall InitAutomapPartyItem(struct D2EscMenuItemStrc * pItem, struct PARAMS * pMsg);
+void __fastcall SliderInitAutomapParty(struct D2EscMenuItemStrc * pItem, struct PARAMS * pMsg);
+void __stdcall InputEscMenuMouseDown(struct PARAMS * pMsg);
+void __stdcall InputEscMenuMouseUp(struct PARAMS * pMsg);
+// Navigates to next menu item (down arrow key). Increments selected index in sgptMenuInfo, wrapping to 0 at end. Skips disabled items by checking enable callback. Plays navigation sound.
+void __stdcall InputEscMenuNavigateNext(struct PARAMS * pMsg);
+// Navigates to previous menu item (up arrow key). Decrements selected index in sgptMenuInfo, wrapping to last at beginning. Skips disabled items by checking enable callback. Plays navigation sound.
+void __stdcall InputEscMenuNavigatePrev(struct PARAMS * pMsg);
+void __stdcall InputEscMenuOptionDecrease(struct PARAMS * pMsg);
+void __stdcall InputEscMenuOptionIncrease(struct PARAMS * pMsg);
+void __stdcall InputEscMenuExecuteSelection(struct PARAMS * pMsg);
 // Loads all localized DC6 images for an escape menu table. Iterates menu items, fetches language abbreviation from INI config (e.g., "ENG", "DEU"), constructs paths like "DATA\LOCAL\{lang}\UI\{item}.dc6" and loads main image plus up to 4 sub-images per item. Skips expansion-only items in classic mode. Calls item initialization callbacks after loading.
-void __fastcall LoadLocalizedImages(int * pMenuHeader, struct D2EscMenuItemStrc * pMenuTable);
-// Initializes escape menu system. Loads all DC6 images for 5 menu tables (main, options, help, and two save/exit variants for classic vs expansion). Loads widget decorations (OptBar progress bar, OptBarC colored bar, OptSkull slider marker). Measures rotating star cursor icon to determine maximum frame width for centering calculations. Sets gpEscMenuItemCount and gpEscMenuCurrentTable to main menu.
+void __fastcall LoadLocalizedImages(int * pMenuInfo, struct D2EscMenuItemStrc * pMenuItem);
+// Initializes escape menu system. Loads all DC6 images for 5 menu tables (main, options, help, and two save/exit variants for classic vs expansion). Loads widget decorations (OptBar progress bar, OptBarC colored bar, OptSkull slider marker). Measures rotating star cursor icon to determine maximum frame width for centering calculations. Sets sgptMenuInfo and sgptMenuItem to main menu.
 void __stdcall Init();
 // Frees all DC6 images loaded for an escape menu table. Iterates through menu items and calls DC6FreeAndDelete on main image and all sub-images, zeroing the pointers after freeing.
-void __fastcall FreeLoadedImages(int * pnItemCount, struct D2EscMenuItemStrc * pMenuTable);
-// Shuts down escape menu system. Clears gpEscMenuItemCount and gpEscMenuCurrentTable pointers, frees all loaded DC6 images from all menu tables (main, options, save/exit variants), releases skull and bar decoration images.
+void __fastcall FreeLoadedImages(int * pMenuInfo, struct D2EscMenuItemStrc * pMenuItem);
+// Shuts down escape menu system. Clears sgptMenuInfo and sgptMenuItem pointers, frees all loaded DC6 images from all menu tables (main, options, save/exit variants), releases skull and bar decoration images.
 void __stdcall Shutdown();
-// Shows escape menu by table index (0=main, 1=options, 2=help, 3=save/exit). Hides UI panels based on menu config flags, sets UI_ESCMENU mode, switches gpEscMenuCurrentTable and gpEscMenuItemCount to selected table. Sets selected item to last or item 1 for exit confirm.
+// Shows escape menu by table index (0=main, 1=options, 2=help, 3=save/exit). Hides UI panels based on menu config flags, sets UI_ESCMENU mode, switches sgptMenuItem and sgptMenuInfo to selected table. Sets selected item to last or item 1 for exit confirm.
 void __fastcall ShowMenu(int32_t bHideUI, int32_t nMenuIndex);
 void __fastcall RestoreUIState(int32_t bRestoreFlags);
-// Draws menu item as progress bar (skill/stat point allocation). Draws filled portion based on gpEscMenuItemCount header values, optional DC6 decoration, and skull marker at calculated position. Used for visual stat/skill point indicators.
+// Draws menu item as progress bar (skill/stat point allocation). Draws filled portion based on sgptMenuInfo header values, optional DC6 decoration, and skull marker at calculated position. Used for visual stat/skill point indicators.
 void __stdcall DrawProgressBar(struct D2EscMenuItemStrc * pMenuItem, int32_t nBaseY, DRAWMODE eDrawMode, int32_t bIsOptionsMenu);
-// Renders escape menu UI. Tracks mouse position, updates selection via GetItemIndexFromMouseY or handles slider drag. Iterates visible items (skipping expansion-only in classic mode), drawing based on type: 0=centered image, 1=dual-sided images (left -230px, right +230px), 2=progress bar. Draws rotating star cursor on both sides of selected item, animating at tick rate. Uses gpEscMenuItemCount header for spacing and gpEscMenuCurrentTable for item data.
+// Renders escape menu UI. Tracks mouse position, updates selection via GetItemIndexFromMouseY or handles slider drag. Iterates visible items (skipping expansion-only in classic mode), drawing based on type: 0=centered image, 1=dual-sided images (left -230px, right +230px), 2=progress bar. Draws rotating star cursor on both sides of selected item, animating at tick rate. Uses sgptMenuInfo header for spacing and sgptMenuItem for item data.
 void __stdcall DrawEscMenu();
-void __fastcall SwitchToMainMenu(struct D2EscMenuItemStrc * pItem, struct D2UIMouseMsgStrc * pMsg);
-void __fastcall CloseWindowAndRestoreUI(struct D2EscMenuItemStrc * pItem, struct D2UIMouseMsgStrc * pMsg);
-void __fastcall BackToGame(struct D2EscMenuItemStrc * pItem, struct D2UIMouseMsgStrc * pMsg);
-void __fastcall SwitchToSaveExitMenu(struct D2EscMenuItemStrc * pItem, struct D2UIMouseMsgStrc * pMsg);
-void __fastcall SwitchToDeleteCharMenu(struct D2EscMenuItemStrc * pItem, struct D2UIMouseMsgStrc * pMsg);
-void __fastcall SwitchToExpansionSaveExitMenu(struct D2EscMenuItemStrc * pItem, struct D2UIMouseMsgStrc * pMsg);
-void __fastcall ShowControlConfig(struct D2EscMenuItemStrc * pItem, struct D2UIMouseMsgStrc * pMsg);
-void __fastcall SwitchToMainMenuAlt(struct D2EscMenuItemStrc * pItem, struct D2UIMouseMsgStrc * pMsg);
-void __fastcall SwitchToOptionsMenu(struct D2EscMenuItemStrc * pItem, struct D2UIMouseMsgStrc * pMsg);
+void __fastcall SwitchToMainMenu(struct D2EscMenuItemStrc * pItem, struct PARAMS * pMsg);
+void __fastcall CloseWindowAndRestoreUI(struct D2EscMenuItemStrc * pItem, struct PARAMS * pMsg);
+void __fastcall BackToGame(struct D2EscMenuItemStrc * pItem, struct PARAMS * pMsg);
+void __fastcall SwitchToSaveExitMenu(struct D2EscMenuItemStrc * pItem, struct PARAMS * pMsg);
+void __fastcall SwitchToDeleteCharMenu(struct D2EscMenuItemStrc * pItem, struct PARAMS * pMsg);
+void __fastcall SwitchToExpansionSaveExitMenu(struct D2EscMenuItemStrc * pItem, struct PARAMS * pMsg);
+void __fastcall ShowControlConfig(struct D2EscMenuItemStrc * pItem, struct PARAMS * pMsg);
+void __fastcall SwitchToMainMenuAlt(struct D2EscMenuItemStrc * pItem, struct PARAMS * pMsg);
+void __fastcall SwitchToOptionsMenu(struct D2EscMenuItemStrc * pItem, struct PARAMS * pMsg);
 #if !defined(_WIN32) && D2_OS_MAC
 void __stdcall ESCMENU_ShowConfirmMenuSave();
 BOOL __stdcall ESCMENU_IsQuitRequested();

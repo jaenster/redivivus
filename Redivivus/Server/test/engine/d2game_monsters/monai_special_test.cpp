@@ -8,6 +8,7 @@
 #include "Source/D2Game/Ai/AiGeneral.h"
 #include "Source/D2Game/Ai/AiGeneral.inline.h"
 #include "Source/D2Game/Monster/Ai/AI.h"
+#include "Source/D2Headers/D2OriginalModes.h"
 
 using namespace d2game_monsters;
 using namespace d2game_units;
@@ -39,7 +40,7 @@ const AI_Main kSpecialThink[18] = {
     &AI::ThinkSpecialDimVision,
 };
 
-D2UnitStrc * FindMonsterOrNull(uint32_t nGuid) {
+UNIT * FindMonsterOrNull(uint32_t nGuid) {
     return D2Game::UNIT::SUnit::FindUnitFromTable(GetWorld()->pGame, UNIT_MONSTER, nGuid);
 }
 
@@ -58,12 +59,12 @@ TEST_CASE("monai: each special AI state installs its table think and runs") {
             REQUIRE(tArena.Ok());
             ResetSeed(0xa000 + nState * 16 + nClass);
             const POINT tAt = Coords(tArena.Player());
-            D2UnitStrc * pMon = D2Game::Monsters::Spawn::SpawnMonster(GetWorld()->pGame, D2Common::Units::UnitGetRoom(tArena.Player()), nClass, tAt.x + 3, tAt.y, 1);
+            UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(GetWorld()->pGame, D2Common::Units::UnitGetRoom(tArena.Player()), nClass, tAt.x + 3, tAt.y, MMODE_NEUTRAL);
             REQUIRE(pMon != nullptr);
-            const uint32_t nGuid = pMon->nUnitGUID;
+            const uint32_t nGuid = pMon->dwId;
             D2AiGeneralStrc * pAi = D2Game::Ai::AiGeneral::GetAiGeneralFromUnitInline(pMon);
             REQUIRE(pAi != nullptr);
-            const AI_Main pGeneral = pAi->fpFunction;
+            const AI_Main pGeneral = pAi->pfnAi;
             if (nState == 3) {
                 // Function0AttachedCasterInit halts without an owner (0xe17): the master of a pack
                 // owns itself, as SpawnMonsterSetOwnOwner makes one.
@@ -71,20 +72,20 @@ TEST_CASE("monai: each special AI state installs its table think and runs") {
             } else if (nState == 2 || nState == 4 || nState == 7 || nState == 14) {
                 // The hireling and pet states serve a player's pet: PetEvaluateMovementPriority reads
                 // the owner's player data (halts on another owner, Units.cpp 0xfb6).
-                D2Game::Ai::AiGeneral::AssignMinionOwner(GetWorld()->pGame, pMon, (int32_t)tArena.Player()->nUnitGUID, UNIT_PLAYER, 0, 0);
+                D2Game::Ai::AiGeneral::AssignMinionOwner(GetWorld()->pGame, pMon, (int32_t)tArena.Player()->dwId, UNIT_PLAYER, 0, 0);
             }
             AI::AttachCorrectAiFuncToMonster(GetWorld()->pGame, pMon, pAi, nState);
             const bool bSwitchable = nState < 10 || nState > 12 || D2Common::Units::CanSwitchAI(nClass);
             if (bSwitchable) {
                 CHECK(pAi->nFunctionId == nState);
-                CHECK(pAi->fpFunction == kSpecialThink[nState]);
+                CHECK(pAi->pfnAi == kSpecialThink[nState]);
             } else {
                 // A class CanSwitchAI refuses keeps its monstats.txt AI (GetAiFuncFromTable falls back).
-                CHECK(pAi->fpFunction == pGeneral);
+                CHECK(pAi->pfnAi == pGeneral);
             }
             for (int i = 0; i < 120; i++) {
                 tArena.Run(1);
-                D2UnitStrc * p = FindMonsterOrNull(nGuid);
+                UNIT * p = FindMonsterOrNull(nGuid);
                 if (!p) {
                     break;
                 }

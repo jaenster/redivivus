@@ -19,7 +19,7 @@
       ],
       "usedTypes": [
         "D2DrlgLevelDataWildernessLevel",
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "uint32_t"
       ],
       "dh": "7a38fa4e",
@@ -57,7 +57,7 @@
         "sFindWarpExitInColumn"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc"
+        "DRLG_LEVEL"
       ],
       "dh": "6af1fd44",
       "paramStorage": [
@@ -90,7 +90,7 @@
         "sFindWarpExitInColumn"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc"
+        "DRLG_LEVEL"
       ],
       "dh": "9ab8fd42",
       "paramStorage": [
@@ -124,7 +124,7 @@
       ],
       "usedTypes": [
         "D2DrlgLevelDataWildernessLevel",
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "uint32_t"
       ],
       "dh": "b39a17f0",
@@ -189,7 +189,7 @@
       ],
       "usedTypes": [
         "D2DrlgLevelDataWildernessLevel",
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "uint32_t"
       ],
       "dh": "b8a4c4df",
@@ -222,7 +222,7 @@
       ],
       "usedTypes": [
         "D2DrlgLevelDataWildernessLevel",
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "int32_t",
         "uint32_t"
       ],
@@ -253,7 +253,7 @@
       ],
       "usedTypes": [
         "D2DrlgLevelDataWildernessLevel",
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "D2DrlgVertexStrc"
       ],
       "dh": "c2020c11",
@@ -281,7 +281,7 @@
       ],
       "usedTypes": [
         "D2DrlgLevelDataWildernessLevel",
-        "D2DrlgLevelStrc"
+        "DRLG_LEVEL"
       ],
       "dh": "6c3ed7d1",
       "paramStorage": [
@@ -313,7 +313,7 @@
         "Unknown1"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc"
+        "DRLG_LEVEL"
       ],
       "dh": "acfae76b",
       "paramStorage": [
@@ -345,7 +345,7 @@
       ],
       "usedTypes": [
         "D2DrlgLevelDataWildernessLevel",
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "D2SeedStrc",
         "uint32_t"
       ],
@@ -381,7 +381,7 @@
       ],
       "usedTypes": [
         "D2DrlgLevelDataWildernessLevel",
-        "D2DrlgLevelStrc"
+        "DRLG_LEVEL"
       ],
       "dh": "72cdd21e",
       "paramStorage": [
@@ -406,7 +406,7 @@
         "SpawnRandomOutdoorDS1"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "D2SeedStrc",
         "int32_t"
       ],
@@ -444,7 +444,7 @@
         "SpawnOutdoorLevelPresetEx"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "int32_t"
       ],
       "dh": "22fbcdf0",
@@ -479,7 +479,7 @@
         "sSpawnAct1LevelPresets"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc"
+        "DRLG_LEVEL"
       ],
       "dh": "3078eb32",
       "paramStorage": [

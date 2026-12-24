@@ -21,8 +21,8 @@ struct D2ObjectOperateFnArg;
 struct D2QuestArgStrc;
 struct D2QuestDataA1Q4Strc;
 struct D2QuestDataStrc;
-struct D2RoomStrc;
-struct D2UnitStrc;
+struct ROOM;
+struct UNIT;
 struct SGAMEDATA;
 
 namespace D2Game { namespace Quests { namespace QUESTS { namespace A1Q4 {
@@ -34,19 +34,19 @@ namespace D2Game { namespace Quests { namespace QUESTS { namespace A1Q4 {
 // Object/anim init helper for Deckard Cain's NPC unit: sets the active flag,
 // captures the target unit's GUID into the anim-state block, and pushes the
 // update flag so the client re-renders Cain. No quest-state transitions.
-void __fastcall UpdateCainNpcAnimState(struct D2QuestDataStrc * pCainUnit, struct D2UnitStrc * * pTargetUnit);
+void __fastcall UpdateCainNpcAnimState(struct D2QuestDataStrc * pCainUnit, struct UNIT * * pTargetUnit);
 // A1Q4 — NotifyQuestStateToPlayer (per-player callback).
 // Gating predicate used as the "broadcast filter" by SetStateAndBroadcast.
 // Sends quest-update packet 4 to a player ONLY if the quest is in a
 // terminal/about-to-change state: (Completed OR FinishedInPreviousGame) AND NOT
 // JustCompleted AND NOT CannotCompleteQuestInGame. Otherwise returns without sending.
-BOOL __fastcall NotifyQuestStateToPlayer(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+BOOL __fastcall NotifyQuestStateToPlayer(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // A1Q4 — SyncQuestStepToPlayer (per-player iterate callback).
 // Mirrors the server-side quest step-flag into a player's quest record bitfield so
 // the journal shows the right sub-step. If quest not yet Completed/RewardAwaits:
 // nStateFlag==2 -> set Step0x02; nStateFlag in 3..5 -> set Step0x03.
 // Run via IteratePlayerOrMonsterUnits whenever the server step advances.
-BOOL __fastcall SyncQuestStepToPlayer(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+BOOL __fastcall SyncQuestStepToPlayer(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // A1Q4 — Q04_Callback_02 (quest event handler, slot 2).
 // Reacts to monster/NPC events. If target is Akara (0x94): on pending sub-flags
 // fires step transitions — flag 0x53 -> broadcast step 1 (quest given); flag 0x19
@@ -66,7 +66,7 @@ void __fastcall NpcDeactivateCallback(struct D2QuestDataStrc * pQuestData, struc
 //  Cain(0x109): msg 0x7d adds player to participated list & removes from list1;
 //    msg 0x7e/0x7b adds player to list2; both send gossip.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a1q4.cpp
-void __fastcall ScrollMessageCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
+void __fastcall ScrollMessageCallback(struct D2QuestDataStrc * pQuestInfo, struct D2QuestArgStrc * pQuestArgs);
 // A1Q4 — Q04_Callback_00 (quest event handler, slot 0): NPC gossip-line selector.
 // The big "which line should this NPC say" dispatcher for Akara(0x94)/Cain(0x109).
 // Consumes the Deciphered scroll if a turn-in flag is set. Picks gossip message
@@ -78,19 +78,19 @@ void __fastcall NpcActivateCallback(struct D2QuestDataStrc * pQuestData, struct 
 // A1Q4 — SendQuestStatePacket: builds and sends the 0x5d quest-state packet
 // (opcode 0x5d, quest 4) to a single unit's client. Pure network notify, no state change.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a1q4.cpp
-void __fastcall SendQuestStatePacket(struct D2UnitStrc * pUnit);
+void __fastcall SendQuestStatePacket(struct UNIT * pUnit);
 // A1Q4 — Q04_DespawnRogueGuards (per-monster iterate callback).
 // For each Rogue guard monster (classId 0x92) escorting/blocking near Tristram:
 // if it still has an AI sub, clear it (graceful); otherwise force a Death
 // lifecycle transition. On kill, marks the quest sub-flag 0x61 (guards cleared).
 // Driven by Q04_TimerDespawnRogueGuards.
-BOOL __fastcall RemoveCainFromTristram(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+BOOL __fastcall RemoveCainFromTristram(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // A1Q4 — MarkCannotComplete (per-player iterate callback).
 // If a player has NOT yet Completed and has no RewardAwaits, mark their quest record
 // CannotCompleteQuestInGame (they were not present when the quest was force-progressed,
 // so they can't finish it this game) and add them to quest list1. Run when the quest
 // is advanced past the point a latecomer could legitimately complete it.
-BOOL __fastcall MarkCannotComplete(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+BOOL __fastcall MarkCannotComplete(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // A1Q4 — Q04_Callback_14 (quest event handler, slot 0xe): item-count bookkeeping.
 // On the relevant event, bumps the quest sub-struct's held-quest-item counter (field
 // 0x1f) for each of the deciphered scroll ('bkd ') and Scroll of Inifuss ('bks ')
@@ -131,34 +131,34 @@ void __fastcall CallbackUnknown1(struct D2QuestDataStrc * pQuestData, struct D2Q
 void __fastcall RollStonesOrder(struct D2QuestDataStrc * pQuestData);
 // A1Q4 — SetRescueTrigger: stores the rescued-Cain trigger unit GUID into the
 // quest sub-struct (or -1 if none) and sets the rescue-armed flag (0x31). Setter only.
-void __fastcall SetRescueTrigger(::SGAMEDATA * pGame, struct D2QuestDataStrc * pQuestData, struct D2UnitStrc * pUnit);
-// A1Q4 — ActiveFilter (fpActiveFilter): decides whether an NPC shows the quest
+void __fastcall SetRescueTrigger(::SGAMEDATA * pGame, struct D2QuestDataStrc * pQuestData, struct UNIT * pUnit);
+// A1Q4 — ActiveFilter (pActiveFilter): decides whether an NPC shows the quest
 // as "active" (offers dialogue) for this player. Akara(0x94): active if the red
 // Tristram portal is open (step 4) and player still holds the Horadric/Inifuss scroll,
 // OR quest given (step>0) & not done, OR Cain freed (step 6 & JustCompleted), OR
 // RewardAwaits. Cain(0x109): active if player is in his participated list, or has the
 // reward pending. Pure read of quest record + step flag; returns bool, no transitions.
-bool __fastcall ActiveFilter(struct D2QuestDataStrc * pQuestData, int32_t nTargetClassId, struct D2UnitStrc * pUnit, struct D2BitBufferStrc * pBitBuffer, struct D2UnitStrc * pUnitEx);
+bool __fastcall ActiveFilter(struct D2QuestDataStrc * pQuestData, int32_t nTargetClassId, struct UNIT * pUnit, struct D2BitBufferStrc * pBitBuffer, struct UNIT * pUnitEx);
 // A1Q4 — AutoCompleteForActIPlayer (party-member callback).
 // For each Act I party member who hasn't Completed/RewardAwaits yet: if they are
 // currently somewhere in Act I, mark their quest record JustCompleted AND RewardAwaits
 // (credit the rescue to the whole party) and push the quest info to their client.
 // Driven by CompleteOnEnterTristram / OperateFuncActivateInifussTree party loops.
-void __fastcall AutoCompleteForActIPlayer(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+void __fastcall AutoCompleteForActIPlayer(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // A1Q4 — CompleteOnEnterTristram (per-player iterate callback).
 // When a player enters LEVEL_Tristram and hasn't finished: mark JustCompleted AND
 // RewardAwaits, push quest info, then credit every party member via
 // AutoCompleteForActIPlayer. This is the "rescued Cain by reaching Tristram" path.
-BOOL __fastcall CompleteOnEnterTristram(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+BOOL __fastcall CompleteOnEnterTristram(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // A1Q4 — SetQuestCannotComplete (per-player iterate callback).
 // For players not yet Completed/RewardAwaits, set CannotCompleteQuestInGame and send
 // the 0x5d quest-state packet. Used to lock out players who can no longer finish.
-BOOL __fastcall SetQuestCannotComplete(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+BOOL __fastcall SetQuestCannotComplete(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // A1Q4 — RegisterTristramVisitor (per-player iterate callback).
 // If the player is in LEVEL_Tristram, records them into the quest sub-struct
 // (aPlayerGUID[0x1d]) as the Tristram-present unit and returns 1 (stops iteration).
 // Used by MakeTownPortalFromScroolTree to find a witness to anchor the town portal.
-BOOL __fastcall RegisterTristramVisitor(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+BOOL __fastcall RegisterTristramVisitor(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // A1Q4 — Q04_TimerDespawnRogueGuards: quest-timer entry that iterates all monsters
 // running Q04_DespawnRogueGuards (kills/clears the Rogue guards), then clears the
 // "despawn scheduled" flag (0x46).
@@ -171,9 +171,9 @@ uint8_t __fastcall TimerRemoveCainFromTristram(::SGAMEDATA * pGame, struct D2Que
 // auto-complete (CompleteOnEnterTristram) and lock-out (SetQuestCannotComplete)
 // loops and broadcasts step 6 (Cain freed). Asserts/halts if quest data missing.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a1q4.cpp
-void __fastcall CreateTownPortalFromScroolTree(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
-// A1Q4 Gibbet operate fn (OperateFn 10), the cage holding Deckard Cain in Tristram. If the quest is active and not done: plays the open animation, schedules its event frames, toggles the room's has-portal flag, marks JustCompleted and RewardAwaits, pushes quest info, credits the party via AutoCompleteForActIPlayer and records the attacker's GUID. Freeing Cain completes The Search for Cain.
-// Slot from objects.txt OperateFn 10.
+void __fastcall CreateTownPortalFromScroolTree(::SGAMEDATA * pGame, struct UNIT * pUnit);
+// A1Q4 Gibbet operate fn (bOperateFunction 10), the cage holding Deckard Cain in Tristram. If the quest is active and not done: plays the open animation, schedules its event frames, toggles the room's has-portal flag, marks JustCompleted and RewardAwaits, pushes quest info, credits the party via AutoCompleteForActIPlayer and records the attacker's GUID. Freeing Cain completes The Search for Cain.
+// Slot from objects.txt bOperateFunction 10.
 BOOL __fastcall OperateFuncOpenCainGibbet(struct D2ObjectOperateFnArg * pOperation);
 // A1Q4 (Search for Cain) object init/refresh callback for the Cairn-Stones portal object (classId 0x11). If the quest is active and the portal object has not yet been armed, stores the object GUID and schedules SpawnTristramPortal via AddQuestTimer. Calls SetupUpdateFlag on the object unit to trigger a rendering update. Guards against re-entry via flag bytes on the quest-specific data struct.
 void __fastcall InitFuncCairnStone(struct D2ObjectInitFnArg * pInitArg);
@@ -181,13 +181,13 @@ void __fastcall InitFuncCairnStone(struct D2ObjectInitFnArg * pInitArg);
 // For each Act I party member not yet Completed/RewardAwaits, set their quest record
 // Step0x04 (the Cairn-stones-solved sub-step) so the journal reflects the puzzle
 // solution. Driven by the party loop in OBJOP_A1Q4_ActivateHoradricMalusSmith.
-void __fastcall HandleNpcInteraction(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
-// A1Q4 Cairn Stones operate fn (OperateFn 9): lazily rolls the stone order, requires the deciphered scroll ('bkd ') and accepts the stones only in the rolled order. When all five are touched it consumes the scroll, opens the red portal to Tristram and sets step 4.
-// Slot from objects.txt OperateFn 9.
+void __fastcall HandleNpcInteraction(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
+// A1Q4 Cairn Stones operate fn (bOperateFunction 9): lazily rolls the stone order, requires the deciphered scroll ('bkd ') and accepts the stones only in the rolled order. When all five are touched it consumes the scroll, opens the red portal to Tristram and sets step 4.
+// Slot from objects.txt bOperateFunction 9.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a1q4.cpp
 BOOL __fastcall OperateFuncActivateCairnStone(struct D2ObjectOperateFnArg * pOperation);
-// A1Q4 Tree of Inifuss operate fn (OperateFn 12). If the quest is active, not done and the player holds no scroll: plays the use animation, drops the Bark Scroll ('bks '), hooks Callback_09 to watch it, broadcasts step 2 and arms the Cairn Stones sub-flags. The scroll is an item, deciphered at Akara.
-// Slot from objects.txt OperateFn 12.
+// A1Q4 Tree of Inifuss operate fn (bOperateFunction 12). If the quest is active, not done and the player holds no scroll: plays the use animation, drops the Bark Scroll ('bks '), hooks Callback_09 to watch it, broadcasts step 2 and arms the Cairn Stones sub-flags. The scroll is an item, deciphered at Akara.
+// Slot from objects.txt bOperateFunction 12.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a1q4.cpp
 BOOL __fastcall OperateFuncActivateInifussTree(struct D2ObjectOperateFnArg * pOperation);
 // A1Q4 — SendStonesOrderToClient: sends the rolled Cairn-Stones order to a
@@ -195,8 +195,8 @@ BOOL __fastcall OperateFuncActivateInifussTree(struct D2ObjectOperateFnArg * pOp
 // if not done, normalizes each stone classId to 0..4 (subtract 0x11), asserts in range,
 // and transmits. Lets the client highlight stones in the correct activation sequence.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a1q4.cpp
-void __fastcall SendStonesOrderToClient(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
-// A1Q4 — SequenceFilter (fpSequenceFilter): drives quest-chain ordering.
+void __fastcall SendStonesOrderToClient(::SGAMEDATA * pGame, struct UNIT * pUnit);
+// A1Q4 — SequenceFilter (pSequence): drives quest-chain ordering.
 // If quest unstarted but begun (bIsNotIntroduction), logs "Started quest" and sets
 // step flag 1 (quest given). If finished (step 6) or not yet introduced, hands off to
 // the next quest in the chain (nSequenceQuestId = QUEST_ToolsOfTheTrade) by invoking
@@ -210,7 +210,7 @@ void __fastcall SetCainRescuedFlag(::SGAMEDATA * pGame);
 // If the player is in LEVEL_MooMooFarm (the Secret Cow Level, which reuses A1Q4's
 // quest record), sets quest record Step0x10 to mark the cow level as discovered.
 // The Cow Level state piggybacks on the "Search for Cain" quest slot.
-BOOL __fastcall SetSecretCowLevelDiscovered(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+BOOL __fastcall SetSecretCowLevelDiscovered(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // A1Q4 — Q04_Callback_08 (quest event handler, slot 8): Secret Cow Level entry reward.
 // When the cow-portal target is operated: if player hasn't already got Step0x10 and has
 // beaten the final act (Diablo/Baal per expansion), set Step0x10 (cow level unlocked),
@@ -228,7 +228,7 @@ int __fastcall GetPortalCreatedFlag(::SGAMEDATA * pGame);
 // pushes the update flag so the object renders in the correct state. No quest transition.
 void __fastcall InitFuncInifussTree(struct D2ObjectInitFnArg * pInitArg);
 // A1Q4 — Objects_InitFn13: init callback that attaches the spawned object to the
-// A1Q4 quest (AttachToUnitByQuestId) so its OperateFn/events route to this quest;
+// A1Q4 quest (AttachToUnitByQuestId) so its bOperateFunction/events route to this quest;
 // otherwise sets a default render flag. No quest-state transition.
 void __fastcall InitFuncInvisibleObject(struct D2ObjectInitFnArg * pInitArg);
 // A1Q4 — InitCainGibbetObject: anim-init helper for the Cain cage/gibbet
@@ -237,7 +237,7 @@ void __fastcall InitFuncInvisibleObject(struct D2ObjectInitFnArg * pInitArg);
 void __fastcall InitCainGibbetObject(struct D2QuestDataStrc * pQuestData, struct D2ObjectInitFnArg * pInitArg);
 // A1Q4 — RemovePlayerFromList (per-player iterate callback): removes a player
 // (by GUID, or -1) from quest list1. Bookkeeping only.
-void __fastcall RemovePlayerFromList(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
+void __fastcall RemovePlayerFromList(::SGAMEDATA * pGame, struct UNIT * pUnit);
 // A1Q4 — Objects_InitFn54: init callback for the Cain-cage object. Records its GUID
 // and the saved spawn coords into the quest sub-struct, sets the cage-present flag
 // (0x17), and — if the rescue flag (0x3e) is set and Cain not yet spawned — spawns
@@ -249,12 +249,12 @@ void __fastcall InitFuncCainStartPosition(struct D2ObjectInitFnArg * pInitArg);
 // isn't dead. On a valid attempt in Rogue Encampment, spawns the portal to LEVEL_MooMooFarm
 // (portal 0x3c) and sets quest record Step0x11 (cow portal opened). Cow Level state is
 // stored in the "Search for Cain" quest slot (Step0x10/Step0x11).
-BOOL __fastcall CubeSpecialOutputCowPortal(::SGAMEDATA * pGame, struct D2UnitStrc * pPlayer);
+BOOL __fastcall CubeSpecialOutputCowPortal(::SGAMEDATA * pGame, struct UNIT * pPlayer);
 // A1Q4 — CubeSpecialOutputQuest: unused cube-recipe stub, always returns 0.
 // Lives in the A1Q4 file alongside the cow-portal recipe; never wired up.
-BOOL __fastcall CubeSpecialOutputQuest(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
+BOOL __fastcall CubeSpecialOutputQuest(::SGAMEDATA * pGame, struct UNIT * pUnit);
 // A1Q4 — CubeSpecialOutputQuest2: unused cube-recipe stub, always returns 0.
-BOOL __fastcall CubeSpecialOutputQuest2(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
+BOOL __fastcall CubeSpecialOutputQuest2(::SGAMEDATA * pGame, struct UNIT * pUnit);
 // A1Q4 — Objects_InitFn61: trivial object-init that schedules event 7 (anim/update)
 // shortly in the future for the object. No quest-state logic.
 void __fastcall InitFuncCainPortal(struct D2ObjectInitFnArg * pInitArg);
@@ -262,30 +262,30 @@ void __fastcall InitFuncCainPortal(struct D2ObjectInitFnArg * pInitArg);
 // binary. Q33_UpdateFrozenAnyaNpcState: drives the frozen-Anya NPC animation state in
 // Rogue Encampment (counts arrivals, flips to thawed anim once enough players present).
 // No A1Q4 quest-state transitions.
-void __fastcall UpdateCainPortalInTown(struct D2QuestDataStrc * pQuestData, struct D2UnitStrc * pUnit);
+void __fastcall UpdateCainPortalInTown(struct D2QuestDataStrc * pQuestData, struct UNIT * pUnit);
 // A1Q4 — GetCainPortalCoordinates: outputs the saved Cain-area portal coords
 // (field 0xA8/0xAC) into pOutCoords if the quest is active, the portal-placed flag is
 // set, and not suppressed. Returns 1 on success, 0 otherwise. Getter.
-BOOL __fastcall GetCainPortalCoordinates(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t * pOutCoords);
+BOOL __fastcall GetCainPortalCoordinates(::SGAMEDATA * pGame, struct UNIT * pUnit, int32_t * pOutCoords);
 // A1Q4 — SpawnCainCage: spawns the Cain cage/gibbet object (object classId 0xbd)
 // at the saved coords the first time (guarded by a one-shot flag), retrying nearby rooms
 // and nudging the spawn position if no room is found. Records the cage GUID. No quest
 // record transition.
-BOOL __fastcall SpawnCainCage(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
+BOOL __fastcall SpawnCainCage(::SGAMEDATA * pGame, struct UNIT * pUnit);
 // A1Q4 — GetCainPosition: outputs Cain's tile into pPoint — either the live unit
 // coords, or the saved fixed coords once Cain has been placed. Getter, returns 1.
-BOOL __fastcall GetCainPosition(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, POINT * pPoint);
+BOOL __fastcall GetCainPosition(::SGAMEDATA * pGame, struct UNIT * pUnit, POINT * pPoint);
 // A1Q4 — StoreCairnStonesPosition: records the Cairn Stones tile (first time only,
 // one-shot flag) into the quest sub-struct for later portal placement. Returns 1 if stored.
-BOOL __fastcall StoreCairnStonesPosition(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
+BOOL __fastcall StoreCairnStonesPosition(::SGAMEDATA * pGame, struct UNIT * pUnit);
 // A1Q4 — InitTristramObjects: on Tristram load, re-creates the quest's
 // persistent objects. Marks Tristram active, re-runs Objects_InitFn54 for the saved
 // Cain unit, and (if the Cairn-stones unit is saved) re-creates the cage object (0xbd)
 // near the stones, recording its GUID. Restores quest object state after zoning.
-void __fastcall InitTristramObjects(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
+void __fastcall InitTristramObjects(::SGAMEDATA * pGame, struct UNIT * pUnit);
 // A1Q4 — SetTristramActiveFlag: sets the quest sub-struct "Tristram active"
 // byte (bCainTownPortalClosing) to 1. Setter only.
-void __fastcall SetTristramActiveFlag(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
+void __fastcall SetTristramActiveFlag(::SGAMEDATA * pGame, struct UNIT * pUnit);
 // A1Q4 — IsTristramActive: returns the quest sub-struct bAnyaMonsterAlive/Tristram
 // flag (whether the Tristram area is currently live). Getter only.
 uint32_t __fastcall IsTristramActive(::SGAMEDATA * pGame);
@@ -293,7 +293,7 @@ uint32_t __fastcall IsTristramActive(::SGAMEDATA * pGame);
 // First call rolls a random count (10..20) via the quest control seed and arms the
 // drop; subsequent calls drop one shield-type item per scheduled event until the
 // counter is exhausted. No quest record transition.
-void __fastcall DropShieldRewards(struct D2QuestDataStrc * pQuestData, struct D2UnitStrc * pUnit);
+void __fastcall DropShieldRewards(struct D2QuestDataStrc * pQuestData, struct UNIT * pUnit);
 // A1Q4 — SetCainUnitGUID: stores Cain's unit GUID into the quest sub-struct
 // (nCainUnitGUID). Setter only.
 void __fastcall SetCainUnitGUID(::SGAMEDATA * pThis, int, int32_t nCainGUID);
@@ -325,7 +325,7 @@ void __fastcall PlayerStartedGameCallback(struct D2QuestDataStrc * pQuestData, s
 //  [0]=Callback_00 (gossip select) [2]=Callback_02 [3]=Callback_03 [4]=Callback_04
 //  [6]=Callback_06 [8]=Callback_08 (cow) [9]=Callback_09 [10]=Callback_10
 //  [0xb]=Callback_11 (NPC dialogue) [0xd]=Callback_13 (resume) [0xe]=Callback_14.
-//  fpActiveFilter=ActiveFilter, fpSequenceFilter=SequenceFilter,
+//  pActiveFilter=ActiveFilter, pSequence=SequenceFilter,
 //  nSequenceQuestId=QUEST_ToolsOfTheTrade, nQuestIdReal=QUEST_TheSearchForCain.
 // Installs the Akara NPC gossip table and zero-inits all sub-flags/lists.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a1q4.cpp
@@ -335,7 +335,7 @@ void __fastcall InitData(struct D2QuestDataStrc * pQuestData);
 // step flag 7, broadcasts step 5, marks the quest record JustCompleted, and locks out
 // non-present players via MarkCannotComplete. The scripted/forced-completion entry.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a1q4.cpp
-void __fastcall ForceStartQuest(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
+void __fastcall ForceStartQuest(::SGAMEDATA * pGame, struct UNIT * pUnit);
 #endif // D2_MODULE_D2Game
 // 4 internal functions (defined in .cpp)
 

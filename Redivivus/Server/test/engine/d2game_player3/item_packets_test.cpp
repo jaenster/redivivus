@@ -14,7 +14,7 @@ namespace player3_itempkt {
 
 namespace PM = D2Game::PLAYER::PlayerMsg;
 
-eD2ServerIncomingStatus Socket(D2UnitStrc * pPlayer, D2UnitStrc * pGem, D2UnitStrc * pInto) {
+eD2ServerIncomingStatus Socket(UNIT * pPlayer, UNIT * pGem, UNIT * pInto) {
     D2CCmdInsertItemItemInvStrc t;
     t.nCmd = 0x28;
     t.dwGemGUID = UnitGetId(pGem);
@@ -22,7 +22,7 @@ eD2ServerIncomingStatus Socket(D2UnitStrc * pPlayer, D2UnitStrc * pGem, D2UnitSt
     return PM::ReceiveSocketItem(Town().pGame, pPlayer, &t, 9);
 }
 
-eD2ServerIncomingStatus Apply(D2UnitStrc * pPlayer, D2UnitStrc * pTarget, D2UnitStrc * pScroll) {
+eD2ServerIncomingStatus Apply(UNIT * pPlayer, UNIT * pTarget, UNIT * pScroll) {
     D2CCmdUseItemOnItemStrc t;
     t.nCmd = 0x27;
     t.dwTargetItemGUID = UnitGetId(pTarget);
@@ -30,7 +30,7 @@ eD2ServerIncomingStatus Apply(D2UnitStrc * pPlayer, D2UnitStrc * pTarget, D2Unit
     return PM::ReceiveUseItemOnItem(Town().pGame, pPlayer, &t, 9);
 }
 
-eD2ServerIncomingStatus UseAt(D2UnitStrc * pPlayer, D2UnitStrc * pItem, int nX, int nY) {
+eD2ServerIncomingStatus UseAt(UNIT * pPlayer, UNIT * pItem, int nX, int nY) {
     D2CCmdUseItemInvGridStrc t;
     t.nCmd = 0x20;
     t.dwItemGUID = UnitGetId(pItem);
@@ -39,12 +39,12 @@ eD2ServerIncomingStatus UseAt(D2UnitStrc * pPlayer, D2UnitStrc * pItem, int nX, 
     return PM::ReceiveUseItemAtLocation(Town().pGame, pPlayer, &t, 0xd);
 }
 
-int PlayerX(D2UnitStrc * p) {
-    return D2Common::Units::GetXPosFromDynamicPathUnit(p);
+int PlayerX(UNIT * p) {
+    return D2Common::Units::UnitGetGameX(p);
 }
 
-int PlayerY(D2UnitStrc * p) {
-    return D2Common::Units::GetYPosFromDynamicPathUnit(p);
+int PlayerY(UNIT * p) {
+    return D2Common::Units::UnitGetGameY(p);
 }
 
 }  // namespace player3_itempkt
@@ -55,17 +55,17 @@ TEST_CASE("player3: 0x28 sockets the cursor gem into a held item and refuses the
     ITEMS_TEST_REQUIRE_TOWN();
     Hero tHero(0, "p3socket");
     REQUIRE(tHero.pPlayer != nullptr);
-    SetStat(tHero.pPlayer, UNITSTAT_level, 30);
-    D2UnitStrc * pSword = GiveItem(tHero.pPlayer, "lsd", 0, 0, true);
+    SetStat(tHero.pPlayer, STATS_LEVEL, 30);
+    UNIT * pSword = GiveItem(tHero.pPlayer, "lsd", 0, 0, true);
     REQUIRE(pSword != nullptr);
     CItems::SetSocketCount(pSword, 2);
-    D2UnitStrc * pGem = GroundItem("gcv");
+    UNIT * pGem = GroundItem("gcv");
     REQUIRE(pGem != nullptr);
     // The gem still on the ground: IsItemOnCursor refuses it.
     CHECK(Socket(tHero.pPlayer, pGem, pSword) == SERVERSTATUS_BAD_TARGET);
     REQUIRE(PickUp(tHero.pPlayer, pGem));
     // A socketable on the ground is not the player's: ItemBelongsToUnit refuses it.
-    D2UnitStrc * pLoose = GroundItem("lsd");
+    UNIT * pLoose = GroundItem("lsd");
     REQUIRE(pLoose != nullptr);
     CHECK(Socket(tHero.pPlayer, pGem, pLoose) == SERVERSTATUS_BAD_TARGET);
     FreeGround(pLoose);
@@ -75,21 +75,21 @@ TEST_CASE("player3: 0x28 sockets the cursor gem into a held item and refuses the
     CHECK(Inv::INVENTORYGetHandItem(InvOf(tHero.pPlayer)) == nullptr);
     REQUIRE(pSword->pInventory != nullptr);
     CHECK(Inv::GetFirstItem(pSword->pInventory) == pGem);
-    CHECK(ModeOf(pGem) == eD2ItemAnimMode_ns::InItem);
+    CHECK(ModeOf(pGem) == ITEM_MODE_ITEMINV);
 }
 
 TEST_CASE("player3: 0x27 refuses items that are not the player's") {
     ITEMS_TEST_REQUIRE_TOWN();
     Hero tHero(0, "p3identify");
     REQUIRE(tHero.pPlayer != nullptr);
-    D2UnitStrc * pRing = GiveItem(tHero.pPlayer, "rin", 0, 0, true, QUALITY_MAGIC);
+    UNIT * pRing = GiveItem(tHero.pPlayer, "rin", 0, 0, true, QUALITY_MAGIC);
     REQUIRE(pRing != nullptr);
-    D2UnitStrc * pScroll = GiveItem(tHero.pPlayer, "isc", 0, 0, true);
+    UNIT * pScroll = GiveItem(tHero.pPlayer, "isc", 0, 0, true);
     REQUIRE(pScroll != nullptr);
-    CItems::EditItemDataItemFlag(pRing, ITEMFLAG_IDENTIFIED, 0);
-    REQUIRE_FALSE(CItems::CheckItemFlag(pRing, ITEMFLAG_IDENTIFIED, __LINE__, __FILE__));
+    CItems::EditItemDataItemFlag(pRing, ITEM_FLAG_IDENTIFIED, 0);
+    REQUIRE_FALSE(CItems::ITEMSDataTestFlagsDebug(pRing, ITEM_FLAG_IDENTIFIED, __LINE__, __FILE__));
     // Either item not the player's: sItemIsOfPlayerAndNotOnCursor answers BAD_TARGET (1).
-    D2UnitStrc * pLoose = GroundItem("rin", QUALITY_MAGIC);
+    UNIT * pLoose = GroundItem("rin", QUALITY_MAGIC);
     REQUIRE(pLoose != nullptr);
     CHECK(Apply(tHero.pPlayer, pLoose, pScroll) == SERVERSTATUS_BAD_TARGET);
     CHECK(Apply(tHero.pPlayer, pRing, pLoose) == SERVERSTATUS_BAD_TARGET);
@@ -97,21 +97,21 @@ TEST_CASE("player3: 0x27 refuses items that are not the player's") {
     // The scroll on itself: UseItemOnItem answers 0 without the bad-request flag, so the handler says OK
     // and nothing is identified.
     CHECK(Apply(tHero.pPlayer, pScroll, pScroll) == SERVERSTATUS_OK);
-    CHECK_FALSE(CItems::CheckItemFlag(pRing, ITEMFLAG_IDENTIFIED, __LINE__, __FILE__));
+    CHECK_FALSE(CItems::ITEMSDataTestFlagsDebug(pRing, ITEM_FLAG_IDENTIFIED, __LINE__, __FILE__));
 }
 
 TEST_CASE("player3: 0x20 uses a held item at a spot in range and refuses the rest") {
     ITEMS_TEST_REQUIRE_TOWN();
     Hero tHero(0, "p3useat");
     REQUIRE(tHero.pPlayer != nullptr);
-    D2UnitStrc * pRing = GiveItem(tHero.pPlayer, "rin", 0, 0, true);
+    UNIT * pRing = GiveItem(tHero.pPlayer, "rin", 0, 0, true);
     REQUIRE(pRing != nullptr);
-    D2UnitStrc * pPotion = GiveItem(tHero.pPlayer, "hp1", 0, 0, true);
+    UNIT * pPotion = GiveItem(tHero.pPlayer, "hp1", 0, 0, true);
     REQUIRE(pPotion != nullptr);
     const int nX = PlayerX(tHero.pPlayer);
     const int nY = PlayerY(tHero.pPlayer);
     // Not the player's item: IsPlayerTheOwner refuses.
-    D2UnitStrc * pLoose = GroundItem("hp1");
+    UNIT * pLoose = GroundItem("hp1");
     REQUIRE(pLoose != nullptr);
     CHECK(UseAt(tHero.pPlayer, pLoose, nX, nY) == SERVERSTATUS_BAD_TARGET);
     FreeGround(pLoose);

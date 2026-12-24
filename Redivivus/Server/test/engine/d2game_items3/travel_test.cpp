@@ -19,7 +19,7 @@ constexpr int kTownPortal = 0x3b;
 
 int16_t WaypointId(eD2LevelId eLevel) {
     int16_t nId = -1;
-    REQUIRE(D2Common::Waypoints::FindWaypointIdByLevelId(eLevel, &nId));
+    REQUIRE(D2Common::Waypoints::WaypointRecordConvertLevelId(eLevel, &nId));
     return nId;
 }
 
@@ -34,11 +34,11 @@ TEST_CASE("d2game items3: 0x49 takes an enabled waypoint to its level and back t
     TestPlayer tPlayer(0, "I3Waypoint");
     REQUIRE(tPlayer.Ok());
     UnitScope tScope;
-    D2UnitStrc * pUnit = tPlayer.pUnit;
+    UNIT * pUnit = tPlayer.pUnit;
     REQUIRE(LevelOf(pUnit) == LEVEL_RogueEncampment);
     const int nClass = d2game_objects::FirstWithOperateFn(EngineTest::kOperateFnWaypoint);
     REQUIRE(nClass >= 0);
-    D2UnitStrc * pWp = d2game_objects::SpawnObject(pUnit, nClass, 2, 2);
+    UNIT * pWp = d2game_objects::SpawnObject(pUnit, nClass, 2, 2);
     REQUIRE(pWp != nullptr);
     D2WaypointStrc * pWaypoints = D2Game::PLAYER::PlayerMsg::GetWaypointsForCurrentDifficulty(tPlayer.pGame, pUnit);
     REQUIRE(pWaypoints != nullptr);
@@ -48,34 +48,34 @@ TEST_CASE("d2game items3: 0x49 takes an enabled waypoint to its level and back t
     CHECK(WaypointId(LEVEL_RogueEncampment) == 0);
 
     // sPlayerCanInteractWithWaypoint: an unknown GUID is bad target, a level past levels.txt bad
-    // params, a waypoint the player has not found bad data (CheckWaypoint answers 0).
+    // params, a waypoint the player has not found bad data (WaypointRecordTestFlag answers 0).
     CHECK(Send(tPlayer, TakeWaypoint(0x7fffff00, LEVEL_ColdPlains)) == kBadTarget);
-    CHECK(Send(tPlayer, TakeWaypoint(pWp->nUnitGUID, 0x7fff)) == kBadParams);
-    if (!D2Common::Waypoints::CheckWaypoint(pWaypoints, (uint16_t)nColdPlains)) {
-        CHECK(Send(tPlayer, TakeWaypoint(pWp->nUnitGUID, LEVEL_ColdPlains)) == kBadData);
+    CHECK(Send(tPlayer, TakeWaypoint(pWp->dwId, 0x7fff)) == kBadParams);
+    if (!D2Common::Waypoints::WaypointRecordTestFlag(pWaypoints, (uint16_t)nColdPlains)) {
+        CHECK(Send(tPlayer, TakeWaypoint(pWp->dwId, LEVEL_ColdPlains)) == kBadData);
         CHECK(LevelOf(pUnit) == LEVEL_RogueEncampment);
     }
     // A wrong packet size is bad params before anything else.
     {
         Pkt tShort(0x49);
-        tShort.U32(pWp->nUnitGUID).U16(LEVEL_ColdPlains);
+        tShort.U32(pWp->dwId).U16(LEVEL_ColdPlains);
         CHECK(Send(tPlayer, tShort) == kBadParams);
     }
     D2Common::Waypoints::EnableWaypoint(pWaypoints, (uint16_t)WaypointId(LEVEL_RogueEncampment));
     // The waypoint's own level: TakeWaypoint returns without moving (eCurLevel == eLevel).
-    CHECK(Send(tPlayer, TakeWaypoint(pWp->nUnitGUID, LEVEL_RogueEncampment)) == kOk);
+    CHECK(Send(tPlayer, TakeWaypoint(pWp->dwId, LEVEL_RogueEncampment)) == kOk);
     CHECK(LevelOf(pUnit) == LEVEL_RogueEncampment);
 
     D2Common::Waypoints::EnableWaypoint(pWaypoints, (uint16_t)nColdPlains);
-    CHECK(Send(tPlayer, TakeWaypoint(pWp->nUnitGUID, LEVEL_ColdPlains)) == kOk);
+    CHECK(Send(tPlayer, TakeWaypoint(pWp->dwId, LEVEL_ColdPlains)) == kOk);
     // InitLevel moved the player into the Cold Plains.
     CHECK(LevelOf(pUnit) == LEVEL_ColdPlains);
 
     // A waypoint in the Cold Plains takes it back: a town level warps with spawn mask 0xd.
-    D2UnitStrc * pWp2 = d2game_objects::SpawnObject(pUnit, nClass, 2, 2);
+    UNIT * pWp2 = d2game_objects::SpawnObject(pUnit, nClass, 2, 2);
     REQUIRE(pWp2 != nullptr);
     CHECK(LevelOf(pWp2) == LEVEL_ColdPlains);
-    CHECK(Send(tPlayer, TakeWaypoint(pWp2->nUnitGUID, LEVEL_RogueEncampment)) == kOk);
+    CHECK(Send(tPlayer, TakeWaypoint(pWp2->dwId, LEVEL_RogueEncampment)) == kOk);
     CHECK(LevelOf(pUnit) == LEVEL_RogueEncampment);
     D2Game::UNIT::SUnit::ClearInteractInfo(pUnit);
 }
@@ -84,7 +84,7 @@ TEST_CASE("d2game items3: a belt town portal scroll opens a portal pair that car
     OBJECTS_TEST_REQUIRE_TOWN();
     TestPlayer tPlayer(0, "I3Portal");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pUnit = tPlayer.pUnit;
+    UNIT * pUnit = tPlayer.pUnit;
     EngineTest::WildernessScope tField(tPlayer, LEVEL_ColdPlains);
     REQUIRE(tField.Ok());
     UnitScope tScope;
@@ -92,13 +92,13 @@ TEST_CASE("d2game items3: a belt town portal scroll opens a portal pair that car
     REQUIRE(ObjectsOf(kTownPortal).empty());
 
     // The starter tsc (grid 9,3) swaps with the belt's first hp1 (0x19, 0x25), the potion goes to the grid.
-    D2UnitStrc * pTsc = FindCarried(pUnit, "tsc");
+    UNIT * pTsc = FindCarried(pUnit, "tsc");
     REQUIRE(pTsc != nullptr);
     const uint32_t nTsc = UnitGetId(pTsc);
-    D2UnitStrc * pPotion = nullptr;
-    for (D2UnitStrc * p = D2Common::INVENTORY::Inventory::GetFirstItem(pUnit->pInventory); p;
+    UNIT * pPotion = nullptr;
+    for (UNIT * p = D2Common::INVENTORY::Inventory::GetFirstItem(pUnit->pInventory); p;
          p = D2Common::INVENTORY::Inventory::GetNextItem(p)) {
-        if (UnitGetMode(p) == eD2ItemAnimMode_ns::Belt) {
+        if (UnitGetMode(p) == ITEM_MODE_INVBELT) {
             pPotion = p;
             break;
         }
@@ -106,35 +106,35 @@ TEST_CASE("d2game items3: a belt town portal scroll opens a portal pair that car
     REQUIRE(pPotion != nullptr);
     REQUIRE(Send(tPlayer, Pkt(0x19).U32(nTsc)) == kOk);
     REQUIRE(Send(tPlayer, Pkt(0x25).U32(nTsc).U32(UnitGetId(pPotion))) == kOk);
-    REQUIRE(UnitGetMode(pTsc) == eD2ItemAnimMode_ns::Belt);
+    REQUIRE(UnitGetMode(pTsc) == ITEM_MODE_INVBELT);
     REQUIRE(HandItem(pUnit) == pPotion);
     REQUIRE(Send(tPlayer, Pkt(0x18).U32(UnitGetId(pPotion)).U32(0).U32(0).U32(0)) == kOk);
 
     // 0x26 on the scroll: UseItemAtCoords casts misc.txt tsc's pSpell 2 and uses the scroll up.
     CHECK(Send(tPlayer, Pkt(0x26).U32(nTsc).U32(0).U32(0)) == kOk);
     CHECK(D2Game::UNIT::SUnit::FindUnitFromTable(tPlayer.pGame, UNIT_ITEM, nTsc) == nullptr);
-    const std::vector<D2UnitStrc *> aField = ObjectsOf(kTownPortal, LEVEL_ColdPlains);
-    const std::vector<D2UnitStrc *> aTown = ObjectsOf(kTownPortal, LEVEL_RogueEncampment);
+    const std::vector<UNIT *> aField = ObjectsOf(kTownPortal, LEVEL_ColdPlains);
+    const std::vector<UNIT *> aTown = ObjectsOf(kTownPortal, LEVEL_RogueEncampment);
     REQUIRE(aField.size() == 1);
     REQUIRE(aTown.size() == 1);
-    const uint32_t nFieldGuid = aField[0]->nUnitGUID;
-    const uint32_t nTownGuid = aTown[0]->nUnitGUID;
+    const uint32_t nFieldGuid = aField[0]->dwId;
+    const uint32_t nTownGuid = aTown[0]->dwId;
     // The player remembers its field portal (GetPlayerUniqueId), which OperateFuncPortal compares.
     CHECK(D2Game::PLAYER::Player::GetPlayerUniqueId(pUnit) == nFieldGuid);
     // Each portal's objects.txt nShrineId slot holds the level it leads to.
-    CHECK(aField[0]->pUnitData.pUnitDataObject->nShrineId == LEVEL_RogueEncampment);
-    CHECK(aTown[0]->pUnitData.pUnitDataObject->nShrineId == LEVEL_ColdPlains);
+    CHECK(aField[0]->uTypeData.pUnitDataObject->nShrineId == LEVEL_RogueEncampment);
+    CHECK(aTown[0]->uTypeData.pUnitDataObject->nShrineId == LEVEL_ColdPlains);
 
     // Through the field portal: beside the town one, marked just_portaled for 75 frames.
     tPlayer.Drain();
     d2game_objects::Operate(pUnit, aField[0]);
     CHECK(LevelOf(pUnit) == LEVEL_RogueEncampment);
-    CHECK(D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_just_portaled));
+    CHECK(D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_JUST_PORTALED));
     // The portal's flags gain 5 (GetObjectPortalFlags | 5).
     CHECK((D2Common::Units::GetObjectPortalFlags(aField[0]) & 5) == 5);
 
     // Back through the town portal: the owner taking its own pair back closes both.
-    D2UnitStrc * pTownPortal = D2Game::UNIT::SUnit::FindUnitFromTable(tPlayer.pGame, UNIT_OBJECT, nTownGuid);
+    UNIT * pTownPortal = D2Game::UNIT::SUnit::FindUnitFromTable(tPlayer.pGame, UNIT_OBJECT, nTownGuid);
     REQUIRE(pTownPortal != nullptr);
     d2game_objects::Operate(pUnit, pTownPortal);
     CHECK(LevelOf(pUnit) == LEVEL_ColdPlains);

@@ -21,7 +21,7 @@ namespace {
 
 namespace A5Q6 = D2Game::Quests::QUESTS::A5Q6;
 
-eD2LevelId Where(D2UnitStrc * pUnit) {
+eD2LevelId Where(UNIT * pUnit) {
     return d2game_quests_a5::LevelOf(pUnit);
 }
 
@@ -89,9 +89,9 @@ TEST_CASE("quests: A5Q6 Baal's death in the chamber drops gold for each player p
     D2QuestDataA5Q6Strc * pBlock = pQuest->pQuestSpecificData.pA5Q6;
     D2BitBufferStrc * pRec = Record(*p);
     ClearQuest(pRec, QUEST_EveOfDestruction);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 3;
-    D2UnitStrc * pBaal = MonsterBeside(*p, MonsterUnitSkeleton1, 3, 3);
+    UNIT * pBaal = MonsterBeside(*p, MonsterUnitSkeleton1, 3, 3);
     REQUIRE(pBaal);
     d2game_quests_a5::PortalFlagReset tFlag(D2Common::Units::UnitGetRoom(pBaal));
     p->Drain();
@@ -106,9 +106,9 @@ TEST_CASE("quests: A5Q6 Baal's death in the chamber drops gold for each player p
     const int nGold = AddedItemsOfCode(pGame, tSpawn, Code4('g', 'l', 'd', ' '));
     CHECK(nGold == 1);
     for (uint32_t nGuid : tSpawn.Added(UNIT_ITEM)) {
-        D2UnitStrc * pItem = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nGuid);
+        UNIT * pItem = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nGuid);
         if (pItem && ItemCode(pItem) == Code4('g', 'l', 'd', ' ')) {
-            const int nAmount = D2Common::Stats::StatsEx::GetUnitStat(pItem, UNITSTAT_gold, 0);
+            const int nAmount = D2Common::Stats::StatsEx::GetUnitStat(pItem, STATS_GOLD, 0);
             CHECK(nAmount >= 1500);
             CHECK(nAmount <= 3000);
         }
@@ -158,8 +158,8 @@ TEST_CASE("quests: A5Q6 Tyrael's portal sends a player who just finished home wi
     D2QuestDataA5Q6Strc * pBlock = pQuest->pQuestSpecificData.pA5Q6;
     D2BitBufferStrc * pRec = Record(*p);
     ClearQuest(pRec, QUEST_EveOfDestruction);
-    D2UnitDataPlayerStrc * pData = D2Common::Units::GetPlayerData(p->pUnit);
-    const int32_t bCutscene = pData->bCutscenePending;
+    D2UnitDataPlayerStrc * pData = D2Common::Units::UnitGetPlayerInfo(p->pUnit);
+    const int32_t bCutscene = pData->bBusy;
     D2ObjectOperateFnArg tOp = OperateArg(pGame, nullptr, p->pUnit);
 
     // The portal is live only at mode 2.
@@ -172,9 +172,9 @@ TEST_CASE("quests: A5Q6 Tyrael's portal sends a player who just finished home wi
     CHECK(A5Q6::OperateFuncTyraelPortalToEnd(&tOp) == 0);
     // JustCompleted: Harrogath, bCutscenePending, 0x61 CanGoToAct(7), Step0x10.
     CHECK(Where(p->pUnit) == LEVEL_Harrogath);
-    CHECK(pData->bCutscenePending == 1);
+    CHECK(pData->bBusy == 1);
     CHECK(Has(pRec, QUEST_EveOfDestruction, QUESTSTATE_Step0x10));
     CHECK_FALSE(D2GamePlayersTest::FindFramedPacket(p->Drain(), 0x61, 2).empty());
-    pData->bCutscenePending = bCutscene;
+    pData->bBusy = bCutscene;
     ClearQuest(pRec, QUEST_EveOfDestruction);
 }

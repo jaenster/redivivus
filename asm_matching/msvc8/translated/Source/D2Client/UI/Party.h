@@ -16,7 +16,7 @@
 
 // Forward declarations
 struct D2RosterStrc;
-struct D2UIMouseMsgStrc;
+struct PARAMS;
 struct D2UiPartyStrc;
 struct DC6;
 
@@ -41,8 +41,8 @@ BOOL __stdcall CheckMouseInRectangle(int32_t nX, int32_t nY, int32_t nWidth, int
 int32_t __fastcall CalcCenteredTextXPosition(uint16_t nLocaleId, int32_t nCenterX);
 void __stdcall DrawPartyWindowII();
 void __stdcall HandlePartyButtonTooltips();
-void __stdcall InputPartyScreenLeftClick(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall InputPartyScreenMouseUp(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InputPartyScreenLeftClick(struct PARAMS * pMsg);
+void __stdcall InputPartyScreenMouseUp(struct PARAMS * pMsg);
 void __stdcall LoadPartyDC6();
 void __stdcall FreePartyDC6();
 void __stdcall DrawPartyMembers();

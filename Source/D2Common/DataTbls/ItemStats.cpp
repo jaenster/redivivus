@@ -15,8 +15,8 @@
 namespace D2Common::DATATBLS::ItemStats {
 
 // 1.14d mac: 0018a185 D2Common::DATATBLS::ItemStats::SetState
-void __stdcall SetState(D2UnitStrc * pUnit, eD2States eState, int32_t bSet) {
-    if (!((int)eState >= 0 && (int)eState < ITEMS::Items::sgptDataTable->nTxtStatesSize)) {
+void __stdcall SetState(UNIT * pUnit, eD2States eState, int32_t bSet) {
+    if (!((int)eState >= 0 && (int)eState < ITEMS::Items::sgptDataTable->nStates)) {
       return;
     }
 
@@ -26,12 +26,12 @@ void __stdcall SetState(D2UnitStrc * pUnit, eD2States eState, int32_t bSet) {
 
 // No register arguments: ECX is loaded from pUnit [EBP+8] at 00639df3 before any use (1.14d asm).
 // 1.14d mac: 0018a1cc
-BOOL __stdcall StatsGetState(D2UnitStrc * pUnit, eD2States eState) {
-    eD2UnitType eUnitType;
+BOOL __stdcall StatsGetState(UNIT * pUnit, eD2States eState) {
+    UNIT_TYPE eUnitType;
     if (pUnit) {
       eD2States eStateResult;
       eUnitType = UnitGetType(pUnit);
-      if ((int)eUnitType >= 0 && ((int)eUnitType <= 1 || eUnitType == UNIT_MISSILE) && (int)eState >= 0 && (int)eState < ITEMS::Items::sgptDataTable->nTxtStatesSize) {
+      if ((int)eUnitType >= 0 && ((int)eUnitType <= 1 || eUnitType == UNIT_MISSILE) && (int)eState >= 0 && (int)eState < ITEMS::Items::sgptDataTable->nStates) {
         eStateResult = Stats::StatsEx::GetStateBitFlag(pUnit, eState);
         return eStateResult;
       }
@@ -41,28 +41,28 @@ BOOL __stdcall StatsGetState(D2UnitStrc * pUnit, eD2States eState) {
 }
 
 // 1.14d mac: 0018a209
-void __stdcall D2StatesTogglegfx(D2UnitStrc * pUnit, int32_t nStateId, int32_t bSet) {
+void __stdcall D2StatesTogglegfx(UNIT * pUnit, int32_t nStateId, int32_t bSet) {
     int* pGfxFlags = Stats::StatsEx::GetUnitGfxFlags(pUnit);
-    if (!(pGfxFlags && nStateId >= 0 && nStateId < ITEMS::Items::sgptDataTable->nTxtStatesSize)) {
+    if (!(pGfxFlags && nStateId >= 0 && nStateId < ITEMS::Items::sgptDataTable->nStates)) {
       return;
     }
     if (bSet) {
-      *(uint32_t*)(pGfxFlags + (nStateId >> 5)) |= Fog::BitBuffer::gadwBitMasks[nStateId & 0x1fU];
+      *(uint32_t*)(pGfxFlags + (nStateId >> 5)) |= Fog::BitBuffer::gdwBitMasks[nStateId & 0x1fU];
     } else {
-      *(uint32_t*)(pGfxFlags + (nStateId >> 5)) &= Fog::BitBuffer::gadwInvBitMasks[nStateId & 0x1fU];
+      *(uint32_t*)(pGfxFlags + (nStateId >> 5)) &= Fog::BitBuffer::gdwInvBitMasks[nStateId & 0x1fU];
     }
 
     Unit::RoomLinkUnitToUpdateList(pUnit);
 }
 
-uint32_t __stdcall GetStateGfxFlag(D2UnitStrc * pUnit, eD2States eState) {
-    if (!((int)eState >= 0 && (int)eState < ITEMS::Items::sgptDataTable->nTxtStatesSize)) {
+uint32_t __stdcall StatsTestStateChanged(UNIT * pUnit, eD2States eState) {
+    if (!((int)eState >= 0 && (int)eState < ITEMS::Items::sgptDataTable->nStates)) {
       return 0;
     }
 
     int* nStateFlagsPtr = Stats::StatsEx::GetUnitGfxFlags(pUnit);
     if (nStateFlagsPtr) {
-      return nStateFlagsPtr[(int)eState >> 5] & Fog::BitBuffer::gadwBitMasks[eState & STATE_venomclaws];
+      return nStateFlagsPtr[(int)eState >> 5] & Fog::BitBuffer::gdwBitMasks[eState & UNIT_STATE_VENOMCLAWS];
     }
 
     return 0;
@@ -70,21 +70,21 @@ uint32_t __stdcall GetStateGfxFlag(D2UnitStrc * pUnit, eD2States eState) {
 
 // The number of 32-bit words a unit's state flag arrays hold, one bit per States.txt row.
 inline int StatesGetFlagWordCount() {
-    return (ITEMS::Items::sgptDataTable->nTxtStatesSize + 0x1f) / 32;
+    return (ITEMS::Items::sgptDataTable->nStates + 0x1f) / 32;
 }
 
-void __stdcall StatesClearGfxFlags(D2UnitStrc * pUnit) {
+void __stdcall StatesClearGfxFlags(UNIT * pUnit) {
     int* pGfxFlags = Stats::StatsEx::GetUnitGfxFlags(pUnit);
     if (!pGfxFlags) {
       return;
     }
 
-    int nBufSize = ITEMS::Items::sgptDataTable->nTxtStatesSize + 0x1f;
+    int nBufSize = ITEMS::Items::sgptDataTable->nStates + 0x1f;
     memset(pGfxFlags, 0, nBufSize / (int)(sizeof(uint32_t) * CHAR_BIT) * sizeof(uint32_t));
 }
 
 // 1.14d mac: 0018a2ca
-BOOL __stdcall StatesHasAnyGfxFlag(D2UnitStrc * pUnit) {
+BOOL __stdcall StatesHasAnyGfxFlag(UNIT * pUnit) {
     uint32_t* pGfxFlags = (uint32_t*)Stats::StatsEx::GetUnitGfxFlags(pUnit);
     if (!pGfxFlags) {
       return 0;
@@ -99,7 +99,7 @@ BOOL __stdcall StatesHasAnyGfxFlag(D2UnitStrc * pUnit) {
     return 0;
 }
 
-int * __stdcall StatesAssertGetGfxFlags(D2UnitStrc * pUnit) {
+int * __stdcall StatesAssertGetGfxFlags(UNIT * pUnit) {
     if (!pUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x99);
       exit(-1);
@@ -111,7 +111,7 @@ int * __stdcall StatesAssertGetGfxFlags(D2UnitStrc * pUnit) {
 
 // Splits a unit's active state bitmask into server-side and GFX-side halves based on context. Uses pSingleStateDataTbl[0xd] (player) or [0xe] (non-player) when nParam==0, and [0xf] when nParam!=0, masking the state flags array so only context-relevant states remain in the server copy while visual-only states are ORed into the GFX flags. Calls RoomLinkUnitToUpdateList after filtering (unless non-player with nParam==0).
 // 1.14d mac: 0018a361
-void __stdcall StatesFilterStatesByContext(D2UnitStrc * pUnit, int32_t bIsBoss) {
+void __stdcall StatesFilterStatesByContext(UNIT * pUnit, int32_t bIsBoss) {
     int* pGfxFlags = Stats::StatsEx::GetUnitGfxFlags(pUnit);
     uint32_t* pStateFlags = (uint32_t*)Stats::StatsEx::GetStateFlags(pUnit);
     if (!(pGfxFlags && pStateFlags)) {
@@ -142,13 +142,13 @@ void __stdcall StatesFilterStatesByContext(D2UnitStrc * pUnit, int32_t bIsBoss) 
 }
 
 // 1.14d mac: 0018a438
-int * __stdcall UnitGetStateListStateFlagsThunk(D2UnitStrc * pUnit) {
+int * __stdcall UnitGetStateListStateFlagsThunk(UNIT * pUnit) {
     int* pStateFlags = Stats::StatsEx::GetStateFlags(pUnit);
     return pStateFlags;
 }
 
 // 1.14d mac: 0018a4a1
-static BOOL sStatesHasMatchingStateFlag(D2UnitStrc * pUnit, D2StatesDataTbls * pStatesData) {
+static BOOL sStatesHasMatchingStateFlag(UNIT * pUnit, D2StatesDataTbls * pStatesData) {
     int i;
     uint32_t* nStateFlags = (uint32_t*)Stats::StatsEx::GetStateFlags(pUnit);
     if (!nStateFlags) {
@@ -164,7 +164,7 @@ static BOOL sStatesHasMatchingStateFlag(D2UnitStrc * pUnit, D2StatesDataTbls * p
     return 0;
 }
 
-void __stdcall StatesMoveToGfxFlags(D2UnitStrc * pUnit, uint32_t * pMaskWords) {
+void __stdcall StatesMoveToGfxFlags(UNIT * pUnit, uint32_t * pMaskWords) {
     int i;
     int* pGfxFlags = Stats::StatsEx::GetUnitGfxFlags(pUnit);
     int* nStateOffset = Stats::StatsEx::GetStateFlags(pUnit);
@@ -181,86 +181,86 @@ void __stdcall StatesMoveToGfxFlags(D2UnitStrc * pUnit, uint32_t * pMaskWords) {
 }
 
 uint32_t __stdcall CheckStateFlagArray1(eD2States eState) {
-    if ((int)eState >= 0 && (int)eState < ITEMS::Items::sgptDataTable->nTxtStatesSize) {
-      return ITEMS::Items::sgptDataTable->pSingleStateDataTbl[1]->nStateBitmask[(int)eState >> 5] & Fog::BitBuffer::gadwBitMasks[eState & STATE_venomclaws];
+    if ((int)eState >= 0 && (int)eState < ITEMS::Items::sgptDataTable->nStates) {
+      return ITEMS::Items::sgptDataTable->pSingleStateDataTbl[1]->nStateBitmask[(int)eState >> 5] & Fog::BitBuffer::gdwBitMasks[eState & UNIT_STATE_VENOMCLAWS];
     }
 
     return 0;
 }
 
 // 1.14d mac: 0018a481
-BOOL __stdcall StatesHasAuraFlagState(D2UnitStrc * pUnit) {
+BOOL __stdcall StatesHasAuraFlagState(UNIT * pUnit) {
     BOOL bHasStateFlag = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[1]);
     return bHasStateFlag;
 }
 
 uint32_t __stdcall CheckStateFlagArray4(eD2States eState) {
-    if ((int)eState >= 0 && (int)eState < ITEMS::Items::sgptDataTable->nTxtStatesSize) {
-      return ITEMS::Items::sgptDataTable->pSingleStateDataTbl[4]->nStateBitmask[(int)eState >> 5] & Fog::BitBuffer::gadwBitMasks[eState & STATE_venomclaws];
+    if ((int)eState >= 0 && (int)eState < ITEMS::Items::sgptDataTable->nStates) {
+      return ITEMS::Items::sgptDataTable->pSingleStateDataTbl[4]->nStateBitmask[(int)eState >> 5] & Fog::BitBuffer::gdwBitMasks[eState & UNIT_STATE_VENOMCLAWS];
     }
 
     return 0;
 }
 
 // 1.14d mac: 0018a502
-BOOL __stdcall StatesHasPgsvFlagState(D2UnitStrc * pUnit) {
+BOOL __stdcall StatesHasPgsvFlagState(UNIT * pUnit) {
     BOOL bHasStateFlag = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[4]);
     return bHasStateFlag;
 }
 
 // 1.14d mac: 0018a522
-void __stdcall StatesMovePgsvToGfx(D2UnitStrc * pUnit) {
+void __stdcall StatesMovePgsvToGfx(UNIT * pUnit) {
     StatesMoveToGfxFlags(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[4]->nStateBitmask);
 }
 
 uint32_t __stdcall CheckStateFlagArray2(eD2States eState) {
-    return ITEMS::Items::sgptDataTable->pSingleStateDataTbl[2]->nStateBitmask[(int)eState >> 5] & Fog::BitBuffer::gadwBitMasks[eState & STATE_venomclaws];
+    return ITEMS::Items::sgptDataTable->pSingleStateDataTbl[2]->nStateBitmask[(int)eState >> 5] & Fog::BitBuffer::gdwBitMasks[eState & UNIT_STATE_VENOMCLAWS];
 }
 
 // 1.14d mac: 0018a5aa
-int __stdcall StatesHasHideFlagState(D2UnitStrc * pUnit) {
+int __stdcall StatesHasHideFlagState(UNIT * pUnit) {
     BOOL bHasStateFlag = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[2]);
     return bHasStateFlag;
 }
 
 // 1.14d mac: 0018a5ca
-BOOL __stdcall StatesHasActiveFlagState(D2UnitStrc * pUnit) {
+BOOL __stdcall StatesHasActiveFlagState(UNIT * pUnit) {
     BOOL bHasStateFlag = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[5]);
     return bHasStateFlag;
 }
 
-BOOL __stdcall StatesHasRemHitFlagState(D2UnitStrc * pUnit) {
+BOOL __stdcall StatesHasRemHitFlagState(UNIT * pUnit) {
     BOOL bHasStateFlag = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[6]);
     return bHasStateFlag;
 }
 
 // 1.14d mac: 0018a60a
-BOOL __stdcall StatesHasDamBlueFlagState(D2UnitStrc * pUnit) {
+BOOL __stdcall StatesHasDamBlueFlagState(UNIT * pUnit) {
     BOOL bHasStateFlag = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[7]);
     return bHasStateFlag;
 }
 
 // 1.14d mac: 0018a62a
-BOOL __stdcall StatesHasDamRedFlagState(D2UnitStrc * pUnit) {
+BOOL __stdcall StatesHasDamRedFlagState(UNIT * pUnit) {
     BOOL bHasStateFlag = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[8]);
     return bHasStateFlag;
 }
 
 // 1.14d mac: 0018a64a
-BOOL __stdcall StatesHasAttBlueFlagState(D2UnitStrc * pUnit) {
+BOOL __stdcall StatesHasAttBlueFlagState(UNIT * pUnit) {
     BOOL bHasStateFlag = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[9]);
     return bHasStateFlag;
 }
 
 // 1.14d mac: 0018a66a
-BOOL __stdcall StatesHasAttRedFlagState(D2UnitStrc * pUnit) {
+BOOL __stdcall StatesHasAttRedFlagState(UNIT * pUnit) {
     BOOL bHasStateFlag = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[10]);
     return bHasStateFlag;
 }
 
 // Returns (pUnit->eUnitFlagsEx >> 3) & 1, the UNITFLAGEX_ISSHAPESHIFTED bit; 0 for a NULL unit. Evidence: 0063a40e MOV EAX,[EAX+0xc8]; SHR 3; AND 1.
 // 1.14d mac: 0018a68a
-BOOL __stdcall UnitsIsShapeshifted(D2UnitStrc * pUnit) {
+BOOL __stdcall StatsUnitIsDisguised(UNIT * pUnit) {
     if (!pUnit) {
       return 0;
     }
@@ -270,8 +270,8 @@ BOOL __stdcall UnitsIsShapeshifted(D2UnitStrc * pUnit) {
 
 // 1.14d mac: 0018a6a6
 uint32_t __stdcall CheckStateFlagArray11(eD2States eState) {
-    if ((int)eState >= 0 && (int)eState < ITEMS::Items::sgptDataTable->nTxtStatesSize) {
-      return ITEMS::Items::sgptDataTable->pSingleStateDataTbl[0xb]->nStateBitmask[(int)eState >> 5] & Fog::BitBuffer::gadwBitMasks[eState & STATE_venomclaws];
+    if ((int)eState >= 0 && (int)eState < ITEMS::Items::sgptDataTable->nStates) {
+      return ITEMS::Items::sgptDataTable->pSingleStateDataTbl[0xb]->nStateBitmask[(int)eState >> 5] & Fog::BitBuffer::gdwBitMasks[eState & UNIT_STATE_VENOMCLAWS];
     }
 
     return 0;
@@ -279,145 +279,145 @@ uint32_t __stdcall CheckStateFlagArray11(eD2States eState) {
 
 // 1.14d mac: 0018a6e6
 uint32_t __stdcall CheckStateFlagArray12(uint32_t nStateId) {
-    if ((int)nStateId >= 0 && (int)nStateId < ITEMS::Items::sgptDataTable->nTxtStatesSize) {
-      return ITEMS::Items::sgptDataTable->pSingleStateDataTbl[0xc]->nStateBitmask[(int)nStateId >> 5] & Fog::BitBuffer::gadwBitMasks[nStateId & 0x1f];
+    if ((int)nStateId >= 0 && (int)nStateId < ITEMS::Items::sgptDataTable->nStates) {
+      return ITEMS::Items::sgptDataTable->pSingleStateDataTbl[0xc]->nStateBitmask[(int)nStateId >> 5] & Fog::BitBuffer::gdwBitMasks[nStateId & 0x1f];
     }
 
     return 0;
 }
 
 // 1.14d mac: 0018a726
-uint32_t __stdcall StatesDoesStateStayOnDeath(D2UnitStrc * pUnit, int nStateId) {
-    if (nStateId < 0 || nStateId >= ITEMS::Items::sgptDataTable->nTxtStatesSize) {
+uint32_t __stdcall StatesDoesStateStayOnDeath(UNIT * pUnit, int nStateId) {
+    if (nStateId < 0 || nStateId >= ITEMS::Items::sgptDataTable->nStates) {
       return 0;
     }
-    if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) == UNIT_MONSTER) {
-      return ITEMS::Items::sgptDataTable->pSingleStateDataTbl[0xe]->nStateBitmask[nStateId >> 5] & Fog::BitBuffer::gadwBitMasks[nStateId & 0x1f];
+    if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) == UNIT_MONSTER) {
+      return ITEMS::Items::sgptDataTable->pSingleStateDataTbl[0xe]->nStateBitmask[nStateId >> 5] & Fog::BitBuffer::gdwBitMasks[nStateId & 0x1f];
     }
 
-    return ITEMS::Items::sgptDataTable->pSingleStateDataTbl[0xd]->nStateBitmask[nStateId >> 5] & Fog::BitBuffer::gadwBitMasks[nStateId & 0x1f];
+    return ITEMS::Items::sgptDataTable->pSingleStateDataTbl[0xd]->nStateBitmask[nStateId >> 5] & Fog::BitBuffer::gdwBitMasks[nStateId & 0x1f];
 }
 
 // 1.14d mac: 0018a78b
-BOOL __fastcall StatesHasRestrictFlagState(D2UnitStrc * pUnit) {
+BOOL __fastcall StatesHasRestrictFlagState(UNIT * pUnit) {
     BOOL bHasStateFlag = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[0x11]);
     return bHasStateFlag;
 }
 
-BOOL __stdcall StatesHasBlueFlagState(D2UnitStrc * pUnit) {
+BOOL __stdcall StatesHasBlueFlagState(UNIT * pUnit) {
     BOOL bHasStateFlag = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[0x12]);
     return bHasStateFlag;
 }
 
 // 1.14d mac: 0018a7ab
-BOOL __stdcall StatesHasArmBlueFlagState(D2UnitStrc * pUnit) {
+BOOL __stdcall StatesHasArmBlueFlagState(UNIT * pUnit) {
     BOOL bHasStateFlag = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[0x13]);
     return bHasStateFlag;
 }
 
 // 1.14d mac: 0018a7cb
-BOOL __stdcall StatesHasRfBlueFlagState(D2UnitStrc * pUnit) {
+BOOL __stdcall StatesHasRfBlueFlagState(UNIT * pUnit) {
     BOOL bHasStateFlag = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[0x14]);
     return bHasStateFlag;
 }
 
 // 1.14d mac: 0018a7eb
-BOOL __stdcall StatesHasRcBlueFlagState(D2UnitStrc * pUnit) {
+BOOL __stdcall StatesHasRcBlueFlagState(UNIT * pUnit) {
     BOOL bHasStateFlag = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[0x15]);
     return bHasStateFlag;
 }
 
 // 1.14d mac: 0018a80b
-BOOL __stdcall StatesHasRlBlueFlagState(D2UnitStrc * pUnit) {
+BOOL __stdcall StatesHasRlBlueFlagState(UNIT * pUnit) {
     BOOL bHasStateFlag = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[0x16]);
     return bHasStateFlag;
 }
 
 // 1.14d mac: 0018a82b
-BOOL __stdcall StatesHasRpBlueFlagState(D2UnitStrc * pUnit) {
+BOOL __stdcall StatesHasRpBlueFlagState(UNIT * pUnit) {
     BOOL bHasStateFlag = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[0x17]);
     return bHasStateFlag;
 }
 
 // 1.14d mac: 0018a84b
-BOOL __stdcall StatesHasArmRedFlagState(D2UnitStrc * pUnit) {
+BOOL __stdcall StatesHasArmRedFlagState(UNIT * pUnit) {
     BOOL bHasStateFlag = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[0x19]);
     return bHasStateFlag;
 }
 
 // 1.14d mac: 0018a86b
-BOOL __stdcall StatesHasRfRedFlagState(D2UnitStrc * pUnit) {
+BOOL __stdcall StatesHasRfRedFlagState(UNIT * pUnit) {
     BOOL bHasStateFlag = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[0x1a]);
     return bHasStateFlag;
 }
 
 // 1.14d mac: 0018a88b
-BOOL __stdcall StatesHasRcRedFlagState(D2UnitStrc * pUnit) {
+BOOL __stdcall StatesHasRcRedFlagState(UNIT * pUnit) {
     BOOL bHasStateFlag = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[0x1b]);
     return bHasStateFlag;
 }
 
 // 1.14d mac: 0018a8ab
-BOOL __stdcall StatesHasRlRedFlagState(D2UnitStrc * pUnit) {
+BOOL __stdcall StatesHasRlRedFlagState(UNIT * pUnit) {
     BOOL bHasStateFlag = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[0x1c]);
     return bHasStateFlag;
 }
 
 // 1.14d mac: 0018a8cb
-BOOL __stdcall StatesHasRpRedFlagState(D2UnitStrc * pUnit) {
+BOOL __stdcall StatesHasRpRedFlagState(UNIT * pUnit) {
     BOOL bHasStateFlag = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[0x1d]);
     return bHasStateFlag;
 }
 
 // 1.14d mac: 0018a8eb
-BOOL __stdcall StatesHasExpFlagState(D2UnitStrc * pUnit) {
+BOOL __stdcall StatesHasExpFlagState(UNIT * pUnit) {
     BOOL bHasStateFlag = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[0x1e]);
     return bHasStateFlag;
 }
 
 // 1.14d mac: 0018a90b
 uint32_t __stdcall CheckStateFlagArray30(uint32_t nStateId) {
-    if ((int)nStateId >= 0 && (int)nStateId < ITEMS::Items::sgptDataTable->nTxtStatesSize) {
-      return ITEMS::Items::sgptDataTable->pSingleStateDataTbl[0x1e]->nStateBitmask[(int)nStateId >> 5] & Fog::BitBuffer::gadwBitMasks[nStateId & 0x1f];
+    if ((int)nStateId >= 0 && (int)nStateId < ITEMS::Items::sgptDataTable->nStates) {
+      return ITEMS::Items::sgptDataTable->pSingleStateDataTbl[0x1e]->nStateBitmask[(int)nStateId >> 5] & Fog::BitBuffer::gdwBitMasks[nStateId & 0x1f];
     }
 
     return 0;
 }
 
 // 1.14d mac: 0018a94b
-BOOL __stdcall StatesHasShatterFlagState(D2UnitStrc * pUnit) {
+BOOL __stdcall StatesHasShatterFlagState(UNIT * pUnit) {
     BOOL bHasStateFlag = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[0x1f]);
     return bHasStateFlag;
 }
 
 uint32_t __stdcall CheckStateFlagArray31(uint32_t nStateId) {
-    if ((int)nStateId >= 0 && (int)nStateId < ITEMS::Items::sgptDataTable->nTxtStatesSize) {
-      return ITEMS::Items::sgptDataTable->pSingleStateDataTbl[0x1f]->nStateBitmask[(int)nStateId >> 5] & Fog::BitBuffer::gadwBitMasks[nStateId & 0x1f];
+    if ((int)nStateId >= 0 && (int)nStateId < ITEMS::Items::sgptDataTable->nStates) {
+      return ITEMS::Items::sgptDataTable->pSingleStateDataTbl[0x1f]->nStateBitmask[(int)nStateId >> 5] & Fog::BitBuffer::gdwBitMasks[nStateId & 0x1f];
     }
 
     return 0;
 }
 
 // 1.14d mac: 0018a96b
-BOOL __stdcall StatesHasLifeFlagState(D2UnitStrc * pUnit) {
+BOOL __stdcall StatesHasLifeFlagState(UNIT * pUnit) {
     BOOL bHasStateFlag = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[0x20]);
     return bHasStateFlag;
 }
 
 // 1.14d mac: 0018a98b
-int __stdcall StatesHasUdeadFlagState(D2UnitStrc * pUnit) {
+int __stdcall StatesHasUdeadFlagState(UNIT * pUnit) {
     BOOL bHasStateFlag = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[0x21]);
     return bHasStateFlag;
 }
 
 // 1.14d mac: 0018a9ab
-BOOL __stdcall StatesHasGreenFlagState(D2UnitStrc * pUnit) {
+BOOL __stdcall StatesHasGreenFlagState(UNIT * pUnit) {
     BOOL bHasStateFlag = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[0x22]);
     return bHasStateFlag;
 }
 
 // 1.14d mac: 0018a9cb
-BOOL __stdcall CheckUnitHasStateFlagIndex(D2UnitStrc * pUnit, uint32_t nFlagArrayIdx) {
+BOOL __stdcall CheckUnitHasStateFlagIndex(UNIT * pUnit, uint32_t nFlagArrayIdx) {
     if (pUnit && nFlagArrayIdx <= 0x27) {
       uint32_t fHasStateFlagCheck;
       fHasStateFlagCheck = sStatesHasMatchingStateFlag(pUnit, ITEMS::Items::sgptDataTable->pSingleStateDataTbl[nFlagArrayIdx]);

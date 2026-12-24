@@ -314,7 +314,7 @@ struct FogCritSectLockStrc {
 #ifndef D2_DEFINED_D2QServerClientConnectionStrc
 #define D2_DEFINED_D2QServerClientConnectionStrc
 D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2QServerClientConnectionStrc {
-    /* 0x00 */ int nClientToken;
+    /* 0x00 */ int clientID;
     /* 0x04 */ struct D2QServerClientConnectionStrc * pNextByToken;
     /* 0x08 */ int nRefCount;
     /* 0x0C */ int bClosePending;
@@ -326,10 +326,10 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2QServerClientConnectionStrc {
     /* 0x24 */ uint32_t dwSpamWindowStartTick;
     /* 0x28 */ int nSpamBytesAccum;
     /* 0x2C */ CRITICAL_SECTION clientLock;
-    /* 0x44 */ _OVERLAPPED ovRead;
-    /* 0x58 */ D2QServerClientReadFlags dwReadFlags;
+    /* 0x44 */ _OVERLAPPED tReadOverlapped;
+    /* 0x58 */ D2QServerClientReadFlags readOverlappedTag;
     /* 0x5C */ _OVERLAPPED ovWrite;
-    /* 0x70 */ D2QServerClientWriteFlags dwWriteFlags;
+    /* 0x70 */ D2QServerClientWriteFlags writeOverlappedTag;
     /* 0x74 */ struct D2QServerClientPacketStrc * pSendQueueHead;
     /* 0x78 */ D2SockaddrInStrc localSockaddr;
     /* 0x88 */ D2SockaddrInStrc peerSockaddr;
@@ -337,7 +337,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2QServerClientConnectionStrc {
     /* 0x9C */ uint32_t dwLastRecvTick;
     /* 0xA0 */ uint32_t dwLastSendTick;
     /* 0xA4 */ uint32_t dwReservedInitTickA4;
-    /* 0xA8 */ int nBytesRead;
+    /* 0xA8 */ int nMsgBuffSize;
     /* 0xAC */ uint32_t dwReadTransferSize;
     /* 0xB0 */ char aRecvBuffer[1460];
 }; __pragma(pack(pop)) D2_PACKED_END
@@ -356,7 +356,7 @@ int __stdcall SwapWorkerSlotValue(struct D2QServerStrc * pQServer, int nWorkerIn
 int __stdcall GetConnectedClients(struct D2QServerStrc * pQServer);
 void __stdcall SetPerIpConnectionLimit(struct D2QServerStrc * pQServer, int nPerIpConnectionLimit);
 DWORD __stdcall WaitForEmptyEvent(struct D2QServerStrc * pQServer, DWORD dwTimeoutMs);
-int __stdcall DequeueModePacket(struct D2QServerStrc * pQServer, int nMode, char * pBytes, uint32_t nSize);
+int __stdcall DequeueModePacket(struct D2QServerStrc * pQServer, int nMode, char * pBytes, uint32_t dwBuffSize);
 // Variant of WaitForEmptyEvent 006be4e0 with the same parameter list (D2QServerStrc*, DWORD). It handles pQServer->bUseNtLocalMode by calling
 // QServerNT::PumpIoCompletionQueues(pQServer, dwParam) instead of bailing out, and it narrows
 // the result to BOOL - (WaitForSingleObject(hEmptyEvent, dwParam) == WAIT_OBJECT_0).
@@ -462,7 +462,7 @@ void __fastcall QSrvCloseRemoteConnection(struct D2QServerStrc * pQServer, int n
 // @sourcefile .\Src\QServer\QServer.cpp
 int __fastcall QSBanByAddr(struct D2QServerStrc * pQServer, in_addr * pAddr, char * szFile, int32_t nLine);
 // @sourcefile .\Src\QServer\QServer.cpp
-void __fastcall QSrvProcessMsg(struct D2QServerStrc * pQServer, struct D2QServerClientConnectionStrc * pClient);
+void __fastcall QSrvProcessMsg(struct D2QServerStrc * pServer, struct D2QServerClientConnectionStrc * pClient);
 #endif // D2_MODULE_Fog
 // 10 internal functions (defined in .cpp)
 

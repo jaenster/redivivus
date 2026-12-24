@@ -8,6 +8,8 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Game/Quests/QUESTS.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
+#include "Source/D2Headers/D2OriginalLimits.h"
+#include "Source/D2Headers/D2OriginalModes.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -24,16 +26,16 @@ static_assert(sizeof(void*) != 4 || sizeof(::D2QuestDataA4Q3Strc) == 0x20, "D2_N
 
 #ifndef RECON_FPTD_fpExecuteOnUnitFunction
 #define RECON_FPTD_fpExecuteOnUnitFunction
-typedef BOOL (__fastcall *fpExecuteOnUnitFunction)(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg);
+typedef BOOL (__fastcall *fpExecuteOnUnitFunction)(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg);
 #endif
 
 namespace D2Game { namespace Quests { namespace QUESTS { namespace A4Q3 {
 
 // A4Q3 Hell's Forge — PlayerNotifyCompletedForge: per-player state-broadcast callback (passed to SetStateAndBroadcast). Sends quest-update 0x18 to the player ONLY in the transition window: Hell's Forge is Completed-or-FinishedInPreviousGame AND NOT (JustCompleted or CannotCompleteQuestInGame). I.e. notifies players who finished it in a prior game when they re-enter, suppressing duplicate "just done" notifications.
 // 1.14d mac: 00237d42
-BOOL __fastcall PlayerNotifyCompletedForge(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+BOOL __fastcall PlayerNotifyCompletedForge(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_HellsForge, QUESTSTATE_Completed);
     /* GetQuestState(QUEST_HellsForge=0x1b, FinishedInPreviousGame=0xf):
                          done-before-this-game also counts */ /* GetQuestState(QUEST_HellsForge=0x1b, JustCompleted=0xd): if
@@ -57,8 +59,8 @@ BOOL __fastcall PlayerNotifyCompletedForge(::SGAMEDATA * pGame, D2UnitStrc * pUn
 // 1.14d mac: 00237c9f
 void __fastcall InitFuncHellForge(D2ObjectInitFnArg * pInitArg) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pInitArg->pGame, QUESTINT_HellsForge);
-    if (!pQuestData || pQuestData->bIsNotIntroduction == '\0') {
-      D2Common::Units::ChangeAnimMode(pInitArg->pObject, 3);
+    if (!pQuestData || pQuestData->bInThisGame == '\0') {
+      D2Common::Units::ChangeAnimMode(pInitArg->pObject, OBJECT_MODE_SPECIAL0);
     } else {
       uint8_t nUpdateFlag;
       D2Common::Units::ChangeAnimMode(pInitArg->pObject, pQuestData->pQuestSpecificData.pA4Q3->nForgeStage);
@@ -76,9 +78,9 @@ void __fastcall InitFuncHellForge(D2ObjectInitFnArg * pInitArg) {
 // 1.14d mac: 00238e03
 void __fastcall ItemPickedUpCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     ::SGAMEDATA* pGame = pQuestData->pGame;
-    D2UnitStrc* pPlayer = pQuestArgs->pPlayer;
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pPlayer);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    ::UNIT* pPlayer = pQuestArgs->pPlayer;
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pPlayer);
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_HellsForge, QUESTSTATE_Completed);
     if (bQuestState) {
       return;
@@ -90,7 +92,7 @@ void __fastcall ItemPickedUpCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
     }
 
     bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_HellsForge, QUESTSTATE_RewardAwaits);
-    if (!(!bQuestState && pQuestData->bIsNotIntroduction != '\0' && pQuestData->nStateFlagPrev != 0xd && !pQuestData->nStateFlag)) {
+    if (!(!bQuestState && pQuestData->bInThisGame != '\0' && pQuestData->nStateFlagPrev != 0xd && !pQuestData->nStateFlag)) {
       return;
     }
 
@@ -99,9 +101,9 @@ void __fastcall ItemPickedUpCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
 
 // A4Q3 Hell's Forge — PlayerCompleteForgeInAct4: per-party-member completion applied to each member in Act IV (called via ExecuteFunctionForEveryPartyMember from the smash handler). If member hasn't already Completed/RewardAwaits Hell's Forge and is in Act IV: removes both quest items (Hellforge Hammer 'hfh ' and Mephisto's Soulstone 'mss '), sets JustCompleted+RewardAwaits, clears step-states, and increments a counter in the forge quest-specific data.
 // 1.14d mac: 00237def
-void __fastcall PlayerCompleteForgeInAct4(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+void __fastcall PlayerCompleteForgeInAct4(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_HellsForge, QUESTSTATE_Completed);
     if (bQuestState == 1) {
       return;
@@ -113,17 +115,17 @@ void __fastcall PlayerCompleteForgeInAct4(::SGAMEDATA * pGame, D2UnitStrc * pUni
       return;
     }
 
-    D2RoomStrc* pPlayerRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pPlayerRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pPlayerRoom) {
       return;
     }
 
     eD2LevelId ePlayerLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pPlayerRoom);
-    if (ePlayerLevel == LEVEL_None) {
+    if (ePlayerLevel == LEVEL_ID_NONE) {
       return;
     }
 
-    eAct neAct = D2Common::Drlg::GetActNoFromLevelNumber(ePlayerLevel);
+    eAct neAct = D2Common::Drlg::DrlgGetActNum(ePlayerLevel);
     if (neAct != ACT_IV) {
       return;
     }
@@ -145,9 +147,9 @@ void __fastcall PlayerCompleteForgeInAct4(::SGAMEDATA * pGame, D2UnitStrc * pUni
 }
 
 // 1.14d mac: 0023832e
-BOOL __fastcall PartyMemberSetCannotComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+BOOL __fastcall PartyMemberSetCannotComplete(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_HellsForge, QUESTSTATE_Completed);
     if (bQuestState != 1) {
       /* GetQuestState(QUEST_HellsForge=0x1b, RewardAwaits=1): skip members who
@@ -169,7 +171,7 @@ BOOL __fastcall OperateFuncHellforgeSmash(D2ObjectOperateFnArg * pOperation) {
     int32_t nForgeObjClassId;
     D2ObjectsTxt* pObjectsTxt;
     eD2ObjectAnimMode eForgeMode;
-    D2UnitStrc* pQuestItem;
+    ::UNIT* pQuestItem;
     D2QuestDataA4Q3Strc* pForgeQuestSpecific;
     D2QuestDataA4Q3Strc* pA4Q3Data;
     D2QuestDataStrc* pForgeQuestData = GetQuestDataByQuestNoInternal(pOperation->sArg.pGame, QUESTINT_HellsForge);
@@ -178,15 +180,15 @@ BOOL __fastcall OperateFuncHellforgeSmash(D2ObjectOperateFnArg * pOperation) {
     }
 
     ::SGAMEDATA* pGame = pOperation->sArg.pGame;
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pOperation->pAttacker);
-    D2BitBufferStrc* pQuestBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pOperation->hPlayer);
+    D2BitBufferStrc* pQuestBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pQuestBitBuffer, QUEST_HellsForge, QUESTSTATE_Completed);
     /* GetQuestState(QUEST_HellsForge=0x1b, RewardAwaits=1): reward already pending?
                          bail */ if (bQuestState != 1) {
       uint16_t nAttackerPartyId;
       bQuestState = D2Common::QuestRecord::GetQuestState(pQuestBitBuffer, QUEST_HellsForge, QUESTSTATE_RewardAwaits);
       if (bQuestState != 1) {
-        pQuestItem = pOperation->sArg.pVictim;
+        pQuestItem = pOperation->sArg.hObject;
         pA4Q3Data = pForgeQuestData->pQuestSpecificData.pA4Q3;
         if (!pQuestItem) {
           nForgeObjClassId = -1;
@@ -195,27 +197,27 @@ BOOL __fastcall OperateFuncHellforgeSmash(D2ObjectOperateFnArg * pOperation) {
         }
 
         pObjectsTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(nForgeObjClassId);
-        pQuestItem = pOperation->sArg.pVictim;
-        eForgeMode = !pQuestItem ? eD2ObjectAnimMode_ns::Neutral : UnitGetMode(pQuestItem);
+        pQuestItem = pOperation->sArg.hObject;
+        eForgeMode = !pQuestItem ? OBJECT_MODE_NEUTRAL : UnitGetMode(pQuestItem);
 
         switch (eForgeMode) {
-          case eD2ObjectAnimMode_ns::Neutral:
+          case OBJECT_MODE_NEUTRAL:
             {
               /* HasQuestItem('mss '=0x2073736d, Mephisto's Soulstone): forge idle + player
-                         carries soulstone -> place stone on anvil (internal state 2) */ pQuestItem = ITEMS::Items::Drop::HasQuestItem(pOperation->sArg.pGame, pOperation->pAttacker, 0x2073736d);
+                         carries soulstone -> place stone on anvil (internal state 2) */ pQuestItem = ITEMS::Items::Drop::HasQuestItem(pOperation->sArg.pGame, pOperation->hPlayer, 0x2073736d);
               if (pQuestItem) {
-                D2Common::Units::ChangeAnimMode(pOperation->sArg.pVictim, 1);
+                D2Common::Units::ChangeAnimMode(pOperation->sArg.hObject, OBJECT_MODE_OPERATING);
                 pGame = pOperation->sArg.pGame;
-                GAME::Event::SetEvent(pGame, pOperation->sArg.pVictim, 1, (pObjectsTxt->FrameCnt[1] >> 8) + pGame->dwGameFrame, 0, 0);
+                GAME::Event::SetEvent(pGame, pOperation->sArg.hObject, 1, (pObjectsTxt->FrameCnt[1] >> 8) + pGame->dwGameFrame, 0, 0);
                 pA4Q3Data->nForgeStage = 2;
                 pForgeQuestData->nQuestPacketFlags = '\0';
                 SetStateAndBroadcast(pForgeQuestData, 3, nullptr, (::fpExecuteOnUnitFunction)PlayerNotifyCompletedForge, 1);
-                RemoveQuestItemFromPlayer(pOperation->sArg.pGame, pOperation->pAttacker, 0x2073736d);
+                RemoveQuestItemFromPlayer(pOperation->sArg.pGame, pOperation->hPlayer, 0x2073736d);
                 return 0;
               }
 
-              UNIT::SUnit::InitUpdateEventAttachEventSound(pOperation->pAttacker, 0x13, pOperation->pAttacker);
-              if (pForgeQuestData->bIsNotIntroduction == '\0') {
+              UNIT::SUnit::InitUpdateEventAttachEventSound(pOperation->hPlayer, 0x13, pOperation->hPlayer);
+              if (pForgeQuestData->bInThisGame == '\0') {
                 return 0;
               }
               if (pForgeQuestData->nStateFlag) {
@@ -229,16 +231,16 @@ BOOL __fastcall OperateFuncHellforgeSmash(D2ObjectOperateFnArg * pOperation) {
             {
               return 0;
             }
-          case Opened:
+          case OBJECT_MODE_OPENED:
             {
-              pQuestItem = ITEMS::Items::Drop::HasQuestItem(pOperation->sArg.pGame, pOperation->pAttacker, 0x20686668);
+              pQuestItem = ITEMS::Items::Drop::HasQuestItem(pOperation->sArg.pGame, pOperation->hPlayer, 0x20686668);
               if (pQuestItem) {
-                if (!pOperation->pAttacker->pInventory) {
-                  UNIT::SUnit::InitUpdateEventAttachEventSound(pOperation->pAttacker, 0x13, pOperation->pAttacker);
+                if (!pOperation->hPlayer->pInventory) {
+                  UNIT::SUnit::InitUpdateEventAttachEventSound(pOperation->hPlayer, 0x13, pOperation->hPlayer);
                   return 0;
                 }
 
-                pQuestItem = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pOperation->pAttacker->pInventory);
+                pQuestItem = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pOperation->hPlayer->pInventory);
                 if (pQuestItem) {
                   if (D2Common::DATATBLS::ItemTbls::ItemsGetLine(!pQuestItem ? -1 : UnitGetClass(pQuestItem))->dwCode == 0x20686668) {
                     pA4Q3Data->nHammerStrikeCount++;
@@ -246,21 +248,21 @@ BOOL __fastcall OperateFuncHellforgeSmash(D2ObjectOperateFnArg * pOperation) {
                       return 0;
                     }
 
-                    D2Common::Units::ChangeAnimMode(pOperation->sArg.pVictim, 3);
+                    D2Common::Units::ChangeAnimMode(pOperation->sArg.hObject, OBJECT_MODE_SPECIAL0);
                     pA4Q3Data->nForgeStage = 3;
-                    RemoveQuestItemFromPlayer(pOperation->sArg.pGame, pOperation->pAttacker, 0x20686668);
-                    pQuestBitBuffer = GetQuestBitBuffer(pOperation->sArg.pGame, pOperation->pAttacker);
+                    RemoveQuestItemFromPlayer(pOperation->sArg.pGame, pOperation->hPlayer, 0x20686668);
+                    pQuestBitBuffer = GetQuestBitBuffer(pOperation->sArg.pGame, pOperation->hPlayer);
                     /* SetQuestState(QUEST_HellsForge=0x1b, JustCompleted=0xd): the SMASH succeeded
                          (3rd hammer strike) -> mark just-completed self game */ D2Common::QuestRecord::SetQuestState(pQuestBitBuffer, QUEST_HellsForge, QUESTSTATE_JustCompleted);
                     /* SetQuestState(QUEST_HellsForge=0x1b, RewardAwaits=1): reward (gems+rune) now
                          pending pickup/turn-in */ D2Common::QuestRecord::SetQuestState(pQuestBitBuffer, QUEST_HellsForge, QUESTSTATE_RewardAwaits);
                     /* UnsetQuestStepStates(QUEST_HellsForge=0x1b): clear the intermediate step bits
-                         (Step0x02/03/05) now that quest is done */ D2Common::QuestRecord::UnsetQuestStepStates(pQuestBitBuffer, pForgeQuestData->nQuestIdReal);
+                         (Step0x02/03/05) now that quest is done */ D2Common::QuestRecord::UnsetQuestStepStates(pQuestBitBuffer, pForgeQuestData->eFilter);
                     pA4Q3Data->bSetupUpdateFlag = 1;
                     pA4Q3Data->bDropActive = 1;
                     pA4Q3Data->nGemQuality = 4;
                     pA4Q3Data->nItemsToDrop = 1;
-                    nAttackerPartyId = UNIT::SUnit::GetPartyId(pOperation->pAttacker);
+                    nAttackerPartyId = UNIT::SUnit::GetPartyId(pOperation->hPlayer);
                     if (nAttackerPartyId != 0xffff) {
                       UNIT::Party::ExecuteFuncForEveryPartyMember(pOperation->sArg.pGame, nAttackerPartyId, (::fpPartyMemberFunction)PlayerCompleteForgeInAct4, nullptr);
                     }
@@ -269,8 +271,8 @@ BOOL __fastcall OperateFuncHellforgeSmash(D2ObjectOperateFnArg * pOperation) {
                     pForgeQuestData->nQuestPacketFlags = '\0';
                     SetStateAndBroadcast(pForgeQuestData, 0xd, nullptr, (::fpExecuteOnUnitFunction)PlayerNotifyCompletedForge, 1);
                     pGame = pOperation->sArg.pGame;
-                    GAME::Event::SetEvent(pGame, pOperation->sArg.pVictim, 7, (pObjectsTxt->FrameCnt[3] >> 8) + pGame->dwGameFrame, 0, 0);
-                    UNIT::SUnit::IteratePlayerOrMonsterUnits(pOperation->sArg.pGame, 0, pOperation->pAttacker, (::fpExecuteOnUnitFunction)PartyMemberSetCannotComplete);
+                    GAME::Event::SetEvent(pGame, pOperation->sArg.hObject, 7, (pObjectsTxt->FrameCnt[3] >> 8) + pGame->dwGameFrame, 0, 0);
+                    UNIT::SUnit::IteratePlayerOrMonsterUnits(pOperation->sArg.pGame, 0, pOperation->hPlayer, (::fpExecuteOnUnitFunction)PartyMemberSetCannotComplete);
                     NotifyPlayersAboutEvent(pOperation->sArg.pGame, 0xe);
                     return 0;
                   }
@@ -283,19 +285,19 @@ BOOL __fastcall OperateFuncHellforgeSmash(D2ObjectOperateFnArg * pOperation) {
       }
     }
 
-    UNIT::SUnit::InitUpdateEventAttachEventSound(pOperation->pAttacker, 0x13, pOperation->pAttacker);
+    UNIT::SUnit::InitUpdateEventAttachEventSound(pOperation->hPlayer, 0x13, pOperation->hPlayer);
     return 0;
 }
 
-// A4Q3 Hell's Forge — ActiveFilter (fpActiveFilter): predicate deciding if the quest is "active" for a target. True only for Deckard Cain (monstats 0xf6) when Hell's Forge is not Completed/RewardAwaits, the quest is introduced, the internal stateFlag is set, and the player hasn't yet received the hammer (bGotHammer==0). Gates Cain's give-the-hammer gossip. No state writes.
+// A4Q3 Hell's Forge — ActiveFilter (pActiveFilter): predicate deciding if the quest is "active" for a target. True only for Deckard Cain (monstats 0xf6) when Hell's Forge is not Completed/RewardAwaits, the quest is introduced, the internal stateFlag is set, and the player hasn't yet received the hammer (bGotHammer==0). Gates Cain's give-the-hammer gossip. No state writes.
 // 1.14d mac: 002383bf
-bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx) {
+bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, ::UNIT * pUnit, D2BitBufferStrc * pBitBuffer, ::UNIT * pUnitEx) {
     if (nTargetClassId == 0xf6) {
       BOOL bQuestState;
       bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_HellsForge, QUESTSTATE_Completed);
       if (!bQuestState) {
         bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_HellsForge, QUESTSTATE_RewardAwaits);
-        if (!bQuestState && pQuestData->bIsNotIntroduction != '\0' && pQuestData->nStateFlag == 1 && !pQuestData->pQuestSpecificData.pA4Q3->bGotHammer) {
+        if (!bQuestState && pQuestData->bInThisGame != '\0' && pQuestData->nStateFlag == 1 && !pQuestData->pQuestSpecificData.pA4Q3->bGotHammer) {
           return true;
         }
       }
@@ -304,27 +306,27 @@ bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassI
     return false;
 }
 
-// A4Q3 Hell's Forge — SequenceFilter (fpSequenceFilter): quest-chain sequencer. If not yet started but introduced, sets internal stateFlag 1. If finished (stateFlag==5) or not introduced, looks up the next quest in the chain (nSequenceQuestId = QUEST_AbleGoToAct4) and invokes ITS sequence filter (with an IsBadCodePtr guard). Propagates quest unlocks down the Act4 chain. No QuestRecord writes.
+// A4Q3 Hell's Forge — SequenceFilter (pSequence): quest-chain sequencer. If not yet started but introduced, sets internal stateFlag 1. If finished (stateFlag==5) or not introduced, looks up the next quest in the chain (nSequenceQuestId = QUEST_AbleGoToAct4) and invokes ITS sequence filter (with an IsBadCodePtr guard). Propagates quest unlocks down the Act4 chain. No QuestRecord writes.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a4q3.cpp
 // 1.14d mac: 0023856e
 bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
     bool byTmp;
     D2QuestDataStrc* pSeqQuestData;
     BOOL bBadCodePtr;
-    if (!pQuestData->nStateFlag && pQuestData->bIsNotIntroduction == '\x01') {
+    if (!pQuestData->nStateFlag && pQuestData->bInThisGame == '\x01') {
       SetStateFlag(pQuestData, 1, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a4q3.cpp", 0x155);
       return true;
     }
-    if (pQuestData->nStateFlag == 5 || pQuestData->bIsNotIntroduction == '\0') {
+    if (pQuestData->nStateFlag == 5 || pQuestData->bInThisGame == '\0') {
       pSeqQuestData = GetQuestDataByQuestNoInternal(pQuestData->pGame, pQuestData->nSequenceQuestId);
       if (pSeqQuestData) {
-        /* FARPROC lpfn for IsBadCodePtr */ bBadCodePtr = IsBadCodePtr((FARPROC)pSeqQuestData->fpSequenceFilter);
+        /* FARPROC lpfn for IsBadCodePtr */ bBadCodePtr = IsBadCodePtr((FARPROC)pSeqQuestData->pSequence);
         if (bBadCodePtr) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x15d);
           exit(-1);
         }
 
-        byTmp = pSeqQuestData->fpSequenceFilter(pSeqQuestData);
+        byTmp = pSeqQuestData->pSequence(pSeqQuestData);
         return byTmp;
       }
 
@@ -336,9 +338,9 @@ bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
 
 // A4Q3 Hell's Forge — PlayerUpdateForgeState: per-player QuestRecord sync from the internal stateFlag (called via IteratePlayerOrMonsterUnits when the forge progresses). If not already Completed/RewardAwaits: stateFlag 2 -> set Step0x05 (if bGotHammer, i.e. hammer received) else Step0x02; stateFlag 3 -> set Step0x03. Translates the shared internal forge progression into each player's quest-step bits.
 // 1.14d mac: 0023939a
-BOOL __fastcall PlayerUpdateForgeState(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+BOOL __fastcall PlayerUpdateForgeState(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_HellsForge, QUESTSTATE_Completed);
     if (bQuestState == 1) {
       return 0;
@@ -392,16 +394,16 @@ void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
       return;
     }
 
-    D2UnitStrc* t2_c0 = pQuestArgs->pPlayer;
+    ::UNIT* t2_c0 = pQuestArgs->pPlayer;
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(t2_c0);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
-    BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Completed);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(t2_c0);
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
+    BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_Completed);
     if (bQuestState == 1) {
       return;
     }
 
-    bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_RewardAwaits);
+    bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_RewardAwaits);
     if (bQuestState == 1) {
       return;
     }
@@ -432,7 +434,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
       return;
     }
     if (nGossipMsgId == 0x2a7) {
-      D2UnitStrc* pRewardItem;
+      ::UNIT* pRewardItem;
       pRewardItem = ItemRewardItemInInventory(pQuestArgs->pGame, pQuestArgs->pPlayer, 0x2073736d, 0, QUALITY_NORMAL, 1);
       if (pRewardItem) {
         pA4Q3Data->bForgeQuestAccepted = 1;
@@ -446,27 +448,27 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
       }
     } else if (nGossipMsgId == 0x2a8) {
       /* GetQuestState(QUEST_HellsForge=0x1b, RewardAwaits=1): Cain turn-in (gossip
-                         0x2a8) only proceeds if reward is pending */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_RewardAwaits);
+                         0x2a8) only proceeds if reward is pending */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_RewardAwaits);
       if (bQuestState) {
         /* GetQuestState(QUEST_HellsForge=0x1b, JustCompleted=0xd): if just-done self
-                         game, run the finalize block (broadcast 0xd, stateFlag 5, sequence filter) */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_JustCompleted);
+                         game, run the finalize block (broadcast 0xd, stateFlag 5, sequence filter) */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_JustCompleted);
         if (bQuestState && pQuestData->nStateFlag != 5) {
           pQuestData->nQuestPacketFlags = '\0';
           SetStateAndBroadcast(pQuestData, 0xd, nullptr, (::fpExecuteOnUnitFunction)PlayerNotifyCompletedForge, 0);
           SetStateFlag(pQuestData, 5, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a4q3.cpp", 0x212);
-          /* FARPROC lpfn for IsBadCodePtr */ bQuestState = IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter);
+          /* FARPROC lpfn for IsBadCodePtr */ bQuestState = IsBadCodePtr((FARPROC)pQuestData->pSequence);
           if (bQuestState) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x213);
             exit(-1);
           }
 
-          pQuestData->fpSequenceFilter(pQuestData);
+          pQuestData->pSequence(pQuestData);
         }
 
         /* SetQuestState(QUEST_HellsForge=0x1b, Completed=0): Cain turn-in finalizes the
-                         quest as Completed */ D2Common::QuestRecord::SetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Completed);
+                         quest as Completed */ D2Common::QuestRecord::SetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_Completed);
         /* UnsetQuestState(QUEST_HellsForge=0x1b, RewardAwaits=1): clear reward-pending
-                         now that Cain accepted the turn-in */ D2Common::QuestRecord::UnsetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_RewardAwaits);
+                         now that Cain accepted the turn-in */ D2Common::QuestRecord::UnsetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_RewardAwaits);
         if (!pQuestArgs->pPlayer) {
           nLine = -1;
         } else {
@@ -485,22 +487,22 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
     int32_t nGossipMsgIdx;
     int32_t nTargetClassId;
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer);
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     if (!pQuestArgs->pTarget) {
       nTargetClassId = -1;
     } else {
       nTargetClassId = UnitGetClass(pQuestArgs->pTarget);
     }
 
-    BOOL bIsCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Completed);
-    BOOL bIsJustCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_JustCompleted);
-    BOOL bRewardAwaits = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_RewardAwaits);
+    BOOL bIsCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_Completed);
+    BOOL bIsJustCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_JustCompleted);
+    BOOL bRewardAwaits = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_RewardAwaits);
     if (bRewardAwaits) {
       nGossipMsgIdx = 2;
       AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nTargetClassId, nGossipMsgIdx);
     } else {
-      D2UnitStrc* pQuestItem;
+      ::UNIT* pQuestItem;
       if (!pQuestArgs->pPlayer) {
         nGossipMsgIdx = -1;
       } else {
@@ -526,7 +528,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
       if (bIsCompleted) {
         return;
       }
-      if (pQuestData->bIsNotIntroduction == '\0') {
+      if (pQuestData->bInThisGame == '\0') {
         return;
       }
       if (pQuestData->nStateFlag == 1) {
@@ -581,7 +583,7 @@ void __fastcall NpcDeactivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     pQuestData->nQuestPacketFlags = '\0';
     pA4Q3Data->bForgeQuestAccepted = 0;
     ::SGAMEDATA* pGame = pQuestData->pGame;
-    pQuestData->sStateFunctions.fpQuestStateHandler[2] = (QUESTCALLBACKFN)0x0;
+    pQuestData->sStateFunctions.pCallback[2] = (QUESTCALLBACKFN)0x0;
     UNIT::SUnit::IteratePlayerOrMonsterUnits(pGame, 0, nullptr, (::fpExecuteOnUnitFunction)PlayerUpdateForgeState);
 }
 
@@ -601,7 +603,7 @@ void __fastcall DecrementHellforgeWeaponCount(D2QuestDataStrc * pQuestData, D2Qu
 // 1.14d mac: 00238d3f
 void __fastcall CheckIfGotHammerCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     D2QuestDataA4Q3Strc* pQuestSpecificData = pQuestData->pQuestSpecificData.pA4Q3;
-    D2UnitStrc* pHammerItem = ITEMS::Items::Drop::HasQuestItem(pQuestArgs->pGame, pQuestArgs->pPlayer, 0x20686668);
+    ::UNIT* pHammerItem = ITEMS::Items::Drop::HasQuestItem(pQuestArgs->pGame, pQuestArgs->pPlayer, 0x20686668);
     if (!pHammerItem) {
       return;
     }
@@ -613,20 +615,20 @@ void __fastcall CheckIfGotHammerCallback(D2QuestDataStrc * pQuestData, D2QuestAr
 // 1.14d mac: 00238c2c
 void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer);
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     D2QuestDataA4Q3Strc* pQuestSpecificData = pQuestData->pQuestSpecificData.pA4Q3;
-    D2UnitStrc* pHammerItem = ITEMS::Items::Drop::HasQuestItem(pQuestArgs->pGame, pQuestArgs->pPlayer, 0x20686668);
+    ::UNIT* pHammerItem = ITEMS::Items::Drop::HasQuestItem(pQuestArgs->pGame, pQuestArgs->pPlayer, 0x20686668);
     if (pHammerItem) {
       pQuestSpecificData->nHammerDropCount++;
     }
 
-    BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Completed);
+    BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_Completed);
     if (bQuestState) {
       return;
     }
 
-    bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_FinishedInPreviousGame);
+    bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_FinishedInPreviousGame);
     if (bQuestState) {
       return;
     }
@@ -669,12 +671,12 @@ void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestA
 void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     int nQuestDataPtr;
     D2QuestDataA4Q3Strc* pQuestSpecificData = pQuestData->pQuestSpecificData.pA4Q3;
-    if (pQuestData->bIsNotIntroduction == '\0') {
+    if (pQuestData->bInThisGame == '\0') {
       return;
     }
 
     /* Hellforge Hammer */ pQuestArgs->pTarget->dwDropItemCode = 0x20686668;
-    D2UnitStrc* pDroppedHammer = ITEMS::Items::Drop::RewardItemToDrop(pQuestArgs->pGame, pQuestArgs->pTarget, QUALITY_UNIQUE, &nQuestDataPtr, nullptr, -1, 0);
+    ::UNIT* pDroppedHammer = ITEMS::Items::Drop::RewardItemToDrop(pQuestArgs->pGame, pQuestArgs->pTarget, QUALITY_UNIQUE, &nQuestDataPtr, nullptr, -1, 0);
     if (!pDroppedHammer) {
       return;
     }
@@ -682,33 +684,33 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     pQuestSpecificData->nHammerDropCount++;
 }
 
-// A4Q3 Hell's Forge — InitData: quest constructor. Wires up the state-function table (slots 0,2,3,4,8,9,0xa,0xb,0xd,0xe -> the Q28 callbacks above), fpActiveFilter=ActiveFilter, fpSequenceFilter=SequenceFilter, nSequenceQuestId=QUEST_AbleGoToAct4, nQuestIdReal=QUEST_HellsForge, nInitNo=4, the single Cain (0xf6) gossip entry (string 0x2a6), then allocates and zero-inits the 0x20-byte D2QuestDataA4Q3Strc (forge flags: bForgeQuestAccepted, bGotHammer, drop counters, gem quality, etc).
+// A4Q3 Hell's Forge — InitData: quest constructor. Wires up the state-function table (slots 0,2,3,4,8,9,0xa,0xb,0xd,0xe -> the Q28 callbacks above), pActiveFilter=ActiveFilter, pSequence=SequenceFilter, nSequenceQuestId=QUEST_AbleGoToAct4, nQuestIdReal=QUEST_HellsForge, nInitNo=4, the single Cain (0xf6) gossip entry (string 0x2a6), then allocates and zero-inits the 0x20-byte D2QuestDataA4Q3Strc (forge flags: bForgeQuestAccepted, bGotHammer, drop counters, gem quality, etc).
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a4q3.cpp
 // 1.14d mac: 0023842f
 void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     memset(&pQuestData->sStateFunctions, 0, sizeof(pQuestData->sStateFunctions));
     ::SGAMEDATA* pGame = pQuestData->pGame;
-    pQuestData->fpActiveFilter = ActiveFilter;
+    pQuestData->pActiveFilter = ActiveFilter;
     pQuestData->pQuestSpecificData.pA4Q3 = 0;
     pQuestData->nStateFlagPrev = 0;
     pQuestData->nStateFlag = 0;
     pQuestData->pNpcMessages = A4Q3::aNpcGossipData;
     pQuestData->bIsActive = '\x01';
-    pQuestData->fpSequenceFilter = SequenceFilter;
+    pQuestData->pSequence = SequenceFilter;
     pQuestData->nSequenceQuestId = QUEST_AbleGoToAct4;
-    pQuestData->nQuestIdReal = QUEST_HellsForge;
+    pQuestData->eFilter = QUEST_HellsForge;
     pQuestData->nInitNo = 4;
-    pQuestData->fpStatusFilter = 0;
-    pQuestData->sStateFunctions.fpQuestStateHandler[10] = PlayerLeavesGameCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[3] = ChangedLevelCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0] = NpcActivateCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[2] = NpcDeactivateCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xb] = ScrollMessageCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xd] = PlayerStartedGameCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xe] = CheckIfGotHammerCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[9] = DecrementHellforgeWeaponCount;
-    pQuestData->sStateFunctions.fpQuestStateHandler[8] = MonsterKilledCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[4] = ItemPickedUpCallback;
+    pQuestData->pStatusFilter = 0;
+    pQuestData->sStateFunctions.pCallback[10] = PlayerLeavesGameCallback;
+    pQuestData->sStateFunctions.pCallback[QUESTCALLBACK_CHANGEDLEVEL] = ChangedLevelCallback;
+    pQuestData->sStateFunctions.pCallback[0] = NpcActivateCallback;
+    pQuestData->sStateFunctions.pCallback[2] = NpcDeactivateCallback;
+    pQuestData->sStateFunctions.pCallback[0xb] = ScrollMessageCallback;
+    pQuestData->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERSTARTEDGAME] = PlayerStartedGameCallback;
+    pQuestData->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERJOINEDGAME] = CheckIfGotHammerCallback;
+    pQuestData->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERDROPPEDWITHQUESTITEM] = DecrementHellforgeWeaponCount;
+    pQuestData->sStateFunctions.pCallback[8] = MonsterKilledCallback;
+    pQuestData->sStateFunctions.pCallback[4] = ItemPickedUpCallback;
     D2QuestDataA4Q3Strc* pQuestSpecificData = D2_NEW_POOL_AT(pGame->pMemoryPool, D2QuestDataA4Q3Strc, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a4q3.cpp", 0x358);
     pQuestData->pQuestSpecificData.pA4Q3 = pQuestSpecificData;
     memset(pQuestSpecificData, 0, sizeof(*pQuestSpecificData));
@@ -716,7 +718,7 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
 
 // A4Q3 Hell's Forge — TimerCallbackDropForgeRunes: the forge reward drop, fired by a scheduled event after the smash. Drops nItemsToDrop gems each pass — gem code chosen per difficulty (Act3/Act2/Act1 gem-code tables = hell/nm/normal) from the quest control seed — decrementing the gem-quality counter each pass and re-scheduling itself until exhausted; on the final pass (expansion only) also drops one rune from the per-difficulty rune table (normal r01-r11, nightmare r12-r22, hell r15-r25). This is the classic Hell's Forge gem+rune reward. No QuestRecord writes (drops only).
 // 1.14d mac: 00238ebe
-void __fastcall TimerCallbackDropForgeRunes(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit) {
+void __fastcall TimerCallbackDropForgeRunes(D2QuestDataStrc * pQuestData, ::UNIT * pUnit) {
     // Static local variables (originally global data)
     static uint32_t aRunesListNomal[11] = {
     0x20313072,
@@ -763,7 +765,7 @@ void __fastcall TimerCallbackDropForgeRunes(D2QuestDataStrc * pQuestData, D2Unit
 
     D2QuestDataA4Q3Strc* pQuestSpecificData = pQuestData->pQuestSpecificData.pA4Q3;
     if (pQuestSpecificData->bSetupUpdateFlag) {
-      D2Common::Units::ChangeAnimMode(pUnit, eD2ObjectAnimMode_ns::Special2);
+      D2Common::Units::ChangeAnimMode(pUnit, OBJECT_MODE_SPECIAL1);
     }
     if (pQuestSpecificData->bDropActive) {
       int32_t nItemLevel = 50;
@@ -795,9 +797,9 @@ void __fastcall TimerCallbackDropForgeRunes(D2QuestDataStrc * pQuestData, D2Unit
       pQuestSpecificData->nGemQuality--;
       if (pQuestSpecificData->nGemQuality <= 0) {
         pQuestSpecificData->bDropActive = 0;
-        if (pQuestData->pGame->bExpansion) {
+        if (pQuestData->pGame->fExpansion) {
           uint32_t* pRuneTable = aRunesListNomal;
-          switch (pQuestData->pGame->nDifficulty) {
+          switch (pQuestData->pGame->bDifficultyLevel) {
             case 1:
               pRuneTable = aRunesListNightmare;
               break;

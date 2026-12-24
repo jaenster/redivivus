@@ -29,7 +29,7 @@ gave, so that "no binary names this file" is a checked statement. Hits are rows 
 |-|-|-|
 |`Win32Mac/Source/Win32/Win32_*` (all but Win32_utils, Win32_Files, Win32_Process, Win32_TimeAndDate)|348|1.14d, 1.14b, 1.14c, BNUpdate 1.14c (its only Win32 path besides Win32_utils is WinCompat.cpp, in a function the game lacks), both PPC Storms (no path literal in that region; only `__sinit` anchors, one per file, so no function of it is bracketed by one file). The Beta's `__sinit` names (FPMem, fp_assert, MessageBox, Utils, Allocation, MousePosition, VolumeIsCD, ...) are candidates for these units, not evidence for any function|
 |`StormMac/MacDisplayDriver.cpp`, `unknown_appinfo.cpp`, `unknown_dialog.cpp`|79|as above; the PPC Storm's `__sinit_SaveFileFromMem_cpp` names one file of this band, but no 1.14d function pairs with a function bracketed by it|
-|`StormMac/SOURCE/unknown_sha1.cpp`|4|PPC Storm and BNUpdate: no literal in the SHA-1 class|
+|`StormMac/SOURCE/Sha1.cpp`|4|PPC Storm and BNUpdate: no literal in the SHA-1 class|
 |`MacSpecific/Source/MacShell/unknown_*` (app, display, input, main, startup, tsm, util)|82|1.14b/c Intel (only GameSetup and D2FlamingLogo), PPC 1.13d Carbon (CFMLoader, GameSetup, MainMenus), PPC 1.10 Beta Carbon (TSMGame, MainApp, ... above): no unique string shared with a function that loads one of them|
 
 `range`: the file is one of two (or one between them in link order); the anchors on both sides differ.

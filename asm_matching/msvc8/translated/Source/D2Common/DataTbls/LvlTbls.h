@@ -36,7 +36,7 @@ struct D2AutoMapLvlTbls {
     /* 0x0A */ uint8_t nEndSequence;
     /* 0x0B */ uint8_t pad0x0B;
     /* 0x0C */ int nCellNo[4];
-    /* 0x1C */ int nSize;
+    /* 0x1C */ int nCelNum;
 };
 
 #endif // D2_DEFINED_D2AutoMapLvlTbls
@@ -245,14 +245,14 @@ static_assert(sizeof(void*) != 4 || sizeof(D2LvlTypeTileLibrariesStrc) == 0x1000
 
 namespace D2Common { namespace DATATBLS { namespace LvlTbls {
 
-extern struct D2LvlTypesTxt * pTxtLvlTypes;
+extern struct D2LvlTypesTxt * sgptDrlgLevelTypeDefs;
 
 }}} // namespace D2Common::DATATBLS::LvlTbls
 
 namespace D2Common { namespace DATATBLS { namespace LvlTbls {
 
 // Function declarations
-struct D2LevelsTxt * __stdcall LevelsGetLine(eD2LevelId eLevel);
+struct D2LevelsTxt * __stdcall LevelsGetLine(eD2LevelId eLevelID);
 uint8_t __stdcall LevelCanHaveRain(eD2LevelId eLevel);
 uint8_t __stdcall GetNoPer(uint32_t nLevelId);
 uint8_t __stdcall LevelCanHaveMud(eD2LevelId eLevel);
@@ -260,43 +260,43 @@ int32_t __stdcall LevelsGetMonLvlForDifficulty(eD2LevelId eLevel, eD2Difficulty 
 struct D2LevelDefsTxt * __fastcall LevelDefsGetLine(eD2LevelId eLevel);
 BOOL __stdcall LvlTypesCheckIfTypeIsAssignedToAct(int32_t nLvlTypeId, char nAct);
 void __stdcall GetLvlTypeFilename(int32_t nLvlType, int32_t nFileIndex, uint8_t * szFilename);
-int32_t __fastcall GetRandomCellNo(int32_t nLevelType, int32_t nOrientation, int32_t nIndex, int32_t nSubIndex);
+int32_t __fastcall GetRandomCellNo(int32_t eLevelType, int32_t nOrientation, int32_t nIndex, int32_t nSubIndex);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
-// Builds the 142-column field-descriptor table for Levels.txt (palette/act/teleport flags, monster levels and densities per difficulty, object groups/probabilities, the mon/nmon/umon/cmon spawn lists and their counts, themes, sound env, waypoint, and the LevelName/LevelWarp/EntryFile strings) and compiles it into sgtDataTable.pTxtLevels via CompileTxt (row stride 0x220). Halts via Fog ErrorManager if more than 0x3ff levels. Post-compile per level row: converts LevelName/LevelWarp keys to wide strings via the string table, and counts the populated entries in the mon/nmon/umon lists (terminated by a negative id, max 0x19), storing the three counts in bytes preceding the mon array. __fastcall, pMemory = data-table pool. Called once at data-table load.
+// Builds the 142-column field-descriptor table for Levels.txt (palette/act/teleport flags, monster levels and densities per difficulty, object groups/probabilities, the mon/nmon/umon/cmon spawn lists and their counts, themes, sound env, waypoint, and the LevelName/LevelWarp/EntryFile strings) and compiles it into sgtDataTables.pTxtLevels via CompileTxt (row stride 0x220). Halts via Fog ErrorManager if more than 0x3ff levels. Post-compile per level row: converts LevelName/LevelWarp keys to wide strings via the string table, and counts the populated entries in the mon/nmon/umon lists (terminated by a negative id, max 0x19), storing the three counts in bytes preceding the mon array. __fastcall, pMemory = data-table pool. Called once at data-table load.
 void __fastcall AllocTxtLevels(struct D2PoolManagerStrc * pMemory);
 void __stdcall FreeLevelsTxt();
 eD2LevelId * __fastcall GetPortalLevelArrayFromPortalFlags(uint32_t * pnPortalLevelCount);
-// Loads and compiles the leveldefs.txt data table. Builds a stack array of D2BinFieldInputStrc field descriptors mapping each leveldefs column (QuestFlag, Layer, SizeX/Y per difficulty, Offset, Depend, DrlgType, LevelType, SubType/Theme/Waypoint/Shrine, Vis0-7, Warp0-7, light RGB/Intensity, Portal, Position, SaveMonsters, LOSDraw) to its struct offset and field type, then calls CompileTxt to parse the file into sgtDataTable.pTxtLevelDefs. Finally calls sBuildPortalLevelArray to derive the portal-level lookup. Allocates from the supplied D2PoolManagerStrc; one-time table init at startup.
+// Loads and compiles the leveldefs.txt data table. Builds a stack array of D2BinFieldInputStrc field descriptors mapping each leveldefs column (QuestFlag, Layer, SizeX/Y per difficulty, Offset, Depend, DrlgType, LevelType, SubType/Theme/Waypoint/Shrine, Vis0-7, Warp0-7, light RGB/Intensity, Portal, Position, SaveMonsters, LOSDraw) to its struct offset and field type, then calls CompileTxt to parse the file into sgtDataTables.pTxtLevelDefs. Finally calls sBuildPortalLevelArray to derive the portal-level lookup. Allocates from the supplied D2PoolManagerStrc; one-time table init at startup.
 void __fastcall AllocTxtLeveldefs(struct D2PoolManagerStrc * pMemory);
 // @sourcefile .\DATATBLS\LvlTbls.cpp
 void __stdcall FreeLevelDefsTxt();
-// Loads and compiles lvltypes.txt into the global pTxtLvlTypes / nTxtLvlTypesSize table. Builds a D2BinFieldInputStrc schema describing the row layout: 32 "File N" ASCII path fields (0x3b bytes each), plus Act (char) and Expansion (int), terminated by an END field; row stride 0x788. Calls CompileTxt to parse the txt via pMemory pool, then post-processes every row converting forward to back slashes in all 32 file-path strings via FixPathSlashes. Part of D2Common data-table init.
+// Loads and compiles lvltypes.txt into the global sgptDrlgLevelTypeDefs / nTxtLvlTypesSize table. Builds a D2BinFieldInputStrc schema describing the row layout: 32 "File N" ASCII path fields (0x3b bytes each), plus Act (char) and Expansion (int), terminated by an END field; row stride 0x788. Calls CompileTxt to parse the txt via pMemory pool, then post-processes every row converting forward to back slashes in all 32 file-path strings via FixPathSlashes. Part of D2Common data-table init.
 void __fastcall AllocTxtLvltypes(struct D2PoolManagerStrc * pMemory);
 void __stdcall UnloadLevelTypesTxt();
 struct D2LvlTypesTxt * __stdcall LvlTypesGetLine(int32_t nLvlTypeId);
-// Loads and compiles the lvlprest.txt data table (preset-area level definitions) via CompileTxt, populating the field schema (Def, LevelId, Populate, sizes, AutoMap, Expansion flag, File1-File6 ASCII paths, Dt1Mask, etc.) into sgtDataTable.pTxtLvlPrest. When nParam!=0 also allocates pTxtLvlTbls (6 DRLG-file pointers per row) and, for each row visible in the current game mode (expansion rows skipped in classic), normalizes file path slashes and allocates a D2DrlgFileStrc for each non-empty File path. Side effects: sets global table pointers and size.
+// Loads and compiles the lvlprest.txt data table (preset-area level definitions) via CompileTxt, populating the field schema (Def, LevelId, Populate, sizes, AutoMap, Expansion flag, File1-File6 ASCII paths, Dt1Mask, etc.) into sgtDataTables.pTxtLvlPrest. When nParam!=0 also allocates pTxtLvlTbls (6 DRLG-file pointers per row) and, for each row visible in the current game mode (expansion rows skipped in classic), normalizes file path slashes and allocates a D2DrlgFileStrc for each non-empty File path. Side effects: sets global table pointers and size.
 // @sourcefile .\DATATBLS\LvlTbls.cpp
 void __fastcall AllocTxtLvlprest(struct D2PoolManagerStrc * pMemory, int32_t bLoadDrlgFiles);
 // @sourcefile .\DATATBLS\LvlTbls.cpp
 void __stdcall Free();
 struct D2LvlPrestTxt * __stdcall LvlPrestGetLine(int32_t nLvlPrestId);
 struct D2LvlPrestTxt * __fastcall LvlPrestFindLineByLevelId(eD2LevelId eLevel);
-// Parses and compiles the lvlwarp.txt data table into the global pTxtLvlWarp array. Defines 12 fields (Id, SelectX/Y, SelectDX/DY, ExitWalkX/Y, OffsetX/Y, LitVersion, Tiles, Direction) with their struct offsets, then calls CompileTxt to allocate and populate the binary record array from the text file.
+// Parses and compiles the lvlwarp.txt data table into the global sgptWarpDefs array. Defines 12 fields (Id, SelectX/Y, SelectDX/DY, ExitWalkX/Y, OffsetX/Y, LitVersion, Tiles, Direction) with their struct offsets, then calls CompileTxt to allocate and populate the binary record array from the text file.
 void __fastcall AllocTxtLvlwarp(struct D2PoolManagerStrc * pMemory);
 void __stdcall LvlWarpFree();
 struct D2LvlWarpTxt * __fastcall LvlWarpInit(int32_t nWarpId, uint8_t nDirection);
-// Compiles lvlmaze.txt into the global sgpTxtLvlMaze table. Defines 7 integer fields (Level, Rooms, Rooms(N), Rooms(H), SizeX, SizeY, Merge) plus an END sentinel, then calls CompileTxt to parse and store the maze generation parameters for each level.
+// Compiles lvlmaze.txt into the global sgptMazeDefs table. Defines 7 integer fields (Level, Rooms, Rooms(N), Rooms(H), SizeX, SizeY, Merge) plus an END sentinel, then calls CompileTxt to parse and store the maze generation parameters for each level.
 void __fastcall AllocTxtLvlmaze(struct D2PoolManagerStrc * pMemory);
 void __stdcall FreeTxtLvlMaze();
 struct D2LvlMazeTxt * __fastcall LvlMazeFindLineByLevelId(int32_t nLevelId);
-// Loads and compiles the lvlsub.txt data table into sgpTxtLvlSub via CompileTxt, defining the column layout (Type, File, CheckAll, BordType, GridSize, Dt1Mask, and Prob/Trials/Max for sub-types 0-4, plus Expansion). Builds gpnLvlSubTypeToIndex, a Type->first-row-index lookup sized to the max Type id. When DRLG preset files are needed (nParam or bGametypeIsOBNetHost set), allocates gpaDrlgLvlSubPresetFiles and preloads each row's preset .ds1 file via AllocDrlgFile (fixing path slashes, skipping expansion-only rows in classic), halting on load failure. Called once during data-table init; no return value.
+// Loads and compiles the lvlsub.txt data table into sgptTileSubs via CompileTxt, defining the column layout (Type, File, CheckAll, BordType, GridSize, Dt1Mask, and Prob/Trials/Max for sub-types 0-4, plus Expansion). Builds sgpnTileSubsTypeStart, a Type->first-row-index lookup sized to the max Type id. When DRLG preset files are needed (nParam or bGametypeIsOBNetHost set), allocates sgpptSubsFiles and preloads each row's preset .ds1 file via AllocDrlgFile (fixing path slashes, skipping expansion-only rows in classic), halting on load failure. Called once during data-table init; no return value.
 // @sourcefile .\DATATBLS\LvlTbls.cpp
 void __fastcall AllocTxtLvlsub(struct D2PoolManagerStrc * pMemory, int32_t nParam, BOOL bGametypeIsOBNetHost);
-// Frees all resources associated with the LvlSub (level sub-preset) table. Releases each preset DS1 file handle in gpaDrlgLvlSubPresetFiles, frees the file array, calls DRLGMAZE_FreeRoomPresetData on each sgpTxtLvlSub entry, unloads the compiled bin, and frees the gpnLvlSubTypeToIndex lookup array. Nulls all pointers on completion.
+// Frees all resources associated with the LvlSub (level sub-preset) table. Releases each preset DS1 file handle in sgpptSubsFiles, frees the file array, calls DRLGMAZE_FreeRoomPresetData on each sgptTileSubs entry, unloads the compiled bin, and frees the sgpnTileSubsTypeStart lookup array. Nulls all pointers on completion.
 // @sourcefile .\DATATBLS\LvlTbls.cpp
 void __stdcall FreeTxtLvlSub();
-struct D2LvlSubTxt * __fastcall LvlSubGetLineFromSubType(int32_t nSubType);
+struct D2LvlSubTxt * __fastcall LvlSubGetLineFromSubType(int32_t nType);
 // Allocates and populates the pExpansionLvlTbls array (one D2ExpansionLvlTblsTxt per LvlTypes row, 0x1000 bytes each). For each LvlTypes row iterates up to 32 File[] entries (stride 60 bytes); skips entries whose filename starts with "0" and skips expansion-only tiles in classic mode. Calls TileProjectAllocSlot for each valid tile file.
 // @sourcefile .\DATATBLS\LvlTbls.cpp
 void __fastcall LoadLvlTypeTileLibraries(struct D2PoolManagerStrc * pMemory);

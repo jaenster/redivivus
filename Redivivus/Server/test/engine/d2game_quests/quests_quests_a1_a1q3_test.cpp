@@ -10,6 +10,8 @@
 #include "Source/D2Common/Stats/StatsEx.h"
 #include "Source/D2Game/Quests/A1Q3.h"
 #include "Source/D2Game/Quests/A1Q6.h"
+#include "Source/D2Headers/D2OriginalLimits.h"
+#include "Source/D2Headers/D2OriginalModes.h"
 
 using namespace D2GamePlayersQuestTest;
 using namespace d2game_quests_a1;
@@ -26,7 +28,7 @@ D2QuestDataStrc * FreshTools(TestPlayer & tPlayer) {
     D2QuestDataA1Q3Strc * pBlock = pQuest->pQuestSpecificData.pA1Q3;
     memset(pBlock, 0, sizeof(*pBlock));
     Q::SetPlayerCountToZero(&pBlock->sQuestGUID);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->bIsActive = 1;
     pQuest->nStateFlag = 0;
     pQuest->nStateFlagPrev = 0;
@@ -40,7 +42,7 @@ void ClearRecord(D2BitBufferStrc * pRecord) {
 }
 
 void SetLevel(TestPlayer & tPlayer, int32_t nLevel) {
-    D2Common::Stats::StatsEx::SetUnitStat(tPlayer.pUnit, UNITSTAT_level, nLevel, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(tPlayer.pUnit, STATS_LEVEL, nLevel, 0);
 }
 
 }  // namespace
@@ -58,7 +60,7 @@ TEST_CASE("quests: A1Q3 Charsi's offer and the Malus turn-in") {
     ScopedNpc tCharsi(tPlayer, kCharsi);
     REQUIRE(tCharsi.Get() != nullptr);
     D2QuestDataStrc * pSisters = Quest(tPlayer.pGame, QUESTINT_SistersToTheSlaughter);
-    pSisters->bIsNotIntroduction = 1;
+    pSisters->bInThisGame = 1;
     pSisters->nStateFlag = 0;
     auto Talk = [&](int16_t nNpc, uint16_t nMessage) {
         D2QuestArgStrc tArg = MakeMessageArg(tPlayer.pGame, tPlayer.pUnit, nNpc, nMessage);
@@ -100,7 +102,7 @@ TEST_CASE("quests: A1Q3 Charsi's offer and the Malus turn-in") {
     REQUIRE(GiveItem(tPlayer, kMalus) != nullptr);
     pBlock->nQuestItemCount = 1;
     pQuest->nStateFlag = 4;
-    D2QuestTimerStrc * pBefore = tPlayer.pGame->pQuestControl->pTimer;
+    D2QuestTimerStrc * pBefore = tPlayer.pGame->hsQuestList->pTimer;
     Talk(kCharsi, 0xa3);
     CHECK(Has(pRecord, QUEST_ToolsOfTheTrade, QUESTSTATE_JustCompleted));
     CHECK(Has(pRecord, QUEST_ToolsOfTheTrade, QUESTSTATE_RewardAwaits));
@@ -109,17 +111,17 @@ TEST_CASE("quests: A1Q3 Charsi's offer and the Malus turn-in") {
     CHECK(pQuest->nStateFlag == 5);
     CHECK(pBlock->bQuestAccepted == 1);
     CHECK(GameFlag(tPlayer.pGame, QUEST_ToolsOfTheTrade, QUESTSTATE_JustCompleted));
-    REQUIRE(tPlayer.pGame->pQuestControl->pTimer != pBefore);
-    CHECK(tPlayer.pGame->pQuestControl->pTimer->pfUpdate == D2Game::Quests::QUESTS::A1Q6::QuestUpdate);
+    REQUIRE(tPlayer.pGame->hsQuestList->pTimer != pBefore);
+    CHECK(tPlayer.pGame->hsQuestList->pTimer->pfUpdate == D2Game::Quests::QUESTS::A1Q6::QuestUpdate);
     // With the Malus at another state and bSequenceReady: the next quest's filter is run directly.
     ClearRecord(pRecord);
     REQUIRE(GiveItem(tPlayer, kMalus) != nullptr);
     pQuest->nStateFlag = 3;
     pBlock->bSequenceReady = 1;
-    pBefore = tPlayer.pGame->pQuestControl->pTimer;
+    pBefore = tPlayer.pGame->hsQuestList->pTimer;
     Talk(kCharsi, 0xa3);
     CHECK(pQuest->nStateFlag == 3);
-    CHECK(tPlayer.pGame->pQuestControl->pTimer != pBefore);
+    CHECK(tPlayer.pGame->hsQuestList->pTimer != pBefore);
     CHECK_FALSE(HasItem(tPlayer, kMalus));
     // A Completed player: nothing at all.
     Q::SetPlayerCountToZero(&pBlock->sQuestGUID);
@@ -167,23 +169,23 @@ TEST_CASE("quests: A1Q3 using the Malus stand") {
     D2ObjectOperateFnArg tOp = OperateArg(tPlayer.pGame, tStand.Get(), tPlayer.pUnit);
 
     // A closed quest: the stand opens (mode 2), no Malus.
-    pQuest->bIsNotIntroduction = 0;
-    D2Common::Units::ChangeAnimMode(tStand.Get(), 0);
+    pQuest->bInThisGame = 0;
+    D2Common::Units::ChangeAnimMode(tStand.Get(), OBJECT_MODE_NEUTRAL);
     CHECK(A1Q3::OperateFuncUseMalus(&tOp) == 0);
-    CHECK(tStand.Get()->eAnimMode.eObjectMode == 2);
+    CHECK(tStand.Get()->eAnimMode.eObjectMode == OBJECT_MODE_OPENED);
     CHECK(tSpawns.Added(UNIT_ITEM).empty());
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     // Live, but the stand not neutral: nothing.
     pQuest->nStateFlag = 2;
     SetLevel(tPlayer, 8);
     A1Q3::OperateFuncUseMalus(&tOp);
     CHECK(tSpawns.Added(UNIT_ITEM).empty());
-    D2Common::Units::ChangeAnimMode(tStand.Get(), 0);
+    D2Common::Units::ChangeAnimMode(tStand.Get(), OBJECT_MODE_NEUTRAL);
     // Below level 8: no Malus (the "I can't" sound only).
     SetLevel(tPlayer, 7);
     A1Q3::OperateFuncUseMalus(&tOp);
     CHECK(tSpawns.Added(UNIT_ITEM).empty());
-    CHECK(tStand.Get()->eAnimMode.eObjectMode == 0);
+    CHECK(tStand.Get()->eAnimMode.eObjectMode == OBJECT_MODE_NEUTRAL);
     // Completed or rewarded: nothing.
     SetLevel(tPlayer, 8);
     Set(pRecord, QUEST_ToolsOfTheTrade, QUESTSTATE_Completed);
@@ -198,10 +200,10 @@ TEST_CASE("quests: A1Q3 using the Malus stand") {
     A1Q3::OperateFuncUseMalus(&tOp);
     const std::vector<uint32_t> aItems = tSpawns.Added(UNIT_ITEM);
     REQUIRE(aItems.size() == 1);
-    D2UnitStrc * pDropped = D2Game::UNIT::SUnit::FindUnitFromTable(tPlayer.pGame, UNIT_ITEM, aItems[0]);
+    UNIT * pDropped = D2Game::UNIT::SUnit::FindUnitFromTable(tPlayer.pGame, UNIT_ITEM, aItems[0]);
     REQUIRE(pDropped != nullptr);
     CHECK(D2Common::ITEMS::Items::GetItemsTxtCode(pDropped) == kMalus);
-    CHECK(tStand.Get()->eAnimMode.eObjectMode == 2);
+    CHECK(tStand.Get()->eAnimMode.eObjectMode == OBJECT_MODE_OPENED);
     CHECK(pBlock->bMalusTaken == 1);
     CHECK(pBlock->nMalusMode == 2);
     CHECK(pBlock->nQuestItemCount == 1);
@@ -219,7 +221,7 @@ TEST_CASE("quests: A1Q3 using the Malus stand") {
     CHECK(pBlock->nMalusMode == 0);
     CHECK(pQuest->nStateFlag == 3);
     CHECK(pQuest->nStateFlagPrev == 1);
-    CHECK(tStand.Get()->eAnimMode.eObjectMode == 0);
+    CHECK(tStand.Get()->eAnimMode.eObjectMode == OBJECT_MODE_NEUTRAL);
     // A stale stand GUID: bMalusTaken cleared.
     pBlock->nQuestItemCount = 1;
     pBlock->nMalusMode = 2;
@@ -238,7 +240,7 @@ TEST_CASE("quests: A1Q3 using the Malus stand") {
     pBlock->nMalusMode = 2;
     A1Q3::CallbackUnknown1(pQuest, &tLost);
     CHECK(pBlock->nMalusMode == 2);
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     A1Q3::CallbackUnknown1(pQuest, &tLost);
     CHECK(pBlock->nQuestItemCount == 1);
 }
@@ -415,17 +417,17 @@ TEST_CASE("quests: A1Q3 gossip, level change and the three filters") {
     pQuest->nStateFlag = 5;
     A1Q3::StatusFilter(pQuest, tPlayer.pUnit, pRecord, pRecord, &nStatus);
     CHECK(nStatus == 0);
-    Set(tPlayer.pGame->pQuestControl->pQuestFlags, QUEST_ToolsOfTheTrade, QUESTSTATE_JustCompleted);
+    Set(tPlayer.pGame->hsQuestList->pQuestFlags, QUEST_ToolsOfTheTrade, QUESTSTATE_JustCompleted);
     A1Q3::StatusFilter(pQuest, tPlayer.pUnit, pRecord, pRecord, &nStatus);
     CHECK(nStatus == 4);
     SetLevel(tPlayer, 8);
     A1Q3::StatusFilter(pQuest, tPlayer.pUnit, pRecord, pRecord, &nStatus);
     CHECK(nStatus == 0xc);
     // A closed quest: 0, still true.
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     CHECK(A1Q3::StatusFilter(pQuest, tPlayer.pUnit, pRecord, pRecord, &nStatus));
     CHECK(nStatus == 0);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
 
     // SequenceFilter: state 0 live -> 1; in progress -> true; state 5 chains to Sisters (state 0
     // there: its QuestUpdate timer).
@@ -435,27 +437,27 @@ TEST_CASE("quests: A1Q3 gossip, level change and the three filters") {
     pQuest->nStateFlag = 3;
     CHECK(A1Q3::SequenceFilter(pQuest));
     D2QuestDataStrc * pSisters = Quest(tPlayer.pGame, QUESTINT_SistersToTheSlaughter);
-    pSisters->bIsNotIntroduction = 1;
+    pSisters->bInThisGame = 1;
     pSisters->nStateFlag = 0;
     pQuest->nStateFlag = 5;
-    D2QuestTimerStrc * pBefore = tPlayer.pGame->pQuestControl->pTimer;
+    D2QuestTimerStrc * pBefore = tPlayer.pGame->hsQuestList->pTimer;
     CHECK(A1Q3::SequenceFilter(pQuest));
-    REQUIRE(tPlayer.pGame->pQuestControl->pTimer != pBefore);
-    CHECK(tPlayer.pGame->pQuestControl->pTimer->pfUpdate == D2Game::Quests::QUESTS::A1Q6::QuestUpdate);
+    REQUIRE(tPlayer.pGame->hsQuestList->pTimer != pBefore);
+    CHECK(tPlayer.pGame->hsQuestList->pTimer->pfUpdate == D2Game::Quests::QUESTS::A1Q6::QuestUpdate);
 
     // ChangedLevelCallback: leaving town at state 2, not done: prev 1, state 3, Step0x03, slot 3 off.
     ClearRecord(pRecord);
     pQuest->nStateFlag = 2;
     pQuest->nStateFlagPrev = 0;
-    pQuest->sStateFunctions.fpQuestStateHandler[3] = A1Q3::ChangedLevelCallback;
+    pQuest->sStateFunctions.pCallback[QUESTCALLBACK_CHANGEDLEVEL] = A1Q3::ChangedLevelCallback;
     D2QuestArgStrc tLeave = MakeLevelArg(tPlayer.pGame, tPlayer.pUnit, 1, 2);
     A1Q3::ChangedLevelCallback(pQuest, &tLeave);
     CHECK(pQuest->nStateFlagPrev == 1);
     CHECK(pQuest->nStateFlag == 3);
     CHECK(Has(pRecord, QUEST_ToolsOfTheTrade, QUESTSTATE_Step0x03));
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[3] == nullptr);
+    CHECK(pQuest->sStateFunctions.pCallback[QUESTCALLBACK_CHANGEDLEVEL] == nullptr);
     // Another level, another state, a Completed or rewarded player: nothing.
-    pQuest->sStateFunctions.fpQuestStateHandler[3] = A1Q3::ChangedLevelCallback;
+    pQuest->sStateFunctions.pCallback[QUESTCALLBACK_CHANGEDLEVEL] = A1Q3::ChangedLevelCallback;
     pQuest->nStateFlag = 2;
     D2QuestArgStrc tOther = MakeLevelArg(tPlayer.pGame, tPlayer.pUnit, 2, 3);
     A1Q3::ChangedLevelCallback(pQuest, &tOther);
@@ -465,11 +467,11 @@ TEST_CASE("quests: A1Q3 gossip, level change and the three filters") {
     Set(pRecord, QUEST_ToolsOfTheTrade, QUESTSTATE_RewardAwaits);
     A1Q3::ChangedLevelCallback(pQuest, &tLeave);
     CHECK(pQuest->nStateFlag == 2);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[3] == A1Q3::ChangedLevelCallback);
+    CHECK(pQuest->sStateFunctions.pCallback[QUESTCALLBACK_CHANGEDLEVEL] == A1Q3::ChangedLevelCallback);
     // A closed quest unhooks the slot.
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     A1Q3::ChangedLevelCallback(pQuest, &tLeave);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[3] == nullptr);
+    CHECK(pQuest->sStateFunctions.pCallback[QUESTCALLBACK_CHANGEDLEVEL] == nullptr);
 }
 
 TEST_CASE("quests: A1Q3 per-player journal helpers") {

@@ -250,7 +250,7 @@ Boolean FUN_0019bed3(void) {
             if (!SFileOpenArchive("Diablo II Patch", 0, 0, &hPatchArchive)) {
                 szText = "The file \"Diablo II Patch\" cannot be opened.";
             } else {
-                int nHasMarker = SFileFileExistsEx((D2ArchiveStrc*)hPatchArchive, "Data\\IAmExpansion", 0);
+                int nHasMarker = SFileFileExistsEx((ARCHIVEREC*)hPatchArchive, "Data\\IAmExpansion", 0);
                 SFileCloseArchive(hPatchArchive);
                 if (bGameExpansion == (nHasMarker == 1)) {
                     return 1;

@@ -18,7 +18,7 @@ constexpr int16_t kFlavie = 0x10a;  // MonStats 266: flavie
 D2QuestDataStrc * FlavieQuest(::SGAMEDATA * pGame) {
     for (eD2QuestsInternal n : {QUESTINT_Respec, QUESTINT_UnknownDuplicate2}) {
         D2QuestDataStrc * p = Quest(pGame, n);
-        if (p && p->fpActiveFilter == A1Q7::ActiveFilter) {
+        if (p && p->pActiveFilter == A1Q7::ActiveFilter) {
             return p;
         }
     }
@@ -48,13 +48,13 @@ TEST_CASE("quests: A1Q7 Flavie's gossip and active filter follow the Den of Evil
     for (int s = QUESTSTATE_Completed; s <= QUESTSTATE_FinishedInPreviousGame; s++) {
         Unset(pRecord, QUEST_DenOfEvil, (eD2QuestState)s);
     }
-    Unset(tPlayer.pGame->pQuestControl->pQuestFlags, QUEST_DenOfEvil, QUESTSTATE_JustCompleted);
-    pDen->bIsNotIntroduction = 1;
+    Unset(tPlayer.pGame->hsQuestList->pQuestFlags, QUEST_DenOfEvil, QUESTSTATE_JustCompleted);
+    pDen->bInThisGame = 1;
     ScopedNpc tFlavie(tPlayer, kFlavie);
     ScopedNpc tAkara(tPlayer, 0x94);
     REQUIRE(tFlavie.Get() != nullptr);
     REQUIRE(tAkara.Get() != nullptr);
-    auto G = [&](D2UnitStrc * pNpc) { return Gossip(A1Q7::NpcActivateCallback, pQuest, tPlayer, pNpc); };
+    auto G = [&](UNIT * pNpc) { return Gossip(A1Q7::NpcActivateCallback, pQuest, tPlayer, pNpc); };
 
     // Only Flavie talks for this quest.
     CHECK(G(tAkara.Get()).empty());
@@ -73,11 +73,11 @@ TEST_CASE("quests: A1Q7 Flavie's gossip and active filter follow the Den of Evil
         Unset(pRecord, QUEST_DenOfEvil, e);
     }
     // The game's Den JustCompleted, or a closed Den: rows 2..4, no "!".
-    Set(tPlayer.pGame->pQuestControl->pQuestFlags, QUEST_DenOfEvil, QUESTSTATE_JustCompleted);
+    Set(tPlayer.pGame->hsQuestList->pQuestFlags, QUEST_DenOfEvil, QUESTSTATE_JustCompleted);
     CHECK(OneOfRows(G(tFlavie.Get()), pQuest, 2, 4));
     CHECK_FALSE(A1Q7::ActiveFilter(pQuest, kFlavie, tPlayer.pUnit, pRecord, nullptr));
-    Unset(tPlayer.pGame->pQuestControl->pQuestFlags, QUEST_DenOfEvil, QUESTSTATE_JustCompleted);
-    pDen->bIsNotIntroduction = 0;
+    Unset(tPlayer.pGame->hsQuestList->pQuestFlags, QUEST_DenOfEvil, QUESTSTATE_JustCompleted);
+    pDen->bInThisGame = 0;
     CHECK(OneOfRows(G(tFlavie.Get()), pQuest, 2, 4));
     CHECK_FALSE(A1Q7::ActiveFilter(pQuest, kFlavie, tPlayer.pUnit, pRecord, nullptr));
 

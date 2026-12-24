@@ -110,18 +110,18 @@
         "CanBeRepaired",
         "GetTxtItemTypesThrowable",
         "IsStackable",
-        "GetMaxStack",
+        "ITEMSGetMaxStack",
         "SetUnitStat",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendUpdateItemStats",
         "RechargeItem",
-        "CheckItemFlag",
+        "ITEMSDataTestFlagsDebug",
         "ProcessItemFlags",
-        "GetMaxDurabilityFromUnit"
+        "StatsGetCurrentMaxDurability"
       ],
       "usedTypes": [
-        "D2ClientStrc",
-        "D2UnitStrc",
+        "SCLIENT",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint16_t",
@@ -158,7 +158,7 @@
         "RepairItem"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "14eb25a5",
@@ -195,7 +195,7 @@
         "UpsertToUpdateList"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t"
@@ -257,11 +257,11 @@
       "calledFunctions": [
         "ItemToInventory",
         "GenerateNpcItems",
-        "ConvertItemCodeToClassIdAndGetItemsTxtLine",
+        "DataTablesGetItemStatsByCode",
         "GetNpcControl",
         "RandomRandomNumberSelector",
         "CreateFromTemplate",
-        "GetItemQuality",
+        "ITEMSDataGetModType",
         "GetItemDataFileIndex",
         "LowQualityItemsGetLine",
         "_stricmp",
@@ -270,8 +270,8 @@
         "GetTxtItemTypesStorepage",
         "SetItemDataPage",
         "RepairItem",
-        "GetYPosFromDynamicPathUnit",
-        "GetXPosFromDynamicPathUnit",
+        "UnitGetGameY",
+        "UnitGetGameX",
         "AddItemToNpcProxy",
         "SetItemForNpc",
         "GetInstructionPointer",
@@ -283,7 +283,7 @@
         "D2ItemsTxt",
         "D2LowQualityItemsTxt",
         "D2SeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2ItemQuality",
         "eInventoryPage",
@@ -293,7 +293,7 @@
       "dh": "eefe6d6b",
       "paramStorage": [
         [
-          "pUnit",
+          "pNPC",
           "ECX:4"
         ],
         [
@@ -343,7 +343,7 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -393,7 +393,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -440,12 +440,12 @@
         "exit"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SCmdAddToMercenaryListStrc",
         "D2GameNpcStrc",
         "D2HirelingTxt",
-        "D2UnitStrc",
-        "D2UnitStrc *",
+        "UNIT",
+        "UNIT *",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -485,7 +485,7 @@
       ],
       "usedTypes": [
         "D2GameNpcStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint8_t"
@@ -558,12 +558,12 @@
         "exit",
         "StatsGetCurrentStat",
         "GetActCappedLevel",
-        "ConvertItemCodeToClassIdAndGetItemsTxtLine",
+        "DataTablesGetItemStatsByCode",
         "RollRange",
         "RollStoreItemQuality",
         "GenerateNpcItems",
         "GetBitFieldAnd0x01",
-        "GetMaxStack",
+        "ITEMSGetMaxStack",
         "SetUnitStat"
       ],
       "usedTypes": [
@@ -571,7 +571,7 @@
         "D2ItemsTxt",
         "D2NpcTradeStateStrc",
         "D2SeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2ItemQuality",
         "int32_t",
@@ -618,7 +618,7 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "ab4513e4",
       "paramStorage": [
@@ -646,7 +646,7 @@
         "RandomRandomNumberSelector",
         "RollTradeListItemCode",
         "GetGameNpcByUnit",
-        "ConvertItemCodeToClassIdAndGetItemsTxtLine",
+        "DataTablesGetItemStatsByCode",
         "GetBitFieldAnd0x01",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -655,7 +655,7 @@
       "usedTypes": [
         "D2GameNpcStrc",
         "D2SeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint32_t",
         "uint8_t"
@@ -707,7 +707,7 @@
         "AddUnitStat"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t"
@@ -745,15 +745,15 @@
         "GetRightSkill",
         "SelectSkill",
         "SetQuantity",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendUpdateItemSkill"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "48db7e14",
@@ -789,7 +789,7 @@
       ],
       "usedTypes": [
         "D2GameNpcStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint32_t"
       ],
@@ -824,7 +824,7 @@
         "GiveGoldOrDrop"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -866,7 +866,7 @@
       ],
       "usedTypes": [
         "D2GameNpcStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -962,19 +962,19 @@
         "MercHireAndReplaceMerc",
         "GetMonsterAI",
         "CountMonstersByAi",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendMercForHireList",
         "SendNpcTransaction",
         "ResetNpcHireListIfEmpty"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2GameNpcStrc",
         "D2HirelingHireData",
         "D2MercForHire",
         "D2MonsterAiStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint16_t",
@@ -1019,9 +1019,9 @@
         "PetsManagePetsByType"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -1057,7 +1057,7 @@
         "SetItemStatActive"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "c3f96eaf",
       "paramStorage": [
@@ -1080,7 +1080,7 @@
       "calledFunctions": [
         "CreateMerc",
         "GetMercAct",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "GetAct",
         "GetHirelingDataTable",
         "GetHirelingText",
@@ -1092,11 +1092,11 @@
         "MercHireAndReplaceMerc"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2GameNpcStrc",
         "D2HirelingTxt",
         "D2MercForHire",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint16_t",
@@ -1152,7 +1152,7 @@
         "GetNextItem"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "3a3694b1",
@@ -1182,7 +1182,7 @@
         "DuplicateFromSerializedData"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "995f0dd9",
@@ -1215,7 +1215,7 @@
         "FindExistingStackInInventory",
         "IsStackable",
         "GetTxtItemTypesAutostack",
-        "GetMaxStack",
+        "ITEMSGetMaxStack",
         "FindEquippedItemForStack",
         "AreStackablesEqual",
         "StatsGetCurrentStat",
@@ -1223,7 +1223,7 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint32_t"
       ],
@@ -1269,7 +1269,7 @@
         "GetPlayerData",
         "CalcTransactionCostThunk",
         "INVENTORYGetHandItem",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendNpcTransaction",
         "CheckNpcCanSellItem",
         "ITEMSIsA",
@@ -1299,10 +1299,10 @@
       ],
       "usedTypes": [
         "D2BitBufferStrc",
-        "D2ClientStrc",
+        "SCLIENT",
         "D2InventoryStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint16_t",
@@ -1364,12 +1364,12 @@
         "FindUnitFromTable",
         "BuyItem",
         "StatsGetCurrentStat",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendNpcTransaction"
       ],
       "usedTypes": [
-        "D2ClientStrc",
-        "D2UnitStrc",
+        "SCLIENT",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint16_t",
@@ -1428,12 +1428,12 @@
         "FindUnitFromTable",
         "ProcessMercHire",
         "StatsGetCurrentStat",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendNpcTransaction"
       ],
       "usedTypes": [
-        "D2ClientStrc",
-        "D2UnitStrc",
+        "SCLIENT",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint16_t",
@@ -1481,27 +1481,27 @@
         "CalcRepairAllCost",
         "CheckIfPlayerCanAffordCost",
         "GetQuestBitBuffer",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendNpcTransaction",
         "AlreadyHoldingItem",
-        "GetMaxDurabilityFromUnit",
+        "StatsGetCurrentMaxDurability",
         "CanBeRepaired",
         "IsStackable",
         "CheckChargedSkillFullyCharged",
         "GetTxtItemTypesThrowable",
         "GetItemDataD2ItemFlagIsEthereal",
-        "GetMaxStack",
+        "ITEMSGetMaxStack",
         "CalcTransactionCostThunk",
-        "CheckItemFlag",
+        "ITEMSDataTestFlagsDebug",
         "SetUnitStat",
         "SendUpdateItemStats",
         "RepairItem"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
-        "D2ClientStrc",
+        "SCLIENT",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint16_t",
@@ -1560,15 +1560,15 @@
         "ItemGetItemDataD2InventoryGridType",
         "GetCarriedItem",
         "GetContainingInventoryPage",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendNpcTransaction",
-        "CheckItemFlag",
+        "ITEMSDataTestFlagsDebug",
         "IdentifyItem"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eInventoryPage",
         "int32_t",
@@ -1606,7 +1606,7 @@
         "INVENTORYGetHandItem"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "da67a6df",
@@ -1635,12 +1635,12 @@
         "CheckCanIdentify",
         "GetPlayerData",
         "FindUnitFromTable",
-        "CheckItemFlag",
+        "ITEMSDataTestFlagsDebug",
         "IdentifyItem"
       ],
       "usedTypes": [
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "8cdf32a2",
@@ -1673,7 +1673,7 @@
         "sRepairAndRecharge",
         "ItemsGetLine",
         "GetNpcControl",
-        "ConvertItemCodeToClassIdAndGetItemsTxtLine",
+        "DataTablesGetItemStatsByCode",
         "RandomRandomNumberSelector"
       ],
       "usedTypes": [
@@ -1721,7 +1721,7 @@
         "GambleGenerateGambleInventory",
         "GetGambleTableSize",
         "GetDifficultyLevels",
-        "ConvertItemCodeToClassIdAndGetItemsTxtLine",
+        "DataTablesGetItemStatsByCode",
         "AllocServerMemory",
         "CreatePlayerInventory",
         "StatsGetCurrentStat",
@@ -1744,10 +1744,10 @@
         "D2InventoryStrc",
         "D2ItemsTxt",
         "D2SeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2ItemQuality",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -1788,7 +1788,7 @@
       "usedTypes": [
         "D2GameNpcStrc",
         "D2NpcProxyInventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "ae8a5e3a",
@@ -1832,7 +1832,7 @@
       "usedTypes": [
         "D2GameNpcStrc",
         "D2NpcPlayerInteractionStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -1876,7 +1876,7 @@
       ],
       "usedTypes": [
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2States",
         "uint32_t"
       ],
@@ -1901,7 +1901,7 @@
       "calledFunctions": [
         "HealByPlayerPetsByNPC",
         "StatsGetCurrentStat",
-        "GetMaxLifeFromUnit",
+        "StatsGetCurrentMaxHP",
         "SetUnitStat",
         "RemoveCurableStates",
         "GetStatsByState",
@@ -1910,7 +1910,7 @@
       ],
       "usedTypes": [
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "9adf0899",
@@ -1938,7 +1938,7 @@
       "calledFunctions": [
         "HealByPlayerByNPC",
         "GetInteractedNpc",
-        "GetMaxLifeFromUnit",
+        "StatsGetCurrentMaxHP",
         "StatsGetCurrentStat",
         "SetUnitStat",
         "SendAttributeUpdate",
@@ -1953,7 +1953,7 @@
       ],
       "usedTypes": [
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint32_t"
       ],
@@ -1988,7 +1988,7 @@
         "HealByPlayerByNPC"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "92cb751c",
@@ -2021,19 +2021,19 @@
         "ExecutePray",
         "FindUnitFromTable",
         "GetInteractedNpc",
-        "GetMaxLifeFromUnit",
+        "StatsGetCurrentMaxHP",
         "StatsGetCurrentStat",
         "GetHealingCost",
         "GetMaxManaFromUnit",
         "GetMaxStaminaFromUnit",
         "CheckIfPlayerCanAffordCost",
         "HealByPlayerByNPC",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendNpcTransaction"
       ],
       "usedTypes": [
-        "D2ClientStrc",
-        "D2UnitStrc",
+        "SCLIENT",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t",
@@ -2073,7 +2073,7 @@
       ],
       "usedTypes": [
         "D2SeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t"
@@ -2121,7 +2121,7 @@
         "D2GameNpcStrc",
         "D2InventoryStrc",
         "D2MonsterAiStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "468a83cb",
@@ -2152,7 +2152,7 @@
         "FreeSpecificAiForUnit"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "914452cd",
@@ -2189,7 +2189,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendQuestSpecial",
         "SpawnMonsterAtUnit",
         "MercHireAndReplaceMerc",
@@ -2197,12 +2197,12 @@
         "__security_check_cookie"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2GSPacketSrv0x",
         "D2GameNpcStrc",
         "D2HirelingTxt",
         "D2MercForHire",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -2236,7 +2236,7 @@
         "OpenTradeScreen",
         "GetGameNpcByUnit",
         "AddPlayerInteraction",
-        "CheckItemFlag",
+        "ITEMSDataTestFlagsDebug",
         "GetFirstItem",
         "GetNextItem",
         "GetCarriedItem"
@@ -2245,7 +2245,7 @@
         "D2GameNpcStrc",
         "D2NpcPlayerInteractionStrc",
         "D2NpcProxyInventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -2296,7 +2296,7 @@
       "usedTypes": [
         "D2GameNpcStrc",
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -2343,17 +2343,17 @@
         "FindUnitFromTable",
         "StatsGetCurrentStat",
         "AlreadyHoldingItem",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendNpcTransaction",
         "CheckItemDataD2ItemFlagMonster",
         "GetQuestBitBuffer",
         "CalcTransactionCostThunk",
-        "GetItemQuality",
+        "ITEMSDataGetModType",
         "GetItemDataFileIndex",
         "LowQualityItemsGetLine",
         "_stricmp",
-        "CheckItemFlag",
-        "GetItemDataType",
+        "ITEMSDataTestFlagsDebug",
+        "ITEMSGetType",
         "HasSocketedItems",
         "GetCarry1FlagOfitem",
         "GetGameNpcByUnit",
@@ -2364,13 +2364,13 @@
         "GetTxtItemTypesStorepage",
         "DeleteItemAndFreeUnit",
         "SetItemDataPage",
-        "GetYPosFromDynamicPathUnit",
-        "GetXPosFromDynamicPathUnit",
+        "UnitGetGameY",
+        "UnitGetGameX",
         "ItemToInventory",
         "SetItemForNpc",
-        "GetMaxDurabilityFromUnit",
+        "StatsGetCurrentMaxDurability",
         "SetUnitStat",
-        "GetMaxStack",
+        "ITEMSGetMaxStack",
         "RemoveItemIfOnCursor",
         "GetBodyLocation",
         "TakeItemFromBodyLoc",
@@ -2388,14 +2388,14 @@
       "usedTypes": [
         "D2BitBufferStrc",
         "D2BooksTxt",
-        "D2ClientStrc",
+        "SCLIENT",
         "D2GameNpcStrc",
         "D2InventoryStrc",
         "D2LowQualityItemsTxt",
         "D2NpcPlayerInteractionStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
-        "eD2BodyLoc",
+        "EINVBODYLOC",
         "eD2ItemTypes",
         "eD2ServerIncomingStatus",
         "eD2Skills",
@@ -2451,7 +2451,7 @@
         "AllocDrlgDelete",
         "FreeServerUnit",
         "ChangeAnimMode",
-        "GetMaxLifeFromUnit",
+        "StatsGetCurrentMaxHP",
         "SetUnitStat",
         "PetsResummonPetByUnit",
         "CreateUnitNode",
@@ -2463,10 +2463,10 @@
         "SendMercPackets"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint16_t"
       ],
@@ -2505,16 +2505,16 @@
         "GetReviveCost",
         "CheckIfPlayerCanAffordCost",
         "ChangeAnimMode",
-        "GetMaxLifeFromUnit",
+        "StatsGetCurrentMaxHP",
         "SetUnitStat",
         "ResurrectHireling",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendMercReviveCost",
         "SendNpcTransaction"
       ],
       "usedTypes": [
-        "D2ClientStrc",
-        "D2UnitStrc",
+        "SCLIENT",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t",
@@ -2553,7 +2553,7 @@
         "NpcStateMoveState1To2",
         "HandleTradeAction",
         "GetMonsterAI",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendMercForHireList",
         "sUnitHasItemInInventory",
         "GetQuestBitBuffer",
@@ -2563,7 +2563,7 @@
         "DropItemFromPlayer",
         "FillItemGenerationData",
         "GetItemDataD2ItemFlagIsEthereal",
-        "GetItemDataD2ItemFlag",
+        "ITEMSDataGetFlags",
         "CheckFlag",
         "GetItemDataPlayerName",
         "RemoveItemIfOnCursor",
@@ -2588,7 +2588,7 @@
         "DeactivateRespecQuest",
         "LoadAreaOrSpawnPortal",
         "ProcessActTransition",
-        "FindWaypointIdByLevelId",
+        "WaypointRecordConvertLevelId",
         "GetWaypointsForCurrentDifficulty",
         "EnableWaypoint",
         "CheckIfItemCanBeNamed",
@@ -2598,7 +2598,7 @@
         "__security_check_cookie",
         "CheckIfItemCanHaveSockets",
         "GetMaxSockCount",
-        "GetItemQuality",
+        "ITEMSDataGetModType",
         "GetItemSeed",
         "RandomRandomNumberSelector",
         "RollSocketCount",
@@ -2606,13 +2606,13 @@
       ],
       "usedTypes": [
         "D2BitBufferStrc",
-        "D2ClientStrc",
+        "SCLIENT",
         "D2ItemGenContextStrc",
         "D2MonsterAiStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SeedStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "D2UseMenuTmp",
         "D2WaypointStrc",
         "POINT",

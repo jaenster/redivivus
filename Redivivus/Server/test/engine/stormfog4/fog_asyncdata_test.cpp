@@ -21,7 +21,7 @@ char gszFogFile[] = "fog_asyncdata_test.cpp";
 char gszPlayerClassTxt[] = "DATA\\GLOBAL\\EXCEL\\PlayerClass.txt";
 
 // The packed fields, read by value.
-uint32_t Flags(const D2AsyncData_Line0x128 * p) { return p->nFlags; }
+uint32_t Flags(const D2AsyncData_Line0x128 * p) { return p->dwFlags; }
 
 uint32_t gnSeenSize;
 // Replaces the read with a pool block holding "ama" (the Amazon's code).

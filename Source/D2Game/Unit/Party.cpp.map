@@ -22,7 +22,7 @@
         "AddUnitStat"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitStat",
         "int32_t",
         "uint32_t"
@@ -189,14 +189,14 @@
       "usedTypes": [
         "D2UnitPartyControlSub",
         "D2UnitPartyControlSubSub",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
       "dh": "20c4166e",
       "paramStorage": [
         [
-          "pPartyControlSub",
+          "pParty",
           "Stack[0x4]:4"
         ],
         [
@@ -302,7 +302,7 @@
           "ECX:4"
         ],
         [
-          "ppPartyControlSub",
+          "pParty",
           "EAX:4"
         ]
       ]
@@ -331,7 +331,7 @@
       "usedTypes": [
         "D2UnitPartyControlSub",
         "D2UnitPartyControlSubSub",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int16_t",
         "int32_t"
@@ -403,7 +403,7 @@
         "StatsGetCurrentStat"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "cc7d6107",
@@ -437,7 +437,7 @@
         "CheckForModeZeroDeath"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "51754a39",
@@ -476,7 +476,7 @@
       "usedTypes": [
         "D2UnitPartyControlSub",
         "D2UnitPartyControlSubSub",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "fpExecuteOnUnitFunction",
         "int32_t",
@@ -521,10 +521,10 @@
         "FindUnitFromTable"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitPartyControlSub",
         "D2UnitPartyControlSubSub",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2LevelId",
         "pfnPartyMemberFilter",
@@ -566,7 +566,7 @@
         "StatsGetCurrentStat"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -602,17 +602,17 @@
       "namespace": "D2Game::UNIT::Party",
       "calledFunctions": [
         "BroadcastAutomapAllyPartyInfo",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "GetPartyId",
         "sFindPartyControlSub",
         "FindUnitFromTable",
         "SendAllyPartyInfo0x90PartyAutoMapInfo"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2UnitPartyControlSub",
         "D2UnitPartyControlSubSub",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint16_t"
       ],
@@ -640,7 +640,7 @@
       "namespace": "D2Game::UNIT::Party",
       "calledFunctions": [
         "GetPartyIdFromUnit",
-        "GetOwnerGUID",
+        "INVENTORYGetLinkUnitId",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -648,7 +648,7 @@
       "usedTypes": [
         "D2UnitPartyControlSub",
         "D2UnitPartyControlSubSub",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int16_t",
         "int32_t",
@@ -661,7 +661,7 @@
           "ECX:4"
         ],
         [
-          "pUnit",
+          "pPlayer",
           "EDX:4"
         ]
       ]
@@ -692,7 +692,7 @@
       "usedTypes": [
         "D2UnitPartyControlSub",
         "D2UnitPartyControlSubSub",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int16_t",
         "int32_t",
@@ -705,7 +705,7 @@
           "ECX:4"
         ],
         [
-          "pUnit",
+          "pPlayer",
           "EDX:4"
         ]
       ]
@@ -727,7 +727,7 @@
         "IteratePartyMembersInSameLevel"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint16_t",
         "uint32_t"
@@ -759,7 +759,7 @@
         "IteratePartyMembersInSameLevel"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint32_t"
       ],
@@ -802,10 +802,10 @@
         "sGoldCalculations"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitPartyControlSub",
         "D2UnitPartyControlSubSub",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2LevelId",
         "eD2PlayerAnimMode",

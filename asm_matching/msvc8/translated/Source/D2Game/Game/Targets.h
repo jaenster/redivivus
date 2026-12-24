@@ -15,7 +15,7 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Forward declarations
-struct D2UnitStrc;
+struct UNIT;
 struct SGAMEDATA;
 
 // Data types
@@ -30,7 +30,7 @@ struct D2NodeUnkownStrc {
 #ifndef D2_DEFINED_D2UnitNodeStrc
 #define D2_DEFINED_D2UnitNodeStrc
 struct D2UnitNodeStrc {
-    /* 0x00 */ struct D2UnitStrc * pUnit;
+    /* 0x00 */ struct UNIT * hUnit;
     /* 0x04 */ struct D2NodeUnkownStrc * pUnknown;
     /* 0x08 */ struct D2UnitNodeStrc * pPrev;
     /* 0x0C */ struct D2UnitNodeStrc * pNext;
@@ -43,16 +43,16 @@ namespace D2Game { namespace GAME { namespace Targets {
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
 // @sourcefile .\GAME\Targets.cpp
-void __fastcall AddTargetToTrackingList(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2NodeUnkownStrc * pNodeUnknown);
+void __fastcall AddTargetToTrackingList(::SGAMEDATA * pGame, struct UNIT * pUnit, struct D2NodeUnkownStrc * pNodeUnknown);
 // @sourcefile .\GAME\Targets.cpp
-void __fastcall CreateUnitNode(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2NodeUnkownStrc * pUnknown, int32_t nTableIndex);
+void __fastcall CreateUnitNode(::SGAMEDATA * pGame, struct UNIT * pUnit, struct D2NodeUnkownStrc * pUnknown, int32_t nTableIndex);
 // @sourcefile .\GAME\Targets.cpp
-void __fastcall AddNodeToTable(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2NodeUnkownStrc * pNodeUnknown, int32_t nNodeTableIndex);
+void __fastcall AddNodeToTable(::SGAMEDATA * pGame, struct UNIT * pUnit, struct D2NodeUnkownStrc * pNodeUnknown, int32_t nNodeTableIndex);
 // @sourcefile .\GAME\Targets.cpp
-void __fastcall UnitFreeUnitNodes(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
+void __fastcall UnitFreeUnitNodes(::SGAMEDATA * pGame, struct UNIT * pUnit);
 // Unlinks and frees the D2UnitNodeStrc entry for pUnit from the game's pUnitNodes target table. Walks the doubly-linked node list for the unit's current nNodeTableIndex, patches predecessor/successor pointers (and updates the list head for tail-anchored tables, index >= 8), frees the node via FogServerMemory, then sets nNodeTableIndex to 0xB (sentinel = not in table). No-ops if pGame/pUnit is null, the unit type is not PLAYER or MONSTER, or index is already 0xB.
 // @sourcefile .\GAME\Targets.cpp
-void __fastcall MonsterFreeUnitNodes(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
+void __fastcall MonsterFreeUnitNodes(::SGAMEDATA * pGame, struct UNIT * pUnit);
 void __fastcall FreeAllUnitNodes(::SGAMEDATA * pGame);
 #endif // D2_MODULE_D2Game
 

@@ -8,7 +8,7 @@
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
 
-template uint32_t TSGrowableArray<TSExplicitList<::StringEntryNode, -572662307>>::CalcChunkSize(uint32_t nCount);
+template uint32_t TSGrowableArray<TSExplicitList<::StringEntryNode, -572662307>>::CalcChunkSize(uint32_t count);
 
 template<> uint32_t __stdcall TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::RoundToMultiple(uint32_t nValue, uint32_t nMultiple) {
     if (nValue % nMultiple) {
@@ -34,7 +34,7 @@ template<> TSLink<::StringEntryNode>* TSExplicitList<StringEntryNode, -572662307
     return &this->m_terminator;
 }
 
-template void TSExplicitList<StringEntryNode, -572662307>::SetLinkOffset(int32_t nLinkOffset);
+template void TSExplicitList<StringEntryNode, -572662307>::SetLinkOffset(int32_t linkoffset);
 
 template<> void TSExplicitList<StringEntryNode, -572662307>::LinkNode(::StringEntryNode * pNode, uint32_t nLinkType, ::StringEntryNode * pExisting) {
     TSLink<::StringEntryNode>* pPrevSlot;
@@ -255,4 +255,4 @@ void __thiscall Destructor2(TSExplicitList<::StringEntryNode, -572662307>* pThis
     pTerminator->m_next = 0;
 }
 
-template void TSExplicitList<StringEntryNode, -572662307>::ChangeLinkOffset(int32_t nLinkOffset);
+template void TSExplicitList<StringEntryNode, -572662307>::ChangeLinkOffset(int32_t linkoffset);

@@ -130,7 +130,7 @@
         "CloseActivePanels"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "6941f2b9",
       "paramStorage": [

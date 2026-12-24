@@ -175,24 +175,24 @@ int __stdcall ParseReceiveBufferIntoPacketQueues() {
     char* pCursor = pD2PacketsClientBuffer->pBytes;
     int bHasCompressionPacket = 0;
     while (nRemaining >= 1) {
-      int nPacketSize;
+      int msgSize;
       D2OnePacketClientStrc* pNewPacket;
-      if (!::D2Net::Game::Server::GetIncomingPacketSizeFromTableAndVariableSize(pCursor, nRemaining, &nPacketSize)) {
+      if (!::D2Net::Game::Server::GetIncomingPacketSizeFromTableAndVariableSize(pCursor, nRemaining, &msgSize)) {
         break;
       }
-      if (nPacketSize > sizeof(pNewPacket->pBytes)) {
+      if (msgSize > sizeof(pNewPacket->pBytes)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x129);
         exit(-1);
       }
-      if (nPacketSize > (int)nRemaining) {
+      if (msgSize > (int)nRemaining) {
         break;
       }
 
       pNewPacket = D2_NEW_AT(D2OnePacketClientStrc, ".\\SRC\\Client.cpp", 300);
-      pNewPacket->nSize = nPacketSize;
+      pNewPacket->nSize = msgSize;
       pNewPacket->nTickCount = 0;
       pNewPacket->pD2PacketClientNext = 0;
-      memcpy(pNewPacket, pCursor, nPacketSize);
+      memcpy(pNewPacket, pCursor, msgSize);
       if (pCursor[0] == -0x51 && pCursor[1]) {
         bHasCompressionPacket = 1;
         if (pCursor[1] == -0x7f) {
@@ -222,8 +222,8 @@ int __stdcall ParseReceiveBufferIntoPacketQueues() {
       }
 
       *ppTailNext = pNewPacket;
-      pCursor += nPacketSize;
-      nRemaining -= nPacketSize;
+      pCursor += msgSize;
+      nRemaining -= msgSize;
     }
 
     pD2PacketsClientBuffer->nCount = nRemaining;

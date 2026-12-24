@@ -171,7 +171,7 @@
         "StatsGetCurrentStat"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "70971a7a",
@@ -204,7 +204,7 @@
         "D2HirelingHireData",
         "D2HirelingTxt",
         "D2SeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],

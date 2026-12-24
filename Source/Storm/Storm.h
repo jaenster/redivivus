@@ -33,25 +33,25 @@ struct ARGLIST;
 struct BigData;
 struct CMDPARAMS;
 union CMDPARAMSVALUE;
-struct D2ArchiveStrc;
+struct ARCHIVEREC;
 struct D2CompressEncoderStrc;
-struct D2CompressHuffNodeStrc;
-struct D2FogHeapBlockHdrStrc;
+struct HUFFNODE;
+struct BLOCK;
 union D2FogHeapBlockLinkUnion;
-struct D2MPQBlockEntryStrc;
-struct D2MPQFileStrc;
-struct D2MPQHashEntryStrc;
-struct D2MPQHeaderStrc;
-struct D2SevtHandlerNodeStrc;
-struct D2SevtHandlerTableStrc;
-struct D2Sha1ContextStrc;
-struct D2StormAsyncCompletionStrc;
+struct BLOCKENTRY;
+struct FILEREC;
+struct HASHENTRY;
+struct ARCHIVEHEADER;
+struct IDHASHENTRY;
+struct IDHASHTABLE;
+struct Sha1;
+struct TASYNCPARAMBLOCK;
 struct D2StormAudioStreamRec;
 struct IDirectDraw;
 struct IDirectSound;
 struct IDirectSoundBuffer;
 struct IDirectSoundBufferVtbl;
-struct SMemHeapDetailsStrc;
+struct SMEMHEAPDETAILS;
 struct StormLinkStrc;
 struct TCmpStruct;
 struct TDcmpStruct;
@@ -91,25 +91,25 @@ typedef void (*pfnPkwareWrite)(void * pBuf, uint32_t * pnSize, void * pParam);
 #endif
 #ifndef RECON_FPTD_pfnSCmdErrorCallback
 #define RECON_FPTD_pfnSCmdErrorCallback
-typedef int32_t (__stdcall *pfnSCmdErrorCallback)(uint32_t * pErrorInfo);
+typedef int32_t (__stdcall *SCMDERRORCALLBACK)(uint32_t * pErrorInfo);
 #endif
 #ifndef RECON_FPTD_pfnSCmdUnknownArgCallback
 #define RECON_FPTD_pfnSCmdUnknownArgCallback
-typedef int (__stdcall *pfnSCmdUnknownArgCallback)(char * szArg);
+typedef int (__stdcall *SCMDEXTRACALLBACK)(char * szArg);
 #endif
 #ifndef RECON_FPTD_pfnSFileReadError
 #define RECON_FPTD_pfnSFileReadError
-typedef int (__stdcall *pfnSFileReadError)(void * pnBytesRead, uint32_t dwLastError, int32_t nRetryCount);
+typedef int (__stdcall *SFILEERRORPROC)(void * pnBytesRead, uint32_t dwLastError, int32_t nRetryCount);
 #endif
 
 // Data types
 #ifndef D2_DEFINED_ARGLIST
 #define D2_DEFINED_ARGLIST
 struct ARGLIST {
-    /* 0x00 */ uint32_t dwFlags;
-    /* 0x04 */ uint32_t dwId; // 0xffffffff = no id
-    /* 0x08 */ char * szName; // switch name without the leading dash
-    /* 0x0C */ BOOL (__stdcall *pfnCallback)(struct CMDPARAMS *, char *);
+    /* 0x00 */ uint32_t flags;
+    /* 0x04 */ uint32_t id; // 0xffffffff = no id
+    /* 0x08 */ char * name; // switch name without the leading dash
+    /* 0x0C */ BOOL (__stdcall *callback)(struct CMDPARAMS *, char *);
 };
 #endif // D2_DEFINED_ARGLIST
 #ifndef D2_DEFINED_BigBuffer
@@ -119,7 +119,7 @@ struct BigBuffer {
     /* 0x04 */ uint32_t nCount; // m_count - used element count
     /* 0x08 */ uint32_t * pData; // m_data - element array
     /* 0x0C */ uint32_t nGrowStep; // m_chunk - chunk granularity, capped at 256/sizeof(element); written by TSGrowableArray_*_CalcChunkSize
-    /* 0x10 */ uint32_t nStartWord; // m_offset - BigBuffer only; Count() is m_count - m_offset (oracle .Count__9BigBuffer)
+    /* 0x10 */ uint32_t m_offset; // m_offset - BigBuffer only; Count() is m_count - m_offset (oracle .Count__9BigBuffer)
 
     BigBuffer();
     ~BigBuffer();
@@ -151,10 +151,10 @@ public:
 union CMDPARAMSVALUE {
     operator uint32_t() const { return *reinterpret_cast<const uint32_t*>(this); }
 
-    /* 0x00 */ BOOL bValue; // boolean argument
-    /* 0x00 */ int32_t nSignedValue; // numeric argument, signed
-    /* 0x00 */ uint32_t dwUnsignedValue; // numeric argument, unsigned
-    /* 0x00 */ char * szStringValue; // string argument
+    /* 0x00 */ BOOL boolvalue; // boolean argument
+    /* 0x00 */ int32_t signedvalue; // numeric argument, signed
+    /* 0x00 */ uint32_t unsignedvalue; // numeric argument, unsigned
+    /* 0x00 */ char * stringvalue; // string argument
 };
 #endif // D2_DEFINED_CMDPARAMSVALUE
 #ifndef D2_DEFINED_CMDDEF
@@ -162,17 +162,17 @@ union CMDPARAMSVALUE {
 D2_PACKED_BEGIN struct __attribute__((packed)) CMDDEF {
     /* 0x00 */ struct CMDDEF * pPrev; // list link; SCmdRegisterArgument @006c4580 writes *pNewNode and pNewNode[1] as the two link words
     /* 0x04 */ struct CMDDEF * pNext; // walked by SCMD_ParseArgument off gpStormCmdListHeadSlash / gpStormCmdListHeadBackslash
-    /* 0x08 */ uint32_t nArgTypeFlags; // &0x30000 selects bool (0) / int (0x10000) / string (0x20000)
-    /* 0x0C */ int nCmdGroupId; // command/group id used to match sibling records
-    /* 0x10 */ char szName[16]; // switch name, at most 15 chars. SCmdRegisterArgument: SStrCopy(node+0x10, szText, 0x10); PerformConversion passes its address as CMDPARAMS.szName
-    /* 0x20 */ uint32_t nTextLen; // SCmdRegisterArgument (006c4580): nTextLen = SStrLen(szText); stored as pPrevLink[8] on the fresh 64-byte node
-    /* 0x24 */ uint32_t dwSetValue; // value a boolean switch sets. SCmdRegisterArgument stores dwSetValue here (pPrevLink[9])
-    /* 0x28 */ uint32_t dwSetMask; // mask a boolean switch applies. SCmdRegisterArgument stores dwSetMask here (pPrevLink[10])
-    /* 0x2C */ void * pVariable; // caller's variable the parsed value is written to. SCmdRegisterArgument stores pVariable here (pPrevLink[0xb])
-    /* 0x30 */ uint32_t dwVariableBytes; // size of pVariable in bytes; a boolean switch requires 4. SCmdRegisterArgument stores dwVariableBytes here (pPrevLink[0xc])
-    /* 0x34 */ BOOL (__stdcall *pfnCallback)(struct CMDPARAMS *, char *); // SCMDCALLBACK called with a CMDPARAMS view; returning 0 aborts parsing. SCmdRegisterArgument stores pfnCallback here; called at 006c48ad
-    /* 0x38 */ int bSupplied; // set to 1 once the argument has been supplied
-    /* 0x3C */ CMDPARAMSVALUE uValue; // current value: dwSetValue default for a boolean, the number, or an SMemAlloc'd string (SCMD.CPP line 0x121)
+    /* 0x08 */ uint32_t flags; // &0x30000 selects bool (0) / int (0x10000) / string (0x20000)
+    /* 0x0C */ int id; // command/group id used to match sibling records
+    /* 0x10 */ char name[16]; // switch name, at most 15 chars. SCmdRegisterArgument: SStrCopy(node+0x10, szText, 0x10); PerformConversion passes its address as CMDPARAMS.szName
+    /* 0x20 */ uint32_t namelength; // SCmdRegisterArgument (006c4580): nTextLen = SStrLen(szText); stored as pPrevLink[8] on the fresh 64-byte node
+    /* 0x24 */ uint32_t setvalue; // value a boolean switch sets. SCmdRegisterArgument stores dwSetValue here (pPrevLink[9])
+    /* 0x28 */ uint32_t setmask; // mask a boolean switch applies. SCmdRegisterArgument stores dwSetMask here (pPrevLink[10])
+    /* 0x2C */ void * variableptr; // caller's variable the parsed value is written to. SCmdRegisterArgument stores pVariable here (pPrevLink[0xb])
+    /* 0x30 */ uint32_t variablebytes; // size of pVariable in bytes; a boolean switch requires 4. SCmdRegisterArgument stores dwVariableBytes here (pPrevLink[0xc])
+    /* 0x34 */ BOOL (__stdcall *callback)(struct CMDPARAMS *, char *); // SCMDCALLBACK called with a CMDPARAMS view; returning 0 aborts parsing. SCmdRegisterArgument stores pfnCallback here; called at 006c48ad
+    /* 0x38 */ int found; // set to 1 once the argument has been supplied
+    /* 0x3C */ CMDPARAMSVALUE currvalue; // current value: dwSetValue default for a boolean, the number, or an SMemAlloc'd string (SCMD.CPP line 0x121)
 }; D2_PACKED_END
 #endif // D2_DEFINED_CMDDEF
 #ifndef D2_DEFINED_ct_data
@@ -184,45 +184,45 @@ struct ct_data {
     /* 0x02 */ uint16_t dl; // dad (tree building) / len (bit length)
 };
 #endif // D2_DEFINED_ct_data
-#ifndef D2_DEFINED_D2ArchiveStrc
-#define D2_DEFINED_D2ArchiveStrc
-D2_PACKED_BEGIN struct __attribute__((packed)) D2ArchiveStrc {
-    /* 0x000 */ struct D2ArchiveStrc * pPrevLink;
-    /* 0x004 */ struct D2ArchiveStrc * pNext;
-    /* 0x008 */ char szArchivePath[260];
-    /* 0x10C */ HANDLE hFile;
+#ifndef D2_DEFINED_ARCHIVEREC
+#define D2_DEFINED_ARCHIVEREC
+D2_PACKED_BEGIN struct __attribute__((packed)) ARCHIVEREC {
+    /* 0x000 */ struct ARCHIVEREC * pPrevLink;
+    /* 0x004 */ struct ARCHIVEREC * pNext;
+    /* 0x008 */ char archivename[260];
+    /* 0x10C */ HANDLE handle;
     /* 0x110 */ int nArchiveType;
-    /* 0x114 */ int nFlags;
-    /* 0x118 */ int nArchivePriority; // SFileOpenArchive's priority; the archive list is kept sorted on it, highest first
-    /* 0x11C */ struct D2MPQFileStrc * pLastReadFile; // MPQ file whose aligned run is cached in pSectorBuffer: set by InternalReadAlignedSector (00416ff8), cleared by FreeFileRecord (0041908f)
-    /* 0x120 */ uint32_t nLastReadOffset; // Sector-aligned byte offset of the cached run (stored 00417005, compared 00416fbe)
-    /* 0x124 */ uint32_t nSectorSize;
-    /* 0x128 */ void * pSectorBuffer;
-    /* 0x12C */ uint32_t nLastReadResult; // InternalReadAligned result for the cached run (stored 00417025); returned on a cache hit (00416fc6)
-    /* 0x130 */ uint32_t nArchiveOffset;
-    /* 0x134 */ uint32_t nArchiveFileSize;
-    /* 0x138 */ struct D2MPQHeaderStrc * pMpqHeader; // MPQ header, SMemAlloc'd copy
-    /* 0x13C */ struct D2MPQBlockEntryStrc * pBlockTable; // block table, dwBlockTableSize entries of 0x2c bytes
-    /* 0x140 */ struct D2MPQHashEntryStrc * pHashTable; // hash table, dwHashTableSize entries of 16 bytes
-    /* 0x144 */ uint32_t nFilePos; // end of the last checked read (ReadFileChecked position out-parameter)
-    /* 0x148 */ int nRefCount;
-    /* 0x14C */ struct D2MPQFileStrc * bDontCloseHandle;
-    /* 0x150 */ struct D2ArchiveStrc * pBaseArchive;
-    /* 0x154 */ char szInternalPrefix[260];
-    /* 0x258 */ int nPriority;
+    /* 0x114 */ int dontCheckDisk;
+    /* 0x118 */ int priority; // SFileOpenArchive's priority; the archive list is kept sorted on it, highest first
+    /* 0x11C */ struct FILEREC * sectorfile; // MPQ file whose aligned run is cached in pSectorBuffer: set by InternalReadAlignedSector (00416ff8), cleared by FreeFileRecord (0041908f)
+    /* 0x120 */ uint32_t sectorlocation; // Sector-aligned byte offset of the cached run (stored 00417005, compared 00416fbe)
+    /* 0x124 */ uint32_t sectorsize;
+    /* 0x128 */ void * sectorbuffer;
+    /* 0x12C */ uint32_t sectorbytesread; // InternalReadAligned result for the cached run (stored 00417025); returned on a cache hit (00416fc6)
+    /* 0x130 */ uint32_t startinglocation;
+    /* 0x134 */ uint32_t endinglocation;
+    /* 0x138 */ struct ARCHIVEHEADER * header; // MPQ header, SMemAlloc'd copy
+    /* 0x13C */ struct BLOCKENTRY * blocktable; // block table, dwBlockTableSize entries of 0x2c bytes
+    /* 0x140 */ struct HASHENTRY * hashtable; // hash table, dwHashTableSize entries of 16 bytes
+    /* 0x144 */ uint32_t lastlocation; // end of the last checked read (ReadFileChecked position out-parameter)
+    /* 0x148 */ int refcount;
+    /* 0x14C */ struct FILEREC * ownerarchivefile;
+    /* 0x150 */ struct ARCHIVEREC * parentArchive;
+    /* 0x154 */ char pathPrefix[260];
+    /* 0x258 */ int disableCount;
 }; D2_PACKED_END
-#endif // D2_DEFINED_D2ArchiveStrc
-#ifndef D2_DEFINED_D2CompressHuffNodeStrc
-#define D2_DEFINED_D2CompressHuffNodeStrc
-struct D2CompressHuffNodeStrc {
-    /* 0x00 */ struct D2CompressHuffNodeStrc * pNext; // next sibling in sorted list (or 0)
-    /* 0x04 */ struct D2CompressHuffNodeStrc * nPrevOffset; // encoded back-link: if negative, ~value is absolute ptr; else relative offset from pNext to prev->pNext
-    /* 0x08 */ int nSymbol; // symbol value (0..0x101)
-    /* 0x0C */ uint32_t nWeight; // Huffman frequency/weight
-    /* 0x10 */ struct D2CompressHuffNodeStrc * pParent; // parent node in Huffman tree
-    /* 0x14 */ struct D2CompressHuffNodeStrc * pSibling; // sibling node in Huffman tree
+#endif // D2_DEFINED_ARCHIVEREC
+#ifndef D2_DEFINED_HUFFNODE
+#define D2_DEFINED_HUFFNODE
+struct HUFFNODE {
+    /* 0x00 */ struct HUFFNODE * pNext; // next sibling in sorted list (or 0)
+    /* 0x04 */ struct HUFFNODE * nPrevOffset; // encoded back-link: if negative, ~value is absolute ptr; else relative offset from pNext to prev->pNext
+    /* 0x08 */ int symbol; // symbol value (0..0x101)
+    /* 0x0C */ uint32_t weight; // Huffman frequency/weight
+    /* 0x10 */ struct HUFFNODE * parent; // parent node in Huffman tree
+    /* 0x14 */ struct HUFFNODE * child; // sibling node in Huffman tree
 };
-#endif // D2_DEFINED_D2CompressHuffNodeStrc
+#endif // D2_DEFINED_HUFFNODE
 #ifndef D2_DEFINED_StormLinkedListStrc
 #define D2_DEFINED_StormLinkedListStrc
 struct StormLinkedListStrc {
@@ -235,11 +235,11 @@ struct StormLinkedListStrc {
 D2_PACKED_BEGIN struct __attribute__((packed)) D2CompressEncoderStrc {
     /* 0x0000 */ uint32_t nReserved00; // field at +0
     /* 0x0004 */ uint32_t nRootWeight; // set to 1 after init (root weight or ready flag)
-    /* 0x0008 */ D2CompressHuffNodeStrc aNodePool[515]; // Huffman node pool: 515*24=12360 bytes, ends at +0x304f
+    /* 0x0008 */ HUFFNODE aNodePool[515]; // Huffman node pool: 515*24=12360 bytes, ends at +0x304f
     /* 0x3050 */ StormLinkedListStrc sFreeList; // nodes free for reuse; CompressInitEncoderContext moves every node of sSortedList here, then takes from here before the pool
     /* 0x305C */ StormLinkedListStrc sSortedList; // Huffman nodes in weight order, lowest first (STORMLIST_GetHead)
     /* 0x3068 */ int nNodeCount; // +0x3068: nodes allocated from pool so far
-    /* 0x306C */ struct D2CompressHuffNodeStrc * apSymbolNodes[258]; // +0x306c: symbol-to-node lookup table (0x102 entries)
+    /* 0x306C */ struct HUFFNODE * apSymbolNodes[258]; // +0x306c: symbol-to-node lookup table (0x102 entries)
 }; D2_PACKED_END
 #endif // D2_DEFINED_D2CompressEncoderStrc
 #ifndef D2_DEFINED_D2FogHeapBlockLinkUnion
@@ -252,143 +252,143 @@ union D2FogHeapBlockLinkUnion {
 #if defined(_WIN64) || defined(__LP64__)
     /* 0x00 */ D2SMemLink pNextFree;
 #else
-    /* 0x00 */ struct D2FogHeapBlockHdrStrc * pNextFree;
+    /* 0x00 */ struct BLOCK * pNextFree;
 #endif
 };
 #endif // D2_DEFINED_D2FogHeapBlockLinkUnion
-#ifndef D2_DEFINED_D2FogHeapBlockHdrStrc
-#define D2_DEFINED_D2FogHeapBlockHdrStrc
-D2_PACKED_BEGIN struct __attribute__((packed)) D2FogHeapBlockHdrStrc {
-    /* 0x00 */ uint16_t wBlockSize; // total block size in bytes (includes header)
-    /* 0x02 */ uint8_t byPadding; // extra padding bytes between header and user data
-    /* 0x03 */ uint8_t byFlags; // flags: bit0=debug-tail,bit1=free,bit2=large(VirtualAlloc),bit4=prev-free-adjacent,bit6=temp,bit7=leak-protected
+#ifndef D2_DEFINED_BLOCK
+#define D2_DEFINED_BLOCK
+D2_PACKED_BEGIN struct __attribute__((packed)) BLOCK {
+    /* 0x00 */ uint16_t bytes; // total block size in bytes (includes header)
+    /* 0x02 */ uint8_t padding; // extra padding bytes between header and user data
+    /* 0x03 */ uint8_t flags; // flags: bit0=debug-tail,bit1=free,bit2=large(VirtualAlloc),bit4=prev-free-adjacent,bit6=temp,bit7=leak-protected
     /* 0x04 */ D2FogHeapBlockLinkUnion uLink; // lo16=upper16(heap ptr),hi16=0x6f6d magic — written from heap+0x0c
 }; D2_PACKED_END
-#endif // D2_DEFINED_D2FogHeapBlockHdrStrc
-#ifndef D2_DEFINED_D2MPQBlockEntryStrc
-#define D2_DEFINED_D2MPQBlockEntryStrc
-D2_PACKED_BEGIN struct __attribute__((packed)) D2MPQBlockEntryStrc {
-    /* 0x00 */ uint32_t dwFilePos; // offset of the file data in the archive
-    /* 0x04 */ uint32_t dwCompressedSize;
-    /* 0x08 */ uint32_t dwFileSize;
-    /* 0x0C */ uint32_t dwFlags; // 0xff00 compressed/imploded mask, 0x10000 encrypted
-    /* 0x10 */ FILETIME ftFileTime; // (attributes) bit 2
-    /* 0x18 */ uint32_t dwCRC32; // (attributes) bit 1
-    /* 0x1C */ uint8_t abMD5[16]; // (attributes) bit 4
+#endif // D2_DEFINED_BLOCK
+#ifndef D2_DEFINED_BLOCKENTRY
+#define D2_DEFINED_BLOCKENTRY
+D2_PACKED_BEGIN struct __attribute__((packed)) BLOCKENTRY {
+    /* 0x00 */ uint32_t offset; // offset of the file data in the archive
+    /* 0x04 */ uint32_t sizealloc;
+    /* 0x08 */ uint32_t sizefile;
+    /* 0x0C */ uint32_t flags; // 0xff00 compressed/imploded mask, 0x10000 encrypted
+    /* 0x10 */ FILETIME time; // (attributes) bit 2
+    /* 0x18 */ uint32_t crc; // (attributes) bit 1
+    /* 0x1C */ uint8_t md5[16]; // (attributes) bit 4
 }; D2_PACKED_END
-#endif // D2_DEFINED_D2MPQBlockEntryStrc
-#ifndef D2_DEFINED_D2MPQFileStrc
-#define D2_DEFINED_D2MPQFileStrc
-D2_PACKED_BEGIN struct __attribute__((packed)) D2MPQFileStrc {
-    /* 0x000 */ struct D2MPQFileStrc * pPrevLink;
-    /* 0x004 */ struct D2MPQFileStrc * pNext;
-    /* 0x008 */ char szFileName[260];
-    /* 0x10C */ char * szFilePath;
-    /* 0x110 */ HANDLE hFile;
-    /* 0x114 */ struct D2ArchiveStrc * pArchive;
-    /* 0x118 */ struct D2MPQBlockEntryStrc * pBlockEntry; // This file's block-table entry (+8 file size, +0xc flags, +0x18 CRC32 read here)
-    /* 0x11C */ uint32_t nDecryptKey;
-    /* 0x120 */ uint32_t nFilePos;
-    /* 0x124 */ uint32_t nLastFilePos;
-    /* 0x128 */ uint32_t nSectorCount;
-    /* 0x12C */ uint32_t * pSectorTable;
-    /* 0x130 */ BOOL bSectorsLoaded;
-    /* 0x134 */ BOOL bStreamActive;
-    /* 0x138 */ void * pReadBuffer;
-    /* 0x13C */ uint32_t nBytesRead;
-    /* 0x140 */ uint32_t nBufferSize;
-    /* 0x144 */ uint32_t nRefCount;
-    /* 0x148 */ uint32_t dwComputedCRC;
-    /* 0x14C */ BOOL bChecksumEnabled; // Read and written as a dword (CMP dword [ESI+0x14c],0 in InternalReadUnaligned; SFileOpenFileEx stores a dword)
-    /* 0x150 */ uint32_t nChecksumState;
-    /* 0x154 */ uint32_t nExpectedFileSize;
+#endif // D2_DEFINED_BLOCKENTRY
+#ifndef D2_DEFINED_FILEREC
+#define D2_DEFINED_FILEREC
+D2_PACKED_BEGIN struct __attribute__((packed)) FILEREC {
+    /* 0x000 */ struct FILEREC * pPrevLink;
+    /* 0x004 */ struct FILEREC * pNext;
+    /* 0x008 */ char name[260];
+    /* 0x10C */ char * actualName;
+    /* 0x110 */ HANDLE handle;
+    /* 0x114 */ struct ARCHIVEREC * archive;
+    /* 0x118 */ struct BLOCKENTRY * block; // This file's block-table entry (+8 file size, +0xc flags, +0x18 CRC32 read here)
+    /* 0x11C */ uint32_t key;
+    /* 0x120 */ uint32_t location;
+    /* 0x124 */ uint32_t lastlocation;
+    /* 0x128 */ uint32_t sectors;
+    /* 0x12C */ uint32_t * sectoroffsettable;
+    /* 0x130 */ BOOL sectoroffsettablevalid;
+    /* 0x134 */ BOOL dda;
+    /* 0x138 */ void * readaheadbuffer;
+    /* 0x13C */ uint32_t readaheadoffset;
+    /* 0x140 */ uint32_t readaheadbytes;
+    /* 0x144 */ uint32_t refcount;
+    /* 0x148 */ uint32_t crc;
+    /* 0x14C */ BOOL crcavail; // Read and written as a dword (CMP dword [ESI+0x14c],0 in InternalReadUnaligned; SFileOpenFileEx stores a dword)
+    /* 0x150 */ uint32_t crcstate;
+    /* 0x154 */ uint32_t crcexpected;
 }; D2_PACKED_END
-#endif // D2_DEFINED_D2MPQFileStrc
-#ifndef D2_DEFINED_D2MPQHashEntryStrc
-#define D2_DEFINED_D2MPQHashEntryStrc
-struct D2MPQHashEntryStrc {
+#endif // D2_DEFINED_FILEREC
+#ifndef D2_DEFINED_HASHENTRY
+#define D2_DEFINED_HASHENTRY
+struct HASHENTRY {
     /* 0x00 */ uint32_t dwHashA;
     /* 0x04 */ uint32_t dwHashB;
-    /* 0x08 */ uint16_t wLocale;
-    /* 0x0A */ uint16_t wPlatform;
-    /* 0x0C */ uint32_t dwBlockIndex; // index into the block table; read by GetBlockTableEntry
+    /* 0x08 */ uint16_t languageId;
+    /* 0x0A */ uint16_t platformId;
+    /* 0x0C */ uint32_t block; // index into the block table; read by GetBlockTableEntry
 };
-#endif // D2_DEFINED_D2MPQHashEntryStrc
-#ifndef D2_DEFINED_D2MPQHeaderStrc
-#define D2_DEFINED_D2MPQHeaderStrc
-struct D2MPQHeaderStrc {
-    /* 0x00 */ uint32_t dwMagic; // 'MPQ\x1a' (0x1a51504d), checked by OpenArchive
-    /* 0x04 */ uint32_t dwHeaderSize; // at least 0x20
-    /* 0x08 */ uint32_t dwArchiveSize;
-    /* 0x0C */ uint16_t wFormatVersion;
-    /* 0x0E */ uint16_t wSectorSizeShift; // sector size = 0x200 << (this & 0x1f)
-    /* 0x10 */ uint32_t dwHashTablePos;
-    /* 0x14 */ uint32_t dwBlockTablePos;
-    /* 0x18 */ uint32_t dwHashTableSize; // entries; also the hash mask base (size - 1)
-    /* 0x1C */ uint32_t dwBlockTableSize; // entries
+#endif // D2_DEFINED_HASHENTRY
+#ifndef D2_DEFINED_ARCHIVEHEADER
+#define D2_DEFINED_ARCHIVEHEADER
+struct ARCHIVEHEADER {
+    /* 0x00 */ uint32_t signature; // 'MPQ\x1a' (0x1a51504d), checked by OpenArchive
+    /* 0x04 */ uint32_t headersize; // at least 0x20
+    /* 0x08 */ uint32_t archivesize;
+    /* 0x0C */ uint16_t version;
+    /* 0x0E */ uint16_t sectorsizeid; // sector size = 0x200 << (this & 0x1f)
+    /* 0x10 */ uint32_t hashoffset;
+    /* 0x14 */ uint32_t blockoffset;
+    /* 0x18 */ uint32_t hashcount; // entries; also the hash mask base (size - 1)
+    /* 0x1C */ uint32_t blockcount; // entries
 };
-#endif // D2_DEFINED_D2MPQHeaderStrc
+#endif // D2_DEFINED_ARCHIVEHEADER
 #include "Source/Storm/Source/SBMPPcx.h"
-#ifndef D2_DEFINED_D2SErrMessageSourceStrc
-#define D2_DEFINED_D2SErrMessageSourceStrc
-D2_PACKED_BEGIN struct __attribute__((packed)) D2SErrMessageSourceStrc {
-    /* 0x00 */ uint16_t wModuleId;
+#ifndef D2_DEFINED_MSGSRC
+#define D2_DEFINED_MSGSRC
+D2_PACKED_BEGIN struct __attribute__((packed)) MSGSRC {
+    /* 0x00 */ uint16_t facility;
     /* 0x02 */ uint8_t field_0x2;
     /* 0x03 */ uint8_t field_0x3;
-    /* 0x04 */ HMODULE hModule;
-    /* 0x08 */ struct D2SErrMessageSourceStrc * pNext;
+    /* 0x04 */ HMODULE module;
+    /* 0x08 */ struct MSGSRC * next;
 }; D2_PACKED_END
-#endif // D2_DEFINED_D2SErrMessageSourceStrc
-#ifndef D2_DEFINED_D2SevtHandlerNodeStrc
-#define D2_DEFINED_D2SevtHandlerNodeStrc
-struct D2SevtHandlerNodeStrc {
-    /* 0x00 */ uint32_t dwKey; // handler key matched against SEvtDispatch arg3
-    /* 0x04 */ uint32_t nPriority; // registration counter; chain is walked in descending order
-    /* 0x08 */ void (__stdcall *pfnHandler)(void *); // callback invoked with SEvtDispatch arg4
-    /* 0x0C */ struct D2SevtHandlerNodeStrc * pNext; // next node in the hash bucket chain
+#endif // D2_DEFINED_MSGSRC
+#ifndef D2_DEFINED_IDHASHENTRY
+#define D2_DEFINED_IDHASHENTRY
+struct IDHASHENTRY {
+    /* 0x00 */ uint32_t id; // handler key matched against SEvtDispatch arg3
+    /* 0x04 */ uint32_t sequence; // registration counter; chain is walked in descending order
+    /* 0x08 */ void (__stdcall *handler)(void *); // callback invoked with SEvtDispatch arg4
+    /* 0x0C */ struct IDHASHENTRY * next; // next node in the hash bucket chain
 };
-#endif // D2_DEFINED_D2SevtHandlerNodeStrc
-#ifndef D2_DEFINED_D2SevtHandlerTableStrc
-#define D2_DEFINED_D2SevtHandlerTableStrc
-struct D2SevtHandlerTableStrc {
-    /* 0x00 */ struct D2SevtHandlerNodeStrc * * pBuckets; // bucket heads, nBucketCount entries
-    /* 0x04 */ uint32_t nBucketCount; // power of two; bucket = key & (nBucketCount - 1)
-    /* 0x08 */ uint32_t nHandlerCount; // decremented by SEvtUnregisterHandler
-    /* 0x0C */ struct D2SevtHandlerTableStrc * pPrevState; // table saved by SEvtPushState, restored by SEvtPopState
+#endif // D2_DEFINED_IDHASHENTRY
+#ifndef D2_DEFINED_IDHASHTABLE
+#define D2_DEFINED_IDHASHTABLE
+struct IDHASHTABLE {
+    /* 0x00 */ struct IDHASHENTRY * * data; // bucket heads, nBucketCount entries
+    /* 0x04 */ uint32_t size; // power of two; bucket = key & (nBucketCount - 1)
+    /* 0x08 */ uint32_t used; // decremented by SEvtUnregisterHandler
+    /* 0x0C */ struct IDHASHTABLE * next; // table saved by SEvtPushState, restored by SEvtPopState
 };
-#endif // D2_DEFINED_D2SevtHandlerTableStrc
-#ifndef D2_DEFINED_D2SevtTypeEntryStrc
-#define D2_DEFINED_D2SevtTypeEntryStrc
-struct D2SevtTypeEntryStrc {
-    /* 0x00 */ uint32_t dwType;
-    /* 0x04 */ uintptr_t dwSubType;
-    /* 0x08 */ uint32_t dwSequence;
-    /* 0x0C */ struct D2SevtHandlerTableStrc * pHandlerTable;
-    /* 0x10 */ struct D2SevtTypeEntryStrc * pNext;
+#endif // D2_DEFINED_IDHASHTABLE
+#ifndef D2_DEFINED_TYPEHASHENTRY
+#define D2_DEFINED_TYPEHASHENTRY
+struct TYPEHASHENTRY {
+    /* 0x00 */ uint32_t type;
+    /* 0x04 */ uintptr_t subtype;
+    /* 0x08 */ uint32_t sequence;
+    /* 0x0C */ struct IDHASHTABLE * idhashtable;
+    /* 0x10 */ struct TYPEHASHENTRY * next;
 };
-#endif // D2_DEFINED_D2SevtTypeEntryStrc
-#ifndef D2_DEFINED_D2Sha1ContextStrc
-#define D2_DEFINED_D2Sha1ContextStrc
-struct D2Sha1ContextStrc {
-    /* 0x00 */ uint64_t qwBitCount; // message length in bits; Sha1Append adds to it with add/adc (00425def)
-    /* 0x08 */ uint32_t aState[5]; // H0..H4; Sha1Init stores 0x67452301..0xc3d2e1f0
-    /* 0x1C */ uint8_t aBuffer[64]; // partial 64-byte block; Sha1Append buffers at ctx+0x1c
+#endif // D2_DEFINED_TYPEHASHENTRY
+#ifndef D2_DEFINED_Sha1
+#define D2_DEFINED_Sha1
+struct Sha1 {
+    /* 0x00 */ uint64_t m_size; // message length in bits; Sha1Append adds to it with add/adc (00425def)
+    /* 0x08 */ uint32_t m_hash[5]; // H0..H4; Sha1Init stores 0x67452301..0xc3d2e1f0
+    /* 0x1C */ uint8_t m_data[64]; // partial 64-byte block; Sha1Append buffers at ctx+0x1c
     /* 0x5C */ uint32_t dwUnknown5C;
 };
-#endif // D2_DEFINED_D2Sha1ContextStrc
-#ifndef D2_DEFINED_D2SLogStrc
-#define D2_DEFINED_D2SLogStrc
-D2_PACKED_BEGIN struct __attribute__((packed)) D2SLogStrc {
-    /* 0x00 */ uint32_t nHandle; // the HSLOG this entry belongs to (slot = nHandle & 3)
-    /* 0x04 */ struct D2SLogStrc * pNext; // next log in the slot's list
-    /* 0x08 */ HANDLE hFile; // WriteFile/FlushFileBuffers target (FlushLog); 0xffffffff until opened
-    /* 0x0C */ uint32_t nUsed; // bytes in acBuffer; flushed at >= 0xc000
-    /* 0x10 */ uint32_t nLineStart; // start of the current entry (OutputDebugString from here when gbCompressionDebugOutput)
-    /* 0x14 */ int32_t nIndent; // spaces written by OutputIndent (capped at 0x80)
-    /* 0x18 */ BOOL bTimestamps; // OutputTime writes the time prefix only when set
-    /* 0x1C */ char acBuffer[65536];
+#endif // D2_DEFINED_Sha1
+#ifndef D2_DEFINED_LOG
+#define D2_DEFINED_LOG
+D2_PACKED_BEGIN struct __attribute__((packed)) LOG {
+    /* 0x00 */ uint32_t log; // the HSLOG this entry belongs to (slot = nHandle & 3)
+    /* 0x04 */ struct LOG * next; // next log in the slot's list
+    /* 0x08 */ HANDLE file; // WriteFile/FlushFileBuffers target (FlushLog); 0xffffffff until opened
+    /* 0x0C */ uint32_t bufferused; // bytes in buffer; flushed at >= 0xc000
+    /* 0x10 */ uint32_t pendpoint; // start of the current entry (OutputDebugString from here when gbCompressionDebugOutput)
+    /* 0x14 */ int32_t indent; // spaces written by OutputIndent (capped at 0x80)
+    /* 0x18 */ BOOL timeStamp; // OutputTime writes the time prefix only when set
+    /* 0x1C */ char buffer[65536];
 }; D2_PACKED_END
-#endif // D2_DEFINED_D2SLogStrc
+#endif // D2_DEFINED_LOG
 #ifndef D2_DEFINED_D2SMemTablesStrc
 #define D2_DEFINED_D2SMemTablesStrc
 struct D2SMemTablesStrc {
@@ -408,58 +408,58 @@ struct D2Srp {
     /* 0x48 */ uint32_t nBytesAvailable; // bytes left in output buffer
 };
 #endif // D2_DEFINED_D2Srp
-#ifndef D2_DEFINED_D2StormAsyncCompletionStrc
-#define D2_DEFINED_D2StormAsyncCompletionStrc
-struct D2StormAsyncCompletionStrc {
-    /* 0x00 */ uint32_t (__stdcall *pfnComplete)(void *, uint32_t, struct D2StormAsyncCompletionStrc *); // called from CdThreadProc @0041a7c6, callee pops 12 bytes
+#ifndef D2_DEFINED_TASYNCPARAMBLOCK
+#define D2_DEFINED_TASYNCPARAMBLOCK
+struct TASYNCPARAMBLOCK {
+    /* 0x00 */ uint32_t (__stdcall *pvCallback)(void *, uint32_t, struct TASYNCPARAMBLOCK *); // called from CdThreadProc @0041a7c6, callee pops 12 bytes
 };
-#endif // D2_DEFINED_D2StormAsyncCompletionStrc
+#endif // D2_DEFINED_TASYNCPARAMBLOCK
 #ifndef D2_DEFINED_D2StormAsyncOpStrc
 #define D2_DEFINED_D2StormAsyncOpStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2StormAsyncOpStrc {
-    /* 0x00 */ struct StormLinkStrc * pPrevLink; // TSLink m_prevlink; the terminator's own address when empty
-    /* 0x04 */ struct D2StormAsyncOpStrc * pNext; // TSLink m_next; negative = ~&terminator, end of list
-    /* 0x08 */ HANDLE hCompletionEvent; // caller's completion event HANDLE; SetEvent on completion or cancellation
-    /* 0x0C */ struct D2MPQFileStrc * pFile; // file record the request reads; SFILE_ReleaseFileHandle drops its nRefCount (+0x144) and frees it at 0 (asm 0041a04a)
-    /* 0x10 */ int nFilePos; // base file position / chunk start offset
-    /* 0x14 */ uint32_t nSeekFilePos; // absolute file byte position used for seek-order scheduling (CheckRequests)
-    /* 0x18 */ int dwDueTick; // GetTickCount() + caller timeout (IssueRequest 00419852-00419861); CheckRequests ranks by due tick minus now (0041a514)
-    /* 0x1C */ int bUrgent; // nonzero caps the scheduler's time-to-due at 1000 ms (0041a51a); set by IssueRequest (0041986d) and SetRequestUrgentByBuffer (0041a919)
-    /* 0x20 */ void * pChunkWritePtr; // write position of the current chunk
-    /* 0x24 */ void * pReadBufferBase; // start of the caller's buffer (IssueRequest)
-    /* 0x28 */ struct IDirectSoundBuffer * pStream; // IDirectSoundBuffer; +0x2c=Lock, +0x4c=Unlock, +0x48=Stop
-    /* 0x2C */ uint32_t nStreamPos; // stream read position param
-    /* 0x30 */ struct D2StormAudioStreamRec * pParentStream; // owning audio stream record; index 0xf = its pStream, 0x12 byte = bIs16Bit
-    /* 0x34 */ int nBytesToRead; // requested byte count; read length passed to the read at 0041a6a1/0041a70a
-    /* 0x38 */ uint32_t bAutoFree; // nonzero: CdThreadProc releases and SMemFrees the request after completion (0041a7e2-0041a7f9)
-    /* 0x3C */ uint32_t nChunkBytesRead; // bytes read for the current chunk (CdThreadProc)
-    /* 0x40 */ struct D2StormAsyncCompletionStrc * pCompletion; // optional completion object; IssueRequest stores its last argument here
+    /* 0x00 */ struct StormLinkStrc * m_prevlink; // TSLink m_prevlink; the terminator's own address when empty
+    /* 0x04 */ struct D2StormAsyncOpStrc * m_next; // TSLink m_next; negative = ~&terminator, end of list
+    /* 0x08 */ HANDLE event; // caller's completion event HANDLE; SetEvent on completion or cancellation
+    /* 0x0C */ struct FILEREC * file; // file record the request reads; SFILE_ReleaseFileHandle drops its nRefCount (+0x144) and frees it at 0 (asm 0041a04a)
+    /* 0x10 */ int location; // base file position / chunk start offset
+    /* 0x14 */ uint32_t approxarchivelocation; // absolute file byte position used for seek-order scheduling (CheckRequests)
+    /* 0x18 */ int requiredcompletiontime; // GetTickCount() + caller timeout (IssueRequest 00419852-00419861); CheckRequests ranks by due tick minus now (0041a514)
+    /* 0x1C */ int urgent; // nonzero caps the scheduler's time-to-due at 1000 ms (0041a51a); set by IssueRequest (0041986d) and SetRequestUrgentByBuffer (0041a919)
+    /* 0x20 */ void * buffer; // write position of the current chunk
+    /* 0x24 */ void * bufferbegin; // start of the caller's buffer (IssueRequest)
+    /* 0x28 */ struct IDirectSoundBuffer * soundbuffer; // IDirectSoundBuffer; +0x2c=Lock, +0x4c=Unlock, +0x48=Stop
+    /* 0x2C */ uint32_t soundbufferoffset; // stream read position param
+    /* 0x30 */ struct D2StormAudioStreamRec * stream; // owning audio stream record; index 0xf = its pStream, 0x12 byte = bIs16Bit
+    /* 0x34 */ int bytestoread; // requested byte count; read length passed to the read at 0041a6a1/0041a70a
+    /* 0x38 */ uint32_t autodelrequest; // nonzero: CdThreadProc releases and SMemFrees the request after completion (0041a7e2-0041a7f9)
+    /* 0x3C */ uint32_t bytesread; // bytes read for the current chunk (CdThreadProc)
+    /* 0x40 */ struct TASYNCPARAMBLOCK * asyncparam; // optional completion object; IssueRequest stores its last argument here
 }; D2_PACKED_END
 #endif // D2_DEFINED_D2StormAsyncOpStrc
 #ifndef D2_DEFINED_D2StormAudioStreamRec
 #define D2_DEFINED_D2StormAudioStreamRec
 struct D2StormAudioStreamRec {
-    /* 0x00 */ struct D2StormAudioStreamRec * pPrevLink;
-    /* 0x04 */ struct D2StormAudioStreamRec * pNext;
-    /* 0x08 */ struct D2MPQFileStrc * pMpqFile; // source MPQ file record (compared as HSFILE)
-    /* 0x0C */ uint32_t nWritePos; // write cursor into the circular DirectSound buffer; passed to IDirectSoundBuffer::Lock, advanced by bytes written and wrapped by nBufferSize
-    /* 0x10 */ uint32_t dwAvgBytesPerSec; // WAVEFORMATEX.nAvgBytesPerSec parsed from the 'fmt ' chunk in SFileDdaBeginEx
-    /* 0x14 */ uint32_t nNoCleanupFlag; // nFlags>>0x12 & 1
-    /* 0x18 */ int nStreamType;
-    /* 0x1C */ uint32_t nBytesPastEnd;
-    /* 0x20 */ uint32_t nDataChunkOffset;
-    /* 0x24 */ uint32_t nDataChunkSize;
-    /* 0x28 */ uint32_t nInitialPos;
-    /* 0x2C */ uint32_t nCurrentPos;
-    /* 0x30 */ uint32_t nBytePos;
-    /* 0x34 */ int lVolume; // DSB SetVolume/GetVolume (vtbl slots 15/6); 0x7fffffff = leave unchanged
-    /* 0x38 */ int lPan; // DSB SetPan/GetPan (vtbl slots 16/7); 0x7fffffff = leave unchanged
-    /* 0x3C */ struct IDirectSoundBuffer * pStream; // IDirectSoundBuffer created by IDirectSound::CreateSoundBuffer (vtbl+0x0c)
-    /* 0x40 */ uint32_t nBufferSize;
-    /* 0x44 */ uint32_t bAllocatedStream;
-    /* 0x48 */ uint8_t bIs16Bit;
+    /* 0x00 */ struct D2StormAudioStreamRec * m_prevlink;
+    /* 0x04 */ struct D2StormAudioStreamRec * m_next;
+    /* 0x08 */ struct FILEREC * file; // source MPQ file record (compared as HSFILE)
+    /* 0x0C */ uint32_t nextwrite; // write cursor into the circular DirectSound buffer; passed to IDirectSoundBuffer::Lock, advanced by bytes written and wrapped by nBufferSize
+    /* 0x10 */ uint32_t bytespersecond; // WAVEFORMATEX.nAvgBytesPerSec parsed from the 'fmt ' chunk in SFileDdaBeginEx
+    /* 0x14 */ uint32_t loop; // nFlags>>0x12 & 1
+    /* 0x18 */ int fillstatus;
+    /* 0x1C */ uint32_t bytespastend;
+    /* 0x20 */ uint32_t waveheadersize;
+    /* 0x24 */ uint32_t wavedatasize;
+    /* 0x28 */ uint32_t startingoffset;
+    /* 0x2C */ uint32_t playcursor;
+    /* 0x30 */ uint32_t writecursor;
+    /* 0x34 */ int volume; // DSB SetVolume/GetVolume (vtbl slots 15/6); 0x7fffffff = leave unchanged
+    /* 0x38 */ int pan; // DSB SetPan/GetPan (vtbl slots 16/7); 0x7fffffff = leave unchanged
+    /* 0x3C */ struct IDirectSoundBuffer * soundbuffer; // IDirectSoundBuffer created by IDirectSound::CreateSoundBuffer (vtbl+0x0c)
+    /* 0x40 */ uint32_t soundbuffersize;
+    /* 0x44 */ uint32_t soundbufferlocal;
+    /* 0x48 */ uint8_t fillvalue;
     /* 0x49 */ uint8_t field_0x49[3];
-    /* 0x4C */ uint32_t nRefCount; // SFileDdaBeginEx sets 1; ADD [rec+0x4c],-1 / JNZ before every destroy
+    /* 0x4C */ uint32_t refcount; // SFileDdaBeginEx sets 1; ADD [rec+0x4c],-1 / JNZ before every destroy
 };
 #endif // D2_DEFINED_D2StormAudioStreamRec
 #ifndef D2_DEFINED_tree_desc
@@ -629,28 +629,28 @@ D2_PACKED_BEGIN struct __attribute__((packed)) MessageStrc {
 struct SCMD {
 };
 #endif // D2_DEFINED_SCMD
-#ifndef D2_DEFINED_SCompCodecEntryStrc
-#define D2_DEFINED_SCompCodecEntryStrc
-struct SCompCodecEntryStrc {
-    /* 0x00 */ uint32_t dwMethodMask;
-    /* 0x04 */ void (__fastcall *pfnCodec)(void *, uint32_t *, void *, uint32_t, void *);
+#ifndef D2_DEFINED_DECOMPRESSALGORITHM
+#define D2_DEFINED_DECOMPRESSALGORITHM
+struct DECOMPRESSALGORITHM {
+    /* 0x00 */ uint32_t id;
+    /* 0x04 */ void (__fastcall *func)(void *, uint32_t *, void *, uint32_t, void *);
 };
-#endif // D2_DEFINED_SCompCodecEntryStrc
-#ifndef D2_DEFINED_SCompEncodeCodecEntryStrc
-#define D2_DEFINED_SCompEncodeCodecEntryStrc
-struct SCompEncodeCodecEntryStrc {
-    /* 0x00 */ uint32_t dwMethodMask;
-    /* 0x04 */ void (__fastcall *pfnCodec)(short *, uint32_t *, short *, uint32_t, void *, uint32_t);
+#endif // D2_DEFINED_DECOMPRESSALGORITHM
+#ifndef D2_DEFINED_COMPRESSALGORITHM
+#define D2_DEFINED_COMPRESSALGORITHM
+struct COMPRESSALGORITHM {
+    /* 0x00 */ uint32_t id;
+    /* 0x04 */ void (__fastcall *func)(short *, uint32_t *, short *, uint32_t, void *, uint32_t);
 };
-#endif // D2_DEFINED_SCompEncodeCodecEntryStrc
-#ifndef D2_DEFINED_SErrAppFatalContextStrc
-#define D2_DEFINED_SErrAppFatalContextStrc
-struct SErrAppFatalContextStrc {
-    /* 0x00 */ char * pszContext; // SErrPrepareAppFatal arg 1
-    /* 0x04 */ int32_t nTraceFlags; // SErrPrepareAppFatal arg 2
-    /* 0x08 */ DWORD dwThreadId; // GetCurrentThreadId of the preparer
+#endif // D2_DEFINED_COMPRESSALGORITHM
+#ifndef D2_DEFINED_APPFATINFO
+#define D2_DEFINED_APPFATINFO
+struct APPFATINFO {
+    /* 0x00 */ char * filename; // SErrPrepareAppFatal arg 1
+    /* 0x04 */ int32_t linenumber; // SErrPrepareAppFatal arg 2
+    /* 0x08 */ DWORD threadId; // GetCurrentThreadId of the preparer
 };
-#endif // D2_DEFINED_SErrAppFatalContextStrc
+#endif // D2_DEFINED_APPFATINFO
 #ifndef D2_DEFINED_SMemHeapStatsStrc
 #define D2_DEFINED_SMemHeapStatsStrc
 struct SMemHeapStatsStrc {
@@ -752,7 +752,7 @@ struct z_stream {
 // Functions
 namespace Storm {
 // @blizzard SMsgBreakHandlerChain (SMSG.CPP)
-int __stdcall SMsgBreakHandlerChain(void * pUnderMouse);
+int __stdcall SMsgBreakHandlerChain(void * params);
 } // namespace Storm
 namespace Storm::_3rdparty::PKWARE::explode {
 // PKWARE Data Compression Library explode(): callback-driven decompressor.
@@ -800,20 +800,20 @@ namespace Storm::Source {
 // @oracle-source Storm export vector SCmdRegisterArgument @100cbcac -> code 10008240 = the traceback-named function .SCmdRegisterArgument, in Mac PPC 1.10b Storm
 // @rename-basis Behaviour plus a cross-architecture body match. .SCmdRegisterArgument is reached from .SCmdRegisterArgList @10008550 with all eight PowerPC argument registers r3..r10 loaded; this function has the same eight arguments and is called from SCmdRegisterArgList 006c4e50 with the same eight values in the same order, (rec[0], rec[1], rec[2], 0, 0, 1, -1, rec[3]).
 // @former-name SCMD_RegisterCommand
-BOOL __stdcall SCmdRegisterArgument(uint32_t dwFlags, uint32_t dwId, char * szText, void * pVariable, uint32_t dwVariableBytes, uint32_t dwSetValue, uint32_t dwSetMask, SCMDCALLBACK pfnCallback);
+BOOL __stdcall SCmdRegisterArgument(uint32_t flags, uint32_t id, char * name, void * variableptr, uint32_t variablebytes, uint32_t setvalue, uint32_t setmask, SCMDCALLBACK callback);
 // Registers an array of dwCount command-argument definitions by calling SCmdRegisterArgument once per 16-byte record. NULL list -> SetLastError(0x57); stops and returns FALSE on the first failed registration.
 // @oracle SCmdRegisterArgList
 // @oracle-source Storm export vector SCmdRegisterArgList @100cbca4 -> code 10008550 in Mac PPC 1.10b Storm
 // @rename-basis Instruction-for-instruction cross-architecture match, the strongest available here. PPC 10008550: null-check the list pointer, else SetLastError(0x57) and return 0; loop dwCount times over 0x10-byte records loading +0, +4, +8, +0xc into r3, r4, r5, r10 with r6=0, r7=0, r8=1, r9=-1, and calling .SCmdRegisterArgument; bail out returning 0 on any failure; return 1. This function is the same loop with the same constants: SCmdRegisterArgument(rec[0], rec[1], rec[2], 0, 0, 1, -1, rec[3]) over records advanced by 4 dwords.
 // @former-name FOG_AppendToBuffer (invented, and in the wrong module - it is not Fog and it appends to nothing)
 // @namespace-fix moved Global -> Storm::Source::SCMD
-BOOL __stdcall SCmdRegisterArgList(struct ARGLIST * pArgList, uint32_t nCount);
+BOOL __stdcall SCmdRegisterArgList(struct ARGLIST * listptr, uint32_t numargs);
 // Tokenises a command string and dispatches each token against the registered command list, optionally skipping the first token. Reports 0x8510006d through the error callback when a required argument was not supplied.
 // @oracle SCmdProcess
 // @oracle-source Storm export vector SCmdProcess @100cbc94 -> code 100086c0 = the traceback-named function .SCmdProcess, in Mac PPC 1.10b Storm
 // @rename-basis Behaviour plus a cross-architecture body match. .SCmdProcess reads r3..r6, i.e. exactly four arguments, and is the target of the two-argument command-line wrapper at 10008640 which supplies its own second argument as the literal 1. This function has the same four arguments and is likewise the target of SCmdProcessCommandLine 006c50b0, which calls it as (GetCommandLineA(), 1, arg1, arg2) - the same literal 1 in the same slot, which is the skip-argv[0] flag.
 // @former-name SCMD_ParseCommandLine (also resolves a duplicate-name collision: 006c4a00 carried the same name)
-int __stdcall SCmdProcess(char * szCommandLine, int bSkipFirstToken, pfnSCmdUnknownArgCallback pfnUnknownCallback, pfnSCmdErrorCallback pfnErrorCallback);
+int __stdcall SCmdProcess(char * cmdline, int skipprogname, SCMDEXTRACALLBACK extracallback, SCMDERRORCALLBACK errorcallback);
 } // namespace Storm::Source
 namespace Storm::Source::SBig {
 // @caution Its only two callers are Fog::SHA::SHA1_ApplyBigInt and Fog::SHA::CompareBigInt, not SBig. It is a 9-byte thunk onto SBIG_BitSet_Compare, so it was moved with the rest, but it may in truth be a COMDAT of the Fog SHA translation unit. Unresolved.
@@ -826,60 +826,60 @@ int32_t __stdcall CompareBigBuffersForSha1(struct BigData * pBigA, struct BigDat
 // @oracle Mac PPC 1.10b Storm -- PPC export vector SBigAdd -> 1009a250, 64B thunk, single bl .Add__FR9BigBufferRC9BigBufferRC9BigBuffer. 1.14d: 3-arg forwarder onto BigBufferAdd 00422300.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
 // @module-note 44 of Storm's 47 SBig* exports are present in 1.14d and are now named. SBigCompare, SBigIsEven and SBigToUnsigned have NO 1.14d counterpart: the C wrapper run 00423790-00423d60 is 32 consecutive functions with no gaps, and those three names have no slot in it. Their BigBuffer methods do survive, because other routines call them - Compare is BigBufferCompareUi 00422570, reached from BigBufferToStr. Also recorded here: in the PPC, BigBufferToBinary's sole callee is .ToBinaryAppend__FR29TSGrowableArray<Uc,8TSCD<Uc>>RC9BigBuffer and BigBufferToStream additionally calls .EncodeDataBytes__FR29TSGrowableArray<Uc,8TSCD<Uc>>Ui; the 1.14d counterparts are WND_ArrayByteAppendPackedBignum and WND_ArrayByteEncodeVarint, both currently misfiled under D2Client::WindowHandle. Not moved here - that is a whole TSGrowableArray module's worth of work.
-void __stdcall SBigAdd(struct BigData * pResult, struct BigData * pBigA, struct BigData * pBigB);
+void __stdcall SBigAdd(struct BigData * a, struct BigData * b, struct BigData * c);
 // @renamed-from SBIG_ImportBytesWrapper (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC SBigFromBinary -> 10099cd0, single bl .FromBinary__FR9BigBufferPCvUi. 1.14d: 3-arg forwarder onto BigBufferFromBinary 00423380.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
 #if !defined(_WIN32) && D2_MAC_CARBON
-void __stdcall SBigFromBinary(struct BigData * pDstBignum, const void * pSrcBytes, uint32_t nByteCount);
+void __stdcall SBigFromBinary(struct BigData * num, const void * data, uint32_t bytes);
 #else
-void __stdcall SBigFromBinary(struct BigData * pDstBignum, void * pSrcBytes, uint32_t nByteCount);
+void __stdcall SBigFromBinary(struct BigData * num, void * data, uint32_t bytes);
 #endif
 // @renamed-from SBIG_SetValueWrapper (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC SBigFromUnsigned -> 10099bf0, single bl .FromUnsigned__FR9BigBufferUi. 1.14d: 2-arg forwarder onto BigBufferFromUnsigned 00423540.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-void __stdcall SBigFromUnsigned(struct BigData * pDstBignum, uint32_t dwValue);
+void __stdcall SBigFromUnsigned(struct BigData * num, uint32_t val);
 // @sourcefile .\SOURCE\SBig.cpp
 // @renamed-from SBIG_AllocNew (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC SBigNew -> 100995c0, calls .SMemAlloc + .__construct_array. 1.14d: SMemAlloc(0x168, .\SOURCE\SBig.cpp:0x521) then the EH vector constructor. 12 callers outside SBig, pairing with SBigDel 00424e40.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-void __stdcall SBigNew(struct BigData * * ppBigData);
+void __stdcall SBigNew(struct BigData * * num);
 // @renamed-from SBIG_ShiftLeftWrapper (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC SBigShl -> 10099370, single bl .Shl__FR9BigBufferRC9BigBufferUi. 1.14d: 3-arg forwarder onto BigBufferShl 00422d00.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-void __stdcall SBigShl(struct BigData * pnDst, struct BigData * pnSrc, uint32_t nShift);
+void __stdcall SBigShl(struct BigData * a, struct BigData * b, uint32_t c);
 // @renamed-from SBIG_SubWrapper (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC SBigSub -> 100992a0, single bl .Sub__FR9BigBufferRC9BigBufferRC9BigBuffer. 1.14d: 3-arg forwarder onto BigBufferSub 00423100.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-void __stdcall SBigSub(struct BigData * pResult, struct BigData * pBigA, struct BigData * pBigB);
+void __stdcall SBigSub(struct BigData * a, struct BigData * b, struct BigData * c);
 // @renamed-from SBIG_ExportBytesLimited (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC SBigToBinaryBuffer -> 10098f00, 192B: .ToBinary + BlockMoveData into a caller buffer. 1.14d: 4 args, BigBufferToBinary then STORM_Memcpy. The memcpy is the discriminator against the Array and Ptr forms.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-void __stdcall SBigToBinaryBuffer(struct BigData * pBigData, void * pDest, uint32_t nMaxBytes, uint32_t * pnSize);
+void __stdcall SBigToBinaryBuffer(struct BigData * num, void * data, uint32_t maxBytes, uint32_t * bytes);
 // @renamed-from SBIG_FreeAndDestruct (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC SBigDel -> 10099e10, frees the buffer array then the object. 1.14d: __stdcall, 1 arg, ArrayContainerDestructor + SMemFree, 11 callers outside SBig pairing with SBigNew's 12. NOT 00423820, which takes this in ECX plus a delete-flags byte and is the compiler-generated scalar deleting destructor.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-void __stdcall SBigDel(struct BigData * pBigData);
+void __stdcall SBigDel(struct BigData * num);
 // @renamed-from SBIG_DivModWrapper (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC SBigDiv -> 10099d70, 160B, single bl .Div__FR9BigBufferR9BigBufferRC9BigBufferRC9BigBufferR8BigStack (quot, rem, a, b, stack). 1.14d passes the caller's destination in the QUOTIENT slot and a BigStack temp in the remainder slot - the mirror image of SBigMod 00424ed0.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-void __stdcall SBigDiv(struct BigData * pResult, struct BigData * pBigA, struct BigData * pBigB);
+void __stdcall SBigDiv(struct BigData * a, struct BigData * b, struct BigData * c);
 // @renamed-from SBIG_DivModWrapperReverse (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC SBigMod -> 10099900, 160B, single bl .Div (same method as SBigDiv). 1.14d passes the caller's destination in the REMAINDER slot. Slot order proved from BigBufferMulMod 004245f0, which reduces a product by calling Div with the product in the quotient slot and the result in the remainder slot.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-void __stdcall SBigMod(struct BigData * pResult, struct BigData * pBigA, struct BigData * pBigB);
+void __stdcall SBigMod(struct BigData * a, struct BigData * b, struct BigData * c);
 // @renamed-from SBIG_MontgomeryMulWrapper (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC SBigMul -> 100998c0, single bl .Mul__FR9BigBufferRC9BigBufferRC9BigBufferR8BigStack. 1.14d: 3-arg forwarder onto BigBufferMul 004242c0. Was SBIG_MontgomeryMulWrapper; there is no Montgomery arithmetic in Storm's bignum.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-void __stdcall SBigMul(struct BigData * pResult, struct BigData * pBigA, struct BigData * pBigB);
+void __stdcall SBigMul(struct BigData * a, struct BigData * b, struct BigData * c);
 // @renamed-from SBIG_RSA_ModPow (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC SBigPowMod -> 100994b0, single bl .PowMod__FR9BigBufferRC9BigBufferRC9BigBufferRC9BigBufferR8BigStackR (5 args -> 4-arg C API). 1.14d: 4-arg forwarder onto BigBufferPowMod 00425150, whose callee set {SetOne, MulMod, Square, Div} matches .PowMod's {SetOne, Mul, Div, Square}.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-void __stdcall SBigPowMod(struct BigData * pResult, struct BigData * pBase, struct BigData * pExponent, struct BigData * pModulus);
+void __stdcall SBigPowMod(struct BigData * a, struct BigData * b, struct BigData * c, struct BigData * d);
 // @renamed-from SBIG_MillerRabinTestWrapper (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC SBigIsPrime -> 100999e0, single bl .IsPrime__FRC9BigBufferR8BigStack (2 args -> 1-arg C API). 1.14d: 1-arg forwarder onto BigBufferIsPrime 00425350.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-BOOL __stdcall SBigIsPrime(struct BigData * pBigNum);
+BOOL __stdcall SBigIsPrime(struct BigData * a);
 } // namespace Storm::Source::SBig
 namespace Storm::Source::SBMP {
 // Decodes an image already held in memory. With nFormat 0 it sniffs the first two bytes via SBMP_DetectFormat, then dispatches to SBMP_LoadBMPFromMemory / SBMP_LoadGIFFromMemory / LoadFromMemory (TGA).
@@ -889,9 +889,9 @@ namespace Storm::Source::SBMP {
 // @former-name SBMP_LoadImageFromMemory
 // Returns BOOL. Selectors 1, 2 and 3 dispatch to the BMP, PCX and TGA memory decoders. The selector-2 branch calls DecodePcxMem at 006c6990.
 #if !defined(_WIN32) && D2_MAC_CARBON
-BOOL __stdcall SBmpDecodeImage(int nFormat, const void * pData, uint32_t nDataSize, void * pPalette, uint8_t * pbPixels, int nPixelBufSize, uint32_t * pnWidth, uint32_t * pnHeight, uint32_t * pnBpp);
+BOOL __stdcall SBmpDecodeImage(int imagetype, const void * imagedata, uint32_t imagebytes, void * paletteentries, uint8_t * bitmapbits, int buffersize, uint32_t * width, uint32_t * height, uint32_t * bitdepth);
 #else
-BOOL __stdcall SBmpDecodeImage(int nFormat, void * pData, uint32_t nDataSize, void * pPalette, uint8_t * pbPixels, int nPixelBufSize, uint32_t * pnWidth, uint32_t * pnHeight, uint32_t * pnBpp);
+BOOL __stdcall SBmpDecodeImage(int imagetype, void * imagedata, uint32_t imagebytes, void * paletteentries, uint8_t * bitmapbits, int buffersize, uint32_t * width, uint32_t * height, uint32_t * bitdepth);
 #endif
 } // namespace Storm::Source::SBMP
 namespace Storm::Source::SComp {
@@ -903,7 +903,7 @@ void __fastcall CompressDestroyEncoderContext(struct D2CompressEncoderStrc * pEn
 // @module-note SErr.cpp is now mapped. 11 of the 19 Storm 1.10b SErr exports were bound to 1.14d functions in pass 6 and the whole module moved from Storm::Source::SSystem to Storm::Source::SErr (18 functions). This function is a 1.14d-only addition on top of the Storm 1.10b API.
 // @oracle-unplaced 8 of the 19 SErr exports have NO 1.14d counterpart identified. Do not re-derive these from scratch; this is where the remaining yield is. With their PPC code-vector address, size, arity and callee set:
 //   SErrSuppressErrors 10015510, 48 B, 1 arg, no callees - stores a bool read by SErrDisplayError. Refuted here; look for a WRITE-only global that SErrDisplayError branches on.
-//   SErrGetLastError 10015c20, 48 B, 0 args, no callees - reads Storm's dwLastErrorCode global, the one SErrSetLastError 0041c340 writes. Search writers/readers of that global.
+//   SErrGetLastError 10015c20, 48 B, 0 args, no callees - reads Storm's s_lasterror global, the one SErrSetLastError 0041c340 writes. Search writers/readers of that global.
 //   SErrIsDisplayingError 10015bf0, 48 B, 0 args, no callees.
 //   SErrCatchUnhandledExceptions 10015bb0, 64 B, no callees.
 //   SErrCheckDebugSymbolLibrary 10016b90, 64 B, 0 args, no callees.
@@ -914,29 +914,29 @@ void __fastcall CompressDestroyEncoderContext(struct D2CompressEncoderStrc * pEn
 // @oracle-absent The PPC SErr.cpp also contains a crash-log writer that 1.14d does NOT have: .WriteErrorLog @10016bd0 (2 args, CreateFile/CreateDirectory/GetLocalTime), .WriteMessageToLog @10016e30, .LogComputerInfoHeader, .LogMachineState. 1.14d's SErrDisplayError has no counterpart call - it ends in TerminateProcess where the PPC ends in WriteErrorLog then ExitProcess. Do not go looking for these in 1.14d.
 __declspec(dllexport) void __fastcall SErrSetBlizzardErrorFunction(pfnBlizzardError pfnFunc);
 namespace Storm::Source::SErr {
-// Heap-allocates a 12-byte node {wModuleId, hModule, pNext} and pushes it on gpErrorModuleList, the list SErrGetErrorStr 0041c430 searches to pick FormatMessage's lpSource. Returns 1.
+// Heap-allocates a 12-byte node {facility, hModule, pNext} and pushes it on s_msgsrchead, the list SErrGetErrorStr 0041c430 searches to pick FormatMessage's lpSource. Returns 1.
 // @was SSYSTEM_RegisterErrorHandler (pass 6, 2026.08.28) - it registers a message source, not a handler; the real SErrRegisterHandler is 0041c900.
 // @oracle Storm 1.10b PPC export SErrRegisterMessageSource, code vector 10015890 (TVector 100cbeac).
 // @oracle-basis Callee set {EnterCriticalSection, GetProcessHeap, HeapAlloc, LeaveCriticalSection} is the oracle's exactly. The oracle prologue at 10015890 saves r3 and r4 and nothing else, so the true arity is 2; Ghidra's third parameter dwParam2 is unused in the body and is spurious.
 // @corroboration Its one caller is D2Client LoadLNG - D2 registering the loaded .LNG string table as an error message source. That is the API's documented purpose and it is a caller from outside Storm, as an export should have.
-// @oracle-note The rival SSYSTEM_RegisterErrorModule 0041c0f0 writes the same gpErrorModuleList but calls GetModuleHandleA and takes no critical section, so it is the internal self-registration helper, not the export. Left under its descriptive name.
-int __stdcall SErrRegisterMessageSource(uint16_t wModuleId, HMODULE dwModuleBase, uint32_t dwParam2);
-// Stores dwErrCode into Storm's own dwLastErrorCode global and then forwards it to the Win32 SetLastError.
+// @oracle-note The rival SSYSTEM_RegisterErrorModule 0041c0f0 writes the same s_msgsrchead but calls GetModuleHandleA and takes no critical section, so it is the internal self-registration helper, not the export. Left under its descriptive name.
+int __stdcall SErrRegisterMessageSource(uint16_t facility, HMODULE module, uint32_t dwParam2);
+// Stores errorcode into Storm's own s_lasterror global and then forwards it to the Win32 SetLastError.
 // @was SetLastError (pass 6, 2026.08.28) - the old name shadowed the Win32 import of the same name that this function calls, which made the decompilation read as infinite recursion.
 // @oracle Storm 1.10b PPC export SErrSetLastError, code vector 10015680 (TVector 100cbec4).
 // @oracle-basis The PPC body is 80 B whose only callee is .SetLastError, alongside a store to a module global - the same two-step. 102 callers here, spread across every Storm module, which is the profile of the API every Storm entry point uses to report failure, and matches the oracle's use of SErrSetLastError inside SFile/SBig/SMem guard clauses.
-void __stdcall SErrSetLastError(DWORD dwErrCode);
-// Looks the message-source module for (dwMessageId >> 16) & 0xfff out of gpErrorModuleList, then calls FormatMessageA with that module as lpSource. Returns nonzero on success.
+void __stdcall SErrSetLastError(DWORD errorcode);
+// Looks the message-source module for (errorcode >> 16) & 0xfff out of s_msgsrchead, then calls FormatMessageA with that module as lpSource. Returns nonzero on success.
 // @was FORMAT_FormatErrorMessage (pass 6, 2026.08.28)
 // @oracle Storm 1.10b PPC export SErrGetErrorStr, code vector 10015c50 (TVector 100cbe7c).
-// @oracle-basis Arity 3 = 3 (dwMessageId, szText, nBufferSize). It is the ONLY function in the module in either build that calls FormatMessage, and the PPC SErrGetErrorStr calls it too. Both are called from SErrDisplayError. Both guard a null/zero buffer by setting last error 0x57 (ERROR_INVALID_PARAMETER).
+// @oracle-basis Arity 3 = 3 (errorcode, buffer, bufferchars). It is the ONLY function in the module in either build that calls FormatMessage, and the PPC SErrGetErrorStr calls it too. Both are called from SErrDisplayError. Both guard a null/zero buffer by setting last error 0x57 (ERROR_INVALID_PARAMETER).
 // @oracle-note The rival candidate SSYSTEM_LoadErrorString 0041c170 was ruled out: 1 parameter against the oracle's 3, and it calls LoadStringA rather than FormatMessage. It is a 1.14d-only helper that MWCC inlined into SErrDisplayError on the PPC side. Left under its descriptive name.
 // @corroboration Also called from Lng::FormatErrorMessageWithFallback, i.e. from D2 code outside the Storm module - the caller profile of an export.
-uint32_t __stdcall SErrGetErrorStr(DWORD dwMessageId, LPSTR szText, DWORD nBufferSize);
+uint32_t __stdcall SErrGetErrorStr(DWORD errorcode, LPSTR buffer, DWORD bufferchars);
 } // namespace Storm::Source::SErr
 namespace Storm::Source::SFile {
-// Installs the process-wide IDirectSound device used by the Storm DDA (Direct Digital Audio) streaming service: rejects NULL with SetLastError(ERROR_INVALID_PARAMETER) and otherwise stores it in g_pDirectSound. Counterpart of SFileDdaDestroy, which clears the same global.
-BOOL __stdcall SFileDdaInitialize(struct IDirectSound * lpDS);
+// Installs the process-wide IDirectSound device used by the Storm DDA (Direct Digital Audio) streaming service: rejects NULL with SetLastError(ERROR_INVALID_PARAMETER) and otherwise stores it in s_directsound. Counterpart of SFileDdaDestroy, which clears the same global.
+BOOL __stdcall SFileDdaInitialize(struct IDirectSound * directsound);
 // @oracle PPC Mac Storm 1.10b export table: SFileEnableDirectAccess
 // @oracle-basis Two independent facts. (1) The global it writes is read only inside Storm SFile: by
 // BuildDefaultOpenFlags, which turns its low bits into the open-flag word every SFileLoadFile call uses,
@@ -949,7 +949,7 @@ BOOL __stdcall SFileDdaInitialize(struct IDirectSound * lpDS);
 // @wasnamed D2GFX_SetUseDirect2
 // Enables direct (non-archive) file access. The stored value is consumed by
 // BuildDefaultOpenFlags as a bit field, so callers may pass more than 0/1.
-int32_t __stdcall SFileEnableDirectAccess(BOOL D2Ini_bUseDirect);
+int32_t __stdcall SFileEnableDirectAccess(BOOL access);
 // @oracle PPC Mac Storm 1.10b export table: SFileEnableSeekOptimization
 // @oracle-basis The global is read at exactly one site, in CheckRequests, as a pure boolean
 // gate: when it is zero the scheduler takes the first eligible request in queue order; when it is
@@ -960,7 +960,7 @@ int32_t __stdcall SFileEnableDirectAccess(BOOL D2Ini_bUseDirect);
 // that name belongs to 004164a0.
 // @wasnamed SFILE_SetAsyncThrottle
 // Enables seek-distance-ordered selection in the async request scheduler.
-void __stdcall SFileEnableSeekOptimization(BOOL bEnable);
+void __stdcall SFileEnableSeekOptimization(BOOL enable);
 // @oracle-basis PARTIAL - the old name is disproved, the new one is descriptive and deliberately makes
 // no Storm API claim. Established: this validates a FILE handle (SFILE_ValidateFileHandle), not an
 // archive handle, and bounded-copies the file record's name at +8. So SFILE_GetArchiveInfo was wrong on
@@ -973,15 +973,15 @@ void __stdcall SFileEnableSeekOptimization(BOOL bEnable);
 // @wasnamed SFILE_GetArchiveInfo
 // Copies an open file's record name (+8) into the caller's buffer, bounded by size.
 // @renamed-from SFILE_CopyFileRecordName (2026-08-28, Storm PowerPC oracle pass 4)
-// @oracle Mac PPC 1.10b Storm -- PPC export vector SFileGetFileName -> 1001bd80, 140B: NullAppFatal, SErrSetLastError, EnterCriticalSection, SStrCopy, LeaveCriticalSection. D2's own PPC binary imports SFileGetFileName by name, so D2 source calls this API; in 1.14d the only file-name getter D2 code calls is this one (D2FileGetFileSize, D2FileSeekFile, D2FileReadFile). The rival 004162a0 has zero callers and stays descriptively named as the internal alias-aware variant.
+// @oracle Mac PPC 1.10b Storm -- PPC export vector SFileGetFileName -> 1001bd80, 140B: NullAppFatal, SErrSetLastError, EnterCriticalSection, SStrCopy, LeaveCriticalSection. D2's own PPC binary imports SFileGetFileName by name, so D2 source calls this API; in 1.14d the only file-name getter D2 code calls is this one (ArchiveGetFileSize, D2FileSeekFile, D2FileReadFile). The rival 004162a0 has zero callers and stays descriptively named as the internal alias-aware variant.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-int __stdcall SFileGetFileName(struct D2MPQFileStrc * pFile, char * szText, int32_t nBufferSize);
+int __stdcall SFileGetFileName(struct FILEREC * file, char * buffer, int32_t bufferchars);
 // @blizzard SFileGetFileSize (SFILE.CPP)
-DWORD __stdcall SFileGetFileSize(struct D2MPQFileStrc * pMPQFile, LPDWORD pdwFileSizeHigh);
+DWORD __stdcall SFileGetFileSize(struct FILEREC * handle, LPDWORD filesizehigh);
 // @oracle PPC Mac Storm 1.10b export table: SFileSetAsyncBudget
 // @oracle-basis CONTRADICTION with the old name. The global is read at exactly one site, at the top of
 // SFILE_AsyncIOWorkerThread's loop:
-//     delay = 0; if (g != 0) delay = (gnSFileDataChunkSize * 1000) / g;
+//     delay = 0; if (g != 0) delay = (s_dataChunkSize * 1000) / g;
 // and the worker then refuses to start the next read until (now - lastReadTick) >= delay. That is
 // milliseconds-per-chunk = chunk_bytes * 1000 / bytes_per_second, so the value is a bytes-per-second
 // rate budget. It is a divisor in a byte-rate computation; nothing anywhere near it sets a thread
@@ -989,131 +989,131 @@ DWORD __stdcall SFileGetFileSize(struct D2MPQFileStrc * pMPQFile, LPDWORD pdwFil
 // numerator of the same expression.
 // @wasnamed SFILE_SetAsyncPriority
 // Sets the async I/O byte budget in bytes per second; the worker thread paces reads to it.
-void __stdcall SFileSetAsyncBudget(uint32_t nBudgetBytesPerSec);
+void __stdcall SFileSetAsyncBudget(uint32_t bytesPerSec);
 // @oracle Storm PPC export table, Mac PPC 1.10b Storm: "SFileSetBasePath"
 // @wasnamed SFILE_SetMaxFileHandles
 // @basis behaviour-confirmed, and a hard contradiction of the old name. The single parameter is a PATH STRING, not a handle count: it is length-checked against MAX_PATH (0x104, SetLastError(0xa1) = ERROR_BAD_PATHNAME on overflow), copied into the global base-path buffer lpFilename_00778f28, and a trailing backslash is appended if absent. An empty string clears the base path. Nothing in the body touches a handle table. Counterpart of SFileGetBasePath (004160a0).
 #if !defined(_WIN32) && D2_MAC_CARBON
-int32_t __stdcall SFileSetBasePath(const char * szText);
+int32_t __stdcall SFileSetBasePath(const char * path);
 #else
-int32_t __stdcall SFileSetBasePath(char * szText);
+int32_t __stdcall SFileSetBasePath(char * path);
 #endif
 // @oracle Storm PPC export table, Mac PPC 1.10b Storm: "SFileSetDataChunkSize"
 // @wasnamed SFILE_GetMaxFileHandles
-// @basis behaviour-confirmed, and a hard contradiction of the old name in BOTH halves. It is a setter, not a getter - it writes its argument into the global. And the value is a chunk size, not a handle count: the argument is rejected unless it is a power of two ((n-1) & n == 0), and downstream the global is used as the read granularity in SFILE_ReadFile (nChunkCount = <global>) and as a byte-rate numerator in SFILE_AsyncIOWorkerThread (<global> * 1000 / gnSFileAsyncIOPriority). A maximum-file-handle count would need neither a power-of-two constraint nor a role in the read loop. NOTE: the global itself is still named gnSFileMaxFileHandles and inherits the same error; it should read gnSFileDataChunkSize.
-void __stdcall SFileSetDataChunkSize(uint32_t nChunkSize);
+// @basis behaviour-confirmed, and a hard contradiction of the old name in BOTH halves. It is a setter, not a getter - it writes its argument into the global. And the value is a chunk size, not a handle count: the argument is rejected unless it is a power of two ((n-1) & n == 0), and downstream the global is used as the read granularity in SFILE_ReadFile (nChunkCount = <global>) and as a byte-rate numerator in SFILE_AsyncIOWorkerThread (<global> * 1000 / gnSFileAsyncIOPriority). A maximum-file-handle count would need neither a power-of-two constraint nor a role in the read loop. NOTE: the global itself is still named gnSFileMaxFileHandles and inherits the same error; it should read s_dataChunkSize.
+void __stdcall SFileSetDataChunkSize(uint32_t bytes);
 // @oracle Storm PPC export table, Mac PPC 1.10b Storm: "SFileSetFilePointer". There is no "SFileSeekFile" on the 337-name list.
 // @wasnamed SFILE_SeekFile
-// @basis behaviour-confirmed. Win32 SetFilePointer semantics exactly: (hFile, LONG lDistanceToMove, PLONG lpDistanceToMoveHigh, DWORD dwMoveMethod), returning the new position or 0xFFFFFFFF on failure, and rejecting a non-zero high dword with ERROR_INVALID_PARAMETER. Method 0/1/2 = FILE_BEGIN/FILE_CURRENT/FILE_END, applied to the MPQ file record's logical position field, and delegated straight to the Win32 SetFilePointer when the record wraps a plain OS handle (field 0x44 != -1). Also invalidates the record's cached sector on every move.
-DWORD __stdcall SFileSetFilePointer(struct D2MPQFileStrc * pMPQFile, int32_t nDistanceToMove, int * pnDistanceToMoveHigh, DWORD dwMoveMethod);
-BOOL __stdcall SFileSetIoErrorMode(int32_t nErrorMode, pfnSFileReadError pfnErrorHandler);
+// @basis behaviour-confirmed. Win32 SetFilePointer semantics exactly: (hFile, LONG lDistanceToMove, PLONG lpDistanceToMoveHigh, DWORD movemethod), returning the new position or 0xFFFFFFFF on failure, and rejecting a non-zero high dword with ERROR_INVALID_PARAMETER. Method 0/1/2 = FILE_BEGIN/FILE_CURRENT/FILE_END, applied to the MPQ file record's logical position field, and delegated straight to the Win32 SetFilePointer when the record wraps a plain OS handle (field 0x44 != -1). Also invalidates the record's cached sector on every move.
+DWORD __stdcall SFileSetFilePointer(struct FILEREC * handle, int32_t distancetomove, int * distancetomovehigh, DWORD movemethod);
+BOOL __stdcall SFileSetIoErrorMode(int32_t errormode, SFILEERRORPROC errorproc);
 // @sourcefile .\SOURCE\SFILE.CPP
 // @blizzard SFileUnloadFile (Storm 1.10b PPC)
-int32_t __stdcall SFileUnloadFile(void * pFile);
+int32_t __stdcall SFileUnloadFile(void * buffer);
 // @sourcefile .\SOURCE\SFILE.CPP
 // @blizzard SFileAuthenticateArchive (SFILE.CPP)
-int __stdcall SFileAuthenticateArchive(struct D2ArchiveStrc * pArchive, uint32_t * pdwAuthResult);
-BOOL __stdcall SFileDdaGetPos(struct D2MPQFileStrc * pFile, uint32_t * pdwCurrentPos, uint32_t * pdwEndPos);
+int __stdcall SFileAuthenticateArchive(struct ARCHIVEREC * handle, uint32_t * extendedresult);
+BOOL __stdcall SFileDdaGetPos(struct FILEREC * handle, uint32_t * position, uint32_t * maxposition);
 // @sourcefile .\SOURCE\SFILE.CPP
 // @blizzard SFileOpenFileEx (SFILE.CPP)
 #if !defined(_WIN32) && D2_MAC_CARBON
-int __stdcall SFileOpenFileEx(struct D2ArchiveStrc * pArchive, const char * szFileName, uint32_t dwFlags, void * * phFile);
+int __stdcall SFileOpenFileEx(struct ARCHIVEREC * archivehandle, const char * filename, uint32_t flags, void * * handle);
 #else
-int __stdcall SFileOpenFileEx(struct D2ArchiveStrc * pArchive, char * szFileName, uint32_t dwFlags, void * * phFile);
+int __stdcall SFileOpenFileEx(struct ARCHIVEREC * archivehandle, char * filename, uint32_t flags, void * * handle);
 #endif
 // @blizzard SFileCloseFile (SFILE.CPP)
-int __stdcall SFileCloseFile(struct D2MPQFileStrc * pMPQFile);
+int __stdcall SFileCloseFile(struct FILEREC * handle);
 // @blizzard SFileOpenFile (SFILE.CPP)
 #if !defined(_WIN32) && D2_MAC_CARBON
-int32_t __stdcall SFileOpenFile(const char * szFilename, struct D2MPQFileStrc * * ppFile);
+int32_t __stdcall SFileOpenFile(const char * filename, struct FILEREC * * handle);
 #else
-int32_t __stdcall SFileOpenFile(char * szFilename, struct D2MPQFileStrc * * ppFile);
+int32_t __stdcall SFileOpenFile(char * filename, struct FILEREC * * handle);
 #endif
 // @blizzard SFileCloseArchive (SFILE.CPP)
-int __stdcall SFileCloseArchive(struct D2ArchiveStrc * pArchive);
-// Shuts down async I/O subsystem by setting gbSFileAsyncIOShutdown shutdown flag, waiting for gpCurrentAsyncIORequest to finish (10ms polling, timeout when worker thread dies), then iterating gSFileStreamRecordList.pNext linked list to unlink, decrement refcount, and free all pending async file requests. Frees file record data when refcount hits zero.
+int __stdcall SFileCloseArchive(struct ARCHIVEREC * handle);
+// Shuts down async I/O subsystem by setting s_closingDirectSound shutdown flag, waiting for s_cdrequest to finish (10ms polling, timeout when worker thread dies), then iterating s_streamlist.pNext linked list to unlink, decrement refcount, and free all pending async file requests. Frees file record data when refcount hits zero.
 BOOL __stdcall SFileDdaDestroy();
 // Cancels async request without returning status. Validates handle (sets ERROR_INVALID_PARAMETER if zero), then calls SFILE_CancelAsyncRequest(param1, 0). Called by Free to silently cancel pending I/O during cleanup.
 void __stdcall CancelAsyncRequestNoReturn(void * nAsyncHandle);
-// Cancels all async I/O requests for a file handle. Validates handle, iterates gSFileStreamRecordList.pNext list, cancels any matching requests (including gpCurrentAsyncIORequest if active), unlinks from queue, decrements refcount, and frees when refcount hits zero. Clears file handle's async flag (offset 0x134). Returns 1 on success, 0 if handle invalid.
-BOOL __stdcall SFileDdaEnd(struct D2MPQFileStrc * hFile);
-// Re-prioritises the queued Storm reads into pReadBuffer: SetRequestUrgentByBuffer(pReadBuffer, nPriority > 0), then signals ghAsyncIOEvent if nPriority > 0. SetLastError(0x57) on a NULL buffer. Fog AsyncData passes D2AsyncData_Line0x128.pReadBuffer (+0x3c).
+// Cancels all async I/O requests for a file handle. Validates handle, iterates s_streamlist.pNext list, cancels any matching requests (including s_cdrequest if active), unlinks from queue, decrements refcount, and frees when refcount hits zero. Clears file handle's async flag (offset 0x134). Returns 1 on success, 0 if handle invalid.
+BOOL __stdcall SFileDdaEnd(struct FILEREC * handle);
+// Re-prioritises the queued Storm reads into pReadBuffer: SetRequestUrgentByBuffer(pReadBuffer, nPriority > 0), then signals s_cdevent if nPriority > 0. SetLastError(0x57) on a NULL buffer. Fog AsyncData passes D2AsyncData_Line0x128.ptBuffer (+0x3c).
 void __stdcall SetRequestPriorityByBuffer(void * pReadBuffer, int nPriority);
 // Synchronous or async file read from Storm archive - handles large files with chunked I/O
 // @blizzard SFileReadFileEx2 (Storm 1.10b PPC)
-int __stdcall SFileReadFileEx2(struct D2MPQFileStrc * pFileHandle, void * pOutputBuffer, uint32_t nBytesToRead, uint32_t * pBytesRead, LPOVERLAPPED lpOverlapped, int dwReadFlags, struct D2StormAsyncCompletionStrc * pCompletion);
+int __stdcall SFileReadFileEx2(struct FILEREC * handle, void * buffer, uint32_t bytestoread, uint32_t * bytesread, LPOVERLAPPED overlapped, int overlappedpriority, struct TASYNCPARAMBLOCK * asyncparam);
 // @blizzard SFileReadFile (SFILE.CPP)
-int __stdcall SFileReadFile(struct D2MPQFileStrc * pMPQFile, void * pOutputBuffer, uint32_t nBytesToRead, uint32_t * pnSize, LPOVERLAPPED pAsyncReadCtx);
+int __stdcall SFileReadFile(struct FILEREC * handle, void * buffer, uint32_t bytestoread, uint32_t * bytesread, LPOVERLAPPED overlapped);
 // Open wave file as audio stream from MPQ archive. Parses RIFF/WAVE headers, allocates audio buffer, initializes DirectSound stream with frequency/channels settings. Starts async IO thread. Returns 1 on success, 0 on failure.
 // @sourcefile .\SOURCE\SFILE.CPP
-BOOL __stdcall SFileDdaBeginEx(struct D2MPQFileStrc * hFile, uint32_t dwBufferBytes, uint32_t dwFlags, uint32_t dwInitialPos, int32_t lVolume, int32_t lPan, struct IDirectSoundBuffer * lpDSB);
+BOOL __stdcall SFileDdaBeginEx(struct FILEREC * handle, uint32_t buffersize, uint32_t flags, uint32_t offset, int32_t volume, int32_t pan, struct IDirectSoundBuffer * soundbuffer);
 // @oracle Storm PPC export table, Mac PPC 1.10b Storm: "SFileLoadFile"
 // @wasnamed SFILE_LoadFileToMemory
-// @basis behaviour-confirmed as part of a three-way arity lock. The real API has exactly one 5/7/8-parameter family: SFileLoadFile(filename, buffer, bytes, extrabytes, callback) = 5, SFileLoadFileEx(archive, filename, buffer, bytes, extrabytes, flags, callback) = 7, SFileLoadFileEx2(... , readflags) = 8. This is the 5-parameter member; it forwards to the 8-parameter worker with archive = NULL, flags = BuildDefaultOpenFlags() and readflags = 0, which is exactly the set of defaults the 5-parameter signature implies. Note its first parameter is the FILENAME - it is currently mistyped D2ArchiveStrc *, and lands in the worker's filename slot.
+// @basis behaviour-confirmed as part of a three-way arity lock. The real API has exactly one 5/7/8-parameter family: SFileLoadFile(filename, buffer, bytes, extrabytes, callback) = 5, SFileLoadFileEx(archive, filename, buffer, bytes, extrabytes, flags, callback) = 7, SFileLoadFileEx2(... , readflags) = 8. This is the 5-parameter member; it forwards to the 8-parameter worker with archive = NULL, flags = BuildDefaultOpenFlags() and readflags = 0, which is exactly the set of defaults the 5-parameter signature implies. Note its first parameter is the FILENAME - it is currently mistyped ARCHIVEREC *, and lands in the worker's filename slot.
 // @seealso SFileLoadFileEx 0041b680, SFileLoadFileEx2 0041af60
 #if !defined(_WIN32) && D2_MAC_CARBON
-uint32_t __stdcall SFileLoadFile(const char * pArchive, void * * ppOutBuffer, DWORD * pdwOutSize, uint32_t nSize, LPOVERLAPPED nReadCtx);
+uint32_t __stdcall SFileLoadFile(const char * filename, void * * buffer, DWORD * bytes, uint32_t extraBytes, LPOVERLAPPED overlapped);
 #else
-uint32_t __stdcall SFileLoadFile(char * pArchive, void * * ppOutBuffer, DWORD * pdwOutSize, uint32_t nSize, LPOVERLAPPED nReadCtx);
+uint32_t __stdcall SFileLoadFile(char * filename, void * * buffer, DWORD * bytes, uint32_t extraBytes, LPOVERLAPPED overlapped);
 #endif
 // @oracle Storm PPC export table, Mac PPC 1.10b Storm: "SFileLoadFileEx"
 // @wasnamed SFILE_LoadFileToMemory2
 // @basis behaviour-confirmed as part of a three-way arity lock. 7 parameters, positionally identical to SFileLoadFileEx(archive, filename, buffer, bytes, extrabytes, flags, callback); the body forwards them unchanged to the 8-parameter worker with readflags = 0, which is exactly what distinguishes Ex from Ex2.
 // @seealso SFileLoadFile 0041b650, SFileLoadFileEx2 0041af60
 #if !defined(_WIN32) && D2_MAC_CARBON
-uint32_t __stdcall SFileLoadFileEx(struct D2ArchiveStrc * pArchive, const char * pFileHandle, void * * ppOutBuffer, DWORD * pdwOutSize, uint32_t nExtraPadBytes, uint32_t nSearchScope, LPOVERLAPPED nReadCtx);
+uint32_t __stdcall SFileLoadFileEx(struct ARCHIVEREC * archive, const char * filename, void * * buffer, DWORD * bytes, uint32_t extraBytes, uint32_t flags, LPOVERLAPPED overlapped);
 #else
-uint32_t __stdcall SFileLoadFileEx(struct D2ArchiveStrc * pArchive, char * pFileHandle, void * * ppOutBuffer, DWORD * pdwOutSize, uint32_t nExtraPadBytes, uint32_t nSearchScope, LPOVERLAPPED nReadCtx);
+uint32_t __stdcall SFileLoadFileEx(struct ARCHIVEREC * archive, char * filename, void * * buffer, DWORD * bytes, uint32_t extraBytes, uint32_t flags, LPOVERLAPPED overlapped);
 #endif
 // @sourcefile .\SOURCE\SFILE.CPP
 // @blizzard SFileOpenArchive (SFILE.CPP)
 #if !defined(_WIN32) && D2_MAC_CARBON
-int __stdcall SFileOpenArchive(const char * szArchiveName, uint32_t nPriority, uint32_t nFlags, struct D2ArchiveStrc * * ppArchive);
+int __stdcall SFileOpenArchive(const char * archivename, uint32_t priority, uint32_t flags, struct ARCHIVEREC * * handle);
 #else
-int __stdcall SFileOpenArchive(char * szArchiveName, uint32_t nPriority, uint32_t nFlags, struct D2ArchiveStrc * * ppArchive);
+int __stdcall SFileOpenArchive(char * archivename, uint32_t priority, uint32_t flags, struct ARCHIVEREC * * handle);
 #endif
 } // namespace Storm::Source::SFile
 namespace Storm::Source::SLog {
 // @blizzard SLogClose (SLOG.CPP)
-void __stdcall SLogClose(uint32_t nHandle);
+void __stdcall SLogClose(uint32_t log);
 // @blizzard SLogCreate (SLOG.CPP)
-BOOL __stdcall SLogCreate(LPCSTR szFileName, uint32_t dwUnused, int * pnHandleOut);
-// Adds nDelta to the log's indent (D2SLogStrc.nIndent) and returns the previous indent; 0 if nHandle has no log.
+BOOL __stdcall SLogCreate(LPCSTR filename, uint32_t flags, int * log);
+// Adds deltaIndent to the log's indent (LOG.indent) and returns the previous indent; 0 if log has no log.
 // Provenance: 1.14d asm 00420120 (LockLog, [ctx+0x14] += delta); caller LogIndent.
-int32_t __stdcall SLogSetIndent(uint32_t nHandle, int32_t nDelta);
+int32_t __stdcall SLogSetIndent(uint32_t log, int32_t deltaIndent);
 // @blizzard SLogWrite (SLOG.CPP)
 #if !defined(_WIN32) && D2_MAC_CARBON
-void SLogWrite(uint32_t nHandle, const char * szFormat, ...);
+void SLogWrite(uint32_t log, const char * format, ...);
 #else
-void SLogWrite(uint32_t nHandle, char * szFormat, ...);
+void SLogWrite(uint32_t log, char * format, ...);
 #endif
 } // namespace Storm::Source::SLog
 namespace Storm::Source::SMem {
 // Frees p as Game.exe's global operator delete (004053f0) does: SMemFree with the delete source tag, null ignored.
 // Other compilers keep the C runtime's operator delete, so Storm and D2Hell free their blocks through this there.
 inline void OperatorDeleteShim(void * p);
-int32_t __stdcall SMemFindNextBlock(HSHEAP nHeapId, uint8_t * pPrevBlock, uint8_t * * ppOutBlock, int * pnInfo);
-int32_t __stdcall SMemFindNextHeap(HSHEAP nCurHeapId, HSHEAP * pnNextHeapId, struct SMemHeapDetailsStrc * pHeapDetails);
+int32_t __stdcall SMemFindNextBlock(HSHEAP heap, uint8_t * prevblock, uint8_t * * nextblock, int * details);
+int32_t __stdcall SMemFindNextHeap(HSHEAP prevheap, HSHEAP * nextheap, struct SMEMHEAPDETAILS * details);
 #if !defined(_WIN32) && D2_MAC_CARBON
-BOOL __stdcall SMemFree(void * pObject, const char * szFile, int32_t nLine, DWORD dwFlags);
+BOOL __stdcall SMemFree(void * ptr, const char * filename, int32_t linenumber, DWORD flags);
 #else
 // A Storm export with C linkage, as STORM.H declares it: under /EHsc VC8 then knows it cannot
 // throw, so ~BigData (00421d80) keeps one EH state around the inline frees, as 1.14d does.
-extern "C" BOOL __stdcall SMemFree(void * pObject, char * szFile, int32_t nLine, DWORD dwFlags);
+extern "C" BOOL __stdcall SMemFree(void * ptr, char * filename, int32_t linenumber, DWORD flags);
 #endif
-HSHEAP __stdcall SMemGetHeapByCaller(char * pszName, uint32_t dwHashSeed);
+HSHEAP __stdcall SMemGetHeapByCaller(char * filename, uint32_t linenumber);
 #if !defined(_WIN32) && D2_MAC_CARBON
-void * __stdcall SMemAlloc(uint32_t nSize, const char * szFile, uint32_t nLine, uint32_t nFlags);
+void * __stdcall SMemAlloc(uint32_t bytes, const char * filename, uint32_t linenumber, uint32_t flags);
 #else
 // C linkage, as STORM.H declares the Storm exports: under /EHsc VC8 then knows the call cannot
 // throw, and drops the EH states around the Storm containers' inline allocations.
-extern "C" void * __stdcall SMemAlloc(uint32_t nSize, char * szFile, uint32_t nLine, uint32_t nFlags);
+extern "C" void * __stdcall SMemAlloc(uint32_t bytes, char * filename, uint32_t linenumber, uint32_t flags);
 #endif
 // @blizzard SMemReAlloc (Storm assert string)
 #if !defined(_WIN32) && D2_MAC_CARBON
-void * __stdcall SMemReAlloc(void * pBlock, uint32_t nSize, const char * szSourceFile, int32_t nSourceLine, uint32_t dwFlags);
+void * __stdcall SMemReAlloc(void * ptr, uint32_t bytes, const char * filename, int32_t linenumber, uint32_t flags);
 #else
-extern "C" void * __stdcall SMemReAlloc(void * pBlock, uint32_t nSize, char * szSourceFile, int32_t nSourceLine, uint32_t dwFlags);
+extern "C" void * __stdcall SMemReAlloc(void * ptr, uint32_t bytes, char * filename, int32_t linenumber, uint32_t flags);
 #endif
 // Compares two memory blocks (Storm's memcmp).
 // Name from the PowerPC 1.13c Storm traceback table (exported SMemCmp @10025840, one run with SMemZero/Move/Fill/Copy).
@@ -1133,9 +1133,9 @@ namespace Storm::Source::SReg {
 // Storm module with its own nine exported symbols; nothing in this family belongs to the string module.
 // The SReg block occupies 00414930-0041513f, contiguous, between SStr and SFile.
 #if !defined(_WIN32) && D2_MAC_CARBON
-BOOL __stdcall SRegDeleteValue(const char * pszSubKey, LPCSTR szValueName, DWORD byFlags);
+BOOL __stdcall SRegDeleteValue(const char * keyname, LPCSTR valuename, DWORD flags);
 #else
-BOOL __stdcall SRegDeleteValue(char * pszSubKey, LPCSTR szValueName, DWORD byFlags);
+BOOL __stdcall SRegDeleteValue(char * keyname, LPCSTR valuename, DWORD flags);
 #endif
 // @oracle Storm PPC export table, Mac PPC 1.10b Storm: "SRegLoadData"
 // @wasnamed SSTR_RegistryReadValueEx
@@ -1143,7 +1143,7 @@ BOOL __stdcall SRegDeleteValue(char * pszSubKey, LPCSTR szValueName, DWORD byFla
 // @namespace-fix moved from Storm::Source::SSTR to Storm::Source::SReg. SReg is a separate
 // Storm module with its own nine exported symbols; nothing in this family belongs to the string module.
 // The SReg block occupies 00414930-0041513f, contiguous, between SStr and SFile.
-int32_t __stdcall SRegLoadData(char * pszSubKey, char * szValueName, int32_t nFlags, LPBYTE pbData, DWORD dwBufSize, LPDWORD pdwDataLen);
+int32_t __stdcall SRegLoadData(char * keyname, char * valuename, int32_t flags, LPBYTE buffer, DWORD buffersize, LPDWORD bytesread);
 // @oracle Storm PPC export table, Mac PPC 1.10b Storm: "SRegLoadString"
 // @wasnamed REGISTRY_ReadStringKeyToAndSeveItToPointer
 // @basis behaviour-confirmed. 5 params (keyname, valuename, flags, char *buffer, DWORD buffersize). After the worker read it branches on the returned REG type: type 1 (REG_SZ) NUL-terminates at min(len, size-1); type 4 (REG_DWORD) wsprintfA's the integer into the caller's char buffer. Producing a string from either stored type is the defining behaviour of SRegLoadString.
@@ -1151,9 +1151,9 @@ int32_t __stdcall SRegLoadData(char * pszSubKey, char * szValueName, int32_t nFl
 // Storm module with its own nine exported symbols; nothing in this family belongs to the string module.
 // The SReg block occupies 00414930-0041513f, contiguous, between SStr and SFile.
 #if !defined(_WIN32) && D2_MAC_CARBON
-BOOL __stdcall SRegLoadString(const char * szSubKey, const char * szValueName, int32_t nFlags, LPSTR szOutBuf, DWORD dwOutBufSize);
+BOOL __stdcall SRegLoadString(const char * keyname, const char * valuename, int32_t flags, LPSTR buffer, DWORD buffersize);
 #else
-BOOL __stdcall SRegLoadString(char * szSubKey, char * szValueName, int32_t nFlags, LPSTR szOutBuf, DWORD dwOutBufSize);
+BOOL __stdcall SRegLoadString(char * keyname, char * valuename, int32_t flags, LPSTR buffer, DWORD buffersize);
 #endif
 // @oracle Storm PPC export table, Mac PPC 1.10b Storm: "SRegLoadValue". Also one of the SReg names the PPC Diablo_II binary imports by name.
 // @wasnamed REGISTRY_ReadIntKeyToAndSaveItToPointer
@@ -1164,7 +1164,7 @@ BOOL __stdcall SRegLoadString(char * szSubKey, char * szValueName, int32_t nFlag
 #if !defined(_WIN32) && D2_MAC_CARBON
 BOOL __stdcall SRegLoadValue(const char * pTree, const char * pKey, int32_t byFlags, int32_t * pnOut);
 #else
-BOOL __stdcall SRegLoadValue(char * pTree, char * pKey, uint8_t byFlags, int32_t * pnOut);
+BOOL __stdcall SRegLoadValue(char * keyname, char * valuename, uint8_t flags, int32_t * value);
 #endif
 // @oracle Storm PPC export table, Mac PPC 1.10b Storm: "SRegSaveData"
 // @wasnamed RegStoringKeysConfiguration
@@ -1172,35 +1172,35 @@ BOOL __stdcall SRegLoadValue(char * pTree, char * pKey, uint8_t byFlags, int32_t
 // @namespace-fix moved from Storm::Source::SSTR to Storm::Source::SReg. SReg is a separate
 // Storm module with its own nine exported symbols; nothing in this family belongs to the string module.
 // The SReg block occupies 00414930-0041513f, contiguous, between SStr and SFile.
-BOOL __stdcall SRegSaveData(char * pszSubKey, LPCSTR szValueName, uint32_t nFlags, BYTE * pbData, DWORD dwDataLen);
+BOOL __stdcall SRegSaveData(char * keyname, LPCSTR valuename, uint32_t flags, BYTE * data, DWORD databytes);
 // @oracle Storm PPC export table, Mac PPC 1.10b Storm: "SRegSaveString"
 // @wasnamed REGISTRY_SaveStringKey
 // @basis behaviour-confirmed. 4 params (keyname, valuename, flags, const char *string); calls the RegSetValueExA worker at 00414c70 with a hardcoded REG type 1 (REG_SZ) and a length of strlen(string)+1.
 // @namespace-fix moved from Storm::Source::SSTR to Storm::Source::SReg. SReg is a separate
 // Storm module with its own nine exported symbols; nothing in this family belongs to the string module.
 // The SReg block occupies 00414930-0041513f, contiguous, between SStr and SFile.
-BOOL __stdcall SRegSaveString(char * pszSubKey, LPCSTR szValueName, int32_t nFlags, char * pszValue);
+BOOL __stdcall SRegSaveString(char * keyname, LPCSTR valuename, int32_t flags, char * string);
 // @oracle Storm PPC export table, Mac PPC 1.10b Storm: "SRegSaveValue"
 // @wasnamed REGISTRY_SaveIntKey
 // @basis behaviour-confirmed. 4 params (keyname, valuename, flags, DWORD value); calls the RegSetValueExA worker at 00414c70 with a hardcoded REG type 4 (REG_DWORD) and a length of 4, taking the address of its own by-value argument.
 // @namespace-fix moved from Storm::Source::SSTR to Storm::Source::SReg. SReg is a separate
 // Storm module with its own nine exported symbols; nothing in this family belongs to the string module.
 // The SReg block occupies 00414930-0041513f, contiguous, between SStr and SFile.
-BOOL __stdcall SRegSaveValue(char * szRegistry, LPCSTR szRegistryKey, int32_t nFlags, int32_t nValue);
+BOOL __stdcall SRegSaveValue(char * keyname, LPCSTR valuename, int32_t flags, int32_t value);
 } // namespace Storm::Source::SReg
 namespace Storm::Source::SSignature {
 // Storm SBig SHA-1 implementation - init, update, and finalize functions
 // @oracle 2026-08-28 pass 5. Oracle: Mac PPC 1.10b Storm.
 // Was SBIG_SHA1Init. Oracle ".Initialize__4Sha1Fv" @100a2e60. Basis: both take only 'this'; both write count[0]=count[1]=0 then the five SHA-1 IV words 0x67452301, 0xefcdab89, 0x98badcfe, 0x10325476, 0xc3d2e1f0 at +8..+0x18 (the PPC builds the same five constants with lis/addi pairs). SHA-1 confirmed by constant, not by name.
-void __fastcall Sha1Init(struct D2Sha1ContextStrc * pCtx);
+void __fastcall Sha1Init(struct Sha1 * pCtx);
 // Storm SBig SHA-1 implementation - init, update, and finalize functions
 // @oracle 2026-08-28 pass 5. Oracle: Mac PPC 1.10b Storm.
 // Was SBIG_SHA1Update. Oracle ".Append__4Sha1FPCvUl" @100a2c10 = Append(const void*, unsigned long). Basis: this+2 args in both; sole callee is Sha1Pump / Sha1::Pump in both; both update a 64-bit bit counter by (len<<3) with carry before buffering.
-void __thiscall Sha1Append(struct D2Sha1ContextStrc * pCtx, uint8_t * pData, uint32_t nLen);
+void __thiscall Sha1Append(struct Sha1 * pCtx, uint8_t * pData, uint32_t nLen);
 // Storm SBig SHA-1 implementation - init, update, and finalize functions
 // @oracle 2026-08-28 pass 5. Oracle: Mac PPC 1.10b Storm.
 // Was SBIG_SHA1Final. Oracle ".Finalize__4Sha1FPUc" @100a2ae0 = Finalize(unsigned char*). Basis: this+1 arg in both; sole callee is Sha1Append / Sha1::Append in both; both emit the 8-byte big-endian bit length and then the 5 state words.
-void __thiscall Sha1Finalize(struct D2Sha1ContextStrc * pCtx, uint8_t * pDigest);
+void __thiscall Sha1Finalize(struct Sha1 * pCtx, uint8_t * pDigest);
 } // namespace Storm::Source::SSignature
 namespace Storm::Source::SSTR {
 // @oracle PPC Mac Storm 1.10b export table (337 named TVector symbols), the authoritative Storm API.
@@ -1213,9 +1213,9 @@ namespace Storm::Source::SSTR {
 // @sourcefile-storm .\SOURCE\SSTR.CPP  (first-party: SStrDup's own SMemAlloc call site names it)
 // @wasnamed STRING_CutStringBeginingTillFoundString
 #if !defined(_WIN32) && D2_MAC_CARBON
-char * __stdcall SStrChr(const char * szText, char cTarget);
+char * __stdcall SStrChr(const char * string, char ch);
 #else
-char * __stdcall SStrChr(char * szText, char cTarget);
+char * __stdcall SStrChr(char * string, char ch);
 #endif
 // @oracle PPC Mac Storm 1.10b export table (337 named TVector symbols), the authoritative Storm API.
 // @oracle-signature SStrChrR(const char *, char)
@@ -1225,9 +1225,9 @@ char * __stdcall SStrChr(char * szText, char cTarget);
 // @sourcefile-storm .\SOURCE\SSTR.CPP  (first-party: SStrDup's own SMemAlloc call site names it)
 // @wasnamed SSTR_FindLastChar
 #if !defined(_WIN32) && D2_MAC_CARBON
-char * __stdcall SStrChrR(const char * szText, char cTarget);
+char * __stdcall SStrChrR(const char * string, char ch);
 #else
-char * __stdcall SStrChrR(char * szText, char cTarget);
+char * __stdcall SStrChrR(char * string, char ch);
 #endif
 // @oracle PPC Mac Storm 1.10b export table (337 named TVector symbols), the authoritative Storm API.
 // @oracle-signature SStrCmp(const char *, const char *, unsigned long)
@@ -1236,9 +1236,9 @@ char * __stdcall SStrChrR(char * szText, char cTarget);
 // @sourcefile-storm .\SOURCE\SSTR.CPP  (first-party: SStrDup's own SMemAlloc call site names it)
 // @wasnamed STRING_CompareTwoStringCaseSensitive
 #if !defined(_WIN32) && D2_MAC_CARBON
-int32_t __stdcall SStrCmp(const char * str_1, const char * str_2, uint32_t nMaxCount);
+int32_t __stdcall SStrCmp(const char * string1, const char * string2, uint32_t maxchars);
 #else
-int32_t __stdcall SStrCmp(char * str_1, char * str_2, uint32_t nMaxCount);
+int32_t __stdcall SStrCmp(char * string1, char * string2, uint32_t maxchars);
 #endif
 // @oracle PPC Mac Storm 1.10b export table (337 named TVector symbols), the authoritative Storm API.
 // @oracle-signature SStrCmpI(const char *, const char *, unsigned long)
@@ -1246,9 +1246,9 @@ int32_t __stdcall SStrCmp(char * str_1, char * str_2, uint32_t nMaxCount);
 // @sourcefile-storm .\SOURCE\SSTR.CPP  (first-party: SStrDup's own SMemAlloc call site names it)
 // @wasnamed STRING_CompareTwoStringNoCaseSensitive
 #if !defined(_WIN32) && D2_MAC_CARBON
-int32_t __stdcall SStrCmpI(const char * str_1, const char * str_2, uint32_t nMaxCount);
+int32_t __stdcall SStrCmpI(const char * string1, const char * string2, uint32_t maxchars);
 #else
-int32_t __stdcall SStrCmpI(char * str_1, char * str_2, uint32_t nMaxCount);
+int32_t __stdcall SStrCmpI(char * string1, char * string2, uint32_t maxchars);
 #endif
 // @oracle PPC Mac Storm 1.10b export table (337 named TVector symbols), the authoritative Storm API.
 // @oracle-signature SStrCopy(char *, const char *, unsigned long)
@@ -1258,9 +1258,9 @@ int32_t __stdcall SStrCmpI(char * str_1, char * str_2, uint32_t nMaxCount);
 // @sourcefile-storm .\SOURCE\SSTR.CPP  (first-party: SStrDup's own SMemAlloc call site names it)
 // @wasnamed STRING_CopyStringWithSetLength
 #if !defined(_WIN32) && D2_MAC_CARBON
-uint32_t __stdcall SStrCopy(char * szBufferOutput, const char * szBufferInput, int32_t nBufferOutputLength);
+uint32_t __stdcall SStrCopy(char * dest, const char * source, int32_t destsize);
 #else
-uint32_t __stdcall SStrCopy(char * szBufferOutput, char * szBufferInput, int32_t nBufferOutputLength);
+uint32_t __stdcall SStrCopy(char * dest, char * source, int32_t destsize);
 #endif
 // @oracle PPC Mac Storm 1.10b export table (337 named TVector symbols), the authoritative Storm API.
 // @oracle-signature SStrLen(const char *)
@@ -1268,9 +1268,9 @@ uint32_t __stdcall SStrCopy(char * szBufferOutput, char * szBufferInput, int32_t
 // @sourcefile-storm .\SOURCE\SSTR.CPP  (first-party: SStrDup's own SMemAlloc call site names it)
 // @wasnamed GetStringLength
 #if !defined(_WIN32) && D2_MAC_CARBON
-uint32_t __stdcall SStrLen(const char * szText);
+uint32_t __stdcall SStrLen(const char * string);
 #else
-uint32_t __stdcall SStrLen(char * szText);
+uint32_t __stdcall SStrLen(char * string);
 #endif
 // @oracle PPC Mac Storm 1.10b export table (337 named TVector symbols), the authoritative Storm API.
 // @oracle-signature SStrPack(char *, const char *, unsigned long)
@@ -1280,9 +1280,9 @@ uint32_t __stdcall SStrLen(char * szText);
 // @sourcefile-storm .\SOURCE\SSTR.CPP  (first-party: SStrDup's own SMemAlloc call site names it)
 // @wasnamed SSTR_AppendStringOptimized
 #if !defined(_WIN32) && D2_MAC_CARBON
-uint32_t __stdcall SStrPack(LPSTR szText, const char * szSource, uint32_t nBufferLength);
+uint32_t __stdcall SStrPack(LPSTR dest, const char * source, uint32_t destsize);
 #else
-uint32_t __stdcall SStrPack(LPSTR szText, char * szSource, uint32_t nBufferLength);
+uint32_t __stdcall SStrPack(LPSTR dest, char * source, uint32_t destsize);
 #endif
 // @oracle PPC Mac Storm 1.10b export table (337 named TVector symbols), the authoritative Storm API.
 // @oracle-signature SStrPrintf(char *, unsigned long, const char *, ...)
@@ -1292,9 +1292,9 @@ uint32_t __stdcall SStrPack(LPSTR szText, char * szSource, uint32_t nBufferLengt
 // @sourcefile-storm .\SOURCE\SSTR.CPP  (first-party: SStrDup's own SMemAlloc call site names it)
 // @wasnamed STRING_printfToPointer
 #if !defined(_WIN32) && D2_MAC_CARBON
-uint32_t SStrPrintf(char * szOutput, uint32_t nSize, const char * Format, ...);
+uint32_t SStrPrintf(char * dest, uint32_t maxchars, const char * format, ...);
 #else
-uint32_t SStrPrintf(char * szOutput, uint32_t nSize, char * Format, ...);
+uint32_t SStrPrintf(char * dest, uint32_t maxchars, char * format, ...);
 #endif
 // @oracle PPC Mac Storm 1.10b export table (337 named TVector symbols), the authoritative Storm API.
 // @oracle-signature SStrVPrintf(char *, unsigned long, const char *, char *)
@@ -1303,9 +1303,9 @@ uint32_t SStrPrintf(char * szOutput, uint32_t nSize, char * Format, ...);
 // @sourcefile-storm .\SOURCE\SSTR.CPP  (first-party: SStrDup's own SMemAlloc call site names it)
 // @wasnamed SSTR_Vsnprintf
 #if !defined(_WIN32) && D2_MAC_CARBON
-uint32_t SStrVPrintf(char * szOutput, uint32_t nSize, const char * szFormatString, va_list vaArgs);
+uint32_t SStrVPrintf(char * dest, uint32_t maxchars, const char * format, va_list arglist);
 #else
-uint32_t SStrVPrintf(char * szOutput, uint32_t nSize, char * szFormatString, va_list vaArgs);
+uint32_t SStrVPrintf(char * dest, uint32_t maxchars, char * format, va_list arglist);
 #endif
 // @oracle PPC Mac Storm 1.10b export table (337 named TVector symbols), the authoritative Storm API.
 // @oracle-signature SStrTokenize(const char **, char *, unsigned long, const char *, int *)
@@ -1316,12 +1316,12 @@ uint32_t SStrVPrintf(char * szOutput, uint32_t nSize, char * szFormatString, va_
 // @sourcefile-storm .\SOURCE\SSTR.CPP  (first-party: SStrDup's own SMemAlloc call site names it)
 // @wasnamed SSTR_ExtractQuotedToken
 #if !defined(_WIN32) && D2_MAC_CARBON
-void __stdcall SStrTokenize(char * * ppszCursor, char * szTokenOut, uint32_t nMaxLen, const char * szDelimiters, uint32_t * pbWasQuoted);
+void __stdcall SStrTokenize(char * * string, char * buffer, uint32_t bufferchars, const char * whitespace, uint32_t * quoted);
 #else
-void __stdcall SStrTokenize(char * * ppszCursor, char * szTokenOut, uint32_t nMaxLen, char * szDelimiters, uint32_t * pbWasQuoted);
+void __stdcall SStrTokenize(char * * string, char * buffer, uint32_t bufferchars, char * whitespace, uint32_t * quoted);
 #endif
 // @blizzard SStrHash (SSTR.CPP)
-uint32_t __stdcall SStrHash(char * pszText, uint8_t bCaseSensitive, uint32_t nSeed);
+uint32_t __stdcall SStrHash(char * string, uint8_t flags, uint32_t seed);
 // @oracle PPC Mac Storm 1.10b export table (337 named TVector symbols), the authoritative Storm API.
 // @oracle-signature SStrHashHT(const char *)
 // @oracle-basis One parameter, and the only one-argument hash in the module (SStrHash takes three, SStrHash64 four).
@@ -1330,15 +1330,15 @@ uint32_t __stdcall SStrHash(char * pszText, uint8_t bCaseSensitive, uint32_t nSe
 // Then it defers to the module's Jenkins hash with seed 0.
 // @sourcefile-storm .\SOURCE\SSTR.CPP  (first-party: SStrDup's own SMemAlloc call site names it)
 // @wasnamed SSTR_HashStringCaseInsensitive
-int __stdcall SStrHashHT(uint8_t * pszText);
+int __stdcall SStrHashHT(uint8_t * string);
 // @renamed-from thunk___strupr (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC export vector SStrUpper__FPc -> 10047a10 is a 28-byte thunk whose only bl is ._strupr: no NULL guard, no SErrSetLastError, none of SSTR's house style. 1.14d 004141e0 is the same 19-byte bare thunk to __strupr. The shape that made passes 2 and 3 withhold is the shape the real export has.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-void __stdcall SStrUpper(char * szText);
+void __stdcall SStrUpper(char * string);
 // @renamed-from thunk___strlwr (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm -- PPC export vector SStrLower__FPc -> 100479c0 is a 28-byte thunk whose only bl is ._strlwr. 1.14d 00414200 is the same 19-byte bare thunk to __strlwr.
 // @oracle-note Real Storm export name, present in the 337-name TVector export table at 100cbc34-100ce064.
-void __stdcall SStrLower(char * szText);
+void __stdcall SStrLower(char * string);
 // @oracle PPC Mac Storm 1.10b export table (337 named TVector symbols), the authoritative Storm API.
 // @oracle-signature SStrDup(const char *)
 // @oracle-basis One parameter. NULL guard, SStrLen, SMemAlloc(len+1, ".\\SOURCE\\SSTR.CPP", 0x1f2, 0), memcpy, return
@@ -1350,7 +1350,7 @@ char * __stdcall SStrDup(const char * szText);
 #else
 char * __stdcall SStrDup(char * szText);
 #endif
-int __stdcall SUniConvertUTF16to8(uint8_t * pbUTF8, int nOutMaxChars, uint16_t * pszUTF16Out, int nInBytes, int * pnCharsWritten, int * pnBytesRead);
+int __stdcall SUniConvertUTF16to8(uint8_t * dst, int dstMaxChars, uint16_t * src, int srcMaxChars, int * dstChars, int * srcChars);
 // The source length and consumption count UTF-8 bytes. Output capacity and written length count WCHAR units. Success writes and counts the terminating NUL and leaves the source cursor at it. Returns zero after writing NUL, one when the output lacks room, or a negative value for an input failure.
 int __stdcall Utf8ToUTF16(WCHAR * pszUTF16Out, int nOutMaxCodeUnits, uint8_t * pbUTF8In, int nInBytes, int * pnCodeUnitsWritten, int * pnBytesRead);
 int __stdcall TransTblLatin1ToUnicode(uint16_t * dest, uint8_t * src, int count);
@@ -1360,37 +1360,37 @@ BOOL __stdcall SetSystemOption(uint32_t nOptionId, uint32_t * pValue, int32_t nV
 } // namespace Storm::Source::SSystem
 #ifndef RECON_FPTD_pfnSEvtHandler
 #define RECON_FPTD_pfnSEvtHandler
-typedef void (__stdcall *pfnSEvtHandler)(void * pData);
+typedef void (__stdcall *SEVTHANDLER)(void * pData);
 #endif
-namespace Storm::WindowHandle {
+namespace Storm::Source::SMsg {
 // @blizzard SMsgPopRegisterState (SMSG.CPP)
-int __stdcall SMsgPopRegisterState(HWND hWnd);
+int __stdcall SMsgPopRegisterState(HWND window);
 // @blizzard SMsgPushRegisterState (SMSG.CPP)
-uint32_t __stdcall SMsgPushRegisterState(HWND nSubId);
+uint32_t __stdcall SMsgPushRegisterState(HWND window);
 // @blizzard SMsgDispatchMessage (SMSG.CPP)
-BOOL __stdcall SMsgDispatchMessage(HWND handle, UINT uMsg, WPARAM nWParam, LPARAM dwLParam, BOOL * pbHandled, LRESULT * plResult);
+BOOL __stdcall SMsgDispatchMessage(HWND window, UINT message, WPARAM wparam, LPARAM lparam, BOOL * useresult, LRESULT * result);
 // @blizzard SMsgRegisterCommand (SMSG.CPP)
-void __stdcall SMsgRegisterCommand(HWND hWnd, uint32_t dwContext, pfnSEvtHandler pCallback);
+void __stdcall SMsgRegisterCommand(HWND window, uint32_t id, SEVTHANDLER handler);
 // @blizzard SMsgRegisterKeyDown (SMSG.CPP)
-void __stdcall SMsgRegisterKeyDown(HWND hWnd, uint32_t dwContext, pfnSEvtHandler pCallback);
+void __stdcall SMsgRegisterKeyDown(HWND window, uint32_t id, SEVTHANDLER handler);
 // @blizzard SMsgRegisterKeyUp (SMSG.CPP)
-void __stdcall SMsgRegisterKeyUp(HWND hWnd, uint32_t dwContext, pfnSEvtHandler pCallback);
+void __stdcall SMsgRegisterKeyUp(HWND window, uint32_t id, SEVTHANDLER handler);
 // @blizzard SMsgRegisterMessage (SMSG.CPP)
-void __stdcall SMsgRegisterMessage(HWND hWnd, uint32_t dwContext, pfnSEvtHandler pCallback);
+void __stdcall SMsgRegisterMessage(HWND window, uint32_t id, SEVTHANDLER handler);
 // @blizzard SMsgUnregisterCommand (SMSG.CPP)
-void __stdcall SMsgUnregisterCommand(HWND hWnd, uint32_t dwKey, pfnSEvtHandler pfnHandler);
+void __stdcall SMsgUnregisterCommand(HWND window, uint32_t id, SEVTHANDLER handler);
 // @blizzard SMsgUnregisterKeyDown (SMSG.CPP)
-void __stdcall SMsgUnregisterKeyDown(HWND hWnd, uint32_t dwKey, pfnSEvtHandler pfnHandler);
+void __stdcall SMsgUnregisterKeyDown(HWND window, uint32_t id, SEVTHANDLER handler);
 // @blizzard SMsgUnregisterKeyUp (SMSG.CPP)
-void __stdcall SMsgUnregisterKeyUp(HWND hWnd, uint32_t dwKey, pfnSEvtHandler pfnHandler);
+void __stdcall SMsgUnregisterKeyUp(HWND window, uint32_t id, SEVTHANDLER handler);
 // @blizzard SMsgUnregisterMessage (SMSG.CPP)
-void __stdcall SMsgUnregisterMessage(HWND hWnd, uint32_t dwKey, pfnSEvtHandler pfnHandler);
-} // namespace Storm::WindowHandle
+void __stdcall SMsgUnregisterMessage(HWND window, uint32_t id, SEVTHANDLER handler);
+} // namespace Storm::Source::SMsg
 
 // Globals
 extern void * ExceptionList;
 extern int extra_dbits[30];
-extern uint16_t gnSFileSearchLocale;
+extern uint16_t s_languageId;
 
 // Inline functions: the module compiled these into each caller
 namespace Storm::Source::SMem {

@@ -15,8 +15,8 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Forward declarations
-struct D2RoomStrc;
-struct D2UnitStrc;
+struct ROOM;
+struct UNIT;
 
 // Data types
 #ifndef D2_DEFINED_D2PathDirectionVectorStrc
@@ -42,13 +42,13 @@ int __stdcall GetMouseYOffset();
 int32_t __stdcall DrawGetWorldOffsetX();
 int32_t __stdcall DrawGetWorldOffsetY();
 void __fastcall ConvertCoordToPerspectiveView(int * pX, int * pY);
-void __fastcall DrawDrawRoomUnits(struct D2RoomStrc * pRoom);
+void __fastcall DrawDrawRoomUnits(struct ROOM * pRoom);
 void __fastcall DebugDrawRoomBoundsRect(int32_t nX, int32_t nY, BYTE bColor);
-void __stdcall DebugDrawUnitShadowBounds(struct D2UnitStrc * pUnit);
+void __stdcall DebugDrawUnitShadowBounds(struct UNIT * pUnit);
 void __stdcall DebugDrawWarpUnitBounds();
 void __stdcall DrawUpdateMouseWorldOffsets();
-void __stdcall DrawDrawRoomCollisionGrid(struct D2RoomStrc * pRoom);
-void __stdcall DrawDrawRoomWallTiles(struct D2RoomStrc * pRoom);
+void __stdcall DrawDrawRoomCollisionGrid(struct ROOM * pRoom);
+void __stdcall DrawDrawRoomWallTiles(struct ROOM * pRoom);
 // Debug overlay (non-DirectDraw renderers only): draws the player's logical room index as on-screen text ("Logical Room->%d") plus the current room's collision grid and wall-tile overlays. Dev visualization left in the retail binary.
 void __stdcall DebugDrawLogicalRoomOverlay();
 #endif // D2_MODULE_D2Client

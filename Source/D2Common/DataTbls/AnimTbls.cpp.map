@@ -166,7 +166,7 @@
       "usedTypes": [
         "D2AnimDataRecordStrc",
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -212,7 +212,7 @@
       ],
       "usedTypes": [
         "D2AnimDataRecordStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],

@@ -143,7 +143,7 @@ TEST_CASE("units4: the trap monster of a level is cached, and picked from its re
     RngKeep tKeep(pRng);
     D2ObjectModeArg tArg;
     tArg.pGame = w->pGame;
-    tArg.pVictim = tP.pUnit;
+    tArg.hObject = tP.pUnit;
     // A valid cached class comes back as is.
     pRng->nMonClassId = 42;
     CHECK(Rgn::GetTrapMonsterClassId(&tArg) == 42);
@@ -200,13 +200,13 @@ TEST_CASE("units4: the first-active-game lookups read the game QServer hands out
     REQUIRE(pShared != nullptr);
     ::SGAMEDATA * pFirst = Srv::QServerGetFirstActiveGame();
     REQUIRE(pFirst != nullptr);
-    LeaveCriticalSection(pFirst->lpCriticalSection);
+    LeaveCriticalSection(pFirst->_ptLock);
 
     // The act pointer and the monster count, from that game (each lookup locks and leaves it).
     CHECK(D2Game::QServerGetActFromFirstActiveGame(0) == pFirst->pAct[0]);
     int nMonsters = 0;
     for (int i = 0; i < 128; i++) {
-        for (D2UnitStrc * p = pFirst->pUnitList[UNIT_MONSTER][i]; p; p = p->pListNext) {
+        for (UNIT * p = pFirst->pUnitList[UNIT_MONSTER][i]; p; p = p->pListNext) {
             nMonsters++;
         }
     }
@@ -219,7 +219,7 @@ TEST_CASE("units4: the first-active-game lookups read the game QServer hands out
     }
     TestPlayer tP(0, "U4First");
     REQUIRE(tP.Ok());
-    CHECK(D2Game::QServerFindUnitInFirstActiveGame(UNIT_PLAYER, tP.pUnit->nUnitGUID) == tP.pUnit);
+    CHECK(D2Game::QServerFindUnitInFirstActiveGame(UNIT_PLAYER, tP.pUnit->dwId) == tP.pUnit);
     POINT t;
     D2Common::Units::GetCoords(tP.pUnit, &t);
     CHECK(D2Game::QServerFindRoomInFirstActiveGame(0, t.x, t.y) == D2Common::Units::UnitGetRoom(tP.pUnit));
@@ -232,18 +232,18 @@ TEST_CASE("units4: the QServer client counter counts expansion clients") {
         TestPlayer tP(0, "U4Status");
         REQUIRE(tP.Ok());
         // A fixture character is an expansion one: status bit 0x20.
-        CHECK((tP.pClient->nCharacterStatus & 0x20) != 0);
+        CHECK((tP.pClient->wPlayerFlags & 0x20) != 0);
         CHECK(D2Game::QServerCountClientsWithStatusFlag0x20() == nBefore + 1);
         CHECK(D2Game::QServerCountClientsWithStatusFlag0x20Thunk() == nBefore + 1);
 
         // The client visitors: the first visited client sticks, and the save-complete one is
         // reported only with that flag (bit 5 of fClientFlags, GetSaveCompleteFlag).
-        D2ClientStrc * pOut = nullptr;
+        SCLIENT * pOut = nullptr;
         D2Game::GetFirstActiveClient(tP.pClient, &pOut);
         CHECK(pOut == tP.pClient);
-        D2ClientStrc * pOther = (D2ClientStrc *)&pOut;
+        SCLIENT * pOther = (SCLIENT *)&pOut;
         D2Game::GetFirstActiveClient(tP.pClient, &pOther);
-        CHECK(pOther == (D2ClientStrc *)&pOut);
+        CHECK(pOther == (SCLIENT *)&pOut);
         pOut = nullptr;
         const bool bSaved = D2Game::GAME::Clients::GetSaveCompleteFlag(tP.pClient) != 0;
         D2Game::GetSaveCompleteClient(tP.pClient, &pOut);
@@ -256,14 +256,14 @@ TEST_CASE("units4: Tools of the Trade auto-completes for a party member of level
     ENGINE_TEST_REQUIRE_DATA();
     TestPlayer tP(0, "U4Tools");
     REQUIRE(tP.Ok());
-    D2BitBufferStrc * pRec = D2Common::Units::GetPlayerData(tP.pUnit)->pQuestRecord[tP.pGame->nDifficulty];
+    D2BitBufferStrc * pRec = D2Common::Units::UnitGetPlayerInfo(tP.pUnit)->pQuestRecord[tP.pGame->bDifficultyLevel];
     REQUIRE(pRec != nullptr);
     namespace QR = D2Common::QuestRecord;
     // A fresh level-1 character: below 8 nothing changes (D2GameRoot AutoCompleteIfHighLevel).
     D2Game::AutoCompleteIfHighLevel(tP.pGame, tP.pUnit, nullptr);
     CHECK_FALSE(QR::GetQuestState(pRec, QUEST_ToolsOfTheTrade, QUESTSTATE_RewardAwaits));
     CHECK_FALSE(QR::GetQuestState(pRec, QUEST_ToolsOfTheTrade, QUESTSTATE_JustCompleted));
-    D2Common::Stats::StatsEx::SetUnitStat(tP.pUnit, UNITSTAT_level, 8, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(tP.pUnit, STATS_LEVEL, 8, 0);
     D2Game::AutoCompleteIfHighLevel(tP.pGame, tP.pUnit, nullptr);
     CHECK(QR::GetQuestState(pRec, QUEST_ToolsOfTheTrade, QUESTSTATE_JustCompleted));
     CHECK(QR::GetQuestState(pRec, QUEST_ToolsOfTheTrade, QUESTSTATE_RewardAwaits));

@@ -23,49 +23,49 @@ ListBoxWrapper::~ListBoxWrapper() {
 }
 
 // 1.14d mac: 000c1c42 D2Client::UI::ListBox::ListBoxWrapper::OnDownArrow
-int ListBoxWrapper::OnDownArrow(D2UIMouseMsgStrc * pMsg) {
+int ListBoxWrapper::OnDownArrow(PARAMS * pMsg) {
     int nResult = this->pImplementation->OnDownArrow(pMsg);
     return nResult;
 }
 
 // 1.14d mac: 000c1c62 D2Client::UI::ListBox::ListBoxWrapper::OnUpArrow
-int ListBoxWrapper::OnUpArrow(D2UIMouseMsgStrc * pMsg) {
+int ListBoxWrapper::OnUpArrow(PARAMS * pMsg) {
     int nResult = this->pImplementation->OnUpArrow(pMsg);
     return nResult;
 }
 
 // 1.14d mac: 000c1c82 D2Client::UI::ListBox::ListBoxWrapper::OnRightArrow
-int ListBoxWrapper::OnRightArrow(D2UIMouseMsgStrc * pMsg) {
+int ListBoxWrapper::OnRightArrow(PARAMS * pMsg) {
     int nResult = this->pImplementation->OnRightArrow(pMsg);
     return nResult;
 }
 
 // 1.14d mac: 000c1ca2 D2Client::UI::ListBox::ListBoxWrapper::OnLeftArrow
-int ListBoxWrapper::OnLeftArrow(D2UIMouseMsgStrc * pMsg) {
+int ListBoxWrapper::OnLeftArrow(PARAMS * pMsg) {
     int nResult = this->pImplementation->OnLeftArrow(pMsg);
     return nResult;
 }
 
 // 1.14d mac: 000c1cc2 D2Client::UI::ListBox::ListBoxWrapper::OnMouseDown
-int ListBoxWrapper::OnMouseDown(D2UIMouseMsgStrc * pMsg) {
+int ListBoxWrapper::OnMouseDown(PARAMS * pMsg) {
     int nResult = this->pImplementation->OnMouseDown(pMsg);
     return nResult;
 }
 
 // 1.14d mac: 000c1ce2 D2Client::UI::ListBox::ListBoxWrapper::OnMouseUp
-int ListBoxWrapper::OnMouseUp(D2UIMouseMsgStrc * pMsg) {
+int ListBoxWrapper::OnMouseUp(PARAMS * pMsg) {
     int nResult = this->pImplementation->OnMouseUp(pMsg);
     return nResult;
 }
 
 // 1.14d mac: 000c1d02 D2Client::UI::ListBox::ListBoxWrapper::OnMouseMove
-int ListBoxWrapper::OnMouseMove(D2UIMouseMsgStrc * pMsg) {
+int ListBoxWrapper::OnMouseMove(PARAMS * pMsg) {
     int nResult = this->pImplementation->OnMouseMove(pMsg);
     return nResult;
 }
 
 // 1.14d mac: 000c1d22 D2Client::UI::ListBox::ListBoxWrapper::OnChar
-int ListBoxWrapper::OnChar(D2UIMouseMsgStrc * pMsg) {
+int ListBoxWrapper::OnChar(PARAMS * pMsg) {
     int nResult = this->pImplementation->OnChar(pMsg);
     return nResult;
 }
@@ -104,7 +104,7 @@ void ListBoxWrapper::Clear() {
 }
 
 // 1.14d mac: 000c1e2a D2Client::UI::ListBox::ListBoxWrapper::OnMouseWheel
-int ListBoxWrapper::OnMouseWheel(D2UIMouseMsgStrc * pMsg) {
+int ListBoxWrapper::OnMouseWheel(PARAMS * pMsg) {
     int nResult = this->pImplementation->OnMouseWheel(pMsg);
     return nResult;
 }

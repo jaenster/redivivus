@@ -325,7 +325,7 @@ void sprintf(int32_t nMaxChars, uint16_t * wszDst, uint16_t * wszFmt, ...) {
 #endif
     *wszDst = L'\0';
     int nCharCount = 0;
-    uint16_t* pFmtSpecPos = nullptr;
+    uint16_t* puCurrent = nullptr;
     if (*wszFmt == L'\0') {
       return;
     }
@@ -343,11 +343,11 @@ void sprintf(int32_t nMaxChars, uint16_t * wszDst, uint16_t * wszFmt, ...) {
       wSpec.wChar = L'\0';
       uint16_t* pNext = strstr(wszFmt, wszPercent);
       if (pNext) {
-        pFmtSpecPos = pNext;
+        puCurrent = pNext;
         wSpec = *(UnicodeChar*)&pNext[1];
       }
 
-      while (wszFmt != pFmtSpecPos && *wszFmt != L'\0') {
+      while (wszFmt != puCurrent && *wszFmt != L'\0') {
         if (nCharCount >= nMaxChars) {
           wszDst[-1] = L'\0';
           return;
@@ -364,7 +364,7 @@ void sprintf(int32_t nMaxChars, uint16_t * wszDst, uint16_t * wszFmt, ...) {
         *wszDst = L'\0';
         return;
       }
-      if (!pFmtSpecPos) {
+      if (!puCurrent) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x10d);
         exit(-1);
       }
@@ -735,14 +735,14 @@ void __fastcall Personalize(uint16_t * wszText1, uint16_t * wszText2, uint16_t *
         wszChar[1] = L'\0';
         char szChar[2];
         ::strcpy(szChar, "(");
-        win2Unicode(wszChar, szChar, 2);
+        win2Unicode(wszChar, szChar, _countof(wszChar));
         strcpy(wszText1, wszChar);
         toUnicode(wszText1, wszText2);
         ::strcpy(szChar, ")");
-        win2Unicode(wszChar, szChar, 2);
+        win2Unicode(wszChar, szChar, _countof(wszChar));
         toUnicode(wszText1, wszChar);
         ::strcpy(szChar, " ");
-        win2Unicode(wszChar, szChar, 2);
+        win2Unicode(wszChar, szChar, _countof(wszChar));
         toUnicode(wszText1, wszChar);
         toUnicode(wszText1, wszSuffix);
         break;

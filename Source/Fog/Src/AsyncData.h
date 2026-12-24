@@ -15,7 +15,7 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Forward declarations
-struct D2MPQFileStrc;
+struct FILEREC;
 struct D2PoolManagerStrc;
 struct D2AsyncDataCallbackStrc;
 #ifndef RECON_FPTD_pfnAsyncDataComplete
@@ -52,15 +52,15 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2AsyncDataSlotStrc {
 #ifndef D2_DEFINED_D2AsyncData_Line0x128
 #define D2_DEFINED_D2AsyncData_Line0x128
 D2_PACKED_BEGIN struct __attribute__((packed)) D2AsyncData_Line0x128 {
-    /* 0x00 */ struct D2MPQFileStrc * pFile; // open MPQ file handle (set by SFileOpenFileThunk, read as struct D2MPQFileStrc* for seek/read/close)
+    /* 0x00 */ struct FILEREC * pFile; // open MPQ file handle (set by SFileOpenFileThunk, read as struct FILEREC* for seek/read/close)
     /* 0x04 */ struct D2PoolManagerStrc * pMemory;
     /* 0x08 */ _OVERLAPPED tOverlapped; // Offset = file position, hEvent = slot event (0040a77d/0040a787)
     /* 0x1C */ D2AsyncDataCallbackStrc tCallback; // copy of the caller's completion block
     /* 0x38 */ struct D2AsyncDataSlotStrc * pSlot;
-    /* 0x3C */ void * pReadBuffer; // result/read buffer; GetResult returns this. Also the key SetRequestPriorityByBuffer matches against each Storm request's buffer base (request +0x24, IssueRequest)
+    /* 0x3C */ void * ptBuffer; // result/read buffer; GetResult returns this. Also the key SetRequestPriorityByBuffer matches against each Storm request's buffer base (request +0x24, IssueRequest)
     /* 0x40 */ uint32_t nReadSize;
     /* 0x44 */ int nPriority; // Storm read priority, always <= 0 here (SetPriority halts on > 0, 0040a88d); WaitForCompletion passes 1 directly to SetRequestPriorityByBuffer to mark the reads urgent.
-    /* 0x48 */ int nFlags;
+    /* 0x48 */ int dwFlags;
     /* 0x4C */ int nPriorityBeforeDefer; // nPriority saved when SetPriority defers a change (0040a8b3); DeferPriorityUpdates re-applies nPriority on flush only if it differs (0040a933)
     /* 0x50 */ struct D2AsyncData_Line0x128 * pNextDeferred; // Next entry in the gpAsyncDataDeferredList list of deferred requests (nFlags & 8): pushed at 0040a8c1, unlinked by Free (0040ab58), walked at 0040a936
 }; D2_PACKED_END
@@ -84,11 +84,11 @@ void __fastcall Free(struct D2AsyncData_Line0x128 * pAsyncData);
 void __fastcall CancelAndCleanup(struct D2AsyncData_Line0x128 * pAsyncData);
 struct D2AsyncDataSlotStrc * __stdcall AllocSlot();
 // Sets pAsyncData->nPriority (+0x44). Halts (AsyncData.cpp lines 0x1da/0x1db/0x1dc) on NULL, a bad 0x41737960 tag in nFlags, or nPriority > 0.
-// While gnAsyncDataPriorityDeferDepth > 0 the change is queued: the first time it saves the old value in nPriorityBeforeDefer, sets nFlags |= 8 and pushes the entry on
+// While sgnPostponedPriorityChanges > 0 the change is queued: the first time it saves the old value in nPriorityBeforeDefer, sets nFlags |= 8 and pushes the entry on
 // gpAsyncDataDeferredList (later calls only raise nPriority). Otherwise, if the value changes, it calls SetRequestPriorityByBuffer(pReadBuffer, nPriority).
 // Entry proven by asm: aligned start after IsComplete's RET, ECX/EDX validated before use; no static callers.
 void __fastcall SetPriority(struct D2AsyncData_Line0x128 * pAsyncData, int nPriority);
-// bDefer != 0: increments gnAsyncDataPriorityDeferDepth. bDefer == 0: halts if the depth is not > 0 (AsyncData.cpp line 0x211), decrements it, and at 0 walks
+// bDefer != 0: increments sgnPostponedPriorityChanges. bDefer == 0: halts if the depth is not > 0 (AsyncData.cpp line 0x211), decrements it, and at 0 walks
 // gpAsyncDataDeferredList: re-applies nPriority through SetRequestPriorityByBuffer when it differs from nPriorityBeforeDefer, clears nFlags bit 8,
 // nPriorityBeforeDefer and pNextDeferred, then empties the list.
 // Entry proven by asm: starts right after SetPriority's RET, own prologue PUSH EBX; no static callers.

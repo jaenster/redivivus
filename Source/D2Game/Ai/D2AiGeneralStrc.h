@@ -19,12 +19,12 @@ struct D2AiParamStrc;
 struct D2MapAIStrc;
 struct D2MonsterAiCmdStrc;
 struct D2MonsterDataMinionList;
-struct D2UnitStrc;
+struct UNIT;
 struct SGAMEDATA;
-typedef uint32_t eD2UnitType;
+typedef uint32_t UNIT_TYPE;
 #ifndef RECON_FPTD_AI_Main
 #define RECON_FPTD_AI_Main
-typedef void (__fastcall *AI_Main)(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2AiParamStrc * pAiParam);
+typedef void (__fastcall *AI_Main)(::SGAMEDATA * pGame, struct UNIT * pUnit, struct D2AiParamStrc * pAiParam);
 #endif
 
 // Data types
@@ -32,17 +32,17 @@ typedef void (__fastcall *AI_Main)(::SGAMEDATA * pGame, struct D2UnitStrc * pUni
 #define D2_DEFINED_D2AiGeneralStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2AiGeneralStrc {
     /* 0x00 */ int nFunctionId;
-    /* 0x04 */ void (__fastcall *fpFunction)(::SGAMEDATA *, struct D2UnitStrc *, struct D2AiParamStrc *);
+    /* 0x04 */ void (__fastcall *pfnAi)(::SGAMEDATA *, struct UNIT *, struct D2AiParamStrc *);
     /* 0x08 */ int nAiFlags;
     /* 0x0C */ int nOwnerGUID;
-    /* 0x10 */ eD2UnitType eOwnerType;
+    /* 0x10 */ UNIT_TYPE eOwnerType;
     /* 0x14 */ int nArgs[3];
     /* 0x20 */ struct D2MonsterAiCmdStrc * pCmdCurrent;
     /* 0x24 */ struct D2MonsterAiCmdStrc * pCmdLast;
     /* 0x28 */ struct SGAMEDATA * pGame;
     /* 0x2C */ int nOwnerGUIDEx;
-    /* 0x30 */ eD2UnitType eOwnerTypeEx;
-    /* 0x34 */ struct D2MonsterDataMinionList * pMinionList;
+    /* 0x30 */ UNIT_TYPE eOwnerTypeEx;
+    /* 0x34 */ struct D2MonsterDataMinionList * ptParty;
     /* 0x38 */ struct D2MapAIStrc * pMapAi;
     /* 0x3C */ int nMinionSpawnClassId;
 }; D2_PACKED_END

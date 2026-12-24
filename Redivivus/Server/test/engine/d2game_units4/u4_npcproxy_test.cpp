@@ -19,19 +19,19 @@ namespace units4_npc {
 namespace Proxy = D2Game::UNIT::sunitproxy;
 namespace MAI = D2Game::Monster::MonsterAI;
 
-bool HasInteraction(D2GameNpcStrc * pData, D2UnitStrc * pPlayer) {
+bool HasInteraction(D2GameNpcStrc * pData, UNIT * pPlayer) {
     for (D2NpcPlayerInteractionStrc * p = pData->pPlayerInteractions; p; p = p->pNext) {
-        if (p->nPlayerGUID == (int)pPlayer->nUnitGUID) {
+        if (p->nPlayerGUID == (int)pPlayer->dwId) {
             return true;
         }
     }
     return false;
 }
 
-int CountQuality(D2UnitStrc * pNpc, int nQuality) {
+int CountQuality(UNIT * pNpc, int nQuality) {
     int n = 0;
-    for (D2UnitStrc * pItem = Inv::GetFirstItem(InvOf(pNpc)); pItem; pItem = Inv::GetNextItem(pItem)) {
-        n += CItems::GetItemQuality(pItem) == nQuality ? 1 : 0;
+    for (UNIT * pItem = Inv::GetFirstItem(InvOf(pNpc)); pItem; pItem = Inv::GetNextItem(pItem)) {
+        n += CItems::ITEMSDataGetModType(pItem) == nQuality ? 1 : 0;
     }
     return n;
 }
@@ -56,7 +56,7 @@ TEST_CASE("units4: a gambler keeps one proxy inventory per player until it is re
     ::SGAMEDATA * pGame = Town().pGame;
     Hero tHero(0, "u4gamble");
     REQUIRE(tHero.pPlayer != nullptr);
-    SetStat(tHero.pPlayer, UNITSTAT_level, 30);
+    SetStat(tHero.pPlayer, STATS_LEVEL, 30);
     Npc tGheed(kGheed);
     Npc tAkara(kAkara, -2, 0);
     REQUIRE(tGheed.pNpc != nullptr);
@@ -108,7 +108,7 @@ TEST_CASE("units4: AddPlayerInteraction finds the player's node or pushes a new 
     REQUIRE(pData != nullptr);
     D2NpcPlayerInteractionStrc * pA = Proxy::AddPlayerInteraction(pGame, pData, tA.pPlayer);
     REQUIRE(pA != nullptr);
-    CHECK(pA->nPlayerGUID == (int)tA.pPlayer->nUnitGUID);
+    CHECK(pA->nPlayerGUID == (int)tA.pPlayer->dwId);
     D2NpcPlayerInteractionStrc * pB = Proxy::AddPlayerInteraction(pGame, pData, tB.pPlayer);
     CHECK(pData->pPlayerInteractions == pB);
     CHECK(pB->pNext == pA);
@@ -127,7 +127,7 @@ TEST_CASE("units4: trade actions queue only on an open store and refill requests
     ::SGAMEDATA * pGame = Town().pGame;
     Hero tHero(0, "u4queue");
     REQUIRE(tHero.pPlayer != nullptr);
-    SetStat(tHero.pPlayer, UNITSTAT_level, 30);
+    SetStat(tHero.pPlayer, STATS_LEVEL, 30);
     Npc tNpc(kCharsi);
     REQUIRE(tNpc.pNpc != nullptr);
     D2GameNpcStrc * pData = tNpc.Data();
@@ -193,11 +193,11 @@ TEST_CASE("units4: an item held for an NPC goes onto its shelf when the queue is
     tNpc.Talk(tHero.pPlayer);
     tNpc.Menu(tHero.pPlayer, 1);
     D2SUnitProxyStrc_Line0x85 * pHead = pData->pProxyQueue;
-    D2UnitStrc * pItem = NewItem("isc");
+    UNIT * pItem = NewItem("isc");
     REQUIRE(pItem != nullptr);
     CItems::SetItemDataPage(pItem, INVPAGE_TRADEGRID1);
     // ItemToInventory takes an item from the cursor mode only, as the vendor's restock hands it over.
-    D2Common::Units::ChangeAnimMode(pItem, eD2ItemAnimMode_ns::Cursor);
+    D2Common::Units::ChangeAnimMode(pItem, ITEM_MODE_HAND);
     // AddItemToNpcProxy (0x85) pushes a type-1 entry.
     Proxy::AddItemToNpcProxy(tNpc.pNpc, pGame, pItem, 0);
     REQUIRE(pData->pProxyQueue != pHead);
@@ -208,7 +208,7 @@ TEST_CASE("units4: an item held for an NPC goes onto its shelf when the queue is
     Proxy::ProcessNpcItemQueue(pGame, tNpc.pNpc);
     CHECK(pData->pProxyQueue == pHead);
     bool bOnShelf = false;
-    for (D2UnitStrc * p = Inv::GetFirstItem(InvOf(tNpc.pNpc)); p; p = Inv::GetNextItem(p)) {
+    for (UNIT * p = Inv::GetFirstItem(InvOf(tNpc.pNpc)); p; p = Inv::GetNextItem(p)) {
         bOnShelf = bOnShelf || p == pItem;
     }
     CHECK(bOnShelf);
@@ -220,7 +220,7 @@ TEST_CASE("units4: the act refresh marks an idle store for restock or resets it 
     ::SGAMEDATA * pGame = Town().pGame;
     Hero tHero(0, "u4refresh");
     REQUIRE(tHero.pPlayer != nullptr);
-    SetStat(tHero.pPlayer, UNITSTAT_level, 30);
+    SetStat(tHero.pPlayer, STATS_LEVEL, 30);
     Npc tNpc(kCharsi);
     REQUIRE(tNpc.pNpc != nullptr);
     D2GameNpcStrc * pData = tNpc.Data();
@@ -308,7 +308,7 @@ TEST_CASE("units4: the NPC's interaction list moves a talking player through its
     MAI::ClearAISub(pGame, tNpc.pNpc, nullptr, false);
     CHECK(pAi->pAiSub == nullptr);
     CHECK_FALSE(tHero.TakePackets().empty());
-    eD2UnitType eType = 0;
+    UNIT_TYPE eType = 0;
     uint32_t nGuid = 0;
     CHECK_FALSE(D2Game::UNIT::SUnit::GetInteractInfo(tHero.pPlayer, &eType, &nGuid));
     // Not a monster: nothing.

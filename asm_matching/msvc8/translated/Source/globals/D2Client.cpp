@@ -19,6 +19,7 @@
 #include "Source/D2Client/UI/ListBox/ListBoxWrapper.h"
 #include "Source/D2Client/UI/Spinner/SpinnerImplementation.h"
 #include "Source/D2Client/UI/Spinner/SpinnerWrapper.h"
+#include "Source/D2Headers/D2OriginalModes.h"
 
 namespace Storm { namespace Source { namespace SFile {
 extern uint8_t RTTI_Type_Descriptor;
@@ -275,10 +276,10 @@ HACCEL ghAccelTable = nullptr; D2_GLOBAL_GUARD(ghAccelTable, "D2Client::GAME::Ga
 // Initialized scalars
 // =============================================================================
 
-D2DrlgActStrc * sgpDrlgAct = 0; D2_GLOBAL_GUARD(sgpDrlgAct, "D2Client::GAME::Game::sgpDrlgAct");
+ACT * ghAct = 0; D2_GLOBAL_GUARD(ghAct, "D2Client::GAME::Game::ghAct");
 D2Game_Line0x546 * D2GameGame0x546 = 0; D2_GLOBAL_GUARD(D2GameGame0x546, "D2Client::GAME::Game::D2GameGame0x546");
 uint32_t gnWeatherOverlayActId = 0; D2_GLOBAL_GUARD(gnWeatherOverlayActId, "D2Client::GAME::Game::gnWeatherOverlayActId");
-D2GameViewStrc * D2GameView = 0; D2_GLOBAL_GUARD(D2GameView, "D2Client::GAME::Game::D2GameView");
+TVIEWDATA * D2GameView = 0; D2_GLOBAL_GUARD(D2GameView, "D2Client::GAME::Game::D2GameView");
 
 }}} // namespace D2Client::GAME::Game
 
@@ -296,7 +297,7 @@ D2ClientLightPulseStrc gRoomLightPulse = {0}; D2_GLOBAL_GUARD(gRoomLightPulse, "
 
 uint32_t gnTradePlayerGoldAmount = 0; D2_GLOBAL_GUARD(gnTradePlayerGoldAmount, "D2Client::gnTradePlayerGoldAmount");
 uint32_t gnTradeAcceptedFlags = 0; D2_GLOBAL_GUARD(gnTradeAcceptedFlags, "D2Client::gnTradeAcceptedFlags");
-BOOL bReceivedQuestAvailabilityPacket = 0; D2_GLOBAL_GUARD(bReceivedQuestAvailabilityPacket, "D2Client::bReceivedQuestAvailabilityPacket");
+BOOL sgbInit = 0; D2_GLOBAL_GUARD(sgbInit, "D2Client::sgbInit");
 int gnNpcShopSecondActiveTab = 0; D2_GLOBAL_GUARD(gnNpcShopSecondActiveTab, "D2Client::gnNpcShopSecondActiveTab");
 
 } // namespace D2Client
@@ -882,7 +883,7 @@ char * gaLanguageNames_007273a8[15] = {
 // Initialized scalars
 // =============================================================================
 
-D2UnitStrc * gnMonsterSpecialType = nullptr; D2_GLOBAL_GUARD(gnMonsterSpecialType, "D2Client::UI::npcmenu::gnMonsterSpecialType");
+::UNIT * gnMonsterSpecialType = nullptr; D2_GLOBAL_GUARD(gnMonsterSpecialType, "D2Client::UI::npcmenu::gnMonsterSpecialType");
 uint32_t gnNpcMenuMercHireCost1 = 0; D2_GLOBAL_GUARD(gnNpcMenuMercHireCost1, "D2Client::UI::npcmenu::gnNpcMenuMercHireCost1");
 uint32_t gnNpcMenuMercHireCost2 = 0; D2_GLOBAL_GUARD(gnNpcMenuMercHireCost2, "D2Client::UI::npcmenu::gnNpcMenuMercHireCost2");
 
@@ -1346,7 +1347,7 @@ char gszLngFileName[260] = {0}; D2_GLOBAL_GUARD(gszLngFileName, "D2Client::Lng::
 // Initialized scalars
 // =============================================================================
 
-HMODULE ghLngLibrary = 0; D2_GLOBAL_GUARD(ghLngLibrary, "D2Client::Lng::ghLngLibrary");
+HMODULE sghLNGInstance = 0; D2_GLOBAL_GUARD(sghLNGInstance, "D2Client::Lng::sghLNGInstance");
 
 }} // namespace D2Client::Lng
 
@@ -1358,7 +1359,7 @@ namespace D2Client { namespace UI { namespace Dialog {
 
 D2DialogStrc * gpDialog = 0; D2_GLOBAL_GUARD(gpDialog, "D2Client::UI::Dialog::gpDialog");
 D2DialogStrc * gpTradeAgreeDialog = 0; D2_GLOBAL_GUARD(gpTradeAgreeDialog, "D2Client::UI::Dialog::gpTradeAgreeDialog");
-D2DialogStrc * gpTradeCancelDialog = 0; D2_GLOBAL_GUARD(gpTradeCancelDialog, "D2Client::UI::Dialog::gpTradeCancelDialog");
+D2DialogStrc * sghDialogWaitingForOther = 0; D2_GLOBAL_GUARD(sghDialogWaitingForOther, "D2Client::UI::Dialog::sghDialogWaitingForOther");
 D2DialogStrc * gpHoradricCubeDialog = 0; D2_GLOBAL_GUARD(gpHoradricCubeDialog, "D2Client::UI::Dialog::gpHoradricCubeDialog");
 
 }}} // namespace D2Client::UI::Dialog
@@ -1379,15 +1380,15 @@ namespace D2Client { namespace UNIT { namespace CUnit {
 // Initialized data (arrays, structs, tables)
 // =============================================================================
 
-D2UnitStrc * ClientSideUnitHashTables[6][128] = {0}; D2_GLOBAL_GUARD(ClientSideUnitHashTables, "D2Client::UNIT::CUnit::ClientSideUnitHashTables");
+::UNIT * ClientSideUnitHashTables[6][128] = {0}; D2_GLOBAL_GUARD(ClientSideUnitHashTables, "D2Client::UNIT::CUnit::ClientSideUnitHashTables");
 
-D2UnitStrc * ServerSideUnitHashTables[6][128] = {0}; D2_GLOBAL_GUARD(ServerSideUnitHashTables, "D2Client::UNIT::CUnit::ServerSideUnitHashTables");
+::UNIT * ServerSideUnitHashTables[6][128] = {0}; D2_GLOBAL_GUARD(ServerSideUnitHashTables, "D2Client::UNIT::CUnit::ServerSideUnitHashTables");
 
 // =============================================================================
 // Initialized scalars
 // =============================================================================
 
-D2UnitStrc * pPlayerUnit = 0; D2_GLOBAL_GUARD(pPlayerUnit, "D2Client::UNIT::CUnit::pPlayerUnit");
+::UNIT * pPlayerUnit = 0; D2_GLOBAL_GUARD(pPlayerUnit, "D2Client::UNIT::CUnit::pPlayerUnit");
 
 }}} // namespace D2Client::UNIT::CUnit
 
@@ -1429,7 +1430,7 @@ namespace D2Client { namespace UI { namespace Trade {
 
 uint32_t gdwTradeThrottleTimestamp = 0; D2_GLOBAL_GUARD(gdwTradeThrottleTimestamp, "D2Client::UI::Trade::gdwTradeThrottleTimestamp");
 bool gbTradeResetFlag = 0; D2_GLOBAL_GUARD(gbTradeResetFlag, "D2Client::UI::Trade::gbTradeResetFlag");
-int32_t g_nTradeWindowState = 0; D2_GLOBAL_GUARD(g_nTradeWindowState, "D2Client::UI::Trade::g_nTradeWindowState");
+eD2ClientTradeState g_nTradeWindowState = TRADE_IDLE; D2_GLOBAL_GUARD(g_nTradeWindowState, "D2Client::UI::Trade::g_nTradeWindowState");
 
 }}} // namespace D2Client::UI::Trade
 
@@ -1449,7 +1450,7 @@ namespace D2Client { namespace GAME { namespace Sound {
 // Initialized scalars
 // =============================================================================
 
-BOOL pAudioMixerInterface = 0; D2_GLOBAL_GUARD(pAudioMixerInterface, "D2Client::GAME::Sound::pAudioMixerInterface");
+BOOL sgfSoundChannelsActive = 0; D2_GLOBAL_GUARD(sgfSoundChannelsActive, "D2Client::GAME::Sound::sgfSoundChannelsActive");
 
 }}} // namespace D2Client::GAME::Sound
 

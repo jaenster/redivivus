@@ -165,7 +165,7 @@
       "namespace": "D2Client::UI::MiniPanel",
       "calledFunctions": [
         "IsLeftScreenOpen",
-        "GetUIFlag"
+        "UIVisible"
       ],
       "dh": "3c40ff9c"
     },
@@ -181,7 +181,7 @@
       "namespace": "D2Client::UI::MiniPanel",
       "calledFunctions": [
         "IsRightScreenOpen",
-        "GetUIFlag",
+        "UIVisible",
         "GetBeltSlotHoverFlag",
         "CheckBeltUseBlocked"
       ],
@@ -202,7 +202,7 @@
       "namespace": "D2Client::UI::MiniPanel",
       "calledFunctions": [
         "Unknown1",
-        "GetUIFlag"
+        "UIVisible"
       ],
       "dh": "ba623fbb",
       "paramStorage": [
@@ -224,7 +224,7 @@
       "namespace": "D2Client::UI::MiniPanel",
       "calledFunctions": [
         "sHandleButtonClick",
-        "GetUIFlag",
+        "UIVisible",
         "SetUIFlag",
         "GetD2GSGameType",
         "ToggleQuestScreen",
@@ -273,10 +273,10 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
-        "D2UnitStrc",
+        "PARAMS",
+        "UNIT",
         "eD2PlayerAnimMode",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -304,14 +304,14 @@
         "INVENTORYGetHandItem",
         "GetBeltSlotHoverFlag",
         "CheckBeltUseBlocked",
-        "GetUIFlag",
+        "UIVisible",
         "GetD2GSGameType",
         "SoundPlaySound",
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
-        "D2UnitStrc",
+        "PARAMS",
+        "UNIT",
         "eD2GSGameType",
         "int32_t",
         "uint32_t"
@@ -424,7 +424,7 @@
         "WaypointIsMouseInMiniPanel",
         "GetMouseX",
         "GetMouseY",
-        "GetUIFlag"
+        "UIVisible"
       ],
       "dh": "114488b3"
     },
@@ -443,7 +443,7 @@
         "GetLocaleString",
         "strcpy",
         "CONTAINER_InitializeBuffer",
-        "GetKeyForCommand",
+        "CmdTblGetCmd",
         "memset",
         "GetKeyNameForCommand",
         "sprintf",

@@ -5,6 +5,7 @@
 // beside a player in the Blood Moor at several distances, healthy and wounded, with the server's
 // timers ticked as ServerGameLoop ticks them.
 #include "Redivivus/Server/test/engine/d2game_monsters/monai_world.h"
+#include "Source/D2Headers/D2OriginalModes.h"
 
 using namespace d2game_monsters;
 using namespace d2game_units;
@@ -18,7 +19,7 @@ bool SweepSkips(int nClass) {
     return nClass == 434 || nClass == 498 || nClass == 517 || nClass == 413 || nClass == 414;
 }
 
-D2UnitStrc * FindMonster(uint32_t nGuid) {
+UNIT * FindMonster(uint32_t nGuid) {
     return D2Game::UNIT::SUnit::FindUnitFromTable(GetWorld()->pGame, UNIT_MONSTER, nGuid);
 }
 
@@ -26,15 +27,15 @@ D2UnitStrc * FindMonster(uint32_t nGuid) {
 // dead mode once its hit points are gone (rows spawned without hit points live on). The maximum is
 // the unit's own stat list value: a state's maxhp modifier lowers the effective one below the hit
 // points, which nothing clamps until the monster regenerates.
-void CheckMonsterSound(D2UnitStrc * pUnit) {
+void CheckMonsterSound(UNIT * pUnit) {
     CHECK(D2Common::Units::UnitGetRoom(pUnit) != nullptr);
-    const int nHp = Stat(pUnit, UNITSTAT_hitpoints);
-    const int nMax = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_maxhp, 0);
+    const int nHp = Stat(pUnit, STATS_HITPOINTS);
+    const int nMax = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_MAXHP, 0);
     CHECK(nHp >= 0);
     CHECK(nHp <= nMax);
     if (nHp == 0 && nMax > 0) {
         const uint32_t eMode = pUnit->eAnimMode.eMonsterMode;
-        CHECK((eMode == eD2MonsterAnimMode_ns::Death || eMode == eD2MonsterAnimMode_ns::Dead));
+        CHECK((eMode == MMODE_DEATH || eMode == MMODE_DEAD));
     }
 }
 
@@ -45,7 +46,7 @@ void PutBack(Arena & tArena, const POINT & tAt) {
         return;
     }
     World * pWorld = GetWorld();
-    D2RoomStrc * pRoom = D2Common::Collision::DungeonFindRoomGame(pWorld->pRoom, tAt.x, tAt.y);
+    ROOM * pRoom = D2Common::Collision::DungeonFindRoomGame(pWorld->pRoom, tAt.x, tAt.y);
     REQUIRE(D2Game::UNIT::SUnit::RelocateUnit(pWorld->pGame, tArena.Player(), pRoom, tAt.x, tAt.y, 0, 0) != 0);
     tArena.UpdateClient();
     const POINT tBack = Coords(tArena.Player());
@@ -63,7 +64,7 @@ struct SweepResult {
 // the monster wounded.
 SweepResult Sweep(Arena & tArena, int nDistance, int nLifePercent, int nFrames, uint32_t nSeedBase) {
     SweepResult tResult;
-    const int nRows = D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize;
+    const int nRows = D2Common::ITEMS::Items::sgptDataTable->nMonsterStats;
     const POINT tAt = Coords(tArena.Player());
     const eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(D2Common::Units::UnitGetRoom(tArena.Player()));
     for (int nClass = 0; nClass < nRows; nClass++) {
@@ -77,28 +78,28 @@ SweepResult Sweep(Arena & tArena, int nDistance, int nLifePercent, int nFrames, 
         PutBack(tArena, tAt);
         UnitScope tScope;
         ResetSeed(nSeedBase + (uint32_t)nClass);
-        D2UnitStrc * pMon = D2Game::Monsters::Spawn::SpawnMonster(GetWorld()->pGame, D2Common::Units::UnitGetRoom(tArena.Player()), nClass,
+        UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(GetWorld()->pGame, D2Common::Units::UnitGetRoom(tArena.Player()), nClass,
                                                                    tAt.x + nDistance, tAt.y, 1);
         if (!pMon) {
             continue;
         }
         tResult.nSpawned++;
-        const uint32_t nGuid = pMon->nUnitGUID;
-        if (nLifePercent < 100 && Stat(pMon, UNITSTAT_maxhp) > 0) {
-            const int nMax = Stat(pMon, UNITSTAT_maxhp);
+        const uint32_t nGuid = pMon->dwId;
+        if (nLifePercent < 100 && Stat(pMon, STATS_MAXHP) > 0) {
+            const int nMax = Stat(pMon, STATS_MAXHP);
             int32_t nHp = (int32_t)((int64_t)nMax * nLifePercent / 100);
-            D2Common::Stats::StatsEx::SetUnitStat(pMon, UNITSTAT_hitpoints, nHp < 0x100 ? 0x100 : nHp, 0);
+            D2Common::Stats::StatsEx::SetUnitStat(pMon, STATS_HITPOINTS, nHp < 0x100 ? 0x100 : nHp, 0);
         }
         bool bActed = false;
         bool bHurt = false;
         for (int i = 0; i < nFrames; i++) {
             Tick();
-            D2UnitStrc * p = FindMonster(nGuid);
+            UNIT * p = FindMonster(nGuid);
             if (!p) {
                 break;
             }
-            bActed = bActed || p->eAnimMode.eMonsterMode != eD2MonsterAnimMode_ns::Neutral;
-            bHurt = bHurt || Stat(tArena.Player(), UNITSTAT_hitpoints) < kSturdyHp;
+            bActed = bActed || p->eAnimMode.eMonsterMode != MMODE_NEUTRAL;
+            bHurt = bHurt || Stat(tArena.Player(), STATS_HITPOINTS) < kSturdyHp;
             if (i % 16 == 15) {
                 CheckMonsterSound(p);
             }
@@ -152,7 +153,7 @@ TEST_CASE("monai: no monster beside a player in town hurts it") {
     UNITS_TEST_REQUIRE_WORLD();
     Arena tArena(1, "MonAiTown", true);
     REQUIRE(tArena.Ok());
-    REQUIRE(D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(D2Common::Units::UnitGetRoom(tArena.Player())));
+    REQUIRE(D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(D2Common::Units::UnitGetRoom(tArena.Player())));
     // The AI's target check refuses a target standing in a town room (sCanTargetUnit, AiUtil), and
     // the town NPCs run their town AIs (ThinkNpc, ThinkTowner, ThinkTownRogue ...).
     const SweepResult t = Sweep(tArena, 3, 100, 120, 0x7800);

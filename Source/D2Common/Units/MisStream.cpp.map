@@ -22,7 +22,7 @@
       "usedTypes": [
         "D2MissileStreamStrc",
         "D2PoolManagerStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "b190069a",
       "paramStorage": [
@@ -50,7 +50,7 @@
       "usedTypes": [
         "D2MissileStreamStrc",
         "D2PoolManagerStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "2d14b545",
       "paramStorage": [
@@ -74,7 +74,7 @@
         "CanHitUnit"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "24d27b85",
@@ -114,8 +114,8 @@
       "usedTypes": [
         "D2DynamicPathStrc",
         "D2PathPointStrc",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "eCollisionFlags",
         "fpHit",
         "int32_t",
@@ -170,7 +170,7 @@
         "D2DynamicPathStrc",
         "D2MissileStreamStrc",
         "D2PathPointStrc",
-        "D2UnitStrc",
+        "UNIT",
         "MissileStream_Update_Slotm",
         "fpCreate",
         "fpUnknownMissileStream",

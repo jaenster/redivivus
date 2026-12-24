@@ -55,6 +55,8 @@
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
+#include "Source/D2Headers/D2OriginalLimits.h"
+#include "Source/D2Headers/D2OriginalModes.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -91,8 +93,8 @@ typedef D2WardenModuleObjectStrc * (__fastcall *pfnWardenCreateInterface)(::Ward
 #endif
 
 static eD2ArenaFlags CLIENT_ArenaFlags = ARENAFLAG_ClientUpdate; D2_STATIC_GUARD(CLIENT_ArenaFlags, "CLIENT_ArenaFlags");
-static eD2PlayerClassIDDWORD eD2PlayerClassIDDWORD_00712f00 = CLASS_SORCERESS; D2_STATIC_GUARD(eD2PlayerClassIDDWORD_00712f00, "eD2PlayerClassIDDWORD_00712f00");
-static uint8_t aQuestAvailabilityPacket[37] = {}; D2_STATIC_GUARD(aQuestAvailabilityPacket, "aQuestAvailabilityPacket");
+static eD2PlayerClassIDDWORD eD2PlayerClassIDDWORD_00712f00 = PLAYERCLASS_SORCERESS; D2_STATIC_GUARD(eD2PlayerClassIDDWORD_00712f00, "eD2PlayerClassIDDWORD_00712f00");
+static uint8_t aQuestAvailabilityPacket[QUEST_NUMCLASS] = {}; D2_STATIC_GUARD(aQuestAvailabilityPacket, "aQuestAvailabilityPacket");
 static uint32_t gdwWarpFadeExpireTime = 0; D2_STATIC_GUARD(gdwWarpFadeExpireTime, "gdwWarpFadeExpireTime");
 
 namespace D2Client {
@@ -120,7 +122,7 @@ void LeaveGame() {
 
 // SelectProc=1 handler: target must be a selectable corpse (type 2). Thunk that pushes pTargetUnit and calls IsSelectableCorpse2. pUnit (ECX) is the caster and is not read; pTargetUnit (EDX) is the unit under the cursor, which sSkillCheckActiveSkillSelectProc puts in EDX (00464335) and sSkillExecuteSelectProc passes through to the CALL at 004642f1.
 // 1.14d mac: 000fe88e
-int __fastcall SkillSelectProcIsSelectableCorpse2(D2UnitStrc * pUnit, D2UnitStrc * pTargetUnit) {
+int __fastcall SkillSelectProcIsSelectableCorpse2(::UNIT * pUnit, ::UNIT * pTargetUnit) {
     int bIsSelectableCorpse = D2Common::Skills::IsSelectableCorpse2(pTargetUnit);
     return bIsSelectableCorpse;
 }
@@ -129,26 +131,26 @@ using ::D2Common::Units::GetType;
 
 // SelectProc=4 handler: target must be a corpse valid for revive (Necromancer Revive). Thunk forwarding to IsCorpseValidForRevive. pUnit (ECX) is the caster and is not read; pTargetUnit (EDX) is the unit under the cursor, which sSkillCheckActiveSkillSelectProc puts in EDX (00464335) and sSkillExecuteSelectProc passes through to the CALL at 004642f1.
 // 1.14d mac: 000fe952
-int __fastcall SkillSelectProcIsCorpseValidForRevive(D2UnitStrc * pUnit, D2UnitStrc * pTargetUnit) {
+int __fastcall SkillSelectProcIsCorpseValidForRevive(::UNIT * pUnit, ::UNIT * pTargetUnit) {
     uint32_t bValid = D2Common::Skills::IsCorpseValidForRevive(pTargetUnit);
     return bValid;
 }
 
 // SelectProc=6 handler: target must be a living monster that can be revived. Thunk forwarding to CanReviveMonster. pUnit (ECX) is the caster and is not read; pTargetUnit (EDX) is the unit under the cursor, which sSkillCheckActiveSkillSelectProc puts in EDX (00464335) and sSkillExecuteSelectProc passes through to the CALL at 004642f1.
 // 1.14d mac: 000fe97e
-int __fastcall SkillSelectProcCanReviveMonster(D2UnitStrc * pUnit, D2UnitStrc * pTargetUnit) {
+int __fastcall SkillSelectProcCanReviveMonster(::UNIT * pUnit, ::UNIT * pTargetUnit) {
     uint32_t bCanRevive = D2Common::Skills::CanReviveMonster(pTargetUnit);
     return bCanRevive;
 }
 
 // SelectProc=5 handler: target must be a selectable corpse (primary type). Thunk forwarding to IsSelectableCorpse. pUnit (ECX) is the caster and is not read; pTargetUnit (EDX) is the unit under the cursor, which sSkillCheckActiveSkillSelectProc puts in EDX (00464335) and sSkillExecuteSelectProc passes through to the CALL at 004642f1.
 // 1.14d mac: 000fe968
-int __fastcall SkillSelectProcIsSelectableCorpse(D2UnitStrc * pUnit, D2UnitStrc * pTargetUnit) {
+int __fastcall SkillSelectProcIsSelectableCorpse(::UNIT * pUnit, ::UNIT * pTargetUnit) {
     int bSelectable = D2Common::Skills::IsSelectableCorpse(pTargetUnit);
     return bSelectable;
 }
 
-BOOL __fastcall ItemIsQuestItem(D2UnitStrc * pItem, D2UnitFindArgStrc * pUnitFindArg) {
+BOOL __fastcall ItemIsQuestItem(::UNIT * pItem, D2UnitFindArgStrc * pUnitFindArg) {
     if (pItem && UnitGetType(pItem) == UNIT_ITEM) {
       uint32_t bIsQuest;
       int nClassId = UnitGetClass(pItem);
@@ -161,7 +163,7 @@ BOOL __fastcall ItemIsQuestItem(D2UnitStrc * pItem, D2UnitFindArgStrc * pUnitFin
     return 0;
 }
 
-// Key-command handler: toggles the character screen. Reached only through gaCmdBindings[].pfnHandler, whose funcdef is __stdcall, and every one of its 56 sibling handlers is __stdcall. Left as "unknown" it emitted as cdecl and was the single strict compile error in globals.cpp.
+// Key-command handler: toggles the character screen. Reached only through sgtKeyFunctions[].pfnHandler, whose funcdef is __stdcall, and every one of its 56 sibling handlers is __stdcall. Left as "unknown" it emitted as cdecl and was the single strict compile error in globals.cpp.
 // 1.14d mac: 000a0823
 void __stdcall CmdToggleCharScreen() {
     UI::ui::SetUIFlag(UI_STATSCREEN, UI_TOGGLE, 1);
@@ -175,7 +177,7 @@ void __stdcall CmdToggleInventory() {
 // 1.14d mac: 000a0871
 void __stdcall CmdTogglePartyScreen() {
     eD2GSGameType eGameType = GAME::Game::GetD2GSGameType();
-    if (eGameType == GAMETYPE_SINGLEPLAYER) {
+    if (eGameType == GT_SINGLE_PLAYER) {
       return;
     }
 
@@ -242,7 +244,7 @@ void __stdcall ToggleHelpScreen() {
 // 1.14d mac: 000a09b9
 void __stdcall CmdToggleAutomap() {
     UI::ui::SetUIFlag(UI_AUTOMAP, UI_TOGGLE, 0);
-    BOOL bAutomapOpen = UI::ui::GetUIFlag(UI_AUTOMAP);
+    BOOL bAutomapOpen = UI::ui::UIVisible(UI_AUTOMAP);
     if (bAutomapOpen) {
       return;
     }
@@ -318,7 +320,7 @@ static inline void __stdcall CmdSelectSkillHotkeySlot(int nSlot) {
       exit(-1);
     }
 
-    bResult = UI::ui::GetUIFlag(UI_SKILLSELECT);
+    bResult = UI::ui::UIVisible(UI_SKILLSELECT);
     if (bResult) {
       UI::SpellSel::HandleSkillSelection(nSlot);
       return;
@@ -412,12 +414,12 @@ namespace UI::ui {
 
 // 1.14d mac: 000a07c8
 void __stdcall ToggleBeltRows() {
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pUnit = UNIT::Player::GetPlayerUnitUI();
     if (!pUnit) {
       return;
     }
 
-    pUnit = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pUnit->pInventory, 8);
+    pUnit = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pUnit->pInventory, 8);
     if (!pUnit) {
       return;
     }
@@ -477,17 +479,17 @@ void __stdcall CmdStopRun() {
     BOOL _bAlwaysRun;
     bool bAlwaysRun;
     GAME::Game::SetRunKeyDown(0);
-    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pUnit = UNIT::Player::GetPlayerUnitUI();
     if (!pUnit) {
       return;
     }
 
     _bAlwaysRun = GAME::Game::GetGlobalAlwaysRun();
-    if (!(!_bAlwaysRun && UnitGetType(pUnit) == UNIT_PLAYER && UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Run)) {
+    if (!(!_bAlwaysRun && UnitGetType(pUnit) == UNIT_PLAYER && UnitGetMode(pUnit) == PMODE_RUN)) {
       return;
     }
 
-    UNIT::UnitMode::SetAnimMode(pUnit, Walk);
+    UNIT::UnitMode::SetAnimMode(pUnit, PMODE_WALK);
     GAME::Msg::D2GSSendCmd(0x54);
 }
 
@@ -526,8 +528,8 @@ void __stdcall UpdateRoomLightPulse() {
     }
 
     gRoomLightPulse.nCurrentTick++;
-    D2RoomStrc* pRoom = UNIT::CUnit::GetCurrentRoom();
-    eD2LevelId eLevelId = LEVEL_None;
+    ROOM* pRoom = UNIT::CUnit::GetCurrentRoom();
+    eD2LevelId eLevelId = LEVEL_ID_NONE;
     if (pRoom) {
       eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     }
@@ -621,12 +623,12 @@ int __fastcall IsWhitespace(uint16_t * pChar) {
 
 // Small callback/thunk that reads a party names field from ECX+0x124 and forwards it to SetPartyNames.
 // 1.14d mac: 000dc0d4
-void __fastcall AutomapUpdatePartyNamesCallback(D2EscMenuItemStrc * pItem, D2UIMouseMsgStrc * pMsg) {
+void __fastcall AutomapUpdatePartyNamesCallback(D2EscMenuItemStrc * pItem, PARAMS * pMsg) {
     UI::Automap::SetPartyNames(pItem->nImageIndex);
 }
 
 // 1.14d mac: 0011e7c0
-void __fastcall MonUniqueCltSpawnPainWormDeathExplosion(D2UnitStrc * pUnit, int32_t nUMod, int32_t bIsChampion) {
+void __fastcall MonUniqueCltSpawnPainWormDeathExplosion(::UNIT * pUnit, int32_t nUMod, int32_t bIsChampion) {
     UNIT::MonUnique::PregnantCorpseBurst(pUnit);
 }
 
@@ -652,8 +654,8 @@ int __stdcall GetTradePlayerGoldAmount() {
 
 // 1.14d mac: 000f47e8
 void __fastcall TradeSendGoldToPartner(uint32_t nGoldAmount) {
-    if (UI::Trade::g_nTradeWindowState != 4 && UI::Trade::g_nTradeWindowState != 5 && UI::Trade::g_nTradeWindowState != 6) {
-      uint32_t nPlayerGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), UNITSTAT_gold, 0);
+    if (UI::Trade::g_nTradeWindowState != TRADE_WE_APPROVED_THEY_NO && UI::Trade::g_nTradeWindowState != TRADE_WE_NO_THEY_APPROVED && UI::Trade::g_nTradeWindowState != TRADE_WE_APPROVED_THEY_APPROVED) {
+      uint32_t nPlayerGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), STATS_GOLD, 0);
       if (nGoldAmount >= nPlayerGold) {
         gnTradePlayerGoldAmount = nPlayerGold;
         GAME::Msg::D2GSSendShortShortShort(0x4f, 8, (int16_t)(nPlayerGold >> 0x10), (int16_t)nPlayerGold);
@@ -666,18 +668,18 @@ void __fastcall TradeSendGoldToPartner(uint32_t nGoldAmount) {
     }
 
     GAME::Msg::D2GSSendShortShortShort(0x4f, 7, 0, 0);
-    UI::Trade::g_nTradeWindowState = 3;
+    UI::Trade::g_nTradeWindowState = TRADE_WE_NO_THEY_NO;
 }
 
 // 1.14d mac: 000f489d
 int __stdcall TradeIsTradeThrottled() {
-    if (UI::Trade::g_nTradeWindowState == 7) {
+    if (UI::Trade::g_nTradeWindowState == TRADE_WAITING_FOR_SERVER) {
       DWORD dwTickCount;
       if (UI::Trade::gdwTradeThrottleTimestamp != -1) {
         dwTickCount = GetTickCount();
         if (dwTickCount > UI::Trade::gdwTradeThrottleTimestamp + 30000U) {
           UI::Inv::ResetShopState();
-          UI::Trade::g_nTradeWindowState = 0;
+          UI::Trade::g_nTradeWindowState = TRADE_IDLE;
           UI::ui::CloseTradeWindow(0);
           GAME::Msg::SendLeaveGame();
           ClientModeInGame::SetExitVar1(0);
@@ -727,24 +729,24 @@ void __fastcall SCmdQuestSpecial(D2SCmdQuestDataStrc * pPacket) {
     }
 }
 
-// Handles GS→client packet 0x5E (quest availability update): copies 37 bytes (9 dwords + 1 byte) from packet payload into aQuestAvailabilityPacket global buffer, then sets bReceivedQuestAvailabilityPacket=1.
+// Handles GS→client packet 0x5E (quest availability update): copies 37 bytes (9 dwords + 1 byte) from packet payload into aQuestAvailabilityPacket global buffer, then sets sgbInit=1.
 // 1.14d mac: 0007ee6c
 void __fastcall SCmdQuestPickS(char * pBytes) {
     memcpy(aQuestAvailabilityPacket, pBytes + 1, sizeof(aQuestAvailabilityPacket));
-    bReceivedQuestAvailabilityPacket = 1;
+    sgbInit = 1;
 }
 
 int __stdcall HasReceivedQuestAvailability(int nUnused) {
-    return bReceivedQuestAvailabilityPacket;
+    return sgbInit;
 }
 
 // 1.14d mac: 0007eea6
 uint32_t __stdcall GetQuestAvailabilityByIndex(int32_t nUnused, int32_t nQuestIndex) {
-    if (!bReceivedQuestAvailabilityPacket) {
+    if (!sgbInit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x60);
       exit(-1);
     } else {
-      if (!(nQuestIndex < 0x25)) {
+      if (!(nQuestIndex < QUEST_NUMCLASS)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x65);
         exit(-1);
       }
@@ -763,8 +765,8 @@ void __fastcall SCmdQuestEventTrigger(char * pBytes) {
 }
 
 // The item on the local player's cursor, or NULL without a player. Unreferenced in 1.14d.
-D2UnitStrc * __stdcall GetPlayerCursorItem() {
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
+::UNIT * __stdcall GetPlayerCursorItem() {
+    ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
     if (pPlayer) {
       return D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pPlayer->pInventory);
     }
@@ -798,7 +800,7 @@ void __stdcall TextInitTextSystem() {
     } while (nCount);
 }
 
-void __stdcall TextSetUnknownFlag(D2UIMouseMsgStrc * pMsg) {
+void __stdcall TextSetUnknownFlag(PARAMS * pMsg) {
     D2Win::Src::D2WinFont::TextTooltipSetAttributes(nullptr, -1, -1, 0, 0);
     UI::Panel::CalcBeltSlotIndex(pMsg);
     if (UI::ui::gnPlayerCashDisplay != 1) {
@@ -2812,14 +2814,14 @@ void __thiscall WardenRC4Init(D2RC4StateStrc * pRc4State, uint8_t * pKey, uint32
 }
 
 // 1.14d mac: 000923e4
-void __fastcall SkillsSorStatExpireCallbackClearState(D2UnitStrc * pUnit, eD2States eState, D2StatListExStrc * pStatListEx) {
+void __fastcall SkillsSorStatExpireCallbackClearState(::UNIT * pUnit, eD2States eState, D2StatListExStrc * pStatListEx) {
     D2Common::DATATBLS::ItemStats::SetState(pUnit, eState, 0);
 }
 
 using ::D2Common::Units::GetClassId;
 
 // 1.14d mac: 000861ed
-void __fastcall SkillsAssStatExpireCallbackClearState(D2UnitStrc * pUnit, eD2States eState, D2StatListExStrc * nParam) {
+void __fastcall SkillsAssStatExpireCallbackClearState(::UNIT * pUnit, eD2States eState, D2StatListExStrc * nParam) {
     D2Common::DATATBLS::ItemStats::SetState(pUnit, eState, 0);
 }
 

@@ -21,10 +21,8 @@ struct D2GfxSettingsStrc;
 struct D2RendererCoreStrc;
 struct D2RendererFunctionsStrc;
 
-extern D2GfxSettingsStrc D2GFXRenderedData;
-extern BOOL bD2GFX_Windowed;
-extern uint32_t gnD2GFXResolutionMode;
-extern D2RendererFunctionsStrc * RENDERER_CurrentRenderedFunctions;
+extern D2GfxSettingsStrc gtGfxOptions;
+extern D2RendererFunctionsStrc * gpfnGraphics;
 extern uint8_t gaDirectDrawDitherPaletteRemap[1024];
 extern D2RenderStatisticsStrc gnTextureMemoryUsageBytes;
 extern D2RendererCoreStrc * RENDERER_SelectedRendererCore;
@@ -33,7 +31,7 @@ extern int gnRenderState;
 extern D2GfxSettingsStrc * pD2GFXRenderedDataStrc;
 extern BYTE * * gpPaletteTable;
 // ppvBits parameter of CreateDIBSection
-extern BYTE * gpRenderBackBufferBits;
+extern BYTE * gpbOffscreenBuffer;
 // struct tagRECT rInitialWindowRect
 // lpRect parameter of GetWindowRect
 // Game.exe exports it as data (?rInitialWindowRect@@3UtagRECT@@A).

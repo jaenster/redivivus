@@ -45,7 +45,7 @@
       "usedTypes": [
         "D2QuestArgStrc",
         "D2QuestDataStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2MonsterClassId"
       ],
       "dh": "722895c5",
@@ -76,7 +76,7 @@
       "usedTypes": [
         "D2BitBufferStrc",
         "D2QuestDataStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "6916bcee",
       "paramStorage": [
@@ -119,7 +119,7 @@
       "usedTypes": [
         "D2BitBufferStrc",
         "D2QuestDataStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "17c6887d",
@@ -229,7 +229,7 @@
         "D2ObjectInitFnArg",
         "D2QuestDataA5Q3Strc",
         "D2QuestDataStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],

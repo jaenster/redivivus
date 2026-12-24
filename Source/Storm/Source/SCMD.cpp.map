@@ -23,15 +23,15 @@
       "dh": "a39f7865",
       "paramStorage": [
         [
-          "cmdDef",
+          "ptr",
           "EAX:4"
         ],
         [
-          "str",
+          "string",
           "ECX:4"
         ],
         [
-          "outConsumed",
+          "datachars",
           "EDX:4"
         ]
       ]
@@ -60,15 +60,15 @@
       "dh": "14c38467",
       "paramStorage": [
         [
-          "cmdDef",
+          "ptr",
           "EAX:4"
         ],
         [
-          "str",
+          "string",
           "EDI:4"
         ],
         [
-          "outConsumed",
+          "datachars",
           "Stack[0x4]:4"
         ]
       ]
@@ -97,15 +97,15 @@
       "dh": "0c19c1b3",
       "paramStorage": [
         [
-          "cmdDef",
+          "ptr",
           "EDI:4"
         ],
         [
-          "str",
+          "string",
           "ESI:4"
         ],
         [
-          "outConsumed",
+          "datachars",
           "Stack[0x4]:4"
         ]
       ]
@@ -131,21 +131,21 @@
       ],
       "usedTypes": [
         "CMDERROR",
-        "pfnSCmdErrorCallback",
+        "SCMDERRORCALLBACK",
         "uint32_t"
       ],
       "dh": "8cef338e",
       "paramStorage": [
         [
-          "errorCode",
+          "errorcode",
           "EDI:4"
         ],
         [
-          "pfnCallback",
+          "errorcallback",
           "Stack[0x4]:4"
         ],
         [
-          "szItem",
+          "itemstring",
           "EBX:4"
         ]
       ]
@@ -169,9 +169,9 @@
       ],
       "usedTypes": [
         "CMDDEF *",
-        "StormCmdProcessingStrc",
-        "pfnSCmdErrorCallback",
-        "pfnSCmdUnknownArgCallback"
+        "PROCESSING",
+        "SCMDERRORCALLBACK",
+        "SCMDEXTRACALLBACK"
       ],
       "dh": "c05abf50",
       "paramStorage": [
@@ -180,19 +180,19 @@
           "EAX:4"
         ],
         [
-          "pProcessing",
+          "processing",
           "Stack[0x4]:4"
         ],
         [
-          "dwCmdList",
+          "nextarg",
           "Stack[0x8]:4"
         ],
         [
-          "pfnCallback",
+          "extracallback",
           "Stack[0xc]:4"
         ],
         [
-          "pfnErrorCallback",
+          "errorcallback",
           "Stack[0x10]:4"
         ]
       ]
@@ -348,15 +348,15 @@
       "dh": "e0c59a27",
       "paramStorage": [
         [
-          "cmdList",
+          "firstdef",
           "EAX:4"
         ],
         [
-          "str",
+          "string",
           "EDI:4"
         ],
         [
-          "minLen",
+          "minlength",
           "Stack[0x4]:4"
         ]
       ]
@@ -501,35 +501,35 @@
       "dh": "43f91fb1",
       "paramStorage": [
         [
-          "dwFlags",
+          "flags",
           "Stack[0x4]:4"
         ],
         [
-          "dwId",
+          "id",
           "Stack[0x8]:4"
         ],
         [
-          "szText",
+          "name",
           "Stack[0xc]:4"
         ],
         [
-          "pVariable",
+          "variableptr",
           "Stack[0x10]:4"
         ],
         [
-          "dwVariableBytes",
+          "variablebytes",
           "Stack[0x14]:4"
         ],
         [
-          "dwSetValue",
+          "setvalue",
           "Stack[0x18]:4"
         ],
         [
-          "dwSetMask",
+          "setmask",
           "Stack[0x1c]:4"
         ],
         [
-          "pfnCallback",
+          "callback",
           "Stack[0x20]:4"
         ]
       ]
@@ -563,15 +563,15 @@
       "dh": "698f88ed",
       "paramStorage": [
         [
-          "str",
+          "string",
           "EAX:4"
         ],
         [
-          "cmdDef",
+          "ptr",
           "EBX:4"
         ],
         [
-          "outConsumed",
+          "datachars",
           "EDX:4"
         ]
       ]
@@ -593,20 +593,20 @@
       ],
       "usedTypes": [
         "CMDDEF",
-        "StormCmdProcessingStrc"
+        "PROCESSING"
       ],
       "dh": "d7966c43",
       "paramStorage": [
         [
-          "pProcessing",
+          "processing",
           "ESI:4"
         ],
         [
-          "szArgLine",
+          "string",
           "Stack[0x4]:4"
         ],
         [
-          "outConsumed",
+          "datachars",
           "Stack[0x8]:4"
         ]
       ]
@@ -633,22 +633,22 @@
       ],
       "usedTypes": [
         "CMDDEF",
-        "StormCmdProcessingStrc",
-        "pfnSCmdErrorCallback",
+        "PROCESSING",
+        "SCMDERRORCALLBACK",
         "uint32_t"
       ],
       "dh": "40256ae4",
       "paramStorage": [
         [
-          "pfnErrorCallback",
+          "errorcallback",
           "ECX:4"
         ],
         [
-          "szText",
+          "string",
           "EDX:4"
         ],
         [
-          "pProcessing",
+          "processing",
           "Stack[0x4]:4"
         ]
       ]
@@ -674,34 +674,34 @@
       ],
       "usedTypes": [
         "CMDDEF *",
-        "StormCmdProcessingStrc",
-        "pfnSCmdErrorCallback",
-        "pfnSCmdUnknownArgCallback"
+        "PROCESSING",
+        "SCMDERRORCALLBACK",
+        "SCMDEXTRACALLBACK"
       ],
       "dh": "50a466be",
       "paramStorage": [
         [
-          "cmdDefPtr",
+          "nextarg",
           "EAX:4"
         ],
         [
-          "str",
+          "string",
           "EDX:4"
         ],
         [
-          "pProcessing",
+          "processing",
           "ECX:4"
         ],
         [
-          "noFileExpand",
+          "quoted",
           "Stack[0x4]:4"
         ],
         [
-          "unknownCb",
+          "extracallback",
           "Stack[0x8]:4"
         ],
         [
-          "errorCb",
+          "errorcallback",
           "Stack[0xc]:4"
         ]
       ]
@@ -726,7 +726,7 @@
       "dh": "c4aef211",
       "paramStorage": [
         [
-          "nCmdId",
+          "id",
           "Stack[0x4]:4"
         ]
       ]
@@ -772,7 +772,7 @@
       "dh": "a99a2578",
       "paramStorage": [
         [
-          "nCmdId",
+          "id",
           "Stack[0x4]:4"
         ]
       ]
@@ -799,15 +799,15 @@
       "dh": "2068de0c",
       "paramStorage": [
         [
-          "dwCmdId",
+          "id",
           "Stack[0x4]:4"
         ],
         [
-          "szText",
+          "buffer",
           "Stack[0x8]:4"
         ],
         [
-          "dwBufferSize",
+          "bufferchars",
           "Stack[0xc]:4"
         ]
       ]
@@ -834,11 +834,11 @@
       "dh": "e9e9f602",
       "paramStorage": [
         [
-          "pArgList",
+          "listptr",
           "Stack[0x4]:4"
         ],
         [
-          "nCount",
+          "numargs",
           "Stack[0x8]:4"
         ]
       ]
@@ -861,32 +861,32 @@
       ],
       "usedTypes": [
         "CMDDEF *",
-        "StormCmdProcessingStrc",
+        "PROCESSING",
         "char *",
-        "pfnSCmdErrorCallback",
-        "pfnSCmdUnknownArgCallback",
+        "SCMDERRORCALLBACK",
+        "SCMDEXTRACALLBACK",
         "uint32_t"
       ],
       "dh": "b110fa79",
       "paramStorage": [
         [
-          "ppszCursor",
+          "stringptr",
           "ECX:4"
         ],
         [
-          "pProcessing",
+          "processing",
           "EDX:4"
         ],
         [
-          "pCmdList",
+          "nextarg",
           "Stack[0x4]:4"
         ],
         [
-          "pfnUnknownCallback",
+          "extracallback",
           "Stack[0x8]:4"
         ],
         [
-          "pfnErrorCallback",
+          "errorcallback",
           "Stack[0xc]:4"
         ]
       ]
@@ -908,7 +908,7 @@
       "dh": "9709e1a8",
       "paramStorage": [
         [
-          "nCmdId",
+          "id",
           "Stack[0x4]:4"
         ]
       ]
@@ -934,26 +934,26 @@
       ],
       "usedTypes": [
         "CMDDEF",
-        "StormCmdProcessingStrc",
-        "pfnSCmdErrorCallback",
-        "pfnSCmdUnknownArgCallback"
+        "PROCESSING",
+        "SCMDERRORCALLBACK",
+        "SCMDEXTRACALLBACK"
       ],
       "dh": "fab7a255",
       "paramStorage": [
         [
-          "szCommandLine",
+          "cmdline",
           "Stack[0x4]:4"
         ],
         [
-          "bSkipFirstToken",
+          "skipprogname",
           "Stack[0x8]:4"
         ],
         [
-          "pfnUnknownCallback",
+          "extracallback",
           "Stack[0xc]:4"
         ],
         [
-          "pfnErrorCallback",
+          "errorcallback",
           "Stack[0x10]:4"
         ]
       ]
@@ -973,17 +973,17 @@
         "SCmdProcessCommandLine"
       ],
       "usedTypes": [
-        "pfnSCmdErrorCallback",
-        "pfnSCmdUnknownArgCallback"
+        "SCMDERRORCALLBACK",
+        "SCMDEXTRACALLBACK"
       ],
       "dh": "50c79cba",
       "paramStorage": [
         [
-          "pfnUnknownCallback",
+          "extracallback",
           "Stack[0x4]:4"
         ],
         [
-          "pfnErrorCallback",
+          "errorcallback",
           "Stack[0x8]:4"
         ]
       ]

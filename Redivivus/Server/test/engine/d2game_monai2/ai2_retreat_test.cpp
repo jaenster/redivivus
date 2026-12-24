@@ -12,11 +12,11 @@ namespace {
 
 namespace AI = D2Game::Monster::AI;
 
-void SetLife(D2UnitStrc * p, int nPercent) {
-    const int nMax = Stat(p, UNITSTAT_maxhp);
+void SetLife(UNIT * p, int nPercent) {
+    const int nMax = Stat(p, STATS_MAXHP);
     if (nMax > 0) {
         const int32_t n = (int32_t)((int64_t)nMax * nPercent / 100);
-        D2Common::Stats::StatsEx::SetUnitStat(p, UNITSTAT_hitpoints, n < 0x100 ? 0x100 : n, 0);
+        D2Common::Stats::StatsEx::SetUnitStat(p, STATS_HITPOINTS, n < 0x100 ? 0x100 : n, 0);
     }
 }
 
@@ -27,7 +27,7 @@ bool ThinkOnce(Field & f, uint32_t nGuid, int nFrom, int nMax) {
         d2game_units::Tick();
         f.UpdateClient();
         MakeSturdy(f.Player());
-        D2UnitStrc * p = FindMonster(nGuid);
+        UNIT * p = FindMonster(nGuid);
         if (!p) {
             return false;
         }
@@ -52,14 +52,14 @@ TEST_CASE("ai2 retreat: a baboon in retreat counts its ticks down, clearing its 
             UnitScope tScope;
             Field f(1, "ai2bab");
             REQUIRE(f.Ok());
-            D2UnitStrc * p = f.Spawn(48, nDx, 0, 0x3500 + (uint32_t)(nLife + nDx));
+            UNIT * p = f.Spawn(48, nDx, 0, 0x3500 + (uint32_t)(nLife + nDx));
             if (!p) {
                 continue;
             }
-            const uint32_t nGuid = p->nUnitGUID;
+            const uint32_t nGuid = p->dwId;
             D2AiGeneralStrc * pAi = AiOf(p);
-            REQUIRE(V(pAi->fpFunction) == &AI::ThinkBaboon);
-            const int nRegen = Stat(p, UNITSTAT_hpregen);
+            REQUIRE(V(pAi->pfnAi) == &AI::ThinkBaboon);
+            const int nRegen = Stat(p, STATS_HPREGEN);
             SetLife(p, nLife);
             pAi->nArgs[0] = 3;
             pAi->nArgs[1] = 1;
@@ -75,7 +75,7 @@ TEST_CASE("ai2 retreat: a baboon in retreat counts its ticks down, clearing its 
             }
             CHECK(V(pAi->nArgs[1]) == 0);
             // A bonus of 0 taken off leaves the regen as it was.
-            CHECK(Stat(p, UNITSTAT_hpregen) == nRegen);
+            CHECK(Stat(p, STATS_HPREGEN) == nRegen);
             SetLife(p, nLife);
             ThinkOnce(f, nGuid, V(pAi->nArgs[0]), 60);
             CHECK(V(AiOf(FindMonster(nGuid))->nArgs[0]) >= 0);
@@ -91,9 +91,9 @@ TEST_CASE("ai2 retreat: a wounded baboon under attack may start a retreat with a
     UnitScope tScope;
     Field f(1, "ai2bab2");
     REQUIRE(f.Ok());
-    D2UnitStrc * p = f.SpawnInReach(48, 0x3520);
+    UNIT * p = f.SpawnInReach(48, 0x3520);
     REQUIRE(p != nullptr);
-    const uint32_t nGuid = p->nUnitGUID;
+    const uint32_t nGuid = p->dwId;
     bool bRetreat = false;
     for (int i = 0; i < 600 && !bRetreat; i++) {
         p = FindMonster(nGuid);
@@ -122,12 +122,12 @@ TEST_CASE("ai2 retreat: Mephisto far from his target closes in, near and wounded
             UnitScope tScope;
             Field f(1, "ai2meph");
             REQUIRE(f.Ok());
-            D2UnitStrc * p = f.Spawn(242, nDx, 0, 0x3540 + (uint32_t)(nDx * 3 + nLife));
+            UNIT * p = f.Spawn(242, nDx, 0, 0x3540 + (uint32_t)(nDx * 3 + nLife));
             if (!p) {
                 continue;
             }
-            const uint32_t nGuid = p->nUnitGUID;
-            REQUIRE(V(AiOf(p)->fpFunction) == &AI::ThinkMephisto);
+            const uint32_t nGuid = p->dwId;
+            REQUIRE(V(AiOf(p)->pfnAi) == &AI::ThinkMephisto);
             const int nStart = Distance(p, f.Player());
             int nClosest = nStart;
             for (int i = 0; i < 200; i++) {

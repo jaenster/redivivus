@@ -22,7 +22,7 @@
         "D2UnitDataPlayerInteractedNPCStrc",
         "D2UnitDataPlayerInteractedNPCStrc *",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "a24dfd8b",
@@ -87,7 +87,7 @@
       "usedTypes": [
         "D2UnitDataPlayerInteractedNPCStrc *",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "7073507c",
@@ -131,7 +131,7 @@
       ],
       "usedTypes": [
         "D2SkillListStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -173,8 +173,8 @@
       ],
       "usedTypes": [
         "D2CorpseStrc",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "SGAMEDATA",
         "uint32_t"
       ],
@@ -216,7 +216,7 @@
         "FreeAllTimersForUnit"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "0d15b88d",
@@ -247,8 +247,8 @@
         "FreeServerUnit"
       ],
       "usedTypes": [
-        "D2UnitStrc",
-        "D2UnitStrc *",
+        "UNIT",
+        "UNIT *",
         "SGAMEDATA"
       ],
       "dh": "73dad420",
@@ -275,7 +275,7 @@
         "SetTargetUnitForDynamicUnit"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "6649f3db",
@@ -310,7 +310,7 @@
         "SetEvent"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -347,8 +347,8 @@
       "calledFunctions": [
         "sPlaceItemInInventory",
         "SetItemDataPage",
-        "GetYPosFromDynamicPathUnit",
-        "GetXPosFromDynamicPathUnit",
+        "UnitGetGameY",
+        "UnitGetGameX",
         "ItemToInventory",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -356,7 +356,7 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t"
@@ -372,11 +372,11 @@
           "Stack[0x8]:4"
         ],
         [
-          "pUnit",
+          "pPlayer",
           "EBX:4"
         ],
         [
-          "pUnit2",
+          "pItem",
           "ESI:4"
         ]
       ]
@@ -400,9 +400,9 @@
         "exit"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
-        "eD2BodyLoc",
+        "EINVBODYLOC",
         "int32_t",
         "uint32_t"
       ],
@@ -413,11 +413,11 @@
           "Stack[0x4]:4"
         ],
         [
-          "pUnit",
+          "pPlayer",
           "EDI:4"
         ],
         [
-          "pUnit2",
+          "pItem",
           "EAX:4"
         ]
       ]
@@ -434,14 +434,14 @@
       "namespace": "D2Game::PLAYER::Player",
       "calledFunctions": [
         "sPlaceItemInBelt",
-        "GetXPosFromDynamicPathUnit",
+        "UnitGetGameX",
         "TryPlaceInBelt",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t"
@@ -461,7 +461,7 @@
           "EDI:4"
         ],
         [
-          "pUnit2",
+          "pItem",
           "ECX:4"
         ]
       ]
@@ -487,13 +487,13 @@
         "AttachStatListToUnit",
         "D2AddStatToStatsListEx",
         "IsStackable",
-        "GetMaxStack",
+        "ITEMSGetMaxStack",
         "SetUnitStat"
       ],
       "usedTypes": [
         "D2CharStatsTxt",
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -533,14 +533,14 @@
       "namespace": "D2Game::PLAYER::Player",
       "calledFunctions": [
         "CreateStarterItems",
-        "ConvertItemCodeToClassIdAndGetItemsTxtLine",
+        "DataTablesGetItemStatsByCode",
         "sCreateStartItemUnit",
         "EditItemDataItemFlag",
         "SetBodyLoc",
-        "GetTxtItemTypesBeltable",
+        "ITEMSIsBeltable",
         "sPlaceItemInInventory",
         "ITEMSIsA",
-        "GetMaxDurabilityFromUnit",
+        "StatsGetCurrentMaxDurability",
         "SetUnitStat",
         "sEquipItemToBodyLoc",
         "GetInstructionPointer",
@@ -553,10 +553,10 @@
         "D2CharItemStrc",
         "D2CharStatsTxt",
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2UnitStat",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint16_t",
         "uint32_t"
@@ -602,7 +602,7 @@
       "usedTypes": [
         "D2CharItemStrc",
         "D2CharStatsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint8_t"
       ],
@@ -647,8 +647,8 @@
         "SendItemPutInBelt"
       ],
       "usedTypes": [
-        "D2ClientStrc",
-        "D2UnitStrc",
+        "SCLIENT",
+        "UNIT",
         "int32_t"
       ],
       "dh": "f52ee4c9",
@@ -681,8 +681,8 @@
       ],
       "usedTypes": [
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
-        "eD2UnitType",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -713,7 +713,7 @@
       ],
       "usedTypes": [
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "88ca4f67",
@@ -747,9 +747,9 @@
       ],
       "usedTypes": [
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "uint32_t"
       ],
       "dh": "5cf3dacc",
@@ -783,15 +783,15 @@
         "ObjmodeHandleObjectDeactivation",
         "ItemsGetLine",
         "CubeOnCubeInteractionEnd",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendInteractionStop"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -828,12 +828,12 @@
         "ChangeAnimMode",
         "SetState",
         "RemoveUnitTimersByType",
-        "GetOwnerGUID",
+        "INVENTORYGetLinkUnitId",
         "SendCorpseAssignSender"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "POINT",
         "SGAMEDATA",
         "int32_t"
@@ -877,14 +877,14 @@
       ],
       "usedTypes": [
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
       "dh": "2dc6bdc7",
       "paramStorage": [
         [
-          "pUnit",
+          "pPlayer",
           "ECX:4"
         ],
         [
@@ -912,14 +912,14 @@
       ],
       "usedTypes": [
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
       "dh": "2a78d497",
       "paramStorage": [
         [
-          "pUnit",
+          "pPlayer",
           "ECX:4"
         ]
       ]
@@ -949,9 +949,9 @@
         "exit"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -962,7 +962,7 @@
           "ECX:4"
         ],
         [
-          "pUnit",
+          "pPlayer",
           "EDX:4"
         ]
       ]
@@ -989,10 +989,10 @@
         "SetStat"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "POINT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "uint32_t"
       ],
       "dh": "19f58ded",
@@ -1036,9 +1036,9 @@
       ],
       "usedTypes": [
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "uint32_t"
       ],
       "dh": "36d0e73f",
@@ -1069,12 +1069,12 @@
       "namespace": "D2Game::PLAYER::Player",
       "calledFunctions": [
         "SetHotkey",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SetGotkeyInfo"
       ],
       "usedTypes": [
-        "D2ClientStrc",
-        "D2UnitStrc",
+        "SCLIENT",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint16_t",
@@ -1125,8 +1125,8 @@
       ],
       "usedTypes": [
         "D2LevelPlayerCountArgStrc",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "SGAMEDATA",
         "eD2LevelId"
       ],
@@ -1193,7 +1193,7 @@
         "CheckForModeZeroDeath"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "df8c2e7b",
@@ -1279,7 +1279,7 @@
         "GetInventoryGoldLimit"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint32_t"
       ],
@@ -1314,13 +1314,13 @@
         "GetDifficultyLevels",
         "StatsGetCurrentStat",
         "ExperienceGetLineLevel",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SetExperienceLoss",
         "SetUnitStat"
       ],
       "usedTypes": [
-        "D2ClientStrc",
-        "D2UnitStrc",
+        "SCLIENT",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t"
@@ -1354,7 +1354,7 @@
         "ExpApplyDeathExpPenalty"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "c9a007f4",
@@ -1389,7 +1389,7 @@
       ],
       "usedTypes": [
         "D2PlayerHostileCheckArgStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint32_t"
       ],
@@ -1425,7 +1425,7 @@
       ],
       "usedTypes": [
         "D2PlayerHostileCheckArgStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "00d4a1d4",
@@ -1456,7 +1456,7 @@
       ],
       "usedTypes": [
         "D2PlayerHostileCheckArgStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint32_t"
       ],
@@ -1492,7 +1492,7 @@
       ],
       "usedTypes": [
         "D2PlayerHostileCheckArgStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "70638ac8",
@@ -1520,7 +1520,7 @@
       "calledFunctions": [
         "GetActiveWeaponForSkill",
         "GetEquippedWeaponInfo",
-        "CanDualWield",
+        "UnitCanCarryTwoWeapons",
         "GetCurrentSkill",
         "GetSkillsTxt",
         "GetFlags",
@@ -1532,7 +1532,7 @@
         "D2InventoryStrc",
         "D2SkillStrc",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -1560,11 +1560,11 @@
         "GetEquipedWeapon",
         "SeverItemGetOwner",
         "GetPrimaryWeapon",
-        "CanDualWield",
+        "UnitCanCarryTwoWeapons",
         "GetActiveWeaponForSkill"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "8bf4414c",
@@ -1597,7 +1597,7 @@
         "GetPrimaryWeapon"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "d83fa3a5",

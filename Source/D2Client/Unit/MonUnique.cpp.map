@@ -37,7 +37,7 @@
         "GetMonUModList"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "uint8_t"
       ],
       "dh": "17dcdd8d",
@@ -62,7 +62,7 @@
         "GetNameSeed"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "uint16_t"
       ],
       "dh": "4a248269",
@@ -87,7 +87,7 @@
         "SetNameSeed"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "uint16_t"
       ],
       "dh": "0b403b42",
@@ -116,7 +116,7 @@
         "SetBossId"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int16_t"
       ],
       "dh": "5fe221cf",
@@ -145,7 +145,7 @@
         "GetBossId"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int16_t"
       ],
       "dh": "47e567df",
@@ -170,7 +170,7 @@
         "CheckMonTypeForMonster"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "uint16_t"
       ],
       "dh": "537cd879",
@@ -200,7 +200,7 @@
       ],
       "usedTypes": [
         "D2UnitDataMonsterStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint16_t"
       ],
       "dh": "f49c7e33",
@@ -234,7 +234,7 @@
       ],
       "usedTypes": [
         "D2UnitDataUnion",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "04ab7650",
@@ -277,7 +277,7 @@
         "D2MonStatsTxt",
         "D2SuperUniquesTxt",
         "D2UnitDataMonsterStrc",
-        "D2UnitStrc",
+        "UNIT",
         "WCHAR",
         "int32_t",
         "uint16_t",
@@ -321,7 +321,7 @@
         "D2LightMapStrc",
         "D2MonStats2Txt",
         "D2SeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint64_t"
       ],
@@ -355,7 +355,7 @@
         "MonUniqueCltClearMonsterOverride"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "03c5ad47",
@@ -392,7 +392,7 @@
       ],
       "usedTypes": [
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "0cd2ed6e",
@@ -427,7 +427,7 @@
         "SetUnitStat"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "311a7799",
@@ -461,7 +461,7 @@
       ],
       "usedTypes": [
         "D2UnitDataMonsterStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint8_t"
       ],
       "dh": "42281952",
@@ -485,13 +485,13 @@
       "calledFunctions": [
         "MakeFireExposionAttack",
         "GetShiftedFrameMetrics",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "CastAttack",
         "SoundPlaySound"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "dc5535cd",
@@ -523,13 +523,13 @@
       "calledFunctions": [
         "MakeMonsterCorpseExplodeAttack",
         "GetShiftedFrameMetrics",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "CastAttack",
         "SoundPlaySound"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "3cd56638",
@@ -575,7 +575,7 @@
         "BossDeathBaal"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -611,12 +611,12 @@
         "StatsGetCurrentStat",
         "SpawnMissilesAtTarget",
         "GetShiftedFrameMetrics",
-        "GetYPosFromDynamicPathUnit",
-        "GetXPosFromDynamicPathUnit",
+        "UnitGetGameY",
+        "UnitGetGameX",
         "CreateMissileAtXY"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "int32_t"
       ],
@@ -651,14 +651,14 @@
         "GetShiftedFrameMetrics",
         "RemoveAllOverlays",
         "AddOverlayToUnit",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "SpawnMonstersAroundUnit"
       ],
       "usedTypes": [
         "D2SeedStrc",
         "D2UnitDataMonsterStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "97b75ba8",
@@ -696,8 +696,8 @@
       ],
       "usedTypes": [
         "D2SkillArgStrc",
-        "D2UnitStrc",
-        "eD2UnitType",
+        "UNIT",
+        "UNIT_TYPE",
         "eMissilesId",
         "int32_t"
       ],
@@ -734,7 +734,7 @@
         "sSpawnDirectionalMissiles"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "1d81f334",
@@ -769,7 +769,7 @@
         "sSpawnDirectionalMissiles"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "7c8d1b1c",
@@ -805,7 +805,7 @@
         "sSpawnDirectionalMissiles"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "791ac899",
@@ -838,11 +838,11 @@
         "ApplyModifierNihlathak",
         "MissileGetOwnerUnit",
         "CheckMonTypeForMonster",
-        "GetConfirmedTargetUnit",
+        "UnitGetEnemy",
         "GetXSP1",
         "GetYSP1",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "InitDefault",
         "InitSeedParam666",
         "GetLevel",
@@ -852,7 +852,7 @@
       "usedTypes": [
         "D2DynamicPathStrc",
         "D2SeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "eMissilesId",
         "int32_t",
@@ -893,8 +893,8 @@
         "CreateMissileAtXY"
       ],
       "usedTypes": [
-        "D2UnitStrc",
-        "eD2UnitType",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -928,17 +928,17 @@
         "SpawnSuicideExplosion",
         "GetDificulity",
         "GetShiftedFrameMetrics",
-        "GetYPosFromDynamicPathUnit",
-        "GetXPosFromDynamicPathUnit",
+        "UnitGetGameY",
+        "UnitGetGameX",
         "CreateMissileAtXY",
         "GetYPos",
         "GetXPos"
       ],
       "usedTypes": [
         "D2MonStatsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "eMissilesId",
         "int32_t",
         "uint32_t"
@@ -977,8 +977,8 @@
         "SoundPlaySound"
       ],
       "usedTypes": [
-        "D2UnitStrc",
-        "eD2UnitType"
+        "UNIT",
+        "UNIT_TYPE"
       ],
       "dh": "afafcb28",
       "paramStorage": [
@@ -1003,7 +1003,7 @@
       ],
       "usedTypes": [
         "D2UnitDataMonsterStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -1039,7 +1039,7 @@
         "MonUniqueDispatchModifierByIndex"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "895caa5f",
       "paramStorage": [
@@ -1064,7 +1064,7 @@
         "MonUniqueDispatchModifierByIndex"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "ecf37c4b",
       "paramStorage": [
@@ -1089,7 +1089,7 @@
         "MonUniqueDispatchModifierByIndex"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "b18cf347",
       "paramStorage": [
@@ -1114,7 +1114,7 @@
         "MonUniqueDispatchModifierByIndex"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "c54d2f50",
       "paramStorage": [
@@ -1139,7 +1139,7 @@
         "MonUniqueDispatchModifierByIndex"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "8f6e8b0d",
       "paramStorage": [
@@ -1174,7 +1174,7 @@
         "DrawText0"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "WCHAR",
         "int32_t",
         "uint16_t",
@@ -1215,7 +1215,7 @@
         "SetNameSeed2"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "uint16_t"
       ],
       "dh": "dfab5f4e",

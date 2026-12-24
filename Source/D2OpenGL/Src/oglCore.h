@@ -98,7 +98,7 @@ void OGL_AtExitRelease(); // 1.14d mac: 002df42b
 // Frees the block buffers and the perspective and vertex tables and returns 1.
 // Described from the Mac body (no Windows twin).
 BOOL OGL_Release(); // 1.14d mac: 002df45c
-BOOL OGL_CreateWindow(void * hWindow, int nResolutionMode); // 1.14d mac: 002df47b
+BOOL OpenGLCreateSurface(void * hWindow, int nResolutionMode); // 1.14d mac: 002df47b
 // Described from the Mac body (no Windows twin).
 BOOL OGL_DestroyWindow(); // 1.14d mac: 002df760
 // Shuts the OpenGL renderer down: releases a global interface object, shuts down the Smacker video state when the screen is 800x600, shuts down sprites, and closes the Mac window.
@@ -109,7 +109,7 @@ void OGL_ClearCaches(); // 1.14d mac: 002df7ed
 // Was OGL_EndCutScene, the Windows name of the slot; the body pauses and resumes the surface.
 void OGL_PauseSurface(void * hWindow, int nResolutionMode, int nWindowState); // 1.14d mac: 002df81a
 BOOL OGL_BeginCutScene(); // 1.14d mac: 002df864
-void OGL_PlayCutScene(char * szFile, int nResolutionMode, D2OGLFrameCallbackFn pfnFrame); // 1.14d mac: 002df86e
+void OpenGLPlayCutscene(char * szFile, int nResolutionMode, D2OGLFrameCallbackFn pfnFrame); // 1.14d mac: 002df86e
 BOOL OGL_CheckCutScene(); // 1.14d mac: 002df8f1
 BOOL OGL_BeginScene(BOOL bClear, BYTE nRed, BYTE nGreen, BYTE nBlue); // 1.14d mac: 002df903
 BOOL OGL_EndScene1(); // 1.14d mac: 002df978

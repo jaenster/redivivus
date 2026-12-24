@@ -23,10 +23,10 @@
         "PacketUpdateForClient"
       ],
       "usedTypes": [
-        "D2ClientStrc",
-        "D2UnitStrc",
+        "SCLIENT",
+        "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "88347af5",
@@ -63,9 +63,9 @@
         "sDispatchUnitUpdate"
       ],
       "usedTypes": [
-        "D2ClientStrc",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "SCLIENT",
+        "ROOM",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -76,7 +76,7 @@
           "Stack[0x4]:4"
         ],
         [
-          "pRoomNode",
+          "pRoom",
           "EAX:4"
         ],
         [
@@ -105,8 +105,8 @@
         "sSendRoomUnitUpdates"
       ],
       "usedTypes": [
-        "D2ClientStrc",
-        "D2RoomStrc",
+        "SCLIENT",
+        "ROOM",
         "SGAMEDATA",
         "int32_t",
         "uint8_t"
@@ -148,12 +148,12 @@
         "exit"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2DrlgDeleteStrc",
-        "D2RoomStrc",
-        "D2RoomStrc *",
-        "D2UnitStrc",
-        "eD2UnitType",
+        "ROOM",
+        "ROOM *",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -193,13 +193,13 @@
         "exit"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2DrlgRoomCoordsStrc",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "SGAMEDATA",
         "eD2LevelId",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "d2397dfd",
@@ -241,13 +241,13 @@
         "exit"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2DrlgRoomCoordsStrc",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "SGAMEDATA",
         "eD2LevelId",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "954eac9f",
@@ -285,9 +285,9 @@
         "DrlgRoomRemoveClientFromRoom"
       ],
       "usedTypes": [
-        "D2ClientStrc",
-        "D2RoomStrc",
-        "D2RoomStrc *",
+        "SCLIENT",
+        "ROOM",
+        "ROOM *",
         "int32_t",
         "uint32_t"
       ],
@@ -322,7 +322,7 @@
         "SendActTimeOfDay"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2GSPacketSrv0x",
         "SGAMEDATA",
         "eD2LevelId",
@@ -360,7 +360,7 @@
         "InitTaintedSunForAct"
       ],
       "usedTypes": [
-        "D2DrlgActStrc",
+        "ACT",
         "SGAMEDATA",
         "eD2LevelId",
         "uint32_t"
@@ -390,13 +390,13 @@
       "calledFunctions": [
         "WarpToAct",
         "IsArenaLevel",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "sInitDrlgAct",
         "SetConnectionState",
         "ClientGetControlUnit",
         "PetsFreeAllPetsByType",
         "StatesRemoveDisguiseStates",
-        "GetUnitSizeX",
+        "UnitCalculateSizeX",
         "SpawnUnit",
         "GetFreeCoordinatesWithIncrementValue",
         "UnitGetRoom",
@@ -407,18 +407,18 @@
         "SetAct",
         "TellClientToLoadAct",
         "RoomLinkUnitToUpdateList",
-        "GetYPosFromDynamicPathUnit",
-        "GetXPosFromDynamicPathUnit",
+        "UnitGetGameY",
+        "UnitGetGameX",
         "PetsManagePetsByType",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
-        "D2ClientStrc",
-        "D2DrlgActStrc *",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "SCLIENT",
+        "ACT *",
+        "ROOM",
+        "UNIT",
         "POINT",
         "SGAMEDATA",
         "eAct",
@@ -458,8 +458,8 @@
       "namespace": "D2Game::GAME::Level",
       "calledFunctions": [
         "InitLevel",
-        "GetActNoFromLevelNumber",
-        "UnitGetClient",
+        "DrlgGetActNum",
+        "UnitGetClientDebug",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -468,14 +468,14 @@
         "GetAct",
         "IterateNpcIntroUnits",
         "WarpToAct",
-        "GetUnitSizeX",
+        "UnitCalculateSizeX",
         "SpawnUnit",
         "RelocateUnit"
       ],
       "usedTypes": [
-        "D2ClientStrc",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "SCLIENT",
+        "ROOM",
+        "UNIT",
         "SGAMEDATA",
         "eAct",
         "eD2LevelId",
@@ -579,10 +579,10 @@
         "ClearUpdateFlag"
       ],
       "usedTypes": [
-        "D2DrlgActStrc",
-        "D2DrlgActStrc *",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ACT",
+        "ACT *",
+        "ROOM",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "72c224cb",
@@ -611,7 +611,7 @@
         "DrlgRoomGetRoomFromAct"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "SGAMEDATA",
         "uint8_t"
       ],

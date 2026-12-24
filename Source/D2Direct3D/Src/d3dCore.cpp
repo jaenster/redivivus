@@ -70,7 +70,7 @@ typedef HRESULT (__stdcall *dt_df2bbc22)(void * This, void * lpD3DTexture);
 typedef HRESULT (__stdcall *D3DVB_Lock)(void * This, DWORD dwFlags, void * * lplpData, DWORD * lpdwSize);
 #endif
 
-static BOOL g_bD3DCoreInitialized = 0; D2_STATIC_GUARD(g_bD3DCoreInitialized, "g_bD3DCoreInitialized");
+static BOOL sgfInitialized = 0; D2_STATIC_GUARD(sgfInitialized, "sgfInitialized");
 
 namespace D2Direct3D::Renderer {
 
@@ -355,7 +355,7 @@ static BOOL __stdcall InitDevice(int nResolutionMode, HWND hWnd) {
     static unsigned int gdwD3DLocalTextureAvailableMemory; D2_STATIC_GUARD_BSS(gdwD3DLocalTextureAvailableMemory, "D2Direct3D::Renderer::InitDevice::gdwD3DLocalTextureAvailableMemory");
     static unsigned int gdwD3DAgpTextureAvailableMemory; D2_STATIC_GUARD_BSS(gdwD3DAgpTextureAvailableMemory, "D2Direct3D::Renderer::InitDevice::gdwD3DAgpTextureAvailableMemory");
 
-    if (g_bDeviceInitialized) {
+    if (sgfWindowOpen) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x50f);
       exit(-1);
     }
@@ -367,11 +367,11 @@ static BOOL __stdcall InitDevice(int nResolutionMode, HWND hWnd) {
     D3DVIEWPORT sViewport;
     gnGlideWindowHandle = hWnd;
     if (nResolutionMode == 0) {
-      RENDERER_nWindowWidth = 640;
-      RENDERER_nWindowHeight = 480;
+      gnBufferWidth = 640;
+      gnBufferHeight = 480;
     } else {
-      RENDERER_nWindowWidth = 800;
-      RENDERER_nWindowHeight = 600;
+      gnBufferWidth = 800;
+      gnBufferHeight = 600;
     }
     switch (nResolutionMode) {
       case 0:
@@ -388,14 +388,14 @@ static BOOL __stdcall InitDevice(int nResolutionMode, HWND hWnd) {
       DirectD3DLogError("SetCooperativeLevel failed!", nResult);
       goto fail;
     }
-    nResult = g_pDirectDraw7->SetDisplayMode(RENDERER_nWindowWidth, RENDERER_nWindowHeight, 32, 0, 0);
+    nResult = g_pDirectDraw7->SetDisplayMode(gnBufferWidth, gnBufferHeight, 32, 0, 0);
     if (nResult) {
       DirectD3DLogError("SetDisplayMode failed!", nResult);
       return 0;
     }
 
-    MoveWindow(hWnd, 0, 0, RENDERER_nWindowWidth, RENDERER_nWindowHeight, 1);
-    g_bDeviceInitialized = 1;
+    MoveWindow(hWnd, 0, 0, gnBufferWidth, gnBufferHeight, 1);
+    sgfWindowOpen = 1;
     g_bCutsceneModeActive = 0;
     ddsurfacedesc.dwSize = sizeof(ddsurfacedesc);
     memset(&ddsurfacedesc.dwFlags, 0, sizeof(ddsurfacedesc) - sizeof(ddsurfacedesc.dwSize));
@@ -415,7 +415,7 @@ static BOOL __stdcall InitDevice(int nResolutionMode, HWND hWnd) {
       DirectD3DLogError("GetAttachedSurface failed!", nResult);
       goto fail;
     }
-    if (gnD3DTextureCapFlags & Fog::BitBuffer::gadwBitMasks[4]) {
+    if (gnD3DTextureCapFlags & Fog::BitBuffer::gdwBitMasks[4]) {
       nResult = g_pD3DSurfaceBackbuffer->QueryInterface((GUID*)gszRendererD3DDeviceInitializationCode, (void**)&g_pDDGammaControl);
       if (nResult) {
         DirectD3DLogError("Failed to get gamma control interface!", nResult);
@@ -448,8 +448,8 @@ static BOOL __stdcall InitDevice(int nResolutionMode, HWND hWnd) {
     sViewport.dwSize = sizeof(sViewport);
     sViewport.dwX = 0;
     sViewport.dwY = 0;
-    sViewport.dwWidth = RENDERER_nWindowWidth;
-    sViewport.dwHeight = RENDERER_nWindowHeight;
+    sViewport.dwWidth = gnBufferWidth;
+    sViewport.dwHeight = gnBufferHeight;
     sViewport.dvScaleX = 0.0f;
     sViewport.dvScaleY = 0.0f;
     sViewport.dvMaxX = (float)sViewport.dwWidth;
@@ -479,7 +479,7 @@ static BOOL __stdcall InitDevice(int nResolutionMode, HWND hWnd) {
     if (nResult) {
       DirectD3DLogError("Failed to get available local texture memory", nResult);
     }
-    if (gnD3DTextureCapFlags & Fog::BitBuffer::gadwBitMasks[1]) {
+    if (gnD3DTextureCapFlags & Fog::BitBuffer::gdwBitMasks[1]) {
       memset(&ddscaps, 0, sizeof(ddscaps));
       ddscaps.dwCaps = 0x20005000;
       nResult = g_pDirectDraw7->GetAvailableVidMem(&ddscaps, (DWORD*)&gdwD3DAgpTextureAvailableMemory, (DWORD*)&g_nVideoMemoryFree);
@@ -529,7 +529,7 @@ int ClearAndFlip() {
 
 // @sourcefile .\Src\d3dCore.cpp
 BOOL Release() {
-    if (g_bD3DCoreInitialized) {
+    if (sgfInitialized) {
       ReleaseSmackerBuffer();
       ReleaseDevice();
       gnGlideWindowHandle = (HWND)0x0;
@@ -547,14 +547,14 @@ BOOL Release() {
         RENDERER_SelectedRendererCore = 0;
       }
 
-      g_bD3DCoreInitialized = 0;
+      sgfInitialized = 0;
     }
 
     return 1;
 }
 
 BOOL __fastcall RendererCreateWindow(HWND hWnd, int nResolutionMode) {
-    if (g_bDeviceInitialized) {
+    if (sgfWindowOpen) {
       return 1;
     }
 
@@ -714,11 +714,11 @@ BOOL __fastcall InitPerspective(D2GfxSettingsStrc * pSettings, ::D2GfxHelperStrc
     DWORD dwResult;
     uint8_t ddDeviceIdentifier[2128];
     IDirectDraw1* lpDD = 0;
-    if (g_bD3DCoreInitialized) {
+    if (sgfInitialized) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x687);
       exit(-1);
     }
-    if (gnD3DTextureCapFlags & Fog::BitBuffer::gadwBitMasks[0]) {
+    if (gnD3DTextureCapFlags & Fog::BitBuffer::gdwBitMasks[0]) {
       pD2GFXRenderedDataStrc = pSettings;
       D2GfxRendereInitFunctionsStrc = pHelpers;
       dwResult = DirectDrawCreate(0, &lpDD, nullptr);
@@ -752,7 +752,7 @@ BOOL __fastcall InitPerspective(D2GfxSettingsStrc * pSettings, ::D2GfxHelperStrc
     }
 
     atexit((void (__cdecl *)())(BOOL (*)())Renderer::ReleaseThunk);
-    g_bD3DCoreInitialized = 1;
+    sgfInitialized = 1;
     InitLightingTable();
     InitPerspectiveTransformTable();
     InitPerspectiveVertexBuffer();

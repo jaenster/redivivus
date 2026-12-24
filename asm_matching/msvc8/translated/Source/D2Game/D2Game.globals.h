@@ -22,13 +22,13 @@ struct D2ObjectOperateFnArg;
 struct D2PlayerModeFnPairStrc;
 struct D2ShrinesTableEntryStrc;
 struct D2ShrinesTxt;
-struct D2UnitStrc;
+struct UNIT;
 struct SGAMEDATA;
-typedef void (__fastcall *PFN_PlayerModeMoveFn)(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nModeIndex, int32_t nX, int32_t nY);
-typedef void (__fastcall *PFN_PlayerModeStartFn)(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nModeIndex, D2UnitStrc * pTargetUnit);
+typedef void (__fastcall *PFN_PlayerModeMoveFn)(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD nModeIndex, int32_t nX, int32_t nY);
+typedef void (__fastcall *PFN_PlayerModeStartFn)(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD nModeIndex, ::UNIT * pTargetUnit);
 typedef void (__fastcall *fpD2ShrineTableHandler)(D2ObjectOperateFnArg * pArguments, D2ShrinesTxt * pTxtShrines);
-typedef void (__fastcall *fpTimerFunction)(::SGAMEDATA * pGame, D2UnitStrc * pUnit);
-typedef void (__fastcall *fpTimerFunctionEx)(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int nArg1, int nArg2);
+typedef void (__fastcall *fpTimerFunction)(::SGAMEDATA * pGame, ::UNIT * pUnit);
+typedef void (__fastcall *fpTimerFunctionEx)(::SGAMEDATA * pGame, ::UNIT * pUnit, int nArg1, int nArg2);
 
 // Full type definitions (used by value in globals)
 #ifndef D2_DEFINED_D2TimerTypeMethodsExStrc
@@ -38,17 +38,10 @@ struct D2TimerTypeMethodsExStrc {
 };
 #endif // D2_DEFINED_D2TimerTypeMethodsExStrc
 
-#ifndef D2_DEFINED_D2TimerTypeMethodsStrc
-#define D2_DEFINED_D2TimerTypeMethodsStrc
-struct D2TimerTypeMethodsStrc {
-    /* 0x00 */ fpTimerFunction fpFunctionByType[15];
-};
-#endif // D2_DEFINED_D2TimerTypeMethodsStrc
-
 #ifndef D2_DEFINED_D2ShrinesTableEntryStrc
 #define D2_DEFINED_D2ShrinesTableEntryStrc
 D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2ShrinesTableEntryStrc {
-    /* 0x00 */ void (__fastcall *fpShrineHandler)(D2ObjectOperateFnArg *, D2ShrinesTxt *);
+    /* 0x00 */ void (__fastcall *pfnHandler)(D2ObjectOperateFnArg *, D2ShrinesTxt *);
     /* 0x04 */ eD2UnitStat eStat;
     /* 0x08 */ eD2States nState;
 }; __pragma(pack(pop)) D2_PACKED_END
@@ -65,19 +58,19 @@ namespace D2Game { namespace GAME { namespace Clients {
 extern int gQServerClientTablesInitialized;
 }}} // namespace D2Game::GAME::Clients
 namespace D2Game { namespace GAME { namespace Event { namespace Dispatch {
-extern D2TimerTypeMethodsStrc pTimerMethods;
+extern fpTimerFunction scpfnEventFunctions[15];
 }}}} // namespace D2Game::GAME::Event::Dispatch
 namespace D2Game { namespace GAME { namespace Event { namespace Dispatch { namespace Monster {
 extern D2TimerTypeMethodsExStrc pTimerMethods;
 }}}}} // namespace D2Game::GAME::Event::Dispatch::Monster
 namespace D2Game { namespace GAME { namespace Event { namespace Dispatch { namespace Object {
-extern D2TimerTypeMethodsStrc pTimerMethods;
+extern fpTimerFunction scpfnEventFunctions[15];
 }}}}} // namespace D2Game::GAME::Event::Dispatch::Object
 namespace D2Game { namespace GAME { namespace Event { namespace Dispatch { namespace Player {
 extern D2TimerTypeMethodsExStrc pTimerMethods;
 }}}}} // namespace D2Game::GAME::Event::Dispatch::Player
 namespace D2Game { namespace Objects { namespace ObjectsMode {
-extern D2ShrinesTableEntryStrc OBJECTSHRINEFUNCTION[24];
+extern D2ShrinesTableEntryStrc sgcptShrineChart[24];
 }}} // namespace D2Game::Objects::ObjectsMode
 namespace D2Game { namespace PLAYER { namespace PlayerModes {
 extern D2PlayerModeFnPairStrc gaPlayerModeMoveFuncs[20];

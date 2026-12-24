@@ -32,7 +32,7 @@ BOOL gbUniCutsceneQuit;                         // 1055e5cc
 BOOL gbUniSurfaceReleased;                      // 1055e5d0
 D2MacDisplayModeStrc gaUniDisplayModes[2];      // 1055e5d4
 CTabHandle ghUniColorTable;                     // 1055e5f4
-GDHandle ghUniDevice;                           // 1055e5f8
+GDHandle gGameDevice;                           // 1055e5f8
 BOOL gbUniInScene;                              // 1055e5fc
 BYTE * gapUniPaletteTables[72];                 // 1055e60c
 int gnUniCutsceneDepth = 32;                    // 104422a4
@@ -166,7 +166,7 @@ BOOL __fastcall UniSetOption(int nOption, intptr_t nValue) {
     switch (nOption) {
         case 0:
             // The device to run on.
-            ghUniDevice = (GDHandle)(intptr_t)nValue;
+            gGameDevice = (GDHandle)(intptr_t)nValue;
 #if !D2_BACKEND_POSIX
             QDSetGDevice();
             DSpSetGDevice();
@@ -177,12 +177,12 @@ BOOL __fastcall UniSetOption(int nOption, intptr_t nValue) {
 #if D2_BACKEND_POSIX
             // SDL's is the one set: there is no device list to search.
             if (gnUniMode == UNIMODE_SDL) {
-                *(GDHandle *)(intptr_t)nValue = ghUniDevice;
+                *(GDHandle *)(intptr_t)nValue = gGameDevice;
                 return 1;
             }
 #else
             if (gnUniMode == UNIMODE_DRAWSPROCKET) {
-                *(GDHandle *)(intptr_t)nValue = ghUniDevice;
+                *(GDHandle *)(intptr_t)nValue = gGameDevice;
                 return 1;
             }
             if (gnUniMode == UNIMODE_QUICKDRAW) {

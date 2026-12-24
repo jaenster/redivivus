@@ -25,16 +25,16 @@ typedef BOOL (__stdcall *OnPress)(struct D2ControlMsg * pControlMsg);
 namespace D2Win { namespace Src { namespace D2WinTimer {
 
 // Function declarations
-void __fastcall DisableSpaceKey(::D2WinTimer * pTimer);
-BOOL __fastcall DrawEx(::D2WinTimer * pTimer);
+void __fastcall DisableSpaceKey(::D2WinTimer * pTimerData);
+BOOL __fastcall DrawEx(::D2WinTimer * pTimerData);
 BOOL __stdcall Key(struct D2ControlMsg * pTimer);
 // @sourcefile .\Src\D2WinTimer.cpp
 ::D2WinTimer * __fastcall D2WinTimer(int32_t nTimeoutInSeconds, OnPress pfnOnPress);
-void __fastcall SetRepeating(::D2WinTimer * pTimer);
+void __fastcall SetRepeating(::D2WinTimer * pTimerData);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Win)
 BOOL __fastcall FormsFreeD2WinTimer(::D2WinTimer * pTimer);
-int __fastcall UpdateRepeating(::D2WinTimer * pTimer);
+int __fastcall UpdateRepeating(::D2WinTimer * pTimerData);
 #endif // D2_MODULE_D2Win
 
 }}} // namespace D2Win::Src::D2WinTimer

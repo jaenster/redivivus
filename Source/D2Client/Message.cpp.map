@@ -17,7 +17,7 @@
         "OnQuitMessage"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "4fbe0483",
       "paramStorage": [
@@ -41,7 +41,7 @@
         "OnActivate"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "5ce5a2bf",
       "paramStorage": [
@@ -65,7 +65,7 @@
         "WndProcD"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "uint32_t"
       ],
       "dh": "a1816a6f",
@@ -199,7 +199,7 @@
           "EDX:4"
         ],
         [
-          "nMessageOrKeyCode",
+          "id",
           "Stack[0x4]:4"
         ],
         [
@@ -242,7 +242,7 @@
           "EDX:4"
         ],
         [
-          "nMessageOrKeyCode",
+          "id",
           "Stack[0x4]:4"
         ],
         [

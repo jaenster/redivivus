@@ -131,7 +131,7 @@
         "__security_check_cookie"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
+        "FILEREC",
         "D2TgaHeaderStrc",
         "uint32_t",
         "uint8_t"
@@ -296,27 +296,27 @@
       "dh": "524b5024",
       "paramStorage": [
         [
-          "numRows",
+          "height",
           "EAX:4"
         ],
         [
-          "dst",
+          "dest",
           "ECX:4"
         ],
         [
-          "src",
+          "source",
           "Stack[0x4]:4"
         ],
         [
-          "dstSize",
+          "destbytes",
           "Stack[0x8]:4"
         ],
         [
-          "rowWidth",
+          "destwidth",
           "Stack[0xc]:4"
         ],
         [
-          "srcStride",
+          "sourcewidth",
           "Stack[0x10]:4"
         ]
       ]
@@ -336,17 +336,17 @@
         "SMemCopy"
       ],
       "usedTypes": [
-        "D2GifLzwEncoderStrc",
+        "GIFCOMPRESSREC",
         "uint8_t *"
       ],
       "dh": "e1b37db6",
       "paramStorage": [
         [
-          "pState",
+          "compress",
           "ESI:4"
         ],
         [
-          "ppOutput",
+          "dest",
           "EDI:4"
         ]
       ]
@@ -366,21 +366,21 @@
         "FlushPacket"
       ],
       "usedTypes": [
-        "D2GifLzwEncoderStrc",
+        "GIFCOMPRESSREC",
         "uint8_t *"
       ],
       "dh": "b4541925",
       "paramStorage": [
         [
-          "pState",
+          "compress",
           "EDX:4"
         ],
         [
-          "ppOutput",
+          "dest",
           "ECX:4"
         ],
         [
-          "value",
+          "code",
           "EAX:4"
         ]
       ]
@@ -443,15 +443,15 @@
       "dh": "19eab62b",
       "paramStorage": [
         [
-          "nWidth",
+          "width",
           "ECX:4"
         ],
         [
-          "nHeight",
+          "height",
           "EDX:4"
         ],
         [
-          "hFile",
+          "file",
           "Stack[0x4]:4"
         ],
         [
@@ -459,7 +459,7 @@
           "Stack[0x8]:4"
         ],
         [
-          "pPixels",
+          "bitmapbits",
           "Stack[0xc]:4"
         ]
       ]
@@ -485,19 +485,19 @@
       "dh": "98beda17",
       "paramStorage": [
         [
-          "dstSize",
+          "destbytes",
           "EAX:4"
         ],
         [
-          "dst",
+          "dest",
           "ECX:4"
         ],
         [
-          "srcSize",
+          "sourcebytes",
           "EDX:4"
         ],
         [
-          "src",
+          "source",
           "Stack[0x4]:4"
         ],
         [
@@ -531,7 +531,7 @@
       "dh": "3a837370",
       "paramStorage": [
         [
-          "path",
+          "filename",
           "EAX:4"
         ]
       ]
@@ -555,7 +555,7 @@
       "dh": "e0486b88",
       "paramStorage": [
         [
-          "magic",
+          "signature",
           "AX:2"
         ]
       ]
@@ -581,7 +581,7 @@
       "usedTypes": [
         "BITMAPFILEHEADER",
         "BITMAPINFOHEADER",
-        "D2MPQFileStrc",
+        "FILEREC",
         "tagRGBQUAD",
         "uint32_t",
         "uint8_t"
@@ -589,19 +589,19 @@
       "dh": "8c7a2c6c",
       "paramStorage": [
         [
-          "pWidth",
+          "width",
           "EAX:4"
         ],
         [
-          "palette",
+          "paletteentries",
           "ECX:4"
         ],
         [
-          "hFile",
+          "file",
           "EBX:4"
         ],
         [
-          "pixels",
+          "bitmapbits",
           "Stack[0x4]:4"
         ],
         [
@@ -609,11 +609,11 @@
           "Stack[0x8]:4"
         ],
         [
-          "pHeight",
+          "height",
           "Stack[0xc]:4"
         ],
         [
-          "pBpp",
+          "bitdepth",
           "Stack[0x10]:4"
         ]
       ]
@@ -639,19 +639,19 @@
       "dh": "29d2163a",
       "paramStorage": [
         [
-          "pWidth",
+          "width",
           "EAX:4"
         ],
         [
-          "pHeight",
+          "height",
           "ECX:4"
         ],
         [
-          "pBpp",
+          "bitdepth",
           "EDX:4"
         ],
         [
-          "pData",
+          "imagedata",
           "EDI:4"
         ],
         [
@@ -659,11 +659,11 @@
           "Stack[0x4]:4"
         ],
         [
-          "pixels",
+          "bitmapbits",
           "Stack[0x8]:4"
         ],
         [
-          "dstSize",
+          "buffersize",
           "Stack[0xc]:4"
         ]
       ]
@@ -695,7 +695,7 @@
       "dh": "7c1a9e17",
       "paramStorage": [
         [
-          "nPalettePtr",
+          "paletteentries",
           "EAX:4"
         ],
         [
@@ -703,11 +703,11 @@
           "EDI:4"
         ],
         [
-          "hFile",
+          "file",
           "Stack[0x4]:4"
         ],
         [
-          "pixels",
+          "bitmapbits",
           "Stack[0x8]:4"
         ],
         [
@@ -732,17 +732,17 @@
         "Output"
       ],
       "usedTypes": [
-        "D2GifLzwEncoderStrc",
+        "GIFCOMPRESSREC",
         "uint8_t *"
       ],
       "dh": "a870c0ee",
       "paramStorage": [
         [
-          "pState",
+          "compress",
           "ESI:4"
         ],
         [
-          "pDstBuf",
+          "dest",
           "Stack[0x4]:4"
         ]
       ]
@@ -763,22 +763,22 @@
         "ClearBlock"
       ],
       "usedTypes": [
-        "D2GifLzwEncoderStrc",
+        "GIFCOMPRESSREC",
         "uint32_t",
         "uint8_t *"
       ],
       "dh": "dfc98705",
       "paramStorage": [
         [
-          "pState",
+          "compress",
           "EAX:4"
         ],
         [
-          "pDstBuf",
+          "dest",
           "Stack[0x4]:4"
         ],
         [
-          "nNewCode",
+          "val",
           "Stack[0x8]:4"
         ]
       ]
@@ -804,21 +804,21 @@
         "__security_check_cookie"
       ],
       "usedTypes": [
-        "D2GifLzwEncoderStrc",
+        "GIFCOMPRESSREC",
         "uint8_t"
       ],
       "dh": "14a20ba8",
       "paramStorage": [
         [
-          "nSrcLen",
+          "sourcebytes",
           "ECX:4"
         ],
         [
-          "pSrcPixels",
+          "source",
           "EDX:4"
         ],
         [
-          "pDstBuf",
+          "dest",
           "Stack[0x4]:4"
         ]
       ]
@@ -850,7 +850,7 @@
           "ECX:4"
         ],
         [
-          "hFile",
+          "file",
           "ESI:4"
         ],
         [
@@ -888,7 +888,7 @@
         "SMemFree"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
+        "FILEREC",
         "D2PcxHeaderStrc",
         "uint32_t",
         "uint8_t"
@@ -896,23 +896,23 @@
       "dh": "bc8e120b",
       "paramStorage": [
         [
-          "hFile",
+          "file",
           "EDI:4"
         ],
         [
-          "pixels",
+          "bitmapbits",
           "ECX:4"
         ],
         [
-          "pHeight",
+          "height",
           "EDX:4"
         ],
         [
-          "palette",
+          "paletteentries",
           "Stack[0x4]:4"
         ],
         [
-          "nPixelBufferSize",
+          "buffersize",
           "Stack[0x8]:4"
         ],
         [
@@ -920,7 +920,7 @@
           "Stack[0xc]:4"
         ],
         [
-          "pBpp",
+          "bitdepth",
           "Stack[0x10]:4"
         ]
       ]
@@ -955,27 +955,27 @@
           "ECX:4"
         ],
         [
-          "dataSize",
+          "imagebytes",
           "Stack[0x4]:4"
         ],
         [
-          "palette",
+          "paletteentries",
           "Stack[0x8]:4"
         ],
         [
-          "pixels",
+          "bitmapbits",
           "Stack[0xc]:4"
         ],
         [
-          "dstSize",
+          "buffersize",
           "Stack[0x10]:4"
         ],
         [
-          "pHeight",
+          "height",
           "Stack[0x14]:4"
         ],
         [
-          "pBpp",
+          "bitdepth",
           "Stack[0x18]:4"
         ]
       ]
@@ -1005,39 +1005,39 @@
       "dh": "d6bb40cd",
       "paramStorage": [
         [
-          "nFormat",
+          "imagetype",
           "Stack[0x4]:4"
         ],
         [
-          "pData",
+          "imagedata",
           "Stack[0x8]:4"
         ],
         [
-          "nDataSize",
+          "imagebytes",
           "Stack[0xc]:4"
         ],
         [
-          "pPalette",
+          "paletteentries",
           "Stack[0x10]:4"
         ],
         [
-          "pbPixels",
+          "bitmapbits",
           "Stack[0x14]:4"
         ],
         [
-          "nPixelBufSize",
+          "buffersize",
           "Stack[0x18]:4"
         ],
         [
-          "pnWidth",
+          "width",
           "Stack[0x1c]:4"
         ],
         [
-          "pnHeight",
+          "height",
           "Stack[0x20]:4"
         ],
         [
-          "pnBpp",
+          "bitdepth",
           "Stack[0x24]:4"
         ]
       ]
@@ -1071,15 +1071,15 @@
       "dh": "a5a2d6db",
       "paramStorage": [
         [
-          "pszPath",
+          "filename",
           "Stack[0x4]:4"
         ],
         [
-          "pPalette",
+          "paletteentries",
           "Stack[0x8]:4"
         ],
         [
-          "pPixels",
+          "bitmapbits",
           "Stack[0xc]:4"
         ],
         [
@@ -1087,15 +1087,15 @@
           "Stack[0x10]:4"
         ],
         [
-          "pnWidth",
+          "width",
           "Stack[0x14]:4"
         ],
         [
-          "pnHeight",
+          "height",
           "Stack[0x18]:4"
         ],
         [
-          "pnBpp",
+          "bitdepth",
           "Stack[0x1c]:4"
         ]
       ]
@@ -1179,36 +1179,36 @@
         "SMemFree"
       ],
       "usedTypes": [
-        "D2MPQFileStrc",
+        "FILEREC",
         "int32_t",
-        "pfnSBmpAllocCallback",
+        "SBMPALLOCPROC",
         "uint32_t",
         "void *"
       ],
       "dh": "b1d96a62",
       "paramStorage": [
         [
-          "szText",
+          "filename",
           "Stack[0x4]:4"
         ],
         [
-          "pPalette",
+          "paletteentries",
           "Stack[0x8]:4"
         ],
         [
-          "ppOutputBuf",
+          "returnedbuffer",
           "Stack[0xc]:4"
         ],
         [
-          "pnWidth",
+          "width",
           "Stack[0x10]:4"
         ],
         [
-          "pnHeight",
+          "height",
           "Stack[0x14]:4"
         ],
         [
-          "pnBpp",
+          "bitdepth",
           "Stack[0x18]:4"
         ],
         [
@@ -1216,7 +1216,7 @@
           "Stack[0x1c]:4"
         ],
         [
-          "pfnAlloc",
+          "allocproc",
           "Stack[0x20]:4"
         ]
       ]
@@ -1242,27 +1242,27 @@
       "dh": "7c7ea83c",
       "paramStorage": [
         [
-          "szText",
+          "filename",
           "Stack[0x4]:4"
         ],
         [
-          "nPalette",
+          "paletteentries",
           "Stack[0x8]:4"
         ],
         [
-          "pbPixels",
+          "bitmapbits",
           "Stack[0xc]:4"
         ],
         [
-          "nWidth",
+          "width",
           "Stack[0x10]:4"
         ],
         [
-          "nHeight",
+          "height",
           "Stack[0x14]:4"
         ],
         [
-          "nBpp",
+          "bitdepth",
           "Stack[0x18]:4"
         ]
       ]

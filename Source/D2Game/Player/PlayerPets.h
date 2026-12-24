@@ -15,16 +15,16 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Forward declarations
-struct D2ClientStrc;
+struct SCLIENT;
 struct D2PetListStrc;
 struct D2PetTypeTxt;
-struct D2RoomStrc;
+struct ROOM;
 struct D2UnitDataPlayerPetsStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct SGAMEDATA;
 #ifndef RECON_FPTD_pfnPetForEachCallback
 #define RECON_FPTD_pfnPetForEachCallback
-typedef void (__fastcall *pfnPetForEachCallback)(::SGAMEDATA * pGame, struct D2UnitStrc * pOwner, struct D2UnitStrc * pPetUnit, void * pContext);
+typedef void (__fastcall *pfnPetForEachCallback)(::SGAMEDATA * pGame, struct UNIT * pOwner, struct UNIT * pPetUnit, void * pContext);
 #endif
 
 // Data types
@@ -75,53 +75,53 @@ namespace D2Game::PLAYER::PlayerPets {
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
 struct D2PetTypeTxt * __fastcall GetPetTypeTxtById(int32_t nPetId);
 // @sourcefile .\PLAYER\PlayerPets.cpp
-void __fastcall SendSummonLog(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2PetArgStrc * pPetArgs);
+void __fastcall SendSummonLog(::SGAMEDATA * pGame, struct UNIT * pUnit, struct D2PetArgStrc * pPetArgs);
 // Releases all pet tracking memory for a player unit. Iterates every pet type list (skipping index 0), calling sPetsFreeOrKillPetList for each (type 7 = merc gets special kill flag). Frees the pet list array and the D2UnitDataPlayerPetsStrc itself from the game memory pool, then nulls pPets. Halts on missing player data.
 // @sourcefile .\PLAYER\PlayerPets.cpp
-void __fastcall FreePets(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
-int __fastcall GetPetTypeMaxCount(struct D2UnitStrc * pUnit, int nPetType);
+void __fastcall FreePets(::SGAMEDATA * pGame, struct UNIT * pUnit);
+int __fastcall GetPetTypeMaxCount(struct UNIT * pUnit, int nPetType);
 // @sourcefile .\PLAYER\PlayerPets.cpp
-void __fastcall SendPetUpdateCallback(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2PetArgStrc * pSummonArgs);
-void __fastcall PetsUpdatePetData(struct D2UnitStrc * pUnit, ePetType nPetType, int32_t nTargetPetGUID, struct D2PetDataStrc * pNewPetData);
+void __fastcall SendPetUpdateCallback(::SGAMEDATA * pGame, struct UNIT * pUnit, struct D2PetArgStrc * pSummonArgs);
+void __fastcall PetsUpdatePetData(struct UNIT * pUnit, ePetType nPetType, int32_t nTargetPetGUID, struct D2PetDataStrc * pNewPetData);
 // Returns the pet-type index (1..nTxtPetTypeSize-1) that owns the monster with the given GUID in the player's pet lists, or 0 if not found. Halts fatally if player data is null. Used to classify whether a unit is a summoned pet and of which type (e.g. 7 = merc).
-int32_t __fastcall GetOwnersPetType(struct D2UnitStrc * pUnit, int32_t nUnitGUID);
+int32_t __fastcall GetOwnersPetType(struct UNIT * pUnit, int32_t nUnitGUID);
 // Searches the owner player's pet list for a pet whose GUID matches pPetUnit, clears its active flag, captures its class ID / seed / name ID / pet-type index, then calls SUnit::IterateAllUnits with SummonAndAssign to re-spawn it. Returns 1 if the pet was found and a resummon was triggered, 0 if pPetUnit is not in the pet list or the player has no pet data.
-BOOL __fastcall PetsResummonPetByUnit(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pPetUnit);
+BOOL __fastcall PetsResummonPetByUnit(::SGAMEDATA * pGame, struct UNIT * pUnit, struct UNIT * pPetUnit);
 // Searches all of a player's pet-type lists for a pet matching nPetGUID and returns a pointer to its D2PetDataStrc (holds seed, name ID, etc.). Returns null if not found or if pPets is uninitialised. Halts fatally if player data is null.
-struct D2PetDataStrc * __fastcall GetPlayersPetData(struct D2UnitStrc * pUnit, int32_t nPetGUID);
-// Iterates every live pet unit across all pet-type lists for a player and invokes pfnCallback(pPetUnit, pCallbackArg) for each. Resolves GUIDs to actual D2UnitStrc pointers via FindUnitFromTable; skips flagged-dead nodes (bit 0 set). Validates the callback pointer with IsBadCodePtr and halts if invalid.
-void __fastcall PetsForEach(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, pfnPetForEachCallback pfnCallback, void * pCallbackArg);
-struct D2UnitStrc * __fastcall GetUnitPetByTypeId(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, ePetType nePetType, int32_t bIncludeDead);
-int32_t __fastcall PetsGetTotalPetCount(struct D2UnitStrc * pUnit);
+struct D2PetDataStrc * __fastcall GetPlayersPetData(struct UNIT * pUnit, int32_t nPetGUID);
+// Iterates every live pet unit across all pet-type lists for a player and invokes pfnCallback(pPetUnit, pCallbackArg) for each. Resolves GUIDs to actual UNIT pointers via FindUnitFromTable; skips flagged-dead nodes (bit 0 set). Validates the callback pointer with IsBadCodePtr and halts if invalid.
+void __fastcall PetsForEach(::SGAMEDATA * pGame, struct UNIT * pUnit, pfnPetForEachCallback pfnCallback, void * pCallbackArg);
+struct UNIT * __fastcall GetUnitPetByTypeId(::SGAMEDATA * pGame, struct UNIT * pUnit, ePetType nePetType, int32_t bIncludeDead);
+int32_t __fastcall PetsGetTotalPetCount(struct UNIT * pUnit);
 // Sends the full pet roster of a player unit to a client. For each live pet across all type lists: mercs (type 7) get a 0x81 AssignMerc packet (with seed and name ID); all other pets get a 0x7A SummonLog packet. Used on game join or area transition to synchronise the client's summon display.
-void __fastcall SendPetListToClient(struct D2ClientStrc * pClient, struct D2UnitStrc * pUnit);
+void __fastcall SendPetListToClient(struct SCLIENT * pClient, struct UNIT * pUnit);
 // @sourcefile .\PLAYER\PlayerPets.cpp
-BOOL __fastcall PetsHasMercenary(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
-void __fastcall RemovePetByGuidAndNotify(::SGAMEDATA * pGame, struct D2UnitStrc * pPlayer, DWORD nPetGUID, BOOL bKillHandler);
+BOOL __fastcall PetsHasMercenary(::SGAMEDATA * pGame, struct UNIT * pUnit);
+void __fastcall RemovePetByGuidAndNotify(::SGAMEDATA * pGame, struct UNIT * pPlayer, DWORD nPetGUID, BOOL bKillHandler);
 // Removes a pet (by its unit pointer) from a player's pet tracking data on death/dismissal. For non-merc pets calls RemovePetByGuidAndNotify; for all types marks the node dead (bit 0), computes revive cost and sends a 0x9B MercReviveCost packet to the owner, then broadcasts 0x7A to all units to remove the summon log entry.
 // @sourcefile .\PLAYER\PlayerPets.cpp
-void __fastcall ServerUnitRemovePetFromUnit(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pPet);
+void __fastcall ServerUnitRemovePetFromUnit(::SGAMEDATA * pGame, struct UNIT * pUnit, struct UNIT * pPet);
 // Called when a pet dies. Looks up the dead pet's GUID from pKillData, removes it from the owner's pet list via RemovePetByGuidAndNotify (unless pet type 7), then returns non-null if the GUID still appears in the pet list (i.e. was tracked). Returns null if owner has no pet data or no pets of that type.
-BOOL __fastcall PetsHandleDeadPet(::SGAMEDATA * pGame, struct D2UnitStrc * pPlayer, struct D2UnitStrc * pPet);
+BOOL __fastcall PetsHandleDeadPet(::SGAMEDATA * pGame, struct UNIT * pPlayer, struct UNIT * pPet);
 // Iterates all TxtPetType rows (index 1..n) and dispatches per-type management: if the type has the "spawn from save" flag (bit 0), calls sRoomSpawnPetsFromSaveData near (wPosX, wPosY); if "remove distant" (bit 1), calls sPetsRemoveDistantPets with range 0x640; otherwise frees all pets in the list. Used when a player enters a room/game.
-void __fastcall PetsManagePetsByType(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint16_t wPosX, uint16_t wPosY);
+void __fastcall PetsManagePetsByType(::SGAMEDATA * pGame, struct UNIT * pUnit, uint16_t wPosX, uint16_t wPosY);
 // Sends ally/party automap info packets (0x7F/0x90) to the client for each pet that has the "show on automap" TxtPetType flag (bit 2) and is alive. First prunes dead pets via sPetsRemoveDeadPets. Called to refresh the client's party/automap overlay with current pet positions.
 // @sourcefile .\PLAYER\PlayerPets.cpp
-void __fastcall SendAllyInfo(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
-void __fastcall PetsSetMaxAndTrimExcess(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nIndex, int32_t nBaseMax);
+void __fastcall SendAllyInfo(::SGAMEDATA * pGame, struct UNIT * pUnit);
+void __fastcall PetsSetMaxAndTrimExcess(::SGAMEDATA * pGame, struct UNIT * pUnit, int32_t nIndex, int32_t nBaseMax);
 // Recomputes the maximum allowed count for every pet type owned by pUnit (player). Iterates all player skills, evaluates the petmax calc from SkillsTxt for each skill that has a pettype, and calls PetsSetMaxAndTrimExcess for each type whose cap rose. Then iterates all PetType.txt rows and resets any type not covered by an active skill to its PetTypeTxt.basemax. Trims excess pets if the new cap is lower.
 // @sourcefile .\PLAYER\PlayerPets.cpp
-void __fastcall PetsRecalculateAllPetLimits(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
-void __fastcall PetsResetAllPetLimitsToBase(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
+void __fastcall PetsRecalculateAllPetLimits(::SGAMEDATA * pGame, struct UNIT * pUnit);
+void __fastcall PetsResetAllPetLimitsToBase(::SGAMEDATA * pGame, struct UNIT * pUnit);
 // @sourcefile .\PLAYER\PlayerPets.cpp
-void __fastcall AllocPets(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
+void __fastcall AllocPets(::SGAMEDATA * pGame, struct UNIT * pUnit);
 // Frees/kills every pet in every TxtPetType slot for the given player. For type 7 (iron golem-style), passes flags to sPetsFreeOrKillPetList to kill rather than just free. After all types are cleared, recalculates all pet limits via PetsRecalculateAllPetLimits. Halts on missing player data.
-void __fastcall PetsFreeAllPetsByType(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
+void __fastcall PetsFreeAllPetsByType(::SGAMEDATA * pGame, struct UNIT * pUnit);
 // Handles re-cast of a summoning skill onto an existing pet unit (pPet may be null for a fresh summon). Removes conflicting pets by group, trims excess via PetsSetMaxAndTrimExcess, checks for valid recast via KillPetOnRecast, then iterates all units calling SummonAndAssign to bind the new/existing minion to the owner. pPet==null summons a fresh minion; non-null re-assigns the specified monster.
-void __fastcall SkillResummonPet(::SGAMEDATA * pGame, struct D2UnitStrc * pOwner, struct D2UnitStrc * pPet, int32_t nPetTypeId, int32_t nSkillCalc);
+void __fastcall SkillResummonPet(::SGAMEDATA * pGame, struct UNIT * pOwner, struct UNIT * pPet, int32_t nPetTypeId, int32_t nSkillCalc);
 // Re-summons a pet of nPetType for pPlayer, replacing the existing pPet. Validates player data and pet list bounds, calls KillPetOnRecast to despawn the old pet, then iterates all units via IterateAllUnits/SummonAndAssign to spawn and register the new minion with the saved seed/nameId/type arguments from pPetArgs. Aborts with a fatal error if pPlayerData is null.
-void __fastcall RecastPetAndAssign(::SGAMEDATA * pGame, struct D2UnitStrc * pPlayer, struct D2UnitStrc * pPet, int32_t nPetType, struct D2PetDataStrc * pPetArgs);
-uint32_t __fastcall GetCarry1FlagOfitem(struct D2UnitStrc * pUnit);
+void __fastcall RecastPetAndAssign(::SGAMEDATA * pGame, struct UNIT * pPlayer, struct UNIT * pPet, int32_t nPetType, struct D2PetDataStrc * pPetArgs);
+uint32_t __fastcall GetCarry1FlagOfitem(struct UNIT * pUnit);
 int32_t __fastcall GetHirelingNamesAndSize(::SGAMEDATA * pGame, int32_t nNcpClassId, int * pNameFirst, int * pNameLast, int * pClassId);
 #endif // D2_MODULE_D2Game
 // 12 internal functions (defined in .cpp)

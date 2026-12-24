@@ -79,7 +79,7 @@ struct D2RenderClipOutStrc {
 struct GlFloorCacheNodeStrc {
     /* 0x00 */ int nIndex; // Node index in array
     /* 0x04 */ uint32_t dwAddress; // VRAM floor address
-    /* 0x08 */ struct D2TileLibraryEntryStrc * pTile; // Tile whose nTextureCacheIndex points at this node; EvictLRU/InvalidateByIndex clear word [pTile+0x42] (0050f71d)
+    /* 0x08 */ struct D2TileLibraryEntryStrc * pTile; // Tile whose sCacheIndex points at this node; EvictLRU/InvalidateByIndex clear word [pTile+0x42] (0050f71d)
     /* 0x0C */ struct GlFloorCacheNodeStrc * pNext; // Next in LRU list
     /* 0x10 */ struct GlFloorCacheNodeStrc * pPrev; // Previous in LRU list
 };
@@ -102,7 +102,7 @@ struct GlFloorCacheStrc {
 struct GlSubtileCacheNodeStrc {
     /* 0x00 */ int nIndex; // Node index in array
     /* 0x04 */ uint32_t dwAddress; // VRAM subtile address
-    /* 0x08 */ struct D2GroundSubTileStrc * pSubTile; // Subtile whose nTextureCacheIndex points at this node; Invalidate/Destroy/EnsureCapacity clear word [pSubTile+4]
+    /* 0x08 */ struct D2GroundSubTileStrc * pSubTile; // Subtile whose sCacheIndex points at this node; Invalidate/Destroy/EnsureCapacity clear word [pSubTile+4]
     /* 0x0C */ struct GlSubtileCacheNodeStrc * pNext; // Next in LRU list
     /* 0x10 */ struct GlSubtileCacheNodeStrc * pPrev; // Previous in LRU list
 };

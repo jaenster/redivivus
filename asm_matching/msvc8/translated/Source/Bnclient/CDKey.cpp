@@ -19,7 +19,7 @@ namespace Bnclient { namespace BnSend {
 
 // Hashes CD key data using Storm SBig (SHA-1-like) algorithm. Used for both 16-char and 26-char CD keys. Produces 20-byte hash output.
 void __fastcall HashCDKeyData(void * pOutHash, void * pTokenData, uint32_t nDataLength) {
-    D2Sha1ContextStrc aSHA1Ctx;
+    Sha1 aSHA1Ctx;
     Storm::Source::SSignature::Sha1Init(&aSHA1Ctx);
     vc8_thiscall(Storm::Source::SSignature::Sha1Append)(&aSHA1Ctx, (uint8_t*)pTokenData, nDataLength);
     vc8_thiscall(Storm::Source::SSignature::Sha1Finalize)(&aSHA1Ctx, (uint8_t*)pOutHash);

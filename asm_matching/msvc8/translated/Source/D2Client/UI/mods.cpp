@@ -22,12 +22,13 @@
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 #include "Source/D2Lang/Unicode/UnicodeChar.h"
+#include "Source/D2Headers/D2OriginalLimits.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
 
 
-static eD2States gaeSetBonusStates[6] = { STATE_itemset1, STATE_itemset2, STATE_itemset3, STATE_itemset4, STATE_itemset5, STATE_itemset6 }; D2_STATIC_GUARD(gaeSetBonusStates, "gaeSetBonusStates");
+static eD2States gaeSetBonusStates[6] = { UNIT_STATE_ITEMSET1, UNIT_STATE_ITEMSET2, UNIT_STATE_ITEMSET3, UNIT_STATE_ITEMSET4, UNIT_STATE_ITEMSET5, UNIT_STATE_ITEMSET6 }; D2_STATIC_GUARD(gaeSetBonusStates, "gaeSetBonusStates");
 static int gnPopCountBitTable[64] = {
     0x0,
     0x1,
@@ -151,7 +152,7 @@ D2MonTypeTxt * __fastcall GetMonTypeLine(int32_t nMonType) {
     return D2Common::ITEMS::Items::sgptDataTable->pTxtMonType;
 }
 
-void __fastcall FormatItemStatLine(D2UnitStrc * pUnit, uint16_t * wszText, int32_t nMaxBufferSize, int32_t nStatListFlags, uint32_t nParam2) {
+void __fastcall FormatItemStatLine(::UNIT * pUnit, uint16_t * wszText, int32_t nMaxBufferSize, int32_t nStatListFlags, uint32_t nParam2) {
     D2StatStrc anStatValues[128];
     uint16_t wString2[128];
     uint16_t wString1[128];
@@ -164,10 +165,10 @@ void __fastcall FormatItemStatLine(D2UnitStrc * pUnit, uint16_t * wszText, int32
       wString1[j] = L'\0';
     }
 
-    uint16_t* wszMinus = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
-    uint16_t* pInitDst = D2Lang::StrTable::strtable::GetLocaleString(0xfa2);
-    uint16_t* wszToSeparator = D2Lang::StrTable::strtable::GetLocaleString(0xfa3);
-    uint16_t* wszText2 = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
+    uint16_t* wszMinus = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e);
+    uint16_t* pInitDst = D2Lang::StrTable::strtable::StrGetStringByIndex(0xfa2);
+    uint16_t* wszToSeparator = D2Lang::StrTable::strtable::StrGetStringByIndex(0xfa3);
+    uint16_t* wszText2 = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9b);
 
     const int32_t nStatCount = D2Common::Stats::StatsEx::GetItemStatBonusValues(pUnit, nParam2, anStatValues, 0x80);
     for (int i = 0; i < nStatCount; i++) {
@@ -176,7 +177,7 @@ void __fastcall FormatItemStatLine(D2UnitStrc * pUnit, uint16_t * wszText, int32
       const uint32_t nSkillId = (uint32_t)(uint16_t)anStatValues[i].uKey.sKey.wSubIndex;
       const int nStatValue = anStatValues[i].nStatValue;
 
-      uint16_t* wszStatName = D2Lang::StrTable::strtable::GetLocaleString(GetStatNameString(nSkillId, 0));
+      uint16_t* wszStatName = D2Lang::StrTable::strtable::StrGetStringByIndex(GetStatNameString(nSkillId, 0));
       wszStatValueStr[0] = L'\0';
       wszStatValueStr[1] = 0;
       wszStatValueStr[2] = 0;
@@ -220,7 +221,7 @@ void __fastcall FormatItemStatLine(D2UnitStrc * pUnit, uint16_t * wszText, int32
             return;
           }
 
-          D2Lang::Unicode::UNISYS::toUnicode(wString2, D2Lang::StrTable::strtable::GetLocaleString(pCharStatsTxt->StrClassOnly));
+          D2Lang::Unicode::UNISYS::toUnicode(wString2, D2Lang::StrTable::strtable::StrGetStringByIndex(pCharStatsTxt->StrClassOnly));
         }
       }
 
@@ -229,9 +230,9 @@ void __fastcall FormatItemStatLine(D2UnitStrc * pUnit, uint16_t * wszText, int32
     }
 }
 
-// NOTE: Register params: pUnit (ECX): D2UnitStrc *, pwszOutputBuffer (EDX): short *
+// NOTE: Register params: pUnit (ECX): UNIT *, pwszOutputBuffer (EDX): short *
 // 1.14d mac: 000c1e4c
-void __fastcall DamageToUndeadText(D2UnitStrc * pUnit, short * pwszOutputBuffer, int32_t nMaxBufferSize) {
+void __fastcall DamageToUndeadText(::UNIT * pUnit, short * pwszOutputBuffer, int32_t nMaxBufferSize) {
     int nInitCount;
     uint16_t* pInitDst;
     uint16_t wszTooltipLine[128];
@@ -241,10 +242,10 @@ void __fastcall DamageToUndeadText(D2UnitStrc * pUnit, short * pwszOutputBuffer,
       wszTooltipLine[nInitCount] = L'\0';
     }
 
-    uint16_t* wszPlus = D2Lang::StrTable::strtable::GetLocaleString(0xfa2);
-    uint16_t* wszMinus = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
-    uint16_t* wszText2 = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
-    uint16_t* wszText2_00 = D2Lang::StrTable::strtable::GetLocaleString(0xfa1);
+    uint16_t* wszPlus = D2Lang::StrTable::strtable::StrGetStringByIndex(0xfa2);
+    uint16_t* wszMinus = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e);
+    uint16_t* wszText2 = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9b);
+    uint16_t* wszText2_00 = D2Lang::StrTable::strtable::StrGetStringByIndex(0xfa1);
     wszPercentValue[0] = L'\0';
     wszPercentValue[1] = 0;
     wszPercentValue[2] = 0;
@@ -261,588 +262,588 @@ void __fastcall DamageToUndeadText(D2UnitStrc * pUnit, short * pwszOutputBuffer,
     D2Lang::Unicode::UNISYS::toUnicode(wszTooltipLine, wszPercentValue);
     D2Lang::Unicode::UNISYS::toUnicode(wszTooltipLine, wszText2_00);
     D2Lang::Unicode::UNISYS::toUnicode(wszTooltipLine, wszText2);
-    wszPlus = D2Lang::StrTable::strtable::GetLocaleString(0xde2);
+    wszPlus = D2Lang::StrTable::strtable::StrGetStringByIndex(0xde2);
     D2Lang::Unicode::UNISYS::toUnicode(wszTooltipLine, wszPlus);
     D2Lang::Unicode::UNISYS::toUnicode(wszTooltipLine, wszMinus);
     D2Lang::Unicode::UNISYS::toUnicode((uint16_t*)pwszOutputBuffer, wszTooltipLine);
 }
 
-static void __stdcall sBuildStatListDesc(D2UnitStrc * pUnit, D2StatListExStrc * pStatList, int * pnStatValues) {
+static void __stdcall sBuildStatListDesc(::UNIT * pUnit, D2StatListExStrc * pStatList, int * pnStatValues) {
     // Static local variables (originally global data)
     static int gnSkillStatListDescCount = 0x8f; D2_STATIC_GUARD(gnSkillStatListDescCount, "D2Client::UI::SkillDesc::sBuildStatListDesc::gnSkillStatListDescCount");
     static eD2UnitStat gnSkillDescLayoutA[572] = {
-    (eD2UnitStat)-1,
-    UNITSTAT_vitality,
-    UNITSTAT_strength,
-    UNITSTAT_strength,
-    UNITSTAT_item_req_percent,
-    UNITSTAT_statpts,
+    (eD2UnitStat)STATS_NONE,
+    STATS_VITALITY,
+    STATS_STRENGTH,
+    STATS_STRENGTH,
+    STATS_ITEM_REQ_PERCENT,
+    STATS_STATPTS,
     231476684,
-    UNITSTAT_dexterity,
-    UNITSTAT_item_replenish_durability,
-    UNITSTAT_maxstamina,
+    STATS_DEXTERITY,
+    STATS_ITEM_REPLENISH_DURABILITY,
+    STATS_MAXSTAMINA,
     1392071417,
-    UNITSTAT_strength,
-    UNITSTAT_item_replenish_quantity,
-    UNITSTAT_vitality,
+    STATS_STRENGTH,
+    STATS_ITEM_REPLENISH_QUANTITY,
+    STATS_VITALITY,
     1392202491,
-    UNITSTAT_strength,
-    UNITSTAT_item_maxdurability_percent,
-    UNITSTAT_dexterity,
+    STATS_STRENGTH,
+    STATS_ITEM_MAXDURABILITY_PERCENT,
+    STATS_DEXTERITY,
     229838259,
-    UNITSTAT_dexterity,
-    UNITSTAT_item_extra_stack,
-    UNITSTAT_vitality,
+    STATS_DEXTERITY,
+    STATS_ITEM_EXTRA_STACK,
+    STATS_VITALITY,
     1391940343,
-    UNITSTAT_strength,
-    UNITSTAT_item_throwable,
-    UNITSTAT_vitality,
+    STATS_STRENGTH,
+    STATS_ITEM_THROWABLE,
+    STATS_VITALITY,
     234294775,
-    UNITSTAT_strength,
-    UNITSTAT_item_lightradius,
-    UNITSTAT_energy,
+    STATS_STRENGTH,
+    STATS_ITEM_LIGHTRADIUS,
+    STATS_ENERGY,
     231345610,
-    UNITSTAT_energy,
-    UNITSTAT_item_find_magic_perlevel,
-    UNITSTAT_maxhp,
+    STATS_ENERGY,
+    STATS_ITEM_FIND_MAGIC_PERLEVEL,
+    STATS_MAXHP,
     723069721,
-    UNITSTAT_energy,
-    UNITSTAT_item_magicbonus,
-    UNITSTAT_dexterity,
+    STATS_ENERGY,
+    STATS_ITEM_MAGICBONUS,
+    STATS_DEXTERITY,
     723069721,
-    UNITSTAT_energy,
-    UNITSTAT_item_find_gold_perlevel,
-    UNITSTAT_maxhp,
+    STATS_ENERGY,
+    STATS_ITEM_FIND_GOLD_PERLEVEL,
+    STATS_MAXHP,
     723004184,
-    UNITSTAT_energy,
-    UNITSTAT_item_goldbonus,
-    UNITSTAT_dexterity,
+    STATS_ENERGY,
+    STATS_ITEM_GOLDBONUS,
+    STATS_DEXTERITY,
     723004184,
-    UNITSTAT_energy,
-    UNITSTAT_item_damagetomana,
-    UNITSTAT_dexterity,
+    STATS_ENERGY,
+    STATS_ITEM_DAMAGETOMANA,
+    STATS_DEXTERITY,
     232328665,
-    UNITSTAT_energy,
-    UNITSTAT_item_thorns_perlevel,
-    UNITSTAT_maxmana,
+    STATS_ENERGY,
+    STATS_ITEM_THORNS_PERLEVEL,
+    STATS_MAXMANA,
     228986278,
-    UNITSTAT_dexterity,
-    UNITSTAT_item_attackertakeslightdamage,
-    UNITSTAT_vitality,
+    STATS_DEXTERITY,
+    STATS_ITEM_ATTACKERTAKESLIGHTDAMAGE,
+    STATS_VITALITY,
     231607758,
-    UNITSTAT_dexterity,
-    UNITSTAT_item_attackertakesdamage,
-    UNITSTAT_vitality,
+    STATS_DEXTERITY,
+    STATS_ITEM_ATTACKERTAKESDAMAGE,
+    STATS_VITALITY,
     228986278,
-    UNITSTAT_dexterity,
-    UNITSTAT_item_healafterdemonkill,
-    UNITSTAT_energy,
+    STATS_DEXTERITY,
+    STATS_ITEM_HEALAFTERDEMONKILL,
+    STATS_ENERGY,
     236129811,
-    UNITSTAT_energy,
-    UNITSTAT_item_manaafterkill,
-    UNITSTAT_energy,
+    STATS_ENERGY,
+    STATS_ITEM_MANAAFTERKILL,
+    STATS_ENERGY,
     234622460,
-    UNITSTAT_energy,
-    UNITSTAT_item_reanimate,
-    UNITSTAT_dexterity,
+    STATS_ENERGY,
+    STATS_ITEM_REANIMATE,
+    STATS_DEXTERITY,
     723331869,
-    UNITSTAT_energy,
-    UNITSTAT_item_poisonlengthresist,
-    UNITSTAT_dexterity,
+    STATS_ENERGY,
+    STATS_ITEM_POISONLENGTHRESIST,
+    STATS_DEXTERITY,
     232132054,
-    UNITSTAT_dexterity,
-    UNITSTAT_item_halffreezeduration,
-    UNITSTAT_vitality,
+    STATS_DEXTERITY,
+    STATS_ITEM_HALFFREEZEDURATION,
+    STATS_VITALITY,
     232656350,
-    UNITSTAT_strength,
-    UNITSTAT_item_cannotbefrozen,
-    UNITSTAT_vitality,
+    STATS_STRENGTH,
+    STATS_ITEM_CANNOTBEFROZEN,
+    STATS_VITALITY,
     235933200,
-    UNITSTAT_strength,
-    UNITSTAT_magic_damage_reduction,
-    UNITSTAT_vitality,
+    STATS_STRENGTH,
+    STATS_MAGIC_DAMAGE_REDUCTION,
+    STATS_VITALITY,
     230559166,
-    UNITSTAT_dexterity,
-    UNITSTAT_normal_damage_reduction,
-    UNITSTAT_vitality,
+    STATS_DEXTERITY,
+    STATS_NORMAL_DAMAGE_REDUCTION,
+    STATS_VITALITY,
     230624703,
-    UNITSTAT_dexterity,
-    UNITSTAT_item_absorbcold_percent,
-    UNITSTAT_dexterity,
+    STATS_DEXTERITY,
+    STATS_ITEM_ABSORBCOLD_PERCENT,
+    STATS_DEXTERITY,
     235081219,
-    UNITSTAT_dexterity,
-    UNITSTAT_item_absorblight_percent,
-    UNITSTAT_dexterity,
+    STATS_DEXTERITY,
+    STATS_ITEM_ABSORBLIGHT_PERCENT,
+    STATS_DEXTERITY,
     234819071,
-    UNITSTAT_dexterity,
-    UNITSTAT_item_absorbfire_percent,
-    UNITSTAT_dexterity,
+    STATS_DEXTERITY,
+    STATS_ITEM_ABSORBFIRE_PERCENT,
+    STATS_DEXTERITY,
     234687997,
-    UNITSTAT_dexterity,
-    UNITSTAT_item_absorbmagic_percent,
-    UNITSTAT_dexterity,
+    STATS_DEXTERITY,
+    STATS_ITEM_ABSORBMAGIC_PERCENT,
+    STATS_DEXTERITY,
     234950145,
-    UNITSTAT_dexterity,
-    UNITSTAT_item_absorb_ltng_perlevel,
-    UNITSTAT_hitpoints,
+    STATS_DEXTERITY,
+    STATS_ITEM_ABSORB_LTNG_PERLEVEL,
+    STATS_HITPOINTS,
     658384702,
-    UNITSTAT_energy,
-    UNITSTAT_item_absorblight,
-    UNITSTAT_energy,
+    STATS_ENERGY,
+    STATS_ITEM_ABSORBLIGHT,
+    STATS_ENERGY,
     234884608,
-    UNITSTAT_energy,
-    UNITSTAT_item_absorb_cold_perlevel,
-    UNITSTAT_hitpoints,
+    STATS_ENERGY,
+    STATS_ITEM_ABSORB_COLD_PERLEVEL,
+    STATS_HITPOINTS,
     235146756,
-    UNITSTAT_energy,
-    UNITSTAT_item_absorbcold,
-    UNITSTAT_energy,
+    STATS_ENERGY,
+    STATS_ITEM_ABSORBCOLD,
+    STATS_ENERGY,
     235146756,
-    UNITSTAT_energy,
-    UNITSTAT_item_absorb_fire_perlevel,
-    UNITSTAT_hitpoints,
+    STATS_ENERGY,
+    STATS_ITEM_ABSORB_FIRE_PERLEVEL,
+    STATS_HITPOINTS,
     234753534,
-    UNITSTAT_energy,
-    UNITSTAT_item_absorbfire,
-    UNITSTAT_energy,
+    STATS_ENERGY,
+    STATS_ITEM_ABSORBFIRE,
+    STATS_ENERGY,
     234753534,
-    UNITSTAT_energy,
-    UNITSTAT_item_absorbmagic,
-    UNITSTAT_energy,
+    STATS_ENERGY,
+    STATS_ITEM_ABSORBMAGIC,
+    STATS_ENERGY,
     235015682,
-    UNITSTAT_energy,
-    UNITSTAT_item_resist_pois_perlevel,
-    UNITSTAT_maxhp,
+    STATS_ENERGY,
+    STATS_ITEM_RESIST_POIS_PERLEVEL,
+    STATS_MAXHP,
     228461982,
-    UNITSTAT_dexterity,
-    UNITSTAT_poisonresist,
-    UNITSTAT_statpts,
+    STATS_DEXTERITY,
+    STATS_POISONRESIST,
+    STATS_STATPTS,
     228461982,
-    UNITSTAT_dexterity,
-    UNITSTAT_item_resist_ltng_perlevel,
-    UNITSTAT_maxhp,
+    STATS_DEXTERITY,
+    STATS_ITEM_RESIST_LTNG_PERLEVEL,
+    STATS_MAXHP,
     228330908,
-    UNITSTAT_dexterity,
-    UNITSTAT_lightresist,
-    UNITSTAT_statpts,
+    STATS_DEXTERITY,
+    STATS_LIGHTRESIST,
+    STATS_STATPTS,
     228330908,
-    UNITSTAT_dexterity,
-    UNITSTAT_item_resist_cold_perlevel,
-    UNITSTAT_maxhp,
+    STATS_DEXTERITY,
+    STATS_ITEM_RESIST_COLD_PERLEVEL,
+    STATS_MAXHP,
     228265371,
-    UNITSTAT_dexterity,
-    UNITSTAT_coldresist,
-    UNITSTAT_statpts,
+    STATS_DEXTERITY,
+    STATS_COLDRESIST,
+    STATS_STATPTS,
     228265371,
-    UNITSTAT_dexterity,
-    UNITSTAT_item_resist_fire_perlevel,
-    UNITSTAT_maxhp,
+    STATS_DEXTERITY,
+    STATS_ITEM_RESIST_FIRE_PERLEVEL,
+    STATS_MAXHP,
     228199834,
-    UNITSTAT_dexterity,
-    UNITSTAT_fireresist,
-    UNITSTAT_statpts,
+    STATS_DEXTERITY,
+    STATS_FIRERESIST,
+    STATS_STATPTS,
     228199834,
-    UNITSTAT_dexterity,
-    UNITSTAT_magicresist,
-    UNITSTAT_statpts,
+    STATS_DEXTERITY,
+    STATS_MAGICRESIST,
+    STATS_STATPTS,
     228396445,
-    UNITSTAT_dexterity,
-    UNITSTAT_damageresist,
-    UNITSTAT_dexterity,
+    STATS_DEXTERITY,
+    STATS_DAMAGERESIST,
+    STATS_DEXTERITY,
     230624703,
-    UNITSTAT_dexterity,
-    UNITSTAT_maxpoisonresist,
-    UNITSTAT_statpts,
+    STATS_DEXTERITY,
+    STATS_MAXPOISONRESIST,
+    STATS_STATPTS,
     235867663,
-    UNITSTAT_energy,
-    UNITSTAT_maxlightresist,
-    UNITSTAT_statpts,
+    STATS_ENERGY,
+    STATS_MAXLIGHTRESIST,
+    STATS_STATPTS,
     235736589,
-    UNITSTAT_energy,
-    UNITSTAT_maxcoldresist,
-    UNITSTAT_statpts,
+    STATS_ENERGY,
+    STATS_MAXCOLDRESIST,
+    STATS_STATPTS,
     235671052,
-    UNITSTAT_energy,
-    UNITSTAT_maxfireresist,
-    UNITSTAT_statpts,
+    STATS_ENERGY,
+    STATS_MAXFIRERESIST,
+    STATS_STATPTS,
     235605515,
-    UNITSTAT_energy,
-    UNITSTAT_maxmagicresist,
-    UNITSTAT_statpts,
+    STATS_ENERGY,
+    STATS_MAXMAGICRESIST,
+    STATS_STATPTS,
     235802126,
-    UNITSTAT_energy,
-    UNITSTAT_item_regenstamina_perlevel,
-    UNITSTAT_maxhp,
+    STATS_ENERGY,
+    STATS_ITEM_REGENSTAMINA_PERLEVEL,
+    STATS_MAXHP,
     232263128,
-    UNITSTAT_dexterity,
-    UNITSTAT_staminarecoverybonus,
-    UNITSTAT_dexterity,
+    STATS_DEXTERITY,
+    STATS_STAMINARECOVERYBONUS,
+    STATS_DEXTERITY,
     232263128,
-    UNITSTAT_dexterity,
-    UNITSTAT_item_staminadrainpct,
-    UNITSTAT_dexterity,
+    STATS_DEXTERITY,
+    STATS_ITEM_STAMINADRAINPCT,
+    STATS_DEXTERITY,
     656680740,
-    UNITSTAT_energy,
-    UNITSTAT_item_stamina_perlevel,
-    UNITSTAT_hitpoints,
+    STATS_ENERGY,
+    STATS_ITEM_STAMINA_PERLEVEL,
+    STATS_HITPOINTS,
     234497809,
-    UNITSTAT_energy,
-    UNITSTAT_maxstamina,
-    UNITSTAT_energy,
+    STATS_ENERGY,
+    STATS_MAXSTAMINA,
+    STATS_ENERGY,
     234497809,
-    UNITSTAT_energy,
-    UNITSTAT_manarecoverybonus,
-    UNITSTAT_dexterity,
+    STATS_ENERGY,
+    STATS_MANARECOVERYBONUS,
+    STATS_DEXTERITY,
     232984035,
-    UNITSTAT_dexterity,
-    UNITSTAT_item_mana_perlevel,
-    UNITSTAT_hitpoints,
+    STATS_DEXTERITY,
+    STATS_ITEM_MANA_PERLEVEL,
+    STATS_HITPOINTS,
     227872149,
-    UNITSTAT_energy,
-    UNITSTAT_item_maxmana_percent,
-    UNITSTAT_dexterity,
+    STATS_ENERGY,
+    STATS_ITEM_MAXMANA_PERCENT,
+    STATS_DEXTERITY,
     229772722,
-    UNITSTAT_dexterity,
-    UNITSTAT_maxmana,
-    UNITSTAT_energy,
+    STATS_DEXTERITY,
+    STATS_MAXMANA,
+    STATS_ENERGY,
     227872149,
-    UNITSTAT_energy,
-    UNITSTAT_hpregen,
-    UNITSTAT_energy,
+    STATS_ENERGY,
+    STATS_HPREGEN,
+    STATS_ENERGY,
     230755766,
-    UNITSTAT_dexterity,
-    UNITSTAT_item_hp_perlevel,
-    UNITSTAT_hitpoints,
+    STATS_DEXTERITY,
+    STATS_ITEM_HP_PERLEVEL,
+    STATS_HITPOINTS,
     228920741,
-    UNITSTAT_energy,
-    UNITSTAT_item_maxhp_percent,
-    UNITSTAT_dexterity,
+    STATS_ENERGY,
+    STATS_ITEM_MAXHP_PERCENT,
+    STATS_DEXTERITY,
     229707185,
-    UNITSTAT_dexterity,
-    UNITSTAT_maxhp,
-    UNITSTAT_energy,
+    STATS_DEXTERITY,
+    STATS_MAXHP,
+    STATS_ENERGY,
     228920741,
-    UNITSTAT_energy,
-    UNITSTAT_item_energy_perlevel,
-    UNITSTAT_hitpoints,
+    STATS_ENERGY,
+    STATS_ITEM_ENERGY_PERLEVEL,
+    STATS_HITPOINTS,
     227806612,
-    UNITSTAT_energy,
-    UNITSTAT_energy,
-    UNITSTAT_energy,
+    STATS_ENERGY,
+    STATS_ENERGY,
+    STATS_ENERGY,
     227806612,
-    UNITSTAT_energy,
-    UNITSTAT_item_vitality_perlevel,
-    UNITSTAT_hitpoints,
+    STATS_ENERGY,
+    STATS_ITEM_VITALITY_PERLEVEL,
+    STATS_HITPOINTS,
     227741075,
-    UNITSTAT_energy,
-    UNITSTAT_vitality,
-    UNITSTAT_energy,
+    STATS_ENERGY,
+    STATS_VITALITY,
+    STATS_ENERGY,
     227741075,
-    UNITSTAT_energy,
-    UNITSTAT_item_dexterity_perlevel,
-    UNITSTAT_hitpoints,
+    STATS_ENERGY,
+    STATS_ITEM_DEXTERITY_PERLEVEL,
+    STATS_HITPOINTS,
     227675538,
-    UNITSTAT_energy,
-    UNITSTAT_dexterity,
-    UNITSTAT_energy,
+    STATS_ENERGY,
+    STATS_DEXTERITY,
+    STATS_ENERGY,
     227675538,
-    UNITSTAT_energy,
-    UNITSTAT_item_strength_perlevel,
-    UNITSTAT_hitpoints,
+    STATS_ENERGY,
+    STATS_ITEM_STRENGTH_PERLEVEL,
+    STATS_HITPOINTS,
     227610001,
-    UNITSTAT_energy,
-    UNITSTAT_strength,
-    UNITSTAT_energy,
+    STATS_ENERGY,
+    STATS_STRENGTH,
+    STATS_ENERGY,
     227610001,
-    UNITSTAT_energy,
-    UNITSTAT_armorclass_vs_missile,
-    UNITSTAT_energy,
+    STATS_ENERGY,
+    STATS_ARMORCLASS_VS_MISSILE,
+    STATS_ENERGY,
     235998737,
-    UNITSTAT_energy,
-    UNITSTAT_armorclass_vs_hth,
-    UNITSTAT_energy,
+    STATS_ENERGY,
+    STATS_ARMORCLASS_VS_HTH,
+    STATS_ENERGY,
     236064274,
-    UNITSTAT_energy,
-    UNITSTAT_armorclass,
-    UNITSTAT_energy,
+    STATS_ENERGY,
+    STATS_ARMORCLASS,
+    STATS_ENERGY,
     228134297,
-    UNITSTAT_energy,
-    UNITSTAT_item_armor_perlevel,
-    UNITSTAT_hitpoints,
+    STATS_ENERGY,
+    STATS_ITEM_ARMOR_PERLEVEL,
+    STATS_HITPOINTS,
     228134297,
-    UNITSTAT_energy,
-    UNITSTAT_item_armorpercent_perlevel,
-    UNITSTAT_mana,
+    STATS_ENERGY,
+    STATS_ITEM_ARMORPERCENT_PERLEVEL,
+    STATS_MANA,
     230690240,
-    UNITSTAT_energy,
-    UNITSTAT_item_armor_percent,
-    UNITSTAT_statpts,
+    STATS_ENERGY,
+    STATS_ITEM_ARMOR_PERCENT,
+    STATS_STATPTS,
     230690240,
-    UNITSTAT_energy,
-    UNITSTAT_item_damagetargetac,
-    UNITSTAT_energy,
+    STATS_ENERGY,
+    STATS_ITEM_DAMAGETARGETAC,
+    STATS_ENERGY,
     232787424,
-    UNITSTAT_energy,
-    UNITSTAT_item_knockback,
-    UNITSTAT_vitality,
+    STATS_ENERGY,
+    STATS_ITEM_KNOCKBACK,
+    STATS_VITALITY,
     229182889,
-    UNITSTAT_strength,
-    UNITSTAT_item_slow,
-    UNITSTAT_dexterity,
+    STATS_STRENGTH,
+    STATS_ITEM_SLOW,
+    STATS_DEXTERITY,
     723266332,
-    UNITSTAT_dexterity,
-    UNITSTAT_item_freeze,
-    UNITSTAT_level,
+    STATS_DEXTERITY,
+    STATS_ITEM_FREEZE,
+    STATS_LEVEL,
     231738832,
-    UNITSTAT_dexterity,
-    UNITSTAT_item_howl,
-    UNITSTAT_newskills,
+    STATS_DEXTERITY,
+    STATS_ITEM_HOWL,
+    STATS_NEWSKILLS,
     723135258,
-    UNITSTAT_dexterity,
-    UNITSTAT_item_stupidity,
-    UNITSTAT_level,
+    STATS_DEXTERITY,
+    STATS_ITEM_STUPIDITY,
+    STATS_LEVEL,
     723397406,
-    UNITSTAT_dexterity,
-    UNITSTAT_item_preventheal,
-    UNITSTAT_vitality,
+    STATS_DEXTERITY,
+    STATS_ITEM_PREVENTHEAL,
+    STATS_VITALITY,
     232590813,
-    UNITSTAT_strength,
-    UNITSTAT_item_openwounds_perlevel,
-    UNITSTAT_hitpoints,
+    STATS_STRENGTH,
+    STATS_ITEM_OPENWOUNDS_PERLEVEL,
+    STATS_HITPOINTS,
     234425849,
-    UNITSTAT_energy,
-    UNITSTAT_item_openwounds,
-    UNITSTAT_dexterity,
+    STATS_ENERGY,
+    STATS_ITEM_OPENWOUNDS,
+    STATS_DEXTERITY,
     231804369,
-    UNITSTAT_energy,
-    UNITSTAT_item_deadlystrike_perlevel,
-    UNITSTAT_maxhp,
+    STATS_ENERGY,
+    STATS_ITEM_DEADLYSTRIKE_PERLEVEL,
+    STATS_MAXHP,
     235343367,
-    UNITSTAT_energy,
-    UNITSTAT_item_deadlystrike,
-    UNITSTAT_dexterity,
+    STATS_ENERGY,
+    STATS_ITEM_DEADLYSTRIKE,
+    STATS_DEXTERITY,
     235343367,
-    UNITSTAT_energy,
-    UNITSTAT_item_crushingblow_perlevel,
-    UNITSTAT_hitpoints,
+    STATS_ENERGY,
+    STATS_ITEM_CRUSHINGBLOW_PERLEVEL,
+    STATS_HITPOINTS,
     231804369,
-    UNITSTAT_energy,
-    UNITSTAT_item_crushingblow,
-    UNITSTAT_dexterity,
+    STATS_ENERGY,
+    STATS_ITEM_CRUSHINGBLOW,
+    STATS_DEXTERITY,
     234425849,
-    UNITSTAT_energy,
-    UNITSTAT_lifedrainmindam,
-    UNITSTAT_dexterity,
+    STATS_ENERGY,
+    STATS_LIFEDRAINMINDAM,
+    STATS_DEXTERITY,
     230952388,
-    UNITSTAT_energy,
-    UNITSTAT_manadrainmindam,
-    UNITSTAT_dexterity,
+    STATS_ENERGY,
+    STATS_MANADRAINMINDAM,
+    STATS_DEXTERITY,
     230886851,
-    UNITSTAT_energy,
-    UNITSTAT_item_pois_damagemax_perlevel,
-    UNITSTAT_hitpoints,
+    STATS_ENERGY,
+    STATS_ITEM_POIS_DAMAGEMAX_PERLEVEL,
+    STATS_HITPOINTS,
     233049572,
-    UNITSTAT_energy,
-    UNITSTAT_poisonmaxdam,
-    UNITSTAT_energy,
+    STATS_ENERGY,
+    STATS_POISONMAXDAM,
+    STATS_ENERGY,
     233049572,
-    UNITSTAT_energy,
-    UNITSTAT_poisonmindam,
-    UNITSTAT_energy,
+    STATS_ENERGY,
+    STATS_POISONMINDAM,
+    STATS_ENERGY,
     233115109,
-    UNITSTAT_energy,
-    UNITSTAT_poisonlength,
-    UNITSTAT_energy,
+    STATS_ENERGY,
+    STATS_POISONLENGTH,
+    STATS_ENERGY,
     233115109,
-    UNITSTAT_energy,
-    UNITSTAT_item_cold_damagemax_perlevel,
-    UNITSTAT_hitpoints,
+    STATS_ENERGY,
+    STATS_ITEM_COLD_DAMAGEMAX_PERLEVEL,
+    STATS_HITPOINTS,
     228789667,
-    UNITSTAT_energy,
-    UNITSTAT_coldmaxdam,
-    UNITSTAT_energy,
+    STATS_ENERGY,
+    STATS_COLDMAXDAM,
+    STATS_ENERGY,
     228789667,
-    UNITSTAT_energy,
-    UNITSTAT_coldmindam,
-    UNITSTAT_energy,
+    STATS_ENERGY,
+    STATS_COLDMINDAM,
+    STATS_ENERGY,
     228855204,
-    UNITSTAT_energy,
-    UNITSTAT_item_ltng_damagemax_perlevel,
-    UNITSTAT_hitpoints,
+    STATS_ENERGY,
+    STATS_ITEM_LTNG_DAMAGEMAX_PERLEVEL,
+    STATS_HITPOINTS,
     228658593,
-    UNITSTAT_energy,
-    UNITSTAT_lightmaxdam,
-    UNITSTAT_energy,
+    STATS_ENERGY,
+    STATS_LIGHTMAXDAM,
+    STATS_ENERGY,
     228658593,
-    UNITSTAT_energy,
-    UNITSTAT_lightmindam,
-    UNITSTAT_energy,
+    STATS_ENERGY,
+    STATS_LIGHTMINDAM,
+    STATS_ENERGY,
     228724130,
-    UNITSTAT_energy,
-    UNITSTAT_item_fire_damagemax_perlevel,
-    UNITSTAT_hitpoints,
+    STATS_ENERGY,
+    STATS_ITEM_FIRE_DAMAGEMAX_PERLEVEL,
+    STATS_HITPOINTS,
     228527519,
-    UNITSTAT_energy,
-    UNITSTAT_firemaxdam,
-    UNITSTAT_energy,
+    STATS_ENERGY,
+    STATS_FIREMAXDAM,
+    STATS_ENERGY,
     228527519,
-    UNITSTAT_energy,
-    UNITSTAT_firemindam,
-    UNITSTAT_energy,
+    STATS_ENERGY,
+    STATS_FIREMINDAM,
+    STATS_ENERGY,
     228593056,
-    UNITSTAT_energy,
-    UNITSTAT_magicmindam,
-    UNITSTAT_energy,
+    STATS_ENERGY,
+    STATS_MAGICMINDAM,
+    STATS_ENERGY,
     237112866,
-    UNITSTAT_energy,
-    UNITSTAT_magicmaxdam,
-    UNITSTAT_energy,
+    STATS_ENERGY,
+    STATS_MAGICMAXDAM,
+    STATS_ENERGY,
     237112866,
-    UNITSTAT_energy,
-    UNITSTAT_item_tohit_undead_perlevel,
-    UNITSTAT_hitpoints,
+    STATS_ENERGY,
+    STATS_ITEM_TOHIT_UNDEAD_PERLEVEL,
+    STATS_HITPOINTS,
     233246183,
-    UNITSTAT_energy,
-    UNITSTAT_item_undead_tohit,
-    UNITSTAT_energy,
+    STATS_ENERGY,
+    STATS_ITEM_UNDEAD_TOHIT,
+    STATS_ENERGY,
     233246183,
-    UNITSTAT_energy,
-    UNITSTAT_item_damage_undead_perlevel,
-    UNITSTAT_mana,
+    STATS_ENERGY,
+    STATS_ITEM_DAMAGE_UNDEAD_PERLEVEL,
+    STATS_MANA,
     232918498,
-    UNITSTAT_energy,
-    UNITSTAT_item_undeaddamage_percent,
-    UNITSTAT_statpts,
+    STATS_ENERGY,
+    STATS_ITEM_UNDEADDAMAGE_PERCENT,
+    STATS_STATPTS,
     232918498,
-    UNITSTAT_energy,
-    UNITSTAT_item_tohit_demon_perlevel,
-    UNITSTAT_hitpoints,
+    STATS_ENERGY,
+    STATS_ITEM_TOHIT_DEMON_PERLEVEL,
+    STATS_HITPOINTS,
     233180646,
-    UNITSTAT_energy,
-    UNITSTAT_item_demon_tohit,
-    UNITSTAT_energy,
+    STATS_ENERGY,
+    STATS_ITEM_DEMON_TOHIT,
+    STATS_ENERGY,
     233180646,
-    UNITSTAT_energy,
-    UNITSTAT_item_damage_demon_perlevel,
-    UNITSTAT_mana,
+    STATS_ENERGY,
+    STATS_ITEM_DAMAGE_DEMON_PERLEVEL,
+    STATS_MANA,
     232852961,
-    UNITSTAT_energy,
-    UNITSTAT_item_demondamage_percent,
-    UNITSTAT_statpts,
+    STATS_ENERGY,
+    STATS_ITEM_DEMONDAMAGE_PERCENT,
+    STATS_STATPTS,
     232852961,
-    UNITSTAT_energy,
-    UNITSTAT_item_tohit_perlevel,
-    UNITSTAT_hitpoints,
+    STATS_ENERGY,
+    STATS_ITEM_TOHIT_PERLEVEL,
+    STATS_HITPOINTS,
     228068760,
-    UNITSTAT_energy,
-    UNITSTAT_tohit,
-    UNITSTAT_energy,
+    STATS_ENERGY,
+    STATS_TOHIT,
+    STATS_ENERGY,
     228068760,
-    UNITSTAT_energy,
-    UNITSTAT_item_tohitpercent_perlevel,
-    UNITSTAT_maxhp,
+    STATS_ENERGY,
+    STATS_ITEM_TOHITPERCENT_PERLEVEL,
+    STATS_MAXHP,
     723200795,
-    UNITSTAT_energy,
-    UNITSTAT_item_tohit_percent,
-    UNITSTAT_dexterity,
+    STATS_ENERGY,
+    STATS_ITEM_TOHIT_PERCENT,
+    STATS_DEXTERITY,
     723200795,
-    UNITSTAT_energy,
-    UNITSTAT_item_fractionaltargetac,
-    UNITSTAT_dexterity,
+    STATS_ENERGY,
+    STATS_ITEM_FRACTIONALTARGETAC,
+    STATS_DEXTERITY,
     235212293,
-    UNITSTAT_energy,
-    UNITSTAT_item_ignoretargetac,
-    UNITSTAT_vitality,
+    STATS_ENERGY,
+    STATS_ITEM_IGNORETARGETAC,
+    STATS_VITALITY,
     232459739,
-    UNITSTAT_strength,
-    UNITSTAT_item_kick_damage_perlevel,
-    UNITSTAT_hitpoints,
+    STATS_STRENGTH,
+    STATS_ITEM_KICK_DAMAGE_PERLEVEL,
+    STATS_HITPOINTS,
     234556923,
-    UNITSTAT_energy,
-    UNITSTAT_item_kickdamage,
-    UNITSTAT_energy,
+    STATS_ENERGY,
+    STATS_ITEM_KICKDAMAGE,
+    STATS_ENERGY,
     234556923,
-    UNITSTAT_energy,
-    UNITSTAT_item_normaldamage,
-    UNITSTAT_energy,
+    STATS_ENERGY,
+    STATS_ITEM_NORMALDAMAGE,
+    STATS_ENERGY,
     234360312,
-    UNITSTAT_dexterity,
-    UNITSTAT_secondary_maxdamage,
-    UNITSTAT_energy,
+    STATS_DEXTERITY,
+    STATS_SECONDARY_MAXDAMAGE,
+    STATS_ENERGY,
     227937686,
-    UNITSTAT_energy,
-    UNITSTAT_secondary_mindamage,
-    UNITSTAT_energy,
+    STATS_ENERGY,
+    STATS_SECONDARY_MINDAMAGE,
+    STATS_ENERGY,
     228003223,
-    UNITSTAT_energy,
-    UNITSTAT_item_maxdamage_perlevel,
-    UNITSTAT_hitpoints,
+    STATS_ENERGY,
+    STATS_ITEM_MAXDAMAGE_PERLEVEL,
+    STATS_HITPOINTS,
     227937686,
-    UNITSTAT_energy,
-    UNITSTAT_maxdamage,
-    UNITSTAT_energy,
+    STATS_ENERGY,
+    STATS_MAXDAMAGE,
+    STATS_ENERGY,
     227937686,
-    UNITSTAT_energy,
-    UNITSTAT_mindamage,
-    UNITSTAT_energy,
+    STATS_ENERGY,
+    STATS_MINDAMAGE,
+    STATS_ENERGY,
     228003223,
-    UNITSTAT_energy,
-    UNITSTAT_item_maxdamage_percent_perlevel,
-    UNITSTAT_mana,
+    STATS_ENERGY,
+    STATS_ITEM_MAXDAMAGE_PERCENT_PERLEVEL,
+    STATS_MANA,
     229903796,
-    UNITSTAT_energy,
-    UNITSTAT_item_maxdamage_percent,
-    UNITSTAT_vitality,
+    STATS_ENERGY,
+    STATS_ITEM_MAXDAMAGE_PERCENT,
+    STATS_VITALITY,
     229903796,
-    UNITSTAT_strength,
-    UNITSTAT_item_mindamage_percent,
-    UNITSTAT_vitality,
+    STATS_STRENGTH,
+    STATS_ITEM_MINDAMAGE_PERCENT,
+    STATS_VITALITY,
     229969333,
-    UNITSTAT_strength,
-    UNITSTAT_item_magicarrow,
-    UNITSTAT_vitality,
+    STATS_STRENGTH,
+    STATS_ITEM_MAGICARROW,
+    STATS_VITALITY,
     236457496,
-    UNITSTAT_strength,
-    UNITSTAT_item_pierce,
-    UNITSTAT_vitality,
+    STATS_STRENGTH,
+    STATS_ITEM_PIERCE,
+    STATS_VITALITY,
     236391959,
-    UNITSTAT_strength,
-    UNITSTAT_item_explosivearrow,
-    UNITSTAT_vitality,
+    STATS_STRENGTH,
+    STATS_ITEM_EXPLOSIVEARROW,
+    STATS_VITALITY,
     236523033,
-    UNITSTAT_strength,
-    UNITSTAT_toblock,
-    UNITSTAT_dexterity,
+    STATS_STRENGTH,
+    STATS_TOBLOCK,
+    STATS_DEXTERITY,
     231411147,
-    UNITSTAT_energy,
-    UNITSTAT_item_fasterblockrate,
-    UNITSTAT_dexterity,
+    STATS_ENERGY,
+    STATS_ITEM_FASTERBLOCKRATE,
+    STATS_DEXTERITY,
     234163701,
-    UNITSTAT_energy,
-    UNITSTAT_item_fastergethitrate,
-    UNITSTAT_dexterity,
+    STATS_ENERGY,
+    STATS_ITEM_FASTERGETHITRATE,
+    STATS_DEXTERITY,
     233573868,
-    UNITSTAT_energy,
-    UNITSTAT_item_fastercastrate,
-    UNITSTAT_dexterity,
+    STATS_ENERGY,
+    STATS_ITEM_FASTERCASTRATE,
+    STATS_DEXTERITY,
     233967090,
-    UNITSTAT_energy,
-    UNITSTAT_item_fasterattackrate,
-    UNITSTAT_dexterity,
+    STATS_ENERGY,
+    STATS_ITEM_FASTERATTACKRATE,
+    STATS_DEXTERITY,
     233377257,
-    UNITSTAT_energy,
-    UNITSTAT_item_fastermovevelocity,
-    UNITSTAT_dexterity,
+    STATS_ENERGY,
+    STATS_ITEM_FASTERMOVEVELOCITY,
+    STATS_DEXTERITY,
     233770479,
-    UNITSTAT_energy,
-    UNITSTAT_item_elemskill,
-    UNITSTAT_energy,
+    STATS_ENERGY,
+    STATS_ITEM_ELEMSKILL,
+    STATS_ENERGY,
     231542221,
-    UNITSTAT_energy,
-    UNITSTAT_item_allskills,
-    UNITSTAT_energy,
+    STATS_ENERGY,
+    STATS_ITEM_ALLSKILLS,
+    STATS_ENERGY,
     231673295,
-    UNITSTAT_energy
+    STATS_ENERGY
 }; D2_STATIC_GUARD(gnSkillDescLayoutA, "D2Client::UI::SkillDesc::sBuildStatListDesc::gnSkillDescLayoutA");
 
     int nStatValue;
@@ -855,77 +856,77 @@ static void __stdcall sBuildStatListDesc(D2UnitStrc * pUnit, D2StatListExStrc * 
       pLayoutEntry = gnSkillDescLayoutA;
       do {
         eUnitStat = *pLayoutEntry;
-        if (eUnitStat != ~UNITSTAT_strength && true) {
+        if (eUnitStat != ~STATS_STRENGTH && true) {
           switch (eUnitStat) {
-            case UNITSTAT_firemindam:
+            case STATS_FIREMINDAM:
               nStatValue = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, eUnitStat, 0);
             pnStatValues[0x18] = nStatValue;
             break;
-            case UNITSTAT_firemaxdam:
+            case STATS_FIREMAXDAM:
               nStatValue = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, eUnitStat, 0);
             pnStatValues[0x19] = nStatValue;
             break;
-            case UNITSTAT_lightmindam:
+            case STATS_LIGHTMINDAM:
               nStatValue = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, eUnitStat, 0);
             pnStatValues[0x12] = nStatValue;
             break;
-            case UNITSTAT_lightmaxdam:
+            case STATS_LIGHTMAXDAM:
               nStatValue = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, eUnitStat, 0);
             pnStatValues[0x13] = nStatValue;
             break;
-            case UNITSTAT_magicmindam:
+            case STATS_MAGICMINDAM:
               nStatValue = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, eUnitStat, 0);
             pnStatValues[0x24] = nStatValue;
             break;
-            case UNITSTAT_magicmaxdam:
+            case STATS_MAGICMAXDAM:
               nStatValue = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, eUnitStat, 0);
             pnStatValues[0x25] = nStatValue;
             break;
-            case UNITSTAT_coldmindam:
+            case STATS_COLDMINDAM:
               nStatValue = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, eUnitStat, 0);
             pnStatValues[0xc] = nStatValue;
             break;
-            case UNITSTAT_coldmaxdam:
+            case STATS_COLDMAXDAM:
               nStatValue = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, eUnitStat, 0);
             pnStatValues[0xd] = nStatValue;
             break;
-            case UNITSTAT_poisonmindam:
+            case STATS_POISONMINDAM:
               nStatValue = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, eUnitStat, 0);
             pnStatValues[0x1e] = nStatValue;
             break;
-            case UNITSTAT_poisonmaxdam:
+            case STATS_POISONMAXDAM:
               nStatValue = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, eUnitStat, 0);
             pnStatValues[0x1f] = nStatValue;
             break;
-            case UNITSTAT_poisonlength:
+            case STATS_POISONLENGTH:
               nStatValue = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, eUnitStat, 0);
             pnStatValues[0x20] = nStatValue;
-            nStatValue = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_poison_count, 0);
+            nStatValue = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_POISON_COUNT, 0);
             pnStatValues[0x21] = nStatValue;
             break;
-            case UNITSTAT_mindamage:
+            case STATS_MINDAMAGE:
               nStatValue = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, eUnitStat, 0);
             *pnStatValues = nStatValue;
             if (!nStatValue) {
-              nStatValue = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_secondary_mindamage, 0);
+              nStatValue = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, STATS_SECONDARY_MINDAMAGE, 0);
               *pnStatValues = nStatValue;
             }
 
             break;
-            case UNITSTAT_maxdamage:
+            case STATS_MAXDAMAGE:
               nStatValue = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, eUnitStat, 0);
             pnStatValues[1] = nStatValue;
             if (!nStatValue) {
-              nStatValue = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_secondary_maxdamage, 0);
+              nStatValue = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, STATS_SECONDARY_MAXDAMAGE, 0);
               pnStatValues[1] = nStatValue;
             }
 
             break;
-            case UNITSTAT_item_mindamage_percent:
+            case STATS_ITEM_MINDAMAGE_PERCENT:
               nStatValue = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, eUnitStat, 0);
             pnStatValues[6] = nStatValue;
             break;
-            case UNITSTAT_item_maxdamage_percent:
+            case STATS_ITEM_MAXDAMAGE_PERCENT:
               nStatValue = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, eUnitStat, 0);
             pnStatValues[7] = nStatValue;
             break;
@@ -962,10 +963,10 @@ static void __stdcall sBuildStatListDesc(D2UnitStrc * pUnit, D2StatListExStrc * 
 }
 
 // 1.14d mac: 000c519b
-static int32_t __stdcall sCalcStatGroupValue(int32_t nStatValue, D2ItemStatCostTxt * pItemStatCostTxt, D2UnitStrc * pUnit, eD2UnitStat eStat) {
+static int32_t __stdcall sCalcStatGroupValue(int32_t nStatValue, D2ItemStatCostTxt * pItemStatCostTxt, ::UNIT * pUnit, eD2UnitStat eStat) {
     if (pItemStatCostTxt->op >= 2 && pItemStatCostTxt->op <= 5) {
       eD2UnitStat eBaseStat = (eD2UnitStat)pItemStatCostTxt->opBase;
-      D2ItemStatCostTxt* pBaseStatTxt = (int)eBaseStat >= 0 && (int)eBaseStat < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtItemStatCost + eBaseStat : nullptr;
+      D2ItemStatCostTxt* pBaseStatTxt = (int)eBaseStat >= 0 && (int)eBaseStat < D2Common::ITEMS::Items::sgptDataTable->nNumStats ? D2Common::ITEMS::Items::sgptDataTable->pTxtItemStatCost + eBaseStat : nullptr;
       if (!pBaseStatTxt) {
         return 0;
       }
@@ -974,20 +975,20 @@ static int32_t __stdcall sCalcStatGroupValue(int32_t nStatValue, D2ItemStatCostT
     }
 
     nStatValue >>= D2_SHIFT_COUNT(pItemStatCostTxt->valshift);
-    if (eStat == UNITSTAT_item_undeaddamage_percent && pUnit && UnitGetType(pUnit) == UNIT_ITEM && D2Common::ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_Blunt)) {
+    if (eStat == STATS_ITEM_UNDEADDAMAGE_PERCENT && pUnit && UnitGetType(pUnit) == UNIT_ITEM && D2Common::ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_Blunt)) {
       nStatValue += 0x32;
     }
 
     return nStatValue;
 }
 
-BOOL __stdcall CalcStatGroupMinMax(D2UnitStrc * pUnit, D2StatListExStrc * pStatList, eD2UnitStat eUnitStat, int32_t nGroupValue, D2ItemStatCostTxt * pItemStatCostTxt, BOOL * pbIsFirstInGroup) {
+BOOL __stdcall CalcStatGroupMinMax(::UNIT * pUnit, D2StatListExStrc * pStatList, eD2UnitStat eUnitStat, int32_t nGroupValue, D2ItemStatCostTxt * pItemStatCostTxt, BOOL * pbIsFirstInGroup) {
     if (!pItemStatCostTxt->dgrp) {
       return 0;
     }
 
-    for (int32_t nStatId = D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize - 1; nStatId >= 0; --nStatId) {
-      D2ItemStatCostTxt* pStatCostEntry = D2Common::DATATBLS::ItemStats::ItemStatCostGetLine((eD2UnitStat)nStatId);
+    for (int32_t nStatId = D2Common::ITEMS::Items::sgptDataTable->nNumStats - 1; nStatId >= 0; --nStatId) {
+      D2ItemStatCostTxt* pStatCostEntry = D2Common::DATATBLS::ItemStats::DataTablesGetStatsDesc((eD2UnitStat)nStatId);
       if (!pStatCostEntry) {
         return 0;
       }
@@ -1004,12 +1005,12 @@ BOOL __stdcall CalcStatGroupMinMax(D2UnitStrc * pUnit, D2StatListExStrc * pStatL
     return 1;
 }
 
-static BOOL __stdcall sItemStatCostDescFuncDGrpFunc(D2UnitStrc * pUnit, D2StatListExStrc * pStatList, int32_t nStatId, int32_t nStatParam, int32_t nStatValue, uint16_t * wszOutputBuffer) {
+static BOOL __stdcall sItemStatCostDescFuncDGrpFunc(::UNIT * pUnit, D2StatListExStrc * pStatList, int32_t nStatId, int32_t nStatParam, int32_t nStatValue, uint16_t * wszOutputBuffer) {
     // Static local variables (originally global data)
     static uint16_t gaMonsterBoss_Flags_Lo[4] = { 0x52f3, 0x52f5, 0x52f2, 0x52f4 }; D2_STATIC_GUARD(gaMonsterBoss_Flags_Lo, "D2Client::UI::SkillDesc::sItemStatCostDescFuncDGrpFunc::gaMonsterBoss_Flags_Lo");
 
     *wszOutputBuffer = L'\0';
-    D2ItemStatCostTxt* pStatCostLine = (nStatId >= 0 && nStatId < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) ? &D2Common::ITEMS::Items::sgptDataTable->pTxtItemStatCost[nStatId] : nullptr;
+    D2ItemStatCostTxt* pStatCostLine = (nStatId >= 0 && nStatId < D2Common::ITEMS::Items::sgptDataTable->nNumStats) ? &D2Common::ITEMS::Items::sgptDataTable->pTxtItemStatCost[nStatId] : nullptr;
     if (!pStatCostLine) {
       return 0;
     }
@@ -1030,15 +1031,15 @@ static BOOL __stdcall sItemStatCostDescFuncDGrpFunc(D2UnitStrc * pUnit, D2StatLi
       nDescVal = (uint8_t)pStatCostLine->dgrpval;
       wDescStr2 = pStatCostLine->dgrpstr2;
       if (nGroupValue >= 0) {
-        wszText = D2Lang::StrTable::strtable::GetLocaleString(pStatCostLine->dgrpstrpos);
+        wszText = D2Lang::StrTable::strtable::StrGetStringByIndex(pStatCostLine->dgrpstrpos);
       } else {
-        wszText = D2Lang::StrTable::strtable::GetLocaleString(pStatCostLine->dgrpstrneg);
+        wszText = D2Lang::StrTable::strtable::StrGetStringByIndex(pStatCostLine->dgrpstrneg);
       }
     } else {
       if (nGroupValue >= 0) {
-        wszText = D2Lang::StrTable::strtable::GetLocaleString(pStatCostLine->descstrpos);
+        wszText = D2Lang::StrTable::strtable::StrGetStringByIndex(pStatCostLine->descstrpos);
       } else {
-        wszText = D2Lang::StrTable::strtable::GetLocaleString(pStatCostLine->descstrneg);
+        wszText = D2Lang::StrTable::strtable::StrGetStringByIndex(pStatCostLine->descstrneg);
       }
     }
 
@@ -1057,9 +1058,9 @@ static BOOL __stdcall sItemStatCostDescFuncDGrpFunc(D2UnitStrc * pUnit, D2StatLi
     wszNumber[9] = L'\0';
     D2Lang::toUnicode(wszNumber, szNumber, _countof(wszNumber) - 1);
 
-    uint16_t* wszPercent = D2Lang::StrTable::strtable::GetLocaleString(0xfa1);
-    uint16_t* wszSpace = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
-    uint16_t* wszPlus = D2Lang::StrTable::strtable::GetLocaleString(0xfa2);
+    uint16_t* wszPercent = D2Lang::StrTable::strtable::StrGetStringByIndex(0xfa1);
+    uint16_t* wszSpace = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9b);
+    uint16_t* wszPlus = D2Lang::StrTable::strtable::StrGetStringByIndex(0xfa2);
 
     switch (nDescFunc) {
       case 1:
@@ -1192,14 +1193,14 @@ static BOOL __stdcall sItemStatCostDescFuncDGrpFunc(D2UnitStrc * pUnit, D2StatLi
         if (nGroupValue > 0) {
           const int nRate = 2500 / nGroupValue;
           if (nRate <= 30) {
-            uint16_t* wszFormat = D2Lang::StrTable::strtable::GetLocaleString(0x52f9);
+            uint16_t* wszFormat = D2Lang::StrTable::strtable::StrGetStringByIndex(0x52f9);
             D2Lang::Unicode::UNISYS::sprintf(0x80, wszOutputBuffer, wszFormat, 1);
           } else {
-            uint16_t* wszFormat = D2Lang::StrTable::strtable::GetLocaleString(0x52fa);
+            uint16_t* wszFormat = D2Lang::StrTable::strtable::StrGetStringByIndex(0x52fa);
             D2Lang::Unicode::UNISYS::sprintf(0x80, wszOutputBuffer, wszFormat, 1, (nRate + 12) / 25);
           }
         } else {
-          uint16_t* wszFormat = D2Lang::StrTable::strtable::GetLocaleString(0x52f9);
+          uint16_t* wszFormat = D2Lang::StrTable::strtable::StrGetStringByIndex(0x52f9);
           D2Lang::Unicode::UNISYS::sprintf(0x80, wszOutputBuffer, wszFormat, 25);
         }
         break;
@@ -1222,7 +1223,7 @@ static BOOL __stdcall sItemStatCostDescFuncDGrpFunc(D2UnitStrc * pUnit, D2StatLi
           return 0;
         }
 
-        uint16_t* wszAllSkills = D2Lang::StrTable::strtable::GetLocaleString(pCharStatsTxt->StrAllSkills);
+        uint16_t* wszAllSkills = D2Lang::StrTable::strtable::StrGetStringByIndex(pCharStatsTxt->StrAllSkills);
         if (nDescVal == 1) {
           D2Lang::Unicode::UNISYS::strcpy(wszOutputBuffer, wszValue);
           D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszSpace);
@@ -1245,27 +1246,27 @@ static BOOL __stdcall sItemStatCostDescFuncDGrpFunc(D2UnitStrc * pUnit, D2StatLi
           return 0;
         }
 
-        D2Lang::Unicode::UNISYS::sprintf(0x100, wszOutputBuffer, D2Lang::StrTable::strtable::GetLocaleString((&pCharStatsTxt->StrSkillTab1)[nSkillTab]), nGroupValue);
+        D2Lang::Unicode::UNISYS::sprintf(0x100, wszOutputBuffer, D2Lang::StrTable::strtable::StrGetStringByIndex((&pCharStatsTxt->StrSkillTab1)[nSkillTab]), nGroupValue);
         D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszSpace);
-        D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, D2Lang::StrTable::strtable::GetLocaleString(pCharStatsTxt->StrClassOnly));
+        D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, D2Lang::StrTable::strtable::StrGetStringByIndex(pCharStatsTxt->StrClassOnly));
         break;
       }
       case 15:
       {
         const int nSkillId = nStatParam >> D2_SHIFT_COUNT(D2Common::ITEMS::Items::sgptDataTable->nChargedSkillLevelBits);
         const int nSkillLevel = nStatParam & D2Common::ITEMS::Items::sgptDataTable->dwChargedSkillLevelMask;
-        if (nSkillId <= 0 || nSkillId >= D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
+        if (nSkillId <= 0 || nSkillId >= D2Common::ITEMS::Items::sgptDataTable->nNumSkills) {
           return 0;
         }
 
         // The 0 fills the argument slot sprintf consumes for the %% in the descstr: the formatter
         // advances one argument per conversion, %% included. 1.14d pushes seven dwords here (ADD ESP,0x1c).
-        D2Lang::Unicode::UNISYS::sprintf(0x100, wszOutputBuffer, D2Lang::StrTable::strtable::GetLocaleString(pStatCostLine->descstrpos), nGroupValue, 0, nSkillLevel, D2Lang::StrTable::strtable::GetLocaleString(GetStatNameString(nSkillId, 0)));
+        D2Lang::Unicode::UNISYS::sprintf(0x100, wszOutputBuffer, D2Lang::StrTable::strtable::StrGetStringByIndex(pStatCostLine->descstrpos), nGroupValue, 0, nSkillLevel, D2Lang::StrTable::strtable::StrGetStringByIndex(GetStatNameString(nSkillId, 0)));
         break;
       }
       case 16:
       {
-        uint16_t* wszSkillName = D2Lang::StrTable::strtable::GetLocaleString(GetStatNameString(nStatParam, 0));
+        uint16_t* wszSkillName = D2Lang::StrTable::strtable::StrGetStringByIndex(GetStatNameString(nStatParam, 0));
         if (!wszSkillName) {
           return 0;
         }
@@ -1281,21 +1282,21 @@ static BOOL __stdcall sItemStatCostDescFuncDGrpFunc(D2UnitStrc * pUnit, D2StatLi
         wszValue[0] = L'\0';
         uint32_t nPeriodOfDay = 0;
         int32_t nBaseTime = 0;
-        if (GAME::Game::sgpDrlgAct) {
-          nPeriodOfDay = D2Common::Environment::DrlgEnvGetPeriodOfDayFromAct(GAME::Game::sgpDrlgAct, &nBaseTime);
+        if (GAME::Game::ghAct) {
+          nPeriodOfDay = D2Common::Environment::DrlgEnvGetPeriodOfDayFromAct(GAME::Game::ghAct, &nBaseTime);
         }
 
         int nMinValue;
         int nMaxValue;
         int nAmount = D2Common::ITEMS::ItemMods::GetByTimeAdjustment(nGroupValue, nPeriodOfDay, nBaseTime, &nPeriodOfDay, &nMinValue, &nMaxValue);
-        if (!GAME::Game::sgpDrlgAct) {
+        if (!GAME::Game::ghAct) {
           nAmount = nMinValue;
         }
 
         const int nPeriod = (int)nPeriodOfDay > 0 ? (int)nPeriodOfDay : 0;
         nPeriodOfDay = nPeriod < 3 ? nPeriod : 3;
-        D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, D2Lang::StrTable::strtable::GetLocaleString(gaMonsterBoss_Flags_Lo[nPeriodOfDay]));
-        D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
+        D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, D2Lang::StrTable::strtable::StrGetStringByIndex(gaMonsterBoss_Flags_Lo[nPeriodOfDay]));
+        D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e));
 
         Storm::Source::SSTR::SStrPrintf(szNumber, sizeof(szNumber), "%i", nAmount);
         D2Lang::toUnicode(wszNumber, szNumber, _countof(wszNumber) - 1);
@@ -1353,9 +1354,9 @@ static BOOL __stdcall sItemStatCostDescFuncDGrpFunc(D2UnitStrc * pUnit, D2StatLi
           break;
         }
 
-        D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, D2Lang::StrTable::strtable::GetLocaleString(0xf9d));
-        D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
-        D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, D2Lang::StrTable::strtable::GetLocaleString(pMonTypeTxt->strplur));
+        D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9d));
+        D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9b));
+        D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, D2Lang::StrTable::strtable::StrGetStringByIndex(pMonTypeTxt->strplur));
         break;
       }
       case 23:
@@ -1379,15 +1380,15 @@ static BOOL __stdcall sItemStatCostDescFuncDGrpFunc(D2UnitStrc * pUnit, D2StatLi
           D2Lang::Unicode::UNISYS::strcpy(wszOutputBuffer, wszText);
         }
 
-        D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
-        D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, D2Lang::StrTable::strtable::GetLocaleString(pMonStatsTxt->NameStr));
+        D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9b));
+        D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, D2Lang::StrTable::strtable::StrGetStringByIndex(pMonStatsTxt->NameStr));
         break;
       }
       case 24:
       {
         const int nSkillId = nStatParam >> D2_SHIFT_COUNT(D2Common::ITEMS::Items::sgptDataTable->nChargedSkillLevelBits);
         const int nSkillLevel = nStatParam & D2Common::ITEMS::Items::sgptDataTable->dwChargedSkillLevelMask;
-        uint16_t* wszSkillName = D2Lang::StrTable::strtable::GetLocaleString(GetStatNameString(nSkillId, 0));
+        uint16_t* wszSkillName = D2Lang::StrTable::strtable::StrGetStringByIndex(GetStatNameString(nSkillId, 0));
         if (!wszSkillName) {
           break;
         }
@@ -1395,7 +1396,7 @@ static BOOL __stdcall sItemStatCostDescFuncDGrpFunc(D2UnitStrc * pUnit, D2StatLi
         uint16_t wszValue[256];
         Fog::File::CONTAINER_InitializeBuffer(wszValue, 2, 0x100, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
         wszValue[0] = L'\0';
-        D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, D2Lang::StrTable::strtable::GetLocaleString(0x5301));
+        D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, D2Lang::StrTable::strtable::StrGetStringByIndex(0x5301));
         D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszSpace);
         Storm::Source::SSTR::SStrPrintf(szNumber, sizeof(szNumber), "%i", nSkillLevel);
         D2Lang::toUnicode(wszNumber, szNumber, _countof(wszNumber) - 1);
@@ -1441,7 +1442,7 @@ static BOOL __stdcall sItemStatCostDescFuncDGrpFunc(D2UnitStrc * pUnit, D2StatLi
       } uSkillSlot;
       case 27:
       {
-        uint16_t* wszTo = D2Lang::StrTable::strtable::GetLocaleString(0xfa3);
+        uint16_t* wszTo = D2Lang::StrTable::strtable::StrGetStringByIndex(0xfa3);
         if (!wszTo) {
           break;
         }
@@ -1449,7 +1450,7 @@ static BOOL __stdcall sItemStatCostDescFuncDGrpFunc(D2UnitStrc * pUnit, D2StatLi
           break;
         }
 
-        uint16_t* wszSkillName = D2Lang::StrTable::strtable::GetLocaleString(GetStatNameString(nStatParam, 0));
+        uint16_t* wszSkillName = D2Lang::StrTable::strtable::StrGetStringByIndex(GetStatNameString(nStatParam, 0));
         if (!wszSkillName) {
           break;
         }
@@ -1479,7 +1480,7 @@ static BOOL __stdcall sItemStatCostDescFuncDGrpFunc(D2UnitStrc * pUnit, D2StatLi
           break;
         }
 
-        D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, D2Lang::StrTable::strtable::GetLocaleString(pCharStatsTxt->StrClassOnly));
+        D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, D2Lang::StrTable::strtable::StrGetStringByIndex(pCharStatsTxt->StrClassOnly));
         break;
       }
       case 28:
@@ -1493,7 +1494,7 @@ static BOOL __stdcall sItemStatCostDescFuncDGrpFunc(D2UnitStrc * pUnit, D2StatLi
           break;
         }
 
-        D2UnitStrc* pPlayer = pUnit;
+        ::UNIT* pPlayer = pUnit;
         if (!pPlayer || UnitGetType(pPlayer) != UNIT_PLAYER) {
           pPlayer = UNIT::Player::GetPlayerUnitUI();
         }
@@ -1503,12 +1504,12 @@ static BOOL __stdcall sItemStatCostDescFuncDGrpFunc(D2UnitStrc * pUnit, D2StatLi
           nGroupValue = 3;
         }
 
-        uSkillSlot.wszTo = D2Lang::StrTable::strtable::GetLocaleString(0xfa3);
+        uSkillSlot.wszTo = D2Lang::StrTable::strtable::StrGetStringByIndex(0xfa3);
         if (!uSkillSlot.wszTo) {
           break;
         }
 
-        uint16_t* wszSkillName = D2Lang::StrTable::strtable::GetLocaleString(GetStatNameString(nStatParam, 0));
+        uint16_t* wszSkillName = D2Lang::StrTable::strtable::StrGetStringByIndex(GetStatNameString(nStatParam, 0));
         if (!wszSkillName) {
           break;
         }
@@ -1535,9 +1536,9 @@ static BOOL __stdcall sItemStatCostDescFuncDGrpFunc(D2UnitStrc * pUnit, D2StatLi
     if (nDescFunc >= 6 && (nDescFunc <= 10 || nDescFunc == 21)) {
       if (wDescStr2 != 0x1506) {
         D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszSpace);
-        D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, D2Lang::StrTable::strtable::GetLocaleString(wDescStr2));
+        D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, D2Lang::StrTable::strtable::StrGetStringByIndex(wDescStr2));
       } else {
-        uint16_t* wszDescStr2 = D2Lang::StrTable::strtable::GetLocaleString(0x2b53);
+        uint16_t* wszDescStr2 = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b53);
         D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszSpace);
         D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszDescStr2);
       }
@@ -1559,64 +1560,64 @@ static int __stdcall sBuildStatDescription(eD2UnitStat eUnitStat, uint16_t * wsz
     memset(wszLine, 0, sizeof(wszLine));
     int bAppend = 0;
     switch (eUnitStat) {
-      case UNITSTAT_firemaxdam:
+      case STATS_FIREMAXDAM:
         return apnStatValues[0x1c];
-      case UNITSTAT_coldmaxdam:
+      case STATS_COLDMAXDAM:
         return apnStatValues[0x10];
-      case UNITSTAT_lightmaxdam:
+      case STATS_LIGHTMAXDAM:
         return apnStatValues[0x16];
-      case UNITSTAT_magicmaxdam:
+      case STATS_MAGICMAXDAM:
         return apnStatValues[0x28];
-      case UNITSTAT_poisonmaxdam:
-      case UNITSTAT_poisonlength:
+      case STATS_POISONMAXDAM:
+      case STATS_POISONLENGTH:
         return apnStatValues[0x22];
-      case UNITSTAT_item_maxdamage_percent:
+      case STATS_ITEM_MAXDAMAGE_PERCENT:
         return apnStatValues[10];
-      case UNITSTAT_firemindam:
+      case STATS_FIREMINDAM:
         if (!apnStatValues[0x1c]) {
           return 0;
         }
         if (apnStatValues[0x18] >= apnStatValues[0x19]) {
-          D2Lang::Unicode::UNISYS::sprintf(0x100, wszLine, D2Lang::StrTable::strtable::GetLocaleString(0xe1c), apnStatValues[0x19]);
+          D2Lang::Unicode::UNISYS::sprintf(0x100, wszLine, D2Lang::StrTable::strtable::StrGetStringByIndex(0xe1c), apnStatValues[0x19]);
         } else {
-          D2Lang::Unicode::UNISYS::sprintf(0x100, wszLine, D2Lang::StrTable::strtable::GetLocaleString(0xe1d), apnStatValues[0x18], apnStatValues[0x19]);
+          D2Lang::Unicode::UNISYS::sprintf(0x100, wszLine, D2Lang::StrTable::strtable::StrGetStringByIndex(0xe1d), apnStatValues[0x18], apnStatValues[0x19]);
         }
         bAppend = 1;
         break;
-      case UNITSTAT_coldmindam:
+      case STATS_COLDMINDAM:
         if (!apnStatValues[0x10]) {
           return 0;
         }
         if (apnStatValues[0xc] >= apnStatValues[0xd]) {
-          D2Lang::Unicode::UNISYS::sprintf(0x100, wszLine, D2Lang::StrTable::strtable::GetLocaleString(0xe1e), apnStatValues[0xd]);
+          D2Lang::Unicode::UNISYS::sprintf(0x100, wszLine, D2Lang::StrTable::strtable::StrGetStringByIndex(0xe1e), apnStatValues[0xd]);
         } else {
-          D2Lang::Unicode::UNISYS::sprintf(0x100, wszLine, D2Lang::StrTable::strtable::GetLocaleString(0xe1f), apnStatValues[0xc], apnStatValues[0xd]);
+          D2Lang::Unicode::UNISYS::sprintf(0x100, wszLine, D2Lang::StrTable::strtable::StrGetStringByIndex(0xe1f), apnStatValues[0xc], apnStatValues[0xd]);
         }
         bAppend = 1;
         break;
-      case UNITSTAT_lightmindam:
+      case STATS_LIGHTMINDAM:
         if (!apnStatValues[0x16]) {
           return 0;
         }
         if (apnStatValues[0x12] >= apnStatValues[0x13]) {
-          D2Lang::Unicode::UNISYS::sprintf(0x100, wszLine, D2Lang::StrTable::strtable::GetLocaleString(0xe20), apnStatValues[0x13]);
+          D2Lang::Unicode::UNISYS::sprintf(0x100, wszLine, D2Lang::StrTable::strtable::StrGetStringByIndex(0xe20), apnStatValues[0x13]);
         } else {
-          D2Lang::Unicode::UNISYS::sprintf(0x100, wszLine, D2Lang::StrTable::strtable::GetLocaleString(0xe21), apnStatValues[0x12], apnStatValues[0x13]);
+          D2Lang::Unicode::UNISYS::sprintf(0x100, wszLine, D2Lang::StrTable::strtable::StrGetStringByIndex(0xe21), apnStatValues[0x12], apnStatValues[0x13]);
         }
         bAppend = 1;
         break;
-      case UNITSTAT_magicmindam:
+      case STATS_MAGICMINDAM:
         if (!apnStatValues[0x28]) {
           return 0;
         }
         if (apnStatValues[0x24] >= apnStatValues[0x25]) {
-          D2Lang::Unicode::UNISYS::sprintf(0x100, wszLine, D2Lang::StrTable::strtable::GetLocaleString(0xe22), apnStatValues[0x25]);
+          D2Lang::Unicode::UNISYS::sprintf(0x100, wszLine, D2Lang::StrTable::strtable::StrGetStringByIndex(0xe22), apnStatValues[0x25]);
         } else {
-          D2Lang::Unicode::UNISYS::sprintf(0x100, wszLine, D2Lang::StrTable::strtable::GetLocaleString(0xe23), apnStatValues[0x24], apnStatValues[0x25]);
+          D2Lang::Unicode::UNISYS::sprintf(0x100, wszLine, D2Lang::StrTable::strtable::StrGetStringByIndex(0xe23), apnStatValues[0x24], apnStatValues[0x25]);
         }
         bAppend = 1;
         break;
-      case UNITSTAT_poisonmindam:
+      case STATS_POISONMINDAM:
         if (!apnStatValues[0x22]) {
           return 0;
         }
@@ -1627,20 +1628,20 @@ static int __stdcall sBuildStatDescription(eD2UnitStat eUnitStat, uint16_t * wsz
         apnStatValues[0x1e] = apnStatValues[0x1e] * apnStatValues[0x20] + 0x80 >> 8;
         apnStatValues[0x1f] = apnStatValues[0x1f] * apnStatValues[0x20] + 0x80 >> 8;
         if (apnStatValues[0x1e] >= apnStatValues[0x1f]) {
-          D2Lang::Unicode::UNISYS::sprintf(0x100, wszLine, D2Lang::StrTable::strtable::GetLocaleString(0xe24), apnStatValues[0x1f], apnStatValues[0x20] / 25);
+          D2Lang::Unicode::UNISYS::sprintf(0x100, wszLine, D2Lang::StrTable::strtable::StrGetStringByIndex(0xe24), apnStatValues[0x1f], apnStatValues[0x20] / 25);
         } else {
-          D2Lang::Unicode::UNISYS::sprintf(0x100, wszLine, D2Lang::StrTable::strtable::GetLocaleString(0xe25), apnStatValues[0x1e], apnStatValues[0x1f], apnStatValues[0x20] / 25);
+          D2Lang::Unicode::UNISYS::sprintf(0x100, wszLine, D2Lang::StrTable::strtable::StrGetStringByIndex(0xe25), apnStatValues[0x1e], apnStatValues[0x1f], apnStatValues[0x20] / 25);
         }
         bAppend = 1;
         break;
-      case UNITSTAT_secondary_maxdamage:
+      case STATS_SECONDARY_MAXDAMAGE:
         if (apnStatValues[5]) {
           return 1;
         }
         return apnStatValues[4];
-      case UNITSTAT_mindamage:
-      case UNITSTAT_maxdamage:
-      case UNITSTAT_secondary_mindamage:
+      case STATS_MINDAMAGE:
+      case STATS_MAXDAMAGE:
+      case STATS_SECONDARY_MINDAMAGE:
         if (!apnStatValues[5]) {
           if (!apnStatValues[4]) {
             return 0;
@@ -1651,14 +1652,14 @@ static int __stdcall sBuildStatDescription(eD2UnitStat eUnitStat, uint16_t * wsz
             return 0;
           }
           apnStatValues[5] = 1;
-          D2Lang::Unicode::UNISYS::sprintf(0x100, wszLine, D2Lang::StrTable::strtable::GetLocaleString(0xe27), apnStatValues[0], apnStatValues[1]);
+          D2Lang::Unicode::UNISYS::sprintf(0x100, wszLine, D2Lang::StrTable::strtable::StrGetStringByIndex(0xe27), apnStatValues[0], apnStatValues[1]);
         }
         bAppend = 1;
         break;
-      case UNITSTAT_item_mindamage_percent: {
-        uint16_t* wszPercent = D2Lang::StrTable::strtable::GetLocaleString(0xfa1);
-        uint16_t* wszSpace = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
-        uint16_t* wszPlus = D2Lang::StrTable::strtable::GetLocaleString(0xfa2);
+      case STATS_ITEM_MINDAMAGE_PERCENT: {
+        uint16_t* wszPercent = D2Lang::StrTable::strtable::StrGetStringByIndex(0xfa1);
+        uint16_t* wszSpace = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9b);
+        uint16_t* wszPlus = D2Lang::StrTable::strtable::StrGetStringByIndex(0xfa2);
         uint16_t wszValue[10];
         Fog::File::CONTAINER_InitializeBuffer(wszValue, 2, 10, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
         char szValue[12];
@@ -1672,7 +1673,7 @@ static int __stdcall sBuildStatDescription(eD2UnitStat eUnitStat, uint16_t * wsz
         D2Lang::Unicode::UNISYS::toUnicode(wszLine, wszValue);
         D2Lang::Unicode::UNISYS::toUnicode(wszLine, wszPercent);
         D2Lang::Unicode::UNISYS::toUnicode(wszLine, wszSpace);
-        D2Lang::Unicode::UNISYS::toUnicode(wszLine, D2Lang::StrTable::strtable::GetLocaleString(0x2727));
+        D2Lang::Unicode::UNISYS::toUnicode(wszLine, D2Lang::StrTable::strtable::StrGetStringByIndex(0x2727));
         bAppend = 1;
         break;
       }
@@ -1685,7 +1686,7 @@ static int __stdcall sBuildStatDescription(eD2UnitStat eUnitStat, uint16_t * wsz
     return bAppend;
 }
 
-static void __stdcall sBuildChargeSkillDesc(D2UnitStrc * pUnit, uint16_t * wszOutputBuffer, D2SkillChargeDescStrc * pnStatData) {
+static void __stdcall sBuildChargeSkillDesc(::UNIT * pUnit, uint16_t * wszOutputBuffer, D2SkillChargeDescStrc * pnStatData) {
     // Static local variables (originally global data)
     static uint32_t gnSkillChargeDescCount = 0x6; D2_STATIC_GUARD(gnSkillChargeDescCount, "D2Client::UI::SkillDesc::sBuildChargeSkillDesc::gnSkillChargeDescCount");
 
@@ -1701,9 +1702,9 @@ static void __stdcall sBuildChargeSkillDesc(D2UnitStrc * pUnit, uint16_t * wszOu
       UnicodeChar wszTooltipLine[128];
       UnicodeChar wszValueFormatted[128];
     } sText;
-    sLocals.wszNewline = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
-    sLocals.wszSpace = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
-    sLocals.wszPlus = D2Lang::StrTable::strtable::GetLocaleString(0xfa2);
+    sLocals.wszNewline = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e);
+    sLocals.wszSpace = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9b);
+    sLocals.wszPlus = D2Lang::StrTable::strtable::StrGetStringByIndex(0xfa2);
     sLocals.nFileIndex = D2Common::ITEMS::Items::GetItemDataFileIndex(pUnit);
 
     uint32_t nChargeSkillIndex = 0;
@@ -1714,7 +1715,7 @@ static void __stdcall sBuildChargeSkillDesc(D2UnitStrc * pUnit, uint16_t * wszOu
         if (pnStatData->nFileIndex == sLocals.nFileIndex) {
           sText.wszTooltipLine[0].wChar = 0;
           sText.wszValueFormatted[0].wChar = 0;
-          int nStatValue = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_value, 0);
+          int nStatValue = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_VALUE, 0);
           const int nFileIndex = pnStatData->nFileIndex;
           if (nFileIndex == 8 || nFileIndex == 9) {
             nStatValue >>= 8;
@@ -1728,9 +1729,9 @@ static void __stdcall sBuildChargeSkillDesc(D2UnitStrc * pUnit, uint16_t * wszOu
 
           uint16_t* wszSkillName = 0;
           if (nStatValue > 0) {
-            wszSkillName = D2Lang::StrTable::strtable::GetLocaleString(pnStatData->wDescStrPos);
+            wszSkillName = D2Lang::StrTable::strtable::StrGetStringByIndex(pnStatData->wDescStrPos);
           } else if (nStatValue < 0) {
-            wszSkillName = D2Lang::StrTable::strtable::GetLocaleString(pnStatData->wDescStrNeg);
+            wszSkillName = D2Lang::StrTable::strtable::StrGetStringByIndex(pnStatData->wDescStrNeg);
           }
 
           if (nStatValue) {
@@ -1770,7 +1771,7 @@ static void __stdcall sBuildChargeSkillDesc(D2UnitStrc * pUnit, uint16_t * wszOu
 }
 
 // 1.14d mac: 000c28e9
-void __fastcall BuildStatBuffDesc(D2UnitStrc * pUnit, uint16_t * wszOutputBuffer, int32_t nMaxBufferSize, int32_t bIncludeUndeadDamage, eD2States eState, eD2States eState2, uint32_t eStatListFlags, int32_t bAppendNewline) {
+void __fastcall BuildStatBuffDesc(::UNIT * pUnit, uint16_t * wszOutputBuffer, int32_t nMaxBufferSize, int32_t bIncludeUndeadDamage, eD2States eState, eD2States eState2, uint32_t eStatListFlags, int32_t bAppendNewline) {
     UnicodeChar wszDescLineBuf[128];
     UnicodeChar wszTempBufferBuf[128];
     uint16_t* const wszDescLine = (uint16_t*)wszDescLineBuf;
@@ -1778,7 +1779,7 @@ void __fastcall BuildStatBuffDesc(D2UnitStrc * pUnit, uint16_t * wszOutputBuffer
     int anStatValues[42];
     int aStatBonusEntries[1022];
 
-    if (D2Common::ITEMS::Items::GetItemDataType(pUnit) == ITEMTYPE_Elixir) {
+    if (D2Common::ITEMS::Items::ITEMSGetType(pUnit) == ITEMTYPE_Elixir) {
       sBuildChargeSkillDesc(pUnit, wszOutputBuffer, gaSkillChargeDescTable);
       return;
     }
@@ -1788,9 +1789,9 @@ void __fastcall BuildStatBuffDesc(D2UnitStrc * pUnit, uint16_t * wszOutputBuffer
       return;
     }
 
-    D2StatListExStrc* pStatListNew = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(!pUnit ? 0 : pUnit->pMemory, 0, 0, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
+    D2StatListExStrc* pStatListNew = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(!pUnit ? 0 : pUnit->pMemory, 0, 0, !pUnit ? NUM_UNITTYPE : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
     D2Common::Stats::StatsEx::MergeBaseStats(pStatListNew, pStatListEx);
-    if (eState2 != STATE_none) {
+    if (eState2 != UNIT_STATE_NONE) {
       D2StatListExStrc* pExtraStats = D2Common::Stats::StatsEx::GetStatList(pUnit, eState2, eStatListFlags);
       if (pExtraStats) {
         D2Common::Stats::StatsEx::MergeBaseStats(pStatListNew, pExtraStats);
@@ -1798,9 +1799,9 @@ void __fastcall BuildStatBuffDesc(D2UnitStrc * pUnit, uint16_t * wszOutputBuffer
     }
 
     if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->pInventory) {
-      D2UnitStrc* pInvItem = D2Common::INVENTORY::Inventory::GetFirstItem(pUnit->pInventory);
+      ::UNIT* pInvItem = D2Common::INVENTORY::Inventory::GetFirstItem(pUnit->pInventory);
       while (pInvItem) {
-        D2UnitStrc* pCarriedItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pInvItem);
+        ::UNIT* pCarriedItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pInvItem);
         if (!pCarriedItem) {
           break;
         }
@@ -1813,10 +1814,10 @@ void __fastcall BuildStatBuffDesc(D2UnitStrc * pUnit, uint16_t * wszOutputBuffer
       }
     }
 
-    uint16_t* const wszNewline = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
-    uint16_t* const wszText2 = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
-    uint16_t* const wszSpace = D2Lang::StrTable::strtable::GetLocaleString(0xf0c);
-    if (bIncludeUndeadDamage && D2Common::ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_Blunt) && !D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_undeaddamage_percent, 0)) {
+    uint16_t* const wszNewline = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e);
+    uint16_t* const wszText2 = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9b);
+    uint16_t* const wszSpace = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf0c);
+    if (bIncludeUndeadDamage && D2Common::ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_Blunt) && !D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pUnit, STATS_ITEM_UNDEADDAMAGE_PERCENT, 0)) {
       DamageToUndeadText(pUnit, (short*)wszTempBuffer, 0x80);
       D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszTempBuffer);
     }
@@ -1825,7 +1826,7 @@ void __fastcall BuildStatBuffDesc(D2UnitStrc * pUnit, uint16_t * wszOutputBuffer
     BOOL bHasLine = FALSE;
     for (int i = 0; i < D2Common::ITEMS::Items::sgptDataTable->nItemStatCostDescPrioritySize; i++) {
       const int32_t nStatId = (int32_t)D2Common::ITEMS::Items::sgptDataTable->pItemStatCostDescPriority[i];
-      if (nStatId < 0 || nStatId >= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+      if (nStatId < 0 || nStatId >= D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
         continue;
       }
 
@@ -1847,12 +1848,12 @@ void __fastcall BuildStatBuffDesc(D2UnitStrc * pUnit, uint16_t * wszOutputBuffer
 
         switch (nStatId) {
           case 0x17:
-            if (D2Common::Stats::StatsEx::GetBaseStatValue(pStatListNew, UNITSTAT_mindamage, 0)) {
+            if (D2Common::Stats::StatsEx::GetBaseStatValue(pStatListNew, STATS_MINDAMAGE, 0)) {
               continue;
             }
             break;
           case 0x18:
-            if (D2Common::Stats::StatsEx::GetBaseStatValue(pStatListNew, UNITSTAT_maxdamage, 0)) {
+            if (D2Common::Stats::StatsEx::GetBaseStatValue(pStatListNew, STATS_MAXDAMAGE, 0)) {
               continue;
             }
             break;
@@ -1875,8 +1876,8 @@ void __fastcall BuildStatBuffDesc(D2UnitStrc * pUnit, uint16_t * wszOutputBuffer
       // codegen-chosen: the class id read into a local first
       const int nItemClassId = UnitGetClass(pUnit);
       D2ItemsTxt* pItemsTxtLine = D2Common::DATATBLS::ItemTbls::ItemsGetLine(nItemClassId);
-      if (!pItemsTxtLine->bNoDurability && pItemsTxtLine->bDurability && D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_item_indesctructible, 0) <= 0 && !D2Common::Stats::StatsEx::GetMaxDurabilityFromUnit(pUnit)) {
-        uint16_t* const wszLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(0x52f8);
+      if (!pItemsTxtLine->bNoDurability && pItemsTxtLine->bDurability && D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_ITEM_INDESCTRUCTIBLE, 0) <= 0 && !D2Common::Stats::StatsEx::StatsGetCurrentMaxDurability(pUnit)) {
+        uint16_t* const wszLocaleStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0x52f8);
         if (bHasLine && !bAppendNewline) {
           D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszSpace);
           D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszText2);
@@ -1893,14 +1894,14 @@ void __fastcall BuildStatBuffDesc(D2UnitStrc * pUnit, uint16_t * wszOutputBuffer
 }
 
 // 1.14d mac: 000c210d
-void __fastcall AppendStatBuffText(D2UnitStrc * pUnit, uint16_t * wszOutputBuffer, int32_t nMaxBufferSize, int32_t bAppendNewline, uint16_t * wszPrefixText) {
+void __fastcall AppendStatBuffText(::UNIT * pUnit, uint16_t * wszOutputBuffer, int32_t nMaxBufferSize, int32_t bAppendNewline, uint16_t * wszPrefixText) {
     uint16_t wszStatBuffer[1024];
     for (size_t i = 0; i < _countof(wszStatBuffer); ++i) {
       wszStatBuffer[i] = 0;
     }
 
     wszStatBuffer[0] = 0;
-    BuildStatBuffDesc(pUnit, wszStatBuffer, _countof(wszStatBuffer), 1, STATE_none, STATE_runeword, 0x40, bAppendNewline);
+    BuildStatBuffDesc(pUnit, wszStatBuffer, _countof(wszStatBuffer), 1, UNIT_STATE_NONE, UNIT_STATE_RUNEWORD, 0x40, bAppendNewline);
     if (!wszPrefixText) {
       D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszStatBuffer);
       return;
@@ -1926,8 +1927,8 @@ void __fastcall AppendStatBuffText(D2UnitStrc * pUnit, uint16_t * wszOutputBuffe
       return;
     }
 
-    uint16_t* wszNewline = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
-    uint16_t* wszComma = D2Lang::StrTable::strtable::GetLocaleString(0xf0c);
+    uint16_t* wszNewline = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e);
+    uint16_t* wszComma = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf0c);
     wszStatBuffer[nLineBreak] = 0;
     D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszStatBuffer);
     D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszNewline);
@@ -1941,7 +1942,7 @@ void __fastcall AppendStatBuffText(D2UnitStrc * pUnit, uint16_t * wszOutputBuffe
 }
 
 // 1.14d mac: 000c4f44
-void __fastcall AppendItemBuffText(D2UnitStrc * pUnit, D2UnitStrc * pItem, uint16_t * wszOutputBuffer, int32_t nMaxBufferSize) {
+void __fastcall AppendItemBuffText(::UNIT * pUnit, ::UNIT * pItem, uint16_t * wszOutputBuffer, int32_t nMaxBufferSize) {
     uint32_t nEquippedSetMask;
     int32_t nSetIndex;
     int nSetStateIndex;
@@ -1949,7 +1950,7 @@ void __fastcall AppendItemBuffText(D2UnitStrc * pUnit, D2UnitStrc * pItem, uint1
       return;
     }
 
-    int nItemQuality = D2Common::ITEMS::Items::GetItemQuality(pItem);
+    int nItemQuality = D2Common::ITEMS::Items::ITEMSDataGetModType(pItem);
     if (nItemQuality != 5) {
       return;
     }
@@ -1972,7 +1973,7 @@ void __fastcall AppendItemBuffText(D2UnitStrc * pUnit, D2UnitStrc * pItem, uint1
                 nSetStateIndex += -4;
               }
               if (nEquippedSetMask & 1 << D2_SHIFT_COUNT(nItemQuality)) {
-                BuildStatBuffDesc(pItem, wszOutputBuffer, nMaxBufferSize, 0, *(eD2States*)((char*)gaeSetBonusStates + nSetStateIndex), STATE_none, 0, 1);
+                BuildStatBuffDesc(pItem, wszOutputBuffer, nMaxBufferSize, 0, *(eD2States*)((char*)gaeSetBonusStates + nSetStateIndex), UNIT_STATE_NONE, 0, 1);
               }
             }
 
@@ -1989,7 +1990,7 @@ void __fastcall AppendItemBuffText(D2UnitStrc * pUnit, D2UnitStrc * pItem, uint1
           nSetStateIndex = 0;
           if (nItemQuality - 1 > 0) {
             do {
-              BuildStatBuffDesc(pItem, wszOutputBuffer, nMaxBufferSize, 0, gaeSetBonusStates[nSetStateIndex], STATE_none, 0, 1);
+              BuildStatBuffDesc(pItem, wszOutputBuffer, nMaxBufferSize, 0, gaeSetBonusStates[nSetStateIndex], UNIT_STATE_NONE, 0, 1);
               nSetStateIndex++;
             } while (nSetStateIndex < nItemQuality - 1);
 
@@ -2002,15 +2003,15 @@ void __fastcall AppendItemBuffText(D2UnitStrc * pUnit, D2UnitStrc * pItem, uint1
 }
 
 // 1.14d mac: 000c50a9
-void __fastcall AppendSetBonusTextByStateValue(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, uint16_t * wszOutputBuffer, int32_t nMaxBufferSize) {
+void __fastcall AppendSetBonusTextByStateValue(::UNIT * pUnit, ::UNIT * pUnit2, uint16_t * wszOutputBuffer, int32_t nMaxBufferSize) {
     int nSetValue;
-    int nFileIndex = D2Common::ITEMS::Items::GetItemQuality(pUnit2);
+    int nFileIndex = D2Common::ITEMS::Items::ITEMSDataGetModType(pUnit2);
     if (nFileIndex != 5) {
       return;
     }
 
     nFileIndex = D2Common::ITEMS::Items::GetItemDataFileIndex(pUnit2);
-    D2SetItemsTxt* pSetItemsTxt = nFileIndex >= 0 && nFileIndex < D2Common::ITEMS::Items::sgptDataTable->nTxtSetItemsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtSetItems + nFileIndex : nullptr;
+    D2SetItemsTxt* pSetItemsTxt = nFileIndex >= 0 && nFileIndex < D2Common::ITEMS::Items::sgptDataTable->nNumSetItems ? D2Common::ITEMS::Items::sgptDataTable->pTxtSetItems + nFileIndex : nullptr;
     if (!pSetItemsTxt) {
       return;
     }
@@ -2020,7 +2021,7 @@ void __fastcall AppendSetBonusTextByStateValue(D2UnitStrc * pUnit, D2UnitStrc * 
       D2StatListExStrc* pStatList;
       pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, gaeSetBonusStates[i]);
       if (pStatList) {
-        nSetValue = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_value, 0);
+        nSetValue = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, STATS_VALUE, 0);
         if (pSetItemsTxt->set == nSetValue) {
           break;
         }
@@ -2032,11 +2033,11 @@ void __fastcall AppendSetBonusTextByStateValue(D2UnitStrc * pUnit, D2UnitStrc * 
       }
     }
 
-    BuildStatBuffDesc(pUnit, wszOutputBuffer, nMaxBufferSize, 0, gaeSetBonusStates[i], STATE_none, 0, 1);
+    BuildStatBuffDesc(pUnit, wszOutputBuffer, nMaxBufferSize, 0, gaeSetBonusStates[i], UNIT_STATE_NONE, 0, 1);
 }
 
 // 1.14d mac: 000c2002
-void __fastcall FormatMagicPrefixDesc(D2UnitStrc * pUnit, D2GemsTxt * pD2MagicAffixTxt, uint32_t nMagicAffixId, uint16_t * wszText1, int32_t nMaxBufferSize, uint16_t * wszText2) {
+void __fastcall FormatMagicPrefixDesc(::UNIT * pUnit, D2GemsTxt * pD2MagicAffixTxt, uint32_t nMagicAffixId, uint16_t * wszText1, int32_t nMaxBufferSize, uint16_t * wszText2) {
     D2Common::ITEMS::ItemMods::ApplyRuneAndGemStats(5, nullptr, pUnit, (D2MagicAffixTxt*)pD2MagicAffixTxt, nMagicAffixId, 0);
     uint16_t wszStatDescBuf[1024];
     uint32_t* pStatDescWords = (uint32_t*)wszStatDescBuf;
@@ -2048,7 +2049,7 @@ void __fastcall FormatMagicPrefixDesc(D2UnitStrc * pUnit, D2GemsTxt * pD2MagicAf
     AppendStatBuffText(pUnit, wszStatDescBuf, nMaxBufferSize, 1, wszText2);
     D2Lang::Unicode::UNISYS::toUnicode(wszText1, wszStatDescBuf);
 
-    D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatListByStateOrFlagsIfNotExists(pUnit, STATE_none, 0x40);
+    D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::StatsGetListWithStateOrFlag(pUnit, UNIT_STATE_NONE, 0x40);
     if (pStatList) {
       D2Common::Stats::StatsEx::RemoveAndRecalc(pUnit, pStatList);
       D2Common::Stats::StatsEx::FreeStatList(&pStatList->sStatList);
@@ -2061,11 +2062,11 @@ void __fastcall FormatMagicPrefixDesc(D2UnitStrc * pUnit, D2GemsTxt * pD2MagicAf
 }
 
 // 1.14d mac: 000c229b
-void __fastcall FormatMagicSuffixDesc(D2UnitStrc * pUnit, D2GemsTxt * pD2MagicAffixTxt, uint32_t nMagicAffixId, uint16_t * wszText1, int32_t nMaxBufferSize, uint16_t * wszText2) {
+void __fastcall FormatMagicSuffixDesc(::UNIT * pUnit, D2GemsTxt * pD2MagicAffixTxt, uint32_t nMagicAffixId, uint16_t * wszText1, int32_t nMaxBufferSize, uint16_t * wszText2) {
     D2Common::ITEMS::ItemMods::ApplyRuneAndGemStats(2, nullptr, pUnit, (D2MagicAffixTxt*)pD2MagicAffixTxt, nMagicAffixId, 0);
     AppendStatBuffText(pUnit, wszText1, nMaxBufferSize, 0, wszText2);
 
-    D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatListByStateOrFlagsIfNotExists(pUnit, STATE_none, 0x40);
+    D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::StatsGetListWithStateOrFlag(pUnit, UNIT_STATE_NONE, 0x40);
     if (pStatList) {
       D2Common::Stats::StatsEx::RemoveAndRecalc(pUnit, pStatList);
       D2Common::Stats::StatsEx::FreeStatList(&pStatList->sStatList);
@@ -2078,7 +2079,7 @@ void __fastcall FormatMagicSuffixDesc(D2UnitStrc * pUnit, D2GemsTxt * pD2MagicAf
 }
 
 // 1.14d mac: 000c234c
-void __fastcall BuildMagicAffixDesc(D2UnitStrc * pUnit, uint16_t * wszText, int32_t nMaxBufferSize) {
+void __fastcall BuildMagicAffixDesc(::UNIT * pUnit, uint16_t * wszText, int32_t nMaxBufferSize) {
     D2GemsTxt* pGemsTxtLine;
     int nClearCount;
     uint16_t* wszLocalStr;
@@ -2087,7 +2088,7 @@ void __fastcall BuildMagicAffixDesc(D2UnitStrc * pUnit, uint16_t * wszText, int3
       wszAffixLine[nClearCount] = L'\0';
     }
 
-    uint32_t bIsSocketFiller = D2Common::ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_SocketFiller);
+    uint32_t bIsSocketFiller = D2Common::ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_SOCKETFILLER_TYPE);
     if (!bIsSocketFiller) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x21a);
       exit(-1);
@@ -2106,7 +2107,7 @@ void __fastcall BuildMagicAffixDesc(D2UnitStrc * pUnit, uint16_t * wszText, int3
       }
 
       *wszText = L'\0';
-      bIsSocketFiller = D2Common::ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_Gem);
+      bIsSocketFiller = D2Common::ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_GEM);
       if (bIsSocketFiller) {
         pGemsTxtLine = D2Common::DATATBLS::ItemTbls::GemsGetLine(pItemsTxtLine->dwGemOffset);
         if (!pGemsTxtLine) {
@@ -2114,36 +2115,36 @@ void __fastcall BuildMagicAffixDesc(D2UnitStrc * pUnit, uint16_t * wszText, int3
           exit(-1);
         }
 
-        wszLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
+        wszLocalStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e);
         D2Lang::Unicode::UNISYS::toUnicode(wszText, wszLocalStr);
         wszAffixLine[0] = L'\0';
-        wszLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0x2b42);
+        wszLocalStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b42);
         D2Lang::Unicode::UNISYS::toUnicode(wszAffixLine, wszLocalStr);
-        wszLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
+        wszLocalStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9b);
         D2Lang::Unicode::UNISYS::toUnicode(wszAffixLine, wszLocalStr);
         FormatMagicSuffixDesc(pUnit, pGemsTxtLine, 2, wszText, nMaxBufferSize, wszAffixLine);
-        wszLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
+        wszLocalStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e);
         D2Lang::Unicode::UNISYS::toUnicode(wszText, wszLocalStr);
         wszAffixLine[0] = L'\0';
-        wszLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0x2b41);
+        wszLocalStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b41);
         D2Lang::Unicode::UNISYS::toUnicode(wszAffixLine, wszLocalStr);
-        wszLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
+        wszLocalStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9b);
         D2Lang::Unicode::UNISYS::toUnicode(wszAffixLine, wszLocalStr);
         FormatMagicSuffixDesc(pUnit, pGemsTxtLine, 1, wszText, nMaxBufferSize, wszAffixLine);
-        wszLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
+        wszLocalStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e);
         D2Lang::Unicode::UNISYS::toUnicode(wszText, wszLocalStr);
         wszAffixLine[0] = L'\0';
-        wszLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0x2b44);
+        wszLocalStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b44);
         D2Lang::Unicode::UNISYS::toUnicode(wszAffixLine, wszLocalStr);
-        wszLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
+        wszLocalStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9b);
         D2Lang::Unicode::UNISYS::toUnicode(wszAffixLine, wszLocalStr);
         FormatMagicSuffixDesc(pUnit, pGemsTxtLine, 1, wszText, nMaxBufferSize, wszAffixLine);
-        wszLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
+        wszLocalStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e);
         D2Lang::Unicode::UNISYS::toUnicode(wszText, wszLocalStr);
         wszAffixLine[0] = L'\0';
-        wszLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0x2b43);
+        wszLocalStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b43);
         D2Lang::Unicode::UNISYS::toUnicode(wszAffixLine, wszLocalStr);
-        wszLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
+        wszLocalStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9b);
         D2Lang::Unicode::UNISYS::toUnicode(wszAffixLine, wszLocalStr);
         FormatMagicSuffixDesc(pUnit, pGemsTxtLine, 0, wszText, nMaxBufferSize, wszAffixLine);
       } else {
@@ -2158,43 +2159,43 @@ void __fastcall BuildMagicAffixDesc(D2UnitStrc * pUnit, uint16_t * wszText, int3
           exit(-1);
         }
 
-        wszLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
+        wszLocalStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e);
         D2Lang::Unicode::UNISYS::toUnicode(wszText, wszLocalStr);
         wszAffixLine[0] = L'\0';
-        wszLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0x2b42);
+        wszLocalStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b42);
         D2Lang::Unicode::UNISYS::toUnicode(wszAffixLine, wszLocalStr);
-        wszLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
+        wszLocalStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9b);
         D2Lang::Unicode::UNISYS::toUnicode(wszAffixLine, wszLocalStr);
         FormatMagicPrefixDesc(pUnit, pGemsTxtLine, 2, wszText, nMaxBufferSize, wszAffixLine);
-        wszLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
+        wszLocalStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e);
         D2Lang::Unicode::UNISYS::toUnicode(wszText, wszLocalStr);
         wszAffixLine[0] = L'\0';
-        wszLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0x2b41);
+        wszLocalStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b41);
         D2Lang::Unicode::UNISYS::toUnicode(wszAffixLine, wszLocalStr);
-        wszLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
+        wszLocalStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9b);
         D2Lang::Unicode::UNISYS::toUnicode(wszAffixLine, wszLocalStr);
         FormatMagicPrefixDesc(pUnit, pGemsTxtLine, 1, wszText, nMaxBufferSize, wszAffixLine);
-        wszLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
+        wszLocalStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e);
         D2Lang::Unicode::UNISYS::toUnicode(wszText, wszLocalStr);
         wszAffixLine[0] = L'\0';
-        wszLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0x2b44);
+        wszLocalStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b44);
         D2Lang::Unicode::UNISYS::toUnicode(wszAffixLine, wszLocalStr);
-        wszLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
+        wszLocalStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9b);
         D2Lang::Unicode::UNISYS::toUnicode(wszAffixLine, wszLocalStr);
         FormatMagicPrefixDesc(pUnit, pGemsTxtLine, 1, wszText, nMaxBufferSize, wszAffixLine);
-        wszLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
+        wszLocalStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e);
         D2Lang::Unicode::UNISYS::toUnicode(wszText, wszLocalStr);
         wszAffixLine[0] = L'\0';
-        wszLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0x2b43);
+        wszLocalStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b43);
         D2Lang::Unicode::UNISYS::toUnicode(wszAffixLine, wszLocalStr);
-        wszLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
+        wszLocalStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9b);
         D2Lang::Unicode::UNISYS::toUnicode(wszAffixLine, wszLocalStr);
         FormatMagicPrefixDesc(pUnit, pGemsTxtLine, 0, wszText, nMaxBufferSize, wszAffixLine);
       }
 
-      wszLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
+      wszLocalStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e);
       D2Lang::Unicode::UNISYS::toUnicode(wszText, wszLocalStr);
-      wszLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
+      wszLocalStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9e);
       D2Lang::Unicode::UNISYS::toUnicode(wszText, wszLocalStr);
       return;
     }

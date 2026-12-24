@@ -27,10 +27,10 @@ static inline int32_t TXT_MonStats_GetBaseIdInline(int32_t nClassId) {
 
 // A monster unit's base class id, -1 for other units and for a base outside the MonStats table.
 // VC8 needs forced inlining here to expand this check in sPlaySkillSound (004c8970).
-static D2_FORCEINLINE int32_t TXT_MonStats_GetUnitBaseIdInline(D2UnitStrc * pUnit) {
+static D2_FORCEINLINE int32_t TXT_MonStats_GetUnitBaseIdInline(UNIT * pUnit) {
     if (Units::GetType(pUnit) == UNIT_MONSTER) {
       const int32_t nBaseId = TXT_MonStats_GetBaseIdInline(pUnit->nClassId);
-      if (nBaseId >= 0 && nBaseId < ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+      if (nBaseId >= 0 && nBaseId < ITEMS::Items::sgptDataTable->nMonsterStats) {
         return nBaseId;
       }
     }

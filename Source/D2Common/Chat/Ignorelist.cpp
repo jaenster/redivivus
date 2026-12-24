@@ -203,7 +203,7 @@ void __thiscall Destructor2(TSExplicitList<::MappingEntryNode, -572662307>* pThi
     pTerminator->m_next = 0;
 }
 
-template void TSExplicitList<MappingEntryNode, -572662307>::ChangeLinkOffset(int32_t nLinkOffset);
+template void TSExplicitList<MappingEntryNode, -572662307>::ChangeLinkOffset(int32_t linkoffset);
 
 // @sourcefile .\Chat\Ignorelist.cpp
 template<> ::MappingEntryNode * TSExplicitList<MappingEntryNode, -572662307>::DeleteNode(::MappingEntryNode * pNode) {

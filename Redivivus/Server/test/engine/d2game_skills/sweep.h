@@ -51,9 +51,9 @@ inline std::vector<Loadout> ClassLoadouts(int nClass) {
 // The first monstats row whose Skill1..Skill8 names the skill, -1 when none does.
 inline int MonsterWithSkill(int nSkill) {
     D2DataTableTxtStrc * pTables = D2Common::ITEMS::Items::sgptDataTable;
-    for (int m = 0; m < pTables->nTxtMonStatsSize; m++) {
+    for (int m = 0; m < pTables->nMonsterStats; m++) {
         for (int k = 0; k < 8; k++) {
-            if (pTables->pTxtMonStats[m].aSkill[k] == nSkill) {
+            if (pTables->ptMonsterStats[m].aSkill[k] == nSkill) {
                 return m;
             }
         }
@@ -99,7 +99,7 @@ inline std::vector<SweepRow> Sweep(int nClass, const std::vector<int> & aSkip, i
                 break;
             }
         }
-        D2UnitStrc * pUnit = pPlayer->Unit();
+        UNIT * pUnit = pPlayer->Unit();
         d2game_units::UnitScope tScope;
         const std::vector<bool> aBefore = States(pUnit);
         // A Druid's shape skills need the shape (CanUseSkill 4: restrict): wolf first, then bear.
@@ -114,7 +114,7 @@ inline std::vector<SweepRow> Sweep(int nClass, const std::vector<int> & aSkip, i
         }
         SweepRow tRow;
         tRow.nSkill = nSkill;
-        D2UnitStrc * pCaster = pUnit;
+        UNIT * pCaster = pUnit;
         if (nClass < 0) {
             const int nMonster = NeedsMonsterCaster(nSkill) ? 0 : MonsterWithSkill(nSkill);
             if (nMonster >= 0) {
@@ -125,7 +125,7 @@ inline std::vector<SweepRow> Sweep(int nClass, const std::vector<int> & aSkip, i
                 tRow.nCasterClass = nMonster;
             }
         }
-        D2UnitStrc * pTarget = nullptr;
+        UNIT * pTarget = nullptr;
         if (SkillFlag(pTxt, kFlagTargetCorpse)) {
             pTarget = SpawnCorpse(pCaster, pUnit, 0, 3, 0);
         } else if (SkillFlag(pTxt, kFlagTargetItem)) {
@@ -140,7 +140,7 @@ inline std::vector<SweepRow> Sweep(int nClass, const std::vector<int> & aSkip, i
         tRow.bTarget = pTarget != nullptr;
         Aim(pCaster, pTarget);
         tRow.r = Cast(pCaster, nSkill, nLevel);
-        tRow.bPassiveState = HasState(pCaster, pTxt->passivestate);
+        tRow.bPassiveState = HasState(pCaster, pTxt->wPassiveState);
         d2game_units::Tick(40);
         const std::vector<bool> aAfter = States(pCaster);
         for (int i = 0; i < StateCount(); i++) {
@@ -150,8 +150,8 @@ inline std::vector<SweepRow> Sweep(int nClass, const std::vector<int> & aSkip, i
         }
         if (pCaster == pUnit) {
             tRow.bCasterAlive = !UnitIsDead(pUnit);
-            tRow.nCasterHp = Stat(pUnit, UNITSTAT_hitpoints);
-            tRow.nCasterMaxHp = Stat(pUnit, UNITSTAT_maxhp);
+            tRow.nCasterHp = Stat(pUnit, STATS_HITPOINTS);
+            tRow.nCasterMaxHp = Stat(pUnit, STATS_MAXHP);
         }
         aRows.push_back(tRow);
         Uncast(pUnit, aBefore);
@@ -178,15 +178,15 @@ inline void CheckRows(const std::vector<SweepRow> & aRows) {
         if (t.r.bStarted && pTxt->srvmissile[0] >= 0 && pTxt->srvmissile[0] < MissileCount()) {
             CHECK(CountClass(t.r.aMissiles, pTxt->srvmissile[0]) >= 1);
         }
-        if (SkillFlag(pTxt, kFlagAura) && t.r.bStarted && pTxt->aurastate > 0) {
-            CHECK(Contains(t.aAuraStates, pTxt->aurastate));
+        if (SkillFlag(pTxt, kFlagAura) && t.r.bStarted && pTxt->wAuraState > 0) {
+            CHECK(Contains(t.aAuraStates, pTxt->wAuraState));
         }
         // OverseerWhip (295) turns a minion of a set class into its summon, and Impregnate (300) spawns
         // its summon when the pregnant target dies (SkillEMonst OnDeathSpawnExpire): neither at once.
-        if (t.r.bStarted && pTxt->summon >= 0 && t.nSkill != 295 && t.nSkill != 300) {
-            CHECK(CountClass(t.r.aMonsters, pTxt->summon) >= 1);
+        if (t.r.bStarted && pTxt->wSummon >= 0 && t.nSkill != 295 && t.nSkill != 300) {
+            CHECK(CountClass(t.r.aMonsters, pTxt->wSummon) >= 1);
         }
-        if (SkillFlag(pTxt, kFlagPassive) && pTxt->passivestate > 0) {
+        if (SkillFlag(pTxt, kFlagPassive) && pTxt->wPassiveState > 0) {
             CHECK(t.bPassiveState);
         }
         if (t.nCasterClass < 0) {

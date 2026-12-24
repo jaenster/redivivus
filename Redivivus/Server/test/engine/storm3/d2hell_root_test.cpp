@@ -131,11 +131,11 @@ TEST_CASE("d2hell: FogFindCharInString returns the last match and StringLength c
 }
 
 // 00517abb: BSF + 1, and 0 for an empty mask.
-TEST_CASE("d2hell: D2MemFindLowestSetBit is one-based") {
-    CHECK(D2Hell::D2MemFindLowestSetBit(0) == 0);
-    CHECK(D2Hell::D2MemFindLowestSetBit(1) == 1);
-    CHECK(D2Hell::D2MemFindLowestSetBit(0x18) == 4);
-    CHECK(D2Hell::D2MemFindLowestSetBit(0x80000000u) == 32);
+TEST_CASE("d2hell: GetFirstBit is one-based") {
+    CHECK(D2Hell::GetFirstBit(0) == 0);
+    CHECK(D2Hell::GetFirstBit(1) == 1);
+    CHECK(D2Hell::GetFirstBit(0x18) == 4);
+    CHECK(D2Hell::GetFirstBit(0x80000000u) == 32);
 }
 
 // 00517a36: up to three leading bytes one by one, then REPE CMPSD over the dwords.
@@ -317,11 +317,11 @@ TEST_CASE("d2hell: the archive file wrappers read and seek books.bin") {
     CHECK(D2Hell::D2FileOpenAndReadFile(nullptr, szName, aBuf, sizeof(aBuf)) == 100u);
     CHECK(Storm::_3rdparty::zlib::crc32::crc32(0, aBuf, sizeof(aBuf)) == 0x766b3d3au);
 
-    D2MPQFileStrc * pFile = nullptr;
+    FILEREC * pFile = nullptr;
     REQUIRE(D2Hell::CheckIfFileExists(nullptr, szName, &pFile, 0));
     REQUIRE(pFile != nullptr);
     DWORD dwHigh = 0xdead;
-    CHECK(D2Hell::D2FileGetFileSize(nullptr, pFile, &dwHigh) == 100u);
+    CHECK(D2Hell::ArchiveGetFileSize(nullptr, pFile, &dwHigh) == 100u);
     CHECK(dwHigh == 0u);
     CHECK(D2Hell::D2FileSeekFile(nullptr, pFile, 60, nullptr, 0) == 60u);
     uint8_t aTail[40];

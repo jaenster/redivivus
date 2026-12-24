@@ -9,7 +9,7 @@
 // |Fog 10019|InitErrorMgr(ECX "D2VideoTest", EDX null, bLog 1)|Fog::Src::ErrorManager::InitErrorManager|ABI yes (__fastcall, 2 regs + 1 stack); 1.14d ignores ECX and names the project "Diablo II"|
 // |Fog 10022|the system-info block|Fog::Source::SFile::GetGlobalPointer|layout yes; the OS numbering differs, see D2VT_FOG_OS_NT4|
 // |Fog 10029|printf-style trace to the log|Fog::Src::LogManager::LogFileWriteStringToFile|yes (cdecl, varargs); takes char *|
-// |Fog gdwBitMasks, gdwInvBitMasks|1<<n and ~(1<<n)|Fog::BitBuffer::gadwBitMasks, gadwInvBitMasks|yes|
+// |Fog gdwBitMasks, gdwInvBitMasks|1<<n and ~(1<<n)|Fog::BitBuffer::gdwBitMasks, gdwInvBitMasks|yes|
 // |Storm 266/267/269/253/252|open d2data.mpq, read data\local\use|Storm::Source::SFile::SFileOpenArchive/OpenFile/ReadFile/CloseFile/CloseArchive|yes|
 // |Storm 401/403/501|operator new/delete, SStrCopy in the CRT glue|Storm::Source::SMem, Storm::Source::SSTR|yes|
 // |D2Hell Fault (own copy)|the RegisterClassA failure box|D2Hell::FaultShowFormattedErrorWithArgs|the caption: 1.13 "D2VIDTST.EXE", the tree's "Diablo 2.EXE"|

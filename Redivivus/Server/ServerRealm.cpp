@@ -11,7 +11,7 @@
 //
 // A player's session: validate_join hands the engine a per-join cookie as the client's
 // player data (FindPlayerToken's second out argument, pClient->dwPlayerData); the engine
-// gives it back on the character delivery (OnDatabaseCharacterReceived checks it),
+// gives it back on the character delivery (SrvRecvDatabaseCharacter checks it),
 // on every save and on the leave. The session keeps the account and the game for the
 // notifications whose engine arguments lack them.
 #include <cstddef>
@@ -22,7 +22,7 @@
 
 #include "Source/globals/globals.h"
 #include "Source/D2Client/D2BattleNetEventCallbackTable.h"  // the realm table, filed under D2Client
-#include "Source/D2Client/D2ClientStrc.h"
+#include "Source/D2Client/SCLIENT.h"
 #include "Source/D2Client/Game/Game/SGAMEDATA.h"
 #include "Source/D2Game/Game/Server.h"
 #include "Redivivus/Server/ServerInternal.h"
@@ -204,10 +204,10 @@ void __fastcall LeaveGame(uint32_t *, int nGameId, int nClass, int nLevel, int n
 // The first argument is &pClient->pRealm. The answer must not come from inside this call:
 // the engine marks the client as waiting (ClientSetDwSaveTo1) only after it returns, so the
 // answer is queued and handed over on the next pass (RunPendingWork).
-void __fastcall GetDatabaseCharacter(D2ClientStrc * pRealmField, LPCSTR szCharName, DWORD dwClientId, LPCSTR szAccount) {
-    const D2ClientStrc * pClient = (const D2ClientStrc *)((const char *)pRealmField - offsetof(D2ClientStrc, pRealm));
+void __fastcall GetDatabaseCharacter(SCLIENT * pRealmField, LPCSTR szCharName, DWORD dwClientId, LPCSTR szAccount) {
+    const SCLIENT * pClient = (const SCLIENT *)((const char *)pRealmField - offsetof(SCLIENT, pRealm));
     const uint32_t nCookie = pClient->dwPlayerData;
-    const rd_game_id nGameId = pClient->pGame ? pClient->pGame->nServerToken : 0;
+    const rd_game_id nGameId = pClient->ptGame ? pClient->ptGame->nServerToken : 0;
     const rd_request_id nRequestId = ((rd_request_id)nCookie << 32) | (uint32_t)dwClientId;
     {
         LockGuard tLock(gRealmLock);
@@ -502,11 +502,11 @@ void DeliverCharacter(rd_request_id nRequestId, const uint8_t * pData, uint32_t 
     int aFileTime[2] = {(int)aNow[0], (int)aNow[1]};
     uint8_t aNoData[2] = {0, 0};
     if (bRefuse) {
-        GS::OnDatabaseCharacterReceived(nClientId, aNoData, 0, 0, 1, 0, aFileTime, nCookie);
+        GS::SrvRecvDatabaseCharacter(nClientId, aNoData, 0, 0, 1, 0, aFileTime, nCookie);
         Log(RD_LOG_INFO, "character for client %u refused, the client is dropped", (unsigned)nClientId);
         return;
     }
-    GS::OnDatabaseCharacterReceived(nClientId, (void *)pData, (uint16_t)nSize, (uint16_t)nSize, 0, 0, aFileTime, nCookie);
+    GS::SrvRecvDatabaseCharacter(nClientId, (void *)pData, (uint16_t)nSize, (uint16_t)nSize, 0, 0, aFileTime, nCookie);
 }
 
 }  // namespace Redivivus::Server

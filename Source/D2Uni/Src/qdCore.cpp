@@ -27,8 +27,8 @@ static Boolean gbQDHideCursorRequested;     // 104344d5, set by Storm's hide-cur
 static PaletteHandle ghQDPalette;           // 104344d8
 static CTabHandle ghQDColorTable;           // 104344dc, the gamma-corrected copy of ghUniColorTable
 static WindowPtr gpQDWindow;                // 104344e0
-static GDHandle ghQDPortDevice;             // 104344e4
-static CGrafPtr gpQDPort;                   // 104344e8, the 8-bit back buffer port
+static GDHandle sgOffscreenGDevice;             // 104344e4
+static CGrafPtr sgOffscreenCGrafPtr;                   // 104344e8, the 8-bit back buffer port
 
 // Window and back buffer sizes by resolution (0 = 640x480, 1 = 800x600).
 static const int gaQDScreenWidths[2] = {640, 800};   // 103f5cc8
@@ -47,11 +47,11 @@ static inline const BitMap * QDPortBits(CGrafPtr pPort) {
 // Drops the back buffer port and every size, and tells D2gfx there is no buffer. Inlined.
 static inline void QDDeactivateSurface() {
     LogPrintf("QDCloseSurface: Closing QuickDraw context.");
-    if (gpQDPort || ghQDPortDevice) {
-        DisposeMemCGrafPort(gpUniBackBuffer, gpQDPort, ghQDPortDevice);
+    if (sgOffscreenCGrafPtr || sgOffscreenGDevice) {
+        DisposeMemCGrafPort(gpUniBackBuffer, sgOffscreenCGrafPtr, sgOffscreenGDevice);
         gpUniBackBuffer = nullptr;
-        gpQDPort = nullptr;
-        ghQDPortDevice = nullptr;
+        sgOffscreenCGrafPtr = nullptr;
+        sgOffscreenGDevice = nullptr;
     }
     gnUniBackBufferDepth = 0;
     gnUniScreenHeight = 0;
@@ -130,18 +130,18 @@ static short QDCreateContext(int nWidth, int nHeight, int nDepth) {
         NSetPalette(gpQDWindow, ghQDPalette, pmAllUpdates);
     }
 
-    if ((*(*ghUniDevice)->gdPMap)->pixelSize != nDepth) {
+    if ((*(*gGameDevice)->gdPMap)->pixelSize != nDepth) {
         BOOL bSwitch = 0;
-        if (HasDepth(ghUniDevice, (int16_t)nDepth, 0, 0)) {
+        if (HasDepth(gGameDevice, (int16_t)nDepth, 0, 0)) {
             bSwitch = 1;
-        } else if (nDepth == 32 && HasDepth(ghUniDevice, 16, 0, 0)) {
+        } else if (nDepth == 32 && HasDepth(gGameDevice, 16, 0, 0)) {
             LogPrintf("QDCreateContext: Unable to use 32 bit video. Falling back on 16 bit.");
             nDepth = 16;
             bSwitch = 1;
         } else {
             LogPrintf("QDCreateContext: *** Unable to use %d bit video.", nDepth);
         }
-        if (bSwitch && SetDepth(ghUniDevice, (int16_t)nDepth, 1, 1)) {
+        if (bSwitch && SetDepth(gGameDevice, (int16_t)nDepth, 1, 1)) {
             LogPrintf("QDCreateContext: *** Couldn't switch monitor depth.");
         }
     }
@@ -183,14 +183,14 @@ void QDForcePaletteUpdate() {
 // The window opens 22/24 pixels into the device, below the menu bar on the main screen; the
 // device's depth and colour flag are kept for QDClose.
 void QDSetGDevice() {
-    gQDWindowOrigin.v = (*ghUniDevice)->gdRect.top + 0x16;
-    gQDWindowOrigin.h = (*ghUniDevice)->gdRect.left + 0x18;
-    if (ghUniDevice == GetMainDevice()) {
+    gQDWindowOrigin.v = (*gGameDevice)->gdRect.top + 0x16;
+    gQDWindowOrigin.h = (*gGameDevice)->gdRect.left + 0x18;
+    if (gGameDevice == GetMainDevice()) {
         int16_t nMenuBar = GetMBarHeight();
         gQDWindowOrigin.v += nMenuBar ? nMenuBar : 0x14;
     }
-    gnQDSavedDepth = (*(*ghUniDevice)->gdPMap)->pixelSize;
-    gbQDDeviceIsColor = TestDeviceAttribute(ghUniDevice, gdDevType) == 1;
+    gnQDSavedDepth = (*(*gGameDevice)->gdPMap)->pixelSize;
+    gbQDDeviceIsColor = TestDeviceAttribute(gGameDevice, gdDevType) == 1;
 }
 
 // ppc 1.10b: 1005a3e0 (1.00 10089940, 1.13d 10060760, carbon 1.10b 103a9940, carbon 1.13d 103d93e0)
@@ -233,8 +233,8 @@ BOOL QDClose() {
         DisposeHandle((Handle)ghQDColorTable);
         ghQDColorTable = nullptr;
     }
-    if ((*(*ghUniDevice)->gdPMap)->pixelSize != gnQDSavedDepth) {
-        if (SetDepth(ghUniDevice, (int16_t)gnQDSavedDepth, 1, gbQDDeviceIsColor ? 1 : 0)) {
+    if ((*(*gGameDevice)->gdPMap)->pixelSize != gnQDSavedDepth) {
+        if (SetDepth(gGameDevice, (int16_t)gnQDSavedDepth, 1, gbQDDeviceIsColor ? 1 : 0)) {
             LogPrintf("QDClose: *** Couldn't switch monitor depth.");
         }
     }
@@ -259,8 +259,8 @@ BOOL QDCreateSurface(int nResolution, int nDepth) {
 
     int nBufferHeight = gaQDBufferHeights[nResolution];
     Rect tBounds = {0, 0, (int16_t)nBufferHeight, (int16_t)gaQDBufferWidths[nResolution]};
-    if (NewMemCGrafPort(&tBounds, (int16_t)nDepth, ghQDColorTable, &gpUniBackBuffer, &nRowBytes, &gpQDPort,
-                        &ghQDPortDevice)) {
+    if (NewMemCGrafPort(&tBounds, (int16_t)nDepth, ghQDColorTable, &gpUniBackBuffer, &nRowBytes, &sgOffscreenCGrafPtr,
+                        &sgOffscreenGDevice)) {
         LogPrintf("QDCreateSurface: *** NewMemCGrafPort failed.");
         QDDeactivateSurface();
         return 0;
@@ -276,20 +276,20 @@ BOOL QDCreateSurface(int nResolution, int nDepth) {
 
 // ppc 1.10b: 10059f70 (1.13d 100601c0, carbon 1.10b 103a9530, carbon 1.13d 103d8ea0)
 // Mac slot 3 / Windows 3 CreateWindow under QuickDraw: always an 8-bit back buffer.
-BOOL QDCreateSurfaceEntry(HWND hWnd, int nResolution) {
-    return QDCreateSurface(nResolution, 8);
+BOOL QDCreateSurfaceEntry(HWND hWnd, int eRes) {
+    return QDCreateSurface(eRes, 8);
 }
 
 // ppc 1.10b: 10059e40 (1.00 10089408, 1.13d 1005ffd0, carbon 1.10b 103a9400, carbon 1.13d 103d8cb0)
 // Waits for the frame in flight, then rebuilds the surface or (bRelease) closes it - the
 // QDCloseSurface body inlined after a request to end any movie.
-void QDEndCutScene(HWND hWnd, int nResolution, BOOL bRelease) {
+void QDEndCutScene(HWND hWnd, int eRes, BOOL bRelease) {
     while (gbUniInScene) {
         YieldToThinThread(0);
     }
 
     if (!bRelease) {
-        QDCreateSurface(nResolution, 8);
+        QDCreateSurface(eRes, 8);
         gbUniSurfaceReleased = 0;
         return;
     }
@@ -391,7 +391,7 @@ void QDPlayCutscene(char * szFile, int nResolution, fnBinkFrameCallback pfnFrame
     SetPort(gpQDWindow);
     Rect tPort = gpQDWindow->portRect;
     PaintRect(&tPort);
-    uint32_t dwSurfaceType = BinkGDSurfaceType(ghQDPortDevice);
+    uint32_t dwSurfaceType = BinkGDSurfaceType(sgOffscreenGDevice);
     int nPitch = gnUniBackBufferWidth * (gnUniBackBufferDepth / 8);
     ZeroMemory(gpUniBackBuffer, gnUniBackBufferHeight * nPitch);
     UniPlayBinkFile(szFile, nResolution, gpUniBackBuffer, nPitch, dwSurfaceType, pfnFrame);
@@ -437,7 +437,7 @@ BOOL QDBinkBlit(Rect * pRect) {
     Rect tDest = {pRect->top, pRect->left, (int16_t)(pRect->bottom - 1), pRect->right};
     Rect tSource = {(int16_t)(pRect->top + 1), pRect->left, pRect->bottom, pRect->right};
     SetPort(gpQDWindow);
-    CopyBits(QDPortBits(gpQDPort), QDPortBits(gpQDWindow), &tSource, &tDest, srcCopy, nullptr);
+    CopyBits(QDPortBits(sgOffscreenCGrafPtr), QDPortBits(gpQDWindow), &tSource, &tDest, srcCopy, nullptr);
     return 1;
 }
 
@@ -446,14 +446,14 @@ BOOL QDBinkBlit(Rect * pRect) {
 // PixMap locked for the copy. The source rectangle is the port's moved down one row and the
 // destination the port's less its last row, as the binary builds them.
 BOOL QDBlit() {
-    Rect tPort = gpQDPort->portRect;
+    Rect tPort = sgOffscreenCGrafPtr->portRect;
     Rect tDest = {tPort.top, tPort.left, (int16_t)(tPort.bottom - 1), tPort.right};
     Rect tSource = {(int16_t)(tPort.top + 1), tPort.left, tPort.bottom, tPort.right};
     SetPort(gpQDWindow);
-    Handle hPixMap = (Handle)gpQDPort->portPixMap;
+    Handle hPixMap = (Handle)sgOffscreenCGrafPtr->portPixMap;
     int8_t nState = HGetState(hPixMap);
     HLock(hPixMap);
-    CopyBits((const BitMap *)*gpQDPort->portPixMap, QDPortBits(gpQDWindow), &tSource, &tDest, srcCopy, nullptr);
+    CopyBits((const BitMap *)*sgOffscreenCGrafPtr->portPixMap, QDPortBits(gpQDWindow), &tSource, &tDest, srcCopy, nullptr);
     HSetState(hPixMap, nState);
     return 1;
 }

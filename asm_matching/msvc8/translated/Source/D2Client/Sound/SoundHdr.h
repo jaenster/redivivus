@@ -18,7 +18,7 @@
 struct D2SoundEnvironTxt;
 struct D2SoundsTxt;
 typedef uint32_t eD2LevelId;
-typedef uint32_t eD2Sounds;
+typedef uint32_t ESOUND;
 
 namespace D2Client { namespace Sound { namespace SoundHdr {
 
@@ -28,7 +28,7 @@ namespace D2Client { namespace Sound { namespace SoundHdr {
 eD2LevelId __stdcall GetCurrentLevelId();
 uint32_t __stdcall GetSoundEnv();
 int __stdcall GetTxtSoundsSize();
-int __stdcall GetTxtSoundEnvironSize();
+int __stdcall SoundGetNumSoundEnviron();
 int __stdcall GetGlobal0();
 int __stdcall GetGlobal1();
 int * __stdcall GetGlobal2();
@@ -40,12 +40,12 @@ struct D2SoundsTxt * __fastcall SoundsGetLineBySoundId(int32_t nSoundId);
 int __fastcall GetSoundGroupStartIndex(int32_t nSoundId);
 uint8_t __fastcall GetSoundGroupSize(int32_t nSoundId);
 uint32_t __fastcall GetSoundLoopFlag(int32_t nSoundId);
-struct D2SoundEnvironTxt * __fastcall GetSoundEnvironLine(int32_t nSoundEnviron);
+struct D2SoundEnvironTxt * __fastcall GetSoundEnvironLine(int32_t eSoundEnviron);
 // @sourcefile .\Sound\SoundHdr.cpp
 void __stdcall AllocTxtSoundsSoundenviron();
 void __fastcall Init(BOOL bBackgroundActive);
 void __fastcall AdjustReferenceCount(int32_t nSoundId, int32_t nDelta);
-void __fastcall ClearReferenceCounts(eD2Sounds eSound);
+void __fastcall ClearReferenceCounts(ESOUND eSound);
 // @sourcefile .\Sound\SoundHdr.cpp
 void __fastcall FreeSoundBuffer(int32_t nSoundId);
 BOOL __stdcall EvictLeastRecentlyUsed(int32_t nBytesNeeded, int32_t bMultiPass, int32_t bRespectRecency);

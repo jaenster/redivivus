@@ -25,7 +25,7 @@ struct D2ShrinesTxt;
 #define D2_DEFINED_D2ObjGroupTxt
 struct D2ObjGroupTxt {
     /* 0x00 */ uint32_t dwId[8];
-    /* 0x20 */ uint8_t nDensity[8];
+    /* 0x20 */ uint8_t bDensity[8];
     /* 0x28 */ uint8_t nProbability[8];
     /* 0x30 */ uint8_t nShrines;
     /* 0x31 */ uint8_t nWells;
@@ -36,7 +36,7 @@ struct D2ObjGroupTxt {
 #ifndef D2_DEFINED_D2ShrinesTxt
 #define D2_DEFINED_D2ShrinesTxt
 struct D2ShrinesTxt {
-    /* 0x00 */ uint8_t nCode;
+    /* 0x00 */ uint8_t bCode;
     /* 0x01 */ uint8_t pad0x01[3];
     /* 0x04 */ uint32_t dwArg0;
     /* 0x08 */ uint32_t dwArg1;
@@ -76,7 +76,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2ObjectsTxt {
     /* 0x129 */ uint8_t Start[8];
     /* 0x131 */ char OrderFlag[8];
     /* 0x139 */ bool EnvEffect;
-    /* 0x13A */ bool IsDoor;
+    /* 0x13A */ bool UnitIsDoor;
     /* 0x13B */ bool BlocksVis;
     /* 0x13C */ char Orientation;
     /* 0x13D */ bool PreOperate;
@@ -122,12 +122,12 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2ObjectsTxt {
     /* 0x175 */ bool Sync;
     /* 0x176 */ uint8_t field_0x176;
     /* 0x177 */ uint8_t field_0x177;
-    /* 0x178 */ int Parm[8]; // Objects.txt Parm0..Parm7; the bin field table (TXT loader 00640965..) stores Parm0 at +0x178, Parm7 at +0x194; +0x176/+0x177 are padding after Sync
+    /* 0x178 */ int Param[8]; // Objects.txt Parm0..Parm7; the bin field table (TXT loader 00640965..) stores Parm0 at +0x178, Parm7 at +0x194; +0x176/+0x177 are padding after Sync
     /* 0x198 */ char nTgtFX;
     /* 0x199 */ char nTgtFY;
     /* 0x19A */ char nTgtBX;
     /* 0x19B */ char nTgtBY;
-    /* 0x19C */ char Damage;
+    /* 0x19C */ char bDamage;
     /* 0x19D */ bool CollisionSubst;
     /* 0x19E */ uint8_t field_0x19e;
     /* 0x19F */ uint8_t field_0x19f;
@@ -136,10 +136,10 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2ObjectsTxt {
     /* 0x1A8 */ int Width;
     /* 0x1AC */ int Height;
     /* 0x1B0 */ char Beta;
-    /* 0x1B1 */ uint8_t InitFn;
-    /* 0x1B2 */ uint8_t PopulateFn;
-    /* 0x1B3 */ char OperateFn;
-    /* 0x1B4 */ eD2ObjectClientFn ClientFn;
+    /* 0x1B1 */ uint8_t bInitFunction;
+    /* 0x1B2 */ uint8_t bPopulateFunction;
+    /* 0x1B3 */ char bOperateFunction;
+    /* 0x1B4 */ eD2ObjectClientFn bClientProcessFunction;
     /* 0x1B5 */ bool Overlay;
     /* 0x1B6 */ char BlockMissile;
     /* 0x1B7 */ uint8_t DrawUnder;
@@ -156,10 +156,10 @@ static_assert(sizeof(void*) != 4 || sizeof(D2ObjectsTxt) == 0x1C0, "D2ObjectsTxt
 namespace D2Common::DATATBLS::ObjectTbls {
 
 // Function declarations
-struct D2ObjectsTxt * __stdcall ObjectsGetLine(int32_t nClassId);
+struct D2ObjectsTxt * __stdcall ObjectsGetLine(int32_t nIndex);
 // Returns the D2ObjGroupTxt record at the given index, or NULL if the index is out of range (>= nTxtObjGroupSize).
 struct D2ObjGroupTxt * __stdcall GetObjGroupTxtRecord(int32_t nIndex);
-struct D2ShrinesTxt * __stdcall ShrinesGetLine(int32_t nShrineId);
+struct D2ShrinesTxt * __stdcall ShrinesGetLine(int32_t nIndex);
 int32_t __stdcall GetShrinesSize();
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
@@ -169,7 +169,7 @@ void __stdcall FreeTxtObjects();
 void __stdcall FreeObjGroupTxt();
 // Builds the static D2BinFieldInputStrc field-descriptor table for objgroup.txt (8 object slots: ID0-7 INT, DENSITY0-7 CHAR, PROB0-7 CHAR, plus SHRINES and WELLS CHAR), each entry naming the column, its field type and byte offset within the record. Passes the table to DataTbls::CompileTxt(pMemory, "objgroup", ..., recordSize=0x34) to parse/compile objgroup.txt into the global pTxtObjGroup array (count in nTxtObjGroupSize). Called once during data-table load; pMemory is the pool allocator.
 void __fastcall AllocTxtObjgroup(struct D2PoolManagerStrc * pMemory);
-// Initialises and compiles the shrines.txt binary table into sgtDataTable. Declares an 11-entry D2BinFieldInputStrc descriptor array mapping shrines columns (Code, Arg0, Arg1, Duration in frames, reset time in minutes, rarity, view name, niftyphrase, effectclass, LevelMin) to their offsets within D2ShrinesTxt (row size 0xB8), then calls CompileTxt to parse and store the result in pTxtShrines/nTxtShrinesSize.
+// Initialises and compiles the shrines.txt binary table into sgtDataTables. Declares an 11-entry D2BinFieldInputStrc descriptor array mapping shrines columns (Code, Arg0, Arg1, Duration in frames, reset time in minutes, rarity, view name, niftyphrase, effectclass, LevelMin) to their offsets within D2ShrinesTxt (row size 0xB8), then calls CompileTxt to parse and store the result in pTxtShrines/nTxtShrinesSize.
 void __fastcall AllocTxtShrines(struct D2PoolManagerStrc * pMemory);
 void __stdcall ShrinesFree();
 #endif // D2_MODULE_D2Common

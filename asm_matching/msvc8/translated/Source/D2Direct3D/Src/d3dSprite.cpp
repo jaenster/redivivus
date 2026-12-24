@@ -22,6 +22,7 @@
 #include "Source/D2Client/UI/Help.data.h"
 #include "Source/D2Direct3D/Renderer/Direct3D.data.h"
 #include "Source/D2CMP/D2GfxCellNodeStrc.h"
+#include "Source/D2Headers/D2OriginalLimits.h"
 
 static_assert(sizeof(void*) != 4 || sizeof(DDSURFACEDESC2) == 0x7c, "DDSURFACEDESC2: dwSize and the clear after it must be the 0x7c bytes 1.14d uses");
 
@@ -71,8 +72,8 @@ typedef HRESULT (__stdcall *dt_df2bbc22)(void * This, void * lpD3DTexture);
 typedef HRESULT (__stdcall *D3DVB_Lock)(void * This, DWORD dwFlags, void * * lplpData, DWORD * lpdwSize);
 #endif
 
-static uint8_t * gpD3DTextureSpritePoolMemory0 = 0; D2_STATIC_GUARD(gpD3DTextureSpritePoolMemory0, "gpD3DTextureSpritePoolMemory0");
-static void * gpD3DTextureSpritePoolMemory1 = 0; D2_STATIC_GUARD(gpD3DTextureSpritePoolMemory1, "gpD3DTextureSpritePoolMemory1");
+static uint8_t * sgpbDecompressionBuffer = 0; D2_STATIC_GUARD(sgpbDecompressionBuffer, "sgpbDecompressionBuffer");
+static void * sgpbHighlightBuffer = 0; D2_STATIC_GUARD(sgpbHighlightBuffer, "sgpbHighlightBuffer");
 static IDirect3DVertexBuffer * g_pD3DSpriteQuadVB = 0; D2_STATIC_GUARD(g_pD3DSpriteQuadVB, "g_pD3DSpriteQuadVB");
 static int gd3dVertexBufferOffset = 0; D2_STATIC_GUARD(gd3dVertexBufferOffset, "gd3dVertexBufferOffset");
 
@@ -84,13 +85,13 @@ void __stdcall ReleaseTexturePools() {
       g_pD3DSpriteQuadVB->Release();
       g_pD3DSpriteQuadVB = 0;
     }
-    if (gpD3DTextureSpritePoolMemory0) {
-      D2_FREE_AT(gpD3DTextureSpritePoolMemory0, ".\\Src\\d3dSprite.cpp", 0x88);
-      gpD3DTextureSpritePoolMemory0 = 0;
+    if (sgpbDecompressionBuffer) {
+      D2_FREE_AT(sgpbDecompressionBuffer, ".\\Src\\d3dSprite.cpp", 0x88);
+      sgpbDecompressionBuffer = 0;
     }
-    if (gpD3DTextureSpritePoolMemory1) {
-      D2_FREE_AT(gpD3DTextureSpritePoolMemory1, ".\\Src\\d3dSprite.cpp", 0x8e);
-      gpD3DTextureSpritePoolMemory1 = 0;
+    if (sgpbHighlightBuffer) {
+      D2_FREE_AT(sgpbHighlightBuffer, ".\\Src\\d3dSprite.cpp", 0x8e);
+      sgpbHighlightBuffer = 0;
     }
 
     int nByteOffset = 0;
@@ -160,20 +161,20 @@ static BOOL __stdcall ExtractSpriteInfo(D2GfxDataStrc * pSprite, D2D3DSpriteInfo
     if (!bSpriteLoaded) {
       return 0;
     }
-    if (!pSprite->pDC6Block) {
-      Fog::Src::LogManager::LogFileWriteStringToFile("error loading sprite unit:%d  class:%d  mode:%d  %s", pSprite->eUnitType, pSprite->nClassId, pSprite->nMode, pSprite->szFilename);
+    if (!pSprite->hCel) {
+      Fog::Src::LogManager::LogFileWriteStringToFile("error loading sprite unit:%d  class:%d  mode:%d  %s", pSprite->eUnitType, pSprite->nClassId, pSprite->nMode, pSprite->pszFileName);
       return 0;
     }
 
     int32_t nWidth;
     pOutput->pSprite = pSprite;
-    nWidth = D2CMP::SRC::CelCmp::GetDC6Width(pSprite->pDC6Block);
+    nWidth = D2CMP::SRC::CelCmp::GetDC6Width(pSprite->hCel);
     pOutput->nWidth = nWidth;
-    nOffsetX = D2CMP::SRC::CelCmp::GetDC6OffsetX(pSprite->pDC6Block);
+    nOffsetX = D2CMP::SRC::CelCmp::GetDC6OffsetX(pSprite->hCel);
     pOutput->nOffsetX = nOffsetX;
-    nHeight = D2CMP::SRC::CelCmp::GetDC6Height(pSprite->pDC6Block);
+    nHeight = D2CMP::SRC::CelCmp::GetDC6Height(pSprite->hCel);
     pOutput->nHeight = nHeight;
-    nOffsetY = D2CMP::SRC::CelCmp::GetDC6OffsetY(pSprite->pDC6Block);
+    nOffsetY = D2CMP::SRC::CelCmp::GetDC6OffsetY(pSprite->hCel);
     pOutput->nOffsetY = nOffsetY;
     return 1;
 }
@@ -195,7 +196,7 @@ static void __stdcall CalcTextureSize(D2D3DSpriteInfoStrc * pStruct) {
 
 // Direct3D texture cache: uploads a DC6 frame to video memory. Determines mipmap level based on size, allocates cache slot, renders frame to memory surface, copies to texture via LockRect/memcpy, and sets as active texture.
 static int32_t __stdcall UploadTextureToCache(D2D3DSpriteInfoStrc * pTexInfo, BYTE * pPalette, uint8_t nOutlineColor, int32_t nMode) {
-    DC6Block* pDC6Block = pTexInfo->pSprite->pDC6Block;
+    DC6Block* pDC6Block = pTexInfo->pSprite->hCel;
     if (!pDC6Block) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x11e);
       exit(-1);
@@ -220,43 +221,43 @@ static int32_t __stdcall UploadTextureToCache(D2D3DSpriteInfoStrc * pTexInfo, BY
       }
     }
 
-    D3DTextureCacheStrc* pCache = &gD3DGenericTextureCache.aCaches[pModeCache->nSizeClass - 1];
+    D3DTextureCacheStrc* pWhichCache = &gD3DGenericTextureCache.aCaches[pModeCache->nSizeClass - 1];
     HRESULT hResult;
-    if (pModeCache->nCacheNode && (pCache->pNodeBuffer[pModeCache->nCacheNode - 1].pPalette == pPalette || nOrigMode == 4)) {
-      d3dTextureCache::InvalidateByIndex(pCache, pModeCache->nCacheNode);
-      D3DTextureCacheNodeStrc* pHitNode = &pCache->pNodeBuffer[pModeCache->nCacheNode - 1];
-      hResult = g_pD3DDevice->SetTexture(0, pHitNode->pTexture);
+    if (pModeCache->nCacheNode && (pWhichCache->pNodeBuffer[pModeCache->nCacheNode - 1].pPalette == pPalette || nOrigMode == 4)) {
+      d3dTextureCache::InvalidateByIndex(pWhichCache, pModeCache->nCacheNode);
+      D3DTextureCacheNodeStrc* pHitNode = &pWhichCache->pNodeBuffer[pModeCache->nCacheNode - 1];
+      hResult = g_pD3DDevice->SetTexture(0, pHitNode->lptexDevice);
       if (hResult) {
         ErrorLog("Failed to set texture", hResult);
       }
       return 1;
     }
 
-    IDirectDrawSurface7* pMemorySurface = (IDirectDrawSurface7*)gD3DGenericTextureCache.apSpriteTextures[pModeCache->nSizeClass + 2];
-    IDirect3DTexture2* pMemoryTexture = gD3DGenericTextureCache.apSpriteTextures[pModeCache->nSizeClass - 1];
+    IDirectDrawSurface7* lpddsMemory = (IDirectDrawSurface7*)gD3DGenericTextureCache.apSpriteTextures[pModeCache->nSizeClass + 2];
+    IDirect3DTexture2* lptexMemory = gD3DGenericTextureCache.apSpriteTextures[pModeCache->nSizeClass - 1];
     if (!pModeCache->nCacheNode) {
-      pModeCache->nCacheNode = d3dTextureCache::EnsureAvailableNode(pCache);
+      pModeCache->nCacheNode = d3dTextureCache::EnsureAvailableNode(pWhichCache);
     }
     if (!(pModeCache->nCacheNode - 1 >= 0)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x164);
       exit(-1);
     }
-    if (!(pModeCache->nCacheNode - 1 < pCache->nMaxNodes)) {
+    if (!(pModeCache->nCacheNode - 1 < pWhichCache->nMaxNumItems)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x165);
       exit(-1);
     }
 
-    uint8_t* pPixels = gpD3DTextureSpritePoolMemory0;
-    uint8_t* pUploadPixels = gpD3DTextureSpritePoolMemory0;
-    D3DTextureCacheNodeStrc* pNode = &pCache->pNodeBuffer[pModeCache->nCacheNode - 1];
-    pNode->pAssociatedTilePtr = pCellNode;
-    pNode->nTileSlotIndex = nMode;
-    pNode->pPalette = pPalette;
-    if (!pNode->pSurface) {
+    uint8_t* pPixels = sgpbDecompressionBuffer;
+    uint8_t* pUploadPixels = sgpbDecompressionBuffer;
+    D3DTextureCacheNodeStrc* tCacheItem = &pWhichCache->pNodeBuffer[pModeCache->nCacheNode - 1];
+    tCacheItem->pAssociatedTilePtr = pCellNode;
+    tCacheItem->nTileSlotIndex = nMode;
+    tCacheItem->pPalette = pPalette;
+    if (!tCacheItem->lpddsDeviceSurface) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x16d);
       exit(-1);
     }
-    if (!pNode->pTexture) {
+    if (!tCacheItem->lptexDevice) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x16e);
       exit(-1);
     }
@@ -264,7 +265,7 @@ static int32_t __stdcall UploadTextureToCache(D2D3DSpriteInfoStrc * pTexInfo, BY
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x171);
       exit(-1);
     }
-    if (pTexInfo->nTexArea > 0x10000) {
+    if (pTexInfo->nTexArea > DECOMPRESSION_BUFFER_SIZE) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x172);
       exit(-1);
     }
@@ -279,7 +280,7 @@ static int32_t __stdcall UploadTextureToCache(D2D3DSpriteInfoStrc * pTexInfo, BY
       case 2:
         {
           D2CMP::SRC::CelCmp::DrawCelFrame(pTexInfo->pSprite, -pTexInfo->nOffsetX, pTexInfo->nTexHeight - pTexInfo->nOffsetY - 1, 0, 0, pPixels, pTexInfo->nTexHeight, pTexInfo->nTexWidth, nullptr, nullptr, pPalette);
-          uint8_t* pPixel = gpD3DTextureSpritePoolMemory0;
+          uint8_t* pPixel = sgpbDecompressionBuffer;
           uint8_t* pRemapTable = gpPaletteTable[0x46];
           for (int i = 0; i < pTexInfo->nTexArea; i++) {
             if (*pPixel) {
@@ -293,18 +294,18 @@ static int32_t __stdcall UploadTextureToCache(D2D3DSpriteInfoStrc * pTexInfo, BY
       case 3:
         {
           D2CMP::SRC::CelCmp::DrawCelFrame(pTexInfo->pSprite, 1 - pTexInfo->nOffsetX, pTexInfo->nTexHeight - pTexInfo->nOffsetY - 2, 0, 0, pPixels, pTexInfo->nTexHeight, pTexInfo->nTexWidth, nullptr, nullptr, nullptr);
-          uint8_t* pOutline = (uint8_t*)gpD3DTextureSpritePoolMemory1;
+          uint8_t* pOutline = (uint8_t*)sgpbHighlightBuffer;
           if (!pOutline) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x19a);
             exit(-1);
           }
-          if (pTexInfo->nTexArea > 0x10000) {
+          if (pTexInfo->nTexArea > DECOMPRESSION_BUFFER_SIZE) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x19b);
             exit(-1);
           }
 
           memset(pOutline, 0, pTexInfo->nTexArea);
-          uint8_t* pSrc = gpD3DTextureSpritePoolMemory0 + pTexInfo->nTexWidth;
+          uint8_t* pSrc = sgpbDecompressionBuffer + pTexInfo->nTexWidth;
           uint8_t* pDst = pOutline + pTexInfo->nTexWidth;
           int nCount = pTexInfo->nTexArea - 2 * pTexInfo->nTexWidth;
           for (int i = 0; i < nCount; i++) {
@@ -321,37 +322,37 @@ static int32_t __stdcall UploadTextureToCache(D2D3DSpriteInfoStrc * pTexInfo, BY
         }
     }
 
-    if (!pMemorySurface) {
+    if (!lpddsMemory) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1b4);
       exit(-1);
     }
-    if (!pMemoryTexture) {
+    if (!lptexMemory) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1b5);
       exit(-1);
     }
 
-    DDSURFACEDESC2 sSurfaceDesc = { sizeof(sSurfaceDesc) };
-    hResult = pMemorySurface->Lock(nullptr, &sSurfaceDesc, 0x21, nullptr);
+    DDSURFACEDESC2 ddsd = { sizeof(ddsd) };
+    hResult = lpddsMemory->Lock(nullptr, &ddsd, 0x21, nullptr);
     if (hResult) {
       DirectD3DLogError("Failed to lock memory surface", hResult);
     }
-    if (!(sSurfaceDesc.dwFlags & 8)) {
+    if (!(ddsd.dwFlags & 8)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1c0);
       exit(-1);
     }
 
-    ConvertPalettedTo16Bit(pUploadPixels, (uint16_t*)sSurfaceDesc.lpSurface, pTexInfo->nTexWidth, pTexInfo->nTexHeight, sSurfaceDesc.lPitch >> 1, pTexInfo->nTexHeight);
-    hResult = pMemorySurface->Unlock(nullptr);
+    ConvertPalettedTo16Bit(pUploadPixels, (uint16_t*)ddsd.lpSurface, pTexInfo->nTexWidth, pTexInfo->nTexHeight, ddsd.lPitch >> 1, pTexInfo->nTexHeight);
+    hResult = lpddsMemory->Unlock(nullptr);
     if (hResult) {
       DirectD3DLogError("Failed to unlock memory surface", hResult);
     }
-    if (gnD3DTextureCapFlags & Fog::BitBuffer::gadwBitMasks[10]) {
-      CopySurfacePixels(pNode->pSurface, pMemorySurface, pTexInfo->nTexHeight);
+    if (gnD3DTextureCapFlags & Fog::BitBuffer::gdwBitMasks[10]) {
+      CopySurfacePixels(tCacheItem->lpddsDeviceSurface, lpddsMemory, pTexInfo->nTexHeight);
     } else {
-      pNode->pTexture->Load(pMemoryTexture);
+      tCacheItem->lptexDevice->Load(lptexMemory);
     }
 
-    hResult = g_pD3DDevice->SetTexture(0, pNode->pTexture);
+    hResult = g_pD3DDevice->SetTexture(0, tCacheItem->lptexDevice);
     if (hResult) {
       ErrorLog("Failed to set texture", hResult);
     }
@@ -542,12 +543,12 @@ static uint8_t __stdcall SetDrawModeAndGetAlpha(int nDrawMode) {
 // functions; 1.14d also keeps an unreferenced out-of-line copy.
 static inline BOOL IsSpriteOffscreen(D2D3DSpriteInfoStrc * pSpriteInfo, int nPosX, int nPosY) {
     nPosX += pSpriteInfo->nOffsetX;
-    if (nPosX > RENDERER_nWindowWidth || nPosX + pSpriteInfo->nWidth < 0) {
+    if (nPosX > gnBufferWidth || nPosX + pSpriteInfo->nWidth < 0) {
       return TRUE;
     }
 
     nPosY += pSpriteInfo->nOffsetY;
-    if (nPosY < 0 || nPosY - pSpriteInfo->nHeight >= RENDERER_nWindowHeight) {
+    if (nPosY < 0 || nPosY - pSpriteInfo->nHeight >= gnBufferHeight) {
       return TRUE;
     }
 
@@ -606,7 +607,7 @@ BOOL __fastcall DrawPerspectiveImage(D2GfxDataStrc * pData, int nPosX, int nPosY
 
     switch (nScreenMode) {
       case 1: {
-        float fShift = (float)(RENDERER_nWindowWidth / 4);
+        float fShift = (float)(gnBufferWidth / 4);
         aVertices[0].fX -= fShift;
         aVertices[1].fX -= fShift;
         aVertices[2].fX -= fShift;
@@ -614,7 +615,7 @@ BOOL __fastcall DrawPerspectiveImage(D2GfxDataStrc * pData, int nPosX, int nPosY
         break;
       }
       case 2: {
-        float fShift = (float)(RENDERER_nWindowWidth / 4);
+        float fShift = (float)(gnBufferWidth / 4);
         aVertices[0].fX += fShift;
         aVertices[1].fX += fShift;
         aVertices[2].fX += fShift;
@@ -623,8 +624,8 @@ BOOL __fastcall DrawPerspectiveImage(D2GfxDataStrc * pData, int nPosX, int nPosY
       }
     }
 
-    int nScreenWidth = RENDERER_nWindowWidth;
-    int nScreenHeight = RENDERER_nWindowHeight - 47;
+    int nScreenWidth = gnBufferWidth;
+    int nScreenHeight = gnBufferHeight - 47;
     if ((aVertices[0].fX >= 0.0f && aVertices[0].fX < nScreenWidth && aVertices[0].fY >= 0.0f && aVertices[0].fY < nScreenHeight)
         || (aVertices[1].fX >= 0.0f && aVertices[1].fX < nScreenWidth && aVertices[1].fY >= 0.0f && aVertices[1].fY < nScreenHeight)
         || (aVertices[2].fX >= 0.0f && aVertices[2].fX < nScreenWidth && aVertices[2].fY >= 0.0f && aVertices[2].fY < nScreenHeight)
@@ -743,54 +744,54 @@ struct D2GfxCropRectStrc {
 };
 #endif // D2_DEFINED_D2GfxCropRectStrc
 
-static BOOL __stdcall ClipSpriteToRect(D2D3DSpriteInfoStrc * pSpriteInfo, int nPosX, int nPosY, const D2GfxCropRectStrc * pCropRect, D2RenderClipOutStrc * pClip) {
+static BOOL __stdcall ClipSpriteToRect(D2D3DSpriteInfoStrc * pSpriteInfo, int nPosX, int nPosY, const D2GfxCropRectStrc * pCropRect, D2RenderClipOutStrc * pClipRect) {
     nPosX += pSpriteInfo->nOffsetX;
     int nWidth = pSpriteInfo->nWidth;
     int nHeight = pSpriteInfo->nHeight;
     nPosY += pSpriteInfo->nOffsetY;
 
-    pClip->nSkipLeft = 0;
-    pClip->nDrawWidth = nWidth;
-    pClip->nSkipTop = 0;
-    pClip->nDrawHeight = nHeight;
+    pClipRect->nSkipLeft = 0;
+    pClipRect->nDrawWidth = nWidth;
+    pClipRect->nSkipTop = 0;
+    pClipRect->nDrawHeight = nHeight;
 
     int nLeft = pCropRect->nLeft > 0 ? pCropRect->nLeft : 0;
-    int nRight = pCropRect->nRight < RENDERER_nWindowWidth ? pCropRect->nRight : RENDERER_nWindowWidth;
+    int nRight = pCropRect->nRight < gnBufferWidth ? pCropRect->nRight : gnBufferWidth;
     if (nLeft > nRight || nPosX >= nRight || nPosX + nWidth < nLeft) {
         return TRUE;
     }
 
     int nTop = pCropRect->nTop + 2 > 0 ? pCropRect->nTop + 2 : 0;
-    int nBottom = pCropRect->nBottom < RENDERER_nWindowHeight ? pCropRect->nBottom : RENDERER_nWindowHeight;
+    int nBottom = pCropRect->nBottom < gnBufferHeight ? pCropRect->nBottom : gnBufferHeight;
     if (nTop > nBottom || nPosY < nTop || nPosY - nHeight > nBottom) {
         return TRUE;
     }
 
     if (nPosX >= nLeft) {
-        pClip->nSkipLeft = 0;
+        pClipRect->nSkipLeft = 0;
     } else {
-        pClip->nSkipLeft = nLeft - nPosX;
+        pClipRect->nSkipLeft = nLeft - nPosX;
     }
 
     if (nPosX + nWidth < nRight) {
-        pClip->nDrawWidth = nWidth - pClip->nSkipLeft;
+        pClipRect->nDrawWidth = nWidth - pClipRect->nSkipLeft;
     } else {
-        pClip->nDrawWidth = nRight - pClip->nSkipLeft - nPosX;
+        pClipRect->nDrawWidth = nRight - pClipRect->nSkipLeft - nPosX;
     }
 
     if (nPosY <= nBottom) {
-        pClip->nSkipTop = 0;
+        pClipRect->nSkipTop = 0;
     } else {
-        pClip->nSkipTop = nPosY - nBottom - 1;
+        pClipRect->nSkipTop = nPosY - nBottom - 1;
     }
 
     if (nPosY - nHeight >= nTop) {
-        pClip->nDrawHeight = nHeight - pClip->nSkipTop;
+        pClipRect->nDrawHeight = nHeight - pClipRect->nSkipTop;
     } else {
-        pClip->nDrawHeight = nPosY - pClip->nSkipTop - nTop + 1;
+        pClipRect->nDrawHeight = nPosY - pClipRect->nSkipTop - nTop + 1;
     }
 
-    if (pClip->nDrawHeight <= 0) {
+    if (pClipRect->nDrawHeight <= 0) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x45a);
         exit(-1);
     }
@@ -892,20 +893,20 @@ void __fastcall DebugFillBackBuffer(int nPosX, int nPosY) {
 
 void __stdcall InitTexturePools() {
     int32_t nErrorLine;
-    if (gpD3DTextureSpritePoolMemory0) {
+    if (sgpbDecompressionBuffer) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x55);
       exit(-1);
     }
 
     {
       DWORD dwHResult;
-      if (gpD3DTextureSpritePoolMemory1) {
+      if (sgpbHighlightBuffer) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x56);
         exit(-1);
       }
 
-      gpD3DTextureSpritePoolMemory0 = (uint8_t*)D2_ALLOC_AT(0x10000, ".\\Src\\d3dSprite.cpp", 0x57);
-      gpD3DTextureSpritePoolMemory1 = D2_ALLOC_AT(0x10000, ".\\Src\\d3dSprite.cpp", 0x58);
+      sgpbDecompressionBuffer = (uint8_t*)D2_ALLOC_AT(0x10000, ".\\Src\\d3dSprite.cpp", 0x57);
+      sgpbHighlightBuffer = D2_ALLOC_AT(0x10000, ".\\Src\\d3dSprite.cpp", 0x58);
       nErrorLine = CreateSystemMemoryTexture(gD3DGenericTextureCache.apSpriteSurfaces, gD3DGenericTextureCache.apSpriteTextures, 0x100, 0x100);
       if (!nErrorLine) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5e);

@@ -9,18 +9,19 @@
 #include "Source/D2CMP/D2CMP.globals.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2CMP/Src/SpriteCache.data.h"
+#include "Source/D2Headers/D2OriginalLimits.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
 // Set-bit count of a 32-bit value, as a macro: the partial sum is expanded twice, as 0x604940 shows.
-#define D2CMP_BITCOUNT_PARTIAL(x) ((x) - (((x) >> 1) & 0x77777777) - (((x) >> 2) & 0x33333333) - (((x) >> 3) & 0x11111111))
-#define D2CMP_BITCOUNT(x) (((D2CMP_BITCOUNT_PARTIAL(x) + (D2CMP_BITCOUNT_PARTIAL(x) >> 4)) & 0x0f0f0f0f) % 0xff)
+#define BITCOUNT_PARTIAL(x) ((x) - (((x) >> 1) & 0x77777777) - (((x) >> 2) & 0x33333333) - (((x) >> 3) & 0x11111111))
+#define BITCOUNT(x) (((BITCOUNT_PARTIAL(x) + (BITCOUNT_PARTIAL(x) >> 4)) & 0x0f0f0f0f) % 0xff)
 
 
 namespace D2CMP {
 
-uint32_t __stdcall CelCmpAllocCelListKey(uint32_t nFormat, uint32_t dwNumDirections, void * * ppRawData, int32_t bRawData) {
-    if (D2CMP_BITCOUNT(dwNumDirections) != 1) {
+uint32_t __stdcall CelCmpAllocCelListKey(uint32_t format, uint32_t dwNumDirections, void * * ppRawData, int32_t bRawData) {
+    if (BITCOUNT(dwNumDirections) != 1) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ff);
       exit(-1);
     }
@@ -30,7 +31,7 @@ uint32_t __stdcall CelCmpAllocCelListKey(uint32_t nFormat, uint32_t dwNumDirecti
       exit(-1);
     }
 
-    if ((int32_t)nFormat >= 2) {
+    if ((int32_t)format >= NUM_CELFORMATS) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x201);
       exit(-1);
     }
@@ -39,7 +40,7 @@ uint32_t __stdcall CelCmpAllocCelListKey(uint32_t nFormat, uint32_t dwNumDirecti
     int32_t hLock;
     ::CELLIST* pCelList = SRC::CelCmp::gCelCmpCacheHandler.NewLock(&nKey, &hLock);
     pCelList->m_frames.Clear();
-    pCelList->nFormat = nFormat;
+    pCelList->nFormat = format;
     pCelList->nDirections = dwNumDirections;
     pCelList->nFrameCount = 0;
     pCelList->dwFlags = 0;

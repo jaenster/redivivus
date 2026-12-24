@@ -64,7 +64,7 @@ original. The bar:
   shared exit or a merged tail is never that evidence, because VC8 merges tails itself; use
   `TRY`/`FINALLY` or a plain return there.
 - House getters are fine where the original inlined the same check; an `inline` on a same-unit
-  callee the original inlined is fine too. Test unit flags with `CheckFlags` and
+  callee the original inlined is fine too. Test unit flags with `UnitTestFlag` and
   `CheckFlagWithMask`; don't add per-bit `FlagBit_` getters.
 - **Say when the form was chosen for the bytes.** When nothing but the match supports a choice
   (a parameter order no Mac pair backs, `return 0`/`return 1` instead of returning the comparison,

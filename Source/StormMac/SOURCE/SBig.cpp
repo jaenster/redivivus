@@ -33,12 +33,12 @@ struct BigBuffer {
     uint32_t nCount;      // 0x04  m_count
     uint32_t* pData;      // 0x08  m_data
     uint32_t nGrowStep;   // 0x0C  m_chunk
-    uint32_t nStartWord;  // 0x10  m_offset: the number's lowest word
+    uint32_t m_offset;  // 0x10  m_offset: the number's lowest word
 
-    BigBuffer() : nCapacity(0), nCount(0), pData(NULL), nGrowStep(0), nStartWord(0) {}
+    BigBuffer() : nCapacity(0), nCount(0), pData(NULL), nGrowStep(0), m_offset(0) {}
     ~BigBuffer() {
         if (pData != NULL) {
-            SMemFree(pData, "nothing", -2, 0);
+            SMemFree(pData, "nothing", SERR_LINECODE_OBJECT, 0);
         }
     }
 };
@@ -52,7 +52,7 @@ struct ByteArray {
     ByteArray() : nCapacity(0), nCount(0), pData(NULL), nGrowStep(0) {}
     ~ByteArray() {
         if (pData != NULL) {
-            SMemFree(pData, "nothing", -2, 0);
+            SMemFree(pData, "nothing", SERR_LINECODE_OBJECT, 0);
         }
     }
 };
@@ -82,24 +82,24 @@ void BigBufferGetWord(BigStack* pStack, BigBuffer* pDest, BigBuffer* pSource);
 // The buffer's element access, inlined everywhere: word i above the start word. Reading a word
 // past the count gives 0; writing one first grows the array to hold it.
 static inline bool BigBuffer_IsUsed(const BigBuffer* pBuffer, uint32_t i) {
-    return i + pBuffer->nStartWord < pBuffer->nCount;
+    return i + pBuffer->m_offset < pBuffer->nCount;
 }
 
 static inline uint32_t BigBuffer_Get(const BigBuffer* pBuffer, uint32_t i) {
-    return BigBuffer_IsUsed(pBuffer, i) ? pBuffer->pData[pBuffer->nStartWord + i] : 0;
+    return BigBuffer_IsUsed(pBuffer, i) ? pBuffer->pData[pBuffer->m_offset + i] : 0;
 }
 
 // Moves the start word, making sure the words below it exist.
 static inline void BigBuffer_SetOffset(BigBuffer* pBuffer, uint32_t nOffset) {
-    pBuffer->nStartWord = nOffset;
+    pBuffer->m_offset = nOffset;
     if (nOffset != 0) {
         TSBaseArrayUiCopy(pBuffer, nOffset - 1, (uint32_t*)1);
     }
 }
 
 static inline uint32_t& BigBuffer_At(BigBuffer* pBuffer, uint32_t i) {
-    TSBaseArrayUiCopy(pBuffer, pBuffer->nStartWord + i, (uint32_t*)1);
-    return pBuffer->pData[pBuffer->nStartWord + i];
+    TSBaseArrayUiCopy(pBuffer, pBuffer->m_offset + i, (uint32_t*)1);
+    return pBuffer->pData[pBuffer->m_offset + i];
 }
 
 SBIG_LOCAL void BigBufferAdd(BigBuffer* pDest, BigBuffer* pSourceA, BigBuffer* pSourceB);
@@ -123,8 +123,8 @@ SBIG_LOCAL void SBIG_ToBinaryAppend(ByteArray* pBytes, BigBuffer* pBig);
 // ---- the exports ----
 
 // 1.14d mac: 0000a629
-void Storm::Source::SBig::SBigAdd(BigData* pResult, BigData* pBigA, BigData* pBigB) {
-    BigBufferAdd(&pResult->tResult, &pBigA->tResult, &pBigB->tResult);
+void Storm::Source::SBig::SBigAdd(BigData* a, BigData* b, BigData* c) {
+    BigBufferAdd(&a->tResult, &b->tResult, &c->tResult);
 }
 
 // 1.14d mac: 0000a645
@@ -158,8 +158,8 @@ SBIG_LOCAL int32_t BigBufferCompare(BigBuffer* pA, BigBuffer* pB) {
 
 // 1.14d mac: 0000a7b6
 // The array of each buffer is freed, then the object itself.
-void Storm::Source::SBig::SBigDel(BigData* pBig) {
-    delete pBig;
+void Storm::Source::SBig::SBigDel(BigData* num) {
+    delete num;
 }
 
 // 1.14d mac: 0000a87e
@@ -168,14 +168,14 @@ SBIG_LOCAL void BigBufferDiv(BigBuffer* pQuotient, BigBuffer* pRemainder, BigBuf
                           BigStack* pStack) {
     TrimLeadingZeros(pDividend);
     TrimLeadingZeros(pDivisor);
-    uint32_t nDividendLen = pDividend->nCount - pDividend->nStartWord;
-    uint32_t nDivisorLen = pDivisor->nCount - pDivisor->nStartWord;
+    uint32_t nDividendLen = pDividend->nCount - pDividend->m_offset;
+    uint32_t nDivisorLen = pDivisor->nCount - pDivisor->m_offset;
     if (nDivisorLen > nDividendLen) {
         if (pRemainder != pDividend) {
             TSFixedArray_Ui_Set(pRemainder, pDividend->nCount, pDividend->pData);
         }
         pRemainder->nGrowStep = pDividend->nGrowStep;
-        pRemainder->nStartWord = pDividend->nStartWord;
+        pRemainder->m_offset = pDividend->m_offset;
         BigBufferSetZero(pQuotient);
     } else if (nDivisorLen <= 1) {
         BigBufferDivUx(pQuotient, &BigBuffer_At(pRemainder, 0), pDividend, BigBuffer_Get(pDivisor, 0));
@@ -186,8 +186,8 @@ SBIG_LOCAL void BigBufferDiv(BigBuffer* pQuotient, BigBuffer* pRemainder, BigBuf
         BigBuffer* pProduct = &pStack->atBuffers[pStack->nDepth++];
         // the shift that puts the divisor's top bit at the top of a word
         uint32_t nShift = 0x1f;
-        for (int nWord = pDivisor->nCount - pDivisor->nStartWord; nWord != 0; nWord--) {
-            uint32_t nIndex = nWord - 1 + pDivisor->nStartWord;
+        for (int nWord = pDivisor->nCount - pDivisor->m_offset; nWord != 0; nWord--) {
+            uint32_t nIndex = nWord - 1 + pDivisor->m_offset;
             if (nIndex < pDivisor->nCount && pDivisor->pData[nIndex] != 0) {
                 uint32_t nBit = 0x40;
                 uint32_t dwMask = 0x80000000;
@@ -239,8 +239,8 @@ SBIG_LOCAL void BigBufferDiv(BigBuffer* pQuotient, BigBuffer* pRemainder, BigBuf
 }
 
 // 1.14d mac: 0000ace5
-void Storm::Source::SBig::SBigFromBinary(BigData* pDstBignum, const void* pSrcBytes, uint32_t nByteCount) {
-    BigBufferFromBinary(&pDstBignum->tResult, pSrcBytes, nByteCount);
+void Storm::Source::SBig::SBigFromBinary(BigData* num, const void* data, uint32_t bytes) {
+    BigBufferFromBinary(&num->tResult, data, bytes);
 }
 
 // 1.14d mac: 0000ad01
@@ -254,24 +254,24 @@ SBIG_LOCAL void BigBufferFromBinary(BigBuffer* pResult, const void* pSrcBytes, u
         if ((i & 3) == 0) {
             dwCurWord = 0;
         } else {
-            TSBaseArrayUiCopy(pResult, pResult->nStartWord + nWordIndex, (uint32_t*)1);
-            dwCurWord = pResult->pData[pResult->nStartWord + nWordIndex];
+            TSBaseArrayUiCopy(pResult, pResult->m_offset + nWordIndex, (uint32_t*)1);
+            dwCurWord = pResult->pData[pResult->m_offset + nWordIndex];
         }
-        TSBaseArrayUiCopy(pResult, pResult->nStartWord + nWordIndex, (uint32_t*)1);
-        pResult->pData[nWordIndex + pResult->nStartWord] = ((uint32_t)byValue << ((i & 3) << 3)) + dwCurWord;
+        TSBaseArrayUiCopy(pResult, pResult->m_offset + nWordIndex, (uint32_t*)1);
+        pResult->pData[nWordIndex + pResult->m_offset] = ((uint32_t)byValue << ((i & 3) << 3)) + dwCurWord;
     }
 }
 
 // 1.14d mac: 0000ada4
-void Storm::Source::SBig::SBigFromUnsigned(BigData* pDstBignum, uint32_t dwValue) {
-    TSBaseArrayUiCopy(&pDstBignum->tResult, pDstBignum->tResult.nStartWord, (uint32_t*)1);
-    pDstBignum->tResult.pData[pDstBignum->tResult.nStartWord] = dwValue;
-    GrowToIndexNoZero(&pDstBignum->tResult, 1);
+void Storm::Source::SBig::SBigFromUnsigned(BigData* num, uint32_t val) {
+    TSBaseArrayUiCopy(&num->tResult, num->tResult.m_offset, (uint32_t*)1);
+    num->tResult.pData[num->tResult.m_offset] = val;
+    GrowToIndexNoZero(&num->tResult, 1);
 }
 
 // 1.14d mac: 0000ade7
-void Storm::Source::SBig::SBigMul(BigData* pResult, BigData* pBigA, BigData* pBigB) {
-    BigBufferMul(&pResult->tResult, &pBigA->tResult, &pBigB->tResult, &pResult->tStack);
+void Storm::Source::SBig::SBigMul(BigData* a, BigData* b, BigData* c) {
+    BigBufferMul(&a->tResult, &b->tResult, &c->tResult, &a->tStack);
 }
 
 // 1.14d mac: 0000ae0a
@@ -308,14 +308,14 @@ SBIG_LOCAL void BigBufferMulMod(BigBuffer* pResult, BigBuffer* pA, BigBuffer* pB
 }
 
 // 1.14d mac: 0000b032
-void Storm::Source::SBig::SBigNew(BigData** ppBigData) {
+void Storm::Source::SBig::SBigNew(BigData** num) {
     void* pMem = SMemAlloc(sizeof(BigData), SBIG_FILE, 0x51e, 0);
-    *ppBigData = pMem ? new (pMem) BigData : NULL;
+    *num = pMem ? new (pMem) BigData : NULL;
 }
 
 // 1.14d mac: 0000b0fd
-void Storm::Source::SBig::SBigPowMod(BigData* pResult, BigData* pBase, BigData* pExponent, BigData* pModulus) {
-    BigBufferPowMod(&pResult->tResult, &pBase->tResult, &pExponent->tResult, &pModulus->tResult, &pResult->tStack);
+void Storm::Source::SBig::SBigPowMod(BigData* a, BigData* b, BigData* c, BigData* d) {
+    BigBufferPowMod(&a->tResult, &b->tResult, &c->tResult, &d->tResult, &a->tStack);
 }
 
 // 1.14d mac: 0000b127
@@ -324,7 +324,7 @@ void Storm::Source::SBig::SBigPowMod(BigData* pResult, BigData* pBase, BigData* 
 SBIG_LOCAL void BigBufferPowMod(BigBuffer* pResult, BigBuffer* pBase, BigBuffer* pExponent, BigBuffer* pModulus,
                              BigStack* pStack) {
     TrimLeadingZeros(pExponent);
-    if (pExponent->nCount - pExponent->nStartWord == 0) {
+    if (pExponent->nCount - pExponent->m_offset == 0) {
         GrowToIndexNoZero(pResult, 1);
         BigBuffer_At(pResult, 0) = 1;
         return;
@@ -343,10 +343,10 @@ SBIG_LOCAL void BigBufferPowMod(BigBuffer* pResult, BigBuffer* pBase, BigBuffer*
     BigBuffer* apPowers[3] = {pBase, pSquare, pCube};
     GrowToIndexNoZero(pAccumulator, 1);
     BigBuffer_At(pAccumulator, 0) = 1;
-    for (uint32_t i = pExponent->nCount - pExponent->nStartWord; i > 0; i--) {
+    for (uint32_t i = pExponent->nCount - pExponent->m_offset; i > 0; i--) {
         uint32_t dwExpWord = BigBuffer_Get(pExponent, i - 1);
         uint32_t nBits = 32;
-        if (i == pExponent->nCount - pExponent->nStartWord) {
+        if (i == pExponent->nCount - pExponent->m_offset) {
             while (dwExpWord < 0x40000000) {
                 dwExpWord <<= 2;
                 nBits -= 2;
@@ -371,7 +371,7 @@ SBIG_LOCAL void BigBufferPowMod(BigBuffer* pResult, BigBuffer* pBase, BigBuffer*
 SBIG_LOCAL void BigBufferShl(BigBuffer* pResult, BigBuffer* pSource, uint32_t nShiftBits) {
     uint32_t nWords = nShiftBits / 32;
     uint32_t nBits = nShiftBits % 32;
-    uint32_t nCount = pSource->nCount - pSource->nStartWord + nWords + 1;
+    uint32_t nCount = pSource->nCount - pSource->m_offset + nWords + 1;
     for (uint32_t i = nCount; i-- > 0;) {
         uint32_t nWord = i >= nWords ? BigBuffer_Get(pSource, i - nWords) << nBits : 0;
         if (i > nWords && nBits != 0) {
@@ -387,7 +387,7 @@ SBIG_LOCAL void BigBufferShl(BigBuffer* pResult, BigBuffer* pSource, uint32_t nS
 SBIG_LOCAL void BigBufferShr(BigBuffer* pResult, BigBuffer* pSrc, uint32_t nShiftBits) {
     uint32_t nWordShift = nShiftBits >> 5;
     uint32_t nSrcCount = pSrc->nCount;
-    int nSrcBase = pSrc->nStartWord;
+    int nSrcBase = pSrc->m_offset;
     uint32_t nIndex = nSrcBase + nWordShift;
     int i = 0;
     if (nIndex < nSrcCount) {
@@ -401,10 +401,10 @@ SBIG_LOCAL void BigBufferShr(BigBuffer* pResult, BigBuffer* pSrc, uint32_t nShif
                 }
                 dwWord = (dwUpper << (0x20U - byShift)) + dwWord;
             }
-            TSBaseArrayUiCopy(pResult, pResult->nStartWord + i, (uint32_t*)1);
-            pResult->pData[pResult->nStartWord + i] = dwWord;
+            TSBaseArrayUiCopy(pResult, pResult->m_offset + i, (uint32_t*)1);
+            pResult->pData[pResult->m_offset + i] = dwWord;
             nSrcCount = pSrc->nCount;
-            nSrcBase = pSrc->nStartWord;
+            nSrcBase = pSrc->m_offset;
             nIndex = i + 1 + nWordShift + nSrcBase;
             i++;
         } while ((uint32_t)(i + nWordShift + nSrcBase) < nSrcCount);
@@ -421,7 +421,7 @@ SBIG_LOCAL void BigBufferSquare(BigBuffer* pResult, BigBuffer* pInput, BigStack*
     }
     BigBufferSetZero(pArray);
     uint32_t nCount = pInput->nCount;
-    uint32_t nStart = pInput->nStartWord;
+    uint32_t nStart = pInput->m_offset;
     if (nStart < nCount) {
         uint32_t iOuter = 0;
         uint32_t nCarryHigh;
@@ -439,15 +439,15 @@ SBIG_LOCAL void BigBufferSquare(BigBuffer* pResult, BigBuffer* pInput, BigStack*
                 }
                 int iDest = iOuter + iInner;
                 uint64_t nProduct = (uint64_t)nWordInner * (uint64_t)nWordOuter;
-                TSBaseArrayUiCopy(pArray, pArray->nStartWord + iDest, (uint32_t*)1);
-                uint64_t nProductPlusOld = nProduct + (uint64_t)pArray->pData[pArray->nStartWord + iDest];
+                TSBaseArrayUiCopy(pArray, pArray->m_offset + iDest, (uint32_t*)1);
+                uint64_t nProductPlusOld = nProduct + (uint64_t)pArray->pData[pArray->m_offset + iDest];
                 if (iInner >= iOuter) {
                     nProduct = 0;
                 }
                 uint64_t nAddend = nProduct + nCarry;
-                TSBaseArrayUiCopy(pArray, pArray->nStartWord + iDest, (uint32_t*)1);
+                TSBaseArrayUiCopy(pArray, pArray->m_offset + iDest, (uint32_t*)1);
                 uint64_t nSum = nAddend + nProductPlusOld;
-                pArray->pData[iDest + pArray->nStartWord] = (uint32_t)nSum;
+                pArray->pData[iDest + pArray->m_offset] = (uint32_t)nSum;
                 nCarryHigh = (uint32_t)(nSum >> 32);
                 bool bOverflow = nSum < nAddend;
                 nCarry = (uint64_t)nCarryHigh | ((uint64_t)bOverflow << 32);
@@ -455,13 +455,13 @@ SBIG_LOCAL void BigBufferSquare(BigBuffer* pResult, BigBuffer* pInput, BigStack*
                     break;
                 }
                 nCount = pInput->nCount;
-                nStart = pInput->nStartWord;
+                nStart = pInput->m_offset;
                 iInner++;
             }
-            TSBaseArrayUiCopy(pArray, iInner + 1 + pArray->nStartWord + iOuter, (uint32_t*)1);
-            pArray->pData[pArray->nStartWord + iOuter + 1 + iInner] = nCarryHigh;
+            TSBaseArrayUiCopy(pArray, iInner + 1 + pArray->m_offset + iOuter, (uint32_t*)1);
+            pArray->pData[pArray->m_offset + iOuter + 1 + iInner] = nCarryHigh;
             nCount = pInput->nCount;
-            nStart = pInput->nStartWord;
+            nStart = pInput->m_offset;
             iOuter++;
         } while (nStart + iOuter < nCount);
     }
@@ -469,8 +469,8 @@ SBIG_LOCAL void BigBufferSquare(BigBuffer* pResult, BigBuffer* pInput, BigStack*
 }
 
 // 1.14d mac: 0000b731
-void Storm::Source::SBig::SBigSub(BigData* pResult, BigData* pBigA, BigData* pBigB) {
-    BigBufferSub(&pResult->tResult, &pBigA->tResult, &pBigB->tResult);
+void Storm::Source::SBig::SBigSub(BigData* a, BigData* b, BigData* c) {
+    BigBufferSub(&a->tResult, &b->tResult, &c->tResult);
 }
 
 // 1.14d mac: 0000b74d
@@ -486,17 +486,17 @@ SBIG_LOCAL void BigBufferSub(BigBuffer* pResult, BigBuffer* pLhs, BigBuffer* pRh
 }
 
 // 1.14d mac: 0000b819
-void Storm::Source::SBig::SBigToBinaryBuffer(BigData* pBigNum, void* pDest, uint32_t nMaxBytes, uint32_t* pnSize) {
-    pBigNum->tBytes.nCount = 0;
-    SBIG_ToBinaryAppend(&pBigNum->tBytes, &pBigNum->tResult);
-    if (pBigNum->tBytes.nCount < nMaxBytes) {
-        nMaxBytes = pBigNum->tBytes.nCount;
+void Storm::Source::SBig::SBigToBinaryBuffer(BigData* num, void* data, uint32_t maxBytes, uint32_t* bytes) {
+    num->tBytes.nCount = 0;
+    SBIG_ToBinaryAppend(&num->tBytes, &num->tResult);
+    if (num->tBytes.nCount < maxBytes) {
+        maxBytes = num->tBytes.nCount;
     }
-    if (0 < (int)nMaxBytes) {
-        memmove(pDest, pBigNum->tBytes.pData, nMaxBytes);
+    if (0 < (int)maxBytes) {
+        memmove(data, num->tBytes.pData, maxBytes);
     }
-    if (pnSize != NULL) {
-        *pnSize = nMaxBytes;
+    if (bytes != NULL) {
+        *bytes = maxBytes;
     }
 }
 
@@ -506,9 +506,9 @@ void TSGrowableArrayUcReserve(ByteArray* pArray, int nCount, int bRound);
 // The bytes of the number, least significant first; zero bytes of the top word are not
 // appended.
 SBIG_LOCAL void SBIG_ToBinaryAppend(ByteArray* pBytes, BigBuffer* pBig) {
-    for (uint32_t i = 0; i < (pBig->nCount - pBig->nStartWord) * 4; i++) {
+    for (uint32_t i = 0; i < (pBig->nCount - pBig->m_offset) * 4; i++) {
         uint32_t dwValue = BigBuffer_Get(pBig, i / 4) >> (8 * i & 0x18);
-        if (dwValue != 0 || i / 4 + 1 < pBig->nCount - pBig->nStartWord) {
+        if (dwValue != 0 || i / 4 + 1 < pBig->nCount - pBig->m_offset) {
             TSGrowableArrayUcReserve(pBytes, 1, 1);
             uint8_t* pByteData = pBytes->pData;
             uint32_t nUsed = pBytes->nCount;
@@ -521,9 +521,9 @@ SBIG_LOCAL void SBIG_ToBinaryAppend(ByteArray* pBytes, BigBuffer* pBig) {
 // 1.14d mac: 0000b92f
 // pQuotient = pDividend / divisor, the remainder to *pnRemainder; the divisor is 64 bits.
 SBIG_LOCAL void BigBufferDivUx(BigBuffer* pQuotient, uint32_t* pnRemainder, BigBuffer* pDividend, uint64_t nDivisor) {
-    GrowToIndexNoZero(pQuotient, pDividend->nCount - pDividend->nStartWord);
+    GrowToIndexNoZero(pQuotient, pDividend->nCount - pDividend->m_offset);
     uint64_t nData = 0;
-    uint32_t i = pDividend->nCount - pDividend->nStartWord;
+    uint32_t i = pDividend->nCount - pDividend->m_offset;
     while (i-- > 0) {
         nData = (nData << 32) + BigBuffer_Get(pDividend, i);
         BigBuffer_At(pQuotient, i) = (uint32_t)(nData / nDivisor);
@@ -583,9 +583,9 @@ void TSGrowableArrayUcReserve(ByteArray* pArray, int nCount, int bRound) {
 void TSBaseArray_Uc_ReallocData(ByteArray* pArray, uint32_t nNewMax) {
     uint8_t* pBlock = pArray->pData;
     pArray->nCapacity = nNewMax;
-    pArray->pData = (uint8_t*)SMemReAlloc(pBlock, nNewMax, "nothing", -2, 0x10);
+    pArray->pData = (uint8_t*)SMemReAlloc(pBlock, nNewMax, "nothing", SERR_LINECODE_OBJECT, 0x10);
     if (pArray->pData == NULL) {
-        pArray->pData = (uint8_t*)SMemAlloc(nNewMax, "nothing", -2, 0);
+        pArray->pData = (uint8_t*)SMemAlloc(nNewMax, "nothing", SERR_LINECODE_OBJECT, 0);
         if (pBlock != NULL) {
             uint32_t nKeep = pArray->nCount;
             if (nNewMax < nKeep) {
@@ -594,7 +594,7 @@ void TSBaseArray_Uc_ReallocData(ByteArray* pArray, uint32_t nNewMax) {
             for (uint32_t i = 0; i < nKeep; i++) {
                 new (&pArray->pData[i]) uint8_t(pBlock[i]);
             }
-            SMemFree(pBlock, "nothing", -2, 0);
+            SMemFree(pBlock, "nothing", SERR_LINECODE_OBJECT, 0);
         }
     }
 }
@@ -603,7 +603,7 @@ void TSGrowableArrayUiReserve(BigBuffer* pArray, int nCount, int bRound);
 
 // 1.14d mac: 0000bc46
 void GrowToIndexNoZero(BigBuffer* pBuffer, int32_t nIndex) {
-    uint32_t nNewCount = pBuffer->nStartWord + nIndex;
+    uint32_t nNewCount = pBuffer->m_offset + nIndex;
     if (pBuffer->nCount < nNewCount) {
         TSGrowableArrayUiReserve(pBuffer, nNewCount - pBuffer->nCount, 1);
     }
@@ -648,9 +648,9 @@ void TSGrowableArrayUiReserve(BigBuffer* pArray, int nCount, int bRound) {
 void TSBaseArray_Ui_ReallocData(BigBuffer* pArray, uint32_t nNewMax) {
     uint32_t* pBlock = pArray->pData;
     pArray->nCapacity = nNewMax;
-    pArray->pData = (uint32_t*)SMemReAlloc(pBlock, nNewMax * sizeof(uint32_t), "nothing", -2, 0x10);
+    pArray->pData = (uint32_t*)SMemReAlloc(pBlock, nNewMax * sizeof(uint32_t), "nothing", SERR_LINECODE_OBJECT, 0x10);
     if (pArray->pData == NULL) {
-        pArray->pData = (uint32_t*)SMemAlloc(nNewMax * sizeof(uint32_t), "nothing", -2, 0);
+        pArray->pData = (uint32_t*)SMemAlloc(nNewMax * sizeof(uint32_t), "nothing", SERR_LINECODE_OBJECT, 0);
         if (pBlock != NULL) {
             uint32_t nKeep = pArray->nCount;
             if (nNewMax < nKeep) {
@@ -659,7 +659,7 @@ void TSBaseArray_Ui_ReallocData(BigBuffer* pArray, uint32_t nNewMax) {
             for (uint32_t i = 0; i < nKeep; i++) {
                 new (&pArray->pData[i]) uint32_t(pBlock[i]);
             }
-            SMemFree(pBlock, "nothing", -2, 0);
+            SMemFree(pBlock, "nothing", SERR_LINECODE_OBJECT, 0);
         }
     }
 }
@@ -688,13 +688,13 @@ void TSBaseArrayUiCopy(BigBuffer* pArray, uint32_t nCount, uint32_t* pSrc) {
 // Drops the zero words at the top.
 void TrimLeadingZeros(BigBuffer* pBuffer) {
     uint32_t nCount = pBuffer->nCount;
-    uint32_t nStart = pBuffer->nStartWord;
+    uint32_t nStart = pBuffer->m_offset;
     while (nCount != nStart && pBuffer->pData[nCount - 1] == 0) {
         bool bWrapped = nCount == 0;
         nCount--;
         if (bWrapped) {
             TSGrowableArrayUiReserve(pBuffer, -1, 1);
-            nStart = pBuffer->nStartWord;
+            nStart = pBuffer->m_offset;
         }
         pBuffer->nCount = nCount;
     }
@@ -703,7 +703,7 @@ void TrimLeadingZeros(BigBuffer* pBuffer) {
 // 1.14d mac: 0000be84
 // The number is zero: no words past the start.
 void BigBufferSetZero(BigBuffer* pBuffer) {
-    uint32_t nStart = pBuffer->nStartWord;
+    uint32_t nStart = pBuffer->m_offset;
     if (pBuffer->nCount < nStart) {
         TSGrowableArrayUiReserve(pBuffer, nStart - pBuffer->nCount, 1);
     }
@@ -719,7 +719,7 @@ void BigBufferGetWord(BigStack* pStack, BigBuffer* pDest, BigBuffer* pSource) {
     if (pDest != pSource) {
         TSFixedArray_Ui_Set(pDest, pSource->nCount, pSource->pData);
         pDest->nGrowStep = pSource->nGrowStep;
-        pDest->nStartWord = pSource->nStartWord;
+        pDest->m_offset = pSource->m_offset;
         pStack->nDepth = pStack->nDepth - 1;
     }
 }
@@ -737,7 +737,7 @@ void TSFixedArray_Ui_Set(BigBuffer* pArray, uint32_t nCount, const uint32_t* pSr
 void TSFixedArrayUiReallocData(BigBuffer* pArray, int nCount) {
     pArray->nCapacity = nCount;
     if (pArray->pData != NULL || nCount != 0) {
-        pArray->pData = (uint32_t*)SMemReAlloc(pArray->pData, nCount * sizeof(uint32_t), "nothing", -2, 0);
+        pArray->pData = (uint32_t*)SMemReAlloc(pArray->pData, nCount * sizeof(uint32_t), "nothing", SERR_LINECODE_OBJECT, 0);
     }
 }
 
