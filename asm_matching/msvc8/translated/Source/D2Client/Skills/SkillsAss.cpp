@@ -28,20 +28,20 @@
 namespace D2Client { namespace SKILLS { namespace SkillsAss {
 
 // 1.14d mac: 00085ae9
-BOOL __fastcall CltStFuncCheckTargetLivingAndOutOfTown(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2UnitStrc* pUnit_00 = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
+BOOL __fastcall CltStFuncCheckTargetLivingAndOutOfTown(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+    ::UNIT* pUnit_00 = UNIT::CUnit::UnitGetEnemy(pUnit);
     if (!pUnit_00) {
       return 0;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
-    BOOL bIsInTown = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    BOOL bIsInTown = D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(pRoom);
     if (bIsInTown) {
       return 0;
     }
 
     pRoom = D2Common::Units::UnitGetRoom(pUnit_00);
-    bIsInTown = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom);
+    bIsInTown = D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(pRoom);
     if (!bIsInTown && UnitGetType(pUnit_00) <= UNIT_MONSTER) {
       uint32_t bCanInteract;
       bCanInteract = UNIT::CUnit::CanInteractWith(pUnit, pUnit_00);
@@ -52,14 +52,14 @@ BOOL __fastcall CltStFuncCheckTargetLivingAndOutOfTown(D2UnitStrc * pUnit, eD2Sk
 }
 
 // 1.14d mac: 00085b50
-BOOL __fastcall CltDoFuncAssMeleeTargetValidate(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CltDoFuncAssMeleeTargetValidate(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     // The target check as the original expands it here: a result flag set from a switch on the
     // target's type.
     // codegen-chosen: the expanded target check written in place with a result flag and a switch
     BOOL bValid = 0;
-    D2UnitStrc* pTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
-    if (pTarget && !D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(D2Common::Units::UnitGetRoom(pUnit)) && !D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(D2Common::Units::UnitGetRoom(pTarget))) {
-      switch ((int32_t)pTarget->eUnitType) {
+    ::UNIT* pTarget = UNIT::CUnit::UnitGetEnemy(pUnit);
+    if (pTarget && !D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(D2Common::Units::UnitGetRoom(pUnit)) && !D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(D2Common::Units::UnitGetRoom(pTarget))) {
+      switch ((int32_t)pTarget->eType) {
         case UNIT_PLAYER:
         case UNIT_MONSTER:
           bValid = UNIT::CUnit::CanInteractWith(pUnit, pTarget);
@@ -78,13 +78,13 @@ BOOL __fastcall CltDoFuncAssMeleeTargetValidate(D2UnitStrc * pUnit, eD2Skills eS
 }
 
 // 1.14d mac: 00085b80
-BOOL __fastcall CltStFuncSetParam1FromCalc(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+BOOL __fastcall CltStFuncSetParam1FromCalc(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return 0;
     }
 
-    D2UnitStrc* pTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
+    ::UNIT* pTarget = UNIT::CUnit::UnitGetEnemy(pUnit);
     D2SkillStrc* pSkill = D2Common::Units::GetCurrentSkill(pUnit);
     if (!pSkill) {
       return 0;
@@ -100,13 +100,13 @@ BOOL __fastcall CltStFuncSetParam1FromCalc(D2UnitStrc * pUnit, eD2Skills eSkill,
 }
 
 // 1.14d mac: 00085c30
-BOOL __fastcall CltDoFuncAssBladeDecrementCharge(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CltDoFuncAssBladeDecrementCharge(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillStrc* pSkill = D2Common::Units::GetCurrentSkill(pUnit);
     if (!pSkill) {
       return 0;
     }
 
-    D2UnitStrc* pTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
+    ::UNIT* pTarget = UNIT::CUnit::UnitGetEnemy(pUnit);
     if (!pTarget) {
       return 0;
     }
@@ -122,23 +122,23 @@ BOOL __fastcall CltDoFuncAssBladeDecrementCharge(D2UnitStrc * pUnit, eD2Skills e
 }
 
 // 1.14d mac: 00085c90
-int32_t __fastcall GetCltMissileByAuraLevel(D2UnitStrc * pUnit, int32_t nSkillId) {
-    D2SkillsTxt* pSkillTxt = nSkillId >= 0 && nSkillId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
+int32_t __fastcall GetCltMissileByAuraLevel(::UNIT * pUnit, int32_t nSkillId) {
+    D2SkillsTxt* pSkillTxt = nSkillId >= 0 && nSkillId < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
     if (!pSkillTxt) {
       return -1;
     }
-    if (!(pSkillTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2])) {
+    if (!(pSkillTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gdwBitMasks[2])) {
       return (int)pSkillTxt->cltmissile[1];
     }
 
-    short int sAuraState = pSkillTxt->aurastate;
-    if (!(sAuraState >= 0 && (int)sAuraState < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize && pSkillTxt->aurastat[0] >= 0 && (int)pSkillTxt->aurastat[0] < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize)) {
+    short int sAuraState = pSkillTxt->wAuraState;
+    if (!(sAuraState >= 0 && (int)sAuraState < D2Common::ITEMS::Items::sgptDataTable->nStates && pSkillTxt->wAuraStat[0] >= 0 && (int)pSkillTxt->wAuraStat[0] < D2Common::ITEMS::Items::sgptDataTable->nNumStats)) {
       return (int)pSkillTxt->cltmissile[1];
     }
 
     D2StatListExStrc* pStatListEx = D2Common::Stats::StatsEx::GetStatsByState(pUnit, (int)sAuraState);
     if (pStatListEx) {
-      int nAuraStatVal = D2Common::Stats::StatsEx::GetBaseStatValue(pStatListEx, (int)pSkillTxt->aurastat[0], 0);
+      int nAuraStatVal = D2Common::Stats::StatsEx::GetBaseStatValue(pStatListEx, (int)pSkillTxt->wAuraStat[0], 0);
       return (int)pSkillTxt->cltmissile[min(max(nAuraStatVal, 1), 3)]; // steer-ok: windef.h min/max macros
     }
 
@@ -147,23 +147,23 @@ int32_t __fastcall GetCltMissileByAuraLevel(D2UnitStrc * pUnit, int32_t nSkillId
 
 // Assassin skill helper: returns the appropriate progressive-calc value (prgcalc[0..2]) for a charge-up/aura skill based on the current aura level stored in the active state's aurastat[0]. If the skill is not an aura (flags bit 2 clear) or the state is absent, falls back to prgcalc[0].
 // 1.14d mac: 00085d6e
-uint32_t __fastcall GetPrgCalcByAuraLevel(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+uint32_t __fastcall GetPrgCalcByAuraLevel(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return 0;
     }
-    if (!(pSkillTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2])) {
+    if (!(pSkillTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gdwBitMasks[2])) {
       return D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->prgcalc[0], eSkill, nSkillLvl);
     }
 
-    short int sAuraState = pSkillTxt->aurastate;
-    if (sAuraState < 0 || (int)sAuraState >= D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) {
+    short int sAuraState = pSkillTxt->wAuraState;
+    if (sAuraState < 0 || (int)sAuraState >= D2Common::ITEMS::Items::sgptDataTable->nStates) {
       return D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->prgcalc[0], eSkill, nSkillLvl);
     }
-    if (pSkillTxt->aurastat[0] >= 0 && (int)pSkillTxt->aurastat[0] < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+    if (pSkillTxt->wAuraStat[0] >= 0 && (int)pSkillTxt->wAuraStat[0] < D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
       D2StatListExStrc* pStatListEx = D2Common::Stats::StatsEx::GetStatsByState(pUnit, (int)sAuraState);
       if (pStatListEx) {
-        int nAuraStat = D2Common::Stats::StatsEx::GetBaseStatValue(pStatListEx, (int)pSkillTxt->aurastat[0], 0);
+        int nAuraStat = D2Common::Stats::StatsEx::GetBaseStatValue(pStatListEx, (int)pSkillTxt->wAuraStat[0], 0);
         return D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->prgcalc[min(max(nAuraStat, 1), 3) - 1], eSkill, nSkillLvl); // steer-ok: windef.h min/max macros
       }
     }
@@ -172,8 +172,8 @@ uint32_t __fastcall GetPrgCalcByAuraLevel(D2UnitStrc * pUnit, eD2Skills eSkill, 
 }
 
 // 1.14d mac: 00085e98
-BOOL __fastcall CltDoFuncAssAuraLevelSpawnMissileRandom(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+BOOL __fastcall CltDoFuncAssAuraLevelSpawnMissileRandom(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return 0;
     }
@@ -197,13 +197,13 @@ BOOL __fastcall CltDoFuncAssAuraLevelSpawnMissileRandom(D2UnitStrc * pUnit, eD2S
 }
 
 // 1.14d mac: 00085f79
-BOOL __fastcall CltStFuncCheckAuraStateInactive(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CltStFuncCheckAuraStateInactive(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     short int sAuraState;
-    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (pSkillsTxt) {
       BOOL eState;
-      sAuraState = pSkillsTxt->aurastate;
-      if (sAuraState >= 0 && (int)sAuraState < D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) {
+      sAuraState = pSkillsTxt->wAuraState;
+      if (sAuraState >= 0 && (int)sAuraState < D2Common::ITEMS::Items::sgptDataTable->nStates) {
         eState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, (int)sAuraState);
         return (uint32_t)!eState;
       }
@@ -212,17 +212,17 @@ BOOL __fastcall CltStFuncCheckAuraStateInactive(D2UnitStrc * pUnit, eD2Skills eS
     return 0;
 }
 
-// Client-side function that initialises or refreshes the Assassin charge-up state (STATE_inferno) on a unit. On first charge: plays the skill's progress overlay and sound, allocates a permanent stat list, attaches it with SkillsAssStatExpireCallbackClearState as the expire callback, and sets STATE_inferno. On subsequent charges: advances the sequence frame (seqinput - 1), resets the frame counter to 0x800, and refreshes the stat list timeout to 7 frames. Returns 1 on success, 0 if the skill txt entry is missing or alloc fails.
+// Client-side function that initialises or refreshes the Assassin charge-up state (UNIT_STATE_INFERNO) on a unit. On first charge: plays the skill's progress overlay and sound, allocates a permanent stat list, attaches it with SkillsAssStatExpireCallbackClearState as the expire callback, and sets UNIT_STATE_INFERNO. On subsequent charges: advances the sequence frame (seqinput - 1), resets the frame counter to 0x800, and refreshes the stat list timeout to 7 frames. Returns 1 on success, 0 if the skill txt entry is missing or alloc fails.
 // 1.14d mac: 00085fe4
-BOOL __fastcall CltSetChargeUpState(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nUnused) {
+BOOL __fastcall CltSetChargeUpState(::UNIT * pUnit, eD2Skills eSkill, int32_t nUnused) {
     D2SkillStrc* pSkill;
     short int nPrgOverlay;
-    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return 0;
     }
 
-    BOOL eState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_inferno);
+    BOOL eState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_INFERNO);
     if (!eState) {
       nPrgOverlay = pSkillTxt->prgoverlay;
       if (nPrgOverlay > 0 && (int)nPrgOverlay < D2Common::ITEMS::Items::sgptDataTable->nTxtOverlaySize) {
@@ -233,9 +233,9 @@ BOOL __fastcall CltSetChargeUpState(D2UnitStrc * pUnit, eD2Skills eSkill, int32_
       }
     }
 
-    D2StatListExStrc* pStatListEx = D2Common::Stats::StatsEx::GetStatsByState(pUnit, STATE_inferno);
+    D2StatListExStrc* pStatListEx = D2Common::Stats::StatsEx::GetStatsByState(pUnit, UNIT_STATE_INFERNO);
     if (!pStatListEx) {
-      pStatListEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(nullptr, 2, 0x14, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
+      pStatListEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(nullptr, 2, 0x14, !pUnit ? NUM_UNITTYPE : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
       if (!pStatListEx) {
         return 0;
       }
@@ -248,8 +248,8 @@ BOOL __fastcall CltSetChargeUpState(D2UnitStrc * pUnit, eD2Skills eSkill, int32_
       D2Common::Skills::SetParam1(pSkill, 0);
       D2Common::Stats::StatsEx::AttachStatListToUnit(pUnit, pStatListEx, 1);
       D2Common::Stats::StatsEx::SetExpireFunc(pStatListEx, SkillsAssStatExpireCallbackClearState);
-      D2Common::Stats::StatsEx::SetState(pStatListEx, STATE_inferno);
-      D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_inferno, 1);
+      D2Common::Stats::StatsEx::SetState(pStatListEx, UNIT_STATE_INFERNO);
+      D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_INFERNO, 1);
     } else {
       D2Common::Units::SetSequenceFrame(pUnit, pSkillTxt->seqinput - 1);
       pUnit->nFrameCount = 0x800;
@@ -260,14 +260,14 @@ BOOL __fastcall CltSetChargeUpState(D2UnitStrc * pUnit, eD2Skills eSkill, int32_
 }
 
 // 1.14d mac: 00086212
-BOOL __fastcall CltStFuncSetChargeUpState(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CltStFuncSetChargeUpState(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     BOOL bResult = CltSetChargeUpState(pUnit, eSkill, nSkillLvl);
     return bResult;
 }
 
 // Client-side DoFunc for the Assassin charge-up aura level skill. Clears UNITFLAG_SKSRVDOFUNC, resolves the aura-level missile via GetCltMissileByAuraLevel, and if the charge counter (skill param1) is zero spawns a client missile at the unit's position with a shifted particle effect. Decrements the charge counter via SetParam1; advances the unit sequence frame if the inferno state is active.
 // 1.14d mac: 0008622f
-BOOL __fastcall CltDoFuncAssAuraLevelSpawnMissileCharge(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CltDoFuncAssAuraLevelSpawnMissileCharge(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillArgStrc sSkillArg;
     D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
     if (!pSkillTxt) {
@@ -304,13 +304,13 @@ BOOL __fastcall CltDoFuncAssAuraLevelSpawnMissileCharge(D2UnitStrc * pUnit, eD2S
       memset(&sSkillArg, 0, sizeof(sSkillArg));
       sSkillArg.nFlags = 0x20;
       sSkillArg.pOwner = pUnit;
-      sSkillArg.pMissile = pUnit;
+      sSkillArg.hSpawnLocation = pUnit;
       sSkillArg.nMissileTxtNo = (eMissilesId)nMissile;
       sSkillArg.eSkillNo = eSkill;
       sSkillArg.nSkillLevel = nSkillLvl;
       sSkillArg.nUnitX = nTargetX;
       sSkillArg.nUnitY = nTargetY;
-      D2UnitStrc* pMissile = UNIT::Missile::CreateMissile(&sSkillArg);
+      ::UNIT* pMissile = UNIT::Missile::CreateMissile(&sSkillArg);
       if (pMissile) {
         Engine::Particle::SetPosVectorShifted(pMissile, 0, 0, 0xf);
       }
@@ -320,7 +320,7 @@ BOOL __fastcall CltDoFuncAssAuraLevelSpawnMissileCharge(D2UnitStrc * pUnit, eD2S
       D2Common::Skills::SetParam1(pSkill, nChargeCount - 1);
     }
 
-    if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_inferno)) {
+    if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_INFERNO)) {
       D2Common::Units::SetSequenceFrame(pUnit, pSkillTxt->seqinput - 1);
       pUnit->nFrameCount = 0x800;
     }
@@ -329,8 +329,8 @@ BOOL __fastcall CltDoFuncAssAuraLevelSpawnMissileCharge(D2UnitStrc * pUnit, eD2S
 }
 
 // 1.14d mac: 000863c2
-BOOL __fastcall CltStFuncAllocStatListByParam3(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+BOOL __fastcall CltStFuncAllocStatListByParam3(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxt) {
       Skills::CltAllocStatListForSkill(pUnit, 0);
     } else {
@@ -341,13 +341,13 @@ BOOL __fastcall CltStFuncAllocStatListByParam3(D2UnitStrc * pUnit, eD2Skills eSk
 }
 
 // 1.14d mac: 0008641b
-BOOL __fastcall CltDoFuncAssAuraLevelCastAttackTarget(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2UnitStrc* pTargetUnit = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
+BOOL __fastcall CltDoFuncAssAuraLevelCastAttackTarget(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+    ::UNIT* pTargetUnit = UNIT::CUnit::UnitGetEnemy(pUnit);
     if (!pTargetUnit) {
       return 0;
     }
 
-    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxt) {
       return 0;
     }
@@ -367,16 +367,16 @@ BOOL __fastcall CltDoFuncAssAuraLevelCastAttackTarget(D2UnitStrc * pUnit, eD2Ski
 
 // Assassin skill client do-func: spawns a client-side stream missile for a charge-up aura. Resolves caster coordinates, computes aura range via aurarangecalc, creates a missile from cltmissilea at the caster's position, then configures it with the stream-missile type (cltmissileb) and calculated range.
 // 1.14d mac: 000864a9
-BOOL __fastcall CltDoFuncAssAuraLevelStreamMissile(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CltDoFuncAssAuraLevelStreamMissile(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillArgStrc sSkillArg;
     int nPosY;
     int nPosX;
-    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return 0;
     }
 
-    D2UnitStrc* pOwnerUnit = pUnit;
+    ::UNIT* pOwnerUnit = pUnit;
     BOOL bHasCoords = Skills::GetCooordinates(pUnit, &nPosX, &nPosY);
     if (!bHasCoords) {
       return 0;
@@ -399,7 +399,7 @@ BOOL __fastcall CltDoFuncAssAuraLevelStreamMissile(D2UnitStrc * pUnit, eD2Skills
     sSkillArg.nMissileTxtNo = (int)sCltMissileA;
     sSkillArg.eSkillNo = eSkill;
     sSkillArg.nSkillLevel = nSkillLvl;
-    D2UnitStrc* pMissileUnit = UNIT::Missile::CreateMissile(&sSkillArg);
+    ::UNIT* pMissileUnit = UNIT::Missile::CreateMissile(&sSkillArg);
     if (pMissileUnit) {
       D2Common::Units::Missile::SetStreamMissile(pMissileUnit, (int)pSkillTxt->cltmissile[2]);
       D2Common::Units::Missile::SetStreamRange(pMissileUnit, (int16_t)nAuraRange);

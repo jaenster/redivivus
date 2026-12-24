@@ -8,6 +8,7 @@
 
 #include "Source/D2Game/Quests/A2Q1.h"
 #include "Source/D2Game/Quests/A2Q2.h"
+#include "Source/D2Headers/D2OriginalModes.h"
 
 #include <algorithm>
 
@@ -178,7 +179,7 @@ TEST_CASE("quests: A2Q2 picking up and dropping staff pieces sets the journal st
     D2QuestDataStrc * pQuest = Quest(pGame, QUESTINT_TheHoradricStaff);
     D2BitBufferStrc * pRecord = Record(tPlayer);
     auto Pick = [&](const char * szCode) {
-        D2UnitStrc * pItem = d2game_items::NewItem(szCode);
+        UNIT * pItem = d2game_items::NewItem(szCode);
         REQUIRE(pItem != nullptr);
         pQuest->nStateFlagPrev = 0x22;
         D2QuestArgStrc tArg = MakeArg(pGame, 4, tPlayer.pUnit, pItem);
@@ -187,7 +188,7 @@ TEST_CASE("quests: A2Q2 picking up and dropping staff pieces sets the journal st
         return pQuest->nStateFlagPrev;
     };
     auto Drop = [&](const char * szCode) {
-        D2UnitStrc * pItem = d2game_items::NewItem(szCode);
+        UNIT * pItem = d2game_items::NewItem(szCode);
         REQUIRE(pItem != nullptr);
         D2QuestArgStrc tArg = MakeArg(pGame, 5, tPlayer.pUnit, pItem);
         A2Q2::ItemDroppedCallback(pQuest, &tArg);
@@ -318,12 +319,12 @@ TEST_CASE("quests: A2Q2 the quest chests drop one piece per player who needs it 
         std::vector<uint32_t> aBase = D2GamePlayersTest::UnitGuids(pGame, UNIT_ITEM);
         ScopedObject tChest(tPlayer, 0x40);
         REQUIRE(tChest.Get() != nullptr);
-        D2Common::Units::ChangeAnimMode(tChest.Get(), 0);
+        D2Common::Units::ChangeAnimMode(tChest.Get(), OBJECT_MODE_NEUTRAL);
         D2ObjectOperateFnArg tOp;
         memset(&tOp, 0, sizeof(tOp));
         tOp.sArg.pGame = pGame;
-        tOp.sArg.pVictim = tChest.Get();
-        tOp.pAttacker = tPlayer.pUnit;
+        tOp.sArg.hObject = tChest.Get();
+        tOp.hPlayer = tPlayer.pUnit;
         tOp.pSeed = &tChest.Get()->sSeed;
         tOp.nObjectClassId = UnitGetClass(tChest.Get());
         CHECK(c.fpOperate(&tOp) == 0);
@@ -332,7 +333,7 @@ TEST_CASE("quests: A2Q2 the quest chests drop one piece per player who needs it 
         CHECK(CountNewItems(pGame, aBase, c.dwCode) == 1);
         CHECK(CountNewItems(pGame, aBase, kGold) >= 5);
         const std::vector<uint32_t> aAfter = D2GamePlayersTest::UnitGuids(pGame, UNIT_ITEM);
-        CHECK(UnitGetMode(tChest.Get()) != 0);
+        CHECK(UnitGetMode(tChest.Get()) != OBJECT_MODE_NEUTRAL);
         CHECK(c.fpOperate(&tOp) == 0);
         CHECK(D2GamePlayersTest::UnitGuids(pGame, UNIT_ITEM).size() == aAfter.size());
         D2GamePlayersTest::RemoveGroundItemsExcept(pGame, aBefore);
@@ -353,7 +354,7 @@ TEST_CASE("quests: A2Q2 the journal shows the staff progress from the carried pi
     D2QuestDataStrc * pQuest = Quest(pGame, QUESTINT_TheHoradricStaff);
     D2QuestDataA2Q2Strc * pBlock = pQuest->pQuestSpecificData.pA2Q2;
     D2BitBufferStrc * pRecord = Record(tPlayer);
-    D2BitBufferStrc * pFlags = pGame->pQuestControl->pQuestFlags;
+    D2BitBufferStrc * pFlags = pGame->hsQuestList->pQuestFlags;
     auto Status = [&]() {
         uint8_t n = 0x77;
         CHECK(A2Q2::StatusFilter(pQuest, tPlayer.pUnit, pFlags, pRecord, &n));
@@ -466,7 +467,7 @@ TEST_CASE("quests: A2Q2 the cube assembly and the join and drop callbacks keep t
     // With all items accounted for and all three pieces in the game, the Seven Tombs placement flag
     // clears.
     pBlock->bAllItemsAccountedFor = true;
-    pTombs->bIsNotIntroduction = 1;
+    pTombs->bInThisGame = 1;
     pTombsBlock->bStaffInserted = 0;
     pTombsBlock->bIzualLocationSet = 1;
     A2Q2::PlayerJoinedGameCallback(pQuest, &tJoin);
@@ -527,7 +528,7 @@ TEST_CASE("quests: A2Q2 the cube assembly and the join and drop callbacks keep t
     pTombsBlock->bPortalCreated = 1;
     A2Q2::PlayerStartedGameCallback(pQuest, &tStart);
     pTombsBlock->bPortalCreated = 0;
-    pTombs->bIsNotIntroduction = 0;
+    pTombs->bInThisGame = 0;
     A2Q2::PlayerStartedGameCallback(pQuest, &tStart);
     CHECK(Has(pRecord, QUEST_TheHoradricStaff, QUESTSTATE_Step0x06));
 }
@@ -543,14 +544,14 @@ TEST_CASE("quests: A2Q2 a player leaving with the last staff piece raises the st
     D2QuestDataStrc * pTombs = Quest(pGame, QUESTINT_TheSevenTombs);
     D2QuestDataA2Q6Strc * pTombsBlock = pTombs->pQuestSpecificData.pA2Q6;
     auto Dropped = [&](const char * szCode) {
-        D2UnitStrc * pItem = d2game_items::NewItem(szCode);
+        UNIT * pItem = d2game_items::NewItem(szCode);
         REQUIRE(pItem != nullptr);
         D2QuestArgStrc tArg = MakeArg(pGame, 9, tPlayer.pUnit, pItem);
         A2Q2::PlayerDroppedWithQuestItemCallback(pQuest, &tArg);
         d2game_items::FreeItem(pItem);
     };
     memset(pBlock, 0, sizeof(*pBlock));
-    pTombs->bIsNotIntroduction = 1;
+    pTombs->bInThisGame = 1;
     pTombsBlock->bStaffInserted = 0;
     pTombsBlock->bIzualLocationSet = 0;
 
@@ -608,9 +609,9 @@ TEST_CASE("quests: A2Q2 Radament's AI tick in the sewers moves Radament's Lair t
     D2BitBufferStrc * pRecord = Record(tPlayer);
 
     // IsRadamentCompleted: closed -> true; live -> state 5.
-    pRada->bIsNotIntroduction = 0;
+    pRada->bInThisGame = 0;
     CHECK(A2Q2::IsRadamentCompleted(pGame));
-    pRada->bIsNotIntroduction = 1;
+    pRada->bInThisGame = 1;
     pRada->nStateFlag = 4;
     CHECK_FALSE(A2Q2::IsRadamentCompleted(pGame));
     pRada->nStateFlag = 5;
@@ -621,10 +622,10 @@ TEST_CASE("quests: A2Q2 Radament's AI tick in the sewers moves Radament's Lair t
     REQUIRE(tTown.Get() != nullptr);
     pRada->nStateFlag = 2;
     pRada->nStateFlagPrev = 1;
-    pRada->sStateFunctions.fpQuestStateHandler[2] = A2Q1::NpcDeactivateCallback;
+    pRada->sStateFunctions.pCallback[2] = A2Q1::NpcDeactivateCallback;
     A2Q2::AICallbackGreaterMummy(pGame, tTown.Get());
     CHECK(pRada->nStateFlag == 2);
-    CHECK(pRada->sStateFunctions.fpQuestStateHandler[2] == A2Q1::NpcDeactivateCallback);
+    CHECK(pRada->sStateFunctions.pCallback[2] == A2Q1::NpcDeactivateCallback);
 
     // In the sewers: slot 2 unhooked, state 3, prev 2 (first time notified), and UpdateQuestRecord
     // (state 3, prev 2) gives the player Step0x04.
@@ -634,15 +635,15 @@ TEST_CASE("quests: A2Q2 Radament's AI tick in the sewers moves Radament's Lair t
     REQUIRE(tRadament.Get() != nullptr);
     pRada->pQuestSpecificData.pA2Q1->bRadamentCompleteNotified = 0;
     A2Q2::AICallbackGreaterMummy(pGame, tRadament.Get());
-    CHECK(pRada->sStateFunctions.fpQuestStateHandler[2] == nullptr);
+    CHECK(pRada->sStateFunctions.pCallback[2] == nullptr);
     CHECK(pRada->nStateFlag == 3);
     CHECK(pRada->nStateFlagPrev == 2);
     CHECK(pRada->pQuestSpecificData.pA2Q1->bRadamentCompleteNotified == 1);
     CHECK(Has(pRecord, QUEST_RadamentsLair, QUESTSTATE_Step0x04));
     // Already at state 3 with prev 2: no more ticks.
-    pRada->sStateFunctions.fpQuestStateHandler[2] = A2Q1::NpcDeactivateCallback;
+    pRada->sStateFunctions.pCallback[2] = A2Q1::NpcDeactivateCallback;
     A2Q2::AICallbackGreaterMummy(pGame, tRadament.Get());
-    CHECK(pRada->sStateFunctions.fpQuestStateHandler[2] == A2Q1::NpcDeactivateCallback);
+    CHECK(pRada->sStateFunctions.pCallback[2] == A2Q1::NpcDeactivateCallback);
     // State 3 with prev 1: prev 2 again, but no new broadcast once notified.
     pRada->nStateFlagPrev = 1;
     A2Q2::AICallbackGreaterMummy(pGame, tRadament.Get());

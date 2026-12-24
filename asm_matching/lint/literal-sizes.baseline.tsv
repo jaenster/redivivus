@@ -272,7 +272,7 @@
 5	Source/Storm/Source/SFile.cpp
 2	Source/Storm/Source/SMem.cpp
 4	Source/Storm/Source/SSTR.cpp
-2	Source/StormMac/SOURCE/unknown_sha1.cpp
+2	Source/StormMac/SOURCE/Sha1.cpp
 2	Source/StormMac/Win32Mac/Source/Win32/Win32MacSockets.h
 8	Source/StormMac/Win32Mac/Source/Win32/Win32_DirectSound.cpp
 1	Source/StormMac/Win32Mac/Source/Win32/Win32_Files.cpp

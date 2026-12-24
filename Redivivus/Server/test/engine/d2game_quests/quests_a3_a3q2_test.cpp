@@ -7,6 +7,8 @@
 #include "Redivivus/Server/test/engine/d2game_quests/quests_a3_fixture.h"
 
 #include "Source/D2Game/Quests/A3Q2.h"
+#include "Source/D2Headers/D2OriginalLimits.h"
+#include "Source/D2Headers/D2OriginalModes.h"
 
 using namespace D2GamePlayersQuestTest;
 using namespace d2game_quests_a3;
@@ -47,7 +49,7 @@ TEST_CASE("quests: A3Q2 Cain's relic lines write their record steps") {
     CHECK(pQuest->nStateFlag == 2);
     CHECK(Has(pRecord, QUEST_KhalimsWill, QUESTSTATE_Step0x02));
     CHECK(pQuest->pQuestSpecificData.pA3Q2->bQuestCompleted == 1);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[2] == A3Q2::NpcDeactivateCallback);
+    CHECK(pQuest->sStateFunctions.pCallback[2] == A3Q2::NpcDeactivateCallback);
     // The relic lines: 0x221 -> 3, 0x220 -> 6, 0x222 -> 4, 0x223 -> 5, 0x224 -> 7.
     const struct { uint16_t nMsg; eD2QuestState eStep; } aLines[] = {
         {0x221, QUESTSTATE_Step0x03}, {0x220, QUESTSTATE_Step0x06}, {0x222, QUESTSTATE_Step0x04},
@@ -74,7 +76,7 @@ TEST_CASE("quests: A3Q2 Cain's relic lines write their record steps") {
     tPlayer.Drain();
     A3Q2::NpcDeactivateCallback(pQuest, &tDeact);
     CHECK(pQuest->nStateFlagPrev == 1);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[2] == nullptr);
+    CHECK(pQuest->sStateFunctions.pCallback[2] == nullptr);
     // PlayerNotifyKhalimsWill sent the unfinished player the 0x5D of internal 16.
     CHECK(HasQuestState(tPlayer.Drain(), QUESTINT_KhalimsWill));
     // A finished player is not notified.
@@ -94,7 +96,7 @@ TEST_CASE("quests: A3Q2 level change, sequence filter, rejoin and InitData") {
     D2QuestDataA3Q2Strc * pBlock = pQuest->pQuestSpecificData.pA3Q2;
     D2BitBufferStrc * pRecord = Record(tPlayer);
     // ChangedLevelCallback: entering 0x4d (Great Marsh, level 77) below state 3 -> 1.
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 0;
     D2QuestArgStrc tLevel = MakeLevelArg(tPlayer.pGame, tPlayer.pUnit, 0x4c, 0x4d);
     A3Q2::ChangedLevelCallback(pQuest, &tLevel);
@@ -113,7 +115,7 @@ TEST_CASE("quests: A3Q2 level change, sequence filter, rejoin and InitData") {
     // Finished: chains to internal 15 (Lam Esen), whose filter is true while it is live.
     D2QuestDataStrc * pNext = Quest(tPlayer.pGame, QUESTINT_LamEsensTome);
     CHECK(pQuest->nSequenceQuestId == QUESTINT_LamEsensTome);
-    pNext->bIsNotIntroduction = 1;
+    pNext->bInThisGame = 1;
     pNext->nStateFlag = 1;
     pQuest->nStateFlag = 5;
     CHECK(A3Q2::SequenceFilter(pQuest));
@@ -149,13 +151,13 @@ TEST_CASE("quests: A3Q2 level change, sequence filter, rejoin and InitData") {
     A3Q2::PlayerLeavesGameCallback(pQuest, &tLeave);
     A3Q2::PlayerLeavesGameCallback2(pQuest, &tLeave);
     A3Q2::InitData(pQuest);
-    CHECK(pQuest->nQuestIdReal == QUEST_KhalimsWill);
+    CHECK(pQuest->eFilter == QUEST_KhalimsWill);
     CHECK(pQuest->nStateFlagPrev == 1);
     CHECK(pQuest->nSequenceQuestId == QUEST_AbleGoToAct3);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[4] == A3Q2::ItemPickedUpCallback);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[3] == A3Q2::ChangedLevelCallback);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[10] == A3Q2::PlayerLeavesGameCallback);
-    CHECK(pQuest->fpStatusFilter == A3Q2::StatusFilter);
+    CHECK(pQuest->sStateFunctions.pCallback[4] == A3Q2::ItemPickedUpCallback);
+    CHECK(pQuest->sStateFunctions.pCallback[QUESTCALLBACK_CHANGEDLEVEL] == A3Q2::ChangedLevelCallback);
+    CHECK(pQuest->sStateFunctions.pCallback[10] == A3Q2::PlayerLeavesGameCallback);
+    CHECK(pQuest->pStatusFilter == A3Q2::StatusFilter);
     REQUIRE(pQuest->pQuestSpecificData.pA3Q2 != nullptr);
     CHECK(pQuest->pQuestSpecificData.pA3Q2->nSewerStairsUpdateMode == 0);
 }
@@ -169,7 +171,7 @@ TEST_CASE("quests: A3Q2 picking up a relic tells the client which part is still 
     D2QuestDataStrc * pQuest = Khalim(tPlayer);
     D2BitBufferStrc * pRecord = Record(tPlayer);
     // Act III not open: nothing is sent.
-    D2UnitStrc * pFlail = GiveQuestItem(tPlayer, kFlail);
+    UNIT * pFlail = GiveQuestItem(tPlayer, kFlail);
     REQUIRE(pFlail != nullptr);
     D2QuestArgStrc tArg = MakeArg(tPlayer.pGame, 4, tPlayer.pUnit, pFlail);
     tPlayer.Drain();
@@ -183,11 +185,11 @@ TEST_CASE("quests: A3Q2 picking up a relic tells the client which part is still 
     REQUIRE(GiveQuestItem(tPlayer, kEye) != nullptr);
     A3Q2::ItemPickedUpCallback(pQuest, &tArg);
     CHECK(QuestStateByte(tPlayer.Drain(), 0x10) == 2);
-    D2UnitStrc * pBrain = GiveQuestItem(tPlayer, kBrain);
+    UNIT * pBrain = GiveQuestItem(tPlayer, kBrain);
     REQUIRE(pBrain != nullptr);
     A3Q2::ItemPickedUpCallback(pQuest, &tArg);
     CHECK(QuestStateByte(tPlayer.Drain(), 0x10) == 4);
-    D2UnitStrc * pHeart = GiveQuestItem(tPlayer, kHeart);
+    UNIT * pHeart = GiveQuestItem(tPlayer, kHeart);
     REQUIRE(pHeart != nullptr);
     A3Q2::ItemPickedUpCallback(pQuest, &tArg);
     CHECK(QuestStateByte(tPlayer.Drain(), 0x10) == 5);
@@ -209,7 +211,7 @@ TEST_CASE("quests: A3Q2 picking up a relic tells the client which part is still 
     A3Q2::ItemPickedUpCallback(pQuest, &tArg);
     CHECK(QuestStateByte(tPlayer.Drain(), 0x10) == 3);
     // The eye with brain but no flail -> 3; without the brain -> 2 for eye and heart.
-    D2UnitStrc * pEye = D2Game::ITEMS::Items::Drop::HasQuestItem(tPlayer.pGame, tPlayer.pUnit, kEye);
+    UNIT * pEye = D2Game::ITEMS::Items::Drop::HasQuestItem(tPlayer.pGame, tPlayer.pUnit, kEye);
     REQUIRE(pEye != nullptr);
     tArg.pTarget = pEye;
     A3Q2::ItemPickedUpCallback(pQuest, &tArg);
@@ -244,7 +246,7 @@ TEST_CASE("quests: A3Q2 picking up a relic tells the client which part is still 
     CHECK(QuestStateByte(tPlayer.Drain(), 0x10) == 4);
     // The will: journal 7 if one was shown; no packet, since the asm returns when Act III is open
     // (the second AbleGoToAct3 test of the 0x20326671 branch can never pass: ORIGINAL).
-    D2UnitStrc * pWill = GiveQuestItem(tPlayer, kWill);
+    UNIT * pWill = GiveQuestItem(tPlayer, kWill);
     REQUIRE(pWill != nullptr);
     tArg.pTarget = pWill;
     pQuest->nStateFlagPrev = 1;
@@ -360,7 +362,7 @@ TEST_CASE("quests: A3Q2 status filter journal codes for the relics") {
     CHECK(Code() == 0);
     Set(pRecord, QUEST_AbleGoToAct3, QUESTSTATE_Completed);
     // Nothing: state > 1 gives 1, else 0.
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     pQuest->nStateFlag = 1;
     CHECK(Code() == 0);
     pQuest->nStateFlag = 2;
@@ -437,12 +439,12 @@ TEST_CASE("quests: A3Q2 relic counters, the cube hook and the orb count") {
     CHECK(bool(pBlock->bOrbCountUpdated));
 
     // IsKhalimsWillNotComplete: live and the stairs not opened (mode != 2) -> 1.
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pBlock->nSewerStairsUpdateMode = 0;
     CHECK(A3Q2::IsKhalimsWillNotComplete(tPlayer.pGame) == 1);
     pBlock->nSewerStairsUpdateMode = 2;
     CHECK(A3Q2::IsKhalimsWillNotComplete(tPlayer.pGame) == 0);
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     pBlock->nSewerStairsUpdateMode = 0;
     CHECK(A3Q2::IsKhalimsWillNotComplete(tPlayer.pGame) == 0);
     // OperateFuncUseStairDirect: an object not in Walk mode is left alone.
@@ -459,26 +461,26 @@ TEST_CASE("quests: A3Q2 the sewer lever opens the stairs and the inits restore t
     D2QuestDataStrc * pQuest = Khalim(tPlayer);
     D2QuestDataA3Q2Strc * pBlock = pQuest->pQuestSpecificData.pA3Q2;
     memset(pBlock, 0, sizeof(*pBlock));
-    // objects.txt row 367: sewer lever (OperateFn 45, InitFn 42). Any object stands in for the stairs.
+    // objects.txt row 367: sewer lever (bOperateFunction 45, bInitFunction 42). Any object stands in for the stairs.
     ScopedObject tLever(tPlayer, 367, 1, 1);
     ScopedObject tStairs(tPlayer, 367, 2, 2);
     REQUIRE(tLever.Get() != nullptr);
     REQUIRE(tStairs.Get() != nullptr);
-    D2Common::Units::ChangeAnimMode(tLever.Get(), 0);
+    D2Common::Units::ChangeAnimMode(tLever.Get(), OBJECT_MODE_NEUTRAL);
     D2ObjectOperateFnArg tOp = MakeOperateArg(tPlayer, tLever.Get());
     // Stairs not initialised: the lever does nothing.
     CHECK(A3Q2::OperateFuncPullSewerLever(&tOp) == 0);
-    CHECK(UnitGetMode(tLever.Get()) == 0);
+    CHECK(UnitGetMode(tLever.Get()) == OBJECT_MODE_NEUTRAL);
     // InitFuncSewerStairs: records the stairs; introduced -> the block's mode (0).
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     D2ObjectInitFnArg tInit = MakeInitArg(tPlayer, tStairs.Get());
     A3Q2::InitFuncSewerStairs(&tInit);
     CHECK(pBlock->bSewerStairsInitialized == 1);
     CHECK(pBlock->nSewerStairsGUID == (int32_t)UnitGetId(tStairs.Get()));
-    CHECK(UnitGetMode(tStairs.Get()) == 0);
+    CHECK(UnitGetMode(tStairs.Get()) == OBJECT_MODE_NEUTRAL);
     // The lever with the stairs present: lever operating (1), stairs mode 2 recorded.
     CHECK(A3Q2::OperateFuncPullSewerLever(&tOp) == 0);
-    CHECK(UnitGetMode(tLever.Get()) == 1);
+    CHECK(UnitGetMode(tLever.Get()) == OBJECT_MODE_OPERATING);
     CHECK(pBlock->nSewerStairsUpdateMode == 2);
     // A lever not in neutral mode is ignored.
     pBlock->nSewerStairsUpdateMode = 0;
@@ -488,10 +490,10 @@ TEST_CASE("quests: A3Q2 the sewer lever opens the stairs and the inits restore t
     // UpdateSewerStairsObject: the stairs take the block's mode; a mode other than 2 becomes 2.
     pBlock->nSewerStairsUpdateMode = 1;
     A3Q2::UpdateSewerStairsObject(pQuest, nullptr);
-    CHECK(UnitGetMode(tStairs.Get()) == 1);
+    CHECK(UnitGetMode(tStairs.Get()) == OBJECT_MODE_OPERATING);
     CHECK(pBlock->nSewerStairsUpdateMode == 2);
     A3Q2::UpdateSewerStairsObject(pQuest, nullptr);
-    CHECK(UnitGetMode(tStairs.Get()) == 2);
+    CHECK(UnitGetMode(tStairs.Get()) == OBJECT_MODE_OPENED);
     // Stairs gone: mode 2 without an object.
     pBlock->nSewerStairsUpdateMode = 0;
     pBlock->nSewerStairsGUID = -5;
@@ -504,19 +506,19 @@ TEST_CASE("quests: A3Q2 the sewer lever opens the stairs and the inits restore t
     CHECK(pBlock->nSewerStairsUpdateMode == 0);
 
     // Not introduced: the stairs init and the lever init both show mode 2.
-    pQuest->bIsNotIntroduction = 0;
-    D2Common::Units::ChangeAnimMode(tStairs.Get(), 0);
+    pQuest->bInThisGame = 0;
+    D2Common::Units::ChangeAnimMode(tStairs.Get(), OBJECT_MODE_NEUTRAL);
     A3Q2::InitFuncSewerStairs(&tInit);
-    CHECK(UnitGetMode(tStairs.Get()) == 2);
-    D2Common::Units::ChangeAnimMode(tLever.Get(), 0);
+    CHECK(UnitGetMode(tStairs.Get()) == OBJECT_MODE_OPENED);
+    D2Common::Units::ChangeAnimMode(tLever.Get(), OBJECT_MODE_NEUTRAL);
     D2ObjectInitFnArg tLeverInit = MakeInitArg(tPlayer, tLever.Get());
     A3Q2::InitFuncSewerLever(&tLeverInit);
-    CHECK(UnitGetMode(tLever.Get()) == 2);
+    CHECK(UnitGetMode(tLever.Get()) == OBJECT_MODE_OPENED);
     // Introduced: the lever init leaves the lever alone.
-    pQuest->bIsNotIntroduction = 1;
-    D2Common::Units::ChangeAnimMode(tLever.Get(), 0);
+    pQuest->bInThisGame = 1;
+    D2Common::Units::ChangeAnimMode(tLever.Get(), OBJECT_MODE_NEUTRAL);
     A3Q2::InitFuncSewerLever(&tLeverInit);
-    CHECK(UnitGetMode(tLever.Get()) == 0);
+    CHECK(UnitGetMode(tLever.Get()) == OBJECT_MODE_NEUTRAL);
 }
 
 TEST_CASE("quests: A3Q2 the relic chests drop gold and one relic per player lacking it") {
@@ -528,7 +530,7 @@ TEST_CASE("quests: A3Q2 the relic chests drop gold and one relic per player lack
     D2QuestDataA3Q2Strc * pBlock = Khalim(tPlayer)->pQuestSpecificData.pA3Q2;
     memset(pBlock, 0, sizeof(*pBlock));
     const std::vector<uint32_t> aItems = D2GamePlayersTest::UnitGuids(tPlayer.pGame, UNIT_ITEM);
-    // objects.txt rows 405/407/406: the chests with OperateFn 57/58/59.
+    // objects.txt rows 405/407/406: the chests with bOperateFunction 57/58/59.
     struct Chest { int nClass; BOOL (__fastcall * fpOperate)(D2ObjectOperateFnArg *); };
     const Chest aChests[3] = {
         {405, A3Q2::OperateFuncKhalimsRelicPortalDrop1},
@@ -539,14 +541,14 @@ TEST_CASE("quests: A3Q2 the relic chests drop gold and one relic per player lack
         CAPTURE(i);
         ScopedObject tChest(tPlayer, aChests[i].nClass, 1 + i, 1);
         REQUIRE(tChest.Get() != nullptr);
-        D2Common::Units::ChangeAnimMode(tChest.Get(), 0);
+        D2Common::Units::ChangeAnimMode(tChest.Get(), OBJECT_MODE_NEUTRAL);
         D2ObjectOperateFnArg tOp = MakeOperateArg(tPlayer, tChest.Get());
         const std::vector<uint32_t> aBefore = D2GamePlayersTest::UnitGuids(tPlayer.pGame, UNIT_ITEM);
         CHECK(aChests[i].fpOperate(&tOp) == 0);
         // One player lacks the relic: nKhalimsEyeCount (the need counter) is 1.
         CHECK(pBlock->nKhalimsEyeCount == 1);
         // The chest is opened (not neutral, not targetable any more).
-        CHECK(UnitGetMode(tChest.Get()) != 0);
+        CHECK(UnitGetMode(tChest.Get()) != OBJECT_MODE_NEUTRAL);
         CHECK((tChest.Get()->eUnitFlags & UNITFLAG_TARGETABLE) == 0);
         // 5..9 gold piles (seed % 5 + 5) and the relic, plus whatever the chest TC rolled.
         CHECK(D2GamePlayersTest::UnitGuids(tPlayer.pGame, UNIT_ITEM).size() >= aBefore.size() + 6);

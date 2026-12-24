@@ -90,8 +90,8 @@ void CheckBlock(const DC6Block * pBlock, const Dc6Frame & t) {
     CHECK(pBlock->nHeight == t.nHeight);
     CHECK(pBlock->nOffsetX == t.nOffsetX);
     CHECK(pBlock->nOffsetY == t.nOffsetY);
-    CHECK(pBlock->nLength == t.nLength);
-    CHECK(memcmp(pBlock->data, t.aData.data(), t.aData.size()) == 0);
+    CHECK(pBlock->dwControlSize == t.nLength);
+    CHECK(memcmp(pBlock->bControlData, t.aData.data(), t.aData.size()) == 0);
 }
 
 // gaCelCmpDirectionLookupByDirectionAndFrame (006e45a0), the row GetDirectionFrameTableIndex picks
@@ -108,13 +108,13 @@ D2GfxDataStrc MonsterOy(int32_t nDirection, int32_t nFrame) {
     t.eUnitType = UNIT_MONSTER;
     t.nClassId = 0;
     t.nMode = 0;
-    t.nUnitToken = Token("OY  ");
-    t.nCompositToken = Token("TR  ");
+    t.dwUnitToken = Token("OY  ");
+    t.dwComponentToken = Token("TR  ");
     t.nArmorToken = Token("LIT ");
     t.nModeToken = Token("TN  ");
-    t.nWeaponClass = Token("HTH ");
+    t.dwWClassToken = Token("HTH ");
     t.nDirection = nDirection;
-    t.nFrameNumber = nFrame;
+    t.dwCel = nFrame;
     return t;
 }
 
@@ -122,7 +122,7 @@ D2GfxDataStrc Item(const char * szName, int32_t nMode) {
     D2GfxDataStrc t = {};
     t.eUnitType = UNIT_ITEM;
     t.nMode = nMode;
-    t.szFilename = (char *)szName;
+    t.pszFileName = (char *)szName;
     return t;
 }
 
@@ -226,8 +226,8 @@ bool LoadDcc(const char * szFile, DccFile * pOut) {
 // rows are not nHeight or the stream is not nLength bytes; counts the opaque pixels and checks each
 // against the used-colour mask.
 bool WalkRle(const DC6Block * pBlock, const std::vector<bool> & aUsed, int32_t * pOpaque) {
-    const uint8_t * p = (const uint8_t *)pBlock->data;
-    const uint8_t * pEnd = p + pBlock->nLength;
+    const uint8_t * p = (const uint8_t *)pBlock->bControlData;
+    const uint8_t * pEnd = p + pBlock->dwControlSize;
     int32_t nRows = 0;
     *pOpaque = 0;
     int32_t x = 0;
@@ -308,16 +308,16 @@ TEST_CASE("d2cmp: a sprite missing from the MPQs is cached as unloadable") {
     ENGINE_TEST_REQUIRE_DATA();
     CacheScope tScope;
     D2GfxDataStrc t = MonsterOy(0, 0);
-    t.nUnitToken = Token("QQ  ");
+    t.dwUnitToken = Token("QQ  ");
     CHECK(SpriteCache::GetOrLoadSprite(&t, 0, 0) == 0);
-    CHECK(t.pDC6Block == nullptr);
+    CHECK(t.hCel == nullptr);
     // The monster path is compressed by default, so the render flag asks for the codec.
     CHECK((t.dwRenderFlags & 1) == 1u);
     CHECK(SpriteCache::GetMemUsage() == (uint32_t)sizeof(D2CelCacheBlockStrc));
     CHECK(SpriteCache::GetOrLoadSprite(&t, 0, 0) == 0);
     CHECK(SpriteCache::GetOrLoadSprite(&t, 1, 0) == 0);
     D2GfxDataStrc t2 = MonsterOy(0, 0);
-    t2.nUnitToken = Token("QQ  ");
+    t2.dwUnitToken = Token("QQ  ");
     CHECK(SpriteCache::PrecacheSpriteSync(&t2) == 1);
     CHECK((t2.dwRenderFlags & 4) == 4u);
 }
@@ -342,8 +342,8 @@ TEST_CASE("d2cmp: GetOrLoadSprite hands back the frames of a monster DC6") {
         // sFindOrLoad sets render flag 1 on every request; only sLoadDC6, reached while the cel
         // header is not yet cached, clears it for this name.
         CHECK(t.dwRenderFlags == (f == 0 ? 0u : 1u));
-        CHECK(t.nFrameCount == (uint32_t)tFile.nFrames);
-        CheckBlock(t.pDC6Block, tFile.aFrames[f]);
+        CHECK(t.dwCelsPerDirection == (uint32_t)tFile.nFrames);
+        CheckBlock(t.hCel, tFile.aFrames[f]);
         // A loaded sprite answers the check-only request with 1.
         D2GfxDataStrc tCheck = MonsterOy(0, f);
         CHECK(SpriteCache::GetOrLoadSprite(&tCheck, 1, 0) == 1);
@@ -351,7 +351,7 @@ TEST_CASE("d2cmp: GetOrLoadSprite hands back the frames of a monster DC6") {
     // A frame past the last: sFindFrameBlock refuses it.
     D2GfxDataStrc tPast = MonsterOy(0, tFile.nFrames);
     CHECK(SpriteCache::GetOrLoadSprite(&tPast, 0, 0) == 0);
-    CHECK(tPast.pDC6Block == nullptr);
+    CHECK(tPast.hCel == nullptr);
     // Loaded synchronously: nothing is pending, and the cel header is in its own LRU.
     CHECK(SpriteCache::CountPendingLoads() == 0u);
     CHECK(SpriteCache::IsLoadPending(UNIT_MONSTER, 0, 0) == 0);
@@ -359,7 +359,7 @@ TEST_CASE("d2cmp: GetOrLoadSprite hands back the frames of a monster DC6") {
     SpriteCache::CancelPendingLoads();
     D2GfxDataStrc tAgain = MonsterOy(0, 3);
     CHECK(SpriteCache::GetOrLoadSprite(&tAgain, 0, 0) == 1);
-    CheckBlock(tAgain.pDC6Block, tFile.aFrames[3]);
+    CheckBlock(tAgain.hCel, tFile.aFrames[3]);
 }
 
 // PrecacheSpriteSync (005ffbd0) loads through sLoadCelAndCache: the frame group's bytes are charged
@@ -375,7 +375,7 @@ TEST_CASE("d2cmp: PrecacheSpriteSync loads a sprite that GetOrLoadSprite then se
     CacheScope tScope;
     D2GfxDataStrc t = MonsterOy(0, 0);
     CHECK(SpriteCache::PrecacheSpriteSync(&t) == 1);
-    CHECK(t.pDC6Block == nullptr);
+    CHECK(t.hCel == nullptr);
     CHECK(SpriteCache::GetMemUsage() > (uint32_t)sizeof(D2CelCacheBlockStrc));
     // Found in the hash the second time.
     CHECK(SpriteCache::PrecacheSpriteSync(&t) == 1);
@@ -384,7 +384,7 @@ TEST_CASE("d2cmp: PrecacheSpriteSync loads a sprite that GetOrLoadSprite then se
     for (int32_t f = 0; f < tFile.nFrames; f += 4) {
         D2GfxDataStrc tGet = MonsterOy(0, f);
         CHECK(SpriteCache::GetOrLoadSprite(&tGet, 0, 1) == 1);
-        CheckBlock(tGet.pDC6Block, tFile.aFrames[f]);
+        CheckBlock(tGet.hCel, tFile.aFrames[f]);
     }
     CHECK(WaitNonePending());
     CHECK(SpriteCache::IsLoadPending(UNIT_PLAYER, 0, 0) == 0);
@@ -403,15 +403,15 @@ TEST_CASE("d2cmp: item sprites load by file name in the inventory and ground mod
     CacheScope tScope;
     D2GfxDataStrc t = Item("invbet", 4);
     CHECK(SpriteCache::GetOrLoadSprite(&t, 0, 0) == 1);
-    CheckBlock(t.pDC6Block, tFile.aFrames[0]);
+    CheckBlock(t.hCel, tFile.aFrames[0]);
     CHECK(t.dwRenderFlags == 0u);
     D2GfxDataStrc tFlag = Item("invbet", 4);
     tFlag.dwFlags = 2;
     CHECK(SpriteCache::GetOrLoadSprite(&tFlag, 0, 0) == 1);
-    CheckBlock(tFlag.pDC6Block, tFile.aFrames[0]);
+    CheckBlock(tFlag.hCel, tFile.aFrames[0]);
     D2GfxDataStrc tGround = Item("invbet", 3);
     CHECK(SpriteCache::GetOrLoadSprite(&tGround, 0, 0) == 1);
-    CheckBlock(tGround.pDC6Block, tFile.aFrames[0]);
+    CheckBlock(tGround.hCel, tFile.aFrames[0]);
     // Mode 1 has no item path, but the cel header is found by name and the frame by its key first.
     D2GfxDataStrc tOther = Item("invbet", 1);
     CHECK(SpriteCache::GetOrLoadSprite(&tOther, 0, 0) == 1);
@@ -457,25 +457,25 @@ TEST_CASE("d2cmp: a monster DCC decodes into the frames its headers describe") {
     REQUIRE(tFile.nDirections == 8);
     CacheScope tScope;
     D2GfxDataStrc tFirst = MonsterOy(0, 0);
-    tFirst.nUnitToken = Token("ZM  ");
+    tFirst.dwUnitToken = Token("ZM  ");
     tFirst.nModeToken = Token("NU  ");
     tFirst.nMode = 1;
     CHECK(SpriteCache::GetOrLoadSprite(&tFirst, 0, 0) == 1);
     CHECK((tFirst.dwRenderFlags & 1) == 1u);
-    CHECK(tFirst.nFrameCount == (uint32_t)tFile.nFrames);
+    CHECK(tFirst.dwCelsPerDirection == (uint32_t)tFile.nFrames);
     // The group 1 load by the conversion step fetched the frame last, for game direction 0 again.
     CHECK(tFirst.nDirection == 0);
-    CheckDccBlock(tFirst.pDC6Block, tFile, 4, 0);
+    CheckDccBlock(tFirst.hCel, tFile, 4, 0);
     for (int32_t d = 0; d < 64; d += 2) {
         for (int32_t f = 0; f < tFile.nFrames; f += 3) {
             CAPTURE(d);
             CAPTURE(f);
             D2GfxDataStrc t = tFirst;
             t.nDirection = d;
-            t.nFrameNumber = f;
-            t.pDC6Block = nullptr;
+            t.dwCel = f;
+            t.hCel = nullptr;
             CHECK(SpriteCache::GetOrLoadSprite(&t, 0, 0) == 1);
-            CheckDccBlock(t.pDC6Block, tFile, kDir8[d], f);
+            CheckDccBlock(t.hCel, tFile, kDir8[d], f);
         }
     }
     CHECK(SpriteCache::CountPendingLoads() == 0u);
@@ -495,12 +495,12 @@ TEST_CASE("d2cmp: a precached monster DCC serves the directions of its group") {
     REQUIRE(tFile.nDirections == 8);
     CacheScope tScope;
     D2GfxDataStrc tBase = MonsterOy(8, 0);
-    tBase.nUnitToken = Token("ZM  ");
+    tBase.dwUnitToken = Token("ZM  ");
     tBase.nModeToken = Token("NU  ");
     tBase.nMode = 1;
     D2GfxDataStrc tPre = tBase;
     CHECK(SpriteCache::PrecacheSpriteSync(&tPre) == 1);
-    CHECK(tPre.pDC6Block == nullptr);
+    CHECK(tPre.hCel == nullptr);
     D2GfxDataStrc tPre2 = tBase;
     tPre2.nDirection = 40;
     CHECK(SpriteCache::PrecacheSpriteSync(&tPre2) == 1);
@@ -513,9 +513,9 @@ TEST_CASE("d2cmp: a precached monster DCC serves the directions of its group") {
         CAPTURE(d);
         D2GfxDataStrc t = tBase;
         t.nDirection = d;
-        t.nFrameNumber = d % tFile.nFrames;
+        t.dwCel = d % tFile.nFrames;
         CHECK(SpriteCache::GetOrLoadSprite(&t, 0, 1) == 1);
-        CheckDccBlock(t.pDC6Block, tFile, kDir8[d], d % tFile.nFrames);
+        CheckDccBlock(t.hCel, tFile, kDir8[d], d % tFile.nFrames);
         nServed++;
     }
     CHECK(nServed == 32);
@@ -538,12 +538,12 @@ TEST_CASE("d2cmp: missile and overlay DCCs load by file name") {
     struct Case {
         const char * szPath;
         const char * szName;
-        eD2UnitType eType;
+        UNIT_TYPE eType;
     };
     const Case aCases[] = {
         {"data\\global\\missiles\\Bigheadlightningexplosion.dcc", "Bigheadlightningexplosion", UNIT_MISSILE},
         {"data\\global\\missiles\\Blizzard.dcc", "Blizzard", UNIT_MISSILE},
-        {"data\\global\\overlays\\AmazonHealSpell.dcc", "AmazonHealSpell", UNIT_COUNT},
+        {"data\\global\\overlays\\AmazonHealSpell.dcc", "AmazonHealSpell", NUM_UNITTYPE},
     };
     int32_t nChecked = 0;
     for (const Case & c : aCases) {
@@ -561,12 +561,12 @@ TEST_CASE("d2cmp: missile and overlay DCCs load by file name") {
                 D2GfxDataStrc t = {};
                 t.eUnitType = c.eType;
                 t.dwFlags = 2;
-                t.szFilename = (char *)c.szName;
+                t.pszFileName = (char *)c.szName;
                 t.nDirection = d;
-                t.nFrameNumber = f;
+                t.dwCel = f;
                 CHECK(SpriteCache::GetOrLoadSprite(&t, 0, 0) == 1);
                 CHECK((t.dwRenderFlags & 1) == 1u);
-                CheckDccBlock(t.pDC6Block, tFile, tFile.nDirections == 1 ? 0 : kDir8[d], f);
+                CheckDccBlock(t.hCel, tFile, tFile.nDirections == 1 ? 0 : kDir8[d], f);
             }
         }
     }

@@ -6,7 +6,7 @@
 #include "Redivivus/Server/test/engine/d2game_players/player_fixture.h"
 
 #include "Source/globals/globals.h"
-#include "Source/D2Client/D2ClientStrc.h"
+#include "Source/D2Client/SCLIENT.h"
 #include "Source/D2Client/Game/Game/SGAMEDATA.h"
 #include "Source/D2Common/D2UnitStrc.h"
 #include "Source/D2Common/Inventory/Inventory.h"
@@ -31,8 +31,8 @@ int32_t SendItemMsg(TestPlayer & tPlayer, const std::vector<uint8_t> & aBytes) {
         tPlayer.pGame, tPlayer.pUnit, aPacket.data(), (uint32_t)aBytes.size());
 }
 
-D2UnitStrc * ItemAtBodyLoc(D2UnitStrc * pUnit, uint32_t nBodyLoc) {
-    return D2Common::INVENTORY::Inventory::GetItemByGridOffset(pUnit->pInventory, nBodyLoc);
+UNIT * ItemAtBodyLoc(UNIT * pUnit, uint32_t nBodyLoc) {
+    return D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pUnit->pInventory, nBodyLoc);
 }
 
 std::vector<uint8_t> At(uint8_t nOpcode, uint16_t nX, uint16_t nY) {
@@ -45,10 +45,10 @@ TEST_CASE("d2game players: the starter weapon goes to the cursor and back to the
     ENGINE_TEST_REQUIRE_DATA();
     TestPlayer tPlayer(4, "ItemBarb");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pUnit = tPlayer.pUnit;
+    UNIT * pUnit = tPlayer.pUnit;
     // CharStats.txt: the barbarian starts with a hand axe and a buckler; body location 4 is the right
     // arm, 5 the left (BodyLocs.txt).
-    D2UnitStrc * pWeapon = ItemAtBodyLoc(pUnit, 4);
+    UNIT * pWeapon = ItemAtBodyLoc(pUnit, 4);
     REQUIRE(pWeapon != nullptr);
     const uint32_t nWeapon = UnitGetId(pWeapon);
     CHECK(D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pUnit->pInventory) == nullptr);
@@ -58,7 +58,7 @@ TEST_CASE("d2game players: the starter weapon goes to the cursor and back to the
     CHECK(ItemAtBodyLoc(pUnit, 4) == nullptr);
     CHECK(D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pUnit->pInventory) == pWeapon);
     // 0x1A [op][item guid][body loc:u32] for an item that is not on the cursor: refused.
-    D2UnitStrc * pShield = ItemAtBodyLoc(pUnit, 5);
+    UNIT * pShield = ItemAtBodyLoc(pUnit, 5);
     REQUIRE(pShield != nullptr);
     const uint32_t nShield = UnitGetId(pShield);
     CHECK(SendItemMsg(tPlayer, {0x1a, (uint8_t)nShield, (uint8_t)(nShield >> 8), (uint8_t)(nShield >> 16), (uint8_t)(nShield >> 24), 4, 0, 0, 0}) != 0);
@@ -73,8 +73,8 @@ TEST_CASE("d2game players: 0x60 swaps to the empty second weapon set and back") 
     ENGINE_TEST_REQUIRE_DATA();
     TestPlayer tPlayer(4, "SwapBarb");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pUnit = tPlayer.pUnit;
-    D2UnitStrc * pWeapon = ItemAtBodyLoc(pUnit, 4);
+    UNIT * pUnit = tPlayer.pUnit;
+    UNIT * pWeapon = ItemAtBodyLoc(pUnit, 4);
     REQUIRE(pWeapon != nullptr);
     CHECK(D2Game::GAME::Clients::HasWeaponSwapped(tPlayer.pClient) == 0);
     tPlayer.Drain();
@@ -95,7 +95,7 @@ TEST_CASE("d2game players: walking and running take a point within 0x32 tiles") 
     ENGINE_TEST_REQUIRE_DATA();
     TestPlayer tPlayer(1, "Walker");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pUnit = tPlayer.pUnit;
+    UNIT * pUnit = tPlayer.pUnit;
     POINT tAt;
     D2Common::Units::GetCoords(pUnit, &tAt);
     const uint16_t nX = (uint16_t)tAt.x;

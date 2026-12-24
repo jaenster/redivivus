@@ -62,7 +62,7 @@ uint16_t LookUp(const char * szKey, const char * szText) {
     uint16_t * pText = nullptr;
     const uint16_t nIndex = S::FindString((uint8_t *)szKey, &pText);
     CHECK_WSTR(pText, szText);
-    CHECK(S::GetLocaleString(nIndex) == pText);
+    CHECK(S::StrGetStringByIndex(nIndex) == pText);
     CHECK(S::GetStringByKey((uint8_t *)szKey) == pText);
     return nIndex;
 }
@@ -271,12 +271,12 @@ TEST_CASE("d2lang: expansion and patch keys come from their own tables") {
     CHECK(nIndex < 20000);
 }
 
-TEST_CASE("d2lang: GetLocaleString falls back to string 500 past the table's end") {
+TEST_CASE("d2lang: StrGetStringByIndex falls back to string 500 past the table's end") {
     ENGINE_TEST_REQUIRE_DATA();
     // string.tbl holds fewer than 10000 strings (patchstring.tbl starts there), and more than
     // 500 (Hand Axe is near 2000): an index past its end reads string 500 (GetStringByIndex).
-    CHECK(S::GetLocaleString(9999) == S::GetLocaleString(500));
-    CHECK(S::GetLocaleString(500) != S::GetLocaleString(501));
+    CHECK(S::StrGetStringByIndex(9999) == S::StrGetStringByIndex(500));
+    CHECK(S::StrGetStringByIndex(500) != S::StrGetStringByIndex(501));
 }
 
 TEST_CASE("d2lang: an empty key is the empty string at index 0") {

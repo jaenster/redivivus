@@ -8,6 +8,7 @@
 #include "Source/Fog/Src/Safesock.h"
 #include "Source/Storm/Storm.h"
 #include "Source/D2Headers/d2_platform.h"
+#include "Source/D2Headers/D2OriginalLimits.h"
 #if !defined(_WIN32) && D2_MAC_CARBON
 // The Mac layer's critical section is a pthread mutex (0x2c bytes, not 0x18).
 static_assert(sizeof(void*) != 4 || sizeof(D2QSSocketStrc) == 0x1a8, "D2QSSocketStrc is 0x1a8 bytes on 32-bit");
@@ -52,7 +53,7 @@ void __stdcall SetCallbackHandler1(D2QSSocketStrc * pQSSocket, void * fpCallback
       return;
     }
 
-    pQSSocket->pfnPacketHandler = (fpD2QSSocketPacketHandler)fpCallback;
+    pQSSocket->fpDispatcher = (fpD2QSSocketPacketHandler)fpCallback;
     pQSSocket->pHandlerContext = pContext;
 }
 
@@ -115,24 +116,24 @@ static int __stdcall ProcessReceivedData(D2QSSocketStrc * pQServerStrc, void * p
     int nPacketSize;
     int nHeaderSize;
     while (nRemaining = (int)((uint8_t*)pBuffer - pCursor + nBufferSize), nPacketSize = *(uint16_t*)(pCursor + pQServerStrc->nSizeFieldOffset), nHeaderSize = pQServerStrc->nHeaderSize, nRemaining >= nHeaderSize && nRemaining >= nPacketSize) {
-      if (nPacketSize >= 0x2064) {
+      if (nPacketSize >= MAXBUFFERSIZE) {
         ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0xfb);
         exit(-1);
       }
 
       uint8_t* pPayload = pCursor + nHeaderSize;
       uint16_t nPayloadSize = (uint16_t)(nPacketSize - nHeaderSize);
-      if (pQServerStrc->pfnPacketHandler) {
-        if (IsBadCodePtr((FARPROC)pQServerStrc->pfnPacketHandler)) {
+      if (pQServerStrc->fpDispatcher) {
+        if (IsBadCodePtr((FARPROC)pQServerStrc->fpDispatcher)) {
           ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x101);
           exit(-1);
         }
 
         int bHandled;
         if (pQServerStrc->nSizeFieldOffset > 0) {
-          bHandled = pQServerStrc->pfnPacketHandler(pCursor, nPacketSize, pQServerStrc->pHandlerContext);
+          bHandled = pQServerStrc->fpDispatcher(pCursor, nPacketSize, pQServerStrc->pHandlerContext);
         } else {
-          bHandled = pQServerStrc->pfnPacketHandler(pPayload, nPayloadSize, pQServerStrc->pHandlerContext);
+          bHandled = pQServerStrc->fpDispatcher(pPayload, nPayloadSize, pQServerStrc->pHandlerContext);
         }
         if (!bHandled) {
           if (pQServerStrc->nSizeFieldOffset > 0) {
@@ -247,7 +248,7 @@ int __stdcall ReceiveLoopCallback(D2QSSocketStrc * pQSSocket) {
       if (nPollResult) {
         while (!pQSSocket->bStopRequested) {
 
-          nBufferSpace = 0x2064 - nPendingOffset;
+          nBufferSpace = MAXBUFFERSIZE - nPendingOffset;
           nBytesRecv = Safesock::WSASocket2Read(pQSSocket->pSafesock, aRecvBuffer + nPendingOffset, nBufferSpace);
           Safesock::GetSocketStatusAndWsaResultToArguments(pQSSocket->pSafesock, &nSocketStatus, &nWsaError);
           if (nSocketStatus || !nBytesRecv || nBytesRecv == -1) {
@@ -430,7 +431,10 @@ int __stdcall MCPSendPacketToQSocket(D2QSSocketStrc * pQSocket, char * pBytes, u
 
 int32_t __stdcall MCPSend(D2QSSocketStrc * pQSocket, char * pBytes, uint16_t nDataSizeNoHeader) {
     uint32_t nTotalSendSize;
-    uint8_t abLenHeader[4];
+    union {
+      uint16_t wBytes;
+      uint8_t abLenHeader[4];
+    } tMsg;
     uint8_t aSendBuf[8292];
     if (!pQSocket || !pQSocket->pSafesock || !pQSocket->pSafesock->bConnected) {
       return -1;
@@ -442,25 +446,25 @@ int32_t __stdcall MCPSend(D2QSSocketStrc * pQSocket, char * pBytes, uint16_t nDa
       }
 
       Storm::Source::SMem::SMemCopy(aSendBuf + 3, pBytes, nDataSizeNoHeader - 1);
-      *(uint16_t*)&abLenHeader[2] = nDataSizeNoHeader + 3;
-      abLenHeader[1] = *pBytes;
-      abLenHeader[0] = (uint8_t)pQSocket->nHeaderLeadByte;
-      Storm::Source::SMem::SMemCopy(aSendBuf, abLenHeader, sizeof(abLenHeader));
+      *(uint16_t*)&tMsg.abLenHeader[2] = nDataSizeNoHeader + 3;
+      tMsg.abLenHeader[1] = *pBytes;
+      tMsg.abLenHeader[0] = (uint8_t)pQSocket->nHeaderLeadByte;
+      Storm::Source::SMem::SMemCopy(aSendBuf, tMsg.abLenHeader, sizeof(tMsg.abLenHeader));
       nTotalSendSize = nDataSizeNoHeader + 3;
     } else {
-      *(uint16_t*)(char*)&abLenHeader = nDataSizeNoHeader + 2;
-      if ((uint16_t)*(uint16_t*)(char*)&abLenHeader >= 0x2064) {
+      tMsg.wBytes = nDataSizeNoHeader + 2;
+      if (tMsg.wBytes >= MAXBUFFERSIZE) {
         ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x71);
         exit(-1);
       }
 
-      Storm::Source::SMem::SMemCopy(aSendBuf, abLenHeader, 2);
+      Storm::Source::SMem::SMemCopy(aSendBuf, &tMsg, sizeof(tMsg.wBytes));
       if (!pBytes) {
         nDataSizeNoHeader = 0;
       }
 
       nTotalSendSize = nDataSizeNoHeader + 2;
-      if (pBytes && nTotalSendSize < 0x2064) {
+      if (pBytes && nTotalSendSize < MAXBUFFERSIZE) {
         Storm::Source::SMem::SMemCopy(aSendBuf + 2, pBytes, nDataSizeNoHeader);
       }
     }

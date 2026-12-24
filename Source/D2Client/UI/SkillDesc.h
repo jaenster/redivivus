@@ -23,13 +23,13 @@ struct D2SkillDescTxt;
 struct D2SkillStrc;
 struct D2SkillsTxt;
 struct D2StatListExStrc;
-struct D2UnitStrc;
+struct UNIT;
 typedef uint32_t eD2ElementalDamageTypeDWORD;
 typedef uint32_t eD2Skills;
 typedef uint32_t eD2States;
 #ifndef RECON_FPTD_pfnSkillDescWeaponDmgCalc
 #define RECON_FPTD_pfnSkillDescWeaponDmgCalc
-typedef void (__fastcall *pfnSkillDescWeaponDmgCalc)(struct D2UnitStrc * pUnit, int * pnParam, uint32_t * pnOut1, int32_t * dwParam0, uint32_t dwParam1, int32_t nParam, struct D2SkillStrc * pSkill, uint32_t dwParam2, struct D2UnitStrc * pUnit2);
+typedef void (__fastcall *pfnSkillDescWeaponDmgCalc)(struct UNIT * pUnit, int * pnParam, uint32_t * pnOut1, int32_t * dwParam0, uint32_t dwParam1, int32_t nParam, struct D2SkillStrc * pSkill, uint32_t dwParam2, struct UNIT * pUnit2);
 #endif
 
 // Data types
@@ -107,73 +107,73 @@ namespace D2Client::UI::SkillDesc {
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
 struct D2QuestLogStrc * __fastcall InitMissileBuffers(struct D2QuestLogStrc * pQuestLog);
 struct D2MonTypeTxt * __fastcall GetMonTypeLine(int32_t nMonType);
-void __fastcall FormatItemStatLine(struct D2UnitStrc * pUnit, uint16_t * wszText, int32_t nMaxBufferSize, int32_t nStatListFlags, uint32_t nParam2);
-// NOTE: Register params: pUnit (ECX): D2UnitStrc *, pwszOutputBuffer (EDX): short *
-void __fastcall DamageToUndeadText(struct D2UnitStrc * pUnit, short * pwszOutputBuffer, int32_t nMaxBufferSize);
-BOOL __stdcall CalcStatGroupMinMax(struct D2UnitStrc * pUnit, struct D2StatListExStrc * pStatList, eD2UnitStat eUnitStat, int32_t nGroupValue, struct D2ItemStatCostTxt * pItemStatCostTxt, BOOL * pbIsFirstInGroup);
-void __fastcall BuildStatBuffDesc(struct D2UnitStrc * pUnit, uint16_t * wszOutputBuffer, int32_t nMaxBufferSize, int32_t bIncludeUndeadDamage, eD2States eState, eD2States eState2, uint32_t eStatListFlags, int32_t bAppendNewline);
-void __fastcall AppendStatBuffText(struct D2UnitStrc * pUnit, uint16_t * wszOutputBuffer, int32_t nMaxBufferSize, int32_t bAppendNewline, uint16_t * wszPrefixText);
-void __fastcall AppendItemBuffText(struct D2UnitStrc * pUnit, struct D2UnitStrc * pItem, uint16_t * wszOutputBuffer, int32_t nMaxBufferSize);
-void __fastcall AppendSetBonusTextByStateValue(struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, uint16_t * wszOutputBuffer, int32_t nMaxBufferSize);
-void __fastcall FormatMagicPrefixDesc(struct D2UnitStrc * pUnit, struct D2GemsTxt * pD2MagicAffixTxt, uint32_t nMagicAffixId, uint16_t * wszText1, int32_t nMaxBufferSize, uint16_t * wszText2);
-void __fastcall FormatMagicSuffixDesc(struct D2UnitStrc * pUnit, struct D2GemsTxt * pD2MagicAffixTxt, uint32_t nMagicAffixId, uint16_t * wszText1, int32_t nMaxBufferSize, uint16_t * wszText2);
-void __fastcall BuildMagicAffixDesc(struct D2UnitStrc * pUnit, uint16_t * wszText, int32_t nMaxBufferSize);
+void __fastcall FormatItemStatLine(struct UNIT * pUnit, uint16_t * wszText, int32_t nMaxBufferSize, int32_t nStatListFlags, uint32_t nParam2);
+// NOTE: Register params: pUnit (ECX): UNIT *, pwszOutputBuffer (EDX): short *
+void __fastcall DamageToUndeadText(struct UNIT * pUnit, short * pwszOutputBuffer, int32_t nMaxBufferSize);
+BOOL __stdcall CalcStatGroupMinMax(struct UNIT * pUnit, struct D2StatListExStrc * pStatList, eD2UnitStat eUnitStat, int32_t nGroupValue, struct D2ItemStatCostTxt * pItemStatCostTxt, BOOL * pbIsFirstInGroup);
+void __fastcall BuildStatBuffDesc(struct UNIT * pUnit, uint16_t * wszOutputBuffer, int32_t nMaxBufferSize, int32_t bIncludeUndeadDamage, eD2States eState, eD2States eState2, uint32_t eStatListFlags, int32_t bAppendNewline);
+void __fastcall AppendStatBuffText(struct UNIT * pUnit, uint16_t * wszOutputBuffer, int32_t nMaxBufferSize, int32_t bAppendNewline, uint16_t * wszPrefixText);
+void __fastcall AppendItemBuffText(struct UNIT * pUnit, struct UNIT * pItem, uint16_t * wszOutputBuffer, int32_t nMaxBufferSize);
+void __fastcall AppendSetBonusTextByStateValue(struct UNIT * pUnit, struct UNIT * pUnit2, uint16_t * wszOutputBuffer, int32_t nMaxBufferSize);
+void __fastcall FormatMagicPrefixDesc(struct UNIT * pUnit, struct D2GemsTxt * pD2MagicAffixTxt, uint32_t nMagicAffixId, uint16_t * wszText1, int32_t nMaxBufferSize, uint16_t * wszText2);
+void __fastcall FormatMagicSuffixDesc(struct UNIT * pUnit, struct D2GemsTxt * pD2MagicAffixTxt, uint32_t nMagicAffixId, uint16_t * wszText1, int32_t nMaxBufferSize, uint16_t * wszText2);
+void __fastcall BuildMagicAffixDesc(struct UNIT * pUnit, uint16_t * wszText, int32_t nMaxBufferSize);
 uint16_t __fastcall GetStatNameString(int32_t nSkillId, int32_t nStatOffset);
 int32_t __stdcall GetAuraBonusDamage();
-int __stdcall AccumulateAuraBonusDmg(struct D2UnitStrc * pUnit, int * pnMinDmgAcc, int * pnMaxDmgAcc, uint32_t * pdwElemColorOut);
-int __stdcall CalcElemDamageRange(struct D2UnitStrc * pUnit, int * pnMinDamage, int * pnMaxDamage, uint32_t * pnColor, struct D2SkillStrc * pSkill);
-void __fastcall CalcAttackRateForWeapon(struct D2UnitStrc * pUnit, int * pnAttackRate, uint32_t * pnColor, int32_t * pnValue, uint32_t dwParam1, int32_t nSkillLevel, struct D2SkillStrc * pSkill, uint32_t dwParam2, struct D2UnitStrc * pUnit2);
-void __fastcall CalcEquippedAttackRate(struct D2UnitStrc * pUnit, struct D2SkillStrc * pSkill, struct D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t * pnMinDamage, int32_t * pnMinColor, int32_t * pnMaxDamage, int32_t * pnMaxColor);
-void __fastcall CalcCompareAttackRate(struct D2UnitStrc * pUnit, struct D2SkillStrc * pSkill, struct D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t * pnMinDamage, int32_t * pnMinColor, int32_t * pnMaxDamage, int32_t * pnMaxColor);
-void __fastcall CalcDualWieldWithAR(struct D2UnitStrc * pUnit, struct D2SkillStrc * pSkill, struct D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t * pnMinDamage, int32_t * pnMinColor, int32_t * pnMaxDamage, int32_t * pnMaxColor);
-void __fastcall CalcDualWieldWithARState(struct D2UnitStrc * pUnit, struct D2SkillStrc * pSkill, struct D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t * pnMinDamage, int32_t * pnMinColor, int32_t * pnMaxDamage, int32_t * pnMaxColor);
-void __fastcall CalcDualWieldSimple(struct D2UnitStrc * pUnit, struct D2SkillStrc * pSkill, struct D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t * pnMinDamage, int32_t * pnMinColor, int32_t * pnMaxDamage, int32_t * pnMaxColor);
-void __fastcall DrawDamageWithRange(struct D2UnitStrc * pUnit, int * pnMinDamage, int * pnMaxDamage, int32_t * pnColor, int32_t nDamagePctBonus, int32_t nFlatDamageBonus, struct D2SkillStrc * pSkill, uint32_t nSrcDamage, struct D2UnitStrc * pUnit2);
+int __stdcall AccumulateAuraBonusDmg(struct UNIT * pUnit, int * pnMinDmgAcc, int * pnMaxDmgAcc, uint32_t * pdwElemColorOut);
+int __stdcall CalcElemDamageRange(struct UNIT * pUnit, int * pnMinDamage, int * pnMaxDamage, uint32_t * pnColor, struct D2SkillStrc * pSkill);
+void __fastcall CalcAttackRateForWeapon(struct UNIT * pUnit, int * pnAttackRate, uint32_t * pnColor, int32_t * pnValue, uint32_t dwParam1, int32_t nSkillLevel, struct D2SkillStrc * pSkill, uint32_t dwParam2, struct UNIT * pUnit2);
+void __fastcall CalcEquippedAttackRate(struct UNIT * pUnit, struct D2SkillStrc * pSkill, struct D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t * pnMinDamage, int32_t * pnMinColor, int32_t * pnMaxDamage, int32_t * pnMaxColor);
+void __fastcall CalcCompareAttackRate(struct UNIT * pUnit, struct D2SkillStrc * pSkill, struct D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t * pnMinDamage, int32_t * pnMinColor, int32_t * pnMaxDamage, int32_t * pnMaxColor);
+void __fastcall CalcDualWieldWithAR(struct UNIT * pUnit, struct D2SkillStrc * pSkill, struct D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t * pnMinDamage, int32_t * pnMinColor, int32_t * pnMaxDamage, int32_t * pnMaxColor);
+void __fastcall CalcDualWieldWithARState(struct UNIT * pUnit, struct D2SkillStrc * pSkill, struct D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t * pnMinDamage, int32_t * pnMinColor, int32_t * pnMaxDamage, int32_t * pnMaxColor);
+void __fastcall CalcDualWieldSimple(struct UNIT * pUnit, struct D2SkillStrc * pSkill, struct D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t * pnMinDamage, int32_t * pnMinColor, int32_t * pnMaxDamage, int32_t * pnMaxColor);
+void __fastcall DrawDamageWithRange(struct UNIT * pUnit, int * pnMinDamage, int * pnMaxDamage, int32_t * pnColor, int32_t nDamagePctBonus, int32_t nFlatDamageBonus, struct D2SkillStrc * pSkill, uint32_t nSrcDamage, struct UNIT * pUnit2);
 void __fastcall DrawTwoLineText(uint16_t * wszText1, uint16_t * wszText2, int32_t nXLeft, int32_t nYBase, int32_t nXRight, int32_t dwColor1, int32_t dwColor2);
-void __fastcall DrawSkillDmgElemental(struct D2UnitStrc * pUnit, struct D2SkillStrc * pSkill, struct D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight);
+void __fastcall DrawSkillDmgElemental(struct UNIT * pUnit, struct D2SkillStrc * pSkill, struct D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight);
 // @sourcefile .\UI\SkillDesc.cpp
-void __fastcall DrawSkillDmgWithElem(struct D2UnitStrc * pUnit, struct D2SkillStrc * pSkill, struct D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight);
+void __fastcall DrawSkillDmgWithElem(struct UNIT * pUnit, struct D2SkillStrc * pSkill, struct D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight);
 // @sourcefile .\UI\SkillDesc.cpp
-void __fastcall DrawSkillDmgType1(struct D2UnitStrc * pUnit, struct D2SkillStrc * pSkill, struct D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight);
+void __fastcall DrawSkillDmgType1(struct UNIT * pUnit, struct D2SkillStrc * pSkill, struct D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight);
 // @sourcefile .\UI\SkillDesc.cpp
-void __fastcall DrawSkillDmgType2(struct D2UnitStrc * pUnit, struct D2SkillStrc * pSkill, struct D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight);
+void __fastcall DrawSkillDmgType2(struct UNIT * pUnit, struct D2SkillStrc * pSkill, struct D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight);
 // @sourcefile .\UI\SkillDesc.cpp
-void __fastcall DrawSkillDmgType3(struct D2UnitStrc * pUnit, struct D2SkillStrc * pSkill, struct D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight);
-void __fastcall DrawSkillDmgBasic(struct D2UnitStrc * pUnit, struct D2SkillStrc * pSkill, struct D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight);
-void __fastcall CalcAuraDamageRange(struct D2UnitStrc * pUnit, int * pnMinDamage, int * pnMaxDamage, int32_t * pElemType, int32_t nAuraBonusPct, uint32_t dwParam1, struct D2SkillStrc * pSkill, uint32_t dwParam2, struct D2UnitStrc * pUnit2);
-void __fastcall DrawSkillDmgAura(struct D2UnitStrc * pUnit, struct D2SkillStrc * pSkill, struct D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight);
-void __fastcall DrawSkillDmgAuraElem(struct D2UnitStrc * pUnit, struct D2SkillStrc * pSkill, struct D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight);
-void __fastcall DrawSkillDmgDualWield(struct D2UnitStrc * pUnit, struct D2SkillStrc * pSkill, struct D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight);
-void __fastcall DrawSkillDmgComplex(struct D2UnitStrc * pUnit, struct D2SkillStrc * pSkill, struct D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight);
-void __fastcall DrawSkillDmgElem2H(struct D2UnitStrc * pUnit, struct D2SkillStrc * pSkill, struct D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight);
-void __fastcall DrawSkillDmgElem2H2(struct D2UnitStrc * pUnit, struct D2SkillStrc * pSkill, struct D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight);
-void __fastcall DrawSkillDmgRanged(struct D2UnitStrc * pUnit, struct D2SkillStrc * pSkill, struct D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight);
-void __fastcall DrawSkillDmgSimple(struct D2UnitStrc * pUnit, struct D2SkillStrc * pSkill, struct D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight);
+void __fastcall DrawSkillDmgType3(struct UNIT * pUnit, struct D2SkillStrc * pSkill, struct D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight);
+void __fastcall DrawSkillDmgBasic(struct UNIT * pUnit, struct D2SkillStrc * pSkill, struct D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight);
+void __fastcall CalcAuraDamageRange(struct UNIT * pUnit, int * pnMinDamage, int * pnMaxDamage, int32_t * pElemType, int32_t nAuraBonusPct, uint32_t dwParam1, struct D2SkillStrc * pSkill, uint32_t dwParam2, struct UNIT * pUnit2);
+void __fastcall DrawSkillDmgAura(struct UNIT * pUnit, struct D2SkillStrc * pSkill, struct D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight);
+void __fastcall DrawSkillDmgAuraElem(struct UNIT * pUnit, struct D2SkillStrc * pSkill, struct D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight);
+void __fastcall DrawSkillDmgDualWield(struct UNIT * pUnit, struct D2SkillStrc * pSkill, struct D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight);
+void __fastcall DrawSkillDmgComplex(struct UNIT * pUnit, struct D2SkillStrc * pSkill, struct D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight);
+void __fastcall DrawSkillDmgElem2H(struct UNIT * pUnit, struct D2SkillStrc * pSkill, struct D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight);
+void __fastcall DrawSkillDmgElem2H2(struct UNIT * pUnit, struct D2SkillStrc * pSkill, struct D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight);
+void __fastcall DrawSkillDmgRanged(struct UNIT * pUnit, struct D2SkillStrc * pSkill, struct D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight);
+void __fastcall DrawSkillDmgSimple(struct UNIT * pUnit, struct D2SkillStrc * pSkill, struct D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight);
 // @sourcefile .\UI\SkillDesc.cpp
-void __fastcall DrawSkillDmgPoisonRange(struct D2UnitStrc * pUnit, struct D2SkillStrc * pSkill, struct D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight);
-void __fastcall DrawSkillDmgBow(struct D2UnitStrc * pUnit, struct D2SkillStrc * pSkill, struct D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight);
-void __fastcall DrawSkillDmgThrow(struct D2UnitStrc * pUnit, struct D2SkillStrc * pSkill, struct D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight);
-void __fastcall DrawSkillDmgKick(struct D2UnitStrc * pUnit, struct D2SkillStrc * pSkill, struct D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight);
-void __fastcall DrawSkillDmgFist(struct D2UnitStrc * pUnit, struct D2SkillStrc * pSkill, struct D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight);
+void __fastcall DrawSkillDmgPoisonRange(struct UNIT * pUnit, struct D2SkillStrc * pSkill, struct D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight);
+void __fastcall DrawSkillDmgBow(struct UNIT * pUnit, struct D2SkillStrc * pSkill, struct D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight);
+void __fastcall DrawSkillDmgThrow(struct UNIT * pUnit, struct D2SkillStrc * pSkill, struct D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight);
+void __fastcall DrawSkillDmgKick(struct UNIT * pUnit, struct D2SkillStrc * pSkill, struct D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight);
+void __fastcall DrawSkillDmgFist(struct UNIT * pUnit, struct D2SkillStrc * pSkill, struct D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight);
 // @sourcefile .\UI\SkillDesc.cpp
-void __fastcall DrawSkillDmgTrap(struct D2UnitStrc * pUnit, struct D2SkillStrc * pSkill, struct D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight);
-void __fastcall DrawSkillDmgConversion(struct D2UnitStrc * pUnit, struct D2SkillStrc * pSkill, struct D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight);
-void __fastcall DrawSkillDmgSummon(struct D2UnitStrc * pUnit, struct D2SkillStrc * pSkill, struct D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight);
-void __fastcall DrawSkillDmgProgressive(struct D2UnitStrc * pUnit, struct D2SkillStrc * pSkill, struct D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight);
-void __fastcall DrawSkillDmgProgElem(struct D2UnitStrc * pUnit, struct D2SkillStrc * pSkill, struct D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight);
+void __fastcall DrawSkillDmgTrap(struct UNIT * pUnit, struct D2SkillStrc * pSkill, struct D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight);
+void __fastcall DrawSkillDmgConversion(struct UNIT * pUnit, struct D2SkillStrc * pSkill, struct D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight);
+void __fastcall DrawSkillDmgSummon(struct UNIT * pUnit, struct D2SkillStrc * pSkill, struct D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight);
+void __fastcall DrawSkillDmgProgressive(struct UNIT * pUnit, struct D2SkillStrc * pSkill, struct D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight);
+void __fastcall DrawSkillDmgProgElem(struct UNIT * pUnit, struct D2SkillStrc * pSkill, struct D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nXLeft, int32_t nY, int32_t nXRight);
 BOOL __stdcall DescLineFormatMonster(uint16_t * wszText, struct D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nMaxDmgBonus);
 void __stdcall DescLineBonusList(int nChargedSkill, uint16_t wLabelStringId);
-int __stdcall HasAnyClassSkill(struct D2UnitStrc * pUnit);
+int __stdcall HasAnyClassSkill(struct UNIT * pUnit);
 // Draws skill tooltip info panel with 3 sections: skill name, damage description (via gSkillDamageDescFuncTable dispatch), and attack rating text (via gpSkillDescAttackFuncTable dispatch). Layout positions from int32_t_ARRAY_ARRAY_0072d840. Validates descdam/descatt indices (<144/<72) and checks CanUseSkill result (0/1/6/8) to enable/disable sections.
 // @sourcefile .\UI\SkillDesc.cpp
-void __fastcall DrawSkillInfo(struct D2UnitStrc * pPlayerUnit, struct D2SkillStrc * pActiveSkill, int32_t nLayoutIndex);
-void __fastcall DrawStatDamage(struct D2UnitStrc * pUnit);
-BOOL __fastcall GetSkillBonusText(struct D2UnitStrc * pUnit, int32_t bLeftSkill);
-BOOL __fastcall ProcessDescLine(struct D2UnitStrc * pUnit, uint16_t * pwszOutput, struct D2SkillsTxt * pSkillsTxt, eD2Skills eSkill, int32_t nSkillLevel, int32_t nCalcIndex, int32_t nDescLineIndex, int cCharClass);
+void __fastcall DrawSkillInfo(struct UNIT * pPlayerUnit, struct D2SkillStrc * pActiveSkill, int32_t nLayoutIndex);
+void __fastcall DrawStatDamage(struct UNIT * pUnit);
+BOOL __fastcall GetSkillBonusText(struct UNIT * pUnit, int32_t bLeftSkill);
+BOOL __fastcall ProcessDescLine(struct UNIT * pUnit, uint16_t * pwszOutput, struct D2SkillsTxt * pSkillsTxt, eD2Skills eSkill, int32_t nSkillLevel, int32_t nCalcIndex, int32_t nDescLineIndex, int cCharClass);
 // ESI is not an argument: saved at 004eef12 PUSH ESI, then set from EDX.
-void __fastcall BuildSkillTooltip(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLevel, int32_t nCalcIndex, int32_t nScreenX, int32_t nScreenY);
-void __fastcall BuildSkillTooltipNoMaxLevelCheck(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLevel, int32_t nCalcIndex, int32_t nScreenX, int32_t nScreenY);
-void __fastcall BuildSkillShortTooltip(struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLevel, int32_t nCalcIndex, int32_t nParam1, int32_t nScreenX, int32_t nScreenY);
+void __fastcall BuildSkillTooltip(struct UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLevel, int32_t nCalcIndex, int32_t nScreenX, int32_t nScreenY);
+void __fastcall BuildSkillTooltipNoMaxLevelCheck(struct UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLevel, int32_t nCalcIndex, int32_t nScreenX, int32_t nScreenY);
+void __fastcall BuildSkillShortTooltip(struct UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLevel, int32_t nCalcIndex, int32_t nParam1, int32_t nScreenX, int32_t nScreenY);
 #endif // D2_MODULE_D2Client
 // 69 internal functions (defined in .cpp)
 

@@ -14,7 +14,7 @@ namespace D2Game { namespace UNIT { namespace Party {
 
 // ChangeGoldForPlayer as SplitGoldToPartyMembers expands it for the lone-player share.
 // The exported ChangeGoldForPlayer keeps its own body: built on this twin, VC8 emits it as a call.
-static inline void ChangeGoldForPlayerInline(D2UnitStrc * pUnit, eD2UnitStat eUnitStat, int32_t nGoldDifference) {
+static inline void ChangeGoldForPlayerInline(::UNIT * pUnit, eD2UnitStat eUnitStat, int32_t nGoldDifference) {
     if (!pUnit) {
       return;
     }
@@ -25,24 +25,24 @@ static inline void ChangeGoldForPlayerInline(D2UnitStrc * pUnit, eD2UnitStat eUn
       D2Common::Stats::StatsEx::SetUnitStat(pUnit, eUnitStat, 0, 0);
       return;
     }
-    if (pUnit->eUnitType == UNIT_PLAYER) {
+    if (pUnit->eType == UNIT_PLAYER) {
       uint32_t nGoldLimit;
       switch (eUnitStat) {
-        case UNITSTAT_gold:
+        case STATS_GOLD:
           {
             nGoldLimit = D2Common::Units::GetInventoryGoldLimit(pUnit);
             if (nCurrentGold > (int)nGoldLimit) {
-              D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_gold, 0, 0);
+              D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_GOLD, 0, 0);
               return;
             }
 
             break;
           }
-        case UNITSTAT_goldbank:
+        case STATS_GOLDBANK:
           {
             nGoldLimit = D2Common::Units::GetStashGoldLimit(pUnit);
             if (nCurrentGold > (int)nGoldLimit) {
-              D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_goldbank, 0, 0);
+              D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_GOLDBANK, 0, 0);
               return;
             }
 

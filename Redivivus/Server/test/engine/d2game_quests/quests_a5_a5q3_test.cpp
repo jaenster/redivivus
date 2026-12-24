@@ -25,7 +25,7 @@ bool Holds(TestPlayer & t, uint32_t nCode) {
 
 uint8_t Status(D2QuestDataStrc * pQuest, TestPlayer & t) {
     uint8_t n = 0xff;
-    CHECK(A5Q3::StatusFilter(pQuest, t.pUnit, t.pGame->pQuestControl->pQuestFlags, Record(t), &n));
+    CHECK(A5Q3::StatusFilter(pQuest, t.pUnit, t.pGame->hsQuestList->pQuestFlags, Record(t), &n));
     return n;
 }
 
@@ -39,7 +39,7 @@ TEST_CASE("quests: A5Q3 ActiveFilter shows the mark per npc and record") {
     QuestScope tScope(p->pGame);
     D2QuestDataStrc * pQuest = Prison(p->pGame);
     D2BitBufferStrc * pRecord = Record(*p);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->pQuestSpecificData.pA5Q3->nIceItemCount = 0;
 
     // Malah 0x201: state 1 -> mark; state 4 with no scroll in the game -> mark; state 2 -> none.
@@ -98,9 +98,9 @@ TEST_CASE("quests: A5Q3 StatusFilter maps the record to the journal byte") {
     CHECK(Status(pQuest, *p) == 5);
     ClearQuest(pRecord, QUEST_PrisonOfIce);
     // Closed for the game -> 0.
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     CHECK(Status(pQuest, *p) == 0);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     // No scroll anywhere, CannotComplete -> 0xc.
     Set(pRecord, QUEST_PrisonOfIce, QUESTSTATE_CannotCompleteQuestInGame);
     CHECK(Status(pQuest, *p) == 0xc);
@@ -131,14 +131,14 @@ TEST_CASE("quests: A5Q3 SequenceFilter opens the quest, then chains to Betrayal"
     QuestScope tScope(pGame);
     D2QuestDataStrc * pQuest = Prison(pGame);
     D2QuestDataStrc * pBetrayal = Quest(pGame, QUESTINT_BetrayalOfHaggorath);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 0;
     CHECK(A5Q3::SequenceFilter(pQuest));
     CHECK(pQuest->nStateFlag == 1);
     // Finished (state 5): nSequenceQuestId 34 is consumed as internal slot 34, A5Q4 (docs/quests.md,
     // the sequence chain), whose filter opens Betrayal 0 -> 1.
     pQuest->nStateFlag = 5;
-    pBetrayal->bIsNotIntroduction = 1;
+    pBetrayal->bInThisGame = 1;
     pBetrayal->nStateFlag = 0;
     CHECK(A5Q3::SequenceFilter(pQuest));
     CHECK(pQuest->nStateFlag == 5);
@@ -157,7 +157,7 @@ TEST_CASE("quests: A5Q3 Malah's first talk moves the quest to state 2") {
     D2BitBufferStrc * pRecord = Record(*p);
     ScopedNpc tMalah(*p, kMalah);
     REQUIRE(tMalah.Get() != nullptr);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 1;
     pQuest->nStateFlagPrev = 0;
     p->Drain();
@@ -224,7 +224,7 @@ TEST_CASE("quests: A5Q3 Malah's scroll frees Anya and both rewards complete the 
     REQUIRE(tMalah.Get() != nullptr);
     REQUIRE(tAnya.Get() != nullptr);
     PortalFlagReset tFlag(D2Common::Units::UnitGetRoom(p->pUnit));
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 3;
     pQuest->nStateFlagPrev = 1;
     pBlock->nIceItemCount = 0;
@@ -275,7 +275,7 @@ TEST_CASE("quests: A5Q3 Malah's scroll frees Anya and both rewards complete the 
     pBlock->bFrozenAnyaSpawning = 0;
     A5Q3::SpawnFrozenAnya(pGame, p->pUnit);
     CHECK(pBlock->bFrozenAnyaSpawning == 1);
-    D2UnitStrc * pIce = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_OBJECT, pBlock->nFrozenAnyaObjectGUID);
+    UNIT * pIce = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_OBJECT, pBlock->nFrozenAnyaObjectGUID);
     REQUIRE(pIce != nullptr);
     CHECK(UnitGetClass(pIce) == 0x22e);
 
@@ -284,10 +284,10 @@ TEST_CASE("quests: A5Q3 Malah's scroll frees Anya and both rewards complete the 
     D2ObjectOperateFnArg tOp;
     memset(&tOp, 0, sizeof(tOp));
     tOp.sArg.pGame = pGame;
-    tOp.sArg.pVictim = pIce;
-    tOp.pAttacker = p->pUnit;
+    tOp.sArg.hObject = pIce;
+    tOp.hPlayer = p->pUnit;
     tOp.nObjectClassId = 0x22e;
-    D2QuestTimerStrc * pTimerBefore = pGame->pQuestControl->pTimer;
+    D2QuestTimerStrc * pTimerBefore = pGame->hsQuestList->pTimer;
     CHECK(A5Q3::OperateFuncRescueAnyaFromPortal(&tOp) == 0);
     CHECK_FALSE(Holds(*p, kIce));
     CHECK(pBlock->nIceItemCount == 0);
@@ -297,11 +297,11 @@ TEST_CASE("quests: A5Q3 Malah's scroll frees Anya and both rewards complete the 
     CHECK(Has(pRecord, QUEST_PrisonOfIce, QUESTSTATE_JustCompleted));
     CHECK(Has(pRecord, QUEST_PrisonOfIce, QUESTSTATE_RewardAwaits));
     CHECK(pBlock->bTransformComplete == 1);
-    CHECK(pBlock->nTransformX == D2Common::Units::GetXPosFromDynamicPathUnit(pIce));
-    CHECK(pBlock->nTransformY == D2Common::Units::GetYPosFromDynamicPathUnit(pIce));
-    REQUIRE(pGame->pQuestControl->pTimer != pTimerBefore);
-    CHECK(pGame->pQuestControl->pTimer->pfUpdate == A5Q3::TransformFrozenAnya);
-    CHECK(pGame->pQuestControl->pTimer->dwTimeout == 1);
+    CHECK(pBlock->nTransformX == D2Common::Units::UnitGetGameX(pIce));
+    CHECK(pBlock->nTransformY == D2Common::Units::UnitGetGameY(pIce));
+    REQUIRE(pGame->hsQuestList->pTimer != pTimerBefore);
+    CHECK(pGame->hsQuestList->pTimer->pfUpdate == A5Q3::TransformFrozenAnya);
+    CHECK(pGame->hsQuestList->pTimer->dwTimeout == 1);
     // The player who freed her is not locked out.
     CHECK_FALSE(Has(pRecord, QUEST_PrisonOfIce, QUESTSTATE_CannotCompleteQuestInGame));
 
@@ -312,12 +312,12 @@ TEST_CASE("quests: A5Q3 Malah's scroll frees Anya and both rewards complete the 
     pBlock->nTransformStep = 0;
     CHECK(A5Q3::TransformFrozenAnya(pGame, pQuest) == 0);
     CHECK(pBlock->nTransformStep == 1);
-    CHECK(UnitGetMode(pIce) == 2);
+    CHECK(UnitGetMode(pIce) == OBJECT_MODE_OPENED);
     CHECK(A5Q3::TransformFrozenAnya(pGame, pQuest) == 1);
     CHECK(pBlock->nTransformStep == 2);
     CHECK(pBlock->bAnyaTransformed == 1);
     CHECK(pBlock->bTransformComplete == 0);
-    D2UnitStrc * pThawed = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, pBlock->nAnyaMonsterGUID);
+    UNIT * pThawed = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, pBlock->nAnyaMonsterGUID);
     REQUIRE(pThawed != nullptr);
     CHECK(UnitGetClass(pThawed) == kFrozenAnya);
     // Done: a third call does nothing.
@@ -350,11 +350,11 @@ TEST_CASE("quests: A5Q3 Malah's scroll frees Anya and both rewards complete the 
     const std::vector<uint32_t> aItems = D2GamePlayersTest::UnitGuids(pGame, UNIT_ITEM);
     D2QuestArgStrc tWeapon = NpcMessage(pGame, p->pUnit, tAnya.Get(), kAnya, 0x4ea8);
     A5Q3::ScrollMessageCallback(pQuest, &tWeapon);
-    std::vector<D2UnitStrc *> aNew = NewUnits(pGame, UNIT_ITEM, aItems);
+    std::vector<UNIT *> aNew = NewUnits(pGame, UNIT_ITEM, aItems);
     REQUIRE(aNew.size() == 1);
     const uint32_t nCode = (uint32_t)D2Common::DATATBLS::ItemTbls::ItemsGetLine(UnitGetClass(aNew[0]))->dwCode;
     CHECK((nCode == Code("ba1 ") || nCode == Code("ba2 ") || nCode == Code("ba3 ") || nCode == Code("ba4 ") || nCode == Code("ba5 ")));
-    CHECK(D2Common::ITEMS::Items::GetItemQuality(aNew[0]) == QUALITY_RARE);
+    CHECK(D2Common::ITEMS::Items::ITEMSDataGetModType(aNew[0]) == QUALITY_RARE);
     CHECK(HasAlert(p->Drain(), 33, 0x10));
     CHECK(Has(pRecord, QUEST_PrisonOfIce, QUESTSTATE_Step0x09));
     CHECK(Has(pRecord, QUEST_PrisonOfIce, QUESTSTATE_Completed));

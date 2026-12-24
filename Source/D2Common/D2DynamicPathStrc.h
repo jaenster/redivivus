@@ -17,8 +17,8 @@
 #include "Source/D2Common/Path/DynamicPath.h"
 
 // Forward declarations
-struct D2RoomStrc;
-struct D2UnitStrc;
+struct ROOM;
+struct UNIT;
 typedef uint32_t eD2CollisionShapeType;
 
 // Data types
@@ -34,29 +34,29 @@ union D2DynamicPathCoordsUnion {
 #define D2_DEFINED_D2DynamicPathStrc
 #pragma pack(push, 1)
 struct D2DynamicPathStrc {
-    /* 0x000 */ D2DynamicPathCoordsUnion Coords; // Fixed-point world pos (hi=tile, lo=subtile)
+    /* 0x000 */ D2DynamicPathCoordsUnion tGameCoord; // Fixed-point world pos (hi=tile, lo=subtile)
     /* 0x008 */ POINT ScreenPos; // Screen X/Y derived from world coords
     /* 0x010 */ D2PathPointStrc tTargetCoord; // Target subtile X/Y; read and copied as one dword (0x0064939b, 0x00649a5d, 0x0067a2bc)
     /* 0x014 */ D2PathPointStrc tPrevTargetCoord; // Previous target X/Y; copied as one dword (0x00465153)
     /* 0x018 */ D2PathPointStrc tSavedTargetCoord; // Saved/final target X/Y; copied as one dword (0x00465159)
-    /* 0x01C */ struct D2RoomStrc * pRoom; // Current room the unit occupies
-    /* 0x020 */ struct D2RoomStrc * pRoomNext; // Previous/next room during transitions
+    /* 0x01C */ struct ROOM * pRoom; // Current room the unit occupies
+    /* 0x020 */ struct ROOM * pRoomNext; // Previous/next room during transitions
     /* 0x024 */ int nPathPointIndex; // Current index in PathPoints array
-    /* 0x028 */ int dwPathPoints; // Number of path points (max 77)
+    /* 0x028 */ int nPathLength; // Number of path points (max 77)
     /* 0x02C */ struct D2DynamicPathStrc * pServerPath; // Server-authoritative path copy synced by SyncPathFromServer
-    /* 0x030 */ struct D2UnitStrc * pOwner; // Unit that owns this path
-    /* 0x034 */ int nFlags; // eD2DynamicPathFlags bitmask
+    /* 0x030 */ struct UNIT * hUnit; // Unit that owns this path
+    /* 0x034 */ int dwFlags; // eD2DynamicPathFlags bitmask
     /* 0x038 */ int nSavedPathPoints; // Saved path point count, cleared during recalc
-    /* 0x03C */ int ePathType; // eD2PathTypes - current path type
-    /* 0x040 */ int dwPrevPathType; // eD2PathTypes - previous path type
-    /* 0x044 */ int nUnitSize; // Unit collision size (from GetUnitSizeX)
+    /* 0x03C */ int eType; // eD2PathTypes - current path type
+    /* 0x040 */ int ePrevType; // eD2PathTypes - previous path type
+    /* 0x044 */ int nUnitSize; // Unit collision size (from UnitCalculateSizeX)
     /* 0x048 */ eD2CollisionShapeType nCollisionPattern; // Unit interaction width
     /* 0x04C */ int nCollisionFlag; // Collision flag for this unit type (0x80=player, 0x100=monster)
     /* 0x050 */ int nMoveTestCollisionMask; // Collision check pattern / AI flags
     /* 0x054 */ short eCollisionFlag; // Result collision flags from movement
     /* 0x056 */ short _pad56; // Alignment padding
-    /* 0x058 */ struct D2UnitStrc * pTargetUnit; // Unit being targeted
-    /* 0x05C */ int eTargetType; // eD2UnitType of target
+    /* 0x058 */ struct UNIT * hTarget; // Unit being targeted
+    /* 0x05C */ int eTargetType; // UNIT_TYPE of target
     /* 0x060 */ int nTargetGUID; // GUID of target unit
     /* 0x064 */ uint8_t nDirection; // Current facing direction 0-63
     /* 0x065 */ uint8_t nNewDirection; // New direction being turned toward
@@ -75,7 +75,7 @@ struct D2DynamicPathStrc {
     /* 0x088 */ int nAcceleration; // Acceleration per tick
     /* 0x08C */ int nAccelerationCounter; // Ticks since last accel step (triggers at >4)
     /* 0x090 */ uint8_t nDist; // Dist value (settable)
-    /* 0x091 */ uint8_t nDistMax; // Max IDA* search distance
+    /* 0x091 */ uint8_t bDistMax; // Max IDA* search distance
     /* 0x092 */ uint8_t nIdaStarVariable; // IDA* search depth variable
     /* 0x093 */ uint8_t nStepNum; // Step number counter
     /* 0x094 */ uint8_t nDistance; // Distance traveled (0-255)
@@ -84,7 +84,7 @@ struct D2DynamicPathStrc {
     /* 0x097 */ uint8_t _pad97; // Alignment padding
     /* 0x098 */ int nDirOffset; // Direction offset per path type (set by SetPathType)
     /* 0x09C */ D2PathPointStrc PathPoints[78]; // Path waypoints array (78 entries, index 0=current pos, 1-77=waypoints)
-    /* 0x1D4 */ int nSaveCoordsSize; // Number of saved collision coords / init coords size
+    /* 0x1D4 */ int nSteps; // Number of saved collision coords / init coords size
     /* 0x1D8 */ D2PathPointStrc SaveCoords[10]; // Saved collision test coords / init coords
 };
 #pragma pack(pop)

@@ -35,8 +35,8 @@ int32_t __stdcall TileProjectForEachTileEntry(pfnTileEntryEnum pfnCallback, void
 // Returns the tile library whose pTiles array holds pTargetEntry, or NULL.
 struct D2TileLibraryHeaderStrc * __stdcall TileProjectFindLibraryOfTile(struct D2TileLibraryEntryStrc * pTargetEntry);
 void __fastcall PaletteLoadFromFile(char * szPaletteName, int32_t nPaletteSet);
-int __fastcall FindLowestSetBitThunk(int dwMask);
-uint32_t __stdcall PaletteGetColorShiftIndex(int32_t nIndex, uint32_t dwMask);
+int __fastcall GetFirstBitThunk(int dwMask);
+uint32_t __stdcall PaletteGetColorShiftIndex(int32_t nIndex, uint32_t nNumberOfDirections);
 #endif // D2_MODULE_D2CMP
 
 }} // namespace D2CMP::Pallete

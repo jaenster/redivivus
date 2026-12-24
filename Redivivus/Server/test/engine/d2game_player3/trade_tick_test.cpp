@@ -27,8 +27,8 @@ constexpr int32_t kTradeTimer = 0xd;
 constexpr uint32_t kLockFlag = 0x400000;    // eUnitFlagsEx bit the trade lock sets
 constexpr uint32_t kLockFlags = 0xc00000;   // the lock bit and the refresh bit cleared on return to 3
 
-D2UnitDataPlayerStrc * Data(D2UnitStrc * pPlayer) {
-    return D2Common::Units::GetPlayerData(pPlayer);
+D2UnitDataPlayerStrc * Data(UNIT * pPlayer) {
+    return D2Common::Units::UnitGetPlayerInfo(pPlayer);
 }
 
 bool Has(const std::string & s, std::initializer_list<uint8_t> aBytes) {
@@ -39,15 +39,15 @@ uint32_t Frame() {
     return Town().pGame->dwGameFrame;
 }
 
-uint32_t TimerAt(D2UnitStrc * pUnit) {
+uint32_t TimerAt(UNIT * pUnit) {
     return Event::GetTimerFrame(Town().pGame, pUnit, (eD2TimerTypeDWORD)kTradeTimer);
 }
 
-void ClearTimer(D2UnitStrc * pUnit) {
+void ClearTimer(UNIT * pUnit) {
     Event::RemoveUnitTimersByType(Town().pGame, pUnit, (eD2TimerTypeDWORD)kTradeTimer, 0);
 }
 
-void Tick(D2UnitStrc * pUnit) {
+void Tick(UNIT * pUnit) {
     Trade::PlrTradeProcessTradeStateTick(Town().pGame, pUnit, nullptr, nullptr);
 }
 
@@ -56,8 +56,8 @@ void Tick(D2UnitStrc * pUnit) {
 struct TradePair {
     Hero tA{0, "p3tra"};
     Hero tB{1, "p3trb"};
-    D2UnitStrc * A() { return tA.pPlayer; }
-    D2UnitStrc * B() { return tB.pPlayer; }
+    UNIT * A() { return tA.pPlayer; }
+    UNIT * B() { return tB.pPlayer; }
     bool Ok() const { return tA.pPlayer && tB.pPlayer; }
     void Open() {
         D2Game::UNIT::ProcessInventoryUpdates(Town().pGame, A());
@@ -82,7 +82,7 @@ struct TradePair {
             Data(B())->dwTradeState = 3;
             Trade::ClickButton(Town().pGame, A(), kCancel, 0);
         }
-        for (D2UnitStrc * p : {A(), B()}) {
+        for (UNIT * p : {A(), B()}) {
             ClearTimer(p);
             Data(p)->dwTradeState = 0;
             p->eUnitFlagsEx &= ~kLockFlags;
@@ -114,8 +114,8 @@ TEST_CASE("player3: the trade tick settles a lock without an accept lock back to
     TradePair t;
     REQUIRE(t.Ok());
     t.Open();
-    REQUIRE(Data(t.A())->pTradeCopyInventory != nullptr);
-    Data(t.A())->pTradeCopyInventory->dwAcceptLockEndTick = 0;
+    REQUIRE(Data(t.A())->hTrade != nullptr);
+    Data(t.A())->hTrade->dwAcceptLockEndTick = 0;
     Data(t.A())->dwTradeState = 7;
     t.A()->eUnitFlagsEx |= kLockFlag;
     Tick(t.A());
@@ -135,7 +135,7 @@ TEST_CASE("player3: the trade tick holds the accept lock until its end tick") {
     TradePair t;
     REQUIRE(t.Ok());
     t.Open();
-    D2TradeRecordStrc * pCopy = Data(t.A())->pTradeCopyInventory;
+    D2TradeRecordStrc * pCopy = Data(t.A())->hTrade;
     REQUIRE(pCopy != nullptr);
     pCopy->dwAcceptLockEndTick = 0xfffffff0u;
     Data(t.A())->dwTradeState = 8;
@@ -217,8 +217,8 @@ TEST_CASE("player3: the trade tick's second lock waits for pending updates, then
     Tick(t.A());
     CHECK(Data(t.A())->dwTradeState == 12);
     CHECK(Data(t.B())->dwTradeState == 9);
-    CHECK(Data(t.A())->pTradeCopyInventory == nullptr);
-    CHECK(Data(t.B())->pTradeCopyInventory == nullptr);
+    CHECK(Data(t.A())->hTrade == nullptr);
+    CHECK(Data(t.B())->hTrade == nullptr);
     CHECK(Trade::IsInteractingWithPlayer(Town().pGame, t.A(), 0) == 0);
     CHECK(Has(t.tA.TakePackets(), {0x77, 0x0c}));
     CHECK(Has(t.tB.TakePackets(), {0x77, 0x0c}));
@@ -244,7 +244,7 @@ TEST_CASE("player3: an accept request during a pending update defers the lock or
         } else {
             CHECK(Data(t.A())->dwTradeState == 12);
             CHECK(Data(t.B())->dwTradeState == 9);
-            CHECK(Data(t.A())->pTradeCopyInventory == nullptr);
+            CHECK(Data(t.A())->hTrade == nullptr);
         }
         t.A()->eUnitFlagsEx &= ~0x800000u;
     }
@@ -256,7 +256,7 @@ TEST_CASE("player3: a trade button without a trading partner is refused") {
     ITEMS_TEST_REQUIRE_TOWN();
     TradePair t;
     REQUIRE(t.Ok());
-    D2UnitStrc * pSword = GiveItem(t.A(), "ssd", 0, 0, true);
+    UNIT * pSword = GiveItem(t.A(), "ssd", 0, 0, true);
     REQUIRE(pSword != nullptr);
     t.Drain();
     CHECK(Trade::ClickButton(Town().pGame, t.A(), 4, 0) == SERVERSTATUS_OK);
@@ -274,7 +274,7 @@ TEST_CASE("player3: an item added after an accept resets the gold and the accept
     ITEMS_TEST_REQUIRE_TOWN();
     TradePair t;
     REQUIRE(t.Ok());
-    D2UnitStrc * pSword = GiveItem(t.A(), "ssd", 0, 0, true);
+    UNIT * pSword = GiveItem(t.A(), "ssd", 0, 0, true);
     REQUIRE(pSword != nullptr);
     t.Open();
     const int nBefore = CountItems(t.B());

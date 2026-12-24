@@ -19,7 +19,7 @@
         "SpawnOutdoorLevelPreset"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "D2LvlPrestId",
         "D2LvlPrestTxt",
         "uint32_t"
@@ -60,7 +60,7 @@
       ],
       "usedTypes": [
         "D2DrlgLevelDataWildernessLevel",
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "D2DrlgOrthStrc"
       ],
       "dh": "d920e67c",
@@ -86,7 +86,7 @@
         "SpawnOutdoorLevelPresetEx"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "D2SeedStrc",
         "uint32_t"
       ],
@@ -113,7 +113,7 @@
         "AddAct124SecondaryBorder"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc"
+        "DRLG_LEVEL"
       ],
       "dh": "6f9784bd",
       "paramStorage": [
@@ -124,7 +124,7 @@
       ]
     },
     {
-      "name": "AddExits",
+      "name": "sAddTheExitsAndStuff",
       "address": "0067f670",
       "lines": [
         {
@@ -134,14 +134,14 @@
       ],
       "namespace": "D2Common::Drlg::OutDesr",
       "calledFunctions": [
-        "AddExits",
+        "sAddTheExitsAndStuff",
         "SpawnOutdoorLevelPreset",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "int32_t"
       ],
       "dh": "f45f58de",
@@ -167,7 +167,7 @@
         "sPlacePresetVariants"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "D2LvlPrestId"
       ],
       "dh": "610eeebd",
@@ -193,7 +193,7 @@
         "sPlacePresetVariants"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "D2LvlPrestId"
       ],
       "dh": "24695813",
@@ -219,7 +219,7 @@
         "sPlacePresetVariants"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "D2LvlPrestId"
       ],
       "dh": "e0f3bd7d",
@@ -245,7 +245,7 @@
         "sPlacePresetVariants"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "D2LvlPrestId"
       ],
       "dh": "5b5990f4",
@@ -271,7 +271,7 @@
         "sPlacePresetVariants"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "D2LvlPrestId"
       ],
       "dh": "82a90edd",
@@ -297,7 +297,7 @@
         "sPlacePresetVariants"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "D2LvlPrestId"
       ],
       "dh": "58def09b",
@@ -323,7 +323,7 @@
         "SpawnOutdoorLevelPresetEx"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "uint32_t"
       ],
       "dh": "c6910f94",
@@ -349,7 +349,7 @@
         "sPlacePresetVariants"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "D2LvlPrestId"
       ],
       "dh": "82c54659",
@@ -376,7 +376,7 @@
         "PlaceAct1245OutdoorBorders",
         "PlaceAct2CanyonExitPresets",
         "sAddAct124SecondaryBorderSubId213",
-        "AddExits",
+        "sAddTheExitsAndStuff",
         "SpawnAct12Shrines",
         "sPlaceFillsInRockyWaste",
         "sPlaceCliffs",
@@ -391,7 +391,7 @@
         "SpawnOutdoorLevelPresetEx"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "D2LvlPrestId"
       ],
       "dh": "d9731b1c",

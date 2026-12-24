@@ -18,8 +18,8 @@
         "DrlgRoomGetAdjacentRoomsList"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2RoomStrc *",
+        "ROOM",
+        "ROOM *",
         "int32_t",
         "uint32_t"
       ],
@@ -53,11 +53,11 @@
         "GetDistanceBetweenUnits",
         "GetXPos",
         "GetYPos",
-        "GetUnitSizeX"
+        "UnitCalculateSizeX"
       ],
       "usedTypes": [
-        "D2UnitStrc",
-        "eD2UnitType",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -87,11 +87,11 @@
         "GetCollisionDistance",
         "GetXPos",
         "GetYPos",
-        "GetUnitSizeX"
+        "UnitCalculateSizeX"
       ],
       "usedTypes": [
-        "D2UnitStrc",
-        "eD2UnitType",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "37587cd0",
@@ -122,8 +122,8 @@
         "GetYPos"
       ],
       "usedTypes": [
-        "D2UnitStrc",
-        "eD2UnitType",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "4698f3a3",
@@ -158,8 +158,8 @@
         "GetYPos"
       ],
       "usedTypes": [
-        "D2UnitStrc",
-        "eD2UnitType",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -195,7 +195,7 @@
       ],
       "usedTypes": [
         "D2DrlgRoomCoordsStrc",
-        "D2RoomStrc",
+        "ROOM",
         "int32_t"
       ],
       "dh": "e398c4a6",
@@ -230,20 +230,20 @@
       "namespace": "D2Common::Collision::Collision",
       "calledFunctions": [
         "FindNearbyUnitByCallback",
-        "GetUnitSizeX",
+        "UnitCalculateSizeX",
         "UnitGetRoom",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "DrlgRoomGetAdjacentRoomsList",
         "sCoordIsInRoom",
         "GetXPos",
         "GetYPos"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2RoomStrc *",
-        "D2UnitStrc",
-        "eD2UnitType",
+        "ROOM",
+        "ROOM *",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t",
         "pfnUnitProximityTest"
       ],
@@ -277,14 +277,14 @@
         "CallCollisionFunc",
         "DrlgRoomGetAdjacentRoomsList",
         "sCoordIsInRoom",
-        "GetUnitSizeX",
+        "UnitCalculateSizeX",
         "GetXPos",
         "GetYPos"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2UnitStrc",
-        "eD2UnitType",
+        "ROOM",
+        "UNIT",
+        "UNIT_TYPE",
         "fpMissileSrvDoFuncData",
         "int32_t"
       ],

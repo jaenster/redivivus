@@ -1,12 +1,12 @@
 // Redivivus' own code, not recovered from any Blizzard binary.
 //
-// Small Storm and Fog helpers: the list-node copies kept in SERR.CPP and Storm's WindowHandle.cpp
-// (link, relink, unlink, the node allocator), WndGetWndProc, Fog's calc bytecode evaluator on
+// Small Storm and Fog helpers: the list-node copies kept in SERR.CPP and Storm's SMsg.cpp
+// (link, relink, unlink, the node allocator), SMsgGetGenericWndProc, Fog's calc bytecode evaluator on
 // hand-assembled formulas (each opcode's stack effect, cut-short operands, the function table's
 // argument counts), and Fog::Debug's executable folder. No tables.
 #include "Source/Storm/Source/SErr.h"
 #include "Source/Storm/Source/SComp.h"  // StormLinkedListStrc
-#include "Source/Storm/WindowHandle.h"
+#include "Source/Storm/Source/SMsg.h"
 #include "Source/Fog/Skills.h"
 #include "Source/D2Client/Unit/Item.h"
 #include "Source/Fog/Debug.h"
@@ -19,7 +19,7 @@
 namespace stormfog4 {
 
 namespace SE = Storm::Source::SErr;
-namespace WH = Storm::WindowHandle;
+namespace WH = Storm::Source::SMsg;
 
 struct MiscNode {
     StormLinkStrc link;
@@ -92,7 +92,7 @@ TEST_CASE("storm: SERR's list-node copies link, relink, unlink and free nodes") 
     CHECK(tLink.pNext == 0);
 }
 
-TEST_CASE("storm: WindowHandle's list-node copies and WndGetWndProc") {
+TEST_CASE("storm: SMsg's list-node copies and SMsgGetGenericWndProc") {
     StormLinkedListStrc tList;
     memset(&tList, 0, sizeof(tList));
     CHECK(WH::TSListConstruct2(&tList) == &tList);
@@ -117,8 +117,8 @@ TEST_CASE("storm: WindowHandle's list-node copies and WndGetWndProc") {
     WH::WndUnlinkListNode(&tList, &b.link);
     CHECK(tList.head.pNext == ~(intptr_t)&tList.head);
     // Resource 0 is the generic window procedure; anything else is refused.
-    CHECK(WH::WndGetWndProc(0) == (uint8_t *)WH::GenericWndProc);
-    CHECK(WH::WndGetWndProc(7) == nullptr);
+    CHECK(WH::SMsgGetGenericWndProc(0) == (uint8_t *)WH::GenericWndProc);
+    CHECK(WH::SMsgGetGenericWndProc(7) == nullptr);
     CHECK(WH::SErrGetLastError() == 0x57u);
     uint32_t aTriple[3] = {1, 2, 3};
     CHECK(WH::Unknown1(aTriple) == 0);

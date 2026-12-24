@@ -322,8 +322,11 @@ int gnGlideTextureMemoryUsed = 0; D2_GLOBAL_GUARD(gnGlideTextureMemoryUsed, "gnG
 uint32_t gbGlideIsDebugBuild = 0; D2_GLOBAL_GUARD(gbGlideIsDebugBuild, "gbGlideIsDebugBuild");
 FxI32 gnGlideTextureMemoryMask = 0; D2_GLOBAL_GUARD(gnGlideTextureMemoryMask, "gnGlideTextureMemoryMask");
 int gnGlideSecondaryTMUCount[2] = {}; D2_GLOBAL_GUARD(gnGlideSecondaryTMUCount, "gnGlideSecondaryTMUCount");
-uint32_t ghGlideWindow = 0; D2_GLOBAL_GUARD(ghGlideWindow, "ghGlideWindow");
-uint32_t gbGlideInitialized = 0; D2_GLOBAL_GUARD(gbGlideInitialized, "gbGlideInitialized");
+// Each renderer has a flag of this name.
+namespace D2Glide {
+uint32_t sgfWindowOpen = 0; D2_GLOBAL_GUARD(sgfWindowOpen, "D2Glide::sgfWindowOpen");
+}
+uint32_t sgfInitialized = 0; D2_GLOBAL_GUARD(sgfInitialized, "sgfInitialized");
 uint32_t gbPlayingCutScene = 0; D2_GLOBAL_GUARD(gbPlayingCutScene, "gbPlayingCutScene");
 int gbWINDOWED = 0; D2_GLOBAL_GUARD(gbWINDOWED, "gbWINDOWED");
 uint32_t gnGlideColorCombineMode = 0; D2_GLOBAL_GUARD(gnGlideColorCombineMode, "gnGlideColorCombineMode");
@@ -334,13 +337,13 @@ uint32_t gbGlidePerspectiveMode = 0; D2_GLOBAL_GUARD(gbGlidePerspectiveMode, "gb
 uint32_t gnGlideSpriteSecondaryTMUEnabled = 0; D2_GLOBAL_GUARD(gnGlideSpriteSecondaryTMUEnabled, "gnGlideSpriteSecondaryTMUEnabled");
 uint32_t gnGlideTMUIndex = 0; D2_GLOBAL_GUARD(gnGlideTMUIndex, "gnGlideTMUIndex");
 D2GlideVertexTexCacheBlockStrc gGlideVertex0 = {}; D2_GLOBAL_GUARD(gGlideVertex0, "gGlideVertex0");
-uint8_t * gpGlideSpriteBuffer = 0; D2_GLOBAL_GUARD(gpGlideSpriteBuffer, "gpGlideSpriteBuffer");
-void * gpGlideSpritePixelBuffer = 0; D2_GLOBAL_GUARD(gpGlideSpritePixelBuffer, "gpGlideSpritePixelBuffer");
+uint8_t * sgpbDecompressionBuffer = 0; D2_GLOBAL_GUARD(sgpbDecompressionBuffer, "sgpbDecompressionBuffer");
+void * sgpbHighlightBuffer = 0; D2_GLOBAL_GUARD(sgpbHighlightBuffer, "sgpbHighlightBuffer");
 uint32_t gaGlideColorDebugGradientIndices[1024] = {}; D2_GLOBAL_GUARD(gaGlideColorDebugGradientIndices, "gaGlideColorDebugGradientIndices");
 namespace D2Glide::Renderer::Glide {
 uint32_t gaGlideDebugFontTexStartAddrs[96] = {}; D2_GLOBAL_GUARD(gaGlideDebugFontTexStartAddrs, "D2Glide::Renderer::Glide::gaGlideDebugFontTexStartAddrs");
 int gaGlideDebugFontCharWidths[96] = {}; D2_GLOBAL_GUARD(gaGlideDebugFontCharWidths, "D2Glide::Renderer::Glide::gaGlideDebugFontCharWidths");
-void * gpGlideDebugFontTexture = 0; D2_GLOBAL_GUARD(gpGlideDebugFontTexture, "D2Glide::Renderer::Glide::gpGlideDebugFontTexture");
+void * sgpbCharMapBase = 0; D2_GLOBAL_GUARD(sgpbCharMapBase, "D2Glide::Renderer::Glide::sgpbCharMapBase");
 uint8_t * * gpnLightmapRowPointers = 0; D2_GLOBAL_GUARD(gpnLightmapRowPointers, "D2Glide::Renderer::Glide::gpnLightmapRowPointers");
 void * gapGlideGroundStripVertexPtrs[60] = {}; D2_GLOBAL_GUARD(gapGlideGroundStripVertexPtrs, "D2Glide::Renderer::Glide::gapGlideGroundStripVertexPtrs");
 uint8_t gbGlideGlobalLightGreen = 0; D2_GLOBAL_GUARD(gbGlideGlobalLightGreen, "D2Glide::Renderer::Glide::gbGlideGlobalLightGreen");
@@ -356,7 +359,7 @@ uint8_t (*gpGlideSmackerTexBuf0)[32768] = 0; D2_GLOBAL_GUARD(gpGlideSmackerTexBu
 uint8_t (*gpGlideSmackerTexBuf1)[32768] = 0; D2_GLOBAL_GUARD(gpGlideSmackerTexBuf1, "D2Glide::Renderer::Glide::gpGlideSmackerTexBuf1");
 uint32_t gnGlideSmackTex1StartAddr = 0; D2_GLOBAL_GUARD(gnGlideSmackTex1StartAddr, "D2Glide::Renderer::Glide::gnGlideSmackTex1StartAddr");
 uint32_t gnGlideSmackTex2StartAddr = 0; D2_GLOBAL_GUARD(gnGlideSmackTex2StartAddr, "D2Glide::Renderer::Glide::gnGlideSmackTex2StartAddr");
-uint8_t (*gpGlideSmackerTexBuf2)[32768] = 0; D2_GLOBAL_GUARD(gpGlideSmackerTexBuf2, "D2Glide::Renderer::Glide::gpGlideSmackerTexBuf2");
+uint8_t (*sgbSmack8BitBuffer)[32768] = 0; D2_GLOBAL_GUARD(sgbSmack8BitBuffer, "D2Glide::Renderer::Glide::sgbSmack8BitBuffer");
 uint32_t gnGlideTMUHandle = 0; D2_GLOBAL_GUARD(gnGlideTMUHandle, "D2Glide::Renderer::Glide::gnGlideTMUHandle");
 } // namespace D2Glide::Renderer::Glide
 

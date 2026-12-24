@@ -83,14 +83,14 @@ D2_INLINE int __fastcall GetNPCBitIndex(int32_t nMonStatsId) {
 }
 
 // 1.14d mac: 001fb649
-void __fastcall SetSpokenWithNPC(D2UnitStrc * pUnit, ::SGAMEDATA * pGame, int32_t nMonStatsId) {
-    D2UnitDataPlayerInteractedNPCStrc* pInteractedNPCs = D2Common::Units::GetPlayerData(pUnit)->pInteractedNPCs[pGame->nDifficulty];
+void __fastcall SetSpokenWithNPC(::UNIT * pUnit, ::SGAMEDATA * pGame, int32_t nMonStatsId) {
+    D2UnitDataPlayerInteractedNPCStrc* pInteractedNPCs = D2Common::Units::UnitGetPlayerInfo(pUnit)->pInteractedNPCs[pGame->bDifficultyLevel];
     Fog::BitBuffer::SetBitAtOffset((char*)pInteractedNPCs->pIntro->pBuffer, GetNPCBitIndex(nMonStatsId));
 }
 
 // 1.14d mac: 001fb6a1
-BOOL __fastcall CheckIfSpokenWithNPC(D2UnitStrc * pUnit, ::SGAMEDATA * pGame, int32_t nMonStatsId) {
-    D2UnitDataPlayerInteractedNPCStrc* pInteractedNPCs = D2Common::Units::GetPlayerData(pUnit)->pInteractedNPCs[pGame->nDifficulty];
+BOOL __fastcall CheckIfSpokenWithNPC(::UNIT * pUnit, ::SGAMEDATA * pGame, int32_t nMonStatsId) {
+    D2UnitDataPlayerInteractedNPCStrc* pInteractedNPCs = D2Common::Units::UnitGetPlayerInfo(pUnit)->pInteractedNPCs[pGame->bDifficultyLevel];
     return Fog::BitBuffer::CheckBitAtOffset((char*)pInteractedNPCs->pIntro->pBuffer, GetNPCBitIndex(nMonStatsId));
 }
 
@@ -105,8 +105,8 @@ BOOL __fastcall IntroNPCCheckIfSpokenWithNPCIntro2(D2UnitDataPlayerInteractedNPC
 }
 
 // 1.14d mac: 001fb785
-void __fastcall UnsetSpokenWithNPCIntro2(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nMonStatsId) {
-    D2UnitDataPlayerInteractedNPCStrc* pInteractedNPCs = D2Common::Units::GetPlayerData(pUnit)->pInteractedNPCs[pGame->nDifficulty];
+void __fastcall UnsetSpokenWithNPCIntro2(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nMonStatsId) {
+    D2UnitDataPlayerInteractedNPCStrc* pInteractedNPCs = D2Common::Units::UnitGetPlayerInfo(pUnit)->pInteractedNPCs[pGame->bDifficultyLevel];
     Fog::BitBuffer::UnsetBitAtOffset((char*)pInteractedNPCs->pIntro2->pBuffer, GetNPCBitIndex(nMonStatsId));
 }
 

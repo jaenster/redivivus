@@ -16,16 +16,16 @@ namespace StatsEx = D2Common::Stats::StatsEx;
 
 namespace {
 
-int32_t Stat(D2UnitStrc * pUnit, eD2UnitStat eStat) {
+int32_t Stat(UNIT * pUnit, eD2UnitStat eStat) {
     return StatsEx::GetUnitStat(pUnit, eStat, 0);
 }
 
-void SetStat(D2UnitStrc * pUnit, eD2UnitStat eStat, int32_t nValue) {
+void SetStat(UNIT * pUnit, eD2UnitStat eStat, int32_t nValue) {
     StatsEx::SetUnitStat(pUnit, eStat, nValue, 0);
 }
 
-bool Flag(D2UnitStrc * pItem, eD2ItemFlag eFlag) {
-    return CItems::CheckItemFlag(pItem, eFlag, __LINE__, (char *)__FILE__) != 0;
+bool Flag(UNIT * pItem, eD2ItemFlag eFlag) {
+    return CItems::ITEMSDataTestFlagsDebug(pItem, eFlag, __LINE__, (char *)__FILE__) != 0;
 }
 
 // The gold lying in the game's rooms, in piles not in aBefore.
@@ -36,16 +36,16 @@ int32_t NewGroundGold(::SGAMEDATA * pGame, const std::vector<uint32_t> & aBefore
         for (uint32_t n : aBefore) {
             bOld = bOld || n == nGuid;
         }
-        D2UnitStrc * pItem = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nGuid);
+        UNIT * pItem = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nGuid);
         if (!bOld && pItem && D2Common::Units::UnitGetRoom(pItem)) {
-            nGold += Stat(pItem, UNITSTAT_gold);
+            nGold += Stat(pItem, STATS_GOLD);
         }
     }
     return nGold;
 }
 
-D2UnitStrc * GoldPile(D2UnitStrc * pUnit, uint32_t nAmount) {
-    D2UnitStrc * apPiles[4] = {};
+UNIT * GoldPile(UNIT * pUnit, uint32_t nAmount) {
+    UNIT * apPiles[4] = {};
     int nCount = 0;
     D2Game::ITEMS::Items::Drop::SpawnGoldPiles(d2game_items::Town().pGame, pUnit, nAmount, apPiles, &nCount, 4);
     return nCount == 1 ? apPiles[0] : nullptr;
@@ -58,18 +58,18 @@ TEST_CASE("d2game items3: 0x16 to the pack picks gold up to the level's gold lim
     TestPlayer tPlayer(0, "I3Gold");
     REQUIRE(tPlayer.Ok());
     ::SGAMEDATA * pGame = tPlayer.pGame;
-    D2UnitStrc * pUnit = tPlayer.pUnit;
+    UNIT * pUnit = tPlayer.pUnit;
     const std::vector<uint32_t> aBefore = D2GamePlayersTest::UnitGuids(pGame, UNIT_ITEM);
-    SetStat(pUnit, UNITSTAT_gold, 0);
+    SetStat(pUnit, STATS_GOLD, 0);
     // GetInventoryGoldLimit: 10000 per character level; a new character is level 1.
-    REQUIRE(Stat(pUnit, UNITSTAT_level) == 1);
+    REQUIRE(Stat(pUnit, STATS_LEVEL) == 1);
 
-    D2UnitStrc * pPile = GoldPile(pUnit, 2500);
+    UNIT * pPile = GoldPile(pUnit, 2500);
     REQUIRE(pPile != nullptr);
     const uint32_t nPile = UnitGetId(pPile);
     // [op][unit type][guid][0]: to the pack. The pile goes away and its gold is the player's.
     CHECK(Send(tPlayer, Pkt(0x16).U32(UNIT_ITEM).U32(nPile).U32(0)) == kOk);
-    CHECK(Stat(pUnit, UNITSTAT_gold) == 2500);
+    CHECK(Stat(pUnit, STATS_GOLD) == 2500);
     CHECK(D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nPile) == nullptr);
     CHECK(NewGroundGold(pGame, aBefore) == 0);
 
@@ -78,7 +78,7 @@ TEST_CASE("d2game items3: 0x16 to the pack picks gold up to the level's gold lim
     REQUIRE(pPile != nullptr);
     const uint32_t nPile2 = UnitGetId(pPile);
     CHECK(Send(tPlayer, Pkt(0x16).U32(UNIT_ITEM).U32(nPile2).U32(0)) == kOk);
-    CHECK(Stat(pUnit, UNITSTAT_gold) == 10000);
+    CHECK(Stat(pUnit, STATS_GOLD) == 10000);
     CHECK(D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nPile2) == nullptr);
     CHECK(NewGroundGold(pGame, aBefore) == 1500);
     D2GamePlayersTest::RemoveGroundItemsExcept(pGame, aBefore);
@@ -89,29 +89,29 @@ TEST_CASE("d2game items3: a broken weapon is restored to full durability by the 
     TestPlayer tPlayer(0, "I3Repair");
     REQUIRE(tPlayer.Ok());
     ::SGAMEDATA * pGame = tPlayer.pGame;
-    D2UnitStrc * pUnit = tPlayer.pUnit;
-    D2UnitStrc * pWeapon = Inv::GetItemByGridOffset(pUnit->pInventory, BODYLOC_R_ARM);
+    UNIT * pUnit = tPlayer.pUnit;
+    UNIT * pWeapon = Inv::INVENTORYGetBodyItemByLocation(pUnit->pInventory, INVBODYLOC_RARM);
     REQUIRE(pWeapon != nullptr);
-    const int32_t nMax = StatsEx::GetMaxDurabilityFromUnit(pWeapon);
+    const int32_t nMax = StatsEx::StatsGetCurrentMaxDurability(pWeapon);
     REQUIRE(nMax > 0);
-    REQUIRE_FALSE(Flag(pWeapon, ITEMFLAG_BROKEN));
+    REQUIRE_FALSE(Flag(pWeapon, ITEM_FLAG_BROKEN));
 
     // BreakItem: the broken flag and no durability.
     IMode::BreakItem(pGame, pUnit, pWeapon);
-    CHECK(Flag(pWeapon, ITEMFLAG_BROKEN));
-    CHECK(Stat(pWeapon, UNITSTAT_durability) == 0);
+    CHECK(Flag(pWeapon, ITEM_FLAG_BROKEN));
+    CHECK(Stat(pWeapon, STATS_DURABILITY) == 0);
 
     // RepairItem finds it broken and hands it to ProcessItemFlags: restored, not broken, the item's
     // maximum durability back.
     D2Game::UNIT::SUNITNPC::RepairItem(pGame, pWeapon, pUnit);
-    CHECK_FALSE(Flag(pWeapon, ITEMFLAG_BROKEN));
-    CHECK(Flag(pWeapon, ITEMFLAG_RESTORED));
-    CHECK(Stat(pWeapon, UNITSTAT_durability) == nMax);
+    CHECK_FALSE(Flag(pWeapon, ITEM_FLAG_BROKEN));
+    CHECK(Flag(pWeapon, ITEM_FLAG_RESTORED));
+    CHECK(Stat(pWeapon, STATS_DURABILITY) == nMax);
 
     // A worn but unbroken item: RepairItem sets the durability to the maximum directly.
-    SetStat(pWeapon, UNITSTAT_durability, 1);
+    SetStat(pWeapon, STATS_DURABILITY, 1);
     D2Game::UNIT::SUNITNPC::RepairItem(pGame, pWeapon, pUnit);
-    CHECK(Stat(pWeapon, UNITSTAT_durability) == nMax);
+    CHECK(Stat(pWeapon, STATS_DURABILITY) == nMax);
 }
 
 TEST_CASE("d2game items3: the replenish stats add one durability or one quantity per timer") {
@@ -119,42 +119,42 @@ TEST_CASE("d2game items3: the replenish stats add one durability or one quantity
     TestPlayer tPlayer(4, "I3Replenish");
     REQUIRE(tPlayer.Ok());
     ::SGAMEDATA * pGame = tPlayer.pGame;
-    D2UnitStrc * pUnit = tPlayer.pUnit;
-    D2UnitStrc * pWeapon = Inv::GetItemByGridOffset(pUnit->pInventory, BODYLOC_R_ARM);
+    UNIT * pUnit = tPlayer.pUnit;
+    UNIT * pWeapon = Inv::INVENTORYGetBodyItemByLocation(pUnit->pInventory, INVBODYLOC_RARM);
     REQUIRE(pWeapon != nullptr);
-    const int32_t nMax = StatsEx::GetMaxDurabilityFromUnit(pWeapon);
+    const int32_t nMax = StatsEx::StatsGetCurrentMaxDurability(pWeapon);
     REQUIRE(nMax > 2);
 
     // No item_replenish_durability: sReplenishItemStat returns at once, nothing changes.
-    SetStat(pWeapon, UNITSTAT_durability, nMax - 2);
+    SetStat(pWeapon, STATS_DURABILITY, nMax - 2);
     IMode::ReplenishItem(pGame, pWeapon);
-    CHECK(Stat(pWeapon, UNITSTAT_durability) == nMax - 2);
+    CHECK(Stat(pWeapon, STATS_DURABILITY) == nMax - 2);
     // With the stat: one point per call, never past the maximum.
-    SetStat(pWeapon, UNITSTAT_item_replenish_durability, 10);
+    SetStat(pWeapon, STATS_ITEM_REPLENISH_DURABILITY, 10);
     IMode::ReplenishItem(pGame, pWeapon);
-    CHECK(Stat(pWeapon, UNITSTAT_durability) == nMax - 1);
+    CHECK(Stat(pWeapon, STATS_DURABILITY) == nMax - 1);
     IMode::ReplenishItem(pGame, pWeapon);
-    CHECK(Stat(pWeapon, UNITSTAT_durability) == nMax);
+    CHECK(Stat(pWeapon, STATS_DURABILITY) == nMax);
     IMode::ReplenishItem(pGame, pWeapon);
-    CHECK(Stat(pWeapon, UNITSTAT_durability) == nMax);
-    // A broken item is skipped for durability (CheckItemFlag ITEMFLAG_BROKEN first).
+    CHECK(Stat(pWeapon, STATS_DURABILITY) == nMax);
+    // A broken item is skipped for durability (ITEMSDataTestFlagsDebug ITEM_FLAG_BROKEN first).
     IMode::BreakItem(pGame, pUnit, pWeapon);
     IMode::ReplenishItem(pGame, pWeapon);
-    CHECK(Stat(pWeapon, UNITSTAT_durability) == 0);
-    SetStat(pWeapon, UNITSTAT_item_replenish_durability, 0);
+    CHECK(Stat(pWeapon, STATS_DURABILITY) == 0);
+    SetStat(pWeapon, STATS_ITEM_REPLENISH_DURABILITY, 0);
     D2Game::UNIT::SUNITNPC::RepairItem(pGame, pWeapon, pUnit);
 
     // A quiver (stackable, items.txt aqv maxstack 350) refills its quantity the same way.
-    D2UnitStrc * pQuiver = d2game_items::NewItem("aqv");
+    UNIT * pQuiver = d2game_items::NewItem("aqv");
     REQUIRE(pQuiver != nullptr);
     REQUIRE(CItems::IsStackable(pQuiver));
-    CHECK(CItems::GetMaxStack(pQuiver) == 350);
-    SetStat(pQuiver, UNITSTAT_quantity, 349);
-    SetStat(pQuiver, UNITSTAT_item_replenish_quantity, 5);
+    CHECK(CItems::ITEMSGetMaxStack(pQuiver) == 350);
+    SetStat(pQuiver, STATS_QUANTITY, 349);
+    SetStat(pQuiver, STATS_ITEM_REPLENISH_QUANTITY, 5);
     IMode::ReplenishItem(pGame, pQuiver);
-    CHECK(Stat(pQuiver, UNITSTAT_quantity) == 350);
+    CHECK(Stat(pQuiver, STATS_QUANTITY) == 350);
     IMode::ReplenishItem(pGame, pQuiver);
-    CHECK(Stat(pQuiver, UNITSTAT_quantity) == 350);
+    CHECK(Stat(pQuiver, STATS_QUANTITY) == 350);
     d2game_items::FreeItem(pQuiver);
 }
 
@@ -163,11 +163,11 @@ TEST_CASE("d2game items3: dropping the Horadric Cube empties its page into the p
     TestPlayer tPlayer(0, "I3CubeDrop");
     REQUIRE(tPlayer.Ok());
     ::SGAMEDATA * pGame = tPlayer.pGame;
-    D2UnitStrc * pUnit = tPlayer.pUnit;
+    UNIT * pUnit = tPlayer.pUnit;
     const std::vector<uint32_t> aBefore = D2GamePlayersTest::UnitGuids(pGame, UNIT_ITEM);
-    D2UnitStrc * pCube = d2game_items::GiveItem(pUnit, "box", 0, 0);
+    UNIT * pCube = d2game_items::GiveItem(pUnit, "box", 0, 0);
     REQUIRE(pCube != nullptr);
-    D2UnitStrc * pGem = d2game_items::GiveItem(pUnit, "gcv", 0, 0, false, QUALITY_NORMAL, INVPAGE_CUBE);
+    UNIT * pGem = d2game_items::GiveItem(pUnit, "gcv", 0, 0, false, QUALITY_NORMAL, INVPAGE_CUBE);
     REQUIRE(pGem != nullptr);
     REQUIRE(CItems::GetContainingInventoryPage(pGem) == INVPAGE_CUBE);
     const uint32_t nCube = UnitGetId(pCube);
@@ -177,9 +177,9 @@ TEST_CASE("d2game items3: dropping the Horadric Cube empties its page into the p
     CHECK(Send(tPlayer, Pkt(0x17).U32(nCube)) == kOk);
     // The cube lies on the ground; the gem left the cube page for the pack (ItemToInventory with
     // auto placement), still carried by the player.
-    CHECK(UnitGetMode(pCube) == eD2ItemAnimMode_ns::Ground);
-    CHECK(Inv::CheckDoItemBelongToInventory(pUnit->pInventory, pGem) != 0);
+    CHECK(UnitGetMode(pCube) == ITEM_MODE_GROUND);
+    CHECK(Inv::INVENTORYHasItemTest(pUnit->pInventory, pGem) != 0);
     CHECK(CItems::GetContainingInventoryPage(pGem) == INVPAGE_INVENTORY);
-    CHECK(UnitGetMode(pGem) == eD2ItemAnimMode_ns::Container);
+    CHECK(UnitGetMode(pGem) == ITEM_MODE_INVGRID);
     D2GamePlayersTest::RemoveGroundItemsExcept(pGame, aBefore);
 }

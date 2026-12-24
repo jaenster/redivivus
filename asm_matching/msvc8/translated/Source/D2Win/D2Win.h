@@ -23,7 +23,7 @@ struct D2FontTableHeaderStrc;
 struct D2IniConfigStrc;
 struct D2PoolManagerStrc;
 struct D2TextLineStrc;
-struct D2UIMouseMsgStrc;
+struct PARAMS;
 struct D2WinAccountList;
 struct D2WinAnimImage;
 struct D2WinButton;
@@ -95,7 +95,7 @@ typedef void (__stdcall *fpD2WinEditBoxSubmit)(uint16_t * wszText);
 #endif
 #ifndef RECON_FPTD_fpD2WinScrollbarOnChange
 #define RECON_FPTD_fpD2WinScrollbarOnChange
-typedef void (__stdcall *fpD2WinScrollbarOnChange)(struct D2UIMouseMsgStrc * pUnderMouse);
+typedef void (__stdcall *fpD2WinScrollbarOnChange)(struct PARAMS * pUnderMouse);
 #endif
 #ifndef RECON_FPTD_fpRequiredUserAction
 #define RECON_FPTD_fpRequiredUserAction
@@ -127,7 +127,7 @@ struct D2CompCofCacheEntryStrc {
     /* 0x08 */ int32_t nPlayerClassId;
     /* 0x0C */ uint32_t dwWeaponClassToken;
     /* 0x10 */ uint32_t nCofFileSize;
-    /* 0x14 */ uint8_t * pCofData;
+    /* 0x14 */ uint8_t * lpbCofFile;
     /* 0x18 */ struct D2CompCofCacheEntryStrc * pNext;
     /* 0x1C */ struct D2CompCofCacheEntryStrc * pPrev;
 };
@@ -135,7 +135,7 @@ struct D2CompCofCacheEntryStrc {
 #ifndef D2_DEFINED_D2CompCofListNodeStrc
 #define D2_DEFINED_D2CompCofListNodeStrc
 struct D2CompCofListNodeStrc {
-    /* 0x00 */ struct D2CompCofCacheEntryStrc * pCacheEntry;
+    /* 0x00 */ struct D2CompCofCacheEntryStrc * ptCofNode;
     /* 0x04 */ struct D2CompCofListNodeStrc * pNext;
 };
 #endif // D2_DEFINED_D2CompCofListNodeStrc
@@ -244,7 +244,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2WinPopupEntry {
 #ifndef D2_DEFINED_D2WinTextBoxLineStrc
 #define D2_DEFINED_D2WinTextBoxLineStrc
 struct D2WinTextBoxLineStrc {
-    /* 0x00 */ uint16_t * apwszCells[5];
+    /* 0x00 */ uint16_t * szText[5];
     /* 0x14 */ int32_t nLineStyle;
     /* 0x18 */ bool bIndent;
     /* 0x19 */ uint8_t field_0x19;
@@ -261,11 +261,11 @@ struct D2WinTextBoxListStateStrc {
     /* 0x08 */ struct D2WinTextBoxLineStrc * pLineHead;
     /* 0x0C */ struct D2WinTextBoxLineStrc * pLineTail;
     /* 0x10 */ struct D2WinTextBoxLineStrc * pTopLine;
-    /* 0x14 */ int nLineCount;
+    /* 0x14 */ int nNumLines;
     /* 0x18 */ int nTopLineIndex;
     /* 0x1C */ uint32_t dwStyleFlags;
     /* 0x20 */ int nSelectedLine;
-    /* 0x24 */ int nColumnCount;
+    /* 0x24 */ int nNumColumns;
     /* 0x28 */ int anColumnX[5];
     /* 0x3C */ uint32_t adwColumnFlags[5];
 };
@@ -275,14 +275,14 @@ struct D2WinTextBoxListStateStrc {
 struct D2WinWndHandlerStrc {
     /* 0x00 */ int32_t nType; // Handler kind, selecting the branch in RegisterWindowHandler @00506c40: 0 message, 1 command, 2 key down, 3 key up.
     /* 0x04 */ int32_t nMessage; // Windows message id the handler is registered for, e.g. 0x200 WM_MOUSEMOVE.
-    /* 0x08 */ void (__stdcall *pfnCallback)(struct D2UIMouseMsgStrc *); // Handler. Must stay a POINTER type: emitted as an integer it carries the ORIGINAL binary's address and the call goes nowhere.
+    /* 0x08 */ void (__stdcall *pfnCallback)(struct PARAMS *); // Handler. Must stay a POINTER type: emitted as an integer it carries the ORIGINAL binary's address and the call goes nowhere.
 };
 #endif // D2_DEFINED_D2WinWndHandlerStrc
 #ifndef D2_DEFINED_DC6
 #define D2_DEFINED_DC6
 D2_PACKED_BEGIN __pragma(pack(push, 1)) struct DC6 {
     /* 0x00 */ int nVersion;
-    /* 0x04 */ int nFlags;
+    /* 0x04 */ int dwFlags;
     /* 0x08 */ int nFormat;
     /* 0x0C */ union {
         char nTerm[4]; // frame terminator bytes of the file header
@@ -303,8 +303,8 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct DC6Block {
     /* 0x10 */ int nOffsetY;
     /* 0x14 */ int nAllocSize;
     /* 0x18 */ intptr_t nNextBlock; // on disk a 32-bit field; after load the frame's 0x2c-byte renderer record (GetDC6BlockPixelData), so pointer-sized in memory
-    /* 0x1C */ int nLength;
-    /* 0x20 */ char data[0];
+    /* 0x1C */ int dwControlSize;
+    /* 0x20 */ char bControlData[0];
 }; __pragma(pack(pop)) D2_PACKED_END
 #endif // D2_DEFINED_DC6Block
 #ifndef D2_DEFINED_FORMS_AnimFrameStrc
@@ -319,15 +319,15 @@ struct FORMS_AnimFrameStrc {
 
 // Functions
 namespace D2Win {
-// Returns the current animation state (field 0x14) from D2WinAnimImage. Validates form type is FORM_Image (2).
-int32_t __fastcall GetCurrentState(::D2WinAnimImage * pAnimImage);
+// Returns the current animation state (field 0x14) from D2WinAnimImage. Validates form type is D2WIN_IMAGE (2).
+int32_t __fastcall GetCurrentState(::D2WinAnimImage * pAnim);
 // Attempts to transition animation from state 3 (loaded) to state 4 (playing). Resets frame counter and updates tick timestamp. Returns 1 if transitioned, 0 if already playing or stopped.
-BOOL __fastcall TryAdvanceToPlaying(::D2WinAnimImage * pAnimImage);
-BOOL __fastcall Draw(::D2WinAnimImage * pAnimImage);
+BOOL __fastcall TryAdvanceToPlaying(::D2WinAnimImage * pAnim);
+BOOL __fastcall Draw(::D2WinAnimImage * pAnim);
 BOOL __stdcall Push(struct D2ControlMsg * pControlMsg);
-// Sets bAnimate (+0x5c): while it is 0, Draw keeps nCurrentFrame where it is. Returns 1; halts if the control is not FORM_Image.
+// Sets bAnimate (+0x5c): while it is 0, Draw keeps nCurrentFrame where it is. Returns 1; halts if the control is not D2WIN_IMAGE.
 // Provenance: asm 00500810 (RET 8); callers pass 0 for create-account forms 6 and 7 (004303a2, 004325c5).
-BOOL __stdcall SetAnimate(::D2WinAnimImage * pAnimImage, BOOL bAnimate);
+BOOL __stdcall SetAnimate(::D2WinAnimImage * pAnim, BOOL bAnimate);
 // @sourcefile .\D2WinAnimImage.cpp
 ::D2WinAnimImage * __fastcall D2WinAnimImage(int32_t nPosX, int32_t nPosY, int32_t nSizeX, int32_t nSizeY, struct DC6 * pDC6, int32_t nStaticFrameDelay, OnPress pfnOnPress, struct FORMS_AnimFrameStrc * pAnimFrames, DRAWMODE eDrawMode, fpD2WinAnimImageNotify pfnOnStateChange);
 } // namespace D2Win
@@ -341,7 +341,7 @@ BOOL __stdcall ShutdownSpriteCacheAndWindow();
 // entry point the cutscene players use (PlaysBlizzardNorthCutScene, sUIMenuPlayCutScene,
 // UIMenuPlayIntroAndReturnToMainScreen, ExitGamePlayCutScene) and it mirrors
 // SetResolutionModeWithEndCutScene @004f9060, which takes the mode as a parameter.
-// 004f5d60 is the driver dispatch through RENDERER_CurrentRenderedFunctions->nfpBeginCutScene
+// 004f5d60 is the driver dispatch through gpfnGraphics->nfpBeginCutScene
 // (BeginCutScene).
 DWORD __stdcall BeginCutSceneAtResolutionMode0();
 void __stdcall SetResolutionModeWithEndCutScene(int32_t nResolutionMode);
@@ -351,25 +351,25 @@ BOOL __stdcall SetVideoMode(int32_t nResolutionMode);
 void __stdcall ClearCachesThunk();
 }} // namespace D2Win::D2GFX
 namespace D2Win { namespace Src { namespace D2Comp {
-void __stdcall DestroyCompositeUnit(struct D2CharSelCompStrc * pCharSel, int32_t bUnlink);
-void __stdcall SetUnitDisplayStrings(struct D2CharSelCompStrc * pCompUnit, uint16_t * wszText1, uint16_t * wszText2, uint16_t * wszText3, uint16_t * wszText4, int32_t nDisplayFlags, int32_t nExtraData);
-BOOL __fastcall SetAnimationMode(struct D2CharSelCompStrc * pCompUnit, int32_t nAnimMode);
+void __stdcall DestroyCompositeUnit(struct D2CharSelCompStrc * pCompositeUnit, int32_t bUnlink);
+void __stdcall SetUnitDisplayStrings(struct D2CharSelCompStrc * pCompositeUnit, uint16_t * wszText1, uint16_t * wszText2, uint16_t * wszText3, uint16_t * wszText4, int32_t nDisplayFlags, int32_t nExtraData);
+BOOL __fastcall SetAnimationMode(struct D2CharSelCompStrc * pCompositeUnit, int32_t nAnimMode);
 void __stdcall SetSelectionAndAuraImages(struct DC6 * pDC6, struct DC6 * pDC62);
-void __stdcall CreateCompositeUnit(struct D2CharSelCompStrc * pCompUnit, uint32_t nPlayerClassId, uint32_t nAnimMode, uint8_t * pbyEquipSlots, char * szText);
+void __stdcall CreateCompositeUnit(struct D2CharSelCompStrc * pUnit, uint32_t nPlayerClassId, uint32_t nAnimMode, uint8_t * pbyEquipSlots, char * szText);
 void __stdcall FreeAllCompositeUnits();
-void __stdcall SetAnimationSpeed(struct D2CharSelCompStrc * pCompUnit, uint8_t bySpeed);
-int __stdcall GetNumFrames(struct D2CharSelCompStrc * pCompUnit);
-void __stdcall SetCurrentFrame(struct D2CharSelCompStrc * pCompUnit, uint32_t nTargetFrame);
-void __stdcall SetScreenX(struct D2CharSelCompStrc * pCompUnit, int32_t nScreenX);
-void __stdcall SetScreenY(struct D2CharSelCompStrc * pCompUnit, int32_t nScreenY);
-uint32_t __stdcall GetFlags(struct D2CharSelCompStrc * pCompUnit);
-void __stdcall SetFlags(struct D2CharSelCompStrc * pCharSel, uint32_t dwFlags);
+void __stdcall SetAnimationSpeed(struct D2CharSelCompStrc * pUnit, uint8_t bySpeed);
+int __stdcall GetNumFrames(struct D2CharSelCompStrc * pUnit);
+void __stdcall SetCurrentFrame(struct D2CharSelCompStrc * pUnit, uint32_t nTargetFrame);
+void __stdcall SetScreenX(struct D2CharSelCompStrc * pUnit, int32_t nScreenX);
+void __stdcall SetScreenY(struct D2CharSelCompStrc * pUnit, int32_t nScreenY);
+uint32_t __stdcall GetFlags(struct D2CharSelCompStrc * pUnit);
+void __stdcall SetFlags(struct D2CharSelCompStrc * pUnit, uint32_t dwFlags);
 char * __stdcall GetTitlePrefix(uint32_t nCharClass, uint32_t nTitleRank, int32_t bExpansion);
 struct D2CharSelCompStrc * __stdcall AllocCharSelectComponent(uint32_t nPlayerClassId, int32_t nAnimMode, uint8_t * pbyEquipSlots, char * szText);
 }}} // namespace D2Win::Src::D2Comp
 namespace D2Win { namespace Src { namespace D2WinAccountList {
 BOOL __stdcall Push(struct D2ControlMsg * pControlMsg);
-BOOL __fastcall Draw(::D2WinAccountList * pAccountList);
+BOOL __fastcall Draw(::D2WinAccountList * pListData);
 ::D2WinAccountList * __fastcall D2WinAccountList(int32_t nPosX, int32_t nPosY, int32_t nSizeX, int32_t nSizeY, int32_t nUserData, uint32_t * pdwFontData);
 }}} // namespace D2Win::Src::D2WinAccountList
 namespace D2Win { namespace Src { namespace D2WinArchive {
@@ -388,10 +388,10 @@ void __stdcall MPQUnloadAllDataMpqFiles();
 BOOL __fastcall MPQLoadAllMediaMpqFiles(::fpRequiredUserAction fpInsertPlayCd, ::fpRequiredUserAction fpInsertExpansionCd, int32_t nZero, struct D2IniConfigStrc * D2IniData);
 }}} // namespace D2Win::Src::D2WinArchive
 namespace D2Win { namespace Src { namespace D2WinButton {
-// Returns TRUE when both bPressed and bPressedInside (+0x44/+0x48) are set: the toggle state of a toggle button (read only for the create-game level-restriction checkbox). Halts at line 0x65 if pButton is not FORM_Button.
+// Returns TRUE when both bPressed and bPressedInside (+0x44/+0x48) are set: the toggle state of a toggle button (read only for the create-game level-restriction checkbox). Halts at line 0x65 if pButton is not D2WIN_BUTTON.
 // Provenance: asm 00500960; 5 readers, all on gUIGameListLevelRestrictionCheckbox (00798c40): RefreshGameList 0044373c, OOGUTIL_RefreshGameListWithDelay 004451c6, MCPPrepareGameCreatePacket 00445771/0044599f, OnPressLevelRestrictionCheckbox 00445556.
 BOOL __fastcall IsPressed(::D2WinButton * pButton);
-// Sets the button's bPressed and bPressedInside (+0x44/+0x48) to bPressed; the ladder tabs and dialog buttons use it to show one button held down. Halts at line 0x72 if pButton is not FORM_Button.
+// Sets the button's bPressed and bPressedInside (+0x44/+0x48) to bPressed; the ladder tabs and dialog buttons use it to show one button held down. Halts at line 0x72 if pButton is not D2WIN_BUTTON.
 // Provenance: asm 005009a0..005009c7; callers pass 0/1 in EDX.
 void __fastcall SetPressed(::D2WinButton * pButton, BOOL bPressed);
 // Sets button text (wide string), font ID (field 0x18), and text color (field 0x99).
@@ -409,26 +409,26 @@ BOOL __stdcall Mouse(struct D2ControlMsg * pControlMsg);
 ::D2WinButton * __fastcall D2WinButton(int32_t nPosX, int32_t nPosY, int32_t nSizeX, int32_t nSizeY, struct DC6 * pDC6, OnPress pfnOnPress, int32_t nHotkeyVK, int32_t nInitialImageIndex, int32_t nButtonFlags, int32_t wLabelStringId, ::Mouse pMouse);
 }}} // namespace D2Win::Src::D2WinButton
 namespace D2Win { namespace Src { namespace D2WinEditBox {
-// Sets pEditBox->fpFilterCallback (+0x268), the per-key filter HandleKeyPress calls with (pEditBox, nCursorIndex, pointer to the key char) and whose 0 rejects the key. Every caller passes a code address in EDX (0042fde0, 0042fe60, 0042ff00, 00430590, 0042fef0, 0043dba0). Halts on NULL or a non-edit-box control.
+// Sets pChild->fpFilterCallback (+0x268), the per-key filter HandleKeyPress calls with (pChild, nCursorIndex, pointer to the key char) and whose 0 rejects the key. Every caller passes a code address in EDX (0042fde0, 0042fe60, 0042ff00, 00430590, 0042fef0, 0043dba0). Halts on NULL or a non-edit-box control.
 // It sets a callback.
-void __fastcall SetFilterCallback(::D2WinEditBox * pEditBox, fpD2WinEditBoxFilter fpFilterCallback);
-// Sets pEditBox->fpChangeCallback (+0x26c), called with 0 after the text changes by HandleKeyPress (004ff014) and HandleKeyRelease (004ff4b2, 004ff60c). Every caller passes a code address in EDX (00433bd0, 00433be0, 00436d40, 00436f20, 004372a0). Halts on NULL or a non-edit-box control.
+void __fastcall SetFilterCallback(::D2WinEditBox * pChild, fpD2WinEditBoxFilter fpFilterCallback);
+// Sets pChild->fpChangeCallback (+0x26c), called with 0 after the text changes by HandleKeyPress (004ff014) and HandleKeyRelease (004ff4b2, 004ff60c). Every caller passes a code address in EDX (00433bd0, 00433be0, 00436d40, 00436f20, 004372a0). Halts on NULL or a non-edit-box control.
 // It sets a callback.
-void __fastcall SetChangeCallback(::D2WinEditBox * pEditBox, fpD2WinEditBoxChange fpChangeCallback);
+void __fastcall SetChangeCallback(::D2WinEditBox * pChild, fpD2WinEditBoxChange fpChangeCallback);
 // Selects the whole text: nSelAnchor = 0, nSelCursor = strlen(wszText).
-// Halts (lines 0x1B3/0x1B5) unless pEditBox is a non-null FORM_EditBox. It clears no text.
-void __fastcall SelectAll(::D2WinEditBox * pEditBox);
+// Halts (lines 0x1B3/0x1B5) unless pChild is a non-null D2WIN_EDITBOX. It clears no text.
+void __fastcall SelectAll(::D2WinEditBox * pChild);
 // MISNAMED: writes D2WinEditBox+0x48 (nMaxLength), not a password flag. Callers pass character counts (0xd, 0x10, 0x20).
-void __fastcall SetMaxLength(::D2WinEditBox * pEditBox, int32_t nMaxLength);
-uint16_t * __fastcall FormsTextInputGetValue(struct D2ControlStrc * pControl);
-// Links two edit boxes in tab order: pEditBox->pNextTabEditBox = pNextEditBox, pNextEditBox->pPrevTabEditBox = pEditBox. Halts unless both are non-null edit-box controls (eType 1).
+void __fastcall SetMaxLength(::D2WinEditBox * pChild, int32_t nMaxLength);
+uint16_t * __fastcall FormsTextInputGetValue(struct D2ControlStrc * pEditData);
+// Links two edit boxes in tab order: pChild->pNextTabEditBox = pNextEditBox, pNextEditBox->pPrevTabEditBox = pChild. Halts unless both are non-null edit-box controls (eType 1).
 // @provenance 1.14d asm 004fddd0..004fde22; was named D2WINEDITBOX_SetText, which it does not do.
-void __fastcall LinkTabOrder(::D2WinEditBox * pEditBox, ::D2WinEditBox * pNextEditBox);
+void __fastcall LinkTabOrder(::D2WinEditBox * pChild, ::D2WinEditBox * pNextEditBox);
 BOOL __stdcall Mouse(struct D2ControlMsg * pEditBox);
 BOOL __stdcall Push(struct D2ControlMsg * pControlMsg);
 int __stdcall FilterDigitChar(struct D2WinEditBox * pEditBox, int nTextLen, char * szText);
-int __fastcall SetTextWide(::D2WinEditBox * pEditBox, uint16_t * wszText);
-BOOL __fastcall Draw(::D2WinEditBox * pEditBox);
+int __fastcall SetTextWide(::D2WinEditBox * pChild, uint16_t * wszText);
+BOOL __fastcall Draw(::D2WinEditBox * pChild);
 // Sets the text of a D2Win edit box from a narrow string: widens szText into a zeroed 256-WCHAR buffer (win2Unicode) and passes it to SetTextWide.
 // Provenance: asm 004ffe10; callers pass edit boxes (e.g. gUILevelRestrictionEditBox at 00445387) and char buffers built by SStrPrintf/sprintf.
 void __fastcall SetTextFromAnsi(::D2WinEditBox * pEditBox, char * szText);
@@ -464,22 +464,22 @@ namespace D2Win { namespace Src { namespace D2WinImage {
 void __fastcall SetTextW(::D2WinTextBox * pTextBox, uint16_t * wszText);
 // Sets the image control's position: writes nPosX/nPosY to sControl +0xc/+0x10; halts unless the control type is 2 (image); returns TRUE.
 // The asm stores both arguments to [EAX+0xc]/[EAX+0x10] (004fd0dd/004fd0e0).
-BOOL __stdcall SetPosition(::D2WinImage * pImage, int32_t nPosX, int32_t nPosY);
+BOOL __stdcall SetPosition(::D2WinImage * pImageData, int32_t nPosX, int32_t nPosY);
 // Sets nFrame (+0x40), clamped to [0, ImageGetFramesCount(pCellFile)-1]; halts unless the control type is 2 (image); returns TRUE.
 // The asm clamps the argument and stores it to [ESI+0x40] (004fd156).
-BOOL __stdcall SetFrame(::D2WinImage * pImage, int32_t nFrame);
+BOOL __stdcall SetFrame(::D2WinImage * pImageData, int32_t nFrame);
 // Sets eDrawMode (+0x44) to DRAW_SOLID; the second argument is never read (the only caller passes DRAW_LIGHTTRANSPARENT, Mac 1.14d also stores 5); halts unless the control type is 2 (image); returns TRUE.
 // The asm stores the constant 5 to [EAX+0x44] (004fd19a).
-BOOL __stdcall SetDrawModeSolid(::D2WinImage * pImage, DRAWMODE eDrawModeIgnored);
-int __stdcall GetFrameCount(::D2WinImage * pImage);
-BOOL __fastcall Draw(::D2WinImage * pImage);
+BOOL __stdcall SetDrawModeSolid(::D2WinImage * pImageData, DRAWMODE eDrawModeIgnored);
+int __stdcall GetFrameCount(::D2WinImage * pImageData);
+BOOL __fastcall Draw(::D2WinImage * pImageData);
 BOOL __fastcall Draw(struct D2WinImageEx * pImageEx);
 BOOL __stdcall Push(struct D2ControlMsg * pControlMsg);
 // @sourcefile .\Src\D2WinImage.cpp
 ::D2WinImage * __fastcall D2WinImage(int32_t nPosX, int32_t nPosY, int32_t nSizeX, int32_t nSizeY, struct DC6 * pDC6, OnPress pfnOnPress, struct D2WinImageHitArea * pHitAreas, ::Key pKey);
 }}} // namespace D2Win::Src::D2WinImage
 namespace D2Win { namespace Src { namespace D2WinList {
-BOOL __fastcall Draw(::D2WinList * pList);
+BOOL __fastcall Draw(::D2WinList * pListData);
 BOOL __stdcall Push(struct D2ControlMsg * pControlMsg);
 BOOL __stdcall ListCheck(struct D2ControlMsg * pList);
 BOOL __stdcall Key(struct D2ControlMsg * pControlMsg);
@@ -503,11 +503,11 @@ BOOL __stdcall FormsFreeAnyForm(struct D2ControlStrc * * pForm);
 // Sets or clears bit 0 of control flags (offset +8), controlling visibility/enabled state
 void __fastcall SetControlVisible(struct D2ControlStrc * pControl, BOOL bVisible);
 // Returns bit 0 of control flags (offset +8), checking visibility/enabled state. Halts on null pointer.
-BOOL __fastcall GetControlVisible(struct D2ControlStrc * pControl);
-// Sets (bActive != 0) or clears bit 2 (gadwBitMasks[2] = 4) of pControl->dwState (+0x8); halts (line 844) on NULL.
+BOOL __fastcall GetControlVisible(struct D2ControlStrc * pChild);
+// Sets (bActive != 0) or clears bit 2 (gdwBitMasks[2] = 4) of pChild->dwState (+0x8); halts (line 844) on NULL.
 // Every control constructor sets this bit and every control Draw/Push/Key/Mouse handler skips the control while it is clear, so it is the active flag (drawn and takes input), not a disabled flag.
 // Provenance: asm 004f9740..004f9779; set at creation e.g. 005012d3 (D2WinButton), tested e.g. 005010c1 (button Push), 004fbf71 (textbox Draw).
-void __fastcall SetControlActive(struct D2ControlStrc * pControl, BOOL bActive);
+void __fastcall SetControlActive(struct D2ControlStrc * pChild, BOOL bActive);
 // Tests if the current mouse position (gptMouse) is inside the specified RECT using PtInRect
 BOOL __stdcall TestMouseInRect(RECT * pRect);
 void __stdcall RendererDrawOutOfGameScene();
@@ -547,7 +547,7 @@ BOOL __fastcall Draw(::D2WinProgressBar * pProgressBar);
 namespace D2Win { namespace Src { namespace D2WinScrollbar {
 BOOL __stdcall Push(struct D2ControlMsg * pScrollbar);
 BOOL __stdcall Mouse(struct D2ControlMsg * pScrollbar);
-BOOL __fastcall Draw(::D2WinScrollbar * pScrollbar);
+BOOL __fastcall Draw(::D2WinScrollbar * pChild);
 ::D2WinScrollbar * __fastcall D2WinScrollbar(int32_t nPosX, int32_t nPosY, int32_t nSizeX, int32_t nSizeY, struct DC6 * pDC6, OnPress pfnOnPress);
 }}} // namespace D2Win::Src::D2WinScrollbar
 namespace D2Win { namespace Src { namespace D2WinSmack {
@@ -555,7 +555,7 @@ namespace D2Win { namespace Src { namespace D2WinSmack {
 char * __stdcall D2CompGetTitleFromProgress(int nCharClass, int32_t nActsCompleted, int32_t bHardcore, int32_t bIsExpansion);
 // Loads and decodes Smacker video file into D2WinSmack control. Copies file path to field 0x40, closes previous smacker context, decodes new smacker to field 0x140. Stores path in global gpSmackerVideoBuffer and flags in gbSmackerVideoFlags.
 BOOL __stdcall LoadAndDecodeSmacker(::D2WinSmack * pSmack, char * szFilePath, int32_t nFlags);
-// Closes smacker context and optionally deletes temporary file. Checks form type is FORM_Smack (9), closes smacker context at pContext field, deletes file at field 0x40 if gbSmackerKeepTempFile is zero.
+// Closes smacker context and optionally deletes temporary file. Checks form type is D2WIN_SMACK (9), closes smacker context at pContext field, deletes file at field 0x40 if gbSmackerKeepTempFile is zero.
 BOOL __stdcall CloseAndDeleteFile(::D2WinSmack * pSmack);
 BOOL __fastcall Draw(::D2WinSmack * pSmack);
 BOOL __stdcall Push(struct D2ControlMsg * pControlMsg);
@@ -564,52 +564,52 @@ BOOL __stdcall Push(struct D2ControlMsg * pControlMsg);
 }}} // namespace D2Win::Src::D2WinSmack
 namespace D2Win { namespace Src { namespace D2WinTextBox {
 // @sourcefile .\Src\D2WinTextBox.cpp
-BOOL __fastcall ClearAllLines(::D2WinTextBox * pTextBox);
-int __fastcall SetLinePadding(::D2WinTextBox * pnTextBox, int32_t nPadLeft, int32_t nPadding);
+BOOL __fastcall ClearAllLines(::D2WinTextBox * pTextData);
+int __fastcall SetLinePadding(::D2WinTextBox * pTextData, int32_t nPadLeft, int32_t nPadding);
 // @sourcefile .\Src\D2WinTextBox.cpp
-void __fastcall ClearLineRow(::D2WinTextBox * pTextBox, int32_t nRow);
-int32_t __fastcall GetLineCount(::D2WinTextBox * pTextBox);
-int32_t __fastcall GetScrollPosition(::D2WinTextBox * pTextBox);
-int32_t __fastcall GetSelectedLine(::D2WinTextBox * pTextBox);
-void __fastcall SetSelectedLine(::D2WinTextBox * pTextBox, int32_t nLineIndex);
-BOOL __fastcall ScrollToLine(::D2WinTextBox * pTextBox, int32_t nTargetLine);
-int32_t __fastcall GetVisibleLineCount(::D2WinTextBox * pTextBox);
-uint16_t * __fastcall GetSelectedLineText(::D2WinTextBox * pnTextBox);
-uint16_t * __fastcall GetLineCellValue(::D2WinTextBox * pTextBox, int32_t nRow, int32_t nColIndex);
-void __fastcall SetColumnCount(::D2WinTextBox * pTextBox, int32_t nColumnCount);
-void __fastcall SetColumnWidth(::D2WinTextBox * pTextBox, int32_t nColumnIndex, int32_t nColumnWidth);
-void __fastcall SetColumnAlignment(::D2WinTextBox * pTextBox, int32_t nColumnIndex, int32_t nAlignment);
-int32_t __fastcall GetLastLineIndex(::D2WinTextBox * pTextBox);
-BOOL __fastcall SetLineColor(::D2WinTextBox * pTextBox, int32_t nRow, int32_t dwColor);
-BOOL __fastcall Draw(::D2WinTextBox * pTextBox);
+void __fastcall ClearLineRow(::D2WinTextBox * pTextData, int32_t nLineNum);
+int32_t __fastcall GetLineCount(::D2WinTextBox * pTextData);
+int32_t __fastcall GetScrollPosition(::D2WinTextBox * pTextData);
+int32_t __fastcall GetSelectedLine(::D2WinTextBox * pTextData);
+void __fastcall SetSelectedLine(::D2WinTextBox * pTextData, int32_t nLineIndex);
+BOOL __fastcall ScrollToLine(::D2WinTextBox * pTextData, int32_t nTargetLine);
+int32_t __fastcall GetVisibleLineCount(::D2WinTextBox * pTextData);
+uint16_t * __fastcall GetSelectedLineText(::D2WinTextBox * pTextData);
+uint16_t * __fastcall GetLineCellValue(::D2WinTextBox * pTextData, int32_t nLineNum, int32_t nColumnNum);
+void __fastcall SetColumnCount(::D2WinTextBox * pTextData, int32_t nColumnCount);
+void __fastcall SetColumnWidth(::D2WinTextBox * pTextData, int32_t nColumn, int32_t nColumnWidth);
+void __fastcall SetColumnAlignment(::D2WinTextBox * pTextData, int32_t nColumnIndex, int32_t nAlignment);
+int32_t __fastcall GetLastLineIndex(::D2WinTextBox * pTextData);
+BOOL __fastcall SetLineColor(::D2WinTextBox * pTextData, int32_t nLineNum, int32_t dwColor);
+BOOL __fastcall Draw(::D2WinTextBox * pTextData);
 BOOL __stdcall Push(struct D2ControlMsg * pControlMsg);
 BOOL __stdcall Key(struct D2ControlMsg * pControlMsg);
-void __fastcall SetScrollbarMaxRange(::D2WinTextBox * pTextBox, uint32_t nMaxValue);
-int __fastcall RefreshScrollbar(::D2WinTextBox * pTextBox);
-void __fastcall SetScrollbarPosition(::D2WinTextBox * pTextBox, int32_t nPosition);
+void __fastcall SetScrollbarMaxRange(::D2WinTextBox * pTextData, uint32_t nMaxValue);
+int __fastcall RefreshScrollbar(::D2WinTextBox * pTextData);
+void __fastcall SetScrollbarPosition(::D2WinTextBox * pTextData, int32_t nPosition);
 // MISNAMED: not a callback setter. Forwards its second argument verbatim to SetLinkedTextBox(D2WinScrollbar*, D2WinTextBox*), so it is a D2WinTextBox pointer, not an int.
-void __fastcall SetScrollbarLinkedTextBox(::D2WinTextBox * pTextBox, ::D2WinTextBox * pLinkedTextBox);
+void __fastcall SetScrollbarLinkedTextBox(::D2WinTextBox * pTextData, ::D2WinTextBox * pLinkedTextBox);
 // Forwards its second argument verbatim to SetChangeCallback(pScrollbar, fpD2WinScrollbarOnChange*), so it is a code pointer, not an int. Only caller InitCharSelScreen @0043af40 passes MainMenuCharSelScrollbarCallback (0x439df0).
-void __fastcall SetScrollbarCallbackB(::D2WinTextBox * pTextBox, fpD2WinScrollbarOnChange fpOnChange);
-void __fastcall SetScrollbarStyle(::D2WinTextBox * pTextBox, int32_t nStyle);
+void __fastcall SetScrollbarCallbackB(::D2WinTextBox * pTextData, fpD2WinScrollbarOnChange fpOnChange);
+void __fastcall SetScrollbarStyle(::D2WinTextBox * pTextData, int32_t nStyle);
 // @sourcefile .\Src\D2WinTextBox.cpp
 ::D2WinTextBox * __fastcall D2WinTextBox(int32_t nPosX, int32_t nPosY, int32_t nWidth, int32_t nHeight, int32_t nFormType, int32_t pStyleDC6, struct DC6 * pDC6, OnPress pOnPress, uint32_t dwStyleFlags, int * pnScrollSize, int * pnScrollbarRect);
 // @sourcefile .\Src\D2WinTextBox.cpp
-BOOL __fastcall SetText(::D2WinTextBox * pTextBox, uint16_t * szText, int32_t nLineStyle, bool bIndent, int nAlignment);
+BOOL __fastcall SetText(::D2WinTextBox * pTextData, uint16_t * szText, int32_t nLineStyle, bool bIndent, int nAlignment);
 // @sourcefile .\Src\D2WinTextBox.cpp
-int __fastcall AddLines(::D2WinTextBox * pTextBox, uint16_t * wszText, int nRepeatCount, int32_t nLineStyle, bool bIndent);
+int __fastcall AddLines(::D2WinTextBox * pTextData, uint16_t * wszText, int nRepeatCount, int32_t nLineStyle, bool bIndent);
 void __fastcall SetLineCellTextA(::D2WinTextBox * pTextBox, char * szText, int32_t nRowIndex, int32_t nColIndex);
 void __fastcall SetLineCellTextWDirect(::D2WinTextBox * pTextBox, uint16_t * wszText, int32_t nRow, int32_t nCol);
-void __fastcall SetTextFromAnsiSimple(::D2WinTextBox * pTextBox, char * szText);
-void __fastcall SetTextFromAnsi(::D2WinTextBox * pTextBox, char * szText, int32_t nLineStyle);
+void __fastcall SetTextFromAnsiSimple(::D2WinTextBox * pChild, char * szText);
+void __fastcall SetTextFromAnsi(::D2WinTextBox * pChild, char * szText, int32_t nLineStyle);
 }}} // namespace D2Win::Src::D2WinTextBox
 namespace D2Win { namespace Src { namespace D2WinTimer {
-void __fastcall DisableSpaceKey(::D2WinTimer * pTimer);
-BOOL __fastcall DrawEx(::D2WinTimer * pTimer);
+void __fastcall DisableSpaceKey(::D2WinTimer * pTimerData);
+BOOL __fastcall DrawEx(::D2WinTimer * pTimerData);
 BOOL __stdcall Key(struct D2ControlMsg * pTimer);
 // @sourcefile .\Src\D2WinTimer.cpp
 ::D2WinTimer * __fastcall D2WinTimer(int32_t nTimeoutInSeconds, OnPress pfnOnPress);
-void __fastcall SetRepeating(::D2WinTimer * pTimer);
+void __fastcall SetRepeating(::D2WinTimer * pTimerData);
 }}} // namespace D2Win::Src::D2WinTimer
 
 // Globals

@@ -10,7 +10,7 @@
 #include "Redivivus/Server/test/engine/d2game_items/npc_fixture.h"
 
 #include "Source/D2Common/Collision.h"
-#include "Source/D2Common/Drlg/D2DrlgActStrc.h"
+#include "Source/D2Common/Drlg/ACT.h"
 #include "Source/D2Game/Game/Clients.h"
 #include "Source/D2Game/Player/PlayerMsg.h"
 #include "Source/D2Game/Player/PlayerPets.h"
@@ -99,7 +99,7 @@ struct Kashya {
     }
     ~Kashya() {
         for (int i = 0; i < 2; i++) {
-            if (D2UnitStrc * pMerc = Pets::GetUnitPetByTypeId(tPlayer.pGame, tPlayer.pUnit, kHireable, i)) {
+            if (UNIT * pMerc = Pets::GetUnitPetByTypeId(tPlayer.pGame, tPlayer.pUnit, kHireable, i)) {
                 ClearUnitCollision(pMerc);
             }
         }
@@ -122,9 +122,9 @@ struct Kashya {
 };
 
 void Prepare(TestPlayer & tPlayer, int32_t nLevel, int32_t nGold) {
-    SX::SetUnitStat(tPlayer.pUnit, UNITSTAT_level, nLevel, 0);
-    SX::SetUnitStat(tPlayer.pUnit, UNITSTAT_gold, nGold, 0);
-    SX::SetUnitStat(tPlayer.pUnit, UNITSTAT_goldbank, 0, 0);
+    SX::SetUnitStat(tPlayer.pUnit, STATS_LEVEL, nLevel, 0);
+    SX::SetUnitStat(tPlayer.pUnit, STATS_GOLD, nGold, 0);
+    SX::SetUnitStat(tPlayer.pUnit, STATS_GOLDBANK, 0, 0);
 }
 
 }  // namespace player3_merc
@@ -142,25 +142,25 @@ TEST_CASE("player3: a hire is refused below level 8, outside the name range, for
     const uint16_t nName = tKashya.aList[0];
     D2HirelingTxt * pTxt = D2Common::DATATBLS::MonsterTbls::GetHirelingEntry(1, kKashya, 0, nullptr);
     REQUIRE(pTxt != nullptr);
-    const int nFirst = pTxt->nNameFirst;
-    const int nLast = pTxt->nNameLast;
+    const int nFirst = pTxt->wNameFirst;
+    const int nLast = pTxt->wNameLast;
     // No gold: 0xc, nothing hired.
     CHECK(tKashya.Hire(nName) == 0xc);
     CHECK(Pets::GetUnitPetByTypeId(tPlayer.pGame, tPlayer.pUnit, kHireable, 0) == nullptr);
     // Outside hireling.txt NameFirst..NameLast: 9.
-    SX::SetUnitStat(tPlayer.pUnit, UNITSTAT_gold, 100000, 0);
+    SX::SetUnitStat(tPlayer.pUnit, STATS_GOLD, 100000, 0);
     CHECK(tKashya.Hire((uint16_t)(nLast + 1)) == 9);
     CHECK(tKashya.Hire((uint16_t)(nFirst - 1)) == 9);
     // Level 5 without Sisters' Burial Grounds completed: 0xb (Kashya only).
-    SX::SetUnitStat(tPlayer.pUnit, UNITSTAT_level, 5, 0);
+    SX::SetUnitStat(tPlayer.pUnit, STATS_LEVEL, 5, 0);
     CHECK(tKashya.Hire(nName) == 0xb);
-    SX::SetUnitStat(tPlayer.pUnit, UNITSTAT_level, 30, 0);
+    SX::SetUnitStat(tPlayer.pUnit, STATS_LEVEL, 30, 0);
     // The slot already taken: 9.
     const uint8_t nWasActive = (uint8_t)tKashya.pSlots[nName - nFirst].bActive;
     tKashya.pSlots[nName - nFirst].bActive = 1;
     CHECK(tKashya.Hire(nName) == 9);
     tKashya.pSlots[nName - nFirst].bActive = nWasActive;
-    CHECK(SX::GetUnitStat(tPlayer.pUnit, UNITSTAT_gold, 0) == 100000);
+    CHECK(SX::GetUnitStat(tPlayer.pUnit, STATS_GOLD, 0) == 100000);
     CHECK(Pets::GetUnitPetByTypeId(tPlayer.pGame, tPlayer.pUnit, kHireable, 0) == nullptr);
 }
 
@@ -172,16 +172,16 @@ TEST_CASE("player3: a second hire dismisses the first hireling and queues its DR
     Kashya tKashya(tPlayer);
     REQUIRE(tKashya.aList.size() >= 2);
     REQUIRE(tKashya.Hire(tKashya.aList[0]) == 5);
-    D2UnitStrc * pFirst = Pets::GetUnitPetByTypeId(tPlayer.pGame, tPlayer.pUnit, kHireable, 0);
+    UNIT * pFirst = Pets::GetUnitPetByTypeId(tPlayer.pGame, tPlayer.pUnit, kHireable, 0);
     REQUIRE(pFirst != nullptr);
     const uint32_t nFirstGuid = UnitGetId(pFirst);
-    D2DrlgActStrc * pAct = D2Common::Units::UnitGetRoom(pFirst) ? tPlayer.pGame->pAct[0] : nullptr;
+    ACT * pAct = D2Common::Units::UnitGetRoom(pFirst) ? tPlayer.pGame->pAct[0] : nullptr;
     REQUIRE(pAct != nullptr);
     D2Game::GAME::Clients::FreePendingDrlgDeletes(tPlayer.pGame);
     CHECK(pAct->bDrlgDeleteIsSet == 0);
 
     REQUIRE(tKashya.Hire(tKashya.aList[1]) == 5);
-    D2UnitStrc * pSecond = Pets::GetUnitPetByTypeId(tPlayer.pGame, tPlayer.pUnit, kHireable, 0);
+    UNIT * pSecond = Pets::GetUnitPetByTypeId(tPlayer.pGame, tPlayer.pUnit, kHireable, 0);
     REQUIRE(pSecond != nullptr);
     CHECK(UnitGetId(pSecond) != nFirstGuid);
     CHECK(D2Game::UNIT::SUnit::FindUnitFromTable(tPlayer.pGame, UNIT_MONSTER, nFirstGuid) == nullptr);

@@ -22,7 +22,7 @@ struct DC6Block;
 #define D2_DEFINED_DC6
 D2_PACKED_BEGIN struct __attribute__((packed)) DC6 {
     /* 0x00 */ int nVersion;
-    /* 0x04 */ int nFlags;
+    /* 0x04 */ int dwFlags;
     /* 0x08 */ int nFormat;
     /* 0x0C */ union {
         char nTerm[4]; // frame terminator bytes of the file header

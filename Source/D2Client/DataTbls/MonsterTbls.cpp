@@ -23,7 +23,7 @@ int GetOverlayCount() {
 }
 
 int GetItemStatCostCount() {
-    return D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize;
+    return D2Common::ITEMS::Items::sgptDataTable->nNumStats;
 }
 
 } // namespace D2Client::DataTbls::MonsterTbls

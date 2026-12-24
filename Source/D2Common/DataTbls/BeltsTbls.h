@@ -36,7 +36,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2BeltsTxt {
     /* 0x01 */ uint8_t pad0x01[3];
     /* 0x04 */ uint8_t nBoxes;
     /* 0x05 */ uint8_t pad0x05[3];
-    /* 0x08 */ D2BeltsEntryStrc beltBoxes[16];
+    /* 0x08 */ D2BeltsEntryStrc beltBoxes[16]; // MAX_INV_BELT_SLOTS
 }; D2_PACKED_END
 
 #endif // D2_DEFINED_D2BeltsTxt
@@ -48,7 +48,7 @@ void __stdcall GetBeltsLine(int32_t nIndex, int32_t bHigherRes, struct D2BeltsTx
 void __stdcall GetInvRectFromBeltsTxt(int32_t nIndex, int32_t bHigherRes, int32_t * pInvRect, int32_t nBoxId);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
-// Builds the D2BinFieldInputStrc schema for belts.txt and compiles it via DataTbls::CompileTxt into the pTxtBelts table. Schema: numboxes plus 16 belt box screen rectangles (boxN left/right/top/bottom) defining the in-belt potion slot layout per belt type. Record stride 0x108. Asserts the produced record count divided by 2 equals 7 (NUM_BELT_STATS across the resolution variants), else fatal Fog error. Called once during data-table init; allocates from the passed D2PoolManagerStrc.
+// Builds the D2BinFieldInputStrc schema for belts.txt and compiles it via DataTbls::CompileTxt into the sgptBeltInitStats table. Schema: numboxes plus 16 belt box screen rectangles (boxN left/right/top/bottom) defining the in-belt potion slot layout per belt type. Record stride 0x108. Asserts the produced record count divided by 2 equals 7 (NUM_BELT_STATS across the resolution variants), else fatal Fog error. Called once during data-table init; allocates from the passed D2PoolManagerStrc.
 void __fastcall LoadBeltsTxt(struct D2PoolManagerStrc * pMemory);
 void __stdcall FreeBeltsTxt();
 #endif // D2_MODULE_D2Common

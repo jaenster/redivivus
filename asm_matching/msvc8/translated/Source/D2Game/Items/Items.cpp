@@ -21,12 +21,12 @@ void __fastcall Unknown1(D2Unref0059f820Strc * pObject) {
 }
 
 void __fastcall MissilesRemoveAll(::SGAMEDATA * pGame) {
-    D2UnitStrc** ppUnitSlot = pGame->pUnitList[4];
+    ::UNIT** ppUnitSlot = pGame->pUnitList[4];
     for (int nRemainingSlots = 0; nRemainingSlots < 0x80; nRemainingSlots++) {
-      D2UnitStrc* pUnit;
+      ::UNIT* pUnit;
       pUnit = *ppUnitSlot;
       while (pUnit) {
-        D2UnitStrc* pFreeUnit = pUnit;
+        ::UNIT* pFreeUnit = pUnit;
         pUnit = UNIT::SUnit::GetNextUnit(pUnit);
         UNIT::SUnit::FreeServerUnit(pGame, pFreeUnit);
       }

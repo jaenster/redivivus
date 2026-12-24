@@ -122,15 +122,15 @@
       "usedTypes": [
         "D2DrlgPathScannerStrc",
         "D2PathTypeArg",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "int32_t",
         "uint16_t"
       ],
       "dh": "b417919d",
       "paramStorage": [
         [
-          "pPathTypeArg",
+          "pPathInfo",
           "EAX:4"
         ],
         [
@@ -303,8 +303,8 @@
         "D2DynamicPathStrc",
         "D2PathPointStrc",
         "D2PathTypeArg",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],

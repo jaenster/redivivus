@@ -12,6 +12,7 @@
 #include "Source/Fog/FogRoot.h"
 #include "Source/Fog/QServer.h"
 #include "Source/Fog/Src/QServer/QServer.data.h"
+#include "Source/D2Headers/D2OriginalLimits.h"
 static_assert(sizeof(void*) != 4 || sizeof(D2QServerModePacketNodeStrc) == 0x5c0, "mode packet nodes are 0x5c0 bytes on 32-bit");
 static_assert(sizeof(void*) != 4 || sizeof(D2QServerWorkerTelemetryStrc) == 0xb0, "worker telemetry records are 0xb0 bytes on 32-bit");
 #if !defined(_WIN32) && D2_MAC_CARBON
@@ -128,7 +129,7 @@ int __stdcall SwapWorkerSlotValue(D2QServerStrc * pQServer, int nWorkerIndex, in
 // @sourcefile .\Src\QServer\QServer.cpp
 // 1.14d mac: 002f3c63
 BOOL __stdcall ClearModePacketQueues(D2QServerStrc * pQServer) {
-    for (int nMode = 0; nMode < pQServer->nModeCount; nMode++) {
+    for (int nMode = 0; nMode < pQServer->nNumMsgLists; nMode++) {
       EnterCriticalSection(&pQServer->csClientLifecycle);
       D2QServerModePacketNodeStrc* pNode = pQServer->ppModePacketQueueHeads[nMode];
       pQServer->ppModePacketQueueHeads[nMode] = 0;
@@ -209,7 +210,7 @@ D2QServerClientConnectionStrc * __fastcall FindClientByClientId(D2QServerStrc * 
 
     uint32_t nBucketIndex = pQServer->nClientHashMask & nClientId;
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(pQServer->pClientBucketLocks + nBucketIndex);
-    for (pClientConn = pQServer->pQServerClientList[nBucketIndex]; pClientConn && pClientConn->nClientToken != nClientId; pClientConn = pClientConn->pNextByToken) {}
+    for (pClientConn = pQServer->pQServerClientList[nBucketIndex]; pClientConn && pClientConn->clientID != nClientId; pClientConn = pClientConn->pNextByToken) {}
 
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(pQServer->pClientBucketLocks + nBucketIndex);
     return pClientConn;
@@ -458,7 +459,7 @@ BOOL __fastcall IsPerIpLimitReached(D2QServerStrc * pQServer, in_addr * pClientI
 
 int __stdcall CountQueuedPacketsInMode(D2QServerStrc * pQServer, int nMode) {
     D2QServerModePacketNodeStrc* pPacketNode;
-    if (nMode >= pQServer->nModeCount) {
+    if (nMode >= pQServer->nNumMsgLists) {
       return -1;
     }
 
@@ -473,15 +474,15 @@ int __stdcall CountQueuedPacketsInMode(D2QServerStrc * pQServer, int nMode) {
 }
 
 // 1.14d mac: 002f4b9f
-int __stdcall DequeueModePacket(D2QServerStrc * pQServer, int nMode, char * pBytes, uint32_t nSize) {
+int __stdcall DequeueModePacket(D2QServerStrc * pQServer, int nMode, char * pBytes, uint32_t dwBuffSize) {
     if (!pQServer) {
       return -1;
     }
-    if (nMode >= pQServer->nModeCount) {
+    if (nMode >= pQServer->nNumMsgLists) {
       return -1;
     }
-    if (nSize > 0x5b4) {
-      nSize = 0x5b4;
+    if (dwBuffSize > MAX_MSG_SIZE) {
+      dwBuffSize = MAX_MSG_SIZE;
     }
 
     EnterCriticalSection(&pQServer->csClientLifecycle);
@@ -497,7 +498,7 @@ int __stdcall DequeueModePacket(D2QServerStrc * pQServer, int nMode, char * pByt
     }
     LeaveCriticalSection(&pQServer->csClientLifecycle);
 
-    const int nCopySize = (pNode->nPacketPayloadSize + 4 > (int)nSize) ? nSize : pNode->nPacketPayloadSize + 4;
+    const int nCopySize = (pNode->nPacketPayloadSize + 4 > (int)dwBuffSize) ? dwBuffSize : pNode->nPacketPayloadSize + 4;
     memcpy(pBytes, pNode, nCopySize);
     int nPayloadSize = pNode->nPacketPayloadSize;
     memset(pNode, 0, sizeof(*pNode));
@@ -542,7 +543,7 @@ D2QServerClientConnectionStrc * __fastcall GetTokenHashMapByTokenId(D2QServerStr
         /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(pQServer->pClientBucketLocks + nBucket);
         return nullptr;
       }
-      if (pClientBucket->nClientToken == nToken) {
+      if (pClientBucket->clientID == nToken) {
         break;
       }
 
@@ -613,7 +614,7 @@ void __stdcall GetClientIpStringByClientId(D2QServerStrc * pQServer, int nClient
     uint32_t nBucketIndex = pQServer->nClientHashMask & nClientId;
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(pQServer->pClientBucketLocks + nBucketIndex);
     for (D2QServerClientConnectionStrc* pClient = pQServer->pQServerClientList[nBucketIndex]; pClient; pClient = pClient->pNextByToken) {
-      if (pClient->nClientToken == nClientId) {
+      if (pClient->clientID == nClientId) {
         char* szBufferInput = inet_ntoa(pClient->ipAddress);
         Storm::Source::SSTR::SStrCopy(szIpAddress, szBufferInput, nBufferSize);
         /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(pQServer->pClientBucketLocks + nBucketIndex);
@@ -630,7 +631,7 @@ uint32_t __stdcall GetClientIpByToken(D2QServerStrc * pQServer, uint32_t nToken)
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(pQServer->pClientBucketLocks + nBucketIndex);
     D2QServerClientConnectionStrc* pClient = pQServer->pQServerClientList[nBucketIndex];
     for (; pClient; pClient = pClient->pNextByToken) {
-      if (pClient->nClientToken == nToken) {
+      if (pClient->clientID == nToken) {
         uint32_t nClientIp = pClient->ipAddress.S_un.S_addr;
         LeaveCriticalSection(pQServer->pClientBucketLocks + nBucketIndex);
         return nClientIp;
@@ -645,7 +646,7 @@ uint32_t __stdcall ProbePeerNameByToken(D2QServerStrc * pQServer, void * pToken)
     EnterCriticalSection(pQServer->pClientBucketLocks + nBucketId);
     D2QServerClientConnectionStrc* pClient = pQServer->pQServerClientList[nBucketId];
     while (pClient) {
-      if (pClient->nClientToken == (int)(intptr_t)pToken) {
+      if (pClient->clientID == (int)(intptr_t)pToken) {
         SOCKET s = pClient->socket;
         LeaveCriticalSection(pQServer->pClientBucketLocks + nBucketId);
         sockaddr_in sPeerAddr;
@@ -667,7 +668,7 @@ SOCKET __stdcall GetClientSocketByToken(D2QServerStrc * pQServer, uint32_t nClie
     D2QServerClientConnectionStrc* pClientConn = pQServer->pQServerClientList[nBucketIndex];
     while (true) {
       if (pClientConn) {
-        if (pClientConn->nClientToken == nClientToken) {
+        if (pClientConn->clientID == nClientToken) {
           break;
         }
 
@@ -908,7 +909,7 @@ int __stdcall EnqueueClientPacket(D2QServerStrc * pQServer, char * pBytes, int n
     pModePacketNode->dwEnqueueTick = dwTick;
     pModePacketNode->pNext = 0;
     pModePacketNode->nClientToken = nClientId;
-    if ((int)nClassifierOuts[3] < pQServer->nModeCount) {
+    if ((int)nClassifierOuts[3] < pQServer->nNumMsgLists) {
       /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&pQServer->csClientLifecycle);
       D2QServerModePacketNodeStrc* pTail = pQServer->ppModePacketQueueTails[nClassifierOuts[3]];
       if (!pTail) {
@@ -962,7 +963,7 @@ int __stdcall CountAllQueuedPackets(D2QServerStrc * pQServer) {
     }
 
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&pQServer->csClientLifecycle);
-    int nTotal = pQServer->nModeCount;
+    int nTotal = pQServer->nNumMsgLists;
     if (nTotal > 0) {
       D2QServerModePacketNodeStrc** ppModeHead;
       ppModeHead = pQServer->ppModePacketQueueHeads;
@@ -1096,7 +1097,7 @@ D2QServerStrc * __stdcall QSInit(eD2GSConnectionType neD2GSConnectionType, int n
     pQServer->nClientBucketCount = TokenHashMapBucketSize;
     pQServer->nClientHashMask = nTokenBucketMask;
     pQServer->nIpConnCountModulo = gnQServerIpConnCountModulo;
-    pQServer->bUseDedicatedIoWorkers = gbQServerUseDedicatedIoWorkers;
+    pQServer->readInThread = gbQServerUseDedicatedIoWorkers;
     pQServer->nClientBucketCountForScan = TokenHashMapBucketSize;
     pQServer->pQServerClientList = (D2QServerClientConnectionStrc**)D2_ALLOC_AT(TokenHashMapBucketSize * sizeof(D2QServerClientConnectionStrc*), ".\\Src\\QServer\\QServer.cpp", 0x9f);
     memset(pQServer->pQServerClientList, 0, TokenHashMapBucketSize * sizeof(D2QServerClientConnectionStrc*));
@@ -1143,11 +1144,11 @@ D2QServerStrc * __stdcall QSInit(eD2GSConnectionType neD2GSConnectionType, int n
       pQServer->ppModePacketQueueTails[nMode] = 0;
     }
 
-    pQServer->nModeCount = nType;
+    pQServer->nNumMsgLists = nType;
     pQServer->pModePacketFreeList = 0;
     pQServer->pHacklistEntryFreeList = 0;
     InitializeCriticalSection(&pQServer->csClientLifecycle);
-    if (LogManager::IsWindowsNT() && eD2GameType == GAMETYPE_SINGLEPLAYER) {
+    if (LogManager::IsWindowsNT() && eD2GameType == GT_SINGLE_PLAYER) {
       pQServer->bUseNtLocalMode = 1;
     } else {
       pQServer->bUseNtLocalMode = 0;
@@ -1190,14 +1191,14 @@ D2QServerClientContainerStrc * __fastcall QSrvAddClient(D2QServerStrc * pQServer
     pQServer->clientsCount++;
     uint32_t nToken = pQServer->clientsCount;
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&pQServer->csClientLifecycle);
-    client->client.nClientToken = nToken;
+    client->client.clientID = nToken;
     client->client.socket = pSock;
     client->client.ipAddress.S_un.S_addr = nIp;
     client->client.dwSpamWindowStartTick = 0;
     client->client.nSpamBytesAccum = 0;
     client->client.pSendQueueHead = 0;
-    client->client.dwReadFlags = QSRV_READFLAG_ENABLED;
-    client->client.dwWriteFlags = QSRV_WRITEFLAG_ENABLED;
+    client->client.readOverlappedTag = QSRV_READFLAG_ENABLED;
+    client->client.writeOverlappedTag = QSRV_WRITEFLAG_ENABLED;
     uint32_t hiResTime = LogManager::GetHighResolutionTime();
     /* LPCRITICAL_SECTION lpCriticalSection for InitializeCriticalSection */ client->client.dwCreatedTick = hiResTime;
     client->client.dwLastRecvTick = hiResTime;
@@ -1219,7 +1220,7 @@ D2QServerClientContainerStrc * __fastcall QSrvAddClient(D2QServerStrc * pQServer
     /* LONG * lpAddend for InterlockedIncrement */ InterlockedIncrement((LONG*)&client->client.nRefCount);
     pQServer->nConnectedClients++;
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&pQServer->csClientLifecycle);
-    Log("QSRV", "[QSrvAddClient]  Added client %d %s on socket %d", client->client.nClientToken, inet_ntoa(client->client.ipAddress), client->client.socket);
+    Log("QSRV", "[QSrvAddClient]  Added client %d %s on socket %d", client->client.clientID, inet_ntoa(client->client.ipAddress), client->client.socket);
     return client;
 }
 
@@ -1230,7 +1231,7 @@ static void __stdcall sRemoveClient(D2QServerStrc * pQServer, uint32_t nClientTo
     D2QServerClientConnectionStrc* pPrevClient = nullptr;
     D2QServerClientConnectionStrc* pClient = pQServer->pQServerClientList[nBucketIdx];
     while (pClient) {
-      if (pClient->nClientToken == nClientToken) {
+      if (pClient->clientID == nClientToken) {
         break;
       }
 
@@ -1256,7 +1257,7 @@ static void __stdcall sRemoveClient(D2QServerStrc * pQServer, uint32_t nClientTo
 
     pClient->pNextByToken = nullptr;
     LeaveCriticalSection(pQServer->pClientBucketLocks + nBucketIdx);
-    if (nClientToken != pClient->nClientToken) {
+    if (nClientToken != pClient->clientID) {
       ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x3e0);
       exit(-1);
     }
@@ -1269,7 +1270,7 @@ static void __stdcall sRemoveClient(D2QServerStrc * pQServer, uint32_t nClientTo
     pPrevClient = nullptr;
     pClient = *ppIpHashBucket;
     while (pClient) {
-      if (pClient->nClientToken == nClientToken) {
+      if (pClient->clientID == nClientToken) {
         break;
       }
 
@@ -1509,10 +1510,10 @@ void __fastcall RemoveClientAndClearLog(D2QServerStrc * pQServer, D2QServerClien
       return;
     }
     if (pQServer->pfnOnClientFreedHook) {
-      pQServer->pfnOnClientFreedHook(pQServer, pClient->nClientToken, ".\\Src\\QServer\\QServer.cpp", 0x37b);
+      pQServer->pfnOnClientFreedHook(pQServer, pClient->clientID, ".\\Src\\QServer\\QServer.cpp", 0x37b);
     }
 
-    sRemoveClient(pQServer, pClient->nClientToken);
+    sRemoveClient(pQServer, pClient->clientID);
     ClientPacketFreeAllPackets(pClient);
 }
 
@@ -1575,7 +1576,7 @@ void __stdcall QSHackList(D2QServerStrc * pQServer, int nClientId, char * szFile
 
     uint32_t nHashBucket = pQServer->nClientHashMask & nClientId;
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(pQServer->pClientBucketLocks + nHashBucket);
-    for (pClientConn = pQServer->pQServerClientList[nHashBucket]; pClientConn && pClientConn->nClientToken != nClientId; pClientConn = pClientConn->pNextByToken) {}
+    for (pClientConn = pQServer->pQServerClientList[nHashBucket]; pClientConn && pClientConn->clientID != nClientId; pClientConn = pClientConn->pNextByToken) {}
 
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(pQServer->pClientBucketLocks + nHashBucket);
     if (!pClientConn) {
@@ -1604,7 +1605,7 @@ void __stdcall QSHackListIP(D2QServerStrc * pQServer, uint32_t nIpAddress, char 
 
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&pQServer->csTokenHash);
     if (pClientConn) {
-      QSrvCloseRemoteConnection(pQServer, pClientConn->nClientToken, szFile, nLine);
+      QSrvCloseRemoteConnection(pQServer, pClientConn->clientID, szFile, nLine);
     } else {
       /* in_addr in for inet_ntoa */ szLogFile = inet_ntoa((in_addr)nIpAddress);
       LogManager::TraceToModuleLog("HACK", "[HACKLIST]  Client %s is already closed", szLogFile);
@@ -1629,7 +1630,7 @@ void __stdcall QSDisconnectIP(D2QServerStrc * pQServer, in_addr addr, char * szT
 
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&pQServer->csTokenHash);
     if (pFoundClient) {
-      QSrvCloseRemoteConnection(pQServer, pFoundClient->nClientToken, szText, nLine);
+      QSrvCloseRemoteConnection(pQServer, pFoundClient->clientID, szText, nLine);
     } else {
       LogManager::TraceToModuleLog("HACK", "[HACKLIST]  Client %s is already closed", inet_ntoa(addr));
     }
@@ -1649,7 +1650,7 @@ static void __stdcall HacklDisconnectAndBanClient(int nClientToken, char * pReas
     D2QServerClientConnectionStrc* pFoundClient = pQServerStrc->pQServerClientList[nBucketIdx];
     uint32_t ipAddrBytes = 0;
     for (; pFoundClient; pFoundClient = pFoundClient->pNextByToken) {
-      if (pFoundClient->nClientToken == nClientToken) {
+      if (pFoundClient->clientID == nClientToken) {
         ipAddrBytes = pFoundClient->ipAddress.S_un.S_addr;
         break;
       }
@@ -1684,28 +1685,28 @@ int __fastcall QSBanByAddr(D2QServerStrc * pQServer, in_addr * pAddr, char * szF
     }
 
     char* szIpStr = inet_ntoa(*pAddr);
-    LogManager::TraceToModuleLog("HACK", "[HACKLIST]  Client %d at %s banned via QSBanByAddr()", pFoundClient->nClientToken, szIpStr);
-    HacklDisconnectAndBanClient(pFoundClient->nClientToken, ".\\Src\\QServer\\QServer.cpp", 0x584, pQServer);
+    LogManager::TraceToModuleLog("HACK", "[HACKLIST]  Client %d at %s banned via QSBanByAddr()", pFoundClient->clientID, szIpStr);
+    HacklDisconnectAndBanClient(pFoundClient->clientID, ".\\Src\\QServer\\QServer.cpp", 0x584, pQServer);
     return 1;
 }
 
 // @sourcefile .\Src\QServer\QServer.cpp
 // 1.14d mac: 002f4ca0
-void __fastcall QSrvProcessMsg(D2QServerStrc * pQServer, D2QServerClientConnectionStrc * pClient) {
+void __fastcall QSrvProcessMsg(D2QServerStrc * pServer, D2QServerClientConnectionStrc * pClient) {
     int nPayloadStart = 0;
     uint32_t nPacketEnd = 0;
     int nQueueModeIdx = 0;
     int nSpamCharge = 0;
-    while (pQServer->pfnPacketClassifier) {
+    while (pServer->pfnPacketClassifier) {
       EnterCriticalSection(&pClient->clientLock);
-      uint32_t nByteCount = pClient->nBytesRead;
+      uint32_t nByteCount = pClient->nMsgBuffSize;
       LeaveCriticalSection(&pClient->clientLock);
-      int32_t nClassifyResult = pQServer->pfnPacketClassifier((uint8_t*)pClient->aRecvBuffer, nByteCount, &nPacketEnd, &nPayloadStart, &nQueueModeIdx, &nSpamCharge, pClient->nClientToken, pClient->nServerToken, pClient->ipAddress.S_un.S_addr);
+      int32_t nClassifyResult = pServer->pfnPacketClassifier((uint8_t*)pClient->aRecvBuffer, nByteCount, &nPacketEnd, &nPayloadStart, &nQueueModeIdx, &nSpamCharge, pClient->clientID, pClient->nServerToken, pClient->ipAddress.S_un.S_addr);
       switch (nClassifyResult) {
         case 2:
-          if (pQServer->bUseQServerHack && !SpamCheck(pClient, pQServer, nSpamCharge)) {
+          if (pServer->bUseQServerHack && !SpamCheck(pClient, pServer, nSpamCharge)) {
             LogManager::TraceToModuleLog("HACK", "[HACKLIST]  User at %s banned due to sQSSpamCheck in QSrvProcessMsg", inet_ntoa(pClient->ipAddress));
-            HacklDisconnectAndBanClient(pClient->nClientToken, ".\\Src\\QServer\\QServer.cpp", 0x649, pQServer);
+            HacklDisconnectAndBanClient(pClient->clientID, ".\\Src\\QServer\\QServer.cpp", 0x649, pServer);
             return;
           }
           break;
@@ -1713,21 +1714,21 @@ void __fastcall QSrvProcessMsg(D2QServerStrc * pQServer, D2QServerClientConnecti
           return;
         case 4:
           LogManager::TraceToModuleLog("HACK", "[HACKLIST]  User at %s banned due to PACKET_INVALID in QSrvProcessMsg", inet_ntoa(pClient->ipAddress));
-          HacklDisconnectAndBanClient(pClient->nClientToken, ".\\Src\\QServer\\QServer.cpp", 0x635, pQServer);
+          HacklDisconnectAndBanClient(pClient->clientID, ".\\Src\\QServer\\QServer.cpp", 0x635, pServer);
           return;
       }
 
       if (nClassifyResult != 5) {
         D2QServerModePacketNodeStrc* pPacketNode;
-        if (pQServer->pModePacketFreeList) {
-          EnterCriticalSection(&pQServer->csClientLifecycle);
-          pPacketNode = pQServer->pModePacketFreeList;
+        if (pServer->pModePacketFreeList) {
+          EnterCriticalSection(&pServer->csClientLifecycle);
+          pPacketNode = pServer->pModePacketFreeList;
           if (pPacketNode) {
-            pQServer->pModePacketFreeList = pPacketNode->pNext;
+            pServer->pModePacketFreeList = pPacketNode->pNext;
           } else {
             pPacketNode = D2_NEW_AT(D2QServerModePacketNodeStrc, ".\\Src\\QServer\\QServer.cpp", 0x664);
           }
-          LeaveCriticalSection(&pQServer->csClientLifecycle);
+          LeaveCriticalSection(&pServer->csClientLifecycle);
         } else {
           pPacketNode = D2_NEW_AT(D2QServerModePacketNodeStrc, ".\\Src\\QServer\\QServer.cpp", 0x66d);
         }
@@ -1744,32 +1745,32 @@ void __fastcall QSrvProcessMsg(D2QServerStrc * pQServer, D2QServerClientConnecti
         pPacketNode->nPacketPayloadSize = nPayloadSize;
         pPacketNode->dwEnqueueTick = GetTickCount();
         pPacketNode->pNext = nullptr;
-        pPacketNode->nClientToken = pClient->nClientToken;
-        if (nQueueModeIdx >= pQServer->nModeCount) {
+        pPacketNode->nClientToken = pClient->clientID;
+        if (nQueueModeIdx >= pServer->nNumMsgLists) {
           ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x6a1);
           exit(-1);
         }
 
-        EnterCriticalSection(&pQServer->csClientLifecycle);
-        D2QServerModePacketNodeStrc* pTail = pQServer->ppModePacketQueueTails[nQueueModeIdx];
+        EnterCriticalSection(&pServer->csClientLifecycle);
+        D2QServerModePacketNodeStrc* pTail = pServer->ppModePacketQueueTails[nQueueModeIdx];
         if (!pTail) {
-          pQServer->ppModePacketQueueHeads[nQueueModeIdx] = pPacketNode;
+          pServer->ppModePacketQueueHeads[nQueueModeIdx] = pPacketNode;
         } else {
           pTail->pNext = pPacketNode;
         }
 
-        pQServer->ppModePacketQueueTails[nQueueModeIdx] = pPacketNode;
-        LeaveCriticalSection(&pQServer->csClientLifecycle);
+        pServer->ppModePacketQueueTails[nQueueModeIdx] = pPacketNode;
+        LeaveCriticalSection(&pServer->csClientLifecycle);
       }
 
       EnterCriticalSection(&pClient->clientLock);
-      pClient->nBytesRead -= nPacketEnd;
-      if ((int)(pClient->nBytesRead + nPacketEnd) > 0x5b4) {
+      pClient->nMsgBuffSize -= nPacketEnd;
+      if ((int)(pClient->nMsgBuffSize + nPacketEnd) > READ_BUFFER_SIZE) {
         ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x6ad);
         exit(-1);
       }
 
-      memmove(pClient->aRecvBuffer, pClient->aRecvBuffer + nPacketEnd, pClient->nBytesRead);
+      memmove(pClient->aRecvBuffer, pClient->aRecvBuffer + nPacketEnd, pClient->nMsgBuffSize);
       LeaveCriticalSection(&pClient->clientLock);
       nPayloadStart = 0;
       nPacketEnd = 0;

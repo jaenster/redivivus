@@ -29,7 +29,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GameRecordEntryStrc {
 #define D2_DEFINED_D2GameRecordFileHeaderStrc
 struct D2GameRecordFileHeaderStrc {
     /* 0x00 */ int nVersion; // must be 1
-    /* 0x04 */ int nBlockCount; // signed JLE/JL loop bound
+    /* 0x04 */ int nHolders; // signed JLE/JL loop bound
     /* 0x08 */ int nLastBlockEntries;
     /* 0x0C */ int nStepCount;
     /* 0x10 */ uint32_t dwSeed; // SetupRecording pushes it after loading
@@ -41,7 +41,7 @@ struct D2GameRecordFileHeaderStrc {
 D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GameRecordStrc {
     /* 0x0000 */ D2GameRecordEntryStrc pEntry[500];
     /* 0x1F40 */ int nEntrySize;
-    /* 0x1F44 */ int nPlaybackIndex;
+    /* 0x1F44 */ int nRecordReadCurr;
     /* 0x1F48 */ struct D2GameRecordStrc * pNext;
 }; __pragma(pack(pop)) D2_PACKED_END
 
@@ -72,7 +72,7 @@ void __stdcall SetPlaybackActive();
 BOOL __stdcall IsRecording();
 BOOL __stdcall IsPlaybackActive();
 void __stdcall StopRecordingSetFlags();
-// Playback driver called each game step. While IsPlaybackActive and the record list is valid, it reads the current entry index (GetEntryIndex), replays all pending D2GameRecordEntryStrc entries whose nGameIndex <= current index via ReplayRecordedWindowMessage, advances the read cursor, and chains to the next block in the linked list when a block is exhausted. Stops playback when all recorded entries have been consumed.
+// Playback driver called each game step. While IsPlaybackActive and the record list is valid, it reads the current entry index (GameGetFrame), replays all pending D2GameRecordEntryStrc entries whose nGameIndex <= current index via ReplayRecordedWindowMessage, advances the read cursor, and chains to the next block in the linked list when a block is exhausted. Stops playback when all recorded entries have been consumed.
 void __stdcall RecordCurrentStep();
 #endif // D2_MODULE_D2Client
 

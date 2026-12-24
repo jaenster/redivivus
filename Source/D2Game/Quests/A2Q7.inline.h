@@ -20,7 +20,7 @@ namespace D2Game::Quests::QUESTS::A2Q7 {
 // 1.14d mac: 002268ff
 inline uint8_t __fastcall IsSevenTombsNotStarted(::SGAMEDATA * pGame) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheSevenTombs);
-    if (pQuestData && pQuestData->bIsNotIntroduction != '\0' && pQuestData->nStateFlag < 2) {
+    if (pQuestData && pQuestData->bInThisGame != '\0' && pQuestData->nStateFlag < 2) {
       return '\0';
     }
 

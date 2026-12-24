@@ -47,13 +47,13 @@ static const int gaDSpBufferHeights[2] = {480, 600};     // 103f5654
 struct D2DSpFillTargetStrc {
     /* 0x00 */ Ptr pBase;
     /* 0x04 */ int32_t nUnused;
-    /* 0x08 */ int16_t nWidth;
+    /* 0x08 */ int16_t width;
     /* 0x0A */ int16_t nHeight;
     /* 0x0C */ int16_t nBytesPerPixel;
     /* 0x0E */ int16_t nRowBytes;
 };
 
-static void sDSpFillPixMap(D2DSpFillTargetStrc * pTarget, BYTE nValue, int nStartRow, uint32_t nRows, Boolean bInterlaced);
+static void sDSpFillPixMap(D2DSpFillTargetStrc * inSurface, BYTE nValue, int nStartRow, uint32_t nRows, Boolean bInterlaced);
 BOOL DSpSuspendContext();
 BOOL DSpResumeContext();
 static BOOL DSpActivateSurface(int nResolution, int nDepth);
@@ -61,10 +61,10 @@ static OSStatus iDSpSwapContext(int nResolution, int nDepth);
 
 // Clears the whole screen of the current device to index 0. Inlined everywhere it is used.
 static inline void DSpClearScreen() {
-    PixMapHandle hPixMap = (*ghUniDevice)->gdPMap;
+    PixMapHandle hPixMap = (*gGameDevice)->gdPMap;
     D2DSpFillTargetStrc tTarget;
     tTarget.pBase = GetPixBaseAddr(hPixMap);
-    tTarget.nWidth = (*hPixMap)->bounds.right - (*hPixMap)->bounds.left;
+    tTarget.width = (*hPixMap)->bounds.right - (*hPixMap)->bounds.left;
     tTarget.nHeight = (*hPixMap)->bounds.bottom - (*hPixMap)->bounds.top;
     tTarget.nBytesPerPixel = (*hPixMap)->pixelSize >> 3;
     tTarget.nRowBytes = (*hPixMap)->rowBytes & 0x3FFF;
@@ -108,7 +108,7 @@ static inline OSStatus DSpCloseContext() {
 // Switches the context, behind a black screen and a gamma fade. Inlined.
 static inline OSStatus DSpSwapContext(int nResolution, int nDepth) {
     DSpClearScreen();
-    MacRestoreGamma(ghUniDevice);
+    MacRestoreGamma(gGameDevice);
     DSpContext_FadeGamma(nullptr, 0, nullptr);
     OSStatus nErr = iDSpSwapContext(nResolution, nDepth);
     if (nErr) {
@@ -116,7 +116,7 @@ static inline OSStatus DSpSwapContext(int nResolution, int nDepth) {
     }
     DSpClearScreen();
     DSpContext_FadeGamma(nullptr, 100, nullptr);
-    MacSetGammaCurve(ghUniDevice, gnUniGamma, gnUniContrast);
+    MacSetGammaCurve(gGameDevice, gnUniGamma, gnUniContrast);
     return nErr;
 }
 
@@ -124,16 +124,16 @@ static inline OSStatus DSpSwapContext(int nResolution, int nDepth) {
 // Fills rows of a PixMap with one byte value, 32 bits at a time (the binary unrolls to 64-byte
 // and 8-byte stores after aligning to 8). nRows 0 means to the bottom; bInterlaced fills every
 // other row starting on an even one.
-static void sDSpFillPixMap(D2DSpFillTargetStrc * pTarget, BYTE nValue, int nStartRow, uint32_t nRows, Boolean bInterlaced) {
+static void sDSpFillPixMap(D2DSpFillTargetStrc * inSurface, BYTE nValue, int nStartRow, uint32_t nRows, Boolean bInterlaced) {
     if (bInterlaced && (nStartRow & 1)) {
         nStartRow++;
     }
 
-    int nStride = pTarget->nRowBytes;
-    int nWords = (pTarget->nWidth * pTarget->nBytesPerPixel) / 4;
-    BYTE * pRow = (BYTE *)pTarget->pBase + nStartRow * pTarget->nRowBytes;
+    int nStride = inSurface->nRowBytes;
+    int nWords = (inSurface->width * inSurface->nBytesPerPixel) / 4;
+    BYTE * pRow = (BYTE *)inSurface->pBase + nStartRow * inSurface->nRowBytes;
     if (nRows == 0) {
-        nRows = pTarget->nHeight - nStartRow;
+        nRows = inSurface->nHeight - nStartRow;
     }
     if (bInterlaced) {
         nStride *= 2;
@@ -207,7 +207,7 @@ static BOOL DSpActivateSurface(int nResolution, int nDepth) {
     gnUniBackBufferWidth = (nRowBytes << 3) / nDepth;
     UniClearScreen(0);
 
-    const Rect & tDevice = (*ghUniDevice)->gdRect;
+    const Rect & tDevice = (*gGameDevice)->gdRect;
     gnDSpOffsetV = (int16_t)(((tDevice.bottom - tDevice.top) - gnUniScreenHeight) / 2);
     gnDSpOffsetH = (int16_t)(((tDevice.right - tDevice.left) - gnUniScreenWidth) / 2);
     gnDSpOriginV = gnDSpOffsetV + tDevice.top;
@@ -255,7 +255,7 @@ static OSStatus iDSpSwapContext(int nResolution, int nDepth) {
 
     ghDSpContext = nullptr;
     const D2MacDisplayModeStrc & tMode = gaUniDisplayModes[nResolution];
-    nErr = DSpFindContextEx(ghUniDevice, tMode.wWidth & 0x7FFF, tMode.nHeight, tMode.fRefreshRate, nDepth, &ghDSpContext,
+    nErr = DSpFindContextEx(gGameDevice, tMode.wWidth & 0x7FFF, tMode.nHeight, tMode.fRefreshRate, nDepth, &ghDSpContext,
                             &tAttributes);
     if (nErr) {
         LogPrintf("DSpSwapContext: *** DSpFindContextEx failed.");
@@ -369,11 +369,11 @@ BOOL DSpCreateSurface(HWND hWnd, int nResolution) {
 
     const D2MacDisplayModeStrc & tBinkMode = gaUniDisplayModes[0];
     gnDSpBinkDepth = 32;
-    OSStatus nErr = DSpFindContextEx(ghUniDevice, tBinkMode.wWidth & 0x7FFF, tBinkMode.nHeight, tBinkMode.fRefreshRate,
+    OSStatus nErr = DSpFindContextEx(gGameDevice, tBinkMode.wWidth & 0x7FFF, tBinkMode.nHeight, tBinkMode.fRefreshRate,
                                      32, &hProbe, &tAttributes);
     if (nErr) {
         gnDSpBinkDepth = 16;
-        nErr = DSpFindContextEx(ghUniDevice, tBinkMode.wWidth & 0x7FFF, tBinkMode.nHeight, tBinkMode.fRefreshRate, 16,
+        nErr = DSpFindContextEx(gGameDevice, tBinkMode.wWidth & 0x7FFF, tBinkMode.nHeight, tBinkMode.fRefreshRate, 16,
                                 &hProbe, &tAttributes);
     }
     if (nErr) {
@@ -382,7 +382,7 @@ BOOL DSpCreateSurface(HWND hWnd, int nResolution) {
     }
 
     const D2MacDisplayModeStrc & tMode = gaUniDisplayModes[nResolution];
-    nErr = DSpFindContextEx(ghUniDevice, tMode.wWidth & 0x7FFF, tMode.nHeight, tMode.fRefreshRate, 8, &ghDSpContext,
+    nErr = DSpFindContextEx(gGameDevice, tMode.wWidth & 0x7FFF, tMode.nHeight, tMode.fRefreshRate, 8, &ghDSpContext,
                             &tAttributes);
     if (nErr || !ghDSpContext) {
         LogPrintf("DSpCreateSurface: *** DSpFindContextEx (%s) failed.", nResolution ? "800x600" : "640x480");
@@ -404,7 +404,7 @@ BOOL DSpCreateSurface(HWND hWnd, int nResolution) {
         return 0;
     }
 
-    MacSetGammaCurve(ghUniDevice, gnUniGamma, gnUniContrast);
+    MacSetGammaCurve(gGameDevice, gnUniGamma, gnUniContrast);
     if (!DSpActivateSurface(nResolution, 8)) {
         LogPrintf("DSpCreateSurface: *** DSpActivateSurface failed.");
         return 0;
@@ -419,7 +419,7 @@ BOOL DSpCreateSurface(HWND hWnd, int nResolution) {
 BOOL DSpCloseSurface() {
     LogPrintf("DSpCloseSurface: Closing DrawSprocket context.");
     MacSetInputSuspended(1);
-    MacRestoreGamma(ghUniDevice);
+    MacRestoreGamma(gGameDevice);
     DSpDeactivateSurface();
     OSStatus nErr = DSpCloseContext();
     if (nErr) {
@@ -462,7 +462,7 @@ void DSpPlayCutscene(char * szFile, int nResolution, fnBinkFrameCallback pfnFram
     }
 
     DSpClearScreen();
-    MacSetGammaCurve(ghUniDevice, 100, gnUniContrast);
+    MacSetGammaCurve(gGameDevice, 100, gnUniContrast);
     OSStatus nErr = DSpContext_GetFrontBuffer(ghDSpContext, &pFront);
     if (nErr || !pFront) {
         LogPrintf("DSpPlayCutscene: *** DSpContext_GetFrontBuffer failed. (%d)", nErr);
@@ -472,7 +472,7 @@ void DSpPlayCutscene(char * szFile, int nResolution, fnBinkFrameCallback pfnFram
     BYTE * pBase = (BYTE *)GetPixBaseAddr(pFront->portPixMap);
     int nRowBytes = (*pFront->portPixMap)->rowBytes & 0x3FFF;
     BYTE * pDest = pBase + gnDSpOffsetV * nRowBytes + gnDSpOffsetH * (gnDSpBinkDepth / 8);
-    UniPlayBinkFile(szFile, nResolution, pDest, nRowBytes, BinkGDSurfaceType(ghUniDevice), pfnFrame);
+    UniPlayBinkFile(szFile, nResolution, pDest, nRowBytes, BinkGDSurfaceType(gGameDevice), pfnFrame);
 }
 
 // ppc 1.10b: 100569c0 (1.00 10086078, 1.13d 1005cad0, carbon 1.10b 103a5a90, carbon 1.13d 103d52d0)
@@ -607,7 +607,7 @@ void DSpSetGamma(int nGamma) {
         nGamma = 0xFF;
     }
     gnUniGamma = nGamma;
-    MacSetGammaCurve(ghUniDevice, nGamma, gnUniContrast);
+    MacSetGammaCurve(gGameDevice, nGamma, gnUniContrast);
     gbDSpClutDirty = 1;
 }
 

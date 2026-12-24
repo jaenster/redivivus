@@ -20,7 +20,7 @@ struct CELLIST;
 struct D2BNetClientCallbacksStrc;
 struct D2IniConfigStrc;
 struct D2PoolManagerStrc;
-struct D2UIMouseMsgStrc;
+struct PARAMS;
 struct DC6;
 struct EHExceptionRecord;
 struct EHRegistrationNode;
@@ -158,7 +158,7 @@ int __stdcall GetMouseButtonEventState();
 int __stdcall GetQueuedSecondaryClick();
 int __stdcall GetQueuedPrimaryClick();
 // Handle under-mouse primary click: set queued click, build flags, call ClickMap(0,...).
-void __stdcall UnderMousePrimaryClick(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall UnderMousePrimaryClick(struct PARAMS * pMsg);
 uint32_t __stdcall HasQueuedPrimaryClick2();
 uint32_t __stdcall HasQueuedSecondaryClickX();
 // Process queued primary click: build flags and call ClickMap(1,x,y,flags).
@@ -167,22 +167,22 @@ void __stdcall ProcessQueuedPrimaryClick();
 // Immediate primary click handling: reset click state and call ClickMap(2,...).
 void __stdcall ProcessPrimaryClickImmediate();
 // WM_LBUTTONUP handler: forwards to ProcessPrimaryClickImmediate.
-void __stdcall InputHandlePrimaryClickUp(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InputHandlePrimaryClickUp(struct PARAMS * pMsg);
 // The player pointer stays in ECX across the call to GetMouseClickFlags (MOV ECX,EAX after GetPlayerUnitUI, CALL GetMouseClickFlags, TEST ECX,ECX): GetMouseClickFlags (0044bec0) writes only EAX.
-void __stdcall InputHandleRightClick(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InputHandleRightClick(struct PARAMS * pMsg);
 // Process queued secondary click: build flags (run/modifier) and call ClickMap(4,x,y,flags).
 void __stdcall ProcessQueuedSecondaryClick();
 void ResetMouseClickState();
-void __stdcall InputHandleSecondaryClick(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall InputHandleMouseWheel(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall InputHandleScrollDown(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall InputHandleScrollUp(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall InputHandlePageUpDown(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall InputHandleScrollToEnd(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall InputHandleSysCommand(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall InputHandlePassthrough(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InputHandleSecondaryClick(struct PARAMS * pMsg);
+void __stdcall InputHandleMouseWheel(struct PARAMS * pMsg);
+void __stdcall InputHandleScrollDown(struct PARAMS * pMsg);
+void __stdcall InputHandleScrollUp(struct PARAMS * pMsg);
+void __stdcall InputHandlePageUpDown(struct PARAMS * pMsg);
+void __stdcall InputHandleScrollToEnd(struct PARAMS * pMsg);
+void __stdcall InputHandleSysCommand(struct PARAMS * pMsg);
+void __stdcall InputHandlePassthrough(struct PARAMS * pMsg);
 // Handle mouse button event: clear selection/UI, update run key, and normalize queued click state.
-void __stdcall HandleMouseButtonEvent(struct D2UIMouseMsgStrc * pMouseEvent);
+void __stdcall HandleMouseButtonEvent(struct PARAMS * pMouseEvent);
 void __fastcall Unknown2(struct D2IniConfigStrc * pIni);
 void __stdcall CheckAutomapCenterOnLoad();
 void __stdcall D2GSHandleAllNonVariableSizePackets();
@@ -226,13 +226,13 @@ void __stdcall UpdateMouseModifierKeyState();
 // PfModesSave: if hosting, queue EnterGame; otherwise return current client app mode.
 eD2ClientAppMode __stdcall PfModesSave();
 // Advance beta screen slideshow to next page.
-void __stdcall BetaScreenNextPage(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall BetaScreenNextPage(struct PARAMS * pMsg);
 // Advance beta screen slideshow if not blocked by input flag.
-void __stdcall BetaScreenNextPageIfVisible(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall BetaScreenNextPageIfVisible(struct PARAMS * pMsg);
 // Draw beta screens; caches result in `gBetaScreenEntries[]` and uses `gD2QServer` congrats image/palette handles when the slideshow is active.
 uint32_t __stdcall DrawBetaScreen(uint32_t dwUnused);
 // Set gCongratzOkClicked when congratz screen is clicked.
-void __stdcall CongratzSetOkClicked(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall CongratzSetOkClicked(struct PARAMS * pMsg);
 int32_t __fastcall GetCenteredTextX(uint16_t nStringId, int32_t nCenterX);
 void __stdcall DrawLoadingScreenText();
 // Record that the exit cutscene has played.
@@ -313,7 +313,7 @@ BOOL __fastcall LoadDataForGame(struct D2IniConfigStrc * pIni);
 BOOL __stdcall GetExitFlag3();
 void __stdcall UIResetInputState();
 void __stdcall ClearQueuedClicks();
-int32_t __stdcall GetEntryIndex();
+int32_t __stdcall GameGetFrame();
 uint32_t __stdcall GetGlobalTickCount();
 uint32_t __stdcall GetGlobalTickCount2();
 uint32_t __stdcall GetSyncTickCount();
@@ -345,7 +345,7 @@ uint32_t __fastcall CheckTimerExpired(struct D2ClientTimerStrc * pTimer);
 // Timer helper: checks [start,duration] pair, clears when expired, returns active status.
 uint32_t __fastcall TimerIsActiveAndUpdate(struct D2ClientTimerStrc * pTimer);
 // Send exit-game request (0x69) if not already exiting; updates exit flags.
-void __stdcall SendExitGameRequest(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall SendExitGameRequest(struct PARAMS * pMsg);
 void __fastcall AllocAct(uint8_t nActNo, int32_t nMapSeed, int32_t nAutomap, eD2LevelId eLevel);
 // InitClientSide: reset globals, init client pool, view/UI, loading screen, send join packet for network games, init palette/weather/lighting/chat; set CurrentDrawFunction and flags.
 // @sourcefile .\GAME\Game.cpp
@@ -353,9 +353,9 @@ void __stdcall InitClientSide();
 void __fastcall ConnectionRefused(int32_t nReason);
 // While load timer active, draw loading message; otherwise cleanup after loading act.
 uint32_t __stdcall LoadingScreenUpdateOrCleanup(uint32_t dwArg1);
-void __stdcall InputHandleMinimapClick(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InputHandleMinimapClick(struct PARAMS * pMsg);
 // Handle congratz OK button hit-test; sets gCongratzOkClicked or clears click queues.
-void __stdcall CongratzHandleOkButton(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall CongratzHandleOkButton(struct PARAMS * pMsg);
 void __stdcall DrawCharacterPortrait();
 // End-game congrats screen; caches images in `gD2QServer.congratsBgImage`/`congratsOkButton` and uses `gD2QServer.frameSkipLevel` to decide whether to skip frames.
 uint32_t __stdcall DrawCongratz(uint32_t dwUnused);

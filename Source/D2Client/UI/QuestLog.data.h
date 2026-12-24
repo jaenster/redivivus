@@ -33,4 +33,4 @@ extern uint16_t gaQuestDescData_PrisonOfIce[32];
 extern uint16_t gaQuestDescData_BetrayalOfHarrogath[32];
 extern uint16_t gaQuestDescData_RiteOfPassage[32];
 extern uint16_t gaQuestDescData_EveOfDestruction[32];
-extern D2QuestLogStrc gQuestLog;
+extern D2QuestLogStrc sgQuestLog;

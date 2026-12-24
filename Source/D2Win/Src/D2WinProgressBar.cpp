@@ -29,9 +29,9 @@ typedef BOOL (__fastcall *Draw)(D2ControlStrc * pControl);
 
 namespace D2Win::Forms {
 
-// Sets custom user data field 0x10 on D2WinTextBox. Validates form type FORM_TextBox (10).
+// Sets custom user data field 0x10 on D2WinTextBox. Validates form type D2WIN_TEXTBOX (10).
 BOOL __stdcall ProgressBarSetProgress(::D2WinProgressBar * pProgressBar, float fProgress) {
-    if (pProgressBar->sControl.neD2FormType != FORM_ProgressBar) {
+    if (pProgressBar->sControl.eType != D2WIN_PROGRESSBAR) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3a);
       exit(-1);
     }
@@ -56,13 +56,13 @@ BOOL __fastcall Draw(::D2WinProgressBar * pProgressBar) {
     int32_t pFloatToLongHighWord;
     int32_t nBarWidth64;
     DWORD dwColor;
-    if (pProgressBar->sControl.neD2FormType != FORM_ProgressBar) {
+    if (pProgressBar->sControl.eType != D2WIN_PROGRESSBAR) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4f);
       exit(-1);
     }
 
     uint32_t dwState = pProgressBar->sControl.dwState;
-    if (Fog::BitBuffer::gadwBitMasks[2] & dwState && Fog::BitBuffer::gadwBitMasks[0] & dwState) {
+    if (Fog::BitBuffer::gdwBitMasks[2] & dwState && Fog::BitBuffer::gdwBitMasks[0] & dwState) {
       int nYStart;
       byColor = D2WinPalette::GetColorFromCurrentPallete(0xff, 0, 0);
       nYStart = pProgressBar->sControl.dwPosY;
@@ -80,9 +80,9 @@ BOOL __fastcall Draw(::D2WinProgressBar * pProgressBar) {
     uint32_t dwState;
     ::D2WinProgressBar* pNewBar = D2_NEW_AT(::D2WinProgressBar, ".\\Src\\D2WinProgressBar.cpp", 0x1a);
     memset(pNewBar, 0, sizeof(*pNewBar));
-    pNewBar->sControl.neD2FormType = FORM_ProgressBar;
-    pNewBar->sControl.dwState |= Fog::BitBuffer::gadwBitMasks[0];
-    dwState = pNewBar->sControl.dwState | Fog::BitBuffer::gadwBitMasks[2];
+    pNewBar->sControl.eType = D2WIN_PROGRESSBAR;
+    pNewBar->sControl.dwState |= Fog::BitBuffer::gdwBitMasks[0];
+    dwState = pNewBar->sControl.dwState | Fog::BitBuffer::gdwBitMasks[2];
     pNewBar->fCurrentProgress = 0.0;
     pNewBar->sControl.dwState = dwState;
     pNewBar->sControl.pDC6 = 0;

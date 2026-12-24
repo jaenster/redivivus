@@ -111,11 +111,11 @@ using namespace D2OpenGL::MacDisplayDevice;
 
 
 // 1.14d mac: 00334b88
-static __attribute__((used)) int INT_ARRAY_00334b88[5] = { 0x1, 0x2, 0x4, 0x1a, 0x0 }; D2_STATIC_GUARD(INT_ARRAY_00334b88, "D2OpenGL::oglMac::OGL_MacOpenWindow::INT_ARRAY_00334b88");
+static __attribute__((used)) int INT_ARRAY_00334b88[5] = { 0x1, 0x2, 0x4, 0x1a, 0x0 }; D2_STATIC_GUARD(INT_ARRAY_00334b88, "D2OpenGL::oglMac::OpenGLMacOpenWindow::INT_ARRAY_00334b88");
 // 1.14d mac: 00552b44
-static __attribute__((used)) EventHandlerUPP EventHandlerUPP_00552b44 = nullptr; D2_STATIC_GUARD(EventHandlerUPP_00552b44, "D2OpenGL::oglMac::OGL_MacOpenWindow::EventHandlerUPP_00552b44");
+static __attribute__((used)) EventHandlerUPP EventHandlerUPP_00552b44 = nullptr; D2_STATIC_GUARD(EventHandlerUPP_00552b44, "D2OpenGL::oglMac::OpenGLMacOpenWindow::EventHandlerUPP_00552b44");
 // 1.14d mac: 00552b48
-static __attribute__((used)) uint8_t DAT_00552b48; D2_STATIC_GUARD_BSS(DAT_00552b48, "D2OpenGL::oglMac::OGL_MacOpenWindow::DAT_00552b48");
+static __attribute__((used)) uint8_t DAT_00552b48; D2_STATIC_GUARD_BSS(DAT_00552b48, "D2OpenGL::oglMac::OpenGLMacOpenWindow::DAT_00552b48");
 
 // Always returns 1.
 // Described from the Mac body (no Windows twin).
@@ -175,7 +175,7 @@ BOOL OGL_RestoreDisplayMode() {
 // Own log strings say OpenGLMacCreateSurface. Hides the menu bar, captures the displays and switches to the best mode.
 // Named from the Mac body: no Windows 1.14d twin (inlined there or Mac-only); description checked against this decompilation.
 // 1.14d mac: 002e0d68
-BOOL OGL_MacCreateSurface(int nResolution) {
+BOOL OpenGLMacCreateSurface(int nResolution) {
     if (DAT_00552b24 != 1) {
       return 1;
     }
@@ -220,7 +220,7 @@ BOOL OGL_MacCreateSurface(int nResolution) {
 // Own log strings say OpenGLMacSwapContext. Switches the display mode to the requested resolution.
 // Named from the Mac body: no Windows 1.14d twin (inlined there or Mac-only); description checked against this decompilation.
 // 1.14d mac: 002e0f4a
-short OGL_MacSwapContext(int nResolution, int nColorBits, int nUnused) {
+short OpenGLMacSwapContext(int nResolution, int nColorBits, int nUnused) {
     CGDisplayModeRef hCurrentMode;
     size_t nWidth;
     char* szStretched;
@@ -273,12 +273,12 @@ short OGL_MacSwapContext(int nResolution, int nColorBits, int nUnused) {
 // Own log strings say OpenGLMacOpenWindow. Creates the window, AGL pixel format and context, and the viewport.
 // Named from the Mac body: no Windows 1.14d twin (inlined there or Mac-only); description checked against this decompilation.
 // 1.14d mac: 002e10f6
-BOOL OGL_MacOpenWindow(int nResolution) {
+BOOL OpenGLMacOpenWindow(int nResolution) {
     static uint32_t UINT_ARRAY_ARRAY_00334b9c[3][2] = {
     { 0x77696e64, 0x48 },
     { 0x77696e64, 0x4b },
     { 0x77696e64, 0x1b }
-}; D2_STATIC_GUARD(UINT_ARRAY_ARRAY_00334b9c, "D2OpenGL::oglMac::OGL_MacOpenWindow::UINT_ARRAY_ARRAY_00334b9c");
+}; D2_STATIC_GUARD(UINT_ARRAY_ARRAY_00334b9c, "D2OpenGL::oglMac::OpenGLMacOpenWindow::UINT_ARRAY_ARRAY_00334b9c");
 
     OSStatus nStatus;
     int nValue;
@@ -419,7 +419,7 @@ BOOL OGL_MacOpenWindow(int nResolution) {
           }
 
           pValue = (WindowRef)pix;
-          bResult = OGL_MacSetRenderer(CGDirectDisplayID_00552b2c, pix);
+          bResult = OpenGLMacSetRenderer(CGDirectDisplayID_00552b2c, pix);
           if (bResult) {
             aglDestroyPixelFormat(pix);
             (**((code**)*(void**)(uintptr_t)PTR_PTR_003961e0 + 27))();
@@ -451,7 +451,7 @@ BOOL OGL_MacOpenWindow(int nResolution) {
 // Own log strings say OpenGLMacSetRenderer. Finds a usable or accelerated renderer.
 // Named from the Mac body: no Windows 1.14d twin (inlined there or Mac-only); description checked against this decompilation.
 // 1.14d mac: 002e15a6
-BOOL OGL_MacSetRenderer(uint32_t nDisplayId, AGLPixelFormat hPixelFormat) {
+BOOL OpenGLMacSetRenderer(uint32_t nDisplayId, AGLPixelFormat hPixelFormat) {
     // Frame slots -32..-16 are ONE object: &bAccelerated is passed out and the callee reaches the rest by byte offset.
     // Separate locals let the compiler reorder them, so the run is one struct.
     struct __frame0_t {
@@ -717,7 +717,7 @@ void OGL_MacClearDisplayToBlack() {
 // Starts a cutscene: allocates the 640x480x4 frame buffer once, sets up GL for the video texture (OGL_CutsceneBeginGL), returns the buffer and its pitch 0xa00 and records the Bink surface type. Returns TRUE.
 // Was OGL_MacGetCutSceneBuffer; the caller's log names it OpenGLMacStartCutscene.
 // 1.14d mac: 002e1b4c
-BOOL OGL_MacStartCutscene(BYTE * * ppBuffer, int * pnPitch, void * pUnused) {
+BOOL OpenGLMacStartCutscene(BYTE * * ppBuffer, int * pnPitch, void * pUnused) {
     DAT_00552b3c = 1;
     int nHeight = 0x1e0;
     if (DAT_003ce7e8 == 1) {

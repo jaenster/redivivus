@@ -46,12 +46,12 @@ std::vector<uint8_t> ShortStatsImage(const std::vector<uint8_t> & aBase, uint32_
 }
 
 // The 1-based position of the first carried item of the code in the unit's item list, and the item.
-int32_t IndexOf(D2UnitStrc * pUnit, const char * szCode, D2UnitStrc ** ppItem) {
+int32_t IndexOf(UNIT * pUnit, const char * szCode, UNIT ** ppItem) {
     const uint32_t nCode = (uint32_t)szCode[0] | (uint32_t)szCode[1] << 8 | (uint32_t)szCode[2] << 16 | 0x20000000u;
     const int32_t nClass = D2Common::DATATBLS::ItemTbls::ItemsConvertItemCodeToItemClassId(nCode);
     int32_t n = 1;
-    for (D2UnitStrc * p = D2Common::INVENTORY::Inventory::GetFirstItem(pUnit->pInventory); p; p = D2Common::INVENTORY::Inventory::GetNextItem(p), n++) {
-        D2UnitStrc * pItem = D2Common::INVENTORY::Inventory::GetCarriedItem(p);
+    for (UNIT * p = D2Common::INVENTORY::Inventory::GetFirstItem(pUnit->pInventory); p; p = D2Common::INVENTORY::Inventory::GetNextItem(p), n++) {
+        UNIT * pItem = D2Common::INVENTORY::Inventory::GetCarriedItem(p);
         if (pItem && UnitGetClass(pItem) == nClass) {
             *ppItem = pItem;
             return n;
@@ -60,9 +60,9 @@ int32_t IndexOf(D2UnitStrc * pUnit, const char * szCode, D2UnitStrc ** ppItem) {
     return 0;
 }
 
-D2UnitStrc * AtIndex(D2UnitStrc * pUnit, int32_t nIndex) {
+UNIT * AtIndex(UNIT * pUnit, int32_t nIndex) {
     int32_t n = 1;
-    for (D2UnitStrc * p = D2Common::INVENTORY::Inventory::GetFirstItem(pUnit->pInventory); p; p = D2Common::INVENTORY::Inventory::GetNextItem(p), n++) {
+    for (UNIT * p = D2Common::INVENTORY::Inventory::GetFirstItem(pUnit->pInventory); p; p = D2Common::INVENTORY::Inventory::GetNextItem(p), n++) {
         if (n == nIndex) {
             return D2Common::INVENTORY::Inventory::GetCarriedItem(p);
         }
@@ -83,7 +83,7 @@ TEST_CASE("d2game player: a hotkey bound to an item comes back bound to the load
     {
         TestPlayer tPlayer(4, "TestHotItem");
         REQUIRE(tPlayer.Ok());
-        D2UnitStrc * pScroll = nullptr;
+        UNIT * pScroll = nullptr;
         nIndex = IndexOf(tPlayer.pUnit, "isc", &pScroll);
         REQUIRE(nIndex > 0);
         // Skill 217 is the identify scroll's (skills.txt "scroll of identify").
@@ -94,7 +94,7 @@ TEST_CASE("d2game player: a hotkey bound to an item comes back bound to the load
     CHECK(ReadU16(&aSave[0x38 + 4 * 3 + 2]) == nIndex);
     TestPlayer tLoaded(aSave.data(), (uint32_t)aSave.size(), 4, "TestHotItem");
     REQUIRE(tLoaded.Ok());
-    D2UnitStrc * pBound = AtIndex(tLoaded.pUnit, nIndex);
+    UNIT * pBound = AtIndex(tLoaded.pUnit, nIndex);
     REQUIRE(pBound != nullptr);
     int nSkill = 0;
     uint32_t nHand = 0;
@@ -119,16 +119,16 @@ TEST_CASE("d2game player: a version 0x5c save reads the short stats section by b
     TestPlayer tLoaded(aImage.data(), (uint32_t)aImage.size(), 4, "TestShortStats");
     INFO("join result " << tLoaded.nJoinResult);
     REQUIRE(tLoaded.Ok());
-    D2UnitStrc * pUnit = tLoaded.pUnit;
-    CHECK(D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_strength, 0) == 77);
-    CHECK(D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_dexterity, 0) == 33);
-    CHECK(D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_vitality, 0) == 44);
-    CHECK(D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_level, 0) == 12);
-    CHECK(D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_experience, 0) == 60000);
-    CHECK(D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_gold, 0) == 1234);
+    UNIT * pUnit = tLoaded.pUnit;
+    CHECK(D2Common::Stats::StatsEx::GetUnitStat(pUnit, STATS_STRENGTH, 0) == 77);
+    CHECK(D2Common::Stats::StatsEx::GetUnitStat(pUnit, STATS_DEXTERITY, 0) == 33);
+    CHECK(D2Common::Stats::StatsEx::GetUnitStat(pUnit, STATS_VITALITY, 0) == 44);
+    CHECK(D2Common::Stats::StatsEx::GetUnitStat(pUnit, STATS_LEVEL, 0) == 12);
+    CHECK(D2Common::Stats::StatsEx::GetUnitStat(pUnit, STATS_EXPERIENCE, 0) == 60000);
+    CHECK(D2Common::Stats::StatsEx::GetUnitStat(pUnit, STATS_GOLD, 0) == 1234);
     // Bit 1 (energy) and bit 15 (the stash gold) are clear: 0.
-    CHECK(D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_energy, 0) == 0);
-    CHECK(D2Common::Stats::StatsEx::GetUnitStat(pUnit, UNITSTAT_goldbank, 0) == 0);
+    CHECK(D2Common::Stats::StatsEx::GetUnitStat(pUnit, STATS_ENERGY, 0) == 0);
+    CHECK(D2Common::Stats::StatsEx::GetUnitStat(pUnit, STATS_GOLDBANK, 0) == 0);
 }
 
 // SetStatsAndHotkeys clears gold over the pack limit (level x 10000) and stash gold over the stash
@@ -147,8 +147,8 @@ TEST_CASE("d2game player: loaded gold over its limits is cleared") {
         const std::vector<uint8_t> aImage = ShortStatsImage(aBase, 0x5c, nMask, {1, nGold, nGold == 10000 ? 2500 : 5000000});
         TestPlayer tLoaded(aImage.data(), (uint32_t)aImage.size(), 4, "TestGoldLimit");
         REQUIRE(tLoaded.Ok());
-        CHECK(D2Common::Stats::StatsEx::GetUnitStat(tLoaded.pUnit, UNITSTAT_gold, 0) == (nGold == 10000 ? 10000 : 0));
-        CHECK(D2Common::Stats::StatsEx::GetUnitStat(tLoaded.pUnit, UNITSTAT_goldbank, 0) == (nGold == 10000 ? 2500 : 0));
+        CHECK(D2Common::Stats::StatsEx::GetUnitStat(tLoaded.pUnit, STATS_GOLD, 0) == (nGold == 10000 ? 10000 : 0));
+        CHECK(D2Common::Stats::StatsEx::GetUnitStat(tLoaded.pUnit, STATS_GOLDBANK, 0) == (nGold == 10000 ? 2500 : 0));
     }
 }
 

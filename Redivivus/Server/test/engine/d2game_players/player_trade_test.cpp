@@ -6,7 +6,7 @@
 #include "Redivivus/Server/test/engine/d2game_players/player_fixture.h"
 
 #include "Source/globals/globals.h"
-#include "Source/D2Client/D2ClientStrc.h"
+#include "Source/D2Client/SCLIENT.h"
 #include "Source/D2Client/Game/Game/SGAMEDATA.h"
 #include "Source/D2Common/D2UnitStrc.h"
 #include "Source/D2Common/Stats/StatsEx.h"
@@ -50,11 +50,11 @@ int32_t Button(TestPlayer & tPlayer, uint16_t nButton, uint32_t nValue = 0) {
 }
 
 int32_t TradeState(const TestPlayer & tPlayer) {
-    return D2Common::Units::GetPlayerData(tPlayer.pUnit)->dwTradeState;
+    return D2Common::Units::UnitGetPlayerInfo(tPlayer.pUnit)->dwTradeState;
 }
 
 int32_t Gold(const TestPlayer & tPlayer) {
-    return StatsEx::GetUnitStat(tPlayer.pUnit, UNITSTAT_gold, 0);
+    return StatsEx::GetUnitStat(tPlayer.pUnit, STATS_GOLD, 0);
 }
 
 // Where the trade-request packet 0x77 [op][action] with nAction sits in a stream, or -1.
@@ -75,8 +75,8 @@ TEST_CASE("d2game players: a trade moves the offered gold when both accept") {
     REQUIRE(tA.Ok());
     TestPlayer tB(4, "TradeB", tA);
     REQUIRE(tB.Ok());
-    StatsEx::SetUnitStat(tA.pUnit, UNITSTAT_gold, 500, 0);
-    StatsEx::SetUnitStat(tB.pUnit, UNITSTAT_gold, 0, 0);
+    StatsEx::SetUnitStat(tA.pUnit, STATS_GOLD, 500, 0);
+    StatsEx::SetUnitStat(tB.pUnit, STATS_GOLD, 0, 0);
     tA.Drain();
     tB.Drain();
     // A asks B: A trade state 1, B 2; each client gets 0x77 (A action 0, B action 1).
@@ -113,8 +113,8 @@ TEST_CASE("d2game players: a trade moves the offered gold when both accept") {
     // sPlrTradeExecuteTrade leaves both in state 9, which the trade tick clears.
     CHECK(TradeState(tA) == 9);
     CHECK(TradeState(tB) == 9);
-    StatsEx::SetUnitStat(tA.pUnit, UNITSTAT_gold, 0, 0);
-    StatsEx::SetUnitStat(tB.pUnit, UNITSTAT_gold, 0, 0);
+    StatsEx::SetUnitStat(tA.pUnit, STATS_GOLD, 0, 0);
+    StatsEx::SetUnitStat(tB.pUnit, STATS_GOLD, 0, 0);
 }
 
 TEST_CASE("d2game players: a cancelled trade moves nothing and frees both players") {
@@ -123,7 +123,7 @@ TEST_CASE("d2game players: a cancelled trade moves nothing and frees both player
     REQUIRE(tA.Ok());
     TestPlayer tB(4, "CancelTB", tA);
     REQUIRE(tB.Ok());
-    StatsEx::SetUnitStat(tA.pUnit, UNITSTAT_gold, 300, 0);
+    StatsEx::SetUnitStat(tA.pUnit, STATS_GOLD, 300, 0);
     CHECK(Interact(tA, tB) == 0);
     CHECK(Button(tB, 3) == 0);
     CHECK(Button(tA, 8, 200) == 0);
@@ -137,7 +137,7 @@ TEST_CASE("d2game players: a cancelled trade moves nothing and frees both player
     // While the old trade winds down (state 9, GetPlayerTradeTickOrBusy) a new request is ignored.
     CHECK(Interact(tA, tB) == 0);
     CHECK(TradeState(tA) == 9);
-    StatsEx::SetUnitStat(tA.pUnit, UNITSTAT_gold, 0, 0);
+    StatsEx::SetUnitStat(tA.pUnit, STATS_GOLD, 0, 0);
 }
 
 TEST_CASE("d2game players: buttons without a trade partner answer 0x77 action 12") {

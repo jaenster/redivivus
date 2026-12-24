@@ -29,9 +29,9 @@ struct Blocks {
     std::vector<eCollisionFlags *> tCells;
     std::vector<eCollisionFlags> tSaved;
     void Add(int nX, int nY) {
-        D2RoomStrc * p = D2cRoomAt(nX, nY);
+        ROOM * p = D2cRoomAt(nX, nY);
         REQUIRE(p != nullptr);
-        eCollisionFlags * pCell = &p->pCollisionGrid->pMapStart[(nY - p->sCoords.dwYStart) * p->sCoords.dwXSize + (nX - p->sCoords.dwXStart)];
+        eCollisionFlags * pCell = &p->pCollisionGrid->pwMap[(nY - p->tCoords.nBackCornerGameY) * p->tCoords.nSizeGameX + (nX - p->tCoords.nBackCornerGameX)];
         tCells.push_back(pCell);
         tSaved.push_back(*pCell);
         *pCell = (eCollisionFlags)(*pCell | kBlockBit);
@@ -57,13 +57,13 @@ D2PathTypeArg PathArg(D2cTestUnit * pOwner, int nX, int nY, int nTargetX, int nT
     memset(&t, 0, sizeof(t));
     t.tStartCoord = Point(nX, nY);
     t.tTargetCoord = Point(nTargetX, nTargetY);
-    t.pRoom = D2cRoomAt(nX, nY);
+    t.hRoomStart = D2cRoomAt(nX, nY);
     t.nCollisionPattern = COLLISION_PATTERN_NONE;
     t.nUnitSize = COLLISION_UNIT_SIZE_NONE;
     t.nCollisionMask = kBlockBit;
     t.nDistMax = 20;
-    t.pDynamicPath = &pOwner->dyn;
-    pOwner->dyn.pRoom = t.pRoom;
+    t.ptPath = &pOwner->dyn;
+    pOwner->dyn.pRoom = t.hRoomStart;
     pOwner->dyn.nCollisionPattern = COLLISION_PATTERN_NONE;
     pOwner->dyn.nMoveTestCollisionMask = kBlockBit;
     return t;
@@ -92,16 +92,16 @@ TEST_CASE("d2common: a full path check passes clear ground and stops at a blocke
     D2PathTypeArg tArg = PathArg(pOwner, nX, nY + 2, nX + 8, nY + 2);
     D2DynamicPathStrc * p = &pOwner->dyn;
     // Unit steps along the row.
-    p->dwPathPoints = 0;
+    p->nPathLength = 0;
     for (int i = 1; i <= 8; ++i) {
-        p->PathPoints[p->dwPathPoints++] = Point(nX + i, nY + 2);
+        p->PathPoints[p->nPathLength++] = Point(nX + i, nY + 2);
     }
     CHECK(DPath::CheckFullPath(&tArg) == 1);
     // Long legs are ray-tested at the path's speed; with no speed a long leg fails.
-    p->dwPathPoints = 0;
-    p->PathPoints[p->dwPathPoints++] = Point(nX + 5, nY + 2);
-    p->PathPoints[p->dwPathPoints++] = Point(nX + 8, nY + 4);
-    p->PathPoints[p->dwPathPoints++] = Point(nX + 1, nY);
+    p->nPathLength = 0;
+    p->PathPoints[p->nPathLength++] = Point(nX + 5, nY + 2);
+    p->PathPoints[p->nPathLength++] = Point(nX + 8, nY + 4);
+    p->PathPoints[p->nPathLength++] = Point(nX + 1, nY);
     p->dwVelocity = 0x800;
     CHECK(DPath::CheckFullPath(&tArg) == 1);
     p->dwVelocity = 0;
@@ -112,26 +112,26 @@ TEST_CASE("d2common: a full path check passes clear ground and stops at a blocke
         // A cell on the first long leg (x-major) and one on a unit step.
         tBlocks.Add(nX + 4, nY + 2);
         CHECK(DPath::CheckFullPath(&tArg) == 0);
-        p->dwPathPoints = 0;
+        p->nPathLength = 0;
         for (int i = 1; i <= 3; ++i) {
-            p->PathPoints[p->dwPathPoints++] = Point(nX + i, nY + 2);
+            p->PathPoints[p->nPathLength++] = Point(nX + i, nY + 2);
         }
         CHECK(DPath::CheckFullPath(&tArg) == 1);
-        p->PathPoints[p->dwPathPoints++] = Point(nX + 4, nY + 2);
+        p->PathPoints[p->nPathLength++] = Point(nX + 4, nY + 2);
         CHECK(DPath::CheckFullPath(&tArg) == 0);
         // A y-major leg past a blocked cell of its column.
         tBlocks.Add(nX + 7, nY + 3);
         tArg.tStartCoord = Point(nX + 7, nY);
-        p->dwPathPoints = 0;
-        p->PathPoints[p->dwPathPoints++] = Point(nX + 7, nY + 4);
+        p->nPathLength = 0;
+        p->PathPoints[p->nPathLength++] = Point(nX + 7, nY + 4);
         CHECK(DPath::CheckFullPath(&tArg) == 0);
         tArg.tStartCoord = Point(nX + 8, nY);
-        p->dwPathPoints = 0;
-        p->PathPoints[p->dwPathPoints++] = Point(nX + 8, nY + 4);
+        p->nPathLength = 0;
+        p->PathPoints[p->nPathLength++] = Point(nX + 8, nY + 4);
         CHECK(DPath::CheckFullPath(&tArg) == 1);
     }
     // An empty path is valid.
-    p->dwPathPoints = 0;
+    p->nPathLength = 0;
     CHECK(DPath::CheckFullPath(&tArg) == 1);
     free(pOwner);
 }
@@ -185,7 +185,7 @@ TEST_CASE("d2common: the local A* gives up at once when all eight cells around a
     D2cTestUnit * pTarget = D2cMakeUnitAt(UNIT_MONSTER, nTX, nTY);
     D2PathTypeArg tArg = PathArg(pOwner, nX, nTY, nTX, nTY);
     tArg.nIdaStarVariable = 1;
-    pOwner->dyn.pTargetUnit = &pTarget->u;
+    pOwner->dyn.hTarget = &pTarget->u;
     // sCheckSurroundingCollisions tries (-2,-2), (-2,+2), (+2,-2), (+2,+2), (-2,0), (0,-2),
     // (+2,0) and (0,+2) in turn; the first free one lets the search run.
     const int aCells[8][2] = {{-2, -2}, {-2, 2}, {2, -2}, {2, 2}, {-2, 0}, {0, -2}, {2, 0}, {0, 2}};
@@ -197,11 +197,11 @@ TEST_CASE("d2common: the local A* gives up at once when all eight cells around a
                 tBlocks.Add(nTX + aCells[i][0], nTY + aCells[i][1]);
             }
         }
-        pOwner->dyn.dwPathPoints = 0;
+        pOwner->dyn.nPathLength = 0;
         const int nPoints = DPath::FindPathAStarLocalPool(&tArg);
         if (nFree == 8) {
             CHECK(nPoints == 0);
-            CHECK(pOwner->dyn.dwPathPoints == 0);
+            CHECK(pOwner->dyn.nPathLength == 0);
         } else {
             CHECK(nPoints > 0);
         }
@@ -214,7 +214,7 @@ TEST_CASE("d2common: a missile offset moves the target point by its radius aroun
     D2cTestUnit * pMissile = D2cMakeUnitAt(UNIT_MISSILE, 100, 200);
     D2cTestUnit * pTarget = D2cMakeUnitAt(UNIT_MONSTER, 300, 400);
     D2DynamicPathStrc * p = &pMissile->dyn;
-    p->pTargetUnit = &pTarget->u;
+    p->hTarget = &pTarget->u;
     const int aRadius[3] = {6, 20, 33};
     for (int r = 0; r < (int)_countof(aRadius); ++r) {
         for (int nDir = 0; nDir < 64; nDir += 7) {

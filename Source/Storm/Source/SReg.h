@@ -14,6 +14,14 @@
 #include <cstdarg>
 #include "Source/D2Headers/d2_platform.h"
 
+// The flags argument of the registry functions.
+enum : int {
+    SREG_FLAG_USERSPECIFIC = 0x1,
+    SREG_FLAG_BATTLENET = 0x2,
+    SREG_FLAG_FLUSHTODISK = 0x8,
+    SREG_FLAG_MULTISZ = 0x80,
+};
+
 namespace Storm::Source::SReg {
 
 // Function declarations
@@ -24,9 +32,9 @@ namespace Storm::Source::SReg {
 // Storm module with its own nine exported symbols; nothing in this family belongs to the string module.
 // The SReg block occupies 00414930-0041513f, contiguous, between SStr and SFile.
 #if !defined(_WIN32) && D2_MAC_CARBON
-BOOL __stdcall SRegDeleteValue(const char * pszSubKey, LPCSTR szValueName, DWORD byFlags);
+BOOL __stdcall SRegDeleteValue(const char * keyname, LPCSTR valuename, DWORD flags);
 #else
-BOOL __stdcall SRegDeleteValue(char * pszSubKey, LPCSTR szValueName, DWORD byFlags);
+BOOL __stdcall SRegDeleteValue(char * keyname, LPCSTR valuename, DWORD flags);
 #endif
 // @oracle Storm PPC export table, Mac PPC 1.10b Storm: "SRegLoadData"
 // @wasnamed SSTR_RegistryReadValueEx
@@ -34,7 +42,7 @@ BOOL __stdcall SRegDeleteValue(char * pszSubKey, LPCSTR szValueName, DWORD byFla
 // @namespace-fix moved from Storm::Source::SSTR to Storm::Source::SReg. SReg is a separate
 // Storm module with its own nine exported symbols; nothing in this family belongs to the string module.
 // The SReg block occupies 00414930-0041513f, contiguous, between SStr and SFile.
-int32_t __stdcall SRegLoadData(char * pszSubKey, char * szValueName, int32_t nFlags, LPBYTE pbData, DWORD dwBufSize, LPDWORD pdwDataLen);
+int32_t __stdcall SRegLoadData(char * keyname, char * valuename, int32_t flags, LPBYTE buffer, DWORD buffersize, LPDWORD bytesread);
 // @oracle Storm PPC export table, Mac PPC 1.10b Storm: "SRegLoadString"
 // @wasnamed REGISTRY_ReadStringKeyToAndSeveItToPointer
 // @basis behaviour-confirmed. 5 params (keyname, valuename, flags, char *buffer, DWORD buffersize). After the worker read it branches on the returned REG type: type 1 (REG_SZ) NUL-terminates at min(len, size-1); type 4 (REG_DWORD) wsprintfA's the integer into the caller's char buffer. Producing a string from either stored type is the defining behaviour of SRegLoadString.
@@ -42,9 +50,9 @@ int32_t __stdcall SRegLoadData(char * pszSubKey, char * szValueName, int32_t nFl
 // Storm module with its own nine exported symbols; nothing in this family belongs to the string module.
 // The SReg block occupies 00414930-0041513f, contiguous, between SStr and SFile.
 #if !defined(_WIN32) && D2_MAC_CARBON
-BOOL __stdcall SRegLoadString(const char * szSubKey, const char * szValueName, int32_t nFlags, LPSTR szOutBuf, DWORD dwOutBufSize);
+BOOL __stdcall SRegLoadString(const char * keyname, const char * valuename, int32_t flags, LPSTR buffer, DWORD buffersize);
 #else
-BOOL __stdcall SRegLoadString(char * szSubKey, char * szValueName, int32_t nFlags, LPSTR szOutBuf, DWORD dwOutBufSize);
+BOOL __stdcall SRegLoadString(char * keyname, char * valuename, int32_t flags, LPSTR buffer, DWORD buffersize);
 #endif
 // @oracle Storm PPC export table, Mac PPC 1.10b Storm: "SRegLoadValue". Also one of the SReg names the PPC Diablo_II binary imports by name.
 // @wasnamed REGISTRY_ReadIntKeyToAndSaveItToPointer
@@ -55,7 +63,7 @@ BOOL __stdcall SRegLoadString(char * szSubKey, char * szValueName, int32_t nFlag
 #if !defined(_WIN32) && D2_MAC_CARBON
 BOOL __stdcall SRegLoadValue(const char * pTree, const char * pKey, int32_t byFlags, int32_t * pnOut);
 #else
-BOOL __stdcall SRegLoadValue(char * pTree, char * pKey, uint8_t byFlags, int32_t * pnOut);
+BOOL __stdcall SRegLoadValue(char * keyname, char * valuename, uint8_t flags, int32_t * value);
 #endif
 // @oracle Storm PPC export table, Mac PPC 1.10b Storm: "SRegSaveData"
 // @wasnamed RegStoringKeysConfiguration
@@ -63,21 +71,21 @@ BOOL __stdcall SRegLoadValue(char * pTree, char * pKey, uint8_t byFlags, int32_t
 // @namespace-fix moved from Storm::Source::SSTR to Storm::Source::SReg. SReg is a separate
 // Storm module with its own nine exported symbols; nothing in this family belongs to the string module.
 // The SReg block occupies 00414930-0041513f, contiguous, between SStr and SFile.
-BOOL __stdcall SRegSaveData(char * pszSubKey, LPCSTR szValueName, uint32_t nFlags, BYTE * pbData, DWORD dwDataLen);
+BOOL __stdcall SRegSaveData(char * keyname, LPCSTR valuename, uint32_t flags, BYTE * data, DWORD databytes);
 // @oracle Storm PPC export table, Mac PPC 1.10b Storm: "SRegSaveString"
 // @wasnamed REGISTRY_SaveStringKey
 // @basis behaviour-confirmed. 4 params (keyname, valuename, flags, const char *string); calls the RegSetValueExA worker at 00414c70 with a hardcoded REG type 1 (REG_SZ) and a length of strlen(string)+1.
 // @namespace-fix moved from Storm::Source::SSTR to Storm::Source::SReg. SReg is a separate
 // Storm module with its own nine exported symbols; nothing in this family belongs to the string module.
 // The SReg block occupies 00414930-0041513f, contiguous, between SStr and SFile.
-BOOL __stdcall SRegSaveString(char * pszSubKey, LPCSTR szValueName, int32_t nFlags, char * pszValue);
+BOOL __stdcall SRegSaveString(char * keyname, LPCSTR valuename, int32_t flags, char * string);
 // @oracle Storm PPC export table, Mac PPC 1.10b Storm: "SRegSaveValue"
 // @wasnamed REGISTRY_SaveIntKey
 // @basis behaviour-confirmed. 4 params (keyname, valuename, flags, DWORD value); calls the RegSetValueExA worker at 00414c70 with a hardcoded REG type 4 (REG_DWORD) and a length of 4, taking the address of its own by-value argument.
 // @namespace-fix moved from Storm::Source::SSTR to Storm::Source::SReg. SReg is a separate
 // Storm module with its own nine exported symbols; nothing in this family belongs to the string module.
 // The SReg block occupies 00414930-0041513f, contiguous, between SStr and SFile.
-BOOL __stdcall SRegSaveValue(char * szRegistry, LPCSTR szRegistryKey, int32_t nFlags, int32_t nValue);
+BOOL __stdcall SRegSaveValue(char * keyname, LPCSTR valuename, int32_t flags, int32_t value);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Storm)
 // @oracle Storm PPC export table, Mac PPC 1.10b Storm: "SRegGetBaseKey"
@@ -86,7 +94,7 @@ BOOL __stdcall SRegSaveValue(char * szRegistry, LPCSTR szRegistryKey, int32_t nF
 // @namespace-fix moved from Storm::Source::SSTR to Storm::Source::SReg. SReg is a separate
 // Storm module with its own nine exported symbols; nothing in this family belongs to the string module.
 // The SReg block occupies 00414930-0041513f, contiguous, between SStr and SFile.
-BOOL __stdcall SRegGetBaseKey(uint8_t byFlags, char * szText, int32_t nBufSize);
+BOOL __stdcall SRegGetBaseKey(uint8_t flags, char * buffer, int32_t bufferChars);
 // @wasnamed SSTR_RegistryDeleteValue
 // @basis internal. NOT an exported Storm symbol: no such name on the 337-entry Storm 1.10b export table. Renamed only to correct the module prefix - this is SReg code, not SStr code. Worker for SRegDeleteValue: builds the key path via SRegGetBaseKey, then RegDeleteValueA on HKCU (0x80000001) and/or HKLM (0x80000002) as the flag bits select.
 // @namespace-fix moved from Storm::Source::SSTR to Storm::Source::SReg. SReg is a separate
@@ -94,7 +102,7 @@ BOOL __stdcall SRegGetBaseKey(uint8_t byFlags, char * szText, int32_t nBufSize);
 // The SReg block occupies 00414930-0041513f, contiguous, between SStr and SFile.
 // Worker for SRegDeleteValue: deletes one registry value.
 // Name from the PowerPC 1.13c Storm traceback table (static InternalDeleteEntry @10037640).
-BOOL __fastcall InternalDeleteEntry(DWORD byFlags, char * pszSubKey, LPCSTR szValueName);
+BOOL __fastcall InternalDeleteEntry(DWORD flags, char * keyname, LPCSTR valuename);
 #endif // D2_MODULE_Storm
 // 2 internal functions (defined in .cpp)
 

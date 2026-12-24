@@ -21,8 +21,8 @@ namespace D2Common { namespace DATATBLS { namespace MonsterTbls {
 #ifndef D2_DEFINED_INLINE_00451f80
 #define D2_DEFINED_INLINE_00451f80
 inline D2MonStatsTxt * __fastcall MonStatsGetLine(int32_t nMonStatsId) {
-    if (nMonStatsId >= 0 && nMonStatsId < ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-      return ITEMS::Items::sgptDataTable->pTxtMonStats + nMonStatsId;
+    if (nMonStatsId >= 0 && nMonStatsId < ITEMS::Items::sgptDataTable->nMonsterStats) {
+      return ITEMS::Items::sgptDataTable->ptMonsterStats + nMonStatsId;
     }
 
     return nullptr;
@@ -30,9 +30,9 @@ inline D2MonStatsTxt * __fastcall MonStatsGetLine(int32_t nMonStatsId) {
 #endif // D2_DEFINED_INLINE_00451f80
 
 inline D2MonStats2Txt * __fastcall MonStatsGetMonStats2(int32_t nClassId) {
-    if (nClassId >= 0 && nClassId < ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+    if (nClassId >= 0 && nClassId < ITEMS::Items::sgptDataTable->nMonsterStats) {
       int nMonStats2Id;
-      nMonStats2Id = (int)ITEMS::Items::sgptDataTable->pTxtMonStats[nClassId].MonStatsEx;
+      nMonStats2Id = (int)ITEMS::Items::sgptDataTable->ptMonsterStats[nClassId].MonStatsEx;
       if (nMonStats2Id >= 0 && nMonStats2Id < ITEMS::Items::sgptDataTable->nTxtMonStatsExSize) {
         return ITEMS::Items::sgptDataTable->pTxtMonStatsEx + nMonStats2Id;
       }
@@ -43,13 +43,13 @@ inline D2MonStats2Txt * __fastcall MonStatsGetMonStats2(int32_t nClassId) {
 
 #ifndef D2_DEFINED_INLINE_00457490
 #define D2_DEFINED_INLINE_00457490
-inline BOOL __fastcall MonStatsGetFlagsByBitOffset(int32_t nMonStatsId, TxtMonStatsField0x0c nBitOffset) {
-    D2MonStatsTxt* pMonStatsTxt = nMonStatsId >= 0 && nMonStatsId < ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? ITEMS::Items::sgptDataTable->pTxtMonStats + nMonStatsId : nullptr;
+inline BOOL __fastcall MonsterClassTestFlag(int32_t nMonStatsId, TxtMonStatsField0x0c nBitOffset) {
+    D2MonStatsTxt* pMonStatsTxt = nMonStatsId >= 0 && nMonStatsId < ITEMS::Items::sgptDataTable->nMonsterStats ? ITEMS::Items::sgptDataTable->ptMonsterStats + nMonStatsId : nullptr;
     if (!pMonStatsTxt) {
       return 0;
     }
 
-    return (uint32_t)(uint8_t)pMonStatsTxt->Code[((int)nBitOffset >> 3) - 4] & Fog::BitBuffer::gadwBitMasks[nBitOffset & primeevil];
+    return (uint32_t)(uint8_t)pMonStatsTxt->Code[((int)nBitOffset >> 3) - 4] & Fog::BitBuffer::gdwBitMasks[nBitOffset & primeevil];
 }
 #endif // D2_DEFINED_INLINE_00457490
 
@@ -60,37 +60,37 @@ inline uint32_t MONSTATS_TestFlagInline(const D2MonStatsTxt * pMonStatsTxt, TxtM
       return 0;
     }
 
-    return (uint32_t)pMonStatsTxt->aFlagBytes[(int)nFlag >> 3] & Fog::BitBuffer::gadwBitMasks[nFlag & 7];
+    return (uint32_t)pMonStatsTxt->aFlagBytes[(int)nFlag >> 3] & Fog::BitBuffer::gdwBitMasks[nFlag & 7];
 }
 
-inline int32_t __fastcall MonStatsGetBaseId(D2UnitStrc * pUnit) {
-    if (!pUnit || pUnit->eUnitType != UNIT_MONSTER) {
+inline int32_t __fastcall MonsterGetClassBase(UNIT * pUnit) {
+    if (!pUnit || pUnit->eType != UNIT_MONSTER) {
       return -1;
     }
 
     int nClassId = pUnit->nClassId;
-    D2MonStatsTxt* pMonStatsTxt = nClassId >= 0 && nClassId < ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
+    D2MonStatsTxt* pMonStatsTxt = nClassId >= 0 && nClassId < ITEMS::Items::sgptDataTable->nMonsterStats ? ITEMS::Items::sgptDataTable->ptMonsterStats + nClassId : nullptr;
     return !pMonStatsTxt ? nClassId : (int)pMonStatsTxt->BaseId;
 }
 
 // The parameter arrives in a whole register; typing it from the single byte the body reads made the decompiler splice the indeterminate upper bytes back in as an uninitialised local, which then indexed an array with garbage in its high bits.
 inline BOOL __fastcall MonStatsMonStats2GetFlagsByBitOffset(int32_t nMonStatsId, TXTMonStats2Field0x04DWORD nBitOffset) {
     D2MonStats2Txt* pMonStatsExTxt = nullptr;
-    if (nMonStatsId >= 0 && nMonStatsId < ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-      int nMonStats2Id = (int)ITEMS::Items::sgptDataTable->pTxtMonStats[nMonStatsId].MonStatsEx;
+    if (nMonStatsId >= 0 && nMonStatsId < ITEMS::Items::sgptDataTable->nMonsterStats) {
+      int nMonStats2Id = (int)ITEMS::Items::sgptDataTable->ptMonsterStats[nMonStatsId].MonStatsEx;
       pMonStatsExTxt = nMonStats2Id >= 0 && nMonStats2Id < ITEMS::Items::sgptDataTable->nTxtMonStatsExSize ? ITEMS::Items::sgptDataTable->pTxtMonStatsEx + nMonStats2Id : nullptr;
     }
     if (!pMonStatsExTxt) {
       return 0;
     }
 
-    return (uint32_t)pMonStatsExTxt->aComponents[((int)nBitOffset >> 3) - 0x11] & Fog::BitBuffer::gadwBitMasks[nBitOffset & corpseSel];
+    return (uint32_t)pMonStatsExTxt->aComponents[((int)nBitOffset >> 3) - 0x11] & Fog::BitBuffer::gdwBitMasks[nBitOffset & corpseSel];
 }
 
 #ifndef D2_DEFINED_INLINE_00463900
 #define D2_DEFINED_INLINE_00463900
 inline int32_t __fastcall CheckClassId(int32_t nClassId) {
-    if (nClassId < 0 || nClassId >= ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+    if (nClassId < 0 || nClassId >= ITEMS::Items::sgptDataTable->nMonsterStats) {
       return -1;
     }
 
@@ -100,21 +100,21 @@ inline int32_t __fastcall CheckClassId(int32_t nClassId) {
 
 inline uint32_t __fastcall GetSomeMonsterStatFlag(int32_t nMonsterClassId, uint32_t nStatBitIndex) {
     D2MonStats2Txt* pMonStatsExTxt = nullptr;
-    if (nMonsterClassId >= 0 && nMonsterClassId < ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-      int nMonStatsExIndex = (int)ITEMS::Items::sgptDataTable->pTxtMonStats[nMonsterClassId].MonStatsEx;
+    if (nMonsterClassId >= 0 && nMonsterClassId < ITEMS::Items::sgptDataTable->nMonsterStats) {
+      int nMonStatsExIndex = (int)ITEMS::Items::sgptDataTable->ptMonsterStats[nMonsterClassId].MonStatsEx;
       pMonStatsExTxt = nMonStatsExIndex >= 0 && nMonStatsExIndex < ITEMS::Items::sgptDataTable->nTxtMonStatsExSize ? ITEMS::Items::sgptDataTable->pTxtMonStatsEx + nMonStatsExIndex : nullptr;
     }
     if (!pMonStatsExTxt) {
       return 0;
     }
 
-    return (uint32_t)pMonStatsExTxt->mDT[(int)nStatBitIndex >> 3] & Fog::BitBuffer::gadwBitMasks[nStatBitIndex & 7];
+    return (uint32_t)pMonStatsExTxt->mDT[(int)nStatBitIndex >> 3] & Fog::BitBuffer::gdwBitMasks[nStatBitIndex & 7];
 }
 
 #ifndef D2_DEFINED_INLINE_004e6c50
 #define D2_DEFINED_INLINE_004e6c50
 inline int32_t __fastcall CheckMonStatId(int32_t nMonStatsId) {
-    if (!(nMonStatsId < 0 || nMonStatsId >= ITEMS::Items::sgptDataTable->nTxtMonStatsSize)) {
+    if (!(nMonStatsId < 0 || nMonStatsId >= ITEMS::Items::sgptDataTable->nMonsterStats)) {
       return nMonStatsId;
     }
 

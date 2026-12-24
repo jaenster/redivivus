@@ -19,10 +19,10 @@
 struct D2AiGeneralStrc;
 struct D2InventoryToBeUpdatedStrc;
 struct D2MonsterDataMinionList;
-struct D2RoomStrc;
-struct D2UnitStrc;
+struct ROOM;
+struct UNIT;
 struct SGAMEDATA;
-typedef uint32_t eD2UnitType;
+typedef uint32_t UNIT_TYPE;
 
 struct D2InactiveItemRecordStrc;
 struct D2InactiveUnitRecordStrc;
@@ -115,7 +115,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2InactiveUnitRecordStrc {
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
 union SUNITINACTIVE_RoomInit_Slotm14 {
     /* 0x00 */ struct D2InactiveItemRecordStrc * pInactiveItemList;
-    /* 0x00 */ eD2UnitType eUnitType;
+    /* 0x00 */ UNIT_TYPE eUnitType;
     /* 0x00 */ int32_t nGrowInterval;
 };
 
@@ -143,13 +143,13 @@ namespace D2Game::UNIT::SUnitInactive {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-// Returns 1 if a monster of class nParam is dead at the given subtile coordinates. First searches live units in the best nearby room for mode-0/death state; then searches the inactive monster record list (flag bit 2 = dead) for the coordinate bucket. Returns 0 if not found. Halts on null pGame/pRoom or zero coordinates.
-BOOL __fastcall CheckDeadMonsterAtCoords(::SGAMEDATA * pGame, struct D2RoomStrc * pRoom, int32_t nPosX, int32_t nPosY, int32_t nClassId);
+// Returns 1 if a monster of class nParam is dead at the given subtile coordinates. First searches live units in the best nearby room for mode-0/death state; then searches the inactive monster record list (flag bit 2 = dead) for the coordinate bucket. Returns 0 if not found. Halts on null pGame/pRoomNear or zero coordinates.
+BOOL __fastcall CheckDeadMonsterAtCoords(::SGAMEDATA * pGame, struct ROOM * pRoomNear, int32_t nGameX, int32_t nGameY, int32_t nClassId);
 // @sourcefile .\UNIT\SUnitInactive.cpp
 void __fastcall FreeUnusedItems(::SGAMEDATA * pGame, int32_t nAct);
 // Re-activates a room's saved inactive units when the room is brought into play. First re-inits inactive monsters and restores the inactive item list, then walks the per-room inactive-unit record list. For each record either reattaches an existing unit (flag 0x100: FindUnitFromTable + relocate into room) or recreates it via CreateUnit using the saved type/class/pos/animMode. Objects (type 2) get special restore: shrines (SetEvent respawn timer + SetShrineTxtRecord) and growable objects (replant: compute grown stage from elapsed game frames, set animMode/component, queue grow SetEvents). Frees each consumed record from the game memory pool. Side effects: spawns/relocates units, schedules object events. Server-side D2Common SUnitInactive.
 // @sourcefile .\UNIT\SUnitInactive.cpp
-void __fastcall RoomInit(::SGAMEDATA * pGame, struct D2RoomStrc * pRoom);
+void __fastcall RoomInit(::SGAMEDATA * pGame, struct ROOM * pRoom);
 // Iterates all 5 acts in pGame->pInactiveUnitList and frees every D2InactiveUnitListStrc node, along with its linked D2InactiveUnitRecordStrc and D2InactiveItemRecordStrc chains and any inactive monster sub-list, releasing all memory back to the game pool.
 // @sourcefile .\UNIT\SUnitInactive.cpp
 void __fastcall FreeAllInactiveLists(::SGAMEDATA * pGame);
@@ -157,7 +157,7 @@ void __fastcall FreeAllInactiveLists(::SGAMEDATA * pGame);
 // @sourcefile .\UNIT\SUnitInactive.cpp
 void __fastcall RemoveInactiveUnitByTypeAndId(::SGAMEDATA * pGame, uint16_t nUnitType, uint16_t nClassId, uint8_t byActNo);
 // Server-side inactive/dead unit processor. Dispatches by unit type: monsters go to sProcessDeadOrInactiveMonster; players in body state get saved and deleted; objects are conditionally saved based on Restore/RestoreVirgins txt flags and sparkly-chest state; items and warps are always saved. Fires UNITEVENTCALLBACK_ENDANIM timer trigger for players and objects, then frees non-item units via FreeServerUnit.
-void __fastcall SaveOrFreeUnit(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
+void __fastcall SaveOrFreeUnit(::SGAMEDATA * pGame, struct UNIT * pUnit);
 #endif // D2_MODULE_D2Game
 // 15 internal functions (defined in .cpp)
 

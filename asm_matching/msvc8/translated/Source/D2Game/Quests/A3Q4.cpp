@@ -8,6 +8,7 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Game/Quests/QUESTS.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
+#include "Source/D2Headers/D2OriginalLimits.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -24,7 +25,7 @@ static_assert(sizeof(void*) != 4 || sizeof(::D2QuestDataA3Q4Strc) == 0x1c, "D2_N
 
 #ifndef RECON_FPTD_fpExecuteOnUnitFunction
 #define RECON_FPTD_fpExecuteOnUnitFunction
-typedef BOOL (__fastcall *fpExecuteOnUnitFunction)(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg);
+typedef BOOL (__fastcall *fpExecuteOnUnitFunction)(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg);
 #endif
 
 namespace D2Game { namespace Quests { namespace QUESTS { namespace A3Q4 {
@@ -38,8 +39,8 @@ namespace D2Game { namespace Quests { namespace QUESTS { namespace A3Q4 {
 //   target 0xf5 = Meshif: active if holds Jade and NOT yet Step0x02, OR holds Golden Bird and NOT yet Step0x04.
 // Quest items: j34=Jade Figurine, g34=Golden Bird. Reward (later) xyz=Potion of Life.
 // 1.14d mac: 0022fd9a
-bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx) {
-    D2UnitStrc* pQuestItem;
+bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, ::UNIT * pUnit, D2BitBufferStrc * pBitBuffer, ::UNIT * pUnitEx) {
+    ::UNIT* pQuestItem;
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheGoldenBird, QUESTSTATE_Completed);
     /* GetQuestState RewardAwaits(1) -- reward pending: no active dialog */ if (bQuestState) {
       return false;
@@ -95,9 +96,9 @@ bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassI
 // transient/blocked sub-state: requires (Completed OR FinishedInPreviousGame) AND NOT JustCompleted
 // AND NOT CannotCompleteQuestInGame. Used as the broadcast fn arg to SetStateAndBroadcast.
 // 1.14d mac: 00234830
-BOOL __fastcall PlayerNotifyCompleted(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+BOOL __fastcall PlayerNotifyCompleted(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheGoldenBird, QUESTSTATE_Completed);
     /* GetQuestState FinishedInPreviousGame(0xf) -- carried-over completion also
                          counts */ /* GetQuestState JustCompleted(0xd) -- suppress notify while just-completed
@@ -119,11 +120,11 @@ BOOL __fastcall PlayerNotifyCompleted(::SGAMEDATA * pGame, D2UnitStrc * pUnit, v
 // A3Q4 (Golden Bird) gossip-line selector, quest handler index 0. Reads quest state and which quest item the player holds (Golden Bird "g34" or Jade Figurine "j34") to pick the correct NPC gossip line (0–7) via AddGossipMessageOnMonster. Branches on Completed/RewardAwaits/Step flags and NPC id (Meshif=0xf5, Cain=0xfc, Alkor=0xfe). Read-only on quest record; no state changes.
 // 1.14d mac: 0023048d
 void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
-    D2UnitStrc* pQuestItem;
+    ::UNIT* pQuestItem;
     int nMonStatsId;
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer);
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheGoldenBird, QUESTSTATE_Completed);
     if (!pQuestArgs->pTarget) {
       nMonStatsId = -1;
@@ -246,7 +247,7 @@ void __fastcall NpcDeactivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
 //   else if quest active (bIsNotIntroduction): clamps nStateFlagPrev, >5 -> 6 (+1 if multiplayer).
 // Always returns true (out byte written).
 // 1.14d mac: 0022fee8
-bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode) {
+bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, ::UNIT * pUnit, D2BitBufferStrc * pBitBuffer, D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode) {
     BOOL bResult = D2Common::QuestRecord::GetQuestState(pBitBufferEx, QUEST_AbleGoToAct3, QUESTSTATE_Completed);
     if (!bResult) {
       *pbyStatusCode = '\0';
@@ -268,8 +269,8 @@ bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit, D
     }
 
     *pbyStatusCode = '\0';
-    D2UnitStrc* pGoldenBirdItem = ITEMS::Items::Drop::HasQuestItem(pQuestData->pGame, pUnit, 0x20343367);
-    D2UnitStrc* pJadeItem = ITEMS::Items::Drop::HasQuestItem(pQuestData->pGame, pUnit, 0x2034336a);
+    ::UNIT* pGoldenBirdItem = ITEMS::Items::Drop::HasQuestItem(pQuestData->pGame, pUnit, 0x20343367);
+    ::UNIT* pJadeItem = ITEMS::Items::Drop::HasQuestItem(pQuestData->pGame, pUnit, 0x2034336a);
     if (pGoldenBirdItem) {
       /* GetQuestState Step0x04(4) -- holds Golden Bird: out = 3 + set (3=have bird,
                          4=shown to Meshif) */ bResult = D2Common::QuestRecord::GetQuestState(pBitBufferEx, QUEST_TheGoldenBird, QUESTSTATE_Step0x04);
@@ -282,7 +283,7 @@ bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit, D
       *pbyStatusCode = bResult != 0 ? 2 : 1;
       return true;
     }
-    if (pQuestData->bIsNotIntroduction == '\0') {
+    if (pQuestData->bInThisGame == '\0') {
       return true;
     }
     if (pQuestData->nStateFlagPrev >= 6) {
@@ -300,14 +301,14 @@ bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit, D
 // nGoldenBirdState 0/1/2/4) into that member's QuestRecord via SetQuestState. Keeps the whole party's
 // log step in lockstep when one member advances (talked to Meshif / gave bird to Alkor).
 // 1.14d mac: 00230039
-void __fastcall PlayerSetGoldenBirdQuestState(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
+void __fastcall PlayerSetGoldenBirdQuestState(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheGoldenBird);
     if (!pQuestData) {
       return;
     }
 
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheGoldenBird, QUESTSTATE_Completed);
     if (bQuestState) {
       return;
@@ -326,7 +327,7 @@ void __fastcall PlayerSetGoldenBirdQuestState(::SGAMEDATA * pGame, D2UnitStrc * 
 // every party member. Gets the player's party id (SUnit::GetPartyId); if in a party, runs
 // PlayerSetGoldenBirdQuestState over all members (ExecuteFunctionForEveryPartyMember). No-op solo.
 // 1.14d mac: 00234a13
-static D2_INLINE int __stdcall PartySetGoldenBirdState(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+static D2_INLINE int __stdcall PartySetGoldenBirdState(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     const uint16_t nPartyId = UNIT::SUnit::GetPartyId(pUnit);
     if (nPartyId != 0xffff) {
       UNIT::Party::ExecuteFuncForEveryPartyMember(pGame, nPartyId, (::fpPartyMemberFunction)PlayerSetGoldenBirdQuestState, nullptr);
@@ -349,7 +350,7 @@ static D2_INLINE int __stdcall PartySetGoldenBirdState(::SGAMEDATA * pGame, D2Un
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a3q4.cpp
 // 1.14d mac: 0023071a
 void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
-    D2UnitStrc* pQuestItem;
+    ::UNIT* pQuestItem;
     int32_t nUnitGUID;
     short int nNPCNo = pQuestArgs->sQuestArgs.sNpcMessage.nNPCNo;
     uint16_t nMsgId = pQuestArgs->sQuestArgs.sNpcMessage.nMessageIndex;
@@ -367,7 +368,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
         if (pQuestData->nStateFlag == 1) {
           SetStateFlag(pQuestData, 2, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q4.cpp", 0x1de);
           pA3Q4Data->bCainToldAboutTome = '\x01';
-          pQuestData->sStateFunctions.fpQuestStateHandler[2] = NpcDeactivateCallback;
+          pQuestData->sStateFunctions.pCallback[2] = NpcDeactivateCallback;
         }
 
         SendNpcGossipPacket(pQuestArgs->pGame, pQuestArgs->pPlayer, pQuestArgs->pTarget);
@@ -394,14 +395,14 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
             if (!bQuestStateResult) {
               RemoveQuestItemFromPlayer(pQuestArgs->pGame, pQuestArgs->pPlayer, 0x20343367);
               pA3Q4Data->nBirdItemCount--;
-              if (pQuestData->bIsNotIntroduction != '\0' && pQuestData->nStateFlag != 4) {
+              if (pQuestData->bInThisGame != '\0' && pQuestData->nStateFlag != 4) {
                 SetStateFlag(pQuestData, 4, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q4.cpp", 0x1fd);
               }
 
               /* SetQuestState RewardAwaits(1) -- gave Golden Bird to Alkor; reward now
                          pending */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TheGoldenBird, QUESTSTATE_RewardAwaits);
               pA3Q4Data->bRewardGivenToAlchemist = '\x01';
-              pQuestData->sStateFunctions.fpQuestStateHandler[2] = NpcDeactivateCallback;
+              pQuestData->sStateFunctions.pCallback[2] = NpcDeactivateCallback;
               pA3Q4Data->nGoldenBirdState = 1;
               PartySetGoldenBirdState(pQuestArgs->pGame, pQuestArgs->pPlayer);
               return;
@@ -419,9 +420,9 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
             /* SetQuestState JustCompleted(0xd) -- trigger the just-completed completion
                          FX/notify */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TheGoldenBird, QUESTSTATE_JustCompleted);
             /* UnsetQuestStepStates(0x65c3e0) -- clear all intermediate step bits now the
-                         quest is done */ D2Common::QuestRecord::UnsetQuestStepStates(pBitBuffer, pQuestData->nQuestIdReal);
+                         quest is done */ D2Common::QuestRecord::UnsetQuestStepStates(pBitBuffer, pQuestData->eFilter);
             /* SetQuestState Step0x05(5) -- final/quest-log "done" display bit */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TheGoldenBird, QUESTSTATE_Step0x05);
-            if (pQuestData->bIsNotIntroduction != '\0') {
+            if (pQuestData->bInThisGame != '\0') {
               SetStateFlag(pQuestData, 5, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q4.cpp", 0x218);
             }
 
@@ -441,13 +442,13 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
           if (bQuestStateResult) {
             /* SetQuestRecordState(0x544720): QUEST_TheGoldenBird, JustCompleted(0xd) --
                          push completion to all clients */ SetQuestRecordState(pQuestArgs->pGame, QUEST_TheGoldenBird, QUESTSTATE_JustCompleted);
-            /* FARPROC lpfn for IsBadCodePtr */ bQuestStateResult = IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter);
+            /* FARPROC lpfn for IsBadCodePtr */ bQuestStateResult = IsBadCodePtr((FARPROC)pQuestData->pSequence);
             if (bQuestStateResult) {
               Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x221);
               exit(-1);
             }
 
-            pQuestData->fpSequenceFilter(pQuestData);
+            pQuestData->pSequence(pQuestData);
             return;
           }
         }
@@ -455,7 +456,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     } else if (nNPCNo == 0x108 && nMsgId == 0x211) {
       pQuestItem = ITEMS::Items::Drop::HasQuestItem(pQuestArgs->pGame, pQuestArgs->pPlayer, 0x2034336a);
       if (pQuestItem) {
-        pQuestData->sStateFunctions.fpQuestStateHandler[2] = NpcDeactivateCallback;
+        pQuestData->sStateFunctions.pCallback[2] = NpcDeactivateCallback;
         RemoveQuestItemFromPlayer(pQuestArgs->pGame, pQuestArgs->pPlayer, 0x2034336a);
         pA3Q4Data->nBirdItemCount--;
         pQuestItem = ItemRewardItemInInventory(pQuestArgs->pGame, pQuestArgs->pPlayer, 0x20343367, 0, QUALITY_NORMAL, 1);
@@ -463,7 +464,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
           pA3Q4Data->nBirdItemCount++;
           SetStateFlag(pQuestData, 3, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q4.cpp", 0x236);
           pA3Q4Data->bJadeGivenToMeshif = '\x01';
-          pQuestData->sStateFunctions.fpQuestStateHandler[2] = NpcDeactivateCallback;
+          pQuestData->sStateFunctions.pCallback[2] = NpcDeactivateCallback;
         }
       }
     }
@@ -475,8 +476,8 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
 void __fastcall ItemPickedUpCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     uint32_t nItemClassId;
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer);
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheGoldenBird, QUESTSTATE_Completed);
     if (bQuestState) {
       return;
@@ -524,25 +525,25 @@ void __fastcall ItemPickedUpCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
 // 1.14d mac: 002301f9
 bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
     BOOL bBadCodePtr;
-    if (pQuestData->nStateFlag != 5 && pQuestData->bIsNotIntroduction != '\0') {
+    if (pQuestData->nStateFlag != 5 && pQuestData->bInThisGame != '\0') {
       return true;
     }
 
     D2QuestDataStrc* pNextQuestData = GetQuestDataByQuestNoInternal(pQuestData->pGame, pQuestData->nSequenceQuestId);
     bool cPrereqFilterResult = false;
     if (pNextQuestData) {
-      /* FARPROC lpfn for IsBadCodePtr */ bBadCodePtr = IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter);
+      /* FARPROC lpfn for IsBadCodePtr */ bBadCodePtr = IsBadCodePtr((FARPROC)pQuestData->pSequence);
       if (bBadCodePtr) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x284);
         exit(-1);
       }
 
-      cPrereqFilterResult = pNextQuestData->fpSequenceFilter(pNextQuestData);
+      cPrereqFilterResult = pNextQuestData->pSequence(pNextQuestData);
     }
 
     pNextQuestData = GetQuestDataByQuestNoInternal(pQuestData->pGame, QUESTINT_BladeOfTheOldReligion);
     if (pNextQuestData) {
-      /* FARPROC lpfn for IsBadCodePtr */ bBadCodePtr = IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter);
+      /* FARPROC lpfn for IsBadCodePtr */ bBadCodePtr = IsBadCodePtr((FARPROC)pQuestData->pSequence);
       if (bBadCodePtr) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x28a);
         exit(-1);
@@ -550,7 +551,7 @@ bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
 
       {
         bool cGidbinnFilterResult;
-        cGidbinnFilterResult = pNextQuestData->fpSequenceFilter(pNextQuestData);
+        cGidbinnFilterResult = pNextQuestData->pSequence(pNextQuestData);
         return cGidbinnFilterResult || cPrereqFilterResult;
       }
     }
@@ -568,23 +569,23 @@ bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
 // 1.14d mac: 00230c47
 void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
-    D2UnitDataPlayerStrc* pQuestSpecificData = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer);
-    D2BitBufferStrc* pBitBuffer = pQuestSpecificData->pQuestRecord[pGame->nDifficulty];
+    D2UnitDataPlayerStrc* pQuestSpecificData = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer);
+    D2BitBufferStrc* pBitBuffer = pQuestSpecificData->pQuestRecord[pGame->bDifficultyLevel];
     D2QuestDataA3Q4Strc* pGoldenBirdItem = pQuestData->pQuestSpecificData.pA3Q4;
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheGoldenBird, QUESTSTATE_Completed);
     /* GetQuestState RewardAwaits(1) -- reward pending: also deactivate intro */ if (bQuestState || (bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheGoldenBird, QUESTSTATE_RewardAwaits) , bQuestState != 0)) {
-      pQuestData->bIsNotIntroduction = '\0';
+      pQuestData->bInThisGame = '\0';
       pGoldenBirdItem->bCanDropBird = '\0';
       pGoldenBirdItem->bBirdDropEnabled = false;
       return;
     }
 
-    D2UnitStrc* pPlayerData = ITEMS::Items::Drop::HasQuestItem(pQuestArgs->pGame, pQuestArgs->pPlayer, 0x20343367);
-    D2UnitStrc* pJadeItem = ITEMS::Items::Drop::HasQuestItem(pQuestArgs->pGame, pQuestArgs->pPlayer, 0x2034336a);
+    ::UNIT* pPlayerData = ITEMS::Items::Drop::HasQuestItem(pQuestArgs->pGame, pQuestArgs->pPlayer, 0x20343367);
+    ::UNIT* pJadeItem = ITEMS::Items::Drop::HasQuestItem(pQuestArgs->pGame, pQuestArgs->pPlayer, 0x2034336a);
     /* GetQuestState RewardAwaits(1) -- re-check (has-Golden-Bird path): deactivate
                          if reward pending */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheGoldenBird, QUESTSTATE_RewardAwaits);
     if (bQuestState) {
-      pQuestData->bIsNotIntroduction = '\0';
+      pQuestData->bInThisGame = '\0';
       pGoldenBirdItem->bBirdDropEnabled = false;
       pGoldenBirdItem->bCanDropBird = '\0';
       return;
@@ -639,7 +640,7 @@ void __fastcall PlayerDroppedWithQuestItemCallback(D2QuestDataStrc * pQuestData,
     D2QuestDataA3Q4Strc* pA3Q4Data = pQuestData->pQuestSpecificData.pA3Q4;
     int32_t* pnBirdItemCount = &pA3Q4Data->nBirdItemCount;
     (*pnBirdItemCount)--;
-    if (!(!*pnBirdItemCount && pQuestData->bIsNotIntroduction != '\0' && pA3Q4Data->bBirdItemGiven && pQuestData->nStateFlag < 4)) {
+    if (!(!*pnBirdItemCount && pQuestData->bInThisGame != '\0' && pA3Q4Data->bBirdItemGiven && pQuestData->nStateFlag < 4)) {
       return;
     }
 
@@ -666,7 +667,7 @@ void __fastcall PlayerJoinedGameCallback(D2QuestDataStrc * pQuestData, D2QuestAr
       bHasSecondItem = true;
     }
 
-    if (pA3Q4Data->nBirdItemCount == 1 && pQuestData->bIsNotIntroduction && pA3Q4Data->bReShowPending) {
+    if (pA3Q4Data->nBirdItemCount == 1 && pQuestData->bInThisGame && pA3Q4Data->bReShowPending) {
       pA3Q4Data->bReShowPending = 0;
       pQuestData->nQuestPacketFlags = 0;
       int nState = 1;
@@ -682,7 +683,7 @@ void __fastcall PlayerJoinedGameCallback(D2QuestDataStrc * pQuestData, D2QuestAr
 // 0x1c-byte D2QuestDataA3Q4Strc, installs the NPC gossip table (aNpcGossipData: Meshif 0xf5 str 0x20f
 // menu1, Cain 0xfc str 0x210 menu2), and wires all handlers into the quest dispatch table:
 //   nQuestIdReal = QUEST_TheGoldenBird; nSequenceQuestId = QUEST_SpokeToHratli (prereq).
-//   fpActiveFilter=ActiveFilter, fpStatusFilter=StatusFilter, fpSequenceFilter=SequenceFilter.
+//   pActiveFilter=ActiveFilter, pStatusFilter=StatusFilter, pSequence=SequenceFilter.
 //   state handlers: [0]=Callback_00(talk) [3]=Callback_03 [4]=Callback_04(item-gained)
 //   [9]=Callback_09(item-lost) [10]=Callback_10 [0xb]=Callback_11(NPC dialog SM)
 //   [0xd]=Callback_13(load-restore) [0xe]=Callback_14(item-recount).
@@ -695,20 +696,20 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     pQuestData->pNpcMessages = A3Q4::aNpcGossipData;
     pQuestData->bIsActive = '\x01';
     pQuestData->nStateFlag = 0;
-    pQuestData->nQuestIdReal = QUEST_TheGoldenBird;
-    pQuestData->fpActiveFilter = ActiveFilter;
+    pQuestData->eFilter = QUEST_TheGoldenBird;
+    pQuestData->pActiveFilter = ActiveFilter;
     pQuestData->nInitNo = 0;
-    pQuestData->fpStatusFilter = StatusFilter;
-    pQuestData->fpSequenceFilter = SequenceFilter;
+    pQuestData->pStatusFilter = StatusFilter;
+    pQuestData->pSequence = SequenceFilter;
     pQuestData->nSequenceQuestId = QUEST_SpokeToHratli;
-    pQuestData->sStateFunctions.fpQuestStateHandler[4] = ItemPickedUpCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0] = NpcActivateCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xb] = ScrollMessageCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[3] = ChangedLevelCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xd] = PlayerStartedGameCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[10] = PlayerLeavesGameCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xe] = PlayerJoinedGameCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[9] = PlayerDroppedWithQuestItemCallback;
+    pQuestData->sStateFunctions.pCallback[4] = ItemPickedUpCallback;
+    pQuestData->sStateFunctions.pCallback[0] = NpcActivateCallback;
+    pQuestData->sStateFunctions.pCallback[0xb] = ScrollMessageCallback;
+    pQuestData->sStateFunctions.pCallback[QUESTCALLBACK_CHANGEDLEVEL] = ChangedLevelCallback;
+    pQuestData->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERSTARTEDGAME] = PlayerStartedGameCallback;
+    pQuestData->sStateFunctions.pCallback[10] = PlayerLeavesGameCallback;
+    pQuestData->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERJOINEDGAME] = PlayerJoinedGameCallback;
+    pQuestData->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERDROPPEDWITHQUESTITEM] = PlayerDroppedWithQuestItemCallback;
     SetPlayerCountToZero(&pQuestData->sQuestGUID);
     D2QuestDataA3Q4Strc* pQuestSpecificData = D2_NEW_POOL_AT(pQuestData->pGame->pMemoryPool, D2QuestDataA3Q4Strc, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q4.cpp", 0x340);
     pQuestData->pQuestSpecificData.pA3Q4 = pQuestSpecificData;
@@ -726,14 +727,14 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     D2QuestArgStrc* pQuestArgsSaved = pQuestArgs;
     DebugPrint(pQuestData->pGame, "killed boss for quest", "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q4.cpp", 0x354);
     D2QuestDataA3Q4Strc* pQuestSpecificDataA3Q5 = pQuestData->pQuestSpecificData.pA3Q4;
-    if (!(pQuestData->bIsNotIntroduction != '\0' && pQuestSpecificDataA3Q5->bBossKillTracking && pQuestSpecificDataA3Q5->bBirdDropEnabled)) {
+    if (!(pQuestData->bInThisGame != '\0' && pQuestSpecificDataA3Q5->bBossKillTracking && pQuestSpecificDataA3Q5->bBirdDropEnabled)) {
       return;
     }
     if (pQuestArgs->pPlayer) {
       BOOL bAlreadyCompleted;
       /* GetQuestState(nQuestIdReal=Golden Bird, Completed=0): bail if killer already
                          finished the quest, to avoid a duplicate Jade Figurine drop */ D2BitBufferStrc* pQuestRecord = GetQuestBitBuffer(pQuestData->pGame, pQuestArgs->pPlayer);
-      bAlreadyCompleted = D2Common::QuestRecord::GetQuestState(pQuestRecord, pQuestData->nQuestIdReal, QUESTSTATE_Completed);
+      bAlreadyCompleted = D2Common::QuestRecord::GetQuestState(pQuestRecord, pQuestData->eFilter, QUESTSTATE_Completed);
       pQuestArgs = pQuestArgsSaved;
       if (bAlreadyCompleted) {
         return;
@@ -741,9 +742,9 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     }
 
     pQuestArgs->pTarget->dwDropItemCode = 0x2034336a;
-    D2UnitStrc* pPlayerData = ITEMS::Items::Drop::RewardItemToDrop(pQuestData->pGame, pQuestArgs->pTarget, QUALITY_NORMAL, &nDroppedItemGUID, nullptr, -1, 0);
+    ::UNIT* pPlayerData = ITEMS::Items::Drop::RewardItemToDrop(pQuestData->pGame, pQuestArgs->pTarget, QUALITY_NORMAL, &nDroppedItemGUID, nullptr, -1, 0);
     if (pPlayerData) {
-      pQuestData->sStateFunctions.fpQuestStateHandler[8] = (QUESTCALLBACKFN)0x0;
+      pQuestData->sStateFunctions.pCallback[8] = (QUESTCALLBACKFN)0x0;
       pQuestSpecificDataA3Q5->nBirdItemCount++;
       pQuestSpecificDataA3Q5->bBirdDropEnabled = false;
       pQuestSpecificDataA3Q5->bBirdItemGiven = true;

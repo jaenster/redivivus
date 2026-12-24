@@ -434,7 +434,7 @@ BOOL __stdcall ActivateWindow(BOOL bActive);
 void __stdcall DrawHideTaskbarAppBars();
 double __stdcall GetPerformanceFrequency();
 double CalcGammaRamp();
-void __stdcall DrawSolidRect(RECT * pRect, BYTE nPaletteIndex);
+void __stdcall DrawSolidRect(RECT * prc, BYTE nPaletteIndex);
 void __stdcall DrawSolidSquare(POINT * pPoint, BYTE nSize, BYTE nPaletteIndex);
 void __stdcall DebugFillBackBuffer(int32_t nXpos, int32_t nYpos);
 int IncreaseScaleFactor();

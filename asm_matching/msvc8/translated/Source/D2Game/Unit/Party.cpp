@@ -13,6 +13,7 @@
 #include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Unit/Party.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
+#include "Source/D2Headers/D2OriginalModes.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -37,12 +38,12 @@ static_assert(sizeof(void*) != 4 || sizeof(::D2UnitPartyControlSubSub) == 0x8, "
 
 #ifndef RECON_FPTD_pfnPartyMemberFilter
 #define RECON_FPTD_pfnPartyMemberFilter
-typedef void (__fastcall *pfnPartyMemberFilter)(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pUserData);
+typedef void (__fastcall *pfnPartyMemberFilter)(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pUserData);
 #endif
 
 namespace D2Game { namespace UNIT { namespace Party {
 
-void __fastcall ChangeGoldForPlayer(D2UnitStrc * pUnit, eD2UnitStat eUnitStat, int32_t nGoldDifference) {
+void __fastcall ChangeGoldForPlayer(::UNIT * pUnit, eD2UnitStat eUnitStat, int32_t nGoldDifference) {
     if (!pUnit) {
       return;
     }
@@ -56,21 +57,21 @@ void __fastcall ChangeGoldForPlayer(D2UnitStrc * pUnit, eD2UnitStat eUnitStat, i
     if (UnitGetType(pUnit) == UNIT_PLAYER) {
       uint32_t nGoldLimit;
       switch (eUnitStat) {
-        case UNITSTAT_gold:
+        case STATS_GOLD:
           {
             nGoldLimit = D2Common::Units::GetInventoryGoldLimit(pUnit);
             if (nCurrentGold > (int)nGoldLimit) {
-              D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_gold, 0, 0);
+              D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_GOLD, 0, 0);
               return;
             }
 
             break;
           }
-        case UNITSTAT_goldbank:
+        case STATS_GOLDBANK:
           {
             nGoldLimit = D2Common::Units::GetStashGoldLimit(pUnit);
             if (nCurrentGold > (int)nGoldLimit) {
-              D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_goldbank, 0, 0);
+              D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_GOLDBANK, 0, 0);
               return;
             }
 
@@ -85,23 +86,23 @@ void __fastcall ChangeGoldForPlayer(D2UnitStrc * pUnit, eD2UnitStat eUnitStat, i
 // @sourcefile .\UNIT\Party.cpp
 // 1.14d mac: 00276659
 void __fastcall AllocPartyControl(::SGAMEDATA * pGame) {
-    D2UnitPartyControl* pPartyControl;
+    D2UnitPartyControl* pSystem;
     if (!pGame) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x18);
       exit(-1);
-    } else if (pGame->pPartyControl) {
+    } else if (pGame->hParty) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x19);
       exit(-1);
     } else {
-      pPartyControl = D2_NEW_POOL_AT(pGame->pMemoryPool, D2UnitPartyControl, ".\\UNIT\\Party.cpp", 0x1a);
-      if (!pPartyControl) {
+      pSystem = D2_NEW_POOL_AT(pGame->pMemoryPool, D2UnitPartyControl, ".\\UNIT\\Party.cpp", 0x1a);
+      if (!pSystem) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1b);
         exit(-1);
       }
 
-      memset(pPartyControl, 0, sizeof(*pPartyControl));
-      pPartyControl->nPartyId = 3;
-      pGame->pPartyControl = pPartyControl;
+      memset(pSystem, 0, sizeof(*pSystem));
+      pSystem->nPartyId = 3;
+      pGame->hParty = pSystem;
       return;
     }
 }
@@ -117,7 +118,7 @@ void __fastcall FreePartyControl(::SGAMEDATA * pGame) {
       exit(-1);
     }
 
-    D2UnitPartyControl* pPartyControl = pGame->pPartyControl;
+    D2UnitPartyControl* pPartyControl = pGame->hParty;
     if (!pPartyControl) {
       return;
     }
@@ -137,11 +138,11 @@ void __fastcall FreePartyControl(::SGAMEDATA * pGame) {
     }
 
     D2_FREE_POOL_AT(pGame->pMemoryPool, pPartyControl, ".\\UNIT\\Party.cpp", 0x47);
-    pGame->pPartyControl = 0;
+    pGame->hParty = 0;
 }
 
 static uint16_t sUpdateNextPartyId(::SGAMEDATA * pGame) {
-    D2UnitPartyControl* pPartyControl = pGame->pPartyControl;
+    D2UnitPartyControl* pPartyControl = pGame->hParty;
     uint16_t nPartyId = pPartyControl->nPartyId;
     if (nPartyId < 3) {
       nPartyId = 3;
@@ -170,42 +171,42 @@ static uint16_t sUpdateNextPartyId(::SGAMEDATA * pGame) {
 // @sourcefile .\UNIT\Party.cpp
 // 1.14d mac: 00276834
 int16_t __fastcall CreateParty(::SGAMEDATA * pGame) {
-    D2UnitPartyControlSub* pNewSub;
-    D2UnitPartyControl* pPartyCtrl = pGame->pPartyControl;
-    if (!pPartyCtrl) {
+    D2UnitPartyControlSub* pParty;
+    D2UnitPartyControl* pSystem = pGame->hParty;
+    if (!pSystem) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7f);
       exit(-1);
     } else {
       uint16_t nNewPartyId;
-      pNewSub = D2_NEW_POOL_AT(pGame->pMemoryPool, D2UnitPartyControlSub, ".\\UNIT\\Party.cpp", 0x80);
-      if (!pNewSub) {
+      pParty = D2_NEW_POOL_AT(pGame->pMemoryPool, D2UnitPartyControlSub, ".\\UNIT\\Party.cpp", 0x80);
+      if (!pParty) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x81);
         exit(-1);
       }
 
-      memset(pNewSub, 0, sizeof(*pNewSub));
+      memset(pParty, 0, sizeof(*pParty));
       nNewPartyId = sUpdateNextPartyId(pGame);
-      pNewSub->nPartyId = nNewPartyId;
-      pNewSub->pPrev = pPartyCtrl->pSub;
-      pPartyCtrl->pSub = pNewSub;
-      return pNewSub->nPartyId;
+      pParty->nPartyId = nNewPartyId;
+      pParty->pPrev = pSystem->pSub;
+      pSystem->pSub = pParty;
+      return pParty->nPartyId;
     }
 }
 
 // @sourcefile .\UNIT\Party.cpp
-static void __stdcall sFreePartyMembers(D2UnitPartyControlSub * pPartyControlSub, ::SGAMEDATA * pGame) {
+static void __stdcall sFreePartyMembers(D2UnitPartyControlSub * pParty, ::SGAMEDATA * pGame) {
     D2UnitPartyControlSubSub* pNextSubSub;
     D2UnitPartyControlSubSub* pSub;
-    if (!pPartyControlSub) {
+    if (!pParty) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x95);
       exit(-1);
     } else {
       {
-        D2UnitStrc* pMember;
-        pSub = pPartyControlSub->pSub;
+        ::UNIT* pMember;
+        pSub = pParty->pSub;
         while (true) {
           if (!pSub) {
-            D2_FREE_POOL_AT(pGame->pMemoryPool, pPartyControlSub, ".\\UNIT\\Party.cpp", 0xa5);
+            D2_FREE_POOL_AT(pGame->pMemoryPool, pParty, ".\\UNIT\\Party.cpp", 0xa5);
             return;
           }
 
@@ -227,17 +228,17 @@ static void __stdcall sFreePartyMembers(D2UnitPartyControlSub * pPartyControlSub
     }
 }
 
-// Removes a party sub-record matching nPartyId from the game's party control linked list and frees its members. Walks the pSub chain, unlinks the matching entry by patching the predecessor's pPrev pointer (or updating pPartyControl->pSub for the head), then calls sFreePartyMembers. Halts with an internal error if pPartyControl is null.
+// Removes a party sub-record matching nPartyId from the game's party control linked list and frees its members. Walks the pSub chain, unlinks the matching entry by patching the predecessor's pPrev pointer (or updating pSystem->pSub for the head), then calls sFreePartyMembers. Halts with an internal error if pSystem is null.
 // 1.14d mac: 00276929
 void __fastcall DisbandParty(::SGAMEDATA * pGame, int16_t nPartyId) {
-    D2UnitPartyControl* pPartyControl = pGame->pPartyControl;
+    D2UnitPartyControl* pSystem = pGame->hParty;
     D2UnitPartyControlSub* pPrevSub = nullptr;
-    if (!pPartyControl) {
+    if (!pSystem) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb4);
       exit(-1);
     }
 
-    D2UnitPartyControlSub* pFoundSub = pPartyControl->pSub;
+    D2UnitPartyControlSub* pFoundSub = pSystem->pSub;
     while (pFoundSub && pFoundSub->nPartyId != (uint16_t)nPartyId) {
       pPrevSub = pFoundSub;
       pFoundSub = pFoundSub->pPrev;
@@ -249,7 +250,7 @@ void __fastcall DisbandParty(::SGAMEDATA * pGame, int16_t nPartyId) {
     if (pPrevSub) {
       pPrevSub->pPrev = pFoundSub->pPrev;
     } else {
-      pPartyControl->pSub = pFoundSub->pPrev;
+      pSystem->pSub = pFoundSub->pPrev;
     }
 
     sFreePartyMembers(pFoundSub, pGame);
@@ -258,12 +259,12 @@ void __fastcall DisbandParty(::SGAMEDATA * pGame, int16_t nPartyId) {
 // 1.14d mac: 00276c1e
 static inline D2UnitPartyControlSub * sFindPartyControlSub(::SGAMEDATA * pGame, int16_t nPartyId) {
     short int* pnPartyId;
-    if (!pGame->pPartyControl) {
+    if (!pGame->hParty) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd2);
       exit(-1);
     }
 
-    for (D2UnitPartyControlSub* pSub = pGame->pPartyControl->pSub; pSub; pSub = pSub->pPrev) {
+    for (D2UnitPartyControlSub* pSub = pGame->hParty->pSub; pSub; pSub = pSub->pPrev) {
       if (pSub->nPartyId == (uint16_t)nPartyId) {
         return pSub;
       }
@@ -272,13 +273,13 @@ static inline D2UnitPartyControlSub * sFindPartyControlSub(::SGAMEDATA * pGame, 
     return nullptr;
 }
 
-static BOOL sCheckUnitGUIDInAllPartyControlSubs(int32_t nUnitGUID, D2UnitPartyControlSub * ppPartyControlSub) {
-    if (!ppPartyControlSub) {
+static BOOL sCheckUnitGUIDInAllPartyControlSubs(int32_t nUnitGUID, D2UnitPartyControlSub * pParty) {
+    if (!pParty) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe5);
       exit(-1);
     }
 
-    D2UnitPartyControlSubSub* pSubSub = ppPartyControlSub->pSub;
+    D2UnitPartyControlSubSub* pSubSub = pParty->pSub;
     while (true) {
       if (!pSubSub) {
         return 0;
@@ -296,37 +297,37 @@ static BOOL sCheckUnitGUIDInAllPartyControlSubs(int32_t nUnitGUID, D2UnitPartyCo
 // Adds a player unit to an existing party slot identified by nPartyId. Searches pGame->pPartyControl->pSub for the matching party, allocates a new D2UnitPartyControlSubSub node with the unit's GUID, prepends it to the party's member list, broadcasts 0x8D (AssignPlayerToParty), and clears hostile relations between the newcomer and all existing members. Returns 1 on success. Halts with an internal error if the party control, party slot, or unit is invalid.
 // @sourcefile .\UNIT\Party.cpp
 // 1.14d mac: 00276a7d
-int __fastcall AddUnitToParty(::SGAMEDATA * pGame, int16_t nPartyId, D2UnitStrc * pUnit) {
-    D2UnitPartyControlSubSub* pNewSubSub;
-    D2UnitStrc* pExistingMember;
-    D2UnitPartyControlSub* pFoundSub;
+int __fastcall AddUnitToParty(::SGAMEDATA * pGame, int16_t nPartyId, ::UNIT * pUnit) {
+    D2UnitPartyControlSubSub* pNode;
+    ::UNIT* pExistingMember;
+    D2UnitPartyControlSub* pParty;
     int32_t nUnitGUID;
     BOOL bAlreadyInParty;
-    pFoundSub = sFindPartyControlSub(pGame, nPartyId);
+    pParty = sFindPartyControlSub(pGame, nPartyId);
     if (!pUnit) {
       nUnitGUID = -1;
     } else {
       nUnitGUID = UnitGetId(pUnit);
     }
-    if (pFoundSub && pUnit && UnitGetType(pUnit) == UNIT_PLAYER) {
-      bAlreadyInParty = sCheckUnitGUIDInAllPartyControlSubs(nUnitGUID, pFoundSub);
+    if (pParty && pUnit && UnitGetType(pUnit) == UNIT_PLAYER) {
+      bAlreadyInParty = sCheckUnitGUIDInAllPartyControlSubs(nUnitGUID, pParty);
       if (bAlreadyInParty) {
         return 1;
       }
 
-      pNewSubSub = D2_NEW_POOL_AT(pGame->pMemoryPool, D2UnitPartyControlSubSub, ".\\UNIT\\Party.cpp", 0x108);
-      if (!pNewSubSub) {
+      pNode = D2_NEW_POOL_AT(pGame->pMemoryPool, D2UnitPartyControlSubSub, ".\\UNIT\\Party.cpp", 0x108);
+      if (!pNode) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x109);
         exit(-1);
       }
 
-      memset(pNewSubSub, 0, sizeof(*pNewSubSub));
-      pNewSubSub->nUnitGUID = nUnitGUID;
-      pNewSubSub->pNext = pFoundSub->pSub;
-      pFoundSub->pSub = pNewSubSub;
+      memset(pNode, 0, sizeof(*pNode));
+      pNode->nUnitGUID = nUnitGUID;
+      pNode->pNext = pParty->pSub;
+      pParty->pSub = pNode;
       GAME::SCmd::SendAssignPlayerToPartySender(pGame, pUnit);
-      for (pNewSubSub = pNewSubSub->pNext; pNewSubSub; pNewSubSub = pNewSubSub->pNext) {
-        pExistingMember = SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, pNewSubSub->nUnitGUID);
+      for (pNode = pNode->pNext; pNode; pNode = pNode->pNext) {
+        pExistingMember = SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, pNode->nUnitGUID);
         if (pExistingMember) {
           PLAYER::PlayerScreen::PartyScreenClearHostileRelation(pGame, pUnit, pExistingMember);
           PLAYER::PlayerScreen::PartyScreenClearHostileRelation(pGame, pExistingMember, pUnit);
@@ -336,7 +337,7 @@ int __fastcall AddUnitToParty(::SGAMEDATA * pGame, int16_t nPartyId, D2UnitStrc 
       return 1;
     }
 
-    if (!pFoundSub) {
+    if (!pParty) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfe);
       exit(-1);
     } else if (!pUnit || UnitGetType(pUnit) != UNIT_PLAYER) {
@@ -365,10 +366,10 @@ int32_t __fastcall CountPartyControlSubSize(::SGAMEDATA * pGame, int16_t nPartyI
     return nCount;
 }
 
-BOOL __fastcall CountAliveUnitsLevelSum(int32_t nContext, D2UnitStrc * pUnit, int * pLevelSum) {
+BOOL __fastcall CountAliveUnitsLevelSum(int32_t nContext, ::UNIT * pUnit, int * pLevelSum) {
     BOOL bIsDead = UnitIsDead(pUnit);
     if (!bIsDead) {
-      bIsDead = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
+      bIsDead = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_LEVEL, 0);
       *pLevelSum += bIsDead;
     }
 
@@ -376,7 +377,7 @@ BOOL __fastcall CountAliveUnitsLevelSum(int32_t nContext, D2UnitStrc * pUnit, in
 }
 
 // 1.14d mac: 00276f8c
-void __fastcall CountLivingUnitsCallback(int32_t * pContext, D2UnitStrc * pUnit, int * pCount) {
+void __fastcall CountLivingUnitsCallback(int32_t * pContext, ::UNIT * pUnit, int * pCount) {
     if (!pUnit) {
       return;
     }
@@ -390,14 +391,14 @@ void __fastcall CountLivingUnitsCallback(int32_t * pContext, D2UnitStrc * pUnit,
 }
 
 // 1.14d mac: 00276faf
-void __fastcall ExecuteFuncForEveryPartyMember(::SGAMEDATA * pGame, uint16_t nPartyId, ::fpPartyMemberFunction fpFunction, void * pArgs) {
-    D2UnitStrc* pUnit;
+void __fastcall ExecuteFuncForEveryPartyMember(::SGAMEDATA * pGame, uint16_t wPartyId, ::fpPartyMemberFunction fpFunction, void * pArgs) {
+    ::UNIT* pUnit;
     D2UnitPartyControlSubSub* pSubSub;
-    D2UnitPartyControlSub* pFoundSub = sFindPartyControlSub(pGame, nPartyId);
+    D2UnitPartyControlSub* pFoundSub = sFindPartyControlSub(pGame, wPartyId);
     if (!pFoundSub) {
       return;
     }
-    if (nPartyId == 0xffff) {
+    if (wPartyId == 0xffff) {
       return;
     }
 
@@ -411,11 +412,11 @@ void __fastcall ExecuteFuncForEveryPartyMember(::SGAMEDATA * pGame, uint16_t nPa
 
 // Calls fpFilter(pGame, pMember, pDataForFunction) once for each party member of pUnit that is in the same level. Looks up pUnit's room and level ID, resolves its party ID, then iterates the party's sub-sub list; for each member found in the unit table whose room maps to the same level ID, invokes the filter callback. Also calls the callback (once, with pUnit itself) if pUnit has no room or no party, acting as a fallback. The callback is __fastcall(pGame@ECX, pUnit@EDX, pUserData@stack) - all three known implementations end in RET 0x4 - and its return value is discarded.
 // 1.14d mac: 00276e8e
-void __fastcall IteratePartyMembersInSameLevel(::SGAMEDATA * pGame, D2UnitStrc * pUnit, pfnPartyMemberFilter pfnCallback, void * pArgs) {
-    D2RoomStrc* pOtherRoom;
+void __fastcall IteratePartyMembersInSameLevel(::SGAMEDATA * pGame, ::UNIT * pUnit, pfnPartyMemberFilter pfnCallback, void * pArgs) {
+    ROOM* pOtherRoom;
     eD2LevelId eOtherLevelId;
     D2UnitPartyControlSubSub* pSubSub;
-    D2RoomStrc* pRoom1 = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom1 = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom1) {
       (*pfnCallback)(pGame, pUnit, pArgs);
       return;
@@ -434,7 +435,7 @@ void __fastcall IteratePartyMembersInSameLevel(::SGAMEDATA * pGame, D2UnitStrc *
     }
 
     for (pSubSub = pControl->pSub; pSubSub; pSubSub = pSubSub->pNext) {
-      D2UnitStrc* pOtherUnit;
+      ::UNIT* pOtherUnit;
       pOtherUnit = SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, pSubSub->nUnitGUID);
       if (pOtherUnit) {
         pOtherRoom = D2Common::Units::UnitGetRoom(pOtherUnit);
@@ -449,9 +450,9 @@ void __fastcall IteratePartyMembersInSameLevel(::SGAMEDATA * pGame, D2UnitStrc *
 }
 
 // 1.14d mac: 002772a8
-static inline void __stdcall sGoldCalculations(D2UnitStrc * pUnit, int * pnGoldAccepted, int * pnGoldOverflow, int32_t nGoldAmount) {
+static inline void __stdcall sGoldCalculations(::UNIT * pUnit, int * pnGoldAccepted, int * pnGoldOverflow, int32_t nGoldAmount) {
     uint32_t nGoldLimit = D2Common::Units::GetInventoryGoldLimit(pUnit);
-    int nCurrentGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_gold, 0);
+    int nCurrentGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0);
     *pnGoldOverflow = 0;
     *pnGoldAccepted = nGoldAmount;
     if (nCurrentGold + nGoldAmount > (int)nGoldLimit) {
@@ -462,9 +463,9 @@ static inline void __stdcall sGoldCalculations(D2UnitStrc * pUnit, int * pnGoldA
 
 // @sourcefile .\UNIT\Party.cpp
 // 1.14d mac: 002772fc
-void __fastcall BroadcastAutomapAllyPartyInfo(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void __fastcall BroadcastAutomapAllyPartyInfo(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     D2UnitPartyControlSubSub* pSubSub;
-    D2ClientStrc* pClient = SUnit::UnitGetClient(pUnit, ".\\UNIT\\Party.cpp", 0x24f);
+    SCLIENT* pClient = SUnit::UnitGetClientDebug(pUnit, ".\\UNIT\\Party.cpp", 0x24f);
     uint16_t nPartyId = SUnit::GetPartyId(pUnit);
     if (nPartyId == 0xffff) {
       return;
@@ -476,7 +477,7 @@ void __fastcall BroadcastAutomapAllyPartyInfo(::SGAMEDATA * pGame, D2UnitStrc * 
     }
 
     for (pSubSub = pPartySub->pSub; pSubSub; pSubSub = pSubSub->pNext) {
-      D2UnitStrc* pAllyUnit;
+      ::UNIT* pAllyUnit;
       pAllyUnit = SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, pSubSub->nUnitGUID);
       if (pAllyUnit && pAllyUnit != pUnit) {
         GAME::SCmd::SendAllyPartyInfo0x90PartyAutoMapInfo(pClient, pAllyUnit);
@@ -484,20 +485,20 @@ void __fastcall BroadcastAutomapAllyPartyInfo(::SGAMEDATA * pGame, D2UnitStrc * 
     }
 }
 
-// Returns the party ID for a player unit by searching the game's party control table. Resolves the search GUID from the unit (or its cursor item if pInventory is set), then walks all party sub-records and their member lists looking for a GUID match. Returns the matching nPartyId, or -1 if the unit is a player with no party. Halts if pUnit is null or not a player type.
+// Returns the party ID for a player unit by searching the game's party control table. Resolves the search GUID from the unit (or its cursor item if pInventory is set), then walks all party sub-records and their member lists looking for a GUID match. Returns the matching nPartyId, or -1 if the unit is a player with no party. Halts if pPlayer is null or not a player type.
 // 1.14d mac: 00276da8
-int16_t __fastcall GetPartyIdFromUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+int16_t __fastcall GetPartyIdFromUnit(::SGAMEDATA * pGame, ::UNIT * pPlayer) {
     int nSearchGUID;
     D2UnitPartyControlSubSub* pSubSub;
-    if (!pUnit) {
+    if (!pPlayer) {
       nSearchGUID = -1;
     } else {
-      nSearchGUID = UnitGetId(pUnit);
+      nSearchGUID = UnitGetId(pPlayer);
     }
-    if (pUnit->pInventory) {
-      nSearchGUID = D2Common::INVENTORY::Inventory::GetOwnerGUID(pUnit->pInventory);
+    if (pPlayer->pInventory) {
+      nSearchGUID = D2Common::INVENTORY::Inventory::INVENTORYGetLinkUnitId(pPlayer->pInventory);
     }
-    if (UnitGetType(pUnit) != UNIT_PLAYER) {
+    if (UnitGetType(pPlayer) != UNIT_PLAYER) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x27b);
       exit(-1);
     }
@@ -508,11 +509,11 @@ int16_t __fastcall GetPartyIdFromUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x27c);
         exit(-1);
       }
-      if (!pGame->pPartyControl) {
+      if (!pGame->hParty) {
         return -1;
       }
 
-      for (pSub = pGame->pPartyControl->pSub; pSub; pSub = pSub->pPrev) {
+      for (pSub = pGame->hParty->pSub; pSub; pSub = pSub->pPrev) {
         for (pSubSub = pSub->pSub; pSubSub; pSubSub = pSubSub->pNext) {
           if (pSubSub->nUnitGUID == nSearchGUID) {
             return pSub->nPartyId;
@@ -529,39 +530,39 @@ using ::D2Common::Units::GetGUIDInline;
 // Removes a player unit from its current party. Looks up the unit's party ID, finds the D2UnitPartyControlSub, then walks the linked list of D2UnitPartyControlSubSub entries to find and unlink the matching GUID node. Broadcasts updated party info to all players via SendAllPlayersPartyInfo and sends packet 0x8D (AssignPlayerToParty) to notify the client. Frees the node from the server memory pool. If the party drops below 2 members, calls DisbandParty. Halts on null-unit or missing party sub (error lines 0x130/0x138).
 // @sourcefile .\UNIT\Party.cpp
 // 1.14d mac: 00276c75
-void __fastcall RemoveUnitFromParty(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void __fastcall RemoveUnitFromParty(::SGAMEDATA * pGame, ::UNIT * pPlayer) {
     uint16_t nPartyId;
-    D2UnitPartyControlSub* pPartySub;
+    D2UnitPartyControlSub* pParty;
     int nUnitGUID;
     D2UnitPartyControlSubSub* pSubSub;
     D2UnitPartyControlSubSub* pPrevSubSub = 0;
-    nUnitGUID = GetGUIDInline(pUnit);
-    if (GetType(pUnit) != UNIT_PLAYER) {
+    nUnitGUID = GetGUIDInline(pPlayer);
+    if (GetType(pPlayer) != UNIT_PLAYER) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x130);
       exit(-1);
     }
 
-    nPartyId = GetPartyIdFromUnit(pGame, pUnit);
+    nPartyId = GetPartyIdFromUnit(pGame, pPlayer);
     if (nPartyId == 0xffff) {
       return;
     }
 
-    pPartySub = sFindPartyControlSub(pGame, nPartyId);
-    if (!pPartySub) {
+    pParty = sFindPartyControlSub(pGame, nPartyId);
+    if (!pParty) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x138);
       exit(-1);
     }
 
-    for (pSubSub = pPartySub->pSub; pSubSub; pSubSub = pSubSub->pNext) {
+    for (pSubSub = pParty->pSub; pSubSub; pSubSub = pSubSub->pNext) {
       if (pSubSub->nUnitGUID == nUnitGUID) {
         if (pPrevSubSub) {
           pPrevSubSub->pNext = pSubSub->pNext;
         } else {
-          pPartySub->pSub = pSubSub->pNext;
+          pParty->pSub = pSubSub->pNext;
         }
 
-        PLAYER::PlayerScreen::SendAllPlayersPartyInfo(pGame, pUnit);
-        GAME::SCmd::SendPlayerParty(pUnit, pUnit);
+        PLAYER::PlayerScreen::SendAllPlayersPartyInfo(pGame, pPlayer);
+        GAME::SCmd::SendPlayerParty(pPlayer, pPlayer);
         D2_FREE_POOL_AT(pGame->pMemoryPool, pSubSub, ".\\UNIT\\Party.cpp", 0x148);
         break;
       }
@@ -576,12 +577,12 @@ void __fastcall RemoveUnitFromParty(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     DisbandParty(pGame, nPartyId);
 }
 
-uint32_t __fastcall GetPartiedUnitsLevelSum(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+uint32_t __fastcall GetPartiedUnitsLevelSum(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     uint32_t nLevelSum = 0;
     uint16_t nPartyId = SUnit::GetPartyId(pUnit);
     if (nPartyId == 0xffff) {
       uint32_t nLevel;
-      nLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_level, 0);
+      nLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_LEVEL, 0);
       return nLevel;
     }
 
@@ -590,7 +591,7 @@ uint32_t __fastcall GetPartiedUnitsLevelSum(::SGAMEDATA * pGame, D2UnitStrc * pU
 }
 
 // 1.14d mac: 00276f4e
-D2_INLINE uint32_t __fastcall GetLivingPartyMemberCountInSameLevel(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+D2_INLINE uint32_t __fastcall GetLivingPartyMemberCountInSameLevel(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     DWORD dwCount = 0;
     IteratePartyMembersInSameLevel(pGame, pUnit, (pfnPartyMemberFilter)CountLivingUnitsCallback, &dwCount);
     return dwCount;
@@ -598,13 +599,13 @@ D2_INLINE uint32_t __fastcall GetLivingPartyMemberCountInSameLevel(::SGAMEDATA *
 
 // Distributes a gold amount among party members in the same level, respecting each member's carry limit. If fewer than 2 alive party members are present, all gold goes to the source player. Otherwise, divides nAmount evenly among alive same-level members (via GoldCalculations/ChangeGoldForPlayer), then grants the remainder to the source player. Returns the amount that could not be deposited due to carry limits.
 // 1.14d mac: 00277016
-DWORD __fastcall SplitGoldToPartyMembers(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nAmount) {
+DWORD __fastcall SplitGoldToPartyMembers(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nAmount) {
     const uint32_t nLivingMembers = GetLivingPartyMemberCountInSameLevel(pGame, pUnit);
     int nGoldAccepted;
     int nGoldOverflow;
     if ((int)nLivingMembers <= 1) {
       sGoldCalculations(pUnit, &nGoldAccepted, &nGoldOverflow, nAmount);
-      ChangeGoldForPlayerInline(pUnit, UNITSTAT_gold, nGoldAccepted);
+      ChangeGoldForPlayerInline(pUnit, STATS_GOLD, nGoldAccepted);
       return nGoldOverflow;
     }
 
@@ -612,28 +613,28 @@ DWORD __fastcall SplitGoldToPartyMembers(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     D2UnitPartyControlSub* pParty = sFindPartyControlSub(pGame, nPartyId);
     if (!pParty) {
       sGoldCalculations(pUnit, &nGoldAccepted, &nGoldOverflow, nAmount);
-      ChangeGoldForPlayer(pUnit, UNITSTAT_gold, nGoldAccepted);
+      ChangeGoldForPlayer(pUnit, STATS_GOLD, nGoldAccepted);
       return nGoldOverflow;
     }
 
     const int nShare = nAmount / (int)nLivingMembers;
     const eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(D2Common::Units::UnitGetRoom(pUnit));
     for (D2UnitPartyControlSubSub* pMember = pParty->pSub; pMember; pMember = pMember->pNext) {
-      D2UnitStrc* pPartyMember = SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, pMember->nUnitGUID);
+      ::UNIT* pPartyMember = SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, pMember->nUnitGUID);
       if (pPartyMember && pPartyMember != pUnit) {
-        D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pPartyMember);
-        if (pRoom && D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom) == eLevelId && D2Common::Units::GetAnimMode(pUnit) != Death && D2Common::Units::GetAnimMode(pUnit) != eD2PlayerAnimMode_ns::Dead) {
+        ROOM* pRoom = D2Common::Units::UnitGetRoom(pPartyMember);
+        if (pRoom && D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom) == eLevelId && D2Common::Units::GetAnimMode(pUnit) != PMODE_DEATH && D2Common::Units::GetAnimMode(pUnit) != PMODE_DEAD) {
           nGoldAccepted = 0;
           nGoldOverflow = 0;
           sGoldCalculations(pPartyMember, &nGoldAccepted, &nGoldOverflow, nShare);
-          ChangeGoldForPlayer(pPartyMember, UNITSTAT_gold, nGoldAccepted);
+          ChangeGoldForPlayer(pPartyMember, STATS_GOLD, nGoldAccepted);
           nAmount += nGoldOverflow - nShare;
         }
       }
     }
 
     sGoldCalculations(pUnit, &nGoldAccepted, &nGoldOverflow, nAmount);
-    ChangeGoldForPlayer(pUnit, UNITSTAT_gold, nGoldAccepted);
+    ChangeGoldForPlayer(pUnit, STATS_GOLD, nGoldAccepted);
     return nGoldOverflow;
 }
 

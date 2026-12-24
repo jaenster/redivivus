@@ -41,7 +41,7 @@ int __stdcall GetOrLoadSprite(D2GfxDataStrc * pGfxData, int32_t bCheckOnly, int3
     if (!pGfxData || !pGfxData->pDC6) {
         return 0;
     }
-    pGfxData->pDC6Block = D2CMP::SRC::CelCmp::GetDC6BlockFromGfxData(pGfxData);
+    pGfxData->hCel = D2CMP::SRC::CelCmp::GetDC6BlockFromGfxData(pGfxData);
     return 1;
 }
 BOOL __stdcall AllocEntry(D2TileLibraryEntryStrc * pTile, uint32_t dwFlags, uint32_t dwReserved) {
@@ -53,7 +53,7 @@ BOOL __stdcall AllocEntry(D2TileLibraryEntryStrc * pTile, uint32_t dwFlags, uint
 } // namespace D2CMP::SRC::SpriteCache
 
 namespace D2Hell {
-int32_t D2MemFindLowestSetBit(uint32_t dwMask) {
+int32_t GetFirstBit(uint32_t dwMask) {
     return dwMask ? __builtin_ctz(dwMask) : -1;
 }
 } // namespace D2Hell
@@ -158,8 +158,8 @@ UNI_TEST_UNREACHED(UniTestUnreached11, "_ZN5D2Win3Src9D2WinFont20SetAndReturnLas
 UNI_TEST_UNREACHED(UniTestUnreached12, "_ZN5D2Win3Src9D2WinFont17D2WinFontDrawTextEPtiiii")
 UNI_TEST_UNREACHED(UniTestUnreached13, "_ZN5Storm6Source4SBMP15SBmpDecodeImageEiPvjS2_PhiPjS4_S4_")
 UNI_TEST_UNREACHED(UniTestUnreached14, "_ZN5Storm6Source4SMem8SMemFreeEPvPcij")
-UNI_TEST_UNREACHED(UniTestUnreached16, "_ZN5Storm6Source5SFile15SFileLoadFileExEP13D2ArchiveStrcPcPPvPjjjP11_OVERLAPPED")
-UNI_TEST_UNREACHED(UniTestUnreached17, "_ZN5Storm6Source5SFile15SFileOpenFileExEP13D2ArchiveStrcPcjPPv")
+UNI_TEST_UNREACHED(UniTestUnreached16, "_ZN5Storm6Source5SFile15SFileLoadFileExEP10ARCHIVERECPcPPvPjjjP11_OVERLAPPED")
+UNI_TEST_UNREACHED(UniTestUnreached17, "_ZN5Storm6Source5SFile15SFileOpenFileExEP10ARCHIVERECPcjPPv")
 UNI_TEST_UNREACHED(UniTestUnreached18, "_ZN6D2Hell13D2MemCopyRowsEPcPhiiij")
 UNI_TEST_UNREACHED(UniTestUnreached19, "_ZN6D2Lang7Unicode6UNISYS24StringConvertCharToWcharEPtPci")
 UNI_TEST_UNREACHED(UniTestUnreached20, "_ZN6TSListI9TCELENTRY9TSGetLinkIS0_EE5ClearEv")
@@ -285,7 +285,7 @@ static DC6 * WidenDc6(const uint8_t * pFile, size_t nFileSize) {
     }
     DC6 * pDc6 = (DC6 *)calloc(1, nAlloc);
     pDc6->nVersion = (int)ReadLe32(pFile + 0x00);
-    pDc6->nFlags = (int)ReadLe32(pFile + 0x04);
+    pDc6->dwFlags = (int)ReadLe32(pFile + 0x04);
     pDc6->nFormat = (int)ReadLe32(pFile + 0x08);
     pDc6->nDirections = (int)nDirections;
     pDc6->nFrames = (int)nFrames;
@@ -300,20 +300,20 @@ static DC6 * WidenDc6(const uint8_t * pFile, size_t nFileSize) {
         pBlock->nOffsetY = (int)ReadLe32(pSrc + 0x10);
         pBlock->nAllocSize = (int)ReadLe32(pSrc + 0x14);
         pBlock->nNextBlock = 0;
-        pBlock->nLength = (int)ReadLe32(pSrc + 0x1c);
-        memcpy(pBlock->data, pSrc + kDc6FileBlockHeader, (size_t)pBlock->nLength + kDc6FileTerminator);
+        pBlock->dwControlSize = (int)ReadLe32(pSrc + 0x1c);
+        memcpy(pBlock->bControlData, pSrc + kDc6FileBlockHeader, (size_t)pBlock->dwControlSize + kDc6FileTerminator);
         pDc6->pBlocks[i] = pBlock;
-        pCursor += sizeof(DC6Block) + (size_t)pBlock->nLength + kDc6FileTerminator;
+        pCursor += sizeof(DC6Block) + (size_t)pBlock->dwControlSize + kDc6FileTerminator;
     }
     // The renderers draw flags-1 (relocated) images of version 6 without raw data.
-    pDc6->nFlags &= ~4;
+    pDc6->dwFlags &= ~4;
     return pDc6;
 }
 
 // The frame decoded independently into pDest (pitch nPitch) with its bottom-left at (nX, nY).
 static void DecodeFrame(const DC6Block * pBlock, uint8_t * pDest, int nPitch, int nX, int nY, int nHeight) {
-    const uint8_t * p = (const uint8_t *)pBlock->data;
-    const uint8_t * pEnd = p + pBlock->nLength;
+    const uint8_t * p = (const uint8_t *)pBlock->bControlData;
+    const uint8_t * pEnd = p + pBlock->dwControlSize;
     int nCol = 0;
     int nRow = nY;
     int nStep = (pBlock->nFlip & 1) ? 1 : -1;

@@ -11,6 +11,7 @@
 #include "Source/D2Common/D2DynamicPathStrc.h"
 #include "Source/D2Common/DataTbls/ItemStats.h"
 #include "Source/D2Game/Monster/Ai/BloodRaven.h"
+#include "Source/D2Headers/D2OriginalModes.h"
 
 using namespace d2game_monai2;
 using d2game_units::UnitScope;
@@ -37,7 +38,7 @@ struct AiKeep {
     }
 };
 
-POINT Target(D2UnitStrc * p) {
+POINT Target(UNIT * p) {
     POINT t;
     t.x = p->pPath.pDynamicPath->tTargetCoord.nX;
     t.y = p->pPath.pDynamicPath->tTargetCoord.nY;
@@ -53,7 +54,7 @@ TEST_CASE("units4: the AI command ring adds, steps, finds and frees commands") {
     UnitScope tScope;
     Field f(0, "U4AiCmd");
     REQUIRE(f.Ok());
-    D2UnitStrc * p = f.Spawn(kFallen, 4, 0, 0x4501);
+    UNIT * p = f.Spawn(kFallen, 4, 0, 0x4501);
     REQUIRE(p != nullptr);
     D2AiGeneralStrc * pAi = AiOf(p);
     REQUIRE(pAi != nullptr);
@@ -129,7 +130,7 @@ TEST_CASE("units4: AI arguments 1 to 3 map to nArgs, others read 0") {
     UnitScope tScope;
     Field f(0, "U4AiArg");
     REQUIRE(f.Ok());
-    D2UnitStrc * p = f.Spawn(kFallen, 4, 0, 0x4502);
+    UNIT * p = f.Spawn(kFallen, 4, 0, 0x4502);
     REQUIRE(p != nullptr);
     D2AiGeneralStrc * pAi = AiOf(p);
     AiKeep tKeep(pAi);
@@ -156,9 +157,9 @@ TEST_CASE("units4: a boss's minion list releases its minions' owner links") {
     Field f(0, "U4AiMin");
     REQUIRE(f.Ok());
     ::SGAMEDATA * pGame = f.Game();
-    D2UnitStrc * pBoss = f.Spawn(kFallen, 4, 0, 0x4503);
-    D2UnitStrc * pM1 = f.Spawn(kFallen, 4, 2, 0x4504);
-    D2UnitStrc * pM2 = f.Spawn(kFallen, 4, -2, 0x4505);
+    UNIT * pBoss = f.Spawn(kFallen, 4, 0, 0x4503);
+    UNIT * pM1 = f.Spawn(kFallen, 4, 2, 0x4504);
+    UNIT * pM2 = f.Spawn(kFallen, 4, -2, 0x4505);
     REQUIRE(pBoss != nullptr);
     REQUIRE(pM1 != nullptr);
     REQUIRE(pM2 != nullptr);
@@ -166,19 +167,19 @@ TEST_CASE("units4: a boss's minion list releases its minions' owner links") {
     D2AiGeneralStrc * pAi1 = AiOf(pM1);
     D2AiGeneralStrc * pAi2 = AiOf(pM2);
     // A spawned fallen may already lead its group: its list is set aside and put back.
-    D2MonsterDataMinionList * pSavedList = pBossAi->pMinionList;
-    pBossAi->pMinionList = nullptr;
+    D2MonsterDataMinionList * pSavedList = pBossAi->ptParty;
+    pBossAi->ptParty = nullptr;
     struct ListBack {
         D2AiGeneralStrc * p;
         D2MonsterDataMinionList * pList;
-        ~ListBack() { p->pMinionList = pList; }
+        ~ListBack() { p->ptParty = pList; }
     } tListBack{pBossAi, pSavedList};
     AiKeep k0(pBossAi);
     AiKeep k1(pAi1);
     AiKeep k2(pAi2);
     // The boss owns itself (what FreeAiOfMinionsLessSafe requires) and both minions point at it.
     for (D2AiGeneralStrc * pAi : {pBossAi, pAi1, pAi2}) {
-        pAi->nOwnerGUIDEx = (int)pBoss->nUnitGUID;
+        pAi->nOwnerGUIDEx = (int)pBoss->dwId;
         pAi->eOwnerTypeEx = UNIT_MONSTER;
         pAi->pGame = pGame;
     }
@@ -186,7 +187,7 @@ TEST_CASE("units4: a boss's minion list releases its minions' owner links") {
     uint32_t nOwner = 0;
     int eType = -1;
     AiG::GetOwnerData(pM1, &nOwner, &eType);
-    CHECK(nOwner == pBoss->nUnitGUID);
+    CHECK(nOwner == pBoss->dwId);
     CHECK(eType == UNIT_MONSTER);
     // A player has no owner: -1.
     AiG::GetOwnerData(f.Player(), &nOwner, &eType);
@@ -195,28 +196,28 @@ TEST_CASE("units4: a boss's minion list releases its minions' owner links") {
     // AddMinionToList puts each new minion at the head.
     AiG::AddMinionToList(pGame, pBoss, pM1);
     AiG::AddMinionToList(pGame, pBoss, pM2);
-    REQUIRE(pBossAi->pMinionList != nullptr);
-    CHECK(V(pBossAi->pMinionList->nMinionGUID) == (int)pM2->nUnitGUID);
-    REQUIRE(pBossAi->pMinionList->pNext != nullptr);
-    CHECK(V(pBossAi->pMinionList->pNext->nMinionGUID) == (int)pM1->nUnitGUID);
+    REQUIRE(pBossAi->ptParty != nullptr);
+    CHECK(V(pBossAi->ptParty->nMinionGUID) == (int)pM2->dwId);
+    REQUIRE(pBossAi->ptParty->pNext != nullptr);
+    CHECK(V(pBossAi->ptParty->pNext->nMinionGUID) == (int)pM1->dwId);
 
     // FreeAiOfMinions (on a minion) unlinks that minion's node and clears its owner (-1, monster).
     AiG::FreeAiOfMinions(pM2);
     CHECK(V(pAi2->nOwnerGUIDEx) == -1);
-    REQUIRE(pBossAi->pMinionList != nullptr);
-    CHECK(V(pBossAi->pMinionList->nMinionGUID) == (int)pM1->nUnitGUID);
-    CHECK(pBossAi->pMinionList->pNext == nullptr);
+    REQUIRE(pBossAi->ptParty != nullptr);
+    CHECK(V(pBossAi->ptParty->nMinionGUID) == (int)pM1->dwId);
+    CHECK(pBossAi->ptParty->pNext == nullptr);
 
     // FreeAiOfMinionsLessSafe on a minion (its owner is not itself) does nothing.
     AiG::FreeAiOfMinionsLessSafe(pM1);
-    CHECK(pBossAi->pMinionList != nullptr);
+    CHECK(pBossAi->ptParty != nullptr);
     // On the boss: every node freed, each minion's owner cleared.
     AiG::AddMinionToList(pGame, pBoss, pM2);
     AiG::FreeAiOfMinionsLessSafe(pBoss);
-    CHECK(pBossAi->pMinionList == nullptr);
+    CHECK(pBossAi->ptParty == nullptr);
     CHECK(V(pAi1->nOwnerGUIDEx) == -1);
     CHECK(V(pAi2->nOwnerGUIDEx) == -1);
-    CHECK(V(pAi1->eOwnerTypeEx) == (eD2UnitType)UNIT_MONSTER);
+    CHECK(V(pAi1->eOwnerTypeEx) == (UNIT_TYPE)UNIT_MONSTER);
 }
 
 TEST_CASE("units4: CommandWalkAwayFromUnit walks the monster away from the unit on both axes") {
@@ -224,7 +225,7 @@ TEST_CASE("units4: CommandWalkAwayFromUnit walks the monster away from the unit 
     UnitScope tScope;
     Field f(0, "U4AiFlee");
     REQUIRE(f.Ok());
-    D2UnitStrc * p = f.Spawn(kFallen, 3, 3, 0x4506);
+    UNIT * p = f.Spawn(kFallen, 3, 3, 0x4506);
     REQUIRE(p != nullptr);
     const POINT tMon = Coords(p);
     const POINT tPl = Coords(f.Player());
@@ -234,7 +235,7 @@ TEST_CASE("units4: CommandWalkAwayFromUnit walks the monster away from the unit 
     // (StartMonsterMove with mode 2). The path stores where it can get to on that line, so the
     // target lies on the away side of the monster on both axes, at most the distance off.
     AI::CommandWalkAwayFromUnit(f.Game(), p, f.Player(), 6);
-    CHECK(Mode(p) == (uint32_t)Walk);
+    CHECK(Mode(p) == (uint32_t)MMODE_WALK);
     const POINT t = Target(p);
     const int nSx = tMon.x > tPl.x ? 1 : -1;
     const int nSy = tMon.y > tPl.y ? 1 : -1;
@@ -249,22 +250,22 @@ TEST_CASE("units4: CommandMoveToCoordsRetry runs, or walks while decrepified") {
     UnitScope tScope;
     Field f(0, "U4AiMove");
     REQUIRE(f.Ok());
-    D2UnitStrc * p = f.Spawn(kFallen, 4, 0, 0x4507);
+    UNIT * p = f.Spawn(kFallen, 4, 0, 0x4507);
     REQUIRE(p != nullptr);
     const POINT tMon = Coords(p);
     // A free target a few subtiles off: the move starts in Run (15) and aims at the target.
     CHECK(AI::CommandMoveToCoordsRetry(f.Game(), p, tMon.x, tMon.y + 3) != 0);
-    CHECK(Mode(p) == (uint32_t)eD2MonsterAnimMode_ns::Run);
+    CHECK(Mode(p) == (uint32_t)MMODE_RUN);
     // The path may stop short of the exact cell when another unit stands near it.
     CHECK(Target(p).y > tMon.y);
     CHECK(Target(p).y <= tMon.y + 3);
     // Decrepify makes it a Walk (ResetEngagedCombatAndStats, mode 2).
-    D2Common::DATATBLS::ItemStats::SetState(p, STATE_decrepify, 1);
+    D2Common::DATATBLS::ItemStats::SetState(p, UNIT_STATE_DECREPIFY, 1);
     CHECK(AI::CommandMoveToCoordsRetry(f.Game(), p, tMon.x, tMon.y - 3) != 0);
-    CHECK(Mode(p) == (uint32_t)Walk);
+    CHECK(Mode(p) == (uint32_t)MMODE_WALK);
     CHECK(AI::CommandMoveToCoords(f.Game(), p, tMon.x + 2, tMon.y) != 0);
-    CHECK(Mode(p) == (uint32_t)Walk);
-    D2Common::DATATBLS::ItemStats::SetState(p, STATE_decrepify, 0);
+    CHECK(Mode(p) == (uint32_t)MMODE_WALK);
+    D2Common::DATATBLS::ItemStats::SetState(p, UNIT_STATE_DECREPIFY, 0);
 }
 
 TEST_CASE("units4: Blood Raven's random move ends one radius off the target on one axis") {
@@ -272,7 +273,7 @@ TEST_CASE("units4: Blood Raven's random move ends one radius off the target on o
     UnitScope tScope;
     Field f(0, "U4AiRaven");
     REQUIRE(f.Ok());
-    D2UnitStrc * p = f.Spawn(kFallen, 5, 0, 0x4508);
+    UNIT * p = f.Spawn(kFallen, 5, 0, 0x4508);
     REQUIRE(p != nullptr);
     const POINT tPl = Coords(f.Player());
     // MoveRandomNearTarget: one axis offset is exactly the radius, the other a roll below it,
@@ -285,7 +286,7 @@ TEST_CASE("units4: Blood Raven's random move ends one radius off the target on o
         if (!AI::BloodRaven::MoveRandomNearTarget(f.Game(), p, f.Player(), 4)) {
             continue;
         }
-        CHECK(Mode(p) == (uint32_t)eD2MonsterAnimMode_ns::Run);
+        CHECK(Mode(p) == (uint32_t)MMODE_RUN);
         const POINT t = Target(p);
         const int dx = t.x > tPl.x ? t.x - tPl.x : tPl.x - t.x;
         const int dy = t.y > tPl.y ? t.y - tPl.y : tPl.y - t.y;
@@ -301,8 +302,8 @@ TEST_CASE("units4: GetAliveKillerUnit returns a living player killer and drops a
     UnitScope tScope;
     Field f(0, "U4AiKill");
     REQUIRE(f.Ok());
-    D2UnitStrc * p = f.Spawn(kFallen, 4, 0, 0x4509);
-    D2UnitStrc * q = f.Spawn(kFallen, 4, 2, 0x450a);
+    UNIT * p = f.Spawn(kFallen, 4, 0, 0x4509);
+    UNIT * q = f.Spawn(kFallen, 4, 2, 0x450a);
     REQUIRE(p != nullptr);
     REQUIRE(q != nullptr);
     const uint32_t nFlags = p->eUnitFlagsEx;
@@ -311,11 +312,11 @@ TEST_CASE("units4: GetAliveKillerUnit returns a living player killer and drops a
     CHECK(AI::GetAliveKillerUnit(f.Game(), p) == nullptr);
     p->eUnitFlagsEx |= UNITFLAGEX_STORELASTATTACKER;
     p->eKillerType = UNIT_PLAYER;
-    p->nKillerGUID = f.Player()->nUnitGUID;
+    p->nKillerGUID = f.Player()->dwId;
     CHECK(AI::GetAliveKillerUnit(f.Game(), p) == f.Player());
     // Another monster of the same side cannot be attacked (CheckIfCanAttackTarget): null.
     p->eKillerType = UNIT_MONSTER;
-    p->nKillerGUID = q->nUnitGUID;
+    p->nKillerGUID = q->dwId;
     CHECK(AI::GetAliveKillerUnit(f.Game(), p) == nullptr);
     p->eUnitFlagsEx = nFlags;
 }

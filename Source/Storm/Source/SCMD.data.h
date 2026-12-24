@@ -16,5 +16,5 @@
 // Forward declarations
 struct StormLinkedListStrc;
 
-extern StormLinkedListStrc gStormCmdListHeadBackslash;
-extern StormLinkedListStrc gStormCmdListHeadSlash;
+extern StormLinkedListStrc s_arglist;
+extern StormLinkedListStrc s_flaglist;

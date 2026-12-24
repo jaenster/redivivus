@@ -23,7 +23,7 @@
       ],
       "usedTypes": [
         "D2ObjectsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "5e5dee3a",
@@ -37,11 +37,11 @@
           "EBX:4"
         ],
         [
-          "nDamageMin",
+          "nMinD",
           "EDI:4"
         ],
         [
-          "nDamageMax",
+          "nMaxD",
           "EDX:4"
         ],
         [
@@ -64,7 +64,7 @@
         "CalcCounterAttackDamage",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
-        "DrlgRoomIsRoomInTown",
+        "DungeonTestRoomTown",
         "TestCollisionBetweenInteractingUnits",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -80,9 +80,9 @@
       ],
       "usedTypes": [
         "D2DamageStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t"
@@ -98,7 +98,7 @@
           "EDX:4"
         ],
         [
-          "pVictim",
+          "pEnemy",
           "Stack[0x4]:4"
         ],
         [

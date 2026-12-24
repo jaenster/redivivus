@@ -93,7 +93,7 @@ static void __stdcall AllocDIBSection(int nResolutionMode) {
     int nHeight;
     int nWidth;
     BITMAPINFO256 sBitmapInfo;
-    if (gpRenderBackBufferBits) {
+    if (gpbOffscreenBuffer) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6f);
       exit(-1);
     }
@@ -110,8 +110,8 @@ static void __stdcall AllocDIBSection(int nResolutionMode) {
       nHeight = 0x1e0;
     }
 
-    RENDERER_nWindowWidth = nWidth;
-    RENDERER_nWindowHeight = nHeight;
+    gnBufferWidth = nWidth;
+    gnBufferHeight = nHeight;
     memset(&sBitmapInfo, 0, sizeof(sBitmapInfo));
     /* HWND hWnd for GetDC */ sBitmapInfo.bmiHeader.biSize = 0x28;
     sBitmapInfo.bmiHeader.biWidth = nWidth;
@@ -120,9 +120,9 @@ static void __stdcall AllocDIBSection(int nResolutionMode) {
     sBitmapInfo.bmiHeader.biBitCount = 8;
     sBitmapInfo.bmiHeader.biCompression = 0;
     HDC hdc = GetDC((HWND)0x0);
-    /* DWORD offset for CreateDIBSection */ /* HANDLE hSection for CreateDIBSection */ /* void * * ppvBits for CreateDIBSection */ /* UINT usage for CreateDIBSection */ /* BITMAPINFO * lpbmi for CreateDIBSection */ /* HDC hdc for CreateDIBSection */ RENDERER_WINDOWED_hDIBitmap = CreateDIBSection(hdc, (BITMAPINFO*)&sBitmapInfo, 0, (void**)&gpRenderBackBufferBits, (HANDLE)0x0, 0);
+    /* DWORD offset for CreateDIBSection */ /* HANDLE hSection for CreateDIBSection */ /* void * * ppvBits for CreateDIBSection */ /* UINT usage for CreateDIBSection */ /* BITMAPINFO * lpbmi for CreateDIBSection */ /* HDC hdc for CreateDIBSection */ RENDERER_WINDOWED_hDIBitmap = CreateDIBSection(hdc, (BITMAPINFO*)&sBitmapInfo, 0, (void**)&gpbOffscreenBuffer, (HANDLE)0x0, 0);
     /* HDC hDC for ReleaseDC */ /* HWND hWnd for ReleaseDC */ ReleaseDC((HWND)0x0, hdc);
-    D2GfxRendereInitFunctionsStrc->nfpFillYBufferTable(gpRenderBackBufferBits, RENDERER_nWindowWidth, RENDERER_nWindowHeight, 0);
+    D2GfxRendereInitFunctionsStrc->nfpFillYBufferTable(gpbOffscreenBuffer, gnBufferWidth, gnBufferHeight, 0);
 }
 
 BOOL __fastcall RendererCreateWindow(HWND hWnd, int nResolutionMode) {
@@ -141,7 +141,7 @@ BOOL __fastcall RendererCreateWindow(HWND hWnd, int nResolutionMode) {
 
 void FreeDIBSection() {
     DeleteObject(RENDERER_WINDOWED_hDIBitmap);
-    gpRenderBackBufferBits = 0;
+    gpbOffscreenBuffer = 0;
     D2GfxRendereInitFunctionsStrc->nfpFillYBufferTable(nullptr, 0, 0, 0);
 }
 
@@ -160,7 +160,7 @@ BOOL __fastcall CheckCutScene() {
 BOOL __stdcall WindowedDestroyWindow() {
     FreeDebugFont();
     /* HGDIOBJ ho for DeleteObject */ DeleteObject(RENDERER_WINDOWED_hDIBitmap);
-    gpRenderBackBufferBits = 0;
+    gpbOffscreenBuffer = 0;
     D2GfxRendereInitFunctionsStrc->nfpFillYBufferTable(nullptr, 0, 0, 0);
     return 1;
 }
@@ -213,7 +213,7 @@ BOOL __fastcall EndScene2() {
     /* HDC hdc for RealizePalette */ RealizePalette(hdc);
     tagRECT* lpRect = &sClientRect;
     /* HWND hWnd for GetClientRect */ GetClientRect(D2gfx::D2GFX::GetHwnd(), lpRect);
-    /* DWORD rop for StretchBlt */ /* int hSrc for StretchBlt */ /* int wSrc for StretchBlt */ /* int ySrc for StretchBlt */ /* int xSrc for StretchBlt */ /* HDC hdcSrc for StretchBlt */ /* int hDest for StretchBlt */ /* int wDest for StretchBlt */ /* int yDest for StretchBlt */ /* int xDest for StretchBlt */ /* HDC hdcDest for StretchBlt */ StretchBlt(hdc, 0, 0, sClientRect.right - sClientRect.left, sClientRect.bottom - sClientRect.top, hdc_00, 0, 0, RENDERER_nWindowWidth, RENDERER_nWindowHeight, 0xcc0020);
+    /* DWORD rop for StretchBlt */ /* int hSrc for StretchBlt */ /* int wSrc for StretchBlt */ /* int ySrc for StretchBlt */ /* int xSrc for StretchBlt */ /* HDC hdcSrc for StretchBlt */ /* int hDest for StretchBlt */ /* int wDest for StretchBlt */ /* int yDest for StretchBlt */ /* int xDest for StretchBlt */ /* HDC hdcDest for StretchBlt */ StretchBlt(hdc, 0, 0, sClientRect.right - sClientRect.left, sClientRect.bottom - sClientRect.top, hdc_00, 0, 0, gnBufferWidth, gnBufferHeight, 0xcc0020);
     GdiFlush();
     /* HDC hdc for DeleteDC */ DeleteDC(hdc_00);
     /* HDC hDC for ReleaseDC */ /* HWND hWnd for ReleaseDC */ ReleaseDC(gnGlideWindowHandle, hdc);
@@ -221,28 +221,28 @@ BOOL __fastcall EndScene2() {
 }
 
 BOOL __fastcall GetBackBuffer(BYTE * pBuffer) {
-    uint8_t* pSrcRow = gpRenderBackBufferBits;
-    for (int nRow = 0; nRow < RENDERER_nWindowHeight; nRow++) {
+    uint8_t* pSrcRow = gpbOffscreenBuffer;
+    for (int nRow = 0; nRow < gnBufferHeight; nRow++) {
       uint8_t* pSrc = pSrcRow;
       BYTE* pDst = pBuffer;
-      for (int nCol = 0; nCol < RENDERER_nWindowWidth; nCol++) {
+      for (int nCol = 0; nCol < gnBufferWidth; nCol++) {
         RGBQUAD* pColor = &gaWindowedPalette[*pSrc++];
         *pDst++ = pColor->rgbRed;
         *pDst++ = pColor->rgbGreen;
         *pDst++ = pColor->rgbBlue;
       }
 
-      pSrcRow += RENDERER_nWindowWidth;
-      pBuffer += RENDERER_nWindowWidth * 3;
+      pSrcRow += gnBufferWidth;
+      pBuffer += gnBufferWidth * 3;
     }
 
     return 1;
 }
 
 int __fastcall GetScreenSize(int * pWidth, int * pHeight) {
-    int nWidth = RENDERER_nWindowWidth;
-    *pWidth = RENDERER_nWindowWidth;
-    *pHeight = RENDERER_nWindowHeight;
+    int nWidth = gnBufferWidth;
+    *pWidth = gnBufferWidth;
+    *pHeight = gnBufferHeight;
     return nWidth;
 }
 
@@ -305,7 +305,7 @@ void __fastcall SetDefaultPerspectiveFactor() {
 
 BOOL __fastcall ResizeWindow(HWND hWnd, BOOL bForceResize) {
     /* HGDIOBJ ho for DeleteObject */ DeleteObject(RENDERER_WINDOWED_hDIBitmap);
-    gpRenderBackBufferBits = 0;
+    gpbOffscreenBuffer = 0;
     D2GfxRendereInitFunctionsStrc->nfpFillYBufferTable(nullptr, 0, 0, 0);
     AllocDIBSection(bForceResize);
     UpdateScaleFactor2(bForceResize);
@@ -384,9 +384,9 @@ void __fastcall GetFramebufferInfo(BYTE * * ppvBitsOut, uint32_t * pnHeightOut, 
         exit(-1);
       }
 
-      *ppvBitsOut = gpRenderBackBufferBits;
-      *pnHeightOut = RENDERER_nWindowHeight;
-      *pnWidthOut = RENDERER_nWindowWidth;
+      *ppvBitsOut = gpbOffscreenBuffer;
+      *pnHeightOut = gnBufferHeight;
+      *pnWidthOut = gnBufferWidth;
       return;
     }
 }
@@ -399,27 +399,27 @@ BOOL __fastcall DrawShadowTile(D2TileLibraryEntryStrc * pTile, int32_t nPosX, in
     BOOL bAnyDrawn = 0;
     if (D2CMP::SRC::SpriteCache::AllocEntry(pTile, 1, 0)) {
       int nClipLeft = -0x20;
-      int nClipRight = RENDERER_nWindowWidth;
-      const int nClipBottom = RENDERER_nWindowHeight + 0x20;
+      int nClipRight = gnBufferWidth;
+      const int nClipBottom = gnBufferHeight + 0x20;
       switch (nScreenPanels) {
         case 1:
-          nClipRight -= RENDERER_nWindowWidth / 2;
+          nClipRight -= gnBufferWidth / 2;
           break;
         case 2:
-          nClipLeft = RENDERER_nWindowWidth / 2 - 0x20;
+          nClipLeft = gnBufferWidth / 2 - 0x20;
           break;
       }
 
-      for (int i = 0; i < pTile->nSubTiles; i++) {
-        D2GroundSubTileStrc* pSubTile = &pTile->pSubTiles[i];
+      for (int i = 0; i < pTile->nCompCount; i++) {
+        D2GroundSubTileStrc* pSubTile = &pTile->ptCompArray[i];
         const int nSubtileX = pSubTile->nOffsetX + nPosX;
-        const int nSubtileY = pTile->pSubTiles[i].nOffsetY + nPosY;
+        const int nSubtileY = pTile->ptCompArray[i].nOffsetY + nPosY;
         if (nSubtileX >= nClipLeft && nSubtileX < nClipRight && nSubtileY >= -0x20 && nSubtileY < nClipBottom) {
           bAnyDrawn = 1;
           if (CheckBlendedShadowsEnabled()) {
-            D2GfxRendereInitFunctionsStrc->nfpDrawBlendedVisTile(pTile->pSubTiles[i].pPixelData, nSubtileX, nSubtileY, 0xc0);
+            D2GfxRendereInitFunctionsStrc->nfpDrawBlendedVisTile(pTile->ptCompArray[i].ptData, nSubtileX, nSubtileY, 0xc0);
           } else {
-            D2GfxRendereInitFunctionsStrc->nfpDrawVisTile(pTile->pSubTiles[i].pPixelData, nSubtileX, nSubtileY);
+            D2GfxRendereInitFunctionsStrc->nfpDrawVisTile(pTile->ptCompArray[i].ptData, nSubtileX, nSubtileY);
           }
         }
       }
@@ -432,30 +432,30 @@ BOOL __fastcall DrawTransWallTile(D2TileLibraryEntryStrc * pTile, int nPosX, int
     BOOL bAnyDrawn = 0;
     if (D2CMP::SRC::SpriteCache::AllocEntry(pTile, 1, 0)) {
       int nClipLeft = -0x20;
-      int nClipRight = RENDERER_nWindowWidth;
-      const int nClipBottom = RENDERER_nWindowHeight + 0x20;
+      int nClipRight = gnBufferWidth;
+      const int nClipBottom = gnBufferHeight + 0x20;
       switch (nScreenPanels) {
         case 1:
-          nClipRight -= RENDERER_nWindowWidth / 2;
+          nClipRight -= gnBufferWidth / 2;
           break;
         case 2:
-          nClipLeft = RENDERER_nWindowWidth / 2 - 0x20;
+          nClipLeft = gnBufferWidth / 2 - 0x20;
           break;
       }
 
-      for (int i = 0; i < pTile->nSubTiles; i++) {
-        const int nSubtileX = pTile->pSubTiles[i].nOffsetX + nPosX;
-        const int nSubtileY = pTile->pSubTiles[i].nOffsetY + nPosY;
+      for (int i = 0; i < pTile->nCompCount; i++) {
+        const int nSubtileX = pTile->ptCompArray[i].nOffsetX + nPosX;
+        const int nSubtileY = pTile->ptCompArray[i].nOffsetY + nPosY;
         if (nSubtileX >= nClipLeft && nSubtileX < nClipRight && nSubtileY >= -0x20 && nSubtileY < nClipBottom) {
-          const int nLightIndex = pTile->pSubTiles[i].nOffsetX >> 5;
-          D2GroundSubTileStrc* pSubTile = i + pTile->pSubTiles; // steer-ok: placement kept from the matching body
+          const int nLightIndex = pTile->ptCompArray[i].nOffsetX >> 5;
+          D2GroundSubTileStrc* pSubTile = i + pTile->ptCompArray; // steer-ok: placement kept from the matching body
           int32_t aCornerLight[4];
           bAnyDrawn = 1;
           aCornerLight[0] = pLight[nLightIndex].nIntensity;
           aCornerLight[3] = pLight[nLightIndex].nIntensity;
           aCornerLight[1] = pLight[nLightIndex + 1].nIntensity;
           aCornerLight[2] = pLight[nLightIndex + 1].nIntensity;
-          D2GfxRendereInitFunctionsStrc->nfpDrawRoofTile(pSubTile->pPixelData, nSubtileX, nSubtileY, aCornerLight, nAlpha);
+          D2GfxRendereInitFunctionsStrc->nfpDrawRoofTile(pSubTile->ptData, nSubtileX, nSubtileY, aCornerLight, nAlpha);
         }
       }
     }
@@ -467,28 +467,28 @@ BOOL __fastcall DrawWallTile(D2TileLibraryEntryStrc * pTile, int nPosX, int nPos
     BOOL bAnyDrawn = 0;
     if (D2CMP::SRC::SpriteCache::AllocEntry(pTile, 1, 0)) {
       int nClipLeft = -0x20;
-      int nClipRight = RENDERER_nWindowWidth;
-      const int nClipBottom = RENDERER_nWindowHeight + 0x20;
+      int nClipRight = gnBufferWidth;
+      const int nClipBottom = gnBufferHeight + 0x20;
       switch (nScreenPanels) {
         case 1:
-          nClipRight -= RENDERER_nWindowWidth / 2;
+          nClipRight -= gnBufferWidth / 2;
           break;
         case 2:
-          nClipLeft = RENDERER_nWindowWidth / 2 - 0x20;
+          nClipLeft = gnBufferWidth / 2 - 0x20;
           break;
       }
 
-      for (int i = 0; i < pTile->nSubTiles; i++) {
-        const int nSubtileX = pTile->pSubTiles[i].nOffsetX + nPosX;
-        const int nSubtileY = pTile->pSubTiles[i].nOffsetY + nPosY;
+      for (int i = 0; i < pTile->nCompCount; i++) {
+        const int nSubtileX = pTile->ptCompArray[i].nOffsetX + nPosX;
+        const int nSubtileY = pTile->ptCompArray[i].nOffsetY + nPosY;
         if (nSubtileX >= nClipLeft && nSubtileX < nClipRight && nSubtileY >= -0x20 && nSubtileY < nClipBottom) {
-          const int nLightIndex = pTile->pSubTiles[i].nOffsetX >> 5;
-          D2GroundSubTileStrc* pSubTile = i + pTile->pSubTiles; // steer-ok: placement kept from the matching body
+          const int nLightIndex = pTile->ptCompArray[i].nOffsetX >> 5;
+          D2GroundSubTileStrc* pSubTile = i + pTile->ptCompArray; // steer-ok: placement kept from the matching body
           int32_t aCornerLight[4];
           aCornerLight[3] = aCornerLight[0] = pLight[nLightIndex].nIntensity;
           aCornerLight[2] = aCornerLight[1] = pLight[nLightIndex + 1].nIntensity;
           bAnyDrawn = 1;
-          D2GfxRendereInitFunctionsStrc->nfpDrawWallTile(pSubTile->pPixelData, nSubtileX, nSubtileY, aCornerLight);
+          D2GfxRendereInitFunctionsStrc->nfpDrawWallTile(pSubTile->ptData, nSubtileX, nSubtileY, aCornerLight);
         }
       }
     }
@@ -505,10 +505,10 @@ void __fastcall DrawGroundTile(D2TileLibraryEntryStrc * pTile, D2GfxLightExStrc 
       nPosX -= 0x50;
       switch (nScreenPanels) {
         case 1:
-          nPosX -= RENDERER_nWindowWidth / 4;
+          nPosX -= gnBufferWidth / 4;
           break;
         case 2:
-          nPosX += RENDERER_nWindowWidth / 4;
+          nPosX += gnBufferWidth / 4;
           break;
       }
 
@@ -530,7 +530,7 @@ void __fastcall CloseSmacker(D2SmackerContextStrc * pContext) {
     pContext->eMode = '\0';
 }
 
-// Blits Smacker video frame to framebuffer with palette translation. Reads Smacker structure (offset +8=x, +0xC=y), copies nWidth×nHeight pixels from gnSmackerGlideYOffset.pFrameBuffer (Smacker frame buffer) to ppvBits_007c9154, applying palette lookup via gnSmackerGlideYOffset[pixel] translation table. Row-major blit with RENDERER_nWindowWidth stride.
+// Blits Smacker video frame to framebuffer with palette translation. Reads Smacker structure (offset +8=x, +0xC=y), copies nWidth×nHeight pixels from gnSmackerGlideYOffset.pFrameBuffer (Smacker frame buffer) to ppvBits_007c9154, applying palette lookup via gnSmackerGlideYOffset[pixel] translation table. Row-major blit with gnBufferWidth stride.
 static inline void RENDERER_WINDOWED_RemapSmackerRow(uint8_t * pDst, const uint8_t * pSrc, int nCount) {
     while (nCount) {
       --nCount;
@@ -540,12 +540,12 @@ static inline void RENDERER_WINDOWED_RemapSmackerRow(uint8_t * pDst, const uint8
 
 static void __stdcall BlitSmackerFrame(int nWidth, D2SmackerContextStrc * pSmacker, int nHeight) {
     const uint8_t* pSrcRow = (uint8_t*)gnSmackerGlideYOffset.pFrameBuffer;
-    uint8_t* pDstRow = (pSmacker->nY - nHeight) * RENDERER_nWindowWidth + pSmacker->nX + gpRenderBackBufferBits;
+    uint8_t* pDstRow = (pSmacker->nY - nHeight) * gnBufferWidth + pSmacker->nX + gpbOffscreenBuffer;
     int nRowsLeft = nHeight;
     while (nRowsLeft) {
       --nRowsLeft;
       RENDERER_WINDOWED_RemapSmackerRow(pDstRow, pSrcRow, nWidth);
-      pDstRow += RENDERER_nWindowWidth;
+      pDstRow += gnBufferWidth;
       pSrcRow += nWidth;
     }
 }

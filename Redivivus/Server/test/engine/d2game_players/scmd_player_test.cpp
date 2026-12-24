@@ -8,7 +8,7 @@
 #include "Redivivus/Server/test/engine/d2game_players/player_fixture.h"
 
 #include "Source/globals/globals.h"
-#include "Source/D2Client/D2ClientStrc.h"
+#include "Source/D2Client/SCLIENT.h"
 #include "Source/D2Client/Game/Game/SGAMEDATA.h"
 #include "Source/D2Common/D2UnitStrc.h"
 #include "Source/D2Common/Inventory/Inventory.h"
@@ -19,6 +19,7 @@
 #include "Source/D2Game/Unit/SUnit.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 #include "Redivivus/Server/test/engine/engine_test.h"
+#include "Source/D2Headers/D2OriginalLimits.h"
 
 #include <string.h>
 
@@ -43,9 +44,9 @@ struct Bytes {
     Bytes & u32(uint32_t v) { return u16(v).u16(v >> 16); }
 };
 
-std::vector<D2UnitStrc *> Items(D2UnitStrc * pUnit) {
-    std::vector<D2UnitStrc *> a;
-    for (D2UnitStrc * p = D2Common::INVENTORY::Inventory::GetFirstItem(pUnit->pInventory); p; p = D2Common::INVENTORY::Inventory::GetNextItem(p)) {
+std::vector<UNIT *> Items(UNIT * pUnit) {
+    std::vector<UNIT *> a;
+    for (UNIT * p = D2Common::INVENTORY::Inventory::GetFirstItem(pUnit->pInventory); p; p = D2Common::INVENTORY::Inventory::GetNextItem(p)) {
         a.push_back(p);
     }
     return a;
@@ -235,12 +236,12 @@ TEST_CASE("d2game scmd: item senders 0x9D and 0x9C head each starter item's bits
     TestPlayer t(0, "ScmdItems");
     REQUIRE(t.Ok());
     const uint32_t nGuid = UnitGetId(t.pUnit);
-    const std::vector<D2UnitStrc *> aItems = Items(t.pUnit);
+    const std::vector<UNIT *> aItems = Items(t.pUnit);
     REQUIRE(!aItems.empty());
     t.Drain();
     // 0x9D ITEMUNITEX: action @1, length @2 (the whole packet), component @3, item guid @4, owner type
     // @8, owner guid @9, bitstream from 13. One packet per call for an item with nothing socketed.
-    typedef void(__fastcall * UnitExSender)(D2ClientStrc *, D2UnitStrc *, D2UnitStrc *, eD2ItemFlag);
+    typedef void(__fastcall * UnitExSender)(SCLIENT *, UNIT *, UNIT *, eD2ItemFlag);
     struct UnitEx {
         UnitExSender fn;
         uint8_t nAction;
@@ -251,7 +252,7 @@ TEST_CASE("d2game scmd: item senders 0x9D and 0x9C head each starter item's bits
         {SCmd::SendItemMoveToBodyLoc, 0x14}, {SCmd::SendUpdateItemPacket, 0x15}, {SCmd::SendItemCopyToCursor, 0x16},
         {SCmd::SendItemWeaponSwitch, 0x17},
     };
-    for (D2UnitStrc * pItem : aItems) {
+    for (UNIT * pItem : aItems) {
         const uint32_t nItemGuid = UnitGetId(pItem);
         for (const UnitEx & u : aUnitEx) {
             u.fn(t.pClient, t.pUnit, pItem, (eD2ItemFlag)0);
@@ -269,7 +270,7 @@ TEST_CASE("d2game scmd: item senders 0x9D and 0x9C head each starter item's bits
         // serialises to the same bitstream in both forms.
         SCmd::SendItemEquip(t.pClient, t.pUnit, pItem, (eD2ItemFlag)0);
         const std::vector<uint8_t> a9d = t.Drain();
-        typedef void(__fastcall * ExSender)(D2ClientStrc *, D2UnitStrc *, D2UnitStrc *, eD2ItemFlag);
+        typedef void(__fastcall * ExSender)(SCLIENT *, UNIT *, UNIT *, eD2ItemFlag);
         struct Ex {
             ExSender fn;
             uint8_t nAction;
@@ -361,7 +362,7 @@ TEST_CASE("d2game clients: guild, hotkey, golem and status fields round trip") {
     ENGINE_TEST_REQUIRE_DATA();
     TestPlayer t(6, "ClientFields");
     REQUIRE(t.Ok());
-    D2ClientStrc * c = t.pClient;
+    SCLIENT * c = t.pClient;
     char szTag[4] = "XYZ";
     char szOut[32];
     Clients::SetGuildTag(c, szTag);
@@ -428,14 +429,14 @@ TEST_CASE("d2game clients: status flags and quest progress") {
     ENGINE_TEST_REQUIRE_DATA();
     TestPlayer t(6, "ClientStatus");
     REQUIRE(t.Ok());
-    D2ClientStrc * c = t.pClient;
+    SCLIENT * c = t.pClient;
     // The fixture joins as an expansion character: status bit 0x20.
-    CHECK(Clients::TestFileFlags(c, 0x20) == 0x20);
-    CHECK(Clients::TestFileFlags(c, 0x04) == 0);
+    CHECK(Clients::ClientTestFlag(c, 0x20) == 0x20);
+    CHECK(Clients::ClientTestFlag(c, SAVE_FLAG_HARDCORE) == 0);
     Clients::SetFlagIf(c, 0x04, 1);
-    CHECK(Clients::TestFileFlags(c, 0x04) == 0x04);
+    CHECK(Clients::ClientTestFlag(c, SAVE_FLAG_HARDCORE) == 0x04);
     Clients::SetFlagIf(c, 0x04, 0);
-    CHECK(Clients::TestFileFlags(c, 0x04) == 0);
+    CHECK(Clients::ClientTestFlag(c, SAVE_FLAG_HARDCORE) == 0);
     // Progress (status bits 8-12) is acts completed: 5 per difficulty with the expansion. It only rises.
     Clients::SetClientStatus(c, 3, 1);
     CHECK(((Clients::GetCharacterStatus(c) >> 8) & 0x1f) == 8);
@@ -465,15 +466,15 @@ TEST_CASE("d2game clients: the id and name tables find the joined client") {
     CHECK(Clients::GetPlayerNameByClientId((int32_t)t.nClientId, szOut) == 0);
     CHECK(strcmp(szOut, "ClientLookup") == 0);
     CHECK(Clients::GetPlayerNameByClientId(0x7ffffffe, nullptr) == 1);
-    // GetClientByToken holds the id table's lock on success; LeaveCriticalSectionClientById drops it.
-    CHECK(Clients::GetClientByToken(t.nClientId) == t.pClient);
+    // ClientOpenFromId holds the id table's lock on success; LeaveCriticalSectionClientById drops it.
+    CHECK(Clients::ClientOpenFromId(t.nClientId) == t.pClient);
     Clients::LeaveCriticalSectionClientById(t.nClientId);
-    CHECK(Clients::GetClientByToken(0x7ffffffd) == nullptr);
+    CHECK(Clients::ClientOpenFromId(0x7ffffffd) == nullptr);
     // The fixture leaves the client fully joined, connection state 4.
     CHECK(Clients::QServerIsClientAllowedToJoin(t.nClientId, 4) == 1);
     CHECK(Clients::QServerIsClientAllowedToJoin(t.nClientId, 3) == 0);
     bool bFound = false;
-    for (D2ClientStrc * p = Clients::GetFirstClientOfGame(t.pGame); p; p = Clients::GetNext(p)) {
+    for (SCLIENT * p = Clients::GetFirstClientOfGame(t.pGame); p; p = Clients::GetNext(p)) {
         bFound = bFound || p == t.pClient;
     }
     CHECK(bFound);

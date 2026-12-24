@@ -5,6 +5,7 @@
 #include "Source/D2Common/D2UnitStrc.h"
 #include "Source/Fog/Fog.h"
 #include "Source/D2Headers/d2_platform.h"
+#include "Source/D2Headers/D2OriginalLimits.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -25,14 +26,14 @@ static_assert(sizeof(void*) != 4 || sizeof(::D2SUnitEventStrc) == 0x20, "D2_NEW_
 
 #ifndef RECON_FPTD_D2ItemStatCostItemEventFunc
 #define RECON_FPTD_D2ItemStatCostItemEventFunc
-typedef BOOL (__fastcall *D2ItemStatCostItemEventFunc)(::SGAMEDATA * pGame, uint32_t nUnitEvent, D2UnitStrc * pAttacker, D2UnitStrc * pTarget, D2DamageStrc * pDamage, eD2Skills eSkill, int nSkillLvl);
+typedef BOOL (__fastcall *D2ItemStatCostItemEventFunc)(::SGAMEDATA * pGame, uint32_t nUnitEvent, ::UNIT * pAttacker, ::UNIT * pTarget, D2DamageStrc * pDamage, eD2Skills eSkill, int nSkillLvl);
 #endif
 
 namespace D2Game { namespace UNIT { namespace SUnitEvent {
 
 // @sourcefile .\UNIT\SUnitEvent.cpp
 // 1.14d mac: 002b0b11
-void __fastcall FreeAllEvents(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void __fastcall FreeAllEvents(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     if (!pUnit) {
       return;
     }
@@ -50,7 +51,7 @@ void __fastcall FreeAllEvents(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 
 // @sourcefile .\UNIT\SUnitEvent.cpp
 // 1.14d mac: 002b0b7b
-D2SUnitEventStrc * __fastcall Alloc(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint8_t nUnitEvent, eD2Skills eSkill, int32_t nSkillLevel, D2ItemStatCostItemEventFunc fpItemEventFunc, int32_t nQueueNo, int32_t nOwnerKey) {
+D2SUnitEventStrc * __fastcall Alloc(::SGAMEDATA * pGame, ::UNIT * pUnit, uint8_t nUnitEvent, eD2Skills eSkill, int32_t nSkillLevel, D2ItemStatCostItemEventFunc fpItemEventFunc, int32_t nQueueNo, int32_t nOwnerKey) {
     if (!pUnit) {
       return nullptr;
     }
@@ -79,7 +80,7 @@ D2SUnitEventStrc * __fastcall Alloc(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uin
 // It sets nothing; the loop at 005c0b70 only removes matches.
 // @sourcefile .\UNIT\SUnitEvent.cpp
 // 1.14d mac: 002b0c22
-void __fastcall RemoveEventsByQueueAndOwner(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nQueueNo, int32_t nOwnerKey) {
+void __fastcall RemoveEventsByQueueAndOwner(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nQueueNo, int32_t nOwnerKey) {
     if (!pUnit) {
       return;
     }
@@ -88,7 +89,7 @@ void __fastcall RemoveEventsByQueueAndOwner(::SGAMEDATA * pGame, D2UnitStrc * pU
     while (pEvent) {
       D2SUnitEventStrc* pNextEvent = pEvent->pNext;
       if (pEvent->nQueueNo == nQueueNo && pEvent->nOwnerKey == nOwnerKey) {
-        if (pEvent->nFlags & 1) {
+        if (pEvent->nFlags & EVENTFLAG_PROCESSING) {
           pEvent->nFlags |= 2;
         } else {
           if (pEvent->pPrev) {
@@ -109,7 +110,7 @@ void __fastcall RemoveEventsByQueueAndOwner(::SGAMEDATA * pGame, D2UnitStrc * pU
 }
 
 // 1.14d mac: 002b0cc4
-D2SUnitEventStrc * __fastcall FindByCallbackParams(::SGAMEDATA * pGameStrc, D2UnitStrc * pUnit, int32_t nQueueNo, int32_t nOwnerKey, eD2Skills eSkill) {
+D2SUnitEventStrc * __fastcall FindByCallbackParams(::SGAMEDATA * pGameStrc, ::UNIT * pUnit, int32_t nQueueNo, int32_t nOwnerKey, eD2Skills eSkill) {
     if (!pUnit) {
       return nullptr;
     }
@@ -128,7 +129,7 @@ D2SUnitEventStrc * __fastcall FindByCallbackParams(::SGAMEDATA * pGameStrc, D2Un
 // Iterates pUnit's pSrvUnitEventList and invokes fpItemEventFunc of every entry whose nUnitEvent matches eEventType, passing pGame, eEventType, pUnit, pOtherUnit, pDamage, eSkill and nSkillLevel. Sets the executing flag during the call; after, frees the entry if it was marked for removal or has nQueueNo==0 (one-shot). Returns the last callback's return value, or 0 if pUnit is null.
 // @sourcefile .\UNIT\SUnitEvent.cpp
 // 1.14d mac: 002b0d05
-int32_t __fastcall DispatchEventsByType(::SGAMEDATA * pGame, uint32_t eEventType, D2UnitStrc * pUnit, D2UnitStrc * pOtherUnit, D2DamageStrc * pDamage) {
+int32_t __fastcall DispatchEventsByType(::SGAMEDATA * pGame, uint32_t eEventType, ::UNIT * pUnit, ::UNIT * pOtherUnit, D2DamageStrc * pDamage) {
     D2SUnitEventStrc* pMemoryToFree;
     if (!pUnit) {
       return 0;
@@ -139,7 +140,7 @@ int32_t __fastcall DispatchEventsByType(::SGAMEDATA * pGame, uint32_t eEventType
     while (pMemoryToFree = pNextEvent) {
       pNextEvent = pMemoryToFree->pNext;
       if (pMemoryToFree->nUnitEvent == eEventType) {
-        pMemoryToFree->nFlags |= 1;
+        pMemoryToFree->nFlags |= EVENTFLAG_PROCESSING;
         nCallbackResult = pMemoryToFree->fpItemEventFunc(pGame, eEventType, pUnit, pOtherUnit, pDamage, pMemoryToFree->eSkill, pMemoryToFree->nSkillLevel);
         pMemoryToFree->nFlags &= 0xfffe;
         pNextEvent = pMemoryToFree->pNext;

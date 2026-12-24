@@ -41,7 +41,7 @@ TEST_CASE("quests: A3Q4 the party sync and the pickup skip a Completed player") 
     ClearSlot(pRecord, QUEST_TheGoldenBird);
 
     // the jade picked up by a Completed player: no state change, no Step0x06
-    D2UnitStrc * pJade = GiveQuestItem(tPlayer, kJade);
+    UNIT * pJade = GiveQuestItem(tPlayer, kJade);
     REQUIRE(pJade);
     Set(pRecord, QUEST_TheGoldenBird, QUESTSTATE_Completed);
     pQuest->nStateFlag = 0;
@@ -65,7 +65,7 @@ TEST_CASE("quests: A3Q4 a dropped bird item with another still out only counts, 
     pBlock->nBirdItemCount = 2;
     pBlock->bBirdItemGiven = true;
     pBlock->bReShowPending = 0;
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 1;
     D2QuestArgStrc tArg = MakeArg(pGame, 9, tPlayer.pUnit, nullptr);
     A3Q4::PlayerDroppedWithQuestItemCallback(pQuest, &tArg);

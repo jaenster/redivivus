@@ -6,6 +6,7 @@
 #include "Source/Fog/Fog.h"
 #include "Source/D2Common/D2Common.globals.h"
 #include "Source/D2Headers/d2_platform.h"
+#include "Source/D2Headers/D2OriginalLimits.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -27,46 +28,46 @@ static_assert(sizeof(void*) != 4 || sizeof(::D2BitBufferStrc) == 0x14, "D2_NEW_A
 namespace D2Common { namespace QuestRecord {
 
 // 1.14d mac: 00184ac7
-BOOL __stdcall GetQuestState(D2BitBufferStrc * pBitBuffer, eD2Quests nQuestId, eD2QuestState eQuestState) {
-    if (!pBitBuffer) {
+BOOL __stdcall GetQuestState(D2BitBufferStrc * pQuestRecord, eD2Quests nQuestId, eD2QuestState eQuestState) {
+    if (!pQuestRecord) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1f);
       exit(-1);
     }
 
-    BOOL bResult = Fog::BitBuffer::CheckBitAtOffset((char*)pBitBuffer->pBuffer, nQuestId * 0x10 + eQuestState);
+    BOOL bResult = Fog::BitBuffer::CheckBitAtOffset((char*)pQuestRecord->pBuffer, nQuestId * 0x10 + eQuestState);
     return (uint32_t)(bResult != 0);
 }
 
 // 1.14d mac: 00184b23
-void __stdcall SetQuestState(D2BitBufferStrc * pBitBuffer, eD2Quests nQuestId, eD2QuestState eQuestState) {
-    if (!pBitBuffer) {
+void __stdcall SetQuestState(D2BitBufferStrc * pQuestRecord, eD2Quests nQuestId, eD2QuestState eQuestState) {
+    if (!pQuestRecord) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x29);
       exit(-1);
     }
 
-    Fog::BitBuffer::SetBitAtOffset((char*)pBitBuffer->pBuffer, nQuestId * 0x10 + eQuestState);
+    Fog::BitBuffer::SetBitAtOffset((char*)pQuestRecord->pBuffer, nQuestId * 0x10 + eQuestState);
 }
 
 // 1.14d mac: 00184b77
-void __stdcall UnsetQuestState(D2BitBufferStrc * pBitBuffer, eD2Quests nQuestId, eD2QuestState eQuestState) {
-    if (!pBitBuffer) {
+void __stdcall UnsetQuestState(D2BitBufferStrc * pQuestRecord, eD2Quests nQuestId, eD2QuestState eQuestState) {
+    if (!pQuestRecord) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x34);
       exit(-1);
     }
 
-    Fog::BitBuffer::UnsetBitAtOffset((char*)pBitBuffer->pBuffer, nQuestId * 0x10 + eQuestState);
+    Fog::BitBuffer::UnsetBitAtOffset((char*)pQuestRecord->pBuffer, nQuestId * 0x10 + eQuestState);
 }
 
 // 1.14d mac: 00184bcb
-void __stdcall UnsetQuestStepStates(D2BitBufferStrc * pBitBuffer, eD2Quests nQuestId) {
-    if (!pBitBuffer) {
+void __stdcall UnsetQuestStepStates(D2BitBufferStrc * pQuestRecord, eD2Quests nQuestId) {
+    if (!pQuestRecord) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3e);
       exit(-1);
     }
 
     int iStep = 2;
     do {
-      Fog::BitBuffer::UnsetBitAtOffset((char*)pBitBuffer->pBuffer, nQuestId * 0x10 + iStep);
+      Fog::BitBuffer::UnsetBitAtOffset((char*)pQuestRecord->pBuffer, nQuestId * 0x10 + iStep);
       iStep++;
     } while (iStep <= 0xb);
 }
@@ -92,11 +93,11 @@ void __stdcall FreeQuestRecordPool(D2PoolManagerStrc * pMemory, D2BitBufferStrc 
     D2_FREE_POOL_AT(pMemory, pBitBuffer, ".\\QuestRecord\\QuestRecord.cpp", 0x61);
 }
 
-// Copies the 0x60-byte quest record from szText into pBitBuffer (0x18 dwords; halts if nSize != 0x60). If nParam is non-zero, for each 16-bit quest slot (bit offsets 0..0x2ae, stride 16) clears QUESTSTATE_JustCompleted (13) and QUESTSTATE_CannotCompleteQuestInGame (14) and sets QUESTSTATE_FinishedInPreviousGame (15) when QUESTSTATE_RewardAwaits (1) is set.
+// Copies the 0x60-byte quest record from szText into pBitBuffer (0x18 dwords; halts if wBufSize != 0x60). If nParam is non-zero, for each 16-bit quest slot (bit offsets 0..0x2ae, stride 16) clears QUESTSTATE_JustCompleted (13) and QUESTSTATE_CannotCompleteQuestInGame (14) and sets QUESTSTATE_FinishedInPreviousGame (15) when QUESTSTATE_RewardAwaits (1) is set.
 // Bit numbers from the 1.14d asm 0065c50e-0065c54d (ESI = slot base + 14) and the program's eD2QuestState enum.
 // 1.14d mac: 00184d25
-void __stdcall ReadQuestRecordFromBuffer(D2BitBufferStrc * pBitBuffer, char * szText, int16_t nSize, int32_t bResetQuestFlags) {
-    if (nSize != 0x60) {
+void __stdcall ReadQuestRecordFromBuffer(D2BitBufferStrc * pBitBuffer, char * szText, int16_t wBufSize, int32_t bResetQuestFlags) {
+    if (wBufSize != NUM_QUEST_WORDS * (int)sizeof(WORD)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6e);
       exit(-1);
     }
@@ -117,8 +118,8 @@ void __stdcall ReadQuestRecordFromBuffer(D2BitBufferStrc * pBitBuffer, char * sz
 }
 
 // 1.14d mac: 00184de0
-void __stdcall CopyQuestBitBuffer(D2BitBufferStrc * pBitBuffer, uint8_t * pOutputBuffer, int16_t nLength, uint32_t dwParam) {
-    /* Input is an array of 96 bytes (=24 uints) */ if (nLength != 0x60) {
+void __stdcall CopyQuestBitBuffer(D2BitBufferStrc * pBitBuffer, uint8_t * pOutputBuffer, int16_t wBufSize, uint32_t dwParam) {
+    /* Input is an array of 96 bytes (=24 uints) */ if (wBufSize != NUM_QUEST_WORDS * (int)sizeof(WORD)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x84);
       exit(-1);
     }

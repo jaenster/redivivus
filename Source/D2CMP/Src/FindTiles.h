@@ -49,8 +49,8 @@ namespace D2CMP::SRC::FindTiles {
 int __fastcall CalcHash(int cSubIndex, int cIndex, int cTileSubType);
 struct D2TileLibraryHashStrc * __stdcall AllocHashTable();
 void __fastcall FreeHashTable(struct D2TileLibraryHashStrc * pHashTable);
-void __fastcall Register(struct D2TileLibraryHashStrc * pHashTable, struct D2TileLibraryEntryStrc * pTileData);
-int32_t __fastcall Find(struct D2TileLibraryHashStrc * pHashTable, struct D2TileLibraryEntryStrc * * pResultArray, uint32_t nMaxResults, int32_t nTileType, int32_t nTileSubType, int32_t nSubIndex);
+void __fastcall Register(struct D2TileLibraryHashStrc * pHash, struct D2TileLibraryEntryStrc * pTile);
+int32_t __fastcall Find(struct D2TileLibraryHashStrc * pHash, struct D2TileLibraryEntryStrc * * pTileList, uint32_t nMaxResults, int32_t nTileType, int32_t nTileSubType, int32_t nSubIndex);
 #endif // D2_MODULE_D2CMP
 // 2 internal functions (defined in .cpp)
 

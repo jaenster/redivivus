@@ -15,8 +15,8 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Forward declarations
-struct D2UIMouseMsgStrc;
-struct D2UnitStrc;
+struct PARAMS;
+struct UNIT;
 
 // Data types
 #ifndef D2_DEFINED_D2NpcCashTabStrc
@@ -45,8 +45,8 @@ namespace D2Client::UI::UseItem {
 BOOL __stdcall TextHandleMouseMove();
 void __fastcall TextHandleItemUse(int32_t nMouseX, int32_t nMouseY);
 // @sourcefile .\UI\UseItem.cpp
-void __stdcall InputUseItemClick(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall InputUseItemPassthrough(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InputUseItemClick(struct PARAMS * pMsg);
+void __stdcall InputUseItemPassthrough(struct PARAMS * pMsg);
 // @sourcefile .\UI\UseItem.cpp
 void __stdcall TextDrawCashDisplay();
 void __stdcall CloseHoradricCubeWindow();

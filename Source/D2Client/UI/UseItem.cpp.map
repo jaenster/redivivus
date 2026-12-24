@@ -20,8 +20,8 @@
         "SoundPlaySound"
       ],
       "usedTypes": [
-        "D2UnitStrc",
-        "eD2Sounds",
+        "UNIT",
+        "ESOUND",
         "int32_t"
       ],
       "dh": "70f60a2a",
@@ -54,7 +54,7 @@
         "SubmitItem"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "WCHAR",
         "fpDialogFunc",
         "int32_t",
@@ -113,7 +113,7 @@
         "GetPlayerUnitUI",
         "INVENTORYGetHandItem",
         "ItemsGetLine",
-        "CheckItemFlag",
+        "ITEMSDataTestFlagsDebug",
         "GetInteractedUnitClassId",
         "IsValidImbumeItem",
         "CheckIfItemCanHaveSockets",
@@ -123,8 +123,8 @@
       ],
       "usedTypes": [
         "D2ItemsTxt",
-        "D2UIMouseMsgStrc",
-        "D2UnitStrc",
+        "PARAMS",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -151,7 +151,7 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "56cd56eb",
       "paramStorage": [
@@ -237,7 +237,7 @@
         "SetExclusionRect"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "10188c55"
@@ -280,8 +280,8 @@
         "D2GSSendIntIntIntInt"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
-        "D2UnitStrc"
+        "PARAMS",
+        "UNIT"
       ],
       "dh": "5cddf188",
       "paramStorage": [
@@ -319,7 +319,7 @@
       ],
       "usedTypes": [
         "D2GfxDataStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -346,7 +346,7 @@
         "CloseStashUI"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "11a0c2c0"
     },
@@ -376,7 +376,7 @@
         "CloseStashUI"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "RECT",
         "int32_t"
       ],
@@ -442,7 +442,7 @@
         "HandleInventoryLeftClick"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "uint32_t"
       ],
       "dh": "8e0698b3",
@@ -477,8 +477,8 @@
         "exit"
       ],
       "usedTypes": [
-        "D2UnitStrc",
-        "eD2Sounds",
+        "UNIT",
+        "ESOUND",
         "int32_t",
         "uint8_t"
       ],

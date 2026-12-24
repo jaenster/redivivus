@@ -15,7 +15,7 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Forward declarations
-struct D2ArchiveStrc;
+struct ARCHIVEREC;
 struct EHExceptionRecord;
 struct EHRegistrationNode;
 typedef int _EXCEPTION_DISPOSITION;
@@ -27,7 +27,7 @@ struct _CONTEXT;
 #ifndef D2_DEFINED_D2FogArchiveStrc
 #define D2_DEFINED_D2FogArchiveStrc
 struct D2FogArchiveStrc {
-    /* 0x00 */ struct D2ArchiveStrc * hArchive; // Storm archive opened by FindMpqFromDiskOrCd; ArchiveFreeMpqFile passes it to SFileCloseArchive
+    /* 0x00 */ struct ARCHIVEREC * hArchive; // Storm archive opened by FindMpqFromDiskOrCd; ArchiveFreeMpqFile passes it to SFileCloseArchive
     /* 0x04 */ char szArchivePath[260]; // full path FindMpqFromDiskOrCd resolved (written at +4)
 };
 

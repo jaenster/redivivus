@@ -427,19 +427,19 @@
         "SMemCopy"
       ],
       "usedTypes": [
-        "D2SevtHandlerNodeStrc",
-        "D2SevtHandlerNodeStrc *",
-        "D2SevtHandlerTableStrc",
+        "IDHASHENTRY",
+        "IDHASHENTRY *",
+        "IDHASHTABLE",
         "uint32_t"
       ],
       "dh": "346c4eb9",
       "paramStorage": [
         [
-          "pDstTable",
+          "dest",
           "Stack[0x4]:4"
         ],
         [
-          "pSrcTable",
+          "source",
           "Stack[0x8]:4"
         ]
       ]
@@ -459,15 +459,15 @@
         "SMemFree"
       ],
       "usedTypes": [
-        "D2SevtHandlerNodeStrc",
-        "D2SevtHandlerNodeStrc *",
-        "D2SevtHandlerTableStrc",
+        "IDHASHENTRY",
+        "IDHASHENTRY *",
+        "IDHASHTABLE",
         "uint32_t"
       ],
       "dh": "def1db20",
       "paramStorage": [
         [
-          "pTable",
+          "idhashtable",
           "EDI:4"
         ]
       ]
@@ -486,17 +486,17 @@
         "FindTypeHashEntry"
       ],
       "usedTypes": [
-        "D2SevtTypeEntryStrc",
+        "TYPEHASHENTRY",
         "uint32_t"
       ],
       "dh": "7c107606",
       "paramStorage": [
         [
-          "nSubId",
+          "subtype",
           "EDX:4"
         ],
         [
-          "nEventId",
+          "type",
           "ESI:4"
         ]
       ]
@@ -517,8 +517,8 @@
         "SMemFree"
       ],
       "usedTypes": [
-        "D2SevtHandlerTableStrc",
-        "D2SevtTypeEntryStrc",
+        "IDHASHTABLE",
+        "TYPEHASHENTRY",
         "uint32_t"
       ],
       "dh": "18bbe00a"
@@ -539,18 +539,18 @@
         "CopyIdHashTable"
       ],
       "usedTypes": [
-        "D2SevtHandlerTableStrc",
-        "D2SevtTypeEntryStrc",
+        "IDHASHTABLE",
+        "TYPEHASHENTRY",
         "uint32_t"
       ],
       "dh": "214d638d",
       "paramStorage": [
         [
-          "nEventId",
+          "type",
           "Stack[0x4]:4"
         ],
         [
-          "nSubId",
+          "subtype",
           "Stack[0x8]:4"
         ]
       ]
@@ -573,34 +573,34 @@
         "SMemFree"
       ],
       "usedTypes": [
-        "D2SevtHandlerNodeStrc",
-        "D2SevtHandlerNodeStrc *",
-        "D2SevtHandlerNodeStrc * *",
-        "D2SevtTypeEntryStrc",
-        "D2SevtTypeEntryStrc *",
-        "pfnSEvtHandler",
+        "IDHASHENTRY",
+        "IDHASHENTRY *",
+        "IDHASHENTRY * *",
+        "TYPEHASHENTRY",
+        "TYPEHASHENTRY *",
+        "SEVTHANDLER",
         "uint32_t"
       ],
       "dh": "96dfdcb7",
       "paramStorage": [
         [
-          "dwEventId",
+          "type",
           "Stack[0x4]:4"
         ],
         [
-          "dwSubId",
+          "subtype",
           "Stack[0x8]:4"
         ],
         [
-          "dwKey",
+          "id",
           "Stack[0xc]:4"
         ],
         [
-          "dwReserved",
+          "flags",
           "Stack[0x10]:4"
         ],
         [
-          "pfnHandler",
+          "handler",
           "Stack[0x14]:4"
         ]
       ]
@@ -620,29 +620,29 @@
         "OperatorDeleteShim"
       ],
       "usedTypes": [
-        "D2SevtHandlerNodeStrc",
-        "D2SevtHandlerNodeStrc *",
-        "D2SevtHandlerTableStrc",
-        "D2SevtTypeEntryStrc",
-        "pfnSEvtHandler",
+        "IDHASHENTRY",
+        "IDHASHENTRY *",
+        "IDHASHTABLE",
+        "TYPEHASHENTRY",
+        "SEVTHANDLER",
         "uint32_t"
       ],
       "dh": "0820fe62",
       "paramStorage": [
         [
-          "nEventId",
+          "type",
           "Stack[0x4]:4"
         ],
         [
-          "nSubId",
+          "subtype",
           "Stack[0x8]:4"
         ],
         [
-          "dwKey",
+          "id",
           "Stack[0xc]:4"
         ],
         [
-          "pfnHandler",
+          "handler",
           "Stack[0x10]:4"
         ]
       ]
@@ -663,19 +663,19 @@
         "OperatorDeleteShim"
       ],
       "usedTypes": [
-        "D2SevtHandlerTableStrc",
-        "D2SevtTypeEntryStrc",
-        "D2SevtTypeEntryStrc *",
+        "IDHASHTABLE",
+        "TYPEHASHENTRY",
+        "TYPEHASHENTRY *",
         "uint32_t"
       ],
       "dh": "e0189636",
       "paramStorage": [
         [
-          "nEventId",
+          "type",
           "Stack[0x4]:4"
         ],
         [
-          "nSubId",
+          "subtype",
           "Stack[0x8]:4"
         ]
       ]
@@ -835,8 +835,8 @@
         "DeleteIdHashTable"
       ],
       "usedTypes": [
-        "D2SevtHandlerTableStrc",
-        "D2SevtTypeEntryStrc",
+        "IDHASHTABLE",
+        "TYPEHASHENTRY",
         "uint32_t"
       ],
       "dh": "f95f755c",
@@ -1358,7 +1358,7 @@
       "dh": "48007d0a",
       "paramStorage": [
         [
-          "pUnderMouse",
+          "data",
           "Stack[0x4]:4"
         ]
       ]
@@ -1414,27 +1414,27 @@
         "LinkedListGetValueAtIndex"
       ],
       "usedTypes": [
-        "D2SevtHandlerNodeStrc",
-        "D2SevtTypeEntryStrc",
-        "pfnSEvtHandler",
+        "IDHASHENTRY",
+        "TYPEHASHENTRY",
+        "SEVTHANDLER",
         "uint32_t"
       ],
       "dh": "d7b2637b",
       "paramStorage": [
         [
-          "dwEventId",
+          "type",
           "Stack[0x4]:4"
         ],
         [
-          "dwSubId",
+          "subtype",
           "Stack[0x8]:4"
         ],
         [
-          "dwKey",
+          "id",
           "Stack[0xc]:4"
         ],
         [
-          "pData",
+          "data",
           "Stack[0x10]:4"
         ]
       ]

@@ -7,6 +7,7 @@
 #include "Source/D2Common/D2Common.globals.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/DataTbls/TokTbls.data.h"
+#include "Source/D2Headers/D2OriginalLimits.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -17,13 +18,13 @@
 #ifndef D2_FREE_POOL_AT
 #define D2_FREE_POOL_AT(pPool, p, szFile, nLine) Fog::Memory::FreeServerMemory((pPool), (p), (szFile), (nLine), 0)
 #endif
-static int nTxtInventorySize = 0; D2_STATIC_GUARD(nTxtInventorySize, "nTxtInventorySize");
-static D2InventoryTxt * pTxtInventory = 0; D2_STATIC_GUARD(pTxtInventory, "pTxtInventory");
+static int sgnInventoryInitStats = 0; D2_STATIC_GUARD(sgnInventoryInitStats, "sgnInventoryInitStats");
+static D2InventoryTxt * sgptInventoryInitStats = 0; D2_STATIC_GUARD(sgptInventoryInitStats, "sgptInventoryInitStats");
 
 
 namespace D2Common::DATATBLS::TokTbls {
 
-// Builds the D2BinFieldInputStrc schema describing inventory.txt (the equipment/inventory grid layout panel) and compiles it via DataTbls::CompileTxt into the pTxtInventory table. Fields map per body-location screen rectangles (invLeft/Right/Top/Bottom, gridX/Y, gridBox W/H, and per-slot rArm/torso/lArm/head/neck/rHand/lHand/belt/feet/gloves left/right/top/bottom/width/height). Asserts the produced record count is exactly 0x20 (else fatal Fog error). Called once during table init; allocates from the passed D2PoolManagerStrc.
+// Builds the D2BinFieldInputStrc schema describing inventory.txt (the equipment/inventory grid layout panel) and compiles it via DataTbls::CompileTxt into the sgptInventoryInitStats table. Fields map per body-location screen rectangles (invLeft/Right/Top/Bottom, gridX/Y, gridBox W/H, and per-slot rArm/torso/lArm/head/neck/rHand/lHand/belt/feet/gloves left/right/top/bottom/width/height). Asserts the produced record count is exactly 0x20 (else fatal Fog error). Called once during table init; allocates from the passed D2PoolManagerStrc.
 // 1.14d mac: 0014228b
 void __fastcall AllocTxtInventory(D2PoolManagerStrc * pMemory) {
     D2BinFieldInputStrc inventory[73] = {
@@ -101,8 +102,8 @@ void __fastcall AllocTxtInventory(D2PoolManagerStrc * pMemory) {
       {"glovesHeight", FIELDTYPE_CHAR, 0, 0xed, 0},
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
-    pTxtInventory = (D2InventoryTxt*)DataTbls::CompileTxt(pMemory, "inventory", inventory, &nTxtInventorySize, 0xf0);
-    if (nTxtInventorySize == 0x20) {
+    sgptInventoryInitStats = (D2InventoryTxt*)DataTbls::CompileTxt(pMemory, "inventory", inventory, &sgnInventoryInitStats, 0xf0);
+    if (sgnInventoryInitStats == NUM_INVENTORY_PAGE_STATS * NUM_GAME_RESOLUTIONS) {
       return;
     }
 
@@ -112,22 +113,22 @@ void __fastcall AllocTxtInventory(D2PoolManagerStrc * pMemory) {
 
 // 1.14d mac: 0014233b
 void __stdcall FreeInventoryTable() {
-    DataTbls::UnloadBin(pTxtInventory);
+    DataTbls::UnloadBin(sgptInventoryInitStats);
 }
 
-// nIndex in EAX: returns &pTxtInventory[nIndex], or NULL when nIndex > nTxtInventorySize (the bound is inclusive in the binary). Halts (InvTbls.cpp line 127, sgptInventoryInitStats) when the table is not loaded.
+// nIndex in EAX: returns &sgptInventoryInitStats[nIndex], or NULL when nIndex > sgnInventoryInitStats (the bound is inclusive in the binary). Halts (InvTbls.cpp line 127, sgptInventoryInitStats) when the table is not loaded.
 // Uncalled in 1.14d: GetInvDimensions, GetGridDimensions and GetBodyDimensions expand it. Lines from docs/data/win-assert-oracle.tsv.
 // 1.14d mac: 001423bb
 static inline D2InventoryTxt * __stdcall InventoryGetLine(uint32_t nIndex) {
-    if (!pTxtInventory) {
+    if (!sgptInventoryInitStats) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7f);
       exit(-1);
     }
-    if (nIndex > (uint32_t)nTxtInventorySize) {
+    if (nIndex > (uint32_t)sgnInventoryInitStats) {
       return nullptr;
     }
 
-    return pTxtInventory + nIndex;
+    return sgptInventoryInitStats + nIndex;
 }
 
 // The txt row of an inventory page in a screen mode: 16 pages per mode.
@@ -150,7 +151,7 @@ void __stdcall GetInvDimensions(int32_t neInventoryPage, int32_t nScreenMode, D2
     pOutput->nBottom = pTxtEntry->invBottom;
 }
 
-// Fills a D2GridScreenCoordinates struct with grid layout data for the given inventory page and screen mode. Indexes pTxtInventory by (nScreenMode*16 + eInventoryPage) and copies gridX/Y, pixel bounds (left/right/top/bottom), and cell size (width/height). Halts with an internal error if the table is null or index is out of range.
+// Fills a D2GridScreenCoordinates struct with grid layout data for the given inventory page and screen mode. Indexes sgptInventoryInitStats by (nScreenMode*16 + eInventoryPage) and copies gridX/Y, pixel bounds (left/right/top/bottom), and cell size (width/height). Halts with an internal error if the table is null or index is out of range.
 // 1.14d mac: 00142413
 void __stdcall GetGridDimensions(int32_t neInventoryPage, int32_t nScreenMode, D2GridScreenCoordinates * pOutput) {
     uint32_t nTxtIndex = sGetTokenIndex(nScreenMode, neInventoryPage);
@@ -165,7 +166,7 @@ void __stdcall GetGridDimensions(int32_t neInventoryPage, int32_t nScreenMode, D
 
 // 1.14d mac: 00142477
 void __stdcall GetBodyDimensions(int32_t neInventoryPage, int32_t nScreenMode, D2InventoryEntryStrc * pOutput, eInventoryBodyLoc eBodyLoc) {
-    D2InventoryEntryStrc* pBodyEntry;
+    D2InventoryEntryStrc* pBodyStats;
     uint8_t byHeight;
     uint16_t wPadCopy;
     uint32_t nTxtIndex = sGetTokenIndex(nScreenMode, neInventoryPage);
@@ -174,13 +175,13 @@ void __stdcall GetBodyDimensions(int32_t neInventoryPage, int32_t nScreenMode, D
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa3);
       exit(-1);
     }
-    pBodyEntry = &pRow->pBody.rArm + eBodyLoc;
-    if (!pBodyEntry) {
+    pBodyStats = &pRow->pBody.rArm + eBodyLoc;
+    if (!pBodyStats) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa5);
       exit(-1);
     }
 
-    *pOutput = *pBodyEntry;
+    *pOutput = *pBodyStats;
 }
 
 } // namespace D2Common::DATATBLS::TokTbls

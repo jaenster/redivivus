@@ -31,11 +31,11 @@ TEST_CASE("quests: A3Q0 Meshif's first-talk line is row 1 for the barbarian and 
     QuestScope tScope(tBarb.pGame);
     D2QuestDataStrc * pQuest = Quest(tBarb.pGame, QUESTINT_SimpleQuest3);
     REQUIRE(pQuest);
-    ScopedNpc tMeshif(tBarb, MonsterUnitMeshif2);
+    ScopedNpc tMeshif(tBarb, MONSTERCLASS_MESHIFACT3);
     REQUIRE(tMeshif.Get());
-    CHECK(Gossip(Quest39::NpcActivateCallback, pQuest, tBarb, tMeshif.Get()) == GossipStrings(pQuest, 1, MonsterUnitMeshif2));
-    CHECK(Gossip(Quest39::NpcActivateCallback, pQuest, tSorc, tMeshif.Get()) == GossipStrings(pQuest, 0, MonsterUnitMeshif2));
-    CHECK_FALSE(GossipStrings(pQuest, 1, MonsterUnitMeshif2).empty());
+    CHECK(Gossip(Quest39::NpcActivateCallback, pQuest, tBarb, tMeshif.Get()) == GossipStrings(pQuest, 1, MONSTERCLASS_MESHIFACT3));
+    CHECK(Gossip(Quest39::NpcActivateCallback, pQuest, tSorc, tMeshif.Get()) == GossipStrings(pQuest, 0, MONSTERCLASS_MESHIFACT3));
+    CHECK_FALSE(GossipStrings(pQuest, 1, MONSTERCLASS_MESHIFACT3).empty());
     // no npc: class -1 is not in the switch
     CHECK(Gossip(Quest39::NpcActivateCallback, pQuest, tBarb, nullptr).empty());
 }

@@ -40,7 +40,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2RosterStrc {
     /* 0x24 */ eD2LevelId eLevelId;
     /* 0x28 */ int nX;
     /* 0x2C */ int nY;
-    /* 0x30 */ uint32_t nPartyState;
+    /* 0x30 */ uint32_t eButton;
     /* 0x34 */ struct D2PlayerListStrc * pPlayerList;
     /* 0x38 */ struct D2RosterLinkListStrc * pRosterLinkList;
     /* 0x3C */ int nPortalGUID1;

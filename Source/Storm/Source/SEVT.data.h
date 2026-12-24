@@ -16,4 +16,4 @@
 // Forward declarations
 struct StormLinkedListStrc;
 
-extern StormLinkedListStrc gpSevtBreakCmdListHead;
+extern StormLinkedListStrc s_breakcmdlist;

@@ -12,6 +12,7 @@
 #include "Source/D2Game/Quests/QUESTS.h"
 #include "Source/D2Game/Unit/SUNITNPC.h"
 #include "Source/D2Game/Unit/sunitproxy.h"
+#include "Source/D2Headers/D2OriginalModes.h"
 
 namespace d2game_items {
 
@@ -25,12 +26,12 @@ constexpr int32_t kCharsi = 0x9a;
 constexpr int32_t kCain = 0x92;
 
 struct Npc {
-    D2UnitStrc * pNpc = nullptr;
+    UNIT * pNpc = nullptr;
 
     explicit Npc(int32_t nClass, int nDx = 2, int nDy = 0) {
         Where & w = Town();
         if (w.pGame) {
-            pNpc = D2Game::Monsters::Spawn::SpawnMonster(w.pGame, w.pRoom, nClass, w.nX + nDx, w.nY + nDy, 1);
+            pNpc = D2Game::Monsters::Spawn::SpawnMonster(w.pGame, w.pRoom, nClass, w.nX + nDx, w.nY + nDy, MMODE_NEUTRAL);
         }
         // The vendor's stock lives in the game's NPC record, shared by every unit of the class: ask
         // for a restock, as the record's timer does (sunitproxy), so this unit gets a store.
@@ -46,7 +47,7 @@ struct Npc {
     }
 
     D2MonsterAiStrc * Ai() const {
-        return pNpc && pNpc->pUnitData.pUnitDataMonster ? pNpc->pUnitData.pUnitDataMonster->pMonsterAi : nullptr;
+        return pNpc && pNpc->uTypeData.ptMonsterInfo ? pNpc->uTypeData.ptMonsterInfo->pMonsterAi : nullptr;
     }
 
     D2GameNpcStrc * Data() const {
@@ -61,17 +62,17 @@ struct Npc {
     // The player starts talking to the NPC (the interact packet's server half). NPC talk sends the
     // quest log, which needs the game's quest set: the first player to join picks it
     // (OnPlayerJoinGame), so a hero joins the quests first.
-    void Talk(D2UnitStrc * pPlayer) {
+    void Talk(UNIT * pPlayer) {
         D2Game::Quests::QUESTS::OnPlayerJoinGame(Town().pGame, pPlayer, 0);
         D2Game::Monster::MonsterAI::NPCBeginInteractionFromUnit(Town().pGame, pPlayer, pNpc, Ai(), 0);
     }
 
     // The 0x38 menu: 1 trade, 2 gamble, 3 hire (UseMenu's quest-state argument carries the menu).
-    int Menu(D2UnitStrc * pPlayer, int nMenu, uint32_t nParam = 0) {
+    int Menu(UNIT * pPlayer, int nMenu, uint32_t nParam = 0) {
         return NPC::UseMenu(Town().pGame, pPlayer, (eD2QuestState)nMenu, Guid(), nParam);
     }
 
-    void Close(D2UnitStrc * pPlayer) {
+    void Close(UNIT * pPlayer) {
         D2Game::PLAYER::Player::EndInteraction(Town().pGame, pPlayer);
     }
 

@@ -25,15 +25,15 @@
       "dh": "627a2b81",
       "paramStorage": [
         [
-          "byFlags",
+          "flags",
           "Stack[0x4]:1"
         ],
         [
-          "szText",
+          "buffer",
           "Stack[0x8]:4"
         ],
         [
-          "nBufSize",
+          "bufferChars",
           "Stack[0xc]:4"
         ]
       ]
@@ -61,15 +61,15 @@
       "dh": "ae90ea05",
       "paramStorage": [
         [
-          "byFlags",
+          "flags",
           "ECX:4"
         ],
         [
-          "pszSubKey",
+          "keyname",
           "EDX:4"
         ],
         [
-          "szValueName",
+          "valuename",
           "Stack[0x4]:4"
         ]
       ]
@@ -100,31 +100,31 @@
       "dh": "9337db14",
       "paramStorage": [
         [
-          "pdwType",
+          "datatype",
           "ECX:4"
         ],
         [
-          "pbData",
+          "buffer",
           "EDX:4"
         ],
         [
-          "pszSubKey",
+          "keyname",
           "Stack[0x4]:4"
         ],
         [
-          "byFlags",
+          "flags",
           "Stack[0x8]:1"
         ],
         [
-          "dwBufSize",
+          "bytes",
           "Stack[0xc]:4"
         ],
         [
-          "szValueName",
+          "valuename",
           "EBX:4"
         ],
         [
-          "pdwDataLen",
+          "bytesread",
           "ESI:4"
         ]
       ]
@@ -153,27 +153,27 @@
       "dh": "e84363e7",
       "paramStorage": [
         [
-          "pszSubKey",
+          "keyname",
           "ECX:4"
         ],
         [
-          "szValueName",
+          "valuename",
           "EDX:4"
         ],
         [
-          "dwType",
+          "datatype",
           "Stack[0x4]:4"
         ],
         [
-          "pbData",
+          "buffer",
           "Stack[0x8]:4"
         ],
         [
-          "dwDataLen",
+          "bytes",
           "Stack[0xc]:4"
         ],
         [
-          "dwFlags",
+          "flags",
           "EBX:4"
         ]
       ]
@@ -199,15 +199,15 @@
       "dh": "0bf2b85a",
       "paramStorage": [
         [
-          "pszSubKey",
+          "keyname",
           "Stack[0x4]:4"
         ],
         [
-          "szValueName",
+          "valuename",
           "Stack[0x8]:4"
         ],
         [
-          "byFlags",
+          "flags",
           "Stack[0xc]:4"
         ]
       ]
@@ -236,23 +236,23 @@
       "dh": "66adae6d",
       "paramStorage": [
         [
-          "pszSubKey",
+          "keyname",
           "Stack[0x4]:4"
         ],
         [
-          "szValueName",
+          "valuename",
           "Stack[0x8]:4"
         ],
         [
-          "nFlags",
+          "flags",
           "Stack[0xc]:4"
         ],
         [
-          "pbData",
+          "buffer",
           "Stack[0x10]:4"
         ],
         [
-          "dwBufSize",
+          "buffersize",
           "Stack[0x14]:4"
         ],
         [
@@ -282,23 +282,23 @@
       "dh": "a90b276f",
       "paramStorage": [
         [
-          "szSubKey",
+          "keyname",
           "Stack[0x4]:4"
         ],
         [
-          "szValueName",
+          "valuename",
           "Stack[0x8]:4"
         ],
         [
-          "nFlags",
+          "flags",
           "Stack[0xc]:4"
         ],
         [
-          "szOutBuf",
+          "buffer",
           "Stack[0x10]:4"
         ],
         [
-          "dwOutBufSize",
+          "buffersize",
           "Stack[0x14]:4"
         ]
       ]
@@ -328,19 +328,19 @@
       "dh": "752bd707",
       "paramStorage": [
         [
-          "pTree",
+          "keyname",
           "Stack[0x4]:4"
         ],
         [
-          "pKey",
+          "valuename",
           "Stack[0x8]:4"
         ],
         [
-          "byFlags",
+          "flags",
           "Stack[0xc]:1"
         ],
         [
-          "pnOut",
+          "value",
           "Stack[0x10]:4"
         ]
       ]
@@ -369,23 +369,23 @@
       "dh": "9294250b",
       "paramStorage": [
         [
-          "pszSubKey",
+          "keyname",
           "Stack[0x4]:4"
         ],
         [
-          "szValueName",
+          "valuename",
           "Stack[0x8]:4"
         ],
         [
-          "nFlags",
+          "flags",
           "Stack[0xc]:4"
         ],
         [
-          "pbData",
+          "data",
           "Stack[0x10]:4"
         ],
         [
-          "dwDataLen",
+          "databytes",
           "Stack[0x14]:4"
         ]
       ]
@@ -414,19 +414,19 @@
       "dh": "34af0cb7",
       "paramStorage": [
         [
-          "pszSubKey",
+          "keyname",
           "Stack[0x4]:4"
         ],
         [
-          "szValueName",
+          "valuename",
           "Stack[0x8]:4"
         ],
         [
-          "nFlags",
+          "flags",
           "Stack[0xc]:4"
         ],
         [
-          "pszValue",
+          "string",
           "Stack[0x10]:4"
         ]
       ]
@@ -452,19 +452,19 @@
       "dh": "e0b4ee31",
       "paramStorage": [
         [
-          "szRegistry",
+          "keyname",
           "Stack[0x4]:4"
         ],
         [
-          "szRegistryKey",
+          "valuename",
           "Stack[0x8]:4"
         ],
         [
-          "nFlags",
+          "flags",
           "Stack[0xc]:4"
         ],
         [
-          "nValue",
+          "value",
           "Stack[0x10]:4"
         ]
       ]

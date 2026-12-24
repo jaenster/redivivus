@@ -42,7 +42,7 @@ BOOL __fastcall SendToClientOnline(D2QServerStrc * pQServer, D2QServerClientConn
 static inline void __fastcall AllocConnectionStruct(int nSocket, in_addr nIpAddress, D2QServerStrc * pQServerStrc) {
     D2QServerClientContainerStrc* pClientContainer = QSrvAddClient(pQServerStrc, nSocket, nIpAddress);
     if (pQServerStrc->pfnOnClientAcceptedHook) {
-      pQServerStrc->pfnOnClientAcceptedHook(pQServerStrc, pClientContainer->client.nClientToken, ".\\Src\\QServer\\QServer98.cpp", 0x91);
+      pQServerStrc->pfnOnClientAcceptedHook(pQServerStrc, pClientContainer->client.clientID, ".\\Src\\QServer\\QServer98.cpp", 0x91);
     }
 }
 
@@ -207,22 +207,22 @@ DWORD __stdcall sServerThread(D2QServerStrc * pQServer) {
           if (pClient) {
             EnterCriticalSection(&pClient->clientLock);
             int nReceived = 0;
-            if (pClient->nBytesRead <= sizeof(pClient->aRecvBuffer)) {
-              nReceived = recv(hSocket, pClient->aRecvBuffer + pClient->nBytesRead, sizeof(pClient->aRecvBuffer) - pClient->nBytesRead, 0);
+            if (pClient->nMsgBuffSize <= sizeof(pClient->aRecvBuffer)) {
+              nReceived = recv(hSocket, pClient->aRecvBuffer + pClient->nMsgBuffSize, sizeof(pClient->aRecvBuffer) - pClient->nMsgBuffSize, 0);
             }
             LeaveCriticalSection(&pClient->clientLock);
             if (nReceived != -1) {
               if (nReceived) {
                 EnterCriticalSection(&pClient->clientLock);
-                pClient->nBytesRead += nReceived;
+                pClient->nMsgBuffSize += nReceived;
                 LeaveCriticalSection(&pClient->clientLock);
                 QSrvProcessMsg(pQServer, pClient);
                 SetEvent(pQServer->hEmptyEvent);
               } else {
-                QSrvCloseRemoteConnection(pQServer, pClient->nClientToken, ".\\Src\\QServer\\QServer98.cpp", 0x192);
+                QSrvCloseRemoteConnection(pQServer, pClient->clientID, ".\\Src\\QServer\\QServer98.cpp", 0x192);
               }
             } else {
-              QSrvCloseRemoteConnection(pQServer, pClient->nClientToken, ".\\Src\\QServer\\QServer98.cpp", 0x192);
+              QSrvCloseRemoteConnection(pQServer, pClient->clientID, ".\\Src\\QServer\\QServer98.cpp", 0x192);
             }
           } else {
             recv(hSocket, sBuffers.aDiscardBuf, sizeof(sBuffers.aDiscardBuf), 0);

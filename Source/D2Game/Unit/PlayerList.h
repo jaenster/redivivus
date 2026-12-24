@@ -15,7 +15,7 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Forward declarations
-struct D2UnitStrc;
+struct UNIT;
 struct SGAMEDATA;
 
 // Data types
@@ -39,29 +39,29 @@ namespace D2Game::UNIT::PlayerList {
 // @evidence Allocates a 0x14-byte D2UnitPlayerListStrc (PlayerList.cpp:0x6d),
 // guards with FindEntry and links it into pPlayerData->pPlayerList. 004dc270 allocates the
 // 4-byte list head (line 0x25). Two different allocations, one name.
-void __fastcall AddPlayerEntry(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit1, struct D2UnitStrc * pUnit2);
+void __fastcall AddPlayerEntry(::SGAMEDATA * pGame, struct UNIT * pUnit1, struct UNIT * pUnit2);
 // @sourcefile .\UNIT\PlayerList.cpp
-void __fastcall RemoveFromList(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pOtherPlayer);
+void __fastcall RemoveFromList(::SGAMEDATA * pGame, struct UNIT * pUnit, struct UNIT * pOtherPlayer);
 // Updates the relationship flags between pUnit and pTargetUnit in pUnit's player list, then sends packet 0x8C (RelationshipUpdate) to pTargetUnit's client. dwFlagMask selects which relationship bits to modify; nParam=0 clears them, non-zero sets them. No-op if the two units are the same or no list entry exists for pTargetUnit.
-void __fastcall SendRelationshipStatus(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pTargetUnit, uint32_t dwFlagMask, int32_t bSet);
-uint32_t __fastcall GetFlagsMasked(struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, uint32_t nMaskFlags);
-uint16_t __fastcall GetFlags(struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2);
-void __fastcall SetPlayerRelationship(struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, int32_t nRelationship);
-uint16_t __fastcall IsPartied(struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2);
+void __fastcall SendRelationshipStatus(::SGAMEDATA * pGame, struct UNIT * pUnit, struct UNIT * pTargetUnit, uint32_t dwFlagMask, int32_t bSet);
+uint32_t __fastcall GetFlagsMasked(struct UNIT * pUnit, struct UNIT * pUnit2, uint32_t nMaskFlags);
+uint16_t __fastcall GetFlags(struct UNIT * pUnit, struct UNIT * pUnit2);
+void __fastcall SetPlayerRelationship(struct UNIT * pUnit, struct UNIT * pUnit2, int32_t nRelationship);
+uint16_t __fastcall IsPartied(struct UNIT * pUnit, struct UNIT * pUnit2);
 // Sends SCMD 0x8B (PlayerRelationship) packet to pUnit's client reflecting the party/hostility relationship with pUnit2. Walks pUnit's player list to find the entry matching pUnit2's GUID, then—if the units differ and the list entry exists—calls SendPlayerRelationship with the target GUID and bIsPartied flag.
 // @sourcefile .\UNIT\PlayerList.cpp
-void __fastcall SendRelationshipStatus2(struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2);
+void __fastcall SendRelationshipStatus2(struct UNIT * pUnit, struct UNIT * pUnit2);
 // Looks up the relationship list entry for pOtherUnit in pUnit's player list and sends packet 0x8C (RelationshipUpdate) with the current nRelationshipFlags to pOtherUnit's client. Read-only: does not modify flags. No-op if units are the same or no entry exists.
-void __fastcall PartySendRelationshipForPlayer(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pOtherUnit);
+void __fastcall PartySendRelationshipForPlayer(::SGAMEDATA * pGame, struct UNIT * pUnit, struct UNIT * pOtherUnit);
 // Establishes a bidirectional player-list relationship between pUnit and pOtherPlayer: allocates entries for both directions, sends packet 0x8D (AssignPlayerToParty), clears bIsPartied flags, updates party membership based on current party ID, and broadcasts the full relationship table of pUnit to pOtherPlayer via 0x8C packets.
-void __fastcall AddBothWays(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pOtherPlayer);
-void __fastcall PartyBroadcastPlayerToAllUnits(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
-void __fastcall PartyRefreshPlayerListRelationships(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
-DWORD __fastcall GetHostileDelay(struct D2UnitStrc * pUnit, struct D2UnitStrc * pPlayer);
-void __fastcall SetHostileDelay(struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, int32_t nDelayFrames);
-void __fastcall RemoveFromListCallback(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2);
+void __fastcall AddBothWays(::SGAMEDATA * pGame, struct UNIT * pUnit, struct UNIT * pOtherPlayer);
+void __fastcall PartyBroadcastPlayerToAllUnits(::SGAMEDATA * pGame, struct UNIT * pUnit);
+void __fastcall PartyRefreshPlayerListRelationships(::SGAMEDATA * pGame, struct UNIT * pUnit);
+DWORD __fastcall GetHostileDelay(struct UNIT * pUnit, struct UNIT * pPlayer);
+void __fastcall SetHostileDelay(struct UNIT * pUnit, struct UNIT * pUnit2, int32_t nDelayFrames);
+void __fastcall RemoveFromListCallback(::SGAMEDATA * pGame, struct UNIT * pUnit, struct UNIT * pUnit2);
 // @sourcefile .\UNIT\PlayerList.cpp
-void __fastcall PlayerDataFreePlayerList(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
+void __fastcall PlayerDataFreePlayerList(::SGAMEDATA * pGame, struct UNIT * pUnit);
 #endif // D2_MODULE_D2Game
 // 1 internal function (defined in .cpp)
 

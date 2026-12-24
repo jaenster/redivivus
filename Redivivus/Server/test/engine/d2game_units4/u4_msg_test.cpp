@@ -8,6 +8,7 @@
 #include "Source/D2Common/Chat/Chat.h"
 #include "Source/D2Game/Game/SCmd.h"
 #include "Source/D2Game/Unit/SUnitMsg.h"
+#include "Source/D2Headers/D2OriginalModes.h"
 
 #include <string.h>
 
@@ -24,7 +25,7 @@ constexpr int kFallen = 19;  // monstats.txt row 19, fallen1
 struct Setup {
     TestPlayer tP;
     UnitScope tScope;
-    D2UnitStrc * pMon = nullptr;
+    UNIT * pMon = nullptr;
     Setup(const char * szName, uint32_t nSeed) : tP(1, szName) {
         if (!tP.Ok()) {
             return;
@@ -32,9 +33,9 @@ struct Setup {
         ResetSeed(nSeed);
         POINT tAt;
         D2Common::Units::GetCoords(tP.pUnit, &tAt);
-        D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(tP.pUnit);
+        ROOM * pRoom = D2Common::Units::UnitGetRoom(tP.pUnit);
         for (int d = 2; d < 8 && !pMon; d++) {
-            pMon = D2Game::Monsters::Spawn::SpawnMonster(tP.pGame, pRoom, kFallen, tAt.x + d, tAt.y, 1);
+            pMon = D2Game::Monsters::Spawn::SpawnMonster(tP.pGame, pRoom, kFallen, tAt.x + d, tAt.y, MMODE_NEUTRAL);
         }
     }
 };
@@ -68,7 +69,7 @@ TEST_CASE("units4: QueueUnitStat sends the 0x9e, 0x9f or 0xa0 stat packet by the
     REQUIRE(pa0.size() == 1);
     REQUIRE(p9e[0].size() == 7);
     CHECK(p9e[0][1] == 12);
-    CHECK(ReadU32(&p9e[0][2]) == s.pMon->nUnitGUID);
+    CHECK(ReadU32(&p9e[0][2]) == s.pMon->dwId);
     CHECK(p9e[0][6] == 0x42);
     REQUIRE(p9f[0].size() == 8);
     CHECK(p9f[0][1] == 13);
@@ -104,7 +105,7 @@ TEST_CASE("units4: QueueUnitStatChange skips an unchanged value and sends the ch
     REQUIRE(pa0.size() == 1);
     REQUIRE(pa1[0].size() == 7);
     CHECK(pa1[0][1] == 13);
-    CHECK(ReadU32(&pa1[0][2]) == s.pMon->nUnitGUID);
+    CHECK(ReadU32(&pa1[0][2]) == s.pMon->dwId);
     CHECK(pa1[0][6] == 30);
     REQUIRE(pa2[0].size() == 8);
     CHECK(ReadU16(&pa2[0][6]) == 1000);
@@ -127,7 +128,7 @@ TEST_CASE("units4: QueueUseSkillOnPoint goes out as the 0x9a skill-on-point pack
     REQUIRE(p.size() == 1);
     REQUIRE(p[0].size() == 0x11);
     CHECK(p[0][1] == UNIT_MONSTER);
-    CHECK(ReadU32(&p[0][2]) == s.pMon->nUnitGUID);
+    CHECK(ReadU32(&p[0][2]) == s.pMon->dwId);
     CHECK(ReadU32(&p[0][6]) == 0x31u);
     CHECK(p[0][10] == 7);
     CHECK(ReadU16(&p[0][11]) == 0x1111);
@@ -149,8 +150,8 @@ TEST_CASE("units4: hover text goes out as a 0x26 overhead message, no text as th
     REQUIRE(a.size() == 6);
     CHECK(a[0] == 0x76);
     CHECK(a[1] == UNIT_MONSTER);
-    CHECK(ReadU32(&a[2]) == s.pMon->nUnitGUID);
-    // A null unit sends type UNIT_COUNT (6) and GUID -1.
+    CHECK(ReadU32(&a[2]) == s.pMon->dwId);
+    // A null unit sends type NUM_UNITTYPE (6) and GUID -1.
     Msg::PlayerSendHoverTextToClient(nullptr, s.tP.pClient);
     a = s.tP.Drain();
     REQUIRE(a.size() == 6);
@@ -170,7 +171,7 @@ TEST_CASE("units4: hover text goes out as a 0x26 overhead message, no text as th
     CHECK(a[0] == 0x26);
     CHECK(a[1] == 5);
     CHECK(a[3] == UNIT_MONSTER);
-    CHECK(ReadU32(&a[4]) == s.pMon->nUnitGUID);
+    CHECK(ReadU32(&a[4]) == s.pMon->dwId);
     CHECK(a[10] == 0);
     CHECK(memcmp(&a[11], szText, strlen(szText) + 1) == 0);
 }

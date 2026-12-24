@@ -12,6 +12,7 @@
 #include "Source/Fog/Fog.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Headers/D2UnitAccess.h"
+#include "Source/D2Headers/D2OriginalModes.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -36,7 +37,7 @@ static_assert(sizeof(void*) != 4 || sizeof(::D2ObjectControlSub0x1110) == 0x10, 
 
 #ifndef RECON_FPTD_fpForEachClientFn
 #define RECON_FPTD_fpForEachClientFn
-typedef void (__fastcall *fpForEachClientFn)(D2ClientStrc * pClient, void * pContext);
+typedef void (__fastcall *fpForEachClientFn)(SCLIENT * pClient, void * pContext);
 #endif
 
 namespace D2Game::Objects::ObjectsRgn {
@@ -84,14 +85,14 @@ int32_t __fastcall AllocObjectControl(::SGAMEDATA * pGame) {
         pObjectControl->sShrinesRng.aShrinesRng[nClass] = D2_ALLOC_POOL_AT(pGame->pMemoryPool, sizeof(int32_t) * aShrineClassCounts[nClass], ".\\OBJECTS\\objrgn.cpp", 0x54);
         memset(pObjectControl->sShrinesRng.aShrinesRng[nClass], 0, sizeof(int32_t) * aShrineClassCounts[nClass]);
       }
-      pObjectControl->sShrinesRng.nShrinesCount[nClass] = 0;
+      pObjectControl->sShrinesRng.NumShrineSubTypes[nClass] = 0;
     }
 
     for (int nShrine = 0; nShrine < nShrinesTxtCount; nShrine++) {
       uint8_t nEffectClass = D2Common::DATATBLS::ObjectTbls::ShrinesGetLine(nShrine)->nEffectClass;
       if (nEffectClass < (int)_countof(aShrineClassCounts)) {
-        ((int32_t*)pObjectControl->sShrinesRng.aShrinesRng[nEffectClass])[pObjectControl->sShrinesRng.nShrinesCount[nEffectClass]] = nShrine;
-        pObjectControl->sShrinesRng.nShrinesCount[nEffectClass] += 1;
+        ((int32_t*)pObjectControl->sShrinesRng.aShrinesRng[nEffectClass])[pObjectControl->sShrinesRng.NumShrineSubTypes[nEffectClass]] = nShrine;
+        pObjectControl->sShrinesRng.NumShrineSubTypes[nEffectClass] += 1;
       }
     }
 
@@ -144,7 +145,7 @@ D2ObjectRngStrc * __fastcall GetObjectLevelRng(::SGAMEDATA * pGame, eD2LevelId e
 }
 
 // 1.14d mac: 001f5972
-D2SeedStrc * __fastcall GetObjectControlSeed(::SGAMEDATA * pGame, D2RoomStrc * pRoom) {
+D2SeedStrc * __fastcall GetObjectControlSeed(::SGAMEDATA * pGame, ROOM * pRoom) {
     return &pGame->pObjectControl->sSeed;
 }
 
@@ -159,7 +160,7 @@ void __fastcall IncrementObjectTypeCount(::SGAMEDATA * pGame, uint32_t nObjectTy
     }
 }
 
-void __fastcall SendChat(D2ClientStrc * pClient, char * * ppMessage) {
+void __fastcall SendChat(SCLIENT * pClient, char * * ppMessage) {
     GAME::SCmd::SendChatStart(pClient, (D2SCmdChatStartStrc*)*ppMessage);
 }
 
@@ -177,7 +178,7 @@ void __thiscall SendDebugMessageToEveryone(::SGAMEDATA * pThis, char * pMessage)
 #endif
     __frame0.sPacket.szName[0] = '\0';
     __frame0.sPacket.nColor = '\0';
-    strcpy(__frame0.sPacket.szMessage, pMessage);
+    strcpy(__frame0.sPacket.bCustomText, pMessage);
 
     __frame0.sPacket.nMessageColor = '\0';
     __frame0.sPacket.nPacketId = '&';
@@ -206,11 +207,11 @@ void __fastcall Debug(::SGAMEDATA * pGame) {
 
 // @sourcefile .\OBJECTS\objrgn.cpp
 // 1.14d mac: 001f5991
-void __fastcall AllocObjectControlSub0x1110(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2RoomStrc * pRoom) {
+void __fastcall AllocObjectControlSub0x1110(::SGAMEDATA * pGame, ::UNIT * pUnit, ROOM * pRoom) {
     int32_t nCoord;
     D2ObjectControlStrc* pObjectControl = pGame->pObjectControl;
     D2ObjectControlSub0x1110* pNewSub = D2_NEW_POOL_AT(pGame->pMemoryPool, D2ObjectControlSub0x1110, ".\\OBJECTS\\objrgn.cpp", 0x177);
-    eD2UnitType eUnitType = UnitGetType(pUnit);
+    UNIT_TYPE eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nCoord = pUnit->pPath.pStaticPath->nPosX;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -241,16 +242,16 @@ void __fastcall AllocObjectControlSub0x1110(::SGAMEDATA * pGame, D2UnitStrc * pU
 void __fastcall InitFuncWaypoint(D2ObjectInitFnArg * pInitArg) {
     D2ObjectsTxt* pObjectsTxt;
     int nCoord;
-    D2UnitStrc* pUnit;
+    ::UNIT* pUnit;
     D2ObjectControlStrc* pObjectControl = pInitArg->pGame->pObjectControl;
     D2ObjectControlSub0x1110* pSub0x1110 = pObjectControl->pSub0x1110;
     if (pSub0x1110) {
       int32_t dwUnitClassId;
       do {
-        if (pSub0x1110->pRoom == pInitArg->pRoom || pInitArg->pRoom && (nCoord = pSub0x1110->sCoords.x , nCoord >= pInitArg->pRoom->sCoords.dwXStart) && nCoord < pInitArg->pRoom->sCoords.dwXSize + pInitArg->pRoom->sCoords.dwXStart && (nCoord = pSub0x1110->sCoords.y , nCoord >= pInitArg->pRoom->sCoords.dwYStart && nCoord < pInitArg->pRoom->sCoords.dwYSize + pInitArg->pRoom->sCoords.dwYStart)) {
+        if (pSub0x1110->pRoom == pInitArg->pRoom || pInitArg->pRoom && (nCoord = pSub0x1110->sCoords.x , nCoord >= pInitArg->pRoom->tCoords.nBackCornerGameX) && nCoord < pInitArg->pRoom->tCoords.nSizeGameX + pInitArg->pRoom->tCoords.nBackCornerGameX && (nCoord = pSub0x1110->sCoords.y , nCoord >= pInitArg->pRoom->tCoords.nBackCornerGameY && nCoord < pInitArg->pRoom->tCoords.nSizeGameY + pInitArg->pRoom->tCoords.nBackCornerGameY)) {
           pUnit = pInitArg->pObject;
-          if (!pUnit || UnitGetMode(pUnit) == Death) {
-            D2Common::Units::ChangeAnimMode(pUnit, 1);
+          if (!pUnit || UnitGetMode(pUnit) == OBJECT_MODE_NEUTRAL) {
+            D2Common::Units::ChangeAnimMode(pUnit, OBJECT_MODE_OPERATING);
             if (!pInitArg->pObject) {
               dwUnitClassId = -1;
             } else {
@@ -270,12 +271,12 @@ void __fastcall InitFuncWaypoint(D2ObjectInitFnArg * pInitArg) {
       } while (pSub0x1110);
     }
 
-    BOOL bIsInTown = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pInitArg->pRoom);
+    BOOL bIsInTown = D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(pInitArg->pRoom);
     if (!bIsInTown) {
       return;
     }
 
-    D2Common::Units::ChangeAnimMode(pInitArg->pObject, 2);
+    D2Common::Units::ChangeAnimMode(pInitArg->pObject, OBJECT_MODE_OPENED);
 }
 
 // 1.14d mac: 001f5b85
@@ -421,10 +422,10 @@ int32_t __fastcall GetTrapMonsterClassId(D2ObjectModeArg * pObjectModeArg) {
     int32_t nAct2MonId;
     int nMonCount;
     int anActMonIds[6];
-    eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(D2Common::Units::UnitGetRoom(pObjectModeArg->pVictim));
-    eAct eActNo = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
+    eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(D2Common::Units::UnitGetRoom(pObjectModeArg->hObject));
+    eAct eActNo = D2Common::Drlg::DrlgGetActNum(eLevel);
     pLevelRng = pObjectModeArg->pGame->pObjectControl->aLevelsRng[eLevel];
-    if (pLevelRng->nMonClassId < 0 || pLevelRng->nMonClassId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+    if (pLevelRng->nMonClassId < 0 || pLevelRng->nMonClassId >= D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
       nDefaultMonId = 5;
       nAct2MonId = 0x60;
       anActMonIds[0] = 0;

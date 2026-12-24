@@ -6,6 +6,7 @@
 #include "Redivivus/Server/test/engine/d2game_quests3/quests3_fixture.h"
 
 #include "Source/D2Game/Quests/A1Q4.h"
+#include "Source/D2Headers/D2OriginalModes.h"
 
 using namespace quests3;
 
@@ -32,7 +33,7 @@ bool Listed(const D2QuestGUIDStrc & t, uint32_t nGuid) {
 int CainCount(::SGAMEDATA * pGame) {
     int n = 0;
     for (uint32_t nGuid : D2GamePlayersTest::UnitGuids(pGame, UNIT_MONSTER)) {
-        D2UnitStrc * p = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, nGuid);
+        UNIT * p = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, nGuid);
         n += p && p->nClassId == 0x92 ? 1 : 0;
     }
     return n;
@@ -52,7 +53,7 @@ TEST_CASE("quests: A1Q4 ForceStartQuest jumps to state 7 and locks the unfinishe
     D2QuestDataA1Q4Strc * pData = pQuest->pQuestSpecificData.pA1Q4;
     D2BitBufferStrc * pRec = Record(tPlayer);
     ClearCain(pRec);
-    Unset(tPlayer.pGame->pQuestControl->pQuestFlags, QUEST_TheSearchForCain, QUESTSTATE_JustCompleted);
+    Unset(tPlayer.pGame->hsQuestList->pQuestFlags, QUEST_TheSearchForCain, QUESTSTATE_JustCompleted);
     pQuest->nStateFlag = 2;
     pData->sSub.bQuestObjectsActivated = 0;
     pData->sSub.bCairnStonesObjectSaved = 0;
@@ -75,7 +76,7 @@ TEST_CASE("quests: A1Q4 ForceStartQuest jumps to state 7 and locks the unfinishe
     CHECK(GameFlag(tPlayer.pGame, QUEST_TheSearchForCain, QUESTSTATE_JustCompleted));
     // MarkCannotComplete: not Completed/RewardAwaits -> CannotComplete and listed in sQuestGUID1
     CHECK(Has(pRec, QUEST_TheSearchForCain, QUESTSTATE_CannotCompleteQuestInGame));
-    CHECK(Listed(pData->sQuestGUID1, tPlayer.pUnit->nUnitGUID));
+    CHECK(Listed(pData->sQuestGUID1, tPlayer.pUnit->dwId));
     // NotifyQuestStateToPlayer: a 0x5D for internal quest 4
     CHECK_FALSE(QuestStatePackets(tPlayer.Drain(), 4).empty());
 
@@ -157,22 +158,22 @@ TEST_CASE("quests: A1Q4 InitTristramObjects restores Cain at his start spot and 
 
     // the start object exists: InitFuncCainStartPosition records it and, pending and no Cain,
     // spawns Cain (0x109); then the portal object 0xbd goes up at Cain's feet
-    D2UnitStrc * pMarker = D2Game::UNIT::SUnit::SpawnUnitByType(tPlayer.pGame, D2Common::Units::UnitGetRoom(tPlayer.pUnit), UNIT_OBJECT, 29,
-                                                                D2Common::Units::GetXPosFromDynamicPathUnit(tPlayer.pUnit) + 3,
-                                                                D2Common::Units::GetYPosFromDynamicPathUnit(tPlayer.pUnit) + 3, 0, 0);
+    UNIT * pMarker = D2Game::UNIT::SUnit::SpawnUnitByType(tPlayer.pGame, D2Common::Units::UnitGetRoom(tPlayer.pUnit), UNIT_OBJECT, 29,
+                                                                D2Common::Units::UnitGetGameX(tPlayer.pUnit) + 3,
+                                                                D2Common::Units::UnitGetGameY(tPlayer.pUnit) + 3, 0, 0);
     REQUIRE(pMarker);
-    pData->sSub.nCainSpawnObjectGUID = (int)pMarker->nUnitGUID;
+    pData->sSub.nCainSpawnObjectGUID = (int)pMarker->dwId;
     pData->nCainTownPortalGUID = 0;
     A1Q4::InitTristramObjects(tPlayer.pGame, tPlayer.pUnit);
-    CHECK(pData->sSub.nCainStartX == D2Common::Units::GetXPosFromDynamicPathUnit(pMarker));
-    D2UnitStrc * pCain = AddedOfClass(tPlayer.pGame, tSpawn, UNIT_MONSTER, 0x109);
+    CHECK(pData->sSub.nCainStartX == D2Common::Units::UnitGetGameX(pMarker));
+    UNIT * pCain = AddedOfClass(tPlayer.pGame, tSpawn, UNIT_MONSTER, 0x109);
     REQUIRE(pCain);
     CHECK(pData->sSub.bCairnMonsterSaved == 1);
     CHECK(pData->sSub.bPendingCairnActivation == 0);
-    CHECK((uint32_t)pData->sSub.nCainMonsterGUID == pCain->nUnitGUID);
-    D2UnitStrc * pPortal = AddedOfClass(tPlayer.pGame, tSpawn, UNIT_OBJECT, 0xbd);
+    CHECK((uint32_t)pData->sSub.nCainMonsterGUID == pCain->dwId);
+    UNIT * pPortal = AddedOfClass(tPlayer.pGame, tSpawn, UNIT_OBJECT, 0xbd);
     REQUIRE(pPortal);
-    CHECK((uint32_t)pData->nCainTownPortalGUID == pPortal->nUnitGUID);
+    CHECK((uint32_t)pData->nCainTownPortalGUID == pPortal->dwId);
 }
 
 TEST_CASE("quests: A1Q4 the classic cow portal recipe needs Terror's End") {
@@ -183,12 +184,12 @@ TEST_CASE("quests: A1Q4 the classic cow portal recipe needs Terror's End") {
     D2BitBufferStrc * pRec = Record(tPlayer);
     ClearCain(pRec);
     Unset(pRec, QUEST_TerrorsEnd, QUESTSTATE_Completed);
-    Unset(tPlayer.pGame->pQuestControl->pQuestFlags, QUEST_TheSearchForCain, QUESTSTATE_Step0x11);
-    const int bExpansion = tPlayer.pGame->bExpansion;
-    tPlayer.pGame->bExpansion = 0;
+    Unset(tPlayer.pGame->hsQuestList->pQuestFlags, QUEST_TheSearchForCain, QUESTSTATE_Step0x11);
+    const int bExpansion = tPlayer.pGame->fExpansion;
+    tPlayer.pGame->fExpansion = 0;
     // classic game, Diablo not killed: refused (returns 0, no Step0x11 on the game record)
     const BOOL bResult = A1Q4::CubeSpecialOutputCowPortal(tPlayer.pGame, tPlayer.pUnit);
-    tPlayer.pGame->bExpansion = bExpansion;
+    tPlayer.pGame->fExpansion = bExpansion;
     CHECK(bResult == 0);
     CHECK_FALSE(GameFlag(tPlayer.pGame, QUEST_TheSearchForCain, QUESTSTATE_Step0x11));
 }
@@ -206,7 +207,7 @@ TEST_CASE("quests: A1Q4 the fifth stone finds StoneLambda in the rooms when no t
     ScopedUnit tLambda(tPlayer, 21, 2, 3);  // objects.txt 21 StoneLambda (0x15)
     ScopedUnit tAlpha(tPlayer, 17, 5, 3);   // objects.txt 17 StoneAlpha
     REQUIRE((tLambda.Get() && tAlpha.Get()));
-    REQUIRE(UnitGetMode(tAlpha.Get()) == eD2ObjectAnimMode_ns::Neutral);
+    REQUIRE(UnitGetMode(tAlpha.Get()) == OBJECT_MODE_NEUTRAL);
     D2QuestDataStrc * pQuest = Quest(tPlayer.pGame, QUESTINT_TheSearchForCain);
     D2QuestDataA1Q4Strc * pBlock = pQuest->pQuestSpecificData.pA1Q4;
     // the stone order overlays the block start: int16 aStones[5] at +0, u16 index at +0xc, GUIDs at +0x10
@@ -222,7 +223,7 @@ TEST_CASE("quests: A1Q4 the fifth stone finds StoneLambda in the rooms when no t
     pBlock->sSub.bRescueArmed = 0;
     pBlock->sSub.bStoneSequenceComplete = 0;
     pBlock->sSub.nRewardRetryCount = 3;
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 5;
     pQuest->nStateFlagPrev = 4;  // already 4: no rebroadcast, no Step0x04
     D2BitBufferStrc * pRec = Record(tPlayer);
@@ -235,10 +236,10 @@ TEST_CASE("quests: A1Q4 the fifth stone finds StoneLambda in the rooms when no t
     CHECK((uint32_t)aGuids[4] == tAlpha.Guid());
     CHECK(pBlock->sSub.bStoneSequenceComplete == 1);
     CHECK(pBlock->sSub.nRewardRetryCount == 2);
-    CHECK(UnitGetMode(tAlpha.Get()) == eD2ObjectAnimMode_ns::Operating);
+    CHECK(UnitGetMode(tAlpha.Get()) == OBJECT_MODE_OPERATING);
     CHECK_FALSE(HasItem(tPlayer, d2game_quests_a1::kDecipheredScroll));
     // Lambda found by the room walk: the Cairnstones missile goes up beside it
-    CHECK(tSpawn.AddedOfClass(UNIT_MISSILE, MISSILE_Cairnstones) == 1);
+    CHECK(tSpawn.AddedOfClass(UNIT_MISSILE, MISSILE_CAIRNSTONES) == 1);
     CHECK_FALSE(Has(pRec, QUEST_TheSearchForCain, QUESTSTATE_Step0x04));
 
     // a stone already operated: the index moves on but nothing animates (mode != Neutral)
@@ -260,34 +261,34 @@ TEST_CASE("quests: A1Q4 Akara's reward is a rare level 30 ring in Nightmare and 
     QuestScope tScope(tPlayer.pGame);
     D2QuestDataStrc * pQuest = Quest(tPlayer.pGame, QUESTINT_TheSearchForCain);
     D2QuestDataA1Q4Strc * pData = pQuest->pQuestSpecificData.pA1Q4;
-    const uint8_t nDifficulty = tPlayer.pGame->nDifficulty;
+    const uint8_t nDifficulty = tPlayer.pGame->bDifficultyLevel;
     // the difficulty switch in ScrollMessageCallback (message 0x76): Nightmare rare/30, Hell rare/60
     const int aLevel[2] = {30, 60};
     for (int d = 1; d <= 2; d++) {
         CAPTURE(d);
-        tPlayer.pGame->nDifficulty = (uint8_t)d;
+        tPlayer.pGame->bDifficultyLevel = (uint8_t)d;
         D2BitBufferStrc * pRec = Record(tPlayer);  // the record of that difficulty
         ClearCain(pRec);
         Set(pRec, QUEST_TheSearchForCain, QUESTSTATE_RewardAwaits);
         Set(pRec, QUEST_TheSearchForCain, QUESTSTATE_JustCompleted);
-        Set(tPlayer.pGame->pQuestControl->pQuestFlags, QUEST_TheSearchForCain, QUESTSTATE_JustCompleted);
+        Set(tPlayer.pGame->hsQuestList->pQuestFlags, QUEST_TheSearchForCain, QUESTSTATE_JustCompleted);
         pData->sSub.bRewardReady = 1;
         pQuest->nStateFlag = 5;
         pQuest->nStateFlagPrev = 4;
         D2QuestArgStrc tArg = MakeMessageArg(tPlayer.pGame, tPlayer.pUnit, 0x94, 0x76);
         D2Game::Quests::QUESTS::A1Q4::ScrollMessageCallback(pQuest, &tArg);
-        D2UnitStrc * pRing = D2Game::ITEMS::Items::Drop::HasQuestItem(tPlayer.pGame, tPlayer.pUnit, Code4('r', 'i', 'n', ' '));
+        UNIT * pRing = D2Game::ITEMS::Items::Drop::HasQuestItem(tPlayer.pGame, tPlayer.pUnit, Code4('r', 'i', 'n', ' '));
         const bool bCompleted = Has(pRec, QUEST_TheSearchForCain, QUESTSTATE_Completed);
         const bool bAwaits = Has(pRec, QUEST_TheSearchForCain, QUESTSTATE_RewardAwaits);
         ClearCain(pRec);
-        tPlayer.pGame->nDifficulty = nDifficulty;
+        tPlayer.pGame->bDifficultyLevel = nDifficulty;
         CHECK(bCompleted);
         CHECK_FALSE(bAwaits);
         // JustCompleted on the record: journal 0xd and state 6
         CHECK(pQuest->nStateFlagPrev == 0xd);
         CHECK(pQuest->nStateFlag == 6);
         REQUIRE(pRing);
-        CHECK(D2Common::ITEMS::Items::GetItemQuality(pRing) == QUALITY_RARE);
+        CHECK(D2Common::ITEMS::Items::ITEMSDataGetModType(pRing) == QUALITY_RARE);
         CHECK(D2Common::ITEMS::Items::GetItemDataItemLevel(pRing) == aLevel[d - 1]);
         Q::RemoveQuestItemFromPlayer(tPlayer.pGame, tPlayer.pUnit, Code4('r', 'i', 'n', ' '));
     }

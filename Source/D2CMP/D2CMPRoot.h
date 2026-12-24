@@ -25,7 +25,7 @@ namespace D2CMP {
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2CMP)
 void __fastcall SpriteCacheLRUFreeEntryCallback(struct D2LRUCacheNodeStrc * pEntry);
 void __fastcall SpriteCacheLRURemoveCacheEntryCallback(struct D2LRUCacheNodeStrc * pEntry);
-uint32_t __stdcall CelCmpAllocCelListKey(uint32_t nFormat, uint32_t dwNumDirections, void * * ppRawData, int32_t bRawData);
+uint32_t __stdcall CelCmpAllocCelListKey(uint32_t format, uint32_t dwNumDirections, void * * ppRawData, int32_t bRawData);
 int __stdcall TileProjectGetSoundIndexIndex(struct D2TileLibraryEntryStrc * pComp8);
 uint16_t __stdcall TileProjectGetMainIndex(struct D2TileLibraryEntryStrc * pComp24);
 char * __stdcall TileProjectGetAnimatedSubstDataPtr(struct D2TileLibraryEntryStrc * pComp24);
@@ -33,8 +33,8 @@ char * __stdcall TileProjectGetAnimatedSubstDataPtr(struct D2TileLibraryEntryStr
 double __stdcall MaxDouble(double fParam1, double fParam2);
 // Returns the smaller of two doubles; fParam2 when equal or unordered (FCOM, TEST AH,0x5 / JP).
 double __stdcall MinDouble(double fParam1, double fParam2);
-int32_t __fastcall CountRunLength(char * pDataStart, char * pDataEnd, int32_t nMaxRunLength, BOOL * pIsAtEndFlag, uint32_t * pIsExactMatchFlag);
-int32_t __fastcall SubtileCountRunLengthForByte(char * pCur, char * pEnd, char cSkipByte, int32_t nMaxRunLen, BOOL * pbAtEnd, uint32_t * pbExactMatch);
+int32_t __fastcall CountRunLength(char * pSrc, char * pEnd, int32_t nMaxRunLength, BOOL * pIsAtEndFlag, uint32_t * pIsExactMatchFlag);
+int32_t __fastcall SubtileCountRunLengthForByte(char * pSrc, char * pEnd, char cSkipByte, int32_t nMaxRunLen, BOOL * pbAtEnd, uint32_t * pbExactMatch);
 #endif // D2_MODULE_D2CMP
 
 } // namespace D2CMP

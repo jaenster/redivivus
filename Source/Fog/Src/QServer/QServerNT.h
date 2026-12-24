@@ -69,7 +69,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2QServerStrc {
     /* 0x870 */ struct D2QServerModePacketNodeStrc * * ppModePacketQueueHeads; // Per-mode queue heads for pending packets
     /* 0x874 */ struct D2QServerModePacketNodeStrc * * ppModePacketQueueTails; // Per-mode queue tails for pending packets
     /* 0x878 */ struct D2QServerModePacketNodeStrc * pModePacketFreeList; // Free-list for D2QServerModePacketNodeStrc nodes
-    /* 0x87C */ int nModeCount; // Number of mode entries allocated for per-mode arrays
+    /* 0x87C */ int nNumMsgLists; // Number of mode entries allocated for per-mode arrays
     /* 0x880 */ int nConnectedClients; // Current active client count
     /* 0x884 */ int nPerIpConnectionLimit; // Max simultaneous connections allowed per IP
     /* 0x888 */ uint32_t dwLastHacklistSweepTick; // GetTickCount snapshot used by NET_HACK_HackList
@@ -96,7 +96,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2QServerStrc {
     /* 0xBE8 */ uint32_t aAcceptThreadIds[4];
     /* 0xBF8 */ int aAcceptThreadStopFlags[4]; // BOOL[4] - per-worker stop flags
     /* 0xC08 */ HANDLE aIoCompletionPorts[4];
-    /* 0xC18 */ int bUseDedicatedIoWorkers; // BOOL - 0 = pump IO from caller thread, non-zero = dedicated IO worker threads
+    /* 0xC18 */ int readInThread; // BOOL - 0 = pump IO from caller thread, non-zero = dedicated IO worker threads
     /* 0xC1C */ HANDLE aIoWorkerThreadHandles[4];
     /* 0xC2C */ uint32_t aIoWorkerThreadIds[4];
     /* 0xC3C */ int aIoWorkerStopFlags[4]; // BOOL[4] - per-IO-worker stop flags

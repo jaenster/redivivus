@@ -17,9 +17,9 @@
 // Forward declarations
 struct D2ConfigControlDescStrc;
 struct D2UIFlagInitStrc;
-struct D2UIMouseMsgStrc;
+struct PARAMS;
 struct DC6;
-typedef void (__stdcall *fnD2InitUIFlagFunction)(D2UIMouseMsgStrc * param_1);
+typedef void (__stdcall *fnD2InitUIFlagFunction)(PARAMS * param_1);
 
 extern D2UIFlagInitStrc g_UIFlagInitDrawUnknown[2];
 extern D2UIFlagInitStrc gsUIDrawFlagInit0[5];
@@ -27,7 +27,7 @@ extern D2UIFlagInitStrc gsUIDrawFlagInit1[2];
 extern D2UIFlagInitStrc gaUIFlagInitNpcShopHandlers[8];
 extern D2UIFlagInitStrc gUIFlagDrawGoldInit[7];
 extern D2UIFlagInitStrc gUIFlagDrawInventoryInit[13];
-extern int gnUIFlagCount;
+extern int sgNumStateTbl;
 extern D2UIFlagInitStrc gUIFlagDrawInfoInit[8];
 extern D2UIFlagInitStrc gaUIFlagInitCubeHandlers[7];
 extern D2UIFlagInitStrc g_UIFlagInitDrawPanel1[2];
@@ -39,7 +39,7 @@ extern DC6 * pDC6_Frame;
 extern uint32_t gnLastOpenPanelId;
 extern DC6 * gpUiCursorFocus16DC6;
 extern DC6 * pUi_Panel_buysellbtn;
-extern DC6 * gpLoadingScreenDC6;
+extern DC6 * sghLoadScreenProgress;
 extern uint16_t gU16ImmunityStringBuffer1[256];
 extern DC6 * gpUIStatLevelUpPanelImages;
 extern DC6 * gpUIStatLevelUpButtonImages;

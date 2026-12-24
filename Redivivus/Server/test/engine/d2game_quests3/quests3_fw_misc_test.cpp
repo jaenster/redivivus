@@ -30,8 +30,8 @@ uint8_t __fastcall NeverDue(::SGAMEDATA *, D2QuestDataStrc *) {
 struct NoQuestControl {
     ::SGAMEDATA * p;
     D2QuestControlStrc * pWas;
-    explicit NoQuestControl(::SGAMEDATA * pGame) : p(pGame), pWas(pGame->pQuestControl) { p->pQuestControl = nullptr; }
-    ~NoQuestControl() { p->pQuestControl = pWas; }
+    explicit NoQuestControl(::SGAMEDATA * pGame) : p(pGame), pWas(pGame->hsQuestList) { p->hsQuestList = nullptr; }
+    ~NoQuestControl() { p->hsQuestList = pWas; }
 };
 
 }  // namespace
@@ -41,10 +41,10 @@ TEST_CASE("quests: QUESTS ItemRewardItemInInventory identifies an unidentified r
     TestPlayer tPlayer(3, "q3fwRing");
     REQUIRE(tPlayer.Ok());
     const uint32_t kRing = Code4('r', 'i', 'n', ' ');
-    D2UnitStrc * pRing = Q::ItemRewardItemInInventory(tPlayer.pGame, tPlayer.pUnit, (int32_t)kRing, 0, QUALITY_MAGIC, 0);
+    UNIT * pRing = Q::ItemRewardItemInInventory(tPlayer.pGame, tPlayer.pUnit, (int32_t)kRing, 0, QUALITY_MAGIC, 0);
     REQUIRE(pRing);
-    // placed in the inventory (00546f40 path), then CheckItemFlag(IDENTIFIED) fails -> IdentifyItem
-    CHECK(D2Common::ITEMS::Items::CheckItemFlag(pRing, ITEMFLAG_IDENTIFIED, 0, "") != 0);
+    // placed in the inventory (00546f40 path), then ITEMSDataTestFlagsDebug(IDENTIFIED) fails -> IdentifyItem
+    CHECK(D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pRing, ITEM_FLAG_IDENTIFIED, 0, "") != 0);
     CHECK(HasItem(tPlayer, kRing));
     Q::RemoveQuestItemFromPlayer(tPlayer.pGame, tPlayer.pUnit, kRing);
     CHECK_FALSE(HasItem(tPlayer, kRing));
@@ -103,7 +103,7 @@ TEST_CASE("quests: QUESTS timers and the quest log do nothing without a quest co
     QuestScope tScope(pGame);
     D2QuestDataStrc * pQuest = Quest(pGame, QUESTINT_DenOfEvil);
     REQUIRE(pQuest);
-    D2QuestTimerStrc * pHead = pGame->pQuestControl->pTimer;
+    D2QuestTimerStrc * pHead = pGame->hsQuestList->pTimer;
     tPlayer.Drain();
     {
         NoQuestControl tNo(pGame);
@@ -112,7 +112,7 @@ TEST_CASE("quests: QUESTS timers and the quest log do nothing without a quest co
         // RefreshQuestDataForUnit sends 0x28 first, then returns before the 0x52 log
         Q::RefreshQuestDataForUnit(pGame, tPlayer.pUnit);
     }
-    CHECK(pGame->pQuestControl->pTimer == pHead);
+    CHECK(pGame->hsQuestList->pTimer == pHead);
     const std::vector<uint8_t> aStream = tPlayer.Drain();
     CHECK(HasOpcode(aStream, 0x28));
     CHECK_FALSE(HasOpcode(aStream, 0x52));
@@ -148,7 +148,7 @@ TEST_CASE("quests: QUESTS Warriv force-starts the Search for Cain when Sisters t
     QuestScope tScope(pGame);
     SpawnScope tSpawn(pGame);
     D2BitBufferStrc * pRecord = Record(tPlayer);
-    D2UnitStrc * pWarriv = MonsterBeside(tPlayer, MonsterUnitWarrivAct1, 3, 3);
+    UNIT * pWarriv = MonsterBeside(tPlayer, MONSTERCLASS_WARRIV, 3, 3);
     REQUIRE(pWarriv);
     Set(pRecord, QUEST_AbleGoToAct2, QUESTSTATE_Completed);  // the act-2 part is done already
     Set(pRecord, QUEST_SistersToTheSlaughter, QUESTSTATE_JustCompleted);

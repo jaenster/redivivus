@@ -15,7 +15,7 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Forward declarations
-struct D2UIMouseMsgStrc;
+struct PARAMS;
 typedef uint32_t eD2LevelId;
 
 // Data types
@@ -26,9 +26,9 @@ typedef int32_t * PD2KeyBindSlot;
 #ifndef D2_DEFINED_D2KeyBindStrc
 #define D2_DEFINED_D2KeyBindStrc
 D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2KeyBindStrc {
-    /* 0x00 */ int32_t nCmdIndex; // command index (0..0x38); every access is a dword (CMP dword [EAX-6] in the lookup loops, MOV EAX,[ESI*2+0x7a6f90])
+    /* 0x00 */ int32_t eCmd; // command index (0..0x38); every access is a dword (CMP dword [EAX-6] in the lookup loops, MOV EAX,[ESI*2+0x7a6f90])
     /* 0x04 */ uint16_t wKeyCode; // VK code of bound key; 0xFFFF = unbound
-    /* 0x06 */ int32_t nSlot; // binding slot 0 or 1, unaligned dword (CMP dword [EAX] at +6 in GetKeyForCommand 00469aad and siblings)
+    /* 0x06 */ int32_t nSlot; // binding slot 0 or 1, unaligned dword (CMP dword [EAX] at +6 in CmdTblGetCmd 00469aad and siblings)
 }; __pragma(pack(pop)) D2_PACKED_END
 
 #endif // D2_DEFINED_D2KeyBindStrc
@@ -79,12 +79,12 @@ void __fastcall InvokeCallbackByParam(int32_t nScrollDirection);
 int32_t SortCompareInts(struct D2KeyBindStrc * pA, struct D2KeyBindStrc * pB);
 // Rebuilds derived mouse button bindings (0x100-0x104) from command table. Scans all key bindings and populates gKeyBindingTable slots for left/right/middle/scroll/forward mouse buttons. Invalidates bindings (sets 0xFFFF) if command has no handler or conflicts with mouse-specific restrictions.
 void __stdcall RebuildDerivedBindings();
-// Serializes the global key-bindings table (g_KeyBindingsTable, 0x474 bytes, 0x11d entries) to two files: the user's active key file (via GetKeyFileHandle) and the install-directory "default.key" fallback. Writes a header with signature 0x5357 and version 0x25 before the binding data.
+// Serializes the global key-bindings table (sgCurrCmdMapping, 0x474 bytes, 0x11d entries) to two files: the user's active key file (via GetKeyFileHandle) and the install-directory "default.key" fallback. Writes a header with signature 0x5357 and version 0x25 before the binding data.
 void __stdcall WriteKeyFile();
 // @sourcefile .\UI\CmdTbl.cpp
 void __stdcall LoadDefaultKeyBindings(DWORD bUseInstallDir);
 void __fastcall ResetKeyBindingsToDefaults(DWORD bUseInstallDir);
-uint16_t __fastcall GetKeyForCommand(int32_t nCmdIndex, int32_t nSlot);
+uint16_t __fastcall CmdTblGetCmd(int32_t nCmdIndex, int32_t nSlot);
 BOOL __fastcall IsBindableKey(uint16_t wKeyCode);
 BOOL __fastcall SetKeyBinding(int32_t nCmdIndex, int32_t nSlot, uint32_t nKeyCode, uint16_t * pErrorCode);
 void __stdcall AcceptKeyBindings();
@@ -94,9 +94,9 @@ void __fastcall UnbindCommand(int32_t nCmdIndex, int32_t nSlot);
 uint32_t __fastcall IsCommandBound(int32_t nCmdIndex, int32_t nSlot);
 uint16_t * __fastcall GetKeyNameForCommand(int32_t nCmdIndex, int32_t nSlot);
 uint16_t * __fastcall GetKeyDescForCommand(int32_t nCmdIndex, int32_t nSlot);
-void __stdcall WindowsKeyPressedEvent(struct D2UIMouseMsgStrc * pMsg);
-// Dispatches key command by scanning g_KeyBindingsTable for matching target and valid command index (0-56). Validates function pointer via IsBadCodePtr, invokes handler from gCmdHandlerTable, then queues the command and clears skill selection. Skips execution if gKeyBindingTable._1156_4_ is 2 and command has no parameter.
-void __stdcall InputDispatchKeyCommand(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall WindowsKeyPressedEvent(struct PARAMS * pMsg);
+// Dispatches key command by scanning sgCurrCmdMapping for matching target and valid command index (0-56). Validates function pointer via IsBadCodePtr, invokes handler from gCmdHandlerTable, then queues the command and clears skill selection. Skips execution if gKeyBindingTable._1156_4_ is 2 and command has no parameter.
+void __stdcall InputDispatchKeyCommand(struct PARAMS * pMsg);
 void __fastcall ToggleKeyConfigMode(int32_t nEnable, int32_t bUpdateUIHandlers);
 #if !defined(_WIN32) && D2_OS_MAC
 void CMD_DisableKeyConfigMode();

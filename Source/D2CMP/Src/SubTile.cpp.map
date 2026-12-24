@@ -74,7 +74,7 @@
           "CL:1"
         ],
         [
-          "pCur",
+          "pSrc",
           "EDX:4"
         ],
         [
@@ -237,11 +237,11 @@
       "dh": "2aa22978",
       "paramStorage": [
         [
-          "pDstFrame",
+          "pComp8",
           "ECX:4"
         ],
         [
-          "pSrcFrame",
+          "pComp24",
           "EDX:4"
         ],
         [
@@ -520,7 +520,7 @@
       "dh": "33b1b023",
       "paramStorage": [
         [
-          "pSrcCelFile",
+          "pTile24",
           "ECX:4"
         ],
         [

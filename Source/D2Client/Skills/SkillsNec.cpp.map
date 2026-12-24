@@ -18,7 +18,7 @@
         "CreateMissileAtSkillTarget"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "eMissilesId",
         "int32_t"
@@ -65,7 +65,7 @@
         "D2LightMapStrc",
         "D2SkillArgStrc",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "int32_t"
       ],
@@ -108,9 +108,9 @@
       ],
       "usedTypes": [
         "D2SkillArgStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "eMissilesId",
         "int32_t",
         "uint32_t"
@@ -150,7 +150,7 @@
         "sCltSetBoneWallGfx"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "eMissilesId",
         "int32_t",
@@ -185,16 +185,16 @@
       "calledFunctions": [
         "CltStFuncCheckCorpseSetPositionParams",
         "GetCurrentSkill",
-        "GetConfirmedTargetUnit",
+        "UnitGetEnemy",
         "D2CheckIfCorpseIsConsumable",
-        "GetXPosFromDynamicPathUnit",
+        "UnitGetGameX",
         "SetParam1",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameY",
         "SetParam2"
       ],
       "usedTypes": [
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "int32_t",
         "uint32_t"
@@ -239,7 +239,7 @@
       "usedTypes": [
         "D2SkillArgStrc",
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "eMissilesId",
         "int32_t"
@@ -273,7 +273,7 @@
       "calledFunctions": [
         "CltStFuncCheckSelectableCorpseSetParams",
         "GetCurrentSkill",
-        "GetConfirmedTargetUnit",
+        "UnitGetEnemy",
         "GetPlayerUnitUI",
         "IsSelectableCorpse2",
         "GetXPos",
@@ -284,9 +284,9 @@
       ],
       "usedTypes": [
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "8e340fdb",
@@ -323,7 +323,7 @@
         "CreateMissileScatter",
         "GetMissleById",
         "CreateMissile",
-        "GetConfirmedTargetUnit",
+        "UnitGetEnemy",
         "SoundPlaySound"
       ],
       "usedTypes": [
@@ -331,7 +331,7 @@
         "D2MonStats2Txt",
         "D2SkillArgStrc",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "eMissilesId",
         "int32_t",
@@ -385,7 +385,7 @@
       ],
       "usedTypes": [
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "int32_t"
       ],
@@ -420,13 +420,13 @@
         "memset",
         "CreateMissile",
         "CreateRadialBurst",
-        "GetConfirmedTargetUnit",
+        "UnitGetEnemy",
         "SoundPlaySound"
       ],
       "usedTypes": [
         "D2SkillArgStrc",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "eMissilesId",
         "int32_t"
@@ -479,7 +479,7 @@
       ],
       "usedTypes": [
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "int32_t"
       ],
@@ -514,12 +514,12 @@
         "UnitGetRoom",
         "GetCooordinates",
         "DungeonFindRoomGame",
-        "DrlgRoomIsRoomInTown"
+        "DungeonTestRoomTown"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "int32_t"
       ],
@@ -551,15 +551,15 @@
       "namespace": "D2Client::SKILLS::SkillsNec",
       "calledFunctions": [
         "CltStFuncCheckTargetIsUnclaimedGroundItem",
-        "GetConfirmedTargetUnit",
+        "UnitGetEnemy",
         "GetBitFieldAnd0x02",
-        "CheckItemFlag",
+        "ITEMSDataTestFlagsDebug",
         "UnitGetRoom",
         "SeverItemGetOwner"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "eD2Skills",
         "int32_t",
         "uint32_t"
@@ -592,13 +592,13 @@
       "namespace": "D2Client::SKILLS::SkillsNec",
       "calledFunctions": [
         "GetRevivableTarget",
-        "GetConfirmedTargetUnit",
+        "UnitGetEnemy",
         "MonStatsMonStats2GetFlagsByBitOffset",
         "D2CheckIfCorpseIsConsumable",
         "CanBeConverted"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "b5abe291",
       "paramStorage": [
@@ -620,7 +620,7 @@
       "namespace": "D2Client::SKILLS::SkillsNec",
       "calledFunctions": [
         "CltStFuncSelectReviveMissileByMonsterSize",
-        "GetConfirmedTargetUnit",
+        "UnitGetEnemy",
         "MonStatsMonStats2GetFlagsByBitOffset",
         "D2CheckIfCorpseIsConsumable",
         "CanBeConverted",
@@ -632,7 +632,7 @@
         "D2MonStats2Txt",
         "D2SkillArgStrc",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "eMissilesId",
         "int32_t",

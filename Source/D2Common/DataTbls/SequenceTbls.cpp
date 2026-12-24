@@ -24,7 +24,7 @@
 namespace D2Common::Merc {
 
 // Returns the animation index for the weapon currently held by a mercenary unit by walking the global gaMercWeaponAnimMap table (14 entries) and matching nWeaponClass. Returns -1 if no match found.
-static int32_t sGetWeaponAnimIndex(D2UnitStrc * pUnit) {
+static int32_t sGetWeaponAnimIndex(::UNIT * pUnit) {
     // Static local variables (originally global data)
     static D2MercWeaponAnimMapStrc gaMercWeaponAnimMap[14] = {
     {},
@@ -98,7 +98,7 @@ static int32_t sGetWeaponAnimIndex(D2UnitStrc * pUnit) {
 
 // Returns the D2MonSeqMonsterTbls entry for the unit's current skill sequence. For player-type units (mercs), resolves via apFixedSequenceTable indexed by weapon anim index. For monster units, looks up the monster's MonStats entry then retrieves by sequence ID. Returns null if no current skill or sequence ID &lt; 1.
 // 1.14d mac: 0014b077
-static D2MonSeqMonsterTbls * __stdcall GetMonsterSequenceTable(D2UnitStrc * pUnit) {
+static D2MonSeqMonsterTbls * __stdcall GetMonsterSequenceTable(::UNIT * pUnit) {
     // Static local variables (originally global data)
     static D2MonSeqMonsterTbls * apFixedSequenceTable[24] = {
     nullptr,
@@ -140,7 +140,7 @@ static D2MonSeqMonsterTbls * __stdcall GetMonsterSequenceTable(D2UnitStrc * pUni
       return nullptr;
     }
 
-    eD2UnitType eUnitType = UNIT_COUNT;
+    UNIT_TYPE eUnitType = NUM_UNITTYPE;
     if (pUnit) {
       eUnitType = UnitGetType(pUnit);
     }
@@ -173,7 +173,7 @@ static D2MonSeqMonsterTbls * __stdcall GetMonsterSequenceTable(D2UnitStrc * pUni
 
 // 2022.01.09 - dzik
 // 1.14d mac: 0014b05a
-D2MonSeqTxt * __stdcall GetSequenceTxt(D2UnitStrc * pUnit) {
+D2MonSeqTxt * __stdcall GetSequenceTxt(::UNIT * pUnit) {
     D2MonSeqMonsterTbls* pSeqTable = GetMonsterSequenceTable(pUnit);
     if (!pSeqTable) {
       return nullptr;
@@ -184,7 +184,7 @@ D2MonSeqTxt * __stdcall GetSequenceTxt(D2UnitStrc * pUnit) {
 
 // 2022.01.09 - dzik
 // 1.14d mac: 0014b17b
-int32_t __stdcall GetCounter1(D2UnitStrc * pUnit) {
+int32_t __stdcall GetCounter1(::UNIT * pUnit) {
     D2MonSeqMonsterTbls* pSeqTable = GetMonsterSequenceTable(pUnit);
     if (!pSeqTable) {
       return 0;
@@ -195,7 +195,7 @@ int32_t __stdcall GetCounter1(D2UnitStrc * pUnit) {
 
 // 2022.01.09 - dzik
 // 1.14d mac: 0014b19c
-int32_t __stdcall GetCounter2(D2UnitStrc * pUnit) {
+int32_t __stdcall GetCounter2(::UNIT * pUnit) {
     D2MonSeqMonsterTbls* pSeqTable = GetMonsterSequenceTable(pUnit);
     if (!pSeqTable) {
       return 0;

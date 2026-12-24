@@ -24,7 +24,7 @@ namespace D2Client::GAME::Game {
     pThis->m_linktoslot.m_next = 0;
     pThis->m_linktofull.m_prevlink = 0;
     pThis->m_linktofull.m_next = 0;
-    pThis->lpCriticalSection = pSource->lpCriticalSection;
+    pThis->_ptLock = pSource->_ptLock;
     pThis->pMemoryPool = pSource->pMemoryPool;
     pThis->pBnetGameData = pSource->pBnetGameData;
     pThis->bGameIsSetup = pSource->bGameIsSetup;
@@ -41,9 +41,9 @@ namespace D2Client::GAME::Game {
     pThis->nGameType = pSource->nGameType;
     pThis->nTemplateLevel = pSource->nTemplateLevel;
     pThis->nReserved = pSource->nReserved;
-    pThis->nDifficulty = pSource->nDifficulty;
+    pThis->bDifficultyLevel = pSource->bDifficultyLevel;
     pThis->nLadder = pSource->nLadder;
-    pThis->bExpansion = pSource->bExpansion;
+    pThis->fExpansion = pSource->fExpansion;
     pThis->eGameType = pSource->eGameType;
     pThis->wItemFormat = pSource->wItemFormat;
     pThis->pInitSeed.nSeedLow = pSource->pInitSeed.nSeedLow;
@@ -61,7 +61,7 @@ namespace D2Client::GAME::Game {
     pThis->dwCycleLastSecond = pSource->dwCycleLastSecond;
     pThis->dwCycleCount = pSource->dwCycleCount;
     pThis->dwTickCount = pSource->dwTickCount;
-    pThis->pTimerQueue = pSource->pTimerQueue;
+    pThis->hEvents = pSource->hEvents;
     pThis->pAct[0] = pSource->pAct[0];
     pThis->pAct[1] = pSource->pAct[1];
     pThis->pAct[2] = pSource->pAct[2];
@@ -77,7 +77,7 @@ namespace D2Client::GAME::Game {
     pThis->dwMonSeed = pSource->dwMonSeed;
     memcpy(pThis->pMonsterRegion, pSource->pMonsterRegion, sizeof(pThis->pMonsterRegion));
     pThis->pObjectControl = pSource->pObjectControl;
-    pThis->pQuestControl = pSource->pQuestControl;
+    pThis->hsQuestList = pSource->hsQuestList;
     memcpy(pThis->pUnitNodes, pSource->pUnitNodes, sizeof(pThis->pUnitNodes));
     memcpy(pThis->pUnitList[0], pSource->pUnitList[0], sizeof(pThis->pUnitList[0]));
     memcpy(pThis->pUnitList[1], pSource->pUnitList[1], sizeof(pThis->pUnitList[1]));
@@ -90,7 +90,7 @@ namespace D2Client::GAME::Game {
     memcpy(pDstArray, pSrcArray, sizeof(pThis->fUniqueSpawn));
     pThis->pNpcControl = pSource->pNpcControl;
     pThis->pArenaCtrl = pSource->pArenaCtrl;
-    pThis->pPartyControl = pSource->pPartyControl;
+    pThis->hParty = pSource->hParty;
     memcpy(pThis->nBossFlagList, pSource->nBossFlagList, sizeof(pThis->nBossFlagList));
     pSrcArray = pSource->nPathCount;
     pDstArray = pThis->nPathCount;

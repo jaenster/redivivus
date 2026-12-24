@@ -200,9 +200,9 @@
       ],
       "usedTypes": [
         "D2GfxInfoStrc",
-        "D2RoomStrc",
-        "D2RoomStrc *",
-        "D2UnitStrc",
+        "ROOM",
+        "ROOM *",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -270,10 +270,10 @@
       ],
       "usedTypes": [
         "D2LvlWarpTxt",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "RECT",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "7dc3b827",
@@ -301,9 +301,9 @@
         "DebugDrawUnitShadowBounds"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2RoomStrc *",
-        "D2UnitStrc",
+        "ROOM",
+        "ROOM *",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "e4b414a0"
@@ -326,7 +326,7 @@
         "ShakeGetShake"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "d938f679"
@@ -351,7 +351,7 @@
       ],
       "usedTypes": [
         "D2DrlgRoomCoordsStrc",
-        "D2RoomStrc",
+        "ROOM",
         "RECT",
         "int32_t"
       ],
@@ -393,7 +393,7 @@
       "usedTypes": [
         "D2DrlgRoomCoordsStrc",
         "D2DrlgTileDataStrc",
-        "D2RoomStrc",
+        "ROOM",
         "RECT",
         "uint32_t"
       ],
@@ -429,7 +429,7 @@
       ],
       "usedTypes": [
         "eD2RendererMode",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "15fea86f"

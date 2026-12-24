@@ -19,7 +19,7 @@
 #define D2_DEFINED_D2DrlgCoordsStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2DrlgCoordsStrc {
     /* 0x00 */ POINT WorldPosition;
-    /* 0x08 */ POINT WorldSize;
+    /* 0x08 */ POINT WorldSize; // the original nSizeTileX, nSizeTileY
 }; D2_PACKED_END
 
 #endif // D2_DEFINED_D2DrlgCoordsStrc

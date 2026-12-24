@@ -22,7 +22,7 @@ struct D2AmbientSoundEntryStrc {
 };
 extern D2AmbientSoundEntryStrc gAmbientSoundTable[8];
 extern D2AmbientSoundEntryStrc gaAmbientSoundEntryTable[8];
-extern uint32_t gnAmbientSoundCount;
+extern uint32_t sgnStreamTrackCountEx;
 extern uint32_t gnAmbientSoundLanguageCode;
 extern uint32_t gbAmbientSoundLangInitialized;
 }}} // namespace D2Sound::Src::D2SoundFast

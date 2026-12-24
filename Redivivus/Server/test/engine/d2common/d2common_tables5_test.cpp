@@ -306,7 +306,7 @@ TEST_CASE("d2common: anim data frames, speed and trigger by name") {
     D2AnimDataRecordStrc * pRecord = FindAnimRecord("AMA1HTH");
     REQUIRE(pRecord != nullptr);
     int nFrames = 0;
-    memcpy(&nFrames, &pRecord->nFrames, sizeof(nFrames));
+    memcpy(&nFrames, &pRecord->dwFrames, sizeof(nFrames));
     uint32_t nSpeed = 0;
     memcpy(&nSpeed, &pRecord->nAnimSpeed, sizeof(nSpeed));
     REQUIRE(nFrames > 0);
@@ -373,8 +373,8 @@ TEST_CASE("d2common: hireling rows for a missing id and above every level") {
     for (int nId = 0; nId < 64; ++nId) {
         const D2HirelingTxt * pBest = nullptr;
         for (int i = 0; i < nRows; ++i) {
-            const D2HirelingTxt * p = Data()->pTxtHireling + i;
-            const int nRowId = p->id;
+            const D2HirelingTxt * p = Data()->ptHirelingStats + i;
+            const int nRowId = p->nId;
             const uint16_t nVersion = p->version;
             if (nRowId == nId && nVersion == 100 && (!pBest || p->level >= pBest->level)) {
                 pBest = p;
@@ -386,7 +386,7 @@ TEST_CASE("d2common: hireling rows for a missing id and above every level") {
         CAPTURE(nId);
         const D2HirelingTxt * pGot = MT::GetHirelingText(1, nId, 99);
         REQUIRE(pGot != nullptr);
-        const int nGotId = pGot->id;
+        const int nGotId = pGot->nId;
         CHECK(nGotId == nId);
         const int nGotLevel = pGot->level;
         const int nBestLevel = pBest->level;
@@ -414,16 +414,16 @@ TEST_CASE("d2common: class names into an empty buffer") {
     ENGINE_TEST_REQUIRE_DATA();
     char sz[4];
     for (int i = 0; i < 3; ++i) {
-        const eD2UnitType eType = i == 0 ? UNIT_PLAYER : (i == 1 ? UNIT_MONSTER : UNIT_OBJECT);
+        const UNIT_TYPE eType = i == 0 ? UNIT_PLAYER : (i == 1 ? UNIT_MONSTER : UNIT_OBJECT);
         memset(sz, 'x', sizeof(sz));
         CHECK(DT::GetNameByClassIdAndType(eType, 0, sz, 0) == sz);
         CHECK(sz[0] == '\0');
         CHECK(sz[1] == 'x');
     }
     memset(sz, 'x', sizeof(sz));
-    D2UnitStrc u;
+    UNIT u;
     memset(&u, 0, sizeof(u));
-    u.eUnitType = UNIT_MISSILE;
+    u.eType = UNIT_MISSILE;
     u.nClassId = 7;
     CHECK(DT::GetUnitClassIdToName(&u, sz, 0) == sz);
     CHECK(sz[0] == '\0');

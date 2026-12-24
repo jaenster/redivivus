@@ -6,7 +6,7 @@
 // before the case ends (directly: SRegDeleteValue cannot delete on Windows, see its case); nothing
 // is written under HKEY_LOCAL_MACHINE. No tables.
 #include "Source/Storm/Source/SReg.h"
-#include "Source/Storm/WindowHandle.h"
+#include "Source/Storm/Source/SMsg.h"
 #include "Redivivus/Server/test/engine/engine_test.h"
 
 #include <string.h>
@@ -56,7 +56,7 @@ TEST_CASE("storm: SRegGetBaseKey names the Blizzard or the Battle.net software k
     CHECK(R::SRegGetBaseKey(0, sz, 9) == 1);
     CHECK(strcmp(sz, "Software") == 0);
     CHECK(R::SRegGetBaseKey(0, nullptr, 9) == 0);
-    CHECK(Storm::WindowHandle::SErrGetLastError() == 0x57u);
+    CHECK(Storm::Source::SMsg::SErrGetLastError() == 0x57u);
     CHECK(R::SRegGetBaseKey(0, sz, 0) == 0);
 }
 
@@ -185,5 +185,5 @@ TEST_CASE("storm: the SReg calls refuse empty key and value names") {
     CHECK(R::SRegDeleteValue(szEmpty, gszData, 0) == 0);
     CHECK(R::SRegDeleteValue(gszKey, szEmpty, 0) == 0);
     CHECK(R::SRegSaveValue(gszKey, szEmpty, 0, 1) == 0);
-    CHECK(Storm::WindowHandle::SErrGetLastError() == 0x57u);
+    CHECK(Storm::Source::SMsg::SErrGetLastError() == 0x57u);
 }

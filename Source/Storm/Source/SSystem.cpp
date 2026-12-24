@@ -161,7 +161,7 @@ void __stdcall __break() {
 }
 
 void __stdcall SetShutdownFlag(BOOL bShutdown) {
-    gbSSystemShutdownInProgress = bShutdown;
+    s_suppress = bShutdown;
 }
 
 uintptr_t __fastcall TSLinkNext(StormLinkStrc * pLink) {

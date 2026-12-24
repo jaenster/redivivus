@@ -14,6 +14,7 @@
 #include "Source/D2Client/D2Client.globals.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Client/Game/Game.data.h"
+#include "Source/D2Headers/D2OriginalLimits.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -52,8 +53,8 @@ void __fastcall SendCreateGame(char * szGameName, uint32_t nArenaFlags) {
     D2CltSysNewGameStrc packet;
     packet.nId = 0x67;
     Storm::Source::SSTR::SStrCopy(packet.szGameName, szGameName, 0x7fffffff);
-    switch (geGameType) {
-      case GAMETYPE_SINGLEPLAYER:
+    switch (gnGameType) {
+      case GT_SINGLE_PLAYER:
         {
           packet.nGameType = 3;
           break;
@@ -80,7 +81,7 @@ void __fastcall SendCreateGame(char * szGameName, uint32_t nArenaFlags) {
       eCharClass = GetDefaultCharClass();
       packet.nCharClass = (uint8_t)eCharClass;
     } else {
-      packet.nCharClass = nD2PlayerClassID;
+      packet.nCharClass = gbPlayerType;
     }
 
     bIsArena = D2Lang::StrTable::strtable::GetLanguageCode();
@@ -96,7 +97,7 @@ void __fastcall SendCreateGame(char * szGameName, uint32_t nArenaFlags) {
     packet.nUnused2B = ClientModeInGame::D2IniData_client->nArenaReserved1;
     packet.nUnused2C = ClientModeInGame::D2IniData_client->nArenaReserved2;
     packet.nDifficulty = ClientModeInGame::D2IniData_client->nDifficulty;
-    Storm::Source::SSTR::SStrCopy(packet.szCharName, D2Game::Save::szSaveCharacterName, 0x7fffffff);
+    Storm::Source::SSTR::SStrCopy(packet.szCharName, D2Game::Save::gszPlrName, 0x7fffffff);
     D2Net::SRC::Client::SendPacketAfterChecks(0x2e, 0, (char*)&packet);
     gnD2GSBytesSentTotal += 0x2e;
     gnD2GSPacketsSentTotal++;
@@ -172,17 +173,17 @@ void __stdcall SendLeaveGame() {
     D2Net::SRC::Client::SendPacketAfterChecks(sizeof(nOpcode), 0, &nOpcode);
     gnD2GSBytesSentTotal++;
     gnD2GSPacketsSentTotal++;
-    if (geGameType != GAMETYPE_SINGLEPLAYER && geGameType != GAMETYPE_SINGLEPLAYER_UNCAPPED) {
-      if (geGameType == GAMETYPE_OBNET_HOST) {
+    if (gnGameType != GT_SINGLE_PLAYER && gnGameType != GAMETYPE_SINGLEPLAYER_UNCAPPED) {
+      if (gnGameType == GAMETYPE_OBNET_HOST) {
         goto send_keepalive;
       }
-      if (geGameType != GAMETYPE_OBNET_JOIN && geGameType != GAMETYPE_LAN_HOST && geGameType != GAMETYPE_LAN_JOIN) {
+      if (gnGameType != GAMETYPE_OBNET_JOIN && gnGameType != GAMETYPE_LAN_HOST && gnGameType != GAMETYPE_LAN_JOIN) {
         D2CLIENT_ExitVar3 = 1;
         Game::ServerLoadingComplete = 0;
         D2GS_Connected = 0;
       }
     }
-    if (geGameType != GAMETYPE_OBNET_HOST && geGameType != GAMETYPE_OBNET_JOIN) {
+    if (gnGameType != GAMETYPE_OBNET_HOST && gnGameType != GAMETYPE_OBNET_JOIN) {
       return;
     }
 
@@ -214,10 +215,10 @@ void __fastcall SendGameLogon(int16_t nGameToken, int32_t nGameHash) {
       eCharClass = GetDefaultCharClass();
       packet.nCharClass = (uint8_t)eCharClass;
     } else {
-      packet.nCharClass = nD2PlayerClassID;
+      packet.nCharClass = gbPlayerType;
     }
 
-    Storm::Source::SSTR::SStrCopy(packet.szCharName, D2Game::Save::szSaveCharacterName, 0x7fffffff);
+    Storm::Source::SSTR::SStrCopy(packet.szCharName, D2Game::Save::gszPlrName, 0x7fffffff);
     D2Net::SRC::Client::SendPacketAfterChecks(0x25, 0, (char*)&packet);
     gnD2GSBytesSentTotal += 0x25;
     gnD2GSPacketsSentTotal++;
@@ -237,13 +238,13 @@ static uint8_t * sReadSaveFileToBuffer(uint32_t * pnFileSize) {
     uint8_t* pBuffer;
     char szFilePath[1024];
     char szFullPath[500];
-    if (D2Game::Save::szSaveCharacterName[0] == '\0') {
+    if (D2Game::Save::gszPlrName[0] == '\0') {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1eb);
       exit(-1);
     }
 
     Fog::Source::SFile::GetAndCreateSavePath(szFilePath, 0x400);
-    sprintf(szFullPath, "%s%s.d2s", szFilePath, D2Game::Save::szSaveCharacterName);
+    sprintf(szFullPath, "%s%s.d2s", szFilePath, D2Game::Save::gszPlrName);
     FILE* pFile = fopen(szFullPath, "rb");
     if (!pFile) {
       return nullptr;
@@ -349,14 +350,14 @@ void __fastcall SendSaveFile(int32_t bAnimate) {
     }
 }
 
-// Client-side outbound D2GS packet sender. Asserts size < 0x200, copies up to 512 bytes to a stack buffer and forwards via SendPacketAfterChecks. Performs a duplicate-suppression throttle keyed on the packet opcode (*pBytes): movement-ish opcodes 5-0x11 are dropped if identical to the last sent packet within 0x32ms; other opcodes within 0xC8ms; opcode 0x3a always sends. On send, caches the packet in gpLastSentPacketBuffer + gdwLastPacketSendTick and bumps gnPacketSendCount_0x69 / network sync flag. Inputs: pBytes (raw packet), nSize (length).
+// Client-side outbound D2GS packet sender. Asserts size < 0x200, copies up to 512 bytes to a stack buffer and forwards via SendPacketAfterChecks. Performs a duplicate-suppression throttle keyed on the packet opcode (*pBytes): movement-ish opcodes 5-0x11 are dropped if identical to the last sent packet within 0x32ms; other opcodes within 0xC8ms; opcode 0x3a always sends. On send, caches the packet in gpLastSentPacketBuffer + gdwLastPacketSendTick and bumps gnPacketSendCount_0x69 / network sync flag. Inputs: pBytes (raw packet), nLen (length).
 // 1.14d mac: 000735bc
-static void __stdcall sD2GSSend(uint8_t * pBytes, int32_t nSize) {
+static void __stdcall sD2GSSend(uint8_t * pBytes, int32_t nLen) {
     // Static local variables (originally global data)
     static char gaLastSentPacketBuffer[512] = {0}; D2_STATIC_GUARD(gaLastSentPacketBuffer, "D2Client::GAME::Msg::sD2GSSend::gaLastSentPacketBuffer");
     static unsigned int gdwLastPacketSendTick; D2_STATIC_GUARD_BSS(gdwLastPacketSendTick, "D2Client::GAME::Msg::sD2GSSend::gdwLastPacketSendTick");
 
-    if (nSize >= 0x200) {
+    if (nLen >= D2NET_MAX_MESSAGE_SIZE) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x272);
       exit(-1);
     }
@@ -375,7 +376,7 @@ static void __stdcall sD2GSSend(uint8_t * pBytes, int32_t nSize) {
       case 0xf:
       case 0x10:
       case 0x11:
-        if (dwTick - gdwLastPacketSendTick < 50 && !::memcmp(gaLastSentPacketBuffer, pBytes, nSize)) {
+        if (dwTick - gdwLastPacketSendTick < 50 && !::memcmp(gaLastSentPacketBuffer, pBytes, nLen)) {
           return;
         }
         break;
@@ -384,18 +385,18 @@ static void __stdcall sD2GSSend(uint8_t * pBytes, int32_t nSize) {
         break;
 
       default:
-        if (dwTick - gdwLastPacketSendTick < 200 && !::memcmp(gaLastSentPacketBuffer, pBytes, nSize)) {
+        if (dwTick - gdwLastPacketSendTick < 200 && !::memcmp(gaLastSentPacketBuffer, pBytes, nLen)) {
           return;
         }
         break;
     }
 
-    memcpy(gaLastSentPacketBuffer, pBytes, nSize);
+    memcpy(gaLastSentPacketBuffer, pBytes, nLen);
     gdwLastPacketSendTick = dwTick;
     char aSendBuffer[512];
-    memcpy(aSendBuffer, pBytes, nSize);
-    if (D2Net::SRC::Client::SendPacketAfterChecks(nSize, 1, aSendBuffer)) {
-      gnD2GSBytesSentTotal += nSize;
+    memcpy(aSendBuffer, pBytes, nLen);
+    if (D2Net::SRC::Client::SendPacketAfterChecks(nLen, 1, aSendBuffer)) {
+      gnD2GSBytesSentTotal += nLen;
       gnD2GSPacketsSentTotal++;
     }
 }

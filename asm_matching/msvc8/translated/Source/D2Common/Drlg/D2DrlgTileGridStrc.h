@@ -23,7 +23,7 @@ struct D2DrlgTileLinkStrc;
 #ifndef D2_DEFINED_D2DrlgTileGridStrc
 #define D2_DEFINED_D2DrlgTileGridStrc
 D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2DrlgTileGridStrc {
-    /* 0x00 */ struct D2DrlgTileLinkStrc * pMapLinks; // Linked list of tile links (wall/floor classification). In warp nodes: struct D2RoomExStrc* target room
+    /* 0x00 */ struct D2DrlgTileLinkStrc * pMapLinks; // Linked list of tile links (wall/floor classification). In warp nodes: struct DRLG_ROOM* target room
     /* 0x04 */ struct D2DrlgAnimTileGridStrc * pAnimTiles; // Linked list of animated tile grids. In warp nodes: pNext for linked list
     /* 0x08 */ int nWalls; // Current wall tile write index (used during tile creation)
     /* 0x0C */ int nFloors; // Current floor tile write index (used during tile creation)

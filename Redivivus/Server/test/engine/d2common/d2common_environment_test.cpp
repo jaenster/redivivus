@@ -7,10 +7,10 @@
 // by hand over its tables (ENVIRONMENTDATA1/2/3, gnTimeRates = 0x80, 4, 8). Pure: no tables.
 #include "Source/globals/globals.h"
 #include "Source/D2Common/D2Common.h"
-#include "Source/D2Common/D2RoomStrc.h"
-#include "Source/D2Common/D2RoomExStrc.h"
-#include "Source/D2Common/Drlg/D2DrlgActStrc.h"
-#include "Source/D2Common/Drlg/D2DrlgLevelStrc.h"
+#include "Source/D2Common/ROOM.h"
+#include "Source/D2Common/DRLG_ROOM.h"
+#include "Source/D2Common/Drlg/ACT.h"
+#include "Source/D2Common/Drlg/DRLG_LEVEL.h"
 #include "Source/D2Common/Environment.h"
 #include "Redivivus/Server/test/engine/engine_test.h"
 
@@ -24,7 +24,7 @@ namespace {
 
 // A zeroed act holding a newly allocated environment (period 2, time rate 0x80).
 struct EnvAct {
-    D2DrlgActStrc a;
+    ACT a;
     D2DrlgEnvironmentStrc * p;
     EnvAct() {
         memset(&a, 0, sizeof(a));
@@ -36,15 +36,15 @@ struct EnvAct {
 
 // A room whose level is eLevel, all else zero.
 struct LevelRoom {
-    D2RoomStrc * r;
-    D2RoomExStrc * ex;
-    D2DrlgLevelStrc * lvl;
+    ROOM * r;
+    DRLG_ROOM * ex;
+    DRLG_LEVEL * lvl;
     explicit LevelRoom(int eLevel) {
-        r = (D2RoomStrc *)calloc(1, sizeof(D2RoomStrc));
-        ex = (D2RoomExStrc *)calloc(1, sizeof(D2RoomExStrc));
-        lvl = (D2DrlgLevelStrc *)calloc(1, sizeof(D2DrlgLevelStrc));
-        lvl->eD2LevelId = eLevel;
-        ex->pLevel = lvl;
+        r = (ROOM *)calloc(1, sizeof(ROOM));
+        ex = (DRLG_ROOM *)calloc(1, sizeof(DRLG_ROOM));
+        lvl = (DRLG_LEVEL *)calloc(1, sizeof(DRLG_LEVEL));
+        lvl->eLevelId = eLevel;
+        ex->ptDrlgLevel = lvl;
         r->pRoomEx = ex;
     }
     ~LevelRoom() {
@@ -58,14 +58,14 @@ struct Rgb {
     int r, g, b;
 };
 
-Rgb Color(D2DrlgActStrc * pAct) {
+Rgb Color(ACT * pAct) {
     uint8_t r = 1, g = 1, b = 1;
     Env::DrlgEnvGetLightColorFromAct(pAct, &r, &g, &b);
     Rgb c = {r, g, b};
     return c;
 }
 
-int Ticks(D2DrlgActStrc * pAct) {
+int Ticks(ACT * pAct) {
     int nIndex = -1, nTicks = -1;
     BOOL bEclipse = -1;
     Env::DrlgEnvGetCycleIndexTicksEclipseFromAct(pAct, &nIndex, &nTicks, &bEclipse);
@@ -107,7 +107,7 @@ TEST_CASE("d2common: a new environment starts at noon of the cycle's period 2") 
 }
 
 TEST_CASE("d2common: the act getters answer zero for an act without an environment") {
-    D2DrlgActStrc a;
+    ACT a;
     memset(&a, 0, sizeof(a));
     CHECK(Env::DrlgEnvGetIntensityFromAct(&a) == 0);
     CHECK(Env::DrlgEnvGetUnusedMember(&a) == 0);

@@ -60,7 +60,7 @@ static void __stdcall sPopulateMonsterTypes(D2SeedStrc * pSeed, BOOL bIsNotNorma
       nMaxMons = 0xd;
     }
 
-    int nAvailable = pTxtLevels->nValidMonCount;
+    int nAvailable = pTxtLevels->bMonTot;
     if (bIsNotNormalDifficulty) {
       nAvailable = pTxtLevels->nValinNMonCount;
     }
@@ -75,7 +75,7 @@ static void __stdcall sPopulateMonsterTypes(D2SeedStrc * pSeed, BOOL bIsNotNorma
         aMonIdPool[k] = pTxtLevels->nmon[k];
       }
     } else {
-      for (int k = 0; k < pTxtLevels->nValidMonCount; ++k) {
+      for (int k = 0; k < pTxtLevels->bMonTot; ++k) {
         aMonIdPool[k] = pTxtLevels->mon[k];
       }
     }
@@ -86,7 +86,7 @@ static void __stdcall sPopulateMonsterTypes(D2SeedStrc * pSeed, BOOL bIsNotNorma
       if (!i && pTxtLevels->rangedspawn) {
         for (int nTry = 0; nTry < 20; ++nTry) {
           D2MonStatsTxt* pRangedMonStats = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(nMonClassId);
-          if (pRangedMonStats && (pRangedMonStats->aFlagBytes[rangedtype >> 3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[rangedtype & 7])) {
+          if (pRangedMonStats && (pRangedMonStats->aFlagBytes[rangedtype >> 3] & (uint8_t)Fog::BitBuffer::gdwBitMasks[rangedtype & 7])) {
             break;
           }
 
@@ -101,7 +101,7 @@ static void __stdcall sPopulateMonsterTypes(D2SeedStrc * pSeed, BOOL bIsNotNorma
       }
 
       D2MonStatsTxt* pMonStats = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(nMonClassId);
-      if (pMonStats && (pMonStats->aFlagBytes[isSpawn >> 3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[isSpawn & 7])) {
+      if (pMonStats && (pMonStats->aFlagBytes[isSpawn >> 3] & (uint8_t)Fog::BitBuffer::gdwBitMasks[isSpawn & 7])) {
         pMonField->nClassId = nMonClassId;
         pMonField->nRarity = pMonStats->Rarity;
         pMonsterRegion->nTotalRarity += pMonStats->Rarity;
@@ -175,7 +175,7 @@ D2MonsterRegionStrc * __fastcall ReturnMonsterRegionEntryForLevel(D2MonsterRegio
 
 // Looks up a monster's entry in the region spawn table by class ID, or registers a new entry if the monster qualifies as a multi-piece champion (TxtMonStatsEx.TotalPieces > 2). Returns a pointer to the matching D2MonsterRegionFieldStrc, or NULL if the monster is a special-cased superunique (IDs 0xC3, 0xC4, 0x126, 0x128) or the table is full. Rolls champion-pack seed via SeedRollChampionPack on insertion.
 // 1.14d mac: 001dffe7
-D2MonsterRegionFieldStrc * __fastcall InitSpawnCount(D2MonsterRegionStrc * * ppMonsterRegion, D2RoomStrc * pRoom, D2UnitStrc * pUnit) {
+D2MonsterRegionFieldStrc * __fastcall InitSpawnCount(D2MonsterRegionStrc * * ppMonsterRegion, ROOM * pRoom, ::UNIT * pUnit) {
     int32_t nClassId = D2Common::Units::GetClassId(pUnit);
     int nMonStatId = (int)(short int)nClassId;
     switch (D2Common::DATATBLS::MonsterTbls::CheckClassId(nMonStatId)) {
@@ -205,8 +205,8 @@ D2MonsterRegionFieldStrc * __fastcall InitSpawnCount(D2MonsterRegionStrc * * ppM
       return nullptr;
     }
 
-    if (nMonStatId >= 0 && nMonStatId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-      int nMonStatsExId = (int)D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nMonStatId].MonStatsEx;
+    if (nMonStatId >= 0 && nMonStatId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
+      int nMonStatsExId = (int)D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats[nMonStatId].MonStatsEx;
       D2MonStats2Txt* pMonStatsExTxt = nMonStatsExId >= 0 && nMonStatsExId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsExSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStatsEx + nMonStatsExId : nullptr;
       if (pMonStatsExTxt && (uint8_t)pMonStatsExTxt->TotalPieces > 2) {
         pMonData->nClassId = (int16_t)nClassId;
@@ -229,11 +229,11 @@ void __fastcall AllocMonsterRegionForGame(::SGAMEDATA * pGame) {
     uint32_t nInitSeed = seedNext;
     D2Common::Seed::InitSeedParam666(&monSeed, nInitSeed);
     pGame->dwMonSeed = nInitSeed;
-    AllocMonsterRegion(pGame->pMemoryPool, pGame->pMonsterRegion, &monSeed, nInitSeed, pGame->nDifficulty, pGame->bExpansion);
+    AllocMonsterRegion(pGame->pMemoryPool, pGame->pMonsterRegion, &monSeed, nInitSeed, pGame->bDifficultyLevel, pGame->fExpansion);
 }
 
 // 1.14d mac: 001e01cf
-void __fastcall IncreaseMonsterSpawnCount(D2MonsterRegionStrc * * ppMonsterRegion, D2RoomStrc * pRoom, D2UnitStrc * pUnit, int32_t bIsSummoner) {
+void __fastcall IncreaseMonsterSpawnCount(D2MonsterRegionStrc * * ppMonsterRegion, ROOM * pRoom, ::UNIT * pUnit, int32_t bIsSummoner) {
     if (bIsSummoner) {
       SetUnsetSummonerFlags(pUnit, 2, 1);
       return;
@@ -244,8 +244,8 @@ void __fastcall IncreaseMonsterSpawnCount(D2MonsterRegionStrc * * ppMonsterRegio
 }
 
 // 1.14d mac: 001e0216
-void __fastcall DecreaseMonsterSpawnCount(D2MonsterRegionStrc * * ppMonsterRegion, D2UnitStrc * pUnit, int32_t nPrevMode, int32_t nCurrMode) {
-    if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) != UNIT_MONSTER) {
+void __fastcall DecreaseMonsterSpawnCount(D2MonsterRegionStrc * * ppMonsterRegion, ::UNIT * pUnit, int32_t nPrevMode, int32_t nCurrMode) {
+    if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) != UNIT_MONSTER) {
       return;
     }
 
@@ -275,7 +275,7 @@ void __fastcall DecreaseMonsterSpawnCount(D2MonsterRegionStrc * * ppMonsterRegio
 }
 
 // 1.14d mac: 001e0299
-void __fastcall IncreaseMonKillCount(D2MonsterRegionStrc * * ppMonsterRegion, D2UnitStrc * pUnit) {
+void __fastcall IncreaseMonKillCount(D2MonsterRegionStrc * * ppMonsterRegion, ::UNIT * pUnit) {
     uint32_t dwMonFlags = GetMonsterFlags(pUnit, 2);
     if (dwMonFlags) {
       return;
@@ -292,7 +292,7 @@ void __fastcall IncreaseMonKillCount(D2MonsterRegionStrc * * ppMonsterRegion, D2
 }
 
 // 1.14d mac: 001e02df
-void __fastcall DecreaseMonKillCount(D2MonsterRegionStrc * * ppMonsterRegion, D2UnitStrc * pUnit) {
+void __fastcall DecreaseMonKillCount(D2MonsterRegionStrc * * ppMonsterRegion, ::UNIT * pUnit) {
     uint32_t dwMonFlags = GetMonsterFlags(pUnit, 2);
     if (dwMonFlags) {
       return;
@@ -309,7 +309,7 @@ void __fastcall DecreaseMonKillCount(D2MonsterRegionStrc * * ppMonsterRegion, D2
 }
 
 // 1.14d mac: 001e0325
-void __fastcall UpdateMonsterRegion(D2MonsterRegionStrc * * ppMonsterRegion, eD2LevelId eLevel, eD2LevelId eLevel2, int32_t nMonFlags, BOOL bIsDead, int32_t nParam, D2UnitStrc * pUnit) {
+void __fastcall UpdateMonsterRegion(D2MonsterRegionStrc * * ppMonsterRegion, eD2LevelId eLevel, eD2LevelId eLevel2, int32_t nMonFlags, BOOL bIsDead, int32_t nParam, ::UNIT * pUnit) {
     D2MonsterRegionStrc* pOldRegion = ppMonsterRegion[eLevel];
     D2MonsterRegionStrc* pNewRegion = ppMonsterRegion[eLevel2];
     if (pUnit) {

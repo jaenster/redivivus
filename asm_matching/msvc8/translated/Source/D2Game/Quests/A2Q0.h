@@ -18,7 +18,7 @@
 struct D2BitBufferStrc;
 struct D2QuestArgStrc;
 struct D2QuestDataStrc;
-struct D2UnitStrc;
+struct UNIT;
 
 namespace D2Game { namespace Quests { namespace QUESTS { namespace A2Q0 {
 
@@ -26,13 +26,13 @@ namespace D2Game { namespace Quests { namespace QUESTS { namespace A2Q0 {
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
 // A2Q0 (slot 0) = QUEST_SpokeToJerhyn — Act2 "Spoke to Jerhyn" pseudo-quest gating Act3 travel. State-handler 0x0b (gossip-complete). NPC 0xc9=Jerhyn: when his completion dialog (msg 0xfd) fires, mark SpokeToJerhyn done on this difficulty's QuestRecord and flag JustCompleted (triggers Warriv->Act3 travel). NPC 0xf4=Meshif (boat to Act3): on msg 0x7d add this player's GUID (or -1 if none) to the A2Q0 quest-GUID player list (tracks who heard the boat offer).
-void __fastcall ScrollMessageCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
+void __fastcall ScrollMessageCallback(struct D2QuestDataStrc * pQuestInfo, struct D2QuestArgStrc * pQuestArgs);
 // A2Q0 QUEST_SpokeToJerhyn — state-handler 0x00 (gossip-select / NPC-talk entry). Branches on target NPC classId. Jerhyn (0xc9): if SpokeToJerhyn not yet Completed, queue his gossip line (string 0). Meshif (0xf4, boat to Act3): only if QUEST_TheSearchForCain is CannotCompleteQuestInGame (Cain already freed elsewhere) AND this player isn't already in the A2Q0 GUID list -> queue Meshif gossip (string 1) and remove player from the A1Q4 (Cain) list. Read-only quest gating; no state writes.
 void __fastcall NpcActivateCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
-// A2Q0 QUEST_SpokeToJerhyn — fpStatusFilter. Always returns false: this pseudo-quest has no journal/status entry to filter.
-bool __fastcall StatusFilter(struct D2QuestDataStrc * pQuestData, struct D2UnitStrc * pUnit, struct D2BitBufferStrc * pBitBuffer, struct D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode);
-// A2Q0 QUEST_SpokeToJerhyn — fpActiveFilter. For Jerhyn (nTargetClassId 0xc9): quest is "active" (return true) only while SpokeToJerhyn is not yet Completed. All other NPCs / completed -> false.
-bool __fastcall ActiveFilter(struct D2QuestDataStrc * pQuestData, int32_t nTargetClassId, struct D2UnitStrc * pUnit, struct D2BitBufferStrc * pBitBuffer, struct D2UnitStrc * pUnitEx);
+// A2Q0 QUEST_SpokeToJerhyn — pStatusFilter. Always returns false: this pseudo-quest has no journal/status entry to filter.
+bool __fastcall StatusFilter(struct D2QuestDataStrc * pQuestData, struct UNIT * pUnit, struct D2BitBufferStrc * pBitBuffer, struct D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode);
+// A2Q0 QUEST_SpokeToJerhyn — pActiveFilter. For Jerhyn (nTargetClassId 0xc9): quest is "active" (return true) only while SpokeToJerhyn is not yet Completed. All other NPCs / completed -> false.
+bool __fastcall ActiveFilter(struct D2QuestDataStrc * pQuestData, int32_t nTargetClassId, struct UNIT * pUnit, struct D2BitBufferStrc * pBitBuffer, struct UNIT * pUnitEx);
 // A2Q0 QUEST_SpokeToJerhyn — state-handler 0x0a (player leave/cleanup). Removes the player's GUID (or -1) from the A2Q0 quest-GUID player list (counterpart to Callback_11's add-to-list).
 void __fastcall PlayerLeavesGameCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
 // A2Q0 QUEST_SpokeToJerhyn — state-handler 0x0d (re-sync on join/refresh). If SpokeToJerhyn is already Completed for this difficulty, re-broadcast JustCompleted so the Warriv->Act3 travel option is (re)opened for the player.

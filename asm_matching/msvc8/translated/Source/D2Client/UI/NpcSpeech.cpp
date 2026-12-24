@@ -19,7 +19,7 @@ BOOL __stdcall CheckSpeachVersusInteractedUnit() {
       if (bFound) {
         break;
       }
-      if (D2NPCSpeech[nSpeechIdx].nNpcID == gNpcMenuState.nCurrentInteractedNpcClassId) {
+      if (D2NPCSpeech[nSpeechIdx].nNpcID == sgUIState.nCurrentInteractedNpcClassId) {
         bFound = TRUE;
       } else {
         nSpeechIdx++;

@@ -25,7 +25,7 @@
         "D2BitBufferStrc",
         "D2QuestDataStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "c9933f71",
@@ -63,7 +63,7 @@
       "usedTypes": [
         "D2BitBufferStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "6854510d",
@@ -133,7 +133,7 @@
         "D2BitBufferStrc",
         "D2QuestDataA3Q3Strc",
         "D2QuestDataStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "3e2502b1",
       "paramStorage": [
@@ -177,7 +177,7 @@
       "usedTypes": [
         "D2BitBufferStrc",
         "D2QuestDataStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "68671e2a",
@@ -226,7 +226,7 @@
         "D2QuestArgStrc",
         "D2QuestDataStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint32_t"
       ],
@@ -298,7 +298,7 @@
       ],
       "usedTypes": [
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "e9af918f",
@@ -334,13 +334,13 @@
         "GetQuestState",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "SetQuestState"
       ],
       "usedTypes": [
         "D2QuestDataStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eAct"
       ],
@@ -394,7 +394,7 @@
         "D2QuestArgStrc",
         "D2QuestDataStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint16_t"
@@ -563,7 +563,7 @@
         "D2QuestDataA3Q3Strc",
         "D2QuestDataStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "75c8fa39",
@@ -621,8 +621,8 @@
       ],
       "usedTypes": [
         "D2QuestDataA3Q3Strc",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "5f7223c7",
@@ -690,7 +690,7 @@
         "D2QuestArgStrc",
         "D2QuestDataA3Q3Strc",
         "D2QuestDataStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "a7f3f51e",
@@ -724,9 +724,9 @@
       "usedTypes": [
         "D2QuestDataA3Q3Strc",
         "D2QuestDataStrc",
-        "D2RoomStrc",
-        "D2RoomStrc *",
-        "D2UnitStrc",
+        "ROOM",
+        "ROOM *",
+        "UNIT",
         "SGAMEDATA",
         "uint32_t",
         "uint8_t"
@@ -799,7 +799,7 @@
         "D2QuestDataA3Q3Strc",
         "D2QuestDataStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "dada8ff1",
@@ -855,7 +855,7 @@
       ],
       "usedTypes": [
         "D2QuestDataStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "0ee78809",
       "paramStorage": [
@@ -922,7 +922,7 @@
         "D2ObjectsTxt",
         "D2QuestDataA3Q3Strc",
         "D2QuestDataStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "bf07f1a9",

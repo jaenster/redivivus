@@ -2,7 +2,7 @@
 
 #include "Source/D2Game/Player/PlayerModes.h"
 #include "Source/D2Client/D2BattleNetEventCallbackTable.h"
-#include "Source/D2Client/D2ClientStrc.h"
+#include "Source/D2Client/SCLIENT.h"
 #include "Source/D2Client/Game/Game/SGAMEDATA.h"
 #include "Source/D2Client/Unit/Monster.h"
 #include "Source/D2Client/Unit/Player.h"
@@ -15,8 +15,8 @@
 #include "Source/D2Common/D2InventoryStrc.h"
 #include "Source/D2Common/D2MissilesTxt.h"
 #include "Source/D2Common/D2MonStatsTxt.h"
-#include "Source/D2Common/D2RoomExStrc.h"
-#include "Source/D2Common/D2RoomStrc.h"
+#include "Source/D2Common/DRLG_ROOM.h"
+#include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/D2SkillStrc.h"
 #include "Source/D2Common/D2SkillsTxt.h"
 #include "Source/D2Common/D2StatListExStrc.h"
@@ -27,7 +27,7 @@
 #include "Source/D2Common/DataTbls/ItemStats.h"
 #include "Source/D2Common/DataTbls/ItemTbls.h"
 #include "Source/D2Common/Dungeon/Dungeon.h"
-#include "Source/D2Common/Drlg/D2DrlgActStrc.h"
+#include "Source/D2Common/Drlg/ACT.h"
 #include "Source/D2Common/Drlg/D2DrlgDeleteStrc.h"
 #include "Source/D2Common/Drlg/Preset.h"
 #include "Source/D2Common/Inventory/Inventory.h"
@@ -143,6 +143,8 @@
 #include "Source/D2Game/Monster/Ai/AI.h"
 #include "Source/D2Game/Skills/SkillAss.h"
 #include "Source/D2Headers/D2UnitAccess.h"
+#include "Source/D2Headers/D2OriginalLimits.h"
+#include "Source/D2Headers/D2OriginalModes.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -151,22 +153,22 @@ namespace D2Game { namespace PLAYER { namespace PlayerModes {
 
 // Sets the skill a player starts once it reaches its target.
 // 0057ed50 is the out-of-line copy, with no callers; StartModeID expands it (the Mac too).
-D2_INLINE void __fastcall PlrModesSetQueuedSkill(D2UnitStrc * pUnit, uint32_t eSkill) {
-    if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer) {
-      pUnit->pUnitData.pUnitDataPlayer->eQueuedSkillId = eSkill;
+D2_INLINE void __fastcall PlrModesSetQueuedSkill(::UNIT * pUnit, uint32_t eSkill) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->uTypeData.ptPlrInfo) {
+      pUnit->uTypeData.ptPlrInfo->eQueuedSkillId = eSkill;
     }
 }
 
-int32_t __fastcall PlrModesModeCallbackDeathDead(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nArg1, int32_t nArg2) {
+int32_t __fastcall PlrModesModeCallbackDeathDead(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nArg1, int32_t nArg2) {
     return 1;
 }
 
-int32_t __fastcall PlrModesHasAnimEventLastOrComing5Frames(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+int32_t __fastcall PlrModesHasAnimEventLastOrComing5Frames(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     int32_t nEndAnimFrame = GAME::Event::GetTimerFrame(pGame, pUnit, UNITEVENTCALLBACK_ENDANIM);
     return (uint32_t)(pGame->dwGameFrame <= nEndAnimFrame + 5);
 }
 
-static BOOL sPlrModesHasEndAnimEventAndSeqInput(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+static BOOL sPlrModesHasEndAnimEventAndSeqInput(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     D2SkillStrc* pSkill = D2Common::Units::GetCurrentSkill(pUnit);
     if (pSkill) {
       D2SkillsTxt* pSkillTxt;
@@ -182,46 +184,46 @@ static BOOL sPlrModesHasEndAnimEventAndSeqInput(::SGAMEDATA * pGame, D2UnitStrc 
 
 // Checks if the player unit can interrupt its current animation mode to start the specified new mode. Returns TRUE if the new mode can interrupt.
 // 1.14d mac: 001fe57c
-static BOOL sPlrModesCanInterruptCurrentMode(uint32_t nNewMode, ::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    if (pUnit->pInventory && D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pUnit->pInventory) && nNewMode && nNewMode != 0x11) {
+static BOOL sPlrModesCanInterruptCurrentMode(uint32_t nNewMode, ::SGAMEDATA * pGame, ::UNIT * pUnit) {
+    if (pUnit->pInventory && D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pUnit->pInventory) && nNewMode && nNewMode != PMODE_DEAD) {
       return 0;
     }
 
     switch (nNewMode) {
-      case 0:
-      case 1:
-      case 5:
-      case 0x11:
+      case PMODE_DEATH:
+      case PMODE_NEUTRAL:
+      case PMODE_TOWNNEUTRAL:
+      case PMODE_DEAD:
         return 1;
     }
 
     switch (UnitGetMode(pUnit)) {
-      case Death:
-      case eD2PlayerAnimMode_ns::GetHit:
-      case eD2PlayerAnimMode_ns::Block:
-      case eD2PlayerAnimMode_ns::Dead:
+      case PMODE_DEATH:
+      case PMODE_GETHIT:
+      case PMODE_BLOCK:
+      case PMODE_DEAD:
         return 0;
-      case eD2PlayerAnimMode_ns::Attack1:
-      case eD2PlayerAnimMode_ns::Attack2:
-      case eD2PlayerAnimMode_ns::Cast:
-      case Throw:
-        if (!PlrModesHasAnimEventLastOrComing5Frames(pGame, pUnit) && nNewMode != 4 && nNewMode != 9) {
+      case PMODE_ATTACK1:
+      case PMODE_ATTACK2:
+      case PMODE_CAST:
+      case PMODE_THROW:
+        if (!PlrModesHasAnimEventLastOrComing5Frames(pGame, pUnit) && nNewMode != PMODE_GETHIT && nNewMode != PMODE_BLOCK) {
           return 0;
         }
         break;
-      case Kick:
+      case PMODE_KICK:
         return PlrModesHasAnimEventLastOrComing5Frames(pGame, pUnit) ? 1 : 0;
-      case eD2PlayerAnimMode_ns::Skill1:
+      case PMODE_SKILL1:
         if (!UnitGetClass(pUnit)) {
           return 0;
         }
         break;
-      case eD2PlayerAnimMode_ns::Skill3:
+      case PMODE_SKILL3:
         if (UnitGetClass(pUnit) == 5) {
           return 0;
         }
         break;
-      case eD2PlayerAnimMode_ns::Sequence:
+      case PMODE_SEQUENCE:
         return sPlrModesHasEndAnimEventAndSeqInput(pGame, pUnit);
     }
 
@@ -229,7 +231,7 @@ static BOOL sPlrModesCanInterruptCurrentMode(uint32_t nNewMode, ::SGAMEDATA * pG
 }
 
 // Extern entry for hand-written callers: sPlrModesCanInterruptCurrentMode itself keeps its unit's linkage.
-BOOL PLRMODES_CanInterruptCurrentMode_Extern(uint32_t nNewMode, ::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+BOOL PLRMODES_CanInterruptCurrentMode_Extern(uint32_t nNewMode, ::SGAMEDATA * pGame, ::UNIT * pUnit) {
     return ::D2Game::PLAYER::PlayerModes::sPlrModesCanInterruptCurrentMode(nNewMode, pGame, pUnit);
 }
 
@@ -238,17 +240,17 @@ using ::D2Common::Units::GetAnimMode;
 // Attempts to cancel current player mode and initiate movement to a target location. Validates unit state, checks for blocking modes, and dispatches path-finding for the move.
 // @sourcefile .\PLAYER\PlrModes.cpp
 // 1.14d mac: 001fbae2
-int __fastcall PlrModesTryCancelModeAndMoveToLocation(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int nModeIndex, int bCheckInterrupt, D2SkillStrc * pSkill) {
-    if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_uninterruptable)) {
+int __fastcall PlrModesTryCancelModeAndMoveToLocation(::SGAMEDATA * pGame, ::UNIT * pUnit, int nModeIndex, int bCheckInterrupt, D2SkillStrc * pSkill) {
+    if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_UNINTERRUPTABLE)) {
       return 0;
     }
     if (!pUnit) {
       return 0;
     }
-    if (UnitGetMode(pUnit) == Death) {
+    if (UnitGetMode(pUnit) == PMODE_DEATH) {
       return 0;
     }
-    if (UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Dead) {
+    if (UnitGetMode(pUnit) == PMODE_DEAD) {
       return 0;
     }
     if (!nModeIndex || !bCheckInterrupt) {
@@ -260,7 +262,7 @@ int __fastcall PlrModesTryCancelModeAndMoveToLocation(::SGAMEDATA * pGame, D2Uni
       return 1;
     }
 
-    eD2Skills eActiveSkillId = D2Common::Skills::GetSkillId(pActiveSkill, ".\\PLAYER\\PlrModes.cpp", 0xb9);
+    eD2Skills eActiveSkillId = D2Common::Skills::SkillsGetType(pActiveSkill, ".\\PLAYER\\PlrModes.cpp", 0xb9);
     D2SkillsTxt* pSkillTxt = D2Common::Skills::GetLine(eActiveSkillId);
     if (!pSkillTxt) {
       return 1;
@@ -268,35 +270,35 @@ int __fastcall PlrModesTryCancelModeAndMoveToLocation(::SGAMEDATA * pGame, D2Uni
     if (pSkill == pActiveSkill && (pSkillTxt->srvdofunc == 0x43 || pSkillTxt->srvdofunc == 0x4c)) {
       return 1;
     }
-    if (pSkillTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[7]) {
-      if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_concentration)) {
-        D2StatListExStrc* pConcStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, STATE_concentration); // steer-ok: the original calls GetStatsByState before pushing the other GetBaseStatValue arguments
-        int32_t nConcPct = D2Common::Stats::StatsEx::GetBaseStatValue(pConcStatList, UNITSTAT_skill_concentration, 0); // steer-ok: the original reads the concentration percentage before rolling the seed
-        if ((int)D2Common::Seed::UnitGetModuloFromSeed(&pUnit->sSeed, 100) >= nConcPct && !D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_concentrate)) {
+    if (pSkillTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gdwBitMasks[7]) {
+      if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_CONCENTRATION)) {
+        D2StatListExStrc* pConcStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, UNIT_STATE_CONCENTRATION); // steer-ok: the original calls GetStatsByState before pushing the other GetBaseStatValue arguments
+        int32_t nConcPct = D2Common::Stats::StatsEx::GetBaseStatValue(pConcStatList, STATS_SKILL_CONCENTRATION, 0); // steer-ok: the original reads the concentration percentage before rolling the seed
+        if ((int)D2Common::Seed::UnitGetModuloFromSeed(&pUnit->sSeed, 100) >= nConcPct && !D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_CONCENTRATE)) {
           return 1;
         }
-      } else if (!D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_concentrate)) {
+      } else if (!D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_CONCENTRATE)) {
         return 1;
       }
-      if (GetAnimMode(pUnit) == eD2PlayerAnimMode_ns::Neutral) {
-        PlrModesMoveToLocation(pGame, pUnit, nullptr, 1, 0, 0, 1);
+      if (GetAnimMode(pUnit) == PMODE_NEUTRAL) {
+        PlrModesMoveToLocation(pGame, pUnit, nullptr, PMODE_NEUTRAL, 0, 0, 1);
         return 1;
       }
 
       return 0;
     }
-    if (GetAnimMode(pUnit) == eD2PlayerAnimMode_ns::Neutral) {
-      PlrModesMoveToLocation(pGame, pUnit, nullptr, 1, 0, 0, 1);
+    if (GetAnimMode(pUnit) == PMODE_NEUTRAL) {
+      PlrModesMoveToLocation(pGame, pUnit, nullptr, PMODE_NEUTRAL, 0, 0, 1);
       return 1;
     }
 
     switch (nModeIndex) {
-      case 7:
-      case 8:
-      case 10:
-      case 0xb:
-      case 0xd:
-      case 0x12:
+      case PMODE_ATTACK1:
+      case PMODE_ATTACK2:
+      case PMODE_CAST:
+      case PMODE_THROW:
+      case PMODE_SKILL1:
+      case PMODE_SEQUENCE:
         if (PlrModesHasAnimEventLastOrComing5Frames(pGame, pUnit)) {
           return 1;
         }
@@ -307,11 +309,11 @@ int __fastcall PlrModesTryCancelModeAndMoveToLocation(::SGAMEDATA * pGame, D2Uni
 }
 
 // 1.14d mac: 001fc55e
-void __fastcall PlrModesSetIdleMode(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nMode, int32_t nX, int32_t nY) {
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+void __fastcall PlrModesSetIdleMode(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD nMode, int32_t nX, int32_t nY) {
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (pRoom) {
       BOOL bInTown;
-      bInTown = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom);
+      bInTown = D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(pRoom);
       nMode = 1 + (bInTown ? 4 : 0);
     }
 
@@ -321,20 +323,20 @@ void __fastcall PlrModesSetIdleMode(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWO
 }
 
 // 1.14d mac: 001fbe24
-int32_t __fastcall PlrModesModeCallbackDeathDead2(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nArg1, int32_t nArg2) {
+int32_t __fastcall PlrModesModeCallbackDeathDead2(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nArg1, int32_t nArg2) {
     return 1;
 }
 
 // 1.14d mac: 001fbe2e
-int32_t __fastcall PlrModesModeCallbackNeutral(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nArg1, int32_t nArg2) {
+int32_t __fastcall PlrModesModeCallbackNeutral(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nArg1, int32_t nArg2) {
     return 1;
 }
 
 // Begins a player movement path and transitions animation mode. Restores velocity/path type, then normalises the requested mode: Run falls back to Walk if stamina is 0; Walk/TownWalk are promoted to TownWalk when in town; KnockBack sets path type 8 and distance 5. Calculates the path; if path has waypoints, calls FreeCombatAndChangeAnimMode + clears anim timers; otherwise falls back to idle mode.
 // 1.14d mac: 001fc293
-static void __stdcall sPlrModesStartPathAndChangeMode(::SGAMEDATA * pGame, eD2PlayerAnimMode eAnimMode, D2UnitStrc * pUnit) {
+static void __stdcall sPlrModesStartPathAndChangeMode(::SGAMEDATA * pGame, eD2PlayerAnimMode eAnimMode, ::UNIT * pUnit) {
     int nStamina;
-    D2RoomStrc* pRoom;
+    ROOM* pRoom;
     BOOL bInTown;
     int32_t nErrorLine;
     if (!pGame) {
@@ -345,20 +347,20 @@ static void __stdcall sPlrModesStartPathAndChangeMode(::SGAMEDATA * pGame, eD2Pl
     D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
     D2Common::PATH::DynamicPath::RestoreVelocityAndPathType(pDynamicPath);
     switch (eAnimMode) {
-      case eD2PlayerAnimMode_ns::Run:
-        nStamina = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_stamina, 0);
+      case PMODE_RUN:
+        nStamina = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_STAMINA, 0);
       if (nStamina) {
         break;
       }
 
-      case Walk:
+      case PMODE_WALK:
 
-      case TownWalk:
+      case PMODE_TOWNWALK:
         pRoom = D2Common::Units::UnitGetRoom(pUnit);
-      bInTown = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom);
-      eAnimMode = (bInTown ? 4 : 0) + Walk;
+      bInTown = D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(pRoom);
+      eAnimMode = (bInTown ? 4 : 0) + PMODE_WALK;
       break;
-      case KnockBack:
+      case PMODE_KNOCKBACK:
         D2Common::PATH::DynamicPath::SetPathType(pDynamicPath, 8);
       D2Common::PATH::DynamicPath::SetDistance(pDynamicPath, 5);
     }
@@ -367,7 +369,7 @@ static void __stdcall sPlrModesStartPathAndChangeMode(::SGAMEDATA * pGame, eD2Pl
     D2Common::Units::SetCurrentSkill(pUnit, nullptr);
     nErrorLine = D2Common::PATH::DynamicPath::GetPathPointsSize(pDynamicPath);
     if (!nErrorLine) {
-      PlrModesSetIdleMode(pGame, pUnit, 1, 0, 0);
+      PlrModesSetIdleMode(pGame, pUnit, PMODE_NEUTRAL, 0, 0);
       return;
     }
 
@@ -378,14 +380,14 @@ static void __stdcall sPlrModesStartPathAndChangeMode(::SGAMEDATA * pGame, eD2Pl
 }
 
 // 1.14d mac: 001fea1b
-void __fastcall PlrModesSetTargetAndStartPath(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nModeIndex, D2UnitStrc * pTargetUnit) {
+void __fastcall PlrModesSetTargetAndStartPath(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD nModeIndex, ::UNIT * pTargetUnit) {
     if (!pGame) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x16e);
       exit(-1);
     }
 
     D2PathUnion t2_c3 = pUnit->pPath;
-    if (!(nModeIndex != 0x13 || UnitGetMode(pUnit) != KnockBack)) {
+    if (!(nModeIndex != PMODE_KNOCKBACK || UnitGetMode(pUnit) != PMODE_KNOCKBACK)) {
       return;
     }
 
@@ -394,7 +396,7 @@ void __fastcall PlrModesSetTargetAndStartPath(::SGAMEDATA * pGame, D2UnitStrc * 
 }
 
 // 1.14d mac: 001fe9b3
-void __fastcall PlrModesSetMoveTargetPosition(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2PlayerAnimMode eMode, int32_t nPosX, int32_t nPosY) {
+void __fastcall PlrModesSetMoveTargetPosition(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2PlayerAnimMode eMode, int32_t nPosX, int32_t nPosY) {
     if (!pGame) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x17c);
       exit(-1);
@@ -406,15 +408,15 @@ void __fastcall PlrModesSetMoveTargetPosition(::SGAMEDATA * pGame, D2UnitStrc * 
 
 using ::D2Common::Units::GetClassId;
 
-// Drains stamina for one run-tick. Returns 1 immediately if player is in town (no drain). Computes base drain from CharStats.RunDrain*2, multiplies by armor speed factor (torso item Speed/10+1), then adjusts by UNITSTAT_item_staminadrainpct. Subtracts the result from stamina; if stamina reaches 0, clamps it to 0 and returns 0 (caller should switch to walk). Returns 1 while stamina remains.
-static BOOL sPlrModesDrainStamina(D2UnitStrc * pUnit) {
+// Drains stamina for one run-tick. Returns 1 immediately if player is in town (no drain). Computes base drain from CharStats.RunDrain*2, multiplies by armor speed factor (torso item Speed/10+1), then adjusts by STATS_ITEM_STAMINADRAINPCT. Subtracts the result from stamina; if stamina reaches 0, clamps it to 0 and returns 0 (caller should switch to walk). Returns 1 while stamina remains.
+static BOOL sPlrModesDrainStamina(::UNIT * pUnit) {
     int nDrainAdjusted;
     if (!pUnit) {
       return 0;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
-    BOOL bIsInTown = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    BOOL bIsInTown = D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(pRoom);
     if (bIsInTown) {
       return 1;
     }
@@ -430,7 +432,7 @@ static BOOL sPlrModesDrainStamina(D2UnitStrc * pUnit) {
       return 0;
     }
 
-    D2UnitStrc* pArmorItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pUnit->pInventory, 3);
+    ::UNIT* pArmorItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pUnit->pInventory, 3);
     if (pArmorItem) {
       D2ItemsTxt* pArmorTxt;
       pArmorTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(GetClassId(pArmorItem));
@@ -439,7 +441,7 @@ static BOOL sPlrModesDrainStamina(D2UnitStrc * pUnit) {
       }
     }
 
-    int32_t nDrainPctStat = D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_staminadrainpct, 0);
+    int32_t nDrainPctStat = D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pUnit, STATS_ITEM_STAMINADRAINPCT, 0);
     if (nDrainPctStat) {
       nStaminaDrain += nDrainPctStat * nStaminaDrain / -100;
     }
@@ -447,10 +449,10 @@ static BOOL sPlrModesDrainStamina(D2UnitStrc * pUnit) {
       nStaminaDrain = 1;
     }
 
-    D2Common::Stats::StatsEx::AddUnitStat(pUnit, UNITSTAT_stamina, -nStaminaDrain, 0);
-    nStaminaDrain = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_stamina, 0);
+    D2Common::Stats::StatsEx::AddUnitStat(pUnit, STATS_STAMINA, -nStaminaDrain, 0);
+    nStaminaDrain = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_STAMINA, 0);
     if (nStaminaDrain <= 0) {
-      D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_stamina, 0, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_STAMINA, 0, 0);
       return 0;
     }
 
@@ -462,11 +464,11 @@ static BOOL sPlrModesDrainStamina(D2UnitStrc * pUnit) {
 // to ClearAnimTimerEvents. pGame in EDI, pUnit in ESI (custom storage). Called from PlrModesHandlePlayerDeath and PlrModesDeath; not
 // inline, it is a real function with two call sites. Provenance: 1.14d 0057f330..0057f38e, .\PLAYER\PlrModes.cpp literal at 0057f34f.
 // 1.14d mac: 001fec98
-static void sPlrModesClearModeAndSetDead(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_hitpoints, 0, 0);
+static void sPlrModesClearModeAndSetDead(::SGAMEDATA * pGame, ::UNIT * pUnit) {
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_HITPOINTS, 0, 0);
     D2Common::Stats::StatsEx::RecalcAfterRemove(pUnit);
     D2Common::DATATBLS::ItemStats::StatesFilterStatesByContext(pUnit, 0);
-    D2ClientStrc* pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrModes.cpp", 0x234);
+    SCLIENT* pClient = UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrModes.cpp", 0x234);
     GAME::Clients::AttachUnitType(pClient, nullptr);
     D2Common::PATH::DynamicPath::SetCorpseCollision(pUnit, 1);
     GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_PERIODICSKILLS, 0);
@@ -475,10 +477,10 @@ static void sPlrModesClearModeAndSetDead(::SGAMEDATA * pGame, D2UnitStrc * pUnit
 }
 
 // 1.14d mac: 001fc5c9
-void __fastcall ServerUnitGoldAmmountForDeadBody(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pDeadBody, uint32_t nGoldAmmount, uint32_t nGoldPileCount) {
+void __fastcall ServerUnitGoldAmmountForDeadBody(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pDeadBody, uint32_t nGoldAmmount, uint32_t nGoldPileCount) {
     int32_t nErrorAddr;
-    D2UnitStrc* apGoldItems[32];
-    D2UnitStrc* pGoldItem;
+    ::UNIT* apGoldItems[32];
+    ::UNIT* pGold;
     uint32_t nGoldTotal = nGoldAmmount;
     int i = 0;
     if ((int)nGoldAmmount <= 0) {
@@ -493,55 +495,55 @@ void __fastcall ServerUnitGoldAmmountForDeadBody(::SGAMEDATA * pGame, D2UnitStrc
 
     do {
       eD2ItemTypes eItemType;
-      pGoldItem = apGoldItems[i];
-      eItemType = D2Common::ITEMS::Items::GetItemDataType(pGoldItem);
-      if (eItemType != ITEMTYPE_Gold) {
+      pGold = apGoldItems[i];
+      eItemType = D2Common::ITEMS::Items::ITEMSGetType(pGold);
+      if (eItemType != ITEMTYPE_GOLD) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x24c);
         exit(-1);
       }
 
       nErrorAddr = D2Common::Units::GetGUID(pUnit);
-      D2Common::ITEMS::Items::SetItemDataPlayerGUID(pGoldItem, nErrorAddr);
+      D2Common::ITEMS::Items::SetItemDataPlayerGUID(pGold, nErrorAddr);
       i++;
     } while (i < (int)nGoldAmmount);
 }
 
-// Removes an equipped item (pUnit2) from the player's body at nBodyLoc and prepares it for dropping. Swaps primary weapon if needed, nulls the body-loc slot, handles belt removal for belt-type items, unequips item stats, marks item as REMOVED, issues ITEMCMD_DELETE and ITEMCMD_BODYLOC_TAKE_ITEM, refreshes inventory. Halts with error if item doesn't belong to the player's inventory.
+// Removes an equipped item (pItem) from the player's body at nBodyLoc and prepares it for dropping. Swaps primary weapon if needed, nulls the body-loc slot, handles belt removal for belt-type items, unequips item stats, marks item as REMOVED, issues ITEMCMD_DELETE and ITEMCMD_BODYLOC_TAKE_ITEM, refreshes inventory. Halts with error if item doesn't belong to the player's inventory.
 // 1.14d mac: 001fd0a9
-static void __stdcall sPlrModesUnequipAndPrepareItemForDrop(::SGAMEDATA * pGame, int32_t nBodyLoc, D2UnitStrc * pUnit2, D2UnitStrc * pUnit) {
+static void __stdcall sPlrModesUnequipAndPrepareItemForDrop(::SGAMEDATA * pGame, int32_t nBodyLoc, ::UNIT * pItem, ::UNIT * pUnit) {
     D2InventoryStrc* pInventory = pUnit->pInventory;
-    int32_t bShouldReturnItem = D2Common::ITEMS::Items::Unknown1(pUnit, pUnit2);
-    D2Common::INVENTORY::Inventory::SwapPrimaryWeaponOnRemoval(pInventory, pUnit2);
-    D2UnitStrc* pOwnerUnit = D2Common::INVENTORY::Inventory::RemoveItem(pInventory, pUnit2);
-    if (!pOwnerUnit) {
+    int32_t bShouldReturnItem = D2Common::ITEMS::Items::Unknown1(pUnit, pItem);
+    D2Common::INVENTORY::Inventory::SwapPrimaryWeaponOnRemoval(pInventory, pItem);
+    ::UNIT* pRemove = D2Common::INVENTORY::Inventory::RemoveItem(pInventory, pItem);
+    if (!pRemove) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x25d);
       exit(-1);
     } else {
       eD2ItemTypes eItemType;
-      if (pUnit2 != pOwnerUnit) {
+      if (pItem != pRemove) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x25e);
         exit(-1);
       }
 
       D2Common::INVENTORY::Inventory::Unknown5(pInventory, nBodyLoc);
-      eItemType = D2Common::ITEMS::Items::GetItemDataType(pUnit2);
+      eItemType = D2Common::ITEMS::Items::ITEMSGetType(pItem);
       if (eItemType == ITEMTYPE_Belt) {
         ITEMS::ItemMode::RemoveItemFromBelt(pGame, pUnit, nullptr);
       }
-      if (pUnit2) {
-        pUnit2->eUnitFlags &= ~UNITFLAG_TARGETABLE;
+      if (pItem) {
+        pItem->eUnitFlags &= ~UNITFLAG_TARGETABLE;
       }
 
-      ITEMS::ItemMode::UnequipItemStats(pGame, pUnit2, pUnit, 0, 1);
-      D2Common::ITEMS::Items::EditItemDataItemFlag(pUnit2, ITEMFLAG_REMOVED, 1);
-      D2Common::ITEMS::Items::EditItemDataD2ItemCmd(pUnit2, ITEMCMD_DELETE, 1);
-      D2Common::ITEMS::Items::EditItemDataD2ItemCmd(pUnit2, ITEMCMD_BODYLOC_TAKE_ITEM, 1);
-      D2Common::INVENTORY::Inventory::UpsertToUpdateList(pInventory, pUnit2);
+      ITEMS::ItemMode::UnequipItemStats(pGame, pItem, pUnit, 0, 1);
+      D2Common::ITEMS::Items::EditItemDataItemFlag(pItem, ITEM_FLAG_REMOVED, 1);
+      D2Common::ITEMS::Items::EditItemDataD2ItemCmd(pItem, ITEMCMD_DELETE, 1);
+      D2Common::ITEMS::Items::EditItemDataD2ItemCmd(pItem, ITEMCMD_BODYLOC_TAKE_ITEM, 1);
+      D2Common::INVENTORY::Inventory::UpsertToUpdateList(pInventory, pItem);
       if (bShouldReturnItem) {
-        ITEMS::ItemMode::Unknown3(pUnit, pUnit2, 0);
+        ITEMS::ItemMode::Unknown3(pUnit, pItem, 0);
       }
 
-      D2Common::ProcessSetItemEquip(pUnit, pUnit2, 1, 1);
+      D2Common::ProcessSetItemEquip(pUnit, pItem, 1, 1);
       D2Common::Units::RefreshInventory(pUnit, 1);
       return;
     }
@@ -549,9 +551,9 @@ static void __stdcall sPlrModesUnequipAndPrepareItemForDrop(::SGAMEDATA * pGame,
 
 // @sourcefile .\PLAYER\PlrModes.cpp
 // 1.14d mac: 001fd021
-static void sPlrModesClearCursorAndDeleteItem(D2UnitStrc * pUnit2, D2UnitStrc * pUnit) {
+static void sPlrModesClearCursorAndDeleteItem(::UNIT * pUnit2, ::UNIT * pUnit) {
     D2InventoryStrc* pInventory = pUnit->pInventory;
-    D2ClientStrc* pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrModes.cpp", 0x27d);
+    SCLIENT* pClient = UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrModes.cpp", 0x27d);
     GAME::SCmd::SendDestroyHandItem(pClient, pUnit);
     D2Common::INVENTORY::Inventory::SetCursorItem(pInventory, nullptr);
     D2Common::ITEMS::Items::EditItemDataD2ItemCmd(pUnit2, ITEMCMD_DELETE, 1);
@@ -560,29 +562,29 @@ static void sPlrModesClearCursorAndDeleteItem(D2UnitStrc * pUnit2, D2UnitStrc * 
 }
 
 using ::D2Common::Units::GetGUIDInline;
-// Drops all equipped items (body locations -1 through 12) and all carried gold from pUnit onto the ground, typically called on player death. Cursor item (body loc -1) is cleared from inventory and deleted before dropping. Each body-loc item is unequipped via sPlrModesUnequipAndPrepareItemForDrop, cloned from serialised data, and placed at the nearest free ground spot via FindBestSpotToSpawnItem/DropItem. After equipment, drains UNITSTAT_gold to 0 and calls GoldDropGoldFromInventory.
+// Drops all equipped items (body locations -1 through 12) and all carried gold from pUnit onto the ground, typically called on player death. Cursor item (body loc -1) is cleared from inventory and deleted before dropping. Each body-loc item is unequipped via sPlrModesUnequipAndPrepareItemForDrop, cloned from serialised data, and placed at the nearest free ground spot via FindBestSpotToSpawnItem/DropItem. After equipment, drains STATS_GOLD to 0 and calls GoldDropGoldFromInventory.
 // @sourcefile .\PLAYER\PlrModes.cpp
-static void __stdcall sPlrModesDropAllEquipmentAndGold(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+static void __stdcall sPlrModesDropAllEquipmentAndGold(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     D2InventoryStrc* pInventory = pUnit->pInventory;
     for (int nBodyLoc = -1; nBodyLoc < 0xd; nBodyLoc++) {
-      D2UnitStrc* pItem;
+      ::UNIT* pItem;
       if (nBodyLoc == -1) {
         pItem = D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pInventory);
       } else {
-        pItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, nBodyLoc);
+        pItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, nBodyLoc);
       }
 
       if (pItem) {
         if (nBodyLoc == -1) {
           D2InventoryStrc* pHandInventory = pUnit->pInventory;
-          D2ClientStrc* pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrModes.cpp", 0x27d);
+          SCLIENT* pClient = UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrModes.cpp", 0x27d);
           GAME::SCmd::SendDestroyHandItem(pClient, pUnit);
           D2Common::INVENTORY::Inventory::SetCursorItem(pHandInventory, nullptr);
           D2Common::ITEMS::Items::EditItemDataD2ItemCmd(pItem, ITEMCMD_DELETE, 1);
           D2Common::INVENTORY::Inventory::UpsertToUpdateList(pHandInventory, pItem);
           D2Common::Units::RefreshInventory(pUnit, 1);
         } else {
-          if (UnitGetMode(pItem) != eD2PlayerAnimMode_ns::Neutral) {
+          if (UnitGetMode(pItem) != ITEM_MODE_INVBODY) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2a8);
             exit(-1);
           }
@@ -594,23 +596,23 @@ static void __stdcall sPlrModesDropAllEquipmentAndGold(::SGAMEDATA * pGame, D2Un
         POINT ptUnitPos;
         D2Common::Units::GetCoords(pUnit, &ptUnitPos);
         POINT ptBestSpot;
-        D2RoomStrc* pSpawnRoom = ITEMS::Items::Drop::FindBestSpotToSpawnItem(D2Common::Units::UnitGetRoom(pUnit), &ptUnitPos, &ptBestSpot, 1, 1);
+        ROOM* pSpawnRoom = ITEMS::Items::Drop::FindBestSpotToSpawnItem(D2Common::Units::UnitGetRoom(pUnit), &ptUnitPos, &ptBestSpot, 1, 1);
         ITEMS::Items::Drop::DropItem(pGame, pUnit, pItem, pSpawnRoom, ptBestSpot.x, ptBestSpot.y);
       }
     }
 
-    uint32_t nGoldAmount = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_gold, 0);
+    uint32_t nGoldAmount = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0);
     if (UnitGetType(pUnit) == UNIT_PLAYER) {
       D2Common::Units::GetInventoryGoldLimit(pUnit);
     }
 
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_gold, 0, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_GOLD, 0, 0);
     Player::GoldDropGoldFromInventory(pGame, pUnit, GetGUIDInline(pUnit), nGoldAmount);
 }
 
-static int32_t __stdcall sPlrModesCleanupInvalidCorpses(::SGAMEDATA * pGame, D2UnitStrc * pUnitRaw) {
+static int32_t __stdcall sPlrModesCleanupInvalidCorpses(::SGAMEDATA * pGame, ::UNIT * pUnitRaw) {
     uint32_t dwFindGUID;
-    D2UnitStrc* pFoundUnit;
+    ::UNIT* pFoundUnit;
     D2InventoryStrc* pInventory = pUnitRaw->pInventory;
     if (!pInventory) {
       return 0;
@@ -637,11 +639,11 @@ static int32_t __stdcall sPlrModesCleanupInvalidCorpses(::SGAMEDATA * pGame, D2U
 
 // @sourcefile .\PLAYER\PlrModes.cpp
 // 1.14d mac: 001fc6be
-D2UnitStrc * __fastcall PlrModesCreateDeadBody(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nX, int32_t nY, D2RoomStrc * pRoom) {
-    sPlrModesCleanupInvalidCorpses(pGame, pUnit);
-    D2InventoryStrc* pInventory = pUnit->pInventory;
+::UNIT * __fastcall PlrModesCreateDeadBody(::SGAMEDATA * pGame, ::UNIT * pPlayer, int32_t nX, int32_t nY, ROOM * pRoom) {
+    sPlrModesCleanupInvalidCorpses(pGame, pPlayer);
+    D2InventoryStrc* pInventory = pPlayer->pInventory;
     if (D2Common::INVENTORY::Inventory::GetCorpseCount(pInventory) > 0xf) {
-      sPlrModesDropAllEquipmentAndGold(pGame, pUnit);
+      sPlrModesDropAllEquipmentAndGold(pGame, pPlayer);
       return nullptr;
     }
 
@@ -650,7 +652,7 @@ D2UnitStrc * __fastcall PlrModesCreateDeadBody(::SGAMEDATA * pGame, D2UnitStrc *
       exit(-1);
     }
 
-    D2RoomStrc* pCorpseRoom = D2Common::Collision::DungeonFindRoomGame(pRoom, nX, nY);
+    ROOM* pCorpseRoom = D2Common::Collision::DungeonFindRoomGame(pRoom, nX, nY);
     if (!pCorpseRoom) {
       // codegen-chosen: an unused message buffer in the halt path; it sets the frame and the room parameter's register
       char szMessage[256];
@@ -659,39 +661,39 @@ D2UnitStrc * __fastcall PlrModesCreateDeadBody(::SGAMEDATA * pGame, D2UnitStrc *
       exit(-1);
     }
 
-    D2UnitStrc* pCorpse = UNIT::SUnit::CreateUnit(UNIT_PLAYER, UnitGetClass(pUnit), nX, nY, pGame, pCorpseRoom, 1, eD2PlayerAnimMode_ns::Dead, 0);
-    if (!pCorpse) {
+    ::UNIT* pDeadBody = UNIT::SUnit::CreateUnit(UNIT_PLAYER, UnitGetClass(pPlayer), nX, nY, pGame, pCorpseRoom, 1, PMODE_DEAD, 0);
+    if (!pDeadBody) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x304);
       exit(-1);
     }
 
-    D2ClientStrc* pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrModes.cpp", 0x306);
-    pCorpse->eUnitFlags &= ~UNITFLAG_CANBEATTACKED;
-    UNIT::SUnit::SetClient(pCorpse, pClient);
-    D2Common::Units::SetNameInPlayerData(pCorpse, GAME::Clients::GetCharName(pClient));
-    UNIT::SUnit::SetSeed(pCorpse, &pGame->pGameSeed);
-    D2Common::Units::ChangeAnimMode(pCorpse, eD2PlayerAnimMode_ns::Dead);
-    D2Common::DATATBLS::ItemStats::SetState(pCorpse, STATE_playerbody, 1);
-    pCorpse->eUnitFlagsEx |= UNITFLAGEX_ISCORPSE;
-    pCorpse->eUnitFlags |= UNITFLAG_TARGETABLE;
+    SCLIENT* pClient = UNIT::SUnit::UnitGetClientDebug(pPlayer, ".\\PLAYER\\PlrModes.cpp", 0x306);
+    pDeadBody->eUnitFlags &= ~UNITFLAG_CANBEATTACKED;
+    UNIT::SUnit::SetClient(pDeadBody, pClient);
+    D2Common::Units::SetNameInPlayerData(pDeadBody, GAME::Clients::GetCharName(pClient));
+    UNIT::SUnit::SetSeed(pDeadBody, &pGame->pGameSeed);
+    D2Common::Units::ChangeAnimMode(pDeadBody, PMODE_DEAD);
+    D2Common::DATATBLS::ItemStats::SetState(pDeadBody, UNIT_STATE_PLAYERBODY, 1);
+    pDeadBody->eUnitFlagsEx |= UNITFLAGEX_ISCORPSE;
+    pDeadBody->eUnitFlags |= UNITFLAG_TARGETABLE;
     int nExperience = D2Common::DATATBLS::DataTbls::D2ApplyPercentInline(GAME::Clients::GetExperienceLoss(pClient), 75, 100);
     GAME::Clients::SetExperienceLoss(pClient, 0);
-    D2Common::Stats::StatsEx::SetUnitStat(pCorpse, UNITSTAT_experience, nExperience, 0);
-    D2Common::INVENTORY::Inventory::AddCorpse(pInventory, GetGUIDInline(pCorpse), 0, UNIT_MONSTER);
-    D2InventoryStrc* pCorpseInventory = pCorpse->pInventory;
-    if (GetGUIDInline(pCorpse) == GetGUIDInline(pUnit)) {
+    D2Common::Stats::StatsEx::SetUnitStat(pDeadBody, STATS_EXPERIENCE, nExperience, 0);
+    D2Common::INVENTORY::Inventory::AddCorpse(pInventory, GetGUIDInline(pDeadBody), 0, UNIT_MONSTER);
+    D2InventoryStrc* pCorpseInventory = pDeadBody->pInventory;
+    if (GetGUIDInline(pDeadBody) == GetGUIDInline(pPlayer)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x31a);
       exit(-1);
     }
 
-    D2Common::INVENTORY::Inventory::SetOwnerGUID(pCorpseInventory, GetGUIDInline(pUnit));
+    D2Common::INVENTORY::Inventory::SetOwnerGUID(pCorpseInventory, GetGUIDInline(pPlayer));
     // -1 is the cursor item, then every body location.
     for (int nBodyLoc = -1; nBodyLoc < 0xd; nBodyLoc++) {
-      D2UnitStrc* pItem;
+      ::UNIT* pItem;
       if (nBodyLoc == -1) {
         pItem = D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pInventory);
       } else {
-        pItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, nBodyLoc);
+        pItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, nBodyLoc);
       }
 
       if (!pItem) {
@@ -699,35 +701,35 @@ D2UnitStrc * __fastcall PlrModesCreateDeadBody(::SGAMEDATA * pGame, D2UnitStrc *
       }
 
       if (nBodyLoc == -1) {
-        sPlrModesClearCursorAndDeleteItem(pItem, pUnit);
+        sPlrModesClearCursorAndDeleteItem(pItem, pPlayer);
       } else {
-        if (UnitGetMode(pItem) != eD2ItemAnimMode_ns::Equipment) {
+        if (UnitGetMode(pItem) != ITEM_MODE_INVBODY) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x339);
           exit(-1);
         }
 
-        sPlrModesUnequipAndPrepareItemForDrop(pGame, nBodyLoc, pItem, pUnit);
+        sPlrModesUnequipAndPrepareItemForDrop(pGame, nBodyLoc, pItem, pPlayer);
       }
 
       D2Common::ITEMS::Items::SetItemDataPage(pItem, INVPAGE_INVENTORY);
-      D2UnitStrc* pCorpseItem = ITEMS::Items::Drop::DuplicateFromSerializedData(pGame, pItem, pUnit, 1);
+      ::UNIT* pCorpseItem = ITEMS::Items::Drop::DuplicateFromSerializedData(pGame, pItem, pPlayer, 1);
       if (nBodyLoc == -1) {
-        int nInventoryRecord = D2Common::Units::GetInventoryRecordId(pCorpse, 0, pGame->bExpansion);
+        int nInventoryRecord = D2Common::Units::GetInventoryRecordId(pDeadBody, 0, pGame->fExpansion);
         if (D2Common::INVENTORY::Inventory::AutoPlaceItemInGrid(pCorpseInventory, pCorpseItem, nInventoryRecord, 0, 0, ".\\PLAYER\\PlrModes.cpp", 0x349)
-            && D2Common::INVENTORY::Inventory::PutItemInInventory(pCorpseInventory, pCorpseItem, 1)) {
+            && D2Common::INVENTORY::Inventory::INVENTORYAddItem(pCorpseInventory, pCorpseItem, 1)) {
           if (pCorpseItem) {
             pCorpseItem->eUnitFlags &= ~UNITFLAG_TARGETABLE;
           }
 
-          D2Common::Units::ChangeAnimMode(pCorpseItem, eD2ItemAnimMode_ns::Container);
+          D2Common::Units::ChangeAnimMode(pCorpseItem, ITEM_MODE_INVGRID);
           if (pCorpseItem) {
             pCorpseItem->eUnitFlags &= ~UNITFLAG_ISRESURRECT;
           }
 
           D2Common::ITEMS::Items::EditItemDataD2ItemCmd(pCorpseItem, ITEMCMD_INVENTORY_PUT_ITEM, 1);
           D2Common::INVENTORY::Inventory::UpsertToUpdateList(pCorpseInventory, pCorpseItem);
-          D2Common::Units::RefreshInventory(pCorpse, 1);
-          Quests::QUESTS::OnItemPickedUp(pGame, pCorpse, pCorpseItem);
+          D2Common::Units::RefreshInventory(pDeadBody, 1);
+          Quests::QUESTS::OnItemPickedUp(pGame, pDeadBody, pCorpseItem);
           continue;
         }
       } else if (D2Common::INVENTORY::Inventory::GetItemAtBodyLoc(pCorpseInventory, pCorpseItem, nBodyLoc)) {
@@ -736,69 +738,69 @@ D2UnitStrc * __fastcall PlrModesCreateDeadBody(::SGAMEDATA * pGame, D2UnitStrc *
           nPage = 4;
         }
 
-        if (D2Common::INVENTORY::Inventory::PutItemInInventory(pCorpseInventory, pCorpseItem, nPage)) {
-          D2Common::ITEMS::Items::SetBodyLoc(pCorpseItem, (eD2BodyLoc)nBodyLoc);
+        if (D2Common::INVENTORY::Inventory::INVENTORYAddItem(pCorpseInventory, pCorpseItem, nPage)) {
+          D2Common::ITEMS::Items::SetBodyLoc(pCorpseItem, (EINVBODYLOC)nBodyLoc);
           if (pCorpseItem) {
             pCorpseItem->eUnitFlags &= ~UNITFLAG_TARGETABLE;
           }
 
-          D2Common::Units::ChangeAnimMode(pCorpseItem, eD2ItemAnimMode_ns::Equipment);
-          D2Common::ITEMS::Items::SetItemDataPage(pCorpseItem, INVPAGE_None);
+          D2Common::Units::ChangeAnimMode(pCorpseItem, ITEM_MODE_INVBODY);
+          D2Common::ITEMS::Items::SetItemDataPage(pCorpseItem, INV_NO_PAGE);
           D2Common::ITEMS::Items::EditItemDataD2ItemCmd(pCorpseItem, ITEMCMD_BODYLOC_PUT_ITEM, 1);
           if (pCorpseItem) {
             pCorpseItem->eUnitFlags &= ~UNITFLAG_ISRESURRECT;
           }
 
           D2Common::INVENTORY::Inventory::UpsertToUpdateList(pCorpseInventory, pCorpseItem);
-          D2Common::Units::RefreshInventory(pCorpse, 1);
-          Quests::QUESTS::OnItemPickedUp(pGame, pCorpse, pCorpseItem);
+          D2Common::Units::RefreshInventory(pDeadBody, 1);
+          Quests::QUESTS::OnItemPickedUp(pGame, pDeadBody, pCorpseItem);
           continue;
         }
       }
 
       POINT sUnitCoords;
       POINT sDropCoords;
-      D2Common::Units::GetCoords(pUnit, &sUnitCoords);
-      D2RoomStrc* pDropRoom = ITEMS::Items::Drop::FindBestSpotToSpawnItem(D2Common::Units::UnitGetRoom(pUnit), &sUnitCoords, &sDropCoords, 1, 1);
-      ITEMS::Items::Drop::DropItem(pGame, pUnit, pCorpseItem, pDropRoom, sDropCoords.x, sDropCoords.y);
+      D2Common::Units::GetCoords(pPlayer, &sUnitCoords);
+      ROOM* pDropRoom = ITEMS::Items::Drop::FindBestSpotToSpawnItem(D2Common::Units::UnitGetRoom(pPlayer), &sUnitCoords, &sDropCoords, 1, 1);
+      ITEMS::Items::Drop::DropItem(pGame, pPlayer, pCorpseItem, pDropRoom, sDropCoords.x, sDropCoords.y);
     }
 
-    uint32_t nGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_gold, 0);
-    if (UnitGetType(pUnit) == UNIT_PLAYER) {
-      D2Common::Units::GetInventoryGoldLimit(pUnit);
+    uint32_t nGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, STATS_GOLD, 0);
+    if (UnitGetType(pPlayer) == UNIT_PLAYER) {
+      D2Common::Units::GetInventoryGoldLimit(pPlayer);
     }
 
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_gold, 0, 0);
-    ServerUnitGoldAmmountForDeadBody(pGame, pUnit, pCorpse, nGold, 1);
-    GAME::SCmd::SendCorpseAssignSender(pGame, GetGUIDInline(pUnit), GetGUIDInline(pCorpse), true);
-    return pCorpse;
+    D2Common::Stats::StatsEx::SetUnitStat(pPlayer, STATS_GOLD, 0, 0);
+    ServerUnitGoldAmmountForDeadBody(pGame, pPlayer, pDeadBody, nGold, 1);
+    GAME::SCmd::SendCorpseAssignSender(pGame, GetGUIDInline(pPlayer), GetGUIDInline(pDeadBody), true);
+    return pDeadBody;
 }
 
-static uint32_t __stdcall sPlrModesIsCorpseOwnedByPlayer(::SGAMEDATA * pGame, D2UnitStrc * pCorpseUnitRaw, D2UnitStrc * pUnit) {
-    D2UnitStrc* pCorpseOwner;
+static uint32_t __stdcall sPlrModesIsCorpseOwnedByPlayer(::SGAMEDATA * pGame, ::UNIT * pDeadBody, ::UNIT * pPlayer) {
+    ::UNIT* pCorpseOwner;
     uint32_t nPartyFlags;
-    if (!pUnit) {
+    if (!pPlayer) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x38d);
       exit(-1);
-    } else if (!pCorpseUnitRaw) {
+    } else if (!pDeadBody) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x38e);
       exit(-1);
     } else {
-      if (UnitGetType(pUnit) != UNIT_PLAYER) {
+      if (UnitGetType(pPlayer) != UNIT_PLAYER) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x38f);
         exit(-1);
       }
 
       {
-        D2InventoryStrc* pInventory = pCorpseUnitRaw->pInventory;
-        nPartyFlags = D2Common::INVENTORY::Inventory::GetOwnerGUID(pInventory);
-        if (UnitGetId(pUnit) == nPartyFlags) {
+        D2InventoryStrc* pInventory = pDeadBody->pInventory;
+        nPartyFlags = D2Common::INVENTORY::Inventory::INVENTORYGetLinkUnitId(pInventory);
+        if (UnitGetId(pPlayer) == nPartyFlags) {
           return 1;
         }
 
         pCorpseOwner = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, nPartyFlags);
         if (pCorpseOwner) {
-          nPartyFlags = UNIT::PlayerList::GetFlagsMasked(pCorpseOwner, pUnit, 1);
+          nPartyFlags = UNIT::PlayerList::GetFlagsMasked(pCorpseOwner, pPlayer, 1);
           return nPartyFlags;
         }
 
@@ -807,10 +809,10 @@ static uint32_t __stdcall sPlrModesIsCorpseOwnedByPlayer(::SGAMEDATA * pGame, D2
     }
 }
 
-// Processes a player picking up their own corpse. Validates the corpse has STATE_playerbody and is owned by the acting player. If the corpse holds pending experience (e.g. from Nightmare/Hell death penalty), awards it via DamageAwardKillExperience. Equips corpse items back onto the player; on success, removes the corpse from inventory, deletes the unit from the room, sends packet 0x8E (corpse assign=0) to clients, removes collision, and frees the unit.
+// Processes a player picking up their own corpse. Validates the corpse has UNIT_STATE_PLAYERBODY and is owned by the acting player. If the corpse holds pending experience (e.g. from Nightmare/Hell death penalty), awards it via DamageAwardKillExperience. Equips corpse items back onto the player; on success, removes the corpse from inventory, deletes the unit from the room, sends packet 0x8E (corpse assign=0) to clients, removes collision, and frees the unit.
 // 1.14d mac: 001fd242
-void __fastcall PlrModesPickupCorpse(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pCorpseUnit) {
-    if (!D2Common::DATATBLS::ItemStats::StatsGetState(pCorpseUnit, STATE_playerbody)) {
+void __fastcall PlrModesPickupCorpse(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pCorpseUnit) {
+    if (!D2Common::DATATBLS::ItemStats::StatsGetState(pCorpseUnit, UNIT_STATE_PLAYERBODY)) {
       return;
     }
 
@@ -819,11 +821,11 @@ void __fastcall PlrModesPickupCorpse(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
     }
 
     D2InventoryStrc* pCorpseInventory = pCorpseUnit->pInventory;
-    int32_t nCorpseOwnerGUID = D2Common::INVENTORY::Inventory::GetOwnerGUID(pCorpseInventory);
+    int32_t nCorpseOwnerGUID = D2Common::INVENTORY::Inventory::INVENTORYGetLinkUnitId(pCorpseInventory);
     if (D2Common::Units::GetGUIDInline(pUnit) == nCorpseOwnerGUID) {
-      int nPendingExperience = D2Common::Stats::StatsEx::StatsGetCurrentStat(pCorpseUnit, UNITSTAT_experience, 0);
+      int nPendingExperience = D2Common::Stats::StatsEx::StatsGetCurrentStat(pCorpseUnit, STATS_EXPERIENCE, 0);
       if (nPendingExperience) {
-        D2Common::Stats::StatsEx::SetUnitStat(pCorpseUnit, UNITSTAT_experience, 0, 0);
+        D2Common::Stats::StatsEx::SetUnitStat(pCorpseUnit, STATS_EXPERIENCE, 0, 0);
         UNIT::SUnitDmg::DamageAwardKillExperience(pGame, pUnit, nPendingExperience);
       }
     }
@@ -841,7 +843,7 @@ void __fastcall PlrModesPickupCorpse(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
 }
 
 // Whether pVictim, a player, died to another player: pKiller itself, or a monster that player owns (a summon or hireling).
-static inline BOOL PlrModesIsPvpKill(D2UnitStrc * pVictim, D2UnitStrc * pKiller) {
+static inline BOOL PlrModesIsPvpKill(::UNIT * pVictim, ::UNIT * pKiller) {
     if (!pVictim || !pKiller || UnitGetType(pVictim) != UNIT_PLAYER || pVictim == pKiller) {
       return 0;
     }
@@ -852,17 +854,17 @@ static inline BOOL PlrModesIsPvpKill(D2UnitStrc * pVictim, D2UnitStrc * pKiller)
       return 0;
     }
 
-    D2UnitStrc* pOwner = Ai::AiGeneral::GetOwnerUnit(pKiller);
+    ::UNIT* pOwner = Ai::AiGeneral::GetOwnerUnit(pKiller);
     return pOwner && UnitGetType(pOwner) == UNIT_PLAYER && pOwner != pVictim;
 }
 
 // Server-side handler executed when a player's death animation completes. Creates the dead-body unit at the player's current position, frees all pets, sets the client's dead flag (bit 3), and saves the game (ladder games only). Then: forces anim mode 0x11 (dead), resets HP to 0, recalculates stats, filters active states, detaches unit type from client, enables corpse collision, and cancels all periodic skill/stat timer events.
 // @sourcefile .\PLAYER\PlrModes.cpp
 // 1.14d mac: 001fe1b1
-void __fastcall PlrModesHandlePlayerDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nModeIndex, int32_t nPosX, int32_t nPosY) {
+void __fastcall PlrModesHandlePlayerDeath(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD nModeIndex, int32_t nPosX, int32_t nPosY) {
     int nDeathX;
     int32_t nDeathY;
-    eD2UnitType eUnitType;
+    UNIT_TYPE eUnitType;
     eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nDeathY = pUnit->pPath.pStaticPath->nPosY;
@@ -881,16 +883,16 @@ void __fastcall PlrModesHandlePlayerDeath(::SGAMEDATA * pGame, D2UnitStrc * pUni
       nDeathX = 0;
     }
 
-    D2RoomStrc* pRoom;
+    ROOM* pRoom;
     pRoom = D2Common::Units::UnitGetRoom(pUnit);
     PlrModesCreateDeadBody(pGame, pUnit, nDeathX, nDeathY, pRoom);
     PlayerPets::PetsFreeAllPetsByType(pGame, pUnit);
-    D2ClientStrc* pClient;
-    pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrModes.cpp", 0x434);
+    SCLIENT* pClient;
+    pClient = UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrModes.cpp", 0x434);
     GAME::Clients::SetFlagIf(pClient, 8, 1);
-    if (BattleNetServerService) {
+    if (pEventCallbackTable) {
       uint32_t bIsLadder;
-      bIsLadder = GAME::Clients::TestFileFlags(pClient, 4);
+      bIsLadder = GAME::Clients::ClientTestFlag(pClient, SAVE_FLAG_HARDCORE);
       if (!bIsLadder) {
         goto skip_death_save;
       }
@@ -898,49 +900,49 @@ void __fastcall PlrModesHandlePlayerDeath(::SGAMEDATA * pGame, D2UnitStrc * pUni
 
     BOOL bOverwriteSave;
     bOverwriteSave = 0;
-    PlayerSave::SaveGameAllGameTypes(pGame, pUnit, GAME::Clients::GetCharName(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrModes.cpp", 0x43a)), bOverwriteSave);
+    PlayerSave::SaveGameAllGameTypes(pGame, pUnit, GAME::Clients::GetCharName(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrModes.cpp", 0x43a)), bOverwriteSave);
     skip_death_save:
-    UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pUnit, 0x11);
+    UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pUnit, PMODE_DEAD);
     UNIT::SUnit::InitAnimFrame(pUnit);
     sPlrModesClearModeAndSetDead(pGame, pUnit);
     UNIT::SUnit::ClearAnimTimerEvents(pGame, pUnit);
 }
 
 // 1.14d mac: 001fec1d
-void __fastcall PlrModesStartModeWithTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nAnimMode, int32_t nPosX, int32_t nPosY) {
-    if (!pUnit) {
+void __fastcall PlrModesStartModeWithTarget(::SGAMEDATA * pGame, ::UNIT * pPlayer, DWORD nAnimMode, int32_t nPosX, int32_t nPosY) {
+    if (!pPlayer) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x447);
       exit(-1);
     }
 
-    UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pUnit, nAnimMode);
-    UNIT::SUnit::InitAnimFrame(pUnit);
-    D2Common::Units::SetCurrentSkill(pUnit, nullptr);
-    UNIT::SUnit::ClearAnimTimerEvents(pGame, pUnit);
-    UNIT::SUnit::InitAnimTimerEvents(pGame, pUnit);
+    UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pPlayer, nAnimMode);
+    UNIT::SUnit::InitAnimFrame(pPlayer);
+    D2Common::Units::SetCurrentSkill(pPlayer, nullptr);
+    UNIT::SUnit::ClearAnimTimerEvents(pGame, pPlayer);
+    UNIT::SUnit::InitAnimTimerEvents(pGame, pPlayer);
 }
 
 // 1.14d mac: 001fd489
-int32_t __fastcall PlrModesModeCallbackGetHitCast(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nArg1, int32_t nArg2) {
+int32_t __fastcall PlrModesModeCallbackGetHitCast(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nArg1, int32_t nArg2) {
     return 1;
 }
 
 // 1.14d mac: 001fea8b
-void __fastcall PlrModesChangeAnimModeAndResetSkill(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nAnimMode, int32_t nPosX, int32_t nPosY) {
-    if (!pUnit) {
+void __fastcall PlrModesChangeAnimModeAndResetSkill(::SGAMEDATA * pGame, ::UNIT * pPlayer, DWORD nAnimMode, int32_t nPosX, int32_t nPosY) {
+    if (!pPlayer) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x470);
       exit(-1);
     }
 
-    UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pUnit, nAnimMode);
-    UNIT::SUnit::InitAnimFrame(pUnit);
-    D2Common::Units::SetCurrentSkill(pUnit, nullptr);
-    UNIT::SUnit::ClearAnimTimerEvents(pGame, pUnit);
-    UNIT::SUnit::InitAnimTimerEvents(pGame, pUnit);
+    UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pPlayer, nAnimMode);
+    UNIT::SUnit::InitAnimFrame(pPlayer);
+    D2Common::Units::SetCurrentSkill(pPlayer, nullptr);
+    UNIT::SUnit::ClearAnimTimerEvents(pGame, pPlayer);
+    UNIT::SUnit::InitAnimTimerEvents(pGame, pPlayer);
 }
 
 // 1.14d mac: 001feb06
-void __fastcall PlrModesStartCastAtPosition(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nAnimMode, int32_t nPosX, int32_t nPosY) {
+void __fastcall PlrModesStartCastAtPosition(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD nAnimMode, int32_t nPosX, int32_t nPosY) {
     D2Common::PATH::DynamicPath::SetSP1(pUnit->pPath.pDynamicPath, nPosX, nPosY);
     UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pUnit, nAnimMode);
     D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, nullptr);
@@ -952,14 +954,14 @@ void __fastcall PlrModesStartCastAtPosition(::SGAMEDATA * pGame, D2UnitStrc * pU
 }
 
 // 1.14d mac: 001feb86
-void __fastcall PlrModesStartCastAtEntity(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nAnimMode, D2UnitStrc * pTargetUnit) {
+void __fastcall PlrModesStartCastAtEntity(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD nAnimMode, ::UNIT * pTarget) {
     UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pUnit, nAnimMode);
-    if (!pTargetUnit) {
+    if (!pTarget) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4bf);
       exit(-1);
     }
 
-    D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, pTargetUnit);
+    D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, pTarget);
     UNIT::SUnit::InitAnimFrame(pUnit);
     UNIT::SUnit::ClearAnimTimerEvents(pGame, pUnit);
     UNIT::SUnit::InitAnimTimerEvents(pGame, pUnit);
@@ -970,7 +972,7 @@ void __fastcall PlrModesStartCastAtEntity(::SGAMEDATA * pGame, D2UnitStrc * pUni
     SKILLS::SkillsServer::StartCurrentSkill(pGame, pUnit);
 }
 
-static void __stdcall sPlrModesReequipWeaponAfterThrow(::SGAMEDATA * pGame, uint8_t nBodyLocFlags, D2UnitStrc * pUnit) {
+static void __stdcall sPlrModesReequipWeaponAfterThrow(::SGAMEDATA * pGame, uint8_t nBodyLocFlags, ::UNIT * pUnit) {
     BOOL bHasBodyLoc;
     uint32_t nBestBodyLoc = (uint32_t)nBodyLocFlags;
     uint32_t dwFindGUID = D2Common::Units::GetWeaponGUID(pUnit);
@@ -978,24 +980,24 @@ static void __stdcall sPlrModesReequipWeaponAfterThrow(::SGAMEDATA * pGame, uint
       return;
     }
 
-    D2UnitStrc* pWeaponItem = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, dwFindGUID);
+    ::UNIT* pWeaponItem = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, dwFindGUID);
     D2InventoryStrc* pInventory = pUnit->pInventory;
     if (pWeaponItem && pInventory) {
       eInventoryPage eInvPage;
       eInvPage = D2Common::ITEMS::Items::GetContainingInventoryPage(pWeaponItem);
       if (eInvPage == INVPAGE_INVENTORY) {
-        bHasBodyLoc = D2Common::INVENTORY::Inventory::CheckDoItemBelongToInventory(pInventory, pWeaponItem);
+        bHasBodyLoc = D2Common::INVENTORY::Inventory::INVENTORYHasItemTest(pInventory, pWeaponItem);
         if (bHasBodyLoc) {
           bHasBodyLoc = ITEMS::ItemMode::FindBestBodyLocForItem(pUnit, pWeaponItem, &nBestBodyLoc, 0);
           if (bHasBodyLoc) {
             nBodyLocFlags = (uint8_t)nBestBodyLoc;
-            pWeaponItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, nBestBodyLoc);
+            pWeaponItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, nBestBodyLoc);
             if (pWeaponItem) {
               Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4ea);
               exit(-1);
             }
 
-            ITEMS::ItemMode::EquipStoredItem(pGame, pUnit, dwFindGUID, (eD2BodyLoc)nBodyLocFlags);
+            ITEMS::ItemMode::EquipStoredItem(pGame, pUnit, dwFindGUID, (EINVBODYLOC)nBodyLocFlags);
           }
         }
       }
@@ -1007,39 +1009,39 @@ static void __stdcall sPlrModesReequipWeaponAfterThrow(::SGAMEDATA * pGame, uint
 // Called when a stackable ammo or throwable weapon reaches quantity 0. If the item is a throwable stat holder, zeroes the quantity stat and returns. Otherwise: unequips the item via EquipItem, marks it deleted, and searches the inventory for a reload-compatible replacement of the same type/classId to auto-reequip into the same body-loc slot. If the item has the reequip flag, calls sPlrModesReequipWeaponAfterThrow.
 // @sourcefile .\PLAYER\PlrModes.cpp
 // 1.14d mac: 001fd65e
-static void __stdcall sPlrModesHandleDepletedAmmoOrThrowable(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pWeaponOwner) {
-    if ((D2Common::ITEMS::Items::IsStackable(pUnit) || D2Common::ITEMS::Items::GetTxtItemTypesThrowable(pUnit) || D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_throwable, 0)) && D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_quantity, 0) <= 0) {
-      if (D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_throwable, 0)) {
-        D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_quantity, 0, 0);
+static void __stdcall sPlrModesHandleDepletedAmmoOrThrowable(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pWeaponOwner) {
+    if ((D2Common::ITEMS::Items::IsStackable(pUnit) || D2Common::ITEMS::Items::GetTxtItemTypesThrowable(pUnit) || D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pUnit, STATS_ITEM_THROWABLE, 0)) && D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_QUANTITY, 0) <= 0) {
+      if (D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pUnit, STATS_ITEM_THROWABLE, 0)) {
+        D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_QUANTITY, 0, 0);
         return;
       }
 
-      if (D2Common::ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_Weapon) && D2Common::ITEMS::Items::CheckItemDataItemQualityIsMagicOrBetter(pUnit)) {
-        if (!D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEMFLAG_BROKEN, 0x513, ".\\PLAYER\\PlrModes.cpp")) {
+      if (D2Common::ITEMS::Items::ITEMSIsA(pUnit, ITEMTYPE_WEAPON_TYPE) && D2Common::ITEMS::Items::CheckItemDataItemQualityIsMagicOrBetter(pUnit)) {
+        if (!D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pUnit, ITEM_FLAG_BROKEN, 0x513, ".\\PLAYER\\PlrModes.cpp")) {
           ITEMS::ItemMode::BreakItem(pGame, pWeaponOwner, pUnit);
         }
         return;
       }
 
       uint32_t bReload = D2Common::ITEMS::Items::GetTxtItemTypesReload(pUnit);
-      eD2ItemTypes eItemType = D2Common::ITEMS::Items::GetItemDataType(pUnit);
+      eD2ItemTypes eItemType = D2Common::ITEMS::Items::ITEMSGetType(pUnit);
       uint8_t nBodyLoc = D2Common::ITEMS::Items::GetBodyLocation(pUnit);
       uint32_t bReequip = D2Common::ITEMS::Items::GetTxtItemTypesReequip(pUnit);
-      D2Common::Units::ChangeAnimMode(pWeaponOwner, 1);
+      D2Common::Units::ChangeAnimMode(pWeaponOwner, PMODE_NEUTRAL);
       uint32_t bBadParams;
       ITEMS::ItemMode::TakeItemFromBodyLoc(pGame, pWeaponOwner, nBodyLoc, 1, &bBadParams);
       D2Common::ITEMS::Items::EditItemDataD2ItemCmd(pUnit, ITEMCMD_DELETE, 1);
       if (bReload) {
-        D2UnitStrc* pReloadItem = nullptr;
+        ::UNIT* pReloadItem = nullptr;
         while ((pReloadItem = D2Common::INVENTORY::Inventory::FindItemByType(pWeaponOwner->pInventory, eItemType, pReloadItem)) != nullptr) {
           int nReloadClassId = D2Common::Units::GetClassId(pReloadItem);
-          if (D2Common::Units::GetClassId(pUnit) == nReloadClassId && !D2Common::ITEMS::Items::CheckItemFlag(pReloadItem, ITEMFLAG_BROKEN, 0x531, ".\\PLAYER\\PlrModes.cpp")) {
+          if (D2Common::Units::GetClassId(pUnit) == nReloadClassId && !D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pReloadItem, ITEM_FLAG_BROKEN, 0x531, ".\\PLAYER\\PlrModes.cpp")) {
             break;
           }
         }
 
         if (pReloadItem) {
-          if (D2Common::Units::GetClassId(pUnit) == UnitGetClass(pReloadItem) && !D2Common::INVENTORY::Inventory::GetItemByGridOffset(pWeaponOwner->pInventory, nBodyLoc) && ITEMS::ItemMode::EquipStoredItem(pGame, pWeaponOwner, D2Common::Units::GetGUIDInline(pReloadItem), nBodyLoc)) {
+          if (D2Common::Units::GetClassId(pUnit) == UnitGetClass(pReloadItem) && !D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pWeaponOwner->pInventory, nBodyLoc) && ITEMS::ItemMode::EquipStoredItem(pGame, pWeaponOwner, D2Common::Units::GetGUIDInline(pReloadItem), nBodyLoc)) {
             return;
           }
         }
@@ -1052,33 +1054,33 @@ static void __stdcall sPlrModesHandleDepletedAmmoOrThrowable(::SGAMEDATA * pGame
 }
 
 // @sourcefile .\PLAYER\PlrModes.cpp
-static void sPlrModesCheckSwapWeaponSkill(eD2Skills * peSkillId, D2UnitStrc * pUnit) {
+static void sPlrModesCheckSwapWeaponSkill(eD2Skills * peSkillId, ::UNIT * pUnit) {
     eD2Skills eSkillId;
     D2SkillStrc* pSkill = D2Common::Units::GetLeftSkill(pUnit);
     if (pSkill) {
-      eSkillId = D2Common::Skills::GetOwnerGUID(pSkill);
+      eSkillId = D2Common::Skills::SkillsGetItemId(pSkill);
       peSkillId[3] = eSkillId;
-      eSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\PLAYER\\PlrModes.cpp", 0x56e);
+      eSkillId = D2Common::Skills::SkillsGetType(pSkill, ".\\PLAYER\\PlrModes.cpp", 0x56e);
       peSkillId[1] = eSkillId;
     } else {
-      peSkillId[3] = ~SKILL_Attack;
-      peSkillId[1] = SKILL_Attack;
+      peSkillId[3] = ~SKILL_ATTACK;
+      peSkillId[1] = SKILL_ATTACK;
     }
 
     pSkill = D2Common::Units::GetRightSkill(pUnit);
     if (pSkill) {
-      eSkillId = D2Common::Skills::GetOwnerGUID(pSkill);
+      eSkillId = D2Common::Skills::SkillsGetItemId(pSkill);
       peSkillId[2] = eSkillId;
-      eSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\PLAYER\\PlrModes.cpp", 0x57a);
+      eSkillId = D2Common::Skills::SkillsGetType(pSkill, ".\\PLAYER\\PlrModes.cpp", 0x57a);
       *peSkillId = eSkillId;
       return;
     }
 
-    peSkillId[2] = ~SKILL_Attack;
-    *peSkillId = SKILL_Attack;
+    peSkillId[2] = ~SKILL_ATTACK;
+    *peSkillId = SKILL_ATTACK;
 }
 
-static inline BOOL IsSkillUsableCheck(D2UnitStrc * pUnit, D2SkillStrc * pSkill) {
+static inline BOOL IsSkillUsableCheck(::UNIT * pUnit, D2SkillStrc * pSkill) {
     int32_t nUsable = D2Common::Skills::CanUseSkill(pUnit, pSkill);
     switch (nUsable) {
       case 2:
@@ -1093,11 +1095,11 @@ static inline BOOL IsSkillUsableCheck(D2UnitStrc * pUnit, D2SkillStrc * pSkill) 
     }
 }
 
-// After a weapon swap or action completes, restores the player's left and right skill slots to their pre-swap values (stored in peSkillId[0..3]: right skill id, left skill id, right owner, left owner). Skips SKILL_Attack (default). Calls SelectSkill only if the skill is known, not currently selected, and is usable (excludes error codes 2 and 7).
-static void sPlrModesRestoreSwappedSkill(D2UnitStrc * pUnit, eD2Skills * peSkillId) {
+// After a weapon swap or action completes, restores the player's left and right skill slots to their pre-swap values (stored in peSkillId[0..3]: right skill id, left skill id, right owner, left owner). Skips SKILL_ATTACK (default). Calls SelectSkill only if the skill is known, not currently selected, and is usable (excludes error codes 2 and 7).
+static void sPlrModesRestoreSwappedSkill(::UNIT * pUnit, eD2Skills * peSkillId) {
     D2SkillStrc* pSkill;
     D2SkillStrc* pCurrentSkill;
-    if (peSkillId[1] != SKILL_Attack) {
+    if (peSkillId[1] != SKILL_ATTACK) {
       pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, peSkillId[1], peSkillId[3]);
       if (pSkill) {
         pCurrentSkill = D2Common::Units::GetLeftSkill(pUnit);
@@ -1106,7 +1108,7 @@ static void sPlrModesRestoreSwappedSkill(D2UnitStrc * pUnit, eD2Skills * peSkill
         }
       }
     }
-    if (*peSkillId == SKILL_Attack) {
+    if (*peSkillId == SKILL_ATTACK) {
       return;
     }
 
@@ -1127,7 +1129,7 @@ static void sPlrModesRestoreSwappedSkill(D2UnitStrc * pUnit, eD2Skills * peSkill
 
 // End-of-attack maintenance check. Snapshots the current left/right skill assignments, then calls sPlrModesHandleDepletedAmmoOrThrowable for both the right-arm and left-arm weapon slots to unequip exhausted quivers or thrown weapons. Finally calls sPlrModesRestoreSwappedSkill with the saved skill snapshot to re-select the appropriate skills after any weapon removal.
 // 1.14d mac: 001fd493
-void __fastcall PlrModesCheckWeaponQuantityAndDurability(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void __fastcall PlrModesCheckWeaponQuantityAndDurability(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     int aSwappedSkillState[4];
     if (!(pUnit && UnitGetType(pUnit) == UNIT_PLAYER)) {
       return;
@@ -1139,12 +1141,12 @@ void __fastcall PlrModesCheckWeaponQuantityAndDurability(::SGAMEDATA * pGame, D2
     }
 
     sPlrModesCheckSwapWeaponSkill((eD2Skills*)aSwappedSkillState, pUnit);
-    D2UnitStrc* pWeaponItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 4);
+    ::UNIT* pWeaponItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, 4);
     if (pWeaponItem) {
       sPlrModesHandleDepletedAmmoOrThrowable(pGame, pWeaponItem, pUnit);
     }
 
-    pWeaponItem = D2Common::INVENTORY::Inventory::GetItemByGridOffset(pInventory, 5);
+    pWeaponItem = D2Common::INVENTORY::Inventory::INVENTORYGetBodyItemByLocation(pInventory, 5);
     if (pWeaponItem) {
       sPlrModesHandleDepletedAmmoOrThrowable(pGame, pWeaponItem, pUnit);
     }
@@ -1152,25 +1154,25 @@ void __fastcall PlrModesCheckWeaponQuantityAndDurability(::SGAMEDATA * pGame, D2
     sPlrModesRestoreSwappedSkill(pUnit, (eD2Skills*)aSwappedSkillState);
 }
 
-// Iterates a player's inventory looking for equipped weapons (eInvGridType==3) with zero durability that are not already broken. For each such weapon, sets the ITEMFLAG_BROKEN flag via ITEMMODE_SendItemUpdate and broadcasts the item state change. Sets a unit update flag on the first break found. No-op if pUnit is null or not a player.
+// Iterates a player's inventory looking for equipped weapons (eInvGridType==3) with zero durability that are not already broken. For each such weapon, sets the ITEM_FLAG_BROKEN flag via ITEMMODE_SendItemUpdate and broadcasts the item state change. Sets a unit update flag on the first break found. No-op if pUnit is null or not a player.
 // @sourcefile .\PLAYER\PlrModes.cpp
 // 1.14d mac: 001fd9ec
-void __fastcall PlrModesBreakZeroDurabilityWeapons(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void __fastcall PlrModesBreakZeroDurabilityWeapons(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     if (!pUnit || UnitGetType(pUnit) != UNIT_PLAYER) {
       return;
     }
 
     D2InventoryStrc* pInventory = pUnit->pInventory;
-    D2UnitStrc* pEquipSlot = D2Common::INVENTORY::Inventory::GetFirstItem(pInventory);
+    ::UNIT* pEquipSlot = D2Common::INVENTORY::Inventory::GetFirstItem(pInventory);
     BOOL bUpdatedUnit = 0;
     while (pEquipSlot) {
       if (D2Common::INVENTORY::Inventory::ItemGetItemDataD2InventoryGridType(pEquipSlot) == 3) {
-        D2UnitStrc* pWeaponItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pEquipSlot);
-        if (D2Common::ITEMS::Items::ITEMSIsA(pWeaponItem, ITEMTYPE_Weapon) && D2Common::ITEMS::Items::CheckIfItemHasDurability(pWeaponItem)
-            && D2Common::Stats::StatsEx::StatsGetCurrentStat(pWeaponItem, UNITSTAT_durability, 0) <= 0
-            && !D2Common::ITEMS::Items::CheckItemFlag(pWeaponItem, ITEMFLAG_BROKEN, 0x5e9, ".\\PLAYER\\PlrModes.cpp")) {
+        ::UNIT* pWeaponItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pEquipSlot);
+        if (D2Common::ITEMS::Items::ITEMSIsA(pWeaponItem, ITEMTYPE_WEAPON_TYPE) && D2Common::ITEMS::Items::CheckIfItemHasDurability(pWeaponItem)
+            && D2Common::Stats::StatsEx::StatsGetCurrentStat(pWeaponItem, STATS_DURABILITY, 0) <= 0
+            && !D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pWeaponItem, ITEM_FLAG_BROKEN, 0x5e9, ".\\PLAYER\\PlrModes.cpp")) {
           if (!bUpdatedUnit) {
-            D2Common::Units::ChangeAnimMode(pUnit, 1);
+            D2Common::Units::ChangeAnimMode(pUnit, PMODE_NEUTRAL);
             bUpdatedUnit = 1;
           }
 
@@ -1185,7 +1187,7 @@ void __fastcall PlrModesBreakZeroDurabilityWeapons(::SGAMEDATA * pGame, D2UnitSt
 }
 
 // 1.14d mac: 001fdb0c
-int32_t __fastcall PlrModesModeCallbackAttackSkill(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nModeArg, int32_t nSeqFrame) {
+int32_t __fastcall PlrModesModeCallbackAttackSkill(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nModeArg, int32_t nSeqFrame) {
     BOOL bIsDead;
     D2SkillStrc* pSkill = D2Common::Units::GetCurrentSkill(pUnit);
     if (!pSkill) {
@@ -1220,27 +1222,27 @@ done:
     return bIsDead != 0 ? 2 : 1;
 }
 
-// Ticks stamina recovery for a player unit each game loop. Reads current stamina and UNITSTAT_staminarecoverybonus; recovery shift is 8 (standing/town-walk) or 9 (walking). Applies bonus percentage, clamps to max stamina, then writes back via SetUnitStat. Returns early if already at max or if in a non-recovery anim mode (e.g. attacking).
-static void sPlrModesRecoverStamina(D2UnitStrc * pUnit) {
+// Ticks stamina recovery for a player unit each game loop. Reads current stamina and STATS_STAMINARECOVERYBONUS; recovery shift is 8 (standing/town-walk) or 9 (walking). Applies bonus percentage, clamps to max stamina, then writes back via SetUnitStat. Returns early if already at max or if in a non-recovery anim mode (e.g. attacking).
+static void sPlrModesRecoverStamina(::UNIT * pUnit) {
     eD2PlayerAnimMode eAnimMode;
-    uint32_t nCurrentStamina = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_stamina, 0);
+    uint32_t nCurrentStamina = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_STAMINA, 0);
     int32_t nShiftAmount = 8;
-    int nRecoveryBonus = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_staminarecoverybonus, 0);
+    int nRecoveryBonus = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_STAMINARECOVERYBONUS, 0);
     if (!pUnit) {
-      eAnimMode = Death;
+      eAnimMode = PMODE_DEATH;
     } else {
       eAnimMode = UnitGetMode(pUnit);
     }
 
     switch (eAnimMode) {
-      case eD2PlayerAnimMode_ns::Neutral:
+      case PMODE_NEUTRAL:
 
-      case TownNeutral:
+      case PMODE_TOWNNEUTRAL:
         break;
-      case TownWalk:
+      case PMODE_TOWNWALK:
         nShiftAmount = 9;
       break;
-      case Walk:
+      case PMODE_WALK:
         nShiftAmount = 9;
       if (nCurrentStamina & -256) {
         break;
@@ -1269,17 +1271,17 @@ static void sPlrModesRecoverStamina(D2UnitStrc * pUnit) {
       nCurrentStamina = nMaxStamina;
     }
 
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_stamina, nCurrentStamina, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_STAMINA, nCurrentStamina, 0);
 }
 
 // 1.14d mac: 001fdbcc
-uint8_t __fastcall PlrModesGetHpPercent128(D2UnitStrc * pUnit) {
+uint8_t __fastcall PlrModesGetHpPercent128(::UNIT * pUnit) {
     if (!pUnit) {
       return 0x80;
     }
 
-    int nHp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_hitpoints, 0) >> 8;
-    int32_t nMaxHp = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pUnit) >> 8;
+    int nHp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_HITPOINTS, 0) >> 8;
+    int32_t nMaxHp = D2Common::Stats::StatsEx::StatsGetCurrentMaxHP(pUnit) >> 8;
     int nMaxHpShifted = nMaxHp;
     if (nMaxHpShifted > 0 && nHp < nMaxHpShifted) {
       return (uint8_t)((nHp << 7) / nMaxHpShifted);
@@ -1288,19 +1290,19 @@ uint8_t __fastcall PlrModesGetHpPercent128(D2UnitStrc * pUnit) {
     return 0x80;
 }
 
-// Per-tick HP regeneration tick for a player unit. Reads UNITSTAT_hpregen; if zero returns early. Adds regen to current HP capped at txt-max; if the max is exceeded and the player has a healthpot state-list, removes and frees it. Enforces a floor of 0x100. Writes the new HP via SetUnitStat, then computes a 7-bit HP-percent and sends packet 0xAB to the client only if the change exceeds 4 units from the last sent value.
-static BOOL sPlrModesRegenHp(D2UnitStrc * pUnit) {
-    int nHpRegen = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_hpregen, 0);
+// Per-tick HP regeneration tick for a player unit. Reads STATS_HPREGEN; if zero returns early. Adds regen to current HP capped at txt-max; if the max is exceeded and the player has a healthpot state-list, removes and frees it. Enforces a floor of 0x100. Writes the new HP via SetUnitStat, then computes a 7-bit HP-percent and sends packet 0xAB to the client only if the change exceeds 4 units from the last sent value.
+static BOOL sPlrModesRegenHp(::UNIT * pUnit) {
+    int nHpRegen = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_HPREGEN, 0);
     if (!nHpRegen) {
       return 1;
     }
 
-    int nNewHp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_hitpoints, 0);
-    int nMaxHp = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pUnit);
+    int nNewHp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_HITPOINTS, 0);
+    int nMaxHp = D2Common::Stats::StatsEx::StatsGetCurrentMaxHP(pUnit);
     nNewHp += nHpRegen;
     if (nNewHp > nMaxHp) {
       nNewHp = nMaxHp;
-      D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, STATE_healthpot);
+      D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, UNIT_STATE_HEALTHPOT);
       if (pStatList) {
         D2Common::Stats::StatsEx::RemoveAndRecalc(pUnit, pStatList);
         D2Common::Stats::StatsEx::FreeStatList(&pStatList->sStatList);
@@ -1310,12 +1312,12 @@ static BOOL sPlrModesRegenHp(D2UnitStrc * pUnit) {
       nNewHp = 0x100;
     }
 
-    D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_hitpoints, nNewHp, 0);
-    uint8_t nLastSentHpPct = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_last_sent_hp_pct, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_HITPOINTS, nNewHp, 0);
+    uint8_t nLastSentHpPct = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_LAST_SENT_HP_PCT, 0);
     uint8_t nNewHpPct128;
     if (pUnit) {
-      int nHp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_hitpoints, 0) >> 8;
-      int nMax = D2Common::Stats::StatsEx::GetMaxLifeFromUnit(pUnit) >> 8;
+      int nHp = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_HITPOINTS, 0) >> 8;
+      int nMax = D2Common::Stats::StatsEx::StatsGetCurrentMaxHP(pUnit) >> 8;
       if (nMax > 0 && nHp < nMax) {
         nNewHpPct128 = (nHp << 7) / nMax;
       } else {
@@ -1331,22 +1333,22 @@ static BOOL sPlrModesRegenHp(D2UnitStrc * pUnit) {
     }
     if (nDiff > 4) {
       UNIT::SUnitMsg::QueueUnitLifePercent(pUnit, nNewHpPct128);
-      D2Common::Stats::StatsEx::SetUnitStat(pUnit, UNITSTAT_last_sent_hp_pct, nNewHpPct128, 0);
+      D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_LAST_SENT_HP_PCT, nNewHpPct128, 0);
     }
 
     return 1;
 }
 
-// Per-tick mana regeneration for a player unit (called from the player-mode timer). Reads current mana and max mana; if STATE_nomanaregen is absent, computes base regen from CharStatsTxt.ManaRegen scaled by manarecoverybonus stat. Adds flat manarecovery stat on top. Removes the active mana-potion stat list once mana is full. Clamps the delta to not exceed max or go below zero, then applies via AddUnitStat.
-static void sPlrModesRegenMana(D2UnitStrc * pUnit) {
+// Per-tick mana regeneration for a player unit (called from the player-mode timer). Reads current mana and max mana; if UNIT_STATE_NOMANAREGEN is absent, computes base regen from CharStatsTxt.ManaRegen scaled by manarecoverybonus stat. Adds flat manarecovery stat on top. Removes the active mana-potion stat list once mana is full. Clamps the delta to not exceed max or go below zero, then applies via AddUnitStat.
+static void sPlrModesRegenMana(::UNIT * pUnit) {
     if (!pUnit) {
       return;
     }
 
-    int nCurMana = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_mana, 0);
+    int nCurMana = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_MANA, 0);
     int32_t nMaxMana = D2Common::Stats::StatsEx::GetMaxManaFromUnit(pUnit);
     int32_t nRegen = 0;
-    if (!D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_nomanaregen)) {
+    if (!D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_NOMANAREGEN)) {
       int nClassId = UnitGetClass(pUnit);
       D2CharStatsTxt* pCharStats = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtCharStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtCharStats + nClassId : nullptr;
       if (!pCharStats) {
@@ -1363,12 +1365,12 @@ static void sPlrModesRegenMana(D2UnitStrc * pUnit) {
         nBase = 1;
       }
 
-      nRegen = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nBase, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_manarecoverybonus, 0) + 100, 100);
+      nRegen = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nBase, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_MANARECOVERYBONUS, 0) + 100, 100);
     }
 
-    nRegen += D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_manarecovery, 0);
+    nRegen += D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_MANARECOVERY, 0);
     if (nMaxMana <= nCurMana && nRegen > 0) {
-      D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, STATE_manapot);
+      D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, UNIT_STATE_MANAPOT);
       if (pStatList) {
         D2Common::Stats::StatsEx::RemoveAndRecalc(pUnit, pStatList);
         D2Common::Stats::StatsEx::FreeStatList(&pStatList->sStatList);
@@ -1384,16 +1386,16 @@ static void sPlrModesRegenMana(D2UnitStrc * pUnit) {
       return;
     }
 
-    D2Common::Stats::StatsEx::AddUnitStat(pUnit, UNITSTAT_mana, nRegen, 0);
+    D2Common::Stats::StatsEx::AddUnitStat(pUnit, STATS_MANA, nRegen, 0);
 }
 
 // 1.14d mac: 001fdc25
-void __fastcall PlrModesRemoveExpiredStatLists(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nArg1, int32_t nArg2) {
+void __fastcall PlrModesRemoveExpiredStatLists(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nArg1, int32_t nArg2) {
     D2Common::Stats::StatsEx::RemoveStatListAfterTimeout(pUnit, pGame->dwGameFrame);
 }
 
 // 1.14d mac: 001fdc48
-void __fastcall PlrModesPeriodicStatRegen(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nArg1, int32_t nArg2) {
+void __fastcall PlrModesPeriodicStatRegen(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nArg1, int32_t nArg2) {
     bool bHpRegenOk;
     GAME::Event::SetEvent(pGame, pUnit, 3, pGame->dwGameFrame + 1, nArg1, nArg2);
     BOOL bIsDead = UnitIsDead(pUnit);
@@ -1411,8 +1413,8 @@ void __fastcall PlrModesPeriodicStatRegen(::SGAMEDATA * pGame, D2UnitStrc * pUni
 }
 
 // Flushes all pending per-unit network state to a single client after a mode change. Sends ReassignPlayer if the unit is warping or is a remote player. If bSendItems is set, sends updated inventory items (0x9C packet) plus two equipped-item-recalc packets (0x47, 0x48). Dispatches the mode-change net message if DOUPDATE is flagged. Then drains the unit's packet queue, sends pending sound/hover-text/life-class/state/overlay packets, and fires attribute-update callbacks for velocity, attack-rate, level, strength, and dexterity stats that changed.
-void __fastcall PacketUpdateForClient(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2ClientStrc * pClient, BOOL bSendItems) {
-    D2UnitStrc* pLocalPlayer = GAME::Clients::ClientGetControlUnit(pClient, 0);
+void __fastcall PacketUpdateForClient(::SGAMEDATA * pGame, ::UNIT * pUnit, SCLIENT * pClient, BOOL bSendItems) {
+    ::UNIT* pLocalPlayer = GAME::Clients::ClientGetControlUnit(pClient, 0);
     if (pUnit) {
       if (D2Common::Units::CheckFlagWithMask(pUnit, UNITFLAGEX_TELEPORTED)) {
         PlayerMsg::SendReassignPlayer(pUnit, pClient, 1);
@@ -1427,20 +1429,20 @@ void __fastcall PacketUpdateForClient(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
         GAME::SCmd::SendItemUpdateModifiers(pClient, pUnit);
         GAME::SCmd::SendItemUpdateRequirementsMet(pClient, pUnit, '\0');
       }
-      if (D2Common::Units::CheckFlags(pUnit, UNITFLAG_DOUPDATE)) {
+      if (D2Common::Units::UnitTestFlag(pUnit, UNITFLAG_DOUPDATE)) {
         PlayerMsg::DispatchPlayerModeNetMsg(pGame, pUnit, pClient);
       }
     }
 
     UNIT::SUnitMsg::UnitQueuePacketSend(pUnit, pClient);
     if (pUnit) {
-      if (D2Common::Units::CheckFlags(pUnit, UNITFLAG_HASEVENTSOUND)) {
+      if (D2Common::Units::UnitTestFlag(pUnit, UNITFLAG_HASEVENTSOUND)) {
         UNIT::SUnitMsg::SendSoundPacketToClient(pUnit, pClient);
       }
-      if (D2Common::Units::CheckFlags(pUnit, UNITFLAG_HASTXTMSG)) {
+      if (D2Common::Units::UnitTestFlag(pUnit, UNITFLAG_HASTXTMSG)) {
         UNIT::SUnitMsg::PlayerSendHoverTextToClient(pUnit, pClient);
       }
-      if (D2Common::Units::CheckFlags(pUnit, UNITFLAG_UPGRLIFENHITCLASS)) {
+      if (D2Common::Units::UnitTestFlag(pUnit, UNITFLAG_UPGRLIFENHITCLASS)) {
         PlayerMsg::UpgradeLifeAndHitClass(pUnit, pClient);
       }
     }
@@ -1451,16 +1453,16 @@ void __fastcall PacketUpdateForClient(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
       UNIT::SUnitMsg::PlayerSendOverlayToClient(pUnit, pClient);
     }
 
-    D2Common::Stats::StatsEx::DispatchUnchangedStatToCallback(pUnit, pLocalPlayer, UNITSTAT_velocitypercent, PlayerMsg::SendAttributeUpdate);
-    D2Common::Stats::StatsEx::DispatchUnchangedStatToCallback(pUnit, pLocalPlayer, UNITSTAT_attackrate, PlayerMsg::SendAttributeUpdate);
-    D2Common::Stats::StatsEx::DispatchUnchangedStatToCallback(pUnit, pLocalPlayer, UNITSTAT_level, PlayerMsg::SendAttributeUpdate);
-    D2Common::Stats::StatsEx::DispatchUnchangedStatToCallback(pUnit, pLocalPlayer, UNITSTAT_strength, PlayerMsg::SendAttributeUpdate);
-    D2Common::Stats::StatsEx::DispatchUnchangedStatToCallback(pUnit, pLocalPlayer, UNITSTAT_dexterity, PlayerMsg::SendAttributeUpdate);
+    D2Common::Stats::StatsEx::DispatchUnchangedStatToCallback(pUnit, pLocalPlayer, STATS_VELOCITYPERCENT, PlayerMsg::SendAttributeUpdate);
+    D2Common::Stats::StatsEx::DispatchUnchangedStatToCallback(pUnit, pLocalPlayer, STATS_ATTACKRATE, PlayerMsg::SendAttributeUpdate);
+    D2Common::Stats::StatsEx::DispatchUnchangedStatToCallback(pUnit, pLocalPlayer, STATS_LEVEL, PlayerMsg::SendAttributeUpdate);
+    D2Common::Stats::StatsEx::DispatchUnchangedStatToCallback(pUnit, pLocalPlayer, STATS_STRENGTH, PlayerMsg::SendAttributeUpdate);
+    D2Common::Stats::StatsEx::DispatchUnchangedStatToCallback(pUnit, pLocalPlayer, STATS_DEXTERITY, PlayerMsg::SendAttributeUpdate);
 }
 
 // Server-side player movement dispatcher. Checks whether the player's current mode can be interrupted (sPlrModesCanInterruptCurrentMode); if so, optionally cancels it (PlrModesTryCancelModeAndMoveToLocation), sets the active skill, then invokes the mode-specific move function from gaPlayerModeMoveFuncs[nIndex*2]. Halts on null game or invalid function pointer.
 // 1.14d mac: 001fbd2f
-void __fastcall PlrModesMoveToLocation(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2SkillStrc * pSkill, int32_t nIndex, int32_t nX, int32_t nY, int32_t bSkipCancelAttempt) {
+void __fastcall PlrModesMoveToLocation(::SGAMEDATA * pGame, ::UNIT * pUnit, D2SkillStrc * pSkill, int32_t nIndex, int32_t nX, int32_t nY, int32_t bSkipCancelAttempt) {
     BOOL _bCanInterrupt;
     bool bCanInterrupt;
     if (!pGame) {
@@ -1480,7 +1482,7 @@ void __fastcall PlrModesMoveToLocation(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
       }
     }
 
-    /* FARPROC lpfn for IsBadCodePtr */ _bCanInterrupt = IsBadCodePtr((FARPROC)gaPlayerModeMoveFuncs[nIndex].pfnMoveToLocation);
+    /* FARPROC lpfn for IsBadCodePtr */ _bCanInterrupt = IsBadCodePtr((FARPROC)gaPlayerModeMoveFuncs[nIndex].pfnStartXY);
     if (_bCanInterrupt) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x812);
       exit(-1);
@@ -1489,13 +1491,13 @@ void __fastcall PlrModesMoveToLocation(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
       D2Common::Units::SetCurrentSkill(pUnit, pSkill);
     }
 
-    gaPlayerModeMoveFuncs[nIndex].pfnMoveToLocation(pGame, pUnit, nIndex, nX, nY);
+    gaPlayerModeMoveFuncs[nIndex].pfnStartXY(pGame, pUnit, nIndex, nX, nY);
 }
 
 // Initiates a targeted player animation/action mode by mode index. Looks up the target unit by (eUnitType, nUid), checks sPlrModesCanInterruptCurrentMode, cancels the current mode if interruptible or nParam!=0, clears queued skill and pending interact flags, then dispatches via gaPlayerModeMoveFuncs[nModeIndex*2+1]. Halts with an internal error if pGame is null or the mode function pointer is bad.
 // @sourcefile .\PLAYER\PlrModes.cpp
 // 1.14d mac: 001fc3e6
-void __fastcall StartModeID(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2SkillStrc * pSkill, int32_t nModeIndex, eD2UnitType eUnitType, DWORD nUid, int32_t bSkipCancelAttempt) {
+void __fastcall StartModeID(::SGAMEDATA * pGame, ::UNIT * pUnit, D2SkillStrc * pSkill, int32_t nModeIndex, UNIT_TYPE eUnitType, DWORD nUid, int32_t bSkipCancelAttempt) {
     BOOL _bCanInterrupt;
     bool bCanInterrupt;
     int nCancelResult;
@@ -1504,7 +1506,7 @@ void __fastcall StartModeID(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2SkillStrc
       exit(-1);
     }
 
-    D2UnitStrc* pTargetUnit = UNIT::SUnit::FindUnitFromTable(pGame, eUnitType, nUid);
+    ::UNIT* pTargetUnit = UNIT::SUnit::FindUnitFromTable(pGame, eUnitType, nUid);
     if (!pTargetUnit) {
       D2Common::Logging::LogLine(1, 2, 4, 4, ".\\PLAYER\\PlrModes.cpp", 0x83a, "StartModeID: Bad Target");
       return;
@@ -1515,11 +1517,11 @@ void __fastcall StartModeID(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2SkillStrc
       return;
     }
     PlrModesSetQueuedSkill(pUnit, 0);
-    if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer) {
-      pUnit->pUnitData.pUnitDataPlayer->bHasPendingInteract = 0;
+    if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->uTypeData.ptPlrInfo) {
+      pUnit->uTypeData.ptPlrInfo->bHasPendingInteract = 0;
     }
 
-    /* FARPROC lpfn for IsBadCodePtr */ _bCanInterrupt = IsBadCodePtr((FARPROC)gaPlayerModeMoveFuncs[nModeIndex].pfnStartMode);
+    /* FARPROC lpfn for IsBadCodePtr */ _bCanInterrupt = IsBadCodePtr((FARPROC)gaPlayerModeMoveFuncs[nModeIndex].pfnStartID);
     if (_bCanInterrupt) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x853);
       exit(-1);
@@ -1528,11 +1530,11 @@ void __fastcall StartModeID(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2SkillStrc
       D2Common::Units::SetCurrentSkill(pUnit, pSkill);
     }
 
-    gaPlayerModeMoveFuncs[nModeIndex].pfnStartMode(pGame, pUnit, nModeIndex, pTargetUnit);
+    gaPlayerModeMoveFuncs[nModeIndex].pfnStartID(pGame, pUnit, nModeIndex, pTargetUnit);
 }
 
 // 1.14d mac: 001fe71b
-void __fastcall HoverTextEvent(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nArg1, int32_t nArg2) {
+void __fastcall HoverTextEvent(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nArg1, int32_t nArg2) {
     if (!pUnit) {
       return;
     }
@@ -1555,64 +1557,64 @@ void __fastcall HoverTextEvent(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t 
 }
 
 // 1.14d mac: 001fe7a2
-void __fastcall PlrModesBroadcastAllyAndPartyInfo(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nArg1, int32_t nArg2) {
+void __fastcall PlrModesBroadcastAllyAndPartyInfo(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nArg1, int32_t nArg2) {
     UNIT::Party::BroadcastAutomapAllyPartyInfo(pGame, pUnit);
     PlayerPets::SendAllyInfo(pGame, pUnit);
     GAME::Event::SetEvent(pGame, pUnit, 0xb, pGame->dwGameFrame + 30, 0, 0);
 }
 
-// Per-frame server mode tick for a player in Walk/Run mode. Refreshes target, runs Blaze trail if STATE_blaze is set, drains stamina (downgrading Run->Walk on empty), and advances movement via ProcessUnitMovement. Maintains the anti-teleport-hack trail: every ~25ms it records the player's path coords into a ring of 20 slots and, if movement exceeded a distance threshold, advances the slot. When movement completes (mode==2) it resolves any pending interact/queued skill: with no queued skill -> idle + InteractOrPick on the target unit; with a queued skill -> GetSkill/GetSkillMode then StartModeID to begin the skill. Clears bHasPendingInteract. Returns the resulting mode code.
+// Per-frame server mode tick for a player in Walk/Run mode. Refreshes target, runs Blaze trail if UNIT_STATE_BLAZE is set, drains stamina (downgrading Run->Walk on empty), and advances movement via ProcessUnitMovement. Maintains the anti-teleport-hack trail: every ~25ms it records the player's path coords into a ring of 20 slots and, if movement exceeded a distance threshold, advances the slot. When movement completes (mode==2) it resolves any pending interact/queued skill: with no queued skill -> idle + InteractOrPick on the target unit; with a queued skill -> GetSkill/GetSkillMode then StartModeID to begin the skill. Clears bHasPendingInteract. Returns the resulting mode code.
 // 1.14d mac: 001fbe38
 // codegen-chosen: inline reads of the pending interaction, in the shapes the original expands.
-static inline BOOL PLRMODES_HasPendingInteract(D2UnitStrc * pUnit) {
+static inline BOOL PLRMODES_HasPendingInteract(::UNIT * pUnit) {
     if (pUnit) {
       switch (UnitGetType(pUnit)) {
         case UNIT_PLAYER:
-          if (pUnit->pUnitData.pUnitDataPlayer) {
-            return pUnit->pUnitData.pUnitDataPlayer->bHasPendingInteract;
+          if (pUnit->uTypeData.ptPlrInfo) {
+            return pUnit->uTypeData.ptPlrInfo->bHasPendingInteract;
           }
           break;
         case UNIT_MONSTER:
         case UNIT_OBJECT:
         case UNIT_MISSILE:
         case UNIT_ITEM:
-        case UNIT_WARP:
+        case UNIT_ROOMTILE:
           return 0;
       }
     }
     return 0;
 }
 
-static inline int32_t PLRMODES_GetQueuedSkill(D2UnitStrc * pUnit) {
-    return UnitGetType(pUnit) == UNIT_PLAYER ? (int32_t)pUnit->pUnitData.pUnitDataPlayer->eQueuedSkillId : 0;
+static inline int32_t PLRMODES_GetQueuedSkill(::UNIT * pUnit) {
+    return UnitGetType(pUnit) == UNIT_PLAYER ? (int32_t)pUnit->uTypeData.ptPlrInfo->eQueuedSkillId : 0;
 }
 
-static inline uint32_t PLRMODES_GetPendingTargetType(D2UnitStrc * pUnit) {
-    return UnitGetType(pUnit) == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer ? pUnit->pUnitData.pUnitDataPlayer->eTargetUnitType : 0;
+static inline uint32_t PLRMODES_GetPendingTargetType(::UNIT * pUnit) {
+    return UnitGetType(pUnit) == UNIT_PLAYER && pUnit->uTypeData.ptPlrInfo ? pUnit->uTypeData.ptPlrInfo->eTargetUnitType : 0;
 }
 
-static inline uint32_t PLRMODES_GetPendingTargetGUID(D2UnitStrc * pUnit) {
-    return UnitGetType(pUnit) == UNIT_PLAYER ? (pUnit->pUnitData.pUnitDataPlayer ? pUnit->pUnitData.pUnitDataPlayer->nTargetUnitGUID : 0) : 0;
+static inline uint32_t PLRMODES_GetPendingTargetGUID(::UNIT * pUnit) {
+    return UnitGetType(pUnit) == UNIT_PLAYER ? (pUnit->uTypeData.ptPlrInfo ? pUnit->uTypeData.ptPlrInfo->nTargetUnitGUID : 0) : 0;
 }
 
-static inline void PLRMODES_ClearPendingInteract(D2UnitStrc * pUnit) {
-    if (UnitGetType(pUnit) == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer) {
-      pUnit->pUnitData.pUnitDataPlayer->bHasPendingInteract = 0;
+static inline void PLRMODES_ClearPendingInteract(::UNIT * pUnit) {
+    if (UnitGetType(pUnit) == UNIT_PLAYER && pUnit->uTypeData.ptPlrInfo) {
+      pUnit->uTypeData.ptPlrInfo->bHasPendingInteract = 0;
     }
 }
 
-int32_t __fastcall PlrModesModeCallbackWalkRunBlock(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nArg1, int32_t nArg2) {
+int32_t __fastcall PlrModesModeCallbackWalkRunBlock(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nArg1, int32_t nArg2) {
     UNIT::SUnit::GetTarget(pGame, pUnit);
-    if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_blaze)) {
+    if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_BLAZE)) {
       SKILLS::SkillSor::BlazePath(pGame, pUnit);
     }
-    if (pUnit && UnitGetMode(pUnit) == eD2PlayerAnimMode_ns::Run && !sPlrModesDrainStamina(pUnit)) {
-      sPlrModesStartPathAndChangeMode(pGame, Walk, pUnit);
+    if (pUnit && UnitGetMode(pUnit) == PMODE_RUN && !sPlrModesDrainStamina(pUnit)) {
+      sPlrModesStartPathAndChangeMode(pGame, PMODE_WALK, pUnit);
     }
 
     int32_t nPathResult = UNIT::SUnit::ProcessUnitMovement(pGame, pUnit);
     const DWORD dwTickCount = GetTickCount();
-    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     if (dwTickCount > pPlayerData->dwPosHistoryTick + 0x19) {
       const uint8_t byHistoryIndex = pPlayerData->nPosHistoryIndex;
       uint8_t byPrevSlot;
@@ -1628,7 +1630,7 @@ int32_t __fastcall PlrModesModeCallbackWalkRunBlock(::SGAMEDATA * pGame, D2UnitS
       }
 
       int32_t nPosX;
-      eD2UnitType eUnitType = UnitGetType(pUnit);
+      UNIT_TYPE eUnitType = UnitGetType(pUnit);
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         nPosX = pUnit->pPath.pStaticPath->nPosX;
       } else if (pUnit->pPath.pDynamicPath) {
@@ -1668,15 +1670,15 @@ int32_t __fastcall PlrModesModeCallbackWalkRunBlock(::SGAMEDATA * pGame, D2UnitS
           D2SkillStrc* pSkill = D2Common::Skills::GetSkillByEnum(pUnit, (eD2Skills)nSkillId);
           if (pSkill) {
             const int32_t nSkillMode = D2Common::Skills::GetSkillMode(pUnit, pSkill);
-            StartModeID(pGame, pUnit, pSkill, nSkillMode, (eD2UnitType)PLRMODES_GetPendingTargetType(pUnit), PLRMODES_GetPendingTargetGUID(pUnit), 0);
+            StartModeID(pGame, pUnit, pSkill, nSkillMode, (UNIT_TYPE)PLRMODES_GetPendingTargetType(pUnit), PLRMODES_GetPendingTargetGUID(pUnit), 0);
             nPathResult = 1;
           } else {
-            PlrModesSetIdleMode(pGame, pUnit, 1, 0, 0);
+            PlrModesSetIdleMode(pGame, pUnit, PMODE_NEUTRAL, 0, 0);
           }
           nResult = nPathResult;
         } else {
-          PlrModesSetIdleMode(pGame, pUnit, 1, 0, 0);
-          PlayerMsg::InteractOrPick(pUnit, (eD2UnitType)PLRMODES_GetPendingTargetType(pUnit), PLRMODES_GetPendingTargetGUID(pUnit), (uint32_t)(nSkillId == -2), pGame);
+          PlrModesSetIdleMode(pGame, pUnit, PMODE_NEUTRAL, 0, 0);
+          PlayerMsg::InteractOrPick(pUnit, (UNIT_TYPE)PLRMODES_GetPendingTargetType(pUnit), PLRMODES_GetPendingTargetGUID(pUnit), (uint32_t)(nSkillId == -2), pGame);
           // codegen-chosen: volatile read of the path result
           nResult = *(volatile int32_t*)&nPathResult;
         }
@@ -1690,7 +1692,7 @@ int32_t __fastcall PlrModesModeCallbackWalkRunBlock(::SGAMEDATA * pGame, D2UnitS
         return nResult;
       }
 
-      PlrModesSetIdleMode(pGame, pUnit, 1, 0, 0);
+      PlrModesSetIdleMode(pGame, pUnit, PMODE_NEUTRAL, 0, 0);
     }
 
     return nPathResult;
@@ -1699,8 +1701,8 @@ int32_t __fastcall PlrModesModeCallbackWalkRunBlock(::SGAMEDATA * pGame, D2UnitS
 // Server-side player death handler. Removes all progressive states (e.g. Necromancer bone armor); if any were removed and unit is a Necromancer with no cursor item, transitions to idle mode instead of proceeding. Applies death penalties (HandleDeathPenalties), clears combat/animation, sets HP to 0, recalculates stats, filters states, attaches corpse collision, fires periodic skill/stat timer events, and re-arms animation timers. Handles PvP ear drop (DropEarOnPvpDeath) and PvP kill tracking (ARENA_HandlePvpDeath/KillHandler). Ends player interaction.
 // @sourcefile .\PLAYER\PlrModes.cpp
 // 1.14d mac: 001fe800
-void __fastcall PlrModesDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nModeIndex, D2UnitStrc * pTargetUnit) {
-    D2UnitStrc* pOwnerOrCursorItem;
+void __fastcall PlrModesDeath(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD nModeIndex, ::UNIT * pTargetUnit) {
+    ::UNIT* pOwnerOrCursorItem;
     bool bIsNecro;
     bIsNecro = false;
     if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && UnitGetClass(pUnit) == 5) {
@@ -1721,27 +1723,27 @@ void __fastcall PlrModesDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nMo
           }
         }
 
-        bBadPtr = IsBadCodePtr((FARPROC)gaPlayerModeMoveFuncs[1].pfnMoveToLocation);
+        bBadPtr = IsBadCodePtr((FARPROC)gaPlayerModeMoveFuncs[1].pfnStartXY);
         if (bBadPtr) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x812);
           exit(-1);
         }
 
-        gaPlayerModeMoveFuncs[1].pfnMoveToLocation(pGame, pUnit, 1, 0, 0);
+        gaPlayerModeMoveFuncs[1].pfnStartXY(pGame, pUnit, 1, 0, 0);
         return;
       }
     }
 
     Player::HandleDeathPenalties(pGame, pUnit, pTargetUnit);
-    UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pUnit, 0);
-    D2ClientStrc* pClient;
-    pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrModes.cpp", 0x40b);
+    UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pUnit, PMODE_DEATH);
+    SCLIENT* pClient;
+    pClient = UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrModes.cpp", 0x40b);
     GAME::Clients::SetFlagIf(pClient, 8, 1);
     UNIT::SUnit::InitAnimFrame(pUnit);
     sPlrModesClearModeAndSetDead(pGame, pUnit);
     UNIT::SUnit::ClearAnimTimerEvents(pGame, pUnit);
     UNIT::SUnit::InitAnimTimerEvents(pGame, pUnit);
-    bBadPtr = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_playerbody);
+    bBadPtr = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_PLAYERBODY);
     if (!bBadPtr) {
       if (pUnit) {
         pUnit->eUnitFlags &= ~UNITFLAG_TARGETABLE;
@@ -1761,9 +1763,9 @@ void __fastcall PlrModesDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nMo
 // Server-side handler invoked when a player's current animation mode finishes its sequence. For attack/cast/throw/sequence/skill modes it first runs weapon upkeep (PlrModesCheckWeaponQuantityAndDurability, PlrModesBreakZeroDurabilityWeapons). Then branches on the completed mode: Death -> PlrModesHandlePlayerDeath; non-KnockBack -> drop back to idle (PlrModesSetIdleMode); KnockBack -> if no item is on the cursor, decide via per-mode rules (anim-event timing, class-specific Skill1/Skill3 checks, queued sequence input) whether to stay or cancel the mode and move (PlrModesTryCancelModeAndMoveToLocation), then reset the anim mode/skill. Halts via Fog error if pGame is null or the change-mode fn pointer is bad. Side effects: weapon durability/quantity changes, anim-mode transitions.
 // @sourcefile .\PLAYER\PlrModes.cpp
 // 1.14d mac: 001fe070
-void __fastcall PlrModesOnModeComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nArg1, int32_t nArg2) {
+void __fastcall PlrModesOnModeComplete(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nArg1, int32_t nArg2) {
     eD2Skills eSkillId;
-    D2UnitStrc* pCursorItem_lcl;
+    ::UNIT* pCursorItem_lcl;
     int nMoveResult;
     BOOL bBadPtr;
     eD2PlayerAnimMode nMode;
@@ -1771,29 +1773,29 @@ void __fastcall PlrModesOnModeComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
     int32_t nLine;
     if (!pUnit) {
       D2SkillStrc* pSkill;
-      nMode = Death;
+      nMode = PMODE_DEATH;
       check_skill_durability:
       pSkill = D2Common::Units::GetCurrentSkill(pUnit);
       if (pSkill) {
-        eSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\PLAYER\\PlrModes.cpp", 0x779);
+        eSkillId = D2Common::Skills::SkillsGetType(pSkill, ".\\PLAYER\\PlrModes.cpp", 0x779);
         D2SkillsTxt* pSkillsTxt;
-        if ((pSkillsTxt = (int)eSkillId >= 0 && (int)eSkillId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId : nullptr) && pSkillsTxt->aFlagBytes[2] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2]) {
+        if ((pSkillsTxt = (int)eSkillId >= 0 && (int)eSkillId < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId : nullptr) && pSkillsTxt->aFlagBytes[2] & (uint8_t)Fog::BitBuffer::gdwBitMasks[2]) {
           PlrModesCheckWeaponQuantityAndDurability(pGame, pUnit);
           PlrModesBreakZeroDurabilityWeapons(pGame, pUnit);
         }
       }
     } else {
       nMode = UnitGetMode(pUnit);
-      if ((int)nMode < 7 || (int)nMode > 8 && nMode != Throw) {
+      if ((int)nMode < 7 || (int)nMode > 8 && nMode != PMODE_THROW) {
         goto check_skill_durability;
       }
 
       PlrModesCheckWeaponQuantityAndDurability(pGame, pUnit);
       PlrModesBreakZeroDurabilityWeapons(pGame, pUnit);
     }
-    if (nMode != Death) {
-      if (nMode != KnockBack) {
-        PlrModesSetIdleMode(pGame, pUnit, 1, 0, 0);
+    if (nMode != PMODE_DEATH) {
+      if (nMode != PMODE_KNOCKBACK) {
+        PlrModesSetIdleMode(pGame, pUnit, PMODE_NEUTRAL, 0, 0);
         return;
       }
       if (!pGame) {
@@ -1808,39 +1810,39 @@ void __fastcall PlrModesOnModeComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
         }
         if (!false) {
           switch (UnitGetMode(pUnit)) {
-            case Death:
+            case PMODE_DEATH:
 
-            case eD2PlayerAnimMode_ns::GetHit:
+            case PMODE_GETHIT:
 
-            case eD2PlayerAnimMode_ns::Block:
+            case PMODE_BLOCK:
 
-            case eD2PlayerAnimMode_ns::Dead:
+            case PMODE_DEAD:
               return;
-            case eD2PlayerAnimMode_ns::Attack1:
+            case PMODE_ATTACK1:
 
-            case eD2PlayerAnimMode_ns::Attack2:
+            case PMODE_ATTACK2:
 
-            case eD2PlayerAnimMode_ns::Cast:
+            case PMODE_CAST:
 
-            case Throw:
+            case PMODE_THROW:
               PlrModesHasAnimEventLastOrComing5Frames(pGame, pUnit);
             break;
-            case Kick:
+            case PMODE_KICK:
               if (PlrModesHasAnimEventLastOrComing5Frames(pGame, pUnit)) {
                 break;
               }
               return;
-            case eD2PlayerAnimMode_ns::Skill1:
+            case PMODE_SKILL1:
               if (!UnitGetClass(pUnit)) {
                 return;
               }
               break;
-            case eD2PlayerAnimMode_ns::Skill3:
+            case PMODE_SKILL3:
               if (UnitGetClass(pUnit) == 5) {
                 return;
               }
               break;
-            case eD2PlayerAnimMode_ns::Sequence:
+            case PMODE_SEQUENCE:
               if (!sPlrModesHasEndAnimEventAndSeqInput(pGame, pUnit)) {
                 return;
               }
@@ -1848,23 +1850,23 @@ void __fastcall PlrModesOnModeComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
           }
         }
 
-        nMoveResult = PlrModesTryCancelModeAndMoveToLocation(pGame, pUnit, 4, 1, nullptr);
+        nMoveResult = PlrModesTryCancelModeAndMoveToLocation(pGame, pUnit, PMODE_GETHIT, 1, nullptr);
         if (!nMoveResult) {
           return;
         }
 
-        /* FARPROC lpfn for IsBadCodePtr */ bBadPtr = IsBadCodePtr((FARPROC)gaPlayerModeMoveFuncs[4].pfnMoveToLocation);
+        /* FARPROC lpfn for IsBadCodePtr */ bBadPtr = IsBadCodePtr((FARPROC)gaPlayerModeMoveFuncs[4].pfnStartXY);
         if (bBadPtr) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x812);
           exit(-1);
         }
 
-        gaPlayerModeMoveFuncs[4].pfnMoveToLocation(pGame, pUnit, 4, -1, 0);
+        gaPlayerModeMoveFuncs[4].pfnStartXY(pGame, pUnit, 4, -1, 0);
         return;
       }
     }
 
-    PlrModesHandlePlayerDeath(pGame, pUnit, 0x11, 0, 0);
+    PlrModesHandlePlayerDeath(pGame, pUnit, PMODE_DEAD, 0, 0);
     return;
 }
 
@@ -1893,11 +1895,11 @@ PFN_PlayerModeStartFn gapPlayerModeStartFuncs_00732c60[20] = {
     &D2Game::PLAYER::PlayerModes::PlrModesSetTargetAndStartPath
 }; D2_GLOBAL_GUARD(gapPlayerModeStartFuncs_00732c60, "gapPlayerModeStartFuncs_00732c60");
 
-// Per-tick dispatcher for the player's current animation mode. Reads pUnit->eAnimMode, looks up the corresponding callback in gaPlayerModeCallbacks[], invokes it with (nArg1, nArg2), and calls PlrModesOnModeComplete if the callback returns 2 (mode finished).
+// Per-tick dispatcher for the player's current animation mode. Reads pUnit->eAnimMode, looks up the corresponding callback in sgpfnDoMode[], invokes it with (nArg1, nArg2), and calls PlrModesOnModeComplete if the callback returns 2 (mode finished).
 // 1.14d mac: 001fe314
-void __fastcall PlrModesProcessPlayerMode(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nArg1, int32_t nArg2) {
+void __fastcall PlrModesProcessPlayerMode(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nArg1, int32_t nArg2) {
     // Static local variables (originally global data)
-    static pfnPlrModeProcess gaPlayerModeCallbacks[20] = {
+    static pfnPlrModeProcess sgpfnDoMode[20] = {
     &D2Game::PLAYER::PlayerModes::PlrModesModeCallbackDeathDead2,
     &D2Game::PLAYER::PlayerModes::PlrModesModeCallbackNeutral,
     &D2Game::PLAYER::PlayerModes::PlrModesModeCallbackWalkRunBlock,
@@ -1918,19 +1920,19 @@ void __fastcall PlrModesProcessPlayerMode(::SGAMEDATA * pGame, D2UnitStrc * pUni
     &D2Game::PLAYER::PlayerModes::PlrModesModeCallbackDeathDead2,
     &D2Game::PLAYER::PlayerModes::PlrModesModeCallbackAttackSkill,
     &D2Game::PLAYER::PlayerModes::PlrModesModeCallbackWalkRunBlock
-}; D2_STATIC_GUARD(gaPlayerModeCallbacks, "D2Game::PLAYER::PlayerModes::PlrModesProcessPlayerMode::gaPlayerModeCallbacks");
+}; D2_STATIC_GUARD(sgpfnDoMode, "D2Game::PLAYER::PlayerModes::PlrModesProcessPlayerMode::sgpfnDoMode");
 
     int nAnimMode = GetAnimMode(pUnit);
-    if (gaPlayerModeCallbacks[GetAnimMode(pUnit)]) {
-      if (gaPlayerModeCallbacks[nAnimMode](pGame, pUnit, nArg1, nArg2) == 2) {
+    if (sgpfnDoMode[GetAnimMode(pUnit)]) {
+      if (sgpfnDoMode[nAnimMode](pGame, pUnit, nArg1, nArg2) == 2) {
         PlrModesOnModeComplete(pGame, pUnit, nArg1, nArg2);
       }
     }
 }
 
 // 1.14d mac: 001fe6d0
-void __fastcall DefaultCallback(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2TimerTypeDWORD eTimerType, int32_t nArg1, int32_t nArg2) {
-    if (eTimerType <= UNITEVENTCALLBACK_REMOVESKILLCOOLDOWN && GAME::Event::Dispatch::Player::pTimerMethods.fpFunctionExByType[eTimerType]) {
+void __fastcall DefaultCallback(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2TimerTypeDWORD eTimerType, int32_t nArg1, int32_t nArg2) {
+    if (eTimerType <= EVENT_CALLBACK && GAME::Event::Dispatch::Player::pTimerMethods.fpFunctionExByType[eTimerType]) {
       (*GAME::Event::Dispatch::Player::pTimerMethods.fpFunctionExByType[eTimerType])(pGame, pUnit, nArg1, nArg2);
     }
 }

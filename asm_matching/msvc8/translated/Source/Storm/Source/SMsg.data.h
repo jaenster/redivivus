@@ -1,5 +1,5 @@
 /**
- * Data defined in Storm/WindowHandle.cpp that other translation units name.
+ * Data defined in Storm/SMsg.cpp that other translation units name.
  * Binary: Game.exe
  */
 
@@ -16,4 +16,4 @@
 // Forward declarations
 struct StormLinkedListStrc;
 
-extern StormLinkedListStrc gpWndTrackingListHead;
+extern StormLinkedListStrc s_wndlist;

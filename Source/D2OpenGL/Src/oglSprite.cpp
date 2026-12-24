@@ -121,14 +121,14 @@ void OGLSPRITE_Init() {
       pInstruction = Fog::Src::ErrorManager::GetInstructionPointer();
       fp_fatal("Unrecoverable internal error %08x line %d", pInstruction, 0x5f);
     }
-    if (DAT_00552bc8) {
+    if (sgpdwConvertedBuffer) {
       pInstruction = Fog::Src::ErrorManager::GetInstructionPointer();
       fp_fatal("Unrecoverable internal error %08x line %d", pInstruction, 0x60);
     }
 
     DAT_00552bc0 = (uint8_t*)D2_ALLOC_AT(0x10000, "/Users/bclemetson/dev/diablo2/Diablo2/Source/DiabloAll/../D2OpenGL/Src/oglSprite.cpp", 0x62);
     DAT_00552bc4 = (uint8_t*)D2_ALLOC_AT(0x10000, "/Users/bclemetson/dev/diablo2/Diablo2/Source/DiabloAll/../D2OpenGL/Src/oglSprite.cpp", 99);
-    DAT_00552bc8 = (uint8_t*)D2_ALLOC_AT(0x40000, "/Users/bclemetson/dev/diablo2/Diablo2/Source/DiabloAll/../D2OpenGL/Src/oglSprite.cpp", 100);
+    sgpdwConvertedBuffer = (uint8_t*)D2_ALLOC_AT(0x40000, "/Users/bclemetson/dev/diablo2/Diablo2/Source/DiabloAll/../D2OpenGL/Src/oglSprite.cpp", 100);
     D2CMP::SRC::CelCmp::SetPixelDataFreeCallback((pfnCelPixelDataFree)OGLSPRITE_ReleaseCelTextures);
 }
 
@@ -160,9 +160,9 @@ void OGLSPRITE_Shutdown() {
       D2_FREE_AT((void*)DAT_00552bc4, "/Users/bclemetson/dev/diablo2/Diablo2/Source/DiabloAll/../D2OpenGL/Src/oglSprite.cpp", 0x79);
       DAT_00552bc4 = 0;
     }
-    if (DAT_00552bc8) {
-      D2_FREE_AT((void*)DAT_00552bc8, "/Users/bclemetson/dev/diablo2/Diablo2/Source/DiabloAll/../D2OpenGL/Src/oglSprite.cpp", 0x7f);
-      DAT_00552bc8 = 0;
+    if (sgpdwConvertedBuffer) {
+      D2_FREE_AT((void*)sgpdwConvertedBuffer, "/Users/bclemetson/dev/diablo2/Diablo2/Source/DiabloAll/../D2OpenGL/Src/oglSprite.cpp", 0x7f);
+      sgpdwConvertedBuffer = 0;
     }
 
     D2CMP::SRC::CelCmp::SetPixelDataFreeCallback(0);
@@ -287,20 +287,20 @@ static BOOL OGL_GetSpriteMetadata(D2GfxDataStrc * pData, D2OGLSpriteStrc * pSpri
     if (!bSpriteLoaded) {
       return bResult;
     }
-    if (!pData->pDC6Block) {
+    if (!pData->hCel) {
       void* pInstruction;
       pInstruction = Fog::Src::ErrorManager::GetInstructionPointer();
       fp_fatal("Unrecoverable internal error %08x line %d", pInstruction, 0xb3);
     }
 
     pSprite->pGfxData = pData;
-    int32_t nDimension = D2CMP::SRC::CelCmp::GetDC6Width(pData->pDC6Block);
+    int32_t nDimension = D2CMP::SRC::CelCmp::GetDC6Width(pData->hCel);
     pSprite->nWidth = nDimension;
-    nDimension = D2CMP::SRC::CelCmp::GetDC6OffsetX(pData->pDC6Block);
+    nDimension = D2CMP::SRC::CelCmp::GetDC6OffsetX(pData->hCel);
     pSprite->nOffsetX = nDimension;
-    nDimension = D2CMP::SRC::CelCmp::GetDC6Height(pData->pDC6Block);
+    nDimension = D2CMP::SRC::CelCmp::GetDC6Height(pData->hCel);
     pSprite->nHeight = nDimension;
-    nDimension = D2CMP::SRC::CelCmp::GetDC6OffsetY(pData->pDC6Block);
+    nDimension = D2CMP::SRC::CelCmp::GetDC6OffsetY(pData->hCel);
     pSprite->nOffsetY = nDimension;
     bResult = 1;
     return bResult;
@@ -366,11 +366,11 @@ static BOOL OGL_PrepareCelTexture(D2OGLSpriteStrc * pSprite, BYTE * pPalette, BY
     uint8_t* pShiftTable;
     uint8_t* pbOutline;
     DC6Block* pDC6Block;
-    pDC6Block = pSprite->pGfxData->pDC6Block;
+    pDC6Block = pSprite->pGfxData->hCel;
     if (!pDC6Block) {
       pInstruction = Fog::Src::ErrorManager::GetInstructionPointer();
       fp_fatal("Unrecoverable internal error %08x line %d", pInstruction, 0x10d);
-      pDC6Block = pSprite->pGfxData->pDC6Block;
+      pDC6Block = pSprite->pGfxData->hCel;
     }
 
     int nSlot;

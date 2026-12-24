@@ -20,27 +20,27 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     eD2MonsterClassId nMonStatsId = pQuestArgs->sQuestArgs.sLevelChange.nOldLevel;
     uint16_t nMessageIndex = pQuestArgs->sQuestArgs.sNpcMessage.nMessageIndex;
     switch (nMonStatsId) {
-      case MonsterUnitAlkor:
+      case MONSTERCLASS_ALKOR:
         if (nMessageIndex == 0x1f6 || nMessageIndex == 0x1f5) {
           PLAYER::PlayerIntro::SetSpokenWithNPC(pQuestArgs->pPlayer, pQuestArgs->pGame, nMonStatsId);
         }
         break;
-      case MonsterUnitMeshif2:
+      case MONSTERCLASS_MESHIFACT3:
         if (nMessageIndex == 0x1df || nMessageIndex == 0x1de) {
           PLAYER::PlayerIntro::SetSpokenWithNPC(pQuestArgs->pPlayer, pQuestArgs->pGame, nMonStatsId);
         }
         break;
-      case MonsterUnitAsheara:
+      case MONSTERCLASS_ASHEARA:
         if (nMessageIndex == 0x1eb || nMessageIndex == 0x1ea) {
           PLAYER::PlayerIntro::SetSpokenWithNPC(pQuestArgs->pPlayer, pQuestArgs->pGame, nMonStatsId);
         }
         break;
-      case MonsterUnitOrmus:
+      case MONSTERCLASS_ORMUS:
         if (nMessageIndex == 0x203 || nMessageIndex == 0x202) {
           PLAYER::PlayerIntro::SetSpokenWithNPC(pQuestArgs->pPlayer, pQuestArgs->pGame, nMonStatsId);
         }
         break;
-      case MonsterUnitNatalya:
+      case MONSTERCLASS_NATALYA:
         if (nMessageIndex == 0x1c5) {
           PLAYER::PlayerIntro::SetSpokenWithNPC(pQuestArgs->pPlayer, pQuestArgs->pGame, nMonStatsId);
         }
@@ -64,7 +64,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
       nMonStatsId = UnitGetClass(pQuestArgs->pTarget);
     }
 
-    D2UnitStrc* pUnit = pQuestArgs->pPlayer;
+    ::UNIT* pUnit = pQuestArgs->pPlayer;
     if (!pUnit) {
       nPlayerClassId = -1;
     } else {
@@ -75,20 +75,20 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
     switch (nMonStatsId) {
       case MonsterUnitDeckardCain3:
 
-      case MonsterUnitNatalya:
+      case MONSTERCLASS_NATALYA:
         break;
       default:
         return;
-      case MonsterUnitAlkor:
+      case MONSTERCLASS_ALKOR:
         nAmazonClassId = 2;
       break;
-      case MonsterUnitMeshif2:
+      case MONSTERCLASS_MESHIFACT3:
         nAmazonClassId = 4;
       break;
-      case MonsterUnitAsheara:
+      case MONSTERCLASS_ASHEARA:
         nAmazonClassId = 0;
       break;
-      case MonsterUnitOrmus:
+      case MONSTERCLASS_ORMUS:
         nAmazonClassId = 3;
       break;
     }
@@ -106,13 +106,13 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
 }
 
 // 1.14d mac: 0022be05
-bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode) {
+bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, ::UNIT * pUnit, D2BitBufferStrc * pBitBuffer, D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode) {
     *pbyStatusCode = '\0';
     return false;
 }
 
 // 1.14d mac: 0022be12
-bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx) {
+bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, ::UNIT * pUnit, D2BitBufferStrc * pBitBuffer, ::UNIT * pUnitEx) {
     if (nTargetClassId == 0xf5) {
       BOOL bSpoken;
       bSpoken = PLAYER::PlayerIntro::CheckIfSpokenWithNPC(pUnit, pQuestData->pGame, 0xf5);
@@ -128,16 +128,16 @@ bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassI
 // 1.14d mac: 0022bb38
 void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     memset(&pQuestData->sStateFunctions, 0, sizeof(pQuestData->sStateFunctions));
-    pQuestData->sStateFunctions.fpQuestStateHandler[0] = NpcActivateCallback;
-    pQuestData->sStateFunctions.fpQuestStateHandler[0xb] = ScrollMessageCallback;
+    pQuestData->sStateFunctions.pCallback[0] = NpcActivateCallback;
+    pQuestData->sStateFunctions.pCallback[0xb] = ScrollMessageCallback;
     pQuestData->pNpcMessages = Quest39::aNpcGossipData;
     pQuestData->bIsActive = '\x01';
     pQuestData->nStateFlag = 0;
     pQuestData->nStateFlagPrev = 0;
     pQuestData->pQuestSpecificData.pA1Q1 = 0;
-    pQuestData->nQuestIdReal = QUEST_ActIntroduced;
-    pQuestData->fpStatusFilter = StatusFilter;
-    pQuestData->fpActiveFilter = ActiveFilter;
+    pQuestData->eFilter = QUEST_ActIntroduced;
+    pQuestData->pStatusFilter = StatusFilter;
+    pQuestData->pActiveFilter = ActiveFilter;
 }
 
 } // namespace D2Game::Quests::QUESTS::Quest39

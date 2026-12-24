@@ -18,7 +18,7 @@ void __stdcall SMemTitleCaseString(char * pMcpData) {
       return;
     }
 
-    int nIndex = 0;
+    int nCount = 0;
     int nLen = (int)strlen(pMcpData);
     if (nLen <= 0) {
       return;
@@ -26,25 +26,25 @@ void __stdcall SMemTitleCaseString(char * pMcpData) {
 
     do {
       char cCurChar;
-      if (nIndex >= 0x400) {
+      if (nCount >= 0x400) {
         ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x78);
         exit(-1);
       }
 
-      cCurChar = pMcpData[nIndex];
+      cCurChar = pMcpData[nCount];
       if (cCurChar == ' ') {
         bAtWordStart = TRUE;
-        nIndex++;
+        nCount++;
         continue;
       }
       if (bAtWordStart) {
         bAtWordStart = FALSE;
-        pMcpData[nIndex] = (char)toupper((int)cCurChar);
+        pMcpData[nCount] = (char)toupper((int)cCurChar);
       } else {
-        pMcpData[nIndex] = (char)tolower((int)cCurChar);
+        pMcpData[nCount] = (char)tolower((int)cCurChar);
       }
-      nIndex++;
-    } while (nIndex < nLen);
+      nCount++;
+    } while (nCount < nLen);
 }
 
 // 1.14d mac: 002f721d
@@ -58,45 +58,45 @@ void __fastcall SMemStringToUppercase(char * szText, int32_t nMaxLen) {
     }
 }
 
-uint8_t * __fastcall SMemEscapeString(uint8_t * pbDst, uint8_t * pbSrc, uint32_t nBufSize, uint8_t byQuoteChar) {
+uint8_t * __fastcall SMemEscapeString(uint8_t * destbuf, uint8_t * pbSrc, uint32_t nBufSize, uint8_t byQuoteChar) {
     uint8_t* pbRead = pbSrc;
-    if (!pbDst) {
+    if (!destbuf) {
       ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0xc0);
       exit(-1);
     }
 
     if (!pbSrc) {
-      Storm::Source::SSTR::SStrPrintf((char*)pbDst, nBufSize, "<NULL>");
-      return pbDst;
+      Storm::Source::SSTR::SStrPrintf((char*)destbuf, nBufSize, "<NULL>");
+      return destbuf;
     }
 
-    int nRemaining = nBufSize - 1;
+    int bytesleft = nBufSize - 1;
     if (nBufSize) {
-      uint8_t* pbWrite = pbDst;
-      if (byQuoteChar && nRemaining > 0) {
+      uint8_t* pbWrite = destbuf;
+      if (byQuoteChar && bytesleft > 0) {
         *pbWrite++ = byQuoteChar;
-        --nRemaining;
+        --bytesleft;
       }
 
-      while (nRemaining > 0) {
+      while (bytesleft > 0) {
         const char chSrc = *pbRead;
         if (!chSrc) {
           break;
         }
 
         ++pbRead;
-        --nRemaining;
+        --bytesleft;
         if (chSrc >= ' ') {
           *pbWrite++ = chSrc;
           continue;
         }
 
         *pbWrite++ = '\\';
-        if (!nRemaining) {
+        if (!bytesleft) {
           break;
         }
 
-        --nRemaining;
+        --bytesleft;
         if (chSrc == '\r') {
           *pbWrite++ = 'r';
         } else if (chSrc == '\n') {
@@ -104,34 +104,34 @@ uint8_t * __fastcall SMemEscapeString(uint8_t * pbDst, uint8_t * pbSrc, uint32_t
         } else if (chSrc == '\t') {
           *pbWrite++ = 't';
         } else {
-          if (nRemaining < 2) {
+          if (bytesleft < 2) {
             break;
           }
 
           *pbWrite++ = 'x';
           *pbWrite++ = (chSrc & 0xf0) < 0xa0 ? ((uint8_t)chSrc >> 4) + '0' : ((uint8_t)chSrc >> 4) + ('A' - 10);
           *pbWrite++ = (chSrc & 0x0f) < 0x0a ? (chSrc & 0x0f) + '0' : (chSrc & 0x0f) + ('A' - 10);
-          nRemaining -= 2;
+          bytesleft -= 2;
         }
       }
 
-      if (byQuoteChar && nRemaining > 0) {
+      if (byQuoteChar && bytesleft > 0) {
         *pbWrite++ = byQuoteChar;
-        --nRemaining;
+        --bytesleft;
       }
 
       *pbWrite = 0;
-      if (nRemaining < 0) {
+      if (bytesleft < 0) {
         ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x100);
         exit(-1);
       }
-      if (pbWrite - pbDst + 1 > (int)nBufSize) {
+      if (pbWrite - destbuf + 1 > (int)nBufSize) {
         ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x101);
         exit(-1);
       }
     }
 
-    return pbDst;
+    return destbuf;
 }
 
 char * __fastcall SMemFormat64BitWithSeparators(char * szText, uint32_t nWidth, int64_t nValue) {

@@ -22,9 +22,9 @@
         "MoveUnitToPoint"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2PlayerAnimMode",
-        "eD2UnitType"
+        "UNIT_TYPE"
       ],
       "dh": "409ac26c",
       "paramStorage": [
@@ -57,7 +57,7 @@
         "UpdateUnitLightRadius",
         "SetUnitLightColor",
         "GetSkillByIdAndOwner",
-        "GetSkillLevel",
+        "SkillsGetLevel",
         "RemoveSkillCallback",
         "GetLine",
         "AddSkill",
@@ -68,7 +68,7 @@
       "usedTypes": [
         "D2SkillStrc",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "eD2UnitStat",
         "int32_t",
@@ -121,7 +121,7 @@
         "FillSkillsList",
         "AllocStatListEx",
         "SetUnitStat",
-        "DrlgRoomIsRoomInTown",
+        "DungeonTestRoomTown",
         "ChangeAnimMode",
         "RemoveUnitCollision",
         "SetUnitCollisionPattern",
@@ -138,10 +138,10 @@
       "usedTypes": [
         "D2InventoryStrc",
         "D2LightMapStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SeedStrc",
         "D2SkillListStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "7b8ecdfe",
@@ -192,7 +192,7 @@
       ],
       "usedTypes": [
         "D2LightMapStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "b43f59b4",
       "paramStorage": [
@@ -221,9 +221,9 @@
         "UpdatePops"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2UnitStrc",
-        "eD2UnitType",
+        "ROOM",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -254,15 +254,15 @@
         "SetPlayerPortalFlags",
         "GetNextRoom",
         "InitRoomTileAnimation",
-        "DrlgRoomIsRoomInTown",
+        "DungeonTestRoomTown",
         "HandlePlayerInteractionEnd",
         "DrlgRoomCheckLOSDraw",
         "SetGlobalFlag",
         "CheckWorldstoneShake"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "eD2LevelId",
         "uint32_t"
       ],
@@ -291,17 +291,17 @@
         "UnitGetRoom",
         "GetUnitCollisionPattern",
         "CheckCollisionBlockAllType",
-        "GetUnitSizeX",
+        "UnitCalculateSizeX",
         "GetFreeCoordinatesWithNeighboorRooms",
         "TeleportUnitToPosition"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "POINT",
         "eCollisionFlags",
         "eD2PlayerAnimMode",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "496bdbb8",
@@ -347,7 +347,7 @@
         "SetUnitStat"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "fe000619",
       "paramStorage": [
@@ -375,7 +375,7 @@
         "PlayPlayerSound"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "97cf08f9",
@@ -385,7 +385,7 @@
           "Stack[0x4]:4"
         ],
         [
-          "nSoundIndex",
+          "eStatus",
           "EAX:4"
         ]
       ]
@@ -412,7 +412,7 @@
         "D2SkillStrc",
         "D2SkillStrc *",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -446,12 +446,12 @@
         "sCheckSkillMessage",
         "GetSkillByIdAndOwner",
         "sCheckSkillUsability",
-        "GetSkillId"
+        "SkillsGetType"
       ],
       "usedTypes": [
         "D2ServerMessageHandleStrc",
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "uint32_t"
       ],
@@ -490,7 +490,7 @@
       ],
       "usedTypes": [
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -526,7 +526,7 @@
         "SnapPositionToTile",
         "RestoreVelocityAndPathType",
         "UnitGetRoom",
-        "DrlgRoomIsRoomInTown",
+        "DungeonTestRoomTown",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -550,7 +550,7 @@
         "GetEquippedShield",
         "GetWeaponClassWithTransform",
         "ShowElementalHitOverlay",
-        "UnitsIsShapeshifted",
+        "StatsUnitIsDisguised",
         "DispatchModeChangeSound",
         "SetPathType",
         "SetDistance",
@@ -564,9 +564,9 @@
       "usedTypes": [
         "D2DynamicPathStrc",
         "D2LightMapStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2ServerMessageHandleStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2PlayerAnimMode",
         "int32_t",
         "uint32_t"
@@ -609,7 +609,7 @@
       ],
       "usedTypes": [
         "D2UnderMouseStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitModeAction",
         "int32_t",
         "uint32_t"
@@ -646,7 +646,7 @@
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int16_t",
         "int32_t",
         "uint32_t"
@@ -701,9 +701,9 @@
       "usedTypes": [
         "D2ObjectsTxt",
         "D2UnderMouseStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2States",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int16_t",
         "int32_t"
       ],
@@ -769,7 +769,7 @@
       ],
       "usedTypes": [
         "D2UnderMouseStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "f2109465",
       "paramStorage": [
@@ -793,14 +793,14 @@
         "SkillCheckAuraRange",
         "GetPlayerUnitUI",
         "GetSkillsTxt",
-        "GetSkillLevel",
+        "SkillsGetLevel",
         "D2GetSkillCalc",
         "GetCollisionDistance"
       ],
       "usedTypes": [
         "D2SkillStrc",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -838,8 +838,8 @@
         "sExecuteSkillWithAura",
         "SkillCheckAuraRange",
         "StoreLastSkillHit",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "sMovePlayerToPosition",
         "sExecuteModeBasedAction",
         "GetInstructionPointer",
@@ -848,7 +848,7 @@
       ],
       "usedTypes": [
         "D2UnderMouseStrc",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -863,7 +863,7 @@
           "ECX:4"
         ],
         [
-          "pUnderMouse",
+          "pMouse",
           "EDX:4"
         ]
       ]
@@ -895,8 +895,8 @@
         "D2SkillStrc *",
         "D2SkillsTxt",
         "D2UnderMouseStrc",
-        "D2UnitStrc",
-        "eD2UnitType",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -932,7 +932,7 @@
       ],
       "usedTypes": [
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "1c572337",
@@ -961,8 +961,8 @@
         "sInteractWithUnitByType",
         "GetPlayerUnitUI",
         "ZeroPathPointsSize",
-        "GetYPosFromDynamicPathUnit",
-        "GetXPosFromDynamicPathUnit",
+        "UnitGetGameY",
+        "UnitGetGameX",
         "D2GSSendIntIntIntInt",
         "SetAnimMode",
         "GetDistanceBetweenUnits",
@@ -983,9 +983,9 @@
       "usedTypes": [
         "D2MonStatsTxt",
         "D2UnderMouseStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2States",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -1020,7 +1020,7 @@
         "GetSkillWeaponClass",
         "GetSkillsTxt",
         "UnitGetRoom",
-        "DrlgRoomIsRoomInTown",
+        "DungeonTestRoomTown",
         "PlayPlayerSound",
         "UnitGetFromId",
         "ClearPlayerTradeFields",
@@ -1030,11 +1030,11 @@
         "DropCursorItemOnGround"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillsTxt",
         "D2UnderMouseStrc",
-        "D2UnitStrc",
-        "eD2UnitType",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -1058,12 +1058,12 @@
       "namespace": "D2Client::UNIT::Player",
       "calledFunctions": [
         "sInputContinuePlayerMovement",
-        "GetConfirmedTargetUnit",
+        "UnitGetEnemy",
         "sMovePlayerToPosition"
       ],
       "usedTypes": [
         "D2UnderMouseStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2PlayerAnimMode"
       ],
       "dh": "85310149",
@@ -1089,13 +1089,13 @@
         "GetXPos",
         "GetYPos",
         "ApproximateDistance",
-        "GetEntryIndex"
+        "GameGetFrame"
       ],
       "usedTypes": [
         "D2UnderMouseStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2PlayerAnimMode",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -1123,7 +1123,7 @@
       "namespace": "D2Client::UNIT::Player",
       "calledFunctions": [
         "sSkillIsPassiveSkill",
-        "GetSkillId"
+        "SkillsGetType"
       ],
       "usedTypes": [
         "D2SkillStrc",
@@ -1160,7 +1160,7 @@
         "CanInteractWith",
         "sInteractWithObject",
         "UnitGetRoom",
-        "DrlgRoomIsRoomInTown",
+        "DungeonTestRoomTown",
         "sInteractWithUnit",
         "sExecuteSkillAtUnit",
         "sSkillIsPassiveSkill",
@@ -1168,19 +1168,19 @@
         "MonStatsGetLine",
         "ExecuteSkillAction",
         "IsActive",
-        "GetSkillId",
+        "SkillsGetType",
         "UpdateUnitSelection",
         "sCalcMovementTarget",
         "sMovePlayerToPosition"
       ],
       "usedTypes": [
         "D2MonStatsTxt",
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillsTxt",
         "D2UnderMouseStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "uint32_t"
       ],
       "dh": "2c239c66",
@@ -1222,7 +1222,7 @@
       "usedTypes": [
         "D2UnderMouseStrc",
         "eD2PlayerAnimMode",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "uint32_t"
       ],
       "dh": "9c5d9fbe",
@@ -1257,7 +1257,7 @@
       "usedTypes": [
         "D2SkillStrc",
         "D2UnderMouseStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "1f224281",
       "paramStorage": [
@@ -1285,7 +1285,7 @@
         "GetRunAndWalkVelocityForPlayer",
         "StatsGetCurrentStat",
         "GetVelocity",
-        "GetConfirmedTargetUnit",
+        "UnitGetEnemy",
         "SetTarget",
         "sInputExecuteSkillCommand"
       ],
@@ -1293,7 +1293,7 @@
         "D2DynamicPathStrc",
         "D2SkillStrc",
         "D2UnderMouseStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -1327,7 +1327,7 @@
       "usedTypes": [
         "D2RosterPetSeedStrc",
         "D2UnderMouseStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "ae357b4e",
@@ -1353,7 +1353,7 @@
         "IsUnitNotMoving",
         "GetRightSkill",
         "PlayerCanBeInterrupted",
-        "GetSkillId",
+        "SkillsGetType",
         "sInputExecuteSkillCommand"
       ],
       "usedTypes": [
@@ -1385,7 +1385,7 @@
         "IsUnitNotMoving",
         "GetRightSkill",
         "PlayerCanBeInterrupted",
-        "GetSkillId",
+        "SkillsGetType",
         "sInputExecuteSkillCommand"
       ],
       "usedTypes": [
@@ -1423,7 +1423,7 @@
       "usedTypes": [
         "D2RosterPetSeedStrc",
         "D2UnderMouseStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "ca52f26b",
@@ -1446,12 +1446,12 @@
       "namespace": "D2Client::UNIT::Player",
       "calledFunctions": [
         "ClickMap",
-        "GetUIFlag",
+        "UIVisible",
         "ConvertCoordToPerspectiveView",
         "GetPlayerUnitUI",
         "GetSelectedUnit",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "StatsGetCurrentStat",
         "sWalkToCoordOrUnit",
         "ClearSelectedUnit",
@@ -1508,8 +1508,8 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
-        "eD2BodyLoc",
+        "UNIT",
+        "EINVBODYLOC",
         "uint8_t"
       ],
       "dh": "9c19144c",
@@ -1542,8 +1542,8 @@
         "GetPlayerUnitUI",
         "SetMoveTestCollisionMask",
         "SetUnitCollisionPattern",
-        "GetYPosFromDynamicPathUnit",
-        "GetXPosFromDynamicPathUnit",
+        "UnitGetGameY",
+        "UnitGetGameX",
         "UnitGetRoom",
         "GetCollisionMaskAt",
         "GetInstructionPointer",
@@ -1569,10 +1569,10 @@
         "D2DynamicPathStrc",
         "D2SCmdSynchDeadBodyStrc",
         "D2InventoryStrc",
-        "D2RoomStrc",
-        "D2UnitStrc",
-        "eD2BodyLoc",
-        "eD2UnitType",
+        "ROOM",
+        "UNIT",
+        "EINVBODYLOC",
+        "UNIT_TYPE",
         "int16_t",
         "int32_t",
         "uint32_t",
@@ -1602,7 +1602,7 @@
         "SaveCharAppearance"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "b4e2d803",
@@ -1633,7 +1633,7 @@
         "SaveCharAppearance"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "4c0aff83",
@@ -1660,16 +1660,16 @@
       "namespace": "D2Client::UNIT::Player",
       "calledFunctions": [
         "WarpPlayerAndContinueMove",
-        "GetConfirmedTargetUnit",
+        "UnitGetEnemy",
         "GetCooordinates",
         "MoveUnitToRoomPosition",
         "PlayerMessage"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2ServerMessageHandleStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2PlayerAnimMode",
         "int32_t",
         "uint16_t"
@@ -1708,7 +1708,7 @@
         "sCancelRunAndWalk",
         "UnitGetControlUnit",
         "StatsGetCurrentStat",
-        "GetConfirmedTargetUnit",
+        "UnitGetEnemy",
         "GetTargetUnit",
         "PlayerMessage",
         "GetXSP1",
@@ -1720,7 +1720,7 @@
         "SetCurrentSkill",
         "RestoreVelocityAndPathType",
         "UnitGetRoom",
-        "DrlgRoomIsRoomInTown",
+        "DungeonTestRoomTown",
         "SetTargetAndCalc",
         "SetAnimMode",
         "sSetAnimModeAndMoveToCurrentPos"
@@ -1728,9 +1728,9 @@
       "usedTypes": [
         "D2DynamicPathStrc",
         "D2LightMapStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2ServerMessageHandleStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2PlayerAnimMode",
         "uint32_t"
       ],
@@ -1774,7 +1774,7 @@
         "sApplyCurrentSkillFlags",
         "SetCurrentSkill",
         "UnitGetRoom",
-        "DrlgRoomIsRoomInTown",
+        "DungeonTestRoomTown",
         "SetAnimMode",
         "MoveUnitToPoint",
         "IsActive",
@@ -1791,11 +1791,11 @@
       "usedTypes": [
         "D2DynamicPathStrc",
         "D2LightMapStrc",
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
-        "eD2UnitType",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t",
         "uint8_t"

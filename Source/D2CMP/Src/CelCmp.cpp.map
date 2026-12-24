@@ -15,7 +15,7 @@
       "namespace": "D2CMP::SRC::CelCmp",
       "calledFunctions": [
         "GetDirectionFrameTableIndex",
-        "D2MemFindLowestSetBit"
+        "GetFirstBit"
       ],
       "usedTypes": [
         "int32_t",
@@ -56,11 +56,11 @@
       "dh": "3329fc31",
       "paramStorage": [
         [
-          "nPaletteIndex",
+          "nDirection",
           "Stack[0x4]:4"
         ],
         [
-          "nBitsPerPixel",
+          "nStartDirs",
           "Stack[0x8]:4"
         ],
         [
@@ -113,7 +113,7 @@
       "namespace": "D2CMP::SRC::CelCmp",
       "calledFunctions": [
         "GetFrameDecodeHandlerForward",
-        "D2MemFindLowestSetBit",
+        "GetFirstBit",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -146,7 +146,7 @@
       "namespace": "D2CMP::SRC::CelCmp",
       "calledFunctions": [
         "GetFrameDecodeHandlerReverse",
-        "D2MemFindLowestSetBit",
+        "GetFirstBit",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -305,7 +305,7 @@
       "dh": "47424ff8",
       "paramStorage": [
         [
-          "pDCC",
+          "pFile",
           "Stack[0x4]:4"
         ],
         [
@@ -379,7 +379,7 @@
       "dh": "09a5b060",
       "paramStorage": [
         [
-          "pDC6",
+          "pFile",
           "Stack[0x4]:4"
         ],
         [
@@ -395,7 +395,7 @@
           "Stack[0x10]:4"
         ],
         [
-          "nExpectedFormat",
+          "nSpecVersion",
           "Stack[0x14]:4"
         ],
         [
@@ -427,7 +427,7 @@
       "dh": "93b72b78",
       "paramStorage": [
         [
-          "pCelFile",
+          "pSerializedFile",
           "Stack[0x4]:4"
         ]
       ]
@@ -456,7 +456,7 @@
       "dh": "6786f1f5",
       "paramStorage": [
         [
-          "pDC6",
+          "pCelFile",
           "Stack[0x4]:4"
         ],
         [
@@ -510,7 +510,7 @@
           "Stack[0x14]:4"
         ],
         [
-          "pDstBits",
+          "pDestSurface",
           "Stack[0x18]:4"
         ],
         [
@@ -562,7 +562,7 @@
       "dh": "d31b9a3b",
       "paramStorage": [
         [
-          "pDC6",
+          "pCelFile",
           "Stack[0x4]:4"
         ],
         [
@@ -624,7 +624,7 @@
           "Stack[0x14]:4"
         ],
         [
-          "pDstBits",
+          "pDestSurface",
           "Stack[0x18]:4"
         ],
         [
@@ -704,7 +704,7 @@
           "Stack[0x14]:4"
         ],
         [
-          "pDstBits",
+          "pDestSurface",
           "Stack[0x18]:4"
         ],
         [
@@ -762,7 +762,7 @@
       "namespace": "D2CMP::SRC::CelCmp",
       "calledFunctions": [
         "GetDC6BlockFromGfxData",
-        "D2MemFindLowestSetBit",
+        "GetFirstBit",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -776,7 +776,7 @@
       "dh": "4c9eb80f",
       "paramStorage": [
         [
-          "pGfxData",
+          "pCelContext",
           "Stack[0x4]:4"
         ]
       ]
@@ -804,7 +804,7 @@
       "dh": "13f874ff",
       "paramStorage": [
         [
-          "pDC6Block",
+          "pCel",
           "Stack[0x4]:4"
         ]
       ]
@@ -832,7 +832,7 @@
       "dh": "17a213f5",
       "paramStorage": [
         [
-          "pDC6Block",
+          "pCel",
           "Stack[0x4]:4"
         ]
       ]
@@ -860,7 +860,7 @@
       "dh": "25af3f7c",
       "paramStorage": [
         [
-          "pDC6Block",
+          "pCel",
           "Stack[0x4]:4"
         ]
       ]
@@ -888,7 +888,7 @@
       "dh": "6f4e915e",
       "paramStorage": [
         [
-          "pDC6Block",
+          "pCel",
           "Stack[0x4]:4"
         ]
       ]
@@ -915,7 +915,7 @@
       "dh": "a5b22a4e",
       "paramStorage": [
         [
-          "pFrameBlock",
+          "pCel",
           "Stack[0x4]:4"
         ]
       ]
@@ -970,7 +970,7 @@
       "dh": "17ad5e63",
       "paramStorage": [
         [
-          "pDC6",
+          "pFile",
           "Stack[0x4]:4"
         ]
       ]
@@ -1043,7 +1043,7 @@
       "dh": "2e343fb4",
       "paramStorage": [
         [
-          "pDC6",
+          "pFile",
           "Stack[0x4]:4"
         ]
       ]
@@ -1071,7 +1071,7 @@
       "dh": "90777329",
       "paramStorage": [
         [
-          "pDC6Block",
+          "pCel",
           "Stack[0x4]:4"
         ]
       ]
@@ -1144,7 +1144,7 @@
       "dh": "d6b8bf3d",
       "paramStorage": [
         [
-          "pDC6",
+          "pCelFile",
           "Stack[0x4]:4"
         ]
       ]
@@ -1193,7 +1193,7 @@
           "Stack[0xc]:4"
         ],
         [
-          "nHeight",
+          "dwPixelHeight",
           "Stack[0x10]:4"
         ],
         [

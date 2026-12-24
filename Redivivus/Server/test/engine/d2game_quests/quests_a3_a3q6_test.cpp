@@ -9,6 +9,8 @@
 
 #include "Source/D2Game/Monster/Create.h"
 #include "Source/D2Game/Quests/A3Q6.h"
+#include "Source/D2Headers/D2OriginalLimits.h"
+#include "Source/D2Headers/D2OriginalModes.h"
 
 using namespace D2GamePlayersQuestTest;
 using namespace d2game_quests_a3;
@@ -22,7 +24,7 @@ D2QuestDataStrc * Guardian(TestPlayer & tPlayer) {
 }
 
 void ClearGuardianHooks(D2QuestDataStrc * pQuest) {
-    pQuest->sStateFunctions.fpQuestStateHandler[2] = nullptr;
+    pQuest->sStateFunctions.pCallback[2] = nullptr;
 }
 
 }  // namespace
@@ -127,21 +129,21 @@ TEST_CASE("quests: A3Q6 Ormus's charge, the deactivate and the Durance level jou
     REQUIRE(tOrmus.Get() != nullptr);
     memset(pBlock, 0, sizeof(*pBlock));
     ClearGuardianHooks(pQuest);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 0;
     pQuest->nStateFlagPrev = 0;
 
     // SequenceFilter: introduced at state 0 -> state 1 and slot 2 hooked; always true.
     CHECK(A3Q6::SequenceFilter(pQuest));
     CHECK(pQuest->nStateFlag == 1);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[2] == A3Q6::NpcDeactivateCallback);
+    CHECK(pQuest->sStateFunctions.pCallback[2] == A3Q6::NpcDeactivateCallback);
     pQuest->nStateFlag = 0;
     ClearGuardianHooks(pQuest);
     // Entering Durance 1 (0x62) does the same.
     D2QuestArgStrc tDurance1 = MakeLevelArg(tPlayer.pGame, tPlayer.pUnit, 0x61, 0x62);
     A3Q6::ChangedLevelCallback(pQuest, &tDurance1);
     CHECK(pQuest->nStateFlag == 1);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[2] == A3Q6::NpcDeactivateCallback);
+    CHECK(pQuest->sStateFunctions.pCallback[2] == A3Q6::NpcDeactivateCallback);
 
     // Ormus 0x274 without Lam Esen's game flag: state 3 (a3q6.cpp:0x1d3), accepted.
     D2QuestArgStrc tCharge = MakeMessageArg(tPlayer.pGame, tPlayer.pUnit, kOrmus, 0x274);
@@ -166,7 +168,7 @@ TEST_CASE("quests: A3Q6 Ormus's charge, the deactivate and the Durance level jou
     A3Q6::NpcDeactivateCallback(pQuest, &tDeact);
     CHECK(pQuest->nStateFlagPrev == 2);
     CHECK(pBlock->bAcceptedQuest == 0);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[2] == nullptr);
+    CHECK(pQuest->sStateFunctions.pCallback[2] == nullptr);
     A3Q6::NpcDeactivateCallback(pQuest, &tDeact);
     CHECK(pQuest->nStateFlagPrev == 2);
 
@@ -179,7 +181,7 @@ TEST_CASE("quests: A3Q6 Ormus's charge, the deactivate and the Durance level jou
     CHECK(pQuest->nStateFlag == 4);
     CHECK(Has(pRecord, QUEST_TheGuardian, QUESTSTATE_Step0x04));
     // State 3, journal 1, no Lam Esen flag: journal 2 broadcast, state 5 (0x170), Step0x07.
-    Unset(tPlayer.pGame->pQuestControl->pQuestFlags, QUEST_LamEsensTome, QUESTSTATE_JustCompleted);
+    Unset(tPlayer.pGame->hsQuestList->pQuestFlags, QUEST_LamEsensTome, QUESTSTATE_JustCompleted);
     pQuest->nStateFlag = 3;
     pQuest->nStateFlagPrev = 1;
     A3Q6::ChangedLevelCallback(pQuest, &tLeave);
@@ -223,7 +225,7 @@ TEST_CASE("quests: A3Q6 Ormus's charge, the deactivate and the Durance level jou
     A3Q6::ChangedLevelCallback(pQuest, &tDurance3);
     CHECK(pQuest->nStateFlagPrev == 4);
     CHECK(pQuest->nStateFlag == 4);
-    Unset(tPlayer.pGame->pQuestControl->pQuestFlags, QUEST_LamEsensTome, QUESTSTATE_JustCompleted);
+    Unset(tPlayer.pGame->hsQuestList->pQuestFlags, QUEST_LamEsensTome, QUESTSTATE_JustCompleted);
     pQuest->nStateFlag = 2;
     A3Q6::ChangedLevelCallback(pQuest, &tDurance3);
     CHECK(pQuest->nStateFlag == 5);
@@ -298,7 +300,7 @@ TEST_CASE("quests: A3Q6 Mephisto's death completes, drops soulstones and opens t
     D2BitBufferStrc * pMate = Record(tMate);
     const std::vector<uint32_t> aItems = D2GamePlayersTest::UnitGuids(tPlayer.pGame, UNIT_ITEM);
     memset(pBlock, 0, sizeof(*pBlock));
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 5;
     pQuest->nStateFlagPrev = 4;
     ScopedNpc tBoss(tPlayer, kAlkor);
@@ -311,7 +313,7 @@ TEST_CASE("quests: A3Q6 Mephisto's death completes, drops soulstones and opens t
     A3Q6::InitFuncHellGatePortal(&tInit);
     CHECK(pBlock->bBridgeObjectValid);
     CHECK(pBlock->nBridgeObjectGUID == UnitGetId(tGate.Get()));
-    CHECK(UnitGetMode(tGate.Get()) == 0);
+    CHECK(UnitGetMode(tGate.Get()) == OBJECT_MODE_NEUTRAL);
 
     D2QuestArgStrc tKill = MakeArg(tPlayer.pGame, 8, tPlayer.pUnit, tBoss.Get());
     A3Q6::MonsterKilledCallback(pQuest, &tKill);
@@ -319,7 +321,7 @@ TEST_CASE("quests: A3Q6 Mephisto's death completes, drops soulstones and opens t
     // Step0x11); the Act I mate is not in Act III, so CannotComplete; the timer started; the game's
     // JustCompleted; the gate mode 1; approach mode 2; one soulstone per counted player.
     CHECK(pQuest->nStateFlag == 6);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[10] == A3Q6::PlayerLeavesGameCallback);
+    CHECK(pQuest->sStateFunctions.pCallback[10] == A3Q6::PlayerLeavesGameCallback);
     CHECK(Has(pRecord, QUEST_TheGuardian, QUESTSTATE_Completed));
     CHECK(Has(pRecord, QUEST_TheGuardian, QUESTSTATE_JustCompleted));
     CHECK(Has(pRecord, QUEST_TheGuardian, QUESTSTATE_Step0x11));
@@ -327,7 +329,7 @@ TEST_CASE("quests: A3Q6 Mephisto's death completes, drops soulstones and opens t
     CHECK(Has(pMate, QUEST_TheGuardian, QUESTSTATE_CannotCompleteQuestInGame));
     CHECK(pBlock->bQuestTimerActive);
     CHECK(GameFlag(tPlayer.pGame, QUEST_TheGuardian, QUESTSTATE_JustCompleted));
-    CHECK(UnitGetMode(tGate.Get()) == 1);
+    CHECK(UnitGetMode(tGate.Get()) == OBJECT_MODE_OPERATING);
     CHECK(pBlock->nMephistoApproachMode == 2);
     CHECK(pBlock->nMephistoSoulstoneCount == 1);
     CHECK(pBlock->bMephistoSoulstoneDropped);
@@ -341,14 +343,14 @@ TEST_CASE("quests: A3Q6 Mephisto's death completes, drops soulstones and opens t
 
     // A second kill by the completed killer, not introduced: no new credit; the stale gate GUID
     // finds nothing; one more soulstone for the count.
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     pBlock->nBridgeObjectGUID = 0x7ffffff0;
     A3Q6::MonsterKilledCallback(pQuest, &tKill);
     CHECK(pBlock->nPlayerCount == 1);
     CHECK(pBlock->nMephistoSoulstoneCount == 2);
     CHECK(D2GamePlayersTest::RemoveGroundItemsExcept(tPlayer.pGame, aItems) == 1);
     // Introduced again, timer already running, the killer completed: credit skipped.
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pBlock->bQuestTimerActive = true;
     pBlock->bBridgeObjectValid = false;
     A3Q6::MonsterKilledCallback(pQuest, &tKill);
@@ -441,10 +443,10 @@ TEST_CASE("quests: A3Q6 Durance 3 completes on arrival and the bridge keeps Meph
     A3Q6::InitFuncMephistoBridge(&tInit);
     CHECK(pBlock->bBridge2Valid);
     CHECK(pBlock->nBridge2ObjectGUID == (int32_t)UnitGetId(tBridge.Get()));
-    CHECK(UnitGetMode(tBridge.Get()) == 0);
+    CHECK(UnitGetMode(tBridge.Get()) == OBJECT_MODE_NEUTRAL);
     pBlock->nMephistoAnimMode = 2;
     A3Q6::InitFuncMephistoBridge(&tInit);
-    CHECK(UnitGetMode(tBridge.Get()) == 2);
+    CHECK(UnitGetMode(tBridge.Get()) == OBJECT_MODE_OPENED);
 }
 
 TEST_CASE("quests: A3Q6 Mephisto's approach timer walks him toward a near player") {
@@ -457,30 +459,30 @@ TEST_CASE("quests: A3Q6 Mephisto's approach timer walks him toward a near player
     D2QuestDataA3Q6Strc * pBlock = pQuest->pQuestSpecificData.pA3Q6;
     memset(pBlock, 0, sizeof(*pBlock));
     // A monster on the player's own tile area, in the player's room (the loop scans that room only).
-    D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(tPlayer.pUnit);
-    D2UnitStrc * pMeph = D2Game::Monster::Create::SpawnMonsterAtRoomPosSimple(
-        tPlayer.pGame, pRoom, D2Common::Units::GetXPosFromDynamicPathUnit(tPlayer.pUnit),
-        D2Common::Units::GetYPosFromDynamicPathUnit(tPlayer.pUnit), kAlkor, eD2MonsterAnimMode_ns::Neutral, 0);
+    ROOM * pRoom = D2Common::Units::UnitGetRoom(tPlayer.pUnit);
+    UNIT * pMeph = D2Game::Monster::Create::SpawnMonsterAtRoomPosSimple(
+        tPlayer.pGame, pRoom, D2Common::Units::UnitGetGameX(tPlayer.pUnit),
+        D2Common::Units::UnitGetGameY(tPlayer.pUnit), kAlkor, MMODE_NEUTRAL, 0);
     REQUIRE(pMeph != nullptr);
     REQUIRE(D2Common::Units::UnitGetRoom(pMeph) == pRoom);
     // Approach mode not 2: only re-armed.
     A3Q6::TimerCallbackMephistoApproach(pQuest, pMeph);
-    CHECK(UnitGetMode(pMeph) == eD2MonsterAnimMode_ns::Neutral);
+    CHECK(UnitGetMode(pMeph) == MMODE_NEUTRAL);
     CHECK(pBlock->nMephistoAnimMode == 0);
     // Approach mode 2, standing, a player within 0x12: anim mode 2, walking.
     pBlock->nMephistoApproachMode = 2;
     A3Q6::TimerCallbackMephistoApproach(pQuest, pMeph);
     CHECK(pBlock->nMephistoAnimMode == 2);
-    CHECK(UnitGetMode(pMeph) == Walk);
+    CHECK(UnitGetMode(pMeph) == MMODE_WALK);
     // Walking: returns at once.
     pBlock->nMephistoAnimMode = 0;
     A3Q6::TimerCallbackMephistoApproach(pQuest, pMeph);
     CHECK(pBlock->nMephistoAnimMode == 0);
     // In mode Death near a player: back to Neutral, anim mode 2.
-    D2Common::Units::ChangeAnimMode(pMeph, Death);
+    D2Common::Units::ChangeAnimMode(pMeph, MMODE_DEATH);
     A3Q6::TimerCallbackMephistoApproach(pQuest, pMeph);
     CHECK(pBlock->nMephistoAnimMode == 2);
-    CHECK(UnitGetMode(pMeph) == eD2MonsterAnimMode_ns::Neutral);
+    CHECK(UnitGetMode(pMeph) == MMODE_NEUTRAL);
     FreeSpawned(tPlayer.pGame, pMeph);
 }
 
@@ -546,12 +548,12 @@ TEST_CASE("quests: A3Q6 rejoin restore and InitData") {
     A3Q6::PlayerLeavesGameCallback(pQuest, &tLeave);
 
     A3Q6::InitData(pQuest);
-    CHECK(pQuest->nQuestIdReal == QUEST_TheGuardian);
+    CHECK(pQuest->eFilter == QUEST_TheGuardian);
     CHECK(pQuest->nInitNo == 6);
-    CHECK(pQuest->fpActiveFilter == A3Q6::ActiveFilter);
-    CHECK(pQuest->fpSequenceFilter == A3Q6::SequenceFilter);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[8] == A3Q6::MonsterKilledCallback);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[3] == A3Q6::ChangedLevelCallback);
+    CHECK(pQuest->pActiveFilter == A3Q6::ActiveFilter);
+    CHECK(pQuest->pSequence == A3Q6::SequenceFilter);
+    CHECK(pQuest->sStateFunctions.pCallback[8] == A3Q6::MonsterKilledCallback);
+    CHECK(pQuest->sStateFunctions.pCallback[QUESTCALLBACK_CHANGEDLEVEL] == A3Q6::ChangedLevelCallback);
     REQUIRE(pQuest->pQuestSpecificData.pA3Q6 != nullptr);
     CHECK(pQuest->pQuestSpecificData.pA3Q6->nPlayerCount == 0);
 }

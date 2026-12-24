@@ -9,13 +9,14 @@
 #include "Source/D2Common/Collision.h"
 #include "Source/D2Game/Quests/QUESTS.h"
 #include "Redivivus/Server/test/engine/d2game_items/npc_fixture.h"
+#include "Source/D2Headers/D2OriginalModes.h"
 
 using namespace D2GamePlayer2Msg;
 
 namespace D2GamePlayer2Msg {
 namespace {
 
-POINT PosOf(D2UnitStrc * pUnit) {
+POINT PosOf(UNIT * pUnit) {
     POINT tAt;
     D2Common::Units::GetCoords(pUnit, &tAt);
     return tAt;
@@ -28,7 +29,7 @@ TEST_CASE("d2game player: 0x5F ignores a near position, walks to a mid one and w
     ENGINE_TEST_REQUIRE_DATA();
     TestPlayer tPlayer(4, "MsgSync");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pUnit = tPlayer.pUnit;
+    UNIT * pUnit = tPlayer.pUnit;
     const POINT tAt = PosOf(pUnit);
     const uint32_t eMode = UnitGetMode(pUnit);
     // ReceiveSyncPosition: under 5 tiles away nothing happens.
@@ -40,7 +41,7 @@ TEST_CASE("d2game player: 0x5F ignores a near position, walks to a mid one and w
     tPlayer.Drain();
     const int32_t nFarX = tAt.x + 20;
     CHECK(Send(tPlayer, Pkt(0x5f).U16(nFarX).U16(tAt.y)) == kOk);
-    const bool bWarped = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_sync_warped) != 0;
+    const bool bWarped = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_SYNC_WARPED) != 0;
     if (bWarped) {
         CHECK(PosOf(pUnit).x == nFarX);
         CHECK(PosOf(pUnit).y == tAt.y);
@@ -52,7 +53,7 @@ TEST_CASE("d2game player: 0x5F ignores a near position, walks to a mid one and w
         CHECK(D2GamePlayersTest::ReadU32(&aWarp[2]) == UnitGetId(pUnit));
         CHECK(D2GamePlayersTest::ReadU16(&aWarp[6]) == (uint16_t)tAt.x);
         // Mark the state as a warp would, so the next step takes the walking branch either way.
-        D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_sync_warped, 1);
+        D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_SYNC_WARPED, 1);
     }
     // While sync_warped is set (or 5 to 14 tiles away) the player is sent walking to the point: mode
     // walk (2) or town walk (6) as PlrModesMoveToLocation picks it for the level.
@@ -60,16 +61,16 @@ TEST_CASE("d2game player: 0x5F ignores a near position, walks to a mid one and w
     CHECK(Send(tPlayer, Pkt(0x5f).U16(tNow.x - 20).U16(tNow.y)) == kOk);
     const uint32_t eWalk = UnitGetMode(pUnit);
     CHECK((eWalk == 2 || eWalk == 6));
-    D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_sync_warped, 0);
+    D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_SYNC_WARPED, 0);
     if (bWarped) {
         D2Game::UNIT::SUnit::RelocateUnit(tPlayer.pGame, pUnit, nullptr, tAt.x, tAt.y, 1, 0);
     }
     // A dead player is never synced.
-    D2Common::Units::ChangeAnimMode(pUnit, 17);
+    D2Common::Units::ChangeAnimMode(pUnit, PMODE_DEAD);
     const POINT tDead = PosOf(pUnit);
     CHECK(Send(tPlayer, Pkt(0x5f).U16(tDead.x + 20).U16(tDead.y)) == kOk);
     CHECK(PosOf(pUnit).x == tDead.x);
-    CHECK(UnitGetMode(pUnit) == 17);
+    CHECK(UnitGetMode(pUnit) == PMODE_DEAD);
     D2Common::Units::ChangeAnimMode(pUnit, eMode);
 }
 
@@ -77,7 +78,7 @@ TEST_CASE("d2game player: 0x13 talks to a town NPC, 0x2F and 0x30 move and end t
     ENGINE_TEST_REQUIRE_DATA();
     TestPlayer tPlayer(4, "MsgNpc");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pUnit = tPlayer.pUnit;
+    UNIT * pUnit = tPlayer.pUnit;
     d2game_items::Npc tAkara(d2game_items::kAkara);
     REQUIRE(tAkara.pNpc != nullptr);
     D2Game::Quests::QUESTS::OnPlayerJoinGame(tPlayer.pGame, pUnit, 0);

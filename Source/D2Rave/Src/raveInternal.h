@@ -30,7 +30,7 @@
 #ifndef D2_DEFINED_D2GfxSettingsStrc
 #define D2_DEFINED_D2GfxSettingsStrc
 struct D2GfxSettingsStrc {
-    /* 0x00 */ int32_t bPerspectiveEnabled;
+    /* 0x00 */ int32_t fPerspective;
     /* 0x04 */ int32_t bPerspectiveCapable;
     /* 0x08 */ int32_t bLowQuality;
     /* 0x0C */ int nGamma;
@@ -50,7 +50,7 @@ static float sgfRaveHugeValue = __builtin_huge_valf();
 
 // Storm (CFM library "Storm"), reached through the game's import glue.
 extern "C" {
-void * SMemAlloc(uint32_t nSize, const char * szFile, uint32_t nLine, uint32_t nFlags);  // glue 1031daac
+void * SMemAlloc(uint32_t bytes, const char * filename, uint32_t linenumber, uint32_t flags);  // glue 1031daac
 int32_t SMemFree(void * pMemory, const char * szFile, int32_t nLine, uint32_t dwFlags);  // glue 1031dad0
 int32_t SFileOpenFileEx(void * hMpq, const char * szFileName, uint32_t dwFlags, void ** phFile);
 

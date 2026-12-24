@@ -26,29 +26,29 @@ namespace D2Direct3D::d3dTextureCache {
 int __fastcall RendererInitTextureCachePool(D3DTextureCacheStrc * pCache, int nBaseMemoryUsed, int nAvailableMemory, int nTextureWidth, int nTextureHeight) {
     D3DTextureCacheNodeStrc* pCurrentNode;
     int nBytesPerTexture = g_nBytesPerPixel * nTextureWidth * nTextureHeight;
-    pCache->nMaxNodes = (nAvailableMemory - nBaseMemoryUsed) / nBytesPerTexture;
-    pCache->nMaxNodes = pCache->nMaxNodes < 0x400 ? pCache->nMaxNodes : 0x400;
-    int nSize = pCache->nMaxNodes * sizeof(D3DTextureCacheNodeStrc);
+    pCache->nMaxNumItems = (nAvailableMemory - nBaseMemoryUsed) / nBytesPerTexture;
+    pCache->nMaxNumItems = pCache->nMaxNumItems < 0x400 ? pCache->nMaxNumItems : 0x400;
+    int nSize = pCache->nMaxNumItems * sizeof(D3DTextureCacheNodeStrc);
     pCache->pNodeBuffer = (D3DTextureCacheNodeStrc*)D2_ALLOC_AT(nSize, ".\\Src\\d3dTextureCache.cpp", 0x37);
     memset(pCache->pNodeBuffer, 0, nSize);
-    for (int nNodeIndex = 0; nNodeIndex <= pCache->nMaxNodes - 1; nNodeIndex++) {
+    for (int nNodeIndex = 0; nNodeIndex <= pCache->nMaxNumItems - 1; nNodeIndex++) {
       BOOL bSurfaceCreated;
       pCurrentNode = &pCache->pNodeBuffer[nNodeIndex];
       pCurrentNode->nIndex = nNodeIndex;
-      if (nNodeIndex < pCache->nMaxNodes - 1) {
+      if (nNodeIndex < pCache->nMaxNumItems - 1) {
         pCurrentNode->pNext = &pCache->pNodeBuffer[nNodeIndex + 1];
       }
       if (nNodeIndex > 0) {
         pCurrentNode->pPrev = &pCache->pNodeBuffer[nNodeIndex - 1];
       }
 
-      bSurfaceCreated = Renderer::CreateSurfaceWithTexture(&pCurrentNode->pSurface, (void**)&pCurrentNode->pTexture, nTextureWidth, nTextureHeight);
+      bSurfaceCreated = Renderer::CreateSurfaceWithTexture(&pCurrentNode->lpddsDeviceSurface, (void**)&pCurrentNode->lptexDevice, nTextureWidth, nTextureHeight);
       if (!bSurfaceCreated) {
         if (pCurrentNode->pPrev) {
           pCurrentNode->pPrev->pNext = 0;
         }
 
-        pCache->nMaxNodes = nNodeIndex;
+        pCache->nMaxNumItems = nNodeIndex;
         if (!nNodeIndex) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5a);
           exit(-1);
@@ -58,12 +58,12 @@ int __fastcall RendererInitTextureCachePool(D3DTextureCacheStrc * pCache, int nB
       }
     }
 
-    pCache->nUsedCount = 0;
+    pCache->nNumItems = 0;
     pCache->pUsedHead = 0;
     pCache->pUsedTail = 0;
     pCache->pFreeHead = pCache->pNodeBuffer;
-    pCache->pFreeTail = pCache->pNodeBuffer + (pCache->nMaxNodes - 1);
-    return pCache->nMaxNodes * nBytesPerTexture + nBaseMemoryUsed;
+    pCache->pFreeTail = pCache->pNodeBuffer + (pCache->nMaxNumItems - 1);
+    return pCache->nMaxNumItems * nBytesPerTexture + nBaseMemoryUsed;
 }
 
 void __fastcall D3DTexCacheSetPalette(D3DTextureCacheStrc * pCache, void * pPalette) {
@@ -71,10 +71,10 @@ void __fastcall D3DTexCacheSetPalette(D3DTextureCacheStrc * pCache, void * pPale
       return;
     }
 
-    for (int nNodeIndex = 0; nNodeIndex < pCache->nMaxNodes - 1; nNodeIndex++) {
+    for (int nNodeIndex = 0; nNodeIndex < pCache->nMaxNumItems - 1; nNodeIndex++) {
       D3DTextureCacheNodeStrc* pNode = &pCache->pNodeBuffer[nNodeIndex];
-      if (pNode->pSurface) {
-        DWORD nResult = pNode->pSurface->SetPalette((IDirectDrawPalette*)pPalette);
+      if (pNode->lpddsDeviceSurface) {
+        DWORD nResult = pNode->lpddsDeviceSurface->SetPalette((IDirectDrawPalette*)pPalette);
         if (nResult) {
           Renderer::DirectD3DLogError("SetPalette (texture surface)", nResult);
           return;
@@ -184,41 +184,41 @@ D3DTextureCacheNodeStrc * __fastcall RemoveNodeByIndex(D3DTextureCacheStrc * pCa
     return pTargetNode;
 }
 
-static int __stdcall AllocNodeFromFreeList(D3DTextureCacheStrc * pCache) {
-    if (pCache->nUsedCount == pCache->nMaxNodes) {
+static int __stdcall AllocNodeFromFreeList(D3DTextureCacheStrc * tCache) {
+    if (tCache->nNumItems == tCache->nMaxNumItems) {
       return 0;
     }
 
-    D3DTextureCacheNodeStrc* pNode = PopFreeHeadInline(pCache);
-    if (!pNode) {
+    D3DTextureCacheNodeStrc* tTempItem = PopFreeHeadInline(tCache);
+    if (!tTempItem) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd7);
       exit(-1);
     }
-    if (!(pNode->nIndex < pCache->nMaxNodes)) {
+    if (!(tTempItem->nIndex < tCache->nMaxNumItems)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd8);
       exit(-1);
     }
-    if (!pCache->pUsedHead) {
-      pCache->pUsedHead = pNode;
+    if (!tCache->pUsedHead) {
+      tCache->pUsedHead = tTempItem;
     } else {
-      pCache->pUsedTail->pNext = pNode;
-      pNode->pPrev = pCache->pUsedTail;
+      tCache->pUsedTail->pNext = tTempItem;
+      tTempItem->pPrev = tCache->pUsedTail;
     }
 
-    pCache->nUsedCount++;
-    pCache->pUsedTail = pNode;
-    return pNode->nIndex + 1;
+    tCache->nNumItems++;
+    tCache->pUsedTail = tTempItem;
+    return tTempItem->nIndex + 1;
 }
 
-void __fastcall InvalidateByIndex(D3DTextureCacheStrc * pCache, int nIndex) {
+void __fastcall InvalidateByIndex(D3DTextureCacheStrc * tCache, int nIndex) {
     D3DTextureCacheNodeStrc* pNode;
-    if (pCache->nUsedCount <= 1) {
+    if (tCache->nNumItems <= 1) {
       return;
     }
     if (!nIndex) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf5);
       exit(-1);
-    } else if (nIndex > pCache->nMaxNodes) {
+    } else if (nIndex > tCache->nMaxNumItems) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf6);
       exit(-1);
     } else {
@@ -227,14 +227,14 @@ void __fastcall InvalidateByIndex(D3DTextureCacheStrc * pCache, int nIndex) {
         exit(-1);
       }
 
-      pNode = RemoveNodeByIndex(pCache, nIndex - 1);
-      InsertNodeAtTail(pNode, pCache);
+      pNode = RemoveNodeByIndex(tCache, nIndex - 1);
+      InsertNodeAtTail(pNode, tCache);
       return;
     }
 }
 
 void __fastcall InvalidateByTilePtr(D3DTextureCacheStrc * pCache) {
-    if (!pCache->nUsedCount) {
+    if (!pCache->nNumItems) {
       return;
     }
 
@@ -248,44 +248,44 @@ void __fastcall InvalidateByTilePtr(D3DTextureCacheStrc * pCache) {
       AppendNodeToFreeTail(pCache, pUsedNode);
     }
 
-    pCache->nUsedCount--;
+    pCache->nNumItems--;
 }
 
 // @sourcefile .\Src\d3dTextureCache.cpp
-void __fastcall Free(D3DTextureCacheStrc * pCache, BOOL bInvalidateAll) {
+void __fastcall Free(D3DTextureCacheStrc * tCache, BOOL bInvalidateAll) {
     int nIndex;
-    if (!pCache) {
+    if (!tCache) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x71);
       exit(-1);
     }
-    if (!pCache->pNodeBuffer) {
-      if (pCache->nUsedCount) {
+    if (!tCache->pNodeBuffer) {
+      if (tCache->nNumItems) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x74);
         exit(-1);
       }
     } else {
-      for (nIndex = 0; nIndex <= pCache->nMaxNodes - 1; nIndex++) {
-        D3DTextureCacheNodeStrc* pNode = &pCache->pNodeBuffer[nIndex];
-        if (pNode->pTexture) {
-          ((IUnknown*)pNode->pTexture)->Release();
-          pNode->pTexture = 0;
+      for (nIndex = 0; nIndex <= tCache->nMaxNumItems - 1; nIndex++) {
+        D3DTextureCacheNodeStrc* pNode = &tCache->pNodeBuffer[nIndex];
+        if (pNode->lptexDevice) {
+          ((IUnknown*)pNode->lptexDevice)->Release();
+          pNode->lptexDevice = 0;
         }
-        if (pNode->pSurface) {
-          ((IUnknown*)pNode->pSurface)->Release();
-          pNode->pSurface = 0;
+        if (pNode->lpddsDeviceSurface) {
+          ((IUnknown*)pNode->lpddsDeviceSurface)->Release();
+          pNode->lpddsDeviceSurface = 0;
         }
       }
       if (bInvalidateAll) {
-        while (pCache->nUsedCount) {
-          InvalidateByTilePtr(pCache);
+        while (tCache->nNumItems) {
+          InvalidateByTilePtr(tCache);
         }
       }
-      if (pCache->pNodeBuffer) {
-        D2_FREE_AT(pCache->pNodeBuffer, ".\\Src\\d3dTextureCache.cpp", 0x94);
-        pCache->pNodeBuffer = 0;
+      if (tCache->pNodeBuffer) {
+        D2_FREE_AT(tCache->pNodeBuffer, ".\\Src\\d3dTextureCache.cpp", 0x94);
+        tCache->pNodeBuffer = 0;
       }
 
-      memset(pCache, 0, sizeof(*pCache));
+      memset(tCache, 0, sizeof(*tCache));
     }
 }
 
@@ -293,7 +293,7 @@ int32_t __fastcall EnsureAvailableNode(D3DTextureCacheStrc * pCache) {
     D3DTextureCacheNodeStrc* pEvictNode;
     int bAllocated = AllocNodeFromFreeList(pCache);
     while (!bAllocated) {
-      if (pCache->nUsedCount) {
+      if (pCache->nNumItems) {
         pEvictNode = PopUsedHead(pCache);
         if (pEvictNode) {
           if (pEvictNode->pAssociatedTilePtr) {
@@ -304,7 +304,7 @@ int32_t __fastcall EnsureAvailableNode(D3DTextureCacheStrc * pCache) {
           AppendNodeToFreeTail(pCache, pEvictNode);
         }
 
-        pCache->nUsedCount--;
+        pCache->nNumItems--;
       }
 
       bAllocated = AllocNodeFromFreeList(pCache);

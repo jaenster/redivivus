@@ -13,7 +13,7 @@ namespace D2Game::UNIT::SUNITNPC {
 // GetHirelingNamesAndSize (00575ff0) as its callers expand it: the hireling line's name-id range,
 // optionally its class, and the number of names in the range.
 static inline int32_t GetHirelingNamesAndSizeInline(::SGAMEDATA * pGame, int32_t nNpcClassId, int * pNameFirst, int * pNameLast, int * pClassId) {
-    D2HirelingTxt* pHirelingTxt = D2Common::DATATBLS::MonsterTbls::GetHirelingEntry(pGame->bExpansion, nNpcClassId, 0, nullptr);
+    D2HirelingTxt* pHirelingTxt = D2Common::DATATBLS::MonsterTbls::GetHirelingEntry(pGame->fExpansion, nNpcClassId, 0, nullptr);
     if (!pHirelingTxt) {
       *pNameFirst = 0;
       *pNameLast = 0;
@@ -21,8 +21,8 @@ static inline int32_t GetHirelingNamesAndSizeInline(::SGAMEDATA * pGame, int32_t
       return -1;
     }
 
-    *pNameFirst = pHirelingTxt->nNameFirst;
-    *pNameLast = pHirelingTxt->nNameLast;
+    *pNameFirst = pHirelingTxt->wNameFirst;
+    *pNameLast = pHirelingTxt->wNameLast;
     if (pClassId) {
       *pClassId = pHirelingTxt->classId;
     }

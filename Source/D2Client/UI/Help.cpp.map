@@ -253,7 +253,7 @@
         "ClearQueuedClicks"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "uint16_t",
         "uint32_t"
       ],
@@ -279,7 +279,7 @@
         "MiniPanelKey"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "4c94970d",
       "paramStorage": [
@@ -357,7 +357,7 @@
         "DrawHelpButtonTooltip",
         "GetLocaleString",
         "strcpy",
-        "GetKeyForCommand",
+        "CmdTblGetCmd",
         "memset",
         "GetKeyDescForCommand",
         "sprintf",
@@ -383,7 +383,7 @@
       "namespace": "D2Client::UI::Help",
       "calledFunctions": [
         "DrawHelpButton",
-        "GetUIFlag",
+        "UIVisible",
         "GetSeenHelpMenuValue",
         "memset",
         "DrawHelpButtonTooltip",
@@ -413,7 +413,7 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "78881d33",
       "paramStorage": [
@@ -442,7 +442,7 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "3aafd756",
       "paramStorage": [
@@ -549,7 +549,7 @@
       "namespace": "D2Client::UI::Help",
       "calledFunctions": [
         "DrawBackgroundHelpMenu",
-        "GetUIFlag",
+        "UIVisible",
         "SetUIFlag",
         "GetResolutionMode",
         "DrawBorderXpac",
@@ -582,7 +582,7 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "uint16_t",
         "uint32_t"
       ],
@@ -609,7 +609,7 @@
         "SetUIFlag"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "2144e3aa",
       "paramStorage": [
@@ -633,7 +633,7 @@
         "MiniPanelKey2"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "9da3a6df",
       "paramStorage": [

@@ -31,7 +31,7 @@ D2QuestDataStrc * FreshSisters(TestPlayer & tPlayer) {
     Q::SetPlayerCountToZero(&pBlock->sQuestGUIDAkara);
     Q::SetPlayerCountToZero(&pBlock->sQuestGUIDKashya);
     Q::SetPlayerCountToZero(&pQuest->sQuestGUID);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->bIsActive = 1;
     pQuest->nStateFlag = 0;
     pQuest->nStateFlagPrev = 0;
@@ -44,7 +44,7 @@ void ClearRecord(D2BitBufferStrc * pRecord) {
     }
 }
 
-D2QuestArgStrc Talk(TestPlayer & tPlayer, D2UnitStrc * pNpc, int16_t nNpc, uint16_t nMessage) {
+D2QuestArgStrc Talk(TestPlayer & tPlayer, UNIT * pNpc, int16_t nNpc, uint16_t nMessage) {
     D2QuestArgStrc tArg = MakeMessageArg(tPlayer.pGame, tPlayer.pUnit, nNpc, nMessage);
     tArg.pTarget = pNpc;
     return tArg;
@@ -74,12 +74,12 @@ TEST_CASE("quests: A1Q6 Cain's offer, the town npcs' lines and Warriv's turn-in"
     CHECK(pBlock->bQuestAccepted == 1);
     CHECK(Has(pRecord, QUEST_SistersToTheSlaughter, QUESTSTATE_Step0x02));
     // NpcDeactivateCallback on Cain after the offer: prev 1 broadcast, accepted cleared, slot 2 off.
-    pQuest->sStateFunctions.fpQuestStateHandler[2] = A1Q6::NpcDeactivateCallback;
+    pQuest->sStateFunctions.pCallback[2] = A1Q6::NpcDeactivateCallback;
     D2QuestArgStrc tLeaveCain = MakeArg(tPlayer.pGame, 2, tPlayer.pUnit, tCain.Get());
     A1Q6::NpcDeactivateCallback(pQuest, &tLeaveCain);
     CHECK(pQuest->nStateFlagPrev == 1);
     CHECK(pBlock->bQuestAccepted == 0);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[2] == nullptr);
+    CHECK(pQuest->sStateFunctions.pCallback[2] == nullptr);
     // Not accepted, or another npc: nothing.
     pQuest->nStateFlagPrev = 0;
     A1Q6::NpcDeactivateCallback(pQuest, &tLeaveCain);
@@ -241,20 +241,20 @@ TEST_CASE("quests: A1Q6 gossip and the active filter") {
     pBlock->bAndarielKilled = true;
     CHECK(A1Q6::GetQuestSpecificFlag(pQuest) == 1);
     pBlock->bAndarielKilled = false;
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     CHECK(A1Q6::GetQuestSpecificFlag(pQuest) == 1);
 
     // SequenceFilter: a live quest at state 0 arms QuestUpdate (20 frames); always true.
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 0;
-    D2QuestTimerStrc * pBefore = tPlayer.pGame->pQuestControl->pTimer;
+    D2QuestTimerStrc * pBefore = tPlayer.pGame->hsQuestList->pTimer;
     CHECK(A1Q6::SequenceFilter(pQuest));
-    REQUIRE(tPlayer.pGame->pQuestControl->pTimer != pBefore);
-    CHECK(tPlayer.pGame->pQuestControl->pTimer->pfUpdate == A1Q6::QuestUpdate);
-    pBefore = tPlayer.pGame->pQuestControl->pTimer;
+    REQUIRE(tPlayer.pGame->hsQuestList->pTimer != pBefore);
+    CHECK(tPlayer.pGame->hsQuestList->pTimer->pfUpdate == A1Q6::QuestUpdate);
+    pBefore = tPlayer.pGame->hsQuestList->pTimer;
     pQuest->nStateFlag = 1;
     CHECK(A1Q6::SequenceFilter(pQuest));
-    CHECK(tPlayer.pGame->pQuestControl->pTimer == pBefore);
+    CHECK(tPlayer.pGame->hsQuestList->pTimer == pBefore);
     // QuestUpdate: state 0 -> 1; done either way.
     pQuest->nStateFlag = 0;
     CHECK(A1Q6::QuestUpdate(tPlayer.pGame, pQuest) == 1);
@@ -302,11 +302,11 @@ TEST_CASE("quests: A1Q6 level events through the Catacombs") {
     A1Q6::ChangedLevelCallback(pQuest, &tCat2);
     CHECK(pQuest->nStateFlag == 3);
     // A closed quest: the catacombs do nothing; level 1 is not left: nothing.
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     pQuest->nStateFlag = 0;
     A1Q6::ChangedLevelCallback(pQuest, &tCat2);
     CHECK(pQuest->nStateFlag == 0);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     // State 4 entering Lut Gholein (0x28): state 5.
     pQuest->nStateFlag = 4;
     D2QuestArgStrc tAct2 = MakeLevelArg(tPlayer.pGame, tPlayer.pUnit, 1, 0x28);
@@ -357,14 +357,14 @@ TEST_CASE("quests: A1Q6 the Andariel kill rewards the player in Catacombs 4") {
     ScopedNpc tAndariel(tPlayer, kAndariel);
     REQUIRE(tAndariel.Get() != nullptr);
     pQuest->nStateFlag = 3;
-    pQuest->sStateFunctions.fpQuestStateHandler[2] = A1Q6::NpcDeactivateCallback;
-    pQuest->sStateFunctions.fpQuestStateHandler[8] = A1Q6::MonsterKilledCallback;
+    pQuest->sStateFunctions.pCallback[2] = A1Q6::NpcDeactivateCallback;
+    pQuest->sStateFunctions.pCallback[8] = A1Q6::MonsterKilledCallback;
 
     // MonsterKilledCallback by a player not done: JustCompleted + RewardAwaits, two 'g?? ' gems from
     // gaNpcGossipData_Q37 and one from gaNpcGossipData_Q06 dropped (three ground items), the drop code
     // reset; the Catacombs 4 player in all three npc lists; nobody locked out; Andariel's GUID, the
     // counter 1, the timer, the kill flag, state 4; slot 10 hooked, slots 2 and 8 off.
-    D2QuestTimerStrc * pBefore = tPlayer.pGame->pQuestControl->pTimer;
+    D2QuestTimerStrc * pBefore = tPlayer.pGame->hsQuestList->pTimer;
     D2QuestArgStrc tKill = MakeArg(tPlayer.pGame, 8, tPlayer.pUnit, tAndariel.Get());
     A1Q6::MonsterKilledCallback(pQuest, &tKill);
     CHECK(Has(pRecord, QUEST_SistersToTheSlaughter, QUESTSTATE_JustCompleted));
@@ -379,11 +379,11 @@ TEST_CASE("quests: A1Q6 the Andariel kill rewards the player in Catacombs 4") {
     CHECK(pBlock->nDeathEventCounter == 1);
     CHECK(pBlock->bAndarielKilled);
     CHECK(pQuest->nStateFlag == 4);
-    REQUIRE(tPlayer.pGame->pQuestControl->pTimer != pBefore);
-    CHECK(tPlayer.pGame->pQuestControl->pTimer->pfUpdate == A1Q6::TimerSpawnPortalAndNotify);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[10] == A1Q6::PlayerLeavesGameCallback);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[8] == nullptr);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[2] == nullptr);
+    REQUIRE(tPlayer.pGame->hsQuestList->pTimer != pBefore);
+    CHECK(tPlayer.pGame->hsQuestList->pTimer->pfUpdate == A1Q6::TimerSpawnPortalAndNotify);
+    CHECK(pQuest->sStateFunctions.pCallback[10] == A1Q6::PlayerLeavesGameCallback);
+    CHECK(pQuest->sStateFunctions.pCallback[8] == nullptr);
+    CHECK(pQuest->sStateFunctions.pCallback[2] == nullptr);
 
     // OnPlayerEnterCatacombsL4 directly for a fresh player there: the lists and the reward.
     ClearRecord(pRecord);
@@ -460,12 +460,12 @@ TEST_CASE("quests: A1Q6 a kill seen from town locks the player out") {
     A1Q6::OnPlayerEnterCatacombsL4(tPlayer.pGame, tPlayer.pUnit, nullptr);
     CHECK_FALSE(Has(pRecord, QUEST_SistersToTheSlaughter, QUESTSTATE_RewardAwaits));
     // A closed quest: no reward work, only the bookkeeping (state 4, no timer).
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     pQuest->nStateFlag = 0;
-    D2QuestTimerStrc * pBefore = tPlayer.pGame->pQuestControl->pTimer;
+    D2QuestTimerStrc * pBefore = tPlayer.pGame->hsQuestList->pTimer;
     A1Q6::MonsterKilledCallback(pQuest, &tKill);
     CHECK(pQuest->nStateFlag == 4);
-    CHECK(tPlayer.pGame->pQuestControl->pTimer == pBefore);
+    CHECK(tPlayer.pGame->hsQuestList->pTimer == pBefore);
 }
 
 TEST_CASE("quests: A1Q6 per-player helpers, the journal restore and the Countess chest") {

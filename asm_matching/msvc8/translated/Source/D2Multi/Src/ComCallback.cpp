@@ -339,7 +339,7 @@ static D2ChannelUserNameNodeStrc * gpChannelUserLinkedListHead = 0; D2_STATIC_GU
 static int gnChannelUserTotalCount = 0; D2_STATIC_GUARD(gnChannelUserTotalCount, "gnChannelUserTotalCount");
 static int gnChannelUserCount = 0; D2_STATIC_GUARD(gnChannelUserCount, "gnChannelUserCount");
 static int gnChannelUserListScrollOffset = 0; D2_STATIC_GUARD(gnChannelUserListScrollOffset, "gnChannelUserListScrollOffset");
-D2ChannelUserStrc * gpCurrentChatRoomContext = 0; D2_GLOBAL_GUARD(gpCurrentChatRoomContext, "gpCurrentChatRoomContext");
+D2ChannelUserStrc * gptSelectedUnit = 0; D2_GLOBAL_GUARD(gptSelectedUnit, "gptSelectedUnit");
 uint32_t gdwLastChatSendTick = 0; D2_GLOBAL_GUARD(gdwLastChatSendTick, "gdwLastChatSendTick");
 
 namespace D2Multi { namespace ComCallback {
@@ -439,9 +439,9 @@ static inline int GetUserSortRank(D2ChannelUserStrc * pUser) {
 // the Mac (002d71f4) expands it too.
 static D2_INLINE BOOL IsMaleClass(int nClass) {
     switch (nClass) {
-      case CLASS_AMAZON:
-      case CLASS_SORCERESS:
-      case CLASS_ASSASSIN:
+      case PLAYERCLASS_AMAZON:
+      case PLAYERCLASS_SORCERESS:
+      case PLAYERCLASS_ASSASSIN:
       case 9:
         return 0;
     }
@@ -830,7 +830,7 @@ void __fastcall FormatChatMessage(char * szText1, char * szText2, char * szForma
 
       if (pUserListNode) {
         uint32_t dwFlags = D2Win::Src::D2Comp::GetFlags(pUserListNode->pComposite);
-        if (Fog::BitBuffer::gadwBitMasks[6] & dwFlags || Fog::BitBuffer::gadwBitMasks[7] & dwFlags) {
+        if (Fog::BitBuffer::gdwBitMasks[6] & dwFlags || Fog::BitBuffer::gdwBitMasks[7] & dwFlags) {
           Storm::Source::SSTR::SStrCopy(szText2, D2Win::Src::D2Comp::GetTitlePrefix((uint32_t)pUserListNode->nCharClassId, (dwFlags >> 5 & 1) * 3 + (dwFlags >> 7 & 1) * 2 + (dwFlags >> 6 & 1), dwFlags >> 0xc & 1), 0x7fffffff);
         }
       }
@@ -862,7 +862,7 @@ namespace D2Multi { namespace ComCallback {
 
 // 1.14d mac: 002d66da
 BOOL __fastcall HandleGameListError(uint32_t dwCbArg1, uint32_t dwCbArg2, uint32_t dwParam1, char * szChannelName) {
-    pNetworkUnknown->pfnSendJoinChannel(szChannelName, 1, 0);
+    gptComInt->pfnSendJoinChannel(szChannelName, 1, 0);
     ChatDlg::ResetButtonsAndForms();
     return 1;
 }
@@ -905,7 +905,7 @@ void __stdcall ClearChannelUserList() {
 
     D2Win::Src::D2WinMain::SetControlVisible(gpLobbyForm0.pLobbyForm5, bVisible);
     D2Win::Src::D2WinMain::SetControlVisible(gpLobbyForm0.pLobbyForm0, bVisible);
-    if (!gpCurrentChatRoomContext || !bVisible) {
+    if (!gptSelectedUnit || !bVisible) {
       bVisible = 0;
     } else {
       bVisible = 1;
@@ -914,12 +914,12 @@ void __stdcall ClearChannelUserList() {
     D2Win::Src::D2WinMain::SetControlVisible(gpLobbyForm0.pLobbyForm1, bVisible);
     uint32_t dwFlags;
     dwFlags = 0;
-    if (gpCurrentChatRoomContext) {
-      if (gpCurrentChatRoomContext->pComposite) {
-        dwCompFlags = D2Win::Src::D2Comp::GetFlags(gpCurrentChatRoomContext->pComposite);
-        dwFlags = Fog::BitBuffer::gadwBitMasks[9] & dwCompFlags;
+    if (gptSelectedUnit) {
+      if (gptSelectedUnit->pComposite) {
+        dwCompFlags = D2Win::Src::D2Comp::GetFlags(gptSelectedUnit->pComposite);
+        dwFlags = Fog::BitBuffer::gdwBitMasks[9] & dwCompFlags;
       }
-      if (gpCurrentChatRoomContext && !dwFlags) {
+      if (gptSelectedUnit && !dwFlags) {
         bVisible = 1;
         goto set_squelch_buttons;
       }
@@ -928,7 +928,7 @@ void __stdcall ClearChannelUserList() {
     bVisible = 0;
     set_squelch_buttons:
     D2Win::Src::D2WinMain::SetControlVisible(gpLobbyForm0.pLobbyForm3, bVisible);
-    if (gpCurrentChatRoomContext && dwFlags) {
+    if (gptSelectedUnit && dwFlags) {
       D2Win::Src::D2WinMain::SetControlVisible(gpLobbyForm0.pLobbyForm4, 1);
       return;
     }
@@ -949,7 +949,7 @@ void __fastcall FormatWhisperFrom(uint16_t * wszText, int szSenderName) {
     wszConverted[0] = L'\0';
     wszConverted[1] = 0;
     wszConverted[2] = 0;
-    uint16_t* pStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9a);
+    uint16_t* pStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9a);
     D2Lang::Unicode::UNISYS::strcpy(wszBuffer, pStr);
     /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szFormatted, "%d", szSenderName);
     D2Lang::toUnicode(wszConverted, szFormatted, 2);
@@ -981,7 +981,7 @@ void __fastcall FormatWhisperTo(uint16_t * wszText, int szTargetName) {
     wszConverted[0] = L'\0';
     wszConverted[1] = 0;
     wszConverted[2] = 0;
-    uint16_t* pStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9a);
+    uint16_t* pStr = D2Lang::StrTable::strtable::StrGetStringByIndex(0xf9a);
     D2Lang::Unicode::UNISYS::strcpy(wszBuffer, pStr);
     /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szFormatted, "%d", szTargetName);
     D2Lang::toUnicode(wszConverted, szFormatted, 2);
@@ -1008,7 +1008,7 @@ void __fastcall FormatWhisperTo(uint16_t * wszText, int szTargetName) {
 BOOL __stdcall CheckGameJoinability() {
     D2BnBannerAdMsgStrc msgBuffer[12];
     int nMsgType;
-    int nResult = pNetworkUnknown->pfnDequeueMessage(&nMsgType, msgBuffer);
+    int nResult = gptComInt->pfnDequeueMessage(&nMsgType, msgBuffer);
     if (!nResult) {
       return 0;
     }
@@ -1080,7 +1080,7 @@ static void __stdcall sAppendChatWithUser(char * szUsername, char * szMessage, i
 }
 
 // Sets or clears bit nBit of dwState by bCondition, through the shared bit tables.
-#define COMCALLBACK_SET_STATE_BIT(dwState, nBit, bCondition) if (bCondition) dwState |= Fog::BitBuffer::gadwBitMasks[nBit]; else dwState &= Fog::BitBuffer::gadwInvBitMasks[nBit]
+#define COMCALLBACK_SET_STATE_BIT(dwState, nBit, bCondition) if (bCondition) dwState |= Fog::BitBuffer::gdwBitMasks[nBit]; else dwState &= Fog::BitBuffer::gdwInvBitMasks[nBit]
 
 // The progress tier of a channel user's character: 0 to 3 by its title level, on the expansion or classic scale.
 static inline int COMCALLBACK_GetTitleTier(D2ChannelUserStrc * pUser) {
@@ -1164,10 +1164,10 @@ void __stdcall UpdateChannelUserList() {
           COMCALLBACK_SET_STATE_BIT(dwState, 6, nTitleTier & 1);
           COMCALLBACK_SET_STATE_BIT(dwState, 7, nTitleTier & 2);
           if (nIndex & 1) {
-            dwState |= Fog::BitBuffer::gadwBitMasks[8];
+            dwState |= Fog::BitBuffer::gdwBitMasks[8];
           }
           COMCALLBACK_SET_STATE_BIT(dwState, 9, *(uint8_t*)&pUser->nStatusFlags & 0x20);
-          COMCALLBACK_SET_STATE_BIT(dwState, 10, pUser == gpCurrentChatRoomContext);
+          COMCALLBACK_SET_STATE_BIT(dwState, 10, pUser == gptSelectedUnit);
           nScreenY += 0x3c;
         } else {
           dwStatusFlags = pUser->nStatusFlags;
@@ -1188,7 +1188,7 @@ void __stdcall UpdateChannelUserList() {
           COMCALLBACK_SET_STATE_BIT(dwState, 6, nTitleTier & 1);
           COMCALLBACK_SET_STATE_BIT(dwState, 7, nTitleTier & 2);
           COMCALLBACK_SET_STATE_BIT(dwState, 9, dwStatusFlags & 0x20);
-          COMCALLBACK_SET_STATE_BIT(dwState, 10, pUser == gpCurrentChatRoomContext);
+          COMCALLBACK_SET_STATE_BIT(dwState, 10, pUser == gptSelectedUnit);
         }
         D2Win::Src::D2Comp::SetFlags(pUser->pComposite, dwState);
         nIndex++;
@@ -1216,15 +1216,15 @@ static void __stdcall sAddUserToChannelList(D2ChannelUserStrc * pChannelUser, ch
 // 1.14d mac: 002d51d3
 void __stdcall ClearChannelListView() {
     uint32_t dwFlags;
-    if (gpCurrentChatRoomContext) {
-      if (!gpCurrentChatRoomContext->pComposite) {
+    if (gptSelectedUnit) {
+      if (!gptSelectedUnit->pComposite) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x85a);
         exit(-1);
       }
 
-      dwFlags = D2Win::Src::D2Comp::GetFlags(gpCurrentChatRoomContext->pComposite);
-      D2Win::Src::D2Comp::SetFlags(gpCurrentChatRoomContext->pComposite, Fog::BitBuffer::gadwInvBitMasks[10] & dwFlags);
-      gpCurrentChatRoomContext = 0;
+      dwFlags = D2Win::Src::D2Comp::GetFlags(gptSelectedUnit->pComposite);
+      D2Win::Src::D2Comp::SetFlags(gptSelectedUnit->pComposite, Fog::BitBuffer::gdwInvBitMasks[10] & dwFlags);
+      gptSelectedUnit = 0;
       gnCurrentChannelContextId = -1;
     }
 
@@ -1288,7 +1288,7 @@ void __fastcall BroadcastChatMessage(char * szMessageBody) {
     uint32_t dwStatusFlags;
     D2ChannelUserStrc* pCurUser;
     char* pszScan;
-    Storm::Source::SSTR::SStrCopy(szUsername, (char*)pNetworkUnknown->pfnGetChannelNamePtr(), 0x7fffffff);
+    Storm::Source::SSTR::SStrCopy(szUsername, (char*)gptComInt->pfnGetChannelNamePtr(), 0x7fffffff);
     int dwStatusRank;
     dwStatusRank = 4;
     int32_t nChatColor;
@@ -1713,8 +1713,8 @@ BOOL __stdcall HandleUserListClick(D2ControlMsg * pnClickMsg) {
             }
 
             uint32_t dwCompFlags = D2Win::Src::D2Comp::GetFlags(pUser->pComposite);
-            D2Win::Src::D2Comp::SetFlags(pUser->pComposite, Fog::BitBuffer::gadwBitMasks[10] | dwCompFlags);
-            gpCurrentChatRoomContext = pUser;
+            D2Win::Src::D2Comp::SetFlags(pUser->pComposite, Fog::BitBuffer::gdwBitMasks[10] | dwCompFlags);
+            gptSelectedUnit = pUser;
             gnCurrentChannelContextId = nUserIndex;
             gbLastChatSendTickPadding = dwTick;
             ClearChannelUserList();
@@ -1732,11 +1732,11 @@ BOOL __stdcall HandleGameListError1(D2ControlMsg * pControlMsg) {
     ::IgnoreList* pIgnoreList;
     char szSquelchCommand[256];
     char szUsername[256];
-    if (!gpCurrentChatRoomContext) {
+    if (!gptSelectedUnit) {
       return 1;
     }
 
-    strcpy(szUsername, gpCurrentChatRoomContext->szUsername);
+    strcpy(szUsername, gptSelectedUnit->szUsername);
     DWORD dwTick = GetTickCount();
     if (!(dwTick >= gdwLastChatSendTick + 1000)) {
       return 1;
@@ -1750,15 +1750,15 @@ BOOL __stdcall HandleGameListError1(D2ControlMsg * pControlMsg) {
 
     sprintf(szSquelchCommand, "/squelch *%s", pchScan);
     ClearChannelListView();
-    BOOL nSendResult = pNetworkUnknown->pfnIsSocketConnected();
+    BOOL nSendResult = gptComInt->pfnIsSocketConnected();
     if (!nSendResult) {
       uint16_t* wszTitle;
-      wszTitle = D2Lang::StrTable::strtable::GetLocaleString(0x14e7);
+      wszTitle = D2Lang::StrTable::strtable::StrGetStringByIndex(0x14e7);
       ChatDlg::UIMenuDrawTitleOnCenterSmaller(wszTitle, OOG::DrawCallbackSetModeAndClearMsgLoop);
       return 0;
     }
 
-    pNetworkUnknown->pfnSendChatCommand((uint8_t*)szSquelchCommand);
+    gptComInt->pfnSendChatCommand((uint8_t*)szSquelchCommand);
     D2Win::Src::D2WinEditBox::SetTextWide(gpChatDlgInputEditBox, nullptr);
     pchScan = Storm::Source::SSTR::SStrChr(szUsername, '*');
     if (!pchScan || (pchScan++ , *pchScan == '\0')) {
@@ -1778,11 +1778,11 @@ BOOL __stdcall HandleGameListError1(D2ControlMsg * pControlMsg) {
 BOOL __stdcall HandleGameListError2(D2ControlMsg * pControlMsg) {
     uint8_t szSquelchCommand[256];
     char szUsername[256];
-    if (!gpCurrentChatRoomContext) {
+    if (!gptSelectedUnit) {
       return 1;
     }
 
-    strcpy(szUsername, gpCurrentChatRoomContext->szUsername);
+    strcpy(szUsername, gptSelectedUnit->szUsername);
     DWORD dwTick = GetTickCount();
     if (!(dwTick >= gdwLastChatSendTick + 1000)) {
       return 1;
@@ -1796,15 +1796,15 @@ BOOL __stdcall HandleGameListError2(D2ControlMsg * pControlMsg) {
 
     sprintf((char*)szSquelchCommand, "/unsquelch *%s", pchScan);
     ClearChannelListView();
-    BOOL nSendResult = pNetworkUnknown->pfnIsSocketConnected();
+    BOOL nSendResult = gptComInt->pfnIsSocketConnected();
     if (!nSendResult) {
       uint16_t* wszTitle;
-      wszTitle = D2Lang::StrTable::strtable::GetLocaleString(0x14e7);
+      wszTitle = D2Lang::StrTable::strtable::StrGetStringByIndex(0x14e7);
       ChatDlg::UIMenuDrawTitleOnCenterSmaller(wszTitle, OOG::DrawCallbackSetModeAndClearMsgLoop);
       return 0;
     }
 
-    pNetworkUnknown->pfnSendChatCommand(szSquelchCommand);
+    gptComInt->pfnSendChatCommand(szSquelchCommand);
     D2Win::Src::D2WinEditBox::SetTextWide(gpChatDlgInputEditBox, nullptr);
     ::IgnoreList* pIgnoreList = D2Common::Chat::Ignorelist::GetIgnorelist();
     pIgnoreList->RemoveByPattern(szUsername);
@@ -1963,7 +1963,7 @@ void __stdcall RemoveChannelUser(char * szUsername) {
       } else {
         gpChannelUserListHead = pUser->pNext;
       }
-      if (gpCurrentChatRoomContext == pUser) {
+      if (gptSelectedUnit == pUser) {
         ClearChannelListView();
       }
 

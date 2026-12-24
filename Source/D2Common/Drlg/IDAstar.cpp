@@ -9,6 +9,7 @@
 #include "Source/D2Common/Path/Path.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
+#include "Source/D2Headers/D2OriginalLimits.h"
 static_assert(sizeof(void*) != 4 || sizeof(D2DrlgPathNodeStrc) == 0x38, "D2DrlgPathNodeStrc is 0x38 bytes on x86");
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
@@ -252,7 +253,7 @@ static D2DrlgRoomAStarNodeStrc * __stdcall sAStarExpandNode(int32_t nMaxCost, D2
       tNeighbor.nX = pCurNode->tCoord.nX + gnDrlgMemoryMax[pCurNode->nDirection * 2 + 0x20];
       tNeighbor.nY = pCurNode->tCoord.nY + gnDrlgMemoryMax[pCurNode->nDirection * 2 + 0x21];
       int32_t* pCellCost = &pAStarCtx->aGridCells[tNeighbor.nX + pAStarCtx->nGridOffsetX + pAStarCtx->nGridStride * (tNeighbor.nY + pAStarCtx->nGridOffsetY)];
-      if (!*pCellCost && Collision::CheckCollisionBlockPlayerType(pPathTypeArg->pRoom, tNeighbor.nX, tNeighbor.nY, pPathTypeArg->nCollisionPattern, pPathTypeArg->nCollisionMask)) {
+      if (!*pCellCost && Collision::CheckCollisionBlockPlayerType(pPathTypeArg->hRoomStart, tNeighbor.nX, tNeighbor.nY, pPathTypeArg->nCollisionPattern, pPathTypeArg->nCollisionMask)) {
         *pCellCost = 1;
       } else {
         const short nStepCost = (pCurNode->tCoord.nX == tNeighbor.nX || pCurNode->tCoord.nY == tNeighbor.nY) ? 2 : 3;
@@ -316,7 +317,7 @@ static D2DrlgRoomAStarNodeStrc * __stdcall sAStarExpandNode(int32_t nMaxCost, D2
 
 // Extracts a path from an A* search result by walking parent pointers from the destination node back to the source. Stores the packed coordinates as waypoints (up to 77). Returns the number of waypoints.
 static int32_t sExtractPathFromResult(D2PathTypeArg * nPathCtx, D2DrlgRoomAStarNodeStrc * nCurNode) {
-    D2PathPointStrc* pPathPoints = nPathCtx->pDynamicPath->PathPoints;
+    D2PathPointStrc* pPathPoints = nPathCtx->ptPath->PathPoints;
     D2PathPointStrc aPathPoints[78];
     int nPointCount = 0;
     int nPrevDeltaX = -2;
@@ -346,17 +347,17 @@ static int32_t sExtractPathFromResult(D2PathTypeArg * nPathCtx, D2DrlgRoomAStarN
 
 // Top-level A* pathfinding function for PathTypeFunc_00. Initializes the search grid, computes initial heuristic, then iteratively expands the search with increasing cost limits. Extracts and returns the found path length (0 if no path found).
 int32_t __thiscall FindPathAStar(D2DrlgRoomCoordsStrc * pRoomCoords, D2PathTypeArg * pPathTypeArg) {
-    if (pRoomCoords->dwXSize * pRoomCoords->dwYSize > 50000) {
+    if (pRoomCoords->nSizeGameX * pRoomCoords->nSizeGameY > MAXPROOM) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x171);
       exit(-1);
     }
 
     D2DrlgAStarContextStrc sAStarCtx;
-    memset(sAStarCtx.aGridCells, 0, (pRoomCoords->dwXSize + 6) * (pRoomCoords->dwYSize + 6) * sizeof(int32_t));
-    sAStarCtx.nMinX = (uint16_t)pRoomCoords->dwXStart;
-    sAStarCtx.nMinY = (uint16_t)pRoomCoords->dwYStart;
-    sAStarCtx.nWidth = (uint16_t)pRoomCoords->dwXSize;
-    sAStarCtx.nHeight = (uint16_t)pRoomCoords->dwYSize;
+    memset(sAStarCtx.aGridCells, 0, (pRoomCoords->nSizeGameX + 6) * (pRoomCoords->nSizeGameY + 6) * sizeof(int32_t));
+    sAStarCtx.nMinX = (uint16_t)pRoomCoords->nBackCornerGameX;
+    sAStarCtx.nMinY = (uint16_t)pRoomCoords->nBackCornerGameY;
+    sAStarCtx.nWidth = (uint16_t)pRoomCoords->nSizeGameX;
+    sAStarCtx.nHeight = (uint16_t)pRoomCoords->nSizeGameY;
     sAStarCtx.nMaxX = sAStarCtx.nMinX + sAStarCtx.nWidth;
     sAStarCtx.nMaxY = sAStarCtx.nMinY + sAStarCtx.nHeight;
     sAStarCtx.nGridStride = sAStarCtx.nWidth + 6;
@@ -365,7 +366,7 @@ int32_t __thiscall FindPathAStar(D2DrlgRoomCoordsStrc * pRoomCoords, D2PathTypeA
     sAStarCtx.bRandomizeDirection = FALSE;
     if (pPathTypeArg->ePathType == 0x10) {
       sAStarCtx.bRandomizeDirection = TRUE;
-      sAStarCtx.pSeed = &pPathTypeArg->pDynamicPath->pOwner->sSeed;
+      sAStarCtx.pSeed = &pPathTypeArg->ptPath->hUnit->sSeed;
     }
 
     // codegen-chosen: the two points copied as points first, then read packed; the copies give VC8 the original's schedule for the context setup

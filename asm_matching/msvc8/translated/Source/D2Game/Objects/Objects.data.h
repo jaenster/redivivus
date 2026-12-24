@@ -16,9 +16,9 @@
 // Forward declarations
 struct D2DrlgRoomCoordsStrc;
 struct D2ObjectPopulateEntryStrc;
-struct D2RoomStrc;
+struct ROOM;
 struct SGAMEDATA;
-typedef int32_t (__fastcall *D2ObjectPopulateFn)(::SGAMEDATA * pGame, D2RoomStrc * pRoom, D2DrlgRoomCoordsStrc * pRoomCoords);
+typedef int32_t (__fastcall *D2ObjectPopulateFn)(::SGAMEDATA * pGame, ROOM * pRoom, D2DrlgRoomCoordsStrc * pRoomCoords);
 
 extern uint8_t gbObjectInitTableSetup;
 extern int gaObjectSpawnOffsetGroup0[50];

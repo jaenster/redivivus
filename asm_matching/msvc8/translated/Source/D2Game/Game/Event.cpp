@@ -14,6 +14,7 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Game/Game/Event.data.h"
 #include "Source/D2Headers/D2UnitAccess.h"
+#include "Source/D2Headers/D2OriginalLimits.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -36,36 +37,36 @@ static_assert(sizeof(void*) != 4 || sizeof(::D2TimerQueueStrc) == 0xa20, "D2_NEW
 
 #ifndef RECON_FPTD_fpTimerFunctionUnit
 #define RECON_FPTD_fpTimerFunctionUnit
-typedef BOOL (__fastcall *fpTimerFunctionUnit)(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2TimerTypeDWORD eTimerType, int32_t nArg1, int32_t nArg2);
+typedef BOOL (__fastcall *fpTimerFunctionUnit)(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2TimerTypeDWORD eTimerType, int32_t nArg1, int32_t nArg2);
 #endif
 
 namespace D2Game { namespace GAME { namespace Event { namespace Dispatch {
-int aTimerIndexUnitTypeLookupTable[6] = { 0x0, 0x1, 0x3, 0x2, 0x4, -0x1 }; D2_GLOBAL_GUARD(aTimerIndexUnitTypeLookupTable, "D2Game::GAME::Event::Dispatch::aTimerIndexUnitTypeLookupTable");
+int sgcpnTypeToListLookup[6] = { 0x0, 0x1, 0x3, 0x2, 0x4, EVENT_LIST_NONE }; D2_GLOBAL_GUARD(sgcpnTypeToListLookup, "D2Game::GAME::Event::Dispatch::sgcpnTypeToListLookup");
 }}}} // namespace D2Game::GAME::Event::Dispatch
 
 namespace D2Game { namespace GAME { namespace Event {
 
 static D2_INLINE D2TimerQueueStrc * GetTimerQueue(::SGAMEDATA * pGame) {
-    return pGame->pTimerQueue;
+    return pGame->hEvents;
 }
 
-static D2_INLINE D2TimerStrc * * GetTimerListBucket(eD2UnitType eUnitType, int32_t nFrame, ::SGAMEDATA * pGame) {
-    const int nTypeIndex = Dispatch::aTimerIndexUnitTypeLookupTable[eUnitType];
-    D2TimerQueueStrc* pTimerQueue = pGame->pTimerQueue;
+static D2_INLINE D2TimerStrc * * GetTimerListBucket(UNIT_TYPE eUnitType, int32_t nFrame, ::SGAMEDATA * pGame) {
+    const int nUnitTypeIndex = Dispatch::sgcpnTypeToListLookup[eUnitType];
+    D2TimerQueueStrc* pTimerQueue = pGame->hEvents;
     if (nFrame == -1) {
-      return &pTimerQueue->pTimerListByType[nTypeIndex];
+      return &pTimerQueue->pTimerListByType[nUnitTypeIndex];
     }
 
-    return &pTimerQueue->pActiveTimersByType[nTypeIndex][nFrame % 64];
+    return &pTimerQueue->pActiveTimersByType[nUnitTypeIndex][nFrame % 64];
 }
 
-static D2_INLINE D2TimerStrc * * __stdcall sGetDispatchBucketForFrame(eD2UnitType eUnitType, uint32_t nUnitGUID, ::SGAMEDATA * pGame) {
+static D2_INLINE D2TimerStrc * * __stdcall sGetDispatchBucketForFrame(UNIT_TYPE eUnitType, uint32_t nUnitGUID, ::SGAMEDATA * pGame) {
     if (nUnitGUID == -1) {
       return nullptr;
     }
 
     uint32_t nBucketIndex = (int)nUnitGUID % 64;
-    return pGame->pTimerQueue->pDispatchedTimersByType[Dispatch::aTimerIndexUnitTypeLookupTable[eUnitType]] + nBucketIndex;
+    return pGame->hEvents->pDispatchedTimersByType[Dispatch::sgcpnTypeToListLookup[eUnitType]] + nBucketIndex;
 }
 
 // Allocates a timer pool containing 600 D2TimerStrc slots linked as a free list. Pool size is 0x7088 bytes (600 * 48 bytes per timer + header). Multiple pools are chained together via pNextList when capacity is exhausted. Returns the first available timer from pFirstList.
@@ -130,7 +131,7 @@ static inline void ReturnTimerToPool(D2TimerQueueStrc * pTimerQueue, D2TimerStrc
     pTimer->pNextTimerList = pPool->pFirstList;
     pTimer->pPrevTimerList = nullptr;
     pPool->pFirstList = pTimer;
-    pTimer->nFlags = 2;
+    pTimer->nFlags = EVENT_UNREGISTERED_FLAG;
 }
 
 // Recycles a timer back to the free pool. Unlinks the timer from three data structures: unit timer list (pNextTimerOnUnit chain), dispatch bucket (pActiveTimersByType[nFrame & 0x3F]), and immediate list (pTimerListByType). Sets flag 0x8 if timer is currently executing (defer removal), otherwise immediately returns to pFirstList free pool.
@@ -173,11 +174,11 @@ static void sRemoveAndRecycleTimer(D2TimerStrc * pTimer, ::SGAMEDATA * pGame) {
 
 // Allocates a timer and attaches it to a unit's timer linked list. Calls sGetTimerOrAllocNew to obtain a recycled timer, links it via pNextTimerOnUnit (head insertion), and copies the unit's GUID and type to the timer structure. Returns the allocated D2TimerStrc ready for configuration.
 // 1.14d mac: 001abb32
-static D2TimerStrc * sAllocTimerToUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    struct D2TimerQueueStrc* t2_c0 = pGame->pTimerQueue;
+static D2TimerStrc * sAllocTimerToUnit(::SGAMEDATA * pGame, ::UNIT * pUnit) {
+    struct D2TimerQueueStrc* t2_c0 = pGame->hEvents;
     D2TimerStrc* pTimer = sGetTimerOrAllocNew(pGame, t2_c0);
     pTimer->pUnit = pUnit;
-    D2TimerStrc* pExistingHead = UNIT::SUnit::GetTimerList(pUnit);
+    D2TimerStrc* pExistingHead = UNIT::SUnit::UnitGetEventList(pUnit);
     pTimer->pNextTimerOnUnit = pExistingHead;
     if (pExistingHead) {
       pExistingHead->pPrevTimerOnUnit = pTimer;
@@ -185,7 +186,7 @@ static D2TimerStrc * sAllocTimerToUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit) 
 
     pTimer->pPrevTimerOnUnit = 0;
     UNIT::SUnit::SetTimerListIfUnitExists(pUnit, pTimer);
-    eD2UnitType eUnitType = UNIT_COUNT;
+    UNIT_TYPE eUnitType = NUM_UNITTYPE;
     if (pUnit) {
       eUnitType = UnitGetType(pUnit);
     }
@@ -198,20 +199,20 @@ static D2TimerStrc * sAllocTimerToUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit) 
       nUnitGUID = UnitGetId(pUnit);
     }
 
-    pTimer->nFlags &= 0xfffd;
+    pTimer->nFlags &= ~EVENT_UNREGISTERED_FLAG;
     pTimer->nUnitGUID = nUnitGUID;
     return pTimer;
 }
 
-// Walks pUnit's timer list (UNIT::SUnit::GetTimerList, then pNextTimerOnUnit) and
+// Walks pUnit's timer list (UNIT::SUnit::UnitGetEventList, then pNextTimerOnUnit) and
 // removes and recycles (sRemoveAndRecycleTimer) every timer whose nTimerType equals
 // nTimerType and, when nArg1 != 0, whose nArg1 (D2TimerStrc+0x14) equals nArg1. It fires
 // nothing; callers that want an immediate run call TriggerImmediate afterwards.
 // The 00540e73-00540e8c loop only calls sRemoveAndRecycleTimer.
 // 1.14d mac: 001aad10
-void __fastcall RemoveUnitTimersByType(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2TimerTypeDWORD nTimerType, int32_t nArg1) {
+void __fastcall RemoveUnitTimersByType(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2TimerTypeDWORD nTimerType, int32_t nArg1) {
     D2TimerStrc* pTimer;
-    D2TimerStrc* pNextTimer = UNIT::SUnit::GetTimerList(pUnit);
+    D2TimerStrc* pNextTimer = UNIT::SUnit::UnitGetEventList(pUnit);
     while (pTimer = pNextTimer) {
       pNextTimer = pTimer->pNextTimerOnUnit;
       if (pTimer->nTimerType == nTimerType && (!nArg1 || pTimer->nArg1 == nArg1)) {
@@ -222,9 +223,9 @@ void __fastcall RemoveUnitTimersByType(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
 
 // Removes timers matching both eTimerType and fpTimerFunction from a unit's timer list. Used for custom callback cleanup when a specific timer/callback pair needs cancellation (e.g., map reveal timer removal). Walks pNextTimerOnUnit and calls sRemoveAndRecycleTimer on matches.
 // 1.14d mac: 001aae97
-void __fastcall RemoveCustomTimer(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2TimerTypeDWORD eTimerType, fpTimerFunctionUnit nfpTimerFunction) {
+void __fastcall RemoveCustomTimer(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2TimerTypeDWORD eTimerType, fpTimerFunctionUnit nfpTimerFunction) {
     D2TimerStrc* pTimerList;
-    D2TimerStrc* pTimerListTemp2 = UNIT::SUnit::GetTimerList(pUnit);
+    D2TimerStrc* pTimerListTemp2 = UNIT::SUnit::UnitGetEventList(pUnit);
     while (pTimerList = pTimerListTemp2) {
       pTimerListTemp2 = pTimerList->pNextTimerOnUnit;
       if (pTimerList->nTimerType == eTimerType && nfpTimerFunction == pTimerList->nfpTimerFunction) {
@@ -235,8 +236,8 @@ void __fastcall RemoveCustomTimer(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Ti
 
 // Removes all timers from a unit's timer list by walking pNextTimerOnUnit chain and calling sRemoveAndRecycleTimer on each. Clears pUnit reference and resets the unit's timer list head to NULL. Called when a unit dies or is freed.
 // 1.14d mac: 001aaede
-void __fastcall FreeAllTimersForUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    D2TimerStrc* pTimerList = UNIT::SUnit::GetTimerList(pUnit);
+void __fastcall FreeAllTimersForUnit(::SGAMEDATA * pGame, ::UNIT * pUnit) {
+    D2TimerStrc* pTimerList = UNIT::SUnit::UnitGetEventList(pUnit);
     while (pTimerList) {
       D2TimerStrc* pNextTimerList;
       pNextTimerList = pTimerList->pNextTimerOnUnit;
@@ -250,8 +251,8 @@ void __fastcall FreeAllTimersForUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 
 // Wrapper around FreeAllTimersForUnit that checks if the unit has any timers before clearing. Ensures the unit's timer list is set to NULL regardless of whether timers existed. Called during unit initialization to ensure clean state.
 // 1.14d mac: 001aaf2f
-void __fastcall ClearTimerList(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    D2TimerStrc* pTimerListHead = UNIT::SUnit::GetTimerList(pUnit);
+void __fastcall ClearTimerList(::SGAMEDATA * pGame, ::UNIT * pUnit) {
+    D2TimerStrc* pTimerListHead = UNIT::SUnit::UnitGetEventList(pUnit);
     if (pTimerListHead) {
       FreeAllTimersForUnit(pGame, pUnit);
     }
@@ -267,7 +268,7 @@ void __fastcall ClearTimerList(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 // PlayerCancelMapReveal @ 00554570 ends in RET 0xc, and DefaultCallback is
 // already declared with those five.
 // fpTimerFunction (two parameters) is still correct for the OTHER population -
-// Object::pTimerMethods and Item::pTimerMethods are called at 00586b19 and 00562de9 with
+// the scpfnEventFunctions tables of objects and items are called at 00586b19 and 00562de9 with
 // MOV EDX / MOV ECX and NO pushes. One typedef was covering both records; do not merge
 // them again.
 // 1.14d mac: 001ab370
@@ -500,7 +501,7 @@ static void __stdcall sDispatchItemTimers(D2TimerQueueStrc * pTimerQueue, ::SGAM
 // @sourcefile .\GAME\Event.cpp
 // 1.14d mac: 001aaf6a
 void __fastcall FreeTimerQueue(::SGAMEDATA * pGame) {
-    D2TimerQueueStrc* pMemoryToFree = pGame->pTimerQueue;
+    D2TimerQueueStrc* pMemoryToFree = pGame->hEvents;
     if (!pMemoryToFree) {
       return;
     }
@@ -514,7 +515,7 @@ void __fastcall FreeTimerQueue(::SGAMEDATA * pGame) {
     }
 
     D2_FREE_POOL_AT(pGame->pMemoryPool, pMemoryToFree, ".\\GAME\\Event.cpp", 0x317);
-    pGame->pTimerQueue = 0;
+    pGame->hEvents = 0;
 }
 
 // Initializes the event/timer system for a new game. Frees any existing timer queue, allocates D2TimerQueueStrc (0xA20 = 5 unit types * 64 frame buckets * 4 bytes + metadata), allocates first 600-timer pool, and sets pGame->pTimerQueue. Called by CreateBattleNetGame and CreateSingleplayerGame.
@@ -522,7 +523,7 @@ void __fastcall FreeTimerQueue(::SGAMEDATA * pGame) {
 // 1.14d mac: 001ab00f
 void __fastcall AllocTimerQueue(::SGAMEDATA * pGame) {
     D2TimerListStrc* pFirstTimerPool;
-    if (pGame->pTimerQueue) {
+    if (pGame->hEvents) {
       FreeTimerQueue(pGame);
     }
 
@@ -530,14 +531,14 @@ void __fastcall AllocTimerQueue(::SGAMEDATA * pGame) {
     memset(pNewQueue, 0, sizeof(*pNewQueue));
     D2TimerListStrc* pTimerPool = sAllocTimerPool(pGame);
     pNewQueue->pTimerList = pTimerPool;
-    pGame->pTimerQueue = pNewQueue;
+    pGame->hEvents = pNewQueue;
 }
 
 // Main timer dispatch loop called every game frame at 25 FPS. Iterates all 5 unit types (missile→player→monster→object→item) and processes both immediate timers (pTimerListByType) and frame-scheduled timers (pActiveTimersByType bucket hash). Each unit type calls its type-specific dispatcher which invokes default callbacks or custom fpTimerFunction handlers.
 // 1.14d mac: 001ab110
 void __fastcall DispatchAllTimers(::SGAMEDATA * pGame) {
     uint32_t nFrameBucket = pGame->dwGameFrame % 64;
-    D2TimerQueueStrc* pTimerQueue = pGame->pTimerQueue;
+    D2TimerQueueStrc* pTimerQueue = pGame->hEvents;
     pTimerQueue->nIndex = nFrameBucket;
     sDispatchMissileTimers(pTimerQueue, pGame, pTimerQueue->pTimerListByType[2], 0);
     sDispatchMissileTimers(pTimerQueue, pGame, pTimerQueue->pActiveTimersByType[2][pTimerQueue->nIndex], 1);
@@ -553,8 +554,8 @@ void __fastcall DispatchAllTimers(::SGAMEDATA * pGame) {
 
 // Checks if a timer of the specified type already exists on a unit. Walks the unit's timer linked list (pNextTimerOnUnit) and returns the earliest scheduled frame number if a matching timer type is found, 0 if not found. Used to prevent duplicate timers on units.
 // 1.14d mac: 001ab866
-uint32_t __fastcall GetTimerFrame(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2TimerTypeDWORD eTimerType) {
-    D2TimerStrc* pTimer = UNIT::SUnit::GetTimerList(pUnit);
+uint32_t __fastcall GetTimerFrame(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2TimerTypeDWORD eTimerType) {
+    D2TimerStrc* pTimer = UNIT::SUnit::UnitGetEventList(pUnit);
     int nBestFrame = 0;
     while (pTimer) {
       D2TimerStrc* pNextTimer = pTimer->pNextTimerOnUnit; // steer-ok: the original reads the next link before the timer type and frame
@@ -571,12 +572,12 @@ uint32_t __fastcall GetTimerFrame(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Ti
     return nBestFrame;
 }
 
-// Internal core function that allocates and enqueues a timer for immediate execution (nFrame=-1). Validates nTimerType < 15, allocates via sAllocTimerToUnit, sets flag 0x4, stores callback/args, then inserts at head of pTimerListByType bucket using aTimerIndexUnitTypeLookupTable to map unit type to bucket index.
+// Internal core function that allocates and enqueues a timer for immediate execution (nFrame=-1). Validates nTimerType < 15, allocates via sAllocTimerToUnit, sets flag 0x4, stores callback/args, then inserts at head of pTimerListByType bucket using sgcpnTypeToListLookup to map unit type to bucket index.
 // @sourcefile .\GAME\Event.cpp
 // 1.14d mac: 001aba72
-static void __stdcall sTriggerTimerInternal(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nTimerType, fpTimerFunctionUnit nfpTimerFunction, int32_t nArg1, int32_t nArg2) {
-    eD2UnitType eUnitType;
-    if (nTimerType >= 0xf) {
+static void __stdcall sTriggerTimerInternal(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nTimerType, fpTimerFunctionUnit nfpTimerFunction, int32_t nArg1, int32_t nArg2) {
+    UNIT_TYPE eUnitType;
+    if (nTimerType >= NUM_EVENTS) {
       return;
     }
 
@@ -588,22 +589,22 @@ static void __stdcall sTriggerTimerInternal(::SGAMEDATA * pGame, D2UnitStrc * pU
     pNewTimer->nArg2 = nArg2;
     pNewTimer->nfpTimerFunction = nfpTimerFunction;
     if (!pUnit) {
-      eUnitType = UNIT_COUNT;
+      eUnitType = NUM_UNITTYPE;
     } else {
       eUnitType = UnitGetType(pUnit);
     }
 
-    LinkTimerAtHead(pGame->pTimerQueue->pTimerListByType + Dispatch::aTimerIndexUnitTypeLookupTable[eUnitType], pNewTimer);
+    LinkTimerAtHead(pGame->hEvents->pTimerListByType + Dispatch::sgcpnTypeToListLookup[eUnitType], pNewTimer);
 }
 
 // Triggers a timer for immediate execution without going through the scheduler. Calls sTriggerTimerInternal with NULL fpFunction (use default callback), nTimerType < 15 enforced. Used when animation ends or mode changes need instant callback invocation.
 // 1.14d mac: 001aba40
-void __fastcall TriggerImmediate(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2TimerTypeDWORD nTimerType, int32_t nArg1, int32_t nArg2) {
+void __fastcall TriggerImmediate(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2TimerTypeDWORD nTimerType, int32_t nArg1, int32_t nArg2) {
     sTriggerTimerInternal(pGame, pUnit, nTimerType, nullptr, nArg1, nArg2);
 }
 
 // Triggers an immediate timer with a custom callback function. Calls sTriggerTimerInternal with the supplied fpTimerFunction. Unused in the codebase (0 call sites), but provided as API symmetry with TriggerImmediate.
-void __fastcall TriggerWithCallback(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2TimerTypeDWORD nTimerType, fpTimerFunctionUnit pfnTimer, int32_t nArg1, int32_t nArg2) {
+void __fastcall TriggerWithCallback(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2TimerTypeDWORD nTimerType, fpTimerFunctionUnit pfnTimer, int32_t nArg1, int32_t nArg2) {
     sTriggerTimerInternal(pGame, pUnit, nTimerType, pfnTimer, nArg1, nArg2);
 }
 
@@ -612,14 +613,14 @@ void __fastcall TriggerWithCallback(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2
 // dwGameFrame+1 when not in the future; for a player in STATE 0x36 and eTimerType 2 it first calls
 // SetUninterruptableState(pUnit,0). It allocates a timer (sAllocTimerToUnit), stores
 // eTimerType/nFrame/fpFunction/nArg1/nArg2 (+0x0/+0x4/+0x2C/+0x14/+0x18), links it at the head of
-// pTimerQueue->pDispatchedTimersByType[idx][nFrame & 0x3F] (idx = aTimerIndexUnitTypeLookupTable[unit type])
+// pTimerQueue->pDispatchedTimersByType[idx][nFrame & 0x3F] (idx = sgcpnTypeToListLookup[unit type])
 // and makes it the pActiveTimersByType[idx][nFrame & 0x3F] head if that bucket is empty.
 // Called by SetEvent and SetEventMapReveal.
 // 1.14d mac: 001ab8f2
-static void __stdcall sSetEventInternal(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2TimerTypeDWORD eTimerType, int32_t nFrame, fpTimerFunctionUnit fpFunction, int32_t nArg1, int32_t nArg2) {
+static void __stdcall sSetEventInternal(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2TimerTypeDWORD eTimerType, int32_t nFrame, fpTimerFunctionUnit fpFunction, int32_t nArg1, int32_t nArg2) {
     D2TimerStrc** ppDispatchBucket;
     uint32_t nFrameBucket;
-    if ((int)eTimerType >= 0xf) {
+    if ((int)eTimerType >= (int)NUM_EVENTS) {
       return;
     }
     if (nFrame == -1) {
@@ -631,7 +632,7 @@ static void __stdcall sSetEventInternal(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
     }
     if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && eTimerType == UNITEVENTCALLBACK_AITHINK) {
       BOOL eState;
-      eState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_uninterruptable);
+      eState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_UNINTERRUPTABLE);
       if (eState) {
         UNIT::SUnit::SetUninterruptableState(pUnit, 0);
       }
@@ -647,7 +648,7 @@ static void __stdcall sSetEventInternal(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
       ppDispatchBucket = 0;
     } else {
       nFrameBucket = nFrame % 64;
-      ppDispatchBucket = pGame->pTimerQueue->pDispatchedTimersByType[Dispatch::aTimerIndexUnitTypeLookupTable[pNewTimer->eUnitType]] + nFrameBucket;
+      ppDispatchBucket = pGame->hEvents->pDispatchedTimersByType[Dispatch::sgcpnTypeToListLookup[pNewTimer->eUnitType]] + nFrameBucket;
     }
 
     pNewTimer->pNextTimerList = 0;
@@ -668,13 +669,13 @@ static void __stdcall sSetEventInternal(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
 
 // Public API for scheduling a delayed timer. Calculates absolute frame number (dwGameFrame + nDelay), calls SetEventInternal with NULL fpFunction (use type's default callback). Most heavily used timer entry point (265+ call sites). Used for skill durations, regen ticks, mode transitions, etc.
 // 1.14d mac: 001ab8b9 D2Game::GAME::Event::SetEvent
-void __fastcall SetEvent(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int eTimerType, int nDelay, int32_t nArg1, int32_t nArg2) {
+void __fastcall SetEvent(::SGAMEDATA * pGame, ::UNIT * pUnit, int eTimerType, int nDelay, int32_t nArg1, int32_t nArg2) {
     sSetEventInternal(pGame, pUnit, eTimerType, nDelay, nullptr, nArg1, nArg2);
 }
 
 // Specialized variant of SetEvent that accepts a custom fpTimerFunction callback. Used for map reveal timer which needs a specific callback (PlayerCancelMapReveal). Calls SetEventInternal with non-NULL fpFunction, overriding the default type dispatcher.
 // 1.14d mac: 001abafa
-void __fastcall SetEventMapReveal(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2TimerTypeDWORD eTimerType, int32_t nFrame, fpTimerFunctionUnit fpFunction, int32_t nArg1, int32_t nArg2) {
+void __fastcall SetEventMapReveal(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2TimerTypeDWORD eTimerType, int32_t nFrame, fpTimerFunctionUnit fpFunction, int32_t nArg1, int32_t nArg2) {
     sSetEventInternal(pGame, pUnit, eTimerType, nFrame, fpFunction, nArg1, nArg2);
 }
 

@@ -10,8 +10,11 @@
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
 
-static D2ShrinesTxt * pTxtShrines = 0; D2_STATIC_GUARD(pTxtShrines, "pTxtShrines");
-static int nTxtShrinesSize = 0; D2_STATIC_GUARD(nTxtShrinesSize, "nTxtShrinesSize");
+struct D2ShrineDataTableStrc {
+    D2ShrinesTxt * pTxtShrines;
+    int nShrineCount;
+};
+static D2ShrineDataTableStrc sgtShrineDataTable = {}; D2_STATIC_GUARD(sgtShrineDataTable, "sgtShrineDataTable");
 namespace D2Common::DATATBLS::ObjectTbls {
 D2ObjectsTxt * sgpTxtObjects = 0; D2_GLOBAL_GUARD(sgpTxtObjects, "D2Common::DATATBLS::ObjectTbls::sgpTxtObjects");
 int nTxtObjectsSize = 0; D2_GLOBAL_GUARD(nTxtObjectsSize, "D2Common::DATATBLS::ObjectTbls::nTxtObjectsSize");
@@ -208,17 +211,17 @@ void __fastcall AllocTxtObjects(D2PoolManagerStrc * pMemory) {
 }
 
 // 1.14d mac: 0014ac81
-D2ObjectsTxt * __stdcall ObjectsGetLine(int32_t nClassId) {
-    if (!(nClassId < nTxtObjectsSize)) {
+D2ObjectsTxt * __stdcall ObjectsGetLine(int32_t nIndex) {
+    if (!(nIndex < nTxtObjectsSize)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdd);
       exit(-1);
     }
-    if (!(nClassId >= 0)) {
+    if (!(nIndex >= 0)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xde);
       exit(-1);
     }
 
-    return sgpTxtObjects + nClassId;
+    return sgpTxtObjects + nIndex;
 }
 
 // 1.14d mac: 0014acef
@@ -280,7 +283,7 @@ D2ObjGroupTxt * __stdcall GetObjGroupTxtRecord(int32_t nIndex) {
     return nullptr;
 }
 
-// Initialises and compiles the shrines.txt binary table into sgtDataTable. Declares an 11-entry D2BinFieldInputStrc descriptor array mapping shrines columns (Code, Arg0, Arg1, Duration in frames, reset time in minutes, rarity, view name, niftyphrase, effectclass, LevelMin) to their offsets within D2ShrinesTxt (row size 0xB8), then calls CompileTxt to parse and store the result in pTxtShrines/nTxtShrinesSize.
+// Initialises and compiles the shrines.txt binary table into sgtDataTables. Declares an 11-entry D2BinFieldInputStrc descriptor array mapping shrines columns (Code, Arg0, Arg1, Duration in frames, reset time in minutes, rarity, view name, niftyphrase, effectclass, LevelMin) to their offsets within D2ShrinesTxt (row size 0xB8), then calls CompileTxt to parse and store the result in sgtShrineDataTable.pTxtShrines/sgtShrineDataTable.nShrineCount.
 // 1.14d mac: 0014adfd
 void __fastcall AllocTxtShrines(D2PoolManagerStrc * pMemory) {
     D2BinFieldInputStrc shrines[11] = {
@@ -296,33 +299,33 @@ void __fastcall AllocTxtShrines(D2PoolManagerStrc * pMemory) {
       {"LevelMin", FIELDTYPE_INT, 0, 0xb4, 0},
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
-    pTxtShrines = (D2ShrinesTxt*)DataTbls::CompileTxt(pMemory, "shrines", shrines, &nTxtShrinesSize, 0xb8);
+    sgtShrineDataTable.pTxtShrines = (D2ShrinesTxt*)DataTbls::CompileTxt(pMemory, "shrines", shrines, &sgtShrineDataTable.nShrineCount, 0xb8);
 }
 
 // 1.14d mac: 0014ae82
-D2ShrinesTxt * __stdcall ShrinesGetLine(int32_t nShrineId) {
-    if (!(nShrineId < nTxtShrinesSize)) {
+D2ShrinesTxt * __stdcall ShrinesGetLine(int32_t nIndex) {
+    if (!(nIndex < sgtShrineDataTable.nShrineCount)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x15f);
       exit(-1);
     }
-    if (!(nShrineId >= 0)) {
+    if (!(nIndex >= 0)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x160);
       exit(-1);
     }
 
-    return pTxtShrines + nShrineId;
+    return sgtShrineDataTable.pTxtShrines + nIndex;
 }
 
 // 1.14d mac: 0014aef0
 int32_t __stdcall GetShrinesSize() {
-    return nTxtShrinesSize;
+    return sgtShrineDataTable.nShrineCount;
 }
 
 // 1.14d mac: 0014af01
 void __stdcall ShrinesFree() {
-    DataTbls::UnloadBin(pTxtShrines);
-    pTxtShrines = 0;
-    nTxtShrinesSize = 0;
+    DataTbls::UnloadBin(sgtShrineDataTable.pTxtShrines);
+    sgtShrineDataTable.pTxtShrines = 0;
+    sgtShrineDataTable.nShrineCount = 0;
 }
 
 } // namespace D2Common::DATATBLS::ObjectTbls

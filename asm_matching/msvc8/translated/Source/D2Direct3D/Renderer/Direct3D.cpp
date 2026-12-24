@@ -181,13 +181,16 @@ unsigned int g_nVideoMemoryFree = {0}; D2_GLOBAL_GUARD(g_nVideoMemoryFree, "g_nV
 unsigned int gnD3DTextureCacheBlockSize = {0}; D2_GLOBAL_GUARD(gnD3DTextureCacheBlockSize, "gnD3DTextureCacheBlockSize");
 static D2D3DDeviceInfoStrc gdwD3DDeviceFlags[4] = {0}; D2_STATIC_GUARD(gdwD3DDeviceFlags, "gdwD3DDeviceFlags");
 uint16_t g_Palette16Bit[256] = {0}; D2_GLOBAL_GUARD(g_Palette16Bit, "g_Palette16Bit");
-D3DSubtileCacheStrc gD3DSubtileTextureCache = {0}; D2_GLOBAL_GUARD(gD3DSubtileTextureCache, "gD3DSubtileTextureCache");
-D3DFloorCacheStrc gD3DFloorTextureCache = {0}; D2_GLOBAL_GUARD(gD3DFloorTextureCache, "gD3DFloorTextureCache");
+D3DSubtileCacheStrc gtSubtileCache = {0}; D2_GLOBAL_GUARD(gtSubtileCache, "gtSubtileCache");
+D3DFloorCacheStrc gtFloorCache = {0}; D2_GLOBAL_GUARD(gtFloorCache, "gtFloorCache");
 uint16_t g_OriginalGammaRamp[3][256] = {0}; D2_GLOBAL_GUARD(g_OriginalGammaRamp, "g_OriginalGammaRamp");
 int gnD3DTextureCacheCount = 0; D2_GLOBAL_GUARD(gnD3DTextureCacheCount, "gnD3DTextureCacheCount");
 static uint32_t g_Palette32Bit[256] = {0}; D2_STATIC_GUARD(g_Palette32Bit, "g_Palette32Bit");
 static D2D3DDeviceSlotStrc gD3DDeviceBlock0[2] = {0}; D2_STATIC_GUARD(gD3DDeviceBlock0, "gD3DDeviceBlock0");
-unsigned int g_bDeviceInitialized = {0}; D2_GLOBAL_GUARD(g_bDeviceInitialized, "g_bDeviceInitialized");
+// Each renderer has a flag of this name.
+namespace D2Direct3D {
+unsigned int sgfWindowOpen = {0}; D2_GLOBAL_GUARD(sgfWindowOpen, "D2Direct3D::sgfWindowOpen");
+}
 int g_bCutsceneModeActive = 0; D2_GLOBAL_GUARD(g_bCutsceneModeActive, "g_bCutsceneModeActive");
 // also labelled: g_pD3DPerspectiveSurface
 unsigned int g_bSupportsTextureCachingInternal = {0}; D2_GLOBAL_GUARD(g_bSupportsTextureCachingInternal, "g_bSupportsTextureCachingInternal");
@@ -227,14 +230,14 @@ HRESULT __stdcall EnumTextureFormatsCallback(DDPIXELFORMAT * lpDDPixFmt, DWORD *
     }
 
     {
-      *pnDeviceFlags |= Fog::BitBuffer::gadwBitMasks[9];
+      *pnDeviceFlags |= Fog::BitBuffer::gdwBitMasks[9];
     }
     return 1;
 }
 
 void __fastcall ClearCaches() {
-    d3dFloorCache::Free(&gD3DFloorTextureCache, 0);
-    d3dSubtileCache::Free(&gD3DSubtileTextureCache, 0);
+    d3dFloorCache::Free(&gtFloorCache, 0);
+    d3dSubtileCache::Free(&gtSubtileCache, 0);
     d3dTextureCache::Free(gD3DGenericTextureCache.aCaches, 0);
     d3dTextureCache::Free(gD3DGenericTextureCache.aCaches + 1, 0);
     d3dTextureCache::Free(gD3DGenericTextureCache.aCaches + 2, 0);
@@ -249,7 +252,7 @@ void __fastcall UpdateScaleFactor(int nScaleFactor) {
 }
 
 int __fastcall CheckGamma() {
-    return gnD3DTextureCapFlags & Fog::BitBuffer::gadwBitMasks[4];
+    return gnD3DTextureCapFlags & Fog::BitBuffer::gdwBitMasks[4];
 }
 
 BOOL __fastcall EndScene2() {
@@ -263,9 +266,9 @@ BOOL __fastcall EndScene2() {
 }
 
 int __fastcall GetScreenSize(int * pWidth, int * pHeight) {
-    int nWidth = RENDERER_nWindowWidth;
-    *pWidth = RENDERER_nWindowWidth;
-    *pHeight = RENDERER_nWindowHeight;
+    int nWidth = gnBufferWidth;
+    *pWidth = gnBufferWidth;
+    *pHeight = gnBufferHeight;
     return nWidth;
 }
 
@@ -572,7 +575,7 @@ void __stdcall AllocTextureCaches() {
     uint32_t nVideoMemory;
     g_nBytesPerPixel = 2;
     g_bSupportsTextureCachingInternal = 0;
-    if ((Fog::BitBuffer::gadwBitMasks[1] & gnD3DTextureCapFlags) && g_nVideoMemoryTotal < 0xd00000) {
+    if ((Fog::BitBuffer::gdwBitMasks[1] & gnD3DTextureCapFlags) && g_nVideoMemoryTotal < 0xd00000) {
       g_bSupportsTextureCachingInternal = 1;
       if (g_nVideoMemoryFree >= 0x2000000) {
         g_nVideoMemoryFree = 0x2000000;
@@ -594,7 +597,7 @@ void __stdcall AllocTextureCaches() {
     if (g_bPerspectiveMode) {
       int nTileWidth;
       int nTileHeight;
-      if (Fog::BitBuffer::gadwBitMasks[6] & gnD3DTextureCapFlags) {
+      if (Fog::BitBuffer::gdwBitMasks[6] & gnD3DTextureCapFlags) {
         nTileWidth = 0xa0;
         nTileHeight = 0x50;
       } else {
@@ -608,13 +611,13 @@ void __stdcall AllocTextureCaches() {
       uint32_t nSubtileMemory = nVideoMemory / 8 < 0x300000 ? nVideoMemory / 8 : 0x300000;
       nMemoryUsed = InitFontSystem(nMemoryUsed);
       gnTextureMemoryUsageBytes.nTextureMemoryUsageBytes = nFloorMemory;
-      nMemoryUsed = d3dFloorCache::Init(&gD3DFloorTextureCache, nMemoryUsed, nMemoryUsed + nFloorMemory, nTileBytes);
+      nMemoryUsed = d3dFloorCache::Init(&gtFloorCache, nMemoryUsed, nMemoryUsed + nFloorMemory, nTileBytes);
       gnTextureMemoryUsageBytes.nGlideSubtileCacheMemBytes = nSubtileMemory;
-      nMemoryUsed = d3dSubtileCache::Init(&gD3DSubtileTextureCache, nMemoryUsed, nMemoryUsed + nSubtileMemory, 0x800);
+      nMemoryUsed = d3dSubtileCache::Init(&gtSubtileCache, nMemoryUsed, nMemoryUsed + nSubtileMemory, 0x800);
       nPoolStart = nMemoryUsed;
       nPoolMemory = nVideoMemory - nMemoryUsed;
       nMemoryUsed = d3dTextureCache::RendererInitTextureCachePool(gD3DGenericTextureCache.aCaches, nMemoryUsed, nMemoryUsed + nPoolMemory * 20 / 100, 0x100, 0x100);
-      gnTextureMemoryUsageBytes.nGlideSmallTextureCacheMemBytes = gD3DGenericTextureCache.aCaches[0].nMaxNodes * g_nBytesPerPixel * 0x10000;
+      gnTextureMemoryUsageBytes.nGlideSmallTextureCacheMemBytes = gD3DGenericTextureCache.aCaches[0].nMaxNumItems * g_nBytesPerPixel * 0x10000;
       nMemoryUsed = d3dTextureCache::RendererInitTextureCachePool(gD3DGenericTextureCache.aCaches + 1, nMemoryUsed, nPoolStart + nPoolMemory * 75 / 100, 0x80, 0x80);
     } else {
       gnTextureMemoryUsageBytes.nTextureMemoryUsageBytes = 0;
@@ -623,13 +626,13 @@ void __stdcall AllocTextureCaches() {
       nPoolStart = nMemoryUsed;
       nPoolMemory = nVideoMemory - nMemoryUsed;
       nMemoryUsed = d3dTextureCache::RendererInitTextureCachePool(gD3DGenericTextureCache.aCaches, nMemoryUsed, nMemoryUsed + nPoolMemory * 70 / 100, 0x100, 0x100);
-      gnTextureMemoryUsageBytes.nGlideSmallTextureCacheMemBytes = gD3DGenericTextureCache.aCaches[0].nMaxNodes * g_nBytesPerPixel * 0x10000;
+      gnTextureMemoryUsageBytes.nGlideSmallTextureCacheMemBytes = gD3DGenericTextureCache.aCaches[0].nMaxNumItems * g_nBytesPerPixel * 0x10000;
       nMemoryUsed = d3dTextureCache::RendererInitTextureCachePool(gD3DGenericTextureCache.aCaches + 1, nMemoryUsed, nPoolStart + nPoolMemory * 80 / 100, 0x80, 0x80);
     }
 
-    gnTextureMemoryUsageBytes.nGlideMediumTextureCacheMemBytes = gD3DGenericTextureCache.aCaches[1].nMaxNodes * g_nBytesPerPixel * 0x4000;
+    gnTextureMemoryUsageBytes.nGlideMediumTextureCacheMemBytes = gD3DGenericTextureCache.aCaches[1].nMaxNumItems * g_nBytesPerPixel * 0x4000;
     d3dTextureCache::RendererInitTextureCachePool(gD3DGenericTextureCache.aCaches + 2, nMemoryUsed, nVideoMemory, 0x20, 0x20);
-    gnTextureMemoryUsageBytes.nGlideLargeTextureCacheMemBytes = gD3DGenericTextureCache.aCaches[2].nMaxNodes * g_nBytesPerPixel * 0x400;
+    gnTextureMemoryUsageBytes.nGlideLargeTextureCacheMemBytes = gD3DGenericTextureCache.aCaches[2].nMaxNumItems * g_nBytesPerPixel * 0x400;
     InitTexturePools();
     D2CMP::SRC::CelCmp::GfxSetSpriteCacheFreeCallback((pfnLruFreeEntry)d3dFloorCache::InvalidateTileCachesForEntry);
 }
@@ -637,8 +640,8 @@ void __stdcall AllocTextureCaches() {
 void __stdcall FreeTextureCaches() {
     if (g_bPerspectiveMode) {
       ReleaseFontTextures();
-      d3dFloorCache::Free(&gD3DFloorTextureCache, 1);
-      d3dSubtileCache::Free(&gD3DSubtileTextureCache, 1);
+      d3dFloorCache::Free(&gtFloorCache, 1);
+      d3dSubtileCache::Free(&gtSubtileCache, 1);
     } else {
       ReleaseSmackerSurfaces();
     }
@@ -653,7 +656,7 @@ void __stdcall ReleaseDevice() {
     // Static local variables (originally global data)
     static IDirectDrawSurface7 * g_pD3DSurfacePrimary; D2_STATIC_GUARD_BSS(g_pD3DSurfacePrimary, "D2Direct3D::Renderer::ReleaseDevice::g_pD3DSurfacePrimary");
 
-    if (!g_bDeviceInitialized) {
+    if (!sgfWindowOpen) {
       return;
     }
 
@@ -691,7 +694,7 @@ void __stdcall ReleaseDevice() {
       g_pD3DSurfaceBackbuffer = 0;
     }
 
-    g_bDeviceInitialized = 0;
+    sgfWindowOpen = 0;
     g_bCutsceneModeActive = 0;
 }
 
@@ -702,17 +705,17 @@ BOOL __stdcall RendererDestroyWindow() {
 }
 
 BOOL __stdcall InitCutsceneMode() {
-    if (g_bDeviceInitialized) {
+    if (sgfWindowOpen) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7cb);
       exit(-1);
     }
 
-    RENDERER_nWindowWidth = 640;
-    RENDERER_nWindowHeight = 480;
+    gnBufferWidth = 640;
+    gnBufferHeight = 480;
     uint32_t nBitsPerPixel = 16;
-    if (Fog::BitBuffer::gadwBitMasks[7] & gnD3DTextureCapFlags) {
+    if (Fog::BitBuffer::gdwBitMasks[7] & gnD3DTextureCapFlags) {
       nBitsPerPixel = 32;
-    } else if (Fog::BitBuffer::gadwBitMasks[8] & gnD3DTextureCapFlags) {
+    } else if (Fog::BitBuffer::gdwBitMasks[8] & gnD3DTextureCapFlags) {
       nBitsPerPixel = 24;
     }
 
@@ -738,7 +741,7 @@ BOOL __stdcall InitCutsceneMode() {
       return 0;
     }
 
-    g_bDeviceInitialized = 1;
+    sgfWindowOpen = 1;
     g_bCutsceneModeActive = 1;
     return 1;
 }
@@ -747,7 +750,7 @@ BOOL __stdcall BeginCutScene() {
     if (gnRenderState) {
       return 0;
     }
-    if (!(Fog::BitBuffer::gadwBitMasks[7] & gnD3DTextureCapFlags) && !(Fog::BitBuffer::gadwBitMasks[8] & gnD3DTextureCapFlags)) {
+    if (!(Fog::BitBuffer::gdwBitMasks[7] & gnD3DTextureCapFlags) && !(Fog::BitBuffer::gdwBitMasks[8] & gnD3DTextureCapFlags)) {
       return 1;
     }
 
@@ -758,7 +761,7 @@ BOOL __stdcall BeginCutScene() {
 
 void __fastcall SetGamma(int nGamma) {
     uint32_t aGammaRamp[384];
-    if (!(gnD3DTextureCapFlags & Fog::BitBuffer::gadwBitMasks[4])) {
+    if (!(gnD3DTextureCapFlags & Fog::BitBuffer::gdwBitMasks[4])) {
       return;
     }
 
@@ -795,17 +798,17 @@ BOOL __fastcall GetBackBuffer(BYTE * pBuffer) {
     const int nPitch = tSurfaceDesc.lPitch / 4;
     BYTE* pOutRow = pBuffer;
     uint32_t* pSrcRow = (uint32_t*)tSurfaceDesc.lpSurface;
-    for (int y = 0; y < RENDERER_nWindowHeight; ++y) {
+    for (int y = 0; y < gnBufferHeight; ++y) {
       BYTE* pOut = pOutRow;
       const uint32_t* pSrc = pSrcRow;
-      for (int x = 0; x < RENDERER_nWindowWidth; ++x) {
+      for (int x = 0; x < gnBufferWidth; ++x) {
         const uint32_t dwPixel = *pSrc++;
         *pOut++ = (BYTE)(dwPixel >> 16);
         *pOut++ = (BYTE)(dwPixel >> 8);
         *pOut++ = (BYTE)dwPixel;
       }
 
-      pOutRow += RENDERER_nWindowWidth * 3;
+      pOutRow += gnBufferWidth * 3;
       pSrcRow += nPitch;
     }
 
@@ -857,7 +860,7 @@ void __stdcall ClearBackbuffer() {
       return;
     }
 
-    int nRowsLeft = RENDERER_nWindowHeight;
+    int nRowsLeft = gnBufferHeight;
     const int nPitch = tSurfaceDesc.lPitch;
     uint8_t* pRow = (uint8_t*)tSurfaceDesc.lpSurface;
     while (nRowsLeft) {
@@ -1117,15 +1120,15 @@ HRESULT __stdcall EnumDisplayModeCallback(DDSURFACEDESC2 * pDisplayModeDesc, D2D
       }
 
       if (pDisplayModeDesc->ddpfPixelFormat[3] == 0x20 && pDisplayModeDesc->dwWidth == 0x280 && pDisplayModeDesc->dwHeight == 0x1e0) {
-        dwModeFlags = Fog::BitBuffer::gadwBitMasks[2];
+        dwModeFlags = Fog::BitBuffer::gdwBitMasks[2];
       } else if (pDisplayModeDesc->ddpfPixelFormat[3] == 0x18 && pDisplayModeDesc->dwWidth == 0x280 && pDisplayModeDesc->dwHeight == 0x1e0) {
-        dwModeFlags = Fog::BitBuffer::gadwBitMasks[3];
+        dwModeFlags = Fog::BitBuffer::gdwBitMasks[3];
       }
       if (pDisplayModeDesc->ddpfPixelFormat[3] == 0x20 && pDisplayModeDesc->dwWidth == gaD3DEnumDisplayModeWidths[0] && pDisplayModeDesc->dwHeight == gaD3DEnumDisplayModeHeights[0]) {
-        dwModeFlags |= Fog::BitBuffer::gadwBitMasks[1];
+        dwModeFlags |= Fog::BitBuffer::gdwBitMasks[1];
       }
       if (pDisplayModeDesc->ddpfPixelFormat[3] == 0x20 && pDisplayModeDesc->dwWidth == gaD3DEnumDisplayModeWidths[1] && pDisplayModeDesc->dwHeight == gaD3DEnumDisplayModeHeights[1]) {
-        dwModeFlags |= Fog::BitBuffer::gadwBitMasks[0];
+        dwModeFlags |= Fog::BitBuffer::gdwBitMasks[0];
       }
       if (dwModeFlags) {
 
@@ -1139,7 +1142,7 @@ HRESULT __stdcall EnumDisplayModeCallback(DDSURFACEDESC2 * pDisplayModeDesc, D2D
           DirectD3DLogError("SetDisplayMode (mode enumeration) failed!", hResult);
           goto cleanup;
         }
-        if (!(dwModeFlags & Fog::BitBuffer::gadwBitMasks[0]) && !(dwModeFlags & Fog::BitBuffer::gadwBitMasks[1])) {
+        if (!(dwModeFlags & Fog::BitBuffer::gdwBitMasks[0]) && !(dwModeFlags & Fog::BitBuffer::gdwBitMasks[1])) {
           sSurfaceDesc.dwSize = sizeof(sSurfaceDesc);
           memset(&sSurfaceDesc.dwFlags, 0, sizeof(sSurfaceDesc) - sizeof(sSurfaceDesc.dwSize));
           sSurfaceDesc.dwFlags = 1;
@@ -1222,9 +1225,9 @@ BOOL __stdcall Direct3DCallBack(GUID * lpGUID, char * lpDriverDescription, char 
         D2D3DDeviceSlotStrc* pDevice = &gD3DDeviceBlock0[nDevice];
         memset(pDevice, 0, offsetof(D2D3DDeviceSlotStrc, dwAgpMemTotal));
         if (!lpGUID) {
-            pDevice->dwFlags |= Fog::BitBuffer::gadwBitMasks[0];
+            pDevice->dwFlags |= Fog::BitBuffer::gdwBitMasks[0];
         } else {
-            pDevice->dwFlags &= Fog::BitBuffer::gadwInvBitMasks[0];
+            pDevice->dwFlags &= Fog::BitBuffer::gdwInvBitMasks[0];
             pDevice->guid = *lpGUID;
         }
 
@@ -1286,26 +1289,26 @@ BOOL __stdcall Direct3DCallBack(GUID * lpGUID, char * lpDriverDescription, char 
         BOOL bHas24BitMode = FALSE;
         BOOL bInvalid = FALSE;
         for (int i = 0; i < pDevice->nModeCount; ++i) {
-            if (pDevice->aModes[i].dwModeFlags & Fog::BitBuffer::gadwBitMasks[2]) {
+            if (pDevice->aModes[i].dwModeFlags & Fog::BitBuffer::gdwBitMasks[2]) {
                 bHas32BitMode = TRUE;
             }
-            if (pDevice->aModes[i].dwModeFlags & Fog::BitBuffer::gadwBitMasks[3]) {
+            if (pDevice->aModes[i].dwModeFlags & Fog::BitBuffer::gdwBitMasks[3]) {
                 bHas24BitMode = TRUE;
             }
-            if (pDevice->aModes[i].dwModeFlags & Fog::BitBuffer::gadwBitMasks[0]) {
+            if (pDevice->aModes[i].dwModeFlags & Fog::BitBuffer::gdwBitMasks[0]) {
                 bHasUIMode = TRUE;
             }
-            if (pDevice->aModes[i].dwModeFlags & Fog::BitBuffer::gadwBitMasks[1]) {
+            if (pDevice->aModes[i].dwModeFlags & Fog::BitBuffer::gdwBitMasks[1]) {
                 bHasGameMode = TRUE;
             }
         }
         if (bHas32BitMode) {
             Fog::Src::LogManager::LogFileWriteStringToFile("\t\tSupports 32 bit cutscenes.");
-            pDevice->dwFlags |= Fog::BitBuffer::gadwBitMasks[7];
+            pDevice->dwFlags |= Fog::BitBuffer::gdwBitMasks[7];
         }
         if (bHas24BitMode) {
             Fog::Src::LogManager::LogFileWriteStringToFile("\t\tSupports 24 bit cutscenes.");
-            pDevice->dwFlags |= Fog::BitBuffer::gadwBitMasks[8];
+            pDevice->dwFlags |= Fog::BitBuffer::gdwBitMasks[8];
         }
         if (!bHasUIMode) {
             Fog::Src::LogManager::LogFileWriteStringToFile("\t\tCouldn\'t find valid display mode for user interface screens.");
@@ -1354,12 +1357,12 @@ BOOL __stdcall Direct3DCallBack(GUID * lpGUID, char * lpDriverDescription, char 
             goto Cleanup;
         }
         if (sDDCaps.dwCaps2 & 0x20000) {
-            pDevice->dwFlags |= Fog::BitBuffer::gadwBitMasks[4];
+            pDevice->dwFlags |= Fog::BitBuffer::gdwBitMasks[4];
         } else {
             Fog::Src::LogManager::LogFileWriteStringToFile("\t\tDoesn\'t support gamma control.");
         }
         if (sDDCaps.dwCaps2 & 0x100000) {
-            pDevice->dwFlags |= Fog::BitBuffer::gadwBitMasks[5];
+            pDevice->dwFlags |= Fog::BitBuffer::gdwBitMasks[5];
             Fog::Src::LogManager::LogFileWriteStringToFile("\t\tSupports gamma calibration.");
         }
 
@@ -1391,11 +1394,11 @@ BOOL __stdcall Direct3DCallBack(GUID * lpGUID, char * lpDriverDescription, char 
             }
             if (sHalDesc.dpcTriCaps.dwTextureCaps & 0x20) {
                 Fog::Src::LogManager::LogFileWriteStringToFile("\t\tRequires square textures!");
-                pDevice->dwFlags |= Fog::BitBuffer::gadwBitMasks[2];
+                pDevice->dwFlags |= Fog::BitBuffer::gdwBitMasks[2];
                 goto Cleanup;
             }
             if (sHalDesc.dpcTriCaps.dwTextureFilterCaps & 0x20) {
-                pDevice->dwFlags |= Fog::BitBuffer::gadwBitMasks[3];
+                pDevice->dwFlags |= Fog::BitBuffer::gdwBitMasks[3];
             } else {
                 Fog::Src::LogManager::LogFileWriteStringToFile("\t\tDoesn\'t support mipmapping.");
             }
@@ -1424,7 +1427,7 @@ BOOL __stdcall Direct3DCallBack(GUID * lpGUID, char * lpDriverDescription, char 
             Fog::Src::LogManager::LogFileWriteStringToFile("\t\t\tLocal Total= %2.3f MB, Free= %2.3f MB", pDevice->dwLocalMemTotal / 1048576.0f, pDevice->dwLocalMemFree / 1048576.0f);
 
             if ((sDDCaps.dwCaps2 & 0x200) && (sHalDesc.dwDevCaps & 0x1000)) {
-                pDevice->dwFlags |= Fog::BitBuffer::gadwBitMasks[1];
+                pDevice->dwFlags |= Fog::BitBuffer::gdwBitMasks[1];
                 memset(&sMemCaps, 0, sizeof(sMemCaps));
                 sMemCaps.dwCaps = 0x20005000;
                 hResult = g_pDirectDraw7->GetAvailableVidMem(&sMemCaps, (DWORD*)&pDevice->dwAgpMemTotal, (DWORD*)&pDevice->dwAgpMemFree);
@@ -1444,7 +1447,7 @@ BOOL __stdcall Direct3DCallBack(GUID * lpGUID, char * lpDriverDescription, char 
             }
 
             BOOL bHasTextureFormat = FALSE;
-            if (pDevice->dwFlags & Fog::BitBuffer::gadwBitMasks[9]) {
+            if (pDevice->dwFlags & Fog::BitBuffer::gdwBitMasks[9]) {
                 Fog::Src::LogManager::LogFileWriteStringToFile("\t\tSupports 1555 textures.");
                 bHasTextureFormat = TRUE;
             }
@@ -1624,7 +1627,7 @@ BOOL __fastcall Init(HINSTANCE hInstance) {
       }
     }
 
-    if (!(gnD3DTextureCapFlags & Fog::BitBuffer::gadwBitMasks[0])) {
+    if (!(gnD3DTextureCapFlags & Fog::BitBuffer::gdwBitMasks[0])) {
       DWORD dwGuidSize = sizeof(gsD3DAdapterGuid);
       if (!Storm::Source::SReg::SRegLoadData(szRegPath, "GUID", 0, (LPBYTE)&gsD3DAdapterGuid, sizeof(gsD3DAdapterGuid), &dwGuidSize) || dwGuidSize != sizeof(gsD3DAdapterGuid)) {
         return 0;

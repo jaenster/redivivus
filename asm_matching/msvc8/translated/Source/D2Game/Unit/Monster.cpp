@@ -11,9 +11,9 @@
 
 namespace D2Game { namespace UNIT { namespace Monster {
 
-D2AiGeneralStrc * __fastcall GetAiGeneral(D2UnitStrc * pUnit) {
-    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
-      return pUnit->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
+D2AiGeneralStrc * __fastcall GetAiGeneral(::UNIT * pUnit) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.ptMonsterInfo) {
+      return pUnit->uTypeData.ptMonsterInfo->pAiGeneralOrClientFlags.pAiGeneral;
     }
 
     return nullptr;

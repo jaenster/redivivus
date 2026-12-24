@@ -19,7 +19,7 @@ struct D2BitBufferStrc;
 struct D2SCmdTransactionResultsStrc;
 struct D2SCmdQuestDataStrc;
 struct D2SCmdWelcomeBackStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct EHExceptionRecord;
 struct EHRegistrationNode;
 typedef int _EXCEPTION_DISPOSITION;
@@ -111,8 +111,8 @@ namespace D2Client { namespace UI { namespace npcmenu {
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
 int __stdcall EmptyDialogDrawHandler();
-struct D2UnitStrc * __stdcall GetMonsterSpecialType();
-struct D2UnitStrc * __stdcall GetInteractedUnit();
+struct UNIT * __stdcall GetMonsterSpecialType();
+struct UNIT * __stdcall UINPCMenuGetActive();
 int32_t __stdcall GetInteractedUnitClassId();
 void __stdcall SelectRandomDialogOption(struct D2NPCSpeechStrc * pSpeech);
 void __stdcall RandomizeAllNpcDialogs();
@@ -134,12 +134,12 @@ int __stdcall CainIdentifyOptionCallback();
 void __stdcall CloseAllDialogs();
 void __stdcall InitMenuOptions();
 void __fastcall SubmitItem(DWORD dwItemId);
-void __fastcall CheckNpcForShop(struct D2UnitStrc * pUnit);
+void __fastcall CheckNpcForShop(struct UNIT * pUnit);
 void __stdcall Init();
 void __stdcall Shutdown();
 void __fastcall SetTransactionMode(struct D2SCmdQuestDataStrc * pMsg);
 void __fastcall ReadGameQuestRecord(uint8_t * pQuestBits);
-void __fastcall SetInventoryNeedsRefreshThunk(struct D2UnitStrc * pNpcUnit);
+void __fastcall SetInventoryNeedsRefreshThunk(struct UNIT * pNpcUnit);
 void __stdcall ExecuteShopTransaction(int32_t bSkipConfirm, uint8_t byMode);
 void __stdcall CancelShopTransaction();
 void __stdcall HandleTransactionComplete();
@@ -149,7 +149,7 @@ void __fastcall OnItemUnequip(int32_t nUnitGUID);
 void __fastcall OnItemPutInContainer(int32_t nUnitGUID);
 void __fastcall OnItemPutInBelt(int32_t nUnitGUID);
 void __fastcall OnItemInShop(int32_t nUnitGUID);
-BOOL __fastcall CalcItemTransactionCost(struct D2UnitStrc * pUnit, int32_t nTransactionMode, int * pTransactionCost, uint16_t * pszBuffer, int32_t nBufferMaxLen);
+BOOL __fastcall CalcItemTransactionCost(struct UNIT * pUnit, int32_t nTransactionMode, int * pTransactionCost, uint16_t * pszBuffer, int32_t nBufferMaxLen);
 uint32_t __stdcall IsShopActive();
 BOOL __stdcall ConfirmTransactionCallback();
 int __stdcall ConfirmTransactionReturn();
@@ -185,13 +185,13 @@ int __stdcall EnableAnyaPersonalizeOption();
 // Resets the NPC interaction state for the NPC with GUID nNpcGuid: finds the client-side monster unit, clears the mercenary hire list and the NPC's hire inventory (ClearHireInventory), and stops the NPC sound if one is playing (StopById), clearing gnNpcMenuNpcClassId and gnNpcMenuNpcSoundIndex.
 // Called when an NPC dialog or interaction ends (ShowNpcDialog, DrawMessageLogAndOverhead, sHandleMenuSelection, HandleNpcInteractionPacket).
 void __fastcall ClearHireListAndStopNpcSound(int32_t nNpcGuid);
-int __fastcall ShopAction(struct D2UnitStrc * pUnit, struct D2UnitStrc * pItem, DWORD dwSell, DWORD unk, DWORD dwItemCost, DWORD dwMode, DWORD _2, DWORD _3);
+int __fastcall ShopAction(struct UNIT * pUnit, struct UNIT * pItem, DWORD dwSell, DWORD unk, DWORD dwItemCost, DWORD dwMode, DWORD _2, DWORD _3);
 void __fastcall OnItemEquip(int32_t nItemGUID);
 void __fastcall CloseNpcInteraction(int32_t nNpcGUID);
 void __fastcall CloseScrollAndInteraction(int32_t nNpcGUID);
 int __stdcall OpenNpcShop();
 void __stdcall CloseAndResetAll();
-void __fastcall HandlePlayerInteractionEnd(struct D2UnitStrc * pUnit);
+void __fastcall HandlePlayerInteractionEnd(struct UNIT * pUnit);
 void __stdcall CloseShopUI();
 void __fastcall CloseNPCInteract();
 void __stdcall CloseCubeUI();
@@ -224,7 +224,7 @@ int __stdcall RepairMouseCallback();
 int __stdcall TradeDrawCallback();
 void __stdcall OpenInteractionDialog();
 void __stdcall ShowMainMenuDialog();
-void __stdcall OpenInteraction(struct D2UnitStrc * pUnit);
+void __stdcall OpenInteraction(struct UNIT * pUnit);
 // Warriv's "Go East" menu option (string 3382 WarrivMenu1b): frees the NPC dialog, resets hover state, closes the NPC interaction, closes UI_NPCMENU, and sends C->S 0x38 (action 0, npc GUID, level 40 Lut Gholein). Returns 1.
 // Evidence: stored into D2NpcMenuOptions row 13 (npc 155 Warriv) slot 1 by EnableWarrivGoEastOption; PUSH 0x28 = level 40; same shape as 004b52c0 (Warriv act 2, string 3383 WarrivMenu1c, level 1).
 int __stdcall WarrivGoEastOptionCallback();

@@ -16,7 +16,7 @@
 
 // Forward declarations
 struct D2InventoryStrc;
-struct D2UnitStrc;
+struct UNIT;
 typedef uint8_t eD2InventoryGrid;
 typedef uint8_t eD2InventoryGridType;
 
@@ -24,15 +24,15 @@ typedef uint8_t eD2InventoryGridType;
 #ifndef D2_DEFINED_D2ItemInventoryNodeStrc
 #define D2_DEFINED_D2ItemInventoryNodeStrc
 D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2ItemInventoryNodeStrc {
-    /* 0x00 */ struct D2InventoryStrc * pInventory; // Socketed items inventory
-    /* 0x04 */ struct D2UnitStrc * pPrevItem; // Previous item in linked list
-    /* 0x08 */ struct D2UnitStrc * pNextItem; // Next item in linked list
+    /* 0x00 */ struct D2InventoryStrc * hContainer; // Socketed items inventory
+    /* 0x04 */ struct UNIT * pPrevItem; // Previous item in linked list
+    /* 0x08 */ struct UNIT * pNextItem; // Next item in linked list
     /* 0x0C */ eD2InventoryGrid eInventoryGrid; // Grid type
     /* 0x0D */ eD2InventoryGridType eInventoryGridType; // Grid subtype
     /* 0x0E */ uint8_t unk0xE;
     /* 0x0F */ uint8_t unk0xF;
-    /* 0x10 */ struct D2UnitStrc * pPrevItemInPage; // Previous item in page linked list
-    /* 0x14 */ struct D2UnitStrc * pNextItemInPage; // Next item in page linked list
+    /* 0x10 */ struct UNIT * pPrevItemInPage; // Previous item in page linked list
+    /* 0x14 */ struct UNIT * pNextItemInPage; // Next item in page linked list
 }; __pragma(pack(pop)) D2_PACKED_END
 
 #endif // D2_DEFINED_D2ItemInventoryNodeStrc

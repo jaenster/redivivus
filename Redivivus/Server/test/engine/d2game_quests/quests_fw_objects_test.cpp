@@ -14,6 +14,7 @@
 #include "Source/D2Game/D2ObjectOperateFnArg.h"
 #include "Source/D2Game/Game/Event.h"
 #include "Redivivus/Server/test/engine/d2game_items/items_fixture.h"
+#include "Source/D2Headers/D2OriginalModes.h"
 
 #include <set>
 
@@ -25,15 +26,15 @@ namespace {
 namespace Units = D2Common::Units;
 
 // An object spawned at an offset from the world point, kept inside the world room (a point outside
-// it halts in sDrlgRoomCheckUnitPosition).
-D2UnitStrc * WorldObject(int nClass, int nDx, int nDy) {
+// it halts in sTestUnitInRoom).
+UNIT * WorldObject(int nClass, int nDx, int nDy) {
     d2game_units::World * pWorld = d2game_units::GetWorld();
     D2DrlgRoomCoordsStrc tCoords;
     D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pWorld->pRoom, &tCoords);
-    const int nLeft = (int)tCoords.dwXStart + 1;
-    const int nTop = (int)tCoords.dwYStart + 1;
-    const int nRight = (int)(tCoords.dwXStart + tCoords.dwXSize) - 2;
-    const int nBottom = (int)(tCoords.dwYStart + tCoords.dwYSize) - 2;
+    const int nLeft = (int)tCoords.nBackCornerGameX + 1;
+    const int nTop = (int)tCoords.nBackCornerGameY + 1;
+    const int nRight = (int)(tCoords.nBackCornerGameX + tCoords.nSizeGameX) - 2;
+    const int nBottom = (int)(tCoords.nBackCornerGameY + tCoords.nSizeGameY) - 2;
     int nX = pWorld->nX + nDx;
     int nY = pWorld->nY + nDy;
     if (nX > nRight) {
@@ -47,23 +48,23 @@ D2UnitStrc * WorldObject(int nClass, int nDx, int nDy) {
     return D2Game::UNIT::SUnit::SpawnUnitByType(pWorld->pGame, pWorld->pRoom, UNIT_OBJECT, nClass, nX, nY, 0, 0);
 }
 
-D2UnitStrc * MonsterNearWorld(d2game_units::World * pWorld, uint32_t nClass, int nDx = 3) {
+UNIT * MonsterNearWorld(d2game_units::World * pWorld, uint32_t nClass, int nDx = 3) {
     return Q::SpawnMonsterNearCoords(pWorld->pGame, pWorld->nX + nDx, pWorld->nY + 3, pWorld->pRoom, 0, nClass);
 }
 
-uint32_t Mode(D2UnitStrc * pUnit) {
+uint32_t Mode(UNIT * pUnit) {
     return pUnit->eAnimMode.field_1c;
 }
 
-uint32_t TimerFrame(D2UnitStrc * pUnit, int nType) {
+uint32_t TimerFrame(UNIT * pUnit, int nType) {
     return D2Game::GAME::Event::GetTimerFrame(d2game_units::GetWorld()->pGame, pUnit, (eD2TimerTypeDWORD)nType);
 }
 
 // The game's units of a type and class that are not in aBefore.
-std::vector<D2UnitStrc *> NewUnits(const std::set<std::pair<int, uint32_t>> & aBefore, int nType, int nClass) {
-    std::vector<D2UnitStrc *> a;
-    for (D2UnitStrc * p : d2game_units::UnitsOfType(nType)) {
-        if (p->nClassId == nClass && !aBefore.count(std::make_pair(nType, p->nUnitGUID))) {
+std::vector<UNIT *> NewUnits(const std::set<std::pair<int, uint32_t>> & aBefore, int nType, int nClass) {
+    std::vector<UNIT *> a;
+    for (UNIT * p : d2game_units::UnitsOfType(nType)) {
+        if (p->nClassId == nClass && !aBefore.count(std::make_pair(nType, p->dwId))) {
             a.push_back(p);
         }
     }
@@ -86,7 +87,7 @@ TEST_CASE("quests: framework DispatchObjectEvent routes each object class to its
     ::SGAMEDATA * pGame = d2game_units::GetWorld()->pGame;
     d2game_units::UnitScope tUnits;
     QuestScope tScope(pGame);
-    const D2SeedStrc tSeedWas = pGame->pQuestControl->sSeed;
+    const D2SeedStrc tSeedWas = pGame->hsQuestList->sSeed;
     const uint32_t nFrame = pGame->dwGameFrame;
 
     // 0x1a, the Tree of Inifuss (A1Q4 CreateTownPortalFromScroolTree): nothing before the quest is
@@ -94,37 +95,37 @@ TEST_CASE("quests: framework DispatchObjectEvent routes each object class to its
     // previous state is broadcast as 6.
     D2QuestDataStrc * pCain = Quest(pGame, QUESTINT_TheSearchForCain);
     D2QuestDataA1Q4Strc * pA1Q4 = pCain->pQuestSpecificData.pA1Q4;
-    D2UnitStrc * pTree = WorldObject(0x1a, 4, 4);
+    UNIT * pTree = WorldObject(0x1a, 4, 4);
     REQUIRE(pTree != nullptr);
-    pCain->bIsNotIntroduction = 0;
+    pCain->bInThisGame = 0;
     pA1Q4->sSub.nCairnAnimState = 0;
     const uint32_t nTreeMode = Mode(pTree);
     Q::DispatchObjectEvent(pGame, pTree);
     CHECK(pA1Q4->sSub.nCairnAnimState == 0);
     CHECK(Mode(pTree) == nTreeMode);
-    pCain->bIsNotIntroduction = 1;
+    pCain->bInThisGame = 1;
     pA1Q4->sSub.bQuestObjectsActivated = 0;
     const std::set<std::pair<int, uint32_t>> aBefore = d2game_units::AllUnits();
     Q::DispatchObjectEvent(pGame, pTree);
     CHECK(pA1Q4->sSub.nCairnAnimState == 3);
-    CHECK(Mode(pTree) == 3);
+    CHECK(Mode(pTree) == OBJECT_MODE_SPECIAL0);
     CHECK(pCain->nStateFlagPrev == 6);
     CHECK(NewUnits(aBefore, UNIT_MONSTER, 0x92).size() == 1);
 
     // 0x7a, the harem blocker (A2Q4 BlockHaremRoomForPlayerAccess): object 0x13e at (x-2, y-1),
     // once.
     D2QuestDataA2Q4Strc * pA2Q4 = Quest(pGame, QUESTINT_TheArcaneSanctuary)->pQuestSpecificData.pA2Q4;
-    D2UnitStrc * pHarem = WorldObject(0x7a, 8, 4);
+    UNIT * pHarem = WorldObject(0x7a, 8, 4);
     if (pHarem) {
         pA2Q4->bDrognanSummonerHint = 0;
         pA2Q4->bPortalJerhynSpawned = 0;
         const std::set<std::pair<int, uint32_t>> aBeforeHarem = d2game_units::AllUnits();
         Q::DispatchObjectEvent(pGame, pHarem);
-        const std::vector<D2UnitStrc *> aBlockers = NewUnits(aBeforeHarem, UNIT_OBJECT, 0x13e);
+        const std::vector<UNIT *> aBlockers = NewUnits(aBeforeHarem, UNIT_OBJECT, 0x13e);
         if (pA2Q4->bPortalJerhynSpawned) {
             REQUIRE(aBlockers.size() == 1);
-            CHECK(pA2Q4->nJerhynObjectGUID == (int)aBlockers[0]->nUnitGUID);
-            CHECK(pA2Q4->nHaremBlockerX == Units::GetXPosFromDynamicPathUnit(pHarem) - 2);
+            CHECK(pA2Q4->nJerhynObjectGUID == (int)aBlockers[0]->dwId);
+            CHECK(pA2Q4->nHaremBlockerX == Units::UnitGetGameX(pHarem) - 2);
         } else {
             CHECK(aBlockers.empty());
         }
@@ -136,39 +137,39 @@ TEST_CASE("quests: framework DispatchObjectEvent routes each object class to its
 
     // 0x83 outside Spider Forest and the Chaos Sanctuary: mode 1 (the player-mode Neutral the case
     // compares against) goes to 2, other modes stay; nothing spawns.
-    D2UnitStrc * pMarker = WorldObject(0x83, 4, 8);
+    UNIT * pMarker = WorldObject(0x83, 4, 8);
     if (pMarker) {
-        Units::ChangeAnimMode(pMarker, 0);
+        Units::ChangeAnimMode(pMarker, OBJECT_MODE_NEUTRAL);
         const size_t nNow = d2game_units::AllUnits().size();
         Q::DispatchObjectEvent(pGame, pMarker);
-        CHECK(Mode(pMarker) == 0);
-        Units::ChangeAnimMode(pMarker, 1);
+        CHECK(Mode(pMarker) == OBJECT_MODE_NEUTRAL);
+        Units::ChangeAnimMode(pMarker, OBJECT_MODE_OPERATING);
         Q::DispatchObjectEvent(pGame, pMarker);
-        CHECK(Mode(pMarker) == 2);
+        CHECK(Mode(pMarker) == OBJECT_MODE_OPENED);
         CHECK(d2game_units::AllUnits().size() == nNow);
     }
 
     // 0xbd in Act I (A1Q4 UpdateCainPortalInTown, monster-mode names): Neutral (1) -> 2, Walk (2) ->
     // 3 only once the Tristram portal closes (outside town), GetHit (3) -> 4; the object timer
     // re-arms at frame + 0x19 every time.
-    D2UnitStrc * pPortal = WorldObject(0xbd, 8, 8);
+    UNIT * pPortal = WorldObject(0xbd, 8, 8);
     if (pPortal) {
-        Units::ChangeAnimMode(pPortal, 1);
+        Units::ChangeAnimMode(pPortal, OBJECT_MODE_OPERATING);
         Q::DispatchObjectEvent(pGame, pPortal);
-        CHECK(Mode(pPortal) == 2);
+        CHECK(Mode(pPortal) == OBJECT_MODE_OPENED);
         CHECK(TimerFrame(pPortal, 7) == pGame->dwGameFrame + 0x19);
         pA1Q4->sSub.bCainTristramPortalClosing = 0;
         Q::DispatchObjectEvent(pGame, pPortal);
-        CHECK(Mode(pPortal) == 2);
+        CHECK(Mode(pPortal) == OBJECT_MODE_OPENED);
         pA1Q4->sSub.bCainTristramPortalClosing = 1;
         Q::DispatchObjectEvent(pGame, pPortal);
-        CHECK(Mode(pPortal) == 3);
+        CHECK(Mode(pPortal) == OBJECT_MODE_SPECIAL0);
         Q::DispatchObjectEvent(pGame, pPortal);
-        CHECK(Mode(pPortal) == 4);
+        CHECK(Mode(pPortal) == OBJECT_MODE_SPECIAL1);
     }
 
     // 0x10c, Wirt's body (A1Q4 DropShieldRewards): an active drop with none left does nothing.
-    D2UnitStrc * pWirt = WorldObject(0x10c, 12, 4);
+    UNIT * pWirt = WorldObject(0x10c, 12, 4);
     if (pWirt) {
         pA1Q4->sSub.bShieldDropActive = 1;
         pA1Q4->sSub.nShieldsRemaining = 0;
@@ -179,7 +180,7 @@ TEST_CASE("quests: framework DispatchObjectEvent routes each object class to its
     }
 
     // 0x155 (A3Q6 TimerCallbackMephistoApproach): outside approach mode 2 it does nothing at all.
-    D2UnitStrc * pBridge = WorldObject(0x155, 12, 8);
+    UNIT * pBridge = WorldObject(0x155, 12, 8);
     if (pBridge) {
         Quest(pGame, QUESTINT_TheGuardian)->pQuestSpecificData.pA3Q6->nMephistoApproachMode = 0;
         const uint32_t nTimerWas = TimerFrame(pBridge, 7);
@@ -192,13 +193,13 @@ TEST_CASE("quests: framework DispatchObjectEvent routes each object class to its
     // 0x16f (A3Q2 UpdateSewerStairsObject): the saved stairs take the update mode, then mode 2 and
     // an operate timer; a stairs GUID that is gone sets the update mode to 2.
     D2QuestDataA3Q2Strc * pA3Q2 = Quest(pGame, QUESTINT_KhalimsWill)->pQuestSpecificData.pA3Q2;
-    D2UnitStrc * pStairs = WorldObject(0x16f, 4, 12);
+    UNIT * pStairs = WorldObject(0x16f, 4, 12);
     if (pStairs) {
         pA3Q2->bSewerStairsInitialized = 1;
-        pA3Q2->nSewerStairsGUID = (int)pStairs->nUnitGUID;
+        pA3Q2->nSewerStairsGUID = (int)pStairs->dwId;
         pA3Q2->nSewerStairsUpdateMode = 1;
         Q::DispatchObjectEvent(pGame, pStairs);
-        CHECK(Mode(pStairs) == 1);
+        CHECK(Mode(pStairs) == OBJECT_MODE_OPERATING);
         CHECK(pA3Q2->nSewerStairsUpdateMode == 2);
         CHECK(TimerFrame(pStairs, 1) == (D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(0x16f)->FrameCnt[1] >> 8) + nFrame);
         pA3Q2->nSewerStairsGUID = 0x7ffffff0;
@@ -208,18 +209,18 @@ TEST_CASE("quests: framework DispatchObjectEvent routes each object class to its
     }
 
     // 0x178, the forge (A4Q3 TimerCallbackDropForgeRunes): the set-up flag puts it in Special2.
-    D2UnitStrc * pForge = WorldObject(0x178, 8, 12);
+    UNIT * pForge = WorldObject(0x178, 8, 12);
     if (pForge) {
         D2QuestDataA4Q3Strc * pA4Q3 = Quest(pGame, QUESTINT_HellsForge)->pQuestSpecificData.pA4Q3;
         pA4Q3->bSetupUpdateFlag = 1;
         pA4Q3->bDropActive = 0;
         Q::DispatchObjectEvent(pGame, pForge);
-        CHECK(Mode(pForge) == eD2ObjectAnimMode_ns::Special2);
+        CHECK(Mode(pForge) == OBJECT_MODE_SPECIAL1);
     }
 
     // 0x1da, an Ancients' statue (A5Q5 SpawnAncientTimer): with three spawned nothing more; else
     // its Ancient spawns at the statue, the statue goes to mode 4 and slot 1 is recorded.
-    D2UnitStrc * pStatue = WorldObject(0x1da, 12, 12);
+    UNIT * pStatue = WorldObject(0x1da, 12, 12);
     if (pStatue) {
         D2QuestDataA5Q5Strc * pA5Q5 = Quest(pGame, QUESTINT_RiteOfPassage)->pQuestSpecificData.pA5Q5;
         pA5Q5->nSpawnedAncientCount = 3;
@@ -228,18 +229,18 @@ TEST_CASE("quests: framework DispatchObjectEvent routes each object class to its
         CHECK(d2game_units::AllUnits().size() == nNow);
         pA5Q5->nSpawnedAncientCount = 0;
         pA5Q5->nResurrectionCount = 0;
-        Units::ChangeAnimMode(pStatue, 0);
+        Units::ChangeAnimMode(pStatue, OBJECT_MODE_NEUTRAL);
         Q::DispatchObjectEvent(pGame, pStatue);
         if (pA5Q5->nSpawnedAncientCount == 1) {
             CHECK(pA5Q5->abAncientSpawned[0] == 1);
-            D2UnitStrc * pAncient = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, pA5Q5->anAncientMonsterGUID[0]);
+            UNIT * pAncient = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, pA5Q5->anAncientMonsterGUID[0]);
             REQUIRE(pAncient != nullptr);
-            CHECK(Mode(pStatue) == 4);
+            CHECK(Mode(pStatue) == OBJECT_MODE_SPECIAL1);
             CHECK(pA5Q5->anStatueMode[1] == 4);
             // The Ancients are superuniques of hcIdx 0x2b-0x2d: OnMonsterKilled forces event 8 to an
             // inactive quest for them (docs/quests.md, "Attachment").
             D2QuestDataStrc * pDen = Quest(pGame, QUESTINT_DenOfEvil);
-            pDen->sStateFunctions.fpQuestStateHandler[8] = SpyHandler;
+            pDen->sStateFunctions.pCallback[8] = SpyHandler;
             pDen->bIsActive = 0;
             Q::AttachToUnitByQuestId(pGame, pAncient, QUESTINT_DenOfEvil);
             SpyCalls().clear();
@@ -258,23 +259,23 @@ TEST_CASE("quests: framework DispatchObjectEvent routes each object class to its
     pA5Q3->nAnyaCorpseGUID = 0x7ffffff0;
     Quest(pGame, QUESTINT_BetrayalOfHaggorath)->pQuestSpecificData.pA5Q4->bNotifiedCompletion = 0;
     for (int nClass : {0x1cd, 0x1cb}) {
-        D2UnitStrc * pObject = WorldObject(nClass, 16, 4 + (nClass & 3));
+        UNIT * pObject = WorldObject(nClass, 16, 4 + (nClass & 3));
         if (pObject) {
             const size_t nNow = d2game_units::AllUnits().size();
             Q::DispatchObjectEvent(pGame, pObject);
             CHECK(d2game_units::AllUnits().size() == nNow);
         }
     }
-    D2UnitStrc * pAnyaMark = WorldObject(0x1cc, 16, 12);
+    UNIT * pAnyaMark = WorldObject(0x1cc, 16, 12);
     if (pAnyaMark) {
-        Quest(pGame, QUESTINT_PrisonOfIce)->bIsNotIntroduction = 1;
+        Quest(pGame, QUESTINT_PrisonOfIce)->bInThisGame = 1;
         pA5Q3->bFrozenAnyaSpawning = 0;
         const std::set<std::pair<int, uint32_t>> aBeforeAnya = d2game_units::AllUnits();
         Q::DispatchObjectEvent(pGame, pAnyaMark);
-        const std::vector<D2UnitStrc *> aAnya = NewUnits(aBeforeAnya, UNIT_OBJECT, 0x22e);
+        const std::vector<UNIT *> aAnya = NewUnits(aBeforeAnya, UNIT_OBJECT, 0x22e);
         if (pA5Q3->bFrozenAnyaSpawning) {
             REQUIRE(aAnya.size() == 1);
-            CHECK(pA5Q3->nFrozenAnyaObjectGUID == (int)aAnya[0]->nUnitGUID);
+            CHECK(pA5Q3->nFrozenAnyaObjectGUID == (int)aAnya[0]->dwId);
         } else {
             CHECK(TimerFrame(pAnyaMark, 7) == nFrame + 0x19);
         }
@@ -282,7 +283,7 @@ TEST_CASE("quests: framework DispatchObjectEvent routes each object class to its
 
     // 0x173, the Countess' chest marker (A1Q5 TriggerCountessDeathEffect): after the reward, before
     // the effect played, with no chests the marker re-arms at +10; otherwise nothing.
-    D2UnitStrc * pTower = WorldObject(0x173, 16, 16);
+    UNIT * pTower = WorldObject(0x173, 16, 16);
     if (pTower) {
         D2QuestDataA1Q5Strc * pA1Q5 = Quest(pGame, QUESTINT_ForgottenTower)->pQuestSpecificData.pA1Q5;
         pA1Q5->bRewardDistributed = 0;
@@ -298,18 +299,18 @@ TEST_CASE("quests: framework DispatchObjectEvent routes each object class to its
     // The lookups find nothing when the quest is missing: the object is left as it was.
     if (pPortal) {
         HiddenQuest tHide(pCain);
-        Units::ChangeAnimMode(pPortal, 1);
+        Units::ChangeAnimMode(pPortal, OBJECT_MODE_OPERATING);
         Q::DispatchObjectEvent(pGame, pPortal);
-        CHECK(Mode(pPortal) == 1);
+        CHECK(Mode(pPortal) == OBJECT_MODE_OPERATING);
     }
     // A class with no hook does nothing.
-    D2UnitStrc * pOther = WorldObject(1, 20, 4);
+    UNIT * pOther = WorldObject(1, 20, 4);
     if (pOther) {
         const uint32_t nWas = Mode(pOther);
         Q::DispatchObjectEvent(pGame, pOther);
         CHECK(Mode(pOther) == nWas);
     }
-    pGame->pQuestControl->sSeed = tSeedWas;
+    pGame->hsQuestList->sSeed = tSeedWas;
 }
 
 TEST_CASE("quests: framework the object inits set their objects from the quest, or to mode 2 without it") {
@@ -318,7 +319,7 @@ TEST_CASE("quests: framework the object inits set their objects from the quest, 
     ::SGAMEDATA * pGame = pWorld->pGame;
     d2game_units::UnitScope tUnits;
     QuestScope tScope(pGame);
-    D2UnitStrc * pObject = WorldObject(1, 6, 6);
+    UNIT * pObject = WorldObject(1, 6, 6);
     REQUIRE(pObject != nullptr);
     D2ObjectInitFnArg tArg;
     memset(&tArg, 0, sizeof(tArg));
@@ -334,45 +335,45 @@ TEST_CASE("quests: framework the object inits set their objects from the quest, 
     pA1Q4->sSub.nCairnAnimState = 3;
     pA1Q4->sSub.bCairnStonesObjectSaved = 0;
     Q::InitFuncCainGibbet(&tArg);
-    CHECK(Mode(pObject) == 3);
+    CHECK(Mode(pObject) == OBJECT_MODE_SPECIAL0);
     CHECK(pA1Q4->sSub.bCairnStonesObjectSaved == 1);
-    CHECK(pA1Q4->sSub.nCairnStonesObjectGUID == (int)pObject->nUnitGUID);
+    CHECK(pA1Q4->sSub.nCairnStonesObjectGUID == (int)pObject->dwId);
     // InitFuncMalus @00544950 -> A1Q4 UpdateCainNpcAnimState on Tools of the Trade: Malus taken, its
     // GUID, the Malus mode (2 before the introduction).
     D2QuestDataStrc * pTools = Quest(pGame, QUESTINT_ToolsOfTheTrade);
     D2QuestDataA1Q3Strc * pA1Q3 = pTools->pQuestSpecificData.pA1Q3;
-    pTools->bIsNotIntroduction = 1;
+    pTools->bInThisGame = 1;
     pA1Q3->nMalusMode = 1;
     pA1Q3->bMalusTaken = 0;
     Q::InitFuncMalus(&tArg);
     CHECK(pA1Q3->bMalusTaken == 1);
-    CHECK(pA1Q3->nMalusGUID == (int)pObject->nUnitGUID);
-    CHECK(Mode(pObject) == 1);
-    pTools->bIsNotIntroduction = 0;
+    CHECK(pA1Q3->nMalusGUID == (int)pObject->dwId);
+    CHECK(Mode(pObject) == OBJECT_MODE_OPERATING);
+    pTools->bInThisGame = 0;
     Q::InitFuncMalus(&tArg);
     CHECK(pA1Q3->nMalusMode == 2);
-    CHECK(Mode(pObject) == 2);
+    CHECK(Mode(pObject) == OBJECT_MODE_OPENED);
     // InitFuncTaintedSunAltar @00544910 -> A2Q3 OnViperAmuletInit (not introduced): the GUID and
     // the update mode.
     D2QuestDataStrc * pSun = Quest(pGame, QUESTINT_TheTaintedSun);
     D2QuestDataA2Q3Strc * pA2Q3 = pSun->pQuestSpecificData.pA2Q3;
-    pSun->bIsNotIntroduction = 0;
+    pSun->bInThisGame = 0;
     pA2Q3->nViperAmuletUpdateFlag = 3;
     pA2Q3->bViperAmuletInitialized = 0;
     Q::InitFuncTaintedSunAltar(&tArg);
     CHECK(pA2Q3->bViperAmuletInitialized);
-    CHECK(pA2Q3->nViperAmuletUnitGUID == (int)pObject->nUnitGUID);
-    CHECK(Mode(pObject) == 3);
+    CHECK(pA2Q3->nViperAmuletUnitGUID == (int)pObject->dwId);
+    CHECK(Mode(pObject) == OBJECT_MODE_SPECIAL0);
     // InitFuncLamEsenTome @00544e30 -> A3Q1 InitObjectMode: mode 2 before the introduction, else the
     // tome mode.
     D2QuestDataStrc * pTome = Quest(pGame, QUESTINT_LamEsensTome);
-    pTome->bIsNotIntroduction = 0;
+    pTome->bInThisGame = 0;
     Q::InitFuncLamEsenTome(&tArg);
-    CHECK(Mode(pObject) == 2);
-    pTome->bIsNotIntroduction = 1;
+    CHECK(Mode(pObject) == OBJECT_MODE_OPENED);
+    pTome->bInThisGame = 1;
     pTome->pQuestSpecificData.pA3Q1->nTomeObjectMode = 1;
     Q::InitFuncLamEsenTome(&tArg);
-    CHECK(Mode(pObject) == 1);
+    CHECK(Mode(pObject) == OBJECT_MODE_OPERATING);
 
     // Without their quest the three inits put the object in mode 2 unless it already is (the
     // fallback compares against Walk, 2).
@@ -382,14 +383,14 @@ TEST_CASE("quests: framework the object inits set their objects from the quest, 
         HiddenQuest tHideSun(pSun);
         void(__fastcall * aInits[3])(D2ObjectInitFnArg *) = {Q::InitFuncCainGibbet, Q::InitFuncMalus, Q::InitFuncTaintedSunAltar};
         for (int i = 0; i < 3; i++) {
-            Units::ChangeAnimMode(pObject, 1);
+            Units::ChangeAnimMode(pObject, OBJECT_MODE_OPERATING);
             aInits[i](&tArg);
-            CHECK(Mode(pObject) == 2);
-            Units::ChangeAnimMode(pObject, 0);
+            CHECK(Mode(pObject) == OBJECT_MODE_OPENED);
+            Units::ChangeAnimMode(pObject, OBJECT_MODE_NEUTRAL);
             aInits[i](&tArg);
-            CHECK(Mode(pObject) == 2);
+            CHECK(Mode(pObject) == OBJECT_MODE_OPENED);
             aInits[i](&tArg);
-            CHECK(Mode(pObject) == 2);
+            CHECK(Mode(pObject) == OBJECT_MODE_OPENED);
         }
     }
 
@@ -413,16 +414,16 @@ TEST_CASE("quests: framework the object inits set their objects from the quest, 
     pA2Q4->bShouldSpawnJerhyn = 0;
     pA2Q4->bJerhynAiActive = 0;
     D2QuestDataStrc * pTombs = Quest(pGame, QUESTINT_TheSevenTombs);
-    pTombs->bIsNotIntroduction = 1;
+    pTombs->bInThisGame = 1;
     pTombs->nStateFlag = 1;
     REQUIRE(!GameFlag(pGame, QUEST_SpokeToJerhyn, (eD2QuestState)0xd));
     REQUIRE(!GameFlag(pGame, QUEST_TheArcaneSanctuary, (eD2QuestState)0xd));
     const std::set<std::pair<int, uint32_t>> aBeforeJerhyn = d2game_units::AllUnits();
     Q::InitFuncJerhynPosition(&tArg);
-    const std::vector<D2UnitStrc *> aJerhyn = NewUnits(aBeforeJerhyn, UNIT_MONSTER, 0xc9);
+    const std::vector<UNIT *> aJerhyn = NewUnits(aBeforeJerhyn, UNIT_MONSTER, 0xc9);
     if (pA2Q4->bJerhynAiActive) {
         REQUIRE(aJerhyn.size() == 1);
-        CHECK(pA2Q4->nJerhynMonsterGUID == (int)aJerhyn[0]->nUnitGUID);
+        CHECK(pA2Q4->nJerhynMonsterGUID == (int)aJerhyn[0]->dwId);
     }
     // The Seven Tombs not started (state 2+): PlaceJerhyn returns before spawning.
     pTombs->nStateFlag = 2;
@@ -446,16 +447,16 @@ TEST_CASE("quests: framework the object inits set their objects from the quest, 
     tOperate.sArg.pGame = pGame;
     int nSpot = 0;
     for (int nClass : {1, 0x3d, 0x16f}) {
-        D2UnitStrc * pChest = WorldObject(1, 2 + 3 * nSpot, 10);
+        UNIT * pChest = WorldObject(1, 2 + 3 * nSpot, 10);
         nSpot++;
         REQUIRE(pChest != nullptr);
         D2ObjectsTxt * pTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(nClass);
-        tOperate.sArg.pVictim = pChest;
+        tOperate.sArg.hObject = pChest;
         tOperate.nObjectClassId = nClass;
-        Units::ChangeAnimMode(pChest, 0);
+        Units::ChangeAnimMode(pChest, OBJECT_MODE_NEUTRAL);
         pChest->eUnitFlags |= UNITFLAG_TARGETABLE;
         CHECK(Q::OpenQuestChest(&tOperate) == 1);
-        CHECK(Mode(pChest) == (pTxt->Mode[1] ? (uint32_t)Operating : (uint32_t)Opened));
+        CHECK(Mode(pChest) == (pTxt->Mode[1] ? (uint32_t)OBJECT_MODE_OPERATING : (uint32_t)OBJECT_MODE_OPENED));
         CHECK((pChest->eUnitFlags & UNITFLAG_TARGETABLE) == 0);
         if (pTxt->Mode[1]) {
             // SetEvent moves a frame not after the current one to the next frame.
@@ -479,17 +480,17 @@ TEST_CASE("quests: framework preset loads, monster creation hooks, council hooks
     // ignored.
     D2PathPosStrc aPositions[1] = {{0, pWorld->nX, pWorld->nY}};
     D2MapAIStrc tMap;
-    tMap.nSize = 1;
+    tMap.nNodes = 1;
     tMap.pPosition = aPositions;
     D2QuestDataA5Q1Strc * pA5Q1 = Quest(pGame, QUESTINT_SiegeOnHaggorath)->pQuestSpecificData.pA5Q1;
     D2QuestDataA5Q3Strc * pA5Q3 = Quest(pGame, QUESTINT_PrisonOfIce)->pQuestSpecificData.pA5Q3;
-    D2UnitStrc * pMonster = MonsterNearWorld(pWorld, 0);
+    UNIT * pMonster = MonsterNearWorld(pWorld, 0);
     REQUIRE(pMonster != nullptr);
     pA5Q1->pPresetDrlgFile = nullptr;
     Q::DispatchPresetObjectLoad(pGame, pMonster, &tMap);
     CHECK(pA5Q1->pPresetDrlgFile == nullptr);
     // The 0x21f object's own init spawns Shenk (A5Q1 sets bShenkSpawned and his GUID).
-    D2UnitStrc * pShenkMark = WorldObject(0x21f, 6, 6);
+    UNIT * pShenkMark = WorldObject(0x21f, 6, 6);
     if (pShenkMark) {
         pA5Q1->pPresetDrlgFile = nullptr;
         Q::DispatchPresetObjectLoad(pGame, pShenkMark, nullptr);
@@ -499,13 +500,13 @@ TEST_CASE("quests: framework preset loads, monster creation hooks, council hooks
         Q::DispatchPresetObjectLoad(pGame, pShenkMark, &tMap);
         REQUIRE(pA5Q1->pPresetDrlgFile != nullptr);
         CHECK(pA5Q1->pPresetDrlgFile != &tMap);
-        CHECK(pA5Q1->pPresetDrlgFile->nSize == 1);
+        CHECK(pA5Q1->pPresetDrlgFile->nNodes == 1);
         CHECK(pA5Q1->pPresetDrlgFile->pPosition[0].nXpos == pWorld->nX);
         // Shenk alive and the map not yet taken: it moves to his AI, bDrlgMapTaken set.
-        D2UnitStrc * pShenk = MonsterNearWorld(pWorld, 0, -3);
+        UNIT * pShenk = MonsterNearWorld(pWorld, 0, -3);
         REQUIRE(pShenk != nullptr);
         pA5Q1->bShenkSpawned = 1;
-        pA5Q1->nShenkMonsterGUID = (int)pShenk->nUnitGUID;
+        pA5Q1->nShenkMonsterGUID = (int)pShenk->dwId;
         pA5Q1->bDrlgMapTaken = 0;
         Q::DispatchPresetObjectLoad(pGame, pShenkMark, &tMap);
         CHECK(pA5Q1->pPresetDrlgFile == nullptr);
@@ -515,20 +516,20 @@ TEST_CASE("quests: framework preset loads, monster creation hooks, council hooks
             CHECK(*ppShenkMap != nullptr);
         }
     }
-    D2UnitStrc * pAnya1 = WorldObject(0x1cb, 10, 6);
+    UNIT * pAnya1 = WorldObject(0x1cb, 10, 6);
     if (pAnya1) {
         pA5Q3->bFrozenAnyaSpawned = 0;
         Q::DispatchPresetObjectLoad(pGame, pAnya1, &tMap);
         CHECK(pA5Q3->pDrlgMap != nullptr);
     }
-    D2UnitStrc * pAnya2 = WorldObject(0x1cd, 6, 10);
+    UNIT * pAnya2 = WorldObject(0x1cd, 6, 10);
     if (pAnya2) {
         pA5Q3->bAnyaMonsterAlive = 0;
         pA5Q3->pAnyaRescuedDrlgMap = nullptr;
         Q::DispatchPresetObjectLoad(pGame, pAnya2, &tMap);
         CHECK(pA5Q3->pAnyaRescuedDrlgMap != nullptr);
     }
-    D2UnitStrc * pPlain = WorldObject(1, 10, 10);
+    UNIT * pPlain = WorldObject(1, 10, 10);
     if (pPlain) {
         D2MapAIStrc * pWas = pA5Q3->pDrlgMap;
         Q::DispatchPresetObjectLoad(pGame, pPlain, &tMap);
@@ -549,13 +550,13 @@ TEST_CASE("quests: framework preset loads, monster creation hooks, council hooks
     // unit's GUID counted once.
     D2QuestDataStrc * pTemple = Quest(pGame, QUESTINT_TheBlackenedTemple);
     D2QuestDataA3Q5Strc * pA3Q5 = pTemple->pQuestSpecificData.pA3Q5;
-    pTemple->bIsNotIntroduction = 1;
+    pTemple->bInThisGame = 1;
     pA3Q5->nCouncilKillCount = 0;
     pA3Q5->bCouncilTrackingActive = 0;
     Q::OnUniqueMonsterSpawned(pGame, pMonster);
     CHECK(pA3Q5->bCouncilTrackingActive);
     CHECK(pA3Q5->nCouncilKillCount == 1);
-    CHECK(pA3Q5->anCouncilKillerGUIDs[0] == (int)pMonster->nUnitGUID);
+    CHECK(pA3Q5->anCouncilKillerGUIDs[0] == (int)pMonster->dwId);
     Q::OnUniqueMonsterSpawned(pGame, pMonster);
     CHECK(pA3Q5->nCouncilKillCount == 1);
 
@@ -566,14 +567,14 @@ TEST_CASE("quests: framework preset loads, monster creation hooks, council hooks
     pA3Q4->bCanDropBird = 1;
     pA3Q4->bBirdDropEnabled = 1;
     pA3Q4->bBossKillTracking = 1;
-    pBird->bIsNotIntroduction = 1;
+    pBird->bInThisGame = 1;
     Q::CheckGoldenBirdDrop(pGame, pMonster);
     CHECK(pA3Q4->bCanDropBird == 1);
     Q::AttachToUnitByQuestId(pGame, pMonster, QUESTINT_TheGoldenBird);
     Q::OnGoldenBirdCouncilKilled(pGame, pMonster);
     CHECK(pA3Q4->bBossKillTracking == 1);
     // A unit without a quest list returns at once.
-    D2UnitStrc * pBare = MonsterNearWorld(pWorld, 0, -3);
+    UNIT * pBare = MonsterNearWorld(pWorld, 0, -3);
     REQUIRE(pBare != nullptr);
     Q::OnGoldenBirdCouncilKilled(pGame, pBare);
     CHECK(pA3Q4->bBossKillTracking == 1);
@@ -589,17 +590,17 @@ TEST_CASE("quests: framework preset loads, monster creation hooks, council hooks
     // the search; a class MonStats lacks fails every retry and gives null.
     D2DrlgRoomCoordsStrc tCoords;
     D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pWorld->pRoom, &tCoords);
-    D2UnitStrc * pStepped = Q::SpawnMonsterNearCoords(pGame, tCoords.dwXStart - 2, tCoords.dwYStart - 2, pWorld->pRoom, 1, 0);
+    UNIT * pStepped = Q::SpawnMonsterNearCoords(pGame, tCoords.nBackCornerGameX - 2, tCoords.nBackCornerGameY - 2, pWorld->pRoom, 1, 0);
     if (pStepped) {
         CHECK((pStepped->eUnitFlags & (UNITFLAG_ISRESURRECT | UNITFLAG_ISINIT)) == (UNITFLAG_ISRESURRECT | UNITFLAG_ISINIT));
     }
     CHECK(Q::SpawnMonsterNearCoords(pGame, pWorld->nX, pWorld->nY, pWorld->pRoom, 0, 0x7fff) == nullptr);
 
     // RemoveItemFromRoomAndDelete @005454e0: a ground item leaves the room and the game.
-    D2UnitStrc * pItem = d2game_items::NewItem("hp1");
+    UNIT * pItem = d2game_items::NewItem("hp1");
     REQUIRE(pItem != nullptr);
     D2Game::ITEMS::Items::Drop::DropItem(pGame, nullptr, pItem, pWorld->pRoom, pWorld->nX + 2, pWorld->nY + 2);
-    const uint32_t nGuid = pItem->nUnitGUID;
+    const uint32_t nGuid = pItem->dwId;
     REQUIRE(D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nGuid) == pItem);
     Q::RemoveItemFromRoomAndDelete(pGame, pItem);
     CHECK(D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nGuid) == nullptr);
@@ -612,10 +613,10 @@ TEST_CASE("quests: framework RemoveQuestItemFromPlayer takes an equipped item of
     ::SGAMEDATA * pGame = tPlayer.pGame;
     // sRemoveItemFromInventory @005440a0, the Equipment arm: TakeItemFromBodyLoc. The Amazon starts
     // with equipped items; the first one found by code is no longer worn afterwards.
-    D2UnitStrc * pWorn = nullptr;
-    for (D2UnitStrc * p = D2Common::INVENTORY::Inventory::GetFirstItem(tPlayer.pUnit->pInventory); p;
+    UNIT * pWorn = nullptr;
+    for (UNIT * p = D2Common::INVENTORY::Inventory::GetFirstItem(tPlayer.pUnit->pInventory); p;
          p = D2Common::INVENTORY::Inventory::GetNextItem(p)) {
-        if (UnitGetMode(p) == eD2ItemAnimMode_ns::Equipment) {
+        if (UnitGetMode(p) == ITEM_MODE_INVBODY) {
             pWorn = p;
             break;
         }
@@ -624,6 +625,6 @@ TEST_CASE("quests: framework RemoveQuestItemFromPlayer takes an equipped item of
     const uint32_t nCode = D2Common::ITEMS::Items::GetItemsTxtCode(pWorn);
     REQUIRE(D2Game::ITEMS::Items::Drop::HasQuestItem(pGame, tPlayer.pUnit, nCode) == pWorn);
     Q::RemoveQuestItemFromPlayer(pGame, tPlayer.pUnit, nCode);
-    D2UnitStrc * pAfter = D2Game::ITEMS::Items::Drop::HasQuestItem(pGame, tPlayer.pUnit, nCode);
-    CHECK((pAfter == nullptr || UnitGetMode(pAfter) != eD2ItemAnimMode_ns::Equipment));
+    UNIT * pAfter = D2Game::ITEMS::Items::Drop::HasQuestItem(pGame, tPlayer.pUnit, nCode);
+    CHECK((pAfter == nullptr || UnitGetMode(pAfter) != ITEM_MODE_INVBODY));
 }

@@ -20,7 +20,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "int32_t"
       ],
       "dh": "5a6a00c3",
@@ -48,7 +48,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "int32_t"
       ],
       "dh": "2d296697",
@@ -77,7 +77,7 @@
         "Unknown1"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "46c8153e",
@@ -107,7 +107,7 @@
       ],
       "usedTypes": [
         "D2MonStatsTxt",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "730e6e5c",
       "paramStorage": [
@@ -141,11 +141,11 @@
         "GetSkillByIdAndOwner",
         "AllocSkill",
         "AddSkill",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendSetSkillLevel",
         "UpdatePassiveSkillStats",
         "UpdatePetMax",
-        "GetSkillLevel",
+        "SkillsGetLevel",
         "GetLeftSkill",
         "SelectSkill",
         "GetRightSkill",
@@ -160,13 +160,13 @@
         "AddOrRemoveItemSkillThunk"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2ItemStatCostTxt",
         "D2MonStatsTxt",
         "D2SUnitEventStrc",
         "D2SkillStrc",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2Skills",
         "eD2States",
@@ -219,8 +219,8 @@
         "SendItemOnGround"
       ],
       "usedTypes": [
-        "D2ClientStrc",
-        "D2UnitStrc"
+        "SCLIENT",
+        "UNIT"
       ],
       "dh": "ae356e6a",
       "paramStorage": [
@@ -249,8 +249,8 @@
         "SendDropItemPacket"
       ],
       "usedTypes": [
-        "D2ClientStrc",
-        "D2UnitStrc"
+        "SCLIENT",
+        "UNIT"
       ],
       "dh": "cf1910ba",
       "paramStorage": [
@@ -279,16 +279,16 @@
         "GetFirstItem",
         "GetNextItem",
         "GetCarriedItem",
-        "CheckItemFlag",
+        "ITEMSDataTestFlagsDebug",
         "EditItemDataItemFlag",
         "GetType",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendSetSpellIcon"
       ],
       "usedTypes": [
-        "D2ClientStrc",
-        "D2UnitStrc",
-        "eD2UnitType",
+        "SCLIENT",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t",
         "uint16_t"
       ],
@@ -323,7 +323,7 @@
         "SendStackableUsagePackets"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "7f57043f",
       "paramStorage": [
@@ -354,7 +354,7 @@
       ],
       "usedTypes": [
         "D2BooksTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "int32_t",
         "uint32_t"
@@ -362,7 +362,7 @@
       "dh": "9bc0fa5e",
       "paramStorage": [
         [
-          "pUnit",
+          "pItem",
           "ESI:4"
         ]
       ]
@@ -383,18 +383,18 @@
         "GetSkillByIdAndOwner",
         "GetQuantity",
         "SetQuantity",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendUpdateItemSkill",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "b1da1c8d",
@@ -408,7 +408,7 @@
           "EDI:4"
         ],
         [
-          "pUnit2",
+          "pItem",
           "EAX:4"
         ]
       ]
@@ -436,16 +436,16 @@
         "AddUnitStat",
         "AllocSkillPoint",
         "SetQuantity",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendUpdateItemSkill",
         "GetLeftSkill",
         "SelectSkill",
         "GetRightSkill"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "int32_t"
       ],
@@ -483,7 +483,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "72a63105",
@@ -513,22 +513,22 @@
         "sITEMSAddStatsList",
         "StatsGetState",
         "ITEMSIsA",
-        "GetItemQuality",
+        "ITEMSDataGetModType",
         "ProcessSetItemEquip",
         "ItemsGetLine",
         "GemsGetLine",
         "GetItemsTxtGemApplyType",
         "ApplyItemToOwner",
         "GetEquipedWeapon",
-        "CanDualWield",
-        "CheckItemFlag",
+        "UnitCanCarryTwoWeapons",
+        "ITEMSDataTestFlagsDebug",
         "SetItemStatActive",
         "UpdateAnimSpeed"
       ],
       "usedTypes": [
         "D2GemsTxt",
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -567,7 +567,7 @@
         "sITEMSAddStatsList"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -609,8 +609,8 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
-        "D2UnitStrc *",
+        "UNIT",
+        "UNIT *",
         "uint32_t"
       ],
       "dh": "390a8abb",
@@ -645,7 +645,7 @@
       ],
       "usedTypes": [
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "983efad1",
@@ -680,7 +680,7 @@
       ],
       "usedTypes": [
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "int32_t",
         "uint32_t"
@@ -720,7 +720,7 @@
       "usedTypes": [
         "D2SkillStrc",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "3eaf0b75",
@@ -760,7 +760,7 @@
       ],
       "usedTypes": [
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -790,7 +790,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "16772de1",
@@ -820,19 +820,19 @@
         "StatsGetState",
         "RemoveUnitTimersByType",
         "SeverItemGetOwner",
-        "GetItemQuality",
+        "ITEMSDataGetModType",
         "ProcessSetItemEquip",
         "GetEquipedWeapon",
-        "CheckItemFlag",
+        "ITEMSDataTestFlagsDebug",
         "RemoveFromOwnerAndRecalc",
-        "CanDualWield",
+        "UnitCanCarryTwoWeapons",
         "ITEMSIsA",
         "SetItemStatActive",
         "RemoveItemStates",
         "UpdateResourceStats"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t"
@@ -890,10 +890,10 @@
         "InitUpdateEventAttachEventSound"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "uint16_t",
         "uint32_t"
       ],
@@ -932,9 +932,9 @@
         "InitUpdateEventAttachEventSound"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2UnitStrc",
-        "eD2UnitType",
+        "ROOM",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "b3dc8566",
@@ -1003,7 +1003,7 @@
       "namespace": "D2Game::ITEMS::ItemMode",
       "calledFunctions": [
         "sCheckDuplicateQuestItem",
-        "GetItemQuality",
+        "ITEMSDataGetModType",
         "GetItemDataFileIndex",
         "GetCarriedItem",
         "GetNextItem",
@@ -1014,7 +1014,7 @@
       "usedTypes": [
         "D2ItemsTxt",
         "D2UniqueItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eInventoryPage",
         "uint32_t"
       ],
@@ -1048,7 +1048,7 @@
         "CheckIfPickable",
         "GetFirstItem",
         "ItemsGetLine",
-        "GetItemQuality",
+        "ITEMSDataGetModType",
         "GetItemDataFileIndex",
         "InvGetUniqueItemsTxtLine",
         "sCheckDuplicateQuestItem",
@@ -1067,7 +1067,7 @@
         "D2ItemsTxt",
         "D2UniqueItemsTxt",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2QuestState",
         "eD2Quests",
@@ -1110,7 +1110,7 @@
         "sGetItemPageForUnit",
         "UnitGetRoom",
         "AllocDrlgDelete",
-        "GetItemDataType",
+        "ITEMSGetType",
         "sPickingGold",
         "RemoveCollisionVector",
         "RemoveUnitFromRoom",
@@ -1128,11 +1128,11 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "SGAMEDATA",
         "eD2ItemTypes",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -1174,12 +1174,12 @@
         "FindEquippedItemForStack",
         "FindBackpackItemForStack",
         "AreStackablesEqual",
-        "GetMaxStack",
+        "ITEMSGetMaxStack",
         "CheckIfItemHasDurability",
         "SetUnitStat",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendUpdateItemStats",
-        "GetItemDataType",
+        "ITEMSGetType",
         "sUpdateBookSkillQuantity",
         "UnitGetRoom",
         "AllocDrlgDelete",
@@ -1192,13 +1192,13 @@
         "exit"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2InventoryStrc",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "SGAMEDATA",
         "eD2ItemTypes",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint16_t",
         "uint32_t"
@@ -1233,9 +1233,9 @@
         "CheckAutoStack",
         "FindMatchingScrollBook",
         "StatsGetCurrentStat",
-        "GetMaxStack",
+        "ITEMSGetMaxStack",
         "SetUnitStat",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendUpdateItemStats",
         "sUpdateBookSkillQuantity",
         "UnitGetRoom",
@@ -1249,12 +1249,12 @@
         "exit"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2InventoryStrc",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint16_t",
         "uint32_t"
@@ -1296,14 +1296,14 @@
         "UnitGetStatValueUnchecked"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
       "dh": "de04d869",
       "paramStorage": [
         [
-          "pOwner",
+          "pUnit",
           "ECX:4"
         ],
         [
@@ -1311,7 +1311,7 @@
           "ESI:4"
         ],
         [
-          "pUnit",
+          "pItem",
           "EBX:4"
         ]
       ]
@@ -1355,9 +1355,9 @@
         "FindBestBodyLocForItem",
         "CheckEquipRequirements",
         "GetRequiredBodyType",
-        "CheckItemFlag",
+        "ITEMSDataTestFlagsDebug",
         "CheckIfItemIsNotBrokenAndNotDisabled",
-        "GetItemDataType",
+        "ITEMSGetType",
         "GetItemByGridOffset",
         "IsQuiver",
         "GetTxtItemTypesShoots",
@@ -1371,8 +1371,8 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
-        "eD2BodyLoc",
+        "UNIT",
+        "EINVBODYLOC",
         "eD2ItemTypes",
         "int32_t",
         "uint32_t"
@@ -1384,7 +1384,7 @@
           "ECX:4"
         ],
         [
-          "pUnit2",
+          "pItem",
           "EDX:4"
         ],
         [
@@ -1411,7 +1411,7 @@
         "Unknown2"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "9f7566a8",
@@ -1464,7 +1464,7 @@
         "UnequipItemStats"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -1504,9 +1504,9 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
-        "eD2BodyLoc",
+        "EINVBODYLOC",
         "int32_t",
         "uint32_t"
       ],
@@ -1540,13 +1540,13 @@
         "sCheckItemForPlayer",
         "StatsGetCurrentStat",
         "GetLeftSkill",
-        "GetOwnerGUID",
-        "GetSkillId",
+        "SkillsGetItemId",
+        "SkillsGetType",
         "GetRightSkill"
       ],
       "usedTypes": [
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "int32_t"
       ],
@@ -1582,7 +1582,7 @@
       ],
       "usedTypes": [
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "3325f88a",
@@ -1616,7 +1616,7 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2ItemTypes",
         "int32_t",
         "uint32_t"
@@ -1645,12 +1645,12 @@
       "namespace": "D2Game::ITEMS::ItemMode",
       "calledFunctions": [
         "GetPlayerOrOwnerClient",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "GetOwnerUnit"
       ],
       "usedTypes": [
-        "D2ClientStrc",
-        "D2UnitStrc"
+        "SCLIENT",
+        "UNIT"
       ],
       "dh": "e61a7904",
       "paramStorage": [
@@ -1683,26 +1683,26 @@
         "sCheckCanPickup",
         "GetNextItem",
         "GetItemByGridOffset",
-        "CheckItemFlag",
+        "ITEMSDataTestFlagsDebug",
         "SwapPrimaryWeaponOnRemoval",
         "GetAnimOrSeqMode",
         "UnequipItemStats",
         "GetBodyLocation",
         "UpdatePrimaryWeapon",
         "sITEMSAddStatsList",
-        "GetItemQuality",
+        "ITEMSDataGetModType",
         "sRestoreSelectedSkills",
         "RefreshInventory",
         "GetOwnerUnit",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendItemUpdateRequirementsMet"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
-        "eD2BodyLoc",
+        "EINVBODYLOC",
         "int32_t",
         "uint32_t"
       ],
@@ -1737,7 +1737,7 @@
         "RecalcEquippedItemStates"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -1776,11 +1776,11 @@
         "RemoveItem",
         "GetContainingInventoryPage",
         "GetInventoryRecordId",
-        "GetYPosFromDynamicPathUnit",
-        "GetXPosFromDynamicPathUnit",
+        "UnitGetGameY",
+        "UnitGetGameX",
         "CheckDebug",
         "SetItemDataPage",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendRemoveObject",
         "DeleteItemAndFreeUnit",
         "GetInstructionPointer",
@@ -1788,9 +1788,9 @@
         "exit"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eInventoryPage",
         "int32_t",
@@ -1828,14 +1828,14 @@
       "namespace": "D2Game::ITEMS::ItemMode",
       "calledFunctions": [
         "sConsumeItem",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SetServerSideFlag",
         "SendRemoveItemFromContainer",
         "DeleteItemFromInventory"
       ],
       "usedTypes": [
-        "D2ClientStrc",
-        "D2UnitStrc",
+        "SCLIENT",
+        "UNIT",
         "SGAMEDATA",
         "eD2ItemFlag"
       ],
@@ -1876,7 +1876,7 @@
       ],
       "usedTypes": [
         "D2BooksTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "int32_t",
         "uint32_t"
@@ -1906,16 +1906,16 @@
         "GetRightSkill",
         "SelectSkill",
         "SetQuantity",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendUpdateItemSkill",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "int32_t",
         "uint8_t"
@@ -1948,7 +1948,7 @@
         "FindUnitFromTable",
         "INVENTORYGetHandItem",
         "IsUseable",
-        "GetItemDataType",
+        "ITEMSGetType",
         "StatsGetCurrentStat",
         "IsInteractingWithPlayer",
         "DispatchItemSpell",
@@ -1965,7 +1965,7 @@
         "SetQuestState",
         "CalcBonusResistances",
         "sGetItemCastSkill",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendUpdateItemStats",
         "SendCmdByteInt",
         "sDecrementBookSkillQuantity",
@@ -1981,14 +1981,14 @@
       ],
       "usedTypes": [
         "D2BitBufferStrc",
-        "D2ClientStrc",
+        "SCLIENT",
         "D2ItemsTxt",
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2ItemTypes",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint16_t",
         "uint32_t"
@@ -2035,11 +2035,11 @@
         "sMergeStackableItems",
         "AreStackablesEqual",
         "StatsGetCurrentStat",
-        "GetMaxStack",
+        "ITEMSGetMaxStack",
         "SetUnitStat",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendUpdateItemStats",
-        "GetItemDataType",
+        "ITEMSGetType",
         "sUpdateBookSkillQuantity",
         "EditItemDataItemFlag",
         "CheckIfItemHasDurability",
@@ -2051,9 +2051,9 @@
         "exit"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2ItemTypes",
         "int32_t",
@@ -2105,7 +2105,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eInventoryPage",
         "int32_t"
@@ -2154,9 +2154,9 @@
       ],
       "usedTypes": [
         "D2ItemGenContextStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -2222,12 +2222,12 @@
         "TryPlaceInBelt",
         "SendStackableUsagePackets",
         "FindUnitFromTable",
-        "GetTxtItemTypesBeltable",
+        "ITEMSIsBeltable",
         "GetItemsTxtWidthAndHeight",
         "CanPlaceItemInBelt",
         "SetItemDataPage",
         "PlacePotionInBelt",
-        "PutItemInInventory",
+        "INVENTORYAddItem",
         "SetCursorItem",
         "ApplyItemToOwner",
         "IsActiveCharm",
@@ -2242,7 +2242,7 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t"
@@ -2289,9 +2289,9 @@
         "BeltSwapItem",
         "SendStackableUsagePackets",
         "FindUnitFromTable",
-        "GetTxtItemTypesBeltable",
+        "ITEMSIsBeltable",
         "RemoveItem",
-        "GetXPosFromDynamicPathUnit",
+        "UnitGetGameX",
         "OnBeltChanged",
         "SetCursorItem",
         "RemoveItemStates",
@@ -2302,7 +2302,7 @@
         "CanPlaceItemInBelt",
         "SetXForStaticUnit",
         "SetYForStaticUnit",
-        "PutItemInInventory",
+        "INVENTORYAddItem",
         "ApplyItemToOwner",
         "IsActiveCharm",
         "sITEMSAddStatsList",
@@ -2314,7 +2314,7 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t"
@@ -2365,9 +2365,9 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "8f70d5cf",
@@ -2401,14 +2401,14 @@
         "GetItemInBeltSlot",
         "CanPlaceItemInBelt",
         "EditItemDataItemFlag",
-        "CheckItemFlag",
+        "ITEMSDataTestFlagsDebug",
         "RefreshInventory",
         "UpsertToUpdateList",
         "OnBeltChanged"
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint32_t"
       ],
@@ -2441,16 +2441,16 @@
       "calledFunctions": [
         "RemoveItemIfOnCursor",
         "INVENTORYGetHandItem",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SetServerSideFlag",
         "SendDestroyHandItem",
         "SetCursorItem",
         "DeleteItemAndFreeUnit"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint32_t"
       ],
@@ -2485,10 +2485,10 @@
         "SendStackableUsagePackets",
         "FindUnitFromTable",
         "ITEMSIsA",
-        "GetItemDataType",
+        "ITEMSGetType",
         "GetMagicSuffix",
         "StatsGetCurrentStat",
-        "GetMaxStack",
+        "ITEMSGetMaxStack",
         "RemoveItemIfOnCursor",
         "UnitGetRoom",
         "AllocDrlgDelete",
@@ -2497,7 +2497,7 @@
         "DeleteItemAndFreeUnit",
         "SetCursorItem",
         "AddUnitStat",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendUpdateItemStats",
         "sUpdateBookSkillQuantity",
         "GetInstructionPointer",
@@ -2505,10 +2505,10 @@
         "exit"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2InventoryStrc",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "SGAMEDATA",
         "eD2ItemTypes",
         "int32_t",
@@ -2553,7 +2553,7 @@
         "TrapEventHandler"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "e4408032",
@@ -2583,7 +2583,7 @@
         "RemoveStatListAfterTimeout"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "016fb77c",
@@ -2618,7 +2618,7 @@
         "GetNextItem",
         "StatsGetCurrentStat",
         "AddUnitStat",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendUpdateItemStats",
         "sConsumeItem",
         "GetInstructionPointer",
@@ -2626,8 +2626,8 @@
         "exit"
       ],
       "usedTypes": [
-        "D2ClientStrc",
-        "D2UnitStrc",
+        "SCLIENT",
+        "UNIT",
         "SGAMEDATA",
         "eInventoryPage",
         "int32_t",
@@ -2687,8 +2687,8 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
-        "eD2BodyLoc",
+        "UNIT",
+        "EINVBODYLOC",
         "eD2BodyLocDWORD"
       ],
       "dh": "00b94f12",
@@ -2727,9 +2727,9 @@
         "BarbarianCheckItemDataB1or2HandedIsTrue"
       ],
       "usedTypes": [
-        "D2UnitStrc",
-        "D2UnitStrc *",
-        "eD2BodyLoc",
+        "UNIT",
+        "UNIT *",
+        "EINVBODYLOC",
         "eD2BodyLocDWORD",
         "eD2ItemTypes",
         "int32_t",
@@ -2773,7 +2773,7 @@
         "OnInventoryRefreshed"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "6614d6eb",
@@ -2815,7 +2815,7 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint32_t"
       ],
@@ -2847,7 +2847,7 @@
         "ItemItemsInItem"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "edb04d7c",
@@ -2883,7 +2883,7 @@
         "GetAutoMagic"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int16_t",
         "uint16_t",
         "uint32_t"
@@ -2916,14 +2916,14 @@
         "GetFirstItem",
         "GetCarriedItem",
         "GetNextItem",
-        "GetItemDataType",
+        "ITEMSGetType",
         "GetContainingInventoryPage",
         "sGetSocketCount",
         "StatsGetCurrentStat",
-        "GetMaxStack"
+        "ITEMSGetMaxStack"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2ItemTypes",
         "eInventoryPage",
@@ -2963,13 +2963,13 @@
         "AddItemQuantity",
         "AddUnitStat",
         "StatsGetCurrentStat",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendUpdateItemStats",
         "sUpdateBookSkillQuantity"
       ],
       "usedTypes": [
-        "D2ClientStrc",
-        "D2UnitStrc",
+        "SCLIENT",
+        "UNIT",
         "SGAMEDATA",
         "eD2UnitStat",
         "int32_t",
@@ -3012,19 +3012,19 @@
         "GetFirstItem",
         "GetNextItem",
         "GetCarriedItem",
-        "GetItemDataType",
+        "ITEMSGetType",
         "GetContainingInventoryPage",
         "sGetSocketCount",
         "StatsGetCurrentStat",
-        "GetMaxStack",
+        "ITEMSGetMaxStack",
         "SetUnitStat",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendUpdateItemStats",
         "sUpdateBookSkillQuantity"
       ],
       "usedTypes": [
-        "D2ClientStrc",
-        "D2UnitStrc",
+        "SCLIENT",
+        "UNIT",
         "eD2ItemTypes",
         "eD2UnitStat",
         "eInventoryPage",
@@ -3072,15 +3072,15 @@
         "UpsertToUpdateList",
         "RefreshInventory",
         "SetUnitStat",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendUpdateItemStats",
         "ProcessSetItemEquip",
         "InitUpdateEventAttachEventSound"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2UnitStat",
         "uint16_t",
@@ -3119,17 +3119,17 @@
         "RecalcEquippedItemStates",
         "UpsertToUpdateList",
         "RefreshInventory",
-        "GetMaxDurabilityFromUnit",
+        "StatsGetCurrentMaxDurability",
         "SetUnitStat",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendUpdateItemStats",
         "ProcessSetItemEquip",
         "sCheckWeaponSkills"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2UnitStat",
         "uint16_t",
@@ -3168,13 +3168,13 @@
         "GetSkillByIdAndOwner",
         "GetQuantity",
         "SetQuantity",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendUpdateItemSkill"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "int32_t",
         "uint32_t"
@@ -3212,7 +3212,7 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eInventoryPage",
         "int32_t"
@@ -3250,7 +3250,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -3282,7 +3282,7 @@
       "namespace": "D2Game::ITEMS::ItemMode",
       "calledFunctions": [
         "HandleItemPickup",
-        "ConvertItemCodeToClassIdAndGetItemsTxtLine",
+        "DataTablesGetItemStatsByCode",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -3293,7 +3293,7 @@
         "D2DifficultyLevelsTxt",
         "D2ItemsTxt",
         "D2SeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "int64_t",
@@ -3340,7 +3340,7 @@
         "Unknown1",
         "SwapPrimaryWeaponOnRemoval",
         "RemoveItem",
-        "IsItemLocationValid",
+        "INVENTORYGetItemBodyLocation",
         "Unknown5",
         "UnequipItemStats",
         "RecalcEquippedItemStates",
@@ -3351,7 +3351,7 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t"
@@ -3384,7 +3384,7 @@
         "RefreshInventory"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -3423,7 +3423,7 @@
         "RefreshInventory"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint32_t"
       ],
@@ -3458,7 +3458,7 @@
         "sITEMSAddStatsList"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "88966346",
@@ -3489,15 +3489,15 @@
       "namespace": "D2Game::ITEMS::ItemMode",
       "calledFunctions": [
         "RechargeItem",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "GetItemStatBonusValues",
         "SetChargedSkillCharges",
         "SendUpdateItemStats"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2StatStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t"
@@ -3537,7 +3537,7 @@
         "InsertScrollIntoBook"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -3580,7 +3580,7 @@
         "sAutoStackItem"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t"
@@ -3619,7 +3619,7 @@
         "AllocDrlgDelete",
         "RemoveCollisionVector",
         "RemoveUnitFromRoom",
-        "PutItemInInventory",
+        "INVENTORYAddItem",
         "SetCursorItem",
         "ApplyItemToOwner",
         "IsActiveCharm",
@@ -3637,10 +3637,10 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -3694,7 +3694,7 @@
         "GetInventoryRecordId",
         "PlaceItemAtCoords",
         "AutoPlaceItemInGrid",
-        "PutItemInInventory",
+        "INVENTORYAddItem",
         "ApplyItemToOwner",
         "IsActiveCharm",
         "sITEMSAddStatsList",
@@ -3703,7 +3703,7 @@
         "EditItemDataD2ItemCmd",
         "HasSocketedItems",
         "EditItemDataItemFlag",
-        "CheckItemFlag",
+        "ITEMSDataTestFlagsDebug",
         "RefreshInventory",
         "UpsertToUpdateList",
         "PlrTradeAddItemToTrade",
@@ -3711,7 +3711,7 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eInventoryPage",
         "int32_t",
@@ -3785,8 +3785,8 @@
         "RefreshInventory",
         "RemoveItemStates",
         "GetInventoryRecordId",
-        "GetYPosFromDynamicPathUnit",
-        "GetXPosFromDynamicPathUnit",
+        "UnitGetGameY",
+        "UnitGetGameX",
         "CheckDebug",
         "SetItemDataPreviousPage",
         "SetItemDataPage",
@@ -3796,7 +3796,7 @@
         "TradeTransferItemToCursor",
         "EditItemDataD2ItemCmd",
         "HasSocketedItems",
-        "CheckItemFlag",
+        "ITEMSDataTestFlagsDebug",
         "UpsertToUpdateList",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -3804,7 +3804,7 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eInventoryPage",
         "int32_t",
@@ -3865,7 +3865,7 @@
         "GetEquipedWeapon",
         "SetWeaponGUID",
         "GetItemAtBodyLoc",
-        "PutItemInInventory",
+        "INVENTORYAddItem",
         "SetBodyLoc",
         "UpdatePrimaryWeapon",
         "sITEMSAddStatsList",
@@ -3874,7 +3874,7 @@
         "SetItemDataPage",
         "EditItemDataD2ItemCmd",
         "EditItemDataItemFlag",
-        "CheckItemFlag",
+        "ITEMSDataTestFlagsDebug",
         "UpsertToUpdateList",
         "RefreshInventory",
         "sCheckWeaponSkills",
@@ -3885,9 +3885,9 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
-        "eD2BodyLoc",
+        "EINVBODYLOC",
         "int32_t"
       ],
       "dh": "41e55c6e",
@@ -3937,7 +3937,7 @@
         "GetBeltType",
         "GetItemInBeltSlot",
         "SetServerSideFlag",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendItemRemoveFromBelt",
         "RemoveItem",
         "GetXPos",
@@ -3950,7 +3950,7 @@
         "GetContainingInventoryPage",
         "GetInventoryRecordId",
         "AutoPlaceItemInGrid",
-        "PutItemInInventory",
+        "INVENTORYAddItem",
         "ApplyItemToOwner",
         "IsActiveCharm",
         "sITEMSAddStatsList",
@@ -3958,7 +3958,7 @@
         "EditItemDataD2ItemCmd",
         "HasSocketedItems",
         "EditItemDataItemFlag",
-        "CheckItemFlag",
+        "ITEMSDataTestFlagsDebug",
         "RefreshInventory",
         "UpsertToUpdateList",
         "PlrTradeAddItemToTrade",
@@ -3972,14 +3972,14 @@
       ],
       "usedTypes": [
         "D2BeltsTxt",
-        "D2ClientStrc",
+        "SCLIENT",
         "D2InventoryStrc",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "POINT",
         "SGAMEDATA",
         "eD2ItemFlag",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "eInventoryPage",
         "int32_t",
         "uint32_t",
@@ -4022,7 +4022,7 @@
         "SwapPrimaryWeaponOnRemoval",
         "RemoveItem",
         "Unknown5",
-        "GetItemDataType",
+        "ITEMSGetType",
         "RemoveItemFromBelt",
         "SetCursorItem",
         "EditItemDataItemFlag",
@@ -4030,7 +4030,7 @@
         "ChangeAnimMode",
         "EditItemDataD2ItemCmd",
         "HasSocketedItems",
-        "CheckItemFlag",
+        "ITEMSDataTestFlagsDebug",
         "UpsertToUpdateList",
         "RefreshInventory",
         "sCheckWeaponSkills",
@@ -4041,9 +4041,9 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
-        "eD2BodyLoc",
+        "EINVBODYLOC",
         "eD2ItemTypes",
         "int32_t",
         "uint32_t"
@@ -4096,7 +4096,7 @@
         "CheckEquipRequirements",
         "sITEMSAddStatsList",
         "InitUpdateEventAttachEventSound",
-        "GetItemDataType",
+        "ITEMSGetType",
         "RemoveItemFromBelt",
         "Unknown1",
         "SwapPrimaryWeaponOnRemoval",
@@ -4106,10 +4106,10 @@
         "ChangeAnimMode",
         "EditItemDataItemFlag",
         "EditItemDataD2ItemCmd",
-        "CheckItemFlag",
+        "ITEMSDataTestFlagsDebug",
         "UpsertToUpdateList",
         "GetItemAtBodyLoc",
-        "PutItemInInventory",
+        "INVENTORYAddItem",
         "SetBodyLoc",
         "UpdatePrimaryWeapon",
         "SetItemDataPage",
@@ -4121,9 +4121,9 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
-        "eD2BodyLoc",
+        "EINVBODYLOC",
         "eD2ItemTypes",
         "int32_t",
         "uint32_t"
@@ -4181,13 +4181,13 @@
         "Unknown5",
         "UnequipItemStats",
         "AutoPlaceItemInGrid",
-        "PutItemInInventory",
+        "INVENTORYAddItem",
         "SetItemDataPage",
         "SetCursorItem",
         "ChangeAnimMode",
         "HasSocketedItems",
         "EditItemDataItemFlag",
-        "CheckItemFlag",
+        "ITEMSDataTestFlagsDebug",
         "EditItemDataD2ItemCmd",
         "UpsertToUpdateList",
         "sITEMSAddStatsList",
@@ -4205,9 +4205,9 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
-        "eD2BodyLoc",
+        "EINVBODYLOC",
         "eD2BodyLocDWORD",
         "int32_t"
       ],
@@ -4262,10 +4262,10 @@
         "SetItemDataPage",
         "EditItemDataD2ItemCmd",
         "EditItemDataItemFlag",
-        "CheckItemFlag",
+        "ITEMSDataTestFlagsDebug",
         "UpsertToUpdateList",
         "GetItemAtBodyLoc",
-        "PutItemInInventory",
+        "INVENTORYAddItem",
         "SetBodyLoc",
         "UpdatePrimaryWeapon",
         "sITEMSAddStatsList",
@@ -4273,14 +4273,14 @@
         "sCheckWeaponSkills",
         "RecalcEquippedItemStates",
         "GetSkillByIdAndOwner",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "HasWeaponSwapped",
         "SetWeaponSwap",
         "SendWeaponSwitch",
         "CanUseSkill",
         "GetLeftSkill",
-        "GetSkillId",
-        "GetOwnerGUID",
+        "SkillsGetType",
+        "SkillsGetItemId",
         "SelectSkill",
         "QueueSetSkill",
         "GetRightSkill",
@@ -4289,11 +4289,11 @@
         "exit"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2InventoryStrc",
         "D2SkillStrc",
-        "D2UnitStrc",
-        "D2UnitStrc *",
+        "UNIT",
+        "UNIT *",
         "D2WeaponSwapSlotStrc",
         "SGAMEDATA",
         "eD2BodyLocDWORD",
@@ -4333,12 +4333,12 @@
         "SendStackableUsagePackets",
         "FindUnitFromTable",
         "GetContainingInventoryPage",
-        "ConvertItemCodeToClassIdAndGetItemsTxtLine",
+        "DataTablesGetItemStatsByCode",
         "RemoveItem",
         "UnequipItemStats",
         "GetInventoryRecordId",
-        "GetYPosFromDynamicPathUnit",
-        "GetXPosFromDynamicPathUnit",
+        "UnitGetGameY",
+        "UnitGetGameX",
         "CheckDebug",
         "SetItemDataPage",
         "SetCursorItem",
@@ -4348,12 +4348,12 @@
         "EditItemDataD2ItemCmd",
         "HasSocketedItems",
         "EditItemDataItemFlag",
-        "CheckItemFlag",
+        "ITEMSDataTestFlagsDebug",
         "UpsertToUpdateList",
         "PlaceItemAtCoords",
         "SetXForStaticUnit",
         "SetYForStaticUnit",
-        "PutItemInInventory",
+        "INVENTORYAddItem",
         "ApplyItemToOwner",
         "IsActiveCharm",
         "sITEMSAddStatsList",
@@ -4367,7 +4367,7 @@
       "usedTypes": [
         "D2InventoryStrc",
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eInventoryPage",
         "int32_t",
@@ -4417,14 +4417,14 @@
       "namespace": "D2Game::ITEMS::ItemMode",
       "calledFunctions": [
         "ConsumeItemAndRemove",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SetServerSideFlag",
         "SendItemRemoveFromBelt",
         "RemoveInventoryItem"
       ],
       "usedTypes": [
-        "D2ClientStrc",
-        "D2UnitStrc",
+        "SCLIENT",
+        "UNIT",
         "SGAMEDATA",
         "uint32_t"
       ],
@@ -4465,10 +4465,10 @@
         "IsInteractingWithPlayer",
         "INVENTORYGetHandItem",
         "ConsumeItemAndRemove",
-        "GetItemDataType",
+        "ITEMSGetType",
         "StatsGetCurrentStat",
         "SetUnitStat",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendUpdateItemStats",
         "SendCmdByteInt",
         "DispatchItemSpell",
@@ -4478,8 +4478,8 @@
         "sConsumeItem"
       ],
       "usedTypes": [
-        "D2ClientStrc",
-        "D2UnitStrc",
+        "SCLIENT",
+        "UNIT",
         "SGAMEDATA",
         "eD2ItemAnimMode",
         "eD2ItemTypes",
@@ -4526,7 +4526,7 @@
         "INVENTORYGetHandItem",
         "FindUnitFromTable",
         "SendStackableUsagePackets",
-        "GetXPosFromDynamicPathUnit",
+        "UnitGetGameX",
         "RemoveItem",
         "OnBeltChanged",
         "SetCursorItem",
@@ -4543,7 +4543,7 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t"
@@ -4588,14 +4588,14 @@
         "ITEMSIsA",
         "GetUnitPetByTypeId",
         "DispatchItemSpell",
-        "GetXPosFromDynamicPathUnit",
+        "UnitGetGameX",
         "sGetItemCastSkill",
         "GetSkillByIdAndOwner",
         "GetQuantity",
         "GetRightSkill",
         "SelectSkill",
         "SetQuantity",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendUpdateItemSkill",
         "ConsumeItemAndRemove",
         "SortBeltColumn",
@@ -4604,12 +4604,12 @@
         "exit"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "e2b5ec58",
@@ -4656,7 +4656,7 @@
       "namespace": "D2Game::ITEMS::ItemMode",
       "calledFunctions": [
         "IdentifyItem",
-        "CheckItemFlag",
+        "ITEMSDataTestFlagsDebug",
         "CheckItemDataD2ItemCmd",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -4669,7 +4669,7 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -4706,13 +4706,13 @@
         "exit",
         "SendStackableUsagePackets",
         "FindUnitFromTable",
-        "CheckItemFlag",
+        "ITEMSDataTestFlagsDebug",
         "IsSocketable",
         "GetItemsTxtHasInv",
         "CreatePlayerInventory",
         "GetSocketsCount",
         "ItemItemsInItem",
-        "PutItemInInventory",
+        "INVENTORYAddItem",
         "SetCursorItem",
         "sITEMSAddStatsList",
         "ItemUpdateStatsAfterSocketing",
@@ -4729,7 +4729,7 @@
       "usedTypes": [
         "D2InventoryStrc",
         "D2RuneTableStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t"
@@ -4799,7 +4799,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eInventoryPage",
         "int32_t",
@@ -4846,12 +4846,12 @@
         "CheckEquipRequirements",
         "RemoveItem",
         "GetInventoryRecordId",
-        "GetYPosFromDynamicPathUnit",
-        "GetXPosFromDynamicPathUnit",
+        "UnitGetGameY",
+        "UnitGetGameX",
         "CheckDebug",
         "SetItemDataPage",
         "GetItemAtBodyLoc",
-        "PutItemInInventory",
+        "INVENTORYAddItem",
         "Unknown5",
         "SetBodyLoc",
         "UpdatePrimaryWeapon",
@@ -4862,7 +4862,7 @@
         "EditItemDataD2ItemCmd",
         "HasSocketedItems",
         "EditItemDataItemFlag",
-        "CheckItemFlag",
+        "ITEMSDataTestFlagsDebug",
         "UpsertToUpdateList",
         "sCheckWeaponSkills",
         "RefreshInventory",
@@ -4873,9 +4873,9 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
-        "eD2BodyLoc",
+        "EINVBODYLOC",
         "eInventoryPage",
         "int32_t",
         "uint32_t"
@@ -4916,15 +4916,15 @@
         "SetUnitStat",
         "GetItemDataPlayerGUID",
         "FindUnitFromTable",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendUpdateItemStats",
-        "CheckItemFlag",
+        "ITEMSDataTestFlagsDebug",
         "ProcessItemFlags",
         "SetEvent"
       ],
       "usedTypes": [
-        "D2ClientStrc",
-        "D2UnitStrc",
+        "SCLIENT",
+        "UNIT",
         "SGAMEDATA",
         "eD2UnitStat",
         "int32_t",
@@ -4966,15 +4966,15 @@
       "namespace": "D2Game::ITEMS::ItemMode",
       "calledFunctions": [
         "ReplenishItem",
-        "CheckItemFlag",
+        "ITEMSDataTestFlagsDebug",
         "CheckIfItemHasDurability",
-        "GetMaxDurabilityFromUnit",
+        "StatsGetCurrentMaxDurability",
         "sReplenishItemStat",
         "IsStackable",
-        "GetMaxStack"
+        "ITEMSGetMaxStack"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t"
@@ -5008,7 +5008,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2TimerTypeDWORD",
         "int32_t"
@@ -5043,7 +5043,7 @@
         "EquipItemAtBestBodyLoc",
         "FindBestBodyLocForItem",
         "GetItemAtBodyLoc",
-        "PutItemInInventory",
+        "INVENTORYAddItem",
         "SetBodyLoc",
         "UpdatePrimaryWeapon",
         "SetCursorItem",
@@ -5061,7 +5061,7 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -5080,7 +5080,7 @@
           "Stack[0x4]:4"
         ],
         [
-          "eBodyLoc",
+          "eWeaponPlace",
           "Stack[0x8]:4"
         ]
       ]
@@ -5108,7 +5108,7 @@
         "RemoveItem",
         "Unknown5",
         "GetItemAtBodyLoc",
-        "PutItemInInventory",
+        "INVENTORYAddItem",
         "SetCursorItem",
         "SetBodyLoc",
         "ChangeAnimMode",
@@ -5126,7 +5126,7 @@
         "GetCarriedItem",
         "CheckIfPickable",
         "EquipItemAtBestBodyLoc",
-        "GetTxtItemTypesBeltable",
+        "ITEMSIsBeltable",
         "PlacePotionInBelt",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -5137,7 +5137,7 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2BodyLocDWORD",
         "int32_t",
@@ -5185,9 +5185,9 @@
         "PutItemInItem"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "94b0a01c",
@@ -5228,7 +5228,7 @@
         "RemoveItemFromCurrentLocation",
         "GetContainingInventoryPage",
         "SetItemDataPreviousPage",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SetServerSideFlag",
         "SendRemoveItemFromContainer",
         "DeleteItemFromInventory",
@@ -5237,8 +5237,8 @@
         "RemoveItemIfOnCursor"
       ],
       "usedTypes": [
-        "D2ClientStrc",
-        "D2UnitStrc",
+        "SCLIENT",
+        "UNIT",
         "SGAMEDATA",
         "eD2ItemAnimMode",
         "eInventoryPage",
@@ -5279,11 +5279,11 @@
         "CheckIfPickable",
         "sGetItemPageForUnit",
         "InitUpdateEventAttachEventSound",
-        "GetItemDataType",
+        "ITEMSGetType",
         "sPickingGold",
         "sCheckInventorySpace",
         "FindBestBodyLocForItem",
-        "GetTxtItemTypesBeltable",
+        "ITEMSIsBeltable",
         "InventoryCheckIfItemCanBeAutoBelted",
         "PlacePotionInBelt",
         "sPlaceItemInInventoryPage",
@@ -5291,7 +5291,7 @@
         "AllocDrlgDelete",
         "RemoveCollisionVector",
         "RemoveUnitFromRoom",
-        "PutItemInInventory",
+        "INVENTORYAddItem",
         "SetCursorItem",
         "ApplyItemToOwner",
         "IsActiveCharm",
@@ -5311,11 +5311,11 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "SGAMEDATA",
         "eD2ItemTypes",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -5361,7 +5361,7 @@
         "GetContainingInventoryPage",
         "SetServerSideFlag",
         "SetItemDataPreviousPage",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendRemoveItemFromContainer",
         "RemoveItem",
         "GetInventoryRecordId",
@@ -5373,7 +5373,7 @@
         "SendStackableUsagePackets",
         "FindUnitFromTable",
         "AutoPlaceItemInGrid",
-        "PutItemInInventory",
+        "INVENTORYAddItem",
         "ApplyItemToOwner",
         "IsActiveCharm",
         "sITEMSAddStatsList",
@@ -5381,7 +5381,7 @@
         "EditItemDataD2ItemCmd",
         "HasSocketedItems",
         "EditItemDataItemFlag",
-        "CheckItemFlag",
+        "ITEMSDataTestFlagsDebug",
         "RefreshInventory",
         "UpsertToUpdateList",
         "PlrTradeAddItemToTrade",
@@ -5392,15 +5392,15 @@
         "DropItem"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2InventoryStrc",
         "D2ItemsTxt",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "POINT",
         "SGAMEDATA",
         "eD2ItemFlag",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "eInventoryPage",
         "int32_t",
         "uint32_t",
@@ -5443,15 +5443,15 @@
         "SetCursorItem",
         "HasSocketedItems",
         "EditItemDataItemFlag",
-        "CheckItemFlag",
+        "ITEMSDataTestFlagsDebug",
         "sRemoveItemsFromCube",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "POINT",
         "SGAMEDATA",
         "int32_t",
@@ -5502,18 +5502,18 @@
         "SwapPrimaryWeaponOnRemoval",
         "RemoveItem",
         "Unknown5",
-        "GetItemDataType",
+        "ITEMSGetType",
         "RemoveItemFromBelt",
         "SetCursorItem",
         "ChangeAnimMode",
         "GetItemAtBodyLoc",
-        "PutItemInInventory",
+        "INVENTORYAddItem",
         "SetBodyLoc",
         "UpdatePrimaryWeapon",
         "SetItemDataPage",
         "EditItemDataD2ItemCmd",
         "EditItemDataItemFlag",
-        "CheckItemFlag",
+        "ITEMSDataTestFlagsDebug",
         "UpsertToUpdateList",
         "sCheckWeaponSkills",
         "RecalcEquippedItemStates",
@@ -5524,9 +5524,9 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
-        "eD2BodyLoc",
+        "EINVBODYLOC",
         "eD2ItemTypes",
         "int32_t",
         "uint32_t"
@@ -5573,7 +5573,7 @@
         "Transmorgify",
         "ItemsGetLine",
         "__security_check_cookie",
-        "ConvertItemCodeToClassIdAndGetItemsTxtLine",
+        "DataTablesGetItemStatsByCode",
         "sInitItemCreateContext",
         "sConsumeItem",
         "CreateItemInstance",
@@ -5589,7 +5589,7 @@
       "usedTypes": [
         "D2ItemGenContextStrc",
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint32_t"
       ],
@@ -5644,7 +5644,7 @@
         "Unknown4"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "607a8d65",

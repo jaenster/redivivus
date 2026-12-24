@@ -154,7 +154,7 @@ std::vector<uint8_t> MakeBlock(int32_t nFlip) {
     pBlock->nFlip = nFlip;
     pBlock->nWidth = kW;
     pBlock->nHeight = kH;
-    pBlock->nLength = (int)aStream.size();
+    pBlock->dwControlSize = (int)aStream.size();
     memcpy(aBlock.data() + sizeof(DC6Block), aStream.data(), aStream.size());
     return aBlock;
 }

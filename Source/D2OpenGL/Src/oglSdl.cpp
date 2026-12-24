@@ -634,7 +634,7 @@ BOOL OGL_RestoreDisplayMode() {
 }
 
 // Full screen: the resolution as the reported mode. Windowed: nothing, D2gfx sized the window.
-BOOL OGL_MacCreateSurface(int nResolution) {
+BOOL OpenGLMacCreateSurface(int nResolution) {
     if (DAT_00552b24 != 1) {
         return 1;
     }
@@ -643,7 +643,7 @@ BOOL OGL_MacCreateSurface(int nResolution) {
 
 // The resolution changed (after D2gfx's SetWindowPos): full screen, the new resolution as the
 // reported mode. The Carbon path's failure value is -50 (paramErr).
-short OGL_MacSwapContext(int nResolution, int nColorBits, int nUnused) {
+short OpenGLMacSwapContext(int nResolution, int nColorBits, int nUnused) {
     if (DAT_00552b24 != 1) {
         return 0;
     }
@@ -652,7 +652,7 @@ short OGL_MacSwapContext(int nResolution, int nColorBits, int nUnused) {
 
 // The context on the game window, made current, and the viewport on the client. The colour
 // depth is SetOption 5's (16 or 32 bits).
-BOOL OGL_MacOpenWindow(int nResolution) {
+BOOL OpenGLMacOpenWindow(int nResolution) {
     SDL_Window * pWindow = Win32Posix_GetSdlWindow(D2gfx::D2GFX::GetHwnd());
     if (!pWindow) {
         LogFileWriteStringToFile((char *)"OpenGLSDLOpenWindow: *** The game window has no SDL window.");
@@ -706,7 +706,7 @@ BOOL OGL_MacOpenWindow(int nResolution) {
                               gaSdlGlViewport[2], gaSdlGlViewport[3], gaSdlGlViewport[0], gaSdlGlViewport[1],
                               nDrawableWidth, nDrawableHeight, nScale >= 0 && nScale <= 2 ? kaszScale[nScale] : "?",
                               gtSdlGlScene.hFramebuffer ? "" : " (no framebuffer: linear)");
-    // What OGL_MacSetRenderer records for an accelerated renderer, and the open resolution.
+    // What OpenGLMacSetRenderer records for an accelerated renderer, and the open resolution.
     DAT_00552b20 = 1;
     DAT_003ce7e8 = nResolution;
     return 1;
@@ -764,7 +764,7 @@ bool sSdlGlHasArg(const char * szArg) {
     return false;
 }
 
-// Opens a hidden window with the context OGL_MacOpenWindow asks for and reads its version. On
+// Opens a hidden window with the context OpenGLMacOpenWindow asks for and reads its version. On
 // failure szWhy says why, and the return is false.
 bool sSdlGlProbe(char * szWhy, size_t nWhy, char * szWhat, size_t nWhat) {
     if (!SDL_InitSubSystem(SDL_INIT_VIDEO)) {

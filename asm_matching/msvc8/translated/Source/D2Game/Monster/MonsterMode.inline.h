@@ -10,9 +10,9 @@
 namespace D2Game { namespace Monster { namespace MonsterMode {
 
 // The unit's MonStats.txt line; null for no unit or a class id outside the table.
-static inline D2MonStatsTxt * GetMonStatsTxtFromUnitInline(D2UnitStrc * pUnit) {
-    if (pUnit && pUnit->nClassId >= 0 && pUnit->nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-      return D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + pUnit->nClassId;
+static inline D2MonStatsTxt * GetMonStatsTxtFromUnitInline(::UNIT * pUnit) {
+    if (pUnit && pUnit->nClassId >= 0 && pUnit->nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats) {
+      return D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + pUnit->nClassId;
     }
 
     return nullptr;

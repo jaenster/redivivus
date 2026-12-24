@@ -24,7 +24,7 @@
 #include <ctime>
 
 #include "Source/globals/globals.h"
-#include "Source/D2Client/D2ClientStrc.h"
+#include "Source/D2Client/SCLIENT.h"
 #include "Source/D2Client/Game/Game/SGAMEDATA.h"
 #include "Source/D2Game/Game/Server.h"
 #include "Redivivus/Server/ServerInternal.h"
@@ -44,7 +44,7 @@ namespace {
 
 namespace GS = D2Game::GAME::Server;
 
-// The game ids D2Game hands out: its game table's slots (Server.cpp gaQServerGameTokens).
+// The game ids D2Game hands out: its game table's slots (Server.cpp hGameArray).
 constexpr rd_game_id kServerGameSlots = 1024;
 
 enum Stage : LONG { kStageNone, kStageCreated, kStageRunning, kStageStopped, kStageDestroyed };
@@ -603,9 +603,9 @@ RD_SERVER_API rd_result RD_CALL rd_game_close(rd_server * pServer, rd_game_id nG
     // Each player leaves as a dropped connection does (DisconnectClient: the leave
     // event to the others, the save, the realm's leave, the connection closed); then the
     // empty game goes the way the engine's own idle cleanup sends it.
-    D2ClientStrc * pClient = pGame->pClient;
+    SCLIENT * pClient = pGame->pClient;
     while (pClient) {
-        D2ClientStrc * pNext = pClient->pNext;
+        SCLIENT * pNext = pClient->pNext;
         GS::DisconnectClient(pGame, pClient, 0);
         pClient = pNext;
     }
@@ -642,7 +642,7 @@ RD_SERVER_API rd_result RD_CALL rd_game_get(rd_server * pServer, rd_game_id nGam
     if (!OnServerThread()) {
         return RD_ERR_WRONG_THREAD;
     }
-    // QServerExportGameStats indexes D2Game's game table (gaQServerGameTokens, 1024 slots)
+    // QServerExportGameStats indexes D2Game's game table (hGameArray, 1024 slots)
     // with the id unchecked: an id past it is no game, not a read past the table.
     if (nGameId > kServerGameSlots) {
         return RD_ERR_NOT_FOUND;

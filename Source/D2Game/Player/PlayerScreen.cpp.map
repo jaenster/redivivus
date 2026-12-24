@@ -19,7 +19,7 @@
         "__security_check_cookie"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SCmdSystemMsgStrc",
         "uint32_t",
         "uint8_t"
@@ -58,7 +58,7 @@
         "SendUpdateRoster"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint16_t",
         "uint32_t"
@@ -99,14 +99,14 @@
       "namespace": "D2Game::PLAYER::PlayerScreen",
       "calledFunctions": [
         "PartyScreenSetCorpseLootPermission",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "TestFileFlags",
         "sSendPlayerInfo",
         "SendPlayerEvent"
       ],
       "usedTypes": [
-        "D2ClientStrc",
-        "D2UnitStrc",
+        "SCLIENT",
+        "UNIT",
         "SGAMEDATA",
         "uint32_t",
         "uint8_t"
@@ -153,7 +153,7 @@
         "SendUpdateRoster"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint32_t"
       ],
@@ -199,7 +199,7 @@
         "SendUpdateRoster"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint32_t"
       ],
@@ -244,7 +244,7 @@
         "SetPlayerRelationship"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "uint16_t"
       ],
       "dh": "458ad6f0",
@@ -274,14 +274,14 @@
         "GetPartyId",
         "AddPlayerEntry",
         "sRefreshPlayerStatus",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendPlayerEvent",
         "SendRelationshipStatus2",
         "SendAssignPlayerToPartySender"
       ],
       "usedTypes": [
         "D2PartyJoinArgsStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint16_t",
         "uint8_t"
@@ -321,13 +321,13 @@
         "CreateParty",
         "AddUnitToParty",
         "PartyRefreshPlayerListRelationships",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendPlayerEvent",
         "IterateAllUnits"
       ],
       "usedTypes": [
-        "D2ClientStrc",
-        "D2UnitStrc",
+        "SCLIENT",
+        "UNIT",
         "SGAMEDATA",
         "uint16_t",
         "uint32_t"
@@ -372,13 +372,13 @@
         "IsPartied",
         "GetPartyId",
         "SetPlayerRelationship",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendPlayerEvent",
         "SendRelationshipStatus2"
       ],
       "usedTypes": [
-        "D2ClientStrc",
-        "D2UnitStrc",
+        "SCLIENT",
+        "UNIT",
         "SGAMEDATA",
         "uint16_t",
         "uint32_t",
@@ -423,13 +423,13 @@
         "AddPlayerEntry",
         "IsPartied",
         "SetPlayerRelationship",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendPlayerEvent",
         "SendRelationshipStatus2"
       ],
       "usedTypes": [
-        "D2ClientStrc",
-        "D2UnitStrc",
+        "SCLIENT",
+        "UNIT",
         "SGAMEDATA",
         "uint32_t",
         "uint8_t"
@@ -470,12 +470,12 @@
       "namespace": "D2Game::PLAYER::PlayerScreen",
       "calledFunctions": [
         "PartySendPlayerLeftEvent",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendPlayerEvent"
       ],
       "usedTypes": [
-        "D2ClientStrc",
-        "D2UnitStrc",
+        "SCLIENT",
+        "UNIT",
         "SGAMEDATA",
         "uint32_t",
         "uint8_t"
@@ -513,7 +513,7 @@
         "GetPartyId"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint16_t"
       ],
@@ -550,7 +550,7 @@
         "RemoveUnitFromParty"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint16_t",
         "uint32_t"
@@ -593,12 +593,12 @@
         "PartyScreenSetHostileForPlayer",
         "GetUnitStat",
         "PartyScreenSetHostileRelation",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendPlayerEvent"
       ],
       "usedTypes": [
-        "D2ClientStrc",
-        "D2UnitStrc",
+        "SCLIENT",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t",
@@ -634,14 +634,14 @@
         "sPartyScreenSetHostileWithParty",
         "GetPartyId",
         "PartyScreenSetHostileRelation",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendPlayerEvent",
         "GetUnitStat",
         "ExecuteFuncForEveryPartyMember"
       ],
       "usedTypes": [
-        "D2ClientStrc",
-        "D2UnitStrc",
+        "SCLIENT",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint16_t",
@@ -677,13 +677,13 @@
       "calledFunctions": [
         "PartyScreenToggleHostile",
         "UnitGetRoom",
-        "DrlgRoomIsRoomInTown",
+        "DungeonTestRoomTown",
         "GetUnitStat",
         "AddPlayerEntry",
         "GetFlagsMasked",
         "StatsGetCurrentStat",
         "PartyScreenClearHostileRelation",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendPlayerEvent",
         "GetHostileDelay",
         "GetTickCount",
@@ -697,9 +697,9 @@
         "PartySendRelationshipForPlayer"
       ],
       "usedTypes": [
-        "D2ClientStrc",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "SCLIENT",
+        "ROOM",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint16_t",
@@ -745,7 +745,7 @@
         "IterateAllUnits"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "03198da1",
@@ -775,7 +775,7 @@
         "FindUnitFromTable"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2ServerIncomingStatus",
         "uint32_t"
@@ -791,7 +791,7 @@
           "EDX:4"
         ],
         [
-          "nActionIndex",
+          "eCommand",
           "Stack[0x4]:4"
         ],
         [
@@ -823,7 +823,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -834,7 +834,7 @@
           "ECX:4"
         ],
         [
-          "pUnit",
+          "pPlayer",
           "EDX:4"
         ],
         [
@@ -862,7 +862,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -873,7 +873,7 @@
           "ECX:4"
         ],
         [
-          "pUnit",
+          "pPlayer",
           "EDX:4"
         ],
         [
@@ -898,8 +898,8 @@
         "IsAllyOf"
       ],
       "usedTypes": [
-        "D2UnitStrc",
-        "eD2UnitType",
+        "UNIT",
+        "UNIT_TYPE",
         "uint32_t"
       ],
       "dh": "4bdf6888",

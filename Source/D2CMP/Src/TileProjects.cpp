@@ -101,7 +101,7 @@ D2TileLibraryHashStrc * __stdcall GetProjectId(char * szText) {
 // 1.14d mac: 0013574f D2CMP::SRC::TileProjects::Alloc
 D2TileLibraryHeaderStrc * __stdcall Alloc(D2TileLibraryHashStrc * * ppHash, char * szFilename) {
     D2TileLibraryHeaderStrc* pTileData = 0;
-    D2MPQFileStrc* pFile = 0;
+    FILEREC* pFile = 0;
     D2TileProjectStrc* pExistingNode = sFindByFilename(szFilename);
     if (pExistingNode) {
       *ppHash = pExistingNode->pHash;
@@ -151,8 +151,8 @@ int32_t __stdcall TileProjectForEachTileEntry(pfnTileEntryEnum pfnCallback, void
 
     for (; pProject; pProject = pProject->pNext) {
       D2TileLibraryHeaderStrc* pLibrary = pProject->pTileLibrary;
-      for (int iTileEntry = 0; iTileEntry < pLibrary->nTiles; ++iTileEntry) {
-        (*pfnCallback)(&pLibrary->pTiles[iTileEntry], pContext);
+      for (int iTileEntry = 0; iTileEntry < pLibrary->nNumTiles; ++iTileEntry) {
+        (*pfnCallback)(&pLibrary->ptTileArray[iTileEntry], pContext);
         ++nInvokeCount;
       }
     }
@@ -173,8 +173,8 @@ D2TileLibraryHeaderStrc * __stdcall TileProjectFindLibraryOfTile(D2TileLibraryEn
 
       pTileBuffer = pCacheIter->pTileLibrary;
       iTileEntry = 0;
-      if (pTileBuffer->nTiles > 0) {
-        pTileEntry = pTileBuffer->pTiles;
+      if (pTileBuffer->nNumTiles > 0) {
+        pTileEntry = pTileBuffer->ptTileArray;
         do {
           if (pTargetEntry == pTileEntry) {
             return pTileBuffer;
@@ -182,7 +182,7 @@ D2TileLibraryHeaderStrc * __stdcall TileProjectFindLibraryOfTile(D2TileLibraryEn
 
           iTileEntry++;
           pTileEntry++;
-        } while (iTileEntry < pTileBuffer->nTiles);
+        } while (iTileEntry < pTileBuffer->nNumTiles);
       }
 
       pCacheIter = pCacheIter->pNext;

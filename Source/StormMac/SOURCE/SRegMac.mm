@@ -24,8 +24,11 @@
 
 #define SREG_PATH_MAX 1024
 
-#define SREG_FLAG_BATTLENET 2
 #define SREG_FLAG_MACHINE 4
+
+enum : int {
+    SREG_FLAG_BATTLENET = 0x2,
+};
 
 enum SRegValueType {
     SREG_TYPE_NONE = 0,

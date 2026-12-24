@@ -9,6 +9,8 @@
 
 #include "Source/D2Game/Monster/Create.h"
 #include "Source/D2Game/Quests/A3Q7.h"
+#include "Source/D2Headers/D2OriginalLimits.h"
+#include "Source/D2Headers/D2OriginalModes.h"
 
 #include <algorithm>
 
@@ -24,7 +26,7 @@ D2QuestDataStrc * Wanderer(TestPlayer & tPlayer) {
 }
 
 // Frees the units of the type that were not there before (what the case spawned).
-int FreeNewUnits(::SGAMEDATA * pGame, eD2UnitType eType, const std::vector<uint32_t> & aKeep) {
+int FreeNewUnits(::SGAMEDATA * pGame, UNIT_TYPE eType, const std::vector<uint32_t> & aKeep) {
     int n = 0;
     for (uint32_t nGuid : D2GamePlayersTest::UnitGuids(pGame, eType)) {
         if (std::find(aKeep.begin(), aKeep.end(), nGuid) == aKeep.end()) {
@@ -50,11 +52,11 @@ TEST_CASE("quests: A3Q7 filters, InitData and the rejoin latch") {
     CHECK_FALSE(A3Q7::ActiveFilter(pQuest, kNatalya, tPlayer.pUnit, pRecord, nullptr));
 
     A3Q7::InitData(pQuest);
-    CHECK(pQuest->nQuestIdReal == QUEST_SpokeToHratli);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[0xd] == A3Q7::PlayerStartedGameCallback);
+    CHECK(pQuest->eFilter == QUEST_SpokeToHratli);
+    CHECK(pQuest->sStateFunctions.pCallback[QUESTCALLBACK_PLAYERSTARTEDGAME] == A3Q7::PlayerStartedGameCallback);
     CHECK(pQuest->pNpcMessages == nullptr);
-    CHECK(pQuest->fpStatusFilter == A3Q7::StatusFilter);
-    CHECK(pQuest->fpActiveFilter == A3Q7::ActiveFilter);
+    CHECK(pQuest->pStatusFilter == A3Q7::StatusFilter);
+    CHECK(pQuest->pActiveFilter == A3Q7::ActiveFilter);
     REQUIRE(pQuest->pQuestSpecificData.pA3Q7 != nullptr);
     D2QuestDataA3Q7Strc * pBlock = pQuest->pQuestSpecificData.pA3Q7;
     CHECK(pBlock->bQuestCompleted);
@@ -86,7 +88,7 @@ TEST_CASE("quests: A3Q7 Natalya spawns once until the Guardian is done") {
     // No Natalya yet: one 0x129 spawned at the init point; state 1 and her GUID kept; no map AI.
     A3Q7::InitFuncNatalyaStart(&tInit);
     CHECK(pBlock->nDarkWandererMapAiState == 1);
-    D2UnitStrc * pNatalya = D2Game::UNIT::SUnit::FindUnitFromTable(tPlayer.pGame, UNIT_MONSTER, pBlock->nDarkWandererGUID);
+    UNIT * pNatalya = D2Game::UNIT::SUnit::FindUnitFromTable(tPlayer.pGame, UNIT_MONSTER, pBlock->nDarkWandererGUID);
     REQUIRE(pNatalya != nullptr);
     CHECK(UnitGetClass(pNatalya) == 0x129);
     CHECK_FALSE(pBlock->bDrlgMapTaken);
@@ -121,12 +123,12 @@ TEST_CASE("quests: A3Q7 the Guardian journal swap and the Khalim's Will bridge")
     D2QuestDataA3Q6Strc * pBlock = pGuardian->pQuestSpecificData.pA3Q6;
     memset(pBlock, 0, sizeof(*pBlock));
     // Not introduced, or at state 6+: nothing.
-    pGuardian->bIsNotIntroduction = 0;
+    pGuardian->bInThisGame = 0;
     pGuardian->nStateFlag = 2;
     pGuardian->nStateFlagPrev = 3;
     A3Q7::NotifyGuardianStateToPlayers(tPlayer.pGame, 0);
     CHECK(pGuardian->nStateFlagPrev == 3);
-    pGuardian->bIsNotIntroduction = 1;
+    pGuardian->bInThisGame = 1;
     pGuardian->nStateFlag = 6;
     A3Q7::NotifyGuardianStateToPlayers(tPlayer.pGame, 0);
     CHECK(pGuardian->nStateFlagPrev == 3);
@@ -148,20 +150,20 @@ TEST_CASE("quests: A3Q7 the Guardian journal swap and the Khalim's Will bridge")
     A3Q7::HandleKhalimsWillCompletion(tPlayer.pGame, nullptr);
     CHECK(pBlock->nMephistoApproachMode == 2);
     CHECK(pBlock->nMephistoAnimMode == 2);
-    CHECK(UnitGetMode(tGate.Get()) == 0);
+    CHECK(UnitGetMode(tGate.Get()) == OBJECT_MODE_NEUTRAL);
     pBlock->bBridgeObjectValid = true;
     pBlock->nBridgeObjectGUID = UnitGetId(tGate.Get());
     pBlock->bBridge2Valid = true;
     pBlock->nBridge2ObjectGUID = (int32_t)UnitGetId(tBridge.Get());
     A3Q7::HandleKhalimsWillCompletion(tPlayer.pGame, nullptr);
-    CHECK(UnitGetMode(tGate.Get()) == 1);
-    CHECK(UnitGetMode(tBridge.Get()) == 2);
+    CHECK(UnitGetMode(tGate.Get()) == OBJECT_MODE_OPERATING);
+    CHECK(UnitGetMode(tBridge.Get()) == OBJECT_MODE_OPENED);
     // Stale GUIDs: nothing found, nothing changed.
     pBlock->nBridgeObjectGUID = 0x7ffffff0;
     pBlock->nBridge2ObjectGUID = 0x7ffffff0;
-    D2Common::Units::ChangeAnimMode(tGate.Get(), 0);
+    D2Common::Units::ChangeAnimMode(tGate.Get(), OBJECT_MODE_NEUTRAL);
     A3Q7::HandleKhalimsWillCompletion(tPlayer.pGame, nullptr);
-    CHECK(UnitGetMode(tGate.Get()) == 0);
+    CHECK(UnitGetMode(tGate.Get()) == OBJECT_MODE_NEUTRAL);
 }
 
 TEST_CASE("quests: A3Q7 the Dark Wanderer's spawn point and his spawn") {
@@ -190,8 +192,8 @@ TEST_CASE("quests: A3Q7 the Dark Wanderer's spawn point and his spawn") {
     CHECK(tOut.nY == 2000 - 0x14);
     // From the player toward a point far outside the docks: one of the six candidates of the asm
     // (y-20; y-11; x+2,y-11; x-2,y-11; y-8; y-3), stored back.
-    const int nX = D2Common::Units::GetXPosFromDynamicPathUnit(tPlayer.pUnit) + 400;
-    const int nY = D2Common::Units::GetYPosFromDynamicPathUnit(tPlayer.pUnit) + 400;
+    const int nX = D2Common::Units::UnitGetGameX(tPlayer.pUnit) + 400;
+    const int nY = D2Common::Units::UnitGetGameY(tPlayer.pUnit) + 400;
     pBlock->bCoordsAdjusted = false;
     pBlock->tDarkWandererCoords.nX = nX;
     pBlock->tDarkWandererCoords.nY = nY;
@@ -260,7 +262,7 @@ TEST_CASE("quests: A3Q7 the portal timer opens Act IV and spawns red portals") {
     int nPortals = 0;
     for (uint32_t nGuid : D2GamePlayersTest::UnitGuids(tPlayer.pGame, UNIT_OBJECT)) {
         if (std::find(aObjects.begin(), aObjects.end(), nGuid) == aObjects.end()) {
-            D2UnitStrc * pObj = D2Game::UNIT::SUnit::FindUnitFromTable(tPlayer.pGame, UNIT_OBJECT, nGuid);
+            UNIT * pObj = D2Game::UNIT::SUnit::FindUnitFromTable(tPlayer.pGame, UNIT_OBJECT, nGuid);
             CHECK(UnitGetClass(pObj) == 0x83);
             nPortals++;
         }

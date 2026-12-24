@@ -16,7 +16,7 @@
 
 // Forward declarations
 struct D2BitBufferStrc;
-struct D2UnitStrc;
+struct UNIT;
 
 // Data types
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
@@ -42,7 +42,7 @@ namespace D2Game { namespace GAME { namespace Server { namespace ServerCmd {
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
 void __fastcall WriteValueBySize(struct D2BitBufferStrc * pBitBuffer, uint32_t nValue);
 void __fastcall WriteByteOrWordValue(struct D2BitBufferStrc * pBitBuffer, uint16_t nValue);
-int * __fastcall GetMonsterOwnerGuidPtr(struct D2UnitStrc * pUnit);
+int * __fastcall GetMonsterOwnerGuidPtr(struct UNIT * pUnit);
 int __fastcall SendBufferToClient(int32_t nClientId, uint16_t wGuildFlags, uint16_t wUniqueCode, char * szPlayerName);
 void __fastcall SendConnectionTerminated(int32_t nClientId);
 void __fastcall SendSingleBytePacket(int32_t nClientId);

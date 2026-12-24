@@ -18,7 +18,7 @@
 struct D2BitBufferStrc;
 struct D2QuestArgStrc;
 struct D2QuestDataStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct SGAMEDATA;
 
 namespace D2Game::Quests::QUESTS::A4Q1 {
@@ -27,28 +27,28 @@ namespace D2Game::Quests::QUESTS::A4Q1 {
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
 // ActiveFilter (Fallen Angel / kill-Izual quest) — decides if a target NPC should show the quest as "active" / offer quest gossip. Only while quest not yet Completed. Jerhyn (classId 0x16f): active when RewardAwaits OR introduction stateflag==1. Izual (classId 0x196): active until Step0x05 (talked-to-Izual-spirit) is set. Returns false otherwise / before introduction.
-bool __fastcall ActiveFilter(struct D2QuestDataStrc * pQuestData, int32_t nTargetClassId, struct D2UnitStrc * pUnit, struct D2BitBufferStrc * pBitBuffer, struct D2UnitStrc * pUnitEx);
+bool __fastcall ActiveFilter(struct D2QuestDataStrc * pQuestData, int32_t nTargetClassId, struct UNIT * pUnit, struct D2BitBufferStrc * pBitBuffer, struct UNIT * pUnitEx);
 // PlayerUpdateFallenAngelState — per-player record sync (run via IteratePlayerOrMonsterUnits). Mirrors the global quest stateflag into each player's QuestRecord bit-buffer while quest not Completed: stateflag 2 -> Step0x02; stateflag 3 -> Step0x04 if Jerhyn AI active else Step0x03. Keeps individual players' progress markers aligned with shared quest state.
-BOOL __fastcall PlayerUpdateFallenAngelState(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
-// SequenceFilter — chains to the prerequisite quest's filter (nSequenceQuestId = QUEST_SpokeToTyrael). Runs only when this quest's stateflag==5 (finalized) or post-introduction; validates the linked quest's fpSequenceFilter ptr (halts on bad ptr) then invokes it. Propagates Fallen Angel completion into the Act 4 quest sequence/Tyrael dialog gating.
+BOOL __fastcall PlayerUpdateFallenAngelState(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
+// SequenceFilter — chains to the prerequisite quest's filter (nSequenceQuestId = QUEST_SpokeToTyrael). Runs only when this quest's stateflag==5 (finalized) or post-introduction; validates the linked quest's pSequence ptr (halts on bad ptr) then invokes it. Propagates Fallen Angel completion into the Act 4 quest sequence/Tyrael dialog gating.
 bool __fastcall SequenceFilter(struct D2QuestDataStrc * pQuestData);
 // PlayerNotifyCompleted — completion-notify predicate+send (callback for SetStateAndBroadcast). Sends quest-update packet 0x16 to a player only if the Fallen Angel quest is Completed-or-FinishedInPreviousGame AND not (JustCompleted) AND not (CannotCompleteQuestInGame); otherwise no-op. Pushes the finished UI update to relevant players.
-BOOL __fastcall PlayerNotifyCompleted(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+BOOL __fastcall PlayerNotifyCompleted(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // A4Q1 (Fallen Angel / Izual) NPC dialog handler, handler index 0xb. Jerhyn msg 0x29e: sets bPortalJerhynSpawned, advances stateflag to 2, resyncs all players, sends gossip. Jerhyn msg 0x2a4 (turn-in): if RewardAwaits+JustCompleted, finalizes quest (stateflag 5, sequence filter, broadcast, set Completed, clear step states, award +2 skill points). Izual-spirit msg 0x2a3: marks talked, sets Step0x05, broadcasts stateflag 4.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a4q1.cpp
-void __fastcall ScrollMessageCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
+void __fastcall ScrollMessageCallback(struct D2QuestDataStrc * pQuestInfo, struct D2QuestArgStrc * pQuestArgs);
 // Q26_Callback_00 — gossip-text selector (handler[0]). Chooses which Fallen Angel gossip line an NPC speaks based on quest state. Izual-spirit (0x196) before Step0x05 -> msg 3. RewardAwaits -> msg 3. Already-participated player -> msg 4. Else, before completion/intro, picks msg from gdwQ15QuestStateMessages[stateflag] (0xFFFFFFFF = stay silent). Emits via AddGossipMessageOnMonster.
 void __fastcall NpcActivateCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
-BOOL __fastcall PartyMemberSetCannotComplete(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
-BOOL __fastcall PartyMemberPlayCompleteSound(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
-void __fastcall PartyMemberSetCompleted(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
-BOOL __fastcall PropagateCompletionToParty(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+BOOL __fastcall PartyMemberSetCannotComplete(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
+BOOL __fastcall PartyMemberPlayCompleteSound(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
+void __fastcall PartyMemberSetCompleted(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
+BOOL __fastcall PropagateCompletionToParty(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // Q26_Callback_10 — player-leave handler (handler[10]). Removes the departing player's GUID from this quest's participation list (sQuestGUID); uses -1 when no player. Cleans up party-participation tracking so reward/credit logic stays correct.
 void __fastcall PlayerLeavesGameCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
 // QuestUpdateSpawnIzual — deferred quest timer (added in Callback_08). If stateflag just reached 4 (and prev wasn't 4/0xd), broadcast stateflag 3. Then, if a spawn was queued, spawn Izual's monster (classId 0x196) at the recorded subtile coords in Act4 (pAct[3]); tries skill-variant ids 1/3/5. Materializes the actual Izual demon unit for the kill.
 uint8_t __fastcall QuestUpdateSpawnIzual(::SGAMEDATA * pGame, struct D2QuestDataStrc * pQuestData);
 // PlayerCheckNearIzual — per-player proximity completion check (run via IteratePlayerOrMonsterUnits on Izual death). If the player's room == Izual's room or an adjacent room, and quest not Completed/RewardAwaits, marks that player's record JustCompleted + RewardAwaits. Grants kill credit to players near Izual when he dies.
-BOOL __fastcall PlayerCheckNearIzual(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
+BOOL __fastcall PlayerCheckNearIzual(::SGAMEDATA * pGame, struct UNIT * pUnit, void * pArg);
 // Q26_Callback_08 — Izual-death handler (handler[8], fires when Izual monster dies). Logs "Finished quest", clears handler[2]/[8], sets stateflag 4, stores Izual unit + death coords. Marks killer/nearby players JustCompleted+RewardAwaits (if not already done), then iterates party: proximity credit (CheckNearIzual), propagate completion, and mark out-of-act members CannotComplete. Queues QuestUpdateSpawnIzual timer.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a4q1.cpp
 void __fastcall MonsterKilledCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);

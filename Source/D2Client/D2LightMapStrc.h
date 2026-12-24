@@ -15,19 +15,19 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Forward declarations
-typedef uint32_t eD2UnitType;
+typedef uint32_t UNIT_TYPE;
 
 // Data types
 #ifndef D2_DEFINED_D2LightMapStrc
 #define D2_DEFINED_D2LightMapStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2LightMapStrc {
-    /* 0x00 */ eD2UnitType eUnitType;
+    /* 0x00 */ UNIT_TYPE eUnitType;
     /* 0x04 */ DWORD nUnitGUID;
     /* 0x08 */ uint8_t bServerSideUnit;
     /* 0x09 */ uint8_t field_0x9;
     /* 0x0A */ uint8_t field_0xa;
     /* 0x0B */ uint8_t field_0xb;
-    /* 0x0C */ int nLightType;
+    /* 0x0C */ int nType;
     /* 0x10 */ int nGridX; // Unit X position in light cell coords: (GetPrecisionX >> 0xD) + 4
     /* 0x14 */ int nGridY; // Unit Y position in light cell coords: (GetPrecisionY >> 0xD) + 4
     /* 0x18 */ int nRadiusX;
@@ -38,8 +38,8 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2LightMapStrc {
     /* 0x26 */ uint8_t nGreen;
     /* 0x27 */ uint8_t nBlue;
     /* 0x28 */ struct D2LightMapStrc * pPrev;
-    /* 0x2C */ int bPixelMapReady; // 0=pixel map needs rebuild (collision occlusion); 1=pixel map cached and ready
-    /* 0x30 */ int * pPixelMap;
+    /* 0x2C */ int fStaticValid; // 0=pixel map needs rebuild (collision occlusion); 1=pixel map cached and ready
+    /* 0x30 */ int * pnStaticMap;
 }; D2_PACKED_END
 
 #endif // D2_DEFINED_D2LightMapStrc

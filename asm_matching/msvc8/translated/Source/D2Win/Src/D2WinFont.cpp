@@ -16,6 +16,7 @@
 #include "Source/D2Client/UI/Help.data.h"
 #include "Source/D2Win/Src/D2WinFont.data.h"
 #include "Source/D2Headers/D2MinMax.h"
+#include "Source/D2Headers/D2OriginalLimits.h"
 static_assert(sizeof(void*) != 4 || offsetof(D2TooltipTextStrc, nX) == 0x800, "the tooltip text buffer is 0x800 bytes");
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
@@ -242,17 +243,17 @@ int32_t __fastcall DrawText0(uint16_t * wszText) {
 }
 
 // 1.14d mac: 00047ff3
-static int32_t sTextCalcTextWidth(uint16_t * szBuffer) {
-    if (!szBuffer) {
+static int32_t sTextCalcTextWidth(uint16_t * pStr) {
+    if (!pStr) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x20d);
       exit(-1);
     }
 
     int nLineWidth = 0;
     int nMaxLineWidth = 0;
-    const int nStrLen = D2Lang::Unicode::UNISYS::strlen(szBuffer);
+    const int nStrLen = D2Lang::Unicode::UNISYS::strlen(pStr);
     for (int nCharPos = 0; nCharPos < nStrLen; nCharPos++) {
-      const uint16_t wCharCode = *szBuffer;
+      const uint16_t wCharCode = *pStr;
       if (!wCharCode) {
         break;
       }
@@ -262,24 +263,24 @@ static int32_t sTextCalcTextWidth(uint16_t * szBuffer) {
         }
 
         nLineWidth = 0;
-        szBuffer++;
+        pStr++;
         continue;
       }
 
       const int bColorCode = wCharCode < 0x100 ? wCharCode == 0xff : 0;
       if (bColorCode) {
-        szBuffer++;
-        if (!D2Lang::Unicode::UNISYS::CompareWideStringsNNoCase((const UnicodeChar*)szBuffer, (const UnicodeChar*)gnFontTableCharWidthCache, 1)) {
+        pStr++;
+        if (!D2Lang::Unicode::UNISYS::CompareWideStringsNNoCase((const UnicodeChar*)pStr, (const UnicodeChar*)gnFontTableCharWidthCache, 1)) {
           nLineWidth += (*gpfnFontGetCharWidth)(*(const int*)gnFontTableCharWidthCache)->abUnverified[1];
         }
 
-        szBuffer += 2;
+        pStr += 2;
         nCharPos += 2;
         continue;
       }
 
       nLineWidth += (*gpfnFontGetCharWidth)(wCharCode)->abUnverified[1];
-      szBuffer++;
+      pStr++;
     }
 
     if (nMaxLineWidth > nLineWidth) {
@@ -290,49 +291,49 @@ static int32_t sTextCalcTextWidth(uint16_t * szBuffer) {
 }
 
 // 1.14d mac: 00048dea
-static int32_t sGetFirstLinePixelWidth(uint16_t * pwszString) {
-    if (!pwszString) {
+static int32_t sGetFirstLinePixelWidth(uint16_t * pStr) {
+    if (!pStr) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x23c);
       exit(-1);
     }
 
     int nPixelWidth = 0;
-    const int nLength = D2Lang::Unicode::UNISYS::strlen((uint16_t*)pwszString);
+    const int nLength = D2Lang::Unicode::UNISYS::strlen((uint16_t*)pStr);
     for (int nCharPos = 0; nCharPos < nLength; nCharPos++) {
-      const uint16_t wCharCode = *pwszString;
+      const uint16_t wCharCode = *pStr;
       if (wCharCode == L'\n') {
         break;
       }
 
       const int bColorCode = wCharCode < 0x100 ? wCharCode == 0xff : 0;
       if (bColorCode) {
-        pwszString++;
-        if (!D2Lang::Unicode::UNISYS::CompareWideStringsNNoCase((const UnicodeChar*)pwszString, (const UnicodeChar*)gnFontTableCharWidthCache, 1)) {
+        pStr++;
+        if (!D2Lang::Unicode::UNISYS::CompareWideStringsNNoCase((const UnicodeChar*)pStr, (const UnicodeChar*)gnFontTableCharWidthCache, 1)) {
           nPixelWidth += (*gpfnFontGetCharWidth)(*(const int*)gnFontTableCharWidthCache)->abUnverified[1];
         }
 
         nCharPos += 2;
-        pwszString += 2;
+        pStr += 2;
         continue;
       }
 
       nPixelWidth += (*gpfnFontGetCharWidth)(wCharCode)->abUnverified[1];
-      pwszString++;
+      pStr++;
     }
 
     return nPixelWidth;
 }
 
 // 1.14d mac: 000480ef
-static int32_t sTextCalcTextHeight(uint16_t * szBuffer) {
-    if (!szBuffer) {
+static int32_t sTextCalcTextHeight(uint16_t * pStr) {
+    if (!pStr) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x25e);
       exit(-1);
     }
 
     int nLineCount = 1;
-    int nStrLen = D2Lang::Unicode::UNISYS::strlen(szBuffer);
-    uint16_t* pChar = szBuffer;
+    int nStrLen = D2Lang::Unicode::UNISYS::strlen(pStr);
+    uint16_t* pChar = pStr;
     if (nStrLen > 0) {
       do {
         if (*pChar == L'\n') {
@@ -396,13 +397,13 @@ static void __stdcall sDrawWideString(uint16_t * wszText, int32_t nX, int32_t nY
           --nCharIndex;
           --pCurChar;
           D2FontGlyphStrc* pGlyph = (*gpfnFontGetCharWidth)(*(const int*)&tChar);
-          sGfxData.nFrameNumber = *(uint16_t*)(pGlyph->abUnverified + 6);
+          sGfxData.dwCel = *(uint16_t*)(pGlyph->abUnverified + 6);
           D2gfx::D2GFX::DrawShiftedImage(&sGfxData, nX, nY, -1, DRAW_SOLID, eGlobalPalette);
           nX += pGlyph->abUnverified[1];
         }
       } else if (tChar.wChar != L'\n') {
         D2FontGlyphStrc* pGlyph = (*gpfnFontGetCharWidth)(*(const int*)&tChar);
-        sGfxData.nFrameNumber = *(uint16_t*)(pGlyph->abUnverified + 6);
+        sGfxData.dwCel = *(uint16_t*)(pGlyph->abUnverified + 6);
         D2gfx::D2GFX::DrawShiftedImage(&sGfxData, nX, nY, -1, DRAW_SOLID, eGlobalPalette);
         nX += pGlyph->abUnverified[1];
       } else {
@@ -459,13 +460,13 @@ static void __stdcall sDrawWideStringWithDrawMode(uint16_t * wszText, int32_t nX
           --nCharIndex;
           --pCurChar;
           D2FontGlyphStrc* pGlyph = (*gpfnFontGetCharWidth)(*(const int*)&tChar);
-          sGfxData.nFrameNumber = *(uint16_t*)(pGlyph->abUnverified + 6);
+          sGfxData.dwCel = *(uint16_t*)(pGlyph->abUnverified + 6);
           D2gfx::D2GFX::DrawShiftedImage(&sGfxData, nX, nY, -1, eDrawMode, eGlobalPalette);
           nX += pGlyph->abUnverified[1];
         }
       } else if (tChar.wChar != L'\n') {
         D2FontGlyphStrc* pGlyph = (*gpfnFontGetCharWidth)(*(const int*)&tChar);
-        sGfxData.nFrameNumber = *(uint16_t*)(pGlyph->abUnverified + 6);
+        sGfxData.dwCel = *(uint16_t*)(pGlyph->abUnverified + 6);
         D2gfx::D2GFX::DrawShiftedImage(&sGfxData, nX, nY, -1, eDrawMode, eGlobalPalette);
         nX += pGlyph->abUnverified[1];
       } else {
@@ -513,15 +514,15 @@ void __fastcall DrawVerticalCroppedText(uint16_t * wszText, int32_t nX, uint32_t
             ++pScan;
             D2FontGlyphStrc* pGlyph = (*gpfnFontGetCharWidth)(*pMarker);
             sGfxData.pDC6 = gpMonsterIndicatorDC6;
-            sGfxData.nFrameNumber = *(uint16_t*)(pGlyph->abUnverified + 6);
+            sGfxData.dwCel = *(uint16_t*)(pGlyph->abUnverified + 6);
             D2gfx::D2GFX::DrawImage(&sGfxData, nX, nY, -1, DRAW_SOLID, nullptr);
             nY += 0x10 * gaFontCache[gnLastUsedFontId].pFontTableHeader->nLineHeight / 10;
           }
         } else if (tChar.wChar != L'\n') {
           D2FontGlyphStrc* pGlyph = (*gpfnFontGetCharWidth)(*(const int*)&tChar);
-          if (eRendererMode != RENDERER_Direct3D) {
+          if (eRendererMode != DISPLAYTYPE_DIRECT3D) {
             sGfxData.pDC6 = *gppDC6FontCache;
-            sGfxData.nFrameNumber = *(uint16_t*)(pGlyph->abUnverified + 6);
+            sGfxData.dwCel = *(uint16_t*)(pGlyph->abUnverified + 6);
             int32_t nHeight = D2CMP::SRC::CelCmp::GetDC6Height(D2CMP::SRC::CelCmp::GetDC6BlockFromGfxData(&sGfxData));
             if (nCropStartY + nCropHeight <= nHeight) {
               D2gfx::D2GFX::DrawVerticalCropImage(&sGfxData, nX, nY, nCropStartY, nCropHeight, DRAW_SOLID);
@@ -584,7 +585,7 @@ void __fastcall DrawTickerText(uint16_t * wszText, int32_t nX, int32_t nY, GLOBA
           --nCharIndex;
           --pCurChar;
           D2FontGlyphStrc* pGlyph = (*gpfnFontGetCharWidth)(*(const int*)&tChar);
-          sGfxData.nFrameNumber = *(uint16_t*)(pGlyph->abUnverified + 6);
+          sGfxData.dwCel = *(uint16_t*)(pGlyph->abUnverified + 6);
           if (nX > nStartX) {
             D2gfx::D2GFX::DrawShiftedImage(&sGfxData, nX, nY, -1, DRAW_SOLID, nPalette);
           }
@@ -593,7 +594,7 @@ void __fastcall DrawTickerText(uint16_t * wszText, int32_t nX, int32_t nY, GLOBA
         }
       } else if (tChar.wChar != L'\n') {
         D2FontGlyphStrc* pGlyph = (*gpfnFontGetCharWidth)(*(const int*)&tChar);
-        sGfxData.nFrameNumber = *(uint16_t*)(pGlyph->abUnverified + 6);
+        sGfxData.dwCel = *(uint16_t*)(pGlyph->abUnverified + 6);
         if (nX > nStartX) {
           D2gfx::D2GFX::DrawShiftedImage(&sGfxData, nX, nY, -1, DRAW_SOLID, nPalette);
         }
@@ -629,7 +630,7 @@ static void sDrawWideStringSimple(int32_t nX, uint16_t * wszText, int32_t nY) {
 
       if (tChar.wChar != L'\n') {
         D2FontGlyphStrc* pGlyph = (*gpfnFontGetCharWidth)(*(const int*)&tChar);
-        sGfxData.nFrameNumber = *(uint16_t*)(pGlyph->abUnverified + 6);
+        sGfxData.dwCel = *(uint16_t*)(pGlyph->abUnverified + 6);
         D2gfx::D2GFX::DrawImage(&sGfxData, nX, nY, -1, DRAW_SOLID, nullptr);
         nX += pGlyph->abUnverified[1];
       } else {
@@ -774,13 +775,13 @@ BOOL __fastcall IsFontCharacterValid(char nCharCode) {
 
     // The character is a signed char. Its word index is taken from the sign-extended value, so the
     // mask is what brings it into the table, and the original keeps that `and` after the shift.
-    uint32_t nWord = (uint32_t)nCharCode >> 5 & 7;
-    if (nWord >= 8) {
+    uint32_t dwOffset = (uint32_t)nCharCode >> 5 & 7;
+    if (dwOffset >= FONT_DWORDS_MAX) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4d8);
       exit(-1);
     }
 
-    if (gaFontCharValidBits[nWord] >> ((uint8_t)nCharCode % 32) & 1) {
+    if (gaFontCharValidBits[dwOffset] >> ((uint8_t)nCharCode % 32) & 1) {
       return 1;
     }
 
@@ -825,7 +826,7 @@ void __fastcall ImageDrawDC6ImageOnScreen(DC6 * pDC6, int32_t nPosX, int32_t nPo
 
     if (nAlignment == 1 || nAlignment == 2) {
       for (uint32_t nFrame = 0; nFrame < nFrameCount; ++nFrame) {
-        sGfxData.nFrameNumber = nFrame;
+        sGfxData.dwCel = nFrame;
         DC6Block* pBlock = D2CMP::SRC::CelCmp::GetDC6BlockFromGfxData(&sGfxData);
         nTotalWidth += D2CMP::SRC::CelCmp::GetDC6Width(pBlock);
       }
@@ -841,7 +842,7 @@ void __fastcall ImageDrawDC6ImageOnScreen(DC6 * pDC6, int32_t nPosX, int32_t nPo
     if (nFrame < nFrameCount) {
       int32_t nDrawX = nPosX;
       do {
-        sGfxData.nFrameNumber = nFrame;
+        sGfxData.dwCel = nFrame;
         if (nGlobalPaletteShift == -1) {
           D2gfx::D2GFX::DrawImage(&sGfxData, nDrawX, nPoxY, -1, eDrawMode, nullptr);
         } else {

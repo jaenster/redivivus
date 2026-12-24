@@ -16,7 +16,7 @@
 
 // Forward declarations
 class ButtonImplementation;
-struct D2UIMouseMsgStrc;
+struct PARAMS;
 #ifndef RECON_FPTD_fpButtonOnActivate
 #define RECON_FPTD_fpButtonOnActivate
 typedef int (*fpButtonOnActivate)();
@@ -27,7 +27,7 @@ namespace D2Client::UI::Button::ButtonImplementation {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
-int __thiscall OnMouseMove2(::ButtonImplementation * pThis, struct D2UIMouseMsgStrc * pMsg);
+int __thiscall OnMouseMove2(::ButtonImplementation * pThis, struct PARAMS * pMsg);
 #endif // D2_MODULE_D2Client
 
 } // namespace D2Client::UI::Button::ButtonImplementation

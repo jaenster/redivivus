@@ -11,6 +11,7 @@
 #include "Source/D2Common/DataTbls/DataTbls.h"
 #include "Source/D2Game/Game/Event.h"
 #include "Source/D2Game/Quests/A5Q5.h"
+#include "Source/D2Headers/D2OriginalModes.h"
 
 using namespace D2GamePlayersQuestTest;
 using namespace d2game_quests_a5;
@@ -27,13 +28,13 @@ constexpr int16_t kStatueMadawc = 0x1da;  // slot 1
 constexpr int16_t kStatueTalic = 0x1db;   // slot 0
 constexpr int16_t kStatueKorlic = 0x1dc;  // slot 2
 
-D2UnitStrc * MakeObject(TestPlayer & t, int nClass, int nDx, int nDy) {
-    return D2Game::UNIT::SUnit::CreateUnit(UNIT_OBJECT, nClass, D2Common::Units::GetXPosFromDynamicPathUnit(t.pUnit) + nDx,
-                                           D2Common::Units::GetYPosFromDynamicPathUnit(t.pUnit) + nDy, t.pGame,
+UNIT * MakeObject(TestPlayer & t, int nClass, int nDx, int nDy) {
+    return D2Game::UNIT::SUnit::CreateUnit(UNIT_OBJECT, nClass, D2Common::Units::UnitGetGameX(t.pUnit) + nDx,
+                                           D2Common::Units::UnitGetGameY(t.pUnit) + nDy, t.pGame,
                                            D2Common::Units::UnitGetRoom(t.pUnit), 1, 0, 0);
 }
 
-D2ObjectInitFnArg InitArg(TestPlayer & t, D2UnitStrc * pObject) {
+D2ObjectInitFnArg InitArg(TestPlayer & t, UNIT * pObject) {
     D2ObjectInitFnArg tArg;
     memset(&tArg, 0, sizeof(tArg));
     tArg.pGame = t.pGame;
@@ -42,22 +43,22 @@ D2ObjectInitFnArg InitArg(TestPlayer & t, D2UnitStrc * pObject) {
     return tArg;
 }
 
-D2ObjectOperateFnArg OperateArg(TestPlayer & t, D2UnitStrc * pObject) {
+D2ObjectOperateFnArg OperateArg(TestPlayer & t, UNIT * pObject) {
     D2ObjectOperateFnArg tArg;
     memset(&tArg, 0, sizeof(tArg));
     tArg.sArg.pGame = t.pGame;
-    tArg.sArg.pVictim = pObject;
-    tArg.pAttacker = t.pUnit;
+    tArg.sArg.hObject = pObject;
+    tArg.hPlayer = t.pUnit;
     tArg.nObjectClassId = pObject ? UnitGetClass(pObject) : 0;
     return tArg;
 }
 
-void DropTimers(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+void DropTimers(::SGAMEDATA * pGame, UNIT * pUnit) {
     D2Game::GAME::Event::RemoveUnitTimersByType(pGame, pUnit, (eD2TimerTypeDWORD)1, 0);
     D2Game::GAME::Event::RemoveUnitTimersByType(pGame, pUnit, (eD2TimerTypeDWORD)7, 0);
 }
 
-bool HasTimer(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int nType) {
+bool HasTimer(::SGAMEDATA * pGame, UNIT * pUnit, int nType) {
     return D2Game::GAME::Event::GetTimerFrame(pGame, pUnit, (eD2TimerTypeDWORD)nType) != 0;
 }
 
@@ -73,7 +74,7 @@ bool Talked(const std::vector<uint8_t> & aStream, uint32_t nGuid) {
     return false;
 }
 
-int32_t Stat(D2UnitStrc * pUnit, eD2UnitStat eStat) {
+int32_t Stat(UNIT * pUnit, eD2UnitStat eStat) {
     return D2Common::Stats::StatsEx::GetUnitStat(pUnit, eStat, 0);
 }
 
@@ -89,7 +90,7 @@ TEST_CASE("quests: A5Q5 filters, getters and the rejoin restore") {
     D2QuestDataStrc * pQuest = Rite(pGame);
     D2QuestDataA5Q5Strc * pBlock = pQuest->pQuestSpecificData.pA5Q5;
     D2BitBufferStrc * pRecord = Record(*p);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
 
     // ActiveFilter: Qual-Kehk at state 1 until Completed.
     pQuest->nStateFlag = 1;
@@ -158,9 +159,9 @@ TEST_CASE("quests: A5Q5 filters, getters and the rejoin restore") {
     CHECK(A5Q5::CheckQuestNotStarted(pGame, nullptr, 0) == 1);
     pBlock->bAncientsDefeated = 1;
     CHECK(A5Q5::CheckQuestNotStarted(pGame, nullptr, 0) == 0);
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     CHECK(A5Q5::CheckQuestNotStarted(pGame, nullptr, 0) == 0);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pBlock->bAncientsDefeated = 0;
     pBlock->nSpawnedAncientCount = 1;
     pBlock->anAncientMonsterGUID[0] = -1;
@@ -265,7 +266,7 @@ TEST_CASE("quests: A5Q5 Qual-Kehk's dialog, the town lines and the summit entry"
     REQUIRE(tMalah.Get() != nullptr);
     REQUIRE(tStatue.Get() != nullptr);
     SetLevel(p->pUnit, 20);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
 
     // 0x4eb9 (Qual-Kehk's charge): closed or not at state 1 -> nothing.
     D2QuestArgStrc tCharge = NpcMessage(pGame, p->pUnit, tQual.Get(), kQualKehk, 0x4eb9);
@@ -273,10 +274,10 @@ TEST_CASE("quests: A5Q5 Qual-Kehk's dialog, the town lines and the summit entry"
     A5Q5::ScrollMessageCallback(pQuest, &tCharge);
     CHECK(pBlock->bQualKehkTalked == 0);
     pQuest->nStateFlag = 1;
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     A5Q5::ScrollMessageCallback(pQuest, &tCharge);
     CHECK(pQuest->nStateFlag == 1);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     // At state 1: state 2, journal 1, Step0x02 for a level-20 player, Qual-Kehk marked talked.
     pQuest->nStateFlagPrev = 0;
     A5Q5::ScrollMessageCallback(pQuest, &tCharge);
@@ -312,7 +313,7 @@ TEST_CASE("quests: A5Q5 Qual-Kehk's dialog, the town lines and the summit entry"
     // Cain 0x4ec5 -> 6, Anya 0x4ec6 -> 7, Malah 0x4ec8 -> 8, Qual-Kehk 0x4ec4 -> 9); the wrong message
     // sets nothing. 0x4ec9 (the altar's line) sets Step0x04.
     struct Line {
-        D2UnitStrc * pNpc;
+        UNIT * pNpc;
         int16_t nNpc;
         uint16_t nMessage;
         eD2QuestState eStep;
@@ -368,10 +369,10 @@ TEST_CASE("quests: A5Q5 Qual-Kehk's dialog, the town lines and the summit entry"
     CHECK(Gossip(A5Q5::NpcActivateCallback, pQuest, *p, tQual.Get()) == GossipStrings(pQuest, 1, kQualKehk));
     pQuest->nStateFlag = 0;
     CHECK(Gossip(A5Q5::NpcActivateCallback, pQuest, *p, tQual.Get()).empty());
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     pQuest->nStateFlag = 2;
     CHECK(Gossip(A5Q5::NpcActivateCallback, pQuest, *p, tQual.Get()).empty());
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
 
     // Leaving Harrogath at state 2: the player leaves the list, state 3, journal 1, Step0x03.
     Q::AddPlayerToList(&pQuest->sQuestGUID, UnitGetId(p->pUnit));
@@ -390,10 +391,10 @@ TEST_CASE("quests: A5Q5 Qual-Kehk's dialog, the town lines and the summit entry"
     A5Q5::ChangedLevelCallback(pQuest, &tOut);
     CHECK(pQuest->nStateFlag == 2);
     ClearQuest(pRecord, QUEST_RiteOfPassage);
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     A5Q5::ChangedLevelCallback(pQuest, &tOut);
     CHECK(pQuest->nStateFlag == 2);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     // Entering the summit (0x78) at state 2: state 3 and the steps synced.
     D2QuestArgStrc tSummit = MakeLevelArg(pGame, p->pUnit, 0x77, LEVEL_ArreatSummit);
     A5Q5::ChangedLevelCallback(pQuest, &tSummit);
@@ -406,7 +407,7 @@ TEST_CASE("quests: A5Q5 Qual-Kehk's dialog, the town lines and the summit entry"
     CHECK(pQuest->nStateFlagPrev == 2);
     CHECK(pQuest->nStateFlag == 4);
     // The summit door, known and in mode 0, opens (mode 2) on entry while the Ancients live.
-    D2UnitStrc * pDoor = MakeObject(*p, kStatueTalic, 6, 2);
+    UNIT * pDoor = MakeObject(*p, kStatueTalic, 6, 2);
     REQUIRE(pDoor != nullptr);
     pBlock->bAncientsDefeated = 0;
     pBlock->bSummitDoorInitialized = 1;
@@ -414,7 +415,7 @@ TEST_CASE("quests: A5Q5 Qual-Kehk's dialog, the town lines and the summit entry"
     pBlock->nSummitDoorObjectMode = 0;
     A5Q5::ChangedLevelCallback(pQuest, &tSummit);
     CHECK(pBlock->nSummitDoorObjectMode == 2);
-    CHECK(UnitGetMode(pDoor) == 1);
+    CHECK(UnitGetMode(pDoor) == OBJECT_MODE_OPERATING);
     ClearQuest(pRecord, QUEST_RiteOfPassage);
 }
 
@@ -434,12 +435,12 @@ TEST_CASE("quests: A5Q5 the altar wakes the statues and the third Ancient's deat
     ScopedNpc tMalah(*p, kMalah);
     REQUIRE(tMalah.Get() != nullptr);
     PortalFlagReset tFlag(D2Common::Units::UnitGetRoom(p->pUnit));
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     memset(pBlock, 0, sizeof(*pBlock));
 
     // The statues: each init records its GUID in its slot (Talic 0, Madawc 1, Korlic 2) and takes the
     // slot's mode.
-    D2UnitStrc * apStatue[3] = {MakeObject(*p, kStatueTalic, 4, 4), MakeObject(*p, kStatueMadawc, 6, 4), MakeObject(*p, kStatueKorlic, 8, 4)};
+    UNIT * apStatue[3] = {MakeObject(*p, kStatueTalic, 4, 4), MakeObject(*p, kStatueMadawc, 6, 4), MakeObject(*p, kStatueKorlic, 8, 4)};
     REQUIRE(apStatue[0] != nullptr);
     REQUIRE(apStatue[1] != nullptr);
     REQUIRE(apStatue[2] != nullptr);
@@ -458,14 +459,14 @@ TEST_CASE("quests: A5Q5 the altar wakes the statues and the third Ancient's deat
     CHECK(pBlock->anStatueObjectGUID[0] == (int)UnitGetId(apStatue[0]));
     CHECK(pBlock->anStatueObjectGUID[1] == (int)UnitGetId(apStatue[1]));
     CHECK(pBlock->anStatueObjectGUID[2] == (int)UnitGetId(apStatue[2]));
-    CHECK(UnitGetMode(apStatue[1]) == 1);
+    CHECK(UnitGetMode(apStatue[1]) == OBJECT_MODE_OPERATING);
     // A statue init on an object of another class records the slot but sets no mode.
     D2ObjectInitFnArg tInitOther = InitArg(*p, tMalah.Get());
     pBlock->anStatueObjectGUID[2] = 0;
     A5Q5::InitFuncAncientStatue1(&tInitOther);
     CHECK(pBlock->anStatueObjectGUID[2] == (int)UnitGetId(tMalah.Get()));
     pBlock->anStatueObjectGUID[2] = UnitGetId(apStatue[2]);
-    D2Common::Units::ChangeAnimMode(apStatue[1], 0);
+    D2Common::Units::ChangeAnimMode(apStatue[1], OBJECT_MODE_NEUTRAL);
     pBlock->anStatueMode[1] = 0;
 
     // 0x4e22 (the altar's challenge): journal 3, then the statues shatter (mode 3, event 7 in 20 frames)
@@ -478,7 +479,7 @@ TEST_CASE("quests: A5Q5 the altar wakes the statues and the third Ancient's deat
     CHECK(pBlock->bAncientsActive == 1);
     CHECK(pBlock->bAncientsFightStarted == 1);
     for (int i = 0; i < 3; i++) {
-        CHECK(UnitGetMode(apStatue[i]) == 3);
+        CHECK(UnitGetMode(apStatue[i]) == OBJECT_MODE_SPECIAL0);
         CHECK(pBlock->anStatueMode[i] == 3);
         CHECK(HasTimer(pGame, apStatue[i], 7));
         DropTimers(pGame, apStatue[i]);
@@ -511,14 +512,14 @@ TEST_CASE("quests: A5Q5 the altar wakes the statues and the third Ancient's deat
     CHECK(pBlock->nAncientsAlive == 3);
     CHECK(pBlock->bAncientsSpawned == 1);
     for (int i = 0; i < 3; i++) {
-        CHECK(UnitGetMode(apStatue[i]) == 4);
+        CHECK(UnitGetMode(apStatue[i]) == OBJECT_MODE_SPECIAL1);
         CHECK(pBlock->anStatueMode[i] == 4);
         CHECK(pBlock->abAncientSpawned[i] == 1);
     }
     // A statue in mode 4 (GetHit) spawns no fourth.
     A5Q5::SpawnAncientTimer(pQuest, apStatue[0]);
     CHECK(pBlock->nSpawnedAncientCount == 3);
-    D2UnitStrc * apAncient[3];
+    UNIT * apAncient[3];
     for (int i = 0; i < 3; i++) {
         apAncient[i] = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, pBlock->anAncientMonsterGUID[i]);
         REQUIRE(apAncient[i] != nullptr);
@@ -544,8 +545,8 @@ TEST_CASE("quests: A5Q5 the altar wakes the statues and the third Ancient's deat
     SetLevel(p->pUnit, 20);
     const uint32_t nExp20 = D2Common::DATATBLS::DataTbls::ExperienceGetLineLevel(4, 20);
     const uint32_t nExp21 = D2Common::DATATBLS::DataTbls::ExperienceGetLineLevel(4, 21);
-    D2Common::Stats::StatsEx::SetUnitStat(p->pUnit, UNITSTAT_experience, (int32_t)nExp20, 0);
-    D2Common::Stats::StatsEx::SetUnitStat(p->pUnit, UNITSTAT_nextexp, (int32_t)nExp21, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(p->pUnit, STATS_EXPERIENCE, (int32_t)nExp20, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(p->pUnit, STATS_NEXTEXP, (int32_t)nExp21, 0);
     const uint32_t nGain = nExp21 - nExp20 < 1400000 ? nExp21 - nExp20 : 1400000;
     p->Drain();
     for (int i = 0; i < 3; i++) {
@@ -560,12 +561,12 @@ TEST_CASE("quests: A5Q5 the altar wakes the statues and the third Ancient's deat
     CHECK(pBlock->bAncientsDefeated == 1);
     CHECK(Has(pRecord, QUEST_RiteOfPassage, QUESTSTATE_Completed));
     CHECK(Has(pRecord, QUEST_RiteOfPassage, QUESTSTATE_JustCompleted));
-    CHECK((uint32_t)Stat(p->pUnit, UNITSTAT_experience) == nExp20 + nGain);
+    CHECK((uint32_t)Stat(p->pUnit, STATS_EXPERIENCE) == nExp20 + nGain);
     CHECK(Has(Record(tFar), QUEST_RiteOfPassage, QUESTSTATE_CannotCompleteQuestInGame));
     CHECK(pQuest->nStateFlag == 5);
     CHECK(pQuest->nStateFlagPrev == 0xd);
     bool bPortal = false;
-    for (D2UnitStrc * pObject : NewUnits(pGame, UNIT_OBJECT, std::vector<uint32_t>())) {
+    for (UNIT * pObject : NewUnits(pGame, UNIT_OBJECT, std::vector<uint32_t>())) {
         bPortal = bPortal || UnitGetClass(pObject) == 0x231;
     }
     CHECK(bPortal);
@@ -577,7 +578,7 @@ TEST_CASE("quests: A5Q5 the altar wakes the statues and the third Ancient's deat
     for (int i = 0; i < 3; i++) {
         CHECK(pBlock->abAncientDead[i] == 0);
         CHECK(pBlock->anStatueMode[i] == 2);
-        CHECK(UnitGetMode(apStatue[i]) == 1);
+        CHECK(UnitGetMode(apStatue[i]) == OBJECT_MODE_OPERATING);
         CHECK(HasTimer(pGame, apStatue[i], 1));
         DropTimers(pGame, apStatue[i]);
     }
@@ -594,7 +595,7 @@ TEST_CASE("quests: A5Q5 the altar wakes the statues and the third Ancient's deat
     // out of its room, the counts drop, the statues and the altar go back to mode 0.
     pBlock->nResurrectionCount = 1;
     pBlock->anStatueMode[0] = 0;
-    D2Common::Units::ChangeAnimMode(apStatue[0], 0);
+    D2Common::Units::ChangeAnimMode(apStatue[0], OBJECT_MODE_NEUTRAL);
     pBlock->nAltarGUID = UnitGetId(apStatue[2]);
     pBlock->nAltarObjectMode = 2;
     pBlock->abAncientSpawned[2] = 1;
@@ -607,7 +608,7 @@ TEST_CASE("quests: A5Q5 the altar wakes the statues and the third Ancient's deat
     for (int i = 0; i < 3; i++) {
         CHECK(pBlock->abAncientSpawned[i] == 0);
         CHECK(pBlock->anStatueMode[i] == 0);
-        CHECK(UnitGetMode(apStatue[i]) == 0);
+        CHECK(UnitGetMode(apStatue[i]) == OBJECT_MODE_NEUTRAL);
     }
     CHECK(pBlock->nAltarObjectMode == 0);
     CHECK(D2Common::Units::UnitGetRoom(apAncient[0]) == nullptr);
@@ -627,8 +628,8 @@ TEST_CASE("quests: A5Q5 the summit objects open only for the right record and st
     D2QuestDataA5Q5Strc * pBlock = pQuest->pQuestSpecificData.pA5Q5;
     D2BitBufferStrc * pRecord = Record(*p);
     PortalFlagReset tFlag(D2Common::Units::UnitGetRoom(p->pUnit));
-    pQuest->bIsNotIntroduction = 1;
-    D2UnitStrc * pObject = MakeObject(*p, kStatueTalic, 5, 5);
+    pQuest->bInThisGame = 1;
+    UNIT * pObject = MakeObject(*p, kStatueTalic, 5, 5);
     REQUIRE(pObject != nullptr);
     PortalFlagReset tObjectFlag(D2Common::Units::UnitGetRoom(pObject));
     D2ObjectInitFnArg tInit = InitArg(*p, pObject);
@@ -638,14 +639,14 @@ TEST_CASE("quests: A5Q5 the summit objects open only for the right record and st
     pBlock->nAltarObjectMode = 1;
     A5Q5::InitFuncAncientsAltar(&tInit);
     CHECK(pBlock->nAltarGUID == (int)UnitGetId(pObject));
-    CHECK(UnitGetMode(pObject) == 1);
+    CHECK(UnitGetMode(pObject) == OBJECT_MODE_OPERATING);
     // The Worldstone Keep door: mode 2 once the rite is done, else 0.
     pBlock->bQuestCompleted = 1;
     A5Q5::InitFuncAncientsDoor(&tInit);
-    CHECK(UnitGetMode(pObject) == 2);
+    CHECK(UnitGetMode(pObject) == OBJECT_MODE_OPENED);
     pBlock->bQuestCompleted = 0;
     A5Q5::InitFuncAncientsDoor(&tInit);
-    CHECK(UnitGetMode(pObject) == 0);
+    CHECK(UnitGetMode(pObject) == OBJECT_MODE_NEUTRAL);
     // The summit door: records itself; while the Ancients live it opens (mode 1, stored 2).
     pBlock->bAncientsDefeated = 0;
     pBlock->nSummitDoorObjectMode = 0;
@@ -653,13 +654,13 @@ TEST_CASE("quests: A5Q5 the summit objects open only for the right record and st
     CHECK(pBlock->bSummitDoorInitialized == 1);
     CHECK(pBlock->nSummitDoorGUID == (int)UnitGetId(pObject));
     CHECK(pBlock->nSummitDoorObjectMode == 2);
-    CHECK(UnitGetMode(pObject) == 1);
+    CHECK(UnitGetMode(pObject) == OBJECT_MODE_OPERATING);
     // Ancients dead: it keeps the stored mode.
     pBlock->bAncientsDefeated = 1;
     pBlock->nSummitDoorObjectMode = 0;
     A5Q5::InitFuncSummitDoor(&tInit);
     CHECK(pBlock->nSummitDoorObjectMode == 0);
-    CHECK(UnitGetMode(pObject) == 0);
+    CHECK(UnitGetMode(pObject) == OBJECT_MODE_NEUTRAL);
 
     // The trigger-sound objects only play the locked sound.
     CHECK(A5Q5::OperateFuncAncientsTriggerSound1(&tOp) == 0);
@@ -667,13 +668,13 @@ TEST_CASE("quests: A5Q5 the summit objects open only for the right record and st
     CHECK(A5Q5::OperateFuncAncientsTriggerSound3(&tOp) == 0);
 
     // The altar: an object not in mode 0 does nothing.
-    D2Common::Units::ChangeAnimMode(pObject, 1);
+    D2Common::Units::ChangeAnimMode(pObject, OBJECT_MODE_OPERATING);
     pBlock->nAltarObjectMode = 0;
     p->Drain();
     A5Q5::OperateFuncAncientsAltarActivate(&tOp);
     CHECK(pBlock->nAltarObjectMode == 0);
     // Mode 0, open quest below state 2: the challenge (0x27 with 0x4e22), state 2, journal 3, altar lit.
-    D2Common::Units::ChangeAnimMode(pObject, 0);
+    D2Common::Units::ChangeAnimMode(pObject, OBJECT_MODE_NEUTRAL);
     pQuest->nStateFlag = 1;
     pQuest->nStateFlagPrev = 1;
     A5Q5::OperateFuncAncientsAltarActivate(&tOp);
@@ -681,22 +682,22 @@ TEST_CASE("quests: A5Q5 the summit objects open only for the right record and st
     CHECK(pQuest->nStateFlag == 2);
     CHECK(pQuest->nStateFlagPrev == 3);
     CHECK(pBlock->nAltarObjectMode == 2);
-    CHECK(UnitGetMode(pObject) == 1);
+    CHECK(UnitGetMode(pObject) == OBJECT_MODE_OPERATING);
     // With a resurrection pending (boots summit portals first) and closed: still the challenge.
-    D2Common::Units::ChangeAnimMode(pObject, 0);
+    D2Common::Units::ChangeAnimMode(pObject, OBJECT_MODE_NEUTRAL);
     pBlock->nResurrectionCount = 1;
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     A5Q5::OperateFuncAncientsAltarActivate(&tOp);
     CHECK(Talked(p->Drain(), UnitGetId(pObject)));
-    pQuest->bIsNotIntroduction = 1;
-    D2Common::Units::ChangeAnimMode(pObject, 0);
+    pQuest->bInThisGame = 1;
+    D2Common::Units::ChangeAnimMode(pObject, OBJECT_MODE_NEUTRAL);
     pQuest->nStateFlag = 3;
     A5Q5::OperateFuncAncientsAltarActivate(&tOp);
     CHECK(pQuest->nStateFlag == 3);
     CHECK(Talked(p->Drain(), UnitGetId(pObject)));
     pBlock->nResurrectionCount = 0;
     // From state 4: no challenge, the altar still lights.
-    D2Common::Units::ChangeAnimMode(pObject, 0);
+    D2Common::Units::ChangeAnimMode(pObject, OBJECT_MODE_NEUTRAL);
     pQuest->nStateFlag = 4;
     pBlock->nAltarObjectMode = 0;
     A5Q5::OperateFuncAncientsAltarActivate(&tOp);
@@ -715,61 +716,61 @@ TEST_CASE("quests: A5Q5 the summit objects open only for the right record and st
     ClearQuest(pRecord, QUEST_RiteOfPassage);
 
     // The Worldstone portal: locked without Completed/RewardAwaits, and while the Ancients live.
-    D2Common::Units::ChangeAnimMode(pObject, 0);
+    D2Common::Units::ChangeAnimMode(pObject, OBJECT_MODE_NEUTRAL);
     pBlock->bAncientsDefeated = 0;
     A5Q5::OperateFuncWorldstonePortalActivate(&tOp);
-    CHECK(UnitGetMode(pObject) == 0);
+    CHECK(UnitGetMode(pObject) == OBJECT_MODE_NEUTRAL);
     Set(pRecord, QUEST_RiteOfPassage, QUESTSTATE_RewardAwaits);
     A5Q5::OperateFuncWorldstonePortalActivate(&tOp);
-    CHECK(UnitGetMode(pObject) == 0);
-    pQuest->bIsNotIntroduction = 0;
+    CHECK(UnitGetMode(pObject) == OBJECT_MODE_NEUTRAL);
+    pQuest->bInThisGame = 0;
     pBlock->bAncientsSpawned = 1;
     A5Q5::OperateFuncWorldstonePortalActivate(&tOp);
-    CHECK(UnitGetMode(pObject) == 0);
+    CHECK(UnitGetMode(pObject) == OBJECT_MODE_NEUTRAL);
     pBlock->bAncientsSpawned = 0;
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     // Ancients dead, portal in mode 0: it opens (mode 1) with event 1 armed.
     pBlock->bAncientsDefeated = 1;
     A5Q5::OperateFuncWorldstonePortalActivate(&tOp);
-    CHECK(UnitGetMode(pObject) == 1);
+    CHECK(UnitGetMode(pObject) == OBJECT_MODE_OPERATING);
     CHECK(HasTimer(pGame, pObject, 1));
     DropTimers(pGame, pObject);
     // Mode 1 (operating): nothing more.
     A5Q5::OperateFuncWorldstonePortalActivate(&tOp);
-    CHECK(UnitGetMode(pObject) == 1);
+    CHECK(UnitGetMode(pObject) == OBJECT_MODE_OPERATING);
     ClearQuest(pRecord, QUEST_RiteOfPassage);
 
     // The stair portal: mode 0 with the Ancients alive opens to mode 1 (stored 2).
     pBlock->bAncientsDefeated = 0;
     pBlock->nSummitDoorObjectMode = 0;
-    D2Common::Units::ChangeAnimMode(pObject, 0);
+    D2Common::Units::ChangeAnimMode(pObject, OBJECT_MODE_NEUTRAL);
     A5Q5::OperateFuncWorldstoneStairPortal(&tOp);
-    CHECK(UnitGetMode(pObject) == 1);
+    CHECK(UnitGetMode(pObject) == OBJECT_MODE_OPERATING);
     CHECK(pBlock->nSummitDoorObjectMode == 2);
     // Mode 1 with the Ancients alive: locked, back to mode 2.
     A5Q5::OperateFuncWorldstoneStairPortal(&tOp);
-    CHECK(UnitGetMode(pObject) == 2);
+    CHECK(UnitGetMode(pObject) == OBJECT_MODE_OPENED);
     // Mode 2 with the Ancients alive: locked twice over, stays 2.
     A5Q5::OperateFuncWorldstoneStairPortal(&tOp);
-    CHECK(UnitGetMode(pObject) == 2);
+    CHECK(UnitGetMode(pObject) == OBJECT_MODE_OPENED);
     // Mode 2, Ancients dead and spawned: closes to mode 0, stored 0.
     pBlock->bAncientsDefeated = 1;
     pBlock->bAncientsSpawned = 1;
     pBlock->nSummitDoorObjectMode = 2;
     A5Q5::OperateFuncWorldstoneStairPortal(&tOp);
-    CHECK(UnitGetMode(pObject) == 0);
+    CHECK(UnitGetMode(pObject) == OBJECT_MODE_NEUTRAL);
     CHECK(pBlock->nSummitDoorObjectMode == 0);
     // Mode 1 with the Ancients dead: mode 0.
-    D2Common::Units::ChangeAnimMode(pObject, 1);
+    D2Common::Units::ChangeAnimMode(pObject, OBJECT_MODE_OPERATING);
     pBlock->nSummitDoorObjectMode = 2;
     A5Q5::OperateFuncWorldstoneStairPortal(&tOp);
-    CHECK(UnitGetMode(pObject) == 0);
+    CHECK(UnitGetMode(pObject) == OBJECT_MODE_NEUTRAL);
     CHECK(pBlock->nSummitDoorObjectMode == 0);
     // Mode 3: nothing.
-    D2Common::Units::ChangeAnimMode(pObject, 3);
+    D2Common::Units::ChangeAnimMode(pObject, OBJECT_MODE_SPECIAL0);
     A5Q5::OperateFuncWorldstoneStairPortal(&tOp);
-    CHECK(UnitGetMode(pObject) == 3);
-    D2Common::Units::ChangeAnimMode(pObject, 0);
+    CHECK(UnitGetMode(pObject) == OBJECT_MODE_SPECIAL0);
+    D2Common::Units::ChangeAnimMode(pObject, OBJECT_MODE_NEUTRAL);
 
     // The player-leaves hook drops the GUID.
     Q::AddPlayerToList(&pQuest->sQuestGUID, UnitGetId(p->pUnit));

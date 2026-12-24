@@ -20,7 +20,7 @@
       "usedTypes": [
         "D2QuestDataA1Q3Strc",
         "D2QuestDataStrc",
-        "D2UnitStrc *",
+        "UNIT *",
         "int32_t"
       ],
       "dh": "8e4eccbb",
@@ -53,7 +53,7 @@
       ],
       "usedTypes": [
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "209d2ad1",
@@ -92,7 +92,7 @@
       "usedTypes": [
         "D2QuestDataStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint8_t"
       ],
@@ -182,7 +182,7 @@
         "D2QuestDataA1Q4Strc",
         "D2QuestDataStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint16_t"
@@ -190,7 +190,7 @@
       "dh": "f7a65986",
       "paramStorage": [
         [
-          "pQuestData",
+          "pQuestInfo",
           "ECX:4"
         ],
         [
@@ -224,7 +224,7 @@
         "D2QuestDataA1Q4Strc",
         "D2QuestDataStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t",
@@ -279,12 +279,12 @@
       "namespace": "D2Game::Quests::QUESTS::A1Q4",
       "calledFunctions": [
         "SendQuestStatePacket",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendQuestState"
       ],
       "usedTypes": [
         "D2SCmdQuestAlertStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "3c9654c1",
       "paramStorage": [
@@ -315,7 +315,7 @@
       "usedTypes": [
         "D2ModeChangeStrc",
         "D2QuestDataStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "c04c8ab3",
@@ -356,8 +356,8 @@
         "D2DrlgRoomCoordsStrc",
         "D2QuestDataA1Q4Strc",
         "D2QuestDataStrc",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "POINT",
         "SGAMEDATA",
         "int32_t"
@@ -403,7 +403,7 @@
       "usedTypes": [
         "D2QuestDataStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "c454b4aa",
@@ -567,9 +567,9 @@
       ],
       "usedTypes": [
         "D2QuestDataStrc",
-        "D2UnitStrc *",
+        "UNIT *",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint8_t"
       ],
@@ -694,7 +694,7 @@
       "usedTypes": [
         "D2QuestDataA1Q4Strc",
         "D2QuestDataStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "70836e83",
@@ -734,7 +734,7 @@
         "D2BitBufferStrc",
         "D2QuestDataA1Q4Strc",
         "D2QuestDataStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "800bc40a",
@@ -777,12 +777,12 @@
         "GetQuestState",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "SetQuestState",
         "SendQuestInfoToUnit"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eAct"
       ],
@@ -824,7 +824,7 @@
         "ExecuteFuncForEveryPartyMember"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2LevelId"
       ],
@@ -863,7 +863,7 @@
       ],
       "usedTypes": [
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "64ba8311",
@@ -900,8 +900,8 @@
       ],
       "usedTypes": [
         "D2QuestDataStrc",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "SGAMEDATA",
         "eD2LevelId"
       ],
@@ -966,8 +966,8 @@
         "CreateTownPortalFromScroolTree",
         "GetQuestDataByQuestNoInternal",
         "ChangeAnimMode",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "UnitGetRoom",
         "SpawnMonsterAtRoomPos",
         "FindSpawnableLocation",
@@ -984,8 +984,8 @@
       "usedTypes": [
         "D2QuestDataA1Q4Strc",
         "D2QuestDataStrc",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "POINT",
         "SGAMEDATA",
         "int32_t"
@@ -1066,7 +1066,7 @@
         "D2ObjectInitFnArg",
         "D2QuestDataA1Q1Strc",
         "D2QuestDataA1Q4Strc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -1094,12 +1094,12 @@
         "GetQuestState",
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "SetQuestState"
       ],
       "usedTypes": [
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eAct",
         "eD2LevelId"
@@ -1163,10 +1163,10 @@
         "D2QuestDataA1Q4Strc",
         "D2QuestDataA1Q4SubStrc",
         "D2QuestDataStrc",
-        "D2RoomStrc",
-        "D2RoomStrc *",
+        "ROOM",
+        "ROOM *",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "POINT",
         "SGAMEDATA",
         "int16_t",
@@ -1209,7 +1209,7 @@
       "usedTypes": [
         "D2ObjectOperateFnArg",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -1235,7 +1235,7 @@
         "SendStonesOrderToClient",
         "GetQuestDataByQuestNoInternal",
         "RollStonesOrder",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -1245,7 +1245,7 @@
       "usedTypes": [
         "D2GSPacketSrv0x",
         "D2QuestDataA1Q4SubStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint16_t"
       ],
@@ -1336,7 +1336,7 @@
       ],
       "usedTypes": [
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2LevelId"
       ],
@@ -1550,7 +1550,7 @@
       ],
       "usedTypes": [
         "D2QuestDataStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "201ee2df",
@@ -1617,9 +1617,9 @@
         "InitUpdateEventAttachEventSound"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "POINT",
         "SGAMEDATA",
         "eD2LevelId"
@@ -1650,7 +1650,7 @@
         "CubeSpecialOutputQuest"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "16a7725f",
@@ -1679,7 +1679,7 @@
         "CubeSpecialOutputQuest2"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "cf1e4a14",
@@ -1740,8 +1740,8 @@
       "usedTypes": [
         "D2QuestDataA1Q4Strc",
         "D2QuestDataStrc",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "eD2LevelId",
         "eD2MonsterAnimMode",
         "int32_t",
@@ -1811,8 +1811,8 @@
       "usedTypes": [
         "D2QuestDataA1Q4Strc",
         "D2QuestDataStrc",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "8d67d24f",
@@ -1845,7 +1845,7 @@
       "usedTypes": [
         "D2QuestDataA1Q4Strc",
         "D2QuestDataStrc",
-        "D2UnitStrc",
+        "UNIT",
         "POINT",
         "SGAMEDATA"
       ],
@@ -1883,7 +1883,7 @@
       "usedTypes": [
         "D2QuestDataA1Q4Strc",
         "D2QuestDataStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "ef1da7f9",
@@ -1913,8 +1913,8 @@
         "GetQuestDataByQuestNoInternal",
         "FindUnitFromTable",
         "UnitGetRoom",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "InitFuncCainStartPosition",
         "GetCoords",
         "DungeonFindRoomGame",
@@ -1923,8 +1923,8 @@
       "usedTypes": [
         "D2ObjectInitFnArg",
         "D2QuestDataStrc",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "POINT",
         "SGAMEDATA"
       ],
@@ -1957,7 +1957,7 @@
       "usedTypes": [
         "D2QuestDataStrc",
         "SGAMEDATA",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "e48a25f7",
       "paramStorage": [
@@ -2019,7 +2019,7 @@
         "D2QuestDataA1Q4Strc",
         "D2QuestDataStrc",
         "D2SeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "62dcfcf2",
@@ -2086,7 +2086,7 @@
       "usedTypes": [
         "D2QuestDataA1Q4Strc",
         "D2QuestDataStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "ad81445e",
       "paramStorage": [
@@ -2155,8 +2155,8 @@
         "GetPlayerData",
         "GetQuestState",
         "FindUnitFromTable",
-        "GetYPosFromDynamicPathUnit",
-        "GetXPosFromDynamicPathUnit",
+        "UnitGetGameY",
+        "UnitGetGameX",
         "UnitGetRoom",
         "SpawnDeckardCainNpc",
         "QuestStartDebugNotify",
@@ -2207,7 +2207,7 @@
         "D2QuestDataA1Q4Strc",
         "D2QuestDataStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "295a8956",
@@ -2275,7 +2275,7 @@
       ],
       "usedTypes": [
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "791ffa67",

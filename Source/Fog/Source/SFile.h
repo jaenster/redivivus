@@ -15,8 +15,8 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Forward declarations
-struct D2MPQFileStrc;
-struct D2StormAsyncCompletionStrc;
+struct FILEREC;
+struct TASYNCPARAMBLOCK;
 
 // Data types
 #if !defined(_WIN32) && !(D2_MAC_CARBON || D2_BACKEND_POSIX)  // the Win32 SDK / CRT on Windows, Win32Mac.h on the Mac
@@ -49,14 +49,14 @@ struct _WIN32_FIND_DATAA {
 
 #endif // _WIN32
 
-#ifndef D2_DEFINED_D2SFileSignatureKeyStrc
-#define D2_DEFINED_D2SFileSignatureKeyStrc
-struct D2SFileSignatureKeyStrc {
-    /* 0x00 */ char * szKeyResourceName; // resource name of the public key blob passed to FindResourceA ("BLIZZARDKEY")
-    /* 0x04 */ uint32_t dwAuthResult; // value written to *pdwAuthResult when the signature verifies with this key (5)
+#ifndef D2_DEFINED_AUTHCOMPANYINFO
+#define D2_DEFINED_AUTHCOMPANYINFO
+struct AUTHCOMPANYINFO {
+    /* 0x00 */ char * keyname; // resource name of the public key blob passed to FindResourceA ("BLIZZARDKEY")
+    /* 0x04 */ uint32_t authresult; // value written to *pdwAuthResult when the signature verifies with this key (5)
 };
 
-#endif // D2_DEFINED_D2SFileSignatureKeyStrc
+#endif // D2_DEFINED_AUTHCOMPANYINFO
 #ifndef D2_DEFINED_D2SystemInfoStrc
 #define D2_DEFINED_D2SystemInfoStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2SystemInfoStrc {
@@ -73,15 +73,15 @@ namespace Fog::Source::SFile {
 
 // Function declarations
 void __fastcall InitFileSystem(BOOL bResult, BOOL bSeekOptimization);
-int32_t __fastcall SFileOpenFileThunk(char * szFilename, struct D2MPQFileStrc * * ppFile);
-void __fastcall ErrorManagerFCloseFile(struct D2MPQFileStrc * pMPQFile);
-// NOTE: Register params: pFileHandle (ECX): D2MPQFileStrc *, pOutputBuffer (EDX): void *
-int __fastcall ErrorManagerFReadFile(struct D2MPQFileStrc * pFileHandle, void * pOutputBuffer, uint32_t nBytesToRead, uint32_t * pBytesRead, LPOVERLAPPED lpOverlapped, struct D2StormAsyncCompletionStrc * pCompletion, int dwReadFlags);
+int32_t __fastcall SFileOpenFileThunk(char * szFilename, struct FILEREC * * ppFile);
+void __fastcall ErrorManagerFCloseFile(struct FILEREC * pMPQFile);
+// NOTE: Register params: pFileHandle (ECX): FILEREC *, pOutputBuffer (EDX): void *
+int __fastcall ErrorManagerFReadFile(struct FILEREC * pFileHandle, void * pOutputBuffer, uint32_t nBytesToRead, uint32_t * pBytesRead, LPOVERLAPPED lpOverlapped, struct TASYNCPARAMBLOCK * pCompletion, int dwReadFlags);
 // Thunk to Storm's SFILE_GetFileSize. PUSH EDX; PUSH ECX; CALL 00416370; RET - it tail-calls and returns that DWORD in EAX. Typed void, its callers dropped the result and tested an unassigned local, which fired the line-95 assert in the file-size path non-deterministically.
-DWORD __fastcall ErrorManagerFGetFileSize(struct D2MPQFileStrc * pFileHandle, LPDWORD pdwFileSize);
+DWORD __fastcall ErrorManagerFGetFileSize(struct FILEREC * pFileHandle, LPDWORD pdwFileSize);
 // @wasnamed SFILE_SeekFileWrapper
 // @basis internal. NOT an exported Storm symbol. Renamed only to follow its callee: a __fastcall thunk whose entire body forwards to SFileSetFilePointer (004165a0) and discards the result.
-DWORD __fastcall SetFilePointerThunk(struct D2MPQFileStrc * pFileHandle, int32_t nOffset, int * pnOffsetHigh, uint32_t dwMoveMethod);
+DWORD __fastcall SetFilePointerThunk(struct FILEREC * pFileHandle, int32_t nOffset, int * pnOffsetHigh, uint32_t dwMoveMethod);
 HANDLE __fastcall CreateFileAThunk(LPCSTR lpFileName, DWORD dwDesiredAccess, DWORD dwShareMode, LPSECURITY_ATTRIBUTES lpSecurityAttributes, DWORD dwCreationDisposition, DWORD dwFlagsAndAttributes, HANDLE hTemplateFile);
 void __fastcall DeleteFileAThunk(LPCSTR szText);
 // @wasnamed CloseHandle - a function named after the Win32 API it calls, so the body read as infinite

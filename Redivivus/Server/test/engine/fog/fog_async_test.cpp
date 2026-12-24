@@ -19,7 +19,7 @@ char gszPlayerClass[] = "DATA\\GLOBAL\\EXCEL\\PlayerClass.txt";
 // The packed fields, read by value (doctest binds its operands by reference).
 int Priority(const D2AsyncData_Line0x128 * p) { return p->nPriority; }
 int Saved(const D2AsyncData_Line0x128 * p) { return p->nPriorityBeforeDefer; }
-bool Deferred(const D2AsyncData_Line0x128 * p) { return (p->nFlags & 8) != 0; }
+bool Deferred(const D2AsyncData_Line0x128 * p) { return (p->dwFlags & 8) != 0; }
 D2AsyncData_Line0x128 * NextDeferred(const D2AsyncData_Line0x128 * p) { return p->pNextDeferred; }
 
 D2AsyncData_Line0x128 * Read() {

@@ -26,9 +26,9 @@ namespace D2Client::SKILLS::SkillsSor {
 
 // Client DoFunc for Sorceress skills that fire a counted number of linear missiles (e.g. Charged Bolt variants). Reads missile count from skill calc[0], sets UNITFLAG_SKSRVDOFUNC, resolves target coords, then loops MakeMissile nMissileCount times using SetMissilePathLinear as the path function. Missile type selected via GetCltMissileByAuraLevel.
 // 1.14d mac: 0009208b
-BOOL __fastcall CltDoFuncSorLinearMissileCount(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CltDoFuncSorLinearMissileCount(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillArgStrc sSkillArg;
-    D2SkillsTxt* pSkillsTxtBase = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillsTxtBase = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxtBase) {
       return 0;
     }
@@ -45,12 +45,12 @@ BOOL __fastcall CltDoFuncSorLinearMissileCount(D2UnitStrc * pUnit, eD2Skills eSk
     memset(&sSkillArg, 0, sizeof(sSkillArg));
     sSkillArg.nFlags = 0x21;
     sSkillArg.pOwner = pUnit;
-    sSkillArg.nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-    sSkillArg.nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+    sSkillArg.nX = D2Common::Units::UnitGetGameX(pUnit);
+    sSkillArg.nY = D2Common::Units::UnitGetGameY(pUnit);
     sSkillArg.nSkillLevel = nSkillLvl;
     sSkillArg.eSkillNo = eSkill;
     sSkillArg.nMissileTxtNo = eMissileId;
-    sSkillArg.fpFunction = SkillsMon::SetMissilePathLinear;
+    sSkillArg.pfnModify = SkillsMon::SetMissilePathLinear;
     BOOL bGotCoords = Skills::GetCooordinates(pUnit, &sSkillArg.nUnitX, &sSkillArg.nUnitY);
     if (bGotCoords) {
       int nMissileIter;
@@ -65,15 +65,15 @@ BOOL __fastcall CltDoFuncSorLinearMissileCount(D2UnitStrc * pUnit, eD2Skills eSk
     return 0;
 }
 
-// Client StFunc for Sorceress Inferno. Checks if STATE_inferno is already active on pUnit; if not, adds the skill overlay and plays the prgsound. Retrieves or allocates a stat list for STATE_inferno, sets the expire callback to SkillsSorStatExpireCallbackClearState, attaches it to the unit, and sets the unit sequence frame to 8 with a frame count of 0x500. Maintains the continuous beam visual and state.
+// Client StFunc for Sorceress Inferno. Checks if UNIT_STATE_INFERNO is already active on pUnit; if not, adds the skill overlay and plays the prgsound. Retrieves or allocates a stat list for UNIT_STATE_INFERNO, sets the expire callback to SkillsSorStatExpireCallbackClearState, attaches it to the unit, and sets the unit sequence frame to 8 with a frame count of 0x500. Maintains the continuous beam visual and state.
 // 1.14d mac: 00092209
-BOOL __fastcall CltStFuncApplyInfernoState(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+BOOL __fastcall CltStFuncApplyInfernoState(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return 0;
     }
 
-    BOOL eCurrentState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_inferno);
+    BOOL eCurrentState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_INFERNO);
     if (!eCurrentState) {
       short int nOverlayId;
       nOverlayId = pSkillTxt->prgoverlay;
@@ -85,17 +85,17 @@ BOOL __fastcall CltStFuncApplyInfernoState(D2UnitStrc * pUnit, eD2Skills eSkill,
       }
     }
 
-    D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, STATE_inferno);
+    D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, UNIT_STATE_INFERNO);
     if (!pStatList) {
-      pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(nullptr, 2, 0x15, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
+      pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(nullptr, 2, 0x15, !pUnit ? NUM_UNITTYPE : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
       if (!pStatList) {
         return 0;
       }
 
       D2Common::Stats::StatsEx::AttachStatListToUnit(pUnit, pStatList, 1);
       D2Common::Stats::StatsEx::SetExpireFunc(pStatList, SkillsSorStatExpireCallbackClearState);
-      D2Common::Stats::StatsEx::SetState(pStatList, STATE_inferno);
-      D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_inferno, 1);
+      D2Common::Stats::StatsEx::SetState(pStatList, UNIT_STATE_INFERNO);
+      D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_INFERNO, 1);
     } else {
       D2Common::Units::SetSequenceFrame(pUnit, 8);
       pUnit->nFrameCount = 0x500;
@@ -106,7 +106,7 @@ BOOL __fastcall CltStFuncApplyInfernoState(D2UnitStrc * pUnit, eD2Skills eSkill,
 }
 
 // 1.14d mac: 00092409
-void __fastcall SetInfernoFrames(D2UnitStrc * pUnit, int32_t nTotalFrames) {
+void __fastcall SetInfernoFrames(::UNIT * pUnit, int32_t nTotalFrames) {
     if (!(pUnit && UnitGetType(pUnit) == UNIT_MISSILE && nTotalFrames)) {
       return;
     }
@@ -120,15 +120,15 @@ void __fastcall SetInfernoFrames(D2UnitStrc * pUnit, int32_t nTotalFrames) {
     D2Common::Units::SetAnimationSpeed(pUnit, (int32_t)((pMissilesTxt->AnimLen << 8) / nTotalFrames));
 }
 
-// Client-side: spawns an Inferno (or Hydra-fire variant) missile for the Sorceress. Looks up cltmissilea/cltmissileb from SkillsTxt; randomly picks between them using the unit seed (50/50). Reads target coords via GetCooordinates, evaluates calc[0] for frame count (min 1), fires MakeMissile with nFlags=0x8020. If the missile is created and the unit has STATE_inferno active: advances the animation sequence to frame 8 (or decrements nGfxCurrentFrame by 0x200 if no anim sequence).
+// Client-side: spawns an Inferno (or Hydra-fire variant) missile for the Sorceress. Looks up cltmissilea/cltmissileb from SkillsTxt; randomly picks between them using the unit seed (50/50). Reads target coords via GetCooordinates, evaluates calc[0] for frame count (min 1), fires MakeMissile with nFlags=0x8020. If the missile is created and the unit has UNIT_STATE_INFERNO active: advances the animation sequence to frame 8 (or decrements nGfxCurrentFrame by 0x200 if no anim sequence).
 // 1.14d mac: 00092475
-D2UnitStrc * __fastcall CltCreateInfernoMissile(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+::UNIT * __fastcall CltCreateInfernoMissile(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     int32_t nTotalFrames;
-    D2UnitStrc* pMissile;
+    ::UNIT* pMissile;
     D2SkillArgStrc sSkillArg;
     int nTargetY;
     int nTargetX;
-    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return nullptr;
     }
@@ -140,7 +140,7 @@ D2UnitStrc * __fastcall CltCreateInfernoMissile(D2UnitStrc * pUnit, eD2Skills eS
 
     eMissilesId eMissileIdB = (eMissilesId)pSkillTxt->cltmissile[2];
     if ((int)eMissileIdB < 0 || (int)eMissileIdB >= D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
-      eMissileIdB = ~MISSILE_Arrow;
+      eMissileIdB = ~MISSILE_ARROW;
     }
 
     BOOL bGotCoords = Skills::GetCooordinates(pUnit, &nTargetX, &nTargetY);
@@ -161,7 +161,7 @@ D2UnitStrc * __fastcall CltCreateInfernoMissile(D2UnitStrc * pUnit, eD2Skills eS
       memset(&sSkillArg, 0, sizeof(sSkillArg));
       sSkillArg.nFlags = 0x8020;
       sSkillArg.pOwner = pUnit;
-      sSkillArg.pMissile = pUnit;
+      sSkillArg.hSpawnLocation = pUnit;
       sSkillArg.nMissileTxtNo = eMissileIdA;
       sSkillArg.eSkillNo = eSkill;
       sSkillArg.nSkillLevel = nSkillLvl;
@@ -173,8 +173,8 @@ D2UnitStrc * __fastcall CltCreateInfernoMissile(D2UnitStrc * pUnit, eD2Skills eS
         SetInfernoFrames(pMissile, nTotalFrames);
       }
 
-      if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_inferno)) {
-        if (pUnit->pAnimSeq) {
+      if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_INFERNO)) {
+        if (pUnit->hAnimSequence) {
           D2Common::Units::SetSequenceFrame(pUnit, 8);
           pUnit->nFrameCount = 0x500;
         } else {
@@ -188,38 +188,38 @@ D2UnitStrc * __fastcall CltCreateInfernoMissile(D2UnitStrc * pUnit, eD2Skills eS
 }
 
 // 1.14d mac: 0009262d
-BOOL __fastcall CltDoFuncSorInferno(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2UnitStrc* pMissileUnit = CltCreateInfernoMissile(pUnit, eSkill, nSkillLvl);
+BOOL __fastcall CltDoFuncSorInferno(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+    ::UNIT* pMissileUnit = CltCreateInfernoMissile(pUnit, eSkill, nSkillLvl);
     return (uint32_t)(pMissileUnit != 0);
 }
 
 // Client-side StFunc that checks whether the caster's confirmed target unit falls within the aura's range. Computes squared distance between caster and target (handling static/dynamic paths), compares against (aurarangecalc)^2, and additionally verifies neither unit is in town and that CanInteractWith returns true for non-monster targets. Returns TRUE if in range.
 // 1.14d mac: 00092659
-BOOL __fastcall CltStFuncCheckTargetInAuraRange(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CltStFuncCheckTargetInAuraRange(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
     if (!pSkillTxt) {
       return 0;
     }
 
-    D2UnitStrc* pTargetUnit = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
+    ::UNIT* pTargetUnit = UNIT::CUnit::UnitGetEnemy(pUnit);
     if (!pTargetUnit) {
       return 0;
     }
 
     int32_t nAuraRange = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->aurarangecalc, eSkill, nSkillLvl);
     nAuraRange *= nAuraRange;
-    if (D2Common::PATH::DynamicPath::GetDistanceSquaredXY(D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), D2Common::Units::GetXPosFromDynamicPathUnit(pTargetUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pTargetUnit)) > nAuraRange) {
+    if (D2Common::PATH::DynamicPath::GetDistanceSquaredXY(D2Common::Units::UnitGetGameX(pUnit), D2Common::Units::UnitGetGameY(pUnit), D2Common::Units::UnitGetGameX(pTargetUnit), D2Common::Units::UnitGetGameY(pTargetUnit)) > nAuraRange) {
       return 0;
     }
 
     if (D2Common::Units::GetType(pTargetUnit) <= UNIT_MONSTER) {
-      D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
-      if (!pRoom || D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom)) {
+      ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+      if (!pRoom || D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(pRoom)) {
         return 0;
       }
 
       pRoom = D2Common::Units::UnitGetRoom(pTargetUnit);
-      if (!pRoom || D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom) || !UNIT::CUnit::CanInteractWith(pUnit, pTargetUnit)) {
+      if (!pRoom || D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(pRoom) || !UNIT::CUnit::CanInteractWith(pUnit, pTargetUnit)) {
         return 0;
       }
     }
@@ -228,9 +228,9 @@ BOOL __fastcall CltStFuncCheckTargetInAuraRange(D2UnitStrc * pUnit, eD2Skills eS
 }
 
 // 1.14d mac: 00092808
-BOOL __fastcall CltDoFuncNova(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CltDoFuncNova(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     int32_t nBonusVelocity;
-    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return 0;
     }
@@ -244,7 +244,7 @@ BOOL __fastcall CltDoFuncNova(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSki
 
       nBaseVelocity = D2Common::DATATBLS::MissileTbls::CalcVelocity(eMissileId, nSkillLvl);
       nBaseVelocity += (int32_t)D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->cltcalc[0], eSkill, nSkillLvl);
-      Skills::SpawnMissilesAtTarget(pUnit, pUnit, eMissileId, ~MISSILE_Arrow, eSkill, nSkillLvl, nBaseVelocity);
+      Skills::SpawnMissilesAtTarget(pUnit, pUnit, eMissileId, ~MISSILE_ARROW, eSkill, nSkillLvl, nBaseVelocity);
       return 1;
     }
 
@@ -254,11 +254,11 @@ BOOL __fastcall CltDoFuncNova(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSki
 // Client do-func 26: Fire Wall and its monster copies. Resolves the primary and sub-missile from skills.txt, validates the caster's collision and room, then spawns two missiles running perpendicular to the caster-to-target vector plus a centred sub-missile.
 // Slot from skills.txt cltdofunc 26.
 // 1.14d mac: 000928fd
-BOOL __fastcall CltDoFuncSorFireWall(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CltDoFuncSorFireWall(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillArgStrc sSkillArg;
     int32_t nTargetPosX;
     int32_t nCoordsX;
-    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return 0;
     }
@@ -284,14 +284,14 @@ BOOL __fastcall CltDoFuncSorFireWall(D2UnitStrc * pUnit, eD2Skills eSkill, int32
       return 0;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return 0;
     }
 
     pRoom = D2Common::Collision::DungeonFindRoomGame(pRoom, nCoordsX, nTargetPosX);
-    if (!(pSkillTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0])) {
-      bGotCoords = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom);
+    if (!(pSkillTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gdwBitMasks[0])) {
+      bGotCoords = D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(pRoom);
       if (bGotCoords) {
         return 0;
       }
@@ -305,8 +305,8 @@ BOOL __fastcall CltDoFuncSorFireWall(D2UnitStrc * pUnit, eD2Skills eSkill, int32
     sSkillArg.eSkillNo = eSkill;
     sSkillArg.nSkillLevel = nSkillLvl;
     sSkillArg.nMissileTxtNo = ePrimaryMissileId;
-    int nCasterToTargetDX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit) - nCoordsX;
-    int nDeltaX = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit) - nTargetPosX;
+    int nCasterToTargetDX = D2Common::Units::UnitGetGameX(pUnit) - nCoordsX;
+    int nDeltaX = D2Common::Units::UnitGetGameY(pUnit) - nTargetPosX;
     sSkillArg.nUnitX = nCoordsX - nDeltaX;
     sSkillArg.nUnitY = nTargetPosX + nCasterToTargetDX;
     UNIT::Missile::CreateMissile(&sSkillArg);
@@ -322,8 +322,8 @@ BOOL __fastcall CltDoFuncSorFireWall(D2UnitStrc * pUnit, eD2Skills eSkill, int32
 }
 
 // 1.14d mac: 00092bb3
-BOOL __fastcall CltDoFuncSorMissileWithChargeCount(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+BOOL __fastcall CltDoFuncSorMissileWithChargeCount(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return 0;
     }
@@ -337,7 +337,7 @@ BOOL __fastcall CltDoFuncSorMissileWithChargeCount(D2UnitStrc * pUnit, eD2Skills
     }
 
     int32_t nTargetX = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[0], eSkill, nSkillLvl);
-    D2UnitStrc* pMissileUnit = Skills::CreateMissileAtSkillTarget(pUnit, eMissileId, eSkill, nSkillLvl);
+    ::UNIT* pMissileUnit = Skills::CreateMissileAtSkillTarget(pUnit, eMissileId, eSkill, nSkillLvl);
     if (pMissileUnit) {
       D2Common::Units::Missile::SetTargetX(pMissileUnit, nTargetX);
       return 1;
@@ -348,9 +348,9 @@ BOOL __fastcall CltDoFuncSorMissileWithChargeCount(D2UnitStrc * pUnit, eD2Skills
 
 // Client DoFunc for Sorceress aura-level missile skills. Resolves the missile id via GetCltMissileByAuraLevel, then computes a positional offset from the caster to the confirmed target unit. Builds a D2SkillArgStrc (flags=0x21, owner, offset-adjusted X/Y, skill level in nToHit) and spawns a client missile via MakeMissile. On success sets the missile's target-X (used as the missile count or distance parameter) from calc[0]. Returns 1 on success, 0 if skill/missile record invalid or missile creation fails.
 // 1.14d mac: 00092c91
-BOOL __fastcall CltDoFuncSorOffsetMissileCount(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CltDoFuncSorOffsetMissileCount(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillArgStrc sSkillArg;
-    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return 0;
     }
@@ -366,17 +366,17 @@ BOOL __fastcall CltDoFuncSorOffsetMissileCount(D2UnitStrc * pUnit, eD2Skills eSk
     int32_t nTargetX = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[0], eSkill, nSkillLvl);
     int nOffsetX = 0;
     int nOffsetY = 0;
-    D2UnitStrc* pMissileUnit = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
+    ::UNIT* pMissileUnit = UNIT::CUnit::UnitGetEnemy(pUnit);
     if (pMissileUnit) {
-      nOffsetX = D2Common::Units::GetXPosFromDynamicPathUnit(pMissileUnit) - D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-      nOffsetY = D2Common::Units::GetYPosFromDynamicPathUnit(pMissileUnit) - D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+      nOffsetX = D2Common::Units::UnitGetGameX(pMissileUnit) - D2Common::Units::UnitGetGameX(pUnit);
+      nOffsetY = D2Common::Units::UnitGetGameY(pMissileUnit) - D2Common::Units::UnitGetGameY(pUnit);
     }
 
     memset(&sSkillArg, 0, sizeof(sSkillArg));
     sSkillArg.nFlags = 0x21;
     sSkillArg.pOwner = pUnit;
-    sSkillArg.nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit) + nOffsetX;
-    sSkillArg.nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit) + nOffsetY;
+    sSkillArg.nX = D2Common::Units::UnitGetGameX(pUnit) + nOffsetX;
+    sSkillArg.nY = D2Common::Units::UnitGetGameY(pUnit) + nOffsetY;
     sSkillArg.eSkillNo = eSkill;
     sSkillArg.nSkillLevel = nSkillLvl;
     sSkillArg.nMissileTxtNo = eMissileId;
@@ -395,8 +395,8 @@ BOOL __fastcall CltDoFuncSorOffsetMissileCount(D2UnitStrc * pUnit, eD2Skills eSk
 }
 
 // 1.14d mac: 00092edf
-BOOL __fastcall CltDoFuncSorCollisionCheckedMissile(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+BOOL __fastcall CltDoFuncSorCollisionCheckedMissile(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxt) {
       return 0;
     }
@@ -411,7 +411,7 @@ BOOL __fastcall CltDoFuncSorCollisionCheckedMissile(D2UnitStrc * pUnit, eD2Skill
 
     uint32_t bCollisionOk = Skills::CheckMissileCollisionAtTarget(pUnit, eMissileId);
     if (bCollisionOk) {
-      D2UnitStrc* pMissileUnit;
+      ::UNIT* pMissileUnit;
       pMissileUnit = Skills::CastAttackWithDistanceCheck(pUnit, eMissileId, eSkill, nSkillLvl);
       return (uint32_t)(pMissileUnit != 0);
     }
@@ -420,10 +420,10 @@ BOOL __fastcall CltDoFuncSorCollisionCheckedMissile(D2UnitStrc * pUnit, eD2Skill
 }
 
 // 1.14d mac: 00092f84
-BOOL __fastcall CltStFuncCheckCasterHasRoomNotInTown(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CltStFuncCheckCasterHasRoomNotInTown(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     int32_t nPosX;
     int32_t nPosY;
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return 0;
     }
@@ -436,11 +436,11 @@ BOOL __fastcall CltStFuncCheckCasterHasRoomNotInTown(D2UnitStrc * pUnit, eD2Skil
       return 0;
     }
 
-    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxt) {
       return 0;
     }
-    if (!(pSkillsTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]) && D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom)) {
+    if (!(pSkillsTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gdwBitMasks[0]) && D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(pRoom)) {
       return 0;
     }
 
@@ -448,15 +448,15 @@ BOOL __fastcall CltStFuncCheckCasterHasRoomNotInTown(D2UnitStrc * pUnit, eD2Skil
 }
 
 // 1.14d mac: 000930b2
-BOOL __fastcall CltDoFuncSorSimpleMakeMissile(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+BOOL __fastcall CltDoFuncSorSimpleMakeMissile(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+    D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxt) {
       return 0;
     }
 
     eMissilesId eMissileId = SkillsAss::GetCltMissileByAuraLevel(pUnit, eSkill);
     if ((int)eMissileId >= 0 && (int)eMissileId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
-      D2UnitStrc* pMissileUnit;
+      ::UNIT* pMissileUnit;
       if (pUnit) {
         pUnit->eUnitFlags |= UNITFLAG_SKSRVDOFUNC;
       }
@@ -468,9 +468,9 @@ BOOL __fastcall CltDoFuncSorSimpleMakeMissile(D2UnitStrc * pUnit, eD2Skills eSki
     return 0;
 }
 
-// Client-side per-frame tick for the Sorceress Blaze skill. Called when the unit is moving (dynamic path flags non-zero) and has the STATE_blaze stat list active. Reads the skill ID and level from the blaze stat list, looks up the skill's client missile entries (cltmissilea/b/c), and spawns a Blaze trail missile at the unit's current tile position via MakeMissile, randomly selecting among missile variants when multiple are configured. Skips spawn in town rooms.
+// Client-side per-frame tick for the Sorceress Blaze skill. Called when the unit is moving (dynamic path flags non-zero) and has the UNIT_STATE_BLAZE stat list active. Reads the skill ID and level from the blaze stat list, looks up the skill's client missile entries (cltmissilea/b/c), and spawns a Blaze trail missile at the unit's current tile position via MakeMissile, randomly selecting among missile variants when multiple are configured. Skips spawn in town rooms.
 // 1.14d mac: 00093142
-void __fastcall CltCreateBlazeMissile(D2UnitStrc * pUnit) {
+void __fastcall CltCreateBlazeMissile(::UNIT * pUnit) {
     D2SkillArgStrc sSkillArg;
     if (!pUnit->pPath.pDynamicPath) {
       return;
@@ -481,14 +481,14 @@ void __fastcall CltCreateBlazeMissile(D2UnitStrc * pUnit) {
       return;
     }
 
-    D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, STATE_blaze);
+    D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, UNIT_STATE_BLAZE);
     if (!pStatList) {
       return;
     }
 
-    eD2Skills eSkill = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_modifierlist_skill, 0);
-    int nSkillLvl = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, UNITSTAT_modifierlist_level, 0);
-    if (!((int)eSkill > 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount)) {
+    eD2Skills eSkill = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, STATS_MODIFIERLIST_SKILL, 0);
+    int nSkillLvl = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, STATS_MODIFIERLIST_LEVEL, 0);
+    if (!((int)eSkill > 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills)) {
       return;
     }
     if (nSkillLvl < 0) {
@@ -501,14 +501,14 @@ void __fastcall CltCreateBlazeMissile(D2UnitStrc * pUnit) {
       return;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UnitGetRoom(pUnit);
-    BOOL bIsInTown = D2Common::DUNGEON::Dungeon::DrlgRoomIsRoomInTown(pRoom);
+    ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    BOOL bIsInTown = D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(pRoom);
     if (bIsInTown) {
       return;
     }
 
-    int32_t nUnitX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-    int32_t nUnitY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+    int32_t nUnitX = D2Common::Units::UnitGetGameX(pUnit);
+    int32_t nUnitY = D2Common::Units::UnitGetGameY(pUnit);
     memset(&sSkillArg, 0, sizeof(sSkillArg));
     sSkillArg.nFlags = 0x21;
     sSkillArg.pOwner = pUnit;
@@ -548,9 +548,9 @@ void __fastcall CltCreateBlazeMissile(D2UnitStrc * pUnit) {
 // Client do-func 84: the Thunder Storm bolt, reached only as Thunder Storm's cltprgfunc1. Spawns the cltmissilea at the confirmed target's position with nSkillLvl as ToHit, sets its Z position to 0x118 and Z offset to -0x28 (strike from above), calls InitBlizzardState(0) and adds the skill overlay to the target.
 // Slot from skills.txt cltdofunc 84.
 // 1.14d mac: 00093359
-BOOL __fastcall CltDoFuncSorThunderStormBolt(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CltDoFuncSorThunderStormBolt(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillArgStrc sSkillArg;
-    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillTxt) {
       return 0;
     }
@@ -563,14 +563,14 @@ BOOL __fastcall CltDoFuncSorThunderStormBolt(D2UnitStrc * pUnit, eD2Skills eSkil
       return 0;
     }
 
-    D2UnitStrc* pTargetUnit = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
+    ::UNIT* pTargetUnit = UNIT::CUnit::UnitGetEnemy(pUnit);
     if (pTargetUnit && pUnit) {
-      D2UnitStrc* pMissileUnit;
+      ::UNIT* pMissileUnit;
       memset(&sSkillArg, 0, sizeof(sSkillArg));
       sSkillArg.pOwner = pUnit;
       sSkillArg.nFlags = 1;
-      sSkillArg.nX = D2Common::Units::GetXPosFromDynamicPathUnit(pTargetUnit);
-      sSkillArg.nY = D2Common::Units::GetYPosFromDynamicPathUnit(pTargetUnit);
+      sSkillArg.nX = D2Common::Units::UnitGetGameX(pTargetUnit);
+      sSkillArg.nY = D2Common::Units::UnitGetGameY(pTargetUnit);
       sSkillArg.eSkillNo = eSkill;
       sSkillArg.nSkillLevel = nSkillLvl;
       sSkillArg.nMissileTxtNo = eMissileId;
@@ -593,7 +593,7 @@ BOOL __fastcall CltDoFuncSorThunderStormBolt(D2UnitStrc * pUnit, eD2Skills eSkil
 
 // Client missile collision event callback for Sorceress Blizzard/Frozen Orb ice shard spawning. Fires only on nParam1==0 (hit event). Validates pUnit can interact with the missile owner, checks missile flags2 bit 1 (piercing/spawning flag), then spawns a cltmissilea sub-missile at the owner's position and adds the cltoverlaya overlay to the struck unit.
 // 1.14d mac: 00093534
-int32_t __fastcall CltEventFuncChillingArmor(int32_t nParam1, D2UnitStrc * pUnit, D2UnitStrc * pMissile, int32_t nUnused, eD2Skills eSkill, int32_t nSkillLevel) {
+int32_t __fastcall CltEventFuncChillingArmor(int32_t nParam1, ::UNIT * pUnit, ::UNIT * pMissile, int32_t nUnused, eD2Skills eSkill, int32_t nSkillLevel) {
     uint32_t bCanInteract;
     D2MissilesTxt* pMissileTxt;
     D2SkillsTxt* pSkillTxt;
@@ -604,7 +604,7 @@ int32_t __fastcall CltEventFuncChillingArmor(int32_t nParam1, D2UnitStrc * pUnit
       return 0;
     }
     if (pUnit && pMissile) {
-      D2UnitStrc* pOwnerUnit;
+      ::UNIT* pOwnerUnit;
       pOwnerUnit = UNIT::CUnit::MissileGetOwnerUnit(pMissile);
       if (!pOwnerUnit) {
         return 0;
@@ -616,7 +616,7 @@ int32_t __fastcall CltEventFuncChillingArmor(int32_t nParam1, D2UnitStrc * pUnit
       }
 
       pMissileTxt = D2Common::DATATBLS::MissileTbls::GetMissleById(UnitGetClass(pMissile));
-      if (!(pMissileTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1])) {
+      if (!(pMissileTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gdwBitMasks[1])) {
         return 0;
       }
 
@@ -631,11 +631,11 @@ int32_t __fastcall CltEventFuncChillingArmor(int32_t nParam1, D2UnitStrc * pUnit
         sSkillArg.eSkillNo = eSkill;
         sSkillArg.nFlags = 0x20;
         sSkillArg.pOwner = pUnit;
-        sSkillArg.pMissile = pUnit;
+        sSkillArg.hSpawnLocation = pUnit;
         sSkillArg.nSkillLevel = nSkillLevel;
         sSkillArg.nMissileTxtNo = eMissileId;
-        sSkillArg.nUnitX = D2Common::Units::GetXPosFromDynamicPathUnit(pOwnerUnit);
-        sSkillArg.nUnitY = D2Common::Units::GetYPosFromDynamicPathUnit(pOwnerUnit);
+        sSkillArg.nUnitX = D2Common::Units::UnitGetGameX(pOwnerUnit);
+        sSkillArg.nUnitY = D2Common::Units::UnitGetGameY(pOwnerUnit);
         UNIT::Missile::CreateMissile(&sSkillArg);
         nOverlayId = pSkillTxt->cltoverlaya;
         if (nOverlayId >= 0 && (int)nOverlayId < D2Common::ITEMS::Items::sgptDataTable->nTxtOverlaySize) {
@@ -653,7 +653,7 @@ int32_t __fastcall CltEventFuncChillingArmor(int32_t nParam1, D2UnitStrc * pUnit
 
 // Client DoFunc for Sorceress skills that fire missiles at random positions within a radius on a timer (e.g. Frozen Orb bolt scatter). Reads fire interval from cltcalc[0], radius from cltcalc[1], duration from cltcalc[2]. Increments skill param1 each tick; fires one missile at a random offset within radius only when param1 % fireInterval == 0, using a random duration offset from cltcalc[2].
 // 1.14d mac: 0009371a
-BOOL __fastcall CltDoFuncSorRandomRadiusMissile(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
+BOOL __fastcall CltDoFuncSorRandomRadiusMissile(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
     if (!pSkillTxt) {
       return 0;
@@ -693,9 +693,9 @@ BOOL __fastcall CltDoFuncSorRandomRadiusMissile(D2UnitStrc * pUnit, eD2Skills eS
       }
 
       int32_t nX = D2Common::Seed::UnitGetModuloFromSeed(pSeed, nRadius * 2 + 1) - nRadius;
-      nX += D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+      nX += D2Common::Units::UnitGetGameX(pUnit);
       int32_t nY = D2Common::Seed::UnitGetModuloFromSeed(pSeed, nRadius * 2 + 1) - nRadius;
-      nY += D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+      nY += D2Common::Units::UnitGetGameY(pUnit);
       UNIT::Missile::CreateFromUnitWithOffset(pUnit, eMissileId, 0, 0, nX, nY, eSkill, nSkillLvl, D2Common::Seed::UnitGetModuloFromSeed(pSeed, nDuration));
     }
 

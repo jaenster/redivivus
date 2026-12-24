@@ -61,10 +61,10 @@ void __stdcall CmdLineCallbackShowHelp(uint32_t * pnErrorCode);
 // "-set" command-line callback: saves the option's string value with SRegSaveString("Diablo II", "Default Command Line") and returns its result.
 // @provenance 1.14d asm 0044b5e0; the help text in CmdLineSetAppMode lists -set as "Set new default command line string".
 BOOL __stdcall CmdLineSaveDefaultCommandLine(struct CMDPARAMS * pParams, char * szCmdLine);
-// App-mode command-line callback: matches the option's string value case-insensitively against gaClientModeHandlerTable and sets gdwAppMode on a hit (returns TRUE). Otherwise, once, shows the command-line help box (skipped for user name "rseis") and returns FALSE.
+// App-mode command-line callback: matches the option's string value case-insensitively against gaClientModeHandlerTable and sets gnAppMode on a hit (returns TRUE). Otherwise, once, shows the command-line help box (skipped for user name "rseis") and returns FALSE.
 // @provenance 1.14d asm 0044b600.
 BOOL __stdcall CmdLineSetAppMode(struct CMDPARAMS * pParams, char * szCmdLine);
-// LoadDataForGameAndSetupServer: registers cmdline options, loads core data, parses default command line from registry, ensures Save::szSaveCharacterName (username or "noname").
+// LoadDataForGameAndSetupServer: registers cmdline options, loads core data, parses default command line from registry, ensures Save::gszPlrName (username or "noname").
 BOOL __stdcall LoadDataForGameAndInitServer(struct D2IniConfigStrc * D2IniData);
 void ReactivateGameWindow();
 struct D2IniConfigStrc * __stdcall D2IniDataGetter();

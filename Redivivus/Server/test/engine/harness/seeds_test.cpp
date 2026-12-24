@@ -7,7 +7,7 @@
 #include "Redivivus/Server/test/engine/d2common/d2common_world.h"
 #include "Redivivus/Server/test/engine/d2game_players/player_fixture.h"
 
-#include "Source/D2Client/D2ClientStrc.h"
+#include "Source/D2Client/SCLIENT.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 
 #include <string.h>
@@ -21,7 +21,7 @@ constexpr int kZombie = 5;
 // levels.txt Id 2, the Blood Moor: the level D2cGetWorld stands in.
 constexpr int32_t kBloodMoor = 2;
 
-std::vector<uint8_t> RoomSeed(D2RoomStrc * pRoom) {
+std::vector<uint8_t> RoomSeed(ROOM * pRoom) {
     return std::vector<uint8_t>((const uint8_t *)&pRoom->sSeed, (const uint8_t *)&pRoom->sSeed + sizeof(pRoom->sSeed));
 }
 
@@ -33,7 +33,7 @@ TEST_CASE("harness: RoomSeedScope puts back the room seed a spawn advanced") {
     ENGINE_TEST_REQUIRE_DATA();
     D2cWorld * pWorld = D2cGetWorld();
     REQUIRE(pWorld != nullptr);
-    D2RoomStrc * pRoom = nullptr;
+    ROOM * pRoom = nullptr;
     std::vector<uint8_t> aBefore;
     {
         D2cScope tScope;
@@ -77,7 +77,7 @@ TEST_CASE("harness: WorldPlayer stands a joined player in the Blood Moor and tak
         CHECK(tPlayer.X() == nX);
         CHECK(tPlayer.Y() == nY);
         CHECK(tPlayer.Room() == D2cRoomAt(nX, nY));
-        CHECK(tPlayer.Client()->pRoom == tPlayer.Room());
+        CHECK(tPlayer.Client()->hRoom == tPlayer.Room());
         // No active room that far out.
         CHECK_FALSE(tPlayer.MoveTo(nX + 100000, nY));
     }

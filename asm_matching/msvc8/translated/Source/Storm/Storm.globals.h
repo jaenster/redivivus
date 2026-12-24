@@ -26,21 +26,21 @@ namespace Storm { namespace _3rdparty { namespace zlib { namespace deflate {
 extern char * z_errmsg[10];
 }}}} // namespace Storm::_3rdparty::zlib::deflate
 namespace Storm { namespace Source {
-extern char * gaSCMD_FallbackMessages[3];
+extern char * s_errorstr[3];
 }} // namespace Storm::Source
 namespace Storm { namespace Source { namespace SErr {
-extern StormLinkedListStrc gnStormErrorCallbackCount;
+extern StormLinkedListStrc s_handlerlist;
 extern char gszSSystemListAllocTag[14];
 }}} // namespace Storm::Source::SErr
 namespace Storm { namespace Source { namespace SFile {
-extern uint32_t gnSFileDataChunkSize;
-extern uint32_t gnSFileReadErrorMode;
-extern uint32_t gbSFileSeekOptimization;
-extern StormLinkedListStrc gMpqArchiveList;
-extern StormLinkedListStrc gSFileAsyncReqQueue;
-extern StormLinkedListStrc gSFileOpenFileList;
-extern StormLinkedListStrc gSFileAudioStreamList;
-extern StormLinkedListStrc gSFileStreamRecordList;
+extern uint32_t s_dataChunkSize;
+extern uint32_t s_ioerrormode;
+extern uint32_t s_seekOptimize;
+extern StormLinkedListStrc s_archivelist;
+extern StormLinkedListStrc s_cdreqlist;
+extern StormLinkedListStrc s_filelist;
+extern StormLinkedListStrc s_signalList;
+extern StormLinkedListStrc s_streamlist;
 extern char sRTTI_ARCHIVEREC_AllocTag[32];
 extern char sRTTI_EVENTREC_AllocTag[16];
 extern char sRTTI_REQUEST_AllocTag[16];

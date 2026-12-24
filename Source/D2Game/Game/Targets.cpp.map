@@ -21,7 +21,7 @@
         "D2NodeUnkownStrc",
         "D2UnitNodeStrc",
         "D2UnitNodeStrc *",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "c013ead0",
@@ -57,7 +57,7 @@
       "usedTypes": [
         "D2NodeUnkownStrc",
         "D2UnitNodeStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -98,7 +98,7 @@
       "usedTypes": [
         "D2NodeUnkownStrc",
         "D2UnitNodeStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -138,7 +138,7 @@
       ],
       "usedTypes": [
         "D2UnitNodeStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "60cc7168",
@@ -169,7 +169,7 @@
       ],
       "usedTypes": [
         "D2UnitNodeStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "8926bf73",

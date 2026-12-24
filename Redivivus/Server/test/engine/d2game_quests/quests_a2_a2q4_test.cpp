@@ -8,6 +8,7 @@
 
 #include "Source/D2Game/Game/Event.h"
 #include "Source/D2Game/Quests/A2Q4.h"
+#include "Source/D2Headers/D2OriginalModes.h"
 
 #include <cstdlib>
 #include <cstring>
@@ -28,12 +29,12 @@ void Unset(D2BitBufferStrc * pRecord, eD2Quests nQuest, eD2QuestState eState) {
 
 // Removes a unit of the game the way CleanUpClient does, timers first.
 void FreeUnit(::SGAMEDATA * pGame, int32_t nType, uint32_t nGuid) {
-    D2UnitStrc * pUnit = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, nType, nGuid);
+    UNIT * pUnit = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, nType, nGuid);
     if (!pUnit) {
         return;
     }
     D2Game::GAME::Event::FreeAllTimersForUnit(pGame, pUnit);
-    D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM * pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (pRoom) {
         D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, nType, nGuid);
     }
@@ -64,7 +65,7 @@ std::vector<int> NewMonsterClasses(::SGAMEDATA * pGame, const std::vector<uint32
         for (uint32_t nOld : aBefore) {
             bOld = bOld || nOld == nGuid;
         }
-        D2UnitStrc * pUnit = bOld ? nullptr : D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, nGuid);
+        UNIT * pUnit = bOld ? nullptr : D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, nGuid);
         if (pUnit) {
             a.push_back((int)UnitGetClass(pUnit));
         }
@@ -106,7 +107,7 @@ TEST_CASE("quests: A2Q4 Arcane Sanctuary gossip and the guard's hint rows") {
     CHECK(IsOneOfRows(Gossip(A2Q4::NpcActivateCallback, pQuest, tPlayer, tGuard.Get()), pQuest, {8, 9, 10}, kGuard));
 
     // States 1..4 -> rows 0..3 (gdwQ08QuestStateMessages {-1,0,1,2,3,4,0}); 5 only with JustCompleted.
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 0;
     CHECK(Talk().empty());
     for (uint8_t n = 1; n <= 4; n++) {
@@ -121,9 +122,9 @@ TEST_CASE("quests: A2Q4 Arcane Sanctuary gossip and the guard's hint rows") {
     Unset(pRecord, QUEST_TheArcaneSanctuary, QUESTSTATE_JustCompleted);
     // Closed or completed: silent.
     pQuest->nStateFlag = 1;
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     CHECK(Talk().empty());
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     Set(pRecord, QUEST_TheArcaneSanctuary, QUESTSTATE_Completed);
     CHECK(Talk().empty());
     Unset(pRecord, QUEST_TheArcaneSanctuary, QUESTSTATE_Completed);
@@ -180,7 +181,7 @@ TEST_CASE("quests: A2Q4 the record helpers and the small getters") {
     D2QuestDataStrc * pQuest = Quest(pGame, QUESTINT_TheArcaneSanctuary);
     D2QuestDataA2Q4Strc * pBlock = pQuest->pQuestSpecificData.pA2Q4;
     D2BitBufferStrc * pRecord = Record(tPlayer);
-    D2UnitStrc * pUnit = tPlayer.pUnit;
+    UNIT * pUnit = tPlayer.pUnit;
 
     // UpdateQuestRecord: state 2 Step0x02, 3 Step0x03, 4 with journal 2/3 Step0x04, journal 4 Step0x05.
     const struct {
@@ -318,7 +319,7 @@ TEST_CASE("quests: A2Q4 the npc answers move the quest and open the journal") {
     D2BitBufferStrc * pRecord = Record(tPlayer);
     ScopedNpc tDrognan(tPlayer, kDrognan);
     REQUIRE(tDrognan.Get() != nullptr);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
 
     // The guard's messages: 0xba Step0x07, 0xbb..0xbd Step0x08.
     Message(A2Q4::ScrollMessageCallback, pQuest, tPlayer, kGuard, 0xba);
@@ -347,12 +348,12 @@ TEST_CASE("quests: A2Q4 the npc answers move the quest and open the journal") {
     CHECK(pBlock->bDrognanSummonerHint == 1);
     CHECK(pBlock->nPortalPlacedState == 2);
     CHECK(pBlock->bHaremBlockerNeutral == 1);
-    CHECK(UnitGetMode(tBlocker.Get()) == 2);
+    CHECK(UnitGetMode(tBlocker.Get()) == OBJECT_MODE_OPENED);
     CHECK(Has(pRecord, QUEST_TheArcaneSanctuary, QUESTSTATE_Step0x02));
 
     // NpcDeactivate: only Drognan with bAtmaSpokeToJerhyn: journal 2, slot 2 unhooked.
     pQuest->nStateFlagPrev = 1;
-    pQuest->sStateFunctions.fpQuestStateHandler[2] = A2Q4::NpcDeactivateCallback;
+    pQuest->sStateFunctions.pCallback[2] = A2Q4::NpcDeactivateCallback;
     D2QuestArgStrc tOther = MakeArg(pGame, 2, tPlayer.pUnit, tPlayer.pUnit);
     A2Q4::NpcDeactivateCallback(pQuest, &tOther);
     CHECK(pQuest->nStateFlagPrev == 1);
@@ -360,7 +361,7 @@ TEST_CASE("quests: A2Q4 the npc answers move the quest and open the journal") {
     A2Q4::NpcDeactivateCallback(pQuest, &tDeact);
     CHECK(pQuest->nStateFlagPrev == 2);
     CHECK(pBlock->bAtmaSpokeToJerhyn == 0);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[2] == nullptr);
+    CHECK(pQuest->sStateFunctions.pCallback[2] == nullptr);
     pQuest->nStateFlagPrev = 1;
     A2Q4::NpcDeactivateCallback(pQuest, &tDeact);
     CHECK(pQuest->nStateFlagPrev == 1);
@@ -400,15 +401,15 @@ TEST_CASE("quests: A2Q4 sequence, staff and rejoin callbacks restore the quest")
     D2QuestDataStrc * pTombs = Quest(pGame, QUESTINT_TheSevenTombs);
     D2QuestDataStrc * pSun = Quest(pGame, QUESTINT_TheTaintedSun);
     D2BitBufferStrc * pRecord = Record(tPlayer);
-    D2BitBufferStrc * pFlags = pGame->pQuestControl->pQuestFlags;
+    D2BitBufferStrc * pFlags = pGame->hsQuestList->pQuestFlags;
 
     // SequenceFilter: live at state 0 -> state 1 and the next filter (QUEST_TheSummoner = 13 ->
     // QUESTINT_TheSevenTombs, which chains to the Tainted Sun); always true.
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 0;
-    pTombs->bIsNotIntroduction = 1;
+    pTombs->bInThisGame = 1;
     pTombs->nStateFlag = 2;
-    pSun->bIsNotIntroduction = 1;
+    pSun->bInThisGame = 1;
     pSun->nStateFlag = 1;
     CHECK(A2Q4::SequenceFilter(pQuest));
     CHECK(pQuest->nStateFlag == 1);
@@ -423,13 +424,13 @@ TEST_CASE("quests: A2Q4 sequence, staff and rejoin callbacks restore the quest")
     CHECK(pQuest->nStateFlagPrev == 1);
     A2Q4::OnHoradricStaffAssembled(pGame);
     CHECK(pQuest->nStateFlagPrev == 1);
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     pBlock->nPortalPlacedState = 1;
     pBlock->bPortalJerhynSpawned = 0;
     A2Q4::OnHoradricStaffAssembled(pGame);
     CHECK(pBlock->nPortalPlacedState == 2);
     CHECK(pBlock->bDrognanSummonerHint == 1);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
 
     // PlayerStartedGame: the record steps pick the state; Tainted Sun or Horadric Staff done set the
     // hint.
@@ -499,7 +500,7 @@ TEST_CASE("quests: A2Q4 level changes advance the quest and replace Jerhyn") {
     D2QuestDataA2Q4Strc * pBlock = pQuest->pQuestSpecificData.pA2Q4;
     D2QuestDataStrc * pTombs = Quest(pGame, QUESTINT_TheSevenTombs);
     D2BitBufferStrc * pRecord = Record(tPlayer);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
 
     // Entering the Arcane Sanctuary (0x4a): state 4, journal 4, Step0x05 (journal 4).
     pQuest->nStateFlag = 2;
@@ -536,7 +537,7 @@ TEST_CASE("quests: A2Q4 level changes advance the quest and replace Jerhyn") {
     pBlock->bPortalJerhynSpawned = 1;
     pBlock->bJerhynCoordsStored = 0;
     pBlock->nJerhynObjectGUID = (int32_t)UnitGetId(tBlocker.Get());
-    pTombs->bIsNotIntroduction = 1;
+    pTombs->bInThisGame = 1;
     pTombs->nStateFlag = 0;
     pQuest->nStateFlag = 3;
     Unset(pRecord, QUEST_TheArcaneSanctuary, QUESTSTATE_Step0x04);
@@ -578,7 +579,7 @@ TEST_CASE("quests: A2Q4 the harem blocker, the journal and the sanctuary portal 
     D2QuestDataStrc * pQuest = Quest(pGame, QUESTINT_TheArcaneSanctuary);
     D2QuestDataA2Q4Strc * pBlock = pQuest->pQuestSpecificData.pA2Q4;
     D2BitBufferStrc * pRecord = Record(tPlayer);
-    D2UnitStrc * pUnit = tPlayer.pUnit;
+    UNIT * pUnit = tPlayer.pUnit;
     POINT tPos;
     D2Common::Units::GetCoords(pUnit, &tPos);
 
@@ -594,7 +595,7 @@ TEST_CASE("quests: A2Q4 the harem blocker, the journal and the sanctuary portal 
     CHECK(pBlock->nPortalPlacedState == 0);
     CHECK(pBlock->nHaremBlockerX == tPos.x - 2);
     if (pBlock->bPortalJerhynSpawned) {
-        D2UnitStrc * pBlocker = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_OBJECT, pBlock->nJerhynObjectGUID);
+        UNIT * pBlocker = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_OBJECT, pBlock->nJerhynObjectGUID);
         REQUIRE(pBlocker != nullptr);
         CHECK(UnitGetClass(pBlocker) == 0x13e);
         FreeUnit(pGame, UNIT_OBJECT, (uint32_t)pBlock->nJerhynObjectGUID);
@@ -625,23 +626,23 @@ TEST_CASE("quests: A2Q4 the harem blocker, the journal and the sanctuary portal 
     tInit.pRoom = D2Common::Units::UnitGetRoom(tObj.Get());
     pBlock->nPortalPlacedState = 1;
     A2Q4::InitFuncHaremBlocker(&tInit);
-    CHECK(UnitGetMode(tObj.Get()) == 1);
+    CHECK(UnitGetMode(tObj.Get()) == OBJECT_MODE_OPERATING);
     CHECK(pBlock->nJerhynObjectGUID == (int32_t)UnitGetId(tObj.Get()));
     pBlock->nPortalPlacedState = 2;
     A2Q4::InitFuncHaremBlocker(&tInit);
-    CHECK(UnitGetMode(tObj.Get()) == 2);
+    CHECK(UnitGetMode(tObj.Get()) == OBJECT_MODE_OPENED);
 
     // OperateFuncReadHorazonsJournal: the journal's room kept, the 0x18c info packet; live below 5 ->
     // state 5 and the lock-out for players who are not done (this one stands outside the sanctuary).
-    D2Common::Units::ChangeAnimMode(tObj.Get(), 1);
+    D2Common::Units::ChangeAnimMode(tObj.Get(), OBJECT_MODE_OPERATING);
     D2ObjectOperateFnArg tOp;
     memset(&tOp, 0, sizeof(tOp));
     tOp.sArg.pGame = pGame;
-    tOp.sArg.pVictim = tObj.Get();
-    tOp.pAttacker = pUnit;
+    tOp.sArg.hObject = tObj.Get();
+    tOp.hPlayer = pUnit;
     tOp.pSeed = &tObj.Get()->sSeed;
     tOp.nObjectClassId = UnitGetClass(tObj.Get());
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 4;
     Unset(pRecord, QUEST_TheArcaneSanctuary, QUESTSTATE_CannotCompleteQuestInGame);
     tPlayer.Drain();
@@ -651,9 +652,9 @@ TEST_CASE("quests: A2Q4 the harem blocker, the journal and the sanctuary portal 
     CHECK(Has(pRecord, QUEST_TheArcaneSanctuary, QUESTSTATE_CannotCompleteQuestInGame));
     CHECK_FALSE(tPlayer.Drain().empty());
     // In mode 0 the journal starts operating: mode 1 and a timer of type 1.
-    D2Common::Units::ChangeAnimMode(tObj.Get(), 0);
+    D2Common::Units::ChangeAnimMode(tObj.Get(), OBJECT_MODE_NEUTRAL);
     CHECK(A2Q4::OperateFuncReadHorazonsJournal(&tOp) == 0);
-    CHECK(UnitGetMode(tObj.Get()) == 1);
+    CHECK(UnitGetMode(tObj.Get()) == OBJECT_MODE_OPERATING);
     CHECK(D2Game::GAME::Event::GetTimerFrame(pGame, tObj.Get(), (eD2TimerTypeDWORD)1) != 0);
     D2Game::GAME::Event::FreeAllTimersForUnit(pGame, tObj.Get());
 
@@ -664,26 +665,26 @@ TEST_CASE("quests: A2Q4 the harem blocker, the journal and the sanctuary portal 
     tInit.pRoom = tSanctuary.pRoom;
     pBlock->nObjectOperateState1 = 1;
     A2Q4::InitFuncArcaneSanctuaryPortal(&tInit);
-    CHECK(UnitGetMode(tObj.Get()) == 1);
+    CHECK(UnitGetMode(tObj.Get()) == OBJECT_MODE_OPERATING);
     CHECK(pBlock->nObjectOperateState1 == 2);
     CHECK(D2Game::GAME::Event::GetTimerFrame(pGame, tObj.Get(), (eD2TimerTypeDWORD)1) != 0);
     D2Game::GAME::Event::FreeAllTimersForUnit(pGame, tObj.Get());
     A2Q4::InitFuncArcaneSanctuaryPortal(&tInit);
-    CHECK(UnitGetMode(tObj.Get()) == 2);
+    CHECK(UnitGetMode(tObj.Get()) == OBJECT_MODE_OPENED);
     Spot tCellar;
     REQUIRE(Act2Spot(pGame, LEVEL_PalaceCellarLevel3, tCellar));
     tInit.pRoom = tCellar.pRoom;
     pBlock->nObjectOperateState2 = 1;
     A2Q4::InitFuncArcaneSanctuaryPortal(&tInit);
-    CHECK(UnitGetMode(tObj.Get()) == 1);
+    CHECK(UnitGetMode(tObj.Get()) == OBJECT_MODE_OPERATING);
     CHECK(pBlock->nObjectOperateState2 == 2);
     D2Game::GAME::Event::FreeAllTimersForUnit(pGame, tObj.Get());
     A2Q4::InitFuncArcaneSanctuaryPortal(&tInit);
-    CHECK(UnitGetMode(tObj.Get()) == 2);
+    CHECK(UnitGetMode(tObj.Get()) == OBJECT_MODE_OPENED);
     tInit.pRoom = D2Common::Units::UnitGetRoom(tObj.Get());
-    D2Common::Units::ChangeAnimMode(tObj.Get(), 0);
+    D2Common::Units::ChangeAnimMode(tObj.Get(), OBJECT_MODE_NEUTRAL);
     A2Q4::InitFuncArcaneSanctuaryPortal(&tInit);
-    CHECK(UnitGetMode(tObj.Get()) == 0);
+    CHECK(UnitGetMode(tObj.Get()) == OBJECT_MODE_NEUTRAL);
 }
 
 TEST_CASE("quests: A2Q4 Jerhyn and the harem guard are placed by the palace objects") {
@@ -696,7 +697,7 @@ TEST_CASE("quests: A2Q4 Jerhyn and the harem guard are placed by the palace obje
     D2QuestDataA2Q4Strc * pBlock = pQuest->pQuestSpecificData.pA2Q4;
     D2QuestDataStrc * pTombs = Quest(pGame, QUESTINT_TheSevenTombs);
     D2QuestDataStrc * pRada = Quest(pGame, QUESTINT_RadamentsLair);
-    D2BitBufferStrc * pFlags = pGame->pQuestControl->pQuestFlags;
+    D2BitBufferStrc * pFlags = pGame->hsQuestList->pQuestFlags;
     const std::vector<uint32_t> aMonsters = D2GamePlayersTest::UnitGuids(pGame, UNIT_MONSTER);
     ScopedObject tObj(tPlayer, 0x40);
     REQUIRE(tObj.Get() != nullptr);
@@ -725,7 +726,7 @@ TEST_CASE("quests: A2Q4 Jerhyn and the harem guard are placed by the palace obje
     Q::SetQuestRecordState(pGame, QUEST_TheArcaneSanctuary, QUESTSTATE_JustCompleted);
     Q::PlaceJerhyn(pQuest, &tInit);
     ClearGameFlag(pGame, QUEST_TheArcaneSanctuary, QUESTSTATE_JustCompleted);
-    pTombs->bIsNotIntroduction = 1;
+    pTombs->bInThisGame = 1;
     pTombs->nStateFlag = 2;
     Q::PlaceJerhyn(pQuest, &tInit);
     CHECK(NewMonsterClasses(pGame, aMonsters).empty());
@@ -733,7 +734,7 @@ TEST_CASE("quests: A2Q4 Jerhyn and the harem guard are placed by the palace obje
     pBlock->bJerhynAiActive = 0;
     Q::PlaceJerhyn(pQuest, &tInit);
     CHECK(pBlock->bJerhynAiActive == 1);
-    D2UnitStrc * pJerhyn = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, (uint32_t)pBlock->nJerhynMonsterGUID);
+    UNIT * pJerhyn = D2Game::UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, (uint32_t)pBlock->nJerhynMonsterGUID);
     REQUIRE(pJerhyn != nullptr);
     CHECK(UnitGetClass(pJerhyn) == kJerhyn);
     FreeNewUnits(pGame, UNIT_MONSTER, aMonsters);
@@ -777,10 +778,10 @@ TEST_CASE("quests: A2Q4 Jerhyn and the harem guard are placed by the palace obje
     // CheckJerhynShouldBlock: 0 only with Jerhyn placed, Radament live below 5, Seven Tombs live
     // below 4, the sanctuary live below 2.
     pBlock->bShouldSpawnJerhyn = 1;
-    pRada->bIsNotIntroduction = 1;
+    pRada->bInThisGame = 1;
     pRada->nStateFlag = 1;
     pTombs->nStateFlag = 1;
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 1;
     CHECK(Q::CheckJerhynShouldBlock(pGame) == 0);
     CHECK(Q::ShouldBlockJerhyn(pGame) == 0);
@@ -823,11 +824,11 @@ TEST_CASE("quests: A2Q4 Jerhyn's AI hook walks him to the harem blocker") {
 
     // Default AI (1, 0): closed quest, Jerhyn not placed, a quest just completed, Seven Tombs not
     // live below 2, already relocated, or no walk pending.
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     Tick();
     CHECK(bDefault == 1);
     CHECK(bDelay == 0);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pBlock->bShouldSpawnJerhyn = 0;
     Tick();
     CHECK(bDefault == 1);
@@ -836,7 +837,7 @@ TEST_CASE("quests: A2Q4 Jerhyn's AI hook walks him to the harem blocker") {
     Tick();
     CHECK(bDefault == 1);
     ClearGameFlag(pGame, QUEST_TheSevenTombs, QUESTSTATE_JustCompleted);
-    pTombs->bIsNotIntroduction = 1;
+    pTombs->bInThisGame = 1;
     pTombs->nStateFlag = 2;
     Tick();
     CHECK(bDefault == 1);

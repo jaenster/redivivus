@@ -8,7 +8,7 @@
 #include "Source/Storm/Source/SCMD.h"
 #include "Source/Storm/Source/SCMD.data.h"
 #include "Source/Storm/Source/SComp.h"  // StormLinkedListStrc
-#include "Source/Storm/WindowHandle.h"
+#include "Source/Storm/Source/SMsg.h"
 #include "Redivivus/Server/test/engine/engine_test.h"
 
 #include <stdio.h>
@@ -49,9 +49,9 @@ std::vector<SeenError> gaErrors;
 int32_t __stdcall CollectError(uint32_t * pErrorInfo) {
     const CMDERROR * p = (const CMDERROR *)pErrorInfo;
     SeenError t;
-    t.dwCode = p->dwErrorCode;
-    t.sItem = p->pszItem ? p->pszItem : "";
-    t.sText = p->pszErrorText ? p->pszErrorText : "";
+    t.dwCode = p->errorcode;
+    t.sItem = p->itemstr ? p->itemstr : "";
+    t.sText = p->errorstr ? p->errorstr : "";
     gaErrors.push_back(t);
     return 0;
 }
@@ -99,7 +99,7 @@ TEST_CASE("storm: SCmdProcess reports unknown flags, missing arguments and respo
     CHECK(gaErrors[0].sItem == "nosuch");
     // No string resource on the server: the fallback text, with the item and a newline.
     CHECK(gaErrors[0].sText == "Invalid argument: nosuch\n");
-    CHECK(Storm::WindowHandle::SErrGetLastError() == kErrBadArgument);
+    CHECK(Storm::Source::SMsg::SErrGetLastError() == kErrBadArgument);
 
     // A positional token with no slot and no unknown-argument callback.
     gaErrors.clear();
@@ -256,9 +256,9 @@ TEST_CASE("storm: SCmdRegisterArgList registers bool flags and a callback can st
 TEST_CASE("storm: an optional positional argument rules out a required one after it") {
     char szA[8] = {}, szB[8] = {};
     REQUIRE(C::SCmdRegisterArgument(0x1020000, 351, nullptr, szA, sizeof(szA), 0, 0, nullptr));
-    // gbScmdHasPriorityCommand is set by the optional one.
+    // s_addedoptional is set by the optional one.
     CHECK(C::SCmdRegisterArgument(0x2020000, 352, nullptr, szB, sizeof(szB), 0, 0, nullptr) == 0);
-    CHECK(Storm::WindowHandle::SErrGetLastError() == 0x57u);
+    CHECK(Storm::Source::SMsg::SErrGetLastError() == 0x57u);
     // A positional argument without a name is fine, a flag without one is not.
     CHECK(C::SCmdRegisterArgument(0, 353, nullptr, nullptr, 0, 0, 0, nullptr) == 0);
     // A bool flag needs a 4-byte variable; a number may use fewer bytes.
@@ -347,15 +347,15 @@ TEST_CASE("storm: the command-list teardown and set-up leave empty lists that st
     C::StaticFiniGStormCmdListSlash();
     C::StaticFiniGStormCmdListBackslash();
     // Unlinked, the heads are cleared.
-    CHECK(gStormCmdListHeadSlash.head.pNext == 0);
-    CHECK(gStormCmdListHeadSlash.head.pPrevLink == nullptr);
+    CHECK(s_flaglist.head.pNext == 0);
+    CHECK(s_flaglist.head.pPrevLink == nullptr);
     // Set up again: an empty list points at itself (the static constructor's list state).
-    gStormCmdListHeadSlash.head.pPrevLink = &gStormCmdListHeadSlash.head;
-    gStormCmdListHeadBackslash.head.pPrevLink = &gStormCmdListHeadBackslash.head;
+    s_flaglist.head.pPrevLink = &s_flaglist.head;
+    s_arglist.head.pPrevLink = &s_arglist.head;
     C::StaticInitGStormCmdListSlash();
     C::StaticInitGStormCmdListBackslash();
-    CHECK(gStormCmdListHeadSlash.head.pNext == ~(intptr_t)&gStormCmdListHeadSlash.head);
-    CHECK(gStormCmdListHeadBackslash.head.pNext == ~(intptr_t)&gStormCmdListHeadBackslash.head);
+    CHECK(s_flaglist.head.pNext == ~(intptr_t)&s_flaglist.head);
+    CHECK(s_arglist.head.pNext == ~(intptr_t)&s_arglist.head);
     uint32_t dwBits = 0;
     REQUIRE(C::SCmdRegisterArgument(0, 361, (char *)"again", &dwBits, 4, 1, 1, nullptr));
     char szLine[] = "-again";

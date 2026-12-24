@@ -17,7 +17,7 @@
         "GetNameModifierStringId"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "uint16_t",
         "uint32_t"
       ],
@@ -48,7 +48,7 @@
       ],
       "usedTypes": [
         "D2UnitDataMonsterStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "9f1225d5",
       "paramStorage": [
@@ -78,7 +78,7 @@
       ],
       "usedTypes": [
         "D2UnitDataMonsterStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "952c737f",
       "paramStorage": [
@@ -102,7 +102,7 @@
         "GetMonsterAi"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "7c7edc97",
@@ -127,7 +127,7 @@
         "GetOwnerGUID"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "afeb4a13",
@@ -152,7 +152,7 @@
         "SetOwnerGUID"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "2472ff41",
@@ -181,7 +181,7 @@
         "GetAiDataPtr"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "bcc4cbbf",
       "paramStorage": [
@@ -205,7 +205,7 @@
         "SetNecroPetGUID"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "079d5090",
       "paramStorage": [
@@ -250,7 +250,7 @@
         "SetAnimMode"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2MonsterAnimMode"
       ],
       "dh": "4b7fb46a",
@@ -278,7 +278,7 @@
         "UnitGetRoom",
         "DrlgRoomGetLevelIdFromRoom",
         "GetQuestAvailabilityByIndex",
-        "CheckFlags",
+        "UnitTestFlag",
         "AllocLightMap",
         "FreeLightMap",
         "SetLightRadius"
@@ -287,8 +287,8 @@
         "D2LightMapStrc",
         "D2MonStats2Txt",
         "D2MonStatsTxt",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "eD2LevelId",
         "uint32_t",
         "uint8_t"
@@ -316,7 +316,7 @@
         "CheckMonTypeForMonster"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "197c4577",
       "paramStorage": [
@@ -341,7 +341,7 @@
         "CheckMonTypeForMonster"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "fe0d1357",
@@ -367,7 +367,7 @@
         "CheckMonTypeForMonster"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "861af926",
       "paramStorage": [
@@ -392,7 +392,7 @@
         "CheckMonTypeForMonster"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "32607744",
@@ -418,7 +418,7 @@
         "CheckMonTypeForMonster"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "d8cc0e2f",
       "paramStorage": [
@@ -447,7 +447,7 @@
         "ClientHitExplode"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "72091324",
@@ -482,8 +482,8 @@
       ],
       "usedTypes": [
         "D2SeedStrc",
-        "D2UnitStrc",
-        "eD2UnitType",
+        "UNIT",
+        "UNIT_TYPE",
         "eMissilesId",
         "int32_t"
       ],
@@ -514,15 +514,15 @@
         "SetMoveTestCollisionMask",
         "SetTargetUnitForDynamicUnit",
         "FaceTarget",
-        "GetYPosFromDynamicPathUnit",
-        "GetXPosFromDynamicPathUnit",
+        "UnitGetGameY",
+        "UnitGetGameX",
         "CastAttack",
         "StoreOwner",
         "sSpawnRandomAttachedMissile"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "int32_t"
       ],
@@ -554,11 +554,11 @@
         "GetDirection",
         "GetGfxOffsetTable2",
         "GetCompositeDimensions",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit"
+        "UnitGetGameX",
+        "UnitGetGameY"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -632,10 +632,10 @@
         "D2InventoryStrc",
         "D2MonStats2Txt",
         "D2MonStatsTxt",
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillListStrc",
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Difficulty",
         "eD2UnitFlags",
         "int32_t",
@@ -694,7 +694,7 @@
       "usedTypes": [
         "D2LightMapStrc",
         "D2UnitDataMonsterStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "b1463e64",
       "paramStorage": [
@@ -750,7 +750,7 @@
         "D2MonStatsTxt",
         "D2SkillListStrc",
         "D2UnitDataMonsterStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitFlags",
         "int32_t",
         "uint32_t"
@@ -787,7 +787,7 @@
       "usedTypes": [
         "D2MonStatsTxt",
         "D2SeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eMissilesId",
         "int32_t",
         "uint64_t"
@@ -826,11 +826,11 @@
         "sCastMissileAtTarget",
         "GetMissileForAnimEvent",
         "memset",
-        "GetConfirmedTargetUnit",
+        "UnitGetEnemy",
         "GetXSP1",
         "GetYSP1",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "CreateFromUnitWithOffset",
         "ExplodeOwnerMissile",
         "sSpawnRandomAttachedMissile",
@@ -840,7 +840,7 @@
       "usedTypes": [
         "D2DynamicPathStrc",
         "D2SkillArgStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eMissilesId"
       ],
       "dh": "472c3ec9",
@@ -864,12 +864,12 @@
       "calledFunctions": [
         "sGetAnimModeDataEntry",
         "MonStatsGetMonStats2",
-        "IsSandLeaper"
+        "MonsterUtilTestModeMove"
       ],
       "usedTypes": [
         "D2ClientMonAnimModeEntryStrc",
         "D2MonStats2Txt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2MonsterAnimMode"
       ],
       "dh": "ae7ae5fd",
@@ -893,12 +893,12 @@
       "calledFunctions": [
         "sProcessSkillAnimation",
         "GetCurrentSkill",
-        "GetSkillId",
+        "SkillsGetType",
         "GetFlags",
         "StepAndCreateTrailEffects",
         "SetFlags",
         "CltSetSkillFromCurrent",
-        "CheckFlags",
+        "UnitTestFlag",
         "MonStatsGetMonStats2",
         "StatsGetState",
         "UnitGetModuloFromSeed"
@@ -907,7 +907,7 @@
         "D2MonStats2Txt",
         "D2SkillStrc",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "uint32_t",
         "uint8_t"
@@ -932,12 +932,12 @@
       "namespace": "D2Client::UNIT::Monster",
       "calledFunctions": [
         "sHandleSkillAnimEnd",
-        "MonStatsGetBaseId",
+        "MonsterGetClassBase",
         "SnapPositionToTile",
         "SetUnsetFlags0x20",
         "RestoreVelocityAndPathType",
         "SetAnimMode",
-        "GetConfirmedTargetUnit",
+        "UnitGetEnemy",
         "FaceTarget",
         "MonStatsGetLine",
         "ExplodeOwnerMissile",
@@ -948,7 +948,7 @@
       "usedTypes": [
         "D2DynamicPathStrc",
         "D2MonStatsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2PlayerAnimMode",
         "int32_t",
         "uint32_t"
@@ -984,11 +984,11 @@
       ],
       "usedTypes": [
         "D2MonStats2Txt",
-        "D2RoomStrc",
+        "ROOM",
         "D2SeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eCollisionFlags",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "int64_t",
         "uint32_t",
@@ -1029,7 +1029,7 @@
       ],
       "usedTypes": [
         "D2MonSeqTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uD2UnitMode",
         "uint32_t"
@@ -1059,7 +1059,7 @@
       "usedTypes": [
         "D2MonMsgAnimModeStrc",
         "D2MonStats2Txt",
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "bc9fc7f5",
@@ -1094,7 +1094,7 @@
       "usedTypes": [
         "D2MonStats2Txt",
         "D2SkillArgStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint8_t"
       ],
       "dh": "7c2d50ef",
@@ -1132,10 +1132,10 @@
         "AddCollision"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "eCollisionFlags",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "079e5df7",
@@ -1173,7 +1173,7 @@
         "SetStepNum",
         "SetCurrentSkill",
         "MonUniqueDispatchModIdle",
-        "MonStatsGetBaseId",
+        "MonsterGetClassBase",
         "SetOrClearFlag0x2000",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -1184,12 +1184,12 @@
         "SetAnimMode",
         "SetTargetAndCalc",
         "SetTargetUnitForDynamicUnit",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "UpdateDirectionAndSpeed",
         "sIsModeMoveFlagSet",
         "sHandleBurrowTransition",
-        "GetConfirmedTargetUnit",
+        "UnitGetEnemy",
         "UnitDoOverlay",
         "FaceTarget",
         "SetNewDirection",
@@ -1199,7 +1199,7 @@
         "SpawnBloodParticles",
         "SetUnitFlag3",
         "MonUniqueDispatchModDeath",
-        "CheckFlags",
+        "UnitTestFlag",
         "SetMonsterFlags",
         "ClearDeadSetAttackable",
         "MoveUnitToPoint",
@@ -1258,11 +1258,11 @@
         "D2MonStatsTxt",
         "D2ServerMessageHandleStrc",
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2MonsterAnimMode",
         "eD2PlayerAnimMode",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "eOverlayId",
         "int32_t",
         "uint32_t",
@@ -1279,7 +1279,7 @@
           "EDX:4"
         ],
         [
-          "pMessage",
+          "pParams",
           "Stack[0x4]:4"
         ]
       ]
@@ -1299,7 +1299,7 @@
         "UnitGetFromId"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "ed932e39",
       "paramStorage": [
@@ -1323,7 +1323,7 @@
         "NpcmenuParseSpeechData"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "3c07660e",
       "paramStorage": [
@@ -1371,7 +1371,7 @@
         "D2HirelingTxt",
         "D2MercInitArgStrc",
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "WCHAR",
         "eD2Skills",
         "int32_t",
@@ -1406,7 +1406,7 @@
         "CheckMonTypeForMonster"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "f5f8c8d9",
       "paramStorage": [
@@ -1432,7 +1432,7 @@
       ],
       "usedTypes": [
         "D2SCmdSetSpawnerMonsterStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "e9a63b45",
@@ -1462,7 +1462,7 @@
       "usedTypes": [
         "D2ClientMonAnimModeEntryStrc",
         "D2ServerMessageHandleStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "ee850ea8",
@@ -1502,12 +1502,12 @@
         "PeriodicPathRecalc",
         "MonStatsGetLine",
         "MonStatsMonStats2GetFlagsByBitOffset",
-        "CheckFlags",
+        "UnitTestFlag",
         "GetPlayerUnitUI",
         "GetDistanceBetweenUnits",
         "UnitGetModuloFromSeed",
-        "GetYPosFromDynamicPathUnit",
-        "GetXPosFromDynamicPathUnit",
+        "UnitGetGameY",
+        "UnitGetGameX",
         "SetDirectionToTarget",
         "UpdateMonsterAnimByMode",
         "IsAtEndOfFrameCycle",
@@ -1525,9 +1525,9 @@
         "D2ClientMonAnimModeEntryStrc",
         "D2DynamicPathStrc",
         "D2MonStatsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2PlayerAnimMode",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],

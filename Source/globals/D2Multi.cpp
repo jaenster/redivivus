@@ -555,7 +555,7 @@ int32_t gpChatFormList = 0; D2_GLOBAL_GUARD(gpChatFormList, "D2Multi::OOGUtiliti
 // A second, shorter text box of the wait-in-line dialog. It lies between the two records that
 // UIMenuWaitInLine passes to FormsCreateAnyForm (0070ead0 and 0070eb30). No code reads it.
 FORMS_PredefinedFormStrc gWaitInLineTextBox_0070eb00 = {
-    /* .neD2FormType = */ FORM_TextBox,
+    /* .neD2FormType = */ D2WIN_TEXTBOX,
     /* .aParams = */ { 0x1ab, 0xf3, 0x12c, 0x46 },
     /* .nExtraParam = */ 0x0,
     /* .nLabelAsLocaleStringId = */ 0x0,

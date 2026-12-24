@@ -32,7 +32,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2SCmdPresetTalkStrc {
     /* 0x00 */ uint8_t nId;
     /* 0x01 */ uint8_t eUnitType;
     /* 0x02 */ int nUnitGUID;
-    /* 0x06 */ uint8_t nMessageCount;
+    /* 0x06 */ uint8_t bCount;
     /* 0x07 */ uint8_t field_0x7;
     /* 0x08 */ D2SCmdPresetTalkEntryStrc aMessages[8];
 }; __pragma(pack(pop)) D2_PACKED_END

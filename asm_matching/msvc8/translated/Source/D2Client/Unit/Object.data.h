@@ -16,9 +16,9 @@
 
 // Forward declarations
 struct D2ShrinesTxt;
-struct D2UnitStrc;
-typedef void (__fastcall *fnShrineClientOverlayUpdate)(D2UnitStrc * pUnit, D2ShrinesTxt * pShrinesTxt);
-typedef void (__fastcall *fnShrineServerActivate)(D2UnitStrc * pUnit, D2UnitStrc * pPlayer, D2ShrinesTxt * dwParam);
+struct UNIT;
+typedef void (__fastcall *fnShrineClientOverlayUpdate)(::UNIT * pUnit, D2ShrinesTxt * pShrinesTxt);
+typedef void (__fastcall *fnShrineServerActivate)(::UNIT * pUnit, ::UNIT * pPlayer, D2ShrinesTxt * dwParam);
 
 namespace D2Client { namespace UNIT { namespace Object {
 extern D2ShrineDispatchEntryStrc aShrineDispatchTable[23];

@@ -23,9 +23,9 @@ namespace skills4_msweep {
 
 namespace MMode = D2Game::MISSILES::MissilesMode;
 
-typedef BOOL(__fastcall * HitFn)(::SGAMEDATA *, D2UnitStrc *, D2UnitStrc *);
-typedef int(__fastcall * DoFn)(::SGAMEDATA *, D2UnitStrc *);
-typedef void(__fastcall * DmgFn)(::SGAMEDATA *, D2UnitStrc *, D2UnitStrc *, D2DamageStrc *);
+typedef BOOL(__fastcall * HitFn)(::SGAMEDATA *, UNIT *, UNIT *);
+typedef int(__fastcall * DoFn)(::SGAMEDATA *, UNIT *);
+typedef void(__fastcall * DmgFn)(::SGAMEDATA *, UNIT *, UNIT *, D2DamageStrc *);
 
 struct HitEntry {
     int nIndex;
@@ -183,7 +183,7 @@ int SkillOf(int nMissile) {
     return 0;
 }
 
-D2UnitStrc * Launch(D2UnitStrc * pOwner, int nMissile, D2UnitStrc * pAt) {
+UNIT * Launch(UNIT * pOwner, int nMissile, UNIT * pAt) {
     const int nSkill = SkillOf(nMissile);
     if (nSkill > 0) {
         SkSrv::SetSkill(pOwner, (eD2Skills)nSkill, 3, 1);
@@ -215,11 +215,11 @@ bool Rowless(const std::string & s) {
 }
 
 template <typename F>
-void WithBadClass(D2UnitStrc * pPlayer, D2UnitStrc * pTarget, int nMissile, bool bRowless, F pfnCall) {
-    D2UnitStrc * pMissile = Launch(pPlayer, nMissile, pTarget);
+void WithBadClass(UNIT * pPlayer, UNIT * pTarget, int nMissile, bool bRowless, F pfnCall) {
+    UNIT * pMissile = Launch(pPlayer, nMissile, pTarget);
     REQUIRE(pMissile != nullptr);
     const UnitSet tBefore = d2game_units::AllUnits();
-    const int32_t nHp = Stat(pTarget, UNITSTAT_hitpoints);
+    const int32_t nHp = Stat(pTarget, STATS_HITPOINTS);
     const uint32_t nClass = pMissile->nClassId;
     pMissile->nClassId = (uint32_t)MissileCount();
     pfnCall(pMissile);
@@ -234,16 +234,16 @@ void WithBadClass(D2UnitStrc * pPlayer, D2UnitStrc * pTarget, int nMissile, bool
         return;
     }
     CHECK(d2game_units::AllUnits() == tBefore);
-    CHECK(Stat(pTarget, UNITSTAT_hitpoints) == nHp);
+    CHECK(Stat(pTarget, STATS_HITPOINTS) == nHp);
 }
 
-void CheckWorld(D2UnitStrc * pPlayer, D2UnitStrc * pTarget) {
+void CheckWorld(UNIT * pPlayer, UNIT * pTarget) {
     CHECK_FALSE(UnitIsDead(pPlayer));
-    CHECK(Stat(pPlayer, UNITSTAT_hitpoints) <= Stat(pPlayer, UNITSTAT_maxhp));
-    D2UnitStrc * p = D2Game::UNIT::SUnit::FindUnitFromTable(Game(), UNIT_MONSTER, pTarget->nUnitGUID);
+    CHECK(Stat(pPlayer, STATS_HITPOINTS) <= Stat(pPlayer, STATS_MAXHP));
+    UNIT * p = D2Game::UNIT::SUnit::FindUnitFromTable(Game(), UNIT_MONSTER, pTarget->dwId);
     if (p) {
-        CHECK(Stat(p, UNITSTAT_hitpoints) >= 0);
-        CHECK(Stat(p, UNITSTAT_hitpoints) <= Stat(p, UNITSTAT_maxhp));
+        CHECK(Stat(p, STATS_HITPOINTS) >= 0);
+        CHECK(Stat(p, STATS_HITPOINTS) <= Stat(p, STATS_MAXHP));
     }
 }
 
@@ -255,7 +255,7 @@ TEST_CASE("skills4: every missile hit-function refuses a class past missiles.txt
     SKILLS_TEST_REQUIRE_WORLD();
     FieldPlayer tPlayer(1, "Sk4MsHit");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pUnit = tPlayer.Unit();
+    UNIT * pUnit = tPlayer.Unit();
     ::SGAMEDATA * pGame = Game();
     const std::vector<bool> aBefore = States(pUnit);
     for (const HitEntry & e : kHits) {
@@ -265,14 +265,14 @@ TEST_CASE("skills4: every missile hit-function refuses a class past missiles.txt
         CAPTURE(nMissile);
         d2game_units::UnitScope tScope;
         d2game_units::ResetSeed(0x5500 + e.nIndex);
-        D2UnitStrc * pTarget = SpawnNear(pUnit, 0, 4, 0);
+        UNIT * pTarget = SpawnNear(pUnit, 0, 4, 0);
         REQUIRE(pTarget != nullptr);
-        WithBadClass(pUnit, pTarget, nMissile, Rowless(sName), [&](D2UnitStrc * m) { e.pfn(pGame, m, pTarget); });
+        WithBadClass(pUnit, pTarget, nMissile, Rowless(sName), [&](UNIT * m) { e.pfn(pGame, m, pTarget); });
         // The real row: on the monster, with no target, and with the owner gone.
         for (int nVariant = 0; nVariant < 3; nVariant++) {
-            D2UnitStrc * pOwner = nVariant == 2 ? SpawnNear(pUnit, 0, -3, 0) : pUnit;
+            UNIT * pOwner = nVariant == 2 ? SpawnNear(pUnit, 0, -3, 0) : pUnit;
             REQUIRE(pOwner != nullptr);
-            D2UnitStrc * pMissile = Launch(pOwner, nMissile, pTarget);
+            UNIT * pMissile = Launch(pOwner, nMissile, pTarget);
             REQUIRE(pMissile != nullptr);
             if (nVariant == 2) {
                 D2GamePlayersTest::ClearUnitCollision(pOwner);
@@ -294,7 +294,7 @@ TEST_CASE("skills4: every missile do-function refuses a class past missiles.txt 
     SKILLS_TEST_REQUIRE_WORLD();
     FieldPlayer tPlayer(1, "Sk4MsDo");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pUnit = tPlayer.Unit();
+    UNIT * pUnit = tPlayer.Unit();
     ::SGAMEDATA * pGame = Game();
     const std::vector<bool> aBefore = States(pUnit);
     for (const DoEntry & e : kDos) {
@@ -304,15 +304,15 @@ TEST_CASE("skills4: every missile do-function refuses a class past missiles.txt 
         CAPTURE(nMissile);
         d2game_units::UnitScope tScope;
         d2game_units::ResetSeed(0x5600 + e.nIndex);
-        D2UnitStrc * pTarget = SpawnNear(pUnit, 0, 5, 0);
+        UNIT * pTarget = SpawnNear(pUnit, 0, 5, 0);
         REQUIRE(pTarget != nullptr);
         if (!BadClassUnchecked(sName)) {
-            WithBadClass(pUnit, pTarget, nMissile, false, [&](D2UnitStrc * m) { e.pfn(pGame, m); });
+            WithBadClass(pUnit, pTarget, nMissile, false, [&](UNIT * m) { e.pfn(pGame, m); });
         }
         for (int nVariant = 0; nVariant < 2; nVariant++) {
-            D2UnitStrc * pOwner = nVariant == 1 ? SpawnNear(pUnit, 0, -3, 0) : pUnit;
+            UNIT * pOwner = nVariant == 1 ? SpawnNear(pUnit, 0, -3, 0) : pUnit;
             REQUIRE(pOwner != nullptr);
-            D2UnitStrc * pMissile = Launch(pOwner, nMissile, pTarget);
+            UNIT * pMissile = Launch(pOwner, nMissile, pTarget);
             REQUIRE(pMissile != nullptr);
             if (nVariant == 1) {
                 D2GamePlayersTest::ClearUnitCollision(pOwner);
@@ -333,7 +333,7 @@ TEST_CASE("skills4: every missile damage-function refuses a class past missiles.
     SKILLS_TEST_REQUIRE_WORLD();
     FieldPlayer tPlayer(1, "Sk4MsDmg");
     REQUIRE(tPlayer.Ok());
-    D2UnitStrc * pUnit = tPlayer.Unit();
+    UNIT * pUnit = tPlayer.Unit();
     ::SGAMEDATA * pGame = Game();
     const std::vector<bool> aBefore = States(pUnit);
     for (const DmgEntry & e : kDmgs) {
@@ -343,12 +343,12 @@ TEST_CASE("skills4: every missile damage-function refuses a class past missiles.
         CAPTURE(nMissile);
         d2game_units::UnitScope tScope;
         d2game_units::ResetSeed(0x5700 + e.nIndex);
-        D2UnitStrc * pTarget = SpawnNear(pUnit, 0, 5, 0);
+        UNIT * pTarget = SpawnNear(pUnit, 0, 5, 0);
         REQUIRE(pTarget != nullptr);
         D2DamageStrc tDmg;
         memset(&tDmg, 0, sizeof(tDmg));
-        WithBadClass(pUnit, pTarget, nMissile, Rowless(sName), [&](D2UnitStrc * m) { e.pfn(pGame, m, pTarget, &tDmg); });
-        D2UnitStrc * pMissile = Launch(pUnit, nMissile, pTarget);
+        WithBadClass(pUnit, pTarget, nMissile, Rowless(sName), [&](UNIT * m) { e.pfn(pGame, m, pTarget, &tDmg); });
+        UNIT * pMissile = Launch(pUnit, nMissile, pTarget);
         REQUIRE(pMissile != nullptr);
         memset(&tDmg, 0, sizeof(tDmg));
         tDmg.wResultFlags = 1;
@@ -359,7 +359,7 @@ TEST_CASE("skills4: every missile damage-function refuses a class past missiles.
         tDmg.dwPoisLength = 50;
         e.pfn(pGame, pMissile, pTarget, &tDmg);
         // A damage function only rewrites the damage record: the target's life is untouched.
-        CHECK(Stat(pTarget, UNITSTAT_hitpoints) <= Stat(pTarget, UNITSTAT_maxhp));
+        CHECK(Stat(pTarget, STATS_HITPOINTS) <= Stat(pTarget, STATS_MAXHP));
         CheckWorld(pUnit, pTarget);
         Uncast(pUnit, aBefore);
         tPlayer.Reset();

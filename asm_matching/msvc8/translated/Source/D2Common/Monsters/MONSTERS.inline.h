@@ -22,7 +22,7 @@ namespace D2Common { namespace Monsters { namespace MONSTERS {
 #define D2_DEFINED_INLINE_0054da60
 inline int32_t __fastcall GetMonsterClassByDifficulty(int32_t nMonstatId, int32_t nDifficulty) {
     int nDiffStep;
-    D2MonStatsTxt* pMonStatLine = nMonstatId >= 0 && nMonstatId < ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? ITEMS::Items::sgptDataTable->pTxtMonStats + nMonstatId : nullptr;
+    D2MonStatsTxt* pMonStatLine = nMonstatId >= 0 && nMonstatId < ITEMS::Items::sgptDataTable->nMonsterStats ? ITEMS::Items::sgptDataTable->ptMonsterStats + nMonstatId : nullptr;
     if (!pMonStatLine) {
       return -1;
     }
@@ -30,7 +30,7 @@ inline int32_t __fastcall GetMonsterClassByDifficulty(int32_t nMonstatId, int32_
     int32_t nClassId = (int32_t)pMonStatLine->BaseId;
     for (nDiffStep = 0; nDiffStep < nDifficulty; nDiffStep++) {
       nClassId = (int32_t)pMonStatLine->NextInClass;
-      pMonStatLine = nClassId >= 0 && nClassId < ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
+      pMonStatLine = nClassId >= 0 && nClassId < ITEMS::Items::sgptDataTable->nMonsterStats ? ITEMS::Items::sgptDataTable->ptMonsterStats + nClassId : nullptr;
       if (!pMonStatLine) {
         return nClassId;
       }

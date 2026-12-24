@@ -35,12 +35,12 @@ TEST_CASE("d2game players: quests Radament Atma's dialog accepts and rewards") {
     // NpcDeactivateCallback with Atma: broadcast prev 1, flag cleared, slot 2 unhooked.
     ScopedNpc tAtma(tPlayer, kAtma);
     REQUIRE(tAtma.Get() != nullptr);
-    pQuest->sStateFunctions.fpQuestStateHandler[2] = A2Q1::NpcDeactivateCallback;
+    pQuest->sStateFunctions.pCallback[2] = A2Q1::NpcDeactivateCallback;
     D2QuestArgStrc tDeact = MakeArg(tPlayer.pGame, 2, tPlayer.pUnit, tAtma.Get());
     A2Q1::NpcDeactivateCallback(pQuest, &tDeact);
     CHECK(pQuest->nStateFlagPrev == 1);
     CHECK(pBlock->bSpokeToAtma == 0);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[2] == nullptr);
+    CHECK(pQuest->sStateFunctions.pCallback[2] == nullptr);
 
     // NpcActivateCallback: RewardAwaits -> row 3.
     Set(pRecord, QUEST_RadamentsLair, QUESTSTATE_RewardAwaits);
@@ -51,7 +51,7 @@ TEST_CASE("d2game players: quests Radament Atma's dialog accepts and rewards") {
     // cleared, the player recorded.
     Set(pRecord, QUEST_RadamentsLair, QUESTSTATE_JustCompleted);
     pQuest->nStateFlag = 4;
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     D2QuestArgStrc tReward = MakeMessageArg(tPlayer.pGame, tPlayer.pUnit, kAtma, 0x14e);
     A2Q1::ScrollMessageCallback(pQuest, &tReward);
     CHECK(pQuest->nStateFlag == 5);
@@ -73,7 +73,7 @@ TEST_CASE("d2game players: quests Radament killed beside the player credits it a
     D2QuestDataA2Q1Strc * pBlock = pQuest->pQuestSpecificData.pA2Q1;
     ScopedNpc tBoss(tPlayer, kAtma);
     REQUIRE(tBoss.Get() != nullptr);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 3;
     // MonsterKilledCallback: state 4, the game's JustCompleted, killed, the kill room;
     // CheckRadamentKillAndReward credits a player beside it (JustCompleted, RewardAwaits, Step0x05);
@@ -107,7 +107,7 @@ TEST_CASE("d2game players: quests Radament filters, level change and journal res
     D2QuestDataStrc * pQuest = Quest(tPlayer.pGame, QUESTINT_RadamentsLair);
     D2BitBufferStrc * pRecord = Record(tPlayer);
     // ActiveFilter: Atma, introduced at state 1 -> active; other npcs never.
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 1;
     CHECK(A2Q1::ActiveFilter(pQuest, kAtma, tPlayer.pUnit, pRecord, nullptr));
     CHECK_FALSE(A2Q1::ActiveFilter(pQuest, 0x94, tPlayer.pUnit, pRecord, nullptr));
@@ -146,7 +146,7 @@ TEST_CASE("d2game players: quests Radament filters, level change and journal res
     CHECK_FALSE(Has(pRecord, QUEST_RadamentsLair, QUESTSTATE_Step0x05));
     CHECK(GameFlag(tPlayer.pGame, QUEST_RadamentsLair, QUESTSTATE_JustCompleted));
     CHECK(pQuest->nStateFlag == 0);
-    CHECK(pQuest->bIsNotIntroduction == 0);
+    CHECK(pQuest->bInThisGame == 0);
     // FinishedInPreviousGame with RewardAwaits -> reward pending.
     pQuest->nStateFlag = 1;
     Set(pRecord, QUEST_RadamentsLair, QUESTSTATE_FinishedInPreviousGame);

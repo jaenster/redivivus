@@ -145,7 +145,7 @@
 
 #ifndef RECON_FPTD_fpUIWidgetCharFilter
 #define RECON_FPTD_fpUIWidgetCharFilter
-typedef int (__fastcall *fpUIWidgetCharFilter)(::UIWidget * pWidget, D2UIMouseMsgStrc * pMsg);
+typedef int (__fastcall *fpUIWidgetCharFilter)(::UIWidget * pWidget, PARAMS * pMsg);
 #endif
 #ifndef RECON_FPTD_fpEditBoxOnEnter
 #define RECON_FPTD_fpEditBoxOnEnter
@@ -304,16 +304,16 @@ int EditBoxImplementation::GetRepeatDelta() {
     return 0;
 }
 
-int EditBoxImplementation::OnMouseDown(D2UIMouseMsgStrc * pMsg) {
+int EditBoxImplementation::OnMouseDown(PARAMS * pMsg) {
     this->bHasFocus = 1;
     return 0;
 }
 
-int EditBoxImplementation::OnMouseWheel(D2UIMouseMsgStrc * pMsg) {
+int EditBoxImplementation::OnMouseWheel(PARAMS * pMsg) {
     return 0;
 }
 
-int EditBoxImplementation::OnMouseUp(D2UIMouseMsgStrc * pMsg) {
+int EditBoxImplementation::OnMouseUp(PARAMS * pMsg) {
     if (this->bHasFocus) {
       this->nBlinkTick = 0;
       this->bHasFocus = 0;
@@ -322,7 +322,7 @@ int EditBoxImplementation::OnMouseUp(D2UIMouseMsgStrc * pMsg) {
     return 0;
 }
 
-int EditBoxImplementation::OnChar(D2UIMouseMsgStrc * pMsg) {
+int EditBoxImplementation::OnChar(PARAMS * pMsg) {
     uint32_t nLimit;
     D2TextLineStrc* pMemoryToFree;
     int32_t nWideLen;
@@ -332,18 +332,18 @@ int EditBoxImplementation::OnChar(D2UIMouseMsgStrc * pMsg) {
     int nLineCount;
     uint32_t nInsertPos;
     D2TextLineStrc* pNextWordWrapNode;
-    if (!this->bAllowKeyRepeat && pMsg->uLParam.nLParam & 0x40000000U) {
+    if (!this->bAllowKeyRepeat && pMsg->lparam.nLParam & 0x40000000U) {
       return 1;
     }
-    if (pMsg->nWParam > 0x7f) {
-      pMsg->bHandled = 1;
-      pMsg->dwResult = 0;
+    if (pMsg->wparam > 0x7f) {
+      pMsg->useresult = 1;
+      pMsg->result = 0;
       Storm::SMsgBreakHandlerChain(pMsg);
       return 1;
     }
 
     uint8_t nCharCode;
-    nCharCode = (uint8_t)pMsg->nWParam;
+    nCharCode = (uint8_t)pMsg->wparam;
     if (this->pfnCharFilter) {
       bIsValidChar = this->pfnCharFilter((::UIWidget*)this, pMsg);
       apply_char:
@@ -363,7 +363,7 @@ int EditBoxImplementation::OnChar(D2UIMouseMsgStrc * pMsg) {
           this->nCursorPos--;
         }
 
-        pMsg->dwResult = 0;
+        pMsg->result = 0;
         goto consume_char;
       }
       if (nCharCode == 0x2e) {
@@ -379,7 +379,7 @@ int EditBoxImplementation::OnChar(D2UIMouseMsgStrc * pMsg) {
           }
         }
 
-        pMsg->dwResult = 0;
+        pMsg->result = 0;
         goto consume_char;
       }
       if (bIsValidChar) {
@@ -466,22 +466,22 @@ int EditBoxImplementation::OnChar(D2UIMouseMsgStrc * pMsg) {
       this->pfnOnEnter();
     }
 
-    pMsg->dwResult = 0;
+    pMsg->result = 0;
     consume_char:
-    pMsg->bHandled = 1;
+    pMsg->useresult = 1;
     Storm::SMsgBreakHandlerChain(pMsg);
     return 1;
 }
 
-int EditBoxImplementation::OnMouseMove(D2UIMouseMsgStrc * pMsg) {
+int EditBoxImplementation::OnMouseMove(PARAMS * pMsg) {
     return 0;
 }
 
-int EditBoxImplementation::OnUpArrow(D2UIMouseMsgStrc * pMsg) {
+int EditBoxImplementation::OnUpArrow(PARAMS * pMsg) {
     return 0;
 }
 
-int EditBoxImplementation::OnDownArrow(D2UIMouseMsgStrc * pMsg) {
+int EditBoxImplementation::OnDownArrow(PARAMS * pMsg) {
     return 0;
 }
 
@@ -497,7 +497,7 @@ void EditBoxImplementation::SetKeyRepeat(BOOL bAllow) {
     this->bAllowKeyRepeat = bAllow;
 }
 
-int EditBoxImplementation::OnRightArrow(D2UIMouseMsgStrc * pMsg) {
+int EditBoxImplementation::OnRightArrow(PARAMS * pMsg) {
     if (this->nCursorPos < this->nTextLength) {
       this->nCursorPos++;
     }
@@ -505,7 +505,7 @@ int EditBoxImplementation::OnRightArrow(D2UIMouseMsgStrc * pMsg) {
     return 1;
 }
 
-int EditBoxImplementation::OnLeftArrow(D2UIMouseMsgStrc * pMsg) {
+int EditBoxImplementation::OnLeftArrow(PARAMS * pMsg) {
     if (this->nCursorPos > 0) {
       this->nCursorPos--;
     }
@@ -524,22 +524,22 @@ EditBoxWrapper::~EditBoxWrapper() {
     }
 }
 
-int EditBoxWrapper::OnMouseWheel(D2UIMouseMsgStrc * pMsg) {
+int EditBoxWrapper::OnMouseWheel(PARAMS * pMsg) {
     int nResult = this->pImplementation->OnMouseWheel(pMsg);
     return nResult;
 }
 
-int EditBoxWrapper::OnMouseDown(D2UIMouseMsgStrc * pMsg) {
+int EditBoxWrapper::OnMouseDown(PARAMS * pMsg) {
     int nResult = this->pImplementation->OnMouseDown(pMsg);
     return nResult;
 }
 
-int EditBoxWrapper::OnMouseUp(D2UIMouseMsgStrc * pMsg) {
+int EditBoxWrapper::OnMouseUp(PARAMS * pMsg) {
     int nResult = this->pImplementation->OnMouseUp(pMsg);
     return nResult;
 }
 
-int EditBoxWrapper::OnMouseMove(D2UIMouseMsgStrc * pMsg) {
+int EditBoxWrapper::OnMouseMove(PARAMS * pMsg) {
     int nResult = this->pImplementation->OnMouseMove(pMsg);
     return nResult;
 }
@@ -548,27 +548,27 @@ void EditBoxWrapper::Draw() {
     this->pImplementation->Draw();
 }
 
-int EditBoxWrapper::OnChar(D2UIMouseMsgStrc * pMsg) {
+int EditBoxWrapper::OnChar(PARAMS * pMsg) {
     int nResult = this->pImplementation->OnChar(pMsg);
     return nResult;
 }
 
-int EditBoxWrapper::OnDownArrow(D2UIMouseMsgStrc * pMsg) {
+int EditBoxWrapper::OnDownArrow(PARAMS * pMsg) {
     int nResult = this->pImplementation->OnDownArrow(pMsg);
     return nResult;
 }
 
-int EditBoxWrapper::OnUpArrow(D2UIMouseMsgStrc * pMsg) {
+int EditBoxWrapper::OnUpArrow(PARAMS * pMsg) {
     int nResult = this->pImplementation->OnUpArrow(pMsg);
     return nResult;
 }
 
-int EditBoxWrapper::OnRightArrow(D2UIMouseMsgStrc * pMsg) {
+int EditBoxWrapper::OnRightArrow(PARAMS * pMsg) {
     int nResult = this->pImplementation->OnRightArrow(pMsg);
     return nResult;
 }
 
-int EditBoxWrapper::OnLeftArrow(D2UIMouseMsgStrc * pMsg) {
+int EditBoxWrapper::OnLeftArrow(PARAMS * pMsg) {
     int nResult = this->pImplementation->OnLeftArrow(pMsg);
     return nResult;
 }

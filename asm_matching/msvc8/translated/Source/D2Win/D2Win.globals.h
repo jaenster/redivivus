@@ -53,12 +53,12 @@ extern D2FogArchiveStrc * MPQ_patch_d2;
 extern D2FogArchiveStrc * MPQ_d2exp;
 }}} // namespace D2Win::Src::D2WinArchive
 namespace D2Win { namespace Src { namespace D2WinButton {
-extern int gnFormControlCount;
+extern int deadChildrenLocked;
 }}} // namespace D2Win::Src::D2WinButton
 namespace D2Win { namespace Src { namespace D2WinMain {
 extern eD2RendererMode D2GFX_eRendererMode;
 extern D2ControlStrc * pFormsList;
-extern D2ControlStrc * pFormUnknown;
+extern D2ControlStrc * pDeadChildren;
 extern D2ControlStrc * pFormSecond;
 extern ::D2WinEditBox * pFormTextAndEditBox;
 extern D2ControlStrc * gpEscapeButton;

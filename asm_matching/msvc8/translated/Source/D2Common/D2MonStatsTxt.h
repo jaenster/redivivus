@@ -162,7 +162,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2MonStatsTxt {
     /* 0x180 */ char aSkMode[8]; // Sk1mode..Sk8mode, indexed by monster skill slot (monstats.txt loader descriptors)
     /* 0x188 */ short aSkSeq[8]; // Sk1seq..Sk8seq, indexed by monster skill slot (monstats.txt loader descriptors)
     /* 0x198 */ char aSkLvl[8]; // Sk1lvl..Sk8lvl, indexed by monster skill slot (monstats.txt loader descriptors)
-    /* 0x1A0 */ int DamageRegen;
+    /* 0x1A0 */ int nRegenRate;
     /* 0x1A4 */ uint8_t SplEndDeath;
     /* 0x1A5 */ char SplGetModeChart;
     /* 0x1A6 */ char SplEndGeneric;

@@ -8,6 +8,7 @@
 
 #include "Source/D2Common/Items/Items.h"
 #include "Source/D2Game/Quests/A1Q4.h"
+#include "Source/D2Headers/D2OriginalModes.h"
 
 using namespace D2GamePlayersQuestTest;
 using namespace d2game_quests_a1;
@@ -37,7 +38,7 @@ TEST_CASE("quests: A1Q4 Akara starts the quest, deciphers the scroll and rewards
     D2BitBufferStrc * pRecord = Record(tPlayer);
     ScopedNpc tAkara(tPlayer, kAkara);
     REQUIRE(tAkara.Get() != nullptr);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 1;
     pQuest->nStateFlagPrev = 0;
 
@@ -65,7 +66,7 @@ TEST_CASE("quests: A1Q4 Akara starts the quest, deciphers the scroll and rewards
     REQUIRE(GiveItem(tPlayer, kScrollOfInifuss) != nullptr);
     A1Q4::ScrollMessageCallback(pQuest, &t70);
     CHECK_FALSE(HasItem(tPlayer, kScrollOfInifuss));
-    D2UnitStrc * pBkd = D2Game::ITEMS::Items::Drop::HasQuestItem(tPlayer.pGame, tPlayer.pUnit, kDecipheredScroll);
+    UNIT * pBkd = D2Game::ITEMS::Items::Drop::HasQuestItem(tPlayer.pGame, tPlayer.pUnit, kDecipheredScroll);
     REQUIRE(pBkd != nullptr);
     CHECK(Block(pQuest)->sSub.nScrollItemGUID == (int32_t)UnitGetId(pBkd));
     CHECK(Block(pQuest)->sSub.bScrollDecipheredTalkPending == 1);
@@ -100,7 +101,7 @@ TEST_CASE("quests: A1Q4 Akara starts the quest, deciphers the scroll and rewards
     // ring (normal difficulty: magic, item level 7), 0x5D with alert 2, prev 0xd, state 6, the game's
     // JustCompleted, and the sequence filter opens Tools of the Trade (0 -> 1).
     D2QuestDataStrc * pTools = Quest(tPlayer.pGame, QUESTINT_ToolsOfTheTrade);
-    pTools->bIsNotIntroduction = 1;
+    pTools->bInThisGame = 1;
     pTools->nStateFlag = 0;
     Set(pRecord, QUEST_TheSearchForCain, QUESTSTATE_RewardAwaits);
     Set(pRecord, QUEST_TheSearchForCain, QUESTSTATE_JustCompleted);
@@ -109,9 +110,9 @@ TEST_CASE("quests: A1Q4 Akara starts the quest, deciphers the scroll and rewards
     CHECK(Has(pRecord, QUEST_TheSearchForCain, QUESTSTATE_Completed));
     CHECK_FALSE(Has(pRecord, QUEST_TheSearchForCain, QUESTSTATE_RewardAwaits));
     CHECK(Q::HasPlayerParticipated(pQuest, UnitGetId(tPlayer.pUnit)));
-    D2UnitStrc * pRing = D2Game::ITEMS::Items::Drop::HasQuestItem(tPlayer.pGame, tPlayer.pUnit, kRing);
+    UNIT * pRing = D2Game::ITEMS::Items::Drop::HasQuestItem(tPlayer.pGame, tPlayer.pUnit, kRing);
     REQUIRE(pRing != nullptr);
-    CHECK(D2Common::ITEMS::Items::GetItemQuality(pRing) == QUALITY_MAGIC);
+    CHECK(D2Common::ITEMS::Items::ITEMSDataGetModType(pRing) == QUALITY_MAGIC);
     CHECK(D2Common::ITEMS::Items::GetItemDataItemLevel(pRing) == 7);
     bool bAlert = false;
     for (const auto & a : QuestStatePackets(tPlayer.Drain(), 4)) {
@@ -189,7 +190,7 @@ TEST_CASE("quests: A1Q4 gossip picks the row from the lists, the record and the 
     REQUIRE(tCain.Get() != nullptr);
     REQUIRE(tCainTris.Get() != nullptr);
     const int32_t nGuid = (int32_t)UnitGetId(tPlayer.pUnit);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     auto Rows = [&](std::initializer_list<int> aRows, int nNpc) {
         std::vector<int> a;
         for (int nRow : aRows) {
@@ -309,7 +310,7 @@ TEST_CASE("quests: A1Q4 sequence filter opens the quest or hands on to Tools of 
     D2QuestDataStrc * pQuest = Quest(tPlayer.pGame, QUESTINT_TheSearchForCain);
     D2QuestDataStrc * pTools = Quest(tPlayer.pGame, QUESTINT_ToolsOfTheTrade);
     // SequenceFilter (A1Q4.cpp): state 0 and live -> state 1, true.
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 0;
     CHECK(A1Q4::SequenceFilter(pQuest));
     CHECK(pQuest->nStateFlag == 1);
@@ -321,12 +322,12 @@ TEST_CASE("quests: A1Q4 sequence filter opens the quest or hands on to Tools of 
     // of the Trade at state 0 opens (-> 1) and its filter's true comes back.
     CHECK(pQuest->nSequenceQuestId == 3);
     pQuest->nStateFlag = 6;
-    pTools->bIsNotIntroduction = 1;
+    pTools->bInThisGame = 1;
     pTools->nStateFlag = 0;
     CHECK(A1Q4::SequenceFilter(pQuest));
     CHECK(pTools->nStateFlag == 1);
     // Closed for the game, Tools in progress: Tools's filter answers true and leaves it.
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     pQuest->nStateFlag = 2;
     pTools->nStateFlag = 2;
     CHECK(A1Q4::SequenceFilter(pQuest));
@@ -431,13 +432,13 @@ TEST_CASE("quests: A1Q4 dropping the last scroll puts the quest back to the ston
     D2QuestDataStrc * pQuest = Quest(tPlayer.pGame, QUESTINT_TheSearchForCain);
     D2BitBufferStrc * pRecord = Record(tPlayer);
     D2QuestDataA1Q4Strc * pBlock = Block(pQuest);
-    D2UnitStrc * pScroll = GiveItem(tPlayer, kScrollOfInifuss);
+    UNIT * pScroll = GiveItem(tPlayer, kScrollOfInifuss);
     REQUIRE(pScroll != nullptr);
     ScopedUnit tTree(tPlayer, 30);  // Inifuss (objects.txt 30)
     REQUIRE(tTree.Get() != nullptr);
 
     // PlayerDroppedWithQuestItemCallback (event 9): a closed quest ignores it.
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     pBlock->sSub.nRewardRetryCount = 1;
     D2QuestArgStrc tArg = MakeArg(tPlayer.pGame, 9, tPlayer.pUnit, pScroll);
     A1Q4::PlayerDroppedWithQuestItemCallback(pQuest, &tArg);
@@ -446,18 +447,18 @@ TEST_CASE("quests: A1Q4 dropping the last scroll puts the quest back to the ston
     // Live at state 4, the tree operated and the last scroll gone: the count drops to 0, state 3,
     // DeactivateCairnStones puts the tree back to mode 0, broadcasts prev 1, clears the stones GUID
     // and syncs Step0x03.
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 4;
     pBlock->sSub.bTreeObjectSaved = 1;
     pBlock->sSub.nTreeObjectGUID = (int32_t)tTree.Guid();
     pBlock->sSub.nStonesUnitGUID = 1;
-    D2Common::Units::ChangeAnimMode(tTree.Get(), 1);
+    D2Common::Units::ChangeAnimMode(tTree.Get(), OBJECT_MODE_OPERATING);
     A1Q4::PlayerDroppedWithQuestItemCallback(pQuest, &tArg);
     CHECK(pBlock->sSub.nRewardRetryCount == 0);
     CHECK(pQuest->nStateFlag == 3);
     CHECK(pQuest->nStateFlagPrev == 1);
     CHECK(pBlock->sSub.nStonesUnitGUID == 0);
-    CHECK(tTree.Get()->eAnimMode.eObjectMode == 0);
+    CHECK(tTree.Get()->eAnimMode.eObjectMode == OBJECT_MODE_NEUTRAL);
     CHECK(Has(pRecord, QUEST_TheSearchForCain, QUESTSTATE_Step0x03));
 
     // CallbackUnknown1 (event 6) without the tree: state 3, prev 1, stones GUID cleared.
@@ -598,7 +599,7 @@ TEST_CASE("quests: A1Q4 small accessors of the quest block") {
     pBlock->sSub.bCainTownPortalClosing = 0;
     pBlock->nPortalX = 111;
     pBlock->nPortalY = 222;
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     CHECK(A1Q4::GetCainPortalCoordinates(tPlayer.pGame, tPlayer.pUnit, aCoords) == 0);
     *((uint8_t *)&pBlock->sSub.dwCainPortalSpawnFlags + 2) = 1;
     CHECK(A1Q4::GetCainPortalCoordinates(tPlayer.pGame, tPlayer.pUnit, aCoords) == 1);

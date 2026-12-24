@@ -70,7 +70,7 @@
         "IsMouseOnUpButton"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "SpinnerImplementation",
         "uint32_t"
       ],
@@ -100,7 +100,7 @@
         "IsMouseOnDownButton"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "SpinnerImplementation",
         "uint32_t"
       ],
@@ -181,7 +181,7 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "SpinnerImplementation"
       ],
       "dh": "959da839",
@@ -211,7 +211,7 @@
         "GetTickCount"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "SpinnerImplementation",
         "int32_t",
         "uint32_t"
@@ -242,7 +242,7 @@
         "OnMouseUp"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "SpinnerImplementation"
       ],
       "dh": "62abd061",
@@ -271,7 +271,7 @@
         "OnChar"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "SpinnerImplementation"
       ],
       "dh": "b7ee494e",
@@ -300,7 +300,7 @@
         "OnMouseMove"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "SpinnerImplementation"
       ],
       "dh": "855fe035",
@@ -329,7 +329,7 @@
         "OnUpArrow"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "SpinnerImplementation"
       ],
       "dh": "1e6de8ec",
@@ -358,7 +358,7 @@
         "OnDownArrow"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "SpinnerImplementation"
       ],
       "dh": "33ff2ea7",
@@ -387,7 +387,7 @@
         "OnRightArrow"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "SpinnerImplementation"
       ],
       "dh": "e628cdc5",
@@ -416,7 +416,7 @@
         "OnLeftArrow"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
+        "PARAMS",
         "SpinnerImplementation"
       ],
       "dh": "f52cd72a",

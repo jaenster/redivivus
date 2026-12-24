@@ -4,6 +4,7 @@
 #include "Source/Fog/Fog.h"
 #include "Source/Bnclient/Bnclient.globals.h"
 #include "Source/D2Headers/d2_platform.h"
+#include "Source/D2Headers/D2OriginalLimits.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -43,8 +44,8 @@ void __stdcall Shutdown() {
 // 1.14d mac: 00055848
 int __fastcall EnqueueBytes(int32_t nEventType, char * pBytes, uint32_t nSize) {
     ::BnMessQueue* pNewMessage = D2_NEW_AT(::BnMessQueue, ".\\BnMessQueue.cpp", 0x37);
-    if (nSize > 0x120) {
-      nSize = 0x120;
+    if (nSize > MAX_QMESSAGE) {
+      nSize = MAX_QMESSAGE;
     }
     if (nSize) {
       memcpy(pNewMessage->bBuffer, pBytes, nSize);
@@ -55,7 +56,7 @@ int __fastcall EnqueueBytes(int32_t nEventType, char * pBytes, uint32_t nSize) {
     pNewMessage->nDataSize = nSize;
     pNewMessage->nZero = nEventType;
     pNewMessage->pNext = 0;
-    if (nSize > 0x120) {
+    if (nSize > MAX_QMESSAGE) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x44);
       exit(-1);
     }
@@ -80,7 +81,7 @@ BOOL __fastcall EnqueueString(int32_t nEventType, char * szMessage) {
     pNewMessage->nDataSize = (uint32_t)nDataSize;
     pNewMessage->nZero = nEventType;
     pNewMessage->pNext = 0;
-    if (nDataSize > 0x120) {
+    if (nDataSize > MAX_QMESSAGE) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x62);
       exit(-1);
     }

@@ -182,26 +182,26 @@ static int sAllocNode(GlFloorCacheStrc * pCache) {
       return 0;
     }
 
-    GlFloorCacheNodeStrc* pNode = PopFreeHead(pCache);
-    if (pNode) {
+    GlFloorCacheNodeStrc* tTempItem = PopFreeHead(pCache);
+    if (tTempItem) {
       if (!pCache->pActiveHead) {
         pCache->nUsedCount++;
-        pCache->pActiveHead = pNode;
-        pCache->pActiveTail = pNode;
-        return pNode->nIndex + 1;
+        pCache->pActiveHead = tTempItem;
+        pCache->pActiveTail = tTempItem;
+        return tTempItem->nIndex + 1;
       }
     }
 
-    if (!pNode) {
+    if (!tTempItem) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9f);
       exit(-1);
     }
 
-    pCache->pActiveTail->pNext = pNode;
-    pNode->pPrev = pCache->pActiveTail;
+    pCache->pActiveTail->pNext = tTempItem;
+    tTempItem->pPrev = pCache->pActiveTail;
     pCache->nUsedCount++;
-    pCache->pActiveTail = pNode;
-    return pNode->nIndex + 1;
+    pCache->pActiveTail = tTempItem;
+    return tTempItem->nIndex + 1;
 }
 
 // Promotes a floor cache node to most-recently-used position (active list tail).
@@ -229,7 +229,7 @@ void __fastcall PromoteNodeToMRU(GlFloorCacheStrc * pCache, int nNodeIndex1Based
 }
 
 // Evicts the least recently used floor-tile node: unlinks the head of the active list (pActiveHead,
-// clearing pActiveTail when it empties), clears the node's tile's nTextureCacheIndex (word [pTile+0x42])
+// clearing pActiveTail when it empties), clears the node's tile's sCacheIndex (word [pTile+0x42])
 // and detaches the tile, then appends the node to the free list and decrements nUsedCount. Halts on line
 // 0xd3 if pTile is null.
 // Provenance: 1.14d asm 0050f6d0 (MOV word [EDX+0x42] through node+8 at 0050f71d).
@@ -238,24 +238,24 @@ void __fastcall EvictLRU(GlFloorCacheStrc * pCache) {
       return;
     }
 
-    GlFloorCacheNodeStrc* pEvictNode = PopActiveHead(pCache);
+    GlFloorCacheNodeStrc* tTempItem = PopActiveHead(pCache);
 
-    if (pEvictNode) {
-      if (!pEvictNode->pTile) {
+    if (tTempItem) {
+      if (!tTempItem->pTile) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd3);
         exit(-1);
       }
 
-      pEvictNode->pTile->nTextureCacheIndex = 0;
-      pEvictNode->pTile = 0;
-      AppendNodeToFreeTail(pCache, pEvictNode);
+      tTempItem->pTile->sCacheIndex = 0;
+      tTempItem->pTile = 0;
+      AppendNodeToFreeTail(pCache, tTempItem);
     }
 
     pCache->nUsedCount--;
 }
 
 // Removes the floor-cache node at nNodeIndex from the active list (RemoveNodeByIndex), clears the
-// node's tile's nTextureCacheIndex (word [pTile+0x42]) and detaches the tile, then appends the node to
+// node's tile's sCacheIndex (word [pTile+0x42]) and detaches the tile, then appends the node to
 // the free list and decrements nUsedCount. Halts on line 0xf1 if pTile is null.
 // Provenance: 1.14d asm 0050f750 (same tile-clear sequence as EvictLRU).
 void __fastcall InvalidateByIndex(GlFloorCacheStrc * pCache, int nNodeIndex) {
@@ -263,16 +263,16 @@ void __fastcall InvalidateByIndex(GlFloorCacheStrc * pCache, int nNodeIndex) {
       return;
     }
 
-    GlFloorCacheNodeStrc* pNode = RemoveNodeByIndex(pCache, nNodeIndex);
-    if (pNode) {
-      if (!pNode->pTile) {
+    GlFloorCacheNodeStrc* tTempItem = RemoveNodeByIndex(pCache, nNodeIndex);
+    if (tTempItem) {
+      if (!tTempItem->pTile) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf1);
         exit(-1);
       }
 
-      pNode->pTile->nTextureCacheIndex = 0;
-      pNode->pTile = 0;
-      AppendNodeToFreeTail(pCache, pNode);
+      tTempItem->pTile->sCacheIndex = 0;
+      tTempItem->pTile = 0;
+      AppendNodeToFreeTail(pCache, tTempItem);
     }
 
     pCache->nUsedCount--;

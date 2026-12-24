@@ -16,7 +16,7 @@ namespace D2Common { namespace ITEMS { namespace ItemMods {
 
 // Roll for sApplyRandomStatValue's maximized path (0065c5e0). The bounds are
 // swapped when reversed. Items of version 1 and later include the upper bound.
-static inline int32_t RollPropertyValueInline(D2UnitStrc * pItem, int32_t nMin, int32_t nMax) {
+static inline int32_t RollPropertyValueInline(UNIT * pItem, int32_t nMin, int32_t nMax) {
     if (nMax == nMin) {
       return nMin;
     }

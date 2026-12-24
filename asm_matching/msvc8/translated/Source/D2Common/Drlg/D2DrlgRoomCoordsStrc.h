@@ -18,10 +18,10 @@
 #ifndef D2_DEFINED_D2DrlgRoomCoordsStrc
 #define D2_DEFINED_D2DrlgRoomCoordsStrc
 struct D2DrlgRoomCoordsStrc {
-    /* 0x00 */ int dwXStart;
-    /* 0x04 */ int dwYStart;
-    /* 0x08 */ int dwXSize;
-    /* 0x0C */ int dwYSize;
+    /* 0x00 */ int nBackCornerGameX;
+    /* 0x04 */ int nBackCornerGameY;
+    /* 0x08 */ int nSizeGameX;
+    /* 0x0C */ int nSizeGameY;
     /* 0x10 */ RECT sTileRect;
 };
 

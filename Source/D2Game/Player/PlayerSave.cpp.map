@@ -23,7 +23,7 @@
       ],
       "usedTypes": [
         "D2ItemGenContextStrc",
-        "D2UnitStrc",
+        "UNIT",
         "D2UnknownItemRelatedStruct",
         "SGAMEDATA"
       ],
@@ -56,8 +56,8 @@
         "GetItemsTxtWidthAndHeight",
         "SetXForStaticUnit",
         "SetYForStaticUnit",
-        "GetYPosFromDynamicPathUnit",
-        "GetXPosFromDynamicPathUnit",
+        "UnitGetGameY",
+        "UnitGetGameX",
         "ItemToInventory",
         "EquipItemToBodyLoc",
         "TryPlaceInBelt",
@@ -67,8 +67,8 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
-        "D2UnitStrc *",
+        "UNIT",
+        "UNIT *",
         "D2UnknownItemRelatedStruct",
         "SGAMEDATA",
         "int32_t",
@@ -111,8 +111,8 @@
       "calledFunctions": [
         "PlrSaveRestoreItemToUnit",
         "ChangeAnimMode",
-        "GetYPosFromDynamicPathUnit",
-        "GetXPosFromDynamicPathUnit",
+        "UnitGetGameY",
+        "UnitGetGameX",
         "ItemToInventory",
         "GetBodyLocation",
         "EquipItemToBodyLoc",
@@ -123,10 +123,10 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
-        "D2UnitStrc *",
+        "UNIT",
+        "UNIT *",
         "SGAMEDATA",
-        "eD2BodyLoc",
+        "EINVBODYLOC",
         "eD2ItemAnimMode",
         "int32_t"
       ],
@@ -166,12 +166,12 @@
         "ChangeAnimMode",
         "SetXForStaticUnit",
         "SetYForStaticUnit",
-        "GetYPosFromDynamicPathUnit",
-        "GetXPosFromDynamicPathUnit",
+        "UnitGetGameY",
+        "UnitGetGameX",
         "ItemToInventory",
         "GetBodyLocation",
         "GetItemAtBodyLoc",
-        "PutItemInInventory",
+        "INVENTORYAddItem",
         "SetBodyLoc",
         "SetItemDataPage",
         "EditItemDataD2ItemCmd",
@@ -182,11 +182,11 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
-        "D2UnitStrc *",
+        "UNIT",
+        "UNIT *",
         "D2UnknownItemRelatedStruct",
         "SGAMEDATA",
-        "eD2BodyLoc",
+        "EINVBODYLOC",
         "eD2ItemAnimMode",
         "int32_t",
         "uint32_t"
@@ -233,7 +233,7 @@
         "ItemToInventory",
         "GetBodyLocation",
         "GetItemAtBodyLoc",
-        "PutItemInInventory",
+        "INVENTORYAddItem",
         "SetBodyLoc",
         "SetItemDataPage",
         "EditItemDataD2ItemCmd",
@@ -244,11 +244,11 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
-        "eD2BodyLoc",
+        "EINVBODYLOC",
         "eD2ItemAnimMode",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -291,7 +291,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -350,7 +350,7 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint16_t"
       ],
       "dh": "f251984c",
@@ -388,9 +388,9 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
-        "eD2BodyLoc",
+        "EINVBODYLOC",
         "int16_t",
         "int32_t",
         "uint16_t",
@@ -448,7 +448,7 @@
         "SaveSerializeInventoryItems"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -508,9 +508,9 @@
       ],
       "usedTypes": [
         "D2CorpseStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint16_t",
         "uint32_t"
@@ -555,7 +555,7 @@
       ],
       "usedTypes": [
         "D2SaveFileHeaderStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -696,7 +696,7 @@
         "SaveToFileBnet",
         "__security_check_cookie",
         "CreateSaveFile",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "GetSaveChecksum",
         "CalcChecksum",
         "GetSaveGame",
@@ -710,7 +710,7 @@
       ],
       "usedTypes": [
         "D2SaveFileHeaderStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t",
@@ -774,7 +774,7 @@
         "LogFileWriteStringToFile"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "FILE",
         "SGAMEDATA",
         "uint32_t",
@@ -828,9 +828,9 @@
         "__security_check_cookie"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SaveFileHeaderStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t",
@@ -873,16 +873,16 @@
         "SaveGameAllGameTypes",
         "__security_check_cookie",
         "GetInteractInfo",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "GetAccountName",
         "GetClientContainer",
         "GetRealm"
       ],
       "usedTypes": [
-        "D2ClientStrc",
-        "D2UnitStrc",
+        "SCLIENT",
+        "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "uint32_t"
       ],
       "dh": "1380d370",
@@ -926,9 +926,9 @@
         "GetPlayerData"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "df8c38f6",
@@ -974,11 +974,11 @@
       ],
       "usedTypes": [
         "D2CharStatsTxt",
-        "D2ClientStrc",
+        "SCLIENT",
         "D2SkillStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
-        "D2UnitStrc *",
+        "UNIT",
+        "UNIT *",
         "SGAMEDATA",
         "uint32_t",
         "uint8_t"
@@ -1030,10 +1030,10 @@
         "SetGotkeyInfo"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2OldSaveHeaderStrc",
-        "D2UnitStrc",
-        "D2UnitStrc *",
+        "UNIT",
+        "UNIT *",
         "SGAMEDATA",
         "eD2ArenaFlags",
         "uint16_t",
@@ -1106,7 +1106,7 @@
       "usedTypes": [
         "D2SaveFileQuestsStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "char[96]",
         "uint32_t"
       ],
@@ -1149,7 +1149,7 @@
         "D2SaveFileWaypointsStrc",
         "D2SaveWaypointListStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "D2WaypointStrc *",
         "int16_t",
         "uint32_t"
@@ -1193,7 +1193,7 @@
       "usedTypes": [
         "D2SaveFileNpcStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t",
         "uint8_t[8]"
       ],
@@ -1242,12 +1242,12 @@
         "OldSaveGameLoadingPart5",
         "SetUnitStat",
         "IsArenaLevel",
-        "GetMaxLifeFromUnit",
+        "StatsGetCurrentMaxHP",
         "GetMaxManaFromUnit",
         "GetMaxStaminaFromUnit"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2UnitStat",
         "int32_t",
@@ -1297,7 +1297,7 @@
         "SetSkill"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "uint8_t"
       ],
@@ -1337,8 +1337,8 @@
         "UpdatePassivesAndPets"
       ],
       "usedTypes": [
-        "D2ClientStrc",
-        "D2UnitStrc",
+        "SCLIENT",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t",
@@ -1438,7 +1438,7 @@
       "usedTypes": [
         "D2GfxDataStrc",
         "D2ItemDupeCacheEntryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint16_t",
@@ -1495,14 +1495,14 @@
         "PlrSaveRestoreItemToUnit",
         "sPlrSaveRestoreItemToBodyLoc",
         "FreeServerUnit",
-        "GetItemDataD2ItemFlag",
+        "ITEMSDataGetFlags",
         "CalcRunewordByItem",
         "RemoveItemFromCurrentLocation"
       ],
       "usedTypes": [
         "D2RuneTableStrc",
         "D2UnitDataItemDetailsStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2ItemFlag",
         "int32_t",
@@ -1557,7 +1557,7 @@
         "PlrSaveLoadItemListFromStream"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t"
@@ -1607,7 +1607,7 @@
       "calledFunctions": [
         "sOldSaveGameLoadingPart7Part1",
         "CreateUnit",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SetClient",
         "GetCharName",
         "SetNameInPlayerData",
@@ -1620,7 +1620,7 @@
         "SendCorpseAssignSender"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "_oldSaveGameLoadingPart7_part1_Slotm",
         "int32_t",
@@ -1670,7 +1670,7 @@
         "sOldSaveGameLoadingPart7Part1"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint16_t",
@@ -1830,13 +1830,13 @@
         "PlrSaveDispatchItemLoadByFormat",
         "RecalcAndRefreshInventory",
         "OnInventoryRefreshed",
-        "GetMaxLifeFromUnit",
+        "StatsGetCurrentMaxHP",
         "SendMercPackets"
       ],
       "usedTypes": [
         "D2HirelingTxt",
         "D2PetDataStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t",
@@ -1883,14 +1883,14 @@
       "namespace": "D2Game::PLAYER::PlayerSave",
       "calledFunctions": [
         "OldSaveGameLoadingPart9",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SetGotkeyInfo",
         "SetShiftLeftSkillData",
         "SetShiftRightSkillData"
       ],
       "usedTypes": [
-        "D2ClientStrc",
-        "D2UnitStrc",
+        "SCLIENT",
+        "UNIT",
         "eD2Skills",
         "uint32_t",
         "uint8_t"
@@ -1951,12 +1951,12 @@
         "SendWeaponSwitch"
       ],
       "usedTypes": [
-        "D2ClientStrc",
-        "D2RoomStrc",
+        "SCLIENT",
+        "ROOM",
         "D2SaveFileHeaderStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
-        "D2UnitStrc *",
+        "UNIT",
+        "UNIT *",
         "SGAMEDATA",
         "eD2Skills",
         "int32_t",
@@ -2015,10 +2015,10 @@
         "LoadModernFormat"
       ],
       "usedTypes": [
-        "D2ClientStrc",
-        "D2RoomStrc",
+        "SCLIENT",
+        "ROOM",
         "D2SaveFileHeaderStrc",
-        "D2UnitStrc *",
+        "UNIT *",
         "SGAMEDATA",
         "int32_t",
         "uint32_t"
@@ -2080,10 +2080,10 @@
         "__security_check_cookie"
       ],
       "usedTypes": [
-        "D2ClientStrc",
-        "D2RoomStrc",
-        "D2UnitStrc",
-        "D2UnitStrc *",
+        "SCLIENT",
+        "ROOM",
+        "UNIT",
+        "UNIT *",
         "FILE",
         "SGAMEDATA",
         "int32_t",
@@ -2138,10 +2138,10 @@
         "OnPlayerJoinGame"
       ],
       "usedTypes": [
-        "D2ClientStrc",
-        "D2RoomStrc",
-        "D2UnitStrc",
-        "D2UnitStrc *",
+        "SCLIENT",
+        "ROOM",
+        "UNIT",
+        "UNIT *",
         "SGAMEDATA",
         "int32_t",
         "uint32_t"
@@ -2201,10 +2201,10 @@
         "OnPlayerJoinGame"
       ],
       "usedTypes": [
-        "D2ClientStrc",
-        "D2RoomStrc",
+        "SCLIENT",
+        "ROOM",
         "D2SaveFileHeaderStrc",
-        "D2UnitStrc *",
+        "UNIT *",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -2254,9 +2254,9 @@
         "UpdatePassivesAndPets"
       ],
       "usedTypes": [
-        "D2ClientStrc",
-        "D2RoomStrc",
-        "D2UnitStrc *",
+        "SCLIENT",
+        "ROOM",
+        "UNIT *",
         "SGAMEDATA",
         "uint32_t"
       ],
@@ -2311,7 +2311,7 @@
         "SaveGameAllGameTypes"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "2d270040",

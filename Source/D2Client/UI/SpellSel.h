@@ -17,8 +17,8 @@
 // Forward declarations
 struct D2SkillStrc;
 struct D2SkillsTxt;
-struct D2UIMouseMsgStrc;
-struct D2UnitStrc;
+struct PARAMS;
+struct UNIT;
 struct DC6;
 typedef uint32_t GLOBALPALLETE;
 typedef uint32_t eD2Skills;
@@ -28,7 +28,7 @@ typedef uint32_t eD2Skills;
 #define D2_DEFINED_D2ClassIconWithNameStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2ClassIconWithNameStrc {
     /* 0x00 */ struct DC6 * pD2Archive;
-    /* 0x04 */ char szSpelliconPath[30];
+    /* 0x04 */ char pszFileName[30];
 }; D2_PACKED_END
 
 #endif // D2_DEFINED_D2ClassIconWithNameStrc
@@ -60,24 +60,24 @@ void __stdcall Init();
 void __stdcall Shutdown();
 struct DC6 * __fastcall ArchiveLoadSpellsClassSkillicon(short * pSkillId);
 void __fastcall SetMouseHandFlag(BOOL bLeftHand);
-int32_t __fastcall GetSkillPalette(struct D2UnitStrc * pUnit, struct D2SkillStrc * pSkill);
+int32_t __fastcall GetSkillPalette(struct UNIT * pUnit, struct D2SkillStrc * pSkill);
 void __fastcall DrawSkillTooltip(short * pSkillId, int32_t bShowExpanded, int32_t nSkillDescId, int32_t nStatId, int32_t nIconX, int32_t nIconY);
 void __fastcall DrawKeyBindingText(int32_t nCmdIndex, int32_t nX, int32_t nY, int32_t dwColor);
 void __thiscall DrawSkillLevel(int32_t pThis, int32_t nScreenX, int32_t nIconY);
 void __fastcall DrawSkillIconWithQuantity(struct DC6 * pDC6, short * pSkillId, int32_t nSkillId, int32_t nQuantity, GLOBALPALLETE nGlobalPaletteShift, int32_t nSkillIdSlot, int32_t nIconX, int32_t bIsLeftHand);
 void __fastcall DrawSkillIcon(short * pSkillId, int32_t nSlotIndex, int32_t nSkillId, GLOBALPALLETE nGlobalPaletteShift, int32_t nIconX, int32_t nIconY, int32_t bIsLeftHand);
-int __fastcall FindChargedSkill1(struct D2UnitStrc * pUnit, int32_t nTargetSkillId);
-int __fastcall FindChargedSkill2(struct D2UnitStrc * pUnit, int32_t nTargetSkillId);
-int __fastcall FindChargedSkill3(struct D2UnitStrc * pUnit, int32_t nTargetSkillId);
-int __fastcall FindChargedSkill4(struct D2UnitStrc * pUnit, int32_t nTargetSkillId);
-void __stdcall InputSpellSelectClick(struct D2UIMouseMsgStrc * pMsg);
+int __fastcall FindChargedSkill1(struct UNIT * pUnit, int32_t nTargetSkillId);
+int __fastcall FindChargedSkill2(struct UNIT * pUnit, int32_t nTargetSkillId);
+int __fastcall FindChargedSkill3(struct UNIT * pUnit, int32_t nTargetSkillId);
+int __fastcall FindChargedSkill4(struct UNIT * pUnit, int32_t nTargetSkillId);
+void __stdcall InputSpellSelectClick(struct PARAMS * pMsg);
 void __stdcall ClearChargedSkillBindings();
 void __fastcall HandleSkillSelection(int32_t nSlotIndex);
 void __fastcall ActivateSkillSlot(int32_t nSlot);
 void __fastcall SetSkillSlot(int32_t nSlotIndex, int32_t nSkillId, int32_t nRightHandBinding, int32_t nOwnerGUID);
 void __stdcall AutoBindNonChargedSkills();
 void __fastcall DrawSkillRequirementTooltip(short * pwSkillId, int32_t bMouseOverIn, uint32_t nChargeCount, int32_t nScreenX, int32_t nBoxBottomY);
-void __fastcall DrawSkillGrid(struct D2UnitStrc * pUnit, int32_t nGridStartX, BOOL bWeaponSwap, BOOL bShowTooltips, BOOL bChargedOnly);
+void __fastcall DrawSkillGrid(struct UNIT * pUnit, int32_t nGridStartX, BOOL bWeaponSwap, BOOL bShowTooltips, BOOL bChargedOnly);
 void DrawLeftSkillGrid();
 void __fastcall DrawRightSkillGrid(BOOL bChargedOnly);
 void __stdcall DrawLeftSkillGridWithTooltips();
@@ -96,8 +96,8 @@ void __stdcall DrawTabHighlight(int32_t nCurrentTab);
 void __stdcall SkilltreeDrawBackground();
 void __stdcall SkilltreeDrawSkillTree();
 int IsSpellSelThrottleElapsed();
-void __stdcall InputSkillTreeLeftClick(struct D2UIMouseMsgStrc * pMsg);
-void __stdcall ClickOnScreenSkillWindow(struct D2UIMouseMsgStrc * pMsg);
+void __stdcall InputSkillTreeLeftClick(struct PARAMS * pMsg);
+void __stdcall ClickOnScreenSkillWindow(struct PARAMS * pMsg);
 void __stdcall SkilltreeFreeResources();
 void __stdcall DrawSkillSkillsWithAvailableSkills();
 void __stdcall SkilltreeDrawAllSkillNodes();

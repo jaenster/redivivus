@@ -66,7 +66,7 @@
       ],
       "usedTypes": [
         "D2ItemInventoryNodeStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "c1807db2",
       "paramStorage": [
@@ -91,8 +91,8 @@
       ],
       "usedTypes": [
         "D2UnitDataItemStrc",
-        "D2UnitStrc",
-        "D2UnitStrc *"
+        "UNIT",
+        "UNIT *"
       ],
       "dh": "6ede7056",
       "paramStorage": [
@@ -121,7 +121,7 @@
       ],
       "usedTypes": [
         "D2InventoryGridInfoStrc",
-        "D2UnitStrc *",
+        "UNIT *",
         "int32_t",
         "uint8_t"
       ],
@@ -164,8 +164,8 @@
       ],
       "usedTypes": [
         "D2InventoryGridInfoStrc",
-        "D2UnitStrc",
-        "D2UnitStrc *",
+        "UNIT",
+        "UNIT *",
         "int32_t",
         "uint8_t"
       ],
@@ -209,15 +209,15 @@
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
         "sRemoveItemFromGrid",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "GetItemsTxtWidthAndHeight"
       ],
       "usedTypes": [
         "D2InventoryGridInfoStrc",
         "D2UnitDataItemStrc",
-        "D2UnitStrc",
-        "D2UnitStrc *",
+        "UNIT",
+        "UNIT *",
         "int32_t",
         "uint8_t"
       ],
@@ -251,7 +251,7 @@
         "IsUnitItem"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "e6ceab78",
       "paramStorage": [
@@ -282,7 +282,7 @@
         "D2InventoryStrc",
         "D2ItemInventoryNodeStrc",
         "D2UnitDataItemStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2InventoryGrid"
       ],
       "dh": "847b3785",
@@ -311,7 +311,7 @@
       "usedTypes": [
         "D2InventoryStrc",
         "D2PoolManagerStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "ec4fe2fc",
       "paramStorage": [
@@ -345,7 +345,7 @@
         "D2InventoryGridStrc",
         "D2InventoryStrc",
         "D2InventoryToBeUpdatedStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "265589ea",
       "paramStorage": [
@@ -356,7 +356,7 @@
       ]
     },
     {
-      "name": "CheckDoItemBelongToInventory",
+      "name": "INVENTORYHasItemTest",
       "address": "0063ad50",
       "lines": [
         {
@@ -366,12 +366,12 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "CheckDoItemBelongToInventory"
+        "INVENTORYHasItemTest"
       ],
       "usedTypes": [
         "D2InventoryStrc",
         "D2ItemInventoryNodeStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "83081cb0",
       "paramStorage": [
@@ -397,12 +397,12 @@
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
         "RemoveItem",
-        "CheckDoItemBelongToInventory",
+        "INVENTORYHasItemTest",
         "RemoveItemFromInventory"
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "739494d1",
       "paramStorage": [
@@ -436,7 +436,7 @@
         "D2InventoryGridInfoStrc",
         "D2InventorySizesStrc",
         "D2InventoryStrc",
-        "D2UnitStrc *",
+        "UNIT *",
         "int32_t",
         "uint8_t"
       ],
@@ -472,7 +472,7 @@
       "usedTypes": [
         "D2InventoryStrc",
         "D2UnitDataItemStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "2643b5b3",
       "paramStorage": [
@@ -503,7 +503,7 @@
         "D2InventoryGridInfoStrc",
         "D2InventoryStrc",
         "D2UnitDataItemStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "696e2412",
       "paramStorage": [
@@ -556,9 +556,9 @@
         "D2InventorySizesStrc",
         "D2InventoryStrc",
         "D2ItemInventoryNodeStrc",
-        "D2RoomStrc",
-        "D2UnitStrc",
-        "eD2UnitType",
+        "ROOM",
+        "UNIT",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -592,7 +592,7 @@
       ]
     },
     {
-      "name": "PutItemInInventory",
+      "name": "INVENTORYAddItem",
       "address": "0063b210",
       "lines": [
         {
@@ -602,7 +602,7 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "PutItemInInventory",
+        "INVENTORYAddItem",
         "sGetItemInventoryNode",
         "RemoveItemFromInventory",
         "SetXForStaticUnit",
@@ -612,7 +612,7 @@
       "usedTypes": [
         "D2InventoryStrc",
         "D2ItemInventoryNodeStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "1cd08d71",
       "paramStorage": [
@@ -645,7 +645,7 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "17cb4801",
       "paramStorage": [
@@ -670,7 +670,7 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "5370b393",
       "paramStorage": [
@@ -743,7 +743,7 @@
       ],
       "usedTypes": [
         "D2InventoryGridInfoStrc",
-        "D2UnitStrc *",
+        "UNIT *",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -972,7 +972,7 @@
       ],
       "usedTypes": [
         "D2InventoryGridInfoStrc",
-        "D2UnitStrc *",
+        "UNIT *",
         "uint32_t",
         "uint8_t"
       ],
@@ -1174,7 +1174,7 @@
         "D2GridScreenCoordinates",
         "D2InventoryGridInfoStrc",
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint8_t"
       ],
@@ -1223,7 +1223,7 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -1279,8 +1279,8 @@
         "D2GridScreenCoordinates",
         "D2InventoryGridInfoStrc",
         "D2InventoryStrc",
-        "D2UnitStrc",
-        "D2UnitStrc *",
+        "UNIT",
+        "UNIT *",
         "int32_t",
         "uint8_t"
       ],
@@ -1341,8 +1341,8 @@
         "D2InventoryGridInfoStrc",
         "D2InventoryStrc",
         "D2ItemsTxt",
-        "D2UnitStrc",
-        "D2UnitStrc *",
+        "UNIT",
+        "UNIT *",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -1432,7 +1432,7 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint8_t"
       ],
@@ -1562,14 +1562,14 @@
         "GetUnitAndXAndY",
         "GetGridDimensions",
         "sReinitializeInventoryGrid",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit"
+        "UnitGetGameX",
+        "UnitGetGameY"
       ],
       "usedTypes": [
         "D2GridScreenCoordinates",
         "D2InventoryGridInfoStrc",
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint8_t"
       ],
@@ -1621,7 +1621,7 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "b256dcd1",
@@ -1658,7 +1658,7 @@
         "D2InventoryGridInfoStrc",
         "D2InventoryGridStrc",
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "031897a1",
@@ -1720,7 +1720,7 @@
       "usedTypes": [
         "D2InventoryGridInfoStrc",
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "5f125676",
@@ -1753,7 +1753,7 @@
       "usedTypes": [
         "D2InventoryGridInfoStrc",
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "79108c22",
@@ -1782,7 +1782,7 @@
       "usedTypes": [
         "D2InventoryGridInfoStrc",
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "9ce4dbac",
@@ -1813,7 +1813,7 @@
       "usedTypes": [
         "D2InventoryGridInfoStrc",
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int16_t",
         "uint32_t",
         "uint8_t"
@@ -1831,7 +1831,7 @@
       ]
     },
     {
-      "name": "IsItemLocationValid",
+      "name": "INVENTORYGetItemBodyLocation",
       "address": "0063c110",
       "lines": [
         {
@@ -1841,12 +1841,12 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "IsItemLocationValid",
-        "GetXPosFromDynamicPathUnit"
+        "INVENTORYGetItemBodyLocation",
+        "UnitGetGameX"
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "ed759708",
@@ -1873,11 +1873,11 @@
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
         "GetItemXPosition",
-        "GetXPosFromDynamicPathUnit"
+        "UnitGetGameX"
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "1de0b0ba",
@@ -1909,7 +1909,7 @@
       "usedTypes": [
         "D2InventoryStrc",
         "D2ItemInventoryNodeStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "1785f0ad",
       "paramStorage": [
@@ -1938,7 +1938,7 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "adee7e88",
       "paramStorage": [
@@ -1965,14 +1965,14 @@
         "sReinitializeInventoryGrid",
         "AreStackablesEqual",
         "StatsGetCurrentStat",
-        "GetMaxStack"
+        "ITEMSGetMaxStack"
       ],
       "usedTypes": [
         "D2GridScreenCoordinates",
         "D2InventoryGridInfoStrc",
         "D2InventoryStrc",
         "D2UnitDataItemStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "973c2a1d",
@@ -2006,13 +2006,13 @@
         "sReinitializeInventoryGrid",
         "AreStackablesEqual",
         "StatsGetCurrentStat",
-        "GetMaxStack"
+        "ITEMSGetMaxStack"
       ],
       "usedTypes": [
         "D2InventoryGridInfoStrc",
         "D2InventoryStrc",
         "D2UnitDataItemStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "0be40af5",
@@ -2046,17 +2046,17 @@
         "GetInventoryRecordId",
         "GetGridDimensions",
         "sReinitializeInventoryGrid",
-        "GetItemDataType",
+        "ITEMSGetType",
         "GetMagicSuffix",
         "StatsGetCurrentStat",
-        "GetMaxStack"
+        "ITEMSGetMaxStack"
       ],
       "usedTypes": [
         "D2GridScreenCoordinates",
         "D2InventoryGridInfoStrc",
         "D2InventoryStrc",
         "D2UnitDataItemStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2ItemTypes",
         "int32_t"
       ],
@@ -2122,13 +2122,13 @@
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
         "CanPlaceItemInBelt",
-        "GetTxtItemTypesBeltable",
+        "ITEMSIsBeltable",
         "GetItemsTxtWidthAndHeight",
         "sPlaceItemInBeltSlot"
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "c4d9b4ac",
@@ -2195,7 +2195,7 @@
         "D2InventoryGridInfoStrc",
         "D2InventoryStrc",
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "8ccae788",
@@ -2222,7 +2222,7 @@
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
         "FindBeltSlotForPotion",
-        "GetTxtItemTypesBeltable",
+        "ITEMSIsBeltable",
         "GetItemsTxtWidthAndHeight",
         "GetItemByGridOffset",
         "GetBeltType",
@@ -2237,8 +2237,8 @@
         "D2InventoryGridInfoStrc",
         "D2InventoryStrc",
         "D2ItemsTxt",
-        "D2UnitStrc",
-        "D2UnitStrc *",
+        "UNIT",
+        "UNIT *",
         "int32_t",
         "uint32_t"
       ],
@@ -2275,7 +2275,7 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "d53303b7",
@@ -2307,7 +2307,7 @@
       "usedTypes": [
         "D2InventoryGridInfoStrc",
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "cffc078e",
@@ -2335,7 +2335,7 @@
       "calledFunctions": [
         "CheckBeltSlotAndGetItem",
         "sReinitializeInventoryGrid",
-        "GetTxtItemTypesBeltable",
+        "ITEMSIsBeltable",
         "GetItemsTxtWidthAndHeight",
         "ItemsGetLine",
         "GetItemInBeltSlot"
@@ -2344,8 +2344,8 @@
         "D2InventoryGridInfoStrc",
         "D2InventoryStrc",
         "D2ItemsTxt",
-        "D2UnitStrc",
-        "D2UnitStrc *",
+        "UNIT",
+        "UNIT *",
         "uint32_t"
       ],
       "dh": "e774a731",
@@ -2387,8 +2387,8 @@
       "usedTypes": [
         "D2InventoryGridInfoStrc",
         "D2InventoryStrc",
-        "D2UnitStrc",
-        "D2UnitStrc *"
+        "UNIT",
+        "UNIT *"
       ],
       "dh": "21b4e0f1",
       "paramStorage": [
@@ -2422,8 +2422,8 @@
       "usedTypes": [
         "D2InventoryGridInfoStrc",
         "D2InventoryStrc",
-        "D2UnitStrc",
-        "D2UnitStrc *",
+        "UNIT",
+        "UNIT *",
         "int32_t",
         "uint32_t"
       ],
@@ -2493,7 +2493,7 @@
       "usedTypes": [
         "D2InventoryGridInfoStrc",
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -2533,7 +2533,7 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "75d782c1",
       "paramStorage": [
@@ -2645,7 +2645,7 @@
       "usedTypes": [
         "D2InventoryStrc",
         "D2InventoryToBeUpdatedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "9a4e7079",
@@ -2758,7 +2758,7 @@
         "D2InventoryStrc",
         "D2ItemInventoryNodeStrc",
         "D2UnitDataItemStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -2798,9 +2798,9 @@
         "D2InventoryGridInfoStrc",
         "D2InventoryStrc",
         "D2UnitDataItemStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2ItemTypes",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "uint32_t"
       ],
       "dh": "aa309185",
@@ -2831,7 +2831,7 @@
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
         "FindItemByCodeInMain",
-        "ConvertItemCodeToClassIdAndGetItemsTxtLine",
+        "DataTablesGetItemStatsByCode",
         "sReinitializeInventoryGrid",
         "GetXPos"
       ],
@@ -2839,8 +2839,8 @@
         "D2InventoryStrc",
         "D2ItemsTxt",
         "D2UnitDataItemStrc",
-        "D2UnitStrc",
-        "eD2UnitType",
+        "UNIT",
+        "UNIT_TYPE",
         "uint32_t"
       ],
       "dh": "ff1d06e7",
@@ -2871,7 +2871,7 @@
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
         "FindItemByCodeInStash",
-        "ConvertItemCodeToClassIdAndGetItemsTxtLine",
+        "DataTablesGetItemStatsByCode",
         "sReinitializeInventoryGrid",
         "GetXPos"
       ],
@@ -2879,8 +2879,8 @@
         "D2InventoryStrc",
         "D2ItemsTxt",
         "D2UnitDataItemStrc",
-        "D2UnitStrc",
-        "eD2UnitType",
+        "UNIT",
+        "UNIT_TYPE",
         "uint32_t"
       ],
       "dh": "c6f15d73",
@@ -2912,7 +2912,7 @@
       "calledFunctions": [
         "CountEquippedSetItems",
         "sReinitializeInventoryGrid",
-        "GetItemQuality",
+        "ITEMSDataGetModType",
         "GetItemDataFileIndex",
         "GetXPos"
       ],
@@ -2920,7 +2920,7 @@
         "D2InventoryGridInfoStrc",
         "D2InventoryStrc",
         "D2UnitDataItemStrc",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -2951,7 +2951,7 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "5974a74b",
       "paramStorage": [
@@ -2988,8 +2988,8 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
-        "eD2BodyLoc",
+        "UNIT",
+        "EINVBODYLOC",
         "uint32_t"
       ],
       "dh": "a848fa96",
@@ -3023,8 +3023,8 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
-        "eD2BodyLoc",
+        "UNIT",
+        "EINVBODYLOC",
         "uint32_t"
       ],
       "dh": "82f9e92d",
@@ -3058,7 +3058,7 @@
       "usedTypes": [
         "D2InventoryGridInfoStrc",
         "D2InventoryStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "3fcf2dbe",
       "paramStorage": [
@@ -3102,7 +3102,7 @@
       ]
     },
     {
-      "name": "GetOwnerGUID",
+      "name": "INVENTORYGetLinkUnitId",
       "address": "0063d450",
       "lines": [
         {
@@ -3112,7 +3112,7 @@
       ],
       "namespace": "D2Common::INVENTORY::Inventory",
       "calledFunctions": [
-        "GetOwnerGUID"
+        "INVENTORYGetLinkUnitId"
       ],
       "usedTypes": [
         "D2InventoryStrc",
@@ -3143,7 +3143,7 @@
       "usedTypes": [
         "D2CorpseStrc",
         "D2InventoryStrc",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -3367,7 +3367,7 @@
       ],
       "usedTypes": [
         "D2CorpseStrc",
-        "eD2UnitType"
+        "UNIT_TYPE"
       ],
       "dh": "0d221e0e",
       "paramStorage": [
@@ -3396,7 +3396,7 @@
       ],
       "usedTypes": [
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint8_t"
       ],
@@ -3485,13 +3485,13 @@
         "FindWornItemByType",
         "ItemsGetLine",
         "sGetAlternateGfxIndex",
-        "ConvertItemCodeToClassIdAndGetItemsTxtLine"
+        "DataTablesGetItemStatsByCode"
       ],
       "usedTypes": [
         "D2InventoryStrc",
         "D2ItemsTxt",
-        "D2UnitStrc",
-        "eD2BodyLoc",
+        "UNIT",
+        "EINVBODYLOC",
         "uint32_t",
         "uint8_t"
       ],
@@ -3510,7 +3510,7 @@
           "EAX:4"
         ],
         [
-          "pUnit2",
+          "pItem",
           "EBX:4"
         ]
       ]
@@ -3540,7 +3540,7 @@
       "usedTypes": [
         "D2InventoryStrc",
         "D2ItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -3613,7 +3613,7 @@
         "CheckClassId"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2ItemTypes",
         "int32_t",
         "uint32_t"
@@ -3654,7 +3654,7 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -3701,8 +3701,8 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
-        "eD2BodyLoc",
+        "UNIT",
+        "EINVBODYLOC",
         "eD2BodyLocDWORD",
         "int32_t",
         "uint32_t"
@@ -3742,7 +3742,7 @@
       ],
       "usedTypes": [
         "D2UnitDataItemStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "59cecede",
       "paramStorage": [
@@ -3766,7 +3766,7 @@
         "GetCarriedItem"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "3969c86a",
       "paramStorage": [
@@ -3790,7 +3790,7 @@
         "ItemGetGUID"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "2ffd0dbd",
@@ -3816,7 +3816,7 @@
       ],
       "usedTypes": [
         "D2UnitDataItemStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "fc8b5ff7",
@@ -3843,7 +3843,7 @@
       "usedTypes": [
         "D2InventoryStrc",
         "D2ItemInventoryNodeStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "4b64e5c8",
       "paramStorage": [
@@ -3873,7 +3873,7 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "a35aad36",
       "paramStorage": [
@@ -3904,7 +3904,7 @@
         "D2GridScreenCoordinates",
         "D2InventoryGridInfoStrc",
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint8_t"
       ],
       "dh": "9d2a3e92",
@@ -3941,7 +3941,7 @@
         "D2GridScreenCoordinates",
         "D2InventoryGridInfoStrc",
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint8_t"
       ],
@@ -3979,7 +3979,7 @@
       "usedTypes": [
         "D2InventoryStrc",
         "D2UnitDataItemStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eInventoryPage",
         "int32_t"
       ],
@@ -4020,7 +4020,7 @@
       "usedTypes": [
         "D2InventoryStrc",
         "D2PoolManagerStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "8cc2412d",
       "paramStorage": [
@@ -4059,8 +4059,8 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
-        "D2UnitStrc *",
+        "UNIT",
+        "UNIT *",
         "uint32_t"
       ],
       "dh": "e0bc3b11",
@@ -4115,8 +4115,8 @@
         "D2InventoryStrc",
         "D2ItemsTxt",
         "D2UnitDataItemStrc",
-        "D2UnitStrc",
-        "eD2BodyLoc",
+        "UNIT",
+        "EINVBODYLOC",
         "int32_t",
         "uint32_t",
         "uint8_t"

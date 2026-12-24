@@ -18,7 +18,7 @@
       ],
       "usedTypes": [
         "D2MonsterAiStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "f57b29c8",
       "paramStorage": [
@@ -57,7 +57,7 @@
           "ECX:4"
         ],
         [
-          "nNpcClassId",
+          "mc",
           "EDX:4"
         ],
         [
@@ -82,7 +82,7 @@
       ],
       "usedTypes": [
         "D2GameNpcStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "643a805e",
@@ -120,7 +120,7 @@
       "usedTypes": [
         "D2GameNpcStrc",
         "D2SUnitProxyStrc_Line0x85",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint32_t"
       ],
@@ -200,7 +200,7 @@
         "memset",
         "InitDefault",
         "InitSeedParam666",
-        "ConvertItemCodeToClassIdAndGetItemsTxtLine",
+        "DataTablesGetItemStatsByCode",
         "ItemsGetSize",
         "CreatePlayerInventory",
         "GetInstructionPointer",
@@ -250,7 +250,7 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -347,7 +347,7 @@
       "usedTypes": [
         "D2GameNpcStrc",
         "D2SUnitProxyStrc_Line0x85",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t"
@@ -394,7 +394,7 @@
       ],
       "usedTypes": [
         "D2GameNpcStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint32_t"
       ],
@@ -439,8 +439,8 @@
       ],
       "usedTypes": [
         "D2LevelPlayerCountArgStrc",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "SGAMEDATA",
         "eD2LevelId"
       ],
@@ -510,7 +510,7 @@
         "GetFirstItem",
         "GetCarriedItem",
         "GetNextItem",
-        "GetItemQuality",
+        "ITEMSDataGetModType",
         "RemoveStoreItem",
         "ItemToInventory",
         "GetContainingInventoryPage",
@@ -521,7 +521,7 @@
       "usedTypes": [
         "D2GameNpcStrc",
         "D2SUnitProxyStrc_Line0x85",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eInventoryPage",
         "int32_t"
@@ -617,7 +617,7 @@
         "D2NpcPlayerInteractionStrc",
         "D2NpcPlayerInteractionStrc *",
         "D2NpcProxyInventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -655,7 +655,7 @@
         "D2GameNpcStrc",
         "D2InventoryStrc",
         "D2NpcProxyInventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -692,7 +692,7 @@
       "usedTypes": [
         "D2GameNpcStrc",
         "D2NpcPlayerInteractionStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "1576b58e",
@@ -729,7 +729,7 @@
       "usedTypes": [
         "D2GameNpcStrc",
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "8a345364",
@@ -838,7 +838,7 @@
         "D2GameNpcStrc",
         "D2NpcProxyInventoryStrc",
         "D2NpcProxyInventoryStrc *",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "e08867a6",
@@ -882,7 +882,7 @@
         "D2GameNpcControlStrc",
         "D2InventoryStrc",
         "D2MonsterAiStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint8_t"
@@ -922,7 +922,7 @@
       ],
       "usedTypes": [
         "D2LevelPlayerCountArgStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2LevelId"
       ],
@@ -965,8 +965,8 @@
       ],
       "usedTypes": [
         "D2LevelPlayerCountArgStrc",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "2175f30c",
@@ -997,9 +997,9 @@
         "GetPlayerProxyInventory"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "bc004e14",

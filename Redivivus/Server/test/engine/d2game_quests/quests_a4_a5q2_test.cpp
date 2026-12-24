@@ -9,6 +9,8 @@
 #include "Source/D2Game/Quests/A5Q2.h"
 #include "Source/D2Game/Quests/QUESTS.h"
 #include "Source/D2Game/Game/Event.h"
+#include "Source/D2Headers/D2OriginalLimits.h"
+#include "Source/D2Headers/D2OriginalModes.h"
 
 using namespace d2game_quests_a4;
 using D2GamePlayersQuestTest::GossipStrings;
@@ -33,7 +35,7 @@ void ClearRescue(D2BitBufferStrc * pRecord) {
     }
 }
 
-int CarriedRunes(::SGAMEDATA * pGame, D2UnitStrc * pPlayer) {
+int CarriedRunes(::SGAMEDATA * pGame, UNIT * pPlayer) {
     int n = 0;
     for (uint32_t c : kRunes) {
         n += D2Game::ITEMS::Items::Drop::HasQuestItem(pGame, pPlayer, c) ? 1 : 0;
@@ -41,7 +43,7 @@ int CarriedRunes(::SGAMEDATA * pGame, D2UnitStrc * pPlayer) {
     return n;
 }
 
-void DropRunes(::SGAMEDATA * pGame, D2UnitStrc * pPlayer) {
+void DropRunes(::SGAMEDATA * pGame, UNIT * pPlayer) {
     for (uint32_t c : kRunes) {
         Q::RemoveQuestItemFromPlayer(pGame, pPlayer, c);
     }
@@ -60,14 +62,14 @@ TEST_CASE("quests: A5Q2 InitData wires the Rescue on Mount Arreat slot") {
     A5Q2::InitData(&tQuest);
     CHECK(tQuest.bIsActive == 1);
     CHECK(tQuest.nStateFlag == 0);
-    CHECK(tQuest.nQuestIdReal == QUEST_RescueOnMountArreat);
+    CHECK(tQuest.eFilter == QUEST_RescueOnMountArreat);
     CHECK(tQuest.nInitNo == 4);
-    CHECK(tQuest.fpStatusFilter == nullptr);
-    CHECK(tQuest.fpActiveFilter == A5Q2::ActiveFilter);
-    CHECK(tQuest.fpSequenceFilter == A5Q2::SequenceFilter);
+    CHECK(tQuest.pStatusFilter == nullptr);
+    CHECK(tQuest.pActiveFilter == A5Q2::ActiveFilter);
+    CHECK(tQuest.pSequence == A5Q2::SequenceFilter);
     // Printed QUEST_SpokeToMalachai (33) is consumed as the internal slot 33, Prison of Ice.
     CHECK((int)tQuest.nSequenceQuestId == (int)QUESTINT_PrisonOfIce);
-    CHECK(tQuest.sStateFunctions.fpQuestStateHandler[0xe] == A5Q2::PlayerJoinedGameCallback);
+    CHECK(tQuest.sStateFunctions.pCallback[QUESTCALLBACK_PLAYERJOINEDGAME] == A5Q2::PlayerJoinedGameCallback);
     REQUIRE(tQuest.pQuestSpecificData.pA5Q2 != nullptr);
     CHECK(tQuest.pQuestSpecificData.pA5Q2->sQuestGUID.nPlayerCount == 0);
     CHECK(tQuest.pQuestSpecificData.pA5Q2->nWussieMonsterCount == 0);
@@ -85,11 +87,11 @@ TEST_CASE("quests: A5Q2 Qual-Kehk accepts the quest and pays one to three runes 
     D2QuestDataStrc * pQuest = Quest(pGame, QUESTINT_RescueOnMountArreat);
     D2QuestDataA5Q2Strc * pBlock = pQuest->pQuestSpecificData.pA5Q2;
     D2BitBufferStrc * pRecord = tPlayer.Record();
-    D2UnitStrc * pQual = SpawnNear(pGame, tPlayer.pUnit, kQualKehk);
+    UNIT * pQual = SpawnNear(pGame, tPlayer.pUnit, kQualKehk);
     REQUIRE(pQual != nullptr);
     ClearRescue(pRecord);
     memset(pBlock, 0, sizeof(*pBlock));
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlag = 1;
     pQuest->nStateFlagPrev = 0;
     pQuest->sQuestGUID.nPlayerCount = 0;
@@ -116,11 +118,11 @@ TEST_CASE("quests: A5Q2 Qual-Kehk accepts the quest and pays one to three runes 
     A5Q2::NpcDeactivateCallback(pQuest, &tClose);
     CHECK(pBlock->bQualKehkActivated == 1);
     pBlock->nPrisonersKilledByMonsters = 0;
-    pQuest->sStateFunctions.fpQuestStateHandler[2] = A5Q2::NpcDeactivateCallback;
+    pQuest->sStateFunctions.pCallback[2] = A5Q2::NpcDeactivateCallback;
     A5Q2::NpcDeactivateCallback(pQuest, &tClose);
     CHECK(pQuest->nStateFlagPrev == 1);
     CHECK(pBlock->bQualKehkActivated == 0);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[2] == nullptr);
+    CHECK(pQuest->sStateFunctions.pCallback[2] == nullptr);
 
     // 0x4e8e without RewardAwaits: only the gossip packet; another message: nothing.
     D2QuestArgStrc tReward = Message(pGame, tPlayer.pUnit, pQual, kQualKehk, 0x4e8e);
@@ -136,12 +138,12 @@ TEST_CASE("quests: A5Q2 Qual-Kehk accepts the quest and pays one to three runes 
     Set(pRecord, QUEST_RescueOnMountArreat, QUESTSTATE_JustCompleted);
     Set(pRecord, QUEST_RescueOnMountArreat, QUESTSTATE_Step0x05);
     pQuest->nStateFlag = 3;
-    pQuest->sStateFunctions.fpQuestStateHandler[2] = A5Q2::NpcDeactivateCallback;
+    pQuest->sStateFunctions.pCallback[2] = A5Q2::NpcDeactivateCallback;
     tPlayer.Drain();
     A5Q2::ScrollMessageCallback(pQuest, &tReward);
     CHECK(pQuest->nStateFlag == 5);
     CHECK(pQuest->nStateFlagPrev == 0xd);
-    CHECK(pQuest->sStateFunctions.fpQuestStateHandler[2] == nullptr);
+    CHECK(pQuest->sStateFunctions.pCallback[2] == nullptr);
     CHECK(CarriedRunes(pGame, tPlayer.pUnit) == 3);
     CHECK(Has(pRecord, QUEST_RescueOnMountArreat, QUESTSTATE_Completed));
     CHECK_FALSE(Has(pRecord, QUEST_RescueOnMountArreat, QUESTSTATE_RewardAwaits));
@@ -183,14 +185,14 @@ TEST_CASE("quests: A5Q2 gossip and the active filter for Qual-Kehk and the priso
     ::SGAMEDATA * pGame = tPlayer.pGame;
     D2QuestDataStrc * pQuest = Quest(pGame, QUESTINT_RescueOnMountArreat);
     D2BitBufferStrc * pRecord = tPlayer.Record();
-    D2UnitStrc * pQual = SpawnNear(pGame, tPlayer.pUnit, kQualKehk);
-    D2UnitStrc * pLarzuk = SpawnNear(pGame, tPlayer.pUnit, kLarzuk, -3, 3);
+    UNIT * pQual = SpawnNear(pGame, tPlayer.pUnit, kQualKehk);
+    UNIT * pLarzuk = SpawnNear(pGame, tPlayer.pUnit, kLarzuk, -3, 3);
     REQUIRE(pQual != nullptr);
     REQUIRE(pLarzuk != nullptr);
     ClearRescue(pRecord);
     pQuest->sQuestGUID.nPlayerCount = 0;
-    pQuest->bIsNotIntroduction = 1;
-    auto Says = [&](D2UnitStrc * pNpc) { return Gossip(A5Q2::NpcActivateCallback, pQuest, pGame, tPlayer.pUnit, pNpc); };
+    pQuest->bInThisGame = 1;
+    auto Says = [&](UNIT * pNpc) { return Gossip(A5Q2::NpcActivateCallback, pQuest, pGame, tPlayer.pUnit, pNpc); };
 
     // gdwQuestCallbackAddressQ32 {-1,0,1,2,3,4,...}: state 0 silent; 1 -> row 0; 2 -> row 1; 3 -> row 2,
     // or row 5 for Qual-Kehk once Step0x04 (a barricade broken) is set.
@@ -218,9 +220,9 @@ TEST_CASE("quests: A5Q2 gossip and the active filter for Qual-Kehk and the priso
     CHECK(Says(pQual) == std::vector<int>{0x4e8e});
     // Not introduced or Completed: silent.
     pQuest->nStateFlag = 1;
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     CHECK(Says(pQual).empty());
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     Set(pRecord, QUEST_RescueOnMountArreat, QUESTSTATE_Completed);
     CHECK(Says(pQual).empty());
     // A participant: row 4; RewardAwaits: row 3.
@@ -262,7 +264,7 @@ TEST_CASE("quests: A5Q2 levels, the sequence filter and the join and rejoin rest
     D2BitBufferStrc * pRecord = tPlayer.Record();
     ClearRescue(pRecord);
     memset(pBlock, 0, sizeof(*pBlock));
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
 
     // Entering 111 or 112 at state 1/2: state 3 and journal 0 -> 1 (slot 2 unhooked); Step0x03.
     const int aLevels[2] = {0x6f, 0x70};
@@ -270,12 +272,12 @@ TEST_CASE("quests: A5Q2 levels, the sequence filter and the join and rejoin rest
         ClearRescue(pRecord);
         pQuest->nStateFlag = 2;
         pQuest->nStateFlagPrev = 0;
-        pQuest->sStateFunctions.fpQuestStateHandler[2] = A5Q2::NpcDeactivateCallback;
+        pQuest->sStateFunctions.pCallback[2] = A5Q2::NpcDeactivateCallback;
         D2QuestArgStrc t = Level(pGame, tPlayer.pUnit, 0x6e, nLevel);
         A5Q2::ChangedLevelCallback(pQuest, &t);
         CHECK(pQuest->nStateFlag == 3);
         CHECK(pQuest->nStateFlagPrev == 1);
-        CHECK(pQuest->sStateFunctions.fpQuestStateHandler[2] == nullptr);
+        CHECK(pQuest->sStateFunctions.pCallback[2] == nullptr);
         CHECK(Has(pRecord, QUEST_RescueOnMountArreat, QUESTSTATE_Step0x03));
     }
     D2QuestArgStrc tHighlands = Level(pGame, tPlayer.pUnit, 0x6e, 0x6f);
@@ -295,10 +297,10 @@ TEST_CASE("quests: A5Q2 levels, the sequence filter and the join and rejoin rest
     A5Q2::ChangedLevelCallback(pQuest, &tHighlands);
     CHECK(pQuest->nStateFlag == 1);
     pBlock->nPrisonersKilledByMonsters = 0;
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     A5Q2::ChangedLevelCallback(pQuest, &tHighlands);
     CHECK(pQuest->nStateFlag == 1);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
 
     // Leaving Harrogath (109) at state 2: state 3, Step0x03, journal 0 -> 1.
     ClearRescue(pRecord);
@@ -402,7 +404,7 @@ TEST_CASE("quests: A5Q2 a cage spawns five prisoners per barricade group") {
     tInit.nY = tAt.y + 5;
 
     // Not introduced: nothing at all.
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     pQuest->nStateFlag = 0;
     A5Q2::InitFuncCagedWussie(&tInit);
     CHECK(pQuest->nStateFlag == 0);
@@ -410,7 +412,7 @@ TEST_CASE("quests: A5Q2 a cage spawns five prisoners per barricade group") {
     CHECK(A5Q2::SpawnBarricadePrisoners(nullptr, &tInit, 0) == 0);
     // Introduced: state 2, journal 1, the first group at this cage with five prisoners (class 534,
     // resurrect+init flags), its GUIDs in group 0.
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     pQuest->nStateFlagPrev = 0;
     A5Q2::InitFuncCagedWussie(&tInit);
     CHECK(pQuest->nStateFlag == 2);
@@ -418,10 +420,10 @@ TEST_CASE("quests: A5Q2 a cage spawns five prisoners per barricade group") {
     CHECK(pBlock->aBarricadePos[0].x == tInit.nX);
     CHECK(pBlock->aBarricadePos[0].y == tInit.nY);
     CHECK(pBlock->abGroupAllFreed[0] == 1);
-    const std::vector<D2UnitStrc *> aPrisoners = tUnits.AddedOfClass(UNIT_MONSTER, kPrisoner);
+    const std::vector<UNIT *> aPrisoners = tUnits.AddedOfClass(UNIT_MONSTER, kPrisoner);
     CHECK(pBlock->nTotalPrisonersToFree == (int)aPrisoners.size());
     REQUIRE(aPrisoners.size() == 5);
-    for (D2UnitStrc * p : aPrisoners) {
+    for (UNIT * p : aPrisoners) {
         CHECK(A5Q2::FindBarricadeGroup(pQuest, p) == 0);
         CHECK((p->eUnitFlags & UNITFLAG_ISINIT) == UNITFLAG_ISINIT);
     }
@@ -463,22 +465,22 @@ TEST_CASE("quests: A5Q2 kills count the guards, the losses and the freed prisone
     D2BitBufferStrc * pAway = Q::GetQuestBitBuffer(pGame, tAway.pUnit);
     ClearRescue(pAway);
     memset(pBlock, 0, sizeof(*pBlock));
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
 
     // The barricade (class 434) with two live prisoners beside it.
-    D2UnitStrc * pBarricade = SpawnNear(pGame, tPlayer.pUnit, kBarricade);
+    UNIT * pBarricade = SpawnNear(pGame, tPlayer.pUnit, kBarricade);
     REQUIRE(pBarricade != nullptr);
-    D2UnitStrc * pP1 = SpawnNear(pGame, pBarricade, kPrisoner, 2, 0);
-    D2UnitStrc * pP2 = SpawnNear(pGame, pBarricade, kPrisoner, 0, 2);
+    UNIT * pP1 = SpawnNear(pGame, pBarricade, kPrisoner, 2, 0);
+    UNIT * pP2 = SpawnNear(pGame, pBarricade, kPrisoner, 0, 2);
     REQUIRE(pP1 != nullptr);
     REQUIRE(pP2 != nullptr);
 
     // Not introduced: nothing.
     D2QuestArgStrc tBreak = MakeArg(pGame, 8, tPlayer.pUnit, pBarricade);
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     A5Q2::MonsterKilledCallback(pQuest, &tBreak);
     CHECK(pBlock->nPrisonersFreed == 0);
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
     // Breaking the barricade frees every live prisoner within 15 and records their GUIDs.
     A5Q2::MonsterKilledCallback(pQuest, &tBreak);
     CHECK(pBlock->nPrisonersFreed >= 2);
@@ -514,7 +516,7 @@ TEST_CASE("quests: A5Q2 kills count the guards, the losses and the freed prisone
 
     // Any other death is a prisoner lost; the fifth broadcasts journal 12, drops the latch and locks
     // out every player not done (the Act I player gets 0x5d status 0xc).
-    D2UnitStrc * pOther = SpawnNear(pGame, tPlayer.pUnit, kLarzuk, -3, 3);
+    UNIT * pOther = SpawnNear(pGame, tPlayer.pUnit, kLarzuk, -3, 3);
     REQUIRE(pOther != nullptr);
     D2QuestArgStrc tLost = MakeArg(pGame, 8, tPlayer.pUnit, pOther);
     pBlock->bQualKehkActivated = 1;
@@ -537,7 +539,7 @@ TEST_CASE("quests: A5Q2 kills count the guards, the losses and the freed prisone
     pBlock->nPrisonersKilledByMonsters = 0;
     A5Q2::OnWussieAllPrisonersFreed(pGame, nullptr, nullptr);
     CHECK(pQuest->nStateFlagPrev == 5);
-    pQuest->bIsNotIntroduction = 0;
+    pQuest->bInThisGame = 0;
     pQuest->nStateFlagPrev = 1;
     A5Q2::OnWussieAllPrisonersFreed(pGame, nullptr, nullptr);
     CHECK(pQuest->nStateFlagPrev == 1);
@@ -563,10 +565,10 @@ TEST_CASE("quests: A5Q2 a broken barricade opens the escape portal and grades th
     ClearRescue(pMate);
     ClearRescue(pAway);
     memset(pBlock, 0, sizeof(*pBlock));
-    pQuest->bIsNotIntroduction = 1;
+    pQuest->bInThisGame = 1;
 
     // A dead barricade (class 434 in mode Dead) that belongs to group 0.
-    D2UnitStrc * pBarricade = SpawnNear(pGame, tPlayer.pUnit, kBarricade);
+    UNIT * pBarricade = SpawnNear(pGame, tPlayer.pUnit, kBarricade);
     REQUIRE(pBarricade != nullptr);
     pBlock->anBarricadeGUIDs[0] = (int)UnitGetId(pBarricade);
     D2Common::Units::GetCoords(pBarricade, &pBlock->aBarricadePos[0]);
@@ -580,7 +582,7 @@ TEST_CASE("quests: A5Q2 a broken barricade opens the escape portal and grades th
     // The barricade still standing (not Dead): no portal.
     A5Q2::OnBarricadeDestroyed(pGame, tPlayer.pUnit, pBarricade);
     CHECK(pBlock->abBarricadeGroupComplete[0] == 0);
-    D2Common::Units::ChangeAnimMode(pBarricade, 12);
+    D2Common::Units::ChangeAnimMode(pBarricade, MMODE_DEAD);
 
     // Dead, other groups still out: the group done, portal 189 two tiles east of the barricade with
     // its event 25 frames on, Step0x04 for the player, journal 2, the latch dropped.
@@ -588,7 +590,7 @@ TEST_CASE("quests: A5Q2 a broken barricade opens the escape portal and grades th
     pBlock->nTotalPrisonersToFree = 15;
     A5Q2::OnBarricadeDestroyed(pGame, tPlayer.pUnit, pBarricade);
     CHECK(pBlock->abBarricadeGroupComplete[0] == 1);
-    const std::vector<D2UnitStrc *> aPortals = tUnits.AddedOfClass(UNIT_OBJECT, kEscapePortal);
+    const std::vector<UNIT *> aPortals = tUnits.AddedOfClass(UNIT_OBJECT, kEscapePortal);
     REQUIRE(aPortals.size() == 1);
     CHECK(pBlock->abBarricadePortalSpawned[0] == 1);
     CHECK(pBlock->anBarricadePortalGUID[0] == (int)UnitGetId(aPortals[0]));
@@ -599,7 +601,7 @@ TEST_CASE("quests: A5Q2 a broken barricade opens the escape portal and grades th
     // FindBarricadePortal: a group member finds it; another unit does not. FindBarricadeGroup and
     // PrisonerTimerCallback match the GUID alone, not the unit type, and each type numbers its own
     // GUIDs: the stranger is whichever player's GUID is in neither GUID list.
-    auto InLists = [&](D2UnitStrc * p) {
+    auto InLists = [&](UNIT * p) {
         const int32_t n = (int32_t)UnitGetId(p);
         for (size_t i = 0; i < _countof(pBlock->anBarricadeGUIDs); i++) {
             if (pBlock->anBarricadeGUIDs[i] == n) {
@@ -615,7 +617,7 @@ TEST_CASE("quests: A5Q2 a broken barricade opens the escape portal and grades th
     };
     // In a fresh game the two players hold GUIDs 1 and 2, the same numbers as the first objects and
     // monsters; then a spawned monster past them is the stranger.
-    auto Stranger = [&]() -> D2UnitStrc * {
+    auto Stranger = [&]() -> UNIT * {
         if (!InLists(tPlayer.pUnit)) {
             return tPlayer.pUnit;
         }
@@ -623,16 +625,16 @@ TEST_CASE("quests: A5Q2 a broken barricade opens the escape portal and grades th
             return tMate.pUnit;
         }
         for (int i = 0; i < 8; i++) {
-            D2UnitStrc * p = SpawnNear(pGame, tPlayer.pUnit, kPrisoner, 3 + i, 3);
+            UNIT * p = SpawnNear(pGame, tPlayer.pUnit, kPrisoner, 3 + i, 3);
             if (p != nullptr && !InLists(p)) {
                 return p;
             }
         }
         return nullptr;
     };
-    D2UnitStrc * pStranger = Stranger();
+    UNIT * pStranger = Stranger();
     REQUIRE(pStranger != nullptr);
-    D2UnitStrc * pFound = nullptr;
+    UNIT * pFound = nullptr;
     CHECK(A5Q2::FindBarricadePortal(pGame, pBarricade, &pFound) == 1);
     CHECK(pFound == aPortals[0]);
     CHECK(A5Q2::FindBarricadePortal(pGame, pStranger, &pFound) == 0);
@@ -642,25 +644,25 @@ TEST_CASE("quests: A5Q2 a broken barricade opens the escape portal and grades th
 
     // PrisonerTimerCallback on the portal: Neutral -> Walk; Walk counts once its group's guards are
     // dead, past 5 the prisoner arrives -> GetHit; GetHit -> Attack1; every step re-arms 25 frames.
-    D2UnitStrc * pWalker = SpawnNear(pGame, tPlayer.pUnit, kPrisoner, -3, -3);
+    UNIT * pWalker = SpawnNear(pGame, tPlayer.pUnit, kPrisoner, -3, -3);
     REQUIRE(pWalker != nullptr);
     pBlock->anBarricadePortalGUID[1] = (int)UnitGetId(pWalker);
-    D2Common::Units::ChangeAnimMode(pWalker, 1);
+    D2Common::Units::ChangeAnimMode(pWalker, MMODE_NEUTRAL);
     A5Q2::PrisonerTimerCallback(pQuest, pWalker);
-    CHECK(UnitGetMode(pWalker) == 2);
+    CHECK(UnitGetMode(pWalker) == MMODE_WALK);
     CHECK(Event::GetTimerFrame(pGame, pWalker, 7) == pGame->dwGameFrame + 25);
     A5Q2::PrisonerTimerCallback(pQuest, pWalker);
     CHECK(pBlock->anPrisonerTimerCount[1] == 0);
-    CHECK(UnitGetMode(pWalker) == 2);
+    CHECK(UnitGetMode(pWalker) == MMODE_WALK);
     pBlock->abGroupWussiesKilled[1] = 1;
     for (int i = 0; i < 6; i++) {
         A5Q2::PrisonerTimerCallback(pQuest, pWalker);
     }
     CHECK(pBlock->anPrisonerTimerCount[1] == 6);
     CHECK(pBlock->abPrisonerArrivedAtPortal[1] == 1);
-    CHECK(UnitGetMode(pWalker) == 3);
+    CHECK(UnitGetMode(pWalker) == MMODE_GETHIT);
     A5Q2::PrisonerTimerCallback(pQuest, pWalker);
-    CHECK(UnitGetMode(pWalker) == 4);
+    CHECK(UnitGetMode(pWalker) == MMODE_ATTACK1);
     Event::RemoveUnitTimersByType(pGame, pWalker, 7, 0);
     // A unit that is no group's portal: no timer.
     pStranger = Stranger();

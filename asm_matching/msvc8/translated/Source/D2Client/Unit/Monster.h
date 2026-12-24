@@ -19,24 +19,24 @@ struct D2AiGeneralStrc;
 struct D2MonStatsTxt;
 struct D2MonsterAiParameterStruct;
 struct D2PalShiftEntryStrc;
-struct D2RoomStrc;
+struct ROOM;
 struct D2ServerMessageHandleStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct SGAMEDATA;
 typedef uint32_t eD2MonsterAnimMode;
 typedef uint32_t eMissilesId;
 struct D2AiParamStrc;
 #ifndef RECON_FPTD_AI_Main
 #define RECON_FPTD_AI_Main
-typedef void (__fastcall *AI_Main)(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2AiParamStrc * pAiParam);
+typedef void (__fastcall *AI_Main)(::SGAMEDATA * pGame, struct UNIT * pUnit, struct D2AiParamStrc * pAiParam);
 #endif
 #ifndef RECON_FPTD_fpMonsterAiForEach
 #define RECON_FPTD_fpMonsterAiForEach
-typedef struct D2UnitStrc * (__fastcall *fpMonsterAiForEach)(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pOther, struct D2MonsterAiParameterStruct * test);
+typedef struct UNIT * (__fastcall *fpMonsterAiForEach)(::SGAMEDATA * pGame, struct UNIT * pUnit, struct UNIT * pOther, struct D2MonsterAiParameterStruct * test);
 #endif
 #ifndef RECON_FPTD_fpMonsterUModHandler
 #define RECON_FPTD_fpMonsterUModHandler
-typedef void (__fastcall *fpMonsterUModHandler)(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint32_t dwParam1, int32_t nParam2);
+typedef void (__fastcall *fpMonsterUModHandler)(::SGAMEDATA * pGame, struct UNIT * pUnit, uint32_t dwParam1, int32_t nParam2);
 #endif
 
 struct D2MonStats2Txt;
@@ -46,15 +46,15 @@ struct D2MonsterNameStrc;
 #ifndef D2_DEFINED_D2AiParamStrc
 #define D2_DEFINED_D2AiParamStrc
 struct D2AiParamStrc {
-    /* 0x00 */ struct D2AiGeneralStrc * pMonsterAiGeneral;
-    /* 0x04 */ void (__fastcall *fpAiFunction)(::SGAMEDATA *, struct D2UnitStrc *, struct D2AiParamStrc *);
-    /* 0x08 */ struct D2UnitStrc * pTarget;
+    /* 0x00 */ struct D2AiGeneralStrc * ptAi;
+    /* 0x04 */ void (__fastcall *fpAiFunction)(::SGAMEDATA *, struct UNIT *, struct D2AiParamStrc *);
+    /* 0x08 */ struct UNIT * pTarget;
     /* 0x0C */ int field_0xC;
     /* 0x10 */ int nVelocity;
     /* 0x14 */ int nDistanceToTarget;
     /* 0x18 */ int bEngagedInCombat; // Was eD2PathTypes enum (deleted) - likely path/combat mode flag
-    /* 0x1C */ struct D2MonStatsTxt * pMonStats;
-    /* 0x20 */ struct D2MonStats2Txt * pMonStats2;
+    /* 0x1C */ struct D2MonStatsTxt * ptStats;
+    /* 0x20 */ struct D2MonStats2Txt * ptStats2;
 };
 
 #endif // D2_DEFINED_D2AiParamStrc
@@ -165,7 +165,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2MonStats2Txt {
     /* 0x108 */ uint8_t byInfernoLen; // InfernoLen - number of inferno (channeled) sub-anims (struct+0x108)
     /* 0x109 */ uint8_t byInfernoAnim; // InfernoAnim - inferno animation rate (struct+0x109)
     /* 0x10A */ uint8_t byInfernoRollback; // InfernoRollback - inferno rollback frame (struct+0x10a)
-    /* 0x10B */ char byResurrectMode; // ResurrectMode - mode code resurrected monster plays in (FIELDTYPE_CODE_CHAR via pTxtMonModeLink, struct+0x10b)
+    /* 0x10B */ char bResurrectMode; // ResurrectMode - mode code resurrected monster plays in (FIELDTYPE_CODE_CHAR via pTxtMonModeLink, struct+0x10b)
     /* 0x10C */ uint16_t wResurrectSkill; // ResurrectSkill — skill used when resurrecting
     /* 0x10E */ short nHtTop; // htTop — hit-test box top
     /* 0x110 */ short nHtLeft; // htLeft — hit-test box left
@@ -198,7 +198,7 @@ struct D2MonsterAiSelectTarget {
     /* 0x00 */ uint32_t nY;
     /* 0x04 */ int nRisk;
     /* 0x08 */ uint32_t field2_0x8;
-    /* 0x0C */ struct D2UnitStrc * pTarget;
+    /* 0x0C */ struct UNIT * pTarget;
     /* 0x10 */ uint32_t nCount; // 4-byte counter written and incremented at SelectTarget frame EBP-0xc (struct+0x10)
 };
 
@@ -262,15 +262,15 @@ struct D2MonsterEquipEntryStrc {
 #define D2_DEFINED_D2MonsterForEachStruct
 struct D2MonsterForEachStruct {
     /* 0x00 */ int value;
-    /* 0x04 */ struct D2UnitStrc * (__fastcall *pCallBack)(::SGAMEDATA *, struct D2UnitStrc *, struct D2UnitStrc *, struct D2MonsterAiParameterStruct *);
+    /* 0x04 */ struct UNIT * (__fastcall *pCallBack)(::SGAMEDATA *, struct UNIT *, struct UNIT *, struct D2MonsterAiParameterStruct *);
 };
 
 #endif // D2_DEFINED_D2MonsterForEachStruct
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
 struct D2MonsterModeStrc {
     /* 0x00 */ struct D2AiGeneralStrc * pMonsterAiGeneral; // AI general data (also flag bytes [0..1] cleared on path/target change). Aliases D2AiParamStrc.pMonsterAiGeneral
-    /* 0x04 */ void (__fastcall *fpAiFunction)(::SGAMEDATA *, struct D2UnitStrc *, struct D2AiParamStrc *); // AI main fn / cached path target unit. Aliases D2AiParamStrc.fpAiFunction
-    /* 0x08 */ struct D2UnitStrc * pTarget; // Cached path target unit (GetXSP1). Aliases D2AiParamStrc.pTarget
+    /* 0x04 */ void (__fastcall *fpAiFunction)(::SGAMEDATA *, struct UNIT *, struct D2AiParamStrc *); // AI main fn / cached path target unit. Aliases D2AiParamStrc.fpAiFunction
+    /* 0x08 */ struct UNIT * pTarget; // Cached path target unit (GetXSP1). Aliases D2AiParamStrc.pTarget
     /* 0x0C */ int nCachedTargetY; // Cached path target Y coord. Aliases D2AiParamStrc.field_0xC
     /* 0x10 */ int nVelocity; // Velocity percent override. Aliases D2AiParamStrc.nVelocity
     /* 0x14 */ int nDistanceToTarget; // Distance-to-target (10 when target present). Aliases D2AiParamStrc.nDistanceToTarget
@@ -301,12 +301,12 @@ struct D2MonsterPalShiftSlotStrc {
 #ifndef D2_DEFINED_D2MonsterUModHandlerRowStrc
 #define D2_DEFINED_D2MonsterUModHandlerRowStrc
 struct D2MonsterUModHandlerRowStrc {
-    /* 0x00 */ void (__fastcall *pfnModeStart)(::SGAMEDATA *, struct D2UnitStrc *, uint32_t, int32_t); // Mode start: run before a monster mode change other than GetHit (DispatchUModModeStart, index 0)
-    /* 0x04 */ void (__fastcall *pfnModeChange)(::SGAMEDATA *, struct D2UnitStrc *, uint32_t, int32_t); // Mode change: run after the mode's start handler (DispatchUModModeChange, index 1)
-    /* 0x08 */ void (__fastcall *pfnEvent)(::SGAMEDATA *, struct D2UnitStrc *, uint32_t, int32_t); // Scheduled monster timer event 7 (DispatchUModEvent, index 2)
-    /* 0x0C */ void (__fastcall *pfnAttackHit)(::SGAMEDATA *, struct D2UnitStrc *, uint32_t, int32_t); // The monster's own attack landed (DispatchUModOnAttack from DamageApplyDamageToUnit, index 3)
-    /* 0x10 */ void (__fastcall *pfnDamaged)(::SGAMEDATA *, struct D2UnitStrc *, uint32_t, int32_t); // The monster was hit (DispatchUModDamaged from GetHitCalculation, index 4)
-    /* 0x14 */ void (__fastcall *pfnMissile)(::SGAMEDATA *, struct D2UnitStrc *, uint32_t, int32_t); // The monster created a missile (DispatchUModMissile, index 5, read at [id*24+0x0073c0cc])
+    /* 0x00 */ void (__fastcall *pfnModeStart)(::SGAMEDATA *, struct UNIT *, uint32_t, int32_t); // Mode start: run before a monster mode change other than GetHit (DispatchUModModeStart, index 0)
+    /* 0x04 */ void (__fastcall *pfnModeChange)(::SGAMEDATA *, struct UNIT *, uint32_t, int32_t); // Mode change: run after the mode's start handler (DispatchUModModeChange, index 1)
+    /* 0x08 */ void (__fastcall *pfnEvent)(::SGAMEDATA *, struct UNIT *, uint32_t, int32_t); // Scheduled monster timer event 7 (DispatchUModEvent, index 2)
+    /* 0x0C */ void (__fastcall *pfnAttackHit)(::SGAMEDATA *, struct UNIT *, uint32_t, int32_t); // The monster's own attack landed (DispatchUModOnAttack from DamageApplyDamageToUnit, index 3)
+    /* 0x10 */ void (__fastcall *pfnDamaged)(::SGAMEDATA *, struct UNIT *, uint32_t, int32_t); // The monster was hit (DispatchUModDamaged from GetHitCalculation, index 4)
+    /* 0x14 */ void (__fastcall *pfnMissile)(::SGAMEDATA *, struct UNIT *, uint32_t, int32_t); // The monster created a missile (DispatchUModMissile, index 5, read at [id*24+0x0073c0cc])
 };
 
 #endif // D2_DEFINED_D2MonsterUModHandlerRowStrc
@@ -325,57 +325,57 @@ namespace D2Client { namespace UNIT { namespace Monster {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
-// Iterates the monster's MonUModList (up to 9 modifiers) and calls, for each slot, the function pointer at gapMonUniqueModDispatchTable[modIdx*5 + nIndex], passing bIsChampion. nIndex selects the lifecycle phase (e.g. apply, remove). Skips null entries. Guards: unit must be a monster with valid pMonData and a non-null mod list.
-void __stdcall MonUniqueDispatchModifierByIndex(struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, int32_t nIndex);
-void __fastcall MonUniqueDispatchModIdle(struct D2UnitStrc * pUnit);
-void __fastcall MonUniqueDispatchModWalk(struct D2UnitStrc * pUnit);
-void __fastcall MonUniqueDispatchModGetHit(struct D2UnitStrc * pUnit);
-void __fastcall MonUniqueDispatchModDeath(struct D2UnitStrc * pUnit);
-void __fastcall MonUniqueDispatchModAttack(struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2);
+// Iterates the monster's MonUModList (up to 9 modifiers) and calls, for each slot, the function pointer at spfnUniqueModMode[modIdx*5 + nIndex], passing bIsChampion. nIndex selects the lifecycle phase (e.g. apply, remove). Skips null entries. Guards: unit must be a monster with valid pMonData and a non-null mod list.
+void __stdcall MonUniqueDispatchModifierByIndex(struct UNIT * pUnit, struct UNIT * pUnit2, int32_t nIndex);
+void __fastcall MonUniqueDispatchModIdle(struct UNIT * pUnit);
+void __fastcall MonUniqueDispatchModWalk(struct UNIT * pUnit);
+void __fastcall MonUniqueDispatchModGetHit(struct UNIT * pUnit);
+void __fastcall MonUniqueDispatchModDeath(struct UNIT * pUnit);
+void __fastcall MonUniqueDispatchModAttack(struct UNIT * pUnit, struct UNIT * pUnit2);
 // Builds the localized display name string (into wszText) for a unique/champion monster by concatenating its rolled affix string-table entries (mods stored in the monster's UnitData pWaypoint array) plus an optional title/suffix string id. Minions get a simpler "<suffix> minion of <owner>" form (string ids 0xf9b/0xc95). For regular uniques it sets font 6, appends the suffix then each modifier's localized word (separated by gnMonsterUniqueNameBuffer), bounded by nPrefixId-1 max characters and a ~0x1e0-pixel width budget measured via DrawText0, then restores the prior font. No-op for non-monsters or monsters without unit data; class ids 0x2c0-0x2c5 skip the modifier loop.
-void __fastcall BuildUniqueName(struct D2UnitStrc * pUnit, uint16_t * wszText, int32_t nPrefixId, uint16_t nSuffixId);
-uint32_t __fastcall GetNameModifierStringId(struct D2UnitStrc * pUnit, uint16_t wMask);
-void __fastcall SetMonStatsTxtAndType(struct D2UnitStrc * pUnit, uint16_t wParam);
+void __fastcall BuildUniqueName(struct UNIT * pUnit, uint16_t * wszText, int32_t nPrefixId, uint16_t nSuffixId);
+uint32_t __fastcall GetNameModifierStringId(struct UNIT * pUnit, uint16_t wMask);
+void __fastcall SetMonStatsTxtAndType(struct UNIT * pUnit, uint16_t wParam);
 // Returns the address of the monster data's AI slot (+0x30). The client never allocates a server AI there; it uses the slot as an int think-delay in frames, decremented each update and reloaded with 5..0x20.
 // Provenance: 1.14d asm 004ae123 LEA EAX,[ECX+0x30]; all 13 callers store small integers through it.
-int32_t * __fastcall GetMonsterAi(struct D2UnitStrc * pUnit);
-int32_t __fastcall GetOwnerGUID(struct D2UnitStrc * pUnit);
-void __fastcall SetOwnerGUID(struct D2UnitStrc * pUnit, int32_t nOwnerGUID);
-int * __fastcall GetAiDataPtr(struct D2UnitStrc * pUnit);
-void __fastcall SetNecroPetGUID(struct D2UnitStrc * pUnit, int nNecroPetGUID);
+int32_t * __fastcall GetMonsterAi(struct UNIT * pUnit);
+int32_t __fastcall GetOwnerGUID(struct UNIT * pUnit);
+void __fastcall SetOwnerGUID(struct UNIT * pUnit, int32_t nOwnerGUID);
+int * __fastcall GetAiDataPtr(struct UNIT * pUnit);
+void __fastcall SetNecroPetGUID(struct UNIT * pUnit, int nNecroPetGUID);
 // Allocates and attaches a D2LightMapStrc to a monster unit. Computes the final light radius as the max of the monster's equipment light and its MonStats2 byLight value; special-cases Den of Evil quest monsters (clamped to radius 3). Replaces any existing light map and updates the unit's stored light radius.
-void __fastcall InitLightMap(struct D2UnitStrc * pUnit);
+void __fastcall InitLightMap(struct UNIT * pUnit);
 // Returns a full 32-bit value: every return path writes all of EAX (MOV EAX,imm32 / XOR EAX,EAX / MOVZX EAX,<narrow>).
-BOOL __fastcall IsMonsterChampion(struct D2UnitStrc * pUnit);
-int32_t __fastcall IsMonsterGhostly(struct D2UnitStrc * pUnit);
+BOOL __fastcall IsMonsterChampion(struct UNIT * pUnit);
+int32_t __fastcall IsMonsterGhostly(struct UNIT * pUnit);
 // Returns a full 32-bit value: every return path writes all of EAX (MOV EAX,imm32 / XOR EAX,EAX / MOVZX EAX,<narrow>).
-BOOL __fastcall IsMonsterUnique(struct D2UnitStrc * pUnit);
-int32_t __fastcall IsMonsterMinion(struct D2UnitStrc * pUnit);
-BOOL __fastcall IsMonsterSuperUnique(struct D2UnitStrc * pUnit);
-void __fastcall ExplodeOwnerMissile(struct D2UnitStrc * pUnit);
+BOOL __fastcall IsMonsterUnique(struct UNIT * pUnit);
+int32_t __fastcall IsMonsterMinion(struct UNIT * pUnit);
+BOOL __fastcall IsMonsterSuperUnique(struct UNIT * pUnit);
+void __fastcall ExplodeOwnerMissile(struct UNIT * pUnit);
 // Returns the catapult's facing direction if pUnit2 is a Catapult (BaseId 0x12a), is within collision distance 2 of pUnit, and pUnit is positioned exactly 3*composite-sprite-dims ahead in the catapult's facing direction. Returns 0 if any condition fails, indicating pUnit is not at the valid firing position.
-uint32_t __fastcall CheckCatapultFiringPosition(struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, uint32_t dwParam1, uint32_t dwParam2);
+uint32_t __fastcall CheckCatapultFiringPosition(struct UNIT * pUnit, struct UNIT * pUnit2, uint32_t dwParam1, uint32_t dwParam2);
 // Core initialization of a freshly allocated monster unit from its MonStats/MonStats2 record. Validates nClassId against the MonStats table, allocates the unit stat list and sets base stats: level (per-difficulty from TreasureClass area), attackrate, velocity%, animrate, and the six per-difficulty resistances (dmg/magic/fire/light/cold/poison), then applies difficulty scaling and base maxhp/hitpoints. Allocates the dynamic path (room nParam1, mode/coords from params) and sets velocity. Creates a player inventory for NPCs/interactables (or special class ids). Sets the update flag (nParam2). For dead/no-deadCol monsters removes collision, shrinks width and switches to corpse collision. Randomizes start gfx frame; sets targetable/shadow/valid-target/can-be-attacked unit flags from MonStats2 isSel/shadow/isAtt. Sets monstats type, special-monster init, light map, creates skill list, applies unique modifiers, then adds the monster's up to 8 skills (level += difficulty MonsterSkillBonus) with their modes. Finally computes an initial facing direction (random or special-case per base/class id, e.g. catapult firing position) and sets the path direction. nParam1=room ptr, pSkillIdPtr/nOverrideMode feed path alloc.
-void __fastcall InitMonsterUnit(struct D2UnitStrc * pUnit, struct D2RoomStrc * pRoom, int32_t nOverrideMode, int32_t nY, int32_t nClassId, uint32_t nAnimMode);
-void __fastcall FreeMonster(struct D2UnitStrc * pUnit);
+void __fastcall InitMonsterUnit(struct UNIT * pUnit, struct ROOM * pRoom, int32_t nOverrideMode, int32_t nY, int32_t nClassId, uint32_t nAnimMode);
+void __fastcall FreeMonster(struct UNIT * pUnit);
 // Morphs an existing unit into a different monster type (nClassId), used by polymorph/transform effects. Validates nClassId against MonStats/MonStats2 tables, then tears down the old unit's gfx, inventory, lightmap and AI param block, assigns the new classId, and rebuilds it: sets velocities/collision, recreates inventory if the new monster is interactive, allocates a fresh stat list and applies base stats (attackrate/velocity/animrate=100, per-difficulty resistances from MonStats, maxhp/hitpoints=0x8000), reseeds the gfx start frame, updates targetable/shadow/attackable unit flags from MonStats2, recreates the skill list adding the 8 MonStats skills, randomizes facing for non-NPCs, reinits gfx (InitUnitGfx) and computes a palette-shift index from TransLvl with special-case overrides for certain classIds/difficulties. Returns early without effect if the unit has no dynamic path.
-void __fastcall TransformToClassId(struct D2UnitStrc * pUnit, int32_t nClassId);
+void __fastcall TransformToClassId(struct UNIT * pUnit, int32_t nClassId);
 // Spawns a spread of missiles for Fetish monsters (BaseId 0x3f). Reads the difficulty-scaled count from MonStatsTxt TreasureClass, seeds an RNG from the unit GUID, and fires nMissileId missiles at alternating X/Y offsets (±5 tiles) around (nTargetX, nTargetY) via MakeMissile.
-void __stdcall SpawnFetishMissileSpread(struct D2UnitStrc * pUnit, eMissilesId nMissileId, int32_t nTargetX, int32_t nTargetY);
-// Spawns blood-trail particle missiles behind a bleeding running monster. Uses the unit seed to probabilistically skip frames (1/25, and 1/3 while running). Only proceeds for UNIT_MONSTER whose MonStats2 byBleed flag is set; spawn count comes from the item_extrablood stat or the passed default. For each drop it picks a direction-biased offset slot, scans the 8 collision-offset slots (gTxtCompilationMemPool tables) for a non-blocking tile near the unit's path X/Y, rolls a blood-missile variant (MISSILE_Blood1 + byBleed range), and creates it via MakeMissile. Advances the seed throughout; return value is a leftover register, not meaningful.
-void __fastcall SpawnBloodParticles(struct D2UnitStrc * pUnit, int nDefaultCount, int nBloodDirSlot);
-// Central per-monster state/mode message dispatcher. Given a message type nParam (0..0x1d), a monster D2UnitStrc, and a server message handle, transitions the monster's path/anim mode: walk/run/move-to (0,1,4,5,etc.), got-hit (6,0x13), death (8) and dying/corpse (9), sequence/skill start (0x14,0x15,0x16), town-walk (0x12), etc. Restores collision and resets the 0x2000 path flag, sets target unit by type/GUID, calculates paths, applies per-classId special cases (unique death overlays/missiles/sounds, burrow transitions, special facing) keyed on the monster's base MonStats id, and updates UNITFLAG targetable/shadow/nodraw flags. Halts via Fog ErrorManager when a required pMessage is null. Tail applies velocity-percent stat changes and dispatches unique-mod walk callbacks. __fastcall (nParam in ECX, pUnit in EDX).
-void __fastcall MonsterMessage(int32_t nMessageType, struct D2UnitStrc * pUnit, struct D2ServerMessageHandleStrc * pMessage);
-struct D2UnitStrc * __fastcall FindOwnerPlayer(struct D2UnitStrc * pUnit);
-uint32_t __fastcall NpcmenuParseSpeechData(struct D2UnitStrc * pUnit, uint8_t * pParam, int * pnSpeechResult);
+void __stdcall SpawnFetishMissileSpread(struct UNIT * pUnit, eMissilesId nMissileId, int32_t nTargetX, int32_t nTargetY);
+// Spawns blood-trail particle missiles behind a bleeding running monster. Uses the unit seed to probabilistically skip frames (1/25, and 1/3 while running). Only proceeds for UNIT_MONSTER whose MonStats2 byBleed flag is set; spawn count comes from the item_extrablood stat or the passed default. For each drop it picks a direction-biased offset slot, scans the 8 collision-offset slots (gTxtCompilationMemPool tables) for a non-blocking tile near the unit's path X/Y, rolls a blood-missile variant (MISSILE_BLOOD1 + byBleed range), and creates it via MakeMissile. Advances the seed throughout; return value is a leftover register, not meaningful.
+void __fastcall SpawnBloodParticles(struct UNIT * pUnit, int nDefaultCount, int nBloodDirSlot);
+// Central per-monster state/mode message dispatcher. Given a message type nParam (0..0x1d), a monster UNIT, and a server message handle, transitions the monster's path/anim mode: walk/run/move-to (0,1,4,5,etc.), got-hit (6,0x13), death (8) and dying/corpse (9), sequence/skill start (0x14,0x15,0x16), town-walk (0x12), etc. Restores collision and resets the 0x2000 path flag, sets target unit by type/GUID, calculates paths, applies per-classId special cases (unique death overlays/missiles/sounds, burrow transitions, special facing) keyed on the monster's base MonStats id, and updates UNITFLAG targetable/shadow/nodraw flags. Halts via Fog ErrorManager when a required pMessage is null. Tail applies velocity-percent stat changes and dispatches unique-mod walk callbacks. __fastcall (nParam in ECX, pUnit in EDX).
+void __fastcall MonsterMessage(int32_t nMessageType, struct UNIT * pUnit, struct D2ServerMessageHandleStrc * pMessage);
+struct UNIT * __fastcall FindOwnerPlayer(struct UNIT * pUnit);
+uint32_t __fastcall NpcmenuParseSpeechData(struct UNIT * pUnit, uint8_t * pParam, int * pnSpeechResult);
 // Client-side initialization of a mercenary unit from a network packet. Sets ISMERC|TARGETABLE flags, reads the name/seed from the packet, rolls stats via RollMercStats using the current player's level and difficulty, then assigns skills (id, level, mode) from the HirelingTxt table, sets the localized name, and recalculates equipped item stats.
-void __fastcall MercInitFromPacket(struct D2UnitStrc * pUnit, struct D2MercInitArgStrc * pMercInit);
-int __fastcall CanBeConverted(struct D2UnitStrc * pUnit);
+void __fastcall MercInitFromPacket(struct UNIT * pUnit, struct D2MercInitArgStrc * pMercInit);
+int __fastcall CanBeConverted(struct UNIT * pUnit);
 void __fastcall CMonstersSetSpawnerMonsterClass(struct D2SCmdSetSpawnerMonsterStrc * pPacket);
 // Client-side monster animation tick / end-of-cycle event dispatcher. Fires MonsterMessage(9) when SplEndDeath is set and both target coords are zero at the end of the frame cycle. Then switches on mode (nParam+4): advances the frame, clears collision/size, sets a path-point flag, or resets size to 0x100 depending on mode 0-3.
-uint32_t __fastcall UpdateMonsterAnimByMode(struct D2UnitStrc * pUnit, struct D2ClientMonAnimModeEntryStrc * pAnimModeEntry);
+uint32_t __fastcall UpdateMonsterAnimByMode(struct UNIT * pUnit, struct D2ClientMonAnimModeEntryStrc * pAnimModeEntry);
 // Client-side per-frame update tick for a monster/NPC unit (param is the unit; aliased as D2DynamicPathStrc). Skips if frozen-and-inactive; reads the unit's animation-mode entry, advances path/trail-effect stepping for walk modes, resolves the client-side target unit from the server path, periodically recalculates pathing, and faces the player when nearby. Computes name-color and the per-anim-mode completion flag, casts queued skill missiles, dispatches unique-mod get-hit handlers, interpolates path direction, fires the skill-anim-end handler, may spawn missile 0x1de on a DOUPDATE object, runs damage-state skill effects, and updates SFX/footstep sounds.
-void __fastcall UpdateUnitNameplate(struct D2UnitStrc * pDynamicPath);
+void __fastcall UpdateUnitNameplate(struct UNIT * pDynamicPath);
 void StaticInitGnMonsterUniqueNameBuffer();
 #endif // D2_MODULE_D2Client
 // 11 internal functions (defined in .cpp)

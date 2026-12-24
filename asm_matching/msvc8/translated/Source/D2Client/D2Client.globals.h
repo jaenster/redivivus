@@ -21,8 +21,8 @@ class ButtonWrapper;
 struct D2AutomapLayerStrc;
 struct D2BitBufferStrc;
 struct D2DialogStrc;
-struct D2DrlgActStrc;
-struct D2GameViewStrc;
+struct ACT;
+struct TVIEWDATA;
 struct D2Game_Line0x546 {
     operator uint64_t() const { return *reinterpret_cast<const uint64_t*>(this); }
 
@@ -35,16 +35,17 @@ struct D2MonsterCofStatusEntryStrc;
 struct D2NpcMenuOptions;
 struct D2RosterStrc;
 struct D2UIFlagInitStrc;
-struct D2UIMouseMsgStrc;
-struct D2UnitStrc;
+struct PARAMS;
+struct UNIT;
 struct D2WaypointStrc;
 struct DC6;
 class EditBoxWrapper;
 class SpinnerWrapper;
 typedef int (__stdcall *D2NpcMenuOptionFunc)();
-typedef void (__stdcall *fnD2InitUIFlagFunction)(D2UIMouseMsgStrc * param_1);
+typedef void (__stdcall *fnD2InitUIFlagFunction)(PARAMS * param_1);
 
 // Full type definitions (used by value in globals)
+
 #ifndef D2_DEFINED_D2ClientLightPulseStrc
 #define D2_DEFINED_D2ClientLightPulseStrc
 struct D2ClientLightPulseStrc {
@@ -129,7 +130,7 @@ namespace D2Client { namespace UI { namespace Inv {
 extern uint32_t nScreenMode;
 }}} // namespace D2Client::UI::Inv
 namespace D2Client { namespace UNIT { namespace CUnit {
-extern D2UnitStrc * pPlayerUnit;
+extern ::UNIT * pPlayerUnit;
 }}} // namespace D2Client::UNIT::CUnit
 namespace D2Client { namespace Waypoint {
 extern D2WaypointStrc * pWaypoint;
@@ -142,14 +143,14 @@ extern char s___AV__TSExplicitList_USGAMEDATA__0070f584[48];
 extern D2ClientLightPulseStrc gRoomLightPulse;
 extern uint32_t gnTradePlayerGoldAmount;
 extern uint32_t gnTradeAcceptedFlags;
-extern BOOL bReceivedQuestAvailabilityPacket;
+extern BOOL sgbInit;
 extern int gnNpcShopSecondActiveTab;
 } // namespace D2Client
 namespace D2Client { namespace _Message {
 extern uint32_t gnLastMouseButtonEventType;
 }} // namespace D2Client::_Message
 namespace D2Client { namespace ClientModeInGame {
-extern eD2ClientAppMode gdwAppMode;
+extern eD2ClientAppMode gnAppMode;
 extern D2IniConfigStrc * D2IniData_client;
 }} // namespace D2Client::ClientModeInGame
 namespace D2Client { namespace Cursor {
@@ -179,13 +180,13 @@ namespace D2Client { namespace GAME { namespace Game {
 // lpCriticalSection parameter of EnterCriticalSection
 extern _RTL_CRITICAL_SECTION gHostGameStateCs;
 extern int ServerLoadingComplete;
-extern D2DrlgActStrc * sgpDrlgAct;
+extern ACT * ghAct;
 extern D2Game_Line0x546 * D2GameGame0x546;
 extern uint32_t gnWeatherOverlayActId;
-extern D2GameViewStrc * D2GameView;
+extern TVIEWDATA * D2GameView;
 extern uint32_t gnAlwaysRun;
 // NAME IS WRONG - this is the accelerator table, not a "loaded" flag. It was typed `bool` while all
-// three of its accesses are dword: LoadLNG stores LoadAcceleratorsA(ghLngLibrary,0x64) here,
+// three of its accesses are dword: LoadLNG stores LoadAcceleratorsA(sghLNGInstance,0x64) here,
 // FreeLanguage clears it, and MessageGameLoop passes it to TranslateAcceleratorA. Retyped HACCEL on
 // the operand width.
 extern HACCEL ghAccelTable;
@@ -202,13 +203,13 @@ namespace D2Client { namespace GAME { namespace Select {
 extern uint32_t gbSuppressItemSelection;
 }}} // namespace D2Client::GAME::Select
 namespace D2Client { namespace GAME { namespace Sound {
-extern BOOL pAudioMixerInterface;
+extern BOOL sgfSoundChannelsActive;
 }}} // namespace D2Client::GAME::Sound
 namespace D2Client { namespace GAME { namespace View {
 extern uint32_t gnLastLightmapUpdateFrame;
 }}} // namespace D2Client::GAME::View
 namespace D2Client { namespace Lng {
-extern HMODULE ghLngLibrary;
+extern HMODULE sghLNGInstance;
 // lpLibFileName parameter of LoadLibraryExA
 extern char gszLngFileName[260];
 }} // namespace D2Client::Lng
@@ -242,7 +243,7 @@ namespace D2Client { namespace UI { namespace Dialog {
 extern D2DialogStrc * gpDialog;
 extern uint32_t gnDialogCounter_b;
 extern D2DialogStrc * gpTradeAgreeDialog;
-extern D2DialogStrc * gpTradeCancelDialog;
+extern D2DialogStrc * sghDialogWaitingForOther;
 extern D2DialogStrc * gpHoradricCubeDialog;
 }}} // namespace D2Client::UI::Dialog
 namespace D2Client { namespace UI { namespace Draw {
@@ -255,12 +256,12 @@ extern int ScreenSizeY;
 extern int32_t gpInventoryContextUi;
 extern int gnPanelOffsetX;
 extern int gnPanelOffsetY;
-extern int g_nCurrentInventoryPage;
+extern int sgInventoryMode;
 extern uint32_t gbInvExpansionTabVisible;
 extern uint32_t gpInvItemDescPending;
 }}} // namespace D2Client::UI::Inv
 namespace D2Client { namespace UI { namespace npcmenu {
-extern D2UnitStrc * gnMonsterSpecialType;
+extern ::UNIT * gnMonsterSpecialType;
 extern uint32_t gnNpcMenuMercHireCost1;
 extern uint32_t gnNpcMenuMercHireCost2;
 extern uint8_t gbNpcMenuTransactionPending;
@@ -289,7 +290,7 @@ extern int WindowSizeX;
 namespace D2Client { namespace UI { namespace Trade {
 extern uint32_t gdwTradeThrottleTimestamp;
 extern bool gbTradeResetFlag;
-extern int32_t g_nTradeWindowState;
+extern int32_t g_nTradeWindowState; // eD2ClientTradeState
 }}} // namespace D2Client::UI::Trade
 namespace D2Client { namespace UI { namespace ui {
 extern int ScreenSizeX;
@@ -314,8 +315,8 @@ extern uint32_t gnCursorItemUnitId;
 extern uint32_t gnTextSystemInitFlag;
 }}} // namespace D2Client::UI::UseItem
 namespace D2Client { namespace UNIT { namespace CUnit {
-extern D2UnitStrc * ClientSideUnitHashTables[6][128];
-extern D2UnitStrc * ServerSideUnitHashTables[6][128];
+extern ::UNIT * ClientSideUnitHashTables[6][128];
+extern ::UNIT * ServerSideUnitHashTables[6][128];
 extern uint32_t nNextGUID;
 }}} // namespace D2Client::UNIT::CUnit
 namespace D2Client { namespace UNIT { namespace Monster {

@@ -6,6 +6,7 @@
 #include "Source/D2Hell/D2Hell.h"
 #include "Source/Fog/Fog.h"
 #include "Source/D2Headers/d2_platform.h"
+#include "Source/D2Headers/D2OriginalLimits.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -25,7 +26,7 @@ namespace D2CMP { namespace Pallete {
 D2_VC8_OPTIMIZE("", off)
 // 1.14d mac: 001320db
 void __fastcall PaletteLoadFromFile(char * szPaletteName, int32_t nPaletteSet) {
-    D2MPQFileStrc* pArchive;
+    FILEREC* pArchive;
     uint32_t nPaletteDataSize;
     {
       char szPath[256];
@@ -73,19 +74,20 @@ void __stdcall PaletteSetAct(int32_t nAct) {
 
 // 1.14d mac: 00132244
 uint8_t * __stdcall PaletteGetItemPalette(int32_t nPaletteSet, int32_t nRow) {
-    if (nPaletteSet < 9 && nRow < 0x15 && nPaletteSet && (nPaletteSet <= 2 || nPaletteSet > 4)) {
+    if (nPaletteSet < NUM_ICLASSES && nRow < NUM_ITRANSFORMS && nPaletteSet && (nPaletteSet <= 2 || nPaletteSet > 4)) {
       return gaItemPaletteData + (nPaletteSet * 0x69 + nRow) * 0x100;
     }
 
     return nullptr;
 }
 
-int __fastcall FindLowestSetBitThunk(int dwMask) {
-    int32_t nLowestBit = D2Hell::D2MemFindLowestSetBit(dwMask);
+int __fastcall GetFirstBitThunk(int dwMask) {
+    int32_t nLowestBit = D2Hell::GetFirstBit(dwMask);
     return nLowestBit;
 }
 
-uint32_t __stdcall PaletteGetColorShiftIndex(int32_t nIndex, uint32_t dwMask) {
+// Not about colours: puts direction nIndex of a sprite with 1, 2, 4 ... 32 directions in drawing order.
+uint32_t __stdcall PaletteGetColorShiftIndex(int32_t nIndex, uint32_t nNumberOfDirections) {
     // Static local variables (originally global data)
     static uint32_t gdwPaletteTableSize[736] = {
     0x0,
@@ -826,7 +828,7 @@ uint32_t __stdcall PaletteGetColorShiftIndex(int32_t nIndex, uint32_t dwMask) {
     0x3f
 }; D2_STATIC_GUARD(gdwPaletteTableSize, "D2CMP::Pallete::PaletteGetColorShiftIndex::gdwPaletteTableSize");
 
-    int32_t nLowestBit = D2Hell::D2MemFindLowestSetBit(dwMask);
+    int32_t nLowestBit = D2Hell::GetFirstBit(nNumberOfDirections);
     return gdwPaletteTableSize[nLowestBit * 0x20 + nIndex];
 }
 

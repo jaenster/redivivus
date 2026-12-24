@@ -25,7 +25,7 @@ namespace ItemTbls = D2Common::DATATBLS::ItemTbls;
 
 namespace {
 
-void ItemStat(D2UnitStrc * pItem, eD2UnitStat eStat, int32_t nValue, uint16_t nLayer = 0) {
+void ItemStat(UNIT * pItem, eD2UnitStat eStat, int32_t nValue, uint16_t nLayer = 0) {
     if (!pItem->pStatsEx) {
         SE::AllocStatListEx(pItem, 0, nullptr, nullptr);
     }
@@ -33,24 +33,24 @@ void ItemStat(D2UnitStrc * pItem, eD2UnitStat eStat, int32_t nValue, uint16_t nL
 }
 
 // A unit of another type: item getters see "not an item".
-D2UnitStrc * NewMonster() {
+UNIT * NewMonster() {
     return &D2cMakeUnit(UNIT_MONSTER, 0, 2)->u;
 }
 
 }  // namespace
 
 TEST_CASE("d2common: item data setters and getters round trip on a hand-built item") {
-    D2UnitStrc * pItem = D2cNewItem(0);
+    UNIT * pItem = D2cNewItem(0);
     // CreateDataItem (0016f7e7) zeroes the data and sets the owner GUID to -1.
     CHECK(CItems::GetItemDataPlayerGUID(pItem) == -1);
     CHECK(CItems::GetItemDataFileIndex(pItem) == 0);
-    CHECK(CItems::GetItemQuality(pItem) == QUALITY_NORMAL);
+    CHECK(CItems::ITEMSDataGetModType(pItem) == QUALITY_NORMAL);
 
-    CItems::SetBodyLoc(pItem, BODYLOC_L_ARM);
-    CHECK(CItems::GetBodyLocation(pItem) == BODYLOC_L_ARM);
+    CItems::SetBodyLoc(pItem, INVBODYLOC_LARM);
+    CHECK(CItems::GetBodyLocation(pItem) == INVBODYLOC_LARM);
 
     D2SeedStrc * pSeed = CItems::GetItemSeed(pItem);
-    REQUIRE(pSeed == &pItem->pUnitData.pUnitDataItem->sSeed);
+    REQUIRE(pSeed == &pItem->uTypeData.pUnitDataItem->sSeed);
     CItems::ResetItemSeed(pItem);
     const uint32_t nLow = pSeed->nSeedLow;
     const uint32_t nHigh = pSeed->nSeedHigh;
@@ -61,7 +61,7 @@ TEST_CASE("d2common: item data setters and getters round trip on a hand-built it
     CHECK(CItems::GetModSeed(pItem) == 0x12345678u);
 
     CItems::SetItemQuality(pItem, QUALITY_RARE);
-    CHECK(CItems::GetItemQuality(pItem) == QUALITY_RARE);
+    CHECK(CItems::ITEMSDataGetModType(pItem) == QUALITY_RARE);
 
     for (int i = 0; i < 3; ++i) {
         CItems::SetMagixPrefix(pItem, (int16_t)(100 + i), i);
@@ -83,9 +83,9 @@ TEST_CASE("d2common: item data setters and getters round trip on a hand-built it
     CHECK(CItems::GetItemDataItemLevel(pItem) == 1);
     CItems::SetItemDataItemLevel(pItem, 85);
     CHECK(CItems::GetItemDataItemLevel(pItem) == 85);
-    pItem->pUnitData.pUnitDataItem->nItemLevel = -4;
+    pItem->uTypeData.pUnitDataItem->nItemLevel = -4;
     CHECK(CItems::GetItemDataItemLevel(pItem) == 1);
-    const int nStored = pItem->pUnitData.pUnitDataItem->nItemLevel;
+    const int nStored = pItem->uTypeData.pUnitDataItem->nItemLevel;
     CHECK(nStored == 1);     // the getter writes the clamp back
 
     CItems::SetItemDataPage(pItem, INVPAGE_CUBE);
@@ -121,41 +121,41 @@ TEST_CASE("d2common: item data setters and getters round trip on a hand-built it
     // Item commands: bRemove set ORs the bits in, clear masks them out.
     CItems::EditItemDataD2ItemCmd(pItem, ITEMCMD_DELETE | ITEMCMD_BELT_ADD_ITEM, TRUE);
     CHECK(CItems::GetItemDataD2ItemCmd(pItem) == (ITEMCMD_DELETE | ITEMCMD_BELT_ADD_ITEM));
-    CHECK(CItems::CheckItemDataD2ItemCmd(pItem, ITEMCMD_BELT_ADD_ITEM) == (uint32_t)ITEMCMD_BELT_ADD_ITEM);
+    CHECK(CItems::ITEMSDataTestCmdFlags(pItem, ITEMCMD_BELT_ADD_ITEM) == (uint32_t)ITEMCMD_BELT_ADD_ITEM);
     CItems::EditItemDataD2ItemCmd(pItem, ITEMCMD_DELETE, FALSE);
     CHECK(CItems::GetItemDataD2ItemCmd(pItem) == ITEMCMD_BELT_ADD_ITEM);
-    CHECK(CItems::CheckItemDataD2ItemCmd(pItem, ITEMCMD_DELETE) == 0u);
+    CHECK(CItems::ITEMSDataTestCmdFlags(pItem, ITEMCMD_DELETE) == 0u);
 
     D2cFreeItem(pItem);
 }
 
 TEST_CASE("d2common: item flags set, clear and read back through every flag getter") {
-    D2UnitStrc * pItem = D2cNewItem(0);
-    CHECK(CItems::GetItemDataD2ItemFlag(pItem) == 0);
-    D2cItemFlag(pItem, ITEMFLAG_IDENTIFIED);
-    D2cItemFlag(pItem, ITEMFLAG_ETHEREAL);
-    CHECK(CItems::GetItemDataD2ItemFlag(pItem) == (ITEMFLAG_IDENTIFIED | ITEMFLAG_ETHEREAL));
-    CHECK(CItems::CheckItemFlag(pItem, ITEMFLAG_IDENTIFIED, 0, nullptr) != 0);
-    CHECK(CItems::CheckItemFlag(pItem, ITEMFLAG_BROKEN, 0, nullptr) == 0);
-    CHECK(CItems::GetItemDataD2ItemFlagIsEthereal(pItem) == (uint32_t)ITEMFLAG_ETHEREAL);
+    UNIT * pItem = D2cNewItem(0);
+    CHECK(CItems::ITEMSDataGetFlags(pItem) == 0);
+    D2cItemFlag(pItem, ITEM_FLAG_IDENTIFIED);
+    D2cItemFlag(pItem, ITEM_FLAG_ETHEREAL);
+    CHECK(CItems::ITEMSDataGetFlags(pItem) == (ITEM_FLAG_IDENTIFIED | ITEM_FLAG_ETHEREAL));
+    CHECK(CItems::ITEMSDataTestFlagsDebug(pItem, ITEM_FLAG_IDENTIFIED, 0, nullptr) != 0);
+    CHECK(CItems::ITEMSDataTestFlagsDebug(pItem, ITEM_FLAG_BROKEN, 0, nullptr) == 0);
+    CHECK(CItems::GetItemDataD2ItemFlagIsEthereal(pItem) == (uint32_t)ITEM_FLAG_ETHEREAL);
 
     // Not broken and not disabled, until either flag is set.
     CHECK(CItems::CheckIfItemIsNotBrokenAndNotDisabled(pItem) == 1);
-    D2cItemFlag(pItem, ITEMFLAG_BROKEN);
+    D2cItemFlag(pItem, ITEM_FLAG_BROKEN);
     CHECK(CItems::CheckIfItemIsNotBrokenAndNotDisabled(pItem) == 0);
-    D2cItemFlag(pItem, ITEMFLAG_BROKEN, false);
-    D2cItemFlag(pItem, ITEMFLAG_DISABLED);
+    D2cItemFlag(pItem, ITEM_FLAG_BROKEN, false);
+    D2cItemFlag(pItem, ITEM_FLAG_DISABLED);
     CHECK(CItems::CheckIfItemIsNotBrokenAndNotDisabled(pItem) == 0);
-    D2cItemFlag(pItem, ITEMFLAG_DISABLED, false);
+    D2cItemFlag(pItem, ITEM_FLAG_DISABLED, false);
     CHECK(CItems::CheckIfItemIsNotBrokenAndNotDisabled(pItem) == 1);
 
-    D2cItemFlag(pItem, ITEMFLAG_ETHEREAL, false);
+    D2cItemFlag(pItem, ITEM_FLAG_ETHEREAL, false);
     CHECK(CItems::GetItemDataD2ItemFlagIsEthereal(pItem) == 0u);
-    CHECK(CItems::GetItemDataD2ItemFlag(pItem) == ITEMFLAG_IDENTIFIED);
+    CHECK(CItems::ITEMSDataGetFlags(pItem) == ITEM_FLAG_IDENTIFIED);
 
     // The two pure flag helpers (00170916, 00170921).
-    CHECK(CItems::CheckFlag(ITEMFLAG_IDENTIFIED | ITEMFLAG_NEW, ITEMFLAG_NEW) == (uint32_t)ITEMFLAG_NEW);
-    CHECK(CItems::CheckFlag(ITEMFLAG_IDENTIFIED, ITEMFLAG_NEW) == 0u);
+    CHECK(CItems::ITEMSTestFlags(ITEM_FLAG_IDENTIFIED | ITEM_FLAG_NEW, ITEM_FLAG_NEW) == (uint32_t)ITEM_FLAG_NEW);
+    CHECK(CItems::ITEMSTestFlags(ITEM_FLAG_IDENTIFIED, ITEM_FLAG_NEW) == 0u);
     uint32_t nFlags = 0x10;
     CItems::SetServerSideFlag(&nFlags, 0x101, TRUE);
     CHECK(nFlags == 0x111u);
@@ -166,7 +166,7 @@ TEST_CASE("d2common: item flags set, clear and read back through every flag gett
 }
 
 TEST_CASE("d2common: item quality magic or better means qualities 4 through 9") {
-    D2UnitStrc * pItem = D2cNewItem(0);
+    UNIT * pItem = D2cNewItem(0);
     const int aExpect[11] = {0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0};
     for (int q = 0; q < (int)_countof(aExpect); ++q) {
         CItems::SetItemQuality(pItem, (eD2ItemQuality)q);
@@ -175,33 +175,33 @@ TEST_CASE("d2common: item quality magic or better means qualities 4 through 9") 
     }
     D2cFreeItem(pItem);
 
-    D2UnitStrc * pMon = NewMonster();
+    UNIT * pMon = NewMonster();
     CHECK(CItems::CheckItemDataItemQualityIsMagicOrBetter(pMon) == 0);
     CHECK(CItems::CheckItemDataItemQualityIsMagicOrBetter(nullptr) == 0);
     free(D2cTestUnitOf(pMon));
 }
 
 TEST_CASE("d2common: item data getters give their defaults for a non-item or a null unit") {
-    D2UnitStrc * pMon = NewMonster();
-    D2UnitStrc * aUnits[2] = {pMon, nullptr};
+    UNIT * pMon = NewMonster();
+    UNIT * aUnits[2] = {pMon, nullptr};
     for (int i = 0; i < (int)_countof(aUnits); ++i) {
-        D2UnitStrc * p = aUnits[i];
+        UNIT * p = aUnits[i];
         CAPTURE(i);
-        CHECK(CItems::GetBodyLocation(p) == BODYLOC_NONE);
+        CHECK(CItems::GetBodyLocation(p) == INVBODYLOC_NONE);
         CHECK(CItems::GetItemSeed(p) == nullptr);
         CHECK(CItems::GetModSeed(p) == 0u);
-        CHECK(CItems::GetItemQuality(p) == QUALITY_NORMAL);
+        CHECK(CItems::ITEMSDataGetModType(p) == QUALITY_NORMAL);
         CHECK(CItems::GetMagicPrefix(p, 0) == 0);
         CHECK(CItems::GetMagicSuffix(p, 2) == 0);
         CHECK(CItems::GetAutoMagic(p) == 0);
         CHECK(CItems::GetRarePrefix(p) == 0);
         CHECK(CItems::GetRareSuffix(p) == 0);
-        CHECK(CItems::CheckItemFlag(p, ITEMFLAG_IDENTIFIED, 0, nullptr) == 0);
-        CHECK(CItems::GetItemDataD2ItemFlag(p) == 0);   // ~(every flag)
-        CHECK(CItems::CheckItemDataD2ItemCmd(p, ITEMCMD_DELETE) == 0u);
+        CHECK(CItems::ITEMSDataTestFlagsDebug(p, ITEM_FLAG_IDENTIFIED, 0, nullptr) == 0);
+        CHECK(CItems::ITEMSDataGetFlags(p) == 0);   // ~(every flag)
+        CHECK(CItems::ITEMSDataTestCmdFlags(p, ITEMCMD_DELETE) == 0u);
         CHECK(CItems::GetItemDataD2ItemCmd(p) == 0);
         CHECK(CItems::GetItemDataItemLevel(p) == 1);
-        CHECK(CItems::GetContainingInventoryPage(p) == INVPAGE_None);
+        CHECK(CItems::GetContainingInventoryPage(p) == INV_NO_PAGE);
         CHECK(CItems::GetItemDataExchangePage(p) == 0xff);
         CHECK(CItems::GetItemDataPreviousPage(p) == 0xff);
         CHECK(CItems::GetItemDataPlayerName(p) == nullptr);
@@ -215,14 +215,14 @@ TEST_CASE("d2common: item data getters give their defaults for a non-item or a n
         CHECK(n0 == 0);
         CHECK(n1 == 0);
         // The setters leave a non-item alone.
-        CItems::SetBodyLoc(p, BODYLOC_HEAD);
+        CItems::SetBodyLoc(p, INVBODYLOC_HEAD);
         CItems::SetItemQuality(p, QUALITY_UNIQUE);
         CItems::SetMagixPrefix(p, 1, 0);
         CItems::SetMagicSuffix(p, 1, 0);
         CItems::SetAutoMagic(p, 1);
         CItems::SetRarePrefix(p, 1);
         CItems::SetRareSuffix(p, 1);
-        CItems::EditItemDataItemFlag(p, ITEMFLAG_IDENTIFIED, TRUE);
+        CItems::EditItemDataItemFlag(p, ITEM_FLAG_IDENTIFIED, TRUE);
         CItems::EditItemDataD2ItemCmd(p, ITEMCMD_DELETE, TRUE);
         CItems::SetItemDataItemLevel(p, 9);
         CItems::SetItemDataPage(p, INVPAGE_CUBE);
@@ -235,17 +235,17 @@ TEST_CASE("d2common: item data getters give their defaults for a non-item or a n
         CItems::SetUnknown1(p, 1, 2);
         CItems::ResetItemSeed(p);
     }
-    CHECK(pMon->pUnitData.pUnitDataItem == nullptr);   // no item data appeared
+    CHECK(pMon->uTypeData.pUnitDataItem == nullptr);   // no item data appeared
     free(D2cTestUnitOf(pMon));
 }
 
 TEST_CASE("d2common: an item without item data reads as the non-item defaults") {
     D2cTestUnit * t = D2cMakeUnit(UNIT_ITEM, 0, 3);
-    D2UnitStrc * p = &t->u;
-    REQUIRE(p->pUnitData.pUnitDataItem == nullptr);
-    CHECK(CItems::GetBodyLocation(p) == BODYLOC_NONE);
+    UNIT * p = &t->u;
+    REQUIRE(p->uTypeData.pUnitDataItem == nullptr);
+    CHECK(CItems::GetBodyLocation(p) == INVBODYLOC_NONE);
     CHECK(CItems::GetItemSeed(p) == nullptr);
-    CHECK(CItems::GetItemQuality(p) == QUALITY_NORMAL);
+    CHECK(CItems::ITEMSDataGetModType(p) == QUALITY_NORMAL);
     CHECK(CItems::GetItemDataItemLevel(p) == 1);
     CHECK(CItems::GetItemDataExchangePage(p) == 0xff);
     CHECK(CItems::GetItemDataEarLevel(p) == 1);
@@ -256,9 +256,9 @@ TEST_CASE("d2common: an item without item data reads as the non-item defaults") 
     CHECK(n0 == 0);
     CHECK(n1 == 0);
     CItems::SetUnknown1(p, 1, 2);
-    CItems::EditItemDataItemFlag(p, ITEMFLAG_IDENTIFIED, TRUE);
+    CItems::EditItemDataItemFlag(p, ITEM_FLAG_IDENTIFIED, TRUE);
     CItems::EditItemDataD2ItemCmd(p, ITEMCMD_DELETE, TRUE);
-    CHECK(p->pUnitData.pUnitDataItem == nullptr);
+    CHECK(p->uTypeData.pUnitDataItem == nullptr);
     // Free on an item without data only unlinks it from an inventory it is not in.
     CItems::Free(nullptr, p);
     free(t);
@@ -280,7 +280,7 @@ TEST_CASE("d2common: class life and mana bonuses scale the value by the class's 
         }
         free(t);
     }
-    D2UnitStrc * pMon = NewMonster();
+    UNIT * pMon = NewMonster();
     CHECK(CItems::GetBonusLifeBasedOnClass(pMon, 10) == 20);
     CHECK(CItems::GetBonusManaBasedOnClass(pMon, 10) == 10);
     CHECK(CItems::GetBonusLifeBasedOnClass(nullptr, 6) == 12);
@@ -293,14 +293,14 @@ TEST_CASE("d2common: items.txt column getters read the Hand Axe row") {
     // weapons.txt Hand Axe: type axe, code hax, level 3, wclass/2handedwclass 1hs, component 5,
     // invwidth 1, invheight 3, missiletype 35, durwarning 7, qntwarning 0, StrBonus 100,
     // gemsockets 2, gemapplytype 0, bitfield1 3, hasinv 1, normcode hax, ubercode 9ha.
-    D2UnitStrc * pAxe = D2cNewItemOfCode("hax");
+    UNIT * pAxe = D2cNewItemOfCode("hax");
     const D2ItemsTxt * pTxt = D2cItemTxt("hax");
     REQUIRE(pTxt != nullptr);
     CHECK(CItems::GetItemsTxtCode(pAxe) == D2cItemCode("hax"));
     CHECK(CItems::IItemGetItemsTxtNormCode(pAxe) == (int32_t)D2cItemCode("hax"));
     CHECK(CItems::GetItemsTxtAlternateGfxIfExists(pAxe) == (int32_t)D2cItemCode("hax"));
     CHECK(CItems::GetType(D2cItemClassOf("hax")) == ITEMTYPE_Axe);
-    CHECK(CItems::GetItemDataType(pAxe) == ITEMTYPE_Axe);
+    CHECK(CItems::ITEMSGetType(pAxe) == ITEMTYPE_Axe);
     CHECK(CItems::GetItemsTxtLevel(pAxe) == 3);
     CHECK(CItems::GetItemsTxtComponent(pAxe) == 5);
     char nW = 0;
@@ -333,7 +333,7 @@ TEST_CASE("d2common: items.txt column getters read the Hand Axe row") {
     CHECK(CItems::CheckItemsTxtTransmogrify(pAxe) == 0);
 
     // A getter on a non-item gives its own default.
-    D2UnitStrc * pMon = NewMonster();
+    UNIT * pMon = NewMonster();
     CHECK(CItems::GetItemsTxtStrBonus(pMon) == 100);
     CHECK(CItems::GetItemsTxtDexBonus(pMon) == 100);
     CHECK(CItems::GetItemsTxtWClass(pMon) == 0);
@@ -344,7 +344,7 @@ TEST_CASE("d2common: items.txt column getters read the Hand Axe row") {
     CHECK(CItems::IsStackable(pMon) == 0);
     CHECK(CItems::IsUseable(pMon) == 0);
     CHECK(CItems::HasWeaponClass(pMon, (int32_t)D2cItemCode("1hs")) == 0);
-    CHECK(CItems::GetItemDataType(pMon) == ITEMTYPE_None1);
+    CHECK(CItems::ITEMSGetType(pMon) == ITEMTYPE_None1);
     CHECK(CItems::GetHavInv((uint32_t)-1) == 0);
     CHECK(CItems::GetGemSockets((uint32_t)-1) == 0);
     free(D2cTestUnitOf(pMon));
@@ -356,7 +356,7 @@ TEST_CASE("d2common: weapon class, two-handedness and normal-code lookups across
     // weapons.txt: 2hs wclass 1hs, 2handedwclass 2hs, 2handed 1, 1or2handed 1, rangeadder 2;
     // sst wclass stf, 2handed 1; sbw wclass bow; jav wclass 1ht;
     // ktr wclass ht1; armor.txt xap (War Hat) normcode cap.
-    D2UnitStrc * p2hs = D2cNewItemOfCode("2hs");
+    UNIT * p2hs = D2cNewItemOfCode("2hs");
     CHECK(CItems::GetItemsTxtDw2HandedWClass(p2hs) == (int32_t)D2cItemCode("2hs"));
     CHECK(CItems::HasWeaponClass(p2hs, (int32_t)D2cItemCode("1hs")) == 1);
     CHECK(CItems::HasWeaponClass(p2hs, (int32_t)D2cItemCode("2hs")) == 0);
@@ -371,18 +371,18 @@ TEST_CASE("d2common: weapon class, two-handedness and normal-code lookups across
         int nAnim;
     } aRows[] = {{"sbw", 1}, {"hax", 2}, {"2hs", 2}, {"jav", 3}, {"sst", 4}, {"ktr", 12}};
     for (const auto & r : aRows) {
-        D2UnitStrc * p = D2cNewItemOfCode(r.sz);
+        UNIT * p = D2cNewItemOfCode(r.sz);
         CAPTURE(r.sz);
         CHECK(CItems::GetWeaponAnimClass(p) == r.nAnim);
         D2cFreeItem(p);
     }
     // A cap's wclass is none of the eight.
-    D2UnitStrc * pCap = D2cNewItemOfCode("cap");
+    UNIT * pCap = D2cNewItemOfCode("cap");
     CHECK(CItems::GetWeaponAnimClass(pCap) == 0);
     D2cFreeItem(pCap);
 
     // A javelin's strength and dexterity bonus columns are its own (not the default 100).
-    D2UnitStrc * pJav = D2cNewItemOfCode("jav");
+    UNIT * pJav = D2cNewItemOfCode("jav");
     const int16_t nStrBonus = D2cItemTxt("jav")->nStrBonus;
     const int16_t nDexBonus = D2cItemTxt("jav")->nDexBonus;
     REQUIRE(nStrBonus != 100);
@@ -390,7 +390,7 @@ TEST_CASE("d2common: weapon class, two-handedness and normal-code lookups across
     CHECK(CItems::GetItemsTxtDexBonus(pJav) == nDexBonus);
     D2cFreeItem(pJav);
 
-    D2UnitStrc * pWarHat = D2cNewItemOfCode("xap");
+    UNIT * pWarHat = D2cNewItemOfCode("xap");
     CHECK(CItems::IItemGetItemsTxtNormCode(pWarHat) == (int32_t)D2cItemCode("cap"));
     D2cFreeItem(pWarHat);
     D2cFreeItem(p2hs);
@@ -406,26 +406,26 @@ TEST_CASE("d2common: stack sizes come from items.txt and item_extra_stack, cappe
     const int nSpawn = pTxt->dwSpawnStack;
     REQUIRE(nMax > 1);
     REQUIRE(nMax < 400);
-    D2UnitStrc * pKnife = D2cNewItemOfCode("tkf");
+    UNIT * pKnife = D2cNewItemOfCode("tkf");
     CHECK(CItems::IsStackable(pKnife) == 1);
     CHECK(CItems::ItemsGetMaxStack(D2cItemClassOf("tkf")) == nMax);
     CHECK(CItems::GetMinStack(D2cItemClassOf("tkf")) == nMin);
     CHECK(CItems::GetSpawnStack(D2cItemClassOf("tkf")) == nSpawn);
     CHECK(CItems::GetItemsTxtMinStack(pKnife) == nMin);
     CHECK(CItems::GetItemsTxtSpawnStack(pKnife) == nSpawn);
-    CHECK(CItems::GetMaxStack(pKnife) == nMax);
-    ItemStat(pKnife, UNITSTAT_item_extra_stack, 30);
-    CHECK(CItems::GetMaxStack(pKnife) == nMax + 30);
-    ItemStat(pKnife, UNITSTAT_item_extra_stack, 511 - nMax);
-    CHECK(CItems::GetMaxStack(pKnife) == 511);
-    ItemStat(pKnife, UNITSTAT_item_extra_stack, 1000);
-    CHECK(CItems::GetMaxStack(pKnife) == 511);
+    CHECK(CItems::ITEMSGetMaxStack(pKnife) == nMax);
+    ItemStat(pKnife, STATS_ITEM_EXTRA_STACK, 30);
+    CHECK(CItems::ITEMSGetMaxStack(pKnife) == nMax + 30);
+    ItemStat(pKnife, STATS_ITEM_EXTRA_STACK, 511 - nMax);
+    CHECK(CItems::ITEMSGetMaxStack(pKnife) == 511);
+    ItemStat(pKnife, STATS_ITEM_EXTRA_STACK, 1000);
+    CHECK(CItems::ITEMSGetMaxStack(pKnife) == 511);
     D2cFreeItem(pKnife);
 
     // misc.txt gld: maxstack 5000, already past the cap.
-    D2UnitStrc * pGold = D2cNewItemOfCode("gld");
+    UNIT * pGold = D2cNewItemOfCode("gld");
     CHECK(CItems::ItemsGetMaxStack(D2cItemClassOf("gld")) == 5000);
-    CHECK(CItems::GetMaxStack(pGold) == 511);
+    CHECK(CItems::ITEMSGetMaxStack(pGold) == 511);
     D2cFreeItem(pGold);
 }
 
@@ -433,10 +433,10 @@ TEST_CASE("d2common: quest, unique, useable and transmogrify flags of misc and q
     ENGINE_TEST_REQUIRE_DATA();
     // weapons.txt leg (Wirt's Leg): quest 1; hdm (Horadric Malus): unique 1, quest 4, type hamm;
     // misc.txt bks (Bark Scroll): type ques, quest 5; hp1 useable 1; misc.txt hrt Transmogrify 1.
-    D2UnitStrc * pLeg = D2cNewItemOfCode("leg");
-    D2UnitStrc * pMalus = D2cNewItemOfCode("hdm");
-    D2UnitStrc * pScroll = D2cNewItemOfCode("bks");
-    D2UnitStrc * pPotion = D2cNewItemOfCode("hp1");
+    UNIT * pLeg = D2cNewItemOfCode("leg");
+    UNIT * pMalus = D2cNewItemOfCode("hdm");
+    UNIT * pScroll = D2cNewItemOfCode("bks");
+    UNIT * pPotion = D2cNewItemOfCode("hp1");
     CHECK(CItems::IsQuestItem(pLeg) == 1);
     CHECK(CItems::IsQuestItem(pMalus) == 4);
     CHECK(CItems::IsUnique(pMalus) == 1);
@@ -449,9 +449,9 @@ TEST_CASE("d2common: quest, unique, useable and transmogrify flags of misc and q
     CHECK(CItems::IsNotQuestOrHammerType(D2cItemClassOf("leg")) == 0u);
     CHECK(CItems::IsNotQuestOrHammerType(D2cItemClassOf("bks")) == 0u);
     // ... and not dropped by a monster.
-    D2UnitStrc * pAxe = D2cNewItemOfCode("hax");
+    UNIT * pAxe = D2cNewItemOfCode("hax");
     CHECK(CItems::CheckItemDataD2ItemFlagMonster(pAxe) == 1);
-    D2cItemFlag(pAxe, ITEMFLAG_MONSTER);
+    D2cItemFlag(pAxe, ITEM_FLAG_MONSTER);
     CHECK(CItems::CheckItemDataD2ItemFlagMonster(pAxe) == 0);
     CHECK(CItems::CheckItemDataD2ItemFlagMonster(pLeg) == 0);
 
@@ -467,13 +467,13 @@ TEST_CASE("d2common: item type equivalence follows itemtypes.txt equiv chains") 
     // itemtypes.txt: axe -> mele -> weap; tkni -> comb (+knif) -> thro/mele -> weap; helm -> armo;
     // shie -> shld -> armo; hpot -> poti -> misc; scha -> char -> misc.
     const int32_t nAxe = D2cItemClassOf("hax");
-    CHECK(CItems::ItemTypesCheckEquivalence(nAxe, ITEMTYPE_Axe) == 1u);
-    CHECK(CItems::ItemTypesCheckEquivalence(nAxe, ITEMTYPE_MeleeWeapon) == 1u);
-    CHECK(CItems::ItemTypesCheckEquivalence(nAxe, ITEMTYPE_Weapon) == 1u);
-    CHECK(CItems::ItemTypesCheckEquivalence(nAxe, ITEMTYPE_AnyArmor) == 0u);
-    CHECK(CItems::ItemTypesCheckEquivalence(nAxe, ITEMTYPE_Sword) == 0u);
-    CHECK(CItems::ItemTypesCheckEquivalence(nAxe, (eD2ItemTypes)-1) == 0u);
-    CHECK(CItems::ItemTypesCheckEquivalence((uint32_t)-1, ITEMTYPE_Weapon) == 0u);
+    CHECK(CItems::ITEMSIsAByIndex(nAxe, ITEMTYPE_Axe) == 1u);
+    CHECK(CItems::ITEMSIsAByIndex(nAxe, ITEMTYPE_MeleeWeapon) == 1u);
+    CHECK(CItems::ITEMSIsAByIndex(nAxe, ITEMTYPE_WEAPON_TYPE) == 1u);
+    CHECK(CItems::ITEMSIsAByIndex(nAxe, ITEMTYPE_AnyArmor) == 0u);
+    CHECK(CItems::ITEMSIsAByIndex(nAxe, ITEMTYPE_Sword) == 0u);
+    CHECK(CItems::ITEMSIsAByIndex(nAxe, (eD2ItemTypes)-1) == 0u);
+    CHECK(CItems::ITEMSIsAByIndex((uint32_t)-1, ITEMTYPE_WEAPON_TYPE) == 0u);
 
     CHECK(CItems::CheckItemTypeEquivalence(ITEMTYPE_ThrowingKnife, ITEMTYPE_Knife) == 1u);
     CHECK(CItems::CheckItemTypeEquivalence(ITEMTYPE_ThrowingKnife, ITEMTYPE_ThrownWeapon) != 0u);
@@ -481,22 +481,22 @@ TEST_CASE("d2common: item type equivalence follows itemtypes.txt equiv chains") 
     CHECK(CItems::CheckItemTypeEquivalence(ITEMTYPE_Helm, ITEMTYPE_AnyArmor) != 0u);
     CHECK(CItems::CheckItemTypeEquivalence(ITEMTYPE_Shield, ITEMTYPE_AnyShield) != 0u);
     CHECK(CItems::CheckItemTypeEquivalence(ITEMTYPE_HealingPotion, ITEMTYPE_Miscellaneous) != 0u);
-    CHECK(CItems::CheckItemTypeEquivalence(ITEMTYPE_SmallCharm, ITEMTYPE_Charm) != 0u);
+    CHECK(CItems::CheckItemTypeEquivalence(ITEMTYPE_SmallCharm, ITEMTYPE_CHARM) != 0u);
     CHECK(CItems::CheckItemTypeEquivalence(ITEMTYPE_Axe, (eD2ItemTypes)100000) == 0u);
     CHECK(CItems::CheckItemTypeEquivalence((eD2ItemTypes)-2, ITEMTYPE_Axe) == 0u);
 
-    D2UnitStrc * pKnife = D2cNewItemOfCode("tkf");
-    D2UnitStrc * pCharm = D2cNewItemOfCode("cm1");
+    UNIT * pKnife = D2cNewItemOfCode("tkf");
+    UNIT * pCharm = D2cNewItemOfCode("cm1");
     CHECK(CItems::ITEMSIsA(pKnife, ITEMTYPE_ThrowingKnife) == 1u);
-    CHECK(CItems::ITEMSIsA(pKnife, ITEMTYPE_Weapon) == 1u);
-    CHECK(CItems::ITEMSIsA(pKnife, ITEMTYPE_Gold) == 0u);
-    CHECK(CItems::ITEMSIsA(pCharm, ITEMTYPE_Charm) == 1u);
-    CHECK(CItems::ITEMSIsA(pCharm, ITEMTYPE_SocketFiller) == 0u);
+    CHECK(CItems::ITEMSIsA(pKnife, ITEMTYPE_WEAPON_TYPE) == 1u);
+    CHECK(CItems::ITEMSIsA(pKnife, ITEMTYPE_GOLD) == 0u);
+    CHECK(CItems::ITEMSIsA(pCharm, ITEMTYPE_CHARM) == 1u);
+    CHECK(CItems::ITEMSIsA(pCharm, ITEMTYPE_SOCKETFILLER_TYPE) == 0u);
     CHECK(CItems::ITEMSIsA(pCharm, (eD2ItemTypes)-1) == 0u);
-    CHECK(CItems::ITEMSIsA(nullptr, ITEMTYPE_Charm) == 0u);
+    CHECK(CItems::ITEMSIsA(nullptr, ITEMTYPE_CHARM) == 0u);
     CHECK(CItems::IsSocketable(pCharm) == 0u);
-    D2UnitStrc * pRune = D2cNewItemOfCode("r01");
-    D2UnitStrc * pJewel = D2cNewItemOfCode("jew");
+    UNIT * pRune = D2cNewItemOfCode("r01");
+    UNIT * pJewel = D2cNewItemOfCode("jew");
     CHECK(CItems::IsSocketable(pRune) == 1u);    // rune -> sock
     CHECK(CItems::IsSocketable(pJewel) == 1u);   // jewl -> sock
 
@@ -519,7 +519,7 @@ TEST_CASE("d2common: itemtypes.txt column getters by item and by type") {
     // bowq quiver bow, reload 1, autostack 1, storepage misc; bow shoots bowq, storepage weap;
     // hpot beltable 1, normal 1; ring magic 1, rare 1, varinvgfx 5, storepage misc; helm armo;
     // wand staffmods nec, class empty; h2h class ass; storepage.txt armo 0, weap 1, mag 2, misc 3.
-    D2UnitStrc * pKnife = D2cNewItemOfCode("tkf");
+    UNIT * pKnife = D2cNewItemOfCode("tkf");
     CHECK(CItems::GetTxtItemTypesThrowable(pKnife) == 1);
     CHECK(CItems::GetTxtItemTypesReload(pKnife) == 1u);
     CHECK(CItems::GetTxtItemTypesReequip(pKnife) == 1u);
@@ -532,8 +532,8 @@ TEST_CASE("d2common: itemtypes.txt column getters by item and by type") {
     CHECK(CItems::IsAutostack(ITEMTYPE_Helm) == 0);
     CHECK(CItems::IsAutostack(-1) == 0);
 
-    D2UnitStrc * pArrows = D2cNewItemOfCode("aqv");
-    D2UnitStrc * pBow = D2cNewItemOfCode("sbw");
+    UNIT * pArrows = D2cNewItemOfCode("aqv");
+    UNIT * pBow = D2cNewItemOfCode("sbw");
     CHECK(CItems::GetTxtItemTypesQuiver(pArrows) == ITEMTYPE_Bow);
     CHECK(CItems::IsQuiver(ITEMTYPE_BowQuiver) == ITEMTYPE_Bow);
     CHECK(CItems::IsQuiver(-1) == 0);
@@ -542,12 +542,12 @@ TEST_CASE("d2common: itemtypes.txt column getters by item and by type") {
     CHECK(CItems::GetAmmoTypeFromItemType(100000) == 0);
     CHECK(CItems::GetTxtItemTypesStorepage(pBow) == 1);
 
-    D2UnitStrc * pPotion = D2cNewItemOfCode("hp1");
-    CHECK(CItems::GetTxtItemTypesBeltable(pPotion) == 1);
+    UNIT * pPotion = D2cNewItemOfCode("hp1");
+    CHECK(CItems::ITEMSIsBeltable(pPotion) == 1);
     CHECK(CItems::GetTxtItemTypesNormal(pPotion) == 1u);
     CHECK(CItems::GetTxtItemTypesThrowable(pPotion) == 0);
 
-    D2UnitStrc * pRing = D2cNewItemOfCode("rin");
+    UNIT * pRing = D2cNewItemOfCode("rin");
     CHECK(CItems::GetTxtItemTypesMagic(pRing) == 1u);
     CHECK(CItems::GetTxtItemTypesRare(pRing) == 1u);
     CHECK(CItems::GetTxtItemTypesNormal(pRing) == 0u);
@@ -559,11 +559,11 @@ TEST_CASE("d2common: itemtypes.txt column getters by item and by type") {
     CHECK(CItems::GetTxtItemTypesInvgfx(pRing, 99) == CItems::GetTxtItemTypesInvgfx(pRing, 4));
     CHECK(CItems::GetTxtItemTypesInvgfx(pRing, 99) != CItems::GetTxtItemTypesInvgfx(pRing, 3));
 
-    D2UnitStrc * pCap = D2cNewItemOfCode("cap");
+    UNIT * pCap = D2cNewItemOfCode("cap");
     CHECK(CItems::GetTxtItemTypesStorepage(pCap) == 0);
 
-    D2UnitStrc * pWand = D2cNewItemOfCode("wnd");
-    D2UnitStrc * pKatar = D2cNewItemOfCode("ktr");
+    UNIT * pWand = D2cNewItemOfCode("wnd");
+    UNIT * pKatar = D2cNewItemOfCode("ktr");
     CHECK(CItems::GetTxtItemTypesStaffmods(pWand) == 2);    // nec
     CHECK(CItems::ItemTypesCheckClass(pWand) == 0);
     CHECK(CItems::ItemTypesGetClass(pWand) == CLASS_COUNT);
@@ -573,9 +573,9 @@ TEST_CASE("d2common: itemtypes.txt column getters by item and by type") {
     CHECK(CItems::CheckIfHasClass(D2cItemClassOf("hax")) == 0);
 
     // A non-item gets each getter's fallback.
-    D2UnitStrc * pMon = NewMonster();
+    UNIT * pMon = NewMonster();
     CHECK(CItems::GetTxtItemTypesThrowable(pMon) == 0);
-    CHECK(CItems::GetTxtItemTypesBeltable(pMon) == 0);
+    CHECK(CItems::ITEMSIsBeltable(pMon) == 0);
     CHECK(CItems::GetTxtItemTypesShoots(pMon) == 0);
     CHECK(CItems::GetTxtItemTypesQuiver(pMon) == 0);
     CHECK(CItems::GetTxtItemTypesAutostack(pMon) == 0u);
@@ -607,33 +607,33 @@ TEST_CASE("d2common: body locations of an item type and the swap slots a weapon 
     ENGINE_TEST_REQUIRE_DATA();
     // itemtypes.txt + bodylocs.txt: axe rarm/larm (4/5), helm head/head (1), ring rrin/lrin (6/7),
     // amul neck (2), char none, body 1 for all but char.
-    D2UnitStrc * pAxe = D2cNewItemOfCode("hax");
-    D2UnitStrc * pCap = D2cNewItemOfCode("cap");
-    D2UnitStrc * pRing = D2cNewItemOfCode("rin");
-    D2UnitStrc * pCharm = D2cNewItemOfCode("cm1");
-    eD2BodyLoc n1 = 99;
-    eD2BodyLoc n2 = 99;
+    UNIT * pAxe = D2cNewItemOfCode("hax");
+    UNIT * pCap = D2cNewItemOfCode("cap");
+    UNIT * pRing = D2cNewItemOfCode("rin");
+    UNIT * pCharm = D2cNewItemOfCode("cm1");
+    EINVBODYLOC n1 = 99;
+    EINVBODYLOC n2 = 99;
     CItems::GetTxtItemTypesBodyLoc1andBodyLoc2(pAxe, &n1, &n2);
-    CHECK(n1 == BODYLOC_R_ARM);
-    CHECK(n2 == BODYLOC_L_ARM);
+    CHECK(n1 == INVBODYLOC_RARM);
+    CHECK(n2 == INVBODYLOC_LARM);
     CItems::GetTxtItemTypesBodyLoc1andBodyLoc2(pRing, &n1, &n2);
-    CHECK(n1 == BODYLOC_R_RING);
-    CHECK(n2 == BODYLOC_L_RING);
-    D2UnitStrc * pMon = NewMonster();
+    CHECK(n1 == INVBODYLOC_RRING);
+    CHECK(n2 == INVBODYLOC_LRING);
+    UNIT * pMon = NewMonster();
     CItems::GetTxtItemTypesBodyLoc1andBodyLoc2(pMon, &n1, &n2);
-    CHECK(n1 == BODYLOC_NONE);
-    CHECK(n2 == BODYLOC_NONE);
+    CHECK(n1 == INVBODYLOC_NONE);
+    CHECK(n2 == INVBODYLOC_NONE);
 
-    CHECK(CItems::CheckBodyLocationFit(pAxe, BODYLOC_R_ARM) == 1);
-    CHECK(CItems::CheckBodyLocationFit(pAxe, BODYLOC_L_ARM) == 1);
-    CHECK(CItems::CheckBodyLocationFit(pAxe, BODYLOC_SWAPPED_R_ARM) == 1);   // 11/12 take arm items
-    CHECK(CItems::CheckBodyLocationFit(pAxe, BODYLOC_SWAPPED_L_ARM) == 1);
-    CHECK(CItems::CheckBodyLocationFit(pAxe, BODYLOC_HEAD) == 0);
-    CHECK(CItems::CheckBodyLocationFit(pCap, BODYLOC_HEAD) == 1);
-    CHECK(CItems::CheckBodyLocationFit(pCap, BODYLOC_SWAPPED_R_ARM) == 0);
-    CHECK(CItems::CheckBodyLocationFit(pRing, BODYLOC_L_RING) == 1);
-    CHECK(CItems::CheckBodyLocationFit(pMon, BODYLOC_HEAD) == 0);
-    CHECK(CItems::CheckBodyLocationFit(nullptr, BODYLOC_HEAD) == 0);
+    CHECK(CItems::CheckBodyLocationFit(pAxe, INVBODYLOC_RARM) == 1);
+    CHECK(CItems::CheckBodyLocationFit(pAxe, INVBODYLOC_LARM) == 1);
+    CHECK(CItems::CheckBodyLocationFit(pAxe, INVBODYLOC_RARM2) == 1);   // 11/12 take arm items
+    CHECK(CItems::CheckBodyLocationFit(pAxe, INVBODYLOC_LARM2) == 1);
+    CHECK(CItems::CheckBodyLocationFit(pAxe, INVBODYLOC_HEAD) == 0);
+    CHECK(CItems::CheckBodyLocationFit(pCap, INVBODYLOC_HEAD) == 1);
+    CHECK(CItems::CheckBodyLocationFit(pCap, INVBODYLOC_RARM2) == 0);
+    CHECK(CItems::CheckBodyLocationFit(pRing, INVBODYLOC_LRING) == 1);
+    CHECK(CItems::CheckBodyLocationFit(pMon, INVBODYLOC_HEAD) == 0);
+    CHECK(CItems::CheckBodyLocationFit(nullptr, INVBODYLOC_HEAD) == 0);
 
     CHECK(CItems::GetRequiredBodyType(pAxe) == 1u);
     CHECK(CItems::GetRequiredBodyType(pCap) == 1u);
@@ -649,14 +649,14 @@ TEST_CASE("d2common: body locations of an item type and the swap slots a weapon 
 TEST_CASE("d2common: potions of one kind match across sizes and no other kind") {
     ENGINE_TEST_REQUIRE_DATA();
     // CheckIfBothItemsAreSameTypeOfPotions (001717ec): hp1..hp5, mp1..mp5, rvs/rvl.
-    D2UnitStrc * pHp1 = D2cNewItemOfCode("hp1");
-    D2UnitStrc * pHp5 = D2cNewItemOfCode("hp5");
-    D2UnitStrc * pMp3 = D2cNewItemOfCode("mp3");
-    D2UnitStrc * pMp5 = D2cNewItemOfCode("mp5");
-    D2UnitStrc * pRvs = D2cNewItemOfCode("rvs");
-    D2UnitStrc * pRvl = D2cNewItemOfCode("rvl");
-    D2UnitStrc * pVps = D2cNewItemOfCode("vps");
-    D2UnitStrc * pVps2 = D2cNewItemOfCode("vps");
+    UNIT * pHp1 = D2cNewItemOfCode("hp1");
+    UNIT * pHp5 = D2cNewItemOfCode("hp5");
+    UNIT * pMp3 = D2cNewItemOfCode("mp3");
+    UNIT * pMp5 = D2cNewItemOfCode("mp5");
+    UNIT * pRvs = D2cNewItemOfCode("rvs");
+    UNIT * pRvl = D2cNewItemOfCode("rvl");
+    UNIT * pVps = D2cNewItemOfCode("vps");
+    UNIT * pVps2 = D2cNewItemOfCode("vps");
     CHECK(CItems::CheckIfBothItemsAreSameTypeOfPotions(pHp1, pHp5) == 1);
     CHECK(CItems::CheckIfBothItemsAreSameTypeOfPotions(pMp5, pMp3) == 1);
     CHECK(CItems::CheckIfBothItemsAreSameTypeOfPotions(pRvs, pRvl) == 1);
@@ -678,24 +678,24 @@ TEST_CASE("d2common: potions of one kind match across sizes and no other kind") 
 
 TEST_CASE("d2common: stackables are equal only with the same class, quality, damage and no sockets") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * pA = D2cNewItemOfCode("tkf");
-    D2UnitStrc * pB = D2cNewItemOfCode("tkf");
-    ItemStat(pA, UNITSTAT_mindamage, 2);
-    ItemStat(pB, UNITSTAT_mindamage, 2);
+    UNIT * pA = D2cNewItemOfCode("tkf");
+    UNIT * pB = D2cNewItemOfCode("tkf");
+    ItemStat(pA, STATS_MINDAMAGE, 2);
+    ItemStat(pB, STATS_MINDAMAGE, 2);
     CHECK(CItems::AreStackablesEqual(pA, pB) == 1);
 
-    ItemStat(pB, UNITSTAT_item_throw_maxdamage, 9);
+    ItemStat(pB, STATS_ITEM_THROW_MAXDAMAGE, 9);
     CHECK(CItems::AreStackablesEqual(pA, pB) == 0);
-    ItemStat(pA, UNITSTAT_item_throw_maxdamage, 9);
+    ItemStat(pA, STATS_ITEM_THROW_MAXDAMAGE, 9);
     CHECK(CItems::AreStackablesEqual(pA, pB) == 1);
 
-    ItemStat(pA, UNITSTAT_maxdamage, 5);
+    ItemStat(pA, STATS_MAXDAMAGE, 5);
     CHECK(CItems::AreStackablesEqual(pA, pB) == 0);
-    ItemStat(pA, UNITSTAT_maxdamage, 0);
+    ItemStat(pA, STATS_MAXDAMAGE, 0);
 
-    D2cItemFlag(pA, ITEMFLAG_ETHEREAL);
+    D2cItemFlag(pA, ITEM_FLAG_ETHEREAL);
     CHECK(CItems::AreStackablesEqual(pA, pB) == 0);
-    D2cItemFlag(pA, ITEMFLAG_ETHEREAL, false);
+    D2cItemFlag(pA, ITEM_FLAG_ETHEREAL, false);
 
     CItems::SetItemDataFileIndex(pA, 3);
     CHECK(CItems::AreStackablesEqual(pA, pB) == 0);
@@ -709,15 +709,15 @@ TEST_CASE("d2common: stackables are equal only with the same class, quality, dam
     CHECK(CItems::AreStackablesEqual(pA, pB) == 0);   // quality differs
     CItems::SetItemQuality(pA, QUALITY_NORMAL);
 
-    ItemStat(pA, UNITSTAT_item_numsockets, 1);
+    ItemStat(pA, STATS_ITEM_NUMSOCKETS, 1);
     CHECK(CItems::AreStackablesEqual(pA, pB) == 0);
-    ItemStat(pA, UNITSTAT_item_numsockets, 0);
+    ItemStat(pA, STATS_ITEM_NUMSOCKETS, 0);
     CHECK(CItems::AreStackablesEqual(pA, pB) == 1);
 
     // Different classes, and a non-stackable pair of one class.
-    D2UnitStrc * pJav = D2cNewItemOfCode("jav");
-    D2UnitStrc * pAxe1 = D2cNewItemOfCode("hax");
-    D2UnitStrc * pAxe2 = D2cNewItemOfCode("hax");
+    UNIT * pJav = D2cNewItemOfCode("jav");
+    UNIT * pAxe1 = D2cNewItemOfCode("hax");
+    UNIT * pAxe2 = D2cNewItemOfCode("hax");
     CHECK(CItems::AreStackablesEqual(pA, pJav) == 0);
     CHECK(CItems::AreStackablesEqual(pAxe1, pAxe2) == 0);
     D2cFreeItem(pAxe2);
@@ -730,50 +730,50 @@ TEST_CASE("d2common: stackables are equal only with the same class, quality, dam
 TEST_CASE("d2common: durability, repair and quantity checks of an item") {
     ENGINE_TEST_REQUIRE_DATA();
     // weapons.txt hax: durability 28; sbw: nodurability 1; itemtypes axe repair 1, ring repair 0.
-    D2UnitStrc * pAxe = D2cNewItemOfCode("hax");
-    ItemStat(pAxe, UNITSTAT_maxdurability, 28);
-    ItemStat(pAxe, UNITSTAT_durability, 10);
+    UNIT * pAxe = D2cNewItemOfCode("hax");
+    ItemStat(pAxe, STATS_MAXDURABILITY, 28);
+    ItemStat(pAxe, STATS_DURABILITY, 10);
     CHECK(CItems::CheckIfItemHasDurability(pAxe) == 1u);
-    ItemStat(pAxe, UNITSTAT_item_indesctructible, 1);
+    ItemStat(pAxe, STATS_ITEM_INDESCTRUCTIBLE, 1);
     CHECK(CItems::CheckIfItemHasDurability(pAxe) == 0u);
-    ItemStat(pAxe, UNITSTAT_item_indesctructible, 0);
-    ItemStat(pAxe, UNITSTAT_maxdurability, 0);
+    ItemStat(pAxe, STATS_ITEM_INDESCTRUCTIBLE, 0);
+    ItemStat(pAxe, STATS_MAXDURABILITY, 0);
     CHECK(CItems::CheckIfItemHasDurability(pAxe) == 0u);
-    ItemStat(pAxe, UNITSTAT_maxdurability, 28);
+    ItemStat(pAxe, STATS_MAXDURABILITY, 28);
 
     // CanBeRepaired (0062e660): identified, not ethereal, repairable type, durability.
     CHECK(CItems::CanBeRepaired(pAxe) == 0u);
-    D2cItemFlag(pAxe, ITEMFLAG_IDENTIFIED);
+    D2cItemFlag(pAxe, ITEM_FLAG_IDENTIFIED);
     CHECK(CItems::CanBeRepaired(pAxe) == 1u);
-    D2cItemFlag(pAxe, ITEMFLAG_ETHEREAL);
+    D2cItemFlag(pAxe, ITEM_FLAG_ETHEREAL);
     CHECK(CItems::CanBeRepaired(pAxe) == 0u);
-    D2cItemFlag(pAxe, ITEMFLAG_ETHEREAL, false);
+    D2cItemFlag(pAxe, ITEM_FLAG_ETHEREAL, false);
 
-    D2UnitStrc * pBow = D2cNewItemOfCode("sbw");
-    D2cItemFlag(pBow, ITEMFLAG_IDENTIFIED);
-    ItemStat(pBow, UNITSTAT_maxdurability, 20);
+    UNIT * pBow = D2cNewItemOfCode("sbw");
+    D2cItemFlag(pBow, ITEM_FLAG_IDENTIFIED);
+    ItemStat(pBow, STATS_MAXDURABILITY, 20);
     CHECK(CItems::CheckIfItemHasDurability(pBow) == 0u);
     CHECK(CItems::CanBeRepaired(pBow) == 0u);
 
     // A ring is not a repairable type, unless its charges need refilling.
-    D2UnitStrc * pRing = D2cNewItemOfCode("rin");
-    D2cItemFlag(pRing, ITEMFLAG_IDENTIFIED);
+    UNIT * pRing = D2cNewItemOfCode("rin");
+    D2cItemFlag(pRing, ITEM_FLAG_IDENTIFIED);
     CHECK(CItems::CanBeRepaired(pRing) == 0u);
 
     // Throwing knives replenish: repairable while not ethereal.
-    D2UnitStrc * pKnife = D2cNewItemOfCode("tkf");
-    D2cItemFlag(pKnife, ITEMFLAG_IDENTIFIED);
-    ItemStat(pKnife, UNITSTAT_quantity, 10);
+    UNIT * pKnife = D2cNewItemOfCode("tkf");
+    D2cItemFlag(pKnife, ITEM_FLAG_IDENTIFIED);
+    ItemStat(pKnife, STATS_QUANTITY, 10);
     CHECK(CItems::CanBeRepaired(pKnife) == 1u);
 
     // CheckItemQuantity (00175a1c): a quantity, else a throwable flag (which zeroes the quantity).
     CHECK(CItems::CheckItemQuantity(pKnife) == 1);
     CHECK(CItems::CheckItemQuantity(nullptr) == 0);
-    ItemStat(pKnife, UNITSTAT_quantity, 0);
+    ItemStat(pKnife, STATS_QUANTITY, 0);
     CHECK(CItems::CheckItemQuantity(pKnife) == 0);   // maxstack 75 > 0
-    ItemStat(pKnife, UNITSTAT_item_throwable, 1);
+    ItemStat(pKnife, STATS_ITEM_THROWABLE, 1);
     CHECK(CItems::CheckItemQuantity(pKnife) == 1);
-    CHECK(SE::StatsGetCurrentStat(pKnife, UNITSTAT_quantity, 0) == 0);
+    CHECK(SE::StatsGetCurrentStat(pKnife, STATS_QUANTITY, 0) == 0);
     // An item with no max stack passes.
     CHECK(CItems::CheckItemQuantity(pAxe) == 1);
 
@@ -788,7 +788,7 @@ TEST_CASE("d2common: socket counts are capped by item level, size and quality") 
     // itemtypes.txt axe: maxsock1 4, maxsock25 5, maxsock40 6. weapons.txt gix (Giant Axe): 2x3,
     // gemsockets 6; hax: 1x3, gemsockets 2. GetMaxSockCount (00174179) takes maxsock1 up to item
     // level 25, maxsock25 up to 40, maxsock40 above.
-    D2UnitStrc * pAxe = D2cNewItemOfCode("gix");
+    UNIT * pAxe = D2cNewItemOfCode("gix");
     const int aLevel[5] = {1, 25, 26, 40, 41};
     const int aMax[5] = {4, 4, 5, 5, 6};
     for (int i = 0; i < (int)_countof(aLevel); ++i) {
@@ -796,7 +796,7 @@ TEST_CASE("d2common: socket counts are capped by item level, size and quality") 
         CAPTURE(aLevel[i]);
         CHECK(CItems::GetMaxSockCount(pAxe) == aMax[i]);
     }
-    D2UnitStrc * pHandAxe = D2cNewItemOfCode("hax");
+    UNIT * pHandAxe = D2cNewItemOfCode("hax");
     CItems::SetItemDataItemLevel(pHandAxe, 50);
     CHECK(CItems::GetMaxSockCount(pHandAxe) == 2);   // its own gemsockets is lower
 
@@ -804,7 +804,7 @@ TEST_CASE("d2common: socket counts are capped by item level, size and quality") 
     CItems::SetItemDataItemLevel(pAxe, 41);
     CItems::SetSocketCount(pAxe, 9);
     CHECK(CItems::GetSocketsCount(pAxe) == 6);
-    CHECK(CItems::CheckItemFlag(pAxe, ITEMFLAG_SOCKETED, 0, nullptr) != 0);
+    CHECK(CItems::ITEMSDataTestFlagsDebug(pAxe, ITEM_FLAG_SOCKETED, 0, nullptr) != 0);
     CItems::SetSocketCount(pAxe, 0);
     CHECK(CItems::GetSocketsCount(pAxe) == 1);
     CItems::SetSocketCount(pHandAxe, 5);
@@ -822,25 +822,25 @@ TEST_CASE("d2common: socket counts are capped by item level, size and quality") 
         {QUALITY_TAMPERED, 6, 3}, {QUALITY_UNIQUE, 6, 1}, {QUALITY_SET, 4, 1},
     };
     for (const auto & r : aRolls) {
-        D2UnitStrc * p = D2cNewItemOfCode("gix", r.eQuality);
+        UNIT * p = D2cNewItemOfCode("gix", r.eQuality);
         CItems::SetItemDataItemLevel(p, 41);
         CAPTURE((int)r.eQuality);
         CAPTURE(r.nAsk);
         CItems::RollSocketCount(p, r.nAsk);
         CHECK(CItems::GetSocketsCount(p) == r.nExpect);
-        CHECK(CItems::CheckItemFlag(p, ITEMFLAG_SOCKETED, 0, nullptr) != 0);
+        CHECK(CItems::ITEMSDataTestFlagsDebug(p, ITEM_FLAG_SOCKETED, 0, nullptr) != 0);
         D2cFreeItem(p);
     }
     // A unique that already has a socket stat keeps that count.
-    D2UnitStrc * pUnique = D2cNewItemOfCode("gix", QUALITY_UNIQUE);
+    UNIT * pUnique = D2cNewItemOfCode("gix", QUALITY_UNIQUE);
     CItems::SetItemDataItemLevel(pUnique, 41);
-    ItemStat(pUnique, UNITSTAT_item_numsockets, 3);
+    ItemStat(pUnique, STATS_ITEM_NUMSOCKETS, 3);
     CItems::RollSocketCount(pUnique, 6);
     CHECK(CItems::GetSocketsCount(pUnique) == 3);
     D2cFreeItem(pUnique);
 
     // A non-item is left alone.
-    D2UnitStrc * pMon = NewMonster();
+    UNIT * pMon = NewMonster();
     CItems::RollSocketCount(pMon, 3);
     CItems::SetSocketCount(pMon, 3);
     CHECK(pMon->pStatsEx == nullptr);
@@ -852,21 +852,21 @@ TEST_CASE("d2common: socket counts are capped by item level, size and quality") 
 
 TEST_CASE("d2common: an item can take sockets only while it has none and its type allows them") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * pAxe = D2cNewItemOfCode("gix");
+    UNIT * pAxe = D2cNewItemOfCode("gix");
     CItems::SetItemDataItemLevel(pAxe, 30);
     CHECK(CItems::CheckIfItemCanHaveSockets(pAxe) == 1);
-    D2cItemFlag(pAxe, ITEMFLAG_BROKEN);
+    D2cItemFlag(pAxe, ITEM_FLAG_BROKEN);
     CHECK(CItems::CheckIfItemCanHaveSockets(pAxe) == 0);
-    D2cItemFlag(pAxe, ITEMFLAG_BROKEN, false);
-    D2cItemFlag(pAxe, ITEMFLAG_MONSTER);
+    D2cItemFlag(pAxe, ITEM_FLAG_BROKEN, false);
+    D2cItemFlag(pAxe, ITEM_FLAG_MONSTER);
     CHECK(CItems::CheckIfItemCanHaveSockets(pAxe) == 0);
-    D2cItemFlag(pAxe, ITEMFLAG_MONSTER, false);
+    D2cItemFlag(pAxe, ITEM_FLAG_MONSTER, false);
     CItems::SetSocketCount(pAxe, 2);
     CHECK(CItems::CheckIfItemCanHaveSockets(pAxe) == 0);   // now socketed
 
     // A ring's type allows no sockets (itemtypes.txt ring maxsock 0), gold never.
-    D2UnitStrc * pRing = D2cNewItemOfCode("rin");
-    D2UnitStrc * pGold = D2cNewItemOfCode("gld");
+    UNIT * pRing = D2cNewItemOfCode("rin");
+    UNIT * pGold = D2cNewItemOfCode("gld");
     CHECK(CItems::CheckIfItemCanHaveSockets(pRing) == 0);
     CHECK(CItems::CheckIfItemCanHaveSockets(pGold) == 0);
     D2cFreeItem(pGold);
@@ -878,7 +878,7 @@ TEST_CASE("d2common: imbue, naming and upgrade eligibility of an item") {
     ENGINE_TEST_REQUIRE_DATA();
     // IsValidImbumeItem (0017533c): bitfield1 & 1 (hax 3, hp1 0), not a non-ethereal throwable,
     // no quest item but Wirt's Leg, no sockets, quality normal, superior or low.
-    D2UnitStrc * pAxe = D2cNewItemOfCode("hax");
+    UNIT * pAxe = D2cNewItemOfCode("hax");
     CHECK(CItems::IsValidImbumeItem(pAxe) == 1);
     const eD2ItemQuality aNo[6] = {QUALITY_MAGIC, QUALITY_SET, QUALITY_RARE, QUALITY_UNIQUE, QUALITY_CRAFTED, QUALITY_TAMPERED};
     for (int i = 0; i < (int)_countof(aNo); ++i) {
@@ -891,17 +891,17 @@ TEST_CASE("d2common: imbue, naming and upgrade eligibility of an item") {
     CItems::SetItemQuality(pAxe, QUALITY_LOW);
     CHECK(CItems::IsValidImbumeItem(pAxe) == 1);
     CItems::SetItemQuality(pAxe, QUALITY_NORMAL);
-    D2cItemFlag(pAxe, ITEMFLAG_SOCKETED);
+    D2cItemFlag(pAxe, ITEM_FLAG_SOCKETED);
     CHECK(CItems::IsValidImbumeItem(pAxe) == 0);
-    D2cItemFlag(pAxe, ITEMFLAG_SOCKETED, false);
-    D2cItemFlag(pAxe, ITEMFLAG_MONSTER);
+    D2cItemFlag(pAxe, ITEM_FLAG_SOCKETED, false);
+    D2cItemFlag(pAxe, ITEM_FLAG_MONSTER);
     CHECK(CItems::IsValidImbumeItem(pAxe) == 0);
-    D2cItemFlag(pAxe, ITEMFLAG_MONSTER, false);
+    D2cItemFlag(pAxe, ITEM_FLAG_MONSTER, false);
 
-    D2UnitStrc * pKnife = D2cNewItemOfCode("tkf");
-    D2UnitStrc * pPotion = D2cNewItemOfCode("hp1");
-    D2UnitStrc * pLeg = D2cNewItemOfCode("leg");
-    D2UnitStrc * pGold = D2cNewItemOfCode("gld");
+    UNIT * pKnife = D2cNewItemOfCode("tkf");
+    UNIT * pPotion = D2cNewItemOfCode("hp1");
+    UNIT * pLeg = D2cNewItemOfCode("leg");
+    UNIT * pGold = D2cNewItemOfCode("gld");
     CHECK(CItems::IsValidImbumeItem(pKnife) == 0);
     CHECK(CItems::IsValidImbumeItem(pPotion) == 0);
     CHECK(CItems::IsValidImbumeItem(pLeg) == 1);     // quest 1, but the code is leg
@@ -910,15 +910,15 @@ TEST_CASE("d2common: imbue, naming and upgrade eligibility of an item") {
     // CheckIfItemCanBeNamed (00175463): not gold, ear, quiver, broken, already named or compact
     // saved, and items.txt Nameable (hax 1, hdm 0, hp1 compactsave 1).
     CHECK(CItems::CheckIfItemCanBeNamed(pAxe) == 1);
-    D2cItemFlag(pAxe, ITEMFLAG_PLAYERNAME);
+    D2cItemFlag(pAxe, ITEM_FLAG_PLAYERNAME);
     CHECK(CItems::CheckIfItemCanBeNamed(pAxe) == 0);
-    D2cItemFlag(pAxe, ITEMFLAG_PLAYERNAME, false);
-    D2cItemFlag(pAxe, ITEMFLAG_BROKEN);
+    D2cItemFlag(pAxe, ITEM_FLAG_PLAYERNAME, false);
+    D2cItemFlag(pAxe, ITEM_FLAG_BROKEN);
     CHECK(CItems::CheckIfItemCanBeNamed(pAxe) == 0);
-    D2cItemFlag(pAxe, ITEMFLAG_BROKEN, false);
-    D2UnitStrc * pMalus = D2cNewItemOfCode("hdm");
-    D2UnitStrc * pArrows = D2cNewItemOfCode("aqv");
-    D2UnitStrc * pEar = D2cNewItemOfCode("ear");
+    D2cItemFlag(pAxe, ITEM_FLAG_BROKEN, false);
+    UNIT * pMalus = D2cNewItemOfCode("hdm");
+    UNIT * pArrows = D2cNewItemOfCode("aqv");
+    UNIT * pEar = D2cNewItemOfCode("ear");
     CHECK(CItems::CheckIfItemCanBeNamed(pMalus) == 0);
     CHECK(CItems::CheckIfItemCanBeNamed(pArrows) == 0);
     CHECK(CItems::CheckIfItemCanBeNamed(pEar) == 0);
@@ -933,7 +933,7 @@ TEST_CASE("d2common: imbue, naming and upgrade eligibility of an item") {
     CHECK(CItems::CheckIfUpgradeable(D2cItemClassOf("xap")) == 1u);   // armor.txt xap ubercode xap
     CHECK(CItems::CheckIfUpgradeable(D2cItemClassOf("rin")) == 0u);
     CHECK(CItems::CheckAndGetClass(pAxe) == 0u);
-    D2UnitStrc * pHatchet = D2cNewItemOfCode("9ha");
+    UNIT * pHatchet = D2cNewItemOfCode("9ha");
     CHECK(CItems::CheckAndGetClass(pHatchet) == 1u);
     D2cFreeItem(pHatchet);
 

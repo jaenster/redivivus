@@ -6,6 +6,7 @@
 #include "Source/Fog/Fog.h"
 #include "Source/Storm/Storm.h"
 #include "Source/D2Headers/d2_platform.h"
+#include "Source/D2Headers/D2OriginalLimits.h"
 
 static_assert(sizeof(D2PcxHeaderStrc) == 0x80, "D2PcxHeaderStrc: the PCX file header is the 0x80 bytes on disk");
 static_assert(sizeof(PcxPaletteTrailer) == 0x301, "PcxPaletteTrailer: the PCX palette trailer is the 0x301 bytes on disk");
@@ -59,8 +60,8 @@ static void ConvertPaletteRGBtoHSL(const tagPALETTEENTRY* pRGBIn, D2HSLColorStrc
       const double dBlue = pRGBIn->peBlue / 255.0;
       const double dMax = DRAW_MaxChannel(dRed, DRAW_MaxChannel(dGreen, dBlue));
       const double dMin = DRAW_MinChannel(dRed, DRAW_MinChannel(dGreen, dBlue));
-      const double dLightness = (dMax + dMin) / 2.0;
-      if (!(dLightness >= 0.0 && dLightness <= 1.0)) {
+      const double dLum = (dMax + dMin) / 2.0;
+      if (!(dLum >= 0.0 && dLum <= 1.0)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3f);
         exit(-1);
       }
@@ -68,7 +69,7 @@ static void ConvertPaletteRGBtoHSL(const tagPALETTEENTRY* pRGBIn, D2HSLColorStrc
       if (dMax == dMin) {
         pHSLOut->dHue = 0.0;
         pHSLOut->dSaturation = 0.0;
-        pHSLOut->dLightness = dLightness;
+        pHSLOut->dLightness = dLum;
         ++pRGBIn;
         ++pHSLOut;
         continue;
@@ -76,7 +77,7 @@ static void ConvertPaletteRGBtoHSL(const tagPALETTEENTRY* pRGBIn, D2HSLColorStrc
 
       const double dDelta = dMax - dMin;
       double dSaturation;
-      if (dLightness <= 0.5) {
+      if (dLum <= 0.5) {
         dSaturation = dDelta / (dMax + dMin);
       } else {
         dSaturation = dDelta / (2.0 - (dMax + dMin));
@@ -104,7 +105,7 @@ static void ConvertPaletteRGBtoHSL(const tagPALETTEENTRY* pRGBIn, D2HSLColorStrc
       }
       pHSLOut->dHue = dHue;
       pHSLOut->dSaturation = dSaturation;
-      pHSLOut->dLightness = dLightness;
+      pHSLOut->dLightness = dLum;
       ++pRGBIn;
       ++pHSLOut;
     }
@@ -259,7 +260,7 @@ BOOL __fastcall LoadPaletteFromPCX(LPCSTR szFilePath) {
     memset(&sPcxHeader, 0, sizeof(sPcxHeader));
     DWORD nBytesRead = 0;
     ReadFile(hFile, &sPcxHeader, sizeof(sPcxHeader), &nBytesRead, (LPOVERLAPPED)0x0);
-    if (nBytesRead == sizeof(sPcxHeader) && sPcxHeader.byManufacturer == '\n' && sPcxHeader.byVersion == '\x05' && sPcxHeader.byBitsPerPixel == '\b') {
+    if (nBytesRead == sizeof(sPcxHeader) && sPcxHeader.byManufacturer == '\n' && sPcxHeader.byVersion == '\x05' && sPcxHeader.bitsperpixel == '\b') {
       uint32_t iPaletteEntry;
       memset(&pcxPaletteTrailer, 0, sizeof(pcxPaletteTrailer));
       /* DWORD dwMoveMethod for SetFilePointer */ /* PLONG lpDistanceToMoveHigh for SetFilePointer */ /* LONG lDistanceToMove for SetFilePointer */ /* HANDLE hFile for SetFilePointer */ SetFilePointer(hFile, -(LONG)sizeof(pcxPaletteTrailer), (PLONG)0x0, 2);
@@ -286,7 +287,7 @@ BOOL __fastcall LoadPaletteFromPCX(LPCSTR szFilePath) {
     return 0;
 }
 
-BOOL __stdcall InitPalette(LPCSTR szPaletteFile, int nStartIndex, int nEndIndex) {
+BOOL __stdcall InitPalette(LPCSTR pszPalette, int PaletteStartEntry, int PaletteEndEntry) {
     // Static local variables (originally global data)
     static uint8_t aPaletteFileRgb[768] = {0}; D2_STATIC_GUARD(aPaletteFileRgb, "D2CMP::Draw::InitPalette::aPaletteFileRgb");
 
@@ -296,23 +297,23 @@ BOOL __stdcall InitPalette(LPCSTR szPaletteFile, int nStartIndex, int nEndIndex)
     HANDLE hFile;
     DWORD dwFileSize;
     uint32_t nPaletteIndex;
-    LPCSTR lpFileName = szPaletteFile;
-    if (!szPaletteFile) {
+    LPCSTR lpFileName = pszPalette;
+    if (!pszPalette) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3b6);
       exit(-1);
-    } else if (nStartIndex > nEndIndex) {
+    } else if (PaletteStartEntry > PaletteEndEntry) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3b7);
       exit(-1);
-    } else if (nStartIndex < 0) {
+    } else if (PaletteStartEntry < 0) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3b8);
       exit(-1);
     } else {
-      if (!(nEndIndex < 0x100)) {
+      if (!(PaletteEndEntry < NUMBER_PALETTE_ENTRIES)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3b9);
         exit(-1);
       }
 
-      gnPaletteMaxIndex = nEndIndex;
+      gnPaletteMaxIndex = PaletteEndEntry;
       gnPaletteColorDepth = 1;
       nDelta = -0x100;
       do {
@@ -321,7 +322,7 @@ BOOL __stdcall InitPalette(LPCSTR szPaletteFile, int nStartIndex, int nEndIndex)
       } while (nDelta < 0x100);
 
       gnDrawTransparentColorRGB = 0;
-      szStringEnd = Storm::Source::SSTR::SStrLen((char*)szPaletteFile);
+      szStringEnd = Storm::Source::SSTR::SStrLen((char*)pszPalette);
       if (szStringEnd) {
         /* HANDLE hTemplateFile for CreateFileA */ /* DWORD dwFlagsAndAttributes for CreateFileA */ /* DWORD dwCreationDisposition for CreateFileA */ /* LPSECURITY_ATTRIBUTES lpSecurityAttributes for CreateFileA */ /* DWORD dwShareMode for CreateFileA */ /* DWORD dwDesiredAccess for CreateFileA */ /* LPCSTR lpFileName for CreateFileA */ hFile = CreateFileA(lpFileName, 0x80000000, 1, (LPSECURITY_ATTRIBUTES)0x0, 3, 0, (HANDLE)0x0);
         if (hFile == (HANDLE)-1) {
@@ -331,11 +332,11 @@ BOOL __stdcall InitPalette(LPCSTR szPaletteFile, int nStartIndex, int nEndIndex)
           return 0;
         }
 
-        /* LPDWORD lpFileSizeHigh for GetFileSize */ /* HANDLE hFile for GetFileSize */ dwFileSize = GetFileSize(hFile, (LPDWORD)&nStartIndex);
+        /* LPDWORD lpFileSizeHigh for GetFileSize */ /* HANDLE hFile for GetFileSize */ dwFileSize = GetFileSize(hFile, (LPDWORD)&PaletteStartEntry);
         if (dwFileSize == 0x300) {
-          /* LPOVERLAPPED lpOverlapped for ReadFile */ /* LPDWORD lpNumberOfBytesRead for ReadFile */ /* DWORD nNumberOfBytesToRead for ReadFile */ /* LPVOID lpBuffer for ReadFile */ /* HANDLE hFile for ReadFile */ szPaletteFile = (LPCSTR)0x0;
-          ReadFile(hFile, aPaletteFileRgb, sizeof(aPaletteFileRgb), (LPDWORD)&szPaletteFile, (LPOVERLAPPED)0x0);
-          if (szPaletteFile == (LPCSTR)0x300) {
+          /* LPOVERLAPPED lpOverlapped for ReadFile */ /* LPDWORD lpNumberOfBytesRead for ReadFile */ /* DWORD nNumberOfBytesToRead for ReadFile */ /* LPVOID lpBuffer for ReadFile */ /* HANDLE hFile for ReadFile */ pszPalette = (LPCSTR)0x0;
+          ReadFile(hFile, aPaletteFileRgb, sizeof(aPaletteFileRgb), (LPDWORD)&pszPalette, (LPOVERLAPPED)0x0);
+          if (pszPalette == (LPCSTR)0x300) {
             nPaletteIndex = 0;
             do {
               gaGlobalPaletteRed[nPaletteIndex].b = aPaletteFileRgb[nPaletteIndex * 3];
@@ -810,7 +811,7 @@ int gaColorCurves_007420d8[5][256] = {
     }
 }; D2_GLOBAL_GUARD(gaColorCurves_007420d8, "gaColorCurves_007420d8");
 
-LPPALETTEENTRY __stdcall BuildAllPaletteTables(tagPALETTEENTRY * pPaletteEntry) {
+LPPALETTEENTRY __stdcall BuildAllPaletteTables(tagPALETTEENTRY * pPal) {
     // Static local variables (originally global data)
     static uint8_t gpPaletteArray[39] = {
     0xff, 0xff, 0xff,
@@ -829,13 +830,13 @@ LPPALETTEENTRY __stdcall BuildAllPaletteTables(tagPALETTEENTRY * pPaletteEntry) 
 }; D2_STATIC_GUARD(gpPaletteArray, "D2CMP::Draw::BuildAllPaletteTables::gpPaletteArray");
 
     D2HSLColorStrc ahslColors[256];
-    if (!pPaletteEntry) {
+    if (!pPal) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2ab);
       exit(-1);
     }
 
     LPPALETTEENTRY pPaletteData = (LPPALETTEENTRY)D2Hell::D2MemVirtualAlloc(0x6c327);
-    memcpy(pPaletteData, pPaletteEntry, 256 * sizeof(tagPALETTEENTRY));
+    memcpy(pPaletteData, pPal, 256 * sizeof(tagPALETTEENTRY));
     ConvertPaletteRGBtoHSL(pPaletteData, ahslColors);
     BuildAlphaBlendTables(pPaletteData);
     BuildDarkenTable(pPaletteData);

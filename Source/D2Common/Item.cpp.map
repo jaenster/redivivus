@@ -35,14 +35,14 @@
       "namespace": "D2Common::Item",
       "calledFunctions": [
         "UpdateSetItemStates",
-        "GetItemQuality",
+        "ITEMSDataGetModType",
         "GetSetItemsLine",
         "GetTxtSetItemsSetIndex",
         "ToggleStateDisabled"
       ],
       "usedTypes": [
         "D2SetItemsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2States",
         "int16_t",
         "uint32_t",
@@ -72,7 +72,7 @@
       "namespace": "D2Common::Item",
       "calledFunctions": [
         "ManageSetBonusStatList",
-        "GetItemQuality",
+        "ITEMSDataGetModType",
         "CheckItemDataItemQualityIsMagicOrBetter",
         "GetItemDataFileIndex",
         "GetSetItemsLine",
@@ -90,7 +90,7 @@
       "usedTypes": [
         "D2SetItemsTxt",
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2States",
         "int32_t"
       ],
@@ -129,7 +129,7 @@
         "ManageSetBonusStatList"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],

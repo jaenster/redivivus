@@ -312,7 +312,7 @@
       ],
       "usedTypes": [
         "D2DrlgActWarpsInfoStrc",
-        "D2DrlgStrc",
+        "DRLG",
         "D2LevelDefsTxt",
         "eD2LevelId",
         "int32_t"
@@ -344,7 +344,7 @@
         "GetWarpsIdIfExists"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "uint8_t"
       ],
       "dh": "3ecfb948",
@@ -375,7 +375,7 @@
         "GetWarpsIdIfExists"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "D2LvlWarpTxt",
         "uint8_t"
       ],
@@ -411,8 +411,8 @@
       "usedTypes": [
         "D2DrlgRoomExRoomTileNodeStrc",
         "D2LvlWarpTxt",
-        "D2RoomExStrc",
-        "D2UnitStrc",
+        "DRLG_ROOM",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "c02f057f",
@@ -442,7 +442,7 @@
         "GetVisArrayFromLevelId"
       ],
       "usedTypes": [
-        "D2DrlgStrc",
+        "DRLG",
         "eD2LevelId",
         "uint32_t",
         "uint8_t"
@@ -482,7 +482,7 @@
         "GetPresetUnits"
       ],
       "usedTypes": [
-        "D2RoomExStrc"
+        "DRLG_ROOM"
       ],
       "dh": "fc16fdc6",
       "paramStorage": [
@@ -513,10 +513,10 @@
         "GetPresetUnits"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
-        "D2DrlgStrc",
+        "DRLG_LEVEL",
+        "DRLG",
         "D2PresetUnitStrc",
-        "D2RoomExStrc",
+        "DRLG_ROOM",
         "eD2LevelId",
         "uint32_t",
         "uint8_t"

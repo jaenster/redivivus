@@ -606,7 +606,7 @@ Source/StormMac/SOURCE/STORM.CPP	11	CARBON	whole file: StormMac, the Carbon Stor
 Source/StormMac/SOURCE/STRANS.CPP	11	CARBON	whole file: StormMac, the Carbon Storm
 Source/StormMac/SOURCE/SVID.CPP	9	CARBON	whole file: StormMac, the Carbon Storm
 Source/StormMac/SOURCE/unknown_macfile.cpp	7	CARBON	whole file: StormMac, the Carbon Storm
-Source/StormMac/SOURCE/unknown_sha1.cpp	10	CARBON	whole file: StormMac, the Carbon Storm
+Source/StormMac/SOURCE/Sha1.cpp	10	CARBON	whole file: StormMac, the Carbon Storm
 Source/StormMac/Win32Mac/Source/Win32/Win32Edit.h	7	CARBON	whole file: Win32Mac, the Win32-on-Carbon layer
 Source/StormMac/Win32Mac/Source/Win32/Win32GDI.h	7	CARBON	whole file: Win32Mac, the Win32-on-Carbon layer
 Source/StormMac/Win32Mac/Source/Win32/Win32ListBox.h	8	CARBON	whole file: Win32Mac, the Win32-on-Carbon layer

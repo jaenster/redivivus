@@ -29,7 +29,7 @@ struct Cmd {
     int a[5];
 };
 
-Cmd CmdOf(D2UnitStrc * p, int nType) {
+Cmd CmdOf(UNIT * p, int nType) {
     Cmd t = {false, {0, 0, 0, 0, 0}};
     D2MonsterAiCmdStrc * pCmd = D2Game::Ai::AiGeneral::FindMonsterAiCmd(p, nType, 0);
     if (pCmd) {
@@ -66,7 +66,7 @@ TEST_CASE("ai3 mapai: the walk handlers store their target and step counts in co
     int nCase = 0;
     for (const Handler & h : kHandlers) {
         CAPTURE(h.szName);
-        D2UnitStrc * pMon = f.Spawn(kFallen, 5, nCase - 2, 0x5301 + (uint32_t)nCase);
+        UNIT * pMon = f.Spawn(kFallen, 5, nCase - 2, 0x5301 + (uint32_t)nCase);
         REQUIRE(pMon != nullptr);
         nCase++;
         const POINT tAt = Coords(pMon);
@@ -102,7 +102,7 @@ TEST_CASE("ai3 mapai: the walk handlers store their target and step counts in co
         f.Free(pMon);
     }
     // The unit's own tile is no walk for the base handler (distance 0): false, no command 4.
-    D2UnitStrc * pMon = f.Spawn(kFallen, 6, 3, 0x5310);
+    UNIT * pMon = f.Spawn(kFallen, 6, 3, 0x5310);
     REQUIRE(pMon != nullptr);
     const POINT tAt = Coords(pMon);
     D2PathPosStrc tHere;
@@ -123,17 +123,17 @@ TEST_CASE("ai3 skillcond: the aitype gates a skill by engagement and by a second
     UnitScope tScope;
     Field f(1, "ai3skc");
     REQUIRE(f.Ok());
-    D2UnitStrc * pMon = f.Spawn(kFallen, 4, 0, 0x5320);
+    UNIT * pMon = f.Spawn(kFallen, 4, 0, 0x5320);
     REQUIRE(pMon != nullptr);
     ::SGAMEDATA * pGame = f.Game();
     D2DataTableTxtStrc * pTables = D2Common::ITEMS::Items::sgptDataTable;
     // Out of range ids: 0.
     D2AiParamStrc tParam = Param(pMon, f.Player(), 3, 0);
     CHECK(AI::CheckSkillConditions(pGame, f.Player(), pMon, -1, &tParam) == 0);
-    CHECK(AI::CheckSkillConditions(pGame, f.Player(), pMon, pTables->nTxtSkillsCount, &tParam) == 0);
+    CHECK(AI::CheckSkillConditions(pGame, f.Player(), pMon, pTables->nNumSkills, &tParam) == 0);
     int nChecked = 0;
     int nAllowed = 0;
-    for (int nSkill = 0; nSkill < pTables->nTxtSkillsCount; nSkill++) {
+    for (int nSkill = 0; nSkill < pTables->nNumSkills; nSkill++) {
         if (!AI::CanSummonPetType(pGame, f.Player(), pMon, nSkill)) {
             continue;
         }
@@ -143,7 +143,7 @@ TEST_CASE("ai3 skillcond: the aitype gates a skill by engagement and by a second
         // gate of 005eabf0: engaged only aitype 4 and 0xd, out of combat anything but those; with
         // no second unit (pAiParam->pTarget) aitypes 2, 4, 5, 0xb, 0xc, 0xd are refused.
         const int nType = pTxt->aitype;
-        if (pTxt->aurastate > 0 && D2Common::DATATBLS::ItemStats::StatsGetState(pMon, pTxt->aurastate)) {
+        if (pTxt->wAuraState > 0 && D2Common::DATATBLS::ItemStats::StatsGetState(pMon, pTxt->wAuraState)) {
             continue;
         }
         for (int bEngaged = 0; bEngaged <= 1; bEngaged++) {
@@ -152,8 +152,8 @@ TEST_CASE("ai3 skillcond: the aitype gates a skill by engagement and by a second
                 CAPTURE(bEngaged);
                 CAPTURE(bSecond);
                 D2AiParamStrc t = Param(pMon, bSecond ? f.Player() : nullptr, 3, bEngaged);
-                if (bSecond && pTxt->auratargetstate > 0 &&
-                    D2Common::DATATBLS::ItemStats::StatsGetState(f.Player(), pTxt->auratargetstate)) {
+                if (bSecond && pTxt->wAuraTargetState > 0 &&
+                    D2Common::DATATBLS::ItemStats::StatsGetState(f.Player(), pTxt->wAuraTargetState)) {
                     continue;
                 }
                 const bool bAura = nType == 4 || nType == 0xd;
@@ -178,17 +178,17 @@ TEST_CASE("ai3 skillcond: an aitype 1 skill whose aura state the target has is r
     UnitScope tScope;
     Field f(1, "ai3skc2");
     REQUIRE(f.Ok());
-    D2UnitStrc * pMon = f.Spawn(kFallen, 4, 1, 0x5321);
+    UNIT * pMon = f.Spawn(kFallen, 4, 1, 0x5321);
     REQUIRE(pMon != nullptr);
     ::SGAMEDATA * pGame = f.Game();
     D2DataTableTxtStrc * pTables = D2Common::ITEMS::Items::sgptDataTable;
     int nFound = 0;
-    for (int nSkill = 0; nSkill < pTables->nTxtSkillsCount && nFound < 5; nSkill++) {
+    for (int nSkill = 0; nSkill < pTables->nNumSkills && nFound < 5; nSkill++) {
         const D2SkillsTxt * pTxt = pTables->pTxtSkills + nSkill;
-        if (pTxt->aitype != 1 || pTxt->aurastate <= 0 || !AI::CanSummonPetType(pGame, f.Player(), pMon, nSkill)) {
+        if (pTxt->aitype != 1 || pTxt->wAuraState <= 0 || !AI::CanSummonPetType(pGame, f.Player(), pMon, nSkill)) {
             continue;
         }
-        const eD2States eState = (eD2States)pTxt->aurastate;
+        const eD2States eState = (eD2States)pTxt->wAuraState;
         if (D2Common::DATATBLS::ItemStats::StatsGetState(pMon, eState)) {
             continue;
         }
@@ -209,9 +209,9 @@ TEST_CASE("ai3 monmode: the death update puts a monster that is no sand leaper i
     UnitScope tScope;
     Field f(1, "ai3death");
     REQUIRE(f.Ok());
-    D2UnitStrc * pMon = f.Spawn(kFallen, 5, 2, 0x5330);
+    UNIT * pMon = f.Spawn(kFallen, 5, 2, 0x5330);
     REQUIRE(pMon != nullptr);
-    REQUIRE_FALSE(D2Common::Monsters::MONSTERS::IsSandLeaper(pMon, 0));
+    REQUIRE_FALSE(D2Common::Monsters::MONSTERS::MonsterUtilTestModeMove(pMon, 0));
     // 005a7350: not a sand leaper, FreeCombatAndChangeAnimMode(0xc) and 1.
     CHECK(D2Game::Monster::MonsterMode::MonmodeUpdateDeath(f.Game(), pMon) == 1);
     CHECK(Mode(pMon) == kModeDead);

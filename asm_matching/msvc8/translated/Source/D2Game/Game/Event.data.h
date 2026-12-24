@@ -14,5 +14,5 @@
 #include "Source/D2Headers/d2_platform.h"
 
 namespace D2Game { namespace GAME { namespace Event { namespace Dispatch {
-extern int aTimerIndexUnitTypeLookupTable[6];
+extern int sgcpnTypeToListLookup[6];
 }}}} // namespace D2Game::GAME::Event::Dispatch

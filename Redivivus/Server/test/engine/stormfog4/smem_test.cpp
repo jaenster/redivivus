@@ -9,7 +9,7 @@
 #include "Source/D2Client/D2Hell/Src/Archive.h"
 #include "Source/Storm/Source/SErr.h"
 #include "Source/Storm/Source/SSTR.h"
-#include "Source/Storm/WindowHandle.h"
+#include "Source/Storm/Source/SMsg.h"
 #include "Redivivus/Server/test/engine/engine_test.h"
 
 #include <stdio.h>
@@ -63,11 +63,11 @@ struct Heap {
     uint8_t * Alloc(uint32_t n, uint32_t dwFlags = 0) { return (uint8_t *)M::SMemHeapAlloc(h, dwFlags, n); }
 };
 
-bool FindHeap(HSHEAP h, SMemHeapDetailsStrc * pDetails) {
+bool FindHeap(HSHEAP h, SMEMHEAPDETAILS * pDetails) {
     HSHEAP nCur = 0;
     for (int i = 0; i < 100000; i++) {
         memset(pDetails, 0, sizeof(*pDetails));
-        pDetails->dwSize = sizeof(*pDetails);
+        pDetails->size = sizeof(*pDetails);
         HSHEAP nNext = 0;
         if (!M::SMemFindNextHeap(nCur, &nNext, pDetails)) {
             return false;
@@ -82,7 +82,7 @@ bool FindHeap(HSHEAP h, SMemHeapDetailsStrc * pDetails) {
 
 struct Block {
     uint8_t * p;
-    SMemBlockDetailsStrc t;
+    SMEMBLOCKDETAILS t;
 };
 
 std::vector<Block> WalkBlocks(HSHEAP h) {
@@ -91,7 +91,7 @@ std::vector<Block> WalkBlocks(HSHEAP h) {
     for (int i = 0; i < 10000; i++) {
         Block b;
         memset(&b.t, 0xcc, sizeof(b.t));
-        b.t.dwSize = sizeof(b.t);
+        b.t.size = sizeof(b.t);
         b.p = nullptr;
         if (!M::SMemFindNextBlock(h, pPrev, &b.p, (int *)&b.t)) {
             break;
@@ -121,26 +121,26 @@ using namespace stormfog4;
 TEST_CASE("storm: SMemHeapCreate refuses a reserved argument and rounds the size to pages") {
     Storm::Source::SErr::SErrSetLastError(0);
     CHECK(M::SMemHeapCreate(1, 0x1000, 0) == 0u);
-    CHECK(Storm::WindowHandle::SErrGetLastError() == kErrBadParameter);
+    CHECK(Storm::Source::SMsg::SErrGetLastError() == kErrBadParameter);
 
     // Created heap ids count up from 0x80000000 (SMemHeapCreate 0041b8b0); named heaps are below.
     Heap tHeap(0x1801);
     REQUIRE(tHeap.h >= 0x80000000u);
-    SMemHeapDetailsStrc t;
+    SMEMHEAPDETAILS t;
     REQUIRE(FindHeap(tHeap.h, &t));
-    CHECK(t.hHeap == tHeap.h);
-    CHECK(t.szFilename[0] == '\0');
-    CHECK(t.nLineNumber == 0);
+    CHECK(t.handle == tHeap.h);
+    CHECK(t.filename[0] == '\0');
+    CHECK(t.linenumber == 0);
     // 0x1801 rounds up to two pages committed of a 0x10000 reservation (AllocateHeap's arguments).
-    CHECK(t.dwCommittedBytes == 0x2000u);
-    CHECK(t.dwReservedBytes == 0x10000u);
-    CHECK(t.dwMaximumSize == 0x7fffffffu);
-    CHECK(t.nAllocatedBlocks == 0u);
+    CHECK(t.committedbytes == 0x2000u);
+    CHECK(t.reservedbytes == 0x10000u);
+    CHECK(t.maximumsize == 0x7fffffffu);
+    CHECK(t.allocatedblocks == 0u);
 
     // A size below one page is one page; the next heap gets the next id.
     Heap tSmall(1);
     REQUIRE(FindHeap(tSmall.h, &t));
-    CHECK(t.dwCommittedBytes == 0x1000u);
+    CHECK(t.committedbytes == 0x1000u);
     CHECK(tSmall.h != tHeap.h);
 
     // Destroyed, it is gone from the walk and a second destroy finds nothing.
@@ -152,7 +152,7 @@ TEST_CASE("storm: SMemHeapCreate refuses a reserved argument and rounds the size
 
     // The walker checks its record size.
     HSHEAP nNext = 0;
-    t.dwSize = 4;
+    t.size = 4;
     CHECK(M::SMemFindNextHeap(0, &nNext, &t) == 0);
     CHECK(M::SMemFindNextHeap(0, nullptr, &t) == 0);
 }
@@ -183,29 +183,29 @@ TEST_CASE("storm: SMemHeapAlloc sizes, zeroes and frees blocks and knows their h
     CHECK(q != p);
     CHECK(M::SMemHeapSize(tHeap.h, 0, q) == 1);
 
-    SMemHeapDetailsStrc t;
+    SMEMHEAPDETAILS t;
     REQUIRE(FindHeap(tHeap.h, &t));
-    CHECK(t.nAllocatedBlocks == 2u);
-    CHECK(t.dwAllocatedBytes == 101u);
+    CHECK(t.allocatedblocks == 2u);
+    CHECK(t.allocatedbytes == 101u);
 
     CHECK(M::SMemHeapFree(tHeap.h, 0, p) == 1);
     // A freed block is refused: its free-list link is stored over the 0x6f6d signature word
     // (FreeHeapBlock), so the check fails on the signature before the free flag.
     Storm::Source::SErr::SErrSetLastError(0);
     CHECK(M::SMemHeapFree(tHeap.h, 0, p) == 0);
-    CHECK(Storm::WindowHandle::SErrGetLastError() == kErrBadSignature);
+    CHECK(Storm::Source::SMsg::SErrGetLastError() == kErrBadSignature);
     CHECK(M::SMemGetSize(p, nullptr, 0) == -1);
     CHECK(M::SMemGetHeapByPtr(p) == 0u);
     REQUIRE(FindHeap(tHeap.h, &t));
-    CHECK(t.nAllocatedBlocks == 1u);
-    CHECK(t.dwAllocatedBytes == 1u);
+    CHECK(t.allocatedblocks == 1u);
+    CHECK(t.allocatedbytes == 1u);
 
     // A null pointer and a pointer with no block signature.
     CHECK(M::SMemHeapFree(tHeap.h, 0, nullptr) == 0);
-    CHECK(Storm::WindowHandle::SErrGetLastError() == kErrNullBlock);
+    CHECK(Storm::Source::SMsg::SErrGetLastError() == kErrNullBlock);
     uint8_t aNotABlock[32] = {};
     CHECK(M::SMemHeapFree(tHeap.h, 0, aNotABlock + 16) == 0);
-    CHECK(Storm::WindowHandle::SErrGetLastError() == kErrBadSignature);
+    CHECK(Storm::Source::SMsg::SErrGetLastError() == kErrBadSignature);
     CHECK(M::SMemHeapSize(tHeap.h, 0, aNotABlock + 16) == -1);
 
     // The freed slot is handed out again for the same size.
@@ -214,7 +214,7 @@ TEST_CASE("storm: SMemHeapAlloc sizes, zeroes and frees blocks and knows their h
     CHECK(M::SMemHeapFree(tHeap.h, 0, r) == 1);
     CHECK(M::SMemHeapFree(tHeap.h, 0, q) == 1);
     REQUIRE(FindHeap(tHeap.h, &t));
-    CHECK(t.nAllocatedBlocks == 0u);
+    CHECK(t.allocatedblocks == 0u);
 }
 
 TEST_CASE("storm: SMemFindNextBlock walks a heap's blocks with their sizes and state") {
@@ -229,19 +229,19 @@ TEST_CASE("storm: SMemFindNextBlock walks a heap's blocks with their sizes and s
     std::vector<Block> aBlocks = WalkBlocks(tHeap.h);
     REQUIRE(aBlocks.size() == 3u);
     CHECK(aBlocks[0].p == a);
-    CHECK(aBlocks[0].t.pBlock == a);
-    CHECK(aBlocks[0].t.bAllocated == 1);
-    CHECK(aBlocks[0].t.bValid == 1);
+    CHECK(aBlocks[0].t.ptr == a);
+    CHECK(aBlocks[0].t.allocated == 1);
+    CHECK(aBlocks[0].t.valid == 1);
     // A block of n bytes is n + 8 rounded up to 8: the data size is n, the overhead the rest.
-    CHECK(aBlocks[0].t.nBlockSize == 16);
-    CHECK(aBlocks[0].t.nOverhead == 8);
+    CHECK(aBlocks[0].t.bytes == 16);
+    CHECK(aBlocks[0].t.overhead == 8);
     CHECK(aBlocks[1].p == b);
-    CHECK(aBlocks[1].t.bAllocated == 0);
-    CHECK(aBlocks[1].t.bValid == 0);
-    CHECK(aBlocks[1].t.nBlockSize + aBlocks[1].t.nOverhead == 48);
+    CHECK(aBlocks[1].t.allocated == 0);
+    CHECK(aBlocks[1].t.valid == 0);
+    CHECK(aBlocks[1].t.bytes + aBlocks[1].t.overhead == 48);
     CHECK(aBlocks[2].p == c);
-    CHECK(aBlocks[2].t.nBlockSize == 3);
-    CHECK(aBlocks[2].t.nOverhead == 13);
+    CHECK(aBlocks[2].t.bytes == 3);
+    CHECK(aBlocks[2].t.overhead == 13);
     CHECK(M::SMemHeapFree(tHeap.h, 0, a) == 1);
     CHECK(M::SMemHeapFree(tHeap.h, 0, c) == 1);
     // All freed, the heap is empty again.
@@ -249,10 +249,10 @@ TEST_CASE("storm: SMemFindNextBlock walks a heap's blocks with their sizes and s
 
     // Bad arguments.
     uint8_t * pOut = nullptr;
-    SMemBlockDetailsStrc t;
-    t.dwSize = 4;
+    SMEMBLOCKDETAILS t;
+    t.size = 4;
     CHECK(M::SMemFindNextBlock(tHeap.h, nullptr, &pOut, (int *)&t) == 0);
-    t.dwSize = sizeof(t);
+    t.size = sizeof(t);
     CHECK(M::SMemFindNextBlock(0, nullptr, &pOut, (int *)&t) == 0);
     // A heap id nothing has.
     CHECK(M::SMemFindNextBlock(0x7ffffff0u, nullptr, &pOut, (int *)&t) == 0);
@@ -327,7 +327,7 @@ TEST_CASE("storm: a block grows in place over free neighbours and the bins are r
     CHECK(M::SMemHeapFree(tHeap.h, 0, d) == 1);
 
     // Many freed blocks between live ones fragment the heap; an allocation of a size whose bin
-    // is empty then recombines (CombineFreeBlocks once nFragCount reaches 4).
+    // is empty then recombines (CombineFreeBlocks once uncombinedfree reaches 4).
     std::vector<uint8_t *> aLive;
     std::vector<uint8_t *> aGone;
     for (int i = 0; i < 12; i++) {
@@ -367,12 +367,12 @@ TEST_CASE("storm: a heap past its reservation chains a bigger region and large b
         CHECK(M::SMemGetHeapByPtr(a[i]) == tHeap.h);
         CHECK(AllBytes(a[i], 2000, (uint8_t)(i + 1)));
     }
-    SMemHeapDetailsStrc t;
+    SMEMHEAPDETAILS t;
     REQUIRE(FindHeap(tHeap.h, &t));
     // The details sum every region with the heap's id: the first 0x10000 and a doubled 0x20000.
-    CHECK(t.dwReservedBytes == 0x30000u);
-    CHECK(t.nAllocatedBlocks == 40u);
-    CHECK(t.dwAllocatedBytes == 80000u);
+    CHECK(t.reservedbytes == 0x30000u);
+    CHECK(t.allocatedblocks == 40u);
+    CHECK(t.allocatedbytes == 80000u);
 
     // Past 0xfe87 bytes a block is large: its data lives in pages of its own.
     const uint32_t kLarge = 0x20000;
@@ -384,7 +384,7 @@ TEST_CASE("storm: a heap past its reservation chains a bigger region and large b
     CHECK(M::SMemGetHeapByPtr(pLarge) == tHeap.h);
     CHECK(((uintptr_t)pLarge & 7) == 0);
     REQUIRE(FindHeap(tHeap.h, &t));
-    CHECK(t.dwAllocatedBytes == 80000u + kLarge);
+    CHECK(t.allocatedbytes == 80000u + kLarge);
     // A large block is reallocated by moving.
     uint8_t * pLarger = (uint8_t *)M::SMemHeapReAlloc(tHeap.h, 0, (uint32_t *)pLarge, kLarge + 0x1000);
     REQUIRE(pLarger);
@@ -404,7 +404,7 @@ TEST_CASE("storm: SMemHeapDestroy releases the blocks a created heap still holds
     uint8_t * q = (uint8_t *)M::SMemHeapAlloc(h, 0x4000000, 0x10000);
     REQUIRE((p && q));
     CHECK(M::SMemHeapDestroy(h) == 1);
-    SMemHeapDetailsStrc t;
+    SMEMHEAPDETAILS t;
     CHECK(!FindHeap(h, &t));
 }
 
@@ -420,11 +420,11 @@ TEST_CASE("storm: SMemAlloc keeps one heap per caller name and line and frees it
     REQUIRE(p);
     CHECK(AllBytes(p, 40, 0));
     CHECK(M::SMemGetHeapByPtr(p) == nId);
-    SMemHeapDetailsStrc t;
+    SMEMHEAPDETAILS t;
     REQUIRE(FindHeap(nId, &t));
-    CHECK(strcmp(t.szFilename, szFile) == 0);
-    CHECK(t.nLineNumber == 77);
-    CHECK(t.nAllocatedBlocks == 1u);
+    CHECK(strcmp(t.filename, szFile) == 0);
+    CHECK(t.linenumber == 77);
+    CHECK(t.allocatedblocks == 1u);
 
     // The dump has one line per heap: name:line, blocks, then allocated/committed/reserved in
     // rounded kilobytes (DumpState's wsprintf format).
@@ -480,9 +480,9 @@ TEST_CASE("storm: debug memory signs each block and fill marks new and freed byt
         // 2 more bytes of overhead: 8 + 10 + 2 = 20, rounded to 24.
         std::vector<Block> a = WalkBlocks(tHeap.h);
         REQUIRE(a.size() == 1u);
-        CHECK(a[0].t.nBlockSize == 10);
-        CHECK(a[0].t.nOverhead == 14);
-        CHECK(a[0].t.bValid == 1);
+        CHECK(a[0].t.bytes == 10);
+        CHECK(a[0].t.overhead == 14);
+        CHECK(a[0].t.valid == 1);
         uint16_t nSig;
         memcpy(&nSig, p + 10, 2);
         CHECK(nSig == 0x12b1);
@@ -508,7 +508,7 @@ TEST_CASE("storm: debug memory signs each block and fill marks new and freed byt
         CHECK(M::SMemHeapSize(tHeap.h, 0, p) == 100);
         std::vector<Block> a = WalkBlocks(tHeap.h);
         REQUIRE(a.size() == 1u);
-        CHECK(a[0].t.nBlockSize == 100);
+        CHECK(a[0].t.bytes == 100);
         CHECK(M::SMemHeapFree(tHeap.h, 0, p) == 1);
     }
     {
@@ -531,5 +531,5 @@ TEST_CASE("storm: the small SMem helpers") {
     // A block header with flag 4 points at its data; otherwise the data follows the header.
     uint8_t aHdr[16] = {};
     CHECK(M::GetPtrByBlockPtr(nullptr) == nullptr);
-    CHECK(M::GetPtrByBlockPtr((D2FogHeapBlockHdrStrc *)aHdr) == aHdr + 8);
+    CHECK(M::GetPtrByBlockPtr((BLOCK *)aHdr) == aHdr + 8);
 }

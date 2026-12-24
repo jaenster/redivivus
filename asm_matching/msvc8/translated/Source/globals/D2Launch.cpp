@@ -568,7 +568,7 @@ namespace D2Launch { namespace Launcher {
 // Initialized scalars
 // =============================================================================
 
-D2BNetClientCallbacksStrc * gpBNetCallbacks = 0; D2_GLOBAL_GUARD(gpBNetCallbacks, "D2Launch::Launcher::gpBNetCallbacks");
+D2BNetClientCallbacksStrc * gptComInt = 0; D2_GLOBAL_GUARD(gptComInt, "D2Launch::Launcher::gptComInt");
 
 }} // namespace D2Launch::Launcher
 

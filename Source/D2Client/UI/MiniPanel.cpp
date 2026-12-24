@@ -25,6 +25,7 @@
 #include "Source/D2Client/UI/MiniPanel.data.h"
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
+#include "Source/D2Headers/D2OriginalModes.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -102,7 +103,7 @@ void __stdcall DrawButton(int32_t nFrameNumber, int32_t nPositionX, int32_t nPos
     D2GfxDataStrc sGfxData;
     memset(&sGfxData, 0, sizeof(sGfxData));
     sGfxData.pDC6 = gpMiniPanelButtonsDC6;
-    sGfxData.nFrameNumber = nFrameNumber;
+    sGfxData.dwCel = nFrameNumber;
     D2gfx::D2GFX::DrawImage(&sGfxData, nPositionX, nPositionY, -1, DRAW_SOLID, nullptr);
 }
 
@@ -176,13 +177,13 @@ static void __stdcall DrawAllButtons(int32_t bVisible) {
         D2GfxDataStrc sGfxData;
         memset(&sGfxData, 0, sizeof(sGfxData));
         sGfxData.pDC6 = gpMiniPanelButtonsDC6;
-        sGfxData.nFrameNumber = gnMiniPanelButtonState6[nButtonIndex] + 1;
+        sGfxData.dwCel = gnMiniPanelButtonState6[nButtonIndex] + 1;
         D2gfx::D2GFX::DrawImage(&sGfxData, gnMiniPanelButtonX[nButtonIndex], gnMiniPanelButtonY[nButtonIndex], -1, DRAW_SOLID, nullptr);
       } else {
         D2GfxDataStrc sGfxData;
         memset(&sGfxData, 0, sizeof(sGfxData));
         sGfxData.pDC6 = gpMiniPanelButtonsDC6;
-        sGfxData.nFrameNumber = gnMiniPanelButtonState6[nButtonIndex];
+        sGfxData.dwCel = gnMiniPanelButtonState6[nButtonIndex];
         D2gfx::D2GFX::DrawImage(&sGfxData, gnMiniPanelButtonX[nButtonIndex], gnMiniPanelButtonY[nButtonIndex], -1, DRAW_SOLID, nullptr);
       }
     }
@@ -193,35 +194,35 @@ BOOL __stdcall IsLeftScreenOpen() {
     bool bIsOpen;
     _bIsOpen = 0;
     BOOL bFlagSet;
-    bFlagSet = ui::GetUIFlag(UI_MPTRADE);
+    bFlagSet = ui::UIVisible(UI_MPTRADE);
     if (!bFlagSet) {
-      bFlagSet = ui::GetUIFlag(UI_STASH);
+      bFlagSet = ui::UIVisible(UI_STASH);
       if (!bFlagSet) {
-        bFlagSet = ui::GetUIFlag(UI_CUBE);
+        bFlagSet = ui::UIVisible(UI_CUBE);
         if (!bFlagSet) {
-          bFlagSet = ui::GetUIFlag(UI_NPCSHOP);
+          bFlagSet = ui::UIVisible(UI_NPCSHOP);
           if (!bFlagSet) {
-            bFlagSet = ui::GetUIFlag(UI_GUILDVAULT);
+            bFlagSet = ui::UIVisible(UI_GUILDVAULT);
             if (!bFlagSet) {
-              bFlagSet = ui::GetUIFlag(UI_0x1D);
+              bFlagSet = ui::UIVisible(UI_0x1D);
               if (!bFlagSet) {
-                bFlagSet = ui::GetUIFlag(UI_MSGLOG);
+                bFlagSet = ui::UIVisible(UI_MSGLOG);
                 if (!bFlagSet) {
-                  bFlagSet = ui::GetUIFlag(UI_SKILLSELECT);
+                  bFlagSet = ui::UIVisible(UI_SKILLSELECT);
                   if (!bFlagSet) {
-                    bFlagSet = ui::GetUIFlag(UI_QUESTSCROLL);
+                    bFlagSet = ui::UIVisible(UI_QUESTSCROLL);
                     if (!bFlagSet) {
-                      bFlagSet = ui::GetUIFlag(UI_PARTYSCREEN);
+                      bFlagSet = ui::UIVisible(UI_PARTYSCREEN);
                       if (!bFlagSet) {
-                        bFlagSet = ui::GetUIFlag(UI_MERCINV);
+                        bFlagSet = ui::UIVisible(UI_MERCINV);
                         if (!bFlagSet) {
-                          bFlagSet = ui::GetUIFlag(UI_STATSCREEN);
+                          bFlagSet = ui::UIVisible(UI_STATSCREEN);
                           if (!bFlagSet) {
-                            bFlagSet = ui::GetUIFlag(UI_QUESTSCREEN);
+                            bFlagSet = ui::UIVisible(UI_QUESTSCREEN);
                             if (!bFlagSet) {
-                              bFlagSet = ui::GetUIFlag(UI_WAYPOINT);
+                              bFlagSet = ui::UIVisible(UI_WAYPOINT);
                               if (!bFlagSet) {
-                                bFlagSet = ui::GetUIFlag(UI_STEEGSTONE);
+                                bFlagSet = ui::UIVisible(UI_STEEGSTONE);
                                 if (!bFlagSet) {
                                   goto store_and_check_merc;
                                 }
@@ -243,7 +244,7 @@ BOOL __stdcall IsLeftScreenOpen() {
     _bIsOpen = 1;
     store_and_check_merc:
     gnMiniPanelLeftScreen = _bIsOpen;
-    bFlagSet = ui::GetUIFlag(UI_MERCINV);
+    bFlagSet = ui::UIVisible(UI_MERCINV);
     if (bFlagSet) {
       _bIsOpen = 1;
       gnMiniPanelLeftScreen = _bIsOpen;
@@ -257,39 +258,39 @@ BOOL __stdcall IsRightScreenOpen() {
     bool bIsOpen;
     _bIsOpen = 0;
     BOOL bFlagSet;
-    bFlagSet = ui::GetUIFlag(UI_MPTRADE);
+    bFlagSet = ui::UIVisible(UI_MPTRADE);
     if (!bFlagSet) {
-      bFlagSet = ui::GetUIFlag(UI_STASH);
+      bFlagSet = ui::UIVisible(UI_STASH);
       if (bFlagSet) {
         goto right_panel_open;
       }
 
-      bFlagSet = ui::GetUIFlag(UI_GUILDVAULT);
+      bFlagSet = ui::UIVisible(UI_GUILDVAULT);
       if (bFlagSet) {
         goto right_panel_open;
       }
 
-      bFlagSet = ui::GetUIFlag(UI_CUBE);
+      bFlagSet = ui::UIVisible(UI_CUBE);
       if (bFlagSet) {
         goto right_panel_open;
       }
 
-      bFlagSet = ui::GetUIFlag(UI_NPCSHOP);
+      bFlagSet = ui::UIVisible(UI_NPCSHOP);
       if (bFlagSet) {
         goto right_panel_open;
       }
 
-      bFlagSet = ui::GetUIFlag(UI_MSGLOG);
+      bFlagSet = ui::UIVisible(UI_MSGLOG);
       if (bFlagSet) {
         goto right_panel_open;
       }
 
-      bFlagSet = ui::GetUIFlag(UI_STEEGSTONE);
+      bFlagSet = ui::UIVisible(UI_STEEGSTONE);
       if (bFlagSet) {
         goto right_panel_open;
       }
 
-      bFlagSet = ui::GetUIFlag(UI_SKILLSELECT);
+      bFlagSet = ui::UIVisible(UI_SKILLSELECT);
       if (bFlagSet) {
         goto right_panel_open;
       }
@@ -299,7 +300,7 @@ BOOL __stdcall IsRightScreenOpen() {
       gnMiniPanelRightScreen = 1;
     }
 
-    bFlagSet = ui::GetUIFlag(UI_BELTROWS);
+    bFlagSet = ui::UIVisible(UI_BELTROWS);
     if (!bFlagSet) {
       uint32_t bBeltHover;
       bBeltHover = Panel::GetBeltSlotHoverFlag();
@@ -316,7 +317,7 @@ BOOL __stdcall IsRightScreenOpen() {
     }
 
     check_inv_or_skilltree:
-    if (ui::GetUIFlag(UI_INVENTORY) || ui::GetUIFlag(UI_SKILLTREE)) {
+    if (ui::UIVisible(UI_INVENTORY) || ui::UIVisible(UI_SKILLTREE)) {
       _bIsOpen = 1;
       gnMiniPanelRightScreen = 1;
     } else {
@@ -328,7 +329,7 @@ BOOL __stdcall IsRightScreenOpen() {
 int __fastcall Unknown1(int bCheckTradeFlag) {
     if (bCheckTradeFlag) {
       BOOL bTradeFlagSet;
-      bTradeFlagSet = ui::GetUIFlag(UI_MPTRADE);
+      bTradeFlagSet = ui::UIVisible(UI_MPTRADE);
       if (!bTradeFlagSet) {
         return 1;
       }
@@ -345,7 +346,7 @@ static void sHandleButtonClick(int32_t nButtonId) {
     eD2UIvars eUI;
     switch (nButtonId) {
       case 0:
-        bFlagSet = ui::GetUIFlag(UI_STATSCREEN);
+        bFlagSet = ui::UIVisible(UI_STATSCREEN);
       if (bFlagSet) {
         ui::SetUIFlag(UI_STATSCREEN, UI_RESET, 0);
         return;
@@ -354,7 +355,7 @@ static void sHandleButtonClick(int32_t nButtonId) {
       ui::SetUIFlag(UI_STATSCREEN, UI_TOGGLE, 0);
       break;
       case 1:
-        bFlagSet = ui::GetUIFlag(UI_INVENTORY);
+        bFlagSet = ui::UIVisible(UI_INVENTORY);
       if (bFlagSet) {
         ui::SetUIFlag(UI_INVENTORY, UI_RESET, 0);
         return;
@@ -362,7 +363,7 @@ static void sHandleButtonClick(int32_t nButtonId) {
       ui::SetUIFlag(UI_INVENTORY, UI_TOGGLE, 0);
       return;
       case 2:
-        _bFlagActive = ui::GetUIFlag(UI_SKILLTREE);
+        _bFlagActive = ui::UIVisible(UI_SKILLTREE);
       eUI = UI_SKILLTREE;
       if (_bFlagActive) {
         ui::SetUIFlag(eUI, UI_RESET, 0);
@@ -372,8 +373,8 @@ static void sHandleButtonClick(int32_t nButtonId) {
       return;
       case 3:
         eGameType = GAME::Game::GetD2GSGameType();
-      if (eGameType != GAMETYPE_SINGLEPLAYER) {
-        _bFlagActive = ui::GetUIFlag(UI_PARTYSCREEN);
+      if (eGameType != GT_SINGLE_PLAYER) {
+        _bFlagActive = ui::UIVisible(UI_PARTYSCREEN);
         eUI = UI_PARTYSCREEN;
         if (_bFlagActive) {
           ui::SetUIFlag(eUI, UI_RESET, 0);
@@ -385,7 +386,7 @@ static void sHandleButtonClick(int32_t nButtonId) {
 
       break;
       case 4:
-        _bFlagActive = ui::GetUIFlag(UI_AUTOMAP);
+        _bFlagActive = ui::UIVisible(UI_AUTOMAP);
       eUI = UI_AUTOMAP;
       if (_bFlagActive) {
         ui::SetUIFlag(eUI, UI_RESET, 0);
@@ -394,12 +395,12 @@ static void sHandleButtonClick(int32_t nButtonId) {
       }
       return;
       case 5:
-        bFlagSet = ui::GetUIFlag(UI_BELTROWS);
+        bFlagSet = ui::UIVisible(UI_BELTROWS);
       if (bFlagSet) {
         ui::SetUIFlag(UI_BELTROWS, UI_RESET, 0);
       }
 
-      _bFlagActive = ui::GetUIFlag(UI_MSGLOG);
+      _bFlagActive = ui::UIVisible(UI_MSGLOG);
       eUI = UI_MSGLOG;
       if (_bFlagActive) {
         ui::SetUIFlag(eUI, UI_RESET, 0);
@@ -421,12 +422,12 @@ static void sHandleButtonClick(int32_t nButtonId) {
     }
 }
 
-void __stdcall InputMiniPanelMouseUp(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputMiniPanelMouseUp(PARAMS * pMsg) {
     uint32_t bBeltHover;
     int32_t nMouseX;
     int nButtonFrame;
     int32_t nMouseY;
-    D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnitUI();
+    ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
     if (!gnMiniPanelHoverState) {
       return;
     }
@@ -453,8 +454,8 @@ void __stdcall InputMiniPanelMouseUp(D2UIMouseMsgStrc * pMsg) {
     if (!gnMiniPanelMouseOverButton) {
       uint32_t nButtonId;
       pPlayer = UNIT::Player::GetPlayerUnitUI();
-      nMouseX = (int32_t)pMsg->uLParam.sMousePos.nMouseX;
-      nMouseY = (int32_t)pMsg->uLParam.sMousePos.nMouseY;
+      nMouseX = (int32_t)pMsg->lparam.sMousePos.nMouseX;
+      nMouseY = (int32_t)pMsg->lparam.sMousePos.nMouseY;
       nCenterX = 0;
       for (nButtonFrame = 0; nButtonFrame < nButtonCount; nButtonFrame++) {
         gnMiniPanelButtonState[nButtonFrame] = 0;
@@ -480,7 +481,7 @@ void __stdcall InputMiniPanelMouseUp(D2UIMouseMsgStrc * pMsg) {
             nButtonId = gnMiniPanelButtonFrame[nCenterX];
             if (nButtonId == 7) {
               sHandleButtonClick(nButtonId);
-            } else if (D2Common::Units::GetType(pPlayer) == UNIT_PLAYER && D2Common::Units::GetAnimMode(pPlayer) != eD2PlayerAnimMode_ns::Dead) {
+            } else if (D2Common::Units::GetType(pPlayer) == UNIT_PLAYER && D2Common::Units::GetAnimMode(pPlayer) != PMODE_DEAD) {
               sHandleButtonClick(nButtonId);
             }
           }
@@ -488,20 +489,20 @@ void __stdcall InputMiniPanelMouseUp(D2UIMouseMsgStrc * pMsg) {
 
         GAME::Game::UIResetInputState();
         GAME::Game::ClearQueuedClicks();
-        pMsg->bHandled = 1;
-        pMsg->dwResult = 0;
+        pMsg->useresult = 1;
+        pMsg->result = 0;
         Storm::SMsgBreakHandlerChain(pMsg);
         return;
       }
 
-      pMsg->bHandled = 0;
+      pMsg->useresult = 0;
     }
 
     gnMiniPanelClickedButton = 0;
 }
 
 // 1.14d mac: 000db8d4
-void __stdcall InputMiniPanelMouseDown(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputMiniPanelMouseDown(PARAMS * pMsg) {
     BOOL bEscMenuOpen;
     eD2GSGameType eGameType;
     int nButtonCount;
@@ -510,7 +511,7 @@ void __stdcall InputMiniPanelMouseDown(D2UIMouseMsgStrc * pMsg) {
       nButtonCount = 7;
     }
 
-    D2UnitStrc* pPlayer;
+    ::UNIT* pPlayer;
     pPlayer = UNIT::Player::GetPlayerUnitUI();
     if (!pPlayer) {
       return;
@@ -533,9 +534,9 @@ void __stdcall InputMiniPanelMouseDown(D2UIMouseMsgStrc * pMsg) {
     }
 
     int32_t nMouseY;
-    nMouseY = (int32_t)pMsg->uLParam.sMousePos.nMouseY;
+    nMouseY = (int32_t)pMsg->lparam.sMousePos.nMouseY;
     int32_t nMouseX;
-    nMouseX = (int32_t)pMsg->uLParam.sMousePos.nMouseX;
+    nMouseX = (int32_t)pMsg->lparam.sMousePos.nMouseX;
     int nOffsetX;
     nOffsetX = 0;
     uint32_t bBeltHover;
@@ -581,14 +582,14 @@ void __stdcall InputMiniPanelMouseDown(D2UIMouseMsgStrc * pMsg) {
     }
 
     if (gnMiniPanelButtonFrame[nButtonIndex] != 7) {
-      if (UnitGetType(pPlayer) != UNIT_PLAYER || UnitGetMode(pPlayer) == eD2PlayerAnimMode_ns::Dead) {
+      if (UnitGetType(pPlayer) != UNIT_PLAYER || UnitGetMode(pPlayer) == PMODE_DEAD) {
         goto consume_click;
       }
 
-      bEscMenuOpen = ui::GetUIFlag(UI_ESCMENU);
+      bEscMenuOpen = ui::UIVisible(UI_ESCMENU);
       if (bEscMenuOpen) {
         eGameType = GAME::Game::GetD2GSGameType();
-        if (eGameType == GAMETYPE_SINGLEPLAYER) {
+        if (eGameType == GT_SINGLE_PLAYER) {
           if (nButtonIndex < 4) {
             goto consume_click;
           }
@@ -600,17 +601,17 @@ void __stdcall InputMiniPanelMouseDown(D2UIMouseMsgStrc * pMsg) {
 
     gnMiniPanelButtonState[nButtonIndex] = 1;
     consume_click:
-    Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
+    Sound::SoundPlaySound(ESOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
     gnMiniPanelHoverState = 1;
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
 // 1.14d mac: 000dba87
 void __stdcall Init() {
     int nButtonCount;
-    if (GAME::Game::GetD2GSGameType() != GAMETYPE_SINGLEPLAYER) {
+    if (GAME::Game::GetD2GSGameType() != GT_SINGLE_PLAYER) {
       gpMiniPanelBackgroundDC6 = ui::ArchiveLoadOverlayImageUsedInGame("Panel\\minipanel");
       gbMiniPanelSinglePlayer = 0;
     } else {
@@ -678,10 +679,10 @@ BOOL __stdcall WaypointIsMouseInMiniPanel() {
     int nButtonCount;
     int nMouseX = Cursor::GetMouseX();
     int nMouseY = Cursor::GetMouseY();
-    BOOL bFlagSet = ui::GetUIFlag(UI_WAYPOINT);
+    BOOL bFlagSet = ui::UIVisible(UI_WAYPOINT);
     if (bFlagSet) {
       int nPanelX;
-      bFlagSet = ui::GetUIFlag(UI_MINIPANEL);
+      bFlagSet = ui::UIVisible(UI_MINIPANEL);
       if (bFlagSet) {
         if (gbMiniPanelSinglePlayer) {
           nPanelX = ui::ScreenSizeX / 2 + 0x38;
@@ -756,24 +757,24 @@ static void __stdcall sShowTooltip(int32_t nX, int32_t nY, int32_t nButtonFrame)
       wszTooltip[i] = L'\0';
     }
 
-    uint16_t* pLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(nStringIndex);
+    uint16_t* pLocaleStr = D2Lang::StrTable::strtable::StrGetStringByIndex(nStringIndex);
     D2Lang::Unicode::UNISYS::strcpy(wszTooltip, pLocaleStr);
     if (bHasCommand && nCommandId != 0x39) {
       uint16_t wszKeyText[30];
       Fog::File::CONTAINER_InitializeBuffer(wszKeyText, 2, 0x1e, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
-      nStringIndex = CmdTbl::GetKeyForCommand(nCommandId, 1);
+      nStringIndex = CmdTbl::CmdTblGetCmd(nCommandId, 1);
       if (nStringIndex != 0xffff) {
         memset(wszKeyText, 0, sizeof(wszKeyText));
         pLocaleStr = CmdTbl::GetKeyNameForCommand(nCommandId, 1);
-        D2Lang::Unicode::UNISYS::sprintf(0x1e, wszKeyText, D2Lang::StrTable::strtable::GetLocaleString(0x1052), pLocaleStr);
+        D2Lang::Unicode::UNISYS::sprintf(0x1e, wszKeyText, D2Lang::StrTable::strtable::StrGetStringByIndex(0x1052), pLocaleStr);
         D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, wszKeyText);
       }
 
-      nStringIndex = CmdTbl::GetKeyForCommand(nCommandId, 0);
+      nStringIndex = CmdTbl::CmdTblGetCmd(nCommandId, 0);
       if (nStringIndex != 0xffff) {
         memset(wszKeyText, 0, sizeof(wszKeyText));
         pLocaleStr = CmdTbl::GetKeyNameForCommand(nCommandId, 0);
-        D2Lang::Unicode::UNISYS::sprintf(0x1e, wszKeyText, D2Lang::StrTable::strtable::GetLocaleString(0x1052), pLocaleStr);
+        D2Lang::Unicode::UNISYS::sprintf(0x1e, wszKeyText, D2Lang::StrTable::strtable::StrGetStringByIndex(0x1052), pLocaleStr);
         D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, wszKeyText);
       }
     }

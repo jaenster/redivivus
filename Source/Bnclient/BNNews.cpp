@@ -164,8 +164,8 @@ BOOL __stdcall NewsSaveToCache() {
     uint32_t nEnd = g_nNewsMaxCacheSize.nCount;
     uint32_t nFirst = g_nFirstUnreadNewsIndex;
     uint32_t nCount = g_nNewsMaxCacheSize.nCount;
-    uint32_t nSaved = nCount - nFirst;
-    if (nSaved >= 0x100) {
+    uint32_t itemUsedCount = nCount - nFirst;
+    if (itemUsedCount >= 0x100) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x13b);
       exit(-1);
     }
@@ -181,7 +181,7 @@ BOOL __stdcall NewsSaveToCache() {
     if (pBuffer) {
       *(uint32_t*)pBuffer = g_dwNewsTimestamp;
       char* pWrite = pBuffer + sizeof(uint32_t);
-      *(uint32_t*)pWrite = nSaved;
+      *(uint32_t*)pWrite = itemUsedCount;
       pWrite += sizeof(uint32_t);
       // The copy loop walks with nFirst itself, starting again from the global.
       for (nFirst = g_nFirstUnreadNewsIndex; nFirst < nEnd; ++nFirst) {
@@ -415,18 +415,18 @@ void __thiscall NewsSetNewsEntryCount(D2BnNewsTableStrc * pNewsTable, uint32_t d
 // 1.14d mac: 0005c676
 BOOL __fastcall ReceiveNewsInfo(char * pBytes, uint32_t nSize) {
     // codegen-chosen: the original's cursor walk with goto-joined insert and update arms
-    const uint32_t nEntryCount = (uint32_t)*pBytes;
+    const uint32_t numItems = (uint32_t)*pBytes;
     const char* pCursor = pBytes + 5;
     const uint32_t dwMotdTimestamp = *(const uint32_t*)pCursor;
     pCursor += 4;
     const uint32_t dwNewestNewsTimestamp = *(const uint32_t*)pCursor;
     pCursor += 4;
-    if (nEntryCount > 0x100) {
+    if (numItems > 0x100 /*BATTLENETCHAT_NEWSTABLE_MAXITEMS*/) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x77);
       exit(-1);
     }
 
-    for (uint32_t nEntry = 0; nEntry < nEntryCount; ++nEntry) {
+    for (uint32_t nEntry = 0; nEntry < numItems; ++nEntry) {
       const uint32_t dwEntryId = *(const uint32_t*)pCursor;
       pCursor += 4;
       const char* szMessage = pCursor;

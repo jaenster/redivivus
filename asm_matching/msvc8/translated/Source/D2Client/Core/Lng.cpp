@@ -12,7 +12,7 @@
 namespace D2Client { namespace Lng {
 
 BOOL __stdcall FormatErrorMessageWithFallback(DWORD dwErrorCode, char * szBuffer, DWORD dwBufferSize) {
-    if (!ghLngLibrary) {
+    if (!sghLNGInstance) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x81);
       exit(-1);
     }
@@ -28,26 +28,26 @@ BOOL __stdcall FormatErrorMessageWithFallback(DWORD dwErrorCode, char * szBuffer
 
 BOOL __stdcall LoadLNG() {
     if (gszLngFileName[0] != '\0') {
-      /* DWORD dwFlags for LoadLibraryExA */ /* HANDLE hFile for LoadLibraryExA */ /* LPCSTR lpLibFileName for LoadLibraryExA */ ghLngLibrary = LoadLibraryExA(gszLngFileName, (HANDLE)0x0, 2);
+      /* DWORD dwFlags for LoadLibraryExA */ /* HANDLE hFile for LoadLibraryExA */ /* LPCSTR lpLibFileName for LoadLibraryExA */ sghLNGInstance = LoadLibraryExA(gszLngFileName, (HANDLE)0x0, 2);
       Storm::Source::SReg::SRegSaveString("Diablo II", "LNG File", 0, gszLngFileName);
     }
-    if (!ghLngLibrary) {
+    if (!sghLNGInstance) {
       int32_t bRegRead;
       bRegRead = Storm::Source::SReg::SRegLoadString("Diablo II", "LNG File", 0, gszLngFileName, sizeof(gszLngFileName));
       if (bRegRead) {
-        /* DWORD dwFlags for LoadLibraryExA */ /* HANDLE hFile for LoadLibraryExA */ /* LPCSTR lpLibFileName for LoadLibraryExA */ ghLngLibrary = LoadLibraryExA(gszLngFileName, (HANDLE)0x0, 2);
+        /* DWORD dwFlags for LoadLibraryExA */ /* HANDLE hFile for LoadLibraryExA */ /* LPCSTR lpLibFileName for LoadLibraryExA */ sghLNGInstance = LoadLibraryExA(gszLngFileName, (HANDLE)0x0, 2);
       }
-      /* DWORD dwFlags for LoadLibraryExA */ /* HANDLE hFile for LoadLibraryExA */ /* LPCSTR lpLibFileName for LoadLibraryExA */ if (!ghLngLibrary) {
-        ghLngLibrary = LoadLibraryExA("D2.LNG", (HANDLE)0x0, 2);
-        if (!ghLngLibrary) {
+      /* DWORD dwFlags for LoadLibraryExA */ /* HANDLE hFile for LoadLibraryExA */ /* LPCSTR lpLibFileName for LoadLibraryExA */ if (!sghLNGInstance) {
+        sghLNGInstance = LoadLibraryExA("D2.LNG", (HANDLE)0x0, 2);
+        if (!sghLNGInstance) {
           D2Hell::FaultShowErrorMessageBox("Unable to start LNG manager.");
           return 0;
         }
       }
     }
 
-    /* LPCSTR lpTableName for LoadAcceleratorsA */ /* HINSTANCE hInstance for LoadAcceleratorsA */ GAME::Game::ghAccelTable = LoadAcceleratorsA(ghLngLibrary, MAKEINTRESOURCEA(0x64));
-    Storm::Source::SErr::SErrRegisterMessageSource(0xfff, ghLngLibrary, 0);
+    /* LPCSTR lpTableName for LoadAcceleratorsA */ /* HINSTANCE hInstance for LoadAcceleratorsA */ GAME::Game::ghAccelTable = LoadAcceleratorsA(sghLNGInstance, MAKEINTRESOURCEA(0x64));
+    Storm::Source::SErr::SErrRegisterMessageSource(0xfff, sghLNGInstance, 0);
     D2Hell::FaultRegisterErrorHandler(FormatErrorMessageWithFallback);
     return 1;
 }

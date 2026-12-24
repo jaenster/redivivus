@@ -141,25 +141,25 @@ SpinnerWrapper::~SpinnerWrapper() {
 }
 
 // 1.14d mac: 000eea8e D2Client::UI::Spinner::SpinnerWrapper::OnMouseWheel
-int SpinnerWrapper::OnMouseWheel(D2UIMouseMsgStrc * pMsg) {
+int SpinnerWrapper::OnMouseWheel(PARAMS * pMsg) {
     int nResult = this->pImplementation->OnMouseWheel(pMsg);
     return nResult;
 }
 
 // 1.14d mac: 000eeaae D2Client::UI::Spinner::SpinnerWrapper::OnMouseDown
-int SpinnerWrapper::OnMouseDown(D2UIMouseMsgStrc * pMsg) {
+int SpinnerWrapper::OnMouseDown(PARAMS * pMsg) {
     int nResult = this->pImplementation->OnMouseDown(pMsg);
     return nResult;
 }
 
 // 1.14d mac: 000eeace D2Client::UI::Spinner::SpinnerWrapper::OnMouseUp
-int SpinnerWrapper::OnMouseUp(D2UIMouseMsgStrc * pMsg) {
+int SpinnerWrapper::OnMouseUp(PARAMS * pMsg) {
     int nResult = this->pImplementation->OnMouseUp(pMsg);
     return nResult;
 }
 
 // 1.14d mac: 000eeaee D2Client::UI::Spinner::SpinnerWrapper::OnMouseMove
-int SpinnerWrapper::OnMouseMove(D2UIMouseMsgStrc * pMsg) {
+int SpinnerWrapper::OnMouseMove(PARAMS * pMsg) {
     int nResult = this->pImplementation->OnMouseMove(pMsg);
     return nResult;
 }
@@ -170,31 +170,31 @@ void SpinnerWrapper::Draw() {
 }
 
 // 1.14d mac: 000eeb28 D2Client::UI::Spinner::SpinnerWrapper::OnChar
-int SpinnerWrapper::OnChar(D2UIMouseMsgStrc * pMsg) {
+int SpinnerWrapper::OnChar(PARAMS * pMsg) {
     int nResult = this->pImplementation->OnChar(pMsg);
     return nResult;
 }
 
 // 1.14d mac: 000eeb48 D2Client::UI::Spinner::SpinnerWrapper::OnDownArrow
-int SpinnerWrapper::OnDownArrow(D2UIMouseMsgStrc * pMsg) {
+int SpinnerWrapper::OnDownArrow(PARAMS * pMsg) {
     int nResult = this->pImplementation->OnDownArrow(pMsg);
     return nResult;
 }
 
 // 1.14d mac: 000eeb68 D2Client::UI::Spinner::SpinnerWrapper::OnUpArrow
-int SpinnerWrapper::OnUpArrow(D2UIMouseMsgStrc * pMsg) {
+int SpinnerWrapper::OnUpArrow(PARAMS * pMsg) {
     int nResult = this->pImplementation->OnUpArrow(pMsg);
     return nResult;
 }
 
 // 1.14d mac: 000eeb88 D2Client::UI::Spinner::SpinnerWrapper::OnRightArrow
-int SpinnerWrapper::OnRightArrow(D2UIMouseMsgStrc * pMsg) {
+int SpinnerWrapper::OnRightArrow(PARAMS * pMsg) {
     int nResult = this->pImplementation->OnRightArrow(pMsg);
     return nResult;
 }
 
 // 1.14d mac: 000eeba8 D2Client::UI::Spinner::SpinnerWrapper::OnLeftArrow
-int SpinnerWrapper::OnLeftArrow(D2UIMouseMsgStrc * pMsg) {
+int SpinnerWrapper::OnLeftArrow(PARAMS * pMsg) {
     int nResult = this->pImplementation->OnLeftArrow(pMsg);
     return nResult;
 }

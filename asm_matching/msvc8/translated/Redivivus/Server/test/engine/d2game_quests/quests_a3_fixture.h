@@ -7,7 +7,7 @@
 
 #include "Redivivus/Server/test/engine/d2game_players/quests_test_scope.h"
 
-#include "Source/D2Client/D2ClientStrc.h"
+#include "Source/D2Client/SCLIENT.h"
 #include "Source/D2Common/Drlg/Drlg.h"
 #include "Source/D2Game/Game/Clients.h"
 #include "Source/D2Game/Game/Level.h"
@@ -46,8 +46,8 @@ constexpr uint32_t kWill = 0x20326671;    // "qf2 "
 constexpr uint32_t kSoulstone = 0x2073736d;// "mss "
 
 // The level the player's room belongs to (0 without a room).
-inline int LevelOf(D2UnitStrc * pUnit) {
-    D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(pUnit);
+inline int LevelOf(UNIT * pUnit) {
+    ROOM * pRoom = D2Common::Units::UnitGetRoom(pUnit);
     return pRoom ? (int)D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom) : 0;
 }
 
@@ -69,7 +69,7 @@ inline bool ToKurast(TestPlayer & tPlayer) {
 }
 
 // A quest item put in the player's inventory the way the quests reward one (ItemRewardItemInInventory).
-inline D2UnitStrc * GiveQuestItem(TestPlayer & tPlayer, uint32_t dwCode) {
+inline UNIT * GiveQuestItem(TestPlayer & tPlayer, uint32_t dwCode) {
     return Q::ItemRewardItemInInventory(tPlayer.pGame, tPlayer.pUnit, (int32_t)dwCode, 1, QUALITY_NORMAL, 0);
 }
 
@@ -97,11 +97,11 @@ inline bool HasQuestState(const std::vector<uint8_t> & aStream, int nQuest) {
 
 // Removes a unit the case spawned, the way CleanUpClient removes one: AllocDrlgDelete, then
 // FreeServerUnit.
-inline void FreeSpawned(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
+inline void FreeSpawned(::SGAMEDATA * pGame, UNIT * pUnit) {
     if (!pUnit) {
         return;
     }
-    D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(pUnit);
+    ROOM * pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (pRoom) {
         D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, UnitGetType(pUnit), UnitGetId(pUnit));
     }
@@ -117,43 +117,43 @@ inline void FreeMonsterByGuid(::SGAMEDATA * pGame, uint32_t nGuid) {
 class ScopedObject {
 public:
     ScopedObject(TestPlayer & tPlayer, int nClass, int nDx = 4, int nDy = 4) : mpGame(tPlayer.pGame) {
-        D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(tPlayer.pUnit);
+        ROOM * pRoom = D2Common::Units::UnitGetRoom(tPlayer.pUnit);
         if (pRoom) {
-            // Kept inside the player's room: a unit placed outside its room halts (sDrlgRoomCheckUnitPosition).
+            // Kept inside the player's room: a unit placed outside its room halts (sTestUnitInRoom).
             D2DrlgRoomCoordsStrc tCoords;
             D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &tCoords);
-            int nX = D2Common::Units::GetXPosFromDynamicPathUnit(tPlayer.pUnit) + nDx;
-            int nY = D2Common::Units::GetYPosFromDynamicPathUnit(tPlayer.pUnit) + nDy;
-            if (nX >= tCoords.dwXStart + tCoords.dwXSize) nX = tCoords.dwXStart + tCoords.dwXSize - 1;
-            if (nY >= tCoords.dwYStart + tCoords.dwYSize) nY = tCoords.dwYStart + tCoords.dwYSize - 1;
-            if (nX < tCoords.dwXStart) nX = tCoords.dwXStart;
-            if (nY < tCoords.dwYStart) nY = tCoords.dwYStart;
+            int nX = D2Common::Units::UnitGetGameX(tPlayer.pUnit) + nDx;
+            int nY = D2Common::Units::UnitGetGameY(tPlayer.pUnit) + nDy;
+            if (nX >= tCoords.nBackCornerGameX + tCoords.nSizeGameX) nX = tCoords.nBackCornerGameX + tCoords.nSizeGameX - 1;
+            if (nY >= tCoords.nBackCornerGameY + tCoords.nSizeGameY) nY = tCoords.nBackCornerGameY + tCoords.nSizeGameY - 1;
+            if (nX < tCoords.nBackCornerGameX) nX = tCoords.nBackCornerGameX;
+            if (nY < tCoords.nBackCornerGameY) nY = tCoords.nBackCornerGameY;
             mpUnit = D2Game::UNIT::SUnit::SpawnUnitByType(mpGame, pRoom, UNIT_OBJECT, nClass, nX, nY, 0, 0);
         }
     }
     ~ScopedObject() { FreeSpawned(mpGame, mpUnit); }
     ScopedObject(const ScopedObject &) = delete;
     ScopedObject & operator=(const ScopedObject &) = delete;
-    D2UnitStrc * Get() const { return mpUnit; }
+    UNIT * Get() const { return mpUnit; }
 
 private:
     ::SGAMEDATA * mpGame;
-    D2UnitStrc * mpUnit = nullptr;
+    UNIT * mpUnit = nullptr;
 };
 
 // An object operate argument as ObjectsMode builds one for an operate function.
-inline D2ObjectOperateFnArg MakeOperateArg(TestPlayer & tPlayer, D2UnitStrc * pObject) {
+inline D2ObjectOperateFnArg MakeOperateArg(TestPlayer & tPlayer, UNIT * pObject) {
     D2ObjectOperateFnArg tArg;
     memset(&tArg, 0, sizeof(tArg));
     tArg.sArg.pGame = tPlayer.pGame;
-    tArg.sArg.pVictim = pObject;
-    tArg.pAttacker = tPlayer.pUnit;
+    tArg.sArg.hObject = pObject;
+    tArg.hPlayer = tPlayer.pUnit;
     tArg.nObjectClassId = pObject ? (int)UnitGetClass(pObject) : 0;
     return tArg;
 }
 
 // An object init argument at the player's position, as the room populator builds one.
-inline D2ObjectInitFnArg MakeInitArg(TestPlayer & tPlayer, D2UnitStrc * pObject) {
+inline D2ObjectInitFnArg MakeInitArg(TestPlayer & tPlayer, UNIT * pObject) {
     D2ObjectInitFnArg tArg;
     memset(&tArg, 0, sizeof(tArg));
     tArg.pGame = tPlayer.pGame;
@@ -164,14 +164,14 @@ inline D2ObjectInitFnArg MakeInitArg(TestPlayer & tPlayer, D2UnitStrc * pObject)
         D2GamePlayersQuestTest::ScopedNpc tProbe(tPlayer, 0xfd);
         if (tProbe.Get()) {
             tArg.pRoom = D2Common::Units::UnitGetRoom(tProbe.Get());
-            tArg.nX = D2Common::Units::GetXPosFromDynamicPathUnit(tProbe.Get());
-            tArg.nY = D2Common::Units::GetYPosFromDynamicPathUnit(tProbe.Get());
+            tArg.nX = D2Common::Units::UnitGetGameX(tProbe.Get());
+            tArg.nY = D2Common::Units::UnitGetGameY(tProbe.Get());
         }
     }
     return tArg;
 }
 
-inline int32_t StatOf(D2UnitStrc * pUnit, eD2UnitStat eStat) {
+inline int32_t StatOf(UNIT * pUnit, eD2UnitStat eStat) {
     return D2Common::Stats::StatsEx::GetUnitStat(pUnit, eStat, 0);
 }
 

@@ -19,6 +19,6 @@ struct D2LRUCacheStrc;
 typedef void (__fastcall *pfnLruFreeEntry)(void * pEntry);
 
 extern char gszExtDc6[5];
-extern pfnLruFreeEntry gpfnSpriteCacheFreeEntry;
+extern pfnLruFreeEntry sgpfnHardwareFreeCallback;
 extern struct D2CelDataHashTableStrc gaCelDataHashTable;
 extern D2LRUCacheStrc gCelDataCacheLru;

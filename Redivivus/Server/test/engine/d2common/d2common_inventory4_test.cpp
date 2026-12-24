@@ -28,26 +28,26 @@ const uint32_t kMinorHeal = 0x31706268; // "hp1 ", a 1x1 potion
 
 const uint32_t kSignature = 0x1020304;
 
-D2UnitStrc * NewPlayer(int32_t nClass, int32_t nGuid) {
-    D2UnitStrc * p = &D2cMakeUnit(UNIT_PLAYER, nClass, (uint32_t)nGuid)->u;
+UNIT * NewPlayer(int32_t nClass, int32_t nGuid) {
+    UNIT * p = &D2cMakeUnit(UNIT_PLAYER, nClass, (uint32_t)nGuid)->u;
     Inv::CreatePlayerInventory(nullptr, p);
     return p;
 }
 
 // The calls that check the inventory first: each gives 0 / null and touches nothing.
-void CheckTurnedAway(D2InventoryStrc * pInv, D2UnitStrc * pItem, D2UnitStrc * pOwner) {
+void CheckTurnedAway(D2InventoryStrc * pInv, UNIT * pItem, UNIT * pOwner) {
     int nX = -5;
     int nY = -5;
-    D2UnitStrc * pOut = nullptr;
+    UNIT * pOut = nullptr;
     int nCount = -5;
     CHECK(Inv::GetLastItem(pInv) == nullptr);
-    CHECK(Inv::PutItemInInventory(pInv, pItem, 0) == 0);
+    CHECK(Inv::INVENTORYAddItem(pInv, pItem, 0) == 0);
     CHECK(Inv::FindItemGridPosition(pInv, pItem, 0, &nX, &nY, 0) == 0);
     CHECK(Inv::CheckGridCollisions(pInv, pItem, 0, 0, 0, &pOut, &nCount, 0) == 0);
     CHECK(Inv::CheckGridOccupancy(pInv, pItem, 0, 0, 0, &pOut, 0, 0) == 0);
     CHECK(pOut == nullptr);
     CHECK(Inv::GetUnitAndXAndY(pInv, 0, 0, &nX, &nY, 0, 0) == nullptr);
-    CHECK(Inv::GetItemByGridOffset(pInv, 0) == nullptr);
+    CHECK(Inv::INVENTORYGetBodyItemByLocation(pInv, 0) == nullptr);
     CHECK(Inv::GetEquipedWeapon(pInv) == nullptr);
     CHECK(Inv::GetPrimaryWeapon(pInv) == nullptr);
     CHECK(Inv::FindWornItemByType(pInv, 5) == nullptr);
@@ -85,9 +85,9 @@ void CheckTurnedAway(D2InventoryStrc * pInv, D2UnitStrc * pItem, D2UnitStrc * pO
 
 TEST_CASE("d2common: inventory calls turn away a missing or unsigned inventory") {
     ENGINE_TEST_REQUIRE_DATA();
-    D2UnitStrc * pl = NewPlayer(0, 1);
-    D2UnitStrc * knife = D2cNewItemByCode(kKnife, 10);
-    D2UnitStrc * potion = D2cNewItemByCode(kMinorHeal, 11);
+    UNIT * pl = NewPlayer(0, 1);
+    UNIT * knife = D2cNewItemByCode(kKnife, 10);
+    UNIT * potion = D2cNewItemByCode(kMinorHeal, 11);
     D2InventoryStrc * pInv = pl->pInventory;
     REQUIRE(pInv != nullptr);
 
@@ -97,14 +97,14 @@ TEST_CASE("d2common: inventory calls turn away a missing or unsigned inventory")
     CHECK(Inv::PlaceItemAtCoords(nullptr, knife, 0, 0, 0, 0, 0) == 0);
     CHECK(Inv::RemoveItem(nullptr, knife) == nullptr);
     CHECK(Inv::RemoveItem(pInv, nullptr) == nullptr);
-    CHECK(Inv::CheckDoItemBelongToInventory(pInv, nullptr) == 0);
+    CHECK(Inv::INVENTORYHasItemTest(pInv, nullptr) == 0);
     CHECK(Inv::GetNextItem(nullptr) == nullptr);
     CHECK(Inv::GetCarriedItem(nullptr) == nullptr);
     CHECK(Inv::ItemGetItemDataD2InventoryGridType(nullptr) == 0);
 
     // The real inventory with its signature taken away for the checks, then given back.
-    REQUIRE(pInv->nSignatureMagic == kSignature);
-    pInv->nSignatureMagic = 0;
+    REQUIRE(pInv->dwDebugMagicTag == kSignature);
+    pInv->dwDebugMagicTag = 0;
     CheckTurnedAway(pInv, knife, pl);
     CheckTurnedAway(pInv, potion, pl);
     char aParts[16];
@@ -114,13 +114,13 @@ TEST_CASE("d2common: inventory calls turn away a missing or unsigned inventory")
     Inv::SaveCharAppearance(pl, aParts, aColors);
     CHECK(aParts[0] == 0x55);
     CHECK(aColors[0] == 0x55);
-    pInv->nSignatureMagic = kSignature;
+    pInv->dwDebugMagicTag = kSignature;
 
     // Nothing above went into it.
     CHECK(Inv::GetFirstItem(pInv) == nullptr);
     CHECK(Inv::GetCorpse(pInv) == nullptr);
     CHECK(Inv::INVENTORYGetHandItem(pInv) == nullptr);
-    CHECK(Inv::CheckDoItemBelongToInventory(pInv, knife) == 0);
+    CHECK(Inv::INVENTORYHasItemTest(pInv, knife) == 0);
 
     D2cFreeItem(potion);
     D2cFreeItem(knife);

@@ -291,7 +291,7 @@
       "dh": "fe1620a5",
       "paramStorage": [
         [
-          "pTxtMsg",
+          "pTextHead",
           "Stack[0x4]:4"
         ],
         [
@@ -327,7 +327,7 @@
       "dh": "9344bbd9",
       "paramStorage": [
         [
-          "pGSPacketSrv0x27_Text",
+          "pTextHead",
           "Stack[0x4]:4"
         ],
         [
@@ -428,7 +428,7 @@
       "dh": "9ec0c640",
       "paramStorage": [
         [
-          "pGSPacketSrv0x27_Text",
+          "pTextHead",
           "Stack[0x4]:4"
         ]
       ]

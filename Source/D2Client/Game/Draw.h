@@ -16,7 +16,7 @@
 
 // Forward declarations
 struct D2DrlgTileDataStrc;
-struct D2GameViewStrc;
+struct TVIEWDATA;
 struct D2SeedStrc;
 struct D2Wall2CellStrc;
 
@@ -50,7 +50,7 @@ struct D2DrawFloorStrc {
     /* 0x18 */ uint32_t nRecordingFrameRelated;
     /* 0x1C */ struct D2SeedStrc * nRollSeed;
     /* 0x20 */ uint32_t nWindowBorderType;
-    /* 0x24 */ struct D2GameViewStrc * pGameView;
+    /* 0x24 */ struct TVIEWDATA * pGameView;
     /* 0x28 */ int bPerspectiveHasEffectOnSprite;
     /* 0x2C */ int nMinTileX;
     /* 0x30 */ int nMaxTileX;
@@ -102,15 +102,15 @@ void __thiscall DrawFloorTile(struct D2DrawFloorStrc * pFloor, struct D2DrlgTile
 void __thiscall DrawEdgeFloorTile(struct D2DrawFloorStrc * pDrawFloor, int32_t nWorldX, int32_t nParam);
 void __thiscall DrawSubTile(struct D2DrawFloorStrc * pDrawFloor, int32_t nTileX, int32_t nTileY, int32_t nStepX, int32_t nStepY);
 // Client-side floor renderer: populates the per-frame D2DrawFloorStrc from the current view/state then draws all floor tiles of the current room and its adjacent rooms. Caches low-quality/perspective flags, weather splash rate, window-border type, and the player's roll seed; resets the tile bounding box; conditionally enables weather splash/recording every few frames. For each adjacent room it gets room coords and floor tiles and calls DrawFloorTile for tiles whose flag-derived layer (nFlags>>14 &7) matches the current pass (1..2), honoring the level's FloorFilter. When the level draws edges in perspective, calls DrawSubTile to fill the four boundary edges around the player position. Halts via UnrecoverableInternalErrorHalt if no player or level row.
-void __thiscall DrawFloorByViewAndFloor(struct D2DrawFloorStrc * pDrawFloor, struct D2GameViewStrc * pGameView);
+void __thiscall DrawFloorByViewAndFloor(struct D2DrawFloorStrc * pDrawFloor, struct TVIEWDATA * pGameView);
 // Renders roof tiles for current game view with lighting intensity flags and alpha blending
-void __fastcall DRoofDraw(struct D2GameViewStrc * pGameView);
+void __fastcall DRoofDraw(struct TVIEWDATA * pGameView);
 // A wrapper whose only statement is a call to the floor worker with (global floor-state struct, view):
 // DrawFloorByViewAndFloor(pGameView, &tFloorDraw). In ViewDraw2 it is the call between the underfloor guard and the rain overlay.
 // @wasnamed DRAW_WORLD_Floor
 // Floor draw pass entry point. Delegates to DrawFloorByViewAndFloor with the module-global
 // D2DrawFloorStrc scratch state.
-void __fastcall DFloorDraw(struct D2GameViewStrc * pGameView);
+void __fastcall DFloorDraw(struct TVIEWDATA * pGameView);
 // Fetches the act's light RGB into
 // three byte globals, fetch the act's intensity into a fourth, then obtain the UI player's room and,
 // if the room's own R/G/B are not all zero, overrides all four globals with the room's values. In
@@ -121,17 +121,17 @@ void __fastcall DFloorDraw(struct D2GameViewStrc * pGameView);
 // Per-frame refresh of the global wall/tile light colour and intensity from the current act, overridden by the player's room when the room carries its own colour.
 void __stdcall DInitWallDraw();
 // Draws all wall tiles in DRLG with alpha blending. Iterates wall tile linked list, applies alpha fading effects, checks viewport clipping, calls DrawTransWallTile for blended tiles.
-void __stdcall Wall2DrawWallTilesWithAlpha(struct D2Wall2CellStrc * pWall2Cell, uint32_t eRenderPass, struct D2GameViewStrc * pCameraView);
+void __stdcall Wall2DrawWallTilesWithAlpha(struct D2Wall2CellStrc * pWall2Cell, uint32_t fOnlyDrawShadowLayer, struct TVIEWDATA * pCameraView);
 // Per-frame world renderer for one game view: walks the Wall2 cell grid (nWall2GridDim^2 cells). For each cell it draws the wall-tile list, advancing each tile's fade animation (nCurrentAlpha interpolated between nAlphaStart/nAlphaEnd until nFadeEndTime, with the 3D-engine path), gathering per-tile light samples (DrawCoordIsInCoord into a D2GfxLightStrc[8]), computing screen coords (perspective vs ortho via the view center), and blitting via DrawWallTile or DrawTransWallTile depending on alpha. It then walks the cell's unit list and renders each unit through DrawWorldUnit with its sampled light color. Pure client draw; mutates only per-tile draw/state flags and alpha.
-void __fastcall DWallPass(struct D2GameViewStrc * pGameView);
-void __fastcall UnderFloor(struct D2GameViewStrc * pGameView);
+void __fastcall DWallPass(struct TVIEWDATA * pGameView);
+void __fastcall UnderFloor(struct TVIEWDATA * pGameView);
 // Differs from its sibling dWallPass in: node list taken from cell+0x10 (dWallPass uses the third slot); the (*node & 3) == 0 test selecting
 // between light-sample -> DrawWorldUnit and the shadow-tile branch; and the trailing alpha wall-tile
 // call made with render pass constant 1 (dWallPass passes 0), guarded on the same cell slot. Cell
 // stride 0x24; grid loop is nWall2GridDim^2. In ViewDraw2 it is the call guarded by view flag bit 8.
 // @wasnamed DRAW_WORLD_Shadows
 // Iterates every Wall2 grid cell and renders all shadow-list nodes for that cell. For each node: if flags==0, samples lighting via DrawCoordIsInCoord and calls DrawWorldUnit; if flag bit 1 set, calls DrawUnitShadows; if flag bit 0 set and not perspective, calls DrawShadowTile with view-relative coords; if perspective, calls DrawShadowTile with raw node coords. After shadows, draws any alpha wall tiles for the cell.
-void __fastcall DShadowPass(struct D2GameViewStrc * pGameView);
+void __fastcall DShadowPass(struct TVIEWDATA * pGameView);
 #endif // D2_MODULE_D2Client
 // 5 internal functions (defined in .cpp)
 

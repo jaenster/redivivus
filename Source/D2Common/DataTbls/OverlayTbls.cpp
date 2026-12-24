@@ -34,11 +34,11 @@ uint32_t gaOverlayVariantCodes2[12] = {
 
 namespace D2Common::DATATBLS::OverlayTbls {
 
-// Compiles Overlay.txt into the in-memory overlay table during data-table init. Declares the column schema (overlay name, filename, version, Frames, PreDraw, 1ofN, Dir, animrate, Beta, X/Yoffset, height/range/light fields, Trans, RGB color, NumDirections, LocalBlood) with field types and struct offsets, creates the overlay TxtLink lookup (CreateTxtLinkStrc) into sgtDataTable.pTxtOverlayLink, then calls DataTbls::CompileTxt (record size 0x84) storing the result in sgtDataTable.pTxtOverlay / nTxtOverlaySize. Allocates from pMemory. (Several column-name string literals decompile as raw global addresses; they are the in-binary .rdata column names.)
+// Compiles Overlay.txt into the in-memory overlay table during data-table init. Declares the column schema (overlay name, filename, version, Frames, PreDraw, 1ofN, Dir, animrate, Beta, X/Yoffset, height/range/light fields, Trans, RGB color, NumDirections, LocalBlood) with field types and struct offsets, creates the overlay TxtLink lookup (CreateTxtLinkStrc) into sgtDataTables.pTxtOverlayLink, then calls DataTbls::CompileTxt (record size 0x84) storing the result in sgtDataTables.pTxtOverlay / nTxtOverlaySize. Allocates from pMemory. (Several column-name string literals decompile as raw global addresses; they are the in-binary .rdata column names.)
 // 1.14d mac: 0014af34
 void __fastcall AllocTxtOverlay(D2PoolManagerStrc * pMemory) {
     D2BinFieldInputStrc aFieldDefs[26] = {
-      {"overlay", FIELDTYPE_NAME_I_WORD, 0, 0, &MonsterTbls::sgtDataTable.pTxtOverlayLink},
+      {"overlay", FIELDTYPE_NAME_I_WORD, 0, 0, &MonsterTbls::sgtDataTables.pTxtOverlayLink},
       {"Filename", FIELDTYPE_ASCII, 0x40, 2, 0},
       {"version", FIELDTYPE_SHORT, 0, 0x42, 0},
       {"Frames", FIELDTYPE_INT, 0, 0x44, 0},
@@ -65,15 +65,15 @@ void __fastcall AllocTxtOverlay(D2PoolManagerStrc * pMemory) {
       {"LocalBlood", FIELDTYPE_CHAR, 0, 0x81, 0},
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
-    MonsterTbls::sgtDataTable.pTxtOverlayLink = Fog::Src::Excel::CreateTxtLinkStrc(".\\DATATBLS\\OverlayTbls.cpp", 0x38);
-    MonsterTbls::sgtDataTable.pTxtOverlay = (D2OverlayTxt*)DataTbls::CompileTxt(pMemory, "overlay", aFieldDefs, &MonsterTbls::sgtDataTable.nTxtOverlaySize, 0x84);
+    MonsterTbls::sgtDataTables.pTxtOverlayLink = Fog::Src::Excel::CreateTxtLinkStrc(".\\DATATBLS\\OverlayTbls.cpp", 0x38);
+    MonsterTbls::sgtDataTables.pTxtOverlay = (D2OverlayTxt*)DataTbls::CompileTxt(pMemory, "overlay", aFieldDefs, &MonsterTbls::sgtDataTables.nTxtOverlaySize, 0x84);
 }
 
 // 1.14d mac: 0014afe1
 void __stdcall FreeOverlayTables() {
-    Fog::Src::Excel::FreeTxtLink(MonsterTbls::sgtDataTable.pTxtOverlayLink);
-    DataTbls::UnloadBin(MonsterTbls::sgtDataTable.pTxtOverlay);
-    MonsterTbls::sgtDataTable.pTxtOverlay = 0;
+    Fog::Src::Excel::FreeTxtLink(MonsterTbls::sgtDataTables.pTxtOverlayLink);
+    DataTbls::UnloadBin(MonsterTbls::sgtDataTables.pTxtOverlay);
+    MonsterTbls::sgtDataTables.pTxtOverlay = 0;
 }
 
 int32_t __stdcall GetFrames(int32_t nOverlayId) {
@@ -165,7 +165,7 @@ uint32_t __stdcall GetDir(int32_t nOverlayId) {
 }
 
 // 2022.01.09 - dzik
-uint32_t __stdcall GetComponentsData(D2UnitStrc * pUnit, uint32_t nIndex) {
+uint32_t __stdcall GetComponentsData(UNIT * pUnit, uint32_t nIndex) {
     if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER) {
       D2MonStats2Txt* pMonStats2;
       if (nIndex >= 0x10) {
@@ -189,8 +189,8 @@ int __fastcall GetMonStats2Component(int nMonStatsId, int nIndex) {
     }
 
     D2MonStats2Txt* pMonStatsExTxt = nullptr;
-    if (nMonStatsId >= 0 && nMonStatsId < ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-      int nMonStatsExIdx = (int)ITEMS::Items::sgptDataTable->pTxtMonStats[nMonStatsId].MonStatsEx;
+    if (nMonStatsId >= 0 && nMonStatsId < ITEMS::Items::sgptDataTable->nMonsterStats) {
+      int nMonStatsExIdx = (int)ITEMS::Items::sgptDataTable->ptMonsterStats[nMonStatsId].MonStatsEx;
       pMonStatsExTxt = nMonStatsExIdx >= 0 && nMonStatsExIdx < ITEMS::Items::sgptDataTable->nTxtMonStatsExSize ? ITEMS::Items::sgptDataTable->pTxtMonStatsEx + nMonStatsExIdx : nullptr;
     }
     if (!pMonStatsExTxt) {
@@ -200,9 +200,9 @@ int __fastcall GetMonStats2Component(int nMonStatsId, int nIndex) {
     return (uint32_t)pMonStatsExTxt->aComponents[nIndex];
 }
 
-// Resolves the graphic-component (DCC/COF token) for one of a monster's render components by index and variant. Validates the unit is a monster, reads its MonStats2 component table, bounds-checks the variant, and looks up the base comp-code via GetCompCodeByIndex. For Act II monsters it may override the component from the gnOverlayTblsCount / gnOverlayTblsMaxId tables depending on the monster's validated base class id (special-cases base id 0xaa). Returns the resolved component token (cast as D2UnitStrc*), or NULL for non-monsters / out-of-range component or variant.
+// Resolves the graphic-component (DCC/COF token) for one of a monster's render components by index and variant. Validates the unit is a monster, reads its MonStats2 component table, bounds-checks the variant, and looks up the base comp-code via GetCompCodeByIndex. For Act II monsters it may override the component from the gnOverlayTblsCount / gnOverlayTblsMaxId tables depending on the monster's validated base class id (special-cases base id 0xaa). Returns the resolved component token (cast as UNIT*), or NULL for non-monsters / out-of-range component or variant.
 // 1.14d mac: 0017bf6d
-uint32_t __stdcall MonsterGetComponentOverlay(D2UnitStrc * pUnit, uint32_t nComponentIdx, uint32_t nVariantIdx) {
+uint32_t __stdcall MonsterGetComponentOverlay(UNIT * pUnit, uint32_t nComponentIdx, uint32_t nVariantIdx) {
     // Static local variables (originally global data)
     static uint32_t * gnOverlayTblsCount[16] = {
     (uint32_t*)&D2Common::DATATBLS::OverlayTbls::gaOverlayVariantCodes,
@@ -241,7 +241,7 @@ uint32_t __stdcall MonsterGetComponentOverlay(D2UnitStrc * pUnit, uint32_t nComp
     nullptr
 }; D2_STATIC_GUARD(gnOverlayTblsMaxId, "D2Common::DATATBLS::OverlayTbls::MonsterGetComponentOverlay::gnOverlayTblsMaxId");
 
-    if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) == UNIT_MONSTER) {
+    if ((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) == UNIT_MONSTER) {
       D2MonStats2Txt* pMonStats2 = nComponentIdx < 0x10 ? MonsterTbls::MonStatsGetMonStats2(UnitGetClass(pUnit)) : 0;
       if (!pMonStats2) {
         return 0;
@@ -251,9 +251,9 @@ uint32_t __stdcall MonsterGetComponentOverlay(D2UnitStrc * pUnit, uint32_t nComp
       }
 
       uint32_t nResult = DataTbls::GetCompCodeByIndex((uint32_t)pMonStats2->aCompCodes[nVariantIdx + nComponentIdx * 0xc]);
-      D2RoomStrc* pRoom = Units::UnitGetRoom(pUnit);
-      if (pRoom && Drlg::GetActNoFromLevelNumber(DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom)) == ACT_II) {
-        int32_t nBaseClassId = MonsterTbls::CheckClassId(MonsterTbls::MonStatsGetBaseId(pUnit));
+      ROOM* pRoom = Units::UnitGetRoom(pUnit);
+      if (pRoom && Drlg::DrlgGetActNum(DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom)) == ACT_II) {
+        int32_t nBaseClassId = MonsterTbls::CheckClassId(MonsterTbls::MonsterGetClassBase(pUnit));
         if (nBaseClassId) {
           if (nBaseClassId == 0xaa && gnOverlayTblsMaxId[nComponentIdx]) {
             nResult = gnOverlayTblsMaxId[nComponentIdx][nVariantIdx];
@@ -276,8 +276,8 @@ uint32_t __stdcall GetMonsterComponentOverlay(int32_t nMonStatId, uint32_t nComp
     }
 
     D2MonStats2Txt* pMonStats2 = nullptr;
-    if (nMonStatId >= 0 && nMonStatId < ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-      int nMonStats2Idx = (int)ITEMS::Items::sgptDataTable->pTxtMonStats[nMonStatId].MonStatsEx;
+    if (nMonStatId >= 0 && nMonStatId < ITEMS::Items::sgptDataTable->nMonsterStats) {
+      int nMonStats2Idx = (int)ITEMS::Items::sgptDataTable->ptMonsterStats[nMonStatId].MonStatsEx;
       pMonStats2 = nMonStats2Idx >= 0 && nMonStats2Idx < ITEMS::Items::sgptDataTable->nTxtMonStatsExSize ? ITEMS::Items::sgptDataTable->pTxtMonStatsEx + nMonStats2Idx : nullptr;
     }
     if (!pMonStats2) {

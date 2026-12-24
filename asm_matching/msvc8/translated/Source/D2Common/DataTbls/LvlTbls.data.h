@@ -16,7 +16,7 @@
 // Forward declarations
 struct D2SeedStrc;
 
-extern int * gpnLvlSubTypeToIndex;
+extern int * sgpnTileSubsTypeStart;
 
 namespace D2Common { namespace DATATBLS { namespace LvlTbls {
 extern D2SeedStrc gsAutoMapSeed;

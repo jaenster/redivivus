@@ -15,6 +15,7 @@
 #include "Source/D2Game/Unit/SUnit.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 #include "Redivivus/Server/test/engine/engine_test.h"
+#include "Source/D2Headers/D2OriginalLimits.h"
 
 #include <algorithm>
 #include <vector>
@@ -42,7 +43,7 @@ bool Has(const std::vector<uint8_t> & aStream, const std::vector<uint8_t> & aPar
 }
 
 void Level(TestPlayer & t, int32_t n) {
-    D2Common::Stats::StatsEx::SetUnitStat(t.pUnit, UNITSTAT_level, n, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(t.pUnit, STATS_LEVEL, n, 0);
 }
 
 uint16_t PartyOf(TestPlayer & t) {
@@ -81,7 +82,7 @@ TEST_CASE("d2game player: a hardcore player sets the corpse loot permission") {
     int nError = 0;
     tB.Drain();
     // Softcore: nothing.
-    REQUIRE(D2Game::GAME::Clients::TestFileFlags(tA.pClient, 4) == 0);
+    REQUIRE(D2Game::GAME::Clients::ClientTestFlag(tA.pClient, SAVE_FLAG_HARDCORE) == 0);
     Screen::PartyScreenSetCorpseLootPermission(tA.pGame, tA.pUnit, tB.pUnit, 1, &nError);
     CHECK(PlayerList::GetFlagsMasked(tA.pUnit, tB.pUnit, 1) == 0);
     CHECK(tB.Drain().empty());

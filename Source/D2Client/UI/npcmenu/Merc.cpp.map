@@ -106,7 +106,7 @@
         "MercItemFoundCallback"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "29ed48d1",
       "paramStorage": [
@@ -132,13 +132,13 @@
         "GetOwnerGUID",
         "SoundPlaySound",
         "AddOverlayToUnit",
-        "GetInteractedUnit",
+        "UINPCMenuGetActive",
         "GetQuestState",
         "IterateItemsWithCallback"
       ],
       "usedTypes": [
         "D2SCmdNpcHailStartStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "6091caa8",
@@ -183,11 +183,11 @@
         "GetRosterPetGUID",
         "CheckExpansion",
         "HireMerc",
-        "CountRostersForUnitFilterBySkill",
+        "RosterPetsCountOfType",
         "ResurrectMerc"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -214,7 +214,7 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "7b447cfc",
       "paramStorage": [

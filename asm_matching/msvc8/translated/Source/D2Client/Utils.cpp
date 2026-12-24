@@ -12,7 +12,7 @@
 namespace D2Client { namespace _Utils {
 
 // 1.14d mac: 00100894
-void __fastcall OnUnitModeChange(D2UnitStrc * pUnit) {
+void __fastcall OnUnitModeChange(::UNIT * pUnit) {
 
 }
 
@@ -21,7 +21,7 @@ void __stdcall OnUnitModeChange2() {
 }
 
 // 1.14d mac: 00100899
-void __fastcall AnimOnSkillCast(D2UnitStrc * pUnit, D2UnitStrc * pTargetUnit) {
+void __fastcall AnimOnSkillCast(::UNIT * pUnit, ::UNIT * pTargetUnit) {
 
 }
 

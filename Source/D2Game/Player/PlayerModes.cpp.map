@@ -41,7 +41,7 @@
         "PlrModesModeCallbackDeathDead"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -80,7 +80,7 @@
         "GetTimerFrame"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -115,7 +115,7 @@
       "usedTypes": [
         "D2SkillStrc",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -148,7 +148,7 @@
         "sPlrModesHasEndAnimEventAndSeqInput"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "uint32_t"
       ],
@@ -182,7 +182,7 @@
         "PlrModesTryCancelModeAndMoveToLocation",
         "StatsGetState",
         "GetCurrentSkill",
-        "GetSkillId",
+        "SkillsGetType",
         "GetLine",
         "GetStatsByState",
         "GetBaseStatValue",
@@ -194,7 +194,7 @@
         "D2SkillStrc",
         "D2SkillsTxt",
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2Skills",
         "int32_t",
@@ -237,14 +237,14 @@
       "calledFunctions": [
         "PlrModesSetIdleMode",
         "UnitGetRoom",
-        "DrlgRoomIsRoomInTown",
+        "DungeonTestRoomTown",
         "ClearAnimTimerEvents",
         "FreeCombatAndChangeAnimMode",
         "SetCurrentSkill"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -286,7 +286,7 @@
         "PlrModesModeCallbackDeathDead2"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -324,7 +324,7 @@
         "PlrModesModeCallbackNeutral"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -366,7 +366,7 @@
         "RestoreVelocityAndPathType",
         "StatsGetCurrentStat",
         "UnitGetRoom",
-        "DrlgRoomIsRoomInTown",
+        "DungeonTestRoomTown",
         "SetPathType",
         "SetDistance",
         "CalcPath",
@@ -379,8 +379,8 @@
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "SGAMEDATA",
         "eD2PlayerAnimMode",
         "int32_t"
@@ -420,7 +420,7 @@
         "sPlrModesStartPathAndChangeMode"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -463,7 +463,7 @@
         "sPlrModesStartPathAndChangeMode"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2PlayerAnimMode",
         "int32_t"
@@ -505,7 +505,7 @@
       "calledFunctions": [
         "sPlrModesDrainStamina",
         "UnitGetRoom",
-        "DrlgRoomIsRoomInTown",
+        "DungeonTestRoomTown",
         "GetItemByGridOffset",
         "ItemsGetLine",
         "UnitGetStatValueUnchecked",
@@ -515,8 +515,8 @@
       ],
       "usedTypes": [
         "D2ItemsTxt",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "int32_t"
       ],
       "dh": "8ddcd009",
@@ -542,15 +542,15 @@
         "SetUnitStat",
         "RecalcAfterRemove",
         "StatesFilterStatesByContext",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "AttachUnitType",
         "SetCorpseCollision",
         "RemoveUnitTimersByType",
         "ClearAnimTimerEvents"
       ],
       "usedTypes": [
-        "D2ClientStrc",
-        "D2UnitStrc",
+        "SCLIENT",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "11a88726",
@@ -578,7 +578,7 @@
       "calledFunctions": [
         "ServerUnitGoldAmmountForDeadBody",
         "SpawnGoldPiles",
-        "GetItemDataType",
+        "ITEMSGetType",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -586,7 +586,7 @@
         "SetItemDataPlayerGUID"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2ItemTypes",
         "int32_t",
@@ -632,7 +632,7 @@
         "SwapPrimaryWeaponOnRemoval",
         "RemoveItem",
         "Unknown5",
-        "GetItemDataType",
+        "ITEMSGetType",
         "RemoveItemFromBelt",
         "UnequipItemStats",
         "EditItemDataItemFlag",
@@ -647,7 +647,7 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2ItemTypes",
         "int32_t"
@@ -663,7 +663,7 @@
           "EDI:4"
         ],
         [
-          "pUnit2",
+          "pItem",
           "ESI:4"
         ],
         [
@@ -684,7 +684,7 @@
       "namespace": "D2Game::PLAYER::PlayerModes",
       "calledFunctions": [
         "sPlrModesClearCursorAndDeleteItem",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendDestroyHandItem",
         "SetCursorItem",
         "EditItemDataD2ItemCmd",
@@ -692,9 +692,9 @@
         "RefreshInventory"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2InventoryStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "84f62d2e",
       "paramStorage": [
@@ -722,7 +722,7 @@
         "sPlrModesDropAllEquipmentAndGold",
         "INVENTORYGetHandItem",
         "GetItemByGridOffset",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendDestroyHandItem",
         "SetCursorItem",
         "EditItemDataD2ItemCmd",
@@ -743,10 +743,10 @@
         "GoldDropGoldFromInventory"
       ],
       "usedTypes": [
-        "D2ClientStrc",
+        "SCLIENT",
         "D2InventoryStrc",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "POINT",
         "SGAMEDATA",
         "int32_t",
@@ -786,7 +786,7 @@
       "usedTypes": [
         "D2CorpseStrc",
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t"
@@ -820,7 +820,7 @@
         "sPlrModesDropAllEquipmentAndGold",
         "DungeonFindRoomGame",
         "CreateUnit",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SetClient",
         "GetCharName",
         "SetNameInPlayerData",
@@ -842,7 +842,7 @@
         "DuplicateFromSerializedData",
         "GetInventoryRecordId",
         "AutoPlaceItemInGrid",
-        "PutItemInInventory",
+        "INVENTORYAddItem",
         "EditItemDataD2ItemCmd",
         "UpsertToUpdateList",
         "RefreshInventory",
@@ -863,8 +863,8 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "POINT",
         "SGAMEDATA",
         "int32_t",
@@ -877,7 +877,7 @@
           "ECX:4"
         ],
         [
-          "pUnit",
+          "pPlayer",
           "EDX:4"
         ],
         [
@@ -906,7 +906,7 @@
       "namespace": "D2Game::PLAYER::PlayerModes",
       "calledFunctions": [
         "sPlrModesIsCorpseOwnedByPlayer",
-        "GetOwnerGUID",
+        "INVENTORYGetLinkUnitId",
         "FindUnitFromTable",
         "GetFlagsMasked",
         "GetInstructionPointer",
@@ -914,7 +914,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t"
@@ -926,11 +926,11 @@
           "Stack[0x4]:4"
         ],
         [
-          "pCorpseUnitRaw",
+          "pDeadBody",
           "EAX:4"
         ],
         [
-          "pUnit",
+          "pPlayer",
           "ESI:4"
         ]
       ]
@@ -949,7 +949,7 @@
         "PlrModesPickupCorpse",
         "StatsGetState",
         "sPlrModesIsCorpseOwnedByPlayer",
-        "GetOwnerGUID",
+        "INVENTORYGetLinkUnitId",
         "StatsGetCurrentStat",
         "SetUnitStat",
         "DamageAwardKillExperience",
@@ -963,10 +963,10 @@
         "InitUpdateEventAttachEventSound"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -1027,7 +1027,7 @@
         "UnitGetRoom",
         "PlrModesCreateDeadBody",
         "PetsFreeAllPetsByType",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SetFlagIf",
         "TestFileFlags",
         "GetCharName",
@@ -1038,11 +1038,11 @@
         "ClearAnimTimerEvents"
       ],
       "usedTypes": [
-        "D2ClientStrc",
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "SCLIENT",
+        "ROOM",
+        "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint32_t"
       ],
@@ -1092,7 +1092,7 @@
         "InitAnimTimerEvents"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -1103,7 +1103,7 @@
           "ECX:4"
         ],
         [
-          "pUnit",
+          "pPlayer",
           "EDX:4"
         ],
         [
@@ -1134,7 +1134,7 @@
         "PlrModesModeCallbackGetHitCast"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -1180,7 +1180,7 @@
         "InitAnimTimerEvents"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -1191,7 +1191,7 @@
           "ECX:4"
         ],
         [
-          "pUnit",
+          "pPlayer",
           "EDX:4"
         ],
         [
@@ -1229,7 +1229,7 @@
         "StartCurrentSkill"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -1280,7 +1280,7 @@
         "StartCurrentSkill"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -1299,7 +1299,7 @@
           "Stack[0x4]:4"
         ],
         [
-          "pTargetUnit",
+          "pTarget",
           "Stack[0x8]:4"
         ]
       ]
@@ -1319,7 +1319,7 @@
         "GetWeaponGUID",
         "FindUnitFromTable",
         "GetContainingInventoryPage",
-        "CheckDoItemBelongToInventory",
+        "INVENTORYHasItemTest",
         "FindBestBodyLocForItem",
         "GetItemByGridOffset",
         "GetInstructionPointer",
@@ -1330,7 +1330,7 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eInventoryPage",
         "int32_t",
@@ -1373,7 +1373,7 @@
         "ITEMSIsA",
         "CheckItemDataItemQualityIsMagicOrBetter",
         "GetTxtItemTypesReload",
-        "GetItemDataType",
+        "ITEMSGetType",
         "GetBodyLocation",
         "GetTxtItemTypesReequip",
         "ChangeAnimMode",
@@ -1381,16 +1381,16 @@
         "EditItemDataD2ItemCmd",
         "FindItemByType",
         "GetClassId",
-        "CheckItemFlag",
+        "ITEMSDataTestFlagsDebug",
         "GetItemByGridOffset",
         "EquipStoredItem",
         "sPlrModesReequipWeaponAfterThrow",
         "BreakItem"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
-        "eD2BodyLoc",
+        "EINVBODYLOC",
         "eD2ItemTypes",
         "int32_t",
         "uint32_t"
@@ -1424,13 +1424,13 @@
       "calledFunctions": [
         "sPlrModesCheckSwapWeaponSkill",
         "GetLeftSkill",
-        "GetOwnerGUID",
-        "GetSkillId",
+        "SkillsGetItemId",
+        "SkillsGetType",
         "GetRightSkill"
       ],
       "usedTypes": [
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills"
       ],
       "dh": "d247358c",
@@ -1495,7 +1495,7 @@
       ],
       "usedTypes": [
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "int32_t"
       ],
@@ -1530,7 +1530,7 @@
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "792ba067",
@@ -1564,13 +1564,13 @@
         "ITEMSIsA",
         "CheckIfItemHasDurability",
         "StatsGetCurrentStat",
-        "CheckItemFlag",
+        "ITEMSDataTestFlagsDebug",
         "ChangeAnimMode",
         "BreakItem"
       ],
       "usedTypes": [
         "D2InventoryStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "18a8c597",
@@ -1608,7 +1608,7 @@
       ],
       "usedTypes": [
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t"
@@ -1650,7 +1650,7 @@
         "SetUnitStat"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2PlayerAnimMode",
         "int32_t",
         "uint32_t"
@@ -1676,10 +1676,10 @@
       "calledFunctions": [
         "PlrModesGetHpPercent128",
         "StatsGetCurrentStat",
-        "GetMaxLifeFromUnit"
+        "StatsGetCurrentMaxHP"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint8_t"
       ],
@@ -1704,7 +1704,7 @@
       "calledFunctions": [
         "sPlrModesRegenHp",
         "StatsGetCurrentStat",
-        "GetMaxLifeFromUnit",
+        "StatsGetCurrentMaxHP",
         "GetStatsByState",
         "RemoveAndRecalc",
         "FreeStatList",
@@ -1713,7 +1713,7 @@
       ],
       "usedTypes": [
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -1748,7 +1748,7 @@
       ],
       "usedTypes": [
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "80b48252",
@@ -1774,7 +1774,7 @@
         "RemoveStatListAfterTimeout"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -1817,7 +1817,7 @@
         "sPlrModesRegenMana"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -1870,8 +1870,8 @@
         "DispatchUnchangedStatToCallback"
       ],
       "usedTypes": [
-        "D2ClientStrc",
-        "D2UnitStrc",
+        "SCLIENT",
+        "UNIT",
         "SGAMEDATA",
         "uint32_t",
         "uint8_t"
@@ -1917,7 +1917,7 @@
       ],
       "usedTypes": [
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -1976,9 +1976,9 @@
       ],
       "usedTypes": [
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "8ad357e4",
@@ -2032,7 +2032,7 @@
       ],
       "usedTypes": [
         "D2HoverTextStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t",
         "uint32_t"
@@ -2074,7 +2074,7 @@
         "SetEvent"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -2130,10 +2130,10 @@
       "usedTypes": [
         "D2SkillStrc",
         "D2UnitDataPlayerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t",
         "uint8_t"
       ],
@@ -2177,7 +2177,7 @@
         "exit",
         "HandleDeathPenalties",
         "FreeCombatAndChangeAnimMode",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SetFlagIf",
         "InitAnimFrame",
         "sPlrModesClearModeAndSetDead",
@@ -2191,8 +2191,8 @@
         "EndInteraction"
       ],
       "usedTypes": [
-        "D2ClientStrc",
-        "D2UnitStrc",
+        "SCLIENT",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -2229,7 +2229,7 @@
       "calledFunctions": [
         "PlrModesOnModeComplete",
         "GetCurrentSkill",
-        "GetSkillId",
+        "SkillsGetType",
         "PlrModesCheckWeaponQuantityAndDurability",
         "PlrModesBreakZeroDurabilityWeapons",
         "PlrModesHandlePlayerDeath",
@@ -2245,7 +2245,7 @@
       ],
       "usedTypes": [
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2PlayerAnimMode",
         "eD2Skills",
@@ -2286,7 +2286,7 @@
         "PlrModesOnModeComplete"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -2324,7 +2324,7 @@
         "DefaultCallback"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2TimerTypeDWORD",
         "int32_t"

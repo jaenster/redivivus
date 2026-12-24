@@ -65,13 +65,13 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2DialogStrc {
     /* 0x044 */ int32_t nSelectedLine; // Currently selected string line index; -1 = none
     /* 0x048 */ int32_t nHighlightFrame; // Animated highlight frame; -1 = none
     /* 0x04C */ int32_t nClickableCount; // Count of clickable (callback) string lines
-    /* 0x050 */ int32_t nSubCounter; // Already named - number of string data entries
+    /* 0x050 */ int32_t NumLines; // Already named - number of string data entries
     /* 0x054 */ int32_t nDrawFrameCount; // Incremented each draw call
-    /* 0x058 */ int32_t nAutoLayout; // 0 = center strings, nonzero = auto recalculate layout
-    /* 0x05C */ int32_t nHighlightStyle; // 1 = text highlight color, 2 = animated cursor icons
+    /* 0x058 */ int32_t bAutoSize; // 0 = center strings, nonzero = auto recalculate layout
+    /* 0x05C */ int32_t eHighlight; // 1 = text highlight color, 2 = animated cursor icons
     /* 0x060 */ int (__stdcall *fpDialogFunc1)();
     /* 0x064 */ int (__stdcall *fpDialogFunc2)();
-    /* 0x068 */ D2DialogStringData aStringData[10];
+    /* 0x068 */ D2DialogStringData aStringData[10]; // MAX_DIALOG_LINES
     /* 0xB08 */ struct D2DialogSubStrc * pDialogSub;
     /* 0xB0C */ struct D2DialogStrc * pPrev;
 }; __pragma(pack(pop)) D2_PACKED_END

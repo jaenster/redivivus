@@ -16,7 +16,7 @@
 
 // Forward declarations
 struct D2UnitDataPlayerInteractedNPCStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct SGAMEDATA;
 
 namespace D2Game { namespace PLAYER { namespace PlayerIntro {
@@ -24,11 +24,11 @@ namespace D2Game { namespace PLAYER { namespace PlayerIntro {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-void __fastcall SetSpokenWithNPC(struct D2UnitStrc * pUnit, ::SGAMEDATA * pGame, int32_t nMonStatsId);
-BOOL __fastcall CheckIfSpokenWithNPC(struct D2UnitStrc * pUnit, ::SGAMEDATA * pGame, int32_t nMonStatsId);
+void __fastcall SetSpokenWithNPC(struct UNIT * pUnit, ::SGAMEDATA * pGame, int32_t nMonStatsId);
+BOOL __fastcall CheckIfSpokenWithNPC(struct UNIT * pUnit, ::SGAMEDATA * pGame, int32_t nMonStatsId);
 void __fastcall IntroNPCSetSpokenWithNPCIntro2(struct D2UnitDataPlayerInteractedNPCStrc * pInteractedNPCs, int32_t nMonStatsId);
 BOOL __fastcall IntroNPCCheckIfSpokenWithNPCIntro2(struct D2UnitDataPlayerInteractedNPCStrc * pInteractedNPCs, int32_t nMonStatsId);
-void __fastcall UnsetSpokenWithNPCIntro2(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t nMonStatsId);
+void __fastcall UnsetSpokenWithNPCIntro2(::SGAMEDATA * pGame, struct UNIT * pUnit, int32_t nMonStatsId);
 void __fastcall CopyIntroToBuffer(struct D2UnitDataPlayerInteractedNPCStrc * pInteractedNPC, char * pDest);
 void __fastcall CopyIntro2ToBuffer(struct D2UnitDataPlayerInteractedNPCStrc * pInteractedNPC, uint8_t * pDest);
 void __fastcall CopyIntroData8Bytes(struct D2UnitDataPlayerInteractedNPCStrc * pInteractedNpc, uint32_t * pdwSrc);

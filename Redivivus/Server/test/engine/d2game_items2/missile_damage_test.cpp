@@ -12,6 +12,7 @@
 #include "Source/D2Common/Units/Missile.h"
 #include "Source/D2Game/Missiles/MissilesMode.h"
 #include "Source/D2Game/Skills/SkillsServer.h"
+#include "Source/D2Headers/D2OriginalModes.h"
 
 using namespace d2game_units;
 
@@ -81,7 +82,7 @@ int OthersChanged(const D2DamageStrc & a, const D2DamageStrc & b, int D2DamageSt
 
 struct Shooter {
     ::SGAMEDATA * pGame = nullptr;
-    D2UnitStrc * pMonster = nullptr;
+    UNIT * pMonster = nullptr;
     int nX = 0;
     int nY = 0;
 };
@@ -89,22 +90,22 @@ struct Shooter {
 Shooter MakeShooter() {
     Shooter t;
     t.pGame = GetWorld()->pGame;
-    D2RoomStrc * pRoom = EngineTest::PopulatedRoom(t.pGame, LEVEL_ColdPlains, &t.nX, &t.nY);
+    ROOM * pRoom = EngineTest::PopulatedRoom(t.pGame, LEVEL_ColdPlains, &t.nX, &t.nY);
     if (pRoom) {
-        t.pMonster = D2Game::Monsters::Spawn::SpawnMonster(t.pGame, pRoom, 0, t.nX, t.nY, 1);
+        t.pMonster = D2Game::Monsters::Spawn::SpawnMonster(t.pGame, pRoom, 0, t.nX, t.nY, MMODE_NEUTRAL);
     }
     return t;
 }
 
 // The first missiles.txt row of the element type that a monster can fire.
-D2UnitStrc * MissileOfElement(const Shooter & t, int eElem, int * pRow) {
+UNIT * MissileOfElement(const Shooter & t, int eElem, int * pRow) {
     const int nRows = D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize;
     for (int nRow = 0; nRow < nRows; nRow++) {
         // baalfx control (625) reads the quest record in its do-function.
         if (nRow == 625 || D2Common::Units::Missile::GetElemTypeFromMissileId(nRow) != eElem) {
             continue;
         }
-        D2UnitStrc * pMissile = D2Game::SKILLS::SkillsServer::CreateMissileFromUnit(t.pGame, nRow, t.pMonster, 0, 1, 0, 0, t.nX + 3, t.nY, 0);
+        UNIT * pMissile = D2Game::SKILLS::SkillsServer::CreateMissileFromUnit(t.pGame, nRow, t.pMonster, 0, 1, 0, 0, t.nX + 3, t.nY, 0);
         if (pMissile) {
             *pRow = nRow;
             return pMissile;
@@ -127,7 +128,7 @@ TEST_CASE("d2game items2: the missile damage-field helpers follow the missile's 
     for (int eElem = 0; eElem <= 12; eElem++) {
         CAPTURE(eElem);
         int nRow = -1;
-        D2UnitStrc * pMissile = MissileOfElement(t, eElem, &nRow);
+        UNIT * pMissile = MissileOfElement(t, eElem, &nRow);
         if (!pMissile) {
             continue;
         }
@@ -224,20 +225,20 @@ TEST_CASE("d2game items2: CalcElementalDamage rolls the element's min..max stats
         int nReturnMul;  // the return value is the roll times this
     };
     const Rolled kRolled[] = {
-        {0, UNITSTAT_mindamage, UNITSTAT_maxdamage, UNITSTAT_strength, 1},
-        {1, UNITSTAT_firemindam, UNITSTAT_firemaxdam, UNITSTAT_passive_fire_mastery, 1},
-        {2, UNITSTAT_lightmindam, UNITSTAT_lightmaxdam, UNITSTAT_passive_ltng_mastery, 1},
-        {3, UNITSTAT_magicmindam, UNITSTAT_magicmaxdam, UNITSTAT_passive_mag_mastery, 1},
-        {4, UNITSTAT_coldmindam, UNITSTAT_coldmaxdam, UNITSTAT_passive_cold_mastery, 1},
-        {5, UNITSTAT_poisonmindam, UNITSTAT_poisonmaxdam, UNITSTAT_passive_pois_mastery, 25},
-        {11, UNITSTAT_burningmin, UNITSTAT_burningmax, UNITSTAT_passive_fire_mastery, 25},
-        {12, UNITSTAT_coldmindam, UNITSTAT_coldmaxdam, UNITSTAT_passive_cold_mastery, 1},
+        {0, STATS_MINDAMAGE, STATS_MAXDAMAGE, STATS_STRENGTH, 1},
+        {1, STATS_FIREMINDAM, STATS_FIREMAXDAM, STATS_PASSIVE_FIRE_MASTERY, 1},
+        {2, STATS_LIGHTMINDAM, STATS_LIGHTMAXDAM, STATS_PASSIVE_LTNG_MASTERY, 1},
+        {3, STATS_MAGICMINDAM, STATS_MAGICMAXDAM, STATS_PASSIVE_MAG_MASTERY, 1},
+        {4, STATS_COLDMINDAM, STATS_COLDMAXDAM, STATS_PASSIVE_COLD_MASTERY, 1},
+        {5, STATS_POISONMINDAM, STATS_POISONMAXDAM, STATS_PASSIVE_POIS_MASTERY, 25},
+        {11, STATS_BURNINGMIN, STATS_BURNINGMAX, STATS_PASSIVE_FIRE_MASTERY, 25},
+        {12, STATS_COLDMINDAM, STATS_COLDMAXDAM, STATS_PASSIVE_COLD_MASTERY, 1},
     };
     int nChecked = 0;
     for (const Rolled & r : kRolled) {
         CAPTURE(r.eElem);
         int nRow = -1;
-        D2UnitStrc * pMissile = MissileOfElement(t, r.eElem, &nRow);
+        UNIT * pMissile = MissileOfElement(t, r.eElem, &nRow);
         if (!pMissile) {
             continue;
         }
@@ -247,12 +248,12 @@ TEST_CASE("d2game items2: CalcElementalDamage rolls the element's min..max stats
         if (r.eElem != 0) {
             D2Common::Stats::StatsEx::SetUnitStat(pMissile, r.eMastery, 0, 0);
         } else {
-            D2Common::Stats::StatsEx::SetUnitStat(pMissile, UNITSTAT_item_deadlystrike, 0, 0);
+            D2Common::Stats::StatsEx::SetUnitStat(pMissile, STATS_ITEM_DEADLYSTRIKE, 0, 0);
         }
-        D2Common::Stats::StatsEx::SetUnitStat(pMissile, UNITSTAT_coldlength, 50, 0);
-        D2Common::Stats::StatsEx::SetUnitStat(pMissile, UNITSTAT_poisonlength, 60, 0);
-        D2Common::Stats::StatsEx::SetUnitStat(pMissile, UNITSTAT_poison_count, 0, 0);
-        D2Common::Stats::StatsEx::SetUnitStat(pMissile, UNITSTAT_firelength, 70, 0);
+        D2Common::Stats::StatsEx::SetUnitStat(pMissile, STATS_COLDLENGTH, 50, 0);
+        D2Common::Stats::StatsEx::SetUnitStat(pMissile, STATS_POISONLENGTH, 60, 0);
+        D2Common::Stats::StatsEx::SetUnitStat(pMissile, STATS_POISON_COUNT, 0, 0);
+        D2Common::Stats::StatsEx::SetUnitStat(pMissile, STATS_FIRELENGTH, 70, 0);
         D2DamageStrc d;
         memset(&d, 0, sizeof(d));
         // min == max: RandomRandomNumberSelector(0) + min, so exactly 12.
@@ -285,11 +286,11 @@ TEST_CASE("d2game items2: CalcElementalDamage rolls the element's min..max stats
         eD2UnitStat eStat;
     };
     const Copied kCopied[] = {
-        {6, UNITSTAT_lifedrainmindam}, {7, UNITSTAT_manadrainmindam}, {8, UNITSTAT_stamdrainmindam}, {9, UNITSTAT_stunlength}};
+        {6, STATS_LIFEDRAINMINDAM}, {7, STATS_MANADRAINMINDAM}, {8, STATS_STAMDRAINMINDAM}, {9, STATS_STUNLENGTH}};
     for (const Copied & c : kCopied) {
         CAPTURE(c.eElem);
         int nRow = -1;
-        D2UnitStrc * pMissile = MissileOfElement(t, c.eElem, &nRow);
+        UNIT * pMissile = MissileOfElement(t, c.eElem, &nRow);
         if (!pMissile) {
             continue;
         }

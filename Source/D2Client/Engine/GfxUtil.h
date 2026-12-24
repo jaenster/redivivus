@@ -20,19 +20,19 @@ struct D2GfxDataStrc;
 struct D2GfxUnknown_0xa8;
 struct D2InventoryStrc;
 struct D2MonStatsTxt;
-struct D2UnitStrc;
+struct UNIT;
 struct DC6;
 struct DC6Block;
-typedef uint32_t eD2UnitType;
+typedef uint32_t UNIT_TYPE;
 
 // Data types
-#ifndef D2_DEFINED_D2CofHeaderDisk
-#define D2_DEFINED_D2CofHeaderDisk
+#ifndef D2_DEFINED_TCOFHEADER
+#define D2_DEFINED_TCOFHEADER
 // A .cof file read in place: the 0x1c-byte header, then nLayers layer records.
-D2_PACKED_BEGIN struct __attribute__((packed)) D2CofHeaderDisk {
+D2_PACKED_BEGIN struct __attribute__((packed)) TCOFHEADER {
     /* 0x00 */ uint8_t nLayers;
     /* 0x01 */ uint8_t nFrames;
-    /* 0x02 */ uint8_t nDirections;
+    /* 0x02 */ uint8_t bNumDirections;
     /* 0x03 */ uint8_t nVersion;
     /* 0x04 */ uint32_t dwUnk0x04;
     /* 0x08 */ int nXMin;
@@ -42,8 +42,8 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2CofHeaderDisk {
     /* 0x18 */ uint16_t nAnimRate;
     /* 0x1A */ uint16_t nUnk0x1A;
 }; D2_PACKED_END
-static_assert(sizeof(D2CofHeaderDisk) == 0x1c, "D2CofHeaderDisk: the .cof header is 0x1c bytes on disk");
-#endif // D2_DEFINED_D2CofHeaderDisk
+static_assert(sizeof(TCOFHEADER) == 0x1c, "TCOFHEADER: the .cof header is 0x1c bytes on disk");
+#endif // D2_DEFINED_TCOFHEADER
 #ifndef D2_DEFINED_D2CofLayerDisk
 #define D2_DEFINED_D2CofLayerDisk
 // One .cof layer record, 9 bytes on disk. Fields 1..4 are named by the accessors that read them.
@@ -116,44 +116,44 @@ namespace D2Client::Engine::GfxUtil {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
-uint8_t __fastcall GetCompositePaletteIndex(struct D2UnitStrc * pUnit, uint8_t byComponent);
+uint8_t __fastcall GetCompositePaletteIndex(struct UNIT * pUnit, uint8_t byComponent);
 void __stdcall InitModeTokens();
 // @sourcefile .\ENGINE\GfxUtil.cpp
 void __fastcall AllocGfxUtil(void * * ppListHead, uint32_t dwParam, uint32_t dwValue1, uint32_t dwValue2, int * pnNodeCount, int * pnBytesAllocated);
 struct D2GfxUtilNodeStrc * __fastcall FindGfxNodeByTypeAndId(struct D2GfxUtilNodeStrc * pNode, int32_t nType, int32_t nId);
 // @sourcefile .\ENGINE\GfxUtil.cpp
 void __fastcall FreeGfxNodeList(struct D2GfxUtilNodeStrc * * ppListHead, int * pnBytesAllocated);
-// NOTE: Register param types inferred (medium confidence): pUnitStrc (ECX): D2UnitStrc *, eUnitType (EDX): eD2UnitType
-int32_t __fastcall GetUnitToken(struct D2UnitStrc * pUnitStrc, eD2UnitType eUnitType, int nId);
-// Register params: pUnitStrc (ECX): D2UnitStrc *, pnMode (EDX): uint32_t *
-void __fastcall NormalizeItemMode(struct D2UnitStrc * pUnitStrc, uint32_t * pnMode);
-// NOTE: Register param types inferred (medium confidence): pUnitStrc (ECX): D2UnitStrc *, pInventory (EDX): D2InventoryStrc *
-void __fastcall GetArmorAppearanceFromTorso(struct D2UnitStrc * pUnitStrc, struct D2InventoryStrc * pInventory, BOOL bCheckBroken, uint8_t * pOutAppearance);
+// NOTE: Register param types inferred (medium confidence): pUnitStrc (ECX): UNIT *, eUnitType (EDX): UNIT_TYPE
+int32_t __fastcall GetUnitToken(struct UNIT * pUnitStrc, UNIT_TYPE eUnitType, int nId);
+// Register params: pUnitStrc (ECX): UNIT *, pnMode (EDX): uint32_t *
+void __fastcall NormalizeItemMode(struct UNIT * pUnitStrc, uint32_t * pnMode);
+// NOTE: Register param types inferred (medium confidence): pUnitStrc (ECX): UNIT *, pInventory (EDX): D2InventoryStrc *
+void __fastcall GetArmorAppearanceFromTorso(struct UNIT * pUnitStrc, struct D2InventoryStrc * pInventory, BOOL bCheckBroken, uint8_t * pOutAppearance);
 uint32_t __fastcall IsDC6BlockOnScreen(struct DC6Block * pDC6Block, int32_t nDrawX, int32_t nScreenY, BOOL bFlipped);
 // Returns 1 if the unit supports animation mode nMode (0–15), 0 otherwise. Accounts for shape-shift/transform GFX overrides via GetStateTransformGfx. For players, always accepts modes 0–4, 8, 9. For monsters, checks the MonStats2 bitmask (HD/TR/LG/RA/LA/RH/LH/SH flags). For objects, checks ObjectsTxt->Mode[nMode+0x12]. Items accept mode 1 only.
 // @sourcefile .\ENGINE\GfxUtil.cpp
-BOOL __fastcall UnitHasAnimMode(struct D2UnitStrc * pUnit, uint32_t nMode);
+BOOL __fastcall UnitHasAnimMode(struct UNIT * pUnit, uint32_t nMode);
 void * __fastcall GetCofHeader(void * pData);
 uint32_t __fastcall GetCofFrameCount(uint8_t * pbCof, uint32_t nComponent);
 uint32_t __fastcall GetCofAnimSpeed(uint8_t * pbCof, uint32_t nComponent);
 uint32_t __fastcall GetCofDirection(uint8_t * pbCof, uint32_t nComponent);
 uint8_t * __fastcall GetCofLayerData(uint8_t * pbCof, int32_t nDirection, int32_t nLayerOffset);
 uint32_t __fastcall GetCofDrawOrder(uint8_t * pbCof, uint32_t nComponent);
-int __fastcall IsValidUnitType(struct D2UnitStrc * pUnit);
-uint8_t __fastcall GetGfxInfoComponent(struct D2UnitStrc * pUnit, int32_t nComponent);
-void __fastcall SetGfxInfoComponent(struct D2UnitStrc * pUnit, int32_t nComponentIndex, uint8_t byComponentVal);
-void __fastcall CalcDirectionAndFrame(struct D2UnitStrc * pUnit, int32_t nAnimDir, int32_t nTypeId, int32_t nCofComponent, uint32_t * pnDirection, uint32_t * pnFrameHandler, int * pnNumDirections, uint32_t nNumDirs, int32_t nAnimMode);
+int __fastcall IsValidUnitType(struct UNIT * pUnit);
+uint8_t __fastcall GetGfxInfoComponent(struct UNIT * pUnit, int32_t nComponent);
+void __fastcall SetGfxInfoComponent(struct UNIT * pUnit, int32_t nComponentIndex, uint8_t byComponentVal);
+void __fastcall CalcDirectionAndFrame(struct UNIT * pUnit, int32_t nAnimDir, int32_t nTypeId, int32_t nCofComponent, uint32_t * pnDirection, uint32_t * pnFrameHandler, int * pnNumDirections, uint32_t nNumDirs, int32_t nAnimMode);
 // @sourcefile .\ENGINE\GfxUtil.cpp
-BOOL __fastcall GetEtherealTransparency(struct D2UnitStrc * pUnit, int32_t nComponent, uint32_t * pOutTransTable, uint32_t nItemClassId);
+BOOL __fastcall GetEtherealTransparency(struct UNIT * pUnit, int32_t nComponent, uint32_t * pOutTransTable, uint32_t nItemClassId);
 // @sourcefile .\ENGINE\GfxUtil.cpp
-uint8_t * __fastcall GetItemColorForBodyLoc(struct D2UnitStrc * pUnit, int32_t nBodyLoc, uint8_t * pDefaultColor);
-uint32_t __fastcall GetUnitCofDirectionOnScreen(struct D2UnitStrc * pUnit, uint32_t nUnitDirection);
-int32_t __fastcall DC6AssignParams(struct D2GfxDataStrc * pGfxData, struct D2UnitStrc * pUnit, struct DC6 * pDC6, int32_t nDirection, int32_t nFrameNumber, int * pnOutItemClassId, uint8_t nComponentType, int32_t nMode);
+uint8_t * __fastcall GetItemColorForBodyLoc(struct UNIT * pUnit, int32_t nBodyLoc, uint8_t * pDefaultColor);
+uint32_t __fastcall GetUnitCofDirectionOnScreen(struct UNIT * pUnit, uint32_t nUnitDirection);
+int32_t __fastcall DC6AssignParams(struct D2GfxDataStrc * pGfxData, struct UNIT * pUnit, struct DC6 * pDC6, int32_t nDirection, int32_t nFrameNumber, int * pnOutItemClassId, uint8_t nComponentType, int32_t nMode);
 int32_t __fastcall InitAndBuildMonsterCofParams(struct D2GfxDataStrc * pGfxData, int32_t nDirection, int32_t nFrameNumber, uint8_t nComponentType, int32_t nAnimMode, int32_t nWeaponClass, struct D2CofTextureCacheEntryStrc * pCofFile, short * pComponentTable, struct D2MonStatsTxt * pMonStatsTxt, int32_t nComponentRow);
-int32_t __fastcall CalcMaxSpriteHeight(struct D2UnitStrc * pUnit, uint8_t * pbyLayerCount, uint8_t * pLayerArray, int * pOutMaxY, int32_t nPaletteShift, uint32_t nFrame);
-int32_t __fastcall GetOverlayFrameDelay(struct D2UnitStrc * pUnit, struct D2GfxUnknown_0xa8 * pOverlayEntry);
-void __fastcall GetOverlayDimensions(struct D2UnitStrc * pUnit, int nPaletteShift, uint32_t nAnimMode, uint32_t * pOutWidth, uint32_t * pOutHeight);
-uint32_t __fastcall IsUnitSpriteOnScreen(struct D2UnitStrc * pUnit, int32_t nWorldX, int32_t nWorldY);
+int32_t __fastcall CalcMaxSpriteHeight(struct UNIT * pUnit, uint8_t * pbyLayerCount, uint8_t * pLayerArray, int * pOutMaxY, int32_t nPaletteShift, uint32_t nFrame);
+int32_t __fastcall GetOverlayFrameDelay(struct UNIT * pUnit, struct D2GfxUnknown_0xa8 * pOverlayEntry);
+void __fastcall GetOverlayDimensions(struct UNIT * pUnit, int nPaletteShift, uint32_t nAnimMode, uint32_t * pOutWidth, uint32_t * pOutHeight);
+uint32_t __fastcall IsUnitSpriteOnScreen(struct UNIT * pUnit, int32_t nWorldX, int32_t nWorldY);
 void * __fastcall Unknown1(void * pData);
 void * __fastcall Unknown2(void * pData);
 #endif // D2_MODULE_D2Client

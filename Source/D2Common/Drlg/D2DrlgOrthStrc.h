@@ -16,8 +16,8 @@
 
 // Forward declarations
 struct D2DrlgCoordsStrc;
-struct D2DrlgLevelStrc;
-struct D2RoomExStrc;
+struct DRLG_LEVEL;
+struct DRLG_ROOM;
 
 // Data types
 #ifndef D2_DEFINED_D2DrlgOrthLinkUnion
@@ -25,8 +25,8 @@ struct D2RoomExStrc;
 union D2DrlgOrthLinkUnion {
     operator uint32_t() const { return *reinterpret_cast<const uint32_t*>(this); }
 
-    /* 0x00 */ struct D2RoomExStrc * pRoomEx; // nType==1: linked room
-    /* 0x00 */ struct D2DrlgLevelStrc * pLevel; // nType==0: linked level
+    /* 0x00 */ struct DRLG_ROOM * pRoomEx; // nType==1: linked room
+    /* 0x00 */ struct DRLG_LEVEL * pLevel; // nType==0: linked level
 };
 
 #endif // D2_DEFINED_D2DrlgOrthLinkUnion
@@ -36,7 +36,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DrlgOrthStrc {
     /* 0x00 */ D2DrlgOrthLinkUnion pLink; // Linked level (nType==0) or room (nType==1)
     /* 0x04 */ eDrlgDirection neDrlgDirection;
     /* 0x08 */ int bIsDrlgTypePresetArea; // BOOL: whether linked level/room is a preset area
-    /* 0x0C */ int nType; // 0=level link (pRoomEx is struct D2DrlgLevelStrc*), 1=room link (pRoomEx is struct D2RoomExStrc*)
+    /* 0x0C */ int nType; // 0=level link (pRoomEx is struct DRLG_LEVEL*), 1=room link (pRoomEx is struct DRLG_ROOM*)
     /* 0x10 */ struct D2DrlgCoordsStrc * psCoordinatesAndSize; // Points to sCoordinatesAndSize of linked level or sCoords of linked room
     /* 0x14 */ struct D2DrlgOrthStrc * pNext; // Next node in linked list
 }; D2_PACKED_END

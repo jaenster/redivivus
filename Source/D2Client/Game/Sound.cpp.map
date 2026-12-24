@@ -74,7 +74,7 @@
       "dh": "d78d97ed",
       "paramStorage": [
         [
-          "pSoundStream",
+          "pHeader",
           "ECX:4"
         ]
       ]
@@ -152,7 +152,7 @@
         "DetachUnit"
       ],
       "usedTypes": [
-        "D2ClientSoundChannelStrc"
+        "TSOUNDCHANNEL"
       ],
       "dh": "c9e2f728",
       "paramStorage": [
@@ -178,7 +178,7 @@
         "Stop"
       ],
       "usedTypes": [
-        "D2ClientSoundChannelStrc",
+        "TSOUNDCHANNEL",
         "uint32_t"
       ],
       "dh": "0b0d7465",
@@ -207,7 +207,7 @@
         "Stop"
       ],
       "usedTypes": [
-        "D2SoundChannelStrc *",
+        "TSOUNDINST *",
         "IDirectSound",
         "uint32_t"
       ],
@@ -261,7 +261,7 @@
         "StopAndDetach"
       ],
       "usedTypes": [
-        "D2SoundChannelStrc *",
+        "TSOUNDINST *",
         "D2SoundsTxt",
         "int32_t",
         "uint32_t"
@@ -283,7 +283,7 @@
         "GetStreamProgress"
       ],
       "usedTypes": [
-        "D2ClientSoundChannelStrc",
+        "TSOUNDCHANNEL",
         "uint32_t"
       ],
       "dh": "3f64ae22",
@@ -364,7 +364,7 @@
         "IsPlaying"
       ],
       "usedTypes": [
-        "D2ClientSoundChannelStrc",
+        "TSOUNDCHANNEL",
         "int32_t"
       ],
       "dh": "5249f519",
@@ -417,7 +417,7 @@
         "Free"
       ],
       "usedTypes": [
-        "D2ClientSoundChannelStrc"
+        "TSOUNDCHANNEL"
       ],
       "dh": "0fa4196a"
     },
@@ -472,9 +472,9 @@
         "Stop"
       ],
       "usedTypes": [
-        "D2ClientSoundChannelStrc",
-        "D2SoundChannelStrc",
-        "D2SoundChannelStrc *",
+        "TSOUNDCHANNEL",
+        "TSOUNDINST",
+        "TSOUNDINST *",
         "int32_t",
         "uint32_t"
       ],
@@ -520,9 +520,9 @@
         "SetVolume"
       ],
       "usedTypes": [
-        "D2ClientSoundChannelStrc",
+        "TSOUNDCHANNEL",
         "D2FloatIntUnion",
-        "D2SoundChannelStrc",
+        "TSOUNDINST",
         "SOUND_UpdateChannelParams_Slotm",
         "SOUND_UpdateChannelParams_Slotm0c",
         "int32_t",
@@ -531,7 +531,7 @@
       "dh": "92838e85",
       "paramStorage": [
         [
-          "pSoundChannel",
+          "pChannel",
           "ECX:4"
         ]
       ]
@@ -633,8 +633,8 @@
         "OpenAndStreamFile"
       ],
       "usedTypes": [
-        "D2ClientSoundChannelStrc",
-        "D2SoundChannelStrc",
+        "TSOUNDCHANNEL",
+        "TSOUNDINST",
         "D2SoundsTxt",
         "int32_t"
       ],
@@ -661,7 +661,7 @@
       ],
       "usedTypes": [
         "D2NpcGreetingSoundsStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "b97755a5",
@@ -692,7 +692,7 @@
       ],
       "usedTypes": [
         "D2NpcGreetingSoundsStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],

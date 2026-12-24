@@ -42,7 +42,7 @@ struct D2HighResTimestampStrc {
 D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2LogRecordStrc {
     /* 0x00 */ StormLinkStrc tLink;
     /* 0x08 */ uint32_t nSize;
-    /* 0x0C */ int32_t nType;
+    /* 0x0C */ int32_t msgType;
     /* 0x10 */ BOOL bTimestamp;
     /* 0x14 */ SYSTEMTIME tTime;
     /* 0x24 */ char szFileName[0];
@@ -58,7 +58,7 @@ BOOL __stdcall GetLoggerState();
 // so the parameter is void* - the specific type cannot be carried through the generic helper.
 void * __fastcall InitCriticalSection(void * pElement);
 extern "C" void LogFileWriteStringToFile(char * Format, ...);
-extern "C" void TraceToModuleLog(char * szModule, char * szFormatString, ...);
+extern "C" void TraceToModuleLog(char * szModule, char * format, ...);
 // Returns the current wall-clock second count in EAX (base seconds + elapsed ticks/1000). Takes no arguments: the former EBX parameter was a phantom propagated from AtomicExchange64's don't-care comparand.
 uint32_t GetHighResolutionTime();
 // Module-private: no other module references these
@@ -80,10 +80,10 @@ void __fastcall WriteLogFileHeader(FILE * pFile, SYSTEMTIME * pTime);
 // Writes the realm-startup banner to a log file: a rule, the computer name and the local time, and a closing rule.
 void __fastcall WriteRealmStartupHeader(FILE * pFile);
 // Returns the open log file for a name, opening it in a free slot and writing its header when it is new.
-FILE * __fastcall FindOrOpenLogFileSlot(uint8_t * szFileName, uint32_t * pnSlotIndex);
+FILE * __fastcall FindOrOpenLogFileSlot(uint8_t * exFile, uint32_t * pnSlotIndex);
 void __fastcall FileToolsGetUserMyDocumentsDiabloIIGameLogsFolder(char * szGameLogsPath, int32_t nGameLogsPathLength);
 // Writes a log record whose body is a hex dump to its log file, one formatted line at a time.
-void __fastcall WriteHexDumpLogEntry(struct D2LogRecordStrc * pLogRecord);
+void __fastcall WriteHexDumpLogEntry(struct D2LogRecordStrc * printMsg);
 void __stdcall CloseStaleLogFileHandles();
 void __fastcall DeleteOldLogFile(FILETIME * pRefFileTime, char * szFileName);
 void __fastcall CloseLogFileByName(uint8_t * szFileName);
@@ -96,7 +96,7 @@ long __fastcall GetLogFileSize(uint8_t * szFileName);
 // @sourcefile .\Src\LogManager.cpp
 char * __fastcall ReadLogFileRange(uint8_t * szFileName, int32_t nStartOffset, int32_t nEndOffset);
 // Writes one log record to its log file, prefixed with the record's time of day.
-void __fastcall LogToFile(struct D2LogRecordStrc * pLogRecord);
+void __fastcall LogToFile(struct D2LogRecordStrc * printMsg);
 uint32_t * __fastcall TSLinkConstruct(uint32_t * pData);
 int32_t __fastcall NormalizeListNodePointer(int32_t pThis, int, int32_t pNodePtr);
 void __stdcall ExitOrCrashCleanup();
@@ -111,9 +111,9 @@ void EnqueueLogMessage(char * szText1, char * szText2, void * pData, uint32_t nD
 DWORD __stdcall LogWriterThreadProc(void * lpThreadParam);
 void __fastcall EnqueueFormattedLogMessage(char * szText, int32_t nPriority, int32_t bAppendNewline, char * szFormat, va_list vaArgs);
 void __stdcall StartLogWriterThread();
-void LogWithCategory(char * szText1, char * szText2, ...);
-void LogSimple(char * szText, ...);
-void LogWithCategoryVarArgs(char * szText1, char * szText2, ...);
+void LogWithCategory(char * szText1, char * format, ...);
+void LogSimple(char * format, ...);
+void LogWithCategoryVarArgs(char * szText1, char * format, ...);
 // Deletes the high-res timer critical section at 0x0075e880. Takes no arguments: the body pushes that address as a hard-coded constant and ends in a bare RET (a __stdcall with one dword arg would RET 4); the only caller, ExitAtExit at 0x00407f43, pushes nothing.
 void DeleteHighResTimerLock();
 // Atomic 64-bit store of *pllValue into *pllTarget: LOCK CMPXCHG8B retried until it succeeds, so the old value is never kept (ECX=target, EDX=value).

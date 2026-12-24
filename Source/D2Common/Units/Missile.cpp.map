@@ -20,7 +20,7 @@
       ],
       "usedTypes": [
         "D2UnitDataMissileStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "7c3a5c34",
       "paramStorage": [
@@ -45,7 +45,7 @@
         "FreeServerMemory"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "5a3a7be2",
       "paramStorage": [
@@ -69,7 +69,7 @@
         "GetFlags"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "d2d97f6b",
@@ -94,7 +94,7 @@
         "SetFlags"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "b7b99283",
@@ -123,7 +123,7 @@
         "SetLevel"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "ca7a3017",
       "paramStorage": [
@@ -151,7 +151,7 @@
         "GetLevel"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "103c3f0a",
@@ -176,7 +176,7 @@
         "SetSkill"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills"
       ],
       "dh": "ac59216a",
@@ -205,7 +205,7 @@
         "GetSkillId"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills"
       ],
       "dh": "4f3357b6",
@@ -231,7 +231,7 @@
       ],
       "usedTypes": [
         "D2UnitDataMissileStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "8f806349",
@@ -260,7 +260,7 @@
         "GetTotalFrames"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "11275795",
@@ -286,7 +286,7 @@
       ],
       "usedTypes": [
         "D2UnitDataMissileStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "5711477a",
@@ -315,7 +315,7 @@
         "GetCurrentFrame"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "ec81d065",
@@ -341,7 +341,7 @@
       ],
       "usedTypes": [
         "D2UnitDataMissileStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "c845a5ee",
@@ -366,7 +366,7 @@
         "GetClassId"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "2f6a1a07",
@@ -392,7 +392,7 @@
       ],
       "usedTypes": [
         "D2UnitDataMissileStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "ba4d125d",
       "paramStorage": [
@@ -420,7 +420,7 @@
         "CheckUnitIfOwner"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "f579f84d",
       "paramStorage": [
@@ -448,7 +448,7 @@
         "SetStreamMissile"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "42a27cf4",
       "paramStorage": [
@@ -476,7 +476,7 @@
         "GetStreamMissile"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "c269594e",
@@ -501,7 +501,7 @@
         "SetStreamRange"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int16_t"
       ],
       "dh": "5b30a90b",
@@ -530,7 +530,7 @@
         "GetStreamRange"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "1301e1cb",
@@ -555,7 +555,7 @@
         "GetHitClass"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "385ad91f",
@@ -581,7 +581,7 @@
       ],
       "usedTypes": [
         "D2UnitDataMissileStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "25156595",
@@ -610,7 +610,7 @@
         "GetActivateFrame"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "0f1b502e",
@@ -635,7 +635,7 @@
         "GetAnimSpeed"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "f24b438d",
@@ -660,7 +660,7 @@
         "SetAnimSpeed"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "35370af0",
@@ -690,7 +690,7 @@
       ],
       "usedTypes": [
         "D2MissileStreamStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "b6fd5649",
       "paramStorage": [
@@ -719,7 +719,7 @@
       ],
       "usedTypes": [
         "D2MissileStreamStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "491b6a51",
       "paramStorage": [
@@ -743,7 +743,7 @@
         "SetTargetX"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "24e45e7f",
@@ -772,7 +772,7 @@
         "GetTargetX"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "9f0cb7eb",
@@ -797,7 +797,7 @@
         "SetTargetY"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "d7a8888a",
@@ -826,7 +826,7 @@
         "GetTargetY"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "ded1f9b6",
@@ -852,7 +852,7 @@
       ],
       "usedTypes": [
         "D2UnitDataMissileStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "1d717ec0",
       "paramStorage": [
@@ -881,7 +881,7 @@
       ],
       "usedTypes": [
         "D2UnitDataMissileStrc",
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "f79b7bf0",
       "paramStorage": [
@@ -917,7 +917,7 @@
       ],
       "usedTypes": [
         "D2SeedStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "a4696f7b",
@@ -948,7 +948,7 @@
       ],
       "usedTypes": [
         "D2MissileDamageDataStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "c8470da6",
@@ -1012,7 +1012,7 @@
         "D2ApplyPercent"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2ElementalDamageTypeDWORD",
         "int32_t"
       ],
@@ -1050,7 +1050,7 @@
       "usedTypes": [
         "D2MissileDamageDataStrc",
         "D2StatStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -1093,7 +1093,7 @@
       "usedTypes": [
         "D2MissilesTxt",
         "D2UnitDataMissileStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "11c48aba",
@@ -1134,7 +1134,7 @@
       ],
       "usedTypes": [
         "D2MissilesTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "f4f9762e",
@@ -1200,7 +1200,7 @@
       ],
       "usedTypes": [
         "D2MissilesTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "b1be199d",
@@ -1241,7 +1241,7 @@
       ],
       "usedTypes": [
         "D2MissilesTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "2b9aa40e",
@@ -1279,7 +1279,7 @@
       ],
       "usedTypes": [
         "D2MissilesTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "f6d728a6",
@@ -1323,7 +1323,7 @@
       ],
       "usedTypes": [
         "D2MissilesTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint8_t"
       ],
@@ -1474,7 +1474,7 @@
       "calledFunctions": [
         "GetSpecialParamValueForSkillMissile",
         "GetSkillByEnum",
-        "GetSkillLevel",
+        "SkillsGetLevel",
         "EvalDescCalcValue"
       ],
       "usedTypes": [
@@ -1520,7 +1520,7 @@
       ],
       "usedTypes": [
         "D2MissileCalcContextStrc",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -1595,7 +1595,7 @@
         "D2MissileDamageDataStrc",
         "D2MissilesTxt",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2ElementalDamageTypeDWORD",
         "eD2UnitStat",
         "int16_t",

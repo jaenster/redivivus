@@ -42,10 +42,10 @@ struct D2LRUCacheNodeStrc {
 #define D2_DEFINED_D2LRUCacheStrc
 struct D2LRUCacheStrc {
     /* 0x00 */ void * pAllocator; // Fog memory allocator (pMemory)
-    /* 0x04 */ uint32_t dwBufSize; // max total bytes allowed across all live entries
+    /* 0x04 */ uint32_t dwMaxAllocated; // max total bytes allowed across all live entries
     /* 0x08 */ int nBytesUsed; // total bytes currently allocated across all live entries
     /* 0x0C */ int nCount; // current number of live entries
-    /* 0x10 */ struct D2LRUCacheNodeStrc * pNodeBuffer; // pre-allocated flat array of nMaxCount nodes
+    /* 0x10 */ struct D2LRUCacheNodeStrc * ptBlocks; // pre-allocated flat array of nMaxCount nodes
     /* 0x14 */ uint32_t nMaxCount; // max number of entries
     /* 0x18 */ struct D2LRUCacheNodeStrc * pLRUHead; // oldest entry (evict from here)
     /* 0x1C */ struct D2LRUCacheNodeStrc * pLRUTail; // newest entry (MoveToFront targets here)
@@ -67,7 +67,7 @@ void __fastcall Init(struct D2LRUCacheStrc * pCache, struct D2PoolManagerStrc * 
 void __fastcall ForEach(struct D2LRUCacheStrc * pCache, fpLRUCacheForEachFn pfnCallback, uint32_t dwCallbackData);
 // @sourcefile .\SRC\LRUCache.cpp
 void __fastcall FreeEntry(struct D2LRUCacheStrc * pCache, struct D2LRUCacheNodeStrc * pNode);
-void __fastcall MoveToFront(struct D2LRUCacheStrc * pCache, struct D2LRUCacheNodeStrc * pNode);
+void __fastcall MoveToFront(struct D2LRUCacheStrc * pCache, struct D2LRUCacheNodeStrc * pBlock);
 // @sourcefile .\SRC\LRUCache.cpp
 void __fastcall FreeAll(struct D2LRUCacheStrc * pCache);
 // @sourcefile .\SRC\LRUCache.cpp

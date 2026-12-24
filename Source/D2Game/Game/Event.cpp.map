@@ -67,7 +67,7 @@
       "usedTypes": [
         "D2TimerStrc *",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "uint32_t"
       ],
       "dh": "1bc42288",
@@ -242,14 +242,14 @@
       "calledFunctions": [
         "sAllocTimerToUnit",
         "sGetTimerOrAllocNew",
-        "GetTimerList",
+        "UnitGetEventList",
         "SetTimerListIfUnitExists"
       ],
       "usedTypes": [
         "D2TimerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
-        "eD2UnitType"
+        "UNIT_TYPE"
       ],
       "dh": "7ad6e1cd",
       "paramStorage": [
@@ -275,12 +275,12 @@
       "namespace": "D2Game::GAME::Event",
       "calledFunctions": [
         "RemoveUnitTimersByType",
-        "GetTimerList",
+        "UnitGetEventList",
         "sRemoveAndRecycleTimer"
       ],
       "usedTypes": [
         "D2TimerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2TimerTypeDWORD",
         "int32_t"
@@ -317,12 +317,12 @@
       "namespace": "D2Game::GAME::Event",
       "calledFunctions": [
         "RemoveCustomTimer",
-        "GetTimerList",
+        "UnitGetEventList",
         "sRemoveAndRecycleTimer"
       ],
       "usedTypes": [
         "D2TimerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2TimerTypeDWORD",
         "fpTimerFunctionUnit"
@@ -359,13 +359,13 @@
       "namespace": "D2Game::GAME::Event",
       "calledFunctions": [
         "FreeAllTimersForUnit",
-        "GetTimerList",
+        "UnitGetEventList",
         "sRemoveAndRecycleTimer",
         "SetTimerListIfUnitExists"
       ],
       "usedTypes": [
         "D2TimerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "a378b977",
@@ -392,13 +392,13 @@
       "namespace": "D2Game::GAME::Event",
       "calledFunctions": [
         "ClearTimerList",
-        "GetTimerList",
+        "UnitGetEventList",
         "FreeAllTimersForUnit",
         "SetTimerListIfUnitExists"
       ],
       "usedTypes": [
         "D2TimerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "f7d9f7f6",
@@ -714,11 +714,11 @@
       "namespace": "D2Game::GAME::Event",
       "calledFunctions": [
         "GetTimerFrame",
-        "GetTimerList"
+        "UnitGetEventList"
       ],
       "usedTypes": [
         "D2TimerStrc",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2TimerTypeDWORD",
         "int32_t"
@@ -756,9 +756,9 @@
       "usedTypes": [
         "D2TimerStrc",
         "D2TimerStrc *",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "fpTimerFunctionUnit",
         "int32_t"
       ],
@@ -805,7 +805,7 @@
         "sTriggerTimerInternal"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2TimerTypeDWORD",
         "int32_t"
@@ -849,7 +849,7 @@
         "sTriggerTimerInternal"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2TimerTypeDWORD",
         "fpTimerFunctionUnit",
@@ -903,7 +903,7 @@
       "usedTypes": [
         "D2TimerStrc",
         "D2TimerStrc *",
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2TimerTypeDWORD",
         "fpTimerFunctionUnit",
@@ -957,7 +957,7 @@
         "sSetEventInternal"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "int32_t"
       ],
@@ -1004,7 +1004,7 @@
         "sSetEventInternal"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA",
         "eD2TimerTypeDWORD",
         "fpTimerFunctionUnit",

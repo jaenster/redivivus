@@ -18,8 +18,8 @@
 
 namespace D2Game { namespace PLAYER { namespace PlayerMsg {
 
-inline D2WaypointStrc * __fastcall GetWaypointsForCurrentDifficulty(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    return D2Common::Units::GetPlayerData(pUnit)->pWaypoint[pGame->nDifficulty];
+inline D2WaypointStrc * __fastcall GetWaypointsForCurrentDifficulty(::SGAMEDATA * pGame, ::UNIT * pUnit) {
+    return D2Common::Units::UnitGetPlayerInfo(pUnit)->pWaypoint[pGame->bDifficultyLevel];
 }
 
 }}} // namespace D2Game::PLAYER::PlayerMsg

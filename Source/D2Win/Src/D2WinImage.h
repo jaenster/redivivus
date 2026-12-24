@@ -58,22 +58,22 @@ namespace D2Win::Src::D2WinImage {
 void __fastcall SetTextW(::D2WinTextBox * pTextBox, uint16_t * wszText);
 // Sets the image control's position: writes nPosX/nPosY to sControl +0xc/+0x10; halts unless the control type is 2 (image); returns TRUE.
 // The asm stores both arguments to [EAX+0xc]/[EAX+0x10] (004fd0dd/004fd0e0).
-BOOL __stdcall SetPosition(::D2WinImage * pImage, int32_t nPosX, int32_t nPosY);
+BOOL __stdcall SetPosition(::D2WinImage * pImageData, int32_t nPosX, int32_t nPosY);
 // Sets nFrame (+0x40), clamped to [0, ImageGetFramesCount(pCellFile)-1]; halts unless the control type is 2 (image); returns TRUE.
 // The asm clamps the argument and stores it to [ESI+0x40] (004fd156).
-BOOL __stdcall SetFrame(::D2WinImage * pImage, int32_t nFrame);
+BOOL __stdcall SetFrame(::D2WinImage * pImageData, int32_t nFrame);
 // Sets eDrawMode (+0x44) to DRAW_SOLID; the second argument is never read (the only caller passes DRAW_LIGHTTRANSPARENT, Mac 1.14d also stores 5); halts unless the control type is 2 (image); returns TRUE.
 // The asm stores the constant 5 to [EAX+0x44] (004fd19a).
-BOOL __stdcall SetDrawModeSolid(::D2WinImage * pImage, DRAWMODE eDrawModeIgnored);
-int __stdcall GetFrameCount(::D2WinImage * pImage);
-BOOL __fastcall Draw(::D2WinImage * pImage);
+BOOL __stdcall SetDrawModeSolid(::D2WinImage * pImageData, DRAWMODE eDrawModeIgnored);
+int __stdcall GetFrameCount(::D2WinImage * pImageData);
+BOOL __fastcall Draw(::D2WinImage * pImageData);
 BOOL __fastcall Draw(struct D2WinImageEx * pImageEx);
 BOOL __stdcall Push(struct D2ControlMsg * pControlMsg);
 // @sourcefile .\Src\D2WinImage.cpp
 ::D2WinImage * __fastcall D2WinImage(int32_t nPosX, int32_t nPosY, int32_t nSizeX, int32_t nSizeY, struct DC6 * pDC6, OnPress pfnOnPress, struct D2WinImageHitArea * pHitAreas, ::Key pKey);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Win)
-BOOL __stdcall SetCellFileAndHitAreas(::D2WinImage * pImage, struct DC6 * pDC6, struct D2WinImageHitArea * pHitAreas);
+BOOL __stdcall SetCellFileAndHitAreas(::D2WinImage * pImageData, struct DC6 * pDC6, struct D2WinImageHitArea * pHitAreas);
 BOOL __fastcall FormsFreeD2WinImage(::D2WinImage * pWinImage);
 BOOL __fastcall FormsFreeD2WinImageEx(struct D2WinImageEx * pWinImageEx);
 // @sourcefile .\Src\D2WinImage.cpp

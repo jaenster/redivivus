@@ -123,7 +123,7 @@ extern uint32_t DAT_00552b88;
 extern uint32_t DAT_00552b8c;
 extern uint8_t * DAT_00552bc0;
 extern uint8_t * DAT_00552bc4;
-extern uint8_t * DAT_00552bc8;
+extern uint8_t * sgpdwConvertedBuffer;
 extern D2OGLVertexStrc D2OGLVertexStrc_ARRAY_00552bcc[4];
 extern D2OGLColorRGBStrc D2OGLColorRGBStrc_00552c2c;
 extern uint8_t DAT_00552c30;

@@ -17,8 +17,8 @@
 // Forward declarations
 struct D2DynamicPathStrc;
 struct D2PathTypeArg;
-struct D2RoomStrc;
-struct D2UnitStrc;
+struct ROOM;
+struct UNIT;
 
 // Data types
 #ifndef D2_DEFINED_D2PathDirectionVectorStrc
@@ -34,17 +34,17 @@ struct D2PathDirectionVectorStrc {
 namespace D2Common::PATH::Path {
 
 // Function declarations
-void __stdcall GetScreenVelocity(struct D2UnitStrc * pUnit, int * pnVelocityX, int * pnVelocityY);
+void __stdcall GetScreenVelocity(struct UNIT * pUnit, int * pnVelocityX, int * pnVelocityY);
 // DrlgPathGetDirectionFromCoords - Converts tile coordinates to fixed-point and calls DrlgPathCalcDirectionVector. Used by GetDirectionToCoords, Skills_SrvDoFunc_062, and Update to determine facing direction.
 uint32_t __stdcall DrlgPathGetDirectionFromCoords(uint32_t nX, int32_t nY, int32_t nNewX, int32_t nNewY);
 void __stdcall SnapPositionToTile(struct D2DynamicPathStrc * pDynamicPath);
 uint32_t __stdcall Get8FlagsFromDynamicPath(struct D2DynamicPathStrc * pDynamicPath);
-void __stdcall MoveUnitToUnitPosition(struct D2UnitStrc * pUnit, struct D2UnitStrc * pTargetUnit);
-BOOL __stdcall AdvanceUnitAlongPath(struct D2UnitStrc * pUnit, int pExternalPath);
-BOOL __stdcall GetCollisionMaskAt(struct D2DynamicPathStrc * pDynamicPath, struct D2UnitStrc * pUnit, struct D2RoomStrc * pRoom, uint16_t wPosX, uint16_t wPosY);
-int32_t __stdcall GetCollisionTypeAt(struct D2DynamicPathStrc * pDynamicPath, struct D2UnitStrc * dwUnused, struct D2RoomStrc * pRoom, int wPosX, int wPosY);
-BOOL __stdcall MoveUnitToRoomPosition(struct D2DynamicPathStrc * pDynamicPath, struct D2UnitStrc * dwUnused, struct D2RoomStrc * pRoom, uint16_t wPosX, uint16_t wPosY);
-BOOL __stdcall IsAllyOf(struct D2UnitStrc * pUnit, struct D2UnitStrc * pRosterUnit);
+void __stdcall MoveUnitToUnitPosition(struct UNIT * pRiderUnit, struct UNIT * pHorseUnit);
+BOOL __stdcall AdvanceUnitAlongPath(struct UNIT * pUnit, int pExternalPath);
+BOOL __stdcall GetCollisionMaskAt(struct D2DynamicPathStrc * pDynamicPath, struct UNIT * pUnit, struct ROOM * pRoom, uint16_t wPosX, uint16_t wPosY);
+int32_t __stdcall GetCollisionTypeAt(struct D2DynamicPathStrc * pDynamicPath, struct UNIT * dwUnused, struct ROOM * pRoom, int wPosX, int wPosY);
+BOOL __stdcall MoveUnitToRoomPosition(struct D2DynamicPathStrc * pDynamicPath, struct UNIT * dwUnused, struct ROOM * pRoom, uint16_t wPosX, uint16_t wPosY);
+BOOL __stdcall IsAllyOf(struct UNIT * pUnit, struct UNIT * pRosterUnit);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
 void __fastcall CheckPathPointsInRoom(struct D2DynamicPathStrc * pPath);
@@ -58,11 +58,11 @@ uint32_t __stdcall CalcDirectionFromPreciseCoords(POINT tFrom, POINT tTo);
 // Advances a dynamic path along its path points: skips points already reached, computes the direction vector and velocity toward the current point (flips the direction index when flag 0x200 is set), and returns 1 when the last point is reached or the next step lands on the target subtile.
 int32_t __fastcall DrlgPathAdvanceAlongPathPoints(struct D2DynamicPathStrc * pDynamicPath, int32_t bSetDirOnWaypoint, int32_t bForceDirection);
 // Re-runs A* pathfinding for a unit whose current path has become stale or blocked. If the path is not frozen (flag 0x10), marks the unit for update and resets the path point index. For walk/run/follow path types (2, 0xD, 0xF), selects ePathType 2 (restore saved target) or 0xD based on nParam, attempts CalcPath, and falls back to type 0xF on failure. Returns the result of CalcPath.
-uint32_t __stdcall RecalculatePath(struct D2UnitStrc * pUnit, int32_t bHasTargetUnit);
-BOOL __fastcall CheckPathCollision(struct D2UnitStrc * pUnit, struct D2DynamicPathStrc * pDynamicPath);
-BOOL __stdcall HasReachedTarget(struct D2UnitStrc * pUnit);
-struct D2DynamicPathStrc * __fastcall GetMovingDynamicPath(struct D2UnitStrc * pUnit);
-BOOL __stdcall TestLineOfSight(struct D2DynamicPathStrc * pDynamicPath, struct D2UnitStrc * pUnit, struct D2RoomStrc * pRoom, int32_t nTargetX, int32_t nTargetY);
+uint32_t __stdcall RecalculatePath(struct UNIT * pUnit, int32_t bHasTargetUnit);
+BOOL __fastcall CheckPathCollision(struct UNIT * pUnit, struct D2DynamicPathStrc * pDynamicPath);
+BOOL __stdcall HasReachedTarget(struct UNIT * pUnit);
+struct D2DynamicPathStrc * __fastcall GetMovingDynamicPath(struct UNIT * pUnit);
+BOOL __stdcall TestLineOfSight(struct D2DynamicPathStrc * pDynamicPath, struct UNIT * pUnit, struct ROOM * pRoom, int32_t nTargetX, int32_t nTargetY);
 #endif // D2_MODULE_D2Common
 // 12 internal functions (defined in .cpp)
 

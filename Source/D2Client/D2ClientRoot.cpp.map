@@ -50,7 +50,7 @@
         "IsSelectableCorpse2"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "b26b5dd6",
       "paramStorage": [
@@ -79,7 +79,7 @@
         "IsCorpseValidForRevive"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "828dbd82",
@@ -109,7 +109,7 @@
         "CanReviveMonster"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "5b8f084b",
@@ -139,7 +139,7 @@
         "IsSelectableCorpse"
       ],
       "usedTypes": [
-        "D2UnitStrc"
+        "UNIT"
       ],
       "dh": "ce5094d7",
       "paramStorage": [
@@ -169,7 +169,7 @@
       ],
       "usedTypes": [
         "D2UnitFindArgStrc",
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "81e5099d",
@@ -327,7 +327,7 @@
       "calledFunctions": [
         "CmdToggleAutomap",
         "SetUIFlag",
-        "GetUIFlag",
+        "UIVisible",
         "CenterOnPlayer"
       ],
       "dh": "bcf5fa5b"
@@ -476,7 +476,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "GetUIFlag",
+        "UIVisible",
         "ActivateSkillSlot",
         "HandleSkillSelection"
       ],
@@ -505,7 +505,7 @@
         "CmdActivateSkillSlotF1",
         "GetExitFlag3",
         "IsPlayerDead",
-        "GetUIFlag",
+        "UIVisible",
         "HandleSkillSelection",
         "ActivateSkillSlot"
       ],
@@ -528,7 +528,7 @@
         "CmdActivateSkillSlotF2",
         "GetExitFlag3",
         "IsPlayerDead",
-        "GetUIFlag",
+        "UIVisible",
         "HandleSkillSelection",
         "ActivateSkillSlot"
       ],
@@ -551,7 +551,7 @@
         "CmdActivateSkillSlotF3",
         "GetExitFlag3",
         "IsPlayerDead",
-        "GetUIFlag",
+        "UIVisible",
         "HandleSkillSelection",
         "ActivateSkillSlot"
       ],
@@ -574,7 +574,7 @@
         "CmdActivateSkillSlotF4",
         "GetExitFlag3",
         "IsPlayerDead",
-        "GetUIFlag",
+        "UIVisible",
         "HandleSkillSelection",
         "ActivateSkillSlot"
       ],
@@ -597,7 +597,7 @@
         "CmdActivateSkillSlotF5",
         "GetExitFlag3",
         "IsPlayerDead",
-        "GetUIFlag",
+        "UIVisible",
         "HandleSkillSelection",
         "ActivateSkillSlot"
       ],
@@ -620,7 +620,7 @@
         "CmdActivateSkillSlotF6",
         "GetExitFlag3",
         "IsPlayerDead",
-        "GetUIFlag",
+        "UIVisible",
         "HandleSkillSelection",
         "ActivateSkillSlot"
       ],
@@ -643,7 +643,7 @@
         "CmdActivateSkillSlotF7",
         "GetExitFlag3",
         "IsPlayerDead",
-        "GetUIFlag",
+        "UIVisible",
         "HandleSkillSelection",
         "ActivateSkillSlot"
       ],
@@ -666,7 +666,7 @@
         "CmdActivateSkillSlotF8",
         "GetExitFlag3",
         "IsPlayerDead",
-        "GetUIFlag",
+        "UIVisible",
         "HandleSkillSelection",
         "ActivateSkillSlot"
       ],
@@ -689,7 +689,7 @@
         "CmdActivateSkillSlotF9",
         "GetExitFlag3",
         "IsPlayerDead",
-        "GetUIFlag",
+        "UIVisible",
         "HandleSkillSelection",
         "ActivateSkillSlot"
       ],
@@ -713,7 +713,7 @@
         "GetExitFlag3",
         "IsPlayerDead",
         "CheckExpansion",
-        "GetUIFlag",
+        "UIVisible",
         "HandleSkillSelection",
         "ActivateSkillSlot"
       ],
@@ -737,7 +737,7 @@
         "GetExitFlag3",
         "IsPlayerDead",
         "CheckExpansion",
-        "GetUIFlag",
+        "UIVisible",
         "HandleSkillSelection",
         "ActivateSkillSlot"
       ],
@@ -761,7 +761,7 @@
         "GetExitFlag3",
         "IsPlayerDead",
         "CheckExpansion",
-        "GetUIFlag",
+        "UIVisible",
         "HandleSkillSelection",
         "ActivateSkillSlot"
       ],
@@ -785,7 +785,7 @@
         "GetExitFlag3",
         "IsPlayerDead",
         "CheckExpansion",
-        "GetUIFlag",
+        "UIVisible",
         "HandleSkillSelection",
         "ActivateSkillSlot"
       ],
@@ -809,7 +809,7 @@
         "GetExitFlag3",
         "IsPlayerDead",
         "CheckExpansion",
-        "GetUIFlag",
+        "UIVisible",
         "HandleSkillSelection",
         "ActivateSkillSlot"
       ],
@@ -833,7 +833,7 @@
         "GetExitFlag3",
         "IsPlayerDead",
         "CheckExpansion",
-        "GetUIFlag",
+        "UIVisible",
         "HandleSkillSelection",
         "ActivateSkillSlot"
       ],
@@ -857,7 +857,7 @@
         "GetExitFlag3",
         "IsPlayerDead",
         "CheckExpansion",
-        "GetUIFlag",
+        "UIVisible",
         "HandleSkillSelection",
         "ActivateSkillSlot"
       ],
@@ -884,7 +884,7 @@
         "SetUIFlag"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "d59697a5"
@@ -1089,7 +1089,7 @@
         "memset"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "eD2LevelId",
         "uint32_t",
         "uint8_t"
@@ -1375,7 +1375,7 @@
       ],
       "usedTypes": [
         "D2EscMenuItemStrc",
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "3c69037e",
       "paramStorage": [
@@ -1404,7 +1404,7 @@
         "PregnantCorpseBurst"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "367d28ae",
@@ -1498,7 +1498,7 @@
         "D2GSSendShortShortShort"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2UnitStat",
         "uint16_t",
         "uint32_t"
@@ -1768,7 +1768,7 @@
         "HandleInventoryMouseMove"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "53e64966",
       "paramStorage": [
@@ -2011,7 +2011,7 @@
       ],
       "usedTypes": [
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2States"
       ],
       "dh": "0879bf7b",
@@ -2046,7 +2046,7 @@
       ],
       "usedTypes": [
         "D2StatListExStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2States"
       ],
       "dh": "1261b52f",

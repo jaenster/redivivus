@@ -38,7 +38,7 @@
         "GetPlayerUnitUI",
         "UnitGetRoom",
         "IsPlayerDead",
-        "GetUIFlag",
+        "UIVisible",
         "D2GSSendShortShortShort",
         "SetUIFlag",
         "ClearItemDescPending",
@@ -48,8 +48,8 @@
         "DrawBackground"
       ],
       "usedTypes": [
-        "D2RoomStrc",
-        "D2UnitStrc",
+        "ROOM",
+        "UNIT",
         "WCHAR",
         "eD2LevelId",
         "int32_t",
@@ -85,7 +85,7 @@
       "calledFunctions": [
         "CloseTradeWindow",
         "FreeDialogStrc",
-        "GetUIFlag",
+        "UIVisible",
         "SetUIFlag",
         "ClearItemDescPending",
         "ResetInventoryState",
@@ -274,7 +274,7 @@
       "namespace": "D2Client::UI::Trade",
       "calledFunctions": [
         "SCmdTradeRequest",
-        "GetUIFlag",
+        "UIVisible",
         "SetUIFlag",
         "ClearItemDescPending",
         "HandleTradeCancel",
@@ -297,7 +297,7 @@
         "OpenCube"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "uint8_t"
       ],
       "dh": "21f4e99c",

@@ -20,25 +20,25 @@ struct TSGrowableArray {
     T * pData;
     uint32_t nGrowStep;
 
-    uint32_t CalcChunkSize(uint32_t nValue);
+    uint32_t CalcChunkSize(uint32_t count);
 };
 
 template<class T>
-uint32_t TSGrowableArray<T>::CalcChunkSize(uint32_t nValue) {
-    if (nValue < 0x100 / sizeof(T)) {
-      while (nValue & nValue - 1) {
-        nValue &= nValue - 1;
+uint32_t TSGrowableArray<T>::CalcChunkSize(uint32_t count) {
+    if (count < 0x100 / sizeof(T)) {
+      while (count & count - 1) {
+        count &= count - 1;
       }
 
-      if (nValue < 1) {
+      if (count < 1) {
         return 1;
       }
     } else {
       nGrowStep = 0x100 / sizeof(T);
-      nValue = 0x100 / sizeof(T);
+      count = 0x100 / sizeof(T);
     }
 
-    return nValue;
+    return count;
 }
 
 // BigBuffer as Storm's container templates see it, with their inline members: the digit
@@ -122,7 +122,7 @@ struct SBigMulStack {
 };
 
 // the digit array is packed so that a 64-bit target adds no tail padding before the start offset
-static_assert(sizeof(SBigMulNum) == sizeof(BigBuffer) && offsetof(SBigMulNum, nStart) == offsetof(BigBuffer, nStartWord), "SBigMulNum is a view of BigBuffer");
+static_assert(sizeof(SBigMulNum) == sizeof(BigBuffer) && offsetof(SBigMulNum, nStart) == offsetof(BigBuffer, m_offset), "SBigMulNum is a view of BigBuffer");
 static_assert(sizeof(SBigMulStack) == sizeof(BigStack) && offsetof(SBigMulStack, nUsed) == offsetof(BigStack, nUsed), "SBigMulStack is a view of BigStack");
 
 // BigBufferGetWord lives in this file with Mul: VC8 compiles it first and, knowing its body,
@@ -134,8 +134,8 @@ static_assert(sizeof(SBigMulStack) == sizeof(BigStack) && offsetof(SBigMulStack,
 // @oracle-method NOUN CORRECTION ONLY. Reads a limb at an offset. Tail unchanged and unverified.
 // @struct The container header is {+0 m_alloc, +4 m_count, +8 m_data, +0xc m_chunk}. BigBuffer extends it with {+0x10 m_offset}, proven by the oracle's .Count__9BigBuffer being m_count - m_offset. The Ghidra type still called D2WndBitSetStrc IS BigBuffer; it is not a bitset. Chunk cap = 256/sizeof(element).
 uint32_t __fastcall BigBufferGetWord(BigBuffer * pThis, int, int32_t nOffset) {
-    if (pThis->nStartWord + nOffset < pThis->nCount) {
-      return pThis->pData[pThis->nStartWord + nOffset];
+    if (pThis->m_offset + nOffset < pThis->nCount) {
+      return pThis->pData[pThis->m_offset + nOffset];
     }
 
     return 0;

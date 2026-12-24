@@ -7,7 +7,7 @@
 // form against the client's cached D2PlayerBasicsData and adds the gold and experience deltas.
 #include "Redivivus/Server/test/engine/d2game_player2/msg_common.h"
 
-#include "Source/D2Client/D2ClientStrc.h"
+#include "Source/D2Client/SCLIENT.h"
 #include "Source/D2Common/Path/DynamicPath.h"
 #include "Source/D2Common/Skills/Skills.h"
 
@@ -20,12 +20,12 @@ namespace msg4_net {
 
 namespace PlayerMsg = D2Game::PLAYER::PlayerMsg;
 
-uint16_t X(D2UnitStrc * p) {
-    return (uint16_t)D2Common::Units::GetXPosFromDynamicPathUnit(p);
+uint16_t X(UNIT * p) {
+    return (uint16_t)D2Common::Units::UnitGetGameX(p);
 }
 
-uint16_t Y(D2UnitStrc * p) {
-    return (uint16_t)D2Common::Units::GetYPosFromDynamicPathUnit(p);
+uint16_t Y(UNIT * p) {
+    return (uint16_t)D2Common::Units::UnitGetGameY(p);
 }
 
 }  // namespace msg4_net
@@ -96,7 +96,7 @@ TEST_CASE("msg4: cast net messages carry the current skill at the target or the 
     // The left skill, Attack (skill 0, level 1 on a new character).
     D2SkillStrc * pAttack = D2Common::Skills::GetLeftSkill(tB.pUnit->pSkillsList);
     REQUIRE(pAttack != nullptr);
-    REQUIRE(D2Common::Skills::GetSkillId(pAttack, (char *)__FILE__, __LINE__) == 0);
+    REQUIRE(D2Common::Skills::SkillsGetType(pAttack, (char *)__FILE__, __LINE__) == 0);
     D2Common::Units::SetCurrentSkill(tB.pUnit, pAttack);
     D2Common::Units::SetTargetUnitForPlayerOrMonster(tB.pUnit, nullptr);
     // No target: 0x4d [4d][type][guid][skill u32][level][x][y][unused] at B's path step.
@@ -129,7 +129,7 @@ TEST_CASE("msg4: the death net message stops the unit and gives its own client t
     REQUIRE(tA.Ok());
     TestPlayer tB(4, "Msg4StopB", tA);
     REQUIRE(tB.Ok());
-    StatsEx::SetUnitStat(tA.pUnit, UNITSTAT_goldlost, 77, 0);
+    StatsEx::SetUnitStat(tA.pUnit, STATS_GOLDLOST, 77, 0);
     tA.Drain();
     // About another player: only 0x0d [0d][type][guid][mode 8][x][y][hit class][life %].
     PlayerMsg::SendPlayerStopAndAtributeUpdate(tA.pGame, tB.pUnit, tA.pClient, 0);
@@ -155,7 +155,7 @@ TEST_CASE("msg4: the vitals sync picks its packet by what changed against the cl
     ENGINE_TEST_REQUIRE_DATA();
     TestPlayer tA(5, "Msg4Vitals");
     REQUIRE(tA.Ok());
-    D2UnitStrc * pUnit = tA.pUnit;
+    UNIT * pUnit = tA.pUnit;
     D2PlayerBasicsData * pBasics = D2Game::GAME::Clients::GetPlayerBasicsData(tA.pClient);
     REQUIRE(pBasics != nullptr);
     CHECK(PlayerMsg::SendLifeManaStaminaLocationUpdate(nullptr, pUnit, 1) == 0);
@@ -168,7 +168,7 @@ TEST_CASE("msg4: the vitals sync picks its packet by what changed against the cl
     CHECK(pBasics->SkipTick == 0);
     CHECK(pBasics->x == X(pUnit));
     CHECK(pBasics->y == Y(pUnit));
-    CHECK(pBasics->health == (uint16_t)(StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_hitpoints, 0) >> 8));
+    CHECK(pBasics->health == (uint16_t)(StatsEx::StatsGetCurrentStat(pUnit, STATS_HITPOINTS, 0) >> 8));
     // Nothing changed: no packet, the skip count goes up.
     CHECK(PlayerMsg::SendLifeManaStaminaLocationUpdate(pUnit, pUnit, 1) == 1);
     CHECK(tA.Drain().empty());
@@ -197,10 +197,10 @@ TEST_CASE("msg4: the vitals sync picks its packet by what changed against the cl
     CHECK(PlayerMsg::SendLifeManaStaminaLocationUpdate(pUnit, pUnit, 1) == 1);
     CHECK(FindFramedPacket(tA.Drain(), 0x95, 13).size() == 13);
     // Gold up by 5 and experience up by 100: [19][5] and [1a][100] after the vitals.
-    const uint32_t nGold = (uint32_t)StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_gold, 0);
-    StatsEx::SetUnitStat(pUnit, UNITSTAT_gold, (int32_t)(nGold + 5), 0);
-    const uint32_t nExp = (uint32_t)StatsEx::StatsGetCurrentStat(pUnit, UNITSTAT_experience, 0);
-    StatsEx::SetUnitStat(pUnit, UNITSTAT_experience, (int32_t)(nExp + 100), 0);
+    const uint32_t nGold = (uint32_t)StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0);
+    StatsEx::SetUnitStat(pUnit, STATS_GOLD, (int32_t)(nGold + 5), 0);
+    const uint32_t nExp = (uint32_t)StatsEx::StatsGetCurrentStat(pUnit, STATS_EXPERIENCE, 0);
+    StatsEx::SetUnitStat(pUnit, STATS_EXPERIENCE, (int32_t)(nExp + 100), 0);
     std::vector<uint8_t> aStream;
     CHECK(PlayerMsg::SendLifeManaStaminaLocationUpdate(pUnit, pUnit, 1) == 1);
     aStream = tA.Drain();

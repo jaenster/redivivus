@@ -43,28 +43,28 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2WinListEntry {
 namespace D2Win { namespace Src { namespace D2WinList {
 
 // Function declarations
-BOOL __fastcall Draw(::D2WinList * pList);
+BOOL __fastcall Draw(::D2WinList * pListData);
 BOOL __stdcall Push(struct D2ControlMsg * pControlMsg);
 BOOL __stdcall ListCheck(struct D2ControlMsg * pList);
 BOOL __stdcall Key(struct D2ControlMsg * pControlMsg);
 ::D2WinList * __fastcall D2WinList(int32_t nPosX, int32_t nPosY, int32_t nSizeX, int32_t nSizeY, int * pnItemArray, int * pnFontType);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Win)
-BOOL __fastcall FormsFreeD2WinList(::D2WinList * pList);
+BOOL __fastcall FormsFreeD2WinList(::D2WinList * pListData);
 // Adds item to D2WinList control. Allocates 0x224 byte entry, copies text (max 256 chars), calculates text width, updates max list width. Appends to linked list or prepends based on bPrepend flag. Updates item count and optional selection index.
-void __fastcall AddListItem(::D2WinList * pList, uint16_t * wszText, fpListEntryCallback nItemData, uint8_t bItemFlags, int32_t nUserData, int32_t bPrepend, int32_t bSelect);
+void __fastcall AddListItem(::D2WinList * pListData, uint16_t * wszText, fpListEntryCallback nItemData, uint8_t bItemFlags, int32_t nUserData, int32_t bPrepend, int32_t bSelect);
 // Returns the position of pSelectedEntry in the entry chain (pNext), or -1 when nothing is selected; halts (D2WinList.cpp line 210, ptListData->eType == D2WIN_LIST) on a non-list control.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-int __fastcall GetSelectedIndex(::D2WinList * pList);
+int __fastcall GetSelectedIndex(::D2WinList * pListData);
 // Returns entry nIndex of the list (walks pNext from pFirstEntry), or NULL; halts (D2WinList.cpp line 229, eType == D2WIN_LIST) on a non-list control.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-struct D2WinListEntry * __fastcall GetEntryByIndex(::D2WinList * pList, int nIndex);
+struct D2WinListEntry * __fastcall GetEntryByIndex(::D2WinList * pListData, int nIndex);
 // Returns the list's item count (+0x50 sEntriesControl.nItemCount, incremented by AddListItem); halts (D2WinList.cpp line 248, eType == D2WIN_LIST) on a non-list control.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-int __fastcall GetItemCount(::D2WinList * pList);
-// Loads pentagram spinner cursor for list scrolling. Loads DC6 from DATA\GLOBAL\UI\CURSOR\Pentspin and stores in global gpPentSpinCursorDC6. Errors if already loaded.
+int __fastcall GetItemCount(::D2WinList * pListData);
+// Loads pentagram spinner cursor for list scrolling. Loads DC6 from DATA\GLOBAL\UI\CURSOR\Pentspin and stores in global sghPentagram. Errors if already loaded.
 void __stdcall LoadPentSpinCursor();
-// Frees pentagram spinner cursor. Releases DC6 at gpPentSpinCursorDC6 and sets to NULL.
+// Frees pentagram spinner cursor. Releases DC6 at sghPentagram and sets to NULL.
 void __stdcall FreePentSpinCursor();
 #endif // D2_MODULE_D2Win
 

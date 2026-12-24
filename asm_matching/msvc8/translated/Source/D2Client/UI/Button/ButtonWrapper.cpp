@@ -142,25 +142,25 @@ ButtonWrapper::~ButtonWrapper() {
 }
 
 // 1.14d mac: 0009c824 D2Client::UI::Button::ButtonWrapper::OnMouseWheel
-int ButtonWrapper::OnMouseWheel(D2UIMouseMsgStrc * pMsg) {
+int ButtonWrapper::OnMouseWheel(PARAMS * pMsg) {
     int nResult = pImplementation->OnMouseWheel(pMsg);
     return nResult;
 }
 
 // 1.14d mac: 0009c844 D2Client::UI::Button::ButtonWrapper::OnMouseDown
-int ButtonWrapper::OnMouseDown(D2UIMouseMsgStrc * pMsg) {
+int ButtonWrapper::OnMouseDown(PARAMS * pMsg) {
     int nResult = pImplementation->OnMouseDown(pMsg);
     return nResult;
 }
 
 // 1.14d mac: 0009c864 D2Client::UI::Button::ButtonWrapper::OnMouseUp
-int ButtonWrapper::OnMouseUp(D2UIMouseMsgStrc * pMsg) {
+int ButtonWrapper::OnMouseUp(PARAMS * pMsg) {
     int nResult = pImplementation->OnMouseUp(pMsg);
     return nResult;
 }
 
 // 1.14d mac: 0009c884 D2Client::UI::Button::ButtonWrapper::OnMouseMove
-int ButtonWrapper::OnMouseMove(D2UIMouseMsgStrc * pMsg) {
+int ButtonWrapper::OnMouseMove(PARAMS * pMsg) {
     int nResult = pImplementation->OnMouseMove(pMsg);
     return nResult;
 }
@@ -171,31 +171,31 @@ void ButtonWrapper::Draw() {
 }
 
 // 1.14d mac: 0009c8be D2Client::UI::Button::ButtonWrapper::OnChar
-int ButtonWrapper::OnChar(D2UIMouseMsgStrc * pMsg) {
+int ButtonWrapper::OnChar(PARAMS * pMsg) {
     int nResult = pImplementation->OnChar(pMsg);
     return nResult;
 }
 
 // 1.14d mac: 0009c8de D2Client::UI::Button::ButtonWrapper::OnDownArrow
-int ButtonWrapper::OnDownArrow(D2UIMouseMsgStrc * pMsg) {
+int ButtonWrapper::OnDownArrow(PARAMS * pMsg) {
     int nResult = pImplementation->OnDownArrow(pMsg);
     return nResult;
 }
 
 // 1.14d mac: 0009c8fe D2Client::UI::Button::ButtonWrapper::OnUpArrow
-int ButtonWrapper::OnUpArrow(D2UIMouseMsgStrc * pMsg) {
+int ButtonWrapper::OnUpArrow(PARAMS * pMsg) {
     int nResult = pImplementation->OnUpArrow(pMsg);
     return nResult;
 }
 
 // 1.14d mac: 0009c91e D2Client::UI::Button::ButtonWrapper::OnRightArrow
-int ButtonWrapper::OnRightArrow(D2UIMouseMsgStrc * pMsg) {
+int ButtonWrapper::OnRightArrow(PARAMS * pMsg) {
     int nResult = pImplementation->OnRightArrow(pMsg);
     return nResult;
 }
 
 // 1.14d mac: 0009c93e D2Client::UI::Button::ButtonWrapper::OnLeftArrow
-int ButtonWrapper::OnLeftArrow(D2UIMouseMsgStrc * pMsg) {
+int ButtonWrapper::OnLeftArrow(PARAMS * pMsg) {
     int nResult = pImplementation->OnLeftArrow(pMsg);
     return nResult;
 }

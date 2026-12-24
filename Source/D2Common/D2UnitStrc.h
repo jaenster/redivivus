@@ -18,7 +18,7 @@
 
 // Forward declarations
 struct D2AnimDataRecordStrc;
-struct D2DrlgActStrc;
+struct ACT;
 struct D2DynamicPathStrc;
 struct D2GfxInfoUnkStrc;
 struct D2GfxUnknown_0xa8;
@@ -31,7 +31,7 @@ struct D2SUnitMsgStrc;
 struct D2SkillStrc;
 struct D2StatListExStrc;
 struct D2TimerStrc;
-typedef uint32_t eD2UnitType;
+typedef uint32_t UNIT_TYPE;
 
 // Data types
 #ifndef D2_DEFINED_D2GfxInfoStrc
@@ -105,10 +105,10 @@ union D2UnionData0x64 {
 union D2UnitDataUnion {
     operator uintptr_t() const { return *reinterpret_cast<const uintptr_t*>(this); }
 
-    /* 0x00 */ struct D2UnitDataPlayerStrc * pUnitDataPlayer;
-    /* 0x00 */ struct D2UnitDataMonsterStrc * pUnitDataMonster;
+    /* 0x00 */ struct D2UnitDataPlayerStrc * ptPlrInfo;
+    /* 0x00 */ struct D2UnitDataMonsterStrc * ptMonsterInfo;
     /* 0x00 */ struct D2UnitDataObjectStrc * pUnitDataObject;
-    /* 0x00 */ struct D2UnitDataMissileStrc * pUnitDataMissile;
+    /* 0x00 */ struct D2UnitDataMissileStrc * hMissileData;
     /* 0x00 */ struct D2UnitDataItemStrc * pUnitDataItem;
 };
 
@@ -127,20 +127,20 @@ union uD2UnitMode {
 
 #endif // D2_DEFINED_uD2UnitMode
 #pragma pack(push, 1)
-struct D2UnitStrc {
-    /* 0x00 */ eD2UnitType eUnitType; // 0=PLAYER 1=MONSTER 2=OBJECT 3=MISSILE 4=ITEM 5=WARP
+struct UNIT {
+    /* 0x00 */ UNIT_TYPE eType; // 0=PLAYER 1=MONSTER 2=OBJECT 3=MISSILE 4=ITEM 5=WARP
     /* 0x04 */ int nClassId; // hcIdx from PlrClass/MonStats/Objects/Missiles/Items/LvlWarps txt
     /* 0x08 */ struct D2PoolManagerStrc * pMemory;
-    /* 0x0C */ uint32_t nUnitGUID;
+    /* 0x0C */ uint32_t dwId;
     /* 0x10 */ uD2UnitMode eAnimMode;
-    /* 0x14 */ D2UnitDataUnion pUnitData;
+    /* 0x14 */ D2UnitDataUnion uTypeData;
     /* 0x18 */ eAct nAct;
     /* 0x19 */ uint8_t unk0x19[3]; // alignment padding
-    /* 0x1C */ struct D2DrlgActStrc * pDrlgAct;
+    /* 0x1C */ struct ACT * pDrlgAct;
     /* 0x20 */ D2SeedStrc sSeed;
     /* 0x28 */ int nInitSeed;
     /* 0x2C */ D2PathUnion pPath;
-    /* 0x30 */ struct D2MonSeqTxt * pAnimSeq;
+    /* 0x30 */ struct D2MonSeqTxt * hAnimSequence;
     /* 0x34 */ int nSeqFrameCount;
     /* 0x38 */ int nSeqFrame;
     /* 0x3C */ uint32_t nSeqAnimSpeed;
@@ -151,14 +151,14 @@ struct D2UnitStrc {
     /* 0x4E */ uint8_t nActionFrame;
     /* 0x4F */ uint8_t unk0x4F; // alignment padding
     /* 0x50 */ struct D2AnimDataRecordStrc * pAnimData;
-    /* 0x54 */ struct D2GfxInfoStrc * pGfxInfo;
+    /* 0x54 */ struct D2GfxInfoStrc * hGFX;
     /* 0x58 */ uint8_t * pGfxDataCopy; // struct D2GfxDataStrc* - copy of pGfxInfo
     /* 0x5C */ struct D2StatListExStrc * pStatsEx;
     /* 0x60 */ struct D2InventoryStrc * pInventory;
     /* 0x64 */ D2UnionData0x64 uSideData; // server/client union 0x64-0x90
-    /* 0x94 */ eD2UnitType eOwnerType;
+    /* 0x94 */ UNIT_TYPE eOwnerType;
     /* 0x98 */ uint32_t nOwnerGUID;
-    /* 0x9C */ eD2UnitType eKillerType;
+    /* 0x9C */ UNIT_TYPE eKillerType;
     /* 0xA0 */ uint32_t nKillerGUID;
     /* 0xA4 */ struct D2HoverTextStrc * pHoverText;
     /* 0xA8 */ struct D2SkillListStrc * pSkillsList;
@@ -171,13 +171,13 @@ struct D2UnitStrc {
     /* 0xC4 */ eD2UnitFlags eUnitFlags; // dwFlags
     /* 0xC8 */ eD2UnitFlagsEx eUnitFlagsEx; // dwFlagEx
     /* 0xCC */ uint8_t * pUnused0xCC; // may be quest related
-    /* 0xD0 */ int nNodeTableIndex; // dwNodeIndex
+    /* 0xD0 */ int nListNo; // dwNodeIndex
     /* 0xD4 */ uint32_t dwTickCount;
     /* 0xD8 */ struct D2ServerCmdStrc * pServerCmd; // dwSrvTickCount(server) / pPacketList(client)
     /* 0xDC */ struct D2TimerStrc * pTimerList; // head of this unit's timer list (D2TimerStrc.pNextTimerOnUnit chain)
-    /* 0xE0 */ struct D2UnitStrc * pChangeNextUnit; // pUnitNext_0 - change list next
-    /* 0xE4 */ struct D2UnitStrc * pListNext; // pUnitNext - hash table next
-    /* 0xE8 */ struct D2UnitStrc * pRoomNext; // pRoomFirstUnit - room unit list next
+    /* 0xE0 */ struct UNIT * ptChangedNext; // pUnitNext_0 - change list next
+    /* 0xE4 */ struct UNIT * pListNext; // pUnitNext - hash table next
+    /* 0xE8 */ struct UNIT * ptRoomNext; // pRoomFirstUnit - room unit list next
     /* 0xEC */ struct D2SUnitMsgStrc * pMsgFirst; // SUnitMsgActual
     /* 0xF0 */ struct D2SUnitMsgStrc * pMsgLast; // SUnitMsgQueue
 };

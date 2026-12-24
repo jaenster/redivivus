@@ -15,7 +15,7 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Forward declarations
-struct D2RoomExStrc;
+struct DRLG_ROOM;
 
 namespace D2Common { namespace Drlg { namespace OutRoom {
 
@@ -23,10 +23,10 @@ namespace D2Common { namespace Drlg { namespace OutRoom {
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
 // @sourcefile .\DRLG\OutRoom.cpp
-void __fastcall FreeDrlgOutdoorRoomData(struct D2RoomExStrc * pRoomEx);
-void __fastcall FreeOutRoomEx(struct D2RoomExStrc * pRoomEx);
+void __fastcall FreeDrlgOutdoorRoomData(struct DRLG_ROOM * pRoomEx);
+void __fastcall FreeOutRoomEx(struct DRLG_ROOM * pRoomEx);
 // @sourcefile .\DRLG\OutRoom.cpp
-void __fastcall AllocOutdoorRoomData(struct D2RoomExStrc * pRoomEx);
+void __fastcall AllocOutdoorRoomData(struct DRLG_ROOM * pRoomEx);
 #endif // D2_MODULE_D2Common
 
 }}} // namespace D2Common::Drlg::OutRoom

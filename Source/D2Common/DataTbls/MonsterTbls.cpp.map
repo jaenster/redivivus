@@ -56,7 +56,7 @@
       ]
     },
     {
-      "name": "MonStatsGetFlagsByBitOffset",
+      "name": "MonsterClassTestFlag",
       "address": "00457490",
       "lines": [
         {
@@ -67,7 +67,7 @@
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "definedIn": "D2Common/DATATBLS/MonsterTbls.inline.h",
       "calledFunctions": [
-        "MonStatsGetFlagsByBitOffset"
+        "MonsterClassTestFlag"
       ],
       "usedTypes": [
         "TxtMonStatsField0x0c",
@@ -86,7 +86,7 @@
       ]
     },
     {
-      "name": "MonStatsGetBaseId",
+      "name": "MonsterGetClassBase",
       "address": "00463860",
       "lines": [
         {
@@ -97,10 +97,10 @@
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "definedIn": "D2Common/DATATBLS/MonsterTbls.inline.h",
       "calledFunctions": [
-        "MonStatsGetBaseId"
+        "MonsterGetClassBase"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "1b69f1db",
@@ -574,7 +574,7 @@
         "GetLocaleString"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "uint16_t"
       ],
       "dh": "60170909",
@@ -605,7 +605,7 @@
         "GetLocaleString"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "WCHAR"
       ],
       "dh": "db13a7ce",
@@ -632,7 +632,7 @@
         "GetLocaleString"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "WCHAR",
         "uint32_t"
       ],
@@ -660,7 +660,7 @@
         "GetLocaleString"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "WCHAR",
         "uint32_t"
       ],
@@ -688,7 +688,7 @@
         "GetLocaleString"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "WCHAR",
         "uint32_t"
       ],
@@ -842,7 +842,7 @@
         "GetTxtLinkRecord",
         "SStrPrintf",
         "ItemsGetLine",
-        "ItemTypesCheckEquivalence",
+        "ITEMSIsAByIndex",
         "GetLine",
         "AddOneParsedTCEntry",
         "AdjustRarities",
@@ -926,7 +926,7 @@
         "sTcParseTreasureClassEntry",
         "strchr",
         "sFilterNameString",
-        "ConvertItemCodeToClassIdAndGetItemsTxtLine",
+        "DataTablesGetItemStatsByCode",
         "AddOneParsedTCEntry",
         "GetLinkNodeIndex",
         "AdjustRarities",

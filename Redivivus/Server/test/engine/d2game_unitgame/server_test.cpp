@@ -7,6 +7,7 @@
 
 #include "Source/D2Common/DataTbls/ObjectTbls.h"
 #include "Source/D2Game/Game/Server.h"
+#include "Source/D2Headers/D2OriginalModes.h"
 
 #include <string.h>
 
@@ -33,7 +34,7 @@ uint16_t SharedToken() {
 
 // QServerFindAndLockGame enters the game's critical section; every lookup is paired with this.
 void ReleaseGame(::SGAMEDATA * pGame) {
-    LeaveCriticalSection(pGame->lpCriticalSection);
+    LeaveCriticalSection(pGame->_ptLock);
 }
 
 std::vector<uint16_t> AllTokens() {
@@ -42,8 +43,8 @@ std::vector<uint16_t> AllTokens() {
     return a;
 }
 
-int CountOf(const std::vector<D2UnitStrc *> & a, int nClass) {
-    return (int)std::count_if(a.begin(), a.end(), [nClass](D2UnitStrc * p) { return p->nClassId == nClass; });
+int CountOf(const std::vector<UNIT *> & a, int nClass) {
+    return (int)std::count_if(a.begin(), a.end(), [nClass](UNIT * p) { return p->nClassId == nClass; });
 }
 
 bool StreamHas(const std::vector<uint8_t> & a, const char * sz) {
@@ -53,10 +54,10 @@ bool StreamHas(const std::vector<uint8_t> & a, const char * sz) {
 
 struct Counter {
     int nCalls = 0;
-    D2ClientStrc * pLast = nullptr;
+    SCLIENT * pLast = nullptr;
 };
 
-void __fastcall CountClient(D2ClientStrc * pClient, void * pContext) {
+void __fastcall CountClient(SCLIENT * pClient, void * pContext) {
     Counter * p = (Counter *)pContext;
     p->nCalls++;
     p->pLast = pClient;
@@ -170,12 +171,12 @@ TEST_CASE("unitgame: a joined player shows in the client, unit count and unit ex
         for (int32_t i = 0; i < nExported; i++) {
             const D2QServerUnitRecordStrc & r = aRecords[(size_t)i];
             CHECK(r.eUnitType == UNIT_PLAYER);
-            if (r.nUnitGUID == tP.pUnit->nUnitGUID) {
+            if (r.nUnitGUID == tP.pUnit->dwId) {
                 bFound = true;
                 CHECK(r.nClassId == 3);
                 CHECK(std::string(r.szCharName) == "ExportPal");
-                CHECK(r.nPosX == D2Common::Units::GetXPosFromDynamicPathUnit(tP.pUnit));
-                CHECK(r.nPosY == D2Common::Units::GetYPosFromDynamicPathUnit(tP.pUnit));
+                CHECK(r.nPosX == D2Common::Units::UnitGetGameX(tP.pUnit));
+                CHECK(r.nPosY == D2Common::Units::UnitGetGameY(tP.pUnit));
             }
         }
         CHECK(bFound);
@@ -184,11 +185,11 @@ TEST_CASE("unitgame: a joined player shows in the client, unit count and unit ex
 
         // Targeted export: the player by GUID, a missing GUID skipped.
         uint32_t aTypes[2] = {UNIT_PLAYER, UNIT_PLAYER};
-        uint32_t aGuids[2] = {tP.pUnit->nUnitGUID, 0x7ffffff0u};
+        uint32_t aGuids[2] = {tP.pUnit->dwId, 0x7ffffff0u};
         D2QServerUnitRecordStrc aOut[2];
         memset(aOut, 0, sizeof(aOut));
         CHECK(Srv::QServerFindUnitsAndExportByServerId(nToken, 2, aOut, aTypes, aGuids) == 1);
-        CHECK(aOut[0].nUnitGUID == tP.pUnit->nUnitGUID);
+        CHECK(aOut[0].nUnitGUID == tP.pUnit->dwId);
         CHECK(std::string(aOut[0].szCharName) == "ExportPal");
 
         // ForEachClient visits the clients in the in-game state (4), the new one among them.
@@ -205,16 +206,16 @@ TEST_CASE("unitgame: the targeted export names a monster through its monstats.tx
     World * w = GetWorld();
     UnitScope tScope;
     ResetSeed(0x5e01);
-    D2UnitStrc * pMon = D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, kSkeleton, w->nX, w->nY, 1);
+    UNIT * pMon = D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, kSkeleton, w->nX, w->nY, MMODE_NEUTRAL);
     REQUIRE(pMon != nullptr);
     uint32_t aTypes[1] = {UNIT_MONSTER};
-    uint32_t aGuids[1] = {pMon->nUnitGUID};
+    uint32_t aGuids[1] = {pMon->dwId};
     D2QServerUnitRecordStrc aOut[4];
     memset(aOut, 0, sizeof(aOut));
     CHECK(Srv::QServerFindUnitsAndExportByServerId(SharedToken(), 1, aOut, aTypes, aGuids) == 1);
     CHECK(aOut[0].eUnitType == UNIT_MONSTER);
     CHECK(aOut[0].nClassId == kSkeleton);
-    CHECK(aOut[0].nUnitGUID == pMon->nUnitGUID);
+    CHECK(aOut[0].nUnitGUID == pMon->dwId);
     // monstats.txt skeleton1 NameStr "Skeleton".
     CHECK(std::string(aOut[0].szCharName) == "Skeleton");
 }
@@ -225,9 +226,9 @@ TEST_CASE("unitgame: GetUnitList counts the units of one type per class and name
     UnitScope tScope;
     ResetSeed(0x5e02);
     for (int i = 0; i < 3; i++) {
-        REQUIRE(D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, kSkeleton, w->nX + 2 * i, w->nY, 1) != nullptr);
+        REQUIRE(D2Game::Monsters::Spawn::SpawnMonster(w->pGame, w->pRoom, kSkeleton, w->nX + 2 * i, w->nY, MMODE_NEUTRAL) != nullptr);
     }
-    const std::vector<D2UnitStrc *> aMonsters = UnitsOfType(UNIT_MONSTER);
+    const std::vector<UNIT *> aMonsters = UnitsOfType(UNIT_MONSTER);
     D2Game_Line0x13af tRoot;
     memset(&tRoot, 0, sizeof(tRoot));
     tRoot.nValue = -1;
@@ -357,25 +358,25 @@ TEST_CASE("unitgame: SetStat clamps negative values and gold above the carry lim
     ENGINE_TEST_REQUIRE_DATA();
     TestPlayer tP(6, "GoldSin");
     REQUIRE(tP.Ok());
-    D2UnitStrc * p = tP.pUnit;
+    UNIT * p = tP.pUnit;
     // Level 1: gold limit 10000 * level (charstats/inventory rule), stash limit from the bank table.
     const uint32_t nLimit = D2Common::Units::GetInventoryGoldLimit(p);
     REQUIRE(nLimit > 0);
-    Srv::SetStat(p, UNITSTAT_gold, (int32_t)nLimit);
-    CHECK(Stat(p, UNITSTAT_gold) == (int32_t)nLimit);
-    Srv::SetStat(p, UNITSTAT_gold, (int32_t)nLimit + 1);
-    CHECK(Stat(p, UNITSTAT_gold) == 0);
+    Srv::SetStat(p, STATS_GOLD, (int32_t)nLimit);
+    CHECK(Stat(p, STATS_GOLD) == (int32_t)nLimit);
+    Srv::SetStat(p, STATS_GOLD, (int32_t)nLimit + 1);
+    CHECK(Stat(p, STATS_GOLD) == 0);
     const uint32_t nBank = D2Common::Units::GetStashGoldLimit(p);
-    Srv::SetStat(p, UNITSTAT_goldbank, (int32_t)nBank + 1);
-    CHECK(Stat(p, UNITSTAT_goldbank) == 0);
-    Srv::SetStat(p, UNITSTAT_goldbank, 77);
-    CHECK(Stat(p, UNITSTAT_goldbank) == 77);
-    Srv::SetStat(p, UNITSTAT_strength, -5);
-    CHECK(Stat(p, UNITSTAT_strength) == 0);
-    Srv::SetStat(p, UNITSTAT_strength, 30);
-    CHECK(Stat(p, UNITSTAT_strength) == 30);
+    Srv::SetStat(p, STATS_GOLDBANK, (int32_t)nBank + 1);
+    CHECK(Stat(p, STATS_GOLDBANK) == 0);
+    Srv::SetStat(p, STATS_GOLDBANK, 77);
+    CHECK(Stat(p, STATS_GOLDBANK) == 77);
+    Srv::SetStat(p, STATS_STRENGTH, -5);
+    CHECK(Stat(p, STATS_STRENGTH) == 0);
+    Srv::SetStat(p, STATS_STRENGTH, 30);
+    CHECK(Stat(p, STATS_STRENGTH) == 30);
     // No unit: nothing happens.
-    Srv::SetStat(nullptr, UNITSTAT_gold, 1);
+    Srv::SetStat(nullptr, STATS_GOLD, 1);
 }
 
 TEST_CASE("unitgame: the trivial server getters return what their asm returns") {

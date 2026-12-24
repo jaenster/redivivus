@@ -86,9 +86,9 @@ D2UIFlagInitStrc gsUIEngineFlagInit2[4] = {
     }
 }; D2_GLOBAL_GUARD(gsUIEngineFlagInit2, "gsUIEngineFlagInit2");
 static uint32_t gbConnectionLost = 0; D2_STATIC_GUARD(gbConnectionLost, "gbConnectionLost");
-D2ArchiveStrc * IMG_popupok_DiscPrompt = 0; D2_GLOBAL_GUARD(IMG_popupok_DiscPrompt, "IMG_popupok_DiscPrompt");
-D2ArchiveStrc * IMG_okcancelbtn = 0; D2_GLOBAL_GUARD(IMG_okcancelbtn, "IMG_okcancelbtn");
-D2ArchiveStrc * IMG_popupok_ConnLost = 0; D2_GLOBAL_GUARD(IMG_popupok_ConnLost, "IMG_popupok_ConnLost");
+ARCHIVEREC * IMG_popupok_DiscPrompt = 0; D2_GLOBAL_GUARD(IMG_popupok_DiscPrompt, "IMG_popupok_DiscPrompt");
+ARCHIVEREC * IMG_okcancelbtn = 0; D2_GLOBAL_GUARD(IMG_okcancelbtn, "IMG_okcancelbtn");
+ARCHIVEREC * IMG_popupok_ConnLost = 0; D2_GLOBAL_GUARD(IMG_popupok_ConnLost, "IMG_popupok_ConnLost");
 static uint32_t gnCharScreenInputState = 0; D2_STATIC_GUARD(gnCharScreenInputState, "gnCharScreenInputState");
 static uint32_t gnCharScreenOkButtonPressed = 0; D2_STATIC_GUARD(gnCharScreenOkButtonPressed, "gnCharScreenOkButtonPressed");
 static uint32_t gnConnectionLostScreenState = 0; D2_STATIC_GUARD(gnConnectionLostScreenState, "gnConnectionLostScreenState");
@@ -107,9 +107,9 @@ void __fastcall LoaderSetScreenResolutionMode(BOOL bConnectionLost) {
 // Loads the popup and OK/cancel button images and the act palette; LoaderFreePopupImages undoes it.
 // 0045fb40 is the out-of-line copy, with no callers; the three popup loops expand it, and the Mac calls it.
 D2_INLINE void __stdcall LoaderLoadPopupImages() {
-    IMG_popupok_DiscPrompt = (D2ArchiveStrc*)Core::Archive::ImageLoadDC6Ex("Data\\Global\\UI\\Bigmenu\\popupok", 0);
-    IMG_popupok_ConnLost = (D2ArchiveStrc*)Core::Archive::ImageLoadDC6Ex("Data\\Global\\UI\\Bigmenu\\popupok", 0);
-    IMG_okcancelbtn = (D2ArchiveStrc*)Core::Archive::ImageLoadDC6Ex("Data\\Global\\UI\\Menu\\okcancelbtn", 0);
+    IMG_popupok_DiscPrompt = (ARCHIVEREC*)Core::Archive::ImageLoadDC6Ex("Data\\Global\\UI\\Bigmenu\\popupok", 0);
+    IMG_popupok_ConnLost = (ARCHIVEREC*)Core::Archive::ImageLoadDC6Ex("Data\\Global\\UI\\Bigmenu\\popupok", 0);
+    IMG_okcancelbtn = (ARCHIVEREC*)Core::Archive::ImageLoadDC6Ex("Data\\Global\\UI\\Menu\\okcancelbtn", 0);
     D2Win::Src::D2WinPalette::LoadActPalette(0);
 }
 
@@ -135,21 +135,21 @@ void __stdcall DrawPopupOk(int32_t bDiscPrompt) {
     }
 
     sGfxData.nDirection = 0;
-    sGfxData.nFrameNumber = 0;
+    sGfxData.dwCel = 0;
     D2gfx::D2GFX::DrawImage(&sGfxData, UI::Inv::gnPanelOffsetX + 0xbc, 0x148 - UI::Inv::gnPanelOffsetY, -1, DRAW_SOLID, nullptr);
-    sGfxData.nFrameNumber = 1;
+    sGfxData.dwCel = 1;
     D2gfx::D2GFX::DrawImage(&sGfxData, UI::Inv::gnPanelOffsetX + 0x1bc, 0x148 - UI::Inv::gnPanelOffsetY, -1, DRAW_SOLID, nullptr);
 }
 
 void __stdcall LoaderCheckForInsertedDiscs() {
     int32_t nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(1);
-    /* Please Insert the Diablo II */ UI::ui::DrawTextCentered(UI::ui::ScreenSizeX / 2 - 132, 190 - UI::Inv::gnPanelOffsetY, UI::Inv::gnPanelOffsetX + 452, D2Lang::StrTable::strtable::GetLocaleString(5168), 0);
+    /* Please Insert the Diablo II */ UI::ui::DrawTextCentered(UI::ui::ScreenSizeX / 2 - 132, 190 - UI::Inv::gnPanelOffsetY, UI::Inv::gnPanelOffsetX + 452, D2Lang::StrTable::strtable::StrGetStringByIndex(5168), 0);
     BOOL bIsExpansion = Fog::D2CheckExpansionGame();
     int32_t nColor_lcl = 0;
     if (bIsExpansion) {
-      UI::ui::DrawTextCentered(UI::ui::ScreenSizeX / 2 - 132, 205 - UI::Inv::gnPanelOffsetY, UI::Inv::gnPanelOffsetX + 452, D2Lang::StrTable::strtable::GetLocaleString(21880), nColor_lcl);
+      UI::ui::DrawTextCentered(UI::ui::ScreenSizeX / 2 - 132, 205 - UI::Inv::gnPanelOffsetY, UI::Inv::gnPanelOffsetX + 452, D2Lang::StrTable::strtable::StrGetStringByIndex(21880), nColor_lcl);
     } else {
-      UI::ui::DrawTextCentered(UI::ui::ScreenSizeX / 2 - 132, 205 - UI::Inv::gnPanelOffsetY, UI::Inv::gnPanelOffsetX + 452, D2Lang::StrTable::strtable::GetLocaleString(5169), nColor_lcl);
+      UI::ui::DrawTextCentered(UI::ui::ScreenSizeX / 2 - 132, 205 - UI::Inv::gnPanelOffsetY, UI::Inv::gnPanelOffsetX + 452, D2Lang::StrTable::strtable::StrGetStringByIndex(5169), nColor_lcl);
     }
 
     D2Win::Src::D2WinFont::SetAndReturnLastFont(nPrevFont);
@@ -159,14 +159,14 @@ void __stdcall DrawOkCancel(int32_t nFrameNumber) {
     D2GfxDataStrc sGfxData;
     memset(&sGfxData, 0, sizeof(sGfxData));
     sGfxData.pDC6 = (DC6*)IMG_okcancelbtn;
-    sGfxData.nFrameNumber = nFrameNumber;
+    sGfxData.dwCel = nFrameNumber;
     sGfxData.nDirection = 0;
     D2gfx::D2GFX::DrawImage(&sGfxData, UI::Inv::gnPanelOffsetX + 0x110, 0x13e - UI::Inv::gnPanelOffsetY, -1, DRAW_SOLID, nullptr);
 }
 
 void __stdcall LoaderDrawInsertDiscMessage() {
     int32_t nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(1);
-    UI::ui::DrawTextCentered(UI::Inv::gnPanelOffsetX + 0x110, 0x136 - UI::Inv::gnPanelOffsetY, UI::Inv::gnPanelOffsetX + 0x170, D2Lang::StrTable::strtable::GetLocaleString(0x13ee), 0);
+    UI::ui::DrawTextCentered(UI::Inv::gnPanelOffsetX + 0x110, 0x136 - UI::Inv::gnPanelOffsetY, UI::Inv::gnPanelOffsetX + 0x170, D2Lang::StrTable::strtable::StrGetStringByIndex(0x13ee), 0);
     D2Win::Src::D2WinFont::SetAndReturnLastFont(nPrevFont);
 }
 
@@ -197,68 +197,68 @@ void __fastcall LoaderDrawInsertDiscScreen(int32_t nUnused) {
 }
 
 // 1.14d mac: 000aab72
-void __stdcall InputCharScreenOkDown(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputCharScreenOkDown(PARAMS * pMsg) {
     if (sUIIsMouseInRect(UI::Inv::gnPanelOffsetX + 0x110, 0x136 - UI::Inv::gnPanelOffsetY, 0x60, 0x20)) {
       gnCharScreenOkButtonPressed = 1;
       gnCharScreenInputState = 1;
-      Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
-      pMsg->bHandled = 1;
-      pMsg->dwResult = 0;
+      Sound::SoundPlaySound(ESOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
+      pMsg->useresult = 1;
+      pMsg->result = 0;
       Storm::SMsgBreakHandlerChain(pMsg);
       return;
     }
 
     GAME::Game::ClearQueuedClicks();
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
 // 1.14d mac: 000aac40
-void __stdcall InputCharScreenOkUp(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputCharScreenOkUp(PARAMS * pMsg) {
     gnCharScreenOkButtonPressed = 0;
     if (gnCharScreenInputState) {
       if (sUIIsMouseInRect(UI::Inv::gnPanelOffsetX + 0x110, 0x136 - UI::Inv::gnPanelOffsetY, 0x60, 0x20)) {
         gbCharScreenOkPressed = 1;
         gnCharScreenInputState = 0;
-        pMsg->bHandled = 1;
-        pMsg->dwResult = 0;
+        pMsg->useresult = 1;
+        pMsg->result = 0;
         Storm::SMsgBreakHandlerChain(pMsg);
         return;
       }
     }
 
     GAME::Game::ClearQueuedClicks();
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
 // 1.14d mac: 000aacac
-void __stdcall InputCharScreenOkForce(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputCharScreenOkForce(PARAMS * pMsg) {
     gbCharScreenOkPressed = 1;
     gnCharScreenInputState = 0;
     GAME::Game::ClearQueuedClicks();
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
 // Escape handler for the char-screen OK dialog: clears gbCharScreenOkPressed.
 // 1.14d mac: 000aace5
-void __stdcall InputCharScreenOkCancel(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputCharScreenOkCancel(PARAMS * pMsg) {
     gbCharScreenOkPressed = 0;
 }
 
 void __stdcall LoaderDrawConnectionLostMessage() {
     int32_t nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(1);
-    UI::ui::DrawTextCentered(UI::ui::ScreenSizeX / 2 - 0x84, 0xbe - UI::Inv::gnPanelOffsetY, UI::Inv::gnPanelOffsetX + 0x1c4, D2Lang::StrTable::strtable::GetLocaleString(0x1430), 0);
+    UI::ui::DrawTextCentered(UI::ui::ScreenSizeX / 2 - 0x84, 0xbe - UI::Inv::gnPanelOffsetY, UI::Inv::gnPanelOffsetX + 0x1c4, D2Lang::StrTable::strtable::StrGetStringByIndex(0x1430), 0);
     uint16_t wStrTableId = 0x1432;
     if (gbConnectionLost) {
       wStrTableId = 0x5578;
     }
 
-    UI::ui::DrawTextCentered(UI::ui::ScreenSizeX / 2 - 0x84, 0xcd - UI::Inv::gnPanelOffsetY, UI::Inv::gnPanelOffsetX + 0x1c4, D2Lang::StrTable::strtable::GetLocaleString(wStrTableId), 0);
+    UI::ui::DrawTextCentered(UI::ui::ScreenSizeX / 2 - 0x84, 0xcd - UI::Inv::gnPanelOffsetY, UI::Inv::gnPanelOffsetX + 0x1c4, D2Lang::StrTable::strtable::StrGetStringByIndex(wStrTableId), 0);
     D2Win::Src::D2WinFont::SetAndReturnLastFont(nPrevFont);
 }
 
@@ -266,17 +266,17 @@ void __stdcall LoaderDrawOkCancelButtons(int32_t nOkFrame, int32_t nCancelFrame)
     D2GfxDataStrc sGfxData;
     memset(&sGfxData, 0, sizeof(sGfxData));
     sGfxData.pDC6 = (DC6*)IMG_okcancelbtn;
-    sGfxData.nFrameNumber = nOkFrame;
+    sGfxData.dwCel = nOkFrame;
     sGfxData.nDirection = 0;
     D2gfx::D2GFX::DrawImage(&sGfxData, UI::Inv::gnPanelOffsetX + 0xce, 0x13e - UI::Inv::gnPanelOffsetY, -1, DRAW_SOLID, nullptr);
-    sGfxData.nFrameNumber = nCancelFrame;
+    sGfxData.dwCel = nCancelFrame;
     D2gfx::D2GFX::DrawImage(&sGfxData, UI::Inv::gnPanelOffsetX + 0x152, 0x13e - UI::Inv::gnPanelOffsetY, -1, DRAW_SOLID, nullptr);
 }
 
 void __stdcall DrawUIOkCancel() {
     int32_t nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(1);
-    UI::ui::DrawTextCentered(UI::Inv::gnPanelOffsetX + 0xce, 0x136 - UI::Inv::gnPanelOffsetY, UI::Inv::gnPanelOffsetX + 0x12e, D2Lang::StrTable::strtable::GetLocaleString(0x13ee), 0);
-    UI::ui::DrawTextCentered(UI::Inv::gnPanelOffsetX + 0x152, 0x136 - UI::Inv::gnPanelOffsetY, UI::Inv::gnPanelOffsetX + 0x1b2, D2Lang::StrTable::strtable::GetLocaleString(0x13ef), 0);
+    UI::ui::DrawTextCentered(UI::Inv::gnPanelOffsetX + 0xce, 0x136 - UI::Inv::gnPanelOffsetY, UI::Inv::gnPanelOffsetX + 0x12e, D2Lang::StrTable::strtable::StrGetStringByIndex(0x13ee), 0);
+    UI::ui::DrawTextCentered(UI::Inv::gnPanelOffsetX + 0x152, 0x136 - UI::Inv::gnPanelOffsetY, UI::Inv::gnPanelOffsetX + 0x1b2, D2Lang::StrTable::strtable::StrGetStringByIndex(0x13ef), 0);
     D2Win::Src::D2WinFont::SetAndReturnLastFont(nPrevFont);
 }
 
@@ -311,13 +311,13 @@ void __fastcall LoaderDrawConnectionLostScreen(int32_t nUnused) {
 }
 
 // 1.14d mac: 000ab09f
-void __stdcall InputCharScreenDualButtonDown(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputCharScreenDualButtonDown(PARAMS * pMsg) {
     if (sUIIsMouseInRect(UI::Inv::gnPanelOffsetX + 0xce, 0x136 - UI::Inv::gnPanelOffsetY, 0x60, 0x20)) {
       gnCharScreenOkButtonPressed = 1;
       gnCharScreenInputState = 1;
-      Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
-      pMsg->bHandled = 1;
-      pMsg->dwResult = 0;
+      Sound::SoundPlaySound(ESOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
+      pMsg->useresult = 1;
+      pMsg->result = 0;
       Storm::SMsgBreakHandlerChain(pMsg);
       return;
     }
@@ -325,21 +325,21 @@ void __stdcall InputCharScreenDualButtonDown(D2UIMouseMsgStrc * pMsg) {
     if (sUIIsMouseInRect(UI::Inv::gnPanelOffsetX + 0x152, 0x136 - UI::Inv::gnPanelOffsetY, 0x60, 0x20)) {
       gnConnectionLostScreenState = 1;
       gnCharScreenInputState = 1;
-      Sound::SoundPlaySound(SOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
-      pMsg->bHandled = 1;
-      pMsg->dwResult = 0;
+      Sound::SoundPlaySound(ESOUND_CURSOR_BUTTON_CLICK, nullptr, 0, 0, 0);
+      pMsg->useresult = 1;
+      pMsg->result = 0;
       Storm::SMsgBreakHandlerChain(pMsg);
       return;
     }
 
     GAME::Game::ClearQueuedClicks();
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
 // 1.14d mac: 000ab157
-void __stdcall InputCharScreenDualButtonUp(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputCharScreenDualButtonUp(PARAMS * pMsg) {
     gnCharScreenOkButtonPressed = 0;
     gnConnectionLostScreenState = 0;
     if (gnCharScreenInputState) {
@@ -353,31 +353,31 @@ void __stdcall InputCharScreenDualButtonUp(D2UIMouseMsgStrc * pMsg) {
         gnCharScreenInputState = 0;
       }
 
-      pMsg->bHandled = 1;
-      pMsg->dwResult = 0;
+      pMsg->useresult = 1;
+      pMsg->result = 0;
       Storm::SMsgBreakHandlerChain(pMsg);
       return;
     }
 
     GAME::Game::ClearQueuedClicks();
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
 // 1.14d mac: 000ab210
-void __stdcall InputCharScreenDualButtonForce(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputCharScreenDualButtonForce(PARAMS * pMsg) {
     gbCharScreenOkButtonConfirmed = 1;
     gnCharScreenInputState = 0;
     GAME::Game::ClearQueuedClicks();
-    pMsg->bHandled = 1;
-    pMsg->dwResult = 0;
+    pMsg->useresult = 1;
+    pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
 }
 
 // Escape handler for the char-screen dual-button dialog: sets gbCharScreenCancelPressed.
 // 1.14d mac: 000ab249
-void __stdcall InputCharScreenDualButtonCancel(D2UIMouseMsgStrc * pMsg) {
+void __stdcall InputCharScreenDualButtonCancel(PARAMS * pMsg) {
     gbCharScreenCancelPressed = 1;
 }
 
@@ -546,53 +546,53 @@ BOOL __stdcall UIShowPopupDialog() {
     return bResult;
 }
 
-void __fastcall SetUnitFlag(D2UnitStrc * pUnit, uint16_t wFlag, BOOL bSet) {
-    if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster)) {
+void __fastcall SetUnitFlag(::UNIT * pUnit, uint16_t wFlag, BOOL bSet) {
+    if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.ptMonsterInfo)) {
       return;
     }
     if (bSet) {
-      pUnit->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.wClientFlags |= wFlag;
+      pUnit->uTypeData.ptMonsterInfo->pAiGeneralOrClientFlags.wClientFlags |= wFlag;
       return;
     }
 
-    pUnit->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.wClientFlags &= ~wFlag;
+    pUnit->uTypeData.ptMonsterInfo->pAiGeneralOrClientFlags.wClientFlags &= ~wFlag;
 }
 
-void __fastcall SetPlayerPendingInteract(D2UnitStrc * pUnit, int bPendingInteract) {
-    if (!(pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer)) {
+void __fastcall SetPlayerPendingInteract(::UNIT * pUnit, int bPendingInteract) {
+    if (!(pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->uTypeData.ptPlrInfo)) {
       return;
     }
 
-    pUnit->pUnitData.pUnitDataPlayer->bHasPendingInteract = bPendingInteract;
+    pUnit->uTypeData.ptPlrInfo->bHasPendingInteract = bPendingInteract;
 }
 
-int __fastcall GetPlayerQueuedSkill(D2UnitStrc * pUnit) {
-    if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer) {
-      return pUnit->pUnitData.pUnitDataPlayer->eQueuedSkillId;
+int __fastcall GetPlayerQueuedSkill(::UNIT * pUnit) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->uTypeData.ptPlrInfo) {
+      return pUnit->uTypeData.ptPlrInfo->eQueuedSkillId;
     }
 
     return 0;
 }
 
-int __fastcall GetPlayerPendingInteract(D2UnitStrc * pUnit) {
-    if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer) {
-      return pUnit->pUnitData.pUnitDataPlayer->bHasPendingInteract;
+int __fastcall GetPlayerPendingInteract(::UNIT * pUnit) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->uTypeData.ptPlrInfo) {
+      return pUnit->uTypeData.ptPlrInfo->bHasPendingInteract;
     }
 
     return 0;
 }
 
-int __fastcall GetPlayerTargetUnitType(D2UnitStrc * pUnit) {
-    if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer) {
-      return pUnit->pUnitData.pUnitDataPlayer->eTargetUnitType;
+int __fastcall GetPlayerTargetUnitType(::UNIT * pUnit) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->uTypeData.ptPlrInfo) {
+      return pUnit->uTypeData.ptPlrInfo->eTargetUnitType;
     }
 
     return 0;
 }
 
-int __fastcall GetPlayerTargetUnitGUID(D2UnitStrc * pUnit) {
-    if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer) {
-      return pUnit->pUnitData.pUnitDataPlayer->nTargetUnitGUID;
+int __fastcall GetPlayerTargetUnitGUID(::UNIT * pUnit) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->uTypeData.ptPlrInfo) {
+      return pUnit->uTypeData.ptPlrInfo->nTargetUnitGUID;
     }
 
     return 0;
@@ -604,23 +604,23 @@ using ::D2Common::Units::GetType;
 void __stdcall PreloadMonsterCofsInAdjacentRooms() {
     BOOL eState;
     uint32_t nCount;
-    D2RoomStrc** pAdjacentRooms;
+    ROOM** pAdjacentRooms;
     uint32_t nRoomCount;
-    D2UnitStrc* pUnit = UNIT::Player::UnitGetControlUnit();
+    ::UNIT* pUnit = UNIT::Player::UnitGetControlUnit();
     if (!pUnit) {
       return;
     }
 
-    D2RoomStrc* pRoom = UNIT::CUnit::GetCurrentRoom();
+    ROOM* pRoom = UNIT::CUnit::GetCurrentRoom();
     if (!pRoom) {
       return;
     }
 
     D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &pAdjacentRooms, (int*)&nRoomCount);
     for (nCount = 0; nCount < nRoomCount; nCount++) {
-      for (pUnit = pAdjacentRooms[nCount]->pUnitList; pUnit; pUnit = pUnit->pRoomNext) {
+      for (pUnit = pAdjacentRooms[nCount]->pUnitList; pUnit; pUnit = pUnit->ptRoomNext) {
         if (GetType(pUnit) == UNIT_MONSTER) {
-          eState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, STATE_dopplezon);
+          eState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_DOPPLEZON);
           if (eState) {
             Gfx::LoadUnitModeCof(pUnit, 0);
           }
@@ -630,14 +630,14 @@ void __stdcall PreloadMonsterCofsInAdjacentRooms() {
 }
 
 // 1.14d mac: 00120ddc
-void __fastcall UpdateUnitLightRadius(D2UnitStrc * pUnit, int32_t nRadiusBonus) {
+void __fastcall UpdateUnitLightRadius(::UNIT * pUnit, int32_t nRadiusBonus) {
     D2MonStats2Txt* pMonStats2;
     uint32_t nLightRadius;
     if (!pUnit) {
       return;
     }
 
-    eD2UnitType eUnitType = UnitGetType(pUnit);
+    UNIT_TYPE eUnitType = UnitGetType(pUnit);
     if (!(eUnitType == UNIT_PLAYER || eUnitType == UNIT_MONSTER)) {
       return;
     }
@@ -666,7 +666,7 @@ void __fastcall UpdateUnitLightRadius(D2UnitStrc * pUnit, int32_t nRadiusBonus) 
     Draw::LightMap::SetRadius(pLightMap, (int)nLightRadius <= 0 ? 0 : nLightRadius);
 }
 
-void __fastcall SetUnitLightColor(D2UnitStrc * pUnit, int32_t dwRGB) {
+void __fastcall SetUnitLightColor(::UNIT * pUnit, int32_t dwRGB) {
     if (!(pUnit && (UnitGetType(pUnit) == UNIT_PLAYER || UnitGetType(pUnit) == UNIT_MONSTER))) {
       return;
     }

@@ -17,6 +17,7 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/Bnclient/BnSend.data.h"
 #include "Source/Bnclient/net_sid.data.h"
+#include "Source/D2Headers/D2OriginalLimits.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -781,21 +782,21 @@ int __fastcall GetStoredReadUserData(int32_t nKeyCount, int32_t nRequestId, char
 }
 
 // 1.14d mac: 00057717
-BOOL __fastcall SendSetEmail(char * szText) {
+BOOL __fastcall SendSetEmail(char * szEmail) {
     uint32_t nStrLen;
     char szEmailBuf[256];
     int32_t nLine;
-    if (!szText) {
+    if (!szEmail) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x55d);
       exit(-1);
     } else {
-      nStrLen = Storm::Source::SSTR::SStrLen(szText);
+      nStrLen = Storm::Source::SSTR::SStrLen(szEmail);
       if (!(nStrLen < 0x100)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x565);
         exit(-1);
       }
 
-      memcpy(szEmailBuf, szText, nStrLen);
+      memcpy(szEmailBuf, szEmail, nStrLen);
       szEmailBuf[nStrLen] = '\0';
       nLine = Send(0x59, szEmailBuf, nStrLen + 1);
       return (uint32_t)(nLine >= 0);
@@ -803,16 +804,16 @@ BOOL __fastcall SendSetEmail(char * szText) {
 }
 
 // 1.14d mac: 00057800
-BOOL __fastcall SendResetPassword(char * szText1, char * szText2) {
+BOOL __fastcall SendResetPassword(char * szAccountName, char * szText2) {
     int32_t nSendResult;
     uint32_t nSize1;
-    uint32_t nSize2;
+    uint32_t emailLen;
     char szPacketBuf[512];
-    if (!szText1) {
+    if (!szAccountName) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x578);
       exit(-1);
     }
-    if (*szText1 == '\0') {
+    if (*szAccountName == '\0') {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x579);
       exit(-1);
     }
@@ -820,34 +821,34 @@ BOOL __fastcall SendResetPassword(char * szText1, char * szText2) {
       return 0;
     }
 
-    nSize1 = Storm::Source::SSTR::SStrLen(szText1);
+    nSize1 = Storm::Source::SSTR::SStrLen(szAccountName);
     nSize1 += 1;
-    if (!(nSize1 <= 0x100)) {
+    if (!(nSize1 <= MAXSTRINGLENGTH)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x581);
       exit(-1);
     }
 
-    memcpy(szPacketBuf, szText1, nSize1);
-    nSize2 = Storm::Source::SSTR::SStrLen(szText2);
-    nSize2 += 1;
-    if (!(nSize2 <= 0x100)) {
+    memcpy(szPacketBuf, szAccountName, nSize1);
+    emailLen = Storm::Source::SSTR::SStrLen(szText2);
+    emailLen += 1;
+    if (!(emailLen <= MAXSTRINGLENGTH)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x588);
       exit(-1);
     }
 
-    memcpy(szPacketBuf + nSize1, szText2, nSize2);
-    nSendResult = Send(0x5a, szPacketBuf, nSize2 + nSize1);
+    memcpy(szPacketBuf + nSize1, szText2, emailLen);
+    nSendResult = Send(0x5a, szPacketBuf, emailLen + nSize1);
     return (uint32_t)(nSendResult >= 0);
 }
 
 // 1.14d mac: 00057996
-BOOL __fastcall SendChangeEmail(char * szText1, char * szText2, char * szNewEmail) {
+BOOL __fastcall SendChangeEmail(char * szAccountName, char * szText2, char * szNewEmail) {
     char szPacketBuf[768];
-    if (!szText1) {
+    if (!szAccountName) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x599);
       exit(-1);
     }
-    if (*szText1 == '\0') {
+    if (*szAccountName == '\0') {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x59a);
       exit(-1);
     }
@@ -855,30 +856,30 @@ BOOL __fastcall SendChangeEmail(char * szText1, char * szText2, char * szNewEmai
       return 0;
     }
 
-    uint32_t nSize1 = Storm::Source::SSTR::SStrLen(szText1) + 1;
-    if (!(nSize1 <= 0x100)) {
+    uint32_t nSize1 = Storm::Source::SSTR::SStrLen(szAccountName) + 1;
+    if (!(nSize1 <= MAXSTRINGLENGTH)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5a4);
       exit(-1);
     }
-    if (nSize1 > 0x100) {
-      nSize1 = 0x100;
+    if (nSize1 > MAXSTRINGLENGTH) {
+      nSize1 = MAXSTRINGLENGTH;
     }
 
-    memcpy(szPacketBuf, szText1, nSize1);
+    memcpy(szPacketBuf, szAccountName, nSize1);
     char* pCursor = szPacketBuf + nSize1;
     uint32_t nSize2 = Storm::Source::SSTR::SStrLen(szText2) + 1;
-    if (!(nSize2 <= 0x100)) {
+    if (!(nSize2 <= MAXSTRINGLENGTH)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5ac);
       exit(-1);
     }
-    if (nSize2 > 0x100) {
-      nSize2 = 0x100;
+    if (nSize2 > MAXSTRINGLENGTH) {
+      nSize2 = MAXSTRINGLENGTH;
     }
 
     memcpy(pCursor, szText2, nSize2);
     pCursor += nSize2;
     uint32_t nSize3 = Storm::Source::SSTR::SStrLen(szNewEmail) + 1;
-    if (!(nSize3 <= 0x100)) {
+    if (!(nSize3 <= MAXSTRINGLENGTH)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5b4);
       exit(-1);
     }
@@ -1022,16 +1023,16 @@ DWORD __stdcall GetDnsResults(void * lpThreadParam) {
     Debug::BnclientDebugTrace3("Scrambled servlist:");
 
     srand(GetTickCount());
-    for (int i = 0; i < nAddrCount - 1; ++i) {
-      const int nSwap = rand() * (nAddrCount - 1 - i) / 0x8000 + i;
-      if (i > nSwap) {
+    for (int swapA = 0; swapA < nAddrCount - 1; ++swapA) {
+      const int swapB = rand() * (nAddrCount - 1 - swapA) / 0x8000 + swapA;
+      if (swapA > swapB) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ad);
         exit(-1);
       }
-      Debug::BnclientDebugTrace3("%d <-> %d SWAP", i, nSwap);
-      const uint32_t dwAddr = ((in_addr*)ppAddrList[i])->s_addr;
-      ((in_addr*)ppAddrList[i])->s_addr = ((in_addr*)ppAddrList[nSwap])->s_addr;
-      ((in_addr*)ppAddrList[nSwap])->s_addr = dwAddr;
+      Debug::BnclientDebugTrace3("%d <-> %d SWAP", swapA, swapB);
+      const uint32_t dwAddr = ((in_addr*)ppAddrList[swapA])->s_addr;
+      ((in_addr*)ppAddrList[swapA])->s_addr = ((in_addr*)ppAddrList[swapB])->s_addr;
+      ((in_addr*)ppAddrList[swapB])->s_addr = dwAddr;
     }
     Debug::BnclientDebugTrace3("");
 
@@ -1105,13 +1106,13 @@ void __fastcall GetBnetIp(char * szText, int32_t nBufferOutputLength) {
 
 // Returns current Battle.net connection state into output parameter. Validates param is non-null.
 // 1.14d mac: 00050e4a
-void __fastcall GetConnectionState(uint32_t * pdwOutState) {
-    if (!pdwOutState) {
+void __fastcall GetConnectionState(uint32_t * pState) {
+    if (!pState) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x280);
       exit(-1);
     }
 
-    *pdwOutState = g_nBNetConnectionState;
+    *pState = g_nBNetConnectionState;
 }
 
 // 1.14d mac: 00050e8d
@@ -1587,7 +1588,7 @@ BOOL __stdcall LogonSequence(char * szServerList) {
     Bnet::WriteLine("searching for the fastest server");
 
     char* pszToken = strtok(szServerList, " ,;");
-    int nCandidateCount = 0;
+    int nServerCount = 0;
     DWORD dwLastTick = GetTickCount() - 5000;
     timeval tvTimeout;
     tvTimeout.tv_sec = 1;
@@ -1603,11 +1604,11 @@ BOOL __stdcall LogonSequence(char * szServerList) {
 
         if (GetTickCount() - dwLastTick >= 5000) {
           dwLastTick = GetTickCount();
-          if (pszToken && *pszToken && nCandidateCount < 32) {
+          if (pszToken && *pszToken && nServerCount < 32) {
             Debug::BnclientDebugTrace3("  Try to connect to %s", pszToken);
             strcpy(pNextCandidate->szHost, pszToken);
             pNextCandidate->pNetData = Fog::Src::Safesock::Create(pNextCandidate->szHost, 6112, (LPTHREAD_START_ROUTINE)BnetReadFunc, nullptr, "Client->BNet", 1);
-            ++nCandidateCount;
+            ++nServerCount;
             ++pNextCandidate;
             pszToken = strtok(nullptr, " ,;");
           }
@@ -1618,7 +1619,7 @@ BOOL __stdcall LogonSequence(char * szServerList) {
         FD_ZERO(&fdWriteSet);
         FD_ZERO(&fdExceptSet);
         int nActive = 0;
-        for (int i = 0; i < nCandidateCount; ++i) {
+        for (int i = 0; i < nServerCount; ++i) {
           if (aCandidates[i].pNetData) {
             SOCKET hSocket = aCandidates[i].pNetData->hSocket;
             BNCLIENT_FD_SET(hSocket, &fdWriteSet);
@@ -1643,14 +1644,14 @@ BOOL __stdcall LogonSequence(char * szServerList) {
         } else if (nResult == SOCKET_ERROR) {
           WSAGetLastError();
         } else {
-          for (int i = 0; i < nCandidateCount; ++i) {
+          for (int i = 0; i < nServerCount; ++i) {
             if (aCandidates[i].pNetData && __WSAFDIsSet(aCandidates[i].pNetData->hSocket, &fdExceptSet)) {
               Fog::Src::Safesock::Free(aCandidates[i].pNetData);
               aCandidates[i].pNetData = nullptr;
             }
           }
 
-          for (int i = 0; i < nCandidateCount; ++i) {
+          for (int i = 0; i < nServerCount; ++i) {
             if (aCandidates[i].pNetData && __WSAFDIsSet(aCandidates[i].pNetData->hSocket, &fdWriteSet)) {
               if (!InterlockedCompareExchangePointer((PVOID*)&g_pBNetSocketData, aCandidates[i].pNetData, 0)) { // steer-ok: winbase.h InterlockedCompareExchangePointer
                 pWinner = aCandidates[i].pNetData;
@@ -1668,7 +1669,7 @@ BOOL __stdcall LogonSequence(char * szServerList) {
       } while (!(pWinner = (D2NetDataStrc*)InterlockedCompareExchangePointer((PVOID*)&g_pBNetSocketData, 0, 0))); // steer-ok: winbase.h InterlockedCompareExchangePointer
     }
 
-    for (int i = 0; i < nCandidateCount; ++i) {
+    for (int i = 0; i < nServerCount; ++i) {
       if (aCandidates[i].pNetData && aCandidates[i].pNetData != pWinner) {
         Fog::Src::Safesock::Free(aCandidates[i].pNetData);
         aCandidates[i].pNetData = nullptr;

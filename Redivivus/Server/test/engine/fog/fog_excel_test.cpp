@@ -113,7 +113,7 @@ TEST_CASE("fog: txt fields parse into the record by type") {
         Field("byte", FIELDTYPE_BYTE, 0, 19, nullptr),
         Field("uint", FIELDTYPE_UINT, 0, 20, nullptr),
         Field("raw", FIELDTYPE_RAW4, 0, 24, nullptr),
-        Field("bool", FIELDTYPE_BOOL, 1, 28, nullptr),
+        Field("bool", EXCEL_TYPE_BYTE_OR, 1, 28, nullptr),
         Field("bit", FIELDTYPE_BIT, 10, 30, nullptr),
         Field("key", FIELDTYPE_KEY_WORD, 0, 32, (void *)KeyToWord),
         Field("linker", FIELDTYPE_LINKER_INT, 0, 36, (void *)Linker),
@@ -180,7 +180,7 @@ TEST_CASE("fog: txt code and name columns build link tables another table looks 
     D2TxtLinkStrc * pRefs2 = Excel::CreateTxtLinkStrc(gszFile, __LINE__);
     REQUIRE(pCodes != nullptr);
     CHECK(pCodes->nRecords == 0);
-    CHECK(pCodes->pTxtLinkSub0x08 == nullptr);
+    CHECK(pCodes->pTbl == nullptr);
 
     D2BinFieldExcelStrc * pTypes = Load("code\tname\r\nax\tAxe\r\nswrd\tSword\r\nbow\tBow\r\n");
     REQUIRE(pTypes != nullptr);
@@ -295,7 +295,7 @@ TEST_CASE("fog: code link table keeps codes sorted and gives back their row") {
     CHECK(Excel::GetClassIdFromName(pLink, Code("mmmn"), 0) == -1);
     // Sorted by the code as a little-endian dword.
     for (int i = 1; i < pLink->nRecords; i++) {
-        CHECK(Code(pLink->pTxtLinkSub0x08[i - 1].szItemCode) < Code(pLink->pTxtLinkSub0x08[i].szItemCode));
+        CHECK(Code(pLink->pTbl[i - 1].szItemCode) < Code(pLink->pTbl[i].szItemCode));
     }
 
     // The code of a row, its blank padding dropped.
@@ -358,7 +358,7 @@ TEST_CASE("fog: name link table folds case and finds each name's index") {
     CHECK(strcmp(Excel::ParseIntField(pLink, -1, 0), "???") == 0);
     CHECK(strcmp(Excel::ParseIntField(nullptr, 0, 0), "???") == 0);
     CHECK(strcmp(Excel::GetRecordField(nullptr, 0), "???") == 0);
-    CHECK(strcmp(Excel::GetRecordField(pLink->pTxtLinkNode, 4), "poison") == 0);
+    CHECK(strcmp(Excel::GetRecordField(pLink->pStrTbl, 4), "poison") == 0);
     Excel::FreeTxtLink(pLink);
 }
 
@@ -368,15 +368,15 @@ TEST_CASE("fog: txt fields without a column get their type's default") {
     D2BinFieldInputStrc aFields[] = {
         Field("raw", FIELDTYPE_RAW4, 0, 0, nullptr),
         // A group of two bools: the first names the count.
-        Field("b1", FIELDTYPE_BOOL, 2, 4, nullptr),
-        Field("b2", FIELDTYPE_BOOL, 1, 5, nullptr),
+        Field("b1", EXCEL_TYPE_BYTE_OR, 2, 4, nullptr),
+        Field("b2", EXCEL_TYPE_BYTE_OR, 1, 5, nullptr),
         // No linker: the cell is read and nothing is written.
         Field("key", FIELDTYPE_KEY_WORD, 0, 6, nullptr),
         Field("lbit", FIELDTYPE_LINKER_BIT, 0, 8, nullptr),
         Field("d_ascii", FIELDTYPE_ASCII, 4, 10, nullptr),
         Field("d_short", FIELDTYPE_SHORT, 0, 12, nullptr),
         Field("d_char", FIELDTYPE_CHAR, 0, 14, nullptr),
-        Field("d_bool", FIELDTYPE_BOOL, 1, 15, nullptr),
+        Field("d_bool", EXCEL_TYPE_BYTE_OR, 1, 15, nullptr),
         Field("d_byte", FIELDTYPE_BYTE, 0, 16, nullptr),
         Field("d_ascii2", FIELDTYPE_ASCII2, 1, 17, nullptr),
         Field("d_uint", FIELDTYPE_UINT, 0, 20, nullptr),

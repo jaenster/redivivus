@@ -11,8 +11,8 @@ namespace {
 
 // A worn-or-carried item in the pack with the asked number of sockets (SetSocketCount clamps to
 // the item's size and items.txt gemsockets).
-D2UnitStrc * SocketedItem(D2UnitStrc * pPlayer, const char * szCode, int nSockets) {
-    D2UnitStrc * pItem = GiveItem(pPlayer, szCode, 0, 0, true);
+UNIT * SocketedItem(UNIT * pPlayer, const char * szCode, int nSockets) {
+    UNIT * pItem = GiveItem(pPlayer, szCode, 0, 0, true);
     if (pItem && nSockets > 0) {
         CItems::SetSocketCount(pItem, nSockets);
     }
@@ -20,8 +20,8 @@ D2UnitStrc * SocketedItem(D2UnitStrc * pPlayer, const char * szCode, int nSocket
 }
 
 // A new socketable on the player's cursor.
-D2UnitStrc * OnCursor(D2UnitStrc * pPlayer, const char * szCode) {
-    D2UnitStrc * pItem = GroundItem(szCode);
+UNIT * OnCursor(UNIT * pPlayer, const char * szCode) {
+    UNIT * pItem = GroundItem(szCode);
     if (pItem && !PickUp(pPlayer, pItem)) {
         FreeGround(pItem);
         return nullptr;
@@ -29,18 +29,18 @@ D2UnitStrc * OnCursor(D2UnitStrc * pPlayer, const char * szCode) {
     return pItem;
 }
 
-bool Socket(D2UnitStrc * pPlayer, D2UnitStrc * pGem, D2UnitStrc * pInto) {
+bool Socket(UNIT * pPlayer, UNIT * pGem, UNIT * pInto) {
     int32_t nResult = 0;
     return IMode::PutItemInItem(Town().pGame, pPlayer, UnitGetId(pGem), UnitGetId(pInto), &nResult, 0, 1, 1, 1) != 0;
 }
 
-int Filled(D2UnitStrc * pItem) {
+int Filled(UNIT * pItem) {
     return pItem->pInventory ? Inv::ItemItemsInItem(pItem->pInventory) : 0;
 }
 
 // Drops a socketable still on the cursor.
-void DropCursor(D2UnitStrc * pPlayer) {
-    D2UnitStrc * pHand = Inv::INVENTORYGetHandItem(InvOf(pPlayer));
+void DropCursor(UNIT * pPlayer) {
+    UNIT * pHand = Inv::INVENTORYGetHandItem(InvOf(pPlayer));
     if (pHand) {
         Inv::SetCursorItem(InvOf(pPlayer), nullptr);
         FreeItem(pHand);
@@ -53,22 +53,22 @@ TEST_CASE("d2game items: gems fill an item's sockets and no more") {
     ITEMS_TEST_REQUIRE_TOWN();
     Hero tHero(0);
     // A long sword is 2x3 and items.txt gives it up to 4 sockets; ask for 2.
-    D2UnitStrc * pSword = SocketedItem(tHero.pPlayer, "lsd", 2);
+    UNIT * pSword = SocketedItem(tHero.pPlayer, "lsd", 2);
     REQUIRE(pSword != nullptr);
     REQUIRE(CItems::GetSocketsCount(pSword) == 2);
     for (int i = 0; i < 2; i++) {
-        D2UnitStrc * pGem = OnCursor(tHero.pPlayer, "gcv");
+        UNIT * pGem = OnCursor(tHero.pPlayer, "gcv");
         REQUIRE(pGem != nullptr);
         REQUIRE(Socket(tHero.pPlayer, pGem, pSword));
-        CHECK(ModeOf(pGem) == eD2ItemAnimMode_ns::InItem);
+        CHECK(ModeOf(pGem) == ITEM_MODE_ITEMINV);
         CHECK(Inv::INVENTORYGetHandItem(InvOf(tHero.pPlayer)) == nullptr);
         CHECK(Filled(pSword) == i + 1);
     }
     // Both sockets full: the third gem stays on the cursor.
-    D2UnitStrc * pThird = OnCursor(tHero.pPlayer, "gcv");
+    UNIT * pThird = OnCursor(tHero.pPlayer, "gcv");
     REQUIRE(pThird != nullptr);
     CHECK_FALSE(Socket(tHero.pPlayer, pThird, pSword));
-    CHECK(ModeOf(pThird) == eD2ItemAnimMode_ns::Cursor);
+    CHECK(ModeOf(pThird) == ITEM_MODE_HAND);
     CHECK(Filled(pSword) == 2);
     DropCursor(tHero.pPlayer);
 }
@@ -76,17 +76,17 @@ TEST_CASE("d2game items: gems fill an item's sockets and no more") {
 TEST_CASE("d2game items: an item without sockets or a non-socketable is refused") {
     ITEMS_TEST_REQUIRE_TOWN();
     Hero tHero(0);
-    D2UnitStrc * pPlain = SocketedItem(tHero.pPlayer, "lsd", 0);
+    UNIT * pPlain = SocketedItem(tHero.pPlayer, "lsd", 0);
     REQUIRE(pPlain != nullptr);
-    D2UnitStrc * pGem = OnCursor(tHero.pPlayer, "gcv");
+    UNIT * pGem = OnCursor(tHero.pPlayer, "gcv");
     REQUIRE(pGem != nullptr);
     CHECK_FALSE(Socket(tHero.pPlayer, pGem, pPlain));
-    CHECK(ModeOf(pGem) == eD2ItemAnimMode_ns::Cursor);
+    CHECK(ModeOf(pGem) == ITEM_MODE_HAND);
     DropCursor(tHero.pPlayer);
     // A potion is not socketable (items.txt gemapplytype / socketable type check).
-    D2UnitStrc * pSocketed = SocketedItem(tHero.pPlayer, "lsd", 2);
+    UNIT * pSocketed = SocketedItem(tHero.pPlayer, "lsd", 2);
     REQUIRE(pSocketed != nullptr);
-    D2UnitStrc * pPotion = OnCursor(tHero.pPlayer, "hp1");
+    UNIT * pPotion = OnCursor(tHero.pPlayer, "hp1");
     REQUIRE(pPotion != nullptr);
     CHECK_FALSE(Socket(tHero.pPlayer, pPotion, pSocketed));
     CHECK(Filled(pSocketed) == 0);
@@ -97,43 +97,43 @@ TEST_CASE("d2game items: a chipped amethyst adds 40 attack rating to a weapon") 
     ITEMS_TEST_REQUIRE_TOWN();
     Hero tHero(0);
     // Arreat Summit gem table: chipped amethyst, weapon +40 to attack rating.
-    D2UnitStrc * pSword = SocketedItem(tHero.pPlayer, "lsd", 1);
+    UNIT * pSword = SocketedItem(tHero.pPlayer, "lsd", 1);
     REQUIRE(pSword != nullptr);
-    const int32_t nBefore = Stat(pSword, UNITSTAT_tohit);
-    D2UnitStrc * pGem = OnCursor(tHero.pPlayer, "gcv");
+    const int32_t nBefore = Stat(pSword, STATS_TOHIT);
+    UNIT * pGem = OnCursor(tHero.pPlayer, "gcv");
     REQUIRE(pGem != nullptr);
     REQUIRE(Socket(tHero.pPlayer, pGem, pSword));
-    CHECK(Stat(pSword, UNITSTAT_tohit) - nBefore == 40);
+    CHECK(Stat(pSword, STATS_TOHIT) - nBefore == 40);
 }
 
 TEST_CASE("d2game items: Tal then Eth in two-socket body armor makes the Stealth runeword") {
     ITEMS_TEST_REQUIRE_TOWN();
     Hero tHero(0);
     // runes.txt Stealth: Tal (r07) + Eth (r05) in body armor, two sockets.
-    D2UnitStrc * pArmor = SocketedItem(tHero.pPlayer, "qui", 2);
+    UNIT * pArmor = SocketedItem(tHero.pPlayer, "qui", 2);
     REQUIRE(pArmor != nullptr);
     REQUIRE(CItems::GetSocketsCount(pArmor) == 2);
-    D2UnitStrc * pTal = OnCursor(tHero.pPlayer, "r07");
+    UNIT * pTal = OnCursor(tHero.pPlayer, "r07");
     REQUIRE(pTal != nullptr);
     REQUIRE(Socket(tHero.pPlayer, pTal, pArmor));
-    CHECK_FALSE(CItems::CheckItemFlag(pArmor, ITEMFLAG_RUNEWORD, __LINE__, (char *)__FILE__));
-    D2UnitStrc * pEth = OnCursor(tHero.pPlayer, "r05");
+    CHECK_FALSE(CItems::ITEMSDataTestFlagsDebug(pArmor, ITEM_FLAG_RUNEWORD, __LINE__, (char *)__FILE__));
+    UNIT * pEth = OnCursor(tHero.pPlayer, "r05");
     REQUIRE(pEth != nullptr);
     REQUIRE(Socket(tHero.pPlayer, pEth, pArmor));
-    CHECK(CItems::CheckItemFlag(pArmor, ITEMFLAG_RUNEWORD, __LINE__, (char *)__FILE__));
+    CHECK(CItems::ITEMSDataTestFlagsDebug(pArmor, ITEM_FLAG_RUNEWORD, __LINE__, (char *)__FILE__));
 }
 
 TEST_CASE("d2game items: runes in the wrong order make no runeword") {
     ITEMS_TEST_REQUIRE_TOWN();
     Hero tHero(0);
-    D2UnitStrc * pArmor = SocketedItem(tHero.pPlayer, "qui", 2);
+    UNIT * pArmor = SocketedItem(tHero.pPlayer, "qui", 2);
     REQUIRE(pArmor != nullptr);
-    D2UnitStrc * pEth = OnCursor(tHero.pPlayer, "r05");
+    UNIT * pEth = OnCursor(tHero.pPlayer, "r05");
     REQUIRE(pEth != nullptr);
     REQUIRE(Socket(tHero.pPlayer, pEth, pArmor));
-    D2UnitStrc * pTal = OnCursor(tHero.pPlayer, "r07");
+    UNIT * pTal = OnCursor(tHero.pPlayer, "r07");
     REQUIRE(pTal != nullptr);
     REQUIRE(Socket(tHero.pPlayer, pTal, pArmor));
     CHECK(Filled(pArmor) == 2);
-    CHECK_FALSE(CItems::CheckItemFlag(pArmor, ITEMFLAG_RUNEWORD, __LINE__, (char *)__FILE__));
+    CHECK_FALSE(CItems::ITEMSDataTestFlagsDebug(pArmor, ITEM_FLAG_RUNEWORD, __LINE__, (char *)__FILE__));
 }

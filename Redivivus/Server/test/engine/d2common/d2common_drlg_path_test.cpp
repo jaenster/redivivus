@@ -7,8 +7,8 @@
 #include "Source/globals/globals.h"
 #include "Source/D2Common/D2Common.h"
 #include "Source/D2Common/D2DynamicPathStrc.h"
-#include "Source/D2Common/D2RoomExStrc.h"
-#include "Source/D2Common/D2RoomStrc.h"
+#include "Source/D2Common/DRLG_ROOM.h"
+#include "Source/D2Common/ROOM.h"
 #include "Source/D2Common/Dungeon/Dungeon.h"
 #include "Source/D2Common/Drlg/D2DrlgTileDataStrc.h"
 #include "Source/D2Common/Drlg/DrlgLogic.h"
@@ -249,10 +249,10 @@ TEST_CASE("d2common: the scaled velocity vector is the unit vector times the sca
 TEST_CASE("d2common: the circular path spirals out from its centre in 77 distinct steps") {
     D2DynamicPathStrc * p = (D2DynamicPathStrc *)calloc(1, sizeof(D2DynamicPathStrc));
     REQUIRE(p != nullptr);
-    p->Coords.tFixed.x = (100 << 16) + 0x8000;
-    p->Coords.tFixed.y = (200 << 16) + 0x8000;
+    p->tGameCoord.tFixed.x = (100 << 16) + 0x8000;
+    p->tGameCoord.tFixed.y = (200 << 16) + 0x8000;
     CHECK(DPath::BuildCircularPathPoints(p, nullptr) == 77);
-    const int nPoints = (int)p->dwPathPoints;
+    const int nPoints = (int)p->nPathLength;
     CHECK(nPoints == 77);
     int nPrevX = 100;
     int nPrevY = 200;
@@ -306,7 +306,7 @@ TEST_CASE("d2common: a plain wall tile is layer 1 and not type 15 and without bi
     namespace DrlgLogic = D2Common::Drlg::DrlgLogic;
     D2DrlgTileDataStrc t;
     memset(&t, 0, sizeof(t));
-    t.nTileType = 3;
+    t.eTileType = 3;
     t.nFlags = 0x4000;
     CHECK(DrlgLogic::IsPlainWallTile(&t) == 1);
     t.nFlags = 0x4000 | 0x400 | 0x8;
@@ -318,7 +318,7 @@ TEST_CASE("d2common: a plain wall tile is layer 1 and not type 15 and without bi
     t.nFlags = 0;
     CHECK(DrlgLogic::IsPlainWallTile(&t) == 0);
     t.nFlags = 0x4000;
-    t.nTileType = 0xf;
+    t.eTileType = 0xf;
     CHECK(DrlgLogic::IsPlainWallTile(&t) == 0);
 }
 
@@ -341,16 +341,16 @@ TEST_CASE("d2common: world subtile bounds of a room are its tile rect times five
 TEST_CASE("d2common: a room's shape against itself reads its zero width or height") {
     // DrlgRoomGetRoomShape compares the room's tile rect with itself: 1 when it has no width,
     // 3 when it has no height, 4 otherwise.
-    D2RoomStrc tRoom;
+    ROOM tRoom;
     memset(&tRoom, 0, sizeof(tRoom));
-    tRoom.sCoords.sTileRect.left = 40;
-    tRoom.sCoords.sTileRect.top = 60;
-    tRoom.sCoords.sTileRect.right = 8;
-    tRoom.sCoords.sTileRect.bottom = 8;
+    tRoom.tCoords.sTileRect.left = 40;
+    tRoom.tCoords.sTileRect.top = 60;
+    tRoom.tCoords.sTileRect.right = 8;
+    tRoom.tCoords.sTileRect.bottom = 8;
     CHECK(D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomShape(&tRoom, 0) == 4);
-    tRoom.sCoords.sTileRect.right = 0;
+    tRoom.tCoords.sTileRect.right = 0;
     CHECK(D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomShape(&tRoom, 0) == 1);
-    tRoom.sCoords.sTileRect.right = 8;
-    tRoom.sCoords.sTileRect.bottom = 0;
+    tRoom.tCoords.sTileRect.right = 8;
+    tRoom.tCoords.sTileRect.bottom = 0;
     CHECK(D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomShape(&tRoom, 1) == 3);
 }

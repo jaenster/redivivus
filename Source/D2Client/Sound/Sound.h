@@ -16,11 +16,11 @@
 
 // Forward declarations
 struct D2EscMenuItemStrc;
-struct D2MPQFileStrc;
-struct D2UIMouseMsgStrc;
-struct D2UnitStrc;
+struct FILEREC;
+struct PARAMS;
+struct UNIT;
 struct IDirectSoundBuffer;
-typedef uint32_t eD2Sounds;
+typedef uint32_t ESOUND;
 #ifndef RECON_FPTD_DS3DB_SetMaxDistance
 #define RECON_FPTD_DS3DB_SetMaxDistance
 typedef HRESULT (__stdcall *DS3DB_SetMaxDistance)(void * This, float flMaxDistance, DWORD dwApply);
@@ -55,7 +55,7 @@ typedef HRESULT (__stdcall *KSPS_Set)(void * This, void * rguidPropSet, ULONG ul
 #endif
 
 struct D2SoundSmpStrc;
-struct D2SoundChannelStrc;
+struct TSOUNDINST;
 struct D2SoundListNodeStrc;
 struct IDirectSound3DBuffer;
 struct IKsPropertySet;
@@ -71,31 +71,31 @@ struct D2SoundPositionStrc {
     /* 0x08 */ float fZ;
 };
 #endif // D2_DEFINED_D2SoundPositionStrc
-#ifndef D2_DEFINED_D2ClientSoundChannelStrc
-#define D2_DEFINED_D2ClientSoundChannelStrc
-struct D2ClientSoundChannelStrc {
+#ifndef D2_DEFINED_TSOUNDCHANNEL
+#define D2_DEFINED_TSOUNDCHANNEL
+struct TSOUNDCHANNEL {
     /* 0x00 */ struct D2SoundSmpStrc * pSoundSmp; // sample instance
     /* 0x04 */ int32_t nChannelType; // 0/1/2/6 speaker-config channel type
-    /* 0x08 */ struct D2SoundChannelStrc * pActiveSound; // active sound request; +4 sound id, +0x2c/+0x30 state, +0x34 priority, +0x41 stream progress
+    /* 0x08 */ struct TSOUNDINST * ptInst; // active sound request; +4 sound id, +0x2c/+0x30 state, +0x34 priority, +0x41 stream progress
     /* 0x0C */ struct D2SoundPositionStrc sLastPosition; // position the mix was last computed for
     /* 0x18 */ int32_t nLastVolume;
     /* 0x1C */ float dwLastEaxObstruction;
 };
 
-#endif // D2_DEFINED_D2ClientSoundChannelStrc
+#endif // D2_DEFINED_TSOUNDCHANNEL
 #ifndef D2_DEFINED_D2SoundChannelNodeStrc
 #define D2_DEFINED_D2SoundChannelNodeStrc
 struct D2SoundChannelNodeStrc {
-    /* 0x00 */ struct D2SoundChannelStrc * pChannel; // the channel record this node holds
+    /* 0x00 */ struct TSOUNDINST * pChannel; // the channel record this node holds
     /* 0x04 */ struct D2SoundChannelNodeStrc * pNext; // next node in the active-channel list
 };
 
 #endif // D2_DEFINED_D2SoundChannelNodeStrc
-#ifndef D2_DEFINED_D2SoundChannelStrc
-#define D2_DEFINED_D2SoundChannelStrc
-D2_PACKED_BEGIN struct __attribute__((packed)) D2SoundChannelStrc {
+#ifndef D2_DEFINED_TSOUNDINST
+#define D2_DEFINED_TSOUNDINST
+D2_PACKED_BEGIN struct __attribute__((packed)) TSOUNDINST {
     /* 0x00 */ int * pListNode; // linked-list node ptr (dereferenced as *pChannel = channel data)
-    /* 0x04 */ int nSoundId; // eD2Sounds id
+    /* 0x04 */ int nSoundId; // ESOUND id
     /* 0x08 */ int nChannelHandle; // sound system channel handle
     /* 0x0C */ struct D2SoundPositionStrc sPosition; // 3D position
     /* 0x18 */ float fPanResult; // calculated pan/hypotenuse
@@ -103,7 +103,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SoundChannelStrc {
     /* 0x20 */ float fUnitDistance; // unit distance (pChannel[8])
     /* 0x24 */ int nParam; // extra param (pChannel[9])
     /* 0x28 */ struct D2SoundListNodeStrc * pUnitList; // ptr to global3 timing struct (checked non-null + [4]!=0)
-    /* 0x2C */ struct D2ClientSoundChannelStrc * pClientChannel; // unknown
+    /* 0x2C */ struct TSOUNDCHANNEL * hChannel; // unknown
     /* 0x30 */ int nPlayMode; // 1=streaming
     /* 0x34 */ uint32_t nScheduledTime; // global3+delay scheduled start time (pChannel[0xd])
     /* 0x38 */ int nVolume; // volume (pChannel[0xe])
@@ -117,7 +117,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SoundChannelStrc {
     /* 0x55 */ uint32_t nFadeEndTime; // global3+fadeOutMs target end time (pMatchChannelData+0x55)
 }; D2_PACKED_END
 
-#endif // D2_DEFINED_D2SoundChannelStrc
+#endif // D2_DEFINED_TSOUNDINST
 #ifndef D2_DEFINED_D2SoundEnvironTxt
 #define D2_DEFINED_D2SoundEnvironTxt
 struct D2SoundEnvironTxt {
@@ -157,14 +157,14 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SoundListNodeStrc {
 #ifndef D2_DEFINED_D2SoundSmpStrc
 #define D2_DEFINED_D2SoundSmpStrc
 struct D2SoundSmpStrc {
-    /* 0x00 */ struct IDirectSoundBuffer * pDSBuffer; // IDirectSoundBuffer
+    /* 0x00 */ struct IDirectSoundBuffer * ptSoundBuffer; // IDirectSoundBuffer
     /* 0x04 */ uint32_t nBufSize; // total DirectSound buffer size in bytes
     /* 0x08 */ uint32_t nHalfBufSize; // half buffer size
 #if !(!defined(_WIN32) && D2_MAC_CARBON)  // the 1.14d Mac sample has no 3D buffer and no EAX set: 0x58 bytes, pPcmData at +0x0C
     /* 0x0C */ struct IDirectSound3DBuffer * pDS3DBuffer; // IDirectSound3DBuffer (stereo only)
     /* 0x10 */ struct IKsPropertySet * pEaxInterface; // IKsPropertySet (EAX), QI'd from pDS3DBuffer
 #endif
-    /* 0x14 */ uint8_t * pPcmData; // pointer to PCM source data
+    /* 0x14 */ uint8_t * pbRawData; // pointer to PCM source data
     /* 0x18 */ uint32_t nPcmSize; // PCM data size in bytes
     /* 0x1C */ int32_t bIsPlaying; // non-zero if buffer is currently playing
     /* 0x20 */ uint32_t field_08; // unknown
@@ -176,8 +176,8 @@ struct D2SoundSmpStrc {
     /* 0x38 */ int32_t nVolume; // current volume level
     /* 0x3C */ float fEaxObstruction; // EAX obstruction level (float). SetEaxObstruction stores fParam here and, at EAX quality 2, sets gEAXPropertyGuid_Obstruction with (1.0-fParam) clamped 0..1; SetVolume attenuates by (1 - this)
     /* 0x40 */ int bLooping; // was pDS3DBufferAlt; never called through - zeroed by D2SoundSmpReset, gates write-pos wraparound in WriteToBuffer
-    /* 0x44 */ uint32_t nMinBufSize; // minimum buffer size threshold
-    /* 0x48 */ struct D2MPQFileStrc * pStreamFile; // SFile async-stream handle; SFILE_CancelAsyncRequestsForHandle/CloseFileWrapper/GetStreamInfo
+    /* 0x44 */ uint32_t dwLoopBlockStart; // minimum buffer size threshold
+    /* 0x48 */ struct FILEREC * hStreamFile; // SFile async-stream handle; SFILE_CancelAsyncRequestsForHandle/CloseFileWrapper/GetStreamInfo
     /* 0x4C */ uint32_t bFadeActive; // size 0x60 established by memset(this,0,0x60) in sReleaseInterfaces
     /* 0x50 */ int32_t nFadeStartVolume; // size 0x60 established by memset(this,0,0x60) in sReleaseInterfaces
     /* 0x54 */ int32_t nFadeTargetVolume; // size 0x60 established by memset(this,0,0x60) in sReleaseInterfaces
@@ -245,28 +245,28 @@ namespace D2Client::Sound {
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
 BOOL __stdcall IsDirectSoundAvailableFor3DSoundItem();
-void __fastcall ToggleSoundMixerBinaryFor3DSoundItem(struct D2EscMenuItemStrc * pItem, struct D2UIMouseMsgStrc * pMsg);
+void __fastcall ToggleSoundMixerBinaryFor3DSoundItem(struct D2EscMenuItemStrc * pItem, struct PARAMS * pMsg);
 int32_t __fastcall ToggleSoundMixerBinary();
 BOOL __stdcall IsEaxAvailableForEaxItem();
-void __fastcall CycleSoundMixerModeForEaxItem(struct D2EscMenuItemStrc * pItem, struct D2UIMouseMsgStrc * pMsg);
+void __fastcall CycleSoundMixerModeForEaxItem(struct D2EscMenuItemStrc * pItem, struct PARAMS * pMsg);
 int32_t __fastcall CycleSoundMixerMode();
 float __stdcall CalcAngle1(float fParam1, float fParam2);
 float __stdcall CalcAngle2(float fParam1, float fParam2);
 float __stdcall CalcPanning(float fParam1, float fParam2, float fParam3);
-struct D2SoundChannelStrc * __stdcall GetChannelArray();
-struct D2SoundChannelStrc * __fastcall FindChannelByHandle(int nChannelHandle);
+struct TSOUNDINST * __stdcall GetChannelArray();
+struct TSOUNDINST * __fastcall FindChannelByHandle(int nChannelHandle);
 int __fastcall IsChannelHandleActive(int nChannelHandle);
 uint32_t __fastcall GetSoundId(int32_t nChannelHandle);
 int __fastcall GetSoundByIndex(int32_t nChannelHandle);
 int __fastcall StopSound(int32_t nSoundId);
 int32_t __fastcall IsChannelPlaying(int32_t nSoundGroup);
-struct D2SoundChannelStrc * __stdcall SetChannelProperties(int32_t nSoundGroup, intptr_t pListKey, struct D2SoundChannelStrc * nExcludeChannel);
-struct D2SoundChannelStrc * __thiscall CalcDistance(int32_t pThis, struct D2SoundChannelStrc * nExcludeChannel);
+struct TSOUNDINST * __stdcall SetChannelProperties(int32_t nSoundGroup, intptr_t pListKey, struct TSOUNDINST * nExcludeChannel);
+struct TSOUNDINST * __thiscall CalcDistance(int32_t pThis, struct TSOUNDINST * nExcludeChannel);
 void __fastcall PlayEnvironmentSound(int32_t nSoundId, int32_t nPosX, int32_t nPosY, int32_t nPosZ);
-int __fastcall SoundPlaySound(eD2Sounds nSoundId, struct D2UnitStrc * pUnit, int32_t nDelay, int32_t nVolume, int32_t nParam);
+int __fastcall SoundPlaySound(ESOUND nSoundId, struct UNIT * pUnit, int32_t nDelay, int32_t nVolume, int32_t nParam);
 int __fastcall SetMasterVolume(int32_t nSoundId);
 void __fastcall SetChannelPriority(int32_t nSoundId, int32_t nPriority);
-void __fastcall PlayItemSound(struct D2SoundChannelStrc * nChannelData, int pItemData, int32_t nStartTick, int32_t nDuration);
+void __fastcall PlayItemSound(struct TSOUNDINST * nChannelData, int pItemData, int32_t nStartTick, int32_t nDuration);
 int __fastcall GetSoundChannel(int32_t nSoundId);
 int __stdcall IsMusicPlaying();
 BOOL __stdcall GetAmbientMusicState();
@@ -275,12 +275,12 @@ void __fastcall SetChannelPriorityByHandle(int nChannelHandle, uint8_t nPriority
 void __stdcall PauseAll();
 void __stdcall ResumeAll();
 uint32_t __fastcall GetCurrentMusic(int32_t nSoundId);
-BOOL __fastcall IsChannelAvailable(struct D2SoundChannelStrc * pChanA, struct D2SoundChannelStrc * pChanB, int32_t bComparePan, int32_t bCompareTime);
-uint32_t __fastcall FindChannelForSound(struct D2UnitStrc * pUnit);
+BOOL __fastcall IsChannelAvailable(struct TSOUNDINST * pChanA, struct TSOUNDINST * pChanB, int32_t bComparePan, int32_t bCompareTime);
+uint32_t __fastcall FindChannelForSound(struct UNIT * pUnit);
 void PlayRandomSound();
-void __fastcall StopChannelGracefully(int32_t nSoundId, int32_t nFadeTarget, int32_t nFadeDelay, uint32_t nFadeDuration);
+void __fastcall StopChannelGracefully(int32_t nSoundId, int32_t nFadeTarget, int32_t dwFadeBeginDelay, uint32_t nFadeDuration);
 void __fastcall UpdateAllChannels(uint32_t nFrameTime);
-void __fastcall StopUnitSoundByIndex(int32_t nChannelHandle, struct D2UnitStrc * pUnit, int32_t bForceStop);
+void __fastcall StopUnitSoundByIndex(int32_t nChannelHandle, struct UNIT * pUnit, int32_t bForceStop);
 void __fastcall StopById(int32_t nChannelHandle);
 void __fastcall FadeOutMusic(int32_t nSoundId);
 void __stdcall StopMusic();

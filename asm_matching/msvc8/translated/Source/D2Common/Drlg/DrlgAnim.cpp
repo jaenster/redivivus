@@ -2,10 +2,10 @@
 
 #include "Source/D2Common/Drlg/DrlgAnim.h"
 #include "Source/D2CMP/D2CMP.h"
-#include "Source/D2Common/D2RoomExStrc.h"
+#include "Source/D2Common/DRLG_ROOM.h"
 #include "Source/D2Common/D2TileLibraryEntryStrc.h"
 #include "Source/D2Common/Drlg/D2DrlgGridStrc.h"
-#include "Source/D2Common/Drlg/D2DrlgLevelStrc.h"
+#include "Source/D2Common/Drlg/DRLG_LEVEL.h"
 #include "Source/D2Common/Drlg/D2DrlgTileDataStrc.h"
 #include "Source/D2Common/Drlg/D2DrlgTileGridStrc.h"
 #include "Source/D2Common/Drlg/DrlgGrid.h"
@@ -13,6 +13,7 @@
 #include "Source/Fog/Fog.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/Drlg/D2DrlgStrc.h"
+#include "Source/D2Headers/D2OriginalModes.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -76,11 +77,11 @@ namespace D2Common { namespace Drlg { namespace DrlgAnim {
 
 // Scans every cell in the room's grid, looks up the tile in all tile projects, and for any tile whose library flags include bit 0x100 (animated) adds (matchCount-1) to the floor, wall, or roof animated tile counters in pRoomTiles and sets the animated-room flag 0x8000000 on pRoomEx.
 // 1.14d mac: 0014d783
-void __fastcall CountAnimTilesFromGrid(D2RoomExStrc * pRoomEx, D2DrlgGridStrc * pGrid, D2DrlgGridStrc * pOrientGrid, int32_t pUnused, int nKillEdgeX, int nKillEdgeY) {
+void __fastcall CountAnimTilesFromGrid(DRLG_ROOM * pRoomEx, D2DrlgGridStrc * pGrid, D2DrlgGridStrc * pOrientGrid, int32_t pUnused, int nKillEdgeX, int nKillEdgeY) {
     D2TileLibraryEntryStrc* aTileResults[40];
     int nWidth = (uint32_t)!nKillEdgeX + pRoomEx->sCoords.WorldSize.x;
     int nHeight = (uint32_t)!nKillEdgeY + pRoomEx->sCoords.WorldSize.y;
-    D2DrlgRoomTilesStrc* pRoomTiles = &pRoomEx->pRoomTiles->sRoomTiles;
+    D2DrlgRoomTilesStrc* pRoomTiles = &pRoomEx->ptDrlgTiles->sRoomTiles;
     for (int nY = 0; nY < nHeight; nY++) {
       for (int nX = 0; nX < nWidth; nX++) {
         uint32_t nGridFlags = DrlgGrid::GetGridFlags(pGrid, nX, nY);
@@ -106,20 +107,20 @@ void __fastcall CountAnimTilesFromGrid(D2RoomExStrc * pRoomEx, D2DrlgGridStrc * 
               pRoomTiles->nRoofTilesCount += nMatchCount - 1;
             }
 
-            pRoomEx->eRoomExFlags |= 0x8000000;
+            pRoomEx->dwFlags |= 0x8000000;
           }
         }
       }
     }
 }
 
-static void sAnimateTile(D2RoomExStrc * pRoomEx) {
+static void sAnimateTile(DRLG_ROOM * pRoomEx) {
     D2DrlgAnimTileGridStrc* pAnimTile;
-    if (!(pRoomEx->eRoomExFlags & 0x8000000U && pRoomEx->pRoomTiles)) {
+    if (!(pRoomEx->dwFlags & 0x8000000U && pRoomEx->ptDrlgTiles)) {
       return;
     }
 
-    for (pAnimTile = pRoomEx->pRoomTiles->pAnimTiles; pAnimTile; pAnimTile = pAnimTile->pNext) {
+    for (pAnimTile = pRoomEx->ptDrlgTiles->pAnimTiles; pAnimTile; pAnimTile = pAnimTile->pNext) {
       int nFrameIndex;
       nFrameIndex = pAnimTile->nCurrentFrame >> 8;
       if (pAnimTile->ppTileData[nFrameIndex]) {
@@ -136,10 +137,10 @@ static void sAnimateTile(D2RoomExStrc * pRoomEx) {
 }
 
 // 1.14d mac: 0014d937 D2Common::Drlg::DrlgAnim::AnimateTiles
-void __fastcall AnimateTiles(D2RoomExStrc * pRoomEx) {
+void __fastcall AnimateTiles(DRLG_ROOM * pRoomEx) {
     int nIndex;
     for (nIndex = 0; nIndex < pRoomEx->nDrlgRoomsExNearCount; nIndex++) {
-      sAnimateTile(pRoomEx->ppDrlgRoomsExNear[nIndex]);
+      sAnimateTile(pRoomEx->pptVisibleRooms[nIndex]);
     }
 }
 
@@ -148,8 +149,8 @@ void __fastcall AnimateTiles(D2RoomExStrc * pRoomEx) {
 // 1.14d mac: 0014da2a
 // codegen-chosen: file-local with the room first so VC8 picks the
 // original's registers (grids in ecx, room in edx); the last parameter is unused.
-static void __fastcall AllocAnimatedTiles(D2RoomExStrc * pRoomEx, int nFrameStep, D2DrlgTileDataStrc * pTiles, int nTileCount, D2DrlgGridStrc * pGrids, int nUnused) {
-    D2PoolManagerStrc* pMemory = pRoomEx->pLevel->pDrlg->pMemoryPool;
+static void __fastcall AllocAnimatedTiles(DRLG_ROOM * pRoomEx, int nFrameStep, D2DrlgTileDataStrc * pTiles, int nTileCount, D2DrlgGridStrc * pGrids, int nUnused) {
+    D2PoolManagerStrc* pMemory = pRoomEx->ptDrlgLevel->ptDrlg->pMemoryPool;
     if (!pTiles) {
       return;
     }
@@ -174,7 +175,7 @@ static void __fastcall AllocAnimatedTiles(D2RoomExStrc * pRoomEx, int nFrameStep
           nSequence = 0;
         }
 
-        const uint32_t nFrames = D2CMP::DUNGEON::Dungeon::TileProjectFindTilesInAllProjects(pRoomEx->apTiles, pTile->nTileType, nStyle, nSequence, aTileResults, 40);
+        const uint32_t nFrames = D2CMP::DUNGEON::Dungeon::TileProjectFindTilesInAllProjects(pRoomEx->apTiles, pTile->eTileType, nStyle, nSequence, aTileResults, 40);
         D2DrlgAnimTileGridStrc* pAnimTileGrid = D2_NEW_POOL_AT(pMemory, D2DrlgAnimTileGridStrc, ".\\DRLG\\DrlgAnim.cpp", 0x9b);
         memset(pAnimTileGrid, 0, sizeof(D2DrlgAnimTileGridStrc));
         pAnimTileGrid->nFrames = nFrames;
@@ -182,8 +183,8 @@ static void __fastcall AllocAnimatedTiles(D2RoomExStrc * pRoomEx, int nFrameStep
         pAnimTileGrid->ppTileData = (D2DrlgTileDataStrc**)D2_ALLOC_POOL_AT(pMemory, nFrames * sizeof(D2DrlgTileDataStrc*), ".\\DRLG\\DrlgAnim.cpp", 0xa1);
         memset(pAnimTileGrid->ppTileData, 0, nFrames * sizeof(D2DrlgTileDataStrc*));
         pAnimTileGrid->nFrameStep = nFrameStep;
-        pAnimTileGrid->pNext = pRoomEx->pRoomTiles->pAnimTiles;
-        pRoomEx->pRoomTiles->pAnimTiles = pAnimTileGrid;
+        pAnimTileGrid->pNext = pRoomEx->ptDrlgTiles->pAnimTiles;
+        pRoomEx->ptDrlgTiles->pAnimTiles = pAnimTileGrid;
 
         uint32_t nEntryIndex;
         for (nEntryIndex = 0; nEntryIndex < nFrames; ++nEntryIndex) {
@@ -219,9 +220,9 @@ static void __fastcall AllocAnimatedTiles(D2RoomExStrc * pRoomEx, int nFrameStep
           }
 
           D2DrlgTileDataStrc* pTileCreated;
-          if (pTile->nTileType) {
-            if (pTile->nTileType != 0xd) {
-              pTileCreated = RoomTile::CreateWallTileData(pRoomEx, nullptr, nWorldPosX, nWorldPosY, nCellGridFlags, aTileResults[nEntry], pTile->nTileType);
+          if (pTile->eTileType) {
+            if (pTile->eTileType != TILETYPE_SHADOW) {
+              pTileCreated = RoomTile::CreateWallTileData(pRoomEx, nullptr, nWorldPosX, nWorldPosY, nCellGridFlags, aTileResults[nEntry], pTile->eTileType);
             } else {
               pTileCreated = RoomTile::CreateShadowTileData(pRoomEx, nullptr, nWorldPosX, nWorldPosY, nCellGridFlags, aTileResults[nEntry]);
             }
@@ -238,8 +239,8 @@ static void __fastcall AllocAnimatedTiles(D2RoomExStrc * pRoomEx, int nFrameStep
 
 // Wrapper calling AllocAnimatedTiles for wall/floor/shadow.
 // 1.14d mac: 0014d9b9
-void __fastcall AllocAnimTiles(D2RoomExStrc * pRoomEx, int nFrameStep, D2DrlgGridStrc * pWallGrids, int nUnused1, D2DrlgGridStrc * pFloorGrids, int nUnused2, D2DrlgGridStrc * pRoofGrids) {
-    D2DrlgTileGridStrc* pTileGrid = pRoomEx->pRoomTiles;
+void __fastcall AllocAnimTiles(DRLG_ROOM * pRoomEx, int nFrameStep, D2DrlgGridStrc * pWallGrids, int nUnused1, D2DrlgGridStrc * pFloorGrids, int nUnused2, D2DrlgGridStrc * pRoofGrids) {
+    D2DrlgTileGridStrc* pTileGrid = pRoomEx->ptDrlgTiles;
     AllocAnimatedTiles(pRoomEx, nFrameStep, pTileGrid->sRoomTiles.pWallTiles, pTileGrid->nWalls, pWallGrids, nUnused1);
     AllocAnimatedTiles(pRoomEx, nFrameStep, pTileGrid->sRoomTiles.pFloorTiles, pTileGrid->nFloors, pFloorGrids, nUnused2);
     AllocAnimatedTiles(pRoomEx, nFrameStep, pTileGrid->sRoomTiles.pRoofTiles, pTileGrid->nShadows, pRoofGrids, 1);

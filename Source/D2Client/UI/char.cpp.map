@@ -65,7 +65,7 @@
       "usedTypes": [
         "D2InventoryStrc",
         "D2StatStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2ItemTypes",
         "int32_t",
         "uint32_t"
@@ -106,7 +106,7 @@
       ],
       "usedTypes": [
         "D2MonStatsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "WCHAR",
         "int32_t"
       ],
@@ -140,7 +140,7 @@
         "CharAddClassToHitFactor"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "57cb442e",
@@ -183,7 +183,7 @@
       "usedTypes": [
         "D2MonStatsInitStrc",
         "D2MonStatsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -224,7 +224,7 @@
       "usedTypes": [
         "D2MonStatsInitStrc",
         "D2MonStatsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t",
         "uint8_t"
@@ -281,7 +281,7 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc"
+        "PARAMS"
       ],
       "dh": "ecf144f3",
       "paramStorage": [
@@ -311,8 +311,8 @@
         "sInputHighResLeftPanelClick"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
-        "D2UnitStrc",
+        "PARAMS",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -347,8 +347,8 @@
         "SMsgBreakHandlerChain"
       ],
       "usedTypes": [
-        "D2UIMouseMsgStrc",
-        "D2UnitStrc",
+        "PARAMS",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -535,7 +535,7 @@
       "usedTypes": [
         "D2DifficultyLevelsTxt",
         "D2GfxDataStrc",
-        "D2UnitStrc",
+        "UNIT",
         "DRAW_UI_StatWindow_I_Slotm",
         "WCHAR",
         "eD2UnitStat",

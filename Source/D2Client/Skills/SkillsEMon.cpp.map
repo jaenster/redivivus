@@ -18,15 +18,15 @@
         "GetCltMissileByAuraLevel",
         "GetCooordinates",
         "memset",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "CreateMissile",
         "SetTargetX",
         "SetTargetY"
       ],
       "usedTypes": [
         "D2SkillArgStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "eMissilesId",
         "int32_t"
@@ -59,9 +59,9 @@
       "namespace": "D2Client::SKILLS::SkillsEMon",
       "calledFunctions": [
         "CltDoFuncEMonFallingMissileWithZ",
-        "GetConfirmedTargetUnit",
-        "GetYPosFromDynamicPathUnit",
-        "GetXPosFromDynamicPathUnit",
+        "UnitGetEnemy",
+        "UnitGetGameY",
+        "UnitGetGameX",
         "SetSP1",
         "FaceTarget",
         "GetCooordinates",
@@ -84,7 +84,7 @@
         "D2SeedStrc",
         "D2SkillArgStrc",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "eMissilesId",
         "int16_t",
@@ -131,7 +131,7 @@
       ],
       "usedTypes": [
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "eMissilesId",
         "int32_t"
@@ -170,7 +170,7 @@
       ],
       "usedTypes": [
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "eMissilesId",
         "int16_t",
@@ -216,7 +216,7 @@
       "usedTypes": [
         "D2MissilesTxt",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "eMissilesId",
         "int32_t",
@@ -250,12 +250,12 @@
       "namespace": "D2Client::SKILLS::SkillsEMon",
       "calledFunctions": [
         "CltStFuncSpawnCltMissileAtSelf",
-        "GetYPosFromDynamicPathUnit",
-        "GetXPosFromDynamicPathUnit",
+        "UnitGetGameY",
+        "UnitGetGameX",
         "CastAttack"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "eMissilesId",
         "int32_t"
@@ -288,12 +288,12 @@
       "namespace": "D2Client::SKILLS::SkillsEMon",
       "calledFunctions": [
         "CltDoFuncEMonCastAttackMissileB",
-        "GetYPosFromDynamicPathUnit",
-        "GetXPosFromDynamicPathUnit",
+        "UnitGetGameY",
+        "UnitGetGameX",
         "CastAttack"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "eMissilesId",
         "int32_t"
@@ -327,13 +327,13 @@
       "calledFunctions": [
         "CltDoFuncEMonOffsetParticleMissile",
         "CastAttackWithDistanceCheck",
-        "GetConfirmedTargetUnit",
+        "UnitGetEnemy",
         "AllocParticle",
         "GetUnitSpriteOffset",
         "SetPosVectorShifted"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "eMissilesId",
         "int32_t"
@@ -372,7 +372,7 @@
       ],
       "usedTypes": [
         "D2SkillArgStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "eMissilesId",
         "int32_t",
@@ -424,9 +424,9 @@
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "eMissilesId",
         "int32_t",
         "uint8_t"
@@ -473,7 +473,7 @@
       ],
       "usedTypes": [
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "eMissilesId",
         "int32_t"
@@ -509,7 +509,7 @@
         "SetShake"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "int32_t"
       ],
@@ -543,8 +543,8 @@
         "CltDoFuncEMonDelayedLineMissileChain",
         "GetCooordinates",
         "GetDistanceToXY",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "CastAttack",
         "GetDirection",
         "SetNewDirection",
@@ -559,7 +559,7 @@
       "usedTypes": [
         "D2MissilesTxt",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "eMissilesId",
         "int32_t",
@@ -595,7 +595,7 @@
         "CltStFuncSetTimedDurationAndInfernoState",
         "GetCurrentSkill",
         "D2GetSkillCalc",
-        "GetEntryIndex",
+        "GameGetFrame",
         "SetParam1",
         "StatsGetState",
         "SetState"
@@ -603,7 +603,7 @@
       "usedTypes": [
         "D2SkillStrc",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "int32_t"
       ],
@@ -637,7 +637,7 @@
         "CltDoFuncEMonInfernoWithZ",
         "GetCurrentSkill",
         "GetParam1",
-        "GetEntryIndex",
+        "GameGetFrame",
         "SetState",
         "CltCreateInfernoMissile",
         "AllocParticle",
@@ -648,7 +648,7 @@
       "usedTypes": [
         "D2SkillStrc",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "int32_t",
         "uint32_t"
@@ -682,7 +682,7 @@
       "calledFunctions": [
         "CltStFuncSetParamsFromTargetPositionEMon",
         "GetCurrentSkill",
-        "GetConfirmedTargetUnit",
+        "UnitGetEnemy",
         "GetXPos",
         "SetParam1",
         "GetYPos",
@@ -690,9 +690,9 @@
       ],
       "usedTypes": [
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
-        "eD2UnitType",
+        "UNIT_TYPE",
         "int32_t"
       ],
       "dh": "4a9245b1",
@@ -732,7 +732,7 @@
       "usedTypes": [
         "D2SkillStrc",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "eMissilesId",
         "int32_t"
@@ -766,17 +766,17 @@
       "calledFunctions": [
         "CltStFuncCheckReviveCorpseSetParams",
         "GetCurrentSkill",
-        "GetConfirmedTargetUnit",
+        "UnitGetEnemy",
         "IsCorpseValidForRevive",
-        "GetXPosFromDynamicPathUnit",
+        "UnitGetGameX",
         "SetParam1",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameY",
         "SetParam2",
         "SetParam3"
       ],
       "usedTypes": [
         "D2SkillStrc",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "int32_t",
         "uint32_t"
@@ -818,7 +818,7 @@
       "usedTypes": [
         "D2SkillStrc",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "eMissilesId",
         "int32_t"
@@ -855,7 +855,7 @@
         "MoveUnitToUnitPosition"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "int32_t"
       ],
@@ -889,7 +889,7 @@
         "SkillsCltCheckSkillIsValid"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "SGAMEDATA"
       ],
       "dh": "f78d30f0",
@@ -918,16 +918,16 @@
         "CltDoFuncEMonVineAttack",
         "GetSkillByEnum",
         "AddSkill",
-        "GetSkillId",
-        "GetSkillLevel",
+        "SkillsGetType",
+        "SkillsGetLevel",
         "GetParam1",
         "SetParam1",
         "GetParam2",
         "GetParam3",
         "D2GetSkillCalc",
         "GetDistanceToXY",
-        "GetYPosFromDynamicPathUnit",
-        "GetXPosFromDynamicPathUnit",
+        "UnitGetGameY",
+        "UnitGetGameX",
         "UnitGetRoom",
         "CallCollisionFunc",
         "ClientHitExplode",
@@ -937,10 +937,10 @@
         "sCltCreateMissileAtUnit"
       ],
       "usedTypes": [
-        "D2RoomStrc",
+        "ROOM",
         "D2SkillStrc",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "eMissilesId",
         "fpMissileSrvDoFuncData",
@@ -975,7 +975,7 @@
       "namespace": "D2Client::SKILLS::SkillsEMon",
       "calledFunctions": [
         "CltDoFuncEMonBloodAndMissileB",
-        "GetConfirmedTargetUnit",
+        "UnitGetEnemy",
         "SpawnBloodParticles",
         "memset",
         "CreateMissile"
@@ -983,7 +983,7 @@
       "usedTypes": [
         "D2SkillArgStrc",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "int32_t"
       ],
@@ -1018,8 +1018,8 @@
         "GetCltMissileByAuraLevel",
         "GetCooordinates",
         "D2GetSkillCalc",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "ScaleUpVelocityVector",
         "CalcPerpendicularUnitVector",
         "memset",
@@ -1032,7 +1032,7 @@
       "usedTypes": [
         "D2SkillArgStrc",
         "D2SkillsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "eD2States",
         "eMissilesId",
@@ -1069,13 +1069,13 @@
         "GetCltMissileByAuraLevel",
         "GetCooordinates",
         "CreateMissileAtSkillTarget",
-        "GetXPosFromDynamicPathUnit",
-        "GetYPosFromDynamicPathUnit",
+        "UnitGetGameX",
+        "UnitGetGameY",
         "SetTargetX",
         "SetTargetY"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "eD2Skills",
         "eMissilesId",
         "int32_t"

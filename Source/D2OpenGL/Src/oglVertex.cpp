@@ -302,13 +302,13 @@ BOOL OGL_DrawShadowTile(D2TileLibraryEntryStrc * pTile, int nX, int nY, int nDra
       OGL_ScaleVertexColor(D2OGLVertexStrc_ARRAY_00552c34, (uint8_t)nDrawMode);
       D2OGLVertexStrc_ARRAY_00552c34[0].nAlpha = nAlpha;
       glColor4ubv(&D2OGLVertexStrc_ARRAY_00552c34[0].nRed);
-      nCount = pTile->nSubTiles;
+      nCount = pTile->nCompCount;
       if (0 < nCount) {
         nOffset = 0;
         nTmp = 0;
         bResult = 0;
         do {
-          pSubTile = pTile->pSubTiles;
+          pSubTile = pTile->ptCompArray;
           nTmp2 = *(short int*)((uintptr_t)&pSubTile->nOffsetX + nOffset) + nX;
           if (nMinX <= nTmp2 && nTmp2 < nMaxX) {
             nOffsetY = (int)*(short int*)((uintptr_t)&pSubTile->nOffsetY + nOffset);
@@ -333,7 +333,7 @@ BOOL OGL_DrawShadowTile(D2TileLibraryEntryStrc * pTile, int nX, int nY, int nDra
               glTexCoord2f(D2OGLVertexStrc_ARRAY_00552c34[3].fU, D2OGLVertexStrc_ARRAY_00552c34[3].fV);
               glVertex2f(D2OGLVertexStrc_ARRAY_00552c34[3].fX, D2OGLVertexStrc_ARRAY_00552c34[3].fY);
               glEnd();
-              nCount = pTile->nSubTiles;
+              nCount = pTile->nCompCount;
               bResult = 1;
             }
           }
@@ -356,7 +356,7 @@ BOOL OGL_DrawShadowTile(D2TileLibraryEntryStrc * pTile, int nX, int nY, int nDra
       OGL_ScaleVertexColor(D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0], (uint8_t)nDrawMode);
       D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][0].nAlpha = nAlpha;
       glColor4ubv(&D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][0].nRed);
-      if (0 < pTile->nSubTiles) {
+      if (0 < pTile->nCompCount) {
         nTmp2 = nY * 0x2000;
         nTmp = nX * 0x2000;
         fMinX = FLOAT_ARRAY_00334be0[nScreenPanels - 1U < 2 ? 1 : 0];
@@ -370,8 +370,8 @@ BOOL OGL_DrawShadowTile(D2TileLibraryEntryStrc * pTile, int nX, int nY, int nDra
         nValue = 0;
         bResult = 0;
         do {
-          nOffsetY = pTile->pSubTiles[nValue].nOffsetY + 0x60 >> 5;
-          nOffset = (int)pTile->pSubTiles[nValue].nOffsetX >> 5;
+          nOffsetY = pTile->ptCompArray[nValue].nOffsetY + 0x60 >> 5;
+          nOffset = (int)pTile->ptCompArray[nValue].nOffsetX >> 5;
           nPosY = (nOffset * 2 + nOffsetY * 4) * 0x8000;
           nCount = nTmp - 0x38000 + nPosY;
           nWorldDelta = (nOffsetY * 4 + nOffset * -2) * 0x8000;
@@ -389,7 +389,7 @@ BOOL OGL_DrawShadowTile(D2TileLibraryEntryStrc * pTile, int nX, int nY, int nDra
           D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][2].fX = (float)__frame0.nScreenX;
           D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][2].fY = (float)(*pnScreenHeight - __frame0.nScreenY);
           if (fMinX <= D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][0].fX && D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][0].fX < fMaxX && 47.0 <= D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][0].fY && D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][0].fY < fScreenHeight || fMinX <= D2OGLVertexStrc_ARRAY_ARRAY_00552c94[4][0].fX && D2OGLVertexStrc_ARRAY_ARRAY_00552c94[4][0].fX < fMaxX && 47.0 <= D2OGLVertexStrc_ARRAY_ARRAY_00552c94[4][0].fY && D2OGLVertexStrc_ARRAY_ARRAY_00552c94[4][0].fY < fScreenHeight || fMinX <= D2OGLVertexStrc_ARRAY_ARRAY_00552c94[4][2].fX && D2OGLVertexStrc_ARRAY_ARRAY_00552c94[4][2].fX < fMaxX && 47.0 <= D2OGLVertexStrc_ARRAY_ARRAY_00552c94[4][2].fY && D2OGLVertexStrc_ARRAY_ARRAY_00552c94[4][2].fY < fScreenHeight || D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][2].fY < fScreenHeight && D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][2].fX < fMaxX && fMinX <= D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][2].fX && 47.0 <= D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][2].fY) {
-            OGL_BindWallBlockTexture(pTile->pSubTiles + nValue);
+            OGL_BindWallBlockTexture(pTile->ptCompArray + nValue);
             nPosY = 0;
             pfRowY = &D2OGLVertexStrc_ARRAY_ARRAY_00552c94[0][0].fY;
             do {
@@ -441,7 +441,7 @@ BOOL OGL_DrawShadowTile(D2TileLibraryEntryStrc * pTile, int nX, int nY, int nDra
           }
 
           nValue++;
-        } while (nValue < pTile->nSubTiles);
+        } while (nValue < pTile->nCompCount);
       }
     }
 
@@ -568,13 +568,13 @@ BOOL OGL_DrawWallTileBlocks(D2TileLibraryEntryStrc * pTile, int nX, int nY, D2Gf
         D2OGLVertexStrc_ARRAY_00552c34[2].nAlpha = nAlpha;
         D2OGLVertexStrc_ARRAY_00552c34[1].nAlpha = nAlpha;
         D2OGLVertexStrc_ARRAY_00552c34[0].nAlpha = nAlpha;
-        nBlockCount = pTile->nSubTiles;
+        nBlockCount = pTile->nCompCount;
         if (0 < nBlockCount) {
           nOffset = 0;
           nIndex = 0;
           bResult = 0;
           do {
-            pSubTile = pTile->pSubTiles;
+            pSubTile = pTile->ptCompArray;
             nNextX = (int)*(short int*)((uintptr_t)&pSubTile->nOffsetX + nOffset);
             nTmp = nNextX + nX;
             if (nMinX <= nTmp && nTmp < nMaxX) {
@@ -607,7 +607,7 @@ BOOL OGL_DrawWallTileBlocks(D2TileLibraryEntryStrc * pTile, int nX, int nY, D2Gf
                 glTexCoord2f(D2OGLVertexStrc_ARRAY_00552c34[3].fU, D2OGLVertexStrc_ARRAY_00552c34[3].fV);
                 glVertex2f(D2OGLVertexStrc_ARRAY_00552c34[3].fX, D2OGLVertexStrc_ARRAY_00552c34[3].fY);
                 glEnd();
-                nBlockCount = pTile->nSubTiles;
+                nBlockCount = pTile->nCompCount;
                 bResult = 1;
               }
             }
@@ -638,14 +638,14 @@ BOOL OGL_DrawWallTileBlocks(D2TileLibraryEntryStrc * pTile, int nX, int nY, D2Gf
           pInstruction = Fog::Src::ErrorManager::GetInstructionPointer();
           fp_fatal("Unrecoverable internal error %08x line %d", pInstruction, 0x26c);
         }
-        if (0 < pTile->nSubTiles) {
+        if (0 < pTile->nCompCount) {
           fScreenHeight = (float)nValue;
           fMaxX = (float)nIndex;
           nValue = 0;
           bResult = 0;
           do {
-            nIndex = (int)pTile->pSubTiles[nValue].nOffsetY;
-            nColumn = (int)pTile->pSubTiles[nValue].nOffsetX >> 5;
+            nIndex = (int)pTile->ptCompArray[nValue].nOffsetY;
+            nColumn = (int)pTile->ptCompArray[nValue].nOffsetX >> 5;
             if (4 < nColumn) {
               pInstruction = Fog::Src::ErrorManager::GetInstructionPointer();
               fp_fatal("Unrecoverable internal error %08x line %d", pInstruction, 0x274);
@@ -675,7 +675,7 @@ BOOL OGL_DrawWallTileBlocks(D2TileLibraryEntryStrc * pTile, int nX, int nY, D2Gf
               aColumnLight[0] = pLight[nColumn];
               aColumnLight[2] = pLight[nColumn + 1];
               aColumnLight[1] = (uint32_t)((((uint32_t)d2_bits_of(aColumnLight[2]) >> 0x10 & 0xff) + ((uint32_t)d2_bits_of(aColumnLight[0]) >> 0x10 & 0xff) & 0x1fe) << 0xf | (((uint32_t)d2_bits_of(aColumnLight[2]) >> 8 & 0xff) + ((uint32_t)d2_bits_of(aColumnLight[0]) >> 8 & 0xff) & 0x1fe) << 7 | ((uint32_t)d2_bits_of(aColumnLight[2]) & 0xff) + ((uint32_t)d2_bits_of(aColumnLight[0]) & 0xff) >> 1 | (((uint32_t)d2_bits_of(aColumnLight[2]) >> 0x18) + ((uint32_t)d2_bits_of(aColumnLight[0]) >> 0x18) & -2) << 0x17);
-              OGL_BindWallBlockTexture(pTile->pSubTiles + nValue);
+              OGL_BindWallBlockTexture(pTile->ptCompArray + nValue);
               nColumn = 0;
               do {
                 if ((nColumn | 4) != 4) {
@@ -734,7 +734,7 @@ BOOL OGL_DrawWallTileBlocks(D2TileLibraryEntryStrc * pTile, int nX, int nY, D2Gf
             }
 
             nValue++;
-          } while (nValue < pTile->nSubTiles);
+          } while (nValue < pTile->nCompCount);
         }
       }
     }

@@ -21,7 +21,7 @@ struct D2MapAIStrc;
 struct D2ObjectInitFnArg;
 struct D2QuestArgStrc;
 struct D2QuestDataStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct SGAMEDATA;
 
 namespace D2Game { namespace Quests { namespace QUESTS { namespace A3Q7 {
@@ -34,20 +34,20 @@ void __fastcall InitFuncNatalyaStart(struct D2ObjectInitFnArg * pInitArg);
 // A3Q7 / slot QUESTINT_TheGuardian (Mephisto). NotifyGuardianStateToPlayers(pGame, cParam): drives/broadcasts the quest's state-flag machine. While quest is active (bIsNotIntroduction) and nStateFlag<6: if cParam==0 it saves the current prev-flag and advances state to 6 (or 7 in multiplayer); else it restores the saved prev-flag. Calls SetStateAndBroadcast with A3Q6::PlayerNotifyCompleted as the per-player notify cb. No GetQuestState/SetQuestState calls here (uses the broadcast helper instead).
 void __fastcall NotifyGuardianStateToPlayers(::SGAMEDATA * pGame, char bRestorePrevState);
 // A3Q7 / slot QUESTINT_TheGuardian. HandleKhalimsWillCompletion(pGame): on the Guardian quest data, force Khalim's-Eye and Khalim's-Flail counts to 2 (mark Khalim's Will assembled), then if the orb unit exists flag it for client update (SetupUpdateFlag 1, and mode-2 update for the secondary orb ref). Cross-quest helper: pokes the Khalim's-Will item bookkeeping that gates the Mephisto fight. No quest-state transitions.
-void __fastcall HandleKhalimsWillCompletion(::SGAMEDATA * pGame, struct D2UnitStrc * nEventCode);
+void __fastcall HandleKhalimsWillCompletion(::SGAMEDATA * pGame, struct UNIT * nEventCode);
 // A3Q7 / slot QUESTINT_TheGuardian. InitDarkWandererMapAi(pGame, pDrlgMap): stores the passed DRLG map pointer into quest data, then if the tracked "wanderer" monster exists, its map is valid, and the map hasn't been taken yet -> transfers (DRLGPRESET_TakeFileFromDrlgMap) the monster's map-AI DRLG file into quest data and marks bDrlgMapTaken. Binds the Mephisto/Act4-transition actor's generated map into the quest. No quest-state transitions.
 void __fastcall InitDarkWandererMapAi(void * pThis, int, struct D2MapAIStrc * pMapAI);
-// A3Q7 / slot QUESTINT_TheGuardian. StatusFilter: quest status-string filter callback (installed by InitData into fpStatusFilter). Stub - always returns false (no special status-bit suppression for this slot).
-bool __fastcall StatusFilter(struct D2QuestDataStrc * pQuestData, struct D2UnitStrc * pUnit, struct D2BitBufferStrc * pBitBuffer, struct D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode);
-// A3Q7 / slot QUESTINT_TheGuardian. ActiveFilter: quest active/monster filter callback (installed by InitData into fpActiveFilter). Stub - always returns false.
-bool __fastcall ActiveFilter(struct D2QuestDataStrc * pQuestData, int32_t nTargetClassId, struct D2UnitStrc * pUnit, struct D2BitBufferStrc * pBitBuffer, struct D2UnitStrc * pUnitEx);
+// A3Q7 / slot QUESTINT_TheGuardian. StatusFilter: quest status-string filter callback (installed by InitData into pStatusFilter). Stub - always returns false (no special status-bit suppression for this slot).
+bool __fastcall StatusFilter(struct D2QuestDataStrc * pQuestData, struct UNIT * pUnit, struct D2BitBufferStrc * pBitBuffer, struct D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode);
+// A3Q7 / slot QUESTINT_TheGuardian. ActiveFilter: quest active/monster filter callback (installed by InitData into pActiveFilter). Stub - always returns false.
+bool __fastcall ActiveFilter(struct D2QuestDataStrc * pQuestData, int32_t nTargetClassId, struct UNIT * pUnit, struct D2BitBufferStrc * pBitBuffer, struct UNIT * pUnitEx);
 // Uses the A3Q7 data of quest slot QUESTINT_UnknownDuplicate1 (D2QuestDataA3Q7Strc).
 // Returns 0 if that quest data is missing or bHasSpawnCoords (+0) is false. Otherwise writes
 // tDarkWandererCoords (+4) to *pCoords. On the first call (bCoordsAdjusted, +2, false) it sets bCoordsAdjusted and
 // probes TestCollisionByCoordinates(mask 0x3C01) at (X, Y-0x14), then (X, Y-0xB), (X+2, Y-0xB),
 // (X-2, Y-0xB), then (X, Y-8); it takes the first free point, and if (X, Y-8) is blocked stores
 // (X, Y-3) without probing it. The chosen point is stored back in tDarkWandererCoords. Returns 1. Only caller: ThinkDarkWanderer.
-BOOL __fastcall GetDarkWandererSpawnCoords(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2CoordStrc * pCoords);
+BOOL __fastcall GetDarkWandererSpawnCoords(::SGAMEDATA * pGame, struct UNIT * pUnit, struct D2CoordStrc * pCoords);
 // Object init function that works on the A3Q7 data of quest slot
 // QUESTINT_UnknownDuplicate1. If bQuestCompleted (+1) is set, it stores (nX+7, nY) in
 // tDarkWandererCoords (+4), picks a room with DungeonFindRoomGame and spawns monster
@@ -66,7 +66,7 @@ uint8_t __fastcall TimerCallbackSpawnPortals(::SGAMEDATA * pGame, struct D2Quest
 // bTimerStarted (+0xD) are false, it sets bTimerStarted, stores pUnit's GUID (-1 if no unit) in
 // nDarkWandererGUID (+0x10) and calls AddQuestTimer(TimerCallbackSpawnPortals, 2). It
 // changes no quest state.
-void __fastcall StartDarkWandererPortalTimer(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
+void __fastcall StartDarkWandererPortalTimer(::SGAMEDATA * pGame, struct UNIT * pUnit);
 #endif // D2_MODULE_D2Game
 
 }}}} // namespace D2Game::Quests::QUESTS::A3Q7

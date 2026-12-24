@@ -8,13 +8,14 @@
 
 #include "Source/D2Common/DataTbls/MonsterTbls.h"
 #include "Source/D2Game/Monster/Monsters.h"
+#include "Source/D2Headers/D2OriginalModes.h"
 
 using namespace d2game_monsters;
 using namespace d2game_units;
 
 namespace {
 
-D2UnitStrc * FindMonsterOrNull(uint32_t nGuid) {
+UNIT * FindMonsterOrNull(uint32_t nGuid) {
     return D2Game::UNIT::SUnit::FindUnitFromTable(GetWorld()->pGame, UNIT_MONSTER, nGuid);
 }
 
@@ -26,7 +27,7 @@ struct BossFlagsKeep {
     ~BossFlagsKeep() { memcpy(GetWorld()->pGame->nBossFlagList, aSaved, sizeof(aSaved)); }
 };
 
-bool IsType(D2UnitStrc * p, uint16_t eType) {
+bool IsType(UNIT * p, uint16_t eType) {
     return D2Game::Monsters::CheckMonsterType(p, eType) != 0;
 }
 
@@ -35,7 +36,7 @@ bool IsType(D2UnitStrc * p, uint16_t eType) {
 TEST_CASE("monai: every super unique spawns as superuniques.txt says and fights soundly") {
     UNITS_TEST_REQUIRE_WORLD();
     const int nRows = D2Common::DATATBLS::MonsterTbls::GetSuperUniquesTxtCount();
-    const int nMonStats = D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize;
+    const int nMonStats = D2Common::ITEMS::Items::sgptDataTable->nMonsterStats;
     // superuniques.txt 1.14d: 66 hardcoded bosses plus the Uber ones.
     REQUIRE(nRows >= 66);
     int nSpawned = 0;
@@ -50,18 +51,18 @@ TEST_CASE("monai: every super unique spawns as superuniques.txt says and fights 
         ResetSeed(0xb000 + nRow);
         const POINT tAt = Coords(tArena.Player());
         // SpawnMonster takes a super unique as monstats rows + its superuniques.txt row.
-        D2UnitStrc * pBoss = D2Game::Monsters::Spawn::SpawnMonster(GetWorld()->pGame, D2Common::Units::UnitGetRoom(tArena.Player()), nMonStats + nRow, tAt.x + 6, tAt.y, 1);
+        UNIT * pBoss = D2Game::Monsters::Spawn::SpawnMonster(GetWorld()->pGame, D2Common::Units::UnitGetRoom(tArena.Player()), nMonStats + nRow, tAt.x + 6, tAt.y, MMODE_NEUTRAL);
         if (!pBoss) {
             continue;
         }
         nSpawned++;
-        const uint32_t nBoss = pBoss->nUnitGUID;
+        const uint32_t nBoss = pBoss->dwId;
         // The Class column names the monster.
         CHECK(pBoss->nClassId == pTxt->Class);
         CHECK(IsType(pBoss, eD2MonsterType_ns::MONTYPE_SUPERUNIQUE));
         int nMinions = 0;
-        for (D2UnitStrc * p : UnitsOfType(UNIT_MONSTER)) {
-            if (p != pBoss && IsType(p, eD2MonsterType_ns::MONTYPE_MINION) && !tScope.tBefore.count(std::make_pair((int)UNIT_MONSTER, p->nUnitGUID))) {
+        for (UNIT * p : UnitsOfType(UNIT_MONSTER)) {
+            if (p != pBoss && IsType(p, eD2MonsterType_ns::MONTYPE_MINION) && !tScope.tBefore.count(std::make_pair((int)UNIT_MONSTER, p->dwId))) {
                 nMinions++;
             }
         }
@@ -69,7 +70,7 @@ TEST_CASE("monai: every super unique spawns as superuniques.txt says and fights 
         CHECK(nMinions <= pTxt->MaxGrp);
         for (int i = 0; i < 150; i++) {
             tArena.Run(1);
-            D2UnitStrc * p = FindMonsterOrNull(nBoss);
+            UNIT * p = FindMonsterOrNull(nBoss);
             if (!p) {
                 break;
             }
@@ -94,16 +95,16 @@ TEST_CASE("monai: the act bosses fight a player at close and middle range") {
             REQUIRE(tArena.Ok());
             ResetSeed(0xb100 + nClass + nRange);
             const POINT tAt = Coords(tArena.Player());
-            D2UnitStrc * pBoss = D2Game::Monsters::Spawn::SpawnMonster(GetWorld()->pGame, D2Common::Units::UnitGetRoom(tArena.Player()), nClass, tAt.x + nRange, tAt.y, 1);
+            UNIT * pBoss = D2Game::Monsters::Spawn::SpawnMonster(GetWorld()->pGame, D2Common::Units::UnitGetRoom(tArena.Player()), nClass, tAt.x + nRange, tAt.y, MMODE_NEUTRAL);
             REQUIRE(pBoss != nullptr);
-            const uint32_t nBoss = pBoss->nUnitGUID;
+            const uint32_t nBoss = pBoss->dwId;
             int nHurt = 0;
             for (int i = 0; i < 500; i++) {
-                D2UnitStrc * p = FindMonsterOrNull(nBoss);
+                UNIT * p = FindMonsterOrNull(nBoss);
                 REQUIRE(p != nullptr);
                 MakeSturdy(p);
                 Tick();
-                nHurt += Stat(tArena.Player(), UNITSTAT_hitpoints) < kSturdyHp ? 1 : 0;
+                nHurt += Stat(tArena.Player(), STATS_HITPOINTS) < kSturdyHp ? 1 : 0;
                 tArena.UpdateClient();
                 MakeSturdy(tArena.Player());
             }

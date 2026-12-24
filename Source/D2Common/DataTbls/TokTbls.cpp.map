@@ -337,7 +337,7 @@
       "dh": "6f3db977",
       "paramStorage": [
         [
-          "nId",
+          "eComponent",
           "Stack[0x4]:4"
         ]
       ]
@@ -365,7 +365,7 @@
       "dh": "6fc63230",
       "paramStorage": [
         [
-          "nId",
+          "nIndex",
           "Stack[0x4]:4"
         ]
       ]

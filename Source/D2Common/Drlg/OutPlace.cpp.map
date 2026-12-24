@@ -92,7 +92,7 @@
       ],
       "usedTypes": [
         "D2DrlgGridStrc",
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "int32_t",
         "uint32_t"
       ],
@@ -121,7 +121,7 @@
       ],
       "usedTypes": [
         "D2DrlgLevelDataWildernessLevel",
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "D2DrlgVertexStrc",
         "int32_t",
         "uint8_t"
@@ -146,7 +146,7 @@
       "namespace": "D2Common::Drlg::OutPlace",
       "calledFunctions": [
         "PlaceAct1245OutdoorBorders",
-        "GetActNoFromLevelNumber",
+        "DrlgGetActNum",
         "GetCoordDiff",
         "GetGridDivisionSize",
         "SpawnOutdoorLevelPresetEx",
@@ -156,7 +156,7 @@
       "usedTypes": [
         "D2DrlgGridStrc",
         "D2DrlgLevelDataWildernessLevel",
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "D2DrlgVertexStrc",
         "D2DrlgVertexStrc *",
         "eAct",
@@ -751,7 +751,7 @@
         "SetWildernessLevelFlags"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "eD2LevelId"
       ],
       "dh": "c0c866c6",
@@ -789,8 +789,8 @@
       ],
       "usedTypes": [
         "D2DrlgActWarpsInfoStrc",
-        "D2DrlgLevelStrc",
-        "D2DrlgStrc",
+        "DRLG_LEVEL",
+        "DRLG",
         "eD2LevelId"
       ],
       "dh": "8ce5cfa6",
@@ -827,8 +827,8 @@
       ],
       "usedTypes": [
         "D2DrlgLevelDataWildernessLevel",
-        "D2DrlgLevelStrc",
-        "D2DrlgStrc",
+        "DRLG_LEVEL",
+        "DRLG",
         "eD2LevelId",
         "eDrlgDirection"
       ],
@@ -864,8 +864,8 @@
       ],
       "usedTypes": [
         "D2DrlgLevelDataWildernessLevel",
-        "D2DrlgLevelStrc",
-        "D2DrlgStrc",
+        "DRLG_LEVEL",
+        "DRLG",
         "eD2LevelId",
         "eDrlgDirection"
       ],
@@ -901,7 +901,7 @@
         "sAllocDrlgLevelFromLevelIdToLevelId"
       ],
       "usedTypes": [
-        "D2DrlgStrc"
+        "DRLG"
       ],
       "dh": "e93da728",
       "paramStorage": [
@@ -927,7 +927,7 @@
         "sAllocDrlgLevelFromLevelIdToLevelId"
       ],
       "usedTypes": [
-        "D2DrlgStrc"
+        "DRLG"
       ],
       "dh": "6b50b953",
       "paramStorage": [
@@ -1027,7 +1027,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "D2DrlgSubLevelPlaceStrc",
         "D2DrlgSubLevelPlaceStrc *",
         "D2LevelDefsTxt",
@@ -1060,8 +1060,8 @@
         "GetLevelAndAlloc"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
-        "D2DrlgStrc",
+        "DRLG_LEVEL",
+        "DRLG",
         "D2LevelDefsTxt",
         "eD2LevelId"
       ],
@@ -1093,8 +1093,8 @@
         "sAllocDrlgLevelFromLevelIdToLevelId"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
-        "D2DrlgStrc",
+        "DRLG_LEVEL",
+        "DRLG",
         "D2LevelDefsTxt"
       ],
       "dh": "4d8fd93a",
@@ -1122,7 +1122,7 @@
         "sAllocDrlgLevelFromLevelIdToLevelId"
       ],
       "usedTypes": [
-        "D2DrlgStrc"
+        "DRLG"
       ],
       "dh": "5f92f834",
       "paramStorage": [
@@ -1149,7 +1149,7 @@
         "sAllocDrlgLevelFromLevelIdToLevelId"
       ],
       "usedTypes": [
-        "D2DrlgStrc"
+        "DRLG"
       ],
       "dh": "5978ae55",
       "paramStorage": [
@@ -1178,8 +1178,8 @@
         "sSetWarpConnectionsBetweenTwoAreas"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
-        "D2DrlgStrc",
+        "DRLG_LEVEL",
+        "DRLG",
         "eAct"
       ],
       "dh": "7749229c",
@@ -1212,10 +1212,10 @@
         "RollLevelSubstitutionMask"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc",
+        "DRLG_LEVEL",
         "D2DrlgOutdoorRoomStrc",
         "D2LevelDefsTxt",
-        "D2RoomExStrc",
+        "DRLG_ROOM",
         "int32_t",
         "uint32_t"
       ],
@@ -1279,7 +1279,7 @@
         "SpawnOutdoorLevelPresetEx"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc"
+        "DRLG_LEVEL"
       ],
       "dh": "e84bf72d",
       "paramStorage": [
@@ -1304,7 +1304,7 @@
         "SpawnOutdoorLevelPresetEx"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc"
+        "DRLG_LEVEL"
       ],
       "dh": "a10d91e6",
       "paramStorage": [
@@ -1332,7 +1332,7 @@
         "BuildTravincal"
       ],
       "usedTypes": [
-        "D2DrlgLevelStrc"
+        "DRLG_LEVEL"
       ],
       "dh": "91184b94",
       "paramStorage": [

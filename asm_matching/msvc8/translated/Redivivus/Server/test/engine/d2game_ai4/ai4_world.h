@@ -23,35 +23,35 @@ using d2game_units::Stat;
 using d2game_units::UnitScope;
 
 // The skill UnitCastSkill (AiTactics 0x005dc5e0 area) made current, -1 when none.
-inline int32_t CastSkill(D2UnitStrc * pMon) {
+inline int32_t CastSkill(UNIT * pMon) {
     D2SkillStrc * pSkill = D2Common::Units::GetCurrentSkill(pMon);
     if (!pSkill) {
         return -1;
     }
-    return (int32_t)D2Common::Skills::GetSkillId(pSkill, (char *)__FILE__, __LINE__);
+    return (int32_t)D2Common::Skills::SkillsGetType(pSkill, (char *)__FILE__, __LINE__);
 }
 
 // The think through ExecuteAiFunc (AiThink 0x005d4160 area): the stun and door checks, AiDecideTarget
 // (target, distance, engagement) and the distance checks, then the AI record's function.
-inline void Dispatch(::SGAMEDATA * pGame, D2UnitStrc * pMon) {
+inline void Dispatch(::SGAMEDATA * pGame, UNIT * pMon) {
     D2Game::Monster::AI::ExecuteAiFunc(pGame, pMon, 0, 0);
 }
 
 // A monstats.txt skill column (Skill1..Skill8, 1-based) and its mode (Sk1mode..).
-inline int32_t Skill(D2UnitStrc * pMon, int n) {
+inline int32_t Skill(UNIT * pMon, int n) {
     return (int32_t)D2Game::Monster::MonsterMode::GetMonStatsTxtFromUnitInline(pMon)->aSkill[n - 1];
 }
-inline uint32_t SkMode(D2UnitStrc * pMon, int n) {
+inline uint32_t SkMode(UNIT * pMon, int n) {
     return (uint32_t)D2Game::Monster::MonsterMode::GetMonStatsTxtFromUnitInline(pMon)->aSkMode[n - 1];
 }
 
-inline void SetLife(D2UnitStrc * p, int nPct) {
-    const int nMax = D2Common::Stats::StatsEx::StatsGetCurrentStat(p, UNITSTAT_maxhp, 0);
+inline void SetLife(UNIT * p, int nPct) {
+    const int nMax = D2Common::Stats::StatsEx::StatsGetCurrentStat(p, STATS_MAXHP, 0);
     int32_t n = (int32_t)((int64_t)nMax * nPct / 100);
     if (n < 0x100) {
         n = 0x100;
     }
-    D2Common::Stats::StatsEx::SetUnitStat(p, UNITSTAT_hitpoints, n, 0);
+    D2Common::Stats::StatsEx::SetUnitStat(p, STATS_HITPOINTS, n, 0);
 }
 
 }  // namespace d2game_ai4
@@ -60,8 +60,8 @@ namespace d2game_ai4 {
 
 // A monster of row nClass at (dx, dy) from the field player, killed by the player and left lying
 // (KillMonster, then frames until its death animation ends in Dead): a corpse FindNearbyCorpse takes.
-inline D2UnitStrc * Corpse(Field & f, int nClass, int dx, int dy, uint32_t nSeed) {
-    D2UnitStrc * p = f.Spawn(nClass, dx, dy, nSeed);
+inline UNIT * Corpse(Field & f, int nClass, int dx, int dy, uint32_t nSeed) {
+    UNIT * p = f.Spawn(nClass, dx, dy, nSeed);
     if (!p) {
         return nullptr;
     }
@@ -73,10 +73,10 @@ inline D2UnitStrc * Corpse(Field & f, int nClass, int dx, int dy, uint32_t nSeed
 }
 
 // A monster at exactly (dx, dy) from pNear, or null when the spawn moved it off that spot.
-inline D2UnitStrc * SpawnAt(Field & f, int nClass, D2UnitStrc * pNear, int dx, int dy, uint32_t nSeed) {
+inline UNIT * SpawnAt(Field & f, int nClass, UNIT * pNear, int dx, int dy, uint32_t nSeed) {
     const POINT tNear = Coords(pNear);
     const POINT tPl = Coords(f.Player());
-    D2UnitStrc * p = f.Spawn(nClass, tNear.x - tPl.x + dx, tNear.y - tPl.y + dy, nSeed);
+    UNIT * p = f.Spawn(nClass, tNear.x - tPl.x + dx, tNear.y - tPl.y + dy, nSeed);
     if (!p) {
         return nullptr;
     }
@@ -94,10 +94,10 @@ namespace d2game_ai4 {
 
 // A monster on the ring of spots nRing subtiles from pNear (the eight compass points, tried in turn),
 // at exactly that spot; with nRing 1 also in pNear's melee reach. Null when none takes it.
-inline D2UnitStrc * SpawnRing(Field & f, int nClass, D2UnitStrc * pNear, int nRing, uint32_t nSeed) {
+inline UNIT * SpawnRing(Field & f, int nClass, UNIT * pNear, int nRing, uint32_t nSeed) {
     static const int kDir[8][2] = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}, {1, 1}, {-1, -1}, {1, -1}, {-1, 1}};
     for (const auto & d : kDir) {
-        D2UnitStrc * p = SpawnAt(f, nClass, pNear, d[0] * nRing, d[1] * nRing, nSeed);
+        UNIT * p = SpawnAt(f, nClass, pNear, d[0] * nRing, d[1] * nRing, nSeed);
         if (!p) {
             continue;
         }

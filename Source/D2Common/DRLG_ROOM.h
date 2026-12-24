@@ -18,7 +18,7 @@
 #include "Source/D2Common/Drlg/D2DrlgGridStrc.h"
 
 // Forward declarations
-struct D2DrlgLevelStrc;
+struct DRLG_LEVEL;
 struct D2DrlgOrthStrc;
 struct D2DrlgOutdoorRoomStrc;
 struct D2DrlgPresetRoomStrc;
@@ -26,7 +26,7 @@ struct D2DrlgRoomExRoomTileNodeStrc;
 struct D2DrlgTileGridStrc;
 struct D2PresetUnitStrc;
 struct D2RoomCoordListStrc;
-struct D2RoomStrc;
+struct ROOM;
 
 // Data types
 #ifndef D2_DEFINED_D2DrlgCoordListStrc
@@ -36,7 +36,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DrlgCoordListStrc {
     /* 0x04 */ int nListSize; // Number of D2RoomCoordListStrc entries
     /* 0x08 */ D2DrlgGridStrc sOrientationGrid; // Grid for wall/orientation indices
     /* 0x1C */ D2DrlgGridStrc sCoordIndexGrid; // Grid mapping subtile positions to coord regions
-    /* 0x30 */ struct D2RoomCoordListStrc * pCoord; // Array of room coord list entries (size = nListSize)
+    /* 0x30 */ struct D2RoomCoordListStrc * ptLogicalSubsets; // Array of room coord list entries (size = nListSize)
 }; D2_PACKED_END
 
 #endif // D2_DEFINED_D2DrlgCoordListStrc
@@ -45,42 +45,42 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2DrlgCoordListStrc {
 union D2DrlgRoomExDataUnion {
     operator uint32_t() const { return *reinterpret_cast<const uint32_t*>(this); }
 
-    /* 0x00 */ struct D2DrlgOutdoorRoomStrc * pRoomExDataOutdoorRoom; // nPresetType == 1: outdoor room (AllocOutdoorRoomData)
-    /* 0x00 */ struct D2DrlgPresetRoomStrc * pRoomExDataPreset; // nPresetType == 2: maze and preset rooms
+    /* 0x00 */ struct D2DrlgOutdoorRoomStrc * pRoomExDataOutdoorRoom; // eRoomType == 1: outdoor room (AllocOutdoorRoomData)
+    /* 0x00 */ struct D2DrlgPresetRoomStrc * pRoomExDataPreset; // eRoomType == 2: maze and preset rooms
 };
 
 #endif // D2_DEFINED_D2DrlgRoomExDataUnion
-#ifndef D2_DEFINED_D2RoomExStrc
-#define D2_DEFINED_D2RoomExStrc
+#ifndef D2_DEFINED_DRLG_ROOM
+#define D2_DEFINED_DRLG_ROOM
 #pragma pack(push, 1)
-struct D2RoomExStrc {
+struct DRLG_ROOM {
     /* 0x00 */ struct D2DrlgOrthStrc * pOrth; // struct D2DrlgOrthStrc* - linked list of orthogonal room connections
     /* 0x04 */ int nSeed; // Initial seed value
-    /* 0x08 */ struct D2RoomExStrc * * ppDrlgRoomsExNear; // struct D2RoomExStrc** - array of near room pointers
+    /* 0x08 */ struct DRLG_ROOM * * pptVisibleRooms; // struct DRLG_ROOM** - array of near room pointers
     /* 0x0C */ uint16_t awRoomsInList[4]; // Max near rooms array capacity
     /* 0x14 */ D2SeedStrc sSeed; // Room seed (nSeedLow + nSeedHigh)
-    /* 0x1C */ struct D2RoomExStrc * pStatusNext; // Forward link in activation priority doubly-linked list
-    /* 0x20 */ D2DrlgRoomExDataUnion pRoomExData; // struct D2DrlgOutdoorRoomStrc* for outdoor rooms (nPresetType==1), struct D2DrlgPresetRoomStrc* for maze and preset rooms (nPresetType==2)
-    /* 0x24 */ struct D2RoomExStrc * pRoomExNext; // Next room in level list
-    /* 0x28 */ int eRoomExFlags; // D2DrlgRoomFlags bitmask
+    /* 0x1C */ struct DRLG_ROOM * pStatusNext; // Forward link in activation priority doubly-linked list
+    /* 0x20 */ D2DrlgRoomExDataUnion pRoomExData; // struct D2DrlgOutdoorRoomStrc* for outdoor rooms (eRoomType==1), struct D2DrlgPresetRoomStrc* for maze and preset rooms (eRoomType==2)
+    /* 0x24 */ struct DRLG_ROOM * pRoomExNext; // Next room in level list
+    /* 0x28 */ int dwFlags; // D2DrlgRoomFlags bitmask
     /* 0x2C */ int nDrlgRoomsExNearCount; // Number of near rooms
-    /* 0x30 */ struct D2RoomStrc * pRoom; // Active room (struct D2RoomStrc*), NULL when not tiled
+    /* 0x30 */ struct ROOM * pRoom; // Active room (struct ROOM*), NULL when not tiled
     /* 0x34 */ D2DrlgCoordsStrc sCoords; // Room coordinates: WorldPosition.x/y, WorldSize.x/y
     /* 0x44 */ uint8_t fRoomStatus; // Room activation status/priority (0-4)
     /* 0x45 */ uint8_t field_0x45;
     /* 0x46 */ uint8_t field_0x46;
     /* 0x47 */ uint8_t field_0x47;
-    /* 0x48 */ int nPresetType; // 1=outdoor room, 2=preset/maze room
+    /* 0x48 */ int eRoomType; // 1=outdoor room, 2=preset/maze room
     /* 0x4C */ struct D2DrlgRoomExRoomTileNodeStrc * pRoomTileNodes; // warp tile nodes (D2DrlgRoomExRoomTileNodeStrc, 0x18 each), linked via pRoomTileNext; sAllocRoomTile pushes, FreeDrlgRoomTile frees
     /* 0x50 */ int nDT1Mask; // Bitmask of DT1 tile files to load
-    /* 0x54 */ struct D2DrlgTileGridStrc * pRoomTiles; // Room tile data - holds walls/floors/shadows tile arrays
-    /* 0x58 */ struct D2DrlgLevelStrc * pLevel; // Parent level
+    /* 0x54 */ struct D2DrlgTileGridStrc * ptDrlgTiles; // Room tile data - holds walls/floors/shadows tile arrays
+    /* 0x58 */ struct DRLG_LEVEL * ptDrlgLevel; // Parent level
     /* 0x5C */ struct D2PresetUnitStrc * pPresetUnit; // Linked list head of preset units (monsters/objects/items)
     /* 0x60 */ int dwOtherFlags; // Secondary flags field
     /* 0x64 */ struct D2DrlgCoordListStrc * pDrlgCoordList; // Logical room info / coord regions
     /* 0x68 */ void * apTiles[32]; // struct D2TileLibraryHashStrc*[32] - tile cache slots
-    /* 0xE8 */ struct D2RoomExStrc * pStatusPrev; // Backward link in activation priority doubly-linked list
+    /* 0xE8 */ struct DRLG_ROOM * pStatusPrev; // Backward link in activation priority doubly-linked list
 };
 #pragma pack(pop)
 
-#endif // D2_DEFINED_D2RoomExStrc
+#endif // D2_DEFINED_DRLG_ROOM

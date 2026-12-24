@@ -25,7 +25,7 @@ extern D2IniConfigValuesStrc D2IniConfigValues[58];
 extern _SERVICE_STATUS gServiceStatus;
 #endif
 extern fnAppModeRun * CurrentApplication;
-extern eD2ApplicationMode geModState;
+extern MODSTATE geModState;
 #if defined(_WIN32)
 extern SERVICE_STATUS_HANDLE ghServiceCtrlHandler;
 #endif

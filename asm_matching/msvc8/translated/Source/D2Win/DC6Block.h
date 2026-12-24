@@ -25,8 +25,8 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct DC6Block {
     /* 0x10 */ int nOffsetY;
     /* 0x14 */ int nAllocSize;
     /* 0x18 */ intptr_t nNextBlock; // on disk a 32-bit field; after load the frame's 0x2c-byte renderer record (GetDC6BlockPixelData), so pointer-sized in memory
-    /* 0x1C */ int nLength;
-    /* 0x20 */ char data[0];
+    /* 0x1C */ int dwControlSize;
+    /* 0x20 */ char bControlData[0];
 }; __pragma(pack(pop)) D2_PACKED_END
 
 #endif // D2_DEFINED_DC6Block

@@ -18,13 +18,13 @@
 // Forward declarations
 struct D2GfxDataStrc;
 struct D2PoolManagerStrc;
-typedef uint32_t eD2UnitType;
+typedef uint32_t UNIT_TYPE;
 
 // Data types
 #ifndef D2_DEFINED_D2CelCacheBlockStrc
 #define D2_DEFINED_D2CelCacheBlockStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2CelCacheBlockStrc {
-    /* 0x00 */ eD2UnitType eUnitType; // written by the DCC path only
+    /* 0x00 */ UNIT_TYPE eUnitType; // written by the DCC path only
     /* 0x04 */ int32_t nMode; // copied from D2GfxDataStrc
     /* 0x08 */ int32_t nClassId; // copied from D2GfxDataStrc
     /* 0x0C */ int32_t nUnitToken; // copied from D2GfxDataStrc
@@ -32,7 +32,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2CelCacheBlockStrc {
     /* 0x14 */ int32_t nArmorToken; // copied from D2GfxDataStrc
     /* 0x18 */ int32_t nModeToken; // copied from D2GfxDataStrc
     /* 0x1C */ int32_t nWeaponClass; // copied from D2GfxDataStrc
-    /* 0x20 */ D2CelDecodeStateStrc tDecode;
+    /* 0x20 */ D2CelDecodeStateStrc tGfxBlock;
 }; D2_PACKED_END
 
 #endif // D2_DEFINED_D2CelCacheBlockStrc
@@ -71,7 +71,7 @@ namespace D2CMP::SRC::GfxHash {
 // @sourcefile .\SRC\GfxHash.cpp
 void __thiscall UnlinkCacheEntry(struct D2GfxHashTableStrc * pHashTable, struct D2PoolManagerStrc * pMemory, struct D2GfxHashEntryStrc * pEntry);
 void __fastcall InitHashTable(struct D2GfxHashTableStrc * pHashTable);
-void __fastcall UnlinkCacheEntry2(struct D2PoolManagerStrc * pMemory, struct D2GfxHashTableStrc * pHashTable, struct D2GfxHashEntryStrc * pEntry);
+void __fastcall UnlinkCacheEntry2(struct D2PoolManagerStrc * pMemory, struct D2GfxHashTableStrc * pHashTable, struct D2GfxHashEntryStrc * pElement);
 void __fastcall IgnorelistInit(struct D2GfxHashTableStrc * pHashTable);
 uint32_t __fastcall CalcDirectionIndex(struct D2GfxDataStrc * pGfxData, uint32_t * pnDirectionDivisor, struct D2CelFileCacheEntryStrc * pCelEntry);
 struct D2GfxHashEntryStrc * __fastcall FindEntryByGfxData(struct D2GfxHashTableStrc * pHashTable, struct D2GfxDataStrc * pGfxData, int * pnDirIdx, uint32_t * pnFrameStep, struct D2CelFileCacheEntryStrc * pCelEntry);

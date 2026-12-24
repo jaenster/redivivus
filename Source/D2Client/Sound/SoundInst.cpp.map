@@ -19,7 +19,7 @@
         "D2SoundSmpAlloc"
       ],
       "usedTypes": [
-        "D2SoundChannelStrc"
+        "TSOUNDINST"
       ],
       "dh": "77ecbc1f"
     },
@@ -37,7 +37,7 @@
         "FindChannelByHandle"
       ],
       "usedTypes": [
-        "D2SoundChannelStrc"
+        "TSOUNDINST"
       ],
       "dh": "c00ca1ff",
       "paramStorage": [
@@ -79,7 +79,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2SoundChannelStrc"
+        "TSOUNDINST"
       ],
       "dh": "a88b9d5b",
       "paramStorage": [
@@ -110,14 +110,14 @@
         "exit"
       ],
       "usedTypes": [
-        "D2SoundChannelStrc",
+        "TSOUNDINST",
         "D2SoundListNodeStrc",
         "int32_t"
       ],
       "dh": "90b5dfe6",
       "paramStorage": [
         [
-          "pChannel",
+          "pInst",
           "EDI:4"
         ]
       ]
@@ -184,7 +184,7 @@
         "GetPlaybackStatus"
       ],
       "usedTypes": [
-        "D2ClientSoundChannelStrc",
+        "TSOUNDCHANNEL",
         "int32_t",
         "uint32_t"
       ],
@@ -235,7 +235,7 @@
         "SoundsGetLineBySoundId"
       ],
       "usedTypes": [
-        "D2SoundChannelStrc",
+        "TSOUNDINST",
         "D2SoundsTxt",
         "int32_t"
       ],
@@ -263,7 +263,7 @@
         "FindInLinkedList"
       ],
       "usedTypes": [
-        "D2SoundChannelStrc",
+        "TSOUNDINST",
         "D2SoundsTxt",
         "int32_t"
       ],
@@ -298,7 +298,7 @@
         "FindInLinkedList"
       ],
       "usedTypes": [
-        "D2SoundChannelStrc",
+        "TSOUNDINST",
         "intptr_t"
       ],
       "dh": "b4a4a304",
@@ -330,7 +330,7 @@
         "GetGlobal3"
       ],
       "usedTypes": [
-        "D2SoundChannelStrc",
+        "TSOUNDINST",
         "D2SoundsTxt",
         "int32_t"
       ],
@@ -362,7 +362,7 @@
         "GetScreenCoords"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "POINT",
         "int32_t"
       ],
@@ -403,7 +403,7 @@
       "usedTypes": [
         "D2SoundEnvironTxt",
         "D2SoundsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t",
         "uint32_t"
       ],
@@ -438,7 +438,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2SoundChannelStrc",
+        "TSOUNDINST",
         "int32_t"
       ],
       "dh": "4817b357",
@@ -516,10 +516,10 @@
         "AllocUnitSfxData"
       ],
       "usedTypes": [
-        "D2SoundChannelStrc",
+        "TSOUNDINST",
         "D2SoundsTxt",
-        "D2UnitStrc",
-        "eD2Sounds",
+        "UNIT",
+        "ESOUND",
         "int32_t"
       ],
       "dh": "58ff93bf",
@@ -614,7 +614,7 @@
         "PlayItemSound"
       ],
       "usedTypes": [
-        "D2SoundChannelStrc",
+        "TSOUNDINST",
         "int32_t"
       ],
       "dh": "2aa3be6a",
@@ -806,7 +806,7 @@
         "exit"
       ],
       "usedTypes": [
-        "D2ClientSoundChannelStrc",
+        "TSOUNDCHANNEL",
         "int32_t",
         "uint32_t"
       ],
@@ -832,7 +832,7 @@
         "IsChannelAvailable"
       ],
       "usedTypes": [
-        "D2SoundChannelStrc",
+        "TSOUNDINST",
         "int32_t",
         "uint32_t"
       ],
@@ -873,7 +873,7 @@
         "CalcHypotenusePowered"
       ],
       "usedTypes": [
-        "D2UnitStrc",
+        "UNIT",
         "POINT"
       ],
       "dh": "e0d76380",
@@ -899,8 +899,8 @@
         "sFindActiveStreamChannel"
       ],
       "usedTypes": [
-        "D2SoundChannelStrc",
-        "D2UnitStrc",
+        "TSOUNDINST",
+        "UNIT",
         "uint32_t"
       ],
       "dh": "f74bd059",
@@ -951,7 +951,7 @@
       "usedTypes": [
         "D2SoundChannelNodeStrc",
         "D2SoundChannelNodeStrc *",
-        "D2SoundChannelStrc",
+        "TSOUNDINST",
         "D2SoundListNodeStrc",
         "D2SoundsTxt",
         "int32_t",
@@ -969,7 +969,7 @@
           "EDX:4"
         ],
         [
-          "nFadeDelay",
+          "dwFadeBeginDelay",
           "Stack[0x4]:4"
         ],
         [
@@ -1022,16 +1022,16 @@
         "exit"
       ],
       "usedTypes": [
-        "D2ClientSoundChannelStrc",
+        "TSOUNDCHANNEL",
         "D2FloatIntUnion",
         "D2SoundChannelNodeStrc",
-        "D2SoundChannelStrc",
+        "TSOUNDINST",
         "D2SoundEnvironTxt",
         "D2SoundListNodeStrc",
         "D2SoundsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "eD2GSGameType",
-        "eD2Sounds",
+        "ESOUND",
         "int32_t",
         "uint32_t"
       ],
@@ -1059,7 +1059,7 @@
         "StopChannelGracefully"
       ],
       "usedTypes": [
-        "D2SoundChannelStrc",
+        "TSOUNDINST",
         "D2SoundsTxt"
       ],
       "dh": "0792cc8a",
@@ -1091,9 +1091,9 @@
         "sStopUnitSound"
       ],
       "usedTypes": [
-        "D2SoundChannelStrc",
+        "TSOUNDINST",
         "D2SoundsTxt",
-        "D2UnitStrc",
+        "UNIT",
         "int32_t"
       ],
       "dh": "c8aa8bff",

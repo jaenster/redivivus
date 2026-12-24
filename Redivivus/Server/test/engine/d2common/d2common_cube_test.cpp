@@ -27,7 +27,7 @@ D2DataTableTxtStrc * Data() {
 
 // A name link GetLinkNodeIndex can search without halting: one with records has its node tree.
 bool LinkSearchable(D2TxtLinkStrc * pLink) {
-    return pLink && (pLink->nRecords == 0 || pLink->pTxtLinkNode);
+    return pLink && (pLink->nRecords == 0 || pLink->pStrTbl);
 }
 
 uint32_t Code(const char * sz) {
@@ -332,8 +332,8 @@ TEST_CASE("d2common: the cube recipes are indexed from the loaded table") {
     ENGINE_TEST_REQUIRE_DATA();
     const int nCount = Cube::GetRecipeCount();
     REQUIRE(nCount > 0);
-    CHECK(Cube::GetRecipeByIndex(0) == Cube::pTxtCubeMain);
-    CHECK(Cube::GetRecipeByIndex(nCount - 1) == Cube::pTxtCubeMain + (nCount - 1));
+    CHECK(Cube::GetRecipeByIndex(0) == Cube::sgptCubeRecipes);
+    CHECK(Cube::GetRecipeByIndex(nCount - 1) == Cube::sgptCubeRecipes + (nCount - 1));
     // Every recipe takes 1 to 7 inputs.
     for (int i = 0; i < nCount; ++i) {
         const int nNum = Cube::GetRecipeByIndex(i)->nNumInputs;

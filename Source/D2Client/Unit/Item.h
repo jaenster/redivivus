@@ -22,10 +22,10 @@ struct D2SCmdItemUpdateRequirementsMetStrc;
 struct D2SCmdSetItemBrokenStrc;
 struct D2InventoryStrc;
 struct D2ItemsTxt;
-struct D2RoomStrc;
+struct ROOM;
 struct D2SkillStrc;
 struct D2StatListExStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct SGAMEDATA;
 typedef int eD2ItemFlag;
 typedef uint32_t eD2Skills;
@@ -34,11 +34,11 @@ typedef uint32_t eD2UnitStat;
 typedef uint8_t eInventoryPage;
 #ifndef RECON_FPTD_D2ItemSpellDestroy
 #define RECON_FPTD_D2ItemSpellDestroy
-typedef BOOL (__fastcall *D2ItemSpellDestroy)(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pItem, struct D2UnitStrc * pTarget, int nX, int nY, eD2Skills eD2Skill);
+typedef BOOL (__fastcall *D2ItemSpellDestroy)(::SGAMEDATA * pGame, struct UNIT * pUnit, struct UNIT * pItem, struct UNIT * pTarget, int nX, int nY, eD2Skills eD2Skill);
 #endif
 #ifndef RECON_FPTD_D2ItemSpellInit
 #define RECON_FPTD_D2ItemSpellInit
-typedef BOOL (__fastcall *D2ItemSpellInit)(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pItem, struct D2UnitStrc * pTarget, int nX, int nY, eD2Skills eD2Skill);
+typedef BOOL (__fastcall *D2ItemSpellInit)(::SGAMEDATA * pGame, struct UNIT * pUnit, struct UNIT * pItem, struct UNIT * pTarget, int nX, int nY, eD2Skills eD2Skill);
 #endif
 #ifndef RECON_FPTD_pfnSkillCalcOp
 #define RECON_FPTD_pfnSkillCalcOp
@@ -99,8 +99,8 @@ struct D2ItemsEventMethodStrc {
 #ifndef D2_DEFINED_D2ItemSpellStrc
 #define D2_DEFINED_D2ItemSpellStrc
 struct D2ItemSpellStrc {
-    /* 0x00 */ BOOL (__fastcall *pSpellInit)(::SGAMEDATA *, struct D2UnitStrc *, struct D2UnitStrc *, struct D2UnitStrc *, int, int, eD2Skills);
-    /* 0x04 */ BOOL (__fastcall *pSpellDestroy)(::SGAMEDATA *, struct D2UnitStrc *, struct D2UnitStrc *, struct D2UnitStrc *, int, int, eD2Skills);
+    /* 0x00 */ BOOL (__fastcall *pfnSpellInit)(::SGAMEDATA *, struct UNIT *, struct UNIT *, struct UNIT *, int, int, eD2Skills);
+    /* 0x04 */ BOOL (__fastcall *pfnSpell)(::SGAMEDATA *, struct UNIT *, struct UNIT *, struct UNIT *, int, int, eD2Skills);
 };
 
 #endif // D2_DEFINED_D2ItemSpellStrc
@@ -108,7 +108,7 @@ struct D2ItemSpellStrc {
 #define D2_DEFINED_D2ItemsTableStrc
 struct D2ItemsTableStrc {
     /* 0x00 */ int nSize;
-    /* 0x04 */ struct D2ItemsTxt * pItems;
+    /* 0x04 */ struct D2ItemsTxt * ptItemStats;
     /* 0x08 */ struct D2ItemsTxt * pWeapons;
     /* 0x0C */ int nWeaponsSize;
     /* 0x10 */ struct D2ItemsTxt * pArmor;
@@ -151,12 +151,12 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2UnitDataItemDetailsStrc {
     /* 0x00 */ uint32_t classId;
     /* 0x04 */ uint16_t x;
     /* 0x06 */ uint16_t y;
-    /* 0x08 */ uint8_t nAnimMode;
+    /* 0x08 */ uint8_t bMode;
     /* 0x09 */ uint8_t reserved_09;
     /* 0x0A */ uint8_t reserved_0A;
     /* 0x0B */ uint8_t reserved_0B;
     /* 0x0C */ eD2ItemFlag flags;
-    /* 0x10 */ uint8_t nInvPage;
+    /* 0x10 */ uint8_t bPage;
     /* 0x11 */ uint8_t nBodyLoc;
     /* 0x12 */ uint16_t reserved_12_13;
     /* 0x14 */ uint32_t usedSockets;
@@ -175,29 +175,29 @@ namespace D2Client::UNIT {
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
 // @sourcefile .\UNIT\Item.cpp
-void __fastcall RemoveItemStatsFromOwner(struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, int32_t bRecalc, int32_t bUpdateResources);
-BOOL __fastcall CanUseSkill(struct D2UnitStrc * pUnit, struct D2SkillStrc * pSkill);
-int32_t __fastcall CheckItemEquipRequirements(struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2);
+void __fastcall RemoveItemStatsFromOwner(struct UNIT * pUnit, struct UNIT * pUnit2, int32_t bRecalc, int32_t bUpdateResources);
+BOOL __fastcall CanUseSkill(struct UNIT * pUnit, struct D2SkillStrc * pSkill);
+int32_t __fastcall CheckItemEquipRequirements(struct UNIT * pUnit, struct UNIT * pUnit2);
 // Sets an item unit's animation mode and places it in the world. For mode Run (on-ground targetable), initialises a static path, blocks collision, and adds the unit to pRoom. For mode TownNeutral (dropped item), does the same and also plays the drop sound. Modes Death/Neutral/Walk/TownWalk/GetHit clear the targetable flag. When nParam is non-zero, marks the item identified, allocates a fresh stat list, and creates an inventory struct if the item type supports one.
-void __fastcall SetAnimModeAndPlace(struct D2UnitStrc * pUnit, struct D2RoomStrc * pRoom, int32_t nX, int32_t nY, int32_t nAnimMode, int32_t bInitItemData);
-void __fastcall FreeItemUnit(struct D2UnitStrc * pUnit);
+void __fastcall SetAnimModeAndPlace(struct UNIT * pUnit, struct ROOM * pRoom, int32_t nX, int32_t nY, int32_t nAnimMode, int32_t bInitItemData);
+void __fastcall FreeItemUnit(struct UNIT * pUnit);
 // Updates a ground-item unit's animation state and targetability flag each frame. Death/Neutral/Walk/GetHit/TownWalk modes clear UNITFLAG_TARGETABLE. Run mode sets UNITFLAG_TARGETABLE and adds OVERLAY_itemgleam if not already present. TownNeutral advances the frame and transitions to Run when the cycle ends. Halts on unexpected anim mode or null unit.
-void __fastcall UpdateItemAnimation(struct D2UnitStrc * pUnit);
-void __fastcall ItemMessage(int32_t eMessageType, struct D2UnitStrc * pUnit, int32_t pMessage, int32_t nUpdateFlag);
+void __fastcall UpdateItemAnimation(struct UNIT * pUnit);
+void __fastcall ItemMessage(int32_t eMessageType, struct UNIT * pUnit, int32_t pMessage, int32_t nUpdateFlag);
 // Client-side handler for S2C packet 0x47. Recalculates all equipped item states for the unit identified in the packet. Walks inventory charms (enables qualifying ones), iterates body slots 0-10 (disables items failing requirements, re-enables items passing requirements in a convergence loop up to 100 iterations), recalculates set bonuses for quality-5 items, and reloads character GFX if equipment changed. Source: .\\UNIT\\Item.cpp
 // EDX bFromNetwork: 1 from the network handler, 0 from the two local callers; overwritten here before any read.
 void __fastcall CltRecalcAllEquippedItems(struct D2SCmdItemUpdateModifiersStrc * pBytes, int32_t bFromNetwork);
 // Client-side handler for S2C packet 0x48. Identical logic to CltRecalcAllEquippedItems (0x47 handler) — recalculates equipped item requirement states, enables/disables items based on current stats, handles set bonuses and GFX reload.
 void __fastcall CltRecalcAllEquippedItems2(struct D2SCmdItemUpdateRequirementsMetStrc * pBytes);
-void __fastcall RecalcAllEquippedItemsECX(struct D2UnitStrc * pUnit);
-uint32_t __fastcall SetItemInBodyLocation(struct D2InventoryStrc * pInventory, struct D2UnitStrc * pItem, uint32_t eBodyLoc);
+void __fastcall RecalcAllEquippedItemsECX(struct UNIT * pUnit);
+uint32_t __fastcall SetItemInBodyLocation(struct D2InventoryStrc * pInventory, struct UNIT * pItem, uint32_t eBodyLoc);
 // Returns the drop-sound ID for an item unit. First reads wDropSound from the item's ItemsTxt row. If the item is unique (quality 7), overrides with the UniqueItemsTxt dropsound field; if set (quality 5), overrides with SetItemsTxt dropsound. Returns 0 for null input or when no positive sound is found.
-int32_t __fastcall SoundGetIdFromUnit(struct D2UnitStrc * pUnit);
-int32_t __fastcall PlayItemUseSound(struct D2UnitStrc * pUnit);
+int32_t __fastcall SoundGetIdFromUnit(struct UNIT * pUnit);
+int32_t __fastcall PlayItemUseSound(struct UNIT * pUnit);
 void __stdcall ResetWeaponHandClassIds();
-// Finds the UNITSTAT_item_charged_skill stat matching nParam/nStatLevel on pUnit or any item in its inventory (recursive), then resets the charge count to min(level, nMaxCharge). Used when charged skill charges are restored (e.g. town portal refresh). Returns 1 if the stat was found and updated, 0 otherwise.
-BOOL __fastcall UpdateChargedSkillStat(struct D2UnitStrc * pUnit, int32_t nSkillId, uint32_t nStatLevel, int32_t nMaxCharge);
-// Client-side handler for an item stat-update network message: applies a stat change to a client-side item (located by GUID) and re-evaluates which equipped/charm items remain valid. For UNITSTAT_item_charged_skill it forwards to UpdateChargedSkillStat. Otherwise, if bSetStat it writes the stat (SetUnitStat), then (unless the stat is quantity) re-runs equip validation over the player: re-enables active charms whose requirements are now met, disables/removes equipped body-loc items that no longer meet requirements (iterating body locs 0-0xA, looping up to 100 passes until stable), handles weapon-swap and gfx mode flags, reapplies socketable/equip stats, and for set items recalculates owner stats. Saves/restores skill selections around the pass and, if anything changed (bNeedsGfxReload), reloads the unit's mode COF (player) or sends MonsterMessage 7. For quantity>0 it just clears the item's cursor/disabled flags. No return.
+// Finds the STATS_ITEM_CHARGED_SKILL stat matching nParam/nStatLevel on pUnit or any item in its inventory (recursive), then resets the charge count to min(level, nMaxCharge). Used when charged skill charges are restored (e.g. town portal refresh). Returns 1 if the stat was found and updated, 0 otherwise.
+BOOL __fastcall UpdateChargedSkillStat(struct UNIT * pUnit, int32_t nSkillId, uint32_t nStatLevel, int32_t nMaxCharge);
+// Client-side handler for an item stat-update network message: applies a stat change to a client-side item (located by GUID) and re-evaluates which equipped/charm items remain valid. For STATS_ITEM_CHARGED_SKILL it forwards to UpdateChargedSkillStat. Otherwise, if bSetStat it writes the stat (SetUnitStat), then (unless the stat is quantity) re-runs equip validation over the player: re-enables active charms whose requirements are now met, disables/removes equipped body-loc items that no longer meet requirements (iterating body locs 0-0xA, looping up to 100 passes until stable), handles weapon-swap and gfx mode flags, reapplies socketable/equip stats, and for set items recalculates owner stats. Saves/restores skill selections around the pass and, if anything changed (bNeedsGfxReload), reloads the unit's mode COF (player) or sends MonsterMessage 7. For quantity>0 it just clears the item's cursor/disabled flags. No return.
 // @sourcefile .\UNIT\Item.cpp
 void __fastcall HandleStatUpdatePacket(DWORD nUnitGUID, char bSetStat, eD2UnitStat eUnitStat, int32_t nValue, uint16_t nStatParam);
 void __fastcall HandleItemFlagEditPacket(struct D2SCmdItemSetFlagStrc * pbPacket);
@@ -205,21 +205,21 @@ void __fastcall HandleCursorItemRemoval(struct D2SCmdDestroyHandItemStrc * pbPac
 void __fastcall HandleItemToCursor(uint8_t * pBytes);
 int __fastcall Unknown1(int nInvType);
 // @sourcefile .\UNIT\Item.cpp
-void __fastcall RemoveUninterruptableState(struct D2UnitStrc * pUnit);
-void __fastcall ClearUnitState(struct D2UnitStrc * pUnit, eD2States eState, struct D2StatListExStrc * dwParam);
-void __fastcall RemoveClientSide(struct D2UnitStrc * pUnit);
+void __fastcall RemoveUninterruptableState(struct UNIT * pUnit);
+void __fastcall ClearUnitState(struct UNIT * pUnit, eD2States eState, struct D2StatListExStrc * dwParam);
+void __fastcall RemoveClientSide(struct UNIT * pUnit);
 // Returns a full 32-bit value: every return path writes all of EAX (MOV EAX,imm32 / XOR EAX,EAX / MOVZX EAX,<narrow>).
-BOOL __fastcall PlayerIsUnInterruptable(struct D2UnitStrc * pUnit);
-// Handles an item break/repair state-change packet (pPacket carries item GUID at +6, owner unit type/id at +1/+2, action code at +10, broken flag at +0xe). Action 0x100 = item broke: sets ITEMFLAG_BROKEN, removes the item from the body and recalculates equipped stats, then iterates the owner's body slots disabling items whose equip requirements no longer hold and re-enabling charms; loops (up to 100 passes) to settle dependent gear, restores skill selections, and reloads the unit's GFX/COF. Action 0x200 = item repaired: clears ITEMFLAG_BROKEN, re-equips it on the body, and recalculates all equipped items. No-op if item or owner unit can't be found.
+BOOL __fastcall PlayerIsUnInterruptable(struct UNIT * pUnit);
+// Handles an item break/repair state-change packet (pPacket carries item GUID at +6, owner unit type/id at +1/+2, action code at +10, broken flag at +0xe). Action 0x100 = item broke: sets ITEM_FLAG_BROKEN, removes the item from the body and recalculates equipped stats, then iterates the owner's body slots disabling items whose equip requirements no longer hold and re-enabling charms; loops (up to 100 passes) to settle dependent gear, restores skill selections, and reloads the unit's GFX/COF. Action 0x200 = item repaired: clears ITEM_FLAG_BROKEN, re-equips it on the body, and recalculates all equipped items. No-op if item or owner unit can't be found.
 void __fastcall HandleItemRepairBreak(struct D2SCmdSetItemBrokenStrc * pPacket);
 void __fastcall HandleItemCopyToCursor(uint8_t * pBytes);
 // Re-validates and re-applies all socketed/equipped item effects for a unit's inventory. For each item carrying a socket-filler, re-enables charms whose owner is empty and whose equip requirements are met, then iterates the 11 body-location slots: disables items failing equip requirements (removing them from body), repeatedly re-equips items now meeting requirements (up to 100 passes), and re-applies set-item (quality==5) bonus stats. Saves/restores skill selections around the recalc and triggers a GFX mode-COF reload (player) or MonsterMessage(7) if anything changed. Finally frees the recursive child inventories. Halts via Fog ErrorManager on inventory-consistency failures.
 // @sourcefile .\UNIT\Item.cpp
-void __fastcall HandleUnsocketItems(struct D2UnitStrc * pUnit);
+void __fastcall HandleUnsocketItems(struct UNIT * pUnit);
 // @sourcefile .\UNIT\Item.cpp
 void __fastcall HandleItemAddToGround(uint8_t * pBytes);
 void __fastcall HandleItemPickedFromGround(uint8_t * pBytes);
-// Client-side handler for a server packet indicating an item was dropped to the ground. Extracts item details from the packet; if the item already exists client-side and is the cursor item, clears the cursor. For ITEMFLAG_RELOAD items, removes the old unit and recreates it via sCreateItemFromGroundPacket. Places the resulting item unit in the world at the packet-specified tile coordinates via SetAnimModeAndPlace.
+// Client-side handler for a server packet indicating an item was dropped to the ground. Extracts item details from the packet; if the item already exists client-side and is the cursor item, clears the cursor. For ITEM_FLAG_RECREATE items, removes the old unit and recreates it via sCreateItemFromGroundPacket. Places the resulting item unit in the world at the packet-specified tile coordinates via SetAnimModeAndPlace.
 void __fastcall HandleItemDroppedToGround(uint8_t * pBytes);
 // Client-side handler that drops an item to the ground from a packet. Extracts item details from the packet body via ExtractItemDetails, then locates the existing item unit. If the item was equipped on the local player it is unequipped: swaps the primary weapon, clears GFX mode flags for its body location, and runs the full equip-requirement recalc loop over the 11 body slots (disable items failing requirements, re-equip qualifying ones up to 100 passes, re-apply set-item bonuses), reloading the unit mode COF. Removes the old item from the server object table, then creates the ground item from the packet (sCreateItemFromGroundPacket) and clears its uninterruptable state. Halts via Fog ErrorManager on inconsistent state.
 // @sourcefile .\UNIT\Item.cpp
@@ -242,13 +242,13 @@ void __fastcall HandleItemUnequip(uint8_t * pBytes);
 void __stdcall HandleSwapBodyEquipItem(uint8_t * pPacket, struct D2UnitDataItemDetailsStrc * pItemDetails);
 void __fastcall HandleItemSwapBodyItem(uint8_t * pBytes);
 void __fastcall HandleItemWeaponSwitch(uint8_t * pPacket);
-// Client handler for a server packet that updates an existing item's quantity/stats (e.g. after stacking gold/potions). Locates the item by GUID, reloads its save data from the packet; on failure removes the item. If the item is not ITEMFLAG_IGNORE, clears the player's cursor inventory and refreshes the on-hand item display via ItemSetItemOnHand. Halts if the player or inventory is null.
+// Client handler for a server packet that updates an existing item's quantity/stats (e.g. after stacking gold/potions). Locates the item by GUID, reloads its save data from the packet; on failure removes the item. If the item is not ITEM_FLAG_IGNORE, clears the player's cursor inventory and refreshes the on-hand item display via ItemSetItemOnHand. Halts if the player or inventory is null.
 void __fastcall D2GSHandleItemAddQuantity(uint8_t * pPacket);
 // Client-side handler for a shop/NPC item packet (pbParam = packet bytes; pbParam[1]=sub-action, pbParam[4..]=item GUID). Parses item details, resolves the interacted NPC unit and its inventory. Sub-action 0xc removes an item from the shop view (resets shop UI, removes the item from the client object table). Otherwise it creates/locates the client-side item, sets its inventory page, and if CheckGridCollisions says it fits, places it into the NPC's shop container at the parsed (x,y) and flags the inventory for refresh. No-op if NPC, inventory, or item is missing/invalid page (0xff).
 // @sourcefile .\UNIT\Item.cpp
 void __fastcall HandleItemInShop(uint8_t * pPacket);
 void __fastcall HandleItemSwapInContainer(uint8_t * pPacket);
-// Client packet handler that places an item into the player's belt inventory. Extracts item details from the raw packet buffer, locates or creates the item unit, sets its anim/page, positions it in the inventory grid via PutItemInInventory, validates belt slot placement, applies charm stats if active, marks the item as sorted, refreshes the cursor item, sets the belt-slot hover flag, and notifies the NPC-menu system.
+// Client packet handler that places an item into the player's belt inventory. Extracts item details from the raw packet buffer, locates or creates the item unit, sets its anim/page, positions it in the inventory grid via INVENTORYAddItem, validates belt slot placement, applies charm stats if active, marks the item as sorted, refreshes the cursor item, sets the belt-slot hover flag, and notifies the NPC-menu system.
 void __fastcall HandleItemPutInBelt(uint8_t * pPacket);
 // Client-side packet handler that removes an item from the player's belt. Extracts item details from the raw packet bytes, looks up the player and item units, validates belt membership, clears the belt slot hover UI, removes the item's stat contributions from the player, and either drops the item to ground (if not flagged REMOVED) or removes it from the server object table. Calls ERROR_Halt on missing player/inventory.
 // @sourcefile .\UNIT\Item.cpp
@@ -257,19 +257,19 @@ void __fastcall HandleItemRemoveFromBelt(uint8_t * pPacket);
 // @sourcefile .\UNIT\Item.cpp
 void __stdcall HandleSwapBeltOldItem(uint8_t * pBytes, struct D2UnitDataItemDetailsStrc * itemDetails);
 void __fastcall HandleItemSwapInBelt(uint8_t * pBytes);
-// Client-side handler that places or removes an item from the cursor. On removal (byte[1]==-1): clears ITEMFLAG_CURSOR, removes uninterruptable state, calls ItemSetItemOnHand(null). On pickup: auto-opens inventory if item type matches gaaCursorAutoOpenInventoryTypes, sets ITEMFLAG_CURSOR and calls SetCursorItem.
+// Client-side handler that places or removes an item from the cursor. On removal (byte[1]==-1): clears ITEM_FLAG_CURSOR, removes uninterruptable state, calls ItemSetItemOnHand(null). On pickup: auto-opens inventory if item type matches gaaCursorAutoOpenInventoryTypes, sets ITEM_FLAG_CURSOR and calls SetCursorItem.
 void __fastcall HandleItemCursorAssign(struct D2SCmdSetSpellIconStrc * pPacket);
 // Process auto-unequip packet from client when item no longer meets requirements
 // @sourcefile .\UNIT\Item.cpp
 void __fastcall HandleItemAutoUnequip(uint8_t * pPacketData);
-// Client handler for a packet placing a socketable item into an owner unit's socket. Extracts item details, finds the owner unit (any type) and socket item by GUID; creates the socket item if it doesn't exist. Sets the item's position/page, inserts it into the owner's inventory, applies socketable+equip stats via sApplySocketableAndEquipStats. If not ITEMFLAG_IGNORE, refreshes the local player's cursor. Halts on missing inventory.
+// Client handler for a packet placing a socketable item into an owner unit's socket. Extracts item details, finds the owner unit (any type) and socket item by GUID; creates the socket item if it doesn't exist. Sets the item's position/page, inserts it into the owner's inventory, applies socketable+equip stats via sApplySocketableAndEquipStats. If not ITEM_FLAG_IGNORE, refreshes the local player's cursor. Halts on missing inventory.
 void __fastcall HandleItemInSocket(uint8_t * pPacket);
-// Client-side handler for the server packet that equips/moves an item to a body location. Extracts item details from the packet (ExtractItemDetails), resolves the target unit and (for the local player) the moved item, then either reuses the existing item, recreates it on RELOAD, or builds a fresh item from the body packet. Places the item into the equipped inventory slot (PutItemInInventory + SetItemInBodyLocation), updates the primary weapon, reloads the unit's COF gfx, and applies equip/socketable stats. Then runs the full equipped-item recalculation pass: enabling active charms, disabling items whose requirements are no longer met, re-enabling now-valid items (iterating up to 100 passes until stable), and re-applying set-item (quality 5) bonuses, saving/restoring skill selections around it. Halts on inventory/item invariants. No return value.
+// Client-side handler for the server packet that equips/moves an item to a body location. Extracts item details from the packet (ExtractItemDetails), resolves the target unit and (for the local player) the moved item, then either reuses the existing item, recreates it on RELOAD, or builds a fresh item from the body packet. Places the item into the equipped inventory slot (INVENTORYAddItem + SetItemInBodyLocation), updates the primary weapon, reloads the unit's COF gfx, and applies equip/socketable stats. Then runs the full equipped-item recalculation pass: enabling active charms, disabling items whose requirements are no longer met, re-enabling now-valid items (iterating up to 100 passes until stable), and re-applying set-item (quality 5) bonuses, saving/restoring skill selections around it. Halts on inventory/item invariants. No return value.
 // @sourcefile .\UNIT\Item.cpp
 void __fastcall HandleItemMoveToBodyLoc(uint8_t * pPacket);
 // Client-side handler for a server item-update packet. Parses item details (ExtractItemDetails) then dispatches on the action code: place item into inventory grid (creates the item, applies socketable/equip stats, charm activation), equip-on-body / remove-from-body (mode 1: swaps primary weapon, clears CelCmp mode flags, runs the full re-equip pass that disables/enables items by CheckItemEquipRequirements, recalcs equipped items and reloads the unit COF), put-in-belt (mode 2), or set-on-cursor (mode 4). Resolves the owning unit via UnitGetFromId, updates the local player's hand/weapon class ids and UI. Returns the affected item unit (or NULL); calls the unrecoverable-error halt on consistency failures. __fastcall(pbPacket).
 // @sourcefile .\UNIT\Item.cpp
-struct D2UnitStrc * __fastcall HandleItemUpdateStats(uint8_t * pbPacket);
+struct UNIT * __fastcall HandleItemUpdateStats(uint8_t * pbPacket);
 void __fastcall HandleServerItemAction(struct D2SCmdSetItemUnusedStrc * pPacket);
 #endif // D2_MODULE_D2Client
 // 22 internal functions (defined in .cpp)

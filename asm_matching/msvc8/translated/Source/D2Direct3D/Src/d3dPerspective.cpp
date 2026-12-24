@@ -47,7 +47,7 @@ void __stdcall InitPerspectiveTransformTable() {
 
 BOOL __stdcall IsPerspectiveEnabled() {
     if (pD2GFXRenderedDataStrc->bPerspectiveCapable) {
-      return pD2GFXRenderedDataStrc->bPerspectiveEnabled;
+      return pD2GFXRenderedDataStrc->fPerspective;
     }
 
     return 0;
@@ -64,8 +64,8 @@ void __fastcall AdjustPerspectivePosition(int nPosX, int nPosY, int nBais, int *
     int nDepth = (nRotatedY + nRotatedX) * 0x2d4;
     int nHeight = nBais * 0x4cc;
     uint32_t nZDivisionScale = g_aPerspectiveZDivisionTable[((nDepth * 0x376 + nHeight * 0x200) >> 0x14) - 0x1000 & 0x1fff];
-    *pXAdjust = ((int)((nRotatedY - nRotatedX) * nZDivisionScale * 0x2d4) >> 0x14) + RENDERER_nWindowWidth / 2;
-    *pYAdjust = ((int)((nHeight * 0x376 - nDepth * 0x200 >> 10) * nZDivisionScale) >> 0x14) - 0x20 + RENDERER_nWindowHeight / 2;
+    *pXAdjust = ((int)((nRotatedY - nRotatedX) * nZDivisionScale * 0x2d4) >> 0x14) + gnBufferWidth / 2;
+    *pYAdjust = ((int)((nHeight * 0x376 - nDepth * 0x200 >> 10) * nZDivisionScale) >> 0x14) - 0x20 + gnBufferHeight / 2;
 }
 
 void __fastcall PerspectiveScalePosition(int nPosX, int nPosY, int nAngle, int * pXAdjust, int * pYAdjust, BOOL bOrder) {
@@ -76,8 +76,8 @@ void __fastcall PerspectiveScalePosition(int nPosX, int nPosY, int nAngle, int *
     const int nZTableIndex = nIsoDepth * 0x376 >> 0x14;
     const int nZPerspectiveScale = g_aPerspectiveZDivisionTable[nZTableIndex - 0x1000 & 0x1fff];
     const int nYAdjust = nRawYOffset * nZPerspectiveScale >> 0x14;
-    *pXAdjust = ((nIsoY - nIsoX) * nZPerspectiveScale * 0x2d4 >> 0x14) + RENDERER_nWindowWidth / 2;
-    *pYAdjust = RENDERER_nWindowHeight / 2 + nYAdjust - 0x10;
+    *pXAdjust = ((nIsoY - nIsoX) * nZPerspectiveScale * 0x2d4 >> 0x14) + gnBufferWidth / 2;
+    *pYAdjust = gnBufferHeight / 2 + nYAdjust - 0x10;
     const int nScaleDelta = nYAdjust - ((nRawYOffset + 0x37400) * g_aPerspectiveZDivisionTable[nZTableIndex - 0xf80 & 0x1fff] >> 0x14);
     if (bOrder) {
       g_aSmackerSurfaceArray = nScaleDelta * 0x4cc >> 10;

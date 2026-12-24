@@ -18,6 +18,26 @@
 #include <stdio.h>
 #include <string.h>
 
+enum : int {
+    STORMFAC = 0x510, // the facility of Storm's error codes
+};
+
+// Indices of the messages GetString returns.
+enum : int {
+    STR_ERROR = 0,
+    STR_HEADER = 1,
+    STR_PROGRAM = 2,
+    STR_FILELINE = 3,
+    STR_FUNCTION = 4,
+    STR_OBJECT = 5,
+    STR_HANDLE = 6,
+    STR_EXPRESSION = 7,
+    STR_DESCRIPTION = 8,
+    STR_TERMINATE = 9,
+    STR_RECOVERABLE = 10,
+    STR_FILE = 11,
+};
+
 // ---- what this file calls ----
 
 void* SMsgGetDefaultWindow(void);
@@ -68,7 +88,7 @@ extern "C" void* __dso_handle;
 // STORM.CPP's option words: [1] non-zero when the debugger-only leak output is on,
 // [5] non-zero when no error log is written.
 extern uint32_t gnSSystemOption1;
-extern BOOL gbSSystemShutdownInProgress;
+extern BOOL s_suppress;
 
 // 1.14d mac: 003dfb14
 // The application's extra-information writer for the error log, or null.
@@ -76,7 +96,7 @@ void (*g_pfnErrorLogExtraInfo)(char* szBuffer, uint32_t nBufferSize);
 
 // 1.14d mac: 003cf71c
 // The message-string table the resource strings fall back to.
-const char* const gaSErrMessageStrings[12] = {
+const char* const s_displaystr[12] = {
     "ERROR #%u (0x%08x)",
     "This application has encountered a critical error:\n\n%s\n",
     "Program:\t%s\n",
@@ -147,7 +167,7 @@ static char s_szStringBuffer[0x100];
 // 1.14d mac: 003f02fc
 BOOL gbSuppressErrors;
 // 1.14d mac: 003f02f8
-bool gbSSystemErrorDialogActive;
+bool s_displaying;
 // 1.14d mac: 003f0300
 DWORD gdwStormLastErrorCode;
 
@@ -183,7 +203,7 @@ static void InternalEnterCriticalSection(void) {
     EnterCriticalSection(&s_tCriticalSection);
 }
 
-uint32_t SErrGetErrorStr(uint32_t dwErrCode, char* szBuffer, size_t nBufferSize);
+uint32_t SErrGetErrorStr(uint32_t errorcode, char* buffer, size_t bufferchars);
 
 // 1.14d mac: 0001083c
 // The resource string for an index, else the built-in text.
@@ -191,7 +211,7 @@ static const char* GetString(int32_t nErrorIndex) {
     void* hInstance = StormGetInstance();
     const char* szString = s_szStringBuffer;
     if (LoadString((int)hInstance, nErrorIndex + 0x5100, s_szStringBuffer, 0x100) == 0) {
-        szString = gaSErrMessageStrings[nErrorIndex];
+        szString = s_displaystr[nErrorIndex];
     }
     return szString;
 }
@@ -200,8 +220,8 @@ static const char* GetString(int32_t nErrorIndex) {
 static void WriteErrorLog(const char* pszText);
 
 // 1.14d mac: 0000ffaa
-int SErrDisplayError(uint32_t nErrorCode, const char* pStackTrace, int32_t nTraceFlags, const char* pCustomMsg,
-                     int32_t nMessageFlags, UINT nExitCode) {
+int SErrDisplayError(uint32_t errorcode, const char* filename, int32_t linenumber, const char* description,
+                     int32_t recoverable, UINT exitcode) {
     char szModuleFile[260];
     char szModuleName[260];
     char szErrorText[256];
@@ -213,10 +233,10 @@ int SErrDisplayError(uint32_t nErrorCode, const char* pStackTrace, int32_t nTrac
     } tFindData;
     char szCallbackTitle[260];
 
-    if (gbSuppressErrors != 0 || gbSSystemErrorDialogActive) {
+    if (gbSuppressErrors != 0 || s_displaying) {
         return 0;
     }
-    gbSSystemErrorDialogActive = true;
+    s_displaying = true;
     InternalEnterCriticalSection();
     SLogFlushAll();
     szModuleFile[0] = '\0';
@@ -236,73 +256,73 @@ int SErrDisplayError(uint32_t nErrorCode, const char* pStackTrace, int32_t nTrac
         memmove(szModuleFile, pSlash + 1, strlen(pSlash + 1) + 1);
     }
     szErrorText[0] = '\0';
-    SErrGetErrorStr(nErrorCode, szErrorText, 0x100);
+    SErrGetErrorStr(errorcode, szErrorText, 0x100);
     if (szErrorText[0] == '\0') {
-        SStrPrintf(szErrorText, 0x100, GetString(0), nErrorCode & 0xffff, nErrorCode);
+        SStrPrintf(szErrorText, 0x100, GetString(STR_ERROR), errorcode & 0xffff, errorcode);
     }
     char* pCursor;
     bool bHasTrace;
-    if (pStackTrace == NULL) {
+    if (filename == NULL) {
         pCursor = szFullMessage;
         bHasTrace = false;
     } else {
-        pCursor = szFullMessage + SStrCopy(szFullMessage, pStackTrace, 0x800);
+        pCursor = szFullMessage + SStrCopy(szFullMessage, filename, 0x800);
         bHasTrace = true;
     }
-    if (0 < nTraceFlags) {
-        SStrPrintf(pCursor, szErrorText - pCursor, "(%u)", nTraceFlags);
+    if (0 < linenumber) {
+        SStrPrintf(pCursor, szErrorText - pCursor, "(%u)", linenumber);
         pCursor += SStrLen(pCursor);
     }
-    SStrPrintf(pCursor, szErrorText - pCursor, " : error %lu: ", nErrorCode & 0xffff);
+    SStrPrintf(pCursor, szErrorText - pCursor, " : error %lu: ", errorcode & 0xffff);
     uint32_t nLength = SStrLen(pCursor);
     SStrCopy(pCursor + nLength, szErrorText, (int32_t)(szErrorText - (pCursor + nLength)));
     OutputDebugString(szFullMessage);
-    SStrPrintf(szFullMessage, 0x800, GetString(1), szErrorText);
+    SStrPrintf(szFullMessage, 0x800, GetString(STR_HEADER), szErrorText);
     uint32_t nUsed = SStrLen(szFullMessage);
-    SStrPrintf(szFullMessage + nUsed, 0x800 - nUsed, GetString(2), szModuleFile);
+    SStrPrintf(szFullMessage + nUsed, 0x800 - nUsed, GetString(STR_PROGRAM), szModuleFile);
     int nOffset = SStrLen(szFullMessage + nUsed) + nUsed;
     pCursor = szFullMessage + nOffset;
-    if (bHasTrace && *pStackTrace != '\0') {
+    if (bHasTrace && *filename != '\0') {
         int32_t nStringIndex;
         const char* szFormat;
-        switch (nTraceFlags) {
+        switch (linenumber) {
         case -5:
             nStringIndex = 0xe;
             szFormat = GetString(nStringIndex);
             break;
-        case -4:
-            nStringIndex = 0xb;
+        case SERR_LINECODE_FILE:
+            nStringIndex = STR_FILE;
             szFormat = GetString(nStringIndex);
             break;
-        case -3:
-            nStringIndex = 6;
+        case SERR_LINECODE_HANDLE:
+            nStringIndex = STR_HANDLE;
             szFormat = GetString(nStringIndex);
             break;
-        case -2:
-            nStringIndex = 5;
+        case SERR_LINECODE_OBJECT:
+            nStringIndex = STR_OBJECT;
             szFormat = GetString(nStringIndex);
             break;
-        case -1:
-            nStringIndex = 4;
+        case SERR_LINECODE_FUNCTION:
+            nStringIndex = STR_FUNCTION;
             szFormat = GetString(nStringIndex);
             break;
         default:
-            szFormat = GetString(3);
+            szFormat = GetString(STR_FILELINE);
             break;
         }
-        SStrPrintf(pCursor, 0x800 - nOffset, szFormat, pStackTrace);
+        SStrPrintf(pCursor, 0x800 - nOffset, szFormat, filename);
         pCursor = szFullMessage + SStrLen(pCursor) + nOffset;
     }
     const char* szCustom = "";
     int32_t nTailIndex;
-    if (nErrorCode == 0x85100000) {
-        if (pCustomMsg != NULL) {
-            szCustom = pCustomMsg;
+    if (errorcode == STORM_ERROR_ASSERTION) {
+        if (description != NULL) {
+            szCustom = description;
         }
         nTailIndex = 7;
     } else {
-        if (pCustomMsg != NULL) {
-            szCustom = pCustomMsg;
+        if (description != NULL) {
+            szCustom = description;
         }
         nTailIndex = 8;
     }
@@ -311,10 +331,10 @@ int SErrDisplayError(uint32_t nErrorCode, const char* pStackTrace, int32_t nTrac
     if (s_pfnDisplayError != NULL) {
         const char* szTrace = "";
         if (bHasTrace) {
-            szTrace = pStackTrace;
+            szTrace = filename;
         }
-        SStrPrintf(szCallbackTitle, 0x104, "%s %s:%i", szErrorText, szTrace, nTraceFlags);
-        s_pfnDisplayError(szCallbackTitle, szFullMessage, NULL, 0, nTraceFlags, false);
+        SStrPrintf(szCallbackTitle, 0x104, "%s %s:%i", szErrorText, szTrace, linenumber);
+        s_pfnDisplayError(szCallbackTitle, szFullMessage, NULL, 0, linenumber, false);
     }
     pCursor += nTailLength;
     // the buttons: the debugger changes the prompt and the break result
@@ -324,22 +344,22 @@ int SErrDisplayError(uint32_t nErrorCode, const char* pStackTrace, int32_t nTrac
     uint32_t nIcon;
     uint32_t nStyle;
     if (!IsDebuggerPresent()) {
-        if (nMessageFlags == 0) {
-            SStrCopy(pCursor, GetString(9), (int32_t)(szErrorText - pCursor));
+        if (recoverable == 0) {
+            SStrCopy(pCursor, GetString(STR_TERMINATE), (int32_t)(szErrorText - pCursor));
             nButton = 0;
             nMsgResult = 1;
             nIcon = 0x10;
             nStyle = 0x52000;
             nBreakResult = 0;
         } else {
-            SStrCopy(pCursor, GetString(10), (int32_t)(szErrorText - pCursor));
+            SStrCopy(pCursor, GetString(STR_RECOVERABLE), (int32_t)(szErrorText - pCursor));
             nBreakResult = 0;
             nButton = 1;
             nMsgResult = 2;
             nIcon = 0x30;
             nStyle = 0x52101;
         }
-    } else if (nMessageFlags == 0) {
+    } else if (recoverable == 0) {
         SStrCopy(pCursor, GetString(0xc), (int32_t)(szErrorText - pCursor));
         nBreakResult = 6;
         nButton = 0;
@@ -361,11 +381,11 @@ int SErrDisplayError(uint32_t nErrorCode, const char* pStackTrace, int32_t nTrac
     bool bHandled = false;
     if (pHandler != NULL) {
         const char* szHandlerMsg = "";
-        if (pCustomMsg != NULL) {
-            szHandlerMsg = pCustomMsg;
+        if (description != NULL) {
+            szHandlerMsg = description;
         }
         do {
-            if (pHandler->pfnHandler(nErrorCode, szErrorText, pStackTrace, nTraceFlags, szHandlerMsg) == 0) {
+            if (pHandler->pfnHandler(errorcode, szErrorText, filename, linenumber, szHandlerMsg) == 0) {
                 bHandled = true;
                 break;
             }
@@ -380,7 +400,7 @@ int SErrDisplayError(uint32_t nErrorCode, const char* pStackTrace, int32_t nTrac
         nMsgResult = MessageBox(hWnd, szFullMessage, szModuleName, nStyle | nIcon);
     }
     LeaveCriticalSection(&s_tCriticalSection);
-    if (gbSSystemShutdownInProgress == 0) {
+    if (s_suppress == 0) {
         pthread_mutex_lock(&s_tLogMutex);
         pthread_mutex_unlock(&s_tLogMutex);
         *pCursor = '\0';
@@ -390,31 +410,31 @@ int SErrDisplayError(uint32_t nErrorCode, const char* pStackTrace, int32_t nTrac
         DebugStr((const unsigned char*)"\pSErr break");
     } else if (nMsgResult != nButton) {
         gbSuppressErrors = 1;
-        ExitProcess(nExitCode);
-        gbSSystemErrorDialogActive = false;
+        ExitProcess(exitcode);
+        s_displaying = false;
         return 0;
     }
-    gbSSystemErrorDialogActive = false;
+    s_displaying = false;
     return 1;
 }
 
 // 1.14d mac: 00010d08
 // Appends a message source to the facility list.
-static void AddStormFacility(uint16_t wModuleId) {
+static void AddStormFacility(uint16_t facility) {
     SErrFacility** ppTail = &s_pFacilities;
     while (*ppTail != NULL) {
         ppTail = &(*ppTail)->pNext;
     }
     SErrFacility* pNode = (SErrFacility*)HeapAlloc(GetProcessHeap(), 4, 0xc);
     *ppTail = pNode;
-    pNode->wFacility = wModuleId;
+    pNode->wFacility = facility;
     (*ppTail)->hModule = StormGetInstance();
     (*ppTail)->pNext = NULL;
 }
 
 // 1.14d mac: 0001071c
-uint32_t SErrGetErrorStr(uint32_t dwErrCode, char* szBuffer, size_t nBufferSize) {
-    if (nBufferSize == 0 || szBuffer == NULL) {
+uint32_t SErrGetErrorStr(uint32_t errorcode, char* buffer, size_t bufferchars) {
+    if (bufferchars == 0 || buffer == NULL) {
         gdwStormLastErrorCode = 0x57;
         SetLastError(0x57);
         return 0;
@@ -422,7 +442,7 @@ uint32_t SErrGetErrorStr(uint32_t dwErrCode, char* szBuffer, size_t nBufferSize)
     InternalEnterCriticalSection();
     if (s_bFacilitiesRegistered == 0) {
         s_bFacilitiesRegistered = 1;
-        AddStormFacility(0x510);
+        AddStormFacility(STORMFAC);
         AddStormFacility(0x876);
         AddStormFacility(0x878);
     }
@@ -435,22 +455,22 @@ uint32_t SErrGetErrorStr(uint32_t dwErrCode, char* szBuffer, size_t nBufferSize)
             break;
         }
         ppLink = &pFacility->pNext;
-        if (pFacility->wFacility == ((dwErrCode >> 16) & 0xfff)) {
+        if (pFacility->wFacility == ((errorcode >> 16) & 0xfff)) {
             hModule = pFacility->hModule;
             break;
         }
     }
     LeaveCriticalSection(&s_tCriticalSection);
-    *szBuffer = '\0';
-    if (dwErrCode == 8) {
-        SStrPrintf(szBuffer, nBufferSize, "%s", "There is not enough free memory available to continue.");
+    *buffer = '\0';
+    if (errorcode == 8) {
+        SStrPrintf(buffer, bufferchars, "%s", "There is not enough free memory available to continue.");
         return 1;
     }
     DWORD dwFlags = 0x1000;
     if (hModule != NULL) {
         dwFlags = 0x800;
     }
-    return FormatMessage(dwFlags, hModule, dwErrCode, 0x400, szBuffer) != 0;
+    return FormatMessage(dwFlags, hModule, errorcode, 0x400, buffer) != 0;
 }
 
 // 1.14d mac: 00010d65
@@ -546,26 +566,26 @@ static void WriteErrorLog(const char* pszText) {
 }
 
 // 1.14d mac: 00010b81
-void SErrSuppressErrors(BOOL bSuppress) {
-    gbSuppressErrors = bSuppress;
+void SErrSuppressErrors(BOOL suppress) {
+    gbSuppressErrors = suppress;
 }
 
 // 1.14d mac: 00010b98
-void Storm::Source::SErr::SErrSetLastError(DWORD dwErrCode) {
-    gdwStormLastErrorCode = dwErrCode;
-    SetLastError(dwErrCode);
+void Storm::Source::SErr::SErrSetLastError(DWORD errorcode) {
+    gdwStormLastErrorCode = errorcode;
+    SetLastError(errorcode);
 }
 
-void SErrReportNamedResourceLeak(const char* szMessage, const char* szText);
+void SErrReportNamedResourceLeak(const char* handlename, const char* resourcename);
 
 // 1.14d mac: 00010bb3
-void SErrReportResourceLeak(const char* szMessage) {
-    SErrReportNamedResourceLeak(szMessage, NULL);
+void SErrReportResourceLeak(const char* handlename) {
+    SErrReportNamedResourceLeak(handlename, NULL);
 }
 
 // 1.14d mac: 00010bd1
 // "%s (%s)": raised as an error when the "Debug Memory" option is on, else just logged.
-void SErrReportNamedResourceLeak(const char* szMessage, const char* szText) {
+void SErrReportNamedResourceLeak(const char* handlename, const char* resourcename) {
     char szDescription[256];
     char szLine[200];
     if (s_bLeakOptionRead == '\0') {
@@ -573,13 +593,13 @@ void SErrReportNamedResourceLeak(const char* szMessage, const char* szText) {
         SRegLoadValue("Internal", "Debug Memory", 0, &s_nLeakOption);
     }
     if (s_nLeakOption != 0) {
-        if (szText == NULL || *szText == '\0') {
-            SStrPrintf(szDescription, 0x100, "%s", szMessage);
+        if (resourcename == NULL || *resourcename == '\0') {
+            SStrPrintf(szDescription, 0x100, "%s", handlename);
         } else {
-            SStrPrintf(szDescription, 0x100, "%s (%s)", szMessage, szText);
+            SStrPrintf(szDescription, 0x100, "%s (%s)", handlename, resourcename);
         }
         if (gnSSystemOption1 == 0) {
-            SErrDisplayError(0x8510007f, szDescription, -3, NULL, 1, 1);
+            SErrDisplayError(STORM_ERROR_HANDLE_NEVER_RELEASED, szDescription, SERR_LINECODE_HANDLE, NULL, 1, 1);
         } else {
             SStrPrintf(szLine, 200, "Storm Error : handle never released -- %s\n", szDescription);
             OutputDebugString(szLine);

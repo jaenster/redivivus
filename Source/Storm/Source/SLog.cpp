@@ -9,71 +9,76 @@
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
+enum : int {
+    FLUSHMARK = 0xc000, // a log is written to its file once it holds this many bytes
+    SLOTS = 4, // must be a power of two
+};
 
-static CRITICAL_SECTION gaSLogCritSect[4] = {}; D2_STATIC_GUARD(gaSLogCritSect, "gaSLogCritSect");
-static D2SLogStrc * gaSLogHead[4] = {}; D2_STATIC_GUARD(gaSLogHead, "gaSLogHead");
+
+static CRITICAL_SECTION s_critsect[SLOTS] = {}; D2_STATIC_GUARD(s_critsect, "s_critsect");
+static LOG * s_loghead[SLOTS] = {}; D2_STATIC_GUARD(s_loghead, "s_loghead");
 
 namespace Storm::Source::SLog {
 
 // @blizzard FlushLog (SLOG.CPP)
-static void FlushLog(D2SLogStrc * pLog) {
+static void FlushLog(LOG * logptr) {
     DWORD dwBytesWritten;
-    if (!pLog->nUsed) {
+    if (!logptr->bufferused) {
       return;
     }
 
-    /* LPOVERLAPPED lpOverlapped for WriteFile */ /* LPDWORD lpNumberOfBytesWritten for WriteFile */ /* DWORD nNumberOfBytesToWrite for WriteFile */ /* LPCVOID lpBuffer for WriteFile */ /* HANDLE hFile for WriteFile */ WriteFile(pLog->hFile, (LPCVOID)pLog->acBuffer, pLog->nUsed, &dwBytesWritten, (LPOVERLAPPED)0x0);
-    /* HANDLE hFile for FlushFileBuffers */ FlushFileBuffers(pLog->hFile);
-    pLog->nUsed = 0;
-    pLog->nLineStart = 0;
+    /* LPOVERLAPPED lpOverlapped for WriteFile */ /* LPDWORD lpNumberOfBytesWritten for WriteFile */ /* DWORD nNumberOfBytesToWrite for WriteFile */ /* LPCVOID lpBuffer for WriteFile */ /* HANDLE hFile for WriteFile */ WriteFile(logptr->file, (LPCVOID)logptr->buffer, logptr->bufferused, &dwBytesWritten, (LPOVERLAPPED)0x0);
+    /* HANDLE hFile for FlushFileBuffers */ FlushFileBuffers(logptr->file);
+    logptr->bufferused = 0;
+    logptr->pendpoint = 0;
 }
 
 // @blizzard LockLog (SLOG.CPP)
-static D2SLogStrc * __stdcall LockLog(uint32_t * pnSlotOut, int32_t bAllocate, uint32_t nHandle) {
-    if (!nHandle) {
-      *pnSlotOut = -1;
+static LOG * __stdcall LockLog(uint32_t * lockedhandle, int32_t createifnecessary, uint32_t log) {
+    if (!log) {
+      *lockedhandle = -1;
       return nullptr;
     }
 
-    uint32_t nSlot = nHandle & 3;
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(gaSLogCritSect + nSlot);
-    *pnSlotOut = nSlot;
-    D2SLogStrc** ppNext = gaSLogHead + nSlot;
-    D2SLogStrc* pLog = gaSLogHead[nSlot];
+    uint32_t nSlot = log & (SLOTS - 1);
+    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(s_critsect + nSlot);
+    *lockedhandle = nSlot;
+    LOG** ppNext = s_loghead + nSlot;
+    LOG* pLog = s_loghead[nSlot];
     while (pLog) {
-      if (pLog->nHandle == nHandle) {
+      if (pLog->log == log) {
         return pLog;
       }
 
-      ppNext = &pLog->pNext;
+      ppNext = &pLog->next;
       pLog = *ppNext;
     }
 
-    if (!bAllocate) {
-      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(gaSLogCritSect + nSlot);
-      *pnSlotOut = -1;
+    if (!createifnecessary) {
+      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(s_critsect + nSlot);
+      *lockedhandle = -1;
       return nullptr;
     }
 
-    D2SLogStrc* pContext;
-    /* DWORD flProtect for VirtualAlloc */ /* DWORD flAllocationType for VirtualAlloc */ /* SIZE_T dwSize for VirtualAlloc */ /* LPVOID lpAddress for VirtualAlloc */ pContext = (D2SLogStrc*)VirtualAlloc((LPVOID)0x0, sizeof(D2SLogStrc), 0x1000, 4);
+    LOG* pContext;
+    /* DWORD flProtect for VirtualAlloc */ /* DWORD flAllocationType for VirtualAlloc */ /* SIZE_T dwSize for VirtualAlloc */ /* LPVOID lpAddress for VirtualAlloc */ pContext = (LOG*)VirtualAlloc((LPVOID)0x0, sizeof(LOG), 0x1000, 4);
     *ppNext = pContext;
     if (!pContext) {
-      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(gaSLogCritSect + nSlot);
-      *pnSlotOut = -1;
+      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(s_critsect + nSlot);
+      *lockedhandle = -1;
       return nullptr;
     }
 
-    pContext->nHandle = nHandle;
-    pContext->pNext = 0;
-    pContext->hFile = (HANDLE)-1;
-    pContext->nUsed = 0;
-    pContext->nLineStart = 0;
+    pContext->log = log;
+    pContext->next = 0;
+    pContext->file = (HANDLE)-1;
+    pContext->bufferused = 0;
+    pContext->pendpoint = 0;
     return pContext;
 }
 
-static void OutputIndent(D2SLogStrc * pLog) {
-    uint32_t nLen = pLog->nIndent;
+static void OutputIndent(LOG * logptr) {
+    uint32_t nLen = logptr->indent;
     if ((int)nLen <= 0) {
       return;
     }
@@ -81,155 +86,155 @@ static void OutputIndent(D2SLogStrc * pLog) {
       nLen = 0x80;
     }
 
-    memset(pLog->acBuffer + pLog->nUsed, 0x20, nLen);
-    pLog->acBuffer[pLog->nUsed + nLen] = '\0';
-    pLog->nUsed += nLen;
+    memset(logptr->buffer + logptr->bufferused, 0x20, nLen);
+    logptr->buffer[logptr->bufferused + nLen] = '\0';
+    logptr->bufferused += nLen;
 }
 
 // @blizzard OutputReturn (SLOG.CPP)
-static void OutputReturn(D2SLogStrc * pLog) {
-    SMem::SMemCopy(pLog->acBuffer + pLog->nUsed, (void*)"\r\n", sizeof("\r\n"));
-    pLog->nUsed += 2;
+static void OutputReturn(LOG * logptr) {
+    SMem::SMemCopy(logptr->buffer + logptr->bufferused, (void*)"\r\n", sizeof("\r\n"));
+    logptr->bufferused += 2;
 }
 
 // @blizzard OutputTime (SLOG.CPP)
-static void __stdcall OutputTime(int32_t bHasData, D2SLogStrc * pLog) {
+static void __stdcall OutputTime(int32_t show, LOG * logptr) {
     // Static local variables (originally global data)
-    static uint32_t gnSLogTimeStrLen; D2_STATIC_GUARD_BSS(gnSLogTimeStrLen, "Storm::Source::SLog::OutputTime::gnSLogTimeStrLen");
-    static char gszSLogTimeStr[64] = {}; D2_STATIC_GUARD(gszSLogTimeStr, "Storm::Source::SLog::OutputTime::gszSLogTimeStr");
-    static uint32_t gdwSLogLastTime; D2_STATIC_GUARD_BSS(gdwSLogLastTime, "Storm::Source::SLog::OutputTime::gdwSLogLastTime");
+    static uint32_t timestrlen; D2_STATIC_GUARD_BSS(timestrlen, "Storm::Source::SLog::OutputTime::timestrlen");
+    static char timestr[64] = {}; D2_STATIC_GUARD(timestr, "Storm::Source::SLog::OutputTime::timestr");
+    static uint32_t lasttime; D2_STATIC_GUARD_BSS(lasttime, "Storm::Source::SLog::OutputTime::lasttime");
 
-    if (!pLog->bTimestamps) {
+    if (!logptr->timeStamp) {
       return;
     }
 
     DWORD dwTickCount = GetTickCount();
-    if (dwTickCount != gdwSLogLastTime) {
+    if (dwTickCount != lasttime) {
       _SYSTEMTIME localTime;
-      gdwSLogLastTime = dwTickCount;
+      lasttime = dwTickCount;
       /* LPSYSTEMTIME lpSystemTime for GetLocalTime */ GetLocalTime(&localTime);
-      /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(gszSLogTimeStr, "%u/%u %02u:%02u:%02u.%03u  ", (uint32_t)localTime.wMonth, (uint32_t)localTime.wDay, (uint32_t)localTime.wHour, (uint32_t)localTime.wMinute, (uint32_t)localTime.wSecond, (uint32_t)localTime.wMilliseconds);
-      gnSLogTimeStrLen = SSTR::SStrLen(gszSLogTimeStr);
+      /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(timestr, "%u/%u %02u:%02u:%02u.%03u  ", (uint32_t)localTime.wMonth, (uint32_t)localTime.wDay, (uint32_t)localTime.wHour, (uint32_t)localTime.wMinute, (uint32_t)localTime.wSecond, (uint32_t)localTime.wMilliseconds);
+      timestrlen = SSTR::SStrLen(timestr);
     }
-    if (bHasData) {
-      SMem::SMemCopy(pLog->acBuffer + pLog->nUsed, gszSLogTimeStr, gnSLogTimeStrLen + 1);
+    if (show) {
+      SMem::SMemCopy(logptr->buffer + logptr->bufferused, timestr, timestrlen + 1);
     } else {
-      SMem::SMemFill(pLog->acBuffer + pLog->nUsed, gnSLogTimeStrLen, 0x20);
-      pLog->acBuffer[pLog->nUsed + gnSLogTimeStrLen] = 0;
+      SMem::SMemFill(logptr->buffer + logptr->bufferused, timestrlen, 0x20);
+      logptr->buffer[logptr->bufferused + timestrlen] = 0;
     }
 
-    pLog->nUsed += gnSLogTimeStrLen;
+    logptr->bufferused += timestrlen;
 
-    OutputIndent(pLog);
+    OutputIndent(logptr);
 }
 
 // @blizzard UnlockDeleteLog (SLOG.CPP)
-static void UnlockDeleteLog(LPVOID pTarget, int32_t nSlot) {
-    D2SLogStrc* pNode = gaSLogHead[nSlot];
+static void UnlockDeleteLog(LPVOID logptr, int32_t lockedhandle) {
+    LOG* pNode = s_loghead[lockedhandle];
     if (pNode) {
-      D2SLogStrc** ppPrevNext = gaSLogHead + nSlot;
-      while ((void*)pNode != pTarget) {
-        ppPrevNext = &pNode->pNext;
+      LOG** ppPrevNext = s_loghead + lockedhandle;
+      while ((void*)pNode != logptr) {
+        ppPrevNext = &pNode->next;
         pNode = *ppPrevNext;
         if (pNode) {
           continue;
         }
 
-        /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(gaSLogCritSect + nSlot);
+        /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(s_critsect + lockedhandle);
         return;
       }
 
-      /* DWORD dwFreeType for VirtualFree */ /* SIZE_T dwSize for VirtualFree */ /* LPVOID lpAddress for VirtualFree */ *ppPrevNext = pNode->pNext;
+      /* DWORD dwFreeType for VirtualFree */ /* SIZE_T dwSize for VirtualFree */ /* LPVOID lpAddress for VirtualFree */ *ppPrevNext = pNode->next;
       VirtualFree(pNode, 0, 0x8000);
     }
 
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(gaSLogCritSect + nSlot);
+    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(s_critsect + lockedhandle);
 }
 
 // @blizzard UnlockLog (SLOG.CPP)
-static void UnlockLog(int32_t nSlot) {
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(gaSLogCritSect + nSlot);
+static void UnlockLog(int32_t lockedhandle) {
+    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(s_critsect + lockedhandle);
 }
 
 // @blizzard SLogClose (SLOG.CPP)
-void __stdcall SLogClose(uint32_t nHandle) {
-    D2SLogStrc* pContext = LockLog(&nHandle, 0, nHandle);
+void __stdcall SLogClose(uint32_t log) {
+    LOG* pContext = LockLog(&log, 0, log);
     if (!pContext) {
       return;
     }
 
     FlushLog(pContext);
-    /* HANDLE hObject for CloseHandle */ CloseHandle(pContext->hFile);
-    UnlockDeleteLog(pContext, nHandle);
+    /* HANDLE hObject for CloseHandle */ CloseHandle(pContext->file);
+    UnlockDeleteLog(pContext, log);
 }
 
 // @blizzard SLogCreate (SLOG.CPP)
-BOOL __stdcall SLogCreate(LPCSTR szFileName, uint32_t dwUnused, int * pnHandleOut) {
+BOOL __stdcall SLogCreate(LPCSTR filename, uint32_t flags, int * log) {
     // Static local variables (originally global data)
-    static uint32_t gnSLogSequence; D2_STATIC_GUARD_BSS(gnSLogSequence, "Storm::Source::SLog::SLogCreate::gnSLogSequence");
+    static uint32_t s_sequence; D2_STATIC_GUARD_BSS(s_sequence, "Storm::Source::SLog::SLogCreate::s_sequence");
 
     D2_CHECKS_BEGIN;
-    D2_CHECK(szFileName);
-    D2_CHECKS_ASSUME_(szFileName);
-    D2_CHECK(*szFileName != '\0');
-    D2_CHECKS_ASSUME_(*szFileName != '\0');
-    D2_CHECK_BLANK(pnHandleOut, *pnHandleOut = 0);
+    D2_CHECK(filename);
+    D2_CHECKS_ASSUME_(filename);
+    D2_CHECK(*filename != '\0');
+    D2_CHECKS_ASSUME_(*filename != '\0');
+    D2_CHECK_BLANK(log, *log = 0);
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
-    HANDLE hFile = CreateFileA(szFileName, 0x40000000, 3, (LPSECURITY_ATTRIBUTES)0x0, 2, 0x80, (HANDLE)0x0);
+    HANDLE hFile = CreateFileA(filename, 0x40000000, 3, (LPSECURITY_ATTRIBUTES)0x0, 2, 0x80, (HANDLE)0x0);
     if (hFile == (HANDLE)-1) {
       return 0;
     }
 
-    uint32_t nNewHandle = ++gnSLogSequence;
-    *pnHandleOut = nNewHandle;
+    uint32_t nNewHandle = ++s_sequence;
+    *log = nNewHandle;
     int32_t nLockToken;
-    D2SLogStrc* pContext = LockLog((uint32_t*)&nLockToken, 1, nNewHandle);
+    LOG* pContext = LockLog((uint32_t*)&nLockToken, 1, nNewHandle);
     if (!pContext) {
-      *pnHandleOut = 0;
+      *log = 0;
       return 0;
     }
 
-    pContext->hFile = hFile;
-    pContext->bTimestamps = 1;
-    pContext->nIndent = 0;
+    pContext->file = hFile;
+    pContext->timeStamp = 1;
+    pContext->indent = 0;
     UnlockLog(nLockToken);
     return 1;
 }
 
 // @blizzard SLogDump (SLOG.CPP)
-void __stdcall SLogDump(uint32_t nHandle, uint8_t * pData, uint32_t nLength) {
+void __stdcall SLogDump(uint32_t log, uint8_t * data, uint32_t bytes) {
     uint32_t nSlot;
-    D2SLogStrc* pContext = LockLog(&nSlot, 0, nHandle);
+    LOG* pContext = LockLog(&nSlot, 0, log);
     if (!pContext) {
       return;
     }
 
-    for (uint32_t nRowStart = 0; nRowStart < nLength; nRowStart += 8) {
+    for (uint32_t nRowStart = 0; nRowStart < bytes; nRowStart += 8) {
       OutputTime(0, pContext);
-      wsprintfA(pContext->acBuffer + pContext->nUsed, "%04x: ", nRowStart);
-      pContext->nUsed += SSTR::SStrLen(pContext->acBuffer + pContext->nUsed);
+      wsprintfA(pContext->buffer + pContext->bufferused, "%04x: ", nRowStart);
+      pContext->bufferused += SSTR::SStrLen(pContext->buffer + pContext->bufferused);
       for (uint32_t nCol = nRowStart; nCol < nRowStart + 8; nCol++) {
-        if (nCol < nLength) {
-          wsprintfA(pContext->acBuffer + pContext->nUsed, "%02x ", pData[nCol]);
-          pContext->nUsed += SSTR::SStrLen(pContext->acBuffer + pContext->nUsed);
+        if (nCol < bytes) {
+          wsprintfA(pContext->buffer + pContext->bufferused, "%02x ", data[nCol]);
+          pContext->bufferused += SSTR::SStrLen(pContext->buffer + pContext->bufferused);
         } else {
-          pContext->nUsed += SSTR::SStrCopy(pContext->acBuffer + pContext->nUsed, "   ", 0x7fffffff);
+          pContext->bufferused += SSTR::SStrCopy(pContext->buffer + pContext->bufferused, "   ", SSTR_UNBOUNDED);
         }
         if ((nCol & 3) == 3) {
-          pContext->nUsed += SSTR::SStrCopy(pContext->acBuffer + pContext->nUsed, "  ", 0x7fffffff);
+          pContext->bufferused += SSTR::SStrCopy(pContext->buffer + pContext->bufferused, "  ", SSTR_UNBOUNDED);
         }
       }
 
       for (uint32_t nCol = nRowStart; nCol < nRowStart + 8; nCol++) {
-        char cByte = nCol < nLength ? (char)pData[nCol] : '\0';
+        char cByte = nCol < bytes ? (char)data[nCol] : '\0';
         if (cByte >= ' ' && cByte <= '~') {
-          wsprintfA(pContext->acBuffer + pContext->nUsed, "%c", cByte);
-          pContext->nUsed += SSTR::SStrLen(pContext->acBuffer + pContext->nUsed);
+          wsprintfA(pContext->buffer + pContext->bufferused, "%c", cByte);
+          pContext->bufferused += SSTR::SStrLen(pContext->buffer + pContext->bufferused);
         } else {
-          pContext->nUsed += SSTR::SStrCopy(pContext->acBuffer + pContext->nUsed, (char*)(cByte ? "." : " "), 0x7fffffff);
+          pContext->bufferused += SSTR::SStrCopy(pContext->buffer + pContext->bufferused, (char*)(cByte ? "." : " "), SSTR_UNBOUNDED);
         }
         if ((nCol & 7) == 3) {
-          pContext->nUsed += SSTR::SStrCopy(pContext->acBuffer + pContext->nUsed, " ", 0x7fffffff);
+          pContext->bufferused += SSTR::SStrCopy(pContext->buffer + pContext->bufferused, " ", SSTR_UNBOUNDED);
         }
       }
 
@@ -237,132 +242,132 @@ void __stdcall SLogDump(uint32_t nHandle, uint8_t * pData, uint32_t nLength) {
     }
 
     if (gbCompressionDebugOutput) {
-      OutputDebugStringA(pContext->acBuffer + pContext->nLineStart);
+      OutputDebugStringA(pContext->buffer + pContext->pendpoint);
     }
-    pContext->nLineStart = pContext->nUsed;
-    if (pContext->nUsed >= 0xc000) {
+    pContext->pendpoint = pContext->bufferused;
+    if (pContext->bufferused >= FLUSHMARK) {
       FlushLog(pContext);
     }
     UnlockLog(nSlot);
 }
 
 // @blizzard SLogFlush (SLOG.CPP)
-void __stdcall SLogFlush(uint32_t nHandle) {
-    D2SLogStrc* pContext = LockLog(&nHandle, 0, nHandle);
+void __stdcall SLogFlush(uint32_t log) {
+    LOG* pContext = LockLog(&log, 0, log);
     if (!pContext) {
       return;
     }
 
     FlushLog(pContext);
-    UnlockLog(nHandle);
+    UnlockLog(log);
 }
 
 // @blizzard SLogFlushAll (SLOG.CPP)
 void __stdcall SLogFlushAll() {
-    D2SLogStrc* pContext;
+    LOG* pContext;
     uint32_t nByteOffset = 0;
-    CRITICAL_SECTION* lpCriticalSection = gaSLogCritSect;
+    CRITICAL_SECTION* lpCriticalSection = s_critsect;
     do {
       /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(lpCriticalSection);
-      for (pContext = gaSLogHead[nByteOffset]; pContext; pContext = pContext->pNext) {
+      for (pContext = s_loghead[nByteOffset]; pContext; pContext = pContext->next) {
         FlushLog(pContext);
       }
 
       /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(lpCriticalSection);
       nByteOffset++;
       lpCriticalSection++;
-    } while (nByteOffset < 4);
+    } while (nByteOffset < SLOTS);
 }
 
 // @blizzard Init (SLOG.CPP)
 void __stdcall Init() {
-    uint32_t nRemaining = 4;
+    uint32_t nRemaining = SLOTS;
     do {
-      /* LPCRITICAL_SECTION lpCriticalSection for InitializeCriticalSection */ InitializeCriticalSection(&gaSLogCritSect[-nRemaining + 4]);
+      /* LPCRITICAL_SECTION lpCriticalSection for InitializeCriticalSection */ InitializeCriticalSection(&s_critsect[-nRemaining + SLOTS]);
       nRemaining--;
     } while (nRemaining);
 }
 
 // @blizzard SLogPend (SLOG.CPP)
-void SLogPend(uint32_t nHandle, char * szFormat, ...) {
+void SLogPend(uint32_t log, char * format, ...) {
     va_list __va;
-    va_start(__va, szFormat);
+    va_start(__va, format);
     uint32_t nSlot;
-    D2SLogStrc* pContext = LockLog(&nSlot, 0, nHandle);
+    LOG* pContext = LockLog(&nSlot, 0, log);
     if (!pContext) {
       return;
     }
 
-    pContext->nUsed = pContext->nLineStart;
+    pContext->bufferused = pContext->pendpoint;
     OutputTime(1, pContext);
-    vsprintf(pContext->acBuffer + pContext->nUsed, szFormat, __va);
-    uint32_t nWritten = SSTR::SStrLen(pContext->acBuffer + pContext->nUsed);
-    pContext->nUsed += nWritten;
+    vsprintf(pContext->buffer + pContext->bufferused, format, __va);
+    uint32_t nWritten = SSTR::SStrLen(pContext->buffer + pContext->bufferused);
+    pContext->bufferused += nWritten;
     OutputReturn(pContext);
     UnlockLog(nSlot);
 }
 
-// Sets the log's indent (D2SLogStrc.nIndent) to nIndent and returns the previous indent; 0 if nHandle has no log.
+// Sets the log's indent (LOG.indent) to indent and returns the previous indent; 0 if log has no log.
 // Provenance: 1.14d asm 004200e0 (LockLog, [ctx+0x14] = value).
-int32_t __stdcall SLogSetAbsIndent(uint32_t nHandle, int32_t nIndent) {
-    D2SLogStrc* pContext = LockLog(&nHandle, 0, nHandle);
+int32_t __stdcall SLogSetAbsIndent(uint32_t log, int32_t indent) {
+    LOG* pContext = LockLog(&log, 0, log);
     if (!pContext) {
       return 0;
     }
 
-    int32_t nOldIndent = pContext->nIndent;
-    pContext->nIndent = nIndent;
-    UnlockLog(nHandle);
+    int32_t nOldIndent = pContext->indent;
+    pContext->indent = indent;
+    UnlockLog(log);
     return nOldIndent;
 }
 
-// Adds nDelta to the log's indent (D2SLogStrc.nIndent) and returns the previous indent; 0 if nHandle has no log.
+// Adds deltaIndent to the log's indent (LOG.indent) and returns the previous indent; 0 if log has no log.
 // Provenance: 1.14d asm 00420120 (LockLog, [ctx+0x14] += delta); caller LogIndent.
-int32_t __stdcall SLogSetIndent(uint32_t nHandle, int32_t nDelta) {
-    D2SLogStrc* pContext = LockLog(&nHandle, 0, nHandle);
+int32_t __stdcall SLogSetIndent(uint32_t log, int32_t deltaIndent) {
+    LOG* pContext = LockLog(&log, 0, log);
     if (!pContext) {
       return 0;
     }
 
-    int32_t nOldIndent = pContext->nIndent;
-    pContext->nIndent = nOldIndent + nDelta;
-    UnlockLog(nHandle);
+    int32_t nOldIndent = pContext->indent;
+    pContext->indent = nOldIndent + deltaIndent;
+    UnlockLog(log);
     return nOldIndent;
 }
 
-// Sets D2SLogStrc.bTimestamps, which makes OutputTime prefix each entry with the local time.
+// Sets LOG.timeStamp, which makes OutputTime prefix each entry with the local time.
 // Provenance: 1.14d asm 00420160 (LockLog, [ctx+0x18] = flag); name from the Mac PPC Storm import list (SLogSetTimestamp).
-void __stdcall SLogSetTimestamp(uint32_t nHandle, uint32_t bTimestamps) {
-    D2SLogStrc* pContext = LockLog(&nHandle, 0, nHandle);
+void __stdcall SLogSetTimestamp(uint32_t log, uint32_t timeStamp) {
+    LOG* pContext = LockLog(&log, 0, log);
     if (!pContext) {
       return;
     }
 
-    pContext->bTimestamps = bTimestamps;
-    UnlockLog(nHandle);
+    pContext->timeStamp = timeStamp;
+    UnlockLog(log);
 }
 
 // @blizzard SLogWrite (SLOG.CPP)
-void SLogWrite(uint32_t nHandle, char * szFormat, ...) {
+void SLogWrite(uint32_t log, char * format, ...) {
     va_list __va;
-    va_start(__va, szFormat);
+    va_start(__va, format);
     uint32_t nSlot;
-    D2SLogStrc* pContext = LockLog(&nSlot, 0, nHandle);
+    LOG* pContext = LockLog(&nSlot, 0, log);
     if (!pContext) {
       return;
     }
 
     OutputTime(1, pContext);
-    vsprintf(pContext->acBuffer + pContext->nUsed, szFormat, __va);
-    uint32_t nWritten = SSTR::SStrLen(pContext->acBuffer + pContext->nUsed);
-    pContext->nUsed += nWritten;
+    vsprintf(pContext->buffer + pContext->bufferused, format, __va);
+    uint32_t nWritten = SSTR::SStrLen(pContext->buffer + pContext->bufferused);
+    pContext->bufferused += nWritten;
     OutputReturn(pContext);
     if (gbCompressionDebugOutput) {
-      /* LPCSTR lpOutputString for OutputDebugStringA */ OutputDebugStringA(pContext->acBuffer + pContext->nLineStart);
+      /* LPCSTR lpOutputString for OutputDebugStringA */ OutputDebugStringA(pContext->buffer + pContext->pendpoint);
     }
 
-    pContext->nLineStart = pContext->nUsed;
-    if (pContext->nUsed >= 0xc000) {
+    pContext->pendpoint = pContext->bufferused;
+    if (pContext->bufferused >= FLUSHMARK) {
       FlushLog(pContext);
     }
 
@@ -372,15 +377,15 @@ void SLogWrite(uint32_t nHandle, char * szFormat, ...) {
 // @blizzard SLogDestroy (SLOG.CPP)
 void __stdcall SLogDestroy() {
     SLogFlushAll();
-    CRITICAL_SECTION* pCs = gaSLogCritSect;
-    D2SLogStrc** ppListHead = gaSLogHead;
-    const int nSlotCount = 4;
+    CRITICAL_SECTION* pCs = s_critsect;
+    LOG** ppListHead = s_loghead;
+    const int nSlotCount = SLOTS;
     int nRemaining = nSlotCount;
     do {
       EnterCriticalSection(pCs);
-      D2SLogStrc* pNode = *ppListHead;
+      LOG* pNode = *ppListHead;
       while (pNode) {
-        SLogClose(pNode->nHandle);
+        SLogClose(pNode->log);
         SErr::SErrReportResourceLeak("HSLOG");
         pNode = *ppListHead;
       }
@@ -390,7 +395,7 @@ void __stdcall SLogDestroy() {
     } while (--nRemaining);
 
     int nDeleteCount = nSlotCount;
-    CRITICAL_SECTION* pToDelete = gaSLogCritSect;
+    CRITICAL_SECTION* pToDelete = s_critsect;
     do {
       DeleteCriticalSection(pToDelete);
       ++pToDelete;

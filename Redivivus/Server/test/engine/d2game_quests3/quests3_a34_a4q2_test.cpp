@@ -34,12 +34,12 @@ void ClearTerrorsEnd(D2BitBufferStrc * pRecord) {
     }
 }
 
-D2ObjectOperateFnArg Operate(::SGAMEDATA * pGame, D2UnitStrc * pVictim, D2UnitStrc * pAttacker, int nClass) {
+D2ObjectOperateFnArg Operate(::SGAMEDATA * pGame, UNIT * pVictim, UNIT * pAttacker, int nClass) {
     D2ObjectOperateFnArg t;
     memset(&t, 0, sizeof(t));
     t.sArg.pGame = pGame;
-    t.sArg.pVictim = pVictim;
-    t.pAttacker = pAttacker;
+    t.sArg.hObject = pVictim;
+    t.hPlayer = pAttacker;
     t.nObjectClassId = nClass;
     return t;
 }
@@ -69,15 +69,15 @@ TEST_CASE("quests: A4Q2 the fortress gate grants Act V once Diablo is dead and s
     // a4q2.cpp:0x55a block: AbleGoToAct5 Completed + JustCompleted, bCutscenePending, 0x5D (0x17, 2), 0x61 5
     CHECK(Has(pRecord, QUEST_AbleGoToAct5, QUESTSTATE_Completed));
     CHECK(Has(pRecord, QUEST_AbleGoToAct5, QUESTSTATE_JustCompleted));
-    CHECK(D2Common::Units::GetPlayerData(tPlayer.pUnit)->bCutscenePending == 1);
+    CHECK(D2Common::Units::UnitGetPlayerInfo(tPlayer.pUnit)->bBusy == 1);
     const std::vector<uint8_t> aStream = tPlayer.Drain();
     CHECK(HasBytes(aStream, {0x5d, 0x17, 0x02}));
     CHECK(HasBytes(aStream, {0x61, 0x05}));
     // EnableHarrogathWaypoint
     int16_t nWaypoint = 0;
-    REQUIRE(D2Common::Waypoints::FindWaypointIdByLevelId(LEVEL_Harrogath, &nWaypoint));
-    D2WaypointStrc * pWaypoint = D2Common::Units::GetPlayerData(tPlayer.pUnit)->pWaypoint[pGame->nDifficulty];
-    CHECK(D2Common::Waypoints::CheckWaypoint(pWaypoint, (uint16_t)nWaypoint) != 0);
+    REQUIRE(D2Common::Waypoints::WaypointRecordConvertLevelId(LEVEL_Harrogath, &nWaypoint));
+    D2WaypointStrc * pWaypoint = D2Common::Units::UnitGetPlayerInfo(tPlayer.pUnit)->pWaypoint[pGame->bDifficultyLevel];
+    CHECK(D2Common::Waypoints::WaypointRecordTestFlag(pWaypoint, (uint16_t)nWaypoint) != 0);
     D2Game::GAME::Clients::SetConnectionState(tPlayer.pClient, 4);
 }
 
@@ -92,14 +92,14 @@ TEST_CASE("quests: A4Q2 the fortress gate skips the grant for a player who alrea
     Set(pRecord, QUEST_TerrorsEnd, QUESTSTATE_JustCompleted);
     Set(pRecord, QUEST_AbleGoToAct5, QUESTSTATE_Completed);
     Unset(pRecord, QUEST_AbleGoToAct5, QUESTSTATE_JustCompleted);
-    D2Common::Units::GetPlayerData(tPlayer.pUnit)->bCutscenePending = 0;
+    D2Common::Units::UnitGetPlayerInfo(tPlayer.pUnit)->bBusy = 0;
     tPlayer.Drain();
 
     D2ObjectOperateFnArg tOp = Operate(tPlayer.pGame, nullptr, tPlayer.pUnit, kLastPortal);
     CHECK(A4Q2::OperateFuncPandemoniumFortressGate(&tOp) == 0);
     // AbleGoToAct5 Completed already: the grant block (JustCompleted, 0x61) is skipped
     CHECK_FALSE(Has(pRecord, QUEST_AbleGoToAct5, QUESTSTATE_JustCompleted));
-    CHECK(D2Common::Units::GetPlayerData(tPlayer.pUnit)->bCutscenePending == 0);
+    CHECK(D2Common::Units::UnitGetPlayerInfo(tPlayer.pUnit)->bBusy == 0);
     CHECK_FALSE(HasBytes(tPlayer.Drain(), {0x61, 0x05}));
     D2Game::GAME::Clients::SetConnectionState(tPlayer.pClient, 4);
 }
@@ -114,7 +114,7 @@ TEST_CASE("quests: A4Q2 Diablo's kill credits a player in his room or the next o
     REQUIRE(pQuest);
     D2QuestDataA4Q2Strc * pBlock = pQuest->pQuestSpecificData.pA4Q2;
     D2BitBufferStrc * pRecord = tPlayer.Record();
-    D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(tPlayer.pUnit);
+    ROOM * pRoom = D2Common::Units::UnitGetRoom(tPlayer.pUnit);
     REQUIRE(pRoom);
 
     // Diablo died in an unrelated room: no credit
@@ -124,10 +124,10 @@ TEST_CASE("quests: A4Q2 Diablo's kill credits a player in his room or the next o
     CHECK_FALSE(Has(pRecord, QUEST_TerrorsEnd, QUESTSTATE_Completed));
 
     // an adjacent room: SetTerrorsEndCompleted (JustCompleted + Completed, count + 1)
-    D2RoomStrc ** ppAdjacent = nullptr;
+    ROOM ** ppAdjacent = nullptr;
     int nAdjacent = 0;
     D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppAdjacent, &nAdjacent);
-    D2RoomStrc * pOther = nullptr;
+    ROOM * pOther = nullptr;
     for (int i = 0; i < nAdjacent; i++) {
         if (ppAdjacent[i] != pRoom) {
             pOther = ppAdjacent[i];
@@ -181,9 +181,9 @@ TEST_CASE("quests: A4Q2 the third seal boss with all seals open kills the evil m
     REQUIRE(pQuest);
     D2QuestDataA4Q2Strc * pBlock = pQuest->pQuestSpecificData.pA4Q2;
 
-    D2UnitStrc * pBoss = d2game_quests_a4::SpawnNear(pGame, tPlayer.pUnit, MonsterUnitSkeleton1, 3, 3);
-    D2UnitStrc * pMinion = d2game_quests_a4::SpawnNear(pGame, tPlayer.pUnit, MonsterUnitFallen, -3, 3);
-    D2UnitStrc * pDiablo = d2game_quests_a4::SpawnNear(pGame, tPlayer.pUnit, kDiablo, 4, -4);
+    UNIT * pBoss = d2game_quests_a4::SpawnNear(pGame, tPlayer.pUnit, MonsterUnitSkeleton1, 3, 3);
+    UNIT * pMinion = d2game_quests_a4::SpawnNear(pGame, tPlayer.pUnit, MonsterUnitFallen, -3, 3);
+    UNIT * pDiablo = d2game_quests_a4::SpawnNear(pGame, tPlayer.pUnit, kDiablo, 4, -4);
     REQUIRE((pBoss && pMinion && pDiablo));
     REQUIRE(d2game_quests_a1::LevelOf(pMinion) == LEVEL_ChaosSanctuary);
 
@@ -202,12 +202,12 @@ TEST_CASE("quests: A4Q2 the third seal boss with all seals open kills the evil m
     CHECK_FALSE(UnitIsDead(pDiablo));
     // a later third kill: ActivateAllSealsKillChaos returns at once (bAllSealsActivated already set)
     pBlock->nSealBossKillCount = 2;
-    D2UnitStrc * pLate = d2game_quests_a4::SpawnNear(pGame, tPlayer.pUnit, MonsterUnitFallen, -4, -4);
+    UNIT * pLate = d2game_quests_a4::SpawnNear(pGame, tPlayer.pUnit, MonsterUnitFallen, -4, -4);
     REQUIRE(pLate);
     A4Q2::KillHandlerCallback(pQuest, &tArg);
     CHECK(pBlock->nSealBossKillCount == 3);
     CHECK_FALSE(UnitIsDead(pLate));
-    for (D2UnitStrc * p : tUnits.Added(UNIT_MONSTER)) {
+    for (UNIT * p : tUnits.Added(UNIT_MONSTER)) {
         if (UnitIsDead(p)) {
             D2GamePlayersTest::ClearUnitCollision(p);
         }
@@ -243,7 +243,7 @@ TEST_CASE("quests: A4Q2 the Diablo start point and the seal bosses refuse what d
     CHECK(pBlock->bAllSealsActivated == 0);
 
     // SpawnSealBoss from a unit standing on none of the three boss points: no boss
-    D2UnitStrc * pMarker = d2game_quests_a4::ObjectNear(pGame, tPlayer.pUnit, 0x182, 2, 2);
+    UNIT * pMarker = d2game_quests_a4::ObjectNear(pGame, tPlayer.pUnit, 0x182, 2, 2);
     REQUIRE(pMarker);
     POINT tAt;
     D2Common::Units::GetCoords(pMarker, &tAt);
@@ -283,7 +283,7 @@ TEST_CASE("quests: A4Q2 Tyrael's deactivate keeps the block when no expansion po
     D2QuestDataA4Q1Strc tA4Q1;
     memset(&tA4Q1, 0, sizeof(tA4Q1));
     tA4Q1.pIzualUnit = tTyrael.Get();
-    D2UnitStrc * pFar = MonsterBeside(tPlayer, MonsterUnitSkeleton1, 12, 12);
+    UNIT * pFar = MonsterBeside(tPlayer, MonsterUnitSkeleton1, 12, 12);
     REQUIRE(pFar);
     REQUIRE(D2Common::Collision::GetCollisionDistance(pFar, tTyrael.Get()) >= 5);
     A4Q2::CheckIzualProximity(pGame, pFar, &tA4Q1);
@@ -291,9 +291,9 @@ TEST_CASE("quests: A4Q2 Tyrael's deactivate keeps the block when no expansion po
     A4Q2::CheckIzualProximity(pGame, tTyrael.Get(), &tA4Q1);
     CHECK(tA4Q1.bCloseToIzual == 1);
     {
-        D2RoomStrc * pRoom = D2Common::Units::UnitGetRoom(pFar);
+        ROOM * pRoom = D2Common::Units::UnitGetRoom(pFar);
         if (pRoom) {
-            D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, UNIT_MONSTER, pFar->nUnitGUID);
+            D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, UNIT_MONSTER, pFar->dwId);
         }
         D2Game::UNIT::SUnit::FreeServerUnit(pGame, pFar);
     }

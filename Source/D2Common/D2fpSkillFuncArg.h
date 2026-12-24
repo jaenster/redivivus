@@ -15,8 +15,8 @@
 #include "Source/D2Headers/d2_platform.h"
 
 // Forward declarations
-struct D2RoomStrc;
-struct D2UnitStrc;
+struct ROOM;
+struct UNIT;
 typedef uint32_t eD2Skills;
 typedef uint32_t eMissilesId;
 
@@ -26,7 +26,7 @@ struct D2fpSkillFuncSub;
 #ifndef D2_DEFINED_D2fpSkillFuncArg
 #define D2_DEFINED_D2fpSkillFuncArg
 struct D2fpSkillFuncArg {
-    /* 0x00 */ struct D2UnitStrc * pUnit;
+    /* 0x00 */ struct UNIT * pUnit;
     /* 0x04 */ int32_t nSize;
     /* 0x08 */ struct D2fpSkillFuncSub * pSub;
 };
@@ -35,8 +35,8 @@ struct D2fpSkillFuncArg {
 #ifndef D2_DEFINED_D2fpSkillFuncSub
 #define D2_DEFINED_D2fpSkillFuncSub
 D2_PACKED_BEGIN struct __attribute__((packed)) D2fpSkillFuncSub {
-    /* 0x00 */ struct D2UnitStrc * pOwner;
-    /* 0x04 */ struct D2UnitStrc * pMissile;
+    /* 0x00 */ struct UNIT * pOwner;
+    /* 0x04 */ struct UNIT * pMissile;
     /* 0x08 */ eD2Skills eSkillNo;
     /* 0x0C */ int32_t nSkillLevel;
     /* 0x10 */ int nTargetLimit; // missile callbacks: hit limit (MISSILE_CltHitFn25 sets it from cHitPar2, clamped to >= 1; CreateAtTarget compares it with the hit count)
