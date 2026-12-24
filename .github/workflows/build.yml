@@ -331,13 +331,15 @@ jobs:
             if ($_ -match '^([^=]+)=(.*)$') { "$($Matches[1])=$($Matches[2])" | Out-File $env:GITHUB_ENV -Append -Encoding utf8 }
           }
 
+      # A month's last build: those are kept, while "latest" is replaced and is gone in between.
       - name: FFmpeg headers (x64)
         if: matrix.preset == 'msvc-x64-debug'
         shell: pwsh
         run: |
           $zip = "$env:RUNNER_TEMP\ffmpeg.zip"
           Invoke-WebRequest -UseBasicParsing -OutFile $zip `
-            https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-n8.1-latest-win64-lgpl-shared-8.1.zip
+            https://github.com/BtbN/FFmpeg-Builds/releases/download/autobuild-2026-10-31-12-59/ffmpeg-n8.1.3-27-g8dca1586f4-win64-lgpl-shared-8.1.zip
+          if ((Get-FileHash $zip -Algorithm SHA256).Hash -ne '5cef7bc48e513f3cee7c881e8b2999d835541edb1846c3e89443a67f8f8556ab') { throw "ffmpeg.zip: wrong SHA-256" }
           Expand-Archive $zip "$env:RUNNER_TEMP\ffmpeg"
           $inc = (Get-ChildItem "$env:RUNNER_TEMP\ffmpeg\*\include" -Directory | Select-Object -First 1).FullName
           "REDIVIVUS_FFMPEG_INCLUDE=$inc" | Out-File $env:GITHUB_ENV -Append -Encoding utf8
