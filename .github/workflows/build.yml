@@ -80,18 +80,21 @@ jobs:
           retention-days: 30
           if-no-files-found: ignore
 
-  # The 64-bit dedicated server: link only, nothing runs. FFmpeg's headers are a
-  # compile-time dependency of every 64-bit configure (Redivivus/x64/), so the
+  # The 64-bit Windows server and every registered test (d2_tests), run under wine. FFmpeg's
+  # headers are a compile-time dependency of every 64-bit configure (Redivivus/x64/), so the
   # distro's dev package stands in for the include/ of a Windows FFmpeg build.
   mingw-x86_64-d2host:
     runs-on: ubuntu-24.04
+    env:
+      RD_TEST_DATA_URL: https://files.typeguru.nl/diablo/minimal/114d/windows/d2-1.14d-minimal-windows.tgz
+      RD_TEST_DATA_SHA256: 9fe888ab22c9134161d097e866838c900ac9123152e9b54e6615b1e897f71278
     steps:
       - uses: actions/checkout@v4
 
       - name: Install the toolchain
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq g++-mingw-w64-x86-64 binutils-mingw-w64-x86-64 cmake ninja-build ccache libavformat-dev
+          sudo apt-get install -y -qq g++-mingw-w64-x86-64 binutils-mingw-w64-x86-64 cmake ninja-build ccache libavformat-dev wine wine64
 
       - name: Restore the compile cache
         uses: actions/cache@v4
@@ -100,6 +103,23 @@ jobs:
           key: ccache-mingw-x86_64-d2host-${{ github.sha }}
           restore-keys: ccache-mingw-x86_64-d2host-
 
+      - name: Restore the test data
+        id: test-data
+        uses: actions/cache@v4
+        with:
+          path: ~/d2-test-data
+          key: d2-test-data-${{ env.RD_TEST_DATA_SHA256 }}
+
+      - name: Fetch the test data (not committed; checked by hash)
+        if: steps.test-data.outputs.cache-hit != 'true'
+        run: |
+          tgz="$RUNNER_TEMP/d2-test-data.tgz"
+          curl -sfL --retry 3 "$RD_TEST_DATA_URL" -o "$tgz"
+          echo "$RD_TEST_DATA_SHA256  $tgz" | sha256sum -c -
+          mkdir -p "$HOME/d2-test-data"
+          tar xzf "$tgz" -C "$HOME/d2-test-data"
+          rm "$tgz"
+
       - name: Configure (strict, server only)
         run: |
           inc=$(dirname "$(dirname "$(find /usr/include -path '*/libavformat/avformat.h' -print -quit)")")
@@ -107,7 +127,7 @@ jobs:
             -DCMAKE_TOOLCHAIN_FILE=cmake/mingw-x86_64.cmake \
             -DCMAKE_CXX_COMPILER_LAUNCHER=ccache -DCMAKE_C_COMPILER_LAUNCHER=ccache \
             -DREDIVIVUS_SERVER=ON -DREDIVIVUS_MODULE_LIBRARIES=ON -DREDIVIVUS_OPENGL=OFF \
-            -DREDIVIVUS_FFMPEG_INCLUDE="$inc"
+            -DREDIVIVUS_FFMPEG_INCLUDE="$inc" -DREDIVIVUS_TEST_DATA_DIR="$HOME/d2-test-data"
 
       - name: Link d2host and the server library
         run: |
@@ -115,8 +135,21 @@ jobs:
           ninja -C build64 d2host redivivus_server redivivus_server_static redivivus_server_test redivivus_server_test_shared
           x86_64-w64-mingw32-objdump -f build64/d2host.exe | grep -q 'pei-x86-64'
 
-      # The DLL exports the API and nothing else. The test is a Windows program; it is built
-      # here, not run.
+      - name: Build the tests
+        run: |
+          export CCACHE_DIR=$HOME/.cache/ccache CCACHE_MAXSIZE=2G CCACHE_COMPRESS=true
+          ninja -C build64 d2_tests
+
+      # The engine, map generation and server tests, on the data set. The server library's
+      # DLL imports the toolchain's winpthread, which wine finds through WINEPATH.
+      - name: Run the tests under wine
+        run: |
+          pthread=$(x86_64-w64-mingw32-gcc -print-file-name=libwinpthread-1.dll)
+          export WINEDEBUG=-all WINEPATH="Z:$(dirname "$(realpath "$pthread")" | tr / '\\')"
+          wineboot -i
+          ctest --test-dir build64 --output-on-failure --timeout 900 -j 3
+
+      # The DLL exports the API and nothing else.
       - name: The server library exports
         run: |
           x86_64-w64-mingw32-objdump -p build64/redivivus_server.dll \
