@@ -724,7 +724,7 @@ static int32_t __stdcall sCheckItemTypeRequirement(UNIT * pUnit, UNIT * pUnit2, 
           return *psSkillFields == 0;
         }
 
-        if (ITEMS::Items::GetTxtItemTypesShoots(pUnit) && !(*(uint8_t*)(psSkillFields + 3) & (uint8_t)Fog::BitBuffer::gadwBitMasks[0])) {
+        if (ITEMS::Items::GetTxtItemTypesShoots(pUnit) && !(*(uint8_t*)(psSkillFields + 3) & (uint8_t)Fog::BitBuffer::gdwBitMasks[0])) {
           if (!*psSkillFields && Stats::StatsEx::UnitGetStatValueUnchecked(pUnit, STATS_ITEM_MAGICARROW, 0)) {
             return 1;
           }
@@ -1259,7 +1259,7 @@ uint32_t __stdcall CheckRequiredAttributes(UNIT * pUnit, eD2Skills eSkill) {
     if (!pSkillTxt) {
       return 0;
     }
-    if (!(pSkillTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2])) {
+    if (!(pSkillTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gdwBitMasks[2])) {
       return 0;
     }
 
@@ -1622,7 +1622,7 @@ int __stdcall CheckAnimModeForMonster(int32_t eAnimMode, int32_t nMonId) {
       if (nMonId >= 0 && nMonId < ITEMS::Items::sgptDataTable->nMonsterStats) {
         int nMonStats2Id = ITEMS::Items::sgptDataTable->ptMonsterStats[nMonId].MonStatsEx;
         D2MonStats2Txt* pMonStats2 = nMonStats2Id >= 0 && nMonStats2Id < ITEMS::Items::sgptDataTable->nTxtMonStatsExSize ? ITEMS::Items::sgptDataTable->pTxtMonStatsEx + nMonStats2Id : nullptr;
-        if (pMonStats2 ? pMonStats2->mDT[(int)uAnimFlag >> 3] & Fog::BitBuffer::gadwBitMasks[uAnimFlag & 7] : 0) {
+        if (pMonStats2 ? pMonStats2->mDT[(int)uAnimFlag >> 3] & Fog::BitBuffer::gdwBitMasks[uAnimFlag & 7] : 0) {
           return uAnimFlag;
         }
       }
@@ -2278,7 +2278,7 @@ uint32_t __stdcall CheckSkillFlagBit1(int32_t nSkillId) {
       return 0;
     }
 
-    return pSkillsTxt->aFlagBytes[2] & Fog::BitBuffer::gadwBitMasks[1];
+    return pSkillsTxt->aFlagBytes[2] & Fog::BitBuffer::gdwBitMasks[1];
 }
 
 // Removes the disguise (shapeshift) states from a unit. Iterates sgptDataTable->pAllStatesDataTblFlag0x10 (the list built with bit index 0x10, the disguise states), and for each state currently active on pUnit, removes the associated stat list via RemoveAndRecalc + FreeStatList and clears the state via SetState. Returns 1 if the unit type is eligible (ITEMSTATS_CheckItemStatCostFlag200Bit3), 0 otherwise.
@@ -3213,7 +3213,7 @@ static uint32_t HasRequiredWeaponOrQuantity(UNIT * pUnit, D2SkillStrc * pSkill) 
 
     D2SkillsTxt* pSkillTxt = pSkill->pRecord;
     D2InventoryStrc* pInventory = pUnit->pInventory;
-    if (pSkillTxt && pSkillTxt->aFlagBytes[4] & (uint8_t)Fog::BitBuffer::gadwBitMasks[4]) {
+    if (pSkillTxt && pSkillTxt->aFlagBytes[4] & (uint8_t)Fog::BitBuffer::gdwBitMasks[4]) {
       if (!pInventory) {
         return 0;
       }
@@ -3348,7 +3348,7 @@ int32_t __stdcall CanUseSkill(UNIT * pUnit, D2SkillStrc * pSkill) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8e9);
       exit(-1);
     }
-    if (!pSkill->pRecord || !(pSkill->pRecord->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2])) {
+    if (!pSkill->pRecord || !(pSkill->pRecord->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gdwBitMasks[2])) {
       return 3;
     }
 
@@ -3358,10 +3358,10 @@ int32_t __stdcall CanUseSkill(UNIT * pUnit, D2SkillStrc * pSkill) {
     }
 
     uint32_t dwSkillFlags = (uint32_t)pSkill->pRecord->aFlagBytes[0];
-    if (Fog::BitBuffer::gadwBitMasks[5] & dwSkillFlags) {
+    if (Fog::BitBuffer::gdwBitMasks[5] & dwSkillFlags) {
       return 6;
     }
-    if (Fog::BitBuffer::gadwBitMasks[4] & dwSkillFlags) {
+    if (Fog::BitBuffer::gdwBitMasks[4] & dwSkillFlags) {
       return 5;
     }
 
@@ -3456,7 +3456,7 @@ int32_t __stdcall CalcMinDamage(UNIT * pUnit, int32_t nSkillId, int32_t nSkillLe
       return 1;
     }
 
-    if (pSkillTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) {
+    if (pSkillTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gdwBitMasks[1]) {
       int32_t nDamage;
       if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER) {
         nDamage = Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_DEXTERITY, 0) + Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_STRENGTH, 0) - 20;
@@ -3508,7 +3508,7 @@ int32_t __stdcall CalcMaxDamage(UNIT * pUnit, int32_t nSkillId, int32_t nSkillLe
     }
 
     int32_t nDamage = 0;
-    if (pSkillTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) {
+    if (pSkillTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gdwBitMasks[1]) {
       return sCalcBaseDamageFromStats(0, pUnit);
     }
 

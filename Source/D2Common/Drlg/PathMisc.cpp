@@ -410,20 +410,20 @@ static BOOL sCheckTargetReachable(D2PathPointStrc * pGameCoord, D2DynamicPathStr
     }
 
     if (!pPath->dwVelocity) {
-      pGameCoord->nX = pPath->Coords.tSubtile.nPosX;
-      pGameCoord->nY = pPath->Coords.tSubtile.nPosY;
+      pGameCoord->nX = pPath->tGameCoord.tSubtile.nPosX;
+      pGameCoord->nY = pPath->tGameCoord.tSubtile.nPosY;
       return 0;
     }
 
     PATH::Path::DrlgPathAdvanceAlongPathPoints(pPath, 1, 1);
     if (!pPath->dwVelocity) {
-      pGameCoord->nX = pPath->Coords.tSubtile.nPosX;
-      pGameCoord->nY = pPath->Coords.tSubtile.nPosY;
+      pGameCoord->nX = pPath->tGameCoord.tSubtile.nPosX;
+      pGameCoord->nY = pPath->tGameCoord.tSubtile.nPosY;
       return 0;
     }
 
-    tPoint.nX = pPath->Coords.tSubtile.nPosX;
-    tPoint.nY = pPath->Coords.tSubtile.nPosY;
+    tPoint.nX = pPath->tGameCoord.tSubtile.nPosX;
+    tPoint.nY = pPath->tGameCoord.tSubtile.nPosY;
     return sRaycastBresenhamLine(tPoint, pGameCoord, pPath);
 }
 
@@ -683,7 +683,7 @@ int32_t __fastcall FindPathKnockback(D2PathTypeArg * pPathTypeArg) {
 // Builds a circular set of path points around the origin using sin/cos lookup tables. Generates up to 77 waypoints in a spiral pattern, stored in the static path structure. Used for circular movement patterns.
 // 1.14d mac: 00182162
 int32_t __fastcall BuildCircularPathPoints(D2DynamicPathStrc * pStaticPath, D2SeedStrc * pSeed) {
-    const POINT tCenter = pStaticPath->Coords.tFixed;
+    const POINT tCenter = pStaticPath->tGameCoord.tFixed;
     POINT tPrev = tCenter;
     int nAngle = 0;
     int nRadius = 0;
@@ -735,8 +735,8 @@ int __fastcall BuildRandomizedPathPoints(D2DynamicPathStrc * pPathStrc, D2SeedSt
     int nMaxPathPoints = pPathStrc->bDistMax >> 1;
     int nPointIndex = 0;
     D2PathPointStrc tPoint;
-    tPoint.nX = pPathStrc->Coords.tSubtile.nPosX;
-    tPoint.nY = pPathStrc->Coords.tSubtile.nPosY;
+    tPoint.nX = pPathStrc->tGameCoord.tSubtile.nPosX;
+    tPoint.nY = pPathStrc->tGameCoord.tSubtile.nPosY;
 
     int aDirTriplet[3];
     GetPathDirectionTripletPacked(aDirTriplet, tPoint, pPathStrc->tTargetCoord);
@@ -775,15 +775,15 @@ static BOOL __stdcall sCheckRayCollisionToTarget(D2PathPointStrc tStartCoord, D2
       return 0;
     }
 
-    POINT ptVelocity;
-    ScaleVelocityVector(pDynamicPath->dwVelocity, &ptVelocity, tStartCoord, tTargetCoord);
-    if (!((ptVelocity.x < 0 ? -ptVelocity.x : ptVelocity.x) > 0 || (ptVelocity.y < 0 ? -ptVelocity.y : ptVelocity.y) > 0)) {
+    POINT tVelocity;
+    ScaleVelocityVector(pDynamicPath->dwVelocity, &tVelocity, tStartCoord, tTargetCoord);
+    if (!((tVelocity.x < 0 ? -tVelocity.x : tVelocity.x) > 0 || (tVelocity.y < 0 ? -tVelocity.y : tVelocity.y) > 0)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x342);
       exit(-1);
     }
 
-    NormalizeFixedPointPair((int*)&ptVelocity.x, (int*)&ptVelocity.y);
-    return sRaycastCollisionLine(pDynamicPath, &ptVelocity, tStartCoord, &tTargetCoord);
+    NormalizeFixedPointPair((int*)&tVelocity.x, (int*)&tVelocity.y);
+    return sRaycastCollisionLine(pDynamicPath, &tVelocity, tStartCoord, &tTargetCoord);
 }
 
 // Validates an entire path by checking collision between each consecutive pair of waypoints. For adjacent tiles, does a direct collision check; for distant tiles, uses ray collision testing. Returns 1 if valid, 0 if any segment is blocked.

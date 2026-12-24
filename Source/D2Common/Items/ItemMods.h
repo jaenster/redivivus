@@ -133,7 +133,7 @@ void __stdcall UnpackChargedSkill(uint32_t nPackedValue, uint32_t * pnSkillId, u
 int32_t __stdcall PackSkillAndLevel(int32_t nSkillId, int32_t nSkillLevel);
 void __stdcall UnpackSkillLevelChance(uint32_t nPackedValue, uint32_t * pnSkillId, uint32_t * pnSkillLevel, uint32_t * pnChance);
 int32_t __stdcall PackSkillLevelChance(int32_t nSkillId, int32_t nSkillLevel, int32_t nChance);
-void __stdcall UnpackSkillTab(int32_t nPackedValue, uint32_t * pnPlayerClass, uint32_t * pnSkillTab, uint32_t * pnSkillLevels);
+void __stdcall UnpackSkillTab(int32_t nPackedValue, uint32_t * pePlayer, uint32_t * pnTab, uint32_t * pnSkillLevels);
 int32_t __stdcall GetQualityField3(int32_t nPlayerClass, int32_t nSkillTab, int32_t nSkillLevels);
 // Property-to-stat conversion with additional context parameter for situational stat application. Reads scaled value from pPropData+4, optionally maximizes enhanced-damage stats, gets or creates the stat list (using pUnit as context for sGetOrCreateStatList), then adds or negates the stat value. Halts on stat list failure.
 int32_t __fastcall PropertyFuncSimpleStatWithContext(int32_t nType, struct UNIT * pUnit, struct UNIT * pItemUnit, struct D2SetsTxtFStrc * pProperty, eD2UnitStat eStatCode, int32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, struct UNIT * pContextUnit);

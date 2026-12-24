@@ -1018,20 +1018,20 @@ void __fastcall SCmdQuestSpecial(D2SCmdQuestDataStrc * pPacket) {
     }
 }
 
-// Handles GS→client packet 0x5E (quest availability update): copies 37 bytes (9 dwords + 1 byte) from packet payload into aQuestAvailabilityPacket global buffer, then sets bReceivedQuestAvailabilityPacket=1.
+// Handles GS→client packet 0x5E (quest availability update): copies 37 bytes (9 dwords + 1 byte) from packet payload into aQuestAvailabilityPacket global buffer, then sets sgbInit=1.
 // 1.14d mac: 0007ee6c
 void __fastcall SCmdQuestPickS(char * pBytes) {
     memcpy(aQuestAvailabilityPacket, pBytes + 1, sizeof(aQuestAvailabilityPacket));
-    bReceivedQuestAvailabilityPacket = 1;
+    sgbInit = 1;
 }
 
 int __stdcall HasReceivedQuestAvailability(int nUnused) {
-    return bReceivedQuestAvailabilityPacket;
+    return sgbInit;
 }
 
 // 1.14d mac: 0007eea6
 uint32_t __stdcall GetQuestAvailabilityByIndex(int32_t nUnused, int32_t nQuestIndex) {
-    if (!bReceivedQuestAvailabilityPacket) {
+    if (!sgbInit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x60);
       exit(-1);
     } else {

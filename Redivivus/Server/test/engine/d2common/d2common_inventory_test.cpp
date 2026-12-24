@@ -313,11 +313,11 @@ TEST_CASE("d2common: small item helpers on inventories") {
     CHECK(Inv::INVENTORYGetBodyItemByLocation(inv, 13) == nullptr);
     CHECK(Inv::INVENTORYGetBodyItemByLocation(inv, 4) == nullptr);   // allocates the empty body grid
     CHECK(inv->nGridCount == 1);
-    CHECK(inv->pGrids[0].bWidth == 13);
-    CHECK(inv->pGrids[0].bHeight == 1);
+    CHECK(inv->pGrids[0].bCols == 13);
+    CHECK(inv->pGrids[0].bRows == 1);
     CHECK(Inv::GetItemInBeltSlot(inv, 3) == nullptr);   // and the 16-slot belt grid
-    CHECK(inv->pGrids[1].bWidth == 16);
-    CHECK(inv->pGrids[1].bHeight == 1);
+    CHECK(inv->pGrids[1].bCols == 16);
+    CHECK(inv->pGrids[1].bRows == 1);
     CHECK(Inv::GetItemInBeltSlot(inv, 16) == nullptr);
     CHECK(Inv::GetWeaponHandedness(pl, inv) == -1);
     CHECK(Inv::GetItemAtBodyLoc(inv, &it->u, 13) == 0);
@@ -344,8 +344,8 @@ TEST_CASE("d2common: a player's backpack places items by neighbour score") {
     CHECK(nY == 3);
     REQUIRE(Inv::AutoPlaceItemInGrid(inv, &r1->u, 0, 0, 0, nullptr, 0) == 1);
     CHECK(inv->nGridCount == 3);
-    CHECK(inv->pGrids[2].bWidth == 10);
-    CHECK(inv->pGrids[2].bHeight == 4);
+    CHECK(inv->pGrids[2].bCols == 10);
+    CHECK(inv->pGrids[2].bRows == 4);
     CHECK(inv->pGrids[2].pGridCells[9 + 3 * 10] == &r1->u);
     CHECK(r1->path.nPosX == 9);
     CHECK(r1->path.nPosY == 3);

@@ -328,7 +328,7 @@ BOOL __fastcall CastMultiMissile(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nM
     sSkillArg.eSkillNo = eSkill;
     sSkillArg.nSkillLevel = nSkillLvl;
     sSkillArg.nMissileTxtNo = pMissileId;
-    sSkillArg.fpFunction = SkillSor::InitChargedBoltPath;
+    sSkillArg.pfnModify = SkillSor::InitChargedBoltPath;
     _bHasTarget = SkillsServer::GetTargetOrCursorPos(pGame, pUnit, (uint32_t*)&sSkillArg.nUnitX, (uint32_t*)&sSkillArg.nUnitY);
     if (!_bHasTarget) {
       return 1;
@@ -406,7 +406,7 @@ BOOL __fastcall SrvDoFuncFirestorm(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skill
       sSkillArg.nSkillLevel = nSkillLvl;
       sSkillArg.eSkillNo = eSkill;
       sSkillArg.nMissileTxtNo = nSrvMissle;
-      sSkillArg.fpFunction = SkillSor::InitChargedBoltPath;
+      sSkillArg.pfnModify = SkillSor::InitChargedBoltPath;
       _bHasTarget = SkillsServer::GetTargetOrCursorPos(pGame, pUnit, (uint32_t*)&sSkillArg.nUnitX, (uint32_t*)&sSkillArg.nUnitY);
       if (!_bHasTarget) {
         return 1;
@@ -990,7 +990,7 @@ BOOL __fastcall SrvDoFuncHurricane(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skill
       GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_ACTIVESTATE, eSkill);
       return 0;
     }
-    if (!(pSkillTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0])) {
+    if (!(pSkillTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gdwBitMasks[0])) {
       ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
       if (pRoom && D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(pRoom)) {
         D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, (int)pSkillTxt->wAuraState);
@@ -1040,7 +1040,7 @@ BOOL __fastcall SrvDoFuncArmageddonTick(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2
       GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_ACTIVESTATE, eSkill);
       return 0;
     }
-    if (!(pSkillTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0])) {
+    if (!(pSkillTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gdwBitMasks[0])) {
       ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
       if (pRoom && D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(pRoom)) {
         D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, (int)pSkillTxt->wAuraState);

@@ -328,7 +328,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SockaddrInStrc {
 #ifndef D2_DEFINED_D2QServerClientConnectionStrc
 #define D2_DEFINED_D2QServerClientConnectionStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2QServerClientConnectionStrc {
-    /* 0x00 */ int nClientToken;
+    /* 0x00 */ int clientID;
     /* 0x04 */ struct D2QServerClientConnectionStrc * pNextByToken;
     /* 0x08 */ int nRefCount;
     /* 0x0C */ int bClosePending;
@@ -341,9 +341,9 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2QServerClientConnectionStrc {
     /* 0x28 */ int nSpamBytesAccum;
     /* 0x2C */ CRITICAL_SECTION clientLock;
     /* 0x44 */ _OVERLAPPED tReadOverlapped;
-    /* 0x58 */ D2QServerClientReadFlags dwReadFlags;
+    /* 0x58 */ D2QServerClientReadFlags readOverlappedTag;
     /* 0x5C */ _OVERLAPPED ovWrite;
-    /* 0x70 */ D2QServerClientWriteFlags dwWriteFlags;
+    /* 0x70 */ D2QServerClientWriteFlags writeOverlappedTag;
     /* 0x74 */ struct D2QServerClientPacketStrc * pSendQueueHead;
     /* 0x78 */ D2SockaddrInStrc localSockaddr;
     /* 0x88 */ D2SockaddrInStrc peerSockaddr;
@@ -467,7 +467,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2QServerStrc {
     /* 0x870 */ struct D2QServerModePacketNodeStrc * * ppModePacketQueueHeads; // Per-mode queue heads for pending packets
     /* 0x874 */ struct D2QServerModePacketNodeStrc * * ppModePacketQueueTails; // Per-mode queue tails for pending packets
     /* 0x878 */ struct D2QServerModePacketNodeStrc * pModePacketFreeList; // Free-list for D2QServerModePacketNodeStrc nodes
-    /* 0x87C */ int nModeCount; // Number of mode entries allocated for per-mode arrays
+    /* 0x87C */ int nNumMsgLists; // Number of mode entries allocated for per-mode arrays
     /* 0x880 */ int nConnectedClients; // Current active client count
     /* 0x884 */ int nPerIpConnectionLimit; // Max simultaneous connections allowed per IP
     /* 0x888 */ uint32_t dwLastHacklistSweepTick; // GetTickCount snapshot used by NET_HACK_HackList
@@ -531,7 +531,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2QSSocketStrc {
     /* 0x120 */ int nHeaderLeadByte; // Third argument of SetCallbackHandler2; no use site found.
     /* 0x124 */ int bStopRequested; // Set to 1 by BlockSocket; polled by ReceiveLoopCallback to exit the receive loop. Was mis-named szName - the name buffer is at 0x128.
     /* 0x128 */ char szName[64]; // SStrCopy target in D2QSSocketInit; defaults to "UNKNOWN". Runs to 0x168.
-    /* 0x168 */ int (__fastcall *pfnPacketHandler)(uint8_t *, int, void *); // Set by SetCallbackHandler1. When non-null ProcessReceivedData calls it with pHandlerContext; a zero return means "not consumed, enqueue it".
+    /* 0x168 */ int (__fastcall *fpDispatcher)(uint8_t *, int, void *); // Set by SetCallbackHandler1. When non-null ProcessReceivedData calls it with pHandlerContext; a zero return means "not consumed, enqueue it".
     /* 0x16C */ void * pHandlerContext; // Second argument of SetCallbackHandler1; the sole argument passed to pfnPacketHandler.
     /* 0x170 */ D2QSQueueStrc aQueue; // Inbound message queue. Init(&this) in D2QSSocketInit, EnqueueMessage(&this,...) in ProcessReceivedData, D2QSQueue::Free(&this) in FreeD2QSSocket. Runs to the 0x194 allocation size; no named struct exists for it yet.
 }; D2_PACKED_END
@@ -877,7 +877,7 @@ void * __stdcall GetInstructionPointer();
 void ErrorHandler(eFOG_ErrorType eErrorType, char * szFile, int32_t nLine, char * szReasonFormat, ...);
 // Tail-calls ErrorHandler(ERROR_Halt=6, "", nLine, "Unrecoverable internal error %08x", nAddress). Byte-identical to UnrecoverableInternalErrorAssertionFailure (00408a30, type 5) and _Warning (00408a90, type 7) apart from the error-type immediate, so the three share one parameter layout. Arg 2 is the call-site instruction pointer produced by GetInstructionPointer (00408090), NOT a line number; arg 3 is __LINE__. Arg 1 is the assertion message, stripped to "" (0x6cc837) in this release build and ignored by the body, which substitutes that same empty string for ErrorHandler's szFile. __cdecl: call sites clean 12 bytes with ADD ESP,0xC. Fog ordinal #10024 @ RVA 0x8A60.
 void UnrecoverableInternalErrorHalt(char * szMessage, void * nAddress, int32_t nLine);
-// Initializes Fog error manager and debugging subsystems on first call. Sets up project metadata (ID 0x108, "Diablo II", version "D2 1.14d"), retrieves executable directory via GetExecutableDirectory into a 4096-byte buffer, initializes two critical sections for thread safety, starts the log writer thread, validates gadwBitMasks/gadwInvBitMasks lookup tables, and registers the exit handler. On subsequent calls with bLogGameStrartupInfo=TRUE, only logs startup info via LogFileStoreGameStartupInfo.
+// Initializes Fog error manager and debugging subsystems on first call. Sets up project metadata (ID 0x108, "Diablo II", version "D2 1.14d"), retrieves executable directory via GetExecutableDirectory into a 4096-byte buffer, initializes two critical sections for thread safety, starts the log writer thread, validates gdwBitMasks/gdwInvBitMasks lookup tables, and registers the exit handler. On subsequent calls with bLogGameStrartupInfo=TRUE, only logs startup info via LogFileStoreGameStartupInfo.
 void __fastcall InitErrorManager(char * dwUnused1, char * szText, BOOL bLogGameStrartupInfo);
 } // namespace Fog::Src::ErrorManager
 namespace Fog::Src::Excel {
@@ -897,7 +897,7 @@ int __stdcall ParseStringField(struct D2TxtLinkStrc * pIndex, char * szText);
 struct D2BinFieldExcelStrc * __stdcall CreateBinFieldExcelAndFillData(char * pD2Archive, size_t nSize);
 // Two passes over the txt rows: pass 1 resolves link-type columns (CODE*/NAME_I*), pass 2 parses every
 // mapped column into the record and pass 2b default-fills the mapped fields that had no column.
-void __stdcall ParseDataAndPutIntoStructure(struct D2BinFieldExcelStrc * pBinFieldExcel, struct D2BinFieldInputStrc * pBinFieldInput, char * pRecord, uint32_t nLinesCount, int nEndOffset);
+void __stdcall ParseDataAndPutIntoStructure(struct D2BinFieldExcelStrc * pBinFieldExcel, struct D2BinFieldInputStrc * pBinFieldInput, char * pRecord, uint32_t nMemHgt, int nMemSpan);
 } // namespace Fog::Src::Excel
 namespace Fog::Src::LogManager {
 BOOL __stdcall GetLoggerState();
@@ -941,9 +941,9 @@ extern char gszCrashLogTempDir[1024];
 extern _RTL_CRITICAL_SECTION gDbgHelpCritSect;
 namespace Fog::BitBuffer {
 // Bit masks 1<<n for n=0..31 (0x1..0x80000000); 622 references, used with OR to set a bit and TEST/AND to test one (e.g. SetControlVisible 004f96f8); InitErrorManager checks every entry against 1<<n at startup (00408e58).
-extern uint32_t gadwBitMasks[32];
+extern uint32_t gdwBitMasks[32];
 // Inverted bit masks ~(1<<n) for n=0..31 (0xfffffffe..0x7fffffff); 37 of the 38 references AND with it to clear a bit (e.g. SetControlVisible 004f9701); the 38th is the startup self-check CMP in InitErrorManager (00408e63).
-extern uint32_t gadwInvBitMasks[32];
+extern uint32_t gdwInvBitMasks[32];
 } // namespace Fog::BitBuffer
 namespace Fog::Debug {
 extern HMODULE hDbgHelpDll;

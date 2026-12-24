@@ -315,10 +315,10 @@ BOOL __fastcall GetBackBuffer(BYTE * pBuffer) {
 
     BYTE* pDstRow = pBuffer;
     uint16_t* pSrcRow = (uint16_t*)sLfbInfo.lfbPtr;
-    for (int y = 0; y < RENDERER_nWindowHeight; ++y) {
+    for (int y = 0; y < gnBufferHeight; ++y) {
       const uint16_t* pSrc = pSrcRow;
       BYTE* pDst = pDstRow;
-      for (int x = 0; x < RENDERER_nWindowWidth; ++x) {
+      for (int x = 0; x < gnBufferWidth; ++x) {
         const uint16_t wPixel = *pSrc;
         const uint8_t nRed = wPixel >> 11;
         const uint8_t nGreen = wPixel >> 5;
@@ -332,7 +332,7 @@ BOOL __fastcall GetBackBuffer(BYTE * pBuffer) {
         ++pDst;
       }
 
-      pDstRow += 3 * RENDERER_nWindowWidth;
+      pDstRow += 3 * gnBufferWidth;
       pSrcRow = (uint16_t*)((uint8_t*)pSrcRow + sLfbInfo.strideInBytes);
     }
 
@@ -341,14 +341,14 @@ BOOL __fastcall GetBackBuffer(BYTE * pBuffer) {
 }
 
 int32_t __fastcall GetScreenSize(int * pWidth, int * pHeight) {
-    int32_t nWidth = RENDERER_nWindowWidth;
-    *pWidth = RENDERER_nWindowWidth;
-    *pHeight = RENDERER_nWindowHeight;
+    int32_t nWidth = gnBufferWidth;
+    *pWidth = gnBufferWidth;
+    *pHeight = gnBufferHeight;
     return nWidth;
 }
 
 void __fastcall SetPalette(LPPALETTEENTRY pPalette) {
-    if (!ghGlideWindow) {
+    if (!sgfWindowOpen) {
       return;
     }
 
@@ -572,7 +572,7 @@ BOOL __stdcall InitTextureMemory() {
       gnTextureMemoryUsageBytes.nGlideMediumTextureCacheMemBytes = gGlideVertex0.aTextureCache[1].nMaxEntries * nMedTexSize;
       glTextureCache::GlTexCacheInit(gGlideVertex0.aTextureCache + 2, nCacheEnd, gnGlideTextureMemoryMax[nTMU], nSmallTexSize);
       gnTextureMemoryUsageBytes.nGlideLargeTextureCacheMemBytes = gGlideVertex0.aTextureCache[2].nMaxEntries * nSmallTexSize;
-    } else if (RENDERER_nWindowWidth == 800 && RENDERER_nWindowHeight == 600) {
+    } else if (gnBufferWidth == 800 && gnBufferHeight == 600) {
       nVramStart += GlSmackAllocTextureMemory(nVramStart, gnGlideTextureMemoryMask);
       uint32_t nFree = gnGlideTextureMemoryMax[0] - nVramStart;
       if (gnGlideTextureMemoryUsed > 1) {
@@ -609,11 +609,11 @@ void ClearAndSwapBuffers() {
 
 BOOL __stdcall GlideDestroyWindow() {
     int nCloseAttempt;
-    if (!ghGlideWindow) {
+    if (!sgfWindowOpen) {
       return 1;
     }
 
-    ghGlideWindow = 0;
+    sgfWindowOpen = 0;
     (*GLIDEDLL_grFinish_0)();
     if (gbGlidePerspectiveMode) {
       glFloorCache::Destroy(&glBlocks::gGlideFloorTextureCache, (GlFloorCacheStrc*)0x1);
@@ -670,7 +670,7 @@ static BOOL sInitWindow(int32_t nResolutionMode, HWND hWnd) {
     FxI32 nTexMemFbzColorPath;
     FxI32 nTMUCount;
     GrScreenRefresh_t refresh_rate;
-    if (ghGlideWindow) {
+    if (sgfWindowOpen) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x143);
       exit(-1);
     }
@@ -679,13 +679,13 @@ static BOOL sInitWindow(int32_t nResolutionMode, HWND hWnd) {
     nResult = 0;
     if (nResolutionMode == 0) {
       screen_resolution = 7;
-      RENDERER_nWindowWidth = 640;
-      RENDERER_nWindowHeight = 480;
+      gnBufferWidth = 640;
+      gnBufferHeight = 480;
       refresh_rate = gnGlideRefreshRate640;
     } else {
       screen_resolution = 8;
-      RENDERER_nWindowWidth = 800;
-      RENDERER_nWindowHeight = 600;
+      gnBufferWidth = 800;
+      gnBufferHeight = 600;
       refresh_rate = gnGlideRefreshRate800;
     }
     switch (nResolutionMode) {
@@ -700,7 +700,7 @@ static BOOL sInitWindow(int32_t nResolutionMode, HWND hWnd) {
     gnGlideWindowHandle = hWnd;
     ghGlideSstWindow = (*GLIDEDLL_grSstWinOpen_28)((FxU32)HandleToULong(hWnd), screen_resolution, refresh_rate, 2, 0, 2, 0);
     if (ghGlideSstWindow) {
-      ghGlideWindow = 1;
+      sgfWindowOpen = 1;
       if (gnGlideRendererInitialized) {
         nTMUCount = 0;
         gnGlideRendererInitialized = 0;
@@ -780,7 +780,7 @@ BOOL Release() {
 }
 
 BOOL __fastcall RendererCreateWindow(HWND hWnd, int32_t nResolutionMode) {
-    if (ghGlideWindow) {
+    if (sgfWindowOpen) {
       return 1;
     }
 

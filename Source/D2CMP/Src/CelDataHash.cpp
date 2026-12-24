@@ -62,7 +62,7 @@ void __fastcall GfxFreeAllCacheEntries(D2PoolManagerStrc * pMemory, D2CelDataHas
         pMemoryToFree = pNextEntry;
       }
 
-      if (pHashTable->adwBucketState[nBucketIdx]) {
+      if (pHashTable->nElements[nBucketIdx]) {
         break;
       }
 

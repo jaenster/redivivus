@@ -563,10 +563,10 @@ void __fastcall ClearMinionList(::SGAMEDATA * pGame, D2MonsterDataMinionList * p
     }
 }
 
-// Iterates all minions in pUnit's owner's pMinionList and calls pfnProc(pArgument) for each resolved minion unit. Validates pfnProc via IsBadCodePtr first — halts with an unrecoverable error if the pointer is bad. Traverses owner->pMinionList and calls the callback only when the minion unit resolves successfully.
+// Iterates all minions in pUnit's owner's pMinionList and calls pfnParty(pArgument) for each resolved minion unit. Validates pfnParty via IsBadCodePtr first — halts with an unrecoverable error if the pointer is bad. Traverses owner->pMinionList and calls the callback only when the minion unit resolves successfully.
 // 1.14d mac: 001a1f5f
-void __fastcall CallForEachMinion(::UNIT * pUnit, void * pContext, void * pArgument, pfnMinionForEachCallback pfnProc) {
-    if (IsBadCodePtr((FARPROC)pfnProc)) {
+void __fastcall CallForEachMinion(::UNIT * pUnit, void * pContext, void * pArgument, pfnMinionForEachCallback pfnParty) {
+    if (IsBadCodePtr((FARPROC)pfnParty)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x24e);
       exit(-1);
     }
@@ -584,7 +584,7 @@ void __fastcall CallForEachMinion(::UNIT * pUnit, void * pContext, void * pArgum
       D2MonsterDataMinionList* pNextNode = pMinionNode->pNext;
       ::UNIT* pMinion = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, pMinionNode->nMinionGUID);
       if (pMinion) {
-        (*pfnProc)(pMinion, pContext, pArgument);
+        (*pfnParty)(pMinion, pContext, pArgument);
       }
 
       pMinionNode = pNextNode;

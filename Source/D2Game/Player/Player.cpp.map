@@ -783,7 +783,7 @@
         "ObjmodeHandleObjectDeactivation",
         "ItemsGetLine",
         "CubeOnCubeInteractionEnd",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendInteractionStop"
       ],
       "usedTypes": [
@@ -1069,7 +1069,7 @@
       "namespace": "D2Game::PLAYER::Player",
       "calledFunctions": [
         "SetHotkey",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SetGotkeyInfo"
       ],
       "usedTypes": [
@@ -1314,7 +1314,7 @@
         "GetDifficultyLevels",
         "StatsGetCurrentStat",
         "ExperienceGetLineLevel",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SetExperienceLoss",
         "SetUnitStat"
       ],

@@ -761,7 +761,7 @@ static uint32_t sHasAnimModeSequence(::UNIT * pUnit, eD2MonsterAnimMode eAnimMod
 
     D2MonStats2Txt* pMonStats2 = D2Common::DATATBLS::MonsterTbls::MonStatsGetMonStats2(UnitGetClass(pUnit));
     if (pMonStats2) {
-      return (uint32_t)pMonStats2->A1mv[(int)eAnimMode >> 3] & Fog::BitBuffer::gadwBitMasks[eAnimMode & 7U];
+      return (uint32_t)pMonStats2->A1mv[(int)eAnimMode >> 3] & Fog::BitBuffer::gdwBitMasks[eAnimMode & 7U];
     }
 
     return 0;
@@ -955,7 +955,7 @@ BOOL __fastcall OnDeathDispatch(::SGAMEDATA * pGame, D2ModeChangeStrc * pMonster
       default:
         sApplyDeathAreaDamage(pGame, pUnit);
         return 1;
-      case MonsterUnitBeast:
+      case MONSTERCLASS_SIEGE_BEAST:
         MonmodeOwnerCastOrDie(pGame, pUnit);
         return 1;
       case MonsterUnitRatMan3:

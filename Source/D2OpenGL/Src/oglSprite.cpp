@@ -121,14 +121,14 @@ void OGLSPRITE_Init() {
       pInstruction = Fog::Src::ErrorManager::GetInstructionPointer();
       fp_fatal("Unrecoverable internal error %08x line %d", pInstruction, 0x5f);
     }
-    if (gpUnusedSpriteBuffer) {
+    if (sgpdwConvertedBuffer) {
       pInstruction = Fog::Src::ErrorManager::GetInstructionPointer();
       fp_fatal("Unrecoverable internal error %08x line %d", pInstruction, 0x60);
     }
 
     gpSpriteBuffer = (uint8_t*)D2_ALLOC_AT(0x10000, "/Users/bclemetson/dev/diablo2/Diablo2/Source/DiabloAll/../D2OpenGL/Src/oglSprite.cpp", 0x62);
     gpSpriteOutlineBuffer = (uint8_t*)D2_ALLOC_AT(0x10000, "/Users/bclemetson/dev/diablo2/Diablo2/Source/DiabloAll/../D2OpenGL/Src/oglSprite.cpp", 99);
-    gpUnusedSpriteBuffer = (uint8_t*)D2_ALLOC_AT(0x40000, "/Users/bclemetson/dev/diablo2/Diablo2/Source/DiabloAll/../D2OpenGL/Src/oglSprite.cpp", 100);
+    sgpdwConvertedBuffer = (uint8_t*)D2_ALLOC_AT(0x40000, "/Users/bclemetson/dev/diablo2/Diablo2/Source/DiabloAll/../D2OpenGL/Src/oglSprite.cpp", 100);
     D2CMP::SRC::CelCmp::SetPixelDataFreeCallback((pfnCelPixelDataFree)OGLSPRITE_ReleaseCelTextures);
 }
 
@@ -160,9 +160,9 @@ void OGLSPRITE_Shutdown() {
       D2_FREE_AT((void*)gpSpriteOutlineBuffer, "/Users/bclemetson/dev/diablo2/Diablo2/Source/DiabloAll/../D2OpenGL/Src/oglSprite.cpp", 0x79);
       gpSpriteOutlineBuffer = 0;
     }
-    if (gpUnusedSpriteBuffer) {
-      D2_FREE_AT((void*)gpUnusedSpriteBuffer, "/Users/bclemetson/dev/diablo2/Diablo2/Source/DiabloAll/../D2OpenGL/Src/oglSprite.cpp", 0x7f);
-      gpUnusedSpriteBuffer = 0;
+    if (sgpdwConvertedBuffer) {
+      D2_FREE_AT((void*)sgpdwConvertedBuffer, "/Users/bclemetson/dev/diablo2/Diablo2/Source/DiabloAll/../D2OpenGL/Src/oglSprite.cpp", 0x7f);
+      sgpdwConvertedBuffer = 0;
     }
 
     D2CMP::SRC::CelCmp::SetPixelDataFreeCallback(0);

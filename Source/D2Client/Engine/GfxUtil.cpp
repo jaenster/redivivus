@@ -701,7 +701,7 @@ BOOL __fastcall UnitHasAnimMode(::UNIT * pUnit, uint32_t nMode) {
       break;
       case UNIT_MONSTER:
         pMonStats2 = D2Common::DATATBLS::MonsterTbls::MonStatsGetMonStats2(nClassId);
-      if (pMonStats2 && pMonStats2->HD[(int)nMode >> 3] & Fog::BitBuffer::gadwBitMasks[nMode & 7]) {
+      if (pMonStats2 && pMonStats2->HD[(int)nMode >> 3] & Fog::BitBuffer::gdwBitMasks[nMode & 7]) {
         return 1;
       }
 
@@ -1359,7 +1359,7 @@ found_layer:
 int32_t __fastcall DC6AssignParams(D2GfxDataStrc * pGfxData, ::UNIT * pUnit, DC6 * pDC6, int32_t nDirection, int32_t nFrameNumber, int * pnOutItemClassId, uint8_t nComponentType, int32_t nMode) {
     pGfxData->pDC6 = pDC6;
     pGfxData->nDirection = nDirection;
-    pGfxData->nFrameNumber = nFrameNumber;
+    pGfxData->dwCel = nFrameNumber;
     pGfxData->nComponentType = nComponentType;
     return sBuildCofParams(pUnit, pGfxData, nMode, pnOutItemClassId);
 }
@@ -1390,13 +1390,13 @@ static BOOL __stdcall sBuildMonsterCofParams(D2CofTextureCacheEntryStrc * pCofFi
     }
 
     // COF layers: 9-byte records after the 0x1c-byte header; byte 0 is the component, bytes 5.. its weapon-class code.
-    uint8_t* pCofLayer = pCofData + sizeof(TCOFHEADER);
-    for (uint32_t nLayer = 0; nLayer < *pCofData; ++nLayer, pCofLayer += sizeof(D2CofLayerDisk)) {
-      if (pCofLayer[0] >= 0x10) {
+    uint8_t* pCofActionData = pCofData + sizeof(TCOFHEADER);
+    for (uint32_t nLayer = 0; nLayer < *pCofData; ++nLayer, pCofActionData += sizeof(D2CofLayerDisk)) {
+      if (pCofActionData[0] >= 0x10) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x3fb);
         exit(-1);
       }
-      if (pCofLayer[0] == nComponent) {
+      if (pCofActionData[0] == nComponent) {
         goto found;
       }
     }
@@ -1416,7 +1416,7 @@ found:
       }
 
       int nCode = 0;
-      sPadTokenString((char*)(pCofLayer + 5), (char*)&nCode);
+      sPadTokenString((char*)(pCofActionData + 5), (char*)&nCode);
       pGfxData->dwWClassToken = nCode;
       if (!pGfxData->dwComponentToken) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x425);
@@ -1444,7 +1444,7 @@ found:
 // 1.14d mac: 0006ab78
 int32_t __fastcall InitAndBuildMonsterCofParams(D2GfxDataStrc * pGfxData, int32_t nDirection, int32_t nFrameNumber, uint8_t nComponentType, int32_t nAnimMode, int32_t nWeaponClass, D2CofTextureCacheEntryStrc * pCofFile, short * pComponentTable, D2MonStatsTxt * pMonStatsTxt, int32_t nComponentRow) {
     pGfxData->nDirection = nDirection;
-    pGfxData->nFrameNumber = nFrameNumber;
+    pGfxData->dwCel = nFrameNumber;
     pGfxData->nComponentType = nComponentType;
     return sBuildMonsterCofParams(pCofFile, nWeaponClass, pGfxData, nAnimMode, pComponentTable, pMonStatsTxt, nComponentRow);
 }

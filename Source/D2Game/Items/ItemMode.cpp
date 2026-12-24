@@ -291,7 +291,7 @@ void __fastcall StatsListExFuncCallback(::SGAMEDATA * pGame, ::UNIT * pUnit, ::U
             D2Common::Skills::AddSkill(pUnit, eItemSkill, 0, 0, ".\\ITEMS\\ItemMode.cpp", 0xf9);
             SCLIENT* pClient;
             if (UnitGetType(pUnit) == UNIT_PLAYER) {
-              pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0xfd);
+              pClient = UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\ITEMS\\ItemMode.cpp", 0xfd);
             } else {
               pClient = 0;
             }
@@ -461,7 +461,7 @@ void __fastcall SendStackableUsagePackets(::UNIT * pUnit, char * szFile, int32_t
         D2Common::ITEMS::Items::EditItemDataItemFlag(pCarriedItem, ITEM_FLAG_CURSOR, 0);
         eUnitType = D2Common::Units::GetType(pUnit);
         if (eUnitType == UNIT_PLAYER) {
-          GAME::SCmd::SendSetSpellIcon(UNIT::SUnit::UnitGetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x1da), pCarriedItem, 0xff, 1, eUnitType, 0xffff);
+          GAME::SCmd::SendSetSpellIcon(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x1da), pCarriedItem, 0xff, 1, eUnitType, 0xffff);
         }
       }
     }
@@ -528,7 +528,7 @@ static void __stdcall sUpdateBookSkillQuantity(int32_t nQuantityDelta, ::UNIT * 
       D2Common::Skills::SetQuantity(pSkill, nQuantity);
       nUnitGuid = UnitGetId(pUnit);
       eUnitType = UnitGetType(pUnit);
-      GAME::SCmd::SendUpdateItemSkill(UNIT::SUnit::UnitGetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x20b), (uint8_t)eUnitType, nUnitGuid, eSkill, (uint8_t)nQuantity);
+      GAME::SCmd::SendUpdateItemSkill(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x20b), (uint8_t)eUnitType, nUnitGuid, eSkill, (uint8_t)nQuantity);
       return;
     }
 }
@@ -583,7 +583,7 @@ static BOOL __stdcall sUpdateItemSkill(int32_t bAddCharges, ::UNIT * pUnit, ::UN
           eUnitType = UnitGetType(pUnit2);
         }
 
-        GAME::SCmd::SendUpdateItemSkill(UNIT::SUnit::UnitGetClient(pUnit2, ".\\ITEMS\\ItemMode.cpp", 0x234), (uint8_t)eUnitType, nUnitGUID, eSkill, (uint8_t)nNewQuantity);
+        GAME::SCmd::SendUpdateItemSkill(UNIT::SUnit::UnitGetClientDebug(pUnit2, ".\\ITEMS\\ItemMode.cpp", 0x234), (uint8_t)eUnitType, nUnitGUID, eSkill, (uint8_t)nNewQuantity);
         if (!nNewQuantity) {
           if (D2Common::Units::GetLeftSkill(pUnit2) == pSkill) {
             SKILLS::SkillsServer::SelectSkill(pUnit2, 1, SKILL_ATTACK, -1);
@@ -1048,7 +1048,7 @@ static BOOL __stdcall sCheckDuplicateQuestItem(::UNIT * pUnit, D2ItemsTxt * pOth
     int32_t nUniqueId = -1;
     if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && D2Common::ITEMS::Items::ITEMSDataGetModType(pUnit) == QUALITY_UNIQUE && D2Common::ITEMS::Items::GetItemDataFileIndex(pUnit) >= 0) {
       D2UniqueItemsTxt* pUniqueTxt = ITEMMODE_GetUniqueItemsLineInline(D2Common::ITEMS::Items::GetItemDataFileIndex(pUnit));
-      if (pUniqueTxt && pUniqueTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2]) {
+      if (pUniqueTxt && pUniqueTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gdwBitMasks[2]) {
         nUniqueId = pUniqueTxt->wId;
       }
     }
@@ -1131,7 +1131,7 @@ BOOL __fastcall CheckIfPickable(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pI
 
     if (pItem && UnitGetType(pItem) == UNIT_ITEM && D2Common::ITEMS::Items::ITEMSDataGetModType(pItem) == QUALITY_UNIQUE && D2Common::ITEMS::Items::GetItemDataFileIndex(pItem) >= 0) {
       D2UniqueItemsTxt* pUniqueTxt = D2Common::DATATBLS::ItemTbls::InvGetUniqueItemsTxtLine(D2Common::ITEMS::Items::GetItemDataFileIndex(pItem));
-      if (pUniqueTxt && pUniqueTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2] && sCheckDuplicateQuestItem(pItem, pItemsTxt, pFirstItem)) {
+      if (pUniqueTxt && pUniqueTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gdwBitMasks[2] && sCheckDuplicateQuestItem(pItem, pItemsTxt, pFirstItem)) {
         return 0;
       }
     }
@@ -1317,7 +1317,7 @@ static BOOL __stdcall sAutoStackItem(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT
           }
 
           D2Common::Stats::StatsEx::SetUnitStat(pDstStackItem, STATS_QUANTITY, nNewDstQty, 0);
-          GAME::SCmd::SendUpdateItemStats(UNIT::SUnit::UnitGetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x5ca), pDstStackItem, '\x01', 0x46, nNewDstQty, 0);
+          GAME::SCmd::SendUpdateItemStats(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x5ca), pDstStackItem, '\x01', 0x46, nNewDstQty, 0);
           int nQuantity = (nDstQty - nNewDstQty) + nSrcQty;
           if (nQuantity < 0) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5cc);
@@ -1340,13 +1340,13 @@ static BOOL __stdcall sAutoStackItem(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT
             int nDstDura = D2Common::Stats::StatsEx::StatsGetCurrentStat(pDstStackItem, STATS_DURABILITY, 0);
             if (nSrcDura < nDstDura) {
               D2Common::Stats::StatsEx::SetUnitStat(pDstStackItem, STATS_DURABILITY, nSrcDura, 0);
-              GAME::SCmd::SendUpdateItemStats(UNIT::SUnit::UnitGetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x5e4), pDstStackItem, '\x01', 0x48, nSrcDura, 0);
+              GAME::SCmd::SendUpdateItemStats(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x5e4), pDstStackItem, '\x01', 0x48, nSrcDura, 0);
             }
           }
 
           D2Common::Stats::StatsEx::SetUnitStat(pDstStackItem, STATS_QUANTITY, nTotalQty, 0);
           D2Common::Stats::StatsEx::SetUnitStat(pUnit2, STATS_QUANTITY, 0, 0);
-          GAME::SCmd::SendUpdateItemStats(UNIT::SUnit::UnitGetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x5ed), pDstStackItem, '\x01', 0x46, nTotalQty, 0);
+          GAME::SCmd::SendUpdateItemStats(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x5ed), pDstStackItem, '\x01', 0x46, nTotalQty, 0);
           if (D2Common::ITEMS::Items::ITEMSGetType(pUnit2) == ITEMTYPE_BOOK && D2Common::ITEMS::Items::ITEMSGetType(pDstStackItem) == ITEMTYPE_BOOK) {
             sUpdateBookSkillQuantity(nSrcQty, pUnit, pDstStackItem);
           }
@@ -1418,7 +1418,7 @@ BOOL __stdcall CheckAutoStack(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pUni
         nNewQty = nDstQty + nSrcQty;
         if ((int)nNewQty > (int)nDstMaxValue) {
           D2Common::Stats::StatsEx::SetUnitStat(pDstBook, STATS_QUANTITY, nDstMaxValue, 0);
-          GAME::SCmd::SendUpdateItemStats(UNIT::SUnit::UnitGetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x638), pDstBook, '\x01', 0x46, nDstMaxValue, 0);
+          GAME::SCmd::SendUpdateItemStats(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x638), pDstBook, '\x01', 0x46, nDstMaxValue, 0);
           nNewQty = nDstQty - nDstMaxValue + nSrcQty;
           if (!((int)nNewQty >= 0)) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x63a);
@@ -1426,7 +1426,7 @@ BOOL __stdcall CheckAutoStack(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pUni
           }
 
           D2Common::Stats::StatsEx::SetUnitStat(pUnit2, STATS_QUANTITY, nNewQty, 0);
-          GAME::SCmd::SendUpdateItemStats(UNIT::SUnit::UnitGetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x63d), pUnit2, '\x01', 0x46, nNewQty, 0);
+          GAME::SCmd::SendUpdateItemStats(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x63d), pUnit2, '\x01', 0x46, nNewQty, 0);
           sUpdateBookSkillQuantity(nDstMaxValue - nDstQty, pUnit, pDstBook);
           return 1;
         } else {
@@ -1436,7 +1436,7 @@ BOOL __stdcall CheckAutoStack(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pUni
           }
 
           D2Common::Stats::StatsEx::SetUnitStat(pDstBook, STATS_QUANTITY, nNewQty, 0);
-          GAME::SCmd::SendUpdateItemStats(UNIT::SUnit::UnitGetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x648), pDstBook, '\x01', 0x46, nNewQty, 0);
+          GAME::SCmd::SendUpdateItemStats(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x648), pDstBook, '\x01', 0x46, nNewQty, 0);
           sUpdateBookSkillQuantity(nSrcQty, pUnit, pDstBook);
           pRoom = D2Common::Units::UnitGetRoom(pUnit2);
           if (pRoom) {
@@ -1806,13 +1806,13 @@ int32_t __fastcall CheckItemRequirements(::UNIT * pUnit, ::UNIT * pUnit2) {
 SCLIENT * __fastcall GetPlayerOrOwnerClient(::UNIT * pUnit) {
     SCLIENT* pClient;
     if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER) {
-      pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0xa44);
+      pClient = UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\ITEMS\\ItemMode.cpp", 0xa44);
       return pClient;
     }
 
     ::UNIT* pOwner = Ai::AiGeneral::GetOwnerUnit(pUnit);
     if (pOwner && UnitGetType(pOwner) == UNIT_PLAYER) {
-      pClient = UNIT::SUnit::UnitGetClient(pOwner, ".\\ITEMS\\ItemMode.cpp", 0xa49);
+      pClient = UNIT::SUnit::UnitGetClientDebug(pOwner, ".\\ITEMS\\ItemMode.cpp", 0xa49);
       return pClient;
     }
 
@@ -1932,14 +1932,14 @@ void __fastcall RecalcEquippedItemStates(::SGAMEDATA * pGame, ::UNIT * pUnit, in
     if (bSendPacket) {
       SCLIENT* pClient;
       if (UnitGetType(pUnit) == UNIT_PLAYER) {
-        pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0xa44);
+        pClient = UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\ITEMS\\ItemMode.cpp", 0xa44);
       } else {
         ::UNIT* pOwner = Ai::AiGeneral::GetOwnerUnit(pUnit);
         if (!pOwner || UnitGetType(pOwner) != UNIT_PLAYER) {
           return;
         }
 
-        pClient = UNIT::SUnit::UnitGetClient(pOwner, ".\\ITEMS\\ItemMode.cpp", 0xa49);
+        pClient = UNIT::SUnit::UnitGetClientDebug(pOwner, ".\\ITEMS\\ItemMode.cpp", 0xa49);
       }
 
       if (pClient) {
@@ -1991,7 +1991,7 @@ void __fastcall DeleteItemFromInventory(::SGAMEDATA * pGame, ::UNIT * pUnit, ::U
       D2Common::INVENTORY::Inventory::CheckDebug(".\\ITEMS\\ItemMode.cpp", 0xf7b, pInventory, D2Common::Units::UnitGetGameX(pItem), D2Common::Units::UnitGetGameY(pItem), (eInventoryPage)nPageResult, 0, eInvPage);
       D2Common::ITEMS::Items::SetItemDataPage(pItem, INV_NO_PAGE);
       if (bSendRemovePacket) {
-        pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0xf7e);
+        pClient = UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\ITEMS\\ItemMode.cpp", 0xf7e);
         UNIT::SUnitMsg::SendRemoveObject(pItem, pClient);
       }
 
@@ -2003,7 +2003,7 @@ void __fastcall DeleteItemFromInventory(::SGAMEDATA * pGame, ::UNIT * pUnit, ::U
 // @sourcefile .\ITEMS\ItemMode.cpp
 // 1.14d mac: 001bd250
 static void __stdcall sConsumeItem(::SGAMEDATA * pGame, ::UNIT * pPlayer, ::UNIT * pItem) {
-    SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pPlayer, ".\\ITEMS\\ItemMode.cpp", 0xf88);
+    SCLIENT* pClient = UNIT::SUnit::UnitGetClientDebug(pPlayer, ".\\ITEMS\\ItemMode.cpp", 0xf88);
     eD2ItemFlag eItemFlags = ~(ITEM_FLAG_TAGGED | ITEM_FLAG_DROW | ITEM_FLAG_CURSED | ITEM_FLAG_STAFFMODS | ITEM_FLAG_MAGICAL | ITEM_FLAG_RUNEWORD | ITEM_FLAG_CRUDE | ITEM_FLAG_PLAYERNAME | ITEM_FLAG_SAVED | ITEM_FLAG_ETHEREAL | ITEM_FLAG_COMPACT | ITEM_FLAG_100000 | ITEM_FLAG_SERVER | ITEM_FLAG_RESTRICT | ITEM_FLAG_BEGINNER | ITEM_FLAG_BODYPART | ITEM_FLAG_HARDCORE | ITEM_FLAG_DISABLED | ITEM_FLAG_NEW | ITEM_FLAG_MONSTER | ITEM_FLAG_SOCKETED | ITEM_FLAG_SORTED | ITEM_FLAG_RESTORED | ITEM_FLAG_BROKEN | ITEM_FLAG_TAKEN | ITEM_FLAG_ADDED | ITEM_FLAG_REMOVED | ITEM_FLAG_IDENTIFIED | ITEM_FLAG_IGNORE | ITEM_FLAG_CURSOR | ITEM_FLAG_BOUGHT | ITEM_FLAG_RECREATE);
     D2Common::ITEMS::Items::SetServerSideFlag((uint32_t*)&eItemFlags, 0x20, 1);
     GAME::SCmd::SendRemoveItemFromContainer(pClient, pPlayer, pItem, eItemFlags);
@@ -2060,7 +2060,7 @@ static void __stdcall sDecrementBookSkillQuantity(eD2Skills eSkill, ::UNIT * pUn
       }
 
       D2Common::Skills::SetQuantity(pSkill, nRemainingQty);
-      GAME::SCmd::SendUpdateItemSkill(UNIT::SUnit::UnitGetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0xfc2), !pUnit ? 6 : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit), eSkill, (uint8_t)nRemainingQty);
+      GAME::SCmd::SendUpdateItemSkill(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\ITEMS\\ItemMode.cpp", 0xfc2), !pUnit ? 6 : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit), eSkill, (uint8_t)nRemainingQty);
       return;
     }
 
@@ -2113,10 +2113,10 @@ BOOL __fastcall SpecialItemsBonuses(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD n
         eD2Skills eCastSkill = sGetItemCastSkill(pItem);
         if (eCastSkill != ~SKILL_ATTACK && D2Common::Stats::StatsEx::StatsGetCurrentStat(pItem, STATS_QUANTITY, 0) > 0) {
           D2Common::Stats::StatsEx::AddUnitStat(pItem, STATS_QUANTITY, -1, 0);
-          GAME::SCmd::SendUpdateItemStats(UNIT::SUnit::UnitGetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x10b2), pItem, 1, STATS_QUANTITY, D2Common::Stats::StatsEx::StatsGetCurrentStat(pItem, STATS_QUANTITY, 0), 0);
+          GAME::SCmd::SendUpdateItemStats(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x10b2), pItem, 1, STATS_QUANTITY, D2Common::Stats::StatsEx::StatsGetCurrentStat(pItem, STATS_QUANTITY, 0), 0);
           int nItemGUID = UnitGetId(pItem);
           UNIT_TYPE eItemUnitType = UnitGetType(pItem);
-          GAME::SCmd::SendCmdByteInt(UNIT::SUnit::UnitGetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x10b3), 0x7c, eItemUnitType, nItemGUID);
+          GAME::SCmd::SendCmdByteInt(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x10b3), 0x7c, eItemUnitType, nItemGUID);
           sDecrementBookSkillQuantity(eCastSkill, pUnit);
           return 1;
         }
@@ -2137,7 +2137,7 @@ BOOL __fastcall SpecialItemsBonuses(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD n
             D2Common::Skills::SetQuantity(pSkill, nQuantity);
             int32_t nOwnerGUID = UnitGetId(pUnit);
             UNIT_TYPE eOwnerUnitType = UnitGetType(pUnit);
-            GAME::SCmd::SendUpdateItemSkill(UNIT::SUnit::UnitGetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x10c6), eOwnerUnitType, nOwnerGUID, eCastSkill, nQuantity);
+            GAME::SCmd::SendUpdateItemSkill(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x10c6), eOwnerUnitType, nOwnerGUID, eCastSkill, nQuantity);
           }
         }
 
@@ -2237,7 +2237,7 @@ static void __stdcall sMergeStackableItems(::SGAMEDATA * pGame, ::UNIT * pUnit, 
           BOOL bRemoveSource = TRUE;
           if ((int)nCombinedQty > (int)nMaxStack) {
             D2Common::Stats::StatsEx::SetUnitStat(pUnit1, STATS_QUANTITY, nMaxStack, 0);
-            GAME::SCmd::SendUpdateItemStats(UNIT::SUnit::UnitGetClient(pUnit2, ".\\ITEMS\\ItemMode.cpp", 0x1155), pUnit1, '\x01', 0x46, nMaxStack, 0);
+            GAME::SCmd::SendUpdateItemStats(UNIT::SUnit::UnitGetClientDebug(pUnit2, ".\\ITEMS\\ItemMode.cpp", 0x1155), pUnit1, '\x01', 0x46, nMaxStack, 0);
             nMaxStack = nDstValue - nMaxStack + nSrcValue;
             bRemoveSource = FALSE;
             if (!((int)nMaxStack >= 0)) {
@@ -2246,7 +2246,7 @@ static void __stdcall sMergeStackableItems(::SGAMEDATA * pGame, ::UNIT * pUnit, 
             }
 
             D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_QUANTITY, nMaxStack, 0);
-            GAME::SCmd::SendUpdateItemStats(UNIT::SUnit::UnitGetClient(pUnit2, ".\\ITEMS\\ItemMode.cpp", 0x115b), pUnit, '\x01', 0x46, nMaxStack, 0);
+            GAME::SCmd::SendUpdateItemStats(UNIT::SUnit::UnitGetClientDebug(pUnit2, ".\\ITEMS\\ItemMode.cpp", 0x115b), pUnit, '\x01', 0x46, nMaxStack, 0);
             eItemType = D2Common::ITEMS::Items::ITEMSGetType(pUnit);
             if (eItemType == ITEMTYPE_BOOK) {
               eItemType = D2Common::ITEMS::Items::ITEMSGetType(pUnit1);
@@ -2262,7 +2262,7 @@ static void __stdcall sMergeStackableItems(::SGAMEDATA * pGame, ::UNIT * pUnit, 
               nDstValue = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit1, STATS_DURABILITY, 0);
               if ((int)nMaxStack < nDstValue) {
                 D2Common::Stats::StatsEx::SetUnitStat(pUnit1, STATS_DURABILITY, nMaxStack, 0);
-                GAME::SCmd::SendUpdateItemStats(UNIT::SUnit::UnitGetClient(pUnit2, ".\\ITEMS\\ItemMode.cpp", 0x1170), pUnit1, '\x01', 0x48, nMaxStack, 0);
+                GAME::SCmd::SendUpdateItemStats(UNIT::SUnit::UnitGetClientDebug(pUnit2, ".\\ITEMS\\ItemMode.cpp", 0x1170), pUnit1, '\x01', 0x48, nMaxStack, 0);
               }
             }
             if (!((int)nCombinedQty >= 0)) {
@@ -2271,7 +2271,7 @@ static void __stdcall sMergeStackableItems(::SGAMEDATA * pGame, ::UNIT * pUnit, 
             }
 
             D2Common::Stats::StatsEx::SetUnitStat(pUnit1, STATS_QUANTITY, nCombinedQty, 0);
-            GAME::SCmd::SendUpdateItemStats(UNIT::SUnit::UnitGetClient(pUnit2, ".\\ITEMS\\ItemMode.cpp", 0x1179), pUnit1, '\x01', 0x46, nCombinedQty, 0);
+            GAME::SCmd::SendUpdateItemStats(UNIT::SUnit::UnitGetClientDebug(pUnit2, ".\\ITEMS\\ItemMode.cpp", 0x1179), pUnit1, '\x01', 0x46, nCombinedQty, 0);
             eItemType = D2Common::ITEMS::Items::ITEMSGetType(pUnit);
             if (eItemType == ITEMTYPE_BOOK) {
               eItemType = D2Common::ITEMS::Items::ITEMSGetType(pUnit1);
@@ -2283,7 +2283,7 @@ static void __stdcall sMergeStackableItems(::SGAMEDATA * pGame, ::UNIT * pUnit, 
 
           if (bRemoveSource) {
             D2Common::INVENTORY::Inventory::SetCursorItem(pOwnerInventory, nullptr);
-            pClient = UNIT::SUnit::UnitGetClient(pUnit2, ".\\ITEMS\\ItemMode.cpp", 0x1184);
+            pClient = UNIT::SUnit::UnitGetClientDebug(pUnit2, ".\\ITEMS\\ItemMode.cpp", 0x1184);
             GAME::SCmd::SendDestroyHandItem(pClient, pUnit2);
             Items::Drop::DeleteItemAndFreeUnit(pGame, pUnit);
           } else {
@@ -2662,7 +2662,7 @@ BOOL __fastcall RemoveItemIfOnCursor(::SGAMEDATA * pGame, ::UNIT * pPlayer, ::UN
     ::UNIT* pCursorItem_lcl = D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pInventory);
     if (pCursorItem_lcl == pItem) {
       SCLIENT* pClient;
-      pClient = UNIT::SUnit::UnitGetClient(pPlayer, ".\\ITEMS\\ItemMode.cpp", 0x139a);
+      pClient = UNIT::SUnit::UnitGetClientDebug(pPlayer, ".\\ITEMS\\ItemMode.cpp", 0x139a);
       dwSecurityCookie = 0;
       D2Common::ITEMS::Items::SetServerSideFlag(&dwSecurityCookie, 0x20, 1);
       GAME::SCmd::SendDestroyHandItem(pClient, pPlayer);
@@ -2745,7 +2745,7 @@ BOOL __fastcall InsertScrollIntoBook(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD 
       }
 
       D2Common::Stats::StatsEx::AddUnitStat(pBook, STATS_QUANTITY, 1, 0);
-      GAME::SCmd::SendUpdateItemStats(UNIT::SUnit::UnitGetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x1494), pBook, '\x01', 0x46, D2Common::Stats::StatsEx::StatsGetCurrentStat(pBook, STATS_QUANTITY, 0), 0);
+      GAME::SCmd::SendUpdateItemStats(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x1494), pBook, '\x01', 0x46, D2Common::Stats::StatsEx::StatsGetCurrentStat(pBook, STATS_QUANTITY, 0), 0);
       sUpdateBookSkillQuantity(1, pUnit, pBook);
       return 1;
     }
@@ -2786,7 +2786,7 @@ BOOL __fastcall ConsumeKey(::SGAMEDATA * pGame, ::UNIT * pUnit) {
         if (D2Common::ITEMS::Items::ITEMSIsA(pKey, ITEMTYPE_Key) && D2Common::ITEMS::Items::GetContainingInventoryPage(pKey) == INVPAGE_INVENTORY) {
           if (D2Common::Stats::StatsEx::StatsGetCurrentStat(pKey, STATS_QUANTITY, 0) - 1 > 0) {
             D2Common::Stats::StatsEx::AddUnitStat(pKey, STATS_QUANTITY, -1, 0);
-            GAME::SCmd::SendUpdateItemStats(UNIT::SUnit::UnitGetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x1605), pKey, '\x01', 0x46, D2Common::Stats::StatsEx::StatsGetCurrentStat(pKey, STATS_QUANTITY, 0), 0);
+            GAME::SCmd::SendUpdateItemStats(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x1605), pKey, '\x01', 0x46, D2Common::Stats::StatsEx::StatsGetCurrentStat(pKey, STATS_QUANTITY, 0), 0);
           } else {
             sConsumeItem(pGame, pUnit, pKey);
           }
@@ -3042,7 +3042,7 @@ void __fastcall AddItemQuantity(::SGAMEDATA * pGameStrc, ::UNIT * pUnit, ::UNIT 
     D2Common::Stats::StatsEx::AddUnitStat(pItem, STATS_QUANTITY, nAmount, 0);
     uint16_t wStatLayer = 0;
     bool bUpdateFlag = true;
-    GAME::SCmd::SendUpdateItemStats(UNIT::SUnit::UnitGetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x18e0), pItem, bUpdateFlag, STATS_QUANTITY, D2Common::Stats::StatsEx::StatsGetCurrentStat(pItem, STATS_QUANTITY, 0), wStatLayer);
+    GAME::SCmd::SendUpdateItemStats(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x18e0), pItem, bUpdateFlag, STATS_QUANTITY, D2Common::Stats::StatsEx::StatsGetCurrentStat(pItem, STATS_QUANTITY, 0), wStatLayer);
     sUpdateBookSkillQuantity(nAmount, pUnit, pItem);
 }
 
@@ -3064,7 +3064,7 @@ void __fastcall AddItemQuantity(::SGAMEDATA * pGameStrc, ::UNIT * pUnit, ::UNIT 
           if (!bDryRun) {
             int nNewBookQty = nBookQty + nScrollQty;
             D2Common::Stats::StatsEx::SetUnitStat(pBookItem, STATS_QUANTITY, nNewBookQty, 0);
-            GAME::SCmd::SendUpdateItemStats(UNIT::SUnit::UnitGetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x1905), pBookItem, true, STATS_QUANTITY, nNewBookQty, 0);
+            GAME::SCmd::SendUpdateItemStats(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x1905), pBookItem, true, STATS_QUANTITY, nNewBookQty, 0);
             sUpdateBookSkillQuantity(nScrollQty, pUnit, pBookItem);
           }
 
@@ -3093,7 +3093,7 @@ void __fastcall BreakItem(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pItem) {
     D2Common::INVENTORY::Inventory::UpsertToUpdateList(pInventory, pItem);
     D2Common::Units::RefreshInventory(pUnit, 1);
     D2Common::Stats::StatsEx::SetUnitStat(pItem, STATS_DURABILITY, 0, 0);
-    GAME::SCmd::SendUpdateItemStats(UNIT::SUnit::UnitGetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x191e), pItem, true, 0x48, 0, 0);
+    GAME::SCmd::SendUpdateItemStats(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x191e), pItem, true, 0x48, 0, 0);
     D2Common::ProcessSetItemEquip(pUnit, pItem, 1, 1);
     UNIT::SUnit::InitUpdateEventAttachEventSound(pUnit, UNITEVENTCALLBACK_PERIODICSTATS, pUnit);
 }
@@ -3124,7 +3124,7 @@ void __fastcall ProcessItemFlags(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * p
       if (pUnit) {
         wStatLayer = 0;
         eStatId = STATS_DURABILITY;
-        GAME::SCmd::SendUpdateItemStats(UNIT::SUnit::UnitGetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x193c), pItem, true, eStatId, nValue, wStatLayer);
+        GAME::SCmd::SendUpdateItemStats(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x193c), pItem, true, eStatId, nValue, wStatLayer);
       }
     }
 
@@ -3157,7 +3157,7 @@ void __fastcall ResetBookScrollSkillQuantity(::UNIT * pUnit, ::UNIT * pItem) {
     nOwnerGUID = !pUnit ? -1 : UnitGetId(pUnit); // steer-ok: the original tests pUnit once for the GUID and the type, before the GetClient call
     byUnitType = !pUnit ? 6 : UnitGetType(pUnit);
 
-    GAME::SCmd::SendUpdateItemSkill(UNIT::SUnit::UnitGetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x1962), (uint8_t)byUnitType, nOwnerGUID, eSkill, '\0');
+    GAME::SCmd::SendUpdateItemSkill(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x1962), (uint8_t)byUnitType, nOwnerGUID, eSkill, '\0');
 }
 
 // Iterates the unit's inventory; for each carried item whose eAnimMode equals Death (expired/consumed flag), calls ITEMMODE_SetItemFlags. Counts how many such expired items were in INVPAGE_INVENTORY and for each calls sUpdateItemSkill to clean up associated skill entries.
@@ -3365,7 +3365,7 @@ BOOL __fastcall RechargeItem(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pItem
 
     SCLIENT* pClient = 0;
     if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER) {
-      pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x1a99);
+      pClient = UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x1a99);
     }
 
     D2StatStrc aStats[64];
@@ -3966,7 +3966,7 @@ void __fastcall RemoveItemFromBelt(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT *
 
       uint32_t nFlags = 0;
       D2Common::ITEMS::Items::SetServerSideFlag(&nFlags, 0x20, 1);
-      GAME::SCmd::SendItemRemoveFromBelt(UNIT::SUnit::UnitGetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0xc1f), pUnit, pItem, (eD2ItemFlag)nFlags);
+      GAME::SCmd::SendItemRemoveFromBelt(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\ITEMS\\ItemMode.cpp", 0xc1f), pUnit, pItem, (eD2ItemFlag)nFlags);
       ::UNIT* pRemove = D2Common::INVENTORY::Inventory::RemoveItem(pInventory, pItem);
       if (!pRemove) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc22);
@@ -4512,14 +4512,14 @@ BOOL __fastcall WeaponSwap(::SGAMEDATA * pGame, ::UNIT * pUnit, BOOL * pbSwapDon
     RecalcEquippedItemStates(pGame, pUnit, 0);
     D2SkillStrc* pLeftSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, eLeftSkillId, nLeftSkillOwner);
     D2SkillStrc* pRightSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, eRightSkillId, nRightSkillOwner);
-    SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0xe93);
+    SCLIENT* pClient = UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\ITEMS\\ItemMode.cpp", 0xe93);
     if (!pClient) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0xe94);
       exit(-1);
     }
 
     GAME::Clients::SetWeaponSwap(pClient, !GAME::Clients::HasWeaponSwapped(pClient));
-    GAME::SCmd::SendWeaponSwitch(UNIT::SUnit::UnitGetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0xe98));
+    GAME::SCmd::SendWeaponSwitch(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\ITEMS\\ItemMode.cpp", 0xe98));
     if (pLeftSkill && sIsSkillUsableCheck(pUnit, pLeftSkill)) {
       SKILLS::SkillsServer::SelectSkill(pUnit, 1, eLeftSkillId, nLeftSkillOwner);
       UNIT::SUnitMsg::QueueSetSkill(pUnit, 1, eLeftSkillId, nLeftSkillOwner);
@@ -4688,7 +4688,7 @@ int __fastcall ExchangeInventoryItem(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD 
 // @sourcefile .\ITEMS\ItemMode.cpp
 // 1.14d mac: 001bcab8
 void __fastcall ConsumeItemAndRemove(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pItem) {
-    SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0xf94);
+    SCLIENT* pClient = UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\ITEMS\\ItemMode.cpp", 0xf94);
     uint32_t eItemFlags = 0;
     D2Common::ITEMS::Items::SetServerSideFlag(&eItemFlags, 0x20, 1);
     GAME::SCmd::SendItemRemoveFromBelt(pClient, pUnit, pItem, eItemFlags);
@@ -4754,7 +4754,7 @@ BOOL __fastcall UseItemOnItem(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nItem
           }
 
           D2Common::Stats::StatsEx::SetUnitStat(pScrollItem, STATS_QUANTITY, nQuantity, 0);
-          GAME::SCmd::SendUpdateItemStats(UNIT::SUnit::UnitGetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x1019), pScrollItem, true, STATS_QUANTITY, nQuantity, 0);
+          GAME::SCmd::SendUpdateItemStats(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x1019), pScrollItem, true, STATS_QUANTITY, nQuantity, 0);
         }
       } else {
         *bResult = 1;
@@ -4766,7 +4766,7 @@ BOOL __fastcall UseItemOnItem(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nItem
       SendStackableUsagePackets(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x1023);
       const uint32_t nScrollGUIDOut = D2Common::Units::GetGUIDInline(pScrollItem);
       const UNIT_TYPE eScrollType = D2Common::Units::GetTypeInline(pScrollItem);
-      GAME::SCmd::SendCmdByteInt(UNIT::SUnit::UnitGetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x1024), 0x7c, eScrollType, nScrollGUIDOut);
+      GAME::SCmd::SendCmdByteInt(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x1024), 0x7c, eScrollType, nScrollGUIDOut);
       return 0;
     }
 
@@ -4779,7 +4779,7 @@ BOOL __fastcall UseItemOnItem(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nItem
         } else {
           const uint32_t nScrollGUIDOut = D2Common::Units::GetGUIDInline(pScrollItem);
           const UNIT_TYPE eScrollType = D2Common::Units::GetTypeInline(pScrollItem);
-          GAME::SCmd::SendCmdByteInt(UNIT::SUnit::UnitGetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x1032), 0x7c, eScrollType, nScrollGUIDOut);
+          GAME::SCmd::SendCmdByteInt(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x1032), 0x7c, eScrollType, nScrollGUIDOut);
         }
 
         SendStackableUsagePackets(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x1034);
@@ -4793,11 +4793,11 @@ BOOL __fastcall UseItemOnItem(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nItem
           const eD2Skills eSkillId = sGetItemCastSkill(pScrollItem);
           if (eSkillId != ~SKILL_ATTACK && D2Common::Stats::StatsEx::StatsGetCurrentStat(pScrollItem, STATS_QUANTITY, 0) > 0) {
             D2Common::Stats::StatsEx::AddUnitStat(pScrollItem, STATS_QUANTITY, -1, 0);
-            GAME::SCmd::SendUpdateItemStats(UNIT::SUnit::UnitGetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x103c), pScrollItem, true, STATS_QUANTITY, D2Common::Stats::StatsEx::StatsGetCurrentStat(pScrollItem, STATS_QUANTITY, 0), 0);
+            GAME::SCmd::SendUpdateItemStats(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x103c), pScrollItem, true, STATS_QUANTITY, D2Common::Stats::StatsEx::StatsGetCurrentStat(pScrollItem, STATS_QUANTITY, 0), 0);
             sDecrementBookSkillQuantity(eSkillId, pUnit);
             const uint32_t nScrollGUIDOut = D2Common::Units::GetGUIDInline(pScrollItem);
             const UNIT_TYPE eScrollType = D2Common::Units::GetTypeInline(pScrollItem);
-            GAME::SCmd::SendCmdByteInt(UNIT::SUnit::UnitGetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x104a), 0x7c, eScrollType, nScrollGUIDOut);
+            GAME::SCmd::SendCmdByteInt(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x104a), 0x7c, eScrollType, nScrollGUIDOut);
             SendStackableUsagePackets(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x104c);
             return 1;
           }
@@ -4945,7 +4945,7 @@ BOOL __fastcall UseItemAtCoords(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD nItem
         D2Common::Skills::SetQuantity(pSkill, nQuantity);
         const int32_t nOwnerGUID = UnitGetId(pUnit);
         const UNIT_TYPE eOwnerUnitType = UnitGetType(pUnit);
-        GAME::SCmd::SendUpdateItemSkill(UNIT::SUnit::UnitGetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x136d), eOwnerUnitType, nOwnerGUID, eSkill, nQuantity);
+        GAME::SCmd::SendUpdateItemSkill(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x136d), eOwnerUnitType, nOwnerGUID, eSkill, nQuantity);
       }
     }
 
@@ -5269,7 +5269,7 @@ static BOOL __stdcall sReplenishItemStat(::SGAMEDATA * pGame, ::UNIT * pItem, eD
       if (nOwnerGUID != -1) {
         pOwner = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, nOwnerGUID);
         if (pOwner) {
-          pClient = UNIT::SUnit::UnitGetClient(pOwner, ".\\ITEMS\\ItemMode.cpp", 0x1580);
+          pClient = UNIT::SUnit::UnitGetClientDebug(pOwner, ".\\ITEMS\\ItemMode.cpp", 0x1580);
           if (pClient) {
             GAME::SCmd::SendUpdateItemStats(pClient, pItem, '\x01', eValueStat, nNewCount, 0);
             if ((int)nNewCount >= 1) {
@@ -5597,7 +5597,7 @@ void __fastcall RemoveItemFromCurrentLocation(::SGAMEDATA * pGame, ::UNIT * pPla
         {
           D2Common::ITEMS::Items::SetItemDataPreviousPage(pItem, D2Common::ITEMS::Items::GetContainingInventoryPage(pItem));
           if (GetTypeInline(pPlayer) == UNIT_PLAYER) {
-            SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pPlayer, ".\\ITEMS\\ItemMode.cpp", 0x1a75);
+            SCLIENT* pClient = UNIT::SUnit::UnitGetClientDebug(pPlayer, ".\\ITEMS\\ItemMode.cpp", 0x1a75);
             if (pClient) {
               uint32_t nFlags = 0;
               D2Common::ITEMS::Items::SetServerSideFlag(&nFlags, 0x20, 1);
@@ -5764,7 +5764,7 @@ static void __stdcall sRemoveItemsFromCube(::SGAMEDATA * pGame, ::UNIT * pCube, 
         uint32_t nFlags = 0;
         D2Common::ITEMS::Items::SetServerSideFlag(&nFlags, 0x20, 1);
         D2Common::ITEMS::Items::SetItemDataPreviousPage(pCube, 3);
-        GAME::SCmd::SendRemoveItemFromContainer(UNIT::SUnit::UnitGetClient(pPlayer, ".\\ITEMS\\ItemMode.cpp", 0x80d), pPlayer, pInvItem, (eD2ItemFlag)nFlags);
+        GAME::SCmd::SendRemoveItemFromContainer(UNIT::SUnit::UnitGetClientDebug(pPlayer, ".\\ITEMS\\ItemMode.cpp", 0x80d), pPlayer, pInvItem, (eD2ItemFlag)nFlags);
         ::UNIT* pRemove = D2Common::INVENTORY::Inventory::RemoveItem(pInventory, pInvItem);
         if (!pRemove) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x80f);

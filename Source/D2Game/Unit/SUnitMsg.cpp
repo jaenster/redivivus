@@ -422,14 +422,14 @@ void __fastcall PlayerSendStateListToClient(::UNIT * pUnit, SCLIENT * pClient) {
     for (int i = 0, nStateBase = 0; i < nFlagWordCount; i++, nStateBase += 32) {
       int nBit = Fog::SMem::GetLowestSetBitIndex(aStateFlags[i]);
       while (nBit >= 0) {
-        aStateFlags[i + (nBit >> 5)] &= Fog::BitBuffer::gadwInvBitMasks[nBit & 0x1f];
+        aStateFlags[i + (nBit >> 5)] &= Fog::BitBuffer::gdwInvBitMasks[nBit & 0x1f];
         const eD2States eState = nBit + nStateBase;
         D2StatesTxt* pStatesTxt = D2Common::DATATBLS::DataTbls::TXT_States_GetLineInline(eState);
         if (!pStatesTxt) {
           nBit = Fog::SMem::GetLowestSetBitIndex(aStateFlags[i]);
           continue;
         }
-        if (pStatesTxt->aFlagBytes[0] & Fog::BitBuffer::gadwBitMasks[0]) {
+        if (pStatesTxt->aFlagBytes[0] & Fog::BitBuffer::gdwBitMasks[0]) {
           nBit = Fog::SMem::GetLowestSetBitIndex(aStateFlags[i]);
           continue;
         }
@@ -449,7 +449,7 @@ void __fastcall PlayerSendStateListToClient(::UNIT * pUnit, SCLIENT * pClient) {
               D2ItemStatCostTxt* pItemStatCost = D2Common::ITEMS::Items::TXT_ItemStatCost_GetLineInline(nStatId);
               if (pItemStatCost && pItemStatCost->bSendBits > 0) {
                 if (pItemStatCost->bSendBits < 32) {
-                  if (pItemStatCost->aItemStatFlags[0] & Fog::BitBuffer::gadwBitMasks[1]) {
+                  if (pItemStatCost->aItemStatFlags[0] & Fog::BitBuffer::gdwBitMasks[1]) {
                     const int nMin = -1 << (pItemStatCost->bSendBits - 1);
                     nValue = D2_MIN(D2_MAX(nValue, nMin), (1 << (pItemStatCost->bSendBits - 1)) - 1);
                   } else {
@@ -494,11 +494,11 @@ void __fastcall PlayerSendStateDeltaToClient(::UNIT * pUnit, SCLIENT * pClient) 
     for (int i = 0, nStateBase = 0; i < nFlagWordCount; i++, nStateBase += 32) {
       int nBit = Fog::SMem::GetLowestSetBitIndex(aStateFlags[i]);
       while (nBit >= 0) {
-        aStateFlags[i + (nBit >> 5)] &= Fog::BitBuffer::gadwInvBitMasks[nBit & 0x1f];
+        aStateFlags[i + (nBit >> 5)] &= Fog::BitBuffer::gdwInvBitMasks[nBit & 0x1f];
         const eD2States eState = nStateBase + nBit;
         D2StatesTxt* pStatesTxt = D2Common::DATATBLS::DataTbls::TXT_States_GetLineInline(eState);
         if (pStatesTxt) {
-          if (pStatesTxt->aFlagBytes[0] & Fog::BitBuffer::gadwBitMasks[0]) {
+          if (pStatesTxt->aFlagBytes[0] & Fog::BitBuffer::gdwBitMasks[0]) {
             nBit = Fog::SMem::GetLowestSetBitIndex(aStateFlags[i]);
             continue;
           }
@@ -522,7 +522,7 @@ void __fastcall PlayerSendStateDeltaToClient(::UNIT * pUnit, SCLIENT * pClient) 
                   D2ItemStatCostTxt* pItemStatCost = D2Common::ITEMS::Items::TXT_ItemStatCost_GetLineInline(nStatId);
                   if (pItemStatCost && pItemStatCost->bSendBits > 0) {
                     if (pItemStatCost->bSendBits < 32) {
-                      if (pItemStatCost->aItemStatFlags[0] & Fog::BitBuffer::gadwBitMasks[1]) {
+                      if (pItemStatCost->aItemStatFlags[0] & Fog::BitBuffer::gdwBitMasks[1]) {
                         const int nMin = -1 << (pItemStatCost->bSendBits - 1);
                         nValue = D2_MIN(D2_MAX(nValue, nMin), (1 << (pItemStatCost->bSendBits - 1)) - 1);
                       } else {
@@ -982,7 +982,7 @@ void __fastcall SendInitUnitPacket(::SGAMEDATA * pGame, ::UNIT * pUnit, SCLIENT 
             int32_t i = 0;
             short int* pSkillId = pMonStatsTxt->aSkill;
             for (; i < 8; ++i, ++pSkillId) {
-              if (pMonStatsTxt->SendSkills[i >> 3] & Fog::BitBuffer::gadwBitMasks[i & 7]) {
+              if (pMonStatsTxt->SendSkills[i >> 3] & Fog::BitBuffer::gdwBitMasks[i & 7]) {
                 const uint16_t nSkillId = *pSkillId;
                 if ((int16_t)nSkillId >= 0 && (int16_t)nSkillId < D2Common::ITEMS::Items::sgptDataTable->nNumSkills) {
                   D2SkillStrc* pSkill = D2Common::Skills::GetSkillByEnum(pUnit, (int16_t)nSkillId);

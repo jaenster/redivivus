@@ -131,7 +131,7 @@ char * __thiscall Nth(D2BNetGatewayAccessStr * pThis, int nIndex) {
     }
 
     int nFieldIdx = 1;
-    int nTargetField = nIndex * 3;
+    int nTargetField = nIndex * ENTRIES_PER_GATEWAY;
     int nOffset = 0;
     char* szDataCursor = szGatewayData;
     while (nFieldIdx < nTargetField && nOffset < (int)pThis->nGatewayDataSize) {
@@ -460,7 +460,7 @@ void __stdcall Load(D2BNetGatewayAccessStr * pGatewayAccess) {
       GetGatewayList(pGatewayAccess, "Diablo II Battle.net gateways");
     }
 
-    if (pGatewayAccess->pGatewayData && pGatewayAccess->nFormatVersion < 1000) {
+    if (pGatewayAccess->pGatewayData && pGatewayAccess->nFormatVersion < BASE_REGIONLIST_VERSION) {
       Bnet::WriteLine("Obsolete gateway list (%d) - autodeleting", pGatewayAccess->nFormatVersion);
       pGatewayAccess->bDirty = 0;
       SaveAndUnload(pGatewayAccess);
@@ -476,7 +476,7 @@ void __stdcall Load(D2BNetGatewayAccessStr * pGatewayAccess) {
       }
     }
 
-    if (pGatewayAccess->nFormatVersion < 1000) {
+    if (pGatewayAccess->nFormatVersion < BASE_REGIONLIST_VERSION) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5b);
       exit(-1);
     }
@@ -491,12 +491,12 @@ void __stdcall Load(D2BNetGatewayAccessStr * pGatewayAccess) {
     }
 
     nEntryCount--;
-    if (nEntryCount % 3 != 0) {
+    if (nEntryCount % ENTRIES_PER_GATEWAY != 0) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6c);
       exit(-1);
     }
 
-    pGatewayAccess->nGatewayCount = nEntryCount / 3;
+    pGatewayAccess->nGatewayCount = nEntryCount / ENTRIES_PER_GATEWAY;
     char* pData = pGatewayAccess->pGatewayData;
     pData += Storm::Source::SSTR::SStrLen(pData) + 1;
     char* pEndPtr;

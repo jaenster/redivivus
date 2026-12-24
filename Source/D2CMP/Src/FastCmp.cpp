@@ -132,7 +132,7 @@ void __fastcall ConvertDCCWithPaletteRemap(DC6 * pSrc, DC6 * pDCCDest, pfnRGBToP
     for (uint32_t nFrameIndex = 0; nFrameIndex < (uint32_t)(pSrc->nDirections * pSrc->nFrames); ++nFrameIndex) {
       uint32_t nPixelCount = pSrc->pBlocks[nFrameIndex]->nHeight * pSrc->pBlocks[nFrameIndex]->nWidth;
       uint8_t* pIndexedBuf = (uint8_t*)D2_ALLOC_AT(nPixelCount, ".\\SRC\\FastCmp.cpp", 0xd4);
-      uint8_t* pSrcPixel = (uint8_t*)pSrc->pBlocks[nFrameIndex]->data;
+      uint8_t* pSrcPixel = (uint8_t*)pSrc->pBlocks[nFrameIndex]->bControlData;
       uint8_t* pIndexOut = pIndexedBuf;
       for (uint32_t nPixelIndex = 0; nPixelIndex < nPixelCount; ++nPixelIndex) {
         if (pSrcPixel[0] == pKeyRGB[0] && pSrcPixel[1] == pKeyRGB[1] && pSrcPixel[2] == pKeyRGB[2]) {
@@ -163,7 +163,7 @@ void __fastcall ConvertDCCWithPaletteRemap(DC6 * pSrc, DC6 * pDCCDest, pfnRGBToP
       pNewFrame->nAllocSize = 0;
       pNewFrame->nNextBlock = 0;
       pNewFrame->dwControlSize = nCompressedSize;
-      memcpy(pNewFrame->data, pCompressedData, nCompressedSize);
+      memcpy(pNewFrame->bControlData, pCompressedData, nCompressedSize);
       D2_FREE_AT(pCompressedData, ".\\SRC\\FastCmp.cpp", 0xfd);
       pDCCDest->pBlocks[nFrameIndex] = pNewFrame;
     }
@@ -1057,7 +1057,7 @@ void __fastcall DecompressRLEDispatcher(uint8_t * pImageHeader, uint8_t * pbDeco
         exit(-1);
     }
 
-    uint8_t* pbSrc = SkipRLERows((uint8_t*)((DC6Block*)pImageHeader)->data, nLinesToSkip);
+    uint8_t* pbSrc = SkipRLERows((uint8_t*)((DC6Block*)pImageHeader)->bControlData, nLinesToSkip);
     int32_t nStride = (((DC6Block*)pImageHeader)->nFlip & 1) ? nDstPitch : -(int32_t)nDstPitch;
 
     if (gbCodecUseFallbackDecompressor) {
@@ -1315,7 +1315,7 @@ void __fastcall DecompressRLEWithAlpha(DC6Block * pFrameBlock, BYTE * pDst, int3
         exit(-1);
     }
 
-    char* pbSrc = (char*)SkipRLERows((uint8_t*)pFrameBlock->data, nSkipRows * 2);
+    char* pbSrc = (char*)SkipRLERows((uint8_t*)pFrameBlock->bControlData, nSkipRows * 2);
     int nStep = -(int)nDstPitch;
     uint8_t* pNextRow = pDst + nStep;
     while (true) {
@@ -1399,7 +1399,7 @@ void __fastcall DecompressRLEWithPaletteConversion(::CELLIST * pList, DC6 * pDCC
       pNewFrame->nAllocSize = 0;
       pNewFrame->nNextBlock = 0;
       pNewFrame->dwControlSize = nRLESize;
-      memcpy(pNewFrame->data, pRLEBuffer, nRLESize);
+      memcpy(pNewFrame->bControlData, pRLEBuffer, nRLESize);
       D2_FREE_AT(pRLEBuffer, ".\\SRC\\FastCmp.cpp", 0x8d);
 
       uint32_t nDirections = pList->nDirections;

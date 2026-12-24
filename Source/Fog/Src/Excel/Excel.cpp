@@ -112,7 +112,7 @@ static inline uint32_t HashBucket(uint32_t nHashKey) {
 static __attribute__((noinline)) int __stdcall ParseBinField(short * pOutMapping, D2BinFieldExcelStrc * pBinFieldExcel, D2BinFieldInputStrc * pBinFieldInput) {
     D2BinFieldHashNodeStrc* aHashBuckets[256];
     D2BinFieldHashNodeStrc aFieldHashNodes[280];
-    uint32_t nFieldCount = 0;
+    uint32_t nameCount = 0;
     int nOutputIndex = 0;
 
     D2BinFieldInputStrc* pFieldCheck = pBinFieldInput;
@@ -137,12 +137,12 @@ static __attribute__((noinline)) int __stdcall ParseBinField(short * pOutMapping
     if (pField->eType != FIELDTYPE_END) {
       D2BinFieldHashNodeStrc* pNextFreeNode = aFieldHashNodes;
       do {
-        if (nFieldCount >= _countof(aFieldHashNodes)) {
+        if (nameCount >= _countof(aFieldHashNodes)) {
           ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0xcc);
           exit(-1);
         }
 
-        nFieldCount++;
+        nameCount++;
         D2BinFieldHashNodeStrc* pNode = pNextFreeNode++;
         char* szFieldName = pField->szName;
         uint32_t nHash = Storm::Source::SSTR::SStrHash(szFieldName, 0, 0);
@@ -176,7 +176,7 @@ NextColumn:
       szColumnName++;
     }
 
-    for (uint32_t nNodeIndex = 0; nNodeIndex < nFieldCount; nNodeIndex++) {
+    for (uint32_t nNodeIndex = 0; nNodeIndex < nameCount; nNodeIndex++) {
       if (aFieldHashNodes[nNodeIndex].nHash) {
         pOutMapping[nOutputIndex] = (short)(aFieldHashNodes[nNodeIndex].pField - pBinFieldInput);
         nOutputIndex++;
@@ -588,16 +588,16 @@ D2BinFieldExcelStrc * __stdcall CreateBinFieldExcelAndFillData(char * pD2Archive
 
 // Two passes over the txt rows: pass 1 resolves link-type columns (CODE*/NAME_I*), pass 2 parses every
 // mapped column into the record and pass 2b default-fills the mapped fields that had no column.
-void __stdcall ParseDataAndPutIntoStructure(D2BinFieldExcelStrc * pBinFieldExcel, D2BinFieldInputStrc * pBinFieldInput, char * pRecord, uint32_t nLinesCount, int nEndOffset) {
+void __stdcall ParseDataAndPutIntoStructure(D2BinFieldExcelStrc * pBinFieldExcel, D2BinFieldInputStrc * pBinFieldInput, char * pRecord, uint32_t nMemHgt, int nMemSpan) {
     uint16_t aColumnFieldMap[280];
     char szCell[32];
     char szCode[4];
 
-    if (!(nLinesCount > 0)) {
+    if (!(nMemHgt > 0)) {
       ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x112);
       exit(-1);
     }
-    if (!((uint32_t)nEndOffset > 0)) {
+    if (!((uint32_t)nMemSpan > 0)) {
       ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x113);
       exit(-1);
     }
@@ -625,7 +625,7 @@ void __stdcall ParseDataAndPutIntoStructure(D2BinFieldExcelStrc * pBinFieldExcel
     int nColumn;
     if (bHasLinkFields) {
       pCursor = pBinFieldExcel->pDataStart;
-      for (nRow = 0; nRow < (int)pBinFieldExcel->nLinesCount; pRecord += nEndOffset, ++nRow) {
+      for (nRow = 0; nRow < (int)pBinFieldExcel->nLinesCount; pRecord += nMemSpan, ++nRow) {
         for (nColumn = 0; nColumn < pBinFieldExcel->nColumnCount; ++nColumn) {
           if (aColumnFieldMap[nColumn] == 0x7fff) {
             TXT_SKIP_CELL(pCursor);
@@ -707,7 +707,7 @@ void __stdcall ParseDataAndPutIntoStructure(D2BinFieldExcelStrc * pBinFieldExcel
 
     pRecord = pFirstRecord;
     pCursor = pBinFieldExcel->pDataStart;
-    for (nRow = 0; nRow < (int)pBinFieldExcel->nLinesCount; pRecord += nEndOffset, ++nRow) {
+    for (nRow = 0; nRow < (int)pBinFieldExcel->nLinesCount; pRecord += nMemSpan, ++nRow) {
       for (nColumn = 0; nColumn < pBinFieldExcel->nColumnCount; ++nColumn) {
         if (aColumnFieldMap[nColumn] == 0x7fff) {
           TXT_SKIP_CELL(pCursor);

@@ -411,7 +411,7 @@ void __fastcall AttachCorrectAiFuncToMonster(::SGAMEDATA * pGame, ::UNIT * pUnit
 // 1.14d mac: 001a45b1
 BOOL __fastcall MonsterNeedsToOpenDoor(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc * pAiParam) {
     D2MonsterAiParameterStruct params;
-    if (pAiParam->ptStats->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[3]) {
+    if (pAiParam->ptStats->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gdwBitMasks[3]) {
       eCollisionFlags eCollision = D2Common::PATH::DynamicPath::CheckAndGetCollisionFlag(pUnit->pPath.pDynamicPath);
       if ((eCollision & COLLIDE_DOOR) != COLLIDE_NONE) {
         params.pBestUnit = 0;

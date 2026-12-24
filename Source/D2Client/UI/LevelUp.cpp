@@ -374,7 +374,7 @@ void __stdcall DrawLevelUpButtonLeft() {
     memset(&sGfxData, 0, sizeof(sGfxData));
     sGfxData.nDirection = 0;
     sGfxData.pDC6 = gpUIStatLevelUpPanelImages;
-    sGfxData.nFrameNumber = 2;
+    sGfxData.dwCel = 2;
     int bHasPoints = GetNewStatPointsCount();
     if (bHasPoints) {
       BOOL bEscMenuOpen;
@@ -406,7 +406,7 @@ void __stdcall DrawNewStatPointsII() {
     memset(&sGfxData, 0, sizeof(sGfxData));
     sGfxData.nDirection = 0;
     sGfxData.pDC6 = gpUIStatLevelUpButtonImages;
-    sGfxData.nFrameNumber = 0;
+    sGfxData.dwCel = 0;
     int nButtonWidth = D2CMP::SRC::CelCmp::GetDC6Width(D2CMP::SRC::CelCmp::GetDC6BlockFromGfxData(&sGfxData));
     int nTextWidth = D2Win::Src::D2WinFont::DrawText0(D2Lang::StrTable::strtable::StrGetStringByIndex(0xf92));
     if (D2gfx::D2GFX::GetResolutionMode() != 2) {
@@ -419,15 +419,15 @@ void __stdcall DrawNewStatPointsII() {
     sGfxData.pDC6 = gpUIStatLevelUpPanelImages;
     if (D2gfx::D2GFX::GetResolutionMode() != 2) {
       if (gbUIStatButtonHovered && IsMouseOnStatButton(eBorderType, Cursor::GetMouseX(), Cursor::GetMouseY())) {
-        sGfxData.nFrameNumber = 1;
+        sGfxData.dwCel = 1;
       } else {
-        sGfxData.nFrameNumber = 0;
+        sGfxData.dwCel = 0;
       }
     } else {
       if (gbUIStatButtonHovered && GetNewStatPointsCount()) {
-        sGfxData.nFrameNumber = 1;
+        sGfxData.dwCel = 1;
       } else {
-        sGfxData.nFrameNumber = 0;
+        sGfxData.dwCel = 0;
       }
     }
     D2CMP::SRC::CelCmp::GetDC6Width(D2CMP::SRC::CelCmp::GetDC6BlockFromGfxData(&sGfxData));
@@ -475,7 +475,7 @@ void __stdcall DrawLevelUpButtonRight() {
     memset(&sGfxData, 0, sizeof(sGfxData));
     sGfxData.nDirection = 0;
     sGfxData.pDC6 = gpUIStatLevelUpPanelImages;
-    sGfxData.nFrameNumber = 2;
+    sGfxData.dwCel = 2;
     int bHasPoints = GetNewSkillPointsCount();
     if (bHasPoints) {
       BOOL bEscMenuOpen;
@@ -507,7 +507,7 @@ void __stdcall DrawUINewStatPoints() {
     memset(&sGfxData, 0, sizeof(sGfxData));
     sGfxData.nDirection = 0;
     sGfxData.pDC6 = gpUIStatLevelUpButtonImages;
-    sGfxData.nFrameNumber = 0;
+    sGfxData.dwCel = 0;
     int nButtonWidth = D2CMP::SRC::CelCmp::GetDC6Width(D2CMP::SRC::CelCmp::GetDC6BlockFromGfxData(&sGfxData));
     int nTextWidth = D2Win::Src::D2WinFont::DrawText0(D2Lang::StrTable::strtable::StrGetStringByIndex(0xf93));
     if (D2gfx::D2GFX::GetResolutionMode() != 2) {
@@ -520,15 +520,15 @@ void __stdcall DrawUINewStatPoints() {
     sGfxData.pDC6 = gpUIStatLevelUpPanelImages;
     if (D2gfx::D2GFX::GetResolutionMode() != 2) {
       if (gbUISkillButtonHovered && IsMouseOnSkillButton(eBorderType, Cursor::GetMouseX(), Cursor::GetMouseY())) {
-        sGfxData.nFrameNumber = 1;
+        sGfxData.dwCel = 1;
       } else {
-        sGfxData.nFrameNumber = 0;
+        sGfxData.dwCel = 0;
       }
     } else {
       if (gbUISkillButtonHovered && GetNewSkillPointsCount()) {
-        sGfxData.nFrameNumber = 1;
+        sGfxData.dwCel = 1;
       } else {
-        sGfxData.nFrameNumber = 0;
+        sGfxData.dwCel = 0;
       }
     }
     D2CMP::SRC::CelCmp::GetDC6Width(D2CMP::SRC::CelCmp::GetDC6BlockFromGfxData(&sGfxData));

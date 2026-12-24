@@ -748,12 +748,12 @@ static void sSetDrawMode(int32_t nDrawMode) {
 // functions; 1.14d also keeps an unreferenced out-of-line copy (keep_ below).
 static inline BOOL IsSpriteOffscreen(GlideTexInfoStrc * pTexInfo, int32_t nPosX, int32_t nPosY) {
     nPosX += pTexInfo->nLeft;
-    if (nPosX > RENDERER_nWindowWidth || nPosX + pTexInfo->nWidth < 0) {
+    if (nPosX > gnBufferWidth || nPosX + pTexInfo->nWidth < 0) {
         return TRUE;
     }
 
     nPosY += pTexInfo->nTop;
-    if (nPosY < 0 || nPosY - pTexInfo->nHeight >= RENDERER_nWindowHeight) {
+    if (nPosY < 0 || nPosY - pTexInfo->nHeight >= gnBufferHeight) {
         return TRUE;
     }
 
@@ -820,7 +820,7 @@ BOOL __fastcall DrawPerspectiveImage(D2GfxDataStrc * pData, int32_t nPosX, int32
     gGlideVertex0.aVertex[3].fS = fS1;
     gGlideVertex0.aVertex[3].fT = fT0;
 
-    int nShift = RENDERER_nWindowWidth / 4;
+    int nShift = gnBufferWidth / 4;
     if (nScreenMode == 1) {
       float fShift = (float)nShift;
       gGlideVertex0.aVertex[0].fX -= fShift;
@@ -835,8 +835,8 @@ BOOL __fastcall DrawPerspectiveImage(D2GfxDataStrc * pData, int32_t nPosX, int32
       gGlideVertex0.aVertex[3].fX += fShift;
     }
 
-    int nScreenWidth = RENDERER_nWindowWidth;
-    int nScreenHeight = RENDERER_nWindowHeight - 47;
+    int nScreenWidth = gnBufferWidth;
+    int nScreenHeight = gnBufferHeight - 47;
     if ((gGlideVertex0.aVertex[0].fX >= 0.0f && gGlideVertex0.aVertex[0].fX < nScreenWidth && gGlideVertex0.aVertex[0].fY >= 0.0f && gGlideVertex0.aVertex[0].fY < nScreenHeight)
         || (gGlideVertex0.aVertex[1].fX >= 0.0f && gGlideVertex0.aVertex[1].fX < nScreenWidth && gGlideVertex0.aVertex[1].fY >= 0.0f && gGlideVertex0.aVertex[1].fY < nScreenHeight)
         || (gGlideVertex0.aVertex[2].fX >= 0.0f && gGlideVertex0.aVertex[2].fX < nScreenWidth && gGlideVertex0.aVertex[2].fY >= 0.0f && gGlideVertex0.aVertex[2].fY < nScreenHeight)
@@ -963,13 +963,13 @@ static BOOL __stdcall sCalcClipRect(GlideTexInfoStrc * pTexInfo, int32_t nPosY, 
     pClipRect->nDrawHeight = nHeight;
 
     int nLeft = pCropRect->nLeft > 0 ? pCropRect->nLeft : 0;
-    int nRight = pCropRect->nRight < RENDERER_nWindowWidth ? pCropRect->nRight : RENDERER_nWindowWidth;
+    int nRight = pCropRect->nRight < gnBufferWidth ? pCropRect->nRight : gnBufferWidth;
     if (nLeft > nRight || nPosX >= nRight || nPosX + nWidth < nLeft) {
         return TRUE;
     }
 
     int nTop = pCropRect->nTop + 2 > 0 ? pCropRect->nTop + 2 : 0;
-    int nBottom = pCropRect->nBottom < RENDERER_nWindowHeight ? pCropRect->nBottom : RENDERER_nWindowHeight;
+    int nBottom = pCropRect->nBottom < gnBufferHeight ? pCropRect->nBottom : gnBufferHeight;
     if (nTop > nBottom || nPosY < nTop || nPosY - nHeight > nBottom) {
         return TRUE;
     }

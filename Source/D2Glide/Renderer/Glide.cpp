@@ -644,7 +644,10 @@ int gnGlideTextureMemoryUsed = 0; D2_GLOBAL_GUARD(gnGlideTextureMemoryUsed, "gnG
 uint32_t gbGlideIsDebugBuild = 0; D2_GLOBAL_GUARD(gbGlideIsDebugBuild, "gbGlideIsDebugBuild");
 FxI32 gnGlideTextureMemoryMask = 0; D2_GLOBAL_GUARD(gnGlideTextureMemoryMask, "gnGlideTextureMemoryMask");
 int gnGlideSecondaryTMUCount[2] = {}; D2_GLOBAL_GUARD(gnGlideSecondaryTMUCount, "gnGlideSecondaryTMUCount");
-uint32_t ghGlideWindow = 0; D2_GLOBAL_GUARD(ghGlideWindow, "ghGlideWindow");
+// Each renderer has a flag of this name.
+namespace D2Glide {
+uint32_t sgfWindowOpen = 0; D2_GLOBAL_GUARD(sgfWindowOpen, "D2Glide::sgfWindowOpen");
+}
 uint32_t sgfInitialized = 0; D2_GLOBAL_GUARD(sgfInitialized, "sgfInitialized");
 uint32_t gbPlayingCutScene = 0; D2_GLOBAL_GUARD(gbPlayingCutScene, "gbPlayingCutScene");
 int gbWINDOWED = 0; D2_GLOBAL_GUARD(gbWINDOWED, "gbWINDOWED");
@@ -1137,16 +1140,16 @@ static inline void __stdcall sCalcScreenBounds(int32_t nViewportMode, int32_t nS
     }
 
     prClip->left = 0;
-    prClip->right = RENDERER_nWindowWidth;
+    prClip->right = gnBufferWidth;
     prClip->top = 0;
-    prClip->bottom = RENDERER_nWindowHeight - 0x2f;
+    prClip->bottom = gnBufferHeight - 0x2f;
     if (!nViewportMode) {
         prClip->left = -0x20;
         prClip->bottom += 0x20;
         if (nScreenPanels == 1) {
-            prClip->right += -(RENDERER_nWindowWidth / 2);
+            prClip->right += -(gnBufferWidth / 2);
         } else if (nScreenPanels == 2) {
-            prClip->left = RENDERER_nWindowWidth / 2 - 0x20;
+            prClip->left = gnBufferWidth / 2 - 0x20;
         }
     } else {
         if (!pnXScrollOffset) {
@@ -1154,7 +1157,7 @@ static inline void __stdcall sCalcScreenBounds(int32_t nViewportMode, int32_t nS
             exit(-1);
         }
 
-        int nQuarterWidth = RENDERER_nWindowWidth / 4;
+        int nQuarterWidth = gnBufferWidth / 4;
         if (nScreenPanels == 1) {
             *pnXScrollOffset = -nQuarterWidth;
         } else if (nScreenPanels == 2) {
@@ -1216,16 +1219,16 @@ BOOL __fastcall DrawShadowTileSimple(D2TileLibraryEntryStrc * pTile, int32_t nPo
     RECT tClip;
     tClip.left = 0;
     tClip.top = 0;
-    tClip.right = RENDERER_nWindowWidth;
-    tClip.bottom = RENDERER_nWindowHeight - 47;
+    tClip.right = gnBufferWidth;
+    tClip.bottom = gnBufferHeight - 47;
     tClip.left -= 32;
     tClip.bottom += 32;
 
     BOOL bDrawn = 0;
     if (nSubtileIdx == 1) {
-      tClip.right -= RENDERER_nWindowWidth / 2;
+      tClip.right -= gnBufferWidth / 2;
     } else if (nSubtileIdx == 2) {
-      tClip.left += RENDERER_nWindowWidth / 2;
+      tClip.left += gnBufferWidth / 2;
     }
 
     nPosY += 32;

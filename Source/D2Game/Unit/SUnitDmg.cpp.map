@@ -2248,7 +2248,7 @@
           "Stack[0x18]:4"
         ],
         [
-          "pfnProc",
+          "pfnCallBack",
           "Stack[0x1c]:4"
         ],
         [
@@ -2747,7 +2747,7 @@
         "GetUnitStat",
         "ExperienceGetMaxLevel",
         "SetUnitStat",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendMercExperience",
         "GetBaseExperience",
         "MercApplyLevelStats",

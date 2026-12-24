@@ -684,7 +684,7 @@ BOOL __fastcall Draw(::D2WinTextBox * pTextData) {
       exit(-1);
     }
 
-    if (!(pTextData->sControl.dwState & Fog::BitBuffer::gadwBitMasks[2]) || !(pTextData->sControl.dwState & Fog::BitBuffer::gadwBitMasks[0])) {
+    if (!(pTextData->sControl.dwState & Fog::BitBuffer::gdwBitMasks[2]) || !(pTextData->sControl.dwState & Fog::BitBuffer::gdwBitMasks[0])) {
       return 0;
     }
 
@@ -695,7 +695,7 @@ BOOL __fastcall Draw(::D2WinTextBox * pTextData) {
       memset(&sGfxData, 0, sizeof(sGfxData));
       sGfxData.pDC6 = pBgDC6;
       sGfxData.nDirection = 0;
-      sGfxData.nFrameNumber = 0;
+      sGfxData.dwCel = 0;
       D2gfx::D2GFX::DrawImage(&sGfxData, pTextData->sControl.dwPosX, pTextData->sControl.dwPosY - 1, -1, DRAW_SOLID, nullptr);
     }
 
@@ -836,7 +836,7 @@ BOOL __stdcall Push(D2ControlMsg * pControlMsg) {
       }
 
       uSelectedRow = pTextData->sControl.dwState;
-      if (!(Fog::BitBuffer::gadwBitMasks[2] & uSelectedRow && Fog::BitBuffer::gadwBitMasks[0] & uSelectedRow && pTextData->sListState.nNumLines >= 1)) {
+      if (!(Fog::BitBuffer::gdwBitMasks[2] & uSelectedRow && Fog::BitBuffer::gdwBitMasks[0] & uSelectedRow && pTextData->sListState.nNumLines >= 1)) {
         return 0;
       }
       if (pTextData->sListState.dwStyleFlags & 1) {
@@ -876,10 +876,10 @@ BOOL __stdcall Key(D2ControlMsg * pControlMsg) {
     }
 
     uint32_t dwState = pTextData->sControl.dwState;
-    if (!(Fog::BitBuffer::gadwBitMasks[2] & dwState)) {
+    if (!(Fog::BitBuffer::gdwBitMasks[2] & dwState)) {
       return 0;
     }
-    if (!(Fog::BitBuffer::gadwBitMasks[0] & dwState)) {
+    if (!(Fog::BitBuffer::gdwBitMasks[0] & dwState)) {
       return 0;
     }
     if (pTextData->sListState.nNumLines < 1) {
@@ -1102,8 +1102,8 @@ int __fastcall GetScrollbarStyle(::D2WinTextBox * pTextData) {
     }
 
     pNew->sControl.eType = D2WIN_TEXTBOX;
-    pNew->sControl.dwState |= Fog::BitBuffer::gadwBitMasks[0];
-    pNew->sControl.dwState |= Fog::BitBuffer::gadwBitMasks[2];
+    pNew->sControl.dwState |= Fog::BitBuffer::gdwBitMasks[0];
+    pNew->sControl.dwState |= Fog::BitBuffer::gdwBitMasks[2];
     pNew->sControl.pDC6 = pDC6;
     pNew->sControl.dwPosX = nPosX;
     pNew->sControl.dwPosY = nPosY;

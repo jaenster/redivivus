@@ -999,7 +999,7 @@
       ]
     },
     {
-      "name": "sReplaceAreas",
+      "name": "sPlaceTombStuff",
       "address": "00672be0",
       "lines": [
         {
@@ -1009,7 +1009,7 @@
       ],
       "namespace": "D2Common::Drlg::Maze",
       "calledFunctions": [
-        "sReplaceAreas",
+        "sPlaceTombStuff",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -1468,7 +1468,7 @@
         "sReplaceCatacombsRooms",
         "sGenerateSewerLevel",
         "GenerateWolrdstoneAndTombs",
-        "sReplaceAreas",
+        "sPlaceTombStuff",
         "sLair",
         "RollArcaneTypePath",
         "PickSummonerLocation",

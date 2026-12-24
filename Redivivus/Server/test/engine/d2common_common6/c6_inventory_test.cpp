@@ -55,8 +55,8 @@ TEST_CASE("d2common: c6 inv the stash search walks grid 2 for the code below col
     CHECK(Inv::FindItemByCodeInStash(inv, D2cItemCode("rin"), nullptr) == nullptr);
     REQUIRE(inv->nGridCount >= 3);
     D2InventoryGridInfoStrc * pGrid = inv->pGrids + 2;
-    int nW = pGrid->bWidth;
-    int nH = pGrid->bHeight;
+    int nW = pGrid->bCols;
+    int nH = pGrid->bRows;
     CHECK(nW == 13);
     CHECK(nH == 1);
     REQUIRE(pGrid->pFirstItem == nullptr);

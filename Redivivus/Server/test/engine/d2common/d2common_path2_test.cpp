@@ -232,8 +232,8 @@ TEST_CASE("d2common: a freshly allocated path sits at the centre of its tile") {
     REQUIRE(p != nullptr);
     CHECK(p->hUnit == pPlayer);
     CHECK(p->pRoom == nullptr);
-    const uint32_t nFixedX = p->Coords.tFixed.x;
-    const uint32_t nFixedY = p->Coords.tFixed.y;
+    const uint32_t nFixedX = p->tGameCoord.tFixed.x;
+    const uint32_t nFixedY = p->tGameCoord.tFixed.y;
     CHECK(nFixedX == ((20u << 16) | 0x8000u));
     CHECK(nFixedY == ((10u << 16) | 0x8000u));
     const int nVelocity = p->dwVelocity;
@@ -290,11 +290,11 @@ TEST_CASE("d2common: only an active path with points and speed is moving") {
     CHECK(Path::Get8FlagsFromDynamicPath(nullptr) == 0u);
 
     t->dyn.dwVelocity = 0;
-    t->dyn.Coords.tFixed.x = (7 << 16) | 0x1234;
+    t->dyn.tGameCoord.tFixed.x = (7 << 16) | 0x1234;
     CHECK(Path::GetMovingDynamicPath(&t->u) == nullptr);
     CHECK(t->dyn.nPathLength == 0);
     CHECK((t->dyn.dwFlags & 0x20) == 0);
-    const uint32_t nX = t->dyn.Coords.tFixed.x;
+    const uint32_t nX = t->dyn.tGameCoord.tFixed.x;
     CHECK(nX == ((7u << 16) | 0x8000u));
 
     t->u.pPath.pDynamicPath = nullptr;

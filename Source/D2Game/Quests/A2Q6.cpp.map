@@ -306,7 +306,7 @@
       "calledFunctions": [
         "SetDurielComplete",
         "SetQuestState",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SetClientStatus"
       ],
       "usedTypes": [
@@ -977,7 +977,7 @@
       "calledFunctions": [
         "SendTombLevelInfo",
         "GetQuestDataByQuestNoInternal",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "GetHoradricStaffTombLevelId",
         "SendQuestSpecial",
         "__security_check_cookie"
@@ -1317,7 +1317,7 @@
         "OperateFuncUseHoradricOrifice",
         "GetQuestDataByQuestNoInternal",
         "GetInteractedNpc",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "GetPlayerTradeTickOrBusy",
         "HasQuestItem",
         "SetInteractInfo",

@@ -546,7 +546,7 @@ BOOL __fastcall SrvDoFuncCastCurseAoE(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Sk
       if (!pStatCostTxt) {
         break;
       }
-      if (pStatCostTxt->aItemStatFlags[1] & Fog::BitBuffer::gadwBitMasks[1]) {
+      if (pStatCostTxt->aItemStatFlags[1] & Fog::BitBuffer::gdwBitMasks[1]) {
         sNecroArg.bUpdateAnimSpeed = 1;
       }
 
@@ -595,7 +595,7 @@ void __fastcall ApplyDimVision(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pTa
         if (!pItemStatCostTxt) {
           break;
         }
-        if (pItemStatCostTxt->aItemStatFlags[1] & Fog::BitBuffer::gadwBitMasks[1]) {
+        if (pItemStatCostTxt->aItemStatFlags[1] & Fog::BitBuffer::gdwBitMasks[1]) {
           sNecroArg.bUpdateAnimSpeed = 1;
         }
 
@@ -819,7 +819,7 @@ BOOL __fastcall SrvDoFuncCastConvertAoE(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2
         if (!pStatCostTxt) {
           break;
         }
-        if (pStatCostTxt->aItemStatFlags[1] & Fog::BitBuffer::gadwBitMasks[1]) {
+        if (pStatCostTxt->aItemStatFlags[1] & Fog::BitBuffer::gdwBitMasks[1]) {
           pGameArg.bUpdateAnimRate = 1;
         }
 
@@ -1074,7 +1074,7 @@ BOOL __fastcall ApplySummonBuffs(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * p
           D2SkillsTxt* pSummonSkillTxt = (int)eSummonSkill >= 0 && (int)eSummonSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSummonSkill : nullptr;
           if (pSummonSkillTxt) {
             SkillsServer::SetSkill(pSummon, (eD2Skills)pSkillsTxt->sumskill[i], nSummonSkillLevel, 0);
-            if (pSummonSkillTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[5]) {
+            if (pSummonSkillTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gdwBitMasks[5]) {
               SkillsServer::SelectSkill(pSummon, 0, (int)pSkillsTxt->sumskill[i], -1);
             }
           }
@@ -1364,7 +1364,7 @@ BOOL __fastcall SrvDoFuncSummonGolem(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Ski
     if (pSummon) {
       SCLIENT* pClient;
       InitSummon(pGame, pUnit, pSummon, eSkill, nSkillLvl);
-      pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\SKILLS\\SkillNec.cpp", 0x6fb);
+      pClient = UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\SKILLS\\SkillNec.cpp", 0x6fb);
       GAME::SCmd::SendAllyPartyInfo0x90PartyAutoMapInfo(pClient, pSummon);
       GAME::Targets::CreateUnitNode(pGame, pSummon, nullptr, pUnit->nListNo);
       return 1;
@@ -1432,7 +1432,7 @@ BOOL __fastcall SrvDoFuncIronGolem(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skill
     }
 
     InitSummon(pGame, pUnit, pGolem, eSkill, nSkillLvl);
-    GAME::SCmd::SendAllyPartyInfo0x90PartyAutoMapInfo(UNIT::SUnit::UnitGetClient(pUnit, ".\\SKILLS\\SkillNec.cpp", 0x74f), pGolem);
+    GAME::SCmd::SendAllyPartyInfo0x90PartyAutoMapInfo(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\SKILLS\\SkillNec.cpp", 0x74f), pGolem);
     GAME::Targets::CreateUnitNode(pGame, pGolem, nullptr, pUnit->nListNo);
     return 1;
 }
@@ -1452,7 +1452,7 @@ static BOOL __stdcall sReviveCorpse(::SGAMEDATA * pGame, ::UNIT * pUnit) {
       return 0;
     }
 
-    pUnit->eUnitFlags |= UNITFLAG_NOXP | UNITFLAG_NOTC | UNITFLAG_ISVALIDTARGET | UNITFLAG_CANBEATTACKED | UNITFLAG_TARGETABLE;
+    pUnit->eUnitFlags |= UNITFLAG_NOXP | UNIT_MASK_SPAWNNOITEM | UNITFLAG_ISVALIDTARGET | UNITFLAG_CANBEATTACKED | UNITFLAG_TARGETABLE;
     Monster::RescheduleThink(pGame, pUnit);
     D2ModeChangeStrc sModeChange;
     memset(&sModeChange, 0, sizeof(sModeChange));
@@ -1481,7 +1481,7 @@ static void __stdcall sApplyReviveToCorpse(::UNIT * pUnit, eD2Skills eSkill, int
     UNIT::SUnit::SetAlignment(pUnit2, '\x02', 0);
     Monster::MonsterAI::AiClearSwitchAiTargetParams(pUnit2);
     if (pUnit2) {
-      pUnit2->eUnitFlags |= UNITFLAG_ISREVIVE;
+      pUnit2->eUnitFlags |= UNIT_MASK_PET;
     }
 
     D2Common::DATATBLS::ItemStats::SetState(pUnit2, UNIT_STATE_REVIVE, 1);

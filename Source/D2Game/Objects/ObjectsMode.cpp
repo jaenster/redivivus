@@ -541,12 +541,12 @@ void __fastcall ObjmodeDispatchChestType(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     BOOL bBadCallback;
     ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-    uint8_t byChestType = pUnit->uTypeData.pUnitDataObject->nShrineId & 0x7f;
-    uint32_t uChestType = (uint32_t)byChestType;
+    uint8_t bAttributes = pUnit->uTypeData.pUnitDataObject->nShrineId & 0x7f;
+    uint32_t uChestType = (uint32_t)bAttributes;
     if ((int)uChestType >= gnObjectOperateCallbackCount) {
       return;
     }
-    if (byChestType == 8) {
+    if (bAttributes == 8) {
       if ((int)eLevelId >= 0x4b) {
         /* FARPROC lpfn for IsBadCodePtr */ bBadCallback = IsBadCodePtr((FARPROC)sgObjectTrapHandlers[OBJECT_TRAPPEDFIREBOLT]);
         if (bBadCallback) {
@@ -557,7 +557,7 @@ void __fastcall ObjmodeDispatchChestType(::SGAMEDATA * pGame, ::UNIT * pUnit) {
         (*sgObjectTrapHandlers[OBJECT_TRAPPEDFIREBOLT])(pGame, pUnit);
         return;
       }
-    } else if (byChestType == 3) {
+    } else if (bAttributes == 3) {
       if ((int)eLevelId < 0x28 && eLevelId != LEVEL_TowerCellarLevel5) {
         /* FARPROC lpfn for IsBadCodePtr */ bBadCallback = IsBadCodePtr((FARPROC)sgObjectTrapHandlers[OBJECT_TRAPPEDFIREBOLT]);
         if (bBadCallback) {
@@ -568,7 +568,7 @@ void __fastcall ObjmodeDispatchChestType(::SGAMEDATA * pGame, ::UNIT * pUnit) {
         (*sgObjectTrapHandlers[OBJECT_TRAPPEDFIREBOLT])(pGame, pUnit);
         return;
       }
-    } else if ((byChestType == 1 || byChestType == 4) && (int)eLevelId < 0x28) {
+    } else if ((bAttributes == 1 || bAttributes == 4) && (int)eLevelId < 0x28) {
       /* FARPROC lpfn for IsBadCodePtr */ bBadCallback = IsBadCodePtr((FARPROC)sgObjectTrapHandlers[OBJECT_TRAPPEDFIREBOLT]);
       if (bBadCallback) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x176);
@@ -764,7 +764,7 @@ static void sObjmodeWarpPlayerToObject(::UNIT * pUnit, ::UNIT * pUnit2, ROOM * p
     uint16_t nTileX = (uint16_t)roomCoords.sTileRect.left;
     uint16_t nTileY = (uint16_t)roomCoords.sTileRect.top;
     eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
-    SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pUnit2, ".\\OBJECTS\\ObjMode.cpp", 0x361);
+    SCLIENT* pClient = UNIT::SUnit::UnitGetClientDebug(pUnit2, ".\\OBJECTS\\ObjMode.cpp", 0x361);
     GAME::SCmd::SendMapReveal(pClient, eLevelId, nTileX, nTileY);
     D2Common::Unit::RoomLinkUnitToUpdateList(pUnit2);
     if (!pUnit2) {
@@ -1266,7 +1266,7 @@ BOOL __fastcall OperateFuncUseObelisk(D2ObjectOperateFnArg * pOperation) {
     D2SCmdItemAcceptStrc sPacket;
     memset(&sPacket, 0, sizeof(sPacket));
     ::UNIT* pNpc = UNIT::SUnit::GetInteractedNpc(pOperation->sArg.pGame, pOperation->hPlayer);
-    SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pOperation->hPlayer, ".\\OBJECTS\\ObjMode.cpp", 0x6ec);
+    SCLIENT* pClient = UNIT::SUnit::UnitGetClientDebug(pOperation->hPlayer, ".\\OBJECTS\\ObjMode.cpp", 0x6ec);
     ::UNIT* pVictimUnit = pOperation->sArg.hObject;
     if (!pVictimUnit || UnitGetMode(pVictimUnit) == OBJECT_MODE_NEUTRAL) {
       int32_t nTradeTick;
@@ -1537,7 +1537,7 @@ static BOOL __stdcall sShrinesGemShrineSpawnGem(int32_t nItemClassId, ::UNIT * p
         D2Common::ITEMS::Items::SetItemDataPreviousPage(pUnit, D2Common::ITEMS::Items::GetContainingInventoryPage(pUnit));
         pOldGemItem = pUnit;
         eGemItemFlags = (eD2ItemFlag)uSpawnSlot.nGemItemFlags;
-        GAME::SCmd::SendRemoveItemFromContainer(UNIT::SUnit::UnitGetClient(pUnit2, ".\\OBJECTS\\ObjMode.cpp", 0x80f), pUnit2, pOldGemItem, eGemItemFlags);
+        GAME::SCmd::SendRemoveItemFromContainer(UNIT::SUnit::UnitGetClientDebug(pUnit2, ".\\OBJECTS\\ObjMode.cpp", 0x80f), pUnit2, pOldGemItem, eGemItemFlags);
         ITEMS::ItemMode::DeleteItemFromInventory(pGame, pUnit2, pUnit, 0);
         return 1;
       }
@@ -2787,7 +2787,7 @@ BOOL __fastcall OperateFuncPortal(D2ObjectOperateFnArg * pObjectParam) {
       exit(-1);
     }
 
-    SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pObjectParam->hPlayer, ".\\OBJECTS\\ObjMode.cpp", 0xf54);
+    SCLIENT* pClient = UNIT::SUnit::UnitGetClientDebug(pObjectParam->hPlayer, ".\\OBJECTS\\ObjMode.cpp", 0xf54);
     UNIT::SUnit::InitUpdateEventAttachEventSound(pObjectParam->hPlayer, UNITEVENTCALLBACK_PERIODICSKILLS, nullptr);
     PLAYER::PlayerModes::PlrModesMoveToLocation(pObjectParam->sArg.pGame, pObjectParam->hPlayer, nullptr, PMODE_WALK, nDestX + 5, nDestY + 5, 0);
     GAME::SCmd::SendUnitChangeXY(pClient, 0x0d, GetTypeInline(pObjectParam->hPlayer), GetGUIDInline(pObjectParam->hPlayer), 1, (short int)(nDestX + 5), (short int)(nDestY + 5), 0, 0);
@@ -2898,7 +2898,7 @@ BOOL __fastcall OperateFuncActivateWaypoint(D2ObjectOperateFnArg * pOperation) {
         sPacket.nPacketId = 0x63;
         sPacket.nUnitGUID = GetGUIDInline(pOperation->sArg.hObject);
         D2Common::Waypoints::CopyWaypoint(pWaypoint, &sPacket.sWaypoints);
-        SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pOperation->hPlayer, ".\\OBJECTS\\ObjMode.cpp", 0x101e);
+        SCLIENT* pClient = UNIT::SUnit::UnitGetClientDebug(pOperation->hPlayer, ".\\OBJECTS\\ObjMode.cpp", 0x101e);
         GAME::SCmd::SendWaypointList(pClient, &sPacket);
         UNIT::SUnit::SetInteractInfo(pOperation->hPlayer, UNIT_OBJECT, GetGUIDInline(pOperation->sArg.hObject));
       }
@@ -2960,7 +2960,7 @@ void __fastcall TakeWaypoint(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD nwpId, u
       pX = &nSpawnX;
       pRoomSpawn = D2Common::DUNGEON::Dungeon::FindActSpawnLocation(pGame->pAct[D2Common::Drlg::DrlgGetActNum(eLevel)], eLevel, _nWaypointMasks, pX, pY);
       if (pRoomOther == pRoomSpawn) {
-        pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\OBJECTS\\ObjMode.cpp", 0x1072);
+        pClient = UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\OBJECTS\\ObjMode.cpp", 0x1072);
         if (!pUnit) {
           bWaypointEnabled = -1;
         } else {
@@ -3171,7 +3171,7 @@ int __fastcall ReceiveItemToObject(::SGAMEDATA * pGame, DWORD dwPlayerGUID, DWOR
         return 1;
       }
 
-      SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pPlayer, ".\\OBJECTS\\ObjMode.cpp", 0x1135);
+      SCLIENT* pClient = UNIT::SUnit::UnitGetClientDebug(pPlayer, ".\\OBJECTS\\ObjMode.cpp", 0x1135);
       sPacket.nPacketId = 'X';
       sPacket.nUnitGUID = dwObjectGUID;
       // codegen-chosen: the object's mode read ahead of the switch and two identical arms on it
@@ -3272,7 +3272,7 @@ void __fastcall ObjmodeOnWaypointFinish(::SGAMEDATA * pGameStrc, ::UNIT * pUnit)
 
 // Completes the two-phase town-portal link: given the GUID of a blue portal stub and the destination level, locates the stub object (classId 0x3b), verifies it is unlinked and has an owner unit, then stores the destination level in the portal's component data, sets the linked flag, frees the owner stub unit, and calls LinkPortal to establish the bidirectional connection. Halts with an internal error if preconditions fail.
 // Registers: pGame in ECX; pOwner in EDX is forwarded to LinkPortal.
-void __fastcall ObjmodeFinalizePortalLink(::SGAMEDATA * pGame, ::UNIT * pOwner, DWORD dwBluePortalGUID, eD2LevelId eLevel) {
+void __fastcall ObjmodeFinalizePortalLink(::SGAMEDATA * pGame, ::UNIT * pOwner, DWORD dwBluePortalGUID, eD2LevelId dwParam2) {
     if (!pGame) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x11dd);
       exit(-1);
@@ -3296,12 +3296,12 @@ void __fastcall ObjmodeFinalizePortalLink(::SGAMEDATA * pGame, ::UNIT * pOwner, 
       exit(-1);
     }
 
-    if ((uint8_t)eLevel > 0xff) {
+    if ((uint8_t)dwParam2 > 0xff) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x11ec);
       exit(-1);
     }
 
-    pBluePortal->uTypeData.pUnitDataObject->nShrineId = (uint8_t)eLevel;
+    pBluePortal->uTypeData.pUnitDataObject->nShrineId = (uint8_t)dwParam2;
     uint8_t byPortalFlags = D2Common::Units::GetObjectPortalFlags(pBluePortal);
     byPortalFlags |= 1;
     D2Common::Units::SetObjectPortalFlags(pBluePortal, byPortalFlags);
@@ -3309,7 +3309,7 @@ void __fastcall ObjmodeFinalizePortalLink(::SGAMEDATA * pGame, ::UNIT * pOwner, 
     int nUnitGUID = UnitGetId(pDstPortal); // steer-ok: the original reads the GUID before the UnitGetRoom call
     D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UnitGetRoom(pDstPortal), UNIT_OBJECT, nUnitGUID);
     UNIT::SUnit::FreeServerUnit(pGame, pDstPortal);
-    pBluePortal = SKILLS::SkillsServer::LinkPortal(pGame, pOwner, pBluePortal, eLevel, D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(D2Common::Units::UnitGetRoom(pBluePortal)));
+    pBluePortal = SKILLS::SkillsServer::LinkPortal(pGame, pOwner, pBluePortal, dwParam2, D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(D2Common::Units::UnitGetRoom(pBluePortal)));
     if (!pBluePortal) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x11fb);
       exit(-1);
@@ -3720,7 +3720,7 @@ BOOL __fastcall OperateFuncOpenSparklyChest(D2ObjectOperateFnArg * pOperation) {
       }
 
       UNIT::SUnit::InitUpdateEventAttachEventSound(pOperation->hPlayer, UNITEVENTCALLBACK_DELAYEDPORTAL, pOperation->hPlayer);
-      UNIT::SUnitMsg::SendSoundPacketToClient(pOperation->hPlayer, UNIT::SUnit::UnitGetClient(pOperation->hPlayer, ".\\OBJECTS\\ObjMode.cpp", 0x5d4));
+      UNIT::SUnitMsg::SendSoundPacketToClient(pOperation->hPlayer, UNIT::SUnit::UnitGetClientDebug(pOperation->hPlayer, ".\\OBJECTS\\ObjMode.cpp", 0x5d4));
       nDropCount = 1;
     }
 

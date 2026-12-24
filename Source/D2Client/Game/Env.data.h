@@ -27,5 +27,5 @@ extern int gnWeatherRngRangeMin;
 extern int gnWeatherRngRangeMinAct5;
 extern D2DataArrayStrc * pEnvironmentSplashes;
 extern D2DataArrayStrc * pEnvironmentBubbles;
-extern D2DataArrayStrc * pEnvironmentParticles;
+extern D2DataArrayStrc * spParticleData;
 } // namespace D2Client::Draw::Weather

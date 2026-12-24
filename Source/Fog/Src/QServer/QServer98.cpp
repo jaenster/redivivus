@@ -45,7 +45,7 @@ BOOL __fastcall SendToClientOnline(D2QServerStrc * pQServer, D2QServerClientConn
 static inline void __fastcall AllocConnectionStruct(int nSocket, in_addr nIpAddress, D2QServerStrc * pQServerStrc) {
     D2QServerClientContainerStrc* pClientContainer = QSrvAddClient(pQServerStrc, nSocket, nIpAddress);
     if (pQServerStrc->pfnOnClientAcceptedHook) {
-      pQServerStrc->pfnOnClientAcceptedHook(pQServerStrc, pClientContainer->client.nClientToken, ".\\Src\\QServer\\QServer98.cpp", 0x91);
+      pQServerStrc->pfnOnClientAcceptedHook(pQServerStrc, pClientContainer->client.clientID, ".\\Src\\QServer\\QServer98.cpp", 0x91);
     }
 }
 
@@ -227,10 +227,10 @@ DWORD __stdcall sServerThread(D2QServerStrc * pQServer) {
                 QSrvProcessMsg(pQServer, pClient);
                 SetEvent(pQServer->hEmptyEvent);
               } else {
-                QSrvCloseRemoteConnection(pQServer, pClient->nClientToken, ".\\Src\\QServer\\QServer98.cpp", 0x192);
+                QSrvCloseRemoteConnection(pQServer, pClient->clientID, ".\\Src\\QServer\\QServer98.cpp", 0x192);
               }
             } else {
-              QSrvCloseRemoteConnection(pQServer, pClient->nClientToken, ".\\Src\\QServer\\QServer98.cpp", 0x192);
+              QSrvCloseRemoteConnection(pQServer, pClient->clientID, ".\\Src\\QServer\\QServer98.cpp", 0x192);
             }
           } else {
             recv(hSocket, sBuffers.aDiscardBuf, sizeof(sBuffers.aDiscardBuf), 0);

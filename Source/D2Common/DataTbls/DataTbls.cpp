@@ -366,8 +366,8 @@ D2DifficultyLevelsTxt * __stdcall GetDifficultyLevels(int32_t nDifficulty) {
 void __fastcall BuildStatesDataBitMask(D2StatesDataTbls * pStatesData, uint32_t nFlagBit) {
     D2StatesTxt* pTxtStates = MonsterTbls::sgtDataTables.pTxtStates;
     for (uint32_t nStateIdx = 0; (int)nStateIdx < MonsterTbls::sgtDataTables.nStates; nStateIdx++) {
-      if ((uint8_t)Fog::BitBuffer::gadwBitMasks[nFlagBit & 7] & *((uint8_t*)pTxtStates[nStateIdx].overlay + ((int)nFlagBit >> 3) + 0xe)) {
-        pStatesData->nStateBitmask[(int)nStateIdx >> 5] |= Fog::BitBuffer::gadwBitMasks[nStateIdx & 0x1f];
+      if ((uint8_t)Fog::BitBuffer::gdwBitMasks[nFlagBit & 7] & *((uint8_t*)pTxtStates[nStateIdx].overlay + ((int)nFlagBit >> 3) + 0xe)) {
+        pStatesData->nStateBitmask[(int)nStateIdx >> 5] |= Fog::BitBuffer::gdwBitMasks[nStateIdx & 0x1f];
       }
     }
 }
@@ -380,7 +380,7 @@ void __fastcall BuildStatesDataList(D2AllStatesDataTbl * * ppAllStatesData, shor
     D2StatesTxt* pTxtStates = MonsterTbls::sgtDataTables.pTxtStates;
     *pCounter = 0;
     for (int nStateIdx = 0; nStateIdx < MonsterTbls::sgtDataTables.nStates; nStateIdx++) {
-      if (((uint8_t*)pTxtStates[nStateIdx].overlay)[((int)nFlag >> 3) + 0xe] & Fog::BitBuffer::gadwBitMasks[nFlag & 7]) {
+      if (((uint8_t*)pTxtStates[nStateIdx].overlay)[((int)nFlag >> 3) + 0xe] & Fog::BitBuffer::gdwBitMasks[nFlag & 7]) {
         (*ppAllStatesData)[*pCounter].nStateId = (short int)nStateIdx;
         (*pCounter)++;
       }
@@ -1951,7 +1951,7 @@ void __fastcall AllocTxtPettype(D2PoolManagerStrc * pMemory) {
     };
     MonsterTbls::sgtDataTables.pTxtPetTypeLink = Fog::Src::Excel::CreateTxtLinkStrc(".\\DATATBLS\\DataTbls.cpp", 0x729);
     MonsterTbls::sgtDataTables.pTxtPetType = (D2PetTypeTxt*)CompileTxt(pMemory, "pettype", aFieldDefs, &MonsterTbls::sgtDataTables.nPetTypes, 0xe0);
-    if (MonsterTbls::sgtDataTables.nPetTypes >= 0x100) {
+    if (MonsterTbls::sgtDataTables.nPetTypes >= PETTYPE_MAX) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x72b);
       exit(-1);
     }

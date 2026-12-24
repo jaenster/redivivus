@@ -92,21 +92,21 @@ void __stdcall DrawBorderClassic() {
     memset(&sGfxData, 0, sizeof(sGfxData));
     sGfxData.pDC6 = pHelpBorder;
     sGfxData.nDirection = 0;
-    sGfxData.nFrameNumber = 0;
+    sGfxData.dwCel = 0;
     D2gfx::D2GFX::DrawImage(&sGfxData, 0, 0x100, -1, DRAW_SOLID, nullptr);
-    sGfxData.nFrameNumber = 1;
+    sGfxData.dwCel = 1;
     D2gfx::D2GFX::DrawImage(&sGfxData, 0x100, 0x100, -1, DRAW_SOLID, nullptr);
-    sGfxData.nFrameNumber = 2;
+    sGfxData.dwCel = 2;
     D2gfx::D2GFX::DrawImage(&sGfxData, 0, Inv::ScreenSizeY - 0x30, -1, DRAW_SOLID, nullptr);
-    sGfxData.nFrameNumber = 3;
+    sGfxData.dwCel = 3;
     D2gfx::D2GFX::DrawImage(&sGfxData, 0x100, Inv::ScreenSizeY - 0x30, -1, DRAW_SOLID, nullptr);
-    sGfxData.nFrameNumber = 4;
+    sGfxData.dwCel = 4;
     D2gfx::D2GFX::DrawImage(&sGfxData, 0x140, 0x100, -1, DRAW_SOLID, nullptr);
-    sGfxData.nFrameNumber = 5;
+    sGfxData.dwCel = 5;
     D2gfx::D2GFX::DrawImage(&sGfxData, 0x240, 0x100, -1, DRAW_SOLID, nullptr);
-    sGfxData.nFrameNumber = 6;
+    sGfxData.dwCel = 6;
     D2gfx::D2GFX::DrawImage(&sGfxData, 0x140, Inv::ScreenSizeY - 0x30, -1, DRAW_SOLID, nullptr);
-    sGfxData.nFrameNumber = 7;
+    sGfxData.dwCel = 7;
     D2gfx::D2GFX::DrawImage(&sGfxData, 0x240, Inv::ScreenSizeY - 0x30, -1, DRAW_SOLID, nullptr);
 }
 
@@ -115,19 +115,19 @@ void __stdcall DrawBorderXpac() {
     memset(&sGfxData, 0, sizeof(sGfxData));
     sGfxData.pDC6 = pHelpBorder;
     sGfxData.nDirection = 0;
-    sGfxData.nFrameNumber = 0;
+    sGfxData.dwCel = 0;
     D2gfx::D2GFX::DrawImage(&sGfxData, 0, 0x100, -1, DRAW_SOLID, nullptr);
-    sGfxData.nFrameNumber = 1;
+    sGfxData.dwCel = 1;
     D2gfx::D2GFX::DrawImage(&sGfxData, 0, 0x200, -1, DRAW_SOLID, nullptr);
-    sGfxData.nFrameNumber = 2;
+    sGfxData.dwCel = 2;
     D2gfx::D2GFX::DrawImage(&sGfxData, 0x42, 0x14, -1, DRAW_SOLID, nullptr);
-    sGfxData.nFrameNumber = 3;
+    sGfxData.dwCel = 3;
     D2gfx::D2GFX::DrawImage(&sGfxData, 0x142, 0x14, -1, DRAW_SOLID, nullptr);
-    sGfxData.nFrameNumber = 4;
+    sGfxData.dwCel = 4;
     D2gfx::D2GFX::DrawImage(&sGfxData, 0x217, 0x100, -1, DRAW_SOLID, nullptr);
-    sGfxData.nFrameNumber = 5;
+    sGfxData.dwCel = 5;
     D2gfx::D2GFX::DrawImage(&sGfxData, 0x30c, 0x100, -1, DRAW_SOLID, nullptr);
-    sGfxData.nFrameNumber = 6;
+    sGfxData.dwCel = 6;
     D2gfx::D2GFX::DrawImage(&sGfxData, 0x30c, 0x200, -1, DRAW_SOLID, nullptr);
 }
 
@@ -147,7 +147,7 @@ void __stdcall DrawYellowBullet() {
     int nPositionY = 0x49;
     sGfxData.pDC6 = HelpYellowBullet;
     sGfxData.nDirection = 0;
-    sGfxData.nFrameNumber = 0;
+    sGfxData.dwCel = 0;
     int nRemaining = 8;
     do {
       D2gfx::D2GFX::DrawImage(&sGfxData, 0x68, nPositionY, -1, DRAW_SOLID, nullptr);
@@ -161,7 +161,7 @@ void __stdcall DrawWhiteBulletClassic() {
     memset(&sGfxData, 0, sizeof(sGfxData));
     sGfxData.pDC6 = HelpWhiteBullet;
     sGfxData.nDirection = 0;
-    sGfxData.nFrameNumber = 0;
+    sGfxData.dwCel = 0;
     D2gfx::D2GFX::DrawImage(&sGfxData, 0x33, 0x19e, -1, DRAW_SOLID, nullptr);
     D2gfx::D2GFX::DrawLine(0x36, 0x16d, 0x36, 0x19b, 0xff, 0xff);
     D2gfx::D2GFX::DrawLine(0x37, 0x16d, 0x37, 0x19b, 0xff, 0xff);
@@ -196,7 +196,7 @@ void __stdcall DrawWhiteBulletXpac() {
     memset(&sGfxData, 0, sizeof(sGfxData));
     sGfxData.pDC6 = HelpWhiteBullet;
     sGfxData.nDirection = 0;
-    sGfxData.nFrameNumber = 0;
+    sGfxData.dwCel = 0;
     D2gfx::D2GFX::DrawImage(&sGfxData, 0x37, 0x217, -1, DRAW_SOLID, nullptr);
     D2gfx::D2GFX::DrawLine(0x3a, 0x1e6, 0x3a, 0x214, 0xff, 0xff);
     D2gfx::D2GFX::DrawLine(0x3b, 0x1e6, 0x3b, 0x214, 0xff, 0xff);
@@ -238,7 +238,7 @@ void __stdcall DrawSellBtn() {
     memset(&sGfxData, 0, sizeof(sGfxData));
     sGfxData.pDC6 = ui::GetBuySellBtnDC6();
     sGfxData.nDirection = 0;
-    sGfxData.nFrameNumber = gpHelpCloseButton != 0 ? 11 : 10;
+    sGfxData.dwCel = gpHelpCloseButton != 0 ? 11 : 10;
     DWORD eResMode = D2gfx::D2GFX::GetResolutionMode();
     if (eResMode == 2) {
       D2gfx::D2GFX::DrawImage(&sGfxData, 0x2ad, 0x38, -1, DRAW_SOLID, nullptr);
@@ -369,10 +369,10 @@ void __stdcall DrawHelpButton() {
       DrawHelpButtonTooltip();
       sGfxData.pDC6 = gpUIStatLevelUpButtonImages;
       sGfxData.nDirection = 0;
-      sGfxData.nFrameNumber = 0;
+      sGfxData.dwCel = 0;
       D2gfx::D2GFX::DrawImage(&sGfxData, ui::ScreenSizeX - 0x4b, Inv::ScreenSizeY - 0xa0, -1, DRAW_SOLID, nullptr);
       sGfxData.pDC6 = gpUIStatLevelUpPanelImages;
-      sGfxData.nFrameNumber = (int)(gpHelpScrollButtonDown != 0);
+      sGfxData.dwCel = (int)(gpHelpScrollButtonDown != 0);
       D2gfx::D2GFX::DrawImage(&sGfxData, ui::ScreenSizeX - 0x48, Inv::ScreenSizeY - 0xa4, -1, DRAW_SOLID, nullptr);
       return;
     }

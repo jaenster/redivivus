@@ -18,5 +18,5 @@ struct UNIT;
 typedef void (__fastcall *fpUmodInit)(::UNIT * pUnit, int32_t nIndex, BOOL bUnknown);
 
 namespace D2Game::Monsters::Umod {
-extern fpUmodInit aUmodInitTable[43];
+extern fpUmodInit sgpfnUniqueModInit[43];
 } // namespace D2Game::Monsters::Umod

@@ -852,7 +852,7 @@ D2DialogStrc * __fastcall AllocDialogStrcWithBackground(int32_t nX, int32_t nY, 
     memset(&sBgGfxData, 0, sizeof(sBgGfxData));
     sBgGfxData.pDC6 = pDialog->pBackgroundDC6;
     sBgGfxData.nDirection = 0;
-    sBgGfxData.nFrameNumber = 0;
+    sBgGfxData.dwCel = 0;
     DC6Block* pCel = D2CMP::SRC::CelCmp::GetDC6BlockFromGfxData(&sBgGfxData);
     if (!pCel) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3b3);
@@ -1002,7 +1002,7 @@ void __fastcall DrawBackground(D2DialogStrc * pDialog) {
       if (pDialog->bHasBackground) {
         if (pDialog->pBackgroundDC6) {
           sGfxData.pDC6 = pDialog->pBackgroundDC6;
-          sGfxData.nFrameNumber = 0;
+          sGfxData.dwCel = 0;
           D2gfx::D2GFX::DrawImage(&sGfxData, pDialog->pCoords2.x, pDialog->pCoords2.y + pDialog->nBackgroundHeight, -1, DRAW_SOLID, nullptr);
         }
       } else {
@@ -1035,7 +1035,7 @@ void __fastcall DrawBackground(D2DialogStrc * pDialog) {
             }
             if (pDialog->eHighlight == 2) {
               sGfxData.pDC6 = ui::GetCursorIconDC6();
-              sGfxData.nFrameNumber = gnDialogBackgroundFrame % 7;
+              sGfxData.dwCel = gnDialogBackgroundFrame % 7;
               D2gfx::D2GFX::DrawImage(&sGfxData, nBottom - 0x18, nColor_lcl + 4, -1, DRAW_SOLID, nullptr);
               D2gfx::D2GFX::DrawImage(&sGfxData, pDialog->aStringData[nStringIdx].nTextWidth + 2 + nBottom, nColor_lcl + 4, -1, DRAW_SOLID, nullptr);
               gnDialogBackgroundFrame++;
@@ -1266,7 +1266,7 @@ void __fastcall AddStringData(D2DialogStrc * pDialog, uint16_t * szString, uint3
 }
 
 void __stdcall ClearReceivedQuestAvailabilityPacket() {
-    bReceivedQuestAvailabilityPacket = 0;
+    sgbInit = 0;
 }
 
 static void * keep_004b7150 = (0 ? (SelectFirstClickableLine(*(D2DialogStrc * *)0), (void *)0) : (void *)0);

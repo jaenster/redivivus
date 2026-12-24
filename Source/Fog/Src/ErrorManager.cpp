@@ -1063,7 +1063,7 @@ void __fastcall ShowUnrecoverableErrorDialog(int32_t eErrorType, char * szText, 
 }
 
 #if defined(_WIN32)
-// Initializes Fog error manager and debugging subsystems on first call. Sets up project metadata (ID 0x108, "Diablo II", version "D2 1.14d"), retrieves executable directory via GetExecutableDirectory into a 4096-byte buffer, initializes two critical sections for thread safety, starts the log writer thread, validates gadwBitMasks/gadwInvBitMasks lookup tables, and registers the exit handler. On subsequent calls with bLogGameStrartupInfo=TRUE, only logs startup info via LogFileStoreGameStartupInfo.
+// Initializes Fog error manager and debugging subsystems on first call. Sets up project metadata (ID 0x108, "Diablo II", version "D2 1.14d"), retrieves executable directory via GetExecutableDirectory into a 4096-byte buffer, initializes two critical sections for thread safety, starts the log writer thread, validates gdwBitMasks/gdwInvBitMasks lookup tables, and registers the exit handler. On subsequent calls with bLogGameStrartupInfo=TRUE, only logs startup info via LogFileStoreGameStartupInfo.
 void __fastcall InitErrorManager(char * dwUnused1, char * szText, BOOL bLogGameStrartupInfo) {
     // Static local variables (originally global data)
     static char gszFogCrashReportCustomMessage[4096] = {
@@ -5219,14 +5219,14 @@ void __fastcall InitErrorManager(char * dwUnused1, char * szText, BOOL bLogGameS
       iBitIdx = 0;
       do {
         uCookie = 1 << D2_SHIFT_COUNT(iBitIdx);
-        if (BitBuffer::gadwBitMasks[iBitIdx] != uCookie) {
+        if (BitBuffer::gdwBitMasks[iBitIdx] != uCookie) {
           nBadAddr = GetInstructionPointer();
           Safesock::WSACleanup();
           ErrorHandler(ERROR_Halt, "", 0x576, "Unrecoverable internal error %08x", nBadAddr);
           LogManager::ExitOrCrashCleanUpJmp();
           exit(-1);
         }
-        if (BitBuffer::gadwInvBitMasks[iBitIdx] != ~uCookie) {
+        if (BitBuffer::gdwInvBitMasks[iBitIdx] != ~uCookie) {
           nBadAddr = GetInstructionPointer();
           Safesock::WSACleanup();
           ErrorHandler(ERROR_Halt, "", 0x577, "Unrecoverable internal error %08x", nBadAddr);
@@ -5348,9 +5348,9 @@ void FOG_InitErrorManager(void* pUnused, char* szText, int bStoreStartupInfo) {
     LogManager::InitHighResTimer();
     Memory::InitPoolSystem(nullptr, "Global Pool System", 0x40000, 0x8000);
     SMem::InitPerfCounters();
-    for (int nBit = 0; nBit < (int)_countof(BitBuffer::gadwBitMasks); nBit++) {
+    for (int nBit = 0; nBit < (int)_countof(BitBuffer::gdwBitMasks); nBit++) {
       uint32_t nMask = 1u << nBit;
-      if (BitBuffer::gadwBitMasks[nBit] != nMask || BitBuffer::gadwInvBitMasks[nBit] != ~nMask) {
+      if (BitBuffer::gdwBitMasks[nBit] != nMask || BitBuffer::gdwInvBitMasks[nBit] != ~nMask) {
         return;
       }
     }
@@ -5427,9 +5427,9 @@ void __fastcall InitErrorManager(char * dwUnused1, char * szText, BOOL bLogGameS
     LogManager::InitHighResTimer();
     Memory::InitPoolSystem(nullptr, (char*)"Global Pool System", 0x40000, 0x8000);
     SMem::InitPerfCounters();
-    for (int nBit = 0; nBit < (int)_countof(BitBuffer::gadwBitMasks); nBit++) {
+    for (int nBit = 0; nBit < (int)_countof(BitBuffer::gdwBitMasks); nBit++) {
       uint32_t nMask = 1u << nBit;
-      if (BitBuffer::gadwBitMasks[nBit] != nMask || BitBuffer::gadwInvBitMasks[nBit] != ~nMask) {
+      if (BitBuffer::gdwBitMasks[nBit] != nMask || BitBuffer::gdwInvBitMasks[nBit] != ~nMask) {
         return;
       }
     }

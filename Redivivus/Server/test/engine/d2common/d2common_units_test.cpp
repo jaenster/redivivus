@@ -551,15 +551,15 @@ TEST_CASE("d2common: the distance between units uses the near table and the far 
     D2cTestUnit * a = D2cMakeUnitAt(UNIT_PLAYER, 100, 100);
     D2cTestUnit * b = D2cMakeUnitAt(UNIT_PLAYER, 100, 100);
     CHECK(Col::GetDistanceBetweenUnits(&a->u, &b->u) == 0);   // table -1
-    b->dyn.Coords.tFixed.x = (105 << 16) | 0x8000;
+    b->dyn.tGameCoord.tFixed.x = (105 << 16) | 0x8000;
     CHECK(Col::GetDistanceBetweenUnits(&a->u, &b->u) == 4);   // [5]
-    b->dyn.Coords.tFixed.x = (104 << 16) | 0x8000;
-    b->dyn.Coords.tFixed.y = (104 << 16) | 0x8000;
+    b->dyn.tGameCoord.tFixed.x = (104 << 16) | 0x8000;
+    b->dyn.tGameCoord.tFixed.y = (104 << 16) | 0x8000;
     CHECK(Col::GetDistanceBetweenUnits(&a->u, &b->u) == 5);   // [4 + 32]
     CHECK(Col::GetDistanceBetweenUnits(&b->u, &a->u) == 5);
     // Far: (10, 2) minus the half sizes (1 + 1) is (8, 0): 0 + 2*8.
-    b->dyn.Coords.tFixed.x = (110 << 16) | 0x8000;
-    b->dyn.Coords.tFixed.y = (102 << 16) | 0x8000;
+    b->dyn.tGameCoord.tFixed.x = (110 << 16) | 0x8000;
+    b->dyn.tGameCoord.tFixed.y = (102 << 16) | 0x8000;
     CHECK(Col::GetDistanceBetweenUnits(&a->u, &b->u) == 16);
 
     // Items are size 1: one more on the table's answer.
@@ -572,11 +572,11 @@ TEST_CASE("d2common: the distance between units uses the near table and the far 
     CHECK(Col::GetDistanceBetweenUnits(&a->u, &ob->u) == 3);
 
     // GetCollisionDistance halves the same estimate: (10,4) less (1+1) is (8,2): (2 + 16) / 2.
-    b->dyn.Coords.tFixed.x = (110 << 16) | 0x8000;
-    b->dyn.Coords.tFixed.y = (104 << 16) | 0x8000;
+    b->dyn.tGameCoord.tFixed.x = (110 << 16) | 0x8000;
+    b->dyn.tGameCoord.tFixed.y = (104 << 16) | 0x8000;
     CHECK(Col::GetCollisionDistance(&a->u, &b->u) == 9);
-    b->dyn.Coords.tFixed.x = (101 << 16) | 0x8000;
-    b->dyn.Coords.tFixed.y = (101 << 16) | 0x8000;
+    b->dyn.tGameCoord.tFixed.x = (101 << 16) | 0x8000;
+    b->dyn.tGameCoord.tFixed.y = (101 << 16) | 0x8000;
     CHECK(Col::GetCollisionDistance(&a->u, &b->u) == 0);
 
     // To a point: (longer * 2 + shorter) / 2.
@@ -761,7 +761,7 @@ TEST_CASE("d2common: D2cTestUnit filters by distance, type, mode and flags") {
     // match of 1.14d 0065aa40 in the byte-match branch's asm_matching/msvc8/evidence/audit.tsv, so
     // this is the original's).
     arg.nFlags |= 0x800;
-    arg.fpUnitTest = AcceptMonsters;
+    arg.pfnFind = AcceptMonsters;
     CHECK(Finds::TestUnit(&mo->u, &arg) == 0);
     CHECK(Finds::TestUnit(&it->u, &arg) == 1);
     arg.nFlags &= ~0x800;
@@ -879,7 +879,7 @@ TEST_CASE("d2common: the collision scans call back for living units under a foot
     Link(&r.a, pl2);
     pl->dyn.pRoom = &r.a;
     CHECK(Col::FindNearbyUnitByCallback(&pl->u, (pfnUnitProximityTest)AcceptAny, &nCalls) == &pl2->u);
-    pl2->dyn.Coords.tFixed.x = (113 << 16) | 0x8000;
+    pl2->dyn.tGameCoord.tFixed.x = (113 << 16) | 0x8000;
     CHECK(Col::FindNearbyUnitByCallback(&pl->u, (pfnUnitProximityTest)AcceptAny, &nCalls) == nullptr);
     free(pl);
     free(mo);

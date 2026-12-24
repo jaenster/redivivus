@@ -159,7 +159,7 @@ void __fastcall TradeSendGoldToPartner(uint32_t nGoldAmount);
 int __stdcall TradeIsTradeThrottled();
 void __stdcall ShopFreeAssets();
 void __fastcall SCmdQuestSpecial(struct D2SCmdQuestDataStrc * pPacket);
-// Handles GS→client packet 0x5E (quest availability update): copies 37 bytes (9 dwords + 1 byte) from packet payload into aQuestAvailabilityPacket global buffer, then sets bReceivedQuestAvailabilityPacket=1.
+// Handles GS→client packet 0x5E (quest availability update): copies 37 bytes (9 dwords + 1 byte) from packet payload into aQuestAvailabilityPacket global buffer, then sets sgbInit=1.
 void __fastcall SCmdQuestPickS(char * pBytes);
 int __stdcall HasReceivedQuestAvailability(int nUnused);
 uint32_t __stdcall GetQuestAvailabilityByIndex(int32_t nUnused, int32_t nQuestIndex);

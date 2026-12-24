@@ -489,7 +489,7 @@ void __fastcall AllocNpcControl(::SGAMEDATA * pGame) {
       }
       int bInteract = 0;
       if (pMonStatsTxtEntry) {
-        bInteract = pMonStatsTxtEntry->aFlagBytes[1] & Fog::BitBuffer::gadwBitMasks[1];
+        bInteract = pMonStatsTxtEntry->aFlagBytes[1] & Fog::BitBuffer::gdwBitMasks[1];
       }
       if (!bInteract) {
         continue;

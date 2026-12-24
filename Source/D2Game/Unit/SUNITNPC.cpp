@@ -301,7 +301,7 @@ void __fastcall RepairItem(::SGAMEDATA * pGame, ::UNIT * pItem, ::UNIT * pPlayer
         nMaxStack = D2Common::ITEMS::Items::ITEMSGetMaxStack(pItem);
         D2Common::Stats::StatsEx::SetUnitStat(pItem, STATS_QUANTITY, nMaxStack, 0);
         if (pPlayer) {
-          GAME::SCmd::SendUpdateItemStats(SUnit::UnitGetClient(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0xb9), pItem, true, 0x46, nMaxStack, 0);
+          GAME::SCmd::SendUpdateItemStats(SUnit::UnitGetClientDebug(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0xb9), pItem, true, 0x46, nMaxStack, 0);
         }
       }
     }
@@ -323,7 +323,7 @@ void __fastcall RepairItem(::SGAMEDATA * pGame, ::UNIT * pItem, ::UNIT * pPlayer
       return;
     }
 
-    GAME::SCmd::SendUpdateItemStats(SUnit::UnitGetClient(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0xcb), pItem, '\x01', 0x48, nMaxStack, 0);
+    GAME::SCmd::SendUpdateItemStats(SUnit::UnitGetClientDebug(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0xcb), pItem, '\x01', 0x48, nMaxStack, 0);
 }
 
 // 1.14d mac: 00285663
@@ -617,12 +617,12 @@ void __fastcall FillNpcStore(::SGAMEDATA * pGame, ::UNIT * pPlayer, ::UNIT * pNp
     pTradeState->dwLastTradeTick = GetTickCount();
     int32_t nNpcIndex;
     int32_t nFailCount = 0;
-    D2GameNpcStrc* pGameNpc = sunitproxy::GetGameNpcByUnit(pGame, pNpcUnit, &nNpcIndex);
-    if (pGameNpc) {
+    D2GameNpcStrc* pNPCNode = sunitproxy::GetGameNpcByUnit(pGame, pNpcUnit, &nNpcIndex);
+    if (pNPCNode) {
     const int32_t nPlayerLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, STATS_LEVEL, 0);
     const int32_t nStoreItemLevel = GetActCappedLevel(pGame, pNpcUnit, nPlayerLevel + 5);
     int32_t nTradeIdx;
-    for (nTradeIdx = 0; nTradeIdx < pGameNpc->sTrade.nTradeList1; ++nTradeIdx) {
+    for (nTradeIdx = 0; nTradeIdx < pNPCNode->sTrade.nTradeList1; ++nTradeIdx) {
       int nItemClassId;
       D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::DataTablesGetItemStatsByCode(pTradeState->pTradeList1[nTradeIdx].dwItemCode, &nItemClassId);
       if (pItemsTxt->nLevel <= nStoreItemLevel) {
@@ -630,13 +630,13 @@ void __fastcall FillNpcStore(::SGAMEDATA * pGame, ::UNIT * pPlayer, ::UNIT * pNp
         if (nStoreItemLevel >= 25) {
           nItemsToGen = 0;
         } else {
-          nItemsToGen = Seed::RollRange(pNpcControl, pGameNpc->sTrade.pTradeList1[nTradeIdx].nMin, pGameNpc->sTrade.pTradeList1[nTradeIdx].nMax + 1);
+          nItemsToGen = Seed::RollRange(pNpcControl, pNPCNode->sTrade.pTradeList1[nTradeIdx].nMin, pNPCNode->sTrade.pTradeList1[nTradeIdx].nMax + 1);
         }
 
         if ((uint16_t)pItemsTxt->wVersion < 100 || pGame->wItemFormat >= 100) {
           for (uint32_t nItem = 0; nItem < nItemsToGen; ++nItem) {
-            const eD2ItemQuality eQuality = RollStoreItemQuality(pNpcControl, pGameNpc->sTrade.pTradeList1[nTradeIdx].dwItemCode, nStoreItemLevel);
-            if (!GenerateNpcItems(pNpcUnit, pGameNpc->sTrade.pTradeList1[nTradeIdx].dwItemCode, pGame, 1, eQuality, nStoreItemLevel, nPlayerLevel)) {
+            const eD2ItemQuality eQuality = RollStoreItemQuality(pNpcControl, pNPCNode->sTrade.pTradeList1[nTradeIdx].dwItemCode, nStoreItemLevel);
+            if (!GenerateNpcItems(pNpcUnit, pNPCNode->sTrade.pTradeList1[nTradeIdx].dwItemCode, pGame, 1, eQuality, nStoreItemLevel, nPlayerLevel)) {
               ++nFailCount;
             }
 
@@ -653,9 +653,9 @@ void __fastcall FillNpcStore(::SGAMEDATA * pGame, ::UNIT * pPlayer, ::UNIT * pNp
               nMagicBonus = Seed::RollRange(pNpcControl, 1, 3) + 1;
             }
 
-            const uint32_t nMagicToGen = Seed::RollRange(pNpcControl, pGameNpc->sTrade.pTradeList1[nTradeIdx].nMagicMin, pGameNpc->sTrade.pTradeList1[nTradeIdx].nMagicMax + nMagicBonus);
+            const uint32_t nMagicToGen = Seed::RollRange(pNpcControl, pNPCNode->sTrade.pTradeList1[nTradeIdx].nMagicMin, pNPCNode->sTrade.pTradeList1[nTradeIdx].nMagicMax + nMagicBonus);
             for (uint32_t nItem = 0; nItem < nMagicToGen; ++nItem) {
-              if (!GenerateNpcItems(pNpcUnit, pGameNpc->sTrade.pTradeList1[nTradeIdx].dwItemCode, pGame, 1, QUALITY_MAGIC, nStoreItemLevel, nPlayerLevel)) {
+              if (!GenerateNpcItems(pNpcUnit, pNPCNode->sTrade.pTradeList1[nTradeIdx].dwItemCode, pGame, 1, QUALITY_MAGIC, nStoreItemLevel, nPlayerLevel)) {
                 ++nFailCount;
               }
             }
@@ -664,8 +664,8 @@ void __fastcall FillNpcStore(::SGAMEDATA * pGame, ::UNIT * pPlayer, ::UNIT * pNp
       }
     }
 
-    for (nTradeIdx = 0; nTradeIdx < pGameNpc->sTrade.nTradeList2; ++nTradeIdx) {
-      ::UNIT* pItem = GenerateNpcItems(pNpcUnit, pGameNpc->sTrade.pTradeList2[nTradeIdx], pGame, 1, QUALITY_NORMAL, nStoreItemLevel, nPlayerLevel);
+    for (nTradeIdx = 0; nTradeIdx < pNPCNode->sTrade.nTradeList2; ++nTradeIdx) {
+      ::UNIT* pItem = GenerateNpcItems(pNpcUnit, pNPCNode->sTrade.pTradeList2[nTradeIdx], pGame, 1, QUALITY_NORMAL, nStoreItemLevel, nPlayerLevel);
       if (pItem) {
         int nItemClassId;
         const uint32_t dwItemCode = D2Common::DATATBLS::ItemTbls::DataTablesGetItemStatsByCode(pTradeState->pTradeList2[nTradeIdx], &nItemClassId)->dwCode;
@@ -821,7 +821,7 @@ void __fastcall ApplyScrollSkill(::UNIT * pUnit, eD2Skills eSkill, int32_t nQuan
       eUnitType = UnitGetType(pUnit);
     }
 
-    GAME::SCmd::SendUpdateItemSkill(SUnit::UnitGetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x40b), (uint8_t)eUnitType, nUnitGUID, eSkill, (uint8_t)nQuantity);
+    GAME::SCmd::SendUpdateItemSkill(SUnit::UnitGetClientDebug(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x40b), (uint8_t)eUnitType, nUnitGUID, eSkill, (uint8_t)nQuantity);
 }
 
 // 1.14d mac: 002868ce
@@ -933,14 +933,14 @@ void __fastcall ProcessMercHire(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pN
     if (pNPC) {
       /* Qualkehk */ if (UnitGetClass(pNPC) == 0x203) {
         if (!D2Common::QuestRecord::GetQuestState(Quests::QUESTS::GetQuestBitBuffer(pGame, pUnit), QUEST_RescueOnMountArreat, QUESTSTATE_Completed)) {
-          GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x654), 0x2a, 0xb, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0), -1, 0);
+          GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClientDebug(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x654), 0x2a, 0xb, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0), -1, 0);
           return;
         }
       }
 
       if (UnitGetClass(pNPC) == 0x96 && nPlayerLevel < 8) {
         if (!D2Common::QuestRecord::GetQuestState(Quests::QUESTS::GetQuestBitBuffer(pGame, pUnit), QUEST_SistersBurialGrounds, QUESTSTATE_Completed)) {
-          GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x65f), 0x2a, 0xb, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0), -1, 0);
+          GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClientDebug(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x65f), 0x2a, 0xb, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0), -1, 0);
           return;
         }
       }
@@ -949,7 +949,7 @@ void __fastcall ProcessMercHire(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pN
     int32_t nNpcDataIdx;
     D2GameNpcStrc* pGameNpc = sunitproxy::GetGameNpcByUnit(pGame, pNPC, &nNpcDataIdx);
     if (!pGameNpc) {
-      GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x66c), 0x2a, 9, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0), -1, 0);
+      GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClientDebug(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x66c), 0x2a, 9, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0), -1, 0);
       return;
     }
 
@@ -965,18 +965,18 @@ void __fastcall ProcessMercHire(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pN
     int32_t nClassId;
     PLAYER::PlayerPets::GetHirelingNamesAndSize(pGame, nNpcClassId, &nNameFirst, &nNameLast, &nClassId);
     if ((int)nMarcNameId < nNameFirst || (int)nMarcNameId > nNameLast) {
-      GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x685), 0x2a, 9, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0), -1, 0);
+      GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClientDebug(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x685), 0x2a, 9, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0), -1, 0);
       return;
     }
 
     D2MercForHire* pHireSlot = &pGameNpc->pHirelingSlots[nMarcNameId - nNameFirst];
     if (pHireSlot->nNameStringId != nMarcNameId) {
-      GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x693), 0x2a, 9, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0), -1, 0);
+      GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClientDebug(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x693), 0x2a, 9, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0), -1, 0);
       return;
     }
 
     if (pHireSlot->bActive) {
-      GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x69a), 0x2a, 9, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0), -1, 0);
+      GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClientDebug(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x69a), 0x2a, 9, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0), -1, 0);
       return;
     }
 
@@ -988,7 +988,7 @@ void __fastcall ProcessMercHire(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pN
     }
 
     if (!CheckIfPlayerCanAffordCost(pGame, pUnit, sMercHireData.nCost)) {
-      GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x6ae), 0x2a, 0xc, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0), -1, 0);
+      GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClientDebug(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x6ae), 0x2a, 0xc, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0), -1, 0);
       return;
     }
 
@@ -996,15 +996,15 @@ void __fastcall ProcessMercHire(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pN
     if (!pMerc) {
       pMerc = D2Game::Monster::Create::SpawnMonsterAtUnit(pGame, pUnit, nClassId, MMODE_NEUTRAL, 4, 0);
       if (!pMerc) {
-        GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x6ba), 0x2a, 0xf, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0), -1, 0);
+        GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClientDebug(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x6ba), 0x2a, 0xf, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0), -1, 0);
         return;
       }
     }
 
     pHireSlot->bActive = 1;
     D2Game::Monster::MonsterAI::MercHireAndReplaceMerc(pGame, pUnit, pMerc, 0xffff, pHireSlot, 0);
-    SendMercForHireList(pGame, SUnit::UnitGetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x6c5), pNPC, D2Game::Monster::MonsterAI::CountMonstersByAi(sunitproxy::GetMonsterAI(pNPC)) <= 1);
-    GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x6c6), 0x2a, 5, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0), !pMerc ? -1 : UnitGetId(pMerc), 0);
+    SendMercForHireList(pGame, SUnit::UnitGetClientDebug(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x6c5), pNPC, D2Game::Monster::MonsterAI::CountMonstersByAi(sunitproxy::GetMonsterAI(pNPC)) <= 1);
+    GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClientDebug(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x6c6), 0x2a, 5, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0), !pMerc ? -1 : UnitGetId(pMerc), 0);
     ResetNpcHireListIfEmpty(pGame, nNpcClassId, pGameNpc);
 }
 
@@ -1071,11 +1071,11 @@ BOOL __fastcall RefreshHirelingItemStats(::UNIT * pHireling) {
     ::UNIT* pUnitSave = pUnit;
     uint32_t nMercAct = D2Common::Merc::GetMercAct(pGame->fExpansion, 0, nMercNameId);
     uint32_t nMercActBase = (uint32_t)pUnit->nAct;
-    SCLIENT* pClient = SUnit::UnitGetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x735);
+    SCLIENT* pClient = SUnit::UnitGetClientDebug(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x735);
     uint32_t nPlayerAct = nMercActBase;
     if (pClient) {
       uint8_t byClientAct;
-      pClient = SUnit::UnitGetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x737);
+      pClient = SUnit::UnitGetClientDebug(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x737);
       byClientAct = GAME::Clients::GetAct(pClient);
       nPlayerAct = (uint32_t)byClientAct;
     }
@@ -1213,18 +1213,18 @@ BOOL __fastcall BuyItem(::SGAMEDATA * pGame, ::UNIT * pPlayer, ::UNIT * pNpc, ui
       const int32_t nTransactionType = nBuyMode;
       if (!nTransactionType) {
         if (!ITEMS::Items::Drop::AlreadyHoldingItem(pNpc, pStoreItem, nullptr)) {
-          GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClient(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0x7f7), 0x2a, 7, D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, STATS_GOLD, 0), nItemGUID, 0);
+          GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClientDebug(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0x7f7), 0x2a, 7, D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, STATS_GOLD, 0), nItemGUID, 0);
           return 1;
         }
       } else if (nTransactionType == 2) {
         D2InventoryStrc* pProxyInventory = sunitproxy::GetPlayerProxyInventory(pGame, pPlayer, pNpc);
         if (pProxyInventory) {
           if (ITEMS::Items::Drop::AlreadyHoldingItem(pNpc, pStoreItem, pProxyInventory) != 1) {
-            GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClient(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0x805), 0x2a, 7, D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, STATS_GOLD, 0), nItemGUID, 0);
+            GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClientDebug(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0x805), 0x2a, 7, D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, STATS_GOLD, 0), nItemGUID, 0);
             return 1;
           }
         } else {
-          GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClient(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0x80b), 0x2a, 7, D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, STATS_GOLD, 0), nItemGUID, 0);
+          GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClientDebug(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0x80b), 0x2a, 7, D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, STATS_GOLD, 0), nItemGUID, 0);
           return 1;
         }
       }
@@ -1242,13 +1242,13 @@ BOOL __fastcall BuyItem(::SGAMEDATA * pGame, ::UNIT * pPlayer, ::UNIT * pNpc, ui
       int32_t nGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, STATS_GOLD, 0);
       const int32_t nBankGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, STATS_GOLDBANK, 0);
       if (nCost > nGold + nBankGold) {
-        GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClient(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0x825), 0x2a, 0xc, D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, STATS_GOLD, 0), -1, 0);
+        GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClientDebug(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0x825), 0x2a, 0xc, D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, STATS_GOLD, 0), -1, 0);
         return 0;
       }
 
       D2InventoryStrc* pInventory = pPlayer->pInventory;
       if (D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pInventory)) {
-        GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClient(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0x851), 0x2a, 7, D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, STATS_GOLD, 0), -1, 0);
+        GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClientDebug(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0x851), 0x2a, 7, D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, STATS_GOLD, 0), -1, 0);
         return 1;
       }
 
@@ -1269,13 +1269,13 @@ BOOL __fastcall BuyItem(::SGAMEDATA * pGame, ::UNIT * pPlayer, ::UNIT * pNpc, ui
           }
 
           if (!CheckIfPlayerCanAffordCost(pGame, pPlayer, nCount * nCost)) {
-            GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClient(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0x872), 0x2a, 0xc, D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, STATS_GOLD, 0), -1, 0);
+            GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClientDebug(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0x872), 0x2a, 0xc, D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, STATS_GOLD, 0), -1, 0);
             return 0;
           }
 
           ITEMS::ItemMode::AddItemQuantity(pGame, pPlayer, pBook, nCount);
           RemovePurchasedItemFromStore(pGame, pNpc, pStoreItem, pPlayer, nTransactionType);
-          GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClient(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0x87b), 0x2a, 0, D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, STATS_GOLD, 0), GetGUIDInline(pBook), 5);
+          GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClientDebug(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0x87b), 0x2a, 0, D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, STATS_GOLD, 0), GetGUIDInline(pBook), 5);
           return 0;
         }
       }
@@ -1294,19 +1294,19 @@ BOOL __fastcall BuyItem(::SGAMEDATA * pGame, ::UNIT * pPlayer, ::UNIT * pNpc, ui
         if (pStack) {
           nCount = nStackSpace < nAffordable ? nStackSpace : nAffordable;
           if (nCount <= 0) {
-            GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClient(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0x89a), 0x2a, 0xc, D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, STATS_GOLD, 0), -1, 0);
+            GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClientDebug(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0x89a), 0x2a, 0xc, D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, STATS_GOLD, 0), -1, 0);
             return 0;
           }
 
           if (!CheckIfPlayerCanAffordCost(pGame, pPlayer, nCount * nCost)) {
-            GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClient(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0x89f), 0x2a, 0xc, D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, STATS_GOLD, 0), -1, 0);
+            GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClientDebug(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0x89f), 0x2a, 0xc, D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, STATS_GOLD, 0), -1, 0);
             return 0;
           }
 
           RemovePurchasedItemFromStore(pGame, pNpc, pStoreItem, pPlayer, nTransactionType);
           D2Common::Stats::StatsEx::AddUnitStat(pStack, STATS_QUANTITY, nCount, 0);
-          GAME::SCmd::SendUpdateItemStats(SUnit::UnitGetClient(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0x8a6), pStack, 1, 0x46, D2Common::Stats::StatsEx::StatsGetCurrentStat(pStack, STATS_QUANTITY, 0), 0);
-          GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClient(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0x8a8), 0x2a, 0, D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, STATS_GOLD, 0), GetGUIDInline(pStack), 5);
+          GAME::SCmd::SendUpdateItemStats(SUnit::UnitGetClientDebug(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0x8a6), pStack, 1, 0x46, D2Common::Stats::StatsEx::StatsGetCurrentStat(pStack, STATS_QUANTITY, 0), 0);
+          GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClientDebug(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0x8a8), 0x2a, 0, D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, STATS_GOLD, 0), GetGUIDInline(pStack), 5);
           return 0;
         }
 
@@ -1332,7 +1332,7 @@ BOOL __fastcall BuyItem(::SGAMEDATA * pGame, ::UNIT * pPlayer, ::UNIT * pNpc, ui
         const int32_t nBankBefore = D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, STATS_GOLDBANK, 0);
         ::UNIT* pItem = ITEMS::Items::Drop::DuplicateFromSerializedData(pGame, pStoreItem, pNpc, 1);
         if (!pItem) {
-          GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClient(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0x8c9), 0x2a, 9, D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, STATS_GOLD, 0), -1, 0);
+          GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClientDebug(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0x8c9), 0x2a, 9, D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, STATS_GOLD, 0), -1, 0);
           return 1;
         }
 
@@ -1341,7 +1341,7 @@ BOOL __fastcall BuyItem(::SGAMEDATA * pGame, ::UNIT * pPlayer, ::UNIT * pNpc, ui
         }
 
         if (!CheckIfPlayerCanAffordCost(pGame, pPlayer, nCost)) {
-          GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClient(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0x8d4), 0x2a, 0xc, D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, STATS_GOLD, 0), -1, 0);
+          GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClientDebug(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0x8d4), 0x2a, 0xc, D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, STATS_GOLD, 0), -1, 0);
           return 0;
         }
 
@@ -1390,7 +1390,7 @@ BOOL __fastcall BuyItem(::SGAMEDATA * pGame, ::UNIT * pPlayer, ::UNIT * pNpc, ui
 
               ITEMS::Items::Drop::DeleteItemAndFreeUnit(pGame, pItem);
               if (!bBought) {
-                GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClient(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0x91c), 0x2a, 10, D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, STATS_GOLD, 0), -1, 0);
+                GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClientDebug(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0x91c), 0x2a, 10, D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, STATS_GOLD, 0), -1, 0);
               }
               return 0;
             }
@@ -1399,12 +1399,12 @@ BOOL __fastcall BuyItem(::SGAMEDATA * pGame, ::UNIT * pPlayer, ::UNIT * pNpc, ui
 
         RemovePurchasedItemFromStore(pGame, pNpc, pStoreItem, pPlayer, nTransactionType);
         D2Common::ITEMS::Items::EditItemDataItemFlag(pItem, ITEM_FLAG_BOUGHT, 1);
-        GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClient(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0x932), 0x2a, 0, D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, STATS_GOLD, 0), GetGUIDInline(pItem), 4);
+        GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClientDebug(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0x932), 0x2a, 0, D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, STATS_GOLD, 0), GetGUIDInline(pItem), 4);
         bBought = 1;
       }
     }
 
-    GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClient(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0x7e0), 0x2a, 7, D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, STATS_GOLD, 0), nItemGUID, 0);
+    GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClientDebug(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0x7e0), 0x2a, 7, D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, STATS_GOLD, 0), nItemGUID, 0);
     return 1;
 }
 
@@ -1424,7 +1424,7 @@ BOOL __fastcall HandleBuyConfirmation(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD
       return nBuyResult;
     }
 
-    GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x94c), 0x2a, 9, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0), -1, 0);
+    GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClientDebug(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x94c), 0x2a, 9, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0), -1, 0);
     return 1;
 }
 
@@ -1438,7 +1438,7 @@ void __fastcall CheckAndProcessMercHire(::SGAMEDATA * pGame, ::UNIT * pUnit, int
       return;
     }
 
-    GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x9ad), 0x2a, 9, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0), -1, 0);
+    GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClientDebug(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x9ad), 0x2a, 9, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0), -1, 0);
 }
 
 // Server-side NPC item-repair transaction handler (SUNITNPC.CPP). Validates that the interacted unit is a repair-capable smith NPC (classId 0x9A/0xB2/0xFD/0x101/0x1FF) and that the player is gambling/interacting. If nRepairFlags high bit set, performs a repair-all (CalcRepairAllCost); otherwise repairs the single item with nItemGUID: checks it is repairable, not a full stack/throwable/ethereal, computes per-durability cost (CalculateTransactionCost), verifies the player can afford it, then partially restores durability (SetUnitStat STATS_DURABILITY) and sends 0x3E item-stat update. In all paths replies to the client with NET 0x2A NpcTransaction carrying a result code (2=ok, 9=fail, 0xC=cannot afford), the player's gold, and a cost/error. Halts if pGame is null.
@@ -1453,12 +1453,12 @@ int32_t __fastcall ProcessRepair(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD nNpc
     ::UNIT* pInteractUnit = SUnit::GetInteractedNpc(pGame, pUnit);
     ::UNIT* pNpcUnit = SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, nNpcGUID);
     if (!pNpcUnit || pInteractUnit != pNpcUnit) {
-      GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x9c5), 0x2a, 9, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0), -1, 0);
+      GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClientDebug(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x9c5), 0x2a, 9, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0), -1, 0);
       return 1;
     }
 
     if (UnitGetClass(pNpcUnit) != 0x101 && UnitGetClass(pNpcUnit) != 0x9a && UnitGetClass(pNpcUnit) != 0xb2 && UnitGetClass(pNpcUnit) != 0x1ff && UnitGetClass(pNpcUnit) != 0xfd) {
-      GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x9d2), 0x2a, 9, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0), -1, 0);
+      GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClientDebug(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x9d2), 0x2a, 9, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0), -1, 0);
       return 1;
     }
 
@@ -1469,31 +1469,31 @@ int32_t __fastcall ProcessRepair(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD nNpc
       const int32_t nVendorId = UnitGetClass(pNpcUnit);
       const int32_t nRepairCost = D2Common::ITEMS::Items::CalcRepairAllCost(pGame, pUnit, nVendorId, nDifficulty, pQuestRecord, nullptr);
       if (!nRepairCost) {
-        GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x9dd), 0x2a, 2, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0), -1, 1);
+        GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClientDebug(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x9dd), 0x2a, 2, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0), -1, 1);
         return 0;
       }
 
       if (!CheckIfPlayerCanAffordCost(pGame, pUnit, nRepairCost)) {
-        GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x9e4), 0x2a, 0xc, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0), -1, 0);
+        GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClientDebug(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x9e4), 0x2a, 0xc, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0), -1, 0);
         return 1;
       }
 
       const uint32_t nNpcClassId = UnitGetClass(pNpcUnit);
       D2Common::ITEMS::Items::CalcRepairAllCost(pGame, pUnit, nNpcClassId, pGame->bDifficultyLevel, Quests::QUESTS::GetQuestBitBuffer(pGame, pUnit), (pfnItemTransactionCb)RepairAllItemCallback);
-      GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x9e8), 0x2a, 2, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0), -1, 1);
+      GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClientDebug(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x9e8), 0x2a, 2, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0), -1, 1);
       return 0;
     }
 
     ::UNIT* pItem = SUnit::FindUnitFromTable(pGame, UNIT_ITEM, nItemGUID);
     if (!pItem || !ITEMS::Items::Drop::AlreadyHoldingItem(pUnit, pItem, nullptr)) {
-      GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x9f0), 0x2a, 9, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0), -1, 0);
+      GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClientDebug(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x9f0), 0x2a, 9, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0), -1, 0);
       return 3;
     }
 
     const int32_t nMaxDurability = D2Common::Stats::StatsEx::StatsGetCurrentMaxDurability(pItem);
     const int32_t nDurability = D2Common::Stats::StatsEx::StatsGetCurrentStat(pItem, STATS_DURABILITY, 0);
     if (!D2Common::ITEMS::Items::CanBeRepaired(pItem)) {
-      GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0xa05), 0x2a, 9, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0), -1, 0);
+      GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClientDebug(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0xa05), 0x2a, 9, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0), -1, 0);
       return 1;
     }
 
@@ -1509,7 +1509,7 @@ int32_t __fastcall ProcessRepair(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD nNpc
         }
         if (nDurability >= nMaxDurability) {
 NotRepairable:
-          GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0xa21), 0x2a, 9, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0), -1, 0);
+          GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClientDebug(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0xa21), 0x2a, 9, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0), -1, 0);
           return 1;
         }
       }
@@ -1527,22 +1527,22 @@ NotRepairable:
           if (!D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pItem, ITEM_FLAG_BROKEN, 0xa43, ".\\UNIT\\SUNITNPC.CPP") && CheckIfPlayerCanAffordCost(pGame, pUnit, nGold)) {
             const int32_t nNewDurability = D2_MIN(nMaxDurability, nDurability + nRepairPoints);
             D2Common::Stats::StatsEx::SetUnitStat(pItem, STATS_DURABILITY, nNewDurability, 0);
-            GAME::SCmd::SendUpdateItemStats(SUnit::UnitGetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0xa4a), pItem, 1, STATS_DURABILITY, nNewDurability, 0);
-            GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0xa4b), 0x2a, 2, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0), -1, 1);
+            GAME::SCmd::SendUpdateItemStats(SUnit::UnitGetClientDebug(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0xa4a), pItem, 1, STATS_DURABILITY, nNewDurability, 0);
+            GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClientDebug(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0xa4b), 0x2a, 2, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0), -1, 1);
             return 0;
           }
         }
 
-        GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0xa50), 0x2a, 0xc, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0), -1, 0);
+        GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClientDebug(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0xa50), 0x2a, 0xc, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0), -1, 0);
         return 0;
       }
 
-      GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0xa54), 0x2a, 0xc, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0), -1, 0);
+      GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClientDebug(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0xa54), 0x2a, 0xc, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0), -1, 0);
       return 0;
     }
 
     RepairItem(pGame, pItem, pUnit);
-    GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0xa5c), 0x2a, 2, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0), -1, 1);
+    GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClientDebug(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0xa5c), 0x2a, 2, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0), -1, 1);
     return 0;
 }
 
@@ -1553,7 +1553,7 @@ void __fastcall HandleIdentify(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD nNpcGU
     ::UNIT* pInteractedNpc = SUnit::GetInteractedNpc(pGame, pUnit);
     ::UNIT* pNpc = SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, nNpcGUID);
     if (!pNpc || pInteractedNpc != pNpc) {
-      GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0xa6d), 0x2a, 9, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0), -1, 0);
+      GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClientDebug(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0xa6d), 0x2a, 9, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0), -1, 0);
       return;
     }
 
@@ -1570,12 +1570,12 @@ void __fastcall HandleIdentify(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD nNpcGU
 
     int nUnidentifiedCount = D2Common::ITEMS::Items::PlayerGetUnidentifiedItemsCount(pUnit);
     if (!nUnidentifiedCount) {
-      GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0xa81), 0x2a, 9, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0), -1, 0);
+      GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClientDebug(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0xa81), 0x2a, 9, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0), -1, 0);
       return;
     }
 
     if (D2Common::QuestRecord::GetQuestState(Quests::QUESTS::GetQuestBitBuffer(pGame, pUnit), QUEST_TheSearchForCain, QUESTSTATE_Completed) != 1 && D2Common::QuestRecord::GetQuestState(Quests::QUESTS::GetQuestBitBuffer(pGame, pUnit), QUEST_TheSearchForCain, QUESTSTATE_RewardAwaits) != 1 && !CheckIfPlayerCanAffordCost(pGame, pUnit, nUnidentifiedCount * 100)) {
-      GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0xa90), 0x2a, 0xc, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0), -1, 0);
+      GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClientDebug(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0xa90), 0x2a, 0xc, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0), -1, 0);
       return;
     }
 
@@ -1593,7 +1593,7 @@ void __fastcall HandleIdentify(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD nNpcGU
       pInvItem = pNextItem;
     }
 
-    GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0xaaa), 0x2a, 3, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0), -1, 0);
+    GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClientDebug(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0xaaa), 0x2a, 3, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0), -1, 0);
 }
 
 static BOOL __stdcall sUnitHasItemInInventory(int32_t guid, ::UNIT * pUnit) {
@@ -2002,22 +2002,22 @@ void __fastcall ExecutePray(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD nNpcGUID)
 
     int nMaxStamina = D2Common::Stats::StatsEx::GetMaxStaminaFromUnit(pUnit); // steer-ok: the original reads the max stamina before the current stamina
     if (D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_STAMINA, 0) == nMaxStamina && !bNeedsHealing) {
-      GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0xf08), 0x2a, 0xe, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0), -1, 0);
+      GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClientDebug(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0xf08), 0x2a, 0xe, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0), -1, 0);
       return;
     }
 
     if ((uint32_t)(D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLDBANK, 0) + D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0)) >= nPrayCost) {
       if (!CheckIfPlayerCanAffordCost(pGame, pUnit, nPrayCost)) {
-        GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0xf15), 0x2a, 9, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0), -1, 0);
+        GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClientDebug(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0xf15), 0x2a, 9, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0), -1, 0);
         return;
       }
 
       HealByPlayerByNPC(pGame, pUnit, pNpc);
-      GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0xf22), 0x2a, 6, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0), -1, 0);
+      GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClientDebug(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0xf22), 0x2a, 6, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0), -1, 0);
       return;
     }
 
-    GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0xf1c), 0x2a, 0xc, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0), -1, 0);
+    GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClientDebug(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0xf1c), 0x2a, 0xc, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0), -1, 0);
 }
 
 // Rolls up to 5 item codes from the NPC's trade list 1 with RollTradeListItemCode, using the NPC-control seed (GetNpcControl) and GetActCappedLevel(pGame, pUnit, pPlayer) as the unused level argument, stopping at the first roll that returns 0. Every rolled code is discarded and the function always returns 0, so its only effect is advancing that seed; the caller's free-the-queue-node branch on a nonzero result never runs.
@@ -2138,7 +2138,7 @@ void __fastcall HireMercFromNpc(::SGAMEDATA * pGame, ::UNIT * pPlayer, int32_t n
         sPacket.nMessageType = 2;
         sPacket.aPayload[0] = pHirelingSlots[nSlot].nNameStringId;
         pHirelingSlots[nSlot].bActive = 1;
-        GAME::SCmd::SendQuestSpecial(SUnit::UnitGetClient(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0xfc7), &sPacket);
+        GAME::SCmd::SendQuestSpecial(SUnit::UnitGetClientDebug(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0xfc7), &sPacket);
 
         ::UNIT* pMerc = D2Game::Monster::Create::SpawnMonsterAtUnit(pGame, pPlayer, nMercClassId, MMODE_NEUTRAL, 4, 0);
         if (!pMerc) {
@@ -2260,13 +2260,13 @@ eD2ServerIncomingStatus __fastcall SellItem(::SGAMEDATA * pGame, ::UNIT * pPlaye
     if (pItem) {
       if (pNpc && pInteractedNpc == pNpc) {
         if (!ITEMS::Items::Drop::AlreadyHoldingItem(pPlayer, pItem, nullptr)) {
-          GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClient(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0x4c2), 0x2a, 0xb, D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, STATS_GOLD, 0), -1, 0);
+          GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClientDebug(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0x4c2), 0x2a, 0xb, D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, STATS_GOLD, 0), -1, 0);
           return SERVERSTATUS_BAD_PARAMS;
         }
 
         if (GetAnimModeInline(pItem) == nMode) {
           if (!D2Common::ITEMS::Items::CheckItemDataD2ItemFlagMonster(pItem)) {
-            GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClient(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0x4de), 0x2a, 9, D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, STATS_GOLD, 0), -1, 0);
+            GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClientDebug(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0x4de), 0x2a, 9, D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, STATS_GOLD, 0), -1, 0);
             return SERVERSTATUS_BAD_PARAMS;
           }
 
@@ -2313,7 +2313,7 @@ eD2ServerIncomingStatus __fastcall SellItem(::SGAMEDATA * pGame, ::UNIT * pPlaye
           if (bResellable && !CheckNpcCanSellItem(pGame, pNpc, pItem)) {
             pResaleItem = ITEMS::Items::Drop::DuplicateFromSerializedData(pGame, pItem, pNpc, 1);
             if (!pResaleItem) {
-              GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClient(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0x546), 0x2a, 9, D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, STATS_GOLD, 0), -1, 0);
+              GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClientDebug(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0x546), 0x2a, 9, D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, STATS_GOLD, 0), -1, 0);
               return SERVERSTATUS_BAD_PARAMS;
             }
 
@@ -2369,7 +2369,7 @@ eD2ServerIncomingStatus __fastcall SellItem(::SGAMEDATA * pGame, ::UNIT * pPlaye
               }
             }
 
-            SCLIENT* pClient = SUnit::UnitGetClient(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0x594);
+            SCLIENT* pClient = SUnit::UnitGetClientDebug(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0x594);
             uint32_t nUpdateFlags = 0;
             D2Common::ITEMS::Items::SetServerSideFlag(&nUpdateFlags, 0x20, 1);
             D2Common::ITEMS::Items::SetItemDataPreviousPage(pItem, D2Common::ITEMS::Items::GetContainingInventoryPage(pItem));
@@ -2377,7 +2377,7 @@ eD2ServerIncomingStatus __fastcall SellItem(::SGAMEDATA * pGame, ::UNIT * pPlaye
             ITEMS::ItemMode::DeleteItemFromInventory(pGame, pPlayer, pItem, 0);
           } else if (nMode == 4) {
             if (!ITEMS::ItemMode::RemoveItemIfOnCursor(pGame, pPlayer, pItem)) {
-              GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClient(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0x59f), 0x2a, 9, D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, STATS_GOLD, 0), -1, 0);
+              GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClientDebug(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0x59f), 0x2a, 9, D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, STATS_GOLD, 0), -1, 0);
               return SERVERSTATUS_BAD_TARGET;
             }
           } else {
@@ -2391,15 +2391,15 @@ eD2ServerIncomingStatus __fastcall SellItem(::SGAMEDATA * pGame, ::UNIT * pPlaye
           }
 
           ITEMS::Items::Drop::GiveGoldOrDrop(pGame, pPlayer, nSellPrice);
-          GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClient(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0x5bd), 0x2a, 1, D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, STATS_GOLD, 0), nItemGUID, 3);
+          GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClientDebug(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0x5bd), 0x2a, 1, D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, STATS_GOLD, 0), nItemGUID, 3);
           return SERVERSTATUS_OK;
         }
 
-        GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClient(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0x4c7), 0x2a, 9, D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, STATS_GOLD, 0), -1, 0);
+        GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClientDebug(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0x4c7), 0x2a, 9, D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, STATS_GOLD, 0), -1, 0);
         return SERVERSTATUS_BAD_PARAMS;
       }
 
-      GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClient(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0x4b9), 0x2a, 9, D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, STATS_GOLD, 0), -1, 0);
+      GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClientDebug(pPlayer, ".\\UNIT\\SUNITNPC.CPP", 0x4b9), 0x2a, 9, D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, STATS_GOLD, 0), -1, 0);
       return SERVERSTATUS_BAD_TARGET;
     }
 
@@ -2435,7 +2435,7 @@ void __fastcall ResurrectHireling(::SGAMEDATA * pGame, ::UNIT * pPlayer, ::UNIT 
     D2Common::DATATBLS::ItemStats::SetState(pHireling, UNIT_STATE_FREEZE, 0);
     D2Common::DATATBLS::ItemStats::SetState(pHireling, UNIT_STATE_SHATTER, 0);
     D2Common::DATATBLS::ItemStats::SetState(pHireling, UNIT_STATE_RECYCLED, 0);
-    pHireling->eUnitFlags |= UNITFLAG_NOXP | UNITFLAG_NOTC | UNITFLAG_ISVALIDTARGET | UNITFLAG_CANBEATTACKED | UNITFLAG_TARGETABLE;
+    pHireling->eUnitFlags |= UNITFLAG_NOXP | UNIT_MASK_SPAWNNOITEM | UNITFLAG_ISVALIDTARGET | UNITFLAG_CANBEATTACKED | UNITFLAG_TARGETABLE;
     pHireling->eUnitFlagsEx &= ~UNITFLAGEX_NODRAW;
     RefreshHirelingItemStats(pHireling);
     wPosY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pPlayer);
@@ -2451,7 +2451,7 @@ void __fastcall ResurrectMerc(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD nNpcGUI
     ::UNIT* pInteractedNpc = SUnit::GetInteractedNpc(pGame, pUnit);
     ::UNIT* pNpcUnit = SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, nNpcGUID);
     if (!pNpcUnit || pInteractedNpc != pNpcUnit) {
-      GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x95d), 0x2a, 9, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0), -1, 0);
+      GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClientDebug(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x95d), 0x2a, 9, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0), -1, 0);
       return;
     }
 
@@ -2463,18 +2463,18 @@ void __fastcall ResurrectMerc(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD nNpcGUI
     case 0x203:
       break;
     default:
-      GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x96c), 0x2a, 9, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0), -1, 0);
+      GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClientDebug(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x96c), 0x2a, 9, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0), -1, 0);
       return;
     }
 
     ::UNIT* pMerc = PLAYER::PlayerPets::GetUnitPetByTypeId(pGame, pUnit, EPETTYPE_HIREABLE, 1);
     if (!pMerc) {
-      GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x973), 0x2a, 9, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0), -1, 0);
+      GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClientDebug(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x973), 0x2a, 9, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0), -1, 0);
       return;
     }
 
     if (!CheckIfPlayerCanAffordCost(pGame, pUnit, D2Common::Merc::GetReviveCost(pMerc))) {
-      GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x994), 0x2a, 0xc, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0), -1, 0);
+      GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClientDebug(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x994), 0x2a, 0xc, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0), -1, 0);
       return;
     }
 
@@ -2482,8 +2482,8 @@ void __fastcall ResurrectMerc(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD nNpcGUI
     D2Common::Units::ChangeAnimMode(pMerc, MMODE_NEUTRAL);
     D2Common::Stats::StatsEx::SetUnitStat(pMerc, STATS_HITPOINTS, D2Common::Stats::StatsEx::StatsGetCurrentMaxHP(pMerc), 0);
     ResurrectHireling(pGame, pUnit, pMerc);
-    GAME::SCmd::SendMercReviveCost(SUnit::UnitGetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x99d), 0xffff, 0);
-    GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x99e), 0x2a, 5, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0), GetGUIDInline(pMerc), 0);
+    GAME::SCmd::SendMercReviveCost(SUnit::UnitGetClientDebug(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x99d), 0xffff, 0);
+    GAME::SCmd::SendNpcTransaction(SUnit::UnitGetClientDebug(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x99e), 0x2a, 5, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0), GetGUIDInline(pMerc), 0);
 }
 
 // Server-side NPC "use/talk" dispatcher: given the interacted NPC monster GUID and quest-state selector, performs the right NPC menu action and replies with a 0x58 OpenUI packet. Validates the monster (monstats interact flag, UNIT_MONSTER, has AI) then branches: trade-reward states route to NpcStateMoveState1To2 + HandleTradeAction for the appropriate vendor set; mercenary state sends the for-hire list. Handles act-specific quest actions by NPC class: Charsi imbue (A1Q3 ToolsOfTheTrade), Akara respec/skill-clear (A1Q1 Respec), Larzuk socketing (A5Q1), Anya personalize (A5Q4), and travel NPCs (Warriv/Meshif/Tyrael/Cain) loading the destination act level and enabling its waypoint. The imbue/socket/personalize branches create the reward item, place it in inventory or drop it at FindBestSpotToSpawnItem, and send OpenUI menu code 6 (success) or 7 (fail/drop). __fastcall: pGame(ECX), pUnit(EDX); pQState, item GUID, target-item GUID on stack.
@@ -2500,7 +2500,7 @@ static inline int SUNITNPC_CheckMonStatsFlag(int nClassId, int nFlag) {
       return 0;
     }
 
-    return pMonStats->aFlagBytes[nFlag >> 3] & Fog::BitBuffer::gadwBitMasks[nFlag & 7];
+    return pMonStats->aFlagBytes[nFlag >> 3] & Fog::BitBuffer::gdwBitMasks[nFlag & 7];
 }
 
 int __fastcall UseMenu(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2QuestState pQState, DWORD guid, DWORD nGuid) {
@@ -2564,7 +2564,7 @@ int __fastcall UseMenu(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2QuestState pQStat
     }
 
     if (pQState == QUESTSTATE_Step0x03) {
-      SendMercForHireList(pGame, SUnit::UnitGetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0xb50), pNpc, D2Game::Monster::MonsterAI::CountMonstersByAi(sunitproxy::GetMonsterAI(pNpc)) <= 1);
+      SendMercForHireList(pGame, SUnit::UnitGetClientDebug(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0xb50), pNpc, D2Game::Monster::MonsterAI::CountMonstersByAi(sunitproxy::GetMonsterAI(pNpc)) <= 1);
       return 0;
     }
 
@@ -2576,7 +2576,7 @@ int __fastcall UseMenu(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2QuestState pQStat
       sPacket.nPacketId = 0x58;
       sPacket.nUnitGUID = guid;
 
-      SCLIENT* pClient = SUnit::UnitGetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0xb59);
+      SCLIENT* pClient = SUnit::UnitGetClientDebug(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0xb59);
       if (!sUnitHasItemInInventory(nGuid, pUnit)) {
         return 3;
       }
@@ -2678,7 +2678,7 @@ int __fastcall UseMenu(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2QuestState pQStat
       sPacket.nPacketId = 0x58;
       sPacket.nUnitGUID = guid;
 
-      SCLIENT* pClient = SUnit::UnitGetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0xbe2);
+      SCLIENT* pClient = SUnit::UnitGetClientDebug(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0xbe2);
       if (!sUnitHasItemInInventory(nGuid, pUnit)) {
         return 3;
       }
@@ -2764,7 +2764,7 @@ int __fastcall UseMenu(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2QuestState pQStat
       sPacket.nPacketId = 0x58;
       sPacket.nUnitGUID = guid;
 
-      SCLIENT* pClient = SUnit::UnitGetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0xc57);
+      SCLIENT* pClient = SUnit::UnitGetClientDebug(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0xc57);
       if (!sUnitHasItemInInventory(nGuid, pUnit)) {
         return 3;
       }

@@ -813,10 +813,10 @@ static int32_t sCanTargetDeadMonster(::UNIT * pUnit, eD2Skills eSkills) {
       return 0;
     }
 
-    if (pSkillTxt->aFlagBytes[2] & (uint8_t)Fog::BitBuffer::gadwBitMasks[5]) {
+    if (pSkillTxt->aFlagBytes[2] & (uint8_t)Fog::BitBuffer::gdwBitMasks[5]) {
       const UNIT_TYPE eUnitType = UnitGetType(pTarget);
       if (eUnitType == UNIT_MONSTER && UnitGetMode(pTarget) == MMODE_DEAD) {
-        return (uint32_t)((pSkillTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]) != 0);
+        return (uint32_t)((pSkillTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gdwBitMasks[0]) != 0);
       }
 
       if (eUnitType == UNIT_PLAYER) {
@@ -959,7 +959,7 @@ uint32_t __fastcall CheckTarget(::UNIT * pUnit, ::UNIT * pUnit2, uint32_t nTarge
         return 0;
       }
 
-      bShouldReturn = !(pMissileTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]);
+      bShouldReturn = !(pMissileTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gdwBitMasks[1]);
       if (!bShouldReturn) {
         return 0;
       }
@@ -981,7 +981,7 @@ uint32_t __fastcall CheckTarget(::UNIT * pUnit, ::UNIT * pUnit2, uint32_t nTarge
           return 0;
         }
       }
-      if ((!(nTargetFlags & 0x10000) || (bTargetCheck = GetTargetTypeForSkill(pUnit, pUnit2) , bTargetCheck && (UnitGetType(pUnit2) != UNIT_MONSTER || (pMonStats = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(UnitGetClass(pUnit2)) , pMonStats && !(pMonStats->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]))))) && (!(nTargetFlags & 0x8000) || (bTargetCheck = UNIT::CUnit::CanInteractWith(pUnit, pUnit2) , bTargetCheck != 0)) && (!(nTargetFlags & 0x20000) || (bInTown = D2Common::Units::IsInMeleeRange(pUnit, pUnit2, 0) , bInTown != 0)) && (!(nTargetFlags & 0x80000) || (bInTown = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit2, UNIT_STATE_JUSTHIT) , !bInTown))) {
+      if ((!(nTargetFlags & 0x10000) || (bTargetCheck = GetTargetTypeForSkill(pUnit, pUnit2) , bTargetCheck && (UnitGetType(pUnit2) != UNIT_MONSTER || (pMonStats = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(UnitGetClass(pUnit2)) , pMonStats && !(pMonStats->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gdwBitMasks[0]))))) && (!(nTargetFlags & 0x8000) || (bTargetCheck = UNIT::CUnit::CanInteractWith(pUnit, pUnit2) , bTargetCheck != 0)) && (!(nTargetFlags & 0x20000) || (bInTown = D2Common::Units::IsInMeleeRange(pUnit, pUnit2, 0) , bInTown != 0)) && (!(nTargetFlags & 0x80000) || (bInTown = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit2, UNIT_STATE_JUSTHIT) , !bInTown))) {
         if (!(nTargetFlags & 0x200)) {
           return 1;
         }
@@ -1199,7 +1199,7 @@ BOOL __fastcall CltStFuncCheckTargetIsPetWithFlag(::UNIT * pUnit, eD2Skills eSki
       return 0;
     }
 
-    return (uint32_t)((pPetTypeTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[3]) != 0);
+    return (uint32_t)((pPetTypeTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gdwBitMasks[3]) != 0);
 }
 
 // 1.14d mac: 00081dcc
@@ -1423,11 +1423,11 @@ static int32_t __stdcall sCastSkillClient(::UNIT * pUnit, eD2Skills eSkill, int3
     }
 
     ::UNIT* pTarget = UNIT::CUnit::UnitGetEnemy(pUnit);
-    if (pTarget && !(pSkillTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2]) && UNIT::CUnit::SkillIsTargetAlliedUnit(pUnit, pTarget)) {
+    if (pTarget && !(pSkillTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gdwBitMasks[2]) && UNIT::CUnit::SkillIsTargetAlliedUnit(pUnit, pTarget)) {
       return 0;
     }
 
-    if (!(pSkillTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]) && D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(D2Common::Units::UnitGetRoom(pUnit))) {
+    if (!(pSkillTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gdwBitMasks[0]) && D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(D2Common::Units::UnitGetRoom(pUnit))) {
       D2Common::Units::SetCurrentSkill(pUnit, nullptr);
       D2ServerMessageHandleStrc sCancelHandleMsg;
       memset(&sCancelHandleMsg, 0, sizeof(sCancelHandleMsg));
@@ -1447,7 +1447,7 @@ static int32_t __stdcall sCastSkillClient(::UNIT * pUnit, eD2Skills eSkill, int3
 
     if (eAnimMode != MMODE_DEATH) {
       UNIT::UnitMode::SetAnimMode(pUnit, eAnimMode);
-    } else if (!D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_INFERNO) || !(pSkillTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[3])) {
+    } else if (!D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_INFERNO) || !(pSkillTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gdwBitMasks[3])) {
       if (pUnit && (UnitGetType(pUnit) == UNIT_PLAYER || UnitGetType(pUnit) == UNIT_MONSTER)) {
         UNIT::UnitMode::SetAnimMode(pUnit, PMODE_NEUTRAL);
       }
@@ -1465,13 +1465,13 @@ static int32_t __stdcall sCastSkillClient(::UNIT * pUnit, eD2Skills eSkill, int3
       }
     }
 
-    if (eSkillResult != SKILL_ATTACK || !(pSkillTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[4])) {
+    if (eSkillResult != SKILL_ATTACK || !(pSkillTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gdwBitMasks[4])) {
       short nStartSound = pSkillTxt->stsound;
       if (nOwnerGUID != -1 && pSkillTxt->ItemCastSound > 0) {
         nStartSound = pSkillTxt->ItemCastSound;
       }
       if (nStartSound > 0) {
-        if (pSkillTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[5]) {
+        if (pSkillTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gdwBitMasks[5]) {
           const uint32_t nHitClass = D2Common::Units::GetHitClassForPlayerOrMonster(pUnit);
           UNIT::UnitSnd::GetSkillStartSound(pUnit, nHitClass);
           const int32_t nDelay = UNIT::UnitSnd::GetSkillStartSound(pUnit, nHitClass) - 3;
@@ -1481,7 +1481,7 @@ static int32_t __stdcall sCastSkillClient(::UNIT * pUnit, eD2Skills eSkill, int3
         }
       }
 
-      if (pSkillTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[6]) {
+      if (pSkillTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gdwBitMasks[6]) {
         const ESOUND eCastSound = UNIT::UnitSnd::GetSkillCastSound(pUnit, D2Common::Units::GetHitClassForPlayerOrMonster(pUnit));
         if (eCastSound != ESOUND_NONE) {
           const uint32_t nHitClass = D2Common::Units::GetHitClassForPlayerOrMonster(pUnit);
@@ -1493,7 +1493,7 @@ static int32_t __stdcall sCastSkillClient(::UNIT * pUnit, eD2Skills eSkill, int3
 
       const short nClassSound = pSkillTxt->stsoundclass;
       if ((nOwnerGUID == -1 || pSkillTxt->ItemCastSound <= 0) && nClassSound > 0 && D2Common::Units::GetTypeInline(pUnit) == UNIT_PLAYER && D2Common::Units::GetClassIdInline(pUnit) == (uint8_t)pSkillTxt->charclass) {
-        if (pSkillTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[5]) {
+        if (pSkillTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gdwBitMasks[5]) {
           const uint32_t nHitClass = D2Common::Units::GetHitClassForPlayerOrMonster(pUnit);
           UNIT::UnitSnd::GetSkillStartSound(pUnit, nHitClass);
           const int32_t nDelay = UNIT::UnitSnd::GetSkillStartSound(pUnit, nHitClass) - 3;
@@ -1560,7 +1560,7 @@ uint32_t __fastcall ExecuteClientDoFunc(::UNIT * pUnit, eD2Skills eSkill, int32_
       }
 
       ::UNIT* pMissile;
-      if (pSkillTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) {
+      if (pSkillTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gdwBitMasks[1]) {
         pMissile = UNIT::Missile::CreateFromUnitWithOffset(pUnit, (eMissilesId)pSkillTxt->cltmissile[0], nOffsetX, nOffsetY, nTargetX, nTargetY, eSkill, nSkillLevel, 0);
       } else {
         pMissile = Skills::CreateMissile((eMissilesId)pSkillTxt->cltmissile[0], pUnit, eSkill, nSkillLevel, nOffsetX, nOffsetY, nTargetX, nTargetY);
@@ -1769,7 +1769,7 @@ void __fastcall ExecuteClientProgressWithAura(::UNIT * pUnit, ::UNIT * pUnit2, e
       pUnit->nInitSeed = nTargetX;
     }
     nProgressIndex--;
-    if (pSkillTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[7]) {
+    if (pSkillTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gdwBitMasks[7]) {
       nPrgStep = 0;
       if (nProgressIndex > 0) {
         int16_t* pnCltPrgFunc = pSkillTxt->cltprgfunc;
@@ -1788,7 +1788,7 @@ void __fastcall ExecuteClientProgressWithAura(::UNIT * pUnit, ::UNIT * pUnit2, e
     }
     if (pSkillTxt->cltprgfunc[nProgressIndex] >= 0 && pSkillTxt->cltprgfunc[nProgressIndex] < sgnDoSkill) {
       if (pSkillTxt->cltmissile[0] > 0) {
-        if (pSkillTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) {
+        if (pSkillTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gdwBitMasks[1]) {
           int32_t nMissileX;
           int32_t nMissileY;
           GetCooordinates(pUnit, &nMissileX, &nMissileY);
@@ -2183,7 +2183,7 @@ void __fastcall CreateMissileScatter(::UNIT * pUnit, D2SkillArgStrc * pSkillArg,
       pSkillArg->nY = D2_SeedRollLimited(&pUnit->sSeed, nDiameter) - nRadius + nSavedY;
       pSkillArg->nUnitX = pSkillArg->nX + nCount;
       pSkillArg->nUnitY = pSkillArg->nY + nOffsetY;
-      pSkillArg->fpFunction = SetMissileDirectionCallback;
+      pSkillArg->pfnModify = SetMissileDirectionCallback;
       pSkillArg->nFunctionParam = nQuadrantTmp << 4;
       UNIT::Missile::CreateMissile(pSkillArg);
       nRemaining--;

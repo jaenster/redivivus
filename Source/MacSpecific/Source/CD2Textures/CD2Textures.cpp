@@ -225,7 +225,7 @@ void CD2TEXTURES_ReleaseEntry(::CD2Textures * pThis, D2TextureNodeStrc * pNode) 
     if (!pNode) {
       return;
     }
-    if (!pNode->uHandle.hTexture) {
+    if (!pNode->texture.hTexture) {
       return;
     }
 
@@ -318,30 +318,30 @@ void CD2TEXTURES_SetEntryOwner(::CD2Textures * pThis, D2TextureNodeStrc * pNode,
 // Appends a node to a doubly-linked head/tail list (next +0x28, prev +0x2c).
 // Named from the Mac body: no Windows 1.14d twin (inlined there or Mac-only); description checked against this decompilation.
 // 1.14d mac: 002b14b4
-void CD2TEXTURES_ListAppend(::CD2Textures * pThis, D2TextureNodeStrc * * ppHead, D2TextureNodeStrc * * ppTail, D2TextureNodeStrc * pNode) {
+void CD2TEXTURES_ListAppend(::CD2Textures * pThis, D2TextureNodeStrc * * inListHead, D2TextureNodeStrc * * inListTail, D2TextureNodeStrc * inItem) {
     void* pvInstructionPtr;
-    if (!pNode) {
+    if (!inItem) {
       pvInstructionPtr = Fog::Src::ErrorManager::GetInstructionPointer();
       fp_fatal("Unrecoverable internal error %08x line %d", pvInstructionPtr, 0x36f);
     }
-    if (!ppHead) {
+    if (!inListHead) {
       pvInstructionPtr = Fog::Src::ErrorManager::GetInstructionPointer();
       fp_fatal("Unrecoverable internal error %08x line %d", pvInstructionPtr, 0x370);
     }
-    if (!ppTail) {
+    if (!inListTail) {
       pvInstructionPtr = Fog::Src::ErrorManager::GetInstructionPointer();
       fp_fatal("Unrecoverable internal error %08x line %d", pvInstructionPtr, 0x371);
     }
-    if (!*ppHead) {
-      *ppHead = pNode;
-      *ppTail = pNode;
-      pNode->pPrev = 0;
-      pNode->pNext = 0;
+    if (!*inListHead) {
+      *inListHead = inItem;
+      *inListTail = inItem;
+      inItem->pPrev = 0;
+      inItem->pNext = 0;
     } else {
-      (*ppTail)->pNext = pNode;
-      pNode->pPrev = *ppTail;
-      pNode->pNext = 0;
-      *ppTail = pNode;
+      (*inListTail)->pNext = inItem;
+      inItem->pPrev = *inListTail;
+      inItem->pNext = 0;
+      *inListTail = inItem;
     }
 }
 
@@ -372,45 +372,45 @@ void CD2TEXTURES_TouchEntry(::CD2Textures * pThis, int nTextureId) {
 // Takes entry index nIndex (stride 0x30 into the array at +0x44), unlinks it from a doubly linked list given by head/tail pointers (fields +0x28/+0x2c), clears its links and returns the entry.
 // Named from the Mac body: no Windows 1.14d twin (inlined there or Mac-only); description checked against this decompilation.
 // 1.14d mac: 002b1600
-D2TextureNodeStrc * CD2TEXTURES_ListRemove(::CD2Textures * pThis, D2TextureNodeStrc * * ppHead, D2TextureNodeStrc * * ppTail, int nIndex) {
+D2TextureNodeStrc * CD2TEXTURES_ListRemove(::CD2Textures * pThis, D2TextureNodeStrc * * inListHead, D2TextureNodeStrc * * inListTail, int nIndex) {
     void* pvInstructionPtr;
-    if (!ppHead) {
+    if (!inListHead) {
       pvInstructionPtr = Fog::Src::ErrorManager::GetInstructionPointer();
       fp_fatal("Unrecoverable internal error %08x line %d", pvInstructionPtr, 0x38d);
     }
-    if (!ppTail) {
+    if (!inListTail) {
       pvInstructionPtr = Fog::Src::ErrorManager::GetInstructionPointer();
       fp_fatal("Unrecoverable internal error %08x line %d", pvInstructionPtr, 0x38e);
     }
 
-    D2TextureNodeStrc* pEntry = 0;
-    if (!*ppHead) {
-      return pEntry;
+    D2TextureNodeStrc* removedItem = 0;
+    if (!*inListHead) {
+      return removedItem;
     }
 
     D2TextureNodeStrc* pNodeArray = pThis->pNodes;
-    pEntry = pNodeArray + nIndex;
-    if (!pEntry) {
+    removedItem = pNodeArray + nIndex;
+    if (!removedItem) {
       pvInstructionPtr = Fog::Src::ErrorManager::GetInstructionPointer();
       fp_fatal("Unrecoverable internal error %08x line %d", pvInstructionPtr, 0x394);
     }
 
     if (!pNodeArray[nIndex].pPrev) {
-      *ppHead = pNodeArray[nIndex].pNext;
+      *inListHead = pNodeArray[nIndex].pNext;
     } else {
       pNodeArray[nIndex].pPrev->pNext = pNodeArray[nIndex].pNext;
     }
 
     D2TextureNodeStrc* pPrevNode = pNodeArray[nIndex].pPrev;
     if (!pNodeArray[nIndex].pNext) {
-      *ppTail = pPrevNode;
+      *inListTail = pPrevNode;
     } else {
       pNodeArray[nIndex].pNext->pPrev = pPrevNode;
     }
 
     pNodeArray[nIndex].pNext = 0;
     pNodeArray[nIndex].pPrev = 0;
-    return pEntry;
+    return removedItem;
 }
 
 // 1.14d mac: 002b16de

@@ -1553,7 +1553,7 @@ void __stdcall FreeAct(ACT * pAct) {
 // 1.14d mac: 0016556c
 ROOM * __stdcall SpawnUnit(ACT * pAct, eD2LevelId eLevel, int32_t nSpawnTypeOrMode, int * pnSpawnX, int * pnSpawnY, uint32_t nUnitSize) {
     ROOM* pSpawnRoom;
-    ROOM* pFreeCoordRoom;
+    ROOM* pRoomTest;
     POINT ptSpawnCoord;
     int nLocalY;
     int nDrlgAct;
@@ -1571,8 +1571,8 @@ ROOM * __stdcall SpawnUnit(ACT * pAct, eD2LevelId eLevel, int32_t nSpawnTypeOrMo
           Drlg::Transform::CoordsRoomToWorld(&nDrlgAct, &nLocalY);
           ptSpawnCoord.x = nDrlgAct + 3;
           ptSpawnCoord.y = nLocalY + 3;
-          pFreeCoordRoom = Collision::GetFreeCoordinatesWithNeighboorRooms(pSpawnRoom, &ptSpawnCoord, nUnitSize, 0x1c09, 0);
-          if (!pFreeCoordRoom) {
+          pRoomTest = Collision::GetFreeCoordinatesWithNeighboorRooms(pSpawnRoom, &ptSpawnCoord, nUnitSize, 0x1c09, 0);
+          if (!pRoomTest) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x238);
             exit(-1);
           }

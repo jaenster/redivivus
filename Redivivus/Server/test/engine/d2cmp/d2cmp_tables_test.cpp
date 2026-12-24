@@ -205,18 +205,18 @@ TEST_CASE("d2cmp: the bit stream helpers advance by bits and round to bytes") {
     uint32_t aWords[8] = {};
     D2CodecBitStateStrc tState = {aWords, aWords, 0, 0};
     CelCmp::BitStreamAdvanceBits(&tState, 5);
-    CHECK(tState.pCurWord == aWords);
+    CHECK(tState.pdwCurr == aWords);
     CHECK(tState.nBitOffset == 5);
     // Byte offset rounds the bit offset up: 5 bits is the first byte after the word start.
     CHECK(CelCmp::BitStreamGetByteOffset(&tState) == (uint8_t *)aWords + 1);
     CelCmp::BitStreamAdvanceBits(&tState, 30);
-    CHECK(tState.pCurWord == aWords + 1);
+    CHECK(tState.pdwCurr == aWords + 1);
     CHECK(tState.nBitOffset == 3);
     CHECK(D2CMP::SRC::CelCmp::BitStreamGetBitPosition(&tState) == 35);
     D2CMP::SRC::CelCmp::BitStreamAlignToByte(&tState);
     CHECK(D2CMP::SRC::CelCmp::BitStreamGetBitPosition(&tState) == 40);
     CelCmp::BitStreamAdvanceBits(&tState, 24);
-    CHECK(tState.pCurWord == aWords + 2);
+    CHECK(tState.pdwCurr == aWords + 2);
     CHECK(tState.nBitOffset == 0);
     CHECK(CelCmp::BitStreamGetByteOffset(&tState) == (uint8_t *)(aWords + 2));
 }

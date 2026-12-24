@@ -415,7 +415,7 @@
           "EDX:4"
         ],
         [
-          "nVelocity",
+          "nVel",
           "Stack[0x4]:4"
         ],
         [
@@ -477,7 +477,7 @@
       "namespace": "D2Game::Monster::AI",
       "calledFunctions": [
         "SendNpcMessageOrHoverText",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendNpcInfo",
         "__security_check_cookie",
         "sprintf",

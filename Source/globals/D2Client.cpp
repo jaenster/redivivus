@@ -529,7 +529,7 @@ D2ClientLightPulseStrc gRoomLightPulse = {}; D2_GLOBAL_GUARD(gRoomLightPulse, "D
 
 uint32_t gnTradePlayerGoldAmount = 0; D2_GLOBAL_GUARD(gnTradePlayerGoldAmount, "D2Client::gnTradePlayerGoldAmount");
 uint32_t gnTradeAcceptedFlags = 0; D2_GLOBAL_GUARD(gnTradeAcceptedFlags, "D2Client::gnTradeAcceptedFlags");
-BOOL bReceivedQuestAvailabilityPacket = 0; D2_GLOBAL_GUARD(bReceivedQuestAvailabilityPacket, "D2Client::bReceivedQuestAvailabilityPacket");
+BOOL sgbInit = 0; D2_GLOBAL_GUARD(sgbInit, "D2Client::sgbInit");
 int gnNpcShopSecondActiveTab = 0; D2_GLOBAL_GUARD(gnNpcShopSecondActiveTab, "D2Client::gnNpcShopSecondActiveTab");
 
 } // namespace D2Client
@@ -1689,7 +1689,7 @@ namespace D2Client::GAME::Sound {
 // Initialized scalars
 // =============================================================================
 
-BOOL pAudioMixerInterface = 0; D2_GLOBAL_GUARD(pAudioMixerInterface, "D2Client::GAME::Sound::pAudioMixerInterface");
+BOOL sgfSoundChannelsActive = 0; D2_GLOBAL_GUARD(sgfSoundChannelsActive, "D2Client::GAME::Sound::sgfSoundChannelsActive");
 
 } // namespace D2Client::GAME::Sound
 

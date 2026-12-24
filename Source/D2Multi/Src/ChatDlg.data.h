@@ -34,7 +34,7 @@ extern int gnChatTabCompletionIndex;
 extern ::D2WinButton * gaChatUserListButtonArray[11];
 extern uint32_t gbChatOptionButtonState;
 extern D2LobbyControlsStrc gpLobbyForm0;
-extern D2BNetClientCallbacksStrc * pNetworkUnknown;
+extern D2BNetClientCallbacksStrc * gptComInt;
 extern uint32_t ghBannerAdProcess;
 extern char gszOogReplyCommandBuffer[256];
 extern uint32_t gdwGameJoinRequestTick;

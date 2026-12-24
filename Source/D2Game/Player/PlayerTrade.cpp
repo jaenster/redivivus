@@ -89,7 +89,7 @@ BOOL __fastcall OperateFuncOpenStash(D2ObjectOperateFnArg * pOperation) {
               }
 
               UNIT::SUnit::SetInteractInfo(pOperation->hPlayer, UNIT_OBJECT, nStashGUID);
-              pClient = UNIT::SUnit::UnitGetClient(pOperation->hPlayer, ".\\PLAYER\\PlrTrade.cpp", 0x65);
+              pClient = UNIT::SUnit::UnitGetClientDebug(pOperation->hPlayer, ".\\PLAYER\\PlrTrade.cpp", 0x65);
               GAME::SCmd::SendTradeRequest(pClient, 0x10);
               ITEMS::ItemMode::RebuildBookScrollSkillQuantities(pOperation->sArg.pGame, pOperation->hPlayer);
             }
@@ -860,7 +860,7 @@ static D2_FORCEINLINE int32_t CUBE_ApplyPercent(int32_t nValue, int32_t nPercent
               int nFileIndex = D2Common::ITEMS::Items::GetItemDataFileIndex(pInputItem);
               wFileIndex = (uint16_t)(nFileIndex + 1);
               nItemLevel = D2Common::ITEMS::Items::GetItemDataItemLevel(pInputItem);
-              if (nQuality == QUALITY_UNIQUE && !(pGame->fUniqueSpawn[nFileIndex >> 5] & Fog::BitBuffer::gadwBitMasks[nFileIndex & 0x1f])) {
+              if (nQuality == QUALITY_UNIQUE && !(pGame->fUniqueSpawn[nFileIndex >> 5] & Fog::BitBuffer::gdwBitMasks[nFileIndex & 0x1f])) {
                 nUniqueIndex = nFileIndex;
               }
             }
@@ -911,7 +911,7 @@ static D2_FORCEINLINE int32_t CUBE_ApplyPercent(int32_t nValue, int32_t nPercent
 
           apOutputItems[nOutput] = ITEMS::Items::Drop::CreateItemInstance(pGame, &sItemGenContext, 0);
           if (nUniqueIndex >= 0) {
-            pGame->fUniqueSpawn[nUniqueIndex >> 5] &= Fog::BitBuffer::gadwInvBitMasks[nUniqueIndex & 0x1f];
+            pGame->fUniqueSpawn[nUniqueIndex >> 5] &= Fog::BitBuffer::gdwInvBitMasks[nUniqueIndex & 0x1f];
           }
         }
       }
@@ -1017,7 +1017,7 @@ static D2_FORCEINLINE int32_t CUBE_ApplyPercent(int32_t nValue, int32_t nPercent
     }
 
     if (bHasOutput) {
-      sCubeRemoveAllCubeItems(pGame, UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0x54e), pUnit);
+      sCubeRemoveAllCubeItems(pGame, UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0x54e), pUnit);
       UNIT::SUnit::InitUpdateEventAttachEventSound(pUnit, UNITEVENTCALLBACK_TRAP, pUnit);
       for (int i = 0; i < (int)_countof(apOutputItems); ++i) {
         ::UNIT* pItem = apOutputItems[i];
@@ -1364,7 +1364,7 @@ void __fastcall SendRemoveItemDisplayPacket0x92(::SGAMEDATA * pGame, ::UNIT * pU
       nOtherGUID = UnitGetId(pOtherUnit);
     }
 
-    GAME::SCmd::SendCmdByteInt(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0x83b), 0x92, 0, nOtherGUID);
+    GAME::SCmd::SendCmdByteInt(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0x83b), 0x92, 0, nOtherGUID);
 }
 
 // 1.14d mac: 0020f986
@@ -1421,7 +1421,7 @@ void __fastcall SendEventMsg(::UNIT * pUnit, uint8_t nMessageType, char * szName
       sEventPacket.bPlayerName[0] = 0;
     }
 
-    SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0x8ce);
+    SCLIENT* pClient = UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0x8ce);
     GAME::SCmd::SendSystemMsg(pClient, &sEventPacket);
 }
 
@@ -1473,8 +1473,8 @@ void __fastcall CheckIfCanStartTradeWithPlayer(::SGAMEDATA * pGame, ::UNIT * pUn
       } else if (D2Common::DUNGEON::Dungeon::IsTownLevelId(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(D2Common::Units::UnitGetRoom(pUnit))) && D2Common::DUNGEON::Dungeon::IsTownLevelId(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(D2Common::Units::UnitGetRoom(pOtherUnit)))) {
         UNIT::SUnit::SetInteractInfo(pUnit, UNIT_PLAYER, !pOtherUnit ? -1 : UnitGetId(pOtherUnit));
         UNIT::SUnit::SetInteractInfo(pOtherUnit, UNIT_PLAYER, !pUnit ? -1 : UnitGetId(pUnit));
-        GAME::SCmd::SendTradeRequest(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0x947), 0);
-        GAME::SCmd::SendTradeRequest(UNIT::SUnit::UnitGetClient(pOtherUnit, ".\\PLAYER\\PlrTrade.cpp", 0x948), 1);
+        GAME::SCmd::SendTradeRequest(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0x947), 0);
+        GAME::SCmd::SendTradeRequest(UNIT::SUnit::UnitGetClientDebug(pOtherUnit, ".\\PLAYER\\PlrTrade.cpp", 0x948), 1);
         pDataSelf->dwTradeState = 1;
         pDataOther->dwTradeState = 2;
       } else {
@@ -1487,9 +1487,9 @@ void __fastcall CheckIfCanStartTradeWithPlayer(::SGAMEDATA * pGame, ::UNIT * pUn
 // @sourcefile .\PLAYER\PlrTrade.cpp
 // 1.14d mac: 00211b64
 void __thiscall TradeSendTradeCompleteToPlayers(::UNIT * pThis, ::UNIT * pUnit, D2UnitDataPlayerStrc * pData, D2UnitDataPlayerStrc * pDataOther) {
-    SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pThis, ".\\PLAYER\\PlrTrade.cpp", 0x976);
+    SCLIENT* pClient = UNIT::SUnit::UnitGetClientDebug(pThis, ".\\PLAYER\\PlrTrade.cpp", 0x976);
     GAME::SCmd::SendTradeRequest(pClient, 6);
-    pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0x977);
+    pClient = UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0x977);
     GAME::SCmd::SendTradeRequest(pClient, 6);
     pData->dwTradeState = 3;
     pDataOther->dwTradeState = 3;
@@ -1520,7 +1520,7 @@ static void __stdcall sSetStatsOnEar(BOOL bHardcore, ::UNIT * pUnit, ::UNIT * pO
 // @sourcefile .\PLAYER\PlrTrade.cpp
 // 1.14d mac: 00212e8f
 static uint8_t __stdcall sLoopsOverAllItemsAndPutInInventory(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pUnit2) {
-    const BOOL bHardcore = GAME::Clients::ClientTestFlag(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0x9bb), SAVE_FLAG_HARDCORE);
+    const BOOL bHardcore = GAME::Clients::ClientTestFlag(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0x9bb), SAVE_FLAG_HARDCORE);
     ::UNIT* pItemNode = D2Common::INVENTORY::Inventory::GetFirstItem(pUnit->pInventory);
     if (pItemNode) {
       do {
@@ -1534,14 +1534,14 @@ static uint8_t __stdcall sLoopsOverAllItemsAndPutInInventory(::SGAMEDATA * pGame
             D2Common::ITEMS::Items::SetItemDataPage(pClonedItem, INVPAGE_INVENTORY);
             const uint32_t nClonedItemGUID = UnitGetId(pClonedItem);
             if (!ITEMS::ItemMode::ItemToInventory(".\\PLAYER\\PlrTrade.cpp", 0x9cf, pGame, pUnit2, nClonedItemGUID, 0, 0, 1, 1, nullptr)) {
-              GAME::SCmd::SendTradeRequest(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0x9d1), 10);
-              GAME::SCmd::SendTradeRequest(UNIT::SUnit::UnitGetClient(pUnit2, ".\\PLAYER\\PlrTrade.cpp", 0x9d2), 9);
+              GAME::SCmd::SendTradeRequest(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0x9d1), 10);
+              GAME::SCmd::SendTradeRequest(UNIT::SUnit::UnitGetClientDebug(pUnit2, ".\\PLAYER\\PlrTrade.cpp", 0x9d2), 9);
               return 0;
             }
 
             if (ITEMS::ItemMode::HasSocketedItems(pItem, ".\\PLAYER\\PlrTrade.cpp", 0x9d5) && !ITEMS::ItemMode::ProcessCorpsePickup(pGame, pUnit2, pItem, pClonedItem, 1)) {
-              GAME::SCmd::SendTradeRequest(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0x9d9), 10);
-              GAME::SCmd::SendTradeRequest(UNIT::SUnit::UnitGetClient(pUnit2, ".\\PLAYER\\PlrTrade.cpp", 0x9da), 9);
+              GAME::SCmd::SendTradeRequest(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0x9d9), 10);
+              GAME::SCmd::SendTradeRequest(UNIT::SUnit::UnitGetClientDebug(pUnit2, ".\\PLAYER\\PlrTrade.cpp", 0x9da), 9);
               return 0;
             }
           }
@@ -1551,7 +1551,7 @@ static uint8_t __stdcall sLoopsOverAllItemsAndPutInInventory(::SGAMEDATA * pGame
       } while (pItemNode);
     }
 
-    SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0x9e4);
+    SCLIENT* pClient = UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0x9e4);
     pItemNode = D2Common::INVENTORY::Inventory::GetFirstItem(pUnit->pInventory);
     while (pItemNode) {
       ::UNIT* pNextNode = D2Common::INVENTORY::Inventory::GetNextItem(pItemNode);
@@ -1655,14 +1655,14 @@ void __fastcall TradeTransferItemToCursor(::SGAMEDATA * pGame, ::UNIT * pUnit, :
     D2TradeRecordStrc* pTradeCopyOther;
     BOOL bHasInteract = UNIT::SUnit::GetInteractInfo(pUnit, &eInteractType2, &nInteractGUID);
     if (bHasInteract && eInteractType2 != UNIT_PLAYER) {
-      pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xcdc);
+      pClient = UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xcdc);
       GAME::SCmd::SendTradeRequest(pClient, 0xc);
       return;
     }
 
     ::UNIT* pOtherUnit = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, nInteractGUID);
     if (!pOtherUnit) {
-      pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xce4);
+      pClient = UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xce4);
       GAME::SCmd::SendTradeRequest(pClient, 0xc);
       return;
     }
@@ -1689,18 +1689,18 @@ void __fastcall TradeTransferItemToCursor(::SGAMEDATA * pGame, ::UNIT * pUnit, :
     dwTick = GetTickCount();
     pTradeRecord->dwAcceptLockEndTick = dwTick + 10000;
     pTradeCopyOther->dwAcceptLockEndTick = dwTick + 10000;
-    pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xcf9);
+    pClient = UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xcf9);
     GAME::SCmd::SendTradeRequest(pClient, 0xe);
-    pClient = UNIT::SUnit::UnitGetClient(pOtherUnit, ".\\PLAYER\\PlrTrade.cpp", 0xcfa);
+    pClient = UNIT::SUnit::UnitGetClientDebug(pOtherUnit, ".\\PLAYER\\PlrTrade.cpp", 0xcfa);
     GAME::SCmd::SendTradeRequest(pClient, 0xe);
     if (!(pDataSelf->dwTradeState == 4 || pOtherPlayerData->dwTradeState == 4)) {
       return;
     }
 
-    GAME::SCmd::SendTradeGold(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xcff), 0, '\0');
-    GAME::SCmd::SendTradeGold(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xd00), 0, '\x01');
-    GAME::SCmd::SendTradeGold(UNIT::SUnit::UnitGetClient(pOtherUnit, ".\\PLAYER\\PlrTrade.cpp", 0xd01), 0, '\0');
-    GAME::SCmd::SendTradeGold(UNIT::SUnit::UnitGetClient(pOtherUnit, ".\\PLAYER\\PlrTrade.cpp", 0xd02), 0, '\x01');
+    GAME::SCmd::SendTradeGold(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xcff), 0, '\0');
+    GAME::SCmd::SendTradeGold(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xd00), 0, '\x01');
+    GAME::SCmd::SendTradeGold(UNIT::SUnit::UnitGetClientDebug(pOtherUnit, ".\\PLAYER\\PlrTrade.cpp", 0xd01), 0, '\0');
+    GAME::SCmd::SendTradeGold(UNIT::SUnit::UnitGetClientDebug(pOtherUnit, ".\\PLAYER\\PlrTrade.cpp", 0xd02), 0, '\x01');
     TradeSendTradeCompleteToPlayers(pUnit, pOtherUnit, pDataSelf, pOtherPlayerData);
     return;
 }
@@ -1806,9 +1806,9 @@ uint32_t __fastcall PlrTradeCheckAndInitiateTrade(::SGAMEDATA * pGame, ::UNIT * 
         pOtherData->dwTradeState = 7;
         GAME::Event::SetEvent(pGame, pUnit, 0xd, pGame->dwGameFrame + 1, 0, 0);
         GAME::Event::SetEvent(pGame, pOtherUnit, 0xd, pGame->dwGameFrame + 1, 0, 0);
-        pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xd6e);
+        pClient = UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xd6e);
         GAME::SCmd::SendTradeRequest(pClient, 6);
-        pClient = UNIT::SUnit::UnitGetClient(pOtherUnit, ".\\PLAYER\\PlrTrade.cpp", 0xd6f);
+        pClient = UNIT::SUnit::UnitGetClientDebug(pOtherUnit, ".\\PLAYER\\PlrTrade.cpp", 0xd6f);
         GAME::SCmd::SendTradeRequest(pClient, 6);
         return bTradeAllowed;
       }
@@ -1865,7 +1865,7 @@ void __fastcall RemoveTradeItemMabye(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32
       return;
     }
 
-    GAME::SCmd::SendCmdByteInt(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0x84f), 0x92, 0, D2Common::Units::GetGUIDInline(pUnit));
+    GAME::SCmd::SendCmdByteInt(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0x84f), 0x92, 0, D2Common::Units::GetGUIDInline(pUnit));
     UNIT::SUnit::IterateAllUnits(pGame, (fpSUnitIterateCallback)SendRemoveItemDisplayPacket0x92, pUnit);
     ::UNIT* pNext;
     for (::UNIT* pNode = D2Common::INVENTORY::Inventory::GetFirstItem(pUnit->pInventory); pNode; pNode = pNext) {
@@ -1913,9 +1913,9 @@ void __fastcall PlrTradeCancelTradeAndCleanup(::SGAMEDATA * pGame, ::UNIT * pUni
     pPlayerData2->dwTradeState = 9;
     ITEMS::ItemMode::RebuildBookScrollSkillQuantities(pGame, pUnit);
     ITEMS::ItemMode::RebuildBookScrollSkillQuantities(pGame, pUnit2);
-    SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0x969);
+    SCLIENT* pClient = UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0x969);
     GAME::SCmd::SendTradeRequest(pClient, 0xc);
-    SCLIENT* pClient2 = UNIT::SUnit::UnitGetClient(pUnit2, ".\\PLAYER\\PlrTrade.cpp", 0x96a);
+    SCLIENT* pClient2 = UNIT::SUnit::UnitGetClientDebug(pUnit2, ".\\PLAYER\\PlrTrade.cpp", 0x96a);
     GAME::SCmd::SendTradeRequest(pClient2, 0xc);
     GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_REFRESHVENDOR, 0);
     GAME::Event::RemoveUnitTimersByType(pGame, pUnit2, UNITEVENTCALLBACK_REFRESHVENDOR, 0);
@@ -1942,13 +1942,13 @@ static void __stdcall sPlrTradeResetTradeState(D2UnitDataPlayerStrc * pPlayerDat
     pPlayerData2->hTrade->nGoldOffered = 0;
     RemoveTradeItemMabye(pGame, pUnit2, 1);
     RemoveTradeItemMabye(pGame, pUnit, 1);
-    GAME::SCmd::SendTradeGold(UNIT::SUnit::UnitGetClient(pUnit2, ".\\PLAYER\\PlrTrade.cpp", 0x991), 0, '\0');
-    GAME::SCmd::SendTradeGold(UNIT::SUnit::UnitGetClient(pUnit2, ".\\PLAYER\\PlrTrade.cpp", 0x992), 0, '\x01');
-    GAME::SCmd::SendTradeGold(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0x993), 0, '\0');
-    GAME::SCmd::SendTradeGold(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0x994), 0, '\x01');
-    SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pUnit2, ".\\PLAYER\\PlrTrade.cpp", 0x995);
+    GAME::SCmd::SendTradeGold(UNIT::SUnit::UnitGetClientDebug(pUnit2, ".\\PLAYER\\PlrTrade.cpp", 0x991), 0, '\0');
+    GAME::SCmd::SendTradeGold(UNIT::SUnit::UnitGetClientDebug(pUnit2, ".\\PLAYER\\PlrTrade.cpp", 0x992), 0, '\x01');
+    GAME::SCmd::SendTradeGold(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0x993), 0, '\0');
+    GAME::SCmd::SendTradeGold(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0x994), 0, '\x01');
+    SCLIENT* pClient = UNIT::SUnit::UnitGetClientDebug(pUnit2, ".\\PLAYER\\PlrTrade.cpp", 0x995);
     GAME::SCmd::SendTradeRequest(pClient, 6);
-    pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0x996);
+    pClient = UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0x996);
     GAME::SCmd::SendTradeRequest(pClient, 6);
     pPlayerData1->dwTradeState = 5;
     pPlayerData2->dwTradeState = 5;
@@ -1971,8 +1971,8 @@ static void __stdcall sPlrTradeExecuteTrade(::SGAMEDATA * pGame, ::UNIT * pUnit,
 
         if ((uint32_t)(D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_GOLD, 0) + pTradeRecord->nGoldOffered) > (uint32_t)D2Common::Units::GetInventoryGoldLimit(pUnit)) {
           sPlrTradeResetTradeState(pPlayerData1, pPlayerData2, pUnit2, pGame, pUnit);
-          GAME::SCmd::SendTradeRequest(UNIT::SUnit::UnitGetClient(pUnit2, ".\\PLAYER\\PlrTrade.cpp", 0xa2d), 10);
-          GAME::SCmd::SendTradeRequest(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xa2e), 9);
+          GAME::SCmd::SendTradeRequest(UNIT::SUnit::UnitGetClientDebug(pUnit2, ".\\PLAYER\\PlrTrade.cpp", 0xa2d), 10);
+          GAME::SCmd::SendTradeRequest(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xa2e), 9);
           return;
         }
       }
@@ -1988,8 +1988,8 @@ static void __stdcall sPlrTradeExecuteTrade(::SGAMEDATA * pGame, ::UNIT * pUnit,
 
         if ((uint32_t)(D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit2, STATS_GOLD, 0) + pTradeRecord->nGoldOffered) > (uint32_t)D2Common::Units::GetInventoryGoldLimit(pUnit2)) {
           sPlrTradeResetTradeState(pPlayerData1, pPlayerData2, pUnit2, pGame, pUnit);
-          GAME::SCmd::SendTradeRequest(UNIT::SUnit::UnitGetClient(pUnit2, ".\\PLAYER\\PlrTrade.cpp", 0xa41), 9);
-          GAME::SCmd::SendTradeRequest(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xa42), 10);
+          GAME::SCmd::SendTradeRequest(UNIT::SUnit::UnitGetClientDebug(pUnit2, ".\\PLAYER\\PlrTrade.cpp", 0xa41), 9);
+          GAME::SCmd::SendTradeRequest(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xa42), 10);
           return;
         }
       }
@@ -2000,11 +2000,11 @@ static void __stdcall sPlrTradeExecuteTrade(::SGAMEDATA * pGame, ::UNIT * pUnit,
       pPlayerData1->hTrade->nGoldOffered = 0;
       pPlayerData2->hTrade->nGoldOffered = 0;
       if (bInventoryFull) {
-        GAME::SCmd::SendTradeRequest(UNIT::SUnit::UnitGetClient(pUnit2, ".\\PLAYER\\PlrTrade.cpp", 0xa51), 9);
-        GAME::SCmd::SendTradeRequest(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xa52), 10);
+        GAME::SCmd::SendTradeRequest(UNIT::SUnit::UnitGetClientDebug(pUnit2, ".\\PLAYER\\PlrTrade.cpp", 0xa51), 9);
+        GAME::SCmd::SendTradeRequest(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xa52), 10);
       } else {
-        GAME::SCmd::SendTradeRequest(UNIT::SUnit::UnitGetClient(pUnit2, ".\\PLAYER\\PlrTrade.cpp", 0xa56), 10);
-        GAME::SCmd::SendTradeRequest(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xa57), 9);
+        GAME::SCmd::SendTradeRequest(UNIT::SUnit::UnitGetClientDebug(pUnit2, ".\\PLAYER\\PlrTrade.cpp", 0xa56), 10);
+        GAME::SCmd::SendTradeRequest(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xa57), 9);
       }
 
       sPlrTradeResetTradeState(pPlayerData1, pPlayerData2, pUnit2, pGame, pUnit);
@@ -2057,8 +2057,8 @@ static void __stdcall sPlrTradeExecuteTrade(::SGAMEDATA * pGame, ::UNIT * pUnit,
       PlrTradeFreeTradeCopyInventory(pGame, pUnit);
       ITEMS::ItemMode::RebuildBookScrollSkillQuantities(pGame, pUnit2);
       ITEMS::ItemMode::RebuildBookScrollSkillQuantities(pGame, pUnit);
-      GAME::SCmd::SendTradeRequest(UNIT::SUnit::UnitGetClient(pUnit2, ".\\PLAYER\\PlrTrade.cpp", 0xa9c), 0xd);
-      GAME::SCmd::SendTradeRequest(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xa9d), 0xd);
+      GAME::SCmd::SendTradeRequest(UNIT::SUnit::UnitGetClientDebug(pUnit2, ".\\PLAYER\\PlrTrade.cpp", 0xa9c), 0xd);
+      GAME::SCmd::SendTradeRequest(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xa9d), 0xd);
       return;
     }
 
@@ -2094,7 +2094,7 @@ eD2ServerIncomingStatus __fastcall ClickButton(::SGAMEDATA * pGame, ::UNIT * pUn
       }
 
       if (eInteractType != UNIT_PLAYER) {
-        GAME::SCmd::SendTradeRequest(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xb31), 0xd);
+        GAME::SCmd::SendTradeRequest(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xb31), 0xd);
         return SERVERSTATUS_BAD_PARAMS;
       }
 
@@ -2146,29 +2146,29 @@ eD2ServerIncomingStatus __fastcall ClickButton(::SGAMEDATA * pGame, ::UNIT * pUn
 
             TradeSendTradeCompleteToPlayers(pUnit, pTradePartner, pPlayerData, pPartnerData);
             if (!sInitCopyInventoryForTrade(pGame, pUnit)) {
-              GAME::SCmd::SendTradeRequest(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xb65), 0xc);
-              GAME::SCmd::SendTradeRequest(UNIT::SUnit::UnitGetClient(pTradePartner, ".\\PLAYER\\PlrTrade.cpp", 0xb66), 0xc);
+              GAME::SCmd::SendTradeRequest(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xb65), 0xc);
+              GAME::SCmd::SendTradeRequest(UNIT::SUnit::UnitGetClientDebug(pTradePartner, ".\\PLAYER\\PlrTrade.cpp", 0xb66), 0xc);
               return SERVERSTATUS_OK;
             }
 
             if (!sInitCopyInventoryForTrade(pGame, pTradePartner)) {
               PlrTradeFreeTradeCopyInventory(pGame, pUnit);
-              GAME::SCmd::SendTradeRequest(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xb6d), 0xc);
-              GAME::SCmd::SendTradeRequest(UNIT::SUnit::UnitGetClient(pTradePartner, ".\\PLAYER\\PlrTrade.cpp", 0xb6e), 0xc);
+              GAME::SCmd::SendTradeRequest(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xb6d), 0xc);
+              GAME::SCmd::SendTradeRequest(UNIT::SUnit::UnitGetClientDebug(pTradePartner, ".\\PLAYER\\PlrTrade.cpp", 0xb6e), 0xc);
               return SERVERSTATUS_OK;
             }
 
             D2SCmdTradeNameStrc sPacket;
             sPacket.nPacketId = 0x78;
-            memcpy(sPacket.szName, GAME::Clients::GetCharName(UNIT::SUnit::UnitGetClient(pTradePartner, ".\\PLAYER\\PlrTrade.cpp", 0xb76)), sizeof(sPacket.szName));
+            memcpy(sPacket.szName, GAME::Clients::GetCharName(UNIT::SUnit::UnitGetClientDebug(pTradePartner, ".\\PLAYER\\PlrTrade.cpp", 0xb76)), sizeof(sPacket.szName));
             sPacket.szName[15] = '\0';
             sPacket.nUnitGUID = UnitGetId(pTradePartner);
-            GAME::SCmd::SendTradeName(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xb79), &sPacket);
+            GAME::SCmd::SendTradeName(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xb79), &sPacket);
 
-            memcpy(sPacket.szName, GAME::Clients::GetCharName(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xb7a)), sizeof(sPacket.szName));
+            memcpy(sPacket.szName, GAME::Clients::GetCharName(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xb7a)), sizeof(sPacket.szName));
             sPacket.szName[15] = '\0';
             sPacket.nUnitGUID = UnitGetId(pUnit);
-            GAME::SCmd::SendTradeName(UNIT::SUnit::UnitGetClient(pTradePartner, ".\\PLAYER\\PlrTrade.cpp", 0xb7d), &sPacket);
+            GAME::SCmd::SendTradeName(UNIT::SUnit::UnitGetClientDebug(pTradePartner, ".\\PLAYER\\PlrTrade.cpp", 0xb7d), &sPacket);
             break;
           }
           case 8: {
@@ -2185,8 +2185,8 @@ eD2ServerIncomingStatus __fastcall ClickButton(::SGAMEDATA * pGame, ::UNIT * pUn
 
               if (pPlayerData->hTrade) {
                 pPlayerData->hTrade->nGoldOffered = nGoldAmount;
-                GAME::SCmd::SendTradeGold(UNIT::SUnit::UnitGetClient(pTradePartner, ".\\PLAYER\\PlrTrade.cpp", 0xbc3), nGoldAmount, 0);
-                GAME::SCmd::SendTradeGold(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xbc4), nGoldAmount, 1);
+                GAME::SCmd::SendTradeGold(UNIT::SUnit::UnitGetClientDebug(pTradePartner, ".\\PLAYER\\PlrTrade.cpp", 0xbc3), nGoldAmount, 0);
+                GAME::SCmd::SendTradeGold(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xbc4), nGoldAmount, 1);
               }
             }
             break;
@@ -2199,16 +2199,16 @@ eD2ServerIncomingStatus __fastcall ClickButton(::SGAMEDATA * pGame, ::UNIT * pUn
               }
 
               if (pPlayerData->dwTradeState != 3) {
-                GAME::SCmd::SendTradeRequest(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xbd2), 6);
+                GAME::SCmd::SendTradeRequest(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xbd2), 6);
                 return SERVERSTATUS_OK;
               }
 
               if (D2Common::INVENTORY::Inventory::INVENTORYGetHandItem(pUnit->pInventory)) {
-                GAME::SCmd::SendTradeRequest(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xbd7), 6);
+                GAME::SCmd::SendTradeRequest(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xbd7), 6);
                 return SERVERSTATUS_OK;
               }
 
-              GAME::SCmd::SendTradeRequest(UNIT::SUnit::UnitGetClient(pTradePartner, ".\\PLAYER\\PlrTrade.cpp", 0xbdc), 5);
+              GAME::SCmd::SendTradeRequest(UNIT::SUnit::UnitGetClientDebug(pTradePartner, ".\\PLAYER\\PlrTrade.cpp", 0xbdc), 5);
               if (pPlayerData->dwTradeState != 3) {
                 return SERVERSTATUS_OK;
               }
@@ -2223,7 +2223,7 @@ eD2ServerIncomingStatus __fastcall ClickButton(::SGAMEDATA * pGame, ::UNIT * pUn
               pPartnerData->nAcceptTradeTick = dwTick;
               pPlayerData->nAcceptTradeTick = dwTick;
             } else {
-              GAME::SCmd::SendTradeRequest(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xbee), 6);
+              GAME::SCmd::SendTradeRequest(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xbee), 6);
             }
             break;
           }
@@ -2234,8 +2234,8 @@ eD2ServerIncomingStatus __fastcall ClickButton(::SGAMEDATA * pGame, ::UNIT * pUn
             if (pPartnerData->dwTradeState == 4) {
               pPartnerData->dwTradeState = 3;
             }
-            GAME::SCmd::SendTradeRequest(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xbfd), 6);
-            GAME::SCmd::SendTradeRequest(UNIT::SUnit::UnitGetClient(pTradePartner, ".\\PLAYER\\PlrTrade.cpp", 0xbfe), 6);
+            GAME::SCmd::SendTradeRequest(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xbfd), 6);
+            GAME::SCmd::SendTradeRequest(UNIT::SUnit::UnitGetClientDebug(pTradePartner, ".\\PLAYER\\PlrTrade.cpp", 0xbfe), 6);
             break;
           }
           default:
@@ -2243,13 +2243,13 @@ eD2ServerIncomingStatus __fastcall ClickButton(::SGAMEDATA * pGame, ::UNIT * pUn
         }
       } else {
         if (!UNIT::HasPendingInventoryUpdates(pGame, pUnit)) {
-          GAME::SCmd::SendTradeRequest(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xc06), 0xc);
+          GAME::SCmd::SendTradeRequest(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xc06), 0xc);
         }
       }
       return SERVERSTATUS_OK;
     }
 
-    GAME::SCmd::SendTradeRequest(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xc0c), 0xc);
+    GAME::SCmd::SendTradeRequest(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xc0c), 0xc);
     return SERVERSTATUS_OK;
 }
 
@@ -2293,7 +2293,7 @@ void __fastcall PlrTradeAbortTrade(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     RemoveTradeItemMabye(pGame, pTradePartner, 1);
     PlrTradeFreeTradeCopyInventory(pGame, pUnit);
     PlrTradeFreeTradeCopyInventory(pGame, pTradePartner);
-    SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pTradePartner, ".\\PLAYER\\PlrTrade.cpp", 0xc2f);
+    SCLIENT* pClient = UNIT::SUnit::UnitGetClientDebug(pTradePartner, ".\\PLAYER\\PlrTrade.cpp", 0xc2f);
     GAME::SCmd::SendTradeRequest(pClient, 0xc);
     UNIT::SUnit::ClearInteractInfo(pTradePartner);
     pPlayerData2 = D2Common::Units::UnitGetPlayerInfo(pTradePartner);
@@ -2314,13 +2314,13 @@ void __fastcall PlrTradeAddItemToTrade(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UN
     UNIT_TYPE eInteractType;
     uint32_t nInteractGUID;
     if (UNIT::SUnit::GetInteractInfo(pUnit, &eInteractType, &nInteractGUID) && eInteractType != UNIT_PLAYER) {
-      GAME::SCmd::SendTradeRequest(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xc99), 0xc);
+      GAME::SCmd::SendTradeRequest(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xc99), 0xc);
       return;
     }
 
     ::UNIT* pTradePartner = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, nInteractGUID);
     if (!pTradePartner) {
-      GAME::SCmd::SendTradeRequest(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xca1), 0xc);
+      GAME::SCmd::SendTradeRequest(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xca1), 0xc);
       return;
     }
 
@@ -2347,10 +2347,10 @@ void __fastcall PlrTradeAddItemToTrade(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UN
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     D2UnitDataPlayerStrc* pPartnerData = D2Common::Units::UnitGetPlayerInfo(pTradePartner);
     if (pPlayerData->dwTradeState == 4 || pPartnerData->dwTradeState == 4) {
-      GAME::SCmd::SendTradeGold(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xcc7), 0, '\0');
-      GAME::SCmd::SendTradeGold(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xcc8), 0, '\x01');
-      GAME::SCmd::SendTradeGold(UNIT::SUnit::UnitGetClient(pTradePartner, ".\\PLAYER\\PlrTrade.cpp", 0xcc9), 0, '\0');
-      GAME::SCmd::SendTradeGold(UNIT::SUnit::UnitGetClient(pTradePartner, ".\\PLAYER\\PlrTrade.cpp", 0xcca), 0, '\x01');
+      GAME::SCmd::SendTradeGold(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xcc7), 0, '\0');
+      GAME::SCmd::SendTradeGold(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xcc8), 0, '\x01');
+      GAME::SCmd::SendTradeGold(UNIT::SUnit::UnitGetClientDebug(pTradePartner, ".\\PLAYER\\PlrTrade.cpp", 0xcc9), 0, '\0');
+      GAME::SCmd::SendTradeGold(UNIT::SUnit::UnitGetClientDebug(pTradePartner, ".\\PLAYER\\PlrTrade.cpp", 0xcca), 0, '\x01');
       TradeSendTradeCompleteToPlayers(pUnit, pTradePartner, pPlayerData, pPartnerData);
     }
 }
@@ -2437,7 +2437,7 @@ void __fastcall PlrTradeProcessTradeStateTick(::SGAMEDATA * pGame, ::UNIT * pUni
           }
 
           pTradeRecord->dwAcceptLockEndTick = 0;
-          GAME::SCmd::SendTradeRequest(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xe95), 0xf);
+          GAME::SCmd::SendTradeRequest(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xe95), 0xf);
           return;
         }
 

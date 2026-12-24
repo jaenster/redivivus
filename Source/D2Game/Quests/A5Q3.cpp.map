@@ -164,7 +164,7 @@
       "namespace": "D2Game::Quests::QUESTS::A5Q3",
       "calledFunctions": [
         "SendQuestStatePacket",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendQuestState"
       ],
       "usedTypes": [
@@ -429,7 +429,7 @@
         "SendNpcGossipPacket",
         "HasQuestItem",
         "ItemRewardItemInInventory",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendQuestState",
         "GetQuestState",
         "SetQuestState",

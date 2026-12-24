@@ -55,14 +55,14 @@ namespace D2Direct3D::d3dFloorCache {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Direct3D)
-int __fastcall Init(struct D3DFloorCacheStrc * pCache, int nBaseMemoryUsed, int nAvailableMemory, uint32_t dwTextureSize);
+int __fastcall Init(struct D3DFloorCacheStrc * tCache, int nBaseMemoryUsed, int nAvailableMemory, uint32_t dwTextureSize);
 void __fastcall SetPalette(struct D3DFloorCacheStrc * pCache, void * pPalette);
 struct D3DFloorCacheNodeStrc * __fastcall RemoveNodeByIndex(struct D3DFloorCacheStrc * pCache, int nIndex);
 // Moves the floor-cache node for the 1-based nIndex to the most-recently-used end: returns at once if
 // fewer than 2 nodes are in use, otherwise RemoveNodeByIndex(nIndex-1) then
 // InsertNodeAtTail. Halts on line 199 (nIndex 0), 200 (nIndex > nMaxNodes) or 0xc9 (negative).
 // Provenance: 1.14d asm 006bb2d0; Direct3D twin of PromoteNodeToMRU (0050f670).
-void __fastcall PromoteNodeToMRU(struct D3DFloorCacheStrc * pCache, int nIndex);
+void __fastcall PromoteNodeToMRU(struct D3DFloorCacheStrc * tCache, int nIndex);
 // Evicts the least-recently-used node of a D3D floor-texture cache: unlinks the head of the used list, clears its tile's sCacheIndex, appends it to the free list. D3D twin of EvictLRU (0050f6d0) without the null-tile halt.
 // Provenance: 1.14d asm 006bb330..006bb38a; no references (EnsureAvailableNode inlines the same body).
 void __fastcall EvictLRU(struct D3DFloorCacheStrc * pCache);
@@ -73,7 +73,7 @@ void __fastcall EvictLRU(struct D3DFloorCacheStrc * pCache);
 // halt.
 void __fastcall InvalidateByIndex(struct D3DFloorCacheStrc * pCache, int nTileIndex);
 // @sourcefile .\Src\d3dFloorCache.cpp
-void __fastcall Free(struct D3DFloorCacheStrc * pCache, BOOL bInvalidateAll);
+void __fastcall Free(struct D3DFloorCacheStrc * tCache, BOOL bInvalidateAll);
 int32_t __fastcall EnsureAvailableNode(struct D3DFloorCacheStrc * pCache);
 void __stdcall CreateSystemMemoryTexturesForTiles();
 void __stdcall FreeSystemMemoryTexturesForTiles();

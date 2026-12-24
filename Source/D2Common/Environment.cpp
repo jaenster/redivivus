@@ -144,9 +144,9 @@ static void sDrlgEnvUpdateLightIntensity(D2DrlgEnvironmentStrc * pDrlgEnvironmen
       if (eLevel == LEVEL_ArreatSummit) {
         pDrlgEnvironment->nGlobalLightIntensity = 200;
       } else {
-        const double fAngle = (double)pDrlgEnvironment->nTicks / (double)pDrlgEnvironment->nTimeRate / 180.0 * 3.1415927410125732;
+        const double fAngle = (double)pDrlgEnvironment->nTicks / (double)pDrlgEnvironment->nCycleTime / 180.0 * 3.1415927410125732;
         // codegen-chosen: one store of the sine for both halves of the cycle
-        pDrlgEnvironment->fSin = (float)(pDrlgEnvironment->nTicks < pDrlgEnvironment->nTimeRate * 0xb4
+        pDrlgEnvironment->fSin = (float)(pDrlgEnvironment->nTicks < pDrlgEnvironment->nCycleTime * 0xb4
             ? (pDrlgEnvironment->fCos = (float)-cos(fAngle), sin(fAngle))
             : (pDrlgEnvironment->fCos = (float)-cos(fAngle), sin(fAngle) * 0.5));
 
@@ -189,7 +189,7 @@ static void __stdcall sDrlgEnvUpdateLightColor(int32_t nActNo, D2DrlgEnvironment
       pDataNext = aENVIRONMENTDATA2 + nNextTimeIndex;
     }
 
-    const int nRate = pDrlgEnvironment->nTimeRate;
+    const int nRate = pDrlgEnvironment->nCycleTime;
     const int nStartTick = pDataCurrent->nLenght * nRate;
     const double fBlendFactor = static_cast<double>(pDrlgEnvironment->nTicks - nStartTick) / (pDataNext->nLenght * nRate - nStartTick);
     const uint8_t* pCurrent = reinterpret_cast<const uint8_t*>(&pDataCurrent->nLightColorRGB);
@@ -208,13 +208,13 @@ static void sDrlgEnvInitEnvironmentCycle(D2DrlgEnvironmentStrc * pDrlgEnvironmen
     if (!pDrlgEnvironment->bEclipse) {
       pEnvData = &((D2DrlgActEnvironmentData*)aENVIRONMENTDATA1)[pDrlgEnvironment->nTimeIndex];
       pDrlgEnvironment->nEnvironmentData = pEnvData->nEnvData;
-      pDrlgEnvironment->nTicks = pDrlgEnvironment->nTimeRate * pEnvData->nLenght;
+      pDrlgEnvironment->nTicks = pDrlgEnvironment->nCycleTime * pEnvData->nLenght;
       return;
     }
 
     pEnvData = &aENVIRONMENTDATA2[pDrlgEnvironment->nTimeIndex];
     pDrlgEnvironment->nEnvironmentData = pEnvData->nEnvData;
-    pDrlgEnvironment->nTicks = pDrlgEnvironment->nTimeRate * pEnvData->nLenght;
+    pDrlgEnvironment->nTicks = pDrlgEnvironment->nCycleTime * pEnvData->nLenght;
 }
 
 // 1.14d mac: 001668d2
@@ -222,14 +222,14 @@ D2DrlgEnvironmentStrc * __fastcall DrlgEnvAllocEnvironment(D2PoolManagerStrc * p
     D2DrlgEnvironmentStrc* pEnv = D2_NEW_POOL_AT(pMemory, D2DrlgEnvironmentStrc, ".\\ENVIRONMENT\\Env.cpp", 0x12a);
     memset(pEnv, 0, sizeof(D2DrlgEnvironmentStrc));
     pEnv->nTimeIndex = 2;
-    pEnv->nTimeRate = gnTimeRates[pEnv->nTimeRateIndex];
+    pEnv->nCycleTime = gnTimeRates[pEnv->nTimeRateIndex];
     D2DrlgActEnvironmentData* pDataTable = (D2DrlgActEnvironmentData*)(aENVIRONMENTDATA1 + 6);
     if (pEnv->bEclipse) {
       pDataTable = aENVIRONMENTDATA2 + 2;
     }
 
     pEnv->nEnvironmentData = pDataTable->nEnvData;
-    pEnv->nTicks = pEnv->nTimeRate * pDataTable->nLenght;
+    pEnv->nTicks = pEnv->nCycleTime * pDataTable->nLenght;
     sDrlgEnvUpdateLightIntensity(pEnv, LEVEL_ID_NONE, 0);
     sDrlgEnvUpdateLightColor(0, pEnv);
     pEnv->nUnused = 0;
@@ -261,7 +261,7 @@ static D2DrlgEnvironmentStrc * sDrlgEnvUpdateEnvironmentCycle(D2DrlgEnvironmentS
       }
     }
 
-    int nTimeRate = pEnvironment->nTimeRate;
+    int nTimeRate = pEnvironment->nCycleTime;
     if (pEnvironment->nTicks >= nTimeRate * 0x168) {
       pEnvironment->nTicks = 0;
     }
@@ -340,9 +340,9 @@ BOOL __stdcall DrlgEnvUpdateCycleIndex(ACT * pDrlgAct, int32_t nActNo) {
     int nOldTimeIndex = pEnv->nTimeIndex;
     int nOldEnvData = pEnv->nEnvironmentData;
     sDrlgEnvUpdateEnvironmentCycle(pEnv, nActNo);
-    if (pEnv->nTimeRate) {
+    if (pEnv->nCycleTime) {
       int bEclipse;
-      nTimeRate = pEnv->nTicks / pEnv->nTimeRate;
+      nTimeRate = pEnv->nTicks / pEnv->nCycleTime;
       bEclipse = nTimeRate - pEnv->nLastBaseTime;
       if (bEclipse < 0) {
         bEclipse = -bEclipse;
@@ -390,8 +390,8 @@ int32_t __stdcall DrlgEnvGetPeriodOfDayFromAct(ACT * pDrlgAct, int32_t * pBaseTi
       return 0;
     }
     if (pBaseTime) {
-      if (pEnv->nTimeRate) {
-        *pBaseTime = pEnv->nTicks / pEnv->nTimeRate;
+      if (pEnv->nCycleTime) {
+        *pBaseTime = pEnv->nTicks / pEnv->nCycleTime;
       } else {
         *pBaseTime = 0;
       }
@@ -423,7 +423,7 @@ void __stdcall DrlgEnvNextEnvCycle(ACT * pDrlgAct, ROOM * pRoom) {
     }
 
     pEnv->nEnvironmentData = pEnvData->nEnvData;
-    pEnv->nTicks = pEnv->nTimeRate * pEnvData->nLenght;
+    pEnv->nTicks = pEnv->nCycleTime * pEnvData->nLenght;
     eD2LevelId nDrlgAct = (eD2LevelId)0x0;
     if (pRoom) {
       nDrlgAct = DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
@@ -457,7 +457,7 @@ void __stdcall DrlgEnvInitEnvironment(ACT * pDrlgAct, ROOM * pRoom, int32_t nInd
     if (nIndex < 0) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x210);
       exit(-1);
-    } else if (nIndex >= 6) {
+    } else if (nIndex >= NUM_CYCLES) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x211);
       exit(-1);
     } else {
@@ -465,7 +465,7 @@ void __stdcall DrlgEnvInitEnvironment(ACT * pDrlgAct, ROOM * pRoom, int32_t nInd
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x212);
         exit(-1);
       }
-      if (nAngle > pEnv->nTimeRate * 0x168) {
+      if (nAngle > pEnv->nCycleTime * 0x168) {
         nAngle = 0;
       }
 
@@ -521,7 +521,7 @@ void __stdcall DrlgEnvGetStatistics(ACT * pDrlgAct, float * pCos, float * pLast,
 
 int32_t __stdcall DrlgEnvGetTimeRateFromAct(ACT * pDrlgAct) {
     D2DrlgEnvironmentStrc* pEnv = DUNGEON::Dungeon::DrlgEnvGetEnvironmentFromAct(pDrlgAct);
-    return pEnv->nTimeRate;
+    return pEnv->nCycleTime;
 }
 
 void __stdcall DrlgEnvSetNextTimeRate(ACT * pDrlgAct, ROOM * pRoom) {
@@ -533,7 +533,7 @@ void __stdcall DrlgEnvSetNextTimeRate(ACT * pDrlgAct, ROOM * pRoom) {
     }
 
     uint32_t nTimeRate = gnTimeRates[pEnv->nTimeRateIndex];
-    pEnv->nTimeRate = nTimeRate;
+    pEnv->nCycleTime = nTimeRate;
     if (!pEnv->bEclipse) {
       pEnvData = (D2DrlgActEnvironmentData*)(aENVIRONMENTDATA1 + pEnv->nTimeIndex * 3);
     } else {
@@ -563,7 +563,7 @@ void __stdcall DrlgEnvSetNextTimeRate(ACT * pDrlgAct, ROOM * pRoom) {
 void __stdcall DrlgEnvTaintedSunBegin(ACT * pDrlgAct) {
     D2DrlgEnvironmentStrc* pEnv = DUNGEON::Dungeon::DrlgEnvGetEnvironmentFromAct(pDrlgAct);
     pEnv->nTimeRateIndex = 1;
-    pEnv->nTimeRate = gnTimeRates[1];
+    pEnv->nCycleTime = gnTimeRates[1];
     pEnv = DUNGEON::Dungeon::DrlgEnvGetEnvironmentFromAct(pDrlgAct);
     pEnv->nTimeIndex = 0;
     pEnv->nTicks = 0;
@@ -581,7 +581,7 @@ void __stdcall DrlgEnvTaintedSunBegin(ACT * pDrlgAct) {
 void __stdcall DrlgEnvTaintedSunEnd(ACT * pDrlgAct) {
     D2DrlgEnvironmentStrc* pEnv = DUNGEON::Dungeon::DrlgEnvGetEnvironmentFromAct(pDrlgAct);
     pEnv->nTimeRateIndex = 0;
-    pEnv->nTimeRate = gnTimeRates[0];
+    pEnv->nCycleTime = gnTimeRates[0];
     pEnv = DUNGEON::Dungeon::DrlgEnvGetEnvironmentFromAct(pDrlgAct);
     pEnv->nTimeIndex = 2;
     pEnv->nTicks = 0;

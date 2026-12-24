@@ -47,7 +47,7 @@ struct D2EscMenuItemStrc {
     /* 0x000 */ int nMenuItemType; // 0=centered, 1=split_dual, 2=progress_bar, -1=disabled
     /* 0x004 */ int nExpansionOnly; // 0=always visible, 1=expansion only
     /* 0x008 */ int nYPosition; // Calculated Y position on screen
-    /* 0x00C */ char szLocalizedImagePath[260]; // Path to main localized DC6 image
+    /* 0x00C */ char pcButtonFile[260]; // Path to main localized DC6 image
     /* 0x110 */ BOOL (__stdcall *fpVisibilityCheck)(); // Returns whether the row is available on this system; called with no arguments
     /* 0x114 */ void (__fastcall *fpClickCallback)(struct D2EscMenuItemStrc *, struct PARAMS *); // Invoked when the item is activated; ClickMenuItem loads ECX with the item
     /* 0x118 */ void (__fastcall *fpInitCallback)(struct D2EscMenuItemStrc *, struct PARAMS *); // Invoked once from LoadLocalizedImages to seed nImageIndex from the live setting

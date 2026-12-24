@@ -47,12 +47,12 @@ struct D2CelDecodeStateStrc {
     /* 0x00 */ uint8_t nFlags; // bit0 header only, bit1 loaded, bit2 async decode pending
     /* 0x01 */ uint8_t nDirCount; // directions in this group
     /* 0x02 */ uint8_t nStartDir;
-    /* 0x03 */ uint8_t nDirectionsPlus1; // header[0x14] + 1
-    /* 0x04 */ uint8_t nFramesPerDir; // header[0x18]
+    /* 0x03 */ uint8_t bNumOffsets; // header[0x14] + 1
+    /* 0x04 */ uint8_t bNumCelsPerDir; // header[0x18]
     /* 0x05 */ uint8_t field_0x5;
     /* 0x06 */ uint8_t field_0x6;
     /* 0x07 */ uint8_t field_0x7;
-    /* 0x08 */ int32_t bFramesBuilt; // tested 0 and set 1 by sLoadAndCacheDC6
+    /* 0x08 */ int32_t fHardwareCelData; // tested 0 and set 1 by sLoadAndCacheDC6
     /* 0x0C */ int32_t nOffsets[33]; // DecompressAllFrames writes [nStart+i]
     /* 0x90 */ struct D2AsyncData_Line0x128 * lpAsyncData;
     /* 0x94 */ struct D2SpriteCacheEntryStrc * pCacheEntry;
@@ -90,7 +90,7 @@ struct D2CelFileCacheEntryStrc {
 #define D2_DEFINED_D2CodecBitStateStrc
 struct D2CodecBitStateStrc {
     /* 0x00 */ uint32_t * pStreamStart; // first 32-bit word of the bit stream; the bit position is ((pCurWord - pStreamStart) << 5) + nBitOffset
-    /* 0x04 */ uint32_t * pCurWord; // pointer to current 32-bit word in bit stream
+    /* 0x04 */ uint32_t * pdwCurr; // pointer to current 32-bit word in bit stream
     /* 0x08 */ uint32_t nReserved08; // field at +8 (not directly accessed by bit-reader fns)
     /* 0x0C */ int nBitOffset; // bit offset within current 32-bit word (0..31)
 };
@@ -202,7 +202,7 @@ struct D2SpriteCacheEntryStrc {
     /* 0x00 */ void * pData; // Allocated block; released via FreeServerMemory in EvictEntry
     /* 0x04 */ uint32_t nSize; // Byte count added to / subtracted from D2GfxMemoryStrc.nUsedMemory
     /* 0x08 */ void * pOwner; // ECX argument to D2GfxMemoryStrc.fpFunction (SPRITECACHE_Validate)
-    /* 0x0C */ uint32_t dwFlags; // bit0 = priority LRU queue, bit1 = locked/in-use
+    /* 0x0C */ uint32_t fSpriteFlags; // bit0 = priority LRU queue, bit1 = locked/in-use
     /* 0x10 */ uint32_t dwLastAccess; // GetTickCount(); 15000ms staleness test in AllocEntry2
     /* 0x14 */ struct D2SpriteCacheEntryStrc * pNext; // LRU / free-list forward link
     /* 0x18 */ struct D2SpriteCacheEntryStrc * pPrev; // LRU / free-list backward link

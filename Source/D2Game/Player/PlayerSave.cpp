@@ -852,7 +852,7 @@ static BOOL __stdcall SaveToFileBnet(::SGAMEDATA * pGame, ::UNIT * pUnit, char *
 
     *(uint16_t*)pPacket = (uint16_t)nPacketSize;
     D2SaveFileHeaderStrc* pNewHeader = (D2SaveFileHeaderStrc*)(pPacket + sizeof(uint16_t));
-    SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrSave.cpp", 0xa3b);
+    SCLIENT* pClient = UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrSave.cpp", 0xa3b);
     int nOldChecksum = ITEMS::ItemMode::GetSaveChecksum(pClient);
     int nChecksum = CalcChecksum(pNewHeader, nPacketSize - sizeof(uint16_t));
     BOOL bUnchanged = nChecksum == nOldChecksum;
@@ -1035,7 +1035,7 @@ BOOL __fastcall SaveGameAllGameTypes(::SGAMEDATA * pGame, ::UNIT * pUnit, char *
       bIsInteracting = 1;
     }
 
-    pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrSave.cpp", 0xb67);
+    pClient = UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrSave.cpp", 0xb67);
     GAME::Clients::GetAccountName(pClient, szAccountName);
     GAME::Clients::GetClientContainer(pClient, &clientContainer);
     GAME::Clients::GetRealm(pClient, &nRealm);
@@ -1808,7 +1808,7 @@ static int32_t __stdcall sOldSaveGameLoadingPart7Part1(uint8_t * pCorpseData, ui
     }
 
     pCorpseUnit->eUnitFlags &= ~UNITFLAG_CANBEATTACKED;
-    SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrSave.cpp", 0x1511);
+    SCLIENT* pClient = UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrSave.cpp", 0x1511);
     UNIT::SUnit::SetClient(pCorpseUnit, pClient);
     D2Common::Units::SetNameInPlayerData(pCorpseUnit, GAME::Clients::GetCharName(pClient));
     UNIT::SUnit::SetSeed(pCorpseUnit, &pGame->pGameSeed);
@@ -2098,7 +2098,7 @@ static int32_t __stdcall sOldSaveGameLoadingPart8(::UNIT * pUnit, uint8_t * pdwR
 int __stdcall OldSaveGameLoadingPart9(::UNIT * pUnit, uint8_t * pData, uint32_t nDataSize, int * pnBytesConsumed) {
     eD2Skills eSkill;
     *pnBytesConsumed = 0;
-    SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrSave.cpp", 0x16a1);
+    SCLIENT* pClient = UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrSave.cpp", 0x16a1);
     if (!pClient) {
       return 0;
     }

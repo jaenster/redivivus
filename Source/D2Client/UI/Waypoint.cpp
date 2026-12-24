@@ -377,13 +377,13 @@ void __stdcall DrawWaypoint() {
     memset(&sGfxData, 0, sizeof(sGfxData));
     sGfxData.pDC6 = WaypointWayGateBackGround;
     sGfxData.nDirection = 0;
-    sGfxData.nFrameNumber = 0;
+    sGfxData.dwCel = 0;
     D2gfx::D2GFX::DrawImage(&sGfxData, Inv::gnPanelOffsetX, Inv::gnPanelOffsetY + Inv::ScreenSizeY - 0xe0, -1, DRAW_SOLID, nullptr);
-    sGfxData.nFrameNumber = 1;
+    sGfxData.dwCel = 1;
     D2gfx::D2GFX::DrawImage(&sGfxData, Inv::gnPanelOffsetX + 0x100, Inv::gnPanelOffsetY + Inv::ScreenSizeY - 0xe0, -1, DRAW_SOLID, nullptr);
-    sGfxData.nFrameNumber = 2;
+    sGfxData.dwCel = 2;
     D2gfx::D2GFX::DrawImage(&sGfxData, Inv::gnPanelOffsetX, Inv::gnPanelOffsetY + Inv::ScreenSizeY - 0x30, -1, DRAW_SOLID, nullptr);
-    sGfxData.nFrameNumber = 3;
+    sGfxData.dwCel = 3;
     D2gfx::D2GFX::DrawImage(&sGfxData, Inv::gnPanelOffsetX + 0x100, Inv::gnPanelOffsetY + Inv::ScreenSizeY - 0x30, -1, DRAW_SOLID, nullptr);
     int nMouseX = Cursor::GetMouseX();
     int nMouseY = Cursor::GetMouseY();
@@ -410,7 +410,7 @@ void __stdcall DrawWaypoint() {
 
     for (int nAct = 0; nAct < nActCount; ++nAct) {
       if (nAct == WaypointCurrentSelectedAct) {
-        sGfxData.nFrameNumber = nAct * 2;
+        sGfxData.dwCel = nAct * 2;
       } else {
         uint8_t bUnlocked = 1;
         switch (nAct) {
@@ -443,14 +443,14 @@ void __stdcall DrawWaypoint() {
           continue;
         }
 
-        sGfxData.nFrameNumber = nAct * 2 + 1;
+        sGfxData.dwCel = nAct * 2 + 1;
       }
 
       D2gfx::D2GFX::DrawImage(&sGfxData, anTabX[nAct] + Inv::gnPanelOffsetX, nTabYOffset - Inv::gnPanelOffsetY + 0x21, -1, DRAW_SOLID, nullptr);
     }
 
     sGfxData.pDC6 = ui::GetBuySellBtnDC6();
-    sGfxData.nFrameNumber = 10 + (gbWaypointButtonPressed != 0);
+    sGfxData.dwCel = 10 + (gbWaypointButtonPressed != 0);
     D2gfx::D2GFX::DrawImage(&sGfxData, Inv::gnPanelOffsetX + 0x111, 0x1a1 - Inv::gnPanelOffsetY, -1, DRAW_SOLID, nullptr);
     eD2LevelId eCurrentLevel = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(D2Common::Units::UnitGetRoom(UNIT::Player::GetPlayerUnitUI()));
     sGfxData.pDC6 = WaypointWaygateIcons;
@@ -458,9 +458,9 @@ void __stdcall DrawWaypoint() {
       int nColor;
       if (gaWaypointListEntries[nRow].bActivated) {
         if (gaWaypointListEntries[nRow].eLevelId == eCurrentLevel) {
-          sGfxData.nFrameNumber = ClickingDownOnWaypointEntry == nRow;
+          sGfxData.dwCel = ClickingDownOnWaypointEntry == nRow;
         } else {
-          sGfxData.nFrameNumber = 3 + (ClickingDownOnWaypointEntry == nRow);
+          sGfxData.dwCel = 3 + (ClickingDownOnWaypointEntry == nRow);
         }
 
         D2gfx::D2GFX::DrawImage(&sGfxData, gaWaypointRowLayout[nRow].nIconX + Inv::gnPanelOffsetX, gaWaypointRowLayout[nRow].nIconY - Inv::gnPanelOffsetY, -1, DRAW_SOLID, nullptr);
@@ -475,7 +475,7 @@ void __stdcall DrawWaypoint() {
 
       if (gaWaypointListEntries[nRow].eLevelId == eCurrentLevel) {
         nColor = 3;
-        sGfxData.nFrameNumber = 0;
+        sGfxData.dwCel = 0;
         D2gfx::D2GFX::DrawImage(&sGfxData, gaWaypointRowLayout[nRow].nIconX + Inv::gnPanelOffsetX, gaWaypointRowLayout[nRow].nIconY - Inv::gnPanelOffsetY, -1, DRAW_SOLID, nullptr);
       }
 

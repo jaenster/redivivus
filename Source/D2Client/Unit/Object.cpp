@@ -1394,11 +1394,11 @@ void __fastcall WaypointHandleActivation(uint8_t * pCmd) {
       exit(-1);
     }
 
-    ::UNIT* pUnit = CUnit::UnitGetFromId(*(int32_t*)(pCmd + 3), UNIT_OBJECT);
-    if (!pUnit) {
+    ::UNIT* pSrcPortal = CUnit::UnitGetFromId(*(int32_t*)(pCmd + 3), UNIT_OBJECT);
+    if (!pSrcPortal) {
       return;
     }
-    if (UnitGetClass(pUnit) != 0x3b && UnitGetClass(pUnit) != 0x3c) {
+    if (UnitGetClass(pSrcPortal) != 0x3b && UnitGetClass(pSrcPortal) != OBJECTCLASS_PORTALPERMANENT) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x560);
       exit(-1);
     }
@@ -1409,8 +1409,8 @@ void __fastcall WaypointHandleActivation(uint8_t * pCmd) {
       exit(-1);
     }
 
-    pUnit->uTypeData.pUnitDataObject->nShrineId = nWaypointId;
-    uint8_t byPortalFlags = D2Common::Units::GetObjectPortalFlags(pUnit);
+    pSrcPortal->uTypeData.pUnitDataObject->nShrineId = nWaypointId;
+    uint8_t byPortalFlags = D2Common::Units::GetObjectPortalFlags(pSrcPortal);
     if (pCmd[1] & 2) {
       byPortalFlags |= 2;
     }
@@ -1418,7 +1418,7 @@ void __fastcall WaypointHandleActivation(uint8_t * pCmd) {
       byPortalFlags |= 1;
     }
 
-    D2Common::Units::SetObjectPortalFlags(pUnit, byPortalFlags);
+    D2Common::Units::SetObjectPortalFlags(pSrcPortal, byPortalFlags);
 }
 
 // Returns the object unit's szOwnerName (D2UnitDataObjectStrc+0x28): the town-portal owner shown on hover when the roster has no name.

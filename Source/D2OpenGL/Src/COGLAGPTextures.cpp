@@ -43,7 +43,7 @@ static __attribute__((used)) uint32_t gnForcedSlot; D2_STATIC_GUARD_BSS(gnForced
 
 static int s_anBucketWidth[6] = { 0x10, 0x20, 0x40, 0x80, 0xa0, 0x100 };
 static int s_anBucketHeight[6] = { 0x10, 0x20, 0x40, 0x80, 0x50, 0x100 };
-static int s_anBucketCount[6] = { 0x200, 0x800, 0x800, 0x100, 0x100, 0x40 };
+static int kNumAGPTextures[6] = { 0x200, 0x800, 0x800, 0x100, 0x100, 0x40 };
 
 
 // True only if GL_APPLE_client_storage, GL_APPLE_texture_range and GL_EXT_texture_rectangle are present and the version check passes.
@@ -112,7 +112,7 @@ void COGLAGPTEXTURES_Construct(::COGLAGPTextures * pThis) {
     int nValue = 0;
     int* pnEntry = s_anBucketWidth;
     int* pnHeight = s_anBucketHeight;
-    int* pnCount = s_anBucketCount;
+    int* pnCount = kNumAGPTextures;
     int nIndex = 0;
     do {
       dwValue = ((uint32_t)!bPacked * 2 + 2) * *pnHeight * *pnEntry * *pnCount + 0x101f & -4096;
@@ -193,7 +193,7 @@ void COGLAGPTEXTURES_Construct(::COGLAGPTextures * pThis) {
         pSlots[nSlot].nOwner = -1;
         pPixels += height * width * nPixelSize;
         nSlot++;
-      } while (nSlot < s_anBucketCount[nValue]);
+      } while (nSlot < kNumAGPTextures[nValue]);
 
       nIndex += nSlot;
       nValue++;
@@ -275,7 +275,7 @@ void _COGLAGPTextures_D2(::COGLAGPTextures * pThis) {
         glDeleteTextures(1, &textures->hName);
         textures++;
         nSlot++;
-      } while (nSlot < s_anBucketCount[nIndex]);
+      } while (nSlot < kNumAGPTextures[nIndex]);
 
       nIndex++;
     } while (nIndex < 6);
@@ -312,11 +312,11 @@ void EndFrame(::COGLAGPTextures * pThis) {
     CD2Textures::EndFrame((::CD2Textures*)pThis);
     for (pNode = pThis->pUsedHead; pNode; pNode = pNode->pNext) {
       D2AGPTextureRecordStrc* pRecord;
-      pRecord = pNode->uHandle.pAGPRecord;
+      pRecord = pNode->texture.pAGPRecord;
       if (!pRecord) {
         pvInstructionPointer = Fog::Src::ErrorManager::GetInstructionPointer();
         fp_fatal("Unrecoverable internal error %08x line %d", pvInstructionPointer, 0x212);
-        pRecord = pNode->uHandle.pAGPRecord;
+        pRecord = pNode->texture.pAGPRecord;
       }
 
       pRecord->dwUsageBits <<= 1;
@@ -329,7 +329,7 @@ void EndFrame(::COGLAGPTextures * pThis) {
 bool COGLAGPTEXTURES_AllocTextureEntry(::COGLAGPTextures * pThis, D2TextureNodeStrc * pNode, BYTE * pPixels) {
     D2AGPTextureRecordStrc* pRecord;
     pRecord = D2_NEW_AT(D2AGPTextureRecordStrc, "/Users/bclemetson/dev/diablo2/Diablo2/Source/DiabloAll/../D2OpenGL/Src/COGLAGPTextures.cpp", 0x278);
-    pNode->uHandle.pAGPRecord = pRecord;
+    pNode->texture.pAGPRecord = pRecord;
     int nBucket;
     nBucket = 0;
     int* pnHeight;
@@ -365,7 +365,7 @@ bool UploadTexture(::COGLAGPTextures * pThis, D2TextureNodeStrc * pNode, void * 
     GLenum format;
     GLenum type;
     D2AGPTextureRecordStrc* pRecord;
-    pRecord = pNode->uHandle.pAGPRecord;
+    pRecord = pNode->texture.pAGPRecord;
     int nBucket;
     nBucket = 0;
     int* pnHeight;
@@ -409,24 +409,24 @@ bool UploadTexture(::COGLAGPTextures * pThis, D2TextureNodeStrc * pNode, void * 
 // Releases a texture entry: clears its texture id, detaches any 2D texture it held by marking the matching extra-texture slots unowned, marks the entry's slot in its size bucket unowned, then frees the entry's record. Halts if the entry or its record is null.
 // Described from the Mac body (no Windows twin).
 // 1.14d mac: 002e69e2
-void ReleaseTexture(::COGLAGPTextures * pThis, D2TextureNodeStrc * pNode) {
+void ReleaseTexture(::COGLAGPTextures * pThis, D2TextureNodeStrc * texItem) {
     void* pvInstructionPointer;
     int* pnWidth;
     int nIndex;
-    int nBucket;
+    int pool;
     int* pnHeight;
     int nValue;
-    if (!pNode) {
+    if (!texItem) {
       pvInstructionPointer = Fog::Src::ErrorManager::GetInstructionPointer();
       fp_fatal("Unrecoverable internal error %08x line %d", pvInstructionPointer, 0x2df);
     }
 
     D2AGPTextureRecordStrc* pMemoryToFree;
-    pMemoryToFree = pNode->uHandle.pAGPRecord;
+    pMemoryToFree = texItem->texture.pAGPRecord;
     if (!pMemoryToFree) {
       pvInstructionPointer = Fog::Src::ErrorManager::GetInstructionPointer();
       fp_fatal("Unrecoverable internal error %08x line %d", pvInstructionPointer, 0x2e0);
-      pMemoryToFree = pNode->uHandle.pAGPRecord;
+      pMemoryToFree = texItem->texture.pAGPRecord;
     }
     if (pMemoryToFree->hName) {
       pMemoryToFree->hName = 0;
@@ -462,43 +462,43 @@ void ReleaseTexture(::COGLAGPTextures * pThis, D2TextureNodeStrc * pNode) {
     uint8_t* pPixels;
     pPixels = pMemoryToFree->pPixels;
     if (pPixels) {
-      nBucket = 0;
+      pool = 0;
       pnHeight = s_anBucketHeight;
       pnWidth = s_anBucketWidth;
       do {
         nValue = *pnWidth;
-        if (pNode->nWidth <= nValue) {
+        if (texItem->nWidth <= nValue) {
           nIndex = *pnHeight;
-          if (pNode->nHeight <= nIndex) {
+          if (texItem->nHeight <= nIndex) {
             goto bucketFound;
           }
         }
 
         pnWidth++;
         pnHeight++;
-        nBucket++;
-      } while (nBucket < 6);
+        pool++;
+      } while (pool < 6);
 
       pvInstructionPointer = Fog::Src::ErrorManager::GetInstructionPointer();
       fp_fatal("Unrecoverable internal error %08x line %d", pvInstructionPointer, 0x26e);
       pPixels = pMemoryToFree->pPixels;
-      nBucket = 5;
+      pool = 5;
       nIndex = 0x100;
       nValue = 0x100;
       bucketFound:
-      nValue = (int)(pPixels - pThis->apPoolBase[nBucket]) / (nValue * nIndex * pThis->nBytesPerPixel);
-      if (nValue < 0 || s_anBucketCount[nBucket] <= nValue) {
+      nValue = (int)(pPixels - pThis->apPoolBase[pool]) / (nValue * nIndex * pThis->nBytesPerPixel);
+      if (nValue < 0 || kNumAGPTextures[pool] <= nValue) {
         pvInstructionPointer = Fog::Src::ErrorManager::GetInstructionPointer();
         fp_fatal("Unrecoverable internal error %08x line %d", pvInstructionPointer, 0x30b);
       }
 
-      pThis->apSlots[nBucket][nValue].nOwner = -1;
+      pThis->apSlots[pool][nValue].nOwner = -1;
       pMemoryToFree->pPixels = 0;
-      pMemoryToFree = pNode->uHandle.pAGPRecord;
+      pMemoryToFree = texItem->texture.pAGPRecord;
     }
 
     D2_FREE_AT(pMemoryToFree, "/Users/bclemetson/dev/diablo2/Diablo2/Source/DiabloAll/../D2OpenGL/Src/COGLAGPTextures.cpp", 0x311);
-    pNode->uHandle.hTexture = 0;
+    texItem->texture.hTexture = 0;
 }
 
 // Marks the entry's texture in use and records its texture id as the current one; binds the entry's 2D texture if it has one, otherwise binds the id on the object's texture target, and sets a global flag recording which kind was bound.
@@ -506,7 +506,7 @@ void ReleaseTexture(::COGLAGPTextures * pThis, D2TextureNodeStrc * pNode) {
 // 1.14d mac: 002e6bb4
 void BindTexture(::COGLAGPTextures * pThis, D2TextureNodeStrc * pNode) {
 
-    D2AGPTextureRecordStrc* pRecord = pNode->uHandle.pAGPRecord;
+    D2AGPTextureRecordStrc* pRecord = pNode->texture.pAGPRecord;
     pThis->hBoundTexture = pRecord->hName;
     *(uint8_t*)&pRecord->dwUsageBits |= 1;
     if (!pRecord->hPage2D) {
@@ -522,13 +522,13 @@ void BindTexture(::COGLAGPTextures * pThis, D2TextureNodeStrc * pNode) {
 // Described from the Mac body (no Windows twin).
 // 1.14d mac: 002e6c18
 bool IsTextureBound(::COGLAGPTextures * pThis, D2TextureNodeStrc * pNode) {
-    return pThis->hBoundTexture == pNode->uHandle.pAGPRecord->hName;
+    return pThis->hBoundTexture == pNode->texture.pAGPRecord->hName;
 }
 
 // Converts 8-bit palette-indexed pixels, four at a time, into the staging texture memory through a palette lookup table, writing 32-bit pixels or packed 16-bit pixels depending on the object's pixel-format flag. The rows are placed in the bottom rows of the destination and written top to bottom. Halts if the staging memory is missing or the pitch or width is not a multiple of 4.
 // Described from the Mac body (no Windows twin).
 // 1.14d mac: 002e6c32
-void ConvertPixels(::COGLAGPTextures * pThis, int nTexWidth, int nTexHeight, int nSrcWidth, int nSrcHeight, BYTE * pSrc) {
+void ConvertPixels(::COGLAGPTextures * pThis, int texWidth, int nTexHeight, int imageWidth, int nSrcHeight, BYTE * pSrc) {
     uint32_t dwPixels;
     uint16_t (*paPalette16)[256];
     void* pvInstructionPointer;
@@ -542,17 +542,17 @@ void ConvertPixels(::COGLAGPTextures * pThis, int nTexWidth, int nTexHeight, int
       fp_fatal("Unrecoverable internal error %08x line %d", pvInstructionPointer, 0x369);
       pDst = pThis->pStaging;
     }
-    if (nTexWidth & 3U) {
+    if (texWidth & 3U) {
       pvInstructionPointer = Fog::Src::ErrorManager::GetInstructionPointer();
       fp_fatal("Unrecoverable internal error %08x line %d", pvInstructionPointer, 0x36e);
     }
-    if (nSrcWidth & 3U) {
+    if (imageWidth & 3U) {
       pvInstructionPointer = Fog::Src::ErrorManager::GetInstructionPointer();
       fp_fatal("Unrecoverable internal error %08x line %d", pvInstructionPointer, 0x36f);
     }
 
-    pDst += (nTexHeight - nSrcHeight) * nTexWidth * 4;
-    nGroups = nSrcWidth >> 2;
+    pDst += (nTexHeight - nSrcHeight) * texWidth * 4;
+    nGroups = imageWidth >> 2;
     if (!pThis->bPackedPixels) {
       uint32_t (*paPalette32)[256];
       if (0 < nSrcHeight) {
@@ -575,7 +575,7 @@ void ConvertPixels(::COGLAGPTextures * pThis, int nTexWidth, int nTexHeight, int
             pSrc += nGroups * 4;
           }
 
-          pDst += nTexWidth * 4;
+          pDst += texWidth * 4;
           nRow++;
         } while (nRow != nSrcHeight);
       }
@@ -595,7 +595,7 @@ void ConvertPixels(::COGLAGPTextures * pThis, int nTexWidth, int nTexHeight, int
           pSrc += nGroups * 4;
         }
 
-        pDst += nTexWidth * 2;
+        pDst += texWidth * 2;
         nRow++;
       } while (nRow != nSrcHeight);
     }
@@ -686,7 +686,7 @@ void COGLAGPTEXTURES_AcquireSlot(::COGLAGPTextures * pThis, int nClass) {
 
       nNext = *pCursor + 1;
       *pCursor = nNext;
-      nValue = s_anBucketCount[nClass];
+      nValue = kNumAGPTextures[nClass];
       if (nValue - 1 <= (int)nNext) {
         *pCursor = 0;
         nNext = 0;
@@ -733,7 +733,7 @@ void COGLAGPTEXTURES_AcquireSlot(::COGLAGPTextures * pThis, int nClass) {
 
     nValue--;
     D2TextureNodeStrc* pNode = pThis->pNodes + nValue;
-    if (bForced && pNode && (pRecord = pThis->pNodes[nValue].uHandle.pAGPRecord , pRecord != 0)) {
+    if (bForced && pNode && (pRecord = pThis->pNodes[nValue].texture.pAGPRecord , pRecord != 0)) {
       glFinishObjectAPPLE(0x1702, pRecord->hName);
     } else if (!pNode) {
       return;

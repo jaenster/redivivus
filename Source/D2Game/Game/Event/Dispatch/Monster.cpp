@@ -288,7 +288,7 @@ void __fastcall MonmodeEndTrappedSoulAttack(::SGAMEDATA * pGame, ::UNIT * pUnit)
     if (pUnit) {
       D2MonStats2Txt* pMonStats2;
       pMonStats2 = D2Common::DATATBLS::MonsterTbls::MonStatsGetMonStats2(UnitGetClass(pUnit));
-      if (pMonStats2 ? (uint32_t)pMonStats2->A1mv[1] & Fog::BitBuffer::gadwBitMasks[0] : 0) {
+      if (pMonStats2 ? (uint32_t)pMonStats2->A1mv[1] & Fog::BitBuffer::gdwBitMasks[0] : 0) {
         byAnimMode2 = 'e';
       }
     }
@@ -321,7 +321,7 @@ void __fastcall MonmodeEndTrappedSoulSkill(::SGAMEDATA * pGame, ::UNIT * pUnit) 
     if (pUnit) {
       D2MonStats2Txt* pMonStats2;
       pMonStats2 = D2Common::DATATBLS::MonsterTbls::MonStatsGetMonStats2(UnitGetClass(pUnit));
-      if (pMonStats2 ? (uint32_t)pMonStats2->A1mv[1] & Fog::BitBuffer::gadwBitMasks[0] : 0) {
+      if (pMonStats2 ? (uint32_t)pMonStats2->A1mv[1] & Fog::BitBuffer::gdwBitMasks[0] : 0) {
         byAnimMode2 = 'e';
       }
     }

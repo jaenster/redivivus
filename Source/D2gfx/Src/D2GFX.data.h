@@ -31,7 +31,7 @@ extern int gnRenderState;
 extern D2GfxSettingsStrc * pD2GFXRenderedDataStrc;
 extern BYTE * * gpPaletteTable;
 // ppvBits parameter of CreateDIBSection
-extern BYTE * gpRenderBackBufferBits;
+extern BYTE * gpbOffscreenBuffer;
 // struct tagRECT rInitialWindowRect
 // lpRect parameter of GetWindowRect
 extern tagRECT rInitialWindowRect;

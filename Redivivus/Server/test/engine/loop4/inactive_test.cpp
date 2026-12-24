@@ -202,7 +202,7 @@ TEST_CASE("loop4 inactive: NOXP and NOTC survive the room going away") {
     // sSaveMonsterStateToInactive: flag bit 26 (NOXP) or 17 (NOTC) stores the 0xDEADEAD sentinel as
     // the AI argument and ORs mask 1 or 2 into the second; sRestoreMonsterStateFromInactive sets the
     // flags again when it finds the sentinel.
-    const uint32_t aFlags[3] = {UNITFLAG_NOXP, UNITFLAG_NOTC, UNITFLAG_NOXP | UNITFLAG_NOTC};
+    const uint32_t aFlags[3] = {UNITFLAG_NOXP, UNIT_MASK_SPAWNNOITEM, UNITFLAG_NOXP | UNIT_MASK_SPAWNNOITEM};
     for (int i = 0; i < 3; i++) {
         CAPTURE(i);
         UnitScope tScope;
@@ -217,7 +217,7 @@ TEST_CASE("loop4 inactive: NOXP and NOTC survive the room going away") {
         Inactive::RoomInit(pWorld->pGame, pRoom);
         UNIT * pBack = Find(UNIT_MONSTER, nGuid);
         REQUIRE(pBack != nullptr);
-        CHECK((pBack->eUnitFlags & (UNITFLAG_NOXP | UNITFLAG_NOTC)) == aFlags[i]);
+        CHECK((pBack->eUnitFlags & (UNITFLAG_NOXP | UNIT_MASK_SPAWNNOITEM)) == aFlags[i]);
     }
 }
 

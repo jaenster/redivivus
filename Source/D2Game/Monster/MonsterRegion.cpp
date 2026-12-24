@@ -54,7 +54,7 @@ static D2_FORCEINLINE uint32_t MONREGION_RollSeedLimited(D2SeedStrc * pSeed, int
 }
 
 static D2_FORCEINLINE int MONREGION_TestMonStatsFlag(const D2MonStatsTxt * pMonStatsTxt, int nFlag) {
-    return pMonStatsTxt && (pMonStatsTxt->aFlagBytes[nFlag >> 3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[nFlag & 7]);
+    return pMonStatsTxt && (pMonStatsTxt->aFlagBytes[nFlag >> 3] & (uint8_t)Fog::BitBuffer::gdwBitMasks[nFlag & 7]);
 }
 
 // Picks the per-region monster type roster for a level. Copies the level's normal (mon) or nightmare/hell (nmon) candidate class-id pool into a stack buffer, then draws up to NumMon (capped 13) distinct entries using the seed RNG, removing each picked id from the pool. For the first pick on a rangedspawn level it retries (up to ~4 attempts) until it lands a ranged (rangedtype) monster. Each accepted spawnable (isSpawn) MonStats id is written into pMonsterRegion->pMonData with its Rarity, accumulating nTotalRarity/nSpawnCount/nCounter. Server-side seed-deterministic so all clients agree on the region's monster set.

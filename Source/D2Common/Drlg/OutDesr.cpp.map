@@ -124,7 +124,7 @@
       ]
     },
     {
-      "name": "AddExits",
+      "name": "sAddTheExitsAndStuff",
       "address": "0067f670",
       "lines": [
         {
@@ -134,7 +134,7 @@
       ],
       "namespace": "D2Common::Drlg::OutDesr",
       "calledFunctions": [
-        "AddExits",
+        "sAddTheExitsAndStuff",
         "SpawnOutdoorLevelPreset",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -376,7 +376,7 @@
         "PlaceAct1245OutdoorBorders",
         "PlaceAct2CanyonExitPresets",
         "sAddAct124SecondaryBorderSubId213",
-        "AddExits",
+        "sAddTheExitsAndStuff",
         "SpawnAct12Shrines",
         "sPlaceFillsInRockyWaste",
         "sPlaceCliffs",

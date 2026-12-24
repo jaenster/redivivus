@@ -462,7 +462,7 @@ void __fastcall DrawSkillIconWithQuantity(DC6 * pDC6, short * pSkillId, int32_t 
     memset(&sGfxData, 0, sizeof(sGfxData));
     sGfxData.pDC6 = pDC6;
     sGfxData.nDirection = 0;
-    sGfxData.nFrameNumber = nIconCel;
+    sGfxData.dwCel = nIconCel;
     D2gfx::D2GFX::DrawShiftedImage(&sGfxData, nSkillIdSlot, nIconX, -1, DRAW_SOLID, nPalette);
     if (bIsLeftHand) {
       sDrawKeyBindingsForLeftHand(nSkillId, pSkillId, nSkillIdSlot, nIconX);
@@ -566,7 +566,7 @@ void __fastcall DrawSkillIcon(short * pSkillId, int32_t nSlotIndex, int32_t nSki
     memset(&sGfxData, 0, sizeof(sGfxData));
     sGfxData.pDC6 = pSkillArchive;
     sGfxData.nDirection = 0;
-    sGfxData.nFrameNumber = nFrame;
+    sGfxData.dwCel = nFrame;
     D2gfx::D2GFX::DrawShiftedImage(&sGfxData, nIconX, nIconY, -1, DRAW_SOLID, nGlobalPaletteShift);
     if (bIsLeftHand) {
       sDrawKeyBindingsForLeftHand(nSlotIndex, pSkillId, nIconX, nIconY);
@@ -742,7 +742,7 @@ void __stdcall ClearChargedSkillBindings() {
 
     do {
       pSkillsTxt = D2Common::Skills::GetSkillsTxt(pSkill);
-      if (pSkillsTxt->aFlagBytes[4] & (uint8_t)Fog::BitBuffer::gadwBitMasks[4]) {
+      if (pSkillsTxt->aFlagBytes[4] & (uint8_t)Fog::BitBuffer::gdwBitMasks[4]) {
         nLine = D2Common::Skills::GetQuantity(pSkill);
         ClearSkillBinding(&pSkillsTxt->skill, nLine);
       }
@@ -889,8 +889,8 @@ void __stdcall AutoBindNonChargedSkills() {
       pSkill = D2Common::Skills::GetSkillByEnum(pUnit, gSpellSelGridRegion.aLeftHandSlots[nGridIdx]);
       if (pSkill) {
         pSkillsTxt = D2Common::Skills::GetSkillsTxt(pSkill);
-        if (pSkillsTxt && !(pSkillsTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[4]) && nFreeSlot <= 0xf) {
-          sAssignSkillToSlot((uint32_t)((uint32_t)((uint32_t)((int32_t)((uint32_t)((uint32_t)_unused_ECX >> 8) << 8) >> 8) & 0xffffffu) << 8 | (uint32_t)(uint8_t)Fog::BitBuffer::gadwBitMasks[4]), nFreeSlot, nGridIdx);
+        if (pSkillsTxt && !(pSkillsTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gdwBitMasks[4]) && nFreeSlot <= 0xf) {
+          sAssignSkillToSlot((uint32_t)((uint32_t)((uint32_t)((int32_t)((uint32_t)((uint32_t)_unused_ECX >> 8) << 8) >> 8) & 0xffffffu) << 8 | (uint32_t)(uint8_t)Fog::BitBuffer::gdwBitMasks[4]), nFreeSlot, nGridIdx);
           nFreeSlot++;
         }
       }
@@ -984,10 +984,10 @@ void __fastcall DrawSkillGrid(::UNIT * pUnit, int32_t nGridStartX, BOOL bWeaponS
         if (!pSkillDescTxt) {
           continue;
         }
-        if (bWeaponSwap && !(pSkillsTxt->aFlagBytes[3] & Fog::BitBuffer::gadwBitMasks[6])) {
+        if (bWeaponSwap && !(pSkillsTxt->aFlagBytes[3] & Fog::BitBuffer::gdwBitMasks[6])) {
           continue;
         }
-        if (pSkillsTxt->aFlagBytes[0] & Fog::BitBuffer::gadwBitMasks[4]) {
+        if (pSkillsTxt->aFlagBytes[0] & Fog::BitBuffer::gdwBitMasks[4]) {
           continue;
         }
         if (D2Common::Skills::GetFlags(pCurSkill) & 8) {
@@ -999,7 +999,7 @@ void __fastcall DrawSkillGrid(::UNIT * pUnit, int32_t nGridStartX, BOOL bWeaponS
         BOOL bIsCharged = D2Common::Skills::GetSkillData(pCurSkill, &nOwnerGUID, nullptr, nullptr, &nChargesLeft);
         if (!bWeaponSwap && !bIsCharged) {
           nChargeQty = D2Common::Skills::GetQuantity(pCurSkill);
-          if (nChargeQty > 0 && (pSkillsTxt->aFlagBytes[4] & Fog::BitBuffer::gadwBitMasks[4])) {
+          if (nChargeQty > 0 && (pSkillsTxt->aFlagBytes[4] & Fog::BitBuffer::gdwBitMasks[4])) {
             bIsCharged = 1;
           }
         }
@@ -1294,22 +1294,22 @@ void __stdcall DrawSkilltreeBackground(DC6 * pDC6, int32_t nSkillTreeTab) {
     memset(&sGfxData, 0, sizeof(sGfxData));
     sGfxData.pDC6 = pDC6;
     sGfxData.nDirection = 0;
-    sGfxData.nFrameNumber = 0;
+    sGfxData.dwCel = 0;
     D2gfx::D2GFX::DrawImage(&sGfxData, ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x140, Inv::gnPanelOffsetY - 0xe0 + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
-    sGfxData.nFrameNumber = 1;
+    sGfxData.dwCel = 1;
     D2gfx::D2GFX::DrawImage(&sGfxData, ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x40, Inv::gnPanelOffsetY - 0xe0 + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
-    sGfxData.nFrameNumber = 2;
+    sGfxData.dwCel = 2;
     D2gfx::D2GFX::DrawImage(&sGfxData, ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x140, Inv::gnPanelOffsetY - 0x30 + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
-    sGfxData.nFrameNumber = 3;
+    sGfxData.dwCel = 3;
     D2gfx::D2GFX::DrawImage(&sGfxData, ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x40, Inv::gnPanelOffsetY - 0x30 + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
     int nBaseFrame = nSkillTreeTab * 4;
-    sGfxData.nFrameNumber = nBaseFrame;
+    sGfxData.dwCel = nBaseFrame;
     D2gfx::D2GFX::DrawImage(&sGfxData, ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x140, Inv::gnPanelOffsetY - 0xe0 + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
-    sGfxData.nFrameNumber = nBaseFrame + 1;
+    sGfxData.dwCel = nBaseFrame + 1;
     D2gfx::D2GFX::DrawImage(&sGfxData, ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x40, Inv::gnPanelOffsetY - 0xe0 + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
-    sGfxData.nFrameNumber = nBaseFrame + 2;
+    sGfxData.dwCel = nBaseFrame + 2;
     D2gfx::D2GFX::DrawImage(&sGfxData, ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x140, Inv::gnPanelOffsetY - 0x30 + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
-    sGfxData.nFrameNumber = nBaseFrame + 3;
+    sGfxData.dwCel = nBaseFrame + 3;
     D2gfx::D2GFX::DrawImage(&sGfxData, ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x40, Inv::gnPanelOffsetY - 0x30 + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
 }
 
@@ -1498,7 +1498,7 @@ void __stdcall SkilltreeDrawBackground() {
     memset(&sGfxData, 0, sizeof(sGfxData));
     sGfxData.pDC6 = ui::GetBuySellBtnDC6();
     sGfxData.nDirection = 0;
-    sGfxData.nFrameNumber = gbSpellSelSkillTreeBackground != 0 ? 11 : 10;
+    sGfxData.dwCel = gbSpellSelSkillTreeBackground != 0 ? 11 : 10;
     D2gfx::D2GFX::DrawImage(&sGfxData, nTabHighlightX, Inv::gnPanelOffsetY - 0x3f + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
 }
 
@@ -1612,7 +1612,7 @@ void __stdcall InputSkillTreeLeftClick(PARAMS * pMsg) {
             int32_t nRowY = sGetSkillTreeRowOffset(pSkillDesc->skillrow);
             if (nClickY > nRowY - 0x30 && nClickY < nRowY) {
               int32_t nColumnX = sGetSkillTreeColumnOffset(pSkillDesc->skillcolumn);
-              if (nClickX > nColumnX && nClickX < nColumnX + 0x30 && !gaSpellSelSkillTreeState[i] && !(pSkillTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[4])) {
+              if (nClickX > nColumnX && nClickX < nColumnX + 0x30 && !gaSpellSelSkillTreeState[i] && !(pSkillTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gdwBitMasks[4])) {
                 GAME::Msg::D2GSSendIntInt(0x3c, (int)pSkillTxt->skill, -1);
                 ui::SetUIFlag(UI_SKILLTREE, UI_RESET, 0);
                 continue;
@@ -1883,7 +1883,7 @@ static void __stdcall SkilltreeDrawSkillNode(eD2Skills eSkill, D2SkillsTxt * pSk
     if (nMouseX > nColumnX && nMouseX < nColumnX + 0x30 && nMouseY > nRowY - 0x30 && nMouseY < nRowY) {
       nGlobalPaletteShift = PALETTE_BLUE;
     }
-    if (!(pSkillTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2])) {
+    if (!(pSkillTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gdwBitMasks[2])) {
       nGlobalPaletteShift = PALETTE_RED;
     }
 
@@ -1898,7 +1898,7 @@ static void __stdcall SkilltreeDrawSkillNode(eD2Skills eSkill, D2SkillsTxt * pSk
     memset(&sGfxData, 0, sizeof(sGfxData));
     sGfxData.pDC6 = pIcons;
     sGfxData.nDirection = 0;
-    sGfxData.nFrameNumber = nFrame;
+    sGfxData.dwCel = nFrame;
     D2gfx::D2GFX::DrawShiftedImage(&sGfxData, nColumnX, nRowY, -1, DRAW_SOLID, nGlobalPaletteShift);
     if (nMouseX > nColumnX && nMouseX < nColumnX + 0x30 && nMouseY > nRowY - 0x30 && nMouseY < nRowY) {
       if (nSkillIconState != -1) {

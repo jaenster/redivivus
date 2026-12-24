@@ -188,7 +188,7 @@ BOOL __fastcall DrawFloorTileToTexture(D2TileLibraryEntryStrc * pTile) {
             Renderer::DirectD3DLogError("Failed to unlock memory surface", dwResult);
           }
         }
-        if (Renderer::gnD3DTextureCapFlags & Fog::BitBuffer::gadwBitMasks[10]) {
+        if (Renderer::gnD3DTextureCapFlags & Fog::BitBuffer::gdwBitMasks[10]) {
           Renderer::CopySurfacePixels(pNode->pSurface, gpD3DFloorTileSystemSurface, gnD3DTextureCacheCount);
         } else {
           pNode->pTexture->Load(gpD3DFloorTileMemoryTexture);
@@ -245,7 +245,7 @@ void __fastcall DrawSubtileToTexture(D2GroundSubTileStrc * pTileComp) {
         Renderer::DirectD3DLogError("Failed to unlock memory surface", dwResult);
       }
 
-      if (Renderer::gnD3DTextureCapFlags & Fog::BitBuffer::gadwBitMasks[10]) {
+      if (Renderer::gnD3DTextureCapFlags & Fog::BitBuffer::gdwBitMasks[10]) {
         Renderer::CopySurfacePixels(pNode->pSurface, gpD3DSubtileSystemSurface, 0x20);
       } else {
         pNode->pTexture->Load(gpD3DSubtileMemoryTexture);

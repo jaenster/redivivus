@@ -31,20 +31,20 @@ namespace D2Win::Src::D2WinAccountList {
 
 // Function declarations
 BOOL __stdcall Push(struct D2ControlMsg * pControlMsg);
-BOOL __fastcall Draw(::D2WinAccountList * pAccountList);
+BOOL __fastcall Draw(::D2WinAccountList * pListData);
 ::D2WinAccountList * __fastcall D2WinAccountList(int32_t nPosX, int32_t nPosY, int32_t nSizeX, int32_t nSizeY, int32_t nUserData, uint32_t * pdwFontData);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Win)
 // Frees all account list entries. Validates form type D2WIN_ACCOUNTLIST (8), iterates linked list at field 0x40, frees each 0x34-offset node.
-void __fastcall FreeAllEntries(::D2WinAccountList * pAccountList);
+void __fastcall FreeAllEntries(::D2WinAccountList * pListData);
 // Adds account name to account list. Allocates 0x38 byte entry, copies account name (max 50 chars), prepends to linked list at field 0x10. Validates form type D2WIN_ACCOUNTLIST (12).
-void __fastcall AddAccount(::D2WinAccountList * pAccountList, char * szAccountName);
+void __fastcall AddAccount(::D2WinAccountList * pListData, char * szAccountName);
 // Removes account from list by name. Linear search through linked list, strcmp comparison, unlinks and frees matching entry. Clears selected account field 0x11 if it was removed. Returns 1 if found, 0 otherwise.
-BOOL __fastcall RemoveAccount(::D2WinAccountList * pAccountList, char * szAccountName);
+BOOL __fastcall RemoveAccount(::D2WinAccountList * pListData, char * szAccountName);
 // Copies the name of the selected entry (+0x44, the one Draw highlights) into szDest; FALSE when none is selected. Halts (D2WinAccountList.cpp line 185, eType == D2WIN_ACCOUNTLIST) on a wrong control type.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
-BOOL __fastcall GetSelectedAccountName(::D2WinAccountList * pAccountList, char * szDest);
-BOOL __fastcall FormsFreeD2WinAccountList(::D2WinAccountList * pAccountList);
+BOOL __fastcall GetSelectedAccountName(::D2WinAccountList * pListData, char * szDest);
+BOOL __fastcall FormsFreeD2WinAccountList(::D2WinAccountList * pListData);
 #endif // D2_MODULE_D2Win
 
 } // namespace D2Win::Src::D2WinAccountList

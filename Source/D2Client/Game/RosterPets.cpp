@@ -253,7 +253,7 @@ int __fastcall GetPetOwnershipRelation(int32_t nRosterGUID) {
         return 3;
       }
 
-      if (!(pPetTypeTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[4])) {
+      if (!(pPetTypeTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gdwBitMasks[4])) {
         return 3;
       }
 
@@ -542,14 +542,14 @@ int32_t __fastcall GetSkillId(int32_t nRosterGUID) {
 uint32_t __fastcall IsUnitHostileToPlayer(::UNIT * pUnit) {
     const int nOwnerGUID = GetRosterOwnerGUID(!pUnit ? -1 : UnitGetId(pUnit));
     ::UNIT* pPlayer = UNIT::Player::GetPlayerUnitUI();
-    const int nPlayerGUID = pPlayer ? UnitGetId(pPlayer) : -1;
-    if (nPlayerGUID == INVALID_PLAYER_ID) {
+    const int dwControlId = pPlayer ? UnitGetId(pPlayer) : -1;
+    if (dwControlId == INVALID_PLAYER_ID) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x225);
       exit(-1);
     }
 
     if (nOwnerGUID != -1) {
-      return UNIT::PlayerList::GetFlag(nOwnerGUID, nPlayerGUID, 8);
+      return UNIT::PlayerList::GetFlag(nOwnerGUID, dwControlId, 8);
     }
 
     return 1;

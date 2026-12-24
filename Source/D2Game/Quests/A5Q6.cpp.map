@@ -251,7 +251,7 @@
         "DrlgRoomGetLevelIdFromRoom",
         "DrlgGetActNum",
         "SetQuestState",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SetClientStatus"
       ],
       "usedTypes": [
@@ -325,7 +325,7 @@
       "calledFunctions": [
         "sCompleteQuestAndSetStatus",
         "SetQuestState",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SetClientStatus",
         "GetQuestDataByQuestNoInternal"
       ],
@@ -443,7 +443,7 @@
         "SendCompletionNotification",
         "GetPlayerData",
         "GetQuestState",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendQuestState",
         "InitUpdateEventAttachEventSound"
       ],
@@ -581,7 +581,7 @@
       "namespace": "D2Game::Quests::QUESTS::A5Q6",
       "calledFunctions": [
         "sSendQuestSpecialPacket",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "GetQuestDataByQuestNoInternal",
         "SendQuestSpecial",
         "__security_check_cookie"
@@ -802,7 +802,7 @@
         "GetPlayerData",
         "GetQuestState",
         "SetQuestState",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SetClientStatus"
       ],
       "usedTypes": [
@@ -1012,7 +1012,7 @@
         "GetQuestState",
         "InitUpdateEventAttachEventSound",
         "InitLevel",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendSaveFileToClient",
         "GetPlayerTradeTickOrBusy",
         "ClearInteractInfo",

@@ -537,7 +537,7 @@ int32_t __fastcall GetChargeUpMissile(::UNIT * pUnit, int32_t nSkillId) {
     if (!pSkillTxt) {
       return -1;
     }
-    if (!(pSkillTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2])) {
+    if (!(pSkillTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gdwBitMasks[2])) {
       return (int)pSkillTxt->wSrvMissileEx[0];
     }
 
@@ -562,7 +562,7 @@ uint32_t __fastcall GetChargeUpCalcValue(::UNIT * pUnit, eD2Skills eSkill, int32
     if (!pSkillTxt) {
       return 0;
     }
-    if (!(pSkillTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2])) {
+    if (!(pSkillTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gdwBitMasks[2])) {
       return D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->prgcalc[0], eSkill, nSkillLvl);
     }
 
@@ -710,7 +710,7 @@ static void __fastcall SpawnMissileRing(uint32_t dwUnused, int32_t pUnit, ::SGAM
     sSkillArg.eSkillNo = eSkill;
     sSkillArg.nSkillLevel = nSkillLvl;
     sSkillArg.nFlags = 3;
-    sSkillArg.fpFunction = InitMissilePath;
+    sSkillArg.pfnModify = InitMissilePath;
 
     const int anXOffsets[64] = {
       30, 29, 29, 28, 27, 26, 24, 23, 21, 19, 16, 14, 11, 8, 5, 2,
@@ -839,7 +839,7 @@ static void __fastcall SpawnSpiralMissileRing(uint32_t dwUnused, int32_t nRandom
     sSkillArg.eSkillNo = eSkill;
     sSkillArg.nSkillLevel = nSkillLvl;
     sSkillArg.nFlags = 3;
-    sSkillArg.fpFunction = BuildSpiralMissilePath;
+    sSkillArg.pfnModify = BuildSpiralMissilePath;
 
     const int anXOffsets[64] = {
       30, 29, 29, 28, 27, 26, 24, 23, 21, 19, 16, 14, 11, 8, 5, 2,
@@ -1095,7 +1095,7 @@ void __fastcall ReleaseChargeUpAttack(::SGAMEDATA * pGame, ::UNIT * pUnit, D2Dam
           uint32_t nRandRoll = Archive::RollRandomSeed(pSeed);
           D2Common::Seed::SetSeed(pSeed, nSeedLow, nSeedHigh);
           nCharges--;
-          if (pSkillsTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[7]) {
+          if (pSkillsTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gdwBitMasks[7]) {
             for (int j = 0; j < nCharges; j++) {
               if (pSkillsTxt->srvprgfunc[j] > 0 && pSkillsTxt->srvprgfunc[j] < SKILLSRVDOFUNCS_SIZE) {
                 D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatList, pSkillsTxt->wAuraStat[0], j + 1, 0);
@@ -1405,7 +1405,7 @@ BOOL __fastcall SrvDoFuncChargeReleaseScatterMissiles(::SGAMEDATA * pGame, ::UNI
       return nullptr;
     }
 
-    if (!(pSkillsTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]) && D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(pRoom)) {
+    if (!(pSkillsTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gdwBitMasks[0]) && D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(pRoom)) {
       return nullptr;
     }
 
@@ -1606,7 +1606,7 @@ void __fastcall ClearAllChargeUpStates(::UNIT * pUnit) {
         do {
           nStateBits &= ~(1 << D2_SHIFT_COUNT(nBitIndex));
           eState = nBitIndex + nStateIdBitBase;
-          if (Fog::BitBuffer::gadwBitMasks[eState & UNIT_STATE_VENOMCLAWS] & D2Common::ITEMS::Items::sgptDataTable->pSingleStateDataTbl[6]->nStateBitmask[(int)eState >> 5]) {
+          if (Fog::BitBuffer::gdwBitMasks[eState & UNIT_STATE_VENOMCLAWS] & D2Common::ITEMS::Items::sgptDataTable->pSingleStateDataTbl[6]->nStateBitmask[(int)eState >> 5]) {
             pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, eState);
             if (pStatList) {
               D2Common::Stats::StatsEx::RemoveAndRecalc(pUnit, pStatList);

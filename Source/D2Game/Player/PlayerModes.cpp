@@ -268,7 +268,7 @@ int __fastcall PlrModesTryCancelModeAndMoveToLocation(::SGAMEDATA * pGame, ::UNI
     if (pSkill == pActiveSkill && (pSkillTxt->srvdofunc == 0x43 || pSkillTxt->srvdofunc == 0x4c)) {
       return 1;
     }
-    if (pSkillTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[7]) {
+    if (pSkillTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gdwBitMasks[7]) {
       if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_CONCENTRATION)) {
         D2StatListExStrc* pConcStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, UNIT_STATE_CONCENTRATION); // steer-ok: the original calls GetStatsByState before pushing the other GetBaseStatValue arguments
         int32_t nConcPct = D2Common::Stats::StatsEx::GetBaseStatValue(pConcStatList, STATS_SKILL_CONCENTRATION, 0); // steer-ok: the original reads the concentration percentage before rolling the seed
@@ -466,7 +466,7 @@ static void sPlrModesClearModeAndSetDead(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_HITPOINTS, 0, 0);
     D2Common::Stats::StatsEx::RecalcAfterRemove(pUnit);
     D2Common::DATATBLS::ItemStats::StatesFilterStatesByContext(pUnit, 0);
-    SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrModes.cpp", 0x234);
+    SCLIENT* pClient = UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrModes.cpp", 0x234);
     GAME::Clients::AttachUnitType(pClient, nullptr);
     D2Common::PATH::DynamicPath::SetCorpseCollision(pUnit, 1);
     GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_PERIODICSKILLS, 0);
@@ -551,7 +551,7 @@ static void __stdcall sPlrModesUnequipAndPrepareItemForDrop(::SGAMEDATA * pGame,
 // 1.14d mac: 001fd021
 static void sPlrModesClearCursorAndDeleteItem(::UNIT * pUnit2, ::UNIT * pUnit) {
     D2InventoryStrc* pInventory = pUnit->pInventory;
-    SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrModes.cpp", 0x27d);
+    SCLIENT* pClient = UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrModes.cpp", 0x27d);
     GAME::SCmd::SendDestroyHandItem(pClient, pUnit);
     D2Common::INVENTORY::Inventory::SetCursorItem(pInventory, nullptr);
     D2Common::ITEMS::Items::EditItemDataD2ItemCmd(pUnit2, ITEMCMD_DELETE, 1);
@@ -575,7 +575,7 @@ static void __stdcall sPlrModesDropAllEquipmentAndGold(::SGAMEDATA * pGame, ::UN
       if (pItem) {
         if (nBodyLoc == -1) {
           D2InventoryStrc* pHandInventory = pUnit->pInventory;
-          SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrModes.cpp", 0x27d);
+          SCLIENT* pClient = UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrModes.cpp", 0x27d);
           GAME::SCmd::SendDestroyHandItem(pClient, pUnit);
           D2Common::INVENTORY::Inventory::SetCursorItem(pHandInventory, nullptr);
           D2Common::ITEMS::Items::EditItemDataD2ItemCmd(pItem, ITEMCMD_DELETE, 1);
@@ -665,7 +665,7 @@ static int32_t __stdcall sPlrModesCleanupInvalidCorpses(::SGAMEDATA * pGame, ::U
       exit(-1);
     }
 
-    SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pPlayer, ".\\PLAYER\\PlrModes.cpp", 0x306);
+    SCLIENT* pClient = UNIT::SUnit::UnitGetClientDebug(pPlayer, ".\\PLAYER\\PlrModes.cpp", 0x306);
     pDeadBody->eUnitFlags &= ~UNITFLAG_CANBEATTACKED;
     UNIT::SUnit::SetClient(pDeadBody, pClient);
     D2Common::Units::SetNameInPlayerData(pDeadBody, GAME::Clients::GetCharName(pClient));
@@ -886,7 +886,7 @@ void __fastcall PlrModesHandlePlayerDeath(::SGAMEDATA * pGame, ::UNIT * pUnit, D
     PlrModesCreateDeadBody(pGame, pUnit, nDeathX, nDeathY, pRoom);
     PlayerPets::PetsFreeAllPetsByType(pGame, pUnit);
     SCLIENT* pClient;
-    pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrModes.cpp", 0x434);
+    pClient = UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrModes.cpp", 0x434);
     GAME::Clients::SetFlagIf(pClient, 8, 1);
     if (pEventCallbackTable) {
       uint32_t bIsLadder;
@@ -898,7 +898,7 @@ void __fastcall PlrModesHandlePlayerDeath(::SGAMEDATA * pGame, ::UNIT * pUnit, D
 
     BOOL bOverwriteSave;
     bOverwriteSave = 0;
-    PlayerSave::SaveGameAllGameTypes(pGame, pUnit, GAME::Clients::GetCharName(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrModes.cpp", 0x43a)), bOverwriteSave);
+    PlayerSave::SaveGameAllGameTypes(pGame, pUnit, GAME::Clients::GetCharName(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrModes.cpp", 0x43a)), bOverwriteSave);
     skip_death_save:
     UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pUnit, PMODE_DEAD);
     UNIT::SUnit::InitAnimFrame(pUnit);
@@ -1799,7 +1799,7 @@ void __fastcall PlrModesDeath(::SGAMEDATA * pGame, ::UNIT * pUnit, DWORD nModeIn
     Player::HandleDeathPenalties(pGame, pUnit, pTargetUnit);
     UNIT::SUnit::FreeCombatAndChangeAnimMode(pGame, pUnit, PMODE_DEATH);
     SCLIENT* pClient;
-    pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrModes.cpp", 0x40b);
+    pClient = UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrModes.cpp", 0x40b);
     GAME::Clients::SetFlagIf(pClient, 8, 1);
     UNIT::SUnit::InitAnimFrame(pUnit);
     sPlrModesClearModeAndSetDead(pGame, pUnit);
@@ -1850,7 +1850,7 @@ void __fastcall PlrModesOnModeComplete(::SGAMEDATA * pGame, ::UNIT * pUnit, int3
       if (pSkill) {
         eSkillId = D2Common::Skills::SkillsGetType(pSkill, ".\\PLAYER\\PlrModes.cpp", 0x779);
         D2SkillsTxt* pSkillsTxt;
-        if ((pSkillsTxt = (int)eSkillId >= 0 && (int)eSkillId < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId : nullptr) && pSkillsTxt->aFlagBytes[2] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2]) {
+        if ((pSkillsTxt = (int)eSkillId >= 0 && (int)eSkillId < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId : nullptr) && pSkillsTxt->aFlagBytes[2] & (uint8_t)Fog::BitBuffer::gdwBitMasks[2]) {
           PlrModesCheckWeaponQuantityAndDurability(pGame, pUnit);
           PlrModesBreakZeroDurabilityWeapons(pGame, pUnit);
         }

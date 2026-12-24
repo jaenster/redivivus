@@ -307,7 +307,7 @@ TEST_CASE("items4: GetPlayerOrOwnerClient gives a player's own client and none f
     ITEMS_TEST_REQUIRE_TOWN();
     TestPlayer tPlayer(4, "I4OwnerCli");
     REQUIRE(tPlayer.Ok());
-    // A player answers UnitGetClient; another unit its owner's client, or null.
+    // A player answers UnitGetClientDebug; another unit its owner's client, or null.
     CHECK(IMode::GetPlayerOrOwnerClient(tPlayer.pUnit) == tPlayer.pClient);
     UNIT * pItem = d2game_items::NewItem("cap");
     REQUIRE(pItem != nullptr);

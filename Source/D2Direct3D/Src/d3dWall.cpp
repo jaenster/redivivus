@@ -418,15 +418,15 @@ void __fastcall DrawSolidSquare(POINT * pPoint, BYTE nSize, BYTE nPaletteIndex) 
 
 void __fastcall ClearScreen(BOOL bPartial) {
     RECT nViewportLeft;
-    if (gnD3DTextureCapFlags & Fog::BitBuffer::gadwBitMasks[10]) {
+    if (gnD3DTextureCapFlags & Fog::BitBuffer::gdwBitMasks[10]) {
       ClearBackbuffer();
       return;
     }
 
     nViewportLeft.left = 0;
     nViewportLeft.top = 0;
-    nViewportLeft.right = RENDERER_nWindowWidth;
-    nViewportLeft.bottom = RENDERER_nWindowHeight;
+    nViewportLeft.right = gnBufferWidth;
+    nViewportLeft.bottom = gnBufferHeight;
     g_pD3DViewport->Clear2(1, &nViewportLeft, 1, -16777216, 0.0, 0);
 }
 
@@ -438,21 +438,21 @@ static void __thiscall CalcViewportRect(int nScreenPanels, RECT * prClip, int * 
     }
 
     prClip->left = 0;
-    prClip->right = RENDERER_nWindowWidth;
+    prClip->right = gnBufferWidth;
     prClip->top = 0;
-    prClip->bottom = RENDERER_nWindowHeight - 0x2f;
+    prClip->bottom = gnBufferHeight - 0x2f;
     if (!bUsePanelOffset) {
       prClip->left = -0x20;
       prClip->bottom += 0x20;
       switch (nScreenPanels) {
         case 1:
           {
-            prClip->right -= RENDERER_nWindowWidth / 2;
+            prClip->right -= gnBufferWidth / 2;
             return;
           }
         case 2:
           {
-            prClip->left = RENDERER_nWindowWidth / 2 - 0x20;
+            prClip->left = gnBufferWidth / 2 - 0x20;
             return;
           }
       }
@@ -463,7 +463,7 @@ static void __thiscall CalcViewportRect(int nScreenPanels, RECT * prClip, int * 
         exit(-1);
       }
 
-      nQuarterWidth = RENDERER_nWindowWidth / 4;
+      nQuarterWidth = gnBufferWidth / 4;
       switch (nScreenPanels) {
         case 1:
           {
@@ -533,18 +533,18 @@ int32_t __fastcall BuildShadowTileVertices(D2TileLibraryEntryStrc * pTileLibrary
     RECT tClip;
     tClip.left = 0;
     tClip.top = 0;
-    tClip.right = RENDERER_nWindowWidth;
-    tClip.bottom = RENDERER_nWindowHeight - 47;
+    tClip.right = gnBufferWidth;
+    tClip.bottom = gnBufferHeight - 47;
     tClip.left -= 32;
     tClip.bottom += 32;
 
     BOOL bRendered = 0;
     switch (nScreenSplitIndex) {
       case 1:
-        tClip.right -= RENDERER_nWindowWidth / 2;
+        tClip.right -= gnBufferWidth / 2;
         break;
       case 2:
-        tClip.left += RENDERER_nWindowWidth / 2;
+        tClip.left += gnBufferWidth / 2;
         break;
     }
 
@@ -675,16 +675,16 @@ static BOOL __stdcall BuildWallTileVerticesNoPerspective(D2TileLibraryEntryStrc 
     RECT tClip;
     tClip.left = 0;
     tClip.top = 0;
-    tClip.right = RENDERER_nWindowWidth;
-    tClip.bottom = RENDERER_nWindowHeight - 47;
+    tClip.right = gnBufferWidth;
+    tClip.bottom = gnBufferHeight - 47;
     tClip.left -= 32;
     tClip.bottom += 32;
     switch (nScreenPanels) {
       case 1:
-        tClip.right -= RENDERER_nWindowWidth / 2;
+        tClip.right -= gnBufferWidth / 2;
         break;
       case 2:
-        tClip.left += RENDERER_nWindowWidth / 2;
+        tClip.left += gnBufferWidth / 2;
         break;
     }
 

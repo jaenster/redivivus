@@ -51,7 +51,7 @@ void __fastcall ConvertToIndexed(struct D2GroundSubTileStrc * pComp8, struct D2G
 int __fastcall IsBlockEmpty(uint8_t * pData);
 void __stdcall ExtractIsometricPixels(struct D2GroundSubTileStrc * pSubTileEntry, uint8_t * pSrcPixelData);
 void __fastcall RecompressExisting(struct D2GroundSubTileStrc * pSubTileEntry);
-void __fastcall CelCmpCompressAllFramesWithColorKey(struct D2TileLibraryEntryStrc * pSrcCelFile, struct D2TileLibraryEntryStrc * pDstCelFile, uint32_t dwColorKey, uint8_t * pfnGetPaletteIndex);
+void __fastcall CelCmpCompressAllFramesWithColorKey(struct D2TileLibraryEntryStrc * pTile24, struct D2TileLibraryEntryStrc * pDstCelFile, uint32_t dwColorKey, uint8_t * pfnGetPaletteIndex);
 #endif // D2_MODULE_D2CMP
 // 4 internal functions (defined in .cpp)
 

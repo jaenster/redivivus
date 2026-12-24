@@ -854,7 +854,7 @@ void __fastcall InitFuncCompellingOrb(D2ObjectInitFnArg * pInitArg) {
       return;
     }
 
-    nSpawnedMonsterPtr->eUnitFlags |= UNITFLAG_NOTC;
+    nSpawnedMonsterPtr->eUnitFlags |= UNIT_MASK_SPAWNNOITEM;
     pQuestSpecificData->nAssembledByPlayerGUID = UnitGetId(nSpawnedMonsterPtr);
     pQuestSpecificData->bHasViperAmulet = true;
 }
@@ -943,7 +943,7 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
         }
       }
     } else if (pQuestArgs->pTarget) {
-      pTargetUnit->eUnitFlags |= UNITFLAG_NOTC;
+      pTargetUnit->eUnitFlags |= UNIT_MASK_SPAWNNOITEM;
       return;
     }
 }

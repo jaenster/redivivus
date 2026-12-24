@@ -613,7 +613,7 @@ BOOL __stdcall PlaceCaretAtPoint(D2ControlMsg * pMsg, int nX, int nY) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x74f);
       exit(-1);
     }
-    if (!(pEditData->sControl.dwState & Fog::BitBuffer::gadwBitMasks[2]) || !(pEditData->sControl.dwState & Fog::BitBuffer::gadwBitMasks[0])) {
+    if (!(pEditData->sControl.dwState & Fog::BitBuffer::gdwBitMasks[2]) || !(pEditData->sControl.dwState & Fog::BitBuffer::gdwBitMasks[0])) {
       return 0;
     }
 
@@ -895,7 +895,7 @@ BOOL __fastcall HandleKeyPress(::D2WinEditBox * pChild, signed char byKeyChar) {
       exit(-1);
     }
 
-    if (!(pChild->sControl.dwState & Fog::BitBuffer::gadwBitMasks[2]) || !(pChild->sControl.dwState & Fog::BitBuffer::gadwBitMasks[0])) {
+    if (!(pChild->sControl.dwState & Fog::BitBuffer::gdwBitMasks[2]) || !(pChild->sControl.dwState & Fog::BitBuffer::gdwBitMasks[0])) {
       return 0;
     }
     if (byKeyChar == 9 && (pChild->nFlags & 4)) {
@@ -1061,7 +1061,7 @@ BOOL __fastcall HandleKeyDown(::D2WinEditBox * pChild, char nVirtualKey) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x302);
       exit(-1);
     }
-    if (!(pChild->sControl.dwState & Fog::BitBuffer::gadwBitMasks[2]) || !(pChild->sControl.dwState & Fog::BitBuffer::gadwBitMasks[0])) {
+    if (!(pChild->sControl.dwState & Fog::BitBuffer::gdwBitMasks[2]) || !(pChild->sControl.dwState & Fog::BitBuffer::gdwBitMasks[0])) {
       return 0;
     }
     uint16_t* pwszCursor = &pChild->wszText[pChild->nCursorIndex];
@@ -1222,7 +1222,7 @@ BOOL __fastcall HandleKeyDown(::D2WinEditBox * pChild, char nVirtualKey) {
             if (pNextEditBox == pChild) {
               break;
             }
-            if ((pNextEditBox->sControl.dwState & Fog::BitBuffer::gadwBitMasks[2]) && (pNextEditBox->sControl.dwState & Fog::BitBuffer::gadwBitMasks[0])) {
+            if ((pNextEditBox->sControl.dwState & Fog::BitBuffer::gdwBitMasks[2]) && (pNextEditBox->sControl.dwState & Fog::BitBuffer::gdwBitMasks[0])) {
               break;
             }
             pNextEditBox = pNextEditBox->pNextTabEditBox;
@@ -1236,7 +1236,7 @@ BOOL __fastcall HandleKeyDown(::D2WinEditBox * pChild, char nVirtualKey) {
             if (pNextEditBox == pChild) {
               break;
             }
-            if ((pNextEditBox->sControl.dwState & Fog::BitBuffer::gadwBitMasks[2]) && (pNextEditBox->sControl.dwState & Fog::BitBuffer::gadwBitMasks[0])) {
+            if ((pNextEditBox->sControl.dwState & Fog::BitBuffer::gdwBitMasks[2]) && (pNextEditBox->sControl.dwState & Fog::BitBuffer::gdwBitMasks[0])) {
               break;
             }
             pNextEditBox = pNextEditBox->pPrevTabEditBox;
@@ -1300,7 +1300,7 @@ BOOL __fastcall Draw(::D2WinEditBox * pChild) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x512);
       exit(-1);
     }
-    if ((pChild->sControl.dwState & Fog::BitBuffer::gadwBitMasks[2]) && (pChild->sControl.dwState & Fog::BitBuffer::gadwBitMasks[0])) {
+    if ((pChild->sControl.dwState & Fog::BitBuffer::gdwBitMasks[2]) && (pChild->sControl.dwState & Fog::BitBuffer::gdwBitMasks[0])) {
       if (!D2WinMain::IsMouseButtonDown()) {
         pChild->bPendingPush = 0;
       }
@@ -1470,7 +1470,7 @@ BOOL __stdcall PushFlag0x8(D2ControlMsg * pControlMsg) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6d1);
       exit(-1);
     }
-    if (!(pEditData->sControl.dwState & Fog::BitBuffer::gadwBitMasks[2]) || !(pEditData->sControl.dwState & Fog::BitBuffer::gadwBitMasks[0])) {
+    if (!(pEditData->sControl.dwState & Fog::BitBuffer::gdwBitMasks[2]) || !(pEditData->sControl.dwState & Fog::BitBuffer::gdwBitMasks[0])) {
       return 0;
     }
 
@@ -1559,7 +1559,7 @@ BOOL __fastcall DrawFlag0x8(::D2WinEditBox * pChild) {
       exit(-1);
     }
 
-    if (!(Fog::BitBuffer::gadwBitMasks[2] & pChild->sControl.dwState && Fog::BitBuffer::gadwBitMasks[0] & pChild->sControl.dwState)) {
+    if (!(Fog::BitBuffer::gdwBitMasks[2] & pChild->sControl.dwState && Fog::BitBuffer::gdwBitMasks[0] & pChild->sControl.dwState)) {
       return 1;
     }
 
@@ -1580,7 +1580,7 @@ BOOL __fastcall DrawFlag0x8(::D2WinEditBox * pChild) {
       memset(&sGfxData, 0, sizeof(sGfxData));
       sGfxData.pDC6 = pDC6;
       sGfxData.nDirection = 0;
-      sGfxData.nFrameNumber = 0;
+      sGfxData.dwCel = 0;
       D2gfx::D2GFX::DrawImage(&sGfxData, pChild->sControl.dwPosX, pChild->sControl.dwPosY - 1, -1, DRAW_SOLID, nullptr);
     }
 
@@ -1648,8 +1648,8 @@ BOOL __fastcall DrawFlag0x8(::D2WinEditBox * pChild) {
     ::D2WinEditBox* pNewEditBox = D2_NEW_AT(::D2WinEditBox, ".\\Src\\D2WinEditBox.cpp", 0x39);
     memset(pNewEditBox, 0, sizeof(*pNewEditBox));
     pNewEditBox->sControl.eType = D2WIN_EDITBOX;
-    pNewEditBox->sControl.dwState |= Fog::BitBuffer::gadwBitMasks[0];
-    pNewEditBox->sControl.dwState |= Fog::BitBuffer::gadwBitMasks[2];
+    pNewEditBox->sControl.dwState |= Fog::BitBuffer::gdwBitMasks[0];
+    pNewEditBox->sControl.dwState |= Fog::BitBuffer::gdwBitMasks[2];
     pNewEditBox->sControl.pDC6 = pDC6;
     pNewEditBox->sControl.dwPosX = nPosX;
     pNewEditBox->sControl.dwSizeX = nSizeX;

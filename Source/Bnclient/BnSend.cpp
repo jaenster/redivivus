@@ -813,7 +813,7 @@ BOOL __fastcall SendSetEmail(char * szEmail) {
 BOOL __fastcall SendResetPassword(char * szAccountName, char * szText2) {
     int32_t nSendResult;
     uint32_t nSize1;
-    uint32_t nSize2;
+    uint32_t emailLen;
     char szPacketBuf[512];
     if (!szAccountName) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x578);
@@ -829,21 +829,21 @@ BOOL __fastcall SendResetPassword(char * szAccountName, char * szText2) {
 
     nSize1 = Storm::Source::SSTR::SStrLen(szAccountName);
     nSize1 += 1;
-    if (!(nSize1 <= 0x100)) {
+    if (!(nSize1 <= MAXSTRINGLENGTH)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x581);
       exit(-1);
     }
 
     memcpy(szPacketBuf, szAccountName, nSize1);
-    nSize2 = Storm::Source::SSTR::SStrLen(szText2);
-    nSize2 += 1;
-    if (!(nSize2 <= 0x100)) {
+    emailLen = Storm::Source::SSTR::SStrLen(szText2);
+    emailLen += 1;
+    if (!(emailLen <= MAXSTRINGLENGTH)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x588);
       exit(-1);
     }
 
-    memcpy(szPacketBuf + nSize1, szText2, nSize2);
-    nSendResult = Send(0x5a, szPacketBuf, nSize2 + nSize1);
+    memcpy(szPacketBuf + nSize1, szText2, emailLen);
+    nSendResult = Send(0x5a, szPacketBuf, emailLen + nSize1);
     return (uint32_t)(nSendResult >= 0);
 }
 
@@ -863,29 +863,29 @@ BOOL __fastcall SendChangeEmail(char * szAccountName, char * szText2, char * szN
     }
 
     uint32_t nSize1 = Storm::Source::SSTR::SStrLen(szAccountName) + 1;
-    if (!(nSize1 <= 0x100)) {
+    if (!(nSize1 <= MAXSTRINGLENGTH)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5a4);
       exit(-1);
     }
-    if (nSize1 > 0x100) {
-      nSize1 = 0x100;
+    if (nSize1 > MAXSTRINGLENGTH) {
+      nSize1 = MAXSTRINGLENGTH;
     }
 
     memcpy(szPacketBuf, szAccountName, nSize1);
     char* pCursor = szPacketBuf + nSize1;
     uint32_t nSize2 = Storm::Source::SSTR::SStrLen(szText2) + 1;
-    if (!(nSize2 <= 0x100)) {
+    if (!(nSize2 <= MAXSTRINGLENGTH)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5ac);
       exit(-1);
     }
-    if (nSize2 > 0x100) {
-      nSize2 = 0x100;
+    if (nSize2 > MAXSTRINGLENGTH) {
+      nSize2 = MAXSTRINGLENGTH;
     }
 
     memcpy(pCursor, szText2, nSize2);
     pCursor += nSize2;
     uint32_t nSize3 = Storm::Source::SSTR::SStrLen(szNewEmail) + 1;
-    if (!(nSize3 <= 0x100)) {
+    if (!(nSize3 <= MAXSTRINGLENGTH)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5b4);
       exit(-1);
     }

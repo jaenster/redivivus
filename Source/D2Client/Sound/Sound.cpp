@@ -87,7 +87,7 @@ void __stdcall SoundChaosDebug() {
 
 // 1.14d mac: 00094630
 int32_t __fastcall ToggleSoundMixerBinary() {
-    if (!GAME::Sound::pAudioMixerInterface || gnSoundMixerBusy) {
+    if (!GAME::Sound::sgfSoundChannelsActive || gnSoundMixerBusy) {
       return 0;
     }
 
@@ -112,7 +112,7 @@ int32_t __fastcall ToggleSoundMixerBinary() {
 
 // 1.14d mac: 000946b8
 int32_t __fastcall CycleSoundMixerMode() {
-    if (!GAME::Sound::pAudioMixerInterface || gnSoundMixerBusy) {
+    if (!GAME::Sound::sgfSoundChannelsActive || gnSoundMixerBusy) {
       return 0;
     }
 

@@ -211,7 +211,7 @@ int __stdcall SendChatMessageWide(uint16_t * wszText) {
     if (!D2Lang::Unicode::UNISYS::strlen(wszText)) {
       return 0;
     }
-    if (!pNetworkUnknown) {
+    if (!gptComInt) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x12c2);
       exit(-1);
     }
@@ -727,7 +727,7 @@ void __stdcall SetJoinGameError() {
 // 1.14d mac: 002da3ac
 int __stdcall EnterChatPumpCallback(int nFrameIndex) {
     uint32_t dwResponseFlags;
-    BOOL nResult = pNetworkUnknown->pfnGetEnterChatResponseFlags(&dwResponseFlags);
+    BOOL nResult = gptComInt->pfnGetEnterChatResponseFlags(&dwResponseFlags);
     if (nResult) {
       D2Win::Src::D2WinMain::ClearMessageLoopFlag();
     }
@@ -809,7 +809,7 @@ int32_t __fastcall HandleGameListEntry(char * szText1, char * szText2, D2LanGame
       }
     }
 
-    char* pQueryResult = (char*)pNetworkUnknown->pfnSendGetAdvListEx(szText1, szText2, dwFilterMin, dwFilterMax);
+    char* pQueryResult = (char*)gptComInt->pfnSendGetAdvListEx(szText1, szText2, dwFilterMin, dwFilterMax);
     if (pQueryResult) {
       int nGameCount = *(int*)pQueryResult;
       if (nGameCount >= 1) {
@@ -1491,7 +1491,7 @@ void __stdcall RequestGameListFromServer() {
       }
     }
 
-    char* pQueryResult = (char*)pNetworkUnknown->pfnSendGetAdvListEx(nullptr, nullptr, dwFilterMin, dwFilterMax);
+    char* pQueryResult = (char*)gptComInt->pfnSendGetAdvListEx(nullptr, nullptr, dwFilterMin, dwFilterMax);
     if (pQueryResult) {
       nGameListDifficultyFilter = *(int*)pQueryResult;
       pQueryResult += 4;
@@ -1883,12 +1883,12 @@ BOOL __stdcall MCPPrepareGameCreatePacket(D2ControlStrc * pControl) {
           nFlags |= 8;
         }
 
-        pNetworkUnknown->pfnSendStartAdvEx3(sGameCreatePacket.szGameName, sGameCreatePacket.szGamePassword, szDifficultyAndDescription, nFlags);
+        gptComInt->pfnSendStartAdvEx3(sGameCreatePacket.szGameName, sGameCreatePacket.szGamePassword, szDifficultyAndDescription, nFlags);
         /* Please Wait */ ChatDlg::UIMenuPrintSmallTitleOnCenterScreen(D2Lang::StrTable::strtable::StrGetStringByIndex(0x147b), nullptr);
         D2Win::Src::D2WinMain::MessagePump(EnterChatPumpCallback);
         ChatDlg::FormsFreeListEx();
         uint32_t dwResponseFlags;
-        pNetworkUnknown->pfnGetEnterChatResponseFlags(&dwResponseFlags);
+        gptComInt->pfnGetEnterChatResponseFlags(&dwResponseFlags);
         if (!dwResponseFlags) {
           /* A Game Already Exists With That Name */ ChatDlg::UIMenuPrintSmallTitleOnCenterScreen(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1412), nullptr);
           return 1;
@@ -2478,7 +2478,7 @@ int __stdcall CheckUsername4(DWORD dwUnused) {
 
     gdwLastChatSendTick = dwTickNow;
     sprintf((char*)szMessage, "/away Away from the keyboard.");
-    BOOL bNetReady = pNetworkUnknown->pfnIsSocketConnected();
+    BOOL bNetReady = gptComInt->pfnIsSocketConnected();
     if (!bNetReady) {
       uint16_t* wszTitle;
       wszTitle = D2Lang::StrTable::strtable::StrGetStringByIndex(0x14e7);
@@ -2486,7 +2486,7 @@ int __stdcall CheckUsername4(DWORD dwUnused) {
       return 0;
     }
 
-    pNetworkUnknown->pfnSendChatCommand(szMessage);
+    gptComInt->pfnSendChatCommand(szMessage);
     D2Win::Src::D2WinEditBox::SetTextWide(gpChatDlgInputEditBox, nullptr);
     return 1;
 }

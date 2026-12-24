@@ -255,7 +255,7 @@ void __stdcall InitServer();
 void __stdcall GetUnitList(uint16_t nServerId, struct D2Game_Line0x13af * pStatRoot, uint32_t nUnitId);
 void __stdcall ShutdownServer();
 int __stdcall FreeServer();
-void __stdcall QServerSetGlobalInstance(TSExportTableSync<::SGAMEDATA, struct HSGAMEDATA__*, struct HSGAMEDATALOCK__*, CCritSect, 0>* pQServerState, void * pInitState);
+void __stdcall QServerSetGlobalInstance(TSExportTableSync<::SGAMEDATA, struct HSGAMEDATA__*, struct HSGAMEDATALOCK__*, CCritSect, 0>* pQServerState, void * phGameList);
 void __stdcall SetForcedGameSeed(uint32_t dwForcedSeed);
 #if D2_TARGET_SERVER
 // Redivivus, for the dedicated server's host (Redivivus/Server): what 1.14d has as constants.

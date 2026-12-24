@@ -52,7 +52,7 @@ void __thiscall UnlinkCacheEntry(D2GfxHashTableStrc * pHashTable, D2PoolManagerS
     D2CelCacheBlockStrc* pCacheBlock = pEntry->pCacheBlock;
     D2AsyncData_Line0x128* pAsyncData = pCacheBlock->tGfxBlock.lpAsyncData;
     if (pAsyncData) {
-      if (pCacheBlock->tGfxBlock.bFramesBuilt) {
+      if (pCacheBlock->tGfxBlock.fHardwareCelData) {
         pFreeCallback = CelCmp::GetPixelDataFreeCallback(pHashTable);
         lpbData = (uint8_t*)Fog::Src::AsyncData::GetResult(pAsyncData);
         if (!lpbData) {
@@ -63,7 +63,7 @@ void __thiscall UnlinkCacheEntry(D2GfxHashTableStrc * pHashTable, D2PoolManagerS
         nErrAddress = (void*)((DC6Block*)lpbData)->nNextBlock;
         nFrameByteOffset = 0;
         nFrameIdx = 0;
-        if ((uint32_t)((uint32_t)pCacheBlock->tGfxBlock.nFramesPerDir * (uint32_t)pCacheBlock->tGfxBlock.nDirCount) > 0) {
+        if ((uint32_t)((uint32_t)pCacheBlock->tGfxBlock.bNumCelsPerDir * (uint32_t)pCacheBlock->tGfxBlock.nDirCount) > 0) {
           do {
             DC6Block* pFrameBlock = (DC6Block*)(lpbData + nFrameByteOffset);
             if (pFrameBlock->nNextBlock) {
@@ -76,7 +76,7 @@ void __thiscall UnlinkCacheEntry(D2GfxHashTableStrc * pHashTable, D2PoolManagerS
 
             nFrameByteOffset = nFrameByteOffset + sizeof(DC6Block) + 3 + pFrameBlock->dwControlSize + pFrameBlock->nAllocSize;
             nFrameIdx++;
-          } while (nFrameIdx < (uint32_t)pCacheBlock->tGfxBlock.nFramesPerDir * (uint32_t)pCacheBlock->tGfxBlock.nDirCount);
+          } while (nFrameIdx < (uint32_t)pCacheBlock->tGfxBlock.bNumCelsPerDir * (uint32_t)pCacheBlock->tGfxBlock.nDirCount);
         }
         if (nErrAddress) {
           D2_FREE_POOL_AT(pMemory, nErrAddress, ".\\SRC\\GfxHash.cpp", 0x82);

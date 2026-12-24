@@ -50,7 +50,7 @@ BOOL __fastcall CltDoFuncSorLinearMissileCount(::UNIT * pUnit, eD2Skills eSkill,
     sSkillArg.nSkillLevel = nSkillLvl;
     sSkillArg.eSkillNo = eSkill;
     sSkillArg.nMissileTxtNo = eMissileId;
-    sSkillArg.fpFunction = SkillsMon::SetMissilePathLinear;
+    sSkillArg.pfnModify = SkillsMon::SetMissilePathLinear;
     BOOL bGotCoords = Skills::GetCooordinates(pUnit, &sSkillArg.nUnitX, &sSkillArg.nUnitY);
     if (bGotCoords) {
       int nMissileIter;
@@ -290,7 +290,7 @@ BOOL __fastcall CltDoFuncSorFireWall(::UNIT * pUnit, eD2Skills eSkill, int32_t n
     }
 
     pRoom = D2Common::Collision::DungeonFindRoomGame(pRoom, nCoordsX, nTargetPosX);
-    if (!(pSkillTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0])) {
+    if (!(pSkillTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gdwBitMasks[0])) {
       bGotCoords = D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(pRoom);
       if (bGotCoords) {
         return 0;
@@ -440,7 +440,7 @@ BOOL __fastcall CltStFuncCheckCasterHasRoomNotInTown(::UNIT * pUnit, eD2Skills e
     if (!pSkillsTxt) {
       return 0;
     }
-    if (!(pSkillsTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]) && D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(pRoom)) {
+    if (!(pSkillsTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gdwBitMasks[0]) && D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(pRoom)) {
       return 0;
     }
 
@@ -616,7 +616,7 @@ int32_t __fastcall CltEventFuncChillingArmor(int32_t nClientEvent, ::UNIT * pUni
       }
 
       pMissileTxt = D2Common::DATATBLS::MissileTbls::GetMissleById(UnitGetClass(pMissile));
-      if (!(pMissileTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1])) {
+      if (!(pMissileTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gdwBitMasks[1])) {
         return 0;
       }
 

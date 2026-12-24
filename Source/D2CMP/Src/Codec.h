@@ -36,7 +36,7 @@ union CODEC_DecompressAllFrames_Slotm338 {
 #define D2_DEFINED_D2CodecBitStateStrc
 struct D2CodecBitStateStrc {
     /* 0x00 */ uint32_t * pStreamStart; // first 32-bit word of the bit stream; the bit position is ((pCurWord - pStreamStart) << 5) + nBitOffset
-    /* 0x04 */ uint32_t * pCurWord; // pointer to current 32-bit word in bit stream
+    /* 0x04 */ uint32_t * pdwCurr; // pointer to current 32-bit word in bit stream
     /* 0x08 */ uint32_t nReserved08; // field at +8 (not directly accessed by bit-reader fns)
     /* 0x0C */ int nBitOffset; // bit offset within current 32-bit word (0..31)
 };
@@ -51,9 +51,9 @@ struct D2CodecFrameBoundsStrc {
     /* 0x10 */ int32_t nWidth; // nMaxX - nMinX; the decode stride
     /* 0x14 */ int32_t nHeight; // nMaxYExtent - nMinY
     /* 0x18 */ int32_t nMaxXAccum; // widest nXOffset + nWidth seen while scanning the components
-    /* 0x1C */ int32_t nFrameCount;
-    /* 0x20 */ int32_t nIterSteps; // counted by sInitFrameIterator
-    /* 0x24 */ int32_t nBlockCount; // ((h+3)/4)*((w+3)/4); one 20-byte decode record per block
+    /* 0x1C */ int32_t cellCount;
+    /* 0x20 */ int32_t blockCount; // counted by sInitFrameIterator
+    /* 0x24 */ int32_t blocksPerFrame; // ((h+3)/4)*((w+3)/4); one 20-byte decode record per block
     /* 0x28 */ int32_t nBlockStride; // (w+3)/4
 };
 
@@ -111,7 +111,7 @@ struct D2CodecPixelBufferEntryStrc {
 D2_PACKED_BEGIN struct __attribute__((packed)) D2DccFileHeaderStrc {
     /* 0x00 */ char nSignature; // 0x74 't'; the load is refused if this does not match
     /* 0x01 */ uint8_t nVersion;
-    /* 0x02 */ uint8_t nDirections; // clamped to 32; that many dword offsets follow the header
+    /* 0x02 */ uint8_t spriteDirections; // clamped to 32; that many dword offsets follow the header
     /* 0x03 */ uint32_t nFramesPerDir; // unaligned by one - the header is packed on disk
     /* 0x07 */ uint32_t nTag;
     /* 0x0B */ uint32_t nFinalDc6Size;

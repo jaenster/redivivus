@@ -692,7 +692,7 @@
         "FindChargedSkill",
         "GetBaseStatValue",
         "SetStatValueInBaseArraySafe",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendUpdateItemStats"
       ],
       "usedTypes": [
@@ -973,7 +973,7 @@
         "StatsGetCurrentStat",
         "SetUnitStat",
         "RefreshQuantity",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendUpdateItemStats",
         "StatsGetCurrentMaxDurability",
         "PlrModesCheckWeaponQuantityAndDurability"
@@ -1158,7 +1158,7 @@
       "calledFunctions": [
         "Transmorgify",
         "InitUpdateEventAttachEventSound",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendSetSpellIcon"
       ],
       "usedTypes": [
@@ -4634,7 +4634,7 @@
         "UpdateAllPassiveSkills",
         "GetGamePointer",
         "PetsRecalculateAllPetLimits",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendSetSkillLevel",
         "GetPassiveState",
         "SetState",
@@ -4682,7 +4682,7 @@
         "SelectSkillRight",
         "SelectSkillLeft",
         "GetSkillData",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendSetSkill",
         "SkillsGetType",
         "GetLine",
@@ -4742,7 +4742,7 @@
         "GetSkillByIdAndOwner",
         "SkillsGetLevel",
         "SetSkill",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendSetSkillLevel",
         "AddUnitStat",
         "RecalcAllEquippedStats",

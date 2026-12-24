@@ -607,11 +607,11 @@
           "Stack[0xc]:4"
         ],
         [
-          "nLinesCount",
+          "nMemHgt",
           "Stack[0x10]:4"
         ],
         [
-          "nEndOffset",
+          "nMemSpan",
           "Stack[0x14]:4"
         ]
       ]

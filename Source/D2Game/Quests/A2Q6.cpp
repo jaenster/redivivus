@@ -261,7 +261,7 @@ static void __stdcall SetDurielComplete(::SGAMEDATA * pQuestControl, ::UNIT * pU
     /* SetQuestState(TheSevenTombs, 0xd=JustCompleted) — Duriel killed self game
                           */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_JustCompleted);
     /* SetQuestState(TheSevenTombs, 3=Step0x03) — Duriel-dead progress bit */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Step0x03);
-    GAME::Clients::SetClientStatus(UNIT::SUnit::UnitGetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q6.cpp", 0x182), 2, (uint32_t)pQuestControl->bDifficultyLevel);
+    GAME::Clients::SetClientStatus(UNIT::SUnit::UnitGetClientDebug(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q6.cpp", 0x182), 2, (uint32_t)pQuestControl->bDifficultyLevel);
 }
 
 // A2Q6 "The Seven Tombs" — per-player check: if this player is standing in Duriel's Lair and their record has none of JustCompleted/Step0x03/Step0x04 set yet, stamp completion via SetDurielComplete. Iterated after Duriel dies so anyone present in the lair gets credit. Asserts the quest-data pointer is non-null.
@@ -975,7 +975,7 @@ void __fastcall SendTombLevelInfo(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     D2QuestDataStrc* pSevenTombsData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheSevenTombs);
     sPacket.nPacketId = 'P';
     sPacket.nMessageType = 0xd;
-    SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q6.cpp", 0x45f);
+    SCLIENT* pClient = UNIT::SUnit::UnitGetClientDebug(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q6.cpp", 0x45f);
     eD2LevelId eTombLevel = D2Common::DUNGEON::Dungeon::GetHoradricStaffTombLevelId(pGame->pAct[1]);
     if (eTombLevel == LEVEL_ID_NONE) {
       sPacket.aPayload[0] = 0;
@@ -1268,7 +1268,7 @@ BOOL __fastcall OperateFuncUseHoradricOrifice(D2ObjectOperateFnArg * pOperation)
     }
 
     ::UNIT* pVictim = UNIT::SUnit::GetInteractedNpc(pOperation->sArg.pGame, pOperation->hPlayer);
-    SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pOperation->hPlayer, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q6.cpp", 0x635);
+    SCLIENT* pClient = UNIT::SUnit::UnitGetClientDebug(pOperation->hPlayer, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q6.cpp", 0x635);
     ::UNIT* pInteractedNpc = pOperation->sArg.hObject;
     if (!pInteractedNpc) {
       eOrificeAnimMode = OBJECT_MODE_NEUTRAL;

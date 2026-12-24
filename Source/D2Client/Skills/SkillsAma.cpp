@@ -374,7 +374,7 @@ BOOL __fastcall CltDoFuncAmaLinearMissileSpray(::UNIT * pUnit, eD2Skills eSkill,
       sSkillArg.eSkillNo = eSkill;
       sSkillArg.nSkillLevel = nSkillLvl;
       sSkillArg.nMissileTxtNo = eMissileId;
-      sSkillArg.fpFunction = SkillsMon::SetMissilePathLinear;
+      sSkillArg.pfnModify = SkillsMon::SetMissilePathLinear;
       for (int nMissileIdx = 0; nMissileIdx < nMissileCount; nMissileIdx++) {
         sSkillArg.nFunctionParam = nMissileIdx;
         UNIT::Missile::CreateMissile(&sSkillArg);

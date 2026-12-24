@@ -63,7 +63,7 @@ BOOL __stdcall IsActiveAndVisible() {
       }
 
       dwState = gpD2WinPopupControl->sControl.dwState;
-      if (Fog::BitBuffer::gadwBitMasks[2] & dwState && Fog::BitBuffer::gadwBitMasks[0] & dwState) {
+      if (Fog::BitBuffer::gdwBitMasks[2] & dwState && Fog::BitBuffer::gdwBitMasks[0] & dwState) {
         return 1;
       }
     }
@@ -100,7 +100,7 @@ BOOL __stdcall HandleClick(PARAMS * pMsg) {
     }
 
     uint32_t dwState = gpD2WinPopupControl->sControl.dwState;
-    if (Fog::BitBuffer::gadwBitMasks[2] & dwState && Fog::BitBuffer::gadwBitMasks[0] & dwState && gpD2WinPopupControl->bCentered != -1) {
+    if (Fog::BitBuffer::gdwBitMasks[2] & dwState && Fog::BitBuffer::gdwBitMasks[0] & dwState && gpD2WinPopupControl->bCentered != -1) {
       pfnCallback = gpD2WinPopupControl->wszMessages[gpD2WinPopupControl->bCentered].pfnOnClick;
       if (pfnCallback) {
         (*pfnCallback)();
@@ -120,7 +120,7 @@ BOOL __fastcall DrawEx(::D2WinPopup * pPopup) {
     }
 
     uint32_t dwState = pPopup->sControl.dwState;
-    if (Fog::BitBuffer::gadwBitMasks[2] & dwState && Fog::BitBuffer::gadwBitMasks[0] & dwState) {
+    if (Fog::BitBuffer::gdwBitMasks[2] & dwState && Fog::BitBuffer::gdwBitMasks[0] & dwState) {
       pPopup->bCentered = -1;
       nRelMouseX = D2WinMain::gptMouse.x - pPopup->sControl.dwPosX;
       nRelX = pPopup->sControl.dwSizeY - pPopup->sControl.dwPosY + D2WinMain::gptMouse.y;
@@ -140,7 +140,7 @@ BOOL __fastcall Draw(::D2WinPopup * pPopup) {
       exit(-1);
     }
 
-    if (!(pPopup->sControl.dwState & Fog::BitBuffer::gadwBitMasks[2]) || !(pPopup->sControl.dwState & Fog::BitBuffer::gadwBitMasks[0])) {
+    if (!(pPopup->sControl.dwState & Fog::BitBuffer::gdwBitMasks[2]) || !(pPopup->sControl.dwState & Fog::BitBuffer::gdwBitMasks[0])) {
       return 0;
     }
 
@@ -165,9 +165,9 @@ void __stdcall D2WinPopup() {
     ::D2WinPopup* pNewPopup = D2_NEW_AT(::D2WinPopup, ".\\Src\\D2WinPopup.cpp", 0x29);
     memset(pNewPopup, 0, sizeof(*pNewPopup));
     pNewPopup->sControl.eType = D2WIN_POPUP;
-    pNewPopup->sControl.dwState |= Fog::BitBuffer::gadwBitMasks[0];
-    pNewPopup->sControl.dwState |= Fog::BitBuffer::gadwBitMasks[2];
-    pNewPopup->sControl.dwState |= Fog::BitBuffer::gadwBitMasks[3];
+    pNewPopup->sControl.dwState |= Fog::BitBuffer::gdwBitMasks[0];
+    pNewPopup->sControl.dwState |= Fog::BitBuffer::gdwBitMasks[2];
+    pNewPopup->sControl.dwState |= Fog::BitBuffer::gdwBitMasks[3];
     pNewPopup->sControl.dwPosX = D2WinMain::gptMouse.x;
     pNewPopup->sControl.dwPosY = D2WinMain::gptMouse.y;
     pNewPopup->sControl.fpDraw = (::Draw)(BOOL (__fastcall *)(::D2WinPopup*))D2WinPopup::Draw;

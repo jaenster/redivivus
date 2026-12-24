@@ -171,10 +171,10 @@ void __thiscall Draw(::SpinnerImplementation * pThis) {
 
     memset(&sGfxData, 0, sizeof(sGfxData));
     sGfxData.pDC6 = pThis->pDC6;
-    sGfxData.nFrameNumber = pThis->bUpPressed * 2;
+    sGfxData.dwCel = pThis->bUpPressed * 2;
     sGfxData.nDirection = 0;
     D2gfx::D2GFX::DrawImage(&sGfxData, pThis->nUpButtonX, pThis->nUpButtonY, -1, DRAW_SOLID, nullptr);
-    sGfxData.nFrameNumber = pThis->bDownPressed * 2 + 1;
+    sGfxData.dwCel = pThis->bDownPressed * 2 + 1;
     D2gfx::D2GFX::DrawImage(&sGfxData, pThis->nDownButtonX, pThis->nDownButtonY, -1, DRAW_SOLID, nullptr);
 }
 
@@ -375,7 +375,7 @@ SpinnerImplementationClass::SpinnerImplementationClass(int nPosX, int nPosY, BOO
     memset(&sGfxData, 0, sizeof(sGfxData));
     sGfxData.pDC6 = pImage;
     sGfxData.nDirection = 0;
-    sGfxData.nFrameNumber = 0;
+    sGfxData.dwCel = 0;
     DC6Block* pDC6Block = D2CMP::SRC::CelCmp::GetDC6BlockFromGfxData(&sGfxData);
     nButtonHeight = D2CMP::SRC::CelCmp::GetDC6Height(pDC6Block);
     nButtonWidth = D2CMP::SRC::CelCmp::GetDC6Width(pDC6Block);

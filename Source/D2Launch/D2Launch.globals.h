@@ -27,7 +27,7 @@ extern char * gaFrontEndPaletteFiles[4];
 extern ::D2WinTextBox * gpWinTextBoxRealmSelect;
 } // namespace D2Launch::CharSel
 namespace D2Launch::Launcher {
-extern D2BNetClientCallbacksStrc * gpBNetCallbacks;
+extern D2BNetClientCallbacksStrc * gptComInt;
 } // namespace D2Launch::Launcher
 namespace D2Launch::MainMenus {
 extern int32_t gaMenuFormFontParamsFont3[2];

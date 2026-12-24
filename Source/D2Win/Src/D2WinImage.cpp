@@ -133,7 +133,7 @@ BOOL __fastcall Draw(::D2WinImage * pImageData) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (char*)Fog::Src::ErrorManager::GetInstructionPointer(), 0xb6);
       exit(-1);
     }
-    if (!(pImageData->sControl.dwState & Fog::BitBuffer::gadwBitMasks[2]) || !(pImageData->sControl.dwState & Fog::BitBuffer::gadwBitMasks[0])) {
+    if (!(pImageData->sControl.dwState & Fog::BitBuffer::gdwBitMasks[2]) || !(pImageData->sControl.dwState & Fog::BitBuffer::gdwBitMasks[0])) {
       return FALSE;
     }
 
@@ -147,19 +147,19 @@ BOOL __fastcall Draw(::D2WinImage * pImageData) {
       memset(&sGfxData, 0, sizeof(sGfxData));
       sGfxData.pDC6 = pImageData->sControl.pDC6;
       sGfxData.nDirection = 0;
-      sGfxData.nFrameNumber = pImageData->nFrame;
+      sGfxData.dwCel = pImageData->nFrame;
 
       for (int nRow = 0; nRow < nRows; ++nRow) {
         for (int nColumn = 0; nColumn < nColumns; ++nColumn) {
           D2gfx::D2GFX::DrawImage(&sGfxData, nPosX + 256 * nColumn, nBaseY + 256 * (nRow + 1), -1, pImageData->eDrawMode, nullptr);
-          ++sGfxData.nFrameNumber;
+          ++sGfxData.dwCel;
         }
       }
 
       if (nRows >= 0) {
         for (int nColumn = 0; nColumn < nColumns; ++nColumn) {
           D2gfx::D2GFX::DrawImage(&sGfxData, nPosX + 256 * nColumn, pImageData->sControl.dwPosY, -1, pImageData->eDrawMode, nullptr);
-          ++sGfxData.nFrameNumber;
+          ++sGfxData.dwCel;
         }
       }
     }
@@ -207,7 +207,7 @@ BOOL __fastcall Draw(D2WinImageEx * pImageEx) {
     memset(&sGfxData, 0, sizeof(sGfxData));
     sGfxData.pDC6 = pImageEx->sImage.sControl.pDC6;
     sGfxData.nDirection = 0;
-    sGfxData.nFrameNumber = 0;
+    sGfxData.dwCel = 0;
 
     int nScreenX[4];
     int nScreenY[4];
@@ -266,7 +266,7 @@ BOOL __stdcall Push(D2ControlMsg * pControlMsg) {
     }
 
     uint32_t dwState = pImageData->sControl.dwState;
-    if (Fog::BitBuffer::gadwBitMasks[2] & dwState && Fog::BitBuffer::gadwBitMasks[0] & dwState) {
+    if (Fog::BitBuffer::gdwBitMasks[2] & dwState && Fog::BitBuffer::gdwBitMasks[0] & dwState) {
       const int nRelMouseY = pImageData->sControl.dwSizeY - pImageData->sControl.dwPosY + D2WinMain::gptMouse.y;
       const int nRelMouseX = D2WinMain::gptMouse.x - pImageData->sControl.dwPosX;
       const D2WinImageHitArea* pHitAreaTable = pImageData->pHitAreas;
@@ -292,8 +292,8 @@ BOOL __stdcall Push(D2ControlMsg * pControlMsg) {
     ::D2WinImage* pNewImage = D2_NEW_AT(::D2WinImage, ".\\Src\\D2WinImage.cpp", 0x1d);
     memset(pNewImage, 0, sizeof(*pNewImage));
     pNewImage->sControl.eType = D2WIN_IMAGE;
-    pNewImage->sControl.dwState |= Fog::BitBuffer::gadwBitMasks[0];
-    dwState = pNewImage->sControl.dwState | Fog::BitBuffer::gadwBitMasks[2];
+    pNewImage->sControl.dwState |= Fog::BitBuffer::gdwBitMasks[0];
+    dwState = pNewImage->sControl.dwState | Fog::BitBuffer::gdwBitMasks[2];
     pNewImage->sControl.pDC6 = pDC6;
     pNewImage->sControl.dwState = dwState;
     pNewImage->sControl.dwSizeX = nSizeX;
@@ -320,8 +320,8 @@ D2WinImageEx * __fastcall CreateImageEx(int32_t nPosX, int32_t nPosY, int32_t nS
     D2WinImageEx* pNewImageEx = D2_NEW_AT(D2WinImageEx, ".\\Src\\D2WinImage.cpp", 0x3b);
     memset(pNewImageEx, 0, sizeof(*pNewImageEx));
     pNewImageEx->sImage.sControl.eType = D2WIN_IMAGE;
-    pNewImageEx->sImage.sControl.dwState |= Fog::BitBuffer::gadwBitMasks[0];
-    pNewImageEx->sImage.sControl.dwState |= Fog::BitBuffer::gadwBitMasks[2];
+    pNewImageEx->sImage.sControl.dwState |= Fog::BitBuffer::gdwBitMasks[0];
+    pNewImageEx->sImage.sControl.dwState |= Fog::BitBuffer::gdwBitMasks[2];
     pNewImageEx->sImage.sControl.pDC6 = pDC6;
     pNewImageEx->sImage.sControl.dwPosX = nPosX;
     pNewImageEx->sImage.sControl.dwSizeX = nSizeX;

@@ -110,7 +110,7 @@ static ARGLIST gaClientCmdLineArgs[8] = {
     }
 }; D2_STATIC_GUARD(gaClientCmdLineArgs, "gaClientCmdLineArgs");
 static BOOL gbQuitGame = 0x1; D2_STATIC_GUARD(gbQuitGame, "gbQuitGame");
-static eD2ClientAppMode gClientAppModeQueue[5] = {}; D2_STATIC_GUARD(gClientAppModeQueue, "gClientAppModeQueue");
+static eD2ClientAppMode gClientAppModeQueue[APPMODE_STACK_SIZE] = {}; D2_STATIC_GUARD(gClientAppModeQueue, "gClientAppModeQueue");
 static uint32_t gnClientAppModeQueueState = 0; D2_STATIC_GUARD(gnClientAppModeQueueState, "gnClientAppModeQueueState");
 static int sgnLastAppmode = 0; D2_STATIC_GUARD(sgnLastAppmode, "sgnLastAppmode");
 static LPCSTR gpszCmdLineCaptionStr = 0; D2_STATIC_GUARD(gpszCmdLineCaptionStr, "gpszCmdLineCaptionStr");
@@ -119,7 +119,7 @@ namespace D2Client::ClientModeInGame {
 
 // 1.14d mac: 0005dab3
 void __fastcall ClientAppModeQueue(eD2ClientAppMode eAppMode) {
-    if (sgnLastAppmode >= 5) {
+    if (sgnLastAppmode >= APPMODE_STACK_SIZE) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xaa);
       exit(-1);
     }

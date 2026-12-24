@@ -361,8 +361,8 @@ void __fastcall AttachToHost(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pHost
     }
 
     switch (nHostBaseId) {
-      case 0x1b3:
-        case 0x1b9:
+      case MONSTERCLASS_BARRICADE_TOWER:
+        case MONSTERCLASS_SIEGE_BEAST:
           {
             D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_ATTACHED, 1);
             D2Common::Units::StoreOwner(pUnit, pHostUnit);
@@ -399,8 +399,8 @@ void __fastcall DetachFromHost(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pHo
     }
 
     switch (nHostBaseId) {
-      case 0x1b3:
-        case 0x1b9:
+      case MONSTERCLASS_BARRICADE_TOWER:
+        case MONSTERCLASS_SIEGE_BEAST:
           {
             D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_ATTACHED, 0);
             D2Common::Units::StoreOwner(pUnit, nullptr);
@@ -495,7 +495,7 @@ static int __stdcall sGetMeteorSubMissileCount(eMissilesId eMissileId, ::SGAMEDA
     sSkillArg.nFlags = 3;
     sSkillArg.pOwner = pUnit;
     sSkillArg.nMissileTxtNo = eMissileId;
-    sSkillArg.fpFunction = SkillSor::InitChargedBoltPath;
+    sSkillArg.pfnModify = SkillSor::InitChargedBoltPath;
     _bGotTargetPos = SkillsServer::GetTargetOrCursorPos(pGame, pUnit, (uint32_t*)&sSkillArg.nX, (uint32_t*)&sSkillArg.nY);
     if (!_bGotTargetPos) {
       return 0;
@@ -841,7 +841,7 @@ BOOL __fastcall SrvDoFuncSpawnMinionFromParams(::SGAMEDATA * pGame, ::UNIT * pUn
       }
     }
 
-    pSpawnedUnit->eUnitFlags |= UNITFLAG_NOXP | UNITFLAG_NOTC;
+    pSpawnedUnit->eUnitFlags |= UNITFLAG_NOXP | UNIT_MASK_SPAWNNOITEM;
     D2Common::Units::StoreOwner(pSpawnedUnit, pUnit);
     sSumOverlay = pSkillTxt->sumoverlay;
     if (sSumOverlay >= 0 && (int)sSumOverlay < D2Common::ITEMS::Items::sgptDataTable->nTxtOverlaySize) {
@@ -1166,7 +1166,7 @@ BOOL __fastcall SrvDoFuncBaalTentacle(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Sk
         D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), nOffsetX, nSpawnYOffset);
         pSpawnedMinion = Monster::Create::SpawnMonsterAtRoomPos(pGameLocal, pSpawnRoom, nOffsetX, nOffsetY, nMonStatsId, eSpawnAnimMode, -1, 0);
         if (pSpawnedMinion) {
-          pSpawnedMinion->eUnitFlags |= UNITFLAG_NOXP | UNITFLAG_NOTC;
+          pSpawnedMinion->eUnitFlags |= UNITFLAG_NOXP | UNIT_MASK_SPAWNNOITEM;
           Monster::AI::RestartAiThink(pGameLocal, pSpawnedMinion, 0xf);
           D2Common::Units::StoreOwner(pSpawnedMinion, pUnit);
         }

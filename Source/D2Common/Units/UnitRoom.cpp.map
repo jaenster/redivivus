@@ -4,7 +4,7 @@
   "file": "Source/D2Common/Units/UnitRoom.cpp",
   "functions": [
     {
-      "name": "sDrlgRoomCheckUnitPosition",
+      "name": "sTestUnitInRoom",
       "address": "0064bf60",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Common::Unit",
       "calledFunctions": [
-        "sDrlgRoomCheckUnitPosition",
+        "sTestUnitInRoom",
         "DrlgRoomGetRoomCoordinates",
         "GetXPos",
         "GetYPos",
@@ -213,7 +213,7 @@
       "namespace": "D2Common::Unit",
       "calledFunctions": [
         "DrlgRoomAddUnitToRoomList",
-        "sDrlgRoomCheckUnitPosition",
+        "sTestUnitInRoom",
         "DrlgRoomGetUnitListFromRoom",
         "RoomLinkUnitToUpdateList",
         "StatsGetAlignment",

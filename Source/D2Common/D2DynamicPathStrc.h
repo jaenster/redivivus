@@ -34,7 +34,7 @@ union D2DynamicPathCoordsUnion {
 #define D2_DEFINED_D2DynamicPathStrc
 #pragma pack(push, 1)
 struct D2DynamicPathStrc {
-    /* 0x000 */ D2DynamicPathCoordsUnion Coords; // Fixed-point world pos (hi=tile, lo=subtile)
+    /* 0x000 */ D2DynamicPathCoordsUnion tGameCoord; // Fixed-point world pos (hi=tile, lo=subtile)
     /* 0x008 */ POINT ScreenPos; // Screen X/Y derived from world coords
     /* 0x010 */ D2PathPointStrc tTargetCoord; // Target subtile X/Y; read and copied as one dword (0x0064939b, 0x00649a5d, 0x0067a2bc)
     /* 0x014 */ D2PathPointStrc tPrevTargetCoord; // Previous target X/Y; copied as one dword (0x00465153)

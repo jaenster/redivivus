@@ -142,7 +142,7 @@ extern char gszTypeNameSGameDataList[48];
 extern D2ClientLightPulseStrc gRoomLightPulse;
 extern uint32_t gnTradePlayerGoldAmount;
 extern uint32_t gnTradeAcceptedFlags;
-extern BOOL bReceivedQuestAvailabilityPacket;
+extern BOOL sgbInit;
 extern int gnNpcShopSecondActiveTab;
 } // namespace D2Client
 namespace D2Client::_Message {
@@ -202,7 +202,7 @@ namespace D2Client::GAME::Select {
 extern uint32_t gbSuppressItemSelection;
 } // namespace D2Client::GAME::Select
 namespace D2Client::GAME::Sound {
-extern BOOL pAudioMixerInterface;
+extern BOOL sgfSoundChannelsActive;
 } // namespace D2Client::GAME::Sound
 namespace D2Client::GAME::View {
 extern uint32_t gnLastLightmapUpdateFrame;

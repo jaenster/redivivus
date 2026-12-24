@@ -68,8 +68,8 @@ inline D2cTestUnit * D2cMakeUnit(UNIT_TYPE eType, int nClass = 0, uint32_t nGUID
 inline D2cTestUnit * D2cMakeUnitAt(UNIT_TYPE eType, int nX, int nY) {
     D2cTestUnit * t = D2cMakeUnit(eType);
     if (D2cHasDynamicPath(eType)) {
-        t->dyn.Coords.tFixed.x = (nX << 16) | 0x8000;
-        t->dyn.Coords.tFixed.y = (nY << 16) | 0x8000;
+        t->dyn.tGameCoord.tFixed.x = (nX << 16) | 0x8000;
+        t->dyn.tGameCoord.tFixed.y = (nY << 16) | 0x8000;
     } else {
         t->stat.nPosX = nX;
         t->stat.nPosY = nY;

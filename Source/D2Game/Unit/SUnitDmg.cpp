@@ -72,7 +72,7 @@ namespace D2Game::UNIT::SUnitDmg {
 
 uint32_t __fastcall DamageCheckMonsterTypeVsMonsterType(uint32_t nMonTypeA, int32_t nMonTypeB) {
     if ((int)nMonTypeA > 0 && (int)nMonTypeA < D2Common::ITEMS::Items::sgptDataTable->nTxtMonTypeSize && nMonTypeB > 0 && nMonTypeB < D2Common::ITEMS::Items::sgptDataTable->nTxtMonTypeSize) {
-      return *(uint32_t*)((uint8_t*)D2Common::ITEMS::Items::sgptDataTable->pTxtMonTypeUnknown + (D2Common::ITEMS::Items::sgptDataTable->nMonTypeEquivRowDwords * nMonTypeB + ((int)nMonTypeA >> 5)) * 4) & Fog::BitBuffer::gadwBitMasks[nMonTypeA & 0x1f];
+      return *(uint32_t*)((uint8_t*)D2Common::ITEMS::Items::sgptDataTable->pTxtMonTypeUnknown + (D2Common::ITEMS::Items::sgptDataTable->nMonTypeEquivRowDwords * nMonTypeB + ((int)nMonTypeA >> 5)) * 4) & Fog::BitBuffer::gdwBitMasks[nMonTypeA & 0x1f];
     }
 
     return 0;
@@ -638,7 +638,7 @@ static inline D2MonStatsTxt * DAMAGE_GetUnitMonStatsTxt(::UNIT * pUnit) {
 
 static inline uint32_t DAMAGE_MonTypeMatches(int nMonType1, int nMonType2) {
     if (nMonType1 > 0 && nMonType1 < D2Common::ITEMS::Items::sgptDataTable->nTxtMonTypeSize && nMonType2 > 0 && nMonType2 < D2Common::ITEMS::Items::sgptDataTable->nTxtMonTypeSize) {
-      return ((uint32_t*)D2Common::ITEMS::Items::sgptDataTable->pTxtMonTypeUnknown)[(nMonType1 >> 5) + nMonType2 * D2Common::ITEMS::Items::sgptDataTable->nMonTypeEquivRowDwords] & Fog::BitBuffer::gadwBitMasks[nMonType1 & 0x1f];
+      return ((uint32_t*)D2Common::ITEMS::Items::sgptDataTable->pTxtMonTypeUnknown)[(nMonType1 >> 5) + nMonType2 * D2Common::ITEMS::Items::sgptDataTable->nMonTypeEquivRowDwords] & Fog::BitBuffer::gdwBitMasks[nMonType1 & 0x1f];
     }
     return 0;
 }
@@ -956,7 +956,7 @@ static int32_t __stdcall sDamageApplyElementalDamageWithResist(D2DamageContext *
         nResist = 0;
       }
     } else {
-      nDamage -= pCtx->anDamageReduction[pEntry->nDisplayIndex];
+      nDamage -= pCtx->anDamageReduction[pEntry->nReductionIndex];
     }
     if (nDamage > 0 && nResist) {
       if (nResist >= 100) {
@@ -966,7 +966,7 @@ static int32_t __stdcall sDamageApplyElementalDamageWithResist(D2DamageContext *
       nDamage = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nDamage, 100 - nResist, 100);
     }
 
-    DebugTraceElementalResist(pCtx->pGame, pCtx->pAttacker, pCtx->pDefender, nPrevDamage, nResist, pCtx->anDamageReduction[pEntry->nDisplayIndex], nDamage, pEntry->nEventId, (uint32_t)(uint8_t)pEntry->field_28);
+    DebugTraceElementalResist(pCtx->pGame, pCtx->pAttacker, pCtx->pDefender, nPrevDamage, nResist, pCtx->anDamageReduction[pEntry->nReductionIndex], nDamage, pEntry->nEventId, (uint32_t)(uint8_t)pEntry->field_28);
     nPrevDamage = nDamage;
     if (!bBypass) {
       nDamage = sDamageAbsorbDamageByPercent(pCtx, pEntry, nDamage);
@@ -994,7 +994,7 @@ static int32_t sDamageCalcExperienceMultiplier(D2DamageContext * pCtx) {
         uMercType = D2Common::Monsters::MONSTERS::GetMercType(pAttackerSave);
         if (!uMercType) {
           pAttackerSave = pCtx->pAttacker;
-          uMercType = D2Common::Units::UnitTestFlag(pAttackerSave, UNITFLAG_ISREVIVE);
+          uMercType = D2Common::Units::UnitTestFlag(pAttackerSave, UNIT_MASK_PET);
           if (!uMercType) {
             uMercType = D2Common::Monsters::MONSTERS::GetMercType(pAttackerSave);
             if (!uMercType) {
@@ -1030,7 +1030,7 @@ static int32_t sDamageCalcExperienceMultiplier(D2DamageContext * pCtx) {
     uMercType = D2Common::Monsters::MONSTERS::CheckMonStatFlag0xcBit7(pCtx->pAttacker);
     if (uMercType) {
       pAttackerSave = pCtx->pDefender;
-      uMercType = D2Common::Units::UnitTestFlag(pAttackerSave, UNITFLAG_ISREVIVE);
+      uMercType = D2Common::Units::UnitTestFlag(pAttackerSave, UNIT_MASK_PET);
       if (uMercType) {
         uMercType = D2Common::Monsters::MONSTERS::GetMercType(pAttackerSave);
         return uMercType ? 0xc8 : 400;
@@ -1476,7 +1476,7 @@ void __fastcall DamageApplyDamageToUnit(::SGAMEDATA * pGame, ::UNIT * pUnit, ::U
       }
 
       D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(UnitGetClass(pUnit));
-      if (!pMonStatsTxt || !(pMonStatsTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2])) {
+      if (!pMonStatsTxt || !(pMonStatsTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gdwBitMasks[2])) {
         pDamage->wResultFlags &= 0xfffd;
         return;
       }
@@ -1946,7 +1946,7 @@ void __fastcall GetHitCalculation(::SGAMEDATA * pGameIn, ::UNIT * pUnit, ::UNIT 
       }
 
       D2MonStatsTxt* pMonStats = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(UnitGetClass(pUnit));
-      if (!pMonStats || !(pMonStats->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2])) {
+      if (!pMonStats || !(pMonStats->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gdwBitMasks[2])) {
         return;
       }
     }
@@ -2789,9 +2789,9 @@ uint32_t __fastcall DamageCheckBlockAndEvasion(::SGAMEDATA * pGame, ::UNIT * pUn
     return 1;
 }
 
-// Applies missile hit damage to all units within nRadius of (nCenterX,nCenterY) that pass targeting checks. Builds a UnitFind result set (flags nUnitFlags, default 0x583), skips the owner and owner-owner unless bHitOwner/bHitOwnerOwner are set, requires line-of-sight (COLLISION_LOS), optionally filters through pfnProc callback, then calls ApplyMissileHitDamage for each hit. Returns 1 if any unit was hit, 0 otherwise.
+// Applies missile hit damage to all units within nRadius of (nCenterX,nCenterY) that pass targeting checks. Builds a UnitFind result set (flags nUnitFlags, default 0x583), skips the owner and owner-owner unless bHitOwner/bHitOwnerOwner are set, requires line-of-sight (COLLISION_LOS), optionally filters through pfnCallBack callback, then calls ApplyMissileHitDamage for each hit. Returns 1 if any unit was hit, 0 otherwise.
 // 1.14d mac: 00280611
-BOOL __fastcall DamageApplyAreaOfEffectDamage(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nCenterX, int32_t nCenterY, int32_t nRadius, D2DamageStrc * pDamage, BOOL bHitOwner, BOOL bHitOwnerOwner, pfnAoEDamageFilter pfnProc, int32_t nUnitFlags) {
+BOOL __fastcall DamageApplyAreaOfEffectDamage(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nCenterX, int32_t nCenterY, int32_t nRadius, D2DamageStrc * pDamage, BOOL bHitOwner, BOOL bHitOwnerOwner, pfnAoEDamageFilter pfnCallBack, int32_t nUnitFlags) {
     BOOL bAnyHit = FALSE;
     ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     pRoom = D2Common::Collision::DungeonFindRoomGame(pRoom, nCenterX, nCenterY);
@@ -2820,13 +2820,13 @@ BOOL __fastcall DamageApplyAreaOfEffectDamage(::SGAMEDATA * pGame, ::UNIT * pUni
           && SUnit::CheckIfCanAttackTarget(pGame, pOwner, sUnitFindData.phUnitsArray->aFoundUnitsList[i])
           && D2Common::Skills::HasLineOfSightToUnit(nCenterX, nCenterY, sUnitFindData.phUnitsArray->aFoundUnitsList[i], 0x805)) {
         D2DamageStrc sDamage = *pDamage;
-        if (pfnProc) {
-          if (IsBadCodePtr((FARPROC)pfnProc)) {
+        if (pfnCallBack) {
+          if (IsBadCodePtr((FARPROC)pfnCallBack)) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xda6);
             exit(-1);
           }
 
-          if (pfnProc(pGame, pUnit, sUnitFindData.phUnitsArray->aFoundUnitsList[i])) {
+          if (pfnCallBack(pGame, pUnit, sUnitFindData.phUnitsArray->aFoundUnitsList[i])) {
             MISSILES::MissilesMode::ApplyMissileHitDamage(pGame, pUnit, sUnitFindData.phUnitsArray->aFoundUnitsList[i], &sDamage);
             bAnyHit = TRUE;
           }
@@ -3188,7 +3188,7 @@ static void __stdcall sSendMercExperience(::SGAMEDATA * pGame, ::UNIT * pUnit, :
     }
 
     D2Common::Stats::StatsEx::SetUnitStat(pUnit2, STATS_EXPERIENCE, nNewExperience, 0);
-    GAME::SCmd::SendMercExperience(SUnit::UnitGetClient(pUnit, ".\\UNIT\\SUnitDmg.cpp", 0xfbd), pUnit2, 0xd, nOldExperience, nNewExperience);
+    GAME::SCmd::SendMercExperience(SUnit::UnitGetClientDebug(pUnit, ".\\UNIT\\SUnitDmg.cpp", 0xfbd), pUnit2, 0xd, nOldExperience, nNewExperience);
     int32_t nLevel;
     for (nLevel = nMercLevel; nLevel < nMaxLevel; nLevel++) {
       if (D2Common::Merc::GetBaseExperience(nLevel + 1, pHirelingTxt->expPerLvl) > nNewExperience) {

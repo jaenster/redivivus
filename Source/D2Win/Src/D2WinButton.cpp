@@ -166,7 +166,7 @@ BOOL __fastcall HandleMouseWheel(::D2WinButton * pButton, int32_t nWheelDelta) {
     }
 
     uint32_t dwControlState = pButton->sControl.dwState;
-    if (!(Fog::BitBuffer::gadwBitMasks[0] & dwControlState) || !(Fog::BitBuffer::gadwBitMasks[2] & dwControlState) || pButton->bPressed || pButton->bPressedInside) {
+    if (!(Fog::BitBuffer::gdwBitMasks[0] & dwControlState) || !(Fog::BitBuffer::gdwBitMasks[2] & dwControlState) || pButton->bPressed || pButton->bPressedInside) {
       return 0;
     }
 
@@ -259,7 +259,7 @@ BOOL __fastcall Draw(::D2WinButton * pButton) {
     }
 
     int nFrameBase = pButton->nCurrentImageIndex;
-    if (!(pButton->sControl.dwState & Fog::BitBuffer::gadwBitMasks[2]) || !(pButton->sControl.dwState & Fog::BitBuffer::gadwBitMasks[0])) {
+    if (!(pButton->sControl.dwState & Fog::BitBuffer::gdwBitMasks[2]) || !(pButton->sControl.dwState & Fog::BitBuffer::gdwBitMasks[0])) {
       nFrameBase += pButton->nFrameOffsetDisabled;
     } else {
       if (pButton->bPressed) {
@@ -275,9 +275,9 @@ BOOL __fastcall Draw(::D2WinButton * pButton) {
       }
     }
 
-    if (pButton->sControl.pDC6 && pButton->sControl.dwState & Fog::BitBuffer::gadwBitMasks[2]) {
+    if (pButton->sControl.pDC6 && pButton->sControl.dwState & Fog::BitBuffer::gdwBitMasks[2]) {
       DRAWMODE eDrawMode;
-      if (pButton->sControl.dwState & Fog::BitBuffer::gadwBitMasks[0] || pButton->nButtonFlags & 0x20) {
+      if (pButton->sControl.dwState & Fog::BitBuffer::gdwBitMasks[0] || pButton->nButtonFlags & 0x20) {
         eDrawMode = DRAW_SOLID;
       } else {
         eDrawMode = DRAW_TRANSPARENT;
@@ -293,14 +293,14 @@ BOOL __fastcall Draw(::D2WinButton * pButton) {
       sGfxData.nDirection = 0;
       for (int nRow = 0; nRow < nLastTileRow; ++nRow) {
         for (int nCol = 0; nCol < nTileCols; ++nCol) {
-          sGfxData.nFrameNumber = nFrameBase + nCol + 4 * nRow;
+          sGfxData.dwCel = nFrameBase + nCol + 4 * nRow;
           D2gfx::D2GFX::DrawImage(&sGfxData, nPosX + 0x100 * nCol, nBaseY + 0x100 * (nRow + 1), -1, eDrawMode, nullptr);
         }
       }
 
       if (nLastTileRow >= 0) {
         for (int nCol = 0; nCol < nTileCols; ++nCol) {
-          sGfxData.nFrameNumber = nFrameBase + nCol + 4 * nLastTileRow;
+          sGfxData.dwCel = nFrameBase + nCol + 4 * nLastTileRow;
           D2gfx::D2GFX::DrawImage(&sGfxData, nPosX + 0x100 * nCol, pButton->sControl.dwPosY, -1, eDrawMode, nullptr);
         }
       }
@@ -357,7 +357,7 @@ BOOL __stdcall Push(D2ControlMsg * pControlMsg) {
     }
 
     uint32_t dwState = pButton->sControl.dwState;
-    if (!(Fog::BitBuffer::gadwBitMasks[2] & dwState) || !(Fog::BitBuffer::gadwBitMasks[0] & dwState)) {
+    if (!(Fog::BitBuffer::gdwBitMasks[2] & dwState) || !(Fog::BitBuffer::gdwBitMasks[0] & dwState)) {
       return 0;
     }
     if (pButton->nButtonFlags & 2U) {
@@ -401,9 +401,9 @@ BOOL __stdcall Mouse(D2ControlMsg * pControlMsg) {
 
     int* pdwState = &pButton->sControl.dwState;
     bCallbackResult = 0;
-    *pdwState |= Fog::BitBuffer::gadwBitMasks[1];
-    if (!(Fog::BitBuffer::gadwBitMasks[2] & pButton->sControl.dwState) || !(Fog::BitBuffer::gadwBitMasks[0] & pButton->sControl.dwState)) {
-      pButton->sControl.dwState = pButton->sControl.dwState & Fog::BitBuffer::gadwInvBitMasks[1];
+    *pdwState |= Fog::BitBuffer::gdwBitMasks[1];
+    if (!(Fog::BitBuffer::gdwBitMasks[2] & pButton->sControl.dwState) || !(Fog::BitBuffer::gdwBitMasks[0] & pButton->sControl.dwState)) {
+      pButton->sControl.dwState = pButton->sControl.dwState & Fog::BitBuffer::gdwInvBitMasks[1];
       return 0;
     }
     if (!(pButton->nButtonFlags & 3)) {
@@ -425,7 +425,7 @@ BOOL __stdcall Mouse(D2ControlMsg * pControlMsg) {
     }
 
     pdwState = &pButton->sControl.dwState;
-    *pdwState &= Fog::BitBuffer::gadwInvBitMasks[1];
+    *pdwState &= Fog::BitBuffer::gdwInvBitMasks[1];
     return bCallbackResult;
 }
 
@@ -470,8 +470,8 @@ BOOL __stdcall HandleHotkey(D2ControlMsg * pControlMsg) {
     ::D2WinButton* pNewButton = D2_NEW_AT(::D2WinButton, ".\\Src\\D2WinButton.cpp", 0x24);
     memset(pNewButton, 0, sizeof(*pNewButton));
     pNewButton->sControl.eType = D2WIN_BUTTON;
-    pNewButton->sControl.dwState |= Fog::BitBuffer::gadwBitMasks[0];
-    pNewButton->sControl.dwState |= Fog::BitBuffer::gadwBitMasks[2];
+    pNewButton->sControl.dwState |= Fog::BitBuffer::gdwBitMasks[0];
+    pNewButton->sControl.dwState |= Fog::BitBuffer::gdwBitMasks[2];
     pNewButton->sControl.pDC6 = pDC6;
     pNewButton->sControl.dwPosX = nPosX;
     pNewButton->sControl.dwPosY = nPosY;

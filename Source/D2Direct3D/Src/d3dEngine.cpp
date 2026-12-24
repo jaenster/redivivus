@@ -127,7 +127,7 @@ void __stdcall CreateFontTextures() {
         exit(-1);
       }
 
-      if (gnD3DTextureCapFlags & Fog::BitBuffer::gadwBitMasks[10]) {
+      if (gnD3DTextureCapFlags & Fog::BitBuffer::gdwBitMasks[10]) {
         CopySurfacePixels((IDirectDrawSurface7*)g_pFontTextureSurface[nChar - ' '], pMemorySurface, 0x10);
       } else {
         ((IDirect3DTexture2*)g_pFontTextureHandle[nChar - ' '])->Load(pMemoryTexture);
@@ -244,14 +244,14 @@ BOOL __stdcall IsShadowBlendingEnabled() {
 
 void __fastcall DrawSolidRectEx(int nXStart, int nY1, int nXEnd, int nY2, BYTE dwColor, int nDrawMode) {
     D2D3DVertexStrc fV0x[4];
-    nXStart = min(max(nXStart, 0), RENDERER_nWindowWidth - 1); // steer-ok: windef.h min/max macros
-    nXEnd = min(max(nXEnd, 0), RENDERER_nWindowWidth - 1); // steer-ok: windef.h min/max macros
+    nXStart = min(max(nXStart, 0), gnBufferWidth - 1); // steer-ok: windef.h min/max macros
+    nXEnd = min(max(nXEnd, 0), gnBufferWidth - 1); // steer-ok: windef.h min/max macros
     if (nXStart == nXEnd) {
       return;
     }
 
-    nY1 = min(max(nY1, 0), RENDERER_nWindowHeight - 1); // steer-ok: windef.h min/max macros
-    nY2 = min(max(nY2, 0), RENDERER_nWindowHeight - 1); // steer-ok: windef.h min/max macros
+    nY1 = min(max(nY1, 0), gnBufferHeight - 1); // steer-ok: windef.h min/max macros
+    nY2 = min(max(nY2, 0), gnBufferHeight - 1); // steer-ok: windef.h min/max macros
     if (nY2 == nY1) {
       return;
     }
@@ -322,14 +322,14 @@ void __fastcall DrawSolidRectEx(int nXStart, int nY1, int nXEnd, int nY2, BYTE d
 
 void __fastcall DrawSolidRectAlpha(int nXStart, int nY1, int nXEnd, int nY2, DWORD dwColor, BYTE nAlpha) {
     D2D3DVertexStrc fV0x[4];
-    nXStart = min(max(nXStart, 0), RENDERER_nWindowWidth - 1); // steer-ok: windef.h min/max macros
-    nXEnd = min(max(nXEnd, 0), RENDERER_nWindowWidth - 1); // steer-ok: windef.h min/max macros
+    nXStart = min(max(nXStart, 0), gnBufferWidth - 1); // steer-ok: windef.h min/max macros
+    nXEnd = min(max(nXEnd, 0), gnBufferWidth - 1); // steer-ok: windef.h min/max macros
     if (nXStart == nXEnd) {
       return;
     }
 
-    nY1 = min(max(nY1, 0), RENDERER_nWindowHeight - 1); // steer-ok: windef.h min/max macros
-    nY2 = min(max(nY2, 0), RENDERER_nWindowHeight - 1); // steer-ok: windef.h min/max macros
+    nY1 = min(max(nY1, 0), gnBufferHeight - 1); // steer-ok: windef.h min/max macros
+    nY2 = min(max(nY2, 0), gnBufferHeight - 1); // steer-ok: windef.h min/max macros
     if (nY2 == nY1) {
       return;
     }
@@ -379,7 +379,7 @@ void __fastcall DrawSolidRectAlpha(int nXStart, int nY1, int nXEnd, int nY2, DWO
 
 void __fastcall DrawLine(int nXStart, int nYStart, int nXEnd, int nYEnd, BYTE dwColor, BYTE nAlpha) {
     D2D3DVertexStrc v1[2];
-    if (!((nXEnd >= 0 || nXStart >= 0) && (nXEnd < RENDERER_nWindowWidth || nXStart < RENDERER_nWindowWidth) && (nYEnd >= 0 || nYStart >= 0) && (nYEnd < RENDERER_nWindowHeight || nYStart < RENDERER_nWindowHeight))) {
+    if (!((nXEnd >= 0 || nXStart >= 0) && (nXEnd < gnBufferWidth || nXStart < gnBufferWidth) && (nYEnd >= 0 || nYStart >= 0) && (nYEnd < gnBufferHeight || nYStart < gnBufferHeight))) {
       return;
     }
 
@@ -452,7 +452,7 @@ void __fastcall DrawRect(RECT * pRect, DWORD nPaletteIndex) {
       nRight = nWidth + nXEnd;
       nCenterY = (nHeight >> 1) + nYStart;
       nYEnd = nHeight + nYStart;
-      if (!(nRight >= 0 && nXEnd <= RENDERER_nWindowWidth && nYEnd >= 0 && nYStart <= RENDERER_nWindowHeight)) {
+      if (!(nRight >= 0 && nXEnd <= gnBufferWidth && nYEnd >= 0 && nYStart <= gnBufferHeight)) {
         return;
       }
 
@@ -476,14 +476,14 @@ void __fastcall DrawRectEx(RECT * prc, DWORD nPaletteIndex) {
       exit(-1);
     }
 
-    int nLeft = D2_MIN(D2_MAX(prc->left, 0), RENDERER_nWindowWidth - 1);
-    int nRight = D2_MIN(D2_MAX(prc->right, 0), RENDERER_nWindowWidth - 1);
+    int nLeft = D2_MIN(D2_MAX(prc->left, 0), gnBufferWidth - 1);
+    int nRight = D2_MIN(D2_MAX(prc->right, 0), gnBufferWidth - 1);
     if (nLeft == nRight) {
       return;
     }
 
-    int nTop = D2_MIN(D2_MAX(prc->top, 0), RENDERER_nWindowHeight - 1);
-    int nBottom = D2_MIN(D2_MAX(prc->bottom, 0), RENDERER_nWindowHeight - 1);
+    int nTop = D2_MIN(D2_MAX(prc->top, 0), gnBufferHeight - 1);
+    int nBottom = D2_MIN(D2_MAX(prc->bottom, 0), gnBufferHeight - 1);
     if (nTop == nBottom) {
       return;
     }

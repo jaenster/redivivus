@@ -29,7 +29,7 @@ struct D2LinkNodeStrc {
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
 D2_PACKED_BEGIN struct __attribute__((packed)) D2TaskNodeStrc {
     /* 0x00 */ uint32_t dwTimestamp; // Due time (GetTimestamp + delay); lists are ordered by signed difference
-    /* 0x04 */ uint32_t dwCallbackId; // Dispatch halts at line 0x463 unless 0 (GameTickCallback)
+    /* 0x04 */ uint32_t eType; // Dispatch halts at line 0x463 unless 0 (GameTickCallback)
     /* 0x08 */ uint32_t dwUserData; // Game token at both enqueue sites; GameTickCallback passes it to QServerFindAndLockGame
     /* 0x0C */ D2LinkNodeStrc sLink; // Link in a slot's sTaskList
 }; D2_PACKED_END
@@ -38,7 +38,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2TaskNodeStrc {
 #ifndef D2_DEFINED_D2TaskQueueSlotStrc
 #define D2_DEFINED_D2TaskQueueSlotStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2TaskQueueSlotStrc {
-    /* 0x00 */ uint32_t nSlotIndex; // index into gaTaskQueueHeadArray / aTaskQueueCriticalSections (0..31); stored at 005649c9
+    /* 0x00 */ uint32_t dwTaskQ; // index into gaTaskQueueHeadArray / aTaskQueueCriticalSections (0..31); stored at 005649c9
     /* 0x04 */ int32_t nTaskCount; // tasks enqueued into this slot; 0 at 005649cb, +1 per task at 00564ad6
     /* 0x08 */ D2LinkNodeStrc sTaskList; // self-linked head of this slot's task list (005649d2..005649d7)
     /* 0x10 */ D2LinkNodeStrc sSlotLink; // link in the gsTaskQueueListHead ring of slots
@@ -59,7 +59,7 @@ typedef struct D2LinkNodeStrc * PD2TaskQueueSlotLink;
 
 namespace D2Game::GAME::Task {
 
-extern struct D2TaskQueueSlotStrc * gaTaskQueueHeadArray[32];
+extern struct D2TaskQueueSlotStrc * gaTaskQueueHeadArray[TASKQSLOTS];
 
 } // namespace D2Game::GAME::Task
 

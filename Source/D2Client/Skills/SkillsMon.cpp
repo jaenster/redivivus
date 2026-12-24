@@ -1124,7 +1124,7 @@ BOOL __fastcall CltDoFuncMonRandomScatterMissiles(::UNIT * pUnit, eD2Skills eSki
     sSkillArg.nY = D2Common::Units::UnitGetGameY(pUnit);
     sSkillArg.nMissileTxtNo = eMissileId;
     sSkillArg.nSkillLevel = nSkillLvl;
-    sSkillArg.fpFunction = SetMissilePathRandom;
+    sSkillArg.pfnModify = SetMissilePathRandom;
     BOOL bGotCoords = Skills::GetCooordinates(pUnit, &sSkillArg.nUnitX, &sSkillArg.nUnitY);
     if (bGotCoords) {
       int nMissileIdx;
@@ -1824,7 +1824,7 @@ BOOL __fastcall CltDoFuncMonComponentOffsetMissileA(::UNIT * pUnit, eD2Skills eS
       if (pUnit) {
         pUnit->eUnitFlags |= UNITFLAG_SKSRVDOFUNC;
       }
-      if (pSkillTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) {
+      if (pSkillTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gdwBitMasks[1]) {
         UNIT::Missile::CreateFromUnitWithOffset(pUnit, (eMissilesId)nMissileId, 0, 0, 0, 0, eSkill, nSkillLvl, 0);
       } else {
         Skills::CreateMissileAtSkillTarget(pUnit, (eMissilesId)nMissileId, eSkill, nSkillLvl);
@@ -1865,7 +1865,7 @@ BOOL __fastcall CltDoFuncMonComponentOffsetMissileB(::UNIT * pUnit, eD2Skills eS
       if (pUnit) {
         pUnit->eUnitFlags |= UNITFLAG_SKSRVDOFUNC;
       }
-      if (pSkillTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) {
+      if (pSkillTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gdwBitMasks[1]) {
         UNIT::Missile::CreateFromUnitWithOffset(pUnit, (eMissilesId)nMissileId, 0, 0, 0, 0, eSkill, nSkillLvl, 0);
       } else {
         Skills::CreateMissileAtSkillTarget(pUnit, (eMissilesId)nMissileId, eSkill, nSkillLvl);
@@ -1903,7 +1903,7 @@ BOOL __fastcall CltDoFuncMonArrowModifierCreateMissile(::UNIT * pUnit, eD2Skills
       return 0;
     }
 
-    if (pSkillTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) {
+    if (pSkillTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gdwBitMasks[1]) {
       UNIT::Missile::CreateFromUnitWithOffset(pUnit, (eMissilesId)nCltMissile, 0, 0, 0, 0, eSkill, nSkillLvl, 0);
     } else {
       Skills::CreateMissileAtSkillTarget(pUnit, (eMissilesId)nCltMissile, eSkill, nSkillLvl);

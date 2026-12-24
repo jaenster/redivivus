@@ -885,7 +885,7 @@ struct D2DrlgEnvironmentStrc {
     /* 0x1C */ float fCos; // Negative cosine of light angle (for intensity calculation)
     /* 0x20 */ float fLast; // Previous light value, always set to 0.0
     /* 0x24 */ float fSin; // Sine of light angle (for intensity calculation)
-    /* 0x28 */ int nTimeRate; // Current time rate multiplier from gnTimeRates table
+    /* 0x28 */ int nCycleTime; // Current time rate multiplier from gnTimeRates table
     /* 0x2C */ int nTimeRateIndex; // Index into gnTimeRates[] (0-2), cycles via SetNextTimeRate
     /* 0x30 */ int bEclipse; // BOOL - TRUE during Tainted Sun quest eclipse effect
     /* 0x34 */ int nLastBaseTime; // Last base time (nTicks/nTimeRate), used for change detection in UpdateCycleIndex
@@ -1376,7 +1376,7 @@ struct D2PathPointStrc {
 #define D2_DEFINED_D2DynamicPathStrc
 #pragma pack(push, 1)
 struct D2DynamicPathStrc {
-    /* 0x000 */ D2DynamicPathCoordsUnion Coords; // Fixed-point world pos (hi=tile, lo=subtile)
+    /* 0x000 */ D2DynamicPathCoordsUnion tGameCoord; // Fixed-point world pos (hi=tile, lo=subtile)
     /* 0x008 */ POINT ScreenPos; // Screen X/Y derived from world coords
     /* 0x010 */ D2PathPointStrc tTargetCoord; // Target subtile X/Y; read and copied as one dword (0x0064939b, 0x00649a5d, 0x0067a2bc)
     /* 0x014 */ D2PathPointStrc tPrevTargetCoord; // Previous target X/Y; copied as one dword (0x00465153)
@@ -1632,8 +1632,8 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2InventoryBodyStrc {
 struct D2InventoryGridInfoStrc {
     /* 0x00 */ struct UNIT * pFirstItem; // First item in this grid page
     /* 0x04 */ struct UNIT * pLastItem; // Last item in this grid page
-    /* 0x08 */ uint8_t bWidth;
-    /* 0x09 */ uint8_t bHeight;
+    /* 0x08 */ uint8_t bCols;
+    /* 0x09 */ uint8_t bRows;
     /* 0x0A */ short nPad;
     /* 0x0C */ struct UNIT * * pGridCells; // Width*Height flat array of struct UNIT* cells (one per grid square), indexed [bWidth*y + x]
 };
@@ -1739,7 +1739,7 @@ struct D2ItemStatCostOpRelationStrc {
 D2_PACKED_BEGIN struct __attribute__((packed)) D2ItemStatCostTxt {
     /* 0x000 */ uint16_t stat;
     /* 0x002 */ uint16_t pad_02;
-    /* 0x004 */ uint8_t aItemStatFlags[4]; // bit array: aItemStatFlags[n >> 3] & gadwBitMasks[n & 7]; bit n is D2ItemStatCostFlags (1 << n)
+    /* 0x004 */ uint8_t aItemStatFlags[4]; // bit array: aItemStatFlags[n >> 3] & gdwBitMasks[n & 7]; bit n is D2ItemStatCostFlags (1 << n)
     /* 0x008 */ uint8_t bSendBits;
     /* 0x009 */ uint8_t bSendParamBits;
     /* 0x00A */ char bCSaveBits;
@@ -3434,7 +3434,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SkillArgStrc {
     /* 0x48 */ uint32_t nAttBonus; // monster tohit stat, used when nFlags & 0x1000 (CreatingAMissile 0056ecb0)
     /* 0x4C */ uint32_t nTotalFrames;
     /* 0x50 */ uint32_t nLightRadius; // duplicate of the nLightOverride name at 0x38 before; no known consumer
-    /* 0x54 */ void (__fastcall *fpFunction)(struct UNIT *, intptr_t); // Optional per-missile init callback, invoked by CreatingMissile @0059fe30 as MOV EDX,[ESI+0x58] / MOV ECX,EBX / CALL EAX - pure __fastcall, two register args, no stack args, return discarded.
+    /* 0x54 */ void (__fastcall *pfnModify)(struct UNIT *, intptr_t); // Optional per-missile init callback, invoked by CreatingMissile @0059fe30 as MOV EDX,[ESI+0x58] / MOV ECX,EBX / CALL EAX - pure __fastcall, two register args, no stack args, return discarded.
     /* 0x58 */ intptr_t nFunctionParam; // second argument of fpFunction (fpMissileInitFunction nFunctionParam): a missile index, quadrant offset, revive count or a unit pointer depending on the caller; MakeMissile 004cd540 passes it through as int32_t
 }; D2_PACKED_END
 #endif // D2_DEFINED_D2SkillArgStrc
@@ -5765,7 +5765,7 @@ inline BOOL __fastcall MonsterClassTestFlag(int32_t nMonStatsId, TxtMonStatsFiel
       return 0;
     }
 
-    return (uint32_t)(uint8_t)pMonStatsTxt->Code[((int)nBitOffset >> 3) - 4] & Fog::BitBuffer::gadwBitMasks[nBitOffset & primeevil];
+    return (uint32_t)(uint8_t)pMonStatsTxt->Code[((int)nBitOffset >> 3) - 4] & Fog::BitBuffer::gdwBitMasks[nBitOffset & primeevil];
 }
 #endif // D2_DEFINED_INLINE_00457490
 #ifndef D2_DEFINED_INLINE_00463900

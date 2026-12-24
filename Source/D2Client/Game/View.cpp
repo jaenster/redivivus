@@ -525,47 +525,47 @@ static void sDrawBackgroundAncients(::UNIT * pPlayerUnit) {
     memset(&sGfxData, 0, sizeof(sGfxData));
     if (pSummitDC6) {
       sGfxData.pDC6 = pSummitDC6;
-      sGfxData.nFrameNumber = nCloudFrame;
+      sGfxData.dwCel = nCloudFrame;
       D2gfx::D2GFX::DrawImage(&sGfxData, nScrollOffset, 0x100, -1, DRAW_SOLID, nullptr);
       nTileFrameX = (int)(nCloudFrame + 1) % 4;
-      sGfxData.nFrameNumber = nTileFrameX;
+      sGfxData.dwCel = nTileFrameX;
       D2gfx::D2GFX::DrawImage(&sGfxData, nScrollOffset + 0x100, 0x100, -1, DRAW_SOLID, nullptr);
       nFrameIdx = (int)(nCloudFrame + 2) % 4;
-      sGfxData.nFrameNumber = nFrameIdx;
+      sGfxData.dwCel = nFrameIdx;
       D2gfx::D2GFX::DrawImage(&sGfxData, nScrollOffset + 0x200, 0x100, -1, DRAW_SOLID, nullptr);
       nTileFrame3 = (int)(nCloudFrame + 3) % 4;
-      sGfxData.nFrameNumber = nTileFrame3;
+      sGfxData.dwCel = nTileFrame3;
       D2gfx::D2GFX::DrawImage(&sGfxData, nScrollOffset + 0x300, 0x100, -1, DRAW_SOLID, nullptr);
       if (nScrollOffset > 0) {
-        sGfxData.nFrameNumber = nTileFrame3;
+        sGfxData.dwCel = nTileFrame3;
         D2gfx::D2GFX::DrawImage(&sGfxData, nScrollOffset - 0x100, 0x100, -1, DRAW_SOLID, nullptr);
       }
 
-      sGfxData.nFrameNumber = nCloudFrame + 4;
+      sGfxData.dwCel = nCloudFrame + 4;
       D2gfx::D2GFX::DrawImage(&sGfxData, nScrollOffset, 0x200, -1, DRAW_SOLID, nullptr);
-      sGfxData.nFrameNumber = nTileFrameX + 4;
+      sGfxData.dwCel = nTileFrameX + 4;
       D2gfx::D2GFX::DrawImage(&sGfxData, nScrollOffset + 0x100, 0x200, -1, DRAW_SOLID, nullptr);
-      sGfxData.nFrameNumber = nFrameIdx + 4;
+      sGfxData.dwCel = nFrameIdx + 4;
       D2gfx::D2GFX::DrawImage(&sGfxData, nScrollOffset + 0x200, 0x200, -1, DRAW_SOLID, nullptr);
-      sGfxData.nFrameNumber = nTileFrame3 + 4;
+      sGfxData.dwCel = nTileFrame3 + 4;
       D2gfx::D2GFX::DrawImage(&sGfxData, nScrollOffset + 0x300, 0x200, -1, DRAW_SOLID, nullptr);
       if (nScrollOffset > 0) {
-        sGfxData.nFrameNumber = nTileFrame3 + 4;
+        sGfxData.dwCel = nTileFrame3 + 4;
         D2gfx::D2GFX::DrawImage(&sGfxData, nScrollOffset - 0x100, 0x200, -1, DRAW_SOLID, nullptr);
       }
 
       dwResMode = D2gfx::D2GFX::GetResolutionMode();
       if (dwResMode == 2) {
-        sGfxData.nFrameNumber = nCloudFrame + 8;
+        sGfxData.dwCel = nCloudFrame + 8;
         D2gfx::D2GFX::DrawImage(&sGfxData, nScrollOffset, 0x300, -1, DRAW_SOLID, nullptr);
-        sGfxData.nFrameNumber = nTileFrameX + 8;
+        sGfxData.dwCel = nTileFrameX + 8;
         D2gfx::D2GFX::DrawImage(&sGfxData, nScrollOffset + 0x100, 0x300, -1, DRAW_SOLID, nullptr);
-        sGfxData.nFrameNumber = nFrameIdx + 8;
+        sGfxData.dwCel = nFrameIdx + 8;
         D2gfx::D2GFX::DrawImage(&sGfxData, nScrollOffset + 0x200, 0x300, -1, DRAW_SOLID, nullptr);
-        sGfxData.nFrameNumber = nTileFrame3 + 8;
+        sGfxData.dwCel = nTileFrame3 + 8;
         D2gfx::D2GFX::DrawImage(&sGfxData, nScrollOffset + 0x300, 0x300, -1, DRAW_SOLID, nullptr);
         if (nScrollOffset > 0) {
-          sGfxData.nFrameNumber = nTileFrame3 + 8;
+          sGfxData.dwCel = nTileFrame3 + 8;
           D2gfx::D2GFX::DrawImage(&sGfxData, nScrollOffset - 0x100, 0x300, -1, DRAW_SOLID, nullptr);
         }
       }
@@ -613,9 +613,9 @@ static void sDrawBackgroundAncients(::UNIT * pPlayerUnit) {
     do {
       nCloudIdx = *(int*)((char*)gaAncientsCloudXPos + nScrollOffset) / 16;
       sGfxData.pDC6 = gpCloudBackgroundDC6;
-      sGfxData.nFrameNumber = 0;
+      sGfxData.dwCel = 0;
       D2gfx::D2GFX::DrawImage(&sGfxData, nCloudIdx, *(int32_t*)((char*)gaAncientsCloudYPos + nScrollOffset), -0x22222223, DRAW_LIGHTTRANSPARENT, nullptr);
-      sGfxData.nFrameNumber = 1;
+      sGfxData.dwCel = 1;
       D2gfx::D2GFX::DrawImage(&sGfxData, nCloudIdx + 0x100, *(int32_t*)((char*)gaAncientsCloudYPos + nScrollOffset), -0x22222223, DRAW_LIGHTTRANSPARENT, nullptr);
       nScrollOffset += 4;
     } while (nScrollOffset < 0x28);
@@ -814,18 +814,18 @@ void __fastcall ViewDraw2(TVIEWDATA * pGameView) {
         gpCloudBackgroundDC6 = 0;
       }
     }
-    if (pGameView->sWall2.dwWall2PassMask & Fog::BitBuffer::gadwBitMasks[0]) {
+    if (pGameView->sWall2.dwWall2PassMask & Fog::BitBuffer::gdwBitMasks[0]) {
       Draw::UnderFloor(pGameView);
     }
 
     Draw::DFloorDraw(pGameView);
     D2Client::Draw::Weather::RainEffectOnFloor();
-    if (pGameView->sWall2.dwWall2PassMask & Fog::BitBuffer::gadwBitMasks[3]) {
+    if (pGameView->sWall2.dwWall2PassMask & Fog::BitBuffer::gdwBitMasks[3]) {
       Draw::DShadowPass(pGameView);
     }
 
     Draw::DWallPass(pGameView);
-    if (pGameView->sWall2.dwWall2PassMask & Fog::BitBuffer::gadwBitMasks[1]) {
+    if (pGameView->sWall2.dwWall2PassMask & Fog::BitBuffer::gdwBitMasks[1]) {
       Draw::DRoofDraw(pGameView);
     }
     if (gnFrameDrawCounter) {
@@ -882,7 +882,7 @@ void __fastcall ShakeAdjustCenterByShake(uint32_t * pCenterX, uint32_t * pCenter
 namespace D2Client::Sound {
 
 BOOL __stdcall IsDirectSoundAvailable() {
-    if (!GAME::Sound::pAudioMixerInterface) {
+    if (!GAME::Sound::sgfSoundChannelsActive) {
       return 0;
     }
 
@@ -892,7 +892,7 @@ BOOL __stdcall IsDirectSoundAvailable() {
 
 // 1.14d mac: 000945e7
 BOOL __stdcall IsEaxAvailable() {
-    if (!GAME::Sound::pAudioMixerInterface) {
+    if (!GAME::Sound::sgfSoundChannelsActive) {
       return 0;
     }
 

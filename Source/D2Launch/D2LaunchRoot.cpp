@@ -93,7 +93,7 @@ BOOL __stdcall MainMenuConnectViaTCPIPAndSelectChar(D2ControlMsg * pControlMsg) 
 }
 
 BOOL __stdcall MainMenuOnPressSkipEmailAddress(D2ControlStrc * pControl) {
-    Launcher::gpBNetCallbacks->pfnSendSetEmail("");
+    Launcher::gptComInt->pfnSendSetEmail("");
     D2Win::Src::D2WinMain::ClearMessageLoopFlag();
     return 1;
 }

@@ -57,14 +57,14 @@ struct D3DSubtileCacheNodeStrc * __fastcall RemoveNodeByIndex(struct D3DSubtileC
 // fewer than 2 nodes are in use, otherwise RemoveNodeByIndex(nIndex-1) then
 // InsertNodeAtTail. Halts on line 199 (nIndex 0), 200 (nIndex > nMaxNodes) or 0xc9 (negative).
 // Provenance: 1.14d asm 006bacb0; Direct3D twin of PromoteNodeToMRU (0050f0f0).
-void __fastcall PromoteNodeToMRU(struct D3DSubtileCacheStrc * pCache, int nIndex);
+void __fastcall PromoteNodeToMRU(struct D3DSubtileCacheStrc * tCache, int nIndex);
 // Removes the subtile-cache node at 0-based nTileIndex (RemoveNodeByIndex), clears the word at
 // +4 of its subtile (the subtile's 1-based texture-cache index) and detaches it when one is attached,
 // then appends the node to the free list and decrements nUsedCount. No-op when the cache is empty.
 // Provenance: 1.14d asm 006bad70; Direct3D twin of InvalidateByIndex (0050f1b0).
 void __fastcall InvalidateByIndex(struct D3DSubtileCacheStrc * pCache, int nTileIndex);
 // @sourcefile .\Src\d3dSubtileCache.cpp
-void __fastcall Free(struct D3DSubtileCacheStrc * pCache, BOOL bInvalidateAll);
+void __fastcall Free(struct D3DSubtileCacheStrc * tCache, BOOL bInvalidateAll);
 int32_t __fastcall EnsureAvailableNode(struct D3DSubtileCacheStrc * pCache);
 #endif // D2_MODULE_D2Direct3D
 // 2 internal functions (defined in .cpp)

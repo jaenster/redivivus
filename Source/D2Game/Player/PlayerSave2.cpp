@@ -139,7 +139,7 @@ void __fastcall SaveMercData(::SGAMEDATA * pGame, ::UNIT * pUnit, D2SaveFileHead
 // 1.14d mac: 0020adb0
 int32_t __fastcall SaveHeader(::SGAMEDATA * pGame, ::UNIT * pUnit, uint8_t * * pStartAddress, uint8_t * pEndAddress) {
     uint8_t* pSection = *pStartAddress;
-    SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrSave2.cpp", 0x1b4);
+    SCLIENT* pClient = UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrSave2.cpp", 0x1b4);
     if (!pClient) {
       return 2;
     }
@@ -180,7 +180,7 @@ int32_t __fastcall SaveHeader(::SGAMEDATA * pGame, ::UNIT * pUnit, uint8_t * * p
     sSaveHeader.nInitSeed = pGame->pInitSeed.nSeedLow;
     sSaveHeader.nConst16 = 0x10;
     sSaveHeader.nMaxSkillsCount = (uint8_t)D2Common::ITEMS::Items::sgptDataTable->nSkillCountMaxPerClass;
-    if (GAME::Clients::HasWeaponSwapped(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrSave2.cpp", 0x1dd))) {
+    if (GAME::Clients::HasWeaponSwapped(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrSave2.cpp", 0x1dd))) {
       sSaveHeader.dwWeaponSwapFlags |= 1;
     }
 
@@ -357,7 +357,7 @@ BOOL __fastcall SaveStats(::SGAMEDATA * pGame, ::UNIT * pUnit, uint8_t * * pStar
           D2ItemStatCostTxt* pStatCostTxt = D2Common::ITEMS::Items::TXT_ItemStatCost_GetLineInline((eD2UnitStat)nStatId);
           if (pStatCostTxt && (uint8_t)pStatCostTxt->bCSaveBits > 0) {
             if ((uint8_t)pStatCostTxt->bCSaveBits < 32) {
-              if (pStatCostTxt->aItemStatFlags[1] & Fog::BitBuffer::gadwBitMasks[5]) {
+              if (pStatCostTxt->aItemStatFlags[1] & Fog::BitBuffer::gdwBitMasks[5]) {
                 int nMin = -1 << ((uint8_t)pStatCostTxt->bCSaveBits - 1);
                 nValue = min(max(nValue, nMin), (1 << ((uint8_t)pStatCostTxt->bCSaveBits - 1)) - 1);
               } else {
@@ -392,7 +392,7 @@ int __fastcall SaveSkills(::SGAMEDATA * pGame, ::UNIT * pUnit, uint8_t * * pStar
 
     *(uint16_t*)pCursor = 0x6669;
     pCursor += 2;
-    int nClassId = GAME::Clients::GetPlayerClassId(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrSave2.cpp", 0x307));
+    int nClassId = GAME::Clients::GetPlayerClassId(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrSave2.cpp", 0x307));
     if (nClassId >= 7) {
       return 2;
     }
@@ -921,7 +921,7 @@ int __fastcall ReadStatsLong(::SGAMEDATA * pGame, ::UNIT * pUnit, short * * ppRe
       }
 
       uint32_t nValue;
-      if ((uint8_t)pStatCostTxt->bCSaveBits < 32 && pStatCostTxt->aItemStatFlags[1] & Fog::BitBuffer::gadwBitMasks[5]) {
+      if ((uint8_t)pStatCostTxt->bCSaveBits < 32 && pStatCostTxt->aItemStatFlags[1] & Fog::BitBuffer::gdwBitMasks[5]) {
         nValue = Fog::BitBuffer::ReadSigned(&bitBuf, (uint8_t)pStatCostTxt->bCSaveBits);
       } else {
         nValue = Fog::BitBuffer::ReadUnsigned(&bitBuf, (uint8_t)pStatCostTxt->bCSaveBits);
@@ -960,7 +960,7 @@ int __fastcall ReadStats(::SGAMEDATA * pGameStrc, ::UNIT * pUnit, short * * ppRe
 
     int nPresentStats = 0;
     for (int nStat = 0; nStat < nStatCount; nStat++) {
-      if (pBitmask[nStat >> 3] & Fog::BitBuffer::gadwBitMasks[nStat & 7]) {
+      if (pBitmask[nStat >> 3] & Fog::BitBuffer::gdwBitMasks[nStat & 7]) {
         int32_t nValue = *(int32_t*)(pData + 4 * nPresentStats);
         nPresentStats++;
         D2Common::Stats::StatsEx::SetUnitStat(pUnit, (eD2UnitStat)nStat, nValue, 0);
@@ -996,7 +996,7 @@ int __fastcall LoadHardSkills(::SGAMEDATA * pGameStrc, ::UNIT * pUnit, short * *
       return 0x13;
     }
 
-    SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrSave2.cpp", 0x6ed);
+    SCLIENT* pClient = UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrSave2.cpp", 0x6ed);
     if (!pClient) {
       return 0x13;
     }
@@ -1057,7 +1057,7 @@ int __fastcall PlrSaveLoadCorpseFromBuffer(::SGAMEDATA * pGame, ::UNIT * pUnit, 
       uint8_t* pItemData;
     } sFrame;
     uint8_t* pReadPtr = *ppCorpseList;
-    sFrame.pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrSave2.cpp", 0x733);
+    sFrame.pClient = UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrSave2.cpp", 0x733);
     if (!sFrame.pClient) {
       if (pnErrorCode) {
         *pnErrorCode = 0x65;
@@ -1352,7 +1352,7 @@ int __fastcall LoadGolem(::SGAMEDATA * pGame, ::UNIT * pUnit, uint8_t * * ppRead
         nGolemGUID = ((::UNIT*)pGolem)->dwId;
       }
 
-      pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrSave2.cpp", 0x889);
+      pClient = UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrSave2.cpp", 0x889);
       GAME::Clients::SetGolem(pClient, nGolemGUID);
     }
 
@@ -1406,7 +1406,7 @@ void __fastcall SetStatsAndHotkeys(::SGAMEDATA * pGameStrc, ::UNIT * pUnit, int3
     ::SGAMEDATA* pGameSaved;
     pGameSaved = pGameStrc;
     SCLIENT* pClientLocal;
-    pClientLocal = UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrSave2.cpp", 0x8ae);
+    pClientLocal = UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrSave2.cpp", 0x8ae);
     D2UnitDataPlayerStrc* pPlayerData;
     pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     int iHotkey;

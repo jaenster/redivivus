@@ -189,7 +189,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
         sPacket.nPacketId = ']';
         sPacket.nQuestId = ' ';
         sPacket.nAlertFlags = '\x02';
-        GAME::SCmd::SendQuestState(UNIT::SUnit::UnitGetClient(pQuestArgs->pPlayer, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q2.cpp", 0x14e), &sPacket);
+        GAME::SCmd::SendQuestState(UNIT::SUnit::UnitGetClientDebug(pQuestArgs->pPlayer, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q2.cpp", 0x14e), &sPacket);
       }
     }
 

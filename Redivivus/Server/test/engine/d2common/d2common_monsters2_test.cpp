@@ -65,8 +65,8 @@ TestMonster * MakeMonster(int nClassId, int nX, int nY) {
     t->u.nClassId = nClassId;
     t->u.pPath.pDynamicPath = &t->path;
     t->u.uTypeData.ptMonsterInfo = &t->data;
-    t->path.Coords.tFixed.x = (nX << 16) | 0x8000;
-    t->path.Coords.tFixed.y = (nY << 16) | 0x8000;
+    t->path.tGameCoord.tFixed.x = (nX << 16) | 0x8000;
+    t->path.tGameCoord.tFixed.y = (nY << 16) | 0x8000;
     return t;
 }
 

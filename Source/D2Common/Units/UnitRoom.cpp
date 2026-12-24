@@ -19,7 +19,7 @@
 namespace D2Common::Unit {
 
 // Validates that pUnit's current tile coordinates lie within pRoom's bounds and that pUnit is in the room's unit list. Returns 1 if position is valid and unit is found in list. If coordinates are out of bounds or the unit is absent from the list, halts with a fatal error (bHaltIfPresent=1) or returns 0 (bHaltIfPresent=0). Handles both dynamic-path (monsters/players) and static-path (objects/items) coordinate sources.
-static BOOL __stdcall sDrlgRoomCheckUnitPosition(int32_t bHaltIfPresent, ROOM * pRoom, UNIT * pUnit) {
+static BOOL __stdcall sTestUnitInRoom(int32_t bHaltIfPresent, ROOM * pRoom, UNIT * pUnit) {
     int nUnitX;
     int nUnitY;
     D2DrlgRoomCoordsStrc roomCoords;
@@ -46,17 +46,17 @@ static BOOL __stdcall sDrlgRoomCheckUnitPosition(int32_t bHaltIfPresent, ROOM * 
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2e);
       exit(-1);
     } else {
-      UNIT* pUnitIter;
-      pUnitIter = pRoom->pUnitList;
+      UNIT* pUnitCurr;
+      pUnitCurr = pRoom->pUnitList;
       while (true) {
-        if (!pUnitIter) {
+        if (!pUnitCurr) {
           return 1;
         }
-        if (pUnit == pUnitIter) {
+        if (pUnit == pUnitCurr) {
           break;
         }
 
-        pUnitIter = pUnitIter->ptRoomNext;
+        pUnitCurr = pUnitCurr->ptRoomNext;
       }
 
       if (!bHaltIfPresent) {
@@ -232,7 +232,7 @@ BOOL __stdcall DrlgRoomAddUnitToRoomList(UNIT * pUnit, ROOM * pRoom, UNIT_TYPE n
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x49);
       exit(-1);
     } else {
-      _bValid = sDrlgRoomCheckUnitPosition(1, pRoom, pUnit);
+      _bValid = sTestUnitInRoom(1, pRoom, pUnit);
       if (!_bValid) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x52);
         exit(-1);

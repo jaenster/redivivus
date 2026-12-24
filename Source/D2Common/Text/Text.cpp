@@ -192,7 +192,7 @@ void __stdcall BuildPacket0x27Messages(D2SCmdPresetTalkMessageListStrc * pTextHe
         if (!pCurEntry) {
           return;
         }
-        if (nSlot >= 8) {
+        if (nSlot >= MAX_TEXT_LIST_NODES) {
           break;
         }
 
@@ -226,7 +226,7 @@ void __stdcall StoreMessages(D2SCmdPresetTalkMessageListStrc * pTextHead, uint8_
       exit(-1);
     } else {
       sFreeAllMessages(pTextHead);
-      if (!(*pPacketData < 8)) {
+      if (!(*pPacketData < MAX_TEXT_LIST_NODES)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x112);
         exit(-1);
       }

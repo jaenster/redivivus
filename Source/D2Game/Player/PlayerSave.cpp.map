@@ -696,7 +696,7 @@
         "SaveToFileBnet",
         "__security_check_cookie",
         "CreateSaveFile",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "GetSaveChecksum",
         "CalcChecksum",
         "GetSaveGame",
@@ -873,7 +873,7 @@
         "SaveGameAllGameTypes",
         "__security_check_cookie",
         "GetInteractInfo",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "GetAccountName",
         "GetClientContainer",
         "GetRealm"
@@ -1607,7 +1607,7 @@
       "calledFunctions": [
         "sOldSaveGameLoadingPart7Part1",
         "CreateUnit",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SetClient",
         "GetCharName",
         "SetNameInPlayerData",
@@ -1883,7 +1883,7 @@
       "namespace": "D2Game::PLAYER::PlayerSave",
       "calledFunctions": [
         "OldSaveGameLoadingPart9",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SetGotkeyInfo",
         "SetShiftLeftSkillData",
         "SetShiftRightSkillData"

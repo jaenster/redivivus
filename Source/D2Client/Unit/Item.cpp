@@ -739,7 +739,7 @@ static void sPlayItemDropSound(::UNIT * pUnit) {
 // Sets an item unit's animation mode and places it in the world. For mode Run (on-ground targetable), initialises a static path, blocks collision, and adds the unit to pRoom. For mode TownNeutral (dropped item), does the same and also plays the drop sound. Modes Death/Neutral/Walk/TownWalk/GetHit clear the targetable flag. When bInitItemData is non-zero, marks the item identified, allocates a fresh stat list, and creates an inventory struct if the item type supports one.
 // 1.14d mac: 001009c1
 void __fastcall SetAnimModeAndPlace(::UNIT * pUnit, ROOM * pRoom, int32_t nX, int32_t nY, int32_t nAnimMode, int32_t bInitItemData) {
-    if (nAnimMode >= 7) {
+    if (nAnimMode >= NUM_ITEMMODES) {
       return;
     }
     if ((UnitGetMode(pUnit) == ITEM_MODE_FLIPPY || UnitGetMode(pUnit) == ITEM_MODE_GROUND) && nAnimMode != ITEM_MODE_FLIPPY && nAnimMode != ITEM_MODE_GROUND) {

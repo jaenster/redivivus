@@ -18,7 +18,7 @@ namespace {
 namespace MM = D2Game::Monster::MonsterMode;
 
 // monstats.txt rows: zombie1, sandleaper1 (BaseId 78, the one MonsterUtilTestModeMove takes), siegebeast1
-// (BaseId 441 MonsterUnitBeast: Skill1 Siege Beast Stomp in Sk1mode A2).
+// (BaseId 441 MONSTERCLASS_SIEGE_BEAST: Skill1 Siege Beast Stomp in Sk1mode A2).
 constexpr int kZombie = 5;
 constexpr int kSandLeaper = 78;
 constexpr int kSiegeBeast = 441;

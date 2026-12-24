@@ -252,7 +252,7 @@ static uint32_t __stdcall sNPCBeginInteraction(::SGAMEDATA * pGame, D2MonsterAiS
       }
     }
 
-    SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pPlayer, ".\\MONSTER\\MonsterAI.cpp", 0x1c4);
+    SCLIENT* pClient = UNIT::SUnit::UnitGetClientDebug(pPlayer, ".\\MONSTER\\MonsterAI.cpp", 0x1c4);
     D2MonsterAiSubStrc* pNewAiSub = D2_NEW_POOL_AT(pGame->pMemoryPool, D2MonsterAiSubStrc, ".\\MONSTER\\MonsterAI.cpp", 0x1c7);
     pNewAiSub->pUnit = pPlayer;
     D2MonsterAiSubStrc* pExistingAiSub = pAi->pAiSub;
@@ -505,7 +505,7 @@ using ::D2Common::Units::GetTypeInline;
 // nSwitchAiMode arrives in EDX, survives the UnitHasSwitchAiSet call (that callee clobbers only EAX/ECX) and is stored to nAiRelated2.
 // 1.14d mac: 001d930b
 BOOL __fastcall AiSetSwitchAiTargetParams(::UNIT * pUnit, int32_t nSwitchAiMode, uint32_t nTargetGUID) {
-    if (GetTypeInline(pUnit) != UNIT_MONSTER || nSwitchAiMode >= 5) {
+    if (GetTypeInline(pUnit) != UNIT_MONSTER || nSwitchAiMode >= NUM_MONSTERTARGETS) {
       return 0;
     }
 
@@ -616,7 +616,7 @@ void __fastcall ClearAISub(::SGAMEDATA * pGame, ::UNIT * pUnit, fpAiClear fpFunc
     while (pAiSub) {
       BOOL bHasInteractInfo;
       pNext = pAiSub->pNext;
-      GAME::SCmd::SendInteractionStop(UNIT::SUnit::UnitGetClient(pAiSub->pUnit, ".\\MONSTER\\MonsterAI.cpp", 0x35c), 'b', '\x01', D2Common::Units::GetGUID(pUnit), 0);
+      GAME::SCmd::SendInteractionStop(UNIT::SUnit::UnitGetClientDebug(pAiSub->pUnit, ".\\MONSTER\\MonsterAI.cpp", 0x35c), 'b', '\x01', D2Common::Units::GetGUID(pUnit), 0);
       if (!bClientSide || (bHasInteractInfo = UNIT::SUnit::GetInteractInfo(pAiSub->pUnit, &eUnitType, &nUnitGUID) , bHasInteractInfo && eUnitType == UNIT_MONSTER) && (nMonsterGUID2 = D2Common::Units::GetGUID(pUnit) , nUnitGUID == nMonsterGUID2)) {
         UNIT::SUnit::ClearInteractInfo(pAiSub->pUnit);
       }
@@ -649,7 +649,7 @@ void __fastcall MercHireAndReplaceMerc(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UN
       return;
     }
 
-    pMinion->eUnitFlags |= UNITFLAG_NOXP | UNITFLAG_NOTC | UNITFLAG_ISMERC;
+    pMinion->eUnitFlags |= UNITFLAG_NOXP | UNIT_MASK_SPAWNNOITEM | UNITFLAG_ISMERC;
     UNIT::SUnit::SetAlignment(pMinion, '\x02', 0);
     if (!bSkipUnitNodeCreate) {
       GAME::Targets::CreateUnitNode(pGame, pMinion, nullptr, pUnit->nListNo);
@@ -657,7 +657,7 @@ void __fastcall MercHireAndReplaceMerc(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UN
 
     ::UNIT* pExistingMerc = PLAYER::PlayerPets::GetUnitPetByTypeId(pGame, pUnit, EPETTYPE_HIREABLE, 1);
     if (pExistingMerc) {
-      GAME::SCmd::SendMercReviveCost(UNIT::SUnit::UnitGetClient(pUnit, ".\\MONSTER\\MonsterAI.cpp", 0x52), 0xffff, 0);
+      GAME::SCmd::SendMercReviveCost(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\MONSTER\\MonsterAI.cpp", 0x52), 0xffff, 0);
       Ai::AiGeneral::AssignMinionOwner(pGame, pExistingMerc, -1, UNIT_MONSTER, 0, 0);
       // codegen-chosen: the GUID reads keep the original accessor's null guard.
       PLAYER::PlayerPets::RemovePetByGuidAndNotify(pGame, pUnit, !pExistingMerc ? -1 : UnitGetId(pExistingMerc), 0);
@@ -678,7 +678,7 @@ void __fastcall MercHireAndReplaceMerc(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UN
 
     sPetData.nType = sMercHireData.nId;
     PLAYER::PlayerPets::RecastPetAndAssign(pGame, pUnit, pMinion, 7, &sPetData);
-    pMinion->eUnitFlags |= UNITFLAG_ISREVIVE;
+    pMinion->eUnitFlags |= UNIT_MASK_PET;
     Ai::AiGeneral::AssignMinionOwner(pGame, pMinion, UnitGetId(pUnit), !pUnit ? (UNIT_TYPE)6 : UnitGetType(pUnit), 0, 0);
     if (nMercLevelOverride == 0xffff) {
       const int32_t nLevel = sMercHireData.nLevel;

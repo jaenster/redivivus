@@ -102,7 +102,7 @@ void __stdcall DrawButton(int32_t nFrameNumber, int32_t nPositionX, int32_t nPos
     D2GfxDataStrc sGfxData;
     memset(&sGfxData, 0, sizeof(sGfxData));
     sGfxData.pDC6 = gpMiniPanelButtonsDC6;
-    sGfxData.nFrameNumber = nFrameNumber;
+    sGfxData.dwCel = nFrameNumber;
     D2gfx::D2GFX::DrawImage(&sGfxData, nPositionX, nPositionY, -1, DRAW_SOLID, nullptr);
 }
 
@@ -176,13 +176,13 @@ static void __stdcall DrawAllButtons(int32_t bVisible) {
         D2GfxDataStrc sGfxData;
         memset(&sGfxData, 0, sizeof(sGfxData));
         sGfxData.pDC6 = gpMiniPanelButtonsDC6;
-        sGfxData.nFrameNumber = gnMiniPanelButtonState6[nButtonIndex] + 1;
+        sGfxData.dwCel = gnMiniPanelButtonState6[nButtonIndex] + 1;
         D2gfx::D2GFX::DrawImage(&sGfxData, gnMiniPanelButtonX[nButtonIndex], gnMiniPanelButtonY[nButtonIndex], -1, DRAW_SOLID, nullptr);
       } else {
         D2GfxDataStrc sGfxData;
         memset(&sGfxData, 0, sizeof(sGfxData));
         sGfxData.pDC6 = gpMiniPanelButtonsDC6;
-        sGfxData.nFrameNumber = gnMiniPanelButtonState6[nButtonIndex];
+        sGfxData.dwCel = gnMiniPanelButtonState6[nButtonIndex];
         D2gfx::D2GFX::DrawImage(&sGfxData, gnMiniPanelButtonX[nButtonIndex], gnMiniPanelButtonY[nButtonIndex], -1, DRAW_SOLID, nullptr);
       }
     }

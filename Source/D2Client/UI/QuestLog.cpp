@@ -1220,10 +1220,10 @@ static void sPopulateQuestEntry(D2QuestLogEntryStrc * pEntry) {
 
       if (pTexts[0] == 0xe82) {
         const int nStepIndex = nStep;
-        uint16_t* pwszStep = D2Lang::StrTable::strtable::StrGetStringByIndex(pTexts[nStepIndex * 2 + 1]);
+        uint16_t* pszTemplate = D2Lang::StrTable::strtable::StrGetStringByIndex(pTexts[nStepIndex * 2 + 1]);
         // codegen-chosen: the two counted steps tested as an if on the step less one, not a switch
         if (nStepIndex - 1 != 2 && nStepIndex - 1 != 3) {
-          D2Lang::Unicode::UNISYS::strncpy(pEntry->wszDescription, pwszStep, (sizeof(pEntry->wszDescription) / sizeof(pEntry->wszDescription[0])));
+          D2Lang::Unicode::UNISYS::strncpy(pEntry->wszDescription, pszTemplate, (sizeof(pEntry->wszDescription) / sizeof(pEntry->wszDescription[0])));
           pEntry->wszDescription[299] = L'\0';
         } else if (pTexts[0] == 0xe82 && sgQuestLog.MonstersleftInDenOfEvil > 1) {
           uint16_t wszNumber[10];
@@ -1231,16 +1231,16 @@ static void sPopulateQuestEntry(D2QuestLogEntryStrc * pEntry) {
           char szNumber[6];
           sprintf(szNumber, "%d", QUESTLOG_GetDenMonstersLeft(pTexts));
           D2Lang::toUnicode(wszNumber, szNumber, _countof(wszNumber) - 1);
-          D2Lang::Unicode::UNISYS::strcpy(pEntry->wszDescription, pwszStep);
-          if (D2Lang::Unicode::UNISYS::strlen(pwszStep) >= QUESTLOG_MAX_CHARS - 20) {
+          D2Lang::Unicode::UNISYS::strcpy(pEntry->wszDescription, pszTemplate);
+          if (D2Lang::Unicode::UNISYS::strlen(pszTemplate) >= QUESTLOG_MAX_CHARS - 20) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4fa);
             exit(-1);
           }
 
           D2Lang::Unicode::UNISYS::toUnicode(pEntry->wszDescription, wszNumber);
         } else {
-          pwszStep = D2Lang::StrTable::strtable::StrGetStringByIndex(0xe9b);
-          D2Lang::Unicode::UNISYS::strncpy(pEntry->wszDescription, pwszStep, (sizeof(pEntry->wszDescription) / sizeof(pEntry->wszDescription[0])));
+          pszTemplate = D2Lang::StrTable::strtable::StrGetStringByIndex(0xe9b);
+          D2Lang::Unicode::UNISYS::strncpy(pEntry->wszDescription, pszTemplate, (sizeof(pEntry->wszDescription) / sizeof(pEntry->wszDescription[0])));
           pEntry->wszDescription[299] = L'\0';
         }
 
@@ -1785,7 +1785,7 @@ void __stdcall DrawQuestLogButton() {
     memset(&sGfxData, 0, sizeof(sGfxData));
     sGfxData.nDirection = 0;
     sGfxData.pDC6 = gpUIStatLevelUpButtonImages;
-    sGfxData.nFrameNumber = 0;
+    sGfxData.dwCel = 0;
     nDrawPos = sGetDrawPosition(nDrawPos);
     DC6Block* pDC6Block;
     pDC6Block = D2CMP::SRC::CelCmp::GetDC6BlockFromGfxData(&sGfxData);
@@ -1819,13 +1819,13 @@ void __stdcall DrawQuestLogButton() {
       bool bIsPointInQuestLog;
       nMouseY = Cursor::GetMouseY();
       bIsPointInQuestLog = IsPointInQuestLog(Cursor::GetMouseX(), nMouseY);
-      sGfxData.nFrameNumber = 1;
+      sGfxData.dwCel = 1;
       if (bIsPointInQuestLog) {
         goto draw_button_frame;
       }
     }
 
-    sGfxData.nFrameNumber = 0;
+    sGfxData.dwCel = 0;
     draw_button_frame:
     D2gfx::D2GFX::DrawImage(&sGfxData, nTextX + 3, nValue - 4, -1, DRAW_SOLID, nullptr);
 }
@@ -2363,13 +2363,13 @@ void __stdcall DrawQuest() {
     }
     if (sgQuestLog.questbackground) {
       sGfxData.pDC6 = sgQuestLog.questbackground;
-      sGfxData.nFrameNumber = 0;
+      sGfxData.dwCel = 0;
       D2gfx::D2GFX::DrawImage(&sGfxData, Inv::gnPanelOffsetX, Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0xe0, -1, DRAW_SOLID, nullptr);
-      sGfxData.nFrameNumber = 1;
+      sGfxData.dwCel = 1;
       D2gfx::D2GFX::DrawImage(&sGfxData, Inv::gnPanelOffsetX + 0x100, Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0xe0, -1, DRAW_SOLID, nullptr);
-      sGfxData.nFrameNumber = 2;
+      sGfxData.dwCel = 2;
       D2gfx::D2GFX::DrawImage(&sGfxData, Inv::gnPanelOffsetX, Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x30, -1, DRAW_SOLID, nullptr);
-      sGfxData.nFrameNumber = 3;
+      sGfxData.dwCel = 3;
       D2gfx::D2GFX::DrawImage(&sGfxData, Inv::gnPanelOffsetX + 0x100, Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x30, -1, DRAW_SOLID, nullptr);
     }
     if (sgQuestLog.questtabs) {
@@ -2395,7 +2395,7 @@ void __stdcall DrawQuest() {
         }
 
         if (nAct == sgQuestLog.nQuestLogActiveAct_b) {
-          sGfxData.nFrameNumber = nAct * 2;
+          sGfxData.dwCel = nAct * 2;
           D2gfx::D2GFX::DrawImage(&sGfxData, aTabX[nAct] + Inv::gnPanelOffsetX, Inv::ScreenSizeY + Inv::gnPanelOffsetY + bExpansion - 0x1c0, -1, DRAW_SOLID, nullptr);
           continue;
         }
@@ -2427,7 +2427,7 @@ void __stdcall DrawQuest() {
             break;
         }
 
-        sGfxData.nFrameNumber = nAct * 2 + 1;
+        sGfxData.dwCel = nAct * 2 + 1;
         D2gfx::D2GFX::DrawImage(&sGfxData, aTabX[nAct] + Inv::gnPanelOffsetX, Inv::ScreenSizeY + Inv::gnPanelOffsetY + bExpansion - 0x1c0, -1, DRAW_SOLID, nullptr);
       }
     }
@@ -2460,7 +2460,7 @@ void __stdcall DrawQuest() {
               }
 
               sGfxData.pDC6 = sgQuestLog.pQuestLogActImages[pInfo->nIconIndex];
-              sGfxData.nFrameNumber = nFrame;
+              sGfxData.dwCel = nFrame;
               D2gfx::D2GFX::DrawImage(&sGfxData, sgQuestLogButtonPositions[pInfo->nQuestIndexInAct].nImagePosX + Inv::gnPanelOffsetX, sgQuestLogButtonPositions[pInfo->nQuestIndexInAct].nImagePosY - Inv::gnPanelOffsetY, -1, DRAW_SOLID, nullptr);
               {
                 DWORD dwTick = GetTickCount();
@@ -2483,10 +2483,10 @@ void __stdcall DrawQuest() {
               sgQuestLog.aQuestLogEntries[sgQuestLog.nPageActiveButtonCount].bVisible = 1;
               if (sgQuestLog.nQuestLogSelectedIcon == pInfo->nQuestIndexInAct) {
                 sGfxData.pDC6 = sgQuestLog.questdone;
-                sGfxData.nFrameNumber = pInfo->nIconIndex;
+                sGfxData.dwCel = pInfo->nIconIndex;
                 D2gfx::D2GFX::DrawImage(&sGfxData, sgQuestLogButtonPositions[pInfo->nQuestIndexInAct].nImagePosX + gbQuestLogDrawFlag + Inv::gnPanelOffsetX, sgQuestLogButtonPositions[pInfo->nQuestIndexInAct].nImagePosY - Inv::gnPanelOffsetY + gQuestUIDescInitA, -1, DRAW_SOLID, nullptr);
               } else {
-                sGfxData.nFrameNumber = 0x18;
+                sGfxData.dwCel = 0x18;
                 sGfxData.pDC6 = sgQuestLog.pQuestLogActImages[pInfo->nIconIndex];
                 D2gfx::D2GFX::DrawImage(&sGfxData, sgQuestLogButtonPositions[pInfo->nQuestIndexInAct].nImagePosX + Inv::gnPanelOffsetX, sgQuestLogButtonPositions[pInfo->nQuestIndexInAct].nImagePosY - Inv::gnPanelOffsetY, -1, DRAW_SOLID, nullptr);
               }
@@ -2496,7 +2496,7 @@ void __stdcall DrawQuest() {
               break;
             case 2:
               sgQuestLog.aQuestLogEntries[sgQuestLog.nPageActiveButtonCount].bVisible = 1;
-              sGfxData.nFrameNumber = 0x1a;
+              sGfxData.dwCel = 0x1a;
               sGfxData.pDC6 = sgQuestLog.pQuestLogActImages[pInfo->nIconIndex];
               D2gfx::D2GFX::DrawImage(&sGfxData, sgQuestLogButtonPositions[pInfo->nQuestIndexInAct].nImagePosX + Inv::gnPanelOffsetX, sgQuestLogButtonPositions[pInfo->nQuestIndexInAct].nImagePosY - Inv::gnPanelOffsetY, -1, DRAW_SOLID, nullptr);
               nIconSlot = pInfo->nQuestIndexInAct;
@@ -2509,7 +2509,7 @@ void __stdcall DrawQuest() {
 
               sgQuestLog.aQuestLogEntries[sgQuestLog.nPageActiveButtonCount].bVisible = 1;
               sGfxData.pDC6 = sgQuestLog.pQuestLogActImages[pInfo->nIconIndex];
-              sGfxData.nFrameNumber = sgQuestLog.nQuestLogSelectedIcon == pInfo->nQuestIndexInAct ? 0x19 : 0;
+              sGfxData.dwCel = sgQuestLog.nQuestLogSelectedIcon == pInfo->nQuestIndexInAct ? 0x19 : 0;
               D2gfx::D2GFX::DrawImage(&sGfxData, sgQuestLogButtonPositions[pInfo->nQuestIndexInAct].nImagePosX + Inv::gnPanelOffsetX, sgQuestLogButtonPositions[pInfo->nQuestIndexInAct].nImagePosY - Inv::gnPanelOffsetY, -1, DRAW_SOLID, nullptr);
               nIconSlot = pInfo->nQuestIndexInAct;
               sgQuestLog.nPageActiveButtonCount++;
@@ -2518,10 +2518,10 @@ void __stdcall DrawQuest() {
 
           sGfxData.pDC6 = sgQuestLog.questsockets;
           if (nIconSlot == sgQuestLog.nQuestLogActiveAct) {
-            sGfxData.nFrameNumber = 1;
+            sGfxData.dwCel = 1;
             D2gfx::D2GFX::DrawImage(&sGfxData, sgQuestLogButtonPositions[pInfo->nQuestIndexInAct].nImagePosX + Inv::gnPanelOffsetX - 4, sgQuestLogButtonPositions[pInfo->nQuestIndexInAct].nImagePosY - Inv::gnPanelOffsetY + gQuestUIDescInitB + 5, -1, DRAW_SOLID, nullptr);
           } else {
-            sGfxData.nFrameNumber = 0;
+            sGfxData.dwCel = 0;
             D2gfx::D2GFX::DrawImage(&sGfxData, sgQuestLogButtonPositions[pInfo->nQuestIndexInAct].nImagePosX + Inv::gnPanelOffsetX - 4, sgQuestLogButtonPositions[pInfo->nQuestIndexInAct].nImagePosY - Inv::gnPanelOffsetY + gnQuestLogUnknownField + 5, -1, DRAW_SOLID, nullptr);
           }
         }
@@ -2536,9 +2536,9 @@ void __stdcall DrawQuest() {
 
       if (bShowSocketBg && sgQuestLog.nQuestLogActiveAct == 5) {
         sGfxData.pDC6 = sgQuestLog.invps;
-        sGfxData.nFrameNumber = sgQuestLog.nQuestLogSpecialState;
-        if (sGfxData.nFrameNumber < 0 || sGfxData.nFrameNumber > 6) {
-          sGfxData.nFrameNumber = 0;
+        sGfxData.dwCel = sgQuestLog.nQuestLogSpecialState;
+        if (sGfxData.dwCel < 0 || sGfxData.dwCel > 6) {
+          sGfxData.dwCel = 0;
         }
 
         D2gfx::D2GFX::DrawImage(&sGfxData, Inv::gnPanelOffsetX + 0x6e, Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x6e, -1, DRAW_LIGHTTRANSPARENT, nullptr);
@@ -2580,7 +2580,7 @@ void __stdcall DrawQuest() {
     }
 
     sGfxData.pDC6 = ui::GetBuySellBtnDC6();
-    sGfxData.nFrameNumber = (sgQuestLog.bQuestLogOpenBtnPressed != 0) + 10;
+    sGfxData.dwCel = (sgQuestLog.bQuestLogOpenBtnPressed != 0) + 10;
     D2gfx::D2GFX::DrawImage(&sGfxData, Inv::gnPanelOffsetX + 0x116, Inv::ScreenSizeY + Inv::gnPanelOffsetY - 0x3a, -1, DRAW_SOLID, nullptr);
     int nMouseX = Cursor::GetMouseX();
     int nMouseY = Cursor::GetMouseY();
@@ -2593,7 +2593,7 @@ void __stdcall DrawQuest() {
     }
 
     sGfxData.pDC6 = sgQuestLog.questlast;
-    sGfxData.nFrameNumber = sgQuestLog.bQuestLogCloseBtnPressed != 0;
+    sGfxData.dwCel = sgQuestLog.bQuestLogCloseBtnPressed != 0;
     D2gfx::D2GFX::DrawImage(&sGfxData, Inv::gnPanelOffsetX + 0xe2, Inv::gnPanelOffsetY + Inv::ScreenSizeY - 0x3a, -1, DRAW_SOLID, nullptr);
     if (nMouseX >= 0xe6 && nMouseX <= 0x103 && nMouseY >= 0x187 && nMouseY <= 0x1a7) {
       uint16_t* pwszText = D2Lang::StrTable::strtable::StrGetStringByIndex(0xe88);

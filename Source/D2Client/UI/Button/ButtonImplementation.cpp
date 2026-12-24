@@ -156,7 +156,7 @@ ButtonImplementationClass::ButtonImplementationClass(int nPosX, int nPosY, int n
     memset(&aGfxParams, 0, sizeof(aGfxParams));
     aGfxParams.pDC6 = D2Client::UI::ui::GetBuySellBtnDC6();
     aGfxParams.nDirection = 0;
-    aGfxParams.nFrameNumber = (int)nFrameBase;
+    aGfxParams.dwCel = (int)nFrameBase;
     DC6Block* pDC6Block = D2CMP::SRC::CelCmp::GetDC6BlockFromGfxData(&aGfxParams);
     this->nPosX = nPosX;
     this->nPosY = nPosY;
@@ -183,7 +183,7 @@ void __thiscall Draw(::ButtonImplementation * pThis) {
     D2GfxDataStrc sGfxData;
     memset(&sGfxData, 0, sizeof(sGfxData));
     sGfxData.pDC6 = ui::GetBuySellBtnDC6();
-    sGfxData.nFrameNumber = (uint32_t)pThis->nFrameBase + pThis->bPressed;
+    sGfxData.dwCel = (uint32_t)pThis->nFrameBase + pThis->bPressed;
     sGfxData.nDirection = 0;
     D2gfx::D2GFX::DrawImage(&sGfxData, pThis->nPosX, pThis->nPosY, -1, DRAW_SOLID, nullptr);
     int nMouseX = Cursor::GetMouseX();

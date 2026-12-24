@@ -80,7 +80,7 @@ void __fastcall WriteLogFileHeader(FILE * pFile, SYSTEMTIME * pTime);
 // Writes the realm-startup banner to a log file: a rule, the computer name and the local time, and a closing rule.
 void __fastcall WriteRealmStartupHeader(FILE * pFile);
 // Returns the open log file for a name, opening it in a free slot and writing its header when it is new.
-FILE * __fastcall FindOrOpenLogFileSlot(uint8_t * szFileName, uint32_t * pnSlotIndex);
+FILE * __fastcall FindOrOpenLogFileSlot(uint8_t * exFile, uint32_t * pnSlotIndex);
 void __fastcall FileToolsGetUserMyDocumentsDiabloIIGameLogsFolder(char * szGameLogsPath, int32_t nGameLogsPathLength);
 // Writes a log record whose body is a hex dump to its log file, one formatted line at a time.
 void __fastcall WriteHexDumpLogEntry(struct D2LogRecordStrc * printMsg);

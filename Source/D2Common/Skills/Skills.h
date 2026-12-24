@@ -903,7 +903,7 @@ struct D2UniqueSetItemsTxtEntry {
 D2_PACKED_BEGIN struct __attribute__((packed)) D2ItemStatCostTxt {
     /* 0x000 */ uint16_t stat;
     /* 0x002 */ uint16_t pad_02;
-    /* 0x004 */ uint8_t aItemStatFlags[4]; // bit array: aItemStatFlags[n >> 3] & gadwBitMasks[n & 7]; bit n is D2ItemStatCostFlags (1 << n)
+    /* 0x004 */ uint8_t aItemStatFlags[4]; // bit array: aItemStatFlags[n >> 3] & gdwBitMasks[n & 7]; bit n is D2ItemStatCostFlags (1 << n)
     /* 0x008 */ uint8_t bSendBits;
     /* 0x009 */ uint8_t bSendParamBits;
     /* 0x00A */ char bCSaveBits;

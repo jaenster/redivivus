@@ -136,7 +136,7 @@
         "UnsetQuestState",
         "UnsetQuestStepStates",
         "AddPlayerToList",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendQuestState",
         "SendNpcGossipPacket"
       ],

@@ -23,7 +23,7 @@ typedef uint32_t UNIT_TYPE;
 #ifndef D2_DEFINED_D2GfxDataStrc
 #define D2_DEFINED_D2GfxDataStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2GfxDataStrc {
-    /* 0x00 */ int nFrameNumber; // Current animation frame index
+    /* 0x00 */ int dwCel; // Current animation frame index
     /* 0x04 */ uint8_t dwFlags; // Flags: bit1=overlay, bit3=local player unit
     /* 0x05 */ uint8_t nComponentType; // COF component/body location index (0-15)
     /* 0x06 */ uint8_t pad_0x6[2]; // Padding

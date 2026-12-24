@@ -343,7 +343,7 @@
         "SetClientStatus",
         "SetQuestCompletedAndReward",
         "SetQuestState",
-        "UnitGetClient"
+        "UnitGetClientDebug"
       ],
       "usedTypes": [
         "D2BitBufferStrc",

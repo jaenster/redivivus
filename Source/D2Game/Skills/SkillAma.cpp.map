@@ -149,7 +149,7 @@
         "CheckIfItemHasDurability",
         "StatsGetCurrentStat",
         "SetUnitStat",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendUpdateItemStats",
         "BreakItem",
         "RemoveQuanityOnUse"

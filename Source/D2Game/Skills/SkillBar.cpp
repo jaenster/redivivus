@@ -374,7 +374,7 @@ BOOL __fastcall SrvDoFuncTaunt(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eS
       if (!pItemStat) {
         break;
       }
-      if (pItemStat->aItemStatFlags[1] & Fog::BitBuffer::gadwBitMasks[1]) {
+      if (pItemStat->aItemStatFlags[1] & Fog::BitBuffer::gdwBitMasks[1]) {
         sCurseArgs.bUpdateAnimSpeed = 1;
       }
 
@@ -533,10 +533,10 @@ BOOL __fastcall SrvDoFuncGrimWard(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills
     if (!pMonStats2) {
       return 0;
     }
-    if (Fog::BitBuffer::gadwBitMasks[3] & pMonStats2->aFlagBytes[1]) {
+    if (Fog::BitBuffer::gdwBitMasks[3] & pMonStats2->aFlagBytes[1]) {
       eMissileId = (eMissilesId)pSkillsTxt->wSrvMissileEx[2];
     } else {
-      if (Fog::BitBuffer::gadwBitMasks[2] & pMonStats2->aFlagBytes[1]) {
+      if (Fog::BitBuffer::gdwBitMasks[2] & pMonStats2->aFlagBytes[1]) {
         eMissileId = (eMissilesId)pSkillsTxt->wSrvMissileEx[1];
       }
     }
@@ -1192,7 +1192,7 @@ static BOOL __stdcall sCanTargetPosition(::UNIT * pUnit, int32_t nX, int32_t nY,
     if (!pRoom) {
       return 0;
     }
-    if (!(pSkillsTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]) && D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(pRoom)) {
+    if (!(pSkillsTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gdwBitMasks[0]) && D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(pRoom)) {
       return 0;
     }
 

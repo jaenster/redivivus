@@ -104,7 +104,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2ResistTableEntry {
     /* 0x0C */ eD2UnitStat ePierceStat; // pierce/-resist stat
     /* 0x10 */ eD2UnitStat eAbsorbPctStat; // absorb-percent stat
     /* 0x14 */ eD2UnitStat eAbsorbFlatStat; // absorb-flat stat
-    /* 0x18 */ int nDisplayIndex; // element/display index
+    /* 0x18 */ int nReductionIndex; // element/display index
     /* 0x1C */ int nFlag7; // skip-when-attacker-monster flag
     /* 0x20 */ int nEnabled; // entry-enabled flag
     /* 0x24 */ char * nEventId; // log/event id

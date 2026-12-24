@@ -184,7 +184,7 @@ typedef void (__fastcall *fpUmodInit)(::UNIT * pUnit, int32_t nIndex, BOOL bUnkn
 
 static int gaMissileOffsets_LightningUniqueY[4] = { -0x1, 0x0, 0x1, 0x0 }; D2_STATIC_GUARD(gaMissileOffsets_LightningUniqueY, "gaMissileOffsets_LightningUniqueY");
 namespace D2Game::Monsters::Umod {
-fpUmodInit aUmodInitTable[43] = {
+fpUmodInit sgpfnUniqueModInit[43] = {
     nullptr,
     &D2Game::Monsters::Umod::MonumodRollNameSeed,
     &D2Game::Monsters::Umod::MonumodApplyHpBonus,
@@ -228,7 +228,7 @@ fpUmodInit aUmodInitTable[43] = {
     nullptr,
     &D2Game::Monsters::Umod::MonumodSetEventTimer,
     nullptr
-}; D2_GLOBAL_GUARD(aUmodInitTable, "D2Game::Monsters::Umod::aUmodInitTable");
+}; D2_GLOBAL_GUARD(sgpfnUniqueModInit, "D2Game::Monsters::Umod::sgpfnUniqueModInit");
 } // namespace D2Game::Monsters::Umod
 static D2MonsterUModHandlerRowStrc g_MonsterUModHandlerTable[43] = {
     {
@@ -612,7 +612,7 @@ uint32_t __fastcall CheckMonTypeHasFlag(::UNIT * pUnit, int32_t nMonTypeFlag) {
     int nMonStatId = UnitGetClass(pUnit);
     pMonStatsTxt = nMonStatId >= 0 && nMonStatId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + nMonStatId : nullptr;
     if (pMonStatsTxt && pMonStatsTxt->MonType >= 0 && (int)pMonStatsTxt->MonType < D2Common::ITEMS::Items::sgptDataTable->nTxtMonTypeSize && nMonTypeFlag >= 0 && nMonTypeFlag < D2Common::ITEMS::Items::sgptDataTable->nTxtMonTypeSize) {
-      return *(uint32_t*)((uint8_t*)D2Common::ITEMS::Items::sgptDataTable->pTxtMonTypeUnknown + (D2Common::ITEMS::Items::sgptDataTable->nMonTypeEquivRowDwords * nMonTypeFlag + ((int)pMonStatsTxt->MonType >> 5)) * 4) & Fog::BitBuffer::gadwBitMasks[(int)pMonStatsTxt->MonType & 0x1f];
+      return *(uint32_t*)((uint8_t*)D2Common::ITEMS::Items::sgptDataTable->pTxtMonTypeUnknown + (D2Common::ITEMS::Items::sgptDataTable->nMonTypeEquivRowDwords * nMonTypeFlag + ((int)pMonStatsTxt->MonType >> 5)) * 4) & Fog::BitBuffer::gdwBitMasks[(int)pMonStatsTxt->MonType & 0x1f];
     }
 
     return 0;
@@ -857,10 +857,10 @@ int32_t __fastcall GetBossNo2(::SGAMEDATA * pGame, ::UNIT * pUnit) {
 
 // Checks whether a MonUMod.txt unique modifier entry is eligible to be applied to pUnit. Rejects if disabled or version &gt; 99 in non-expansion mode. Rejects if the monster has any excluded monster type (exclude1/exclude2). Respects the fpick field: 1=boss-only, 2=excludes melee/no-multishot monsters, 3=requires a different boss flag. Returns 1 if eligible, 0 otherwise.
 // A MonStats flag test by class id as this function expands it: the bit mask is read before the record lookup
-// (`mov edx, [gadwBitMasks + ...]` ahead of the sgptDataTable load). Forced inline for the reason
+// (`mov edx, [gdwBitMasks + ...]` ahead of the sgptDataTable load). Forced inline for the reason
 // MonsterTbls.twin.inline.h gives: the lookup halts on a bad id, and VC8 then refuses plain inline.
 static D2_FORCEINLINE uint32_t MONSTER_TestMonStatsFlagInline(int32_t nClassId, TxtMonStatsField0x0c nFlag) {
-    const uint32_t dwMask = Fog::BitBuffer::gadwBitMasks[nFlag & 7]; // steer-ok: the asm loads the mask before the record
+    const uint32_t dwMask = Fog::BitBuffer::gdwBitMasks[nFlag & 7]; // steer-ok: the asm loads the mask before the record
     const D2MonStatsTxt * pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nClassId);
     if (!pMonStatsTxt) {
       return 0;
@@ -2002,16 +2002,19 @@ void __fastcall ManaBurn(::UNIT * pUnit, int32_t nIndex, BOOL bUnique) {
 
 namespace D2Game::Monsters {
 
+// The client has its own list of modes, with another number for this one.
+enum : int { MODE_MISSILEFIRE = 5 };
+
 // 1.14d mac: 001e6d3d
 void __fastcall UmodDispatchInitFunc(::UNIT * pUnit, int32_t nUModId, BOOL bApply) {
-    if (!Umod::aUmodInitTable[nUModId]) {
+    if (!Umod::sgpfnUniqueModInit[nUModId]) {
       return;
     }
 
-    (*Umod::aUmodInitTable[nUModId])(pUnit, nUModId, bApply);
+    (*Umod::sgpfnUniqueModInit[nUModId])(pUnit, nUModId, bApply);
 }
 
-// Applies all active MonUMod enchantment init functions to a monster unit. First, if bSpawnMinions is nonzero, spawns minions via sSpawnMinionsForBoss. Then iterates the global gnEnchantmentEffectOffset table, calling each non-null aUmodInitTable entry and dispatching to minions via UmodDispatchInitFunc. Finally, iterates the unit's own MonUModList (up to 9 slots) repeating the same init + dispatch for each assigned enchantment ID.
+// Applies all active MonUMod enchantment init functions to a monster unit. First, if bSpawnMinions is nonzero, spawns minions via sSpawnMinionsForBoss. Then iterates the global gnEnchantmentEffectOffset table, calling each non-null sgpfnUniqueModInit entry and dispatching to minions via UmodDispatchInitFunc. Finally, iterates the unit's own MonUModList (up to 9 slots) repeating the same init + dispatch for each assigned enchantment ID.
 // 1.14d mac: 001e3dfd
 static void __stdcall sUmodApplyEnchantmentsToMonster(::SGAMEDATA * pGame, D2RoomCoordListStrc * pCoordList, ::UNIT * pUnit, int32_t bSpawnMinions, int32_t nMinionCountMin, int32_t nMinionCountMax) {
     // Static local variables (originally global data)
@@ -2026,8 +2029,8 @@ static void __stdcall sUmodApplyEnchantmentsToMonster(::SGAMEDATA * pGame, D2Roo
     do {
       int32_t nUmodId;
       nUmodId = *pEnchantEntry;
-      if (Umod::aUmodInitTable[nUmodId]) {
-        (*Umod::aUmodInitTable[nUmodId])(pUnit, nUmodId, 1);
+      if (Umod::sgpfnUniqueModInit[nUmodId]) {
+        (*Umod::sgpfnUniqueModInit[nUmodId])(pUnit, nUmodId, 1);
       }
 
       Ai::AiGeneral::CallForEachMinion(pUnit, (void*)(intptr_t)nUmodId, nullptr, (pfnMinionForEachCallback)UmodDispatchInitFunc);
@@ -2049,8 +2052,8 @@ static void __stdcall sUmodApplyEnchantmentsToMonster(::SGAMEDATA * pGame, D2Roo
       if (!nUmodIdUnsigned) {
         return;
       }
-      if (Umod::aUmodInitTable[nUmodIdUnsigned]) {
-        (*Umod::aUmodInitTable[nUmodIdUnsigned])(pUnit, nUmodIdUnsigned, 1);
+      if (Umod::sgpfnUniqueModInit[nUmodIdUnsigned]) {
+        (*Umod::sgpfnUniqueModInit[nUmodIdUnsigned])(pUnit, nUmodIdUnsigned, 1);
       }
 
       Ai::AiGeneral::CallForEachMinion(pUnit, (void*)(uintptr_t)nUmodIdUnsigned, nullptr, (pfnMinionForEachCallback)UmodDispatchInitFunc);
@@ -2063,7 +2066,7 @@ static void __stdcall sSetElementalDamageFromLevel(::UNIT * pUnit, eD2UnitStat e
     if (pUnit && UnitGetType(pUnit) == UNIT_MISSILE) {
       const int nMissileId = UnitGetClass(pUnit);
       D2MissilesTxt* pMissilesTxt = nMissileId >= 0 && nMissileId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + nMissileId : nullptr;
-      if (!pMissilesTxt || pMissilesTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[5]) {
+      if (!pMissilesTxt || pMissilesTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gdwBitMasks[5]) {
         return;
       }
     }
@@ -2390,7 +2393,7 @@ void __fastcall CastLightningUniqueBolts(::SGAMEDATA * pGame, ::UNIT * pUnit, ui
       eUnitType = UnitGetType(pUnit);
       sSkillArg.nSkillLevel = nSkillLevel;
       sSkillArg.nMissileTxtNo = MISSILE_LIGHTUNIQUE;
-      sSkillArg.fpFunction = SKILLS::SkillSor::InitChargedBoltPath;
+      sSkillArg.pfnModify = SKILLS::SkillSor::InitChargedBoltPath;
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         bShouldTrigger = pUnit->pPath.pStaticPath->nPosX;
       } else if (pUnit->pPath.pDynamicPath) {
@@ -2612,7 +2615,7 @@ void __fastcall BugLightningDeathBolts(::SGAMEDATA * pGame, ::UNIT * pUnit, uint
     sSkillArg.nY = nYValue;
     sSkillArg.nSkillLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_LEVEL, 0);
     sSkillArg.nMissileTxtNo = MISSILE_BUGLIGHTNING;
-    sSkillArg.fpFunction = SKILLS::SkillSor::InitChargedBoltPath;
+    sSkillArg.pfnModify = SKILLS::SkillSor::InitChargedBoltPath;
     int nDirLoopIdx = 0;
     do {
       int nMissileSpawnIdx;
@@ -2801,7 +2804,7 @@ void __fastcall QueenPoisonCloudDeath(::SGAMEDATA * pGame, ::UNIT * pUnit, uint3
     sSkillArg.nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
     sSkillArg.nSkillLevel = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_LEVEL, 0);
     sSkillArg.nMissileTxtNo = MISSILE_QUEENPOISONCLOUD;
-    sSkillArg.fpFunction = SKILLS::SkillSor::InitChargedBoltPath;
+    sSkillArg.pfnModify = SKILLS::SkillSor::InitChargedBoltPath;
     int anDirX[4] = {0, 1, 0, -1};
     int anDirY[4] = {-1, 0, 1, 0};
     for (int nDir = 0; nDir < (int)(sizeof(anDirX) / sizeof(anDirX[0])); nDir++) {
@@ -2834,7 +2837,7 @@ void __fastcall MissileSplitOnHit(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t 
     ::UNIT* pMissileUnit = pUnit;
     ::UNIT* pOwnerUnit = UNIT::SUnit::GetOwnerUnit(pGame, pUnit);
     D2MissilesTxt* pMissilesTxt;
-    if (!(pOwnerUnit && (pMissilesTxt = (int)nMissileId >= 0 && (int)nMissileId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + nMissileId : nullptr) && !(pMissilesTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[4]))) {
+    if (!(pOwnerUnit && (pMissilesTxt = (int)nMissileId >= 0 && (int)nMissileId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + nMissileId : nullptr) && !(pMissilesTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gdwBitMasks[4]))) {
       return;
     }
 
@@ -2984,7 +2987,7 @@ void __fastcall SelfResurrect(::SGAMEDATA * pGame, ::UNIT * pUnit, uint32_t dwUn
 
     Monster::AI::UnitCastSkill(pGame, pUnit, MMODE_SKILL1, SKILL_SELFRESURRECT, nullptr, 0, 0);
     if (pUnit) {
-      pUnit->eUnitFlags &= ~(UNITFLAG_NOXP | UNITFLAG_NOTC);
+      pUnit->eUnitFlags &= ~(UNITFLAG_NOXP | UNIT_MASK_SPAWNNOITEM);
     }
 
     nClassId = Ai::AiGeneral::GetAiArgument(pUnit, 1);
@@ -3241,7 +3244,7 @@ static void __stdcall sDispatchUniqueModifiers(::SGAMEDATA * pGame, ::UNIT * pMi
       return;
     }
 
-    if (nEvent != 5) {
+    if (nEvent != MODE_MISSILEFIRE) {
       for (int i = 0; i < UNIQUE_MAX_MODS; ++i) {
         fpMonsterUModHandler pfnHandler = (&g_MonsterUModHandlerTable[pUModList[i]].pfnModeStart)[nEvent];
         if (pfnHandler) {
@@ -3288,7 +3291,7 @@ void __fastcall DispatchUModMissile(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT 
       return;
     }
 
-    sDispatchUniqueModifiers(pGame, pMissile, 5, pUnit);
+    sDispatchUniqueModifiers(pGame, pMissile, MODE_MISSILEFIRE, pUnit);
 }
 
 // 1.14d mac: 001e369c
@@ -3376,7 +3379,7 @@ void __fastcall DispatchUModMissile(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT 
     return pUnit;
 }
 
-// Spawns a monster (class nClassId) at (nPosX,nPosY) in pRoom, retrying with alternate spawn flags and a random nearby position via FindRandomPositionForMonster if the first attempts fail; returns NULL if no spawn succeeds. Copies 9 unique-modifier ids from pUModListSrc into the monster's MonUModList, ORs the SuperUnique/champion bit (0x10) into eMonsterType, then runs the four base unique-modifier init callbacks (ids 1..4) followed by each of the 9 copied modifiers via the aUmodInitTable dispatch. Returns the spawned UNIT*.
+// Spawns a monster (class nClassId) at (nPosX,nPosY) in pRoom, retrying with alternate spawn flags and a random nearby position via FindRandomPositionForMonster if the first attempts fail; returns NULL if no spawn succeeds. Copies 9 unique-modifier ids from pUModListSrc into the monster's MonUModList, ORs the SuperUnique/champion bit (0x10) into eMonsterType, then runs the four base unique-modifier init callbacks (ids 1..4) followed by each of the 9 copied modifiers via the sgpfnUniqueModInit dispatch. Returns the spawned UNIT*.
 // 1.14d mac: 001e4e18
 ::UNIT * __fastcall SpawnWithUniqueModifiers(::SGAMEDATA * pGame, ROOM * pRoom, int32_t nPosX, int32_t nPosY, int32_t nClassId, int32_t nUnitGUID, uint8_t * pUModListSrc) {
     uint8_t* pUModList;
@@ -3430,7 +3433,7 @@ void __fastcall DispatchUModMissile(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT 
     anBaseUModIds[3] = 4;
     int nUModIdx = 0;
     do {
-      fpUmodInit pfnHandler = Umod::aUmodInitTable[anBaseUModIds[nUModIdx]];
+      fpUmodInit pfnHandler = Umod::sgpfnUniqueModInit[anBaseUModIds[nUModIdx]];
       if (pfnHandler) {
         (*pfnHandler)(pSpawnedUnit, anBaseUModIds[nUModIdx], 0);
       }
@@ -3440,7 +3443,7 @@ void __fastcall DispatchUModMissile(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT 
 
     nUModIdx = 0;
     do {
-      fpUmodInit pfnHandler2 = Umod::aUmodInitTable[pUModList[nUModIdx]];
+      fpUmodInit pfnHandler2 = Umod::sgpfnUniqueModInit[pUModList[nUModIdx]];
       if (pfnHandler2) {
         (*pfnHandler2)(pSpawnedUnit, (uint32_t)pUModList[nUModIdx], 0);
       }
@@ -3480,11 +3483,11 @@ void __fastcall InitUmods(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nIndex, B
     }
 
     pUModList[nActiveUMods] = (uint8_t)nIndex;
-    if (!Umod::aUmodInitTable[nIndex]) {
+    if (!Umod::sgpfnUniqueModInit[nIndex]) {
       return;
     }
 
-    (*Umod::aUmodInitTable[nIndex])(pUnit, nIndex, bInitType);
+    (*Umod::sgpfnUniqueModInit[nIndex])(pUnit, nIndex, bInitType);
 }
 
 // 1.14d mac: 001e5066
@@ -3566,7 +3569,7 @@ void __fastcall PromoteToUnique(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     }
 
     D2SuperUniquesTxt* pSuperUniquesTxt = D2Common::DATATBLS::MonsterTbls::SuperUniquesGetLine(nClassId);
-    if (!pSuperUniquesTxt || pSuperUniquesTxt->Class < 0 || pSuperUniquesTxt->Stacks == '\0' && pGame->nBossFlagList[nClassId >> 3] & Fog::BitBuffer::gadwBitMasks[nClassId & 7]) {
+    if (!pSuperUniquesTxt || pSuperUniquesTxt->Class < 0 || pSuperUniquesTxt->Stacks == '\0' && pGame->nBossFlagList[nClassId >> 3] & Fog::BitBuffer::gdwBitMasks[nClassId & 7]) {
       return nullptr;
     }
     if (pSuperUniquesTxt->AutoPos != '\0') {
@@ -3584,7 +3587,7 @@ void __fastcall PromoteToUnique(::SGAMEDATA * pGame, ::UNIT * pUnit) {
       return pUnit;
     }
 
-    pGame->nBossFlagList[nClassId >> 3] |= (uint8_t)Fog::BitBuffer::gadwBitMasks[nClassId & 7];
+    pGame->nBossFlagList[nClassId >> 3] |= (uint8_t)Fog::BitBuffer::gdwBitMasks[nClassId & 7];
     if (D2Common::Units::GetTypeInline(pUnit) == UNIT_MONSTER) {
       D2UnitDataMonsterStrc* pMonsterData = pUnit->uTypeData.ptMonsterInfo;
       if (pMonsterData) {

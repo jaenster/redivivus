@@ -1303,17 +1303,17 @@ uint32_t __stdcall DrawBetaScreen(uint32_t dwUnused) {
         memset(&sGfxData, 0, sizeof(sGfxData));
         sGfxData.pDC6 = gBetaScreenEntries[gBetaScreenIndex].cachedImage;
         sGfxData.nDirection = 0;
-        sGfxData.nFrameNumber = 0;
+        sGfxData.dwCel = 0;
         D2gfx::D2GFX::DrawImage(&sGfxData, 0, 0x100, -1, DRAW_SOLID, nullptr);
-        sGfxData.nFrameNumber = 1;
+        sGfxData.dwCel = 1;
         D2gfx::D2GFX::DrawImage(&sGfxData, 0x100, 0x100, -1, DRAW_SOLID, nullptr);
-        sGfxData.nFrameNumber = 2;
+        sGfxData.dwCel = 2;
         D2gfx::D2GFX::DrawImage(&sGfxData, 0x200, 0x100, -1, DRAW_SOLID, nullptr);
-        sGfxData.nFrameNumber = 3;
+        sGfxData.dwCel = 3;
         D2gfx::D2GFX::DrawImage(&sGfxData, 0, 0x1e0, -1, DRAW_SOLID, nullptr);
-        sGfxData.nFrameNumber = 4;
+        sGfxData.dwCel = 4;
         D2gfx::D2GFX::DrawImage(&sGfxData, 0x100, 0x1e0, -1, DRAW_SOLID, nullptr);
-        sGfxData.nFrameNumber = 5;
+        sGfxData.dwCel = 5;
         D2gfx::D2GFX::DrawImage(&sGfxData, 0x200, 0x1e0, -1, DRAW_SOLID, nullptr);
       }
 
@@ -2401,46 +2401,46 @@ uint32_t __stdcall DrawCongratz(uint32_t dwUnused) {
       sGfxData.pDC6 = gpCongratsBgDC6;
       sGfxData.nDirection = 0;
       D2Win::Src::D2WinPalette::DrawSetOrReloadPalleteMain();
-      sGfxData.nFrameNumber = 0;
+      sGfxData.dwCel = 0;
       if (!gClientGameData.CLIENT_bExpansion) {
         D2gfx::D2GFX::DrawImage(&sGfxData, 0, 0x100, -1, DRAW_SOLID, nullptr);
-        sGfxData.nFrameNumber = 1;
+        sGfxData.dwCel = 1;
         D2gfx::D2GFX::DrawImage(&sGfxData, 0x100, 0x100, -1, DRAW_SOLID, nullptr);
-        sGfxData.nFrameNumber = 2;
+        sGfxData.dwCel = 2;
         D2gfx::D2GFX::DrawImage(&sGfxData, 0, UI::Inv::ScreenSizeY - 1, -1, DRAW_SOLID, nullptr);
-        sGfxData.nFrameNumber = 3;
+        sGfxData.dwCel = 3;
         D2gfx::D2GFX::DrawImage(&sGfxData, 0x100, UI::Inv::ScreenSizeY - 1, -1, DRAW_SOLID, nullptr);
-        sGfxData.nFrameNumber = 4;
+        sGfxData.dwCel = 4;
         D2gfx::D2GFX::DrawImage(&sGfxData, UI::ui::ScreenSizeX / 2, 0x100, -1, DRAW_SOLID, nullptr);
-        sGfxData.nFrameNumber = 5;
+        sGfxData.dwCel = 5;
         D2gfx::D2GFX::DrawImage(&sGfxData, UI::ui::ScreenSizeX / 2 + 0x100, 0x100, -1, DRAW_SOLID, nullptr);
-        sGfxData.nFrameNumber = 6;
+        sGfxData.dwCel = 6;
         D2gfx::D2GFX::DrawImage(&sGfxData, UI::ui::ScreenSizeX / 2, UI::Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
-        sGfxData.nFrameNumber = 7;
+        sGfxData.dwCel = 7;
         D2gfx::D2GFX::DrawImage(&sGfxData, UI::ui::ScreenSizeX / 2 + 0x100, UI::Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
       } else {
         D2gfx::D2GFX::DrawImage(&sGfxData, 0, 0x100, -1, DRAW_SOLID, nullptr);
-        sGfxData.nFrameNumber = 1;
+        sGfxData.dwCel = 1;
         D2gfx::D2GFX::DrawImage(&sGfxData, 0x100, 0x100, -1, DRAW_SOLID, nullptr);
-        sGfxData.nFrameNumber = 2;
+        sGfxData.dwCel = 2;
         D2gfx::D2GFX::DrawImage(&sGfxData, 0x200, 0x100, -1, DRAW_SOLID, nullptr);
-        sGfxData.nFrameNumber = 3;
+        sGfxData.dwCel = 3;
         D2gfx::D2GFX::DrawImage(&sGfxData, 0x300, 0x100, -1, DRAW_SOLID, nullptr);
-        sGfxData.nFrameNumber = 4;
+        sGfxData.dwCel = 4;
         D2gfx::D2GFX::DrawImage(&sGfxData, 0, 0x200, -1, DRAW_SOLID, nullptr);
-        sGfxData.nFrameNumber = 5;
+        sGfxData.dwCel = 5;
         D2gfx::D2GFX::DrawImage(&sGfxData, 0x100, 0x200, -1, DRAW_SOLID, nullptr);
-        sGfxData.nFrameNumber = 6;
+        sGfxData.dwCel = 6;
         D2gfx::D2GFX::DrawImage(&sGfxData, 0x200, 0x200, -1, DRAW_SOLID, nullptr);
-        sGfxData.nFrameNumber = 7;
+        sGfxData.dwCel = 7;
         D2gfx::D2GFX::DrawImage(&sGfxData, 0x300, 0x200, -1, DRAW_SOLID, nullptr);
-        sGfxData.nFrameNumber = 8;
+        sGfxData.dwCel = 8;
         D2gfx::D2GFX::DrawImage(&sGfxData, 0, 600, -1, DRAW_SOLID, nullptr);
-        sGfxData.nFrameNumber = 9;
+        sGfxData.dwCel = 9;
         D2gfx::D2GFX::DrawImage(&sGfxData, 0x100, 600, -1, DRAW_SOLID, nullptr);
-        sGfxData.nFrameNumber = 10;
+        sGfxData.dwCel = 10;
         D2gfx::D2GFX::DrawImage(&sGfxData, 0x200, 600, -1, DRAW_SOLID, nullptr);
-        sGfxData.nFrameNumber = 0xb;
+        sGfxData.dwCel = 0xb;
         D2gfx::D2GFX::DrawImage(&sGfxData, 0x300, 600, -1, DRAW_SOLID, nullptr);
       }
 
@@ -2451,7 +2451,7 @@ uint32_t __stdcall DrawCongratz(uint32_t dwUnused) {
       memset(&sGfxData, 0, sizeof(sGfxData));
       sGfxData.pDC6 = gpCongratzOkButtonDC6;
       sGfxData.nDirection = 0;
-      sGfxData.nFrameNumber = (int)(gbMinimapClickValid != 0);
+      sGfxData.dwCel = (int)(gbMinimapClickValid != 0);
       D2gfx::D2GFX::DrawImage(&sGfxData, UI::ui::ScreenSizeX / 2 - 0x30, UI::Inv::ScreenSizeY - 0x50, -1, DRAW_SOLID, nullptr);
       nQueryResult = GetCenteredTextX(0x13ee, UI::ui::ScreenSizeX / 2);
       nFrameOffset = 0;

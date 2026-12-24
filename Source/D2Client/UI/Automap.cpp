@@ -1709,7 +1709,7 @@ void __fastcall DrawCellTree(D2AutomapCellStrc * pCell, D2AutomapDrawCtxStrc * a
       int32_t nDrawMode = 5;
       D2GfxDataStrc sGfxData;
       memset(&sGfxData, 0, sizeof(sGfxData));
-      sGfxData.nFrameNumber = pCell->nCellNo;
+      sGfxData.dwCel = pCell->nCellNo;
       sGfxData.pDC6 = apDC6Layers->pDC6;
       sGfxData.nDirection = 0;
       switch (GetFade()) {
@@ -2198,7 +2198,7 @@ void __stdcall DrawServerIP() {
 void __stdcall DrawDifficulty() {
     int nY;
     uint16_t nDiffStringId;
-    uint16_t wText[300];
+    uint16_t wText[AUTOMAP_LOCAL_BUFFER_MAX];
     uint8_t eDifficulty = GAME::Game::GetDificulity();
     switch (eDifficulty) {
       case '\x01':
@@ -2222,13 +2222,13 @@ void __stdcall DrawDifficulty() {
     }
 
     uint16_t* pZeroFill;
-    if (D2Lang::Unicode::UNISYS::strlen(D2Lang::StrTable::strtable::StrGetStringByIndex(nDiffStringId)) + D2Lang::Unicode::UNISYS::strlen(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1057)) + 3 >= 300) {
+    if (D2Lang::Unicode::UNISYS::strlen(D2Lang::StrTable::strtable::StrGetStringByIndex(nDiffStringId)) + D2Lang::Unicode::UNISYS::strlen(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1057)) + 3 >= AUTOMAP_LOCAL_BUFFER_MAX) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb2a);
       exit(-1);
     }
 
     pZeroFill = D2Lang::StrTable::strtable::StrGetStringByIndex(nDiffStringId);
-    D2Lang::Unicode::UNISYS::sprintf(300, wText, D2Lang::StrTable::strtable::StrGetStringByIndex(0x1057), pZeroFill);
+    D2Lang::Unicode::UNISYS::sprintf(AUTOMAP_LOCAL_BUFFER_MAX, wText, D2Lang::StrTable::strtable::StrGetStringByIndex(0x1057), pZeroFill);
     D2Win::Src::D2WinFont::D2WinFontDrawText(wText, SpellSel::WindowSizeX - D2Win::Src::D2WinFont::DrawText0(wText) - 0x10, AUTOMAP_TextHeightOffset, 4, 0);
     AUTOMAP_TextHeightOffset += 0x10;
     return;

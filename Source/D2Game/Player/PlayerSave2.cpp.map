@@ -182,7 +182,7 @@
       "namespace": "D2Game::PLAYER::PlayerSave2",
       "calledFunctions": [
         "SaveHeader",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "GetCharName",
         "__security_check_cookie",
         "memset",
@@ -449,7 +449,7 @@
       "namespace": "D2Game::PLAYER::PlayerSave2",
       "calledFunctions": [
         "SaveSkills",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "GetPlayerClassId",
         "AmountOfSkillsByClassId",
         "GetClassSkillByIndex",
@@ -1310,7 +1310,7 @@
       "namespace": "D2Game::PLAYER::PlayerSave2",
       "calledFunctions": [
         "LoadHardSkills",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "GetPlayerClassId",
         "GetClassSkillByIndex",
         "AmountOfSkillsByClassId",
@@ -1421,7 +1421,7 @@
       "namespace": "D2Game::PLAYER::PlayerSave2",
       "calledFunctions": [
         "PlrSaveLoadCorpseFromBuffer",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "GetClassId",
         "CreateUnit",
         "SetClient",
@@ -1668,7 +1668,7 @@
         "SetCurrentSkill",
         "CreateItemIronGolemItem",
         "ChangeAnimMode",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SetGolem"
       ],
       "usedTypes": [
@@ -1753,7 +1753,7 @@
       "namespace": "D2Game::PLAYER::PlayerSave2",
       "calledFunctions": [
         "SetStatsAndHotkeys",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "GetPlayerData",
         "StatsGetCurrentStat",
         "GetInventoryGoldLimit",

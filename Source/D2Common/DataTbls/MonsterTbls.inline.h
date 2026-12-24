@@ -58,7 +58,7 @@ inline BOOL __fastcall MonsterClassTestFlag(int32_t nMonStatsId, TxtMonStatsFiel
       return 0;
     }
 
-    return (uint32_t)(uint8_t)pMonStatsTxt->Code[((int)nBitOffset >> 3) - 4] & Fog::BitBuffer::gadwBitMasks[nBitOffset & primeevil];
+    return (uint32_t)(uint8_t)pMonStatsTxt->Code[((int)nBitOffset >> 3) - 4] & Fog::BitBuffer::gdwBitMasks[nBitOffset & primeevil];
 }
 #endif // D2_DEFINED_INLINE_00457490
 
@@ -69,7 +69,7 @@ inline uint32_t MONSTATS_TestFlagInline(const D2MonStatsTxt * pMonStatsTxt, TxtM
       return 0;
     }
 
-    return (uint32_t)pMonStatsTxt->aFlagBytes[(int)nFlag >> 3] & Fog::BitBuffer::gadwBitMasks[nFlag & 7];
+    return (uint32_t)pMonStatsTxt->aFlagBytes[(int)nFlag >> 3] & Fog::BitBuffer::gdwBitMasks[nFlag & 7];
 }
 
 __attribute__((noinline)) inline int32_t __fastcall MonsterGetClassBase(UNIT * pUnit) {
@@ -93,7 +93,7 @@ __attribute__((noinline)) inline BOOL __fastcall MonStatsMonStats2GetFlagsByBitO
       return 0;
     }
 
-    return (uint32_t)pMonStatsExTxt->aComponents[((int)nBitOffset >> 3) - 0x11] & Fog::BitBuffer::gadwBitMasks[nBitOffset & corpseSel];
+    return (uint32_t)pMonStatsExTxt->aComponents[((int)nBitOffset >> 3) - 0x11] & Fog::BitBuffer::gdwBitMasks[nBitOffset & corpseSel];
 }
 
 #ifndef D2_DEFINED_INLINE_00463900
@@ -128,7 +128,7 @@ inline uint32_t __fastcall GetSomeMonsterStatFlag(int32_t nMonsterClassId, uint3
       return 0;
     }
 
-    return (uint32_t)pMonStatsExTxt->mDT[(int)nStatBitIndex >> 3] & Fog::BitBuffer::gadwBitMasks[nStatBitIndex & 7];
+    return (uint32_t)pMonStatsExTxt->mDT[(int)nStatBitIndex >> 3] & Fog::BitBuffer::gdwBitMasks[nStatBitIndex & 7];
 }
 
 #ifndef D2_DEFINED_INLINE_004e6c50

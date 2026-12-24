@@ -470,9 +470,9 @@ void __fastcall SetClient(::UNIT * pUnit, SCLIENT * pClient) {
     }
 }
 
-// @blizzard UnitGetClient
+// @blizzard UnitGetClientDebug
 // 1.14d mac: 00278748
-SCLIENT * __fastcall UnitGetClient(::UNIT * pUnit, char * szFile, int32_t nLine) {
+SCLIENT * __fastcall UnitGetClientDebug(::UNIT * pUnit, char * szFile, int32_t nLine) {
     if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER) {
       D2UnitDataPlayerStrc* pPlayerData;
       pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
@@ -1338,7 +1338,7 @@ using ::D2Common::Units::GetGUIDInline;
 BOOL __fastcall CheckSkillTargetAlignment(::SGAMEDATA * pGameStrc, ::UNIT * pUnit, ::UNIT * pTarget, eD2Skills eSkill) {
     if (pUnit && pTarget && (GetTypeInline(pUnit) == UNIT_PLAYER || GetTypeInline(pTarget) == UNIT_MONSTER)) {
       D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? &D2Common::ITEMS::Items::sgptDataTable->pTxtSkills[eSkill] : nullptr;
-      if (pSkillsTxt && pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) {
+      if (pSkillsTxt && pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gdwBitMasks[1]) {
         // The owner type is written as an int into the low half of the pTarget slot; test only that half.
         Ai::AiGeneral::GetOwnerData(pTarget, &eSkill, (int*)&pTarget);
         if (!(int)(intptr_t)pTarget && eSkill == GetGUIDInline(pUnit)) {
@@ -1401,7 +1401,7 @@ void __fastcall SetAlignment(::UNIT * pUnit, uint8_t nAlignment, int32_t nOldAli
     }
 
     int nClassId = UnitGetClass(pUnit);
-    if (!(nClassId == 0x15f || nClassId == 0x160 || nClassId == 0x161 || eAlignNew != 0 || (_bIsRevive = D2Common::Units::UnitTestFlag(pUnit, UNITFLAG_ISREVIVE) , !_bIsRevive))) {
+    if (!(nClassId == 0x15f || nClassId == 0x160 || nClassId == 0x161 || eAlignNew != ALIGNMENT_BAD || (_bIsRevive = D2Common::Units::UnitTestFlag(pUnit, UNIT_MASK_PET) , !_bIsRevive))) {
       return;
     }
 
@@ -1833,7 +1833,7 @@ uint32_t __fastcall CanUseSkillOnTarget(::SGAMEDATA * pGame, ::UNIT * pUnit, ::U
     }
 
     D2SkillsTxt* pSkillsTxt = D2Common::Skills::GetLine(eSkill);
-    if (!(pSkillsTxt && pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2])) {
+    if (!(pSkillsTxt && pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gdwBitMasks[2])) {
       return 0;
     }
 
@@ -1943,7 +1943,7 @@ BOOL __fastcall RelocateUnit(::SGAMEDATA * pGame, ::UNIT * pUnit, ROOM * pRoom, 
         return 0;
       }
       if (UnitGetType(pUnit) == UNIT_PLAYER) {
-        pPlayerClient = UnitGetClient(pUnit, ".\\UNIT\\SUnit.cpp", 0xc3c);
+        pPlayerClient = UnitGetClientDebug(pUnit, ".\\UNIT\\SUnit.cpp", 0xc3c);
         D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &roomCoords);
         GAME::SCmd::SendMapReveal(pPlayerClient, D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom), (uint16_t)roomCoords.sTileRect.left, (uint16_t)roomCoords.sTileRect.top);
         D2Common::Unit::RoomLinkUnitToUpdateList(pUnit);
@@ -2053,7 +2053,7 @@ void __fastcall TakeStairs(::SGAMEDATA * pGame, ::UNIT * pTarget, ::UNIT * pObje
       return;
     }
 
-    sD2SUnitStairs.pRoom = (ROOM*)UnitGetClient(pTarget, ".\\UNIT\\SUnit.cpp", 0x178);
+    sD2SUnitStairs.pRoom = (ROOM*)UnitGetClientDebug(pTarget, ".\\UNIT\\SUnit.cpp", 0x178);
     nFinalX = sD2SUnitStairs.pRoomEx->ExitWalkX + bRelocated;
     bRelocOk = sD2SUnitStairs.pRoomEx->ExitWalkY + bQuestCondMet;
     PLAYER::PlayerModes::PlrModesMoveToLocation(sD2SUnitStairs.pGame, pTarget, nullptr, PMODE_WALK, nFinalX, bRelocOk, 0);
@@ -2087,7 +2087,7 @@ void __fastcall TakeStairs(::SGAMEDATA * pGame, ::UNIT * pTarget, ::UNIT * pObje
       case UNIT_MONSTER:
         {
           D2MonStatsTxt* pMonStatsTxt;
-          if (!(pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + nClassId : nullptr) || !(pMonStatsTxt->aFlagBytes[MONFLAG_ENABLED >> 3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[MONFLAG_ENABLED & 7])) {
+          if (!(pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + nClassId : nullptr) || !(pMonStatsTxt->aFlagBytes[MONFLAG_ENABLED >> 3] & (uint8_t)Fog::BitBuffer::gdwBitMasks[MONFLAG_ENABLED & 7])) {
             return nullptr;
           }
 

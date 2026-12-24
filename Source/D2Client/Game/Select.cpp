@@ -295,8 +295,8 @@ static void sSetSelectedUnitI(::UNIT * pUnit) {
           D2MonStatsTxt* pMonStats = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(nClassId);
           if (pMonStats) {
             D2MonStats2Txt* pMonStats2 = D2Common::DATATBLS::MonsterTbls::MonStatsGetMonStats2(nClassId);
-            if (pMonStats2 && !(pMonStats->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]) && pMonStats->Align != 1 && pMonStats2->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) {
-              if (!(pMonStats2->aFlagBytes[2] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1])) {
+            if (pMonStats2 && !(pMonStats->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gdwBitMasks[0]) && pMonStats->Align != 1 && pMonStats2->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gdwBitMasks[1]) {
+              if (!(pMonStats2->aFlagBytes[2] & (uint8_t)Fog::BitBuffer::gdwBitMasks[1])) {
                 gnSelectConstant13_X = nClassId;
               }
               gnSelectConstant13_Y = nClassId;
@@ -541,7 +541,7 @@ static ::UNIT * __stdcall sSkillFindTargetInRange(D2SkillStrc * pSkill, ::UNIT *
     int32_t nRadius;
     ::UNIT* pFoundUnit;
     if (pUnit) {
-      if (pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]) {
+      if (pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gdwBitMasks[0]) {
         nFindFlags = UNIT::CUnit::IsActive(pUnit);
         if (nFindFlags) {
           return pUnit;
@@ -570,7 +570,7 @@ static ::UNIT * __stdcall sSkillFindTargetInRange(D2SkillStrc * pSkill, ::UNIT *
       *pY = nRadius;
     }
 
-    nFindFlags = pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0] ? 0x3002 : 0x2003;
+    nFindFlags = pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gdwBitMasks[0] ? 0x3002 : 0x2003;
     UNITFINDTEST nfpUnitTest = 0;
     eD2Skills eSkillId = D2Common::Skills::SkillsGetType(pSkill, ".\\GAME\\Select.cpp", 0x301);
     if (eSkillId == SKILL_IRONGOLEM) {
@@ -669,7 +669,7 @@ static ::UNIT * __stdcall FindTargetInFacingDirection(::UNIT * pPlayerUnit_lcl, 
       if (D2Common::Collision::CheckCollisionBlockAllWidth(pRoom, nX, nY, COLLISION_UNIT_SIZE_POINT, 0x180) != COLLIDE_NONE) {
         pTargetUnit = D2Common::Collision::CallCollisionFunc(pRoom, nX, nY, (fpMissileSrvDoFuncData)UnitIsOfTypeMonster, nullptr, 1);
         if (pTargetUnit && FlagBit_D2UnitStrc_eUnitFlags_2(pTargetUnit)) {
-          if (!(pSkillsTxt->aFlagBytes[2] & (uint8_t)Fog::BitBuffer::gadwBitMasks[4]) || UnitGetType(pTargetUnit) == UNIT_MONSTER && D2Common::DATATBLS::MonsterTbls::MonStatsMonStats2GetFlagsByBitOffset(UnitGetClass(pTargetUnit), shiftSel) || UNIT::CUnit::CanInteractWith(pPlayerUnit_lcl, pTargetUnit)) {
+          if (!(pSkillsTxt->aFlagBytes[2] & (uint8_t)Fog::BitBuffer::gdwBitMasks[4]) || UnitGetType(pTargetUnit) == UNIT_MONSTER && D2Common::DATATBLS::MonsterTbls::MonStatsMonStats2GetFlagsByBitOffset(UnitGetClass(pTargetUnit), shiftSel) || UNIT::CUnit::CanInteractWith(pPlayerUnit_lcl, pTargetUnit)) {
             D2Common::Units::SetTargetUnitForDynamicUnit(pPlayerUnit_lcl, pTargetUnit);
             return pTargetUnit;
           }
@@ -751,7 +751,7 @@ static ::UNIT * __stdcall sGetTargetCoords(int * pnOutX, ::UNIT * pUnit, int * p
           return pUnit;
         }
       }
-      if (pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0] || (nUnitCoord = UNIT::CUnit::IsActive(pUnit) , !nUnitCoord)) {
+      if (pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gdwBitMasks[0] || (nUnitCoord = UNIT::CUnit::IsActive(pUnit) , !nUnitCoord)) {
         goto resolve_target;
       }
 
@@ -796,15 +796,15 @@ static ::UNIT * __stdcall sGetTargetCoords(int * pnOutX, ::UNIT * pUnit, int * p
     }
 
     uint32_t dwSkillFlags = (uint32_t)pSkillsTxt->aFlagBytes[2];
-    if (Fog::BitBuffer::gadwBitMasks[6] & dwSkillFlags) {
+    if (Fog::BitBuffer::gdwBitMasks[6] & dwSkillFlags) {
       pPlayerUnit_lcl = sSkillFindTargetInRange(pSkill, pUnit, pX, pY, pSkillsTxt);
       return pPlayerUnit_lcl;
     }
-    if (!pUnit && Fog::BitBuffer::gadwBitMasks[5] & dwSkillFlags && bAllowDirectional) {
+    if (!pUnit && Fog::BitBuffer::gdwBitMasks[5] & dwSkillFlags && bAllowDirectional) {
       pPlayerUnit_lcl = FindTargetInFacingDirection(pPlayerUnit_lcl, pSkillsTxt);
       return pPlayerUnit_lcl;
     }
-    if (Fog::BitBuffer::gadwBitMasks[7] & dwSkillFlags) {
+    if (Fog::BitBuffer::gdwBitMasks[7] & dwSkillFlags) {
       pPlayerUnit_lcl = sGetTargetCoords(pX, pUnit, pY);
       return pPlayerUnit_lcl;
     }

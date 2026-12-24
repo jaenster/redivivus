@@ -861,7 +861,7 @@ static void __stdcall sAddLowerWallTile(D2Wall2DrawListStrc * pDrawList, D2Wall2
       pEntry->nX = (roomCoords.nBackCornerGameX + pTileData->nPosX * 5) * 8;
       pEntry->nY = (roomCoords.nBackCornerGameY + pTileData->nPosY * 5) * 8;
     }
-    pDrawList->dwWall2PassMask |= Fog::BitBuffer::gadwBitMasks[0];
+    pDrawList->dwWall2PassMask |= Fog::BitBuffer::gdwBitMasks[0];
     D2Wall2DrawEntryStrc* pCurNode = pWall2Cell->pUnderFloorList;
     if (!pCurNode) {
       pWall2Cell->pUnderFloorList = pEntry;
@@ -910,7 +910,7 @@ static void __stdcall sAddRoofTile(D2Wall2DrawListStrc * pDrawList, D2Wall2CellS
       pEntry->nX = (roomCoords.nBackCornerGameX + pTileData->nPosX * 5) * 8;
       pEntry->nY = (roomCoords.nBackCornerGameY + pTileData->nPosY * 5) * 8;
     }
-    pDrawList->dwWall2PassMask |= Fog::BitBuffer::gadwBitMasks[1];
+    pDrawList->dwWall2PassMask |= Fog::BitBuffer::gdwBitMasks[1];
     D2Wall2DrawEntryStrc* pCurNode = pWall2Cell->pRoofPassList;
     if (!pCurNode) {
       pWall2Cell->pRoofPassList = pEntry;
@@ -961,7 +961,7 @@ static void __stdcall sAddShadowPassTile(D2Wall2CellStrc * pWall2Cell, ROOM * pR
       pEntry->nX = (roomCoords.nBackCornerGameX + pTileData->nPosX * 5) * 8;
       pEntry->nY = (roomCoords.nBackCornerGameY + pTileData->nPosY * 5) * 8;
     }
-    pDrawList->dwWall2PassMask |= Fog::BitBuffer::gadwBitMasks[3];
+    pDrawList->dwWall2PassMask |= Fog::BitBuffer::gdwBitMasks[3];
     pCurNode = pWall2Cell->pShadowPassList;
     if (!pCurNode) {
       pWall2Cell->pShadowPassList = pEntry;
@@ -1010,7 +1010,7 @@ static void __stdcall sInsertUnitDraw(D2Wall2DrawListStrc * pDrawList, D2Wall2Ce
     }
 
     pEntry->nY = nUnitPos * 8;
-    pDrawList->dwWall2PassMask |= Fog::BitBuffer::gadwBitMasks[3];
+    pDrawList->dwWall2PassMask |= Fog::BitBuffer::gdwBitMasks[3];
     pTail = pWall2Cell->pShadowPassList;
     if (!pWall2Cell->pShadowPassList) {
       pWall2Cell->pShadowPassList = pEntry;
@@ -1056,7 +1056,7 @@ static void __stdcall sInsertUnitShadowDraw(D2Wall2DrawListStrc * pDrawList, D2W
     }
 
     pEntry->nY = nUnitPos * 8;
-    pDrawList->dwWall2PassMask |= Fog::BitBuffer::gadwBitMasks[3];
+    pDrawList->dwWall2PassMask |= Fog::BitBuffer::gdwBitMasks[3];
     pTail = pWall2Cell->pShadowPassList;
     if (!pTail) {
       pWall2Cell->pShadowPassList = pEntry;

@@ -1432,7 +1432,7 @@ uint32_t __fastcall CanAnimModeUseAttackRate(int32_t nAnimMode, UNIT_TYPE eUnitT
 
     eD2Skills eSkill = Skills::SkillsGetType(pSkill, ".\\UNITS\\Units.cpp", 0xbfa);
     D2SkillsTxt* pSkillsTxt = Skills::GetLine(eSkill);
-    return pSkillsTxt->aFlagBytes[2] & Fog::BitBuffer::gadwBitMasks[3];
+    return pSkillsTxt->aFlagBytes[2] & Fog::BitBuffer::gdwBitMasks[3];
 }
 
 static int __stdcall sIsAnimModeSpeedFixed(UNIT_TYPE eUnitType, int32_t nAnimMode, int32_t nClassId) {
@@ -1592,7 +1592,7 @@ void __stdcall SetAnimActionFrame(UNIT * pUnit, int32_t nFrame) {
     }
 
     D2AnimDataRecordStrc* pAnimData = pUnit->pAnimData;
-    if (!(pAnimData && nFrame < 0x90)) {
+    if (!(pAnimData && nFrame < MAX_FRAMES)) {
       return;
     }
     if (pAnimData->pFrameFlags[nFrame] == 1) {
@@ -1617,7 +1617,7 @@ int32_t __stdcall GetEventFrameInfo(UNIT * pUnit, int32_t nFrame) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdcc);
       exit(-1);
     }
-    if (nFrame >= 0x90) {
+    if (nFrame >= MAX_FRAMES) {
       return 0;
     }
 
@@ -2323,7 +2323,7 @@ int32_t __stdcall GetBlockRate(UNIT * pUnit, BOOL bExpansion) {
           nClassId = UnitGetClass(pUnit);
           pMonStats = nClassId >= 0 && nClassId < ITEMS::Items::sgptDataTable->nMonsterStats ? ITEMS::Items::sgptDataTable->ptMonsterStats + nClassId : nullptr;
           if (pMonStats) {
-            nShieldFlag = (uint32_t)pMonStats->aFlagBytes[3] & Fog::BitBuffer::gadwBitMasks[2];
+            nShieldFlag = (uint32_t)pMonStats->aFlagBytes[3] & Fog::BitBuffer::gdwBitMasks[2];
           }
         }
         if (nShieldFlag || MonsterIsShieldEquipped(pUnit)) {
@@ -2984,11 +2984,11 @@ BOOL __fastcall CanSwitchAI(int32_t nMonsterId) {
     if (!dwStatFlag) {
       return 0;
     }
-    if (pMonStats->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[6]) {
+    if (pMonStats->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gdwBitMasks[6]) {
       return 0;
     }
 
-    return (uint32_t)((pMonStats->aFlagBytes[2] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]) != 0);
+    return (uint32_t)((pMonStats->aFlagBytes[2] & (uint8_t)Fog::BitBuffer::gdwBitMasks[0]) != 0);
 }
 
 // 1.14d mac: 0019300a
@@ -3084,10 +3084,10 @@ BOOL __stdcall IsCorpseUseable(UNIT * pUnit) {
     if (!pMonStats2) {
       return 0;
     }
-    if (pMonStats2->aFlagBytes[2] & (uint8_t)Fog::BitBuffer::gadwBitMasks[3]) {
+    if (pMonStats2->aFlagBytes[2] & (uint8_t)Fog::BitBuffer::gdwBitMasks[3]) {
       return 0;
     }
-    if (!(pMonStats2->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[7])) {
+    if (!(pMonStats2->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gdwBitMasks[7])) {
       return 0;
     }
 
@@ -3587,7 +3587,7 @@ void __stdcall AdvanceAnimFrame(UNIT * pUnit) {
       while (pUnit->nGfxCurrentFrame >= pUnit->nFrameCount) {
         for (int nFrame = nPrevFrame; nFrame < pUnit->nFrameCount >> 8; nFrame++) {
           D2AnimDataRecordStrc* pAnimData = pUnit->pAnimData;
-            if (pAnimData && nFrame < 0x90) {
+            if (pAnimData && nFrame < MAX_FRAMES) {
               if (pAnimData->pFrameFlags[nFrame] == 1) {
                 pUnit->nActionFrame = 1;
               }
@@ -3611,7 +3611,7 @@ void __stdcall AdvanceAnimFrame(UNIT * pUnit) {
       int nLastFrame = pUnit->nGfxCurrentFrame >> 8;
       for (int nFrame = nPrevFrame; nFrame <= nLastFrame; nFrame++) {
         D2AnimDataRecordStrc* pAnimData = pUnit->pAnimData;
-          if (pAnimData && nFrame < 0x90) {
+          if (pAnimData && nFrame < MAX_FRAMES) {
           if (pAnimData->pFrameFlags[nFrame] == 1) {
               pUnit->nActionFrame = 1;
             }

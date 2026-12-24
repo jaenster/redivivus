@@ -58,7 +58,7 @@ static int gnWeatherRngParam = 0; D2_STATIC_GUARD(gnWeatherRngParam, "gnWeatherR
 namespace D2Client::Draw::Weather {
 D2DataArrayStrc * pEnvironmentSplashes = 0; D2_GLOBAL_GUARD(pEnvironmentSplashes, "D2Client::Draw::Weather::pEnvironmentSplashes");
 D2DataArrayStrc * pEnvironmentBubbles = 0; D2_GLOBAL_GUARD(pEnvironmentBubbles, "D2Client::Draw::Weather::pEnvironmentBubbles");
-D2DataArrayStrc * pEnvironmentParticles = 0; D2_GLOBAL_GUARD(pEnvironmentParticles, "D2Client::Draw::Weather::pEnvironmentParticles");
+D2DataArrayStrc * spParticleData = 0; D2_GLOBAL_GUARD(spParticleData, "D2Client::Draw::Weather::spParticleData");
 } // namespace D2Client::Draw::Weather
 static int gnWeatherTransitionProgress = 0; D2_STATIC_GUARD(gnWeatherTransitionProgress, "gnWeatherTransitionProgress");
 static int gnWeatherFrameIndex = 0; D2_STATIC_GUARD(gnWeatherFrameIndex, "gnWeatherFrameIndex");
@@ -80,8 +80,8 @@ float Abs2(float fValue) {
 
 // 1.14d mac: 0006c2d8
 void __stdcall Init() {
-    pEnvironmentParticles = Fog::Src::DataArrays::CreateDataArray("Environment Particles", 0x100, 0x28);
-    Fog::Src::DataArrays::CloseDataArray(pEnvironmentParticles);
+    spParticleData = Fog::Src::DataArrays::CreateDataArray("Environment Particles", 0x100, 0x28);
+    Fog::Src::DataArrays::CloseDataArray(spParticleData);
     gnWeatherParticleState = 0;
     pEnvironmentSplashes = Fog::Src::DataArrays::CreateDataArray("Environment Splashes", 0x200, 0x18);
     Fog::Src::DataArrays::CloseDataArray(pEnvironmentSplashes);
@@ -98,7 +98,7 @@ void __stdcall Init() {
 
 // 1.14d mac: 0006c3ab D2Client::Draw::Weather::Free
 void __stdcall Free() {
-    Fog::Src::DataArrays::FreeWeatherPointer(pEnvironmentParticles);
+    Fog::Src::DataArrays::FreeWeatherPointer(spParticleData);
     Fog::Src::DataArrays::FreeWeatherPointer(pEnvironmentSplashes);
     Fog::Src::DataArrays::FreeWeatherPointer(pEnvironmentBubbles);
 }
@@ -162,11 +162,11 @@ static inline void SetBlizzardState(int bBlizzard) {
     }
 }
 
-// Re-initialises the pEnvironmentParticles data array and halts (Env.cpp line 347, spParticleData->nTotalCount == 0) if entries remain in use.
+// Re-initialises the spParticleData data array and halts (Env.cpp line 347, spParticleData->nTotalCount == 0) if entries remain in use.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 void __stdcall ResetEnvironmentParticles() {
-    Fog::Src::DataArrays::InitDataArray(pEnvironmentParticles);
-    if (!pEnvironmentParticles->nTotalCount) {
+    Fog::Src::DataArrays::InitDataArray(spParticleData);
+    if (!spParticleData->nTotalCount) {
       return;
     }
 
@@ -183,8 +183,8 @@ static void __stdcall sSetEnabledState(int bForceReset, int bNewState) {
       gnWeatherStateAct5 = 0;
     }
     if (bNewState != nWeatherParticleCountAct5 || bForceReset) {
-      Fog::Src::DataArrays::InitDataArray(pEnvironmentParticles);
-      if (pEnvironmentParticles->nTotalCount) {
+      Fog::Src::DataArrays::InitDataArray(spParticleData);
+      if (spParticleData->nTotalCount) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x15b);
         exit(-1);
       }
@@ -474,13 +474,13 @@ void __fastcall SpawnSplash(int nScreenX, int nScreenY, int nWorldX, int nWorldY
       return;
     }
 
-    D2WeatherBubbleStrc* pSplash = (D2WeatherBubbleStrc*)pEnvironmentSplashes->pData + (short int)(nSlot >> 0x10);
+    D2WeatherBubbleStrc* tSplash = (D2WeatherBubbleStrc*)pEnvironmentSplashes->pData + (short int)(nSlot >> 0x10);
     uint32_t bIsPerspectiveActive = D2gfx::D2GFX::IsPerspectiveActive();
     if (bIsPerspectiveActive) {
       nRoll = D2Game::Seed::RollBetweenMinAndMax(pSeed, 0, 5);
-      pSplash->nPosX = nRoll * 0x10000 + nWorldX;
+      tSplash->nPosX = nRoll * 0x10000 + nWorldX;
       nRoll = D2Game::Seed::RollBetweenMinAndMax(pSeed, 0, 5);
-      pSplash->nPosY = nRoll * 0x10000 + nWorldY;
+      tSplash->nPosY = nRoll * 0x10000 + nWorldY;
     } else {
       int nHalfRange;
       nRoll = D2Game::Seed::RollBetweenMinAndMax(pSeed, 0, 0x50);
@@ -491,20 +491,20 @@ void __fastcall SpawnSplash(int nScreenX, int nScreenY, int nWorldX, int nWorldY
 
       nHalfRange = 0x50 - (nHalfRange << 1);
       nRange = D2Game::Seed::RollBetweenMinAndMax(pSeed, -nHalfRange, nHalfRange * 2);
-      pSplash->nPosX = nRange + nScreenX;
-      pSplash->nPosY = nRoll + nScreenY;
+      tSplash->nPosX = nRange + nScreenX;
+      tSplash->nPosY = nRoll + nScreenY;
     }
 
     uint32_t sSeedNew = D2_SeedRoll(pSeed);
     nSlot = (sSeedNew & 1) + 2;
-    pSplash->nWhichRain = nSlot;
-    if (pSplash->nWhichRain < 0 || pSplash->nWhichRain >= 4) {
+    tSplash->nWhichRain = nSlot;
+    if (tSplash->nWhichRain < 0 || tSplash->nWhichRain >= 4) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2ea);
       exit(-1);
     }
 
-    pSplash->nFrameNumber = 0;
-    pSplash->_pad1 = 2;
+    tSplash->nFrameNumber = 0;
+    tSplash->_pad1 = 2;
 }
 
 // 1.14d mac: 0006d152
@@ -595,58 +595,58 @@ static void __stdcall sGetLightingTint(int nIntensity, uint8_t * pOutTint, uint8
 
 // 1.14d mac: 0006e0ce
 static void sSpawnParticle(D2SeedStrc * pSeed) {
-    const int nSlot = Fog::Src::DataArrays::GetMissileField(pEnvironmentParticles);
+    const int nSlot = Fog::Src::DataArrays::GetMissileField(spParticleData);
     if (nSlot == -1) {
       return;
     }
 
-    D2WeatherParticleStrc* pParticle = &((D2WeatherParticleStrc*)pEnvironmentParticles->pData)[(short int)(nSlot >> 0x10)];
-    pParticle->nDying = 0;
-    pParticle->nPosX = D2Game::Seed::RollBetweenMinAndMax(pSeed, 0, UI::ui::ScreenSizeX);
-    pParticle->nMaxY = D2Game::Seed::RollBetweenMinAndMax(pSeed, 0x28, UI::Inv::ScreenSizeY - 0x57);
-    pParticle->nPosY = D2Game::Seed::RollBetweenMinAndMax(pSeed, -0x14, pParticle->nMaxY + 0x14);
-    pParticle->nSinPhaseOffset = D2_SeedRoll(pSeed) & 0x1ff;
+    D2WeatherParticleStrc* tParticle = &((D2WeatherParticleStrc*)spParticleData->pData)[(short int)(nSlot >> 0x10)];
+    tParticle->nDying = 0;
+    tParticle->nPosX = D2Game::Seed::RollBetweenMinAndMax(pSeed, 0, UI::ui::ScreenSizeX);
+    tParticle->nMaxY = D2Game::Seed::RollBetweenMinAndMax(pSeed, 0x28, UI::Inv::ScreenSizeY - 0x57);
+    tParticle->nPosY = D2Game::Seed::RollBetweenMinAndMax(pSeed, -0x14, tParticle->nMaxY + 0x14);
+    tParticle->nSinPhaseOffset = D2_SeedRoll(pSeed) & 0x1ff;
 
-    const float fDepthFactor = (float)(pParticle->nMaxY - 0x28) / (UI::Inv::ScreenSizeY - 0x57);
+    const float fDepthFactor = (float)(tParticle->nMaxY - 0x28) / (UI::Inv::ScreenSizeY - 0x57);
     if (nWeatherParticleCountAct5) {
-      pParticle->nAlpha = 0xff;
+      tParticle->nAlpha = 0xff;
       D2_SeedRoll(pSeed);
-      pParticle->nFadeCountdown = 1;
-      pParticle->nSpeed = 8 - (int)(fDepthFactor * -28.0);
-      pParticle->nLineIndex = 7 * (pParticle->nMaxY - 0x28) / (UI::Inv::ScreenSizeY - 0x57);
+      tParticle->nFadeCountdown = 1;
+      tParticle->nSpeed = 8 - (int)(fDepthFactor * -28.0);
+      tParticle->nLineIndex = 7 * (tParticle->nMaxY - 0x28) / (UI::Inv::ScreenSizeY - 0x57);
       if (gnWeatherAct5ParticleCount) {
-        ++pParticle->nLineIndex;
+        ++tParticle->nLineIndex;
       }
 
-      if (!(pParticle->nLineIndex < NUM_SNOW_SHAPES && pParticle->nLineIndex >= 0)) {
+      if (!(tParticle->nLineIndex < NUM_SNOW_SHAPES && tParticle->nLineIndex >= 0)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x390);
         exit(-1);
       }
 
-      sGetLightingTint(pParticle->nLineIndex, &pParticle->nAlpha, &pParticle->nColor);
+      sGetLightingTint(tParticle->nLineIndex, &tParticle->nAlpha, &tParticle->nColor);
       return;
     }
 
     const uint32_t nColorIndex = D2_SeedRoll(pSeed) % 12;
     switch (D2Common::Environment::DrlgEnvGetPeriodOfDayFromAct(GAME::Game::ghAct, nullptr)) {
       case 2:
-        pParticle->nColor = gWeatherPaletteMudDuskColors[nColorIndex];
-        pParticle->nAlpha = 0xff;
+        tParticle->nColor = gWeatherPaletteMudDuskColors[nColorIndex];
+        tParticle->nAlpha = 0xff;
         break;
       case 1:
       case 3:
-        pParticle->nColor = gWeatherPaletteRain1Colors[nColorIndex];
-        pParticle->nAlpha = 0xff;
+        tParticle->nColor = gWeatherPaletteRain1Colors[nColorIndex];
+        tParticle->nAlpha = 0xff;
         break;
       case 0:
-        pParticle->nColor = gWeatherPaletteDayColors[nColorIndex];
-        pParticle->nAlpha = 0x7f;
+        tParticle->nColor = gWeatherPaletteDayColors[nColorIndex];
+        tParticle->nAlpha = 0x7f;
         break;
     }
 
-    pParticle->nLineIndex = 4 - (int)(fDepthFactor * -8.0);
-    pParticle->nSpeed = 0xf - (int)(fDepthFactor * -15.0);
-    pParticle->nFadeCountdown = 3;
+    tParticle->nLineIndex = 4 - (int)(fDepthFactor * -8.0);
+    tParticle->nSpeed = 0xf - (int)(fDepthFactor * -15.0);
+    tParticle->nFadeCountdown = 3;
 }
 
 void __stdcall UpdateParticles(D2SeedStrc * pSeed) {
@@ -667,8 +667,8 @@ void __stdcall UpdateParticles(D2SeedStrc * pSeed) {
       fDepthFactor = gnWeatherTransitionInitialized * 0.15f + 0.85f;
     }
 
-    D2WeatherParticleStrc* pParticleData = (D2WeatherParticleStrc*)pEnvironmentParticles->pData;
-    for (nIndex = 0; nIndex <= pEnvironmentParticles->nHighestUsedIndex; nIndex++) {
+    D2WeatherParticleStrc* pParticleData = (D2WeatherParticleStrc*)spParticleData->pData;
+    for (nIndex = 0; nIndex <= spParticleData->nHighestUsedIndex; nIndex++) {
       if (pParticleData->nFlags) {
         fScaledSpeed = (float)(int)((float)pParticleData->nSpeed * fDepthFactor);
         nXDrift = (int)(Fog::MathSinTableF32GetOffset(gnWeatherParticleOffsetYModulo) * fScaledSpeed);
@@ -678,8 +678,8 @@ void __stdcall UpdateParticles(D2SeedStrc * pSeed) {
         }
         if (pParticleData->nDying) {
           if (!pParticleData->nFadeCountdown) {
-            Fog::Src::DataArrays::ArrayFreeAtIndex(pEnvironmentParticles, nIndex << 0x10);
-            if (pEnvironmentParticles->nTotalCount < gnWeatherParticleState) {
+            Fog::Src::DataArrays::ArrayFreeAtIndex(spParticleData, nIndex << 0x10);
+            if (spParticleData->nTotalCount < gnWeatherParticleState) {
               sSpawnParticle(pSeed);
             }
           } else {
@@ -784,8 +784,8 @@ void __stdcall DrawParticles() {
         break;
     }
 
-    D2WeatherParticleStrc* pParticleData = (D2WeatherParticleStrc*)pEnvironmentParticles->pData;
-    for (int nIndex = 0; nIndex <= pEnvironmentParticles->nHighestUsedIndex; nIndex++, pParticleData++) {
+    D2WeatherParticleStrc* pParticleData = (D2WeatherParticleStrc*)spParticleData->pData;
+    for (int nIndex = 0; nIndex <= spParticleData->nHighestUsedIndex; nIndex++, pParticleData++) {
       if (!pParticleData->nFlags) {
         continue;
       }
@@ -867,7 +867,7 @@ uint32_t __stdcall GetCurrentLevelWeatherFlags() {
 
 static void sUpdateParticleCount(D2SeedStrc * pSeed) {
     uint64_t seed64;
-    while (pEnvironmentParticles->nTotalCount < gnWeatherParticleState) {
+    while (spParticleData->nTotalCount < gnWeatherParticleState) {
       sSpawnParticle(pSeed);
     }
 
@@ -952,7 +952,7 @@ void __stdcall OverlayWeather() {
         return;
       }
     }
-    if (!(bIsRainLevel && pEnvironmentParticles->nTotalCount)) {
+    if (!(bIsRainLevel && spParticleData->nTotalCount)) {
       return;
     }
 
@@ -995,7 +995,7 @@ void __fastcall DrawBubbles(D2DataArrayStrc * pBubbleArray, DC6 * * pDC6Table) {
           nScreenX += nXOffset;
           if (nScreenX >= nMinX && nScreenX < nMaxX && nScreenY >= 0 && nScreenY < nMaxY) {
             sGfxData.pDC6 = pDC6Table[pEntry->nWhichRain];
-            sGfxData.nFrameNumber = pEntry->nFrameNumber;
+            sGfxData.dwCel = pEntry->nFrameNumber;
             if (D2gfx::D2GFX::DrawImage(&sGfxData, nScreenX, nScreenY, -1, DRAW_LIGHTTRANSPARENT, nullptr)) {
               continue;
             }
@@ -1007,7 +1007,7 @@ void __fastcall DrawBubbles(D2DataArrayStrc * pBubbleArray, DC6 * * pDC6Table) {
         int nScreenY = pEntry->nPosY;
         if (nScreenX >= nMinX && nScreenX < nMaxX && nScreenY >= 0 && nScreenY < nMaxY) {
           sGfxData.pDC6 = pDC6Table[pEntry->nWhichRain];
-          sGfxData.nFrameNumber = pEntry->nFrameNumber;
+          sGfxData.dwCel = pEntry->nFrameNumber;
           D2gfx::D2GFX::DrawImage(&sGfxData, nScreenX, nScreenY, -1, DRAW_LIGHTTRANSPARENT, nullptr);
         }
       }
@@ -1130,8 +1130,8 @@ void __stdcall ToggleTransitionLock() {
         exit(-1);
       } else {
         gnWeatherParticleState = 0;
-        Fog::Src::DataArrays::InitDataArray(pEnvironmentParticles);
-        if (pEnvironmentParticles->nTotalCount) {
+        Fog::Src::DataArrays::InitDataArray(spParticleData);
+        if (spParticleData->nTotalCount) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x15b);
           exit(-1);
         }
@@ -1195,8 +1195,8 @@ void __stdcall WeatherEffects() {
     BOOL bCanMud;
     WEATHER_GetLevelWeatherFlags(&bCanRain, &bCanMud);
     if (!bCanRain && WEATHER_bCanRain) {
-      if (pEnvironmentParticles->nTotalCount) {
-        Fog::Src::DataArrays::InitDataArray(pEnvironmentParticles);
+      if (spParticleData->nTotalCount) {
+        Fog::Src::DataArrays::InitDataArray(spParticleData);
       }
       if (pEnvironmentSplashes->nTotalCount) {
         Fog::Src::DataArrays::InitDataArray(pEnvironmentSplashes);
@@ -1222,7 +1222,7 @@ void __stdcall WeatherEffects() {
 
     gnWeatherFrameIndex = nRecordingIndex;
     if (bCanRain) {
-      if (pEnvironmentParticles->nTotalCount) {
+      if (spParticleData->nTotalCount) {
         UpdateParticles(pSeed);
       }
 

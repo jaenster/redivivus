@@ -55,8 +55,8 @@ const int kModeAttack1 = 4;
 // A monster at tile (nX, nY) with a dynamic path.
 D2cTestUnit * NewMonster(int nClass, int nX, int nY) {
     D2cTestUnit * t = D2cMakeUnit(UNIT_MONSTER, nClass);
-    t->dyn.Coords.tFixed.x = (nX << 16) | 0x8000;
-    t->dyn.Coords.tFixed.y = (nY << 16) | 0x8000;
+    t->dyn.tGameCoord.tFixed.x = (nX << 16) | 0x8000;
+    t->dyn.tGameCoord.tFixed.y = (nY << 16) | 0x8000;
     return t;
 }
 
@@ -139,8 +139,8 @@ TEST_CASE("d2common: an ancient statue wakes an ancient barbarian below itself a
     ENGINE_TEST_REQUIRE_DATA();
     for (int nChain = 0; nChain < 3; ++nChain) {
         UNIT * pUnit = D2cNewUnit(UNIT_MONSTER, kAncientStatue1 + nChain);
-        D2cTestUnitOf(pUnit)->dyn.Coords.tFixed.x = (70 << 16) | 0x8000;
-        D2cTestUnitOf(pUnit)->dyn.Coords.tFixed.y = (80 << 16) | 0x8000;
+        D2cTestUnitOf(pUnit)->dyn.tGameCoord.tFixed.x = (70 << 16) | 0x8000;
+        D2cTestUnitOf(pUnit)->dyn.tGameCoord.tFixed.y = (80 << 16) | 0x8000;
         REQUIRE_FALSE(D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, UNIT_STATE_INVIS));
         const Spawn s = SpawnOf(pUnit);
         CAPTURE(nChain);

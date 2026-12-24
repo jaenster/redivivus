@@ -205,7 +205,7 @@ void __stdcall SetOwner(UNIT * pUnit, UNIT * pOwner) {
 
     int nClassId = UnitGetClass(pUnit);
     D2MissilesTxt* pMissilesTxt = nClassId >= 0 && nClassId < ITEMS::Items::sgptDataTable->nTxtMissilesSize ? ITEMS::Items::sgptDataTable->pTxtMissiles + nClassId : nullptr;
-    if (!pMissilesTxt || !(pMissilesTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0])) {
+    if (!pMissilesTxt || !(pMissilesTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gdwBitMasks[0])) {
       return;
     }
 
@@ -231,7 +231,7 @@ BOOL __stdcall CheckUnitIfOwner(UNIT * pMissile, UNIT * pUnit) {
       D2UnitDataMissileStrc* pMissileData;
       nClassId = UnitGetClass(pMissile);
       D2MissilesTxt* pMissilesTxt;
-      if ((pMissilesTxt = nClassId >= 0 && nClassId < ITEMS::Items::sgptDataTable->nTxtMissilesSize ? ITEMS::Items::sgptDataTable->pTxtMissiles + nClassId : nullptr) && pMissilesTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]) {
+      if ((pMissilesTxt = nClassId >= 0 && nClassId < ITEMS::Items::sgptDataTable->nTxtMissilesSize ? ITEMS::Items::sgptDataTable->pTxtMissiles + nClassId : nullptr) && pMissilesTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gdwBitMasks[0]) {
         pMissileData = pMissile->uTypeData.hMissileData;
         if (pMissileData && pMissileData->eOwnerType == GetTypeInline(pUnit) && pMissileData->nOwnerGUID == GetGUIDInline(pUnit)) {
           return 1;
@@ -1136,7 +1136,7 @@ void __stdcall EvaluateMissileFormula(D2MissileDamageDataStrc * pMissileDamageDa
     int nElemMinDmg;
     int nElemMaxDmg;
     int nElemLength;
-    if (pMissileTxt->Skill <= 0 && !(pMissileTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[7])) {
+    if (pMissileTxt->Skill <= 0 && !(pMissileTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gdwBitMasks[7])) {
       nSourceDamage = pMissileTxt->SrcDamage;
       nSrcMissDmg = pMissileTxt->SrcMissDmg;
       nCalcMinDmg = GetMinDamage(pMissile, pUnit, nMissileId, nLevel);
@@ -1145,13 +1145,13 @@ void __stdcall EvaluateMissileFormula(D2MissileDamageDataStrc * pMissileDamageDa
       nElemMinDmg = GetMinElemDamage(pMissile, pUnit, nMissileId, nLevel);
       nElemMaxDmg = GetMaxElemDamage(pMissile, pUnit, nMissileId, nLevel);
       nElemLength = GetElementalLength(pMissile, pUnit, nMissileId, nLevel);
-      if (pMissileTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]) {
+      if (pMissileTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gdwBitMasks[0]) {
         nElemMinDmg += sCalcMasteryBonus(pUnit, nElemType, nElemMinDmg);
         nElemMaxDmg += sCalcMasteryBonus(pUnit, nElemType, nElemMaxDmg);
       }
     } else {
       int nSkillId = pMissileTxt->Skill;
-      if (pMissileTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[7]) {
+      if (pMissileTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gdwBitMasks[7]) {
         nSkillId = Missile::GetSkillId(pMissile);
         if (nSkillId <= 0) {
           nSkillId = pMissileTxt->Skill;
@@ -1207,7 +1207,7 @@ void __stdcall EvaluateMissileFormula(D2MissileDamageDataStrc * pMissileDamageDa
 
       int nWeaponBonus = 0;
       if (pWeapon && UnitGetType(pWeapon) == UNIT_ITEM) {
-        if ((pMissileTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[6]) && ITEMS::Items::IsTwoHanded(pWeapon)) {
+        if ((pMissileTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gdwBitMasks[6]) && ITEMS::Items::IsTwoHanded(pWeapon)) {
           nSourceDamage /= 2;
         }
 

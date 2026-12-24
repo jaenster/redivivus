@@ -178,7 +178,7 @@ BOOL __stdcall Push(D2ControlMsg * pScrollbar) {
     if (pScrollbar->uMsg != 0x201) {
       return 1;
     }
-    if (!(pCtrl->sControl.dwState & Fog::BitBuffer::gadwBitMasks[2]) || !(pCtrl->sControl.dwState & Fog::BitBuffer::gadwBitMasks[0])) {
+    if (!(pCtrl->sControl.dwState & Fog::BitBuffer::gdwBitMasks[2]) || !(pCtrl->sControl.dwState & Fog::BitBuffer::gdwBitMasks[0])) {
       return 1;
     }
 
@@ -303,7 +303,7 @@ BOOL __fastcall Draw(::D2WinScrollbar * pChild) {
       }
 
       dwState = pChild->sControl.dwState;
-      if (Fog::BitBuffer::gadwBitMasks[2] & dwState && Fog::BitBuffer::gadwBitMasks[0] & dwState) {
+      if (Fog::BitBuffer::gdwBitMasks[2] & dwState && Fog::BitBuffer::gdwBitMasks[0] & dwState) {
         pDC6 = pChild->sControl.pDC6; // steer-ok: generated form, kept as emitted
         nLine = pChild->sControl.dwPosX;
         nDrawY = pChild->sControl.dwPosY - 1;
@@ -324,9 +324,9 @@ BOOL __fastcall Draw(::D2WinScrollbar * pChild) {
         memset(&sGfxData, 0, sizeof(sGfxData));
         sGfxData.pDC6 = pDC6;
         sGfxData.nDirection = 0;
-        sGfxData.nFrameNumber = pChild->bDownArrowPressed != 0 ? 0x3U : 0x1U;
+        sGfxData.dwCel = pChild->bDownArrowPressed != 0 ? 0x3U : 0x1U;
         D2gfx::D2GFX::DrawImage(&sGfxData, nLine, nDrawY, -1, DRAW_SOLID, nullptr);
-        sGfxData.nFrameNumber = 5;
+        sGfxData.dwCel = 5;
         if (pChild->sControl.dwSizeY - 10 > 10) {
           nDC6 = 0xa;
           do {
@@ -336,10 +336,10 @@ BOOL __fastcall Draw(::D2WinScrollbar * pChild) {
           } while (nDC6 < pChild->sControl.dwSizeY - 10);
         }
 
-        sGfxData.nFrameNumber = pChild->bUpArrowPressed ? 2 : 0;
+        sGfxData.dwCel = pChild->bUpArrowPressed ? 2 : 0;
         D2gfx::D2GFX::DrawImage(&sGfxData, nLine, pChild->sControl.dwPosY - pChild->sControl.dwSizeY + 9, -1, DRAW_SOLID, nullptr);
         nDrawY = pChild->sControl.dwSizeY;
-        sGfxData.nFrameNumber = 4;
+        sGfxData.dwCel = 4;
         D2gfx::D2GFX::DrawImage(&sGfxData, nLine, (nDrawY - 0x1e) * pChild->nPosition / pChild->nMaxValue - nDrawY + 0x13 + pChild->sControl.dwPosY, -1, DRAW_SOLID, nullptr);
         return 1;
       }
@@ -353,8 +353,8 @@ BOOL __fastcall Draw(::D2WinScrollbar * pChild) {
     ::D2WinScrollbar* pNewScrollbar = D2_NEW_AT(::D2WinScrollbar, ".\\Src\\D2WinScrollbar.cpp", 0x1c);
     memset(pNewScrollbar, 0, sizeof(*pNewScrollbar));
     pNewScrollbar->sControl.eType = D2WIN_SCROLLBAR;
-    pNewScrollbar->sControl.dwState |= Fog::BitBuffer::gadwBitMasks[0];
-    pNewScrollbar->sControl.dwState |= Fog::BitBuffer::gadwBitMasks[2];
+    pNewScrollbar->sControl.dwState |= Fog::BitBuffer::gdwBitMasks[0];
+    pNewScrollbar->sControl.dwState |= Fog::BitBuffer::gdwBitMasks[2];
     pNewScrollbar->sControl.pDC6 = pDC6;
     pNewScrollbar->sControl.dwPosX = nPosX;
     pNewScrollbar->sControl.dwPosY = nPosY;

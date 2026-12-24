@@ -174,11 +174,11 @@ void __stdcall CleanUpGame() {
 
 // 1.14d mac: 00094351
 BOOL __stdcall IsInitialized() {
-    return pAudioMixerInterface;
+    return sgfSoundChannelsActive;
 }
 
 BOOL __stdcall IsInitialized2() {
-    return pAudioMixerInterface;
+    return sgfSoundChannelsActive;
 }
 
 // 1.14d mac: 00094375
@@ -222,7 +222,7 @@ void __stdcall GetSoundMixerThunk() {
 
 // 1.14d mac: 00094326
 BOOL __stdcall Is3DMixerActive() {
-    if (!pAudioMixerInterface) {
+    if (!sgfSoundChannelsActive) {
       return 0;
     }
 
@@ -235,7 +235,7 @@ BOOL __stdcall Is3DMixerActive() {
 }
 
 uint32_t __stdcall IsEaxMixerActive() {
-    if (!pAudioMixerInterface) {
+    if (!sgfSoundChannelsActive) {
       return 0;
     }
 
@@ -248,7 +248,7 @@ uint32_t __stdcall IsEaxMixerActive() {
 // 1.14d mac: 00093e39
 TSOUNDCHANNEL * __fastcall SoundChannelFind(int32_t nId) {
     TSOUNDINST* pPlayingSound;
-    if (!pAudioMixerInterface) {
+    if (!sgfSoundChannelsActive) {
       return nullptr;
     }
 
@@ -283,7 +283,7 @@ uint32_t __fastcall GetPlaybackStatus(int * * ppSoundSmp) {
 
 // 1.14d mac: 0009453e
 void __stdcall ShutdownAudio() {
-    if (!pAudioMixerInterface) {
+    if (!sgfSoundChannelsActive) {
       return;
     }
 
@@ -295,17 +295,17 @@ void __stdcall ShutdownAudio() {
       ppSampleInst++;
     } while ((intptr_t)ppSampleInst < (intptr_t)((char*)&gaSoundChannels + sizeof(gaSoundChannels)));
 
-    pAudioMixerInterface = 0;
+    sgfSoundChannelsActive = 0;
 }
 
-// Initialises the audio mixer's streaming sample channels. Returns 0 immediately if the speaker config is unset, or halts if a mixer is already active. Allocates up to 8 channel slots: the first 4 are always type 1 (music), slots 4+ are type 2 (stereo) if nMixerMode==1, type 6 (surround) if nMixerMode==2, or type 0 otherwise. On success initialises EAX to environment 0 and sets pAudioMixerInterface; on failure calls ShutdownAudio and returns 0.
+// Initialises the audio mixer's streaming sample channels. Returns 0 immediately if the speaker config is unset, or halts if a mixer is already active. Allocates up to 8 channel slots: the first 4 are always type 1 (music), slots 4+ are type 2 (stereo) if nMixerMode==1, type 6 (surround) if nMixerMode==2, or type 0 otherwise. On success initialises EAX to environment 0 and sets sgfSoundChannelsActive; on failure calls ShutdownAudio and returns 0.
 static BOOL sInitStreamChannels(int32_t nMixerMode) {
     D2SoundSmpStrc* pNewSampleInst;
     IDirectSound* dwSpeakerConfig = D2Sound::GetDirectSoundDevice();
     if (!dwSpeakerConfig) {
       return 0;
     }
-    if (pAudioMixerInterface) {
+    if (sgfSoundChannelsActive) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xcc);
       exit(-1);
     }
@@ -329,7 +329,7 @@ static BOOL sInitStreamChannels(int32_t nMixerMode) {
     }
 
     SetEaxEnvironment(0);
-    pAudioMixerInterface = 1;
+    sgfSoundChannelsActive = 1;
     return 1;
 }
 
@@ -403,7 +403,7 @@ void __fastcall UpdateChannelParams(TSOUNDCHANNEL * pChannel) {
       nVolume = D2Client::Sound::nSoundVolumeRightChannel * nVolume / 100;
     }
 
-    if (pAudioMixerInterface) {
+    if (sgfSoundChannelsActive) {
       int nMixer = D2Sound::Src::D2SoundFast::GetSoundMixer();
       if ((nMixer == 1 || nMixer == 2) && D2Sound::Src::D2SoundFast::GetPositionalBias() != 50) {
         int nBias = (D2Sound::Src::D2SoundFast::GetPositionalBias() * 2 - 100) / 3;

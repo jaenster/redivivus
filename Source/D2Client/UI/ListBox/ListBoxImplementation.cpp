@@ -126,15 +126,15 @@ void __thiscall DrawScrollbar(::ListBoxImplementation * pThis) {
     memset(&sGfxData, 0, sizeof(sGfxData));
     sGfxData.pDC6 = UNIT::Object::gpMessageLogDC6;
     sGfxData.nDirection = 0;
-    sGfxData.nFrameNumber = 16;
+    sGfxData.dwCel = 16;
     D2gfx::D2GFX::DrawImage(&sGfxData, nLeft, nTop + 12 * nThumbStart, -1, DRAW_SOLID, nullptr);
-    sGfxData.nFrameNumber = 14;
+    sGfxData.dwCel = 14;
     int nRow = nThumbStart;
     for (; nRow < nThumbEnd; ++nRow) {
       D2gfx::D2GFX::DrawImage(&sGfxData, nLeft, nTop + 12 * (nRow + 1), -1, DRAW_SOLID, nullptr);
     }
 
-    sGfxData.nFrameNumber = 15;
+    sGfxData.dwCel = 15;
     D2gfx::D2GFX::DrawImage(&sGfxData, nLeft, nTop + 12 * (nRow + 1), -1, DRAW_SOLID, nullptr);
     pThis->nThumbStartSegment = nThumbStart;
     pThis->nThumbEndSegment = nThumbEnd;
@@ -495,7 +495,7 @@ static D2_FORCEINLINE int LISTBOX_DrawScrollBarTiles(int * pScrollBar, D2GfxData
     // pScrollBar: nScrollBarX, nScrollBarY, nScrollBarTileCount
     int nTile;
     for (nTile = 0; nTile < pScrollBar[2]; nTile++) {
-      pGfxData->nFrameNumber = 13;
+      pGfxData->dwCel = 13;
       D2gfx::D2GFX::DrawImage(pGfxData, pScrollBar[0], pScrollBar[1] + 12 * (nTile + 1), -1, DRAW_SOLID, nullptr);
     }
 
@@ -515,13 +515,13 @@ void __thiscall Draw(::ListBoxImplementation * pThis) {
     D2GfxDataStrc sGfxData;
     memset(&sGfxData, 0, sizeof(sGfxData));
     sGfxData.pDC6 = UNIT::Object::gpMessageLogDC6;
-    sGfxData.nFrameNumber = pThis->bScrollUpPressed ? 11 : 9;
+    sGfxData.dwCel = pThis->bScrollUpPressed ? 11 : 9;
     sGfxData.nDirection = 0;
     D2gfx::D2GFX::DrawImage(&sGfxData, pThis->nScrollBarX, pThis->nScrollBarY, -1, DRAW_SOLID, nullptr);
 
     int nTile = LISTBOX_DrawScrollBarTiles(&pThis->nScrollBarX, &sGfxData);
 
-    sGfxData.nFrameNumber = pThis->bScrollDownPressed ? 10 : 8;
+    sGfxData.dwCel = pThis->bScrollDownPressed ? 10 : 8;
     D2gfx::D2GFX::DrawImage(&sGfxData, pThis->nScrollBarX, pThis->nScrollBarY + 12 * nTile, -1, DRAW_SOLID, nullptr);
 
     int nDrawnLines = 0;

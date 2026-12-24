@@ -6449,7 +6449,7 @@
         "CheckNearbyPrisoners",
         "OnWussieAllPrisonersFreed",
         "UnitGetModuloFromSeed",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendNpcWantsInteract",
         "OnBarricadeDestroyed",
         "AddNodeToTable",

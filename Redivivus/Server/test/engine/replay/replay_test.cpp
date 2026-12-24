@@ -2942,8 +2942,8 @@ TEST_CASE_FIXTURE(ReplayIsolation, "replay: a read through a stale pointer is re
 
     // A monster at subtile (5000, 4000) and the missile whose path aims at it.
     D2DynamicPathStrc tTargetPath{};
-    tTargetPath.Coords.tSubtile.nPosX = 5000;
-    tTargetPath.Coords.tSubtile.nPosY = 4000;
+    tTargetPath.tGameCoord.tSubtile.nPosX = 5000;
+    tTargetPath.tGameCoord.tSubtile.nPosY = 4000;
     UNIT tTarget{};
     tTarget.eType = UNIT_MONSTER;
     tTarget.dwId = 68;

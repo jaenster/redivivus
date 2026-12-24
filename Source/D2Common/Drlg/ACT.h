@@ -64,7 +64,7 @@ struct D2DrlgEnvironmentStrc {
     /* 0x1C */ float fCos; // Negative cosine of light angle (for intensity calculation)
     /* 0x20 */ float fLast; // Previous light value, always set to 0.0
     /* 0x24 */ float fSin; // Sine of light angle (for intensity calculation)
-    /* 0x28 */ int nTimeRate; // Current time rate multiplier from gnTimeRates table
+    /* 0x28 */ int nCycleTime; // Current time rate multiplier from gnTimeRates table
     /* 0x2C */ int nTimeRateIndex; // Index into gnTimeRates[] (0-2), cycles via SetNextTimeRate
     /* 0x30 */ int bEclipse; // BOOL - TRUE during Tainted Sun quest eclipse effect
     /* 0x34 */ int nLastBaseTime; // Last base time (nTicks/nTimeRate), used for change detection in UpdateCycleIndex

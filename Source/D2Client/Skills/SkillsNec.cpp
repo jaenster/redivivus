@@ -325,9 +325,9 @@ int __fastcall CltCreateTeethMissiles(::UNIT * pUnit, eD2Skills eSkill, int32_t 
     sSkillArg.eSkillNo = eSkill;
     sSkillArg.nSkillLevel = nSkillLvl;
     sSkillArg.nMissileTxtNo = eCltMissileId;
-    if (Fog::BitBuffer::gadwBitMasks[2] & pMonStats2->aFlagBytes[1]) {
+    if (Fog::BitBuffer::gdwBitMasks[2] & pMonStats2->aFlagBytes[1]) {
       Skills::CreateMissileScatter(pUnit, &sSkillArg, 0, 1);
-    } else if (Fog::BitBuffer::gadwBitMasks[3] & pMonStats2->aFlagBytes[1]) {
+    } else if (Fog::BitBuffer::gdwBitMasks[3] & pMonStats2->aFlagBytes[1]) {
       Skills::CreateMissileScatter(pUnit, &sSkillArg, 3, 3);
       short int nSubMissileId = D2Common::DATATBLS::MissileTbls::GetMissleById(eCltMissileId)->SubMissile1;
       if (nSubMissileId > 0 && nSubMissileId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize) {
@@ -476,7 +476,7 @@ BOOL __fastcall CltStFuncCheckCasterRoomNotInTownNec(::UNIT * pUnit, eD2Skills e
     if (!pRoom) {
       return 0;
     }
-    if (!(pSkillTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]) && D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(pRoom)) {
+    if (!(pSkillTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gdwBitMasks[0]) && D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(pRoom)) {
       return 0;
     }
 
