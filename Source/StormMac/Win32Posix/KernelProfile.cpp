@@ -13,6 +13,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <strings.h>
+#include <unistd.h>
 
 #include "Source/StormMac/Win32Posix/Win32PosixKernelPriv.h"
 
@@ -91,14 +92,20 @@ bool IniFile::Save(const std::string& sPath) const {
             sText += (e.sKey.empty() ? e.sLine : e.sKey + "=" + e.sValue) + "\r\n";
         }
     }
-    std::string sTempPath = sPath + ".tmp";
+    // Two running programs save the same file: each needs a temporary of its own, or the one that
+    // renames last finds it gone.
+    std::string sTempPath = sPath + "." + std::to_string(getpid()) + ".tmp";
     FILE* pFile = fopen(sTempPath.c_str(), "wb");
     if (!pFile) {
         return false;
     }
     bool bOk = fwrite(sText.data(), 1, sText.size(), pFile) == sText.size();
     bOk = fclose(pFile) == 0 && bOk;
-    return bOk && rename(sTempPath.c_str(), sPath.c_str()) == 0;
+    bOk = bOk && rename(sTempPath.c_str(), sPath.c_str()) == 0;
+    if (!bOk) {
+        unlink(sTempPath.c_str());
+    }
+    return bOk;
 }
 
 IniFile::Section* IniFile::Find(const char* szSection) {
