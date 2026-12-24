@@ -1250,7 +1250,7 @@ static void sAllocRoomExDataWorldPointsBurialGrounds(D2PoolManagerStrc * pMemory
         uint32_t dwGridFlags = DrlgGrid::GetGridFlags(pRoomExData->pWallGrid, nOffsetX, nOffsetY);
         uint8_t nTileType = (uint8_t)(dwGridFlags >> 0x14) & 0x3f;
         uint8_t nTileStyle = (uint8_t)(dwGridFlags >> 8);
-        if (nTileType == 10 && nTileStyle >= 0x17 && nTileStyle <= 0x1b && nIndex < 6) {
+        if (nTileType == TILETYPE_LEFTEXIT && nTileStyle >= 0x17 && nTileStyle <= 0x1b && nIndex < 6) {
           int nX = pRoomEx->sCoords.WorldPosition.x + nOffsetX;
           int nY = pRoomEx->sCoords.WorldPosition.y + nOffsetY;
           Transform::CoordsRoomToWorld(&nX, &nY);
@@ -1886,7 +1886,7 @@ static void __stdcall sBuildPresetArea(D2DrlgMapStrc * pDrlgMap, DRLG_LEVEL * pL
           uint32_t nIndex = ((uint32_t)nWallFlags >> 20) & 0x3f;
           int nSubIndex = (nWallFlags >> 8) & 0xff;
           int nUpperBit = nWallFlags & 0x80000000;
-          if (nTileType == 0xb || nTileType == 0xa) {
+          if (nTileType == TILETYPE_RIGHTEXIT || nTileType == TILETYPE_LEFTEXIT) {
             if (bScan && nIndex <= 7 && (!nSubIndex || nSubIndex == 4 || nUpperBit)) {
               int nGridX;
               int nGridY;

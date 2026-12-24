@@ -220,7 +220,7 @@ static __attribute__((noinline)) void __fastcall AllocAnimatedTiles(DRLG_ROOM * 
 
           D2DrlgTileDataStrc* pTileCreated;
           if (pTile->eTileType) {
-            if (pTile->eTileType != 0xd) {
+            if (pTile->eTileType != TILETYPE_SHADOW) {
               pTileCreated = RoomTile::CreateWallTileData(pRoomEx, nullptr, nWorldPosX, nWorldPosY, nCellGridFlags, aTileResults[nEntry], pTile->eTileType);
             } else {
               pTileCreated = RoomTile::CreateShadowTileData(pRoomEx, nullptr, nWorldPosX, nWorldPosY, nCellGridFlags, aTileResults[nEntry]);

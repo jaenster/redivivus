@@ -731,26 +731,26 @@ static int32_t __stdcall sIsTileOccludingPlayer(D2DrlgTileDataStrc * pTileData, 
     int nPlayerY = UNIT_CenterYCoordsDiv5 * 5;
     if (nPlayerX < nTileX && nPlayerX > nTileX - 20) {
       switch (pTileData->eTileType) {
-        case 1:
-        case 4:
-        case 5:
-        case 7:
-        case 8:
-        case 10:
-        case 12:
+        case TILETYPE_LEFTWALL:
+        case TILETYPE_ULCORNER_LEFT:
+        case TILETYPE_URCORNER:
+        case TILETYPE_LRCORNER:
+        case TILETYPE_LEFTDOOR:
+        case TILETYPE_LEFTEXIT:
+        case TILETYPE_COLUMN:
           return 1;
       }
     }
 
     if (nPlayerY < nTileY && nPlayerY > nTileY - 20) {
       switch (pTileData->eTileType) {
-        case 2:
-        case 3:
-        case 6:
-        case 7:
-        case 9:
-        case 11:
-        case 12:
+        case TILETYPE_RIGHTWALL:
+        case TILETYPE_ULCORNER_RIGHT:
+        case TILETYPE_LLCORNER:
+        case TILETYPE_LRCORNER:
+        case TILETYPE_RIGHTDOOR:
+        case TILETYPE_RIGHTEXIT:
+        case TILETYPE_COLUMN:
           return 1;
       }
     }
@@ -760,7 +760,7 @@ static int32_t __stdcall sIsTileOccludingPlayer(D2DrlgTileDataStrc * pTileData, 
 
 // Appends a wall tile to the client wall-occlusion draw list (__stdcall with pTileData in EAX; pDrawList/pWall2Cell/pRoom on stack). Sets pWall2Cell->dwFlags bit 2 unless the tile type is 0/0xd or tile flag bit 2 is set, takes the next entry of pDrawList->aWall2Entries (capped at 3000), records the tile and its screen coords from room coordinates. If the tile occludes the player it starts a fade transition (fade to 0x80 when it starts occluding: nAlphaStart=0xFF, nAlphaEnd=0x80, nTransitionFlags |= 3; fade back when it stops: nAlphaStart=0x80, nAlphaEnd=0xFF, bit0 cleared, bit1 set; nFadeEndTime = now+500 ms, shortened by how far nCurrentAlpha already is from nAlphaStart). Inserts the entry into pWall2Cell->pWallList (+0x14) sorted by tile flags bits 14..16. No return; pure render-list bookkeeping.
 static void __stdcall sAddWallTile(D2Wall2DrawListStrc * pDrawList, D2Wall2CellStrc * pWall2Cell, ROOM * pRoom, D2DrlgTileDataStrc * pTileData) {
-    if (pTileData->eTileType && pTileData->eTileType != 0xd && !(pTileData->nFlags & 4)) {
+    if (pTileData->eTileType && pTileData->eTileType != TILETYPE_SHADOW && !(pTileData->nFlags & 4)) {
       pWall2Cell->dwFlags |= 4;
     }
 
@@ -841,7 +841,7 @@ static void __stdcall sAddWallTile(D2Wall2DrawListStrc * pDrawList, D2Wall2CellS
 
 // Adds a lower-wall tile (DT1 tile types 0x10..0x13) to the wall2 draw list: marks the cell (dwFlags bit 2) when the tile type is not 0/0xd and tile flag bit 2 is clear, takes a slot (max 3000), sets pass-mask bit 0, and inserts it into the cell's pUnderFloorList sorted by tile flags bits 14..16.
 static void __stdcall sAddLowerWallTile(D2Wall2DrawListStrc * pDrawList, D2Wall2CellStrc * pWall2Cell, ROOM * pRoom, D2DrlgTileDataStrc * pTileData) {
-    /* Handles tile types 0x10..0x13, the lower walls. */ if (pTileData->eTileType && pTileData->eTileType != 0xd && !(pTileData->nFlags & 4)) {
+    /* Handles tile types 0x10..0x13, the lower walls. */ if (pTileData->eTileType && pTileData->eTileType != TILETYPE_SHADOW && !(pTileData->nFlags & 4)) {
       pWall2Cell->dwFlags |= 4;
     }
 
@@ -1140,13 +1140,13 @@ BOOL __stdcall CollectRoomTilesAndUnits(ROOM * pRoom, D2Wall2DrawContextStrc * p
         sAddShadowPassTile(pCell, pRoom, pTile, pWall);
       } else {
         switch (pTile->eTileType) {
-          case 15:
+          case TILETYPE_ROOF:
             sAddRoofTile(pWall, pCell, pRoom, pTile);
             break;
-          case 16:
-          case 17:
-          case 18:
-          case 19:
+          case TILETYPE_LEFTWALLDOWN:
+          case TILETYPE_RIGHTWALLDOWN:
+          case TILETYPE_FULLWALLDOWN:
+          case TILETYPE_FRONTWALLDOWN:
             sAddLowerWallTile(pWall, pCell, pRoom, pTile);
             break;
           default:
