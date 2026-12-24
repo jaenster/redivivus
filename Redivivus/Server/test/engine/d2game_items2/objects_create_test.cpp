@@ -244,10 +244,10 @@ TEST_CASE("d2game items2: SpawnRandomItemInRoom reports the generation context i
         memset(&sCtx, 0, sizeof(sCtx));
         UNIT * pItem = D2Game::ITEMS::Items::Drop::SpawnRandomItemInRoom(pGame, pRoom, &tAt, &sCtx);
         REQUIRE(pItem != nullptr);
-        // The context SpawnRandomItemInRoom fills: mode 3 (on the ground), quality QUALITY_INVALID
+        // The context SpawnRandomItemInRoom fills: mode 3 (on the ground), quality ITEMMODTYPE_ANY
         // (rolled by CreateItemInstance), the item level from levels.txt, the rolled class.
         CHECK(sCtx.dwMode == 3);
-        CHECK(sCtx.eQuality == QUALITY_INVALID);
+        CHECK(sCtx.eQuality == ITEMMODTYPE_ANY);
         CHECK(sCtx.nItemLevel == (nMonLvl > 1 ? nMonLvl - 1 : nMonLvl));
         CHECK(sCtx.nItemClassid == (int32_t)pItem->nClassId);
         CHECK(sCtx.pGame == pGame);

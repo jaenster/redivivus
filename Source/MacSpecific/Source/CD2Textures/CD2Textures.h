@@ -152,7 +152,7 @@ void _CD2Textures_D2(::CD2Textures * pThis); // 1.14d mac: 002b106e
 int CreateTexture(::CD2Textures * pThis, void * pPixels, int nWidth, int nHeight, int nOwnerType, void * pOwner, int nOwnerIndex, intptr_t nOwnerKey); // 1.14d mac: 002b10e6
 // Frees a texture entry: vtable release, clears the owner back-reference, subtracts its memory, unlinks it from the used list and appends it to the free list. NULL means evict the LRU entry.
 // Named from the Mac body: no Windows 1.14d twin (inlined there or Mac-only); description checked against this decompilation.
-void CD2TEXTURES_ReleaseEntry(::CD2Textures * pThis, struct D2TextureNodeStrc * pNode); // 1.14d mac: 002b1290
+void CD2TEXTURES_ReleaseEntry(::CD2Textures * pThis, struct D2TextureNodeStrc * delItem); // 1.14d mac: 002b1290
 // Pops an entry from the free list, refilling it first if empty, and returns it.
 // Named from the Mac body: no Windows 1.14d twin (inlined there or Mac-only); description checked against this decompilation.
 struct D2TextureNodeStrc * CD2TEXTURES_AllocEntry(::CD2Textures * pThis); // 1.14d mac: 002b1372

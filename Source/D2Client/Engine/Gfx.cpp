@@ -604,21 +604,21 @@ void __fastcall SetOverlayFrame(::UNIT * pUnit, int32_t nOverlayId, int32_t nFra
       exit(-1);
     }
 
-    D2GfxUnknown_0xa8* pOverlay = pGfxInfo->pOverlayList;
+    D2GfxUnknown_0xa8* pOverlayCurr = pGfxInfo->pOverlayList;
     do {
-      if (!pOverlay) {
+      if (!pOverlayCurr) {
         return;
       }
-      if (pOverlay->neOverlayId == nOverlayId) {
-        if (pOverlay->eType != OVERLAY_TIMED) {
+      if (pOverlayCurr->neOverlayId == nOverlayId) {
+        if (pOverlayCurr->eType != OVERLAY_TIMED) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x205);
           exit(-1);
         }
 
-        pOverlay->nTypeValue = nFrame;
+        pOverlayCurr->nTypeValue = nFrame;
       }
 
-      pOverlay = pOverlay->pNext;
+      pOverlayCurr = pOverlayCurr->pNext;
     } while (true);
 }
 

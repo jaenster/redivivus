@@ -3088,7 +3088,7 @@ BOOL __fastcall TryCastRateLimitedSkill(::SGAMEDATA * pGame, ::UNIT * pUnit, D2A
     D2AiGeneralStrc* pAiGeneral = pAiParam->ptAi;
     D2MapAIStrc* pMapAiData = pAiGeneral->pMapAi;
     D2MonStatsTxt* pMonStatsTxt;
-    if (!pMapAiData || (nMapAiIdxOrFrameDiff = pAiGeneral->nArgs[0] , nMapAiIdxOrFrameDiff >= pMapAiData->nSize)) {
+    if (!pMapAiData || (nMapAiIdxOrFrameDiff = pAiGeneral->nArgs[0] , nMapAiIdxOrFrameDiff >= pMapAiData->nNodes)) {
       nMapAiIdxOrFrameDiff = pGame->dwGameFrame - pAiGeneral->nArgs[1];
       if (nMapAiIdxOrFrameDiff < 0) {
         nMapAiIdxOrFrameDiff = -nMapAiIdxOrFrameDiff;
@@ -3903,16 +3903,16 @@ bool __fastcall ExecuteMapAiBehavior(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiPa
     static pfnAiMapDirectionHandler gaMapAiDirectionHandlers[7] = { nullptr, &D2Game::Monster::AI::WalkToStoredPosition, &D2Game::Monster::AI::WalkToStoredPositionSlow, &D2Game::Monster::AI::MapAiHandler3WalkToStoredPosition, &D2Game::Monster::AI::WalkToPositionAndFace, &D2Game::Monster::AI::WalkToPositionAndFaceMonStatFlag9, nullptr }; D2_STATIC_GUARD(gaMapAiDirectionHandlers, "D2Game::Monster::AI::ExecuteMapAiBehavior::gaMapAiDirectionHandlers");
 
     bool bResult = false;
-    D2MapAIStrc* pMapAi = pAiParam->ptAi->pMapAi;
-    if (pMapAi) {
+    D2MapAIStrc* pPresetPath = pAiParam->ptAi->pMapAi;
+    if (pPresetPath) {
       uint32_t sSeedNext = D2_SeedRoll(&pUnit->sSeed);
       if ((int)(sSeedNext % 100) < 0x42) {
-        if (!pMapAi->nSize) {
+        if (!pPresetPath->nNodes) {
           return false;
         }
 
-        uint32_t nMapAiHandlerResult = D2Common::Seed::RandomRandomNumberSelector(&pUnit->sSeed, pMapAi->nSize);
-        int nMapAiDirection = pMapAi->pPosition[nMapAiHandlerResult].nDirection;
+        uint32_t nMapAiHandlerResult = D2Common::Seed::RandomRandomNumberSelector(&pUnit->sSeed, pPresetPath->nNodes);
+        int nMapAiDirection = pPresetPath->pPosition[nMapAiHandlerResult].nDirection;
         if (nMapAiDirection < 0) {
           return false;
         }
@@ -3920,7 +3920,7 @@ bool __fastcall ExecuteMapAiBehavior(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiPa
           return false;
         }
         if (gaMapAiDirectionHandlers[nMapAiDirection]) {
-          bResult = (*gaMapAiDirectionHandlers[nMapAiDirection])(pGame, pUnit, pAiParam, pMapAi->pPosition + nMapAiHandlerResult);
+          bResult = (*gaMapAiDirectionHandlers[nMapAiDirection])(pGame, pUnit, pAiParam, pPresetPath->pPosition + nMapAiHandlerResult);
         }
       }
     }

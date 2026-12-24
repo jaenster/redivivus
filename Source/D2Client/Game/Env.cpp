@@ -524,9 +524,9 @@ void __fastcall SpawnBubble(int nScreenX, int nScreenY, int nWorldX, int nWorldY
       return;
     }
 
-    D2WeatherBubbleStrc* pBubble = (D2WeatherBubbleStrc*)pEnvironmentBubbles->pData + (short int)(nSlot >> 0x10);
+    D2WeatherBubbleStrc* tBubble = (D2WeatherBubbleStrc*)pEnvironmentBubbles->pData + (short int)(nSlot >> 0x10);
     if (D2gfx::D2GFX::IsPerspectiveActive()) {
-      pBubble->nPosX = (D2Game::Seed::RollBetweenMinAndMax(pSeed, 0, 5) - 2) * 0x10000 + nWorldX;
+      tBubble->nPosX = (D2Game::Seed::RollBetweenMinAndMax(pSeed, 0, 5) - 2) * 0x10000 + nWorldX;
       nPosY = (D2Game::Seed::RollBetweenMinAndMax(pSeed, 0, 5) - 2) * 0x10000 + nWorldY;
     } else {
       nRollResult = D2Game::Seed::RollBetweenMinAndMax(pSeed, 0, 0x50);
@@ -536,15 +536,15 @@ void __fastcall SpawnBubble(int nScreenX, int nScreenY, int nWorldX, int nWorldY
       }
 
       nRange = 0x50 - (nRange << 1);
-      pBubble->nPosX = D2Game::Seed::RollBetweenMinAndMax(pSeed, -nRange, nRange * 2) + nScreenX;
+      tBubble->nPosX = D2Game::Seed::RollBetweenMinAndMax(pSeed, -nRange, nRange * 2) + nScreenX;
       nPosY = nRollResult - 0x1e + nScreenY;
     }
 
-    pBubble->nPosY = nPosY;
+    tBubble->nPosY = nPosY;
 
-    pBubble->nWhichRain = 2;
-    pBubble->nFrameNumber = 0;
-    pBubble->_pad1 = 2;
+    tBubble->nWhichRain = 2;
+    tBubble->nFrameNumber = 0;
+    tBubble->_pad1 = 2;
 }
 
 static void __stdcall sGetLightingTint(int nIntensity, uint8_t * pOutTint, uint8_t * pOutAlpha) {

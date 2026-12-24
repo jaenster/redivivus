@@ -205,38 +205,38 @@ int CreateTexture(::CD2Textures * pThis, void * pPixels, int nWidth, int nHeight
 // Frees a texture entry: vtable release, clears the owner back-reference, subtracts its memory, unlinks it from the used list and appends it to the free list. NULL means evict the LRU entry.
 // Named from the Mac body: no Windows 1.14d twin (inlined there or Mac-only); description checked against this decompilation.
 // 1.14d mac: 002b1290
-void CD2TEXTURES_ReleaseEntry(::CD2Textures * pThis, D2TextureNodeStrc * pNode) {
+void CD2TEXTURES_ReleaseEntry(::CD2Textures * pThis, D2TextureNodeStrc * delItem) {
     int nOwnerKind;
     D2TextureNodeStrc* pUsedFirst;
     pUsedFirst = pThis->pUsedHead;
     if (!pUsedFirst) {
       return;
     }
-    if (!pNode) {
+    if (!delItem) {
       bool bBound;
-      pNode = pUsedFirst;
+      delItem = pUsedFirst;
       if (pUsedFirst->bUsedLastFrame) {
-        pNode = pThis->pUsedTail;
-        bBound = pThis->vptr->IsTextureBound(pThis, pNode);
+        delItem = pThis->pUsedTail;
+        bBound = pThis->vptr->IsTextureBound(pThis, delItem);
         if (bBound) {
-          pNode = pNode->pPrev;
+          delItem = delItem->pPrev;
         }
       }
     }
-    if (!pNode) {
+    if (!delItem) {
       return;
     }
-    if (!pNode->texture.hTexture) {
+    if (!delItem->texture.hTexture) {
       return;
     }
 
-    pThis->vptr->ReleaseTexture(pThis, pNode);
+    pThis->vptr->ReleaseTexture(pThis, delItem);
     void* pOwner;
-    pOwner = pNode->gameData.pOwner;
+    pOwner = delItem->gameData.pOwner;
     if (pOwner) {
-      nOwnerKind = pNode->nOwnerType;
+      nOwnerKind = delItem->nOwnerType;
       if (nOwnerKind == 3) {
-        *(uint32_t*)((char*)pOwner + pNode->nOwnerIndex * 8 + 4) = 0;
+        *(uint32_t*)((char*)pOwner + delItem->nOwnerIndex * 8 + 4) = 0;
       } else if (nOwnerKind == 2) {
         *(uint16_t*)((char*)pOwner + 4) = 0;
       } else {
@@ -247,14 +247,14 @@ void CD2TEXTURES_ReleaseEntry(::CD2Textures * pThis, D2TextureNodeStrc * pNode) 
         *(uint16_t*)((char*)pOwner + 0x42) = 0;
       }
 
-      pNode->gameData.pOwner = 0;
+      delItem->gameData.pOwner = 0;
     }
 
     releaseNode:
-    pThis->nUsedBytes -= pNode->nHeight * pNode->nWidth * pThis->nBytesPerPixel + pThis->nTextureOverhead;
+    pThis->nUsedBytes -= delItem->nHeight * delItem->nWidth * pThis->nBytesPerPixel + pThis->nTextureOverhead;
     ::CD2Textures* pTextures = pThis;
-    CD2TEXTURES_ListRemove(pThis, &pThis->pUsedHead, &pThis->pUsedTail, pNode->nId - 1);
-    CD2TEXTURES_ListAppend(pTextures, &pThis->pFreeHead, &pThis->pFreeTail, pNode);
+    CD2TEXTURES_ListRemove(pThis, &pThis->pUsedHead, &pThis->pUsedTail, delItem->nId - 1);
+    CD2TEXTURES_ListAppend(pTextures, &pThis->pFreeHead, &pThis->pFreeTail, delItem);
 }
 
 // Pops an entry from the free list, refilling it first if empty, and returns it.

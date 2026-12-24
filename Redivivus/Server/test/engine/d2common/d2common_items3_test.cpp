@@ -471,7 +471,7 @@ TEST_CASE("d2common: a normal charm saves one affix and a bad quality saves as n
     // Quality 0 is none of the known ones. SerializeComplexItem (0017963c) has already written the
     // 0 when it resets the item to normal, and then leaves its stat list out (only the end marker).
     // The reader refuses quality 0 (DeserializeFromBitBuffer's default case).
-    UNIT * pOdd = D2cNewItemOfCode("hax", QUALITY_INVALID);
+    UNIT * pOdd = D2cNewItemOfCode("hax", ITEMMODTYPE_ANY);
     Mod(pOdd, STATS_STRENGTH, 5);
     Save(pOdd, b);
     CHECK(CItems::ITEMSDataGetModType(pOdd) == QUALITY_NORMAL);
@@ -482,7 +482,7 @@ TEST_CASE("d2common: a normal charm saves one affix and a bad quality saves as n
     int nError = 0;
     CHECK(CItems::LoadFromSaveData(pBad, b.a, (size_t)b.n, 1, nullptr, kVersion, &nError) == b.n);
     CHECK(nError == 1);
-    CHECK(CItems::ITEMSDataGetModType(pBad) == QUALITY_INVALID);
+    CHECK(CItems::ITEMSDataGetModType(pBad) == ITEMMODTYPE_ANY);
     D2cFreeItem(pBad);
     D2cFreeItem(pOdd);
 }

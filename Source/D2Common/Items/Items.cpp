@@ -2018,7 +2018,7 @@ static BOOL sGetCompactSaveFlag(UNIT * pItem) {
 }
 
 static BOOL sQualityCanHaveSockets(eD2ItemQuality eQuality) {
-    if (eQuality != QUALITY_INVALID && ((int)eQuality <= 3 || (int)eQuality > 9)) {
+    if (eQuality != ITEMMODTYPE_ANY && ((int)eQuality <= 3 || (int)eQuality > 9)) {
       return 1;
     }
 

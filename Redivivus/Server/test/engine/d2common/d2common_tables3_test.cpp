@@ -45,7 +45,7 @@ struct ThreeEntryTc {
         e[0].nCumulativeWeightExpansion = 0;
         e[1].nCumulativeWeightExpansion = 10;
         e[2].nCumulativeWeightExpansion = 30;
-        tc.nEntriesCount = 3;
+        tc.nNumEntries = 3;
         tc.nTotalWeightClassic = 60;
         tc.nTotalWeightExpansion = 60;
         tc.pEntries = e;

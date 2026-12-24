@@ -298,7 +298,7 @@ int32_t nAutomapCellListSize = 0; D2_GLOBAL_GUARD(nAutomapCellListSize, "D2Clien
 D2AutomapLayerStrc * sgpAutomapLayer = 0; D2_GLOBAL_GUARD(sgpAutomapLayer, "D2Client::UI::Automap::sgpAutomapLayer");
 // The current layer. Only the automap reads or writes it, so VC8 knows a store into a local
 // cannot change it. codegen-chosen: file-local current layer
-static D2AutomapLayerStrc * sgpAutomapLayerEx = 0; D2_STATIC_GUARD(sgpAutomapLayerEx, "D2Client::UI::Automap::sgpAutomapLayerEx");
+static D2AutomapLayerStrc * sgptCurrLayer = 0; D2_STATIC_GUARD(sgptCurrLayer, "D2Client::UI::Automap::sgptCurrLayer");
 DC6 * pAutoMapDC6[4] = {}; D2_GLOBAL_GUARD(pAutoMapDC6, "D2Client::UI::Automap::pAutoMapDC6");
 int nAutoMapDC6FrameCount[4] = {}; D2_GLOBAL_GUARD(nAutoMapDC6FrameCount, "D2Client::UI::Automap::nAutoMapDC6FrameCount");
 int AutoMapMoveX = 0; D2_GLOBAL_GUARD(AutoMapMoveX, "D2Client::UI::Automap::AutoMapMoveX");
@@ -1022,7 +1022,7 @@ void __fastcall SerializeCellTree(D2AutomapCellStrc * pAutomapCell) {
 // @sourcefile .\UI\automap.cpp
 // 1.14d mac: 0009a8f7
 void __stdcall SaveCurrentLayer() {
-    D2AutomapLayerStrc* pLayer = sgpAutomapLayerEx;
+    D2AutomapLayerStrc* pLayer = sgptCurrLayer;
     if (!pLayer) {
       return;
     }
@@ -1043,25 +1043,25 @@ void __stdcall SaveCurrentLayer() {
     if (sEntry.dwFloorSize) {
       sEntry.pFloorData = D2_ALLOC_AT(sEntry.dwFloorSize, ".\\UI\\automap.cpp", 0x4ea);
       pClientAutomapCellActual = (uint16_t*)sEntry.pFloorData;
-      SerializeCellTree(sgpAutomapLayerEx->pFloors);
+      SerializeCellTree(sgptCurrLayer->pFloors);
     }
 
     if (sEntry.dwWallsSize) {
       sEntry.pWallData = D2_ALLOC_AT(sEntry.dwWallsSize, ".\\UI\\automap.cpp", 0x4f1);
       pClientAutomapCellActual = (uint16_t*)sEntry.pWallData;
-      SerializeCellTree(sgpAutomapLayerEx->pWalls);
+      SerializeCellTree(sgptCurrLayer->pWalls);
     }
 
     if (sEntry.dwUnitsSize) {
       sEntry.pObjectData = D2_ALLOC_AT(sEntry.dwUnitsSize, ".\\UI\\automap.cpp", 0x4f8);
       pClientAutomapCellActual = (uint16_t*)sEntry.pObjectData;
-      SerializeCellTree(sgpAutomapLayerEx->pObjects);
+      SerializeCellTree(sgptCurrLayer->pObjects);
     }
 
     if (sEntry.dwExtraSize) {
       sEntry.pExtraData = D2_ALLOC_AT(sEntry.dwExtraSize, ".\\UI\\automap.cpp", 0x4ff);
       pClientAutomapCellActual = (uint16_t*)sEntry.pExtraData;
-      SerializeCellTree(sgpAutomapLayerEx->pExtras);
+      SerializeCellTree(sgptCurrLayer->pExtras);
     }
 
     sSaveLayerToFile(&sEntry);
@@ -1082,7 +1082,7 @@ void __stdcall SaveCurrentLayer() {
 // @sourcefile .\UI\automap.cpp
 // 1.14d mac: 0009afa3
 void __stdcall FreeCurrentLayerCells() {
-    D2AutomapLayerStrc* pLayer = sgpAutomapLayerEx;
+    D2AutomapLayerStrc* pLayer = sgptCurrLayer;
     if (!pLayer) {
       return;
     }
@@ -1095,7 +1095,7 @@ void __stdcall FreeCurrentLayerCells() {
         D2_FREE_AT(pFree, ".\\UI\\automap.cpp", 0x51e);
       } while (pCell);
 
-      pLayer = sgpAutomapLayerEx;
+      pLayer = sgptCurrLayer;
     }
 
     sgpAutomapCellList = 0;
@@ -1115,14 +1115,14 @@ static void __stdcall sInvalidateLayerEntry(int32_t nEntryOffset, HANDLE hFile, 
       return;
     }
 
-    pLayerOffsets[sgpAutomapLayerEx->nLayer] = 0;
+    pLayerOffsets[sgptCurrLayer->nLayer] = 0;
     Fog::Source::SFile::Win32SetFilePointer(hFile, 0, (PLONG)0x0, 0);
     Fog::Source::SFile::WriteFileThunk(hFile, (LPCVOID)pLayerOffsets, 400, &dwBytesWritten, (LPOVERLAPPED)0x0);
 }
 
 // @sourcefile .\UI\automap.cpp
 void __stdcall LoadLayerFromFile() {
-    if (!sgpAutomapLayerEx) {
+    if (!sgptCurrLayer) {
       return;
     }
 
@@ -1136,7 +1136,7 @@ void __stdcall LoadLayerFromFile() {
     Fog::Source::SFile::ReadFileThunk(hFile, anLayerOffsets, sizeof(anLayerOffsets), &dwBytes, (LPOVERLAPPED)0x0);
     if (dwBytes == sizeof(anLayerOffsets)) {
       int32_t nEntryOffset = 0;
-      int32_t nNextOffset = anLayerOffsets[sgpAutomapLayerEx->nLayer];
+      int32_t nNextOffset = anLayerOffsets[sgptCurrLayer->nLayer];
       uint16_t* pCellData;
       uint32_t nWordCount;
       uint32_t nWord;
@@ -1151,7 +1151,7 @@ void __stdcall LoadLayerFromFile() {
         Fog::Source::SFile::ReadFileThunk(hFile, &tAutoData.dwWallsSize, 4, &dwBytes, (LPOVERLAPPED)0x0);
         Fog::Source::SFile::ReadFileThunk(hFile, &tAutoData.dwUnitsSize, 4, &dwBytes, (LPOVERLAPPED)0x0);
         Fog::Source::SFile::ReadFileThunk(hFile, &tAutoData.dwExtraSize, 4, &dwBytes, (LPOVERLAPPED)0x0);
-        if (tAutoData.nLayer != sgpAutomapLayerEx->nLayer) {
+        if (tAutoData.nLayer != sgptCurrLayer->nLayer) {
           sInvalidateLayerEntry(nEntryOffset, hFile, anLayerOffsets);
           break;
         }
@@ -1171,7 +1171,7 @@ void __stdcall LoadLayerFromFile() {
               break;
             }
 
-            AddCellByCoords(pCellData[nWord], pCellData[nWord + 1], pCellData[nWord + 2], &sgpAutomapLayerEx->pFloors, 1);
+            AddCellByCoords(pCellData[nWord], pCellData[nWord + 1], pCellData[nWord + 2], &sgptCurrLayer->pFloors, 1);
           }
 
           D2_FREE_AT(pCellData, ".\\UI\\automap.cpp", 0x586);
@@ -1192,7 +1192,7 @@ void __stdcall LoadLayerFromFile() {
               break;
             }
 
-            AddCellByCoords(pCellData[nWord], pCellData[nWord + 1], pCellData[nWord + 2], &sgpAutomapLayerEx->pWalls, 1);
+            AddCellByCoords(pCellData[nWord], pCellData[nWord + 1], pCellData[nWord + 2], &sgptCurrLayer->pWalls, 1);
           }
 
           D2_FREE_AT(pCellData, ".\\UI\\automap.cpp", 0x59b);
@@ -1214,7 +1214,7 @@ void __stdcall LoadLayerFromFile() {
                 break;
               }
 
-              AddCellByCoords(pCellData[nWord], pCellData[nWord + 1], pCellData[nWord + 2], &sgpAutomapLayerEx->pObjects, 1);
+              AddCellByCoords(pCellData[nWord], pCellData[nWord + 1], pCellData[nWord + 2], &sgptCurrLayer->pObjects, 1);
             }
 
             D2_FREE_AT(pCellData, ".\\UI\\automap.cpp", 0x5b3);
@@ -1238,7 +1238,7 @@ void __stdcall LoadLayerFromFile() {
               break;
             }
 
-            AddCellByCoords(pCellData[nWord], pCellData[nWord + 1], pCellData[nWord + 2], &sgpAutomapLayerEx->pExtras, 1);
+            AddCellByCoords(pCellData[nWord], pCellData[nWord + 1], pCellData[nWord + 2], &sgptCurrLayer->pExtras, 1);
           }
 
           D2_FREE_AT(pCellData, ".\\UI\\automap.cpp", 0x5ce);
@@ -1254,7 +1254,7 @@ void __stdcall LoadLayerFromFile() {
 void __stdcall SwitchLayer(D2AutomapLayerStrc * pAutomapLayer) {
     SaveCurrentLayer();
     FreeCurrentLayerCells();
-    sgpAutomapLayerEx = pAutomapLayer;
+    sgptCurrLayer = pAutomapLayer;
     LoadLayerFromFile();
 }
 
@@ -1288,10 +1288,10 @@ static D2AutomapLayerStrc * sAddLayer(int32_t nLayer) {
       pLayer = pNew;
     }
     switch_to_layer:
-    if (pLayer != sgpAutomapLayerEx) {
+    if (pLayer != sgptCurrLayer) {
       SaveCurrentLayer();
       FreeCurrentLayerCells();
-      sgpAutomapLayerEx = pLayer;
+      sgptCurrLayer = pLayer;
       LoadLayerFromFile();
     }
     return pLayer;
@@ -1504,7 +1504,7 @@ void __stdcall SetRefreshDelay() {
 
 // 1.14d mac: 00098aa2
 void __stdcall RevealRoomCallback(ROOM * pRoom) {
-    int nLayer = sgpAutomapLayerEx ? sgpAutomapLayerEx->nLayer : -1;
+    int nLayer = sgptCurrLayer ? sgptCurrLayer->nLayer : -1;
     int nLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     D2LevelDefsTxt* pLevelDefs = D2Common::DATATBLS::LvlTbls::LevelDefsGetLine(nLevelId);
     D2AutomapLayerStrc* pAutomapLayer = sAddLayer(pLevelDefs->Layer);
@@ -1534,7 +1534,7 @@ void __stdcall AutoMapAddTown(eD2LevelId eLevel, uint32_t nCelNum, int32_t nX, i
     -0x1
 }; D2_STATIC_GUARD(gaLuthGoleinTownCells, "D2Client::UI::Automap::AutoMapAddTown::gaLuthGoleinTownCells");
 
-    const int nPrevLayer = sgpAutomapLayerEx ? sgpAutomapLayerEx->nLayer : -1;
+    const int nPrevLayer = sgptCurrLayer ? sgptCurrLayer->nLayer : -1;
     D2AutomapLayerStrc* pLayer = sAddLayer(D2Common::DATATBLS::LvlTbls::LevelDefsGetLine(eLevel)->Layer);
     // codegen-chosen: the town layout picked by a switch; the skip list walked with a more flag
     int nStepX;
@@ -1798,7 +1798,7 @@ void __stdcall DrawMap() {
     static int nAutoMapScreenOffsetX; D2_STATIC_GUARD_BSS(nAutoMapScreenOffsetX, "D2Client::UI::Automap::DrawMap::nAutoMapScreenOffsetX");
     static int nAutoMapViewCenterY; D2_STATIC_GUARD_BSS(nAutoMapViewCenterY, "D2Client::UI::Automap::DrawMap::nAutoMapViewCenterY");
 
-    if (!sgpAutomapLayerEx) {
+    if (!sgptCurrLayer) {
       return;
     }
 
@@ -1862,13 +1862,13 @@ void __stdcall DrawMap() {
       nAutoMapZoomDivisor = 10;
       break;
     }
-    DrawCellTree(sgpAutomapLayerEx->pFloors, &pDC6);
-    DrawCellTree(sgpAutomapLayerEx->pWalls, &pDC6);
-    DrawCellTree(sgpAutomapLayerEx->pObjects, &pDC6);
+    DrawCellTree(sgptCurrLayer->pFloors, &pDC6);
+    DrawCellTree(sgptCurrLayer->pWalls, &pDC6);
+    DrawCellTree(sgptCurrLayer->pObjects, &pDC6);
 
     switch (MiniMapType) {
     case 1:
-      switch (sgpAutomapLayerEx->fSaved) {
+      switch (sgptCurrLayer->fSaved) {
       case 1:
           pDC6.pDC6 = pAutoMapDC6[1];
           pDC6.nClipLeft = gnAutomapCenterX - 0xa0;
@@ -1909,7 +1909,7 @@ void __stdcall DrawMap() {
       nAutoMapZoomDivisor = 0x14;
       break;
     default:
-      switch (sgpAutomapLayerEx->fSaved) {
+      switch (sgptCurrLayer->fSaved) {
       case 1:
           pDC6.pDC6 = pAutoMapDC6[1];
           pDC6.nClipLeft = -0xa0;
@@ -1950,7 +1950,7 @@ void __stdcall DrawMap() {
       nAutoMapZoomDivisor = 10;
       break;
     }
-    DrawCellTree(sgpAutomapLayerEx->pExtras, &pDC6);
+    DrawCellTree(sgptCurrLayer->pExtras, &pDC6);
 }
 
 // The flag bit as the original's header getter returns it: a value of its own, tested in a register.
@@ -2480,7 +2480,7 @@ void __stdcall Free() {
       D2_FREE_AT(pMemoryToFree, ".\\UI\\automap.cpp", 0xc06);
     }
 
-    sgpAutomapLayerEx = 0;
+    sgptCurrLayer = 0;
     sgpAutomapLayer = 0;
 }
 
@@ -2802,7 +2802,7 @@ int AUTOMAP_GetScrollY() {
 
 // The current layer for the debug control channel (Redivivus/d2_control.cpp); not in the original.
 D2AutomapLayerStrc * __stdcall AUTOMAP_GetCurrentLayerForDebug() {
-    return sgpAutomapLayerEx;
+    return sgptCurrLayer;
 }
 
 } // namespace D2Client::UI::Automap

@@ -37,6 +37,8 @@ const struct {
     const char * szOld;
     const char * szNew;
 } kRenamedFields[] = {
+    {"D2MapAIStrc", "nSize", "nNodes"},
+    {"D2DynamicPathStrc", "nSaveCoordsSize", "nSteps"},
     {"UNIT", "pGfxInfo", "uGfx.hGFX"},
     {"D2InventoryGridInfoStrc", "bWidth", "bCols"},
     {"D2InventoryGridInfoStrc", "bHeight", "bRows"},

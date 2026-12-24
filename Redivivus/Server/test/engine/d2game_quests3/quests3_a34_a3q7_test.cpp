@@ -49,7 +49,7 @@ TEST_CASE("quests: A3Q7 Natalya takes the preset map AI from her init and from I
     D2PathPosStrc tPos;
     memset(&tPos, 0, sizeof(tPos));
     D2MapAIStrc tMap;
-    tMap.nSize = 1;
+    tMap.nNodes = 1;
     tMap.pPosition = &tPos;
     pBlock->pDrlgMap = &tMap;
     D2ObjectInitFnArg tInit = MakeInitArg(tPlayer, nullptr);
@@ -68,7 +68,7 @@ TEST_CASE("quests: A3Q7 Natalya takes the preset map AI from her init and from I
 
     // InitDarkWandererMapAi: stores the map; taken already -> kept on the block
     D2MapAIStrc tMap2;
-    tMap2.nSize = 1;
+    tMap2.nNodes = 1;
     tMap2.pPosition = &tPos;
     A3Q7::InitDarkWandererMapAi(pGame, &tMap2);
     CHECK(pBlock->pDrlgMap == &tMap2);

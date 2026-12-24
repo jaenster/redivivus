@@ -497,7 +497,7 @@ TEST_CASE("quests: A5Q3 the frozen Anya objects, the escort and the rescue porta
     CHECK(pBlock->pAnyaRescuedDrlgMap == nullptr);
     D2MapAIStrc * pTaken = *D2Game::Ai::AiGeneral::GetMonsterMapAi(pTownUnit);
     REQUIRE(pTaken != nullptr);
-    CHECK(pTaken->nSize == 2);
+    CHECK(pTaken->nNodes == 2);
     CHECK(pTaken->pPosition[1].nXpos == 30);
     // KillAnyaMonsterTimer kills it instantly.
     A5Q3::KillAnyaMonsterTimer(pGame, nullptr);

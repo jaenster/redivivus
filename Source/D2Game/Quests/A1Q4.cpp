@@ -1512,7 +1512,7 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     pQuestArgs->pTarget->dwDropItemCode = 0x20737076;
     for (int i = 0; i < 8; i++) {
       int32_t nItemLevel;
-      ITEMS::Items::Drop::RewardItemToDrop(pQuestArgs->pGame, pQuestArgs->pTarget, QUALITY_INVALID, &nItemLevel, nullptr, -1, 0);
+      ITEMS::Items::Drop::RewardItemToDrop(pQuestArgs->pGame, pQuestArgs->pTarget, ITEMMODTYPE_ANY, &nItemLevel, nullptr, -1, 0);
     }
 }
 

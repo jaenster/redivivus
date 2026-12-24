@@ -221,7 +221,7 @@ when D2SUnitMsgStrc.uArgs on nOpcode 0x23->s23 0x99->s99 0x9a->s9A 0x9e->s9E 0xa
 D2MonsterDataMinionList.pNext link # list owned through D2AiGeneralStrc.ptParty
 
 # == D2MapAIStrc ==
-D2MapAIStrc.pPosition own_array len=nSize # alloc Preset.cpp:933 CopyMapAI (nSize*sizeof(D2PathPosStrc)) / free Preset::FreeSpawnPointList AiGeneral.cpp:728
+D2MapAIStrc.pPosition own_array len=nNodes # alloc Preset.cpp:933 CopyMapAI (nNodes*sizeof(D2PathPosStrc)) / free Preset::FreeSpawnPointList AiGeneral.cpp:728
 
 # == D2UnitDataPlayerStrc ==
 D2UnitDataPlayerStrc.pQuestRecord own # per difficulty: alloc Units.cpp:1946 / free QuestRecord::FreeQuestRecordPool Units.cpp:1978

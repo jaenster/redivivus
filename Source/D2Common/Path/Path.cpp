@@ -1305,7 +1305,7 @@ int32_t __stdcall GetInitCoords(D2DynamicPathStrc * pDynamicPath, D2PathPointStr
     }
 
     *ppPathPoints = pDynamicPath->SaveCoords;
-    return pDynamicPath->nSaveCoordsSize;
+    return pDynamicPath->nSteps;
 }
 
 int32_t __stdcall GetLastInitCoordX(D2DynamicPathStrc * pDynamicPath) {
@@ -1313,8 +1313,8 @@ int32_t __stdcall GetLastInitCoordX(D2DynamicPathStrc * pDynamicPath) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x902);
       exit(-1);
     }
-    if (pDynamicPath->nSaveCoordsSize) {
-      return (uint32_t)pDynamicPath->SaveCoords[pDynamicPath->nSaveCoordsSize - 1].nX;
+    if (pDynamicPath->nSteps) {
+      return (uint32_t)pDynamicPath->SaveCoords[pDynamicPath->nSteps - 1].nX;
     }
 
     return 0;
@@ -1325,8 +1325,8 @@ int32_t __stdcall GetLastInitCoordY(D2DynamicPathStrc * pDynamicPath) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x911);
       exit(-1);
     }
-    if (pDynamicPath->nSaveCoordsSize) {
-      return (uint32_t)pDynamicPath->SaveCoords[pDynamicPath->nSaveCoordsSize - 1].nY;
+    if (pDynamicPath->nSteps) {
+      return (uint32_t)pDynamicPath->SaveCoords[pDynamicPath->nSteps - 1].nY;
     }
 
     return 0;
@@ -1898,7 +1898,7 @@ void __stdcall AllocDynamicPath(D2PoolManagerStrc * pMemory, ROOM * pRoom, int32
     pDynamicPath->dwVelocity = 0x800;
     pDynamicPath->pRoom = pRoom;
     pDynamicPath->nStepNum = 0;
-    pDynamicPath->nSaveCoordsSize = 1;
+    pDynamicPath->nSteps = 1;
     pDynamicPath->SaveCoords[0].nX = nX;
     pDynamicPath->SaveCoords[0].nY = nY;
 

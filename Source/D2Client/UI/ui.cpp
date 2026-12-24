@@ -3958,7 +3958,7 @@ static uint32_t sHandleKeyInputAndDismiss(int32_t nKeyAction, int32_t nUIFlagToC
     }
 
     eD2UIvars eCurrentUI;
-    eCurrentUI = UI_GAME;
+    eCurrentUI = UI_STATE_SHARE;
     if (!(!nKeyAction || nKeyAction == 2 && !(&Draw::GFX_bShowUIFlag.Game)[nUIFlagToCheck])) {
       return 1;
     }
@@ -5213,7 +5213,7 @@ void __fastcall SetUiFlagInit(eD2UIvars eUIVar) {
       _Message::RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gaUIFlagInitTable, nHandlerCount);
       gbAutomapPanelOpened = 1;
       return;
-      case UI_GAME:
+      case UI_STATE_SHARE:
         nHandlerCount = 4;
       _Message::RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), Draw::g_UIFlagInitDrawMouseDown, nHandlerCount);
       return;
@@ -5369,7 +5369,7 @@ void __fastcall UnregisterHandlersForPanel(eD2UIvars ePanel) {
       _Message::UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gaUIFlagInitTable, 5);
       gbAutomapPanelOpened = 0;
       return;
-      case UI_GAME:
+      case UI_STATE_SHARE:
       _Message::UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), Draw::g_UIFlagInitDrawMouseDown, 4);
       return;
       case UI_SKILLSELECT:
@@ -5747,7 +5747,7 @@ BOOL __fastcall CloseActivePanels(int32_t bForceAutomap, int32_t bAdjustMouse) {
 
     BOOL bClosedAny;
     bClosedAny = 0;
-    for (int eUI = UI_GAME; eUI < (int)_countof(gnUICloseActivePanelsFlag); ++eUI) {
+    for (int eUI = UI_STATE_SHARE; eUI < (int)_countof(gnUICloseActivePanelsFlag); ++eUI) {
       if ((&Draw::GFX_bShowUIFlag.Game)[eUI] == 1 && (gnUICloseActivePanelsFlag[eUI] == 1 || bForceAutomap && eUI == UI_AUTOMAP)) {
         SetUIFlag(eUI, UI_RESET, bAdjustMouse);
         bClosedAny = 1;
@@ -5885,7 +5885,7 @@ void __stdcall ToggleMiniPanel() {
         return;
       }
 
-      eUI = UI_GAME;
+      eUI = UI_STATE_SHARE;
       if (sgNumStateTbl > 0) {
         do {
           if ((&GFX_bShowUIFlag.Game)[eUI] == 1) {
@@ -5974,7 +5974,7 @@ void __stdcall InitUI() {
       if (Text::IsScrollingTextActive()) {
         goto init_mini_panel;
       }
-      for (int eUI = UI_GAME; eUI < sgNumStateTbl; eUI++) {
+      for (int eUI = UI_STATE_SHARE; eUI < sgNumStateTbl; eUI++) {
         if ((&GFX_bShowUIFlag.Game)[eUI] == 1) {
           switch (gUIFlagDismissModeTable[eUI]->anDismissMode[0]) {
             case 0:
@@ -6029,7 +6029,7 @@ init_mini_panel:
       if (Text::IsScrollingTextActive()) {
         goto load_ui_resources;
       }
-      for (int eUI = UI_GAME; eUI < sgNumStateTbl; eUI++) {
+      for (int eUI = UI_STATE_SHARE; eUI < sgNumStateTbl; eUI++) {
         if ((&GFX_bShowUIFlag.Game)[eUI] == 1) {
           BOOL bDismissed = TRUE;
           switch (gUIFlagDismissModeTable[eUI]->anDismissMode[0x22]) {
@@ -6313,7 +6313,7 @@ void __fastcall DrawUI(TVIEWDATA * pGameView) {
       if (!GFX_bShowUIFlag.HelpMenu) {
         eBorderType = Text::IsScrollingTextActive();
         if (!eBorderType) {
-          eUIIndex = UI_GAME;
+          eUIIndex = UI_STATE_SHARE;
           if (sgNumStateTbl > 0) {
             do {
               if ((&GFX_bShowUIFlag.Game)[eUIIndex] == 1) {

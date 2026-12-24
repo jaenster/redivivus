@@ -373,7 +373,7 @@ struct D2AutoMapLvlTbls {
     /* 0x0A */ uint8_t nEndSequence;
     /* 0x0B */ uint8_t pad0x0B;
     /* 0x0C */ int nCellNo[4];
-    /* 0x1C */ int nSize;
+    /* 0x1C */ int nCelNum;
 };
 #endif // D2_DEFINED_D2AutoMapLvlTbls
 #ifndef D2_DEFINED_D2BinFieldExcelStrc
@@ -1426,7 +1426,7 @@ struct D2DynamicPathStrc {
     /* 0x097 */ uint8_t _pad97; // Alignment padding
     /* 0x098 */ int nDirOffset; // Direction offset per path type (set by SetPathType)
     /* 0x09C */ D2PathPointStrc PathPoints[78]; // Path waypoints array (78 entries, index 0=current pos, 1-77=waypoints)
-    /* 0x1D4 */ int nSaveCoordsSize; // Number of saved collision coords / init coords size
+    /* 0x1D4 */ int nSteps; // Number of saved collision coords / init coords size
     /* 0x1D8 */ D2PathPointStrc SaveCoords[10]; // Saved collision test coords / init coords
 };
 #pragma pack(pop)

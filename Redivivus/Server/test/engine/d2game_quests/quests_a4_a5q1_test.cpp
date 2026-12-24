@@ -541,14 +541,14 @@ TEST_CASE("quests: A5Q1 the overseer's death, Larzuk's standard and the preset p
     D2PathPosStrc aPos[1];
     memset(aPos, 0, sizeof(aPos));
     D2MapAIStrc tMapAI;
-    tMapAI.nSize = 1;
+    tMapAI.nNodes = 1;
     tMapAI.pPosition = aPos;
     A5Q1::OnPresetObjectLoad(pGame, nullptr, nullptr);
     CHECK(pBlock->pPresetDrlgFile == nullptr);
     A5Q1::OnPresetObjectLoad(pGame, nullptr, &tMapAI);
     REQUIRE(pBlock->pPresetDrlgFile != nullptr);
     CHECK(pBlock->pPresetDrlgFile != &tMapAI);
-    CHECK(pBlock->pPresetDrlgFile->nSize == 1);
+    CHECK(pBlock->pPresetDrlgFile->nNodes == 1);
     CHECK(pBlock->bDrlgMapTaken == 0);
 
     // InitFuncLarzukStandard: spawns monster 0x1ff at the standard, records its GUID, hands it the

@@ -255,10 +255,10 @@ void __stdcall UnloadUniqueMonsterNameTables();
 uint16_t * __fastcall GetRandomUniqueName(struct UNIT * pUnit, int nTableIndex);
 uint16_t * __fastcall GetRandomUniquePrefix(struct UNIT * pUnit);
 struct D2ParsedTreasureClassStrc * __fastcall TcExtendTreasureClassSize(char * szText);
-void __fastcall ResizeParsedTCEntries(struct D2ParsedTreasureClassStrc * pParsedTC, int32_t nCount);
+void __fastcall ResizeParsedTCEntries(struct D2ParsedTreasureClassStrc * pTC, int32_t nNodes);
 struct D2ParsedTreasureClassEntriesStrc * __fastcall AddOneParsedTCEntry(struct D2ParsedTreasureClassStrc * pParsedTC);
 // Fixes up the cumulative weight arrays in a parsed TreasureClass after a single entry's rarity changes. Updates the expansion cumulative weights for all subsequent entries and the total, and (when bIsNotVersion100==0) does the same for classic cumulative weights. In: pParsedTC, pParsedTCEntry, new nRarity value, bIsNotVersion100 flag.
-void __fastcall AdjustRarities(struct D2ParsedTreasureClassStrc * pParsedTC, struct D2ParsedTreasureClassEntriesStrc * pParsedTCEntry, int32_t nRarity, BOOL bIsNotVersion100);
+void __fastcall AdjustRarities(struct D2ParsedTreasureClassStrc * pTC, struct D2ParsedTreasureClassEntriesStrc * pParsedTCEntry, int32_t nRarity, BOOL bIsNotVersion100);
 // One-time initialization that auto-generates level-banded treasure classes for each spawnable item type. For every ItemTypes.txt record that has auto-TC enabled (szCode[0x1d] != 0), creates TC entries named "&lt;typeCode&gt;&lt;level&gt;" (level 3..96 step 3) via TcExtendTreasureClassSize, then populates each TC with items whose nLevel falls within the band, excluding missile potions and marking LoD-only items with ETREASURE_CLASS_EXPANSION. Calls AdjustRarities to finalize drop weights.
 void __stdcall TcGenerateAutoItemTypeTreasureClasses();
 // Loads and compiles TreasureClassEx.txt (drop tables). Builds the D2BinFieldInputStrc descriptor array (treasure class name, group, level, picks, unique/set/rare/magic chances, nodrop, and item1..item10 with prob1..prob10), compiles into D2TreasureClassExTxt records, then post-processes each line: allocates a parsed-TC record via TcExtendTreasureClassSize, fills group(+base offset)/level/prob(min 1)/nodrop/magic/rare/set/unique, and parses up to 10 item entries via sTcParseTreasureClassEntry. Frees the raw bin afterward (UnloadBin). One-time table init; allocates from pMemory. Note: many fields accessed via raw pointer arithmetic over D2PoolManagerStrc casts (decompiler smell), not real pool fields.

@@ -3233,7 +3233,7 @@ using eD2ItemFlag_ns::ITEM_FLAG_DROW;
 
 typedef uint32_t eD2ItemQuality;
 namespace eD2ItemQuality_ns {
-constexpr eD2ItemQuality QUALITY_INVALID = 0;
+constexpr eD2ItemQuality ITEMMODTYPE_ANY = 0;
 constexpr eD2ItemQuality QUALITY_LOW = 1;
 constexpr eD2ItemQuality QUALITY_NORMAL = 2;
 constexpr eD2ItemQuality QUALITY_SUPERIOR = 3;
@@ -3244,7 +3244,7 @@ constexpr eD2ItemQuality QUALITY_UNIQUE = 7;
 constexpr eD2ItemQuality QUALITY_CRAFTED = 8;
 constexpr eD2ItemQuality QUALITY_TAMPERED = 9;
 }
-using eD2ItemQuality_ns::QUALITY_INVALID;
+using eD2ItemQuality_ns::ITEMMODTYPE_ANY;
 using eD2ItemQuality_ns::QUALITY_LOW;
 using eD2ItemQuality_ns::QUALITY_NORMAL;
 using eD2ItemQuality_ns::QUALITY_SUPERIOR;
@@ -14457,7 +14457,7 @@ using eD2TradeState_ns::TRADESTATE_LOCK2_WAIT;
 
 typedef uint32_t eD2UIvars;
 namespace eD2UIvars_ns {
-constexpr eD2UIvars UI_GAME = 0;
+constexpr eD2UIvars UI_STATE_SHARE = 0;
 constexpr eD2UIvars UI_INVENTORY = 1;
 constexpr eD2UIvars UI_STATSCREEN = 2;
 constexpr eD2UIvars UI_SKILLSELECT = 3;
@@ -14495,7 +14495,7 @@ constexpr eD2UIvars UI_HIREICONS = 35;
 constexpr eD2UIvars UI_MERCINV = 36;
 constexpr eD2UIvars UI_RECIPESCROLL = 37;
 }
-using eD2UIvars_ns::UI_GAME;
+using eD2UIvars_ns::UI_STATE_SHARE;
 using eD2UIvars_ns::UI_INVENTORY;
 using eD2UIvars_ns::UI_STATSCREEN;
 using eD2UIvars_ns::UI_SKILLSELECT;

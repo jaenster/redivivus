@@ -68,7 +68,7 @@ TEST_CASE("ai4 npc: the Countess casts once per map-AI point and starts over aft
     aPoints[1] = aPoints[0];
     aPoints[1].nXpos = tPl.x + 1;
     D2MapAIStrc tMap;
-    tMap.nSize = 2;
+    tMap.nNodes = 2;
     tMap.pPosition = aPoints;
     D2MapAIStrc * pSaved = pAi->pMapAi;
     pAi->pMapAi = &tMap;

@@ -1137,8 +1137,8 @@ static_assert(sizeof(R57) == 8, "D2MonsterDataMinionList: the i686 layout moved;
 using R58 = D2MapAIStrc;
 // 58: D2MapAIStrc (i686 8, x86_64 16)
 const F kFields58[] = {
-    {"nSize", RP_OFF(R58, nSize), RP_SIZE(R58, nSize) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"pPosition", RP_OFF(R58, pPosition), RP_SIZE(R58, pPosition) / 1, 1, {0, 0, 0}, kPointer, Label::OwnArray, 98, (uint32_t)sizeof(D2PathPosStrc), -1, -1, {1, 0, {{1, (uint8_t)RP_SIZE(R58, nSize), RP_OFF(R58, nSize)}, {0, 0, 0}}, 0u}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"nNodes", RP_OFF(R58, nNodes), RP_SIZE(R58, nNodes) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"pPosition", RP_OFF(R58, pPosition), RP_SIZE(R58, pPosition) / 1, 1, {0, 0, 0}, kPointer, Label::OwnArray, 98, (uint32_t)sizeof(D2PathPosStrc), -1, -1, {1, 0, {{1, (uint8_t)RP_SIZE(R58, nNodes), RP_OFF(R58, nNodes)}, {0, 0, 0}}, 0u}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
 };
 #if defined(_WIN32) && defined(__i386__)
 static_assert(sizeof(R58) == 8, "D2MapAIStrc: the i686 layout moved; regenerate the replay schema");
@@ -1462,7 +1462,7 @@ const F kFields70[] = {
     {"_pad97", RP_OFF(R70, _pad97), RP_SIZE(R70, _pad97) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"nDirOffset", RP_OFF(R70, nDirOffset), RP_SIZE(R70, nDirOffset) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"PathPoints", RP_OFF(R70, PathPoints), RP_SIZE(R70, PathPoints) / 78, 78, {78, 0, 0}, kStruct, Label::None, 146, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"nSaveCoordsSize", RP_OFF(R70, nSaveCoordsSize), RP_SIZE(R70, nSaveCoordsSize) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"nSteps", RP_OFF(R70, nSteps), RP_SIZE(R70, nSteps) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"SaveCoords", RP_OFF(R70, SaveCoords), RP_SIZE(R70, SaveCoords) / 10, 10, {10, 0, 0}, kStruct, Label::None, 146, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
 };
 #if defined(_WIN32) && defined(__i386__)
@@ -6275,8 +6275,8 @@ void UnitKey(const void * pUnit, uint32_t * pnType, uint32_t * pnGuid) {
 const Schema & GeneratedSchema() {
     static const Schema s = {
         kRecords, 192, kRules, 11, kTxt, 8, 0, 10,
-        0xd9793f89be4602a2ull, HostTxtRange, UnitKey, Expr, kAssetKinds, 4,
-        0xa21354f8c4a5134dull};
+        0xa15d03281acf4b07ull, HostTxtRange, UnitKey, Expr, kAssetKinds, 4,
+        0xcd9e1bde4af35110ull};
     return s;
 }
 

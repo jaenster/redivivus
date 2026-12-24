@@ -844,7 +844,7 @@ uint32_t __stdcall RollItemQuality(::UNIT * pUnit, D2ItemGenContextStrc * pItemG
     // Static local variables (originally global data)
     static int gaItemQualityTierTable[6] = { 0x7, 0x6, 0x5, 0x4, 0x3, 0x2 }; D2_STATIC_GUARD(gaItemQualityTierTable, "D2Game::ITEMS::Items::Drop::RollItemQuality::gaItemQualityTierTable");
 
-    if (D2Common::ITEMS::Items::GetItemDataItemVersion(pUnit) >= 1 && pItemGenContext->eQuality != QUALITY_INVALID) {
+    if (D2Common::ITEMS::Items::GetItemDataItemVersion(pUnit) >= 1 && pItemGenContext->eQuality != ITEMMODTYPE_ANY) {
       return pItemGenContext->eQuality;
     }
 
@@ -1065,7 +1065,7 @@ int __fastcall ApplyQualityAndAffixes(::SGAMEDATA * pGame, ::UNIT * * ppItem, D2
     D2Common::ITEMS::Items::SetRareSuffix(*ppItem, 0);
 
     eD2ItemQuality eQuality = RollItemQuality(*ppItem, pItemGenContext);
-    if (pItemGenContext->eQuality != QUALITY_INVALID) {
+    if (pItemGenContext->eQuality != ITEMMODTYPE_ANY) {
       eQuality = pItemGenContext->eQuality;
     }
     D2Common::ITEMS::Items::SetItemQuality(*ppItem, eQuality);
@@ -2306,7 +2306,7 @@ void __fastcall RemoveRuneword(::SGAMEDATA * pGame, ::UNIT * pUnit) {
       sItemGenCtx.nPosY = ptSpawnPos.y;
       sItemGenCtx.pDrlgRoom = pSpawnRoom;
       sItemGenCtx.usually_one = 1;
-      sItemGenCtx.eQuality = QUALITY_INVALID;
+      sItemGenCtx.eQuality = ITEMMODTYPE_ANY;
       sItemGenCtx.nItemLevel = nItemLevel;
       ::UNIT* pItem = CreateItemInstance(pGame, &sItemGenCtx, 0);
       if (pItemGenCtxOut) {
@@ -2359,7 +2359,7 @@ void __fastcall RemoveRuneword(::SGAMEDATA * pGame, ::UNIT * pUnit) {
       sItemGenCtx.dwMode = 3;
       sItemGenCtx.pDrlgRoom = pSpawnRoom;
       sItemGenCtx.usually_one = 1;
-      sItemGenCtx.eQuality = QUALITY_INVALID;
+      sItemGenCtx.eQuality = ITEMMODTYPE_ANY;
       sItemGenCtx.nItemLevel = nMonsterLevel;
       pUnit = CreateItemInstance(pGame, &sItemGenCtx, 0);
       if (pUnit) {
@@ -2410,7 +2410,7 @@ void __fastcall RemoveRuneword(::SGAMEDATA * pGame, ::UNIT * pUnit) {
         sItemGenCtx.dwMode = 3;
         sItemGenCtx.pDrlgRoom = pSpawnRoom;
         sItemGenCtx.usually_one = 1;
-        sItemGenCtx.eQuality = QUALITY_INVALID;
+        sItemGenCtx.eQuality = ITEMMODTYPE_ANY;
         sItemGenCtx.nItemLevel = nEffectiveItemLevel;
         return CreateItemInstance(pGame, &sItemGenCtx, 0);
       }
@@ -2457,7 +2457,7 @@ void __fastcall RemoveRuneword(::SGAMEDATA * pGame, ::UNIT * pUnit) {
         sItemGenCtx.nPosY = ptSpawnPos.y;
         sItemGenCtx.pDrlgRoom = pSpawnRoom;
         sItemGenCtx.usually_one = 1;
-        sItemGenCtx.eQuality = QUALITY_INVALID;
+        sItemGenCtx.eQuality = ITEMMODTYPE_ANY;
         sItemGenCtx.nItemLevel = nItemLevel;
         return CreateItemInstance(pGame, &sItemGenCtx, 0);
       }
@@ -2519,7 +2519,7 @@ void __fastcall RemoveRuneword(::SGAMEDATA * pGame, ::UNIT * pUnit) {
       sItemGenCtx.dwMode = 3;
       sItemGenCtx.pDrlgRoom = pSpawnRoom;
       sItemGenCtx.usually_one = 1;
-      sItemGenCtx.eQuality = QUALITY_INVALID;
+      sItemGenCtx.eQuality = ITEMMODTYPE_ANY;
       sItemGenCtx.nItemLevel = nEffectiveMonLevel;
       return CreateItemInstance(pGame, &sItemGenCtx, 0);
     }
@@ -3101,7 +3101,7 @@ void __fastcall RollItemToDrop(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pAt
             int nIndex;
             if (bIsExpansion) {
               int nLow = 0;
-              int nHigh = pTC->nEntriesCount;
+              int nHigh = pTC->nNumEntries;
               while (nLow < nHigh) {
                 nIndex = (nHigh - nLow) / 2 + nLow;
                 const int nCumulativeWeight = pTC->pEntries[nIndex].nCumulativeWeightExpansion;
@@ -3118,8 +3118,8 @@ void __fastcall RollItemToDrop(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pAt
               }
             } else {
               nIndex = 0;
-              while (nIndex < pTC->nEntriesCount) {
-                if (!(pTC->pEntries[nIndex].nFlags & ETREASURE_CLASS_EXPANSION) && (nIndex >= pTC->nEntriesCount - 1 || pTC->pEntries[nIndex + 1].nCumulativeWeightClassic > (int)nRoll)) {
+              while (nIndex < pTC->nNumEntries) {
+                if (!(pTC->pEntries[nIndex].nFlags & ETREASURE_CLASS_EXPANSION) && (nIndex >= pTC->nNumEntries - 1 || pTC->pEntries[nIndex + 1].nCumulativeWeightClassic > (int)nRoll)) {
                   break;
                 }
 
@@ -3127,7 +3127,7 @@ void __fastcall RollItemToDrop(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pAt
               }
             }
 
-            if (nIndex >= pTC->nEntriesCount) {
+            if (nIndex >= pTC->nNumEntries) {
               continue;
             }
 
@@ -3195,7 +3195,7 @@ void __fastcall RollItemToDrop(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pAt
               eItemQuality = QUALITY_SET;
               nFileIndex = (uint16_t)pTC->pEntries[nIndex].nItemLinkNodeId + 1;
             } else {
-              eItemQuality = eQuality != QUALITY_INVALID ? eQuality : sGetItemQuality(pGame, pUnit, pAttacker, nVictimLevel, nItemClassId, aTCStack[nTCStackTop].aQualityRatios);
+              eItemQuality = eQuality != ITEMMODTYPE_ANY ? eQuality : sGetItemQuality(pGame, pUnit, pAttacker, nVictimLevel, nItemClassId, aTCStack[nTCStackTop].aQualityRatios);
             }
 
             int nDropFlags = 0;

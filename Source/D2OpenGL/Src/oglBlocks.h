@@ -26,7 +26,7 @@ BOOL OGL_PrepareGroundTileTexture(struct D2TileLibraryEntryStrc * pTile); // 1.1
 // Named from the Mac body: no Windows 1.14d twin (inlined there or Mac-only); description checked against this decompilation.
 // If the block has no texture yet, decodes its run-length data into a 32x32 scratch buffer, uploads it through the texture manager and sets the texture filter. Then marks its texture entry as recently used.
 // Described from the Mac body (no Windows twin).
-void OGL_BindWallBlockTexture(struct D2GroundSubTileStrc * pBlock); // 1.14d mac: 002df201
+void OGL_BindWallBlockTexture(struct D2GroundSubTileStrc * pTileComp); // 1.14d mac: 002df201
 // Releases the tile's own texture and the texture of each of its sub-blocks from the texture manager.
 // Described from the Mac body (no Windows twin).
 void __fastcall OGL_ReleaseTileTextures(struct D2TileLibraryEntryStrc * pTile); // 1.14d mac: 002df347

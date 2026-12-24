@@ -377,14 +377,14 @@ void __fastcall QuestFxRadamentDeath(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     SKILLS::SkillsServer::CreateMissileAtTarget(pGame, pUnit, SKILL_ATTACK, 1, MISSILE_RADAMENTDEATH, nPosX, nPosY);
 }
 
-// Finds object 0x182 (Uber Tristram pentagram) in neighboring rooms and fires a MISSILE_ORBMIST at it. Sets the missile's target X to the object's GUID and clears the room's portal flag. If missile creation fails and the object is in Death mode, schedules an object respawn event.
+// Finds object 0x182 (the stairs) in neighboring rooms and fires a MISSILE_ORBMIST at it. Sets the missile's target X to the object's GUID and clears the room's portal flag. If missile creation fails and the object is in Death mode, schedules an object respawn event.
 // 1.14d mac: 002459d1
 void __fastcall BossLaunchOrbAtObject(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     D2SkillArgStrc sSkillArg;
     int32_t nObjectClassId = 0x182;
     UNIT_TYPE eObjectUnitType = UNIT_OBJECT;
-    ::UNIT* pPentagram = D2Common::Units::UnitFinds::FindUnitInNeighboredRooms(D2Common::Units::UnitGetRoom(pUnit), eObjectUnitType, nObjectClassId);
-    if (!pPentagram) {
+    ::UNIT* pStairs = D2Common::Units::UnitFinds::FindUnitInNeighboredRooms(D2Common::Units::UnitGetRoom(pUnit), eObjectUnitType, nObjectClassId);
+    if (!pStairs) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8f);
       exit(-1);
     }
@@ -394,23 +394,23 @@ void __fastcall BossLaunchOrbAtObject(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     sSkillArg.nMissileTxtNo = MISSILE_ORBMIST;
     sSkillArg.pOwner = pUnit;
     sSkillArg.hSpawnLocation = pUnit;
-    eObjectUnitType = UnitGetType(pPentagram);
+    eObjectUnitType = UnitGetType(pStairs);
     int nUnitXValue;
     if (eObjectUnitType == UNIT_OBJECT || (int)eObjectUnitType > 3 && (int)eObjectUnitType <= 5) {
-      nUnitXValue = pPentagram->pPath.pStaticPath->nPosX;
-    } else if (pPentagram->pPath.pDynamicPath) {
-      nUnitXValue = D2Common::PATH::DynamicPath::GetXPos(pPentagram->pPath.pDynamicPath);
+      nUnitXValue = pStairs->pPath.pStaticPath->nPosX;
+    } else if (pStairs->pPath.pDynamicPath) {
+      nUnitXValue = D2Common::PATH::DynamicPath::GetXPos(pStairs->pPath.pDynamicPath);
     } else {
       nUnitXValue = 0;
     }
 
     sSkillArg.nUnitX = nUnitXValue;
-    eObjectUnitType = UnitGetType(pPentagram);
+    eObjectUnitType = UnitGetType(pStairs);
     int nUnitYValue;
     if (eObjectUnitType == UNIT_OBJECT || (int)eObjectUnitType > 3 && (int)eObjectUnitType <= 5) {
-      nUnitYValue = pPentagram->pPath.pStaticPath->nPosY;
-    } else if (pPentagram->pPath.pDynamicPath) {
-      nUnitYValue = D2Common::PATH::DynamicPath::GetYPos(pPentagram->pPath.pDynamicPath);
+      nUnitYValue = pStairs->pPath.pStaticPath->nPosY;
+    } else if (pStairs->pPath.pDynamicPath) {
+      nUnitYValue = D2Common::PATH::DynamicPath::GetYPos(pStairs->pPath.pDynamicPath);
     } else {
       nUnitYValue = 0;
     }
@@ -420,18 +420,18 @@ void __fastcall BossLaunchOrbAtObject(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     ::UNIT* pOrb = MISSILES::Missiles::CreatingMissile(pGame, &sSkillArg);
     if (pOrb) {
       ROOM* pRoom;
-      D2Common::Units::Missile::SetTargetX(pOrb, GetGUIDInline(pPentagram));
-      pRoom = D2Common::Units::UnitGetRoom(pPentagram);
+      D2Common::Units::Missile::SetTargetX(pOrb, GetGUIDInline(pStairs));
+      pRoom = D2Common::Units::UnitGetRoom(pStairs);
       D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(pRoom, 0);
       return;
     }
-    if (UnitGetMode(pPentagram) != OBJECT_MODE_NEUTRAL) {
+    if (UnitGetMode(pStairs) != OBJECT_MODE_NEUTRAL) {
       return;
     }
 
-    D2Common::Units::ChangeAnimMode(pPentagram, OBJECT_MODE_OPERATING);
-    D2ObjectsTxt* pPentagramTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(0x182);
-    GAME::Event::SetEvent(pGame, pPentagram, 1, (pPentagramTxt->FrameCnt[1] >> 8) + pGame->dwGameFrame, 0, 0);
+    D2Common::Units::ChangeAnimMode(pStairs, OBJECT_MODE_OPERATING);
+    D2ObjectsTxt* pStairsTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(0x182);
+    GAME::Event::SetEvent(pGame, pStairs, 1, (pStairsTxt->FrameCnt[1] >> 8) + pGame->dwGameFrame, 0, 0);
 }
 
 void __fastcall QuestFxIzualDeath(::SGAMEDATA * pGame, ::UNIT * pUnit) {

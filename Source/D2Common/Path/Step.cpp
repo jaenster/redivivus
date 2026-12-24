@@ -146,7 +146,7 @@ void __stdcall DrlgPathClearPathPosition(D2DynamicPathStrc * pDynamicPath) {
 int __fastcall DrlgPathCalcDirectionVector(POINT * pPoint, uint32_t * pnDirection, POINT tFrom, POINT tTo) {
     // Static local variables (originally global data)
     // { x, y, direction } per ratio step
-    static int gaPathDirectionVectors[128 * 3] = {
+    static int gaPathDirectionVectors[STEP_ARRAY_LENGTH * 3] = {
       0x0, 0x1000, 0x0,
       0x20, 0xfff, 0x0,
       0x40, 0xfff, 0x0,
@@ -318,7 +318,7 @@ int __fastcall DrlgPathCalcDirectionVector(POINT * pPoint, uint32_t * pnDirectio
 
     int nRatioIndex;
     if ((int)(nMaxY - nMinY) != 0) {
-      nRatioIndex = (int)(0x7f * (nMaxX - nMinX)) / (int)(nMaxY - nMinY);
+      nRatioIndex = (int)((STEP_ARRAY_LENGTH - 1) * (nMaxX - nMinX)) / (int)(nMaxY - nMinY);
     } else {
       nRatioIndex = 0;
     }
@@ -503,7 +503,7 @@ static BOOL __stdcall sCalcDirectMovementVector(int * pVelOut, D2DynamicPathStrc
 static BOOL __stdcall sTraceCollisionPath(D2CoordStrc tDelta, POINT * pFinalCoords, uint32_t * pNumStepsTraced, D2DynamicPathStrc * pDynamicPath) {
     uint32_t nCurPosX = 0;
     uint32_t nCurPosY = 0;
-    pDynamicPath->nSaveCoordsSize = 0;
+    pDynamicPath->nSteps = 0;
     D2CoordStrc tStep;
     tStep.nX = tDelta.nX;
     tStep.nY = tDelta.nY;
@@ -532,15 +532,15 @@ static BOOL __stdcall sTraceCollisionPath(D2CoordStrc tDelta, POINT * pFinalCoor
         if (!sCheckCollisionOnStep(tNextCell, tCurCell, pDynamicPath)) {
           pFinalCoords->x = (nCurPosX & 0xffff0000) + 0x8000;
           pFinalCoords->y = (nCurPosY & 0xffff0000) + 0x8000;
-          *pNumStepsTraced = pDynamicPath->nSaveCoordsSize;
+          *pNumStepsTraced = pDynamicPath->nSteps;
           return 1;
         }
         if (bSaveCoords) {
-          pDynamicPath->SaveCoords[pDynamicPath->nSaveCoordsSize] = tNextCell;
+          pDynamicPath->SaveCoords[pDynamicPath->nSteps] = tNextCell;
         }
 
-        pDynamicPath->nSaveCoordsSize++;
-        if (pDynamicPath->nSaveCoordsSize >= 10) {
+        pDynamicPath->nSteps++;
+        if (pDynamicPath->nSteps >= MAX_STEP_LEN) {
           break;
         }
       }
@@ -550,12 +550,12 @@ static BOOL __stdcall sTraceCollisionPath(D2CoordStrc tDelta, POINT * pFinalCoor
       tCurCell = tNextCell;
     }
 
-    if (pDynamicPath->nSaveCoordsSize) {
+    if (pDynamicPath->nSteps) {
       pDynamicPath->dwFlags |= 8;
     }
 
     *pFinalCoords = tTarget;
-    *pNumStepsTraced = pDynamicPath->nSaveCoordsSize;
+    *pNumStepsTraced = pDynamicPath->nSteps;
     return 0;
 }
 
@@ -925,7 +925,7 @@ static BOOL __stdcall sMoveUnitToPosition(ROOM * pRoom, D2PathPointStrc tTargetP
 
       eNewCollision = Collision::UpdateGetCollisionWidth(pPath->pRoom, tOldPos.nX, tOldPos.nY, pRoom, tTargetPos.nX, tTargetPos.nY, pPath->nUnitSize, pPath->nCollisionFlag, pPath->nMoveTestCollisionMask);
       pPath->eCollisionFlag = eNewCollision;
-      pPath->nSaveCoordsSize = 1;
+      pPath->nSteps = 1;
       pPath->SaveCoords[0] = tTargetPos;
     }
     if (pPath->pRoom != pRoom) {

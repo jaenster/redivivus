@@ -1815,7 +1815,7 @@ void __fastcall ShrinesExplodingShrineFunc(D2ObjectOperateFnArg * pArguments, D2
         sItemGenCtx.nPosY = ptSpawnPos.y;
         sItemGenCtx.pDrlgRoom = pSpawnRoom;
         sItemGenCtx.usually_one = 1;
-        sItemGenCtx.eQuality = QUALITY_INVALID;
+        sItemGenCtx.eQuality = ITEMMODTYPE_ANY;
         sItemGenCtx.nItemLevel = ITEMS::Items::Drop::GetLevel(pArguments->hPlayer, LEVEL_ID_NONE);
         sItemGenCtx.nPresetQuantity = 1;
         ::UNIT* pCreatedItem = ITEMS::Items::Drop::CreateItemInstance(pArguments->sArg.pGame, &sItemGenCtx, 0);
@@ -1930,7 +1930,7 @@ void __fastcall ShrinesPoisonShrineFunc(D2ObjectOperateFnArg * pArguments, D2Shr
         sItemGenCtx.nPosY = ptSpawnPos.y;
         sItemGenCtx.pDrlgRoom = pSpawnRoom;
         sItemGenCtx.usually_one = 1;
-        sItemGenCtx.eQuality = QUALITY_INVALID;
+        sItemGenCtx.eQuality = ITEMMODTYPE_ANY;
         sItemGenCtx.nItemLevel = ITEMS::Items::Drop::GetLevel(pArguments->hPlayer, LEVEL_ID_NONE);
         sItemGenCtx.nPresetQuantity = 1;
         ::UNIT* pCreatedItem = ITEMS::Items::Drop::CreateItemInstance(pArguments->sArg.pGame, &sItemGenCtx, 0);
@@ -3621,7 +3621,7 @@ void __fastcall KillUnit(::SGAMEDATA * pGame, ::UNIT * pUnit) {
             pRoom = D2Common::Units::UnitGetRoom(pUnit);
             sOperation.pSeed = ObjectsRgn::GetObjectControlSeed(pGame, pRoom);
             sOperation.nObjectClassId = UnitGetClass(pUnit);
-            ppDropResult = RollChestDrops(&sOperation, QUALITY_INVALID);
+            ppDropResult = RollChestDrops(&sOperation, ITEMMODTYPE_ANY);
             if (ppDropResult) {
               D2Common::Units::ChangeAnimMode(pUnit, OBJECT_MODE_SPECIAL0);
               GAME::Event::SetEvent(pGame, pUnit, 9, (pTxtObjects->FrameCnt[3] >> 8) + 1 + pGame->dwGameFrame, 0, 0);
@@ -3732,7 +3732,7 @@ BOOL __fastcall OperateFuncOpenSparklyChest(D2ObjectOperateFnArg * pOperation) {
       eQuality = (int32_t)(D2_SeedRoll(pOperation->pSeed) % 100) < 5 ? QUALITY_RARE : QUALITY_MAGIC;
       nItemCount = 1;
     } else {
-      eQuality = QUALITY_INVALID;
+      eQuality = ITEMMODTYPE_ANY;
     }
 
     if (GetClassIdInline(pOperation->sArg.hObject) == 397) {
@@ -3807,14 +3807,14 @@ BOOL __fastcall OperateFuncOpenSparklyChest(D2ObjectOperateFnArg * pOperation) {
           }
         }
         if (!nItemCount) {
-          if (RollChestDrops(pOperation, QUALITY_INVALID)) {
+          if (RollChestDrops(pOperation, ITEMMODTYPE_ANY)) {
             nItemCount = 1;
           }
         } else if (nItemCount >= 7) {
           goto finish;
         }
         for (int32_t i = 0; i < 7 - nItemCount; ++i) {
-          SpawnDrop(pOperation->sArg.pGame, pOperation->sArg.hObject, 0x20646c67, QUALITY_INVALID);
+          SpawnDrop(pOperation->sArg.pGame, pOperation->sArg.hObject, 0x20646c67, ITEMMODTYPE_ANY);
         }
         goto finish;
       }
@@ -3831,17 +3831,17 @@ default_drops:
       }
       if (nItemCount < 4) {
         for (int32_t i = 0; i < 4 - nItemCount; ++i) {
-          RollChestDrops(pOperation, QUALITY_INVALID);
+          RollChestDrops(pOperation, ITEMMODTYPE_ANY);
         }
       }
       for (int32_t i = 0; i < 5; ++i) {
-        SpawnDrop(pOperation->sArg.pGame, pOperation->sArg.hObject, 0x20646c67, QUALITY_INVALID);
+        SpawnDrop(pOperation->sArg.pGame, pOperation->sArg.hObject, 0x20646c67, ITEMMODTYPE_ANY);
       }
       for (int32_t i = 0; i < 2; ++i) {
-        SpawnDrop(pOperation->sArg.pGame, pOperation->sArg.hObject, 0x20337068, QUALITY_INVALID);
+        SpawnDrop(pOperation->sArg.pGame, pOperation->sArg.hObject, 0x20337068, ITEMMODTYPE_ANY);
       }
       for (int32_t i = 0; i < 2; ++i) {
-        SpawnDrop(pOperation->sArg.pGame, pOperation->sArg.hObject, 0x2033706d, QUALITY_INVALID);
+        SpawnDrop(pOperation->sArg.pGame, pOperation->sArg.hObject, 0x2033706d, ITEMMODTYPE_ANY);
       }
     } else if ((int32_t)(D2_SeedRoll(pOperation->pSeed) % 100) >= 25 || nItemCount || nShrineId & 0x80) {
       uint32_t nMagicCount = 0;
@@ -3895,7 +3895,7 @@ BOOL __fastcall OperateFuncOpenChestSpawnMonster(D2ObjectOperateFnArg * pOperati
     ::UNIT* pVictimUnit = pOperation->sArg.hObject;
     if (!pVictimUnit || UnitGetMode(pVictimUnit) == OBJECT_MODE_NEUTRAL) {
       ::SGAMEDATA* pGame;
-      ppDropResult = RollChestDrops(pOperation, QUALITY_INVALID);
+      ppDropResult = RollChestDrops(pOperation, ITEMMODTYPE_ANY);
       if (ppDropResult) {
         pRoom = D2Common::Units::UnitGetRoom(pOperation->sArg.hObject);
         D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
@@ -3933,7 +3933,7 @@ BOOL __fastcall OperateFuncOpenBossChestSpawnUniques(D2ObjectOperateFnArg * pOpe
       return 1;
     }
 
-    ::UNIT** ppDropResult = RollChestDrops(pOperation, QUALITY_INVALID);
+    ::UNIT** ppDropResult = RollChestDrops(pOperation, ITEMMODTYPE_ANY);
     if (!ppDropResult) {
       return 1;
     }
@@ -3977,7 +3977,7 @@ BOOL __fastcall OperateFuncOpenBossChestSpawnUniques(D2ObjectOperateFnArg * pOpe
     uint32_t seedNext = D2_SeedRoll(pSeedPtr);
     if (seedNext % 100 <= 0x14) {
       ::UNIT** ppItems;
-      ppItems = RollChestDrops(pOperateArg, QUALITY_INVALID);
+      ppItems = RollChestDrops(pOperateArg, ITEMMODTYPE_ANY);
       return ppItems;
     }
 
@@ -4007,7 +4007,7 @@ BOOL __fastcall OperateFuncOpenChestNoMonster(D2ObjectOperateFnArg * pOperation)
       pSeedPtr = pOperation->pSeed;
       seedNext = D2_SeedRoll(pSeedPtr);
       if (seedNext % 100 <= 0x14) {
-        RollChestDrops(pOperation, QUALITY_INVALID);
+        RollChestDrops(pOperation, ITEMMODTYPE_ANY);
       }
       if (!pTxtObjects->HasCollision[1]) {
         D2Common::Units::RemoveCollisionVector(pOperation->sArg.hObject);
@@ -4026,7 +4026,7 @@ BOOL __fastcall OperateFuncOpenContainer(D2ObjectOperateFnArg * pOperation) {
     ::UNIT* pVictim = pOperation->sArg.hObject;
     if (!pVictim || UnitGetMode(pVictim) == OBJECT_MODE_NEUTRAL) {
       ::SGAMEDATA* pGame;
-      RollChestDrops(pOperation, QUALITY_INVALID);
+      RollChestDrops(pOperation, ITEMMODTYPE_ANY);
       pRoom = D2Common::Units::UnitGetRoom(pOperation->sArg.hObject);
       D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
       pTxtObjects = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(pOperation->nObjectClassId);
@@ -4056,7 +4056,7 @@ void __fastcall ObjmodeRollChestLoot(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     sOperation.pSeed = ObjectsRgn::GetObjectControlSeed(pGame, pRoom);
     uint32_t dwFindGUID = GetUnitGUIDFromUnitTimerArg(pUnit);
     sOperation.hPlayer = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, dwFindGUID);
-    RollChestDrops(&sOperation, QUALITY_INVALID);
+    RollChestDrops(&sOperation, ITEMMODTYPE_ANY);
 }
 
 // bOperateFunction for trap-chest objects. When the chest object is in Death mode (closed/triggered): if the operating player has the Kick skill, sets the chest as skill target and starts the Kick mode via StartModeID. Clears UNITFLAG_TARGETABLE and removes collision on the chest. Rolls two seeds: one to conditionally spawn a monster (sObjmodeSpawnMonsterFromObject, p < 1/10000), one to drop items (RollChestDrops, p < 21%). Schedules an object-mode event after FrameCnt[1] frames. When chest returns to Neutral, clears player interact info.
@@ -4111,7 +4111,7 @@ BOOL __fastcall OperateFuncOpenTrapChestSkillTrigger(D2ObjectOperateFnArg * pOpe
       pSeedPtr = pOperation->pSeed;
       newSeed = D2_SeedRoll(pSeedPtr);
       if (newSeed % 100 <= 0x14) {
-        RollChestDrops(pOperation, QUALITY_INVALID);
+        RollChestDrops(pOperation, ITEMMODTYPE_ANY);
       }
 
       pTxtObjects = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(pOperation->nObjectClassId);
@@ -4140,7 +4140,7 @@ BOOL __fastcall OperateFuncOpenUnlockedChest(D2ObjectOperateFnArg * pOperation) 
     uint32_t newSeed = D2_SeedRoll(pSeedPtr);
     if ((int)(newSeed % 100) < 0x5a) {
       ::UNIT** pDroppedItem;
-      pDroppedItem = RollChestDrops(pOperation, QUALITY_INVALID);
+      pDroppedItem = RollChestDrops(pOperation, ITEMMODTYPE_ANY);
       if (pDroppedItem) {
         D2Common::Units::ChangeAnimMode(pOperation->sArg.hObject, OBJECT_MODE_SPECIAL2);
         return 0;
@@ -4157,13 +4157,13 @@ BOOL __fastcall OperateFuncOpenUnlockedChest(D2ObjectOperateFnArg * pOperation) 
 }
 
 void __fastcall DefaultCallback(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2TimerTypeDWORD eEventType) {
-    BOOL bBadCode = IsBadCodePtr((FARPROC)GAME::Event::Dispatch::Object::pTimerMethods.fpFunctionByType[eEventType]);
+    BOOL bBadCode = IsBadCodePtr((FARPROC)GAME::Event::Dispatch::Object::scpfnEventFunctions[eEventType]);
     if (bBadCode) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x240);
       exit(-1);
     }
 
-    (*GAME::Event::Dispatch::Object::pTimerMethods.fpFunctionByType[eEventType])(pGame, pUnit);
+    (*GAME::Event::Dispatch::Object::scpfnEventFunctions[eEventType])(pGame, pUnit);
 }
 
 } // namespace D2Game::Objects::ObjectsMode

@@ -198,19 +198,19 @@ void __fastcall TileLibraryUpdateCollision(ROOM * pRoom, D2DrlgTileDataStrc * pT
 // Allocates and populates the collision grid (D2RoomCollisionGridStrc) for pRoom from the server memory pool. Copies room coordinates into the grid header, zeroes the map, then calls sTileLibraryInitCollision for floor, wall, and roof tile layers of each adjacent room. Side effect: sets the collision grid pointer in pRoom via DrlgRoomSetCollisionGridInRoom.
 // @sourcefile .\COLLISN\Collisn.cpp
 // 1.14d mac: 00135d4e
-void __fastcall AllocRoomCollisionGrid(D2PoolManagerStrc * pMemPool, ROOM * pRoom) {
+void __fastcall AllocRoomCollisionGrid(D2PoolManagerStrc * pMemPool, ROOM * pRoomCenter) {
     D2DrlgTileDataStrc* pTileData;
     int nRoomsNearIndex;
     D2DrlgRoomCoordsStrc sRoomCoords;
     int nAdjacentRoomsCount;
     ROOM** pRoomsNear;
     int32_t nTilesSize;
-    if (!pRoom) {
+    if (!pRoomCenter) {
       return;
     }
 
-    ROOM* pRoomSaved = pRoom;
-    DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &sRoomCoords);
+    ROOM* pRoomSaved = pRoomCenter;
+    DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoomCenter, &sRoomCoords);
     int nRoomCoordsCount = sRoomCoords.nSizeGameX * sRoomCoords.nSizeGameY;
     D2RoomCollisionGridStrc* pCollisionMapNew = (D2RoomCollisionGridStrc*)D2_ALLOC_POOL_AT(pMemPool, (nRoomCoordsCount + offsetof(D2RoomCollisionGridStrc, aMap) / sizeof(eCollisionFlags) + sRoomCoords.nSizeGameY * 2) * sizeof(eCollisionFlags), ".\\COLLISN\\Collisn.cpp", 0x185);
     ROOM* pRoomAdj = pRoomSaved;
@@ -345,14 +345,14 @@ void __stdcall RemoveCollision(ROOM * pRoom, int32_t nX, int32_t nY, int32_t eCo
 }
 
 // 1.14d mac: 00138f48
-static eCollisionFlags __stdcall sCheckCollisionBoundingBox(D2RoomCollisionGridStrc * pCollisionMap, D2BoundingBoxStrc * pBoundingBox, eCollisionFlags eCollisionFlag) {
+static eCollisionFlags __stdcall sCheckCollisionBoundingBox(D2RoomCollisionGridStrc * pCol, D2BoundingBoxStrc * pRect, eCollisionFlags eCollisionFlag) {
     eCollisionFlags eResult = COLBIT_NONE;
-    int nEndY = pBoundingBox->nTop - pCollisionMap->tCoords.nBackCornerGameY;
-    int nBeginY = pBoundingBox->nBottom - pCollisionMap->tCoords.nBackCornerGameY;
-    int nEndX = pBoundingBox->nRight - pCollisionMap->tCoords.nBackCornerGameX;
-    int nBeginX = pBoundingBox->nLeft - pCollisionMap->tCoords.nBackCornerGameX;
-    int nRowSkip = pCollisionMap->tCoords.nSizeGameX;
-    eCollisionFlags* pCell = &pCollisionMap->pwMap[nBeginX + nBeginY * nRowSkip];
+    int nEndY = pRect->bottom - pCol->tCoords.nBackCornerGameY;
+    int nBeginY = pRect->top - pCol->tCoords.nBackCornerGameY;
+    int nEndX = pRect->right - pCol->tCoords.nBackCornerGameX;
+    int nBeginX = pRect->left - pCol->tCoords.nBackCornerGameX;
+    int nRowSkip = pCol->tCoords.nSizeGameX;
+    eCollisionFlags* pCell = &pCol->pwMap[nBeginX + nBeginY * nRowSkip];
     nRowSkip -= nEndX - nBeginX + 1;
 
     for (int nY = nBeginY; nY <= nEndY; nY++) {
@@ -367,13 +367,13 @@ static eCollisionFlags __stdcall sCheckCollisionBoundingBox(D2RoomCollisionGridS
     return eResult;
 }
 
-static void __stdcall sRemoveCollisionBoundingBox(D2RoomCollisionGridStrc * pCollisionMap, D2BoundingBoxStrc * pBoundingBox, int32_t eCollisionFlag) {
-    int nEndY = pBoundingBox->nTop - pCollisionMap->tCoords.nBackCornerGameY;
-    int nBeginY = pBoundingBox->nBottom - pCollisionMap->tCoords.nBackCornerGameY;
-    int nEndX = pBoundingBox->nRight - pCollisionMap->tCoords.nBackCornerGameX;
-    int nBeginX = pBoundingBox->nLeft - pCollisionMap->tCoords.nBackCornerGameX;
-    int nRowSkip = pCollisionMap->tCoords.nSizeGameX;
-    eCollisionFlags* pCell = &pCollisionMap->pwMap[nBeginX + nBeginY * nRowSkip];
+static void __stdcall sRemoveCollisionBoundingBox(D2RoomCollisionGridStrc * pCol, D2BoundingBoxStrc * pRect, int32_t eCollisionFlag) {
+    int nEndY = pRect->bottom - pCol->tCoords.nBackCornerGameY;
+    int nBeginY = pRect->top - pCol->tCoords.nBackCornerGameY;
+    int nEndX = pRect->right - pCol->tCoords.nBackCornerGameX;
+    int nBeginX = pRect->left - pCol->tCoords.nBackCornerGameX;
+    int nRowSkip = pCol->tCoords.nSizeGameX;
+    eCollisionFlags* pCell = &pCol->pwMap[nBeginX + nBeginY * nRowSkip];
     nRowSkip -= nEndX - nBeginX + 1;
     uint16_t nInvMask = ~(uint16_t)eCollisionFlag;
 
@@ -387,13 +387,13 @@ static void __stdcall sRemoveCollisionBoundingBox(D2RoomCollisionGridStrc * pCol
     }
 }
 
-static void __stdcall sAddCollisionBoundingBox(D2RoomCollisionGridStrc * pCollisionMap, D2BoundingBoxStrc * pBoundingBox, int32_t eCollisionFlag) {
-    int nEndY = pBoundingBox->nTop - pCollisionMap->tCoords.nBackCornerGameY;
-    int nBeginY = pBoundingBox->nBottom - pCollisionMap->tCoords.nBackCornerGameY;
-    int nEndX = pBoundingBox->nRight - pCollisionMap->tCoords.nBackCornerGameX;
-    int nBeginX = pBoundingBox->nLeft - pCollisionMap->tCoords.nBackCornerGameX;
-    int nRowSkip = pCollisionMap->tCoords.nSizeGameX;
-    eCollisionFlags* pCell = &pCollisionMap->pwMap[nBeginX + nBeginY * nRowSkip];
+static void __stdcall sAddCollisionBoundingBox(D2RoomCollisionGridStrc * pCol, D2BoundingBoxStrc * pRect, int32_t eCollisionFlag) {
+    int nEndY = pRect->bottom - pCol->tCoords.nBackCornerGameY;
+    int nBeginY = pRect->top - pCol->tCoords.nBackCornerGameY;
+    int nEndX = pRect->right - pCol->tCoords.nBackCornerGameX;
+    int nBeginX = pRect->left - pCol->tCoords.nBackCornerGameX;
+    int nRowSkip = pCol->tCoords.nSizeGameX;
+    eCollisionFlags* pCell = &pCol->pwMap[nBeginX + nBeginY * nRowSkip];
     nRowSkip -= nEndX - nBeginX + 1;
 
     for (int nY = nBeginY; nY <= nEndY; nY++) {
@@ -409,7 +409,7 @@ static void __stdcall sAddCollisionBoundingBox(D2RoomCollisionGridStrc * pCollis
 // Clips pBoundingBoxes to the collision grid bounds of pRoom, writing up to 3 sub-boxes into pBoundingBox[]. Returns the count of output boxes (0 on invalid/no-grid, 1–3 when the box spans grid edges in X and/or Y). Used to split a large bounding box across room boundaries before collision checks.
 // 1.14d mac: 00138d47
 static int32_t __stdcall sBoundnigBoxAdaptBoundingBoxToGrid(ROOM * pRoom, D2BoundingBoxStrc * pBoundingBox, D2BoundingBoxStrc * pBoundingBoxes) {
-    if (pBoundingBoxes->nBottom > pBoundingBoxes->nTop || pBoundingBoxes->nLeft > pBoundingBoxes->nRight) {
+    if (pBoundingBoxes->top > pBoundingBoxes->bottom || pBoundingBoxes->left > pBoundingBoxes->right) {
       return 0;
     }
 
@@ -419,26 +419,26 @@ static int32_t __stdcall sBoundnigBoxAdaptBoundingBoxToGrid(ROOM * pRoom, D2Boun
     }
 
     int nBoxes = 1;
-    pBoundingBox[0].nBottom = pBoundingBoxes->nBottom;
-    pBoundingBox[0].nTop = pBoundingBoxes->nTop;
-    pBoundingBox[0].nLeft = pBoundingBoxes->nLeft;
-    pBoundingBox[0].nRight = pBoundingBoxes->nRight;
+    pBoundingBox[0].top = pBoundingBoxes->top;
+    pBoundingBox[0].bottom = pBoundingBoxes->bottom;
+    pBoundingBox[0].left = pBoundingBoxes->left;
+    pBoundingBox[0].right = pBoundingBoxes->right;
 
-    if (pBoundingBoxes->nRight >= pCollisionMap->tCoords.nBackCornerGameX + pCollisionMap->tCoords.nSizeGameX) {
-      pBoundingBox[0].nRight = pCollisionMap->tCoords.nBackCornerGameX + pCollisionMap->tCoords.nSizeGameX - 1;
-      pBoundingBox[nBoxes].nLeft = pBoundingBox[0].nRight + 1;
-      pBoundingBox[nBoxes].nRight = pBoundingBoxes->nRight;
-      pBoundingBox[nBoxes].nBottom = pBoundingBox[0].nBottom;
-      pBoundingBox[nBoxes].nTop = pBoundingBox[0].nTop;
+    if (pBoundingBoxes->right >= pCollisionMap->tCoords.nBackCornerGameX + pCollisionMap->tCoords.nSizeGameX) {
+      pBoundingBox[0].right = pCollisionMap->tCoords.nBackCornerGameX + pCollisionMap->tCoords.nSizeGameX - 1;
+      pBoundingBox[nBoxes].left = pBoundingBox[0].right + 1;
+      pBoundingBox[nBoxes].right = pBoundingBoxes->right;
+      pBoundingBox[nBoxes].top = pBoundingBox[0].top;
+      pBoundingBox[nBoxes].bottom = pBoundingBox[0].bottom;
       nBoxes++;
     }
 
-    if (pBoundingBoxes->nTop >= pCollisionMap->tCoords.nBackCornerGameY + pCollisionMap->tCoords.nSizeGameY) {
-      pBoundingBox[0].nTop = pCollisionMap->tCoords.nBackCornerGameY + pCollisionMap->tCoords.nSizeGameY - 1;
-      pBoundingBox[nBoxes].nLeft = pBoundingBox[0].nLeft;
-      pBoundingBox[nBoxes].nRight = pBoundingBox[0].nRight;
-      pBoundingBox[nBoxes].nBottom = pBoundingBox[0].nTop + 1;
-      pBoundingBox[nBoxes].nTop = pBoundingBoxes->nTop;
+    if (pBoundingBoxes->bottom >= pCollisionMap->tCoords.nBackCornerGameY + pCollisionMap->tCoords.nSizeGameY) {
+      pBoundingBox[0].bottom = pCollisionMap->tCoords.nBackCornerGameY + pCollisionMap->tCoords.nSizeGameY - 1;
+      pBoundingBox[nBoxes].left = pBoundingBox[0].left;
+      pBoundingBox[nBoxes].right = pBoundingBox[0].right;
+      pBoundingBox[nBoxes].top = pBoundingBox[0].bottom + 1;
+      pBoundingBox[nBoxes].bottom = pBoundingBoxes->bottom;
       nBoxes++;
     }
 
@@ -450,8 +450,8 @@ static int32_t __stdcall sBoundnigBoxAdaptBoundingBoxToGrid(ROOM * pRoom, D2Boun
 int16_t __fastcall CheckCollisionBoundingBox(ROOM * pRoom, D2BoundingBoxStrc * pBoundingBox, int32_t eCollisionFlag) {
     D2BoundingBoxStrc* pSplitBox;
     int nBboxRemaining;
-    D2BoundingBoxStrc aBboxSplit[3];
-    ROOM* pBetterRoom = DungeonFindRoomGame(pRoom, pBoundingBox->nLeft, pBoundingBox->nBottom);
+    D2BoundingBoxStrc aBboxSplit[COL_NUM_ROOM_RECTS];
+    ROOM* pBetterRoom = DungeonFindRoomGame(pRoom, pBoundingBox->left, pBoundingBox->top);
     if (!pBetterRoom) {
       return 0x27;
     }
@@ -461,16 +461,16 @@ int16_t __fastcall CheckCollisionBoundingBox(ROOM * pRoom, D2BoundingBoxStrc * p
       return 0x27;
     }
 
-    int32_t nBboxCount = sBoundnigBoxAdaptBoundingBoxToGrid(pBetterRoom, aBboxSplit, pBoundingBox);
-    if (nBboxCount <= 0) {
+    int32_t nNumRoomRects = sBoundnigBoxAdaptBoundingBoxToGrid(pBetterRoom, aBboxSplit, pBoundingBox);
+    if (nNumRoomRects <= 0) {
       return 0x27;
     }
 
     short int eCollisionAccum = sCheckCollisionBoundingBox(pCollisionGrid, aBboxSplit, (eCollisionFlags)eCollisionFlag);
-    if (nBboxCount > 1) {
+    if (nNumRoomRects > 1) {
       uint16_t eCollisionResult;
       pSplitBox = &aBboxSplit[1];
-      nBboxRemaining = nBboxCount - 1;
+      nBboxRemaining = nNumRoomRects - 1;
       do {
         eCollisionResult = CheckCollisionBoundingBox(pBetterRoom, pSplitBox, eCollisionFlag);
         eCollisionAccum |= eCollisionResult;
@@ -486,8 +486,8 @@ int16_t __fastcall CheckCollisionBoundingBox(ROOM * pRoom, D2BoundingBoxStrc * p
 // The stack locals at -0x38 and -0x28 are ONE D2BoundingBoxStrc[3], the same frame group as CheckCollisionBoundingBox (0064ceb0). sBoundnigBoxAdaptBoundingBoxToGrid writes up to 3 sub-boxes through the pointer it is handed; naming them separately lets a write land on an unrelated local.
 // 1.14d mac: 00138e08
 int32_t __fastcall CheckCollisionBlockPlayerBoundingBox(ROOM * pRoom, D2BoundingBoxStrc * pBoundingBox, int32_t eCollisionFlag) {
-    D2BoundingBoxStrc aBboxSplit[3];
-    ROOM* pBetterRoom = DungeonFindRoomGame(pRoom, pBoundingBox->nLeft, pBoundingBox->nBottom);
+    D2BoundingBoxStrc aBboxSplit[COL_NUM_ROOM_RECTS];
+    ROOM* pBetterRoom = DungeonFindRoomGame(pRoom, pBoundingBox->left, pBoundingBox->top);
     if (!pBetterRoom) {
       return 1;
     }
@@ -497,8 +497,8 @@ int32_t __fastcall CheckCollisionBlockPlayerBoundingBox(ROOM * pRoom, D2Bounding
       return 1;
     }
 
-    int32_t nBboxCount = sBoundnigBoxAdaptBoundingBoxToGrid(pBetterRoom, aBboxSplit, pBoundingBox);
-    if (nBboxCount <= 0) {
+    int32_t nNumRoomRects = sBoundnigBoxAdaptBoundingBoxToGrid(pBetterRoom, aBboxSplit, pBoundingBox);
+    if (nNumRoomRects <= 0) {
       return 1;
     }
 
@@ -507,7 +507,7 @@ int32_t __fastcall CheckCollisionBlockPlayerBoundingBox(ROOM * pRoom, D2Bounding
       return 1;
     }
 
-    for (int nBboxIndex = 1; nBboxIndex < nBboxCount; nBboxIndex++) {
+    for (int nBboxIndex = 1; nBboxIndex < nNumRoomRects; nBboxIndex++) {
       if (CheckCollisionBlockPlayerBoundingBox(pBetterRoom, &aBboxSplit[nBboxIndex], eCollisionFlag)) {
         return 1;
       }
@@ -518,9 +518,9 @@ int32_t __fastcall CheckCollisionBlockPlayerBoundingBox(ROOM * pRoom, D2Bounding
 
 // 1.14d mac: 00137485
 void __fastcall RemoveCollisionBoundingBox(ROOM * pRoom, D2BoundingBoxStrc * pBoundingBox, int32_t eCollisionFlag) {
-    D2BoundingBoxStrc aBboxSplit[3];
+    D2BoundingBoxStrc aBboxSplit[COL_NUM_ROOM_RECTS];
     D2RoomCollisionGridStrc* pCollisionMap;
-    ROOM* pNewRoom = DungeonFindRoomGame(pRoom, pBoundingBox->nLeft, pBoundingBox->nBottom);
+    ROOM* pNewRoom = DungeonFindRoomGame(pRoom, pBoundingBox->left, pBoundingBox->top);
     if (!pNewRoom) {
       return;
     }
@@ -530,21 +530,21 @@ void __fastcall RemoveCollisionBoundingBox(ROOM * pRoom, D2BoundingBoxStrc * pBo
       return;
     }
 
-    int nBboxCount = sBoundnigBoxAdaptBoundingBoxToGrid(pNewRoom, aBboxSplit, pBoundingBox);
-    if (nBboxCount <= 0) {
+    int nNumRoomRects = sBoundnigBoxAdaptBoundingBoxToGrid(pNewRoom, aBboxSplit, pBoundingBox);
+    if (nNumRoomRects <= 0) {
       return;
     }
 
     sRemoveCollisionBoundingBox(pCollisionGrid, aBboxSplit, eCollisionFlag);
-    for (int i = 1; i < nBboxCount; i++) {
+    for (int i = 1; i < nNumRoomRects; i++) {
       RemoveCollisionBoundingBox(pNewRoom, &aBboxSplit[i], eCollisionFlag);
     }
 }
 
 // 1.14d mac: 00137686
 void __fastcall AddCollisionBoundingBox(ROOM * pRoom, D2BoundingBoxStrc * pBoundingBox, int32_t eCollisionFlag) {
-    D2BoundingBoxStrc aBboxSplit[3];
-    ROOM* pBetterRoom = DungeonFindRoomGame(pRoom, pBoundingBox->nLeft, pBoundingBox->nBottom);
+    D2BoundingBoxStrc aBboxSplit[COL_NUM_ROOM_RECTS];
+    ROOM* pBetterRoom = DungeonFindRoomGame(pRoom, pBoundingBox->left, pBoundingBox->top);
     if (!pBetterRoom) {
       return;
     }
@@ -554,23 +554,23 @@ void __fastcall AddCollisionBoundingBox(ROOM * pRoom, D2BoundingBoxStrc * pBound
       return;
     }
 
-    int32_t nBboxCount = sBoundnigBoxAdaptBoundingBoxToGrid(pBetterRoom, aBboxSplit, pBoundingBox);
-    if (nBboxCount <= 0) {
+    int32_t nNumRoomRects = sBoundnigBoxAdaptBoundingBoxToGrid(pBetterRoom, aBboxSplit, pBoundingBox);
+    if (nNumRoomRects <= 0) {
       return;
     }
 
     sAddCollisionBoundingBox(pCollisionGrid, aBboxSplit, eCollisionFlag);
-    for (int i = 1; i < nBboxCount; i++) {
+    for (int i = 1; i < nNumRoomRects; i++) {
       AddCollisionBoundingBox(pBetterRoom, &aBboxSplit[i], eCollisionFlag);
     }
 }
 
 // No call site in 1.14d: every box built around a centre (the 3x3 ones and the vector ones) expands it, and this out-of-line copy stays.
 static inline D2BoundingBoxStrc * __fastcall BoundingBox(D2BoundingBoxStrc * pBox, int32_t nX, int32_t nY, uint32_t nVectorX, uint32_t nVectorY) {
-    pBox->nLeft = nX - (nVectorX >> 1);
-    pBox->nRight = pBox->nLeft + nVectorX - 1;
-    pBox->nBottom = nY - (nVectorY >> 1);
-    pBox->nTop = pBox->nBottom + nVectorY - 1;
+    pBox->left = nX - (nVectorX >> 1);
+    pBox->right = pBox->left + nVectorX - 1;
+    pBox->top = nY - (nVectorY >> 1);
+    pBox->bottom = pBox->top + nVectorY - 1;
     return pBox;
 }
 

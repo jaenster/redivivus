@@ -1406,11 +1406,11 @@ void __fastcall SyncPathFromServer(::UNIT * pUnit) {
     if (pSrcPath->nPathLength) {
       memcpy(pDstPath->PathPoints, pSrcPath->PathPoints, pSrcPath->nPathLength * sizeof(pDstPath->PathPoints[0]));
     }
-    if (pSrcPath->nSaveCoordsSize) {
-      memcpy(pDstPath->SaveCoords, pSrcPath->SaveCoords, pSrcPath->nSaveCoordsSize * sizeof(pDstPath->SaveCoords[0]));
+    if (pSrcPath->nSteps) {
+      memcpy(pDstPath->SaveCoords, pSrcPath->SaveCoords, pSrcPath->nSteps * sizeof(pDstPath->SaveCoords[0]));
     }
 
-    pDstPath->nSaveCoordsSize = pSrcPath->nSaveCoordsSize;
+    pDstPath->nSteps = pSrcPath->nSteps;
     if (pSrcPath->eType != 8 && pSrcPath->eType != 0xb) {
       pDstPath->eType = pSrcPath->eType;
     }

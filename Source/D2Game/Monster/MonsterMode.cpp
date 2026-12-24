@@ -506,7 +506,7 @@ void __stdcall ItemDecideDrops(::SGAMEDATA * pGame, ::UNIT * pUnit, BOOL bIsItem
           }
         }
 
-        ITEMS::Items::Drop::RollItemAndGetTreasureClass(pGame, pUnit, pUnitKill->pTargetUnit, nTreasureClass, QUALITY_INVALID, nVictimLevel, bIsItemFindDrop, nullptr, nullptr, 0);
+        ITEMS::Items::Drop::RollItemAndGetTreasureClass(pGame, pUnit, pUnitKill->pTargetUnit, nTreasureClass, ITEMMODTYPE_ANY, nVictimLevel, bIsItemFindDrop, nullptr, nullptr, 0);
         return;
       }
     }

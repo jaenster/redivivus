@@ -479,7 +479,7 @@ TEST_CASE("quests: framework preset loads, monster creation hooks, council hooks
     // ignored.
     D2PathPosStrc aPositions[1] = {{0, pWorld->nX, pWorld->nY}};
     D2MapAIStrc tMap;
-    tMap.nSize = 1;
+    tMap.nNodes = 1;
     tMap.pPosition = aPositions;
     D2QuestDataA5Q1Strc * pA5Q1 = Quest(pGame, QUESTINT_SiegeOnHaggorath)->pQuestSpecificData.pA5Q1;
     D2QuestDataA5Q3Strc * pA5Q3 = Quest(pGame, QUESTINT_PrisonOfIce)->pQuestSpecificData.pA5Q3;
@@ -499,7 +499,7 @@ TEST_CASE("quests: framework preset loads, monster creation hooks, council hooks
         Q::DispatchPresetObjectLoad(pGame, pShenkMark, &tMap);
         REQUIRE(pA5Q1->pPresetDrlgFile != nullptr);
         CHECK(pA5Q1->pPresetDrlgFile != &tMap);
-        CHECK(pA5Q1->pPresetDrlgFile->nSize == 1);
+        CHECK(pA5Q1->pPresetDrlgFile->nNodes == 1);
         CHECK(pA5Q1->pPresetDrlgFile->pPosition[0].nXpos == pWorld->nX);
         // Shenk alive and the map not yet taken: it moves to his AI, bDrlgMapTaken set.
         UNIT * pShenk = MonsterNearWorld(pWorld, 0, -3);

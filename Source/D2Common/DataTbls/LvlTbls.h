@@ -36,7 +36,7 @@ struct D2AutoMapLvlTbls {
     /* 0x0A */ uint8_t nEndSequence;
     /* 0x0B */ uint8_t pad0x0B;
     /* 0x0C */ int nCellNo[4];
-    /* 0x1C */ int nSize;
+    /* 0x1C */ int nCelNum;
 };
 
 #endif // D2_DEFINED_D2AutoMapLvlTbls
@@ -252,7 +252,7 @@ extern struct D2LvlTypesTxt * sgptDrlgLevelTypeDefs;
 namespace D2Common::DATATBLS::LvlTbls {
 
 // Function declarations
-struct D2LevelsTxt * __stdcall LevelsGetLine(eD2LevelId eLevel);
+struct D2LevelsTxt * __stdcall LevelsGetLine(eD2LevelId eLevelID);
 uint8_t __stdcall LevelCanHaveRain(eD2LevelId eLevel);
 uint8_t __stdcall GetNoPer(uint32_t nLevelId);
 uint8_t __stdcall LevelCanHaveMud(eD2LevelId eLevel);

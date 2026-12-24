@@ -585,7 +585,7 @@ void __fastcall QuestFxBloodRavenDeath(::SGAMEDATA * pGame, struct UNIT * pUnit)
 void __fastcall MephistoSpawnDeathMissile(::SGAMEDATA * pGame, struct UNIT * pUnit);
 void __fastcall QuestFxAndarielDeath(::SGAMEDATA * pGame, struct UNIT * pUnit);
 void __fastcall QuestFxRadamentDeath(::SGAMEDATA * pGame, struct UNIT * pUnit);
-// Finds object 0x182 (Uber Tristram pentagram) in neighboring rooms and fires a MISSILE_ORBMIST at it. Sets the missile's target X to the object's GUID and clears the room's portal flag. If missile creation fails and the object is in Death mode, schedules an object respawn event.
+// Finds object 0x182 (the stairs) in neighboring rooms and fires a MISSILE_ORBMIST at it. Sets the missile's target X to the object's GUID and clears the room's portal flag. If missile creation fails and the object is in Death mode, schedules an object respawn event.
 void __fastcall BossLaunchOrbAtObject(::SGAMEDATA * pGame, struct UNIT * pUnit);
 void __fastcall QuestFxIzualDeath(::SGAMEDATA * pGame, struct UNIT * pUnit);
 void __fastcall QuestFxShenkDeath(::SGAMEDATA * pGame, struct UNIT * pUnit);

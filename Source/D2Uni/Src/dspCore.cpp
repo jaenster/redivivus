@@ -47,13 +47,13 @@ static const int gaDSpBufferHeights[2] = {480, 600};     // 103f5654
 struct D2DSpFillTargetStrc {
     /* 0x00 */ Ptr pBase;
     /* 0x04 */ int32_t nUnused;
-    /* 0x08 */ int16_t nWidth;
+    /* 0x08 */ int16_t width;
     /* 0x0A */ int16_t nHeight;
     /* 0x0C */ int16_t nBytesPerPixel;
     /* 0x0E */ int16_t nRowBytes;
 };
 
-static void sDSpFillPixMap(D2DSpFillTargetStrc * pTarget, BYTE nValue, int nStartRow, uint32_t nRows, Boolean bInterlaced);
+static void sDSpFillPixMap(D2DSpFillTargetStrc * inSurface, BYTE nValue, int nStartRow, uint32_t nRows, Boolean bInterlaced);
 BOOL DSpSuspendContext();
 BOOL DSpResumeContext();
 static BOOL DSpActivateSurface(int nResolution, int nDepth);
@@ -64,7 +64,7 @@ static inline void DSpClearScreen() {
     PixMapHandle hPixMap = (*ghUniDevice)->gdPMap;
     D2DSpFillTargetStrc tTarget;
     tTarget.pBase = GetPixBaseAddr(hPixMap);
-    tTarget.nWidth = (*hPixMap)->bounds.right - (*hPixMap)->bounds.left;
+    tTarget.width = (*hPixMap)->bounds.right - (*hPixMap)->bounds.left;
     tTarget.nHeight = (*hPixMap)->bounds.bottom - (*hPixMap)->bounds.top;
     tTarget.nBytesPerPixel = (*hPixMap)->pixelSize >> 3;
     tTarget.nRowBytes = (*hPixMap)->rowBytes & 0x3FFF;
@@ -124,16 +124,16 @@ static inline OSStatus DSpSwapContext(int nResolution, int nDepth) {
 // Fills rows of a PixMap with one byte value, 32 bits at a time (the binary unrolls to 64-byte
 // and 8-byte stores after aligning to 8). nRows 0 means to the bottom; bInterlaced fills every
 // other row starting on an even one.
-static void sDSpFillPixMap(D2DSpFillTargetStrc * pTarget, BYTE nValue, int nStartRow, uint32_t nRows, Boolean bInterlaced) {
+static void sDSpFillPixMap(D2DSpFillTargetStrc * inSurface, BYTE nValue, int nStartRow, uint32_t nRows, Boolean bInterlaced) {
     if (bInterlaced && (nStartRow & 1)) {
         nStartRow++;
     }
 
-    int nStride = pTarget->nRowBytes;
-    int nWords = (pTarget->nWidth * pTarget->nBytesPerPixel) / 4;
-    BYTE * pRow = (BYTE *)pTarget->pBase + nStartRow * pTarget->nRowBytes;
+    int nStride = inSurface->nRowBytes;
+    int nWords = (inSurface->width * inSurface->nBytesPerPixel) / 4;
+    BYTE * pRow = (BYTE *)inSurface->pBase + nStartRow * inSurface->nRowBytes;
     if (nRows == 0) {
-        nRows = pTarget->nHeight - nStartRow;
+        nRows = inSurface->nHeight - nStartRow;
     }
     if (bInterlaced) {
         nStride *= 2;

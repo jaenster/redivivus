@@ -273,9 +273,9 @@ uint32_t __fastcall GetSoundLoopFlag(int32_t nSoundId) {
     return pRow->Loop;
 }
 
-D2SoundEnvironTxt * __fastcall GetSoundEnvironLine(int32_t nSoundEnviron) {
-    if (sgptSoundEnvironTable && nSoundEnviron >= 0 && nSoundEnviron < nTxtSoundEnvironSize) {
-      return sgptSoundEnvironTable + nSoundEnviron;
+D2SoundEnvironTxt * __fastcall GetSoundEnvironLine(int32_t eSoundEnviron) {
+    if (sgptSoundEnvironTable && eSoundEnviron >= 0 && eSoundEnviron < nTxtSoundEnvironSize) {
+      return sgptSoundEnvironTable + eSoundEnviron;
     }
 
     return nullptr;

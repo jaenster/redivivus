@@ -38,13 +38,6 @@ struct D2TimerTypeMethodsExStrc {
 };
 #endif // D2_DEFINED_D2TimerTypeMethodsExStrc
 
-#ifndef D2_DEFINED_D2TimerTypeMethodsStrc
-#define D2_DEFINED_D2TimerTypeMethodsStrc
-struct D2TimerTypeMethodsStrc {
-    /* 0x00 */ fpTimerFunction fpFunctionByType[15];
-};
-#endif // D2_DEFINED_D2TimerTypeMethodsStrc
-
 #ifndef D2_DEFINED_D2ShrinesTableEntryStrc
 #define D2_DEFINED_D2ShrinesTableEntryStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2ShrinesTableEntryStrc {
@@ -65,13 +58,13 @@ namespace D2Game::GAME::Clients {
 extern int gQServerClientTablesInitialized;
 } // namespace D2Game::GAME::Clients
 namespace D2Game::GAME::Event::Dispatch {
-extern D2TimerTypeMethodsStrc pTimerMethods;
+extern fpTimerFunction scpfnEventFunctions[15];
 } // namespace D2Game::GAME::Event::Dispatch
 namespace D2Game::GAME::Event::Dispatch::Monster {
 extern D2TimerTypeMethodsExStrc pTimerMethods;
 } // namespace D2Game::GAME::Event::Dispatch::Monster
 namespace D2Game::GAME::Event::Dispatch::Object {
-extern D2TimerTypeMethodsStrc pTimerMethods;
+extern fpTimerFunction scpfnEventFunctions[15];
 } // namespace D2Game::GAME::Event::Dispatch::Object
 namespace D2Game::GAME::Event::Dispatch::Player {
 extern D2TimerTypeMethodsExStrc pTimerMethods;

@@ -230,7 +230,7 @@ static void OGL_DecodeGroundTileBlocks(D2TileLibraryEntryStrc * pTile, BYTE * pD
 // If the block has no texture yet, decodes its run-length data into a 32x32 scratch buffer, uploads it through the texture manager and sets the texture filter. Then marks its texture entry as recently used.
 // Described from the Mac body (no Windows twin).
 // 1.14d mac: 002df201
-void OGL_BindWallBlockTexture(D2GroundSubTileStrc * pBlock) {
+void OGL_BindWallBlockTexture(D2GroundSubTileStrc * pTileComp) {
     char nRunLeft;
     void* pErrorAddr;
     int nRows;
@@ -242,17 +242,17 @@ void OGL_BindWallBlockTexture(D2GroundSubTileStrc * pBlock) {
     uint8_t* pRunStart;
     uint8_t* pRun;
     uint32_t nPacked;
-    short int nTextureId = pBlock->sCacheIndex;
-    if (nTextureId < 0) {
+    short int nTextureId = pTileComp->sCacheIndex;
+    if (nTextureId < INVALID_HARDWARE_ADDRESS) {
       pErrorAddr = Fog::Src::ErrorManager::GetInstructionPointer();
       fp_fatal("Unrecoverable internal error %08x line %d", pErrorAddr, 0x1bc);
-      nTextureId = pBlock->sCacheIndex;
+      nTextureId = pTileComp->sCacheIndex;
     }
 
     uint8_t* pRowDst = (uint8_t*)gpWallBlockBuffer;
     if (!nTextureId) {
       uint8_t nCount;
-      pRunStart = pBlock->ptData;
+      pRunStart = pTileComp->ptData;
       Storm::Source::SMem::SMemZero((void*)gpWallBlockBuffer, 0x400);
       nRows = 0x20;
       do {
@@ -290,9 +290,9 @@ void OGL_BindWallBlockTexture(D2GroundSubTileStrc * pBlock) {
         pRunStart = pSrc;
       } while (nRows);
 
-      gpTextures->vptr->CreateTexture(gpTextures, (void*)gpWallBlockBuffer, 0x20, 0x20, 2, pBlock, 0, 0);
+      gpTextures->vptr->CreateTexture(gpTextures, (void*)gpWallBlockBuffer, 0x20, 0x20, 2, pTileComp, 0, 0);
       OGL_SetTextureFilter(1);
-      nTextureId = pBlock->sCacheIndex;
+      nTextureId = pTileComp->sCacheIndex;
     }
 
     CD2Textures::CD2TEXTURES_TouchEntry(gpTextures, (int)nTextureId);
@@ -314,10 +314,10 @@ void __fastcall OGL_ReleaseTileTextures(D2TileLibraryEntryStrc * pTile) {
 
     int nSubTile = 0;
     do {
-      int nTextureId;
-      nTextureId = (int)pTile->ptCompArray[nSubTile].sCacheIndex;
-      if (0 < nTextureId) {
-        CD2Textures::CD2TEXTURES_ReleaseById(gpTextures, nTextureId);
+      int sIndex;
+      sIndex = (int)pTile->ptCompArray[nSubTile].sCacheIndex;
+      if (0 < sIndex) {
+        CD2Textures::CD2TEXTURES_ReleaseById(gpTextures, sIndex);
         nSubTiles = pTile->nCompCount;
       }
 

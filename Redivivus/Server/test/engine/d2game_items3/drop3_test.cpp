@@ -203,7 +203,7 @@ TEST_CASE("d2game items3: a classic game makes version-0 items and refuses expan
 
     // A classic weapon: version 0 and one of the qualities RollItemQuality can give.
     for (int nSeed = 0; nSeed < 8; nSeed++) {
-        UNIT * pAxe = Make("hax", QUALITY_INVALID, nSeed);
+        UNIT * pAxe = Make("hax", ITEMMODTYPE_ANY, nSeed);
         REQUIRE(pAxe != nullptr);
         CHECK(CItems::GetItemDataItemVersion(pAxe) == 0);
         const int nQuality = CItems::ITEMSDataGetModType(pAxe);

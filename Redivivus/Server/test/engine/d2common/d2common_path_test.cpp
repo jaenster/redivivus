@@ -502,13 +502,13 @@ TEST_CASE("d2common: the init coords are the path's saved coords under flag 0x20
     DynPath::SetPathType(p, 0);   // 0x21900 includes 0x20000
     p->SaveCoords[0] = D2PathPointStrc(7, 8);
     p->SaveCoords[1] = D2PathPointStrc(70, 80);
-    p->nSaveCoordsSize = 2;
+    p->nSteps = 2;
     D2PathPointStrc * pCoords = nullptr;
     CHECK(DynPath::GetInitCoords(p, &pCoords) == 2);
     CHECK(pCoords == p->SaveCoords);
     CHECK(DynPath::GetLastInitCoordX(p) == 70);
     CHECK(DynPath::GetLastInitCoordY(p) == 80);
-    p->nSaveCoordsSize = 0;
+    p->nSteps = 0;
     CHECK(DynPath::GetLastInitCoordX(p) == 0);
     CHECK(DynPath::GetLastInitCoordY(p) == 0);
 }

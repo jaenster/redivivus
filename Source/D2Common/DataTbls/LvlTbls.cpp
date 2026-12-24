@@ -317,9 +317,9 @@ void __fastcall AllocTxtLevels(D2PoolManagerStrc * pMemory) {
 }
 
 // 1.14d mac: 0014502d
-D2LevelsTxt * __stdcall LevelsGetLine(eD2LevelId eLevel) {
-    if ((int)eLevel > 0 && (int)eLevel < ITEMS::Items::sgptDataTable->nTxtLevelsSize) {
-      return ITEMS::Items::sgptDataTable->pTxtLevels + eLevel;
+D2LevelsTxt * __stdcall LevelsGetLine(eD2LevelId eLevelID) {
+    if ((int)eLevelID > 0 && (int)eLevelID < ITEMS::Items::sgptDataTable->nTxtLevelsSize) {
+      return ITEMS::Items::sgptDataTable->pTxtLevels + eLevelID;
     }
 
     return nullptr;
@@ -1705,7 +1705,7 @@ void __fastcall AllocTxtAutomap(D2PoolManagerStrc * pMemory) {
     // Static local variables (originally global data)
     static int nTxtAutoMapSize; D2_STATIC_GUARD_BSS(nTxtAutoMapSize, "D2Common::DATATBLS::LvlTbls::AllocTxtAutomap::nTxtAutoMapSize");
 
-    D2AutoMapLvlTbls* pAutoMapLvlTbls_lcl = nullptr;
+    D2AutoMapLvlTbls* pSubs = nullptr;
     int nTxtAutomapSize;
     Seed::InitDefault(psDataTableSeed);
     Seed::InitSeedParam666(psDataTableSeed, 0);
@@ -1722,11 +1722,11 @@ void __fastcall AllocTxtAutomap(D2PoolManagerStrc * pMemory) {
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
     D2AutomapTxt* pTxtAutomap = (D2AutomapTxt*)DataTbls::CompileTxt(pMemory, "automap", automap, &nTxtAutomapSize, 0x2c);
-    pAutoMapLvlTbls_lcl = (D2AutoMapLvlTbls*)D2_ALLOC_POOL_AT(nullptr, nTxtAutomapSize * sizeof(D2AutoMapLvlTbls), ".\\DATATBLS\\LvlTbls.cpp", 0x4f7);
-    memset(pAutoMapLvlTbls_lcl, 0, nTxtAutomapSize * sizeof(D2AutoMapLvlTbls));
+    pSubs = (D2AutoMapLvlTbls*)D2_ALLOC_POOL_AT(nullptr, nTxtAutomapSize * sizeof(D2AutoMapLvlTbls), ".\\DATATBLS\\LvlTbls.cpp", 0x4f7);
+    memset(pSubs, 0, nTxtAutomapSize * sizeof(D2AutoMapLvlTbls));
     for (int nTxtRow = 0; nTxtRow < nTxtAutomapSize; nTxtRow++) {
       D2AutomapTxt* pTxtRow = &pTxtAutomap[nTxtRow];
-      D2AutoMapLvlTbls* pLvlRow = &pAutoMapLvlTbls_lcl[nTxtRow];
+      D2AutoMapLvlTbls* pLvlRow = &pSubs[nTxtRow];
       pLvlRow->nLevelType = sGetAutomapLevelId(pTxtRow->LevelName);
       pLvlRow->nOrientation = sGetAutomapTileId(pTxtRow->TileName);
       pLvlRow->nStyle = pTxtRow->Style;
@@ -1736,23 +1736,23 @@ void __fastcall AllocTxtAutomap(D2PoolManagerStrc * pMemory) {
       pLvlRow->nCellNo[1] = pTxtRow->Cell[1];
       pLvlRow->nCellNo[2] = pTxtRow->Cell[2];
       pLvlRow->nCellNo[3] = pTxtRow->Cell[3];
-      pLvlRow->nSize = 0;
+      pLvlRow->nCelNum = 0;
       for (int nCel = 0; nCel < (int)_countof(pLvlRow->nCellNo); nCel++) {
         if (pLvlRow->nCellNo[nCel] == -1) {
           break;
         }
 
-        pLvlRow->nSize++;
+        pLvlRow->nCelNum++;
       }
 
-      if (!pLvlRow->nSize) {
+      if (!pLvlRow->nCelNum) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), (int32_t)0x50d);
         exit(-1);
       }
     }
 
     DataTbls::UnloadBin(pTxtAutomap);
-    pAutoMapLvlTbls = pAutoMapLvlTbls_lcl;
+    pAutoMapLvlTbls = pSubs;
     nTxtAutoMapSize = nTxtAutomapSize;
     for (int nType = 0; nType < (int)_countof(gpaAutoMapRelated); nType++) {
       gpaAutoMapRelated[nType].nIndex = -1;
@@ -1761,9 +1761,9 @@ void __fastcall AllocTxtAutomap(D2PoolManagerStrc * pMemory) {
 
     int nAutoMapRow = 0;
     while (nAutoMapRow < nTxtAutomapSize) {
-      int nLevelType = pAutoMapLvlTbls_lcl[nAutoMapRow].nLevelType;
+      int nLevelType = pSubs[nAutoMapRow].nLevelType;
       gpaAutoMapRelated[nLevelType].nIndex = nAutoMapRow;
-      while (nAutoMapRow + 1 < nTxtAutomapSize && nLevelType == pAutoMapLvlTbls_lcl[nAutoMapRow + 1].nLevelType) {
+      while (nAutoMapRow + 1 < nTxtAutomapSize && nLevelType == pSubs[nAutoMapRow + 1].nLevelType) {
         nAutoMapRow++;
       }
 
@@ -1800,7 +1800,7 @@ int32_t __fastcall GetRandomCellNo(int32_t nLevelType, int32_t nOrientation, int
         && (pAutoMapLvlTbls[i].nStyle == 0xff || pAutoMapLvlTbls[i].nStyle == nIndex)
         && (pAutoMapLvlTbls[i].nStartSequence == 0xff || (pAutoMapLvlTbls[i].nStartSequence <= nSubIndex && pAutoMapLvlTbls[i].nEndSequence >= nSubIndex))) {
         D2AutoMapLvlTbls* pEntries = pAutoMapLvlTbls;
-        return pEntries[i].nCellNo[Seed::RandomRandomNumberSelector(psDataTableSeed, pAutoMapLvlTbls[i].nSize)];
+        return pEntries[i].nCellNo[Seed::RandomRandomNumberSelector(psDataTableSeed, pAutoMapLvlTbls[i].nCelNum)];
       }
     }
 
