@@ -563,7 +563,8 @@ void TestTone(DS* pDS) {
     // The cursor against a monotonic clock: a sleep on a loaded machine (a shared CI runner)
     // overruns, so the audio played is compared with the time that actually went by. An
     // interval longer than half the buffer can hide a whole wrap, so it is left out of both
-    // sums rather than counted short.
+    // sums rather than counted short. A cursor that went back did wrap, however long the
+    // interval was, so the wraps are counted in every interval.
     DWORD dwLast = PlayCursor(pTone);
     double fLast = NowSeconds();
     double fStart = fLast;
@@ -577,8 +578,8 @@ void TestTone(DS* pDS) {
         Check(dwNow < nFrames * 2, "cursor inside the buffer", dwNow, nFrames * 2);
         Check(dwNow % 2 == 0, "cursor on a frame", dwNow, 0);
         DWORD dwStep = dwNow < dwLast ? nFrames * 2 - dwLast + dwNow : dwNow - dwLast;
+        nWraps += dwNow < dwLast;
         if (fNow - fLast < 0.125) {
-            nWraps += dwNow < dwLast;
             dwAdvanced += dwStep;
             fMeasured += fNow - fLast;
         }
