@@ -1941,11 +1941,11 @@ void __fastcall PlrModesOnModeComplete(::SGAMEDATA * pGame, ::UNIT * pUnit, int3
     return;
 }
 
-// Per-tick dispatcher for the player's current animation mode. Reads pUnit->eAnimMode, looks up the corresponding callback in gaPlayerModeCallbacks[], invokes it with (nEventKey, nEventData), and calls PlrModesOnModeComplete if the callback returns 2 (mode finished).
+// Per-tick dispatcher for the player's current animation mode. Reads pUnit->eAnimMode, looks up the corresponding callback in sgpfnDoMode[], invokes it with (nEventKey, nEventData), and calls PlrModesOnModeComplete if the callback returns 2 (mode finished).
 // 1.14d mac: 001fe314
 void __fastcall PlrModesProcessPlayerMode(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nEventKey, int32_t nEventData) {
     // Static local variables (originally global data)
-    static pfnPlrModeProcess gaPlayerModeCallbacks[20] = {
+    static pfnPlrModeProcess sgpfnDoMode[20] = {
     &D2Game::PLAYER::PlayerModes::PlrModesModeCallbackDeathDead2,
     &D2Game::PLAYER::PlayerModes::PlrModesModeCallbackNeutral,
     &D2Game::PLAYER::PlayerModes::PlrModesModeCallbackWalkRunBlock,
@@ -1966,11 +1966,11 @@ void __fastcall PlrModesProcessPlayerMode(::SGAMEDATA * pGame, ::UNIT * pUnit, i
     &D2Game::PLAYER::PlayerModes::PlrModesModeCallbackDeathDead2,
     &D2Game::PLAYER::PlayerModes::PlrModesModeCallbackAttackSkill,
     &D2Game::PLAYER::PlayerModes::PlrModesModeCallbackWalkRunBlock
-}; D2_STATIC_GUARD(gaPlayerModeCallbacks, "D2Game::PLAYER::PlayerModes::PlrModesProcessPlayerMode::gaPlayerModeCallbacks");
+}; D2_STATIC_GUARD(sgpfnDoMode, "D2Game::PLAYER::PlayerModes::PlrModesProcessPlayerMode::sgpfnDoMode");
 
     int nAnimMode = GetAnimModeInline(pUnit);
-    if (gaPlayerModeCallbacks[GetAnimModeInline(pUnit)]) {
-      if (gaPlayerModeCallbacks[nAnimMode](pGame, pUnit, nEventKey, nEventData) == 2) {
+    if (sgpfnDoMode[GetAnimModeInline(pUnit)]) {
+      if (sgpfnDoMode[nAnimMode](pGame, pUnit, nEventKey, nEventData) == 2) {
         PlrModesOnModeComplete(pGame, pUnit, nEventKey, nEventData);
       }
     }

@@ -129,7 +129,7 @@ static D2UIFlagInitStrc gsUIDialogFlagInit[14] = {
 }; D2_STATIC_GUARD(gsUIDialogFlagInit, "gsUIDialogFlagInit");
 namespace D2Client::UI::Dialog {
 int32_t gnDialogCounter = 0; D2_GLOBAL_GUARD(gnDialogCounter, "D2Client::UI::Dialog::gnDialogCounter");
-static D2DialogStrc * gpDialogActual = 0; D2_STATIC_GUARD(gpDialogActual, "D2Client::UI::Dialog::gpDialogActual");
+static D2DialogStrc * sgpActiveDialog = 0; D2_STATIC_GUARD(sgpActiveDialog, "D2Client::UI::Dialog::sgpActiveDialog");
 static int32_t gnDialogStructAllocCount = 0; D2_STATIC_GUARD(gnDialogStructAllocCount, "D2Client::UI::Dialog::gnDialogStructAllocCount");
 uint32_t gnDialogCounter_b = 0; D2_GLOBAL_GUARD(gnDialogCounter_b, "D2Client::UI::Dialog::gnDialogCounter_b");
 } // namespace D2Client::UI::Dialog
@@ -137,7 +137,7 @@ uint32_t gnDialogCounter_b = 0; D2_GLOBAL_GUARD(gnDialogCounter_b, "D2Client::UI
 namespace D2Client::UI::Dialog {
 
 D2DialogStrc * __stdcall GetActualDialog() {
-    return gpDialogActual;
+    return sgpActiveDialog;
 }
 
 // 1.14d mac: 000a41f4
@@ -214,7 +214,7 @@ static int __stdcall sHandleMouseDownEvent(D2DialogStrc * pDialog, PARAMS * pMsg
 void __stdcall InputDialogClickHandler(PARAMS * pMsg) {
     D2DialogSubStrc* pDialogSubItem;
     int nSubResult;
-    D2DialogStrc* pDialog = gpDialogActual;
+    D2DialogStrc* pDialog = sgpActiveDialog;
     DWORD dwTickCount = GetTickCount();
     if (!(pDialog->nTickcount + 0x50U <= dwTickCount)) {
       return;
@@ -245,7 +245,7 @@ void __stdcall InputDialogMouseUp(PARAMS * pMsg) {
     bool bDrawModeWasActive;
     int32_t nLine;
     fpDialogFunc pfnOnClick;
-    D2DialogStrc* pDialog = gpDialogActual;
+    D2DialogStrc* pDialog = sgpActiveDialog;
     int nMouseX = pMsg->lparam.sMousePos.nMouseX;
     int nMouseY = pMsg->lparam.sMousePos.nMouseY;
     BOOL bMiniPanelFlag = ui::GetUIFlag(UI_MINIPANEL);
@@ -323,8 +323,8 @@ void __stdcall InputDialogMouseDown(PARAMS * pMsg) {
     int32_t nMouseY;
     int32_t nMouseX;
     D2DialogStrc* pDialog;
-    pDialog = gpDialogActual;
-    if (!gpDialogActual) {
+    pDialog = sgpActiveDialog;
+    if (!sgpActiveDialog) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x15b);
       exit(-1);
     }
@@ -409,7 +409,7 @@ static void __stdcall sHandleEscapeKeyEvent(int32_t bInvokeDialogFunc, PARAMS * 
       return;
     }
 
-    D2DialogStrc* t2_c0 = gpDialogActual;
+    D2DialogStrc* t2_c0 = sgpActiveDialog;
     if (!t2_c0) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1c2);
       exit(-1);
@@ -424,8 +424,8 @@ static void __stdcall sHandleEscapeKeyEvent(int32_t bInvokeDialogFunc, PARAMS * 
 
 // 1.14d mac: 000a4266
 void __stdcall InputDialogEscapeKey(PARAMS * pMsg) {
-    D2DialogStrc* pDialogActual = gpDialogActual;
-    if (!gpDialogActual->bEscapeOverChat) {
+    D2DialogStrc* pDialogActual = sgpActiveDialog;
+    if (!sgpActiveDialog->bEscapeOverChat) {
       BOOL bChatBoxFlag;
       bChatBoxFlag = ui::GetUIFlag(UI_CHATBOX);
       if (bChatBoxFlag) {
@@ -442,13 +442,13 @@ void __stdcall InputDialogMouseWheel(PARAMS * pMsg) {
     if (wWheelDelta) {
       int nScrollTicks = wWheelDelta / WHEEL_DELTA;
       if (nScrollTicks) {
-        D2DialogStrc* pDialog = gpDialogActual;
-        if (!gpDialogActual) {
+        D2DialogStrc* pDialog = sgpActiveDialog;
+        if (!sgpActiveDialog) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1f9);
           exit(-1);
         }
 
-        for (D2DialogSubStrc* pDialogSub = gpDialogActual->pDialogSub; pDialogSub; pDialogSub = pDialogSub->pNext) {
+        for (D2DialogSubStrc* pDialogSub = sgpActiveDialog->pDialogSub; pDialogSub; pDialogSub = pDialogSub->pNext) {
           ::UIWidget* self = pDialogSub->pWidget;
           if (self && self->pVtable->OnMouseWheel(self, pMsg) == 1) {
             return;
@@ -470,8 +470,8 @@ void __stdcall InputDialogMouseWheel(PARAMS * pMsg) {
 
 // 1.14d mac: 000a4890
 void __stdcall InputDialogConfirm(PARAMS * pMsg) {
-    D2DialogStrc* pDialog = gpDialogActual;
-    if (gpDialogActual) {
+    D2DialogStrc* pDialog = sgpActiveDialog;
+    if (sgpActiveDialog) {
       DWORD dwTickCount;
       dwTickCount = GetTickCount();
       if (pDialog->nTickcount + 0x50U > dwTickCount) {
@@ -485,7 +485,7 @@ void __stdcall InputDialogConfirm(PARAMS * pMsg) {
     pMsg->useresult = 1;
     pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
-    D2DialogStrc* t2_c0 = gpDialogActual;
+    D2DialogStrc* t2_c0 = sgpActiveDialog;
     if (!t2_c0) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1c2);
       exit(-1);
@@ -504,13 +504,13 @@ void __stdcall InputDialogNavigateUp(PARAMS * pMsg) {
     pMsg->useresult = 1;
     pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
-    D2DialogStrc* pDialog = gpDialogActual;
-    if (!gpDialogActual) {
+    D2DialogStrc* pDialog = sgpActiveDialog;
+    if (!sgpActiveDialog) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x235);
       exit(-1);
     }
 
-    D2DialogSubStrc* pDialogSub = gpDialogActual->pDialogSub;
+    D2DialogSubStrc* pDialogSub = sgpActiveDialog->pDialogSub;
     while (true) {
       ::UIWidget* self;
       if (!pDialogSub) {
@@ -536,13 +536,13 @@ void __stdcall InputDialogNavigateDown(PARAMS * pMsg) {
     pMsg->useresult = 1;
     pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
-    D2DialogStrc* pDialog = gpDialogActual;
-    if (!gpDialogActual) {
+    D2DialogStrc* pDialog = sgpActiveDialog;
+    if (!sgpActiveDialog) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x255);
       exit(-1);
     }
 
-    D2DialogSubStrc* pDialogSub = gpDialogActual->pDialogSub;
+    D2DialogSubStrc* pDialogSub = sgpActiveDialog->pDialogSub;
     while (true) {
       ::UIWidget* self;
       if (!pDialogSub) {
@@ -568,13 +568,13 @@ void __stdcall InputDialogPageUp(PARAMS * pMsg) {
     pMsg->useresult = 1;
     pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
-    D2DialogStrc* pDialog = gpDialogActual;
-    if (!gpDialogActual) {
+    D2DialogStrc* pDialog = sgpActiveDialog;
+    if (!sgpActiveDialog) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x272);
       exit(-1);
     }
 
-    D2DialogSubStrc* pDialogSub = gpDialogActual->pDialogSub;
+    D2DialogSubStrc* pDialogSub = sgpActiveDialog->pDialogSub;
     while (true) {
       ::UIWidget* self;
       if (!pDialogSub) {
@@ -600,13 +600,13 @@ void __stdcall InputDialogPageDown(PARAMS * pMsg) {
     pMsg->useresult = 1;
     pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
-    D2DialogStrc* pDialog = gpDialogActual;
-    if (!gpDialogActual) {
+    D2DialogStrc* pDialog = sgpActiveDialog;
+    if (!sgpActiveDialog) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x290);
       exit(-1);
     }
 
-    D2DialogSubStrc* pDialogSub = gpDialogActual->pDialogSub;
+    D2DialogSubStrc* pDialogSub = sgpActiveDialog->pDialogSub;
     while (true) {
       ::UIWidget* self;
       if (!pDialogSub) {
@@ -657,16 +657,16 @@ void __stdcall InputDialogEnterKey(PARAMS * pMsg) {
     pMsg->useresult = 1;
     pMsg->result = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
-    D2DialogStrc* pDialog = gpDialogActual;
-    if (!gpDialogActual) {
+    D2DialogStrc* pDialog = sgpActiveDialog;
+    if (!sgpActiveDialog) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2c8);
       exit(-1);
     }
-    if ((uint32_t)gpDialogActual->nDrawFrameCount < 5) {
+    if ((uint32_t)sgpActiveDialog->nDrawFrameCount < 5) {
       return;
     }
 
-    int iSelectedLine = sHandleEnterKeyEvent(gpDialogActual, 0xd);
+    int iSelectedLine = sHandleEnterKeyEvent(sgpActiveDialog, 0xd);
     if (iSelectedLine) {
       return;
     }
@@ -690,13 +690,13 @@ void __stdcall InputDialogEnterKey(PARAMS * pMsg) {
 void __stdcall InputDialogKeyHandler(PARAMS * pMsg) {
     int iResult;
     D2DialogSubStrc* pDialogSub;
-    D2DialogStrc* pDialog = gpDialogActual;
-    if (!gpDialogActual) {
+    D2DialogStrc* pDialog = sgpActiveDialog;
+    if (!sgpActiveDialog) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2ee);
       exit(-1);
     }
 
-    for (pDialogSub = gpDialogActual->pDialogSub; pDialogSub; pDialogSub = pDialogSub->pNext) {
+    for (pDialogSub = sgpActiveDialog->pDialogSub; pDialogSub; pDialogSub = pDialogSub->pNext) {
       ::UIWidget* self;
       self = pDialogSub->pWidget;
       if (self) {
@@ -741,14 +741,14 @@ void __stdcall ShutdownSystem() {
       gnDialogCounter--;
     }
 
-    D2DialogStrc* pDialogNode = gpDialogActual;
+    D2DialogStrc* pDialogNode = sgpActiveDialog;
     while (pDialogNode) {
       D2DialogStrc* pNextDialog = pDialogNode->pPrev;
       D2_FREE_AT(pDialogNode, ".\\UI\\dialog.cpp", 0x333);
       pDialogNode = pNextDialog;
     }
 
-    gpDialogActual = 0;
+    sgpActiveDialog = 0;
 }
 
 static void InitDialog(D2DialogStrc * pDialog) {
@@ -823,8 +823,8 @@ D2DialogStrc * __fastcall AllocDialogStrcWithBackground(int32_t nX, int32_t nY, 
     gnDialogCounter_b++;
     D2DialogStrc* pDialog = D2_NEW_AT(D2DialogStrc, ".\\UI\\dialog.cpp", 0x396);
     memset(pDialog, 0, sizeof(*pDialog));
-    pDialog->pPrev = gpDialogActual;
-    gpDialogActual = pDialog;
+    pDialog->pPrev = sgpActiveDialog;
+    sgpActiveDialog = pDialog;
     memset(pDialog, 0, sizeof(*pDialog));
     pDialog->nBackgroundWidth = 0;
     pDialog->nBackgroundHeight = 0;
@@ -891,8 +891,8 @@ D2DialogStrc * __fastcall AllocDialogStrc(int32_t nX, int32_t nY, fpDialogFunc f
     gnDialogCounter_b++;
     D2DialogStrc* pDialog = D2_NEW_AT(D2DialogStrc, ".\\UI\\dialog.cpp", 999);
     memset(pDialog, 0, sizeof(*pDialog));
-    pDialog->pPrev = gpDialogActual;
-    gpDialogActual = pDialog;
+    pDialog->pPrev = sgpActiveDialog;
+    sgpActiveDialog = pDialog;
     memset(pDialog, 0, sizeof(*pDialog));
     pDialog->pCoords.x = nX;
     pDialog->pCoords2.x = nX;
@@ -947,7 +947,7 @@ void __fastcall FreeDialogStrc(D2DialogStrc * pDialog) {
         _Message::UnregisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), &g_UIFlagInitDialogMouseWheel, 1);
         Inv::SetInventoryActive(1);
         GAME::Select::SetExclusionRect(nullptr);
-        pCurrentDialog = gpDialogActual;
+        pCurrentDialog = sgpActiveDialog;
         pSubNode = pCurrentDialog->pDialogSub;
         gnDialogStructAllocCount = 0;
         while (pSubNode) {
@@ -962,7 +962,7 @@ void __fastcall FreeDialogStrc(D2DialogStrc * pDialog) {
 
         pPrevDialogNode = pCurrentDialog->pPrev;
         D2_FREE_AT(pCurrentDialog, ".\\UI\\dialog.cpp", 0x430);
-        gpDialogActual = pPrevDialogNode;
+        sgpActiveDialog = pPrevDialogNode;
         return;
       }
     }

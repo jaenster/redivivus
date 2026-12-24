@@ -472,7 +472,7 @@ static D2SkillCltDoFunc SKILLCLTDOFUNCS[130] = {
     nullptr,
     nullptr
 }; D2_STATIC_GUARD(SKILLCLTDOFUNCS, "SKILLCLTDOFUNCS");
-static int SKILLCLTDOFUNCS_SIZE = 0x82; D2_STATIC_GUARD(SKILLCLTDOFUNCS_SIZE, "SKILLCLTDOFUNCS_SIZE");
+static int sgnDoSkill = 0x82; D2_STATIC_GUARD(sgnDoSkill, "sgnDoSkill");
 
 namespace D2Client::SKILLS::Skills {
 
@@ -1537,7 +1537,7 @@ uint32_t __fastcall ExecuteClientDoFunc(::UNIT * pUnit, eD2Skills eSkill, int32_
       return 0;
     }
 
-    if (pSkillTxt->cltdofunc < 0 || pSkillTxt->cltdofunc >= SKILLCLTDOFUNCS_SIZE) {
+    if (pSkillTxt->cltdofunc < 0 || pSkillTxt->cltdofunc >= sgnDoSkill) {
       return 0;
     }
 
@@ -1580,7 +1580,7 @@ uint32_t __fastcall ExecuteClientDoFunc(::UNIT * pUnit, eD2Skills eSkill, int32_
       nCltDoFunc = pSkillTxt->ItemCltEffect;
     }
 
-    if (nCltDoFunc >= 0 && nCltDoFunc < SKILLCLTDOFUNCS_SIZE && SKILLCLTDOFUNCS[nCltDoFunc]) {
+    if (nCltDoFunc >= 0 && nCltDoFunc < sgnDoSkill && SKILLCLTDOFUNCS[nCltDoFunc]) {
       if (SKILLCLTDOFUNCS[nCltDoFunc](pUnit, eSkill, nSkillLevel)) {
         bFired = 1;
       }
@@ -1694,7 +1694,7 @@ void __fastcall ExecuteClientProgressFunc(::UNIT * pUnit, ::UNIT * pUnit2, eD2Sk
 
     run_progress_func:
     nCltPrgFunc = pSkillTxt->cltprgfunc[0];
-    if (nCltPrgFunc >= 0 && nCltPrgFunc < SKILLCLTDOFUNCS_SIZE && SKILLCLTDOFUNCS[nCltPrgFunc]) {
+    if (nCltPrgFunc >= 0 && nCltPrgFunc < sgnDoSkill && SKILLCLTDOFUNCS[nCltPrgFunc]) {
       BOOL bPrgFuncResult;
       bPrgFuncResult = (*SKILLCLTDOFUNCS[nCltPrgFunc])(pUnit, eSkill, nSkillLevel);
       if (bPrgFuncResult) {
@@ -1786,7 +1786,7 @@ void __fastcall ExecuteClientProgressWithAura(::UNIT * pUnit, ::UNIT * pUnit2, e
 
       D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pAuraStatList, (int)pSkillTxt->wAuraStat[0], nProgressIndex + 1, 0);
     }
-    if (pSkillTxt->cltprgfunc[nProgressIndex] >= 0 && pSkillTxt->cltprgfunc[nProgressIndex] < SKILLCLTDOFUNCS_SIZE) {
+    if (pSkillTxt->cltprgfunc[nProgressIndex] >= 0 && pSkillTxt->cltprgfunc[nProgressIndex] < sgnDoSkill) {
       if (pSkillTxt->cltmissile[0] > 0) {
         if (pSkillTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) {
           int32_t nMissileX;
@@ -2101,7 +2101,7 @@ void __fastcall ProcessActiveStateEffects(::UNIT * pUnit) {
       }
 
       short nActiveFuncIdx = pStatesTxt->cltactivefunc;
-      if (nActiveFuncIdx >= 0 && nActiveFuncIdx < SKILLCLTDOFUNCS_SIZE && SKILLCLTDOFUNCS[nActiveFuncIdx]) {
+      if (nActiveFuncIdx >= 0 && nActiveFuncIdx < sgnDoSkill && SKILLCLTDOFUNCS[nActiveFuncIdx]) {
         eD2Skills eSkill = SKILL_ATTACK;
         int nSkillLevel = 1;
         D2StatListExStrc* pStateStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, (eD2States)nState);

@@ -185,7 +185,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2UnitDataMonsterStrc {
     /* 0x14 */ uint16_t nNameSeed; // Seed for random unique name generation
     /* 0x16 */ uint16_t eMonsterType; // Flags: 0x02=SUPERUNIQUE,0x08=UNIQUE,0x10=MINION,0x20=POSSESSED,0x40=GHOSTLY,0x80=MULTISHOT,0x100=MSG
     /* 0x18 */ int nDurielUnk; // Unknown field 0x18, possibly related to anim mode
-    /* 0x1C */ uint8_t MonUModList[9]; // Monster unique modifier list, 9 entries
+    /* 0x1C */ uint8_t MonUModList[UNIQUE_MAX_MODS]; // Monster unique modifier list, 9 entries
     /* 0x25 */ uint8_t pad0x25; // Padding before nBossNo
     /* 0x26 */ int16_t nBossNo; // SuperUnique boss index
     /* 0x28 */ D2MonsterAiGeneralOrClientFlagsUnion pAiGeneralOrClientFlags; // Server: struct D2AiGeneralStrc*. Client: uint16_t flag word.

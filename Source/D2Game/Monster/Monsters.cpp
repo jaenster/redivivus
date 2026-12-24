@@ -741,9 +741,9 @@ int32_t __fastcall CountActiveUMods(uint8_t * pUModList) {
 
       nCount++;
       pUModList++;
-    } while (nCount < 9);
+    } while (nCount < UNIQUE_MAX_MODS);
 
-    return 9;
+    return UNIQUE_MAX_MODS;
 }
 
 int32_t __fastcall GetChampionUMod(::UNIT * pUnit) {
@@ -787,7 +787,7 @@ static void __stdcall sAddEnchantmentToList(uint8_t byEnchantId, ::UNIT * pUnit)
     int nSlot = 0;
     while (pMonData->MonUModList[nSlot]) {
       nSlot++;
-      if (nSlot < 9) {
+      if (nSlot < UNIQUE_MAX_MODS) {
         continue;
       }
 
@@ -1089,19 +1089,19 @@ static void __stdcall sTransferEnchantments(::UNIT * pSrcUnit, BOOL bAppend, ::U
 
     int nSlot = 0;
     if (!bAppend) {
-      for (int i = 0; i < 9; i++) {
+      for (int i = 0; i < UNIQUE_MAX_MODS; i++) {
         if (!pDstEnchants[i]) {
           nSlot = i;
           goto copy_xfer_umods;
         }
       }
 
-      nSlot = 9;
+      nSlot = UNIQUE_MAX_MODS;
     }
 
     copy_xfer_umods:
     pDstEnchants += nSlot;
-    for (; nSlot < 9; nSlot++) {
+    for (; nSlot < UNIQUE_MAX_MODS; nSlot++) {
       uint8_t nUModId = *pSrcEnchants;
       if (!nUModId || nUModId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonUmodSize) {
         break;
@@ -2055,7 +2055,7 @@ static void __stdcall sUmodApplyEnchantmentsToMonster(::SGAMEDATA * pGame, D2Roo
 
       Ai::AiGeneral::CallForEachMinion(pUnit, (void*)(uintptr_t)nUmodIdUnsigned, nullptr, (pfnMinionForEachCallback)UmodDispatchInitFunc);
       iUmod++;
-    } while (iUmod < 9);
+    } while (iUmod < UNIQUE_MAX_MODS);
 }
 
 // Computes a unit's elemental min/max damage from its level and writes it into the given stats. pGame points to a game/context struct supplying difficulty (offset 0x6d) and a hardcore/multiplayer flag (0x6a/0x74) used to index the MonLvl.DM damage column. Looks up the level-clamped MonLvl row, reads its base damage, scales min by MonUMod[0x1c].constants/100 and max by MonUMod[0x1f].constants/100, then stores them into stats eUnitStat (min) and eStat1 (max) — via SetUnitStat for non-monsters or D2AddStatToStatsListEx (base stats list) for monsters. If eStat2 is valid, adds the unit's current eStat2 value +0x28 the same way. Skips missiles whose missiles.txt flags2 bit 0x20 is set.
@@ -3242,14 +3242,14 @@ static void __stdcall sDispatchUniqueModifiers(::SGAMEDATA * pGame, ::UNIT * pMi
     }
 
     if (nEvent != 5) {
-      for (int i = 0; i < 9; ++i) {
+      for (int i = 0; i < UNIQUE_MAX_MODS; ++i) {
         fpMonsterUModHandler pfnHandler = (&g_MonsterUModHandlerTable[pUModList[i]].pfnModeStart)[nEvent];
         if (pfnHandler) {
           (*pfnHandler)(pGame, pUnit, (uint32_t)pUModList[i], bUnique);
         }
       }
     } else {
-      for (int i = 0; i < 9; ++i) {
+      for (int i = 0; i < UNIQUE_MAX_MODS; ++i) {
         fpMonsterUModHandler pfnHandler = (&g_MonsterUModHandlerTable[pUModList[i]].pfnModeStart)[nEvent];
         if (pfnHandler) {
           (*pfnHandler)(pGame, pMissile, (uint32_t)pUModList[i], bUnique);
@@ -3446,7 +3446,7 @@ void __fastcall DispatchUModMissile(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT 
       }
 
       nUModIdx++;
-    } while (nUModIdx < 9);
+    } while (nUModIdx < UNIQUE_MAX_MODS);
 
     return pSpawnedUnit;
 }

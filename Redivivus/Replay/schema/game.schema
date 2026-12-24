@@ -180,8 +180,8 @@ D2GfxInfoStrc.pOverlayList client # overlay list, freed via FreeClientMemory
 D2GfxInfoStrc.pParticle client # particle attachment
 
 # == D2StatListExStrc ==
-D2StatListExStrc.pActiveHead link as D2StatListStrc poly=nFlags&0x80000000:D2StatListExStrc # chain of D2StatListExStrc (0x64, nFlags 0x80000000 set by AllocStatListEx StatsEx.cpp:1815) and plain D2StatListStrc (0x3c, AllocStatList StatsEx.cpp:424); the flag picks the record
-D2StatListExStrc.pInactiveHead link as D2StatListStrc poly=nFlags&0x80000000:D2StatListExStrc # same mixed chain as pActiveHead
+D2StatListExStrc.pActiveHead link as D2StatListStrc poly=dwFlags&0x80000000:D2StatListExStrc # chain of D2StatListExStrc (0x64, dwFlags 0x80000000 set by AllocStatListEx StatsEx.cpp:1815) and plain D2StatListStrc (0x3c, AllocStatList StatsEx.cpp:424); the flag picks the record
+D2StatListExStrc.pInactiveHead link as D2StatListStrc poly=dwFlags&0x80000000:D2StatListExStrc # same mixed chain as pActiveHead
 D2StatListExStrc.pOwner unit # the owning unit (AllocStatListEx StatsEx.cpp:1819)
 D2StatListExStrc.pStateFlags own_array len=2*@((D2Common::ITEMS::Items::sgptDataTable->nStates+31)/32) # alloc (nStates+0x1f)/32*8 bytes StatsEx.cpp:1819-1821 / free StatsEx.cpp:1763
 D2StatListExStrc.fpCallback func # header: only ItemMode::StatsListExFuncCallback
@@ -270,8 +270,8 @@ D2GfxUnknown_0xa8.pNext client # client overlay list
 # == D2StatListStrc ==
 D2StatListStrc.pMemory infra # pool manager
 D2StatListStrc.pUnitAttached unit # unit the list is attached to
-D2StatListStrc.pPrevLink link as D2StatListStrc poly=nFlags&0x80000000:D2StatListExStrc # sibling chain of mixed D2StatListStrc/D2StatListExStrc nodes typed as Ex (FreeAnyStatList StatsEx.cpp:1740); the flag picks the record
-D2StatListStrc.pNextLink link as D2StatListStrc poly=nFlags&0x80000000:D2StatListExStrc # same mixed sibling chain
+D2StatListStrc.pPrevLink link as D2StatListStrc poly=dwFlags&0x80000000:D2StatListExStrc # sibling chain of mixed D2StatListStrc/D2StatListExStrc nodes typed as Ex (FreeAnyStatList StatsEx.cpp:1740); the flag picks the record
+D2StatListStrc.pNextLink link as D2StatListStrc poly=dwFlags&0x80000000:D2StatListExStrc # same mixed sibling chain
 D2StatListStrc.pParent backref # parent stat list (always Ex, flag 0x80000000)
 D2StatListStrc.fpExpire func # expire callback
 

@@ -40,7 +40,7 @@ typedef BOOL (__fastcall *fpTimerFunctionUnit)(::SGAMEDATA * pGame, ::UNIT * pUn
 #endif
 
 namespace D2Game::GAME::Event::Dispatch {
-int aTimerIndexUnitTypeLookupTable[6] = { 0x0, 0x1, 0x3, 0x2, 0x4, EVENT_LIST_NONE }; D2_GLOBAL_GUARD(aTimerIndexUnitTypeLookupTable, "D2Game::GAME::Event::Dispatch::aTimerIndexUnitTypeLookupTable");
+int sgcpnTypeToListLookup[6] = { 0x0, 0x1, 0x3, 0x2, 0x4, EVENT_LIST_NONE }; D2_GLOBAL_GUARD(sgcpnTypeToListLookup, "D2Game::GAME::Event::Dispatch::sgcpnTypeToListLookup");
 } // namespace D2Game::GAME::Event::Dispatch
 
 namespace D2Game::GAME::Event {
@@ -50,7 +50,7 @@ static D2TimerQueueStrc * GetTimerQueue(::SGAMEDATA * pGame) {
 }
 
 static D2TimerStrc * * GetTimerListBucket(UNIT_TYPE eUnitType, int32_t nFrame, ::SGAMEDATA * pGame) {
-    const int nTypeIndex = Dispatch::aTimerIndexUnitTypeLookupTable[eUnitType];
+    const int nTypeIndex = Dispatch::sgcpnTypeToListLookup[eUnitType];
     D2TimerQueueStrc* pTimerQueue = pGame->hEvents;
     if (nFrame == -1) {
       return &pTimerQueue->pTimerListByType[nTypeIndex];
@@ -65,7 +65,7 @@ static D2TimerStrc * * __stdcall sGetDispatchBucketForFrame(UNIT_TYPE eUnitType,
     }
 
     uint32_t nBucketIndex = (int)nUnitGUID % 64;
-    return pGame->hEvents->pDispatchedTimersByType[Dispatch::aTimerIndexUnitTypeLookupTable[eUnitType]] + nBucketIndex;
+    return pGame->hEvents->pDispatchedTimersByType[Dispatch::sgcpnTypeToListLookup[eUnitType]] + nBucketIndex;
 }
 
 // Allocates a timer pool containing 600 D2TimerStrc slots linked as a free list. Pool size is 0x7088 bytes (600 * 48 bytes per timer + header). Multiple pools are chained together via pNextList when capacity is exhausted. Returns the first available timer from pFirstList.
@@ -571,7 +571,7 @@ uint32_t __fastcall GetTimerFrame(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2TimerT
     return nBestFrame;
 }
 
-// Internal core function that allocates and enqueues a timer for immediate execution (nFrame=-1). Validates nTimerType < 15, allocates via sAllocTimerToUnit, sets flag 0x4, stores callback/args, then inserts at head of pTimerListByType bucket using aTimerIndexUnitTypeLookupTable to map unit type to bucket index.
+// Internal core function that allocates and enqueues a timer for immediate execution (nFrame=-1). Validates nTimerType < 15, allocates via sAllocTimerToUnit, sets flag 0x4, stores callback/args, then inserts at head of pTimerListByType bucket using sgcpnTypeToListLookup to map unit type to bucket index.
 // @sourcefile .\GAME\Event.cpp
 // 1.14d mac: 001aba72
 static void __stdcall sTriggerTimerInternal(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nTimerType, fpTimerFunctionUnit nfpTimerFunction, int32_t nEventKey, int32_t nEventData) {
@@ -595,7 +595,7 @@ static void __stdcall sTriggerTimerInternal(::SGAMEDATA * pGame, ::UNIT * pUnit,
       eUnitType = UnitGetType(pUnit);
     }
 
-    ppTimerListHead = pGame->hEvents->pTimerListByType + Dispatch::aTimerIndexUnitTypeLookupTable[eUnitType];
+    ppTimerListHead = pGame->hEvents->pTimerListByType + Dispatch::sgcpnTypeToListLookup[eUnitType];
     pPrevHead = *ppTimerListHead;
     pNewTimer->pNextTimerList = pPrevHead;
     pNewTimer->pPrevTimerList = 0;
@@ -622,7 +622,7 @@ void __fastcall TriggerWithCallback(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Time
 // dwGameFrame+1 when not in the future; for a player in STATE 0x36 and eTimerType 2 it first calls
 // SetUninterruptableState(pUnit,0). It allocates a timer (sAllocTimerToUnit), stores
 // eTimerType/nFrame/fpFunction/nEventKey/nEventData (+0x0/+0x4/+0x2C/+0x14/+0x18), links it at the head of
-// pTimerQueue->pDispatchedTimersByType[idx][nFrame & 0x3F] (idx = aTimerIndexUnitTypeLookupTable[unit type])
+// pTimerQueue->pDispatchedTimersByType[idx][nFrame & 0x3F] (idx = sgcpnTypeToListLookup[unit type])
 // and makes it the pActiveTimersByType[idx][nFrame & 0x3F] head if that bucket is empty.
 // Called by SetEvent and SetEventMapReveal.
 // 1.14d mac: 001ab8f2
@@ -657,7 +657,7 @@ static void __stdcall sSetEventInternal(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2
       ppDispatchBucket = 0;
     } else {
       nFrameBucket = nFrame % 64;
-      ppDispatchBucket = pGame->hEvents->pDispatchedTimersByType[Dispatch::aTimerIndexUnitTypeLookupTable[pNewTimer->eUnitType]] + nFrameBucket;
+      ppDispatchBucket = pGame->hEvents->pDispatchedTimersByType[Dispatch::sgcpnTypeToListLookup[pNewTimer->eUnitType]] + nFrameBucket;
     }
 
     pNewTimer->pNextTimerList = 0;

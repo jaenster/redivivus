@@ -3419,7 +3419,7 @@ void __fastcall sSCmd_NewMonsterEx(char * pPacketData) {
     int16_t nClassId = *(int16_t*)(pPacketData + 5);
     D2BitBufferStrc bitBuffer;
     uint8_t aComponents[16];
-    uint8_t aMonUModList[9];
+    uint8_t aMonUModList[UNIQUE_MAX_MODS];
     Fog::BitBuffer::InitBitBuffer(&bitBuffer, (uint8_t*)(pPacketData + 0xd), (uint8_t)pPacketData[0xc] - 0xd);
     uint8_t nMode = (uint8_t)Fog::BitBuffer::ReadUnsigned(&bitBuffer, 4);
     uint8_t* pComponents = nullptr;

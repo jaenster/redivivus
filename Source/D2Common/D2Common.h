@@ -3893,7 +3893,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2StatListStrc {
     /* 0x04 */ struct UNIT * pUnitAttached; // Unit this stat list is attached to (the owner's unit)
     /* 0x08 */ UNIT_TYPE eOwnerType; // Unit type of the stat list creator
     /* 0x0C */ int nOwnerGUID; // GUID of the stat list creator
-    /* 0x10 */ int nFlags; // eD2StatListFlags bitmask
+    /* 0x10 */ int dwFlags; // eD2StatListFlags bitmask
     /* 0x14 */ eD2States eState; // State associated with this list (e.g. frozen, amplify_damage)
     /* 0x18 */ int nTimeout; // Frame countdown for expiration (decremented each frame)
     /* 0x1C */ eD2Skills eSkill; // Skill that created this stat list

@@ -90,7 +90,7 @@ TEST_CASE("d2common: AllocStatList records owner, flags and timeout") {
     CHECK(SE::GetOwnerGUID(pEx) == 99);
     CHECK(SE::GetExpireFrame(pEx) == 123);
     CHECK(SE::GetFullListPtr(pEx) == 123);
-    CHECK(p->nFlags == 0x40);
+    CHECK(p->dwFlags == 0x40);
     CHECK(SE::GetStatCountFromStatList(pEx) == 0);
     CHECK(SE::GetState(pEx) == 0);
     SE::SetState(pEx, UNIT_STATE_MIGHT);
@@ -101,13 +101,13 @@ TEST_CASE("d2common: AllocStatList records owner, flags and timeout") {
     CHECK(SE::GetSkillLevel(pEx) == 7);
     // A positive timeout sets the timed flag (2); zero leaves it.
     SE::SetTimeoutWithFlag(pEx, 0);
-    CHECK((p->nFlags & 2) == 0);
+    CHECK((p->dwFlags & 2) == 0);
     SE::SetTimeoutWithFlag(pEx, 50);
-    CHECK((p->nFlags & 2) == 2);
+    CHECK((p->dwFlags & 2) == 2);
     CHECK(SE::GetExpireFrame(pEx) == 50);
-    p->nFlags &= ~2;
+    p->dwFlags &= ~2;
     SE::SetStatListTimeout(pEx, 9);
-    CHECK((p->nFlags & 2) == 2);
+    CHECK((p->dwFlags & 2) == 2);
     CHECK(SE::GetExpireFrame(pEx) == 9);
     SE::SetExpireFunc(pEx, RecordExpire);
     CHECK(p->fpExpire == RecordExpire);
@@ -328,7 +328,7 @@ TEST_CASE("d2common: AllocStatListEx makes a root list owned by the unit") {
     UNIT * pUnit = D2cNewUnit(UNIT_MONSTER, 1, 1234);
     D2StatListExStrc * p = pUnit->pStatsEx;
     REQUIRE(p != nullptr);
-    CHECK((uint32_t)p->sStatList.nFlags == 0x80000000u);
+    CHECK((uint32_t)p->sStatList.dwFlags == 0x80000000u);
     CHECK(p->pOwner == pUnit);
     CHECK(SE::GetOwnerType(p) == UNIT_MONSTER);
     CHECK(SE::GetOwnerGUID(p) == 1234);
@@ -339,7 +339,7 @@ TEST_CASE("d2common: AllocStatListEx makes a root list owned by the unit") {
     CHECK(SE::GetUnitGfxFlags(pUnit) == pStateFlags + 6);
     // Allocating again replaces the old list.
     SE::AllocStatListEx(pUnit, 1, nullptr, nullptr);
-    CHECK(((uint32_t)pUnit->pStatsEx->sStatList.nFlags) == 0x80000001u);
+    CHECK(((uint32_t)pUnit->pStatsEx->sStatList.dwFlags) == 0x80000001u);
     D2cFreeUnit(pUnit);
 }
 
@@ -608,7 +608,7 @@ TEST_CASE("d2common: an inactive attach skips damage-related stats") {
     SE::SetUnitStat(pItem, STATS_STRENGTH, 5, 0);
     SE::SetUnitStat(pItem, STATS_MINDAMAGE, 7, 0);
     SE::AttachStatListToUnit(pUnit, pItem->pStatsEx, 0);
-    CHECK((pItem->pStatsEx->sStatList.nFlags & 0x40000000) != 0);
+    CHECK((pItem->pStatsEx->sStatList.dwFlags & 0x40000000) != 0);
     CHECK(SE::StatsGetCurrentStat(pUnit, STATS_STRENGTH, 0) == 5);
     CHECK(SE::StatsGetCurrentStat(pUnit, STATS_MINDAMAGE, 0) == 0);
     uint32_t bNotDynamic = 9;
@@ -695,9 +695,9 @@ TEST_CASE("d2common: MarkUnitStatsChanged frees the lists flagged for removal") 
     SE::SetStatValue(pDrop, STATS_STRENGTH, 6, 0);
     SE::AttachStatListToUnit(pUnit, pDrop, 1);
     IS::SetState(pUnit, UNIT_STATE_MIGHT, 1);
-    CHECK((pUnit->pStatsEx->sStatList.nFlags & 2) == 2);
+    CHECK((pUnit->pStatsEx->sStatList.dwFlags & 2) == 2);
     SE::MarkUnitStatsChanged(pUnit);
-    CHECK((pUnit->pStatsEx->sStatList.nFlags & 2) == 0);
+    CHECK((pUnit->pStatsEx->sStatList.dwFlags & 2) == 0);
     CHECK(SE::GetStatsByState(pUnit, UNIT_STATE_MIGHT) == nullptr);
     CHECK(SE::GetStatsByState(pUnit, UNIT_STATE_AMPLIFYDAMAGE) == pKeep);
     CHECK(IS::StatsGetState(pUnit, UNIT_STATE_MIGHT) == 0);
