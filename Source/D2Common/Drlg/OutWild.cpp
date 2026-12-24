@@ -370,7 +370,6 @@ void __stdcall FillBorderCornersAndPresets(DRLG_LEVEL * pLevel) {
 
 // Spawns outdoor level border presets (town transitions, caves, vertical dividers) for pLevel based on wilderness flags. Handles the central column divider (dwFlags bit 4), the four cardinal border exits (bits 7-10), and the mandatory town wayback preset (0x33/preset 15). Aborts with an unrecoverable error if the wayback preset fails to place. Skips level 0x27 (Harrogath interior).
 static void sSpawnTownTransitionsAndCaves(DRLG_LEVEL * pLevel) {
-    int nMidColumn;
     if (pLevel->eLevelId == 0x27) {
       return;
     }
@@ -378,7 +377,7 @@ static void sSpawnTownTransitionsAndCaves(DRLG_LEVEL * pLevel) {
     D2DrlgLevelDataWildernessLevel* pWildData2 = pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData;
     if (pWildData2->dwFlags & 0x10) {
       BOOL bColumnEmpty;
-      nMidColumn = pWildData2->nGridCoordsWidth / 2 - 1;
+      int nMidColumn = pWildData2->nGridCoordsWidth / 2 - 1;
       bColumnEmpty = sIsGridColumnEmpty(pLevel, nMidColumn);
       if (bColumnEmpty) {
         SpawnVerticalBorderPresets(pLevel, nMidColumn);
@@ -399,13 +398,14 @@ static void sSpawnTownTransitionsAndCaves(DRLG_LEVEL * pLevel) {
     if (pWildData2->dwFlags & 0x40) {
       return;
     }
+    int fAdded;
     if (pLevel->eLevelId == 2) {
       D2DrlgCoordStrc* pCoords = (D2DrlgCoordStrc*)&GetLevelAndAlloc(pLevel->ptDrlg, 1)->sCoordinatesAndSize;
-      nMidColumn = Outdoors::SpawnPresetFarAway(pLevel, pCoords, 0x34, -1, 1, 0xf);
+      fAdded = Outdoors::SpawnPresetFarAway(pLevel, pCoords, 0x34, -1, 1, 0xf);
     } else {
-      nMidColumn = Outdoors::SpawnOutdoorLevelPreset(pLevel, 0x33, -1, 1, 0xf);
+      fAdded = Outdoors::SpawnOutdoorLevelPreset(pLevel, 0x33, -1, 1, 0xf);
     }
-    if (!nMidColumn) {
+    if (!fAdded) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1e5);
       exit(-1);
     }

@@ -567,7 +567,7 @@ static LONG gnCelCritSectRefCount = 0; D2_STATIC_GUARD(gnCelCritSectRefCount, "g
 namespace D2CMP::SRC::CelCmp {
 
 uint32_t __stdcall GetDirectionFrameTableIndex(int32_t nFrameIndex, uint32_t dwDirectionMask) {
-    int32_t nDirectionIndex = D2Hell::D2MemFindLowestSetBit(dwDirectionMask);
+    int32_t nDirectionIndex = D2Hell::GetFirstBit(dwDirectionMask);
     return gaCelCmpDirectionLookupByDirectionAndFrame[nDirectionIndex * 0x40 + nFrameIndex];
 }
 
@@ -1168,7 +1168,7 @@ uint32_t __stdcall GetFrameDecodeHandlerForward(uint32_t nGameDirection, uint32_
 
     {
       uint32_t nDirLowestBit;
-      nDirLowestBit = D2Hell::D2MemFindLowestSetBit(nLevelOfRotation);
+      nDirLowestBit = D2Hell::GetFirstBit(nLevelOfRotation);
       if (!(nDirLowestBit < 8)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1de);
         exit(-1);
@@ -1180,7 +1180,7 @@ uint32_t __stdcall GetFrameDecodeHandlerForward(uint32_t nGameDirection, uint32_
         exit(-1);
       }
 
-      nErrorLine = D2Hell::D2MemFindLowestSetBit(nLevelOfRotation);
+      nErrorLine = D2Hell::GetFirstBit(nLevelOfRotation);
       return gdwCelCmpCacheSize[nErrorLine * 0x40 + nGameDirection];
     }
 }
@@ -1710,7 +1710,7 @@ uint32_t __stdcall GetFrameDecodeHandlerReverse(uint32_t nGameDirection, uint32_
 
     {
       uint32_t nDirLowestBit;
-      nDirLowestBit = D2Hell::D2MemFindLowestSetBit(nLevelOfRotation);
+      nDirLowestBit = D2Hell::GetFirstBit(nLevelOfRotation);
       if (!(nDirLowestBit < 8)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ed);
         exit(-1);
@@ -1722,7 +1722,7 @@ uint32_t __stdcall GetFrameDecodeHandlerReverse(uint32_t nGameDirection, uint32_
         exit(-1);
       }
 
-      nErrorLine = D2Hell::D2MemFindLowestSetBit(nLevelOfRotation);
+      nErrorLine = D2Hell::GetFirstBit(nLevelOfRotation);
       return gdwCelCmpCompressionBuffer[nErrorLine * 0x40 + nGameDirection];
     }
 }
@@ -2297,7 +2297,7 @@ DC6Block * __stdcall GetDC6BlockFromGfxData(D2GfxDataStrc * pCelContext) {
     DC6* pDC6 = pCelContext->pDC6;
     uint32_t nDirection = pCelContext->nDirection;
     uint32_t nDirections = pDC6->nDirections;
-    int nDirectionIndex = gaCelCmpDirectionLookupByDirectionAndFrame[D2Hell::D2MemFindLowestSetBit(nDirections) * 0x40 + nDirection];
+    int nDirectionIndex = gaCelCmpDirectionLookupByDirectionAndFrame[D2Hell::GetFirstBit(nDirections) * 0x40 + nDirection];
     return pDC6->pBlocks[nDirectionIndex * pDC6->nFrames + pCelContext->dwCel];
 }
 

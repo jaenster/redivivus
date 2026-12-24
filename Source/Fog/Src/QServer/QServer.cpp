@@ -484,8 +484,8 @@ int __stdcall DequeueModePacket(D2QServerStrc * pQServer, int nMode, char * pByt
     if (nMode >= pQServer->nNumMsgLists) {
       return -1;
     }
-    if (nSize > READ_BUFFER_SIZE) {
-      nSize = READ_BUFFER_SIZE;
+    if (nSize > MAX_MSG_SIZE) {
+      nSize = MAX_MSG_SIZE;
     }
 
     EnterCriticalSection(&pQServer->csClientLifecycle);

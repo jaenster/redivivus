@@ -15,7 +15,7 @@
       "namespace": "D2CMP::SRC::CelCmp",
       "calledFunctions": [
         "GetDirectionFrameTableIndex",
-        "D2MemFindLowestSetBit"
+        "GetFirstBit"
       ],
       "usedTypes": [
         "int32_t",
@@ -113,7 +113,7 @@
       "namespace": "D2CMP::SRC::CelCmp",
       "calledFunctions": [
         "GetFrameDecodeHandlerForward",
-        "D2MemFindLowestSetBit",
+        "GetFirstBit",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -146,7 +146,7 @@
       "namespace": "D2CMP::SRC::CelCmp",
       "calledFunctions": [
         "GetFrameDecodeHandlerReverse",
-        "D2MemFindLowestSetBit",
+        "GetFirstBit",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -762,7 +762,7 @@
       "namespace": "D2CMP::SRC::CelCmp",
       "calledFunctions": [
         "GetDC6BlockFromGfxData",
-        "D2MemFindLowestSetBit",
+        "GetFirstBit",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"

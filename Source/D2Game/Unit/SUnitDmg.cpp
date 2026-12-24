@@ -3059,7 +3059,7 @@ void __fastcall ExperienceLoopOverPlayers(::SGAMEDATA * pGame, ::UNIT * pUnit, D
         return;
       }
     }
-    if (pnPartyExp->nMembers >= D2_MAX_PLAYERS) {
+    if (pnPartyExp->nMembers >= MAX_PLAYERS_PER_GAME) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf25);
       exit(-1);
     }

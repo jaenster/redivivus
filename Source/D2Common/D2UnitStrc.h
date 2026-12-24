@@ -151,7 +151,9 @@ struct UNIT {
     /* 0x4E */ uint8_t nActionFrame;
     /* 0x4F */ uint8_t unk0x4F; // alignment padding
     /* 0x50 */ struct D2AnimDataRecordStrc * pAnimData;
-    /* 0x54 */ struct D2GfxInfoStrc * pGfxInfo;
+    /* 0x54 */ union {
+        struct D2GfxInfoStrc * hGFX;
+    } uGfx;
     /* 0x58 */ uint8_t * pGfxDataCopy; // struct D2GfxDataStrc* - copy of pGfxInfo
     /* 0x5C */ struct D2StatListExStrc * pStatsEx;
     /* 0x60 */ struct D2InventoryStrc * pInventory;

@@ -301,10 +301,10 @@ TEST_CASE("d2common: a collision vector across two rooms fills its box in both")
 TEST_CASE("d2common: bounding boxes off the grid read as blocked") {
     TwoRooms r;
     D2BoundingBoxStrc box;
-    box.nLeft = 110;
-    box.nRight = 111;
-    box.nBottom = 205;
-    box.nTop = 206;
+    box.left = 110;
+    box.right = 111;
+    box.top = 205;
+    box.bottom = 206;
     CHECK(Col::CheckCollisionBoundingBox(&r.a, &box, 0xffff) == 0);
     CHECK(Col::CheckCollisionBlockPlayerBoundingBox(&r.a, &box, 0xffff) == 0);
     Col::AddCollisionBoundingBox(&r.a, &box, COLBIT_DOOR);
@@ -316,8 +316,8 @@ TEST_CASE("d2common: bounding boxes off the grid read as blocked") {
     CHECK(r.Count(0xffff) == 0);
 
     // Running past the bottom of both rooms: the part below has no room, so 0x27.
-    box.nBottom = 218;
-    box.nTop = 221;
+    box.top = 218;
+    box.bottom = 221;
     CHECK(Col::CheckCollisionBoundingBox(&r.a, &box, 0xffff) == COLLISION_INVALID);
     CHECK(Col::CheckCollisionBlockPlayerBoundingBox(&r.a, &box, 0xffff) == 1);
     Col::AddCollisionBoundingBox(&r.a, &box, COLBIT_DOOR);
@@ -326,14 +326,14 @@ TEST_CASE("d2common: bounding boxes off the grid read as blocked") {
     CHECK(r.Count(0xffff) == 0);
 
     // An inverted box or one outside every room.
-    box.nBottom = 210;
-    box.nTop = 205;
+    box.top = 210;
+    box.bottom = 205;
     CHECK(Col::CheckCollisionBoundingBox(&r.a, &box, 0xffff) == COLLISION_INVALID);
     CHECK(Col::CheckCollisionBlockPlayerBoundingBox(&r.a, &box, 0xffff) == 1);
-    box.nLeft = 300;
-    box.nRight = 301;
-    box.nBottom = 300;
-    box.nTop = 301;
+    box.left = 300;
+    box.right = 301;
+    box.top = 300;
+    box.bottom = 301;
     CHECK(Col::CheckCollisionBoundingBox(&r.a, &box, 0xffff) == COLLISION_INVALID);
     CHECK(Col::CheckCollisionBlockPlayerBoundingBox(&r.a, &box, 0xffff) == 1);
     Col::AddCollisionBoundingBox(&r.a, &box, COLBIT_DOOR);

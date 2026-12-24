@@ -130,25 +130,23 @@ namespace D2Game::GAME::Event::Dispatch {
 // Initialized data (arrays, structs, tables)
 // =============================================================================
 
-D2TimerTypeMethodsStrc pTimerMethods = {
-    /* .fpFunctionByType = */ {
-        nullptr,
-        nullptr,
-        nullptr,
-        &D2Game::ITEMS::ItemMode::ReplenishItem,
-        &D2Game::ITEMS::ItemMode::TrapEventHandler,
-        nullptr,
-        nullptr,
-        nullptr,
-        nullptr,
-        nullptr,
-        nullptr,
-        nullptr,
-        &D2Game::ITEMS::ItemMode::RemoveExpiredStatLists,
-        nullptr,
-        nullptr
-    }
-}; D2_GLOBAL_GUARD(pTimerMethods, "D2Game::GAME::Event::Dispatch::pTimerMethods");
+fpTimerFunction scpfnEventFunctions[15] = {
+    nullptr,
+    nullptr,
+    nullptr,
+    &D2Game::ITEMS::ItemMode::ReplenishItem,
+    &D2Game::ITEMS::ItemMode::TrapEventHandler,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    nullptr,
+    &D2Game::ITEMS::ItemMode::RemoveExpiredStatLists,
+    nullptr,
+    nullptr
+}; D2_GLOBAL_GUARD(scpfnEventFunctions, "D2Game::GAME::Event::Dispatch::scpfnEventFunctions");
 
 } // namespace D2Game::GAME::Event::Dispatch
 
@@ -408,25 +406,23 @@ namespace D2Game::GAME::Event::Dispatch::Object {
 // Initialized data (arrays, structs, tables)
 // =============================================================================
 
-D2TimerTypeMethodsStrc pTimerMethods = {
-    /* .fpFunctionByType = */ {
-        &D2Game::Objects::ObjectsMode::ObjmodeUpdateTrapObject,
-        &D2Game::Objects::ObjectsMode::ObjmodeOpenObject,
-        &D2Game::Objects::ObjectsMode::ObjmodeUpdateFillProgress,
-        &D2Game::Objects::ObjectsMode::ObjmodeUpdateProximityStateMachine,
-        &D2Game::Objects::ObjectsMode::ObjmodeDispatchChestType,
-        &D2Game::Objects::ObjectsMode::ObjmodeDeactivateShrine,
-        &D2Game::Objects::ObjectsMode::ObjmodeUpdateHoverTextExpiry,
-        &D2Game::Objects::ObjectsMode::QuestDispatchObjectActivation,
-        &D2Game::Objects::ObjectsMode::ObjmodeUpdateDayNightState,
-        &D2Game::Objects::ObjectsMode::KillUnit,
-        &D2Game::Objects::ObjectsMode::ObjmodeRollChestLoot,
-        &D2Game::Objects::ObjectsMode::ObjmodeCreateRedPortal,
-        nullptr,
-        nullptr,
-        nullptr
-    }
-}; D2_GLOBAL_GUARD(pTimerMethods, "D2Game::GAME::Event::Dispatch::Object::pTimerMethods");
+fpTimerFunction scpfnEventFunctions[15] = {
+    &D2Game::Objects::ObjectsMode::ObjmodeUpdateTrapObject,
+    &D2Game::Objects::ObjectsMode::ObjmodeOpenObject,
+    &D2Game::Objects::ObjectsMode::ObjmodeUpdateFillProgress,
+    &D2Game::Objects::ObjectsMode::ObjmodeUpdateProximityStateMachine,
+    &D2Game::Objects::ObjectsMode::ObjmodeDispatchChestType,
+    &D2Game::Objects::ObjectsMode::ObjmodeDeactivateShrine,
+    &D2Game::Objects::ObjectsMode::ObjmodeUpdateHoverTextExpiry,
+    &D2Game::Objects::ObjectsMode::QuestDispatchObjectActivation,
+    &D2Game::Objects::ObjectsMode::ObjmodeUpdateDayNightState,
+    &D2Game::Objects::ObjectsMode::KillUnit,
+    &D2Game::Objects::ObjectsMode::ObjmodeRollChestLoot,
+    &D2Game::Objects::ObjectsMode::ObjmodeCreateRedPortal,
+    nullptr,
+    nullptr,
+    nullptr
+}; D2_GLOBAL_GUARD(scpfnEventFunctions, "D2Game::GAME::Event::Dispatch::Object::scpfnEventFunctions");
 
 } // namespace D2Game::GAME::Event::Dispatch::Object
 

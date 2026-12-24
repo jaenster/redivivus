@@ -660,7 +660,7 @@ uint32_t __fastcall GetSequenceId(UNIT * pUnit, D2SkillStrc * pSkill) {
 
       i++;
       pSkillEntry++;
-    } while (i < 8);
+    } while (i < NUM_SKILLS_PER_MONSTER);
 
     return 0;
 }

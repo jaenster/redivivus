@@ -17,7 +17,7 @@ using namespace D2Rave;
 // then the pixels are converted four at a time.
 // mac ppc classic/1.09d: 102bba50 (no 1.00 counterpart: 1.00 converts inline)
 void CRaveTextures::ConvertPixels(int nTexWidth, int nTexHeight, int nSrcWidth, int nSrcHeight, uint8_t * pSrc) {
-    uint8_t * pRow = pStaging + ((nTexHeight - nSrcHeight) << 9);
+    uint8_t * pRow = mScratchBuffer + ((nTexHeight - nSrcHeight) << 9);
     const int nGroups = nSrcWidth >> 2;
     const int nClearFrom = (nSrcWidth << 1) & ~0x1f;
     const int nTexBytes = nTexWidth << 1;

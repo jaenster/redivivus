@@ -93,7 +93,7 @@ struct COGLAGPTextures {
     /* 0x001C */ int nBytesPerPixel;
     /* 0x0020 */ int field_0x20[6];
     /* 0x0038 */ void * pStagingAlloc;
-    /* 0x003C */ BYTE * pStaging;
+    /* 0x003C */ BYTE * mScratchBuffer;
     /* 0x0040 */ int nUsedBytes;
     /* 0x0044 */ struct D2TextureNodeStrc * pNodes;
     /* 0x0048 */ int nNodeCount;
@@ -106,7 +106,7 @@ struct COGLAGPTextures {
     /* 0x0061 */ uint8_t field_0x61;
     /* 0x0062 */ uint8_t field_0x62;
     /* 0x0063 */ uint8_t field_0x63;
-    /* 0x0064 */ GLenum eTarget;
+    /* 0x0064 */ GLenum mTargetTexture;
     /* 0x0068 */ void * pArenaAlloc;
     /* 0x006C */ BYTE * pArena;
     /* 0x0070 */ int nArenaSize;

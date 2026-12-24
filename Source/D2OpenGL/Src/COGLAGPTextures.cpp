@@ -98,11 +98,11 @@ void COGLAGPTEXTURES_Construct(::COGLAGPTextures * pThis) {
     gbAGPTextures = 1;
     if (!pRage128) {
       gbRectangleTextures = 1;
-      pThis->eTarget = 0x84f5;
+      pThis->mTargetTexture = 0x84f5;
       pThis->nPageCount = 0;
     } else {
       gbRectangleTextures = 0;
-      pThis->eTarget = 0xde1;
+      pThis->mTargetTexture = 0xde1;
       pThis->nPageCount = 1;
     }
 
@@ -169,7 +169,7 @@ void COGLAGPTEXTURES_Construct(::COGLAGPTextures * pThis) {
       do {
         hTexture = pTextures[nIndex + nSlot];
         pSlots[nSlot].hName = hTexture;
-        if (pThis->eTarget != 0x84f5) {
+        if (pThis->mTargetTexture != 0x84f5) {
           pvMemory = Fog::Src::ErrorManager::GetInstructionPointer();
           fp_fatal("Unrecoverable internal error %08x line %d", pvMemory, 0xf5);
           hTexture = pSlots[nSlot].hName;
@@ -185,9 +185,9 @@ void COGLAGPTEXTURES_Construct(::COGLAGPTextures * pThis) {
         glTexParameteri(0x84f5, 0x2802, 0x812f);
         glTexParameteri(0x84f5, 0x2803, 0x812f);
         if (!pThis->bPackedPixels) {
-          glTexImage2D(pThis->eTarget, 0, 0x8057, width, height, 0, 0x1908, 0x1401, pPixels);
+          glTexImage2D(pThis->mTargetTexture, 0, 0x8057, width, height, 0, 0x1908, 0x1401, pPixels);
         } else {
-          glTexImage2D(pThis->eTarget, 0, 0x8057, width, height, 0, 0x80e1, 0x8366, pPixels);
+          glTexImage2D(pThis->mTargetTexture, 0, 0x8057, width, height, 0, 0x80e1, 0x8366, pPixels);
         }
 
         pSlots[nSlot].nOwner = -1;
@@ -308,15 +308,15 @@ void _COGLAGPTextures_D2(::COGLAGPTextures * pThis) {
 // 1.14d mac: 002e67a4
 void EndFrame(::COGLAGPTextures * pThis) {
     void* pvInstructionPointer;
-    D2TextureNodeStrc* pNode;
+    D2TextureNodeStrc* curItem;
     CD2Textures::EndFrame((::CD2Textures*)pThis);
-    for (pNode = pThis->pUsedHead; pNode; pNode = pNode->pNext) {
+    for (curItem = pThis->pUsedHead; curItem; curItem = curItem->pNext) {
       D2AGPTextureRecordStrc* pRecord;
-      pRecord = pNode->texture.pAGPRecord;
+      pRecord = curItem->texture.pAGPRecord;
       if (!pRecord) {
         pvInstructionPointer = Fog::Src::ErrorManager::GetInstructionPointer();
         fp_fatal("Unrecoverable internal error %08x line %d", pvInstructionPointer, 0x212);
-        pRecord = pNode->texture.pAGPRecord;
+        pRecord = curItem->texture.pAGPRecord;
       }
 
       pRecord->dwUsageBits <<= 1;
@@ -387,7 +387,7 @@ bool UploadTexture(::COGLAGPTextures * pThis, D2TextureNodeStrc * pNode, void * 
     fp_fatal("Unrecoverable internal error %08x line %d", pvInstructionPointer, 0x26e);
     nBucket = 5;
     bucketFound:
-    glBindTexture(pThis->eTarget, pRecord->hName);
+    glBindTexture(pThis->mTargetTexture, pRecord->hName);
     if (!pThis->bPackedPixels) {
       type = 0x1401;
       format = 0x1908;
@@ -396,7 +396,7 @@ bool UploadTexture(::COGLAGPTextures * pThis, D2TextureNodeStrc * pNode, void * 
       format = 0x80e1;
     }
 
-    glTexSubImage2D(pThis->eTarget, 0, 0, 0, pNode->nWidth, pNode->nHeight, format, type, pPixels);
+    glTexSubImage2D(pThis->mTargetTexture, 0, 0, 0, pNode->nWidth, pNode->nHeight, format, type, pPixels);
     int nOwner = -1;
     if (pNode) {
       nOwner = pNode->nId;
@@ -511,7 +511,7 @@ void BindTexture(::COGLAGPTextures * pThis, D2TextureNodeStrc * pNode) {
     *(uint8_t*)&pRecord->dwUsageBits |= 1;
     if (!pRecord->hPage2D) {
       gbBoundTexture2D = 0;
-      glBindTexture(pThis->eTarget, pThis->hBoundTexture);
+      glBindTexture(pThis->mTargetTexture, pThis->hBoundTexture);
     } else {
       glBindTexture(0xde1, pRecord->hPage2D);
       gbBoundTexture2D = 1;
@@ -536,11 +536,11 @@ void ConvertPixels(::COGLAGPTextures * pThis, int texWidth, int nTexHeight, int 
     int nColumn;
     int nOffset;
     int nRow;
-    uint8_t* pDst = pThis->pStaging;
+    uint8_t* pDst = pThis->mScratchBuffer;
     if (!pDst) {
       pvInstructionPointer = Fog::Src::ErrorManager::GetInstructionPointer();
       fp_fatal("Unrecoverable internal error %08x line %d", pvInstructionPointer, 0x369);
-      pDst = pThis->pStaging;
+      pDst = pThis->mScratchBuffer;
     }
     if (texWidth & 3U) {
       pvInstructionPointer = Fog::Src::ErrorManager::GetInstructionPointer();
@@ -649,10 +649,10 @@ int CreateTexture(::COGLAGPTextures * pThis, void * pPixels, int nWidth, int nHe
       pNode->nHeight = nTexHeight;
       nCursor = pThis->anCursor[nClass];
       pSlotBase = pThis->apPoolBase[nClass];
-      pThis->pStaging = pSlotBase + pThis->nBytesPerPixel * nTexHeight * nTexWidth * nCursor;
+      pThis->mScratchBuffer = pSlotBase + pThis->nBytesPerPixel * nTexHeight * nTexWidth * nCursor;
       COGLAGPTEXTURES_AllocTextureEntry(pThis, pNode, pSlotBase + pThis->nBytesPerPixel * nTexHeight * nTexWidth * nCursor);
       pThis->vptr->ConvertPixels((::CD2Textures*)pThis, nTexWidth, nTexHeight, nWidth, nHeight, (BYTE*)pPixels);
-      pThis->vptr->UploadTexture((::CD2Textures*)pThis, pNode, pThis->pStaging);
+      pThis->vptr->UploadTexture((::CD2Textures*)pThis, pNode, pThis->mScratchBuffer);
     }
 
     pThis->nUsedBytes = pThis->nUsedBytes + nTexHeight * nTexWidth * pThis->nBytesPerPixel + pThis->nTextureOverhead;

@@ -726,7 +726,7 @@ void RunCase(const ItemCase & c, std::vector<std::string> & lines) {
             UNIT * aDrops[16] = {};
             int nDrops = 0;
             Drop::RollItemAndGetTreasureClass(gEngine.pGame, gEngine.pVictim, gEngine.pAttacker, c.nTC,
-                QUALITY_INVALID, c.nLevel, FALSE, aDrops, &nDrops, 16);
+                ITEMMODTYPE_ANY, c.nLevel, FALSE, aDrops, &nDrops, 16);
             lines.push_back(c.sKey + " drops=" + std::to_string(nDrops));
             for (int i = 0; i < nDrops && i < 16; i++) {
                 lines.push_back(ItemLine(c.sKey + " #" + std::to_string(i), aDrops[i]));
@@ -1229,7 +1229,7 @@ TEST_CASE("libd2: the clean-room item port rolls the drops this tree rolls" * do
                     UNIT * aDrops[16] = {};
                     int nDrops = 0;
                     Drop::RollItemAndGetTreasureClass(gEngine.pGame, gEngine.pVictim, gEngine.pAttacker, nTC,
-                        QUALITY_INVALID, nLevel, FALSE, aDrops, &nDrops, 16);
+                        ITEMMODTYPE_ANY, nLevel, FALSE, aDrops, &nDrops, 16);
 
                     std::vector<std::string> tree;
                     std::vector<std::string> lib;

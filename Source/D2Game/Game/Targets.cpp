@@ -68,26 +68,26 @@ void __fastcall CreateUnitNode(::SGAMEDATA * pGame, ::UNIT * pUnit, D2NodeUnkown
       return;
     }
 
-    D2UnitNodeStrc* pHeadNode = pGame->pUnitNodes[nTableIndex];
-    if (!(pHeadNode && pHeadNode->hUnit)) {
+    D2UnitNodeStrc* pTargetHead = pGame->pUnitNodes[nTableIndex];
+    if (!(pTargetHead && pTargetHead->hUnit)) {
       return;
     }
 
-    D2UnitNodeStrc* pNode = D2_NEW_POOL_AT(pGame->pMemoryPool, D2UnitNodeStrc, ".\\GAME\\Targets.cpp", 0x6c);
-    if (!pNode) {
+    D2UnitNodeStrc* pTargetNew = D2_NEW_POOL_AT(pGame->pMemoryPool, D2UnitNodeStrc, ".\\GAME\\Targets.cpp", 0x6c);
+    if (!pTargetNew) {
       return;
     }
 
-    memset(pNode, 0, sizeof(*pNode));
-    pNode->hUnit = pUnit;
-    pNode->pUnknown = pUnknown;
-    pNode->pPrev = pHeadNode->pPrev;
-    pNode->pNext = pHeadNode;
-    if (pHeadNode->pPrev) {
-      pHeadNode->pPrev->pNext = pNode;
+    memset(pTargetNew, 0, sizeof(*pTargetNew));
+    pTargetNew->hUnit = pUnit;
+    pTargetNew->pUnknown = pUnknown;
+    pTargetNew->pPrev = pTargetHead->pPrev;
+    pTargetNew->pNext = pTargetHead;
+    if (pTargetHead->pPrev) {
+      pTargetHead->pPrev->pNext = pTargetNew;
     }
 
-    pHeadNode->pPrev = pNode;
+    pTargetHead->pPrev = pTargetNew;
     pUnit->nListNo = nTableIndex;
 }
 
@@ -99,18 +99,18 @@ void __fastcall AddNodeToTable(::SGAMEDATA * pGame, ::UNIT * pUnit, D2NodeUnkown
     }
 
     D2UnitNodeStrc* pPrevHead = pGame->pUnitNodes[nNodeTableIndex];
-    D2UnitNodeStrc* pNode = D2_NEW_POOL_AT(pGame->pMemoryPool, D2UnitNodeStrc, ".\\GAME\\Targets.cpp", 0xa1);
-    if (!pNode) {
+    D2UnitNodeStrc* pTargetNew = D2_NEW_POOL_AT(pGame->pMemoryPool, D2UnitNodeStrc, ".\\GAME\\Targets.cpp", 0xa1);
+    if (!pTargetNew) {
       return;
     }
 
-    memset(pNode, 0, sizeof(*pNode));
-    pNode->hUnit = pUnit;
-    pNode->pUnknown = pNodeUnknown;
-    pGame->pUnitNodes[nNodeTableIndex] = pNode;
+    memset(pTargetNew, 0, sizeof(*pTargetNew));
+    pTargetNew->hUnit = pUnit;
+    pTargetNew->pUnknown = pNodeUnknown;
+    pGame->pUnitNodes[nNodeTableIndex] = pTargetNew;
     if (pPrevHead) {
-      pNode->pPrev = pPrevHead;
-      pPrevHead->pNext = pNode;
+      pTargetNew->pPrev = pPrevHead;
+      pPrevHead->pNext = pTargetNew;
     }
 
     pUnit->nListNo = nNodeTableIndex;

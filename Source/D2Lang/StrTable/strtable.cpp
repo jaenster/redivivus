@@ -524,7 +524,8 @@ void __stdcall FreeMpqFiles() {
     MPQ_d2exp = 0;
 }
 
-uint16_t * __fastcall GetStringByIndex(D2StringTableTblFileStrc * pHeader, uint16_t * * pUnicode, uint16_t usStr) {
+uint16_t * __fastcall GetStringByIndex(D2StringTableTblFileStrc * pStringTable, uint16_t * * pUnicode, uint16_t usStr) {
+    D2StringTableTblFileStrc* pHeader = pStringTable;
     const uint16_t wIndexCount = pHeader->usNumElements;
     uint16_t* lpDefine = (uint16_t*)(pHeader + 1);
     D2StringTableTblNodeStrc* pNodes = (D2StringTableTblNodeStrc*)&lpDefine[wIndexCount];
@@ -537,7 +538,7 @@ uint16_t * __fastcall GetStringByIndex(D2StringTableTblFileStrc * pHeader, uint1
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x102);
       exit(-1);
     }
-    if (!((char*)&pNodes[nStringIdx] < (char*)pHeader + pHeader->dwFileLen)) {
+    if (!((char*)&pNodes[nStringIdx] < (char*)pStringTable + pHeader->dwFileLen)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x106);
       exit(-1);
     }

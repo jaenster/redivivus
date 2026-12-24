@@ -367,13 +367,13 @@ uint32_t __fastcall IsTokenValid(uint16_t nToken) {
 }
 
 // 1.14d mac: 001abe46
-void __stdcall QServerSetGlobalInstance(TSExportTableSync<::SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0>* pQServerState, void * phGameList) {
-    if (!pQServerState) {
+void __stdcall QServerSetGlobalInstance(TSExportTableSync<::SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0>* pGameDataTbl, void * phGameList) {
+    if (!pGameDataTbl) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x15b);
       exit(-1);
     }
 
-    sgptGameDataTbl = pQServerState;
+    sgptGameDataTbl = pGameDataTbl;
     if (!phGameList) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x15d);
       exit(-1);

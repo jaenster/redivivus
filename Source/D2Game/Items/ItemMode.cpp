@@ -5321,13 +5321,13 @@ void __fastcall ReplenishItem(::SGAMEDATA * pGame, ::UNIT * pItem) {
 
 // 1.14d mac: 001bfa88
 void __fastcall DefaultCallback(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2TimerTypeDWORD eTimerType) {
-    BOOL bIsBadCodePtr = IsBadCodePtr((FARPROC)GAME::Event::Dispatch::pTimerMethods.fpFunctionByType[eTimerType]);
+    BOOL bIsBadCodePtr = IsBadCodePtr((FARPROC)GAME::Event::Dispatch::scpfnEventFunctions[eTimerType]);
     if (bIsBadCodePtr) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x15ea);
       exit(-1);
     }
 
-    (*GAME::Event::Dispatch::pTimerMethods.fpFunctionByType[eTimerType])(pGame, pUnit);
+    (*GAME::Event::Dispatch::scpfnEventFunctions[eTimerType])(pGame, pUnit);
 }
 
 // Attempts to equip pItem to the best available body location on pUnit. Calls FindBestBodyLocForItem to select a slot, verifies the slot is free, then calls INVENTORYAddItem, applies socketed-item bonuses, sets body location, clears UNITFLAG_TARGETABLE and UNITFLAG_ISRESURRECT, queues inventory update, and validates weapon skills. Halts with an internal error if the slot is already occupied or invalid.

@@ -47,7 +47,7 @@ void CountRow(Fn fn, uint32_t nDirections, int32_t * aCounts, int32_t nCounts) {
 using namespace d2cmp_tables;
 
 TEST_CASE("d2cmp: PaletteGetColorShiftIndex reads the 1.14d table by the mask's lowest bit") {
-    // 0x6e3a20[lowest*32 + i], D2MemFindLowestSetBit is bit index + 1. Row 6 (mask bit 5) read
+    // 0x6e3a20[lowest*32 + i], GetFirstBit is bit index + 1. Row 6 (mask bit 5) read
     // from the image: 4,5,6,7,0,2,1,3,8..15; row 22 (mask bit 21) starts 1,48,24,49.
     const uint32_t aRow6[16] = {4, 5, 6, 7, 0, 2, 1, 3, 8, 9, 10, 11, 12, 13, 14, 15};
     for (int32_t i = 0; i < 16; i++) {
@@ -62,7 +62,7 @@ TEST_CASE("d2cmp: PaletteGetColorShiftIndex reads the 1.14d table by the mask's 
     CHECK(D2CMP::Pallete::PaletteGetColorShiftIndex(31, 0x200000) == 63);
     // Mask 0 gives row 0, all zero in the image.
     CHECK(D2CMP::Pallete::PaletteGetColorShiftIndex(5, 0) == 0);
-    CHECK(D2CMP::Pallete::FindLowestSetBitThunk(0x18) == 4);
+    CHECK(D2CMP::Pallete::GetFirstBitThunk(0x18) == 4);
 }
 
 TEST_CASE("d2cmp: PaletteGetItemPalette accepts sets 1, 2 and 5..8 with rows below 21") {

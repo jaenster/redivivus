@@ -486,7 +486,7 @@
       "namespace": "D2Win::Src::D2Comp",
       "calledFunctions": [
         "sCheckComponentType",
-        "D2MemFindLowestSetBit",
+        "GetFirstBit",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"

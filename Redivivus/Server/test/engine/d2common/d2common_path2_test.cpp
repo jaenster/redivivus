@@ -238,7 +238,7 @@ TEST_CASE("d2common: a freshly allocated path sits at the centre of its tile") {
     CHECK(nFixedY == ((10u << 16) | 0x8000u));
     const int nVelocity = p->dwVelocity;
     CHECK(nVelocity == 0x800);
-    const int nSaved = p->nSaveCoordsSize;
+    const int nSaved = p->nSteps;
     CHECK(nSaved == 1);
     D2PathPointStrc tSaved = p->SaveCoords[0];
     CHECK(tSaved.nX == 20);

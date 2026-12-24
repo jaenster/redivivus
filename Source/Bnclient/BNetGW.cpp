@@ -248,7 +248,7 @@ void __thiscall GetGatewayList(D2BNetGatewayAccessStr * pThis, char * szText) {
       pThis->nGatewayDataSize = 0;
     }
 
-    pThis->nFormatVersion = 0;
+    pThis->regionListVersion = 0;
     if (!pThis->pGatewayData) {
       return;
     }
@@ -256,12 +256,12 @@ void __thiscall GetGatewayList(D2BNetGatewayAccessStr * pThis, char * szText) {
     szText = pThis->pGatewayData;
 
     uint32_t nVersion = strtoul(szText, &szText, 10);
-    pThis->nFormatVersion = nVersion;
+    pThis->regionListVersion = nVersion;
     if (pThis->pGatewayData != szText) {
       return;
     }
 
-    pThis->nFormatVersion = 0;
+    pThis->regionListVersion = 0;
 }
 
 // 1.14d mac: 00054afa
@@ -449,7 +449,7 @@ void __stdcall Load(D2BNetGatewayAccessStr * pGatewayAccess) {
     pGatewayAccess->pRealmsData = 0;
     pGatewayAccess->pGatewayData = 0;
     pGatewayAccess->nGatewayDataSize = 0;
-    pGatewayAccess->nFormatVersion = 0;
+    pGatewayAccess->regionListVersion = 0;
     *(uint8_t*)&pGatewayAccess->nCurrentGateway = 0;
     GetBattlenetRealmsList(pGatewayAccess);
     pGatewayAccess->bIsOverride = 0;
@@ -460,8 +460,8 @@ void __stdcall Load(D2BNetGatewayAccessStr * pGatewayAccess) {
       GetGatewayList(pGatewayAccess, "Diablo II Battle.net gateways");
     }
 
-    if (pGatewayAccess->pGatewayData && pGatewayAccess->nFormatVersion < BASE_REGIONLIST_VERSION) {
-      Bnet::WriteLine("Obsolete gateway list (%d) - autodeleting", pGatewayAccess->nFormatVersion);
+    if (pGatewayAccess->pGatewayData && pGatewayAccess->regionListVersion < BASE_REGIONLIST_VERSION) {
+      Bnet::WriteLine("Obsolete gateway list (%d) - autodeleting", pGatewayAccess->regionListVersion);
       pGatewayAccess->bDirty = 0;
       SaveAndUnload(pGatewayAccess);
       Storm::Source::SReg::SRegDeleteValue("Configuration", "Diablo II Battle.net gateways", 2);
@@ -476,7 +476,7 @@ void __stdcall Load(D2BNetGatewayAccessStr * pGatewayAccess) {
       }
     }
 
-    if (pGatewayAccess->nFormatVersion < BASE_REGIONLIST_VERSION) {
+    if (pGatewayAccess->regionListVersion < BASE_REGIONLIST_VERSION) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5b);
       exit(-1);
     }
@@ -545,7 +545,7 @@ void __stdcall UpdateGatewaysFromIni(D2BNetGatewayAccessStr * pClientSideData, c
     pBuffer = 0;
     {
       char* pOut = 0;
-      if (nIniVersion <= pClientSideData->nFormatVersion) {
+      if (nIniVersion <= pClientSideData->regionListVersion) {
         return;
       } else {
         char* szGatewayName = 0;
@@ -559,7 +559,7 @@ void __stdcall UpdateGatewaysFromIni(D2BNetGatewayAccessStr * pClientSideData, c
           }
           pClientSideData->bDirty = 0;
           SaveAndUnload(pClientSideData);
-          pClientSideData->nFormatVersion = nIniVersion;
+          pClientSideData->regionListVersion = nIniVersion;
           pClientSideData->bIsOverride = 0;
           pClientSideData->bDirty = 1;
 

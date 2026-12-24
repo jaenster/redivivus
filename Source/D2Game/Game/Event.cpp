@@ -267,7 +267,7 @@ void __fastcall ClearTimerList(::SGAMEDATA * pGame, ::UNIT * pUnit) {
 // PlayerCancelMapReveal @ 00554570 ends in RET 0xc, and DefaultCallback is
 // already declared with those five.
 // fpTimerFunction (two parameters) is still correct for the OTHER population -
-// Object::pTimerMethods and Item::pTimerMethods are called at 00586b19 and 00562de9 with
+// the scpfnEventFunctions tables of objects and items are called at 00586b19 and 00562de9 with
 // MOV EDX / MOV ECX and NO pushes. One typedef was covering both records; do not merge
 // them again.
 // 1.14d mac: 001ab370

@@ -146,7 +146,7 @@ UNIT.pDrlgAct backref # pGame->pAct[nAct] SUnit.cpp:1620/2100
 when UNIT.pPath on eType 0,1,3->pDynamicPath 2,4,5->pStaticPath else=skip # Units.cpp GetPrecisionX: dynamic unless OBJECT/ITEM/WARP; FreeServerUnit SUnit.cpp:2301-2332
 UNIT.hAnimSequence txt # Merc::GetSequenceTxt -> MonSeqMonsterTbls.pMonSeqTxt (row of pTxtMonSeq) Units.cpp:1239
 UNIT.pAnimData asset animdata # record of the loaded AnimData table (AnimTblsGet), AnimTbls.cpp:163; process-wide file data
-UNIT.pGfxInfo client # only set in D2Client (Wall2.cpp:211)
+UNIT.uGfx.hGFX client # only set in D2Client (Wall2.cpp:211)
 UNIT.pGfxDataCopy client # only set in D2Client (CUnit.cpp:1168)
 UNIT.pStatsEx own # alloc StatsEx.cpp:1810 AllocStatListEx / free StatsEx.cpp:1787 FreeStatListMemory from Units::Free Units.cpp:434
 UNIT.pInventory own # alloc Inventory::CreatePlayerInventory Player.cpp:116 / free Inventory::FreeInventory Player.cpp:161, Monster.cpp:195; NPC (interact) monsters share the sunitproxy inventory (sunitproxy.cpp:1059-1064), live for the game
@@ -221,7 +221,7 @@ when D2SUnitMsgStrc.uArgs on nOpcode 0x23->s23 0x99->s99 0x9a->s9A 0x9e->s9E 0xa
 D2MonsterDataMinionList.pNext link # list owned through D2AiGeneralStrc.ptParty
 
 # == D2MapAIStrc ==
-D2MapAIStrc.pPosition own_array len=nSize # alloc Preset.cpp:933 CopyMapAI (nSize*sizeof(D2PathPosStrc)) / free Preset::FreeSpawnPointList AiGeneral.cpp:728
+D2MapAIStrc.pPosition own_array len=nNodes # alloc Preset.cpp:933 CopyMapAI (nNodes*sizeof(D2PathPosStrc)) / free Preset::FreeSpawnPointList AiGeneral.cpp:728
 
 # == D2UnitDataPlayerStrc ==
 D2UnitDataPlayerStrc.pQuestRecord own # per difficulty: alloc Units.cpp:1946 / free QuestRecord::FreeQuestRecordPool Units.cpp:1978

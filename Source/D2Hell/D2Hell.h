@@ -56,7 +56,7 @@ void FaultShowFormattedErrorWithArgs(uint32_t nErrorCode, ...);
 LPVOID __fastcall D2MemVirtualAlloc(SIZE_T nSize);
 void __fastcall D2MemVirtualFree(LPVOID pAddress);
 void __fastcall D2MemCopyRows(char * pCharSelComp, uint8_t * pSrc, int32_t nDstStride, int32_t nSrcStride, int32_t nRows, uint32_t nBytesPerRow);
-int32_t D2MemFindLowestSetBit(uint32_t dwMask);
+int32_t GetFirstBit(uint32_t dwMask);
 uint32_t __fastcall CRC32Calc(uint8_t * pbData, int dwSize);
 int __fastcall StringLength(char * szText);
 } // namespace D2Hell

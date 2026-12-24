@@ -288,7 +288,7 @@ struct D2PathPosStrc {
 #ifndef D2_DEFINED_D2MapAIStrc
 #define D2_DEFINED_D2MapAIStrc
 struct D2MapAIStrc {
-    /* 0x00 */ int nSize;
+    /* 0x00 */ int nNodes;
     /* 0x04 */ struct D2PathPosStrc * pPosition;
 };
 

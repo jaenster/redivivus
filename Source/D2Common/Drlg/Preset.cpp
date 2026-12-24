@@ -855,7 +855,7 @@ void __fastcall ParsePresetsOfDrlgFile(D2DrlgFileStrc * pFile, D2PoolManagerStrc
           if (pPresetUnit) {
             pPresetUnit->pMapAI = D2_NEW_POOL_AT(nullptr, D2MapAIStrc, ".\\DRLG\\Preset.cpp", 0x4a8);
             pPresetUnit->pMapAI->pPosition = (D2PathPosStrc*)D2_ALLOC_POOL_AT(nullptr, nPoints * sizeof(D2PathPosStrc), ".\\DRLG\\Preset.cpp", 0x4a9);
-            pPresetUnit->pMapAI->nSize = nPoints;
+            pPresetUnit->pMapAI->nNodes = nPoints;
             for (int j = 0; j < nPoints; ++j) {
               pPresetUnit->pMapAI->pPosition[j].nXpos = *pData++;
               pPresetUnit->pMapAI->pPosition[j].nYpos = *pData++;
@@ -928,11 +928,11 @@ static D2_FORCEINLINE void FindCachedFile(D2DrlgFileStrc * * ppDrlgFile, D2DrlgF
 D2MapAIStrc * __fastcall CopyMapAI(D2PoolManagerStrc * pMemory, D2MapAIStrc * pSrcMapAI) {
     D2MapAIStrc* pNewMapAI = D2_NEW_POOL_AT(pMemory, D2MapAIStrc, ".\\DRLG\\Preset.cpp", 0x574);
     memset(pNewMapAI, 0, sizeof(*pNewMapAI));
-    int nMode = pSrcMapAI->nSize;
-    pNewMapAI->nSize = nMode;
+    int nMode = pSrcMapAI->nNodes;
+    pNewMapAI->nNodes = nMode;
     D2PathPosStrc* pData = (D2PathPosStrc*)D2_ALLOC_POOL_AT(pMemory, nMode * sizeof(D2PathPosStrc), ".\\DRLG\\Preset.cpp", 0x579);
     pNewMapAI->pPosition = pData;
-    memcpy(pData, pSrcMapAI->pPosition, pNewMapAI->nSize * sizeof(D2PathPosStrc));
+    memcpy(pData, pSrcMapAI->pPosition, pNewMapAI->nNodes * sizeof(D2PathPosStrc));
     return pNewMapAI;
 }
 
@@ -1696,7 +1696,7 @@ D2PresetUnitStrc * __fastcall CopyPresetUnit(D2PoolManagerStrc * pMemory, D2Pres
     pNewPreset->nFlags = pPresetUnit->nFlags;
     if (pPresetUnit->pMapAI) {
       pNewPreset->pMapAI = CopyMapAI(pMemory, pPresetUnit->pMapAI);
-      for (i = 0; i < (uint32_t)pNewPreset->pMapAI->nSize; i++) {
+      for (i = 0; i < (uint32_t)pNewPreset->pMapAI->nNodes; i++) {
         pNewPreset->pMapAI->pPosition[i].nXpos += nX;
         pNewPreset->pMapAI->pPosition[i].nYpos += nY;
       }

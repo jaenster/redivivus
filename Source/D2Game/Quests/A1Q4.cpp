@@ -1402,8 +1402,8 @@ void __fastcall SendStonesOrderToClient(::SGAMEDATA * pGame, ::UNIT * pUnit) {
       pClient = UNIT::SUnit::UnitGetClientDebug(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q4.cpp", 0x879);
       i = 0;
       do {
-        Cmd.aPayload[i] = pSubData->aStones[i] - 0x11;
-        if (Cmd.aPayload[i] >= (uint16_t)5) {
+        Cmd.wOrder[i] = pSubData->aStones[i] - 0x11;
+        if (Cmd.wOrder[i] >= (uint16_t)5) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x87f);
           exit(-1);
         }
@@ -1512,7 +1512,7 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     pQuestArgs->pTarget->dwDropItemCode = 0x20737076;
     for (int i = 0; i < 8; i++) {
       int32_t nItemLevel;
-      ITEMS::Items::Drop::RewardItemToDrop(pQuestArgs->pGame, pQuestArgs->pTarget, QUALITY_INVALID, &nItemLevel, nullptr, -1, 0);
+      ITEMS::Items::Drop::RewardItemToDrop(pQuestArgs->pGame, pQuestArgs->pTarget, ITEMMODTYPE_ANY, &nItemLevel, nullptr, -1, 0);
     }
 }
 

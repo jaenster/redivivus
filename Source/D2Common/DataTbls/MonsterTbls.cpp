@@ -778,15 +778,15 @@ D2ParsedTreasureClassStrc * __fastcall TcExtendTreasureClassSize(char * szText) 
 }
 
 // 1.14d mac: 001482ab
-void __fastcall ResizeParsedTCEntries(D2ParsedTreasureClassStrc * pParsedTC, int32_t nCount) {
-    D2ParsedTreasureClassEntriesStrc* pNewEntries = (D2ParsedTreasureClassEntriesStrc*)D2_REALLOC_POOL_AT(nullptr, pParsedTC->pEntries, nCount * sizeof(D2ParsedTreasureClassEntriesStrc), ".\\DATATBLS\\MonsterTbls.cpp", 0x3ba);
-    pParsedTC->pEntries = pNewEntries;
-    memset(pNewEntries + pParsedTC->nEntriesCount, 0, (nCount - pParsedTC->nEntriesCount) * sizeof(D2ParsedTreasureClassEntriesStrc));
-    pParsedTC->nEntriesCount = nCount;
+void __fastcall ResizeParsedTCEntries(D2ParsedTreasureClassStrc * pTC, int32_t nNodes) {
+    D2ParsedTreasureClassEntriesStrc* pNewEntries = (D2ParsedTreasureClassEntriesStrc*)D2_REALLOC_POOL_AT(nullptr, pTC->pEntries, nNodes * sizeof(D2ParsedTreasureClassEntriesStrc), ".\\DATATBLS\\MonsterTbls.cpp", 0x3ba);
+    pTC->pEntries = pNewEntries;
+    memset(pNewEntries + pTC->nNumEntries, 0, (nNodes - pTC->nNumEntries) * sizeof(D2ParsedTreasureClassEntriesStrc));
+    pTC->nNumEntries = nNodes;
 }
 
 D2ParsedTreasureClassEntriesStrc * __fastcall AddOneParsedTCEntry(D2ParsedTreasureClassStrc * pParsedTC) {
-    int nNewEntryIdx = pParsedTC->nEntriesCount;
+    int nNewEntryIdx = pParsedTC->nNumEntries;
     ResizeParsedTCEntries(pParsedTC, nNewEntryIdx + 1);
     pParsedTC->pEntries[nNewEntryIdx].nCumulativeWeightClassic = pParsedTC->nTotalWeightClassic;
     pParsedTC->pEntries[nNewEntryIdx].nCumulativeWeightExpansion = pParsedTC->nTotalWeightExpansion;
@@ -795,41 +795,41 @@ D2ParsedTreasureClassEntriesStrc * __fastcall AddOneParsedTCEntry(D2ParsedTreasu
 
 // Fixes up the cumulative weight arrays in a parsed TreasureClass after a single entry's rarity changes. Updates the expansion cumulative weights for all subsequent entries and the total, and (when bIsNotVersion100==0) does the same for classic cumulative weights. In: pParsedTC, pParsedTCEntry, new nRarity value, bIsNotVersion100 flag.
 // 1.14d mac: 0014831b
-void __fastcall AdjustRarities(D2ParsedTreasureClassStrc * pParsedTC, D2ParsedTreasureClassEntriesStrc * pParsedTCEntry, int32_t nRarity, BOOL bIsNotVersion100) {
+void __fastcall AdjustRarities(D2ParsedTreasureClassStrc * pTC, D2ParsedTreasureClassEntriesStrc * pParsedTCEntry, int32_t nRarity, BOOL bIsNotVersion100) {
     intptr_t nClassicCumul;
     int32_t nTotalWeight;
     uint8_t* pCumulEntry;
-    intptr_t nEntryIdx = ((intptr_t)pParsedTCEntry - (intptr_t)pParsedTC->pEntries) / 0x1c;
-    if (nEntryIdx == pParsedTC->nEntriesCount - 1) {
-      nTotalWeight = pParsedTC->nTotalWeightExpansion;
+    intptr_t nNodeIdx = ((intptr_t)pParsedTCEntry - (intptr_t)pTC->pEntries) / 0x1c;
+    if (nNodeIdx == pTC->nNumEntries - 1) {
+      nTotalWeight = pTC->nTotalWeightExpansion;
     } else {
-      nTotalWeight = pParsedTC->pEntries[nEntryIdx + 1].nCumulativeWeightExpansion;
+      nTotalWeight = pTC->pEntries[nNodeIdx + 1].nCumulativeWeightExpansion;
     }
 
     int nExpCumul = nTotalWeight - pParsedTCEntry->nCumulativeWeightExpansion;
     if (nExpCumul != nRarity) {
       intptr_t nRarityDelta;
       nExpCumul = nRarity - nExpCumul;
-      pParsedTC->nTotalWeightExpansion += nExpCumul;
-      nClassicCumul = nEntryIdx + 1;
-      if (nClassicCumul < pParsedTC->nEntriesCount) {
+      pTC->nTotalWeightExpansion += nExpCumul;
+      nClassicCumul = nNodeIdx + 1;
+      if (nClassicCumul < pTC->nNumEntries) {
         nRarityDelta = nClassicCumul * 0x1c;
         do {
-          pCumulEntry = pParsedTC->pEntries->pad26 + nRarityDelta - 0x16;
+          pCumulEntry = pTC->pEntries->pad26 + nRarityDelta - 0x16;
           *(int*)pCumulEntry += nExpCumul;
           nClassicCumul++;
           nRarityDelta += 0x1c;
-        } while (nClassicCumul < pParsedTC->nEntriesCount);
+        } while (nClassicCumul < pTC->nNumEntries);
       }
     }
     if (bIsNotVersion100) {
       return;
     }
-    if (nEntryIdx == pParsedTC->nEntriesCount - 1) {
-      nTotalWeight = pParsedTC->nTotalWeightClassic;
+    if (nNodeIdx == pTC->nNumEntries - 1) {
+      nTotalWeight = pTC->nTotalWeightClassic;
       nExpCumul = nTotalWeight - pParsedTCEntry->nCumulativeWeightClassic;
     } else {
-      nTotalWeight = pParsedTC->pEntries[nEntryIdx + 1].nCumulativeWeightClassic;
+      nTotalWeight = pTC->pEntries[nNodeIdx + 1].nCumulativeWeightClassic;
       nExpCumul = nTotalWeight - pParsedTCEntry->nCumulativeWeightClassic;
     }
     if (nExpCumul == nRarity) {
@@ -837,19 +837,19 @@ void __fastcall AdjustRarities(D2ParsedTreasureClassStrc * pParsedTC, D2ParsedTr
     }
 
     nExpCumul = nRarity - nExpCumul;
-    pParsedTC->nTotalWeightClassic += nExpCumul;
-    nEntryIdx++;
-    if (nEntryIdx >= pParsedTC->nEntriesCount) {
+    pTC->nTotalWeightClassic += nExpCumul;
+    nNodeIdx++;
+    if (nNodeIdx >= pTC->nNumEntries) {
       return;
     }
 
-    nClassicCumul = nEntryIdx * 0x1c;
+    nClassicCumul = nNodeIdx * 0x1c;
     do {
-      pCumulEntry = pParsedTC->pEntries->pad26 + nClassicCumul - 0x1a;
+      pCumulEntry = pTC->pEntries->pad26 + nClassicCumul - 0x1a;
       *(int*)pCumulEntry += nExpCumul;
-      nEntryIdx++;
+      nNodeIdx++;
       nClassicCumul += 0x1c;
-    } while (nEntryIdx < pParsedTC->nEntriesCount);
+    } while (nNodeIdx < pTC->nNumEntries);
 }
 
 // One-time initialization that auto-generates level-banded treasure classes for each spawnable item type. For every ItemTypes.txt record that has auto-TC enabled (szCode[0x1d] != 0), creates TC entries named "&lt;typeCode&gt;&lt;level&gt;" (level 3..96 step 3) via TcExtendTreasureClassSize, then populates each TC with items whose nLevel falls within the band, excluding missile potions and marking LoD-only items with ETREASURE_CLASS_EXPANSION. Calls AdjustRarities to finalize drop weights.

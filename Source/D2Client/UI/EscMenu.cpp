@@ -59451,7 +59451,7 @@ void __fastcall ShowMenu(int32_t bHideUI, int32_t nMenuIndex) {
     eD2UIvars ePrevUIMode;
     if (bHideUI) {
       uint32_t uTableFlags;
-      ePrevUIMode = UI_GAME;
+      ePrevUIMode = UI_STATE_SHARE;
       uTableFlags = 0;
       do {
         gaEscMenuUIFlags[uTableFlags].nSavedState = 0;
@@ -59526,7 +59526,7 @@ void __fastcall RestoreUIState(int32_t bRestoreFlags) {
       return;
     }
 
-    eD2UIvars eUI = UI_GAME;
+    eD2UIvars eUI = UI_STATE_SHARE;
     uint32_t nFlagOffset = 0;
     do {
       if (gaEscMenuUIFlags[nFlagOffset].nSavedState) {

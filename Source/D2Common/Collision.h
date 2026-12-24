@@ -34,10 +34,10 @@ typedef int32_t (__fastcall *pfnUnitProximityTest)(struct UNIT * pUnit, void * p
 // Data types
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
 struct D2BoundingBoxStrc {
-    /* 0x00 */ int nLeft;
-    /* 0x04 */ int nBottom;
-    /* 0x08 */ int nRight;
-    /* 0x0C */ int nTop;
+    /* 0x00 */ int left;
+    /* 0x04 */ int top;
+    /* 0x08 */ int right;
+    /* 0x0C */ int bottom;
 };
 
 #endif // D2_MODULE_D2Common
@@ -85,7 +85,7 @@ void __fastcall TileLibraryUpdateCollision(struct ROOM * pRoom, struct D2DrlgTil
 uint32_t Unknown1();
 // Allocates and populates the collision grid (D2RoomCollisionGridStrc) for pRoom from the server memory pool. Copies room coordinates into the grid header, zeroes the map, then calls sTileLibraryInitCollision for floor, wall, and roof tile layers of each adjacent room. Side effect: sets the collision grid pointer in pRoom via DrlgRoomSetCollisionGridInRoom.
 // @sourcefile .\COLLISN\Collisn.cpp
-void __fastcall AllocRoomCollisionGrid(struct D2PoolManagerStrc * pMemPool, struct ROOM * pRoom);
+void __fastcall AllocRoomCollisionGrid(struct D2PoolManagerStrc * pMemPool, struct ROOM * pRoomCenter);
 // @sourcefile .\COLLISN\Collisn.cpp
 void __fastcall FreeRoomCollisionGrid(struct D2PoolManagerStrc * pMemory, struct ROOM * pRoom);
 // The two stack locals at -0x38 and -0x28 are ONE D2BoundingBoxStrc[3]. sBoundnigBoxAdaptBoundingBoxToGrid (0064cdf0) writes up to 3 sub-boxes through the pointer it is handed and the loop here walks elements 1..n-1 from it; naming only the first two elements made the callee's third write land on whatever local the compiler put next, which smashed pCollisionGrid with a tile coordinate.

@@ -66,7 +66,7 @@ TEST_CASE("quests: A3Q1 Hratli's end init finds him alive and the map AI goes to
     D2PathPosStrc tPos;
     memset(&tPos, 0, sizeof(tPos));
     D2MapAIStrc tMap;
-    tMap.nSize = 1;
+    tMap.nNodes = 1;
     tMap.pPosition = &tPos;
     memset(pBlock, 0, sizeof(*pBlock));
     pBlock->pDrlgMap = &tMap;
@@ -84,7 +84,7 @@ TEST_CASE("quests: A3Q1 Hratli's end init finds him alive and the map AI goes to
 
     // InitHratliMapAi: stores the map; with the map-AI flag and Hratli alive it moves it to him
     D2MapAIStrc tMap2;
-    tMap2.nSize = 1;
+    tMap2.nNodes = 1;
     tMap2.pPosition = &tPos;
     pBlock->bDrlgMapTaken = 0;
     pBlock->bHratliMapAiSet = 0;

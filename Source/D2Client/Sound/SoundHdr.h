@@ -40,7 +40,7 @@ struct D2SoundsTxt * __fastcall SoundsGetLineBySoundId(int32_t nSoundId);
 int __fastcall GetSoundGroupStartIndex(int32_t nSoundId);
 uint8_t __fastcall GetSoundGroupSize(int32_t nSoundId);
 uint32_t __fastcall GetSoundLoopFlag(int32_t nSoundId);
-struct D2SoundEnvironTxt * __fastcall GetSoundEnvironLine(int32_t nSoundEnviron);
+struct D2SoundEnvironTxt * __fastcall GetSoundEnvironLine(int32_t eSoundEnviron);
 // @sourcefile .\Sound\SoundHdr.cpp
 void __stdcall AllocTxtSoundsSoundenviron();
 void __fastcall Init(BOOL bBackgroundActive);

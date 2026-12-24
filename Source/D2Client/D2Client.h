@@ -462,7 +462,7 @@ struct D2BNetGatewayAccessStr {
     /* 0x0C */ int nCurGatewayIdx; // Current gateway index; returned by CurGateway(), set by SetCurGateway()
     /* 0x10 */ char * pGatewayData; // Allocated buffer containing raw registry gateway list data
     /* 0x14 */ uint32_t nGatewayDataSize; // Size in bytes of pGatewayData buffer
-    /* 0x18 */ uint32_t nFormatVersion; // Parsed version number from list header; must be >= 1000 or list is auto-deleted
+    /* 0x18 */ uint32_t regionListVersion; // Parsed version number from list header; must be >= 1000 or list is auto-deleted
     /* 0x1C */ int bIsOverride; // 1 = loaded from Override Battle.net gateways key; 0 = default Diablo II key
     /* 0x20 */ void * pRealmsData; // Realms.bin loaded into memory; iterated as double-null-terminated string list
 };
@@ -1600,7 +1600,10 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdAddToMercenaryListStrc {
 D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdQuestDataStrc {
     /* 0x00 */ uint8_t nPacketId; // 0x50
     /* 0x01 */ uint16_t nMessageType; // 1/2/4/0xd/0x17 or quest id (Q36)
-    /* 0x03 */ uint16_t aPayload[6]; // word stores at +3,+5,+7; stone-order word loop from +3
+    /* 0x03 */ union {
+        uint16_t aPayload[6]; // word stores at +3,+5,+7; stone-order word loop from +3
+        uint16_t wOrder[5]; // message 4: the order of the stones
+    };
 }; D2_PACKED_END
 #endif // D2_DEFINED_D2SCmdQuestDataStrc
 #ifndef D2_DEFINED_D2SCmdNewObjectStrc

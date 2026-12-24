@@ -43,14 +43,23 @@ struct D2CodecBitStateStrc {
 
 #endif // D2_DEFINED_D2CodecBitStateStrc
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2CMP)
+// What the decoder keeps of the sprite it decodes.
+struct D2CodecSpriteStrc {
+    /* 0x00 */ uint32_t dwVersion;
+    /* 0x04 */ uint32_t dwFlags;
+    /* 0x08 */ uint32_t directions;
+    /* 0x0C */ uint32_t cellsPerDirection;
+    /* 0x10 */ uint32_t field_0x10;
+};
+
 struct D2CodecFrameBoundsStrc {
-    /* 0x00 */ uint32_t * pFrameData; // frame header this bounds set was computed from
+    /* 0x00 */ struct D2CodecSpriteStrc * sprite;
     /* 0x04 */ struct D2CodecFrameComponentStrc * pFrameArray; // base of the D2CodecFrameComponentStrc array
     /* 0x08 */ int32_t nMinX; // smallest nXOffset across the frame components
     /* 0x0C */ int32_t nMinY;
     /* 0x10 */ int32_t nWidth; // nMaxX - nMinX; the decode stride
     /* 0x14 */ int32_t nHeight; // nMaxYExtent - nMinY
-    /* 0x18 */ int32_t nMaxXAccum; // widest nXOffset + nWidth seen while scanning the components
+    /* 0x18 */ int32_t dir; // direction these bounds are of
     /* 0x1C */ int32_t cellCount;
     /* 0x20 */ int32_t blockCount; // counted by sInitFrameIterator
     /* 0x24 */ int32_t blocksPerFrame; // ((h+3)/4)*((w+3)/4); one 20-byte decode record per block
