@@ -62,7 +62,8 @@ fi
 xcrun simctl launch --console "$sim" "$id" >> "$work/log.txt" 2>&1 &
 
 if [ -z "$data" ]; then
-    wait_for 90 "it starts and asks for the game's files" said 'Win32Posix: not in '
+    # The first start in a new simulator can take minutes on a busy CI machine.
+    wait_for 300 "it starts and asks for the game's files" said 'Win32Posix: not in '
 else
     save="$home/Documents/Save/Smoke.d2s"
     wait_for 90 "a character is made" test -s "$save"
