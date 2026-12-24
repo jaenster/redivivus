@@ -1552,7 +1552,6 @@ static BOOL __stdcall sShrinesGemShrineSpawnGem(int32_t nItemClassId, ::UNIT * p
 // Gem Shrine activation handler. Iterates the activating player's gem inventory (type 0x14) and upgrades the first upgradeable gem by spawning its BetterGem entry via sShrinesGemShrineSpawnGem. If no upgrade is possible (no gems or all already max-grade), picks a random chipped gem type (gcw/gcr/gcg/gcb/gcy/gcv) by seeding on the player unit and spawns it. Halts with an internal error if a gem item code fails to resolve.
 // 1.14d mac: 001f4222
 void __fastcall ShrinesGemShrineFunc(D2ObjectOperateFnArg * pArguments, D2ShrinesTxt * pTxtShrines) {
-    int32_t nItemClassId;
     BOOL bGemSpawnSucceeded;
     uint32_t acItemCode;
     D2InventoryStrc* pInventory = pArguments->hPlayer->pInventory;
@@ -1565,13 +1564,13 @@ void __fastcall ShrinesGemShrineFunc(D2ObjectOperateFnArg * pArguments, D2Shrine
         }
         pItemTxt = D2Common::DATATBLS::ItemTbls::ItemsGetLine(!pGemItem ? -1 : UnitGetClass(pGemItem));
         if (pItemTxt->dwBetterGem != 0x206e6f6e) {
-          nItemClassId = D2Common::DATATBLS::ItemTbls::ItemsConvertItemCodeToItemClassId(pItemTxt->dwBetterGem);
-          if (nItemClassId == -1) {
+          int32_t nBetterGemIndex = D2Common::DATATBLS::ItemTbls::ItemsConvertItemCodeToItemClassId(pItemTxt->dwBetterGem);
+          if (nBetterGemIndex == -1) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x823);
             exit(-1);
           }
 
-          bGemSpawnSucceeded = sShrinesGemShrineSpawnGem(nItemClassId, pGemItem, pArguments->sArg.pGame, pArguments->hPlayer);
+          bGemSpawnSucceeded = sShrinesGemShrineSpawnGem(nBetterGemIndex, pGemItem, pArguments->sArg.pGame, pArguments->hPlayer);
           if (bGemSpawnSucceeded) {
             bUpgradePerformed = TRUE;
             pGemItem = 0;
@@ -1607,13 +1606,13 @@ void __fastcall ShrinesGemShrineFunc(D2ObjectOperateFnArg * pArguments, D2Shrine
         acItemCode = 0x20766367;
     }
 
-    nItemClassId = D2Common::DATATBLS::ItemTbls::ItemsConvertItemCodeToItemClassId(acItemCode);
-    if (nItemClassId == -1) {
+    int32_t nNewGemIndex = D2Common::DATATBLS::ItemTbls::ItemsConvertItemCodeToItemClassId(acItemCode);
+    if (nNewGemIndex == -1) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x84c);
       exit(-1);
     }
 
-    sShrinesGemShrineSpawnGem(nItemClassId, nullptr, pArguments->sArg.pGame, pArguments->hPlayer);
+    sShrinesGemShrineSpawnGem(nNewGemIndex, nullptr, pArguments->sArg.pGame, pArguments->hPlayer);
     return;
 }
 
@@ -3309,15 +3308,15 @@ void __fastcall ObjmodeFinalizePortalLink(::SGAMEDATA * pGame, ::UNIT * pOwner, 
     int nUnitGUID = UnitGetId(pDstPortal); // steer-ok: the original reads the GUID before the UnitGetRoom call
     D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UnitGetRoom(pDstPortal), UNIT_OBJECT, nUnitGUID);
     UNIT::SUnit::FreeServerUnit(pGame, pDstPortal);
-    pBluePortal = SKILLS::SkillsServer::LinkPortal(pGame, pOwner, pBluePortal, dwParam2, D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(D2Common::Units::UnitGetRoom(pBluePortal)));
-    if (!pBluePortal) {
+    ::UNIT* pOtherPortal = SKILLS::SkillsServer::LinkPortal(pGame, pOwner, pBluePortal, dwParam2, D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(D2Common::Units::UnitGetRoom(pBluePortal)));
+    if (!pOtherPortal) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x11fb);
       exit(-1);
     }
 
-    byPortalFlags = D2Common::Units::GetObjectPortalFlags(pBluePortal);
+    byPortalFlags = D2Common::Units::GetObjectPortalFlags(pOtherPortal);
     byPortalFlags |= 3;
-    D2Common::Units::SetObjectPortalFlags(pBluePortal, byPortalFlags);
+    D2Common::Units::SetObjectPortalFlags(pOtherPortal, byPortalFlags);
 }
 
 void __stdcall ObjmodeFinalizePortalLinkHaltTail(int nLine) {

@@ -111,7 +111,7 @@
       ]
     },
     {
-      "name": "FindLowestSetBitThunk",
+      "name": "GetFirstBitThunk",
       "address": "00600c60",
       "lines": [
         {
@@ -121,8 +121,8 @@
       ],
       "namespace": "D2CMP::Pallete",
       "calledFunctions": [
-        "FindLowestSetBitThunk",
-        "D2MemFindLowestSetBit"
+        "GetFirstBitThunk",
+        "GetFirstBit"
       ],
       "dh": "1a1cbc3d",
       "paramStorage": [
@@ -144,7 +144,7 @@
       "namespace": "D2CMP::Pallete",
       "calledFunctions": [
         "PaletteGetColorShiftIndex",
-        "D2MemFindLowestSetBit"
+        "GetFirstBit"
       ],
       "usedTypes": [
         "int32_t",

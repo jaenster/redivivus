@@ -126,7 +126,7 @@ void __fastcall DrawDrawRoomUnits(ROOM * pRoom) {
           // runs in 1.14d: warps never get a pGfxInfo (InitCommonData skips InitUnitGfx for
           // UNIT_ROOMTILE and AllocUnit zeroes the unit), and nothing calls this function. The next
           // link is read as 4 bytes, as the 32-bit pointer was.
-          for (D2GfxInfoStrc* pGfxInfo = pUnit->pGfxInfo; pGfxInfo; pGfxInfo = (D2GfxInfoStrc*)(uintptr_t)*(uint32_t*)(pGfxInfo->nComponentFlags + 0x20)) {
+          for (D2GfxInfoStrc* pGfxInfo = pUnit->uGfx.hGFX; pGfxInfo; pGfxInfo = (D2GfxInfoStrc*)(uintptr_t)*(uint32_t*)(pGfxInfo->nComponentFlags + 0x20)) {
             D2gfx::D2GFX::DrawLine(D2Common::Units::GetScreenX(pUnit) - MouseXOffset, D2Common::Units::GetScreenY(pUnit) - MouseYOffset, *(int*)pGfxInfo->nComponentFlags - MouseXOffset, *(int*)(pGfxInfo->nComponentFlags + 4) - MouseYOffset, 0xff, 0xff);
           }
         }

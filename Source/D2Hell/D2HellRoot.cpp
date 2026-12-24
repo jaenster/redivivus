@@ -874,7 +874,7 @@ BOOL __fastcall D2MemCompareBytes(uint8_t * pBuf1, uint8_t * pBuf2, uint32_t nBy
 }
 
 // 1.14d mac: 002b6eb6
-int32_t D2MemFindLowestSetBit(uint32_t dwMask) {
+int32_t GetFirstBit(uint32_t dwMask) {
     if (!dwMask) {
       return 0;
     }

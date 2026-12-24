@@ -82,7 +82,7 @@ struct COGLTextures {
     /* 0x1C */ int nBytesPerPixel;
     /* 0x20 */ int field_0x20[6];
     /* 0x38 */ void * pStagingAlloc;
-    /* 0x3C */ BYTE * pStaging;
+    /* 0x3C */ BYTE * mScratchBuffer;
     /* 0x40 */ int nUsedBytes;
     /* 0x44 */ struct D2TextureNodeStrc * pNodes;
     /* 0x48 */ int nNodeCount;

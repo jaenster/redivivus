@@ -77,10 +77,10 @@ void CD2TEXTURES_Init(::CD2Textures * pThis, int nBytesPerPixel) {
       pDest = D2_ALLOC_AT(nAllocSize, "/Users/bclemetson/dev/diablo2/Diablo2/Source/DiabloAll/../MacSpecific/Source/CD2Textures/CD2Textures.cpp", 0xb8);
       pThis->pStagingAlloc = pDest;
       Storm::Source::SMem::SMemZero(pDest, nAllocSize);
-      pThis->pStaging = (uint8_t*)((uintptr_t)pThis->pStagingAlloc + 0x1fU & -32);
+      pThis->mScratchBuffer = (uint8_t*)((uintptr_t)pThis->pStagingAlloc + 0x1fU & -32);
     } else {
       pThis->pStagingAlloc = 0;
-      pThis->pStaging = 0;
+      pThis->mScratchBuffer = 0;
     }
 
     int nMemorySize = pThis->vptr->GetFreeMemory(pThis, false);
@@ -178,7 +178,7 @@ int CreateTexture(::CD2Textures * pThis, void * pPixels, int nWidth, int nHeight
       pEntry->nWidth = nPow2Width;
       pEntry->nHeight = nPow2Height;
       CD2TEXTURES_SetEntryOwner(pTextures, pEntry, nOwnerType, pOwner, nOwnerIndex, nOwnerKey);
-      pPixels = pThis->pStaging;
+      pPixels = pThis->mScratchBuffer;
     }
 
     while (true) {

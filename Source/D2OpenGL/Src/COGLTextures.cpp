@@ -122,7 +122,7 @@ void ConvertPixels(::COGLTextures * pThis, int texWidth, int nTexHeight, int ima
     int nQuad;
     int nCol;
     int nRow;
-    uint8_t* pDst = pThis->pStaging + (nTexHeight - nSrcHeight) * texWidth * 4;
+    uint8_t* pDst = pThis->mScratchBuffer + (nTexHeight - nSrcHeight) * texWidth * 4;
     if (texWidth & 3U) {
       pInstruction = Fog::Src::ErrorManager::GetInstructionPointer();
       fp_fatal("Unrecoverable internal error %08x line %d", pInstruction, 0xd1);

@@ -37,6 +37,7 @@ const struct {
     const char * szOld;
     const char * szNew;
 } kRenamedFields[] = {
+    {"UNIT", "pGfxInfo", "uGfx.hGFX"},
     {"D2InventoryGridInfoStrc", "bWidth", "bCols"},
     {"D2InventoryGridInfoStrc", "bHeight", "bRows"},
     {"D2DrlgEnvironmentStrc", "nTimeRate", "nCycleTime"},

@@ -93,7 +93,7 @@ struct COGLAGPTextures {
     /* 0x001C */ int nBytesPerPixel;
     /* 0x0020 */ int field_0x20[6];
     /* 0x0038 */ void * pStagingAlloc;
-    /* 0x003C */ BYTE * pStaging;
+    /* 0x003C */ BYTE * mScratchBuffer;
     /* 0x0040 */ int nUsedBytes;
     /* 0x0044 */ struct D2TextureNodeStrc * pNodes;
     /* 0x0048 */ int nNodeCount;

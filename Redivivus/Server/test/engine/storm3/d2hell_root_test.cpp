@@ -131,11 +131,11 @@ TEST_CASE("d2hell: FogFindCharInString returns the last match and StringLength c
 }
 
 // 00517abb: BSF + 1, and 0 for an empty mask.
-TEST_CASE("d2hell: D2MemFindLowestSetBit is one-based") {
-    CHECK(D2Hell::D2MemFindLowestSetBit(0) == 0);
-    CHECK(D2Hell::D2MemFindLowestSetBit(1) == 1);
-    CHECK(D2Hell::D2MemFindLowestSetBit(0x18) == 4);
-    CHECK(D2Hell::D2MemFindLowestSetBit(0x80000000u) == 32);
+TEST_CASE("d2hell: GetFirstBit is one-based") {
+    CHECK(D2Hell::GetFirstBit(0) == 0);
+    CHECK(D2Hell::GetFirstBit(1) == 1);
+    CHECK(D2Hell::GetFirstBit(0x18) == 4);
+    CHECK(D2Hell::GetFirstBit(0x80000000u) == 32);
 }
 
 // 00517a36: up to three leading bytes one by one, then REPE CMPSD over the dwords.

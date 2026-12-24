@@ -1402,8 +1402,8 @@ void __fastcall SendStonesOrderToClient(::SGAMEDATA * pGame, ::UNIT * pUnit) {
       pClient = UNIT::SUnit::UnitGetClientDebug(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q4.cpp", 0x879);
       i = 0;
       do {
-        Cmd.aPayload[i] = pSubData->aStones[i] - 0x11;
-        if (Cmd.aPayload[i] >= (uint16_t)5) {
+        Cmd.wOrder[i] = pSubData->aStones[i] - 0x11;
+        if (Cmd.wOrder[i] >= (uint16_t)5) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x87f);
           exit(-1);
         }

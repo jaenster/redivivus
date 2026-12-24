@@ -536,11 +536,11 @@ void ConvertPixels(::COGLAGPTextures * pThis, int texWidth, int nTexHeight, int 
     int nColumn;
     int nOffset;
     int nRow;
-    uint8_t* pDst = pThis->pStaging;
+    uint8_t* pDst = pThis->mScratchBuffer;
     if (!pDst) {
       pvInstructionPointer = Fog::Src::ErrorManager::GetInstructionPointer();
       fp_fatal("Unrecoverable internal error %08x line %d", pvInstructionPointer, 0x369);
-      pDst = pThis->pStaging;
+      pDst = pThis->mScratchBuffer;
     }
     if (texWidth & 3U) {
       pvInstructionPointer = Fog::Src::ErrorManager::GetInstructionPointer();
@@ -649,10 +649,10 @@ int CreateTexture(::COGLAGPTextures * pThis, void * pPixels, int nWidth, int nHe
       pNode->nHeight = nTexHeight;
       nCursor = pThis->anCursor[nClass];
       pSlotBase = pThis->apPoolBase[nClass];
-      pThis->pStaging = pSlotBase + pThis->nBytesPerPixel * nTexHeight * nTexWidth * nCursor;
+      pThis->mScratchBuffer = pSlotBase + pThis->nBytesPerPixel * nTexHeight * nTexWidth * nCursor;
       COGLAGPTEXTURES_AllocTextureEntry(pThis, pNode, pSlotBase + pThis->nBytesPerPixel * nTexHeight * nTexWidth * nCursor);
       pThis->vptr->ConvertPixels((::CD2Textures*)pThis, nTexWidth, nTexHeight, nWidth, nHeight, (BYTE*)pPixels);
-      pThis->vptr->UploadTexture((::CD2Textures*)pThis, pNode, pThis->pStaging);
+      pThis->vptr->UploadTexture((::CD2Textures*)pThis, pNode, pThis->mScratchBuffer);
     }
 
     pThis->nUsedBytes = pThis->nUsedBytes + nTexHeight * nTexWidth * pThis->nBytesPerPixel + pThis->nTextureOverhead;

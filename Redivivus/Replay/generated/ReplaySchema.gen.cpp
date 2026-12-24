@@ -342,7 +342,7 @@ const F kFields10[] = {
     {"nActionFrame", RP_OFF(R10, nActionFrame), RP_SIZE(R10, nActionFrame) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"unk0x4F", RP_OFF(R10, unk0x4F), RP_SIZE(R10, unk0x4F) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pAnimData", RP_OFF(R10, pAnimData), RP_SIZE(R10, pAnimData) / 1, 1, {0, 0, 0}, kPointer, Label::Asset, -1, 0, -1, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"pGfxInfo", RP_OFF(R10, pGfxInfo), RP_SIZE(R10, pGfxInfo) / 1, 1, {0, 0, 0}, kSkip, Label::Client, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"uGfx.hGFX", RP_OFF(R10, uGfx.hGFX), RP_SIZE(R10, uGfx.hGFX) / 1, 1, {0, 0, 0}, kSkip, Label::Client, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pGfxDataCopy", RP_OFF(R10, pGfxDataCopy), RP_SIZE(R10, pGfxDataCopy) / 1, 1, {0, 0, 0}, kSkip, Label::Client, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pStatsEx", RP_OFF(R10, pStatsEx), RP_SIZE(R10, pStatsEx) / 1, 1, {0, 0, 0}, kPointer, Label::Own, 38, (uint32_t)sizeof(D2StatListExStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pInventory", RP_OFF(R10, pInventory), RP_SIZE(R10, pInventory) / 1, 1, {0, 0, 0}, kPointer, Label::Own, 39, (uint32_t)sizeof(D2InventoryStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
@@ -6275,8 +6275,8 @@ void UnitKey(const void * pUnit, uint32_t * pnType, uint32_t * pnGuid) {
 const Schema & GeneratedSchema() {
     static const Schema s = {
         kRecords, 192, kRules, 11, kTxt, 8, 0, 10,
-        0x8277370bfec02178ull, HostTxtRange, UnitKey, Expr, kAssetKinds, 4,
-        0xc202da580b5beaf5ull};
+        0xd9793f89be4602a2ull, HostTxtRange, UnitKey, Expr, kAssetKinds, 4,
+        0xa21354f8c4a5134dull};
     return s;
 }
 

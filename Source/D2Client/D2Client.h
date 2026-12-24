@@ -1600,7 +1600,10 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdAddToMercenaryListStrc {
 D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdQuestDataStrc {
     /* 0x00 */ uint8_t nPacketId; // 0x50
     /* 0x01 */ uint16_t nMessageType; // 1/2/4/0xd/0x17 or quest id (Q36)
-    /* 0x03 */ uint16_t aPayload[6]; // word stores at +3,+5,+7; stone-order word loop from +3
+    /* 0x03 */ union {
+        uint16_t aPayload[6]; // word stores at +3,+5,+7; stone-order word loop from +3
+        uint16_t wOrder[5]; // message 4: the order of the stones
+    };
 }; D2_PACKED_END
 #endif // D2_DEFINED_D2SCmdQuestDataStrc
 #ifndef D2_DEFINED_D2SCmdNewObjectStrc

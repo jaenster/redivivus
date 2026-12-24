@@ -61,6 +61,11 @@ struct D2DrlgPathNodeStrc {
 
 #endif // D2_MODULE_D2Common
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
+struct D2VelocityStrc {
+    /* 0x00 */ int nXV;
+    /* 0x04 */ int nYV;
+};
+
 // One straight path segment: UpdatePathVelocityAndDirection fills the direction and velocity
 // from the two points, StepPathWithCollisionCheck walks it in 16.16 steps.
 struct D2PathSegmentStrc {
@@ -241,7 +246,7 @@ int32_t __fastcall BuildCircularPathPoints(struct D2DynamicPathStrc * pStaticPat
 // Builds a set of randomized path waypoints using a seed-based random direction offset. Computes direction triplets and applies random perturbations to create organic-looking movement paths.
 int __fastcall BuildRandomizedPathPoints(struct D2DynamicPathStrc * pPathStrc, struct D2SeedStrc * pSeed);
 // Scales a direction vector by a velocity factor (fixed-point). Computes a normalized velocity direction and validates the resulting magnitude does not exceed 0x200000.
-void __fastcall ScaleVelocityVector(int32_t nVelocityScale, POINT * pPoint, uint32_t nPackedSrc, uint32_t nPackedDst);
+void __fastcall ScaleVelocityVector(int32_t nVelocityScale, struct D2VelocityStrc * pStep, uint32_t nPackedSrc, uint32_t nPackedDst);
 // Validates an entire path by checking collision between each consecutive pair of waypoints. For adjacent tiles, does a direct collision check; for distant tiles, uses ray collision testing. Returns 1 if valid, 0 if any segment is blocked.
 uint32_t __fastcall CheckFullPath(struct D2PathTypeArg * pPathTypeArgs);
 // Computes a simple distance heuristic between two packed coordinates: min(dx,dy) + max(dx,dy)*2. This is equivalent to a simple diagonal distance estimation.

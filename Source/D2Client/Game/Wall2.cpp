@@ -208,7 +208,7 @@ namespace D2Client::GAME::Wall2 {
 void __fastcall InitUnitGfx(::UNIT * pUnit) {
     int32_t nLine;
     D2GfxInfoStrc* pGfxInfo = Engine::Gfx::AllocGfxInfo();
-    pUnit->pGfxInfo = pGfxInfo;
+    pUnit->uGfx.hGFX = pGfxInfo;
     if (!pGfxInfo) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x16);
       exit(-1);

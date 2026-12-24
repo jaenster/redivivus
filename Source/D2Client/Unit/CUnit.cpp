@@ -425,7 +425,7 @@ D2GfxInfoStrc * __fastcall GetGfxInfo(::UNIT * pUnit) {
       return nullptr;
     }
 
-    return pUnit->pGfxInfo;
+    return pUnit->uGfx.hGFX;
 }
 
 void __fastcall SetGfxSequenceData(::UNIT * pUnit, DWORD dwCofDataFlags) {
@@ -434,7 +434,7 @@ void __fastcall SetGfxSequenceData(::UNIT * pUnit, DWORD dwCofDataFlags) {
       exit(-1);
     }
 
-    Engine::Gfx::SetCofDataFlags(pUnit->pGfxInfo, dwCofDataFlags);
+    Engine::Gfx::SetCofDataFlags(pUnit->uGfx.hGFX, dwCofDataFlags);
 }
 
 int32_t __fastcall GetGfxSequenceData(::UNIT * pUnit) {
@@ -444,7 +444,7 @@ int32_t __fastcall GetGfxSequenceData(::UNIT * pUnit) {
       exit(-1);
     }
 
-    nLine = Engine::Gfx::GetCofDataFlags(pUnit->pGfxInfo);
+    nLine = Engine::Gfx::GetCofDataFlags(pUnit->uGfx.hGFX);
     return nLine;
 }
 
@@ -454,7 +454,7 @@ void __fastcall SetPalShiftIndex(::UNIT * pUnit, int32_t nPalShiftIndex) {
       exit(-1);
     }
 
-    Engine::Gfx::SetPalShiftIndex(pUnit->pGfxInfo, nPalShiftIndex);
+    Engine::Gfx::SetPalShiftIndex(pUnit->uGfx.hGFX, nPalShiftIndex);
 }
 
 int32_t __fastcall GetPalShiftIndex(::UNIT * pUnit) {
@@ -464,7 +464,7 @@ int32_t __fastcall GetPalShiftIndex(::UNIT * pUnit) {
       exit(-1);
     }
 
-    nLine = Engine::Gfx::GetPalShiftIndex(pUnit->pGfxInfo);
+    nLine = Engine::Gfx::GetPalShiftIndex(pUnit->uGfx.hGFX);
     return nLine;
 }
 
@@ -2406,8 +2406,8 @@ static ::UNIT * __stdcall sInitCommonData(::UNIT * pUnit, int32_t nUnitGUID, int
       nPalShiftIdx = 2;
     }
 
-    Engine::Gfx::SetCofDataFlags(pUnit->pGfxInfo, nPalShiftIdx);
-    Engine::Gfx::SetPalShiftIndex(pUnit->pGfxInfo, nPalShiftIdx);
+    Engine::Gfx::SetCofDataFlags(pUnit->uGfx.hGFX, nPalShiftIdx);
+    Engine::Gfx::SetPalShiftIndex(pUnit->uGfx.hGFX, nPalShiftIdx);
     pUnit = sFinalizeCreation(pUnit);
     if (GAME::RosterPets::GetSkillId(UnitGetId(pUnit)) == 7) {
       D2RosterPetSeedStrc* pMercSeed = GAME::RosterPets::GetSeed(UnitGetId(pUnit));

@@ -1367,7 +1367,7 @@
       ]
     },
     {
-      "name": "D2MemFindLowestSetBit",
+      "name": "GetFirstBit",
       "address": "00517abb",
       "lines": [
         {
@@ -1377,7 +1377,7 @@
       ],
       "namespace": "D2Hell",
       "calledFunctions": [
-        "D2MemFindLowestSetBit"
+        "GetFirstBit"
       ],
       "usedTypes": [
         "int32_t",

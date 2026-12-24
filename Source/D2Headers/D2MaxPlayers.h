@@ -7,6 +7,7 @@
 #ifndef D2_MAX_PLAYERS
 #define D2_MAX_PLAYERS 8
 #endif
+#define MAX_PLAYERS_PER_GAME D2_MAX_PLAYERS // the original's name
 
 // The game's unit target lists (SGAMEDATA::pUnitNodes, GAME/Targets.cpp): one list per player slot
 // (the player and what follows it: its summons, its hireling), then two lists without an owner,

@@ -212,7 +212,7 @@ static BOOL __stdcall sFindNonBlockedDirectionFromTriplet(D2PathPointStrc tPoint
 
 // Raycasts a straight line from a packed source coord (tStartCoord, hi/lo = x/y) toward a packed destination coord (*pDestination) in fixed-point 16.16, stepping by the normalized velocity vector (pVelocity[0]/[1]) along the major axis. At each cell transition it calls Collision::CheckCollisionBlockPlayerType with the path's unit width and collision pattern. Returns 1 if the line is clear; on a blocked cell returns 0 and writes the last free position back into *pDestination. Degenerate inputs trigger UnrecoverableInternalErrorHalt.
 // Stack-slot reuse: the tStartCoord slot holds the packed current cell (Y << 16 | X) passed to CheckCollisionBlockPlayerType.
-static BOOL __stdcall sRaycastCollisionLine(D2DynamicPathStrc * pPathArg, POINT * pVelocity, D2PathPointStrc tStartCoord, D2PathPointStrc * pDestination) {
+static BOOL __stdcall sRaycastCollisionLine(D2DynamicPathStrc * pPathArg, D2VelocityStrc * pVelocity, D2PathPointStrc tStartCoord, D2PathPointStrc * pDestination) {
     ROOM* pRoom = pPathArg->pRoom;
     eD2CollisionShapeType nCollisionPattern = pPathArg->nCollisionPattern;
     int32_t nCollisionMask = pPathArg->nMoveTestCollisionMask;
@@ -222,8 +222,8 @@ static BOOL __stdcall sRaycastCollisionLine(D2DynamicPathStrc * pPathArg, POINT 
     D2PathPointStrc tTargetPoint = *pDestination;
     int nDeltaX = tTargetPoint.nX - (uint16_t)(nX >> 16);
     int nDeltaY = tTargetPoint.nY - (uint16_t)(nY >> 16);
-    int nVelocityX = pVelocity->x;
-    int nVelocityY = pVelocity->y;
+    int nVelocityX = pVelocity->nXV;
+    int nVelocityY = pVelocity->nYV;
     if (!((nVelocityX < 0 ? -nVelocityX : nVelocityX) > 0 || (nVelocityY < 0 ? -nVelocityY : nVelocityY) > 0)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6e);
       exit(-1);
@@ -756,12 +756,12 @@ int __fastcall BuildRandomizedPathPoints(D2DynamicPathStrc * pPathStrc, D2SeedSt
 }
 
 // Scales a direction vector by a velocity factor (fixed-point). Computes a normalized velocity direction and validates the resulting magnitude does not exceed 0x200000.
-void __fastcall ScaleVelocityVector(int32_t nVelocityScale, POINT * pPoint, uint32_t nPackedSrc, uint32_t nPackedDst) {
-    PATH::Path::DrlgPathCalcPathDirection(pPoint, &nPackedDst, nPackedSrc, nPackedDst);
-    int nVelX = pPoint->x * nVelocityScale >> 8;
-    int nVelY = pPoint->y * nVelocityScale >> 8;
-    pPoint->x = nVelX;
-    pPoint->y = nVelY;
+void __fastcall ScaleVelocityVector(int32_t nVelocityScale, D2VelocityStrc * pStep, uint32_t nPackedSrc, uint32_t nPackedDst) {
+    PATH::Path::DrlgPathCalcPathDirection((POINT*)pStep, &nPackedDst, nPackedSrc, nPackedDst);
+    int nVelX = pStep->nXV * nVelocityScale >> 8;
+    int nVelY = pStep->nYV * nVelocityScale >> 8;
+    pStep->nXV = nVelX;
+    pStep->nYV = nVelY;
     if (((nVelX < 0 ? -nVelX : nVelX) > (nVelY < 0 ? -nVelY : nVelY) ? (nVelX < 0 ? -nVelX : nVelX) : (nVelY < 0 ? -nVelY : nVelY)) >= (32 << GAME_FIXED_SHIFT)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x331);
       exit(-1);
@@ -775,14 +775,14 @@ static BOOL __stdcall sCheckRayCollisionToTarget(D2PathPointStrc tStartCoord, D2
       return 0;
     }
 
-    POINT tVelocity;
+    D2VelocityStrc tVelocity;
     ScaleVelocityVector(pDynamicPath->dwVelocity, &tVelocity, tStartCoord, tTargetCoord);
-    if (!((tVelocity.x < 0 ? -tVelocity.x : tVelocity.x) > 0 || (tVelocity.y < 0 ? -tVelocity.y : tVelocity.y) > 0)) {
+    if (!((tVelocity.nXV < 0 ? -tVelocity.nXV : tVelocity.nXV) > 0 || (tVelocity.nYV < 0 ? -tVelocity.nYV : tVelocity.nYV) > 0)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x342);
       exit(-1);
     }
 
-    NormalizeFixedPointPair((int*)&tVelocity.x, (int*)&tVelocity.y);
+    NormalizeFixedPointPair(&tVelocity.nXV, &tVelocity.nYV);
     return sRaycastCollisionLine(pDynamicPath, &tVelocity, tStartCoord, &tTargetCoord);
 }
 

@@ -2463,7 +2463,7 @@ static uint8_t __stdcall sCheckComponentType(uint32_t dwComponentMask, uint8_t b
       exit(-1);
     }
 
-    nLine = D2Hell::D2MemFindLowestSetBit(dwComponentMask);
+    nLine = D2Hell::GetFirstBit(dwComponentMask);
     if (!(gaComponentValidationData[(uint32_t)bComponentType + nLine * 0x40] <= 0x40)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x578);
       exit(-1);

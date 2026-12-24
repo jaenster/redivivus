@@ -53,7 +53,7 @@ BOOL __stdcall AllocEntry(D2TileLibraryEntryStrc * pTile, uint32_t dwFlags, uint
 } // namespace D2CMP::SRC::SpriteCache
 
 namespace D2Hell {
-int32_t D2MemFindLowestSetBit(uint32_t dwMask) {
+int32_t GetFirstBit(uint32_t dwMask) {
     return dwMask ? __builtin_ctz(dwMask) : -1;
 }
 } // namespace D2Hell

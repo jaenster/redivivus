@@ -234,16 +234,16 @@ TEST_CASE("d2common: a fixed-point pair is halved together until both fit 0x1000
 }
 
 TEST_CASE("d2common: the scaled velocity vector is the unit vector times the scale") {
-    POINT t;
-    t.x = 0;
-    t.y = 0;
+    D2VelocityStrc t;
+    t.nXV = 0;
+    t.nYV = 0;
     DPath::ScaleVelocityVector(0x100, &t, Pack(10, 10), Pack(10, 20));
-    CHECK(t.x == 0);
-    CHECK(t.y == 0x1000);
+    CHECK(t.nXV == 0);
+    CHECK(t.nYV == 0x1000);
     // Towards -x-y the unit vector is (-0xb50, -0xb50); a scale of 0x200 doubles it.
     DPath::ScaleVelocityVector(0x200, &t, Pack(10, 10), Pack(0, 0));
-    CHECK(t.x == -0x16a0);
-    CHECK(t.y == -0x16a0);
+    CHECK(t.nXV == -0x16a0);
+    CHECK(t.nYV == -0x16a0);
 }
 
 TEST_CASE("d2common: the circular path spirals out from its centre in 77 distinct steps") {

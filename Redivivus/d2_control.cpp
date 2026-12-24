@@ -870,7 +870,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
                     u += wsprintfA(og + u,
                         "%s{\"t\":%d,\"cls\":%d,\"guid\":%d,\"mode\":%d,\"anim\":\"%c\",\"gfx\":\"%c\",\"copy\":\"%c\"}",
                         n ? "," : "", tbl, cls, (int)pU->dwId, (int)pU->eAnimMode.ePlayerMode,
-                        pU->pAnimData ? 'Y' : 'n', pU->pGfxInfo ? 'Y' : 'n', pU->pGfxDataCopy ? 'Y' : 'n');
+                        pU->pAnimData ? 'Y' : 'n', pU->uGfx.hGFX ? 'Y' : 'n', pU->pGfxDataCopy ? 'Y' : 'n');
                     if (++n >= 14) break;
                 }
                 if (n >= 14) break;
@@ -1438,7 +1438,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
         static char cfOut[900];
         UNIT* pPl = D2Client::UNIT::Player::GetPlayerUnitUI();
         if (!pPl) { lstrcpynA(reply, "{\"err\":\"no player\"}", replyMax); return; }
-        void* apCand[3] = { (void*)pPl->pAnimData, (void*)pPl->pGfxInfo, (void*)pPl->pGfxDataCopy };
+        void* apCand[3] = { (void*)pPl->pAnimData, (void*)pPl->uGfx.hGFX, (void*)pPl->pGfxDataCopy };
         const char* aszName[3] = { "pAnimData", "pGfxInfo", "pGfxDataCopy" };
         int u = wsprintfA(cfOut, "{\"unit\":\"%p\",\"cand\":[", (void*)pPl);
         for (int i = 0; i < (int)D2C_COUNTOF(apCand); i++) {
