@@ -3972,7 +3972,9 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2TileLibraryEntryStrc {
     /* 0x28 */ BYTE abSubTileFlags[25]; // 25 subtile flag bytes (5x5, +0x28..+0x40); sSerializeTileSet copies them as 6 dwords + 1 byte (00609c82..00609c92) from D2TileCmpTileSetStrc.abSubTileFlags; TileGetTileFlags returns this array.
     /* 0x41 */ uint8_t field_0x41;
     /* 0x42 */ short sCacheIndex; // 1-based floor-texture cache slot, 0 = not cached: word [tile+0x42] in LoadFloorTileTexture, DrawFloorTileToTexture, EvictLRU/InvalidateByIndex, D3DFLOOR_InvalidateByTilePtr/Free/EnsureAvailableNode.
-    /* 0x44 */ int field14_0x44;
+    /* 0x44 */ uint8_t field_0x44[2];
+    /* 0x46 */ uint8_t bTypeFlag;
+    /* 0x47 */ uint8_t field_0x47;
     /* 0x48 */ int dwBlockDataOffset; // Archive byte offset of tile block data; passed to D2FileSeekFile in AllocEntry
     /* 0x4C */ int nBlockDataSize;
     /* 0x50 */ int nCompCount; // subtile record count; every tile renderer loops 0..nSubTiles over pSubTiles

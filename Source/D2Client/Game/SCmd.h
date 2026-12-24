@@ -585,6 +585,22 @@ struct D2SCmdPayload_u32_u16 {
 
 #endif // D2_MODULE_D2Client
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
+D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdUpdateEntryStrc {
+    /* 0x00 */ uint8_t nUnitType;
+    /* 0x01 */ int32_t nUnitGUID;
+    /* 0x05 */ uint16_t nX;
+    /* 0x07 */ uint16_t nY;
+}; D2_PACKED_END
+
+D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdUpdateStrc {
+    /* 0x00 */ uint8_t nPacketId;
+    /* 0x01 */ uint16_t nPacketSize;
+    /* 0x03 */ uint8_t bNumUpdates;
+    /* 0x04 */ D2SCmdUpdateEntryStrc aUpdates[1]; // bNumUpdates of them
+}; D2_PACKED_END
+
+#endif // D2_MODULE_D2Client
+#if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
 struct D2SCmdPayload_u32_u16_u8 {
     D2SCmdPayload_u32_u16_u8() = default;
     D2SCmdPayload_u32_u16_u8(uint64_t v) { *reinterpret_cast<uint64_t*>(this) = v; }
@@ -705,7 +721,7 @@ void __fastcall SCmdIgnore3(char * pBytes);
 // It warps ANY unit type, branching on UNIT_PLAYER vs UNIT_MONSTER for the collision pattern.
 void __fastcall SCmdWarpXY(struct D2SCmdWarpXYStrc * pBytes);
 void __fastcall SCmdUnitPath(struct UNIT * pUnit, char * pBytes);
-void __fastcall SCmdUpdate(char * pBytes);
+void __fastcall SCmdUpdate(struct D2SCmdUpdateStrc * pCmd);
 void __fastcall SCmdInteractionEnable(struct D2SCmdInteractionEnableStrc * pBytes);
 void __fastcall SCmdInteractionStop(struct D2SCmdInteractionStopStrc * pBytes);
 void __fastcall SCmdGameQuestRecord(struct D2SCmdGameQuestRecordStrc * pBytes);

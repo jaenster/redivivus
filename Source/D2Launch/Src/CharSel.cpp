@@ -1768,14 +1768,15 @@ BOOL __stdcall HandleCharListClick(D2ControlMsg * pControlMsg) {
 
 // 1.14d mac: 002c0a8a
 void __stdcall ParseRealmCharList(char * szRealmName, char * szText, int32_t bShouldCache) {
+    D2McpCharListStrc* pMcp = (D2McpCharListStrc*)szText;
     char byRecordType = *szText;
     char* pCursor = szText + 9;
-    uint32_t nCharCount = *(uint16_t*)(szText + 7);
+    uint32_t nCharCount = pMcp->count;
     if (!Fog::D2CheckExpansionGame()) {
       AddCreateNewEntry();
     }
 
-    uint32_t nEntryCount = *(uint16_t*)(szText + 3);
+    uint32_t nEntryCount = pMcp->totalChars;
     if (nCharCount < nEntryCount) {
       nEntryCount = nCharCount;
     }
@@ -1805,11 +1806,11 @@ void __stdcall ParseRealmCharList(char * szRealmName, char * szText, int32_t bSh
       CacheRealmData(szRealmName, szText, (uint32_t)(pCursor - szText));
     }
 
-    if (nCharCount >= *(uint16_t*)(szText + 1)) {
+    if (nCharCount >= pMcp->maxCharsAllowed) {
       gnCharSelLoadedCharCount = 1;
     }
 
-    if (*(uint16_t*)(szText + 3) > *(uint16_t*)(szText + 7)) {
+    if (pMcp->totalChars > pMcp->count) {
       AddRetrievingEntry();
     }
 

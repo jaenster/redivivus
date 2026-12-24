@@ -697,7 +697,7 @@ namespace D2Client::UI::QuestLog {
 // Initialized data (arrays, structs, tables)
 // =============================================================================
 
-uint16_t gaQuestDescData_DenOfEvil[32] = {
+D2QuestLogTextsStrc gaQuestDescData_DenOfEvil = {
     0xe82,
     0x4c,
     0x4,
@@ -732,7 +732,7 @@ uint16_t gaQuestDescData_DenOfEvil[32] = {
     0x0
 }; D2_GLOBAL_GUARD(gaQuestDescData_DenOfEvil, "D2Client::UI::QuestLog::gaQuestDescData_DenOfEvil");
 
-uint16_t gaQuestDescData_SistersBurialGrounds[32] = {
+D2QuestLogTextsStrc gaQuestDescData_SistersBurialGrounds = {
     0xe83,
     0x5c,
     0x2,
@@ -767,7 +767,7 @@ uint16_t gaQuestDescData_SistersBurialGrounds[32] = {
     0x0
 }; D2_GLOBAL_GUARD(gaQuestDescData_SistersBurialGrounds, "D2Client::UI::QuestLog::gaQuestDescData_SistersBurialGrounds");
 
-uint16_t gaQuestDescData_ToolsOfTheTrade[32] = {
+D2QuestLogTextsStrc gaQuestDescData_ToolsOfTheTrade = {
     0xe84,
     0xa3,
     0xffff,
@@ -802,7 +802,7 @@ uint16_t gaQuestDescData_ToolsOfTheTrade[32] = {
     0x0
 }; D2_GLOBAL_GUARD(gaQuestDescData_ToolsOfTheTrade, "D2Client::UI::QuestLog::gaQuestDescData_ToolsOfTheTrade");
 
-uint16_t gaQuestDescData_SearchForCain[32] = {
+D2QuestLogTextsStrc gaQuestDescData_SearchForCain = {
     0xe85,
     0x7b,
     0xffff,
@@ -837,7 +837,7 @@ uint16_t gaQuestDescData_SearchForCain[32] = {
     0x0
 }; D2_GLOBAL_GUARD(gaQuestDescData_SearchForCain, "D2Client::UI::QuestLog::gaQuestDescData_SearchForCain");
 
-uint16_t gaQuestDescData_ForgottenTower[32] = {
+D2QuestLogTextsStrc gaQuestDescData_ForgottenTower = {
     0xe86,
     0x7f,
     0xffff,
@@ -872,7 +872,7 @@ uint16_t gaQuestDescData_ForgottenTower[32] = {
     0x0
 }; D2_GLOBAL_GUARD(gaQuestDescData_ForgottenTower, "D2Client::UI::QuestLog::gaQuestDescData_ForgottenTower");
 
-uint16_t gaQuestDescData_SistersToTheSlaughter[32] = {
+D2QuestLogTextsStrc gaQuestDescData_SistersToTheSlaughter = {
     0xe87,
     0xb8,
     0x9,
@@ -907,7 +907,7 @@ uint16_t gaQuestDescData_SistersToTheSlaughter[32] = {
     0x0
 }; D2_GLOBAL_GUARD(gaQuestDescData_SistersToTheSlaughter, "D2Client::UI::QuestLog::gaQuestDescData_SistersToTheSlaughter");
 
-uint16_t gaQuestDescData_RadamentsLair[32] = {
+D2QuestLogTextsStrc gaQuestDescData_RadamentsLair = {
     0x39b,
     0x14e,
     0x2,
@@ -942,7 +942,7 @@ uint16_t gaQuestDescData_RadamentsLair[32] = {
     0x0
 }; D2_GLOBAL_GUARD(gaQuestDescData_RadamentsLair, "D2Client::UI::QuestLog::gaQuestDescData_RadamentsLair");
 
-uint16_t gaQuestDescData_HoradricStaff[32] = {
+D2QuestLogTextsStrc gaQuestDescData_HoradricStaff = {
     0x39c,
     0x153,
     0xffff,
@@ -977,7 +977,7 @@ uint16_t gaQuestDescData_HoradricStaff[32] = {
     0x0
 }; D2_GLOBAL_GUARD(gaQuestDescData_HoradricStaff, "D2Client::UI::QuestLog::gaQuestDescData_HoradricStaff");
 
-uint16_t gaQuestDescData_TaintedSun[32] = {
+D2QuestLogTextsStrc gaQuestDescData_TaintedSun = {
     0x39d,
     0xe8d,
     0xffff,
@@ -1012,7 +1012,7 @@ uint16_t gaQuestDescData_TaintedSun[32] = {
     0x0
 }; D2_GLOBAL_GUARD(gaQuestDescData_TaintedSun, "D2Client::UI::QuestLog::gaQuestDescData_TaintedSun");
 
-uint16_t gaQuestDescData_ArcaneSanctuary[32] = {
+D2QuestLogTextsStrc gaQuestDescData_ArcaneSanctuary = {
     0x39e,
     0xe8d,
     0xffff,
@@ -1047,7 +1047,7 @@ uint16_t gaQuestDescData_ArcaneSanctuary[32] = {
     0x0
 }; D2_GLOBAL_GUARD(gaQuestDescData_ArcaneSanctuary, "D2Client::UI::QuestLog::gaQuestDescData_ArcaneSanctuary");
 
-uint16_t gaQuestDescData_TheSummoner[32] = {
+D2QuestLogTextsStrc gaQuestDescData_TheSummoner = {
     0x39f,
     0xe8d,
     0xffff,

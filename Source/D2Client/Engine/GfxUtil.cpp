@@ -313,7 +313,7 @@ static void __stdcall sSetMissileCelFile(D2GfxDataStrc * pGfxData, ::UNIT * pMis
       return;
     }
 
-    pGfxData->szFilename = pMissilesTxt->CelFile;
+    pGfxData->tUnitInfo.pszFileName = pMissilesTxt->CelFile;
 }
 
 // @sourcefile .\ENGINE\GfxUtil.cpp
@@ -490,18 +490,18 @@ static void sSetItemGfxFile(D2GfxDataStrc * pGfxData, ::UNIT * pUnit) {
     if (!pItemsTxt) {
       return;
     }
-    if (pGfxData->nMode == ITEM_MODE_HAND) {
+    if (pGfxData->tUnitInfo.nMode == ITEM_MODE_HAND) {
       uint8_t nVariant = (uint8_t)D2Common::ITEMS::Items::GetItemDataVariant(pUnit);
       if (D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pUnit, ITEM_FLAG_IDENTIFIED, 0x196, ".\\ENGINE\\GfxUtil.cpp") && D2Common::ITEMS::Items::ITEMSDataGetModType(pUnit) == 5) {
         D2SetItemsTxt* pSetItemsTxt = D2Common::DATATBLS::ItemTbls::GetSetItemsLine(D2Common::ITEMS::Items::GetItemDataFileIndex(pUnit));
         if (pSetItemsTxt && pSetItemsTxt->invfile[0]) {
           pGfxData->dwFlags |= 0x10;
-          pGfxData->szFilename = pSetItemsTxt->invfile;
+          pGfxData->tUnitInfo.pszFileName = pSetItemsTxt->invfile;
           return;
         }
         if (pItemsTxt->szSetInvFile[0]) {
           pGfxData->dwFlags |= 0x10;
-          pGfxData->szFilename = pItemsTxt->szSetInvFile;
+          pGfxData->tUnitInfo.pszFileName = pItemsTxt->szSetInvFile;
           return;
         }
       }
@@ -512,13 +512,13 @@ static void sSetItemGfxFile(D2GfxDataStrc * pGfxData, ::UNIT * pUnit) {
           D2UniqueItemsTxt* pUniqueItemsTxt = D2Common::DATATBLS::ItemTbls::InvGetUniqueItemsTxtLine(nFileIndex);
           if (pUniqueItemsTxt && pUniqueItemsTxt->invfile[0]) {
             pGfxData->dwFlags |= 1;
-            pGfxData->szFilename = pUniqueItemsTxt->invfile;
+            pGfxData->tUnitInfo.pszFileName = pUniqueItemsTxt->invfile;
             return;
           }
         }
         if (pItemsTxt->szUniqueInvFile[0]) {
           pGfxData->dwFlags |= 1;
-          pGfxData->szFilename = pItemsTxt->szUniqueInvFile;
+          pGfxData->tUnitInfo.pszFileName = pItemsTxt->szUniqueInvFile;
           return;
         }
       }
@@ -526,18 +526,18 @@ static void sSetItemGfxFile(D2GfxDataStrc * pGfxData, ::UNIT * pUnit) {
       uint8_t bHasVarInvGfx = D2Common::ITEMS::Items::GetTxtItemTypesVarinvgfx(pUnit);
       if (bHasVarInvGfx) {
         char* pacInvGfx = *D2Common::ITEMS::Items::GetTxtItemTypesInvgfx(pUnit, nVariant);
-        pGfxData->szFilename = pacInvGfx;
+        pGfxData->tUnitInfo.pszFileName = pacInvGfx;
         return;
       }
 
-      pGfxData->szFilename = pItemsTxt->szInvFile;
+      pGfxData->tUnitInfo.pszFileName = pItemsTxt->szInvFile;
       return;
     }
-    if (pGfxData->nMode != ITEM_MODE_GROUND) {
+    if (pGfxData->tUnitInfo.nMode != ITEM_MODE_GROUND) {
       return;
     }
 
-    pGfxData->szFilename = pItemsTxt->szFlippyFile;
+    pGfxData->tUnitInfo.pszFileName = pItemsTxt->szFlippyFile;
     nQuality2 = D2Common::ITEMS::Items::ITEMSDataGetModType(pUnit);
     if (nQuality2 == 7) {
       nItemFileIndex = D2Common::ITEMS::Items::GetItemDataFileIndex(pUnit);
@@ -570,16 +570,16 @@ static void sSetItemGfxFile(D2GfxDataStrc * pGfxData, ::UNIT * pUnit) {
       return;
     }
 
-    pGfxData->szFilename = szGfxFile;
+    pGfxData->tUnitInfo.pszFileName = szGfxFile;
     return;
 }
 
 // Points the gfx data at its overlay's file.
 static inline void SetOverlayGfxFile(D2GfxDataStrc * pGfxData) {
-    int32_t nOverlayId = pGfxData->nOverlayId;
+    int32_t nOverlayId = pGfxData->tUnitInfo.nOverlayId;
     D2OverlayTxt* pOverlayTxt = nOverlayId >= 0 && nOverlayId < D2Common::ITEMS::Items::sgptDataTable->nTxtOverlaySize ? D2Common::ITEMS::Items::sgptDataTable->pTxtOverlay + nOverlayId : nullptr;
     if (pOverlayTxt) {
-      pGfxData->szFilename = pOverlayTxt->Filename;
+      pGfxData->tUnitInfo.pszFileName = pOverlayTxt->Filename;
     }
 }
 
@@ -1208,14 +1208,14 @@ static BOOL __stdcall sBuildCofParams(::UNIT * pUnit, D2GfxDataStrc * pGfxData, 
       int nClassId = UnitGetClass(pUnit);
       int32_t nAnimMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
       D2Common::Skills::GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nAnimMode, ".\\ENGINE\\GfxUtil.cpp", 0x2f0);
-      pGfxData->eUnitType = eUnitType;
-      pGfxData->nClassId = nClassId;
+      pGfxData->tUnitInfo.eUnitType = eUnitType;
+      pGfxData->tUnitInfo.nClassId = nClassId;
       if (pEquipContext == -1) {
         pEquipContext = nAnimMode;
       }
-      pGfxData->nMode = pEquipContext;
+      pGfxData->tUnitInfo.nMode = pEquipContext;
     } else {
-      pGfxData->eUnitType = eUnitType;
+      pGfxData->tUnitInfo.eUnitType = eUnitType;
     }
 
     switch (eUnitType) {
@@ -1224,14 +1224,14 @@ static BOOL __stdcall sBuildCofParams(::UNIT * pUnit, D2GfxDataStrc * pGfxData, 
       case UNIT_OBJECT: {
         *pOutItemClassId = -1;
         D2InventoryStrc* pInventory = GFXUTIL_GetCompositeInventory(pUnit);
-        pGfxData->dwComponentToken = gTxtCompositTokens[pGfxData->nComponentType];
+        pGfxData->tUnitInfo.dwComponentToken = gTxtCompositTokens[pGfxData->nComponentType];
         uint32_t nWeaponClassId;
-        pGfxData->dwWClassToken = D2Common::COMPOSIT::Composit::GetWeaponClassWithTransform(pUnit, pInventory, &nWeaponClassId, pGfxData->nMode, 0);
-        if (!Gfx::FindGfxInfoByModeAndWeapon(pUnit, pGfxData->dwWClassToken, pGfxData->nMode) && !Gfx::EnsureUnitCofLoaded(pUnit, pGfxData->dwWClassToken, pGfxData->nMode)) {
+        pGfxData->tUnitInfo.dwWClassToken = D2Common::COMPOSIT::Composit::GetWeaponClassWithTransform(pUnit, pInventory, &nWeaponClassId, pGfxData->tUnitInfo.nMode, 0);
+        if (!Gfx::FindGfxInfoByModeAndWeapon(pUnit, pGfxData->tUnitInfo.dwWClassToken, pGfxData->tUnitInfo.nMode) && !Gfx::EnsureUnitCofLoaded(pUnit, pGfxData->tUnitInfo.dwWClassToken, pGfxData->tUnitInfo.nMode)) {
           return 0;
         }
 
-        uint8_t* pCofData = Gfx::GetGfxInfoCofData(pUnit, pGfxData->nMode);
+        uint8_t* pCofData = Gfx::GetGfxInfoCofData(pUnit, pGfxData->tUnitInfo.nMode);
         if (!pCofData) {
           return 0;
         }
@@ -1240,8 +1240,8 @@ static BOOL __stdcall sBuildCofParams(::UNIT * pUnit, D2GfxDataStrc * pGfxData, 
           return 0;
         }
 
-        pGfxData->nArmorToken = 0x2074696c;
-        pGfxData->dwUnitToken = GetUnitToken(pUnit, pGfxData->eUnitType, pGfxData->nClassId);
+        pGfxData->tUnitInfo.nArmorToken = 0x2074696c;
+        pGfxData->tUnitInfo.dwUnitToken = GetUnitToken(pUnit, pGfxData->tUnitInfo.eUnitType, pGfxData->tUnitInfo.nClassId);
 
         // codegen-chosen: the layer search leaves through a goto when it finds the component, as the original's loop does
         D2CofLayerDisk* pLayer = (D2CofLayerDisk*)(pCofData + sizeof(TCOFHEADER));
@@ -1263,76 +1263,76 @@ found_layer:
             }
 
             if (!pInventory) {
-              pGfxData->nArmorToken = 0x2074696c;
+              pGfxData->tUnitInfo.nArmorToken = 0x2074696c;
               return 0;
             }
 
-            pGfxData->nModeToken = gPlrModeTokens[pGfxData->nMode];
+            pGfxData->tUnitInfo.nModeToken = gPlrModeTokens[pGfxData->tUnitInfo.nMode];
             uint8_t aArmorTokens[8];
             GetArmorAppearanceFromTorso(pUnit, pInventory, eUnitType, aArmorTokens);
             ::UNIT* pItem = D2Common::INVENTORY::Inventory::FindWornItemByType(pInventory, (uint32_t)pGfxData->nComponentType);
             if (D2Common::COMPOSIT::Composit::DoesBodyHaveAppearanceColors((uint32_t)pGfxData->nComponentType)) {
-              if (pGfxData->nMode != PMODE_DEAD && pGfxData->nMode != PMODE_DEATH) {
-                pGfxData->nArmorToken = gArmTypeTokens[D2Common::COMPOSIT::Composit::GetBodyPartTransform((eD2BodyLocDWORD)pGfxData->nComponentType, aArmorTokens)];
+              if (pGfxData->tUnitInfo.nMode != PMODE_DEAD && pGfxData->tUnitInfo.nMode != PMODE_DEATH) {
+                pGfxData->tUnitInfo.nArmorToken = gArmTypeTokens[D2Common::COMPOSIT::Composit::GetBodyPartTransform((eD2BodyLocDWORD)pGfxData->nComponentType, aArmorTokens)];
               } else {
-                pGfxData->nArmorToken = 0x2074696c;
+                pGfxData->tUnitInfo.nArmorToken = 0x2074696c;
               }
             } else {
-              pGfxData->nArmorToken = sGetBodyLocWeaponToken((uint32_t)pGfxData->nComponentType, pUnit);
-              if (pItem && !pGfxData->nArmorToken && D2Common::ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pItem)) {
-                pGfxData->nArmorToken = D2Common::ITEMS::Items::GetItemsTxtAlternateGfxIfExists(pItem);
-              } else if (!pGfxData->nArmorToken) {
-                pGfxData->nArmorToken = 0x2074696c;
+              pGfxData->tUnitInfo.nArmorToken = sGetBodyLocWeaponToken((uint32_t)pGfxData->nComponentType, pUnit);
+              if (pItem && !pGfxData->tUnitInfo.nArmorToken && D2Common::ITEMS::Items::CheckIfItemIsNotBrokenAndNotDisabled(pItem)) {
+                pGfxData->tUnitInfo.nArmorToken = D2Common::ITEMS::Items::GetItemsTxtAlternateGfxIfExists(pItem);
+              } else if (!pGfxData->tUnitInfo.nArmorToken) {
+                pGfxData->tUnitInfo.nArmorToken = 0x2074696c;
               }
             }
 
-            if (!pGfxData->nArmorToken) {
+            if (!pGfxData->tUnitInfo.nArmorToken) {
               return 0;
             }
             break;
           }
 
           case UNIT_MONSTER: {
-            const int32_t nMonMode = pGfxData->nMode;
-            pGfxData->nModeToken = gMonModeTokens[nMonMode];
+            const int32_t nMonMode = pGfxData->tUnitInfo.nMode;
+            pGfxData->tUnitInfo.nModeToken = gMonModeTokens[nMonMode];
             const uint8_t nComponent = pLayer->nComponent;
             const uint8_t nPaletteIdx = GetCompositePaletteIndex(pUnit, nComponent);
             if (nMonMode != 0 && nMonMode != 0xc) {
-              pGfxData->nArmorToken = D2Common::DATATBLS::OverlayTbls::MonsterGetComponentOverlay(pUnit, (uint32_t)nComponent, (uint32_t)nPaletteIdx);
-            } else if (D2Common::DATATBLS::MonsterTbls::MonStatsMonStats2GetFlagsByBitOffset(pGfxData->nClassId, compositeDeath)) {
-              pGfxData->nArmorToken = D2Common::DATATBLS::OverlayTbls::MonsterGetComponentOverlay(pUnit, (uint32_t)nComponent, (uint32_t)nPaletteIdx);
+              pGfxData->tUnitInfo.nArmorToken = D2Common::DATATBLS::OverlayTbls::MonsterGetComponentOverlay(pUnit, (uint32_t)nComponent, (uint32_t)nPaletteIdx);
+            } else if (D2Common::DATATBLS::MonsterTbls::MonStatsMonStats2GetFlagsByBitOffset(pGfxData->tUnitInfo.nClassId, compositeDeath)) {
+              pGfxData->tUnitInfo.nArmorToken = D2Common::DATATBLS::OverlayTbls::MonsterGetComponentOverlay(pUnit, (uint32_t)nComponent, (uint32_t)nPaletteIdx);
             }
             break;
           }
 
           case UNIT_OBJECT:
-            pGfxData->nModeToken = gObjModeTokens[pGfxData->nMode];
+            pGfxData->tUnitInfo.nModeToken = gObjModeTokens[pGfxData->tUnitInfo.nMode];
             break;
         }
 
         int32_t nPadToken = 0;
         sPadTokenString(pLayer->szWeaponClass, (char*)&nPadToken);
-        pGfxData->dwWClassToken = nPadToken;
-        if (!pGfxData->dwComponentToken || !pGfxData->dwUnitToken || !nPadToken) {
+        pGfxData->tUnitInfo.dwWClassToken = nPadToken;
+        if (!pGfxData->tUnitInfo.dwComponentToken || !pGfxData->tUnitInfo.dwUnitToken || !nPadToken) {
           return 0;
         }
 
-        if (!pGfxData->nModeToken) {
-          pGfxData->nModeToken = 0x20787878;
+        if (!pGfxData->tUnitInfo.nModeToken) {
+          pGfxData->tUnitInfo.nModeToken = 0x20787878;
         }
-        if (!pGfxData->nArmorToken) {
-          pGfxData->nArmorToken = 0x2074696c;
+        if (!pGfxData->tUnitInfo.nArmorToken) {
+          pGfxData->tUnitInfo.nArmorToken = 0x2074696c;
         }
 
         int nItemClassId;
-        if (D2Common::DATATBLS::ItemTbls::DataTablesGetItemStatsByCode(pGfxData->nArmorToken, &nItemClassId)) {
+        if (D2Common::DATATBLS::ItemTbls::DataTablesGetItemStatsByCode(pGfxData->tUnitInfo.nArmorToken, &nItemClassId)) {
           *pOutItemClassId = nItemClassId;
         }
         return 1;
       }
 
       case UNIT_ITEM:
-        NormalizeItemMode(pUnit, (uint32_t*)&pGfxData->nMode);
+        NormalizeItemMode(pUnit, (uint32_t*)&pGfxData->tUnitInfo.nMode);
         sSetItemGfxFile(pGfxData, pUnit);
         return 1;
 
@@ -1342,11 +1342,11 @@ found_layer:
 
       case NUM_UNITTYPE: {
         // codegen-chosen: the overlay row looked up in place, as the original expands it
-        const int32_t nOverlayId = pGfxData->nOverlayId;
+        const int32_t nOverlayId = pGfxData->tUnitInfo.nOverlayId;
         pGfxData->dwFlags |= 2;
         D2OverlayTxt* pOverlayTxt = nOverlayId >= 0 && nOverlayId < D2Common::ITEMS::Items::sgptDataTable->nTxtOverlaySize ? D2Common::ITEMS::Items::sgptDataTable->pTxtOverlay + nOverlayId : nullptr;
         if (pOverlayTxt) {
-          pGfxData->szFilename = pOverlayTxt->Filename;
+          pGfxData->tUnitInfo.pszFileName = pOverlayTxt->Filename;
         }
         return 1;
       }
@@ -1374,14 +1374,14 @@ static BOOL __stdcall sBuildMonsterCofParams(D2CofTextureCacheEntryStrc * pCofFi
       exit(-1);
     }
 
-    pGfxData->nClassId = (int)*pComponentTable;
-    pGfxData->nMode = nAnimMode;
+    pGfxData->tUnitInfo.nClassId = (int)*pComponentTable;
+    pGfxData->tUnitInfo.nMode = nAnimMode;
     const uint8_t nComponent = pGfxData->nComponentType;
-    pGfxData->eUnitType = UNIT_MONSTER;
-    pGfxData->dwComponentToken = gTxtCompositTokens[nComponent];
-    pGfxData->dwWClassToken = dwWClass;
-    pGfxData->nArmorToken = 0x2074696c;
-    pGfxData->dwUnitToken = *(int*)pMonStatsTxt->Code;
+    pGfxData->tUnitInfo.eUnitType = UNIT_MONSTER;
+    pGfxData->tUnitInfo.dwComponentToken = gTxtCompositTokens[nComponent];
+    pGfxData->tUnitInfo.dwWClassToken = dwWClass;
+    pGfxData->tUnitInfo.nArmorToken = 0x2074696c;
+    pGfxData->tUnitInfo.dwUnitToken = *(int*)pMonStatsTxt->Code;
 
     uint8_t* pCofData = pCofFile->pFileData;
     if (!pCofData) {
@@ -1404,25 +1404,25 @@ static BOOL __stdcall sBuildMonsterCofParams(D2CofTextureCacheEntryStrc * pCofFi
     return 0;
 
 found:
-    pGfxData->nModeToken = gMonModeTokens[nAnimMode];
+    pGfxData->tUnitInfo.nModeToken = gMonModeTokens[nAnimMode];
     {
-      const int32_t nMonStatsId = pGfxData->nClassId;
+      const int32_t nMonStatsId = pGfxData->tUnitInfo.nClassId;
       const uint32_t nComponentId = pGfxData->nComponentType;
       const uint8_t nVariant = *((uint8_t*)pComponentTable + 4 + nComponentRow * 0x10 + nComponentId);
       if (nAnimMode != MMODE_DEATH && nAnimMode != MMODE_DEAD) {
-        pGfxData->nArmorToken = D2Common::DATATBLS::OverlayTbls::GetMonsterComponentOverlay(nMonStatsId, nComponentId, nVariant);
+        pGfxData->tUnitInfo.nArmorToken = D2Common::DATATBLS::OverlayTbls::GetMonsterComponentOverlay(nMonStatsId, nComponentId, nVariant);
       } else if (D2Common::DATATBLS::MonsterTbls::MonStatsMonStats2GetFlagsByBitOffset(nMonStatsId, compositeDeath)) {
-        pGfxData->nArmorToken = D2Common::DATATBLS::OverlayTbls::GetMonsterComponentOverlay(nMonStatsId, nComponentId, nVariant);
+        pGfxData->tUnitInfo.nArmorToken = D2Common::DATATBLS::OverlayTbls::GetMonsterComponentOverlay(nMonStatsId, nComponentId, nVariant);
       }
 
       int nCode = 0;
       sPadTokenString((char*)(pCofActionData + 5), (char*)&nCode);
-      pGfxData->dwWClassToken = nCode;
-      if (!pGfxData->dwComponentToken) {
+      pGfxData->tUnitInfo.dwWClassToken = nCode;
+      if (!pGfxData->tUnitInfo.dwComponentToken) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x425);
         exit(-1);
       }
-      if (!pGfxData->dwUnitToken) {
+      if (!pGfxData->tUnitInfo.dwUnitToken) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x426);
         exit(-1);
       }
@@ -1430,11 +1430,11 @@ found:
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x427);
         exit(-1);
       }
-      if (!pGfxData->nArmorToken) {
-        pGfxData->nArmorToken = 0x20787878;
+      if (!pGfxData->tUnitInfo.nArmorToken) {
+        pGfxData->tUnitInfo.nArmorToken = 0x20787878;
       }
-      if (!pGfxData->nModeToken) {
-        pGfxData->nModeToken = 0x20787878;
+      if (!pGfxData->tUnitInfo.nModeToken) {
+        pGfxData->tUnitInfo.nModeToken = 0x20787878;
       }
     }
 
@@ -1501,7 +1501,7 @@ int32_t __fastcall GetOverlayFrameDelay(::UNIT * pUnit, D2GfxUnknown_0xa8 * pOve
     int nOutItemClassId;
     D2GfxDataStrc sGfxData;
     memset(&sGfxData, 0, sizeof(sGfxData));
-    sGfxData.nOverlayId = pOverlayEntry->neOverlayId;
+    sGfxData.tUnitInfo.nOverlayId = pOverlayEntry->neOverlayId;
     if (!DC6AssignParams(&sGfxData, nullptr, nullptr, D2Common::Units::GetDirection(pUnit), pOverlayEntry->nRandomOffset, &nOutItemClassId, 1, -1)) {
       return 1;
     }

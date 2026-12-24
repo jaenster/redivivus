@@ -45,6 +45,23 @@ typedef int (__stdcall *D2NpcMenuOptionFunc)();
 typedef void (__stdcall *fnD2InitUIFlagFunction)(PARAMS * pMouseMsg);
 
 // Full type definitions (used by value in globals)
+#ifndef D2_DEFINED_D2QuestLogTextsStrc
+#define D2_DEFINED_D2QuestLogTextsStrc
+struct D2QuestStatusStrc {
+    /* 0x00 */ uint16_t wShortDescriptionId;
+    /* 0x02 */ uint16_t wDescStringId;
+};
+
+struct D2QuestLogTextsStrc {
+    /* 0x00 */ uint16_t wTitleStringId;
+    /* 0x02 */ uint16_t wCompletedDescStringId;
+    /* 0x04 */ uint16_t wRewardStatus; // the status before the one shown while a reward waits, 0xffff = none
+    /* 0x06 */ D2QuestStatusStrc QuestStatus[14]; // by status, 1-based
+    /* 0x3E */ uint16_t field_0x3e;
+};
+
+#endif // D2_DEFINED_D2QuestLogTextsStrc
+
 #ifndef D2_DEFINED_D2ClientLightPulseStrc
 #define D2_DEFINED_D2ClientLightPulseStrc
 struct D2ClientLightPulseStrc {
@@ -299,17 +316,17 @@ extern uint32_t MouseYOffset;
 extern uint32_t MouseXOffset;
 } // namespace D2Client::UI::Path
 namespace D2Client::UI::QuestLog {
-extern uint16_t gaQuestDescData_DenOfEvil[32];
-extern uint16_t gaQuestDescData_SistersBurialGrounds[32];
-extern uint16_t gaQuestDescData_ToolsOfTheTrade[32];
-extern uint16_t gaQuestDescData_SearchForCain[32];
-extern uint16_t gaQuestDescData_ForgottenTower[32];
-extern uint16_t gaQuestDescData_SistersToTheSlaughter[32];
-extern uint16_t gaQuestDescData_RadamentsLair[32];
-extern uint16_t gaQuestDescData_HoradricStaff[32];
-extern uint16_t gaQuestDescData_TaintedSun[32];
-extern uint16_t gaQuestDescData_ArcaneSanctuary[32];
-extern uint16_t gaQuestDescData_TheSummoner[32];
+extern D2QuestLogTextsStrc gaQuestDescData_DenOfEvil;
+extern D2QuestLogTextsStrc gaQuestDescData_SistersBurialGrounds;
+extern D2QuestLogTextsStrc gaQuestDescData_ToolsOfTheTrade;
+extern D2QuestLogTextsStrc gaQuestDescData_SearchForCain;
+extern D2QuestLogTextsStrc gaQuestDescData_ForgottenTower;
+extern D2QuestLogTextsStrc gaQuestDescData_SistersToTheSlaughter;
+extern D2QuestLogTextsStrc gaQuestDescData_RadamentsLair;
+extern D2QuestLogTextsStrc gaQuestDescData_HoradricStaff;
+extern D2QuestLogTextsStrc gaQuestDescData_TaintedSun;
+extern D2QuestLogTextsStrc gaQuestDescData_ArcaneSanctuary;
+extern D2QuestLogTextsStrc gaQuestDescData_TheSummoner;
 } // namespace D2Client::UI::QuestLog
 namespace D2Client::UI::SpellSel {
 extern int WindowSizeX;

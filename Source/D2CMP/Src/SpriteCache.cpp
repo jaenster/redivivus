@@ -256,30 +256,30 @@ void __stdcall SetCompressedDataGlobalAndSaveItToRegistry(BOOL bUseCompressedDat
 
 // codegen-chosen: the sprite record first, which decides the static's register use as the original's
 static BOOL sFindOrLoad(D2GfxDataStrc * pGfxData, char * szText) {
-    switch (pGfxData->eUnitType) {
+    switch (pGfxData->tUnitInfo.eUnitType) {
       case UNIT_ITEM:
-        if (pGfxData->szFilename) {
-          strcpy(szText, pGfxData->szFilename);
+        if (pGfxData->tUnitInfo.pszFileName) {
+          strcpy(szText, pGfxData->tUnitInfo.pszFileName);
           return 1;
         }
         *szText = '\0'; // codegen-chosen: each case clears the name and leaves on its own
         return 0;
       case UNIT_MISSILE:
-        if (pGfxData->szFilename) {
+        if (pGfxData->tUnitInfo.pszFileName) {
           if (gbUseCompressedData) {
             pGfxData->dwRenderFlags |= 1;
           }
-          strcpy(szText, pGfxData->szFilename);
+          strcpy(szText, pGfxData->tUnitInfo.pszFileName);
           return 1;
         }
         *szText = '\0'; // codegen-chosen: each case clears the name and leaves on its own
         return 0;
       case NUM_UNITTYPE:
-        if (pGfxData->dwFlags & 2 && pGfxData->szFilename) {
-          if (pGfxData->nOverlayId != 0x7a && gbUseCompressedData) {
+        if (pGfxData->dwFlags & 2 && pGfxData->tUnitInfo.pszFileName) {
+          if (pGfxData->tUnitInfo.nOverlayId != 0x7a && gbUseCompressedData) {
             pGfxData->dwRenderFlags |= 1;
           }
-          strcpy(szText, pGfxData->szFilename);
+          strcpy(szText, pGfxData->tUnitInfo.pszFileName);
           return 1;
         }
         *szText = '\0'; // codegen-chosen: each case clears the name and leaves on its own
@@ -289,7 +289,7 @@ static BOOL sFindOrLoad(D2GfxDataStrc * pGfxData, char * szText) {
       case UNIT_OBJECT:
         {
           char* pOut = szText; // codegen-chosen: the tokens written through a cursor, so szText stays whole
-          uint32_t nToken = pGfxData->dwUnitToken;
+          uint32_t nToken = pGfxData->tUnitInfo.dwUnitToken;
           if ((char)nToken != ' ') {
             *pOut++ = (char)nToken;
             if ((char)(nToken >> 8) != ' ') {
@@ -299,7 +299,7 @@ static BOOL sFindOrLoad(D2GfxDataStrc * pGfxData, char * szText) {
               }
             }
           }
-          nToken = pGfxData->dwComponentToken;
+          nToken = pGfxData->tUnitInfo.dwComponentToken;
           if ((char)nToken != ' ') {
             *pOut++ = (char)nToken;
             if ((char)(nToken >> 8) != ' ') {
@@ -309,7 +309,7 @@ static BOOL sFindOrLoad(D2GfxDataStrc * pGfxData, char * szText) {
               }
             }
           }
-          nToken = pGfxData->nArmorToken;
+          nToken = pGfxData->tUnitInfo.nArmorToken;
           if ((char)nToken != ' ') {
             *pOut++ = (char)nToken;
             if ((char)(nToken >> 8) != ' ') {
@@ -319,7 +319,7 @@ static BOOL sFindOrLoad(D2GfxDataStrc * pGfxData, char * szText) {
               }
             }
           }
-          nToken = pGfxData->nModeToken;
+          nToken = pGfxData->tUnitInfo.nModeToken;
           if ((char)nToken != ' ') {
             *pOut++ = (char)nToken;
             if ((char)(nToken >> 8) != ' ') {
@@ -329,7 +329,7 @@ static BOOL sFindOrLoad(D2GfxDataStrc * pGfxData, char * szText) {
               }
             }
           }
-          nToken = pGfxData->dwWClassToken;
+          nToken = pGfxData->tUnitInfo.dwWClassToken;
           if ((char)nToken != ' ') {
             *pOut++ = (char)nToken;
             if ((char)(nToken >> 8) != ' ') {
@@ -343,9 +343,9 @@ static BOOL sFindOrLoad(D2GfxDataStrc * pGfxData, char * szText) {
         }
         {
           BOOL bUseCompressed = gbUseCompressedData;
-          switch (pGfxData->eUnitType) {
+          switch (pGfxData->tUnitInfo.eUnitType) {
             case UNIT_MONSTER:
-              switch (pGfxData->nClassId) {
+              switch (pGfxData->tUnitInfo.nClassId) {
                 case MonsterUnitDiablo:
                 case MonsterUnitSandMaggotQueen:
                 case MonsterUnitDiabloClone:
@@ -354,7 +354,7 @@ static BOOL sFindOrLoad(D2GfxDataStrc * pGfxData, char * szText) {
                 case MonsterUnitClone:
                 case MonsterUnitUberDiablo:
                 case MonsterUnitUberBaal:
-                  if (pGfxData->nMode) {
+                  if (pGfxData->tUnitInfo.nMode) {
                     break;
                   }
                 case MonsterUnitMephisto:
@@ -367,7 +367,7 @@ static BOOL sFindOrLoad(D2GfxDataStrc * pGfxData, char * szText) {
               }
               break;
             case UNIT_OBJECT:
-              if (pGfxData->nClassId == 0x156 || pGfxData->nClassId == 0x233) {
+              if (pGfxData->tUnitInfo.nClassId == 0x156 || pGfxData->tUnitInfo.nClassId == 0x233) {
                 bUseCompressed = 0;
               }
               break;
@@ -403,19 +403,19 @@ static BOOL __stdcall sLoadDC6(char * szText, D2GfxDataStrc * pGfxData, LPSTR sz
       return 0;
     }
 
-    switch (pGfxData->eUnitType) {
+    switch (pGfxData->tUnitInfo.eUnitType) {
       case UNIT_MISSILE:
-        if (!pGfxData->szFilename) {
+        if (!pGfxData->tUnitInfo.pszFileName) {
           break;
         }
-        return SPRITECACHE_BuildFlatPath(szText2, "DATA\\GLOBAL\\MISSILES", pGfxData->szFilename, pGfxData);
+        return SPRITECACHE_BuildFlatPath(szText2, "DATA\\GLOBAL\\MISSILES", pGfxData->tUnitInfo.pszFileName, pGfxData);
 
       case UNIT_ITEM:
         {
-          if (!pGfxData->szFilename) {
+          if (!pGfxData->tUnitInfo.pszFileName) {
             break;
           }
-          const int nMode = pGfxData->nMode;
+          const int nMode = pGfxData->tUnitInfo.nMode;
           if (nMode == 4) {
             // codegen-chosen: the inventory arm formats through the named format string, which keeps its argument pushes apart from the mode 3 arm
             if (pGfxData->dwFlags & 2) {
@@ -436,7 +436,7 @@ static BOOL __stdcall sLoadDC6(char * szText, D2GfxDataStrc * pGfxData, LPSTR sz
         if (!(pGfxData->dwFlags & 2)) {
           break;
         }
-        if (pGfxData->nOverlayId == 0x7a) {
+        if (pGfxData->tUnitInfo.nOverlayId == 0x7a) {
           wsprintfA(szText2, "%s\\%s.dc6", "DATA\\GLOBAL\\OVERLAYS", szText);
           return 1;
         }
@@ -451,14 +451,14 @@ static BOOL __stdcall sLoadDC6(char * szText, D2GfxDataStrc * pGfxData, LPSTR sz
           }
 
           const char* szBasePath;
-          switch (pGfxData->eUnitType) {
+          switch (pGfxData->tUnitInfo.eUnitType) {
             case UNIT_PLAYER:
               szBasePath = "DATA\\GLOBAL\\CHARS";
               break;
 
             case UNIT_MONSTER:
               szBasePath = "DATA\\GLOBAL\\MONSTERS";
-              switch (pGfxData->nClassId) {
+              switch (pGfxData->tUnitInfo.nClassId) {
                 case 0xf3:
                 case 0x11c:
                 case 0x14d:
@@ -467,7 +467,7 @@ static BOOL __stdcall sLoadDC6(char * szText, D2GfxDataStrc * pGfxData, LPSTR sz
                 case 0x23a:
                 case 0x2c1:
                 case 0x2c5:
-                  if (!pGfxData->nMode) {
+                  if (!pGfxData->tUnitInfo.nMode) {
                     bUseCompressed = 0;
                   }
                   break;
@@ -483,7 +483,7 @@ static BOOL __stdcall sLoadDC6(char * szText, D2GfxDataStrc * pGfxData, LPSTR sz
               break;
 
             case UNIT_OBJECT:
-              if (pGfxData->nClassId == 0x156 || pGfxData->nClassId == 0x233) {
+              if (pGfxData->tUnitInfo.nClassId == 0x156 || pGfxData->tUnitInfo.nClassId == 0x233) {
                 bUseCompressed = 0;
               }
               szBasePath = "DATA\\GLOBAL\\OBJECTS";
@@ -497,12 +497,12 @@ static BOOL __stdcall sLoadDC6(char * szText, D2GfxDataStrc * pGfxData, LPSTR sz
           char szCompositToken[4];
           szUnitToken[3] = '\0';
           szCompositToken[3] = '\0';
-          szUnitToken[0] = pGfxData->szUnitToken[0] == ' ' ? '\0' : pGfxData->szUnitToken[0];
-          szUnitToken[1] = pGfxData->szUnitToken[1] == ' ' ? '\0' : pGfxData->szUnitToken[1];
-          szUnitToken[2] = pGfxData->szUnitToken[2] == ' ' ? '\0' : pGfxData->szUnitToken[2];
-          szCompositToken[0] = pGfxData->szCompositToken[0] == ' ' ? '\0' : pGfxData->szCompositToken[0];
-          szCompositToken[1] = pGfxData->szCompositToken[1] == ' ' ? '\0' : pGfxData->szCompositToken[1];
-          szCompositToken[2] = pGfxData->szCompositToken[2] == ' ' ? '\0' : pGfxData->szCompositToken[2];
+          szUnitToken[0] = pGfxData->tUnitInfo.szUnitToken[0] == ' ' ? '\0' : pGfxData->tUnitInfo.szUnitToken[0];
+          szUnitToken[1] = pGfxData->tUnitInfo.szUnitToken[1] == ' ' ? '\0' : pGfxData->tUnitInfo.szUnitToken[1];
+          szUnitToken[2] = pGfxData->tUnitInfo.szUnitToken[2] == ' ' ? '\0' : pGfxData->tUnitInfo.szUnitToken[2];
+          szCompositToken[0] = pGfxData->tUnitInfo.szCompositToken[0] == ' ' ? '\0' : pGfxData->tUnitInfo.szCompositToken[0];
+          szCompositToken[1] = pGfxData->tUnitInfo.szCompositToken[1] == ' ' ? '\0' : pGfxData->tUnitInfo.szCompositToken[1];
+          szCompositToken[2] = pGfxData->tUnitInfo.szCompositToken[2] == ' ' ? '\0' : pGfxData->tUnitInfo.szCompositToken[2];
           if (bUseCompressed) {
             wsprintfA(szText2, "%s\\%s\\%s\\%s.dcc", szBasePath, szUnitToken, szCompositToken, szText);
             pGfxData->dwRenderFlags |= 1;
@@ -616,11 +616,11 @@ static DC6Block * __stdcall sFindFrameBlock(D2GfxDataStrc * pGfxData, uint8_t * 
 
     int nDirIdx;
     DC6Block* pFrameBlock = (DC6Block*)pFrameData;
-    if (pGfxData->eUnitType == NUM_UNITTYPE && (pGfxData->dwFlags & 2)) {
+    if (pGfxData->tUnitInfo.eUnitType == NUM_UNITTYPE && (pGfxData->dwFlags & 2)) {
       nDirIdx = CelCmp::GetDirectionFrameTableIndex(pGfxData->nDirection, pDecodeState->bNumOffsets - 1);
-    } else if (pGfxData->eUnitType == UNIT_OBJECT) {
+    } else if (pGfxData->tUnitInfo.eUnitType == UNIT_OBJECT) {
       nDirIdx = 0;
-    } else if (pGfxData->eUnitType == UNIT_ITEM) {
+    } else if (pGfxData->tUnitInfo.eUnitType == UNIT_ITEM) {
       nDirIdx = pGfxData->nDirection;
     } else {
       nDirIdx = CelCmp::GetDirectionFrameTableIndex(pGfxData->nDirection, pDecodeState->bNumOffsets - 1);
@@ -1306,21 +1306,21 @@ static int __stdcall sLoadCelFileAndCache(D2GfxDataStrc * pGfxData, int32_t nDir
 
     uint32_t nStartFrame;
     uint32_t nEndFrame;
-    if (pGfxData->eUnitType == NUM_UNITTYPE && pGfxData->dwFlags & 2 || pGfxData->eUnitType == UNIT_MISSILE) {
+    if (pGfxData->tUnitInfo.eUnitType == NUM_UNITTYPE && pGfxData->dwFlags & 2 || pGfxData->tUnitInfo.eUnitType == UNIT_MISSILE) {
       if (nFrameCount != 1) {
         return 0;
       }
 
       nStartFrame = CelCmp::GetDirectionFrameTableIndex(pGfxData->nDirection, pCelEntry->nDirections);
       nEndFrame = nStartFrame + 1;
-    } else if (pGfxData->eUnitType == UNIT_OBJECT) {
+    } else if (pGfxData->tUnitInfo.eUnitType == UNIT_OBJECT) {
       nStartFrame = 0;
       nEndFrame = 1;
-    } else if (pGfxData->eUnitType == UNIT_ITEM) {
+    } else if (pGfxData->tUnitInfo.eUnitType == UNIT_ITEM) {
       nStartFrame = pGfxData->nDirection;
       nEndFrame = nStartFrame + 1;
     } else {
-      if (pGfxData->eUnitType == UNIT_MONSTER && nFrameCount == 1) {
+      if (pGfxData->tUnitInfo.eUnitType == UNIT_MONSTER && nFrameCount == 1) {
         nStartFrame = CelCmp::GetDirectionFrameTableIndex(pGfxData->nDirection, pCelEntry->nDirections);
       } else {
         nStartFrame = nDirection * nFrameCount;
@@ -1409,8 +1409,8 @@ static uint32_t __stdcall sLoadFromArchive(D2CelFileCacheEntryStrc * pCelData, i
 
     uint32_t nStartFrame = 0;
     uint32_t nEndFrame = 0;
-    if (pCelContext->eUnitType == UNIT_MONSTER || pCelContext->eUnitType == UNIT_PLAYER) {
-      if (pCelContext->eUnitType == UNIT_MONSTER && nFrameStep == 1 && pCelData->nDirections != 1) {
+    if (pCelContext->tUnitInfo.eUnitType == UNIT_MONSTER || pCelContext->tUnitInfo.eUnitType == UNIT_PLAYER) {
+      if (pCelContext->tUnitInfo.eUnitType == UNIT_MONSTER && nFrameStep == 1 && pCelData->nDirections != 1) {
         return -1;
       }
 
@@ -1671,16 +1671,16 @@ static uint32_t __stdcall sLoadDCCAndCache(D2CelFileCacheEntryStrc * pCelEntry, 
 
     D2CelCacheBlockStrc* pCacheBlock = (D2CelCacheBlockStrc*)ppLruEntry->pData;
     memset(pCacheBlock, 0, sizeof(*pCacheBlock));
-    pCacheBlock->eUnitType = pGfxData->eUnitType;
-    pCacheBlock->nUnitToken = pGfxData->dwUnitToken;
-    pCacheBlock->nModeToken = pGfxData->nModeToken;
-    pCacheBlock->nCompositToken = pGfxData->dwComponentToken;
-    pCacheBlock->nArmorToken = pGfxData->nArmorToken;
-    pCacheBlock->nWeaponClass = pGfxData->dwWClassToken;
+    pCacheBlock->eUnitType = pGfxData->tUnitInfo.eUnitType;
+    pCacheBlock->nUnitToken = pGfxData->tUnitInfo.dwUnitToken;
+    pCacheBlock->nModeToken = pGfxData->tUnitInfo.nModeToken;
+    pCacheBlock->nCompositToken = pGfxData->tUnitInfo.dwComponentToken;
+    pCacheBlock->nArmorToken = pGfxData->tUnitInfo.nArmorToken;
+    pCacheBlock->nWeaponClass = pGfxData->tUnitInfo.dwWClassToken;
     pCacheBlock->tGfxBlock.pCacheEntry = ppLruEntry;
     if (!(pCelEntry->byCacheFlags & CELDATAFLAG_NOFILE)) {
-      pCacheBlock->nClassId = pGfxData->nClassId;
-      pCacheBlock->nMode = pGfxData->nMode;
+      pCacheBlock->nClassId = pGfxData->tUnitInfo.nClassId;
+      pCacheBlock->nMode = pGfxData->tUnitInfo.nMode;
       sLoadCelFileAndCache(pGfxData, nFrameGroupIndex, nFrameStep, szText, pCelEntry, pCacheBlock);
     }
 
@@ -1710,16 +1710,16 @@ static BOOL __stdcall sLoadCelAndCache(D2CelFileCacheEntryStrc * pCelEntry, int3
     if (pCacheEntry) {
       D2CelCacheBlockStrc* pCacheBlock = (D2CelCacheBlockStrc*)pCacheEntry->pData;
       memset(pCacheBlock, 0, sizeof(*pCacheBlock));
-      pCacheBlock->nUnitToken = pGfxData->dwUnitToken;
-      pCacheBlock->nModeToken = pGfxData->nModeToken;
-      pCacheBlock->nCompositToken = pGfxData->dwComponentToken;
-      pCacheBlock->nArmorToken = pGfxData->nArmorToken;
-      pCacheBlock->nWeaponClass = pGfxData->dwWClassToken;
+      pCacheBlock->nUnitToken = pGfxData->tUnitInfo.dwUnitToken;
+      pCacheBlock->nModeToken = pGfxData->tUnitInfo.nModeToken;
+      pCacheBlock->nCompositToken = pGfxData->tUnitInfo.dwComponentToken;
+      pCacheBlock->nArmorToken = pGfxData->tUnitInfo.nArmorToken;
+      pCacheBlock->nWeaponClass = pGfxData->tUnitInfo.dwWClassToken;
       pCacheBlock->tGfxBlock.pCacheEntry = pCacheEntry;
       uint32_t nLoadSize = 0;
       if (!(pCelEntry->byCacheFlags & CELDATAFLAG_NOFILE)) {
-        pCacheBlock->nClassId = pGfxData->nClassId;
-        pCacheBlock->nMode = pGfxData->nMode;
+        pCacheBlock->nClassId = pGfxData->tUnitInfo.nClassId;
+        pCacheBlock->nMode = pGfxData->tUnitInfo.nMode;
         nLoadSize = sLoadFromArchive(pCelEntry, nFrameGroupIndex, szText, nFrameStep, pCacheBlock, pGfxData);
         if (nLoadSize != -1) {
           SpriteCacheFreeMemory(&sgtGfxCache, pCacheEntry, nLoadSize, 1);
@@ -1756,8 +1756,8 @@ static BOOL __stdcall sLoadCelAndCache(D2CelFileCacheEntryStrc * pCelEntry, int3
 // codegen-chosen: a forced-inline helper with an unsigned flag, as the original tests it
 static D2_FORCEINLINE int SPRITECACHE_ShouldLoadConverted(D2GfxDataStrc * pGfxData, int32_t nFrameGroupIndex, uint32_t nFrameStep) {
     uint32_t bNeedsConversion = 1;
-    if (!(pGfxData->eUnitType == NUM_UNITTYPE && (pGfxData->dwFlags & 2))) {
-      if (pGfxData->eUnitType == UNIT_PLAYER && (!(pGfxData->dwFlags & 8) || !pGfxData->nMode || pGfxData->nMode == 0x11 || gbSpriteCacheConversionEnabled)) {
+    if (!(pGfxData->tUnitInfo.eUnitType == NUM_UNITTYPE && (pGfxData->dwFlags & 2))) {
+      if (pGfxData->tUnitInfo.eUnitType == UNIT_PLAYER && (!(pGfxData->dwFlags & 8) || !pGfxData->tUnitInfo.nMode || pGfxData->tUnitInfo.nMode == 0x11 || gbSpriteCacheConversionEnabled)) {
         bNeedsConversion = 0;
       }
     }

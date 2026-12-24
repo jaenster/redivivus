@@ -113,7 +113,10 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2TextureNodeStrc {
     /* 0x10 */ int nWidth;
     /* 0x14 */ int nHeight;
     /* 0x18 */ int nOwnerType;
-    /* 0x1C */ void * pOwner;
+    /* 0x1C */ union {
+        void * pOwner;
+        struct D2TileLibraryEntryStrc * ptTile;
+    } gameData;
     /* 0x20 */ int nOwnerIndex;
     /* 0x24 */ intptr_t nOwnerKey;
     /* 0x28 */ struct D2TextureNodeStrc * pNext;

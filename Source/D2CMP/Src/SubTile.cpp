@@ -406,7 +406,7 @@ void __fastcall CelCmpCompressAllFramesWithColorKey(D2TileLibraryEntryStrc * pTi
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ee);
       exit(-1);
     }
-    if (!(((uint8_t*)&pTile24->field14_0x44)[2] & TILETYPEFLAG_GAMESQAURE24)) {
+    if (!(pTile24->bTypeFlag & TILETYPEFLAG_GAMESQAURE24)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ef);
       exit(-1);
     }
@@ -419,7 +419,7 @@ void __fastcall CelCmpCompressAllFramesWithColorKey(D2TileLibraryEntryStrc * pTi
       if (pSrcFrameData->ptData) {
         sCompressWithColorKey((pfnRGBToPaletteIndex)pfnGetPaletteIndex, pSrcFrameData, pDstFrame, *(PALETTEENTRY*)&dwColorKey);
         if (pDstFrame->wFormat & 4) {
-          ((uint8_t*)&pDstCelFile->field14_0x44)[2] |= 0x10;
+          pDstCelFile->bTypeFlag |= 0x10;
         }
       }
     }

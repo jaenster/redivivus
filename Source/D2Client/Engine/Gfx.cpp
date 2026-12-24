@@ -661,7 +661,7 @@ void __fastcall DrawOverlayOnUnit(::UNIT * pUnit, int32_t nOverlayId, int32_t nS
           }
 
           memset(&sGfxData, 0, sizeof(sGfxData));
-          sGfxData.nOverlayId = nOverlayId;
+          sGfxData.tUnitInfo.nOverlayId = nOverlayId;
           if (!GfxUtil::DC6AssignParams(&sGfxData, nullptr, nullptr, (uint32_t)D2Common::Units::GetDirection(pUnit), nFrame, &nAssignResult, 1, -1)) {
             return;
           }
@@ -747,7 +747,7 @@ void __stdcall DrawUnitStates(::UNIT * pUnit, int32_t nBlendMode, int32_t bSecon
       }
 
       memset(&sGfxData, 0, sizeof(sGfxData));
-      sGfxData.nOverlayId = nThisOverlayId;
+      sGfxData.tUnitInfo.nOverlayId = nThisOverlayId;
       if (!GfxUtil::DC6AssignParams(&sGfxData, nullptr, nullptr, (uint32_t)D2Common::Units::GetDirection(pUnit), nFrame, &nScreenX, 1, -1)) {
         return;
       }

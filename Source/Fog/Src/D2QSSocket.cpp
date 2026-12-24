@@ -434,7 +434,10 @@ int __stdcall MCPSendPacketToQSocket(D2QSSocketStrc * pQSocket, char * pBytes, u
 
 int32_t __stdcall MCPSend(D2QSSocketStrc * pQSocket, char * pBytes, uint16_t nDataSizeNoHeader) {
     uint32_t nTotalSendSize;
-    uint8_t abLenHeader[4];
+    union {
+      uint16_t wBytes;
+      uint8_t abLenHeader[4];
+    } tMsg;
     uint8_t aSendBuf[8292];
     if (!pQSocket || !pQSocket->pSafesock || !pQSocket->pSafesock->bConnected) {
       return -1;
@@ -446,19 +449,19 @@ int32_t __stdcall MCPSend(D2QSSocketStrc * pQSocket, char * pBytes, uint16_t nDa
       }
 
       Storm::Source::SMem::SMemCopy(aSendBuf + 3, pBytes, nDataSizeNoHeader - 1);
-      *(uint16_t*)&abLenHeader[2] = nDataSizeNoHeader + 3;
-      abLenHeader[1] = *pBytes;
-      abLenHeader[0] = (uint8_t)pQSocket->nHeaderLeadByte;
-      Storm::Source::SMem::SMemCopy(aSendBuf, abLenHeader, sizeof(abLenHeader));
+      *(uint16_t*)&tMsg.abLenHeader[2] = nDataSizeNoHeader + 3;
+      tMsg.abLenHeader[1] = *pBytes;
+      tMsg.abLenHeader[0] = (uint8_t)pQSocket->nHeaderLeadByte;
+      Storm::Source::SMem::SMemCopy(aSendBuf, tMsg.abLenHeader, sizeof(tMsg.abLenHeader));
       nTotalSendSize = nDataSizeNoHeader + 3;
     } else {
-      *(uint16_t*)(char*)&abLenHeader = nDataSizeNoHeader + 2;
-      if ((uint16_t)*(uint16_t*)(char*)&abLenHeader >= MAXBUFFERSIZE) {
+      tMsg.wBytes = nDataSizeNoHeader + 2;
+      if (tMsg.wBytes >= MAXBUFFERSIZE) {
         ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x71);
         exit(-1);
       }
 
-      Storm::Source::SMem::SMemCopy(aSendBuf, abLenHeader, 2);
+      Storm::Source::SMem::SMemCopy(aSendBuf, &tMsg, sizeof(tMsg.wBytes));
       if (!pBytes) {
         nDataSizeNoHeader = 0;
       }
