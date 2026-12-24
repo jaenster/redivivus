@@ -160,7 +160,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
 // 1.14d mac: 0022ad49
 BOOL __fastcall NotifySevenTombsComplete(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Completed);
     /* GetQuestState(TheSevenTombs, 0xf=FinishedInPreviousGame) */ /* GetQuestState(TheSevenTombs, 0xd=JustCompleted) — only notify if NOT
                          just-completed/cannot-complete */ /* GetQuestState(TheSevenTombs, 0xe=CannotCompleteQuestInGame) */ if (bResult || (bResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_FinishedInPreviousGame) , bResult != 0)) {
@@ -187,7 +187,7 @@ void __fastcall PlayerLeavesGameCallback(D2QuestDataStrc * pQuestData, D2QuestAr
 // 1.14d mac: 0022adf6
 BOOL __fastcall UpdateQuestRecordStep(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Completed);
     if (bQuestState != 1) {
       D2QuestDataStrc* pQuestData;
@@ -205,7 +205,7 @@ BOOL __fastcall UpdateQuestRecordStep(::SGAMEDATA * pGame, ::UNIT * pUnit, void 
 // 1.14d mac: 002280ae
 BOOL __fastcall PlayCompletionSound(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     /* GetQuestState(TheSevenTombs, 0xd=JustCompleted) — play complete sound only
-                         for just-completed */ D2BitBufferStrc* pQuestRecord = D2Common::Units::UnitGetPlayerInfo(pUnit)->pQuestRecord[pGame->nDifficulty];
+                         for just-completed */ D2BitBufferStrc* pQuestRecord = D2Common::Units::UnitGetPlayerInfo(pUnit)->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bIsJustCompleted = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_TheSevenTombs, QUESTSTATE_JustCompleted);
     if (bIsJustCompleted) {
       UNIT::SUnit::InitUpdateEventAttachEventSound(pUnit, 0x36, pUnit);
@@ -261,7 +261,7 @@ static void __stdcall SetDurielComplete(::SGAMEDATA * pQuestControl, ::UNIT * pU
     /* SetQuestState(TheSevenTombs, 0xd=JustCompleted) — Duriel killed self game
                           */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_JustCompleted);
     /* SetQuestState(TheSevenTombs, 3=Step0x03) — Duriel-dead progress bit */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Step0x03);
-    GAME::Clients::SetClientStatus(UNIT::SUnit::UnitGetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q6.cpp", 0x182), 2, (uint32_t)pQuestControl->nDifficulty);
+    GAME::Clients::SetClientStatus(UNIT::SUnit::UnitGetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q6.cpp", 0x182), 2, (uint32_t)pQuestControl->bDifficultyLevel);
 }
 
 // A2Q6 "The Seven Tombs" — per-player check: if this player is standing in Duriel's Lair and their record has none of JustCompleted/Step0x03/Step0x04 set yet, stamp completion via SetDurielComplete. Iterated after Duriel dies so anyone present in the lair gets credit. Asserts the quest-data pointer is non-null.
@@ -305,7 +305,7 @@ void __fastcall SetDurielCompleteOnPartyMember(::SGAMEDATA * pGame, ::UNIT * pUn
     }
 
     D2UnitDataPlayerStrc* pQuestData = D2Common::Units::UnitGetPlayerInfo(pUnit);
-    D2BitBufferStrc* pBitBuffer = pQuestData->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pBitBuffer = pQuestData->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Completed);
     /* GetQuestState(TheSevenTombs, 3=Step0x03=Duriel-dead) */ /* GetQuestState(TheSevenTombs, 4=Step0x04) — credit party member only if no
                          progress bits + in Act II */ if (bQuestState == 1) {
@@ -357,7 +357,7 @@ BOOL __fastcall PropagateRewardToParty(::SGAMEDATA * pGame, ::UNIT * pUnit, void
 // 1.14d mac: 0022afd3
 BOOL __fastcall SetCannotComplete(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Completed);
     if (bResult != 1) {
       /* GetQuestState(TheSevenTombs, 3=Step0x03=Duriel-dead) */ bResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Step0x03);
@@ -434,7 +434,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     ::UNIT** ppSpawnedPortal;
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     short int nNpcNo = pQuestArgs->sQuestArgs.sNpcMessage.nNPCNo;
     uint16_t nMessageIndex = pQuestArgs->sQuestArgs.sNpcMessage.nMessageIndex;
     D2QuestDataA2Q6Strc* pSpecificData = pQuestData->pQuestSpecificData.pA2Q6;
@@ -594,7 +594,7 @@ void __fastcall SetTombEntryOnPartyMember(::SGAMEDATA * pGame, ::UNIT * pUnit, v
     }
 
     D2UnitDataPlayerStrc* pQuestData = D2Common::Units::UnitGetPlayerInfo(pUnit);
-    D2BitBufferStrc* pBitBuffer = pQuestData->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pBitBuffer = pQuestData->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Completed);
     if (bQuestState == 1) {
       return;
@@ -684,7 +684,7 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
       if (pQuestArgs->pPlayer) {
         pGame = pQuestArgs->pGame;
         pQuestSpecificData = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer);
-        pBitBuffer = pQuestSpecificData->pQuestRecord[pGame->nDifficulty];
+        pBitBuffer = pQuestSpecificData->pQuestRecord[pGame->bDifficultyLevel];
         /* GetQuestState(TheSevenTombs, 0=Completed) */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Completed);
         if (!bQuestState) {
           /* GetQuestState(TheSevenTombs, 3=Step0x03=Duriel-dead) */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Step0x03);
@@ -882,7 +882,7 @@ bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
 void __fastcall PlayerJoinedGameCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
     /* UnsetQuestState(TheHoradricStaff=0xa, 9=Step0x09) — cross-quest cleanup:
-                         clear staff sub-step */ D2BitBufferStrc* pQuestRecord = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer)->pQuestRecord[pGame->nDifficulty];
+                         clear staff sub-step */ D2BitBufferStrc* pQuestRecord = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer)->pQuestRecord[pGame->bDifficultyLevel];
     D2Common::QuestRecord::UnsetQuestState(pQuestRecord, QUEST_TheHoradricStaff, QUESTSTATE_Step0x09);
 }
 
@@ -891,7 +891,7 @@ void __fastcall PlayerJoinedGameCallback(D2QuestDataStrc * pQuestData, D2QuestAr
 void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     /* UnsetQuestState(TheHoradricStaff=0xa, 9=Step0x09) — clear staff sub-step on
                          join */ D2Common::QuestRecord::UnsetQuestState(pBitBuffer, QUEST_TheHoradricStaff, QUESTSTATE_Step0x09);
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheHoradricStaff, QUESTSTATE_Completed);
@@ -1223,7 +1223,7 @@ void __fastcall InitFuncHoradricOrifice(D2ObjectInitFnArg * pInitArg) {
 // 1.14d mac: 00229eb5
 void __fastcall CompleteHoradricStaffOnPartyMember(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bIsTrading = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheHoradricStaff, QUESTSTATE_Completed);
     if (bIsTrading == 1) {
       return;

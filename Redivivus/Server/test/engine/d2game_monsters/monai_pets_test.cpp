@@ -116,8 +116,8 @@ TEST_CASE("monai: each summon skill makes its skills.txt monster as the caster's
         }
         REQUIRE(tNew.size() >= 1);
         // skills.txt summon names the monster; the owner's pet list files it under the skill's pettype.
-        CHECK(tNew[0]->nClassId == (int)SkillTxt(t.nSkill)->summon);
-        CHECK(D2Game::PLAYER::PlayerPets::GetOwnersPetType(tArena.Player(), (int32_t)tNew[0]->dwId) == SkillTxt(t.nSkill)->pettype);
+        CHECK(tNew[0]->nClassId == (int)SkillTxt(t.nSkill)->wSummon);
+        CHECK(D2Game::PLAYER::PlayerPets::GetOwnersPetType(tArena.Player(), (int32_t)tNew[0]->dwId) == SkillTxt(t.nSkill)->bPetType);
     }
 }
 
@@ -178,7 +178,7 @@ TEST_CASE("monai: a second summon of a one-pet type replaces the first") {
     for (UNIT * p : PetsOf(tArena.Player())) {
         if (Alive(p)) {
             nLive++;
-            CHECK(p->nClassId == (int)SkillTxt(94)->summon);
+            CHECK(p->nClassId == (int)SkillTxt(94)->wSummon);
         }
     }
     CHECK(nLive == 1);
@@ -233,7 +233,7 @@ TEST_CASE("monai: summons left behind walk back to their owner") {
         CAPTURE(p->nClassId);
         CHECK(tStart[i] > 16);
         for (int nSkill : kFollowers) {
-            if (p->nClassId == SkillTxt(nSkill)->summon) {
+            if (p->nClassId == SkillTxt(nSkill)->wSummon) {
                 nChecked++;
                 nBack += tNearest[i] < 10 ? 1 : 0;
             }

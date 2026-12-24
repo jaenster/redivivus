@@ -1669,7 +1669,7 @@ namespace D2Client::UI::Trade {
 
 uint32_t gdwTradeThrottleTimestamp = 0; D2_GLOBAL_GUARD(gdwTradeThrottleTimestamp, "D2Client::UI::Trade::gdwTradeThrottleTimestamp");
 bool gbTradeResetFlag = 0; D2_GLOBAL_GUARD(gbTradeResetFlag, "D2Client::UI::Trade::gbTradeResetFlag");
-int32_t g_nTradeWindowState = 0; D2_GLOBAL_GUARD(g_nTradeWindowState, "D2Client::UI::Trade::g_nTradeWindowState");
+eD2ClientTradeState g_nTradeWindowState = TRADE_IDLE; D2_GLOBAL_GUARD(g_nTradeWindowState, "D2Client::UI::Trade::g_nTradeWindowState");
 
 } // namespace D2Client::UI::Trade
 

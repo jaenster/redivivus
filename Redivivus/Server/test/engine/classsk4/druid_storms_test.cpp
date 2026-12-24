@@ -45,7 +45,7 @@ TEST_CASE("classsk4: a storm tick without its aurastate drops its timer and stop
     } aStorms[] = {{kHurricane, Dru::SrvDoFuncHurricane}, {kArmageddon, Dru::SrvDoFuncArmageddonTick}};
     for (const auto & s : aStorms) {
         CAPTURE(s.nSkill);
-        REQUIRE_FALSE(HasState(pUnit, SkillTxt(s.nSkill)->aurastate));
+        REQUIRE_FALSE(HasState(pUnit, SkillTxt(s.nSkill)->wAuraState));
         D2Game::GAME::Event::SetEvent(Game(), pUnit, UNITEVENTCALLBACK_ACTIVESTATE, Game()->dwGameFrame + 50, s.nSkill, 1);
         REQUIRE(ActiveTimer(pUnit) != 0);
         CHECK_FALSE(s.pfn(Game(), pUnit, (eD2Skills)s.nSkill, 5));
@@ -69,7 +69,7 @@ TEST_CASE("classsk4: a storm tick in town tears its aurastate down") {
     for (const auto & s : aStorms) {
         CAPTURE(s.nSkill);
         REQUIRE_FALSE(SkillFlag(SkillTxt(s.nSkill), kFlagInTown));
-        const int nState = SkillTxt(s.nSkill)->aurastate;
+        const int nState = SkillTxt(s.nSkill)->wAuraState;
         GiveState(pUnit, nState, 500);
         D2Game::GAME::Event::SetEvent(Game(), pUnit, UNITEVENTCALLBACK_ACTIVESTATE, Game()->dwGameFrame + 50, s.nSkill, 1);
         CHECK_FALSE(s.pfn(Game(), pUnit, (eD2Skills)s.nSkill, 5));
@@ -87,7 +87,7 @@ TEST_CASE("classsk4: a Hurricane tick in the field re-arms itself Param4 frames 
     d2game_units::UnitScope tScope;
     UNIT * pUnit = tPlayer.Unit();
     const std::vector<bool> aBefore = States(pUnit);
-    const int nState = SkillTxt(kHurricane)->aurastate;
+    const int nState = SkillTxt(kHurricane)->wAuraState;
     SkSrv::SetSkill(pUnit, (eD2Skills)kHurricane, 5, 1);
     GiveState(pUnit, nState, 500);
     UNIT * pMonster = SpawnNear(pUnit, 0, 2, 0);
@@ -113,7 +113,7 @@ TEST_CASE("classsk4: an Armageddon tick in the field re-arms itself and drops a 
     d2game_units::UnitScope tScope;
     UNIT * pUnit = tPlayer.Unit();
     const std::vector<bool> aBefore = States(pUnit);
-    const int nState = SkillTxt(kArmageddon)->aurastate;
+    const int nState = SkillTxt(kArmageddon)->wAuraState;
     SkSrv::SetSkill(pUnit, (eD2Skills)kArmageddon, 5, 1);
     GiveState(pUnit, nState, 500);
     // skills.txt Armageddon: Param4 (GetSkilParam3, Param[3]) frames to the next tick; each tick tries

@@ -156,10 +156,10 @@ struct SGAMEDATA : public TSHashObject<SGAMEDATA, HASHKEY_NONE> {
     /* 0x006A */ eD2HostGameType nGameType;
     /* 0x006B */ uint8_t nTemplateLevel;
     /* 0x006C */ uint8_t nReserved; // Reserved byte from create game packet (bReserved in InitializeBnetD2Game)
-    /* 0x006D */ uint8_t nDifficulty;
+    /* 0x006D */ uint8_t bDifficultyLevel;
     /* 0x006E */ uint8_t nLadder; // Reserved byte from create game packet (bLadder in InitializeBnetD2Game)
     /* 0x006F */ uint8_t pad_0x6F; // Alignment padding - never read or written
-    /* 0x0070 */ int32_t bExpansion; // 0=Classic, 1=Expansion
+    /* 0x0070 */ int32_t fExpansion; // 0=Classic, 1=Expansion
     /* 0x0074 */ eD2GSGameType eGameType;
     /* 0x0078 */ uint16_t wItemFormat;
     /* 0x007A */ uint16_t pad_0x7A; // Alignment padding after wItemFormat
@@ -172,7 +172,7 @@ struct SGAMEDATA : public TSHashObject<SGAMEDATA, HASHKEY_NONE> {
     /* 0x00AC */ int dwCycleLastSecond;
     /* 0x00B0 */ int dwCycleCount;
     /* 0x00B4 */ int dwTickCount;
-    /* 0x00B8 */ struct D2TimerQueueStrc * pTimerQueue;
+    /* 0x00B8 */ struct D2TimerQueueStrc * hEvents;
     /* 0x00BC */ struct ACT * pAct[5];
     /* 0x00D0 */ D2SeedStrc pGameSeed;
     /* 0x00D8 */ struct D2InactiveUnitListStrc * pInactiveUnitList[5];

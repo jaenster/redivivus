@@ -164,7 +164,7 @@ std::vector<ModeRow> ModeSweep(int nClass) {
         ModeRow t = nSkill == kLeap ? Drive(pUnit, nSkill, nullptr, true) : Drive(pUnit, nSkill, pTarget, false);
         // A summon cast twice more meets its pet limit (the oldest goes, or the cast is refused). The
         // corpse summons used their corpse up.
-        if (pTxt->summon >= 0 && t.bEnded && !SkillFlag(pTxt, kFlagTargetCorpse)) {
+        if (pTxt->wSummon >= 0 && t.bEnded && !SkillFlag(pTxt, kFlagTargetCorpse)) {
             for (int i = 0; i < 2; i++) {
                 const ModeRow tAgain = Drive(pUnit, nSkill, pTarget, false);
                 CAPTURE(nSkill);

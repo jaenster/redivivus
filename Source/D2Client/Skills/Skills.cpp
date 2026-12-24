@@ -1737,8 +1737,8 @@ void __fastcall ExecuteClientProgressWithAura(::UNIT * pUnit, ::UNIT * pUnit2, e
       return;
     }
 
-    short int nAuraState = pSkillTxt->aurastate;
-    if (!(nAuraState >= 0 && (int)nAuraState < D2Common::ITEMS::Items::sgptDataTable->nStates && pSkillTxt->aurastat[0] >= 0 && (int)pSkillTxt->aurastat[0] < D2Common::ITEMS::Items::sgptDataTable->nNumStats)) {
+    short int nAuraState = pSkillTxt->wAuraState;
+    if (!(nAuraState >= 0 && (int)nAuraState < D2Common::ITEMS::Items::sgptDataTable->nStates && pSkillTxt->wAuraStat[0] >= 0 && (int)pSkillTxt->wAuraStat[0] < D2Common::ITEMS::Items::sgptDataTable->nNumStats)) {
       return;
     }
 
@@ -1749,9 +1749,9 @@ void __fastcall ExecuteClientProgressWithAura(::UNIT * pUnit, ::UNIT * pUnit2, e
         return;
       }
 
-      D2Common::Stats::StatsEx::SetState(pAuraStatList, (int)pSkillTxt->aurastate);
+      D2Common::Stats::StatsEx::SetState(pAuraStatList, (int)pSkillTxt->wAuraState);
       D2Common::Stats::StatsEx::AttachStatListToUnit(pUnit, pAuraStatList, 1);
-      D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pAuraStatList, (int)pSkillTxt->aurastat[0], nProgressIndex, 0);
+      D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pAuraStatList, (int)pSkillTxt->wAuraStat[0], nProgressIndex, 0);
     }
 
     BOOL bHadTarget = GetCooordinates(pUnit, &nSavedSP1X, &nSavedSP1Y);
@@ -1775,7 +1775,7 @@ void __fastcall ExecuteClientProgressWithAura(::UNIT * pUnit, ::UNIT * pUnit2, e
         int16_t* pnCltPrgFunc = pSkillTxt->cltprgfunc;
         do {
           if (SKILLCLTDOFUNCS[*pnCltPrgFunc]) {
-            D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pAuraStatList, (int)pSkillTxt->aurastat[0], nPrgStep + 1, 0);
+            D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pAuraStatList, (int)pSkillTxt->wAuraStat[0], nPrgStep + 1, 0);
             (*SKILLCLTDOFUNCS[*pnCltPrgFunc])(pUnit, eSkill, nSkillLevel);
           }
 
@@ -1784,7 +1784,7 @@ void __fastcall ExecuteClientProgressWithAura(::UNIT * pUnit, ::UNIT * pUnit2, e
         } while (nPrgStep < nProgressIndex);
       }
 
-      D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pAuraStatList, (int)pSkillTxt->aurastat[0], nProgressIndex + 1, 0);
+      D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pAuraStatList, (int)pSkillTxt->wAuraStat[0], nProgressIndex + 1, 0);
     }
     if (pSkillTxt->cltprgfunc[nProgressIndex] >= 0 && pSkillTxt->cltprgfunc[nProgressIndex] < SKILLCLTDOFUNCS_SIZE) {
       if (pSkillTxt->cltmissile[0] > 0) {

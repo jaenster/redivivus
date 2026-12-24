@@ -35,7 +35,7 @@ namespace D2Game::Quests::QUESTS::A2Q1 {
 // 1.14d mac: 00222db2
 BOOL __fastcall NotifyRadamentComplete(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_RadamentsLair, QUESTSTATE_Completed);
     if (bQuestState || (bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_RadamentsLair, QUESTSTATE_FinishedInPreviousGame) , bQuestState != 0)) {
       bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_RadamentsLair, QUESTSTATE_JustCompleted);
@@ -103,7 +103,7 @@ void __fastcall NpcDeactivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
 // A2Q1: mirror the internal quest progress (nStateFlag) into the per-player quest record bits. Run per-player via IteratePlayerOrMonsterUnits. No-op once the quest is Completed or RewardAwaits. Otherwise maps nStateFlag -> record state: 2 => Step0x02 (talked to Atma, quest introduced); 3 with nStateFlagPrev==1 => Step0x03 (entered sewers), else => Step0x04 (deeper progress). Keeps the persisted quest log in sync with the live quest-engine state machine.
 BOOL __fastcall UpdateQuestRecord(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_RadamentsLair, QUESTSTATE_Completed);
     if (bQuestState == 1) {
       return 0;
@@ -144,7 +144,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
     struct UNIT* t2_c5 = pQuestArgs->pPlayer;
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(t2_c5);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     if (nNPCClassId != 0xb0) {
       return;
     }
@@ -262,7 +262,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
 // 1.14d mac: 00222190
 void __fastcall SetRadamentRewardOnPartyMember(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_RadamentsLair, QUESTSTATE_Completed);
     if (bQuestState == 1) {
       return;
@@ -298,7 +298,7 @@ void __fastcall SetRadamentRewardOnPartyMember(::SGAMEDATA * pGame, ::UNIT * pUn
 // 1.14d mac: 0022b996
 BOOL __fastcall SetCannotComplete(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_RadamentsLair, QUESTSTATE_Completed);
     if (bQuestState != 1) {
       bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_RadamentsLair, QUESTSTATE_RewardAwaits);
@@ -355,7 +355,7 @@ BOOL __fastcall CheckRadamentKillAndReward(::SGAMEDATA * pGame, ::UNIT * pUnit, 
       }
 
       pQuestData = D2Common::Units::UnitGetPlayerInfo(pPlayerUnit_lcl);
-      pBitBuffer = pQuestData->pQuestRecord[pGame->nDifficulty];
+      pBitBuffer = pQuestData->pQuestRecord[pGame->bDifficultyLevel];
       /* GetQuestState Completed: skip if book already obtained self game */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestInfo->eFilter, QUESTSTATE_Completed);
       /* GetQuestState RewardAwaits: skip if book already owed/awaiting collection */ if (!bQuestState) {
         bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestInfo->eFilter, QUESTSTATE_RewardAwaits);
@@ -463,7 +463,7 @@ void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
     ::UNIT* t2_c0 = pQuestArgs->pPlayer;
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(t2_c0);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_Completed);
     if (bQuestState == 1) {
       return;
@@ -511,7 +511,7 @@ bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
 void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_RadamentsLair, QUESTSTATE_Completed);
     if (bQuestState == 1) {
       ::UNIT* pQuestItem;

@@ -331,7 +331,7 @@ TEST_CASE("unitgame: a champion comes back a champion with its name seed") {
     REQUIRE(pMon != nullptr);
     const uint32_t nGuid = pMon->dwId;
     ROOM * pRoom = D2Common::Units::UnitGetRoom(pMon);
-    const uint16_t eType = pMon->uTypeData.pUnitDataMonster->eMonsterType;
+    const uint16_t eType = pMon->uTypeData.ptMonsterInfo->eMonsterType;
     REQUIRE((eType & 0x04) != 0);
     Inactive::SaveOrFreeUnit(pWorld->pGame, pMon);
     CHECK(Monster(nGuid) == nullptr);
@@ -339,7 +339,7 @@ TEST_CASE("unitgame: a champion comes back a champion with its name seed") {
     UNIT * pBack = Monster(nGuid);
     REQUIRE(pBack != nullptr);
     CHECK(pBack->nClassId == 19);
-    CHECK((pBack->uTypeData.pUnitDataMonster->eMonsterType & 0x04) != 0);
+    CHECK((pBack->uTypeData.ptMonsterInfo->eMonsterType & 0x04) != 0);
     CHECK(D2Game::Monsters::GetNameSeed(pBack) == 0x4321);
 }
 
@@ -362,7 +362,7 @@ TEST_CASE("unitgame: Bishibosh comes back with his superuniques.txt modifiers") 
         UNIT * pBack = Monster(nGuid);
         REQUIRE(pBack != nullptr);
         CHECK(pBack->nClassId == 58);
-        CHECK((pBack->uTypeData.pUnitDataMonster->eMonsterType & 0x02) != 0);
+        CHECK((pBack->uTypeData.ptMonsterInfo->eMonsterType & 0x02) != 0);
         CHECK(D2Game::Monsters::GetMonUModList(pBack)[0] == 8);
         CHECK(D2Game::Monsters::GetMonUModList(pBack)[1] == 9);
     }

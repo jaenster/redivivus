@@ -143,7 +143,7 @@ TEST_CASE("ai3 skillcond: the aitype gates a skill by engagement and by a second
         // gate of 005eabf0: engaged only aitype 4 and 0xd, out of combat anything but those; with
         // no second unit (pAiParam->pTarget) aitypes 2, 4, 5, 0xb, 0xc, 0xd are refused.
         const int nType = pTxt->aitype;
-        if (pTxt->aurastate > 0 && D2Common::DATATBLS::ItemStats::StatsGetState(pMon, pTxt->aurastate)) {
+        if (pTxt->wAuraState > 0 && D2Common::DATATBLS::ItemStats::StatsGetState(pMon, pTxt->wAuraState)) {
             continue;
         }
         for (int bEngaged = 0; bEngaged <= 1; bEngaged++) {
@@ -152,8 +152,8 @@ TEST_CASE("ai3 skillcond: the aitype gates a skill by engagement and by a second
                 CAPTURE(bEngaged);
                 CAPTURE(bSecond);
                 D2AiParamStrc t = Param(pMon, bSecond ? f.Player() : nullptr, 3, bEngaged);
-                if (bSecond && pTxt->auratargetstate > 0 &&
-                    D2Common::DATATBLS::ItemStats::StatsGetState(f.Player(), pTxt->auratargetstate)) {
+                if (bSecond && pTxt->wAuraTargetState > 0 &&
+                    D2Common::DATATBLS::ItemStats::StatsGetState(f.Player(), pTxt->wAuraTargetState)) {
                     continue;
                 }
                 const bool bAura = nType == 4 || nType == 0xd;
@@ -185,10 +185,10 @@ TEST_CASE("ai3 skillcond: an aitype 1 skill whose aura state the target has is r
     int nFound = 0;
     for (int nSkill = 0; nSkill < pTables->nNumSkills && nFound < 5; nSkill++) {
         const D2SkillsTxt * pTxt = pTables->pTxtSkills + nSkill;
-        if (pTxt->aitype != 1 || pTxt->aurastate <= 0 || !AI::CanSummonPetType(pGame, f.Player(), pMon, nSkill)) {
+        if (pTxt->aitype != 1 || pTxt->wAuraState <= 0 || !AI::CanSummonPetType(pGame, f.Player(), pMon, nSkill)) {
             continue;
         }
-        const eD2States eState = (eD2States)pTxt->aurastate;
+        const eD2States eState = (eD2States)pTxt->wAuraState;
         if (D2Common::DATATBLS::ItemStats::StatsGetState(pMon, eState)) {
             continue;
         }

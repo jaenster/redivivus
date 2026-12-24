@@ -55,12 +55,12 @@ struct TwoRooms {
     uint16_t Cell(int nX, int nY) {
         ROOM * p = nX < 120 ? &a : &b;
         D2RoomCollisionGridStrc * g = p->pCollisionGrid;
-        return g->pMapStart[(nY - 200) * 20 + (nX - p->tCoords.nBackCornerGameX)];
+        return g->pwMap[(nY - 200) * 20 + (nX - p->tCoords.nBackCornerGameX)];
     }
     void Set(int nX, int nY, uint16_t n) {
         ROOM * p = nX < 120 ? &a : &b;
         D2RoomCollisionGridStrc * g = p->pCollisionGrid;
-        g->pMapStart[(nY - 200) * 20 + (nX - p->tCoords.nBackCornerGameX)] = n;
+        g->pwMap[(nY - 200) * 20 + (nX - p->tCoords.nBackCornerGameX)] = n;
     }
     // How many cells of both rooms carry any bit of nMask.
     int Count(uint16_t nMask) {
@@ -87,7 +87,7 @@ TEST_CASE("d2common: a room's collision grid copies its coordinates and starts e
     CHECK(g->tCoords.nSizeGameX == 20);
     CHECK(g->tCoords.nSizeGameY == 20);
     uint16_t * pCells = g->aMap;   // packed: copy before CHECK takes a reference
-    CHECK(g->pMapStart == pCells);
+    CHECK(g->pwMap == pCells);
     CHECK(r.Count(0xffff) == 0);
 
     ROOM c;

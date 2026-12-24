@@ -39,17 +39,17 @@ struct EventScope {
     uint8_t nDifficulty;
     int32_t aFlags[4];
     EventScope(::SGAMEDATA * p, bool bOn, uint8_t nDiff)
-        : pGame(p), nDifficulty(p->nDifficulty),
+        : pGame(p), nDifficulty(p->bDifficultyLevel),
           aFlags{p->bUberBaal, p->bUberDiablo, p->nUberQuestObjectIndex, p->nUberQuestObjectCount} {
         PE::ForgetGame(p);
         PE::SetEnabled(bOn);
-        p->nDifficulty = nDiff;
+        p->bDifficultyLevel = nDiff;
         p->bUberBaal = p->bUberDiablo = p->nUberQuestObjectIndex = p->nUberQuestObjectCount = 0;
     }
     ~EventScope() {
         PE::SetEnabled(false);
         PE::ForgetGame(pGame);
-        pGame->nDifficulty = nDifficulty;
+        pGame->bDifficultyLevel = nDifficulty;
         pGame->bUberBaal = aFlags[0];
         pGame->bUberDiablo = aFlags[1];
         pGame->nUberQuestObjectIndex = aFlags[2];

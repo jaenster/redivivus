@@ -128,7 +128,7 @@ void __fastcall MercApplyLevelStats(::SGAMEDATA * pGame, ::UNIT * pPlayer, ::UNI
     AI::SendNpcMessageOrHoverText(pGame, pMerc, pPlayer, 0xd7c, 1);
     D2Common::Stats::StatsEx::SetUnitStat(pMerc, STATS_LEVEL, nLevel, 0);
     D2PetDataStrc* pPetData = PLAYER::PlayerPets::GetPlayersPetData(pPlayer, UnitGetId(pMerc));
-    D2HirelingTxt* pHirelingTxt = D2Common::DATATBLS::MonsterTbls::GetHirelingText(pGame->bExpansion, pPetData->nType, nLevel);
+    D2HirelingTxt* pHirelingTxt = D2Common::DATATBLS::MonsterTbls::GetHirelingText(pGame->fExpansion, pPetData->nType, nLevel);
     if (!pHirelingTxt) {
       return;
     }
@@ -182,7 +182,7 @@ void __fastcall MercApplyLevelStats(::SGAMEDATA * pGame, ::UNIT * pPlayer, ::UNI
     D2Common::Stats::StatsEx::SetUnitStat(pMerc, STATS_HPREGEN, nHpRegen, 0);
 
     for (int i = 0; i < (int)(sizeof(pHirelingTxt->nSkillId) / sizeof(pHirelingTxt->nSkillId[0])); i++) {
-      if ((int)pHirelingTxt->nSkillId[i] <= 0 || (int)pHirelingTxt->nSkillId[i] >= D2Common::ITEMS::Items::sgptDataTable->nNumSkills || (char)pHirelingTxt->nSkillMode[i] >= 16) {
+      if ((int)pHirelingTxt->nSkillId[i] <= 0 || (int)pHirelingTxt->nSkillId[i] >= D2Common::ITEMS::Items::sgptDataTable->nNumSkills || (char)pHirelingTxt->bSkillMode[i] >= 16) {
         return;
       }
 
@@ -510,8 +510,8 @@ BOOL __fastcall AiSetSwitchAiTargetParams(::UNIT * pUnit, int32_t nSwitchAiMode,
     }
 
     if (sUnitHasSwitchAiSet(pUnit)) {
-      if (GetTypeInline(pUnit) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster) {
-        D2UnitDataMonsterStrc* pMonsterData = pUnit->uTypeData.pUnitDataMonster;
+      if (GetTypeInline(pUnit) == UNIT_MONSTER && pUnit->uTypeData.ptMonsterInfo) {
+        D2UnitDataMonsterStrc* pMonsterData = pUnit->uTypeData.ptMonsterInfo;
         pMonsterData->nAiRelated2 = nSwitchAiMode;
         pMonsterData->nAiRelated1 = nTargetGUID;
         return 1;
@@ -523,7 +523,7 @@ BOOL __fastcall AiSetSwitchAiTargetParams(::UNIT * pUnit, int32_t nSwitchAiMode,
 
 static inline D2UnitDataMonsterStrc * GetMonsterDataInline(::UNIT * pUnit) {
     if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER) {
-        return pUnit->uTypeData.pUnitDataMonster;
+        return pUnit->uTypeData.ptMonsterInfo;
     }
     return nullptr;
 }
@@ -573,8 +573,8 @@ uint32_t __fastcall NpcStateIsntZero(::UNIT * pUnit, ::UNIT * pPlayer) {
     }
 
     D2MonsterAiStrc* pMonsterAi = nullptr;
-    if (GetTypeInline(pUnit) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster) {
-      pMonsterAi = pUnit->uTypeData.pUnitDataMonster->pMonsterAi;
+    if (GetTypeInline(pUnit) == UNIT_MONSTER && pUnit->uTypeData.ptMonsterInfo) {
+      pMonsterAi = pUnit->uTypeData.ptMonsterInfo->pMonsterAi;
     }
     if (!pMonsterAi) {
       return 0;
@@ -603,11 +603,11 @@ void __fastcall ClearAISub(::SGAMEDATA * pGame, ::UNIT * pUnit, fpAiClear fpFunc
     uint32_t nUnitGUID;
     UNIT_TYPE eUnitType;
     D2MonsterAiSubStrc* pNext;
-    if (!((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster)) {
+    if (!((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) == UNIT_MONSTER && pUnit->uTypeData.ptMonsterInfo)) {
       return;
     }
 
-    D2MonsterAiStrc* pMonsterAi = pUnit->uTypeData.pUnitDataMonster->pMonsterAi;
+    D2MonsterAiStrc* pMonsterAi = pUnit->uTypeData.ptMonsterInfo->pMonsterAi;
     if (!pMonsterAi) {
       return;
     }
@@ -634,7 +634,7 @@ void __fastcall ClearAISub(::SGAMEDATA * pGame, ::UNIT * pUnit, fpAiClear fpFunc
 // codegen-chosen: a forced-inline component setter testing the null-guarded type first, as the original's accessor writes it.
 static D2_FORCEINLINE void MERC_SetMonsterComponent(::UNIT * pUnit, int nComponent, uint8_t nValue) {
     if ((!pUnit ? 6 : (int)UnitGetType(pUnit)) == UNIT_MONSTER) {
-      D2UnitDataMonsterStrc* pMonsterData = pUnit->uTypeData.pUnitDataMonster;
+      D2UnitDataMonsterStrc* pMonsterData = pUnit->uTypeData.ptMonsterInfo;
       if (pMonsterData) {
         pMonsterData->Components[nComponent] = nValue;
       }
@@ -669,10 +669,10 @@ void __fastcall MercHireAndReplaceMerc(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UN
     D2PetDataStrc sPetData;
     sPetData.nSeed = pHireInfo->nSeed;
     sPetData.nNameId = (int)pHireInfo->nNameStringId;
-    const int32_t nAct = D2Common::Merc::GetMercAct(pGame->bExpansion, 0, pHireInfo->nNameStringId);
+    const int32_t nAct = D2Common::Merc::GetMercAct(pGame->fExpansion, 0, pHireInfo->nNameStringId);
     // codegen-chosen: the difficulty and the hireling id read into locals ahead of their calls.
-    const int32_t nDifficulty = pGame->nDifficulty;
-    if (!D2Common::Merc::RollMercStats(pGame->bExpansion, pUnit, pHireInfo->nSeed, nAct, (uint32_t)nDifficulty, &sMercHireData)) {
+    const int32_t nDifficulty = pGame->bDifficultyLevel;
+    if (!D2Common::Merc::RollMercStats(pGame->fExpansion, pUnit, pHireInfo->nSeed, nAct, (uint32_t)nDifficulty, &sMercHireData)) {
       return;
     }
 
@@ -683,7 +683,7 @@ void __fastcall MercHireAndReplaceMerc(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UN
     if (nMercLevelOverride == 0xffff) {
       const int32_t nLevel = sMercHireData.nLevel;
       const int32_t nHirelingId = (uint16_t)sMercHireData.nId;
-      if (!D2Common::DATATBLS::MonsterTbls::GetHirelingText(pGame->bExpansion, nHirelingId, sMercHireData.nLevel)) {
+      if (!D2Common::DATATBLS::MonsterTbls::GetHirelingText(pGame->fExpansion, nHirelingId, sMercHireData.nLevel)) {
         return;
       }
 

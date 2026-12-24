@@ -432,7 +432,7 @@ static BOOL sCheckTargetReachable(D2PathPointStrc * pGameCoord, D2DynamicPathStr
 int32_t __fastcall SmoothPathPoints(D2PathTypeArg * pPathTypeArg) {
     D2DynamicPathStrc* pDynamicPath = pPathTypeArg->ptPath;
     int nPrevDir = 0xff;
-    int nPathPoints = pDynamicPath->dwPathPoints;
+    int nPathPoints = pDynamicPath->nPathLength;
     int nDistMax = pPathTypeArg->nDistMax;
     D2PathPointStrc tSegmentEnd = pPathTypeArg->tStartCoord;
     int nDirOffset = pDynamicPath->nDirOffset;
@@ -473,7 +473,7 @@ int32_t __fastcall SmoothPathPoints(D2PathTypeArg * pPathTypeArg) {
       ++nPathPoints;
     }
 
-    pDynamicPath->dwPathPoints = nPathPoints;
+    pDynamicPath->nPathLength = nPathPoints;
     return nPathPoints;
 }
 
@@ -482,7 +482,7 @@ int32_t __fastcall SmoothPathPoints(D2PathTypeArg * pPathTypeArg) {
 int32_t __fastcall FindPathToward(D2PathTypeArg * pPathTypeArg) {
     D2DynamicPathStrc* pDynamicPath = pPathTypeArg->ptPath;
     pDynamicPath->nPathPointIndex = 0;
-    pDynamicPath->dwPathPoints = 0;
+    pDynamicPath->nPathLength = 0;
     if (pDynamicPath->nDirOffset) {
       return SmoothPathPoints(pPathTypeArg);
     }
@@ -490,31 +490,31 @@ int32_t __fastcall FindPathToward(D2PathTypeArg * pPathTypeArg) {
     D2PathPointStrc ptNext = pPathTypeArg->tTargetCoord;
     pDynamicPath->PathPoints[0] = ptNext;
     if (sCheckTargetReachable(&ptNext, pDynamicPath)) {
-      pDynamicPath->PathPoints[pDynamicPath->dwPathPoints] = ptNext;
-      pDynamicPath->dwPathPoints++;
-      return pDynamicPath->dwPathPoints;
+      pDynamicPath->PathPoints[pDynamicPath->nPathLength] = ptNext;
+      pDynamicPath->nPathLength++;
+      return pDynamicPath->nPathLength;
     }
 
     if (GetWeightedDistancePacked(ptNext, pPathTypeArg->tTargetCoord) <= (int)(uint32_t)pPathTypeArg->nIdaStarVariable) {
-      pDynamicPath->PathPoints[pDynamicPath->dwPathPoints] = ptNext;
-      pDynamicPath->dwPathPoints++;
-      return pDynamicPath->dwPathPoints;
+      pDynamicPath->PathPoints[pDynamicPath->nPathLength] = ptNext;
+      pDynamicPath->nPathLength++;
+      return pDynamicPath->nPathLength;
     }
 
     D2PathPointStrc ptCur = pPathTypeArg->tStartCoord;
     if (ptCur.nX != ptNext.nX || ptCur.nY != ptNext.nY) {
-      pDynamicPath->PathPoints[pDynamicPath->dwPathPoints++] = ptNext;
+      pDynamicPath->PathPoints[pDynamicPath->nPathLength++] = ptNext;
       ptCur = ptNext;
     }
 
     uint32_t nPrevDir = 0xff;
-    int nPointCount = pDynamicPath->dwPathPoints;
+    int nPointCount = pDynamicPath->nPathLength;
     const int nDistMax = pPathTypeArg->nDistMax;
     BOOL bTurned = FALSE;
     ptNext = pPathTypeArg->tTargetCoord;
     int nSteps = 0;
     if (nDistMax > 0) {
-      D2PathPointStrc* pPointOut = &pDynamicPath->PathPoints[pDynamicPath->dwPathPoints];
+      D2PathPointStrc* pPointOut = &pDynamicPath->PathPoints[pDynamicPath->nPathLength];
       do {
         if (ptCur.nX == ptNext.nX && ptCur.nY == ptNext.nY) {
           break;
@@ -550,7 +550,7 @@ int32_t __fastcall FindPathToward(D2PathTypeArg * pPathTypeArg) {
       }
     }
 
-    pDynamicPath->dwPathPoints = nPointCount;
+    pDynamicPath->nPathLength = nPointCount;
     return nPointCount;
 }
 
@@ -571,7 +571,7 @@ int32_t __fastcall FindPathSmoothed(D2PathTypeArg * pPathTypeArg) {
       return 0;
     }
 
-    pDynamicPath->dwPathPoints = nSmoothedCount1;
+    pDynamicPath->nPathLength = nSmoothedCount1;
     pDynamicPath->nDirOffset = -2;
     int32_t nSmoothedCount2 = SmoothPathPoints(pPathTypeArg);
     int nCountDelta = nSmoothedCount2 - nSmoothedCount1;
@@ -590,7 +590,7 @@ int32_t __fastcall FindPathSmoothed(D2PathTypeArg * pPathTypeArg) {
 int32_t __fastcall FindPathTowardWithAStarFallback(D2PathTypeArg * pPathTypeArg) {
     D2DynamicPathStrc* pDynamicPath = pPathTypeArg->ptPath;
     pDynamicPath->nPathPointIndex = 0;
-    pDynamicPath->dwPathPoints = 0;
+    pDynamicPath->nPathLength = 0;
     int32_t nPathPoints = FindPathToward(pPathTypeArg);
     if (nPathPoints) {
       D2PathPointStrc tLastPoint = pDynamicPath->PathPoints[nPathPoints - 1];
@@ -630,7 +630,7 @@ int32_t __fastcall FindPathSingleStep(D2PathTypeArg * pPathTypeArg) {
     }
 
     pDynamicPath->PathPoints[0] = ptTarget;
-    pDynamicPath->dwPathPoints = 1;
+    pDynamicPath->nPathLength = 1;
     return 1;
 }
 
@@ -676,8 +676,8 @@ int32_t __fastcall FindPathKnockback(D2PathTypeArg * pPathTypeArg) {
     }
 
     pDynamicPath->PathPoints[0] = tFinal;
-    pDynamicPath->dwPathPoints = 1;
-    return pDynamicPath->dwPathPoints;
+    pDynamicPath->nPathLength = 1;
+    return pDynamicPath->nPathLength;
 }
 
 // Builds a circular set of path points around the origin using sin/cos lookup tables. Generates up to 77 waypoints in a spiral pattern, stored in the static path structure. Used for circular movement patterns.
@@ -711,7 +711,7 @@ int32_t __fastcall BuildCircularPathPoints(D2DynamicPathStrc * pStaticPath, D2Se
       }
     } while (nPoints < 77);
 
-    pStaticPath->dwPathPoints = nPoints;
+    pStaticPath->nPathLength = nPoints;
     return nPoints;
 }
 
@@ -751,7 +751,7 @@ int __fastcall BuildRandomizedPathPoints(D2DynamicPathStrc * pPathStrc, D2SeedSt
 
     pPathStrc->PathPoints[nPointIndex] = tPoint;
     nPointIndex++;
-    pPathStrc->dwPathPoints = nPointIndex;
+    pPathStrc->nPathLength = nPointIndex;
     return nPointIndex;
 }
 
@@ -799,7 +799,7 @@ uint32_t __fastcall CheckFullPath(D2PathTypeArg * pPathTypeArgs) {
       int nPointIdx;
     } sLoop;
     sLoop.pRoom = pDynamicPath->pRoom;
-    sLoop.nPointCount = pDynamicPath->dwPathPoints;
+    sLoop.nPointCount = pDynamicPath->nPathLength;
     sLoop.nCollisionPattern = pDynamicPath->nCollisionPattern;
     sLoop.nCollisionMask = pDynamicPath->nMoveTestCollisionMask;
     sLoop.nPointIdx = 0;

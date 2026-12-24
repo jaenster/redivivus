@@ -33,7 +33,7 @@ TEST_CASE("monster scaling: corpse explosion damage by players, 0 to 8 as 1.14d'
     REQUIRE(pGame != nullptr);
     // normal difficulty: none at all
     CHECK(D2Game::Monsters::CalcCorpseBombDamage(pGame, 8) == 0);
-    pGame->nDifficulty = 1;
+    pGame->bDifficultyLevel = 1;
     const int kTable[9] = {0, 0, 8, 16, 24, 32, 40, 48, 56};
     for (int n = 0; n < (int)(sizeof(kTable) / sizeof(kTable[0])); n++) {
         CHECK(D2Game::Monsters::CalcCorpseBombDamage(pGame, n) == kTable[n]);

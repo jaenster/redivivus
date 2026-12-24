@@ -1709,7 +1709,7 @@ BOOL __fastcall SrvDoFuncChargeAndMeleeStrike(::SGAMEDATA * pGame, ::UNIT * pUni
 
       const int32_t nVelocityPct = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_VELOCITYPERCENT, 0);
       D2Common::PATH::DynamicPath::SetVelocities(pDynamicPath, D2Common::DATATBLS::DataTbls::D2ApplyPercent(nVelocity, nVelocityPct, 100), ".\\SKILLS\\SkillMonst.cpp", 0x731);
-      D2Common::PATH::DynamicPath::SetPathType(pDynamicPath, PATH_TYPE_ASTAR_ALT);
+      D2Common::PATH::DynamicPath::SetPathType(pDynamicPath, PATH_TYPE_ASTAR);
       D2Common::PATH::DynamicPath::CalcPath(pDynamicPath, pUnit, 0);
       D2Common::Skills::SetFlags(pSkill, 1);
       return 1;
@@ -2066,7 +2066,7 @@ uint32_t __fastcall GetMonFrenzySequenceFrame(::UNIT * pUnit) {
       int32_t nTotalSeqFrames = D2Common::Merc::GetCounter1(pUnit) >> 8;
       nCurFrameShifted = pUnit->nSeqFrame >> 8;
       for (nFrameIdx = nCurFrameShifted + 1; nFrameIdx < nTotalSeqFrames; nFrameIdx++) {
-        D2Common::Merc::AnimGetEventFrame(pUnit->pAnimSeq, nCurFrameShifted << 8, &nEventFrame);
+        D2Common::Merc::AnimGetEventFrame(pUnit->hAnimSequence, nCurFrameShifted << 8, &nEventFrame);
         if (nEventFrame) {
           return nEventFrame;
         }
@@ -2190,10 +2190,10 @@ BOOL __fastcall SrvDoFuncFireMissileBodyPart10(::SGAMEDATA * pGame, ::UNIT * pUn
     if (!(nMissileId >= 0 && nMissileId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize)) {
       return 0;
     }
-    if (!pUnit || UnitGetType(pUnit) != UNIT_MONSTER || !pUnit->uTypeData.pUnitDataMonster) {
+    if (!pUnit || UnitGetType(pUnit) != UNIT_MONSTER || !pUnit->uTypeData.ptMonsterInfo) {
       nBodyPartComponent = 0;
     } else {
-      nBodyPartComponent = pUnit->uTypeData.pUnitDataMonster->Components[10];
+      nBodyPartComponent = pUnit->uTypeData.ptMonsterInfo->Components[10];
     }
 
     nMissileId += nBodyPartComponent;
@@ -2236,10 +2236,10 @@ BOOL __fastcall SrvDoFuncFireMissileBodyPart11(::SGAMEDATA * pGame, ::UNIT * pUn
     if (!(nMissileId >= 0 && nMissileId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize)) {
       return 0;
     }
-    if (!pUnit || UnitGetType(pUnit) != UNIT_MONSTER || !pUnit->uTypeData.pUnitDataMonster) {
+    if (!pUnit || UnitGetType(pUnit) != UNIT_MONSTER || !pUnit->uTypeData.ptMonsterInfo) {
       nBodyPartComponent = 0;
     } else {
-      nBodyPartComponent = pUnit->uTypeData.pUnitDataMonster->Components[0xb];
+      nBodyPartComponent = pUnit->uTypeData.ptMonsterInfo->Components[0xb];
     }
 
     nMissileId += nBodyPartComponent;
@@ -2313,7 +2313,7 @@ BOOL __fastcall SrvDoFuncRandomCurse(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Ski
     const uint32_t nIndex = D2_SeedRoll(&pUnit->sSeed) % 5;
     const eD2Skills eCurseSkill = gnSkillOffset_Necromancer_Curse[nIndex];
     D2SkillsTxt* pSkillsTxt = (int)eCurseSkill >= 0 && (int)eCurseSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eCurseSkill : nullptr;
-    if (!pSkillsTxt || pSkillsTxt->auratargetstate < 0 || (int)pSkillsTxt->auratargetstate >= D2Common::ITEMS::Items::sgptDataTable->nStates) {
+    if (!pSkillsTxt || pSkillsTxt->wAuraTargetState < 0 || (int)pSkillsTxt->wAuraTargetState >= D2Common::ITEMS::Items::sgptDataTable->nStates) {
       return 0;
     }
     if (pUnit) {
@@ -2330,7 +2330,7 @@ BOOL __fastcall SrvDoFuncRandomCurse(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Ski
     sNecroSkillArg.nSkillLvl = nSkillLvl;
     sNecroSkillArg.nDurationInFrames = nDuration;
     sNecroSkillArg.bUpdateAnimRate = 0;
-    sNecroSkillArg.eAuraState = (int32_t)pSkillsTxt->auratargetstate;
+    sNecroSkillArg.eAuraState = (int32_t)pSkillsTxt->wAuraTargetState;
     int nStatIdx = 0;
     do {
       sNecroSkillArg.anStatIds[nStatIdx] = -1;

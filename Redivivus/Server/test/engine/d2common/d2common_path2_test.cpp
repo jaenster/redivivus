@@ -85,7 +85,7 @@ TEST_CASE("d2common: the monster path size field stays among the interact sizes"
 TEST_CASE("d2common: screen velocity of a walking monster") {
     D2cTestUnit * t = D2cMakeUnitAt(UNIT_MONSTER, 10, 10);
     t->u.eAnimMode.field_1c = 2;   // Walk
-    t->dyn.dwPathPoints = 1;
+    t->dyn.nPathLength = 1;
     t->dyn.nVelocityX = 6 << 11;
     t->dyn.nVelocityY = 2 << 11;
     int nX = 99;
@@ -100,12 +100,12 @@ TEST_CASE("d2common: screen velocity of a walking monster") {
     CHECK(nY == -2);
 
     // No path points, not moving, or no unit: zero.
-    t->dyn.dwPathPoints = 0;
+    t->dyn.nPathLength = 0;
     nX = nY = 99;
     Path::GetScreenVelocity(&t->u, &nX, &nY);
     CHECK(nX == 0);
     CHECK(nY == 0);
-    t->dyn.dwPathPoints = 1;
+    t->dyn.nPathLength = 1;
     t->u.eAnimMode.field_1c = 1;   // Neutral
     nX = nY = 99;
     Path::GetScreenVelocity(&t->u, &nX, &nY);
@@ -163,7 +163,7 @@ TEST_CASE("d2common: path points are checked against the room bounds") {
     D2cTestUnit * t = D2cMakeUnitAt(UNIT_MONSTER, 0, 0);
     t->dyn.pRoom = pRoom;
     t->dyn.dwFlags = 0x101;
-    t->dyn.dwPathPoints = 3;
+    t->dyn.nPathLength = 3;
     t->dyn.PathPoints[0].nX = 100;
     t->dyn.PathPoints[0].nY = 200;
     t->dyn.PathPoints[1].nX = 109;
@@ -188,7 +188,7 @@ TEST_CASE("d2common: path points are checked against the room bounds") {
     t->dyn.PathPoints[2].nY = 210;
     Path::CheckPathPointsInRoom(&t->dyn);
     CHECK(t->dyn.dwFlags == 0x101);
-    t->dyn.dwPathPoints = 0;          // no points: only the clear
+    t->dyn.nPathLength = 0;          // no points: only the clear
     Path::CheckPathPointsInRoom(&t->dyn);
     CHECK(t->dyn.dwFlags == 0x100);
     free(t);
@@ -281,7 +281,7 @@ TEST_CASE("d2common: a freshly allocated path sits at the centre of its tile") {
 TEST_CASE("d2common: only an active path with points and speed is moving") {
     D2cTestUnit * t = D2cMakeUnitAt(UNIT_MONSTER, 7, 8);
     t->dyn.dwFlags = 0x28;
-    t->dyn.dwPathPoints = 2;
+    t->dyn.nPathLength = 2;
     t->dyn.dwVelocity = 0x800;
     CHECK(Path::Get8FlagsFromDynamicPath(&t->dyn) == 8u);
     CHECK(Path::GetMovingDynamicPath(&t->u) == &t->dyn);
@@ -292,7 +292,7 @@ TEST_CASE("d2common: only an active path with points and speed is moving") {
     t->dyn.dwVelocity = 0;
     t->dyn.Coords.tFixed.x = (7 << 16) | 0x1234;
     CHECK(Path::GetMovingDynamicPath(&t->u) == nullptr);
-    CHECK(t->dyn.dwPathPoints == 0);
+    CHECK(t->dyn.nPathLength == 0);
     CHECK((t->dyn.dwFlags & 0x20) == 0);
     const uint32_t nX = t->dyn.Coords.tFixed.x;
     CHECK(nX == ((7u << 16) | 0x8000u));

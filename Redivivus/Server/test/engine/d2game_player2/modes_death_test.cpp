@@ -90,8 +90,8 @@ int32_t ExpPenalty(int32_t nClass, int32_t nLevel, int32_t nPct) {
 struct Difficulty {
     ::SGAMEDATA * pGame;
     uint8_t nSaved;
-    Difficulty(::SGAMEDATA * p, uint8_t n) : pGame(p), nSaved(p->nDifficulty) { pGame->nDifficulty = n; }
-    ~Difficulty() { pGame->nDifficulty = nSaved; }
+    Difficulty(::SGAMEDATA * p, uint8_t n) : pGame(p), nSaved(p->bDifficultyLevel) { pGame->bDifficultyLevel = n; }
+    ~Difficulty() { pGame->bDifficultyLevel = nSaved; }
 };
 
 }  // namespace D2GamePlayer2Modes

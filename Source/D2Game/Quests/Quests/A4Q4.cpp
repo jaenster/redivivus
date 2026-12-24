@@ -35,7 +35,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
 
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_HellsForge, QUESTSTATE_Completed);
     /* GetQuestState(HellsForge[0x1b], state 1=RewardAwaits) — forge done, reward
                          pending */ /* GetQuestState(HellsForge[0x1b], state 0xd=JustCompleted) — forge just
@@ -80,7 +80,7 @@ bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassI
       D2BitBufferStrc* pQuestRecord;
       pGame = pQuestData->pGame;
       pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
-      pQuestRecord = pPlayerData->pQuestRecord[pGame->nDifficulty];
+      pQuestRecord = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
       /* GetQuestState(HellsForge[0x1b], 0=Completed) */ bQuestState = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_HellsForge, QUESTSTATE_Completed);
       /* GetQuestState(HellsForge[0x1b], 1=RewardAwaits) */ /* GetQuestState(HellsForge[0x1b], 0xd=JustCompleted) — if none set, forge not
                          started -> Tyrael active (return true) */ if (!bQuestState) {

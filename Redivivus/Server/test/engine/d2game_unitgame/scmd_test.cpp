@@ -31,11 +31,11 @@ struct PathGuard {
     uint8_t nDistMax;
     D2PathPointStrc tLast;
     explicit PathGuard(D2DynamicPathStrc * pPath)
-        : p(pPath), ePathType(pPath->eType), dwPathPoints(pPath->dwPathPoints), nDistMax(pPath->bDistMax),
+        : p(pPath), ePathType(pPath->eType), dwPathPoints(pPath->nPathLength), nDistMax(pPath->bDistMax),
           tLast(pPath->PathPoints[1]) {}
     ~PathGuard() {
         p->eType = ePathType;
-        p->dwPathPoints = dwPathPoints;
+        p->nPathLength = dwPathPoints;
         p->bDistMax = nDistMax;
         p->PathPoints[1] = tLast;
     }
@@ -65,7 +65,7 @@ TEST_CASE("unitgame: the move-to-point packet carries the destination, path type
     REQUIRE(pPath != nullptr);
     PathGuard tGuard(pPath);
     pPath->bDistMax = 17;
-    pPath->dwPathPoints = 2;
+    pPath->nPathLength = 2;
     pPath->PathPoints[1] = D2PathPointStrc(0x1234, 0x2345);
     D2Common::Stats::StatsEx::SetUnitStat(s.pMon, STATS_VELOCITYPERCENT, 40000, 0);
     s.tP.Drain();

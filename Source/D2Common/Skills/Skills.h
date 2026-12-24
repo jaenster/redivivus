@@ -161,7 +161,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2HirelingTxt {
     /* 0x078 */ int nSkillId[6];
     /* 0x090 */ int nSkillChance[6];
     /* 0x0A8 */ int nSkillChanceRerLvl[6];
-    /* 0x0C0 */ uint8_t nSkillMode[6];
+    /* 0x0C0 */ uint8_t bSkillMode[6];
     /* 0x0C6 */ uint8_t nSkillLevel[6];
     /* 0x0CC */ uint8_t nSkillLvlPerLvl[6];
     /* 0x0D2 */ uint8_t hiredesc;
@@ -230,7 +230,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2ItemTypesTxt {
     /* 0x20 */ char costformula;
     /* 0x21 */ char _class;
     /* 0x22 */ char storepage;
-    /* 0x23 */ char varinvgfx;
+    /* 0x23 */ char bVarInvGfx;
     /* 0x24 */ char invgfx[6][32];
 }; D2_PACKED_END
 
@@ -271,7 +271,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2LevelsTxt {
     /* 0x030 */ char Quest;
     /* 0x031 */ char rangedspawn;
     /* 0x032 */ uint8_t NumMon;
-    /* 0x033 */ uint8_t nValidMonCount;
+    /* 0x033 */ uint8_t bMonTot;
     /* 0x034 */ uint8_t nValinNMonCount;
     /* 0x035 */ char nValidUMonCount;
     /* 0x036 */ short mon[25];
@@ -685,7 +685,7 @@ struct D2SkillDescTxt {
     /* 0x023 */ uint8_t field_0x23;
     /* 0x024 */ uint32_t dmmin[3];
     /* 0x030 */ uint32_t dmmax[3];
-    /* 0x03C */ short descmissile[3];
+    /* 0x03C */ short wDescMissile[3];
     /* 0x042 */ uint8_t descline[6];
     /* 0x048 */ uint8_t dsc2line[4];
     /* 0x04C */ uint8_t dsc3line[7];
@@ -904,10 +904,10 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2ItemStatCostTxt {
     /* 0x000 */ uint16_t stat;
     /* 0x002 */ uint16_t pad_02;
     /* 0x004 */ uint8_t aItemStatFlags[4]; // bit array: aItemStatFlags[n >> 3] & gadwBitMasks[n & 7]; bit n is D2ItemStatCostFlags (1 << n)
-    /* 0x008 */ uint8_t sendBits;
-    /* 0x009 */ uint8_t sendParamBits;
-    /* 0x00A */ char csvbits;
-    /* 0x00B */ char csvparam;
+    /* 0x008 */ uint8_t bSendBits;
+    /* 0x009 */ uint8_t bSendParamBits;
+    /* 0x00A */ char bCSaveBits;
+    /* 0x00B */ char bCSaveParamBits;
     /* 0x00C */ int divide;
     /* 0x010 */ int multiply;
     /* 0x014 */ int add;
@@ -920,7 +920,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2ItemStatCostTxt {
     /* 0x02C */ int minaccr;
     /* 0x030 */ uint8_t encode;
     /* 0x031 */ uint8_t pad_31;
-    /* 0x032 */ uint16_t maxstat;
+    /* 0x032 */ uint16_t wMaxStat;
     /* 0x034 */ short descpriority;
     /* 0x036 */ uint8_t descfunc;
     /* 0x037 */ char descval;

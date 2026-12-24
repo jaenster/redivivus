@@ -33,7 +33,7 @@ namespace D2Game::Quests::QUESTS::A5Q4 {
 // 1.14d mac: 002408bd
 int __fastcall NotifyQuestState(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_BetrayalOfHaggorath, QUESTSTATE_Completed);
     if (bQuestState || (bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_BetrayalOfHaggorath, QUESTSTATE_FinishedInPreviousGame) , bQuestState != 0)) {
       bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_BetrayalOfHaggorath, QUESTSTATE_JustCompleted);
@@ -151,7 +151,7 @@ void __fastcall NpcDeactivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
 // A5Q4 (Betrayal of Harrogath) per-player iterator callback. Requires Prison of Ice completed or reward-pending as a prerequisite. If Betrayal is not yet completed/rewarded, mirrors the shared in-memory nStateFlag (2→Step0x02, 3→Step0x03) into each player's QuestRecord so their quest log tracks the current step.
 BOOL __fastcall UpdateQuestStep(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_PrisonOfIce, QUESTSTATE_Completed);
     if (!bQuestState) {
       bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_PrisonOfIce, QUESTSTATE_RewardAwaits);
@@ -269,7 +269,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
     uint32_t nMessageIndex;
     ::SGAMEDATA* pGame = pQuestData->pGame;
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bPrisonComplete = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_Completed);
     BOOL bIsCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_JustCompleted);
     if (!pQuestArgs->pTarget) {
@@ -342,7 +342,7 @@ BOOL __fastcall CheckNearNihlathak(::SGAMEDATA * pGame, ::UNIT * pUnit, void * p
     ROOM** ppAdjacentRooms;
     uint32_t nAdjacentRoomCount;
     D2UnitDataPlayerStrc* pA5Q4Data = D2Common::Units::UnitGetPlayerInfo(pUnit);
-    D2BitBufferStrc* pBitBuffer = pA5Q4Data->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pBitBuffer = pA5Q4Data->pQuestRecord[pGame->bDifficultyLevel];
     ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
     if (!pRoom) {
       return 0;
@@ -375,7 +375,7 @@ BOOL __fastcall CheckNearNihlathak(::SGAMEDATA * pGame, ::UNIT * pUnit, void * p
     }
 
     pA5Q4Data = D2Common::Units::UnitGetPlayerInfo(pUnit);
-    pBitBuffer = pA5Q4Data->pQuestRecord[pGame->nDifficulty];
+    pBitBuffer = pA5Q4Data->pQuestRecord[pGame->bDifficultyLevel];
     if (bIsNearNihlathak == '\0') {
       return 0;
     }
@@ -406,7 +406,7 @@ BOOL __fastcall CheckNearNihlathak(::SGAMEDATA * pGame, ::UNIT * pUnit, void * p
 // 1.14d mac: 0023f93b
 void __fastcall SetCompleteForPartyMember(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bQuestStateResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_BetrayalOfHaggorath, QUESTSTATE_Completed);
     if (bQuestStateResult == 1) {
       return;
@@ -486,7 +486,7 @@ BOOL __fastcall PropagateCompleteToParty(::SGAMEDATA * pGame, ::UNIT * pUnit, vo
 // 1.14d mac: 00244c9c
 BOOL __fastcall SetCannotComplete(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_BetrayalOfHaggorath, QUESTSTATE_Completed);
     if (bQuestState != 1) {
       bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_BetrayalOfHaggorath, QUESTSTATE_RewardAwaits);
@@ -506,7 +506,7 @@ BOOL __fastcall SetCannotComplete(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pA
 // PlayCompletionSound (Betrayal of Harrogath). Per-player: if player has Betrayal JustCompleted bit, attaches the quest-complete sound/event (id 0x52) to that player unit.
 // 1.14d mac: 00244d4a
 BOOL __fastcall PlayCompletionSound(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
-    D2BitBufferStrc* pQuestRecord = D2Common::Units::UnitGetPlayerInfo(pUnit)->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pQuestRecord = D2Common::Units::UnitGetPlayerInfo(pUnit)->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_BetrayalOfHaggorath, QUESTSTATE_JustCompleted);
     if (bQuestState) {
       UNIT::SUnit::InitUpdateEventAttachEventSound(pUnit, 0x52, pUnit);
@@ -641,7 +641,7 @@ void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestA
       pQuestData->nStateFlag = 5;
       pGame = pQuestArgs->pGame;
       pPlayerData = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer);
-      pWaypoint = pPlayerData->pWaypoint[pGame->nDifficulty];
+      pWaypoint = pPlayerData->pWaypoint[pGame->bDifficultyLevel];
       bQuestState = D2Common::Waypoints::FindWaypointIdByLevelId(LEVEL_HallsOfPain, (int16_t*)&nWaypointId);
       if (bQuestState) {
         _bHasWaypoint = D2Common::Waypoints::CheckWaypoint(pWaypoint, (uint16_t)nWaypointId);
@@ -654,7 +654,7 @@ void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestA
       ::UNIT* t2_c0 = pQuestArgs->pPlayer;
       pGameTemp = pQuestArgs->pGame;
       pPlayerDataTemp = D2Common::Units::UnitGetPlayerInfo(t2_c0);
-      pBitBuffer = pPlayerDataTemp->pQuestRecord[pGameTemp->nDifficulty];
+      pBitBuffer = pPlayerDataTemp->pQuestRecord[pGameTemp->bDifficultyLevel];
       bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_RewardAwaits);
       if (!bQuestState) {
         bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_BetrayalOfHaggorath, QUESTSTATE_Step0x03);
@@ -726,7 +726,7 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
 // 1.14d mac: 002407ee
 void __fastcall ClaimReward(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     /* SetQuestState(Betrayal q0x26, Completed=0): mark quest finished on reward
                          claim */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_BetrayalOfHaggorath, QUESTSTATE_Completed);
     /* UnsetQuestState(Betrayal q0x26, RewardAwaits=1): clear pending-reward now

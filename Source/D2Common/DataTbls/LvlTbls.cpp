@@ -283,7 +283,7 @@ void __fastcall AllocTxtLevels(D2PoolManagerStrc * pMemory) {
             pMonEntry++;
           } while (nMonCount < 0x19);
 
-          pLevelTxt[i].nValidMonCount = (char)nMonCount;
+          pLevelTxt[i].bMonTot = (char)nMonCount;
           nMonCount = 0;
           pMonEntry = pLevelTxt[i].nmon;
           do {

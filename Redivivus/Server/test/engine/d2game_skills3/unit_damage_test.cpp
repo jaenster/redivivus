@@ -335,7 +335,7 @@ TEST_CASE("skills3: GetHitCalculation puts a dodging player in the dodge skill's
     // reaction starts the skill in mode 0xd (special 1) with skill flag 4.
     const int kDodge = 13;
     SkSrv::SetSkill(pUnit, (eD2Skills)kDodge, 1, 1);
-    REQUIRE(SkillTxt(kDodge)->passivestate == UNIT_STATE_DODGE);
+    REQUIRE(SkillTxt(kDodge)->wPassiveState == UNIT_STATE_DODGE);
     REQUIRE(HasState(pUnit, UNIT_STATE_DODGE));
     Dmg::GetHitCalculation(pGame, pSkeleton, pUnit, &tDmg);
     CHECK(Mode(pUnit) == PMODE_SKILL1);

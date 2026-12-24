@@ -973,11 +973,11 @@ BOOL __fastcall CltDoFuncAuraStateOverlayOnTarget(::UNIT * pUnit, eD2Skills eSki
     }
     if (pSkillTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2]) {
       D2StatListExStrc* pStatListEx;
-      sAuraState = pSkillTxt->aurastate;
-      if (sAuraState >= 0 && (int)sAuraState < D2Common::ITEMS::Items::sgptDataTable->nStates && pSkillTxt->aurastat[0] >= 0 && (int)pSkillTxt->aurastat[0] < D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
+      sAuraState = pSkillTxt->wAuraState;
+      if (sAuraState >= 0 && (int)sAuraState < D2Common::ITEMS::Items::sgptDataTable->nStates && pSkillTxt->wAuraStat[0] >= 0 && (int)pSkillTxt->wAuraStat[0] < D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
         pStatListEx = D2Common::Stats::StatsEx::GetStatsByState(pUnit, (int)sAuraState);
         if (pStatListEx) {
-          nAuraStat = D2Common::Stats::StatsEx::GetBaseStatValue(pStatListEx, (int)pSkillTxt->aurastat[0], 0);
+          nAuraStat = D2Common::Stats::StatsEx::GetBaseStatValue(pStatListEx, (int)pSkillTxt->wAuraStat[0], 0);
           int nLevelOffset = min(max(nAuraStat, 1), 3) - 1; // steer-ok: windef.h min/max macros
           eOverlay = (int)pSkillTxt->prgoverlay + nLevelOffset;
           nSoundId = (int)pSkillTxt->prgsound + nLevelOffset;
@@ -1008,11 +1008,11 @@ BOOL __fastcall CltDoFuncAuraStateOverlayOnCaster(::UNIT * pUnit, eD2Skills eSki
     }
     if (pSkillTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2]) {
       D2StatListExStrc* pStatListEx;
-      sAuraState = pSkillTxt->aurastate;
-      if (sAuraState >= 0 && (int)sAuraState < D2Common::ITEMS::Items::sgptDataTable->nStates && pSkillTxt->aurastat[0] >= 0 && (int)pSkillTxt->aurastat[0] < D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
+      sAuraState = pSkillTxt->wAuraState;
+      if (sAuraState >= 0 && (int)sAuraState < D2Common::ITEMS::Items::sgptDataTable->nStates && pSkillTxt->wAuraStat[0] >= 0 && (int)pSkillTxt->wAuraStat[0] < D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
         pStatListEx = D2Common::Stats::StatsEx::GetStatsByState(pUnit, (int)sAuraState);
         if (pStatListEx) {
-          nAuraStat = D2Common::Stats::StatsEx::GetBaseStatValue(pStatListEx, (int)pSkillTxt->aurastat[0], 0);
+          nAuraStat = D2Common::Stats::StatsEx::GetBaseStatValue(pStatListEx, (int)pSkillTxt->wAuraStat[0], 0);
           int nLevelOffset = min(max(nAuraStat, 1), 3) - 1; // steer-ok: windef.h min/max macros
           eOverlay = (int)pSkillTxt->prgoverlay + nLevelOffset;
           nSoundId = (int)pSkillTxt->prgsound + nLevelOffset;

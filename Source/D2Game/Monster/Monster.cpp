@@ -76,46 +76,46 @@ D2MonPropTxt * __fastcall GetMonPropTxtRecord(int32_t nClassId) {
 
 // 1.14d mac: 001d6e83
 void __fastcall SetAiState(::UNIT * pMonster, int nAiState) {
-    if (!(pMonster && UnitGetType(pMonster) == UNIT_MONSTER && pMonster->uTypeData.pUnitDataMonster)) {
+    if (!(pMonster && UnitGetType(pMonster) == UNIT_MONSTER && pMonster->uTypeData.ptMonsterInfo)) {
       return;
     }
 
-    pMonster->uTypeData.pUnitDataMonster->nAiState = nAiState;
+    pMonster->uTypeData.ptMonsterInfo->nAiState = nAiState;
 }
 
 int __fastcall GetAiState(::UNIT * pUnit) {
-    if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER ? pUnit->uTypeData.pUnitDataMonster : 0)) {
+    if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER ? pUnit->uTypeData.ptMonsterInfo : 0)) {
       return 1;
     }
 
-    return pUnit->uTypeData.pUnitDataMonster->nAiState;
+    return pUnit->uTypeData.ptMonsterInfo->nAiState;
 }
 
 // 1.14d mac: 001d6ec1
 void __fastcall SetLevelId(::UNIT * pUnit, eD2LevelId eLevel) {
-    if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster)) {
+    if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.ptMonsterInfo)) {
       return;
     }
 
-    pUnit->uTypeData.pUnitDataMonster->eLevelId = eLevel;
+    pUnit->uTypeData.ptMonsterInfo->eLevelId = eLevel;
 }
 
 // 1.14d mac: 001d6edf
 eD2LevelId __fastcall GetMonsterArea(::UNIT * pUnit) {
-    if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER ? pUnit->uTypeData.pUnitDataMonster : 0)) {
+    if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER ? pUnit->uTypeData.ptMonsterInfo : 0)) {
       return LEVEL_ID_NONE;
     }
 
-    return pUnit->uTypeData.pUnitDataMonster->eLevelId;
+    return pUnit->uTypeData.ptMonsterInfo->eLevelId;
 }
 
 // 1.14d mac: 001d6efc
 uint32_t __fastcall GetMonsterFlags(::UNIT * pUnit, uint16_t eFlag) {
-    if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER ? pUnit->uTypeData.pUnitDataMonster : 0)) {
+    if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER ? pUnit->uTypeData.ptMonsterInfo : 0)) {
       return 0;
     }
 
-    return (uint32_t)((pUnit->uTypeData.pUnitDataMonster->nSummonerFlags & eFlag) != 0);
+    return (uint32_t)((pUnit->uTypeData.ptMonsterInfo->nSummonerFlags & eFlag) != 0);
 }
 
 // 1.14d mac: 001d6f24
@@ -124,7 +124,7 @@ void __fastcall SetUnsetSummonerFlags(::UNIT * pUnit, uint16_t nSummonerFlag, BO
       return;
     }
 
-    D2UnitDataMonsterStrc* pMonsterData = pUnit->uTypeData.pUnitDataMonster;
+    D2UnitDataMonsterStrc* pMonsterData = pUnit->uTypeData.ptMonsterInfo;
     if (!pMonsterData) {
       return;
     }
@@ -199,7 +199,7 @@ void __fastcall FreeAllResources(::SGAMEDATA * pGame, ::UNIT * pUnit) {
       D2Common::Chat::Free(pGame->pMemoryPool, pUnit->pHoverText);
     }
     if (UnitGetType(pUnit) == UNIT_MONSTER) {
-      D2UnitDataMonsterStrc* pMonsterData = pUnit->uTypeData.pUnitDataMonster;
+      D2UnitDataMonsterStrc* pMonsterData = pUnit->uTypeData.ptMonsterInfo;
       if (pMonsterData) {
         Ai::AiGeneral::FreeMonsterAi(pGame, pMonsterData->pAiGeneralOrClientFlags.pAiGeneral);
         MonsterMode::FreeMonsterMode(pGame, pMonsterData->pPathParamOrName.pPathParam);
@@ -304,11 +304,11 @@ void __fastcall InitLevelDifficultyScaling(::SGAMEDATA * pGame, D2MonsterLevelDa
     }
 
     memset(pMonsterLevelData, 0, sizeof(*pMonsterLevelData));
-    if (!((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster)) {
+    if (!((pUnit ? UnitGetType(pUnit) : NUM_UNITTYPE) == UNIT_MONSTER && pUnit->uTypeData.ptMonsterInfo)) {
       return;
     }
 
-    D2MonStatsTxt* pMonStatsTxt = pUnit->uTypeData.pUnitDataMonster->pMonStatsTxt;
+    D2MonStatsTxt* pMonStatsTxt = pUnit->uTypeData.ptMonsterInfo->pMonStatsTxt;
     if (!pMonStatsTxt) {
       return;
     }
@@ -328,13 +328,13 @@ void __fastcall InitLevelDifficultyScaling(::SGAMEDATA * pGame, D2MonsterLevelDa
       pMonsterLevelData->nPlayerMultiplyer3 = 1;
     }
 
-    D2DifficultyLevelsTxt* pDifficultyLevels = D2Common::DATATBLS::DataTbls::GetDifficultyLevels((uint32_t)pGame->nDifficulty);
-    if (pGame->nDifficulty >= 3) {
-      pGame->nDifficulty = 2;
+    D2DifficultyLevelsTxt* pDifficultyLevels = D2Common::DATATBLS::DataTbls::GetDifficultyLevels((uint32_t)pGame->bDifficultyLevel);
+    if (pGame->bDifficultyLevel >= 3) {
+      pGame->bDifficultyLevel = 2;
     }
 
     pMonsterLevelData->nMonsterSkillBonus = pDifficultyLevels->MonsterSkillBonus;
-    pMonsterLevelData->nDifficulty = (uint32_t)pGame->nDifficulty;
+    pMonsterLevelData->nDifficulty = (uint32_t)pGame->bDifficultyLevel;
 }
 
 // The monster's component bytes, or null for a missing unit, a non-monster or no monster data.
@@ -343,7 +343,7 @@ static D2_FORCEINLINE uint8_t * MonsterComponentsOrNull(::UNIT * pUnit) {
     if (!pUnit || UnitGetType(pUnit) != UNIT_MONSTER) {
       return nullptr;
     }
-    D2UnitDataMonsterStrc* pMonsterData = pUnit->uTypeData.pUnitDataMonster;
+    D2UnitDataMonsterStrc* pMonsterData = pUnit->uTypeData.ptMonsterInfo;
     if (!pMonsterData) {
       return nullptr;
     }
@@ -380,7 +380,7 @@ BOOL __fastcall CheckComponents(::UNIT * pUnit) {
     if (!pUnit || UnitGetType(pUnit) != UNIT_MONSTER) {
       pComponents = nullptr;
     } else {
-      D2UnitDataMonsterStrc* pMonsterData = pUnit->uTypeData.pUnitDataMonster;
+      D2UnitDataMonsterStrc* pMonsterData = pUnit->uTypeData.ptMonsterInfo;
       if (pMonsterData) {
         pComponents = pMonsterData->Components;
       } else {
@@ -517,7 +517,7 @@ static void __stdcall sInitStats(::SGAMEDATA * pGame, ROOM * pRoom, D2MonsterReg
       return;
     }
 
-    D2UnitDataMonsterStrc* pMonsterData = pUnit->uTypeData.pUnitDataMonster;
+    D2UnitDataMonsterStrc* pMonsterData = pUnit->uTypeData.ptMonsterInfo;
     if (!pMonsterData) {
       return;
     }
@@ -548,7 +548,7 @@ static void __stdcall sInitStats(::SGAMEDATA * pGame, ROOM * pRoom, D2MonsterReg
 
     D2MonsterLevelDataStrc monLevelData;
     InitLevelDifficultyScaling(pGame, &monLevelData, pRoom, pUnit);
-    int nDifficulty = min(max(pGame->nDifficulty, 0), 2);
+    int nDifficulty = min(max(pGame->bDifficultyLevel, 0), 2);
     if (D2Common::Monsters::MONSTERS::GetMercType(pUnit)) {
       nDifficulty = 0;
     }
@@ -559,8 +559,8 @@ static void __stdcall sInitStats(::SGAMEDATA * pGame, ROOM * pRoom, D2MonsterReg
     }
 
     int nMonLevel = pMonStatsTxt->aLevel[nDifficulty];
-    if (pGame->bExpansion && nDifficulty > 0 && !(pMonStatsTxt->aFlagBytes[0] & Fog::BitBuffer::gadwBitMasks[2]) && !(pMonStatsTxt->aFlagBytes[0] & Fog::BitBuffer::gadwBitMasks[6])) {
-      nMonLevel = D2Common::DATATBLS::LvlTbls::LevelsGetMonLvlForDifficulty(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom), (eD2Difficulty)nDifficulty, pGame->bExpansion);
+    if (pGame->fExpansion && nDifficulty > 0 && !(pMonStatsTxt->aFlagBytes[0] & Fog::BitBuffer::gadwBitMasks[2]) && !(pMonStatsTxt->aFlagBytes[0] & Fog::BitBuffer::gadwBitMasks[6])) {
+      nMonLevel = D2Common::DATATBLS::LvlTbls::LevelsGetMonLvlForDifficulty(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom), (eD2Difficulty)nDifficulty, pGame->fExpansion);
     }
 
     D2Common::Stats::StatsEx::AllocStatListEx(pUnit, 0, (fpStatListExChangeCb)ITEMS::ItemMode::StatsListExFuncCallback, pGame);
@@ -592,7 +592,7 @@ static void __stdcall sInitStats(::SGAMEDATA * pGame, ROOM * pRoom, D2MonsterReg
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_HITPOINTS, nMaxHp, 0);
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_ARMORCLASS, sMonStats.nAC, 0);
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_EXPERIENCE, sMonStats.nExp + D2Common::DATATBLS::DataTbls::D2ApplyPercent(sMonStats.nExp, monLevelData.nPlayerMultiplyer2, 100), 0);
-    int nRegen = pMonStatsTxt->DamageRegen;
+    int nRegen = pMonStatsTxt->nRegenRate;
     if (nRegen < 0) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xde);
       exit(-1);
@@ -612,7 +612,7 @@ static void __stdcall sInitStats(::SGAMEDATA * pGame, ROOM * pRoom, D2MonsterReg
     }
 
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_HPREGEN, nHpRegen, 0);
-    D2Common::Monsters::MONSTERS::ApplyDifficultyScaling(pUnit, pGame->bExpansion, pGame->nDifficulty);
+    D2Common::Monsters::MONSTERS::ApplyDifficultyScaling(pUnit, pGame->fExpansion, pGame->bDifficultyLevel);
     D2StatListExStrc* pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 1, 0, UNIT_MONSTER, !pUnit ? -1 : UnitGetId(pUnit));
     D2Common::Stats::StatsEx::AttachStatListToUnit(pUnit, pStatList, 1);
     if (pMonStatsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]) {
@@ -678,7 +678,7 @@ void __fastcall FillDataMonster(::SGAMEDATA * pGame, ROOM * pRoom, ::UNIT * pUni
     if (!pUnit || UnitGetType(pUnit) != UNIT_MONSTER) {
       pUnitDataMonster = 0;
     } else {
-      pUnitDataMonster = pUnit->uTypeData.pUnitDataMonster;
+      pUnitDataMonster = pUnit->uTypeData.ptMonsterInfo;
     }
 
     D2AiGeneralStrc* pAiGeneral = Ai::AiGeneral::AllocAiGeneral(pGame);
@@ -696,17 +696,17 @@ void __fastcall FillDataMonster(::SGAMEDATA * pGame, ROOM * pRoom, ::UNIT * pUni
     pUnitDataMonster->pMonStatsTxt = pMonStatsTxt;
     D2MonsterRegionFieldStrc* pSpawnCountResult = MonsterRegion::InitSpawnCount(pGame->pMonsterRegion, pRoom, pUnit);
     sInitStats(pGame, pRoom, pSpawnCountResult, pUnit);
-    if (!pUnit || UnitGetType(pUnit) != UNIT_MONSTER || !pUnit->uTypeData.pUnitDataMonster) {
+    if (!pUnit || UnitGetType(pUnit) != UNIT_MONSTER || !pUnit->uTypeData.ptMonsterInfo) {
       pAiGeneralInit = 0;
     } else {
-      pAiGeneralInit = pUnit->uTypeData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
+      pAiGeneralInit = pUnit->uTypeData.ptMonsterInfo->pAiGeneralOrClientFlags.pAiGeneral;
     }
 
     AI::AttachCorrectAiFuncToMonster(pGame, pUnit, pAiGeneralInit, 0);
     eD2LevelId eRoomLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
     if (pUnit) {
-      if (UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster) {
-        pUnit->uTypeData.pUnitDataMonster->eLevelId = eRoomLevelId;
+      if (UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.ptMonsterInfo) {
+        pUnit->uTypeData.ptMonsterInfo->eLevelId = eRoomLevelId;
       }
 
       eAnimMode = UnitGetMode(pUnit);

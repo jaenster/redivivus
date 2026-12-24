@@ -84,7 +84,7 @@ uint8_t __fastcall ResetAncientsStatues(::SGAMEDATA * pGame, D2QuestDataStrc * p
 // 1.14d mac: 00242547
 BOOL __fastcall NotifyQuestState(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_RiteOfPassage, QUESTSTATE_Completed);
     if (bQuestState || (bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_RiteOfPassage, QUESTSTATE_FinishedInPreviousGame) , bQuestState != 0)) {
       bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_RiteOfPassage, QUESTSTATE_JustCompleted);
@@ -301,14 +301,14 @@ void __fastcall SpawnAncientTimer(D2QuestDataStrc * pQuestData, ::UNIT * pUnit) 
 // 1.14d mac: 0024463d
 BOOL __fastcall UpdateQuestStep(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bIsCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_RiteOfPassage, QUESTSTATE_Completed);
     if (bIsCompleted == 1) {
       return 0;
     }
 
     int32_t nPlayerLevel = D2Common::Stats::StatsEx::GetUnitStat(pUnit, STATS_LEVEL, 0);
-    if (nPlayerLevel < (int)((pGame->nDifficulty + 1) * 0x14)) {
+    if (nPlayerLevel < (int)((pGame->bDifficultyLevel + 1) * 0x14)) {
       return 0;
     }
 
@@ -435,7 +435,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
     D2QuestDataA5Q5Strc* pA5Q5Data = pQuestData->pQuestSpecificData.pA5Q5;
     ::SGAMEDATA* pGame = pQuestData->pGame;
     ::UNIT* pPlayer = pQuestArgs->pPlayer; // steer-ok: the original loads pPlayer after spilling pA5Q5Data, so eax carries it to UnitGetPlayerInfo
-    D2BitBufferStrc* pQuestRecord = D2Common::Units::UnitGetPlayerInfo(pPlayer)->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pQuestRecord = D2Common::Units::UnitGetPlayerInfo(pPlayer)->pQuestRecord[pGame->bDifficultyLevel];
     const BOOL bCompleted = D2Common::QuestRecord::GetQuestState(pQuestRecord, pQuestData->eFilter, QUESTSTATE_Completed);
     const eD2MonsterClassId nNpcId = D2Common::Units::GetClassIdInline(pQuestArgs->pTarget);
     if (!pQuestData->bIsNotIntroduction) {
@@ -509,7 +509,7 @@ static void __stdcall RewardExperienceFromAncients(::SGAMEDATA * pQuestData, ::U
     int32_t ePlayerClassId;
     SendQuestInfoToUnit(pQuestData, pUnit);
     uint32_t nExpRemaining = 1400000;
-    switch (pQuestData->nDifficulty) {
+    switch (pQuestData->bDifficultyLevel) {
       case 1:
         {
           nExpRemaining = 20000000;
@@ -567,14 +567,14 @@ static void __stdcall RewardExperienceFromAncients(::SGAMEDATA * pQuestData, ::U
 // 1.14d mac: 00240d80
 void __fastcall SetCompleteForPartyMember(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_RiteOfPassage, QUESTSTATE_Completed);
     if (bCompleted) {
       return;
     }
 
     int32_t nLevel = D2Common::Stats::StatsEx::GetUnitStat(pUnit, STATS_LEVEL, 0);
-    if (nLevel < (int)((pGame->nDifficulty + 1) * 0x14)) {
+    if (nLevel < (int)((pGame->bDifficultyLevel + 1) * 0x14)) {
       return;
     }
 
@@ -609,7 +609,7 @@ void __fastcall PlayerLeavesGameCallback(D2QuestDataStrc * pQuestData, D2QuestAr
 // 1.14d mac: 00244927
 BOOL __fastcall SetCannotComplete(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_RiteOfPassage, QUESTSTATE_Completed);
     if (bQuestState != 1) {
       /* GetQuestState(RiteOfPassage, 0xd=JustCompleted): bail if just got credit self
@@ -644,11 +644,11 @@ BOOL __fastcall OnAncientsDefeated(::SGAMEDATA * pGame, ::UNIT * pUnit, void * p
       }
 
       nAssertLine = D2Common::Stats::StatsEx::GetUnitStat(pUnit, STATS_LEVEL, 0);
-      if (nAssertLine >= (int)((pGame->nDifficulty + 1) * 0x14)) {
+      if (nAssertLine >= (int)((pGame->bDifficultyLevel + 1) * 0x14)) {
         eLevelId = D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom);
         if (eLevelId == LEVEL_ArreatSummit) {
           pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
-          pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+          pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
           /* GetQuestState(nQuestIdReal, 0=Completed): only award credit if not already
                          complete for self player */ bQuestCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestInfo->eFilter, QUESTSTATE_Completed);
           if (!bQuestCompleted) {
@@ -779,7 +779,7 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
       bIsCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_RiteOfPassage, QUESTSTATE_Completed);
       if (!bIsCompleted) {
         nPosYSpawn2 = D2Common::Stats::StatsEx::GetUnitStat(pQuestArgs->pPlayer, STATS_LEVEL, 0);
-        if (nPosYSpawn2 >= (int)((pQuestData->pGame->nDifficulty + 1) * 0x14)) {
+        if (nPosYSpawn2 >= (int)((pQuestData->pGame->bDifficultyLevel + 1) * 0x14)) {
           D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_RiteOfPassage, QUESTSTATE_Completed);
           D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_RiteOfPassage, QUESTSTATE_JustCompleted);
           RewardExperienceFromAncients(pQuestArgs->pGame, pQuestArgs->pPlayer);
@@ -828,7 +828,7 @@ void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
       if (pQuestData->nStateFlag == 2) {
         ::UNIT* t2_c0 = pQuestArgs->pPlayer;
         pGame = pQuestArgs->pGame;
-        D2BitBufferStrc* pQuestRecord = D2Common::Units::UnitGetPlayerInfo(t2_c0)->pQuestRecord[pGame->nDifficulty];
+        D2BitBufferStrc* pQuestRecord = D2Common::Units::UnitGetPlayerInfo(t2_c0)->pQuestRecord[pGame->bDifficultyLevel];
         bIsCompleted = D2Common::QuestRecord::GetQuestState(pQuestRecord, pQuestData->eFilter, QUESTSTATE_Completed);
         if (bIsCompleted == 1) {
           return;
@@ -911,7 +911,7 @@ bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
 void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_Completed);
     /* GetQuestState(nQuestIdReal, 0xf=FinishedInPreviousGame): same as Completed
                          for load purposes — quest already done */ if (bQuestState || (bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_FinishedInPreviousGame) , bQuestState != 0)) {
@@ -1264,7 +1264,7 @@ BOOL __fastcall OperateFuncWorldstonePortalActivate(D2ObjectOperateFnArg * pOper
     if (pQuestData) {
       ::SGAMEDATA* pGame = pOperation->sArg.pGame;
       D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pOperation->hPlayer);
-      D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+      D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
       BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_Completed);
       if (!bQuestState) {
         bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_RewardAwaits);
@@ -1366,13 +1366,13 @@ BOOL __fastcall OperateFuncAncientsQuestStateQuery(D2ObjectOperateFnArg * pOpera
     BOOL _bQuestCompleted;
     bool bQuestCompleted;
     ::SGAMEDATA* pGame = pOperation->sArg.pGame;
-    D2BitBufferStrc* pQuestRecord = D2Common::Units::UnitGetPlayerInfo(pOperation->hPlayer)->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pQuestRecord = D2Common::Units::UnitGetPlayerInfo(pOperation->hPlayer)->pQuestRecord[pGame->bDifficultyLevel];
     _bQuestCompleted = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_RiteOfPassage, QUESTSTATE_Completed);
     if (_bQuestCompleted) {
       ::SGAMEDATA* pGame2;
       struct UNIT* t2_c2 = pOperation->hPlayer;
       pGame2 = pOperation->sArg.pGame;
-      D2BitBufferStrc* pQuestRecord2 = D2Common::Units::UnitGetPlayerInfo(t2_c2)->pQuestRecord[pGame2->nDifficulty];
+      D2BitBufferStrc* pQuestRecord2 = D2Common::Units::UnitGetPlayerInfo(t2_c2)->pQuestRecord[pGame2->bDifficultyLevel];
       _bQuestCompleted = D2Common::QuestRecord::GetQuestState(pQuestRecord2, QUEST_RiteOfPassage, QUESTSTATE_Step0x04);
       if (!_bQuestCompleted) {
         SendNpcInfoPacket(pOperation->hPlayer, pOperation->sArg.hObject, 0x4ec9);

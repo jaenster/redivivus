@@ -170,23 +170,23 @@ TEST_CASE("ai4 succubus witch: the curse goes by target life, own life and the t
     // 100 (every roll % 100 passes) for the curse block.
     EngineTest::TxtRowScope<D2MonStatsTxt> tRow(EngineTest::MonStatsRow(kWitch));
     REQUIRE(tRow.Ok());
-    tRow.Row()->aip[2][pGame->nDifficulty] = 100;
-    tRow.Row()->aip[3][pGame->nDifficulty] = 20;
+    tRow.Row()->aip[2][pGame->bDifficultyLevel] = 100;
+    tRow.Row()->aip[3][pGame->bDifficultyLevel] = 20;
     const int nDist = 10;
     // Target life % >= aip7: Skill1 (Amplify Damage).
-    tRow.Row()->aip[6][pGame->nDifficulty] = 50;
+    tRow.Row()->aip[6][pGame->bDifficultyLevel] = 50;
     Reset(pGame, pMon, 5);
     Think(&AI::ThinkSuccubusWitch, pGame, pMon, f.Player(), nDist, 0);
     CHECK(After(pMon).nSkill == Skill(pMon, 1));
     CHECK(After(pMon).nMode == SkMode(pMon, 1));
     // Target under aip7 and own life % <= aip8: Skill2 (Weaken).
-    tRow.Row()->aip[6][pGame->nDifficulty] = 101;
-    tRow.Row()->aip[7][pGame->nDifficulty] = 100;
+    tRow.Row()->aip[6][pGame->bDifficultyLevel] = 101;
+    tRow.Row()->aip[7][pGame->bDifficultyLevel] = 100;
     Reset(pGame, pMon, 6);
     Think(&AI::ThinkSuccubusWitch, pGame, pMon, f.Player(), nDist, 0);
     CHECK(After(pMon).nSkill == Skill(pMon, 2));
     // Own life above aip8: Skill3 when the target's max life is above its max mana.
-    tRow.Row()->aip[7][pGame->nDifficulty] = 0;
+    tRow.Row()->aip[7][pGame->bDifficultyLevel] = 0;
     Reset(pGame, pMon, 7);
     Think(&AI::ThinkSuccubusWitch, pGame, pMon, f.Player(), nDist, 0);
     CHECK(After(pMon).nSkill == Skill(pMon, 3));

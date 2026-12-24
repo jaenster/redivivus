@@ -223,11 +223,11 @@ TEST_CASE("d2common: frame counters advance by the anim speed and wrap at the fr
     CHECK(Units::IsAtEndOfFrameCycle(&mo->u) == 1);
     mo->u.nGfxCurrentFrame = (10 << 8) - 0x181;
     CHECK(Units::IsAtEndOfFrameCycle(&mo->u) == 0);
-    mo->u.pAnimSeq = (D2MonSeqTxt *)&mo->stat;
+    mo->u.hAnimSequence = (D2MonSeqTxt *)&mo->stat;
     CHECK(Units::IsAtEndOfFrameCycle(&mo->u) == 0);
     mo->u.nFrameCount = 0;
     CHECK(Units::IsAtEndOfFrameCycle(&mo->u) == 1);
-    mo->u.pAnimSeq = nullptr;
+    mo->u.hAnimSequence = nullptr;
     // SetFrameNonRate (0019054d): past the fail frame, jump by (rate - fail) frames.
     mo->u.nGfxCurrentFrame = 0;
     mo->u.nAnimSpeed = 0x100;
@@ -407,7 +407,7 @@ TEST_CASE("d2common: the frame bonus is for bare-handed amazons and sorceresses 
 TEST_CASE("d2common: sequence mode, direction and moving checks") {
     D2cTestUnit * pl = D2cMakeUnit(UNIT_PLAYER, kSorceress, 1);
     // With an animation sequence the mode read and written is the sequence's.
-    pl->u.pAnimSeq = (D2MonSeqTxt *)&pl->stat;
+    pl->u.hAnimSequence = (D2MonSeqTxt *)&pl->stat;
     SetMode(pl, 1);
     Units::SetAnimOrSeqMode(&pl->u, 6);
     uint32_t nSeqMode = pl->u.nSeqMode;
@@ -415,7 +415,7 @@ TEST_CASE("d2common: sequence mode, direction and moving checks") {
     CHECK(pl->u.eAnimMode.field_1c == 1);
     CHECK(Units::GetAnimOrSeqMode(&pl->u) == 6);
     CHECK(Units::IsInMovingMode(&pl->u) == 1);   // TW
-    pl->u.pAnimSeq = nullptr;
+    pl->u.hAnimSequence = nullptr;
     CHECK(Units::GetAnimOrSeqMode(&pl->u) == 1);
     // An object's direction is its static path's.
     D2cTestUnit * ob = D2cMakeUnit(UNIT_OBJECT, 0, 1);

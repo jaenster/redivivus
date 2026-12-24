@@ -103,8 +103,8 @@ TEST_CASE("d2common: inventory calls turn away a missing or unsigned inventory")
     CHECK(Inv::ItemGetItemDataD2InventoryGridType(nullptr) == 0);
 
     // The real inventory with its signature taken away for the checks, then given back.
-    REQUIRE(pInv->nSignatureMagic == kSignature);
-    pInv->nSignatureMagic = 0;
+    REQUIRE(pInv->dwDebugMagicTag == kSignature);
+    pInv->dwDebugMagicTag = 0;
     CheckTurnedAway(pInv, knife, pl);
     CheckTurnedAway(pInv, potion, pl);
     char aParts[16];
@@ -114,7 +114,7 @@ TEST_CASE("d2common: inventory calls turn away a missing or unsigned inventory")
     Inv::SaveCharAppearance(pl, aParts, aColors);
     CHECK(aParts[0] == 0x55);
     CHECK(aColors[0] == 0x55);
-    pInv->nSignatureMagic = kSignature;
+    pInv->dwDebugMagicTag = kSignature;
 
     // Nothing above went into it.
     CHECK(Inv::GetFirstItem(pInv) == nullptr);

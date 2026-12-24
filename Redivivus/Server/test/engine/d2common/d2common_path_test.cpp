@@ -288,7 +288,7 @@ TEST_CASE("d2common: dynamic path flags, coordinates and targets read back") {
     CHECK(DynPath::GetLastPathPointY(p) == 0);
     p->PathPoints[0] = D2PathPointStrc(1, 2);
     p->PathPoints[1] = D2PathPointStrc(30, 40);
-    p->dwPathPoints = 2;
+    p->nPathLength = 2;
     CHECK(DynPath::GetLastPathPointX(p) == 30);
     CHECK(DynPath::GetLastPathPointY(p) == 40);
     p->nPathPointIndex = 1;
@@ -344,7 +344,7 @@ TEST_CASE("d2common: the server path decides whether distance remains") {
     CHECK(DynPath::HasRemainingDistance(nullptr) == 0);
     CHECK(DynPath::HasRemainingDistance(f.p) == 0);
     f.p->pServerPath = server.p;
-    server.p->dwPathPoints = 3;
+    server.p->nPathLength = 3;
     server.p->nPathPointIndex = 1;
     CHECK(DynPath::HasRemainingDistance(f.p) == 1);
     server.p->nPathPointIndex = 3;
@@ -572,7 +572,7 @@ TEST_CASE("d2common: an idle path stops at the centre of its tile") {
     D2DynamicPathStrc * p = f.p;
     p->Coords.tFixed.x = (40 << 16) | 0x1234;
     p->Coords.tFixed.y = (41 << 16) | 0xfedc;
-    p->dwPathPoints = 4;
+    p->nPathLength = 4;
     p->nPathPointIndex = 2;
     p->dwFlags = 0x20 | 8;
     p->nVelocityX = 77;
@@ -580,14 +580,14 @@ TEST_CASE("d2common: an idle path stops at the centre of its tile") {
     CHECK(Path::GetMovingDynamicPath(unit.p) == nullptr);
     CHECK(p->Coords.tFixed.x == ((40 << 16) | 0x8000));
     CHECK(p->Coords.tFixed.y == ((41 << 16) | 0x8000));
-    CHECK(p->dwPathPoints == 0);
+    CHECK(p->nPathLength == 0);
     CHECK(p->nPathPointIndex == 0);
     CHECK((p->dwFlags & (0x20 | 8)) == 0);
     CHECK(p->nVelocityX == 0);
 
     // With points, velocity and flag 0x20 the path is the moving one.
     p->dwFlags = 0x20;
-    p->dwPathPoints = 2;
+    p->nPathLength = 2;
     p->dwVelocity = 0x800;
     CHECK(Path::GetMovingDynamicPath(unit.p) == p);
 
@@ -613,7 +613,7 @@ TEST_CASE("d2common: advancing along path points aims at the next point") {
     p->Coords.tFixed.y = (10 << 16) + 0x8000;
     p->PathPoints[0] = D2PathPointStrc(10, 10);
     p->PathPoints[1] = D2PathPointStrc(13, 20);
-    p->dwPathPoints = 2;
+    p->nPathLength = 2;
     p->nPathPointIndex = 0;
     p->dwVelocity = 0x100;
     CHECK(Path::DrlgPathAdvanceAlongPathPoints(p, TRUE, FALSE) == 0);
@@ -643,12 +643,12 @@ TEST_CASE("d2common: clearing a roomless path position zeroes it") {
     PathFixture f;
     f.p->Coords.tFixed.x = 0x123456;
     f.p->ScreenPos.x = 77;
-    f.p->dwPathPoints = 5;
+    f.p->nPathLength = 5;
     Path::DrlgPathClearPathPosition(f.p);
     CHECK(f.p->Coords.tFixed.x == 0);
     CHECK(f.p->Coords.tFixed.y == 0);
     CHECK(f.p->ScreenPos.x == 0);
-    CHECK(f.p->dwPathPoints == 0);
+    CHECK(f.p->nPathLength == 0);
     CHECK((f.p->dwFlags & 2) == 0);
 }
 

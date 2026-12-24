@@ -107,10 +107,10 @@ inline UNIT * SpawnRaw(Field & f, int nClass, int dx, int dy, uint32_t nSeed) {
 
 // A monstats.txt AI parameter (aip1..aip8, 1-based as the table's columns) for the game's difficulty.
 inline int32_t Aip(int nRow, ::SGAMEDATA * pGame, int n) {
-    return d2game_units::MonStats(nRow)->aip[n - 1][pGame->nDifficulty];
+    return d2game_units::MonStats(nRow)->aip[n - 1][pGame->bDifficultyLevel];
 }
 inline int32_t Aip(UNIT * pMon, ::SGAMEDATA * pGame, int n) {
-    return D2Game::Monster::MonsterMode::GetMonStatsTxtFromUnitInline(pMon)->aip[n - 1][pGame->nDifficulty];
+    return D2Game::Monster::MonsterMode::GetMonStatsTxtFromUnitInline(pMon)->aip[n - 1][pGame->bDifficultyLevel];
 }
 
 // Back to neutral mode as the AI puts a monster there (ChangeModeAndTargetUnit 0x005ddf90).

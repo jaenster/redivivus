@@ -211,7 +211,7 @@ TEST_CASE("d2common: a missile's circular path has 77 points and its direct path
     p->eType = 0xe;
     const uint32_t nPoints = Dyn::CalcPath(p, pMissile, 0);
     CHECK(nPoints == 77);
-    int nCount = p->dwPathPoints;
+    int nCount = p->nPathLength;
     CHECK(nCount == 77);
     CHECK((p->dwFlags & 0x20) != 0);
     // An outward spiral: no point repeats the one before it, and it ends farther out than it began.
@@ -313,6 +313,6 @@ TEST_CASE("d2common: path acceleration clamps the velocity to its maximum and to
     nVel = p->dwVelocity;
     CHECK(nVel == 0);
     CHECK((p->dwFlags & 0x20) == 0);
-    nCounter = p->dwPathPoints;
+    nCounter = p->nPathLength;
     CHECK(nCounter == 0);
 }

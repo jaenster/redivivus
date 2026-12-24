@@ -253,7 +253,7 @@ BOOL __fastcall PartyMemberSetAbleGoToAct4(::SGAMEDATA * pGame, ::UNIT * pUnit, 
     ROOM* pRoom;
     eD2LevelId eLevel;
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bIsCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_UnknownDuplicate1, QUESTSTATE_Completed);
     if (!bIsCompleted) {
       eAct eActNo;
@@ -284,7 +284,7 @@ void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestA
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
     /* QuestRecord::GetQuestState(record, QUEST_UnknownDuplicate1=0x20, state
                          0x0=QUESTSTATE_Completed). Tests whether self player's saved record has the
-                         duplicate quest marked Completed. */ D2BitBufferStrc* pQuestRecord = D2Common::Units::UnitGetPlayerInfo(t2_c0)->pQuestRecord[pGame->nDifficulty];
+                         duplicate quest marked Completed. */ D2BitBufferStrc* pQuestRecord = D2Common::Units::UnitGetPlayerInfo(t2_c0)->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_UnknownDuplicate1, QUESTSTATE_Completed);
     if (bQuestState != 1) {
       return;

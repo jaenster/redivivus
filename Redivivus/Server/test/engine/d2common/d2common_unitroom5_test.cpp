@@ -270,7 +270,7 @@ TEST_CASE("d2common: DrlgRoomClearUnitRoomLink clears a dynamic unit's position 
     D2cTestUnit * p = D2cMakeUnitAt(UNIT_PLAYER, 9, 10);
     p->dyn.ScreenPos.x = 123;
     p->dyn.ScreenPos.y = 456;
-    p->dyn.dwPathPoints = 3;
+    p->dyn.nPathLength = 3;
     p->dyn.pRoom = &r->room;
     URoom::DrlgRoomAddUnitToRoom(&p->u, &r->room);
     REQUIRE(r->room.nPlayerUnits == 1);
@@ -278,7 +278,7 @@ TEST_CASE("d2common: DrlgRoomClearUnitRoomLink clears a dynamic unit's position 
     // DrlgPathClearPathPosition: coordinates zeroed, the old room kept as the next one, flag 2.
     const uint32_t nFixedX = p->dyn.Coords.tFixed.x;
     const int32_t nScreenY = p->dyn.ScreenPos.y;
-    const int32_t nPoints = p->dyn.dwPathPoints;
+    const int32_t nPoints = p->dyn.nPathLength;
     CHECK(nFixedX == 0);
     CHECK(nScreenY == 0);
     CHECK(nPoints == 0);

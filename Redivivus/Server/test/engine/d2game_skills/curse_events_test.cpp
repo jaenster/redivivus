@@ -66,7 +66,7 @@ TEST_CASE("skills: Iron Maiden returns a cursed monster's melee damage to it at 
     SKILLS_TEST_REQUIRE_WORLD();
     Cursed t(kIronMaiden);
     REQUIRE(t.Ok());
-    REQUIRE(HasState(t.pMonster, SkillTxt(kIronMaiden)->auratargetstate));
+    REQUIRE(HasState(t.pMonster, SkillTxt(kIronMaiden)->wAuraTargetState));
     // skills.txt Iron Maiden calc1 = ln56 = par5 + (level - 1) * par6 = 200 + 4 * 25 = 300 (%), the
     // rate for a monster dealing the damage (ItemEventAuraThornsWithLifeSteal, mac 00266886).
     const int32_t nHp = Stat(t.pMonster, STATS_HITPOINTS);
@@ -85,7 +85,7 @@ TEST_CASE("skills: Life Tap heals the attacker of a cursed monster by half the d
     SKILLS_TEST_REQUIRE_WORLD();
     Cursed t(kLifeTap);
     REQUIRE(t.Ok());
-    REQUIRE(HasState(t.pMonster, SkillTxt(kLifeTap)->auratargetstate));
+    REQUIRE(HasState(t.pMonster, SkillTxt(kLifeTap)->wAuraTargetState));
     // skills.txt Life Tap calc1 = ln56 = 50 + (level - 1) * 0 = 50 (%) of the physical damage
     // (ItemEventAuraHealTarget, mac 00266e2b), capped at the healed unit's maximum.
     UNIT * pUnit = t.Unit();

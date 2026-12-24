@@ -140,7 +140,7 @@ inline std::vector<SweepRow> Sweep(int nClass, const std::vector<int> & aSkip, i
         tRow.bTarget = pTarget != nullptr;
         Aim(pCaster, pTarget);
         tRow.r = Cast(pCaster, nSkill, nLevel);
-        tRow.bPassiveState = HasState(pCaster, pTxt->passivestate);
+        tRow.bPassiveState = HasState(pCaster, pTxt->wPassiveState);
         d2game_units::Tick(40);
         const std::vector<bool> aAfter = States(pCaster);
         for (int i = 0; i < StateCount(); i++) {
@@ -178,15 +178,15 @@ inline void CheckRows(const std::vector<SweepRow> & aRows) {
         if (t.r.bStarted && pTxt->srvmissile[0] >= 0 && pTxt->srvmissile[0] < MissileCount()) {
             CHECK(CountClass(t.r.aMissiles, pTxt->srvmissile[0]) >= 1);
         }
-        if (SkillFlag(pTxt, kFlagAura) && t.r.bStarted && pTxt->aurastate > 0) {
-            CHECK(Contains(t.aAuraStates, pTxt->aurastate));
+        if (SkillFlag(pTxt, kFlagAura) && t.r.bStarted && pTxt->wAuraState > 0) {
+            CHECK(Contains(t.aAuraStates, pTxt->wAuraState));
         }
         // OverseerWhip (295) turns a minion of a set class into its summon, and Impregnate (300) spawns
         // its summon when the pregnant target dies (SkillEMonst OnDeathSpawnExpire): neither at once.
-        if (t.r.bStarted && pTxt->summon >= 0 && t.nSkill != 295 && t.nSkill != 300) {
-            CHECK(CountClass(t.r.aMonsters, pTxt->summon) >= 1);
+        if (t.r.bStarted && pTxt->wSummon >= 0 && t.nSkill != 295 && t.nSkill != 300) {
+            CHECK(CountClass(t.r.aMonsters, pTxt->wSummon) >= 1);
         }
-        if (SkillFlag(pTxt, kFlagPassive) && pTxt->passivestate > 0) {
+        if (SkillFlag(pTxt, kFlagPassive) && pTxt->wPassiveState > 0) {
             CHECK(t.bPassiveState);
         }
         if (t.nCasterClass < 0) {

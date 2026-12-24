@@ -51,31 +51,31 @@ namespace D2Common::Units::Missile {
 // @sourcefile .\UNITS\Missile.cpp
 // 1.14d mac: 0018afd4
 void __stdcall AllocMissileData(UNIT * pUnit) {
-    if (!(pUnit && UnitGetType(pUnit) == UNIT_MISSILE && !pUnit->uTypeData.pUnitDataMissile)) {
+    if (!(pUnit && UnitGetType(pUnit) == UNIT_MISSILE && !pUnit->uTypeData.hMissileData)) {
       return;
     }
 
     D2UnitDataMissileStrc* pUnitDataMissile = D2_NEW_POOL_AT(pUnit->pMemory, D2UnitDataMissileStrc, ".\\UNITS\\Missile.cpp", 0x22);
     memset(pUnitDataMissile, 0, sizeof(D2UnitDataMissileStrc));
     pUnitDataMissile->nOwnerGUID = -1;
-    pUnit->uTypeData.pUnitDataMissile = pUnitDataMissile;
+    pUnit->uTypeData.hMissileData = pUnitDataMissile;
 }
 
 // @sourcefile .\UNITS\Missile.cpp
 // 1.14d mac: 0018b044
 void __stdcall FreeMissileData(UNIT * pUnit) {
-    if (!(pUnit && UnitGetType(pUnit) == UNIT_MISSILE && pUnit->uTypeData.pUnitDataMissile)) {
+    if (!(pUnit && UnitGetType(pUnit) == UNIT_MISSILE && pUnit->uTypeData.hMissileData)) {
       return;
     }
 
-    D2_FREE_POOL_AT(pUnit->pMemory, pUnit->uTypeData.pUnitDataMissile, ".\\UNITS\\Missile.cpp", 0x3e);
-    pUnit->uTypeData.pUnitDataMissile = 0;
+    D2_FREE_POOL_AT(pUnit->pMemory, pUnit->uTypeData.hMissileData, ".\\UNITS\\Missile.cpp", 0x3e);
+    pUnit->uTypeData.hMissileData = 0;
 }
 
 // 1.14d mac: 0018b09a
 int32_t __stdcall GetFlags(UNIT * pUnit) {
-    if (pUnit && UnitGetType(pUnit) == UNIT_MISSILE && pUnit->uTypeData.pUnitDataMissile) {
-      return pUnit->uTypeData.pUnitDataMissile->dwMissileFlags;
+    if (pUnit && UnitGetType(pUnit) == UNIT_MISSILE && pUnit->uTypeData.hMissileData) {
+      return pUnit->uTypeData.hMissileData->dwMissileFlags;
     }
 
     return 0;
@@ -83,26 +83,26 @@ int32_t __stdcall GetFlags(UNIT * pUnit) {
 
 // 1.14d mac: 0018b0b7
 void __stdcall SetFlags(UNIT * pUnit, int32_t dwFlags) {
-    if (!(pUnit && UnitGetType(pUnit) == UNIT_MISSILE && pUnit->uTypeData.pUnitDataMissile)) {
+    if (!(pUnit && UnitGetType(pUnit) == UNIT_MISSILE && pUnit->uTypeData.hMissileData)) {
       return;
     }
 
-    pUnit->uTypeData.pUnitDataMissile->dwMissileFlags = dwFlags;
+    pUnit->uTypeData.hMissileData->dwMissileFlags = dwFlags;
 }
 
 // 1.14d mac: 0018b0d5
 void __stdcall SetLevel(UNIT * pUnit, int nLevel) {
-    if (!(pUnit && UnitGetType(pUnit) == UNIT_MISSILE && pUnit->uTypeData.pUnitDataMissile)) {
+    if (!(pUnit && UnitGetType(pUnit) == UNIT_MISSILE && pUnit->uTypeData.hMissileData)) {
       return;
     }
 
-    pUnit->uTypeData.pUnitDataMissile->nSkillLevel = (int16_t)nLevel;
+    pUnit->uTypeData.hMissileData->nSkillLevel = (int16_t)nLevel;
 }
 
 // 1.14d mac: 0018b0f4 D2Common::Units::Missile::GetLevel
 int32_t __stdcall GetLevel(UNIT * pUnit) {
-    if (pUnit && UnitGetType(pUnit) == UNIT_MISSILE && pUnit->uTypeData.pUnitDataMissile) {
-      return (int)pUnit->uTypeData.pUnitDataMissile->nSkillLevel;
+    if (pUnit && UnitGetType(pUnit) == UNIT_MISSILE && pUnit->uTypeData.hMissileData) {
+      return (int)pUnit->uTypeData.hMissileData->nSkillLevel;
     }
 
     return 0;
@@ -110,7 +110,7 @@ int32_t __stdcall GetLevel(UNIT * pUnit) {
 
 // 1.14d mac: 0018b112 D2Common::Units::Missile::SetSkill
 void __stdcall SetSkill(UNIT * pUnit, eD2Skills eSkill) {
-    if (!(pUnit && UnitGetType(pUnit) == UNIT_MISSILE && pUnit->uTypeData.pUnitDataMissile)) {
+    if (!(pUnit && UnitGetType(pUnit) == UNIT_MISSILE && pUnit->uTypeData.hMissileData)) {
       return;
     }
 
@@ -119,13 +119,13 @@ void __stdcall SetSkill(UNIT * pUnit, eD2Skills eSkill) {
       eClampedSkill = 0x7fff;
     }
 
-    pUnit->uTypeData.pUnitDataMissile->nSkillNo = (int16_t)eClampedSkill;
+    pUnit->uTypeData.hMissileData->nSkillNo = (int16_t)eClampedSkill;
 }
 
 // 1.14d mac: 0018b146 D2Common::Units::Missile::GetSkillId
 eD2Skills __stdcall GetSkillId(UNIT * pUnit) {
-    if (pUnit && UnitGetType(pUnit) == UNIT_MISSILE && pUnit->uTypeData.pUnitDataMissile) {
-      return (int)pUnit->uTypeData.pUnitDataMissile->nSkillNo;
+    if (pUnit && UnitGetType(pUnit) == UNIT_MISSILE && pUnit->uTypeData.hMissileData) {
+      return (int)pUnit->uTypeData.hMissileData->nSkillNo;
     }
 
     return SKILL_ATTACK;
@@ -137,7 +137,7 @@ void __stdcall SetTotalFrames(UNIT * pUnit, int32_t nTotalFrames) {
       return;
     }
 
-    D2UnitDataMissileStrc* pUnitDataMissile = pUnit->uTypeData.pUnitDataMissile;
+    D2UnitDataMissileStrc* pUnitDataMissile = pUnit->uTypeData.hMissileData;
     if (!pUnitDataMissile) {
       return;
     }
@@ -146,8 +146,8 @@ void __stdcall SetTotalFrames(UNIT * pUnit, int32_t nTotalFrames) {
 
 // 1.14d mac: 0018b19f
 int32_t __stdcall GetTotalFrames(UNIT * pUnit) {
-    if (pUnit && UnitGetType(pUnit) == UNIT_MISSILE && pUnit->uTypeData.pUnitDataMissile) {
-      return (int)pUnit->uTypeData.pUnitDataMissile->nTotalFrames;
+    if (pUnit && UnitGetType(pUnit) == UNIT_MISSILE && pUnit->uTypeData.hMissileData) {
+      return (int)pUnit->uTypeData.hMissileData->nTotalFrames;
     }
 
     return 0;
@@ -159,7 +159,7 @@ void __stdcall SetCurrentFrame(UNIT * pUnit, int32_t nCurrentFrame) {
       return;
     }
 
-    D2UnitDataMissileStrc* pUnitDataMissile = pUnit->uTypeData.pUnitDataMissile;
+    D2UnitDataMissileStrc* pUnitDataMissile = pUnit->uTypeData.hMissileData;
     if (!pUnitDataMissile) {
       return;
     }
@@ -168,8 +168,8 @@ void __stdcall SetCurrentFrame(UNIT * pUnit, int32_t nCurrentFrame) {
 
 // 1.14d mac: 0018b1f8
 int32_t __stdcall GetCurrentFrame(UNIT * pUnit) {
-    if (pUnit && UnitGetType(pUnit) == UNIT_MISSILE && pUnit->uTypeData.pUnitDataMissile) {
-      return (int)pUnit->uTypeData.pUnitDataMissile->nCurrentFrame;
+    if (pUnit && UnitGetType(pUnit) == UNIT_MISSILE && pUnit->uTypeData.hMissileData) {
+      return (int)pUnit->uTypeData.hMissileData->nCurrentFrame;
     }
 
     return 0;
@@ -179,7 +179,7 @@ int32_t __stdcall GetCurrentFrame(UNIT * pUnit) {
 int32_t __stdcall GetRemainingFrames(UNIT * pUnit) {
     if (pUnit && UnitGetType(pUnit) == UNIT_MISSILE) {
       D2UnitDataMissileStrc* pUnitDataMissile;
-      pUnitDataMissile = pUnit->uTypeData.pUnitDataMissile;
+      pUnitDataMissile = pUnit->uTypeData.hMissileData;
       if (pUnitDataMissile) {
         return (int)pUnitDataMissile->nTotalFrames - (int)pUnitDataMissile->nCurrentFrame;
       }
@@ -209,7 +209,7 @@ void __stdcall SetOwner(UNIT * pUnit, UNIT * pOwner) {
       return;
     }
 
-    D2UnitDataMissileStrc* pUnitData = pUnit->uTypeData.pUnitDataMissile;
+    D2UnitDataMissileStrc* pUnitData = pUnit->uTypeData.hMissileData;
     if (!pUnitData) {
       return;
     }
@@ -232,7 +232,7 @@ BOOL __stdcall CheckUnitIfOwner(UNIT * pMissile, UNIT * pUnit) {
       nClassId = UnitGetClass(pMissile);
       D2MissilesTxt* pMissilesTxt;
       if ((pMissilesTxt = nClassId >= 0 && nClassId < ITEMS::Items::sgptDataTable->nTxtMissilesSize ? ITEMS::Items::sgptDataTable->pTxtMissiles + nClassId : nullptr) && pMissilesTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]) {
-        pMissileData = pMissile->uTypeData.pUnitDataMissile;
+        pMissileData = pMissile->uTypeData.hMissileData;
         if (pMissileData && pMissileData->eOwnerType == GetTypeInline(pUnit) && pMissileData->nOwnerGUID == GetGUIDInline(pUnit)) {
           return 1;
         }
@@ -244,17 +244,17 @@ BOOL __stdcall CheckUnitIfOwner(UNIT * pMissile, UNIT * pUnit) {
 
 // 1.14d mac: 0018b33f
 void __stdcall SetStreamMissile(UNIT * pUnit, int nStreamMissile) {
-    if (!(pUnit && UnitGetType(pUnit) == UNIT_MISSILE && pUnit->uTypeData.pUnitDataMissile)) {
+    if (!(pUnit && UnitGetType(pUnit) == UNIT_MISSILE && pUnit->uTypeData.hMissileData)) {
       return;
     }
 
-    *(uint16_t*)&pUnit->uTypeData.pUnitDataMissile->dwStreamMissileAndRange = (uint16_t)nStreamMissile;
+    *(uint16_t*)&pUnit->uTypeData.hMissileData->dwStreamMissileAndRange = (uint16_t)nStreamMissile;
 }
 
 // 1.14d mac: 0018b35e
 int32_t __stdcall GetStreamMissile(UNIT * pUnit) {
-    if (pUnit && UnitGetType(pUnit) == UNIT_MISSILE && pUnit->uTypeData.pUnitDataMissile) {
-      return (int)(short int)pUnit->uTypeData.pUnitDataMissile->dwStreamMissileAndRange;
+    if (pUnit && UnitGetType(pUnit) == UNIT_MISSILE && pUnit->uTypeData.hMissileData) {
+      return (int)(short int)pUnit->uTypeData.hMissileData->dwStreamMissileAndRange;
     }
 
     return -1;
@@ -262,17 +262,17 @@ int32_t __stdcall GetStreamMissile(UNIT * pUnit) {
 
 // 1.14d mac: 0018b37f
 void __stdcall SetStreamRange(UNIT * pUnit, int16_t nStreamRange) {
-    if (!(pUnit && UnitGetType(pUnit) == UNIT_MISSILE && pUnit->uTypeData.pUnitDataMissile)) {
+    if (!(pUnit && UnitGetType(pUnit) == UNIT_MISSILE && pUnit->uTypeData.hMissileData)) {
       return;
     }
 
-    *(int16_t*)((intptr_t)&pUnit->uTypeData.pUnitDataMissile->dwStreamMissileAndRange + 2) = nStreamRange;
+    *(int16_t*)((intptr_t)&pUnit->uTypeData.hMissileData->dwStreamMissileAndRange + 2) = nStreamRange;
 }
 
 // 1.14d mac: 0018b39e
 int32_t __stdcall GetStreamRange(UNIT * pUnit) {
-    if (pUnit && UnitGetType(pUnit) == UNIT_MISSILE && pUnit->uTypeData.pUnitDataMissile) {
-      return (int)*(short int*)((intptr_t)&pUnit->uTypeData.pUnitDataMissile->dwStreamMissileAndRange + 2);
+    if (pUnit && UnitGetType(pUnit) == UNIT_MISSILE && pUnit->uTypeData.hMissileData) {
+      return (int)*(short int*)((intptr_t)&pUnit->uTypeData.hMissileData->dwStreamMissileAndRange + 2);
     }
 
     return 0;
@@ -298,7 +298,7 @@ void __stdcall SetActivateFrame(UNIT * pUnit, int32_t nActivateFrame) {
       return;
     }
 
-    D2UnitDataMissileStrc* pMissileData = pUnit->uTypeData.pUnitDataMissile;
+    D2UnitDataMissileStrc* pMissileData = pUnit->uTypeData.hMissileData;
     if (!pMissileData) {
       return;
     }
@@ -308,8 +308,8 @@ void __stdcall SetActivateFrame(UNIT * pUnit, int32_t nActivateFrame) {
 
 // 1.14d mac: 0018b443
 int32_t __stdcall GetActivateFrame(UNIT * pUnit) {
-    if (pUnit && UnitGetType(pUnit) == UNIT_MISSILE && pUnit->uTypeData.pUnitDataMissile) {
-      return (int)pUnit->uTypeData.pUnitDataMissile->nActivateFrame;
+    if (pUnit && UnitGetType(pUnit) == UNIT_MISSILE && pUnit->uTypeData.hMissileData) {
+      return (int)pUnit->uTypeData.hMissileData->nActivateFrame;
     }
 
     return 0;
@@ -333,17 +333,17 @@ void __stdcall SetAnimSpeed(UNIT * pUnit, int32_t nAnimSpeed) {
 }
 
 void __fastcall SetStream(UNIT * pUnit, D2MissileStreamStrc * pStream) {
-    if (!(pUnit && UnitGetType(pUnit) == UNIT_MISSILE && pUnit->uTypeData.pUnitDataMissile)) {
+    if (!(pUnit && UnitGetType(pUnit) == UNIT_MISSILE && pUnit->uTypeData.hMissileData)) {
       return;
     }
 
-    pUnit->uTypeData.pUnitDataMissile->pStream = pStream;
+    pUnit->uTypeData.hMissileData->pStream = pStream;
 }
 
 // 1.14d mac: 0018b49a
 D2MissileStreamStrc * __fastcall GetStream(UNIT * pUnit) {
-    if (pUnit && UnitGetType(pUnit) == UNIT_MISSILE && pUnit->uTypeData.pUnitDataMissile) {
-      return pUnit->uTypeData.pUnitDataMissile->pStream;
+    if (pUnit && UnitGetType(pUnit) == UNIT_MISSILE && pUnit->uTypeData.hMissileData) {
+      return pUnit->uTypeData.hMissileData->pStream;
     }
 
     return nullptr;
@@ -351,17 +351,17 @@ D2MissileStreamStrc * __fastcall GetStream(UNIT * pUnit) {
 
 // 1.14d mac: 0018b4b7
 void __stdcall SetTargetX(UNIT * pUnit, int32_t nTargetX) {
-    if (!(pUnit && UnitGetType(pUnit) == UNIT_MISSILE && pUnit->uTypeData.pUnitDataMissile)) {
+    if (!(pUnit && UnitGetType(pUnit) == UNIT_MISSILE && pUnit->uTypeData.hMissileData)) {
       return;
     }
 
-    pUnit->uTypeData.pUnitDataMissile->nHomeStatus = nTargetX;
+    pUnit->uTypeData.hMissileData->nHomeStatus = nTargetX;
 }
 
 // 1.14d mac: 0018b4d5
 int32_t __stdcall GetTargetX(UNIT * pUnit) {
-    if (pUnit && UnitGetType(pUnit) == UNIT_MISSILE && pUnit->uTypeData.pUnitDataMissile) {
-      return pUnit->uTypeData.pUnitDataMissile->nHomeStatus;
+    if (pUnit && UnitGetType(pUnit) == UNIT_MISSILE && pUnit->uTypeData.hMissileData) {
+      return pUnit->uTypeData.hMissileData->nHomeStatus;
     }
 
     return 0;
@@ -369,17 +369,17 @@ int32_t __stdcall GetTargetX(UNIT * pUnit) {
 
 // 1.14d mac: 0018b4f2
 void __stdcall SetTargetY(UNIT * pUnit, int32_t nTargetY) {
-    if (!(pUnit && UnitGetType(pUnit) == UNIT_MISSILE && pUnit->uTypeData.pUnitDataMissile)) {
+    if (!(pUnit && UnitGetType(pUnit) == UNIT_MISSILE && pUnit->uTypeData.hMissileData)) {
       return;
     }
 
-    pUnit->uTypeData.pUnitDataMissile->sCoords = nTargetY;
+    pUnit->uTypeData.hMissileData->sCoords = nTargetY;
 }
 
 // 1.14d mac: 0018b510
 int32_t __stdcall GetTargetY(UNIT * pUnit) {
-    if (pUnit && UnitGetType(pUnit) == UNIT_MISSILE && pUnit->uTypeData.pUnitDataMissile) {
-      return pUnit->uTypeData.pUnitDataMissile->sCoords;
+    if (pUnit && UnitGetType(pUnit) == UNIT_MISSILE && pUnit->uTypeData.hMissileData) {
+      return pUnit->uTypeData.hMissileData->sCoords;
     }
 
     return 0;
@@ -390,7 +390,7 @@ void __stdcall SetHomeType(UNIT * pUnit, UNIT * pTarget) {
       return;
     }
 
-    D2UnitDataMissileStrc* pUnitDataMissile = pUnit->uTypeData.pUnitDataMissile;
+    D2UnitDataMissileStrc* pUnitDataMissile = pUnit->uTypeData.hMissileData;
     if (!pUnitDataMissile) {
       return;
     }
@@ -407,7 +407,7 @@ void __stdcall SetHomeType(UNIT * pUnit, UNIT * pTarget) {
 void __stdcall GetHomeType(UNIT * pUnit, int * nHomeType, int * nHomeGUID) {
     if (pUnit && UnitGetType(pUnit) == UNIT_MISSILE) {
       D2UnitDataMissileStrc* pUnitDataMissile;
-      pUnitDataMissile = pUnit->uTypeData.pUnitDataMissile;
+      pUnitDataMissile = pUnit->uTypeData.hMissileData;
       if (!pUnitDataMissile) {
         *nHomeType = 0;
         *nHomeGUID = -1;
@@ -595,8 +595,8 @@ void __stdcall SetDamageStats(UNIT * pUnit, UNIT * pMissile, D2MissileDamageData
     if (GetTypeInline(pMissile) != UNIT_MISSILE) {
       return;
     }
-    if (GetTypeInline(pMissile) == UNIT_MISSILE && pMissile->uTypeData.pUnitDataMissile) {
-      dwMissileFlags = pMissile->uTypeData.pUnitDataMissile->dwMissileFlags;
+    if (GetTypeInline(pMissile) == UNIT_MISSILE && pMissile->uTypeData.hMissileData) {
+      dwMissileFlags = pMissile->uTypeData.hMissileData->dwMissileFlags;
     } else {
       dwMissileFlags = 0;
     }
@@ -606,8 +606,8 @@ void __stdcall SetDamageStats(UNIT * pUnit, UNIT * pMissile, D2MissileDamageData
     if (pMissileDamageData->nFlags & 4U) {
       dwMissileFlags |= 2;
     }
-    if (GetTypeInline(pMissile) == UNIT_MISSILE && pMissile->uTypeData.pUnitDataMissile) {
-      pMissile->uTypeData.pUnitDataMissile->dwMissileFlags = dwMissileFlags;
+    if (GetTypeInline(pMissile) == UNIT_MISSILE && pMissile->uTypeData.hMissileData) {
+      pMissile->uTypeData.hMissileData->dwMissileFlags = dwMissileFlags;
     }
 
     Stats::StatsEx::SetUnitStat(pMissile, STATS_LEVEL, nLevel, 0);
@@ -675,7 +675,7 @@ int32_t __stdcall GetMinDamage(UNIT * pUnit, UNIT * pOwner, int32_t nMissileId, 
     int32_t nMissileLevel = nLevel;
     if (nLevel <= 0 && pUnit) {
       D2UnitDataMissileStrc* pUnitDataMissile;
-      if (UnitGetType(pUnit) == UNIT_MISSILE && (pUnitDataMissile = pUnit->uTypeData.pUnitDataMissile , pUnitDataMissile != 0)) {
+      if (UnitGetType(pUnit) == UNIT_MISSILE && (pUnitDataMissile = pUnit->uTypeData.hMissileData , pUnitDataMissile != 0)) {
         nMissileLevel = (int32_t)pUnitDataMissile->nSkillLevel;
       } else {
         nMissileLevel = 0;
@@ -709,8 +709,8 @@ int32_t __stdcall GetMaxDamage(UNIT * pUnit, UNIT * pOwner, int32_t nMissileId, 
     }
     int32_t nMissileLevel = nLevel;
     if (nLevel <= 0 && pUnit) {
-      if (UnitGetType(pUnit) == UNIT_MISSILE && pUnit->uTypeData.pUnitDataMissile) {
-        nMissileLevel = (int32_t)pUnit->uTypeData.pUnitDataMissile->nSkillLevel;
+      if (UnitGetType(pUnit) == UNIT_MISSILE && pUnit->uTypeData.hMissileData) {
+        nMissileLevel = (int32_t)pUnit->uTypeData.hMissileData->nSkillLevel;
       } else {
         nMissileLevel = 0;
       }
@@ -753,8 +753,8 @@ int32_t __stdcall GetMinElemDamage(UNIT * pUnit, UNIT * pOwner, int32_t nMissile
     }
     int32_t nMissileLevel = nLevel;
     if (nLevel <= 0 && pUnit) {
-      if (UnitGetType(pUnit) == UNIT_MISSILE && pUnit->uTypeData.pUnitDataMissile) {
-        nMissileLevel = (int32_t)pUnit->uTypeData.pUnitDataMissile->nSkillLevel;
+      if (UnitGetType(pUnit) == UNIT_MISSILE && pUnit->uTypeData.hMissileData) {
+        nMissileLevel = (int32_t)pUnit->uTypeData.hMissileData->nSkillLevel;
       } else {
         nMissileLevel = 0;
       }
@@ -787,8 +787,8 @@ int32_t __stdcall GetMaxElemDamage(UNIT * pUnit, UNIT * pOwner, int32_t nMissile
     }
     int32_t nMissileLevel = nLevel;
     if (nLevel <= 0 && pUnit) {
-      if (UnitGetType(pUnit) == UNIT_MISSILE && pUnit->uTypeData.pUnitDataMissile) {
-        nMissileLevel = (int32_t)pUnit->uTypeData.pUnitDataMissile->nSkillLevel;
+      if (UnitGetType(pUnit) == UNIT_MISSILE && pUnit->uTypeData.hMissileData) {
+        nMissileLevel = (int32_t)pUnit->uTypeData.hMissileData->nSkillLevel;
       } else {
         nMissileLevel = 0;
       }
@@ -1036,7 +1036,7 @@ int32_t __fastcall GetSpecialParamValueForSkillMissile(eD2Skills eSkill, uint8_t
 
 static inline D2UnitDataMissileStrc * GetMissileDataInline(UNIT * pUnit) {
     if (pUnit && UnitGetType(pUnit) == UNIT_MISSILE) {
-        return pUnit->uTypeData.pUnitDataMissile;
+        return pUnit->uTypeData.hMissileData;
     }
     return nullptr;
 }

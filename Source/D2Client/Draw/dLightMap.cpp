@@ -274,7 +274,7 @@ D2LightMapStrc * __fastcall AllocLightMap(::UNIT * pUnit, int32_t nLightType, in
       pLightMap->nGamma = nGammaArg;
       pLightMap->nRed = nRed;
       pLightMap->nGreen = nGreen;
-      pLightMap->nLightType = nLightTypeArg;
+      pLightMap->nType = nLightTypeArg;
       pLightMap->bFading = 0;
       pLightMap->nBlue = nBlue;
       pLightMap->pPrev = gpLightMap;
@@ -327,7 +327,7 @@ void __fastcall SetRadius(D2LightMapStrc * pLight, int32_t nDiameter) {
 
     pLight->nRadiusX = nDiameter * 8;
     pLight->nRadiusY = nDiameter * 8;
-    if (pLight->nLightType != 2) {
+    if (pLight->nType != 2) {
       return;
     }
 
@@ -414,7 +414,7 @@ void __fastcall CheckAndReset(D2LightMapStrc * pLight) {
     } else {
       pLight->bFading = 1;
       pLight->nRadiusY = 0;
-      if (pLight->nLightType == LIGHT_TYPE_STATIC) {
+      if (pLight->nType == LIGHT_TYPE_STATIC) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 400);
         exit(-1);
       }
@@ -994,7 +994,7 @@ static void __stdcall sUpdateSingleLight(int nQuality, D2LightMapStrc * pLightMa
       }
     }
     if (pLightMap->nRadiusY != pLightMap->nRadiusX) {
-      if (pLightMap->nLightType == 2) {
+      if (pLightMap->nType == 2) {
         pLightMap->fStaticValid = 0;
         if (pLightMap->pnStaticMap) {
           D2_FREE_AT(pLightMap->pnStaticMap, ".\\DRAW\\dLightMap.cpp", 0x4cc);
@@ -1016,11 +1016,11 @@ static void __stdcall sUpdateSingleLight(int nQuality, D2LightMapStrc * pLightMa
       LightMap::FreeLightMap(pLightMap);
       return;
     }
-    if (!pLightMap->nLightType && nQuality > 1) {
+    if (!pLightMap->nType && nQuality > 1) {
       sApplyStaticLightWithShadow(pLightMap);
       return;
     }
-    if (pLightMap->nLightType == 2) {
+    if (pLightMap->nType == 2) {
       if (!pLightMap->fStaticValid) {
         if (!pLightMap->pnStaticMap) {
           nRadius = (pLightMap->nRadiusX >> 3) * 2 + 1;
@@ -1176,11 +1176,11 @@ void __stdcall FreeAll() {
     gpLightMap = 0;
 }
 
-// Client-side light-map activation callback. Iterates the gpLightMap linked list looking for dynamic (nLightType==2) entries. For each, resolves the owning unit (client- or server-side lookup via bUnknown flag) and checks whether the light radius edge (±nRadiusX>>3 cells in X and Y) touches pRoom via DungeonFindRoomGame. If the light bleeds into pRoom, marks fStaticValid=0 so the renderer will rebuild the pixel map for that room on the next frame.
+// Client-side light-map activation callback. Iterates the gpLightMap linked list looking for dynamic (nType==2) entries. For each, resolves the owning unit (client- or server-side lookup via bUnknown flag) and checks whether the light radius edge (±nRadiusX>>3 cells in X and Y) touches pRoom via DungeonFindRoomGame. If the light bleeds into pRoom, marks fStaticValid=0 so the renderer will rebuild the pixel map for that room on the next frame.
 // 1.14d mac: 00061073
 void __fastcall ActCallbackFunc(ROOM * pRoom) {
     for (D2LightMapStrc* pLightMap = gpLightMap; pLightMap; pLightMap = pLightMap->pPrev) {
-      if (pLightMap->nLightType == 2) {
+      if (pLightMap->nType == 2) {
         ::UNIT* pSrcUnit = nullptr;
         if (pLightMap->eUnitType != NUM_UNITTYPE) {
           int32_t nUnitGUID = pLightMap->nUnitGUID;

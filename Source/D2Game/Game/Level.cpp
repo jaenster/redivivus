@@ -386,7 +386,7 @@ static void sInitDrlgAct(::SGAMEDATA * pGame, char nActNo) {
       townLevelId = D2Common::DUNGEON::Dungeon::GetTownLevelIdFromActNo(nActNo);
     }
 
-    ACT* pDrlgAct = D2Common::DUNGEON::Dungeon::AllocAct(nActNo, pGame->pInitSeed.nSeedLow, 0, pGame, pGame->nDifficulty, pGame->pMemoryPool, townLevelId, nullptr, nullptr);
+    ACT* pDrlgAct = D2Common::DUNGEON::Dungeon::AllocAct(nActNo, pGame->pInitSeed.nSeedLow, 0, pGame, pGame->bDifficultyLevel, pGame->pMemoryPool, townLevelId, nullptr, nullptr);
     pGame->pAct[(uint8_t)nActNo] = pDrlgAct;
     Quests::QUESTS::A2Q3::InitTaintedSunForAct(pGame, nActNo);
 }
@@ -429,7 +429,7 @@ void __fastcall WarpToAct(::SGAMEDATA * pGame, SCLIENT * pClient, eD2LevelId eLe
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1af);
         exit(-1);
       }
-      if (!pGameSave->bExpansion && UnitGetType(pUnit) == UNIT_PLAYER) {
+      if (!pGameSave->fExpansion && UnitGetType(pUnit) == UNIT_PLAYER) {
         PLAYER::PlayerPets::PetsFreeAllPetsByType(pGameSave, pUnit);
       }
 

@@ -1541,7 +1541,7 @@ static int32_t __stdcall sMonsterFindNearbyAllyUnit(::SGAMEDATA * pGame, int32_t
     if (!pAllyUnit) {
       return 1;
     }
-    if (!(UnitGetType(pAllyUnit) == UNIT_MONSTER && pAllyUnit->uTypeData.pUnitDataMonster ? pAllyUnit->uTypeData.pUnitDataMonster->pMonsterAi : 0)) {
+    if (!(UnitGetType(pAllyUnit) == UNIT_MONSTER && pAllyUnit->uTypeData.ptMonsterInfo ? pAllyUnit->uTypeData.ptMonsterInfo->pMonsterAi : 0)) {
       return 3;
     }
 
@@ -3424,7 +3424,7 @@ eD2ServerIncomingStatus __fastcall ReceiveNpcInteract(::SGAMEDATA * pGame, ::UNI
     if (!pNpc) {
       return SERVERSTATUS_BAD_TARGET;
     }
-    if (!(UnitGetType(pNpc) == UNIT_MONSTER && pNpc->uTypeData.pUnitDataMonster ? pNpc->uTypeData.pUnitDataMonster->pMonsterAi : 0)) {
+    if (!(UnitGetType(pNpc) == UNIT_MONSTER && pNpc->uTypeData.ptMonsterInfo ? pNpc->uTypeData.ptMonsterInfo->pMonsterAi : 0)) {
       return SERVERSTATUS_BAD_PARAMS;
     }
 
@@ -3435,8 +3435,8 @@ eD2ServerIncomingStatus __fastcall ReceiveNpcInteract(::SGAMEDATA * pGame, ::UNI
       nNpcPosY = D2Common::Units::GetYPosFromDynamicPathUnit(pNpc);
       nRangeResult = sCheckIfCoordsAreInRange(pUnit, 10, (uint16_t)nNpcPosX, (uint16_t)nNpcPosY);
       if (nRangeResult == SERVERSTATUS_OK) {
-        if (UnitGetType(pNpc) == UNIT_MONSTER && pNpc->uTypeData.pUnitDataMonster) {
-          pNpcAi = pNpc->uTypeData.pUnitDataMonster->pMonsterAi;
+        if (UnitGetType(pNpc) == UNIT_MONSTER && pNpc->uTypeData.ptMonsterInfo) {
+          pNpcAi = pNpc->uTypeData.ptMonsterInfo->pMonsterAi;
         } else {
           pNpcAi = 0;
         }
@@ -3461,7 +3461,7 @@ eD2ServerIncomingStatus __fastcall ReceiveNpcCancelDialog(::SGAMEDATA * pGame, :
     if (!pNpc) {
       return SERVERSTATUS_BAD_TARGET;
     }
-    if (!(UnitGetType(pNpc) == UNIT_MONSTER && pNpc->uTypeData.pUnitDataMonster ? pNpc->uTypeData.pUnitDataMonster->pMonsterAi : 0)) {
+    if (!(UnitGetType(pNpc) == UNIT_MONSTER && pNpc->uTypeData.ptMonsterInfo ? pNpc->uTypeData.ptMonsterInfo->pMonsterAi : 0)) {
       return SERVERSTATUS_BAD_PARAMS;
     }
 
@@ -3470,7 +3470,7 @@ eD2ServerIncomingStatus __fastcall ReceiveNpcCancelDialog(::SGAMEDATA * pGame, :
       return (eD2ServerIncomingStatus)nActCheckResult;
     }
 
-    Monster::MonsterAI::FreeAndResetAiSub(pGame, pUnit, pNpc, (UnitGetType(pNpc) == UNIT_MONSTER && pNpc->uTypeData.pUnitDataMonster ? pNpc->uTypeData.pUnitDataMonster->pMonsterAi : nullptr));
+    Monster::MonsterAI::FreeAndResetAiSub(pGame, pUnit, pNpc, (UnitGetType(pNpc) == UNIT_MONSTER && pNpc->uTypeData.ptMonsterInfo ? pNpc->uTypeData.ptMonsterInfo->pMonsterAi : nullptr));
     return SERVERSTATUS_OK;
 }
 
@@ -3550,7 +3550,7 @@ eD2ServerIncomingStatus __fastcall ReceiveHireMerc(::SGAMEDATA * pGame, ::UNIT *
 
 // 1.14d mac: 00204e80
 eD2ServerIncomingStatus __fastcall ReceiveResurrectMerc(::SGAMEDATA * pGame, ::UNIT * pUnit, D2CCmdRezzMercenaryTransactionStrc * pPacket, uint32_t nSize) {
-    if (!pGame->bExpansion) {
+    if (!pGame->fExpansion) {
       return SERVERSTATUS_BAD_PARAMS;
     }
     if (nSize != 5) {
@@ -4245,7 +4245,7 @@ eD2ServerIncomingStatus __fastcall ReceiveMarkQuestDone(::SGAMEDATA * pGame, ::U
 
     int32_t nQuest = pPacket->nQuestId;
     if (nQuest < (int32_t)QUEST_ActIntroduced) {
-      D2BitBufferStrc* pQuestRecord = D2Common::Units::UnitGetPlayerInfo(pUnit)->pQuestRecord[pGame->nDifficulty];
+      D2BitBufferStrc* pQuestRecord = D2Common::Units::UnitGetPlayerInfo(pUnit)->pQuestRecord[pGame->bDifficultyLevel];
       D2Common::QuestRecord::SetQuestState(pQuestRecord, (eD2Quests)nQuest, QUESTSTATE_BoxGrayed);
       return SERVERSTATUS_OK;
     }
@@ -4474,7 +4474,7 @@ eD2ServerIncomingStatus __fastcall ReceiveWeaponSwap(::SGAMEDATA * pGame, ::UNIT
     if (nSize != 1) {
       return SERVERSTATUS_BAD_PARAMS;
     }
-    if (!pGame->bExpansion) {
+    if (!pGame->fExpansion) {
       return SERVERSTATUS_BAD_PARAMS;
     }
 
@@ -4499,7 +4499,7 @@ eD2ServerIncomingStatus __fastcall ReceiveWeaponSwap(::SGAMEDATA * pGame, ::UNIT
 
 // Server-side: equips an item onto a hireling/mercenary, swapping out whatever it currently has in the matching body location(s). Expansion-only (returns 3 in classic). pUnit=owning player, pUnit1=item to equip, pUnit2=merc, pGame=game. Resolves the item's BodyLoc1/BodyLoc2; for Iron Wolf mercs (classId 0x167) a shield routes to the secondary slot. If a slot is occupied, validates the new item's equip requirements (CheckEquipRequirements): on success it removes the old item to the player's cursor and unequips it; on failure it returns the old item to the merc's inventory and aborts. Then clones the new item onto the merc, equips it via EquipItemToBodyLoc, refreshes stats, fires PERIODICSTATS/STATREGEN timer triggers, and schedules a follow-up event. Returns 1 on a completed swap, 0 on no-op/abort, 3 in classic. Side effects: item clone/free, inventory mutation, stat recalc, event scheduling.
 static BOOL __stdcall sMercSwapEquippedItem(::UNIT * pUnit, ::UNIT * pUnit1, ::SGAMEDATA * pGame, ::UNIT * pUnit2) {
-    if (!pGame->bExpansion) {
+    if (!pGame->fExpansion) {
       return 3;
     }
 
@@ -4582,7 +4582,7 @@ static BOOL __stdcall sMercSwapEquippedItem(::UNIT * pUnit, ::UNIT * pUnit1, ::S
 
 static eD2ServerIncomingStatus __stdcall sEquipOrUnequipMercItem(::UNIT * pUnit, int32_t eBodyLoc, ::UNIT * pUnit2, ::SGAMEDATA * pGame) {
     D2InventoryStrc* pPlayerInv = pUnit->pInventory;
-    if (!pGame->bExpansion) {
+    if (!pGame->fExpansion) {
       return SERVERSTATUS_BAD_PARAMS;
     }
     if (!pUnit2->pInventory) {
@@ -4621,7 +4621,7 @@ static eD2ServerIncomingStatus __stdcall sEquipOrUnequipMercItem(::UNIT * pUnit,
 // @sourcefile .\PLAYER\PlrMsg.cpp
 static int32_t __stdcall sMercCanEquipItem(::UNIT * pUnit, ::SGAMEDATA * pGame, ::UNIT * pUnit1, ::UNIT * pUnit2) {
     D2InventoryStrc* pPlayerInv = pUnit1->pInventory;
-    if (!pGame->bExpansion) {
+    if (!pGame->fExpansion) {
       return 3;
     }
 
@@ -4707,7 +4707,7 @@ eD2ServerIncomingStatus __fastcall ReceiveMercEquipItem(::SGAMEDATA * pGame, ::U
     if (nSize != 3) {
       return SERVERSTATUS_BAD_PARAMS;
     }
-    if (!pGame->bExpansion) {
+    if (!pGame->fExpansion) {
       return SERVERSTATUS_BAD_PARAMS;
     }
 
@@ -4823,7 +4823,7 @@ eD2ServerIncomingStatus __fastcall ReceiveItemToBeltAuto(::SGAMEDATA * pGame, ::
       }
 
       uint8_t nPage = D2Common::ITEMS::Items::GetContainingInventoryPage(pItem);
-      int nInventoryRecordId = D2Common::Units::GetInventoryRecordId(pUnit, nPage, pGame->bExpansion);
+      int nInventoryRecordId = D2Common::Units::GetInventoryRecordId(pUnit, nPage, pGame->fExpansion);
       D2Common::INVENTORY::Inventory::CheckDebug(".\\PLAYER\\PlrMsg.cpp", 0x1830, pInventory, D2Common::Units::GetXPosFromDynamicPathUnit(pItem), D2Common::Units::GetYPosFromDynamicPathUnit(pItem), nInventoryRecordId, 0, nPage);
       D2Common::ITEMS::Items::SetItemDataPreviousPage(pItem, nPage);
       D2Common::ITEMS::Items::SetItemDataPage(pItem, INVPAGE_None);

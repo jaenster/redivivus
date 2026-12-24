@@ -160,8 +160,8 @@ static_assert(sizeof(void*) != 4 || sizeof(::D2MonsterPathParamStrc) == 0x24, "D
 namespace D2Game::Monster::MonsterMode {
 
 D2MonsterPathParamStrc * __fastcall GetAiParamFromUnit(::UNIT * pUnit) {
-    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster) {
-      return pUnit->uTypeData.pUnitDataMonster->pPathParamOrName.pPathParam;
+    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.ptMonsterInfo) {
+      return pUnit->uTypeData.ptMonsterInfo->pPathParamOrName.pPathParam;
     }
 
     return nullptr;
@@ -186,7 +186,7 @@ static void __stdcall sConsumeStoredPosition(int * pX, int * pY, char * szText, 
 using ::D2Common::Units::GetTypeInline;
 // 1.14d mac: 001da750
 void __fastcall ResetEngagedCombatAndStats(::UNIT * pUnit) {
-    D2MonsterPathParamStrc* pAiParam = GetTypeInline(pUnit) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster ? pUnit->uTypeData.pUnitDataMonster->pPathParamOrName.pPathParam : nullptr;
+    D2MonsterPathParamStrc* pAiParam = GetTypeInline(pUnit) == UNIT_MONSTER && pUnit->uTypeData.ptMonsterInfo ? pUnit->uTypeData.ptMonsterInfo->pPathParamOrName.pPathParam : nullptr;
     pAiParam->nPathTypeOverride = 0;
     pAiParam->nVelocityOverride = 0;
     pAiParam->nStepsOverride = '\0';
@@ -316,7 +316,7 @@ static void __stdcall sAddGamePathCount(int32_t ePathTypeOrEngaged, uint8_t byMo
       }
 
       nPathCount = sGetPathCount(ePathTypeOrEngaged, byMonStat2OrDist, pUnit, pPathParam);
-      if (nPathCount != PATH_TYPE_ASTAR_ALT) {
+      if (nPathCount != PATH_TYPE_ASTAR) {
         pTargetUnit = D2Common::PATH::DynamicPath::GetTargetUnit(pDynamicPath);
         if (pTargetUnit) {
           nDistToTarget = 10;
@@ -447,7 +447,7 @@ void __stdcall ItemDecideDrops(::SGAMEDATA * pGame, ::UNIT * pUnit, BOOL bIsItem
           exit(-1);
         }
 
-        nDifficulty = (uint32_t)pGame->nDifficulty;
+        nDifficulty = (uint32_t)pGame->bDifficultyLevel;
         nVictimLevel = ITEMS::Items::Drop::GetLevel(pUnit, nLevelId);
         nTcIndex = Monsters::GetBossNo2(pGame, pUnit);
         if (nTcIndex != -1) {
@@ -802,7 +802,7 @@ void __stdcall MissileSpawnFromMaggot(::SGAMEDATA * pGame, ::UNIT * pUnit, eMiss
     sSeed.nSeedHigh = UnitGetId(pUnit);
 
     D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nClassId);
-    for (int nCount = pMonStatsTxt->aip[2][pGame->nDifficulty]; nCount > 0; --nCount) {
+    for (int nCount = pMonStatsTxt->aip[2][pGame->bDifficultyLevel]; nCount > 0; --nCount) {
       if (D2_SeedRoll(&sSeed) & 1) {
         nSpreadX = -nSpreadX;
       }
@@ -836,7 +836,7 @@ BOOL __fastcall FireSpecialMissile(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t 
       return 0;
     }
 
-    D2DifficultyLevelsTxt* pDifficultyLvl = D2Common::DATATBLS::DataTbls::GetDifficultyLevels((uint32_t)pGame->nDifficulty);
+    D2DifficultyLevelsTxt* pDifficultyLvl = D2Common::DATATBLS::DataTbls::GetDifficultyLevels((uint32_t)pGame->bDifficultyLevel);
     int32_t nSkillBonus = pDifficultyLvl->MonsterSkillBonus + 1;
     if (FlagBit_D2UnitStrc_eUnitFlags_9(pUnit)) {
       nSkillBonus = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_LEVEL, 0);
@@ -967,7 +967,7 @@ BOOL __fastcall OnDeathDispatch(::SGAMEDATA * pGame, D2ModeChangeStrc * pMonster
             return 1;
           }
 
-          D2DifficultyLevelsTxt* pDifficultyLevels = D2Common::DATATBLS::DataTbls::GetDifficultyLevels(pGame->nDifficulty);
+          D2DifficultyLevelsTxt* pDifficultyLevels = D2Common::DATATBLS::DataTbls::GetDifficultyLevels(pGame->bDifficultyLevel);
           if (!pDifficultyLevels) {
             return 1;
           }
@@ -975,7 +975,7 @@ BOOL __fastcall OnDeathDispatch(::SGAMEDATA * pGame, D2ModeChangeStrc * pMonster
           D2MonStatsInitStrc sMonStatsInit;
           memset(&sMonStatsInit, 0, sizeof(sMonStatsInit));
           int32_t nClassId = UnitGetClass(pUnit);
-          D2Common::DATATBLS::MonsterTbls::CalcLevelScaledStats(nClassId, pGame->eGameType, pGame->nDifficulty, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_LEVEL, 0), 1, &sMonStatsInit);
+          D2Common::DATATBLS::MonsterTbls::CalcLevelScaledStats(nClassId, pGame->eGameType, pGame->bDifficultyLevel, D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_LEVEL, 0), 1, &sMonStatsInit);
           int32_t nMaxDamage = D2Common::DATATBLS::DataTbls::D2ApplyPercent(sMonStatsInit.nMaxHP, pDifficultyLevels->MonsterCEDamagePercent, 100);
           int32_t nMinDamage = D2Common::DATATBLS::DataTbls::D2ApplyPercentInline(nMaxDamage, 60, 100);
           D2DamageStrc sDamage;
@@ -1083,8 +1083,8 @@ BOOL __fastcall MonmodeStartNeutral(::SGAMEDATA * pGame, D2ModeChangeStrc * pMon
     }
 
     D2MonStatsTxt* pMonStats = nullptr;
-    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster) {
-      pMonStats = pUnit->uTypeData.pUnitDataMonster->pMonStatsTxt;
+    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.ptMonsterInfo) {
+      pMonStats = pUnit->uTypeData.ptMonsterInfo->pMonStatsTxt;
     }
     if (!pMonStats) {
       return 1;
@@ -1092,7 +1092,7 @@ BOOL __fastcall MonmodeStartNeutral(::SGAMEDATA * pGame, D2ModeChangeStrc * pMon
     if (GAME_IsSinglePlayer(pGame)) {
       nAiDelay = pMonStats->aidel[0];
     } else {
-      nAiDelay = pMonStats->aidel[pGame->nDifficulty];
+      nAiDelay = pMonStats->aidel[pGame->bDifficultyLevel];
     }
 
     if (nAiDelay <= 0) {
@@ -1602,7 +1602,7 @@ int32_t __stdcall ExecuteLifecycleTransition(::SGAMEDATA * pGame, D2ModeChangeSt
       }
 
       D2Common::PATH::DynamicPath::SetDistanceWithChecks(pDynPath, 0x14);
-      pAiParams = UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster ? pUnit->uTypeData.pUnitDataMonster->pPathParamOrName.pPathParam : nullptr;
+      pAiParams = UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.ptMonsterInfo ? pUnit->uTypeData.ptMonsterInfo->pPathParamOrName.pPathParam : nullptr;
       sAddGamePathCount((uint32_t)pMonsterKill->nAnimatedMode2, (uint8_t)pMonsterKill->nMonType2, pGame, pUnit, pMonsterKill->nMonType1, pAiParams);
       Monsters::RecalculateCombatStats(pUnit, eTargetMode);
       Monsters::DispatchUModModeStart(pGame, pUnit);

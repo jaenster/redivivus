@@ -216,7 +216,7 @@ TEST_CASE("d2game items: selling pays the npc.txt buy multiple and takes the ite
         Npc tNpc(kAkara);
         tNpc.Talk(tHero.pPlayer);
         tNpc.Menu(tHero.pPlayer, 1);
-        const int32_t nPaid = PlainBuyPrice(tNpc.Txt(), ItemsTxt(szCode), Town().pGame->nDifficulty);
+        const int32_t nPaid = PlainBuyPrice(tNpc.Txt(), ItemsTxt(szCode), Town().pGame->bDifficultyLevel);
         NPC::SellItem(Town().pGame, tHero.pPlayer, tNpc.Guid(), UnitGetId(pItem), ITEM_MODE_INVGRID, 0);
         CHECK(Stat(tHero.pPlayer, STATS_GOLD) == 100 + nPaid);
         CHECK(CountItems(tHero.pPlayer) == 0);

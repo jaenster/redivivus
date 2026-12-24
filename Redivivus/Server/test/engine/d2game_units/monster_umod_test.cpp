@@ -32,7 +32,7 @@ constexpr uint16_t kTypeChampion = 0x04;
 constexpr uint16_t kTypeUnique = 0x08;
 
 uint16_t MonsterType(UNIT * pUnit) {
-    return pUnit->uTypeData.pUnitDataMonster->eMonsterType;
+    return pUnit->uTypeData.ptMonsterInfo->eMonsterType;
 }
 
 // The superunique bits SpawnUniqueMonster sets, put back after each case.

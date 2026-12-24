@@ -127,7 +127,7 @@ namespace D2Game::Quests::QUESTS {
 
 D2UnitDataPlayerInteractedNPCStrc * __fastcall GetPlayerInteractedNpcs(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
-    return pPlayerData->pInteractedNPCs[pGame->nDifficulty];
+    return pPlayerData->pInteractedNPCs[pGame->bDifficultyLevel];
 }
 
 // @sourcefile .\QUESTS\QUESTS.CPP
@@ -743,7 +743,7 @@ void __fastcall SendQuestUpdateToPlayer(::SGAMEDATA * pGame, ::UNIT * pUnit, int
       sPacket.nAlertFlags = pQuestInfo->nQuestPacketFlags;
       sPacket.nQuestId = (uint8_t)nInternalQuestNo;
       sPacket.nFilterStatus = 0;
-      D2BitBufferStrc* pBitBufferEx = D2Common::Units::UnitGetPlayerInfo(pUnit)->pQuestRecord[pGame->nDifficulty];
+      D2BitBufferStrc* pBitBufferEx = D2Common::Units::UnitGetPlayerInfo(pUnit)->pQuestRecord[pGame->bDifficultyLevel];
       if (!pQuestInfo->pStatusFilter) {
         GetQuestLogDisplayState(pQuestInfo, &sPacket.nFilterStatus, pBitBufferEx);
       } else {
@@ -936,7 +936,7 @@ uint32_t __fastcall NpcWantsInteract(::SGAMEDATA * pGame, ::UNIT * pPlayer, ::UN
             exit(-1);
           }
 
-          D2BitBufferStrc* pQuestRecord = D2Common::Units::UnitGetPlayerInfo(pPlayer)->pQuestRecord[pGame->nDifficulty];
+          D2BitBufferStrc* pQuestRecord = D2Common::Units::UnitGetPlayerInfo(pPlayer)->pQuestRecord[pGame->bDifficultyLevel];
           if (!pQuestRecord) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x805);
             exit(-1);
@@ -1368,7 +1368,7 @@ void __fastcall OnGoldenBirdCouncilKilled(::SGAMEDATA * pGameStrc, ::UNIT * pUni
 static void __stdcall sMarkNPCsAsIntroduced(::SGAMEDATA * pGame, int32_t * pNpcIdArray, ::UNIT * pUnit, int32_t nNpcIdCount) {
     int i;
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
-    D2UnitDataPlayerInteractedNPCStrc* pInteractedNPCs = pPlayerData->pInteractedNPCs[pGame->nDifficulty];
+    D2UnitDataPlayerInteractedNPCStrc* pInteractedNPCs = pPlayerData->pInteractedNPCs[pGame->bDifficultyLevel];
     for (i = 0; i < nNpcIdCount; i++) {
       PLAYER::PlayerIntro::IntroNPCSetSpokenWithNPCIntro2(pInteractedNPCs, pNpcIdArray[i]);
     }
@@ -1383,7 +1383,7 @@ static void sSetActNpcIntroFlags(::SGAMEDATA * pGame, ::UNIT * pUnit, eAct eActN
     switch (eActNo) {
       case ACT_I:
         pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
-      pInteractedNPCs = pPlayerData->pInteractedNPCs[pGame->nDifficulty];
+      pInteractedNPCs = pPlayerData->pInteractedNPCs[pGame->bDifficultyLevel];
       pNpcListIter = NPCINTRO_ListAct1;
       do {
         PLAYER::PlayerIntro::IntroNPCSetSpokenWithNPCIntro2(pInteractedNPCs, *pNpcListIter);
@@ -1393,7 +1393,7 @@ static void sSetActNpcIntroFlags(::SGAMEDATA * pGame, ::UNIT * pUnit, eAct eActN
       return;
       case ACT_II:
         pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
-      pInteractedNPCs = pPlayerData->pInteractedNPCs[pGame->nDifficulty];
+      pInteractedNPCs = pPlayerData->pInteractedNPCs[pGame->bDifficultyLevel];
       pNpcListIter = NPCINTRO_ListAct2;
       do {
         PLAYER::PlayerIntro::IntroNPCSetSpokenWithNPCIntro2(pInteractedNPCs, *pNpcListIter);
@@ -1403,7 +1403,7 @@ static void sSetActNpcIntroFlags(::SGAMEDATA * pGame, ::UNIT * pUnit, eAct eActN
       return;
       case ACT_III:
         pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
-      pInteractedNPCs = pPlayerData->pInteractedNPCs[pGame->nDifficulty];
+      pInteractedNPCs = pPlayerData->pInteractedNPCs[pGame->bDifficultyLevel];
       pNpcListIter = NPCINTRO_ListAct3;
       do {
         PLAYER::PlayerIntro::IntroNPCSetSpokenWithNPCIntro2(pInteractedNPCs, *pNpcListIter);
@@ -1415,7 +1415,7 @@ static void sSetActNpcIntroFlags(::SGAMEDATA * pGame, ::UNIT * pUnit, eAct eActN
         return;
       case ACT_V:
         pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
-      pInteractedNPCs = pPlayerData->pInteractedNPCs[pGame->nDifficulty];
+      pInteractedNPCs = pPlayerData->pInteractedNPCs[pGame->bDifficultyLevel];
       pNpcListIter = NPCINTRO_ListAct5;
       do {
         PLAYER::PlayerIntro::IntroNPCSetSpokenWithNPCIntro2(pInteractedNPCs, *pNpcListIter);
@@ -1456,7 +1456,7 @@ static BOOL __stdcall sIntroNPCFillInPacketWithIntroNpcIds(D2UnitDataPlayerInter
 void __fastcall IntroNPCFillInPacketWithIntroNpcIdsInAct(::SGAMEDATA * pGame, ::UNIT * pUnit, eAct nActNo) {
     D2SCmdWelcomeBackStrc pD2GSPacketSrv0x91;
     BOOL bNeedToBeSent;
-    D2UnitDataPlayerInteractedNPCStrc* pInteractedNPCs = D2Common::Units::UnitGetPlayerInfo(pUnit)->pInteractedNPCs[pGame->nDifficulty];
+    D2UnitDataPlayerInteractedNPCStrc* pInteractedNPCs = D2Common::Units::UnitGetPlayerInfo(pUnit)->pInteractedNPCs[pGame->bDifficultyLevel];
     switch (nActNo) {
       case ACT_I:
         bNeedToBeSent = sIntroNPCFillInPacketWithIntroNpcIds(pInteractedNPCs, NPCINTRO_ListAct1, 6, &pD2GSPacketSrv0x91);
@@ -1653,7 +1653,7 @@ void __fastcall RemoveItemFromRoomAndDelete(::SGAMEDATA * pGame, ::UNIT * pUnit)
 void __fastcall SetRewardAndFinishFlags(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     ::SGAMEDATA* pGame = pQuestData->pGame;
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bRewardAwaits = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_RewardAwaits);
     if (bRewardAwaits != 1) {
       return;
@@ -1671,7 +1671,7 @@ void __fastcall SetRewardAndFinishFlags(D2QuestDataStrc * pQuestData, D2QuestArg
 // @sourcefile .\QUESTS\QUESTS.CPP
 // 1.14d mac: 0021439b
 void __fastcall SendQuestInfoToUnit(::SGAMEDATA * pGame, ::UNIT * pUnit) {
-    D2BitBufferStrc* pQuestRecord = D2Common::Units::UnitGetPlayerInfo(pUnit)->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pQuestRecord = D2Common::Units::UnitGetPlayerInfo(pUnit)->pQuestRecord[pGame->bDifficultyLevel];
     GAME::SCmd::SendPlayerQuestInfo(UNIT::SUnit::UnitGetClient(pUnit, ".\\QUESTS\\QUESTS.CPP", 0xca7), 0x28, 6, 0, pQuestRecord, 0);
 }
 
@@ -1690,7 +1690,7 @@ void __fastcall SetSuccessFinishStates(::SGAMEDATA * pGame, D2QuestGUIDStrc * pQ
       pUnit = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, pQuestGUID->aPlayerGUID[nPlayerIdx]);
       if (pUnit) {
         pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
-        pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+        pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
         bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, eQuestId, QUESTSTATE_Completed);
         if (bQuestState != 1) {
           bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, eQuestId, QUESTSTATE_RewardAwaits);
@@ -2201,7 +2201,7 @@ void __fastcall RefreshQuestDataForUnit(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     }
 
     D2QuestDataStrc* pQuest = pQuestControl->pQuestData;
-    D2BitBufferStrc* pBitBuffer2 = D2Common::Units::UnitGetPlayerInfo(pUnit)->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pBitBuffer2 = D2Common::Units::UnitGetPlayerInfo(pUnit)->pQuestRecord[pGame->bDifficultyLevel];
     /* Retrieve latest quest (in sequence) */ for (; pQuest; pQuest = pQuest->pPrev) {
       if ((int)pQuest->nQuestNoInternal >= MAX_QUEST_STATUS) {
         /* End of quest array - matching quest not found - error */ Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x4b3);
@@ -2267,7 +2267,7 @@ void __fastcall RefreshQuestDataForUnit(::SGAMEDATA * pGame, ::UNIT * pUnit) {
 void __fastcall OnPlayerJoinGame(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nExperienceFrame) {
     D2QuestControlStrc* pQuestControl = pGame->pQuestControl;
     if (!pQuestControl->bPickedSet) {
-      D2BitBufferStrc* pQuestRecord = D2Common::Units::UnitGetPlayerInfo(pUnit)->pQuestRecord[pGame->nDifficulty];
+      D2BitBufferStrc* pQuestRecord = D2Common::Units::UnitGetPlayerInfo(pUnit)->pQuestRecord[pGame->bDifficultyLevel];
       int32_t anActQuestCount[5];
       memset(anActQuestCount, 0, sizeof(anActQuestCount));
       pQuestControl->bPickedSet = 1;
@@ -2543,7 +2543,7 @@ void __fastcall ProcessActTransition(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT
       case MONSTERCLASS_TYRAELACT4:
         {
           bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_AbleGoToAct5, QUESTSTATE_Completed);
-          if (!bQuestState && pGame->bExpansion) {
+          if (!bQuestState && pGame->fExpansion) {
             D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_AbleGoToAct5, QUESTSTATE_Completed);
             D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_AbleGoToAct5, QUESTSTATE_JustCompleted);
             sSetActNpcIntroFlags(pGame, pUnit, ACT_II);
@@ -2575,7 +2575,7 @@ void __fastcall HellPortalActChange(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Leve
     SCLIENT* pClient;
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
     D2UnitDataPlayerStrc* pPlayerData2 = D2Common::Units::UnitGetPlayerInfo(pUnit);
-    D2BitBufferStrc* pBitBuffer = pPlayerData2->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pBitBuffer = pPlayerData2->pQuestRecord[pGame->bDifficultyLevel];
     if (nLevelId == LEVEL_DuranceOfHateLevel3) {
       BOOL bQuestState;
       bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_AbleGoToAct4, QUESTSTATE_Completed);

@@ -50,7 +50,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
 
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
     /* GetQuestState(QUEST_SpokeToHratli, QUESTSTATE_Completed) — skip gossip once
-                         player has already spoken to Hratli */ D2BitBufferStrc* pQuestRecord = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer)->pQuestRecord[pGame->nDifficulty];
+                         player has already spoken to Hratli */ D2BitBufferStrc* pQuestRecord = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer)->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bQuestCompleted = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_SpokeToHratli, QUESTSTATE_Completed);
     if (bQuestCompleted) {
       return;
@@ -89,7 +89,7 @@ bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassI
 void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
     /* GetQuestState(QUEST_SpokeToHratli, QUESTSTATE_Completed) — only resync if
-                         already completed (==1) */ D2BitBufferStrc* pQuestRecord = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer)->pQuestRecord[pGame->nDifficulty];
+                         already completed (==1) */ D2BitBufferStrc* pQuestRecord = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer)->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bIsQuestCompleted = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_SpokeToHratli, QUESTSTATE_Completed);
     if (bIsQuestCompleted != 1) {
       return;

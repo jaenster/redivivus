@@ -889,7 +889,7 @@ static void __stdcall sApplyGoldPenaltyOnDeath(::SGAMEDATA * pGame, ::UNIT * pUn
 static void __stdcall ExpApplyDeathExpPenalty(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     int32_t eClassId;
     uint32_t nExpForLevel;
-    DWORD* pDiffLevelTxt = (DWORD*)D2Common::DATATBLS::DataTbls::GetDifficultyLevels((uint32_t)pGame->nDifficulty);
+    DWORD* pDiffLevelTxt = (DWORD*)D2Common::DATATBLS::DataTbls::GetDifficultyLevels((uint32_t)pGame->bDifficultyLevel);
     if (!pUnit) {
       eClassId = -1;
     } else {

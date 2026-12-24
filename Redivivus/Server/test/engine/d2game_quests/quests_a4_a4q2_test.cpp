@@ -67,8 +67,8 @@ D2ObjectInitFnArg Init(::SGAMEDATA * pGame, UNIT * pObject) {
 struct ExpansionScope {
     ::SGAMEDATA * pGame;
     int nWas;
-    ExpansionScope(::SGAMEDATA * p, int nNow) : pGame(p), nWas(p->bExpansion) { pGame->bExpansion = nNow; }
-    ~ExpansionScope() { pGame->bExpansion = nWas; }
+    ExpansionScope(::SGAMEDATA * p, int nNow) : pGame(p), nWas(p->fExpansion) { pGame->fExpansion = nNow; }
+    ~ExpansionScope() { pGame->fExpansion = nWas; }
 };
 
 }  // namespace
@@ -700,7 +700,7 @@ TEST_CASE("quests: A4Q2 per-player completion, notify and the enter-game packets
     // EnableHarrogathWaypoint: the Harrogath waypoint (Levels.txt 109) turns on.
     int16_t nWp = 0;
     REQUIRE(D2Common::Waypoints::FindWaypointIdByLevelId(LEVEL_Harrogath, &nWp));
-    D2WaypointStrc * pWp = D2Common::Units::UnitGetPlayerInfo(tPlayer.pUnit)->pWaypoint[pGame->nDifficulty];
+    D2WaypointStrc * pWp = D2Common::Units::UnitGetPlayerInfo(tPlayer.pUnit)->pWaypoint[pGame->bDifficultyLevel];
     A4Q2::EnableHarrogathWaypoint(pGame, tPlayer.pUnit);
     CHECK(D2Common::Waypoints::CheckWaypoint(pWp, (uint16_t)nWp) != 0);
 

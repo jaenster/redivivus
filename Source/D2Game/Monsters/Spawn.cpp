@@ -507,7 +507,7 @@ static inline int SPAWN_SanitizeClassId(int nClassId) {
           break;
       }
 
-      if (pGame->nDifficulty > 0) {
+      if (pGame->bDifficultyLevel > 0) {
         switch (SPAWN_SanitizeClassId(nMonCode)) {
           case 0x1c5:
           case 0x211:
@@ -671,7 +671,7 @@ static inline int SPAWN_SanitizeClassId(int nClassId) {
       case 0x18:
       case 0x1a:
         {
-          if (pGame->nDifficulty > 0) {
+          if (pGame->bDifficultyLevel > 0) {
             return nullptr;
           }
 

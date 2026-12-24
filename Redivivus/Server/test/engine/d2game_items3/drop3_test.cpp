@@ -32,12 +32,12 @@ struct ClassicGame {
     ::SGAMEDATA * pGame;
     int32_t bSavedExpansion;
     uint16_t wSavedFormat;
-    explicit ClassicGame(::SGAMEDATA * p) : pGame(p), bSavedExpansion(p->bExpansion), wSavedFormat(p->wItemFormat) {
-        pGame->bExpansion = 0;
+    explicit ClassicGame(::SGAMEDATA * p) : pGame(p), bSavedExpansion(p->fExpansion), wSavedFormat(p->wItemFormat) {
+        pGame->fExpansion = 0;
         pGame->wItemFormat = 0;
     }
     ~ClassicGame() {
-        pGame->bExpansion = bSavedExpansion;
+        pGame->fExpansion = bSavedExpansion;
         pGame->wItemFormat = wSavedFormat;
     }
 };

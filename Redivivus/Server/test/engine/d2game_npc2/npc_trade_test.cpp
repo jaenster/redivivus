@@ -315,7 +315,7 @@ TEST_CASE("npc2: selling from the cursor and from the body") {
     // Mode 4, the cursor: a healing potion is paid at the plain price and leaves the cursor.
     DialogOpen(tHero, tNpc.Guid());
     REQUIRE(ToCursor(tHero, pPotion));
-    const int32_t nPaid = PlainBuyPrice(tNpc.Txt(), ItemsTxt("hp1"), Town().pGame->nDifficulty);
+    const int32_t nPaid = PlainBuyPrice(tNpc.Txt(), ItemsTxt("hp1"), Town().pGame->bDifficultyLevel);
     tHero.TakePackets();
     CHECK(Send(tHero, Sell(tNpc.Guid(), UnitGetId(pPotion), ITEM_MODE_HAND)) == 0);
     CHECK(LastTxn(tHero).nResult == 1);

@@ -19,11 +19,11 @@ namespace D2Client::SKILLS::SkillsDru {
 // 1.14d mac: 00089976
 BOOL __fastcall CltStFuncAddAuraToggleOverlay(::UNIT * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
-    if (!(pSkillTxt && pSkillTxt->aurastate >= 0)) {
+    if (!(pSkillTxt && pSkillTxt->wAuraState >= 0)) {
       return 0;
     }
 
-    int nAuraStateIdx = (int)pSkillTxt->aurastate;
+    int nAuraStateIdx = (int)pSkillTxt->wAuraState;
     if (!(nAuraStateIdx < D2Common::ITEMS::Items::sgptDataTable->nStates && pSkillTxt->cltoverlaya >= 0)) {
       return 0;
     }

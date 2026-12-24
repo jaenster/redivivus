@@ -18,7 +18,7 @@ TEST_CASE("d2game player: 0x58 greys out a seen quest box below QUEST_ActIntrodu
     ENGINE_TEST_REQUIRE_DATA();
     TestPlayer tPlayer(4, "MsgQuestSeen");
     REQUIRE(tPlayer.Ok());
-    D2BitBufferStrc * pRecord = D2Common::Units::UnitGetPlayerInfo(tPlayer.pUnit)->pQuestRecord[tPlayer.pGame->nDifficulty];
+    D2BitBufferStrc * pRecord = D2Common::Units::UnitGetPlayerInfo(tPlayer.pUnit)->pQuestRecord[tPlayer.pGame->bDifficultyLevel];
     REQUIRE(pRecord != nullptr);
     // [op][quest:u16]: ReceiveMarkQuestDone sets QUESTSTATE_BoxGrayed (12) on the quest.
     CHECK(D2Common::QuestRecord::GetQuestState(pRecord, QUEST_DenOfEvil, QUESTSTATE_BoxGrayed) == 0);
@@ -32,7 +32,7 @@ TEST_CASE("d2game player: 0x4D clears the NPC's second welcome bit for a MonStat
     ENGINE_TEST_REQUIRE_DATA();
     TestPlayer tPlayer(4, "MsgWelcome");
     REQUIRE(tPlayer.Ok());
-    D2UnitDataPlayerInteractedNPCStrc * pNpcs = D2Common::Units::UnitGetPlayerInfo(tPlayer.pUnit)->pInteractedNPCs[tPlayer.pGame->nDifficulty];
+    D2UnitDataPlayerInteractedNPCStrc * pNpcs = D2Common::Units::UnitGetPlayerInfo(tPlayer.pUnit)->pInteractedNPCs[tPlayer.pGame->bDifficultyLevel];
     REQUIRE(pNpcs != nullptr);
     namespace Intro = D2Game::PLAYER::PlayerIntro;
     Intro::IntroNPCSetSpokenWithNPCIntro2(pNpcs, d2game_items::kAkara);

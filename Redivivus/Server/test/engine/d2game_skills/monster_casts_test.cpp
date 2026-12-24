@@ -26,7 +26,7 @@ TEST_CASE("skills: the monster random curse lays one of the Necromancer curses")
     // Weaken (72), Life Tap (82), Decrepify (87), Lower Resist (91), each by its auratargetstate.
     std::set<int> tCurses;
     for (int nCurse : {66, 72, 82, 87, 91}) {
-        tCurses.insert(SkillTxt(nCurse)->auratargetstate);
+        tCurses.insert(SkillTxt(nCurse)->wAuraTargetState);
     }
     REQUIRE(tCurses.size() == 5);
     int nLanded = 0;

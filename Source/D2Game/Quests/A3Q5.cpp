@@ -160,7 +160,7 @@ BOOL __fastcall PlayerCheckNearTravincal(::SGAMEDATA * pGame, ::UNIT * pUnit, vo
     bool bSameOrAdjacentRoom;
     ::UNIT* pPlayerUnit_lcl = pUnit;
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
-    D2BitBufferStrc* pQuestBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pQuestBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     ROOM* pPlayerRoom = D2Common::Units::UnitGetRoom(pUnit);
     /* GetQuestState(Blackened Temple=0x15, Completed=0): bail if already finished
                           */ /* GetQuestState(Blackened Temple=0x15, Step0x04=4): bail if already advanced
@@ -208,7 +208,7 @@ BOOL __fastcall PlayerCheckNearTravincal(::SGAMEDATA * pGame, ::UNIT * pUnit, vo
           }
 
           pPlayerData = D2Common::Units::UnitGetPlayerInfo(pPlayerUnit_lcl);
-          pQuestBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+          pQuestBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
           if (_bSameOrAdjacentRoom) {
             /* GetQuestState(Khalim's Will=0x12, Completed=0): if Khalim's Will already
                          done, jump straight to Completed; else only to Step0x04 */ bQuestState = D2Common::QuestRecord::GetQuestState(pQuestBitBuffer, QUEST_KhalimsWill, QUESTSTATE_Completed);
@@ -234,7 +234,7 @@ BOOL __fastcall PlayerCheckNearTravincal(::SGAMEDATA * pGame, ::UNIT * pUnit, vo
 // 1.14d mac: 00231324
 BOOL __fastcall PlayerNotifyCompleted(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheBlackenedTemple, QUESTSTATE_Completed);
     /* GetQuestState(Blackened Temple=0x15, FinishedInPreviousGame=0xf): treat as
                          done if either Completed or finished previously */ /* GetQuestState(Blackened Temple=0x15, JustCompleted=0xd): only notify if a
@@ -263,7 +263,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
     uint32_t nGossipLineIdx;
     ::SGAMEDATA* pGameInner = pQuestArgs->pGame;
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGameInner->nDifficulty];
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGameInner->bDifficultyLevel];
     BOOL bAtStep04 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheBlackenedTemple, QUESTSTATE_Completed);
     BOOL bQuestCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheBlackenedTemple, QUESTSTATE_JustCompleted);
     if (!pQuestArgs->pTarget) {
@@ -360,7 +360,7 @@ void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
 
     ::SGAMEDATA* pGameData = pQuestArgs->pGame;
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGameData->nDifficulty];
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGameData->bDifficultyLevel];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_Completed);
     /* GetQuestState(nQuestIdReal=Blackened Temple, Step0x04=4): bail if already at
                          step 4 */ if (bQuestState == 1) {
@@ -487,7 +487,7 @@ bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
 void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     ::SGAMEDATA* pGame = pQuestArgs->pGame; // steer-ok: the original loads pGame before calling UnitGetPlayerInfo; VC8 leaves the operands of the subscript unsequenced
     D2QuestDataA3Q5Strc* pLamEsenResult = pQuestData->pQuestSpecificData.pA3Q5;
-    D2BitBufferStrc* pBitBuffer = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer)->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pBitBuffer = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer)->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_KhalimsWill, QUESTSTATE_Completed);
     if (bQuestState) {
       pLamEsenResult->bOrbSmashed = true;
@@ -591,7 +591,7 @@ void __fastcall TrackCouncilKill(::SGAMEDATA * pGame, ::UNIT * pKillerUnit) {
 // 1.14d mac: 00231470
 void __fastcall PartyMemberSetCompleted(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheBlackenedTemple, QUESTSTATE_Completed);
     if (bQuestState == 1) {
       return;
@@ -645,7 +645,7 @@ BOOL __fastcall PropagateCompletionToParty(::SGAMEDATA * pGame, ::UNIT * pUnit, 
 // 1.14d mac: 00234748
 BOOL __fastcall PartyMemberSetCannotComplete(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheBlackenedTemple, QUESTSTATE_Completed);
     if (bQuestState != 1) {
       bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheBlackenedTemple, QUESTSTATE_Step0x04);
@@ -660,7 +660,7 @@ BOOL __fastcall PartyMemberSetCannotComplete(::SGAMEDATA * pGame, ::UNIT * pUnit
 
 // 1.14d mac: 002347d9
 BOOL __fastcall PartyMemberPlayCompleteSound(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
-    D2BitBufferStrc* pQuestRecord = D2Common::Units::UnitGetPlayerInfo(pUnit)->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pQuestRecord = D2Common::Units::UnitGetPlayerInfo(pUnit)->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bJustCompleted = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_TheBlackenedTemple, QUESTSTATE_JustCompleted);
     if (bJustCompleted) {
       UNIT::SUnit::InitUpdateEventAttachEventSound(pUnit, 0x40, pUnit);
@@ -695,7 +695,7 @@ BOOL __fastcall PlayerCheckKhalimsWillItems(::SGAMEDATA * pGame, ::UNIT * pUnit,
 
     D2QuestDataA3Q5Strc* pA4Q2QuestData = pFlailItem->pQuestSpecificData.pA3Q5;
     /* GetQuestState(Khalim's Will=0x12, Completed=0): only tally players who still
-                         need to do Khalim's Will */ D2BitBufferStrc* pQuestRecord = D2Common::Units::UnitGetPlayerInfo(pUnit)->pQuestRecord[pGame->nDifficulty];
+                         need to do Khalim's Will */ D2BitBufferStrc* pQuestRecord = D2Common::Units::UnitGetPlayerInfo(pUnit)->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bQuestCompleted = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_KhalimsWill, QUESTSTATE_Completed);
     if (!bQuestCompleted) {
       pPlayerData = ITEMS::Items::Drop::HasQuestItem(pGame, pUnit, 0x20316671);
@@ -720,7 +720,7 @@ BOOL __fastcall PlayerCheckKhalimsWillItems(::SGAMEDATA * pGame, ::UNIT * pUnit,
 // 1.14d mac: 00231550
 void __fastcall PlayerCompleteKhalimsWill(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bIsTrading = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_KhalimsWill, QUESTSTATE_Completed);
     if (bIsTrading == 1) {
       RemoveQuestItemFromPlayer(pGame, pUnit, 0x20796571);
@@ -772,7 +772,7 @@ void __fastcall PlayerCompleteKhalimsWill(::SGAMEDATA * pGame, ::UNIT * pUnit, v
 
 // codegen-chosen: a forced-inline quest-record read for the sites the original expands.
 static D2_FORCEINLINE D2BitBufferStrc * A3Q5_GetQuestRecord(::SGAMEDATA * pGame, ::UNIT * pUnit) {
-    return D2Common::Units::UnitGetPlayerInfo(pUnit)->pQuestRecord[pGame->nDifficulty];
+    return D2Common::Units::UnitGetPlayerInfo(pUnit)->pQuestRecord[pGame->bDifficultyLevel];
 }
 
 // codegen-chosen: no inline expansion in this function, so the last two quest-record reads stay calls as in the original; the first three use the forced-inline read.

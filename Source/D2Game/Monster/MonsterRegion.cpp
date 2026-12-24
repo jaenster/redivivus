@@ -64,7 +64,7 @@ static void __stdcall sPopulateMonsterTypes(D2SeedStrc * pSeed, BOOL bIsNotNorma
       nMaxMons = 0xd;
     }
 
-    int nAvailable = pTxtLevels->nValidMonCount;
+    int nAvailable = pTxtLevels->bMonTot;
     if (bIsNotNormalDifficulty) {
       nAvailable = pTxtLevels->nValinNMonCount;
     }
@@ -79,7 +79,7 @@ static void __stdcall sPopulateMonsterTypes(D2SeedStrc * pSeed, BOOL bIsNotNorma
         aMonIdPool[k] = pTxtLevels->nmon[k];
       }
     } else {
-      for (int k = 0; k < pTxtLevels->nValidMonCount; ++k) {
+      for (int k = 0; k < pTxtLevels->bMonTot; ++k) {
         aMonIdPool[k] = pTxtLevels->mon[k];
       }
     }
@@ -232,7 +232,7 @@ void __fastcall AllocMonsterRegionForGame(::SGAMEDATA * pGame) {
     uint32_t nInitSeed = seedNext;
     D2Common::Seed::InitSeedParam666(&monSeed, nInitSeed);
     pGame->dwMonSeed = nInitSeed;
-    AllocMonsterRegion(pGame->pMemoryPool, pGame->pMonsterRegion, &monSeed, nInitSeed, pGame->nDifficulty, pGame->bExpansion);
+    AllocMonsterRegion(pGame->pMemoryPool, pGame->pMonsterRegion, &monSeed, nInitSeed, pGame->bDifficultyLevel, pGame->fExpansion);
 }
 
 // 1.14d mac: 001e01cf

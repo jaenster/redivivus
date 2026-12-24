@@ -325,7 +325,7 @@ extern void * vftable[13];
 namespace D2Client::UI::Trade {
 extern uint32_t gdwTradeThrottleTimestamp;
 extern bool gbTradeResetFlag;
-extern int32_t g_nTradeWindowState;
+extern eD2ClientTradeState g_nTradeWindowState;
 } // namespace D2Client::UI::Trade
 namespace D2Client::UI::ui {
 extern int ScreenSizeX;

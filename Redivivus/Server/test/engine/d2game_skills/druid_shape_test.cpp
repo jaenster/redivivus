@@ -44,7 +44,7 @@ TEST_CASE("skills: every Druid shape skill strikes from its shape") {
         SetStat(pUnit, STATS_MANA, 5000 << 8);
         Aim(pUnit, nullptr, X(pUnit), Y(pUnit));
         Cast(pUnit, tRow[0], 10);
-        REQUIRE(HasState(pUnit, SkillTxt(tRow[0])->aurastate));
+        REQUIRE(HasState(pUnit, SkillTxt(tRow[0])->wAuraState));
         UNIT * pMonster = SpawnNear(pUnit, kSkeleton, 1, 0);
         REQUIRE(pMonster != nullptr);
         D2Game::UNIT::SUnit::RelocateUnit(Game(), pUnit, D2Common::Units::UnitGetRoom(pMonster), X(pMonster) - 1, Y(pMonster), 1, 0);
@@ -61,11 +61,11 @@ TEST_CASE("skills: every Druid shape skill strikes from its shape") {
         const D2SkillsTxt * pTxt = SkillTxt(nSkill);
         // Rabies poisons its victim under its auratargetstate; Feral Rage and Maul build their
         // aurastate on the Druid.
-        if (pTxt->auratargetstate > 0) {
-            CHECK(HasState(pMonster, pTxt->auratargetstate));
+        if (pTxt->wAuraTargetState > 0) {
+            CHECK(HasState(pMonster, pTxt->wAuraTargetState));
         }
-        if (pTxt->aurastate > 0) {
-            CHECK(HasState(pUnit, pTxt->aurastate));
+        if (pTxt->wAuraState > 0) {
+            CHECK(HasState(pUnit, pTxt->wAuraState));
         }
         // What the hit left (the poison, the burning) plays out.
         d2game_units::Tick(50);

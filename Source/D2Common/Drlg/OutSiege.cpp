@@ -475,7 +475,7 @@ static void sPlaceAct5SiegePresets(DRLG_LEVEL * pDrlgLevel) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x26f);
       exit(-1);
     }
-    if (pDrlgLevel->eLevelId != 0x6f) {
+    if (pDrlgLevel->eLevelId != LEVEL_ID_ACT5_BARRICADE_1) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x270);
       exit(-1);
     }

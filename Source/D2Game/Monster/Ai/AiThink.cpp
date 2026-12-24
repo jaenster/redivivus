@@ -1711,7 +1711,7 @@ D2AiListStrc * __fastcall GetAiFuncFromTable(::UNIT * pUnit, int32_t nFunctionId
 
     BOOL _bCanSwitchAI;
     bool bCanSwitchAI;
-    D2MonStatsTxt* pMonStatsTxt = !pUnit || UnitGetType(pUnit) != UNIT_MONSTER || !pUnit->uTypeData.pUnitDataMonster ? 0 : pUnit->uTypeData.pUnitDataMonster->pMonStatsTxt;
+    D2MonStatsTxt* pMonStatsTxt = !pUnit || UnitGetType(pUnit) != UNIT_MONSTER || !pUnit->uTypeData.ptMonsterInfo ? 0 : pUnit->uTypeData.ptMonsterInfo->pMonStatsTxt;
     if (!nFunctionId) {
       short int wAiIndex = pMonStatsTxt->AI;
       if (wAiIndex >= 0 && (uint16_t)wAiIndex < 148) {

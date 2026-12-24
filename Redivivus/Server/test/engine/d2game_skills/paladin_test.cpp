@@ -32,7 +32,7 @@ TEST_CASE("skills: Conversion turns a monster for 400 frames") {
     UNIT * pMonster = SpawnNear(pUnit, kSkeleton, 1, 0);
     REQUIRE(pMonster != nullptr);
     D2Game::UNIT::SUnit::RelocateUnit(Game(), pUnit, D2Common::Units::UnitGetRoom(pMonster), X(pMonster) - 1, Y(pMonster), 1, 0);
-    const int nState = SkillTxt(kConversion)->auratargetstate;
+    const int nState = SkillTxt(kConversion)->wAuraTargetState;
     REQUIRE(nState > 0);
     // skills.txt Conversion: a melee hit converting at calc1 (dm34: Param3 0 rising to Param4 50 %),
     // for auralencalc ln12 = Param1 400 + (level - 1) * Param2 0 frames.
@@ -73,7 +73,7 @@ TEST_CASE("skills: Redemption turns corpses in reach into life and mana") {
     SetStat(pUnit, STATS_MANA, 0);
     Aim(pUnit, nullptr, X(pUnit), Y(pUnit));
     Cast(pUnit, kRedemption, 20);
-    REQUIRE(HasState(pUnit, SkillTxt(kRedemption)->aurastate));
+    REQUIRE(HasState(pUnit, SkillTxt(kRedemption)->wAuraState));
     // The aura pulses every perdelay (50) frames; each redeemed corpse (chance calc1, dm34 from 10
     // to 100 %) gives calc2 = calc3 = ln56 = 25 + 19 * 5 = 120 life and mana, and takes UNIT_STATE_REDEEMED.
     d2game_units::Tick(400);

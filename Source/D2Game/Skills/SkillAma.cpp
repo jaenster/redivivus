@@ -384,13 +384,13 @@ BOOL __fastcall SrvDoFuncInnerSightSlowMissiles(::SGAMEDATA * pGame, ::UNIT * pU
     D2SkillsTxt* pSkillsTxt;
     D2SkillAuraTargetArgStrc sAuraArgs;
     pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
-    if (pSkillsTxt && pSkillsTxt->auratargetstate >= 0 && (int)pSkillsTxt->auratargetstate < D2Common::ITEMS::Items::sgptDataTable->nStates && pSkillsTxt->aurastat[0] >= 0 && (int)pSkillsTxt->aurastat[0] < D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
+    if (pSkillsTxt && pSkillsTxt->wAuraTargetState >= 0 && (int)pSkillsTxt->wAuraTargetState < D2Common::ITEMS::Items::sgptDataTable->nStates && pSkillsTxt->wAuraStat[0] >= 0 && (int)pSkillsTxt->wAuraStat[0] < D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
       int32_t nAuraRange;
       sAuraArgs.eSkill = eSkill;
       sAuraArgs.nSkillLvl = nSkillLvl;
       sAuraArgs.nDuration = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->auralencalc, eSkill, nSkillLvl);
-      sAuraArgs.eAuraTargetState = (eD2States)pSkillsTxt->auratargetstate;
-      sAuraArgs.nAuraStat = (int32_t)pSkillsTxt->aurastat[0];
+      sAuraArgs.eAuraTargetState = (eD2States)pSkillsTxt->wAuraTargetState;
+      sAuraArgs.nAuraStat = (int32_t)pSkillsTxt->wAuraStat[0];
       sAuraArgs.nAuraStatValue = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->aurastatcalc[0], eSkill, nSkillLvl);
       nAuraRange = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->aurarangecalc, eSkill, nSkillLvl);
       SkillsServer::ApplyAreaEffect(pGame, pUnit, 0, 0, nAuraRange, pSkillsTxt->aurafilter, AuraCallbackInnerSightSlowMissiles, &sAuraArgs, 1, ".\\SKILLS\\SkillAma.cpp", 0x20f);
@@ -901,7 +901,7 @@ BOOL __fastcall SrvDoFuncSummonDecoy(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Ski
       return 0;
     }
 
-    uint8_t byPetType = pSkillTxt->pettype;
+    uint8_t byPetType = pSkillTxt->bPetType;
     if (byPetType >= D2Common::ITEMS::Items::sgptDataTable->nPetTypes) {
       byPetType = 0;
     }
@@ -959,7 +959,7 @@ BOOL __fastcall SrvDoFuncSummonValkyrie(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2
       return 0;
     }
 
-    uint8_t byPetType = pSkillTxt->pettype;
+    uint8_t byPetType = pSkillTxt->bPetType;
     if (byPetType >= D2Common::ITEMS::Items::sgptDataTable->nPetTypes) {
       byPetType = 0;
     }

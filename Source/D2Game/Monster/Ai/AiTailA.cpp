@@ -451,8 +451,8 @@ uint32_t __fastcall GetResurrectMode(::UNIT * pUnit, int32_t bUseResurrectConfig
           if (wResurrectSkill > 0 && (int)wResurrectSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills) {
             D2Common::Units::SetCurrentSkill(pUnit, D2Common::Skills::GetSkillByEnum(pUnit, (eD2Skills)wResurrectSkill));
           }
-          if ((uint8_t)pMonStatsEx->byResurrectMode < 0x10) {
-            return (uint8_t)pMonStatsEx->byResurrectMode;
+          if ((uint8_t)pMonStatsEx->bResurrectMode < 0x10) {
+            return (uint8_t)pMonStatsEx->bResurrectMode;
           }
         }
       }

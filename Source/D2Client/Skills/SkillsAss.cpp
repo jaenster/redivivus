@@ -131,14 +131,14 @@ int32_t __fastcall GetCltMissileByAuraLevel(::UNIT * pUnit, int32_t nSkillId) {
       return (int)pSkillTxt->cltmissile[1];
     }
 
-    short int sAuraState = pSkillTxt->aurastate;
-    if (!(sAuraState >= 0 && (int)sAuraState < D2Common::ITEMS::Items::sgptDataTable->nStates && pSkillTxt->aurastat[0] >= 0 && (int)pSkillTxt->aurastat[0] < D2Common::ITEMS::Items::sgptDataTable->nNumStats)) {
+    short int sAuraState = pSkillTxt->wAuraState;
+    if (!(sAuraState >= 0 && (int)sAuraState < D2Common::ITEMS::Items::sgptDataTable->nStates && pSkillTxt->wAuraStat[0] >= 0 && (int)pSkillTxt->wAuraStat[0] < D2Common::ITEMS::Items::sgptDataTable->nNumStats)) {
       return (int)pSkillTxt->cltmissile[1];
     }
 
     D2StatListExStrc* pStatListEx = D2Common::Stats::StatsEx::GetStatsByState(pUnit, (int)sAuraState);
     if (pStatListEx) {
-      int nAuraStatVal = D2Common::Stats::StatsEx::GetBaseStatValue(pStatListEx, (int)pSkillTxt->aurastat[0], 0);
+      int nAuraStatVal = D2Common::Stats::StatsEx::GetBaseStatValue(pStatListEx, (int)pSkillTxt->wAuraStat[0], 0);
       return (int)pSkillTxt->cltmissile[min(max(nAuraStatVal, 1), 3)]; // steer-ok: windef.h min/max macros
     }
 
@@ -156,14 +156,14 @@ uint32_t __fastcall GetPrgCalcByAuraLevel(::UNIT * pUnit, eD2Skills eSkill, int3
       return D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->prgcalc[0], eSkill, nSkillLvl);
     }
 
-    short int sAuraState = pSkillTxt->aurastate;
+    short int sAuraState = pSkillTxt->wAuraState;
     if (sAuraState < 0 || (int)sAuraState >= D2Common::ITEMS::Items::sgptDataTable->nStates) {
       return D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->prgcalc[0], eSkill, nSkillLvl);
     }
-    if (pSkillTxt->aurastat[0] >= 0 && (int)pSkillTxt->aurastat[0] < D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
+    if (pSkillTxt->wAuraStat[0] >= 0 && (int)pSkillTxt->wAuraStat[0] < D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
       D2StatListExStrc* pStatListEx = D2Common::Stats::StatsEx::GetStatsByState(pUnit, (int)sAuraState);
       if (pStatListEx) {
-        int nAuraStat = D2Common::Stats::StatsEx::GetBaseStatValue(pStatListEx, (int)pSkillTxt->aurastat[0], 0);
+        int nAuraStat = D2Common::Stats::StatsEx::GetBaseStatValue(pStatListEx, (int)pSkillTxt->wAuraStat[0], 0);
         return D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->prgcalc[min(max(nAuraStat, 1), 3) - 1], eSkill, nSkillLvl); // steer-ok: windef.h min/max macros
       }
     }
@@ -202,7 +202,7 @@ BOOL __fastcall CltStFuncCheckAuraStateInactive(::UNIT * pUnit, eD2Skills eSkill
     D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (pSkillsTxt) {
       BOOL eState;
-      sAuraState = pSkillsTxt->aurastate;
+      sAuraState = pSkillsTxt->wAuraState;
       if (sAuraState >= 0 && (int)sAuraState < D2Common::ITEMS::Items::sgptDataTable->nStates) {
         eState = D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, (int)sAuraState);
         return (uint32_t)!eState;

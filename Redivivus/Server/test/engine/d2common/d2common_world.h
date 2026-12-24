@@ -108,7 +108,7 @@ inline bool D2cCellFree(int nX, int nY) {
     if (!p) {
         return false;
     }
-    eCollisionFlags * pMap = p->pCollisionGrid->pMapStart;
+    eCollisionFlags * pMap = p->pCollisionGrid->pwMap;
     const int n = pMap[(nY - p->tCoords.nBackCornerGameY) * p->tCoords.nSizeGameX + (nX - p->tCoords.nBackCornerGameX)];
     return (n & ~kD2cIgnoredBits & 0xffff) == 0;
 }

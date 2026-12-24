@@ -27,8 +27,8 @@ D2QuestDataStrc * Blade(TestPlayer & tPlayer) {
 struct DifficultyScope {
     ::SGAMEDATA * pGame;
     uint8_t nWas;
-    DifficultyScope(::SGAMEDATA * p, uint8_t n) : pGame(p), nWas((uint8_t)p->nDifficulty) { pGame->nDifficulty = n; }
-    ~DifficultyScope() { pGame->nDifficulty = nWas; }
+    DifficultyScope(::SGAMEDATA * p, uint8_t n) : pGame(p), nWas((uint8_t)p->bDifficultyLevel) { pGame->bDifficultyLevel = n; }
+    ~DifficultyScope() { pGame->bDifficultyLevel = nWas; }
 };
 
 }  // namespace

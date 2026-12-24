@@ -429,8 +429,8 @@ static inline int GetMonBaseIdInline(int nMonsterId) {
 }
 
 static inline uint8_t GetComponent10Inline(::UNIT * pUnit) {
-    if (UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster) {
-      return pUnit->uTypeData.pUnitDataMonster->Components[10];
+    if (UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.ptMonsterInfo) {
+      return pUnit->uTypeData.ptMonsterInfo->Components[10];
     }
 
     return 0;
@@ -438,7 +438,7 @@ static inline uint8_t GetComponent10Inline(::UNIT * pUnit) {
 
 static inline D2UnitDataMonsterStrc * GetMonsterDataInline(::UNIT * pUnit) {
     if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER) {
-      return pUnit->uTypeData.pUnitDataMonster;
+      return pUnit->uTypeData.ptMonsterInfo;
     }
 
     return nullptr;
@@ -590,8 +590,8 @@ using ::D2Common::Units::GetXPosFromDynamicPathUnitInline;
 using ::D2Common::Units::GetYPosFromDynamicPathUnitInline;
 
 static inline D2AiGeneralStrc * GetAiGeneralInline(::UNIT * pUnit) {
-    if (UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster) {
-      return pUnit->uTypeData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
+    if (UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.ptMonsterInfo) {
+      return pUnit->uTypeData.ptMonsterInfo->pAiGeneralOrClientFlags.pAiGeneral;
     }
 
     return nullptr;

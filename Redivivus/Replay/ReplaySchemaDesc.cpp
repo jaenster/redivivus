@@ -37,6 +37,18 @@ const struct {
     const char * szOld;
     const char * szNew;
 } kRenamedFields[] = {
+    {"D2InventoryStrc", "nSignatureMagic", "dwDebugMagicTag"},
+    {"D2ItemInventoryNodeStrc", "pInventory", "hContainer"},
+    {"D2DynamicPathStrc", "dwPathPoints", "nPathLength"},
+    {"D2RoomCollisionGridStrc", "pMapStart", "pwMap"},
+    {"UNIT", "pAnimSeq", "hAnimSequence"},
+    {"D2UnitDataUnion", "pUnitDataMonster", "ptMonsterInfo"},
+    {"D2UnitDataUnion", "pUnitDataMissile", "hMissileData"},
+    {"SCLIENT", "pGame", "ptGame"},
+    {"SCLIENT", "nCharacterStatus", "wPlayerFlags"},
+    {"SGAMEDATA", "nDifficulty", "bDifficultyLevel"},
+    {"SGAMEDATA", "bExpansion", "fExpansion"},
+    {"SGAMEDATA", "pTimerQueue", "hEvents"},
     {"D2QuestDataStrc", "nQuestIdReal", "eFilter"},
     {"D2UnitNodeStrc", "pUnit", "hUnit"},
     {"D2DrlgTileDataStrc", "nTileType", "eTileType"},

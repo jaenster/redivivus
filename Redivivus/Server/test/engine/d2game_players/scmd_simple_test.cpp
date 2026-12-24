@@ -451,8 +451,8 @@ TEST_CASE("d2game scmd: 0x26 chat is the header, the name and the message, each 
 TEST_CASE("d2game scmd: 0x59 new player unit carries guid, class, name and position") {
     ENGINE_TEST_REQUIRE_DATA();  // looks the guid up in the client's game
     Capture c;
-    c.sClient.pGame = EngineTest::SharedGame();
-    REQUIRE(c.sClient.pGame != nullptr);
+    c.sClient.ptGame = EngineTest::SharedGame();
+    REQUIRE(c.sClient.ptGame != nullptr);
     // 0x59 NEWPLAYERUNIT, 26: guid @1, class @5, name[16] @6, x @22, y @24 (SCmdNewPlayerUnit 0045e4c0).
     char szName[16] = "Somebody";
     SCmd::SendAssignPlayer(&c.sClient, 0x7ffffff0, 3, szName, 5100, 5200);

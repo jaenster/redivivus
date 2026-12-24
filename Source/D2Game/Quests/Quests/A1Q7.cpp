@@ -36,7 +36,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
       D2UnitDataPlayerStrc* pPlayerData;
       pGame = pQuestArgs->pGame;
       pPlayerData = D2Common::Units::UnitGetPlayerInfo(pQuestArgs->pPlayer);
-      pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+      pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
       /* GetQuestState(player, Q1 DenOfEvil, QUESTSTATE_Completed=0): is Q1 fully done
                          for self player? */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_DenOfEvil, QUESTSTATE_Completed);
       if (!bQuestState) {
@@ -90,7 +90,7 @@ bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassI
         /* If yes ? */ if (!nQ1RecordState) {
           pGame = pQuestData->pGame;
           pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
-          pPlayerBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+          pPlayerBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
           /* GetQuestState(player, Q1 DenOfEvil, QUESTSTATE_Completed=0): Q1 fully done
                          for self player? */ bQuestState = D2Common::QuestRecord::GetQuestState(pPlayerBitBuffer, QUEST_DenOfEvil, QUESTSTATE_Completed);
           /* If NPC quest 1 state is different of just completed, completed, reward

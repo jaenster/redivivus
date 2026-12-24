@@ -712,7 +712,7 @@ static int32_t __stdcall sPlrModesCleanupInvalidCorpses(::SGAMEDATA * pGame, ::U
       D2Common::ITEMS::Items::SetItemDataPage(pItem, INVPAGE_INVENTORY);
       ::UNIT* pCorpseItem = ITEMS::Items::Drop::DuplicateFromSerializedData(pGame, pItem, pPlayer, 1);
       if (nBodyLoc == -1) {
-        int nInventoryRecord = D2Common::Units::GetInventoryRecordId(pDeadBody, 0, pGame->bExpansion);
+        int nInventoryRecord = D2Common::Units::GetInventoryRecordId(pDeadBody, 0, pGame->fExpansion);
         if (D2Common::INVENTORY::Inventory::AutoPlaceItemInGrid(pCorpseInventory, pCorpseItem, nInventoryRecord, 0, 0, ".\\PLAYER\\PlrModes.cpp", 0x349)
             && D2Common::INVENTORY::Inventory::PutItemInInventory(pCorpseInventory, pCorpseItem, 1)) {
           if (pCorpseItem) {

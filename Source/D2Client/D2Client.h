@@ -645,7 +645,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) SCLIENT {
     /* 0x004 */ int ConnectionState; // 0=init,3=loading,4=inGame,5=actChange
     /* 0x008 */ uint8_t nClass; // Player class ID
     /* 0x009 */ uint8_t nPad09;
-    /* 0x00A */ uint16_t nCharacterStatus; // Hardcore/expansion/ladder flags
+    /* 0x00A */ uint16_t wPlayerFlags; // Hardcore/expansion/ladder flags
     /* 0x00C */ uint8_t nCharTemplate; // Arena template class
     /* 0x00D */ char szCharName[16];
     /* 0x01D */ char szAccName[64];
@@ -672,7 +672,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) SCLIENT {
     /* 0x19C */ int dwAttachedUnitGUID;
     /* 0x1A0 */ int unk0x1A0;
     /* 0x1A4 */ int unk0x1A4;
-    /* 0x1A8 */ struct SGAMEDATA * pGame;
+    /* 0x1A8 */ struct SGAMEDATA * ptGame;
     /* 0x1AC */ uint8_t bAct; // every access is a byte (GetAct, SetAct, WarpToAct, SrvJoinGame)
     /* 0x1AD */ uint8_t unk0x1AD; // read/written only by GetUnk0x1AD/SetUnk0x1AD
     /* 0x1AE */ uint8_t nPad1AE[2];
@@ -2195,7 +2195,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2LightMapStrc {
     /* 0x09 */ uint8_t field_0x9;
     /* 0x0A */ uint8_t field_0xa;
     /* 0x0B */ uint8_t field_0xb;
-    /* 0x0C */ int nLightType;
+    /* 0x0C */ int nType;
     /* 0x10 */ int nGridX; // Unit X position in light cell coords: (GetPrecisionX >> 0xD) + 4
     /* 0x14 */ int nGridY; // Unit Y position in light cell coords: (GetPrecisionY >> 0xD) + 4
     /* 0x18 */ int nRadiusX;
@@ -2416,7 +2416,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2MonStats2Txt {
     /* 0x108 */ uint8_t byInfernoLen; // InfernoLen - number of inferno (channeled) sub-anims (struct+0x108)
     /* 0x109 */ uint8_t byInfernoAnim; // InfernoAnim - inferno animation rate (struct+0x109)
     /* 0x10A */ uint8_t byInfernoRollback; // InfernoRollback - inferno rollback frame (struct+0x10a)
-    /* 0x10B */ char byResurrectMode; // ResurrectMode - mode code resurrected monster plays in (FIELDTYPE_CODE_CHAR via pTxtMonModeLink, struct+0x10b)
+    /* 0x10B */ char bResurrectMode; // ResurrectMode - mode code resurrected monster plays in (FIELDTYPE_CODE_CHAR via pTxtMonModeLink, struct+0x10b)
     /* 0x10C */ uint16_t wResurrectSkill; // ResurrectSkill — skill used when resurrecting
     /* 0x10E */ short nHtTop; // htTop — hit-test box top
     /* 0x110 */ short nHtLeft; // htLeft — hit-test box left
@@ -3750,7 +3750,7 @@ fnAppModeRun * (__fastcall AppModeClientInit)(HMODULE hModule);
 void __stdcall AppModeClientShutdown();
 } // namespace D2Client::ClientModeInGame
 namespace D2Client::Draw::LightMap {
-// Client-side light-map activation callback. Iterates the gpLightMap linked list looking for dynamic (nLightType==2) entries. For each, resolves the owning unit (client- or server-side lookup via bUnknown flag) and checks whether the light radius edge (±nRadiusX>>3 cells in X and Y) touches pRoom via DungeonFindRoomGame. If the light bleeds into pRoom, marks fStaticValid=0 so the renderer will rebuild the pixel map for that room on the next frame.
+// Client-side light-map activation callback. Iterates the gpLightMap linked list looking for dynamic (nType==2) entries. For each, resolves the owning unit (client- or server-side lookup via bUnknown flag) and checks whether the light radius edge (±nRadiusX>>3 cells in X and Y) touches pRoom via DungeonFindRoomGame. If the light bleeds into pRoom, marks fStaticValid=0 so the renderer will rebuild the pixel map for that room on the next frame.
 void __fastcall ActCallbackFunc(struct ROOM * pRoom);
 } // namespace D2Client::Draw::LightMap
 namespace D2Client::Engine {

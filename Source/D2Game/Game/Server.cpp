@@ -1336,7 +1336,7 @@ static void sUpdateClients(::SGAMEDATA * pGame) {
                 pPlayer = Clients::ClientGetControlUnit(pClient, 0);
                 if (pPlayer && pEventCallbackTable->fpEnterGame) {
                   int nClassId = UnitGetClass(pPlayer);
-                  pEventCallbackTable->fpEnterGame(pGame->nServerToken, pClient->szCharName, nClassId, D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, STATS_LEVEL, 0), pClient->nCharacterStatus);
+                  pEventCallbackTable->fpEnterGame(pGame->nServerToken, pClient->szCharName, nClassId, D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayer, STATS_LEVEL, 0), pClient->wPlayerFlags);
                 }
               }
 
@@ -1892,7 +1892,7 @@ static void __stdcall SendSendSaveFile(::SGAMEDATA * pGame, SCLIENT * pClient) {
       nSendSize = 0xff;
     }
 
-    char* pBytes = (char*)D2_ALLOC_POOL_AT(pClient->pGame->pMemoryPool, 0x107, ".\\GAME\\Game.cpp", 0x904);
+    char* pBytes = (char*)D2_ALLOC_POOL_AT(pClient->ptGame->pMemoryPool, 0x107, ".\\GAME\\Game.cpp", 0x904);
     *pBytes = -0x4d;
     pBytes[1] = (char)nSendSize;
     pBytes[2] = !pClient->nFileSize;
@@ -1920,7 +1920,7 @@ static void __stdcall SendSendSaveFile(::SGAMEDATA * pGame, SCLIENT * pClient) {
       pClient->dwPacketsInList++;
     }
 
-    D2_FREE_POOL_AT(pClient->pGame->pMemoryPool, pBytes, ".\\GAME\\Game.cpp", 0x92a);
+    D2_FREE_POOL_AT(pClient->ptGame->pMemoryPool, pBytes, ".\\GAME\\Game.cpp", 0x92a);
     if (pClient->dwPacketsInList < 3) {
       return;
     }
@@ -2050,7 +2050,7 @@ void __fastcall QServerDestroyGameByToken(uint32_t nToken) {
         exit(-1);
       }
 
-      pEventCallbackTable->fpCloseGame(pGame->nServerToken, pGame->bExpansion ? 0x44325850 : 0x44324456, pGame->anUnitGuidCounters[0], pGame->dwGameFrame / 0x19);
+      pEventCallbackTable->fpCloseGame(pGame->nServerToken, pGame->fExpansion ? 0x44325850 : 0x44324456, pGame->anUnitGuidCounters[0], pGame->dwGameFrame / 0x19);
     }
     if (!pGame->_ptLock) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x108d);
@@ -2165,7 +2165,7 @@ int32_t __stdcall QServerCountExpansionGames() {
       if (nToken && nToken != RESERVED_SLOT) {
         pGame = QServerFindAndLockGame(nToken);
         if (pGame) {
-          if (pGame->bExpansion) {
+          if (pGame->fExpansion) {
             nCount++;
           }
           UnlockInline(pGame);
@@ -3294,12 +3294,12 @@ uint32_t __stdcall CreateBattleNetGame(char * szGameName, char * szGamePassword,
     pGame->nReserved = bReserved;
     pGame->nLadder = bLadder;
     if (flags & ARENAFLAG_Expansion) {
-      pGame->bExpansion = 1;
+      pGame->fExpansion = 1;
     } else {
-      pGame->bExpansion = 0;
+      pGame->fExpansion = 0;
     }
 
-    pGame->wItemFormat = pGame->bExpansion ? 0x65 : 0x2;
+    pGame->wItemFormat = pGame->fExpansion ? 0x65 : 0x2;
     pGame->eGameType = flags >> 0x15 & GAMETYPE_SINGLEPLAYER_UNCAPPED;
     pGame->anUnitGuidCounters[0] = 0;
     pGame->anUnitGuidCounters[1] = 0;
@@ -3315,7 +3315,7 @@ uint32_t __stdcall CreateBattleNetGame(char * szGameName, char * szGamePassword,
     pGame->nUberQuestObjectIndex = 0;
     pGame->bUberBaal = 0;
     pGame->bUberDiablo = 0;
-    pGame->nDifficulty = (uint8_t)(flags >> 0xc) & 7;
+    pGame->bDifficultyLevel = (uint8_t)(flags >> 0xc) & 7;
     Server::RollSeed(pGame);
     Event::AllocTimerQueue(pGame);
     Arena::AllocArenaControl(pGame, 0, flags, '\0');
@@ -3377,15 +3377,15 @@ void __fastcall CreateSingleplayerGame(int32_t nClientId, char * szGameName, eD2
     pGame->anUnitGuidCounters[3] = 0;
     pGame->anUnitGuidCounters[4] = 0;
     pGame->anUnitGuidCounters[5] = 0;
-    pGame->nDifficulty = nDifficulty;
+    pGame->bDifficultyLevel = nDifficulty;
     pGame->nTemplateLevel = nTemplate;
     if (eArenaFlags & ARENAFLAG_Expansion) {
-      pGame->bExpansion = 1;
+      pGame->fExpansion = 1;
     } else {
-      pGame->bExpansion = 0;
+      pGame->fExpansion = 0;
     }
 
-    pGame->wItemFormat = pGame->bExpansion ? 0x65 : 0x2;
+    pGame->wItemFormat = pGame->fExpansion ? 0x65 : 0x2;
     pGame->eGameType = (eArenaFlags & ARENAFLAG_Ladder) != 0;
     Server::RollSeed(pGame);
     Event::AllocTimerQueue(pGame);

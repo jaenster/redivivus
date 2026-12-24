@@ -36,7 +36,7 @@ struct D2InventoryGridInfoStrc {
 #ifndef D2_DEFINED_D2InventoryStrc
 #define D2_DEFINED_D2InventoryStrc
 struct D2InventoryStrc {
-    /* 0x00 */ int nSignatureMagic; // Always 0x01020304
+    /* 0x00 */ int dwDebugMagicTag; // Always 0x01020304
     /* 0x04 */ struct D2PoolManagerStrc * pMemory;
     /* 0x08 */ struct UNIT * pOwner;
     /* 0x0C */ struct UNIT * pFirstItem;

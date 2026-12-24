@@ -86,7 +86,7 @@ using EngineTest::HostPath;
 // has dropped: set before every case, so no case depends on the ones before it.
 void ResetGameRolls(uint32_t nSeed, uint8_t nDifficulty) {
     ::SGAMEDATA * pGame = gEngine.pGame;
-    pGame->nDifficulty = nDifficulty;
+    pGame->bDifficultyLevel = nDifficulty;
     D2Common::Seed::InitSeedParam666(&pGame->pGameSeed, (int32_t)nSeed);
     memset(pGame->fUniqueSpawn, 0, sizeof(pGame->fUniqueSpawn));
 }
@@ -98,7 +98,7 @@ void KeepFloor() {
     gEngine.aFloor.clear();
     for (ROOM * p = gEngine.pRoom->pDrlgAct->pRoom; p; p = p->pDrlgRoomNext) {
         if (D2RoomCollisionGridStrc * g = p->pCollisionGrid) {
-            const eCollisionFlags * a = g->pMapStart;
+            const eCollisionFlags * a = g->pwMap;
             gEngine.aFloor.push_back(FloorGrid{p, g, std::vector<eCollisionFlags>(a, a + (size_t)g->tCoords.nSizeGameX * g->tCoords.nSizeGameY)});
         }
     }
@@ -107,7 +107,7 @@ void KeepFloor() {
 void RestoreFloor() {
     for (const FloorGrid & t : gEngine.aFloor) {
         REQUIRE(t.pRoom->pCollisionGrid == t.pGrid);
-        memcpy(t.pGrid->pMapStart, t.aCells.data(), t.aCells.size() * sizeof(eCollisionFlags));
+        memcpy(t.pGrid->pwMap, t.aCells.data(), t.aCells.size() * sizeof(eCollisionFlags));
     }
 }
 

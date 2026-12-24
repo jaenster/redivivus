@@ -43,7 +43,7 @@ int DrainRow(bool bFull) {
 UNIT * SummonGolem(UNIT * pNec, int nLevel) {
     Aim(pNec, nullptr, X(pNec) + 2, Y(pNec) + 2);
     const CastReport r = Cast(pNec, kBloodGolem, nLevel);
-    const int nGolem = SkillTxt(kBloodGolem)->summon;
+    const int nGolem = SkillTxt(kBloodGolem)->wSummon;
     for (const auto & k : r.aMonsters) {
         if (k.first == nGolem) {
             return D2Game::UNIT::SUnit::FindUnitFromTable(Game(), UNIT_MONSTER, k.second);

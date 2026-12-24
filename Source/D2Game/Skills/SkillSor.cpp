@@ -375,7 +375,7 @@ BOOL __fastcall SrvDoFuncArmor(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eS
     D2StatListExStrc* pStatsEx;
     int iAuraEvent;
     /* Set State (Armor buff), set Auratarget event, event, event func */ D2SkillsTxt* pSkillTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
-    if (!(pSkillTxt && pSkillTxt->aurastate >= 0 && (int)pSkillTxt->aurastate < D2Common::ITEMS::Items::sgptDataTable->nStates)) {
+    if (!(pSkillTxt && pSkillTxt->wAuraState >= 0 && (int)pSkillTxt->wAuraState < D2Common::ITEMS::Items::sgptDataTable->nStates)) {
       return 0;
     }
     if (pUnit) {
@@ -383,7 +383,7 @@ BOOL __fastcall SrvDoFuncArmor(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eS
     }
 
     ::SGAMEDATA* pGameCtx = pGame;
-    SkillsServer::D2UpdateState(pUnit, (int)pSkillTxt->aurastate, 1);
+    SkillsServer::D2UpdateState(pUnit, (int)pSkillTxt->wAuraState, 1);
     D2StateExArgStrc sStateArgs;
     memset(&sStateArgs, 0, sizeof(sStateArgs));
     sStateArgs.pUnit = pUnit;
@@ -392,7 +392,7 @@ BOOL __fastcall SrvDoFuncArmor(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eS
     sStateArgs.nSkillLvl = nSkillLvl;
     sStateArgs.nDurationInFrames = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->auralencalc, eSkill, nSkillLvl);
     sStateArgs.eStat = ~STATS_STRENGTH;
-    sStateArgs.eAuraState = (eD2States)pSkillTxt->aurastate;
+    sStateArgs.eAuraState = (eD2States)pSkillTxt->wAuraState;
     sStateArgs.pFunction = SetFrozenArmorState;
     D2StatListExStrc* pStatsExTmp = SkillsServer::SetStateWithExpiryTime(&sStateArgs);
     if (pStatsExTmp) {
@@ -403,7 +403,7 @@ BOOL __fastcall SrvDoFuncArmor(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eS
       D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsExTmp, STATS_MODIFIERLIST_SKILL, eSkill, 0);
       D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsExTmp, STATS_MODIFIERLIST_LEVEL, nSkillLvl, 0);
       if (pSkillTxt->auraevent[0] >= 0) {
-        UNIT::SUnitEvent::RemoveEventsByQueueAndOwner(pGameCtx, pUnit, 1, (int)pSkillTxt->aurastate);
+        UNIT::SUnitEvent::RemoveEventsByQueueAndOwner(pGameCtx, pUnit, 1, (int)pSkillTxt->wAuraState);
         iAuraEvent = 0;
         psAuraEvent = pSkillTxt->auraevent;
         do {
@@ -412,14 +412,14 @@ BOOL __fastcall SrvDoFuncArmor(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eS
             break;
           }
 
-          SkillsServer::D2SetAuraEvent(pGameCtx, pUnit, (int)*psAuraEvent, eSkill, nSkillLvl, (int)psAuraEvent[3], 1, (int)pSkillTxt->aurastate);
+          SkillsServer::D2SetAuraEvent(pGameCtx, pUnit, (int)*psAuraEvent, eSkill, nSkillLvl, (int)psAuraEvent[3], 1, (int)pSkillTxt->wAuraState);
           iAuraEvent++;
           psAuraEvent++;
           pStatsExTmp = pStatsEx;
         } while (iAuraEvent < 3);
       }
 
-      D2Common::DATATBLS::ItemStats::D2StatesTogglegfx(pUnit, (int)pSkillTxt->aurastate, 1);
+      D2Common::DATATBLS::ItemStats::D2StatesTogglegfx(pUnit, (int)pSkillTxt->wAuraState, 1);
       return (BOOL)(uintptr_t)pStatsExTmp;
     }
 
@@ -508,7 +508,7 @@ BOOL __fastcall SrvDoFuncStatic(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills e
       return 0;
     }
 
-    D2DifficultyLevelsTxt* pDiffLvlTxt = D2Common::DATATBLS::DataTbls::GetDifficultyLevels((uint32_t)pGame->nDifficulty);
+    D2DifficultyLevelsTxt* pDiffLvlTxt = D2Common::DATATBLS::DataTbls::GetDifficultyLevels((uint32_t)pGame->bDifficultyLevel);
     if (!pDiffLvlTxt) {
       return 0;
     }
@@ -516,7 +516,7 @@ BOOL __fastcall SrvDoFuncStatic(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills e
     sStaticArgs.nCalc1 = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[1], eSkill, nSkillLvl);
     sStaticArgs.nDrainPct = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[0], eSkill, nSkillLvl);
     sStaticArgs.nStaticMin = 0;
-    if (pGame->bExpansion) {
+    if (pGame->fExpansion) {
       sStaticArgs.nStaticMin = pDiffLvlTxt->StaticFieldMin;
     }
 
@@ -633,7 +633,7 @@ BOOL __fastcall SrvDoFuncBlazeEnergyShield(::SGAMEDATA * pGame, ::UNIT * pUnit, 
     if (!pSkillTxt) {
       return 0;
     }
-    if (!(pSkillTxt->aurastat[0] >= -1 && (int)pSkillTxt->aurastat[0] < D2Common::ITEMS::Items::sgptDataTable->nNumStats && pSkillTxt->aurastate >= 0 && (int)pSkillTxt->aurastate < D2Common::ITEMS::Items::sgptDataTable->nStates)) {
+    if (!(pSkillTxt->wAuraStat[0] >= -1 && (int)pSkillTxt->wAuraStat[0] < D2Common::ITEMS::Items::sgptDataTable->nNumStats && pSkillTxt->wAuraState >= 0 && (int)pSkillTxt->wAuraState < D2Common::ITEMS::Items::sgptDataTable->nStates)) {
       return 0;
     }
 
@@ -647,7 +647,7 @@ BOOL __fastcall SrvDoFuncBlazeEnergyShield(::SGAMEDATA * pGame, ::UNIT * pUnit, 
     sStateArgs.nDurationInFrames = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->auralencalc, eSkill, nSkillLvl);
     sStateArgs.eStat = ~STATS_STRENGTH;
     sStateArgs.nSkillCalc = 0;
-    sStateArgs.eAuraState = (eD2States)pSkillTxt->aurastate;
+    sStateArgs.eAuraState = (eD2States)pSkillTxt->wAuraState;
     D2StatListExStrc* pStatsEx = SkillsServer::SetStateWithExpiryTime(&sStateArgs);
     if (!pStatsEx) {
       return 0;
@@ -661,14 +661,14 @@ BOOL __fastcall SrvDoFuncBlazeEnergyShield(::SGAMEDATA * pGame, ::UNIT * pUnit, 
       return 1;
     }
 
-    UNIT::SUnitEvent::RemoveEventsByQueueAndOwner(pGameSaved, pUnit, 1, (int)pSkillTxt->aurastate);
+    UNIT::SUnitEvent::RemoveEventsByQueueAndOwner(pGameSaved, pUnit, 1, (int)pSkillTxt->wAuraState);
     int nAuraEventIdx = 0;
     do {
       if (*psAuraEvent < 0) {
         return 1;
       }
 
-      SkillsServer::D2SetAuraEvent(pGameSaved, pUnit, (int)*psAuraEvent, eSkill, nSkillLvl, (int)psAuraEvent[3], 1, (int)pSkillTxt->aurastate);
+      SkillsServer::D2SetAuraEvent(pGameSaved, pUnit, (int)*psAuraEvent, eSkill, nSkillLvl, (int)psAuraEvent[3], 1, (int)pSkillTxt->wAuraState);
       nAuraEventIdx++;
       psAuraEvent++;
     } while (nAuraEventIdx < 3);
@@ -807,16 +807,16 @@ BOOL __fastcall SrvDoFuncEnchant(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills 
     if (!pSkillTxt) {
       return 0;
     }
-    if (pSkillTxt->aurastat[0] < -1) {
+    if (pSkillTxt->wAuraStat[0] < -1) {
       return 0;
     }
-    if ((int)pSkillTxt->aurastat[0] >= D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
+    if ((int)pSkillTxt->wAuraStat[0] >= D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
       return 0;
     }
-    if (pSkillTxt->aurastate < 0) {
+    if (pSkillTxt->wAuraState < 0) {
       return 0;
     }
-    if ((int)pSkillTxt->aurastate >= D2Common::ITEMS::Items::sgptDataTable->nStates) {
+    if ((int)pSkillTxt->wAuraState >= D2Common::ITEMS::Items::sgptDataTable->nStates) {
       return 0;
     }
 
@@ -835,13 +835,13 @@ BOOL __fastcall SrvDoFuncEnchant(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills 
     sStateArg.nSkillLvl = nSkillLvl;
     sStateArg.nDurationInFrames = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->auralencalc, eSkill, nSkillLvl);
     sStateArg.eStat = ~STATS_STRENGTH;
-    sStateArg.eAuraState = (eD2States)pSkillTxt->aurastate;
+    sStateArg.eAuraState = (eD2States)pSkillTxt->wAuraState;
     D2StatListExStrc* pStatsEx = SkillsServer::SetStateWithExpiryTime(&sStateArg);
     if (!pStatsEx) {
       return 0;
     }
 
-    short int* psAuraStat = pSkillTxt->aurastat;
+    short int* psAuraStat = pSkillTxt->wAuraStat;
     int* piStatCalc = pSkillTxt->aurastatcalc;
     int nAuraStatRemaining = 6;
     do {
@@ -858,7 +858,7 @@ BOOL __fastcall SrvDoFuncEnchant(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills 
       nAuraStatRemaining--;
     } while (nAuraStatRemaining);
 
-    D2Common::DATATBLS::ItemStats::D2StatesTogglegfx(pEnchantTarget, (int)pSkillTxt->aurastate, 1);
+    D2Common::DATATBLS::ItemStats::D2StatesTogglegfx(pEnchantTarget, (int)pSkillTxt->wAuraState, 1);
     return 1;
 }
 
@@ -1008,7 +1008,7 @@ BOOL __fastcall SrvDoFuncThunderStorm(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Sk
     }
 
     const eMissilesId eMissileId = (eMissilesId)pSkillsTxt->srvmissile[1];
-    if ((int)eMissileId < 0 || (int)eMissileId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize || pSkillsTxt->aurastate < 0 || pSkillsTxt->aurastate >= D2Common::ITEMS::Items::sgptDataTable->nStates) {
+    if ((int)eMissileId < 0 || (int)eMissileId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize || pSkillsTxt->wAuraState < 0 || pSkillsTxt->wAuraState >= D2Common::ITEMS::Items::sgptDataTable->nStates) {
       return 0;
     }
 
@@ -1017,7 +1017,7 @@ BOOL __fastcall SrvDoFuncThunderStorm(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Sk
       return 0;
     }
 
-    if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, pSkillsTxt->aurastate) && !D2Common::Skills::GetParam2(pSkill)) {
+    if (D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, pSkillsTxt->wAuraState) && !D2Common::Skills::GetParam2(pSkill)) {
       const uint32_t nPrevTargetGUID = D2Common::Skills::GetParam1(pSkill);
       const int32_t nAreaRange = SkillDruid::GetTxtTableParam6(eSkill);
       ::UNIT* pTarget = SkillsServer::FindNextUnitInAreaByGUID(pGame, pUnit, 0, 0, nAreaRange, 3, nPrevTargetGUID, nullptr);
@@ -1043,7 +1043,7 @@ BOOL __fastcall SrvDoFuncThunderStorm(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Sk
       sStateArgs.nDurationInFrames = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->auralencalc, eSkill, nSkillLvl);
       sStateArgs.eStat = ~STATS_STRENGTH;
       sStateArgs.nSkillCalc = 0;
-      sStateArgs.eAuraState = (eD2States)pSkillsTxt->aurastate;
+      sStateArgs.eAuraState = (eD2States)pSkillsTxt->wAuraState;
       D2StatListExStrc* pStatsEx = SkillsServer::SetStateWithExpiryTime(&sStateArgs);
       if (pStatsEx) {
         D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, STATS_MODIFIERLIST_SKILL, eSkill, 0);
@@ -1105,7 +1105,7 @@ BOOL __fastcall ItemEventSorAuraManaAbsorb(::SGAMEDATA * pGame, uint32_t nUnitEv
     if (!pSkillTxt) {
       return 0;
     }
-    if (pSkillTxt->aurastate < 0 || pSkillTxt->aurastate >= D2Common::ITEMS::Items::sgptDataTable->nStates || !D2Common::Stats::StatsEx::GetStatsByState(pUnit, pSkillTxt->aurastate)) {
+    if (pSkillTxt->wAuraState < 0 || pSkillTxt->wAuraState >= D2Common::ITEMS::Items::sgptDataTable->nStates || !D2Common::Stats::StatsEx::GetStatsByState(pUnit, pSkillTxt->wAuraState)) {
       return 0;
     }
 
@@ -1155,14 +1155,14 @@ BOOL __fastcall ItemEventSorAuraManaAbsorb(::SGAMEDATA * pGame, uint32_t nUnitEv
     }
 
     if (nCurMana <= 0) {
-      D2StatListExStrc* pStatsEx = D2Common::Stats::StatsEx::GetStatsByState(pUnit, pSkillTxt->aurastate);
+      D2StatListExStrc* pStatsEx = D2Common::Stats::StatsEx::GetStatsByState(pUnit, pSkillTxt->wAuraState);
       if (pStatsEx) {
         D2Common::Stats::StatsEx::RemoveAndRecalc(pUnit, pStatsEx);
         D2Common::Stats::StatsEx::FreeStatList(&pStatsEx->sStatList);
         return 1;
       }
 
-      D2Common::DATATBLS::ItemStats::SetState(pUnit, pSkillTxt->aurastate, 0);
+      D2Common::DATATBLS::ItemStats::SetState(pUnit, pSkillTxt->wAuraState, 0);
     }
 
     return 1;
@@ -1185,7 +1185,7 @@ BOOL __fastcall SrvDoFuncHydra(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eS
       return 0;
     }
 
-    const int nPetType = (char)pSkillTxt->pettype;
+    const int nPetType = (char)pSkillTxt->bPetType;
     if (nPetType < 0 || nPetType >= D2Common::ITEMS::Items::sgptDataTable->nPetTypes) {
       return 0;
     }

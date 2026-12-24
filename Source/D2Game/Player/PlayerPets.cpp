@@ -1180,7 +1180,7 @@ void __fastcall PetsRecalculateAllPetLimits(::SGAMEDATA * pGame, ::UNIT * pUnit)
       pCurSkillIter = pNextSkillIter;
       if ((int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills) {
         pTxtSkill = D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill;
-        if (pTxtSkill && pTxtSkill->pettype > '\0' && (int)pTxtSkill->pettype < D2Common::ITEMS::Items::sgptDataTable->nPetTypes) {
+        if (pTxtSkill && pTxtSkill->bPetType > '\0' && (int)pTxtSkill->bPetType < D2Common::ITEMS::Items::sgptDataTable->nPetTypes) {
           nSkillCalc = D2Common::Skills::D2GetSkillCalc(pUnit, pTxtSkill->petmax, eSkill, nSkillLvl);
           pUnitOwner = pUnit;
           if (nSkillCalc < 1) {
@@ -1188,9 +1188,9 @@ void __fastcall PetsRecalculateAllPetLimits(::SGAMEDATA * pGame, ::UNIT * pUnit)
           }
 
           pCurSkillIter = pNextSkillIter;
-          if (nSkillCalc > nPetMaxByType[pTxtSkill->pettype]) {
-            nPetMaxByType[pTxtSkill->pettype] = nSkillCalc;
-            PetsSetMaxAndTrimExcess(pGameSaved, pUnitOwner, (int)pTxtSkill->pettype, nSkillCalc);
+          if (nSkillCalc > nPetMaxByType[pTxtSkill->bPetType]) {
+            nPetMaxByType[pTxtSkill->bPetType] = nSkillCalc;
+            PetsSetMaxAndTrimExcess(pGameSaved, pUnitOwner, (int)pTxtSkill->bPetType, nSkillCalc);
             pCurSkillIter = pNextSkillIter;
           }
         }

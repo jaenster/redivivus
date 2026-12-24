@@ -333,7 +333,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
                 (int)pPath->Coords.tSubtile.nPosX, (int)pPath->Coords.tSubtile.nPosY,
                 (int)pPath->tTargetCoord.nX, (int)pPath->tTargetCoord.nY,
                 (int)pPath->tSavedTargetCoord.nX, (int)pPath->tSavedTargetCoord.nY,
-                (int)pPath->dwPathPoints, (int)pPath->nPathPointIndex, (int)pPath->nSavedPathPoints,
+                (int)pPath->nPathLength, (int)pPath->nPathPointIndex, (int)pPath->nSavedPathPoints,
                 (int)pPath->eType, (int)pPath->ePrevType,
                 (unsigned)pPath->dwFlags, (unsigned)pPath->nCollisionFlag,
                 (unsigned)pPath->nCollisionPattern, (unsigned)(unsigned short)pPath->eCollisionFlag,
@@ -586,7 +586,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
             for (UNIT* pUnit = ppTable[nBucket]; pUnit; pUnit = pUnit->pListNext) {
                 const D2DynamicPathStrc* pPath = pUnit->pPath.pDynamicPath;
                 const int nMode = (int)pUnit->eAnimMode.field_1c;
-                const int nPts = pPath ? (int)pPath->dwPathPoints : -1;
+                const int nPts = pPath ? (int)pPath->nPathLength : -1;
                 if (nPts > 0) nWithPath++;
                 if (pPath && (pPath->tTargetCoord.nX || pPath->tTargetCoord.nY)) nWithTarget++;
                 if (nMode != 0) nMoving++;
@@ -2567,7 +2567,7 @@ static void WalkerStep(void) {
     // Order again only when the previous path is spent, with a wall-clock floor so a
     // refused path still retries.
     DWORD dwNow = GetTickCount();
-    bool bPathSpent = (pPath->dwPathPoints == 0) || (pPath->nPathPointIndex >= pPath->dwPathPoints);
+    bool bPathSpent = (pPath->nPathLength == 0) || (pPath->nPathPointIndex >= pPath->nPathLength);
     if (!bPathSpent && dwNow - (DWORD)g_walkFrames < 1200) return;
     if (dwNow - (DWORD)g_walkFrames < 150) return;
     g_walkFrames = (int)dwNow;

@@ -2305,11 +2305,11 @@ void __fastcall InitFuncWell(D2ObjectInitFnArg * pInitArg) {
 // Stores pCoordList (the spawn room's D2RoomCoordListStrc) at monster data +0x50 when pUnit is a monster with unit data.
 // Provenance: asm 00552d64..00552d70 (unit type 1, [unit+0x14]+0x50 = EDX); only caller CreateMonster (005b2e8f) passes the coord list from DrlgRoomGetCoordListFromSubtilePos.
 void __fastcall MonsterSetSpawnCoordList(::UNIT * pUnit, D2RoomCoordListStrc * pCoordList) {
-    if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster)) {
+    if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.ptMonsterInfo)) {
       return;
     }
 
-    pUnit->uTypeData.pUnitDataMonster->pVision = (uint8_t*)pCoordList;
+    pUnit->uTypeData.ptMonsterInfo->pVision = (uint8_t*)pCoordList;
 }
 
 void StaticInitGaObjectSpawnOffsetTables() {

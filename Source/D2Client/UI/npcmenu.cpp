@@ -5113,8 +5113,8 @@ void __fastcall CloseNpcInteraction(int32_t nNpcGUID) {
     if (!pPlayer) {
       return;
     }
-    if (UnitGetType(pPlayer) == UNIT_MONSTER && pPlayer->uTypeData.pUnitDataMonster) {
-      pPlayer->uTypeData.pUnitDataMonster->pAiGeneralOrClientFlags.wClientFlags &= 0xfffe;
+    if (UnitGetType(pPlayer) == UNIT_MONSTER && pPlayer->uTypeData.ptMonsterInfo) {
+      pPlayer->uTypeData.ptMonsterInfo->pAiGeneralOrClientFlags.wClientFlags &= 0xfffe;
     }
 
     UNIT::UnitMode::SetAnimMode(pPlayer, MMODE_NEUTRAL);

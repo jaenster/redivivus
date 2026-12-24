@@ -43,10 +43,10 @@ void Run(bool bOn, std::initializer_list<const char *> aCodes, bool bOrgans) {
     REQUIRE(tPlayer.Ok());
     ::SGAMEDATA * pGame = tPlayer.pGame;
     d2game_quests_a4::UnitScope tUnits(pGame);
-    const uint8_t nDifficulty = pGame->nDifficulty;
+    const uint8_t nDifficulty = pGame->bDifficultyLevel;
     PE::ForgetGame(pGame);
     PE::SetEnabled(bOn);
-    pGame->nDifficulty = 2;
+    pGame->bDifficultyLevel = 2;
     UNIT * pCube = d2game_items::GiveItem(tPlayer.pUnit, "box", 0, 0);
     CHECK(pCube != nullptr);
     if (pCube) {
@@ -59,7 +59,7 @@ void Run(bool bOn, std::initializer_list<const char *> aCodes, bool bOrgans) {
     }
     PE::SetEnabled(false);
     PE::ForgetGame(pGame);
-    pGame->nDifficulty = nDifficulty;
+    pGame->bDifficultyLevel = nDifficulty;
 }
 
 }  // namespace
@@ -78,10 +78,10 @@ TEST_CASE("pandemonium engine: a set refused below Hell or for what is open alre
         REQUIRE(tPlayer.Ok());
         ::SGAMEDATA * pGame = tPlayer.pGame;
         d2game_quests_a4::UnitScope tUnits(pGame);
-        const uint8_t nDifficulty = pGame->nDifficulty;
+        const uint8_t nDifficulty = pGame->bDifficultyLevel;
         PE::ForgetGame(pGame);
         PE::SetEnabled(true);
-        pGame->nDifficulty = c.nDifficulty;
+        pGame->bDifficultyLevel = c.nDifficulty;
         UNIT * pCube = d2game_items::GiveItem(tPlayer.pUnit, "box", 0, 0);
         CHECK(pCube != nullptr);
         for (uint32_t n = 0; pCube && n <= c.nSets; n++) {
@@ -91,7 +91,7 @@ TEST_CASE("pandemonium engine: a set refused below Hell or for what is open alre
         }
         PE::SetEnabled(false);
         PE::ForgetGame(pGame);
-        pGame->nDifficulty = nDifficulty;
+        pGame->bDifficultyLevel = nDifficulty;
     }
 }
 

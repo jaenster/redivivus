@@ -1382,7 +1382,7 @@ void __fastcall SyncPathFromServer(::UNIT * pUnit) {
     pDstPath->ScreenPos.x = pSrcPath->ScreenPos.x;
     pDstPath->ScreenPos.y = pSrcPath->ScreenPos.y;
     pDstPath->nPathPointIndex = pSrcPath->nPathPointIndex;
-    pDstPath->dwPathPoints = pSrcPath->dwPathPoints;
+    pDstPath->nPathLength = pSrcPath->nPathLength;
     pDstPath->nSavedPathPoints = pSrcPath->nSavedPathPoints;
     pDstPath->tTargetCoord = pSrcPath->tTargetCoord;
     pDstPath->tPrevTargetCoord = pSrcPath->tPrevTargetCoord;
@@ -1403,8 +1403,8 @@ void __fastcall SyncPathFromServer(::UNIT * pUnit) {
     pDstPath->nDirOffset = pSrcPath->nDirOffset;
     pDstPath->nDirectionVectorX = pSrcPath->nDirectionVectorX;
     pDstPath->nDirectionVectorY = pSrcPath->nDirectionVectorY;
-    if (pSrcPath->dwPathPoints) {
-      memcpy(pDstPath->PathPoints, pSrcPath->PathPoints, pSrcPath->dwPathPoints * sizeof(pDstPath->PathPoints[0]));
+    if (pSrcPath->nPathLength) {
+      memcpy(pDstPath->PathPoints, pSrcPath->PathPoints, pSrcPath->nPathLength * sizeof(pDstPath->PathPoints[0]));
     }
     if (pSrcPath->nSaveCoordsSize) {
       memcpy(pDstPath->SaveCoords, pSrcPath->SaveCoords, pSrcPath->nSaveCoordsSize * sizeof(pDstPath->SaveCoords[0]));
@@ -2368,7 +2368,7 @@ static ::UNIT * __stdcall sInitCommonData(::UNIT * pUnit, int32_t nUnitGUID, int
     }
 
     if (pItemSeed && UnitGetType(pUnit) == UNIT_MONSTER) {
-      D2UnitDataMonsterStrc* pMonsterData = pUnit->uTypeData.pUnitDataMonster;
+      D2UnitDataMonsterStrc* pMonsterData = pUnit->uTypeData.ptMonsterInfo;
       if (pMonsterData && pMonsterData->Components) {
         memcpy(pMonsterData->Components, pItemSeed, sizeof(pMonsterData->Components));
       }
@@ -2725,16 +2725,16 @@ static void * keep_004667f0 = (0 ? (sRoomSpawnPresetUnitAtCoords(*(ROOM * *)0, *
 namespace D2Client::UNIT::Player {
 
 uint8_t * __fastcall GetMonsterComponents(::UNIT * pUnit) {
-    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster) {
-      return pUnit->uTypeData.pUnitDataMonster->Components;
+    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.ptMonsterInfo) {
+      return pUnit->uTypeData.ptMonsterInfo->Components;
     }
 
     return nullptr;
 }
 
 uint16_t * __fastcall GetMonsterOwnerId(::UNIT * pUnit) {
-    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster) {
-      return pUnit->uTypeData.pUnitDataMonster->pPathParamOrName.wszMonsterName;
+    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.ptMonsterInfo) {
+      return pUnit->uTypeData.ptMonsterInfo->pPathParamOrName.wszMonsterName;
     }
 
     return nullptr;

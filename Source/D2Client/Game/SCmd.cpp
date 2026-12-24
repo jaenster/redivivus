@@ -3269,17 +3269,17 @@ void __fastcall SCmdUnitStateOnValEx(D2SCmdUnitStateOnValExStrc * pBytes) {
       if (!pItemStatCost) {
         return;
       }
-      if (pItemStatCost->sendBits <= '\0') {
+      if (pItemStatCost->bSendBits <= '\0') {
         return;
       }
 
       nStatParam = 0;
-      if (pItemStatCost->sendParamBits > 0) {
-        nParamRaw = Fog::BitBuffer::ReadSigned(&bitBuffer, (uint32_t)pItemStatCost->sendParamBits);
+      if (pItemStatCost->bSendParamBits > 0) {
+        nParamRaw = Fog::BitBuffer::ReadSigned(&bitBuffer, (uint32_t)pItemStatCost->bSendParamBits);
         nStatParam = (uint16_t)nParamRaw;
       }
 
-      nSendBits = pItemStatCost->sendBits;
+      nSendBits = pItemStatCost->bSendBits;
       if (nSendBits < 0x20 && pItemStatCost->aItemStatFlags[0] & Fog::BitBuffer::gadwBitMasks[1]) {
         eSkill = Fog::BitBuffer::ReadSigned(&bitBuffer, (uint32_t)nSendBits);
       } else {
@@ -3341,17 +3341,17 @@ void __fastcall SCmdUnitStateAllEx(D2SCmdUnitStateAllExStrc * pBytes) {
           if (!pItemStatCost) {
             return;
           }
-          if (pItemStatCost->sendBits <= '\0') {
+          if (pItemStatCost->bSendBits <= '\0') {
             return;
           }
 
           nStatParam = 0;
-          if (pItemStatCost->sendParamBits > 0) {
-            nParamRaw = Fog::BitBuffer::ReadSigned(&bitBuffer, (uint32_t)pItemStatCost->sendParamBits);
+          if (pItemStatCost->bSendParamBits > 0) {
+            nParamRaw = Fog::BitBuffer::ReadSigned(&bitBuffer, (uint32_t)pItemStatCost->bSendParamBits);
             nStatParam = (uint16_t)nParamRaw;
           }
 
-          nSendBits = pItemStatCost->sendBits;
+          nSendBits = pItemStatCost->bSendBits;
           if (nSendBits < 0x20 && pItemStatCost->aItemStatFlags[0] & Fog::BitBuffer::gadwBitMasks[1]) {
             eSkill = Fog::BitBuffer::ReadSigned(&bitBuffer, (uint32_t)nSendBits);
           } else {
@@ -3505,20 +3505,20 @@ void __fastcall sSCmd_NewMonsterEx(char * pPacketData) {
       }
 
       D2ItemStatCostTxt* pItemStatCost = D2Common::ITEMS::Items::sgptDataTable->pTxtItemStatCost + nStat;
-      if (!pItemStatCost || pItemStatCost->sendBits <= 0) {
+      if (!pItemStatCost || pItemStatCost->bSendBits <= 0) {
         return;
       }
 
       int nLayer = 0;
-      if (pItemStatCost->sendParamBits > 0) {
-        nLayer = (uint16_t)Fog::BitBuffer::ReadSigned(&bitBuffer, pItemStatCost->sendParamBits);
+      if (pItemStatCost->bSendParamBits > 0) {
+        nLayer = (uint16_t)Fog::BitBuffer::ReadSigned(&bitBuffer, pItemStatCost->bSendParamBits);
       }
 
       int nValue;
-      if (pItemStatCost->sendBits < 32 && pItemStatCost->aItemStatFlags[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) {
-        nValue = Fog::BitBuffer::ReadSigned(&bitBuffer, pItemStatCost->sendBits);
+      if (pItemStatCost->bSendBits < 32 && pItemStatCost->aItemStatFlags[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) {
+        nValue = Fog::BitBuffer::ReadSigned(&bitBuffer, pItemStatCost->bSendBits);
       } else {
-        nValue = Fog::BitBuffer::ReadUnsigned(&bitBuffer, pItemStatCost->sendBits);
+        nValue = Fog::BitBuffer::ReadUnsigned(&bitBuffer, pItemStatCost->bSendBits);
       }
 
       if (!pStatList) {

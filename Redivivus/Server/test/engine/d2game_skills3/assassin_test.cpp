@@ -96,13 +96,13 @@ TEST_CASE("skills3: ApplyChargeUpDamage adds the charge skill's damage and a Bla
     const int kBladesOfIce = 274;
     const D2SkillsTxt * pTxt = SkillTxt(kBladesOfIce);
     REQUIRE(pTxt->EType == ELEMENTAL_COLD);
-    REQUIRE(pTxt->aurastat[0] >= 0);
+    REQUIRE(pTxt->wAuraStat[0] >= 0);
     SkSrv::SetSkill(pUnit, (eD2Skills)kBladesOfIce, 5, 1);
     auto MakeList = [&](int nCharges) {
         D2StatListExStrc * p = (D2StatListExStrc *)StatsEx::AllocStatList(pGame->pMemoryPool, 0, 0, UNIT_PLAYER, (int32_t)pUnit->dwId);
         StatsEx::D2AddStatToStatsListEx(p, STATS_MODIFIERLIST_SKILL, kBladesOfIce, 0);
         StatsEx::D2AddStatToStatsListEx(p, STATS_MODIFIERLIST_LEVEL, 5, 0);
-        StatsEx::D2AddStatToStatsListEx(p, (eD2UnitStat)pTxt->aurastat[0], nCharges, 0);
+        StatsEx::D2AddStatToStatsListEx(p, (eD2UnitStat)pTxt->wAuraStat[0], nCharges, 0);
         return p;
     };
     // 0x005d3880: no charges -> nothing; one charge -> the skill's damage (SetDamageOnEvent) and result

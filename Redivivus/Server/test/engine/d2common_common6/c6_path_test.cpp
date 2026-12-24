@@ -45,7 +45,7 @@ SavedTarget AimAt(UNIT * pMon, UNIT * pTarget) {
     p->hTarget = nullptr;
     p->eType = nType;
     p->dwFlags = nFlags;
-    p->dwPathPoints = 0;
+    p->nPathLength = 0;
     p->nPathPointIndex = 0;
     return t;
 }
@@ -82,7 +82,7 @@ SavedTarget AroundWall(UNIT * pMon, int nTx, int nTy, int nWx, int nWy) {
     p->dwFlags = nFlags;
     p->nCollisionPattern = ePattern;
     p->nMoveTestCollisionMask = nMask;
-    p->dwPathPoints = 0;
+    p->nPathLength = 0;
     p->nPathPointIndex = 0;
     return t;
 }

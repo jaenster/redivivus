@@ -97,7 +97,7 @@ bool Cell(ROOM * pNear, int nX, int nY, uint16_t * pCell) {
         ROOM * p = pNear->ppRoomList[i];
         if (Inside(p, nX, nY) && p->pCollisionGrid) {
             D2RoomCollisionGridStrc * g = p->pCollisionGrid;
-            eCollisionFlags * pMap = g->pMapStart;
+            eCollisionFlags * pMap = g->pwMap;
             *pCell = pMap[(nY - p->tCoords.nBackCornerGameY) * p->tCoords.nSizeGameX + (nX - p->tCoords.nBackCornerGameX)];
             return true;
         }
@@ -185,7 +185,7 @@ struct GridSnapshot {
                 continue;
             }
             D2RoomCollisionGridStrc * g = p->pCollisionGrid;
-            eCollisionFlags * pMap = g->pMapStart;
+            eCollisionFlags * pMap = g->pwMap;
             const int n = p->tCoords.nSizeGameX * p->tCoords.nSizeGameY;
             tRooms.push_back(std::make_pair(p, std::vector<uint16_t>(pMap, pMap + n)));
         }
@@ -194,7 +194,7 @@ struct GridSnapshot {
         for (size_t i = 0; i < tRooms.size(); ++i) {
             ROOM * p = tRooms[i].first;
             D2RoomCollisionGridStrc * g = p->pCollisionGrid;
-            eCollisionFlags * pMap = g->pMapStart;
+            eCollisionFlags * pMap = g->pwMap;
             if (std::vector<uint16_t>(pMap, pMap + tRooms[i].second.size()) != tRooms[i].second) {
                 return false;
             }
@@ -377,7 +377,7 @@ TEST_CASE("d2common: a monster's path to a free point ends there and its walk ke
         Dyn::SetVelocities(p, kSpeed, (char *)__FILE__, __LINE__);
         const uint32_t nPoints = Dyn::CalcPath(p, m.pUnit, 1);
         REQUIRE(nPoints > 0);
-        CHECK((int)nPoints == p->dwPathPoints);
+        CHECK((int)nPoints == p->nPathLength);
         CHECK(nPoints <= 77);
         CHECK((p->dwFlags & 0x20) != 0);  // path active
         CHECK(Dyn::GetFlags0x20(p) != 0);
@@ -494,7 +494,7 @@ TEST_CASE("d2common: a step onto a free cell moves the unit and its collision, a
         CHECK(Path::TestLineOfSight(p, m.pUnit, pTRoom, nTX, nTY) == 1);
         CHECK(m.X() == nTX);
         CHECK(m.Y() == nTY);
-        CHECK(p->dwPathPoints == 0);
+        CHECK(p->nPathLength == 0);
         REQUIRE(Cell(w->pRoom, nTX, nTY, &nCell));
         CHECK((nCell & COLBIT_MONSTER) != 0);
         REQUIRE(Cell(w->pRoom, nX0, nY0, &nCell));
@@ -624,7 +624,7 @@ TEST_CASE("d2common: a path towards another monster stops short of it and recalc
         // unless it already stands there.
         const uint32_t nRecalc = Path::RecalculatePath(m.pUnit, 1);
         CHECK(p->eType != 2);  // 0xd with a target unit, or the 0xf fallback
-        CHECK(nRecalc == (uint32_t)p->dwPathPoints);
+        CHECK(nRecalc == (uint32_t)p->nPathLength);
     }
     CHECK(tBefore.Same());
 }
@@ -701,7 +701,7 @@ TEST_CASE("d2common: the real collision grids match their rooms") {
         CHECK(nGY == p->tCoords.nBackCornerGameY);
         CHECK(nGW == p->tCoords.nSizeGameX);
         CHECK(nGH == p->tCoords.nSizeGameY);
-        eCollisionFlags * pMap = g->pMapStart;
+        eCollisionFlags * pMap = g->pwMap;
         CHECK(pMap == (eCollisionFlags *)((uint8_t *)g + offsetof(D2RoomCollisionGridStrc, aMap)));
         // The cell getters read the same array.
         for (int y = nGY; y < nGY + nGH; y += 3) {

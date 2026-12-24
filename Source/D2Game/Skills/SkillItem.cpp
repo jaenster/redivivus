@@ -466,7 +466,7 @@ void __stdcall SeedRollChampionPack(D2SeedStrc * pSeed, D2MonsterRegionFieldStrc
 // 1.14d mac: 001d9914
 int32_t __fastcall MonRegionRollRandomMonsterType(::SGAMEDATA * pGame, D2MonsterRegionStrc * pMonsterRegion, ROOM * pRoom, D2MonStatsTxt * * ppMonStatLine, uint8_t byBaseClassChance, int32_t bUseUMon) {
     D2SeedStrc* pSeed = pRoom ? &pRoom->sSeed : nullptr;
-    if (bUseUMon && !pGame->nDifficulty) {
+    if (bUseUMon && !pGame->bDifficultyLevel) {
       D2LevelsTxt* pLevelsTxt = D2Common::DATATBLS::LvlTbls::LevelsGetLine(pMonsterRegion->eLevelId);
       if (pLevelsTxt->nValidUMonCount) {
         const int32_t nMonsterId = pLevelsTxt->umon[D2Common::Seed::RandomRandomNumberSelector(pSeed, (uint8_t)pLevelsTxt->nValidUMonCount)];
@@ -793,7 +793,7 @@ BOOL __fastcall ItemApplyConsumableEffects(::SGAMEDATA * pGame, ::UNIT * pUnit, 
 
       if (nLength <= 0) {
         const int nCurrent = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, (eD2UnitStat)nStat, 0);
-        const int nMaxStat = pStatCost->maxstat;
+        const int nMaxStat = pStatCost->wMaxStat;
         if (nMaxStat < D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
           const int nMaximum = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, (eD2UnitStat)nMaxStat, 0);
           if (nCurrent + nValue > nMaximum) {
@@ -911,7 +911,7 @@ BOOL __fastcall ItemApplyConsumableEffectsSimple(::SGAMEDATA * pGame, ::UNIT * p
 
       if (nLength <= 0) {
         const int nCurrent = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, (eD2UnitStat)nStat, 0);
-        const int nMaxStat = pStatCost->maxstat;
+        const int nMaxStat = pStatCost->wMaxStat;
         if (nMaxStat < D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
           const int nMaximum = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, (eD2UnitStat)nMaxStat, 0);
           if (nCurrent + nValue > nMaximum) {
@@ -1010,10 +1010,10 @@ BOOL __fastcall ItemApplyPercentRestoration(::SGAMEDATA * pGame, ::UNIT * pUnit,
     for (int i = 0; i < (int)_countof(pItemTxt->wStat); ++i) {
       const eD2UnitStat eUnitStat = (eD2UnitStat)pItemTxt->wStat[i];
       D2ItemStatCostTxt* pStatCost = SKILLITEM_GetItemStatCostLine(eUnitStat);
-      if (pStatCost && (int)(uint32_t)pStatCost->maxstat < D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
+      if (pStatCost && (int)(uint32_t)pStatCost->wMaxStat < D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
         const int nPercent = D2Common::ITEMS::Items::EvaluateItemFormula(pUnit, pItem, pItemTxt->dwCalc[i]);
         if (nPercent > 0) {
-          const int nMaxValue = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, (eD2UnitStat)pStatCost->maxstat, 0);
+          const int nMaxValue = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, (eD2UnitStat)pStatCost->wMaxStat, 0);
           int nAddValue = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nMaxValue, nPercent, 100);
           if (nPercent == 100) {
             nAddValue = nMaxValue;
@@ -1483,7 +1483,7 @@ BOOL __fastcall SrvDoFuncUseScrollOrBook(::SGAMEDATA * pGame, ::UNIT * pUnit, eD
 // 1.14d mac: 00258f7e
 void __fastcall ProcessPeriodicAuraTick(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nOwnerGUID, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillsTxt* pSkillTxt = pUnit && (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
-    if (!(pSkillTxt && pSkillTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[5] && pSkillTxt->aurastate >= 0 && (int)pSkillTxt->aurastate < D2Common::ITEMS::Items::sgptDataTable->nStates)) {
+    if (!(pSkillTxt && pSkillTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[5] && pSkillTxt->wAuraState >= 0 && (int)pSkillTxt->wAuraState < D2Common::ITEMS::Items::sgptDataTable->nStates)) {
       return;
     }
 
@@ -1504,13 +1504,13 @@ void __fastcall DeactivateAura(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nOwn
       return;
     }
 
-    short int eAuraState = pSkillTxt->aurastate;
+    short int eAuraState = pSkillTxt->wAuraState;
     if (!(eAuraState >= 0 && (int)eAuraState < D2Common::ITEMS::Items::sgptDataTable->nStates)) {
       return;
     }
 
     D2Common::DATATBLS::ItemStats::SetState(pUnit, (int)eAuraState, 0);
-    D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, (int)pSkillTxt->aurastate);
+    D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, (int)pSkillTxt->wAuraState);
     if (pStatList) {
       D2Common::Stats::StatsEx::RemoveAndRecalc(pUnit, pStatList);
       D2Common::Stats::StatsEx::FreeStatList(&pStatList->sStatList);
@@ -2286,7 +2286,7 @@ BOOL __fastcall ReanimateMonsterCallback(::SGAMEDATA * pGame, uint32_t nUnitEven
     GAME::Event::SetEvent(pGame, pRevived, 7, pGame->dwGameFrame + 0x5dc, 0, 0);
     GAME::Targets::CreateUnitNode(pGame, pRevived, nullptr, pOwnerUnit->nListNo);
     D2Common::PATH::DynamicPath::UpdateCollisionWidth(pRevived);
-    if (pMonStats2->byResurrectMode == '\x0e') {
+    if (pMonStats2->bResurrectMode == '\x0e') {
       D2SkillStrc* pSkill;
       Monster::MonsterMode::MonmodeInitModeChange(pRevived, MMODE_SEQUENCE, &sKillStrc);
       pSkill = D2Common::Skills::GetSkillByIdAndOwner(pRevived, SKILL_SKELETONRAISE, -1);

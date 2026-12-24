@@ -252,7 +252,7 @@ TEST_CASE("d2common: the circular path spirals out from its centre in 77 distinc
     p->Coords.tFixed.x = (100 << 16) + 0x8000;
     p->Coords.tFixed.y = (200 << 16) + 0x8000;
     CHECK(DPath::BuildCircularPathPoints(p, nullptr) == 77);
-    const int nPoints = (int)p->dwPathPoints;
+    const int nPoints = (int)p->nPathLength;
     CHECK(nPoints == 77);
     int nPrevX = 100;
     int nPrevY = 200;

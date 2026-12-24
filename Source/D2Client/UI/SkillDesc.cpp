@@ -240,7 +240,7 @@ static int16_t sGetAltSkillDescription(eD2Skills eSkillId) {
 // The value divided by the current difficulty's AiCurseDivisor, when that is positive.
 static int ApplyAiCurseDivisor(int nValue) {
     D2DifficultyLevelsTxt* pDifficultyTxt = D2Common::DATATBLS::DataTbls::GetDifficultyLevels(GAME::Game::GetDificulity());
-    int nDivisor = pDifficultyTxt->AiCurseDivisor;
+    int nDivisor = pDifficultyTxt->nMonsterAICurseDivisor;
     return nDivisor > 0 ? nValue / nDivisor : nValue;
 }
 
@@ -345,7 +345,7 @@ int32_t __stdcall GetAuraBonusDamage() {
           if (pSkillsTxt) {
             nStateCount = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, STATS_MODIFIERLIST_LEVEL, 0);
             if (nStateCount > 0 && pSkillsTxt->prgdam == '\x01') {
-              nAuraStat = pSkillsTxt->aurastat[0];
+              nAuraStat = pSkillsTxt->wAuraStat[0];
               if (nAuraStat >= 0 && (int)nAuraStat < D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
                 nAuraDmgVal = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, (int)nAuraStat, 0);
                 if (nAuraDmgVal > 0) {
@@ -375,7 +375,7 @@ int __stdcall AccumulateAuraBonusDmg(::UNIT * pUnit, int * pnMinDmgAcc, int * pn
             if (pSkillsTxt) {
               int nSkillLevel = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, STATS_MODIFIERLIST_LEVEL, 0);
               if (nSkillLevel > 0) {
-                short int nAuraStat = pSkillsTxt->aurastat[0];
+                short int nAuraStat = pSkillsTxt->wAuraStat[0];
                 if (nAuraStat >= 0 && nAuraStat < D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
                   int nAuraStatValue = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, nAuraStat, 0);
                   if (nAuraStatValue > 0) {
@@ -3204,7 +3204,7 @@ static int __stdcall sDescLineCalcByIndex(uint16_t * wszText, int pSkillDescShor
 }
 
 static BOOL __stdcall sDescLineSkillElemCalc(::UNIT * pUnit, uint16_t * pOutText, eD2Skills eSkill, int32_t nCalcInputA, D2SkillsTxt * pSkillsTxt) {
-    int nMonStatsId = (int)pSkillsTxt->summon;
+    int nMonStatsId = (int)pSkillsTxt->wSummon;
     D2MonStatsTxt* pMonStatsTxt = nMonStatsId >= 0 && nMonStatsId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + nMonStatsId : nullptr;
     if (!pMonStatsTxt) {
       return 0;
@@ -3212,18 +3212,18 @@ static BOOL __stdcall sDescLineSkillElemCalc(::UNIT * pUnit, uint16_t * pOutText
 
     D2MonStatsInitStrc sMonStats;
     memset(&sMonStats, 0, sizeof(sMonStats));
-    D2Common::DATATBLS::MonsterTbls::CalcLevelScaledStats((int)pSkillsTxt->summon, GAME::Game::GetLadderOrGameType(), GAME::Game::GetDificulity(), pMonStatsTxt->aLevel[GAME::Game::GetDificulity()], 8, &sMonStats);
+    D2Common::DATATBLS::MonsterTbls::CalcLevelScaledStats((int)pSkillsTxt->wSummon, GAME::Game::GetLadderOrGameType(), GAME::Game::GetDificulity(), pMonStatsTxt->aLevel[GAME::Game::GetDificulity()], 8, &sMonStats);
     int nMin = sMonStats.nA1MinD;
     int nMax = sMonStats.nA1MaxD;
     int nPercent = 0;
-    for (int i = 0; i < (int)_countof(pSkillsTxt->aurastat); i++) {
-      if (pSkillsTxt->aurastat[i] == 0x19) {
+    for (int i = 0; i < (int)_countof(pSkillsTxt->wAuraStat); i++) {
+      if (pSkillsTxt->wAuraStat[i] == 0x19) {
         nPercent += D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->aurastatcalc[i], eSkill, nCalcInputA);
       }
     }
 
-    for (int i = 0; i < (int)_countof(pSkillsTxt->passivestat); i++) {
-      if (pSkillsTxt->passivestat[i] == 0x19) {
+    for (int i = 0; i < (int)_countof(pSkillsTxt->wPassiveStat); i++) {
+      if (pSkillsTxt->wPassiveStat[i] == 0x19) {
         nPercent += D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->passivecalc[i], eSkill, nCalcInputA);
       }
     }
@@ -3241,7 +3241,7 @@ static BOOL __stdcall sDescLineSkillElemCalc(::UNIT * pUnit, uint16_t * pOutText
 }
 
 BOOL __stdcall DescLineFormatMonster(uint16_t * wszText, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel, int32_t nMaxDmgBonus) {
-    int nMonStatsId = (int)pSkillsTxt->summon;
+    int nMonStatsId = (int)pSkillsTxt->wSummon;
     D2MonStatsTxt* pMonStatsTxt = nMonStatsId >= 0 && nMonStatsId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + nMonStatsId : nullptr;
     if (!pMonStatsTxt) {
       return 0;
@@ -3282,7 +3282,7 @@ static int sDescLine2DSkillPassive(int32_t nSkillId, int32_t nSkillLevel, uint16
 }
 
 static BOOL __stdcall DescLineSkillSynergies(::UNIT * pUnit, uint16_t * wszText, eD2Skills eSkill, D2SkillsTxt * pSkillsTxt, int32_t nSkillLevel) {
-    int nMonStatsId = pSkillsTxt->summon;
+    int nMonStatsId = pSkillsTxt->wSummon;
     D2MonStatsTxt* pMonStatsTxt = nMonStatsId >= 0 && nMonStatsId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + nMonStatsId : nullptr;
     if (!pMonStatsTxt) {
       return 0;
@@ -3290,26 +3290,26 @@ static BOOL __stdcall DescLineSkillSynergies(::UNIT * pUnit, uint16_t * wszText,
 
     D2MonStatsInitStrc sMonStats;
     memset(&sMonStats, 0, sizeof(sMonStats));
-    D2Common::DATATBLS::MonsterTbls::CalcLevelScaledStats(pSkillsTxt->summon, GAME::Game::GetLadderOrGameType(), GAME::Game::GetDificulity(), pMonStatsTxt->aLevel[GAME::Game::GetDificulity()], 8, &sMonStats);
+    D2Common::DATATBLS::MonsterTbls::CalcLevelScaledStats(pSkillsTxt->wSummon, GAME::Game::GetLadderOrGameType(), GAME::Game::GetDificulity(), pMonStatsTxt->aLevel[GAME::Game::GetDificulity()], 8, &sMonStats);
     int nMinDamage = sMonStats.nA1MinD;
     int nMaxDamage = sMonStats.nA1MaxD;
     int nPercent = 0;
-    for (int i = 0; i < (int)_countof(pSkillsTxt->aurastat); i++) {
-      if (pSkillsTxt->aurastat[i] == 0x19) {
+    for (int i = 0; i < (int)_countof(pSkillsTxt->wAuraStat); i++) {
+      if (pSkillsTxt->wAuraStat[i] == 0x19) {
         nPercent += D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->aurastatcalc[i], eSkill, nSkillLevel);
       }
-      if (pSkillsTxt->aurastat[i] == 0x6f) {
+      if (pSkillsTxt->wAuraStat[i] == 0x6f) {
         int nDamage = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->aurastatcalc[i], eSkill, nSkillLevel);
         nMinDamage += nDamage;
         nMaxDamage += nDamage;
       }
     }
 
-    for (int i = 0; i < (int)_countof(pSkillsTxt->passivestat); i++) {
-      if (pSkillsTxt->passivestat[i] == 0x19) {
+    for (int i = 0; i < (int)_countof(pSkillsTxt->wPassiveStat); i++) {
+      if (pSkillsTxt->wPassiveStat[i] == 0x19) {
         nPercent += D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->passivecalc[i], eSkill, nSkillLevel);
       }
-      if (pSkillsTxt->passivestat[i] == 0x6f) {
+      if (pSkillsTxt->wPassiveStat[i] == 0x6f) {
         int nDamage = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->passivecalc[i], eSkill, nSkillLevel);
         nMinDamage += nDamage;
         nMaxDamage += nDamage;
@@ -3731,7 +3731,7 @@ BOOL __fastcall ProcessDescLine(::UNIT * pUnit, uint16_t * pwszOutput, D2SkillsT
         sFormatValueWithSign(pwszOutput, nTextA, nCalcA, 0);
         break;
       case 13:
-        sDescLineDAppendDuration(pwszOutput, (int)pSkillsTxt->summon, nCalcA, nCalcB);
+        sDescLineDAppendDuration(pwszOutput, (int)pSkillsTxt->wSummon, nCalcA, nCalcB);
         break;
       case 14:
         if ((uint16_t)nTextA != 0x1506) {
@@ -3787,10 +3787,10 @@ BOOL __fastcall ProcessDescLine(::UNIT * pUnit, uint16_t * pwszOutput, D2SkillsT
         sFormatThreeValues(pwszOutput, nTextA, 0x10b3, nTextB, 0, nCalcA);
         break;
       case 22:
-        sDescLineMissileDamage2(pUnit, pwszOutput, pSkillsTxt, (int)pSkillDesc->descmissile[0], nSkillLevel);
+        sDescLineMissileDamage2(pUnit, pwszOutput, pSkillsTxt, (int)pSkillDesc->wDescMissile[0], nSkillLevel);
         break;
       case 23:
-        nMissileId = pSkillDesc->descmissile[0];
+        nMissileId = pSkillDesc->wDescMissile[0];
         pMissileTxt = D2Common::DATATBLS::MissileTbls::GetMissleById(nMissileId);
         if (!pMissileTxt) {
           return 0;
@@ -3844,7 +3844,7 @@ BOOL __fastcall ProcessDescLine(::UNIT * pUnit, uint16_t * pwszOutput, D2SkillsT
         break;
       case 28:
       {
-        D2MissilesTxt* pMissileTxt = D2Common::DATATBLS::MissileTbls::GetMissleById(pSkillDesc->descmissile[0]);
+        D2MissilesTxt* pMissileTxt = D2Common::DATATBLS::MissileTbls::GetMissleById(pSkillDesc->wDescMissile[0]);
         if (!pMissileTxt) {
           return 0;
         }
@@ -3854,7 +3854,7 @@ BOOL __fastcall ProcessDescLine(::UNIT * pUnit, uint16_t * pwszOutput, D2SkillsT
       }
       case 29:
       {
-        D2MissilesTxt* pMissileTxt = D2Common::DATATBLS::MissileTbls::GetMissleById(pSkillDesc->descmissile[0]);
+        D2MissilesTxt* pMissileTxt = D2Common::DATATBLS::MissileTbls::GetMissleById(pSkillDesc->wDescMissile[0]);
         if (!pMissileTxt) {
           return 0;
         }
@@ -3863,7 +3863,7 @@ BOOL __fastcall ProcessDescLine(::UNIT * pUnit, uint16_t * pwszOutput, D2SkillsT
         break;
       }
       case 30:
-        pMissileTxt = D2Common::DATATBLS::MissileTbls::GetMissleById(pSkillDesc->descmissile[0]);
+        pMissileTxt = D2Common::DATATBLS::MissileTbls::GetMissleById(pSkillDesc->wDescMissile[0]);
         if (!pMissileTxt) {
           return 0;
         }
@@ -3880,7 +3880,7 @@ BOOL __fastcall ProcessDescLine(::UNIT * pUnit, uint16_t * pwszOutput, D2SkillsT
       case 31:
       {
         D2DifficultyLevelsTxt* pDifficultyTxt = D2Common::DATATBLS::DataTbls::GetDifficultyLevels(GAME::Game::GetDificulity());
-        int nDivisor = pDifficultyTxt->AiCurseDivisor;
+        int nDivisor = pDifficultyTxt->nMonsterAICurseDivisor;
         sFormatValueWithSign(pwszOutput, nTextA, nDivisor > 0 ? nCalcA / nDivisor : nCalcA, 0);
         break;
       }
@@ -3984,7 +3984,7 @@ BOOL __fastcall ProcessDescLine(::UNIT * pUnit, uint16_t * pwszOutput, D2SkillsT
         break;
       }
       case 50:
-        sDescLineMissileDamage(pUnit, pwszOutput, nTextA, (int)pSkillDesc->descmissile[0], nSkillLevel);
+        sDescLineMissileDamage(pUnit, pwszOutput, nTextA, (int)pSkillDesc->wDescMissile[0], nSkillLevel);
         break;
       case 51:
         sFormatStringWithCalc(pwszOutput, nCalcA, nTextA);

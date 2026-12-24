@@ -943,7 +943,7 @@ int __stdcall GetTradePlayerGoldAmount() {
 
 // 1.14d mac: 000f47e8
 void __fastcall TradeSendGoldToPartner(uint32_t nGoldAmount) {
-    if (UI::Trade::g_nTradeWindowState != 4 && UI::Trade::g_nTradeWindowState != 5 && UI::Trade::g_nTradeWindowState != 6) {
+    if (UI::Trade::g_nTradeWindowState != TRADE_WE_APPROVED_THEY_NO && UI::Trade::g_nTradeWindowState != TRADE_WE_NO_THEY_APPROVED && UI::Trade::g_nTradeWindowState != TRADE_WE_APPROVED_THEY_APPROVED) {
       uint32_t nPlayerGold = D2Common::Stats::StatsEx::StatsGetCurrentStat(UNIT::Player::GetPlayerUnitUI(), STATS_GOLD, 0);
       if (nGoldAmount >= nPlayerGold) {
         gnTradePlayerGoldAmount = nPlayerGold;
@@ -957,18 +957,18 @@ void __fastcall TradeSendGoldToPartner(uint32_t nGoldAmount) {
     }
 
     GAME::Msg::D2GSSendShortShortShort(0x4f, 7, 0, 0);
-    UI::Trade::g_nTradeWindowState = 3;
+    UI::Trade::g_nTradeWindowState = TRADE_WE_NO_THEY_NO;
 }
 
 // 1.14d mac: 000f489d
 int __stdcall TradeIsTradeThrottled() {
-    if (UI::Trade::g_nTradeWindowState == 7) {
+    if (UI::Trade::g_nTradeWindowState == TRADE_WAITING_FOR_SERVER) {
       DWORD dwTickCount;
       if (UI::Trade::gdwTradeThrottleTimestamp != -1) {
         dwTickCount = GetTickCount();
         if (dwTickCount > UI::Trade::gdwTradeThrottleTimestamp + 30000U) {
           UI::Inv::ResetShopState();
-          UI::Trade::g_nTradeWindowState = 0;
+          UI::Trade::g_nTradeWindowState = TRADE_IDLE;
           UI::ui::CloseTradeWindow(0);
           GAME::Msg::SendLeaveGame();
           ClientModeInGame::SetExitVar1(0);

@@ -31,7 +31,7 @@ struct Blocks {
     void Add(int nX, int nY) {
         ROOM * p = D2cRoomAt(nX, nY);
         REQUIRE(p != nullptr);
-        eCollisionFlags * pCell = &p->pCollisionGrid->pMapStart[(nY - p->tCoords.nBackCornerGameY) * p->tCoords.nSizeGameX + (nX - p->tCoords.nBackCornerGameX)];
+        eCollisionFlags * pCell = &p->pCollisionGrid->pwMap[(nY - p->tCoords.nBackCornerGameY) * p->tCoords.nSizeGameX + (nX - p->tCoords.nBackCornerGameX)];
         tCells.push_back(pCell);
         tSaved.push_back(*pCell);
         *pCell = (eCollisionFlags)(*pCell | kBlockBit);
@@ -92,16 +92,16 @@ TEST_CASE("d2common: a full path check passes clear ground and stops at a blocke
     D2PathTypeArg tArg = PathArg(pOwner, nX, nY + 2, nX + 8, nY + 2);
     D2DynamicPathStrc * p = &pOwner->dyn;
     // Unit steps along the row.
-    p->dwPathPoints = 0;
+    p->nPathLength = 0;
     for (int i = 1; i <= 8; ++i) {
-        p->PathPoints[p->dwPathPoints++] = Point(nX + i, nY + 2);
+        p->PathPoints[p->nPathLength++] = Point(nX + i, nY + 2);
     }
     CHECK(DPath::CheckFullPath(&tArg) == 1);
     // Long legs are ray-tested at the path's speed; with no speed a long leg fails.
-    p->dwPathPoints = 0;
-    p->PathPoints[p->dwPathPoints++] = Point(nX + 5, nY + 2);
-    p->PathPoints[p->dwPathPoints++] = Point(nX + 8, nY + 4);
-    p->PathPoints[p->dwPathPoints++] = Point(nX + 1, nY);
+    p->nPathLength = 0;
+    p->PathPoints[p->nPathLength++] = Point(nX + 5, nY + 2);
+    p->PathPoints[p->nPathLength++] = Point(nX + 8, nY + 4);
+    p->PathPoints[p->nPathLength++] = Point(nX + 1, nY);
     p->dwVelocity = 0x800;
     CHECK(DPath::CheckFullPath(&tArg) == 1);
     p->dwVelocity = 0;
@@ -112,26 +112,26 @@ TEST_CASE("d2common: a full path check passes clear ground and stops at a blocke
         // A cell on the first long leg (x-major) and one on a unit step.
         tBlocks.Add(nX + 4, nY + 2);
         CHECK(DPath::CheckFullPath(&tArg) == 0);
-        p->dwPathPoints = 0;
+        p->nPathLength = 0;
         for (int i = 1; i <= 3; ++i) {
-            p->PathPoints[p->dwPathPoints++] = Point(nX + i, nY + 2);
+            p->PathPoints[p->nPathLength++] = Point(nX + i, nY + 2);
         }
         CHECK(DPath::CheckFullPath(&tArg) == 1);
-        p->PathPoints[p->dwPathPoints++] = Point(nX + 4, nY + 2);
+        p->PathPoints[p->nPathLength++] = Point(nX + 4, nY + 2);
         CHECK(DPath::CheckFullPath(&tArg) == 0);
         // A y-major leg past a blocked cell of its column.
         tBlocks.Add(nX + 7, nY + 3);
         tArg.tStartCoord = Point(nX + 7, nY);
-        p->dwPathPoints = 0;
-        p->PathPoints[p->dwPathPoints++] = Point(nX + 7, nY + 4);
+        p->nPathLength = 0;
+        p->PathPoints[p->nPathLength++] = Point(nX + 7, nY + 4);
         CHECK(DPath::CheckFullPath(&tArg) == 0);
         tArg.tStartCoord = Point(nX + 8, nY);
-        p->dwPathPoints = 0;
-        p->PathPoints[p->dwPathPoints++] = Point(nX + 8, nY + 4);
+        p->nPathLength = 0;
+        p->PathPoints[p->nPathLength++] = Point(nX + 8, nY + 4);
         CHECK(DPath::CheckFullPath(&tArg) == 1);
     }
     // An empty path is valid.
-    p->dwPathPoints = 0;
+    p->nPathLength = 0;
     CHECK(DPath::CheckFullPath(&tArg) == 1);
     free(pOwner);
 }
@@ -197,11 +197,11 @@ TEST_CASE("d2common: the local A* gives up at once when all eight cells around a
                 tBlocks.Add(nTX + aCells[i][0], nTY + aCells[i][1]);
             }
         }
-        pOwner->dyn.dwPathPoints = 0;
+        pOwner->dyn.nPathLength = 0;
         const int nPoints = DPath::FindPathAStarLocalPool(&tArg);
         if (nFree == 8) {
             CHECK(nPoints == 0);
-            CHECK(pOwner->dyn.dwPathPoints == 0);
+            CHECK(pOwner->dyn.nPathLength == 0);
         } else {
             CHECK(nPoints > 0);
         }

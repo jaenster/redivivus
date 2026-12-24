@@ -168,7 +168,7 @@ int __stdcall QServerCountClientsWithStatusFlag0x20() {
     SCLIENT** ppClientBucket = QServerClientBucketById;
     do {
       for (pClient = *ppClientBucket; pClient; pClient = pClient->ptSrvNext) {
-        if (pClient->nCharacterStatus & 0x20) {
+        if (pClient->wPlayerFlags & 0x20) {
           nMatchCount++;
         }
       }
@@ -196,7 +196,7 @@ void __stdcall TaskInitClock() {
 // 1.14d mac: 00218f12
 void __fastcall AutoCompleteIfHighLevel(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_ToolsOfTheTrade, QUESTSTATE_Completed);
     if (bResult == 1) {
       return;
@@ -222,7 +222,7 @@ void __fastcall AutoCompleteIfHighLevel(::SGAMEDATA * pGame, ::UNIT * pUnit, voi
 // 1.14d mac: 0022436f
 void __fastcall SetTaintedSunRewardOnPartyMember(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::UnitGetPlayerInfo(pUnit);
-    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->nDifficulty];
+    D2BitBufferStrc* pBitBuffer = pPlayerData->pQuestRecord[pGame->bDifficultyLevel];
     BOOL bResult = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheTaintedSun, QUESTSTATE_Completed);
     if (bResult == 1) {
       return;

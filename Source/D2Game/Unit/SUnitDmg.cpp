@@ -332,7 +332,7 @@ int32_t __fastcall DamageGetMonsterColdEffect(::SGAMEDATA * pGame, ::UNIT * pMon
       nVictimClassId = UnitGetClass(pMonster);
       D2MonStatsTxt* pMonStatsTxt = nVictimClassId >= 0 && nVictimClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + nVictimClassId : nullptr;
       if (pMonStatsTxt) {
-        return (int)pMonStatsTxt->aColdEffect[pGame->nDifficulty];
+        return (int)pMonStatsTxt->aColdEffect[pGame->bDifficultyLevel];
       }
     }
 
@@ -358,14 +358,14 @@ static void __stdcall sDamageApplyCold(::UNIT * pUnit, int32_t nColdLength, ::UN
       if (!pMonStatsTxt) {
         nColdEffectPct = -0x32;
       } else {
-        nColdEffectPct = (int)pMonStatsTxt->aColdEffect[pGame->nDifficulty];
+        nColdEffectPct = (int)pMonStatsTxt->aColdEffect[pGame->bDifficultyLevel];
       }
     }
     if (!nColdEffectPct) {
       return;
     }
     if (pUnit2 && UnitGetType(pUnit2) == UNIT_MONSTER && nColdEffectPct < 0) {
-      const int nColdDivisor = D2Common::DATATBLS::DataTbls::GetDifficultyLevels((uint32_t)pGame->nDifficulty)->MonsterColdDivisor;
+      const int nColdDivisor = D2Common::DATATBLS::DataTbls::GetDifficultyLevels((uint32_t)pGame->bDifficultyLevel)->nMonsterColdDivisor;
       if (nColdDivisor) {
         nColdLength /= nColdDivisor;
       }
@@ -410,11 +410,11 @@ void __fastcall StatExpireCallbackResumeAI(::UNIT * pUnit, eD2States eState, D2S
       }
 
       ::SGAMEDATA* pGame = SUnit::GetGamePointer(pUnit);
-      if (!(pGame && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.pUnitDataMonster)) {
+      if (!(pGame && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->uTypeData.ptMonsterInfo)) {
         return;
       }
 
-      D2MonStatsTxt* pMonStatsTxt = pUnit->uTypeData.pUnitDataMonster->pMonStatsTxt;
+      D2MonStatsTxt* pMonStatsTxt = pUnit->uTypeData.ptMonsterInfo->pMonStatsTxt;
       if (!pMonStatsTxt) {
         return;
       }
@@ -422,7 +422,7 @@ void __fastcall StatExpireCallbackResumeAI(::UNIT * pUnit, eD2States eState, D2S
       if (GAME_IsSinglePlayer(pGame)) {
         nAIResumeDelay = pMonStatsTxt->aidel[0];
       } else {
-        nAIResumeDelay = pMonStatsTxt->aidel[pGame->nDifficulty];
+        nAIResumeDelay = pMonStatsTxt->aidel[pGame->bDifficultyLevel];
       }
 
       if (nAIResumeDelay <= 0) {
@@ -473,7 +473,7 @@ static void __stdcall sDamageApplyFreeze(::UNIT * pUnit, int32_t nFreezeFrames, 
       return;
     }
     if (GetTypeInline(pUnit2) == UNIT_MONSTER) {
-      const uint8_t nDifficulty = pGame->nDifficulty;
+      const uint8_t nDifficulty = pGame->bDifficultyLevel;
       const int nFreezeDivisor = D2Common::DATATBLS::DataTbls::GetDifficultyLevels(nDifficulty)->nMonsterFreezeDivisor;
       if (!nFreezeDivisor) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x254);
@@ -863,10 +863,10 @@ static int32_t sDamageCalcResistance(D2ResistTableEntry * pEntry, D2DamageContex
     nResist = DamageApplyResistPierce(pEntry, pCtx, nResist);
 
     if (!pCtx->bDefenderIsMonster && pEntry->eResistStat != STATS_DAMAGERESIST && pEntry->eResistStat != STATS_MAGICRESIST) {
-      if (pCtx->pGame->bExpansion) {
+      if (pCtx->pGame->fExpansion) {
         nResist += pCtx->pDiffLevels->ResistPenalty;
       } else {
-        switch (pCtx->pGame->nDifficulty) {
+        switch (pCtx->pGame->bDifficultyLevel) {
           case 1:
             nResist -= 20;
             break;
@@ -1251,7 +1251,7 @@ void __fastcall DamageApplyDefensiveReduction(::SGAMEDATA * pGame, ::UNIT * pUni
     const int nResistTableEntries = _countof(gaDefenseReductionTable);
     D2DamageContext dmgCtx;
     dmgCtx.pGame = pGame;
-    dmgCtx.pDiffLevels = D2Common::DATATBLS::DataTbls::GetDifficultyLevels(pGame->nDifficulty);
+    dmgCtx.pDiffLevels = D2Common::DATATBLS::DataTbls::GetDifficultyLevels(pGame->bDifficultyLevel);
     dmgCtx.pAttacker = pUnit2;
     dmgCtx.pDefender = pUnit;
     dmgCtx.pDamage = pBypassFlags;
@@ -1326,7 +1326,7 @@ using ::D2Common::Units::GetTypeInline;
 
 static inline D2UnitDataMonsterStrc * GetMonsterDataInline(::UNIT * pUnit) {
     if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER) {
-        return pUnit->uTypeData.pUnitDataMonster;
+        return pUnit->uTypeData.ptMonsterInfo;
     }
     return nullptr;
 }
@@ -1341,7 +1341,7 @@ uint32_t __thiscall DamageGetMonsterDrainEffectiveness(::UNIT * pMonster, ::SGAM
       return 0;
     }
 
-    return (uint32_t)nMonsterIndex->aDrain[pGame->nDifficulty];
+    return (uint32_t)nMonsterIndex->aDrain[pGame->bDifficultyLevel];
 }
 
 // LEECH CALCULATION: % of physical damage dealt, AFTER DR.
@@ -1370,7 +1370,7 @@ static void __stdcall sDamageApplyLifeAndManaLeech(::SGAMEDATA * pGame, ::UNIT *
         return;
       }
 
-      nDrain = pMonStats->aDrain[pGame->nDifficulty];
+      nDrain = pMonStats->aDrain[pGame->bDifficultyLevel];
       if (nDrain <= 0) {
         return;
       }
@@ -1380,7 +1380,7 @@ static void __stdcall sDamageApplyLifeAndManaLeech(::SGAMEDATA * pGame, ::UNIT *
     pDmgStrc->dwManaLeech *= 64;
     if (pAttacker && UnitGetType(pAttacker) == UNIT_PLAYER) {
       ::SGAMEDATA* pAttackerGame = SUnit::GetGamePointer(pAttacker);
-      D2DifficultyLevelsTxt* pDiffLevels = D2Common::DATATBLS::DataTbls::GetDifficultyLevels(pAttackerGame->nDifficulty);
+      D2DifficultyLevelsTxt* pDiffLevels = D2Common::DATATBLS::DataTbls::GetDifficultyLevels(pAttackerGame->bDifficultyLevel);
       if (pDiffLevels->LifeStealDivisor) {
         pDmgStrc->dwLifeLeech /= pDiffLevels->LifeStealDivisor;
       }
@@ -2763,7 +2763,7 @@ uint32_t __fastcall DamageCheckBlockAndEvasion(::SGAMEDATA * pGame, ::UNIT * pUn
       return uBlockResult;
     }
 
-    int nBlockRate = D2Common::Units::GetBlockRate(pDefUnit, pGame->bExpansion);
+    int nBlockRate = D2Common::Units::GetBlockRate(pDefUnit, pGame->fExpansion);
     if (nBlockRate <= 0) {
       uBlockResult = sDamageCheckDefenseEvasion(bIsMissile, pDefUnit, pUnit);
       return uBlockResult;
@@ -2965,7 +2965,7 @@ static uint32_t __stdcall sCalcExperience(::SGAMEDATA * pGame, uint32_t nBaseXp,
         return 0;
       }
 
-      D2HirelingTxt* pHirelingTxt = D2Common::DATATBLS::MonsterTbls::GetHirelingText(pGame->bExpansion, pPetData->nType, nMercLevel);
+      D2HirelingTxt* pHirelingTxt = D2Common::DATATBLS::MonsterTbls::GetHirelingText(pGame->fExpansion, pPetData->nType, nMercLevel);
       if (!pHirelingTxt) {
         return 0;
       }
@@ -3170,7 +3170,7 @@ static void __stdcall sSendMercExperience(::SGAMEDATA * pGame, ::UNIT * pUnit, :
       return;
     }
 
-    D2HirelingTxt* pHirelingTxt = D2Common::DATATBLS::MonsterTbls::GetHirelingText(pGame->bExpansion, pPetData->nType, nMercLevel);
+    D2HirelingTxt* pHirelingTxt = D2Common::DATATBLS::MonsterTbls::GetHirelingText(pGame->fExpansion, pPetData->nType, nMercLevel);
     if (!pHirelingTxt) {
       return;
     }
@@ -3289,7 +3289,7 @@ void __fastcall DamageSetUnitToLevel(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_
       return;
     }
 
-    D2HirelingTxt* pHirelingTxt = D2Common::DATATBLS::MonsterTbls::GetHirelingText(pGame->bExpansion, pPetData->nType, nCurrentLevel);
+    D2HirelingTxt* pHirelingTxt = D2Common::DATATBLS::MonsterTbls::GetHirelingText(pGame->fExpansion, pPetData->nType, nCurrentLevel);
     if (!pHirelingTxt) {
       return;
     }

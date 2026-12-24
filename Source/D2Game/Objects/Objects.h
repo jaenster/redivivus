@@ -128,7 +128,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2ObjectsTxt {
     /* 0x199 */ char nTgtFY;
     /* 0x19A */ char nTgtBX;
     /* 0x19B */ char nTgtBY;
-    /* 0x19C */ char Damage;
+    /* 0x19C */ char bDamage;
     /* 0x19D */ bool CollisionSubst;
     /* 0x19E */ uint8_t field_0x19e;
     /* 0x19F */ uint8_t field_0x19f;
