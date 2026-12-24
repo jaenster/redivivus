@@ -83,7 +83,8 @@ int __fastcall GetFirstBitThunk(int dwMask) {
     return nLowestBit;
 }
 
-uint32_t __stdcall PaletteGetColorShiftIndex(int32_t nIndex, uint32_t dwMask) {
+// Not about colours: puts direction nIndex of a sprite with 1, 2, 4 ... 32 directions in drawing order.
+uint32_t __stdcall PaletteGetColorShiftIndex(int32_t nIndex, uint32_t nNumberOfDirections) {
     // Static local variables (originally global data)
     static uint32_t gdwPaletteTableSize[736] = {
     0x0,
@@ -824,7 +825,7 @@ uint32_t __stdcall PaletteGetColorShiftIndex(int32_t nIndex, uint32_t dwMask) {
     0x3f
 }; D2_STATIC_GUARD(gdwPaletteTableSize, "D2CMP::Pallete::PaletteGetColorShiftIndex::gdwPaletteTableSize");
 
-    int32_t nLowestBit = D2Hell::GetFirstBit(dwMask);
+    int32_t nLowestBit = D2Hell::GetFirstBit(nNumberOfDirections);
     return gdwPaletteTableSize[nLowestBit * 0x20 + nIndex];
 }
 

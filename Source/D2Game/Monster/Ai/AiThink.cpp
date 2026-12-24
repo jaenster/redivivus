@@ -377,12 +377,12 @@ void __fastcall AttachCorrectAiFuncToMonster(::SGAMEDATA * pGame, ::UNIT * pUnit
     memset(pMonsterAiGeneral->nArgs, 0, sizeof(pMonsterAiGeneral->nArgs));
     Ai::AiGeneral::ResetAiGeneralStrc(pGame, pUnit);
 
-    D2AiListStrc* pAiListEntry = GetAiFuncFromTable(pUnit, nFunctionId);
-    if (!pAiListEntry) {
+    D2AiListStrc* pAiThink = GetAiFuncFromTable(pUnit, nFunctionId);
+    if (!pAiThink) {
       return;
     }
 
-    if (pAiListEntry->pfnThinkInit) {
+    if (pAiThink->pfnThinkInit) {
       D2AiParamStrc sAiParam;
       memset(&sAiParam, 0, sizeof(sAiParam));
       sAiParam.ptAi = pMonsterAiGeneral;
@@ -392,10 +392,10 @@ void __fastcall AttachCorrectAiFuncToMonster(::SGAMEDATA * pGame, ::UNIT * pUnit
         return;
       }
 
-      pAiListEntry->pfnThinkInit(pGame, pUnit, &sAiParam);
+      pAiThink->pfnThinkInit(pGame, pUnit, &sAiParam);
     }
 
-    AI_Main pfnFunction = pAiListEntry->fpMain;
+    AI_Main pfnFunction = pAiThink->fpMain;
     if (!pfnFunction) {
       pfnFunction = ThinkIdle;
     }

@@ -325,7 +325,7 @@ namespace D2Client::UNIT::Monster {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
-// Iterates the monster's MonUModList (up to 9 modifiers) and calls, for each slot, the function pointer at gapMonUniqueModDispatchTable[modIdx*5 + nIndex], passing bIsChampion. nIndex selects the lifecycle phase (e.g. apply, remove). Skips null entries. Guards: unit must be a monster with valid pMonData and a non-null mod list.
+// Iterates the monster's MonUModList (up to 9 modifiers) and calls, for each slot, the function pointer at spfnUniqueModMode[modIdx*5 + nIndex], passing bIsChampion. nIndex selects the lifecycle phase (e.g. apply, remove). Skips null entries. Guards: unit must be a monster with valid pMonData and a non-null mod list.
 void __stdcall MonUniqueDispatchModifierByIndex(struct UNIT * pUnit, struct UNIT * pUnit2, int32_t nIndex);
 void __fastcall MonUniqueDispatchModIdle(struct UNIT * pUnit);
 void __fastcall MonUniqueDispatchModWalk(struct UNIT * pUnit);

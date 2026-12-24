@@ -83,8 +83,8 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2CorpseStrc {
 #ifndef D2_DEFINED_D2GridScreenCoordinates
 #define D2_DEFINED_D2GridScreenCoordinates
 struct D2GridScreenCoordinates {
-    /* 0x00 */ uint8_t bGridX; // Grid column count (low byte of former nGridX int)
-    /* 0x01 */ uint8_t bGridY; // Grid row count (high byte of former nGridX int)
+    /* 0x00 */ uint8_t bRows; // cells across: the original counts rows from left to right
+    /* 0x01 */ uint8_t bCols; // cells down
     /* 0x02 */ short pad_02; // Padding
     /* 0x04 */ int nPixelLeft; // Grid left pixel edge (screen X)
     /* 0x08 */ int nRight;
@@ -133,8 +133,8 @@ struct D2InventoryGridStrc {
 struct D2InventorySizesStrc {
     operator uint16_t() const { return *reinterpret_cast<const uint16_t*>(this); }
 
-    /* 0x00 */ uint8_t bGridX;
-    /* 0x01 */ uint8_t bGridY;
+    /* 0x00 */ uint8_t bRows;
+    /* 0x01 */ uint8_t bCols;
 };
 
 #endif // D2_DEFINED_D2InventorySizesStrc
@@ -225,7 +225,7 @@ BOOL __stdcall CheckGridOccupancy(struct D2InventoryStrc * pInventory, struct UN
 BOOL __stdcall PlaceItemAtCoords(struct D2InventoryStrc * pInventory, struct UNIT * pUnit, int32_t nGridX, int32_t nGridY, int32_t eInvPage, int32_t nUnused, uint8_t bGridIndex);
 void __stdcall CheckDebug(char * szFilename, uint32_t nLine, struct D2InventoryStrc * pInventory, int32_t nX, int32_t nY, eInventoryPage eDebugPage, uint32_t dwUnused, uint8_t nInvPage);
 void __stdcall GetResurrectLevelOverride(struct D2InventoryStrc * pInventory);
-struct UNIT * __stdcall GetUnitAndXAndY(struct D2InventoryStrc * pInventory, int32_t nGridX, int32_t nGridY, int * pnOutX, int * pnOutY, int32_t eInvPage, uint8_t nGridSize);
+struct UNIT * __stdcall GetUnitAndXAndY(struct D2InventoryStrc * pInventory, int32_t nCurrRow, int32_t nCurrCol, int * pnOutX, int * pnOutY, int32_t eInvPage, uint8_t nGridSize);
 BOOL __stdcall GetItemAtBodyLoc(struct D2InventoryStrc * pInventory, struct UNIT * pUnit, int32_t eBodyLoc);
 struct UNIT * __stdcall INVENTORYGetBodyItemByLocation(struct D2InventoryStrc * pInventory, int32_t nGridOffset);
 // @wasnamed NullSub - one name on two different functions.

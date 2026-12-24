@@ -260,7 +260,7 @@ int32_t __stdcall LevelsGetMonLvlForDifficulty(eD2LevelId eLevel, eD2Difficulty 
 struct D2LevelDefsTxt * __fastcall LevelDefsGetLine(eD2LevelId eLevel);
 BOOL __stdcall LvlTypesCheckIfTypeIsAssignedToAct(int32_t nLvlTypeId, char nAct);
 void __stdcall GetLvlTypeFilename(int32_t nLvlType, int32_t nFileIndex, uint8_t * szFilename);
-int32_t __fastcall GetRandomCellNo(int32_t nLevelType, int32_t nOrientation, int32_t nIndex, int32_t nSubIndex);
+int32_t __fastcall GetRandomCellNo(int32_t eLevelType, int32_t nOrientation, int32_t nIndex, int32_t nSubIndex);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Common)
 // Builds the 142-column field-descriptor table for Levels.txt (palette/act/teleport flags, monster levels and densities per difficulty, object groups/probabilities, the mon/nmon/umon/cmon spawn lists and their counts, themes, sound env, waypoint, and the LevelName/LevelWarp/EntryFile strings) and compiles it into sgtDataTables.pTxtLevels via CompileTxt (row stride 0x220). Halts via Fog ErrorManager if more than 0x3ff levels. Post-compile per level row: converts LevelName/LevelWarp keys to wide strings via the string table, and counts the populated entries in the mon/nmon/umon lists (terminated by a negative id, max 0x19), storing the three counts in bytes preceding the mon array. __fastcall, pMemory = data-table pool. Called once at data-table load.

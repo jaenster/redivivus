@@ -588,7 +588,7 @@ void __fastcall SpawnAncientDeathMissile(::UNIT * pUnit) {
     D2Common::Units::Missile::SetTargetX(pMissile, GetGUIDInline(pTarget));
 }
 
-void __fastcall DispatchQuestEvent(int32_t nEventId) {
+void __fastcall DispatchQuestEvent(int32_t eTrigger) {
     // Static local variables (originally global data)
     static D2ClientQuestEventFn CLIENT_QuestEventHandlers[20] = {
     &D2Client::Source::ClientEngine::QuestEventDenOfEvilLightReset,
@@ -614,21 +614,21 @@ void __fastcall DispatchQuestEvent(int32_t nEventId) {
 }; D2_STATIC_GUARD(CLIENT_QuestEventHandlers, "D2Client::Source::ClientEngine::DispatchQuestEvent::CLIENT_QuestEventHandlers");
     static uint32_t gdwDenOfEvilEventFlags; D2_STATIC_GUARD_BSS(gdwDenOfEvilEventFlags, "D2Client::Source::ClientEngine::DispatchQuestEvent::gdwDenOfEvilEventFlags");
 
-    if (!(nEventId < 0x20)) {
+    if (!(eTrigger < 0x20)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1d9);
       exit(-1);
     }
-    if (!(nEventId < NUM_QUEST_TRIGGERS)) {
+    if (!(eTrigger < NUM_QUEST_TRIGGERS)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1da);
       exit(-1);
     }
 
-    gdwDenOfEvilEventFlags |= 1 << D2_SHIFT_COUNT(nEventId);
-    if (!CLIENT_QuestEventHandlers[nEventId]) {
+    gdwDenOfEvilEventFlags |= 1 << D2_SHIFT_COUNT(eTrigger);
+    if (!CLIENT_QuestEventHandlers[eTrigger]) {
       return;
     }
 
-    (*CLIENT_QuestEventHandlers[nEventId])();
+    (*CLIENT_QuestEventHandlers[eTrigger])();
     return;
 }
 

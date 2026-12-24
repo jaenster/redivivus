@@ -153,20 +153,20 @@ int32_t __stdcall GetDistanceBetweenUnits(UNIT * pUnit, UNIT * pUnit2) {
       nAbsY = -nAbsY;
     }
 
-    int32_t nUnitSize = Units::UnitCalculateSizeX(pUnit);
-    int32_t nUnit2Size = Units::UnitCalculateSizeX(pUnit2);
-    if (nAbsX < 8 && nAbsY < 8 && nUnitSize < 4 && nUnit2Size < 4) {
+    int32_t nFirstSizeX = Units::UnitCalculateSizeX(pUnit);
+    int32_t nSecondSizeX = Units::UnitCalculateSizeX(pUnit2);
+    if (nAbsX < 8 && nAbsY < 8 && nFirstSizeX < 4 && nSecondSizeX < 4) {
       int32_t nDistance = gnCollisionGridMaxNodes[nAbsX + 8 * nAbsY];
       if (nDistance < 0) {
         return 0;
       }
-      if (nUnitSize == 3 || nUnit2Size == 3) {
+      if (nFirstSizeX == 3 || nSecondSizeX == 3) {
         nDistance--;
       }
       if (nDistance < 0) {
         nDistance = 0;
       }
-      if (nUnitSize <= 1 || nUnit2Size <= 1) {
+      if (nFirstSizeX <= 1 || nSecondSizeX <= 1) {
         nDistance++;
       }
 

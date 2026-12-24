@@ -129,7 +129,7 @@ void __stdcall RecalcAfterRemove(struct UNIT * pUnit);
 void __stdcall UpdateResourceStats(struct UNIT * pUnit);
 // After a gem/rune is socketed into pUnit2 (worn by pUnit), recalculates all op=6/7 dependent stats on pUnit. Iterates pUnit2's full stat list, finds stats with op-dependent cross-references (opStat1/2/3), recalculates their combined values, and writes them back via sSetFullStatValue.
 void __stdcall ItemUpdateStatsAfterSocketing(struct UNIT * pUnit, struct UNIT * pUnit2);
-void __stdcall RemoveAndRecalc(struct UNIT * pUnit, struct D2StatListExStrc * pStatListEx);
+void __stdcall RemoveAndRecalc(struct UNIT * pUnit, struct D2StatListExStrc * pListVictim);
 void __stdcall RemoveFromOwnerAndRecalc(struct UNIT * pOwner, struct UNIT * pUnit);
 void __stdcall SetItemStatActive(struct UNIT * pUnit, struct UNIT * pItem, int32_t bActive);
 // Module-private: no other module references these

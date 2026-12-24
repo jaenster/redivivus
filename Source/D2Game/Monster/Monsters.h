@@ -93,7 +93,7 @@ uint32_t __fastcall CheckMonUModList(struct UNIT * pUnit);
 int32_t __fastcall GetBossNo2(::SGAMEDATA * pGame, struct UNIT * pUnit);
 // Rolls and assigns unique-modifier (UMod) enchantments to a newly spawned monster. If bResult is set, first rolls against the champion threshold (MonUMod.txt constants row 0) to potentially make the monster a champion instead; if champion, calls sSelectChampionMod and returns. Otherwise rolls 1+difficulty extra UMod slots, calls sMonumodRollRandomModifier up to that count (avoiding already-assigned mods via a local dedup table), and appends each selected UMod ID to pUnitDataMonster->MonUModList. Guards against stack overflow via security cookie.
 static void __stdcall RollAndAssignUMods(::SGAMEDATA * pGame, struct UNIT * pUnit, BOOL bResult);
-void __fastcall UmodDispatchInitFunc(struct UNIT * pUnit, int32_t nUModId, BOOL bApply);
+void __fastcall UmodDispatchInitFunc(struct UNIT * pUnit, int32_t eMod, BOOL bApply);
 // Applies the Amplify Damage curse (skill 0x42) from pUnit onto pAttacker. Validates attack eligibility and skill table bounds, then builds a D2StateExArgStrc with duration and stat values derived from skills.txt aura columns, calls SetStateWithExpiryTime to attach the state, and iterates remaining aura stats to add them to the resulting stat list.
 void __fastcall ApplyAmplifyDamageCurse(::SGAMEDATA * pGame, struct UNIT * pUnit, struct UNIT * pTarget, int32_t nSkillLevel);
 void __fastcall CastAmplifyDamageOnHit(::SGAMEDATA * pGame, struct UNIT * pUnit, uint32_t dwUnused1, int32_t bShouldTrigger);
@@ -130,7 +130,7 @@ void __fastcall ScheduleDeathEvent(::SGAMEDATA * pGame, struct UNIT * pUnit, int
 void __fastcall OnDeathTryScheduleRevive(::SGAMEDATA * pGame, struct UNIT * pUnit, uint32_t dwUnused1, int32_t dwUnused2);
 // AI callback that resurrects a monster that has just died via SKILL_SELFRESURRECT. Validates that the monster is dead, lacks a passive-state lock, is not a quest-flagged boss, is not Champion-aligned, and that its current tile is unblocked; if all checks pass, casts self-resurrection, clears the NOXP/NOTC flags, increments AI argument 1, and schedules the next think event.
 void __fastcall SelfResurrect(::SGAMEDATA * pGame, struct UNIT * pUnit, uint32_t dwUnused1, int32_t dwUnused2);
-// MonUMod handler, only reached through g_MonsterUModHandlerTable row 35. On death (or no unit) sets UNIT_STATE_SHATTER.
+// MonUMod handler, only reached through spfnUniqueModMode row 35. On death (or no unit) sets UNIT_STATE_SHATTER.
 void __fastcall ShatterOnDeath(::SGAMEDATA * pGame, struct UNIT * pUnit, uint32_t nUModId, int32_t nUnused);
 void __fastcall HandleMinionDeath(::SGAMEDATA * pGame, struct UNIT * pUnit, uint32_t dwUnused1, int32_t dwUnused2);
 // Initialises level and attack-rating stats for a monster unit spawned via a UMOD (unit-modifier) entry. Derives monster level from the room's level record and the game difficulty/expansion flags stored in the pUModEntry struct, clamped to minimum 1. Sets STATS_LEVEL and STATS_TOHIT (capped at 90). For specific monster class IDs 0x146-0x171 (elemental enchanted types), also adds elemental damage stats (fire, lightning, poison) scaled from the computed level. Halts with an internal error if pUnit is not a monster.
@@ -140,9 +140,9 @@ void __fastcall AoEPhysicalDamage(::SGAMEDATA * pGame, struct UNIT * pUnit, uint
 void __fastcall HandleModeTransition(::SGAMEDATA * pGame, struct UNIT * pUnit, uint32_t dwUnused1, int32_t dwUnused2);
 // Trigger suicide monster explosion. Loads MonStats treasure class, rolls damage, chooses missile based on TC result (fire/corpse/ice), spawns missile at unit location and applies area damage.
 void __fastcall SuicideExplosion(::SGAMEDATA * pGame, struct UNIT * pUnit, uint32_t nUnused1, uint32_t nUnused2);
-// MonUMod handler, only reached through g_MonsterUModHandlerTable row 40. On death (or no unit) spawns monster 0x227 and sets UNIT_STATE_CORPSE_NODRAW.
+// MonUMod handler, only reached through spfnUniqueModMode row 40. On death (or no unit) spawns monster 0x227 and sets UNIT_STATE_CORPSE_NODRAW.
 void __fastcall SpawnWormOnDeath(::SGAMEDATA * pGame, struct UNIT * pUnit, uint32_t nUModId, int32_t bUnique);
-// MonUMod handler, only reached through g_MonsterUModHandlerTable row 41. While alive: MONSTERAI_TriggerMageThink, then event 7 in 75 frames.
+// MonUMod handler, only reached through spfnUniqueModMode row 41. While alive: MONSTERAI_TriggerMageThink, then event 7 in 75 frames.
 void __fastcall MonumodUpdateAlwaysRunAi(::SGAMEDATA * pGame, struct UNIT * pUnit, uint32_t nUModId, int32_t bUnique);
 void __fastcall DispatchUModModeStart(::SGAMEDATA * pGame, struct UNIT * pUnit);
 void __fastcall DispatchUModModeChange(::SGAMEDATA * pGame, struct UNIT * pUnit);

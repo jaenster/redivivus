@@ -1069,11 +1069,11 @@ namespace D2Client::UNIT::Monster {
 // The server has its own list of modes, with another number for this one.
 enum : int { MODE_MISSILEFIRE = 4 };
 
-// Iterates the monster's MonUModList (up to 9 modifiers) and calls, for each slot, the function pointer at gapMonUniqueModDispatchTable[modIdx*5 + nIndex], passing bIsChampion. nIndex selects the lifecycle phase (e.g. apply, remove). Skips null entries. Guards: unit must be a monster with valid pMonData and a non-null mod list.
+// Iterates the monster's MonUModList (up to 9 modifiers) and calls, for each slot, the function pointer at spfnUniqueModMode[modIdx*5 + nIndex], passing bIsChampion. nIndex selects the lifecycle phase (e.g. apply, remove). Skips null entries. Guards: unit must be a monster with valid pMonData and a non-null mod list.
 // 1.14d mac: 0011d4a5
 void __stdcall MonUniqueDispatchModifierByIndex(::UNIT * pUnit, ::UNIT * pUnit2, int32_t nIndex) {
     // Static local variables (originally global data)
-    static fnMonUniqueModCallback gapMonUniqueModDispatchTable[216] = {
+    static fnMonUniqueModCallback spfnUniqueModMode[216] = {
     nullptr,
     nullptr,
     nullptr,
@@ -1290,7 +1290,7 @@ void __stdcall MonUniqueDispatchModifierByIndex(::UNIT * pUnit, ::UNIT * pUnit2,
     nullptr,
     nullptr,
     nullptr
-}; D2_STATIC_GUARD(gapMonUniqueModDispatchTable, "D2Client::UNIT::Monster::MonUniqueDispatchModifierByIndex::gapMonUniqueModDispatchTable");
+}; D2_STATIC_GUARD(spfnUniqueModMode, "D2Client::UNIT::Monster::MonUniqueDispatchModifierByIndex::spfnUniqueModMode");
 
     // codegen-chosen: the mod list and the champion flag come from forced-inline accessors that each test the unit afresh
     D2UnitDataMonsterStrc* pMonData = UNIT::MonUnique::MONUNIQUE_GetMonsterDataOfType(pUnit);
@@ -1302,14 +1302,14 @@ void __stdcall MonUniqueDispatchModifierByIndex(::UNIT * pUnit, ::UNIT * pUnit2,
     const uint32_t bIsChampion = UNIT::MonUnique::MONUNIQUE_TestMonTypeFlag(pUnit, 8);
     if (nIndex != MODE_MISSILEFIRE) {
       for (int i = 0; i < 9; i++) {
-        fnMonUniqueModCallback pfnHandler = gapMonUniqueModDispatchTable[(uint32_t)pUModList[i] * 5 + nIndex];
+        fnMonUniqueModCallback pfnHandler = spfnUniqueModMode[(uint32_t)pUModList[i] * 5 + nIndex];
         if (pfnHandler) {
           (*pfnHandler)(pUnit, (uint32_t)pUModList[i], bIsChampion);
         }
       }
     } else {
       for (int i = 0; i < 9; i++) {
-        fnMonUniqueModCallback pfnHandler2 = gapMonUniqueModDispatchTable[(uint32_t)pUModList[i] * 5 + nIndex];
+        fnMonUniqueModCallback pfnHandler2 = spfnUniqueModMode[(uint32_t)pUModList[i] * 5 + nIndex];
         if (pfnHandler2) {
           (*pfnHandler2)(pUnit2, (uint32_t)pUModList[i], bIsChampion);
         }

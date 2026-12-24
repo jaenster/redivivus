@@ -233,18 +233,18 @@ void __stdcall D2FileReadFileHaltTail(int nLine) {
     exit(-1);
 }
 
-uint32_t __fastcall D2FileOpenAndReadFile(D2PoolManagerStrc * pMemory, char * szText, void * pBuffer, uint32_t nBufSize) {
+uint32_t __fastcall D2FileOpenAndReadFile(D2PoolManagerStrc * pMemory, char * szText, void * pBuffer, uint32_t dwDestSize) {
     FILEREC* pFile;
     CheckIfFileExists(pMemory, szText, &pFile, 0);
     DWORD dwFileSize = ArchiveGetFileSize(pMemory, pFile, (LPDWORD)0x0);
-    if (nBufSize < dwFileSize) {
+    if (dwDestSize < dwFileSize) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa5);
       exit(-1);
     }
 
-    D2FileReadFile(pMemory, pFile, pBuffer, nBufSize);
+    D2FileReadFile(pMemory, pFile, pBuffer, dwDestSize);
     D2FileCloseFile(pMemory, pFile);
-    return nBufSize;
+    return dwDestSize;
 }
 
 // @sourcefile .\SRC\Archive.cpp

@@ -382,7 +382,7 @@ const F kFields11[] = {
     {"nNpcCount", RP_OFF(R11, nNpcCount), RP_SIZE(R11, nNpcCount) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pNpc", RP_OFF(R11, pNpc), RP_SIZE(R11, pNpc) / 1, 1, {0, 0, 0}, kPointer, Label::Own, 45, (uint32_t)sizeof(D2GameNpcArrayStrc), -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"sSeed", RP_OFF(R11, sSeed), RP_SIZE(R11, sSeed) / 1, 1, {0, 0, 0}, kStruct, Label::None, 1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"nNpcCount2", RP_OFF(R11, nNpcCount2), RP_SIZE(R11, nNpcCount2) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"TxtCtr", RP_OFF(R11, TxtCtr), RP_SIZE(R11, TxtCtr) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
 };
 #if defined(_WIN32) && defined(__i386__)
 static_assert(sizeof(R11) == 20, "D2GameNpcControlStrc: the i686 layout moved; regenerate the replay schema");
@@ -1518,10 +1518,10 @@ using R74 = D2InventoryGridInfoStrc;
 const F kFields74[] = {
     {"pFirstItem", RP_OFF(R74, pFirstItem), RP_SIZE(R74, pFirstItem) / 1, 1, {0, 0, 0}, kPointer, Label::Unit, 10, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"pLastItem", RP_OFF(R74, pLastItem), RP_SIZE(R74, pLastItem) / 1, 1, {0, 0, 0}, kPointer, Label::Unit, 10, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"bCols", RP_OFF(R74, bCols), RP_SIZE(R74, bCols) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"bRows", RP_OFF(R74, bRows), RP_SIZE(R74, bRows) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"bWidth", RP_OFF(R74, bWidth), RP_SIZE(R74, bWidth) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"bHeight", RP_OFF(R74, bHeight), RP_SIZE(R74, bHeight) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
     {"nPad", RP_OFF(R74, nPad), RP_SIZE(R74, nPad) / 1, 1, {0, 0, 0}, kScalar, Label::None, -1, 0, -1, -1, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
-    {"pGridCells", RP_OFF(R74, pGridCells), RP_SIZE(R74, pGridCells) / 1, 1, {0, 0, 0}, kPointer, Label::OwnArray, 148, (uint32_t)sizeof(RpPtr3), -1, -1, {2, 0, {{1, (uint8_t)RP_SIZE(R74, bCols), RP_OFF(R74, bCols)}, {1, (uint8_t)RP_SIZE(R74, bRows), RP_OFF(R74, bRows)}}, 0u}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
+    {"pGridCells", RP_OFF(R74, pGridCells), RP_SIZE(R74, pGridCells) / 1, 1, {0, 0, 0}, kPointer, Label::OwnArray, 148, (uint32_t)sizeof(RpPtr3), -1, -1, {2, 0, {{1, (uint8_t)RP_SIZE(R74, bWidth), RP_OFF(R74, bWidth)}, {1, (uint8_t)RP_SIZE(R74, bHeight), RP_OFF(R74, bHeight)}}, 0u}, -1, 0, 0, 0, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}, 0, {0, 0, {{0, 0, 0}, {0, 0, 0}}, 0}},
 };
 #if defined(_WIN32) && defined(__i386__)
 static_assert(sizeof(R74) == 16, "D2InventoryGridInfoStrc: the i686 layout moved; regenerate the replay schema");
@@ -6275,8 +6275,8 @@ void UnitKey(const void * pUnit, uint32_t * pnType, uint32_t * pnGuid) {
 const Schema & GeneratedSchema() {
     static const Schema s = {
         kRecords, 192, kRules, 11, kTxt, 8, 0, 10,
-        0xa15d03281acf4b07ull, HostTxtRange, UnitKey, Expr, kAssetKinds, 4,
-        0xcd9e1bde4af35110ull};
+        0x5cc55ed3e9bf2a44ull, HostTxtRange, UnitKey, Expr, kAssetKinds, 4,
+        0x547f4e5607ff7403ull};
     return s;
 }
 

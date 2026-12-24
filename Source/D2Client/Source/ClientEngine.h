@@ -47,7 +47,7 @@ void __stdcall QuestEventFreeAnyaFromIce();
 void __stdcall QuestEventNihlathakTransformation();
 void __stdcall QuestEventWorldstoneShake();
 void __fastcall SpawnAncientDeathMissile(struct UNIT * pUnit);
-void __fastcall DispatchQuestEvent(int32_t nEventId);
+void __fastcall DispatchQuestEvent(int32_t eTrigger);
 void __fastcall BossDeathBloodRaven(struct UNIT * pUnit);
 void __fastcall SpawnTowerMistEffect(struct UNIT * pUnit);
 void __fastcall SpawnOrbMistEffect(struct UNIT * pUnit);

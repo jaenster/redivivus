@@ -3461,10 +3461,10 @@ int __stdcall RollRunewordMostlikely(UNIT * pUnit, UNIT * pUnit2, uint32_t dwUnu
     return 1;
 }
 
-// Applies set-item partial and full set bonus properties to pUnit when equipping set item pUnit2 (nApplyFlags nonzero). Only acts on UNIT_ITEM of quality 5 (set). Resolves the item's SetItems/Sets txt lines, computes how many set pieces are equipped (GetEquippedSetItemsMask -> count via CountEquippedSetPieces), then iterates the set's partial-bonus property list up to that piece count and, if the full set is worn, its full-set property block, applying each valid property via sApplyPropertyToUnitStats(type 4). No return.
+// Applies set-item partial and full set bonus properties to pUnit when equipping set item pUnit2 (nUnitState, the state the stats go under, is not 0). Only acts on UNIT_ITEM of quality 5 (set). Resolves the item's SetItems/Sets txt lines, computes how many set pieces are equipped (GetEquippedSetItemsMask -> count via CountEquippedSetPieces), then iterates the set's partial-bonus property list up to that piece count and, if the full set is worn, its full-set property block, applying each valid property via sApplyPropertyToUnitStats(type 4). No return.
 // 1.14d mac: 0016b81f
-void __fastcall ApplySetBonuses(UNIT * pUnit, UNIT * pUnit2, int32_t nApplyFlags) {
-    if (!(nApplyFlags && (pUnit2 ? UnitGetType(pUnit2) : NUM_UNITTYPE) == UNIT_ITEM)) {
+void __fastcall ApplySetBonuses(UNIT * pUnit, UNIT * pUnit2, int32_t nUnitState) {
+    if (!(nUnitState && (pUnit2 ? UnitGetType(pUnit2) : NUM_UNITTYPE) == UNIT_ITEM)) {
       return;
     }
 
@@ -3495,7 +3495,7 @@ void __fastcall ApplySetBonuses(UNIT * pUnit, UNIT * pUnit2, int32_t nApplyFlags
       D2SetsTxtFStrc* pPartialEntry = (D2SetsTxtFStrc*)pSetsLine->aPartialBonus;
       do {
         if (pPartialEntry->nModOffset >= 0) {
-          sApplyPropertyToUnitStats(4, pUnit, pUnit2, nullptr, nEquipMask, 0, 0, pPartialEntry, nApplyFlags, 0, nullptr);
+          sApplyPropertyToUnitStats(4, pUnit, pUnit2, nullptr, nEquipMask, 0, 0, pPartialEntry, nUnitState, 0, nullptr);
         }
 
         nEquipMask++;
@@ -3513,7 +3513,7 @@ void __fastcall ApplySetBonuses(UNIT * pUnit, UNIT * pUnit2, int32_t nApplyFlags
         return;
       }
 
-      sApplyPropertyToUnitStats(4, pUnit, pUnit2, nullptr, nEquipMask, 0, 0, pSetPropEntry, nApplyFlags, 0, nullptr);
+      sApplyPropertyToUnitStats(4, pUnit, pUnit2, nullptr, nEquipMask, 0, 0, pSetPropEntry, nUnitState, 0, nullptr);
       nEquipMask++;
       pSetPropEntry++;
     } while ((int)nEquipMask < 8);

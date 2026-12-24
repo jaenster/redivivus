@@ -83,7 +83,7 @@ void __stdcall RestoreVelocityAndPathType(struct D2DynamicPathStrc * pDynamicPat
 int __stdcall GetPathType(struct D2DynamicPathStrc * pDynamicPath);
 void __stdcall SetDistance(struct D2DynamicPathStrc * pDynamicPath, uint8_t nDistance);
 uint8_t __stdcall GetDistance(struct D2DynamicPathStrc * pDynamicPath);
-void __stdcall OverwriteDistanceAndMaxDistance(struct D2DynamicPathStrc * pDynamicPath, uint8_t nDistance);
+void __stdcall OverwriteDistanceAndMaxDistance(struct D2DynamicPathStrc * pDynamicPath, uint8_t bDist);
 uint8_t __stdcall GetMaxDistance(struct D2DynamicPathStrc * pDynamicPath);
 eCollisionFlags __stdcall CheckAndGetCollisionFlag(struct D2DynamicPathStrc * pDynamicPath);
 // Hands back the ADDRESS of the caller's saved init-coordinate array, not a copy of a point:

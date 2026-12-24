@@ -139,7 +139,7 @@ static void sUnlinkItemFromList(UNIT * * pItemListHead, UNIT * pItem) {
 // 1.14d mac: 0016a7c4
 static BOOL __stdcall sIsGridRectEmpty(D2InventoryGridInfoStrc * pGridInfo, int32_t nStartCol, int32_t nStartRow, uint8_t byWidth, uint8_t byHeight) {
     for (int nRow = nStartRow; nRow < nStartRow + byHeight; nRow++) {
-      UNIT** pRowCells = &pGridInfo->pGridCells[nRow * pGridInfo->bCols];
+      UNIT** pRowCells = &pGridInfo->pGridCells[nRow * pGridInfo->bWidth];
       for (int nCol = nStartCol; nCol < nStartCol + byWidth; nCol++) {
         if (pRowCells[nCol]) {
           return FALSE;
@@ -152,7 +152,7 @@ static BOOL __stdcall sIsGridRectEmpty(D2InventoryGridInfoStrc * pGridInfo, int3
 
 static void __stdcall sFillGridRect(D2InventoryGridInfoStrc * pGridInfo, int32_t nStartCol, int32_t nStartRow, uint8_t byWidth, uint8_t byHeight, UNIT * pFillItem) {
     for (int nRow = nStartRow; nRow < nStartRow + byHeight; nRow++) {
-      UNIT** pRowCells = &pGridInfo->pGridCells[nRow * pGridInfo->bCols];
+      UNIT** pRowCells = &pGridInfo->pGridCells[nRow * pGridInfo->bWidth];
       for (int nCol = nStartCol; nCol < nStartCol + byWidth; nCol++) {
         pRowCells[nCol] = pFillItem;
       }
@@ -214,7 +214,7 @@ static void __stdcall sRemoveItemFromGrid(UNIT * pItem, D2InventoryGridInfoStrc 
         int nY = Units::UnitGetGameY(pItem);
         ITEMS::Items::GetItemsTxtWidthAndHeight(pItem, &nWidth, &nHeight, ".\\INVENTORY\\Inventory.cpp", 0x199);
         for (int nCellY = nY; nCellY < nY + (uint8_t)nHeight; nCellY++) {
-          UNIT** pRow = &pPageList->pGridCells[pPageList->bCols * nCellY];
+          UNIT** pRow = &pPageList->pGridCells[pPageList->bWidth * nCellY];
           for (int nCellX = nX; nCellX < nX + (uint8_t)nWidth; nCellX++) {
             pRow[nCellX] = 0;
           }
@@ -222,7 +222,7 @@ static void __stdcall sRemoveItemFromGrid(UNIT * pItem, D2InventoryGridInfoStrc 
       } else {
         int nX = Units::UnitGetGameX(pItem);
         int nY = Units::UnitGetGameY(pItem);
-        pPageList->pGridCells[(uint32_t)pPageList->bCols * nY + nX] = 0;
+        pPageList->pGridCells[(uint32_t)pPageList->bWidth * nY + nX] = 0;
       }
     }
 
@@ -415,14 +415,14 @@ static D2InventoryGridInfoStrc * __stdcall sReinitializeInventoryGrid(int32_t nN
         }
       } else {
         if (!pGridInfo->pGridCells) {
-          pGridInfo->bCols = pInventorySize->bGridX;
-          byWidth = pInventorySize->bGridY;
-          pGridInfo->bRows = byWidth;
-          pNewGrid = (UNIT**)D2_ALLOC_POOL_AT(pInventory->pMemory, (uint32_t)pGridInfo->bCols * (uint32_t)byWidth * sizeof(UNIT*), ".\\INVENTORY\\Inventory.cpp", 0x2d1);
+          pGridInfo->bWidth = pInventorySize->bRows;
+          byWidth = pInventorySize->bCols;
+          pGridInfo->bHeight = byWidth;
+          pNewGrid = (UNIT**)D2_ALLOC_POOL_AT(pInventory->pMemory, (uint32_t)pGridInfo->bWidth * (uint32_t)byWidth * sizeof(UNIT*), ".\\INVENTORY\\Inventory.cpp", 0x2d1);
           pGridInfo->pGridCells = pNewGrid;
-          memset(pNewGrid, 0, (uint32_t)pGridInfo->bCols * (uint32_t)pGridInfo->bRows * sizeof(UNIT*));
+          memset(pNewGrid, 0, (uint32_t)pGridInfo->bWidth * (uint32_t)pGridInfo->bHeight * sizeof(UNIT*));
         }
-        if (pGridInfo->bCols != pInventorySize->bGridX || pGridInfo->bRows != pInventorySize->bGridY) {
+        if (pGridInfo->bWidth != pInventorySize->bRows || pGridInfo->bHeight != pInventorySize->bCols) {
           return nullptr;
         }
       }
@@ -436,11 +436,11 @@ static D2InventoryGridInfoStrc * __stdcall sReinitializeInventoryGrid(int32_t nN
       memset(pGridInfo + pInventory->nGridCount, 0, (nNewGridSize - pInventory->nGridCount + 1) * sizeof(D2InventoryGridInfoStrc));
       pInventory->nGridCount = nNewGridSize + 1;
       pGridInfo = pInventory->pGrids + nNewGridSize;
-      pGridInfo->bCols = pInventorySize->bGridX;
-      pGridInfo->bRows = pInventorySize->bGridY;
-      pNewGrid = (UNIT**)D2_ALLOC_POOL_AT(pInventory->pMemory, (uint32_t)pGridInfo->bCols * (uint32_t)pGridInfo->bRows * sizeof(UNIT*), ".\\INVENTORY\\Inventory.cpp", 0x2eb);
+      pGridInfo->bWidth = pInventorySize->bRows;
+      pGridInfo->bHeight = pInventorySize->bCols;
+      pNewGrid = (UNIT**)D2_ALLOC_POOL_AT(pInventory->pMemory, (uint32_t)pGridInfo->bWidth * (uint32_t)pGridInfo->bHeight * sizeof(UNIT*), ".\\INVENTORY\\Inventory.cpp", 0x2eb);
       pGridInfo->pGridCells = pNewGrid;
-      memset(pNewGrid, 0, (uint32_t)pGridInfo->bCols * (uint32_t)pGridInfo->bRows * sizeof(UNIT*));
+      memset(pNewGrid, 0, (uint32_t)pGridInfo->bWidth * (uint32_t)pGridInfo->bHeight * sizeof(UNIT*));
     }
 
     return pGridInfo;
@@ -541,7 +541,7 @@ static BOOL __stdcall sPlaceItemInGrid(D2InventoryStrc * pInventory, UNIT * pUni
     D2GridScreenCoordinates sGridDims;
     if (nInventoryGrid >= INVENTORY_GRID_INVENTORY) {
       DATATBLS::TokTbls::GetGridDimensions(nInventoryPage, 0, &sGridDims);
-      if (nX < 0 || nX + nWidth > sGridDims.bGridX || nY < 0 || nY + nHeight > sGridDims.bGridY) {
+      if (nX < 0 || nX + nWidth > sGridDims.bRows || nY < 0 || nY + nHeight > sGridDims.bCols) {
         return 0;
       }
 
@@ -677,7 +677,7 @@ UNIT * __stdcall GetLastItem(D2InventoryStrc * pInventory) {
 // 1.14d mac: 0016a9d4
 // Whether a byWidth x byHeight item fits inside the grid at (nX, nY) on empty cells.
 static inline BOOL INVENTORY_CanItemBePlacedAtPosInline(D2InventoryGridInfoStrc * pGridInfo, int32_t nX, int32_t nY, uint8_t byWidth, uint8_t byHeight) {
-    if (byWidth + nX > pGridInfo->bCols || byHeight + nY > pGridInfo->bRows) {
+    if (byWidth + nX > pGridInfo->bWidth || byHeight + nY > pGridInfo->bHeight) {
       return FALSE;
     }
 
@@ -696,7 +696,7 @@ static uint8_t __stdcall sCalcGridPlacementScore(D2InventoryGridInfoStrc * pGrid
     if (nX > 0) {
       const int nLeft = nX - 1;
       for (int nRow = nY; nRow < nY + byHeight; nRow++) {
-        if (pGridInfo->pGridCells[nLeft + nRow * pGridInfo->bCols]) {
+        if (pGridInfo->pGridCells[nLeft + nRow * pGridInfo->bWidth]) {
           nScore++;
         }
       }
@@ -705,9 +705,9 @@ static uint8_t __stdcall sCalcGridPlacementScore(D2InventoryGridInfoStrc * pGrid
     }
 
     const int nRight = nX + byWidth;
-    if (nRight < pGridInfo->bCols) {
+    if (nRight < pGridInfo->bWidth) {
       for (int nRow = nY; nRow < nY + byHeight; nRow++) {
-        if (pGridInfo->pGridCells[nRow * pGridInfo->bCols + nRight]) {
+        if (pGridInfo->pGridCells[nRow * pGridInfo->bWidth + nRight]) {
           nScore++;
         }
       }
@@ -718,7 +718,7 @@ static uint8_t __stdcall sCalcGridPlacementScore(D2InventoryGridInfoStrc * pGrid
     if (nY > 0) {
       const int nTop = nY - 1;
       for (int nCol = nX; nCol < nRight; nCol++) {
-        if (pGridInfo->pGridCells[nTop * pGridInfo->bCols + nCol]) {
+        if (pGridInfo->pGridCells[nTop * pGridInfo->bWidth + nCol]) {
           nScore++;
         }
       }
@@ -727,9 +727,9 @@ static uint8_t __stdcall sCalcGridPlacementScore(D2InventoryGridInfoStrc * pGrid
     }
 
     const int nBottom = nY + byHeight;
-    if (nBottom < pGridInfo->bRows) {
+    if (nBottom < pGridInfo->bHeight) {
       for (int nCol = nX; nCol < nRight; nCol++) {
-        if (pGridInfo->pGridCells[nBottom * pGridInfo->bCols + nCol]) {
+        if (pGridInfo->pGridCells[nBottom * pGridInfo->bWidth + nCol]) {
           nScore++;
         }
       }
@@ -747,9 +747,9 @@ static uint8_t __stdcall sCalcGridPlacementScore(D2InventoryGridInfoStrc * pGrid
 // Scans the grid (pGridInfo) in reverse column order for an empty rectangle that fits byItemWidth x byItemHeight, scoring each candidate via sCalcGridPlacementScore. Writes the best column and row to *ppnOutX/*pnOutY. Returns 1 if a valid placement was found, 0 otherwise. Exits early with score 1 if a perfect-score (0xFF) slot is found. Companion to sFindBestGridPosition (row-first scan).
 static BOOL __stdcall sFindBestPlacementWithScore(D2InventoryGridInfoStrc * pGridInfo, int * pnOutX, int * pnOutY, uint8_t byWidth, uint8_t byHeight) {
     uint8_t nBestScore = 0;
-    for (int nX = pGridInfo->bCols - 1; nX >= 0; nX--) {
-      for (int nY = pGridInfo->bRows - 1; nY >= 0; nY--) {
-        if (!pGridInfo->pGridCells[nX + nY * pGridInfo->bCols] && INVENTORY_CanItemBePlacedAtPosInline(pGridInfo, nX, nY, byWidth, byHeight)) {
+    for (int nX = pGridInfo->bWidth - 1; nX >= 0; nX--) {
+      for (int nY = pGridInfo->bHeight - 1; nY >= 0; nY--) {
+        if (!pGridInfo->pGridCells[nX + nY * pGridInfo->bWidth] && INVENTORY_CanItemBePlacedAtPosInline(pGridInfo, nX, nY, byWidth, byHeight)) {
           const uint8_t nScore = sCalcGridPlacementScore(pGridInfo, nX, byWidth, byHeight, nY);
           if (nScore > nBestScore) {
             nBestScore = nScore;
@@ -769,9 +769,9 @@ static BOOL __stdcall sFindBestPlacementWithScore(D2InventoryGridInfoStrc * pGri
 // Scans the grid (pGridInfo) in reverse column order for the first empty cell where an item of size byItemWidth x byItemHeight fits, verified by sIsGridRectEmpty. Writes the column to *pnOutX and row to *pnOutY. Returns 1 on success, 0 if no slot found. Does not score placements — use sFindBestGridPosition for scored placement.
 // 1.14d mac: 0016a91a
 static BOOL __stdcall sFindFirstEmptySlot(D2InventoryGridInfoStrc * pGridInfo, int * pnOutX, int * pnOutY, uint8_t byWidth, uint8_t byHeight) {
-    for (int nX = pGridInfo->bCols - 1; nX >= 0; nX--) {
-      for (int nY = 0; nY < pGridInfo->bRows; nY++) {
-        if (!pGridInfo->pGridCells[nX + nY * pGridInfo->bCols] && INVENTORY_CanItemBePlacedAtPosInline(pGridInfo, nX, nY, byWidth, byHeight)) {
+    for (int nX = pGridInfo->bWidth - 1; nX >= 0; nX--) {
+      for (int nY = 0; nY < pGridInfo->bHeight; nY++) {
+        if (!pGridInfo->pGridCells[nX + nY * pGridInfo->bWidth] && INVENTORY_CanItemBePlacedAtPosInline(pGridInfo, nX, nY, byWidth, byHeight)) {
           *pnOutX = nX;
           *pnOutY = nY;
           return TRUE;
@@ -800,9 +800,9 @@ static BOOL __stdcall sFindBestGridPosition(D2InventoryGridInfoStrc * pGridInfo,
     int nX;
     int nY;
     uint8_t nBestScore = 0;
-    for (nY = 0; nY < pGridInfo->bRows; nY++) {
-      for (nX = 0; nX < pGridInfo->bCols; nX++) {
-        if (!pGridInfo->pGridCells[nX + nY * pGridInfo->bCols] && INVENTORY_CanItemBePlacedAtPosInline(pGridInfo, nX, nY, byWidth, byHeight)) {
+    for (nY = 0; nY < pGridInfo->bHeight; nY++) {
+      for (nX = 0; nX < pGridInfo->bWidth; nX++) {
+        if (!pGridInfo->pGridCells[nX + nY * pGridInfo->bWidth] && INVENTORY_CanItemBePlacedAtPosInline(pGridInfo, nX, nY, byWidth, byHeight)) {
           const uint8_t nScore = sCalcGridPlacementScore(pGridInfo, nX, byWidth, byHeight, nY);
           if (nScore > nBestScore) {
             nBestScore = nScore;
@@ -821,9 +821,9 @@ static BOOL __stdcall sFindBestGridPosition(D2InventoryGridInfoStrc * pGridInfo,
 
 // Finds the first empty grid slot that fits byItemWidth x byItemHeight for non-player inventories (e.g. stash, cube), iterating column-major. Uses raw field offsets relative to pGridInfo->pOwner instead of the player-side grid accessors. Writes result to *pnOutX / *pnOutY. Returns 1 on success, 0 if no slot found. Note: the pGridInfo parameter is typed D2InventoryStrc* but used as a raw grid info block here.
 static BOOL __stdcall sFindBestGridPositionNonPlayer(D2InventoryGridInfoStrc * pGridInfo, int * pnOutX, int * pnOutY, uint8_t byWidth, uint8_t byHeight) {
-    for (int nX = 0; nX < pGridInfo->bCols; nX++) {
-      for (int nY = 0; nY < pGridInfo->bRows; nY++) {
-        if (!pGridInfo->pGridCells[nX + nY * pGridInfo->bCols] && INVENTORY_CanItemBePlacedAtPosInline(pGridInfo, nX, nY, byWidth, byHeight)) {
+    for (int nX = 0; nX < pGridInfo->bWidth; nX++) {
+      for (int nY = 0; nY < pGridInfo->bHeight; nY++) {
+        if (!pGridInfo->pGridCells[nX + nY * pGridInfo->bWidth] && INVENTORY_CanItemBePlacedAtPosInline(pGridInfo, nX, nY, byWidth, byHeight)) {
           *pnOutX = nX;
           *pnOutY = nY;
           return TRUE;
@@ -962,27 +962,27 @@ BOOL __stdcall CheckGridCollisions(D2InventoryStrc * pInventory, UNIT * pUnit, i
       return 0;
     }
 
-    D2GridScreenCoordinates sGridDims;
-    DATATBLS::TokTbls::GetGridDimensions(eInvPage, 0, &sGridDims);
-    D2InventoryGridInfoStrc* pGridInfo = sReinitializeInventoryGrid(nPage + 2, (D2InventorySizesStrc*)&sGridDims, pInventory);
+    D2GridScreenCoordinates tInvStats;
+    DATATBLS::TokTbls::GetGridDimensions(eInvPage, 0, &tInvStats);
+    D2InventoryGridInfoStrc* pGridInfo = sReinitializeInventoryGrid(nPage + 2, (D2InventorySizesStrc*)&tInvStats, pInventory);
     if (!pGridInfo) {
       return 0;
     }
 
     BOOL bFree = 1;
     for (int32_t nY = nGridY; nY < nGridY + (uint8_t)nItemHeight; ++nY) {
-      if (nY >= pGridInfo->bRows) {
+      if (nY >= pGridInfo->bHeight) {
         bFree = 0;
         break;
       }
 
       for (int32_t nX = nGridX; nX < nGridX + (uint8_t)nItemWidth; ++nX) {
-        if (nX >= pGridInfo->bCols) {
+        if (nX >= pGridInfo->bWidth) {
           bFree = 0;
           break;
         }
 
-        UNIT* pGridItem = pGridInfo->pGridCells[nX + nY * pGridInfo->bCols];
+        UNIT* pGridItem = pGridInfo->pGridCells[nX + nY * pGridInfo->bWidth];
         if (pGridItem) {
           bFree = 0;
           if (*ppCollidedItemOut == pGridItem) {
@@ -1031,7 +1031,7 @@ BOOL __stdcall CheckGridOccupancy(D2InventoryStrc * pInventory, UNIT * pUnit, in
     if (!pGridInfo) {
       return 0;
     }
-    if (nGridY + (uint8_t)nItemHeight > pGridInfo->bRows || nGridX + (uint8_t)nItemWidth > pGridInfo->bCols) {
+    if (nGridY + (uint8_t)nItemHeight > pGridInfo->bHeight || nGridX + (uint8_t)nItemWidth > pGridInfo->bWidth) {
       return 0;
     }
 
@@ -1039,7 +1039,7 @@ BOOL __stdcall CheckGridOccupancy(D2InventoryStrc * pInventory, UNIT * pUnit, in
     int32_t nItems = 0;
     for (int32_t nY = nGridY; nY < nGridY + (uint8_t)nItemHeight; ++nY) {
       for (int32_t nX = nGridX; nX < nGridX + (uint8_t)nItemWidth; ++nX) {
-        UNIT* pGridItem = pGridInfo->pGridCells[nX + nY * pGridInfo->bCols];
+        UNIT* pGridItem = pGridInfo->pGridCells[nX + nY * pGridInfo->bWidth];
         if (pGridItem) {
           *pnOutItem = pGridItem;
           D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::ItemsGetLine(Units::GetClassIdInline(pGridItem));
@@ -1087,8 +1087,8 @@ void __stdcall GetResurrectLevelOverride(D2InventoryStrc * pInventory) {
 }
 
 // 1.14d mac: 00168324
-UNIT * __stdcall GetUnitAndXAndY(D2InventoryStrc * pInventory, int32_t nGridX, int32_t nGridY, int * pnOutX, int * pnOutY, int32_t eInvPage, uint8_t nGridSize) {
-    D2GridScreenCoordinates sGridDims;
+UNIT * __stdcall GetUnitAndXAndY(D2InventoryStrc * pInventory, int32_t nCurrRow, int32_t nCurrCol, int * pnOutX, int * pnOutY, int32_t eInvPage, uint8_t nGridSize) {
+    D2GridScreenCoordinates tInvStats;
     UNIT* pUnit;
     if (!pInventory) {
       return nullptr;
@@ -1097,14 +1097,14 @@ UNIT * __stdcall GetUnitAndXAndY(D2InventoryStrc * pInventory, int32_t nGridX, i
       return nullptr;
     }
 
-    DATATBLS::TokTbls::GetGridDimensions(eInvPage, 0, &sGridDims);
-    D2InventoryGridInfoStrc* pGridInfo = sReinitializeInventoryGrid(nGridSize + 2, (D2InventorySizesStrc*)&sGridDims, pInventory);
+    DATATBLS::TokTbls::GetGridDimensions(eInvPage, 0, &tInvStats);
+    D2InventoryGridInfoStrc* pGridInfo = sReinitializeInventoryGrid(nGridSize + 2, (D2InventorySizesStrc*)&tInvStats, pInventory);
     if (!pGridInfo) {
       return nullptr;
     }
-    if (nGridX >= 0 && nGridX <= (int)(uint32_t)pGridInfo->bCols && nGridY >= 0 && nGridY <= (int)(uint32_t)pGridInfo->bRows) {
+    if (nCurrRow >= 0 && nCurrRow <= (int)(uint32_t)pGridInfo->bWidth && nCurrCol >= 0 && nCurrCol <= (int)(uint32_t)pGridInfo->bHeight) {
       int32_t nCoord;
-      pUnit = pGridInfo->pGridCells[(uint32_t)pGridInfo->bCols * nGridY + nGridX];
+      pUnit = pGridInfo->pGridCells[(uint32_t)pGridInfo->bWidth * nCurrCol + nCurrRow];
       if (pUnit) {
         nCoord = Units::UnitGetGameX(pUnit);
         *pnOutX = nCoord;
@@ -4439,10 +4439,10 @@ static BOOL CopyInventory(D2InventoryStrc * pInventory, UNIT * pUnit) {
     D2InventoryGridInfoStrc* pSrcGridInfo = sReinitializeInventoryGrid(2, (D2InventorySizesStrc*)&sGridDims, pSrcInventory);
     if (pSrcGridInfo) {
       uint8_t bHeight;
-      bWidth = pSrcGridInfo->bCols;
+      bWidth = pSrcGridInfo->bWidth;
       if (bWidth > 0) {
-        bHeight = pSrcGridInfo->bRows;
-        if (bHeight > 0 && bWidth == pDstGridInfo->bCols && bHeight == pDstGridInfo->bRows && pSrcGridInfo->pGridCells && pDstGridInfo->pGridCells) {
+        bHeight = pSrcGridInfo->bHeight;
+        if (bHeight > 0 && bWidth == pDstGridInfo->bWidth && bHeight == pDstGridInfo->bHeight && pSrcGridInfo->pGridCells && pDstGridInfo->pGridCells) {
           memcpy(pDstGridInfo->pGridCells, pSrcGridInfo->pGridCells, (uint32_t)bHeight * (uint32_t)bWidth * sizeof(UNIT*));
           return 1;
         }
@@ -4478,10 +4478,10 @@ static BOOL __stdcall sReserveGridCells(D2InventoryStrc * pInventory, UNIT * pUn
     }
 
     ITEMS::Items::GetItemsTxtWidthAndHeight(pUnit2, (char*)&nWidth, (char*)&nHeight, ".\\INVENTORY\\Inventory.cpp", 0x16d5);
-    if (nWidth && nHeight && nX >= 0 && nX + nWidth <= pInvGridInfo->bCols && nY >= 0 && nY + nHeight <= pInvGridInfo->bRows) {
+    if (nWidth && nHeight && nX >= 0 && nX + nWidth <= pInvGridInfo->bWidth && nY >= 0 && nY + nHeight <= pInvGridInfo->bHeight) {
       for (int y = nY; y < nY + nHeight; y++) {
         for (int x = nX; x < nX + nWidth; x++) {
-          pInvGridInfo->pGridCells[pInvGridInfo->bCols * y + x] = (UNIT*)-1;
+          pInvGridInfo->pGridCells[pInvGridInfo->bWidth * y + x] = (UNIT*)-1;
         }
       }
 

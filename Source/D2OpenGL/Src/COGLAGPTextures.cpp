@@ -604,7 +604,7 @@ void ConvertPixels(::COGLAGPTextures * pThis, int texWidth, int nTexHeight, int 
 // Creates a texture entry for a sprite: picks the smallest size bucket that fits, frees a slot in it, converts the pixels into that slot's staging memory, uploads them and appends the entry to the list. Returns the entry id.
 // Described from the Mac body (no Windows twin).
 // 1.14d mac: 002e6e00
-int CreateTexture(::COGLAGPTextures * pThis, void * pPixels, int nWidth, int nHeight, int nOwnerType, void * pOwner, int nOwnerIndex, intptr_t nOwnerKey) {
+int CreateTexture(::COGLAGPTextures * pThis, void * pPixels, int nWidth, int nHeight, int dataType, void * pOwner, int nOwnerIndex, intptr_t nOwnerKey) {
     uint8_t* pSlotBase;
     int nTexWidth;
     int nTexHeight;
@@ -637,8 +637,8 @@ int CreateTexture(::COGLAGPTextures * pThis, void * pPixels, int nWidth, int nHe
     classFound:
     COGLAGPTEXTURES_AcquireSlot(pThis, nClass);
     D2TextureNodeStrc* pNode = CD2Textures::CD2TEXTURES_AllocEntry((::CD2Textures*)pThis);
-    CD2Textures::CD2TEXTURES_SetEntryOwner((::CD2Textures*)pThis, pNode, nOwnerType, pOwner, nOwnerIndex, nOwnerKey);
-    if (!nOwnerType) {
+    CD2Textures::CD2TEXTURES_SetEntryOwner((::CD2Textures*)pThis, pNode, dataType, pOwner, nOwnerIndex, nOwnerKey);
+    if (dataType == TEXTURE_TYPE_NONE) {
       pvInstructionPointer = Fog::Src::ErrorManager::GetInstructionPointer();
       fp_fatal("Unrecoverable internal error %08x line %d", pvInstructionPointer, 0x3d4);
       pNode->nWidth = nTexWidth;

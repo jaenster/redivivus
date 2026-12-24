@@ -477,15 +477,15 @@ int __stdcall CountQueuedPacketsInMode(D2QServerStrc * pQServer, int nMode) {
 }
 
 // 1.14d mac: 002f4b9f
-int __stdcall DequeueModePacket(D2QServerStrc * pQServer, int nMode, char * pBytes, uint32_t nSize) {
+int __stdcall DequeueModePacket(D2QServerStrc * pQServer, int nMode, char * pBytes, uint32_t dwBuffSize) {
     if (!pQServer) {
       return -1;
     }
     if (nMode >= pQServer->nNumMsgLists) {
       return -1;
     }
-    if (nSize > MAX_MSG_SIZE) {
-      nSize = MAX_MSG_SIZE;
+    if (dwBuffSize > MAX_MSG_SIZE) {
+      dwBuffSize = MAX_MSG_SIZE;
     }
 
     EnterCriticalSection(&pQServer->csClientLifecycle);
@@ -501,7 +501,7 @@ int __stdcall DequeueModePacket(D2QServerStrc * pQServer, int nMode, char * pByt
     }
     LeaveCriticalSection(&pQServer->csClientLifecycle);
 
-    const int nCopySize = (pNode->nPacketPayloadSize + 4 > (int)nSize) ? nSize : pNode->nPacketPayloadSize + 4;
+    const int nCopySize = (pNode->nPacketPayloadSize + 4 > (int)dwBuffSize) ? dwBuffSize : pNode->nPacketPayloadSize + 4;
     memcpy(pBytes, pNode, nCopySize);
     int nPayloadSize = pNode->nPacketPayloadSize;
     memset(pNode, 0, sizeof(*pNode));

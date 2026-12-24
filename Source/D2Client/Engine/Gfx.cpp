@@ -1824,7 +1824,7 @@ static int __stdcall AsyncLoadUnitSprites(int32_t nAsyncBlockId, ::UNIT * pUnit,
     }
 
     uint32_t nFrame;
-    const uint32_t nNumDirs = pCofHeader[2];
+    const uint32_t nTotalDirections = pCofHeader[2];
     nFrame = 0;
     uint32_t nDirection = D2Common::Units::GetDirection(pUnit);
     UNIT_TYPE eUnitType = UnitGetType(pUnit);
@@ -1832,7 +1832,7 @@ static int __stdcall AsyncLoadUnitSprites(int32_t nAsyncBlockId, ::UNIT * pUnit,
     int32_t nSeqMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
     D2Common::Skills::GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nSeqMode, ".\\ENGINE\\Gfx.cpp", 0x6cd);
     int nFrameCount;
-    GfxUtil::CalcDirectionAndFrame(pUnit, eUnitType, nClassId, nAnimMode, &nDirection, &nFrame, &nFrameCount, nNumDirs, 0);
+    GfxUtil::CalcDirectionAndFrame(pUnit, eUnitType, nClassId, nAnimMode, &nDirection, &nFrame, &nFrameCount, nTotalDirections, 0);
     uint8_t* lpbCompByte = GfxUtil::GetCofLayerData(pCofData, nFrame, 0);
     if (!lpbCompByte) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6d6);

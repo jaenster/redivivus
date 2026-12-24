@@ -130,18 +130,18 @@ static short QDCreateContext(int nWidth, int nHeight, int nDepth) {
         NSetPalette(gpQDWindow, ghQDPalette, pmAllUpdates);
     }
 
-    if ((*(*ghUniDevice)->gdPMap)->pixelSize != nDepth) {
+    if ((*(*gGameDevice)->gdPMap)->pixelSize != nDepth) {
         BOOL bSwitch = 0;
-        if (HasDepth(ghUniDevice, (int16_t)nDepth, 0, 0)) {
+        if (HasDepth(gGameDevice, (int16_t)nDepth, 0, 0)) {
             bSwitch = 1;
-        } else if (nDepth == 32 && HasDepth(ghUniDevice, 16, 0, 0)) {
+        } else if (nDepth == 32 && HasDepth(gGameDevice, 16, 0, 0)) {
             LogPrintf("QDCreateContext: Unable to use 32 bit video. Falling back on 16 bit.");
             nDepth = 16;
             bSwitch = 1;
         } else {
             LogPrintf("QDCreateContext: *** Unable to use %d bit video.", nDepth);
         }
-        if (bSwitch && SetDepth(ghUniDevice, (int16_t)nDepth, 1, 1)) {
+        if (bSwitch && SetDepth(gGameDevice, (int16_t)nDepth, 1, 1)) {
             LogPrintf("QDCreateContext: *** Couldn't switch monitor depth.");
         }
     }
@@ -183,14 +183,14 @@ void QDForcePaletteUpdate() {
 // The window opens 22/24 pixels into the device, below the menu bar on the main screen; the
 // device's depth and colour flag are kept for QDClose.
 void QDSetGDevice() {
-    gQDWindowOrigin.v = (*ghUniDevice)->gdRect.top + 0x16;
-    gQDWindowOrigin.h = (*ghUniDevice)->gdRect.left + 0x18;
-    if (ghUniDevice == GetMainDevice()) {
+    gQDWindowOrigin.v = (*gGameDevice)->gdRect.top + 0x16;
+    gQDWindowOrigin.h = (*gGameDevice)->gdRect.left + 0x18;
+    if (gGameDevice == GetMainDevice()) {
         int16_t nMenuBar = GetMBarHeight();
         gQDWindowOrigin.v += nMenuBar ? nMenuBar : 0x14;
     }
-    gnQDSavedDepth = (*(*ghUniDevice)->gdPMap)->pixelSize;
-    gbQDDeviceIsColor = TestDeviceAttribute(ghUniDevice, gdDevType) == 1;
+    gnQDSavedDepth = (*(*gGameDevice)->gdPMap)->pixelSize;
+    gbQDDeviceIsColor = TestDeviceAttribute(gGameDevice, gdDevType) == 1;
 }
 
 // ppc 1.10b: 1005a3e0 (1.00 10089940, 1.13d 10060760, carbon 1.10b 103a9940, carbon 1.13d 103d93e0)
@@ -233,8 +233,8 @@ BOOL QDClose() {
         DisposeHandle((Handle)ghQDColorTable);
         ghQDColorTable = nullptr;
     }
-    if ((*(*ghUniDevice)->gdPMap)->pixelSize != gnQDSavedDepth) {
-        if (SetDepth(ghUniDevice, (int16_t)gnQDSavedDepth, 1, gbQDDeviceIsColor ? 1 : 0)) {
+    if ((*(*gGameDevice)->gdPMap)->pixelSize != gnQDSavedDepth) {
+        if (SetDepth(gGameDevice, (int16_t)gnQDSavedDepth, 1, gbQDDeviceIsColor ? 1 : 0)) {
             LogPrintf("QDClose: *** Couldn't switch monitor depth.");
         }
     }

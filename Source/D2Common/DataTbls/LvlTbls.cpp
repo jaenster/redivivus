@@ -1780,13 +1780,13 @@ void __fastcall AllocTxtAutomap(D2PoolManagerStrc * pMemory) {
 }
 
 // 1.14d mac: 00146543
-int32_t __fastcall GetRandomCellNo(int32_t nLevelType, int32_t nOrientation, int32_t nIndex, int32_t nSubIndex) {
-    if (!nLevelType) {
+int32_t __fastcall GetRandomCellNo(int32_t eLevelType, int32_t nOrientation, int32_t nIndex, int32_t nSubIndex) {
+    if (eLevelType == LEVEL_TYPE_NONE) {
       return -1;
     }
 
-    int nFirst = gpaAutoMapRelated[nLevelType].nIndex;
-    int nEnd = gpaAutoMapRelated[nLevelType].nCount;
+    int nFirst = gpaAutoMapRelated[eLevelType].nIndex;
+    int nEnd = gpaAutoMapRelated[eLevelType].nCount;
     if (nFirst == -1) {
       return -1;
     }
@@ -1796,7 +1796,7 @@ int32_t __fastcall GetRandomCellNo(int32_t nLevelType, int32_t nOrientation, int
     }
 
     for (int i = nFirst; i < nEnd; i++) {
-      if (pAutoMapLvlTbls[i].nLevelType == nLevelType && pAutoMapLvlTbls[i].nOrientation == nOrientation
+      if (pAutoMapLvlTbls[i].nLevelType == eLevelType && pAutoMapLvlTbls[i].nOrientation == nOrientation
         && (pAutoMapLvlTbls[i].nStyle == 0xff || pAutoMapLvlTbls[i].nStyle == nIndex)
         && (pAutoMapLvlTbls[i].nStartSequence == 0xff || (pAutoMapLvlTbls[i].nStartSequence <= nSubIndex && pAutoMapLvlTbls[i].nEndSequence >= nSubIndex))) {
         D2AutoMapLvlTbls* pEntries = pAutoMapLvlTbls;

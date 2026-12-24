@@ -3785,7 +3785,7 @@ BOOL __fastcall SrvStartSkill(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eSk
     uint32_t bHasMana;
     BOOL bHasLOS;
     int32_t eCollisionFlag;
-    D2SkillsTxt* pSkillsTxt;
+    D2SkillsTxt* pctSkillData;
     uint32_t nTargetX;
     uint32_t nTargetY;
     short int nSrvStFuncId;
@@ -3794,11 +3794,11 @@ BOOL __fastcall SrvStartSkill(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eSk
       return 0;
     }
 
-    pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
-    if (!pSkillsTxt || !bSkipManaCost && (bHasMana = CheckManaForCast(pUnit) , !bHasMana)) {
+    pctSkillData = (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
+    if (!pctSkillData || !bSkipManaCost && (bHasMana = CheckManaForCast(pUnit) , !bHasMana)) {
       return 0;
     }
-    if (!(pSkillsTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gdwBitMasks[0])) {
+    if (!(pctSkillData->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gdwBitMasks[0])) {
       pRoom = D2Common::Units::UnitGetRoom(pUnit);
       if (!pRoom || (bHasLOS = D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(pRoom) , bHasLOS != 0)) {
         D2Common::Units::SetCurrentSkill(pUnit, nullptr);
@@ -3810,10 +3810,10 @@ BOOL __fastcall SrvStartSkill(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eSk
         return 0;
       }
     }
-    if (pSkillsTxt->lineofsight != '\0') {
+    if (pctSkillData->lineofsight != '\0') {
       bHasLOS = GetTargetOrCursorPos(pGame, pUnit, &nTargetX, &nTargetY);
       if (bHasLOS) {
-        switch (pSkillsTxt->lineofsight) {
+        switch (pctSkillData->lineofsight) {
           default:
             return 0;
           case '\x01':
@@ -3840,7 +3840,7 @@ BOOL __fastcall SrvStartSkill(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eSk
       }
     }
 
-    nSrvStFuncId = pSkillsTxt->srvstfunc;
+    nSrvStFuncId = pctSkillData->srvstfunc;
     if (nSrvStFuncId < 0) {
       return 0;
     }
@@ -3851,11 +3851,11 @@ BOOL __fastcall SrvStartSkill(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Skills eSk
       bHasLOS = 1;
     } else {
       bHasLOS = (*SKILLSRVSTFUNCS[nSrvStFuncId])(pGame, pUnit, eSkill, nSkillLvl);
-      if (bHasLOS && !(pSkillsTxt->aFlagBytes[4] & (uint8_t)Fog::BitBuffer::gdwBitMasks[5]) && !bSkipManaCost) {
+      if (bHasLOS && !(pctSkillData->aFlagBytes[4] & (uint8_t)Fog::BitBuffer::gdwBitMasks[5]) && !bSkipManaCost) {
         CalcManaUse(pGame, pUnit, eSkill, nSkillLvl);
       }
     }
-    if (bHasLOS && pSkillsTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gdwBitMasks[6]) {
+    if (bHasLOS && pctSkillData->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gdwBitMasks[6]) {
       GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_PERIODICSKILLS, 0);
     }
 
@@ -3999,17 +3999,17 @@ int32_t __fastcall StartCurrentSkill(::SGAMEDATA * pGame, ::UNIT * pUnit) {
       return 0;
     }
 
-    D2SkillsTxt* pSkillsTxt = TXT_Skills_GetLineInline(eSkill);
-    if (!pSkillsTxt) {
+    D2SkillsTxt* pctSkillData = TXT_Skills_GetLineInline(eSkill);
+    if (!pctSkillData) {
       return 0;
     }
 
     ::UNIT* pTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
-    if (pTarget && !(pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gdwBitMasks[2]) && UNIT::SUnit::CanUseSkillOnTarget(pGame, pUnit, pTarget, eSkill)) {
+    if (pTarget && !(pctSkillData->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gdwBitMasks[2]) && UNIT::SUnit::CanUseSkillOnTarget(pGame, pUnit, pTarget, eSkill)) {
       return 0;
     }
 
-    if (!(pSkillsTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gdwBitMasks[0])) {
+    if (!(pctSkillData->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gdwBitMasks[0])) {
       if (D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(D2Common::Units::UnitGetRoom(pUnit))) {
         D2Common::Units::SetCurrentSkill(pUnit, nullptr);
         switch (GetTypeInline(pUnit)) {

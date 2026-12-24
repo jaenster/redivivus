@@ -491,7 +491,7 @@ static void sSetItemGfxFile(D2GfxDataStrc * pGfxData, ::UNIT * pUnit) {
       return;
     }
     if (pGfxData->tUnitInfo.nMode == ITEM_MODE_HAND) {
-      uint8_t nVariant = (uint8_t)D2Common::ITEMS::Items::GetItemDataVariant(pUnit);
+      uint8_t bGfxIndex = (uint8_t)D2Common::ITEMS::Items::GetItemDataVariant(pUnit);
       if (D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pUnit, ITEM_FLAG_IDENTIFIED, 0x196, ".\\ENGINE\\GfxUtil.cpp") && D2Common::ITEMS::Items::ITEMSDataGetModType(pUnit) == 5) {
         D2SetItemsTxt* pSetItemsTxt = D2Common::DATATBLS::ItemTbls::GetSetItemsLine(D2Common::ITEMS::Items::GetItemDataFileIndex(pUnit));
         if (pSetItemsTxt && pSetItemsTxt->invfile[0]) {
@@ -525,7 +525,7 @@ static void sSetItemGfxFile(D2GfxDataStrc * pGfxData, ::UNIT * pUnit) {
 
       uint8_t bHasVarInvGfx = D2Common::ITEMS::Items::GetTxtItemTypesVarinvgfx(pUnit);
       if (bHasVarInvGfx) {
-        char* pacInvGfx = *D2Common::ITEMS::Items::GetTxtItemTypesInvgfx(pUnit, nVariant);
+        char* pacInvGfx = *D2Common::ITEMS::Items::GetTxtItemTypesInvgfx(pUnit, bGfxIndex);
         pGfxData->tUnitInfo.pszFileName = pacInvGfx;
         return;
       }

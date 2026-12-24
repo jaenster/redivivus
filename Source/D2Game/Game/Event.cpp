@@ -50,13 +50,13 @@ static D2TimerQueueStrc * GetTimerQueue(::SGAMEDATA * pGame) {
 }
 
 static D2TimerStrc * * GetTimerListBucket(UNIT_TYPE eUnitType, int32_t nFrame, ::SGAMEDATA * pGame) {
-    const int nTypeIndex = Dispatch::sgcpnTypeToListLookup[eUnitType];
+    const int nUnitTypeIndex = Dispatch::sgcpnTypeToListLookup[eUnitType];
     D2TimerQueueStrc* pTimerQueue = pGame->hEvents;
     if (nFrame == -1) {
-      return &pTimerQueue->pTimerListByType[nTypeIndex];
+      return &pTimerQueue->pTimerListByType[nUnitTypeIndex];
     }
 
-    return &pTimerQueue->pActiveTimersByType[nTypeIndex][nFrame % 64];
+    return &pTimerQueue->pActiveTimersByType[nUnitTypeIndex][nFrame % 64];
 }
 
 static D2TimerStrc * * __stdcall sGetDispatchBucketForFrame(UNIT_TYPE eUnitType, uint32_t nUnitGUID, ::SGAMEDATA * pGame) {

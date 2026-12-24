@@ -495,9 +495,9 @@ int32_t __fastcall ApplyCurseToUnit(::UNIT * pUnit, D2NecroSkillArgStrc * pNecro
 }
 
 static int32_t sApplyCurseDifficultyDivisor(uint8_t nDifficulty, int32_t nCurseValue) {
-    D2DifficultyLevelsTxt* pDiffLevels = D2Common::DATATBLS::DataTbls::GetDifficultyLevels((uint32_t)nDifficulty);
-    if (pDiffLevels && pDiffLevels->nMonsterAICurseDivisor) {
-      return nCurseValue / pDiffLevels->nMonsterAICurseDivisor;
+    D2DifficultyLevelsTxt* pDifficultyLevel = D2Common::DATATBLS::DataTbls::GetDifficultyLevels((uint32_t)nDifficulty);
+    if (pDifficultyLevel && pDifficultyLevel->nMonsterAICurseDivisor) {
+      return nCurseValue / pDifficultyLevel->nMonsterAICurseDivisor;
     }
 
     return nCurseValue;
@@ -569,9 +569,9 @@ void __fastcall ApplyDimVision(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pTa
     D2SkillsTxt* pSkillsTxt = (int)SKILL_DIMVISION >= 0 && (int)SKILL_DIMVISION < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + SKILL_DIMVISION : nullptr;
     if (pSkillsTxt) {
       int32_t nLength = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->auralencalc, SKILL_DIMVISION, nSkillLvl);
-      D2DifficultyLevelsTxt* pDiffLevels = D2Common::DATATBLS::DataTbls::GetDifficultyLevels((uint32_t)pGame->bDifficultyLevel);
-      if (pDiffLevels && pDiffLevels->nMonsterAICurseDivisor) {
-        nLength /= pDiffLevels->nMonsterAICurseDivisor;
+      D2DifficultyLevelsTxt* pDifficultyLevel = D2Common::DATATBLS::DataTbls::GetDifficultyLevels((uint32_t)pGame->bDifficultyLevel);
+      if (pDifficultyLevel && pDifficultyLevel->nMonsterAICurseDivisor) {
+        nLength /= pDifficultyLevel->nMonsterAICurseDivisor;
       }
 
       D2NecroSkillArgStrc sNecroArg;

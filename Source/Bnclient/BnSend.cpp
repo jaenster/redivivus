@@ -1594,7 +1594,7 @@ BOOL __stdcall LogonSequence(char * szServerList) {
     Bnet::WriteLine("searching for the fastest server");
 
     char* pszToken = strtok(szServerList, " ,;");
-    int nCandidateCount = 0;
+    int nServerCount = 0;
     DWORD dwLastTick = GetTickCount() - 5000;
     timeval tvTimeout;
     tvTimeout.tv_sec = 1;
@@ -1610,11 +1610,11 @@ BOOL __stdcall LogonSequence(char * szServerList) {
 
         if (GetTickCount() - dwLastTick >= 5000) {
           dwLastTick = GetTickCount();
-          if (pszToken && *pszToken && nCandidateCount < 32) {
+          if (pszToken && *pszToken && nServerCount < 32) {
             Debug::BnclientDebugTrace3("  Try to connect to %s", pszToken);
             strcpy(pNextCandidate->szHost, pszToken);
             pNextCandidate->pNetData = Fog::Src::Safesock::Create(pNextCandidate->szHost, 6112, (LPTHREAD_START_ROUTINE)BnetReadFunc, nullptr, "Client->BNet", 1);
-            ++nCandidateCount;
+            ++nServerCount;
             ++pNextCandidate;
             pszToken = strtok(nullptr, " ,;");
           }
@@ -1625,7 +1625,7 @@ BOOL __stdcall LogonSequence(char * szServerList) {
         FD_ZERO(&fdWriteSet);
         FD_ZERO(&fdExceptSet);
         int nActive = 0;
-        for (int i = 0; i < nCandidateCount; ++i) {
+        for (int i = 0; i < nServerCount; ++i) {
           if (aCandidates[i].pNetData) {
             SOCKET hSocket = aCandidates[i].pNetData->hSocket;
             BNCLIENT_FD_SET(hSocket, &fdWriteSet);
@@ -1650,14 +1650,14 @@ BOOL __stdcall LogonSequence(char * szServerList) {
         } else if (nResult == SOCKET_ERROR) {
           WSAGetLastError();
         } else {
-          for (int i = 0; i < nCandidateCount; ++i) {
+          for (int i = 0; i < nServerCount; ++i) {
             if (aCandidates[i].pNetData && __WSAFDIsSet(aCandidates[i].pNetData->hSocket, &fdExceptSet)) {
               Fog::Src::Safesock::Free(aCandidates[i].pNetData);
               aCandidates[i].pNetData = nullptr;
             }
           }
 
-          for (int i = 0; i < nCandidateCount; ++i) {
+          for (int i = 0; i < nServerCount; ++i) {
             if (aCandidates[i].pNetData && __WSAFDIsSet(aCandidates[i].pNetData->hSocket, &fdWriteSet)) {
               if (!InterlockedCompareExchangePointer((PVOID*)&g_pBNetSocketData, aCandidates[i].pNetData, 0)) { // steer-ok: winbase.h InterlockedCompareExchangePointer
                 pWinner = aCandidates[i].pNetData;
@@ -1675,7 +1675,7 @@ BOOL __stdcall LogonSequence(char * szServerList) {
       } while (!(pWinner = (D2NetDataStrc*)InterlockedCompareExchangePointer((PVOID*)&g_pBNetSocketData, 0, 0))); // steer-ok: winbase.h InterlockedCompareExchangePointer
     }
 
-    for (int i = 0; i < nCandidateCount; ++i) {
+    for (int i = 0; i < nServerCount; ++i) {
       if (aCandidates[i].pNetData && aCandidates[i].pNetData != pWinner) {
         Fog::Src::Safesock::Free(aCandidates[i].pNetData);
         aCandidates[i].pNetData = nullptr;

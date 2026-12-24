@@ -239,8 +239,8 @@ static int16_t sGetAltSkillDescription(eD2Skills eSkillId) {
 
 // The value divided by the current difficulty's AiCurseDivisor, when that is positive.
 static int ApplyAiCurseDivisor(int nValue) {
-    D2DifficultyLevelsTxt* pDifficultyTxt = D2Common::DATATBLS::DataTbls::GetDifficultyLevels(GAME::Game::GetDificulity());
-    int nDivisor = pDifficultyTxt->nMonsterAICurseDivisor;
+    D2DifficultyLevelsTxt* pDifficultyLevel = D2Common::DATATBLS::DataTbls::GetDifficultyLevels(GAME::Game::GetDificulity());
+    int nDivisor = pDifficultyLevel->nMonsterAICurseDivisor;
     return nDivisor > 0 ? nValue / nDivisor : nValue;
 }
 
@@ -3879,8 +3879,8 @@ BOOL __fastcall ProcessDescLine(::UNIT * pUnit, uint16_t * pwszOutput, D2SkillsT
         break;
       case 31:
       {
-        D2DifficultyLevelsTxt* pDifficultyTxt = D2Common::DATATBLS::DataTbls::GetDifficultyLevels(GAME::Game::GetDificulity());
-        int nDivisor = pDifficultyTxt->nMonsterAICurseDivisor;
+        D2DifficultyLevelsTxt* pDifficultyLevel = D2Common::DATATBLS::DataTbls::GetDifficultyLevels(GAME::Game::GetDificulity());
+        int nDivisor = pDifficultyLevel->nMonsterAICurseDivisor;
         sFormatValueWithSign(pwszOutput, nTextA, nDivisor > 0 ? nCalcA / nDivisor : nCalcA, 0);
         break;
       }

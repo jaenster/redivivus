@@ -561,7 +561,7 @@ static void __stdcall sGetLightingTint(int nIntensity, uint8_t * pOutTint, uint8
 
     D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(UNIT::CUnit::GetCurrentRoom());
     uint32_t nPeriodOfDay = D2Common::Environment::DrlgEnvGetPeriodOfDayFromAct(GAME::Game::ghAct, nullptr);
-    if (nPeriodOfDay <= 3) {
+    if (nPeriodOfDay < NUM_ENVIRONMENTS) {
       if (pOutTint) {
         *pOutTint = gaWeatherLightTintData[nPeriodOfDay * 2];
       }

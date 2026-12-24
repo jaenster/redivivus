@@ -340,8 +340,8 @@ BOOL __fastcall SrvDoFuncMonsterCreateMinion(::SGAMEDATA * pGame, ::UNIT * pUnit
 // (eSkill, nSkillLevel) as the timer args, then re-attaches the AI.
 // eSkill/nSkillLevel: the only caller, Skills_SrvDoFunc_129, passes its eSkill and nSkillLvl.
 // 1.14d mac: 002568ec
-void __fastcall AttachToHost(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pHostUnit, eD2Skills eSkill, int32_t nSkillLevel) {
-    if (!(pUnit && pHostUnit)) {
+void __fastcall AttachToHost(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pTower, eD2Skills eSkill, int32_t nSkillLevel) {
+    if (!(pUnit && pTower)) {
       return;
     }
 
@@ -355,7 +355,7 @@ void __fastcall AttachToHost(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pHost
       return;
     }
 
-    int nHostBaseId = D2Common::DATATBLS::MonsterTbls::MonsterGetClassBase(pHostUnit);
+    int nHostBaseId = D2Common::DATATBLS::MonsterTbls::MonsterGetClassBase(pTower);
     if (nHostBaseId < 0 || nHostBaseId >= nMonStatsTxtCount) {
       nHostBaseId = -1;
     }
@@ -365,8 +365,8 @@ void __fastcall AttachToHost(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pHost
         case MONSTERCLASS_SIEGE_BEAST:
           {
             D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_ATTACHED, 1);
-            D2Common::Units::StoreOwner(pUnit, pHostUnit);
-            D2Common::Units::StoreOwner(pHostUnit, pUnit);
+            D2Common::Units::StoreOwner(pUnit, pTower);
+            D2Common::Units::StoreOwner(pTower, pUnit);
             GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_ACTIVESTATE, eSkill);
             GAME::Event::TriggerImmediate(pGame, pUnit, UNITEVENTCALLBACK_ACTIVESTATE, eSkill, nSkillLevel);
             pUnit->eUnitFlags &= ~(UNITFLAG_ISVALIDTARGET | UNITFLAG_CANBEATTACKED | UNITFLAG_TARGETABLE);
@@ -378,8 +378,8 @@ void __fastcall AttachToHost(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pHost
 
 // Detaches a parasite monster (MonStats id 0x1EC) from its host (ids 0x1B3 or 0x1B9): clears UNIT_STATE_ATTACHED, nulls owner links on both units, and either kills the parasite if below 10% HP or re-enables its targetable flags, fires ACTIVESTATE timer, and reattaches its AI function.
 // 1.14d mac: 00256a75
-void __fastcall DetachFromHost(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pHostUnit, int32_t nEventParam, int32_t nSkillLvl) {
-    if (!(pUnit && pHostUnit)) {
+void __fastcall DetachFromHost(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pTower, int32_t nEventParam, int32_t nSkillLvl) {
+    if (!(pUnit && pTower)) {
       return;
     }
 
@@ -393,7 +393,7 @@ void __fastcall DetachFromHost(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pHo
       return;
     }
 
-    int nHostBaseId = D2Common::DATATBLS::MonsterTbls::MonsterGetClassBase(pHostUnit);
+    int nHostBaseId = D2Common::DATATBLS::MonsterTbls::MonsterGetClassBase(pTower);
     if (nHostBaseId < 0 || nHostBaseId >= nMonStatsTxtCount) {
       nHostBaseId = -1;
     }
@@ -404,7 +404,7 @@ void __fastcall DetachFromHost(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pHo
           {
             D2Common::DATATBLS::ItemStats::SetState(pUnit, UNIT_STATE_ATTACHED, 0);
             D2Common::Units::StoreOwner(pUnit, nullptr);
-            D2Common::Units::StoreOwner(pHostUnit, nullptr);
+            D2Common::Units::StoreOwner(pTower, nullptr);
             nParasiteBaseId = D2Common::Units::GetCurrentLifePercentage(pUnit);
             if (nParasiteBaseId < 10) {
               UNIT::SUnitDmg::KillMonster(pGame, pUnit, nullptr, 1);

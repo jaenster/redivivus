@@ -210,7 +210,7 @@ static BOOL sAdvanceFrameIterator(D2CodecFrameBoundsStrc * pFrameBounds, D2Codec
         pIterState->nEntryWidth = pFrameEntry->nWidth;
         pIterState->nXStart = pFrameEntry->nHeight - pFrameBounds->nMinX;
         pIterState->nYStart = pFrameEntry->nXOffset2 - pFrameBounds->nMinY - (pFrameEntry->nStride ? 0 : pFrameEntry->nWidth);
-        pIterState->pSrcRow = pFrameEntry->pSrcRow;
+        pIterState->pSrcRow = pFrameEntry->image;
         pIterState->nStride = pFrameEntry->nStrideValue0;
         pIterState->nBlockIndexBase = pIterState->nYStart / 4 * pFrameBounds->nBlockStride + pIterState->nXStart / 4;
         pIterState->nBlockIndex = pIterState->nBlockIndexBase;
@@ -548,7 +548,7 @@ static inline void RemapBytes(D2CodecRemapBufferStrc * pBuffer, uint8_t * pLooku
 // 1.14d mac: 0012cb82
 BOOL __fastcall EncodeRLE(D2CodecFrameComponentStrc * pSrcImage, DC6Block * pFrameHeader, uint8_t * pOutBuf) {
     uint8_t* pDst = pOutBuf;
-    uint8_t* pSrcRow = pSrcImage->pSrcRow;
+    uint8_t* pSrcRow = pSrcImage->image;
     int nRowStep = pSrcImage->nStride ? pSrcImage->nStrideValue0 : -pSrcImage->nStrideValue0;
     if (!pSrcImage->nStride) {
       pSrcRow += (pSrcImage->nWidth - 1) * pSrcImage->nStrideValue0;
@@ -715,7 +715,7 @@ void * __fastcall DecompressAllFrames(uint32_t * pdwCompressedData, D2PoolManage
     D2CodecBitStateStrc sBitState;
     D2CodecBitStateStrc sEqualCellBits;
     D2CodecRemapBufferStrc sRemapOutput;
-    D2CodecFrameBoundsStrc sFrameBounds;
+    D2CodecFrameBoundsStrc dims;
     D2CodecSpriteStrc sprite;
     D2CodecBitStateStrc sEqualCellBitsPass1;
     D2CodecBitStateStrc sEncodingTypeBits;
@@ -775,7 +775,7 @@ void * __fastcall DecompressAllFrames(uint32_t * pdwCompressedData, D2PoolManage
         pComp->nDataOffset = nOptBytes;
         pComp->pData = nullptr;
         pComp->nEncSize = sReadBits(&sBitState, g_aCodecBitMaskLookupTable[nCodedBits]);
-        pComp->pSrcRow = nullptr;
+        pComp->image = nullptr;
         pComp->nStrideValue0 = 0;
         pComp->nStride = CODEC_ReadBitsInline(&sBitState, 1);
         nOptTotal += nOptBytes;
@@ -793,9 +793,9 @@ void * __fastcall DecompressAllFrames(uint32_t * pdwCompressedData, D2PoolManage
         CODEC_SkipBits(&sBitState, nOptTotal * 8);
       }
 
-      sCalcFrameBounds(&sprite, gCodecFrameWorkBuffer, &sFrameBounds, nDirection);
-      sInitFrameIterator(&sFrameBounds);
-      memset(gaCodecFrameDecodeBuffer, 0, sFrameBounds.blocksPerFrame * sizeof(D2CodecPixelBufferEntryStrc));
+      sCalcFrameBounds(&sprite, gCodecFrameWorkBuffer, &dims, nDirection);
+      sInitFrameIterator(&dims);
+      memset(gaCodecFrameDecodeBuffer, 0, dims.blocksPerFrame * sizeof(D2CodecPixelBufferEntryStrc));
 
       int nEqualCellSize = 0;
       int nEncodingTypeSize = 0;
@@ -833,25 +833,25 @@ void * __fastcall DecompressAllFrames(uint32_t * pdwCompressedData, D2PoolManage
         sRemapOutput.pData = gaCodecFrameWorkBuffer2;
         sRemapOutput.nSize = 0;
         sEqualCellBitsPass1 = sEqualCellBits;
-        DecompressFrameData(&sFrameBounds, gaCodecFrameDecodeBuffer, nEqualCellSize ? &sEqualCellBitsPass1 : nullptr, &sPixelMaskBits, nEncodingTypeSize ? &sEncodingTypeBits : nullptr, nRawPixelSize ? &sRawPixelBits : nullptr, &sPixelCodeBits, &sRemapOutput.pData, &nBitsUsed);
+        DecompressFrameData(&dims, gaCodecFrameDecodeBuffer, nEqualCellSize ? &sEqualCellBitsPass1 : nullptr, &sPixelMaskBits, nEncodingTypeSize ? &sEncodingTypeBits : nullptr, nRawPixelSize ? &sRawPixelBits : nullptr, &sPixelCodeBits, &sRemapOutput.pData, &nBitsUsed);
         CODEC_SkipBits(&sBitState, nBitsUsed);
       }
 
       RemapBytes(&sRemapOutput, sInversePalette.aMap);
 
       for (D2CodecFrameComponentStrc* pPosComp = gCodecFrameWorkBuffer; pPosComp < pCompEnd; ++pPosComp) {
-        const int nX = pPosComp->nHeight - sFrameBounds.nMinX;
-        const int nY = pPosComp->nXOffset2 - (pPosComp->nStride ? 0 : pPosComp->nWidth) - sFrameBounds.nMinY;
-        pPosComp->pSrcRow = &gaCodecFrameOutputBase[nY * sFrameBounds.nWidth + nX];
-        pPosComp->nStrideValue0 = sFrameBounds.nWidth;
+        const int nX = pPosComp->nHeight - dims.nMinX;
+        const int nY = pPosComp->nXOffset2 - (pPosComp->nStride ? 0 : pPosComp->nWidth) - dims.nMinY;
+        pPosComp->image = &gaCodecFrameOutputBase[nY * dims.nWidth + nX];
+        pPosComp->nStrideValue0 = dims.nWidth;
       }
 
       {
         uint8_t* pPixelValues = sRemapOutput.pData;
-        if (sFrameBounds.cellCount) {
+        if (dims.cellCount) {
           memset(&sFrameIter, 0, sizeof(sFrameIter));
           sFrameIter.nFrameIndex = -1;
-          if (sAdvanceFrameIterator(&sFrameBounds, &sFrameIter)) {
+          if (sAdvanceFrameIterator(&dims, &sFrameIter)) {
             int nPrevFrame = 0;
             memset(gaCodecFrameDecodeBuffer, 0, sizeof(gaCodecFrameDecodeBuffer));
             D2CodecBitStateStrc* pEqualCellStream = nEqualCellSize ? &sEqualCellBits : nullptr;
@@ -866,19 +866,19 @@ void * __fastcall DecompressAllFrames(uint32_t * pdwCompressedData, D2PoolManage
               sDecodeFramePixels(&sPixelEntry, pEqualCellStream, &sBitState, &gaCodecFrameDecodeBuffer[sFrameIter.nBlockIndex], &pPixelValues);
               gaCodecFrameDecodeBuffer[sFrameIter.nBlockIndex] = sPixelEntry;
 
-              bMore = sAdvanceFrameIterator(&sFrameBounds, &sFrameIter);
+              bMore = sAdvanceFrameIterator(&dims, &sFrameIter);
               if (sFrameIter.nFrameIndex != nPrevFrame) {
-                D2CodecFrameComponentStrc* pDoneComp = &gCodecFrameWorkBuffer[nPrevFrame];
+                D2CodecFrameComponentStrc* curcell = &gCodecFrameWorkBuffer[nPrevFrame];
                 DC6Block* pBlock = pOutCursor;
-                pBlock->nFlip = pDoneComp->nXOffset;
-                pBlock->nWidth = pDoneComp->nYOffset;
-                pBlock->nHeight = pDoneComp->nWidth;
-                pBlock->nOffsetX = pDoneComp->nHeight;
-                pBlock->nOffsetY = pDoneComp->nXOffset2;
-                pBlock->dwControlSize = pDoneComp->nEncSize;
+                pBlock->nFlip = curcell->nXOffset;
+                pBlock->nWidth = curcell->nYOffset;
+                pBlock->nHeight = curcell->nWidth;
+                pBlock->nOffsetX = curcell->nHeight;
+                pBlock->nOffsetY = curcell->nXOffset2;
+                pBlock->dwControlSize = curcell->nEncSize;
                 pBlock->nAllocSize = 0;
                 pBlock->nNextBlock = 0;
-                if (!EncodeRLE(pDoneComp, pBlock, (uint8_t*)(pBlock + 1))) {
+                if (!EncodeRLE(curcell, pBlock, (uint8_t*)(pBlock + 1))) {
                   char szErrorMsg[0x200];
                   Fog::Src::LogManager::LogFileWriteStringToFile("Sprite Decompression Error -- File:%s", szFileName);
                   sprintf(szErrorMsg, "Error decompressing sprite - Possible corruption in data file: %s", szFileName);
