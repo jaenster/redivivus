@@ -15,6 +15,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <sys/stat.h>
+#include <sys/wait.h>
 #include <unistd.h>
 
 #include "Source/StormMac/Win32Posix/Win32PosixHost.h"
@@ -467,6 +468,28 @@ void TestRegistry() {
           strstr(aText, "Save Path=sz:C:\\Saves\\"));
 }
 
+// Several programs saving to the registry at once: every save has to succeed.
+void TestRegistryTwoPrograms() {
+    const char* szKey = "Software\\Blizzard Entertainment\\Diablo II";
+    pid_t aPids[4];
+    for (pid_t& pid : aPids) {
+        pid = fork();
+        if (pid == 0) {
+            HKEY hKey;
+            bool bOk = RegCreateKeyExA(HKEY_CURRENT_USER, szKey, 0, nullptr, 0, 0xF003F, nullptr, &hKey, nullptr) == 0;
+            for (DWORD i = 0; bOk && i < 500; ++i) {
+                bOk = RegSetValueExA(hKey, "Resolution", 0, 4, (const BYTE*)&i, 4) == 0;
+            }
+            _exit(bOk ? 0 : 1);
+        }
+        CHECK(pid > 0);
+    }
+    for (pid_t pid : aPids) {
+        int nStatus = -1;
+        CHECK(waitpid(pid, &nStatus, 0) == pid && WIFEXITED(nStatus) && WEXITSTATUS(nStatus) == 0);
+    }
+}
+
 void TestMemory() {
     SYSTEM_INFO tInfo;
     GetSystemInfo(&tInfo);
@@ -660,6 +683,7 @@ int main() {
     TestClocks();
     TestProfile();
     TestRegistry();
+    TestRegistryTwoPrograms();
     TestMemory();
     TestMapping();
     TestStrings();
