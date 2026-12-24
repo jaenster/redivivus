@@ -49,7 +49,7 @@ typedef void (__fastcall *fnUnitIterCallback)(void * pUnit);
 #endif
 
 // also labelled: gaQuestIconData_SevenTombs
-uint16_t gaQuestDescData_SevenTombs[32] = {
+D2QuestLogTextsStrc gaQuestDescData_SevenTombs = {
     0x3a0,
     0x1ba,
     0x4,
@@ -83,7 +83,7 @@ uint16_t gaQuestDescData_SevenTombs[32] = {
     0x0,
     0x0
 }; D2_GLOBAL_GUARD(gaQuestDescData_SevenTombs, "gaQuestDescData_SevenTombs");
-uint16_t gaQuestDescData_LamEsensTome[32] = {
+D2QuestLogTextsStrc gaQuestDescData_LamEsensTome = {
     0x3a2,
     0x234,
     0xffff,
@@ -117,7 +117,7 @@ uint16_t gaQuestDescData_LamEsensTome[32] = {
     0x0,
     0x0
 }; D2_GLOBAL_GUARD(gaQuestDescData_LamEsensTome, "gaQuestDescData_LamEsensTome");
-uint16_t gaQuestDescData_KhalimsWill[32] = {
+D2QuestLogTextsStrc gaQuestDescData_KhalimsWill = {
     0x3a3,
     0x224,
     0xffff,
@@ -151,7 +151,7 @@ uint16_t gaQuestDescData_KhalimsWill[32] = {
     0x0,
     0x0
 }; D2_GLOBAL_GUARD(gaQuestDescData_KhalimsWill, "gaQuestDescData_KhalimsWill");
-uint16_t gaQuestDescData_BladeOfTheOldReligion[32] = {
+D2QuestLogTextsStrc gaQuestDescData_BladeOfTheOldReligion = {
     0x3a4,
     0x24b,
     0xffff,
@@ -185,7 +185,7 @@ uint16_t gaQuestDescData_BladeOfTheOldReligion[32] = {
     0x24b,
     0x0
 }; D2_GLOBAL_GUARD(gaQuestDescData_BladeOfTheOldReligion, "gaQuestDescData_BladeOfTheOldReligion");
-uint16_t gaQuestDescData_GoldenBird[32] = {
+D2QuestLogTextsStrc gaQuestDescData_GoldenBird = {
     0x3a5,
     0xe8d,
     0x4,
@@ -219,7 +219,7 @@ uint16_t gaQuestDescData_GoldenBird[32] = {
     0x0,
     0x0
 }; D2_GLOBAL_GUARD(gaQuestDescData_GoldenBird, "gaQuestDescData_GoldenBird");
-uint16_t gaQuestDescData_BlackenedTemple[32] = {
+D2QuestLogTextsStrc gaQuestDescData_BlackenedTemple = {
     0x3a6,
     0xe8d,
     0x3,
@@ -253,7 +253,7 @@ uint16_t gaQuestDescData_BlackenedTemple[32] = {
     0x0,
     0x0
 }; D2_GLOBAL_GUARD(gaQuestDescData_BlackenedTemple, "gaQuestDescData_BlackenedTemple");
-uint16_t gaQuestDescData_TheGuardian[32] = {
+D2QuestLogTextsStrc gaQuestDescData_TheGuardian = {
     0x3a7,
     0xe8d,
     0x4,
@@ -288,7 +288,7 @@ uint16_t gaQuestDescData_TheGuardian[32] = {
     0x0
 }; D2_GLOBAL_GUARD(gaQuestDescData_TheGuardian, "gaQuestDescData_TheGuardian");
 // also labelled: gaQuestIconData_DenOfEvil
-uint16_t gaQuestDescData_FallenAngel[32] = {
+D2QuestLogTextsStrc gaQuestDescData_FallenAngel = {
     0x3a9,
     0x2a3,
     0xffff,
@@ -322,7 +322,7 @@ uint16_t gaQuestDescData_FallenAngel[32] = {
     0x0,
     0x0
 }; D2_GLOBAL_GUARD(gaQuestDescData_FallenAngel, "gaQuestDescData_FallenAngel");
-uint16_t gaQuestDescData_TerrorsEnd[32] = {
+D2QuestLogTextsStrc gaQuestDescData_TerrorsEnd = {
     0x3aa,
     0xe8d,
     0xffff,
@@ -356,7 +356,7 @@ uint16_t gaQuestDescData_TerrorsEnd[32] = {
     0x0,
     0x0
 }; D2_GLOBAL_GUARD(gaQuestDescData_TerrorsEnd, "gaQuestDescData_TerrorsEnd");
-uint16_t gaQuestDescData_HellsForge[32] = {
+D2QuestLogTextsStrc gaQuestDescData_HellsForge = {
     0x3ab,
     0xe8d,
     0xffff,
@@ -391,7 +391,7 @@ uint16_t gaQuestDescData_HellsForge[32] = {
     0x0
 }; D2_GLOBAL_GUARD(gaQuestDescData_HellsForge, "gaQuestDescData_HellsForge");
 // also labelled: gQuestLogEntryPopulateFlag
-uint16_t gaQuestDescData_SiegeOnHarrogath[32] = {
+D2QuestLogTextsStrc gaQuestDescData_SiegeOnHarrogath = {
     0x585a,
     0xe8d,
     0xffff,
@@ -425,7 +425,7 @@ uint16_t gaQuestDescData_SiegeOnHarrogath[32] = {
     0x0,
     0x0
 }; D2_GLOBAL_GUARD(gaQuestDescData_SiegeOnHarrogath, "gaQuestDescData_SiegeOnHarrogath");
-uint16_t gaQuestDescData_RescueMountArreat[32] = {
+D2QuestLogTextsStrc gaQuestDescData_RescueMountArreat = {
     0x585e,
     0xe8d,
     0xffff,
@@ -459,7 +459,7 @@ uint16_t gaQuestDescData_RescueMountArreat[32] = {
     0x0,
     0x0
 }; D2_GLOBAL_GUARD(gaQuestDescData_RescueMountArreat, "gaQuestDescData_RescueMountArreat");
-uint16_t gaQuestDescData_PrisonOfIce[32] = {
+D2QuestLogTextsStrc gaQuestDescData_PrisonOfIce = {
     0x5863,
     0xe8d,
     0xffff,
@@ -493,7 +493,7 @@ uint16_t gaQuestDescData_PrisonOfIce[32] = {
     0x0,
     0x0
 }; D2_GLOBAL_GUARD(gaQuestDescData_PrisonOfIce, "gaQuestDescData_PrisonOfIce");
-uint16_t gaQuestDescData_BetrayalOfHarrogath[32] = {
+D2QuestLogTextsStrc gaQuestDescData_BetrayalOfHarrogath = {
     0x5869,
     0xe8d,
     0xffff,
@@ -527,7 +527,7 @@ uint16_t gaQuestDescData_BetrayalOfHarrogath[32] = {
     0x0,
     0x0
 }; D2_GLOBAL_GUARD(gaQuestDescData_BetrayalOfHarrogath, "gaQuestDescData_BetrayalOfHarrogath");
-uint16_t gaQuestDescData_RiteOfPassage[32] = {
+D2QuestLogTextsStrc gaQuestDescData_RiteOfPassage = {
     0x586d,
     0xe8d,
     0x3,
@@ -561,7 +561,7 @@ uint16_t gaQuestDescData_RiteOfPassage[32] = {
     0x0,
     0x0
 }; D2_GLOBAL_GUARD(gaQuestDescData_RiteOfPassage, "gaQuestDescData_RiteOfPassage");
-uint16_t gaQuestDescData_EveOfDestruction[32] = {
+D2QuestLogTextsStrc gaQuestDescData_EveOfDestruction = {
     0x5871,
     0xe8d,
     0xffff,
@@ -648,7 +648,7 @@ static D2QuestLogInfoStrc gaQuestInfoTable[41] = {
         /* .nIconIndex = */ '\x00',
         /* .nQuestIndexInAct = */ '\x00',
         /* .nAct = */ '\x00',
-        /* .pQuestDescData = */ (uint16_t*)&D2Client::UI::QuestLog::gaQuestDescData_DenOfEvil,
+        /* .pQuestDescData = */ &D2Client::UI::QuestLog::gaQuestDescData_DenOfEvil,
         /* .nStringIndex = */ 0x1,
         /* .nQuestId = */ 0x1
     },
@@ -657,7 +657,7 @@ static D2QuestLogInfoStrc gaQuestInfoTable[41] = {
         /* .nIconIndex = */ '\x01',
         /* .nQuestIndexInAct = */ '\x01',
         /* .nAct = */ '\x00',
-        /* .pQuestDescData = */ (uint16_t*)&D2Client::UI::QuestLog::gaQuestDescData_SistersBurialGrounds,
+        /* .pQuestDescData = */ &D2Client::UI::QuestLog::gaQuestDescData_SistersBurialGrounds,
         /* .nStringIndex = */ 0x2,
         /* .nQuestId = */ 0x2
     },
@@ -666,7 +666,7 @@ static D2QuestLogInfoStrc gaQuestInfoTable[41] = {
         /* .nIconIndex = */ '\x02',
         /* .nQuestIndexInAct = */ '\x04',
         /* .nAct = */ '\x00',
-        /* .pQuestDescData = */ (uint16_t*)&D2Client::UI::QuestLog::gaQuestDescData_ToolsOfTheTrade,
+        /* .pQuestDescData = */ &D2Client::UI::QuestLog::gaQuestDescData_ToolsOfTheTrade,
         /* .nStringIndex = */ 0x3,
         /* .nQuestId = */ 0x3
     },
@@ -675,7 +675,7 @@ static D2QuestLogInfoStrc gaQuestInfoTable[41] = {
         /* .nIconIndex = */ '\x03',
         /* .nQuestIndexInAct = */ '\x02',
         /* .nAct = */ '\x00',
-        /* .pQuestDescData = */ (uint16_t*)&D2Client::UI::QuestLog::gaQuestDescData_SearchForCain,
+        /* .pQuestDescData = */ &D2Client::UI::QuestLog::gaQuestDescData_SearchForCain,
         /* .nStringIndex = */ 0x4,
         /* .nQuestId = */ 0x4
     },
@@ -684,7 +684,7 @@ static D2QuestLogInfoStrc gaQuestInfoTable[41] = {
         /* .nIconIndex = */ '\x04',
         /* .nQuestIndexInAct = */ '\x03',
         /* .nAct = */ '\x00',
-        /* .pQuestDescData = */ (uint16_t*)&D2Client::UI::QuestLog::gaQuestDescData_ForgottenTower,
+        /* .pQuestDescData = */ &D2Client::UI::QuestLog::gaQuestDescData_ForgottenTower,
         /* .nStringIndex = */ 0x5,
         /* .nQuestId = */ 0x5
     },
@@ -693,7 +693,7 @@ static D2QuestLogInfoStrc gaQuestInfoTable[41] = {
         /* .nIconIndex = */ '\x05',
         /* .nQuestIndexInAct = */ '\x05',
         /* .nAct = */ '\x00',
-        /* .pQuestDescData = */ (uint16_t*)&D2Client::UI::QuestLog::gaQuestDescData_SistersToTheSlaughter,
+        /* .pQuestDescData = */ &D2Client::UI::QuestLog::gaQuestDescData_SistersToTheSlaughter,
         /* .nStringIndex = */ 0x6,
         /* .nQuestId = */ 0x6
     },
@@ -720,7 +720,7 @@ static D2QuestLogInfoStrc gaQuestInfoTable[41] = {
         /* .nIconIndex = */ '\x06',
         /* .nQuestIndexInAct = */ '\x00',
         /* .nAct = */ '\x01',
-        /* .pQuestDescData = */ (uint16_t*)&D2Client::UI::QuestLog::gaQuestDescData_RadamentsLair,
+        /* .pQuestDescData = */ &D2Client::UI::QuestLog::gaQuestDescData_RadamentsLair,
         /* .nStringIndex = */ 0x8,
         /* .nQuestId = */ 0x9
     },
@@ -729,7 +729,7 @@ static D2QuestLogInfoStrc gaQuestInfoTable[41] = {
         /* .nIconIndex = */ '\x07',
         /* .nQuestIndexInAct = */ '\x01',
         /* .nAct = */ '\x01',
-        /* .pQuestDescData = */ (uint16_t*)&D2Client::UI::QuestLog::gaQuestDescData_HoradricStaff,
+        /* .pQuestDescData = */ &D2Client::UI::QuestLog::gaQuestDescData_HoradricStaff,
         /* .nStringIndex = */ 0x9,
         /* .nQuestId = */ 0xa
     },
@@ -738,7 +738,7 @@ static D2QuestLogInfoStrc gaQuestInfoTable[41] = {
         /* .nIconIndex = */ '\x08',
         /* .nQuestIndexInAct = */ '\x02',
         /* .nAct = */ '\x01',
-        /* .pQuestDescData = */ (uint16_t*)&D2Client::UI::QuestLog::gaQuestDescData_TaintedSun,
+        /* .pQuestDescData = */ &D2Client::UI::QuestLog::gaQuestDescData_TaintedSun,
         /* .nStringIndex = */ 0xa,
         /* .nQuestId = */ 0xb
     },
@@ -747,7 +747,7 @@ static D2QuestLogInfoStrc gaQuestInfoTable[41] = {
         /* .nIconIndex = */ '\x09',
         /* .nQuestIndexInAct = */ '\x03',
         /* .nAct = */ '\x01',
-        /* .pQuestDescData = */ (uint16_t*)&D2Client::UI::QuestLog::gaQuestDescData_ArcaneSanctuary,
+        /* .pQuestDescData = */ &D2Client::UI::QuestLog::gaQuestDescData_ArcaneSanctuary,
         /* .nStringIndex = */ 0xb,
         /* .nQuestId = */ 0xc
     },
@@ -756,7 +756,7 @@ static D2QuestLogInfoStrc gaQuestInfoTable[41] = {
         /* .nIconIndex = */ '\x0a',
         /* .nQuestIndexInAct = */ '\x04',
         /* .nAct = */ '\x01',
-        /* .pQuestDescData = */ (uint16_t*)&D2Client::UI::QuestLog::gaQuestDescData_TheSummoner,
+        /* .pQuestDescData = */ &D2Client::UI::QuestLog::gaQuestDescData_TheSummoner,
         /* .nStringIndex = */ 0xc,
         /* .nQuestId = */ 0xd
     },
@@ -765,7 +765,7 @@ static D2QuestLogInfoStrc gaQuestInfoTable[41] = {
         /* .nIconIndex = */ '\x0b',
         /* .nQuestIndexInAct = */ '\x05',
         /* .nAct = */ '\x01',
-        /* .pQuestDescData = */ gaQuestDescData_SevenTombs,
+        /* .pQuestDescData = */ &gaQuestDescData_SevenTombs,
         /* .nStringIndex = */ 0xd,
         /* .nQuestId = */ 0xe
     },
@@ -792,7 +792,7 @@ static D2QuestLogInfoStrc gaQuestInfoTable[41] = {
         /* .nIconIndex = */ '\x0c',
         /* .nQuestIndexInAct = */ '\x03',
         /* .nAct = */ '\x02',
-        /* .pQuestDescData = */ gaQuestDescData_LamEsensTome,
+        /* .pQuestDescData = */ &gaQuestDescData_LamEsensTome,
         /* .nStringIndex = */ 0xf,
         /* .nQuestId = */ 0x11
     },
@@ -801,7 +801,7 @@ static D2QuestLogInfoStrc gaQuestInfoTable[41] = {
         /* .nIconIndex = */ '\x0d',
         /* .nQuestIndexInAct = */ '\x02',
         /* .nAct = */ '\x02',
-        /* .pQuestDescData = */ gaQuestDescData_KhalimsWill,
+        /* .pQuestDescData = */ &gaQuestDescData_KhalimsWill,
         /* .nStringIndex = */ 0x10,
         /* .nQuestId = */ 0x12
     },
@@ -810,7 +810,7 @@ static D2QuestLogInfoStrc gaQuestInfoTable[41] = {
         /* .nIconIndex = */ '\x0e',
         /* .nQuestIndexInAct = */ '\x01',
         /* .nAct = */ '\x02',
-        /* .pQuestDescData = */ gaQuestDescData_BladeOfTheOldReligion,
+        /* .pQuestDescData = */ &gaQuestDescData_BladeOfTheOldReligion,
         /* .nStringIndex = */ 0x11,
         /* .nQuestId = */ 0x13
     },
@@ -819,7 +819,7 @@ static D2QuestLogInfoStrc gaQuestInfoTable[41] = {
         /* .nIconIndex = */ '\x0f',
         /* .nQuestIndexInAct = */ '\x00',
         /* .nAct = */ '\x02',
-        /* .pQuestDescData = */ gaQuestDescData_GoldenBird,
+        /* .pQuestDescData = */ &gaQuestDescData_GoldenBird,
         /* .nStringIndex = */ 0x12,
         /* .nQuestId = */ 0x14
     },
@@ -828,7 +828,7 @@ static D2QuestLogInfoStrc gaQuestInfoTable[41] = {
         /* .nIconIndex = */ '\x10',
         /* .nQuestIndexInAct = */ '\x04',
         /* .nAct = */ '\x02',
-        /* .pQuestDescData = */ gaQuestDescData_BlackenedTemple,
+        /* .pQuestDescData = */ &gaQuestDescData_BlackenedTemple,
         /* .nStringIndex = */ 0x13,
         /* .nQuestId = */ 0x15
     },
@@ -837,7 +837,7 @@ static D2QuestLogInfoStrc gaQuestInfoTable[41] = {
         /* .nIconIndex = */ '\x11',
         /* .nQuestIndexInAct = */ '\x05',
         /* .nAct = */ '\x02',
-        /* .pQuestDescData = */ gaQuestDescData_TheGuardian,
+        /* .pQuestDescData = */ &gaQuestDescData_TheGuardian,
         /* .nStringIndex = */ 0x14,
         /* .nQuestId = */ 0x16
     },
@@ -864,7 +864,7 @@ static D2QuestLogInfoStrc gaQuestInfoTable[41] = {
         /* .nIconIndex = */ '\x12',
         /* .nQuestIndexInAct = */ '\x00',
         /* .nAct = */ '\x03',
-        /* .pQuestDescData = */ gaQuestDescData_FallenAngel,
+        /* .pQuestDescData = */ &gaQuestDescData_FallenAngel,
         /* .nStringIndex = */ 0x16,
         /* .nQuestId = */ 0x19
     },
@@ -873,7 +873,7 @@ static D2QuestLogInfoStrc gaQuestInfoTable[41] = {
         /* .nIconIndex = */ '\x14',
         /* .nQuestIndexInAct = */ '\x02',
         /* .nAct = */ '\x03',
-        /* .pQuestDescData = */ gaQuestDescData_TerrorsEnd,
+        /* .pQuestDescData = */ &gaQuestDescData_TerrorsEnd,
         /* .nStringIndex = */ 0x17,
         /* .nQuestId = */ 0x1a
     },
@@ -882,7 +882,7 @@ static D2QuestLogInfoStrc gaQuestInfoTable[41] = {
         /* .nIconIndex = */ '\x13',
         /* .nQuestIndexInAct = */ '\x01',
         /* .nAct = */ '\x03',
-        /* .pQuestDescData = */ gaQuestDescData_HellsForge,
+        /* .pQuestDescData = */ &gaQuestDescData_HellsForge,
         /* .nStringIndex = */ 0x18,
         /* .nQuestId = */ 0x1b
     },
@@ -954,7 +954,7 @@ static D2QuestLogInfoStrc gaQuestInfoTable[41] = {
         /* .nIconIndex = */ '\x15',
         /* .nQuestIndexInAct = */ '\x00',
         /* .nAct = */ '\x04',
-        /* .pQuestDescData = */ gaQuestDescData_SiegeOnHarrogath,
+        /* .pQuestDescData = */ &gaQuestDescData_SiegeOnHarrogath,
         /* .nStringIndex = */ 0x1f,
         /* .nQuestId = */ 0x23
     },
@@ -963,7 +963,7 @@ static D2QuestLogInfoStrc gaQuestInfoTable[41] = {
         /* .nIconIndex = */ '\x16',
         /* .nQuestIndexInAct = */ '\x01',
         /* .nAct = */ '\x04',
-        /* .pQuestDescData = */ gaQuestDescData_RescueMountArreat,
+        /* .pQuestDescData = */ &gaQuestDescData_RescueMountArreat,
         /* .nStringIndex = */ 0x20,
         /* .nQuestId = */ 0x24
     },
@@ -972,7 +972,7 @@ static D2QuestLogInfoStrc gaQuestInfoTable[41] = {
         /* .nIconIndex = */ '\x17',
         /* .nQuestIndexInAct = */ '\x02',
         /* .nAct = */ '\x04',
-        /* .pQuestDescData = */ gaQuestDescData_PrisonOfIce,
+        /* .pQuestDescData = */ &gaQuestDescData_PrisonOfIce,
         /* .nStringIndex = */ 0x21,
         /* .nQuestId = */ 0x25
     },
@@ -981,7 +981,7 @@ static D2QuestLogInfoStrc gaQuestInfoTable[41] = {
         /* .nIconIndex = */ '\x18',
         /* .nQuestIndexInAct = */ '\x03',
         /* .nAct = */ '\x04',
-        /* .pQuestDescData = */ gaQuestDescData_BetrayalOfHarrogath,
+        /* .pQuestDescData = */ &gaQuestDescData_BetrayalOfHarrogath,
         /* .nStringIndex = */ 0x22,
         /* .nQuestId = */ 0x26
     },
@@ -990,7 +990,7 @@ static D2QuestLogInfoStrc gaQuestInfoTable[41] = {
         /* .nIconIndex = */ '\x19',
         /* .nQuestIndexInAct = */ '\x04',
         /* .nAct = */ '\x04',
-        /* .pQuestDescData = */ gaQuestDescData_RiteOfPassage,
+        /* .pQuestDescData = */ &gaQuestDescData_RiteOfPassage,
         /* .nStringIndex = */ 0x23,
         /* .nQuestId = */ 0x27
     },
@@ -999,7 +999,7 @@ static D2QuestLogInfoStrc gaQuestInfoTable[41] = {
         /* .nIconIndex = */ '\x1a',
         /* .nQuestIndexInAct = */ '\x05',
         /* .nAct = */ '\x04',
-        /* .pQuestDescData = */ gaQuestDescData_EveOfDestruction,
+        /* .pQuestDescData = */ &gaQuestDescData_EveOfDestruction,
         /* .nStringIndex = */ 0x24,
         /* .nQuestId = */ 0x28
     }
@@ -1063,8 +1063,8 @@ static inline int32_t FindQuestIndexByQuestId(int32_t nQuestId) {
 
 // Populates quest log entry description text based on quest state. Scans gQuestIconsPerActTable to identify act, reads quest completion/reward/step states via GetQuestState, and formats locale strings based on 20+ quest-specific branches. For Den of Evil (quest 0xe82), appends monster count to description using a 10-wchar buffer and sprintf("%d"). Handles special cases: Prison of Ice step 8/9, Arcane Sanctuary completion, Betrayal of Haggorath step 4, and singleplayer vs multiplayer text variants.
 // codegen-chosen: the Den of Evil count read through a forced-inline helper, as the original expands it
-static D2_FORCEINLINE int QUESTLOG_GetDenMonstersLeft(const uint16_t * pTexts) {
-    if (pTexts[0] == 0xe82) {
+static D2_FORCEINLINE int QUESTLOG_GetDenMonstersLeft(const D2QuestLogTextsStrc * pQuestLog) {
+    if (pQuestLog->wTitleStringId == 0xe82) {
       return sgQuestLog.MonstersleftInDenOfEvil;
     }
     return 0;
@@ -1089,8 +1089,8 @@ static void sPopulateQuestEntry(D2QuestLogEntryStrc * pEntry) {
     pEntry->nQuestIconIndex = gaQuestInfoTable[nIndex].nIconIndex;
     D2BitBufferStrc* pQuestInfo = npcmenu::GetQuestInfo();
     D2BitBufferStrc* pQuestHistory = npcmenu::Merc::GetGameQuestRecord();
-    uint8_t nStep = sgQuestLog.anQuestStepArray1[nIndex];
-    pEntry->bQuestActive = nStep;
+    uint8_t bStatus = sgQuestLog.anQuestStepArray1[nIndex];
+    pEntry->bQuestActive = bStatus;
     if (!gaQuestInfoTable[nIndex].pQuestDescData) {
       pEntry->nDisplayState = 2;
       return;
@@ -1099,81 +1099,81 @@ static void sPopulateQuestEntry(D2QuestLogEntryStrc * pEntry) {
     BOOL bCompleted = D2Common::QuestRecord::GetQuestState(pQuestInfo, gaQuestInfoTable[nIndex].nQuestId, QUESTSTATE_Completed);
     BOOL bJustCompleted = D2Common::QuestRecord::GetQuestState(pQuestInfo, gaQuestInfoTable[nIndex].nQuestId, QUESTSTATE_JustCompleted);
     BOOL bRewardAwaits = D2Common::QuestRecord::GetQuestState(pQuestInfo, gaQuestInfoTable[nIndex].nQuestId, QUESTSTATE_RewardAwaits);
-    uint16_t* pTexts = gaQuestInfoTable[nIndex].pQuestDescData;
+    D2QuestLogTextsStrc* pQuestLog = gaQuestInfoTable[nIndex].pQuestDescData;
 
-    if (pTexts == gaQuestDescData_SiegeOnHarrogath && bRewardAwaits) {
-      if (!nStep) {
-        nStep = 4;
+    if (pQuestLog == &gaQuestDescData_SiegeOnHarrogath && bRewardAwaits) {
+      if (!bStatus) {
+        bStatus = 4;
       }
-    } else if (pTexts == gaQuestDescData_SevenTombs && !bCompleted && !bJustCompleted
-        && (D2Common::QuestRecord::GetQuestState(pQuestInfo, QUEST_TheArcaneSanctuary, QUESTSTATE_Completed) || D2Common::QuestRecord::GetQuestState(pQuestInfo, QUEST_TheArcaneSanctuary, QUESTSTATE_JustCompleted)) && nStep == 1) {
-        pEntry->wTitleStringId = pTexts[0];
-        D2Lang::Unicode::UNISYS::strncpy(pEntry->wszDescription, D2Lang::StrTable::strtable::StrGetStringByIndex(pTexts[7 * 2 + 1]), (sizeof(pEntry->wszDescription) / sizeof(pEntry->wszDescription[0])));
+    } else if (pQuestLog == &gaQuestDescData_SevenTombs && !bCompleted && !bJustCompleted
+        && (D2Common::QuestRecord::GetQuestState(pQuestInfo, QUEST_TheArcaneSanctuary, QUESTSTATE_Completed) || D2Common::QuestRecord::GetQuestState(pQuestInfo, QUEST_TheArcaneSanctuary, QUESTSTATE_JustCompleted)) && bStatus == 1) {
+        pEntry->wTitleStringId = pQuestLog->wTitleStringId;
+        D2Lang::Unicode::UNISYS::strncpy(pEntry->wszDescription, D2Lang::StrTable::strtable::StrGetStringByIndex(pQuestLog->QuestStatus[7 - 1].wShortDescriptionId), (sizeof(pEntry->wszDescription) / sizeof(pEntry->wszDescription[0])));
         pEntry->wszDescription[299] = L'\0';
-        nStep = 7;
-        sgQuestLog.anQuestStepArray2[nIndex] = nStep;
-        pEntry->wDescStringId = pTexts[7 * 2 + 2];
+        bStatus = 7;
+        sgQuestLog.anQuestStepArray2[nIndex] = bStatus;
+        pEntry->wDescStringId = pQuestLog->QuestStatus[7 - 1].wDescStringId;
         pEntry->nDisplayState = 3;
         pEntry->bHasDescription = 1;
-        pEntry->bQuestActive = nStep;
+        pEntry->bQuestActive = bStatus;
         return;
-    } else if (pTexts == gaQuestDescData_SevenTombs && !bCompleted && !bJustCompleted && D2Common::QuestRecord::GetQuestState(pQuestInfo, QUEST_TheSevenTombs, QUESTSTATE_Step0x03) == 1) {
-        pEntry->wTitleStringId = pTexts[0];
-        D2Lang::Unicode::UNISYS::strncpy(pEntry->wszDescription, D2Lang::StrTable::strtable::StrGetStringByIndex(pTexts[5 * 2 + 1]), (sizeof(pEntry->wszDescription) / sizeof(pEntry->wszDescription[0])));
+    } else if (pQuestLog == &gaQuestDescData_SevenTombs && !bCompleted && !bJustCompleted && D2Common::QuestRecord::GetQuestState(pQuestInfo, QUEST_TheSevenTombs, QUESTSTATE_Step0x03) == 1) {
+        pEntry->wTitleStringId = pQuestLog->wTitleStringId;
+        D2Lang::Unicode::UNISYS::strncpy(pEntry->wszDescription, D2Lang::StrTable::strtable::StrGetStringByIndex(pQuestLog->QuestStatus[5 - 1].wShortDescriptionId), (sizeof(pEntry->wszDescription) / sizeof(pEntry->wszDescription[0])));
         pEntry->wszDescription[299] = L'\0';
-        nStep = 5;
-        sgQuestLog.anQuestStepArray2[nIndex] = nStep;
-        pEntry->wDescStringId = pTexts[5 * 2 + 2];
+        bStatus = 5;
+        sgQuestLog.anQuestStepArray2[nIndex] = bStatus;
+        pEntry->wDescStringId = pQuestLog->QuestStatus[5 - 1].wDescStringId;
         pEntry->nDisplayState = 3;
         pEntry->bHasDescription = 1;
-        pEntry->bQuestActive = nStep;
+        pEntry->bQuestActive = bStatus;
         return;
-    } else if (pTexts == gaQuestDescData_SevenTombs && !bCompleted && !bJustCompleted && D2Common::QuestRecord::GetQuestState(pQuestInfo, QUEST_TheSevenTombs, QUESTSTATE_Step0x04) == 1) {
-        pEntry->wTitleStringId = pTexts[0];
-        D2Lang::Unicode::UNISYS::strncpy(pEntry->wszDescription, D2Lang::StrTable::strtable::StrGetStringByIndex(pTexts[6 * 2 + 1]), (sizeof(pEntry->wszDescription) / sizeof(pEntry->wszDescription[0])));
+    } else if (pQuestLog == &gaQuestDescData_SevenTombs && !bCompleted && !bJustCompleted && D2Common::QuestRecord::GetQuestState(pQuestInfo, QUEST_TheSevenTombs, QUESTSTATE_Step0x04) == 1) {
+        pEntry->wTitleStringId = pQuestLog->wTitleStringId;
+        D2Lang::Unicode::UNISYS::strncpy(pEntry->wszDescription, D2Lang::StrTable::strtable::StrGetStringByIndex(pQuestLog->QuestStatus[6 - 1].wShortDescriptionId), (sizeof(pEntry->wszDescription) / sizeof(pEntry->wszDescription[0])));
         pEntry->wszDescription[299] = L'\0';
-        nStep = 6;
-        sgQuestLog.anQuestStepArray2[nIndex] = nStep;
-        pEntry->wDescStringId = pTexts[6 * 2 + 2];
+        bStatus = 6;
+        sgQuestLog.anQuestStepArray2[nIndex] = bStatus;
+        pEntry->wDescStringId = pQuestLog->QuestStatus[6 - 1].wDescStringId;
         pEntry->nDisplayState = 3;
         pEntry->bHasDescription = 1;
-        pEntry->bQuestActive = nStep;
+        pEntry->bQuestActive = bStatus;
         return;
-    } else if (bJustCompleted && !bCompleted && pTexts[2] != 0xffff && bRewardAwaits && pTexts != gaQuestDescData_FallenAngel) {
-      nStep = (uint8_t)pTexts[2] + 1;
-      pEntry->wTitleStringId = pTexts[0];
-      uint16_t* pStepIds = &pTexts[nStep * 2];
-      D2Lang::Unicode::UNISYS::strncpy(pEntry->wszDescription, D2Lang::StrTable::strtable::StrGetStringByIndex(pStepIds[1]), (sizeof(pEntry->wszDescription) / sizeof(pEntry->wszDescription[0])));
+    } else if (bJustCompleted && !bCompleted && pQuestLog->wRewardStatus != 0xffff && bRewardAwaits && pQuestLog != &gaQuestDescData_FallenAngel) {
+      bStatus = (uint8_t)pQuestLog->wRewardStatus + 1;
+      pEntry->wTitleStringId = pQuestLog->wTitleStringId;
+      D2QuestStatusStrc* pQuestStatus = &pQuestLog->QuestStatus[bStatus - 1];
+      D2Lang::Unicode::UNISYS::strncpy(pEntry->wszDescription, D2Lang::StrTable::strtable::StrGetStringByIndex(pQuestStatus->wShortDescriptionId), (sizeof(pEntry->wszDescription) / sizeof(pEntry->wszDescription[0])));
       pEntry->wszDescription[299] = L'\0';
-      pEntry->bStepAdvanced = nStep != sgQuestLog.anQuestStepArray2[nIndex];
-      uint16_t wDescStringId = pStepIds[2];
-      sgQuestLog.anQuestStepArray2[nIndex] = nStep;
+      pEntry->bStepAdvanced = bStatus != sgQuestLog.anQuestStepArray2[nIndex];
+      uint16_t wDescStringId = pQuestStatus->wDescStringId;
+      sgQuestLog.anQuestStepArray2[nIndex] = bStatus;
       pEntry->wDescStringId = wDescStringId;
       pEntry->nDisplayState = 3;
       pEntry->bHasDescription = 1;
-      pEntry->bQuestActive = nStep;
+      pEntry->bQuestActive = bStatus;
       return;
     } else if (bCompleted) {
       uint16_t nStringId;
       if (bJustCompleted) {
         nStringId = 0xe8e;
-        nStep = 0xd;
+        bStatus = 0xd;
       } else {
         nStringId = 0xe90;
-        nStep = 0xb;
+        bStatus = 0xb;
       }
 
-      pEntry->bQuestActive = nStep;
-      if (!pTexts) {
+      pEntry->bQuestActive = bStatus;
+      if (!pQuestLog) {
         pEntry->nDisplayState = 2;
         return;
       }
 
-      pEntry->wTitleStringId = pTexts[0];
+      pEntry->wTitleStringId = pQuestLog->wTitleStringId;
       D2Lang::Unicode::UNISYS::strncpy(pEntry->wszDescription, D2Lang::StrTable::strtable::StrGetStringByIndex(nStringId), (sizeof(pEntry->wszDescription) / sizeof(pEntry->wszDescription[0])));
       pEntry->wszDescription[299] = L'\0';
-      pEntry->wDescStringId = pTexts[1];
-      sgQuestLog.anQuestStepArray2[nIndex] = nStep;
+      pEntry->wDescStringId = pQuestLog->wCompletedDescStringId;
+      sgQuestLog.anQuestStepArray2[nIndex] = bStatus;
       pEntry->bHasDescription = 1;
       pEntry->nDisplayState = D2Common::QuestRecord::GetQuestState(pQuestInfo, gaQuestInfoTable[nIndex].nQuestId, QUESTSTATE_BoxGrayed) != 0;
       return;
@@ -1191,45 +1191,45 @@ static void sPopulateQuestEntry(D2QuestLogEntryStrc * pEntry) {
       }
 
       pEntry->bQuestActive = nNewStep;
-      if (!pTexts) {
+      if (!pQuestLog) {
         pEntry->nDisplayState = 2;
         return;
       }
 
-      uint16_t* pStepIds = &pTexts[nNewStep * 2];
-      if (pStepIds[1] == 0xe8d) {
+      D2QuestStatusStrc* pQuestStatus = &pQuestLog->QuestStatus[nNewStep - 1];
+      if (pQuestStatus->wShortDescriptionId == 0xe8d) {
         pEntry->nDisplayState = 2;
         return;
       }
 
-      pEntry->wTitleStringId = pTexts[0];
-      D2Lang::Unicode::UNISYS::strncpy(pEntry->wszDescription, D2Lang::StrTable::strtable::StrGetStringByIndex(pStepIds[1]), (sizeof(pEntry->wszDescription) / sizeof(pEntry->wszDescription[0])));
+      pEntry->wTitleStringId = pQuestLog->wTitleStringId;
+      D2Lang::Unicode::UNISYS::strncpy(pEntry->wszDescription, D2Lang::StrTable::strtable::StrGetStringByIndex(pQuestStatus->wShortDescriptionId), (sizeof(pEntry->wszDescription) / sizeof(pEntry->wszDescription[0])));
       pEntry->wszDescription[299] = L'\0';
-      pEntry->wDescStringId = pStepIds[2];
+      pEntry->wDescStringId = pQuestStatus->wDescStringId;
       sgQuestLog.anQuestStepArray2[nIndex] = nNewStep;
       pEntry->bHasDescription = 1;
       pEntry->nDisplayState = pEntry->eQuestId != QUEST_HellsForge ? 3 : 1;
       return;
     }
 
-    if (nStep) {
+    if (bStatus) {
       if (!gaQuestInfoTable[nIndex].pQuestDescData) {
         pEntry->nDisplayState = 2;
         return;
       }
 
-      if (pTexts[0] == 0xe82) {
-        const int nStepIndex = nStep;
-        uint16_t* pszTemplate = D2Lang::StrTable::strtable::StrGetStringByIndex(pTexts[nStepIndex * 2 + 1]);
+      if (pQuestLog->wTitleStringId == 0xe82) {
+        const int nStepIndex = bStatus;
+        uint16_t* pszTemplate = D2Lang::StrTable::strtable::StrGetStringByIndex(pQuestLog->QuestStatus[nStepIndex - 1].wShortDescriptionId);
         // codegen-chosen: the two counted steps tested as an if on the step less one, not a switch
         if (nStepIndex - 1 != 2 && nStepIndex - 1 != 3) {
           D2Lang::Unicode::UNISYS::strncpy(pEntry->wszDescription, pszTemplate, (sizeof(pEntry->wszDescription) / sizeof(pEntry->wszDescription[0])));
           pEntry->wszDescription[299] = L'\0';
-        } else if (pTexts[0] == 0xe82 && sgQuestLog.MonstersleftInDenOfEvil > 1) {
+        } else if (pQuestLog->wTitleStringId == 0xe82 && sgQuestLog.MonstersleftInDenOfEvil > 1) {
           uint16_t wszNumber[10];
           Fog::File::CONTAINER_InitializeBuffer(wszNumber, 2, 10, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
           char szNumber[6];
-          sprintf(szNumber, "%d", QUESTLOG_GetDenMonstersLeft(pTexts));
+          sprintf(szNumber, "%d", QUESTLOG_GetDenMonstersLeft(pQuestLog));
           D2Lang::toUnicode(wszNumber, szNumber, _countof(wszNumber) - 1);
           D2Lang::Unicode::UNISYS::strcpy(pEntry->wszDescription, pszTemplate);
           if (D2Lang::Unicode::UNISYS::strlen(pszTemplate) >= QUESTLOG_MAX_CHARS - 20) {
@@ -1244,38 +1244,38 @@ static void sPopulateQuestEntry(D2QuestLogEntryStrc * pEntry) {
           pEntry->wszDescription[299] = L'\0';
         }
 
-        pEntry->wTitleStringId = pTexts[0];
+        pEntry->wTitleStringId = pQuestLog->wTitleStringId;
         pEntry->bStepAdvanced = 0;
-        if (nStep != sgQuestLog.anQuestStepArray2[nIndex]) {
+        if (bStatus != sgQuestLog.anQuestStepArray2[nIndex]) {
           pEntry->bStepAdvanced = 1;
         }
 
-        sgQuestLog.anQuestStepArray2[nIndex] = nStep;
-        pEntry->wDescStringId = pTexts[nStepIndex * 2 + 2];
+        sgQuestLog.anQuestStepArray2[nIndex] = bStatus;
+        pEntry->wDescStringId = pQuestLog->QuestStatus[nStepIndex - 1].wDescStringId;
         pEntry->nDisplayState = 3;
         pEntry->bHasDescription = 1;
-        pEntry->bQuestActive = nStep;
-        if (nStep == 0xd) {
+        pEntry->bQuestActive = bStatus;
+        if (bStatus == 0xd) {
           pEntry->nDisplayState = D2Common::QuestRecord::GetQuestState(pQuestInfo, gaQuestInfoTable[nIndex].nQuestId, QUESTSTATE_BoxGrayed) != 0;
         }
         return;
       }
 
-      pEntry->wTitleStringId = pTexts[0];
+      pEntry->wTitleStringId = pQuestLog->wTitleStringId;
       int nStringId;
       if ((!bCompleted && !bJustCompleted && !D2Common::QuestRecord::GetQuestState(pQuestInfo, gaQuestInfoTable[nIndex].nQuestId, QUESTSTATE_RewardAwaits)
           && pQuestHistory && D2Common::QuestRecord::GetQuestState(pQuestHistory, gaQuestInfoTable[nIndex].nQuestId, QUESTSTATE_JustCompleted) && pEntry->eQuestId != QUEST_BladeOfTheOldReligion)
           || D2Common::QuestRecord::GetQuestState(pQuestInfo, gaQuestInfoTable[nIndex].nQuestId, QUESTSTATE_CannotCompleteQuestInGame)) {
         nStringId = gnGameType != GT_SINGLE_PLAYER ? 0xe92 : 0xe91;
       } else {
-        nStringId = pTexts[nStep * 2 + 1];
+        nStringId = pQuestLog->QuestStatus[bStatus - 1].wShortDescriptionId;
         if ((uint16_t)nStringId == 0xe8f && gnGameType == GT_SINGLE_PLAYER) {
           nStringId = 0xe91;
         }
       }
 
       D2Lang::Unicode::UNISYS::strncpy(pEntry->wszDescription, D2Lang::StrTable::strtable::StrGetStringByIndex(nStringId), (sizeof(pEntry->wszDescription) / sizeof(pEntry->wszDescription[0])));
-      if (pTexts[0] == 0x585e && (uint16_t)nStringId == 0x5860) {
+      if (pQuestLog->wTitleStringId == 0x585e && (uint16_t)nStringId == 0x5860) {
         if (!sgQuestLog.pQuestLogData) {
           D2Lang::Unicode::UNISYS::strncpy(pEntry->wszDescription, D2Lang::StrTable::strtable::StrGetStringByIndex(0xe91), (sizeof(pEntry->wszDescription) / sizeof(pEntry->wszDescription[0])));
         } else {
@@ -1285,16 +1285,16 @@ static void sPopulateQuestEntry(D2QuestLogEntryStrc * pEntry) {
 
       pEntry->wszDescription[299] = L'\0';
       pEntry->bStepAdvanced = 0;
-      if (nStep != sgQuestLog.anQuestStepArray2[nIndex] && gaQuestInfoTable[nIndex].pQuestDescData) {
+      if (bStatus != sgQuestLog.anQuestStepArray2[nIndex] && gaQuestInfoTable[nIndex].pQuestDescData) {
         pEntry->bStepAdvanced = 1;
       }
 
-      uint16_t wDescStringId = pTexts[nStep * 2 + 2];
-      sgQuestLog.anQuestStepArray2[nIndex] = nStep;
+      uint16_t wDescStringId = pQuestLog->QuestStatus[bStatus - 1].wDescStringId;
+      sgQuestLog.anQuestStepArray2[nIndex] = bStatus;
       pEntry->wDescStringId = wDescStringId;
       pEntry->nDisplayState = 3;
       pEntry->bHasDescription = 1;
-      if (nStep == 0xd) {
+      if (bStatus == 0xd) {
         pEntry->nDisplayState = D2Common::QuestRecord::GetQuestState(pQuestInfo, gaQuestInfoTable[nIndex].nQuestId, QUESTSTATE_BoxGrayed) != 0;
       }
       return;

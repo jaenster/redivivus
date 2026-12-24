@@ -11,6 +11,7 @@
 #include "Source/D2Client/D2SCmdAddToMercenaryListStrc.h"
 #include "Source/D2Client/D2SCmdNewClientStrc.h"
 #include "Source/D2Client/D2SCmdCreateMissileStrc.h"
+#include "Source/D2Client/D2SCmdSetWarpDestStrc.h"
 #include "Source/D2Client/D2SCmdUpdatePetStrc.h"
 #include "Source/D2Client/D2SCmdUpdatePetParamsStrc.h"
 #include "Source/D2Client/D2SCmdPlayerButtonStrc.h"
@@ -1847,7 +1848,7 @@ void __fastcall SendSetWarpDest(SCLIENT * pClient, ::UNIT * pUnit) {
     D2SCmdSetWarpDestStrc aPacket;
     aPacket.nPacketId = '`';
     aPacket.nPortalFlags = D2Common::Units::GetObjectPortalFlags(pUnit);
-    aPacket.nDestLevelId = pUnit->uTypeData.pUnitDataObject->nShrineId;
+    aPacket.bLevelId = pUnit->uTypeData.pUnitDataObject->nShrineId;
     aPacket.dwUnitGUID = UnitGetId(pUnit);
     sQueuePacketForClient(pClient, &aPacket.nPacketId, 7);
 }

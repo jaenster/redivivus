@@ -39,6 +39,22 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2QuestLogEntryStrc {
 }; D2_PACKED_END
 
 #endif // D2_DEFINED_D2QuestLogEntryStrc
+#ifndef D2_DEFINED_D2QuestLogTextsStrc
+#define D2_DEFINED_D2QuestLogTextsStrc
+struct D2QuestStatusStrc {
+    /* 0x00 */ uint16_t wShortDescriptionId;
+    /* 0x02 */ uint16_t wDescStringId;
+};
+
+struct D2QuestLogTextsStrc {
+    /* 0x00 */ uint16_t wTitleStringId;
+    /* 0x02 */ uint16_t wCompletedDescStringId;
+    /* 0x04 */ uint16_t wRewardStatus; // the status before the one shown while a reward waits, 0xffff = none
+    /* 0x06 */ D2QuestStatusStrc QuestStatus[14]; // by status, 1-based
+    /* 0x3E */ uint16_t field_0x3e;
+};
+
+#endif // D2_DEFINED_D2QuestLogTextsStrc
 #ifndef D2_DEFINED_D2QuestLogInfoStrc
 #define D2_DEFINED_D2QuestLogInfoStrc
 struct D2QuestLogInfoStrc {
@@ -46,7 +62,7 @@ struct D2QuestLogInfoStrc {
     /* 0x01 */ uint8_t nIconIndex; // index into gpQuestLogActImages, < 0x1b
     /* 0x02 */ uint8_t nQuestIndexInAct;
     /* 0x03 */ uint8_t nAct;
-    /* 0x04 */ uint16_t * pQuestDescData;
+    /* 0x04 */ D2QuestLogTextsStrc * pQuestDescData;
     /* 0x08 */ uint32_t nStringIndex;
     /* 0x0C */ uint32_t nQuestId;
 };

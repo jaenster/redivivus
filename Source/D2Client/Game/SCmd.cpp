@@ -18,6 +18,7 @@
 #include "Source/D2Client/D2SCmdNewClientStrc.h"
 #include "Source/D2Client/D2SCmdCreateMissileStrc.h"
 #include "Source/D2Client/D2SCmdChatEndStrc.h"
+#include "Source/D2Client/D2SCmdSetWarpDestStrc.h"
 #include "Source/D2Client/D2SCmdUpdatePetStrc.h"
 #include "Source/D2Client/D2SCmdUpdatePetParamsStrc.h"
 #include "Source/D2Client/D2SCmdLinkTownPortalStrc.h"
@@ -376,7 +377,7 @@ static D2NET_CLIENT_D2GS_ServerToClient NET_D2GS_CLIENT_INCOMING[] = {
         /* .fpIncomingHandlerUnit = */ nullptr
     },
     /* [0x16] SCMD_UPDATE */ {
-        /* .fpIncomingHandler = */ &D2Client::GAME::SCmd::SCmdUpdate,
+        /* .fpIncomingHandler = */ (D2NET_CLIENT_D2GStoCLT)&D2Client::GAME::SCmd::SCmdUpdate,
         /* .nExpectedSize = */ -0x1,
         /* .fpIncomingHandlerUnit = */ nullptr
     },
@@ -1887,35 +1888,35 @@ void __fastcall SCmdUnitPath(::UNIT * pUnit, char * pBytes) {
 }
 
 // 1.14d mac: 00077e72
-void __fastcall SCmdUpdate(char * pBytes) {
+void __fastcall SCmdUpdate(D2SCmdUpdateStrc * pCmd) {
     ::UNIT* pUnit;
-    uint8_t* pUnitEntry;
+    D2SCmdUpdateEntryStrc* pUnitEntry;
     int i;
     int nY;
-    if (pBytes[3] == '\0') {
+    if (pCmd->bNumUpdates == 0) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x855);
       exit(-1);
     }
 
     {
       uint16_t nX;
-      pUnitEntry = (uint8_t*)(pBytes + 4);
+      pUnitEntry = pCmd->aUpdates;
       i = 0;
-      if ((uint8_t)pBytes[3] <= '\0') {
+      if (pCmd->bNumUpdates <= 0) {
         return;
       }
 
       do {
-        nX = *(uint16_t*)(pUnitEntry + 5);
-        nY = (int)*(uint16_t*)(pUnitEntry + 7);
-        pUnit = UNIT::CUnit::UnitGetFromId(*(int32_t*)(pUnitEntry + 1), (UNIT_TYPE)*pUnitEntry);
+        nX = pUnitEntry->nX;
+        nY = (int)pUnitEntry->nY;
+        pUnit = UNIT::CUnit::UnitGetFromId(pUnitEntry->nUnitGUID, (UNIT_TYPE)pUnitEntry->nUnitType);
         if (pUnit) {
           UNIT::Path::MoveUnitToPoint(pUnit, nX, nY, 0, 0, 0);
         }
 
         i++;
-        pUnitEntry += 9;
-      } while (i < (int)(uint32_t)(uint8_t)pBytes[3]);
+        pUnitEntry++;
+      } while (i < (int)(uint32_t)pCmd->bNumUpdates);
 
       return;
     }
@@ -2808,7 +2809,7 @@ void __fastcall SCmdSetWarpDest(char * pBytes) {
       exit(-1);
     }
 
-    UNIT::Object::WaypointHandleActivation((uint8_t*)&sPayload);
+    UNIT::Object::WaypointHandleActivation((D2SCmdSetWarpDestStrc*)&sPayload);
 }
 
 // 1.14d mac: 00078ce7

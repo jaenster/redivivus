@@ -161,7 +161,7 @@ static BOOL __stdcall ExtractSpriteInfo(D2GfxDataStrc * pSprite, D2D3DSpriteInfo
       return 0;
     }
     if (!pSprite->hCel) {
-      Fog::Src::LogManager::LogFileWriteStringToFile("error loading sprite unit:%d  class:%d  mode:%d  %s", pSprite->eUnitType, pSprite->nClassId, pSprite->nMode, pSprite->szFilename);
+      Fog::Src::LogManager::LogFileWriteStringToFile("error loading sprite unit:%d  class:%d  mode:%d  %s", pSprite->tUnitInfo.eUnitType, pSprite->tUnitInfo.nClassId, pSprite->tUnitInfo.nMode, pSprite->tUnitInfo.pszFileName);
       return 0;
     }
 

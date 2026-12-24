@@ -659,7 +659,7 @@ TEST_CASE("d2cmp: CelCmpCompressAllFramesWithColorKey packs isometric RGB blocks
     FillBlock(tSrc.SetPixels(1, 0x2000, 0x600), 16, 9, KeyHole);
     FillBlock(tSrc.SetPixels(2, 0x2000, 0x600), 16, 10, KeyAll);
     D2TileLibraryEntryStrc * pSrcTile = tSrc.pLib->ptTileArray;
-    pSrcTile->field14_0x44 = 8 << 16;
+    pSrcTile->bTypeFlag = 8;
     D2TileLibraryEntryStrc * pDstTile = (D2TileLibraryEntryStrc *)Alloc(sizeof(D2TileLibraryEntryStrc));
     pDstTile->nCompCount = 3;
     pDstTile->ptCompArray = (D2GroundSubTileStrc *)Alloc(3 * sizeof(D2GroundSubTileStrc));
@@ -683,7 +683,7 @@ TEST_CASE("d2cmp: CelCmpCompressAllFramesWithColorKey packs isometric RGB blocks
     CHECK(pEmpty->wFormat == 0);
     CHECK(pEmpty->wDataLength == 0);
     CHECK(pEmpty->ptData == nullptr);
-    CHECK((pDstTile->field14_0x44 >> 16 & 0x10) == 0x10);
+    CHECK((pDstTile->bTypeFlag & 0x10) == 0x10);
 
     Free(pFull->ptData);
     Free(pHole->ptData);

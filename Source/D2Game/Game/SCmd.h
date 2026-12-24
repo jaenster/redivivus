@@ -152,15 +152,6 @@ struct D2SCmdQuestPicksStrc {
 
 #endif // D2_MODULE_D2Game
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
-D2_PACKED_BEGIN struct __attribute__((packed)) D2SCmdSetWarpDestStrc {
-    /* 0x00 */ uint8_t nPacketId;
-    /* 0x01 */ uint8_t nPortalFlags;
-    /* 0x02 */ uint8_t nDestLevelId;
-    /* 0x03 */ uint32_t dwUnitGUID;
-}; D2_PACKED_END
-
-#endif // D2_MODULE_D2Game
-#if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
 struct D2SCmdVideoPlayStrc {
     D2SCmdVideoPlayStrc() = default;
     D2SCmdVideoPlayStrc(uint16_t v) { *reinterpret_cast<uint16_t*>(this) = v; }

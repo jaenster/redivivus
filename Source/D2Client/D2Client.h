@@ -1036,22 +1036,24 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GfxDataStrc {
     /* 0x04 */ uint8_t dwFlags; // Flags: bit1=overlay, bit3=local player unit
     /* 0x05 */ uint8_t nComponentType; // COF component/body location index (0-15)
     /* 0x06 */ uint8_t pad_0x6[2]; // Padding
-    /* 0x08 */ UNIT_TYPE eUnitType; // Unit type (player/monster/object/missile/item)
-    /* 0x0C */ int nClassId; // Unit class ID
-    /* 0x10 */ int nMode; // Animation mode index
-    /* 0x14 */ int nOverlayId; // Overlay texture ID (used for UNIT_ROOMTILE/overlays)
-    /* 0x18 */ union {
-        /* 0x18 */ uint32_t dwUnitToken; // Four-character COF token for the unit, the first of the token group with nCompositToken / nArmorToken / nModeToken. GetUnitToken @004daa00 returns it in EAX as a dword (MOV EAX,[EAX+0x10] / [EAX+0x20]); it was typed void * and its one caller round-tripped the dword through a float conversion.
-        /* 0x18 */ char szUnitToken[4]; // the same token read byte by byte: sLoadDC6 @005fe610 builds the path from the bytes at +0x18..+0x1a (MOVZX byte loads)
-    };
-    /* 0x1C */ union {
-        /* 0x1C */ uint32_t dwComponentToken; // Composit token (from gTxtCompositTokens indexed by component type)
-        /* 0x1C */ char szCompositToken[4]; // byte view: sLoadDC6 @005fe610 reads +0x1c..+0x1e as bytes
-    };
-    /* 0x20 */ uint32_t nArmorToken; // Weapon/armor token string (4-char, e.g. lit, xxx)
-    /* 0x24 */ uint32_t nModeToken; // Mode token (from gPlrModeTokens/gMonModeTokens/gObjModeTokens)
-    /* 0x28 */ uint32_t dwWClassToken; // Weapon class / COF weapon configuration index
-    /* 0x2C */ char * szFilename; // DC6/COF filename pointer (used for overlays: pTxtOverlay.Filename)
+    /* 0x08 */ struct __attribute__((packed)) {
+        /* 0x08 */ UNIT_TYPE eUnitType; // Unit type (player/monster/object/missile/item)
+        /* 0x0C */ int nClassId; // Unit class ID
+        /* 0x10 */ int nMode; // Animation mode index
+        /* 0x14 */ int nOverlayId; // Overlay texture ID (used for UNIT_ROOMTILE/overlays)
+        /* 0x18 */ union {
+            /* 0x18 */ uint32_t dwUnitToken; // Four-character COF token for the unit, the first of the token group with nCompositToken / nArmorToken / nModeToken. GetUnitToken @004daa00 returns it in EAX as a dword (MOV EAX,[EAX+0x10] / [EAX+0x20]); it was typed void * and its one caller round-tripped the dword through a float conversion.
+            /* 0x18 */ char szUnitToken[4]; // the same token read byte by byte: sLoadDC6 @005fe610 builds the path from the bytes at +0x18..+0x1a (MOVZX byte loads)
+        };
+        /* 0x1C */ union {
+            /* 0x1C */ uint32_t dwComponentToken; // Composit token (from gTxtCompositTokens indexed by component type)
+            /* 0x1C */ char szCompositToken[4]; // byte view: sLoadDC6 @005fe610 reads +0x1c..+0x1e as bytes
+        };
+        /* 0x20 */ uint32_t nArmorToken; // Weapon/armor token string (4-char, e.g. lit, xxx)
+        /* 0x24 */ uint32_t nModeToken; // Mode token (from gPlrModeTokens/gMonModeTokens/gObjModeTokens)
+        /* 0x28 */ uint32_t dwWClassToken; // Weapon class / COF weapon configuration index
+        /* 0x2C */ char * pszFileName; // DC6/COF filename pointer (used for overlays: pTxtOverlay.Filename)
+    } tUnitInfo;
     /* 0x30 */ uint32_t dwCelsPerDirection; // frames in the loaded sprite: SPRITECACHE_FindByHash copies it from the cache entry byte +0x24; sCalcSpriteBounds halts (line 0x5df) when the requested frame exceeds it
     /* 0x34 */ struct DC6 * pDC6; // DC6 sprite file pointer
     /* 0x38 */ int bLoaded; // Sprite loaded/valid flag
@@ -2769,6 +2771,22 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2QuestLogEntryStrc {
     /* 0x266 */ uint32_t nDisplayState;
 }; D2_PACKED_END
 #endif // D2_DEFINED_D2QuestLogEntryStrc
+#ifndef D2_DEFINED_D2QuestLogTextsStrc
+#define D2_DEFINED_D2QuestLogTextsStrc
+struct D2QuestStatusStrc {
+    /* 0x00 */ uint16_t wShortDescriptionId;
+    /* 0x02 */ uint16_t wDescStringId;
+};
+
+struct D2QuestLogTextsStrc {
+    /* 0x00 */ uint16_t wTitleStringId;
+    /* 0x02 */ uint16_t wCompletedDescStringId;
+    /* 0x04 */ uint16_t wRewardStatus; // the status before the one shown while a reward waits, 0xffff = none
+    /* 0x06 */ D2QuestStatusStrc QuestStatus[14]; // by status, 1-based
+    /* 0x3E */ uint16_t field_0x3e;
+};
+
+#endif // D2_DEFINED_D2QuestLogTextsStrc
 #ifndef D2_DEFINED_D2QuestLogInfoStrc
 #define D2_DEFINED_D2QuestLogInfoStrc
 struct D2QuestLogInfoStrc {
@@ -2776,7 +2794,7 @@ struct D2QuestLogInfoStrc {
     /* 0x01 */ uint8_t nIconIndex; // index into gpQuestLogActImages, < 0x1b
     /* 0x02 */ uint8_t nQuestIndexInAct;
     /* 0x03 */ uint8_t nAct;
-    /* 0x04 */ uint16_t * pQuestDescData;
+    /* 0x04 */ D2QuestLogTextsStrc * pQuestDescData;
     /* 0x08 */ uint32_t nStringIndex;
     /* 0x0C */ uint32_t nQuestId;
 };

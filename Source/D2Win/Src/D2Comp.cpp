@@ -1902,15 +1902,15 @@ void __fastcall PopulateComponentFromCOF(D2CharSelCompStrc * pCOFData, D2GfxData
 
     uint32_t nLayerIndex;
     uint8_t* pLayerEntry;
-    pGfxData->nClassId = pCOFData->nPlayerClassId;
-    pGfxData->nMode = pCOFData->nAnimMode;
+    pGfxData->tUnitInfo.nClassId = pCOFData->nPlayerClassId;
+    pGfxData->tUnitInfo.nMode = pCOFData->nAnimMode;
     uint32_t nComponentType = (uint32_t)pGfxData->nComponentType;
-    pGfxData->dwComponentToken = gaCompCompositTokens[nComponentType];
-    pGfxData->dwWClassToken = gaCompWeaponClassTokens[pCOFData->nWeaponClass];
-    pGfxData->dwUnitToken = gaCompCharClassTokens[pCOFData->nPlayerClassId];
-    pGfxData->nArmorToken = 0x2074696c;
+    pGfxData->tUnitInfo.dwComponentToken = gaCompCompositTokens[nComponentType];
+    pGfxData->tUnitInfo.dwWClassToken = gaCompWeaponClassTokens[pCOFData->nWeaponClass];
+    pGfxData->tUnitInfo.dwUnitToken = gaCompCharClassTokens[pCOFData->nPlayerClassId];
+    pGfxData->tUnitInfo.nArmorToken = 0x2074696c;
     if (pCOFData->dwComponentCodes[nComponentType]) {
-      pGfxData->nArmorToken = pCOFData->dwComponentCodes[nComponentType];
+      pGfxData->tUnitInfo.nArmorToken = pCOFData->dwComponentCodes[nComponentType];
     }
 
     int32_t nWeaponClassToken;
@@ -1933,42 +1933,42 @@ void __fastcall PopulateComponentFromCOF(D2CharSelCompStrc * pCOFData, D2GfxData
             exit(-1);
           }
           if (*pLayerEntry == nComponentType) {
-            pGfxData->eUnitType = (uint32_t)(pGfxData->nClassId >= 7);
-            pGfxData->nModeToken = gaCompAnimModeTokens[pGfxData->nMode];
-            if (!pGfxData->nArmorToken) {
+            pGfxData->tUnitInfo.eUnitType = (uint32_t)(pGfxData->tUnitInfo.nClassId >= 7);
+            pGfxData->tUnitInfo.nModeToken = gaCompAnimModeTokens[pGfxData->tUnitInfo.nMode];
+            if (!pGfxData->tUnitInfo.nArmorToken) {
               Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x51f);
               exit(-1);
             }
 
             nWeaponClassToken = 0;
             sPadStringTo4Chars((char*)(pLayerEntry + 5), (char*)&nWeaponClassToken);
-            pGfxData->dwWClassToken = nWeaponClassToken;
+            pGfxData->tUnitInfo.dwWClassToken = nWeaponClassToken;
             break;
           }
 
           pLayerEntry += 9;
         }
 
-        if (!pGfxData->dwComponentToken) {
+        if (!pGfxData->tUnitInfo.dwComponentToken) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x52b);
           exit(-1);
         }
-        if (!pGfxData->dwUnitToken) {
+        if (!pGfxData->tUnitInfo.dwUnitToken) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x52c);
           exit(-1);
         }
-        if (!pGfxData->dwWClassToken) {
+        if (!pGfxData->tUnitInfo.dwWClassToken) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x52d);
           exit(-1);
         }
-        if (!pGfxData->nArmorToken) {
-          pGfxData->nArmorToken = 0x20787878;
+        if (!pGfxData->tUnitInfo.nArmorToken) {
+          pGfxData->tUnitInfo.nArmorToken = 0x20787878;
         }
-        if (pGfxData->nModeToken) {
+        if (pGfxData->tUnitInfo.nModeToken) {
           return;
         }
 
-        pGfxData->nModeToken = 0x20787878;
+        pGfxData->tUnitInfo.nModeToken = 0x20787878;
         return;
       }
     }

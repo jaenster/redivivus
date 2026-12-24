@@ -105,14 +105,14 @@ const char kOyFile[] = "data\\global\\monsters\\OY\\TR\\OYTRLITTNHTH.dc6";
 
 D2GfxDataStrc MonsterOy(int32_t nDirection, int32_t nFrame) {
     D2GfxDataStrc t = {};
-    t.eUnitType = UNIT_MONSTER;
-    t.nClassId = 0;
-    t.nMode = 0;
-    t.dwUnitToken = Token("OY  ");
-    t.dwComponentToken = Token("TR  ");
-    t.nArmorToken = Token("LIT ");
-    t.nModeToken = Token("TN  ");
-    t.dwWClassToken = Token("HTH ");
+    t.tUnitInfo.eUnitType = UNIT_MONSTER;
+    t.tUnitInfo.nClassId = 0;
+    t.tUnitInfo.nMode = 0;
+    t.tUnitInfo.dwUnitToken = Token("OY  ");
+    t.tUnitInfo.dwComponentToken = Token("TR  ");
+    t.tUnitInfo.nArmorToken = Token("LIT ");
+    t.tUnitInfo.nModeToken = Token("TN  ");
+    t.tUnitInfo.dwWClassToken = Token("HTH ");
     t.nDirection = nDirection;
     t.dwCel = nFrame;
     return t;
@@ -120,9 +120,9 @@ D2GfxDataStrc MonsterOy(int32_t nDirection, int32_t nFrame) {
 
 D2GfxDataStrc Item(const char * szName, int32_t nMode) {
     D2GfxDataStrc t = {};
-    t.eUnitType = UNIT_ITEM;
-    t.nMode = nMode;
-    t.szFilename = (char *)szName;
+    t.tUnitInfo.eUnitType = UNIT_ITEM;
+    t.tUnitInfo.nMode = nMode;
+    t.tUnitInfo.pszFileName = (char *)szName;
     return t;
 }
 
@@ -308,7 +308,7 @@ TEST_CASE("d2cmp: a sprite missing from the MPQs is cached as unloadable") {
     ENGINE_TEST_REQUIRE_DATA();
     CacheScope tScope;
     D2GfxDataStrc t = MonsterOy(0, 0);
-    t.dwUnitToken = Token("QQ  ");
+    t.tUnitInfo.dwUnitToken = Token("QQ  ");
     CHECK(SpriteCache::GetOrLoadSprite(&t, 0, 0) == 0);
     CHECK(t.hCel == nullptr);
     // The monster path is compressed by default, so the render flag asks for the codec.
@@ -317,7 +317,7 @@ TEST_CASE("d2cmp: a sprite missing from the MPQs is cached as unloadable") {
     CHECK(SpriteCache::GetOrLoadSprite(&t, 0, 0) == 0);
     CHECK(SpriteCache::GetOrLoadSprite(&t, 1, 0) == 0);
     D2GfxDataStrc t2 = MonsterOy(0, 0);
-    t2.dwUnitToken = Token("QQ  ");
+    t2.tUnitInfo.dwUnitToken = Token("QQ  ");
     CHECK(SpriteCache::PrecacheSpriteSync(&t2) == 1);
     CHECK((t2.dwRenderFlags & 4) == 4u);
 }
@@ -457,9 +457,9 @@ TEST_CASE("d2cmp: a monster DCC decodes into the frames its headers describe") {
     REQUIRE(tFile.nDirections == 8);
     CacheScope tScope;
     D2GfxDataStrc tFirst = MonsterOy(0, 0);
-    tFirst.dwUnitToken = Token("ZM  ");
-    tFirst.nModeToken = Token("NU  ");
-    tFirst.nMode = 1;
+    tFirst.tUnitInfo.dwUnitToken = Token("ZM  ");
+    tFirst.tUnitInfo.nModeToken = Token("NU  ");
+    tFirst.tUnitInfo.nMode = 1;
     CHECK(SpriteCache::GetOrLoadSprite(&tFirst, 0, 0) == 1);
     CHECK((tFirst.dwRenderFlags & 1) == 1u);
     CHECK(tFirst.dwCelsPerDirection == (uint32_t)tFile.nFrames);
@@ -495,9 +495,9 @@ TEST_CASE("d2cmp: a precached monster DCC serves the directions of its group") {
     REQUIRE(tFile.nDirections == 8);
     CacheScope tScope;
     D2GfxDataStrc tBase = MonsterOy(8, 0);
-    tBase.dwUnitToken = Token("ZM  ");
-    tBase.nModeToken = Token("NU  ");
-    tBase.nMode = 1;
+    tBase.tUnitInfo.dwUnitToken = Token("ZM  ");
+    tBase.tUnitInfo.nModeToken = Token("NU  ");
+    tBase.tUnitInfo.nMode = 1;
     D2GfxDataStrc tPre = tBase;
     CHECK(SpriteCache::PrecacheSpriteSync(&tPre) == 1);
     CHECK(tPre.hCel == nullptr);
@@ -559,9 +559,9 @@ TEST_CASE("d2cmp: missile and overlay DCCs load by file name") {
                 CAPTURE(d);
                 CAPTURE(f);
                 D2GfxDataStrc t = {};
-                t.eUnitType = c.eType;
+                t.tUnitInfo.eUnitType = c.eType;
                 t.dwFlags = 2;
-                t.szFilename = (char *)c.szName;
+                t.tUnitInfo.pszFileName = (char *)c.szName;
                 t.nDirection = d;
                 t.dwCel = f;
                 CHECK(SpriteCache::GetOrLoadSprite(&t, 0, 0) == 1);
