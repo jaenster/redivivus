@@ -1,7 +1,7 @@
 // Redivivus' own code, not recovered from any Blizzard binary.
 //
 // A player in the shared game without a network client, made through the engine's own join path:
-// CreateClient, LoadCharacterAndSendGameData (a fresh character, or a .d2s handed over as the realm
+// CreateClient, ClientAddPlayerToGame (a fresh character, or a .d2s handed over as the realm
 // hands one over: CopySafeBuffer then the network-save loader), LoadActAndSetState2 and
 // PlacePlayerInRoom, as SrvJoinAct runs them, then the server's state-3 client update that puts the
 // client in the game (connection state 4). The destructor leaves through CleanUpClient. Packets the

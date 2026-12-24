@@ -1717,7 +1717,7 @@ void __fastcall PlacePlayerInRoom(SCLIENT * pClient, ::UNIT * pUnit, ::SGAMEDATA
 
 // Main client join handler: validates expansion/hardcore compatibility, loads or creates player unit, sends handshake packet (0x0B), portal flags (0x5F), stats, items, hotkeys, selected skills (left/right), life/mana/stamina. Computes A5Q3 resist bonuses if expansion. Returns error code on validation failure (kicks client). State 1→loading character data.
 // 1.14d mac: 001a8484
-int32_t __fastcall LoadCharacterAndSendGameData(SCLIENT * pClient, ::SGAMEDATA * pGame, int32_t bLoadFromSave, ROOM * pRoom, uint32_t nX, uint32_t nY) {
+int32_t __fastcall ClientAddPlayerToGame(SCLIENT * pClient, ::SGAMEDATA * pGame, int32_t bLoadFromSave, ROOM * pRoom, uint32_t nX, uint32_t nY) {
     eD2ArenaFlags eArenaFlags;
     eD2ArenaFlags eArenaFlagsCheck;
     uint32_t uPortalFlags;
@@ -2165,7 +2165,7 @@ void __fastcall CleanUpClient(::SGAMEDATA * pGame, uint32_t nClientId, int32_t b
     return pUnit;
 }
 
-// Dead code / unused client join path. Sets pClient->nClass to nClass, resolves the player unit and its spawn coords, then deletes the existing unit from the room (AllocDrlgDelete + FreeServerUnit) and reloads it from scratch via LoadCharacterAndSendGameData + PlacePlayerInRoom. Clears the lowest fClientFlags bit and fires sOnClientRoomChange if the room changed. Halts with an internal error if pClient is null. Not referenced by any active join flow.
+// Dead code / unused client join path. Sets pClient->nClass to nClass, resolves the player unit and its spawn coords, then deletes the existing unit from the room (AllocDrlgDelete + FreeServerUnit) and reloads it from scratch via ClientAddPlayerToGame + PlacePlayerInRoom. Clears the lowest fClientFlags bit and fires sOnClientRoomChange if the room changed. Halts with an internal error if pClient is null. Not referenced by any active join flow.
 void __fastcall ClientJoinGame(SCLIENT * pClient, int nClass) {
     ROOM* pRoom;
     uint32_t nSpawnX;
@@ -2206,7 +2206,7 @@ void __fastcall ClientJoinGame(SCLIENT * pClient, int nClass) {
     pGame = pClient->ptGame;
     D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UnitGetRoom(pUnit), eUnitType, nOldUnitGUID);
     UNIT::SUnit::FreeServerUnit(pGame, pUnit);
-    LoadCharacterAndSendGameData(pClient, pGame, 0, pRoom, nSpawnX, nSpawnY);
+    ClientAddPlayerToGame(pClient, pGame, 0, pRoom, nSpawnX, nSpawnY);
     PlacePlayerInRoom(pClient, pClient->pPlayer, pGame, pRoom, nSpawnX, nSpawnY);
     pClient->fClientFlags &= -2;
     if (pRoom != pClient->hRoom) {
@@ -2226,7 +2226,7 @@ void __fastcall ClientJoinGame2(::SGAMEDATA * pGame, SCLIENT * pClient, uint8_t 
     int nSpawnY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
     D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UnitGetRoom(pUnit), GetTypeInline(pUnit), GetGUIDInline(pUnit));
     UNIT::SUnit::FreeServerUnit(pGame, pUnit);
-    LoadCharacterAndSendGameData(pClient, pGame, 0, pRoom, nSpawnX, nSpawnY);
+    ClientAddPlayerToGame(pClient, pGame, 0, pRoom, nSpawnX, nSpawnY);
     PlacePlayerInRoom(pClient, pClient->pPlayer, pGame, pRoom, nSpawnX, nSpawnY);
 }
 

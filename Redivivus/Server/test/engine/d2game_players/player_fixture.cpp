@@ -77,7 +77,7 @@ void TestPlayer::Join(const uint8_t * pSave, uint32_t nSize, uint8_t nClass, con
     if (pSave) {
         Clients::CopySafeBuffer(pClient, (void *)pSave, nSize);
     }
-    nJoinResult = Clients::LoadCharacterAndSendGameData(pClient, pGame, pSave ? 1 : 0, nullptr, 0, 0);
+    nJoinResult = Clients::ClientAddPlayerToGame(pClient, pGame, pSave ? 1 : 0, nullptr, 0, 0);
     if (nJoinResult) {
         Clients::CleanUpClient(pGame, nClientId, 0);
         pClient = nullptr;

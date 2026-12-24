@@ -99,7 +99,7 @@ struct NewTextures : ::COGLTextures {
     NewTextures(int nMemoryBudget) { D2OpenGL::COGLTextures::COGLTEXTURES_ConstructThunk(this, nMemoryBudget); }
 };
 
-static BOOL OGL_OpenOpenGLWindow(int nResolutionMode);
+static BOOL sOpenOpenGLWindow(int nResolutionMode);
 
 
 // 1.14d mac: 005e9e18
@@ -107,15 +107,15 @@ static __attribute__((used)) D2GfxHelperStrc * gpfnCmnGfx; D2_STATIC_GUARD_BSS(g
 // 1.14d mac: 005526c8
 static __attribute__((used)) uint8_t gbExitReleaseDone; D2_STATIC_GUARD_BSS(gbExitReleaseDone, "D2OpenGL::oglCore::OGL_AtExitRelease::gbExitReleaseDone");
 // 1.14d mac: 005e9e34
-static __attribute__((used)) uint32_t gdwUnused; D2_STATIC_GUARD_BSS(gdwUnused, "D2OpenGL::oglCore::OGL_OpenOpenGLWindow::gdwUnused");
+static __attribute__((used)) uint32_t gdwUnused; D2_STATIC_GUARD_BSS(gdwUnused, "D2OpenGL::oglCore::sOpenOpenGLWindow::gdwUnused");
 // 1.14d mac: 005e9e40
-static __attribute__((used)) uint32_t gdwUnused2; D2_STATIC_GUARD_BSS(gdwUnused2, "D2OpenGL::oglCore::OGL_OpenOpenGLWindow::gdwUnused2");
+static __attribute__((used)) uint32_t gdwUnused2; D2_STATIC_GUARD_BSS(gdwUnused2, "D2OpenGL::oglCore::sOpenOpenGLWindow::gdwUnused2");
 // 1.14d mac: 005e9e4c
-static __attribute__((used)) uint32_t gdwUnused3; D2_STATIC_GUARD_BSS(gdwUnused3, "D2OpenGL::oglCore::OGL_OpenOpenGLWindow::gdwUnused3");
+static __attribute__((used)) uint32_t gdwUnused3; D2_STATIC_GUARD_BSS(gdwUnused3, "D2OpenGL::oglCore::sOpenOpenGLWindow::gdwUnused3");
 // 1.14d mac: 005e9e50
-static __attribute__((used)) uint32_t gdwUnused4; D2_STATIC_GUARD_BSS(gdwUnused4, "D2OpenGL::oglCore::OGL_OpenOpenGLWindow::gdwUnused4");
+static __attribute__((used)) uint32_t gdwUnused4; D2_STATIC_GUARD_BSS(gdwUnused4, "D2OpenGL::oglCore::sOpenOpenGLWindow::gdwUnused4");
 // 1.14d mac: 005e9e54
-static __attribute__((used)) uint32_t gdwUnused5; D2_STATIC_GUARD_BSS(gdwUnused5, "D2OpenGL::oglCore::OGL_OpenOpenGLWindow::gdwUnused5");
+static __attribute__((used)) uint32_t gdwUnused5; D2_STATIC_GUARD_BSS(gdwUnused5, "D2OpenGL::oglCore::sOpenOpenGLWindow::gdwUnused5");
 // 1.14d mac: 005e9e1c
 static __attribute__((used)) uint32_t gnOglScaleFactor; D2_STATIC_GUARD_BSS(gnOglScaleFactor, "D2OpenGL::oglCore::OGL_UpdateScaleFactor::gnOglScaleFactor");
 // 1.14d mac: 005ea4e0
@@ -178,14 +178,14 @@ BOOL OGL_Release() {
 }
 
 // 1.14d mac: 002df47b
-BOOL OGL_CreateWindow(void * hWindow, int nResolutionMode) {
+BOOL OpenGLCreateSurface(void * hWindow, int nResolutionMode) {
     if (nResolutionMode == 2) {
       nResolutionMode = 1;
     }
 
     OGL_GammaBlack();
-    OGL_MacCreateSurface(nResolutionMode);
-    if (!OGL_OpenOpenGLWindow(nResolutionMode)) {
+    OpenGLMacCreateSurface(nResolutionMode);
+    if (!sOpenOpenGLWindow(nResolutionMode)) {
       Fog::Src::LogManager::LogFileWriteStringToFile("OpenGLCreateSurface: *** sOpenOpenGLWindow failed.");
       OGL_MacApplyGamma();
       return 0;
@@ -199,8 +199,8 @@ BOOL OGL_CreateWindow(void * hWindow, int nResolutionMode) {
 // Opens the GL window at 800x600 or 640x480, sets up an orthographic projection and default GL state, initialises sprites, and creates the texture manager matching the available Apple texture extensions. At 800x600 it also initialises video playback.
 // Described from the Mac body (no Windows twin).
 // 1.14d mac: 002df4db
-static BOOL OGL_OpenOpenGLWindow(int nResolutionMode) {
-    static D2OGLTileFreeCallbackFn gpfnReleaseTileTextures = &D2OpenGL::oglBlocks::OGL_ReleaseTileTextures; D2_STATIC_GUARD(gpfnReleaseTileTextures, "D2OpenGL::oglCore::OGL_OpenOpenGLWindow::gpfnReleaseTileTextures");
+static BOOL sOpenOpenGLWindow(int nResolutionMode) {
+    static D2OGLTileFreeCallbackFn gpfnReleaseTileTextures = &D2OpenGL::oglBlocks::OGL_ReleaseTileTextures; D2_STATIC_GUARD(gpfnReleaseTileTextures, "D2OpenGL::oglCore::sOpenOpenGLWindow::gpfnReleaseTileTextures");
 
     void* pInstruction;
     ::CD2Textures* pThis;
@@ -209,7 +209,7 @@ static BOOL OGL_OpenOpenGLWindow(int nResolutionMode) {
     gnWindowHeight = nResolutionMode == 0 ? 0x1e0 : 0x258;
 
     BOOL bResult = 0;
-    BOOL bOpened = OGL_MacOpenWindow(nResolutionMode);
+    BOOL bOpened = OpenGLMacOpenWindow(nResolutionMode);
     if (!bOpened) {
       return bResult;
     }
@@ -311,7 +311,7 @@ void OGL_PauseSurface(void * hWindow, int nResolutionMode, int nWindowState) {
     }
 
     if (!nWindowState) {
-      OGL_MacOpenWindow(nResolutionMode);
+      OpenGLMacOpenWindow(nResolutionMode);
     } else {
       OGL_MacCloseWindow();
     }
@@ -325,7 +325,7 @@ BOOL OGL_BeginCutScene() {
 }
 
 // 1.14d mac: 002df86e
-void OGL_PlayCutScene(char * szFile, int nResolutionMode, D2OGLFrameCallbackFn pfnFrame) {
+void OpenGLPlayCutscene(char * szFile, int nResolutionMode, D2OGLFrameCallbackFn pfnFrame) {
     // Frame slots -24..-16 are ONE object: &nPitch is passed out and the callee reaches the rest by byte offset.
     // Separate locals let the compiler reorder them, so the run is one struct.
     struct __frame0_t {
@@ -336,7 +336,7 @@ void OGL_PlayCutScene(char * szFile, int nResolutionMode, D2OGLFrameCallbackFn p
     __frame0_t __frame0;
     uint8_t abUnused[4];
     OGL_GammaBlack();
-    BOOL bStarted = OGL_MacStartCutscene(&__frame0.pBuffer, &__frame0.nPitch, abUnused);
+    BOOL bStarted = OpenGLMacStartCutscene(&__frame0.pBuffer, &__frame0.nPitch, abUnused);
     if (!bStarted) {
       Fog::Src::LogManager::LogFileWriteStringToFile("OpenGLPlayCutscene: *** OpenGLMacStartCutscene failed");
     } else {
@@ -485,14 +485,14 @@ BOOL OGL_ResizeWindow(void * hWindow, int nResolutionMode) {
     OGL_GammaBlack();
     OGL_MacReleaseCutSceneBuffer();
     OGL_CloseOpenGLWindow();
-    short int nResult = OGL_MacSwapContext(nResolutionMode, 0, 0);
+    short int nResult = OpenGLMacSwapContext(nResolutionMode, 0, 0);
     if (nResult) {
       Fog::Src::LogManager::LogFileWriteStringToFile("OpenGLSwapContext: *** OpenGLMacSwapContext failed. (%d)", (int)nResult);
       OGL_MacApplyGamma();
       return 0;
     }
 
-    OGL_OpenOpenGLWindow(nResolutionMode);
+    sOpenOpenGLWindow(nResolutionMode);
     OGL_MacClearDisplayToBlack();
     OGL_MacApplyGamma();
     return 1;

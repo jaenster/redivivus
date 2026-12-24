@@ -62,7 +62,7 @@ BOOL __fastcall InitPerspective(D2GfxSettingsStrc * pSettings, ::D2GfxHelperStrc
 
 // Win 3 / Mac 3
 BOOL __fastcall CreateRenderWindow(HWND hWnd, int nResolutionMode) {
-    return OGL_CreateWindow(hWnd, nResolutionMode);
+    return OpenGLCreateSurface(hWnd, nResolutionMode);
 }
 
 // Win 4 / Mac 4
@@ -108,7 +108,7 @@ BOOL __stdcall BeginCutScene() {
 
 // Win 14 / Mac 17. The frame callback takes no arguments, so __stdcall and cdecl agree.
 void __fastcall PlayCutScene(char * szFile, int nResolutionMode, fnBinkFrameCallback pfnFrame) {
-    OGL_PlayCutScene(szFile, nResolutionMode, reinterpret_cast<D2OGLFrameCallbackFn>(pfnFrame));
+    OpenGLPlayCutscene(szFile, nResolutionMode, reinterpret_cast<D2OGLFrameCallbackFn>(pfnFrame));
 }
 
 // Win 16 / Mac 19. The Mac takes the mode as a char.

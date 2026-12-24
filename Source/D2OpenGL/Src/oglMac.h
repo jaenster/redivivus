@@ -24,16 +24,16 @@ BOOL OGL_InstallCursorCallbacks(); // 1.14d mac: 002e0c87
 BOOL OGL_RestoreDisplayMode(); // 1.14d mac: 002e0cc8
 // Own log strings say OpenGLMacCreateSurface. Hides the menu bar, captures the displays and switches to the best mode.
 // Named from the Mac body: no Windows 1.14d twin (inlined there or Mac-only); description checked against this decompilation.
-BOOL OGL_MacCreateSurface(int nResolution); // 1.14d mac: 002e0d68
+BOOL OpenGLMacCreateSurface(int nResolution); // 1.14d mac: 002e0d68
 // Own log strings say OpenGLMacSwapContext. Switches the display mode to the requested resolution.
 // Named from the Mac body: no Windows 1.14d twin (inlined there or Mac-only); description checked against this decompilation.
-short OGL_MacSwapContext(int nResolution, int nColorBits, int nUnused); // 1.14d mac: 002e0f4a
+short OpenGLMacSwapContext(int nResolution, int nColorBits, int nUnused); // 1.14d mac: 002e0f4a
 // Own log strings say OpenGLMacOpenWindow. Creates the window, AGL pixel format and context, and the viewport.
 // Named from the Mac body: no Windows 1.14d twin (inlined there or Mac-only); description checked against this decompilation.
-BOOL OGL_MacOpenWindow(int nResolution); // 1.14d mac: 002e10f6
+BOOL OpenGLMacOpenWindow(int nResolution); // 1.14d mac: 002e10f6
 // Own log strings say OpenGLMacSetRenderer. Finds a usable or accelerated renderer.
 // Named from the Mac body: no Windows 1.14d twin (inlined there or Mac-only); description checked against this decompilation.
-BOOL OGL_MacSetRenderer(uint32_t nDisplayId, AGLPixelFormat hPixelFormat); // 1.14d mac: 002e15a6
+BOOL OpenGLMacSetRenderer(uint32_t nDisplayId, AGLPixelFormat hPixelFormat); // 1.14d mac: 002e15a6
 // Destroys the AGL context and disposes the window.
 // Named from the Mac body: no Windows 1.14d twin (inlined there or Mac-only); description checked against this decompilation.
 void OGL_MacCloseWindow(); // 1.14d mac: 002e16cc
@@ -64,7 +64,7 @@ void OGL_RestoreGamma(); // 1.14d mac: 002e19c0
 void OGL_MacClearDisplayToBlack(); // 1.14d mac: 002e19eb
 // Starts a cutscene: allocates the 640x480x4 frame buffer once, sets up GL for the video texture (OGL_CutsceneBeginGL), returns the buffer and its pitch 0xa00 and records the Bink surface type. Returns TRUE.
 // Was OGL_MacGetCutSceneBuffer; the caller's log names it OpenGLMacStartCutscene.
-BOOL OGL_MacStartCutscene(BYTE * * ppBuffer, int * pnPitch, void * pUnused); // 1.14d mac: 002e1b4c
+BOOL OpenGLMacStartCutscene(BYTE * * ppBuffer, int * pnPitch, void * pUnused); // 1.14d mac: 002e1b4c
 // Counterpart of the above. Tears down video state and frees the buffer.
 // Named from the Mac body: no Windows 1.14d twin (inlined there or Mac-only); description checked against this decompilation.
 BOOL OGL_MacReleaseCutSceneBuffer(); // 1.14d mac: 002e1bf5

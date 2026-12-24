@@ -154,7 +154,7 @@ struct Session {
         }
         Clients::SetFileFlags(pClient, 0x20);
         Clients::SetAct(pClient, 0);
-        if (Clients::LoadCharacterAndSendGameData(pClient, pGame, 0, nullptr, 0, 0)) {
+        if (Clients::ClientAddPlayerToGame(pClient, pGame, 0, nullptr, 0, 0)) {
             return false;
         }
         D2Game::GAME::Server::LoadActAndSetState2(pGame, pClient);

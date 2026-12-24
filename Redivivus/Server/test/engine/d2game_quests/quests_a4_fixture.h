@@ -73,7 +73,7 @@ struct ActPlayer {
         }
         Clients::SetFileFlags(pClient, 0x20);
         Clients::SetAct(pClient, nAct);
-        nJoinResult = Clients::LoadCharacterAndSendGameData(pClient, pGame, 0, nullptr, 0, 0);
+        nJoinResult = Clients::ClientAddPlayerToGame(pClient, pGame, 0, nullptr, 0, 0);
         if (nJoinResult) {
             Clients::CleanUpClient(pGame, nClientId, 0);
             pClient = nullptr;

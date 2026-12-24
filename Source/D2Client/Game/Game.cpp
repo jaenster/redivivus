@@ -3009,7 +3009,7 @@ static uint32_t gdwHostGameThreadId; D2_STATIC_GUARD_BSS(gdwHostGameThreadId, "D
 #if !defined(_WIN32)
     // The Mac build goes from UIFreeCursor straight to ClientAppModeQueue (000712db-000712e7):
     // it never clears the renderer caches here. D2OpenGL's ClearCaches deletes its texture
-    // manager, which only OGL_OpenOpenGLWindow makes again, and the menus' 1<->2 resolution
+    // manager, which only sOpenOpenGLWindow makes again, and the menus' 1<->2 resolution
     // change does not reopen the window, so the next menu image drew through a NULL manager.
 #else
     D2Win::D2GFX::ClearCachesThunk();
