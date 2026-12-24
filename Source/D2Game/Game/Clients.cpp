@@ -601,7 +601,7 @@ void __fastcall CollectNearbyUnitPositions(SCLIENT * pClient, uint32_t nUnitLimi
     int32_t nX;
     int32_t nY;
     uint32_t nAdjacentRoomCount;
-    ROOM** ppAdjacentRooms;
+    ROOM** phRoom;
     uint32_t nRoomIdx;
     uint32_t nMaxUnits = nUnitLimit;
     if (!pClient->hRoom) {
@@ -609,8 +609,8 @@ void __fastcall CollectNearbyUnitPositions(SCLIENT * pClient, uint32_t nUnitLimi
       exit(-1);
     } else {
       ::UNIT* pPlayerUnit_lcl;
-      D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pClient->hRoom, &ppAdjacentRooms, (int*)&nAdjacentRoomCount);
-      if (!ppAdjacentRooms) {
+      D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pClient->hRoom, &phRoom, (int*)&nAdjacentRoomCount);
+      if (!phRoom) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x70d);
         exit(-1);
       }
@@ -627,7 +627,7 @@ void __fastcall CollectNearbyUnitPositions(SCLIENT * pClient, uint32_t nUnitLimi
       aProximityNodes[0].nNext = 0;
       aProximityNodes[0].nDistance = 0;
       for (nRoomIdx = 0; nRoomIdx < nAdjacentRoomCount; nRoomIdx++) {
-        for (pPlayerUnit_lcl = ppAdjacentRooms[nRoomIdx]->pUnitList; pPlayerUnit_lcl; pPlayerUnit_lcl = pPlayerUnit_lcl->ptRoomNext) {
+        for (pPlayerUnit_lcl = phRoom[nRoomIdx]->pUnitList; pPlayerUnit_lcl; pPlayerUnit_lcl = pPlayerUnit_lcl->ptRoomNext) {
           sAddUnitToProximitySortedList(nX, pPlayerUnit_lcl, nY, &pnMaxDist, pClient, nMaxUnits, aProximityNodes);
         }
       }
@@ -1588,7 +1588,7 @@ void __fastcall RecordSyncWarpTimestamp(::SGAMEDATA * pGame, ::UNIT * pUnit) {
       exit(-1);
     }
 
-    SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\GAME\\Clients.cpp", 0xd1d);
+    SCLIENT* pClient = UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\GAME\\Clients.cpp", 0xd1d);
     if (!pClient) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd1e);
       exit(-1);
@@ -1610,7 +1610,7 @@ BOOL __fastcall CheckSyncWarpRateExceeded(::SGAMEDATA * pGame, ::UNIT * pUnit) {
       exit(-1);
     }
 
-    SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\GAME\\Clients.cpp", 0xd2f);
+    SCLIENT* pClient = UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\GAME\\Clients.cpp", 0xd2f);
     if (!pClient) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd30);
       exit(-1);
@@ -2016,16 +2016,16 @@ void __fastcall CleanUpClient(::SGAMEDATA * pGame, uint32_t nClientId, int32_t b
           strcpy(szCharName, pBucketClient->szCharName);
           QServerClientBucketById[nIdBucket] = pBucketClient->ptSrvNext;
         } else {
-          SCLIENT* pPrevious = QServerClientBucketById[nIdBucket];
-          while (pPrevious->ptSrvNext->nClientNo != (int)(intptr_t)hClientId) {
-            pPrevious = pPrevious->ptSrvNext;
+          SCLIENT* pSrvClient = QServerClientBucketById[nIdBucket];
+          while (pSrvClient->ptSrvNext->nClientNo != (int)(intptr_t)hClientId) {
+            pSrvClient = pSrvClient->ptSrvNext;
           }
-          if (!pPrevious->ptSrvNext) {
+          if (!pSrvClient->ptSrvNext) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4ef);
             exit(-1);
           }
-          strcpy(szCharName, pPrevious->ptSrvNext->szCharName);
-          pPrevious->ptSrvNext = pPrevious->ptSrvNext->ptSrvNext;
+          strcpy(szCharName, pSrvClient->ptSrvNext->szCharName);
+          pSrvClient->ptSrvNext = pSrvClient->ptSrvNext->ptSrvNext;
         }
       }
       LeaveCriticalSection(&gQServerClientByIdCs);
@@ -2055,19 +2055,19 @@ void __fastcall CleanUpClient(::SGAMEDATA * pGame, uint32_t nClientId, int32_t b
         if (!Storm::Source::SSTR::SStrCmpI(sgptGlobalClientByName[nNameBucket]->szCharName, szCharName, sizeof(sgptGlobalClientByName[nNameBucket]->szCharName))) {
           sgptGlobalClientByName[nNameBucket] = sgptGlobalClientByName[nNameBucket]->ptSrvByNameNext;
         } else {
-          SCLIENT* pNamed = sgptGlobalClientByName[nNameBucket];
-          if (!pNamed->ptSrvByNameNext) {
+          SCLIENT* pSrvClient = sgptGlobalClientByName[nNameBucket];
+          if (!pSrvClient->ptSrvByNameNext) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x526);
             exit(-1);
           }
-          while (Storm::Source::SSTR::SStrCmpI(pNamed->ptSrvByNameNext->szCharName, szCharName, sizeof(pNamed->ptSrvByNameNext->szCharName))) {
-            pNamed = pNamed->ptSrvByNameNext;
-            if (!pNamed->ptSrvByNameNext) {
+          while (Storm::Source::SSTR::SStrCmpI(pSrvClient->ptSrvByNameNext->szCharName, szCharName, sizeof(pSrvClient->ptSrvByNameNext->szCharName))) {
+            pSrvClient = pSrvClient->ptSrvByNameNext;
+            if (!pSrvClient->ptSrvByNameNext) {
               break;
             }
           }
-          if (pNamed->ptSrvByNameNext) {
-            pNamed->ptSrvByNameNext = pNamed->ptSrvByNameNext->ptSrvByNameNext;
+          if (pSrvClient->ptSrvByNameNext) {
+            pSrvClient->ptSrvByNameNext = pSrvClient->ptSrvByNameNext->ptSrvByNameNext;
           }
         }
       }

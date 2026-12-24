@@ -136,7 +136,7 @@ BOOL __fastcall WriteToBuffer(D2SoundSmpStrc * pSoundSmp, uint32_t nSrcPos, uint
     do {
       const uint32_t nPcmEnd = pSoundSmp->nPcmSize;
       if (nSrcPos >= nPcmEnd) {
-        nSrcPos = pSoundSmp->nMinBufSize + (nSrcPos - pSoundSmp->nMinBufSize) % (nPcmEnd - pSoundSmp->nMinBufSize);
+        nSrcPos = pSoundSmp->dwLoopBlockStart + (nSrcPos - pSoundSmp->dwLoopBlockStart) % (nPcmEnd - pSoundSmp->dwLoopBlockStart);
       }
 
       const uint32_t nChunk = dwWriteLength < nPcmEnd - nSrcPos ? dwWriteLength : nPcmEnd - nSrcPos;
@@ -316,7 +316,7 @@ BOOL __fastcall LoadWavDataIntoBuffer(D2SoundSmpStrc * ppSoundSmp, int * pWavDat
       /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gSoundSmpCs);
       uint32_t dwRawSize = nWavDataSize;
       pPcmData = (uint8_t*)ParseWavHeader(pWavData, &dwRawSize, &waveFormat);
-      if (!(ppSoundSmp->nMinBufSize < dwRawSize)) {
+      if (!(ppSoundSmp->dwLoopBlockStart < dwRawSize)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x25f);
         exit(-1);
       }
@@ -493,7 +493,7 @@ void __fastcall SetMinDistance(D2SoundSmpStrc * pSample, uint32_t nMinBufSize) {
       exit(-1);
     }
 
-    pSample->nMinBufSize = nMinBufSize;
+    pSample->dwLoopBlockStart = nMinBufSize;
 }
 
 // 1.14d mac: 002e9049
@@ -589,7 +589,7 @@ void __fastcall SetGlobalVolume(uint32_t nVolume) {
     if (!(nErrLineOrFlag && nVolume != gnSoundGlobalVolume)) {
       return;
     }
-    if (nVolume <= 0xff) {
+    if (nVolume <= MAX_VOLUME) {
       /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gSoundSmpCs);
       gnSoundGlobalVolume = nVolume;
       for (pNode = gpSoundSampleList; pNode; pNode = pNode->pNext) {
@@ -817,7 +817,7 @@ void __fastcall D2SoundSmpReset(D2SoundSmpStrc * pSample) {
         pSample->nWritePos = 0;
         pSample->bAtEnd = 0;
         pSample->bLooping = 0;
-        pSample->nMinBufSize = 0;
+        pSample->dwLoopBlockStart = 0;
       } else {
         nFlags = pSample->dwFlags;
         sReleaseInterfaces(pSample);

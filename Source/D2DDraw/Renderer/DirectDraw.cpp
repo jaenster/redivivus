@@ -60,10 +60,10 @@ GUID gGlideOpenWindowConfig = {}; D2_GLOBAL_GUARD(gGlideOpenWindowConfig, "gGlid
 static uint32_t gnDDrawSurfaceWidth = 0; D2_STATIC_GUARD(gnDDrawSurfaceWidth, "gnDDrawSurfaceWidth");
 static uint32_t gnDDrawDisplayModeIndex = 0; D2_STATIC_GUARD(gnDDrawDisplayModeIndex, "gnDDrawDisplayModeIndex");
 uint32_t gnDDrawSurfaceHeight = 0; D2_GLOBAL_GUARD(gnDDrawSurfaceHeight, "gnDDrawSurfaceHeight");
-static uint32_t gbDDrawWindowInitialized = 0; D2_STATIC_GUARD(gbDDrawWindowInitialized, "gbDDrawWindowInitialized");
+static uint32_t sgfWindowOpen = 0; D2_STATIC_GUARD(sgfWindowOpen, "sgfWindowOpen");
 static BOOL gbDDrawPaletteSet = 0; D2_STATIC_GUARD(gbDDrawPaletteSet, "gbDDrawPaletteSet");
 uint32_t gnCutSceneActiveFlag = 0; D2_GLOBAL_GUARD(gnCutSceneActiveFlag, "gnCutSceneActiveFlag");
-IDirectDraw1 * pWindowHandleBuffer = 0; D2_GLOBAL_GUARD(pWindowHandleBuffer, "pWindowHandleBuffer");
+IDirectDraw1 * sglpDD = 0; D2_GLOBAL_GUARD(sglpDD, "sglpDD");
 IDirectDrawSurface1 * gpDDrawPrimarySurface = 0; D2_GLOBAL_GUARD(gpDDrawPrimarySurface, "gpDDrawPrimarySurface");
 IDirectDrawSurface1 * gpDDrawBackBuffer = 0; D2_GLOBAL_GUARD(gpDDrawBackBuffer, "gpDDrawBackBuffer");
 IDirectDrawSurface1 * pDirectDrawSurface = 0; D2_GLOBAL_GUARD(pDirectDrawSurface, "pDirectDrawSurface");
@@ -112,7 +112,7 @@ BOOL __fastcall Init(HINSTANCE hInstance) {
     if (nLine) {
       bRegFlagsOk = Storm::Source::SReg::SRegLoadValue(szRegKey, "dwFlags", 0, (int32_t*)&gdwDDrawInitFlags);
       if (bRegFlagsOk) {
-        if (gdwDDrawInitFlags & Fog::BitBuffer::gadwBitMasks[0]) {
+        if (gdwDDrawInitFlags & Fog::BitBuffer::gdwBitMasks[0]) {
           return 1;
         }
 
@@ -124,7 +124,7 @@ BOOL __fastcall Init(HINSTANCE hInstance) {
       }
     }
 
-    gdwDDrawInitFlags = Fog::BitBuffer::gadwBitMasks[0];
+    gdwDDrawInitFlags = Fog::BitBuffer::gdwBitMasks[0];
     char* pSrc = "Fallback DirectDraw Device";
     char* pDst = gszRendererDeviceName;
     memcpy(pDst, pSrc, 27);
@@ -140,9 +140,9 @@ BOOL __fastcall CheckCutScene() {
 }
 
 int32_t __fastcall GetScreenSize(int * pWidth, int * pHeight) {
-    int32_t nWidth = RENDERER_nWindowWidth;
-    *pWidth = RENDERER_nWindowWidth;
-    *pHeight = RENDERER_nWindowHeight;
+    int32_t nWidth = gnBufferWidth;
+    *pWidth = gnBufferWidth;
+    *pHeight = gnBufferHeight;
     return nWidth;
 }
 
@@ -373,7 +373,7 @@ static BOOL sInternalOpenWindow(int32_t nResolutionMode) {
     DDSURFACEDESC ddSurfDesc;
     uint32_t dwDDSCapsBackBuffer;
     int32_t nLine;
-    if (gbDDrawWindowInitialized) {
+    if (sgfWindowOpen) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x142);
       exit(-1);
     }
@@ -381,27 +381,27 @@ static BOOL sInternalOpenWindow(int32_t nResolutionMode) {
     {
       HRESULT hResult;
       if (!nResolutionMode) {
-        RENDERER_nWindowWidth = 0x280;
-        RENDERER_nWindowHeight = 0x1e0;
+        gnBufferWidth = 0x280;
+        gnBufferHeight = 0x1e0;
       } else {
-        RENDERER_nWindowWidth = 800;
-        RENDERER_nWindowHeight = 600;
+        gnBufferWidth = 800;
+        gnBufferHeight = 600;
       }
 
       ddSprite::RendererSetHorizontalBounds(nResolutionMode);
       gnDDrawDisplayModeIndex = gdwDirectDrawPaletteSizes[nResolutionMode];
       gnDDrawSurfaceWidth = gdwDirectDrawSurfaceWidths[nResolutionMode];
-      hResult = pWindowHandleBuffer->SetCooperativeLevel(gnGlideWindowHandle, 0x11);
+      hResult = sglpDD->SetCooperativeLevel(gnGlideWindowHandle, 0x11);
       if (hResult && hResult != -0x7789fdbb) {
         DirectDrawErrorHandler("SetCooperativeLevel failed!", hResult);
         return 0;
       }
-      if (!pWindowHandleBuffer) {
+      if (!sglpDD) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1da);
         exit(-1);
       }
 
-      nLine = pWindowHandleBuffer->SetDisplayMode(gnDDrawDisplayModeIndex, gnDDrawSurfaceWidth, 8);
+      nLine = sglpDD->SetDisplayMode(gnDDrawDisplayModeIndex, gnDDrawSurfaceWidth, 8);
       if (nLine) {
         szErrorMsg = "SetDisplayMode failed!";
         goto report_ddraw_failure;
@@ -412,19 +412,19 @@ static BOOL sInternalOpenWindow(int32_t nResolutionMode) {
       ddSurfDesc.dwFlags = 0x21;
       ddSurfDesc.ddsCaps = 0x4218;
       gnDDrawFlipState = ddSurfDesc.dwBackBufferCount = 2;
-      if (pWindowHandleBuffer->CreateSurface(&ddSurfDesc, (void**)&gpDDrawPrimarySurface, nullptr)) {
+      if (sglpDD->CreateSurface(&ddSurfDesc, (void**)&gpDDrawPrimarySurface, nullptr)) {
         memset(&ddSurfDesc, 0, sizeof(ddSurfDesc));
         ddSurfDesc.dwSize = sizeof(ddSurfDesc);
         ddSurfDesc.dwFlags = 0x21;
         ddSurfDesc.ddsCaps = 0x4218;
         gnDDrawFlipState = ddSurfDesc.dwBackBufferCount = 1;
-        if (pWindowHandleBuffer->CreateSurface(&ddSurfDesc, (void**)&gpDDrawPrimarySurface, nullptr)) {
+        if (sglpDD->CreateSurface(&ddSurfDesc, (void**)&gpDDrawPrimarySurface, nullptr)) {
           memset(&ddSurfDesc, 0, sizeof(ddSurfDesc));
           ddSurfDesc.dwSize = sizeof(ddSurfDesc);
           ddSurfDesc.dwFlags = 1;
           ddSurfDesc.ddsCaps = 0x4200;
           gnDDrawFlipState = 0;
-          nLine = pWindowHandleBuffer->CreateSurface(&ddSurfDesc, (void**)&gpDDrawPrimarySurface, nullptr);
+          nLine = sglpDD->CreateSurface(&ddSurfDesc, (void**)&gpDDrawPrimarySurface, nullptr);
           if (nLine) {
             szErrorMsg = "CreateSurface (primary single buffered) failed!";
             goto report_ddraw_failure;
@@ -451,7 +451,7 @@ static BOOL sInternalOpenWindow(int32_t nResolutionMode) {
 
       ddSurfDesc.dwFlags = 7;
       ddSurfDesc.ddsCaps = 0x840;
-      nLine = pWindowHandleBuffer->CreateSurface(&ddSurfDesc, (void**)&pDirectDrawSurface, nullptr);
+      nLine = sglpDD->CreateSurface(&ddSurfDesc, (void**)&pDirectDrawSurface, nullptr);
       if (nLine) {
         szErrorMsg = "CreateSurface (render) failed!";
         goto report_ddraw_failure;
@@ -463,7 +463,7 @@ static BOOL sInternalOpenWindow(int32_t nResolutionMode) {
         goto report_ddraw_failure;
       }
 
-      gbDDrawWindowInitialized = 1;
+      sgfWindowOpen = 1;
       gbDDrawPaletteSet = 0;
       return 1;
 
@@ -477,25 +477,25 @@ static BOOL sInternalOpenWindow(int32_t nResolutionMode) {
 BOOL __stdcall InternalCutsceneWindow() {
     char* szErrorMsg;
     int32_t nLine;
-    if (gbDDrawWindowInitialized) {
+    if (sgfWindowOpen) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x26a);
       exit(-1);
     }
 
-    RENDERER_nWindowWidth = 0x280;
+    gnBufferWidth = 0x280;
     gnDDrawDisplayModeIndex = 0x280;
-    RENDERER_nWindowHeight = 0x1e0;
+    gnBufferHeight = 0x1e0;
     gnDDrawSurfaceWidth = 0x1e0;
     DWORD nBitDepth = 0x10;
-    if (Fog::BitBuffer::gadwBitMasks[1] & gdwDDrawInitFlags) {
+    if (Fog::BitBuffer::gdwBitMasks[1] & gdwDDrawInitFlags) {
       nBitDepth = 0x20;
     } else {
-      if (Fog::BitBuffer::gadwBitMasks[2] & gdwDDrawInitFlags) {
+      if (Fog::BitBuffer::gdwBitMasks[2] & gdwDDrawInitFlags) {
         nBitDepth = 0x18;
       }
     }
 
-    nLine = pWindowHandleBuffer->SetDisplayMode(0x280, 0x1e0, nBitDepth);
+    nLine = sglpDD->SetDisplayMode(0x280, 0x1e0, nBitDepth);
     if (nLine) {
       szErrorMsg = "SetDisplayMode failed!";
       goto fail;
@@ -505,7 +505,7 @@ BOOL __stdcall InternalCutsceneWindow() {
       DDSURFACEDESC ddSurfDesc = { sizeof(DDSURFACEDESC) };
       ddSurfDesc.dwFlags = 1;
       ddSurfDesc.ddsCaps = 0x4200;
-      nLine = pWindowHandleBuffer->CreateSurface(&ddSurfDesc, (void**)&gpDDrawPrimarySurface, nullptr);
+      nLine = sglpDD->CreateSurface(&ddSurfDesc, (void**)&gpDDrawPrimarySurface, nullptr);
     }
 
     if (nLine) {
@@ -516,21 +516,21 @@ fail:
       return 0;
     }
 
-    gbDDrawWindowInitialized = 1;
+    sgfWindowOpen = 1;
     gbDDrawPaletteSet = 1;
     return 1;
 }
 
 BOOL __fastcall RendererCreateWindow(HWND hWnd, int32_t nResolutionMode) {
     gnGlideWindowHandle = hWnd;
-    HRESULT nHResult = pWindowHandleBuffer->SetCooperativeLevel(hWnd, 0x11);
+    HRESULT nHResult = sglpDD->SetCooperativeLevel(hWnd, 0x11);
     if (nHResult) {
       DirectDrawErrorHandler("SetCooperativeLevel failed!", nHResult);
       return 0;
     }
 
     memset(gaDirectDrawDitherPaletteRemap, 0, sizeof(gaDirectDrawDitherPaletteRemap));
-    nHResult = pWindowHandleBuffer->CreatePalette(4, (PALETTEENTRY*)gaDirectDrawDitherPaletteRemap, &pDirectDrawPalette, nullptr);
+    nHResult = sglpDD->CreatePalette(4, (PALETTEENTRY*)gaDirectDrawDitherPaletteRemap, &pDirectDrawPalette, nullptr);
     if (nHResult) {
       DirectDrawErrorHandler("CreatePalette failed!", nHResult);
       return 0;
@@ -586,9 +586,9 @@ BOOL __fastcall BeginScene(BOOL bClear, BYTE nRed, BYTE nGreen, BYTE nBlue) {
       return 0;
     }
 
-    gpRenderBackBufferBits = (BYTE*)ddSurfDescSize.lpSurface;
-    RENDERER_nWindowWidth = ddSurfDescSize.lPitch;
-    D2GfxRendereInitFunctionsStrc->nfpFillYBufferTable(ddSurfDescSize.lpSurface, ddSurfDescSize.lPitch, RENDERER_nWindowHeight, 0);
+    gpbOffscreenBuffer = (BYTE*)ddSurfDescSize.lpSurface;
+    gnBufferWidth = ddSurfDescSize.lPitch;
+    D2GfxRendereInitFunctionsStrc->nfpFillYBufferTable(ddSurfDescSize.lpSurface, ddSurfDescSize.lPitch, gnBufferHeight, 0);
     return 1;
 }
 
@@ -599,7 +599,7 @@ BOOL __fastcall EndScene1() {
       return 0;
     }
 
-    gpRenderBackBufferBits = 0;
+    gpbOffscreenBuffer = 0;
     D2GfxRendereInitFunctionsStrc->nfpFillYBufferTable(nullptr, 0, 0, 0);
     if (!RENDERER_SelectedRendererCore) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x40c);
@@ -616,8 +616,8 @@ BOOL __fastcall EndScene2() {
         RECT rcSrc;
         rcSrc.left = 0;
         rcSrc.top = 0;
-        rcSrc.right = RENDERER_nWindowWidth;
-        rcSrc.bottom = RENDERER_nWindowHeight;
+        rcSrc.right = gnBufferWidth;
+        rcSrc.bottom = gnBufferHeight;
         const int32_t nHResult = gpDDrawBackBuffer->BltFast(0, 0, pDirectDrawSurface, &rcSrc, 0x10);
         if (nHResult) {
           DirectDrawErrorHandler("BltFast failed!", nHResult);
@@ -630,8 +630,8 @@ BOOL __fastcall EndScene2() {
       RECT rcSrc;
       rcSrc.left = 0;
       rcSrc.top = 0;
-      rcSrc.right = RENDERER_nWindowWidth;
-      rcSrc.bottom = RENDERER_nWindowHeight;
+      rcSrc.right = gnBufferWidth;
+      rcSrc.bottom = gnBufferHeight;
       const int32_t nHResult = gpDDrawPrimarySurface->BltFast(0, 0, pDirectDrawSurface, &rcSrc, 0x10);
       if (nHResult) {
         DirectDrawErrorHandler("BltFast failed!", nHResult);
@@ -667,17 +667,17 @@ BOOL __fastcall GetBackBuffer(BYTE * pBuffer) {
 
     BYTE* pDstRow = pBuffer;
     uint8_t* pSrcRow = (uint8_t*)ddSurfDescSize.lpSurface;
-    for (int nRow = 0; nRow < RENDERER_nWindowHeight; nRow++) {
+    for (int nRow = 0; nRow < gnBufferHeight; nRow++) {
       uint8_t* pSrc = pSrcRow;
       BYTE* pDst = pDstRow;
-      for (int nCol = 0; nCol < RENDERER_nWindowWidth; nCol++) {
+      for (int nCol = 0; nCol < gnBufferWidth; nCol++) {
         uint8_t* pColor = &gaDirectDrawDitherPaletteRemap[*pSrc++ * 4];
         *pDst++ = pColor[0];
         *pDst++ = pColor[1];
         *pDst++ = pColor[2];
       }
 
-      pDstRow += RENDERER_nWindowWidth * 3;
+      pDstRow += gnBufferWidth * 3;
       pSrcRow += ddSurfDescSize.lPitch;
     }
 
@@ -691,7 +691,7 @@ BOOL __fastcall GetBackBuffer(BYTE * pBuffer) {
 }
 
 void __stdcall InternalReleaseWindow() {
-    if (!gbDDrawWindowInitialized) {
+    if (!sgfWindowOpen) {
       return;
     }
 
@@ -716,7 +716,7 @@ void __stdcall InternalReleaseWindow() {
     }
 
     D2GfxRendereInitFunctionsStrc->nfpFillYBufferTable(nullptr, 0, 0, 0);
-    gbDDrawWindowInitialized = 0;
+    sgfWindowOpen = 0;
     gbDDrawPaletteSet = 0;
 }
 
@@ -769,9 +769,9 @@ BOOL Release() {
         gpDDrawComObject->Release();
         gpDDrawComObject = 0;
       }
-      if (pWindowHandleBuffer) {
-        pWindowHandleBuffer->Release();
-        pWindowHandleBuffer = 0;
+      if (sglpDD) {
+        sglpDD->Release();
+        sglpDD = 0;
       }
       if (RENDERER_SelectedRendererCore) {
         /* LPCRITICAL_SECTION lpCriticalSection for DeleteCriticalSection */ DeleteCriticalSection(&RENDERER_SelectedRendererCore->sLock);
@@ -819,10 +819,10 @@ BOOL __fastcall InitPerspective(D2GfxSettingsStrc * pSettings, ::D2GfxHelperStrc
     pD2GFXRenderedDataStrc = pSettings;
     D2GfxRendereInitFunctionsStrc = pHelpers;
     D2ddDebugFontAlloc();
-    if (gdwDDrawInitFlags & Fog::BitBuffer::gadwBitMasks[0]) {
-      nResult = DirectDrawCreate(0, &pWindowHandleBuffer, nullptr);
+    if (gdwDDrawInitFlags & Fog::BitBuffer::gdwBitMasks[0]) {
+      nResult = DirectDrawCreate(0, &sglpDD, nullptr);
     } else {
-      nResult = DirectDrawCreate(&gGlideOpenWindowConfig, &pWindowHandleBuffer, nullptr);
+      nResult = DirectDrawCreate(&gGlideOpenWindowConfig, &sglpDD, nullptr);
     }
     if (nResult) {
       DirectDrawErrorHandler("DirectDrawCreate failed!", nResult);
@@ -841,14 +841,14 @@ BOOL __fastcall DrawShadowTile(D2TileLibraryEntryStrc * pTile, int32_t nPosX, in
     BOOL bAnyDrawn = 0;
     if (D2CMP::SRC::SpriteCache::AllocEntry(pTile, 1, 0)) {
       int nClipLeft = -0x20;
-      int nClipRight = RENDERER_nWindowWidth;
-      const int nClipBottom = RENDERER_nWindowHeight + 0x20;
+      int nClipRight = gnBufferWidth;
+      const int nClipBottom = gnBufferHeight + 0x20;
       switch (nScreenPanels) {
         case 1:
-          nClipRight -= RENDERER_nWindowWidth / 2;
+          nClipRight -= gnBufferWidth / 2;
           break;
         case 2:
-          nClipLeft = RENDERER_nWindowWidth / 2 - 0x20;
+          nClipLeft = gnBufferWidth / 2 - 0x20;
           break;
       }
 
@@ -874,14 +874,14 @@ BOOL __fastcall DrawTransWallTile(D2TileLibraryEntryStrc * pTile, int32_t nPosX,
     BOOL bAnyDrawn = 0;
     if (D2CMP::SRC::SpriteCache::AllocEntry(pTile, 1, 0)) {
       int nClipLeft = -0x20;
-      int nClipRight = RENDERER_nWindowWidth;
-      const int nClipBottom = RENDERER_nWindowHeight + 0x20;
+      int nClipRight = gnBufferWidth;
+      const int nClipBottom = gnBufferHeight + 0x20;
       switch (nScreenPanels) {
         case 1:
-          nClipRight -= RENDERER_nWindowWidth / 2;
+          nClipRight -= gnBufferWidth / 2;
           break;
         case 2:
-          nClipLeft = RENDERER_nWindowWidth / 2 - 0x20;
+          nClipLeft = gnBufferWidth / 2 - 0x20;
           break;
       }
 
@@ -909,14 +909,14 @@ BOOL __fastcall DrawWallTile(D2TileLibraryEntryStrc * pTile, int32_t nPosX, int3
     BOOL bAnyDrawn = 0;
     if (D2CMP::SRC::SpriteCache::AllocEntry(pTile, 1, 0)) {
       int nClipLeft = -0x20;
-      int nClipRight = RENDERER_nWindowWidth;
-      const int nClipBottom = RENDERER_nWindowHeight + 0x20;
+      int nClipRight = gnBufferWidth;
+      const int nClipBottom = gnBufferHeight + 0x20;
       switch (nScreenPanels) {
         case 1:
-          nClipRight -= RENDERER_nWindowWidth / 2;
+          nClipRight -= gnBufferWidth / 2;
           break;
         case 2:
-          nClipLeft = RENDERER_nWindowWidth / 2 - 0x20;
+          nClipLeft = gnBufferWidth / 2 - 0x20;
           break;
       }
 
@@ -943,10 +943,10 @@ void __fastcall DrawGroundTile(D2TileLibraryEntryStrc * pTile, D2GfxLightExStrc 
       nPosX -= 0x50;
       switch (nScreenPanels) {
         case 1:
-          nPosX -= RENDERER_nWindowWidth / 4;
+          nPosX -= gnBufferWidth / 4;
           break;
         case 2:
-          nPosX += RENDERER_nWindowWidth / 4;
+          nPosX += gnBufferWidth / 4;
           break;
       }
 
@@ -978,7 +978,7 @@ static void __stdcall sBlitSmackerFrame(D2SmackerContextStrc * pDestRect, int32_
       return;
     }
 
-    uint8_t* nDestOffset = gpRenderBackBufferBits + (pDestRect->nY - nHeight) * RENDERER_nWindowWidth + pDestRect->nX;
+    uint8_t* nDestOffset = gpbOffscreenBuffer + (pDestRect->nY - nHeight) * gnBufferWidth + pDestRect->nX;
     uint8_t* pCurrentSrc = (uint8_t*)gpSmackerImageBuffer;
     while (nRowsLeft) {
       nRowsLeft--;
@@ -992,7 +992,7 @@ static void __stdcall sBlitSmackerFrame(D2SmackerContextStrc * pDestRect, int32_
         } while (nPixelCount);
       }
 
-      nDestOffset += RENDERER_nWindowWidth;
+      nDestOffset += gnBufferWidth;
       pCurrentSrc += nWidth;
     }
 }
@@ -1188,12 +1188,12 @@ void __fastcall BinkPlayVideoFile(char * szFileName, int32_t nResolutionMode, fn
       if (!gpBinkVideoDirectDraw) {
         /* HANDLE hObject for CloseHandle */ CloseHandle(pFileHandle);
       } else {
-        gnBinkDDrawXOffset = RENDERER_nWindowWidth - gpBinkVideoDirectDraw->Width >> 1;
+        gnBinkDDrawXOffset = gnBufferWidth - gpBinkVideoDirectDraw->Width >> 1;
         if (gnBinkDDrawXOffset & 3) {
           gnBinkDDrawXOffset = (gnBinkDDrawXOffset | 3) + 1;
         }
 
-        gnBinkDDrawYOffset = RENDERER_nWindowHeight - gpBinkVideoDirectDraw->Height >> 1;
+        gnBinkDDrawYOffset = gnBufferHeight - gpBinkVideoDirectDraw->Height >> 1;
         dwEndTick = GetTickCount() + 500;
         while ((!g_bBinkDDrawVideoQuitRequested || GetTickCount() < dwEndTick) && !gnRenderState) {
           if (pfnFrameCallback) {

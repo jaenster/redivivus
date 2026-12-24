@@ -1524,14 +1524,14 @@ void __fastcall AllocTxtItemstatcost(D2PoolManagerStrc * pMemory) {
             MonsterTbls::sgtDataTables.pTxtItemStatCost[nOpStatId].bReferencedByOpStat = 1;
 
             if (nStat == 7 || nOpStatId == 7) {
-              MonsterTbls::sgtDataTables.pTxtItemStatCost[nStat].aItemStatFlags[0] |= Fog::BitBuffer::gadwBitMasks[6];
-              MonsterTbls::sgtDataTables.pTxtItemStatCost[nStat].aItemStatFlags[0] |= Fog::BitBuffer::gadwBitMasks[5];
+              MonsterTbls::sgtDataTables.pTxtItemStatCost[nStat].aItemStatFlags[0] |= Fog::BitBuffer::gdwBitMasks[6];
+              MonsterTbls::sgtDataTables.pTxtItemStatCost[nStat].aItemStatFlags[0] |= Fog::BitBuffer::gdwBitMasks[5];
             } else if (nStat == 9 || nOpStatId == 9) {
-              MonsterTbls::sgtDataTables.pTxtItemStatCost[nStat].aItemStatFlags[0] |= Fog::BitBuffer::gadwBitMasks[7];
-              MonsterTbls::sgtDataTables.pTxtItemStatCost[nStat].aItemStatFlags[0] |= Fog::BitBuffer::gadwBitMasks[5];
+              MonsterTbls::sgtDataTables.pTxtItemStatCost[nStat].aItemStatFlags[0] |= Fog::BitBuffer::gdwBitMasks[7];
+              MonsterTbls::sgtDataTables.pTxtItemStatCost[nStat].aItemStatFlags[0] |= Fog::BitBuffer::gdwBitMasks[5];
             } else if (nStat == 11 || nOpStatId == 11) {
-              MonsterTbls::sgtDataTables.pTxtItemStatCost[nStat].aItemStatFlags[1] |= Fog::BitBuffer::gadwBitMasks[0];
-              MonsterTbls::sgtDataTables.pTxtItemStatCost[nStat].aItemStatFlags[0] |= Fog::BitBuffer::gadwBitMasks[5];
+              MonsterTbls::sgtDataTables.pTxtItemStatCost[nStat].aItemStatFlags[1] |= Fog::BitBuffer::gdwBitMasks[0];
+              MonsterTbls::sgtDataTables.pTxtItemStatCost[nStat].aItemStatFlags[0] |= Fog::BitBuffer::gdwBitMasks[5];
             }
           }
         }
@@ -1797,7 +1797,7 @@ void __fastcall AllocTxtItemtypes(D2PoolManagerStrc * pMemory) {
       pEquivRow = &((uint32_t*)MonsterTbls::sgtDataTables.pTxtItemTypesUnknown)[MonsterTbls::sgtDataTables.nItemTypesEquivRowDwords * nType];
       for (int nEquivType = 0; nEquivType < MonsterTbls::sgtDataTables.nTxtItemTypesSize; nEquivType++) {
         if (CheckItemTypeRecursive(nType, nEquivType)) {
-          pEquivRow[nEquivType >> 5] |= Fog::BitBuffer::gadwBitMasks[nEquivType & 31];
+          pEquivRow[nEquivType >> 5] |= Fog::BitBuffer::gdwBitMasks[nEquivType & 31];
         }
       }
     }

@@ -254,7 +254,7 @@ using ::D2Common::Units::GetAnimModeInline;
 
 static inline void MONSTERAI_DieInline(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     if (pUnit) {
-      pUnit->eUnitFlags |= UNITFLAG_NOTC;
+      pUnit->eUnitFlags |= UNIT_MASK_SPAWNNOITEM;
     }
 
     CommandSkillAtPosition(pGame, pUnit, MMODE_DEATH, 0, 0);
@@ -1702,7 +1702,7 @@ void __fastcall ThinkMummy(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc * 
         return 0;
       }
     } else {
-      if (!(pMonStatTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[3])) {
+      if (!(pMonStatTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gdwBitMasks[3])) {
         return 0;
       }
     }
@@ -3474,7 +3474,7 @@ void __fastcall InitSpawnTimerInit(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiPara
     pAiGeneral->nArgs[1] = 0;
 }
 
-// Foul Crow Nest AI tick (stationary spawner). If target is beyond 20 tiles, idles. If spawn count (nArgs[1]) has hit the difficulty-scaled cap, sets UNITFLAG_NOTC and issues a null skill command. Otherwise, if Skill1 is valid and enough frames have elapsed since last spawn (nArgs[0] tracks game frame), checks CanSpawnMonsterAt at the nest's position; if space is available, increments nArgs[1] and casts Skill1 to spawn a Foul Crow. Falls through to randomized idle delay.
+// Foul Crow Nest AI tick (stationary spawner). If target is beyond 20 tiles, idles. If spawn count (nArgs[1]) has hit the difficulty-scaled cap, sets UNIT_MASK_SPAWNNOITEM and issues a null skill command. Otherwise, if Skill1 is valid and enough frames have elapsed since last spawn (nArgs[0] tracks game frame), checks CanSpawnMonsterAt at the nest's position; if space is available, increments nArgs[1] and casts Skill1 to spawn a Foul Crow. Falls through to randomized idle delay.
 // 1.14d mac: 002957ff
 void __fastcall ThinkFoulCrowNest(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc * pAiParam) {
     ::UNIT* pAttacker = pAiParam->pTarget;
@@ -3486,7 +3486,7 @@ void __fastcall ThinkFoulCrowNest(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParam
     }
     if (pMonsterAiGeneral->nArgs[1] >= (int)pMonStats->aip[2][pGame->bDifficultyLevel]) {
       if (pUnit) {
-        pUnit->eUnitFlags |= UNITFLAG_NOTC;
+        pUnit->eUnitFlags |= UNIT_MASK_SPAWNNOITEM;
       }
 
       CommandSkillAtPosition(pGame, pUnit, MMODE_DEATH, 0, 0);
@@ -3567,7 +3567,7 @@ void __fastcall ThinkDuriel(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc *
     return;
 }
 
-// Sarcophagus AI tick (stationary mummy spawner). If target is beyond 25 tiles, idles. If spawn count (nArgs[1]) exceeds the difficulty-scaled cap, sets UNITFLAG_NOTC and issues null skill. Otherwise waits for spawn cooldown (nArgs[0] = last frame), checks CanSpawnMonsterAt at its position; if valid, increments nArgs[1], records current frame in nArgs[0], and casts Skill1 to spawn a Mummy. Falls through to randomized idle delay. Nearly identical in structure to FoulCrowNest but with a larger spawn range check (0xE4 vs 0xCE).
+// Sarcophagus AI tick (stationary mummy spawner). If target is beyond 25 tiles, idles. If spawn count (nArgs[1]) exceeds the difficulty-scaled cap, sets UNIT_MASK_SPAWNNOITEM and issues null skill. Otherwise waits for spawn cooldown (nArgs[0] = last frame), checks CanSpawnMonsterAt at its position; if valid, increments nArgs[1], records current frame in nArgs[0], and casts Skill1 to spawn a Mummy. Falls through to randomized idle delay. Nearly identical in structure to FoulCrowNest but with a larger spawn range check (0xE4 vs 0xCE).
 // 1.14d mac: 00295cc6
 void __fastcall ThinkSarcophagus(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc * pAiParam) {
     ::UNIT* pAttacker = pAiParam->pTarget;
@@ -3579,7 +3579,7 @@ void __fastcall ThinkSarcophagus(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamS
     }
     if (pMonsterAiGeneral->nArgs[1] > (int)pMonStats->aip[2][pGame->bDifficultyLevel]) {
       if (pUnit) {
-        pUnit->eUnitFlags |= UNITFLAG_NOTC;
+        pUnit->eUnitFlags |= UNIT_MASK_SPAWNNOITEM;
       }
 
       CommandSkillAtPosition(pGame, pUnit, MMODE_DEATH, 0, 0);
@@ -5842,7 +5842,7 @@ void __fastcall ThinkEvilHole(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc
           ::UNIT* pSpawnedUnit = Create::SpawnMonsterAtRoomPos(pGame, pSpawnRoom, nX, nY, nClassId, eSpawnAnimMode, 2, 0x42);
           if (pSpawnedUnit) {
             pAiGeneral->nArgs[1]--;
-            pSpawnedUnit->eUnitFlags |= UNITFLAG_NOXP | UNITFLAG_NOTC;
+            pSpawnedUnit->eUnitFlags |= UNITFLAG_NOXP | UNIT_MASK_SPAWNNOITEM;
             if (pUnit && UnitGetClass(pUnit) == 0x2c7) {
               D2Common::DATATBLS::ItemStats::SetState(pSpawnedUnit, UNIT_STATE_UBERMINION, 1);
               D2Common::Units::SetOverlay(pSpawnedUnit, 0xca, 0);

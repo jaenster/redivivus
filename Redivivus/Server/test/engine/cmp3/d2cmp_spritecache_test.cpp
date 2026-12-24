@@ -91,7 +91,7 @@ void CheckBlock(const DC6Block * pBlock, const Dc6Frame & t) {
     CHECK(pBlock->nOffsetX == t.nOffsetX);
     CHECK(pBlock->nOffsetY == t.nOffsetY);
     CHECK(pBlock->dwControlSize == t.nLength);
-    CHECK(memcmp(pBlock->data, t.aData.data(), t.aData.size()) == 0);
+    CHECK(memcmp(pBlock->bControlData, t.aData.data(), t.aData.size()) == 0);
 }
 
 // gaCelCmpDirectionLookupByDirectionAndFrame (006e45a0), the row GetDirectionFrameTableIndex picks
@@ -114,7 +114,7 @@ D2GfxDataStrc MonsterOy(int32_t nDirection, int32_t nFrame) {
     t.nModeToken = Token("TN  ");
     t.dwWClassToken = Token("HTH ");
     t.nDirection = nDirection;
-    t.nFrameNumber = nFrame;
+    t.dwCel = nFrame;
     return t;
 }
 
@@ -226,7 +226,7 @@ bool LoadDcc(const char * szFile, DccFile * pOut) {
 // rows are not nHeight or the stream is not nLength bytes; counts the opaque pixels and checks each
 // against the used-colour mask.
 bool WalkRle(const DC6Block * pBlock, const std::vector<bool> & aUsed, int32_t * pOpaque) {
-    const uint8_t * p = (const uint8_t *)pBlock->data;
+    const uint8_t * p = (const uint8_t *)pBlock->bControlData;
     const uint8_t * pEnd = p + pBlock->dwControlSize;
     int32_t nRows = 0;
     *pOpaque = 0;
@@ -472,7 +472,7 @@ TEST_CASE("d2cmp: a monster DCC decodes into the frames its headers describe") {
             CAPTURE(f);
             D2GfxDataStrc t = tFirst;
             t.nDirection = d;
-            t.nFrameNumber = f;
+            t.dwCel = f;
             t.hCel = nullptr;
             CHECK(SpriteCache::GetOrLoadSprite(&t, 0, 0) == 1);
             CheckDccBlock(t.hCel, tFile, kDir8[d], f);
@@ -513,7 +513,7 @@ TEST_CASE("d2cmp: a precached monster DCC serves the directions of its group") {
         CAPTURE(d);
         D2GfxDataStrc t = tBase;
         t.nDirection = d;
-        t.nFrameNumber = d % tFile.nFrames;
+        t.dwCel = d % tFile.nFrames;
         CHECK(SpriteCache::GetOrLoadSprite(&t, 0, 1) == 1);
         CheckDccBlock(t.hCel, tFile, kDir8[d], d % tFile.nFrames);
         nServed++;
@@ -563,7 +563,7 @@ TEST_CASE("d2cmp: missile and overlay DCCs load by file name") {
                 t.dwFlags = 2;
                 t.szFilename = (char *)c.szName;
                 t.nDirection = d;
-                t.nFrameNumber = f;
+                t.dwCel = f;
                 CHECK(SpriteCache::GetOrLoadSprite(&t, 0, 0) == 1);
                 CHECK((t.dwRenderFlags & 1) == 1u);
                 CheckDccBlock(t.hCel, tFile, tFile.nDirections == 1 ? 0 : kDir8[d], f);

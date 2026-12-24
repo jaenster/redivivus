@@ -107,7 +107,7 @@ struct CD2TexturesVtable {
 
 D2_PACKED_BEGIN struct __attribute__((packed)) D2TextureNodeStrc {
     /* 0x00 */ int nId;
-    /* 0x04 */ D2TextureHandleUnion uHandle;
+    /* 0x04 */ D2TextureHandleUnion texture;
     /* 0x08 */ BOOL bUsedThisFrame;
     /* 0x0C */ BOOL bUsedLastFrame;
     /* 0x10 */ int nWidth;
@@ -158,7 +158,7 @@ struct D2TextureNodeStrc * CD2TEXTURES_AllocEntry(::CD2Textures * pThis); // 1.1
 void CD2TEXTURES_SetEntryOwner(::CD2Textures * pThis, struct D2TextureNodeStrc * pNode, int nOwnerType, void * pOwner, int nOwnerIndex, intptr_t nOwnerKey); // 1.14d mac: 002b13b8
 // Appends a node to a doubly-linked head/tail list (next +0x28, prev +0x2c).
 // Named from the Mac body: no Windows 1.14d twin (inlined there or Mac-only); description checked against this decompilation.
-void CD2TEXTURES_ListAppend(::CD2Textures * pThis, struct D2TextureNodeStrc * * ppHead, struct D2TextureNodeStrc * * ppTail, struct D2TextureNodeStrc * pNode); // 1.14d mac: 002b14b4
+void CD2TEXTURES_ListAppend(::CD2Textures * pThis, struct D2TextureNodeStrc * * inListHead, struct D2TextureNodeStrc * * inListTail, struct D2TextureNodeStrc * inItem); // 1.14d mac: 002b14b4
 // Bounds-checks a 1-based id and calls ReleaseEntry on that table entry.
 // Named from the Mac body: no Windows 1.14d twin (inlined there or Mac-only); description checked against this decompilation.
 void CD2TEXTURES_ReleaseById(::CD2Textures * pThis, int nTextureId); // 1.14d mac: 002b156c
@@ -167,7 +167,7 @@ void CD2TEXTURES_ReleaseById(::CD2Textures * pThis, int nTextureId); // 1.14d ma
 void CD2TEXTURES_TouchEntry(::CD2Textures * pThis, int nTextureId); // 1.14d mac: 002b159e
 // Takes entry index nIndex (stride 0x30 into the array at +0x44), unlinks it from a doubly linked list given by head/tail pointers (fields +0x28/+0x2c), clears its links and returns the entry.
 // Named from the Mac body: no Windows 1.14d twin (inlined there or Mac-only); description checked against this decompilation.
-struct D2TextureNodeStrc * CD2TEXTURES_ListRemove(::CD2Textures * pThis, struct D2TextureNodeStrc * * ppHead, struct D2TextureNodeStrc * * ppTail, int nIndex); // 1.14d mac: 002b1600
+struct D2TextureNodeStrc * CD2TEXTURES_ListRemove(::CD2Textures * pThis, struct D2TextureNodeStrc * * inListHead, struct D2TextureNodeStrc * * inListTail, int nIndex); // 1.14d mac: 002b1600
 void EndFrame(::CD2Textures * pThis); // 1.14d mac: 002b16de
 // Returns the remaining texture memory: the total minus the memory in use, minus the reserve computed at init when the flag is set.
 // Described from the Mac body (no Windows twin).

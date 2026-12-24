@@ -541,8 +541,8 @@ void __fastcall Free(D2PoolManagerStrc * pMemory, void * * pStruct, char * szFil
 
         /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&pPool->pSync);
         pBitmapWord = (uint32_t*)(pBlock->pUsageTable + ((int)nSlotIndex >> 5));
-        if (pBlock->pUsageTable[(int)nSlotIndex >> 5] & BitBuffer::gadwBitMasks[nSlotIndex & 0x1f]) {
-          *pBitmapWord &= BitBuffer::gadwInvBitMasks[nSlotIndex & 0x1f];
+        if (pBlock->pUsageTable[(int)nSlotIndex >> 5] & BitBuffer::gdwBitMasks[nSlotIndex & 0x1f]) {
+          *pBitmapWord &= BitBuffer::gdwInvBitMasks[nSlotIndex & 0x1f];
           pBlock->nBlocks--;
           sPromoteBlockToFreeListHead(pPool, pBlock);
         }
@@ -808,12 +808,12 @@ void * __fastcall Alloc(D2PoolManagerStrc * pMemory, size_t MemSize, char * szFi
     }
 
     pPoolBlock->nBlocks++;
-    if (pPoolBlock->pUsageTable[nBlockOffset >> 5] & BitBuffer::gadwBitMasks[nBlockOffset & 0x1f]) {
+    if (pPoolBlock->pUsageTable[nBlockOffset >> 5] & BitBuffer::gdwBitMasks[nBlockOffset & 0x1f]) {
       Src::ErrorManager::UnrecoverableInternalErrorHalt("", Src::ErrorManager::GetInstructionPointer(), 0x4ff);
       exit(-1);
     }
 
-    pPoolBlock->pUsageTable[nBlockOffset >> 5] |= BitBuffer::gadwBitMasks[nBlockOffset & 0x1f];
+    pPoolBlock->pUsageTable[nBlockOffset >> 5] |= BitBuffer::gdwBitMasks[nBlockOffset & 0x1f];
     if ((int)pPoolBlock->nBlocks >= pPool->nMemBlocksPerPool && pPoolBlock->pNext && (int)pPoolBlock->pNext->nBlocks < pPool->nMemBlocksPerPool) {
       if (!pPoolBlock->pPrev) {
         pPool->pBlocks = pPoolBlock->pNext;
@@ -887,7 +887,7 @@ void * __fastcall ReAlloc(D2PoolManagerStrc * pMemory, void * pMemoryToRealloc, 
     }
 
     EnterCriticalSection(&pPool->pSync);
-    if (pBlock->pUsageTable[nSlotIndex >> 5] & BitBuffer::gadwBitMasks[nSlotIndex & 0x1f]) {
+    if (pBlock->pUsageTable[nSlotIndex >> 5] & BitBuffer::gdwBitMasks[nSlotIndex & 0x1f]) {
       void* pResult;
       int nBlockSize = pPool->nBlockSize;
       if (nBlockSize >= (int)nAllocSize) {

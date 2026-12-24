@@ -484,7 +484,7 @@
       ]
     },
     {
-      "name": "UnitGetClient",
+      "name": "UnitGetClientDebug",
       "address": "005531c0",
       "lines": [
         {
@@ -494,7 +494,7 @@
       ],
       "namespace": "D2Game::UNIT::SUnit",
       "calledFunctions": [
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "GetPlayerData"
       ],
       "usedTypes": [
@@ -2265,7 +2265,7 @@
         "GetCollisionMaskAt",
         "RoomLinkUnitToUpdateList",
         "UpdateRoomClientVisibility",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "DrlgRoomGetRoomCoordinates",
         "DrlgRoomGetLevelIdFromRoom",
         "SendMapReveal",
@@ -2345,7 +2345,7 @@
         "DrlgRoomGetLevelIdFromRoom",
         "CheckSpecialLevelCondition",
         "RelocateUnit",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "PlrModesMoveToLocation",
         "GetCurrentLifePercentage",
         "SendUnitChangeXY",

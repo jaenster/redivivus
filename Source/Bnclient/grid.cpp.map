@@ -111,7 +111,7 @@
       "dh": "d87f8f72",
       "paramStorage": [
         [
-          "nDataSize",
+          "dwSrcBytes",
           "ECX:4"
         ]
       ]
@@ -154,11 +154,11 @@
           "ECX:4"
         ],
         [
-          "nDataSize",
+          "dwSrcBytes",
           "EDX:4"
         ],
         [
-          "nBufferAlignment",
+          "dwDstBytes",
           "Stack[0x4]:4"
         ],
         [

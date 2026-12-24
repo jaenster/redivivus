@@ -123,6 +123,6 @@ void BindTexture(::COGLTextures * pThis, struct D2TextureNodeStrc * pNode); // 1
 bool IsTextureBound(::COGLTextures * pThis, struct D2TextureNodeStrc * pNode); // 1.14d mac: 002de552
 // Converts a block of 8-bit palette-index pixels into the texture's pixel buffer through a palette lookup table, writing 32-bit colours, or 16-bit colours when the packed-pixel format is in use.
 // Described from the Mac body (no Windows twin).
-void ConvertPixels(::COGLTextures * pThis, int nTexWidth, int nTexHeight, int nSrcWidth, int nSrcHeight, BYTE * pSrc); // 1.14d mac: 002de56a
+void ConvertPixels(::COGLTextures * pThis, int texWidth, int nTexHeight, int imageWidth, int nSrcHeight, BYTE * pSrc); // 1.14d mac: 002de56a
 
 } // namespace D2OpenGL::COGLTextures

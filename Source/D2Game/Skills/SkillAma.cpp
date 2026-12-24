@@ -123,7 +123,7 @@ static void __stdcall sUseQuanityAndDurability(::SGAMEDATA * pGame, int32_t nCha
           bIsWeapon = nCurrentDurability - nDurabilityLoss;
           if ((int)bIsWeapon >= 0 && bIsWeapon) {
             D2Common::Stats::StatsEx::SetUnitStat(pUnit2, STATS_DURABILITY, bIsWeapon, 0);
-            GAME::SCmd::SendUpdateItemStats(UNIT::SUnit::UnitGetClient(pUnit, ".\\SKILLS\\SkillAma.cpp", 0x9b), pUnit2, true, 0x48, bIsWeapon, 0);
+            GAME::SCmd::SendUpdateItemStats(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\SKILLS\\SkillAma.cpp", 0x9b), pUnit2, true, 0x48, bIsWeapon, 0);
             return;
           }
 
@@ -613,7 +613,7 @@ BOOL __fastcall SrvDoFuncGuidedArrowLaunch(::SGAMEDATA * pGame, ::UNIT * pUnit, 
     sSkillArg.nUnitY = nCursorY;
     sSkillArg.nMissileTxtNo = eMissileId;
     if (nDamagePercent) {
-      sSkillArg.fpFunction = AmazonDamagePercentCallback;
+      sSkillArg.pfnModify = AmazonDamagePercentCallback;
     }
 
     sSkillArg.nFunctionParam = nDamagePercent;
@@ -676,7 +676,7 @@ BOOL __fastcall SrvDoFuncChargedStrike(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2S
     sSkillArg.nUnitY = nUnitY;
     sSkillArg.eSkillNo = eSkill;
     sSkillArg.nSkillLevel = nSkillLvl;
-    sSkillArg.fpFunction = SkillSor::InitChargedBoltPath;
+    sSkillArg.pfnModify = SkillSor::InitChargedBoltPath;
     for (int i = 0; i < nChargedBoltCount; i++) {
       sSkillArg.nFunctionParam = i;
       MISSILES::Missiles::CreatingMissile(pGame, &sSkillArg);
@@ -737,7 +737,7 @@ BOOL __fastcall SrvDoFuncStrafeContinue(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2
     sSkillArg.nMissileTxtNo = eMissileId;
     sSkillArg.nUnitX = nTargetX;
     sSkillArg.nUnitY = nTargetY;
-    sSkillArg.fpFunction = AmazonDamagePercentCallback;
+    sSkillArg.pfnModify = AmazonDamagePercentCallback;
     sSkillArg.nFunctionParam = nDamagePercent;
     MISSILES::Missiles::CreatingMissile(pGame, &sSkillArg);
     --nArrowsLeft;

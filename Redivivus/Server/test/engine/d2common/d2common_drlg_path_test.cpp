@@ -249,8 +249,8 @@ TEST_CASE("d2common: the scaled velocity vector is the unit vector times the sca
 TEST_CASE("d2common: the circular path spirals out from its centre in 77 distinct steps") {
     D2DynamicPathStrc * p = (D2DynamicPathStrc *)calloc(1, sizeof(D2DynamicPathStrc));
     REQUIRE(p != nullptr);
-    p->Coords.tFixed.x = (100 << 16) + 0x8000;
-    p->Coords.tFixed.y = (200 << 16) + 0x8000;
+    p->tGameCoord.tFixed.x = (100 << 16) + 0x8000;
+    p->tGameCoord.tFixed.y = (200 << 16) + 0x8000;
     CHECK(DPath::BuildCircularPathPoints(p, nullptr) == 77);
     const int nPoints = (int)p->nPathLength;
     CHECK(nPoints == 77);

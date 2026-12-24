@@ -1585,13 +1585,13 @@ uint32_t __stdcall ITEMSIsAByIndex(uint32_t nItemClassId, eD2ItemTypes eItemType
     if (!((int)eType1 >= 0 && (int)eType1 < sgptDataTable->nTxtItemTypesSize)) {
       return 0;
     }
-    if (*(uint32_t*)((uint8_t*)sgptDataTable->pTxtItemTypesUnknown + (sgptDataTable->nItemTypesEquivRowDwords * eType1 + ((int)eItemType >> 5)) * 4) & Fog::BitBuffer::gadwBitMasks[eItemType & ITEMTYPE_Hammer]) {
+    if (*(uint32_t*)((uint8_t*)sgptDataTable->pTxtItemTypesUnknown + (sgptDataTable->nItemTypesEquivRowDwords * eType1 + ((int)eItemType >> 5)) * 4) & Fog::BitBuffer::gdwBitMasks[eItemType & ITEMTYPE_Hammer]) {
       return 1;
     }
 
     eD2ItemTypes eSecondaryType = (eD2ItemTypes)pItemsTxt->wType2;
     if (eSecondaryType != ITEMTYPE_None1 && (int)eSecondaryType < sgptDataTable->nTxtItemTypesSize) {
-      return *(uint32_t*)((uint8_t*)sgptDataTable->pTxtItemTypesUnknown + (sgptDataTable->nItemTypesEquivRowDwords * eSecondaryType + ((int)eItemType >> 5)) * 4) & Fog::BitBuffer::gadwBitMasks[eItemType & ITEMTYPE_Hammer];
+      return *(uint32_t*)((uint8_t*)sgptDataTable->pTxtItemTypesUnknown + (sgptDataTable->nItemTypesEquivRowDwords * eSecondaryType + ((int)eItemType >> 5)) * 4) & Fog::BitBuffer::gdwBitMasks[eItemType & ITEMTYPE_Hammer];
     }
 
     return 0;
@@ -1600,7 +1600,7 @@ uint32_t __stdcall ITEMSIsAByIndex(uint32_t nItemClassId, eD2ItemTypes eItemType
 // 1.14d mac: 0017474d
 uint32_t __stdcall CheckItemTypeEquivalence(eD2ItemTypes eItemType1, eD2ItemTypes eItemType2) {
     if ((int)eItemType1 >= 0 && (int)eItemType1 < sgptDataTable->nTxtItemTypesSize && (int)eItemType2 >= 0 && (int)eItemType2 < sgptDataTable->nTxtItemTypesSize) {
-      return *(uint32_t*)((uint8_t*)sgptDataTable->pTxtItemTypesUnknown + (sgptDataTable->nItemTypesEquivRowDwords * eItemType1 + ((int)eItemType2 >> 5)) * 4) & Fog::BitBuffer::gadwBitMasks[eItemType2 & ITEMTYPE_Hammer];
+      return *(uint32_t*)((uint8_t*)sgptDataTable->pTxtItemTypesUnknown + (sgptDataTable->nItemTypesEquivRowDwords * eItemType1 + ((int)eItemType2 >> 5)) * 4) & Fog::BitBuffer::gdwBitMasks[eItemType2 & ITEMTYPE_Hammer];
     }
 
     return 0;
@@ -1617,7 +1617,7 @@ uint32_t __stdcall ITEMSIsA(UNIT * pUnit, eD2ItemTypes eItemType) {
     if ((int)eItemType >= 0 && (int)eItemType < sgptDataTable->nTxtItemTypesSize) {
       eD2ItemTypes eItemType1;
       eItemType1 = GetType(GetClassIdInline(pUnit));
-      if (Fog::BitBuffer::gadwBitMasks[eItemType & ITEMTYPE_Hammer] & *(uint32_t*)((uint8_t*)sgptDataTable->pTxtItemTypesUnknown + (sgptDataTable->nItemTypesEquivRowDwords * eItemType1 + ((int)eItemType >> 5)) * 4)) {
+      if (Fog::BitBuffer::gdwBitMasks[eItemType & ITEMTYPE_Hammer] & *(uint32_t*)((uint8_t*)sgptDataTable->pTxtItemTypesUnknown + (sgptDataTable->nItemTypesEquivRowDwords * eItemType1 + ((int)eItemType >> 5)) * 4)) {
         return 1;
       }
 
@@ -1625,7 +1625,7 @@ uint32_t __stdcall ITEMSIsA(UNIT * pUnit, eD2ItemTypes eItemType) {
       if (pItemsTxt) {
         eType2 = pItemsTxt->wType2;
         if (eType2 > 0 && (int)eType2 < sgptDataTable->nTxtItemTypesSize) {
-          return *(uint32_t*)((uint8_t*)sgptDataTable->pTxtItemTypesUnknown + (sgptDataTable->nItemTypesEquivRowDwords * (int)eType2 + ((int)eItemType >> 5)) * 4) & Fog::BitBuffer::gadwBitMasks[eItemType & ITEMTYPE_Hammer];
+          return *(uint32_t*)((uint8_t*)sgptDataTable->pTxtItemTypesUnknown + (sgptDataTable->nItemTypesEquivRowDwords * (int)eType2 + ((int)eItemType >> 5)) * 4) & Fog::BitBuffer::gdwBitMasks[eItemType & ITEMTYPE_Hammer];
         }
       }
 

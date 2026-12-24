@@ -61,7 +61,7 @@ struct D2CofTextureCacheEntryStrc;
 #define D2_DEFINED_D2CofCacheStrc
 struct D2CofCacheStrc {
     /* 0x00 */ int32_t nFrameCount;
-    /* 0x04 */ void * pCacheMemory;
+    /* 0x04 */ void * lpbFileData;
     /* 0x08 */ int32_t nCacheEntryCount;
     /* 0x0C */ struct D2CofTextureCacheEntryStrc * apBuckets[512]; // hash buckets walked 0x200 deep by sFreeUnusedCofEntries
 };
@@ -7134,7 +7134,7 @@ struct D2GfxSmack {
 #ifndef D2_DEFINED_D2GfxUnknown_0xa8
 #define D2_DEFINED_D2GfxUnknown_0xa8
 D2_PACKED_BEGIN struct __attribute__((packed)) D2GfxUnknown_0xa8 {
-    /* 0x00 */ int32_t nOverlayType; // From nOverlayType param of AddOverlayToUnit; later tested == 8 and == 2 / == 6.
+    /* 0x00 */ int32_t eType; // From nOverlayType param of AddOverlayToUnit; later tested == 8 and == 2 / == 6.
     /* 0x04 */ eOverlayId neOverlayId; // From eOverlay param; indexes sgptDataTable->pTxtOverlay.
     /* 0x08 */ uint32_t nTypeValue; // 0x8. = nTypeValue param in the general case; forced to 1 when nOverlayType == 2.
     /* 0x0C */ int32_t nSecondNextOverlayId; // 0xc. = nSecondNextOverlayId param (general case only).

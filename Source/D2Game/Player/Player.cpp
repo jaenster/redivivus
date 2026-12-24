@@ -500,11 +500,11 @@ void __fastcall CancelInteraction(::SGAMEDATA * pGame, ::UNIT * pUnit) {
         switch (eInteractUnitType) {
           case UNIT_MONSTER:
             UNIT::SUNITNPC::CloseNpcInteraction(pGame, pUnit, pInteractUnit);
-            GAME::SCmd::SendInteractionStop(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\Player.cpp", 0x202), 'b', UNIT_MONSTER, GetGUIDInline(pInteractUnit), 0);
+            GAME::SCmd::SendInteractionStop(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\Player.cpp", 0x202), 'b', UNIT_MONSTER, GetGUIDInline(pInteractUnit), 0);
             return;
           case UNIT_OBJECT:
             Objects::ObjectsMode::ObjmodeHandleObjectDeactivation(pGame, pUnit, pInteractUnit);
-            GAME::SCmd::SendInteractionStop(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\Player.cpp", 0x206), 'b', UNIT_OBJECT, GetGUIDInline(pInteractUnit), 0);
+            GAME::SCmd::SendInteractionStop(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\Player.cpp", 0x206), 'b', UNIT_OBJECT, GetGUIDInline(pInteractUnit), 0);
             return;
           case UNIT_PLAYER:
             PlayerTrade::ClickButton(pGame, pUnit, 6, 0);
@@ -515,13 +515,13 @@ void __fastcall CancelInteraction(::SGAMEDATA * pGame, ::UNIT * pUnit) {
             }
 
             PlayerTrade::CubeOnCubeInteractionEnd(pGame, pUnit);
-            GAME::SCmd::SendInteractionStop(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\Player.cpp", 0x211), 'b', UNIT_ITEM, GetGUIDInline(pInteractUnit), 0);
+            GAME::SCmd::SendInteractionStop(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\Player.cpp", 0x211), 'b', UNIT_ITEM, GetGUIDInline(pInteractUnit), 0);
             return;
         }
       }
     }
 
-    GAME::SCmd::SendInteractionStop(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\Player.cpp", 0x217), 'b', NUM_UNITTYPE, 0, 0);
+    GAME::SCmd::SendInteractionStop(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\Player.cpp", 0x217), 'b', NUM_UNITTYPE, 0, 0);
 }
 
 // 1.14d mac: 001f7c58
@@ -713,7 +713,7 @@ uint32_t __fastcall CheckItemMovePermission(::SGAMEDATA * pGame, ::UNIT * pUnit,
 // @sourcefile .\PLAYER\Player.cpp
 // 1.14d mac: 001f8253 D2Game::PLAYER::Player::SetHotkey
 int32_t __fastcall SetHotkey(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nHotkey, uint16_t wSkillId, int32_t byHand, int32_t nItemGUID) {
-    SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\Player.cpp", 0x2f3);
+    SCLIENT* pClient = UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\Player.cpp", 0x2f3);
     if (!pClient) {
       return 0;
     }
@@ -919,7 +919,7 @@ static void __stdcall ExpApplyDeathExpPenalty(::SGAMEDATA * pGame, ::UNIT * pUni
       nNewExp = nExpPrevLevel + 1;
     }
 
-    SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\Player.cpp", 0x3c4);
+    SCLIENT* pClient = UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\Player.cpp", 0x3c4);
     GAME::Clients::SetExperienceLoss(pClient, nExpPenalty);
     D2Common::Stats::StatsEx::SetUnitStat(pUnit, STATS_EXPERIENCE, nNewExp, 0);
 }

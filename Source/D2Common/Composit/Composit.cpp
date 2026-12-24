@@ -271,7 +271,7 @@ uint32_t __stdcall ResolveWeaponClass(UNIT * pUnit, int32_t nUnitType, int32_t n
             *pnWeaponClassIndex = GetItemTypeIndex(0x20687468);
             return 0x20687468;
           }
-          if ((!nMode || nMode == MMODE_DEAD) && !(pMonStats2->aFlagBytes[2] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0])) {
+          if ((!nMode || nMode == MMODE_DEAD) && !(pMonStats2->aFlagBytes[2] & (uint8_t)Fog::BitBuffer::gdwBitMasks[0])) {
             *pnWeaponClassIndex = GetItemTypeIndex(0x20687468);
             return 0x20687468;
           }

@@ -492,7 +492,7 @@ void __fastcall InitLevel(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2LevelId eLevel
     uint32_t nSpawnX;
     uint32_t nSpawnY;
     eAct eDestAct = D2Common::Drlg::DrlgGetActNum(eLevel);
-    SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\GAME\\Level.cpp", 0x1fa);
+    SCLIENT* pClient = UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\GAME\\Level.cpp", 0x1fa);
     if (!pClient) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1fb);
       exit(-1);

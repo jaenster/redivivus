@@ -73,8 +73,8 @@ struct UNIT * __fastcall GetKillerUnit(::SGAMEDATA * pGame, struct UNIT * pUnit)
 void __fastcall InsertUnitIntoHashTable(struct UNIT * pUnit, ::SGAMEDATA * pGame);
 // 2022.01.09 - dzik
 void __fastcall SetClient(struct UNIT * pUnit, struct SCLIENT * pClient);
-// @blizzard UnitGetClient
-struct SCLIENT * __fastcall UnitGetClient(struct UNIT * pUnit, char * szFile, int32_t nLine);
+// @blizzard UnitGetClientDebug
+struct SCLIENT * __fastcall UnitGetClientDebug(struct UNIT * pUnit, char * szFile, int32_t nLine);
 void __fastcall SendUnitUpdateToClient(struct UNIT * pUnit, struct SCLIENT * pClient);
 // Prepares a unit for reuse/recycling after removal from the game. Clears changed-stat flags, frees queued packets, clears animation mode and selected unit flags, processes pending inventory updates, and frees child stat lists. Per-type cleanup: resets player last-exp and arena dirty; for monsters clears summoner flags and teleport flag; for items clears REMOVED and NEW item flags. Halts if pUnit is null.
 void __fastcall ClearUpdateData(::SGAMEDATA * pGame, struct UNIT * pUnit);

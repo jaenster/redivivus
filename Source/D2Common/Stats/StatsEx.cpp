@@ -210,7 +210,7 @@ static void __stdcall sTrackChangedStat(int32_t nShiftedStat, D2StatListExStrc *
     if (!pItemStatCostTxt) {
       return;
     }
-    if (!(pItemStatCostTxt->aItemStatFlags[1] & Fog::BitBuffer::gadwBitMasks[4])) {
+    if (!(pItemStatCostTxt->aItemStatFlags[1] & Fog::BitBuffer::gdwBitMasks[4])) {
       return;
     }
 
@@ -244,7 +244,7 @@ static int32_t __stdcall sFindBaseStatWithMinAccr(D2StatListExStrc * pStatList, 
     }
 
     int nLo = pStat->nStatValue;
-    if (pItemStatCostLine && pItemStatCostLine->aItemStatFlags[1] & Fog::BitBuffer::gadwBitMasks[2] && pStatList->sStatList.dwFlags & (1 << STATS_UNITSTATS_FLAG)) {
+    if (pItemStatCostLine && pItemStatCostLine->aItemStatFlags[1] & Fog::BitBuffer::gdwBitMasks[2] && pStatList->sStatList.dwFlags & (1 << STATS_UNITSTATS_FLAG)) {
       UNIT* pOwner;
       pOwner = pStatList->pOwner;
       if ((pOwner && UnitGetType(pOwner) == UNIT_PLAYER || pStatList->pOwner && UnitGetType(pStatList->pOwner) == UNIT_MONSTER) && nLo < pItemStatCostLine->minaccr) {
@@ -274,7 +274,7 @@ static int32_t __stdcall sGetStatValueByKey(D2StatListExStrc * pStatEx, int32_t 
     }
 
     int nLo = pStatInfoRecord->nStatValue;
-    if (pItemStatCostLine && pItemStatCostLine->aItemStatFlags[1] & Fog::BitBuffer::gadwBitMasks[2] && (nListFlags & (1 << STATS_UNITSTATS_FLAG))) {
+    if (pItemStatCostLine && pItemStatCostLine->aItemStatFlags[1] & Fog::BitBuffer::gdwBitMasks[2] && (nListFlags & (1 << STATS_UNITSTATS_FLAG))) {
       UNIT* pUnit;
       pUnit = pStatEx->pOwner;
       if (pUnit && (UnitGetType(pUnit) == UNIT_PLAYER || pStatEx->pOwner && UnitGetType(pStatEx->pOwner) == UNIT_MONSTER) && nLo < pItemStatCostLine->minaccr) {
@@ -325,7 +325,7 @@ static int32_t __stdcall sCalcFullStatFromChildren(int32_t nStatId, D2ItemStatCo
     D2StatStrc* pStat = nStatIdx >= 0 ? pBaseStats->pStatInfo + nStatIdx : nullptr;
     int32_t nTotalValue = !pStat ? 0 : pStat->nStatValue;
 
-    BOOL bDirectStat = pTxtItemStatCostLine->aItemStatFlags[0] & Fog::BitBuffer::gadwBitMasks[2];
+    BOOL bDirectStat = pTxtItemStatCostLine->aItemStatFlags[0] & Fog::BitBuffer::gdwBitMasks[2];
     if (!(pStatListEx->sStatList.dwFlags & (1 << STATS_UNITSTATS_FLAG))) {
       return nTotalValue;
     }
@@ -379,7 +379,7 @@ static int32_t __stdcall sPropagateStatDelta(int32_t nShiftedStat, int32_t nDelt
       pPoolManager1 = pSkillsTxt->sStatList.pMemory;
       sRemoveStatFromArray(pPoolManager1, pStatEntry, pPoolManager1, pStatInfo);
     }
-    if (pSkillsTxt->fpCallback && pItemStatCostTxt->aItemStatFlags[1] & Fog::BitBuffer::gadwBitMasks[3]) {
+    if (pSkillsTxt->fpCallback && pItemStatCostTxt->aItemStatFlags[1] & Fog::BitBuffer::gdwBitMasks[3]) {
       pSkillsTxt->fpCallback(pSkillsTxt->pGame, pSkillsTxt->pOwner, nCallbackArg, nShiftedStat, nOldValue, nNewValue);
     }
 
@@ -411,7 +411,7 @@ static void __stdcall sSetFullStatValue(int32_t nStatKey, int32_t nNewValue, D2I
         pSkillsTxt->sStatList.dwFlags |= 0x20000000;
       }
     }
-    if (!(nOldValue != nNewValue && pSkillsTxt->fpCallback && pItemStatCostTxt->aItemStatFlags[1] & Fog::BitBuffer::gadwBitMasks[3])) {
+    if (!(nOldValue != nNewValue && pSkillsTxt->fpCallback && pItemStatCostTxt->aItemStatFlags[1] & Fog::BitBuffer::gdwBitMasks[3])) {
       return;
     }
 
@@ -917,11 +917,11 @@ void __stdcall SetUnitState(UNIT * pUnit, eD2States eState, int32_t bSet) {
       return;
     }
 
-    uint32_t dwWasSet = pStatsEx->pdwState[(int)eState >> 5] & Fog::BitBuffer::gadwBitMasks[eState & 0x1f];
+    uint32_t dwWasSet = pStatsEx->pdwState[(int)eState >> 5] & Fog::BitBuffer::gdwBitMasks[eState & 0x1f];
     if (bSet) {
-      pStatsEx->pdwState[(int)eState >> 5] |= Fog::BitBuffer::gadwBitMasks[eState & 0x1f];
+      pStatsEx->pdwState[(int)eState >> 5] |= Fog::BitBuffer::gdwBitMasks[eState & 0x1f];
     } else {
-      pStatsEx->pdwState[(int)eState >> 5] &= Fog::BitBuffer::gadwInvBitMasks[eState & 0x1f];
+      pStatsEx->pdwState[(int)eState >> 5] &= Fog::BitBuffer::gdwInvBitMasks[eState & 0x1f];
     }
     if (!dwWasSet) {
       if (!bSet) {
@@ -931,16 +931,16 @@ void __stdcall SetUnitState(UNIT * pUnit, eD2States eState, int32_t bSet) {
       return;
     }
 
-    pStatsEx->pdwState[(ITEMS::Items::sgptDataTable->nStates + 0x1f) / 32 + ((int)eState >> 5)] |= Fog::BitBuffer::gadwBitMasks[eState & 0x1f];
+    pStatsEx->pdwState[(ITEMS::Items::sgptDataTable->nStates + 0x1f) / 32 + ((int)eState >> 5)] |= Fog::BitBuffer::gdwBitMasks[eState & 0x1f];
     D2StatesTxt* pStatesTxtLine = DATATBLS::DataTbls::StatesGetLine(eState);
     if (!pStatesTxtLine) {
       return;
     }
     if (bSet) {
-      if (pStatesTxtLine->aFlagBytes[2] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]) {
+      if (pStatesTxtLine->aFlagBytes[2] & (uint8_t)Fog::BitBuffer::gdwBitMasks[0]) {
         pUnit->eUnitFlagsEx |= UNITFLAGEX_ISSHAPESHIFTED;
       }
-    } else if (pStatesTxtLine->aFlagBytes[2] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0] && !DATATBLS::ItemStats::CheckUnitHasStateFlagIndex(pUnit, 0x10)) {
+    } else if (pStatesTxtLine->aFlagBytes[2] & (uint8_t)Fog::BitBuffer::gdwBitMasks[0] && !DATATBLS::ItemStats::CheckUnitHasStateFlagIndex(pUnit, 0x10)) {
       pUnit->eUnitFlagsEx &= ~UNITFLAGEX_ISSHAPESHIFTED;
     }
 }
@@ -956,7 +956,7 @@ eD2States __stdcall GetStateBitFlag(UNIT * pUnit, eD2States eState) {
       return UNIT_STATE_NONE;
     }
 
-    return pStatList->pdwState[(int)eState >> 5] & Fog::BitBuffer::gadwBitMasks[eState & UNIT_STATE_VENOMCLAWS];
+    return pStatList->pdwState[(int)eState >> 5] & Fog::BitBuffer::gdwBitMasks[eState & UNIT_STATE_VENOMCLAWS];
 }
 
 // 1.14d mac: 00196f20
@@ -1613,7 +1613,7 @@ void __fastcall PropagateStatChange(D2StatListExStrc * pStatsEx, int32_t nShifte
       return;
     }
 
-    uint32_t dwNoParentWalk = pItemStatCostLine->aItemStatFlags[0] & Fog::BitBuffer::gadwBitMasks[2];
+    uint32_t dwNoParentWalk = pItemStatCostLine->aItemStatFlags[0] & Fog::BitBuffer::gdwBitMasks[2];
     D2StatListExStrc* pList = pStatsEx;
     if (!(dwFlags & (1 << STATS_UNITSTATS_FLAG))) {
       pList = pStatsEx->sStatList.pParent;
@@ -1707,7 +1707,7 @@ void __stdcall DetachAndRecalc(D2StatListExStrc * pStatListEx) {
       if (bNoDamageStats) {
         for (; pStat < pStatEnd; pStat++) {
           D2ItemStatCostTxt* pItemStatCostTxt = ITEMS::Items::TXT_ItemStatCost_GetLineInline(pStat->uKey.nPackedStatId >> 16 & 0xffff);
-          if (pItemStatCostTxt && !(pItemStatCostTxt->aItemStatFlags[0] & Fog::BitBuffer::gadwBitMasks[2])) {
+          if (pItemStatCostTxt && !(pItemStatCostTxt->aItemStatFlags[0] & Fog::BitBuffer::gdwBitMasks[2])) {
             PropagateStatChange(pParent, pStat->uKey.nPackedStatId, -pStat->nStatValue, pOwner);
           }
         }
@@ -1907,7 +1907,7 @@ void __stdcall AttachStatListToUnit(UNIT * pOp45Owner, D2StatListExStrc * pStats
       for (; pStat < pStatEnd; pStat++) {
         int32_t nPackedStatId = pStat->uKey.nPackedStatId;
         D2ItemStatCostTxt* pItemStatCostTxt = ITEMS::Items::TXT_ItemStatCost_GetLineInline(nPackedStatId >> 16 & 0xffff);
-        if (pItemStatCostTxt && !(pItemStatCostTxt->aItemStatFlags[0] & Fog::BitBuffer::gadwBitMasks[2])) {
+        if (pItemStatCostTxt && !(pItemStatCostTxt->aItemStatFlags[0] & Fog::BitBuffer::gdwBitMasks[2])) {
           PropagateStatChange(pUnitStatsEx, nPackedStatId, pStat->nStatValue, pOwner);
         }
       }
@@ -2365,7 +2365,7 @@ BOOL __stdcall ActivateItemStats(UNIT * pUnit, UNIT * pItem) {
           for (; pStatEntry < pStatEnd; pStatEntry++) {
             nShiftedStat = pStatEntry->uKey.nPackedStatId;
             pStatCostTxt = DATATBLS::ItemStats::DataTablesGetStatsDesc(nShiftedStat >> 0x10 & 0xffff);
-            if (pStatCostTxt && pStatCostTxt->aItemStatFlags[0] & Fog::BitBuffer::gadwBitMasks[2]) {
+            if (pStatCostTxt && pStatCostTxt->aItemStatFlags[0] & Fog::BitBuffer::gdwBitMasks[2]) {
               PropagateStatChange(pStatsEx, nShiftedStat, pStatEntry->nStatValue, pItem);
             }
           }
@@ -2479,7 +2479,7 @@ BOOL __stdcall DeactivateItemStats(UNIT * pUnit, UNIT * pItem) {
           for (; pStatEntry < pStatEnd; pStatEntry++) {
             nShiftedStat = pStatEntry->uKey.nPackedStatId;
             pStatCostTxt = DATATBLS::ItemStats::DataTablesGetStatsDesc(nShiftedStat >> 0x10 & 0xffff);
-            if (pStatCostTxt && pStatCostTxt->aItemStatFlags[0] & Fog::BitBuffer::gadwBitMasks[2]) {
+            if (pStatCostTxt && pStatCostTxt->aItemStatFlags[0] & Fog::BitBuffer::gdwBitMasks[2]) {
               PropagateStatChange(pStatsEx, nShiftedStat, -pStatEntry->nStatValue, pItem);
             }
           }

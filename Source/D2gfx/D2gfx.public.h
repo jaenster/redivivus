@@ -238,11 +238,11 @@ extern int gnRenderState;
 extern D2RenderStatisticsStrc gnTextureMemoryUsageBytes;
 extern BYTE * * gpPaletteTable;
 // ppvBits parameter of CreateDIBSection
-extern BYTE * gpRenderBackBufferBits;
+extern BYTE * gpbOffscreenBuffer;
 extern D2GfxSettingsStrc * pD2GFXRenderedDataStrc;
 extern D2RendererFunctionsStrc * gpfnGraphics;
-extern int RENDERER_nWindowHeight;
-extern int RENDERER_nWindowWidth;
+extern int gnBufferHeight;
+extern int gnBufferWidth;
 extern D2RendererCoreStrc * RENDERER_SelectedRendererCore;
 // struct tagRECT rInitialWindowRect
 // lpRect parameter of GetWindowRect

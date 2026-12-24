@@ -168,7 +168,7 @@ using ::D2Common::Units::GetGUIDInline;
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
 
-D2MissileSrvDoFuncData gaMissileSrvDoFuncTable[9] = {
+D2MissileSrvDoFuncData gptMissileModeChart[9] = {
     {
         /* .pFunction = */ nullptr,
         /* .nFlags = */ 0x0
@@ -205,7 +205,7 @@ D2MissileSrvDoFuncData gaMissileSrvDoFuncTable[9] = {
         /* .pFunction = */ (fpMissileSrvDoFuncData)&D2Game::MISSILES::MissilesMode::SrvDoFunc::MissileSrvDoFuncDataPlayerOrMonster,
         /* .nFlags = */ 0x185
     }
-}; D2_GLOBAL_GUARD(gaMissileSrvDoFuncTable, "gaMissileSrvDoFuncTable");
+}; D2_GLOBAL_GUARD(gptMissileModeChart, "gptMissileModeChart");
 static int MISSILESSRVHITFUNCS_SIZE = 0x47; D2_STATIC_GUARD(MISSILESSRVHITFUNCS_SIZE, "MISSILESSRVHITFUNCS_SIZE");
 static D2MissileSrvHitFunc MISSILESSRVHITFUNCS[71] = {
     nullptr,
@@ -2960,7 +2960,7 @@ BOOL __fastcall SrvHitFuncSpawnMissileStarPattern(::SGAMEDATA * pGame, ::UNIT * 
     sSkillArg.nMissileTxtNo = (eMissilesId)pMissileTxt->HitSubMissile1;
     sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
     sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
-    sSkillArg.fpFunction = SetPathFromTotalFramesCallback;
+    sSkillArg.pfnModify = SetPathFromTotalFramesCallback;
     nStarCount = (D2Common::Units::Missile::GetLevel(pUnit) - 1) * pMissileTxt->sHitPar2 + pMissileTxt->sHitPar1;
     if (nStarCount <= 0) {
       eSkill = D2Common::Units::Missile::GetSkillId(pUnit);
@@ -3102,7 +3102,7 @@ BOOL __fastcall SrvHitFuncSpawnFixedMissileStar(::SGAMEDATA * pGame, ::UNIT * pU
     sSkillArg.nMissileTxtNo = (eMissilesId)pMissileTxt->HitSubMissile1;
     sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
     if (pMissileTxt->sHitPar2) {
-      sSkillArg.fpFunction = SetPathFromTotalFramesCallback;
+      sSkillArg.pfnModify = SetPathFromTotalFramesCallback;
     }
 
     SKILLS::SkillsServer::CreateMissileStar(pGame, pMissileTxt->sHitPar1, &sSkillArg);
@@ -3706,7 +3706,7 @@ void __fastcall SrvDmgFuncSetTargetNotControlled(::SGAMEDATA * pGame, ::UNIT * p
       return;
     }
 
-    pTarget->eUnitFlags |= UNITFLAG_NOTC;
+    pTarget->eUnitFlags |= UNIT_MASK_SPAWNNOITEM;
 }
 
 // MISSILESSRVDMGFUNCS entry (Hits passes the D2DamageStrc that SetDamage filled). Sets pDamage->dwStunLen (+0x44) to MissilesTxt dParam1 or, when dParam1 < 1, GetSkillRange(eSkill, nSkillLevel), and dwHitClass (+0x60) to 0x60.
@@ -3916,9 +3916,9 @@ void __fastcall ApplyMissileHitDamage(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNI
 
     pEvent->wResultFlags |= 1;
     if (!D2Common::DATATBLS::ItemStats::StatsGetState(pTarget, UNIT_STATE_UNINTERRUPTABLE)) {
-      if (pMissilesTxt->aFlagBytes[0] & Fog::BitBuffer::gadwBitMasks[6]) {
+      if (pMissilesTxt->aFlagBytes[0] & Fog::BitBuffer::gdwBitMasks[6]) {
         pEvent->wResultFlags |= 4;
-      } else if (pMissilesTxt->aFlagBytes[0] & Fog::BitBuffer::gadwBitMasks[7]) {
+      } else if (pMissilesTxt->aFlagBytes[0] & Fog::BitBuffer::gdwBitMasks[7]) {
         pEvent->wResultFlags |= 0x4000;
       }
       if (pMissilesTxt->KnockBack > 0 && (int)D2Common::Seed::UnitGetModuloFromSeed(&pUnit->sSeed, 100) < pMissilesTxt->KnockBack) {
@@ -3927,7 +3927,7 @@ void __fastcall ApplyMissileHitDamage(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNI
     }
 
     uint32_t nBlockFlags = UNIT::SUnitDmg::DamageCheckBlockAndEvasion(pGame, pOwner, pTarget, 1, pEvent->dwPhysDamage != 0);
-    if (nBlockFlags & 0x1f && !(pMissilesTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[6]) && !pMissilesTxt->KnockBack) {
+    if (nBlockFlags & 0x1f && !(pMissilesTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gdwBitMasks[6]) && !pMissilesTxt->KnockBack) {
       pEvent->wResultFlags = pEvent->wResultFlags & 0xfffe | 0x4000;
       nBlockFlags &= ~0x1f;
     }
@@ -4061,7 +4061,7 @@ static int sGetDamageTarget(::UNIT * pUnit) {
     } else {
       pMissilesTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + nClassId;
     }
-    if (pMissilesTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2]) {
+    if (pMissilesTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gdwBitMasks[2]) {
       nClassId = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_PIERCE_IDX, 0);
       if (nClassId) {
         nDmgTargetMode = 2;
@@ -4190,7 +4190,7 @@ static void __stdcall sMissileSrvDo(::SGAMEDATA * pGame, ::UNIT * pUnit) {
 
     ::UNIT* pOwner;
     pOwner = UNIT::SUnit::GetOwnerUnit(pGame, pUnit);
-    if (pTxtMissile->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[3]) {
+    if (pTxtMissile->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gdwBitMasks[3]) {
       if (pOwner) {
         pOwnerRoom = D2Common::Units::UnitGetRoom(pOwner);
         if (pOwnerRoom) {
@@ -4208,7 +4208,7 @@ static void __stdcall sMissileSrvDo(::SGAMEDATA * pGame, ::UNIT * pUnit) {
         goto free_missile;
       }
     }
-    if (pTxtMissile->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2] || (bIsInTown = D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(pRoom) , !bIsInTown)) {
+    if (pTxtMissile->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gdwBitMasks[2] || (bIsInTown = D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(pRoom) , !bIsInTown)) {
       nClassId = (*MISSILESSRVDOFUNCS[pTxtMissile->nSrvDoFunc])(pGame, pUnit);
       if (nClassId != 2) {
         return;
@@ -4322,7 +4322,7 @@ int __fastcall Hits(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pTarget, int32
     ::UNIT* pOwner = UNIT::SUnit::GetOwnerUnit(pGame, pUnit);
     uint32_t nKillFlags = 2;
     uint32_t nHitResult = 3;
-    if (pMissilesTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) {
+    if (pMissilesTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gdwBitMasks[1]) {
       nKillFlags = 0;
     }
 
@@ -4343,7 +4343,7 @@ int __fastcall Hits(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pTarget, int32
       }
     }
 
-    if (pOwner && pTarget && (pMissilesTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2])) {
+    if (pOwner && pTarget && (pMissilesTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gdwBitMasks[2])) {
       if (D2Common::Stats::StatsEx::StatsGetCurrentStat(pOwner, STATS_SKILL_PIERCE, 0) || D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pOwner, STATS_ITEM_PIERCE, 0)) {
         nHitResult = sGetDamageTarget(pUnit);
       }
@@ -4414,9 +4414,9 @@ int __fastcall Hits(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * pTarget, int32
 }
 
 // A missile's mode word holds its Missiles.txt CollideType (clamped to 0..8 at load); it indexes
-// gaMissileSrvDoFuncTable. MISSILE_NOCOLLIDE and the names after it are its values.
+// gptMissileModeChart. MISSILE_NOCOLLIDE and the names after it are its values.
 
-// Server-side per-frame "do" routine for a moving collision missile (fastcall pGame,pMissile). Validates the missile classid against MissilesTxt; advances movement (ProcessUnitMovement) and decrements the missile's frame counter, calling Hits (explode/expire, returns its code) when movement blocks, the timer runs out, or it leaves a valid room / hits a wall. While alive and not in Death/TownWalk mode, after the activation frame it walks the path's init-coords, runs CheckCollisionBlockAllWidth at each, and on collision invokes the per-anim-mode collision callback (gaMissileSrvDoFuncTable[mode]); if it returns a victim unit it calls Hits on that target (return code), and a wall collision triggers Hits(null)+return 2. Returns 1 normally, 2 on block/wall.
+// Server-side per-frame "do" routine for a moving collision missile (fastcall pGame,pMissile). Validates the missile classid against MissilesTxt; advances movement (ProcessUnitMovement) and decrements the missile's frame counter, calling Hits (explode/expire, returns its code) when movement blocks, the timer runs out, or it leaves a valid room / hits a wall. While alive and not in Death/TownWalk mode, after the activation frame it walks the path's init-coords, runs CheckCollisionBlockAllWidth at each, and on collision invokes the per-anim-mode collision callback (gptMissileModeChart[mode]); if it returns a victim unit it calls Hits on that target (return code), and a wall collision triggers Hits(null)+return 2. Returns 1 normally, 2 on block/wall.
 
 // 1.14d mac: 001cc5a8
 int __fastcall SrvDoFuncBasicMissile(::SGAMEDATA * pGame, ::UNIT * pUnit) {
@@ -4449,7 +4449,7 @@ int __fastcall SrvDoFuncBasicMissile(::SGAMEDATA * pGame, ::UNIT * pUnit) {
       }
 
       if (nCollideType != MISSILE_BARRIERCOLLIDE && D2Common::Units::Missile::GetCurrentFrame(pUnit) <= D2Common::Units::Missile::GetActivateFrame(pUnit) && nCollision) {
-        if (!gaMissileSrvDoFuncTable[nCollideType].pFunction) {
+        if (!gptMissileModeChart[nCollideType].pfnUnitTest) {
           return 2;
         }
 
@@ -4464,9 +4464,9 @@ int __fastcall SrvDoFuncBasicMissile(::SGAMEDATA * pGame, ::UNIT * pUnit) {
         for (int i = 0; i < nPoints; ++i) {
           const int nX = pPoints[i].nX;
           const int nY = pPoints[i].nY;
-          nCollision = D2Common::Collision::CheckCollisionBlockAllWidth(pRoom, nX, nY, nSize, gaMissileSrvDoFuncTable[nCollideType].nFlags);
+          nCollision = D2Common::Collision::CheckCollisionBlockAllWidth(pRoom, nX, nY, nSize, gptMissileModeChart[nCollideType].nFlags);
           if (nCollision) {
-            ::UNIT* pTarget = D2Common::Collision::CallCollisionFunc(pRoom, nX, nY, gaMissileSrvDoFuncTable[nCollideType].pFunction, &sCollideCtx, nSize);
+            ::UNIT* pTarget = D2Common::Collision::CallCollisionFunc(pRoom, nX, nY, gptMissileModeChart[nCollideType].pfnUnitTest, &sCollideCtx, nSize);
             if (pTarget) {
               return Hits(pGame, pUnit, pTarget, 0);
             }
@@ -5726,7 +5726,7 @@ int __fastcall SrvDoFuncTwinWaveMaker(::SGAMEDATA * pGame, ::UNIT * pUnit) {
 
       UNIT::SUnit::GetOwnerUnit(pGame, pUnit);
       uint32_t nOwner = 0x2;
-      if (pMissileTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) {
+      if (pMissileTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gdwBitMasks[1]) {
         nOwner = 0x0;
       }
       if (pMissileTxt->CollideKill != '\0') {

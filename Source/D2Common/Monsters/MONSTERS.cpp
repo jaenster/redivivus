@@ -353,7 +353,7 @@ void __fastcall SetSuperUniqueName(UNIT * pUnit, uint16_t * wszText) {
     D2Lang::Unicode::UNISYS::strcpy(pUnit->uTypeData.ptMonsterInfo->pPathParamOrName.wszMonsterName, wszText);
 }
 
-// The unit's UNITFLAG_ISREVIVE bit through an out parameter, as the game expanded it here: the
+// The unit's UNIT_MASK_PET bit through an out parameter, as the game expanded it here: the
 // caller's local keeps its frame slot.
 static inline void UNITS_GetIsReviveInline(UNIT * pUnit, BOOL * pbIsRevive) {
     if (pUnit) {
@@ -371,10 +371,10 @@ uint32_t __fastcall CanBeInTown(UNIT * pUnit) {
     if (!pMonStatsTxt) {
       return 0;
     }
-    if (pMonStatsTxt->aFlagBytes[1] & Fog::BitBuffer::gadwBitMasks[0]) {
+    if (pMonStatsTxt->aFlagBytes[1] & Fog::BitBuffer::gdwBitMasks[0]) {
       return 1;
     }
-    if (pMonStatsTxt->aFlagBytes[1] & Fog::BitBuffer::gadwBitMasks[2]) {
+    if (pMonStatsTxt->aFlagBytes[1] & Fog::BitBuffer::gdwBitMasks[2]) {
       return 1;
     }
 
@@ -414,7 +414,7 @@ uint32_t __stdcall IsDemon(UNIT * pUnit) {
       return 0;
     }
 
-    return (uint32_t)((pMonStatsTxt2->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[5]) != 0);
+    return (uint32_t)((pMonStatsTxt2->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gdwBitMasks[5]) != 0);
 }
 
 // 1.14d mac: 0017c433
@@ -430,7 +430,7 @@ BOOL __stdcall IsMonsterUndead(UNIT * pUnit) {
     }
 
     uint32_t dwMonStatsFlags = (uint32_t)pMonStatsTxt2->aFlagBytes[1];
-    if (!(Fog::BitBuffer::gadwBitMasks[3] & dwMonStatsFlags || Fog::BitBuffer::gadwBitMasks[4] & dwMonStatsFlags)) {
+    if (!(Fog::BitBuffer::gdwBitMasks[3] & dwMonStatsFlags || Fog::BitBuffer::gdwBitMasks[4] & dwMonStatsFlags)) {
       return 0;
     }
 
@@ -445,7 +445,7 @@ uint32_t __stdcall UnitIsMarkedBoss(D2MonStatsTxt * pMonStatsTxt, UNIT * pUnit) 
         pMonStatsTxt = nClassId >= 0 && nClassId < ITEMS::Items::sgptDataTable->nMonsterStats ? ITEMS::Items::sgptDataTable->ptMonsterStats + nClassId : nullptr;
       }
       if (pMonStatsTxt) {
-        return pMonStatsTxt->aFlagBytes[0] & Fog::BitBuffer::gadwBitMasks[6];
+        return pMonStatsTxt->aFlagBytes[0] & Fog::BitBuffer::gdwBitMasks[6];
       }
     }
 
@@ -614,7 +614,7 @@ uint32_t __stdcall CheckMonStatFlag0xcBit7(UNIT * pUnit) {
       return 0;
     }
 
-    return pMonStatsTxt2->aFlagBytes[0] & Fog::BitBuffer::gadwBitMasks[7];
+    return pMonStatsTxt2->aFlagBytes[0] & Fog::BitBuffer::gdwBitMasks[7];
 }
 
 // Retrieves the animation flags and valid-flags for a monster's upgrade tier by looking up its class id in the MonStats upgrade table. Writes the flags from gdwMonStatAnimFlagsTable into pdwAnimFlags and pdwValidFlags. Halts with a fatal error if the unit is not a monster or the upgrade index is out of range.
@@ -802,7 +802,7 @@ void __stdcall GetSpawnParameters(UNIT * pUnit, int * pnMonId, uint32_t * pnPosX
 
       case MonsterUnitMinionSpawner:
         DATATBLS::MonsterTbls::GetUpgradeDataByMonStatsId(Units::GetClassIdInline(pUnit), nullptr, &nChainId);
-        *pnMonId = GetMonsterClassByDifficulty(ValidateClassIdInline(MonsterUnitMinionexp), nChainId);
+        *pnMonId = GetMonsterClassByDifficulty(ValidateClassIdInline(MONSTERCLASS_MINION), nChainId);
         *pnPosX = Units::UnitGetGameX(pUnit);
         *pnPosY = Units::UnitGetGameY(pUnit) + 3;
         *pdwSpawnMode = MMODE_NEUTRAL;

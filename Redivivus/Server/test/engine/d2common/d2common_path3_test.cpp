@@ -215,8 +215,8 @@ struct Monster {
         }
     }
     D2DynamicPathStrc * Path() const { return pUnit->pPath.pDynamicPath; }
-    int X() const { return Path()->Coords.tSubtile.nPosX; }
-    int Y() const { return Path()->Coords.tSubtile.nPosY; }
+    int X() const { return Path()->tGameCoord.tSubtile.nPosX; }
+    int Y() const { return Path()->tGameCoord.tSubtile.nPosY; }
 };
 
 // Is (nX, nY) blocked for pUnit's path, its own collision taken out first?

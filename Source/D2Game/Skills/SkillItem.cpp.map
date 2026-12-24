@@ -34,11 +34,11 @@
       "dh": "f3defa41",
       "paramStorage": [
         [
-          "pSeed",
+          "pRand",
           "Stack[0x4]:4"
         ],
         [
-          "pMonData",
+          "pMonsterNode",
           "Stack[0x8]:4"
         ],
         [
@@ -175,7 +175,7 @@
         "ItemSpellInitUseStackable",
         "EditItemDataItemFlag",
         "GetSpellIcon",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendSetSpellIcon"
       ],
       "usedTypes": [
@@ -265,7 +265,7 @@
         "GetCarriedItem",
         "ITEMSDataTestFlagsDebug",
         "EditItemDataItemFlag",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendSetSpellIcon"
       ],
       "usedTypes": [
@@ -361,7 +361,7 @@
         "SetUnitIdInTimerArg",
         "FindPortalOwnerUnit",
         "OnPlayerDeath",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendCmdByteInt"
       ],
       "usedTypes": [
@@ -854,7 +854,7 @@
         "GetInteractedNpc",
         "ClearInteractInfo",
         "RebuildBookScrollSkillQuantities",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendTradeRequest",
         "SetInteractInfo"
       ],
@@ -1028,7 +1028,7 @@
         "ItemsGetLine",
         "ITEMSDataTestFlagsDebug",
         "sClearCursorFlagAndNotifyClient",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendCmdByteInt",
         "EditItemDataItemFlag"
       ],

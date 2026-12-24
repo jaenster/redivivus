@@ -174,7 +174,7 @@ void __stdcall GetGridDimensions(int32_t neInventoryPage, int32_t nScreenMode, D
 
 // 1.14d mac: 00142477
 void __stdcall GetBodyDimensions(int32_t neInventoryPage, int32_t nScreenMode, D2InventoryEntryStrc * pOutput, eInventoryBodyLoc eBodyLoc) {
-    D2InventoryEntryStrc* pBodyEntry;
+    D2InventoryEntryStrc* pBodyStats;
     uint8_t byHeight;
     uint16_t wPadCopy;
     uint32_t nTxtIndex = nScreenMode * 0x10 + neInventoryPage;
@@ -192,13 +192,13 @@ void __stdcall GetBodyDimensions(int32_t neInventoryPage, int32_t nScreenMode, D
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa3);
       exit(-1);
     }
-    pBodyEntry = &pRow->pBody.rArm + eBodyLoc;
-    if (!pBodyEntry) {
+    pBodyStats = &pRow->pBody.rArm + eBodyLoc;
+    if (!pBodyStats) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa5);
       exit(-1);
     }
 
-    *pOutput = *pBodyEntry;
+    *pOutput = *pBodyStats;
 }
 
 static void * keep_0065c140 = (0 ? (InventoryGetLine(*(uint32_t *)0), (void *)0) : (void *)0);

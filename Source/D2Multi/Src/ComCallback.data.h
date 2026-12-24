@@ -17,5 +17,5 @@
 struct D2ChannelUserStrc;
 
 extern char gszCurrentChannelName[256];
-extern D2ChannelUserStrc * gpCurrentChatRoomContext;
+extern D2ChannelUserStrc * gptSelectedUnit;
 extern uint32_t gdwLastChatSendTick;

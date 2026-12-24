@@ -40,7 +40,7 @@
       "namespace": "D2Game::PLAYER::PlayerPets",
       "calledFunctions": [
         "SendSummonLog",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendUpdatePet"
       ],
       "usedTypes": [
@@ -161,7 +161,7 @@
         "GetOwnerUnit",
         "ExecuteLifecycleTransition",
         "GetReviveCost",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendMercReviveCost",
         "FreeServerMemory"
       ],
@@ -365,7 +365,7 @@
       "namespace": "D2Game::PLAYER::PlayerPets",
       "calledFunctions": [
         "SendPetUpdateCallback",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendUpdatePet",
         "SendUpdatePetParams"
       ],
@@ -725,7 +725,7 @@
           "EDX:4"
         ],
         [
-          "pfnCallback",
+          "pfnCallBack",
           "Stack[0x4]:4"
         ],
         [
@@ -856,7 +856,7 @@
       "calledFunctions": [
         "PetsHasMercenary",
         "GetPlayerData",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "FindUnitFromTable"
       ],
       "usedTypes": [
@@ -946,7 +946,7 @@
         "GetOwnersPetType",
         "RemovePetByGuidAndNotify",
         "GetReviveCost",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendMercReviveCost",
         "IterateAllUnits"
       ],
@@ -1167,7 +1167,7 @@
         "SendAllyInfo",
         "GetPlayerData",
         "sPetsRemoveDeadPets",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "FindUnitFromTable",
         "SendAllyPartyInfo0x90PartyAutoMapInfo"
       ],

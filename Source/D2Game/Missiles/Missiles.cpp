@@ -86,7 +86,7 @@ static void __stdcall sCalcPierce(::UNIT * pUnit, ::UNIT * pUnit2) {
     }
 
     D2MissilesTxt* pMissileTxt = D2Common::DATATBLS::MissileTbls::GetMissleById(UnitGetClass(pUnit));
-    if (!(pMissileTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2])) {
+    if (!(pMissileTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gdwBitMasks[2])) {
       return;
     }
 
@@ -172,7 +172,7 @@ static void __stdcall sCalcPierce(::UNIT * pUnit, ::UNIT * pUnit2) {
       nVelocity = (pMissileTxt->Vel + pArgs->nSkillLevel * pMissileTxt->VelLev / 8) << 8;
     }
 
-    if (pMissileTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[3] && D2Common::DATATBLS::ItemStats::StatsGetState(pArgs->pOwner, UNIT_STATE_SLOWMISSILES)) {
+    if (pMissileTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gdwBitMasks[3] && D2Common::DATATBLS::ItemStats::StatsGetState(pArgs->pOwner, UNIT_STATE_SLOWMISSILES)) {
       D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pArgs->pOwner, UNIT_STATE_SLOWMISSILES);
       if (pStatList) {
         nVelocity = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, STATS_SKILL_HANDOFATHENA, 0) * nVelocity / 100;
@@ -272,8 +272,8 @@ static void __stdcall sCalcPierce(::UNIT * pUnit, ::UNIT * pUnit2) {
       D2Common::PATH::DynamicPath::ChangeCollisionType(pDynamicPath, 0);
     }
 
-    D2Common::PATH::DynamicPath::SetMoveTestCollisionMask(pDynamicPath, gaMissileSrvDoFuncTable[pMissileTxt->CollideType].nFlags);
-    if (pMissileTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[4]) {
+    D2Common::PATH::DynamicPath::SetMoveTestCollisionMask(pDynamicPath, gptMissileModeChart[pMissileTxt->CollideType].nFlags);
+    if (pMissileTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gdwBitMasks[4]) {
       pUnit->eUnitFlags |= UNITFLAG_CANBEATTACKED;
     }
 
@@ -301,8 +301,8 @@ static void __stdcall sCalcPierce(::UNIT * pUnit, ::UNIT * pUnit2) {
     }
 
     D2Common::Stats::StatsEx::AllocStatListEx(pUnit, 0, nullptr, nullptr);
-    if (pArgs->fpFunction) {
-      pArgs->fpFunction(pUnit, pArgs->nFunctionParam);
+    if (pArgs->pfnModify) {
+      pArgs->pfnModify(pUnit, pArgs->nFunctionParam);
     }
 
     D2Common::Units::Missile::SetSkill(pUnit, pArgs->eSkillNo);
@@ -340,7 +340,7 @@ void __fastcall SendMissilePacket(SCLIENT * pClient, ::SGAMEDATA * pGame, ::UNIT
 
     int nMissileClassId = UnitGetClass(pUnit);
     D2MissilesTxt* pMissilesTxt;
-    if (!((pMissilesTxt = nMissileClassId >= 0 && nMissileClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + nMissileClassId : nullptr) && pMissilesTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[5])) {
+    if (!((pMissilesTxt = nMissileClassId >= 0 && nMissileClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + nMissileClassId : nullptr) && pMissilesTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gdwBitMasks[5])) {
       return;
     }
 

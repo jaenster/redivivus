@@ -353,7 +353,7 @@ BOOL __fastcall PlayerCheckCompletionSendState(::SGAMEDATA * pGame, ::UNIT * pUn
     BOOL bJustCompleted = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_TerrorsEnd, QUESTSTATE_JustCompleted);
     if (bJustCompleted) {
       SCLIENT* pClient;
-      pClient = UNIT::SUnit::UnitGetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a4q2.cpp", 0x1a4);
+      pClient = UNIT::SUnit::UnitGetClientDebug(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a4q2.cpp", 0x1a4);
       D2SCmdQuestAlertStrc aQuestStatePacket;
       memset(&aQuestStatePacket, 0, sizeof(aQuestStatePacket));
       aQuestStatePacket.nPacketId = ']';
@@ -370,7 +370,7 @@ BOOL __fastcall PlayerCheckCompletionSendState(::SGAMEDATA * pGame, ::UNIT * pUn
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a4q2.cpp
 static void __fastcall InitPandemoniumAndSendState(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     GAME::Level::InitLevel(pGame, pUnit, LEVEL_ThePandemoniumFortress, 0);
-    SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a4q2.cpp", 0x1b8);
+    SCLIENT* pClient = UNIT::SUnit::UnitGetClientDebug(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a4q2.cpp", 0x1b8);
     D2SCmdQuestAlertStrc aQuestStatePacket;
     memset(&aQuestStatePacket, 0, sizeof(aQuestStatePacket));
     aQuestStatePacket.nPacketId = ']';
@@ -394,7 +394,7 @@ BOOL __fastcall PlayerEnterGame(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg
     BOOL bJustCompleted = D2Common::QuestRecord::GetQuestState(GetQuestBitBuffer(pGame, pUnit), QUEST_TerrorsEnd, QUESTSTATE_JustCompleted);
     if (bJustCompleted) {
       GAME::Level::InitLevel(pGame, pUnit, LEVEL_ThePandemoniumFortress, 0);
-      pClient = UNIT::SUnit::UnitGetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a4q2.cpp", 0x1b8);
+      pClient = UNIT::SUnit::UnitGetClientDebug(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a4q2.cpp", 0x1b8);
       D2SCmdQuestAlertStrc sPacket5D;
       memset(&sPacket5D, 0, sizeof(sPacket5D));
       sPacket5D.nPacketId = ']';
@@ -404,7 +404,7 @@ BOOL __fastcall PlayerEnterGame(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg
     } else {
       sPacket50.nPacketId = 'P';
       sPacket50.nMessageType = 0x17;
-      pClient = UNIT::SUnit::UnitGetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a4q2.cpp", 0x1da);
+      pClient = UNIT::SUnit::UnitGetClientDebug(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a4q2.cpp", 0x1da);
       GAME::SCmd::SendQuestSpecial(pClient, &sPacket50);
     }
 
@@ -508,7 +508,7 @@ static void __stdcall SetTerrorsEndCompleted(::SGAMEDATA * pGame, ::UNIT * pUnit
       /* SetQuestState(TerrorsEnd, Step0x07) — classic-only: Tyrael-dialog-seen
                          marker */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TerrorsEnd, QUESTSTATE_Step0x07);
       nDifficulty = (uint32_t)pGame->bDifficultyLevel;
-      GAME::Clients::SetClientStatus(UNIT::SUnit::UnitGetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a4q2.cpp", 0x250), 4, nDifficulty);
+      GAME::Clients::SetClientStatus(UNIT::SUnit::UnitGetClientDebug(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a4q2.cpp", 0x250), 4, nDifficulty);
     }
 
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TerrorsEnd);
@@ -1174,7 +1174,7 @@ BOOL __fastcall OperateFuncPandemoniumFortressGate(D2ObjectOperateFnArg * pOpera
       /* SetQuestState(QUEST_AbleGoToAct5=0x1c, Completed=0): permanently grant travel
                          to Act5/Harrogath */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_AbleGoToAct5, QUESTSTATE_Completed);
       /* SetQuestState(QUEST_AbleGoToAct5=0x1c, JustCompleted=0xd): mark newly-granted self game (drives the 0x5D/0x61 client packets below) */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_AbleGoToAct5, QUESTSTATE_JustCompleted);
-      pPlayerClient = UNIT::SUnit::UnitGetClient(pOperation->hPlayer, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a4q2.cpp", 0x55a);
+      pPlayerClient = UNIT::SUnit::UnitGetClientDebug(pOperation->hPlayer, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a4q2.cpp", 0x55a);
       pPlayerData = D2Common::Units::UnitGetPlayerInfo(pOperation->hPlayer);
       if (pPlayerClient) {
         nTradeTick = PLAYER::Player::GetPlayerTradeTickOrBusy(pOperation->hPlayer);

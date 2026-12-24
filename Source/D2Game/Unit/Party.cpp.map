@@ -602,7 +602,7 @@
       "namespace": "D2Game::UNIT::Party",
       "calledFunctions": [
         "BroadcastAutomapAllyPartyInfo",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "GetPartyId",
         "sFindPartyControlSub",
         "FindUnitFromTable",

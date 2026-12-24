@@ -112,7 +112,7 @@
         "IsStackable",
         "ITEMSGetMaxStack",
         "SetUnitStat",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendUpdateItemStats",
         "RechargeItem",
         "ITEMSDataTestFlagsDebug",
@@ -745,7 +745,7 @@
         "GetRightSkill",
         "SelectSkill",
         "SetQuantity",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendUpdateItemSkill"
       ],
       "usedTypes": [
@@ -962,7 +962,7 @@
         "MercHireAndReplaceMerc",
         "GetMonsterAI",
         "CountMonstersByAi",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendMercForHireList",
         "SendNpcTransaction",
         "ResetNpcHireListIfEmpty"
@@ -1080,7 +1080,7 @@
       "calledFunctions": [
         "CreateMerc",
         "GetMercAct",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "GetAct",
         "GetHirelingDataTable",
         "GetHirelingText",
@@ -1269,7 +1269,7 @@
         "GetPlayerData",
         "CalcTransactionCostThunk",
         "INVENTORYGetHandItem",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendNpcTransaction",
         "CheckNpcCanSellItem",
         "ITEMSIsA",
@@ -1364,7 +1364,7 @@
         "FindUnitFromTable",
         "BuyItem",
         "StatsGetCurrentStat",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendNpcTransaction"
       ],
       "usedTypes": [
@@ -1428,7 +1428,7 @@
         "FindUnitFromTable",
         "ProcessMercHire",
         "StatsGetCurrentStat",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendNpcTransaction"
       ],
       "usedTypes": [
@@ -1481,7 +1481,7 @@
         "CalcRepairAllCost",
         "CheckIfPlayerCanAffordCost",
         "GetQuestBitBuffer",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendNpcTransaction",
         "AlreadyHoldingItem",
         "StatsGetCurrentMaxDurability",
@@ -1560,7 +1560,7 @@
         "ItemGetItemDataD2InventoryGridType",
         "GetCarriedItem",
         "GetContainingInventoryPage",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendNpcTransaction",
         "ITEMSDataTestFlagsDebug",
         "IdentifyItem"
@@ -2028,7 +2028,7 @@
         "GetMaxStaminaFromUnit",
         "CheckIfPlayerCanAffordCost",
         "HealByPlayerByNPC",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendNpcTransaction"
       ],
       "usedTypes": [
@@ -2189,7 +2189,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendQuestSpecial",
         "SpawnMonsterAtUnit",
         "MercHireAndReplaceMerc",
@@ -2343,7 +2343,7 @@
         "FindUnitFromTable",
         "StatsGetCurrentStat",
         "AlreadyHoldingItem",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendNpcTransaction",
         "CheckItemDataD2ItemFlagMonster",
         "GetQuestBitBuffer",
@@ -2508,7 +2508,7 @@
         "StatsGetCurrentMaxHP",
         "SetUnitStat",
         "ResurrectHireling",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendMercReviveCost",
         "SendNpcTransaction"
       ],
@@ -2553,7 +2553,7 @@
         "NpcStateMoveState1To2",
         "HandleTradeAction",
         "GetMonsterAI",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendMercForHireList",
         "sUnitHasItemInInventory",
         "GetQuestBitBuffer",

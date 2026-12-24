@@ -256,7 +256,7 @@ DC6 * __fastcall GetRosterIcon(::UNIT * pUnit, int32_t nSkillId, int32_t * pRost
     }
 
     if (pFlagOut) {
-      *pFlagOut = pPetType->aFlagBytes[0] & Fog::BitBuffer::gadwBitMasks[5];
+      *pFlagOut = pPetType->aFlagBytes[0] & Fog::BitBuffer::gdwBitMasks[5];
     }
 
     int32_t nRosterGUID = GAME::RosterPets::GetRosterPetGUID(pUnit, nSkillId, 0);

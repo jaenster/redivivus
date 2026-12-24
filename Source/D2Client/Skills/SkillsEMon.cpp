@@ -346,7 +346,7 @@ static int __stdcall sCltSetReviveGfx(eMissilesId eMissileId, eD2Skills eSkill, 
     sSkillArg.nFlags = 3;
     sSkillArg.pOwner = pUnit;
     sSkillArg.nMissileTxtNo = eMissileId;
-    sSkillArg.fpFunction = SkillsMon::SetMissilePathLinear;
+    sSkillArg.pfnModify = SkillsMon::SetMissilePathLinear;
     BOOL bGotCoords = Skills::GetCooordinates(pUnit, &sSkillArg.nX, &sSkillArg.nY);
     if (!bGotCoords) {
       return 0;

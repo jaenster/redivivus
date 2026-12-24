@@ -196,7 +196,7 @@ int32_t __fastcall MissileSrvDoFuncDataMissileFlagCheck(::UNIT * pUnit, D2Missil
       int nClassId;
       nClassId = UnitGetClass(pUnit);
       D2MissilesTxt* pMissilesTxt;
-      if ((pMissilesTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + nClassId : nullptr) && pMissilesTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[4]) {
+      if ((pMissilesTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + nClassId : nullptr) && pMissilesTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gdwBitMasks[4]) {
         return 1;
       }
     }

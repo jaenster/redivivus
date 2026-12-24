@@ -207,7 +207,7 @@
       "namespace": "D2Game::Quests::QUESTS::A3Q2",
       "calledFunctions": [
         "SendQuestStatePacket",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendQuestState"
       ],
       "usedTypes": [

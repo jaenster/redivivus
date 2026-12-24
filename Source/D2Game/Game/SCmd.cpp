@@ -934,7 +934,7 @@ void __fastcall SendSetSkillLevel(SCLIENT * pClient, ::UNIT * pUnit, uint16_t eS
         return;
       }
 
-      pClient = UNIT::SUnit::UnitGetClient(pOwnerUnit, ".\\GAME\\SCmd.cpp", 0x512);
+      pClient = UNIT::SUnit::UnitGetClientDebug(pOwnerUnit, ".\\GAME\\SCmd.cpp", 0x512);
       if (!pClient) {
         return;
       }
@@ -1426,7 +1426,7 @@ void __fastcall SendItemUnitEx(SCLIENT * pClient, ::UNIT * pUnit, ::UNIT * pItem
 // @sourcefile .\GAME\SCmd.cpp
 // 1.14d mac: 001b2b0c
 void __fastcall SendRemoveItemFromContainer(SCLIENT * pClient, ::UNIT * pUnit, ::UNIT * pItem, eD2ItemFlag eItemFlag) {
-    SCLIENT* pItemClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\GAME\\SCmd.cpp", 0x802);
+    SCLIENT* pItemClient = UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\GAME\\SCmd.cpp", 0x802);
     if (pItemClient != pClient) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x802);
       exit(-1);
@@ -1919,7 +1919,7 @@ void __fastcall SendSynchDeadBody(SCLIENT * pClient, ::UNIT * pOwnerUnit, ::UNIT
 // @sourcefile .\GAME\SCmd.cpp
 // 1.14d mac: 001b101f
 void __fastcall SendUpdateRoster(::UNIT * pUnit, ::UNIT * pTargetUnit) {
-    SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\GAME\\SCmd.cpp", 0xafa);
+    SCLIENT* pClient = UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\GAME\\SCmd.cpp", 0xafa);
     D2SCmdUpdateRosterStrc aPacket;
     memset(&aPacket, 0, sizeof(aPacket));
     aPacket.nPacketId = 'u';
@@ -2023,7 +2023,7 @@ void __fastcall SendPlayerRelationship(SCLIENT * pClient, uint32_t dwTargetArg, 
 // @sourcefile .\GAME\SCmd.cpp
 // 1.14d mac: 001b3beb
 void __fastcall SendPlayerFlagsArgument(::SGAMEDATA * pGame, ::UNIT * pUnit, D2SCmdPlayerFlagsStrc * pPacket) {
-    sQueuePacketForClient(UNIT::SUnit::UnitGetClient(pUnit, ".\\GAME\\SCmd.cpp", 0xbae), &pPacket->nPacketId, 0xb);
+    sQueuePacketForClient(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\GAME\\SCmd.cpp", 0xbae), &pPacket->nPacketId, 0xb);
 }
 
 // 1.14d mac: 001b3ba6
@@ -2046,13 +2046,13 @@ void __fastcall SendPlayerFlags(::UNIT * pUnit, uint32_t nUnitGUID, uint32_t nOt
     D2SCmdPlayerFlagsStrc* pBytes = &packet;
     packet.wRelationFlags = wRelationFlags;
     packet.nPacketId = 0x8c;
-    sQueuePacketForClient(UNIT::SUnit::UnitGetClient(pUnit, ".\\GAME\\SCmd.cpp", 0xbd0), &pBytes->nPacketId, nSize);
+    sQueuePacketForClient(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\GAME\\SCmd.cpp", 0xbd0), &pBytes->nPacketId, nSize);
 }
 
 // @sourcefile .\GAME\SCmd.cpp
 // 1.14d mac: 001b3cd4
 void __fastcall SendPlayerPartyArgument(::SGAMEDATA * pGame, ::UNIT * pUnit, uint8_t * pPacketBuf) {
-    sQueuePacketForClient(UNIT::SUnit::UnitGetClient(pUnit, ".\\GAME\\SCmd.cpp", 0xbd8), pPacketBuf, 7);
+    sQueuePacketForClient(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\GAME\\SCmd.cpp", 0xbd8), pPacketBuf, 7);
 }
 
 // 1.14d mac: 001b3c81
@@ -2087,13 +2087,13 @@ void __fastcall SendPlayerParty(::UNIT * pUnit, ::UNIT * pUnit2) {
     aPacket.nPartyId = UNIT::SUnit::GetPartyId(pUnit2);
     size_t nSize = 7;
     D2SCmdPlayerPartyStrc* pBytes = &aPacket;
-    sQueuePacketForClient(UNIT::SUnit::UnitGetClient(pUnit, ".\\GAME\\SCmd.cpp", 0xbf6), &pBytes->nPacketId, nSize);
+    sQueuePacketForClient(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\GAME\\SCmd.cpp", 0xbf6), &pBytes->nPacketId, nSize);
 }
 
 // @sourcefile .\GAME\SCmd.cpp
 // 1.14d mac: 001b3dbb
 void __fastcall SendLinkDeadBodyArgument(::SGAMEDATA * pGame, ::UNIT * pUnit, uint8_t * pPacketBuf) {
-    sQueuePacketForClient(UNIT::SUnit::UnitGetClient(pUnit, ".\\GAME\\SCmd.cpp", 0xbff), pPacketBuf, 10);
+    sQueuePacketForClient(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\GAME\\SCmd.cpp", 0xbff), pPacketBuf, 10);
 }
 
 // 1.14d mac: 001b3d78
@@ -2406,7 +2406,7 @@ void __fastcall SendAddMonster(SCLIENT * pClient, ::UNIT * pUnit) {
           int nValue = aStats[i].nStatValue;
           // codegen-chosen: the record looked up from the buffer's stat id again, through a forced-inline getter
           D2ItemStatCostTxt* pItemStatCostTxt = AddMonster_GetItemStatCostTxt(aStats[i].uKey.sKey.wStatIndex);
-          if (pItemStatCostTxt && pItemStatCostTxt->aItemStatFlags[0] & Fog::BitBuffer::gadwBitMasks[0] && pItemStatCostTxt->bSendBits > 0) {
+          if (pItemStatCostTxt && pItemStatCostTxt->aItemStatFlags[0] & Fog::BitBuffer::gdwBitMasks[0] && pItemStatCostTxt->bSendBits > 0) {
             if (!bStatsSent) {
               bStatsSent = TRUE;
               Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, 1, 1);
@@ -2599,7 +2599,7 @@ void __fastcall SendItemAddToGround(SCLIENT * pClient, ::UNIT * pUnit, eD2ItemFl
 // @sourcefile .\GAME\SCmd.cpp
 // 1.14d mac: 001b28ec
 void __fastcall SendItemPickedFromGround(SCLIENT * pClient, ::UNIT * pUnit, ::UNIT * pItem, eD2ItemFlag eItemFlags) {
-    SCLIENT* pPickerUnit = UNIT::SUnit::UnitGetClient(pUnit, ".\\GAME\\SCmd.cpp", 0x7d2);
+    SCLIENT* pPickerUnit = UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\GAME\\SCmd.cpp", 0x7d2);
     if (pPickerUnit != pClient) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7d2);
       exit(-1);
@@ -2613,7 +2613,7 @@ void __fastcall SendItemPickedFromGround(SCLIENT * pClient, ::UNIT * pUnit, ::UN
 // @sourcefile .\GAME\SCmd.cpp
 // 1.14d mac: 001b298c
 void __fastcall SendItemDroppedToGround(SCLIENT * pClient, ::UNIT * pUnit, ::UNIT * pItem, eD2ItemFlag eItemFlags) {
-    SCLIENT* pDropperUnit = UNIT::SUnit::UnitGetClient(pUnit, ".\\GAME\\SCmd.cpp", 0x7dd);
+    SCLIENT* pDropperUnit = UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\GAME\\SCmd.cpp", 0x7dd);
     if (pDropperUnit != pClient) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7dd);
       exit(-1);
@@ -2625,7 +2625,7 @@ void __fastcall SendItemDroppedToGround(SCLIENT * pClient, ::UNIT * pUnit, ::UNI
 // @sourcefile .\GAME\SCmd.cpp
 // 1.14d mac: 001b2a0c
 void __fastcall SendItemOnGround(SCLIENT * pClient, ::UNIT * pUnit, ::UNIT * pItem, eD2ItemFlag eItemFlags) {
-    SCLIENT* pOwnerUnit = UNIT::SUnit::UnitGetClient(pUnit, ".\\GAME\\SCmd.cpp", 0x7e6);
+    SCLIENT* pOwnerUnit = UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\GAME\\SCmd.cpp", 0x7e6);
     if (pOwnerUnit != pClient) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7e6);
       exit(-1);
@@ -2637,7 +2637,7 @@ void __fastcall SendItemOnGround(SCLIENT * pClient, ::UNIT * pUnit, ::UNIT * pIt
 // @sourcefile .\GAME\SCmd.cpp
 // 1.14d mac: 001b2a8c
 void __fastcall SendItemPutInContainer(SCLIENT * pClient, ::UNIT * pUnit, ::UNIT * pItem, eD2ItemFlag eItemFlags) {
-    SCLIENT* pContainerUnit = UNIT::SUnit::UnitGetClient(pUnit, ".\\GAME\\SCmd.cpp", 0x7ef);
+    SCLIENT* pContainerUnit = UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\GAME\\SCmd.cpp", 0x7ef);
     if (pContainerUnit != pClient) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7ef);
       exit(-1);
@@ -2649,7 +2649,7 @@ void __fastcall SendItemPutInContainer(SCLIENT * pClient, ::UNIT * pUnit, ::UNIT
 // @sourcefile .\GAME\SCmd.cpp
 // 1.14d mac: 001b2cea
 void __fastcall SendItemAddQuantity(SCLIENT * pClient, ::UNIT * pUnit, ::UNIT * pItem, eD2ItemFlag eItemFlags) {
-    SCLIENT* pStackUnit = UNIT::SUnit::UnitGetClient(pUnit, ".\\GAME\\SCmd.cpp", 0x849);
+    SCLIENT* pStackUnit = UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\GAME\\SCmd.cpp", 0x849);
     if (pStackUnit != pClient) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x849);
       exit(-1);
@@ -2661,7 +2661,7 @@ void __fastcall SendItemAddQuantity(SCLIENT * pClient, ::UNIT * pUnit, ::UNIT * 
 // @sourcefile .\GAME\SCmd.cpp
 // 1.14d mac: 001b2d6a
 void __fastcall SendItemSwapInContainer(SCLIENT * pClient, ::UNIT * pUnit, ::UNIT * pItem, eD2ItemFlag eItemFlags) {
-    SCLIENT* pSwappedUnit = UNIT::SUnit::UnitGetClient(pUnit, ".\\GAME\\SCmd.cpp", 0x853);
+    SCLIENT* pSwappedUnit = UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\GAME\\SCmd.cpp", 0x853);
     if (pSwappedUnit != pClient) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x853);
       exit(-1);
@@ -2673,7 +2673,7 @@ void __fastcall SendItemSwapInContainer(SCLIENT * pClient, ::UNIT * pUnit, ::UNI
 // @sourcefile .\GAME\SCmd.cpp
 // 1.14d mac: 001b2dea
 void __fastcall SendItemPutInBelt(SCLIENT * pClient, ::UNIT * pUnit, ::UNIT * pItem, eD2ItemFlag eItemFlags) {
-    SCLIENT* pBeltUnit = UNIT::SUnit::UnitGetClient(pUnit, ".\\GAME\\SCmd.cpp", 0x85c);
+    SCLIENT* pBeltUnit = UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\GAME\\SCmd.cpp", 0x85c);
     if (pBeltUnit != pClient) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x85c);
       exit(-1);

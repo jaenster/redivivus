@@ -547,7 +547,7 @@ int32_t __fastcall CltHitFuncCatapultChargedBall(::UNIT * pUnit, ::UNIT * pTarge
     sSkillArg.nMissileTxtNo = (eMissilesId)pMissileTxt->HitSubMissile1;
     sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
     sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
-    sSkillArg.fpFunction = SetPathFromTotalFramesForCatapultChargedBall;
+    sSkillArg.pfnModify = SetPathFromTotalFramesForCatapultChargedBall;
     int32_t nCount = (D2Common::Units::Missile::GetLevel(pUnit) - 1) * pMissileTxt->cHitPar2 + pMissileTxt->cHitPar1;
     if (nCount <= 0) {
       eD2Skills eSkill = D2Common::Units::Missile::GetSkillId(pUnit);
@@ -585,7 +585,7 @@ int32_t __fastcall CltHitFuncLightTrailJavelin(::UNIT * pUnit, ::UNIT * pTarget)
     sSkillArg.nMissileTxtNo = (eMissilesId)pMissileTxt->CltHitSubMissile1;
     sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
     if (pMissileTxt->cHitPar2) {
-      sSkillArg.fpFunction = SKILLS::SkillsMon::SetMissilePathLinear;
+      sSkillArg.pfnModify = SKILLS::SkillsMon::SetMissilePathLinear;
     }
 
     SKILLS::Skills::CreateMissileSpiralGrid(pMissileTxt->cHitPar1, &sSkillArg);
@@ -687,7 +687,7 @@ int32_t __fastcall SrvDoFuncData07(::UNIT * pUnit, D2MissileCltCollideCtxStrc * 
       int nClassId;
       nClassId = UnitGetClass(pUnit);
       D2MissilesTxt* pMissilesTxt;
-      if ((pMissilesTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + nClassId : nullptr) && pMissilesTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[4]) {
+      if ((pMissilesTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + nClassId : nullptr) && pMissilesTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gdwBitMasks[4]) {
         return 1;
       }
     }
@@ -714,7 +714,7 @@ void __fastcall InitMissileUnit(::UNIT * pUnit, ROOM * pRoom, int32_t nX, int32_
     }
 
     D2Common::PATH::DynamicPath::SetMoveTestCollisionMask(pDynamicPath, MISSILECLTCOLLIDEFUNCS[pMissileTxt->CollideType].nFlags);
-    if (pMissileTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[4]) {
+    if (pMissileTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gdwBitMasks[4]) {
       pUnit->eUnitFlags |= UNITFLAG_CANBEATTACKED;
     } else {
       pUnit->eUnitFlags &= ~UNITFLAG_CANBEATTACKED;
@@ -823,7 +823,7 @@ static int sCheckAndDecrementPierce(::UNIT * pUnit) {
     } else {
       pMissileTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + nMissileClassId;
     }
-    if (!(pMissileTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2])) {
+    if (!(pMissileTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gdwBitMasks[2])) {
       return nResult;
     }
 
@@ -907,7 +907,7 @@ static void __stdcall sCalcPierceCount(::UNIT * pUnit, ::UNIT * pUnit2) {
     } else {
       pMissileTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + nMissileClassId;
     }
-    if (!(pMissileTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2])) {
+    if (!(pMissileTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gdwBitMasks[2])) {
       return;
     }
 
@@ -1011,7 +1011,7 @@ static inline int32_t MISSILE_ApplyRatio(int32_t nValue, int32_t nMultiplier, in
     }
 
     int32_t nSlowPct = 100;
-    if (pSkillArg->pOwner && pMissileTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[3]
+    if (pSkillArg->pOwner && pMissileTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gdwBitMasks[3]
         && D2Common::DATATBLS::ItemStats::StatsGetState(pSkillArg->pOwner, UNIT_STATE_SLOWMISSILES)) {
       D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pSkillArg->pOwner, UNIT_STATE_SLOWMISSILES);
       if (pStatList) {
@@ -1154,8 +1154,8 @@ static inline int32_t MISSILE_ApplyRatio(int32_t nValue, int32_t nMultiplier, in
       CUnit::FreeLightMap(pMissile);
     }
 
-    if (pSkillArg->fpFunction) {
-      pSkillArg->fpFunction(pMissile, pSkillArg->nFunctionParam);
+    if (pSkillArg->pfnModify) {
+      pSkillArg->pfnModify(pMissile, pSkillArg->nFunctionParam);
     }
 
     if (pMissileTxt->TravelSound) {
@@ -4204,13 +4204,13 @@ static void __stdcall sCreateAtMonsterFacing(::UNIT * pUnit, eMissilesId nMissil
     } else {
       pMissileTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + nMissileId;
     }
-    if (pMissileTxt->Range != 0x19) {
+    if (pMissileTxt->Range != SHENK_CATAPULT_FRAMES) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1861);
       exit(-1);
     }
 
-    int nFacingScreenX = nUpgradeDX * -0x19;
-    int nFacingScreenY = nUpgradeDY * -0x19;
+    int nFacingScreenX = nUpgradeDX * -SHENK_CATAPULT_FRAMES;
+    int nFacingScreenY = nUpgradeDY * -SHENK_CATAPULT_FRAMES;
     uint32_t nOffsetScreenX = nUpgradeDX;
     uint32_t nScreenY = nUpgradeDY;
     D2Common::Drlg::Transform::CoordsMapToScreen(&nFacingScreenX, &nFacingScreenY);
@@ -4648,7 +4648,7 @@ void __fastcall ClientFrameUpdate(::UNIT * pUnit) {
 
       pRoom = D2Common::Collision::DungeonFindRoomGame(nullptr, nX, nPosY);
     }
-    if (!(pMissileTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2])) {
+    if (!(pMissileTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gdwBitMasks[2])) {
       bIsInTown = D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(pRoom);
       if (bIsInTown) {
         RemoveClientSide(pUnit);
@@ -4778,7 +4778,7 @@ void __fastcall ClientFrameUpdate(::UNIT * pUnit) {
         }
       }
 
-      if (pOwner && pTarget && (pMissileTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2]) && UnitGetType(pOwner) <= UNIT_MONSTER) {
+      if (pOwner && pTarget && (pMissileTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gdwBitMasks[2]) && UnitGetType(pOwner) <= UNIT_MONSTER) {
         if (D2Common::DATATBLS::ItemStats::StatsGetState(pOwner, UNIT_STATE_PIERCE) || D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pOwner, STATS_ITEM_PIERCE, 0)) {
           nPierceResult = sCheckAndDecrementPierce(pUnit);
         }
@@ -4981,7 +4981,7 @@ void __fastcall CltDoFuncBasicMissile(::UNIT * pUnit) {
         const int nPathPoints = D2Common::PATH::DynamicPath::GetInitCoords(pDynamicPath, &pPathPoints);
         ROOM* pRoom = D2Common::Units::UnitGetRoom(pUnit);
         for (int i = 0; i < nPathPoints; ++i) {
-          ::UNIT* pTarget = D2Common::Collision::CallCollisionFunc(pRoom, pPathPoints[i].nX, pPathPoints[i].nY, MISSILECLTCOLLIDEFUNCS[nMode].pFunction, &sCollideCtx, D2Common::Units::UnitCalculateSizeX(pUnit));
+          ::UNIT* pTarget = D2Common::Collision::CallCollisionFunc(pRoom, pPathPoints[i].nX, pPathPoints[i].nY, MISSILECLTCOLLIDEFUNCS[nMode].pfnUnitTest, &sCollideCtx, D2Common::Units::UnitCalculateSizeX(pUnit));
           if (pTarget && !CUnit::IsActive(pTarget)) {
             ClientHitExplode(pUnit, pTarget, 0);
             return;
@@ -5249,7 +5249,7 @@ void __fastcall CltDoFuncLightningTrail(::UNIT * pUnit) {
           sSkillArg.nSubLoopMult = pMissileTxt->CltParam1;
         }
 
-        sSkillArg.fpFunction = InitVisual;
+        sSkillArg.pfnModify = InitVisual;
         sSkillArg.nFunctionParam = (intptr_t)pUnit;
         Missile::CreateMissile(&sSkillArg);
       }
@@ -6035,7 +6035,7 @@ void __fastcall CltDoFuncBrDeathLightningBolt(::UNIT * pUnit) {
         sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
         sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
         sSkillArg.nMissileTxtNo = (eMissilesId)pMissileTxt->CltSubMissile1;
-        sSkillArg.fpFunction = InitVisual;
+        sSkillArg.pfnModify = InitVisual;
         sSkillArg.nFunctionParam = (intptr_t)pUnit;
         ::UNIT* pMissile = Missile::CreateMissile(&sSkillArg);
         if (pMissile) {

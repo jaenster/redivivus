@@ -333,7 +333,7 @@ int __fastcall ApplyAuraStateToTarget(D2SkillCallbackContextStrc * pContext, ::U
         continue;
       }
 
-      if (!(pItemStatCostTxt->aItemStatFlags[0] & Fog::BitBuffer::gadwBitMasks[4])) {
+      if (!(pItemStatCostTxt->aItemStatFlags[0] & Fog::BitBuffer::gdwBitMasks[4])) {
         if (D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, nStat, 0) != nValue) {
           D2Common::DATATBLS::ItemStats::D2StatesTogglegfx(pUnit, sAuraArg.eAuraState, 1);
         }

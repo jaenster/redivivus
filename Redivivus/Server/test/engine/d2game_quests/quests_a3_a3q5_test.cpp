@@ -592,7 +592,7 @@ TEST_CASE("quests: A3Q5 the orb and Mephisto door inits and the orb guardian's d
     UNIT * pGuard = D2Game::UNIT::SUnit::FindUnitFromTable(tPlayer.pGame, UNIT_MONSTER, pBlock->nCompellingOrbGUID);
     REQUIRE(pGuard != nullptr);
     CHECK(UnitGetClass(pGuard) == 0x16e);
-    CHECK((pGuard->eUnitFlags & UNITFLAG_NOTC) != 0);
+    CHECK((pGuard->eUnitFlags & UNIT_MASK_SPAWNNOITEM) != 0);
     const int32_t nGuid = pBlock->nCompellingOrbGUID;
     A3Q5::InitFuncCompellingOrb(&tInit);
     CHECK(pBlock->nCompellingOrbGUID == nGuid);
@@ -605,10 +605,10 @@ TEST_CASE("quests: A3Q5 the orb and Mephisto door inits and the orb guardian's d
     // The orb guardian's own death only re-flags it NOTC: no drops, no council count.
     pBlock->nCouncilKillsRemaining = 1;
     pQuest->bInThisGame = 1;
-    pGuard->eUnitFlags &= ~UNITFLAG_NOTC;
+    pGuard->eUnitFlags &= ~UNIT_MASK_SPAWNNOITEM;
     D2QuestArgStrc tKill = MakeArg(tPlayer.pGame, 8, tPlayer.pUnit, pGuard);
     A3Q5::MonsterKilledCallback(pQuest, &tKill);
-    CHECK((pGuard->eUnitFlags & UNITFLAG_NOTC) != 0);
+    CHECK((pGuard->eUnitFlags & UNIT_MASK_SPAWNNOITEM) != 0);
     CHECK(pBlock->nCouncilKillsRemaining == 1);
     CHECK_FALSE(pBlock->bFirstFlailDropped);
     FreeMonstersExcept(tPlayer.pGame, aMonsters);

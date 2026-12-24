@@ -1704,7 +1704,7 @@
         "D2GetSkillCalc",
         "CreateSummon",
         "InitSummon",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendAllyPartyInfo0x90PartyAutoMapInfo",
         "CreateUnitNode"
       ],
@@ -1765,7 +1765,7 @@
         "ChangeAnimMode",
         "EquipItemToBodyLoc",
         "InitSummon",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendAllyPartyInfo0x90PartyAutoMapInfo",
         "CreateUnitNode"
       ],

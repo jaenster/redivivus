@@ -570,16 +570,16 @@ TEST_CASE("d2common: an idle path stops at the centre of its tile") {
     UnitFixture unit(UNIT_MONSTER);
     unit.p->pPath.pDynamicPath = f.p;
     D2DynamicPathStrc * p = f.p;
-    p->Coords.tFixed.x = (40 << 16) | 0x1234;
-    p->Coords.tFixed.y = (41 << 16) | 0xfedc;
+    p->tGameCoord.tFixed.x = (40 << 16) | 0x1234;
+    p->tGameCoord.tFixed.y = (41 << 16) | 0xfedc;
     p->nPathLength = 4;
     p->nPathPointIndex = 2;
     p->dwFlags = 0x20 | 8;
     p->nVelocityX = 77;
     // No velocity: the path is reset and snapped to the centre (0x8000) of tile (40,41).
     CHECK(Path::GetMovingDynamicPath(unit.p) == nullptr);
-    CHECK(p->Coords.tFixed.x == ((40 << 16) | 0x8000));
-    CHECK(p->Coords.tFixed.y == ((41 << 16) | 0x8000));
+    CHECK(p->tGameCoord.tFixed.x == ((40 << 16) | 0x8000));
+    CHECK(p->tGameCoord.tFixed.y == ((41 << 16) | 0x8000));
     CHECK(p->nPathLength == 0);
     CHECK(p->nPathPointIndex == 0);
     CHECK((p->dwFlags & (0x20 | 8)) == 0);
@@ -591,8 +591,8 @@ TEST_CASE("d2common: an idle path stops at the centre of its tile") {
     p->dwVelocity = 0x800;
     CHECK(Path::GetMovingDynamicPath(unit.p) == p);
 
-    p->Coords.tFixed.x = (7 << 16) | 0x10;
-    p->Coords.tFixed.y = (9 << 16) | 0xfff0;
+    p->tGameCoord.tFixed.x = (7 << 16) | 0x10;
+    p->tGameCoord.tFixed.y = (9 << 16) | 0xfff0;
     Path::SnapPositionToTile(p);
     CHECK(DynPath::GetPrecisionX(p) == ((7 << 16) | 0x8000));
     CHECK(DynPath::GetPrecisionY(p) == ((9 << 16) | 0x8000));
@@ -609,8 +609,8 @@ TEST_CASE("d2common: advancing along path points aims at the next point") {
     PathFixture f;
     D2DynamicPathStrc * p = f.p;
     // At the centre of (10,10), heading for (13,20): the (3,10) row, direction 5.
-    p->Coords.tFixed.x = (10 << 16) + 0x8000;
-    p->Coords.tFixed.y = (10 << 16) + 0x8000;
+    p->tGameCoord.tFixed.x = (10 << 16) + 0x8000;
+    p->tGameCoord.tFixed.y = (10 << 16) + 0x8000;
     p->PathPoints[0] = D2PathPointStrc(10, 10);
     p->PathPoints[1] = D2PathPointStrc(13, 20);
     p->nPathLength = 2;
@@ -631,8 +631,8 @@ TEST_CASE("d2common: advancing along path points aims at the next point") {
     CHECK(p->nNewDirection == 37);
 
     // Standing on the last point ends the path.
-    p->Coords.tFixed.x = (13 << 16) + 0x8000;
-    p->Coords.tFixed.y = (20 << 16) + 0x8000;
+    p->tGameCoord.tFixed.x = (13 << 16) + 0x8000;
+    p->tGameCoord.tFixed.y = (20 << 16) + 0x8000;
     CHECK(Path::DrlgPathAdvanceAlongPathPoints(p, TRUE, FALSE) == 1);
     CHECK(p->nPathPointIndex == 2);
     CHECK(p->dwVelocity == 0);
@@ -641,12 +641,12 @@ TEST_CASE("d2common: advancing along path points aims at the next point") {
 
 TEST_CASE("d2common: clearing a roomless path position zeroes it") {
     PathFixture f;
-    f.p->Coords.tFixed.x = 0x123456;
+    f.p->tGameCoord.tFixed.x = 0x123456;
     f.p->ScreenPos.x = 77;
     f.p->nPathLength = 5;
     Path::DrlgPathClearPathPosition(f.p);
-    CHECK(f.p->Coords.tFixed.x == 0);
-    CHECK(f.p->Coords.tFixed.y == 0);
+    CHECK(f.p->tGameCoord.tFixed.x == 0);
+    CHECK(f.p->tGameCoord.tFixed.y == 0);
     CHECK(f.p->ScreenPos.x == 0);
     CHECK(f.p->nPathLength == 0);
     CHECK((f.p->dwFlags & 2) == 0);
@@ -659,8 +659,8 @@ TEST_CASE("d2common: a path in no room moves onto another unit's position") {
     UnitFixture b(UNIT_MONSTER);
     a.p->pPath.pDynamicPath = src.p;
     b.p->pPath.pDynamicPath = dst.p;
-    dst.p->Coords.tFixed.x = (100 << 16) + 0x8000;
-    dst.p->Coords.tFixed.y = (200 << 16) + 0x8000;
+    dst.p->tGameCoord.tFixed.x = (100 << 16) + 0x8000;
+    dst.p->tGameCoord.tFixed.y = (200 << 16) + 0x8000;
     Path::MoveUnitToUnitPosition(a.p, b.p);
     CHECK(DynPath::GetXPos(src.p) == 100);
     CHECK(DynPath::GetYPos(src.p) == 200);

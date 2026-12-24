@@ -413,14 +413,14 @@ void __stdcall DrawLocalCharsInSelectionScreen() {
         const int bHardcore = pCharSel->nCharacterFlags & 4;
         uint32_t dwCompFlags = 1;
         if (pCharSel->nCharacterFlags & 8) {
-          dwCompFlags |= Fog::BitBuffer::gadwBitMasks[4];
+          dwCompFlags |= Fog::BitBuffer::gdwBitMasks[4];
         } else {
-          dwCompFlags &= Fog::BitBuffer::gadwInvBitMasks[4];
+          dwCompFlags &= Fog::BitBuffer::gdwInvBitMasks[4];
         }
         if (bHardcore) {
-          dwCompFlags |= Fog::BitBuffer::gadwBitMasks[5];
+          dwCompFlags |= Fog::BitBuffer::gdwBitMasks[5];
         } else {
-          dwCompFlags &= Fog::BitBuffer::gadwInvBitMasks[5];
+          dwCompFlags &= Fog::BitBuffer::gdwInvBitMasks[5];
         }
 
         D2Win::Src::D2Comp::SetFlags(pCharSel->hUnit, dwCompFlags);
@@ -575,14 +575,14 @@ void __stdcall DrawLocalCharsInSelectionScreen0() {
           const int bHardcore = pCharEntry->nCharacterFlags & 4;
           uint32_t dwCompFlags = 1;
           if (pCharEntry->nCharacterFlags & 8) {
-            dwCompFlags |= Fog::BitBuffer::gadwBitMasks[4];
+            dwCompFlags |= Fog::BitBuffer::gdwBitMasks[4];
           } else {
-            dwCompFlags &= Fog::BitBuffer::gadwInvBitMasks[4];
+            dwCompFlags &= Fog::BitBuffer::gdwInvBitMasks[4];
           }
           if (bHardcore) {
-            dwCompFlags |= Fog::BitBuffer::gadwBitMasks[5];
+            dwCompFlags |= Fog::BitBuffer::gdwBitMasks[5];
           } else {
-            dwCompFlags &= Fog::BitBuffer::gadwInvBitMasks[5];
+            dwCompFlags &= Fog::BitBuffer::gdwInvBitMasks[5];
           }
           D2Win::Src::D2Comp::SetFlags(pCharEntry->hUnit, dwCompFlags);
           if (pCharEntry->nEntryType == 2) {
@@ -1020,19 +1020,19 @@ BOOL __stdcall UpdateSelectedCharDisplay() {
       D2Win::Src::D2Comp::SetScreenY(sgptSelected->hUnit, 0x172);
       uint32_t dwFlags = 5;
       if (sgptSelected->nCharacterFlags & 8) {
-        dwFlags |= Fog::BitBuffer::gadwBitMasks[4];
+        dwFlags |= Fog::BitBuffer::gdwBitMasks[4];
       } else {
-        dwFlags &= Fog::BitBuffer::gadwInvBitMasks[4];
+        dwFlags &= Fog::BitBuffer::gdwInvBitMasks[4];
       }
       if (sgptSelected->nCharacterFlags & 4) {
-        dwFlags |= Fog::BitBuffer::gadwBitMasks[5];
+        dwFlags |= Fog::BitBuffer::gdwBitMasks[5];
       } else {
-        dwFlags &= Fog::BitBuffer::gadwInvBitMasks[5];
+        dwFlags &= Fog::BitBuffer::gdwInvBitMasks[5];
       }
       if (sgptSelected->nCharacterFlags & 0x20) {
-        dwFlags |= Fog::BitBuffer::gadwBitMasks[0xc];
+        dwFlags |= Fog::BitBuffer::gdwBitMasks[0xc];
       } else {
-        dwFlags &= Fog::BitBuffer::gadwInvBitMasks[0xc];
+        dwFlags &= Fog::BitBuffer::gdwInvBitMasks[0xc];
       }
       D2Win::Src::D2Comp::SetFlags(sgptSelected->hUnit, dwFlags);
 
@@ -1515,7 +1515,7 @@ BOOL __stdcall InitRealmSelection() {
           gpControlCharSelList = (::D2WinTextBox*)MainMenus::FormsCreateAnyFormFromListExEx(0x6c);
           D2Win::Src::D2WinTextBox::SetText((::D2WinTextBox*)MainMenus::FormsCreateAnyFormFromListExEx(0x6a), D2Lang::StrTable::strtable::StrGetStringByIndex(0x2b32), 4, false, 0);
           if (!Storm::Source::SReg::SRegLoadString("Diablo II", "Preferred Realm", 0, PreferredClosedRealm, sizeof(PreferredClosedRealm)) || !sFindRealmByName(PreferredClosedRealm)) {
-            D2BNetGatewayAccessStr* pBNetGateway = (D2BNetGatewayAccessStr*)Launcher::gpBNetCallbacks->pfnBnetLoadAndReturn();
+            D2BNetGatewayAccessStr* pBNetGateway = (D2BNetGatewayAccessStr*)Launcher::gptComInt->pfnBnetLoadAndReturn();
             const int nGatewayIdx = pBNetGateway->nCurGatewayIdx;
             Storm::Source::SSTR::SStrCopy(PreferredClosedRealm, Bnclient::BNGatewayAccess::Realm(pBNetGateway, nGatewayIdx), 0x7fffffff);
             Storm::Source::SReg::SRegSaveString("Diablo II", "Preferred Realm", 0, PreferredClosedRealm);
@@ -1882,7 +1882,7 @@ static void sRequestRealmCharList(char * szRealmName) {
       pCacheEntry = pCacheEntry->pNext;
     } while (true);
 
-    BOOL bIsConnected = Launcher::gpBNetCallbacks->pfnIsSocketConnected();
+    BOOL bIsConnected = Launcher::gptComInt->pfnIsSocketConnected();
     if (!bIsConnected) {
       uint16_t* pwszErrorMsg;
       pwszErrorMsg = D2Lang::StrTable::strtable::StrGetStringByIndex(0x14e3);
@@ -2079,7 +2079,7 @@ void __stdcall UIMenuCharacterSelectAllGameTypes() {
       }
 
       if (bIsExpansion == 0) {
-        pGatewayAccess = (D2BNetGatewayAccessStr*)Launcher::gpBNetCallbacks->pfnBnetLoadAndReturn();
+        pGatewayAccess = (D2BNetGatewayAccessStr*)Launcher::gptComInt->pfnBnetLoadAndReturn();
         Storm::Source::SSTR::SStrCopy(PreferredClosedRealm, Bnclient::BNGatewayAccess::Realm(pGatewayAccess, pGatewayAccess->nCurGatewayIdx), 0x7fffffff);
         Storm::Source::SReg::SRegSaveString("Diablo II", "Preferred Realm", 0, PreferredClosedRealm);
         bIsExpansion = sFindRealmByName(PreferredClosedRealm);

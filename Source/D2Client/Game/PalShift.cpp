@@ -243,14 +243,14 @@ D2GamePalShiftRandTransformStrc * * __fastcall GetMonsterTransform(::UNIT * pUni
         return nullptr;
       }
 
-      int32_t nPalShiftIndex = UNIT::CUnit::GetPalShiftIndex(pUnit);
-      switch (nPalShiftIndex) {
+      int32_t eTransform = UNIT::CUnit::GetPalShiftIndex(pUnit);
+      switch (eTransform) {
         case 0:
         case 1:
           switch (UnitGetClass(pUnit)) {
             case 0x16b:
             case 0x16c:
-              return (D2GamePalShiftRandTransformStrc**)&pPalShiftEntry->aPalShifts[nPalShiftIndex * 0x100];
+              return (D2GamePalShiftRandTransformStrc**)&pPalShiftEntry->aPalShifts[eTransform * 0x100];
           }
           return nullptr;
         case 2:
@@ -262,13 +262,13 @@ D2GamePalShiftRandTransformStrc * * __fastcall GetMonsterTransform(::UNIT * pUni
           break;
         default:
           if (gbPalShiftRandTransformLoaded) {
-            nPalShiftIndex -= 8;
-            if (!(nPalShiftIndex >= 0 && nPalShiftIndex < 0x1e)) {
+            eTransform -= 8;
+            if (!(eTransform >= 0 && eTransform < NUM_RANDTABLES)) {
               Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x160);
               exit(-1);
             }
 
-            return (D2GamePalShiftRandTransformStrc**)&PalShift_RandTransform[nPalShiftIndex * 0x100];
+            return (D2GamePalShiftRandTransformStrc**)&PalShift_RandTransform[eTransform * 0x100];
           }
           break;
       }
@@ -276,11 +276,11 @@ D2GamePalShiftRandTransformStrc * * __fastcall GetMonsterTransform(::UNIT * pUni
       if (Game::GetBloodFlag()) {
         D2MonStats2Txt* pMonStats2 = D2Common::DATATBLS::MonsterTbls::MonStatsGetMonStats2(UnitGetClass(pUnit));
         if (pMonStats2 && pMonStats2->byLocalBlood == 2) {
-          return (D2GamePalShiftRandTransformStrc**)&pPalShiftEntry->aPalShifts[nPalShiftIndex * 0x100 + 0x800];
+          return (D2GamePalShiftRandTransformStrc**)&pPalShiftEntry->aPalShifts[eTransform * 0x100 + 0x800];
         }
       }
 
-      return (D2GamePalShiftRandTransformStrc**)&pPalShiftEntry->aPalShifts[nPalShiftIndex * 0x100];
+      return (D2GamePalShiftRandTransformStrc**)&pPalShiftEntry->aPalShifts[eTransform * 0x100];
     }
 
     return nullptr;

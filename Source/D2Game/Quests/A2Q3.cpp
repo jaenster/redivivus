@@ -116,7 +116,7 @@ BOOL __fastcall PropagateRewardToParty(::SGAMEDATA * pGame, ::UNIT * pUnit, void
 // 1.14d mac: 0022b65a
 BOOL __fastcall SendDarknessPacket(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
     D2SCmdActTimeOfDayStrc sPacket53;
-    SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q3.cpp", 0x142);
+    SCLIENT* pClient = UNIT::SUnit::UnitGetClientDebug(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q3.cpp", 0x142);
     uint8_t nActNo = GAME::Clients::GetAct(pClient);
     if (nActNo == 1) {
       sPacket53.nHeader = 'S';
@@ -140,7 +140,7 @@ BOOL __fastcall SendDarknessPacket(::SGAMEDATA * pGame, ::UNIT * pUnit, void * p
 // No quest-record access; mirror of SendDarknessPacket that lifts the darkness.
 // 1.14d mac: 0022b4c6
 BOOL __fastcall SendSunRestoredPacket(::SGAMEDATA * pGame, ::UNIT * pUnit, void * pArg) {
-    SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q3.cpp", 0x165);
+    SCLIENT* pClient = UNIT::SUnit::UnitGetClientDebug(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q3.cpp", 0x165);
     uint8_t nActNo = GAME::Clients::GetAct(pClient);
     if (nActNo == 1) {
       D2SCmdActTimeOfDayStrc sPacket;
@@ -395,7 +395,7 @@ static void __stdcall OnPlayerInteract(D2QuestDataStrc * pQuestData, ::UNIT * pU
       abyQuestStatePacket.nPacketId = ']';
       abyQuestStatePacket.nQuestId = '\n';
       abyQuestStatePacket.nAlertFlags = '\x01';
-      pClient = UNIT::SUnit::UnitGetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q3.cpp", 0x2e0);
+      pClient = UNIT::SUnit::UnitGetClientDebug(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q3.cpp", 0x2e0);
       GAME::SCmd::SendQuestState(pClient, &abyQuestStatePacket);
       return;
     }

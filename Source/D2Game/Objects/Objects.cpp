@@ -659,23 +659,23 @@ void __fastcall InitObject(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nUnitGUI
 }
 
 // Selects a random shrine type ID for a given shrine category (1–4; 0 or >4 clamped to 2) that satisfies the level's minimum level requirement. Draws from the pre-built shrine RNG pool (GetShrinesRng), retrying up to 8 times to find a shrine whose dwLevelMin <= nLevelId. Returns the chosen shrine type ID (never 0; remapped to 1). Halts if the shrine pool for the category is empty.
-static int32_t __stdcall sSelectRandomShrineType(::SGAMEDATA * pGame, uint32_t nLevelId, uint8_t byShrineCategory, ROOM * pRoom) {
+static int32_t __stdcall sSelectRandomShrineType(::SGAMEDATA * pGame, uint32_t nLevelId, uint8_t bClass, ROOM * pRoom) {
     D2ShrinesTxt* pShrineLine;
     uint32_t nRandIdx;
     int nShrineId;
-    if (!byShrineCategory || byShrineCategory > 4) {
-      byShrineCategory = 2;
+    if (!bClass || bClass > 4) {
+      bClass = 2;
     }
 
-    D2ObjectRngShrines* pShrinesRng = ObjectsRgn::GetShrinesRng(pGame);
-    if (pShrinesRng->NumShrineSubTypes[byShrineCategory]) {
+    D2ObjectRngShrines* pShrinePop = ObjectsRgn::GetShrinesRng(pGame);
+    if (pShrinePop->NumShrineSubTypes[bClass]) {
       int nMaxRetries = 8;
       do {
         D2SeedStrc* pObjSeed;
-        nRandIdx = pShrinesRng->NumShrineSubTypes[byShrineCategory];
+        nRandIdx = pShrinePop->NumShrineSubTypes[bClass];
         pObjSeed = ObjectsRgn::GetObjectControlSeed(pGame, pRoom);
         nRandIdx = D2_SeedRollLimited(pObjSeed, nRandIdx);
-        nShrineId = ((int*)pShrinesRng->aShrinesRng[byShrineCategory])[nRandIdx];
+        nShrineId = ((int*)pShrinePop->aShrinesRng[bClass])[nRandIdx];
         if (!nShrineId) {
           nShrineId = 1;
         }

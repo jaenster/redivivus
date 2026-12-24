@@ -662,7 +662,7 @@ static bool __stdcall sSpawnClone(::SGAMEDATA * pGame, D2AiGeneralStrc * pAiGene
     D2Common::Collision::DungeonFindRoomGame(D2Common::Units::UnitGetRoom(pUnit), nSpawnX, nSpawnY);
     ::UNIT* pClone = Create::SpawnMonsterAtRoomPos(pGame, pRoom, nSpawnX, nSpawnY, nCloneClassId, eSpawnMode, -1, 0);
     if (pClone) {
-      pClone->eUnitFlags |= UNITFLAG_NOXP | UNITFLAG_NOTC;
+      pClone->eUnitFlags |= UNITFLAG_NOXP | UNIT_MASK_SPAWNNOITEM;
       RestartAiThink(pGame, pClone, 15);
       Ai::AiGeneral::AssignMinionOwner(pGame, pUnit, D2Common::Units::GetGUIDInline(pUnit), D2Common::Units::GetTypeInline(pUnit), 1, 0);
       Ai::AiGeneral::AddMinionToList(pGame, pUnit, pClone);

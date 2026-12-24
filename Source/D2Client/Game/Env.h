@@ -71,7 +71,7 @@ float Abs2(float fValue);
 void __stdcall Init();
 void __stdcall Free();
 void __stdcall LoadCustomSettingsPerAreaAct5();
-// Re-initialises the pEnvironmentParticles data array and halts (Env.cpp line 347, spParticleData->nTotalCount == 0) if entries remain in use.
+// Re-initialises the spParticleData data array and halts (Env.cpp line 347, spParticleData->nTotalCount == 0) if entries remain in use.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 void __stdcall ResetEnvironmentParticles();
 void __stdcall InitRngParams();

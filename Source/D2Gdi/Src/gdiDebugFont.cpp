@@ -70,7 +70,7 @@ void __fastcall DrawString(int nPosX, int nPosY, char * szFormat, va_list va) {
     /* COLORREF color for SetTextColor */ /* HDC hdc for SetTextColor */ SetTextColor(hdcMem, gGlideDebugCharGfxHandle);
     /* COLORREF color for SetBkColor */ /* HDC hdc for SetBkColor */ SetBkColor(hdcMem, gnSmackerGlideXOffset);
     /* int mode for SetBkMode */ /* HDC hdc for SetBkMode */ SetBkMode(hdcMem, 1);
-    /* int yBottom for SetRect */ /* int xRight for SetRect */ /* int yTop for SetRect */ /* int xLeft for SetRect */ /* LPRECT lprc for SetRect */ SetRect(&sTextRect, nPosX, nPosY, RENDERER_nWindowWidth - nPosX, RENDERER_nWindowHeight - nPosY);
+    /* int yBottom for SetRect */ /* int xRight for SetRect */ /* int yTop for SetRect */ /* int xLeft for SetRect */ /* LPRECT lprc for SetRect */ SetRect(&sTextRect, nPosX, nPosY, gnBufferWidth - nPosX, gnBufferHeight - nPosY);
     /* UINT format for DrawTextA */ /* LPRECT lprc for DrawTextA */ /* int cchText for DrawTextA */ /* LPCSTR lpchText for DrawTextA */ /* HDC hdc for DrawTextA */ DrawTextA(hdcMem, szFormatted, -1, &sTextRect, 0);
     /* HDC hdc for DeleteDC */ DeleteDC(hdcMem);
     /* HDC hDC for ReleaseDC */ /* HWND hWnd for ReleaseDC */ ReleaseDC((HWND)0x0, hdc);
@@ -88,14 +88,14 @@ BOOL __stdcall CheckBlendedShadowsEnabled() {
 void __fastcall DrawSolidRectEx(int nXStart, int nYStart, int nXEnd, int nYEnd, BYTE dwColor, int nDrawMode) {
     int nBlendMode;
     uint8_t* pPaletteTable = GetPalettePointer(nDrawMode, (uint32_t*)&nBlendMode);
-    const int nX1 = min(max(nXStart, 0), RENDERER_nWindowWidth - 1); // steer-ok: windef.h min/max macros
-    const int nX2 = min(max(nXEnd, 0), RENDERER_nWindowWidth - 1); // steer-ok: windef.h min/max macros
+    const int nX1 = min(max(nXStart, 0), gnBufferWidth - 1); // steer-ok: windef.h min/max macros
+    const int nX2 = min(max(nXEnd, 0), gnBufferWidth - 1); // steer-ok: windef.h min/max macros
     if (nX1 == nX2) {
       return;
     }
 
-    const int nY1 = min(max(nYStart, 0), RENDERER_nWindowHeight - 1); // steer-ok: windef.h min/max macros
-    const int nY2 = min(max(nYEnd, 0), RENDERER_nWindowHeight - 1); // steer-ok: windef.h min/max macros
+    const int nY1 = min(max(nYStart, 0), gnBufferHeight - 1); // steer-ok: windef.h min/max macros
+    const int nY2 = min(max(nYEnd, 0), gnBufferHeight - 1); // steer-ok: windef.h min/max macros
     if (nY2 == nY1) {
       return;
     }
@@ -104,13 +104,13 @@ void __fastcall DrawSolidRectEx(int nXStart, int nYStart, int nXEnd, int nYEnd, 
       exit(-1);
     }
 
-    uint8_t* pScanline = gpRenderBackBufferBits + RENDERER_nWindowWidth * nY1 + nX1;
+    uint8_t* pScanline = gpbOffscreenBuffer + gnBufferWidth * nY1 + nX1;
     int nRows = nY2 - nY1;
     switch (nBlendMode) {
       default:
         while (nRows--) {
           memset(pScanline, dwColor, nX2 - nX1);
-          pScanline += RENDERER_nWindowWidth;
+          pScanline += gnBufferWidth;
         }
         break;
 
@@ -123,7 +123,7 @@ void __fastcall DrawSolidRectEx(int nXStart, int nYStart, int nXEnd, int nYEnd, 
             pbPixel++;
           }
 
-          pScanline += RENDERER_nWindowWidth;
+          pScanline += gnBufferWidth;
         }
         break;
 
@@ -136,7 +136,7 @@ void __fastcall DrawSolidRectEx(int nXStart, int nYStart, int nXEnd, int nYEnd, 
             pbPixel++;
           }
 
-          pScanline += RENDERER_nWindowWidth;
+          pScanline += gnBufferWidth;
         }
         break;
     }
@@ -167,11 +167,11 @@ void __fastcall DrawSolidRectAlpha(int nXStart, int nYStart, int nXEnd, int nYEn
 
 // Windowed GDI renderer helper functions - DIB section allocation, palette conversion, line drawing (Bresenham), crop rect calculation, Smacker video blitting
 void __fastcall DrawPixel(int nPosX, int nPosY, BYTE byColor) {
-    if (!(nPosX >= 0 && nPosX < RENDERER_nWindowWidth && nPosY >= 0 && nPosY < RENDERER_nWindowHeight)) {
+    if (!(nPosX >= 0 && nPosX < gnBufferWidth && nPosY >= 0 && nPosY < gnBufferHeight)) {
       return;
     }
 
-    gpRenderBackBufferBits[nPosX + RENDERER_nWindowWidth * nPosY] = byColor;
+    gpbOffscreenBuffer[nPosX + gnBufferWidth * nPosY] = byColor;
 }
 
 void __fastcall DrawLine(int nXStart, int nYStart, int nXEnd, int nYEnd, BYTE dwColor, BYTE nAlpha) {
@@ -193,8 +193,8 @@ void __fastcall DrawLine(int nXStart, int nYStart, int nXEnd, int nYEnd, BYTE dw
     } else {
       nStepY = 1;
     }
-    if (nXStart >= 0 && nXStart < RENDERER_nWindowWidth && nYStart >= 0 && nYStart < RENDERER_nWindowHeight) {
-          gpRenderBackBufferBits[RENDERER_nWindowWidth * nYStart + nXStart] = dwColor;
+    if (nXStart >= 0 && nXStart < gnBufferWidth && nYStart >= 0 && nYStart < gnBufferHeight) {
+          gpbOffscreenBuffer[gnBufferWidth * nYStart + nXStart] = dwColor;
         }
 
     int nError = 0;
@@ -206,8 +206,8 @@ void __fastcall DrawLine(int nXStart, int nYStart, int nXEnd, int nYEnd, BYTE dw
           nX += nStepX;
           nError -= nDeltaY;
         }
-        if (nX >= 0 && nX < RENDERER_nWindowWidth && nY >= 0 && nY < RENDERER_nWindowHeight) {
-          gpRenderBackBufferBits[RENDERER_nWindowWidth * nY + nX] = dwColor;
+        if (nX >= 0 && nX < gnBufferWidth && nY >= 0 && nY < gnBufferHeight) {
+          gpbOffscreenBuffer[gnBufferWidth * nY + nX] = dwColor;
         }
       }
     } else {
@@ -218,14 +218,14 @@ void __fastcall DrawLine(int nXStart, int nYStart, int nXEnd, int nYEnd, BYTE dw
           nY += nStepY;
           nError -= nDeltaX;
         }
-        if (nX >= 0 && nX < RENDERER_nWindowWidth && nY >= 0 && nY < RENDERER_nWindowHeight) {
-          gpRenderBackBufferBits[RENDERER_nWindowWidth * nY + nX] = dwColor;
+        if (nX >= 0 && nX < gnBufferWidth && nY >= 0 && nY < gnBufferHeight) {
+          gpbOffscreenBuffer[gnBufferWidth * nY + nX] = dwColor;
         }
       }
     }
 }
 
-// Bresenham line drawing with 16-bit fixed-point sub-pixel tracking. Calculates delta vector and integer distance via crude integer square root. Steps along line with nDeltaX/nDeltaY accumulators (±0xFFFF threshold triggers pixel advance). Aggressively clips during iteration - exits early if coordinates leave window bounds. Plots pixel via direct ppvBits_007c9154 write at (nX + nY*RENDERER_nWindowWidth).
+// Bresenham line drawing with 16-bit fixed-point sub-pixel tracking. Calculates delta vector and integer distance via crude integer square root. Steps along line with nDeltaX/nDeltaY accumulators (±0xFFFF threshold triggers pixel advance). Aggressively clips during iteration - exits early if coordinates leave window bounds. Plots pixel via direct ppvBits_007c9154 write at (nX + nY*gnBufferWidth).
 static void __stdcall DrawLineBresenham(POINT * pnStartPoint, POINT * pnEndPoint, BYTE byColorParam) {
     int nDeltaX = pnEndPoint->x - pnStartPoint->x;
     int nDeltaY = pnEndPoint->y - pnStartPoint->y;
@@ -247,7 +247,7 @@ static void __stdcall DrawLineBresenham(POINT * pnStartPoint, POINT * pnEndPoint
     int nCurrentY = pnStartPoint->y;
     int nPixelsDrawn = 0;
 
-    while (!(nCurrentY >= 0 && nCurrentY < RENDERER_nWindowHeight && nCurrentX >= 0 && nCurrentX < RENDERER_nWindowWidth)) {
+    while (!(nCurrentY >= 0 && nCurrentY < gnBufferHeight && nCurrentX >= 0 && nCurrentX < gnBufferWidth)) {
       nAccumulatorX += nStepX;
       if (nAccumulatorX >= 0x10000 || nAccumulatorX <= -0x10000) {
         const int nStep = nAccumulatorX / 0x10000;
@@ -268,7 +268,7 @@ static void __stdcall DrawLineBresenham(POINT * pnStartPoint, POINT * pnEndPoint
       ++nPixelsDrawn;
     }
 
-    uint8_t* pPixelDst = gpRenderBackBufferBits + nCurrentY * RENDERER_nWindowWidth + nCurrentX;
+    uint8_t* pPixelDst = gpbOffscreenBuffer + nCurrentY * gnBufferWidth + nCurrentX;
     *pPixelDst = byColorParam;
 
     for (++nPixelsDrawn; nPixelsDrawn < nLineLength; ++nPixelsDrawn) {
@@ -280,7 +280,7 @@ static void __stdcall DrawLineBresenham(POINT * pnStartPoint, POINT * pnEndPoint
         nAccumulatorX -= nStep * 0x10000;
       }
 
-      if (nCurrentX < 0 || nCurrentX >= RENDERER_nWindowWidth) {
+      if (nCurrentX < 0 || nCurrentX >= gnBufferWidth) {
         return;
       }
 
@@ -288,11 +288,11 @@ static void __stdcall DrawLineBresenham(POINT * pnStartPoint, POINT * pnEndPoint
       if (nAccumulatorY >= 0x10000 || nAccumulatorY <= -0x10000) {
         const int nStep = nAccumulatorY / 0x10000;
         nCurrentY += nStep;
-        pPixelDst += nStep * RENDERER_nWindowWidth;
+        pPixelDst += nStep * gnBufferWidth;
         nAccumulatorY -= nStep * 0x10000;
       }
 
-      if (nCurrentY < 0 || nCurrentY >= RENDERER_nWindowHeight) {
+      if (nCurrentY < 0 || nCurrentY >= gnBufferHeight) {
         return;
       }
 
@@ -376,20 +376,20 @@ void __fastcall DrawSolidRect(tagRECT * pRect, uint8_t nPaletteIndex) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x15f);
       exit(-1);
     }
-    if (pRect->right < 0 || pRect->left >= RENDERER_nWindowWidth || pRect->bottom < 0 || pRect->top >= RENDERER_nWindowHeight) {
+    if (pRect->right < 0 || pRect->left >= gnBufferWidth || pRect->bottom < 0 || pRect->top >= gnBufferHeight) {
       return;
     }
     if (pRect->left < 0) {
       pRect->left = 0;
     }
-    if (pRect->right >= RENDERER_nWindowWidth) {
-      pRect->right = RENDERER_nWindowWidth - 1;
+    if (pRect->right >= gnBufferWidth) {
+      pRect->right = gnBufferWidth - 1;
     }
     if (pRect->top < 0) {
       pRect->top = 0;
     }
-    if (pRect->bottom >= RENDERER_nWindowHeight) {
-      pRect->bottom = RENDERER_nWindowHeight - 1;
+    if (pRect->bottom >= gnBufferHeight) {
+      pRect->bottom = gnBufferHeight - 1;
     }
 
     const uint32_t nFillWidth = pRect->right - pRect->left;
@@ -398,13 +398,13 @@ void __fastcall DrawSolidRect(tagRECT * pRect, uint8_t nPaletteIndex) {
       return;
     }
 
-    uint8_t* pRowDst = gpRenderBackBufferBits + (pRect->top * RENDERER_nWindowWidth + pRect->left);
+    uint8_t* pRowDst = gpbOffscreenBuffer + (pRect->top * gnBufferWidth + pRect->left);
     while (nRowCount--) {
       for (uint32_t x = 0; x < nFillWidth; x++) {
         pRowDst[x] = nPaletteIndex;
       }
 
-      pRowDst += RENDERER_nWindowWidth;
+      pRowDst += gnBufferWidth;
     }
 }
 
@@ -422,11 +422,11 @@ void __fastcall DrawSolidSquare(POINT * pPoint, BYTE nSize, BYTE nPaletteIndex) 
 // Windowed GDI renderer helper functions - DIB section allocation, palette conversion, line drawing (Bresenham), crop rect calculation, Smacker video blitting
 void __stdcall ClearFramebuffer(int bPartial) {
     if (bPartial) {
-      memset(gpRenderBackBufferBits, 0, (RENDERER_nWindowHeight - 0x2f) * RENDERER_nWindowWidth);
+      memset(gpbOffscreenBuffer, 0, (gnBufferHeight - 0x2f) * gnBufferWidth);
       return;
     }
 
-    memset(gpRenderBackBufferBits, 0, RENDERER_nWindowHeight * RENDERER_nWindowWidth);
+    memset(gpbOffscreenBuffer, 0, gnBufferHeight * gnBufferWidth);
 }
 
 void __fastcall ClearScreen(BOOL bPartial) {

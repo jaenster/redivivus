@@ -2856,7 +2856,7 @@
       "namespace": "D2Game::GAME::Clients",
       "calledFunctions": [
         "RecordSyncWarpTimestamp",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2891,7 +2891,7 @@
       "namespace": "D2Game::GAME::Clients",
       "calledFunctions": [
         "CheckSyncWarpRateExceeded",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"

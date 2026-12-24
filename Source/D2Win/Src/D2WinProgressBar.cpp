@@ -47,7 +47,7 @@ BOOL __fastcall Draw(::D2WinProgressBar * pProgressBar) {
     }
 
     uint32_t dwState = pProgressBar->sControl.dwState;
-    if (Fog::BitBuffer::gadwBitMasks[2] & dwState && Fog::BitBuffer::gadwBitMasks[0] & dwState) {
+    if (Fog::BitBuffer::gdwBitMasks[2] & dwState && Fog::BitBuffer::gdwBitMasks[0] & dwState) {
       int nYStart;
       byColor = D2WinPalette::GetColorFromCurrentPallete(0xff, 0, 0);
       nYStart = pProgressBar->sControl.dwPosY;
@@ -66,8 +66,8 @@ BOOL __fastcall Draw(::D2WinProgressBar * pProgressBar) {
     ::D2WinProgressBar* pNewBar = D2_NEW_AT(::D2WinProgressBar, ".\\Src\\D2WinProgressBar.cpp", 0x1a);
     memset(pNewBar, 0, sizeof(*pNewBar));
     pNewBar->sControl.eType = D2WIN_PROGRESSBAR;
-    pNewBar->sControl.dwState |= Fog::BitBuffer::gadwBitMasks[0];
-    dwState = pNewBar->sControl.dwState | Fog::BitBuffer::gadwBitMasks[2];
+    pNewBar->sControl.dwState |= Fog::BitBuffer::gdwBitMasks[0];
+    dwState = pNewBar->sControl.dwState | Fog::BitBuffer::gdwBitMasks[2];
     pNewBar->fCurrentProgress = 0.0;
     pNewBar->sControl.dwState = dwState;
     pNewBar->sControl.pDC6 = 0;

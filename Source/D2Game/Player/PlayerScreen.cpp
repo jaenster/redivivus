@@ -101,7 +101,7 @@ void __fastcall PartyScreenSetCorpseLootPermission(::SGAMEDATA * pGame, ::UNIT *
     uint32_t bIsConnected;
     int nPartyEventCode;
     uint8_t bEventType;
-    SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PartyScreen.cpp", 0x4a);
+    SCLIENT* pClient = UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PartyScreen.cpp", 0x4a);
     uint32_t bHardcore = GAME::Clients::ClientTestFlag(pClient, SAVE_FLAG_HARDCORE);
     if (!bHardcore) {
       return;
@@ -119,7 +119,7 @@ void __fastcall PartyScreenSetCorpseLootPermission(::SGAMEDATA * pGame, ::UNIT *
       bIsConnected = UnitGetId(pUnit);
     }
 
-    SendPlayerEvent(UNIT::SUnit::UnitGetClient(pTarget, ".\\PLAYER\\PartyScreen.cpp", 0x65), bIsConnected, nPartyEventCode);
+    SendPlayerEvent(UNIT::SUnit::UnitGetClientDebug(pTarget, ".\\PLAYER\\PartyScreen.cpp", 0x65), bIsConnected, nPartyEventCode);
 }
 
 // 1.14d mac: 001f60bd
@@ -199,7 +199,7 @@ void __fastcall AssignPlayerToParty(::SGAMEDATA * pGame, ::UNIT * pUnit, D2Party
           pUnitGid = UnitGetId(pOtherUnit);
         }
 
-        SendPlayerEvent(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PartyScreen.cpp", 0xb7), pUnitGid, '\a');
+        SendPlayerEvent(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PartyScreen.cpp", 0xb7), pUnitGid, '\a');
       }
     }
 
@@ -237,7 +237,7 @@ void __fastcall PartyScreenAcceptPartyInvite(::SGAMEDATA * pGame, ::UNIT * pUnit
     }
 
     UNIT::PlayerList::PartyRefreshPlayerListRelationships(pGame, pUnit);
-    SendPlayerEvent(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PartyScreen.cpp", 0xe9), !pInvitee ? -1 : UnitGetId(pInvitee), '\b');
+    SendPlayerEvent(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PartyScreen.cpp", 0xe9), !pInvitee ? -1 : UnitGetId(pInvitee), '\b');
     __frame0_t __frame0;
     memset(&__frame0, 0, sizeof(__frame0));
     __frame0.nPartyId = nPartyId;
@@ -280,7 +280,7 @@ void __fastcall PartyScreenCancelPartyInvite(::SGAMEDATA * pGame, ::UNIT * pUnit
         nInviterGUID = UnitGetId(pUnit);
       }
 
-      SendPlayerEvent(UNIT::SUnit::UnitGetClient(pInvitee, ".\\PLAYER\\PartyScreen.cpp", 0x112), nInviterGUID, '\x06');
+      SendPlayerEvent(UNIT::SUnit::UnitGetClientDebug(pInvitee, ".\\PLAYER\\PartyScreen.cpp", 0x112), nInviterGUID, '\x06');
     }
 
     UNIT::PlayerList::SendRelationshipStatus2(pUnit, pInvitee);
@@ -309,7 +309,7 @@ void __fastcall PartyScreenSendPartyInvite(::SGAMEDATA * pGame, ::UNIT * pUnit, 
         nInviterGUID = UnitGetId(pUnit);
       }
 
-      SendPlayerEvent(UNIT::SUnit::UnitGetClient(pTarget, ".\\PLAYER\\PartyScreen.cpp", 0x132), nInviterGUID, '\x05');
+      SendPlayerEvent(UNIT::SUnit::UnitGetClientDebug(pTarget, ".\\PLAYER\\PartyScreen.cpp", 0x132), nInviterGUID, '\x05');
     }
     UNIT::PlayerList::SendRelationshipStatus2(pUnit, pTarget);
     UNIT::PlayerList::SendRelationshipStatus2(pTarget, pUnit);
@@ -328,7 +328,7 @@ void __fastcall PartySendPlayerLeftEvent(::SGAMEDATA * dwUnused, ::UNIT * pUnit,
       nOtherGUID = UnitGetId(pOther);
     }
 
-    SendPlayerEvent(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PartyScreen.cpp", 0x143), nOtherGUID, '\t');
+    SendPlayerEvent(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PartyScreen.cpp", 0x143), nOtherGUID, '\t');
 }
 
 // 1.14d mac: 001f5ea1
@@ -380,7 +380,7 @@ void __fastcall PartyScreenSetHostileForPlayer(::SGAMEDATA * pGame, ::UNIT * pUn
       nTargetGUID = UnitGetId(pTarget);
     }
 
-    SendPlayerEvent(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PartyScreen.cpp", 0x187), nTargetGUID, '\x03');
+    SendPlayerEvent(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PartyScreen.cpp", 0x187), nTargetGUID, '\x03');
 }
 
 // @sourcefile .\PLAYER\PartyScreen.cpp
@@ -396,7 +396,7 @@ static void __stdcall sPartyScreenSetHostileWithParty(::SGAMEDATA * pGame, ::UNI
         nUnitGUID = UnitGetId(pUnit2);
       }
 
-      SendPlayerEvent(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PartyScreen.cpp", 0x19c), nUnitGUID, '\x03');
+      SendPlayerEvent(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PartyScreen.cpp", 0x19c), nUnitGUID, '\x03');
       return;
     }
 
@@ -442,7 +442,7 @@ void __fastcall PartyScreenToggleHostile(::SGAMEDATA * pGame, ::UNIT * pUnit, ::
       Player::DestroyPortalPair(pGame, pUnit);
     } else {
       PartyScreenClearHostileRelation(pGame, pUnit, pTarget);
-      SendPlayerEvent(UNIT::SUnit::UnitGetClient(pTarget, ".\\PLAYER\\PartyScreen.cpp", 0x216), D2Common::Units::GetGUIDInline(pUnit), 4);
+      SendPlayerEvent(UNIT::SUnit::UnitGetClientDebug(pTarget, ".\\PLAYER\\PartyScreen.cpp", 0x216), D2Common::Units::GetGUIDInline(pUnit), 4);
     }
 
     uint16_t nPartyId;
@@ -458,7 +458,7 @@ void __fastcall SendAllPlayersPartyInfo(::SGAMEDATA * pGame, ::UNIT * pUnit) {
 }
 
 // 1.14d mac: 001f5f36
-eD2ServerIncomingStatus __fastcall PartyScreenDispatchAction(::SGAMEDATA * pGame, ::UNIT * pUnit, int nActionIndex, uint32_t dwTargetUnitId, uint32_t bOn) {
+eD2ServerIncomingStatus __fastcall PartyScreenDispatchAction(::SGAMEDATA * pGame, ::UNIT * pUnit, int eCommand, uint32_t dwTargetUnitId, uint32_t bOn) {
     // Static local variables (originally global data)
     static pfnPartyScreenAction sgcptPartyCommands[10] = {
     nullptr,
@@ -478,12 +478,12 @@ eD2ServerIncomingStatus __fastcall PartyScreenDispatchAction(::SGAMEDATA * pGame
     if (!pActingUnit) {
       return SERVERSTATUS_OK;
     }
-    if (sgcptPartyCommands[nActionIndex]) {
-      if (IsBadCodePtr((FARPROC)sgcptPartyCommands[nActionIndex])) {
+    if (sgcptPartyCommands[eCommand]) {
+      if (IsBadCodePtr((FARPROC)sgcptPartyCommands[eCommand])) {
         return SERVERSTATUS_BAD_PARAMS;
       }
 
-      (*sgcptPartyCommands[nActionIndex])(pGame, pUnit, pActingUnit, bOn, &nError);
+      (*sgcptPartyCommands[eCommand])(pGame, pUnit, pActingUnit, bOn, &nError);
       if (nError) {
         return SERVERSTATUS_BAD_PARAMS;
       }

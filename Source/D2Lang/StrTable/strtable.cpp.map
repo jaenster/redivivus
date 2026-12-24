@@ -72,11 +72,11 @@
           "ECX:4"
         ],
         [
-          "ppEntryTable",
+          "pUnicode",
           "EDX:4"
         ],
         [
-          "wRawIndex",
+          "usStr",
           "Stack[0x4]:2"
         ],
         [

@@ -33,7 +33,7 @@ struct D2LangTableEntryStrc {
 #define D2_DEFINED_D2StringTableTblFileStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2StringTableTblFileStrc {
     /* 0x00 */ uint16_t usCRC; // CRC16-CCITT over [dwDataStartOffset, dwFileSize). Compared at 00525954 (CMP AX, word ptr [ESI])
-    /* 0x02 */ uint16_t wIndexCount; // Number of ushort entries in the index array at 0x15. 00525978 MOVZX ECX,[ESI+2]; LEA EAX,[ESI+ECX*2+0x15]. Index bound at 00524930.
+    /* 0x02 */ uint16_t usNumElements; // Number of ushort entries in the index array at 0x15. 00525978 MOVZX ECX,[ESI+2]; LEA EAX,[ESI+ECX*2+0x15]. Index bound at 00524930.
     /* 0x04 */ int iHashTableSize; // Hash table size = number of 17-byte nodes. Signed loop bound at 0052597c; hash modulus in HashString (00524c60) and (idx+1)%[+4].
     /* 0x08 */ uint8_t bVersion; // Not read by any 1.14d reader found; byte-sized gap between nNodeCount (0x04) and the unaligned dword at 0x09. Canonically the TBL version byte.
     /* 0x09 */ uint32_t dwDataStartOffset; // Unaligned. CRC start offset - 3rd arg to CalcCRC at 00525941 (MOV ECX,[ESI+9]).

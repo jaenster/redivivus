@@ -56,11 +56,11 @@
           "Stack[0x4]:4"
         ],
         [
-          "nMinDelay",
+          "nDelayMin",
           "Stack[0x8]:4"
         ],
         [
-          "nMaxDelay",
+          "nDelayMax",
           "Stack[0xc]:4"
         ],
         [

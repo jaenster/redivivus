@@ -176,7 +176,7 @@ void __stdcall ResetSmackerSurfaces() {
     if (!gpD3DSmackerSystemSurface0[0]) {
       return;
     }
-    if (gnD3DTextureCapFlags & Fog::BitBuffer::gadwBitMasks[10]) {
+    if (gnD3DTextureCapFlags & Fog::BitBuffer::gdwBitMasks[10]) {
       CopySurfacePixels(gpD3DSmackerVideoSurface0[0], gpD3DSmackerSystemSurface0[0], 0x40);
       CopySurfacePixels(gpD3DSmackerVideoSurface0[1], gpD3DSmackerSystemSurface0[1], 0x40);
       return;

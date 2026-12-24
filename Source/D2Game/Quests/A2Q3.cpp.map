@@ -157,7 +157,7 @@
       "namespace": "D2Game::Quests::QUESTS::A2Q3",
       "calledFunctions": [
         "SendDarknessPacket",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "GetAct",
         "SendActTimeOfDay",
         "SendQuestState"
@@ -196,7 +196,7 @@
       "namespace": "D2Game::Quests::QUESTS::A2Q3",
       "calledFunctions": [
         "SendSunRestoredPacket",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "GetAct",
         "SendActTimeOfDay"
       ],
@@ -474,7 +474,7 @@
       "calledFunctions": [
         "OnPlayerInteract",
         "BeginTaintedSun",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendQuestState"
       ],
       "usedTypes": [

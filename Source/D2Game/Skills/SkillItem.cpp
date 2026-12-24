@@ -362,50 +362,50 @@ static D2ItemSpellStrc sgtItemSpellTbl[31] = {
 
 namespace D2Game::SKILLS::SkillItem {
 
-// Seed-deterministically rolls up to 3 unique monster GFX-component sets ("champion pack" members) into a D2MonsterRegionFieldStrc. Looks up the monster's MonStats2 to get the per-component variant counts; clamps the requested champion count to the free slots (max 3 minus existing pad count). Seeds an initial component set if none exists, picks one or two eligible components (those with >1 variant) at random, then for each new champion fills all 16 component-variant bytes from the seed RNG (power-of-two counts use a mask, others use modulo), comparing against existing slots (16-byte memcmp) and retrying up to 3 times to avoid duplicate appearances. Advances *pSeed in place; increments pMonData->pad per added member. Stack-guarded; halts via Fog ErrorManager on null pSeed/pMonData.
+// Seed-deterministically rolls up to 3 unique monster GFX-component sets ("champion pack" members) into a D2MonsterRegionFieldStrc. Looks up the monster's MonStats2 to get the per-component variant counts; clamps the requested champion count to the free slots (max 3 minus existing pad count). Seeds an initial component set if none exists, picks one or two eligible components (those with >1 variant) at random, then for each new champion fills all 16 component-variant bytes from the seed RNG (power-of-two counts use a mask, others use modulo), comparing against existing slots (16-byte memcmp) and retrying up to 3 times to avoid duplicate appearances. Advances *pRand in place; increments pMonsterNode->pad per added member. Stack-guarded; halts via Fog ErrorManager on null pRand/pMonsterNode.
 // 1.14d mac: 001d955f
-void __stdcall SeedRollChampionPack(D2SeedStrc * pSeed, D2MonsterRegionFieldStrc * pMonData, int32_t nNumChampions) {
-    if (!pSeed) {
+void __stdcall SeedRollChampionPack(D2SeedStrc * pRand, D2MonsterRegionFieldStrc * pMonsterNode, int32_t nNumChampions) {
+    if (!pRand) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa0);
       exit(-1);
     }
-    if (!pMonData) {
+    if (!pMonsterNode) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa1);
       exit(-1);
     }
 
-    D2MonStats2Txt* pMonStats2 = D2Common::DATATBLS::MonsterTbls::MonStatsGetMonStats2(pMonData->nClassId);
+    D2MonStats2Txt* pMonStats2 = D2Common::DATATBLS::MonsterTbls::MonStatsGetMonStats2(pMonsterNode->nClassId);
     if (!pMonStats2) {
       return;
     }
 
-    const int nFreeSlots = (1 << D2_SHIFT_COUNT(pMonStats2->byTotalFrames)) - pMonData->pad;
+    const int nFreeSlots = (1 << D2_SHIFT_COUNT(pMonStats2->byTotalFrames)) - pMonsterNode->pad;
     if (nNumChampions > nFreeSlots) {
       nNumChampions = nFreeSlots;
     }
     if (nNumChampions <= 0) {
       return;
     }
-    if (pMonData->pad + nNumChampions > 3) {
-      nNumChampions = 3 - pMonData->pad;
+    if (pMonsterNode->pad + nNumChampions > 3) {
+      nNumChampions = 3 - pMonsterNode->pad;
     }
     if (nNumChampions <= 0) {
       return;
     }
 
     uint8_t* pComponents = pMonStats2->aComponents;
-    uint8_t* pNewVariants = pMonData->aArray[pMonData->pad].aComponentVariants;
-    uint8_t* pBaseVariants = pMonData->aArray[0].aComponentVariants;
-    if (!pMonData->pad) {
+    uint8_t* pNewVariants = pMonsterNode->aArray[pMonsterNode->pad].aComponentVariants;
+    uint8_t* pBaseVariants = pMonsterNode->aArray[0].aComponentVariants;
+    if (!pMonsterNode->pad) {
       for (int i = 0; i < 16; i++) {
         if (pComponents[i] <= 1) {
           pBaseVariants[i] = 0;
         } else {
-          pBaseVariants[i] = (uint8_t)D2Common::Seed::UnitGetModuloFromSeed(pSeed, pComponents[i]);
+          pBaseVariants[i] = (uint8_t)D2Common::Seed::UnitGetModuloFromSeed(pRand, pComponents[i]);
         }
       }
 
-      pMonData->pad++;
+      pMonsterNode->pad++;
       nNumChampions--;
       pNewVariants += sizeof(D2MonsterRegionFieldSubStrc);
     }
@@ -426,10 +426,10 @@ void __stdcall SeedRollChampionPack(D2SeedStrc * pSeed, D2MonsterRegionFieldStrc
     if (nParts == 1) {
       nFirst = nSecond = aIndices[0];
     } else if (nParts > 1) {
-      const int nIndex = D2Common::Seed::UnitGetModuloFromSeed(pSeed, nParts);
+      const int nIndex = D2Common::Seed::UnitGetModuloFromSeed(pRand, nParts);
       nFirst = aIndices[nIndex];
       aIndices[nIndex] = aIndices[--nParts];
-      nSecond = aIndices[D2Common::Seed::UnitGetModuloFromSeed(pSeed, nParts)];
+      nSecond = aIndices[D2Common::Seed::UnitGetModuloFromSeed(pRand, nParts)];
     } else {
       return;
     }
@@ -438,25 +438,25 @@ void __stdcall SeedRollChampionPack(D2SeedStrc * pSeed, D2MonsterRegionFieldStrc
       const int nFirstIndex = nFirst;
       int nLeft = nNumChampions;
       do {
-        memcpy(pNewVariants, pBaseVariants, sizeof(pMonData->aArray[0].aComponentVariants));
+        memcpy(pNewVariants, pBaseVariants, sizeof(pMonsterNode->aArray[0].aComponentVariants));
         int nTries = 3;
         BOOL bDuplicate;
         do {
-          pNewVariants[nFirstIndex] = (uint8_t)D2_SeedRollLimited(pSeed, pComponents[nFirstIndex]);
+          pNewVariants[nFirstIndex] = (uint8_t)D2_SeedRollLimited(pRand, pComponents[nFirstIndex]);
           if (nFirst != nSecond) {
-            pNewVariants[nSecond] = (uint8_t)D2_SeedRollLimited(pSeed, pComponents[nSecond]);
+            pNewVariants[nSecond] = (uint8_t)D2_SeedRollLimited(pRand, pComponents[nSecond]);
           }
 
           bDuplicate = FALSE;
-          for (int j = 0; j < pMonData->pad; j++) {
-            if (!memcmp(pNewVariants, pMonData->aArray[j].aComponentVariants, sizeof(pMonData->aArray[j].aComponentVariants))) {
+          for (int j = 0; j < pMonsterNode->pad; j++) {
+            if (!memcmp(pNewVariants, pMonsterNode->aArray[j].aComponentVariants, sizeof(pMonsterNode->aArray[j].aComponentVariants))) {
               nTries--;
               bDuplicate = TRUE;
             }
           }
         } while (bDuplicate && nTries);
 
-        pMonData->pad++;
+        pMonsterNode->pad++;
         pNewVariants += sizeof(D2MonsterRegionFieldSubStrc);
       } while (--nLeft);
     }
@@ -496,7 +496,7 @@ int32_t __fastcall MonRegionRollRandomMonsterType(::SGAMEDATA * pGame, D2Monster
 
     short nMonsterId = pMonData->nClassId;
     D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nMonsterId);
-    if (pMonStatsTxt && pMonStatsTxt->spawn >= 0 && pMonStatsTxt->aFlagBytes[2] & (uint8_t)Fog::BitBuffer::gadwBitMasks[7]) {
+    if (pMonStatsTxt && pMonStatsTxt->spawn >= 0 && pMonStatsTxt->aFlagBytes[2] & (uint8_t)Fog::BitBuffer::gdwBitMasks[7]) {
       if ((int)(D2_SeedRoll(pSeed) % 100) > byBaseClassChance) {
         nMonsterId = pMonStatsTxt->spawn;
       }
@@ -566,7 +566,7 @@ BOOL __fastcall ItemSpellInitUseStackable(::SGAMEDATA * pGame, ::UNIT * pUnit, :
     D2Common::ITEMS::Items::EditItemDataItemFlag(pItem, ITEM_FLAG_CURSOR, 1);
     int nSpellIcon = D2Common::ITEMS::Items::GetSpellIcon(pItem);
     if (nSpellIcon >= 0) {
-      GAME::SCmd::SendSetSpellIcon(UNIT::SUnit::UnitGetClient(pUnit, ".\\SKILLS\\SkillItem.cpp", 0x40), pItem, (uint8_t)nSpellIcon, 0, 1, (uint16_t)eSkill);
+      GAME::SCmd::SendSetSpellIcon(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\SKILLS\\SkillItem.cpp", 0x40), pItem, (uint8_t)nSpellIcon, 0, 1, (uint16_t)eSkill);
     }
 
     return 1;
@@ -610,7 +610,7 @@ static void sClearCursorFlagAndNotifyClient(::UNIT * pUnit) {
       bHasCursorFlag = D2Common::ITEMS::Items::ITEMSDataTestFlagsDebug(pUnitTmp2, ITEM_FLAG_CURSOR, 0x77, ".\\SKILLS\\SkillItem.cpp");
       if (bHasCursorFlag) {
         D2Common::ITEMS::Items::EditItemDataItemFlag(pUnitTmp2, ITEM_FLAG_CURSOR, 0);
-        GAME::SCmd::SendSetSpellIcon(UNIT::SUnit::UnitGetClient(pUnit, ".\\SKILLS\\SkillItem.cpp", 0x7a), pUnitTmp2, 0xff, 1, 0, 0xffff);
+        GAME::SCmd::SendSetSpellIcon(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\SKILLS\\SkillItem.cpp", 0x7a), pUnitTmp2, 0xff, 1, 0, 0xffff);
       }
     }
 }
@@ -696,7 +696,7 @@ BOOL __fastcall TownPortalScrollSpell(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNI
         if (pItem) {
           nItemGUID = UnitGetId(pItem);
           eUnitType = UnitGetType(pItem);
-          GAME::SCmd::SendCmdByteInt(UNIT::SUnit::UnitGetClient(pUnit, ".\\SKILLS\\SkillItem.cpp", 0xda), 0x7c, eUnitType, nItemGUID);
+          GAME::SCmd::SendCmdByteInt(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\SKILLS\\SkillItem.cpp", 0xda), 0x7c, eUnitType, nItemGUID);
         }
 
         return bInTown;
@@ -1255,7 +1255,7 @@ BOOL __fastcall PSpell07OpenCube(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * p
 
       UNIT::SUnit::ClearInteractInfo(pUnit);
       ITEMS::ItemMode::RebuildBookScrollSkillQuantities(pGame, pUnit);
-      pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\SKILLS\\SkillItem.cpp", 0x3b3);
+      pClient = UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\SKILLS\\SkillItem.cpp", 0x3b3);
       GAME::SCmd::SendTradeRequest(pClient, 0x11);
     }
     if (!pItem) {
@@ -1265,7 +1265,7 @@ BOOL __fastcall PSpell07OpenCube(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT * p
     }
 
     UNIT::SUnit::SetInteractInfo(pUnit, UNIT_ITEM, nInteractGUID);
-    pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\SKILLS\\SkillItem.cpp", 0x3c1);
+    pClient = UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\SKILLS\\SkillItem.cpp", 0x3c1);
     GAME::SCmd::SendTradeRequest(pClient, 0x15);
     ITEMS::ItemMode::RebuildBookScrollSkillQuantities(pGame, pUnit);
     return 0;
@@ -1376,7 +1376,7 @@ int32_t __fastcall DispatchItemSpell(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT
           sClearCursorFlagAndNotifyClient(pUnit);
           nSpellIdx = UnitGetId(pSpellItem);
           eUnitType = UnitGetType(pSpellItem);
-          GAME::SCmd::SendCmdByteInt(UNIT::SUnit::UnitGetClient(pUnit, ".\\SKILLS\\SkillItem.cpp", 0x46f), 0x7c, eUnitType, nSpellIdx);
+          GAME::SCmd::SendCmdByteInt(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\SKILLS\\SkillItem.cpp", 0x46f), 0x7c, eUnitType, nSpellIdx);
           return 0;
         }
       }
@@ -1387,7 +1387,7 @@ int32_t __fastcall DispatchItemSpell(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT
           sClearCursorFlagAndNotifyClient(pUnit);
           nSpellIdx = UnitGetId(pSpellItem);
           eUnitType = UnitGetType(pSpellItem);
-          GAME::SCmd::SendCmdByteInt(UNIT::SUnit::UnitGetClient(pUnit, ".\\SKILLS\\SkillItem.cpp", 0x47f), 0x7c, eUnitType, nSpellIdx);
+          GAME::SCmd::SendCmdByteInt(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\SKILLS\\SkillItem.cpp", 0x47f), 0x7c, eUnitType, nSpellIdx);
         }
 
         return _bHasCursorFlag;
@@ -1483,14 +1483,14 @@ BOOL __fastcall SrvDoFuncUseScrollOrBook(::SGAMEDATA * pGame, ::UNIT * pUnit, eD
 // 1.14d mac: 00258f7e
 void __fastcall ProcessPeriodicAuraTick(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nOwnerGUID, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillsTxt* pSkillTxt = pUnit && (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
-    if (!(pSkillTxt && pSkillTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[5] && pSkillTxt->wAuraState >= 0 && (int)pSkillTxt->wAuraState < D2Common::ITEMS::Items::sgptDataTable->nStates)) {
+    if (!(pSkillTxt && pSkillTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gdwBitMasks[5] && pSkillTxt->wAuraState >= 0 && (int)pSkillTxt->wAuraState < D2Common::ITEMS::Items::sgptDataTable->nStates)) {
       return;
     }
 
     GAME::Event::RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_PERIODICSTATS, nOwnerGUID);
     int32_t pNextFrame = SkillsServer::CalcPerDelayInterval(pGame, pUnit, pSkillTxt, eSkill, nSkillLvl);
     GAME::Event::SetEvent(pGame, pUnit, 9, pNextFrame, nOwnerGUID, eSkill);
-    if (!(pSkillTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[7])) {
+    if (!(pSkillTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gdwBitMasks[7])) {
       return;
     }
 
@@ -1500,7 +1500,7 @@ void __fastcall ProcessPeriodicAuraTick(::SGAMEDATA * pGame, ::UNIT * pUnit, int
 // 1.14d mac: 002590be
 void __fastcall DeactivateAura(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nOwnerGUID, eD2Skills eSkill) {
     D2SkillsTxt* pSkillTxt = pUnit && (int)eSkill >= 0 && (int)eSkill < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
-    if (!(pSkillTxt && pSkillTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[5])) {
+    if (!(pSkillTxt && pSkillTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gdwBitMasks[5])) {
       return;
     }
 
@@ -1648,10 +1648,10 @@ BOOL __fastcall ItemEventKnockback(::SGAMEDATA * pGame, uint32_t nUnitEvent, ::U
       D2MonStats2Txt* pMonStats2;
       pMonStats2 = D2Common::DATATBLS::MonsterTbls::MonStatsGetMonStats2(GetClassIdInline(pTarget));
       if (pMonStats2) {
-        if (Fog::BitBuffer::gadwBitMasks[3] & pMonStats2->aFlagBytes[1]) {
+        if (Fog::BitBuffer::gdwBitMasks[3] & pMonStats2->aFlagBytes[1]) {
           nSizeThreshMask = 0x20;
         } else {
-          if (Fog::BitBuffer::gadwBitMasks[2] & pMonStats2->aFlagBytes[1]) {
+          if (Fog::BitBuffer::gdwBitMasks[2] & pMonStats2->aFlagBytes[1]) {
             nSizeThreshMask = 0x80;
           }
         }
@@ -2118,7 +2118,7 @@ BOOL __fastcall ItemEventCastOnAttack(::SGAMEDATA * pGame, uint32_t nUnitEvent, 
     if (!pSkillsTxt) {
       return 0;
     }
-    if (pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[5]) {
+    if (pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gdwBitMasks[5]) {
       if (pTarget) {
         Monster::AI::SkillCastOnTargetUnit(pTarget, eProcSkill, nSkillLevel, pTarget, 0);
         return 1;
@@ -2272,7 +2272,7 @@ BOOL __fastcall ReanimateMonsterCallback(::SGAMEDATA * pGame, uint32_t nUnitEven
       return 0;
     }
 
-    pRevived->eUnitFlags |= UNITFLAG_NOXP | UNITFLAG_NOTC | UNITFLAG_ISVALIDTARGET | UNITFLAG_CANBEATTACKED | UNITFLAG_TARGETABLE;
+    pRevived->eUnitFlags |= UNITFLAG_NOXP | UNIT_MASK_SPAWNNOITEM | UNITFLAG_ISVALIDTARGET | UNITFLAG_CANBEATTACKED | UNITFLAG_TARGETABLE;
     Monster::AI::AttachCorrectAiFuncToMonster(pGame, pRevived, UNIT::Monster::GetAiGeneral(pRevived), 0);
     Monster::RescheduleThink(pGame, pRevived);
     Ai::AiGeneral::AssignMinionOwner(pGame, pRevived, GetGUIDInline(pOwnerUnit), GetTypeInline(pOwnerUnit), 0, 0);
@@ -2280,7 +2280,7 @@ BOOL __fastcall ReanimateMonsterCallback(::SGAMEDATA * pGame, uint32_t nUnitEven
     GAME::Event::RemoveUnitTimersByType(pGame, pRevived, UNITEVENTCALLBACK_AITHINK, 0);
     GAME::Event::SetEvent(pGame, pRevived, 2, pGame->dwGameFrame + 0x19, 0, 0);
     UNIT::SUnit::SetAlignment(pRevived, '\x02', 0);
-    pRevived->eUnitFlags |= UNITFLAG_ISREVIVE;
+    pRevived->eUnitFlags |= UNIT_MASK_PET;
     D2Common::DATATBLS::ItemStats::SetState(pRevived, UNIT_STATE_REVIVE, 1);
     Monsters::InitUmods(pGame, pRevived, 0x15, 0);
     GAME::Event::SetEvent(pGame, pRevived, 7, pGame->dwGameFrame + 0x5dc, 0, 0);
@@ -2370,7 +2370,7 @@ BOOL __fastcall ItemEventLaunchMissileOnOwner(::SGAMEDATA * pGame, uint32_t nUni
     }
 
     D2MissilesTxt* pMissileTxt = D2Common::DATATBLS::MissileTbls::GetMissleById(UnitGetClass(pTarget));
-    if (pMissileTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) {
+    if (pMissileTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gdwBitMasks[1]) {
       D2SkillArgStrc sSkillArg;
       memset(&sSkillArg, 0, sizeof(sSkillArg));
       sSkillArg.nFlags = 0x20;

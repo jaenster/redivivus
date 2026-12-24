@@ -304,7 +304,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) DC6Block {
     /* 0x14 */ int nAllocSize;
     /* 0x18 */ intptr_t nNextBlock; // on disk a 32-bit field; after load the frame's 0x2c-byte renderer record (GetDC6BlockPixelData), so pointer-sized in memory
     /* 0x1C */ int dwControlSize;
-    /* 0x20 */ char data[0];
+    /* 0x20 */ char bControlData[0];
 }; D2_PACKED_END
 #endif // D2_DEFINED_DC6Block
 #ifndef D2_DEFINED_FORMS_AnimFrameStrc
@@ -369,7 +369,7 @@ struct D2CharSelCompStrc * __stdcall AllocCharSelectComponent(uint32_t nPlayerCl
 } // namespace D2Win::Src::D2Comp
 namespace D2Win::Src::D2WinAccountList {
 BOOL __stdcall Push(struct D2ControlMsg * pControlMsg);
-BOOL __fastcall Draw(::D2WinAccountList * pAccountList);
+BOOL __fastcall Draw(::D2WinAccountList * pListData);
 ::D2WinAccountList * __fastcall D2WinAccountList(int32_t nPosX, int32_t nPosY, int32_t nSizeX, int32_t nSizeY, int32_t nUserData, uint32_t * pdwFontData);
 } // namespace D2Win::Src::D2WinAccountList
 namespace D2Win::Src::D2WinArchive {
@@ -479,7 +479,7 @@ BOOL __stdcall Push(struct D2ControlMsg * pControlMsg);
 ::D2WinImage * __fastcall D2WinImage(int32_t nPosX, int32_t nPosY, int32_t nSizeX, int32_t nSizeY, struct DC6 * pDC6, OnPress pfnOnPress, struct D2WinImageHitArea * pHitAreas, ::Key pKey);
 } // namespace D2Win::Src::D2WinImage
 namespace D2Win::Src::D2WinList {
-BOOL __fastcall Draw(::D2WinList * pList);
+BOOL __fastcall Draw(::D2WinList * pListData);
 BOOL __stdcall Push(struct D2ControlMsg * pControlMsg);
 BOOL __stdcall ListCheck(struct D2ControlMsg * pList);
 BOOL __stdcall Key(struct D2ControlMsg * pControlMsg);
@@ -504,7 +504,7 @@ BOOL __stdcall FormsFreeAnyForm(struct D2ControlStrc * * pForm);
 void __fastcall SetControlVisible(struct D2ControlStrc * pControl, BOOL bVisible);
 // Returns bit 0 of control flags (offset +8), checking visibility/enabled state. Halts on null pointer.
 BOOL __fastcall GetControlVisible(struct D2ControlStrc * pChild);
-// Sets (bActive != 0) or clears bit 2 (gadwBitMasks[2] = 4) of pChild->dwState (+0x8); halts (line 844) on NULL.
+// Sets (bActive != 0) or clears bit 2 (gdwBitMasks[2] = 4) of pChild->dwState (+0x8); halts (line 844) on NULL.
 // Every control constructor sets this bit and every control Draw/Push/Key/Mouse handler skips the control while it is clear, so it is the active flag (drawn and takes input), not a disabled flag.
 // Provenance: asm 004f9740..004f9779; set at creation e.g. 005012d3 (D2WinButton), tested e.g. 005010c1 (button Push), 004fbf71 (textbox Draw).
 void __fastcall SetControlActive(struct D2ControlStrc * pChild, BOOL bActive);

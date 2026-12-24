@@ -307,7 +307,7 @@ void __fastcall ThinkMosquitoNest(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParam
     if (pAiParam->nDistanceToTarget <= pMonStats->aip[1][pGame->bDifficultyLevel]) {
       if (pAiGeneral->nArgs[1] > pMonStats->aip[0][pGame->bDifficultyLevel]) {
         if (pUnit) {
-          pUnit->eUnitFlags |= UNITFLAG_NOTC;
+          pUnit->eUnitFlags |= UNIT_MASK_SPAWNNOITEM;
         }
 
         CommandSkillAtPosition(pGame, pUnit, MMODE_DEATH, 0, 0);
@@ -2608,7 +2608,7 @@ void __fastcall HirelingSelectAndCastSkill(::SGAMEDATA * pGame, ::UNIT * pUnit, 
         if (nSkillId > 0) {
           D2SkillsTxt* pSkillsTxt = D2Common::Skills::TXT_Skills_GetLineInline((eD2Skills)nSkillId);
           // skills.txt flag bit 5: aura
-          if (pSkillsTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[5]) {
+          if (pSkillsTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gdwBitMasks[5]) {
             SKILLS::SkillsServer::SelectSkill(pUnit, 0, (eD2Skills)nSkillId, -1);
             PlanNextAiMove(pGame, pUnit, 10);
             return;
@@ -2621,7 +2621,7 @@ void __fastcall HirelingSelectAndCastSkill(::SGAMEDATA * pGame, ::UNIT * pUnit, 
     }
 
     switch (D2Common::DATATBLS::MonsterTbls::ValidateClassIdInline(nMonStatIdx)) {
-      case MonsterUnitRogueScout:
+      case MONSTERCLASS_ROGUEHIREABLE:
         UnitCastSkill(pGame, pUnit, pMonStats->aSkMode[0], pMonStats->aSkill[0], pUnit2, 0, 0);
         return;
       case MonsterUnitGuard:
@@ -2721,7 +2721,7 @@ void __fastcall ThinkHireable(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc
     int32_t nClassId = D2Common::Units::GetClassIdInline(pUnit);
     ::UNIT* pOwner = Ai::AiGeneral::GetOwnerUnit(pUnit);
     if (!pOwner) {
-      if (nClassId == MonsterUnitRogueScout) {
+      if (nClassId == MONSTERCLASS_ROGUEHIREABLE) {
         AttachCorrectAiFuncToMonster(pGame, pUnit, pAiParam->ptAi, 5);
       } else {
         AttachCorrectAiFuncToMonster(pGame, pUnit, pAiParam->ptAi, 6);
@@ -2732,7 +2732,7 @@ void __fastcall ThinkHireable(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc
     }
 
     if (UnitGetType(pOwner) != UNIT_PLAYER) {
-      if (nClassId == MonsterUnitRogueScout) {
+      if (nClassId == MONSTERCLASS_ROGUEHIREABLE) {
         AttachCorrectAiFuncToMonster(pGame, pUnit, pAiParam->ptAi, 5);
         PlanNextAiMove(pGame, pUnit, 10);
         return;
@@ -3306,7 +3306,7 @@ static D2_FORCEINLINE uint32_t MonStatsGenericSpawnFlag(int nClassId) {
     if (!pMonStatsTxt) {
       return 0;
     }
-    return (uint32_t)pMonStatsTxt->aFlagBytes[(int)TxtMonStatsField0x0c_ns::genericSpawn >> 3] & Fog::BitBuffer::gadwBitMasks[TxtMonStatsField0x0c_ns::genericSpawn & 7];
+    return (uint32_t)pMonStatsTxt->aFlagBytes[(int)TxtMonStatsField0x0c_ns::genericSpawn >> 3] & Fog::BitBuffer::gdwBitMasks[TxtMonStatsField0x0c_ns::genericSpawn & 7];
 }
 
 // Picks a random spawnable monster class from the current level's MonsterRegion table for use by generic-spawner AI. Uses pUnit's RNG seed to select an entry with genericSpawn=1; falls back to a linear scan if the random pick is invalid. Writes the chosen classId to *pClassId (the caller passes the AI's nMinionSpawnClassId). Always returns true.
@@ -3353,7 +3353,7 @@ void __fastcall ThinkGenericSpawner(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiPar
         bFound = GetRandomMonsterClassForLevel(pGame, pUnit, &pAiGeneral->nMinionSpawnClassId);
         if (!bFound) {
           if (pUnit) {
-            pUnit->eUnitFlags |= UNITFLAG_NOTC;
+            pUnit->eUnitFlags |= UNIT_MASK_SPAWNNOITEM;
           }
 
           CommandSkillAtPosition(pGame, pUnit, MMODE_DEATH, 0, 0);
@@ -3363,7 +3363,7 @@ void __fastcall ThinkGenericSpawner(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiPar
       if (nDistToTarget <= 0x14) {
         if (pAiGeneral->nArgs[1] >= (int)pMonStats->aip[2][pGame->bDifficultyLevel]) {
           if (pUnit) {
-            pUnit->eUnitFlags |= UNITFLAG_NOTC;
+            pUnit->eUnitFlags |= UNIT_MASK_SPAWNNOITEM;
           }
 
           CommandSkillAtPosition(pGame, pUnit, MMODE_DEATH, 0, 0);
@@ -5745,7 +5745,7 @@ void __fastcall ThinkHydra(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc * 
     PlanNextAiMove(pGame, pUnit, 10);
 }
 
-// AI tick for Trapped Soul monster. Sets UNITFLAG_NOTC (no collision). If target is absent or farther than 4 units, idles (mode 8/15). On first engage (nArgs[0]==0) performs a charge attack (mode 9) and records game frame in nArgs[1]. On subsequent ticks, compares target vs self position and selects left (mode 4), right (mode 5), or idle (mode 8) attack direction based on relative coords; resets cooldown (nArgs[1]) to ~35 or 5 frames accordingly.
+// AI tick for Trapped Soul monster. Sets UNIT_MASK_SPAWNNOITEM (no collision). If target is absent or farther than 4 units, idles (mode 8/15). On first engage (nArgs[0]==0) performs a charge attack (mode 9) and records game frame in nArgs[1]. On subsequent ticks, compares target vs self position and selects left (mode 4), right (mode 5), or idle (mode 8) attack direction based on relative coords; resets cooldown (nArgs[1]) to ~35 or 5 frames accordingly.
 // 1.14d mac: 002a88d9
 void __fastcall ThinkTrappedSoul(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc * pAiParam) {
     POINT ptTargetPos;
@@ -5759,7 +5759,7 @@ void __fastcall ThinkTrappedSoul(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamS
     D2AiGeneralStrc* pAiGeneral;
     pAiGeneral = pAiParam->ptAi;
     if (pUnit) {
-      pUnit->eUnitFlags |= UNITFLAG_NOTC;
+      pUnit->eUnitFlags |= UNIT_MASK_SPAWNNOITEM;
     }
 
     D2Common::Units::GetCoords(pUnit, &ptUnitPos);
@@ -5812,7 +5812,7 @@ void __fastcall Think7TIllusion(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamSt
     D2AiGeneralStrc* pAiGeneral = pAiParam->ptAi;
     if (pAiGeneral->nArgs[1] == 1) {
       if (pUnit) {
-        pUnit->eUnitFlags |= UNITFLAG_NOTC;
+        pUnit->eUnitFlags |= UNIT_MASK_SPAWNNOITEM;
       }
 
       CommandSkillAtPosition(pGame, pUnit, MMODE_DEATH, 0, 0);
@@ -5879,7 +5879,7 @@ void __fastcall ThinkDarkWanderer(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParam
         nDistToSpawn = GetDistanceToCoords(pUnit, sSpawnCoord.nX, sSpawnCoord.nY);
         if (nDistToSpawn < 2) {
           if (pUnit) {
-            pUnit->eUnitFlags |= UNITFLAG_NOTC;
+            pUnit->eUnitFlags |= UNIT_MASK_SPAWNNOITEM;
           }
 
           CommandSkillAtPosition(pGame, pUnit, MMODE_DEATH, 0, 0);
@@ -5893,7 +5893,7 @@ void __fastcall ThinkDarkWanderer(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParam
           return;
         }
         if (pUnit) {
-          pUnit->eUnitFlags |= UNITFLAG_NOTC;
+          pUnit->eUnitFlags |= UNIT_MASK_SPAWNNOITEM;
         }
 
         CommandSkillAtPosition(pGame, pUnit, MMODE_DEATH, 0, 0);
@@ -6272,7 +6272,7 @@ int __fastcall CheckSkillConditions(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT 
                 return 0;
             }
           }
-          if ((pSkillTxt->aitype != '\x02' || (pSkillTxt->wAuraState <= 0 || (bCanSummon = D2Common::DATATBLS::ItemStats::StatsGetState(pTargetUnit, (int)pSkillTxt->wAuraState) , !bCanSummon)) && (pSkillTxt->wAuraTargetState <= 0 || (bCanSummon = D2Common::DATATBLS::ItemStats::StatsGetState(pAuraStatList, (int)pSkillTxt->wAuraTargetState) , !bCanSummon))) && (!(pSkillTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2]) || pSkillTxt->wAuraState <= 0 || (bCanSummon = D2Common::DATATBLS::ItemStats::StatsGetState(pTargetUnit, (int)pSkillTxt->wAuraState) , !bCanSummon) || (pStatList = D2Common::Stats::StatsEx::GetStatsByState(pTargetUnit, (int)pSkillTxt->wAuraState) , !pStatList || (nCooldownOrSummonFlag = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, (int)pSkillTxt->wAuraStat[0], 0) , nCooldownOrSummonFlag < 3)))) {
+          if ((pSkillTxt->aitype != '\x02' || (pSkillTxt->wAuraState <= 0 || (bCanSummon = D2Common::DATATBLS::ItemStats::StatsGetState(pTargetUnit, (int)pSkillTxt->wAuraState) , !bCanSummon)) && (pSkillTxt->wAuraTargetState <= 0 || (bCanSummon = D2Common::DATATBLS::ItemStats::StatsGetState(pAuraStatList, (int)pSkillTxt->wAuraTargetState) , !bCanSummon))) && (!(pSkillTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gdwBitMasks[2]) || pSkillTxt->wAuraState <= 0 || (bCanSummon = D2Common::DATATBLS::ItemStats::StatsGetState(pTargetUnit, (int)pSkillTxt->wAuraState) , !bCanSummon) || (pStatList = D2Common::Stats::StatsEx::GetStatsByState(pTargetUnit, (int)pSkillTxt->wAuraState) , !pStatList || (nCooldownOrSummonFlag = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, (int)pSkillTxt->wAuraStat[0], 0) , nCooldownOrSummonFlag < 3)))) {
             return 1;
           }
         }
@@ -6582,10 +6582,10 @@ uint32_t __fastcall IsValidResurrectionTarget(::UNIT * pUnit, ::UNIT * pUnit2) {
     if (!pMonStats) {
       return 0;
     }
-    if (Fog::BitBuffer::gadwBitMasks[0] & pMonStats->aFlagBytes[1]) {
+    if (Fog::BitBuffer::gdwBitMasks[0] & pMonStats->aFlagBytes[1]) {
       return 0;
     }
-    if (!(Fog::BitBuffer::gadwBitMasks[7] & pMonStats->aFlagBytes[1])) {
+    if (!(Fog::BitBuffer::gdwBitMasks[7] & pMonStats->aFlagBytes[1])) {
       return 0;
     }
     if (UnitGetType(pUnit2) == UNIT_PLAYER) {
@@ -7050,7 +7050,7 @@ void __fastcall ThinkShadowMaster(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParam
             if (bInCombat || nDistToTarget <= 25) {
               nBase += 10;
             }
-            if (pSkillTxt->aFlagBytes[0] & Fog::BitBuffer::gadwBitMasks[2]) {
+            if (pSkillTxt->aFlagBytes[0] & Fog::BitBuffer::gdwBitMasks[2]) {
               D2StatListExStrc* pStatList = pSkillTxt->wAuraState > 0 && D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, (int)pSkillTxt->wAuraState) ? D2Common::Stats::StatsEx::GetStatsByState(pUnit, (int)pSkillTxt->wAuraState) : nullptr;
               if (pStatList) {
                 int nAuraStat = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, (int)pSkillTxt->wAuraStat[0], 0);
@@ -7173,7 +7173,7 @@ void __fastcall ThinkShadowMaster(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParam
             if (bInCombat || nDistToTarget <= 25) {
               nBase += 10;
             }
-            if (pSkillTxt->aFlagBytes[0] & Fog::BitBuffer::gadwBitMasks[2]) {
+            if (pSkillTxt->aFlagBytes[0] & Fog::BitBuffer::gdwBitMasks[2]) {
               D2StatListExStrc* pStatList = pSkillTxt->wAuraState > 0 && D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, (int)pSkillTxt->wAuraState) ? D2Common::Stats::StatsEx::GetStatsByState(pUnit, (int)pSkillTxt->wAuraState) : nullptr;
               if (pStatList) {
                 int nAuraStat = D2Common::Stats::StatsEx::GetBaseStatValue(pStatList, (int)pSkillTxt->wAuraStat[0], 0);
@@ -8139,7 +8139,7 @@ void __fastcall ThinkWussie(::SGAMEDATA * pGame, ::UNIT * pUnit, D2AiParamStrc *
             tPacket.nPacketId = 0x8a;
             tPacket.nUnitType = 1;
             tPacket.nUnitGUID = GetGUIDInline(pUnit);
-            GAME::SCmd::SendNpcWantsInteract(UNIT::SUnit::UnitGetClient(pNearestPlayer, ".\\Ai\\AiThink4.cpp", 0x14ff), &tPacket);
+            GAME::SCmd::SendNpcWantsInteract(UNIT::SUnit::UnitGetClientDebug(pNearestPlayer, ".\\Ai\\AiThink4.cpp", 0x14ff), &tPacket);
           }
         }
       }

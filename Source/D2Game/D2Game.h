@@ -2268,7 +2268,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2ResistTableEntry {
     /* 0x0C */ eD2UnitStat ePierceStat; // pierce/-resist stat
     /* 0x10 */ eD2UnitStat eAbsorbPctStat; // absorb-percent stat
     /* 0x14 */ eD2UnitStat eAbsorbFlatStat; // absorb-flat stat
-    /* 0x18 */ int nDisplayIndex; // element/display index
+    /* 0x18 */ int nReductionIndex; // element/display index
     /* 0x1C */ int nFlag7; // skip-when-attacker-monster flag
     /* 0x20 */ int nEnabled; // entry-enabled flag
     /* 0x24 */ char * nEventId; // log/event id
@@ -2459,7 +2459,7 @@ struct D2SUnitProxyStrc_Line0x85 {
 #ifndef D2_DEFINED_D2TaskQueueSlotStrc
 #define D2_DEFINED_D2TaskQueueSlotStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2TaskQueueSlotStrc {
-    /* 0x00 */ uint32_t nSlotIndex; // index into gaTaskQueueHeadArray / aTaskQueueCriticalSections (0..31); stored at 005649c9
+    /* 0x00 */ uint32_t dwTaskQ; // index into gaTaskQueueHeadArray / aTaskQueueCriticalSections (0..31); stored at 005649c9
     /* 0x04 */ int32_t nTaskCount; // tasks enqueued into this slot; 0 at 005649cb, +1 per task at 00564ad6
     /* 0x08 */ D2LinkNodeStrc sTaskList; // self-linked head of this slot's task list (005649d2..005649d7)
     /* 0x10 */ D2LinkNodeStrc sSlotLink; // link in the gsTaskQueueListHead ring of slots
@@ -2545,7 +2545,7 @@ struct D2UnitFindArgStrc {
     /* 0x18 */ int nMaxArrayEntries;
     /* 0x1C */ int nIndex;
     /* 0x20 */ POINT * pCoords;
-    /* 0x24 */ int (__fastcall *fpUnitTest)(struct UNIT *, struct D2UnitFindArgStrc *);
+    /* 0x24 */ int (__fastcall *pfnFind)(struct UNIT *, struct D2UnitFindArgStrc *);
     /* 0x28 */ int nReserved28; // Reserved/scratch; zeroed, never read or written by any unit-find consumer.
     /* 0x2C */ int nReserved2c; // Reserved/scratch; zeroed, never read or written by any unit-find consumer.
     /* 0x30 */ int nReserved30; // Reserved/scratch; zeroed, never read or written by any unit-find consumer.

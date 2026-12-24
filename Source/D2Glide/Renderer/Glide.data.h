@@ -77,7 +77,7 @@ extern grConstantColorValue GLIDEDLL_grConstantColorValue_4;
 extern HMODULE lpGLIDE3x_dll;
 extern uint32_t gbGlideIsDebugBuild;
 extern int gnGlideSecondaryTMUCount[2];
-extern uint32_t ghGlideWindow;
+namespace D2Glide { extern uint32_t sgfWindowOpen; }
 extern uint32_t sgfInitialized;
 extern uint32_t gbPlayingCutScene;
 extern int gbWINDOWED;

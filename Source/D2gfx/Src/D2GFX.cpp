@@ -92,15 +92,15 @@ uint32_t gnGfxOverlayMode = 0; D2_GLOBAL_GUARD(gnGfxOverlayMode, "D2gfx::D2GFX::
 uint8_t gaDirectDrawDitherPaletteRemap[1024] = {}; D2_GLOBAL_GUARD(gaDirectDrawDitherPaletteRemap, "gaDirectDrawDitherPaletteRemap");
 D2RenderStatisticsStrc gnTextureMemoryUsageBytes = {}; D2_GLOBAL_GUARD(gnTextureMemoryUsageBytes, "gnTextureMemoryUsageBytes");
 D2RendererCoreStrc * RENDERER_SelectedRendererCore = 0; D2_GLOBAL_GUARD(RENDERER_SelectedRendererCore, "RENDERER_SelectedRendererCore");
-int RENDERER_nWindowWidth = 0; D2_GLOBAL_GUARD(RENDERER_nWindowWidth, "RENDERER_nWindowWidth");
-int RENDERER_nWindowHeight = 0; D2_GLOBAL_GUARD(RENDERER_nWindowHeight, "RENDERER_nWindowHeight");
+int gnBufferWidth = 0; D2_GLOBAL_GUARD(gnBufferWidth, "gnBufferWidth");
+int gnBufferHeight = 0; D2_GLOBAL_GUARD(gnBufferHeight, "gnBufferHeight");
 HWND gnGlideWindowHandle = 0; D2_GLOBAL_GUARD(gnGlideWindowHandle, "gnGlideWindowHandle");
 int gnRenderState = 0; D2_GLOBAL_GUARD(gnRenderState, "gnRenderState");
 D2GfxSettingsStrc * pD2GFXRenderedDataStrc = 0; D2_GLOBAL_GUARD(pD2GFXRenderedDataStrc, "pD2GFXRenderedDataStrc");
 ::D2GfxHelperStrc * D2GfxRendereInitFunctionsStrc = 0; D2_GLOBAL_GUARD(D2GfxRendereInitFunctionsStrc, "D2GfxRendereInitFunctionsStrc");
 BYTE * * gpPaletteTable = 0; D2_GLOBAL_GUARD(gpPaletteTable, "gpPaletteTable");
 // also labelled: ppvBits_007c9154
-BYTE * gpRenderBackBufferBits = 0; D2_GLOBAL_GUARD(gpRenderBackBufferBits, "gpRenderBackBufferBits");
+BYTE * gpbOffscreenBuffer = 0; D2_GLOBAL_GUARD(gpbOffscreenBuffer, "gpbOffscreenBuffer");
 static LPCSTR gpszWindowClassName = 0; D2_STATIC_GUARD(gpszWindowClassName, "gpszWindowClassName");
 // also labelled: ?rInitialWindowRect@@3UtagRECT@@A, Ordinal_24, lpRect_007c9160
 tagRECT rInitialWindowRect = {}; D2_GLOBAL_GUARD(rInitialWindowRect, "rInitialWindowRect");

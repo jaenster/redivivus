@@ -1330,7 +1330,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
                 (void*)pF->nfpDrawWallTile, (void*)pF->nfpDrawBlendedVisTile,
                 (void*)pF->nfpDrawRoofTile);
         }
-        // nClipBottom for every wall blit is RENDERER_nWindowHeight + 0x20. If that global
+        // nClipBottom for every wall blit is gnBufferHeight + 0x20. If that global
         // is 0 the walls clip to the top 32 pixels while floors, which do not use this
         // clip, keep drawing - a thin lit band at the top of the view.
         wsprintfA(lOut,
@@ -1342,8 +1342,8 @@ static void HandleLine(char* line, char* reply, int replyMax) {
             nZero, nNonZero, nMax, nNonZero ? nSum / nNonZero : 0, nColl,
             (unsigned)D2Client::GAME::View::gnLastLightmapUpdateFrame,
             (int)D2Client::GAME::Game::GnRecordingIndex(),
-            RENDERER_nWindowWidth, RENDERER_nWindowHeight,
-            RENDERER_nWindowHeight + 0x20,
+            gnBufferWidth, gnBufferHeight,
+            gnBufferHeight + 0x20,
             (int)D2Win::Src::D2WinMain::D2GFX_eRendererMode, (int)D2gfx::D2GFX::gtGfxSystem.eDispType, szFns,
             D2gfx::gnMinTileDrawY, D2gfx::gnTileClipYMin, D2gfx::gnTileInnerClipXMin,
             D2gfx::gnTileInnerClipYMin, D2gfx::gnTileInnerClipYMinRow,

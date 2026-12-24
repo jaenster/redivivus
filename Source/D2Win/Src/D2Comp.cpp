@@ -1780,7 +1780,7 @@ static void __stdcall sBuildCOFFilePath(int32_t nPlayerClassId, int32_t nAnimMod
     char szHitClass[4];
     char szMode[4];
     char szClass[4];
-    if (!((uint32_t)nPlayerClassId < 0x19)) {
+    if (!((uint32_t)nPlayerClassId < COMPOSITEUNITCLASS_NUMCLASSES)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (char*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x488);
       exit(-1);
     }
@@ -1977,7 +1977,7 @@ void __fastcall PopulateComponentFromCOF(D2CharSelCompStrc * pCOFData, D2GfxData
 static void __stdcall sInitComponentEntry(int32_t nAnimMode, int32_t nWeaponClass, D2CharSelCompStrc * nCOFContext, uint8_t bComponentType, D2GfxDataStrc * pGfxData, DC6 * nCOFData) {
     pGfxData->pDC6 = nCOFData;
     pGfxData->nDirection = nAnimMode;
-    pGfxData->nFrameNumber = nWeaponClass;
+    pGfxData->dwCel = nWeaponClass;
     pGfxData->nComponentType = bComponentType;
     PopulateComponentFromCOF(nCOFContext, pGfxData);
     pGfxData->dwRenderFlags |= 2;
@@ -2495,7 +2495,7 @@ static int32_t __stdcall sLoadLayerSpritesAndCalcHeight(uint8_t * pbLayerCount, 
         memset(&sGfxData, 0, sizeof(sGfxData));
         sGfxData.pDC6 = 0;
         sGfxData.nDirection = (int)bPaletteShift;
-        sGfxData.nFrameNumber = nFrameNumber;
+        sGfxData.dwCel = nFrameNumber;
         sGfxData.nComponentType = eComponent;
         PopulateComponentFromCOF(nCOFContext, &sGfxData);
         sGfxData.dwRenderFlags |= 2;
@@ -2523,7 +2523,7 @@ void __fastcall DrawUnitShadow(D2CharSelCompStrc * pCompositeUnit) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5b3);
       exit(-1);
     }
-    if (!(pCompositeUnit->nFlags & Fog::BitBuffer::gadwBitMasks[0]) || !(pCompositeUnit->nFlags & Fog::BitBuffer::gadwBitMasks[2])) {
+    if (!(pCompositeUnit->nFlags & Fog::BitBuffer::gdwBitMasks[0]) || !(pCompositeUnit->nFlags & Fog::BitBuffer::gdwBitMasks[2])) {
       return;
     }
 
@@ -2583,12 +2583,12 @@ BOOL __fastcall DrawCompositeUnit(D2CharSelCompStrc * pCompositeUnit, int32_t nD
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5f3);
       exit(-1);
     }
-    if (!(pCompositeUnit->nFlags & Fog::BitBuffer::gadwBitMasks[0])) {
+    if (!(pCompositeUnit->nFlags & Fog::BitBuffer::gdwBitMasks[0])) {
       return FALSE;
     }
 
     D2GfxDataStrc sGfxData;
-    if (pCompositeUnit->nFlags & Fog::BitBuffer::gadwBitMasks[10]) {
+    if (pCompositeUnit->nFlags & Fog::BitBuffer::gdwBitMasks[10]) {
       DC6* sghSelectedCelFile = gpPentaSpinCursorDC6;
       if (!sghSelectedCelFile) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5fe);
@@ -2596,7 +2596,7 @@ BOOL __fastcall DrawCompositeUnit(D2CharSelCompStrc * pCompositeUnit, int32_t nD
       }
 
       memset(&sGfxData, 0, sizeof(sGfxData));
-      sGfxData.nFrameNumber = gnPentaSpinCursorFrame;
+      sGfxData.dwCel = gnPentaSpinCursorFrame;
       sGfxData.pDC6 = sghSelectedCelFile;
       sGfxData.nDirection = 0;
       D2gfx::D2GFX::DrawImage(&sGfxData, pCompositeUnit->nScreenX + 5, pCompositeUnit->nScreenY - 5, -1, DRAW_LIGHTTRANSPARENT, nullptr);
@@ -2610,7 +2610,7 @@ BOOL __fastcall DrawCompositeUnit(D2CharSelCompStrc * pCompositeUnit, int32_t nD
       memset(&sGfxData, 0, sizeof(sGfxData));
       sGfxData.pDC6 = pEmblemDC6;
       sGfxData.nDirection = 0;
-      sGfxData.nFrameNumber = 0;
+      sGfxData.dwCel = 0;
       sGfxData.bLoaded = 1;
       D2gfx::D2GFX::DrawImage(&sGfxData, pCompositeUnit->nScreenX - 0x14, pCompositeUnit->nScreenY - 0x3c, -1, DRAW_SOLID, &sPalShift);
     }
@@ -2641,11 +2641,11 @@ BOOL __fastcall DrawCompositeUnit(D2CharSelCompStrc * pCompositeUnit, int32_t nD
     }
 
     DRAWMODE eDrawMode;
-    if (pCompositeUnit->nFlags & Fog::BitBuffer::gadwBitMasks[5] && pCompositeUnit->nFlags & Fog::BitBuffer::gadwBitMasks[4]) {
+    if (pCompositeUnit->nFlags & Fog::BitBuffer::gdwBitMasks[5] && pCompositeUnit->nFlags & Fog::BitBuffer::gdwBitMasks[4]) {
       eDrawMode = DRAW_TRANSPARENT;
     } else {
       eDrawMode = DRAW_SOLID;
-      if (pCompositeUnit->nFlags & Fog::BitBuffer::gadwBitMasks[0xd]) {
+      if (pCompositeUnit->nFlags & Fog::BitBuffer::gdwBitMasks[0xd]) {
         eDrawMode = DRAW_TRANSPARENT;
       }
     }
@@ -2654,7 +2654,7 @@ BOOL __fastcall DrawCompositeUnit(D2CharSelCompStrc * pCompositeUnit, int32_t nD
       int nComponent = lpbCompByte[nLayerIndex];
       memset(&sGfxData, 0, sizeof(sGfxData));
       int nDirection = sCheckComponentType((uint32_t)pCompositeUnit->nNumDirections, pCompositeUnit->nAnimSpeed);
-      sGfxData.nFrameNumber = nFrame;
+      sGfxData.dwCel = nFrame;
       sGfxData.pDC6 = 0;
       sGfxData.nDirection = nDirection;
       sGfxData.nComponentType = (uint8_t)nComponent;
@@ -2688,7 +2688,7 @@ BOOL __fastcall DrawCompositeUnit(D2CharSelCompStrc * pCompositeUnit, int32_t nD
       }
     }
 
-    if (pCompositeUnit->nFlags & Fog::BitBuffer::gadwBitMasks[9]) {
+    if (pCompositeUnit->nFlags & Fog::BitBuffer::gdwBitMasks[9]) {
       DC6* sghSquelchCelFile = gpUniqueCursorDC6;
       if (!sghSquelchCelFile) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x671);
@@ -2696,7 +2696,7 @@ BOOL __fastcall DrawCompositeUnit(D2CharSelCompStrc * pCompositeUnit, int32_t nD
       }
 
       memset(&sGfxData, 0, sizeof(sGfxData));
-      sGfxData.nFrameNumber = gnUniqueCursorFrame;
+      sGfxData.dwCel = gnUniqueCursorFrame;
       sGfxData.pDC6 = sghSquelchCelFile;
       sGfxData.nDirection = 0;
       D2gfx::D2GFX::DrawImage(&sGfxData, pCompositeUnit->nScreenX, pCompositeUnit->nScreenY + 10, -1, DRAW_LIGHTTRANSPARENT, nullptr);
@@ -3392,9 +3392,9 @@ void __stdcall CreateCompositeUnit(D2CharSelCompStrc * pUnit, uint32_t nPlayerCl
       }
 
       pUnit->nAnimMode = nAnimMode;
-      pUnit->nFlags |= Fog::BitBuffer::gadwBitMasks[0];
-      pUnit->nFlags |= Fog::BitBuffer::gadwBitMasks[1];
-      pUnit->nFlags |= Fog::BitBuffer::gadwBitMasks[2];
+      pUnit->nFlags |= Fog::BitBuffer::gdwBitMasks[0];
+      pUnit->nFlags |= Fog::BitBuffer::gdwBitMasks[1];
+      pUnit->nFlags |= Fog::BitBuffer::gdwBitMasks[2];
       nSlot = 0;
       pSlotCode = pUnit->dwComponentCodes;
       do {
@@ -3795,7 +3795,7 @@ int __fastcall DrawUnitNameAndTitle(D2CharSelCompStrc * pCompositeUnit) {
 
     uint32_t dwUnitFlags = pCompositeUnit->nFlags;
     int bDrawn = 0;
-    if (Fog::BitBuffer::gadwBitMasks[1] & dwUnitFlags) {
+    if (Fog::BitBuffer::gdwBitMasks[1] & dwUnitFlags) {
       nTextY = pCompositeUnit->nScreenY;
       for (int i = 0; i < (int)_countof(wszTitleText); i++) {
         wszTitleText[i] = L'\0';
@@ -3811,13 +3811,13 @@ int __fastcall DrawUnitNameAndTitle(D2CharSelCompStrc * pCompositeUnit) {
       } else if (dwGameType == 0x12) {
         nDrawColor = 3;
         bDrawShadow = 1;
-      } else if (Fog::BitBuffer::gadwBitMasks[5] & dwUnitFlags) {
+      } else if (Fog::BitBuffer::gdwBitMasks[5] & dwUnitFlags) {
         nDrawColor = 1;
       }
-      if (Fog::BitBuffer::gadwBitMasks[8] & dwUnitFlags) {
+      if (Fog::BitBuffer::gdwBitMasks[8] & dwUnitFlags) {
         nTextY += 0xf;
       }
-      if (!(Fog::BitBuffer::gadwBitMasks[6] & dwUnitFlags) && !(Fog::BitBuffer::gadwBitMasks[7] & dwUnitFlags)) {
+      if (!(Fog::BitBuffer::gdwBitMasks[6] & dwUnitFlags) && !(Fog::BitBuffer::gdwBitMasks[7] & dwUnitFlags)) {
         dwProductCode = pCompositeUnit->dwProductCode;
         if (dwProductCode == 0x44324456 || dwProductCode == 0x44325354 || dwProductCode == 0x44325850) {
           D2Lang::Unicode::UNISYS::strcpy(wszTitleText, pCompositeUnit->wszDisplayString2);
@@ -3875,7 +3875,7 @@ BOOL __fastcall DrawOOGChannelPlayers(D2CharSelCompStrc * pCompositeUnit) {
       wszLineText[i] = L'\0';
     }
 
-    if (!(pCompositeUnit->nFlags & Fog::BitBuffer::gadwBitMasks[3])) {
+    if (!(pCompositeUnit->nFlags & Fog::BitBuffer::gdwBitMasks[3])) {
       return 0;
     }
 
@@ -3911,7 +3911,7 @@ BOOL __fastcall DrawOOGChannelPlayers(D2CharSelCompStrc * pCompositeUnit) {
           memset(wszLineText, 0, sizeof(wszLineText));
           D2Lang::Unicode::UNISYS::sprintf(0x100, wszLineText, D2Lang::StrTable::strtable::StrGetStringByIndex(0x1399), nCharLevel);
           AddTextLineToLayout(wszLineText, aLineLayouts, &nValidStrings, &nMaxLineWidth, &nTotalHeight);
-          if (pCompositeUnit->nFlags & Fog::BitBuffer::gadwBitMasks[5]) {
+          if (pCompositeUnit->nFlags & Fog::BitBuffer::gdwBitMasks[5]) {
             AddTextLineToLayout(D2Lang::StrTable::strtable::StrGetStringByIndex(0x1398), aLineLayouts, &nValidStrings, &nMaxLineWidth, &nTotalHeight);
           }
 
@@ -4182,9 +4182,9 @@ D2CharSelCompStrc * __stdcall AllocCharSelectComponent(uint32_t nPlayerClassId, 
         }
 
         pNewUnit->nAnimMode = nAnimMode;
-        pNewUnit->nFlags |= Fog::BitBuffer::gadwBitMasks[0];
-        pNewUnit->nFlags |= Fog::BitBuffer::gadwBitMasks[1];
-        pNewUnit->nFlags |= Fog::BitBuffer::gadwBitMasks[2];
+        pNewUnit->nFlags |= Fog::BitBuffer::gdwBitMasks[0];
+        pNewUnit->nFlags |= Fog::BitBuffer::gdwBitMasks[1];
+        pNewUnit->nFlags |= Fog::BitBuffer::gdwBitMasks[2];
         nComponentSlot = 0;
         pComponentCode = pNewUnit->dwComponentCodes;
         do {

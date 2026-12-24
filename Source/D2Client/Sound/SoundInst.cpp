@@ -289,11 +289,11 @@ static inline float __thiscall sCalcUnitDistance(int32_t pThis, ::UNIT * pUnit) 
     return 0.0f;
 }
 
-static void sCalculate3DPosition(TSOUNDINST * pChannel, D2SoundPositionStrc * pPosition) {
-    if (pChannel && pPosition) {
-      pChannel->sPosition = *pPosition;
-      float fPanX = CalcPanning(pPosition->fX, -2000.0, 2000.0);
-      float fPanY = CalcPanning(pPosition->fY, -2000.0, 2000.0);
+static void sCalculate3DPosition(TSOUNDINST * pChannel, D2SoundPositionStrc * pSoundLoc) {
+    if (pChannel && pSoundLoc) {
+      pChannel->sPosition = *pSoundLoc;
+      float fPanX = CalcPanning(pSoundLoc->fX, -2000.0, 2000.0);
+      float fPanY = CalcPanning(pSoundLoc->fY, -2000.0, 2000.0);
       pChannel->fPanResult = _Utils::CalcHypotenusePowered(fPanX, fPanY);
       return;
     }

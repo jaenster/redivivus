@@ -239,14 +239,14 @@ namespace D2Glide::Renderer::Glide {
 // Draws a solid rectangle using Glide API with blend mode
 void __fastcall DrawSolidRectEx(int32_t nXStart, int32_t nYStart, int32_t nXEnd, int32_t nYEnd, BYTE dwColor, int32_t nDrawMode) {
     D2GlideVertexStrc aVertices[4];
-    const int nLeft = D2_MIN(D2_MAX(nXStart, 0), RENDERER_nWindowWidth);
-    nXEnd = D2_MIN(D2_MAX(nXEnd, 0), RENDERER_nWindowWidth);
+    const int nLeft = D2_MIN(D2_MAX(nXStart, 0), gnBufferWidth);
+    nXEnd = D2_MIN(D2_MAX(nXEnd, 0), gnBufferWidth);
     if (nLeft == nXEnd) {
       return;
     }
 
-    const int nTop = D2_MIN(D2_MAX(nYStart, 0), RENDERER_nWindowHeight);
-    nYEnd = D2_MIN(D2_MAX(nYEnd, 0), RENDERER_nWindowHeight);
+    const int nTop = D2_MIN(D2_MAX(nYStart, 0), gnBufferHeight);
+    nYEnd = D2_MIN(D2_MAX(nYEnd, 0), gnBufferHeight);
     if (nYEnd == nTop) {
       return;
     }
@@ -301,14 +301,14 @@ void __fastcall DrawSolidRectEx(int32_t nXStart, int32_t nYStart, int32_t nXEnd,
 
 void __fastcall DrawSolidRectAlpha(int32_t nXStart, int32_t nY1, int32_t nXEnd, int32_t nY2, DWORD dwColor, BYTE nAlpha) {
     D2GlideVertexStrc fV0X[4];
-    nXStart = min(max(nXStart, 0), RENDERER_nWindowWidth); // steer-ok: windef.h min/max macros
-    nXEnd = min(max(nXEnd, 0), RENDERER_nWindowWidth); // steer-ok: windef.h min/max macros
+    nXStart = min(max(nXStart, 0), gnBufferWidth); // steer-ok: windef.h min/max macros
+    nXEnd = min(max(nXEnd, 0), gnBufferWidth); // steer-ok: windef.h min/max macros
     if (nXStart == nXEnd) {
       return;
     }
 
-    nY1 = min(max(nY1, 0), RENDERER_nWindowHeight); // steer-ok: windef.h min/max macros
-    nY2 = min(max(nY2, 0), RENDERER_nWindowHeight); // steer-ok: windef.h min/max macros
+    nY1 = min(max(nY1, 0), gnBufferHeight); // steer-ok: windef.h min/max macros
+    nY2 = min(max(nY2, 0), gnBufferHeight); // steer-ok: windef.h min/max macros
     if (nY2 == nY1) {
       return;
     }
@@ -352,7 +352,7 @@ void __fastcall DrawSolidRectAlpha(int32_t nXStart, int32_t nY1, int32_t nXEnd, 
 
 void __fastcall DrawLine(int32_t nXStart, int32_t nYStart, int32_t nXEnd, int32_t nYEnd, BYTE dwColor, BYTE nAlpha) {
     D2GlideVertexStrc fV0X[2];
-    if (!((nXEnd >= 0 || nXStart >= 0) && (nXEnd <= RENDERER_nWindowWidth || nXStart <= RENDERER_nWindowWidth) && (nYEnd >= 0 || nYStart >= 0) && (nYEnd <= RENDERER_nWindowHeight || nYStart <= RENDERER_nWindowHeight))) {
+    if (!((nXEnd >= 0 || nXStart >= 0) && (nXEnd <= gnBufferWidth || nXStart <= gnBufferWidth) && (nYEnd >= 0 || nYStart >= 0) && (nYEnd <= gnBufferHeight || nYStart <= gnBufferHeight))) {
       return;
     }
 
@@ -421,7 +421,7 @@ void __fastcall DrawRect(RECT * pRect, DWORD nPaletteIndex) {
       nXEnd = nRectWidth + nRectLeft;
       nCenterY = (nRectHeight >> 1) + nRectTop;
       nYEnd = nRectHeight + nRectTop;
-      if (!(nXEnd >= 0 && nRectLeft <= RENDERER_nWindowWidth && nYEnd >= 0 && nRectTop <= RENDERER_nWindowHeight)) {
+      if (!(nXEnd >= 0 && nRectLeft <= gnBufferWidth && nYEnd >= 0 && nRectTop <= gnBufferHeight)) {
         return;
       }
 
@@ -444,14 +444,14 @@ void __fastcall DrawRectEx(RECT * prc, DWORD nPaletteIndex) {
       exit(-1);
     }
 
-    int nLeft = D2_MIN(D2_MAX(prc->left, 0), RENDERER_nWindowWidth - 1);
-    int nRight = D2_MIN(D2_MAX(prc->right, 0), RENDERER_nWindowWidth - 1);
+    int nLeft = D2_MIN(D2_MAX(prc->left, 0), gnBufferWidth - 1);
+    int nRight = D2_MIN(D2_MAX(prc->right, 0), gnBufferWidth - 1);
     if (nLeft == nRight) {
       return;
     }
 
-    int nTop = D2_MIN(D2_MAX(prc->top, 0), RENDERER_nWindowHeight - 1);
-    int nBottom = D2_MIN(D2_MAX(prc->bottom, 0), RENDERER_nWindowHeight - 1);
+    int nTop = D2_MIN(D2_MAX(prc->top, 0), gnBufferHeight - 1);
+    int nBottom = D2_MIN(D2_MAX(prc->bottom, 0), gnBufferHeight - 1);
     if (nTop == nBottom) {
       return;
     }

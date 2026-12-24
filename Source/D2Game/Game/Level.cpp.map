@@ -459,7 +459,7 @@
       "calledFunctions": [
         "InitLevel",
         "DrlgGetActNum",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",

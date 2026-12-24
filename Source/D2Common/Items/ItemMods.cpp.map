@@ -498,11 +498,11 @@
           "Stack[0x4]:4"
         ],
         [
-          "pnPlayerClass",
+          "pePlayer",
           "Stack[0x8]:4"
         ],
         [
-          "pnSkillTab",
+          "pnTab",
           "Stack[0xc]:4"
         ],
         [

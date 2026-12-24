@@ -340,7 +340,7 @@ void __fastcall SendRelationshipStatus2(::UNIT * pUnit, ::UNIT * pUnit2) {
       dwTargetArg = UnitGetId(pUnit2);
     }
 
-    GAME::SCmd::SendPlayerRelationship(SUnit::UnitGetClient(pUnit, ".\\UNIT\\PlayerList.cpp", 0x10b), dwTargetArg, (uint8_t)pListEntry->bIsPartied);
+    GAME::SCmd::SendPlayerRelationship(SUnit::UnitGetClientDebug(pUnit, ".\\UNIT\\PlayerList.cpp", 0x10b), dwTargetArg, (uint8_t)pListEntry->bIsPartied);
 }
 
 // Looks up the relationship list entry for pOtherUnit in pUnit's player list and sends packet 0x8C (RelationshipUpdate) with the current nRelationshipFlags to pOtherUnit's client. Read-only: does not modify flags. No-op if units are the same or no entry exists.

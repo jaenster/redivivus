@@ -99,7 +99,7 @@
       "namespace": "D2Game::PLAYER::PlayerScreen",
       "calledFunctions": [
         "PartyScreenSetCorpseLootPermission",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "TestFileFlags",
         "sSendPlayerInfo",
         "SendPlayerEvent"
@@ -274,7 +274,7 @@
         "GetPartyId",
         "AddPlayerEntry",
         "sRefreshPlayerStatus",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendPlayerEvent",
         "SendRelationshipStatus2",
         "SendAssignPlayerToPartySender"
@@ -321,7 +321,7 @@
         "CreateParty",
         "AddUnitToParty",
         "PartyRefreshPlayerListRelationships",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendPlayerEvent",
         "IterateAllUnits"
       ],
@@ -372,7 +372,7 @@
         "IsPartied",
         "GetPartyId",
         "SetPlayerRelationship",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendPlayerEvent",
         "SendRelationshipStatus2"
       ],
@@ -423,7 +423,7 @@
         "AddPlayerEntry",
         "IsPartied",
         "SetPlayerRelationship",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendPlayerEvent",
         "SendRelationshipStatus2"
       ],
@@ -470,7 +470,7 @@
       "namespace": "D2Game::PLAYER::PlayerScreen",
       "calledFunctions": [
         "PartySendPlayerLeftEvent",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendPlayerEvent"
       ],
       "usedTypes": [
@@ -593,7 +593,7 @@
         "PartyScreenSetHostileForPlayer",
         "GetUnitStat",
         "PartyScreenSetHostileRelation",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendPlayerEvent"
       ],
       "usedTypes": [
@@ -634,7 +634,7 @@
         "sPartyScreenSetHostileWithParty",
         "GetPartyId",
         "PartyScreenSetHostileRelation",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendPlayerEvent",
         "GetUnitStat",
         "ExecuteFuncForEveryPartyMember"
@@ -683,7 +683,7 @@
         "GetFlagsMasked",
         "StatsGetCurrentStat",
         "PartyScreenClearHostileRelation",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendPlayerEvent",
         "GetHostileDelay",
         "GetTickCount",
@@ -791,7 +791,7 @@
           "EDX:4"
         ],
         [
-          "nActionIndex",
+          "eCommand",
           "Stack[0x4]:4"
         ],
         [

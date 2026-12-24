@@ -559,7 +559,7 @@ BOOL __fastcall ExecuteItemCast(::UNIT * pUnit, eD2Skills eSkill, int32_t pDoFun
     }
 
     uint32_t nClientDoFuncResult = 0;
-    if (pSkillTxt->aFlagBytes[4] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2]) {
+    if (pSkillTxt->aFlagBytes[4] & (uint8_t)Fog::BitBuffer::gdwBitMasks[2]) {
       BOOL bCorpseStateSet = FALSE;
       if (pTargetUnit && UNIT::CUnit::IsActive(pTargetUnit) && D2Common::DATATBLS::ItemStats::StatsGetState(pTargetUnit, UNIT_STATE_CORPSE_NOSELECT)) {
         bCorpseStateSet = TRUE;

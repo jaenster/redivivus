@@ -1576,7 +1576,7 @@ static void sGenerateSewerLevel(DRLG_LEVEL * pDrlgLevelStrc) {
 }
 
 // Act 2 Tombs DRLG post-pass: rotates and swaps in the special area rooms for a generated tomb level. Scans the level's RoomEx list for the orientation marker room (id 0x1bc-0x1bf) and maps it to a rotation index nRoll (0-3). Then, keyed on the level's eD2LevelId, replaces tile rooms by indexing the appropriate gaDrlg*ReplaceAreas_* room tables (offset by nRoll) via ReplaceRoom - handling the false tombs (0x37-0x3a), Tal Rasha's chamber/Canyon variants (0x39/0x3b/0x3c/0x3d), the orifice room in the real Tomb (nAct2_RealTombLevel), and the big-tomb (nAct2_BigTomb) special. Halts via Fog ErrorManager if no valid orientation room is found. Mutates pLevel's rooms in place; no return. pLevel passed in ESI.
-static void sReplaceAreas(DRLG_LEVEL * pLevel) {
+static void sPlaceTombStuff(DRLG_LEVEL * pLevel) {
     // Static local variables (originally global data)
     static D2DrlgReplaceRoomStrc gaDrlgReplaceAreas_A[4] = {
     {
@@ -1603,7 +1603,7 @@ static void sReplaceAreas(DRLG_LEVEL * pLevel) {
         /* .nDestPickedFile = */ -0x1,
         /* .nDirection = */ 0x2
     }
-}; D2_STATIC_GUARD(gaDrlgReplaceAreas_A, "D2Common::Drlg::Maze::sReplaceAreas::gaDrlgReplaceAreas_A");
+}; D2_STATIC_GUARD(gaDrlgReplaceAreas_A, "D2Common::Drlg::Maze::sPlaceTombStuff::gaDrlgReplaceAreas_A");
     static D2DrlgReplaceRoomStrc gaDrlgReplaceAreas_B[4] = {
     {
         /* .nSourceLevelPrestId = */ 0x1a5,
@@ -1629,7 +1629,7 @@ static void sReplaceAreas(DRLG_LEVEL * pLevel) {
         /* .nDestPickedFile = */ -0x1,
         /* .nDirection = */ 0x2
     }
-}; D2_STATIC_GUARD(gaDrlgReplaceAreas_B, "D2Common::Drlg::Maze::sReplaceAreas::gaDrlgReplaceAreas_B");
+}; D2_STATIC_GUARD(gaDrlgReplaceAreas_B, "D2Common::Drlg::Maze::sPlaceTombStuff::gaDrlgReplaceAreas_B");
     static D2DrlgReplaceRoomStrc gaDrlgAreaReplacementsB[4] = {
     {
         /* .nSourceLevelPrestId = */ 0x1a5,
@@ -1655,7 +1655,7 @@ static void sReplaceAreas(DRLG_LEVEL * pLevel) {
         /* .nDestPickedFile = */ -0x1,
         /* .nDirection = */ 0x2
     }
-}; D2_STATIC_GUARD(gaDrlgAreaReplacementsB, "D2Common::Drlg::Maze::sReplaceAreas::gaDrlgAreaReplacementsB");
+}; D2_STATIC_GUARD(gaDrlgAreaReplacementsB, "D2Common::Drlg::Maze::sPlaceTombStuff::gaDrlgAreaReplacementsB");
     static D2DrlgReplaceRoomStrc gaDrlgReplaceAreas_C[4] = {
     {
         /* .nSourceLevelPrestId = */ 0x1a5,
@@ -1681,7 +1681,7 @@ static void sReplaceAreas(DRLG_LEVEL * pLevel) {
         /* .nDestPickedFile = */ -0x1,
         /* .nDirection = */ 0x2
     }
-}; D2_STATIC_GUARD(gaDrlgReplaceAreas_C, "D2Common::Drlg::Maze::sReplaceAreas::gaDrlgReplaceAreas_C");
+}; D2_STATIC_GUARD(gaDrlgReplaceAreas_C, "D2Common::Drlg::Maze::sPlaceTombStuff::gaDrlgReplaceAreas_C");
     static D2DrlgReplaceRoomStrc gaDrlgReplaceAreas_D[4] = {
     {
         /* .nSourceLevelPrestId = */ 0x1a5,
@@ -1707,7 +1707,7 @@ static void sReplaceAreas(DRLG_LEVEL * pLevel) {
         /* .nDestPickedFile = */ -0x1,
         /* .nDirection = */ 0x2
     }
-}; D2_STATIC_GUARD(gaDrlgReplaceAreas_D, "D2Common::Drlg::Maze::sReplaceAreas::gaDrlgReplaceAreas_D");
+}; D2_STATIC_GUARD(gaDrlgReplaceAreas_D, "D2Common::Drlg::Maze::sPlaceTombStuff::gaDrlgReplaceAreas_D");
     static D2DrlgReplaceRoomStrc gaDrlgReplaceAreas_E[4] = {
     {
         /* .nSourceLevelPrestId = */ 0x1a5,
@@ -1733,7 +1733,7 @@ static void sReplaceAreas(DRLG_LEVEL * pLevel) {
         /* .nDestPickedFile = */ -0x1,
         /* .nDirection = */ 0x2
     }
-}; D2_STATIC_GUARD(gaDrlgReplaceAreas_E, "D2Common::Drlg::Maze::sReplaceAreas::gaDrlgReplaceAreas_E");
+}; D2_STATIC_GUARD(gaDrlgReplaceAreas_E, "D2Common::Drlg::Maze::sPlaceTombStuff::gaDrlgReplaceAreas_E");
     static D2DrlgReplaceRoomStrc gaDrlgReplaceAreas_F[4] = {
     {
         /* .nSourceLevelPrestId = */ 0x1a5,
@@ -1759,7 +1759,7 @@ static void sReplaceAreas(DRLG_LEVEL * pLevel) {
         /* .nDestPickedFile = */ -0x1,
         /* .nDirection = */ 0x2
     }
-}; D2_STATIC_GUARD(gaDrlgReplaceAreas_F, "D2Common::Drlg::Maze::sReplaceAreas::gaDrlgReplaceAreas_F");
+}; D2_STATIC_GUARD(gaDrlgReplaceAreas_F, "D2Common::Drlg::Maze::sPlaceTombStuff::gaDrlgReplaceAreas_F");
     static D2DrlgReplaceRoomStrc gaDrlgReplaceAreas_G[4] = {
     {
         /* .nSourceLevelPrestId = */ 0x1a5,
@@ -1785,7 +1785,7 @@ static void sReplaceAreas(DRLG_LEVEL * pLevel) {
         /* .nDestPickedFile = */ -0x1,
         /* .nDirection = */ 0x2
     }
-}; D2_STATIC_GUARD(gaDrlgReplaceAreas_G, "D2Common::Drlg::Maze::sReplaceAreas::gaDrlgReplaceAreas_G");
+}; D2_STATIC_GUARD(gaDrlgReplaceAreas_G, "D2Common::Drlg::Maze::sPlaceTombStuff::gaDrlgReplaceAreas_G");
 
     uint32_t nRoll;
     DRLG_ROOM* pRoomEx = pLevel->ptRoomFirst;
@@ -2923,7 +2923,7 @@ void __fastcall MazeLevelGenerate(DRLG_LEVEL * pDrlgLevel) {
         } else {
           GenerateWolrdstoneAndTombs(pDrlgLevel);
           ActualLevelGeneration(pDrlgLevel);
-          sReplaceAreas(pDrlgLevel);
+          sPlaceTombStuff(pDrlgLevel);
         }
         break;
       case 18:

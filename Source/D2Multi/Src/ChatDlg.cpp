@@ -1579,7 +1579,7 @@ char gszOogChatInputBuffer[512] = {}; D2_GLOBAL_GUARD(gszOogChatInputBuffer, "D2
 static char gszLadderCharNameFilter[16] = {}; D2_STATIC_GUARD(gszLadderCharNameFilter, "gszLadderCharNameFilter");
 static D2ControlStrc * gpCtlLobbyChat[2] = {}; D2_STATIC_GUARD(gpCtlLobbyChat, "gpCtlLobbyChat");
 D2LobbyControlsStrc gpLobbyForm0 = {}; D2_GLOBAL_GUARD(gpLobbyForm0, "gpLobbyForm0");
-D2BNetClientCallbacksStrc * pNetworkUnknown = 0; D2_GLOBAL_GUARD(pNetworkUnknown, "pNetworkUnknown");
+D2BNetClientCallbacksStrc * gptComInt = 0; D2_GLOBAL_GUARD(gptComInt, "gptComInt");
 static int gnLadderScrollPageSize = 0; D2_STATIC_GUARD(gnLadderScrollPageSize, "gnLadderScrollPageSize");
 uint32_t ghBannerAdProcess = 0; D2_GLOBAL_GUARD(ghBannerAdProcess, "ghBannerAdProcess");
 // also labelled: gbOogOptionButtonActive
@@ -3323,7 +3323,7 @@ int __stdcall PollUserProfileReply(int nFrameIndex) {
     anBufferSizes[0] = 8;
     anBufferSizes[1] = 0x28;
     anBufferSizes[2] = 200;
-    int bReplyStored = pNetworkUnknown->pfnGetStoredReadUserData(3, 1, gapszProfileReadBuffers, anBufferSizes);
+    int bReplyStored = gptComInt->pfnGetStoredReadUserData(3, 1, gapszProfileReadBuffers, anBufferSizes);
     if (bReplyStored || gbChatOptionButtonState) {
       D2Win::Src::D2WinMain::ClearMessageLoopFlag();
     }
@@ -3336,7 +3336,7 @@ uint32_t __fastcall SendProfileData(char * szAccount, char * szSex, char * szLoc
     aszProfileValues[1] = szLocation;
     aszProfileValues[0] = szSex;
     aszProfileValues[2] = szDescription;
-    uint32_t nResult = pNetworkUnknown->pfnSendWriteUserData(szAccount, 3, gaszChatDlgProfileKeys, aszProfileValues);
+    uint32_t nResult = gptComInt->pfnSendWriteUserData(szAccount, 3, gaszChatDlgProfileKeys, aszProfileValues);
     return nResult;
 }
 
@@ -3518,8 +3518,8 @@ int __stdcall HandleTabCompletion(::D2WinEditBox * pEditBox, int nSize, char * s
       char szArgPrefix[256];
       char szArgRemainder[256];
       uint16_t* pwszInput = D2Win::Src::D2WinEditBox::FormsTextInputGetValue(&gpChatDlgInputEditBox->sControl);
-      if (pwszInput && gpCurrentChatRoomContext) {
-        OOGUtilities::CopyChannelName(gpCurrentChatRoomContext->szUsername, szChannelName);
+      if (pwszInput && gptSelectedUnit) {
+        OOGUtilities::CopyChannelName(gptSelectedUnit->szUsername, szChannelName);
         uint16_t wszResult[256];
         Fog::File::CONTAINER_InitializeBuffer(wszResult, 2, 0x100, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
         D2Lang::Unicode::UNISYS::WideToMultiByte(szInputText, pwszInput, 0x100);
@@ -4164,7 +4164,7 @@ uint32_t __fastcall ReadUserProfile(char * szAccount, char * szSex, char * szLoc
     gapszProfileReadBuffers[1] = szLocation;
     gapszProfileReadBuffers[0] = szSex;
     gapszProfileReadBuffers[2] = szDescription;
-    pNetworkUnknown->pfnSendReadUserData(szAccount, 3, 1, gaszChatDlgProfileKeys);
+    gptComInt->pfnSendReadUserData(szAccount, 3, 1, gaszChatDlgProfileKeys);
     gbChatOptionButtonState = 0;
     uint16_t* pwszTitle = D2Lang::StrTable::strtable::StrGetStringByIndex(0x147b);
     UIMenuPrintSmallTitleOnCenterScreen(pwszTitle, (ChatDlgCallback)OOG::ChatDlg::PrintCallbackSetFlag);
@@ -4243,18 +4243,18 @@ namespace D2Multi::OOGUtilities {
 // 1.14d mac: 002cdd63
 int __stdcall OpenBrowserWithURL(D2ControlMsg * pControlMsg) {
     char* pszUrl;
-    pszUrl = pNetworkUnknown->pfnSendQueryAdURL(ghBannerAdProcess);
+    pszUrl = gptComInt->pfnSendQueryAdURL(ghBannerAdProcess);
     if (!pszUrl || !*pszUrl) {
       return 1;
     }
 
     if (::STORM_LaunchURL(pszUrl)) {
-      pNetworkUnknown->pfnSendClickAd(ghBannerAdProcess, 1);
+      gptComInt->pfnSendClickAd(ghBannerAdProcess, 1);
       ChatDlg::UIMenuDrawTitleOnCenterSmaller(D2Lang::StrTable::strtable::StrGetStringByIndex(0x14dc), nullptr);
       return 0;
     }
 
-    pNetworkUnknown->pfnSendClickAd(ghBannerAdProcess, 0);
+    gptComInt->pfnSendClickAd(ghBannerAdProcess, 0);
     return 1;
 }
 #else
@@ -4267,7 +4267,7 @@ int __stdcall OpenBrowserWithURL(D2ControlMsg * pControlMsg) {
     _PROCESS_INFORMATION sProcessInfo;
     DWORD dwBytesRead;
     char* pszUrl;
-    pszUrl = pNetworkUnknown->pfnSendQueryAdURL(ghBannerAdProcess);
+    pszUrl = gptComInt->pfnSendQueryAdURL(ghBannerAdProcess);
     if (!pszUrl) {
       return 1;
     }
@@ -4298,7 +4298,7 @@ int __stdcall OpenBrowserWithURL(D2ControlMsg * pControlMsg) {
     if (!bLaunched) {
       ChatDlg::UIMenuDrawTitleOnCenterSmaller(D2Lang::StrTable::strtable::StrGetStringByIndex(0x14dc), nullptr);
     }
-    pNetworkUnknown->pfnSendClickAd(ghBannerAdProcess, (uint32_t)!bLaunched);
+    gptComInt->pfnSendClickAd(ghBannerAdProcess, (uint32_t)!bLaunched);
     return 1;
 }
 #endif
@@ -4327,7 +4327,7 @@ void __stdcall OpenChannelDialog() {
     D2Win::Src::D2WinEditBox::SetFilterCallback(gpCtlChannelNameEditBox, EditboxCallbackD2WinTextBoxSetSelectedLine);
     D2Win::Src::D2WinEditBox::SetChangeCallback(gpCtlChannelNameEditBox, ChatDlg::EditboxCallbackChatDlgUpdateChannelOkButtonState);
     gpCtlChannelList = (::D2WinTextBox*)D2Win::Src::D2WinMain::FormsCreateAnyForm(gaPredefinedForms_b + 0x3e);
-    uint8_t* pbChannelList = (uint8_t*)pNetworkUnknown->pfnSendGetChannelList((uint8_t)(char)D2IniData_multiplayer->eCTEMP_eD2PlayerStatus & 0x20);
+    uint8_t* pbChannelList = (uint8_t*)gptComInt->pfnSendGetChannelList((uint8_t)(char)D2IniData_multiplayer->eCTEMP_eD2PlayerStatus & 0x20);
     if (D2IniData_multiplayer->szFirstChannel[0]) {
       D2Win::Src::D2WinTextBox::SetTextFromAnsiSimple(gpCtlChannelList, D2IniData_multiplayer->szFirstChannel);
     }
@@ -4370,7 +4370,7 @@ void __stdcall OpenChannelDialog() {
 
 // 1.14d mac: 002cffdc
 void __fastcall JoinChannelAndFreeForms(char * szChannelName) {
-    pNetworkUnknown->pfnSendJoinChannel(szChannelName, 0, 0);
+    gptComInt->pfnSendJoinChannel(szChannelName, 0, 0);
     ChatDlg::FreeAllForms();
     D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyChannelButton, 0);
     D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyCreateButton, 0);
@@ -4399,13 +4399,13 @@ int __stdcall JoinChannelFromInput(D2ControlStrc * dwUnused) {
 // 1.14d mac: 002cddf2
 int __stdcall JoinDefaultChannel(D2ControlMsg * pControlMsg) {
     char szDefaultChannel[32];
-    BOOL nIsConnected = pNetworkUnknown->pfnIsSocketConnected();
+    BOOL nIsConnected = gptComInt->pfnIsSocketConnected();
     if (!nIsConnected) {
       uint16_t* wszTitle;
       wszTitle = D2Lang::StrTable::strtable::StrGetStringByIndex(0x14e7);
       ChatDlg::UIMenuDrawTitleOnCenterSmaller(wszTitle, OOG::DrawCallbackSetModeAndClearMsgLoop);
     } else {
-      pNetworkUnknown->pfnNewsShutdown();
+      gptComInt->pfnNewsShutdown();
       ChatDlg::EnqueueClearMessage();
       ChatDlg::CreateAllForms();
       int32_t bRegLoaded = Storm::Source::SReg::SRegLoadString("Diablo II", "Default Channel", 0, szDefaultChannel, sizeof(szDefaultChannel));
@@ -4597,7 +4597,7 @@ int __stdcall JoinOrCreateGame(DWORD dwUnused) {
                   } while (cIpChar != '\0');
 
                   gnOpenBNetMode = 1;
-                  pNetworkUnknown->pfnSendNotifyJoin(D2IniData_multiplayer->szGAMENAME, D2IniData_multiplayer->szGamePassword);
+                  gptComInt->pfnSendNotifyJoin(D2IniData_multiplayer->szGAMENAME, D2IniData_multiplayer->szGamePassword);
                   D2Win::Src::D2WinMain::SetCursorDC6(nullptr);
                   D2Win::Src::D2WinMain::ClearMessageLoopFlag();
                   return 1;
@@ -4690,7 +4690,7 @@ int __stdcall JoinOrCreateGame(DWORD dwUnused) {
 
                   D2MCPClient::McpConnect::SendJoinGame(D2IniData_multiplayer->szGAMENAME, D2IniData_multiplayer->szGamePassword, CreateJoinGameRequestId);
                   LastGameRequestId = CreateJoinGameRequestId;
-                  pNetworkUnknown->pfnSendStartAdvEx3(D2IniData_multiplayer->szGAMENAME, D2IniData_multiplayer->szGamePassword, "", 0);
+                  gptComInt->pfnSendStartAdvEx3(D2IniData_multiplayer->szGAMENAME, D2IniData_multiplayer->szGamePassword, "", 0);
                   break;
                 case 0x1e:
                   gpChatFormList = 0;
@@ -4723,7 +4723,7 @@ int __stdcall JoinOrCreateGame(DWORD dwUnused) {
       if (dwElapsed >= 15000) {
         gdwLastNetworkHeartbeatTick += dwElapsed;
         bPolled = 1;
-        pNetworkUnknown->pfnSendCheckAd();
+        gptComInt->pfnSendCheckAd();
         const uint16_t nPlayerStatus = D2IniData_multiplayer->eCTEMP_eD2PlayerStatus;
         if (!(nPlayerStatus & PLAYERSTATUS_Died) || !(nPlayerStatus & PLAYERSTATUS_Hardcore)) {
           int bCanJoin = 0;
@@ -4762,11 +4762,11 @@ uint32_t __stdcall RestoreMCPConnection() {
     if (D2IniData_multiplayer->szCharacterRealm[0] == '\0') {
       return 1;
     }
-    if (!pNetworkUnknown) {
+    if (!gptComInt) {
       return 0;
     }
 
-    BOOL bConnected = pNetworkUnknown->pfnIsSocketConnected();
+    BOOL bConnected = gptComInt->pfnIsSocketConnected();
     if (!bConnected) {
       return 0;
     }
@@ -4779,7 +4779,7 @@ uint32_t __stdcall RestoreMCPConnection() {
     gnMCPConnectionRestoreResult = nResult;
     uint16_t* pwszMessage = D2Lang::StrTable::strtable::StrGetStringByIndex(0x147b);
     ChatDlg::UIMenuPrintSmallTitleOnCenterScreen(pwszMessage, OOG::PrintCallbackSetFlag);
-    uint32_t* pPeerData = (uint32_t*)pNetworkUnknown->pfnSendLogonRealmEx(D2IniData_multiplayer->szCharacterRealm, "password");
+    uint32_t* pPeerData = (uint32_t*)gptComInt->pfnSendLogonRealmEx(D2IniData_multiplayer->szCharacterRealm, "password");
     if (!(pPeerData && *pPeerData > 8)) {
       return 0;
     }
@@ -4831,13 +4831,13 @@ int __fastcall RunChatLobbyScreen(D2IniConfigStrc * pD2IniConfig) {
     OOGUtilities::gpChatFormList = 0;
     gnOpenBNetMode = 0;
     gbLobbyInitialized = 1;
-    pNetworkUnknown = pD2IniConfig->pBNetClientCallbacks;
-    if (!pNetworkUnknown) {
+    gptComInt = pD2IniConfig->pBNetClientCallbacks;
+    if (!gptComInt) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xce7);
       exit(-1);
     }
 
-    if (!pNetworkUnknown->pfnIsSocketConnected()) {
+    if (!gptComInt->pfnIsSocketConnected()) {
       gnOpenBNetMode = 4;
     } else {
     ImageLoadPredefinedImagesExEx();
@@ -4933,20 +4933,20 @@ int __fastcall RunChatLobbyScreen(D2IniConfigStrc * pD2IniConfig) {
         dwFlags |= 2;
       }
 
-      pNetworkUnknown->pfnEnterChatAndJoinChannel(pD2IniConfig->szNAME, szRealmAndName, (char*)0x25, pD2IniConfig->szChannel, dwFlags);
+      gptComInt->pfnEnterChatAndJoinChannel(pD2IniConfig->szNAME, szRealmAndName, (char*)0x25, pD2IniConfig->szChannel, dwFlags);
     } else {
       Fog::Src::LogManager::LogFileWriteStringToFile("[D2MULTI]  Could not restore MCP connection.");
-      pNetworkUnknown->pfnDisconnect();
+      gptComInt->pfnDisconnect();
     }
 
-    if (pNetworkUnknown->pfnIsSocketConnected()) {
+    if (gptComInt->pfnIsSocketConnected()) {
       D2MCPClient::McpConnect::SetIsMPCJoinSuccesfull(0);
       /* LPCRITICAL_SECTION lpCriticalSection for InitializeCriticalSection */ InitializeCriticalSection(&gChatDlgCritSect);
       if (!OOGUtilities::D2IniData_multiplayer->szChannel[0]) {
         // Both callbacks return int here; the news sender takes void-returning ones and ignores the result.
         typedef void (__fastcall *fnNewsEntryCallback)(uint32_t, char *);
         typedef void (__stdcall *fnNewsDoneCallback)();
-        pNetworkUnknown->pfnSendNewsInfo((fnNewsEntryCallback)DisplayTimestampedMessage, (fnNewsDoneCallback)EnqueueClearMessage);
+        gptComInt->pfnSendNewsInfo((fnNewsEntryCallback)DisplayTimestampedMessage, (fnNewsDoneCallback)EnqueueClearMessage);
       }
 
       /* Wait until game is either created or failed */ D2Win::Src::D2WinMain::MessagePump((pfnFramePump)OOGUtilities::JoinOrCreateGame);
@@ -4955,11 +4955,11 @@ int __fastcall RunChatLobbyScreen(D2IniConfigStrc * pD2IniConfig) {
         D2MCPClient::McpConnect::SetIsMPCJoinSuccesfull(0);
       }
       if (!OOGUtilities::D2IniData_multiplayer->szChannel[0]) {
-        pNetworkUnknown->pfnNewsShutdown();
+        gptComInt->pfnNewsShutdown();
       }
 
       /* LPCRITICAL_SECTION lpCriticalSection for DeleteCriticalSection */ DeleteCriticalSection(&gChatDlgCritSect);
-      pNetworkUnknown->pfnSendLeaveChat();
+      gptComInt->pfnSendLeaveChat();
       if (gnOpenBNetMode != 4) {
         D2MCPClient::McpConnect::FreeMCP();
       }
@@ -5109,13 +5109,13 @@ static uint32_t sHandleReplyCommand(char * szText, char * szCommand) {
 
           return 1;
         }
-        if (!pNetworkUnknown->pfnIsSocketConnected()) {
+        if (!gptComInt->pfnIsSocketConnected()) {
           UIMenuDrawTitleOnCenterSmaller(D2Lang::StrTable::strtable::StrGetStringByIndex(0x14e7), OOG::DrawCallbackSetModeAndClearMsgLoop);
           return 1;
         }
 
         sprintf(szMessageBuffer, "/w *%s %s", gszOogReplyCommandBuffer, szMessage);
-        pNetworkUnknown->pfnSendChatCommand((uint8_t*)szMessageBuffer);
+        gptComInt->pfnSendChatCommand((uint8_t*)szMessageBuffer);
         return 1;
       }
     }
@@ -5257,19 +5257,19 @@ void __fastcall HandleChatCommands(char * szText) {
       char szChannelName[0x20];
       if (Storm::Source::SReg::SRegLoadString("Diablo II", "Default Channel", 0, szChannelName, sizeof(szChannelName))) {
 #if !defined(_WIN32) && D2_OS_MAC
-        pNetworkUnknown->pfnSendJoinChannel(szChannelName, 0, 0);
+        gptComInt->pfnSendJoinChannel(szChannelName, 0, 0);
 #endif
         OOGUtilities::JoinChannelAndFreeForms(szChannelName);
       }
       return;
     }
 
-    if (!pNetworkUnknown->pfnIsSocketConnected()) {
+    if (!gptComInt->pfnIsSocketConnected()) {
       UIMenuDrawTitleOnCenterSmaller(D2Lang::StrTable::strtable::StrGetStringByIndex(0x14e7), OOG::DrawCallbackSetModeAndClearMsgLoop);
       return;
     }
 
-    pNetworkUnknown->pfnSendChatCommand((uint8_t*)szText);
+    gptComInt->pfnSendChatCommand((uint8_t*)szText);
 }
 
 } // namespace D2Multi::ChatDlg
@@ -5283,14 +5283,14 @@ int __stdcall ChatSendOutOfGameMessage() {
       ChatDlg::HandleChatCommands(gszOogChatInputBuffer);
     } else {
       BOOL bConnected;
-      bConnected = pNetworkUnknown->pfnIsSocketConnected();
+      bConnected = gptComInt->pfnIsSocketConnected();
       if (!bConnected) {
         wszTitle = D2Lang::StrTable::strtable::StrGetStringByIndex(0x14e7);
         ChatDlg::UIMenuDrawTitleOnCenterSmaller(wszTitle, OOG::DrawCallbackSetModeAndClearMsgLoop);
         return 1;
       }
 
-      pNetworkUnknown->pfnSendChatCommand((uint8_t*)gszOogChatInputBuffer);
+      gptComInt->pfnSendChatCommand((uint8_t*)gszOogChatInputBuffer);
       ComCallback::BroadcastChatMessage(gszOogChatInputBuffer);
     }
 
@@ -5321,8 +5321,8 @@ namespace D2Multi::ChatDlg {
 int __fastcall SendChatMessage(char * szText, int32_t bUseChannelPrefix) {
     BOOL bIsCommand = *szText == '/';
     Storm::Source::SMem::SMemZero(OOGUtilities::gszOogChatInputBuffer, sizeof(OOGUtilities::gszOogChatInputBuffer));
-    if (bUseChannelPrefix && !bIsCommand && gpCurrentChatRoomContext) {
-      sprintf(OOGUtilities::gszOogChatInputBuffer, "/whisper *%s %s", OOGUtilities::GetAccountName(gpCurrentChatRoomContext->szUsername), szText);
+    if (bUseChannelPrefix && !bIsCommand && gptSelectedUnit) {
+      sprintf(OOGUtilities::gszOogChatInputBuffer, "/whisper *%s %s", OOGUtilities::GetAccountName(gptSelectedUnit->szUsername), szText);
     } else {
       strcpy(OOGUtilities::gszOogChatInputBuffer, szText);
     }

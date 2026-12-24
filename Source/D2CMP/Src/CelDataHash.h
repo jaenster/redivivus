@@ -30,7 +30,7 @@ struct D2CelDataHashEntryStrc {
 #endif // D2_MODULE_D2CMP
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2CMP)
 struct D2CelDataHashTableStrc {
-    /* 0x000 */ uint32_t adwBucketState[512];
+    /* 0x000 */ uint32_t nElements[512];
     /* 0x800 */ struct D2CelDataHashEntryStrc * apBuckets[512];
 };
 

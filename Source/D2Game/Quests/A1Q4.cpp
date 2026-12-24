@@ -406,7 +406,7 @@ void __fastcall SendQuestStatePacket(::UNIT * pUnit) {
     abyPacketBuf.nPacketId = ']';
     abyPacketBuf.nAlertFlags = '\x01';
     abyPacketBuf.nQuestId = '\x04';
-    SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q4.cpp", 0x265);
+    SCLIENT* pClient = UNIT::SUnit::UnitGetClientDebug(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q4.cpp", 0x265);
     GAME::SCmd::SendQuestState(pClient, &abyPacketBuf);
 }
 
@@ -1384,8 +1384,8 @@ BOOL __fastcall OperateFuncActivateInifussTree(D2ObjectOperateFnArg * pOperation
 // 1.14d mac: 0021b979
 void __fastcall SendStonesOrderToClient(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     int i;
-    D2SCmdQuestDataStrc sPacket;
-    memset(&sPacket, 0, sizeof(sPacket));
+    D2SCmdQuestDataStrc Cmd;
+    memset(&Cmd, 0, sizeof(Cmd));
     D2QuestDataA1Q4StonesStrc* pSubData;
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheSearchForCain);
     if (pQuestData) {
@@ -1397,13 +1397,13 @@ void __fastcall SendStonesOrderToClient(::SGAMEDATA * pGame, ::UNIT * pUnit) {
         RollStonesOrder(pQuestData);
       }
 
-      sPacket.nPacketId = 'P';
-      sPacket.nMessageType = 4;
-      pClient = UNIT::SUnit::UnitGetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q4.cpp", 0x879);
+      Cmd.nPacketId = 'P';
+      Cmd.nMessageType = 4;
+      pClient = UNIT::SUnit::UnitGetClientDebug(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q4.cpp", 0x879);
       i = 0;
       do {
-        sPacket.aPayload[i] = pSubData->aStones[i] - 0x11;
-        if (sPacket.aPayload[i] >= (uint16_t)5) {
+        Cmd.aPayload[i] = pSubData->aStones[i] - 0x11;
+        if (Cmd.aPayload[i] >= (uint16_t)5) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x87f);
           exit(-1);
         }
@@ -1411,7 +1411,7 @@ void __fastcall SendStonesOrderToClient(::SGAMEDATA * pGame, ::UNIT * pUnit) {
         i++;
       } while (i < 5);
 
-      GAME::SCmd::SendQuestSpecial(pClient, &sPacket);
+      GAME::SCmd::SendQuestSpecial(pClient, &Cmd);
     }
 }
 

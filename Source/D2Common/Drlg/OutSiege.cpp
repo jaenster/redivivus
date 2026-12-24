@@ -360,7 +360,7 @@ static void sPlaceAct5SecondaryBorder(DRLG_LEVEL * pLevel) {
 
 // Places random scenery presets for Act5 outdoor levels from static table.
 void __stdcall PlaceAct5SceneryPresets(DRLG_LEVEL * pLevel) {
-    BOOL bSuccess;
+    BOOL fAdded;
     int32_t nPresetId;
     BOOL bTaller = pLevel->sCoordinatesAndSize.nSizeTileX < pLevel->sCoordinatesAndSize.nSizeTileY;
     for (int i = 0; i < (int)_countof(scppnPresetChart); i++) {
@@ -375,11 +375,11 @@ void __stdcall PlaceAct5SceneryPresets(DRLG_LEVEL * pLevel) {
         int nCount = 0;
         if (scppnPresetChart[i].nCount > 0) {
           do {
-            bSuccess = Outdoors::SpawnOutdoorLevelPreset(pLevel, nPresetId, nPresetArg, 0, 0xf);
+            fAdded = Outdoors::SpawnOutdoorLevelPreset(pLevel, nPresetId, nPresetArg, 0, 0xf);
             nCount++;
           } while (nCount < scppnPresetChart[i].nCount);
 
-          if (bSuccess) {
+          if (fAdded) {
             continue;
           }
         }
@@ -413,7 +413,7 @@ static void sPlaceAct5BloodyFoothillsRandomPresets(DRLG_LEVEL * pLevel) {
     int nXIter;
     uint32_t nStartY;
     uint32_t nStartX;
-    int nPlacedCount;
+    int nPrisons;
     if (pLevel->eLevelId != 0x6f) {
       return;
     }
@@ -425,16 +425,16 @@ static void sPlaceAct5BloodyFoothillsRandomPresets(DRLG_LEVEL * pLevel) {
     }
 
     int nTry = 0;
-    nPlacedCount = 0;
+    nPrisons = 0;
     do {
-      if (nPlacedCount >= PRISONS_PER_LEVEL) {
+      if (nPrisons >= PRISONS_PER_LEVEL) {
         break;
       }
 
       nGridX = Seed::UnitGetModuloFromSeed(&pLevel->sSeed, pLevelData->nGridCoordsWidth / 2) * 2;
       nGridY = Seed::UnitGetModuloFromSeed(&pLevel->sSeed, pLevelData->nGridCoordsHeight / 2) * 2;
       if (SpawnFoothillsVariantInline(pLevel, nGridX, nGridY)) {
-        nPlacedCount++;
+        nPrisons++;
       }
 
       nTry++;
@@ -445,20 +445,20 @@ static void sPlaceAct5BloodyFoothillsRandomPresets(DRLG_LEVEL * pLevel) {
     nStartY = pLevelData->nGridCoordsHeight / 2;
     nStartY = D2_SeedRollLimited(&pLevel->sSeed, nStartY);
     for (nAttempts = 0; nAttempts < pLevelData->nGridCoordsHeight; nAttempts++) {
-      if (nPlacedCount >= PRISONS_PER_LEVEL) {
+      if (nPrisons >= PRISONS_PER_LEVEL) {
         return;
       }
 
-      for (nXIter = 0; nXIter < pLevelData->nGridCoordsWidth && nPlacedCount < PRISONS_PER_LEVEL; nXIter++) {
+      for (nXIter = 0; nXIter < pLevelData->nGridCoordsWidth && nPrisons < PRISONS_PER_LEVEL; nXIter++) {
         nGridWidth = (int)(nXIter + nStartX * 2) % pLevelData->nGridCoordsWidth;
         nY = (int)(nAttempts + nStartY * 2) % pLevelData->nGridCoordsHeight;
         if (SpawnFoothillsVariantInline(pLevel, nGridWidth, nY)) {
-          nPlacedCount++;
+          nPrisons++;
         }
       }
     }
 
-    if (!(nPlacedCount >= PRISONS_PER_LEVEL)) {
+    if (!(nPrisons >= PRISONS_PER_LEVEL)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x259);
       exit(-1);
     }

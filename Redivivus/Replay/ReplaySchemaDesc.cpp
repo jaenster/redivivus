@@ -37,6 +37,10 @@ const struct {
     const char * szOld;
     const char * szNew;
 } kRenamedFields[] = {
+    {"D2InventoryGridInfoStrc", "bWidth", "bCols"},
+    {"D2InventoryGridInfoStrc", "bHeight", "bRows"},
+    {"D2DrlgEnvironmentStrc", "nTimeRate", "nCycleTime"},
+    {"D2DynamicPathStrc", "Coords", "tGameCoord"},
     {"D2StatListExStrc", "pStateFlags", "pdwState"},
     {"D2StatListStrc", "nFlags", "dwFlags"},
     {"DRLG_ROOM", "eRoomExFlags", "dwFlags"},

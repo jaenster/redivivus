@@ -149,7 +149,7 @@ BOOL __fastcall Draw(::D2WinSmack * pSmack) {
     }
 
     uint32_t dwState = pSmack->sControl.dwState;
-    if (Fog::BitBuffer::gadwBitMasks[2] & dwState && Fog::BitBuffer::gadwBitMasks[0] & dwState) {
+    if (Fog::BitBuffer::gdwBitMasks[2] & dwState && Fog::BitBuffer::gdwBitMasks[0] & dwState) {
       if (gbSmackerKeepTempFile) {
         if (gpSmackerVideoBuffer[0] != '\0') {
           LoadAndDecodeSmacker(pSmack, gpSmackerVideoBuffer, (uint32_t)gbSmackerVideoFlags);
@@ -175,7 +175,7 @@ BOOL __stdcall Push(D2ControlMsg * pControlMsg) {
     }
 
     uint32_t dwState = pSmack->sControl.dwState;
-    if (Fog::BitBuffer::gadwBitMasks[2] & dwState && Fog::BitBuffer::gadwBitMasks[0] & dwState) {
+    if (Fog::BitBuffer::gdwBitMasks[2] & dwState && Fog::BitBuffer::gdwBitMasks[0] & dwState) {
       OnPress pfnOnPress;
       pfnOnPress = pSmack->sControl.fpOnPress;
       if (pfnOnPress) {
@@ -193,8 +193,8 @@ BOOL __stdcall Push(D2ControlMsg * pControlMsg) {
     ::D2WinSmack* pSmack = D2_NEW_AT(::D2WinSmack, ".\\Src\\D2WinSmack.cpp", 0x23);
     memset(pSmack, 0, sizeof(*pSmack));
     pSmack->sControl.eType = D2WIN_SMACK;
-    pSmack->sControl.dwState |= Fog::BitBuffer::gadwBitMasks[0];
-    pSmack->sControl.dwState |= Fog::BitBuffer::gadwBitMasks[2];
+    pSmack->sControl.dwState |= Fog::BitBuffer::gdwBitMasks[0];
+    pSmack->sControl.dwState |= Fog::BitBuffer::gdwBitMasks[2];
     pSmack->sControl.dwSizeX = nWidth;
     pSmack->sControl.pNext = 0;
     pSmack->sControl.fpMouse = 0;

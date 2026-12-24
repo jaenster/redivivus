@@ -3538,31 +3538,31 @@ void __fastcall DrawDirectRectFrame(RECT * pRect) {
     const int nRightCorner = nRight - 0xc;
     const int nHorizontalStart = nLeft + 0xc;
     for (int nX = nHorizontalStart; nX < nRightCorner - 1; nX += 0xc) {
-      sGfxData.nFrameNumber = ++nPiece % 6 + 2;
+      sGfxData.dwCel = ++nPiece % 6 + 2;
       D2gfx::D2GFX::DrawImage(&sGfxData, nX, nTop + 0xc, -1, DRAW_SOLID, nullptr);
     }
     for (int nX = nHorizontalStart + 1; nX < nRightCorner - 1; nX += 0xc) {
-      sGfxData.nFrameNumber = ++nPiece % 6 + 0x10;
+      sGfxData.dwCel = ++nPiece % 6 + 0x10;
       D2gfx::D2GFX::DrawImage(&sGfxData, nX, nBottom + 10, -1, DRAW_SOLID, nullptr);
     }
 
     const int nVerticalStart = nTop + 0xc;
     for (int nY = nVerticalStart + 10; nY < nBottom - 1; nY += 0xc) {
-      sGfxData.nFrameNumber = ++nPiece % 3 + 10;
+      sGfxData.dwCel = ++nPiece % 3 + 10;
       D2gfx::D2GFX::DrawImage(&sGfxData, nLeft - 4, nY, -1, DRAW_SOLID, nullptr);
     }
     for (int nY = nVerticalStart + 0xc; nY < nBottom - 1; nY += 0xc) {
-      sGfxData.nFrameNumber = ++nPiece % 3 + 0xd;
+      sGfxData.dwCel = ++nPiece % 3 + 0xd;
       D2gfx::D2GFX::DrawImage(&sGfxData, nRight - 7, nY, -1, DRAW_SOLID, nullptr);
     }
 
-    sGfxData.nFrameNumber = 0;
+    sGfxData.dwCel = 0;
     D2gfx::D2GFX::DrawImage(&sGfxData, nLeft, nVerticalStart, -1, DRAW_SOLID, nullptr);
-    sGfxData.nFrameNumber = 1;
+    sGfxData.dwCel = 1;
     D2gfx::D2GFX::DrawImage(&sGfxData, nRightCorner, nVerticalStart, -1, DRAW_SOLID, nullptr);
-    sGfxData.nFrameNumber = 8;
+    sGfxData.dwCel = 8;
     D2gfx::D2GFX::DrawImage(&sGfxData, nLeft, nBottom + 1, -1, DRAW_SOLID, nullptr);
-    sGfxData.nFrameNumber = 9;
+    sGfxData.dwCel = 9;
     D2gfx::D2GFX::DrawImage(&sGfxData, nRightCorner, nBottom + 1, -1, DRAW_SOLID, nullptr);
 }
 
@@ -3753,7 +3753,7 @@ void __stdcall DrawPlayerStateOverlays() {
         pStatList = D2Common::Stats::StatsEx::GetStatsByState(pPlayerUnit_lcl, eState);
         if (pStatList) {
           pStateTxt = D2Common::DATATBLS::DataTbls::StatesGetLine(eState);
-          if (pStateTxt && pStateTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[4] && pStateTxt->pgsvoverlay > 0 && (int)pStateTxt->pgsvoverlay < D2Common::ITEMS::Items::sgptDataTable->nTxtOverlaySize) {
+          if (pStateTxt && pStateTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gdwBitMasks[4] && pStateTxt->pgsvoverlay > 0 && (int)pStateTxt->pgsvoverlay < D2Common::ITEMS::Items::sgptDataTable->nTxtOverlaySize) {
             nStatId = pStateTxt->stat;
             if (nStatId >= 0 && (int)nStatId <= D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
               nStatValue = D2Common::Stats::StatsEx::StatsGetCurrentStat(pPlayerUnit_lcl, (int)nStatId, 0);
@@ -4724,7 +4724,7 @@ void __fastcall DrawMonsterHealthBar(::UNIT * pUnit) {
     for (int i = 0; i < (int)_countof(wszNameBuf); i++) {
       wszNameBuf[i] = 0;
     }
-    if (!(Fog::BitBuffer::gadwBitMasks[1] & pMonStats->aFlagBytes[1]) && (Fog::BitBuffer::gadwBitMasks[7] & pMonStats->aFlagBytes[1]) && pMonStats->NameStr) {
+    if (!(Fog::BitBuffer::gdwBitMasks[1] & pMonStats->aFlagBytes[1]) && (Fog::BitBuffer::gdwBitMasks[7] & pMonStats->aFlagBytes[1]) && pMonStats->NameStr) {
       pMonStats2 = D2Common::DATATBLS::MonsterTbls::MonStatsGetMonStats2(!pUnit ? -1 : UnitGetClass(pUnit));
       if (pMonStats2) {
         gnMercenaryHealthBarScreenY -= pMonStats2->pixHeight;
@@ -5843,7 +5843,7 @@ void __fastcall LoadGame(int32_t bAdvanceFrame) {
         }
 
         sLoadGfx.pDC6 = sghLoadScreenProgress;
-        sLoadGfx.nFrameNumber = gnLoadScreenAnimFrame;
+        sLoadGfx.dwCel = gnLoadScreenAnimFrame;
         sLoadGfx.nDirection = 0;
         D2gfx::D2GFX::DrawImage(&sLoadGfx, ui::ScreenSizeX / 2 - 0x80, Inv::ScreenSizeY / 2 + 0x80, -1, DRAW_SOLID, nullptr);
         D2gfx::D2GFX::EndScene();

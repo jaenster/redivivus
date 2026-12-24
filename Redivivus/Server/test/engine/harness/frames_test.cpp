@@ -108,7 +108,7 @@ TEST_CASE("harness: FrameScope reaches sUpdateClients, which finishes an act cha
     // The client is still in the game after many frames: CheckClientTimeouts saw it as alive.
     tFrames.Run(30);
     CHECK(tPlayer.pClient->ConnectionState == 4);
-    CHECK(D2Game::UNIT::SUnit::UnitGetClient(tPlayer.pUnit, (char *)__FILE__, __LINE__) == tPlayer.pClient);
+    CHECK(D2Game::UNIT::SUnit::UnitGetClientDebug(tPlayer.pUnit, (char *)__FILE__, __LINE__) == tPlayer.pClient);
 }
 
 TEST_CASE("harness: FrameScope reaches FreePendingDrlgDeletes") {

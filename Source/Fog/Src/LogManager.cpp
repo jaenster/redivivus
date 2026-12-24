@@ -336,7 +336,7 @@ static char gszTypeNameLogManagerMessage[28] = {
 }; D2_STATIC_GUARD(gszTypeNameLogManagerMessage, "gszTypeNameLogManagerMessage");
 int gLogMessageQueueCount = 0; D2_GLOBAL_GUARD(gLogMessageQueueCount, "gLogMessageQueueCount");
 static int gLogMessageQueueTotalBytes = 0; D2_STATIC_GUARD(gLogMessageQueueTotalBytes, "gLogMessageQueueTotalBytes");
-static char gLogFileNameArray[20][16] = {}; D2_STATIC_GUARD(gLogFileNameArray, "gLogFileNameArray");
+static char s_LastFileName[20][16] = {}; D2_STATIC_GUARD(s_LastFileName, "s_LastFileName");
 static char gLogFileNameArray_0__1_[20][16] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }; D2_STATIC_GUARD(gLogFileNameArray_0__1_, "gLogFileNameArray_0__1_");
 static char gLogFileNameArray_0__2_[20][16] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }; D2_STATIC_GUARD(gLogFileNameArray_0__2_, "gLogFileNameArray_0__2_");
 static _SYSTEMTIME gLogRealmStartupLocalTime = {}; D2_STATIC_GUARD(gLogRealmStartupLocalTime, "gLogRealmStartupLocalTime");
@@ -801,7 +801,7 @@ void __fastcall WriteRealmStartupHeader(FILE * pFile) {
 
 // Returns the open log file for a name, opening it in a free slot and writing its header when it is new.
 // 1.14d mac: 002f0a6e
-FILE * __fastcall FindOrOpenLogFileSlot(uint8_t * szFileName, uint32_t * pnSlotIndex) {
+FILE * __fastcall FindOrOpenLogFileSlot(uint8_t * exFile, uint32_t * pnSlotIndex) {
     DWORD dwNow = GetTickCount();
     int nEmptySlot = -1;
     int nFreeHandleSlot = -1;
@@ -809,10 +809,10 @@ FILE * __fastcall FindOrOpenLogFileSlot(uint8_t * szFileName, uint32_t * pnSlotI
     int nSlot = -1;
     FILE* pLogFile;
 
-    int nScan = szFileName[0] != '\0';
+    int nScan = exFile[0] != '\0';
     nLruSlot = 1;
-    for (; nScan < (int)_countof(gLogFileNameArray); nScan++) {
-      if (!strcmp(gLogFileNameArray[nScan], (char*)szFileName)) {
+    for (; nScan < (int)_countof(s_LastFileName); nScan++) {
+      if (!strcmp(s_LastFileName[nScan], (char*)exFile)) {
         nSlot = nScan;
         pLogFile = globalOpenFileHandleArray[nScan];
         if (pLogFile) {
@@ -822,7 +822,7 @@ FILE * __fastcall FindOrOpenLogFileSlot(uint8_t * szFileName, uint32_t * pnSlotI
         break;
       }
 
-      if (!gLogFileNameArray[nScan][0]) {
+      if (!s_LastFileName[nScan][0]) {
         if (nEmptySlot < 0) {
           nEmptySlot = nScan;
         }
@@ -854,15 +854,15 @@ FILE * __fastcall FindOrOpenLogFileSlot(uint8_t * szFileName, uint32_t * pnSlotI
     }
 
     {
-      if (Storm::Source::SSTR::SStrLen((char*)szFileName) >= 0x10) {
+      if (Storm::Source::SSTR::SStrLen((char*)exFile) >= 0x10) {
         ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x34c);
         exit(-1);
       }
 
-      strcpy(gLogFileNameArray[nSlot], (char*)szFileName);
+      strcpy(s_LastFileName[nSlot], (char*)exFile);
       _SYSTEMTIME localTime;
       int bIsNewFile;
-      FILE* pOpenedFile = OpenLogFileWithTimestamp((char*)szFileName, &localTime, "a", &bIsNewFile, gLogFilePathArray[nSlot], 0x104);
+      FILE* pOpenedFile = OpenLogFileWithTimestamp((char*)exFile, &localTime, "a", &bIsNewFile, gLogFilePathArray[nSlot], 0x104);
       globalOpenFileHandleArray[nSlot] = pOpenedFile;
       gLogFileLastWriteTimeArray[nSlot] = dwNow;
       gLogFileLastAccessTimeArray[nSlot] = dwNow;
@@ -1027,7 +1027,7 @@ void __fastcall CloseLogFileByName(uint8_t * szFileName) {
     int nCmpResult;
     uint8_t* pSearchChar;
     int nSlot = 0;
-    char (*pSlotName)[16] = gLogFileNameArray;
+    char (*pSlotName)[16] = s_LastFileName;
     do {
       char* pStoredChar;
       pStoredChar = *pSlotName;

@@ -106,7 +106,7 @@ TEST_CASE("unitgame: game tasks queue on an allocated slot and come back once du
     // The first slot allocated is slot 0 (gnTaskQueueSlotCounter & 0x1f, from 0).
     CHECK(Task::AllocTaskQueue() == 0u);
     REQUIRE(Task::gaTaskQueueHeadArray[0] != nullptr);
-    CHECK(Task::gaTaskQueueHeadArray[0]->nSlotIndex == 0u);
+    CHECK(Task::gaTaskQueueHeadArray[0]->dwTaskQ == 0u);
     CHECK(Task::GetTimeUntilNextTask(0) == 100);
     CHECK(Task::EnqueueGameTask(&tTask, 0, 0x5678) == 1);
     CHECK(Task::gaTaskQueueHeadArray[0]->nTaskCount == 1);

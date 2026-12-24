@@ -57,7 +57,7 @@ std::vector<uint8_t> DrawFrame(DC6 * pDC6, int32_t nDirection, int32_t nFrame, i
     D2GfxDataStrc tGfx = {};
     tGfx.pDC6 = pDC6;
     tGfx.nDirection = nDirection;
-    tGfx.nFrameNumber = nFrame;
+    tGfx.dwCel = nFrame;
     tGfx.hCel = CelCmp::GetDC6BlockFromGfxData(&tGfx);
     std::vector<uint8_t> aCanvas(kCanvasW * kCanvasH, 0);
     CelCmp::DrawCelFrame(&tGfx, nX, nY, 0, 0, aCanvas.data(), kCanvasH, kCanvasW, nullptr, nullptr, nullptr);
@@ -301,7 +301,7 @@ TEST_CASE("d2cmp: a cel file's directions come back by game direction") {
     DC6Block * pSlot4 = pDC6->pBlocks[4 * nFrames];
     DC6Block * pSlot4Next = pDC6->pBlocks[4 * nFrames + 1];
     CHECK(CelCmp::GetDC6BlockFromGfxData(&tGfx) == pSlot4);
-    tGfx.nFrameNumber = 1;
+    tGfx.dwCel = 1;
     CHECK(CelCmp::GetDC6BlockFromGfxData(&tGfx) == pSlot4Next);
     FreeBuiltCelFile(pDC6);
 }
@@ -417,7 +417,7 @@ TEST_CASE("d2cmp: DC6 files from the MPQs prepare and draw as their headers say"
             CHECK(CelCmp::GetDC6OffsetX(pBlock) == aFrames[i].nOffsetX);
             CHECK(CelCmp::GetDC6OffsetY(pBlock) == aFrames[i].nOffsetY);
             CHECK(pBlock->dwControlSize == aFrames[i].nLength);
-            CHECK(memcmp(pBlock->data, aFrames[i].pData, aFrames[i].nLength) == 0);
+            CHECK(memcmp(pBlock->bControlData, aFrames[i].pData, aFrames[i].nLength) == 0);
             // Each frame got its own zeroed renderer record.
             CHECK(CelCmp::GetDC6BlockPixelData(pBlock) != nullptr);
         }

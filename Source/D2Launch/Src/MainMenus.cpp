@@ -4212,7 +4212,7 @@ static ::D2WinImage * gpCtlPatchProgressAnimImage = 0; D2_STATIC_GUARD(gpCtlPatc
 static uint32_t gbMainMenuShowBNetRealmPanel = 0; D2_STATIC_GUARD(gbMainMenuShowBNetRealmPanel, "gbMainMenuShowBNetRealmPanel");
 int gbCreateCharDialogShown = 0; D2_GLOBAL_GUARD(gbCreateCharDialogShown, "gbCreateCharDialogShown");
 static D2BNetRealmEntryStrc * * sgptShardArray = 0; D2_STATIC_GUARD(sgptShardArray, "sgptShardArray");
-static int gnRealmListCount = 0; D2_STATIC_GUARD(gnRealmListCount, "gnRealmListCount");
+static int sgnShardListSize = 0; D2_STATIC_GUARD(sgnShardListSize, "sgnShardListSize");
 static uint32_t gnBnetConnectionSuccessFlag = 0; D2_STATIC_GUARD(gnBnetConnectionSuccessFlag, "gnBnetConnectionSuccessFlag");
 static uint32_t gnMCPConnectThreadHandle = 0; D2_STATIC_GUARD(gnMCPConnectThreadHandle, "gnMCPConnectThreadHandle");
 static D2ControlStrc * gpCtlBnetProgressBar2 = 0; D2_STATIC_GUARD(gpCtlBnetProgressBar2, "gpCtlBnetProgressBar2");
@@ -4864,7 +4864,7 @@ void __stdcall UIMenuDownloadingPatch() {
     gpCtlPatchProgressAnimImage = (::D2WinImage*)FormsCreateAnyFormFromListExEx(0x117);
     D2Win::Src::D2WinImage::SetDrawModeSolid(gpCtlPatchProgressAnimImage, DRAW_LIGHTTRANSPARENT);
     gpPatchProgressTextBox = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(0x113);
-    int nProgressPercent = Launcher::gpBNetCallbacks->pfnGetDownloadProgress();
+    int nProgressPercent = Launcher::gptComInt->pfnGetDownloadProgress();
     if (nProgressPercent > 100) {
       nProgressPercent = 100;
     }
@@ -4886,7 +4886,7 @@ void __stdcall UIMenuDownloadingPatch() {
 void __stdcall UpdateProgressBar() {
     char szPercentBuffer[100];
     D2Win::Src::D2WinTextBox::ClearAllLines(gpPatchProgressTextBox);
-    int nProgressPercent = Launcher::gpBNetCallbacks->pfnGetDownloadProgress();
+    int nProgressPercent = Launcher::gptComInt->pfnGetDownloadProgress();
     if (nProgressPercent > 100) {
       nProgressPercent = 100;
     }
@@ -5267,7 +5267,7 @@ uint8_t __stdcall FilterNewlineKey(int16_t wChar) {
 }
 
 int __stdcall PollRevisionCheckPump(int nFrameIndex) {
-    int nDownloadProgress = Launcher::gpBNetCallbacks->pfnGetDownloadProgress();
+    int nDownloadProgress = Launcher::gptComInt->pfnGetDownloadProgress();
     if (nDownloadProgress == 0x65 || gbTermsOfServiceCancelled) {
       D2Win::Src::D2WinMain::ClearMessageLoopFlag();
     }
@@ -5558,7 +5558,7 @@ BOOL __stdcall AddRealmToList(D2BNetRealmEntryStrc * pRealmEntry) {
       exit(-1);
     }
 
-    for (i = 0; i < gnRealmListCount; i++) {
+    for (i = 0; i < sgnShardListSize; i++) {
       if (!sgptShardArray[i]) {
         sgptShardArray[i] = pRealmEntry;
         return 1;
@@ -5576,7 +5576,7 @@ BOOL __stdcall FreeRealmList() {
     if (sgptShardArray) {
       char* pMemoryToFree;
       pList = sgptShardArray;
-      for (i = 0; i < gnRealmListCount; i++) {
+      for (i = 0; i < sgnShardListSize; i++) {
         if (pList[i]) {
           pMemoryToFree = pList[i]->pszDescription;
           if (!pMemoryToFree) {
@@ -5612,7 +5612,7 @@ int CompareRealmNames(LPCVOID pRealmA, LPCVOID pRealmB) {
 
 // 1.14d mac: 002c7c1c
 int __stdcall GetRealmCount() {
-    return gnRealmListCount;
+    return sgnShardListSize;
 }
 
 // 1.14d mac: 002c7c2d
@@ -6233,7 +6233,7 @@ uint32_t __fastcall DetectDoubleClick(D2ControlMsg * pMsg) {
 
 // 1.14d mac: 002c5543
 void __stdcall UIMenuShowRealmNameOnButton() {
-    D2BNetGatewayAccessStr* pGateway = (D2BNetGatewayAccessStr*)Launcher::gpBNetCallbacks->pfnBnetLoadAndReturn();
+    D2BNetGatewayAccessStr* pGateway = (D2BNetGatewayAccessStr*)Launcher::gptComInt->pfnBnetLoadAndReturn();
     char szGateway[256];
     // codegen-chosen: the gateway index read into a local ahead of the copy
     const int nGatewayIdx = pGateway->nCurGatewayIdx;
@@ -6643,7 +6643,7 @@ uint32_t __fastcall ConnectToRealm(uint8_t * pszRealmName, int32_t bSilent) {
       return 0;
     }
 
-    pnLogonResult = Launcher::gpBNetCallbacks ? (int*)Launcher::gpBNetCallbacks->pfnSendLogonRealmEx((char*)pszRealmName, "password") : 0;
+    pnLogonResult = Launcher::gptComInt ? (int*)Launcher::gptComInt->pfnSendLogonRealmEx((char*)pszRealmName, "password") : 0;
     if (!pnLogonResult) {
       if (!bSilent) {
         FormsFreeList();
@@ -7180,14 +7180,14 @@ BOOL __stdcall UIMenuShowTermsOfService() {
     Storm::Source::SSTR::SStrCopy(szTosFileName, "tos-unicode_", sizeof(szTosFileName));
     Storm::Source::SSTR::SStrPack(szTosFileName, szLangAbbrev, sizeof(szTosFileName));
     Storm::Source::SSTR::SStrPack(szTosFileName, ".txt", sizeof(szTosFileName));
-    Launcher::gpBNetCallbacks->pfnInitiatePatchDownload((uint8_t*)szTosFileName, strlen(szTosFileName));
+    Launcher::gptComInt->pfnInitiatePatchDownload((uint8_t*)szTosFileName, strlen(szTosFileName));
     D2Win::Src::D2WinMain::MessagePump(PollRevisionCheckPump);
     if (gbTermsOfServiceCancelled) {
       FormsFreeList();
       return 0;
     }
 
-    if (!Launcher::gpBNetCallbacks->pfnIsSocketConnected()) {
+    if (!Launcher::gptComInt->pfnIsSocketConnected()) {
       uint16_t* pwszMessage = D2Lang::StrTable::strtable::StrGetStringByIndex(0x14e3);
       ShowPopupDialog(pwszMessage, UIMenuMainMenu, 1);
       return 0;
@@ -7512,25 +7512,25 @@ void __stdcall QueryAndBuildRealmList() {
     size_t nAllocSize;
     UIMenuPleaseWaitWithCancelButton();
     D2Win::Src::D2WinMain::MessagePump(ClearLoopFlagPump);
-    if (Launcher::gpBNetCallbacks) {
-      gpRealmQueryResultBuffer = (uint8_t*)Launcher::gpBNetCallbacks->pfnSendQueryRealms2(0);
+    if (Launcher::gptComInt) {
+      gpRealmQueryResultBuffer = (uint8_t*)Launcher::gptComInt->pfnSendQueryRealms2(0);
     }
 
     FormsFreeList();
     if (!gpRealmQueryResultBuffer) {
-      gnRealmListCount = -1;
+      sgnShardListSize = -1;
       return;
     }
 
-    gnRealmListCount = *(int*)(gpRealmQueryResultBuffer + 4);
-    if (!(gnRealmListCount < 0x200)) {
+    sgnShardListSize = *(int*)(gpRealmQueryResultBuffer + 4);
+    if (!(sgnShardListSize < 0x200)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1181);
       exit(-1);
     }
 
     pszSrc = gpRealmQueryResultBuffer + 8;
     FreeRealmList();
-    int nCount = gnRealmListCount;
+    int nCount = sgnShardListSize;
     if (!nCount) {
       return;
     }
@@ -7556,7 +7556,7 @@ void __stdcall QueryAndBuildRealmList() {
       }
     }
 
-    qsort(sgptShardArray, gnRealmListCount, sizeof(*sgptShardArray), CompareRealmNames);
+    qsort(sgptShardArray, sgnShardListSize, sizeof(*sgptShardArray), CompareRealmNames);
     return;
 }
 
@@ -7722,7 +7722,7 @@ BOOL __stdcall OnPressShowGatewaySelect(D2ControlMsg * pControlMsg) {
     gpMainMenuGatewayListTextBox = (::D2WinTextBox*)FormsCreateAnyFormFromListExEx(0x4a);
     FormsCreateAnyFormFromListExEx(0x4b);
     FormsCreateAnyFormFromListExEx(0x4c);
-    D2BNetGatewayAccessStr* pGatewayAccess = (D2BNetGatewayAccessStr*)Launcher::gpBNetCallbacks->pfnBnetLoadAndReturn();
+    D2BNetGatewayAccessStr* pGatewayAccess = (D2BNetGatewayAccessStr*)Launcher::gptComInt->pfnBnetLoadAndReturn();
     int nSelectedLine = pGatewayAccess->nCurGatewayIdx;
     for (int nGatewayIdx = 1; nGatewayIdx <= pGatewayAccess->nGatewayCount; nGatewayIdx++) {
       char* pszGatewayName = Bnclient::BNGatewayAccess::Name(pGatewayAccess, nGatewayIdx);
@@ -7744,7 +7744,7 @@ BOOL __stdcall OnPressShowGatewaySelect(D2ControlMsg * pControlMsg) {
 
 // 1.14d mac: 002c23c1
 BOOL __stdcall StorePreferedRealmAgain(D2ControlMsg * pControlMsg) {
-    D2BNetGatewayAccessStr* pGatewayAccess = (D2BNetGatewayAccessStr*)Launcher::gpBNetCallbacks->pfnBnetLoadAndReturn();
+    D2BNetGatewayAccessStr* pGatewayAccess = (D2BNetGatewayAccessStr*)Launcher::gptComInt->pfnBnetLoadAndReturn();
     int32_t nSelectedLine = D2Win::Src::D2WinTextBox::GetSelectedLine(gpMainMenuGatewayListTextBox);
     if (nSelectedLine != -1) {
       char* pszRealmName;
@@ -7876,7 +7876,7 @@ int __fastcall SelectedCharBnetSingleTcpIp(D2CharSelStrc * charName, eD2PlayerSt
     gptParams->eCTEMP_eD2PlayerStatus = pPlayerStatus;
     sSetSelectedClassInINI(nClassId);
     if (OogCurrentCharSelectionMode == CHAR_SELECTION_BNET || OogCurrentCharSelectionMode == CHAR_SELECTION_BNET_OPEN_Unsure) {
-      if (!Launcher::gpBNetCallbacks->pfnIsSocketConnected()) {
+      if (!Launcher::gptComInt->pfnIsSocketConnected()) {
         Launcher::UIMenuMainMenuWithoutMenuButWithDiabloLogo();
         if (!Launcher::ConnectToBattleNet()) {
           return 0;
@@ -8208,7 +8208,7 @@ void __fastcall UIMenuAnotherSmallPopupWithContentAndSomeKindofTypeSelection(uin
 
 // 1.14d mac: 002c3b66
 BOOL __stdcall OnPressCancelTermsOfServiceDownload(D2ControlMsg * pControlMsg) {
-    Launcher::gpBNetCallbacks->pfnSetDownloadCancelFlag();
+    Launcher::gptComInt->pfnSetDownloadCancelFlag();
     gbTermsOfServiceCancelled = 1;
     UIMenuMainMenu();
     return 1;
@@ -8271,7 +8271,7 @@ void __stdcall PlaysBlizzardNorthCutScene() {
 void __stdcall UIMenuMainMenuAgain() {
     char szLastBnetAccount[1024];
     gbMainMenuUIActive = 1;
-    BOOL bConnected = Launcher::gpBNetCallbacks->pfnIsSocketConnected();
+    BOOL bConnected = Launcher::gptComInt->pfnIsSocketConnected();
     if (bConnected && !Launcher::IsBnetConnectInProgress()) {
       goto build_login_form;
     }
@@ -8490,10 +8490,10 @@ int32_t __fastcall AppModeLauncherReturnAppModeCaller(D2IniConfigStrc * pD2IniDa
       D2Sound::Src::D2SoundFast::LoadWavFile("data\\global\\sfx\\cursor\\intro\\assassin deselect.wav");
     }
 
-    Launcher::gpBNetCallbacks = pD2IniData->pBNetClientCallbacks;
+    Launcher::gptComInt = pD2IniData->pBNetClientCallbacks;
     uint8_t nScreenToShow = gptParams->nScreenToShow;
     if (nScreenToShow == 2) {
-      if (Launcher::gpBNetCallbacks->pfnIsSocketConnected()) {
+      if (Launcher::gptComInt->pfnIsSocketConnected()) {
         OogCurrentCharSelectionMode = CHAR_SELECTION_BNET;
         D2Win::D2GFX::SetVideoMode(1);
         CharSel::UIMenuCharacterSelectAllGameTypes();
@@ -8503,7 +8503,7 @@ int32_t __fastcall AppModeLauncherReturnAppModeCaller(D2IniConfigStrc * pD2IniDa
         UIMenuMainMenuAgain();
       }
     } else if (nScreenToShow == 4) {
-      if (Launcher::gpBNetCallbacks->pfnIsSocketConnected()) {
+      if (Launcher::gptComInt->pfnIsSocketConnected()) {
         OogCurrentCharSelectionMode = CHAR_SELECTION_BNET_OPEN_Unsure;
         D2Win::D2GFX::SetVideoMode(1);
         CharSel::UIMenuCharacterSelectAllGameTypes();
@@ -9069,7 +9069,7 @@ void __stdcall BnetConnectionProgress() {
       return;
     }
 
-    Launcher::gpBNetCallbacks->pfnGetConnectionState(&nConnectionState);
+    Launcher::gptComInt->pfnGetConnectionState(&nConnectionState);
     switch (nConnectionState) {
       case 0:
         gbBnetProgressActive = 0x1433;
@@ -9226,7 +9226,7 @@ int __stdcall EditboxCallbackMainMenuShowDisconnectMessage(void * pUnknown) {
 // 1.14d mac: 002bbb69
 void __stdcall UIMenuYouWereDisconnectedFromBattleNet() {
     uint16_t* pwszText;
-    BOOL bConnected = Launcher::gpBNetCallbacks->pfnIsSocketConnected();
+    BOOL bConnected = Launcher::gptComInt->pfnIsSocketConnected();
     if (!bConnected) {
       pwszText = D2Lang::StrTable::strtable::StrGetStringByIndex(0x14e3);
       ShowPopupWithCancel(pwszText, UIMenuMainMenu);
@@ -9263,7 +9263,7 @@ void __stdcall UIMenuYouWereDisconnectedFromBattleNet() {
 
 // 1.14d mac: 002bbfc7
 void __stdcall UIMenuYouWereDisconnectedFromBattleNet2() {
-    BOOL bConnected = Launcher::gpBNetCallbacks->pfnIsSocketConnected();
+    BOOL bConnected = Launcher::gptComInt->pfnIsSocketConnected();
     if (!bConnected) {
       uint16_t* pwszText;
       pwszText = D2Lang::StrTable::strtable::StrGetStringByIndex(0x14e3);
@@ -9340,7 +9340,7 @@ int __stdcall EditboxCallbackMainMenuShowDisconnectMessage2(void * pUnknown) {
 // 1.14d mac: 002bc179
 void __stdcall UIMenuYouWereDisconnectedFromBattleNet3() {
     uint16_t* pwszText;
-    BOOL bConnected = Launcher::gpBNetCallbacks->pfnIsSocketConnected();
+    BOOL bConnected = Launcher::gptComInt->pfnIsSocketConnected();
     if (!bConnected) {
       pwszText = D2Lang::StrTable::strtable::StrGetStringByIndex(0x14e3);
       ShowPopupWithCancel(pwszText, UIMenuMainMenu);
@@ -9400,7 +9400,7 @@ int __stdcall BnetConnectionPollCallback(int nFrameIndex) {
     BnetConnectionProgress();
     if (!ghBnetConnectHandle) {
       Launcher::ClearBusyFlag();
-      ghBnetConnectHandle = Launcher::gpBNetCallbacks->pfnConnectToBattleNet();
+      ghBnetConnectHandle = Launcher::gptComInt->pfnConnectToBattleNet();
       if (!ghBnetConnectHandle) {
         goto stop_message_loop;
       }
@@ -9418,7 +9418,7 @@ int __stdcall BnetConnectionPollCallback(int nFrameIndex) {
       return 1;
     }
 
-    Launcher::gpBNetCallbacks->pfnDisconnect();
+    Launcher::gptComInt->pfnDisconnect();
     stop_message_loop:
     D2Win::Src::D2WinMain::ClearMessageLoopFlag();
     return 1;
@@ -9474,7 +9474,7 @@ BOOL __stdcall OnPressSubmitEmailAddress(D2ControlMsg * pControlMsg) {
         return 1;
       }
 
-      Launcher::gpBNetCallbacks->pfnSendSetEmail(szEmail);
+      Launcher::gptComInt->pfnSendSetEmail(szEmail);
       D2Win::Src::D2WinMain::ClearMessageLoopFlag();
       return 1;
     }
@@ -9533,9 +9533,9 @@ BOOL __stdcall HandleEmailChange(D2ControlStrc * pControl) {
             D2Lang::WideCharToUTF8(szOldEmail, (const UnicodeChar*)pwszOldEmail, 0x100);
             D2Lang::WideCharToUTF8(szNewEmail1, (const UnicodeChar*)pwszNewEmail1, 0x100);
             D2Lang::WideCharToUTF8((char*)(aBuffer + 0x80), (const UnicodeChar*)pwszNewEmail1, 0x100);
-            bResult = Launcher::gpBNetCallbacks->pfnIsSocketConnected();
+            bResult = Launcher::gptComInt->pfnIsSocketConnected();
             if (bResult) {
-              bResult = Launcher::gpBNetCallbacks->pfnSendChangeEmail(szAccount, szOldEmail, szNewEmail1);
+              bResult = Launcher::gptComInt->pfnSendChangeEmail(szAccount, szOldEmail, szNewEmail1);
               if (bResult) {
                 UIMenuMainMenuAgain();
                 return 1;
@@ -9590,9 +9590,9 @@ BOOL __stdcall OnSubmitResetPassword(D2ControlStrc * pControl) {
         pwszPassword = D2Win::Src::D2WinEditBox::FormsTextInputGetValue(&gpCtlDisconnectDialog->sControl);
         D2Lang::WideCharToUTF8(szAccount, (const UnicodeChar*)pwszAccount, 0x100);
         D2Lang::WideCharToUTF8(szPassword, (const UnicodeChar*)pwszPassword, 0x100);
-        bResult = Launcher::gpBNetCallbacks->pfnIsSocketConnected();
+        bResult = Launcher::gptComInt->pfnIsSocketConnected();
         if (bResult) {
-          bResult = Launcher::gpBNetCallbacks->pfnSendResetPassword(szAccount, szPassword);
+          bResult = Launcher::gptComInt->pfnSendResetPassword(szAccount, szPassword);
           if (bResult) {
             bSingleButtonEscape = 0;
             bEnableHotkeys = 1;
@@ -9640,12 +9640,12 @@ void __stdcall QueryAndBuildRealmListThunk() {
 
 // 1.14d mac: 002ba5e9
 int __stdcall PollBNConnectionPump(int nFrameIndex) {
-    BOOL bResult = Launcher::gpBNetCallbacks->pfnWaitForLogonResponse();
+    BOOL bResult = Launcher::gptComInt->pfnWaitForLogonResponse();
     if (bResult) {
       D2Win::Src::D2WinMain::ClearMessageLoopFlag();
     }
     if (!gnBusyFlag) {
-      bResult = Launcher::gpBNetCallbacks->pfnIsSocketConnected();
+      bResult = Launcher::gptComInt->pfnIsSocketConnected();
       if (bResult) {
         bResult = GetGlobalValue2();
         if (!bResult) {

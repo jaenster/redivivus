@@ -495,7 +495,7 @@
         "RelocateUnit",
         "DrlgRoomGetRoomCoordinates",
         "DrlgRoomGetLevelIdFromRoom",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendMapReveal",
         "RoomLinkUnitToUpdateList"
       ],
@@ -1210,7 +1210,7 @@
       "calledFunctions": [
         "OperateFuncUseObelisk",
         "GetInteractedNpc",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "GetPlayerTradeTickOrBusy",
         "sObjmodeCheckInventoryHasItemType",
         "InitUpdateEventAttachEventSound",
@@ -1624,7 +1624,7 @@
         "SetServerSideFlag",
         "GetContainingInventoryPage",
         "SetItemDataPreviousPage",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendRemoveItemFromContainer",
         "DeleteItemFromInventory",
         "__security_check_cookie"
@@ -2899,7 +2899,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "PlrModesMoveToLocation",
         "SendUnitChangeXY",
         "ObjectsGetLine",
@@ -3010,7 +3010,7 @@
         "SetEvent",
         "GetPlayerTradeTickOrBusy",
         "CopyWaypoint",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendWaypointList",
         "SetInteractInfo",
         "__security_check_cookie"
@@ -3061,7 +3061,7 @@
         "InitLevel",
         "DrlgGetActNum",
         "FindActSpawnLocation",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "GetCoords",
         "PlrModesMoveToLocation",
         "SendUnitChangeXY",
@@ -3409,7 +3409,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendItemAccept",
         "ChangeAnimMode",
         "ClearInteractInfo",
@@ -3574,7 +3574,7 @@
           "Stack[0x4]:4"
         ],
         [
-          "eLevel",
+          "dwParam2",
           "Stack[0x8]:4"
         ]
       ]
@@ -3973,7 +3973,7 @@
         "ObjectsGetLine",
         "ConsumeKey",
         "InitUpdateEventAttachEventSound",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendSoundPacketToClient",
         "GetCoords",
         "GetSparklyChestFlag",

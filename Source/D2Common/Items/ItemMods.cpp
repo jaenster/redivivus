@@ -58,7 +58,7 @@ static D2MagixAffixModStrc * sMagixaffixesGetModEntry(D2MagicAffixTxt * pMods, u
 // Returns pTxtLine + 0xc + nMod * 0x10 (nMod in EAX, the line in ECX); halts (ItemMods.cpp line 129, nMod < MAX_UNIQUE_ITEM_PROPERTIES && nMod >= 0) when nMod >= 12.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 static void * __stdcall UniqueItemsGetModEntry(void * pTxtLine, uint32_t nMod) {
-    if (nMod < 0xc) {
+    if (nMod < MAX_UNIQUE_ITEM_PROPERTIES) {
       return (void*)(nMod * 0x10 + 0xc + (char*)pTxtLine);
     }
 
@@ -94,7 +94,7 @@ static intptr_t sGetPropertyFromAffix(uint32_t nSelector, D2MagicAffixTxt * pMag
         pModEntry = sMagixaffixesGetModEntry(pMagicAffixLine, nNumber);
       return (intptr_t)pModEntry;
       case 1:
-        if (nNumber < 0xc) {
+        if (nNumber < MAX_UNIQUE_ITEM_PROPERTIES) {
           // pMagicAffixLine is a QualityItems.txt row here: &mod[-2].min and &mod[-1].min of an
           // affix line are its two mods at +0x0C and +0x1C. nNumber is unsigned, so nNumber - 2
           // wraps; in 32 bits the address wraps with it, in 64 bits it lands 64 GiB past the row.
@@ -279,12 +279,12 @@ int32_t __stdcall PackSkillLevelChance(int32_t nSkillId, int32_t nSkillLevel, in
 }
 
 // 1.14d mac: 0016af22
-void __stdcall UnpackSkillTab(int32_t nPackedValue, uint32_t * pnPlayerClass, uint32_t * pnSkillTab, uint32_t * pnSkillLevels) {
-    if (pnPlayerClass && pnSkillTab && pnSkillLevels) {
+void __stdcall UnpackSkillTab(int32_t nPackedValue, uint32_t * pePlayer, uint32_t * pnTab, uint32_t * pnSkillLevels) {
+    if (pePlayer && pnTab && pnSkillLevels) {
       const int nClassTab = nPackedValue & 0x1f;
       const int nClass = nClassTab / 3;
-      *pnPlayerClass = nClass;
-      *pnSkillTab = nClassTab - nClass * NUM_SKILLTABS;
+      *pePlayer = nClass;
+      *pnTab = nClassTab - nClass * NUM_SKILLTABS;
       *pnSkillLevels = nPackedValue >> 5 & 0x1f;
       return;
     }

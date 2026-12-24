@@ -1137,7 +1137,7 @@ static BOOL __stdcall sCalcWeaponDamageRange(int * pnMinDamage, int * pnMaxDamag
     nDamagePctBonus += D2Common::Skills::GetItemBonusDamage(pUnit, pUnit2, pSkill, 1);
     const int nMinPctBonus = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_ITEM_MINDAMAGE_PERCENT, 0);
     const int nMaxPctBonus = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_ITEM_MAXDAMAGE_PERCENT, 0);
-    if (pSkillsTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[3]) {
+    if (pSkillsTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gdwBitMasks[3]) {
       const int32_t nAuraBonus = GetAuraBonusDamage();
       if (nAuraBonus) {
         nDamagePctBonus += nAuraBonus;
@@ -1273,7 +1273,7 @@ int __stdcall CalcElemDamageRange(::UNIT * pUnit, int * pnMinDamage, int * pnMax
     if (pSkill) {
       D2SkillsTxt* pSkillsTxt;
       pSkillsTxt = D2Common::Skills::GetSkillsTxt(pSkill);
-      if (pSkillsTxt && pSkillsTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[3]) {
+      if (pSkillsTxt && pSkillsTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gdwBitMasks[3]) {
         AccumulateAuraBonusDmg(pUnit, pnMinDamage, pnMaxDamage, pnColor);
       }
     }
@@ -1367,7 +1367,7 @@ static BOOL __stdcall sCalcAttackRateBonus(int * pnAttackRate, int32_t * pnColor
     int nToHitBonus = D2Common::Skills::GetItemBonusDamage(pUnit2, pUnit, pSkill, 0);
     nToHitBonus += D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pUnit2, STATS_ITEM_TOHIT_PERCENT, 0);
     nToHitBonus += D2Common::Skills::CalcToHit(pUnit2, (int)pSkillsTxt->skill, nSkillLevel);
-    if (pSkillsTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[3]) {
+    if (pSkillsTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gdwBitMasks[3]) {
       int nProgressiveToHit = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit2, STATS_PROGRESSIVE_TOHIT, 0);
       if (nProgressiveToHit) {
         nToHitBonus += nProgressiveToHit;
@@ -1438,7 +1438,7 @@ void __fastcall CalcCompareAttackRate(::UNIT * pUnit, D2SkillStrc * pSkill, D2Sk
     nAttackRate = D2Common::Stats::StatsEx::UnitGetStatValueUnchecked(pUnit, STATS_ITEM_TOHIT_PERCENT, 0);
     uint32_t nSkillToHit = D2Common::Skills::CalcToHit(pUnit, (int)pSkillsTxt->skill, nSkillLevel);
     nAttackRate = nAttackRate + nSkillToHit;
-    if (pSkillsTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[3]) {
+    if (pSkillsTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gdwBitMasks[3]) {
       nProgressiveToHit = D2Common::Stats::StatsEx::StatsGetCurrentStat(pUnit, STATS_PROGRESSIVE_TOHIT, 0);
       if (nProgressiveToHit) {
         nAttackRate += nProgressiveToHit;

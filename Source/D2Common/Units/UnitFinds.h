@@ -43,7 +43,7 @@ struct D2UnitFindArgStrc {
     /* 0x18 */ int nMaxArrayEntries;
     /* 0x1C */ int nIndex;
     /* 0x20 */ POINT * pCoords;
-    /* 0x24 */ int (__fastcall *fpUnitTest)(struct UNIT *, struct D2UnitFindArgStrc *);
+    /* 0x24 */ int (__fastcall *pfnFind)(struct UNIT *, struct D2UnitFindArgStrc *);
     /* 0x28 */ int nReserved28; // Reserved/scratch; zeroed, never read or written by any unit-find consumer.
     /* 0x2C */ int nReserved2c; // Reserved/scratch; zeroed, never read or written by any unit-find consumer.
     /* 0x30 */ int nReserved30; // Reserved/scratch; zeroed, never read or written by any unit-find consumer.

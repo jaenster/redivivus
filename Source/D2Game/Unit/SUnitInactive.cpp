@@ -455,7 +455,7 @@ static inline void SetComponentInline(::UNIT * pUnit, int nComponent, uint8_t nV
 static void __stdcall sRestoreMonsterStateFromInactive(::SGAMEDATA * pGame, D2InactiveMonsterRecordStrc * pInactiveMonRec, ::UNIT * pUnit) {
     const int nClassId = UnitGetClass(pUnit);
     D2MonStatsTxt* pMonStatsTxt = TXT_MonStats_GetLineInline(nClassId);
-    if (Fog::BitBuffer::gadwBitMasks[1] & (uint32_t)pMonStatsTxt->aFlagBytes[1] || Fog::BitBuffer::gadwBitMasks[0] & (uint32_t)pMonStatsTxt->aFlagBytes[1] || Fog::BitBuffer::gadwBitMasks[2] & (uint32_t)pMonStatsTxt->aFlagBytes[1]) {
+    if (Fog::BitBuffer::gdwBitMasks[1] & (uint32_t)pMonStatsTxt->aFlagBytes[1] || Fog::BitBuffer::gdwBitMasks[0] & (uint32_t)pMonStatsTxt->aFlagBytes[1] || Fog::BitBuffer::gdwBitMasks[2] & (uint32_t)pMonStatsTxt->aFlagBytes[1]) {
       D2MonsterAiCmdStrc* pAiCmd = Ai::AiGeneral::CreateCmdIfNotExists(pGame, pUnit, CMD_HOME, 0);
       if (pAiCmd) {
         pAiCmd->nCmdArg[1] = pInactiveMonRec->nAiArgument;
@@ -511,7 +511,7 @@ static void __stdcall sRestoreMonsterStateFromInactive(::SGAMEDATA * pGame, D2In
       }
 
       if (pInactiveMonRec->nAiArgument2 & gnMonsterStateFlagMask2) {
-        pUnit->eUnitFlags |= UNITFLAG_NOTC;
+        pUnit->eUnitFlags |= UNIT_MASK_SPAWNNOITEM;
       }
     }
 }
@@ -546,7 +546,7 @@ static void sSaveMonsterStateToInactive(D2InactiveMonsterRecordStrc * pInactiveM
       pInactiveMonsterRecord->nAiArgument2 |= gnMonsterStateFlagMask2;
     }
 
-    if (Fog::BitBuffer::gadwBitMasks[1] & (uint32_t)pMonStatsTxt->aFlagBytes[1] || Fog::BitBuffer::gadwBitMasks[0] & (uint32_t)pMonStatsTxt->aFlagBytes[1] || Fog::BitBuffer::gadwBitMasks[2] & (uint32_t)pMonStatsTxt->aFlagBytes[1]) {
+    if (Fog::BitBuffer::gdwBitMasks[1] & (uint32_t)pMonStatsTxt->aFlagBytes[1] || Fog::BitBuffer::gdwBitMasks[0] & (uint32_t)pMonStatsTxt->aFlagBytes[1] || Fog::BitBuffer::gdwBitMasks[2] & (uint32_t)pMonStatsTxt->aFlagBytes[1]) {
       D2MonsterAiCmdStrc* pAiCmd = Ai::AiGeneral::CreateCmdIfNotExists(pGame, pUnit, CMD_HOME, 0);
       if (pAiCmd && pAiCmd->nCmdArg[1]) {
         pInactiveMonsterRecord->nAiArgument = pAiCmd->nCmdArg[1];
@@ -754,7 +754,7 @@ static void __stdcall sRoomInitMonsters(::SGAMEDATA * pGame, ROOM * pRoom) {
         if (nTypeFlags & 0x400 && (nTypeFlags & 0x100 || nTypeFlags & 0x80)) {
           goto free_record;
         }
-        if (D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nClassId)->aFlagBytes[TxtMonStatsField0x0c_ns::flying >> 3] & Fog::BitBuffer::gadwBitMasks[TxtMonStatsField0x0c_ns::flying & 7]) {
+        if (D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nClassId)->aFlagBytes[TxtMonStatsField0x0c_ns::flying >> 3] & Fog::BitBuffer::gdwBitMasks[TxtMonStatsField0x0c_ns::flying & 7]) {
           nSpawnFlags |= 0x80;
         }
 
@@ -845,7 +845,7 @@ static void __stdcall sRoomInitMonsters(::SGAMEDATA * pGame, ROOM * pRoom) {
           if (pRecord->eUnitFlagsEx & 0x200) {
             pMonster->eUnitFlagsEx |= 0x200;
           }
-          pMonster->eUnitFlags |= pRecord->eUnitFlags & UNITFLAG_NOTC | (UNITFLAG_ISRESURRECT | UNITFLAG_ISINIT);
+          pMonster->eUnitFlags |= pRecord->eUnitFlags & UNIT_MASK_SPAWNNOITEM | (UNITFLAG_ISRESURRECT | UNITFLAG_ISINIT);
         } else {
           Ai::AiGeneral::ClearMinionList(pGame, pRecord->pMinionList);
         }
@@ -940,33 +940,33 @@ void __fastcall RoomInit(::SGAMEDATA * pGame, ROOM * pRoom) {
     sFindAndRemoveInactiveUnitsByRoom(&pNextRecord, &pItemRecords, pRoom, pGame);
     sRestoreInactiveItemList(pGame, pRoom, pItemRecords);
     while (pNextRecord) {
-        D2InactiveUnitRecordStrc* pRecord = pNextRecord;
-        pNextRecord = pRecord->pNext;
-        const int nAnimMode = pRecord->eAnimMode.ePlayerMode;
-        const int nUnitType = pRecord->eUnitType;
+        D2InactiveUnitRecordStrc* pInactiveUnitPrev = pNextRecord;
+        pNextRecord = pInactiveUnitPrev->pNext;
+        const int nAnimMode = pInactiveUnitPrev->eAnimMode.ePlayerMode;
+        const int nUnitType = pInactiveUnitPrev->eUnitType;
         ::UNIT* pUnit = nullptr;
-        if (pRecord->eUnitFlagsEx & 0x100) {
-            pUnit = SUnit::FindUnitFromTable(pGame, nUnitType, pRecord->nUnitGUID);
+        if (pInactiveUnitPrev->eUnitFlagsEx & 0x100) {
+            pUnit = SUnit::FindUnitFromTable(pGame, nUnitType, pInactiveUnitPrev->nUnitGUID);
             if (pUnit) {
-                SUnit::RelocateUnitToRoom(pGame, pUnit, pRoom, pRecord->nPosX, pRecord->nPosY);
+                SUnit::RelocateUnitToRoom(pGame, pUnit, pRoom, pInactiveUnitPrev->nPosX, pInactiveUnitPrev->nPosY);
                 pUnit->eUnitFlags |= UNITFLAG_INITSEEDSET;
                 switch (nUnitType) {
                     case UNIT_PLAYER:
-                        if (pRecord->eAnimMode.ePlayerMode != PMODE_DEAD) {
+                        if (pInactiveUnitPrev->eAnimMode.ePlayerMode != PMODE_DEAD) {
                             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x156);
                             exit(-1);
                         }
                         D2Common::Units::ChangeAnimMode(pUnit, PMODE_DEAD);
                         break;
                     case UNIT_OBJECT:
-                        pUnit->uTypeData.pUnitDataObject->nShrineId = pRecord->nShrineId;
+                        pUnit->uTypeData.pUnitDataObject->nShrineId = pInactiveUnitPrev->nShrineId;
                         break;
                 }
             }
-            Fog::Memory::FreeServerMemory(pGame->pMemoryPool, pRecord, ".\\UNIT\\SUnitInactive.cpp", 0x15c, 0);
+            Fog::Memory::FreeServerMemory(pGame->pMemoryPool, pInactiveUnitPrev, ".\\UNIT\\SUnitInactive.cpp", 0x15c, 0);
         } else {
             if (nUnitType != UNIT_MONSTER) {
-                pUnit = SUnit::SpawnUnitByType(pGame, pRoom, nUnitType, pRecord->nClassId, pRecord->nPosX, pRecord->nPosY, nAnimMode, pRecord->eUnitFlags);
+                pUnit = SUnit::SpawnUnitByType(pGame, pRoom, nUnitType, pInactiveUnitPrev->nClassId, pInactiveUnitPrev->nPosX, pInactiveUnitPrev->nPosY, nAnimMode, pInactiveUnitPrev->eUnitFlags);
             }
             switch (nUnitType) {
                 case UNIT_OBJECT: {
@@ -975,31 +975,31 @@ void __fastcall RoomInit(::SGAMEDATA * pGame, ROOM * pRoom) {
                         exit(-1);
                     }
                     D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(UnitGetClass(pUnit));
-                    if (D2Common::Units::IsShrine(pUnit) && pRecord->nGameFrame) {
-                        int nRespawnFrame = (uint16_t)pRecord->nDropItemCode | ((uint16_t)pRecord->nUnitGUID << 16);
+                    if (D2Common::Units::IsShrine(pUnit) && pInactiveUnitPrev->nGameFrame) {
+                        int nRespawnFrame = (uint16_t)pInactiveUnitPrev->nDropItemCode | ((uint16_t)pInactiveUnitPrev->nUnitGUID << 16);
                         if (nRespawnFrame > 0) {
                             if (nRespawnFrame <= (int)pGame->dwGameFrame) {
                                 nRespawnFrame = pGame->dwGameFrame + 1;
                             }
                             GAME::Event::SetEvent(pGame, pUnit, 5, nRespawnFrame, 0, 0);
                         }
-                        pUnit->uTypeData.pUnitDataObject->nShrineId = pRecord->nShrineId;
-                        D2Common::Units::SetShrineTxtRecordInObjectData(pUnit, D2Common::DATATBLS::ObjectTbls::ShrinesGetLine(pRecord->nShrineId));
+                        pUnit->uTypeData.pUnitDataObject->nShrineId = pInactiveUnitPrev->nShrineId;
+                        D2Common::Units::SetShrineTxtRecordInObjectData(pUnit, D2Common::DATATBLS::ObjectTbls::ShrinesGetLine(pInactiveUnitPrev->nShrineId));
                     } else if (pObjectsTxt->SubClass & 0x20) {
                         const uint8_t nMaxStage = Objects::ObjectRegenerateMax(pObjectsTxt);
-                        if (pRecord->nShrineId < nMaxStage) {
+                        if (pInactiveUnitPrev->nShrineId < nMaxStage) {
                             const int nFrameDelta = pObjectsTxt->Param[0];
                             if (!nFrameDelta) {
                                 Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x18b);
                                 exit(-1);
                             }
                             uint8_t nStage;
-                            if (pRecord->nGameFrame < (int)(pGame->dwGameFrame + nFrameDelta)) {
-                                int nSteps = (int)(pGame->dwGameFrame - pRecord->nGameFrame) / nFrameDelta;
+                            if (pInactiveUnitPrev->nGameFrame < (int)(pGame->dwGameFrame + nFrameDelta)) {
+                                int nSteps = (int)(pGame->dwGameFrame - pInactiveUnitPrev->nGameFrame) / nFrameDelta;
                                 if (nSteps >= 1) {
                                     nSteps = 1;
                                 }
-                                nStage = nSteps + pRecord->nShrineId;
+                                nStage = nSteps + pInactiveUnitPrev->nShrineId;
                                 if (nStage > nMaxStage) {
                                     nStage = nMaxStage;
                                 }
@@ -1010,7 +1010,7 @@ void __fastcall RoomInit(::SGAMEDATA * pGame, ROOM * pRoom) {
                                     break;
                                 }
                             } else {
-                                nStage = pRecord->nShrineId;
+                                nStage = pInactiveUnitPrev->nShrineId;
                             }
                             pUnit->uTypeData.pUnitDataObject->nShrineId = nStage;
                             if (nStage < nMaxStage && nMaxStage - nStage > 0) {
@@ -1024,16 +1024,16 @@ void __fastcall RoomInit(::SGAMEDATA * pGame, ROOM * pRoom) {
                             }
                         }
                     } else {
-                        pUnit->uTypeData.pUnitDataObject->nShrineId = pRecord->nShrineId;
-                        pUnit->uSideData.pServerSide.bSparkChest = (uint8_t)pRecord->nDropItemCode;
-                        if (pRecord->nLevelId) {
-                            pUnit->dwDropItemCode = pRecord->nLevelId;
+                        pUnit->uTypeData.pUnitDataObject->nShrineId = pInactiveUnitPrev->nShrineId;
+                        pUnit->uSideData.pServerSide.bSparkChest = (uint8_t)pInactiveUnitPrev->nDropItemCode;
+                        if (pInactiveUnitPrev->nLevelId) {
+                            pUnit->dwDropItemCode = pInactiveUnitPrev->nLevelId;
                         }
                     }
                     break;
                 }
             }
-            Fog::Memory::FreeServerMemory(pGame->pMemoryPool, pRecord, ".\\UNIT\\SUnitInactive.cpp", 0x1c3, 0);
+            Fog::Memory::FreeServerMemory(pGame->pMemoryPool, pInactiveUnitPrev, ".\\UNIT\\SUnitInactive.cpp", 0x1c3, 0);
         }
     }
 }

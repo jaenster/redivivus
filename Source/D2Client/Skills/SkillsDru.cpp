@@ -98,7 +98,7 @@ BOOL __fastcall CltCreateElementalMissiles(::UNIT * pUnit, int32_t nNumMissiles,
     sSkillArg.eSkillNo = eSkill;
     sSkillArg.nSkillLevel = nSkillLevel;
     sSkillArg.nMissileTxtNo = eMissileId;
-    sSkillArg.fpFunction = SkillsMon::SetMissilePathLinear;
+    sSkillArg.pfnModify = SkillsMon::SetMissilePathLinear;
     if (bClearPathFlag0x40) {
       sSkillArg.nFlags |= 0x2000;
     }

@@ -396,13 +396,13 @@ static void __stdcall sDrawWideString(uint16_t * wszText, int32_t nX, int32_t nY
           --nCharIndex;
           --pCurChar;
           D2FontGlyphStrc* pGlyph = (*gpfnFontGetCharWidth)(*(const int*)&tChar);
-          sGfxData.nFrameNumber = *(uint16_t*)(pGlyph->abUnverified + 6);
+          sGfxData.dwCel = *(uint16_t*)(pGlyph->abUnverified + 6);
           D2gfx::D2GFX::DrawShiftedImage(&sGfxData, nX, nY, -1, DRAW_SOLID, eGlobalPalette);
           nX += pGlyph->abUnverified[1];
         }
       } else if (tChar.wChar != L'\n') {
         D2FontGlyphStrc* pGlyph = (*gpfnFontGetCharWidth)(*(const int*)&tChar);
-        sGfxData.nFrameNumber = *(uint16_t*)(pGlyph->abUnverified + 6);
+        sGfxData.dwCel = *(uint16_t*)(pGlyph->abUnverified + 6);
         D2gfx::D2GFX::DrawShiftedImage(&sGfxData, nX, nY, -1, DRAW_SOLID, eGlobalPalette);
         nX += pGlyph->abUnverified[1];
       } else {
@@ -459,13 +459,13 @@ static void __stdcall sDrawWideStringWithDrawMode(uint16_t * wszText, int32_t nX
           --nCharIndex;
           --pCurChar;
           D2FontGlyphStrc* pGlyph = (*gpfnFontGetCharWidth)(*(const int*)&tChar);
-          sGfxData.nFrameNumber = *(uint16_t*)(pGlyph->abUnverified + 6);
+          sGfxData.dwCel = *(uint16_t*)(pGlyph->abUnverified + 6);
           D2gfx::D2GFX::DrawShiftedImage(&sGfxData, nX, nY, -1, eDrawMode, eGlobalPalette);
           nX += pGlyph->abUnverified[1];
         }
       } else if (tChar.wChar != L'\n') {
         D2FontGlyphStrc* pGlyph = (*gpfnFontGetCharWidth)(*(const int*)&tChar);
-        sGfxData.nFrameNumber = *(uint16_t*)(pGlyph->abUnverified + 6);
+        sGfxData.dwCel = *(uint16_t*)(pGlyph->abUnverified + 6);
         D2gfx::D2GFX::DrawShiftedImage(&sGfxData, nX, nY, -1, eDrawMode, eGlobalPalette);
         nX += pGlyph->abUnverified[1];
       } else {
@@ -513,7 +513,7 @@ void __fastcall DrawVerticalCroppedText(uint16_t * wszText, int32_t nX, uint32_t
             ++pScan;
             D2FontGlyphStrc* pGlyph = (*gpfnFontGetCharWidth)(*pMarker);
             sGfxData.pDC6 = gpMonsterIndicatorDC6;
-            sGfxData.nFrameNumber = *(uint16_t*)(pGlyph->abUnverified + 6);
+            sGfxData.dwCel = *(uint16_t*)(pGlyph->abUnverified + 6);
             D2gfx::D2GFX::DrawImage(&sGfxData, nX, nY, -1, DRAW_SOLID, nullptr);
             nY += 0x10 * gaFontCache[gnLastUsedFontId].pFontTableHeader->nLineHeight / 10;
           }
@@ -521,7 +521,7 @@ void __fastcall DrawVerticalCroppedText(uint16_t * wszText, int32_t nX, uint32_t
           D2FontGlyphStrc* pGlyph = (*gpfnFontGetCharWidth)(*(const int*)&tChar);
           if (eRendererMode != DISPLAYTYPE_DIRECT3D) {
             sGfxData.pDC6 = *gppDC6FontCache;
-            sGfxData.nFrameNumber = *(uint16_t*)(pGlyph->abUnverified + 6);
+            sGfxData.dwCel = *(uint16_t*)(pGlyph->abUnverified + 6);
             int32_t nHeight = D2CMP::SRC::CelCmp::GetDC6Height(D2CMP::SRC::CelCmp::GetDC6BlockFromGfxData(&sGfxData));
             if (nCropStartY + nCropHeight <= nHeight) {
               D2gfx::D2GFX::DrawVerticalCropImage(&sGfxData, nX, nY, nCropStartY, nCropHeight, DRAW_SOLID);
@@ -584,7 +584,7 @@ void __fastcall DrawTickerText(uint16_t * wszText, int32_t nX, int32_t nY, GLOBA
           --nCharIndex;
           --pCurChar;
           D2FontGlyphStrc* pGlyph = (*gpfnFontGetCharWidth)(*(const int*)&tChar);
-          sGfxData.nFrameNumber = *(uint16_t*)(pGlyph->abUnverified + 6);
+          sGfxData.dwCel = *(uint16_t*)(pGlyph->abUnverified + 6);
           if (nX > nStartX) {
             D2gfx::D2GFX::DrawShiftedImage(&sGfxData, nX, nY, -1, DRAW_SOLID, nPalette);
           }
@@ -593,7 +593,7 @@ void __fastcall DrawTickerText(uint16_t * wszText, int32_t nX, int32_t nY, GLOBA
         }
       } else if (tChar.wChar != L'\n') {
         D2FontGlyphStrc* pGlyph = (*gpfnFontGetCharWidth)(*(const int*)&tChar);
-        sGfxData.nFrameNumber = *(uint16_t*)(pGlyph->abUnverified + 6);
+        sGfxData.dwCel = *(uint16_t*)(pGlyph->abUnverified + 6);
         if (nX > nStartX) {
           D2gfx::D2GFX::DrawShiftedImage(&sGfxData, nX, nY, -1, DRAW_SOLID, nPalette);
         }
@@ -629,7 +629,7 @@ static void sDrawWideStringSimple(int32_t nX, uint16_t * wszText, int32_t nY) {
 
       if (tChar.wChar != L'\n') {
         D2FontGlyphStrc* pGlyph = (*gpfnFontGetCharWidth)(*(const int*)&tChar);
-        sGfxData.nFrameNumber = *(uint16_t*)(pGlyph->abUnverified + 6);
+        sGfxData.dwCel = *(uint16_t*)(pGlyph->abUnverified + 6);
         D2gfx::D2GFX::DrawImage(&sGfxData, nX, nY, -1, DRAW_SOLID, nullptr);
         nX += pGlyph->abUnverified[1];
       } else {
@@ -825,7 +825,7 @@ void __fastcall ImageDrawDC6ImageOnScreen(DC6 * pDC6, int32_t nPosX, int32_t nPo
 
     if (nAlignment == 1 || nAlignment == 2) {
       for (uint32_t nFrame = 0; nFrame < nFrameCount; ++nFrame) {
-        sGfxData.nFrameNumber = nFrame;
+        sGfxData.dwCel = nFrame;
         DC6Block* pBlock = D2CMP::SRC::CelCmp::GetDC6BlockFromGfxData(&sGfxData);
         nTotalWidth += D2CMP::SRC::CelCmp::GetDC6Width(pBlock);
       }
@@ -841,7 +841,7 @@ void __fastcall ImageDrawDC6ImageOnScreen(DC6 * pDC6, int32_t nPosX, int32_t nPo
     if (nFrame < nFrameCount) {
       int32_t nDrawX = nPosX;
       do {
-        sGfxData.nFrameNumber = nFrame;
+        sGfxData.dwCel = nFrame;
         if (nGlobalPaletteShift == -1) {
           D2gfx::D2GFX::DrawImage(&sGfxData, nDrawX, nPoxY, -1, eDrawMode, nullptr);
         } else {

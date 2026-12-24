@@ -622,7 +622,7 @@ static BOOL __stdcall sGenerateRareAffixes(D2ItemGenContextStrc * pItemGenContex
 
     D2Common::ITEMS::Items::SetRarePrefix(pUnit, nRarePrefix);
     D2Common::ITEMS::Items::SetRareSuffix(pUnit, nRareSuffix);
-    int nPrefixes = 0;
+    int nPrefixIndex = 0;
     int nSuffixIndex = 0;
     D2SeedStrc* pSeed = D2Common::ITEMS::Items::GetItemSeed(pUnit);
     int nAffixCount;
@@ -647,16 +647,16 @@ static BOOL __stdcall sGenerateRareAffixes(D2ItemGenContextStrc * pItemGenContex
       }
 
       if (!bSuffix) {
-        if (nPrefixes >= MAX_MODS) {
+        if (nPrefixIndex >= MAX_MODS) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x31d);
           exit(-1);
         }
 
-        const uint16_t nPrefix = RollMagicAffix(pUnit, 1, 1, 0, 1, pItemGenContext->nForcePrefix[nPrefixes], 0);
+        const uint16_t nPrefix = RollMagicAffix(pUnit, 1, 1, 0, 1, pItemGenContext->nForcePrefix[nPrefixIndex], 0);
         if (nPrefix > 0) {
-          D2Common::ITEMS::Items::SetMagixPrefix(pUnit, nPrefix, nPrefixes);
-          ++nPrefixes;
-          if (nPrefixes >= MAX_MODS) {
+          D2Common::ITEMS::Items::SetMagixPrefix(pUnit, nPrefix, nPrefixIndex);
+          ++nPrefixIndex;
+          if (nPrefixIndex >= MAX_MODS) {
             bPrefixesDone = TRUE;
           }
         } else {
@@ -683,7 +683,7 @@ static BOOL __stdcall sGenerateRareAffixes(D2ItemGenContextStrc * pItemGenContex
       }
     }
 
-    if (!nPrefixes && !nSuffixIndex) {
+    if (!nPrefixIndex && !nSuffixIndex) {
       return FALSE;
     }
 

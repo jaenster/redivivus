@@ -631,31 +631,31 @@ void __fastcall InitMonsterUnit(::UNIT * pUnit, ROOM * pRoom, int32_t nOverrideM
     D2Common::PATH::DynamicPath::AllocDynamicPath(nullptr, pRoom, nOverrideMode, nY, pUnit, 1);
     D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
     D2Common::PATH::DynamicPath::SetVelocities(pDynamicPath, pMonStatsTxt->Velocity << 8, ".\\UNIT\\Monster.cpp", 0x208);
-    if (!pUnit->pInventory && (pMonStatsTxt->aFlagBytes[MONFLAG_INTERACT >> 3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[MONFLAG_INTERACT & 7] || nClassId == 0x123 || nClassId == 0x165 || nClassId == 0x1a1 || nClassId == 0x1a2)) {
+    if (!pUnit->pInventory && (pMonStatsTxt->aFlagBytes[MONFLAG_INTERACT >> 3] & (uint8_t)Fog::BitBuffer::gdwBitMasks[MONFLAG_INTERACT & 7] || nClassId == 0x123 || nClassId == 0x165 || nClassId == 0x1a1 || nClassId == 0x1a2)) {
       pUnit->pInventory = D2Common::INVENTORY::Inventory::CreatePlayerInventory(nullptr, pUnit);
     }
 
     D2Common::Units::ChangeAnimMode(pUnit, nAnimMode);
-    if (D2Common::Monsters::MONSTERS::CheckIfMonsterIsDead(pUnit) && !(pMonStats2->aFlagBytes[2] & (uint8_t)Fog::BitBuffer::gadwBitMasks[3])) {
+    if (D2Common::Monsters::MONSTERS::CheckIfMonsterIsDead(pUnit) && !(pMonStats2->aFlagBytes[2] & (uint8_t)Fog::BitBuffer::gdwBitMasks[3])) {
       D2Common::PATH::DynamicPath::RemoveUnitCollision(pUnit, 1);
       D2Common::PATH::DynamicPath::SetUnitCollisionPattern(pUnit, 5);
       D2Common::PATH::DynamicPath::ChangeCollisionType(pUnit->pPath.pDynamicPath, 0x8000);
     }
 
     pUnit->nGfxCurrentFrame = D2Common::Seed::RandomRandomNumberSelector(&pUnit->sSeed, pUnit->nFrameCount);
-    if (pMonStats2->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[3]) {
+    if (pMonStats2->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gdwBitMasks[3]) {
       pUnit->eUnitFlags |= UNITFLAG_TARGETABLE;
     } else {
       pUnit->eUnitFlags &= ~UNITFLAG_TARGETABLE;
     }
-    if (!(pMonStats2->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[6])) {
+    if (!(pMonStats2->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gdwBitMasks[6])) {
       pUnit->eUnitFlags |= UNITFLAG_DRAWSHADOW;
     } else {
       pUnit->eUnitFlags &= ~UNITFLAG_DRAWSHADOW;
     }
 
     pUnit->eUnitFlags |= UNITFLAG_ISVALIDTARGET;
-    if (pMonStats2->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) {
+    if (pMonStats2->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gdwBitMasks[1]) {
       pUnit->eUnitFlags |= UNITFLAG_CANBEATTACKED;
     } else {
       pUnit->eUnitFlags &= ~UNITFLAG_CANBEATTACKED;
@@ -778,7 +778,7 @@ void __fastcall TransformToClassId(::UNIT * pUnit, int32_t nClassId) {
 
     D2Common::PATH::DynamicPath::SetVelocities(pDynamicPath, pMonStatsTxt->Velocity << 8, ".\\UNIT\\Monster.cpp", 0x2b8);
     D2Common::PATH::DynamicPath::RestoreMonsterCollision(pUnit, 0);
-    if ((pMonStatsTxt->aFlagBytes[TxtMonStatsField0x0c_ns::MONFLAG_INTERACT >> 3] & Fog::BitBuffer::gadwBitMasks[TxtMonStatsField0x0c_ns::MONFLAG_INTERACT & 7]) && !pUnit->pInventory) {
+    if ((pMonStatsTxt->aFlagBytes[TxtMonStatsField0x0c_ns::MONFLAG_INTERACT >> 3] & Fog::BitBuffer::gdwBitMasks[TxtMonStatsField0x0c_ns::MONFLAG_INTERACT & 7]) && !pUnit->pInventory) {
       pUnit->pInventory = D2Common::INVENTORY::Inventory::CreatePlayerInventory(nullptr, pUnit);
     }
 
@@ -798,21 +798,21 @@ void __fastcall TransformToClassId(::UNIT * pUnit, int32_t nClassId) {
     D2Common::Units::ChangeAnimMode(pUnit, MMODE_NEUTRAL);
     pUnit->nGfxCurrentFrame = D2Common::Seed::RandomRandomNumberSelector(&pUnit->sSeed, pUnit->nFrameCount);
 
-    if (pMonStats2Txt->aFlagBytes[TXTMonStats2Field0x04DWORD_ns::isSel >> 3] & Fog::BitBuffer::gadwBitMasks[TXTMonStats2Field0x04DWORD_ns::isSel & 7]) {
+    if (pMonStats2Txt->aFlagBytes[TXTMonStats2Field0x04DWORD_ns::isSel >> 3] & Fog::BitBuffer::gdwBitMasks[TXTMonStats2Field0x04DWORD_ns::isSel & 7]) {
       pUnit->eUnitFlags |= UNITFLAG_TARGETABLE;
     } else {
       pUnit->eUnitFlags &= ~UNITFLAG_TARGETABLE;
     }
 
     pUnit->eUnitFlagsEx &= ~UNITFLAGEX_NODRAW;
-    if (!(pMonStats2Txt->aFlagBytes[TXTMonStats2Field0x04DWORD_ns::shadow >> 3] & Fog::BitBuffer::gadwBitMasks[TXTMonStats2Field0x04DWORD_ns::shadow & 7])) {
+    if (!(pMonStats2Txt->aFlagBytes[TXTMonStats2Field0x04DWORD_ns::shadow >> 3] & Fog::BitBuffer::gdwBitMasks[TXTMonStats2Field0x04DWORD_ns::shadow & 7])) {
       pUnit->eUnitFlags |= UNITFLAG_DRAWSHADOW;
     } else {
       pUnit->eUnitFlags &= ~UNITFLAG_DRAWSHADOW;
     }
 
     pUnit->eUnitFlags |= UNITFLAG_ISVALIDTARGET;
-    if (pMonStats2Txt->aFlagBytes[TXTMonStats2Field0x04DWORD_ns::isAtt >> 3] & Fog::BitBuffer::gadwBitMasks[TXTMonStats2Field0x04DWORD_ns::isAtt & 7]) {
+    if (pMonStats2Txt->aFlagBytes[TXTMonStats2Field0x04DWORD_ns::isAtt >> 3] & Fog::BitBuffer::gdwBitMasks[TXTMonStats2Field0x04DWORD_ns::isAtt & 7]) {
       pUnit->eUnitFlags |= UNITFLAG_CANBEATTACKED;
     } else {
       pUnit->eUnitFlags &= ~UNITFLAG_CANBEATTACKED;
@@ -829,7 +829,7 @@ void __fastcall TransformToClassId(::UNIT * pUnit, int32_t nClassId) {
       }
     }
 
-    if (!(pMonStatsTxt->aFlagBytes[TxtMonStatsField0x0c_ns::npc >> 3] & Fog::BitBuffer::gadwBitMasks[TxtMonStatsField0x0c_ns::npc & 7])) {
+    if (!(pMonStatsTxt->aFlagBytes[TxtMonStatsField0x0c_ns::npc >> 3] & Fog::BitBuffer::gdwBitMasks[TxtMonStatsField0x0c_ns::npc & 7])) {
       D2Common::PATH::DynamicPath::SetDirectionAndNewDirection(pDynamicPath, D2_SeedRoll(&pUnit->sSeed) & 0x3f);
     }
 
@@ -1157,7 +1157,7 @@ static D2ClientMonAnimModeEntryStrc * sGetAnimModeDataEntry(::UNIT * pUnit) {
       return nullptr;
     }
 
-    if (pMonStats2->A1mv[nMode >> 3] & Fog::BitBuffer::gadwBitMasks[nMode & 7]) {
+    if (pMonStats2->A1mv[nMode >> 3] & Fog::BitBuffer::gdwBitMasks[nMode & 7]) {
       return gaMonsterAnimModeData + nMode;
     }
 
@@ -1453,7 +1453,7 @@ static uint32_t sIsModeMoveFlagSet(::UNIT * pUnit, D2MonMsgAnimModeStrc * pModeE
 
         pMonStats2 = D2Common::DATATBLS::MonsterTbls::MonStatsGetMonStats2(UnitGetClass(pUnit));
         if (pMonStats2) {
-          return (uint32_t)pMonStats2->A1mv[nMode >> 3] & Fog::BitBuffer::gadwBitMasks[nMode & 7];
+          return (uint32_t)pMonStats2->A1mv[nMode >> 3] & Fog::BitBuffer::gdwBitMasks[nMode & 7];
         }
       }
 
@@ -1935,7 +1935,7 @@ void __fastcall MonsterMessage(int32_t nMessageType, ::UNIT * pUnit, D2ServerMes
           pUnit->dwLastHitClass = pUnit->dwLastHitClass & 0xf | 0xa0;
         }
 
-        if (!(pMonStats2->aFlagBytes[2] & Fog::BitBuffer::gadwBitMasks[3])) {
+        if (!(pMonStats2->aFlagBytes[2] & Fog::BitBuffer::gdwBitMasks[3])) {
           D2Common::PATH::DynamicPath::SetCorpseCollision(pUnit, 0);
         }
 
@@ -2142,7 +2142,7 @@ void __fastcall MonsterMessage(int32_t nMessageType, ::UNIT * pUnit, D2ServerMes
       case 9: {
         D2Common::PATH::DynamicPath::SetOrClearFlag0x2000(pUnit, 0);
         ::UNIT* pPlayer = Player::GetPlayerUnitUI();
-        if (!(pMonStats2->aFlagBytes[2] & Fog::BitBuffer::gadwBitMasks[3])) {
+        if (!(pMonStats2->aFlagBytes[2] & Fog::BitBuffer::gdwBitMasks[3])) {
           D2Common::PATH::DynamicPath::SetCorpseCollision(pUnit, 0);
         }
 
@@ -2195,10 +2195,10 @@ void __fastcall MonsterMessage(int32_t nMessageType, ::UNIT * pUnit, D2ServerMes
         if (D2Common::Units::UnitTestFlag(pUnit, UNITFLAG_ISMERC)) {
           pUnit->eUnitFlags |= UNITFLAG_TARGETABLE;
         } else {
-          SetMonsterFlags(pUnit, UNITFLAG_TARGETABLE, pMonStats2->aFlagBytes[0] & Fog::BitBuffer::gadwBitMasks[3]);
+          SetMonsterFlags(pUnit, UNITFLAG_TARGETABLE, pMonStats2->aFlagBytes[0] & Fog::BitBuffer::gdwBitMasks[3]);
         }
 
-        SetMonsterFlags(pUnit, UNITFLAG_DRAWSHADOW, !(pMonStats2->aFlagBytes[1] & Fog::BitBuffer::gadwBitMasks[6]));
+        SetMonsterFlags(pUnit, UNITFLAG_DRAWSHADOW, !(pMonStats2->aFlagBytes[1] & Fog::BitBuffer::gdwBitMasks[6]));
         CUnit::ClearDeadSetAttackable(pUnit);
         if (!pParams) {
           sResetToNeutralFacingTarget(pUnit);
@@ -2567,7 +2567,7 @@ void __fastcall UpdateUnitNameplate(::UNIT * pDynamicPath) {
     if (!pMonStats) {
       return;
     }
-    if (pMonStats->aFlagBytes[MONFLAG_INTERACT >> 3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[MONFLAG_INTERACT & 7]) {
+    if (pMonStats->aFlagBytes[MONFLAG_INTERACT >> 3] & (uint8_t)Fog::BitBuffer::gdwBitMasks[MONFLAG_INTERACT & 7]) {
       bIsCritter = D2Common::DATATBLS::MonsterTbls::MonStatsMonStats2GetFlagsByBitOffset(nClassId, TXTMonStats2Field0x04DWORD_ns::critter);
       if (!bIsCritter && UnitGetMode(pDynamicPath) == MMODE_NEUTRAL) {
         nCheckResult = D2Common::Units::UnitTestFlag(pDynamicPath, UNITFLAG_ISMERC);

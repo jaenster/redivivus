@@ -297,7 +297,7 @@ void __fastcall SetCompleteForPartyMember(::SGAMEDATA * pGame, ::UNIT * pUnit, v
     /* SetQuestState(QUEST_EveOfDestruction, 0=Completed) — mark party member's
                          Baal quest complete */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_EveOfDestruction, QUESTSTATE_Completed);
     /* SetQuestState(QUEST_EveOfDestruction, 0xd=JustCompleted) — trigger self-session completion FX/notify */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_EveOfDestruction, QUESTSTATE_JustCompleted);
-    GAME::Clients::SetClientStatus(UNIT::SUnit::UnitGetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q6.cpp", 0x180), 5, (uint32_t)pGame->bDifficultyLevel);
+    GAME::Clients::SetClientStatus(UNIT::SUnit::UnitGetClientDebug(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q6.cpp", 0x180), 5, (uint32_t)pGame->bDifficultyLevel);
 }
 
 // A5Q6 Eve of Destruction (state-fn slot 0xa). Player-leaves cleanup: remove the player's GUID from both the quest's and the A5Q6-specific participant GUID lists (uses -1 if no player). Keeps the Baal-fight participant tracking consistent on disconnect/leave.
@@ -316,7 +316,7 @@ static void __stdcall sCompleteQuestAndSetStatus(::UNIT * pUnit, ::SGAMEDATA * p
     /* SetQuestState(QUEST_EveOfDestruction, 0=Completed) — mark Baal quest
                          permanently complete */ D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_EveOfDestruction, QUESTSTATE_Completed);
     uint32_t nDifficulty = (uint32_t)pGame->bDifficultyLevel;
-    SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q6.cpp", 0x1a2);
+    SCLIENT* pClient = UNIT::SUnit::UnitGetClientDebug(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q6.cpp", 0x1a2);
     GAME::Clients::SetClientStatus(pClient, 5, nDifficulty);
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_EveOfDestruction);
     if (!pQuestData) {
@@ -372,7 +372,7 @@ BOOL __fastcall SendCompletionNotification(::SGAMEDATA * pGame, ::UNIT * pUnit, 
     _bJustCompleted = D2Common::QuestRecord::GetQuestState(pQuestRecord, QUEST_EveOfDestruction, QUESTSTATE_JustCompleted);
     if (_bJustCompleted) {
       SCLIENT* pClient;
-      pClient = UNIT::SUnit::UnitGetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q6.cpp", 0x1d8);
+      pClient = UNIT::SUnit::UnitGetClientDebug(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q6.cpp", 0x1d8);
       D2SCmdQuestAlertStrc abyQuestPacket;
       memset(&abyQuestPacket, 0, sizeof(abyQuestPacket));
       abyQuestPacket.nPacketId = ']';
@@ -520,7 +520,7 @@ static void sSendQuestSpecialPacket(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     int nSendResult;
     D2SCmdQuestDataStrc sPacket;
     memset(&sPacket, 0, sizeof(sPacket));
-    SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q6.cpp", 0x243);
+    SCLIENT* pClient = UNIT::SUnit::UnitGetClientDebug(pUnit, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q6.cpp", 0x243);
     sPacket.nPacketId = 'P';
     sPacket.nMessageType = 0x24;
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_EveOfDestruction);
@@ -710,7 +710,7 @@ void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestA
 
     /* SetQuestState(QUEST_EveOfDestruction, 0xa=Step0x10) — final "left act V"
                          bit for already-completed loader */ D2Common::QuestRecord::SetQuestState(pBitBuffer, pQuestData->eFilter, QUESTSTATE_Step0x10);
-    GAME::Clients::SetClientStatus(UNIT::SUnit::UnitGetClient(pQuestArgs->pPlayer, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q6.cpp", 0x2fe), 5, (uint32_t)pQuestData->pGame->bDifficultyLevel);
+    GAME::Clients::SetClientStatus(UNIT::SUnit::UnitGetClientDebug(pQuestArgs->pPlayer, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q6.cpp", 0x2fe), 5, (uint32_t)pQuestData->pGame->bDifficultyLevel);
 }
 
 // A5Q6 Eve of Destruction — quest INIT (nInitNo=4). Allocates the 0xa8-byte A5Q6 quest-specific struct, wires up the state-handler vtable (slots: 0=Callback_00 gossip, 2=Callback_02 tentacle, 3=Callback_03 accept, 8=Callback_08 Baal death, 0xa=Callback_10 leave, 0xb=Callback_11 dialog, 0xd=Callback_13 load, 0xe=Callback_14), sets the act-V NPC gossip table (monstats 0x1ff/0x208/0x201/0x203/0x200), nQuestIdReal=QUEST_EveOfDestruction, pActiveFilter=ActiveFilter, pSequence=SequenceFilter, nSequenceQuestId=QUEST_PrisonOfIce. Zeroes the struct + GUID list.
@@ -833,7 +833,7 @@ BOOL __fastcall OperateFuncTyraelPortalToEnd(D2ObjectOperateFnArg * pOperation) 
     if (bJustCompleted) {
       SCLIENT* pClient;
       GAME::Level::InitLevel(pOperation->sArg.pGame, pOperation->hPlayer, LEVEL_Harrogath, 0);
-      pClient = UNIT::SUnit::UnitGetClient(pOperation->hPlayer, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q6.cpp", 0x39b);
+      pClient = UNIT::SUnit::UnitGetClientDebug(pOperation->hPlayer, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a5q6.cpp", 0x39b);
       pPlayerData = D2Common::Units::UnitGetPlayerInfo(pOperation->hPlayer);
       GAME::Server::SendSaveFileToClient(pQuestData->pGame);
       if (pClient) {
@@ -877,7 +877,7 @@ void __fastcall InitFuncZoo(D2ObjectInitFnArg * pInitArg) {
       D2MonStatsTxt* pMonStatsTxt = TXT_MonStats_GetLineInline(pA5Q6Data->nZooMonsterId);
       int bZoo = 0;
       if (pMonStatsTxt) {
-        bZoo = pMonStatsTxt->aFlagBytes[2] & Fog::BitBuffer::gadwBitMasks[6];
+        bZoo = pMonStatsTxt->aFlagBytes[2] & Fog::BitBuffer::gdwBitMasks[6];
       }
 
       if (bZoo) {

@@ -18,8 +18,8 @@
 // Forward declarations
 struct D2GfxHelperStrc;
 
-extern int RENDERER_nWindowWidth;
-extern int RENDERER_nWindowHeight;
+extern int gnBufferWidth;
+extern int gnBufferHeight;
 extern ::D2GfxHelperStrc * D2GfxRendereInitFunctionsStrc;
 #ifndef D2_DEFINED_D2GfxSystemStrc
 #define D2_DEFINED_D2GfxSystemStrc

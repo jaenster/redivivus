@@ -85,7 +85,7 @@ D2LRUCacheStrc gCelDataCacheLru = {}; D2_GLOBAL_GUARD(gCelDataCacheLru, "gCelDat
 static D2GfxHashTableStrc gaGfxHashTable = {}; D2_STATIC_GUARD(gaGfxHashTable, "gaGfxHashTable");
 static_assert(sizeof(void*) != 4 || sizeof(D2GfxHashTableStrc) == 0x10000, "the 32-bit sprite hash table must be the 0x10000 bytes 1.14d reserves and clears");
 static uint32_t gbSpriteCacheConversionEnabled = 0; D2_STATIC_GUARD(gbSpriteCacheConversionEnabled, "gbSpriteCacheConversionEnabled");
-static D2GfxMemoryStrc gSpriteCacheMemory = {}; D2_STATIC_GUARD(gSpriteCacheMemory, "gSpriteCacheMemory");
+static D2GfxMemoryStrc sgtGfxCache = {}; D2_STATIC_GUARD(sgtGfxCache, "sgtGfxCache");
 static_assert(sizeof(void*) != 4 || sizeof(D2LRUCacheStrc) == 0x34, "memset(sizeof(D2LRUCacheStrc)): the 32-bit layout must be the 0x34 bytes 1.14d clears");
 static_assert(sizeof(void*) != 4 || sizeof(D2GfxMemoryStrc) == 0x50 - 0x18 + sizeof(CRITICAL_SECTION), "memset(sizeof(D2GfxMemoryStrc)): the 32-bit layout must be the 0x50 bytes 1.14d clears (0x64 on the Mac, whose critical section is a 0x2c-byte pthread mutex)");
 static_assert(sizeof(D2CelFileCacheEntryStrc) == 0xc0, "GetOrAlloc(sizeof(D2CelFileCacheEntryStrc)): the layout must be the 0xc0 bytes 1.14d allocates");
@@ -227,7 +227,7 @@ void __fastcall ReleaseHashEntry(D2GfxHashEntryStrc * pHashEntry) {
       (*gpfnSpriteCacheValidateCallback)(pGfxNode->eUnitType, pGfxNode->nClassId, pGfxNode->nMode);
     }
 
-    GfxHash::UnlinkCacheEntry2(gSpriteCacheMemory.pMemory, &gaGfxHashTable, pHashEntry);
+    GfxHash::UnlinkCacheEntry2(sgtGfxCache.pMemory, &gaGfxHashTable, pHashEntry);
 }
 
 char * __stdcall ImageReturnImageExtension(int32_t bUseDcc) {
@@ -610,23 +610,23 @@ static DC6Block * __stdcall sFindFrameBlock(D2GfxDataStrc * pGfxData, uint8_t * 
     if (!pDecodeState) {
       return nullptr;
     }
-    if ((uint32_t)pGfxData->nFrameNumber >= (uint32_t)pDecodeState->nFramesPerDir) {
+    if ((uint32_t)pGfxData->dwCel >= (uint32_t)pDecodeState->bNumCelsPerDir) {
       return nullptr;
     }
 
     int nDirIdx;
     DC6Block* pFrameBlock = (DC6Block*)pFrameData;
     if (pGfxData->eUnitType == NUM_UNITTYPE && (pGfxData->dwFlags & 2)) {
-      nDirIdx = CelCmp::GetDirectionFrameTableIndex(pGfxData->nDirection, pDecodeState->nDirectionsPlus1 - 1);
+      nDirIdx = CelCmp::GetDirectionFrameTableIndex(pGfxData->nDirection, pDecodeState->bNumOffsets - 1);
     } else if (pGfxData->eUnitType == UNIT_OBJECT) {
       nDirIdx = 0;
     } else if (pGfxData->eUnitType == UNIT_ITEM) {
       nDirIdx = pGfxData->nDirection;
     } else {
-      nDirIdx = CelCmp::GetDirectionFrameTableIndex(pGfxData->nDirection, pDecodeState->nDirectionsPlus1 - 1);
+      nDirIdx = CelCmp::GetDirectionFrameTableIndex(pGfxData->nDirection, pDecodeState->bNumOffsets - 1);
     }
 
-    if (nDirIdx >= pDecodeState->nDirectionsPlus1 - 1) {
+    if (nDirIdx >= pDecodeState->bNumOffsets - 1) {
       return nullptr;
     }
 
@@ -635,7 +635,7 @@ static DC6Block * __stdcall sFindFrameBlock(D2GfxDataStrc * pGfxData, uint8_t * 
       return nullptr;
     }
 
-    for (int nFrameIdx = 0; nFrameIdx <= pGfxData->nFrameNumber; ++nFrameIdx) {
+    for (int nFrameIdx = 0; nFrameIdx <= pGfxData->dwCel; ++nFrameIdx) {
       pFrameBlock = (DC6Block*)(pFrameData + nFrameOffset);
       if (pFrameBlock->nFlip) {
         return nullptr;
@@ -666,7 +666,7 @@ static DC6Block * sGetFrameBlock(D2GfxDataStrc * pGfxData, D2CelCacheBlockStrc *
     D2CelDecodeStateStrc* pDecode = &pCacheBlock->tGfxBlock;
     uint8_t* pAsyncResult = (uint8_t*)Fog::Src::AsyncData::GetResult(pDecode->lpAsyncData);
     if (pAsyncResult) {
-      pGfxData->dwCelsPerDirection = (uint32_t)pDecode->nFramesPerDir;
+      pGfxData->dwCelsPerDirection = (uint32_t)pDecode->bNumCelsPerDir;
       return sFindFrameBlock(pGfxData, pAsyncResult, pDecode);
     }
 
@@ -685,17 +685,17 @@ static void __stdcall sLoadAndCacheDC6(D2CelFileCacheEntryStrc * pCelEntry, D2Gf
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x50e);
       exit(-1);
     }
-    if (pCelEntry->byCacheFlags & 1) {
+    if (pCelEntry->byCacheFlags & CELDATAFLAG_NOFILE) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x50f);
       exit(-1);
     }
-    if (pGfxNode->tGfxBlock.bFramesBuilt) {
+    if (pGfxNode->tGfxBlock.fHardwareCelData) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x512);
       exit(-1);
     }
 
-    size_t nAllocSize = pGfxNode->tGfxBlock.nDirCount * pGfxNode->tGfxBlock.nFramesPerDir * sizeof(D2GfxCellNodeStrc);
-    D2GfxCellNodeStrc* pCells = (D2GfxCellNodeStrc*)D2_ALLOC_POOL_AT(gSpriteCacheMemory.pMemory, nAllocSize, ".\\SRC\\SpriteCache.cpp", 0x517);
+    size_t nAllocSize = pGfxNode->tGfxBlock.nDirCount * pGfxNode->tGfxBlock.bNumCelsPerDir * sizeof(D2GfxCellNodeStrc);
+    D2GfxCellNodeStrc* pCells = (D2GfxCellNodeStrc*)D2_ALLOC_POOL_AT(sgtGfxCache.pMemory, nAllocSize, ".\\SRC\\SpriteCache.cpp", 0x517);
     memset(pCells, 0, nAllocSize);
     uint8_t* lpbData = (uint8_t*)Fog::Src::AsyncData::GetResult(pGfxNode->tGfxBlock.lpAsyncData);
     if (!lpbData) {
@@ -705,7 +705,7 @@ static void __stdcall sLoadAndCacheDC6(D2CelFileCacheEntryStrc * pCelEntry, D2Gf
 
     int nFrameDataOffset = pGfxNode->tGfxBlock.nOffsets[pGfxNode->tGfxBlock.nStartDir];
     DC6Block* pFrameBlock;
-    for (uint32_t nFrame = 0; nFrame < (uint32_t)(pGfxNode->tGfxBlock.nDirCount * pGfxNode->tGfxBlock.nFramesPerDir); ++nFrame, nFrameDataOffset += pFrameBlock->dwControlSize + pFrameBlock->nAllocSize + (int)sizeof(DC6Block) + 3) {
+    for (uint32_t nFrame = 0; nFrame < (uint32_t)(pGfxNode->tGfxBlock.nDirCount * pGfxNode->tGfxBlock.bNumCelsPerDir); ++nFrame, nFrameDataOffset += pFrameBlock->dwControlSize + pFrameBlock->nAllocSize + (int)sizeof(DC6Block) + 3) {
       pFrameBlock = (DC6Block*)(lpbData + nFrameDataOffset);
       if (pFrameBlock->nFlip || (uint32_t)pFrameBlock->nWidth > 0x100 || (uint32_t)pFrameBlock->nHeight > 0x100) {
         sFindOrLoad(pCelContext, szDC6Path);
@@ -717,7 +717,7 @@ static void __stdcall sLoadAndCacheDC6(D2CelFileCacheEntryStrc * pCelEntry, D2Gf
       pFrameBlock->nNextBlock = (intptr_t)&pCells[nFrame];
     }
 
-    pGfxNode->tGfxBlock.bFramesBuilt = 1;
+    pGfxNode->tGfxBlock.fHardwareCelData = 1;
 }
 
 void __stdcall GfxHashInitIgnoreListThunk() {
@@ -725,14 +725,14 @@ void __stdcall GfxHashInitIgnoreListThunk() {
 }
 
 uint32_t __stdcall GetMemUsage() {
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gSpriteCacheMemory.lpCriticalSection);
-    uint32_t nUsedMemory = gSpriteCacheMemory.nUsedMemory;
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gSpriteCacheMemory.lpCriticalSection);
+    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&sgtGfxCache.lpCriticalSection);
+    uint32_t nUsedMemory = sgtGfxCache.nUsedMemory;
+    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&sgtGfxCache.lpCriticalSection);
     return nUsedMemory;
 }
 
 uint32_t __stdcall GetCacheSize() {
-    return gSpriteCacheMemory.pMaxMemory;
+    return sgtGfxCache.pMaxMemory;
 }
 
 void __stdcall CelDataHashInitIgnoreListThunk() {
@@ -841,7 +841,7 @@ static inline D2SpriteCacheEntryStrc * __fastcall AddToLRU(D2GfxMemoryStrc * pGf
       }
 
       pEntry = pGfxMemory->pPriorityLruHead;
-      if (pEntry->dwFlags & 2) {
+      if (pEntry->fSpriteFlags & 2) {
         return 0;
       }
 
@@ -857,7 +857,7 @@ static inline D2SpriteCacheEntryStrc * __fastcall AddToLRU(D2GfxMemoryStrc * pGf
       }
 
       pEntry = pGfxMemory->pLruHead;
-      if (pEntry->dwFlags & 2) {
+      if (pEntry->fSpriteFlags & 2) {
         return 0;
       }
 
@@ -880,7 +880,7 @@ static D2SpriteCacheEntryStrc * PopFreeHead(D2GfxMemoryStrc * pGfxMemory) {
     if (!pEntry) {
       return nullptr;
     }
-    if (pEntry->dwFlags & 2) {
+    if (pEntry->fSpriteFlags & 2) {
       return nullptr;
     }
 
@@ -903,7 +903,7 @@ static void sRemoveFromLRU(D2GfxMemoryStrc * pGfxMemory, D2SpriteCacheEntryStrc 
       exit(-1);
     }
 
-    if (pBlock->dwFlags & 1) {
+    if (pBlock->fSpriteFlags & 1) {
       if (!pGfxMemory->pPriorityLruHead) {
         return;
       }
@@ -958,10 +958,10 @@ uint32_t __stdcall CountPendingLoads() {
     D2SpriteCacheEntryStrc* pLruEntry;
     D2CelCacheBlockStrc* pCacheBlock;
     uint32_t nPendingCount = 0;
-    if (gSpriteCacheMemory.pPriorityLruHead) {
+    if (sgtGfxCache.pPriorityLruHead) {
       D2AsyncData_Line0x128* pAsyncData;
       nPendingCount = 0;
-      pLruEntry = gSpriteCacheMemory.pPriorityLruHead;
+      pLruEntry = sgtGfxCache.pPriorityLruHead;
       do {
         pCacheBlock = (D2CelCacheBlockStrc*)pLruEntry->pData;
         if (pCacheBlock && !(pCacheBlock->tGfxBlock.nFlags & 1)) {
@@ -989,7 +989,7 @@ uint32_t __stdcall CountPendingLoads() {
 BOOL __stdcall IsLoadPending(UNIT_TYPE eUnitType, int32_t nMode, int32_t nClassId) {
     D2AsyncData_Line0x128* pAsyncData;
     uint32_t bIsComplete;
-    D2SpriteCacheEntryStrc* pLruEntry = gSpriteCacheMemory.pPriorityLruHead;
+    D2SpriteCacheEntryStrc* pLruEntry = sgtGfxCache.pPriorityLruHead;
     do {
       D2CelCacheBlockStrc* pCacheBlock;
       if (!pLruEntry) {
@@ -1020,7 +1020,7 @@ void __stdcall CancelPendingLoads() {
     D2SpriteCacheEntryStrc* pLruEntry;
     uint32_t bIsComplete;
     D2AsyncData_Line0x128* pAsyncData;
-    for (pLruEntry = gSpriteCacheMemory.pPriorityLruHead; pLruEntry; pLruEntry = pLruEntry->pNext) {
+    for (pLruEntry = sgtGfxCache.pPriorityLruHead; pLruEntry; pLruEntry = pLruEntry->pNext) {
       D2CelCacheBlockStrc* pCacheBlock;
       pCacheBlock = (D2CelCacheBlockStrc*)pLruEntry->pData;
       if (pCacheBlock) {
@@ -1044,7 +1044,7 @@ static D2SpriteCacheEntryStrc * __stdcall sQuery(int32_t nSize, int32_t bPriorit
       pBlock = pGfxMemory->pFreeHead;
       if (!pBlock) {
         pBlock = 0;
-      } else if (pBlock->dwFlags & 2) {
+      } else if (pBlock->fSpriteFlags & 2) {
         pBlock = 0;
       } else {
         nNextNode = pBlock->pNext;
@@ -1094,11 +1094,11 @@ D2SpriteCacheEntryStrc * __fastcall EvictEntry(D2GfxMemoryStrc * pGfxMemory, D2S
         return nullptr;
       }
 
-      if (pCandidate->dwFlags & 2) {
+      if (pCandidate->fSpriteFlags & 2) {
         return nullptr;
       }
     } else {
-      if (pCandidate->dwFlags & 2) {
+      if (pCandidate->fSpriteFlags & 2) {
         return nullptr;
       }
 
@@ -1146,7 +1146,7 @@ void __fastcall SpriteCacheAllocMemory(D2GfxMemoryStrc * pCache, D2SpriteCacheEn
     }
 
     sRemoveFromLRU(pCache, pBlock);
-    pBlock->dwFlags &= -2;
+    pBlock->fSpriteFlags &= -2;
     if (!pCache->pLruTail) {
       pCache->pLruHead = pBlock;
     } else {
@@ -1167,7 +1167,7 @@ void __fastcall SpriteCacheFreeMemory(D2GfxMemoryStrc * pGfxMemory, D2SpriteCach
     const uint32_t nOldSize = pBlock->nSize;
     const uint32_t nNewSize = nFreedSize + nOldSize;
     pGfxMemory->nUsedMemory -= nOldSize;
-    pBlock->dwFlags |= 2;
+    pBlock->fSpriteFlags |= 2;
     pBlock->nSize = nNewSize;
     pGfxMemory->nUsedMemory += nNewSize;
     nUsedBytes = pGfxMemory->nUsedMemory;
@@ -1189,7 +1189,7 @@ void __fastcall SpriteCacheFreeMemory(D2GfxMemoryStrc * pGfxMemory, D2SpriteCach
     }
 
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(lpCriticalSection);
-    pBlock->dwFlags &= -3;
+    pBlock->fSpriteFlags &= -3;
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(lpCriticalSection);
 }
 
@@ -1198,12 +1198,12 @@ uint32_t __stdcall DecodeFrameByIndex(uint32_t * pReadBuffer, uint32_t nReadSize
     uint8_t* pDecodeFlags = pRequest->pCelHeader;
     D2CelDecodeStateStrc* pDecodeState = pRequest->pDecodeState;
     D2SpriteCacheEntryStrc* pEntry = pDecodeState->pCacheEntry;
-    pEntry->dwFlags |= 2;
-    nDecodeResult = Codec::DecompressAllFrames(pReadBuffer, gSpriteCacheMemory.pMemory, nReadSize, pDecodeFlags, pDecodeState, pRequest->nStartFrame, pRequest->nFrameCount, &pRequest->nDecodedSize, (char*)(pDecodeFlags + 0xa0));
+    pEntry->fSpriteFlags |= 2;
+    nDecodeResult = Codec::DecompressAllFrames(pReadBuffer, sgtGfxCache.pMemory, nReadSize, pDecodeFlags, pDecodeState, pRequest->nStartFrame, pRequest->nFrameCount, &pRequest->nDecodedSize, (char*)(pDecodeFlags + 0xa0));
     pRequest->pDecodedFrames = nDecodeResult;
-    pEntry->dwFlags &= -3;
+    pEntry->fSpriteFlags &= -3;
     pDecodeState->nFlags &= 0xfb;
-    SpriteCacheFreeMemory(&gSpriteCacheMemory, pEntry, pRequest->nDecodedSize, 0);
+    SpriteCacheFreeMemory(&sgtGfxCache, pEntry, pRequest->nDecodedSize, 0);
     if (!pRequest->pDecodedFrames) {
       *pDecodeFlags |= 1;
     }
@@ -1246,7 +1246,7 @@ static uint32_t __stdcall SPRITECACHE_WidenRawDC6Frames(uint32_t * pReadBuffer, 
 
     const uint32_t nRawSize = nOffset;
     const size_t nNativeSize = (size_t)nReadSize + nBlocks * nGrowth;
-    uint8_t* pNative = (uint8_t*)D2_ALLOC_POOL_AT(gSpriteCacheMemory.pMemory, nNativeSize, ".\\SRC\\SpriteCache.cpp", __LINE__);
+    uint8_t* pNative = (uint8_t*)D2_ALLOC_POOL_AT(sgtGfxCache.pMemory, nNativeSize, ".\\SRC\\SpriteCache.cpp", __LINE__);
     if (!pNative) {
       return 1;
     }
@@ -1278,7 +1278,7 @@ static uint32_t __stdcall SPRITECACHE_WidenRawDC6Frames(uint32_t * pReadBuffer, 
       memcpy(pBlock, pSrc, offsetof(DC6Block, nNextBlock));
       pBlock->nNextBlock = 0;
       pBlock->dwControlSize = nLength;
-      memcpy(pBlock->data, pSrc + DC6_FILE_BLOCK_HEADER, nTail);
+      memcpy(pBlock->bControlData, pSrc + DC6_FILE_BLOCK_HEADER, nTail);
       pCursor += sizeof(DC6Block) + nTail;
       nOffset += DC6_FILE_BLOCK_HEADER + nTail;
     }
@@ -1288,7 +1288,7 @@ static uint32_t __stdcall SPRITECACHE_WidenRawDC6Frames(uint32_t * pReadBuffer, 
     pRequest->nDecodedSize = nNativeSize;
     D2SpriteCacheEntryStrc* pCacheEntry = pDecodeState->pCacheEntry;
     if (pCacheEntry) {
-      SpriteCacheFreeMemory(&gSpriteCacheMemory, pCacheEntry, (int32_t)(nBlocks * nGrowth), 0);
+      SpriteCacheFreeMemory(&sgtGfxCache, pCacheEntry, (int32_t)(nBlocks * nGrowth), 0);
     }
 
     return 1;
@@ -1342,8 +1342,8 @@ static int __stdcall sLoadCelFileAndCache(D2GfxDataStrc * pGfxData, int32_t nDir
 
     pGfxNode->tGfxBlock.nDirCount = (uint8_t)nFrameCount;
     pGfxNode->tGfxBlock.nStartDir = (uint8_t)nDirection * (uint8_t)nFrameCount;
-    pGfxNode->tGfxBlock.nFramesPerDir = (uint8_t)pCelEntry->nFramesPerDirection;
-    pGfxNode->tGfxBlock.nDirectionsPlus1 = (uint8_t)pCelEntry->nDirections + 1;
+    pGfxNode->tGfxBlock.bNumCelsPerDir = (uint8_t)pCelEntry->nFramesPerDirection;
+    pGfxNode->tGfxBlock.bNumOffsets = (uint8_t)pCelEntry->nDirections + 1;
     const uint32_t nStartOffset = pCelEntry->adwDirectionOffsets[nStartFrame];
     for (uint32_t nFrame = nStartFrame; nFrame <= nEndFrame; nFrame++) {
       if (nFrame >= MAX_DIROFFSETS) {
@@ -1367,18 +1367,18 @@ static int __stdcall sLoadCelFileAndCache(D2GfxDataStrc * pGfxData, int32_t nDir
       tDecodeRequest.nStartFrame = nDirection * nFrameCount;
       tDecodeRequest.nFrameCount = nFrameCount;
       pGfxNode->tGfxBlock.nFlags |= 4;
-      pGfxNode->tGfxBlock.lpAsyncData = Fog::Src::AsyncData::AllocAsyncDataLine0x128(gSpriteCacheMemory.pMemory, szCelPath, 0, pCelEntry->adwDirectionOffsets[nStartFrame], nReadSize, nullptr, (D2AsyncDataCallbackStrc*)&tDecodeRequest, -2, ".\\SRC\\SpriteCache.cpp", 0x369);
+      pGfxNode->tGfxBlock.lpAsyncData = Fog::Src::AsyncData::AllocAsyncDataLine0x128(sgtGfxCache.pMemory, szCelPath, 0, pCelEntry->adwDirectionOffsets[nStartFrame], nReadSize, nullptr, (D2AsyncDataCallbackStrc*)&tDecodeRequest, -2, ".\\SRC\\SpriteCache.cpp", 0x369);
       nReadSize = Fog::Src::AsyncData::GetReadSize(pGfxNode->tGfxBlock.lpAsyncData);
     } else {
 #if D2_ARCH_X86
-      pGfxNode->tGfxBlock.lpAsyncData = Fog::Src::AsyncData::AllocAsyncDataLine0x128(gSpriteCacheMemory.pMemory, szCelPath, 0, pCelEntry->adwDirectionOffsets[nStartFrame], nReadSize, nullptr, nullptr, -2, ".\\SRC\\SpriteCache.cpp", 0x379);
+      pGfxNode->tGfxBlock.lpAsyncData = Fog::Src::AsyncData::AllocAsyncDataLine0x128(sgtGfxCache.pMemory, szCelPath, 0, pCelEntry->adwDirectionOffsets[nStartFrame], nReadSize, nullptr, nullptr, -2, ".\\SRC\\SpriteCache.cpp", 0x379);
 #elif D2_ARCH_X64 || D2_ARCH_ARM64
       D2SpriteDecodeRequestStrc tWidenRequest;
       memset(&tWidenRequest, 0, sizeof(tWidenRequest));
       tWidenRequest.pfnComplete = SPRITECACHE_WidenRawDC6Frames;
       tWidenRequest.pCelHeader = (uint8_t*)pCelEntry;
       tWidenRequest.pDecodeState = &pGfxNode->tGfxBlock;
-      pGfxNode->tGfxBlock.lpAsyncData = Fog::Src::AsyncData::AllocAsyncDataLine0x128(gSpriteCacheMemory.pMemory, szCelPath, 0, pCelEntry->adwDirectionOffsets[nStartFrame], nReadSize, nullptr, (D2AsyncDataCallbackStrc*)&tWidenRequest, -2, ".\\SRC\\SpriteCache.cpp", 0x379);
+      pGfxNode->tGfxBlock.lpAsyncData = Fog::Src::AsyncData::AllocAsyncDataLine0x128(sgtGfxCache.pMemory, szCelPath, 0, pCelEntry->adwDirectionOffsets[nStartFrame], nReadSize, nullptr, (D2AsyncDataCallbackStrc*)&tWidenRequest, -2, ".\\SRC\\SpriteCache.cpp", 0x379);
 #endif
     }
 
@@ -1430,8 +1430,8 @@ static uint32_t __stdcall sLoadFromArchive(D2CelFileCacheEntryStrc * pCelData, i
 
     pGfxNode->tGfxBlock.nDirCount = (uint8_t)nFrameStep;
     pGfxNode->tGfxBlock.nStartDir = (uint8_t)(nFrameGroupIndex * nFrameStep);
-    pGfxNode->tGfxBlock.nFramesPerDir = (uint8_t)pCelData->nFramesPerDirection;
-    pGfxNode->tGfxBlock.nDirectionsPlus1 = (uint8_t)pCelData->nDirections + 1;
+    pGfxNode->tGfxBlock.bNumCelsPerDir = (uint8_t)pCelData->nFramesPerDirection;
+    pGfxNode->tGfxBlock.bNumOffsets = (uint8_t)pCelData->nDirections + 1;
     uint32_t nBaseOffset = pCelData->adwDirectionOffsets[nStartFrame];
     for (uint32_t nFrame = nStartFrame; nFrame <= nEndFrame; ++nFrame) {
       if (nFrame >= MAX_DIROFFSETS) {
@@ -1456,7 +1456,7 @@ static uint32_t __stdcall sLoadFromArchive(D2CelFileCacheEntryStrc * pCelData, i
       tDecodeRequest.nStartFrame = nFrameGroupIndex * nFrameStep;
       tDecodeRequest.nFrameCount = nFrameStep;
       pGfxNode->tGfxBlock.nFlags |= 4;
-      pGfxNode->tGfxBlock.lpAsyncData = Fog::Src::AsyncData::AllocAsyncDataLine0x128(gSpriteCacheMemory.pMemory, szFileName, 1, pCelData->adwDirectionOffsets[nStartFrame], dwSize, nullptr, (D2AsyncDataCallbackStrc*)&tDecodeRequest, -2, ".\\SRC\\SpriteCache.cpp", 0x3da);
+      pGfxNode->tGfxBlock.lpAsyncData = Fog::Src::AsyncData::AllocAsyncDataLine0x128(sgtGfxCache.pMemory, szFileName, 1, pCelData->adwDirectionOffsets[nStartFrame], dwSize, nullptr, (D2AsyncDataCallbackStrc*)&tDecodeRequest, -2, ".\\SRC\\SpriteCache.cpp", 0x3da);
     } else {
 #if D2_ARCH_X64 || D2_ARCH_ARM64
       D2SpriteDecodeRequestStrc tWidenRequest;
@@ -1464,9 +1464,9 @@ static uint32_t __stdcall sLoadFromArchive(D2CelFileCacheEntryStrc * pCelData, i
       tWidenRequest.pfnComplete = SPRITECACHE_WidenRawDC6Frames;
       tWidenRequest.pCelHeader = (uint8_t*)pCelData;
       tWidenRequest.pDecodeState = &pGfxNode->tGfxBlock;
-      pGfxNode->tGfxBlock.lpAsyncData = Fog::Src::AsyncData::AllocAsyncDataLine0x128(gSpriteCacheMemory.pMemory, szFileName, 1, pCelData->adwDirectionOffsets[nStartFrame], dwSize, nullptr, (D2AsyncDataCallbackStrc*)&tWidenRequest, -2, ".\\SRC\\SpriteCache.cpp", 0x3e6);
+      pGfxNode->tGfxBlock.lpAsyncData = Fog::Src::AsyncData::AllocAsyncDataLine0x128(sgtGfxCache.pMemory, szFileName, 1, pCelData->adwDirectionOffsets[nStartFrame], dwSize, nullptr, (D2AsyncDataCallbackStrc*)&tWidenRequest, -2, ".\\SRC\\SpriteCache.cpp", 0x3e6);
 #else
-      pGfxNode->tGfxBlock.lpAsyncData = Fog::Src::AsyncData::AllocAsyncDataLine0x128(gSpriteCacheMemory.pMemory, szFileName, 1, pCelData->adwDirectionOffsets[nStartFrame], dwSize, nullptr, nullptr, -2, ".\\SRC\\SpriteCache.cpp", 0x3e6);
+      pGfxNode->tGfxBlock.lpAsyncData = Fog::Src::AsyncData::AllocAsyncDataLine0x128(sgtGfxCache.pMemory, szFileName, 1, pCelData->adwDirectionOffsets[nStartFrame], dwSize, nullptr, nullptr, -2, ".\\SRC\\SpriteCache.cpp", 0x3e6);
 #endif
     }
 
@@ -1544,9 +1544,9 @@ void * * __fastcall AllocEntry2(D2GfxMemoryStrc * pGfxMemory, uint32_t nSize, vo
         pEvicted = sQuery(nSize, bPriority, pGfxMemory);
       } else {
         if (bPriority) {
-          pEvicted->dwFlags |= 1;
+          pEvicted->fSpriteFlags |= 1;
         } else {
-          pEvicted->dwFlags &= -2;
+          pEvicted->fSpriteFlags &= -2;
         }
 
         nAddress = D2_ALLOC_POOL_AT(pGfxMemory->pMemory, nSize, ".\\SRC\\SpriteCache.cpp", 0x96d);
@@ -1586,12 +1586,12 @@ void __stdcall GfxInitCelDataCache(D2PoolManagerStrc * nFlags, uint32_t dwCacheB
     LRUCache::Init(&gCelDataCacheLru, nFlags, dwUnitCacheBytes, (pfnLruFreeEntry)SpriteCacheLRURemoveCacheEntryCallback, gnCelDataCacheInitFlag);
     memset(&gaGfxHashTable, 0, sizeof(gaGfxHashTable));
     GfxHash::InitHashTable(&gaGfxHashTable);
-    if (gSpriteCacheMemory.pfnReleaseEntry) {
-      FreeMemory2(&gSpriteCacheMemory);
-      memset(&gSpriteCacheMemory, 0, sizeof(gSpriteCacheMemory));
+    if (sgtGfxCache.pfnReleaseEntry) {
+      FreeMemory2(&sgtGfxCache);
+      memset(&sgtGfxCache, 0, sizeof(sgtGfxCache));
     }
 
-    GfxAllocSpriteCache(&gSpriteCacheMemory, nFlags, dwCacheBytes, (fnSpriteCacheEntryRelease)ReleaseHashEntry);
+    GfxAllocSpriteCache(&sgtGfxCache, nFlags, dwCacheBytes, (fnSpriteCacheEntryRelease)ReleaseHashEntry);
 #if !defined(_WIN32) && D2_MAC_CARBON
     // The Mac build hands Storm the eviction callback for the cel cache.
     extern uint32_t SPRITECACHE_EvictCelCacheEntry();
@@ -1615,7 +1615,7 @@ static void SPRITECACHE_ReleaseRendererRecords() {
     for (uint32_t nBucket = 0; nBucket < sizeof(gaGfxHashTable.apBuckets) / sizeof(gaGfxHashTable.apBuckets[0]); nBucket++) {
       for (D2GfxHashEntryStrc* pEntry = gaGfxHashTable.apBuckets[nBucket]; pEntry; pEntry = pEntry->pNext) {
         D2CelCacheBlockStrc* pCacheBlock = pEntry->pCacheBlock;
-        if (!pCacheBlock || !pCacheBlock->tGfxBlock.lpAsyncData || !pCacheBlock->tGfxBlock.bFramesBuilt) {
+        if (!pCacheBlock || !pCacheBlock->tGfxBlock.lpAsyncData || !pCacheBlock->tGfxBlock.fHardwareCelData) {
           continue;
         }
 
@@ -1631,7 +1631,7 @@ static void SPRITECACHE_ReleaseRendererRecords() {
           continue;
         }
 
-        uint32_t nRecords = (uint32_t)pCacheBlock->tGfxBlock.nFramesPerDir * (uint32_t)pCacheBlock->tGfxBlock.nDirCount;
+        uint32_t nRecords = (uint32_t)pCacheBlock->tGfxBlock.bNumCelsPerDir * (uint32_t)pCacheBlock->tGfxBlock.nDirCount;
         for (uint32_t nRecord = 0; nRecord < nRecords; nRecord++) {
           (*pfnFreeCallback)((int*)&pRecords[nRecord]);
         }
@@ -1646,11 +1646,11 @@ void __stdcall Shutdown(int32_t bReleaseMemory) {
       SPRITECACHE_ReleaseRendererRecords();
     }
 #endif
-    if (bReleaseMemory && gSpriteCacheMemory.pfnReleaseEntry) {
-      FreeMemory2(&gSpriteCacheMemory);
+    if (bReleaseMemory && sgtGfxCache.pfnReleaseEntry) {
+      FreeMemory2(&sgtGfxCache);
     }
 
-    memset(&gSpriteCacheMemory, 0, sizeof(gSpriteCacheMemory));
+    memset(&sgtGfxCache, 0, sizeof(sgtGfxCache));
     if (bReleaseMemory) {
       LRUCache::FreeAll(&gCelDataCacheLru);
     }
@@ -1664,7 +1664,7 @@ static uint32_t __stdcall sLoadDCCAndCache(D2CelFileCacheEntryStrc * pCelEntry, 
       return 0;
     }
 
-    D2SpriteCacheEntryStrc* ppLruEntry = (D2SpriteCacheEntryStrc*)AllocEntry2(&gSpriteCacheMemory, sizeof(D2CelCacheBlockStrc), nullptr, 0);
+    D2SpriteCacheEntryStrc* ppLruEntry = (D2SpriteCacheEntryStrc*)AllocEntry2(&sgtGfxCache, sizeof(D2CelCacheBlockStrc), nullptr, 0);
     if (!ppLruEntry) {
       return 0;
     }
@@ -1678,13 +1678,13 @@ static uint32_t __stdcall sLoadDCCAndCache(D2CelFileCacheEntryStrc * pCelEntry, 
     pCacheBlock->nArmorToken = pGfxData->nArmorToken;
     pCacheBlock->nWeaponClass = pGfxData->dwWClassToken;
     pCacheBlock->tGfxBlock.pCacheEntry = ppLruEntry;
-    if (!(pCelEntry->byCacheFlags & 1)) {
+    if (!(pCelEntry->byCacheFlags & CELDATAFLAG_NOFILE)) {
       pCacheBlock->nClassId = pGfxData->nClassId;
       pCacheBlock->nMode = pGfxData->nMode;
       sLoadCelFileAndCache(pGfxData, nFrameGroupIndex, nFrameStep, szText, pCelEntry, pCacheBlock);
     }
 
-    D2GfxHashEntryStrc* pHashTableElement = GfxHash::AllocCacheEntry(gSpriteCacheMemory.pMemory, &gaGfxHashTable, (D2CelCacheBlockStrc*)ppLruEntry->pData, pGfxData, pCelEntry);
+    D2GfxHashEntryStrc* pHashTableElement = GfxHash::AllocCacheEntry(sgtGfxCache.pMemory, &gaGfxHashTable, (D2CelCacheBlockStrc*)ppLruEntry->pData, pGfxData, pCelEntry);
     if (!pHashTableElement) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5d1);
       exit(-1);
@@ -1692,11 +1692,11 @@ static uint32_t __stdcall sLoadDCCAndCache(D2CelFileCacheEntryStrc * pCelEntry, 
 
     ppLruEntry->pOwner = pHashTableElement;
     pHashTableElement->pSpriteCacheEntry = ppLruEntry;
-    if (pCelEntry->byCacheFlags & 1) {
+    if (pCelEntry->byCacheFlags & CELDATAFLAG_NOFILE) {
       pCacheBlock->tGfxBlock.nFlags |= 1;
       return 0;
     }
-    if (!pCacheBlock->tGfxBlock.bFramesBuilt) {
+    if (!pCacheBlock->tGfxBlock.fHardwareCelData) {
       sLoadAndCacheDC6(pCelEntry, pGfxData, pCacheBlock);
     }
 
@@ -1706,7 +1706,7 @@ static uint32_t __stdcall sLoadDCCAndCache(D2CelFileCacheEntryStrc * pCelEntry, 
 }
 
 static BOOL __stdcall sLoadCelAndCache(D2CelFileCacheEntryStrc * pCelEntry, int32_t nFrameGroupIndex, int32_t nFrameStep, char * szText, D2GfxDataStrc * pGfxData) {
-    D2SpriteCacheEntryStrc* pCacheEntry = (D2SpriteCacheEntryStrc*)AllocEntry2(&gSpriteCacheMemory, sizeof(D2CelCacheBlockStrc), nullptr, 1);
+    D2SpriteCacheEntryStrc* pCacheEntry = (D2SpriteCacheEntryStrc*)AllocEntry2(&sgtGfxCache, sizeof(D2CelCacheBlockStrc), nullptr, 1);
     if (pCacheEntry) {
       D2CelCacheBlockStrc* pCacheBlock = (D2CelCacheBlockStrc*)pCacheEntry->pData;
       memset(pCacheBlock, 0, sizeof(*pCacheBlock));
@@ -1717,17 +1717,17 @@ static BOOL __stdcall sLoadCelAndCache(D2CelFileCacheEntryStrc * pCelEntry, int3
       pCacheBlock->nWeaponClass = pGfxData->dwWClassToken;
       pCacheBlock->tGfxBlock.pCacheEntry = pCacheEntry;
       uint32_t nLoadSize = 0;
-      if (!(pCelEntry->byCacheFlags & 1)) {
+      if (!(pCelEntry->byCacheFlags & CELDATAFLAG_NOFILE)) {
         pCacheBlock->nClassId = pGfxData->nClassId;
         pCacheBlock->nMode = pGfxData->nMode;
         nLoadSize = sLoadFromArchive(pCelEntry, nFrameGroupIndex, szText, nFrameStep, pCacheBlock, pGfxData);
         if (nLoadSize != -1) {
-          SpriteCacheFreeMemory(&gSpriteCacheMemory, pCacheEntry, nLoadSize, 1);
+          SpriteCacheFreeMemory(&sgtGfxCache, pCacheEntry, nLoadSize, 1);
         }
       }
 
       if (nLoadSize != -1) {
-        D2GfxHashEntryStrc* pHashTableElement = GfxHash::AllocCacheEntry(gSpriteCacheMemory.pMemory, &gaGfxHashTable, (D2CelCacheBlockStrc*)pCacheEntry->pData, pGfxData, pCelEntry);
+        D2GfxHashEntryStrc* pHashTableElement = GfxHash::AllocCacheEntry(sgtGfxCache.pMemory, &gaGfxHashTable, (D2CelCacheBlockStrc*)pCacheEntry->pData, pGfxData, pCelEntry);
         if (!pHashTableElement) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x630);
           exit(-1);
@@ -1735,7 +1735,7 @@ static BOOL __stdcall sLoadCelAndCache(D2CelFileCacheEntryStrc * pCelEntry, int3
 
         pCacheEntry->pOwner = pHashTableElement;
         pHashTableElement->pSpriteCacheEntry = pCacheEntry;
-        if (pCelEntry->byCacheFlags & 1) {
+        if (pCelEntry->byCacheFlags & CELDATAFLAG_NOFILE) {
           pCacheBlock->tGfxBlock.nFlags |= 1;
           return 0;
         }
@@ -1744,7 +1744,7 @@ static BOOL __stdcall sLoadCelAndCache(D2CelFileCacheEntryStrc * pCelEntry, int3
         return 1;
       }
 
-      EvictEntry(&gSpriteCacheMemory, pCacheEntry, 1);
+      EvictEntry(&sgtGfxCache, pCacheEntry, 1);
       return 0;
     }
 
@@ -1770,20 +1770,20 @@ static D2_FORCEINLINE int SPRITECACHE_ShouldLoadConverted(D2GfxDataStrc * pGfxDa
 }
 
 // codegen-chosen: parameter order; VC8 then gives the cel entry ECX in this static's register convention, as the original
-static void __stdcall sLoadSpriteWithConversion(int32_t dwDirBlock, uint32_t nFrameStep, char * szText, int32_t bLoadAsCel, D2GfxDataStrc * pGfxData, D2CelFileCacheEntryStrc * pCelEntry, LPSTR szText2) {
+static void __stdcall sLoadSpriteWithConversion(int32_t dwDirBlock, uint32_t dwDirBlockSize, char * szText, int32_t bLoadAsCel, D2GfxDataStrc * pGfxData, D2CelFileCacheEntryStrc * pCelEntry, LPSTR szText2) {
     if (!pCelEntry || !pGfxData) {
       return;
     }
 
-    if (!SPRITECACHE_ShouldLoadConverted(pGfxData, dwDirBlock, nFrameStep)) {
+    if (!SPRITECACHE_ShouldLoadConverted(pGfxData, dwDirBlock, dwDirBlockSize)) {
       return;
     }
 
-    const uint32_t nDoubledStep = nFrameStep * 2;
-    const uint32_t nConvertResult = CelCmp::CanConvertFormat(nFrameStep, nDoubledStep);
+    const uint32_t nDoubledStep = dwDirBlockSize * 2;
+    const uint32_t nConvertResult = CelCmp::CanConvertFormat(dwDirBlockSize, nDoubledStep);
     pGfxData->nDirection = pCelEntry->nDirections > 1 ? (nConvertResult << 6) / pCelEntry->nDirections : 1;
 
-    if (GfxHash::FindEntryByGfxData(&gaGfxHashTable, pGfxData, &dwDirBlock, &nFrameStep, pCelEntry)) {
+    if (GfxHash::FindEntryByGfxData(&gaGfxHashTable, pGfxData, &dwDirBlock, &dwDirBlockSize, pCelEntry)) {
       return;
     }
 
@@ -1791,7 +1791,7 @@ static void __stdcall sLoadSpriteWithConversion(int32_t dwDirBlock, uint32_t nFr
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x686);
       exit(-1);
     }
-    if (!(nFrameStep > 1)) {
+    if (!(dwDirBlockSize > 1)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x687);
       exit(-1);
     }
@@ -1805,9 +1805,9 @@ static void __stdcall sLoadSpriteWithConversion(int32_t dwDirBlock, uint32_t nFr
     }
 
     if (bLoadAsCel) {
-      sLoadCelAndCache(pCelEntry, dwDirBlock, nFrameStep, szText2, pGfxData);
+      sLoadCelAndCache(pCelEntry, dwDirBlock, dwDirBlockSize, szText2, pGfxData);
     } else {
-      sLoadDCCAndCache(pCelEntry, dwDirBlock, nFrameStep, szText2, pGfxData);
+      sLoadDCCAndCache(pCelEntry, dwDirBlock, dwDirBlockSize, szText2, pGfxData);
     }
 }
 
@@ -1842,7 +1842,7 @@ int __stdcall GetOrLoadSprite(D2GfxDataStrc * pGfxData, int32_t bCheckOnly, int3
         bAsyncDone = Fog::Src::AsyncData::IsComplete(pHashEntry->pCacheBlock->tGfxBlock.lpAsyncData);
       }
       if (!pHashEntry || !bAsyncDone) {
-        if (!(pCodecHeader->byCacheFlags & 1)) {
+        if (!(pCodecHeader->byCacheFlags & CELDATAFLAG_NOFILE)) {
           // codegen-chosen: the arguments as temporaries in the original's evaluation order
           const uint32_t nDirCount = pCodecHeader->nDirections;
           uint32_t nScaledDirection = (uint32_t)pGfxData->nDirection * nDirCount;
@@ -1870,8 +1870,8 @@ int __stdcall GetOrLoadSprite(D2GfxDataStrc * pGfxData, int32_t bCheckOnly, int3
         return Fog::Src::AsyncData::IsComplete(pCacheBlock->tGfxBlock.lpAsyncData) != 0;
       }
 
-      SpriteCacheAllocMemory(&gSpriteCacheMemory, pHashEntry->pSpriteCacheEntry);
-      if (!pCacheBlock->tGfxBlock.bFramesBuilt) {
+      SpriteCacheAllocMemory(&sgtGfxCache, pHashEntry->pSpriteCacheEntry);
+      if (!pCacheBlock->tGfxBlock.fHardwareCelData) {
         sLoadAndCacheDC6(pCodecHeader, pGfxData, pCacheBlock);
       }
 
@@ -1941,7 +1941,7 @@ BOOL __stdcall PrecacheSpriteSync(D2GfxDataStrc * pCelContext) {
 
       return 1;
     }
-    if (nDirections > 1 && (uint32_t)dwDirBlock > 0 && !(pCodecHeader->byCacheFlags & 1)) {
+    if (nDirections > 1 && (uint32_t)dwDirBlock > 0 && !(pCodecHeader->byCacheFlags & CELDATAFLAG_NOFILE)) {
       // codegen-chosen: the direction product, the flag and the shift as separate statements ahead of the call
       const uint32_t nFileDirections = pCodecHeader->nDirections;
       uint32_t nFileDirection = (uint32_t)pCelContext->nDirection * nFileDirections;
@@ -1992,7 +1992,7 @@ uint32_t gnCelCacheDecodeCounter;
 // the number of bytes it held, or 0 when nothing could be freed. Old entries are preferred while no decode runs.
 uint32_t SPRITECACHE_EvictCelCacheEntry() {
     uint32_t nFreedSize = 0;
-    D2SpriteCacheEntryStrc* pEntry = EvictEntry(&gSpriteCacheMemory, nullptr, gnCelCacheDecodeCounter == 0);
+    D2SpriteCacheEntryStrc* pEntry = EvictEntry(&sgtGfxCache, nullptr, gnCelCacheDecodeCounter == 0);
     if (pEntry) {
       nFreedSize = pEntry->nSize;
     }

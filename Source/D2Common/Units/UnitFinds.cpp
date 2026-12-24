@@ -375,7 +375,7 @@ int32_t __stdcall TestUnit(UNIT * pUnit, D2UnitFindArgStrc * pUnitFindArg) {
       if (!pMissileTxt) {
         return 0;
       }
-      if (pMissileTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) {
+      if (pMissileTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gdwBitMasks[1]) {
         return 0;
       }
 
@@ -416,7 +416,7 @@ int32_t __stdcall TestUnit(UNIT * pUnit, D2UnitFindArgStrc * pUnitFindArg) {
         }
       }
     }
-    if (!(!(pArgs->nFlags & 0x800U) || (nCustomTestResult = pArgs->fpUnitTest(pTestUnit, pArgs) , !nCustomTestResult))) {
+    if (!(!(pArgs->nFlags & 0x800U) || (nCustomTestResult = pArgs->pfnFind(pTestUnit, pArgs) , !nCustomTestResult))) {
       return 0;
     }
 

@@ -422,7 +422,7 @@ void __stdcall MouseDrawCursorSprite() {
     memset(&sGfxData, 0, sizeof(sGfxData));
     sGfxData.pDC6 = pCursorsDC6[nCursorDataIndex];
     sGfxData.nDirection = 0;
-    sGfxData.nFrameNumber = gCursorAnimationFrame >> 8;
+    sGfxData.dwCel = gCursorAnimationFrame >> 8;
     D2gfx::D2GFX::DrawImage(&sGfxData, nPositionX, nPositionY, -1, DRAW_SOLID, nullptr);
     UIUpdateCursorAnimation();
 }
@@ -432,7 +432,7 @@ void __stdcall UIDrawCursorIcon() {
     D2GfxDataStrc sGfxData;
     memset(&sGfxData, 0, sizeof(sGfxData));
     sGfxData.pDC6 = pCursorsDC6[6];
-    sGfxData.nFrameNumber = gCursorAnimationFrame;
+    sGfxData.dwCel = gCursorAnimationFrame;
     sGfxData.nDirection = 0;
     int t2_c0 = MouseX;
     D2gfx::D2GFX::DrawImage(&sGfxData, gnCursorType + t2_c0, MouseY + 0x21, -1, DRAW_SOLID, nullptr);
@@ -513,7 +513,7 @@ void __stdcall UIDrawCursorWithItem() {
     memset(&sGfxData, 0, sizeof(sGfxData));
     sGfxData.pDC6 = pCursorsDC6[nCursorIndex];
     sGfxData.nDirection = 0;
-    sGfxData.nFrameNumber = gCursorAnimationFrame >> 8;
+    sGfxData.dwCel = gCursorAnimationFrame >> 8;
     D2gfx::D2GFX::DrawImage(&sGfxData, nPositionX, nPositionY, -1, DRAW_SOLID, nullptr);
     UIUpdateCursorAnimation();
 }

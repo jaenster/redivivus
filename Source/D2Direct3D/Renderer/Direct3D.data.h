@@ -35,7 +35,7 @@ extern int32_t g_aPerspectiveZDivisionTable[8192];
 extern GUID D3DGuid;
 extern GUID IID_IDirectDraw7;
 extern GUID gIID_IDirect3DSurface;
-extern unsigned int g_bDeviceInitialized;
+namespace D2Direct3D { extern unsigned int sgfWindowOpen; }
 extern unsigned int g_bSupportsTextureCachingInternal;
 extern unsigned int g_nCurrentAlphaBlendMode;
 extern unsigned int g_nCurrentFilterMode;

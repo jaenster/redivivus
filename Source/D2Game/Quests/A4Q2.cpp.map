@@ -394,7 +394,7 @@
         "PlayerCheckCompletionSendState",
         "GetPlayerData",
         "GetQuestState",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendQuestState",
         "InitUpdateEventAttachEventSound"
       ],
@@ -433,7 +433,7 @@
       "calledFunctions": [
         "InitPandemoniumAndSendState",
         "InitLevel",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendQuestState"
       ],
       "usedTypes": [
@@ -470,7 +470,7 @@
         "GetQuestDataByQuestNoInternal",
         "GetQuestState",
         "InitLevel",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendQuestState",
         "__security_check_cookie",
         "SendQuestSpecial"
@@ -598,7 +598,7 @@
         "SetTerrorsEndCompleted",
         "SetQuestState",
         "UnsetQuestStepStates",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SetClientStatus",
         "GetQuestDataByQuestNoInternal"
       ],
@@ -1300,7 +1300,7 @@
         "DrlgRoomGetLevelIdFromRoom",
         "DrlgGetActNum",
         "SetQuestState",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "GetPlayerTradeTickOrBusy",
         "ClearInteractInfo",
         "SendQuestState",

@@ -168,9 +168,9 @@ TEST_CASE("fog: QServer counts clients per IP and closes them by IP and by id") 
     REQUIRE(c2 != nullptr);
     REQUIRE(c3 != nullptr);
     // Tokens count up from the server's client counter (QSrvAddClient 006bfb70).
-    const int t1 = c1->client.nClientToken;
-    const int t2 = c2->client.nClientToken;
-    const int t3 = c3->client.nClientToken;
+    const int t1 = c1->client.clientID;
+    const int t2 = c2->client.clientID;
+    const int t3 = c3->client.clientID;
     CHECK(t2 == t1 + 1);
     CHECK(t3 == t1 + 2);
     CHECK(Q::GetConnectedClients(s.p) == 3);
@@ -230,8 +230,8 @@ TEST_CASE("fog: QServer hacklists IPs, honours the token filter and sweeps expir
     D2QServerClientContainerStrc * c2 = Q::QSrvAddClient(s.p, kNoSocket, kIpB);
     REQUIRE(c1 != nullptr);
     REQUIRE(c2 != nullptr);
-    const int t1 = c1->client.nClientToken;
-    const int t2 = c2->client.nClientToken;
+    const int t1 = c1->client.clientID;
+    const int t2 = c2->client.clientID;
 
     // The filter: mask index 24 is 0x00ffffff (the prefix-mask table of MatchesGameTokenFilter
     // 006bf660), so 192.168.1.x matches. A second entry with the same token is ignored.

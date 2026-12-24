@@ -618,7 +618,7 @@ void __fastcall DispatchQuestEvent(int32_t nEventId) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1d9);
       exit(-1);
     }
-    if (!(nEventId < 0x14)) {
+    if (!(nEventId < NUM_QUEST_TRIGGERS)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1da);
       exit(-1);
     }

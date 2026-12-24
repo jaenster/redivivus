@@ -155,7 +155,7 @@ static void __fastcall OnCreateAttachQuests(D2UnknownCreateMonsterStrc * pQuestE
       case MonsterUnitCompellingorb:
         Quests::QUESTS::AttachToUnitByQuestId(pGame, pMonster, QUESTINT_TheBlackenedTemple);
         if (pMonster) {
-          pMonster->eUnitFlags |= UNITFLAG_NOTC;
+          pMonster->eUnitFlags |= UNIT_MASK_SPAWNNOITEM;
         }
 
         Monsters::InitUmods(pGame, pMonster, 0x16, 1);
@@ -165,7 +165,7 @@ static void __fastcall OnCreateAttachQuests(D2UnknownCreateMonsterStrc * pQuestE
       case 342:
       case 343:
         if (pMonster) {
-          pMonster->eUnitFlags |= UNITFLAG_NOTC;
+          pMonster->eUnitFlags |= UNIT_MASK_SPAWNNOITEM;
         }
         return;
       case MonsterUnitMephisto:
@@ -563,19 +563,19 @@ static void sSpawnMinionGroup(D2UnknownCreateMonsterStrc * pGame, ::UNIT * pUnit
         nMinionClassId = UnitGetId(pUnit);
       }
 
-      Ai::AiGeneral::AssignMinionOwner(pGameInst, pUnit, nMinionClassId, UNIT_MONSTER, 1, pMonStats->aFlagBytes[0] & Fog::BitBuffer::gadwBitMasks[5]);
+      Ai::AiGeneral::AssignMinionOwner(pGameInst, pUnit, nMinionClassId, UNIT_MONSTER, 1, pMonStats->aFlagBytes[0] & Fog::BitBuffer::gdwBitMasks[5]);
       nMinionClassId = Seed::RollRangeInclusive(&pUnit->sSeed, (uint32_t)pMonStats->PartyMin, (uint32_t)pMonStats->PartyMax);
       SpawnMinionsByPattern(pGameInst, pUnit, (int)pMonStats->minion1, MMODE_NEUTRAL, nMinionClassId, ~(uint32_t)(wMinionType >> 2) & 1, 0x40);
       return;
     }
-    if (Fog::BitBuffer::gadwBitMasks[4] & pMonStats->aFlagBytes[0]) {
+    if (Fog::BitBuffer::gdwBitMasks[4] & pMonStats->aFlagBytes[0]) {
       if (!pUnit) {
         nMinionClassId = -1;
       } else {
         nMinionClassId = UnitGetId(pUnit);
       }
 
-      Ai::AiGeneral::AssignMinionOwner(pGameInst, pUnit, nMinionClassId, UNIT_MONSTER, 1, pMonStats->aFlagBytes[0] & Fog::BitBuffer::gadwBitMasks[5]);
+      Ai::AiGeneral::AssignMinionOwner(pGameInst, pUnit, nMinionClassId, UNIT_MONSTER, 1, pMonStats->aFlagBytes[0] & Fog::BitBuffer::gdwBitMasks[5]);
     }
 
     int nMinionTypeSlot = 0;
@@ -588,7 +588,7 @@ static void sSpawnMinionGroup(D2UnknownCreateMonsterStrc * pGame, ::UNIT * pUnit
     for (int32_t i = 0; i < nPartySize; i++) {
       ::UNIT* pSpawnedMinion;
       pSpawnedMinion = SpawnMonsterAtUnit(pGameInst, pUnit, (int)*(short int*)(pMonStats->Code + (nMinionTypeSlot * 2 + 0x16)), MMODE_NEUTRAL, 4, 0x40);
-      if (pSpawnedMinion && pMonStats->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[4]) {
+      if (pSpawnedMinion && pMonStats->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gdwBitMasks[4]) {
         bMinionIsLeader = 0;
         bIsLeader = 0;
         eUnitType = UNIT_MONSTER;
@@ -818,7 +818,7 @@ static D2_FORCEINLINE uint32_t CreateMonster_RollSeed(D2SeedStrc * pSeed) {
     ::UNIT* pUnit = UNIT::SUnit::CreateUnit(UNIT_MONSTER, pMonsterSpawnData->nClassId, nSpawnX, nSpawnY, pMonsterSpawnData->pGame, pRoom, bPlaceInRoom, pMonsterSpawnData->eMode, pMonsterSpawnData->nGUID);
     if (pUnit) {
       uint32_t bNeverCount = nSpawnFlags & 8;
-      if (pMonStatsTxt->aFlagBytes[2] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2]) {
+      if (pMonStatsTxt->aFlagBytes[2] & (uint8_t)Fog::BitBuffer::gdwBitMasks[2]) {
         bNeverCount = 1;
       }
       MonsterRegion::IncreaseMonsterSpawnCount(pMonsterSpawnData->pGame->pMonsterRegion, pRoom, pUnit, bNeverCount);
@@ -836,7 +836,7 @@ static D2_FORCEINLINE uint32_t CreateMonster_RollSeed(D2SeedStrc * pSeed) {
           break;
         case 1:
           UNIT::SUnit::SetAlignment(pUnit, '\x02', 1);
-          pUnit->eUnitFlags |= UNITFLAG_NOTC;
+          pUnit->eUnitFlags |= UNIT_MASK_SPAWNNOITEM;
           break;
       }
       if (!(nSpawnFlags & 2)) {
@@ -1178,7 +1178,7 @@ BOOL __fastcall SpawnRandomMonster(::SGAMEDATA * pGame, ROOM * pRoom, int32_t nX
 
       nClassId = pLevelTxt->mon[nMonIndex];
       D2MonStatsTxt* pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nMonsterStats ? D2Common::ITEMS::Items::sgptDataTable->ptMonsterStats + nClassId : nullptr; // steer-ok: the inlined monstats getter's result
-      if (pMonStatsTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]) {
+      if (pMonStatsTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gdwBitMasks[0]) {
         break;
       }
     }

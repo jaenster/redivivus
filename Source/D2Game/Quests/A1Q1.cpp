@@ -364,13 +364,13 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     }
 
     D2QuestDataA1Q1Strc* pQuestGUID = pQuestData->pQuestSpecificData.pA1Q1;
-    D2MonsterRegionStrc* pMonsterRegion = Monster::MonsterRegion::ReturnMonsterRegionEntryForLevel(pQuestArgs->pGame->pMonsterRegion, LEVEL_DenOfEvil);
-    if (!pMonsterRegion) {
+    D2MonsterRegionStrc* pRegionStats = Monster::MonsterRegion::ReturnMonsterRegionEntryForLevel(pQuestArgs->pGame->pMonsterRegion, LEVEL_DenOfEvil);
+    if (!pRegionStats) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1e4);
       exit(-1);
     }
 
-    pQuestGUID->nDenMonstersLeftToKillCount = pMonsterRegion->dwMonSpawnCount - pMonsterRegion->dwMonKillCount;
+    pQuestGUID->nDenMonstersLeftToKillCount = pRegionStats->dwMonSpawnCount - pRegionStats->dwMonKillCount;
     if (pQuestArgs->pPlayer) {
       nPopulatedRooms = UnitGetId(pQuestArgs->pPlayer);
       bFound = SearchForValueInIntArray32(&pQuestGUID->sQuestGUID, nPopulatedRooms);
@@ -381,9 +381,9 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
 
     eD2LevelId eLevel = LEVEL_DenOfEvil;
     nPopulatedRooms = D2Common::DUNGEON::Dungeon::GetNumberOfPopulatedRoomsInLevel(pQuestArgs->pGame->pAct[D2Common::Drlg::DrlgGetActNum(LEVEL_DenOfEvil)], eLevel);
-    int nMonsterRegionRoomCount = pMonsterRegion->nRoomsCount;
+    int nMonsterRegionRoomCount = pRegionStats->nRoomsCount;
     if (nPopulatedRooms <= nMonsterRegionRoomCount) {
-      if (pMonsterRegion->dwMonKillCount == pMonsterRegion->dwMonSpawnCount) {
+      if (pRegionStats->dwMonKillCount == pRegionStats->dwMonSpawnCount) {
         DebugPrint(pQuestData->pGame, "Finished quest", "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q1.cpp", 0x1f7);
         pQuestGUID->bQuestCompleted = true;
         pQuestData->sStateFunctions.pCallback[2] = (QUESTCALLBACKFN)0x0;
@@ -406,7 +406,7 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
       }
     }
 
-    nMonsterRegionRoomCount = pMonsterRegion->nRoomsCount;
+    nMonsterRegionRoomCount = pRegionStats->nRoomsCount;
     if (nPopulatedRooms <= nMonsterRegionRoomCount && pQuestGUID->nDenMonstersLeftToKillCount <= 5) {
       pQuestData->nQuestPacketFlags = ' ';
       SetStateAndBroadcast(pQuestData, 4, nullptr, (::fpExecuteOnUnitFunction)MarkCompleteQuest, 1);

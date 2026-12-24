@@ -494,7 +494,7 @@ BOOL __stdcall CalcLevelScaledStats(int32_t nMonStatsId, int32_t bIsChampion, ui
     // MonLvl.txt keeps each stat as two rows of three, normal then champion (L_): the asm adds
     // nChampionIdx * 3 to the difficulty, so the row is read as [nChampionIdx][nClampedDiff].
     if (nStatFlags & 1) {
-      if (pMonStatsTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2]) {
+      if (pMonStatsTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gdwBitMasks[2]) {
         pOutStats->nMinHP = (int)pMonStatsTxt->aMinHP[nClampedDiff];
         pOutStats->nMaxHP = (int)pMonStatsTxt->aMaxHP[nClampedDiff];
       } else {
@@ -505,7 +505,7 @@ BOOL __stdcall CalcLevelScaledStats(int32_t nMonStatsId, int32_t bIsChampion, ui
       }
     }
     if (nStatFlags & 2) {
-      if (pMonStatsTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2]) {
+      if (pMonStatsTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gdwBitMasks[2]) {
         pOutStats->nAC = (int)pMonStatsTxt->aAC[nClampedDiff];
       } else {
         nScaledStat = DataTbls::D2ApplyPercent((&pMonLvlEntry->AC)[nChampionIdx][nClampedDiff], (int)pMonStatsTxt->aAC[nClampedDiff], 100);
@@ -513,7 +513,7 @@ BOOL __stdcall CalcLevelScaledStats(int32_t nMonStatsId, int32_t bIsChampion, ui
       }
     }
     if (nStatFlags & 4) {
-      if (pMonStatsTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2]) {
+      if (pMonStatsTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gdwBitMasks[2]) {
         pOutStats->nExp = (int)pMonStatsTxt->aExp[nClampedDiff];
       } else {
         nScaledStat = DataTbls::D2ApplyPercent((&pMonLvlEntry->XP)[nChampionIdx][nClampedDiff], (int)pMonStatsTxt->aExp[nClampedDiff], 100);
@@ -521,7 +521,7 @@ BOOL __stdcall CalcLevelScaledStats(int32_t nMonStatsId, int32_t bIsChampion, ui
       }
     }
     if (nStatFlags & 8) {
-      if (pMonStatsTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2]) {
+      if (pMonStatsTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gdwBitMasks[2]) {
         pOutStats->nTH = (int)pMonStatsTxt->aA1TH[nClampedDiff];
         pOutStats->nA1MinD = (int)pMonStatsTxt->aA1MinD[nClampedDiff];
         pOutStats->nA1MaxD = (int)pMonStatsTxt->aA1MaxD[nClampedDiff];
@@ -535,7 +535,7 @@ BOOL __stdcall CalcLevelScaledStats(int32_t nMonStatsId, int32_t bIsChampion, ui
       }
     }
     if (nStatFlags & 0x10) {
-      if (pMonStatsTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2]) {
+      if (pMonStatsTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gdwBitMasks[2]) {
         pOutStats->nTH = (int)pMonStatsTxt->aA2TH[nClampedDiff];
         pOutStats->nA2MinD = (int)pMonStatsTxt->aA2MinD[nClampedDiff];
         pOutStats->nA2MaxD = (int)pMonStatsTxt->aA2MaxD[nClampedDiff];
@@ -549,7 +549,7 @@ BOOL __stdcall CalcLevelScaledStats(int32_t nMonStatsId, int32_t bIsChampion, ui
       }
     }
     if (nStatFlags & 0x20) {
-      if (pMonStatsTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2]) {
+      if (pMonStatsTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gdwBitMasks[2]) {
         pOutStats->nTH = (int)pMonStatsTxt->aS1TH[nClampedDiff];
         pOutStats->nS1MinD = (int)pMonStatsTxt->aS1MinD[nClampedDiff];
         pOutStats->nS1MaxD = (int)pMonStatsTxt->aS1MaxD[nClampedDiff];
@@ -563,7 +563,7 @@ BOOL __stdcall CalcLevelScaledStats(int32_t nMonStatsId, int32_t bIsChampion, ui
       }
     }
     if (nStatFlags & 0x40) {
-      if (pMonStatsTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2]) {
+      if (pMonStatsTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gdwBitMasks[2]) {
         pOutStats->nS1MinD = (int)pMonStatsTxt->aEl1MinD[nClampedDiff];
         pOutStats->nS1MaxD = (int)pMonStatsTxt->aEl1MaxD[nClampedDiff];
       } else {
@@ -576,7 +576,7 @@ BOOL __stdcall CalcLevelScaledStats(int32_t nMonStatsId, int32_t bIsChampion, ui
       pOutStats->nElDur = (int)pMonStatsTxt->aEl1Dur[nClampedDiff];
     }
     if (nStatFlags & 0x80) {
-      if (pMonStatsTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2]) {
+      if (pMonStatsTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gdwBitMasks[2]) {
         pOutStats->nS1MinD = (int)pMonStatsTxt->aEl2MinD[nClampedDiff];
         pOutStats->nS1MaxD = (int)pMonStatsTxt->aEl2MaxD[nClampedDiff];
       } else {
@@ -589,7 +589,7 @@ BOOL __stdcall CalcLevelScaledStats(int32_t nMonStatsId, int32_t bIsChampion, ui
       pOutStats->nElDur = (int)pMonStatsTxt->aEl2Dur[nClampedDiff];
     }
     if (nStatFlags & 0x100) {
-      if (pMonStatsTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2]) {
+      if (pMonStatsTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gdwBitMasks[2]) {
         pOutStats->nS1MinD = (int)pMonStatsTxt->aEl3MinD[nClampedDiff];
         pOutStats->nS1MaxD = (int)pMonStatsTxt->aEl3MaxD[nClampedDiff];
       } else {
@@ -2050,7 +2050,7 @@ void __fastcall AllocTxtMontype(D2PoolManagerStrc * pMemory) {
       uint32_t* pRowBits = (uint32_t*)sgtDataTables.pTxtMonTypeUnknown + nRowTypeIdx * sgtDataTables.nMonTypeEquivRowDwords;
       for (int nBitIdx = 0; nBitIdx < sgtDataTables.nTxtMonTypeSize; nBitIdx++) {
         if (CheckNestedMonsterTypes(nRowTypeIdx, nBitIdx)) {
-          pRowBits[nBitIdx >> 5] |= Fog::BitBuffer::gadwBitMasks[nBitIdx & 0x1f];
+          pRowBits[nBitIdx >> 5] |= Fog::BitBuffer::gdwBitMasks[nBitIdx & 0x1f];
         }
       }
     }

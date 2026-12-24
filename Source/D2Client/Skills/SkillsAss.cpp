@@ -127,7 +127,7 @@ int32_t __fastcall GetCltMissileByAuraLevel(::UNIT * pUnit, int32_t nSkillId) {
     if (!pSkillTxt) {
       return -1;
     }
-    if (!(pSkillTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2])) {
+    if (!(pSkillTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gdwBitMasks[2])) {
       return (int)pSkillTxt->cltmissile[1];
     }
 
@@ -152,7 +152,7 @@ uint32_t __fastcall GetPrgCalcByAuraLevel(::UNIT * pUnit, eD2Skills eSkill, int3
     if (!pSkillTxt) {
       return 0;
     }
-    if (!(pSkillTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2])) {
+    if (!(pSkillTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gdwBitMasks[2])) {
       return D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->prgcalc[0], eSkill, nSkillLvl);
     }
 

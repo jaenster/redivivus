@@ -70,7 +70,7 @@
           "ECX:4"
         ],
         [
-          "pLvlSubTxtRecord",
+          "pTileSub",
           "EDX:4"
         ]
       ]

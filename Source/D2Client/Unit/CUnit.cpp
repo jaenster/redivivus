@@ -1280,7 +1280,7 @@ uint32_t __fastcall SkillIsTargetOwnedPet(::UNIT * pUnit, ::UNIT * pTarget) {
     D2SkillStrc* pSkill = D2Common::Units::GetLeftSkill(pUnit);
     if (pSkill) {
       D2SkillsTxt* pSkillsTxt = D2Common::Skills::GetLine(D2Common::Skills::SkillsGetType(pSkill, ".\\UNIT\\CUnit.cpp", 0xb4a));
-      if (pSkillsTxt && pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) {
+      if (pSkillsTxt && pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gdwBitMasks[1]) {
         bHasPetSkill = TRUE;
       }
     }
@@ -1288,7 +1288,7 @@ uint32_t __fastcall SkillIsTargetOwnedPet(::UNIT * pUnit, ::UNIT * pTarget) {
     pSkill = D2Common::Units::GetRightSkill(pUnit);
     if (pSkill) {
       D2SkillsTxt* pSkillsTxt = D2Common::Skills::GetLine(D2Common::Skills::SkillsGetType(pSkill, ".\\UNIT\\CUnit.cpp", 0xb55));
-      if (pSkillsTxt && pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) {
+      if (pSkillsTxt && pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gdwBitMasks[1]) {
         bHasPetSkill = TRUE;
       }
     }
@@ -1316,7 +1316,7 @@ uint32_t __fastcall SkillIsTargetAlliedUnit(::UNIT * pUnit, ::UNIT * pTarget) {
     if (pSkill) {
       eSkillId = D2Common::Skills::SkillsGetType(pSkill, ".\\UNIT\\CUnit.cpp", 0xb7f);
       D2SkillsTxt* pSkillsTxt;
-      if ((pSkillsTxt = (int)eSkillId >= 0 && (int)eSkillId < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId : nullptr) && pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2]) {
+      if ((pSkillsTxt = (int)eSkillId >= 0 && (int)eSkillId < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId : nullptr) && pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gdwBitMasks[2]) {
         bHasAlliedSkill = 1;
       }
     }
@@ -1325,7 +1325,7 @@ uint32_t __fastcall SkillIsTargetAlliedUnit(::UNIT * pUnit, ::UNIT * pTarget) {
     if (pSkill) {
       eSkillId = D2Common::Skills::SkillsGetType(pSkill, ".\\UNIT\\CUnit.cpp", 0xb88);
       D2SkillsTxt* pSkillsTxt = (int)eSkillId >= 0 && (int)eSkillId < D2Common::ITEMS::Items::sgptDataTable->nNumSkills ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId : nullptr;
-      if (pSkillsTxt && pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2]) {
+      if (pSkillsTxt && pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gdwBitMasks[2]) {
         bHasAlliedSkill = 1;
       }
     }
@@ -1367,9 +1367,9 @@ void __fastcall SyncPathFromServer(::UNIT * pUnit) {
       return;
     }
 
-    int nX = (uint16_t)pSrcPath->Coords.tSubtile.nPosX;
-    int nY = (uint16_t)pSrcPath->Coords.tSubtile.nPosY;
-    if (nX != (uint16_t)pDstPath->Coords.tSubtile.nPosX || nY != (uint16_t)pDstPath->Coords.tSubtile.nPosY) {
+    int nX = (uint16_t)pSrcPath->tGameCoord.tSubtile.nPosX;
+    int nY = (uint16_t)pSrcPath->tGameCoord.tSubtile.nPosY;
+    if (nX != (uint16_t)pDstPath->tGameCoord.tSubtile.nPosX || nY != (uint16_t)pDstPath->tGameCoord.tSubtile.nPosY) {
       if (!D2Common::Collision::DungeonFindRoomGame(pRoom, nX, nY)) {
         return;
       }
@@ -1377,8 +1377,8 @@ void __fastcall SyncPathFromServer(::UNIT * pUnit) {
       D2Common::PATH::Path::GetCollisionTypeAt(pDstPath, pUnit, pRoom, nX, nY);
     }
 
-    pDstPath->Coords.tFixed.x = pSrcPath->Coords.tFixed.x;
-    pDstPath->Coords.tFixed.y = pSrcPath->Coords.tFixed.y;
+    pDstPath->tGameCoord.tFixed.x = pSrcPath->tGameCoord.tFixed.x;
+    pDstPath->tGameCoord.tFixed.y = pSrcPath->tGameCoord.tFixed.y;
     pDstPath->ScreenPos.x = pSrcPath->ScreenPos.x;
     pDstPath->ScreenPos.y = pSrcPath->ScreenPos.y;
     pDstPath->nPathPointIndex = pSrcPath->nPathPointIndex;
@@ -1626,7 +1626,7 @@ void __fastcall TeleportUnitToPosition(::UNIT * pUnit, int32_t nX, int32_t nY, i
         pCurrentRoom = D2Common::Units::UnitGetRoom(pUnit);
         if (pCurrentRoom) {
           pSkill = D2Common::Units::GetCurrentSkill(pUnit);
-          if (!pSkill || (pSkillsTxt = D2Common::Skills::GetSkillsTxt(pSkill) , !pSkillsTxt) || !(pSkillsTxt->aFlagBytes[4] & (uint8_t)Fog::BitBuffer::gadwBitMasks[6])) {
+          if (!pSkill || (pSkillsTxt = D2Common::Skills::GetSkillsTxt(pSkill) , !pSkillsTxt) || !(pSkillsTxt->aFlagBytes[4] & (uint8_t)Fog::BitBuffer::gdwBitMasks[6])) {
             if (bWarpFade) {
               if (UnitGetType(pUnit) != UNIT_PLAYER) {
                 Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x17d);
@@ -2556,7 +2556,7 @@ uint32_t __fastcall UnitTestSelect(::UNIT * pUnit, int32_t nClickX, int32_t nCli
     switch (eUnitType) {
       case UNIT_MONSTER: {
         D2MonStats2Txt* pMonStats2 = D2Common::DATATBLS::MonsterTbls::MonStatsGetMonStats2(nClassId);
-        if (pMonStats2->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]) {
+        if (pMonStats2->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gdwBitMasks[0]) {
           RECT rcBox;
           int nTop = nScreenY + pMonStats2->nHtTop;
           int nLeft = nScreenX + pMonStats2->nHtLeft;

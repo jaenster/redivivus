@@ -1982,7 +1982,7 @@ static DC6 * CELCMP_WidenDC6(DC6 * pFile) {
       memcpy(pBlock, pSrc, offsetof(DC6Block, nNextBlock));
       pBlock->nNextBlock = 0;
       pBlock->dwControlSize = nLength;
-      memcpy(pBlock->data, pSrc + DC6_FILE_BLOCK_DATA, (size_t)nLength + DC6_FILE_BLOCK_TERMINATOR);
+      memcpy(pBlock->bControlData, pSrc + DC6_FILE_BLOCK_DATA, (size_t)nLength + DC6_FILE_BLOCK_TERMINATOR);
       pNative->pBlocks[i] = pBlock;
       pCursor += sizeof(DC6Block) + (size_t)nLength + DC6_FILE_BLOCK_TERMINATOR;
     }
@@ -2276,7 +2276,7 @@ uint32_t __stdcall ValidCelContext(D2GfxDataStrc * pGfxData) {
       return 0;
     }
 
-    if ((uint32_t)pGfxData->nFrameNumber > (uint32_t)pDC6->nFrames) {
+    if ((uint32_t)pGfxData->dwCel > (uint32_t)pDC6->nFrames) {
       return 0;
     }
 
@@ -2298,7 +2298,7 @@ DC6Block * __stdcall GetDC6BlockFromGfxData(D2GfxDataStrc * pCelContext) {
     uint32_t nDirection = pCelContext->nDirection;
     uint32_t nDirections = pDC6->nDirections;
     int nDirectionIndex = gaCelCmpDirectionLookupByDirectionAndFrame[D2Hell::D2MemFindLowestSetBit(nDirections) * 0x40 + nDirection];
-    return pDC6->pBlocks[nDirectionIndex * pDC6->nFrames + pCelContext->nFrameNumber];
+    return pDC6->pBlocks[nDirectionIndex * pDC6->nFrames + pCelContext->dwCel];
 }
 
 int32_t __stdcall GetDC6Width(DC6Block * pCel) {
@@ -2382,9 +2382,9 @@ BOOL __stdcall DeleteCellFile(DC6 * pFile) {
       exit(-1);
     }
 
-    void* pBackingPixels = reinterpret_cast<void*>(pFile->pBlocks[0]->nNextBlock);
+    void* lpParent = reinterpret_cast<void*>(pFile->pBlocks[0]->nNextBlock);
     DC6Block** ppBlock = pFile->pBlocks;
-    if (!pBackingPixels) {
+    if (!lpParent) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5f5);
       exit(-1);
     }
@@ -2410,7 +2410,7 @@ BOOL __stdcall DeleteCellFile(DC6 * pFile) {
       } while (nFrameIndex < (uint32_t)(pFile->nFrames * pFile->nDirections));
     }
 
-    D2_FREE_AT(pBackingPixels, ".\\SRC\\CelCmp.cpp", 0x61d);
+    D2_FREE_AT(lpParent, ".\\SRC\\CelCmp.cpp", 0x61d);
     return TRUE;
 }
 
@@ -2608,39 +2608,39 @@ void __stdcall GfxSetSpriteCacheFreeCallback(pfnLruFreeEntry pfnFreeEntry) {
 
 static void __stdcall sBitStreamInitWriter(uint32_t * pBitStream, int32_t nByteSize, D2CodecBitStateStrc * pBitState) {
     pBitState->pStreamStart = pBitStream;
-    pBitState->pCurWord = pBitStream;
+    pBitState->pdwCurr = pBitStream;
     pBitState->nReserved08 = nByteSize * 8;
     pBitState->nBitOffset = 0;
 }
 
 static void __fastcall BitStreamCopyState(D2CodecBitStateStrc * dest, D2CodecBitStateStrc * src) {
     dest->pStreamStart = src->pStreamStart;
-    dest->pCurWord = src->pCurWord;
+    dest->pdwCurr = src->pdwCurr;
     dest->nReserved08 = src->nReserved08;
     dest->nBitOffset = src->nBitOffset;
 }
 
 uint8_t * __fastcall BitStreamGetByteOffset(D2CodecBitStateStrc * pBitState) {
     int nBitPosAligned = pBitState->nBitOffset + 7;
-    return (uint8_t*)(nBitPosAligned / 8 + (char*)pBitState->pCurWord);
+    return (uint8_t*)(nBitPosAligned / 8 + (char*)pBitState->pdwCurr);
 }
 
 void __thiscall BitStreamAdvanceBits(D2CodecBitStateStrc * pThis, int32_t nBitCount) {
     uint32_t nNewBitPos = pThis->nBitOffset + nBitCount;
     pThis->nBitOffset = nNewBitPos & 0x1f;
-    pThis->pCurWord += (int)nNewBitPos / 32;
+    pThis->pdwCurr += (int)nNewBitPos / 32;
 }
 
 // Rounds the bit position up to a whole byte. 0060b1d0 has no callers; a sibling of BitStreamAdvanceBits.
 void __fastcall BitStreamAlignToByte(D2CodecBitStateStrc * pBitState) {
     uint32_t nAligned = pBitState->nBitOffset + 7 & ~7;
     pBitState->nBitOffset = nAligned & 0x1f;
-    pBitState->pCurWord += nAligned >> 5;
+    pBitState->pdwCurr += nAligned >> 5;
 }
 
 // The bit position: 32 bits per word walked, plus the offset into the current word. 0060b1f0 has no callers; a sibling of BitStreamAdvanceBits.
 int __fastcall BitStreamGetBitPosition(D2CodecBitStateStrc * pBitState) {
-    return (pBitState->pCurWord - pBitState->pStreamStart) * 32 + pBitState->nBitOffset;
+    return (pBitState->pdwCurr - pBitState->pStreamStart) * 32 + pBitState->nBitOffset;
 }
 
 void __stdcall GfxInitGlobalCriticalSection() {

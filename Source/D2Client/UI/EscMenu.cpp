@@ -59278,8 +59278,8 @@ void __fastcall LoadLocalizedImages(int * pMenuInfo, D2EscMenuItemStrc * pMenuIt
       if (pMenuItem[nItemIndex].nExpansionOnly && !Fog::D2CheckExpansionGame()) {
         continue;
       }
-      if (pMenuItem[nItemIndex].szLocalizedImagePath[0]) {
-        sprintf(szImagePath, "%s\\UI\\%s\\%s", "DATA\\LOCAL", szLangAbbrev, pMenuItem[nItemIndex].szLocalizedImagePath);
+      if (pMenuItem[nItemIndex].pcButtonFile[0]) {
+        sprintf(szImagePath, "%s\\UI\\%s\\%s", "DATA\\LOCAL", szLangAbbrev, pMenuItem[nItemIndex].pcButtonFile);
         pMenuItem[nItemIndex].pDC6Main = Core::Archive::ImageLoadDC6Ex(szImagePath, 0);
         if (pMenuItem[nItemIndex].nMenuItemType == 1) {
           if (!(pMenuItem[nItemIndex].dwCount > 0 && pMenuItem[nItemIndex].dwCount <= MAX_CHOICE)) {
@@ -59348,7 +59348,7 @@ void __stdcall Init() {
     sStarGfxData.pDC6 = ui::GetCursorIconIndex();
     uint32_t nStarFrameCount = D2CMP::SRC::CelCmp::ImageGetFramesCount(sStarGfxData.pDC6);
     int32_t nMaxStarWidth = 0;
-    sStarGfxData.nFrameNumber = 0;
+    sStarGfxData.dwCel = 0;
     if (nStarFrameCount > 0) {
       DC6Block* pStarFrame;
       do {
@@ -59359,8 +59359,8 @@ void __stdcall Init() {
           nMaxStarWidth = D2CMP::SRC::CelCmp::GetDC6Width(pStarFrame);
         }
 
-        sStarGfxData.nFrameNumber++;
-      } while ((uint32_t)sStarGfxData.nFrameNumber < nStarFrameCount);
+        sStarGfxData.dwCel++;
+      } while ((uint32_t)sStarGfxData.dwCel < nStarFrameCount);
     }
 
     SizeCurrentSelectedEscMenuItem = nMaxStarWidth;
@@ -59645,14 +59645,14 @@ void __stdcall DrawEscMenu() {
     memset(&sGfxData, 0, sizeof(sGfxData));
     sGfxData.pDC6 = ui::GetCursorIconIndex();
     if (DRAW_RotatingStarPosition) {
-      sGfxData.nFrameNumber = 8 - DRAW_RotatingStarPosition;
+      sGfxData.dwCel = 8 - DRAW_RotatingStarPosition;
     } else {
-      sGfxData.nFrameNumber = 0;
+      sGfxData.dwCel = 0;
     }
 
     int nStarY = sgptMenuItem[gnEscMenuSelectedIndex].nYPosition + sgptMenuInfo->nStarOffset;
     D2gfx::D2GFX::DrawImage(&sGfxData, ui::ScreenSizeX / 2 - SizeCurrentSelectedEscMenuItem - 0xf9, nStarY, -1, DRAW_SOLID, nullptr);
-    sGfxData.nFrameNumber = DRAW_RotatingStarPosition;
+    sGfxData.dwCel = DRAW_RotatingStarPosition;
     D2gfx::D2GFX::DrawImage(&sGfxData, ui::ScreenSizeX / 2 + 0xf9, nStarY, -1, DRAW_SOLID, nullptr);
     if (ui::DrawCheckTickRateLimiter()) {
       DRAW_RotatingStarPosition = (int)(DRAW_RotatingStarPosition + 1) % 8;

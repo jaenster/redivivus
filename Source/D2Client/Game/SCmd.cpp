@@ -1145,7 +1145,7 @@ namespace D2Game::Save {
 static uint8_t * pRawSaveBuffer = 0; D2_STATIC_GUARD(pRawSaveBuffer, "D2Game::Save::pRawSaveBuffer");
 static uint32_t nRawSaveBufferSize = 0; D2_STATIC_GUARD(nRawSaveBufferSize, "D2Game::Save::nRawSaveBufferSize");
 } // namespace D2Game::Save
-static int nD2PacketsClientBufferSize = 0; D2_STATIC_GUARD(nD2PacketsClientBufferSize, "nD2PacketsClientBufferSize");
+static int sgnMaxUnitPacketDataSize = 0; D2_STATIC_GUARD(sgnMaxUnitPacketDataSize, "sgnMaxUnitPacketDataSize");
 
 namespace D2Client::GAME::SCmd {
 
@@ -2091,7 +2091,7 @@ void __fastcall SCmdProgressiveSkill(D2SCmdProgressiveSkillStrc * pBytes) {
       return;
     }
 
-    if (pSkillsTxt->aFlagBytes[0] & Fog::BitBuffer::gadwBitMasks[2]) {
+    if (pSkillsTxt->aFlagBytes[0] & Fog::BitBuffer::gdwBitMasks[2]) {
       SKILLS::Skills::ExecuteClientProgressWithAura(pUnit, pTargetUnit, (eD2Skills)nSkillId, nSkillLevel, nTargetX, nTargetY, pBytes->nProgressParam);
     } else {
       SKILLS::Skills::ExecuteClientProgressFunc(pUnit, pTargetUnit, (eD2Skills)nSkillId, nSkillLevel, nTargetX, nTargetY, pBytes->nProgressParam);
@@ -3280,7 +3280,7 @@ void __fastcall SCmdUnitStateOnValEx(D2SCmdUnitStateOnValExStrc * pBytes) {
       }
 
       nSendBits = pItemStatCost->bSendBits;
-      if (nSendBits < 0x20 && pItemStatCost->aItemStatFlags[0] & Fog::BitBuffer::gadwBitMasks[1]) {
+      if (nSendBits < 0x20 && pItemStatCost->aItemStatFlags[0] & Fog::BitBuffer::gdwBitMasks[1]) {
         eSkill = Fog::BitBuffer::ReadSigned(&bitBuffer, (uint32_t)nSendBits);
       } else {
         eSkill = Fog::BitBuffer::ReadUnsigned(&bitBuffer, (uint32_t)nSendBits);
@@ -3352,7 +3352,7 @@ void __fastcall SCmdUnitStateAllEx(D2SCmdUnitStateAllExStrc * pBytes) {
           }
 
           nSendBits = pItemStatCost->bSendBits;
-          if (nSendBits < 0x20 && pItemStatCost->aItemStatFlags[0] & Fog::BitBuffer::gadwBitMasks[1]) {
+          if (nSendBits < 0x20 && pItemStatCost->aItemStatFlags[0] & Fog::BitBuffer::gdwBitMasks[1]) {
             eSkill = Fog::BitBuffer::ReadSigned(&bitBuffer, (uint32_t)nSendBits);
           } else {
             eSkill = Fog::BitBuffer::ReadUnsigned(&bitBuffer, (uint32_t)nSendBits);
@@ -3515,7 +3515,7 @@ void __fastcall sSCmd_NewMonsterEx(char * pPacketData) {
       }
 
       int nValue;
-      if (pItemStatCost->bSendBits < 32 && pItemStatCost->aItemStatFlags[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) {
+      if (pItemStatCost->bSendBits < 32 && pItemStatCost->aItemStatFlags[0] & (uint8_t)Fog::BitBuffer::gdwBitMasks[1]) {
         nValue = Fog::BitBuffer::ReadSigned(&bitBuffer, pItemStatCost->bSendBits);
       } else {
         nValue = Fog::BitBuffer::ReadUnsigned(&bitBuffer, pItemStatCost->bSendBits);
@@ -3545,19 +3545,19 @@ void __fastcall SCmdWardenData(D2SCmdWardenDataStrc * pBytes) {
     Warden::HandleServerPacket(pBytes->aData, (uint32_t)pBytes->nDataSize);
 }
 
-// Allocates or grows the D2ServerCmdStrc packet buffer array for pUnit. On first call, scans NET_D2GS_CLIENT_INCOMING to find the largest packet size and caches it in nD2PacketsClientBufferSize (+5 bytes overhead). If pUnit has no D2ServerCmdStrc yet, allocates one. Grows the buffer array by 5 slots (alloc + memcpy old data + free old), updates nBufferArraySize, and returns the D2ServerCmdStrc pointer.
+// Allocates or grows the D2ServerCmdStrc packet buffer array for pUnit. On first call, scans NET_D2GS_CLIENT_INCOMING to find the largest packet size and caches it in sgnMaxUnitPacketDataSize (+5 bytes overhead). If pUnit has no D2ServerCmdStrc yet, allocates one. Grows the buffer array by 5 slots (alloc + memcpy old data + free old), updates nBufferArraySize, and returns the D2ServerCmdStrc pointer.
 // @sourcefile .\GAME\SCmd.cpp
 // 1.14d mac: 00076fe1
 static D2ServerCmdStrc * sCreateAndPreprareServerCmd(::UNIT * pUnit) {
     int nMaxPacketSize;
-    if (!nD2PacketsClientBufferSize) {
+    if (!sgnMaxUnitPacketDataSize) {
       for (int i = 0; i < (int)_countof(NET_D2GS_CLIENT_INCOMING); i++) {
-        if (NET_D2GS_CLIENT_INCOMING[i].pfProcessUnit && NET_D2GS_CLIENT_INCOMING[i].nExpectedSize > nD2PacketsClientBufferSize) {
-          nD2PacketsClientBufferSize = NET_D2GS_CLIENT_INCOMING[i].nExpectedSize;
+        if (NET_D2GS_CLIENT_INCOMING[i].pfProcessUnit && NET_D2GS_CLIENT_INCOMING[i].nCmdSize > sgnMaxUnitPacketDataSize) {
+          sgnMaxUnitPacketDataSize = NET_D2GS_CLIENT_INCOMING[i].nCmdSize;
         }
       }
 
-      nD2PacketsClientBufferSize += 5;
+      sgnMaxUnitPacketDataSize += 5;
     }
 
     D2ServerCmdStrc* pServerCmd = UNIT::CUnit::GetServerCmd(pUnit);
@@ -3568,10 +3568,10 @@ static D2ServerCmdStrc * sCreateAndPreprareServerCmd(::UNIT * pUnit) {
     }
 
     nMaxPacketSize = pServerCmd->nBufferArraySize + 5;
-    char* pNewBuffers = (char*)D2_ALLOC_AT(nD2PacketsClientBufferSize * nMaxPacketSize, ".\\GAME\\SCmd.cpp", 0x126b);
-    memset(pNewBuffers, 0, nD2PacketsClientBufferSize * nMaxPacketSize);
+    char* pNewBuffers = (char*)D2_ALLOC_AT(sgnMaxUnitPacketDataSize * nMaxPacketSize, ".\\GAME\\SCmd.cpp", 0x126b);
+    memset(pNewBuffers, 0, sgnMaxUnitPacketDataSize * nMaxPacketSize);
     if (pServerCmd->aBuffers) {
-      memcpy(pNewBuffers, pServerCmd->aBuffers, pServerCmd->nBufferArraySize * nD2PacketsClientBufferSize);
+      memcpy(pNewBuffers, pServerCmd->aBuffers, pServerCmd->nBufferArraySize * sgnMaxUnitPacketDataSize);
       D2_FREE_AT(pServerCmd->aBuffers, ".\\GAME\\SCmd.cpp", 0x126f);
     }
 
@@ -3585,12 +3585,12 @@ static void __stdcall sD2GSPutIncomingBytesIntoServerCmdStructure(size_t nExpect
     if (!pServerCmd || pServerCmd->nUsedBuffersCount + 1 == pServerCmd->nBufferArraySize) {
       pServerCmd = sCreateAndPreprareServerCmd(pUnit);
     }
-    if ((int)nExpectedSize > nD2PacketsClientBufferSize) {
+    if ((int)nExpectedSize > sgnMaxUnitPacketDataSize) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x127f);
       exit(-1);
     }
 
-    memcpy(pServerCmd->aBuffers + pServerCmd->nUsedBuffersCount * nD2PacketsClientBufferSize, pBytes, nExpectedSize);
+    memcpy(pServerCmd->aBuffers + pServerCmd->nUsedBuffersCount * sgnMaxUnitPacketDataSize, pBytes, nExpectedSize);
     pServerCmd->nUsedBuffersCount++;
 }
 
@@ -3620,24 +3620,24 @@ void __fastcall D2GSPacketHandleTo0xAF(char * pBytes, uint32_t nSize) {
 
     while (nRemaining > 0) {
       const uint8_t bCmd = *pPacket;
-      int nPacketSize;
-      if (!D2Net::Game::Server::GetIncomingPacketSizeFromTableAndVariableSize(pPacket, nSize, &nPacketSize)) {
+      int packetSize;
+      if (!D2Net::Game::Server::GetIncomingPacketSizeFromTableAndVariableSize(pPacket, nSize, &packetSize)) {
         return;
       }
 
-      const uint16_t nLength = (uint16_t)nPacketSize;
+      const uint16_t nLength = (uint16_t)packetSize;
       if (bCmd >= NUM_SCMDS) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1449);
         exit(-1);
       }
 
       D2NET_CLIENT_D2GS_ServerToClient* pEntry = &NET_D2GS_CLIENT_INCOMING[bCmd];
-      if (pEntry->nExpectedSize != -1 && (uint16_t)nPacketSize != pEntry->nExpectedSize) {
+      if (pEntry->nCmdSize != -1 && (uint16_t)packetSize != pEntry->nCmdSize) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1450);
         exit(-1);
       }
 
-      if (pEntry->nExpectedSize == -1 || (uint16_t)nPacketSize == pEntry->nExpectedSize) {
+      if (pEntry->nCmdSize == -1 || (uint16_t)packetSize == pEntry->nCmdSize) {
         if (pEntry->pfProcessUnit) {
           int32_t nUnitId;
           UNIT_TYPE eUnitType;
@@ -3731,8 +3731,8 @@ void __fastcall ProcessIncomingPacketBuffer(::UNIT * pUnit) {
 
     for (nBufferIndex = 0; nBufferIndex < pServerCmd->nUsedBuffersCount; nBufferIndex++) {
       uint8_t bCmd;
-      pBytes = (uint8_t*)(pServerCmd->aBuffers + nD2PacketsClientBufferSize * nBufferIndex);
-      nPacketSize = D2Net::Game::Server::GetIncomingPacketSizeFromTableAndVariableSize((char*)pBytes, nD2PacketsClientBufferSize, (int*)nVariableSize);
+      pBytes = (uint8_t*)(pServerCmd->aBuffers + sgnMaxUnitPacketDataSize * nBufferIndex);
+      nPacketSize = D2Net::Game::Server::GetIncomingPacketSizeFromTableAndVariableSize((char*)pBytes, sgnMaxUnitPacketDataSize, (int*)nVariableSize);
       if (!nPacketSize) {
         return;
       }
@@ -3744,7 +3744,7 @@ void __fastcall ProcessIncomingPacketBuffer(::UNIT * pUnit) {
       }
 
       D2NET_CLIENT_D2GS_ServerToClient* pMsgStruct = &NET_D2GS_CLIENT_INCOMING[bCmd];
-      if (pMsgStruct->nExpectedSize != -1 && (uint32_t)nVariableSize[0] != pMsgStruct->nExpectedSize) {
+      if (pMsgStruct->nCmdSize != -1 && (uint32_t)nVariableSize[0] != pMsgStruct->nCmdSize) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1534);
         exit(-1);
       }
@@ -3757,7 +3757,7 @@ void __fastcall ProcessIncomingPacketBuffer(::UNIT * pUnit) {
     }
 
     if (pServerCmd->nUsedBuffersCount) {
-      memset(pServerCmd->aBuffers, 0, pServerCmd->nUsedBuffersCount * nD2PacketsClientBufferSize);
+      memset(pServerCmd->aBuffers, 0, pServerCmd->nUsedBuffersCount * sgnMaxUnitPacketDataSize);
     }
 
     pServerCmd->nUsedBuffersCount = 0;

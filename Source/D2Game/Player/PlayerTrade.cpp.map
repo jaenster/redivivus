@@ -42,7 +42,7 @@
         "UnitGetRoom",
         "DungeonTestRoomTown",
         "SetInteractInfo",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendTradeRequest",
         "RebuildBookScrollSkillQuantities"
       ],
@@ -503,7 +503,7 @@
         "EditItemDataItemFlag",
         "RollSocketCount",
         "__security_check_cookie",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "sCubeRemoveAllCubeItems",
         "InitUpdateEventAttachEventSound",
         "ItemToInventory",
@@ -753,7 +753,7 @@
       "namespace": "D2Game::PLAYER::PlayerTrade",
       "calledFunctions": [
         "SendRemoveItemDisplayPacket0x92",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendCmdByteInt"
       ],
       "usedTypes": [
@@ -834,7 +834,7 @@
       "calledFunctions": [
         "SendEventMsg",
         "SStrCopy",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendSystemMsg",
         "__security_check_cookie"
       ],
@@ -910,7 +910,7 @@
         "DrlgRoomGetLevelIdFromRoom",
         "IsTownLevelId",
         "SetInteractInfo",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendTradeRequest",
         "ClearInteractInfo"
       ],
@@ -952,7 +952,7 @@
       "namespace": "D2Game::PLAYER::PlayerTrade",
       "calledFunctions": [
         "TradeSendTradeCompleteToPlayers",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendTradeRequest"
       ],
       "usedTypes": [
@@ -1033,7 +1033,7 @@
       "namespace": "D2Game::PLAYER::PlayerTrade",
       "calledFunctions": [
         "sLoopsOverAllItemsAndPutInInventory",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "TestFileFlags",
         "GetFirstItem",
         "GetCarriedItem",
@@ -1258,7 +1258,7 @@
       "calledFunctions": [
         "TradeTransferItemToCursor",
         "GetInteractInfo",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendTradeRequest",
         "FindUnitFromTable",
         "sSetUidOther",
@@ -1360,7 +1360,7 @@
         "SendEventMsg",
         "HasQuestItem",
         "SetEvent",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendTradeRequest"
       ],
       "usedTypes": [
@@ -1474,7 +1474,7 @@
       "calledFunctions": [
         "RemoveTradeItemMabye",
         "GetPlayerData",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendCmdByteInt",
         "IterateAllUnits",
         "GetFirstItem",
@@ -1528,7 +1528,7 @@
         "RemoveTradeItemMabye",
         "PlrTradeFreeTradeCopyInventory",
         "RebuildBookScrollSkillQuantities",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendTradeRequest",
         "RemoveUnitTimersByType",
         "SetEvent"
@@ -1583,7 +1583,7 @@
         "RebuildBookScrollSkillQuantities",
         "RefreshInventory",
         "RemoveTradeItemMabye",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendTradeGold",
         "SendTradeRequest",
         "SetEvent"
@@ -1634,7 +1634,7 @@
         "StatsGetCurrentStat",
         "sPlrTradeResetTradeState",
         "GetInventoryGoldLimit",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendTradeRequest",
         "CanItemsBeTraded",
         "sHasMercItems",
@@ -1693,7 +1693,7 @@
         "ClickButton",
         "__security_check_cookie",
         "GetInteractInfo",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendTradeRequest",
         "sGoldHandleStashGoldTransaction",
         "sCubeHandleTransmuteButtonClick",
@@ -1765,7 +1765,7 @@
         "SetEvent",
         "RemoveTradeItemMabye",
         "PlrTradeFreeTradeCopyInventory",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendTradeRequest"
       ],
       "usedTypes": [
@@ -1824,7 +1824,7 @@
       "calledFunctions": [
         "PlrTradeAddItemToTrade",
         "GetInteractInfo",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendTradeRequest",
         "FindUnitFromTable",
         "DuplicateFromSerializedData",
@@ -1887,7 +1887,7 @@
         "HasPendingInventoryUpdates",
         "PlrTradeCancelTradeAndCleanup",
         "GetTickCount",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendTradeRequest"
       ],
       "usedTypes": [

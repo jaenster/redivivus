@@ -219,13 +219,13 @@ void __stdcall TextDrawCashDisplay() {
         sGfxData.pDC6 = ui::gpUpgradeMenuDC6;
       }
 
-      sGfxData.nFrameNumber = 0;
+      sGfxData.dwCel = 0;
       D2gfx::D2GFX::DrawImage(&sGfxData, 0x69, 0x10e, -1, DRAW_SOLID, nullptr);
       sGfxData.pDC6 = ui::GetBuySellBtnDC6();
       for (int i = 0; i < nCashDisplayItemCount; i++) {
         int nDrawY = gaNpcCashTabs[i].nDrawY;
         int nDrawX = gaNpcCashTabs[i].nDrawX;
-        sGfxData.nFrameNumber = gaNpcCashTabs[i].nBaseCelFrame + (gaNpcCashTabs[i].nHitTestState != 0);
+        sGfxData.dwCel = gaNpcCashTabs[i].nBaseCelFrame + (gaNpcCashTabs[i].nHitTestState != 0);
         D2gfx::D2GFX::DrawImage(&sGfxData, nDrawX, nDrawY, -1, DRAW_SOLID, nullptr);
       }
 

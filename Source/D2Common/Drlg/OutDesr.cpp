@@ -355,7 +355,7 @@ static void sAddAct124SecondaryBorderSubId213(DRLG_LEVEL * pLevel) {
 }
 
 // 1.14d mac: 001540e3
-void __fastcall AddExits(DRLG_LEVEL * pLevel) {
+void __fastcall sAddTheExitsAndStuff(DRLG_LEVEL * pLevel) {
     int32_t nLine;
     switch (pLevel->eLevelId) {
       case 0x29:
@@ -379,8 +379,8 @@ void __fastcall AddExits(DRLG_LEVEL * pLevel) {
         }
     }
 
-    BOOL bSpawnResult = Outdoors::SpawnOutdoorLevelPreset(pLevel, nLine, -1, 0, 0xf);
-    if (!bSpawnResult) {
+    BOOL fDone = Outdoors::SpawnOutdoorLevelPreset(pLevel, nLine, -1, 0, 0xf);
+    if (!fDone) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xaa);
       exit(-1);
     }
@@ -490,14 +490,14 @@ void __fastcall InitAct2OutdoorLevel(DRLG_LEVEL * pLevel) {
       case 0x29:
         PlaceAct2CanyonExitPresets(pLevel);
       sAddAct124SecondaryBorderSubId213(pLevel);
-      AddExits(pLevel);
+      sAddTheExitsAndStuff(pLevel);
       Outdoors::SpawnAct12Shrines(pLevel, 5);
       sPlaceFillsInRockyWaste(pLevel);
       return;
       case 0x2a:
         sPlaceCliffs(pLevel);
       sAddAct124SecondaryBorderSubId213(pLevel);
-      AddExits(pLevel);
+      sAddTheExitsAndStuff(pLevel);
       Outdoors::SpawnAct12Waypoint(pLevel);
       Outdoors::SpawnAct12Shrines(pLevel, 5);
       sPlaceFillsInDryHills(pLevel);
@@ -505,7 +505,7 @@ void __fastcall InitAct2OutdoorLevel(DRLG_LEVEL * pLevel) {
       case 0x2b:
         sPlaceCliffs(pLevel);
       sAddAct124SecondaryBorderSubId213(pLevel);
-      AddExits(pLevel);
+      sAddTheExitsAndStuff(pLevel);
       nPresetId0[0] = LVLPREST_ACT_2_DESERT_OASIS_2;
       nPresetId0[1] = 0x18d;
       sPlacePresetVariants(pLevel, nPresetId0, 2, 0);
@@ -516,14 +516,14 @@ void __fastcall InitAct2OutdoorLevel(DRLG_LEVEL * pLevel) {
       case 0x2c:
         sPlaceCliffs(pLevel);
       sAddAct124SecondaryBorderSubId213(pLevel);
-      AddExits(pLevel);
+      sAddTheExitsAndStuff(pLevel);
       sPlaceRuinsInLostCity(pLevel);
       Outdoors::SpawnAct12Waypoint(pLevel);
       Outdoors::SpawnAct12Shrines(pLevel, 5);
       sPlaceFillsInLostCity(pLevel);
       return;
       case 0x2d:
-        AddExits(pLevel);
+        sAddTheExitsAndStuff(pLevel);
       return;
       case 0x2e:
         sPlaceTombEntriesInCanyon(pLevel);

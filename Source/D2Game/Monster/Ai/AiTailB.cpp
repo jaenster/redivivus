@@ -377,7 +377,7 @@ int32_t __fastcall MonsterCastItemEffectSkill(::SGAMEDATA * pGame, ::UNIT * pUni
         break;
     }
 
-    if ((pSkillTxt->aFlagBytes[4] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) && !SKILLS::SkillsServer::SrvStartSkill(pGame, pUnit, eSkill, nSubSkill, 1)) {
+    if ((pSkillTxt->aFlagBytes[4] & (uint8_t)Fog::BitBuffer::gdwBitMasks[1]) && !SKILLS::SkillsServer::SrvStartSkill(pGame, pUnit, eSkill, nSubSkill, 1)) {
       goto restore_target;
     }
 

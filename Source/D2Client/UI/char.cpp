@@ -986,13 +986,13 @@ void __stdcall DrawStatWindowI() {
     memset(&sGfxData, 0, sizeof(sGfxData));
     sGfxData.pDC6 = Panel::InvChar;
     sGfxData.nDirection = 0;
-    sGfxData.nFrameNumber = 0;
+    sGfxData.dwCel = 0;
     D2gfx::D2GFX::DrawImage(&sGfxData, Inv::gnPanelOffsetX, Inv::gnPanelOffsetY - 0xe0 + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
-    sGfxData.nFrameNumber = 1;
+    sGfxData.dwCel = 1;
     D2gfx::D2GFX::DrawImage(&sGfxData, Inv::gnPanelOffsetX + 0x100, Inv::gnPanelOffsetY - 0xe0 + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
-    sGfxData.nFrameNumber = 2;
+    sGfxData.dwCel = 2;
     D2gfx::D2GFX::DrawImage(&sGfxData, Inv::gnPanelOffsetX, Inv::gnPanelOffsetY - 0x30 + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
-    sGfxData.nFrameNumber = 3;
+    sGfxData.dwCel = 3;
     D2gfx::D2GFX::DrawImage(&sGfxData, Inv::gnPanelOffsetX + 0x100, Inv::gnPanelOffsetY - 0x30 + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
 
     int nMouseX = Cursor::GetMouseX();
@@ -1003,7 +1003,7 @@ void __stdcall DrawStatWindowI() {
 
     if (D2Common::Stats::StatsEx::GetUnitStat(pPlayer, STATS_STATPTS, 0)) {
       sGfxData.pDC6 = Panel::skillpoints;
-      sGfxData.nFrameNumber = 0;
+      sGfxData.dwCel = 0;
       D2gfx::D2GFX::DrawImage(&sGfxData, Inv::gnPanelOffsetX + 3, Inv::gnPanelOffsetY - 0x74 + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
 
       uint16_t wszStatPoints[10];
@@ -1033,10 +1033,10 @@ void __stdcall DrawStatWindowI() {
         sGfxData.pDC6 = gpUIStatLevelUpButtonImages;
         int nX = gaStatScreenButtons[i].nX + Inv::gnPanelOffsetX;
         int nY = gaStatScreenButtons[i].nY + Inv::gnPanelOffsetY + Inv::ScreenSizeY - 0x1e0;
-        sGfxData.nFrameNumber = 0;
+        sGfxData.dwCel = 0;
         D2gfx::D2GFX::DrawImage(&sGfxData, nX + 5, nY + 5, -1, DRAW_SOLID, nullptr);
         sGfxData.pDC6 = gpUIStatLevelUpPanelImages;
-        sGfxData.nFrameNumber = gaStatScreenButtons[i].bHitTest != 0;
+        sGfxData.dwCel = gaStatScreenButtons[i].bHitTest != 0;
         D2gfx::D2GFX::DrawImage(&sGfxData, nX + 8, nY + 1, -1, DRAW_SOLID, nullptr);
       }
     }
@@ -1088,7 +1088,7 @@ void __stdcall DrawStatWindowI() {
     D2Win::Src::D2WinFont::SetAndReturnLastFont(1);
 
     sGfxData.pDC6 = GetBuySellBtnDC6();
-    sGfxData.nFrameNumber = (gbUIStatScreenMouseDown != 0) + 10;
+    sGfxData.dwCel = (gbUIStatScreenMouseDown != 0) + 10;
     D2gfx::D2GFX::DrawImage(&sGfxData, Inv::gnPanelOffsetX + 0x80, Inv::gnPanelOffsetY - 0x3c + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
 
     char szValue[128];

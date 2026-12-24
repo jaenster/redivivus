@@ -24,21 +24,21 @@ static uint32_t gdwBitBufferSeed[9] = {
 namespace Fog::BitBuffer {
 
 void __stdcall SetBitAtOffset(char * pBuffer, uint32_t nOffset) {
-    pBuffer[(int)nOffset >> 3] |= (uint8_t)gadwBitMasks[nOffset & 7];
+    pBuffer[(int)nOffset >> 3] |= (uint8_t)gdwBitMasks[nOffset & 7];
 }
 
 // 1.14d mac: 002ec6ff
 BOOL __stdcall CheckBitAtOffset(char * pBuffer, int32_t nOffset) {
-    return (uint32_t)(uint8_t)pBuffer[nOffset >> 3] & gadwBitMasks[nOffset & 7];
+    return (uint32_t)(uint8_t)pBuffer[nOffset >> 3] & gdwBitMasks[nOffset & 7];
 }
 
 // 1.14d mac: 002ec725
 void __stdcall UnsetBitAtOffset(char * pBuffer, int32_t nOffset) {
-    pBuffer[nOffset >> 3] &= (uint8_t)gadwInvBitMasks[nOffset & 7];
+    pBuffer[nOffset >> 3] &= (uint8_t)gdwInvBitMasks[nOffset & 7];
 }
 
 void __stdcall XorBitAtOffset(char * pBuffer, int32_t nOffset) {
-    pBuffer[nOffset >> 3] ^= (uint8_t)gadwBitMasks[nOffset & 7];
+    pBuffer[nOffset >> 3] ^= (uint8_t)gdwBitMasks[nOffset & 7];
 }
 
 void __stdcall AndBuffers(uint32_t * pBufferA, uint32_t * pBufferB, uint32_t * pDest, int32_t nBitCount) {
@@ -275,7 +275,7 @@ int32_t __stdcall ReadHuffmanValue(D2BitBufferStrc * pBitBuffer, int32_t * pHuff
     while (true) {
       int nTreeIndex;
       nBitsAtPos = pBitBuffer->nCurBit;
-      nBit = (gadwBitMasks[nBitsAtPos] & (uint32_t)*pBitBuffer->pBuffer) >> D2_SHIFT_COUNT(nBitsAtPos);
+      nBit = (gdwBitMasks[nBitsAtPos] & (uint32_t)*pBitBuffer->pBuffer) >> D2_SHIFT_COUNT(nBitsAtPos);
       pBitBuffer->nCurBit = nBitsAtPos + 1;
       if (nBitsAtPos + 1 == 8) {
         pBitBuffer->pBuffer++;

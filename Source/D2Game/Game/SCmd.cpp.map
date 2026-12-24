@@ -1937,7 +1937,7 @@
       "calledFunctions": [
         "SendSetSkillLevel",
         "GetOwnerUnit",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "GetSkillBonus",
         "sQueuePacketForClient"
       ],
@@ -2904,7 +2904,7 @@
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
         "SendRemoveItemFromContainer",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -4469,7 +4469,7 @@
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
         "SendUpdateRoster",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "StatsGetCurrentStat",
         "GetPartyId",
         "GetFlags",
@@ -4806,7 +4806,7 @@
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
         "SendPlayerFlagsArgument",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "sQueuePacketForClient"
       ],
       "usedTypes": [
@@ -4883,7 +4883,7 @@
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
         "SendPlayerFlags",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "sQueuePacketForClient"
       ],
       "usedTypes": [
@@ -4925,7 +4925,7 @@
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
         "SendPlayerPartyArgument",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "sQueuePacketForClient"
       ],
       "usedTypes": [
@@ -4995,7 +4995,7 @@
       "calledFunctions": [
         "SendPlayerParty",
         "GetPartyId",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "sQueuePacketForClient"
       ],
       "usedTypes": [
@@ -5027,7 +5027,7 @@
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
         "SendLinkDeadBodyArgument",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "sQueuePacketForClient"
       ],
       "usedTypes": [
@@ -5942,7 +5942,7 @@
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
         "SendItemPickedFromGround",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -5988,7 +5988,7 @@
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
         "SendItemDroppedToGround",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -6032,7 +6032,7 @@
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
         "SendItemOnGround",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -6076,7 +6076,7 @@
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
         "SendItemPutInContainer",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -6120,7 +6120,7 @@
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
         "SendItemAddQuantity",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -6164,7 +6164,7 @@
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
         "SendItemSwapInContainer",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -6208,7 +6208,7 @@
       "namespace": "D2Game::GAME::SCmd",
       "calledFunctions": [
         "SendItemPutInBelt",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",

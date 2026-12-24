@@ -865,7 +865,7 @@ void __fastcall DispatchPlayerModeNetMsg(::SGAMEDATA * pGameStrc, ::UNIT * pUnit
 // @sourcefile .\PLAYER\PlrMsg.cpp
 // 1.14d mac: 001fef6a
 void __fastcall SendAttributeUpdate(::UNIT * pUnit, int nStatId, uint32_t dwStatValue, ::UNIT * pOwnerUnit) {
-    SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pOwnerUnit, ".\\PLAYER\\PlrMsg.cpp", 0x153);
+    SCLIENT* pClient = UNIT::SUnit::UnitGetClientDebug(pOwnerUnit, ".\\PLAYER\\PlrMsg.cpp", 0x153);
     if (!pClient) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x154);
       exit(-1);
@@ -942,7 +942,7 @@ BOOL __fastcall SendLifeManaStaminaLocationUpdate(::UNIT * pUnit, ::UNIT * pUnit
       return 0;
     }
 
-    SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pUnit2, ".\\PLAYER\\PlrMsg.cpp", 0x1b0);
+    SCLIENT* pClient = UNIT::SUnit::UnitGetClientDebug(pUnit2, ".\\PLAYER\\PlrMsg.cpp", 0x1b0);
     if (!pClient) {
       return 0;
     }
@@ -1199,7 +1199,7 @@ eD2ServerIncomingStatus __fastcall InteractOrPick(::UNIT * pUnit, UNIT_TYPE eUni
         }
 
         D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(UnitGetClass(pMonster));
-        if (pMonStatsTxt && pMonStatsTxt->aFlagBytes[1] & Fog::BitBuffer::gadwBitMasks[1] && pMonStatsTxt->aFlagBytes[1] & Fog::BitBuffer::gadwBitMasks[0]) {
+        if (pMonStatsTxt && pMonStatsTxt->aFlagBytes[1] & Fog::BitBuffer::gdwBitMasks[1] && pMonStatsTxt->aFlagBytes[1] & Fog::BitBuffer::gdwBitMasks[0]) {
           D2Common::PATH::DynamicPath::ZeroPathPointsSize(pMonster->pPath.pDynamicPath);
           Ai::AiGeneral::SetAiArgument(pMonster, 1, 0x28);
           GAME::Event::RemoveUnitTimersByType(pGame, pMonster, UNITEVENTCALLBACK_AITHINK, 0);
@@ -1712,7 +1712,7 @@ static int32_t __stdcall sCheckIfInrangeAndReassign(::SGAMEDATA * pGame, uint32_
     if (nReturnStatus != SERVERSTATUS_OK) {
       SCLIENT* pClient;
       if ((int)(pGame->dwGameFrame - pPlayerData->nGameFrame) > 0x19) {
-        pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrMsg.cpp", 0x667);
+        pClient = UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrMsg.cpp", 0x667);
         if (pClient) {
           if (!pUnit) {
             pUnitId = -1;
@@ -1870,7 +1870,7 @@ void __fastcall SendInventoryFullMessage(::UNIT * pUnit) {
     sEventPacket.nColor = '\x01';
     sEventPacket.nMessageValue = 0;
     sEventPacket.nMessageType = '\x0e';
-    SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrMsg.cpp", 0x73c);
+    SCLIENT* pClient = UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrMsg.cpp", 0x73c);
     GAME::SCmd::SendSystemMsg(pClient, &sEventPacket);
 }
 
@@ -1892,7 +1892,7 @@ static eD2ServerIncomingStatus __stdcall sCastSkillOnLocation(::UNIT * pUnit, ::
       if (!pSkillsTxt) {
         return SERVERSTATUS_BAD_DATA;
       }
-      if (nCanUseSkill > 0 && (nCanUseSkill <= 2 || nCanUseSkill == 4) && pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[4]) {
+      if (nCanUseSkill > 0 && (nCanUseSkill <= 2 || nCanUseSkill == 4) && pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gdwBitMasks[4]) {
         pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, SKILL_ATTACK, -1);
         nCanUseSkill = D2Common::Skills::CanUseSkill(pUnit, pSkill);
       }
@@ -1937,7 +1937,7 @@ static int __stdcall sProcessSkillOnEntity(::SGAMEDATA * pGame, ::UNIT * pUnit, 
     if (!pSkillTxtEntry) {
       return 2;
     }
-    if (nSkillUsability > 0 && (nSkillUsability <= 2 || nSkillUsability == 4) && pSkillTxtEntry->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[4]) {
+    if (nSkillUsability > 0 && (nSkillUsability <= 2 || nSkillUsability == 4) && pSkillTxtEntry->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gdwBitMasks[4]) {
       pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, SKILL_ATTACK, -1);
       nSkillUsability = D2Common::Skills::CanUseSkill(pUnit, pSkill);
     }
@@ -1949,7 +1949,7 @@ static int __stdcall sProcessSkillOnEntity(::SGAMEDATA * pGame, ::UNIT * pUnit, 
     if (!nSkillModeIdx) {
       return 2;
     }
-    if (!(pSkillTxtEntry->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[3]) && !((int)eUnitType >= 0 && ((int)eUnitType <= 1 || eUnitType == UNIT_MISSILE))) {
+    if (!(pSkillTxtEntry->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gdwBitMasks[3]) && !((int)eUnitType >= 0 && ((int)eUnitType <= 1 || eUnitType == UNIT_MISSILE))) {
       return 2;
     }
 
@@ -2443,7 +2443,7 @@ eD2ServerIncomingStatus __fastcall ReceiveChatMessage(::SGAMEDATA * pGame, ::UNI
     pCursor += nMsgLen + 1;
     Storm::Source::SSTR::SStrCopy(sChatMsg.szTarget, pCursor, sizeof(sChatMsg.szTarget));
     Storm::Source::SSTR::SStrLen(pCursor);
-    SCLIENT* pSenderClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrMsg.cpp", 0x9e7);
+    SCLIENT* pSenderClient = UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrMsg.cpp", 0x9e7);
     char* szSenderName = GAME::Clients::GetCharName(pSenderClient);
     if (Storm::Source::SSTR::SStrLen(szSenderName) > 0) {
       Storm::Source::SSTR::SStrCopy(sPacket.szName, szSenderName, 0x7fffffff);
@@ -2500,7 +2500,7 @@ eD2ServerIncomingStatus __fastcall ReceiveChatMessage(::SGAMEDATA * pGame, ::UNI
         Storm::Source::SSTR::SStrCopy(sEventPacket.bPlayerName, sChatMsg.szTarget, 0x7fffffff);
         sEventPacket.nMessageType = '\r';
         sEventPacket.bPlayerName[15] = '\0';
-        GAME::SCmd::SendSystemMsg(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrMsg.cpp", 0xa2c), &sEventPacket);
+        GAME::SCmd::SendSystemMsg(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrMsg.cpp", 0xa2c), &sEventPacket);
       } else if (!g_bWhisperDelivered) {
         memset(&sEventPacket, 0, sizeof(sEventPacket));
         sEventPacket.nPacketId = 'Z';
@@ -2509,7 +2509,7 @@ eD2ServerIncomingStatus __fastcall ReceiveChatMessage(::SGAMEDATA * pGame, ::UNI
         Storm::Source::SSTR::SStrCopy(sEventPacket.bPlayerName, sChatMsg.szTarget, 0x7fffffff);
         sEventPacket.nMessageType = '\x04';
         sEventPacket.bPlayerName[15] = '\0';
-        GAME::SCmd::SendSystemMsg(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrMsg.cpp", 0xa38), &sEventPacket);
+        GAME::SCmd::SendSystemMsg(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrMsg.cpp", 0xa38), &sEventPacket);
       } else {
         sWhisperEchoPacket.nPacketId = '&';
         sWhisperEchoPacket.nMessageType = '\x06';
@@ -2520,7 +2520,7 @@ eD2ServerIncomingStatus __fastcall ReceiveChatMessage(::SGAMEDATA * pGame, ::UNI
         sWhisperEchoPacket.szName[0xf] = '\0';
         sWhisperEchoPacket.nLanguage = '\0';
         memcpy(sWhisperEchoPacket.bCustomText, sChatMsg.szMessage, sizeof(sWhisperEchoPacket.bCustomText));
-        GAME::SCmd::SendChatStart(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrMsg.cpp", 0xa46), &sWhisperEchoPacket);
+        GAME::SCmd::SendChatStart(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrMsg.cpp", 0xa46), &sWhisperEchoPacket);
       }
     }
 
@@ -3652,7 +3652,7 @@ eD2ServerIncomingStatus __fastcall ReceiveAllocSkillPoint(::SGAMEDATA * pGame, :
         bySkillSide = 0;
         bySkillArg = 1;
         eSkillId = SKILL_ATTACK;
-        GAME::SCmd::SendSetSkillLevel(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrMsg.cpp", 0x114f), pUnit, eSkillId, bySkillArg, bySkillSide);
+        GAME::SCmd::SendSetSkillLevel(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrMsg.cpp", 0x114f), pUnit, eSkillId, bySkillArg, bySkillSide);
       }
 
       return (eD2ServerIncomingStatus)nCheckResult;
@@ -3667,7 +3667,7 @@ eD2ServerIncomingStatus __fastcall ReceiveAllocSkillPoint(::SGAMEDATA * pGame, :
         bySkillSide = 0;
         bySkillArg = 1;
         eSkillId = SKILL_ATTACK;
-        GAME::SCmd::SendSetSkillLevel(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrMsg.cpp", 0x1159), pUnit, eSkillId, bySkillArg, bySkillSide);
+        GAME::SCmd::SendSetSkillLevel(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrMsg.cpp", 0x1159), pUnit, eSkillId, bySkillArg, bySkillSide);
         return SERVERSTATUS_BAD_DATA;
       }
     }
@@ -3838,7 +3838,7 @@ eD2ServerIncomingStatus __fastcall ReceiveResurrect(::SGAMEDATA * pGame, ::UNIT 
       return SERVERSTATUS_OK;
     }
 
-    SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrMsg.cpp", 0x11e3);
+    SCLIENT* pClient = UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrMsg.cpp", 0x11e3);
     uint32_t nStatVal = GAME::Clients::ClientTestFlag(pClient, SAVE_FLAG_HARDCORE);
     if (nStatVal) {
       GAME::Server::DisconnectClient(pGame, pClient, '\x03');
@@ -4280,7 +4280,7 @@ eD2ServerIncomingStatus __fastcall ReceiveCommandNPC(::SGAMEDATA * pGame, ::UNIT
     }
 
     D2MonStatsTxt* pMonStat = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(UnitGetClass(pMonster));
-    /* is NPC and interactable */ if (pMonStat && Fog::BitBuffer::gadwBitMasks[1] & pMonStat->aFlagBytes[1] && Fog::BitBuffer::gadwBitMasks[0] & pMonStat->aFlagBytes[1]) {
+    /* is NPC and interactable */ if (pMonStat && Fog::BitBuffer::gdwBitMasks[1] & pMonStat->aFlagBytes[1] && Fog::BitBuffer::gdwBitMasks[0] & pMonStat->aFlagBytes[1]) {
       if (pMonster->pPath.pDynamicPath) {
         D2Common::PATH::DynamicPath::ZeroPathPointsSize(pMonster->pPath.pDynamicPath);
       }
@@ -4420,7 +4420,7 @@ eD2ServerIncomingStatus __fastcall ReceiveSyncPosition(::SGAMEDATA * pGame, ::UN
 
     uint32_t nX = (uint32_t)*(uint16_t*)(pPacket + 1);
     uint32_t nY = (uint32_t)*(uint16_t*)(pPacket + 3);
-    SCLIENT* pClient = UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrMsg.cpp", 0x1616);
+    SCLIENT* pClient = UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrMsg.cpp", 0x1616);
     if (!pClient) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1617);
       exit(-1);
@@ -4827,7 +4827,7 @@ eD2ServerIncomingStatus __fastcall ReceiveItemToBeltAuto(::SGAMEDATA * pGame, ::
       D2Common::INVENTORY::Inventory::CheckDebug(".\\PLAYER\\PlrMsg.cpp", 0x1830, pInventory, D2Common::Units::UnitGetGameX(pItem), D2Common::Units::UnitGetGameY(pItem), nInventoryRecordId, 0, nPage);
       D2Common::ITEMS::Items::SetItemDataPreviousPage(pItem, nPage);
       D2Common::ITEMS::Items::SetItemDataPage(pItem, INV_NO_PAGE);
-      GAME::SCmd::SendRemoveItemFromContainer(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrMsg.cpp", 0x1834), pUnit, pItem, 0);
+      GAME::SCmd::SendRemoveItemFromContainer(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrMsg.cpp", 0x1834), pUnit, pItem, 0);
       D2Common::Units::ChangeAnimMode(pItem, ITEM_MODE_HAND);
       pItem->eUnitFlags &= ~UNITFLAG_TARGETABLE;
       char nWidth;
@@ -4837,7 +4837,7 @@ eD2ServerIncomingStatus __fastcall ReceiveItemToBeltAuto(::SGAMEDATA * pGame, ::
         D2Common::ITEMS::Items::SetItemDataPage(pItem, INV_NO_PAGE);
         if (D2Common::INVENTORY::Inventory::INVENTORYAddItem(pInventory, pItem, 2)) {
           D2Common::Units::ChangeAnimMode(pItem, ITEM_MODE_INVBELT);
-          GAME::SCmd::SendItemPutInBelt(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrMsg.cpp", 0x1842), pUnit, pItem, 0);
+          GAME::SCmd::SendItemPutInBelt(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrMsg.cpp", 0x1842), pUnit, pItem, 0);
         }
       }
 
@@ -4944,7 +4944,7 @@ void __fastcall BroadcastPlayerSlain(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT
 
     packet0x5a.nArgTypes = eUnitType;
     packet0x5a.szName2[0] = '\0';
-    char* szCharName = GAME::Clients::GetCharName(UNIT::SUnit::UnitGetClient(pDead, ".\\PLAYER\\PlrMsg.cpp", 0x19c9));
+    char* szCharName = GAME::Clients::GetCharName(UNIT::SUnit::UnitGetClientDebug(pDead, ".\\PLAYER\\PlrMsg.cpp", 0x19c9));
     if (Storm::Source::SSTR::SStrLen(szCharName)) {
       Storm::Source::SSTR::SStrCopy(packet0x5a.bPlayerName, szCharName, sizeof(packet0x5a.bPlayerName));
     } else {
@@ -4958,7 +4958,7 @@ void __fastcall BroadcastPlayerSlain(::SGAMEDATA * pGame, ::UNIT * pUnit, ::UNIT
 
     switch (eUnitType) {
       case UNIT_PLAYER:
-        Storm::Source::SSTR::SStrCopy(szKillerName, GAME::Clients::GetCharName(UNIT::SUnit::UnitGetClient(pUnit, ".\\PLAYER\\PlrMsg.cpp", 0x19db)), sizeof(szKillerName));
+        Storm::Source::SSTR::SStrCopy(szKillerName, GAME::Clients::GetCharName(UNIT::SUnit::UnitGetClientDebug(pUnit, ".\\PLAYER\\PlrMsg.cpp", 0x19db)), sizeof(szKillerName));
         if (Storm::Source::SSTR::SStrLen(szKillerName)) {
           Storm::Source::SSTR::SStrCopy(packet0x5a.szName2, szKillerName, sizeof(packet0x5a.szName2));
         }

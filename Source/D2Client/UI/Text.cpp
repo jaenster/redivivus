@@ -2231,7 +2231,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2TextStateStrc {
     /* 0x0C */ uint32_t bTextScrollBoxAnimating;
     /* 0x10 */ uint32_t bTextScrollBoxActive;
     /* 0x14 */ uint32_t bTextStaticPopupActive;
-    /* 0x18 */ uint32_t pTextStaticPopupBox;
+    /* 0x18 */ uint32_t bDisplayingStaticInfo;
     /* 0x1C */ uint8_t pad_0x1C[4];
     /* 0x20 */ int aTextStaticPopupRect[2];
     /* 0x28 */ uint8_t pad_0x28[8];
@@ -5896,16 +5896,16 @@ void __stdcall DrawScrollBackground() {
     memset(&sGfxData, 0, sizeof(sGfxData));
     sGfxData.pDC6 = pScrollBgImage;
     sGfxData.nDirection = 0;
-    sGfxData.nFrameNumber = 0;
+    sGfxData.dwCel = 0;
     D2gfx::D2GFX::DrawImage(&sGfxData, Inv::gnPanelOffsetX, Inv::gnPanelOffsetY - 0x6d + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
-    sGfxData.nFrameNumber = 1;
+    sGfxData.dwCel = 1;
     D2gfx::D2GFX::DrawImage(&sGfxData, Inv::gnPanelOffsetX + 0x100, Inv::gnPanelOffsetY - 0x6d + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
-    sGfxData.nFrameNumber = 2;
+    sGfxData.dwCel = 2;
     D2gfx::D2GFX::DrawImage(&sGfxData, Inv::gnPanelOffsetX, Inv::gnPanelOffsetY - 0x31 + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
-    sGfxData.nFrameNumber = 3;
+    sGfxData.dwCel = 3;
     D2gfx::D2GFX::DrawImage(&sGfxData, Inv::gnPanelOffsetX + 0x100, Inv::gnPanelOffsetY - 0x31 + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
     sGfxData.pDC6 = ui::GetBuySellBtnDC6();
-    sGfxData.nFrameNumber = 10;
+    sGfxData.dwCel = 10;
     D2gfx::D2GFX::DrawImage(&sGfxData, Inv::gnPanelOffsetX + 0x115, Inv::gnPanelOffsetY - 0x3d + Inv::ScreenSizeY, -1, DRAW_SOLID, nullptr);
 }
 
@@ -5967,7 +5967,7 @@ void __stdcall DrawQuestScrollAnimation(int32_t bDraw) {
     for (int32_t nFrameIdx = 0; nFrameIdx < (int32_t)_countof(gaQuestScrollFrameDelay); ++nFrameIdx) {
       if (sgTextState.nQuestScrollAnimMaxFrame > gaQuestScrollFrameDelay[nFrameIdx]) {
         int32_t nElapsed = sgTextState.nQuestScrollAnimMaxFrame - gaQuestScrollFrameDelay[nFrameIdx];
-        sGfxData.nFrameNumber = nFrameIdx;
+        sGfxData.dwCel = nFrameIdx;
         DRAWMODE eDrawMode = DRAW_SOLID;
         if (nElapsed == 1) {
           Sound::SoundPlaySound(ESOUND_AKARA_ACT1_Q4_EARLY_SCROLL, nullptr, 0, 0, 0);
@@ -5991,7 +5991,7 @@ void __stdcall DrawQuestScrollAnimation(int32_t bDraw) {
           D2GfxDataStrc sOverlay;
           memset(&sOverlay, 0, sizeof(sOverlay));
           sOverlay.pDC6 = gpQuestScrollImageTop;
-          sOverlay.nFrameNumber = nElapsed >= 21 ? 0 : nElapsed;
+          sOverlay.dwCel = nElapsed >= 21 ? 0 : nElapsed;
           D2gfx::D2GFX::DrawImage(&sOverlay, gaTextAnimBounds[nLineValue * 2] + Inv::gnPanelOffsetX, gaTextAnimBounds[nLineValue * 2 + 1] - Inv::gnPanelOffsetY, -1, DRAW_LIGHTTRANSPARENT, nullptr);
         }
       }
@@ -6455,7 +6455,7 @@ int __stdcall HandleEscapeKey() {
 
       nResult = 1;
     } else if (sgTextState.bTextStaticPopupActive == 1) {
-      if (sgTextState.pTextStaticPopupBox == 1) {
+      if (sgTextState.bDisplayingStaticInfo == 1) {
         sgTextState.pTextDismissCallback = 0;
         return 0;
       }
@@ -6468,7 +6468,7 @@ int __stdcall HandleEscapeKey() {
       D2_FREE_AT(sgPopup.pParsedText, ".\\UI\\text.cpp", 0x949);
       sgPopup.pParsedText = 0;
       sgTextState.bTextStaticPopupActive = 0;
-      sgTextState.pTextStaticPopupBox = 0;
+      sgTextState.bDisplayingStaticInfo = 0;
       sgTextState.pTextDismissCallback = 0;
       return 1;
     }
@@ -6681,7 +6681,7 @@ void __fastcall DrawMessageLogAndOverhead(TVIEWDATA * pGameView) {
     }
     if (sgTextState.bTextStaticPopupActive) {
       BOOL bPopupAlive = 1;
-      if (sgTextState.pTextStaticPopupBox) {
+      if (sgTextState.bDisplayingStaticInfo) {
         if (sgPopup.dwExpireTime < GetTickCount()) {
           bPopupAlive = 0;
         } else {
@@ -6889,7 +6889,7 @@ void __fastcall ShowStaticTextPopup(uint16_t wStringId) {
     nSavedFont = D2Lang::Unicode::UNISYS::strlen(wszString);
     nSavedFont = (nSavedFont + 0x19) * 200;
     sgPopup.dwExpireTime = GetTickCount() + nSavedFont;
-    sgTextState.pTextStaticPopupBox = 1;
+    sgTextState.bDisplayingStaticInfo = 1;
     sgTextState.bTextStaticPopupActive = 1;
     sgTextState.aTextStaticPopupRect[1] = 100 - (uint32_t)(sgPopup.pParsedText->nHeight >> 2);
     sgTextState.aTextStaticPopupRect[0] = 0x140 - (uint32_t)(sgPopup.pParsedText->nWidth >> 1);

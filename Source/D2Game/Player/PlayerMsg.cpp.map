@@ -415,7 +415,7 @@
       "namespace": "D2Game::PLAYER::PlayerMsg",
       "calledFunctions": [
         "SendAttributeUpdate",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -528,7 +528,7 @@
       "namespace": "D2Game::PLAYER::PlayerMsg",
       "calledFunctions": [
         "SendLifeManaStaminaLocationUpdate",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "GetPlayerBasicsData",
         "StatsGetCurrentStat",
         "StatsGetCurrentMaxHP",
@@ -1564,7 +1564,7 @@
         "sCheckIfCoordsAreInRange",
         "sCheckIfInrangeAndReassign",
         "GetPlayerData",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "UnitGetGameY",
         "UnitGetGameX",
         "SendWarpXY"
@@ -1887,7 +1887,7 @@
       "namespace": "D2Game::PLAYER::PlayerMsg",
       "calledFunctions": [
         "SendInventoryFullMessage",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendSystemMsg",
         "__security_check_cookie"
       ],
@@ -2869,7 +2869,7 @@
         "SStrCopy",
         "SStrLen",
         "__security_check_cookie",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "GetCharName",
         "StatsGetCurrentStat",
         "SStrChr",
@@ -4718,7 +4718,7 @@
       "calledFunctions": [
         "ReceiveAllocSkillPoint",
         "sCheckIfCanBeSkilled",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendSetSkillLevel",
         "GetSkillByIdAndOwner",
         "SkillsGetLevel",
@@ -4996,7 +4996,7 @@
       "namespace": "D2Game::PLAYER::PlayerMsg",
       "calledFunctions": [
         "ReceiveResurrect",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "TestFileFlags",
         "DisconnectClient",
         "GetResurrectLevelOverride",
@@ -6160,7 +6160,7 @@
       "namespace": "D2Game::PLAYER::PlayerMsg",
       "calledFunctions": [
         "ReceiveSyncPosition",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "GetCurrentSkill",
         "CheckForModeZeroDeath",
         "GetDistanceToXY",
@@ -6500,7 +6500,7 @@
         "CheckDebug",
         "SetItemDataPreviousPage",
         "SetItemDataPage",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendRemoveItemFromContainer",
         "ChangeAnimMode",
         "GetItemsTxtWidthAndHeight",
@@ -6641,7 +6641,7 @@
       "calledFunctions": [
         "BroadcastPlayerSlain",
         "GetOwnerUnit",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "GetCharName",
         "SStrLen",
         "SStrCopy",

@@ -25,7 +25,7 @@ namespace {
 namespace Units = D2Common::Units;
 
 // An object spawned at an offset from the world point, kept inside the world room (a point outside
-// it halts in sDrlgRoomCheckUnitPosition).
+// it halts in sTestUnitInRoom).
 UNIT * WorldObject(int nClass, int nDx, int nDy) {
     d2game_units::World * pWorld = d2game_units::GetWorld();
     D2DrlgRoomCoordsStrc tCoords;

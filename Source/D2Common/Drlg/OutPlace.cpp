@@ -2361,7 +2361,7 @@ static BOOL __stdcall Unknown1(void * pFirst, void * pSecond) {
 
 // Server-side DRLG out-of-placement generator for the Spider Forest level (LEVEL_SpiderForest). Places three procedurally-connected sub-levels (ids 0x4c..0x4e) inside the forest using the drlg RNG seed: picks non-overlapping room placements (FreeRoomEx), allocates four scratch tile maps from the level memory pool, carves a maze of connecting paths/exits between sub-levels (flood/adjacency passes building per-cell connection-flag bitmasks 0x10/0x20/0x40/0x80), maps cell flags to tile codes via the gdwOutPlaceMap* lookup tables, writes the resulting grids back into each sub-level, sorts the three sub-levels, then GetLevelAndAllocs each and stores coords/size/automap. Frees the scratch maps and returns the last allocated sub-level. Halts via Fog ErrorManager on overflow/invalid tile. pLevel passed in EAX (custom convention); mutates pDrlg->nSeed throughout.
 static DRLG_LEVEL * sFixDrlgLevelForSpiderForest(DRLG_LEVEL * pLevel) {
-    D2DrlgSubLevelPlaceStrc aSubLevels[3];
+    D2DrlgSubLevelPlaceStrc pJungle[3];
     D2DrlgSubLevelPlaceStrc sSwap;
     DRLG_LEVEL* pSubLevel;
     int nBest;
@@ -2383,16 +2383,16 @@ static DRLG_LEVEL * sFixDrlgLevelForSpiderForest(DRLG_LEVEL * pLevel) {
     int nMaxX = pLevel->sCoordinatesAndSize.WorldPosition.x + nSizeX;
     int nMinY = pLevel->sCoordinatesAndSize.WorldPosition.y - nSizeY;
 
-    memset(aSubLevels, 0, sizeof(aSubLevels));
-    sCalcSubLevelPlacement(nSizeY, nSizeX, &aSubLevels[0], &pLevel->sCoordinatesAndSize, 0);
+    memset(pJungle, 0, sizeof(pJungle));
+    sCalcSubLevelPlacement(nSizeY, nSizeX, &pJungle[0], &pLevel->sCoordinatesAndSize, 0);
 
-    D2DrlgSubLevelPlaceStrc* pNew = &aSubLevels[1];
+    D2DrlgSubLevelPlaceStrc* pNew = &pJungle[1];
     while (nPlaced < 3) {
         int nBaseOn = D2_SeedRollLimited(&pDrlg->nSeed, nPlaced);
-        sCalcSubLevelPlacement(nSizeY, nSizeX, pNew, &aSubLevels[nBaseOn].sCoords, D2_SeedRoll(&pDrlg->nSeed) % 5);
+        sCalcSubLevelPlacement(nSizeY, nSizeX, pNew, &pJungle[nBaseOn].sCoords, D2_SeedRoll(&pDrlg->nSeed) % 5);
 
         for (i = 0; i < nPlaced; i++) {
-            if (!DrlgRoom::CoordsWithinDistance(&aSubLevels[i].sCoords, &pNew->sCoords, 0)) {
+            if (!DrlgRoom::CoordsWithinDistance(&pJungle[i].sCoords, &pNew->sCoords, 0)) {
                 break;
             }
         }
@@ -2400,10 +2400,10 @@ static DRLG_LEVEL * sFixDrlgLevelForSpiderForest(DRLG_LEVEL * pLevel) {
             continue;
         }
 
-        aSubLevels[nBaseOn].apLinks[aSubLevels[nBaseOn].nBranch] = pNew;
-        pNew->pParent = &aSubLevels[nBaseOn];
-        aSubLevels[nBaseOn].nBranch++;
-        if (aSubLevels[nBaseOn].nBranch > JUNGLE_MAX_ATTACH) {
+        pJungle[nBaseOn].apLinks[pJungle[nBaseOn].nBranch] = pNew;
+        pNew->pParent = &pJungle[nBaseOn];
+        pJungle[nBaseOn].nBranch++;
+        if (pJungle[nBaseOn].nBranch > JUNGLE_MAX_ATTACH) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x63e);
             exit(-1);
         }
@@ -2446,18 +2446,18 @@ retry:
     memset(pExitMap, 0, nSize);
     memset(pFlagMap, 0, nSize);
 
-    for (i = 0; i < (int)_countof(aSubLevels); i++) {
-        int nGridX = (aSubLevels[i].sCoords.WorldPosition.x - nMinX) / 32 + 1;
-        int nGridY = (aSubLevels[i].sCoords.WorldPosition.y - nMinY) / 32 + 1;
-        aSubLevels[i].nGridX = nGridX;
-        aSubLevels[i].nGridY = nGridY;
-        aSubLevels[i].pCellMap = (int32_t*)D2_ALLOC_POOL_AT(pMemPool, nCellsY * nCellsX * sizeof(int32_t), ".\\DRLG\\OutPlace.cpp", 0x66f);
+    for (i = 0; i < (int)_countof(pJungle); i++) {
+        int nGridX = (pJungle[i].sCoords.WorldPosition.x - nMinX) / 32 + 1;
+        int nGridY = (pJungle[i].sCoords.WorldPosition.y - nMinY) / 32 + 1;
+        pJungle[i].nGridX = nGridX;
+        pJungle[i].nGridY = nGridY;
+        pJungle[i].pCellMap = (int32_t*)D2_ALLOC_POOL_AT(pMemPool, nCellsY * nCellsX * sizeof(int32_t), ".\\DRLG\\OutPlace.cpp", 0x66f);
 
         int bRight;
         if (i == 0) {
             bRight = D2_SeedRoll(&pDrlg->nSeed) & 1;
         } else {
-            bRight = aSubLevels[i].nDirection % 2 == 1;
+            bRight = pJungle[i].nDirection % 2 == 1;
         }
 
         int nExits;
@@ -2478,8 +2478,8 @@ retry:
                 pExitMap[(bRight ? -1 : 1) + nGridW * y + x] = 2;
             }
 
-            for (j = 0; j < aSubLevels[i].nBranch; j++) {
-                switch (aSubLevels[i].apLinks[j]->nDirection) {
+            for (j = 0; j < pJungle[i].nBranch; j++) {
+                switch (pJungle[i].apLinks[j]->nDirection) {
                 case 0:
                     pExitMap[nGridY * nGridW + nGridX] = 1;
                     break;
@@ -2743,46 +2743,46 @@ retry:
 
     for (y = 0; y < nGridH; y++) {
         for (x = 0; x < nGridW; x++) {
-            int nTile = pFlagMap[y * nGridW + x] % 16;
-            if (nTile) {
+            int nPDef = pFlagMap[y * nGridW + x] % 16;
+            if (nPDef) {
                 if (pFlagMap[y * nGridW + x] >= 0x10) {
                     if (pFlagMap[y * nGridW + x] & 0x10) {
-                        nTile = gaWildernessLevelSeedOffsets[nTile * 4 + 0x66];
+                        nPDef = gaWildernessLevelSeedOffsets[nPDef * 4 + 0x66];
                     }
                     if (pFlagMap[y * nGridW + x] & 0x20) {
-                        nTile = gaWildernessLevelSeedOffsets[nTile * 4 + 0x67];
+                        nPDef = gaWildernessLevelSeedOffsets[nPDef * 4 + 0x67];
                     }
                     if (pFlagMap[y * nGridW + x] & 0x40) {
-                        nTile = gaWildernessLevelSeedOffsets[nTile * 4 + 0x68];
+                        nPDef = gaWildernessLevelSeedOffsets[nPDef * 4 + 0x68];
                     }
                     if (pFlagMap[y * nGridW + x] & 0x80) {
-                        nTile = gaWildernessLevelSeedOffsets[nTile * 4 + 0x69];
+                        nPDef = gaWildernessLevelSeedOffsets[nPDef * 4 + 0x69];
                     }
-                    if (nTile == PRESET_DEF_NONE) {
+                    if (nPDef == PRESET_DEF_NONE) {
                         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x78c);
                         exit(-1);
                     }
                 } else {
-                    nTile = pFlagMap[y * nGridW + x] % 16 + 0x211;
+                    nPDef = pFlagMap[y * nGridW + x] % 16 + 0x211;
                 }
             } else if (pFlagMap[y * nGridW + x] >= 0x10) {
-                nTile = gaWildernessLevelSeedOffsets[(pFlagMap[y * nGridW + x] >> 4) + 0x59];
-                if (nTile == PRESET_DEF_NONE) {
+                nPDef = gaWildernessLevelSeedOffsets[(pFlagMap[y * nGridW + x] >> 4) + 0x59];
+                if (nPDef == PRESET_DEF_NONE) {
                     Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x799);
                     exit(-1);
                 }
             }
-            pFlagMap[y * nGridW + x] = nTile;
+            pFlagMap[y * nGridW + x] = nPDef;
         }
     }
 
-    for (int nSub = 0; nSub < (int)_countof(aSubLevels); nSub++) {
+    for (int nSub = 0; nSub < (int)_countof(pJungle); nSub++) {
         int nCell = 0;
         for (y = 0; y < nCellsY; y++) {
             for (x = 0; x < nCellsX; x++) {
-                aSubLevels[nSub].pCellMap[nCell] = pFlagMap[(aSubLevels[nSub].nGridY + y) * nGridW + x + aSubLevels[nSub].nGridX];
-                if (aSubLevels[nSub].pCellMap[nCell] > 0x23e) {
-                    aSubLevels[nSub].nSpecialPresetCellCount++;
+                pJungle[nSub].pCellMap[nCell] = pFlagMap[(pJungle[nSub].nGridY + y) * nGridW + x + pJungle[nSub].nGridX];
+                if (pJungle[nSub].pCellMap[nCell] > 0x23e) {
+                    pJungle[nSub].nSpecialPresetCellCount++;
                 }
                 nCell++;
             }
@@ -2793,25 +2793,25 @@ retry:
     do {
         bSwapped = 0;
         for (i = 0; i < 2; i++) {
-            if (aSubLevels[i + 1].sCoords.WorldPosition.y > aSubLevels[i].sCoords.WorldPosition.y) {
+            if (pJungle[i + 1].sCoords.WorldPosition.y > pJungle[i].sCoords.WorldPosition.y) {
                 // codegen-chosen: the swap through memcpy keeps VC8 from unrolling the pass loop, as in the original; the outer copies go through the record's address and the middle one through the array
-                D2DrlgSubLevelPlaceStrc* pRecord = &aSubLevels[i];
+                D2DrlgSubLevelPlaceStrc* pRecord = &pJungle[i];
                 memcpy(&sSwap, pRecord + 1, sizeof(sSwap));
-                memcpy(&aSubLevels[i + 1], &aSubLevels[i], sizeof(sSwap));
+                memcpy(&pJungle[i + 1], &pJungle[i], sizeof(sSwap));
                 memcpy(pRecord, &sSwap, sizeof(sSwap));
                 bSwapped = 1;
             }
         }
     } while (bSwapped);
 
-    for (int nSub = 0; nSub < (int)_countof(aSubLevels); nSub++) {
+    for (int nSub = 0; nSub < (int)_countof(pJungle); nSub++) {
         pSubLevel = GetLevelAndAlloc(pDrlg, nSub + 0x4c);
-        pSubLevel->pnJungleDefs = aSubLevels[nSub].pCellMap;
-        pSubLevel->nSpecialPresetCellCount = aSubLevels[nSub].nSpecialPresetCellCount;
-        pSubLevel->sCoordinatesAndSize.WorldPosition.x = aSubLevels[nSub].sCoords.WorldPosition.x;
-        pSubLevel->sCoordinatesAndSize.WorldPosition.y = aSubLevels[nSub].sCoords.WorldPosition.y;
-        pSubLevel->sCoordinatesAndSize.nSizeTileX = aSubLevels[nSub].sCoords.nSizeTileX;
-        pSubLevel->sCoordinatesAndSize.nSizeTileY = aSubLevels[nSub].sCoords.nSizeTileY;
+        pSubLevel->pnJungleDefs = pJungle[nSub].pCellMap;
+        pSubLevel->nSpecialPresetCellCount = pJungle[nSub].nSpecialPresetCellCount;
+        pSubLevel->sCoordinatesAndSize.WorldPosition.x = pJungle[nSub].sCoords.WorldPosition.x;
+        pSubLevel->sCoordinatesAndSize.WorldPosition.y = pJungle[nSub].sCoords.WorldPosition.y;
+        pSubLevel->sCoordinatesAndSize.nSizeTileX = pJungle[nSub].sCoords.nSizeTileX;
+        pSubLevel->sCoordinatesAndSize.nSizeTileY = pJungle[nSub].sCoords.nSizeTileY;
     }
 
     D2_FREE_POOL_AT(pMemPool, pRegionMap, ".\\DRLG\\OutPlace.cpp", 0x7d2);

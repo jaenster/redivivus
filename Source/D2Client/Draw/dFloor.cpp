@@ -428,13 +428,13 @@ void __thiscall DrawFloorByViewAndFloor(D2DrawFloorStrc * pDrawFloor, TVIEWDATA 
     }
 
     D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pRoom, &ppRooms, &nRoomCount);
-    D2LevelsTxt* pLevelTxt = D2Common::DATATBLS::LvlTbls::LevelsGetLine(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom));
-    if (!pLevelTxt) {
+    D2LevelsTxt* pLvlData = D2Common::DATATBLS::LvlTbls::LevelsGetLine(D2Common::DUNGEON::Dungeon::DrlgRoomGetLevelIdFromRoom(pRoom));
+    if (!pLvlData) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x130);
       exit(-1);
     }
 
-    BOOL bNoFilter = !pLevelTxt->FloorFilter;
+    BOOL bNoFilter = !pLvlData->FloorFilter;
     for (int nRoomIdx = 0; nRoomIdx < nRoomCount; nRoomIdx++) {
       D2DrlgRoomCoordsStrc sRoomCoords;
       D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(ppRooms[nRoomIdx], &sRoomCoords);

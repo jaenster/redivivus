@@ -56,7 +56,7 @@ BOOL __fastcall DrawEx(::D2WinTimer * pTimerData) {
     }
 
     uint32_t dwState = pTimerData->sControl.dwState;
-    if (Fog::BitBuffer::gadwBitMasks[2] & dwState && Fog::BitBuffer::gadwBitMasks[0] & dwState) {
+    if (Fog::BitBuffer::gdwBitMasks[2] & dwState && Fog::BitBuffer::gdwBitMasks[0] & dwState) {
       dwTickCount = GetTickCount();
       if (dwTickCount / 1000 - (uint32_t)pTimerData->nCreationTickCount / 1000 > (uint32_t)pTimerData->nTimeoutInSeconds) {
         sMsg.pControl = &pTimerData->sControl;
@@ -84,7 +84,7 @@ int __fastcall UpdateRepeating(::D2WinTimer * pTimerData) {
     }
 
     uint32_t dwState = pTimerData->sControl.dwState;
-    if (Fog::BitBuffer::gadwBitMasks[2] & dwState && Fog::BitBuffer::gadwBitMasks[0] & dwState) {
+    if (Fog::BitBuffer::gdwBitMasks[2] & dwState && Fog::BitBuffer::gdwBitMasks[0] & dwState) {
       OnPress pfnOnPress;
       dwTickCount = GetTickCount();
       if (dwTickCount >= gnTimerNextFireTick) {
@@ -130,8 +130,8 @@ BOOL __stdcall Key(D2ControlMsg * pTimer) {
     ::D2WinTimer* pTimer = D2_NEW_AT(::D2WinTimer, ".\\Src\\D2WinTimer.cpp", 0x1c);
     memset(pTimer, 0, sizeof(*pTimer));
     pTimer->sControl.eType = D2WIN_TIMER;
-    pTimer->sControl.dwState |= Fog::BitBuffer::gadwBitMasks[0];
-    pTimer->sControl.dwState |= Fog::BitBuffer::gadwBitMasks[2];
+    pTimer->sControl.dwState |= Fog::BitBuffer::gdwBitMasks[0];
+    pTimer->sControl.dwState |= Fog::BitBuffer::gdwBitMasks[2];
     pTimer->nTimeoutInSeconds = nTimeoutInSeconds;
     dwCreationTick = GetTickCount();
     pTimer->nCreationTickCount = dwCreationTick;

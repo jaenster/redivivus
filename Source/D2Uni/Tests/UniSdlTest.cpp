@@ -301,7 +301,7 @@ static DC6 * WidenDc6(const uint8_t * pFile, size_t nFileSize) {
         pBlock->nAllocSize = (int)ReadLe32(pSrc + 0x14);
         pBlock->nNextBlock = 0;
         pBlock->dwControlSize = (int)ReadLe32(pSrc + 0x1c);
-        memcpy(pBlock->data, pSrc + kDc6FileBlockHeader, (size_t)pBlock->dwControlSize + kDc6FileTerminator);
+        memcpy(pBlock->bControlData, pSrc + kDc6FileBlockHeader, (size_t)pBlock->dwControlSize + kDc6FileTerminator);
         pDc6->pBlocks[i] = pBlock;
         pCursor += sizeof(DC6Block) + (size_t)pBlock->dwControlSize + kDc6FileTerminator;
     }
@@ -312,7 +312,7 @@ static DC6 * WidenDc6(const uint8_t * pFile, size_t nFileSize) {
 
 // The frame decoded independently into pDest (pitch nPitch) with its bottom-left at (nX, nY).
 static void DecodeFrame(const DC6Block * pBlock, uint8_t * pDest, int nPitch, int nX, int nY, int nHeight) {
-    const uint8_t * p = (const uint8_t *)pBlock->data;
+    const uint8_t * p = (const uint8_t *)pBlock->bControlData;
     const uint8_t * pEnd = p + pBlock->dwControlSize;
     int nCol = 0;
     int nRow = nY;

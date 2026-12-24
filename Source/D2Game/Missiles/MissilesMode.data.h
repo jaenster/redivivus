@@ -18,4 +18,4 @@ struct D2MissileSrvDoFuncData;
 struct UNIT;
 typedef int (__fastcall *fpMissileSrvDoFuncData)(::UNIT * pUnit, void * pContext);
 
-extern D2MissileSrvDoFuncData gaMissileSrvDoFuncTable[9];
+extern D2MissileSrvDoFuncData gptMissileModeChart[9];

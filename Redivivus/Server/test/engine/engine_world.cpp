@@ -71,7 +71,7 @@ void WildernessScope::Enter(int32_t eLevel, int32_t nSpawnMasks) {
     if (!m_pGame || !m_pPlayer || UnitGetType(m_pPlayer) != UNIT_PLAYER) {
         return;
     }
-    m_pClient = D2Game::UNIT::SUnit::UnitGetClient(m_pPlayer, (char *)__FILE__, __LINE__);
+    m_pClient = D2Game::UNIT::SUnit::UnitGetClientDebug(m_pPlayer, (char *)__FILE__, __LINE__);
     m_pHomeRoom = D2Common::Units::UnitGetRoom(m_pPlayer);
     if (!m_pClient || !m_pHomeRoom) {
         return;

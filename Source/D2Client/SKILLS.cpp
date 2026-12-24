@@ -588,7 +588,7 @@ static void __stdcall sCltCreateMissileAtTarget(uint32_t dwSeed, uint32_t pUnit,
     sSkillArg.nFlags = 3;
     sSkillArg.eSkillNo = nCount;
     sSkillArg.nSkillLevel = eSkill;
-    sSkillArg.fpFunction = SetMissilePathAndCalc;
+    sSkillArg.pfnModify = SetMissilePathAndCalc;
     int nSpreadStep = nSkillLevel * 4;
     int nSpreadTableOffset = 0;
     do {
@@ -856,7 +856,7 @@ static void __stdcall sCltCreateMissileSpreadAtTargetExtendedPath(uint32_t dwSee
     sSkillArg.nFlags = 3;
     sSkillArg.eSkillNo = nCount;
     sSkillArg.nSkillLevel = eSkill;
-    sSkillArg.fpFunction = SetMissilePathExtended;
+    sSkillArg.pfnModify = SetMissilePathExtended;
     int nStride = nSkillLevel * 4;
     int nSpreadTableOffset = 0;
     do {
@@ -971,7 +971,7 @@ BOOL __fastcall CltDoFuncAuraStateOverlayOnTarget(::UNIT * pUnit, eD2Skills eSki
     if (!pTargetUnit) {
       return 0;
     }
-    if (pSkillTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2]) {
+    if (pSkillTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gdwBitMasks[2]) {
       D2StatListExStrc* pStatListEx;
       sAuraState = pSkillTxt->wAuraState;
       if (sAuraState >= 0 && (int)sAuraState < D2Common::ITEMS::Items::sgptDataTable->nStates && pSkillTxt->wAuraStat[0] >= 0 && (int)pSkillTxt->wAuraStat[0] < D2Common::ITEMS::Items::sgptDataTable->nNumStats) {
@@ -1006,7 +1006,7 @@ BOOL __fastcall CltDoFuncAuraStateOverlayOnCaster(::UNIT * pUnit, eD2Skills eSki
     if (!pSkillTxt) {
       return 0;
     }
-    if (pSkillTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2]) {
+    if (pSkillTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gdwBitMasks[2]) {
       D2StatListExStrc* pStatListEx;
       sAuraState = pSkillTxt->wAuraState;
       if (sAuraState >= 0 && (int)sAuraState < D2Common::ITEMS::Items::sgptDataTable->nStates && pSkillTxt->wAuraStat[0] >= 0 && (int)pSkillTxt->wAuraStat[0] < D2Common::ITEMS::Items::sgptDataTable->nNumStats) {

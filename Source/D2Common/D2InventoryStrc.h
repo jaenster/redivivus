@@ -26,8 +26,8 @@ struct UNIT;
 struct D2InventoryGridInfoStrc {
     /* 0x00 */ struct UNIT * pFirstItem; // First item in this grid page
     /* 0x04 */ struct UNIT * pLastItem; // Last item in this grid page
-    /* 0x08 */ uint8_t bWidth;
-    /* 0x09 */ uint8_t bHeight;
+    /* 0x08 */ uint8_t bCols;
+    /* 0x09 */ uint8_t bRows;
     /* 0x0A */ short nPad;
     /* 0x0C */ struct UNIT * * pGridCells; // Width*Height flat array of struct UNIT* cells (one per grid square), indexed [bWidth*y + x]
 };

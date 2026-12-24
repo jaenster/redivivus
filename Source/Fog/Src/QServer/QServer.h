@@ -314,7 +314,7 @@ struct FogCritSectLockStrc {
 #ifndef D2_DEFINED_D2QServerClientConnectionStrc
 #define D2_DEFINED_D2QServerClientConnectionStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2QServerClientConnectionStrc {
-    /* 0x00 */ int nClientToken;
+    /* 0x00 */ int clientID;
     /* 0x04 */ struct D2QServerClientConnectionStrc * pNextByToken;
     /* 0x08 */ int nRefCount;
     /* 0x0C */ int bClosePending;
@@ -327,9 +327,9 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2QServerClientConnectionStrc {
     /* 0x28 */ int nSpamBytesAccum;
     /* 0x2C */ CRITICAL_SECTION clientLock;
     /* 0x44 */ _OVERLAPPED tReadOverlapped;
-    /* 0x58 */ D2QServerClientReadFlags dwReadFlags;
+    /* 0x58 */ D2QServerClientReadFlags readOverlappedTag;
     /* 0x5C */ _OVERLAPPED ovWrite;
-    /* 0x70 */ D2QServerClientWriteFlags dwWriteFlags;
+    /* 0x70 */ D2QServerClientWriteFlags writeOverlappedTag;
     /* 0x74 */ struct D2QServerClientPacketStrc * pSendQueueHead;
     /* 0x78 */ D2SockaddrInStrc localSockaddr;
     /* 0x88 */ D2SockaddrInStrc peerSockaddr;
@@ -462,7 +462,7 @@ void __fastcall QSrvCloseRemoteConnection(struct D2QServerStrc * pQServer, int n
 // @sourcefile .\Src\QServer\QServer.cpp
 int __fastcall QSBanByAddr(struct D2QServerStrc * pQServer, in_addr * pAddr, char * szFile, int32_t nLine);
 // @sourcefile .\Src\QServer\QServer.cpp
-void __fastcall QSrvProcessMsg(struct D2QServerStrc * pQServer, struct D2QServerClientConnectionStrc * pClient);
+void __fastcall QSrvProcessMsg(struct D2QServerStrc * pServer, struct D2QServerClientConnectionStrc * pClient);
 #endif // D2_MODULE_Fog
 // 10 internal functions (defined in .cpp)
 

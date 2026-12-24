@@ -801,7 +801,7 @@ static void __stdcall sSpawnDirectionalMissiles(::UNIT * pUnit, eMissilesId eMis
     sSkillArg.nSkillLevel = nToHit;
     sSkillArg.nMissileTxtNo = eMissileId;
     if (eMissileId != MISSILE_QUEENPOISONCLOUD) {
-      sSkillArg.fpFunction = SKILLS::SkillsMon::SetMissilePathLinear;
+      sSkillArg.pfnModify = SKILLS::SkillsMon::SetMissilePathLinear;
     }
 
     int anDirX[4] = {0, 1, 0, -1};
@@ -882,7 +882,7 @@ void __fastcall ApplyModifierNihlathak(::UNIT * pUnit, int32_t nUMod, int32_t bI
     ::UNIT* pMissileSelf = pUnit;
     ::UNIT* pOwnerUnit = CUnit::MissileGetOwnerUnit(pUnit);
     D2MissilesTxt* pMissilesTxt;
-    if (!(pOwnerUnit && (pMissilesTxt = (int)eMissileClass >= 0 && (int)eMissileClass < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + eMissileClass : nullptr) && !(pMissilesTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[4]))) {
+    if (!(pOwnerUnit && (pMissilesTxt = (int)eMissileClass >= 0 && (int)eMissileClass < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + eMissileClass : nullptr) && !(pMissilesTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gdwBitMasks[4]))) {
       return;
     }
 
@@ -1065,6 +1065,9 @@ void __fastcall PregnantCorpseBurst(::UNIT * pUnit) {
 } // namespace D2Client::UNIT::MonUnique
 
 namespace D2Client::UNIT::Monster {
+
+// The server has its own list of modes, with another number for this one.
+enum : int { MODE_MISSILEFIRE = 4 };
 
 // Iterates the monster's MonUModList (up to 9 modifiers) and calls, for each slot, the function pointer at gapMonUniqueModDispatchTable[modIdx*5 + nIndex], passing bIsChampion. nIndex selects the lifecycle phase (e.g. apply, remove). Skips null entries. Guards: unit must be a monster with valid pMonData and a non-null mod list.
 // 1.14d mac: 0011d4a5
@@ -1297,7 +1300,7 @@ void __stdcall MonUniqueDispatchModifierByIndex(::UNIT * pUnit, ::UNIT * pUnit2,
     }
 
     const uint32_t bIsChampion = UNIT::MonUnique::MONUNIQUE_TestMonTypeFlag(pUnit, 8);
-    if (nIndex != 4) {
+    if (nIndex != MODE_MISSILEFIRE) {
       for (int i = 0; i < 9; i++) {
         fnMonUniqueModCallback pfnHandler = gapMonUniqueModDispatchTable[(uint32_t)pUModList[i] * 5 + nIndex];
         if (pfnHandler) {
@@ -1340,7 +1343,7 @@ void __fastcall MonUniqueDispatchModAttack(::UNIT * pUnit, ::UNIT * pUnit2) {
       return;
     }
 
-    MonUniqueDispatchModifierByIndex(pUnit, pUnit2, 4);
+    MonUniqueDispatchModifierByIndex(pUnit, pUnit2, MODE_MISSILEFIRE);
 }
 
 // Builds the localized display name string (into wszText) for a unique/champion monster by concatenating its rolled affix string-table entries (mods stored in the monster's UnitData pWaypoint array) plus an optional title/suffix string id. Minions get a simpler "<suffix> minion of <owner>" form (string ids 0xf9b/0xc95). For regular uniques it sets font 6, appends the suffix then each modifier's localized word (separated by gnMonsterUniqueNameBuffer), bounded by nPrefixId-1 max characters and a ~0x1e0-pixel width budget measured via DrawText0, then restores the prior font. No-op for non-monsters or monsters without unit data; class ids 0x2c0-0x2c5 skip the modifier loop.

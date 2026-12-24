@@ -290,8 +290,8 @@ void __fastcall AdjustPerspectivePosition(int32_t nPosX, int32_t nPosY, int32_t 
     int nDepth = (nDeltaY + nDeltaX) * 0x2d4;
     int nHeight = nBais * 0x4cc;
     int nPerspScale = gpPerspectiveLookupTable[((nDepth * 0x376 + nHeight * 0x200) >> 0x14) - 0x1000 & 0x1fff];
-    *pXAdjust = ((nDeltaY - nDeltaX) * nPerspScale * 0x2d4 >> 0x14) + RENDERER_nWindowWidth / 2;
-    *pYAdjust = ((nHeight * 0x376 - nDepth * 0x200 >> 10) * nPerspScale >> 0x14) - 0x20 + RENDERER_nWindowHeight / 2;
+    *pXAdjust = ((nDeltaY - nDeltaX) * nPerspScale * 0x2d4 >> 0x14) + gnBufferWidth / 2;
+    *pYAdjust = ((nHeight * 0x376 - nDepth * 0x200 >> 10) * nPerspScale >> 0x14) - 0x20 + gnBufferHeight / 2;
 }
 
 void __fastcall PerspectiveScalePosition(int32_t nPosX, int32_t nPosY, int32_t nAngle, int * pXAdjust, int * pYAdjust, BOOL bOrder) {
@@ -302,8 +302,8 @@ void __fastcall PerspectiveScalePosition(int32_t nPosX, int32_t nPosY, int32_t n
     const int nLookupIdx = nDepthSum * 0x376 >> 0x14;
     const int nPerspFactor = gpPerspectiveLookupTable[nLookupIdx - 0x1000 & 0x1fff];
     const int nYOffset = nScaledDepth * nPerspFactor >> 0x14;
-    *pXAdjust = ((nDeltaY - nDeltaX) * nPerspFactor * 0x2d4 >> 0x14) + RENDERER_nWindowWidth / 2;
-    *pYAdjust = nYOffset + RENDERER_nWindowHeight / 2 - 0x10;
+    *pXAdjust = ((nDeltaY - nDeltaX) * nPerspFactor * 0x2d4 >> 0x14) + gnBufferWidth / 2;
+    *pYAdjust = nYOffset + gnBufferHeight / 2 - 0x10;
     const int nScaleDelta = nYOffset - ((nScaledDepth + 0x37400) * gpPerspectiveLookupTable[nLookupIdx - 0xf80 & 0x1fff] >> 0x14);
     if (bOrder) {
       gnGlidePerspectiveScale = nScaleDelta * 0x4cc >> 10;

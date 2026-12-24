@@ -135,9 +135,9 @@ void __stdcall DrawPopupOk(int32_t bDiscPrompt) {
     }
 
     sGfxData.nDirection = 0;
-    sGfxData.nFrameNumber = 0;
+    sGfxData.dwCel = 0;
     D2gfx::D2GFX::DrawImage(&sGfxData, UI::Inv::gnPanelOffsetX + 0xbc, 0x148 - UI::Inv::gnPanelOffsetY, -1, DRAW_SOLID, nullptr);
-    sGfxData.nFrameNumber = 1;
+    sGfxData.dwCel = 1;
     D2gfx::D2GFX::DrawImage(&sGfxData, UI::Inv::gnPanelOffsetX + 0x1bc, 0x148 - UI::Inv::gnPanelOffsetY, -1, DRAW_SOLID, nullptr);
 }
 
@@ -159,7 +159,7 @@ void __stdcall DrawOkCancel(int32_t nFrameNumber) {
     D2GfxDataStrc sGfxData;
     memset(&sGfxData, 0, sizeof(sGfxData));
     sGfxData.pDC6 = (DC6*)IMG_okcancelbtn;
-    sGfxData.nFrameNumber = nFrameNumber;
+    sGfxData.dwCel = nFrameNumber;
     sGfxData.nDirection = 0;
     D2gfx::D2GFX::DrawImage(&sGfxData, UI::Inv::gnPanelOffsetX + 0x110, 0x13e - UI::Inv::gnPanelOffsetY, -1, DRAW_SOLID, nullptr);
 }
@@ -266,10 +266,10 @@ void __stdcall LoaderDrawOkCancelButtons(int32_t nOkFrame, int32_t nCancelFrame)
     D2GfxDataStrc sGfxData;
     memset(&sGfxData, 0, sizeof(sGfxData));
     sGfxData.pDC6 = (DC6*)IMG_okcancelbtn;
-    sGfxData.nFrameNumber = nOkFrame;
+    sGfxData.dwCel = nOkFrame;
     sGfxData.nDirection = 0;
     D2gfx::D2GFX::DrawImage(&sGfxData, UI::Inv::gnPanelOffsetX + 0xce, 0x13e - UI::Inv::gnPanelOffsetY, -1, DRAW_SOLID, nullptr);
-    sGfxData.nFrameNumber = nCancelFrame;
+    sGfxData.dwCel = nCancelFrame;
     D2gfx::D2GFX::DrawImage(&sGfxData, UI::Inv::gnPanelOffsetX + 0x152, 0x13e - UI::Inv::gnPanelOffsetY, -1, DRAW_SOLID, nullptr);
 }
 

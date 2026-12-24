@@ -720,7 +720,7 @@ struct D2ClientTimerStrc {
 #define D2_DEFINED_D2CofCacheStrc
 struct D2CofCacheStrc {
     /* 0x00 */ int32_t nFrameCount;
-    /* 0x04 */ void * pCacheMemory;
+    /* 0x04 */ void * lpbFileData;
     /* 0x08 */ int32_t nCacheEntryCount;
     /* 0x0C */ struct D2CofTextureCacheEntryStrc * apBuckets[512]; // hash buckets walked 0x200 deep by sFreeUnusedCofEntries
 };
@@ -901,7 +901,7 @@ struct D2EscMenuItemStrc {
     /* 0x000 */ int nMenuItemType; // 0=centered, 1=split_dual, 2=progress_bar, -1=disabled
     /* 0x004 */ int nExpansionOnly; // 0=always visible, 1=expansion only
     /* 0x008 */ int nYPosition; // Calculated Y position on screen
-    /* 0x00C */ char szLocalizedImagePath[260]; // Path to main localized DC6 image
+    /* 0x00C */ char pcButtonFile[260]; // Path to main localized DC6 image
     /* 0x110 */ BOOL (__stdcall *fpVisibilityCheck)(); // Returns whether the row is available on this system; called with no arguments
     /* 0x114 */ void (__fastcall *fpClickCallback)(struct D2EscMenuItemStrc *, struct PARAMS *); // Invoked when the item is activated; ClickMenuItem loads ECX with the item
     /* 0x118 */ void (__fastcall *fpInitCallback)(struct D2EscMenuItemStrc *, struct PARAMS *); // Invoked once from LoadLocalizedImages to seed nImageIndex from the live setting
@@ -1032,7 +1032,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GemsTxt {
 #ifndef D2_DEFINED_D2GfxDataStrc
 #define D2_DEFINED_D2GfxDataStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2GfxDataStrc {
-    /* 0x00 */ int nFrameNumber; // Current animation frame index
+    /* 0x00 */ int dwCel; // Current animation frame index
     /* 0x04 */ uint8_t dwFlags; // Flags: bit1=overlay, bit3=local player unit
     /* 0x05 */ uint8_t nComponentType; // COF component/body location index (0-15)
     /* 0x06 */ uint8_t pad_0x6[2]; // Padding
@@ -1140,7 +1140,7 @@ struct D2GfxSettingsStrc {
 #ifndef D2_DEFINED_D2GfxUnknown_0xa8
 #define D2_DEFINED_D2GfxUnknown_0xa8
 D2_PACKED_BEGIN struct __attribute__((packed)) D2GfxUnknown_0xa8 {
-    /* 0x00 */ int32_t nOverlayType; // From nOverlayType param of AddOverlayToUnit; later tested == 8 and == 2 / == 6.
+    /* 0x00 */ int32_t eType; // From nOverlayType param of AddOverlayToUnit; later tested == 8 and == 2 / == 6.
     /* 0x04 */ eOverlayId neOverlayId; // From eOverlay param; indexes sgptDataTable->pTxtOverlay.
     /* 0x08 */ uint32_t nTypeValue; // 0x8. = nTypeValue param in the general case; forced to 1 when nOverlayType == 2.
     /* 0x0C */ int32_t nSecondNextOverlayId; // 0xc. = nSecondNextOverlayId param (general case only).
@@ -2316,7 +2316,7 @@ struct D2Missile036SpreadStrc {
 #ifndef D2_DEFINED_D2MissileSrvDoFuncData
 #define D2_DEFINED_D2MissileSrvDoFuncData
 struct D2MissileSrvDoFuncData {
-    /* 0x00 */ int (__fastcall *pFunction)(struct UNIT *, void *);
+    /* 0x00 */ int (__fastcall *pfnUnitTest)(struct UNIT *, void *);
     /* 0x04 */ int nFlags;
 };
 #endif // D2_DEFINED_D2MissileSrvDoFuncData
@@ -2551,7 +2551,7 @@ struct D2MonsterUModHandlerRowStrc {
 #define D2_DEFINED_D2NET_CLIENT_D2GS_ServerToClient
 struct D2NET_CLIENT_D2GS_ServerToClient {
     /* 0x00 */ void (__fastcall *fpIncomingHandler)(char *);
-    /* 0x04 */ int32_t nExpectedSize;
+    /* 0x04 */ int32_t nCmdSize;
     /* 0x08 */ void (__fastcall *pfProcessUnit)(struct UNIT *, char *);
 };
 #endif // D2_DEFINED_D2NET_CLIENT_D2GS_ServerToClient
@@ -3068,7 +3068,7 @@ struct D2SoundSmpStrc {
     /* 0x38 */ int32_t nVolume; // current volume level
     /* 0x3C */ float fEaxObstruction; // EAX obstruction level (float). SetEaxObstruction stores fObstruction here and, at EAX quality 2, sets gEAXPropertyGuid_Obstruction with (1.0-fObstruction) clamped 0..1; SetVolume attenuates by (1 - this)
     /* 0x40 */ int bLooping; // was pDS3DBufferAlt; never called through - zeroed by D2SoundSmpReset, gates write-pos wraparound in WriteToBuffer
-    /* 0x44 */ uint32_t nMinBufSize; // minimum buffer size threshold
+    /* 0x44 */ uint32_t dwLoopBlockStart; // minimum buffer size threshold
     /* 0x48 */ struct FILEREC * hStreamFile; // SFile async-stream handle; SFILE_CancelAsyncRequestsForHandle/CloseFileWrapper/GetStreamInfo
     /* 0x4C */ uint32_t bFadeActive; // size 0x60 established by memset(this,0,0x60) in sReleaseInterfaces
     /* 0x50 */ int32_t nFadeStartVolume; // size 0x60 established by memset(this,0,0x60) in sReleaseInterfaces

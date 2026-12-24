@@ -150,19 +150,19 @@ int32_t __fastcall DecodeFile(int * pbSrcDst, uint32_t nDataSize, char * szCDKey
     return nDataSize;
 }
 
-int32_t __fastcall CalcEncodeDstBytes(uint32_t nDataSize) {
-    if (!nDataSize) {
+int32_t __fastcall CalcEncodeDstBytes(uint32_t dwSrcBytes) {
+    if (!dwSrcBytes) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf2);
       exit(-1);
     }
-    if (nDataSize & 0x3f) {
-      nDataSize += 0x40 - (nDataSize & 0x3f);
+    if (dwSrcBytes & 0x3f) {
+      dwSrcBytes += 0x40 - (dwSrcBytes & 0x3f);
     }
 
-    return nDataSize + 8;
+    return dwSrcBytes + 8;
 }
 
-void __fastcall EncodeFile(uint32_t * pdwData, uint32_t nDataSize, int32_t nBufferAlignment, char * szCDKey) {
+void __fastcall EncodeFile(uint32_t * pdwData, uint32_t dwSrcBytes, int32_t dwDstBytes, char * szCDKey) {
     uint8_t abDigest[20];
     uint8_t abBlocks[2][64];
     uint8_t abFinalDigest[20];
@@ -174,7 +174,7 @@ void __fastcall EncodeFile(uint32_t * pdwData, uint32_t nDataSize, int32_t nBuff
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x106);
       exit(-1);
     }
-    if (nBufferAlignment != CalcEncodeDstBytes(nDataSize)) {
+    if (dwDstBytes != CalcEncodeDstBytes(dwSrcBytes)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x108);
       exit(-1);
     }
@@ -182,8 +182,8 @@ void __fastcall EncodeFile(uint32_t * pdwData, uint32_t nDataSize, int32_t nBuff
     InitializeKeys(szCDKey, 1);
     uint32_t nBlock = 0;
     uint32_t nChunkSize = 0;
-    while (nDataSize) {
-      nChunkSize = nDataSize;
+    while (dwSrcBytes) {
+      nChunkSize = dwSrcBytes;
       if (nChunkSize >= 0x40) {
         nChunkSize = 0x40;
       }
@@ -211,7 +211,7 @@ void __fastcall EncodeFile(uint32_t * pdwData, uint32_t nDataSize, int32_t nBuff
       }
 
       memcpy(pdwData, abBlocks[0], sizeof(abBlocks[0]));
-      nDataSize -= nChunkSize;
+      dwSrcBytes -= nChunkSize;
       pdwData += 0x10;
       nBlock++;
     }

@@ -393,8 +393,8 @@ void __fastcall RecompressExisting(D2GroundSubTileStrc * pSubTileEntry) {
     D2_FREE_AT(pMemoryToFree, ".\\SRC\\SubTile.cpp", 0x1de);
 }
 
-void __fastcall CelCmpCompressAllFramesWithColorKey(D2TileLibraryEntryStrc * pSrcCelFile, D2TileLibraryEntryStrc * pDstCelFile, uint32_t dwColorKey, uint8_t * pfnGetPaletteIndex) {
-    if (!pSrcCelFile) {
+void __fastcall CelCmpCompressAllFramesWithColorKey(D2TileLibraryEntryStrc * pTile24, D2TileLibraryEntryStrc * pDstCelFile, uint32_t dwColorKey, uint8_t * pfnGetPaletteIndex) {
+    if (!pTile24) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ec);
       exit(-1);
     }
@@ -406,14 +406,14 @@ void __fastcall CelCmpCompressAllFramesWithColorKey(D2TileLibraryEntryStrc * pSr
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ee);
       exit(-1);
     }
-    if (!(((uint8_t*)&pSrcCelFile->field14_0x44)[2] & 8)) {
+    if (!(((uint8_t*)&pTile24->field14_0x44)[2] & TILETYPEFLAG_GAMESQAURE24)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ef);
       exit(-1);
     }
 
-    for (int iFrame = 0; iFrame < pSrcCelFile->nCompCount; iFrame++) {
+    for (int iFrame = 0; iFrame < pTile24->nCompCount; iFrame++) {
       D2GroundSubTileStrc* pDstFrame = &pDstCelFile->ptCompArray[iFrame];
-      D2GroundSubTileStrc* pSrcFrameData = &pSrcCelFile->ptCompArray[iFrame];
+      D2GroundSubTileStrc* pSrcFrameData = &pTile24->ptCompArray[iFrame];
       *pDstFrame = *pSrcFrameData;
       pDstFrame->ptData = nullptr;
       if (pSrcFrameData->ptData) {

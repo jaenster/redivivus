@@ -386,14 +386,14 @@ void __fastcall ScheduleAiThink(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nDe
 }
 
 // 1.14d mac: 001a2cc0
-void __fastcall SetPathOverrides(::UNIT * pUnit, int32_t nPathType, int32_t nVelocity, uint8_t nSteps) {
-    if (nVelocity + 0x7eU <= 0xfc) {
+void __fastcall SetPathOverrides(::UNIT * pUnit, int32_t nPathType, int32_t nVel, uint8_t nSteps) {
+    if (nVel + 0x7eU <= 0xfc) {
       if (nPathType == 1) {
         nPathType = 7;
       }
       D2UnitDataMonsterStrc* pMonsterData = pUnit && UnitGetType(pUnit) == UNIT_MONSTER ? pUnit->uTypeData.ptMonsterInfo : nullptr;
       D2MonsterPathParamStrc* pPathParams = pMonsterData ? pMonsterData->pPathParamOrName.pPathParam : nullptr;
-      MonsterMode::SetPathOverrides(pPathParams, nPathType, nVelocity, nSteps);
+      MonsterMode::SetPathOverrides(pPathParams, nPathType, nVel, nSteps);
       return;
     }
 
@@ -457,7 +457,7 @@ void __fastcall SendNpcMessageOrHoverText(::SGAMEDATA * pGame, ::UNIT * pNpc, ::
     char szMessageIdStr[12];
     if ((uint16_t)nMessageId > 0 && (uint16_t)nMessageId <= 0xffff) {
       if (bSendPacket) {
-        pClient = UNIT::SUnit::UnitGetClient(pPlayer, ".\\Ai\\AiTatics.cpp", 0x2cb);
+        pClient = UNIT::SUnit::UnitGetClientDebug(pPlayer, ".\\Ai\\AiTatics.cpp", 0x2cb);
         sNpcInfoPacket.nId = 0x27;
         int nUnitGUIDValue;
         if (!pNpc) {

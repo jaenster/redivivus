@@ -28,4 +28,4 @@ uint32_t * gpSmackDataLeft = 0; D2_GLOBAL_GUARD(gpSmackDataLeft, "gpSmackDataLef
 uint32_t * gpSmackDataRight = 0; D2_GLOBAL_GUARD(gpSmackDataRight, "gpSmackDataRight"); // 1.14d mac: 00552b84
 uint32_t gnSmackTextureLeft = 0; D2_GLOBAL_GUARD(gnSmackTextureLeft, "gnSmackTextureLeft"); // 1.14d mac: 00552b88
 uint32_t gnSmackTextureRight = 0; D2_GLOBAL_GUARD(gnSmackTextureRight, "gnSmackTextureRight"); // 1.14d mac: 00552b8c
-uint8_t * gpUnusedSpriteBuffer = 0; D2_GLOBAL_GUARD(gpUnusedSpriteBuffer, "gpUnusedSpriteBuffer"); // 1.14d mac: 00552bc8
+uint8_t * sgpdwConvertedBuffer = 0; D2_GLOBAL_GUARD(sgpdwConvertedBuffer, "sgpdwConvertedBuffer"); // 1.14d mac: 00552bc8

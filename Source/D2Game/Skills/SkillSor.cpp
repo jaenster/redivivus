@@ -338,7 +338,7 @@ BOOL __fastcall SrvDoFuncChargedBolt(::SGAMEDATA * pGame, ::UNIT * pUnit, eD2Ski
     sSkillArg.eSkillNo = eSkill;
     sSkillArg.nSkillLevel = nSkillLvl;
     sSkillArg.nMissileTxtNo = eMissileId;
-    sSkillArg.fpFunction = InitChargedBoltPath;
+    sSkillArg.pfnModify = InitChargedBoltPath;
     for (int i = 0; i < nMissileCount; i++) {
       sSkillArg.nFunctionParam = i;
       if (SkillsServer::GetTargetOrCursorPos(pGame, pUnit, (uint32_t*)&sSkillArg.nUnitX, (uint32_t*)&sSkillArg.nUnitY) && sSkillArg.nUnitX && sSkillArg.nUnitY) {

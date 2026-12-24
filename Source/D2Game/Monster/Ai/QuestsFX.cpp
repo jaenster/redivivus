@@ -247,9 +247,9 @@ using ::D2Common::Units::GetXPosFromDynamicPathUnitInline;
 using ::D2Common::Units::GetYPosFromDynamicPathUnitInline;
 using ::D2Common::Units::GetAnimModeInline;
 
-// Schedules a convert event (event type 7, UNITMOD 0x15) for all neutral monsters within radius 0x583 of pUnit. Filters by nUnitType; if bUndeadOnly is set, skips non-undead monsters. Skips class 0x14d. For each eligible monster picks a random game-frame delay in [nMinDelay, nMaxDelay) from pUnit's seed via RandomRandomNumberSelector, then calls SetEvent. Asserts nMinDelay &lt; nMaxDelay != 0; halts on assertion failure. Used by Decrepify/Conversion-style AI effects.
+// Schedules a convert event (event type 7, UNITMOD 0x15) for all neutral monsters within radius 0x583 of pUnit. Filters by nUnitType; if bUndeadOnly is set, skips non-undead monsters. Skips class 0x14d. For each eligible monster picks a random game-frame delay in [nDelayMin, nDelayMax) from pUnit's seed via RandomRandomNumberSelector, then calls SetEvent. Asserts nDelayMin &lt; nDelayMax != 0; halts on assertion failure. Used by Decrepify/Conversion-style AI effects.
 // 1.14d mac: 002455f5
-static void __stdcall sQuestFxKillMonstersAroundBoss(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nRadius, int32_t nMinDelay, int32_t nMaxDelay, int32_t bUndeadOnly) {
+static void __stdcall sQuestFxKillMonstersAroundBoss(::SGAMEDATA * pGame, ::UNIT * pUnit, int32_t nRadius, int32_t nDelayMin, int32_t nDelayMax, int32_t bUndeadOnly) {
     uint32_t nRandDelay;
     int32_t nTargetPosY;
     BOOL bIsNeutral;
@@ -276,12 +276,12 @@ static void __stdcall sQuestFxKillMonstersAroundBoss(::SGAMEDATA * pGame, ::UNIT
     } else {
       nTargetPosY = 0;
     }
-    if (!nMaxDelay) {
+    if (!nDelayMax) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x20);
       exit(-1);
     } else {
       BOOL bIsUndead;
-      if (!(nMaxDelay > nMinDelay)) {
+      if (!(nDelayMax > nDelayMin)) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x21);
         exit(-1);
       }
@@ -309,7 +309,7 @@ static void __stdcall sQuestFxKillMonstersAroundBoss(::SGAMEDATA * pGame, ::UNIT
             }
           }
           if (UnitGetClass(pFoundUnit) != 0x14d && bIsNeutral) {
-            nRandDelay = D2Common::Seed::RandomRandomNumberSelector(&pUnit->sSeed, nMaxDelay - nMinDelay) + nMinDelay;
+            nRandDelay = D2Common::Seed::RandomRandomNumberSelector(&pUnit->sSeed, nDelayMax - nDelayMin) + nDelayMin;
             GAME::Event::SetEvent(pGame, pFoundUnit, 7, pGame->dwGameFrame + nRandDelay, 0, 0);
             Monsters::InitUmods(pGame, pFoundUnit, 0x15, 0);
           }

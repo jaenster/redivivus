@@ -164,7 +164,7 @@
         "SetClientStatus",
         "SetGuardianQuestComplete",
         "SetQuestState",
-        "UnitGetClient"
+        "UnitGetClientDebug"
       ],
       "usedTypes": [
         "D2BitBufferStrc",

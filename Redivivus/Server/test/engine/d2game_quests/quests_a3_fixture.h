@@ -119,7 +119,7 @@ public:
     ScopedObject(TestPlayer & tPlayer, int nClass, int nDx = 4, int nDy = 4) : mpGame(tPlayer.pGame) {
         ROOM * pRoom = D2Common::Units::UnitGetRoom(tPlayer.pUnit);
         if (pRoom) {
-            // Kept inside the player's room: a unit placed outside its room halts (sDrlgRoomCheckUnitPosition).
+            // Kept inside the player's room: a unit placed outside its room halts (sTestUnitInRoom).
             D2DrlgRoomCoordsStrc tCoords;
             D2Common::DUNGEON::Dungeon::DrlgRoomGetRoomCoordinates(pRoom, &tCoords);
             int nX = D2Common::Units::UnitGetGameX(tPlayer.pUnit) + nDx;

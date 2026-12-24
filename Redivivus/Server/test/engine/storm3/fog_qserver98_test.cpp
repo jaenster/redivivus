@@ -122,7 +122,7 @@ TEST_CASE("fog: removing a client takes csClientLifecycle before the client's bu
     REQUIRE(c->client.nRefCount == 1);
     LockProbe t;
     t.p = p;
-    t.pBucketLock = p->pClientBucketLocks + (c->client.nClientToken & p->nClientHashMask);
+    t.pBucketLock = p->pClientBucketLocks + (c->client.clientID & p->nClientHashMask);
     t.hHolding = CreateEventA(nullptr, TRUE, FALSE, nullptr);
     t.hBucketTaken = CreateEventA(nullptr, TRUE, FALSE, nullptr);
     t.bBucketFree = 0;

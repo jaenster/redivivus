@@ -82,8 +82,8 @@ static void DrlgPathMoveUnitToRoom(D2DynamicPathStrc * pDynamicPath, ROOM * pRoo
 // sDrlgPathUpdateUnitRoom - Checks if a unit's current position is still within its room's bounds. If not, finds the correct room via DungeonFindRoomGame and transfers the unit to the new room.
 static void __stdcall sDrlgPathUpdateUnitRoom(ROOM * pRoom, D2DynamicPathStrc * pDynamicPath) {
     ROOM* pBetterRoom = pDynamicPath->pRoom;
-    uint16_t nPosX = pDynamicPath->Coords.tSubtile.nPosX;
-    uint16_t nPosY = pDynamicPath->Coords.tSubtile.nPosY;
+    uint16_t nPosX = pDynamicPath->tGameCoord.tSubtile.nPosX;
+    uint16_t nPosY = pDynamicPath->tGameCoord.tSubtile.nPosY;
     if (pBetterRoom) {
       int nCoordStart;
       nCoordStart = pBetterRoom->tCoords.nBackCornerGameX;
@@ -114,7 +114,7 @@ static void __stdcall sDrlgPathSetPathPosition(POINT tFixed, ROOM * pRoom, D2Dyn
       }
     }
 
-    pDynamicPath->Coords.tFixed = tFixed;
+    pDynamicPath->tGameCoord.tFixed = tFixed;
     int32_t nScreenX = (uint32_t)tFixed.x >> 0xb;
     int32_t nScreenY = (uint32_t)tFixed.y >> 0xb;
     Drlg::Transform::MapWorldToScreenCoords(&nScreenX, &nScreenY);
@@ -129,7 +129,7 @@ static void __stdcall sDrlgPathSetPathPosition(POINT tFixed, ROOM * pRoom, D2Dyn
 // 1.14d mac: 0018347c
 void __stdcall DrlgPathClearPathPosition(D2DynamicPathStrc * pDynamicPath) {
     static POINT gCoord_Dummy; D2_STATIC_GUARD_BSS(gCoord_Dummy, "D2Common::PATH::Path::DrlgPathClearPathPosition::gCoord_Dummy");
-    pDynamicPath->Coords.tFixed = gCoord_Dummy;
+    pDynamicPath->tGameCoord.tFixed = gCoord_Dummy;
     pDynamicPath->ScreenPos = gCoord_Dummy;
     pDynamicPath->nPathLength = 0;
     if (!pDynamicPath->pRoom) {
@@ -397,7 +397,7 @@ uint32_t __stdcall CalcDirectionFromPreciseCoords(POINT tFrom, POINT tTo) {
 // Advances a dynamic path along its path points: skips points already reached, computes the direction vector and velocity toward the current point (flips the direction index when flag 0x200 is set), and returns 1 when the last point is reached or the next step lands on the target subtile.
 // 1.14d mac: 00183682
 int32_t __fastcall DrlgPathAdvanceAlongPathPoints(D2DynamicPathStrc * pDynamicPath, int32_t bSetDirOnWaypoint, int32_t bForceDirection) {
-    POINT* const pFixed = &pDynamicPath->Coords.tFixed;
+    POINT* const pFixed = &pDynamicPath->tGameCoord.tFixed;
     uint32_t nTargetX = ((uint32_t)pDynamicPath->PathPoints[pDynamicPath->nPathPointIndex].nX << 0x10) + 0x8000;
     uint32_t nTargetY = ((uint32_t)pDynamicPath->PathPoints[pDynamicPath->nPathPointIndex].nY << 0x10) + 0x8000;
     while (nTargetX == pFixed->x && nTargetY == pFixed->y) {
@@ -483,14 +483,14 @@ static BOOL __stdcall sCalcDirectMovementVector(int * pVelOut, D2DynamicPathStrc
       D2CoordStrc tTarget;
       tTarget.nX = ((uint32_t)pDynamicPath->PathPoints[pDynamicPath->nPathPointIndex].nX << 0x10) + 0x8000;
       tTarget.nY = ((uint32_t)pDynamicPath->PathPoints[pDynamicPath->nPathPointIndex].nY << 0x10) + 0x8000;
-      const int nDeltaX = tTarget.nX - (uint32_t)pDynamicPath->Coords.tFixed.x;
+      const int nDeltaX = tTarget.nX - (uint32_t)pDynamicPath->tGameCoord.tFixed.x;
       const int nAbsDeltaX = nDeltaX >= 0 ? nDeltaX : -nDeltaX;
-      const int nDeltaY = tTarget.nY - (uint32_t)pDynamicPath->Coords.tFixed.y;
+      const int nDeltaY = tTarget.nY - (uint32_t)pDynamicPath->tGameCoord.tFixed.y;
       const int nAbsDeltaY = nDeltaY >= 0 ? nDeltaY : -nDeltaY;
       const int nSpeed = (pVelocity->nX >= 0 ? pVelocity->nX : -pVelocity->nX) > (pVelocity->nY >= 0 ? pVelocity->nY : -pVelocity->nY) ? (pVelocity->nX >= 0 ? pVelocity->nX : -pVelocity->nX) : (pVelocity->nY >= 0 ? pVelocity->nY : -pVelocity->nY);
       if (nAbsDeltaX <= nSpeed && nAbsDeltaY <= nSpeed) {
         pVelocity->nX = nDeltaX;
-        pVelocity->nY = tTarget.nY - (uint32_t)pDynamicPath->Coords.tFixed.y;
+        pVelocity->nY = tTarget.nY - (uint32_t)pDynamicPath->tGameCoord.tFixed.y;
         return 1;
       }
     }
@@ -509,12 +509,12 @@ static BOOL __stdcall sTraceCollisionPath(D2CoordStrc tDelta, POINT * pFinalCoor
     tStep.nY = tDelta.nY;
     Drlg::Path::NormalizeFixedPointPair(&tStep.nX, &tStep.nY);
 
-    nCurPosX = pDynamicPath->Coords.tFixed.x;
-    nCurPosY = pDynamicPath->Coords.tFixed.y;
+    nCurPosX = pDynamicPath->tGameCoord.tFixed.x;
+    nCurPosY = pDynamicPath->tGameCoord.tFixed.y;
     D2PathPointStrc tCurCell;
     tCurCell.nX = (uint16_t)(nCurPosX >> GAME_FIXED_SHIFT);
     tCurCell.nY = (uint16_t)(nCurPosY >> GAME_FIXED_SHIFT);
-    POINT tTarget = pDynamicPath->Coords.tFixed;
+    POINT tTarget = pDynamicPath->tGameCoord.tFixed;
     tTarget.y += tDelta.nY;
     tTarget.x += tDelta.nX;
     D2PathPointStrc tTargetCell;
@@ -650,8 +650,8 @@ static uint32_t sCheckIfTargetReached(D2DynamicPathStrc * pDynamicPath) {
       const int bAtEnd = pDynamicPath->nPathPointIndex >= pDynamicPath->nPathLength;
       if (bAtEnd) {
         D2PathPointStrc tCoord;
-        tCoord.nX = pDynamicPath->Coords.tSubtile.nPosX;
-        tCoord.nY = pDynamicPath->Coords.tSubtile.nPosY;
+        tCoord.nX = pDynamicPath->tGameCoord.tSubtile.nPosX;
+        tCoord.nY = pDynamicPath->tGameCoord.tSubtile.nPosY;
         if (tCoord.nX != pDynamicPath->tSavedTargetCoord.nX || tCoord.nY != pDynamicPath->tSavedTargetCoord.nY) {
           return RecalculatePath(pUnit, 0);
         }
@@ -666,8 +666,8 @@ static uint32_t sCheckIfTargetReached(D2DynamicPathStrc * pDynamicPath) {
     }
 
     D2PathPointStrc tCoord;
-    tCoord.nX = pDynamicPath->Coords.tSubtile.nPosX;
-    tCoord.nY = pDynamicPath->Coords.tSubtile.nPosY;
+    tCoord.nX = pDynamicPath->tGameCoord.tSubtile.nPosX;
+    tCoord.nY = pDynamicPath->tGameCoord.tSubtile.nPosY;
     D2PathPointStrc tTarget;
     Drlg::Path::GetMissileTargetPosition(&tTarget, pDynamicPath);
     pTargetUnit = pDynamicPath->hTarget;
@@ -726,7 +726,7 @@ BOOL __stdcall HasReachedTarget(UNIT * pUnit) {
         return 1;
       }
     }
-    if (!(pDynamicPath->Coords.tSubtile.nPosX != pDynamicPath->tTargetCoord.nX || pDynamicPath->Coords.tSubtile.nPosY != pDynamicPath->tTargetCoord.nY)) {
+    if (!(pDynamicPath->tGameCoord.tSubtile.nPosX != pDynamicPath->tTargetCoord.nX || pDynamicPath->tGameCoord.tSubtile.nPosY != pDynamicPath->tTargetCoord.nY)) {
       return 1;
     }
 
@@ -736,8 +736,8 @@ BOOL __stdcall HasReachedTarget(UNIT * pUnit) {
 // 1.14d mac: 001849bd
 void __stdcall SnapPositionToTile(D2DynamicPathStrc * pDynamicPath) {
     POINT tPos;
-    tPos.x = (pDynamicPath->Coords.tFixed.x & 0xffff0000U) + 0x8000;
-    tPos.y = (pDynamicPath->Coords.tFixed.y & 0xffff0000U) + 0x8000;
+    tPos.x = (pDynamicPath->tGameCoord.tFixed.x & 0xffff0000U) + 0x8000;
+    tPos.y = (pDynamicPath->tGameCoord.tFixed.y & 0xffff0000U) + 0x8000;
     sDrlgPathSetPathPosition(tPos, nullptr, pDynamicPath);
 }
 
@@ -765,7 +765,7 @@ void __stdcall MoveUnitToUnitPosition(UNIT * pRiderUnit, UNIT * pHorseUnit) {
 
       pSrcPath = pRiderUnit->pPath.pDynamicPath;
       pTargetPath = pHorseUnit->pPath.pDynamicPath;
-      if (pSrcPath->Coords.tSubtile.nPosX == pTargetPath->Coords.tSubtile.nPosX && pSrcPath->Coords.tSubtile.nPosY == pTargetPath->Coords.tSubtile.nPosY) {
+      if (pSrcPath->tGameCoord.tSubtile.nPosX == pTargetPath->tGameCoord.tSubtile.nPosX && pSrcPath->tGameCoord.tSubtile.nPosY == pTargetPath->tGameCoord.tSubtile.nPosY) {
         pSrcPath->dwFlags &= -9;
       } else {
         pSrcPath->dwFlags |= 8;
@@ -777,7 +777,7 @@ void __stdcall MoveUnitToUnitPosition(UNIT * pRiderUnit, UNIT * pHorseUnit) {
       
     
     
-    sDrlgPathSetPathPosition(pTargetPath->Coords.tFixed, pTargetPath->pRoom, pSrcPath);
+    sDrlgPathSetPathPosition(pTargetPath->tGameCoord.tFixed, pTargetPath->pRoom, pSrcPath);
       return;
     }
 }
@@ -792,15 +792,15 @@ static BOOL __stdcall sCalcMovementStep(POINT * pNewPos, uint32_t * pnSteps, D2D
     if (!pSkillsTxt->nVelocityX && !pSkillsTxt->nVelocityY) {
       pSkillsTxt->nPathLength = 0;
       pSkillsTxt->nPathPointIndex = 0;
-      pNewPos->x = (pSkillsTxt->Coords.tFixed.x & 0xffff0000U) + 0x8000;
-      pNewPos->y = (pSkillsTxt->Coords.tFixed.y & 0xffff0000U) + 0x8000;
+      pNewPos->x = (pSkillsTxt->tGameCoord.tFixed.x & 0xffff0000U) + 0x8000;
+      pNewPos->y = (pSkillsTxt->tGameCoord.tFixed.y & 0xffff0000U) + 0x8000;
       return FALSE;
     }
 
     D2CoordStrc sVelocity;
     const BOOL bReachedPoint = sCalcDirectMovementVector(&sVelocity.nX, pSkillsTxt);
-    const uint32_t nOldFixedX = pSkillsTxt->Coords.tFixed.x;
-    const uint32_t nOldFixedY = pSkillsTxt->Coords.tFixed.y;
+    const uint32_t nOldFixedX = pSkillsTxt->tGameCoord.tFixed.x;
+    const uint32_t nOldFixedY = pSkillsTxt->tGameCoord.tFixed.y;
     uint32_t aNewFixed[2];
     aNewFixed[0] = sVelocity.nX + nOldFixedX;
     aNewFixed[1] = sVelocity.nY + nOldFixedY;
@@ -837,8 +837,8 @@ static BOOL __stdcall sCalcMovementStep(POINT * pNewPos, uint32_t * pnSteps, D2D
 
 static void sResetPathState(D2DynamicPathStrc * pDynamicPath) {
     POINT tPos;
-    tPos.x = (pDynamicPath->Coords.tFixed.x & 0xffff0000U) + 0x8000;
-    tPos.y = (pDynamicPath->Coords.tFixed.y & 0xffff0000U) + 0x8000;
+    tPos.x = (pDynamicPath->tGameCoord.tFixed.x & 0xffff0000U) + 0x8000;
+    tPos.y = (pDynamicPath->tGameCoord.tFixed.y & 0xffff0000U) + 0x8000;
     sDrlgPathSetPathPosition(tPos, nullptr, pDynamicPath);
     pDynamicPath->dwFlags &= -33;
     pDynamicPath->nPathLength = 0;
@@ -904,19 +904,19 @@ static BOOL __stdcall sMoveUnitToPosition(ROOM * pRoom, D2PathPointStrc tTargetP
     eCollisionFlags eNewCollision;
     D2PathPointStrc tOldPos;
     if (!pPath->hUnit || UnitGetType(pPath->hUnit) != UNIT_MISSILE) {
-      tOldPos.nX = pPath->Coords.tSubtile.nPosX;
-      tOldPos.nY = pPath->Coords.tSubtile.nPosY;
+      tOldPos.nX = pPath->tGameCoord.tSubtile.nPosX;
+      tOldPos.nY = pPath->tGameCoord.tSubtile.nPosY;
       if (tTargetPos.nX || tTargetPos.nY) {
         Collision::UpdateCollisionType(pPath->pRoom, tOldPos.nX, tOldPos.nY, pRoom, tTargetPos.nX, tTargetPos.nY, pPath->nCollisionPattern, pPath->nCollisionFlag);
       } else {
         Collision::RemoveCollisionType(pPath->pRoom, tOldPos.nX, tOldPos.nY, pPath->nCollisionPattern, pPath->nCollisionFlag);
       }
     } else if (!tTargetPos.nX && !tTargetPos.nY) {
-      Collision::RemoveCollisionWidth(pPath->pRoom, (uint16_t)pPath->Coords.tSubtile.nPosX, pPath->Coords.tSubtile.nPosY, pPath->nUnitSize, pPath->nCollisionFlag);
+      Collision::RemoveCollisionWidth(pPath->pRoom, (uint16_t)pPath->tGameCoord.tSubtile.nPosX, pPath->tGameCoord.tSubtile.nPosY, pPath->nUnitSize, pPath->nCollisionFlag);
       pPath->eCollisionFlag = 0;
     } else {
-      tOldPos.nX = pPath->Coords.tSubtile.nPosX;
-      tOldPos.nY = pPath->Coords.tSubtile.nPosY;
+      tOldPos.nX = pPath->tGameCoord.tSubtile.nPosX;
+      tOldPos.nY = pPath->tGameCoord.tSubtile.nPosY;
       if (tOldPos.nX != tTargetPos.nX || tOldPos.nY != tTargetPos.nY) {
         pPath->dwFlags |= 8;
       } else {
@@ -950,8 +950,8 @@ static BOOL __stdcall sMoveUnitToPosition(ROOM * pRoom, D2PathPointStrc tTargetP
 // 1.14d mac: 001846b6
 static int __stdcall sMoveObjectToPosition(ROOM * pRoom, D2PathPointStrc tTargetPos, D2DynamicPathStrc * pPath) {
     D2PathPointStrc tCurPos;
-    tCurPos.nX = pPath->Coords.tSubtile.nPosX;
-    tCurPos.nY = pPath->Coords.tSubtile.nPosY;
+    tCurPos.nX = pPath->tGameCoord.tSubtile.nPosX;
+    tCurPos.nY = pPath->tGameCoord.tSubtile.nPosY;
     if (!pPath->hUnit || UnitGetType(pPath->hUnit) != UNIT_MISSILE) {
       if (tTargetPos.nX || tTargetPos.nY) {
         Collision::UpdateCollisionType(pPath->pRoom, tCurPos.nX, tCurPos.nY, pRoom, tTargetPos.nX, tTargetPos.nY, pPath->nCollisionPattern, pPath->nCollisionFlag);
@@ -1025,7 +1025,7 @@ BOOL __stdcall TestLineOfSight(D2DynamicPathStrc * pDynamicPath, UNIT * pUnit, R
     }
 
     int eCollisionResult2;
-    eCollisionResult2 = Collision::UpdateGetCollisionType(pDynamicPath->pRoom, (uint32_t)(uint16_t)pDynamicPath->Coords.tSubtile.nPosX, (uint32_t)pDynamicPath->Coords.tSubtile.nPosY, pRoom, nTargetX, nTargetY, pDynamicPath->nCollisionPattern, pDynamicPath->nCollisionFlag, pDynamicPath->nMoveTestCollisionMask);
+    eCollisionResult2 = Collision::UpdateGetCollisionType(pDynamicPath->pRoom, (uint32_t)(uint16_t)pDynamicPath->tGameCoord.tSubtile.nPosX, (uint32_t)pDynamicPath->tGameCoord.tSubtile.nPosY, pRoom, nTargetX, nTargetY, pDynamicPath->nCollisionPattern, pDynamicPath->nCollisionFlag, pDynamicPath->nMoveTestCollisionMask);
     if (eCollisionResult2) {
       return 0;
     }

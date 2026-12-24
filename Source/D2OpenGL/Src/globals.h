@@ -123,7 +123,7 @@ extern uint32_t gnSmackTextureLeft;
 extern uint32_t gnSmackTextureRight;
 extern uint8_t * gpSpriteBuffer;
 extern uint8_t * gpSpriteOutlineBuffer;
-extern uint8_t * gpUnusedSpriteBuffer;
+extern uint8_t * sgpdwConvertedBuffer;
 extern D2OGLVertexStrc gaSpriteQuadVertices[4];
 extern D2OGLColorRGBStrc gtGlobalLightColor;
 extern uint8_t gbTileVerticesNormalizedUV;

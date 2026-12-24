@@ -632,11 +632,11 @@ static int32_t sGetMoveTestCollisionMaskFromMonStats(UNIT * pUnit) {
     } else {
       pMonStatsTxt = ITEMS::Items::sgptDataTable->ptMonsterStats + nMonStatsIdx;
     }
-    if (pMonStatsTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[6]) {
+    if (pMonStatsTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gdwBitMasks[6]) {
       return 0x1804;
     }
 
-    return pMonStatsTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[3] ? 0x3401 : 0x3c01;
+    return pMonStatsTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gdwBitMasks[3] ? 0x3401 : 0x3c01;
 }
 
 int32_t __stdcall GetDynamicPathField(int32_t nMonStatsIdx) {
@@ -652,7 +652,7 @@ int32_t __stdcall GetDynamicPathField(int32_t nMonStatsIdx) {
     if (pMonStatsEx && (nSizeX = pMonStatsEx->SizeX, (uint32_t)nSizeX <= 3)) {
       int nSize = gaUnitTypeInteractSizes[nSizeX];
       dwMonStats2Flags = (uint32_t)pMonStatsEx->aFlagBytes[1];
-      if ((Fog::BitBuffer::gadwBitMasks[0] & dwMonStats2Flags || Fog::BitBuffer::gadwBitMasks[2] & dwMonStats2Flags) && !(Fog::BitBuffer::gadwBitMasks[1] & dwMonStats2Flags)) {
+      if ((Fog::BitBuffer::gdwBitMasks[0] & dwMonStats2Flags || Fog::BitBuffer::gdwBitMasks[2] & dwMonStats2Flags) && !(Fog::BitBuffer::gdwBitMasks[1] & dwMonStats2Flags)) {
         switch (nSize) {
           case 1:
             nSize = 3;
@@ -892,7 +892,7 @@ int32_t __stdcall GetXPos(D2DynamicPathStrc * pPath) {
       exit(-1);
     }
 
-    return (uint32_t)(uint16_t)pPath->Coords.tSubtile.nPosX;
+    return (uint32_t)(uint16_t)pPath->tGameCoord.tSubtile.nPosX;
 }
 
 // 1.14d mac: 00180d0d
@@ -902,7 +902,7 @@ int32_t __stdcall GetYPos(D2DynamicPathStrc * pPath) {
       exit(-1);
     }
 
-    return (uint32_t)pPath->Coords.tSubtile.nPosY;
+    return (uint32_t)pPath->tGameCoord.tSubtile.nPosY;
 }
 
 int32_t __stdcall GetPrecisionX(D2DynamicPathStrc * pPath) {
@@ -911,7 +911,7 @@ int32_t __stdcall GetPrecisionX(D2DynamicPathStrc * pPath) {
       exit(-1);
     }
 
-    return pPath->Coords.tFixed.x;
+    return pPath->tGameCoord.tFixed.x;
 }
 
 int32_t __stdcall GetPrecisionY(D2DynamicPathStrc * pPath) {
@@ -920,17 +920,17 @@ int32_t __stdcall GetPrecisionY(D2DynamicPathStrc * pPath) {
       exit(-1);
     }
 
-    return pPath->Coords.tFixed.y;
+    return pPath->tGameCoord.tFixed.y;
 }
 
 // 1.14d mac: 00180dc7
 void __stdcall SetPrecisionX(D2DynamicPathStrc * pDynamicPath, int32_t nX) {
-    pDynamicPath->Coords.tFixed.x = nX;
+    pDynamicPath->tGameCoord.tFixed.x = nX;
 }
 
 // 1.14d mac: 00180dd4
 void __stdcall SetPrecisionY(D2DynamicPathStrc * pDynamicPath, int32_t nY) {
-    pDynamicPath->Coords.tFixed.y = nY;
+    pDynamicPath->tGameCoord.tFixed.y = nY;
 }
 
 LONG __stdcall GetScreenX(D2DynamicPathStrc * pDynamicPath) {
@@ -1100,8 +1100,8 @@ int32_t __stdcall GetCollisionType(D2DynamicPathStrc * pDynamicPath) {
 void __stdcall ChangeCollisionType(D2DynamicPathStrc * pDynamicPath, int32_t eCollisionFlag) {
     ROOM* pRoom = pDynamicPath->pRoom;
     D2PathPointStrc tCurrentPos;
-    tCurrentPos.nX = pDynamicPath->Coords.tSubtile.nPosX;
-    tCurrentPos.nY = pDynamicPath->Coords.tSubtile.nPosY;
+    tCurrentPos.nX = pDynamicPath->tGameCoord.tSubtile.nPosX;
+    tCurrentPos.nY = pDynamicPath->tGameCoord.tSubtile.nPosY;
     if (pRoom) {
       if (!pDynamicPath->hUnit || UnitGetType(pDynamicPath->hUnit) != UNIT_MISSILE) {
         Collision::RemoveCollisionType(pRoom, (uint32_t)tCurrentPos.nX, (uint32_t)tCurrentPos.nY, pDynamicPath->nCollisionPattern, pDynamicPath->nCollisionFlag);
@@ -1272,7 +1272,7 @@ uint8_t __stdcall GetMaxDistance(D2DynamicPathStrc * pDynamicPath) {
 eCollisionFlags __stdcall CheckAndGetCollisionFlag(D2DynamicPathStrc * pDynamicPath) {
     if (!pDynamicPath->dwVelocity) {
       eCollisionFlags eCollisionResult;
-      eCollisionResult = Collision::CheckCollisionBlockAllWidth(pDynamicPath->pRoom, (uint32_t)(uint16_t)pDynamicPath->Coords.tSubtile.nPosX, (uint32_t)pDynamicPath->Coords.tSubtile.nPosY, pDynamicPath->nUnitSize, 0x7fff);
+      eCollisionResult = Collision::CheckCollisionBlockAllWidth(pDynamicPath->pRoom, (uint32_t)(uint16_t)pDynamicPath->tGameCoord.tSubtile.nPosX, (uint32_t)pDynamicPath->tGameCoord.tSubtile.nPosY, pDynamicPath->nUnitSize, 0x7fff);
       pDynamicPath->eCollisionFlag = eCollisionResult;
     }
 
@@ -1489,8 +1489,8 @@ uint32_t __stdcall HasRemainingDistance(D2DynamicPathStrc * pDynamicPath) {
 // Attempts to build a single-step direct path from pDynamicPath's current position to its target unit. Snapshots the target's current X/Y into pDynamicPath-&gt;nTargetX/Y, validates both axes are within 99 units and non-zero, then writes a one-point path and advances along it. Sets flag bit 1 if the target falls outside the current room bounds. Returns dwPathPoints (1 on success, 0 on rejection).
 static uint32_t sBuildDirectPathToTarget(D2DynamicPathStrc * pDynamicPath) {
     D2PathPointStrc tOldCoords;
-    tOldCoords.nX = pDynamicPath->Coords.tSubtile.nPosX;
-    tOldCoords.nY = pDynamicPath->Coords.tSubtile.nPosY;
+    tOldCoords.nX = pDynamicPath->tGameCoord.tSubtile.nPosX;
+    tOldCoords.nY = pDynamicPath->tGameCoord.tSubtile.nPosY;
 
     pDynamicPath->nPathPointIndex = 0;
 
@@ -1662,7 +1662,7 @@ static uint8_t AimAtDoorSide(D2PathTypeArg * pPathTypeArg) {
     }
 
     if (Units::CheckIfObjectOrientationIs1(pTarget)) {
-      if (pDynamicPath->Coords.tSubtile.nPosY < (uint32_t)D2Common::Units::GetYPosFromDynamicPathUnitInline(pTarget)) {
+      if (pDynamicPath->tGameCoord.tSubtile.nPosY < (uint32_t)D2Common::Units::GetYPosFromDynamicPathUnitInline(pTarget)) {
         pDynamicPath->tTargetCoord.nY -= 2;
       } else {
         pDynamicPath->tTargetCoord.nY += 2;
@@ -1671,7 +1671,7 @@ static uint8_t AimAtDoorSide(D2PathTypeArg * pPathTypeArg) {
       return 2;
     }
 
-    if ((uint16_t)pDynamicPath->Coords.tSubtile.nPosX < (uint32_t)D2Common::Units::GetXPosFromDynamicPathUnitInline(pTarget)) {
+    if ((uint16_t)pDynamicPath->tGameCoord.tSubtile.nPosX < (uint32_t)D2Common::Units::GetXPosFromDynamicPathUnitInline(pTarget)) {
       pDynamicPath->tTargetCoord.nX -= 2;
     } else {
       pDynamicPath->tTargetCoord.nX += 2;
@@ -1762,8 +1762,8 @@ uint32_t __stdcall CalcPath(D2DynamicPathStrc * pPath, UNIT * pUnit, int32_t bIg
     }
 
     D2PathPointStrc tStart;
-    tStart.nX = pPath->Coords.tSubtile.nPosX;
-    tStart.nY = pPath->Coords.tSubtile.nPosY;
+    tStart.nX = pPath->tGameCoord.tSubtile.nPosX;
+    tStart.nY = pPath->tGameCoord.tSubtile.nPosY;
 
     D2PathTypeArg tPathInfo;
     tPathInfo.tStartCoord = tStart;
@@ -1893,8 +1893,8 @@ void __stdcall AllocDynamicPath(D2PoolManagerStrc * pMemory, ROOM * pRoom, int32
     pDynamicPath->nUnitSize = Units::UnitCalculateSizeX(pUnit);
     pDynamicPath->nCollisionPattern = GetInteractSize(pUnit, pDynamicPath->nUnitSize);
 
-    pDynamicPath->Coords.tFixed.x = (nX << 16) + 0x8000;
-    pDynamicPath->Coords.tFixed.y = (nY << 16) + 0x8000;
+    pDynamicPath->tGameCoord.tFixed.x = (nX << 16) + 0x8000;
+    pDynamicPath->tGameCoord.tFixed.y = (nY << 16) + 0x8000;
     pDynamicPath->dwVelocity = 0x800;
     pDynamicPath->pRoom = pRoom;
     pDynamicPath->nStepNum = 0;
@@ -1963,8 +1963,8 @@ void __stdcall AllocDynamicPath(D2PoolManagerStrc * pMemory, ROOM * pRoom, int32
       Unit::DrlgRoomAddUnitToRoom(pUnit, pDynamicPath->pRoom);
     }
 
-    int32_t nScreenX = (uint32_t)pDynamicPath->Coords.tFixed.x >> 11;
-    int32_t nScreenY = (uint32_t)pDynamicPath->Coords.tFixed.y >> 11;
+    int32_t nScreenX = (uint32_t)pDynamicPath->tGameCoord.tFixed.x >> 11;
+    int32_t nScreenY = (uint32_t)pDynamicPath->tGameCoord.tFixed.y >> 11;
     Drlg::Transform::MapWorldToScreenCoords(&nScreenX, &nScreenY);
     pDynamicPath->ScreenPos.x = nScreenX;
     pDynamicPath->ScreenPos.y = nScreenY;
@@ -1982,7 +1982,7 @@ void __stdcall SetDirectionToTarget(D2DynamicPathStrc * pDynamicPath, int32_t nT
     POINT tTarget;
     tTarget.x = nTargetX * 0x10000 + 0x8000;
     tTarget.y = nTargetY * 0x10000 + 0x8000;
-    uint32_t nDirection = Path::CalcDirectionFromPreciseCoords(pDynamicPath->Coords.tFixed, tTarget);
+    uint32_t nDirection = Path::CalcDirectionFromPreciseCoords(pDynamicPath->tGameCoord.tFixed, tTarget);
     if (bImmediate) {
       uint8_t nDirectionByte;
       nDirectionByte = (uint8_t)nDirection & 0x3f;
@@ -2016,7 +2016,7 @@ void __stdcall SetCorpseCollision(UNIT * pUnit, int32_t bServer) {
         RemoveUnitCollision(pUnit, 1);
       }
 
-      Collision::AddCollisionVector(pDynamicPath->pRoom, (uint32_t)(uint16_t)pDynamicPath->Coords.tSubtile.nPosX, (uint32_t)pDynamicPath->Coords.tSubtile.nPosY, 3, 3, 0x8000);
+      Collision::AddCollisionVector(pDynamicPath->pRoom, (uint32_t)(uint16_t)pDynamicPath->tGameCoord.tSubtile.nPosX, (uint32_t)pDynamicPath->tGameCoord.tSubtile.nPosY, 3, 3, 0x8000);
     }
 
     Path::SnapPositionToTile(pDynamicPath);

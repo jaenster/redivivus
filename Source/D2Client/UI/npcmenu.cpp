@@ -3830,7 +3830,7 @@ static bool sInlineNPCIsInteractableSideNpc(int32_t nNpcClassId) {
 
 // 1.14d mac: 000cb17c
 int __stdcall ShowSelectedDialogOption() {
-    D2SCmdPresetTalkMessageListStrc* pOverheadText;
+    D2SCmdPresetTalkMessageListStrc* pTextList;
     int32_t nSelectedIndex = Dialog::GetSelectedIndex(sgUIState.hDialogTalkMenu);
     int nDialogBaseOffset = D2NPCSpeech[sgUIState.nCainIdentifyGUID].bNoIntro ? 2 : 3;
     if (!(nSelectedIndex >= nDialogBaseOffset && sgUIState.bInteractingWithNpc)) {
@@ -3841,13 +3841,13 @@ int __stdcall ShowSelectedDialogOption() {
     if (pNpcUnit) {
       uint16_t wDialogStringId;
       int nMessageIndex = Dialog::GetSelectedIndex(sgUIState.hDialogTalkMenu) - nDialogBaseOffset;
-      pOverheadText = Text::GetOverheadGlobalPointer();
-      if (!pOverheadText) {
+      pTextList = Text::GetOverheadGlobalPointer();
+      if (!pTextList) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x710);
         exit(-1);
       }
 
-      wDialogStringId = D2Common::Text::GetMessageByIndex(pOverheadText, nMessageIndex);
+      wDialogStringId = D2Common::Text::GetMessageByIndex(pTextList, nMessageIndex);
       sgUIState.nScrollCompleteMode = wDialogStringId;
       if (sgUIState.bInteractingWithNpc) {
         pNpcUnit = UNIT::CUnit::UnitGetFromId(sgUIState.nCurrentInteractedNpcGUID, UNIT_MONSTER);
@@ -6994,7 +6994,7 @@ void __fastcall HandleNpcInteractionPacket(uint8_t nUpdateType, int32_t nUnitGUI
     uint16_t nMessage;
     bool bIsSideNpc;
     uint16_t nMsgTypeToFind;
-    D2SCmdPresetTalkMessageListStrc* pOverheadTextPtr;
+    D2SCmdPresetTalkMessageListStrc* pTextList;
     BOOL bMonInteractFlag;
     ::UNIT* pPlayerUnit_lcl;
     int32_t nLine;
@@ -7031,13 +7031,13 @@ void __fastcall HandleNpcInteractionPacket(uint8_t nUpdateType, int32_t nUnitGUI
       return;
     }
 
-    pOverheadTextPtr = Text::GetOverheadGlobalPointer();
-    if (!pOverheadTextPtr) {
+    pTextList = Text::GetOverheadGlobalPointer();
+    if (!pTextList) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 4192);
       exit(-1);
     }
 
-    nMessage = D2Common::Text::OverheadGetMessageType0(pOverheadTextPtr, 0);
+    nMessage = D2Common::Text::OverheadGetMessageType0(pTextList, 0);
     nLine = UnitGetClass(pNpcUnit);
     bMonInteractFlag = D2Common::DATATBLS::MonsterTbls::MonsterClassTestFlag(nLine, MONFLAG_INTERACT);
     if (bMonInteractFlag && nLine != 0x219 && nLine != 0x21a && nLine != 0x21b && nLine != 0x20f) {
@@ -7071,7 +7071,7 @@ void __fastcall HandleNpcInteractionPacket(uint8_t nUpdateType, int32_t nUnitGUI
       return;
     }
 
-    nMsgTypeToFind = D2Common::Text::OverheadGetMessageType1(pOverheadTextPtr, 0);
+    nMsgTypeToFind = D2Common::Text::OverheadGetMessageType1(pTextList, 0);
     if (UnitGetClass(pNpcUnit) != 0x20f) {
       UNIT::CUnit::TurnPlayerToFaceUnit(pNpcUnit);
     }

@@ -65,7 +65,7 @@ struct D2MissileCltCollideCtxStrc {
 #ifndef D2_DEFINED_D2MissileSrvDoFuncData
 #define D2_DEFINED_D2MissileSrvDoFuncData
 struct D2MissileSrvDoFuncData {
-    /* 0x00 */ int (__fastcall *pFunction)(struct UNIT *, void *);
+    /* 0x00 */ int (__fastcall *pfnUnitTest)(struct UNIT *, void *);
     /* 0x04 */ int nFlags;
 };
 

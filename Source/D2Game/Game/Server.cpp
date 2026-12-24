@@ -99,7 +99,7 @@ static D2UnitIdToNameFunc sgpfnGetDescription[5] = { &D2Game::GAME::Server::GetP
 static _RTL_CRITICAL_SECTION gQServerGameListCs = {}; D2_STATIC_GUARD(gQServerGameListCs, "gQServerGameListCs");
 static ::SGAMEDATA * gpQServerLockedGame = {}; D2_STATIC_GUARD(gpQServerLockedGame, "gpQServerLockedGame");
 static uint32_t hGameArray[1024] = {}; D2_STATIC_GUARD(hGameArray, "hGameArray");
-static TSExportTableSync<::SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0>* gpQServerGameState = 0; D2_STATIC_GUARD(gpQServerGameState, "gpQServerGameState");
+static TSExportTableSync<::SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0>* sgptGameDataTbl = 0; D2_STATIC_GUARD(sgptGameDataTbl, "sgptGameDataTbl");
 static int g_nMemoryCounter = 0; D2_STATIC_GUARD(g_nMemoryCounter, "g_nMemoryCounter");
 static int StartingAct = 0; D2_STATIC_GUARD(StartingAct, "StartingAct");
 static uint32_t maxMemoryUsage = 0; D2_STATIC_GUARD(maxMemoryUsage, "maxMemoryUsage");
@@ -342,7 +342,7 @@ int __stdcall FreeServer() {
     Clients::DeleteCriticalSections();
     /* LPCRITICAL_SECTION lpCriticalSection for DeleteCriticalSection */ DeleteCriticalSection(&gQServerGameListCs);
     UNIT::sunitproxy::FreeAllNpcItemTables();
-    gpQServerGameState = 0;
+    sgptGameDataTbl = 0;
     QServerNextToken = 1;
     StartingAct = 0;
     return 1;
@@ -367,14 +367,14 @@ uint32_t __fastcall IsTokenValid(uint16_t nToken) {
 }
 
 // 1.14d mac: 001abe46
-void __stdcall QServerSetGlobalInstance(TSExportTableSync<::SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0>* pQServerState, void * pInitState) {
+void __stdcall QServerSetGlobalInstance(TSExportTableSync<::SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0>* pQServerState, void * phGameList) {
     if (!pQServerState) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x15b);
       exit(-1);
     }
 
-    gpQServerGameState = pQServerState;
-    if (!pInitState) {
+    sgptGameDataTbl = pQServerState;
+    if (!phGameList) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x15d);
       exit(-1);
     }
@@ -1816,11 +1816,11 @@ void __fastcall RemoveObject(SCLIENT * pClient, ::UNIT * pUnit) {
       exit(-1);
     }
 
-    ROOM** ppClientRooms;
+    ROOM** phClientRooms;
     uint32_t nAdjacentCount;
-    D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pClientRoom, &ppClientRooms, (int*)&nAdjacentCount);
+    D2Common::DUNGEON::Dungeon::DrlgRoomGetAdjacentRoomsList(pClientRoom, &phClientRooms, (int*)&nAdjacentCount);
     for (uint32_t i = 0; i < nAdjacentCount; ++i) {
-      ROOM* pRoom = ppClientRooms[i];
+      ROOM* pRoom = phClientRooms[i];
       if (!pRoom) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x15c3);
         exit(-1);
@@ -2030,12 +2030,12 @@ void __fastcall FlushAllClientPackets(::SGAMEDATA * pGame, int32_t nUnused) {
 // Destroys a game by token using lock escalation. Locks csGameHash, looks up game, optionally notifies BattleNet service (fpCloseGame callback with player count and game time in seconds), acquires per-game lock, calls DestroyGame to tear down all units/rooms/quests, then frees game from hash-map and releases all locks.
 // 1.14d mac: 001ae938
 void __fastcall QServerDestroyGameByToken(uint32_t nToken) {
-    if (!gpQServerGameState) {
+    if (!sgptGameDataTbl) {
       return;
     }
 
-    TSExportTableSync<::SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0>* pQServerState = gpQServerGameState;
-    CCritSect* lpCriticalSection = &gpQServerGameState->tSync;
+    TSExportTableSync<::SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0>* pQServerState = sgptGameDataTbl;
+    CCritSect* lpCriticalSection = &sgptGameDataTbl->tSync;
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection->m_critsect);
     ::SGAMEDATA* pGame = pQServerState->TSHashTable<::SGAMEDATA, HASHKEY_NONE>::Ptr(nToken, &pQServerState->tKey);
     if (!pGame) {
@@ -2059,18 +2059,18 @@ void __fastcall QServerDestroyGameByToken(uint32_t nToken) {
 
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(pGame->_ptLock);
     DestroyGame(nToken, pGame);
-    gpQServerGameState->DeleteUnlock(pGame, -1);
+    sgptGameDataTbl->DeleteUnlock(pGame, -1);
 }
 
 // Locks global csGameHash, looks up game by token in hash-map, acquires per-game critical section, then releases global lock. Returns locked SGAMEDATA pointer or NULL if not found. Lock escalation pattern: global -> per-game -> release global, ensuring deadlock-free access to individual game state.
 // 1.14d mac: 001abd47
 ::SGAMEDATA * __fastcall QServerFindAndLockGame(uint32_t nToken) {
-    if (!gpQServerGameState) {
+    if (!sgptGameDataTbl) {
       return nullptr;
     }
 
-    TSExportTableSync<::SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0>* pQServerState = gpQServerGameState;
-    CCritSect* lpCriticalSection = &gpQServerGameState->tSync;
+    TSExportTableSync<::SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0>* pQServerState = sgptGameDataTbl;
+    CCritSect* lpCriticalSection = &sgptGameDataTbl->tSync;
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection->m_critsect);
     ::SGAMEDATA* pGame = pQServerState->TSHashTable<::SGAMEDATA, HASHKEY_NONE>::Ptr(nToken, &pQServerState->tKey);
     if (!pGame) {
@@ -2082,7 +2082,7 @@ void __fastcall QServerDestroyGameByToken(uint32_t nToken) {
       }
 
       /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(pGame->_ptLock);
-      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gpQServerGameState->tSync.m_critsect);
+      /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&sgptGameDataTbl->tSync.m_critsect);
     }
     return pGame;
 }
@@ -2780,7 +2780,7 @@ void __fastcall SetGameName(::SGAMEDATA * pGame, char * szGameName, uint32_t dwF
 // Server entry point called by the QServer when a client requests to join a game. Looks up the game token in DATA_LastGameServer under a critical section, locks the target game, creates the client record (CreateClient), and sends the game flags/state-1 packet. If BattleNet callbacks are registered, asynchronously requests the character data from the database (fpGetDatabaseCharacter) and returns; otherwise sends state-command 2 directly. On failure (game not found, client allocation failed) sends 0xB0 connection-terminated and kills the connection.
 void __fastcall SrvJoinGame(int32_t nClientId, uint16_t nGameToken, uint8_t byCharClass, char * szPlayerName, uint32_t dwCharFlags, char * pAccountName, uint32_t dwRealmData, uint8_t byLanguage, uint32_t dwCharData1, uint32_t dwCharData2, uint32_t dwCharData3, uint32_t dwCharData4, uint32_t dwCharData5) {
     BOOL bBadCodePtr;
-    if (!gpQServerGameState) {
+    if (!sgptGameDataTbl) {
       return;
     }
 
@@ -3255,7 +3255,7 @@ uint32_t __stdcall SrvRecvDatabaseCharacter(uint32_t nClientId, void * pSaveData
 // CreateBattleNetGame - Creates BNet multiplayer game. Same subsystem init as SP but with 0x8000 pool size. Registers token on QSERVER, sets game metadata (name/pass/desc/difficulty/expansion/itemformat/seed).
 // @sourcefile .\GAME\Game.cpp
 uint32_t __stdcall CreateBattleNetGame(char * szGameName, char * szGamePassword, char * szGameDescription, eD2ArenaFlags flags, uint8_t bTemplate, uint8_t bReserved, uint8_t bLadder, uint16_t * pServerTokenOut) {
-    if (!gpQServerGameState) {
+    if (!sgptGameDataTbl) {
       return 0;
     }
 
@@ -3264,12 +3264,12 @@ uint32_t __stdcall CreateBattleNetGame(char * szGameName, char * szGamePassword,
       return 0;
     }
 
-    TSExportTableSync<::SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0>* self = gpQServerGameState;
+    TSExportTableSync<::SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0>* self = sgptGameDataTbl;
 
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gpQServerGameState->tSync.m_critsect);
+    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&sgptGameDataTbl->tSync.m_critsect);
     uint32_t nHashToken = self->GenerateUniqueHandle();
     ::SGAMEDATA* pGame = self->TSHashTable<::SGAMEDATA, HASHKEY_NONE>::New(nHashToken, &self->tKey, 0, 0);
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gpQServerGameState->tSync.m_critsect);
+    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&sgptGameDataTbl->tSync.m_critsect);
     if (!pGame) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x319);
       exit(-1);
@@ -3345,15 +3345,15 @@ uint32_t __stdcall CreateBattleNetGame(char * szGameName, char * szGamePassword,
 // @sourcefile .\GAME\Game.cpp
 // 1.14d mac: 001ac3f3
 void __fastcall CreateSingleplayerGame(int32_t nClientId, char * szGameName, eD2HostGameType neD2HostGameType, PLAYER_CLASS ePlayerClass, char * szCharName, int32_t nArena, eD2ArenaFlags eArenaFlags, uint8_t nTemplate, uint8_t nArenaReserved1, uint8_t nArenaReserved2, uint8_t nDifficulty, uint8_t nLanguageCode, uint32_t dwUnused, uint32_t dwUnused2) {
-    if (!gpQServerGameState) {
+    if (!sgptGameDataTbl) {
       return;
     }
 
-    TSExportTableSync<::SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0>* pGameState = gpQServerGameState;
+    TSExportTableSync<::SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0>* pGameState = sgptGameDataTbl;
     EnterCriticalSection(&pGameState->tSync.m_critsect);
     uint32_t dwGameToken = pGameState->GenerateUniqueHandle();
     ::SGAMEDATA* pGame = pGameState->TSHashTable<::SGAMEDATA, HASHKEY_NONE>::New(dwGameToken, &pGameState->tKey, 0, 0);
-    LeaveCriticalSection(&gpQServerGameState->tSync.m_critsect);
+    LeaveCriticalSection(&sgptGameDataTbl->tSync.m_critsect);
     if (!pGame) {
       return;
     }

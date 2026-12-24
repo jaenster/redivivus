@@ -101,7 +101,7 @@ BOOL __fastcall HitTest(::D2WinAnimImage * pAnim) {
     memset(&sGfxData, 0, sizeof(sGfxData));
     sGfxData.pDC6 = pDC6;
     sGfxData.nDirection = 0;
-    sGfxData.nFrameNumber = 0;
+    sGfxData.dwCel = 0;
     DC6Block* pDC6Block = D2CMP::SRC::CelCmp::GetDC6BlockFromGfxData(&sGfxData);
     nPosX = pAnim->sControl.dwPosX;
     nPosY = pAnim->sControl.dwPosY;
@@ -230,7 +230,7 @@ BOOL __fastcall Draw(::D2WinAnimImage * pAnim) {
       pDC6Block = pAnim->nStaticFrameDelay;
       sGfxData.pDC6 = pDC6;
       sGfxData.nDirection = 0;
-      sGfxData.nFrameNumber = 0;
+      sGfxData.dwCel = 0;
       pFirstDC6Block = D2CMP::SRC::CelCmp::GetDC6BlockFromGfxData(&sGfxData);
       nLine = D2CMP::SRC::CelCmp::GetDC6OffsetY(pFirstDC6Block);
       nPosY -= nLine;
@@ -238,13 +238,13 @@ BOOL __fastcall Draw(::D2WinAnimImage * pAnim) {
       nPosX -= nLine;
     }
     if (pDC6) {
-      sGfxData.nFrameNumber = pAnim->nCurrentFrame;
+      sGfxData.dwCel = pAnim->nCurrentFrame;
       sGfxData.pDC6 = pDC6;
       D2gfx::D2GFX::DrawImage(&sGfxData, nPosX, nPosY, -1, nDrawMode, nullptr);
     }
     if (pOverlayDC6) {
       sGfxData.pDC6 = pOverlayDC6;
-      sGfxData.nFrameNumber = pAnim->nCurrentFrame;
+      sGfxData.dwCel = pAnim->nCurrentFrame;
       D2gfx::D2GFX::DrawImage(&sGfxData, nPosX, nPosY, -1, eOverlayDrawMode, nullptr);
     }
     if (!(pDC6Block && nFrameCount > 1 && pAnim->bAnimate)) {
@@ -324,8 +324,8 @@ BOOL __stdcall SetAnimate(::D2WinAnimImage * pAnim, BOOL bAnimate) {
     ::D2WinAnimImage* pNewAnimImage = D2_NEW_AT(::D2WinAnimImage, ".\\D2WinAnimImage.cpp", 0x1c);
     memset(pNewAnimImage, 0, sizeof(*pNewAnimImage));
     pNewAnimImage->sControl.eType = D2WIN_IMAGE;
-    pNewAnimImage->sControl.dwState |= Fog::BitBuffer::gadwBitMasks[0];
-    dwState = pNewAnimImage->sControl.dwState | Fog::BitBuffer::gadwBitMasks[2];
+    pNewAnimImage->sControl.dwState |= Fog::BitBuffer::gdwBitMasks[0];
+    dwState = pNewAnimImage->sControl.dwState | Fog::BitBuffer::gdwBitMasks[2];
     pNewAnimImage->sControl.pDC6 = pDC6;
     pNewAnimImage->sControl.dwState = dwState;
     pNewAnimImage->sControl.dwPosX = nPosX;

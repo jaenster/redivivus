@@ -279,7 +279,7 @@
       "namespace": "D2Game::Quests::QUESTS::A1Q4",
       "calledFunctions": [
         "SendQuestStatePacket",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "SendQuestState"
       ],
       "usedTypes": [
@@ -1235,7 +1235,7 @@
         "SendStonesOrderToClient",
         "GetQuestDataByQuestNoInternal",
         "RollStonesOrder",
-        "UnitGetClient",
+        "UnitGetClientDebug",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",

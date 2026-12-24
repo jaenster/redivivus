@@ -201,15 +201,15 @@ static int __stdcall AllocNodeFromFreeList(D3DSubtileCacheStrc * pCache) {
 // fewer than 2 nodes are in use, otherwise RemoveNodeByIndex(nIndex-1) then
 // InsertNodeAtTail. Halts on line 199 (nIndex 0), 200 (nIndex > nMaxNodes) or 0xc9 (negative).
 // Provenance: 1.14d asm 006bacb0; Direct3D twin of PromoteNodeToMRU (0050f0f0).
-void __fastcall PromoteNodeToMRU(D3DSubtileCacheStrc * pCache, int nIndex) {
+void __fastcall PromoteNodeToMRU(D3DSubtileCacheStrc * tCache, int nIndex) {
     D3DSubtileCacheNodeStrc* pNode;
-    if (pCache->nNumItems <= 1) {
+    if (tCache->nNumItems <= 1) {
       return;
     }
     if (!nIndex) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 199);
       exit(-1);
-    } else if (nIndex > pCache->nMaxNumItems) {
+    } else if (nIndex > tCache->nMaxNumItems) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 200);
       exit(-1);
     } else {
@@ -218,8 +218,8 @@ void __fastcall PromoteNodeToMRU(D3DSubtileCacheStrc * pCache, int nIndex) {
         exit(-1);
       }
 
-      pNode = RemoveNodeByIndex(pCache, nIndex - 1);
-      InsertNodeAtTail(pNode, pCache);
+      pNode = RemoveNodeByIndex(tCache, nIndex - 1);
+      InsertNodeAtTail(pNode, tCache);
       return;
     }
 }
@@ -299,23 +299,23 @@ static inline void __fastcall EvictLRU(D3DSubtileCacheStrc * pCache) {
 }
 
 // @sourcefile .\Src\d3dSubtileCache.cpp
-void __fastcall Free(D3DSubtileCacheStrc * pCache, BOOL bInvalidateAll) {
+void __fastcall Free(D3DSubtileCacheStrc * tCache, BOOL bInvalidateAll) {
     int nNodeIndex;
     IUnknown* pComIface;
     IUnknown* pComIface2;
     D3DSubtileCacheNodeStrc* pNode;
-    if (!pCache) {
+    if (!tCache) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x60);
       exit(-1);
     }
-    if (!pCache->pNodeBuffer) {
-      if (pCache->nNumItems) {
+    if (!tCache->pNodeBuffer) {
+      if (tCache->nNumItems) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 99);
         exit(-1);
       }
     } else {
-      for (nNodeIndex = 0; nNodeIndex <= pCache->nMaxNumItems - 1; nNodeIndex++) {
-        pNode = &pCache->pNodeBuffer[nNodeIndex];
+      for (nNodeIndex = 0; nNodeIndex <= tCache->nMaxNumItems - 1; nNodeIndex++) {
+        pNode = &tCache->pNodeBuffer[nNodeIndex];
         pComIface = *(IUnknown**)&pNode->pTexture;
         if (pComIface) {
           pComIface->Release();
@@ -329,16 +329,16 @@ void __fastcall Free(D3DSubtileCacheStrc * pCache, BOOL bInvalidateAll) {
         }
       }
       if (bInvalidateAll) {
-        while (pCache->nNumItems) {
-          EvictLRU(pCache);
+        while (tCache->nNumItems) {
+          EvictLRU(tCache);
         }
       }
-      if (pCache->pNodeBuffer) {
-        D2_FREE_AT(pCache->pNodeBuffer, ".\\Src\\d3dSubtileCache.cpp", 0x82);
-        pCache->pNodeBuffer = 0;
+      if (tCache->pNodeBuffer) {
+        D2_FREE_AT(tCache->pNodeBuffer, ".\\Src\\d3dSubtileCache.cpp", 0x82);
+        tCache->pNodeBuffer = 0;
       }
 
-      memset(pCache, 0, sizeof(*pCache));
+      memset(tCache, 0, sizeof(*tCache));
     }
 }
 

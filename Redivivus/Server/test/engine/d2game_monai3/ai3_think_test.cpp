@@ -304,16 +304,16 @@ TEST_CASE("ai3 nest: the mosquito nest waits out of range, on cooldown and past 
     ThinkAs(&AI::ThinkMosquitoNest, pGame, pMon, kSuckerNest, f.Player(), 3, 0);
     CHECK(ThinkIn(pGame, pMon) == 25);
     CHECK(V(pAi->nArgs[1]) == 0);
-    // More spawns than aip1: UNITFLAG_NOTC set (CommandSkillAtPosition follows).
-    pMon->eUnitFlags &= ~UNITFLAG_NOTC;
+    // More spawns than aip1: UNIT_MASK_SPAWNNOITEM set (CommandSkillAtPosition follows).
+    pMon->eUnitFlags &= ~UNIT_MASK_SPAWNNOITEM;
     pAi->nArgs[1] = Aip(kSuckerNest, pGame, 1) + 1;
     ThinkAs(&AI::ThinkMosquitoNest, pGame, pMon, kSuckerNest, f.Player(), 3, 0);
-    CHECK((V(pMon->eUnitFlags) & UNITFLAG_NOTC) != 0);
-    pMon->eUnitFlags &= ~UNITFLAG_NOTC;
+    CHECK((V(pMon->eUnitFlags) & UNIT_MASK_SPAWNNOITEM) != 0);
+    pMon->eUnitFlags &= ~UNIT_MASK_SPAWNNOITEM;
     // At aip1 exactly it is not past the cap.
     pAi->nArgs[1] = Aip(kSuckerNest, pGame, 1);
     ThinkAs(&AI::ThinkMosquitoNest, pGame, pMon, kSuckerNest, f.Player(), 3, 0);
-    CHECK((V(pMon->eUnitFlags) & UNITFLAG_NOTC) == 0);
+    CHECK((V(pMon->eUnitFlags) & UNIT_MASK_SPAWNNOITEM) == 0);
     f.Free(pMon);
 }
 

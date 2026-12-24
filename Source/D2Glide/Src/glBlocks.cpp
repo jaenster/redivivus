@@ -350,12 +350,12 @@ open_failed:
       return;
     }
 
-    gnBinkGlideXOffset = RENDERER_nWindowWidth - gpBinkVideoGlide->Width >> 1;
+    gnBinkGlideXOffset = gnBufferWidth - gpBinkVideoGlide->Width >> 1;
     if (gnBinkGlideXOffset & 3) {
       gnBinkGlideXOffset = (gnBinkGlideXOffset | 3) + 1;
     }
 
-    gnBinkGlideYOffset = RENDERER_nWindowHeight - gpBinkVideoGlide->Height >> 1;
+    gnBinkGlideYOffset = gnBufferHeight - gpBinkVideoGlide->Height >> 1;
     {
       const DWORD dwEndTick = GetTickCount() + 500;
       for (;;) {

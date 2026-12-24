@@ -789,7 +789,7 @@ BOOL __fastcall SrvDoFuncSpawnMinionAtCoords(::SGAMEDATA * pGame, ::UNIT * pUnit
     ::UNIT* pMinion = Monster::Create::SpawnMonsterAtRoomPos(pGame, pRoom, nX, nY, nClassId, eAnimMode, 1, 0);
     if (pMinion) {
       short int nOverlayId;
-      pMinion->eUnitFlags |= UNITFLAG_NOXP | UNITFLAG_NOTC;
+      pMinion->eUnitFlags |= UNITFLAG_NOXP | UNIT_MASK_SPAWNNOITEM;
       nOverlayId = pSkillsTxtBase->sumoverlay;
       if (nOverlayId >= 0 && (int)nOverlayId < D2Common::ITEMS::Items::sgptDataTable->nTxtOverlaySize) {
         D2Common::Units::SetOverlay(pMinion, (int)nOverlayId, 0);
@@ -1223,7 +1223,7 @@ int __fastcall ResurrectUnit(::SGAMEDATA * pGame, ::UNIT * pUnit) {
     if (pUnit) {
       pUnit->eUnitFlags |= UNITFLAG_ISVALIDTARGET | UNITFLAG_CANBEATTACKED | UNITFLAG_TARGETABLE;
       if (UnitGetType(pUnit) == UNIT_MONSTER) {
-        pUnit->eUnitFlags |= UNITFLAG_NOXP | UNITFLAG_NOTC;
+        pUnit->eUnitFlags |= UNITFLAG_NOXP | UNIT_MASK_SPAWNNOITEM;
         Monster::RescheduleThink(pGame, pUnit);
         Monster::MonsterRegion::DecreaseMonKillCount(pGame->pMonsterRegion, pUnit);
         Quests::QUESTS::AttachToUnit(pGame, pUnit, pRoom, 0);
@@ -1614,7 +1614,7 @@ BOOL __fastcall SrvDoFuncFireRandomMultiMissile(::SGAMEDATA * pGame, ::UNIT * pU
     sSkillArg.nY = D2Common::Units::UnitGetGameY(pUnit);
     sSkillArg.nSkillLevel = nSkillLvl;
     sSkillArg.nMissileTxtNo = eMissile;
-    sSkillArg.fpFunction = RandomizeMissilePath;
+    sSkillArg.pfnModify = RandomizeMissilePath;
     BOOL bHasTarget = SkillsServer::GetTargetOrCursorPos(pGame, pUnit, (uint32_t*)&sSkillArg.nUnitX, (uint32_t*)&sSkillArg.nUnitY);
     if (!bHasTarget) {
       return 0;
@@ -2206,7 +2206,7 @@ BOOL __fastcall SrvDoFuncFireMissileBodyPart10(::SGAMEDATA * pGame, ::UNIT * pUn
       if (pUnit) {
         pUnit->eUnitFlags |= UNITFLAG_SKSRVDOFUNC;
       }
-      if (pSkillsTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) {
+      if (pSkillsTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gdwBitMasks[1]) {
         SkillsServer::CreateMissileFromUnit(pGame, (eMissilesId)nMissileId, pUnit, eSkill, nSkillLvl, 0, 0, 0, 0, 0);
       } else {
         SkillsServer::CreatingAMissile(pGame, (eMissilesId)nMissileId, pUnit, eSkill, nSkillLvl, 0, 0, 0, 0, 0);
@@ -2252,7 +2252,7 @@ BOOL __fastcall SrvDoFuncFireMissileBodyPart11(::SGAMEDATA * pGame, ::UNIT * pUn
       if (pUnit) {
         pUnit->eUnitFlags |= UNITFLAG_SKSRVDOFUNC;
       }
-      if (pSkillsTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) {
+      if (pSkillsTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gdwBitMasks[1]) {
         SkillsServer::CreateMissileFromUnit(pGame, (eMissilesId)nMissileId, pUnit, eSkill, nSkillLvl, 0, 0, 0, 0, 0);
       } else {
         SkillsServer::CreatingAMissile(pGame, (eMissilesId)nMissileId, pUnit, eSkill, nSkillLvl, 0, 0, 0, 0, 0);
@@ -2294,7 +2294,7 @@ BOOL __fastcall SrvDoFuncFireArrowModMissile(::SGAMEDATA * pGame, ::UNIT * pUnit
       return 0;
     }
 
-    if (pSkillsTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) {
+    if (pSkillsTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gdwBitMasks[1]) {
       SkillsServer::CreateMissileFromUnit(pGame, eMissileId, pUnit, eSkill, nSkillLvl, 0, 0, 0, 0, 0);
       return 1;
     }

@@ -427,7 +427,7 @@ static ::UNIT * __stdcall sSpawnMonsterWithCollisionObj(::SGAMEDATA * pGame, ROO
     }
 
     int16_t nSpawnFlags = 0;
-    if (pMonStats->aFlagBytes[2] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2]) {
+    if (pMonStats->aFlagBytes[2] & (uint8_t)Fog::BitBuffer::gdwBitMasks[2]) {
       nSpawnFlags = 8;
     }
 
@@ -646,7 +646,7 @@ static inline int SPAWN_SanitizeClassId(int nClassId) {
           nClassId = sCheckSpawnForLevel(D2Common::Monsters::MONSTERS::GetMonsterBaseId(pRoom, D2Common::DATATBLS::MonsterTbls::CheckMonStatId(nClassId)), eLevelId);
           int16_t nSpawnFlags = 0;
           D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(nClassId);
-          if (pMonStatsTxt->aFlagBytes[2] & Fog::BitBuffer::gadwBitMasks[2]) {
+          if (pMonStatsTxt->aFlagBytes[2] & Fog::BitBuffer::gdwBitMasks[2]) {
             nSpawnFlags = 8;
           }
 

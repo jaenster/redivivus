@@ -219,10 +219,10 @@ BOOL __fastcall CltDoFuncBarGrimWard(::UNIT * pUnit, eD2Skills eSkill, int32_t n
     if (!pMonStats2) {
       return 0;
     }
-    if (Fog::BitBuffer::gadwBitMasks[3] & pMonStats2->aFlagBytes[1]) {
+    if (Fog::BitBuffer::gdwBitMasks[3] & pMonStats2->aFlagBytes[1]) {
       eCorpseMissile = (eMissilesId)pSkillTxt->cltmissile[3];
     } else {
-      if (Fog::BitBuffer::gadwBitMasks[2] & pMonStats2->aFlagBytes[1]) {
+      if (Fog::BitBuffer::gdwBitMasks[2] & pMonStats2->aFlagBytes[1]) {
         eCorpseMissile = (eMissilesId)pSkillTxt->cltmissile[2];
       }
     }
@@ -322,7 +322,7 @@ static BOOL __stdcall sCanUseAtLocation(::UNIT * pUnit, int32_t nX, int32_t nY, 
     if (!pRoom) {
       return 0;
     }
-    if (!(pSkillTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]) && D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(pRoom)) {
+    if (!(pSkillTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gdwBitMasks[0]) && D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(pRoom)) {
       return 0;
     }
 

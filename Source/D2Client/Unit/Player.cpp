@@ -540,7 +540,7 @@ static uint32_t __stdcall sCheckSkillUsability(D2SkillStrc * * ppSkill, int * pn
       if (!pSkillsTxt) {
         return 0;
       }
-      if (nUsabilityCode > 0 && (nUsabilityCode <= 2 || nUsabilityCode == 4) && pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[4]) {
+      if (nUsabilityCode > 0 && (nUsabilityCode <= 2 || nUsabilityCode == 4) && pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gdwBitMasks[4]) {
         pSkill = D2Common::Skills::GetSkillByEnum(pUnit, SKILL_ATTACK);
         *ppSkill = pSkill;
         nUsabilityCode = PlrSkills::CanUseSkillCheck(pUnit, pSkill);
@@ -1154,7 +1154,7 @@ static void __stdcall sInteractWithUnitByType(UNIT_TYPE eTargetUnitType, int32_t
         }
         case UNIT_MONSTER: {
           D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(!pTargetUnit ? -1 : UnitGetClass(pTargetUnit));
-          if (pMonStatsTxt && (pMonStatsTxt->aFlagBytes[MONFLAG_INTERACT >> 3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[MONFLAG_INTERACT & 7])) {
+          if (pMonStatsTxt && (pMonStatsTxt->aFlagBytes[MONFLAG_INTERACT >> 3] & (uint8_t)Fog::BitBuffer::gdwBitMasks[MONFLAG_INTERACT & 7])) {
             nInteractRange = 2;
           } else {
             nInteractRange = 5;
@@ -1169,7 +1169,7 @@ static void __stdcall sInteractWithUnitByType(UNIT_TYPE eTargetUnitType, int32_t
 check_range:
     if (pTarget && UnitGetType(pTarget) == UNIT_MONSTER) {
       D2MonStatsTxt* pMonStatsTxt = PLAYER_GetMonStatsLineInline(!pTargetUnit ? -1 : UnitGetClass(pTargetUnit));
-      if (pMonStatsTxt && (pMonStatsTxt->aFlagBytes[1] & Fog::BitBuffer::gadwBitMasks[1]) && (pMonStatsTxt->aFlagBytes[1] & Fog::BitBuffer::gadwBitMasks[0])) {
+      if (pMonStatsTxt && (pMonStatsTxt->aFlagBytes[1] & Fog::BitBuffer::gdwBitMasks[1]) && (pMonStatsTxt->aFlagBytes[1] & Fog::BitBuffer::gdwBitMasks[0])) {
         if (pTarget->pPath.pDynamicPath) {
           D2Common::PATH::DynamicPath::ZeroPathPointsSize(pTarget->pPath.pDynamicPath);
         }
@@ -1243,14 +1243,14 @@ static uint32_t sInputCheckSkillAction(D2UnderMouseStrc * pUnderMouse) {
       }
 
       pRoom = D2Common::Units::UnitGetRoom(pUnderMouse->hUnit);
-      if (!(pSkillsTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0])) {
+      if (!(pSkillsTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gdwBitMasks[0])) {
         bRoomInTown = D2Common::DUNGEON::Dungeon::DungeonTestRoomTown(pRoom);
         if (bRoomInTown) {
           UnitSnd::PlayPlayerSound(pUnderMouse->hUnit, 0x18);
           return 0;
         }
       }
-      if (pSkillsTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[4]) {
+      if (pSkillsTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gdwBitMasks[4]) {
         return 0;
       }
     }
@@ -1402,7 +1402,7 @@ static uint32_t sSkillIsPassiveSkill(D2SkillStrc * pSkill) {
       } else {
         pSkillsTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId;
       }
-      if (pSkillsTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]) {
+      if (pSkillsTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gdwBitMasks[0]) {
         return 1;
       }
     }
@@ -1445,7 +1445,7 @@ static void sInputExecuteSkillCommand(D2UnderMouseStrc * pUnderMouse) {
       switch ((int)UnitGetType(pUnit)) {
         case UNIT_OBJECT:
         case UNIT_ITEM:
-          if (!(pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[3])) {
+          if (!(pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gdwBitMasks[3])) {
             goto cast_or_move_to_point;
           }
           bForceInteract = TRUE;
@@ -1456,7 +1456,7 @@ static void sInputExecuteSkillCommand(D2UnderMouseStrc * pUnderMouse) {
       }
     }
 
-    if (UnitGetType(pUnit) != UNIT_MONSTER || !CUnit::IsActive(pUnit) || (pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0])) {
+    if (UnitGetType(pUnit) != UNIT_MONSTER || !CUnit::IsActive(pUnit) || (pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gdwBitMasks[0])) {
       goto use_on_target_unit;
     }
 
@@ -1510,7 +1510,7 @@ use_on_target_unit:
         D2SkillStrc* pSkill = *ppSkill;
         if (pSkill) {
           D2SkillsTxt* pSkillsTxt2 = D2Common::Skills::GetSkillsTxt(pSkill);
-          if (pSkillsTxt2 && (pSkillsTxt2->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[3])) {
+          if (pSkillsTxt2 && (pSkillsTxt2->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gdwBitMasks[3])) {
             if (!sCheckSkillUsability(ppSkill, nullptr, pUnderMouse->hUnit)) {
               return;
             }
@@ -1521,7 +1521,7 @@ use_on_target_unit:
 
         int bIsInteractable = pUnit->eUnitFlags >> 2 & 1;
         if (bIsInteractable) {
-          if (!(pSkillsTxt->aFlagBytes[3] & Fog::BitBuffer::gadwBitMasks[1]) && !(pSkillsTxt->aFlagBytes[3] & Fog::BitBuffer::gadwBitMasks[2])) {
+          if (!(pSkillsTxt->aFlagBytes[3] & Fog::BitBuffer::gdwBitMasks[1]) && !(pSkillsTxt->aFlagBytes[3] & Fog::BitBuffer::gdwBitMasks[2])) {
             bIsInteractable = CUnit::CanInteractWith(pPlayerUnit_lcl, pUnit);
           }
           if (bIsInteractable) {
@@ -1577,7 +1577,7 @@ use_on_target_unit:
       }
 
       D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::MonStatsGetLine(UnitGetClass(pUnit));
-      if (pMonStatsTxt && (pMonStatsTxt->aFlagBytes[MONFLAG_INTERACT >> 3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[MONFLAG_INTERACT & 7])) {
+      if (pMonStatsTxt && (pMonStatsTxt->aFlagBytes[MONFLAG_INTERACT >> 3] & (uint8_t)Fog::BitBuffer::gdwBitMasks[MONFLAG_INTERACT & 7])) {
         sInteractWithUnitByType(UNIT_MONSTER, nTargetUnitGUID, pUnderMouse);
         return;
       }

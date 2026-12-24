@@ -354,13 +354,13 @@ BOOL __stdcall FreeLeadingFormControls()
       return 1;
     }
 
-    while (sgtWindowData.pDeadChildren && !(sgtWindowData.pDeadChildren->dwState & Fog::BitBuffer::gadwBitMasks[0])) {
+    while (sgtWindowData.pDeadChildren && !(sgtWindowData.pDeadChildren->dwState & Fog::BitBuffer::gdwBitMasks[0])) {
       D2ControlStrc* pNext = sgtWindowData.pDeadChildren->pNext;
       D2_FREE_AT(sgtWindowData.pDeadChildren, ".\\Src\\D2WinMain.cpp", 0x25a);
       sgtWindowData.pDeadChildren = pNext;
     }
 
-    while (sgtWindowData.pDeadChildren && !(sgtWindowData.pDeadChildren->dwState & Fog::BitBuffer::gadwBitMasks[1])) {
+    while (sgtWindowData.pDeadChildren && !(sgtWindowData.pDeadChildren->dwState & Fog::BitBuffer::gdwBitMasks[1])) {
       D2ControlStrc* pNext = sgtWindowData.pDeadChildren->pNext;
       D2_FREE_AT(sgtWindowData.pDeadChildren, ".\\Src\\D2WinMain.cpp", 0x263);
       sgtWindowData.pDeadChildren = pNext;
@@ -540,11 +540,11 @@ void __fastcall SetControlVisible(D2ControlStrc * pControl, BOOL bVisible) {
       return;
     }
     if (bVisible) {
-      pControl->dwState |= Fog::BitBuffer::gadwBitMasks[0];
+      pControl->dwState |= Fog::BitBuffer::gdwBitMasks[0];
       return;
     }
 
-    pControl->dwState &= Fog::BitBuffer::gadwInvBitMasks[0];
+    pControl->dwState &= Fog::BitBuffer::gdwInvBitMasks[0];
 }
 
 // Returns bit 0 of control flags (offset +8), checking visibility/enabled state. Halts on null pointer.
@@ -555,10 +555,10 @@ BOOL __fastcall GetControlVisible(D2ControlStrc * pChild) {
       exit(-1);
     }
 
-    return pChild->dwState & Fog::BitBuffer::gadwBitMasks[0];
+    return pChild->dwState & Fog::BitBuffer::gdwBitMasks[0];
 }
 
-// Sets (bActive != 0) or clears bit 2 (gadwBitMasks[2] = 4) of pChild->dwState (+0x8); halts (line 844) on NULL.
+// Sets (bActive != 0) or clears bit 2 (gdwBitMasks[2] = 4) of pChild->dwState (+0x8); halts (line 844) on NULL.
 // Every control constructor sets this bit and every control Draw/Push/Key/Mouse handler skips the control while it is clear, so it is the active flag (drawn and takes input), not a disabled flag.
 // Provenance: asm 004f9740..004f9779; set at creation e.g. 005012d3 (D2WinButton), tested e.g. 005010c1 (button Push), 004fbf71 (textbox Draw).
 // 1.14d mac: 0004b01b
@@ -568,14 +568,14 @@ void __fastcall SetControlActive(D2ControlStrc * pChild, BOOL bActive) {
       exit(-1);
     }
     if (bActive) {
-      pChild->dwState |= Fog::BitBuffer::gadwBitMasks[2];
+      pChild->dwState |= Fog::BitBuffer::gdwBitMasks[2];
       return;
     }
 
-    pChild->dwState &= Fog::BitBuffer::gadwInvBitMasks[2];
+    pChild->dwState &= Fog::BitBuffer::gdwInvBitMasks[2];
 }
 
-// Returns pChild->dwState & gadwBitMasks[2], the active bit SetControlActive sets; halts (line 858) on NULL.
+// Returns pChild->dwState & gdwBitMasks[2], the active bit SetControlActive sets; halts (line 858) on NULL.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 BOOL __fastcall IsControlActive(D2ControlStrc * pChild) {
     if (!pChild) {
@@ -583,7 +583,7 @@ BOOL __fastcall IsControlActive(D2ControlStrc * pChild) {
       exit(-1);
     }
 
-    return pChild->dwState & Fog::BitBuffer::gadwBitMasks[2];
+    return pChild->dwState & Fog::BitBuffer::gdwBitMasks[2];
 }
 
 // Tests if the current mouse position (gptMouse) is inside the specified RECT using PtInRect
@@ -610,7 +610,7 @@ void __stdcall DrawCursorOOG() {
     gnCursorDrawPosX = gptMouse.x;
     gnCursorDrawPosY = gptMouse.y;
     memset(&sGfxData, 0, sizeof(sGfxData));
-    sGfxData.nFrameNumber = D2GFX::gnCursorDC6FrameNumber;
+    sGfxData.dwCel = D2GFX::gnCursorDC6FrameNumber;
     sGfxData.pDC6 = pDC6;
     sGfxData.nDirection = 0;
     D2gfx::D2GFX::DrawImage(&sGfxData, gptMouse.x <= 0 ? 0 : gptMouse.x, (gptMouse.y <= 0 ? 0 : gptMouse.y) - 1, -1, DRAW_SOLID, nullptr);
@@ -661,13 +661,13 @@ void __stdcall RendererDrawOutOfGameScene() {
         memset(&sGfxData, 0, sizeof(sGfxData));
         sGfxData.pDC6 = gpOutOfGameBackgroundDC6;
         sGfxData.nDirection = 0;
-        sGfxData.nFrameNumber = 0;
+        sGfxData.dwCel = 0;
         nPosition = 0x100;
         do {
           nPositionX = 0;
           do {
             D2gfx::D2GFX::DrawImage(&sGfxData, nPositionX, nPosition, -1, DRAW_SOLID, nullptr);
-            sGfxData.nFrameNumber++;
+            sGfxData.dwCel++;
             nPositionX += 0x100;
           } while (nPositionX < 0x400);
 
@@ -677,13 +677,13 @@ void __stdcall RendererDrawOutOfGameScene() {
         nPosition = 0;
         do {
           D2gfx::D2GFX::DrawImage(&sGfxData, nPosition, nScreenHeight - 1, -1, DRAW_SOLID, nullptr);
-          sGfxData.nFrameNumber++;
+          sGfxData.dwCel++;
           nPosition += 0x100;
         } while (nPosition < 0x400);
       }
 
       for (pForm = sgtWindowData.pFormsList; pForm; pForm = pForm->pNext) {
-        if (pForm->fpDraw && !(pForm->dwState & Fog::BitBuffer::gadwBitMasks[3])) {
+        if (pForm->fpDraw && !(pForm->dwState & Fog::BitBuffer::gdwBitMasks[3])) {
           pForm->fpDraw(pForm);
         }
       }
@@ -694,7 +694,7 @@ void __stdcall RendererDrawOutOfGameScene() {
       }
 
       for (pForm = sgtWindowData.pFormsList; pForm; pForm = pForm->pNext) {
-        if (pForm->fpDraw && pForm->dwState & Fog::BitBuffer::gadwBitMasks[3]) {
+        if (pForm->fpDraw && pForm->dwState & Fog::BitBuffer::gdwBitMasks[3]) {
           pForm->fpDraw(pForm);
         }
       }
@@ -1195,7 +1195,7 @@ void __stdcall InputFormMouseWheel(PARAMS * pMsg) {
     if (pActiveForm) {
       D2ControlStrc* pControl = pActiveForm;
       do {
-        if (pControl->eType == D2WIN_SCROLLBAR && pControl->dwState & Fog::BitBuffer::gadwBitMasks[2] && pControl->dwState & Fog::BitBuffer::gadwBitMasks[0] && D2WinScrollbar::GetMaxValue((::D2WinScrollbar*)pControl) > 0) {
+        if (pControl->eType == D2WIN_SCROLLBAR && pControl->dwState & Fog::BitBuffer::gdwBitMasks[2] && pControl->dwState & Fog::BitBuffer::gdwBitMasks[0] && D2WinScrollbar::GetMaxValue((::D2WinScrollbar*)pControl) > 0) {
           pClosestScrollbar = (::D2WinScrollbar*)FindClosestControlToMouse(&pClosestScrollbar->sControl, pControl);
         }
         pControl = pControl->pNext;
@@ -1222,11 +1222,11 @@ void __stdcall SetCursorVisible(BOOL bVisible) {
 // 1.14d mac: 0004b557
 void __stdcall SetUnsetFlag0x08(D2ControlStrc * pControl, int32_t bSet) {
     if (bSet) {
-      pControl->dwState |= Fog::BitBuffer::gadwBitMasks[3];
+      pControl->dwState |= Fog::BitBuffer::gdwBitMasks[3];
       return;
     }
 
-    pControl->dwState &= Fog::BitBuffer::gadwInvBitMasks[3];
+    pControl->dwState &= Fog::BitBuffer::gdwInvBitMasks[3];
 }
 
 // Sets pFormFourth global to the specified control

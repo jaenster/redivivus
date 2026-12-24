@@ -345,7 +345,7 @@ static int32_t __stdcall UploadTextureToCache(D2D3DSpriteInfoStrc * pTexInfo, BY
     if (hResult) {
       DirectD3DLogError("Failed to unlock memory surface", hResult);
     }
-    if (gnD3DTextureCapFlags & Fog::BitBuffer::gadwBitMasks[10]) {
+    if (gnD3DTextureCapFlags & Fog::BitBuffer::gdwBitMasks[10]) {
       CopySurfacePixels(tCacheItem->lpddsDeviceSurface, lpddsMemory, pTexInfo->nTexHeight);
     } else {
       tCacheItem->lptexDevice->Load(lptexMemory);
@@ -542,12 +542,12 @@ static uint8_t __stdcall SetDrawModeAndGetAlpha(int nDrawMode) {
 // functions; 1.14d also keeps an unreferenced out-of-line copy (keep_ below).
 static inline BOOL IsSpriteOffscreen(D2D3DSpriteInfoStrc * pSpriteInfo, int nPosX, int nPosY) {
     nPosX += pSpriteInfo->nOffsetX;
-    if (nPosX > RENDERER_nWindowWidth || nPosX + pSpriteInfo->nWidth < 0) {
+    if (nPosX > gnBufferWidth || nPosX + pSpriteInfo->nWidth < 0) {
       return TRUE;
     }
 
     nPosY += pSpriteInfo->nOffsetY;
-    if (nPosY < 0 || nPosY - pSpriteInfo->nHeight >= RENDERER_nWindowHeight) {
+    if (nPosY < 0 || nPosY - pSpriteInfo->nHeight >= gnBufferHeight) {
       return TRUE;
     }
 
@@ -606,7 +606,7 @@ BOOL __fastcall DrawPerspectiveImage(D2GfxDataStrc * pData, int nPosX, int nPosY
 
     switch (nScreenMode) {
       case 1: {
-        float fShift = (float)(RENDERER_nWindowWidth / 4);
+        float fShift = (float)(gnBufferWidth / 4);
         aVertices[0].fX -= fShift;
         aVertices[1].fX -= fShift;
         aVertices[2].fX -= fShift;
@@ -614,7 +614,7 @@ BOOL __fastcall DrawPerspectiveImage(D2GfxDataStrc * pData, int nPosX, int nPosY
         break;
       }
       case 2: {
-        float fShift = (float)(RENDERER_nWindowWidth / 4);
+        float fShift = (float)(gnBufferWidth / 4);
         aVertices[0].fX += fShift;
         aVertices[1].fX += fShift;
         aVertices[2].fX += fShift;
@@ -623,8 +623,8 @@ BOOL __fastcall DrawPerspectiveImage(D2GfxDataStrc * pData, int nPosX, int nPosY
       }
     }
 
-    int nScreenWidth = RENDERER_nWindowWidth;
-    int nScreenHeight = RENDERER_nWindowHeight - 47;
+    int nScreenWidth = gnBufferWidth;
+    int nScreenHeight = gnBufferHeight - 47;
     if ((aVertices[0].fX >= 0.0f && aVertices[0].fX < nScreenWidth && aVertices[0].fY >= 0.0f && aVertices[0].fY < nScreenHeight)
         || (aVertices[1].fX >= 0.0f && aVertices[1].fX < nScreenWidth && aVertices[1].fY >= 0.0f && aVertices[1].fY < nScreenHeight)
         || (aVertices[2].fX >= 0.0f && aVertices[2].fX < nScreenWidth && aVertices[2].fY >= 0.0f && aVertices[2].fY < nScreenHeight)
@@ -755,13 +755,13 @@ static BOOL __stdcall ClipSpriteToRect(D2D3DSpriteInfoStrc * pSpriteInfo, int nP
     pClipRect->nDrawHeight = nHeight;
 
     int nLeft = pCropRect->nLeft > 0 ? pCropRect->nLeft : 0;
-    int nRight = pCropRect->nRight < RENDERER_nWindowWidth ? pCropRect->nRight : RENDERER_nWindowWidth;
+    int nRight = pCropRect->nRight < gnBufferWidth ? pCropRect->nRight : gnBufferWidth;
     if (nLeft > nRight || nPosX >= nRight || nPosX + nWidth < nLeft) {
         return TRUE;
     }
 
     int nTop = pCropRect->nTop + 2 > 0 ? pCropRect->nTop + 2 : 0;
-    int nBottom = pCropRect->nBottom < RENDERER_nWindowHeight ? pCropRect->nBottom : RENDERER_nWindowHeight;
+    int nBottom = pCropRect->nBottom < gnBufferHeight ? pCropRect->nBottom : gnBufferHeight;
     if (nTop > nBottom || nPosY < nTop || nPosY - nHeight > nBottom) {
         return TRUE;
     }

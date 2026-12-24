@@ -320,34 +320,34 @@ void __stdcall FillBorderCornersAndPresets(DRLG_LEVEL * pLevel) {
     }
 
     if ((pWildData->dwFlags & 0x20) && !(pWildData->dwFlags & 0x40)) {
-      BOOL bSpawned = 0;
+      BOOL fAdded = 0;
       if (D2_SeedRoll(&pLevel->sSeed) & 1) {
         for (nX = 0; nX < pWildData->nGridCoordsHeight; ++nX) {
-          if (bSpawned) {
+          if (fAdded) {
             break;
           }
           for (nY = 0; nY < pWildData->nGridCoordsWidth; ++nY) {
-            if (bSpawned) {
+            if (fAdded) {
               break;
             }
-            bSpawned = sSpawnCornerFillPreset(pLevel, nX, nY);
+            fAdded = sSpawnCornerFillPreset(pLevel, nX, nY);
           }
         }
       } else {
         for (nY = 0; nY < pWildData->nGridCoordsHeight; ++nY) {
-          if (bSpawned) {
+          if (fAdded) {
             break;
           }
           for (nX = 0; nX < pWildData->nGridCoordsWidth; ++nX) {
-            if (bSpawned) {
+            if (fAdded) {
               break;
             }
-            bSpawned = sSpawnCornerFillPreset(pLevel, nX, nY);
+            fAdded = sSpawnCornerFillPreset(pLevel, nX, nY);
           }
         }
       }
 
-      if (!bSpawned) {
+      if (!fAdded) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x194);
         exit(-1);
       }

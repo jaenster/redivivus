@@ -361,7 +361,7 @@ static void __stdcall sLoadAndHashCofArchive(char * szPath, D2CofCacheStrc * pCa
     int32_t nSrcLine = 0x10b;
     char* pNameEnd = ".\\ENGINE\\Gfx.cpp";
     D2CofTextureCacheEntryStrc* pEntry = (D2CofTextureCacheEntryStrc*)D2Hell::D2FileAllocAndLoadD2File(D2Win::Src::D2WinArchive::GetMemoryPool(), szPath, (uint32_t*)&pCache->nCacheEntryCount, pNameEnd, nSrcLine);
-    pCache->pCacheMemory = pEntry;
+    pCache->lpbFileData = pEntry;
     if (!pEntry) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x10c);
       exit(-1);
@@ -422,7 +422,7 @@ static void __stdcall sLoadAndHashCofArchive(char * szPath, D2CofCacheStrc * pCa
     }
 
     memset(pNative, 0, nNativeSize);
-    pCache->pCacheMemory = pNative;
+    pCache->lpbFileData = pNative;
     gnCofCacheMemUsage += nDiskSize;
     uint8_t* pRecordCursor = pNative;
     for (int nOff = 0; nOff < nDiskSize; ) {
@@ -469,7 +469,7 @@ static void sSyncStateOverlayPriority(D2GfxUnknown_0xa8 * pOverlay, D2GfxInfoStr
         pOverlay->nTypeValue = 0;
         return;
       }
-      if (pCur->nOverlayType == 8 && pCur != pOverlay) {
+      if (pCur->eType == 8 && pCur != pOverlay) {
         if (pCur->nStatePriorityValue == pOverlay->nStatePriorityValue) {
           *(uint32_t*)&pOverlay->bStateOverlayActive = *(uint32_t*)&pCur->bStateOverlayActive;
           pOverlay->nTypeValue = pCur->nTypeValue;
@@ -505,7 +505,7 @@ static void __stdcall sRemoveStateOverlayAndReprioritize(::UNIT * pUnit, D2GfxIn
     }
 
     for (D2GfxUnknown_0xa8* pCur = pGfxInfo->pOverlayList; pCur; pCur = pCur->pNext) {
-      if (pCur->nStatePriorityValue == nState && pCur->nOverlayType == 8) {
+      if (pCur->nStatePriorityValue == nState && pCur->eType == 8) {
         *(uint32_t*)&pCur->bStateOverlayActive = 0;
         pCur->nTypeValue = -1;
       }
@@ -514,7 +514,7 @@ static void __stdcall sRemoveStateOverlayAndReprioritize(::UNIT * pUnit, D2GfxIn
     int nNextHigher = 0;
     int nLowest = 0;
     for (D2GfxUnknown_0xa8* pCur = pGfxInfo->pOverlayList; pCur; pCur = pCur->pNext) {
-      if (pCur->nOverlayType == 8) {
+      if (pCur->eType == 8) {
         if ((!nNextHigher || (int)pCur->nStatePriorityValue < nNextHigher) && (int)pCur->nStatePriorityValue > nState) {
           nNextHigher = pCur->nStatePriorityValue;
         }
@@ -529,7 +529,7 @@ static void __stdcall sRemoveStateOverlayAndReprioritize(::UNIT * pUnit, D2GfxIn
     }
 
     for (D2GfxUnknown_0xa8* pCur = pGfxInfo->pOverlayList; pCur; pCur = pCur->pNext) {
-      if (pCur->nStatePriorityValue == nNextHigher && pCur->nOverlayType == 8) {
+      if (pCur->nStatePriorityValue == nNextHigher && pCur->eType == 8) {
         *(uint32_t*)&pCur->bStateOverlayActive = 1;
         pCur->nTypeValue = 0;
       }
@@ -566,7 +566,7 @@ static __attribute__((noinline)) void __stdcall RemoveOverlayFromUnit(::UNIT * p
     } else {
       pGfxInfo->pOverlayList = pMemoryToFree->pNext;
     }
-    if (pMemoryToFree->nOverlayType == 8) {
+    if (pMemoryToFree->eType == 8) {
       sRemoveStateOverlayAndReprioritize(pUnit, pGfxInfo, pMemoryToFree);
     }
 
@@ -610,7 +610,7 @@ void __fastcall SetOverlayFrame(::UNIT * pUnit, int32_t nOverlayId, int32_t nFra
         return;
       }
       if (pOverlay->neOverlayId == nOverlayId) {
-        if (pOverlay->nOverlayType != 1) {
+        if (pOverlay->eType != OVERLAY_TIMED) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x205);
           exit(-1);
         }
@@ -645,10 +645,10 @@ void __fastcall DrawOverlayOnUnit(::UNIT * pUnit, int32_t nOverlayId, int32_t nS
         if (!pCur->nPreDraw && nPass) {
           bShow = FALSE;
         }
-        if (pCur->nOverlayType == 6 && !pCur->nTypeValue) {
+        if (pCur->eType == 6 && !pCur->nTypeValue) {
           bShow = FALSE;
         }
-        if (pCur->nOverlayType == 8 && !*(int*)&pCur->bStateOverlayActive) {
+        if (pCur->eType == 8 && !*(int*)&pCur->bStateOverlayActive) {
           bShow = FALSE;
         }
 
@@ -728,10 +728,10 @@ void __stdcall DrawUnitStates(::UNIT * pUnit, int32_t nBlendMode, int32_t bSecon
       if (!pCur->nPreDraw && bSecondPass) {
         bShow = FALSE;
       }
-      if (pCur->nOverlayType == 6 && !pCur->nTypeValue) {
+      if (pCur->eType == 6 && !pCur->nTypeValue) {
         bShow = FALSE;
       }
-      if (pCur->nOverlayType == 8 && !*(int*)&pCur->bStateOverlayActive) {
+      if (pCur->eType == 8 && !*(int*)&pCur->bStateOverlayActive) {
         bShow = FALSE;
       }
       if (!bShow) {
@@ -1215,7 +1215,7 @@ static uint8_t sGetUnitHealthBarColor(::UNIT * pUnit) {
     }
 
     D2MonStatsTxt* pMonStats = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nClassId);
-    if (pMonStats->aFlagBytes[1] & Fog::BitBuffer::gadwBitMasks[1]) {
+    if (pMonStats->aFlagBytes[1] & Fog::BitBuffer::gdwBitMasks[1]) {
       return gbHealthBarColorBlue;
     }
 
@@ -1364,7 +1364,7 @@ void __fastcall RemoveOverlayById(::UNIT * pUnit, int32_t nPreDraw, int32_t nOve
     D2GfxUnknown_0xa8* pOverlay = pGfxInfo->pOverlayList;
     while (pOverlay) {
       D2GfxUnknown_0xa8* pNextOverlay = pOverlay->pNext;
-      if (pOverlay->neOverlayId == nOverlayId || (pOverlay->nOverlayType == 4 || pOverlay->nOverlayType == 9) && (pOverlay->nTypeValue == nOverlayId || pOverlay->nSecondNextOverlayId == nOverlayId)) {
+      if (pOverlay->neOverlayId == nOverlayId || (pOverlay->eType == 4 || pOverlay->eType == 9) && (pOverlay->nTypeValue == nOverlayId || pOverlay->nSecondNextOverlayId == nOverlayId)) {
         RemoveOverlayFromUnit(pUnit, pOverlay);
         return;
       }
@@ -1496,8 +1496,8 @@ static void sFreeUnusedCofEntries(D2CofCacheStrc * pCacheTable) {
 void __fastcall FreePlayerCofCache(int32_t nUnused) {
     sFreeUnusedCofEntries(&gPlayerCofCache);
     gnCofCacheMemUsage -= gPlayerCofCache.nCacheEntryCount;
-    if (gPlayerCofCache.pCacheMemory) {
-      D2_FREE_AT(gPlayerCofCache.pCacheMemory, ".\\ENGINE\\Gfx.cpp", 0xe50);
+    if (gPlayerCofCache.lpbFileData) {
+      D2_FREE_AT(gPlayerCofCache.lpbFileData, ".\\ENGINE\\Gfx.cpp", 0xe50);
     }
 
     memset(&gPlayerCofCache, 0, sizeof(gPlayerCofCache));
@@ -1508,8 +1508,8 @@ void __fastcall FreePlayerCofCache(int32_t nUnused) {
 void FreeMonsterCofCache() {
     sFreeUnusedCofEntries(&gMonsterCofCache);
     gnCofCacheMemUsage -= gMonsterCofCache.nCacheEntryCount;
-    if (gMonsterCofCache.pCacheMemory) {
-      D2_FREE_AT(gMonsterCofCache.pCacheMemory, ".\\ENGINE\\Gfx.cpp", 0xe61);
+    if (gMonsterCofCache.lpbFileData) {
+      D2_FREE_AT(gMonsterCofCache.lpbFileData, ".\\ENGINE\\Gfx.cpp", 0xe61);
     }
 
     memset(&gMonsterCofCache, 0, sizeof(gMonsterCofCache));
@@ -1545,7 +1545,7 @@ static void __stdcall sBuildMonsterCofPath(uint32_t nModeId, LPSTR szOutputPath,
     uint32_t dwToken = *(uint32_t*)pToken->token;
     if (nModeId && nModeId != 0xc) {
       *pnComponentCode = pMonStatsEx->BaseW;
-    } else if (pMonStatsEx->aFlagBytes[2] & Fog::BitBuffer::gadwBitMasks[0]) {
+    } else if (pMonStatsEx->aFlagBytes[2] & Fog::BitBuffer::gdwBitMasks[0]) {
       *pnComponentCode = pMonStatsEx->BaseW;
     } else {
       *pnComponentCode = 0x20687468;
@@ -1661,7 +1661,7 @@ void __fastcall PrecacheMonsterAllModes(int32_t nMonsterClassId, int32_t nFlags)
 
     for (int nModeIdx = 0; nModeIdx < gnMonsterModePrecacheCount; ++nModeIdx) {
       const int nModeId = gaMonsterModePrecacheEntries[nModeIdx];
-      if (pMonStatsEx->mDT[nModeId >> 3] & Fog::BitBuffer::gadwBitMasks[nModeId & 7]) {
+      if (pMonStatsEx->mDT[nModeId >> 3] & Fog::BitBuffer::gdwBitMasks[nModeId & 7]) {
         D2MonCofComponentTableStrc sComponentTable;
         memset(&sComponentTable, 0, sizeof(sComponentTable));
         sComponentTable.nClassId = nMonsterClassId;
@@ -1907,7 +1907,7 @@ static void __stdcall sPrecacheMonsterModeSprites(int32_t nAsyncBlockId, ::UNIT 
 
     for (uint32_t nModeIdx = 0; nModeIdx < gnMonsterModePrecacheCount; ++nModeIdx) {
       const uint32_t nModeId = gaMonsterModePrecacheEntries[nModeIdx];
-      if (pMonStatsEx->mDT[nModeId >> 3] & Fog::BitBuffer::gadwBitMasks[nModeId & 7]) {
+      if (pMonStatsEx->mDT[nModeId >> 3] & Fog::BitBuffer::gdwBitMasks[nModeId & 7]) {
         sAsyncLoadMonsterSprites(nAsyncBlockId, nModeId, pUnit);
       }
     }
@@ -2012,15 +2012,15 @@ void __fastcall InitCofSystem(int nCofCacheMemLimit) {
 void ShutdownCofSystem() {
     sFreeUnusedCofEntries(&gPlayerCofCache);
     gnCofCacheMemUsage -= gPlayerCofCache.nCacheEntryCount;
-    if (gPlayerCofCache.pCacheMemory) {
-      D2_FREE_AT(gPlayerCofCache.pCacheMemory, ".\\ENGINE\\Gfx.cpp", 0xe50);
+    if (gPlayerCofCache.lpbFileData) {
+      D2_FREE_AT(gPlayerCofCache.lpbFileData, ".\\ENGINE\\Gfx.cpp", 0xe50);
     }
 
     memset(&gPlayerCofCache, 0, sizeof(gPlayerCofCache));
     sFreeUnusedCofEntries(&gMonsterCofCache);
     gnCofCacheMemUsage -= gMonsterCofCache.nCacheEntryCount;
-    if (gMonsterCofCache.pCacheMemory) {
-      D2_FREE_AT(gMonsterCofCache.pCacheMemory, ".\\ENGINE\\Gfx.cpp", 0xe61);
+    if (gMonsterCofCache.lpbFileData) {
+      D2_FREE_AT(gMonsterCofCache.lpbFileData, ".\\ENGINE\\Gfx.cpp", 0xe61);
     }
 
     memset(&gMonsterCofCache, 0, sizeof(gMonsterCofCache));
@@ -2107,7 +2107,7 @@ void __fastcall AddOverlayToUnit(::UNIT * pUnit, eOverlayId eOverlay, int32_t nO
     } else {
       uint32_t nRandomValue;
       memset(pOverlay, 0, sizeof(D2GfxUnknown_0xa8));
-      pOverlay->nOverlayType = nOverlayType;
+      pOverlay->eType = nOverlayType;
       pOverlay->neOverlayId = eOverlay;
       nRandomValue = GfxUtil::GetOverlayFrameDelay(pUnit, pOverlay);
       pOverlay->nFrameDelay = nRandomValue;
@@ -2171,7 +2171,7 @@ void __fastcall AddOverlayToUnit(::UNIT * pUnit, eOverlayId eOverlay, int32_t nO
       pOverlay->nPreDraw = (uint32_t)pOverlayTxt->PreDraw;
       pOverlay->pNext = pGfxInfo->pOverlayList;
       pGfxInfo->pOverlayList = pOverlay;
-      if (pOverlay->nOverlayType == 8) {
+      if (pOverlay->eType == 8) {
         pOverlay->nStatePriorityValue = nTypeValue;
         sSyncStateOverlayPriority(pOverlay, pGfxInfo);
       }
@@ -2433,7 +2433,7 @@ void __fastcall UpdateOverlayAnimations(::UNIT * pUnit) {
 
       *(DWORD*)&pOverlayCur->dwLastUpdateTick = nTickCount;
       BOOL bRemove = FALSE;
-      switch (pOverlayCur->nOverlayType) {
+      switch (pOverlayCur->eType) {
         case 0:
           if (Source::ClientEngine::GetEffectiveAnimMode(pUnit) != pOverlayCur->nTypeValue) {
             bRemove = TRUE;
@@ -2484,7 +2484,7 @@ void __fastcall UpdateOverlayAnimations(::UNIT * pUnit) {
       eOverlayId eOverlayA;
       eOverlayId eOverlayB;
       eD2States eState;
-      switch (pOverlayCur->nOverlayType) {
+      switch (pOverlayCur->eType) {
         case 5:
           pOverlayCur->nAnimRate = 0;
           pOverlayCur->nRandomOffset = pOverlayCur->nFrameDelay - 1;

@@ -126,13 +126,13 @@ short * __fastcall GetDataArrayEntry(D2DataArrayStrc * pDataArray, int nHandle) 
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 // 1.14d mac: 002edfed
 short * __fastcall GetDataArrayEntryOrHalt(D2DataArrayStrc * pDataArray, int nHandle) {
-    short int* pEntry = GetDataArrayEntry(pDataArray, nHandle);
-    if (!pEntry) {
+    short int* lptHeader = GetDataArrayEntry(pDataArray, nHandle);
+    if (!lptHeader) {
       ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0xfd);
       exit(-1);
     }
 
-    return pEntry;
+    return lptHeader;
 }
 
 // 1.14d mac: 002eddf8

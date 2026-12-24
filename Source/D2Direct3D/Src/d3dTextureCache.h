@@ -57,10 +57,10 @@ namespace D2Direct3D::d3dTextureCache {
 int __fastcall RendererInitTextureCachePool(struct D3DTextureCacheStrc * pCache, int nBaseMemoryUsed, int nAvailableMemory, int nTextureWidth, int nTextureHeight);
 void __fastcall D3DTexCacheSetPalette(struct D3DTextureCacheStrc * pCache, void * pPalette);
 struct D3DTextureCacheNodeStrc * __fastcall RemoveNodeByIndex(struct D3DTextureCacheStrc * pCache, int nIndex);
-void __fastcall InvalidateByIndex(struct D3DTextureCacheStrc * pCache, int nIndex);
+void __fastcall InvalidateByIndex(struct D3DTextureCacheStrc * tCache, int nIndex);
 void __fastcall InvalidateByTilePtr(struct D3DTextureCacheStrc * pCache);
 // @sourcefile .\Src\d3dTextureCache.cpp
-void __fastcall Free(struct D3DTextureCacheStrc * pCache, BOOL bInvalidateAll);
+void __fastcall Free(struct D3DTextureCacheStrc * tCache, BOOL bInvalidateAll);
 int32_t __fastcall EnsureAvailableNode(struct D3DTextureCacheStrc * pCache);
 #endif // D2_MODULE_D2Direct3D
 // 2 internal functions (defined in .cpp)
