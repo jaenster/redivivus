@@ -34,7 +34,7 @@ At this commit (Ghidra database v2139):
 |Dedicated server|`d2host`, the game server with no window or sound, for Windows, Linux and macOS. It runs in a slim container|
 |Server library|The same server as a library with a C API, so a host program brings its own realm: [docs/server-api.md](docs/server-api.md)|
 |Renderers|The original DirectDraw, Direct3D, Glide and GDI modes on Windows; D2OpenGL (`-opengl`, opt-in on Windows, the default on Linux); a software renderer on SDL3 for macOS, iOS and Linux|
-|Videos on new systems|Bink and Smacker videos play through FFmpeg where the original video DLLs do not exist (64-bit, macOS, Linux)|
+|Videos on new systems|Bink and Smacker videos play through FFmpeg where the original video DLLs do not exist (64-bit Windows, macOS). On Linux they are skipped for now|
 |Extras|Opt-in rebuilds of the launcher (`Diablo II.exe`), the 1.07 beta telnet console, the video test, the installer, the Battle.net patcher and Blizzard's MPQ tools|
 |Crash reports|A crash writes a report with a stack trace next to the executable: [docs/crash-reports.md](docs/crash-reports.md)|
 
