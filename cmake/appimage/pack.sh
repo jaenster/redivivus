@@ -59,6 +59,17 @@ echo "needs: $glibc $glibcxx"
 if [ "$(printf '%s\nGLIBC_2.35\n' "$glibc" | sort -V | tail -1)" != GLIBC_2.35 ]; then
     echo "the AppImage needs $glibc, more than GLIBC_2.35" >&2; exit 1
 fi
+# Some arm64 kernels have 16 KB or 64 KB pages (Asahi Linux: 16): a segment aligned to less does not load there.
+if [ "$ARCH" = arm64 ]; then
+    for f in "$lib/diablo2" "$lib/libSDL3.so.0" /opt/appimage/runtime; do
+        for align in $(readelf -lW "$f" | awk '$1 == "LOAD" {print $NF}'); do
+            if [ $((align)) -lt 65536 ]; then
+                echo "$f has a segment aligned to $align, less than 64 KB" >&2; exit 1
+            fi
+        done
+    done
+    echo "segments aligned to 64 KB: the game, SDL3 and the runtime"
+fi
 # No game data, whatever the checkout holds.
 if find "$app" -iname '*.mpq' | grep .; then
     echo "game data in the AppImage" >&2; exit 1
