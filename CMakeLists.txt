@@ -193,6 +193,8 @@ foreach(list D2_SOURCES D2_HEADERS)
     list(FILTER ${list} EXCLUDE REGEX "^${CMAKE_BINARY_DIR}/")
     # The 64-bit shims are their own target below, never part of the Redivivus module.
     list(FILTER ${list} EXCLUDE REGEX "^${D2_ROOT}/Redivivus/x64/")
+    # The game's own tests (d2_speech_box_test below) are programs of their own.
+    list(FILTER ${list} EXCLUDE REGEX "^${D2_ROOT}/Redivivus/Tests/")
     # The replay serializer is linked only into the engine test (cmake/server-library.cmake),
     # never into the game or the server library.
     list(FILTER ${list} EXCLUDE REGEX "^${D2_ROOT}/Redivivus/Replay/")
@@ -708,6 +710,39 @@ elseif(NOT D2_ARCH_X64 AND EXISTS "${D2_IMPLIB_DEFS}")
     add_custom_target(d2_implibs DEPENDS ${D2_IMPLIBS})
     add_dependencies(d2 d2_implibs)
     target_link_libraries(d2 PRIVATE ${D2_IMPLIBS})
+endif()
+
+# ---------------------------------------------------------------------------
+# d2_speech_box_test: an NPC's speech box under each value of Sound Options' NPC Speech row
+# (Redivivus/Tests/SpeechBoxTest.cpp), 32- and 64-bit. The game's libraries in one group,
+# rescanned, so only what the cases reach comes in; the test's own draw calls come first on the
+# link line and the link allows a second definition. Not built by default, run by ctest.
+# ---------------------------------------------------------------------------
+if(WIN32 AND NOT MSVC AND REDIVIVUS_MODULE_LIBRARIES AND NOT REDIVIVUS_SERVER)
+    include("${CMAKE_SOURCE_DIR}/cmake/tests.cmake")
+    add_executable(d2_speech_box_test EXCLUDE_FROM_ALL "${D2_ROOT}/Redivivus/Tests/SpeechBoxTest.cpp")
+    target_link_libraries(d2_speech_box_test PRIVATE d2_flags)
+    target_compile_definitions(d2_speech_box_test PRIVATE ${D2_ALL_MODULE_DEFS})
+    set(_group ${D2_MODULE_LIBRARIES_LINKED})
+    # Bink, Smacker and the JPEG library: the 64-bit build's stand-ins, so the 32-bit program
+    # starts without the three DLLs.
+    if(D2_ARCH_X64)
+        list(APPEND _group d2_x64deps)
+    else()
+        target_sources(d2_speech_box_test PRIVATE "${D2_SUPPORT}/x64/stub/d2_video_stub.cpp"
+            "${D2_SUPPORT}/x64/d2_ijl.cpp")
+        target_include_directories(d2_speech_box_test PRIVATE "${D2_ROOT}/3rdparty/stb")
+    endif()
+    if(TARGET libbacktrace)
+        list(APPEND _group libbacktrace)
+    endif()
+    string(JOIN "," _group ${_group})
+    target_link_libraries(d2_speech_box_test PRIVATE "$<LINK_GROUP:RESCAN,${_group}>"
+        kernel32 user32 gdi32 advapi32 shell32 ole32 oleaut32 winmm ws2_32 version comctl32 comdlg32 imm32 uuid
+        ddraw dsound dxguid wintrust crypt32 opengl32 glu32 winspool)
+    target_link_options(d2_speech_box_test PRIVATE -static -static-libgcc -static-libstdc++
+        -Wl,--allow-multiple-definition)
+    d2_add_test(d2_speech_box_test d2_speech_box_test)
 endif()
 
 # ---------------------------------------------------------------------------
