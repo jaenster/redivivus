@@ -4,5 +4,6 @@ metrics/
 compile-errors.txt
 sites2.tsv
 /build/
+/build-appimage/
 a.out
 /out/

@@ -66,8 +66,10 @@ std::string ReadAll(const std::string& sPath) {
 }
 
 // Runs the bundled copy as a child with the case's install directory and D2_MPQ_DIR (empty:
-// unset); `store` makes the child call MpqDir_Store(sStore) first. The child's MpqDir().
-std::string RunCase(const std::string& sInstall, const std::string& sMpqEnv, const std::string& sStore = "") {
+// unset); `store` makes the child call MpqDir_Store(sStore) first; `aMore` is more environment.
+// The child's MpqDir().
+std::string RunCase(const std::string& sInstall, const std::string& sMpqEnv, const std::string& sStore = "",
+                    const std::vector<std::string>& aMore = {}) {
     unlink(g_sResult.c_str());
     std::vector<std::string> aEnv = {"D2_INSTALL_DIR=" + sInstall, "D2_MPQDIR_TEST_OUT=" + g_sResult,
                                      "HOME=" + g_sRoot, "D2_REGISTRY=" + g_sRoot + "/Registry.ini"};
@@ -77,6 +79,7 @@ std::string RunCase(const std::string& sInstall, const std::string& sMpqEnv, con
     if (!sStore.empty()) {
         aEnv.push_back("D2_MPQDIR_TEST_STORE=" + sStore);
     }
+    aEnv.insert(aEnv.end(), aMore.begin(), aMore.end());
     std::vector<char*> aEnvp;
     for (std::string& s : aEnv) {
         aEnvp.push_back(&s[0]);
@@ -207,6 +210,28 @@ int main(int argc, char** argv) {
     CHECK(RunCase(sInstall, "") == sBeside);
     CHECK(ReadAll(g_sResult + ".game") == WinDir(sBeside) + "|" + WinDir(sInstall) + "Game.exe");
     CHECK(ReadAll(g_sRoot + "/Registry.ini").find("InstallPath=sz:" + WinDir(sBeside)) != std::string::npos);
+
+#if !defined(__APPLE__)
+    // From an AppImage (the program is under APPDIR): the directory holding the .AppImage, and
+    // without the data there the rest of the order. Another AppImage's variables, inherited,
+    // change nothing.
+    const std::string sAppImage = g_sRoot + "/appimage";
+    mkdir(sAppImage.c_str(), 0755);
+    const std::vector<std::string> aOurs = {"APPIMAGE=" + sAppImage + "/Redivivus.AppImage",
+                                            "APPDIR=" + sBeside + "/Diablo II.app/"};
+    const std::vector<std::string> aOther = {aOurs[0], "APPDIR=" + sPicked};
+    // The bundle's layout would answer first: run a copy without it.
+    const std::string sBundled = g_sApp;
+    g_sApp = sBeside + "/Diablo II.app/diablo2";
+    if (system(("cp '" + sBundled + "' '" + g_sApp + "'").c_str()) != 0) {
+        return 2;
+    }
+    CHECK(RunCase(sInstall, "", "", aOurs) == sInstall);
+    Touch(sAppImage + "/d2data.mpq");
+    CHECK(RunCase(sInstall, "", "", aOurs) == sAppImage);
+    CHECK(RunCase(sInstall, sEnv, "", aOurs) == sEnv);
+    CHECK(RunCase(sInstall, "", "", aOther) == sInstall);
+#endif
 
     printf("mpqdir: %d checks, %d failed (%s)\n", g_nChecks, g_nFailures, g_sRoot.c_str());
     if (g_nFailures == 0) {

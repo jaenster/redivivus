@@ -18,6 +18,19 @@
 
 #include "Source/StormMac/Win32Posix/Win32PosixHost.h"
 
+// glibc has strlcpy from 2.38 on; the BSDs and macOS always had it.
+#if defined(__GLIBC__) && !__GLIBC_PREREQ(2, 38)
+inline size_t strlcpy(char* szTo, const char* szFrom, size_t nSize) {
+    const size_t nLen = strlen(szFrom);
+    if (nSize) {
+        const size_t nCopy = nLen < nSize ? nLen : nSize - 1;
+        memcpy(szTo, szFrom, nCopy);
+        szTo[nCopy] = '\0';
+    }
+    return nLen;
+}
+#endif
+
 namespace Win32Posix {
 
 enum ObjectType : DWORD {
@@ -74,7 +87,7 @@ std::string HomeDir();
 std::string AppSupportDir();
 // The directories: the install directory (D2_INSTALL_DIR, default
 // AppSupportDir()/Diablo II), and the one the MPQs are read from: D2_MPQ_DIR; else the
-// directory holding the .app (the executable's own outside a bundle) when it has d2data.mpq;
+// directory holding the .app or the .AppImage (the executable's own outside one) when it has d2data.mpq;
 // else the install directory when it has it; else MpqDir in [Paths] of Win32Posix.ini in the
 // install directory (the folder the player picked, MpqDir_Store); else the install directory.
 // Both are POSIX paths without the trailing slash; the install directory is created on first

@@ -23,6 +23,8 @@
 #include <mach-o/dyld.h>
 #endif
 
+#include <algorithm>
+
 #include "Source/StormMac/Win32Posix/Win32PosixKernelPriv.h"
 
 namespace Win32Posix {
@@ -195,9 +197,15 @@ const std::string& InstallDir() {
 
 namespace {
 
+std::string RealDir(const std::string& sDir) {
+    std::string s = StripTrailingSlash(sDir);
+    char szReal[PATH_MAX];
+    return std::string(realpath(s.c_str(), szReal) ? szReal : s.c_str());
+}
+
 // The directory the game data is looked for in beside the program: the one holding the .app
-// when the executable runs from a bundle (X.app/Contents/MacOS/X), else the executable's own.
-// Empty when the executable's path is not known.
+// when the executable runs from a bundle (X.app/Contents/MacOS/X), the one holding the .AppImage
+// when it runs from one, else the executable's own. Empty when the executable's path is not known.
 std::string ExecutableNeighbourDir() {
     char szPath[PATH_MAX];
 #if defined(__APPLE__)
@@ -222,13 +230,20 @@ std::string ExecutableNeighbourDir() {
             return sBundle.substr(0, sBundle.rfind('/'));
         }
     }
+#if !defined(__APPLE__)
+    // An AppImage runs from a read-only mount, APPDIR; APPIMAGE is the file the player started.
+    // A program started from inside another AppImage inherits both, and is not under that APPDIR.
+    const char* szAppImage = getenv("APPIMAGE");
+    const char* szAppDir = getenv("APPDIR");
+    if (szAppImage && *szAppImage == '/' && szAppDir && *szAppDir) {
+        const std::string sAppDir = RealDir(szAppDir) + "/";
+        if ((s + "/").compare(0, sAppDir.size(), sAppDir) == 0) {
+            const std::string sAppImage = szAppImage;
+            return sAppImage.substr(0, std::max<size_t>(sAppImage.rfind('/'), 1));
+        }
+    }
+#endif
     return s;
-}
-
-std::string RealDir(const std::string& sDir) {
-    std::string s = StripTrailingSlash(sDir);
-    char szReal[PATH_MAX];
-    return std::string(realpath(s.c_str(), szReal) ? szReal : s.c_str());
 }
 
 std::string& MpqDirSlot() {
