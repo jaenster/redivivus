@@ -1,6 +1,6 @@
 // Win32Posix: finding the game data on the first run (Win32PosixShell.h, POSIX_LocateGameData).
 // The game ships without its MPQs: they come from the player's own Diablo II install. The
-// kernel looks in D2_MPQ_DIR, beside the .app, in the install directory and in the folder picked
+// kernel looks in D2_MPQ_DIR, beside the .app or the .AppImage, in the install directory and in the folder picked
 // on an earlier run (Win32PosixKernelPriv.h, MpqDir); when none holds d2data.mpq, the player is
 // asked for the folder once, and the choice is kept in Win32Posix.ini for the next launch. The
 // folder found is the game's InstallPath (InstallPath_Record), as the install folder is on Windows.
@@ -195,7 +195,7 @@ int POSIX_LocateGameData(void) {
                                      "~/Library/Application Support/Diablo II, or choose the folder the "
                                      "next time the game starts.",
 #else
-                                     "Place that folder next to the diablo2 program, put the .mpq files in "
+                                     "Put the .mpq files next to the program (the .AppImage, or diablo2) or in "
                                      "~/.local/share/Diablo II, or choose the folder the "
                                      "next time the game starts.",
 #endif

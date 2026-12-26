@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Redivivus
+Comment=Diablo II 1.14d, the shipped program, recovered as source that builds
+Exec=diablo2
+Icon=redivivus
+Terminal=false
+Categories=Game;RolePlaying;
+StartupWMClass=diablo2

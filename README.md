@@ -34,7 +34,7 @@ At this commit (Ghidra database v2139):
 |Dedicated server|`d2host`, the game server with no window or sound, for Windows, Linux and macOS. It runs in a slim container|
 |Server library|The same server as a library with a C API, so a host program brings its own realm: [docs/server-api.md](docs/server-api.md)|
 |Renderers|The original DirectDraw, Direct3D, Glide and GDI modes on Windows; D2OpenGL (`-opengl`, opt-in on Windows, the default on Linux); a software renderer on SDL3 for macOS, iOS and Linux|
-|Videos on new systems|Bink and Smacker videos play through FFmpeg where the original video DLLs do not exist (64-bit, macOS, Linux)|
+|Videos on new systems|Bink and Smacker videos play through FFmpeg where the original video DLLs do not exist (64-bit Windows, macOS). On Linux they are skipped for now|
 |Extras|Opt-in rebuilds of the launcher (`Diablo II.exe`), the 1.07 beta telnet console, the video test, the installer, the Battle.net patcher and Blizzard's MPQ tools|
 |Crash reports|A crash writes a report with a stack trace next to the executable: [docs/crash-reports.md](docs/crash-reports.md)|
 
@@ -48,7 +48,7 @@ There is no mod system in this tree.
 |Windows, Visual Studio 2022 / 2026|game, server|for stepping through the source in the debugger|builds x86 and x64 debug|
 |macOS arm64|`Diablo II.app`, server|works|builds, runs the tests|
 |iOS and iPadOS 15+ (arm64)|`Redivivus.app`, unsigned `.ipa`|plays in the simulator with touch controls; not yet run on a device|builds, starts it in the simulator|
-|Linux x86_64 and arm64 (clang)|game, server, server library|works; the server starts in a slim container|builds, runs the tests, packs a tarball|
+|Linux x86_64 and arm64 (clang)|game, server, server library|works; the server starts in a slim container|builds, runs the tests, packs a tarball and an AppImage|
 |Windows 64-bit (mingw)|game, server|works; passes the engine and map tests under Wine|links the server|
 |Visual C++ 2005 SP1|objects only|the byte-matching measurement, on the [`byte-match`](https://github.com/jaenster/redivivus/tree/byte-match) branch|on `byte-match`|
 |Original Mac i386 compiler|objects only|compiles the Mac-only code; the comparison with the Mac release is on `byte-match`|none|
@@ -66,6 +66,11 @@ cmake --build build
 ```
 
 Copy `build/d2.exe` next to `Game.exe` in your Diablo II folder and run `d2.exe -w`.
+
+On Linux the game also comes as one file. Put `redivivus-linux-x86_64.AppImage` (or `arm64`) in the
+folder with the `.mpq` files of your own Diablo II 1.14d install, make it executable and start it.
+It needs glibc 2.35 (Ubuntu 22.04 or later) and OpenGL. No game data is included.
+`cmake/appimage/build.sh` builds it, in Docker.
 
 |Guide|For|
 |-|-|

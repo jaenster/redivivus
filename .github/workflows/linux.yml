@@ -193,3 +193,20 @@ jobs:
           name: redivivus-linux-${{ matrix.arch }}
           path: redivivus-linux-${{ matrix.arch }}.tar.gz
           retention-days: 30
+
+      # The game alone as one file, compiled on Ubuntu 22.04 (glibc 2.35), with its own compile cache.
+      - name: Restore the AppImage's compile cache
+        uses: actions/cache@v4
+        with:
+          path: build-appimage/.cache
+          key: ccache-appimage-${{ matrix.arch }}-${{ github.sha }}
+          restore-keys: ccache-appimage-${{ matrix.arch }}-
+
+      - name: Pack the AppImage
+        run: cmake/appimage/build.sh ${{ matrix.arch }}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: redivivus-linux-${{ matrix.arch }}-appimage
+          path: build-appimage/redivivus-linux-${{ matrix.arch }}.AppImage
+          retention-days: 30
