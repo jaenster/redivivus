@@ -705,13 +705,26 @@ BOOL UpdateWindow(HWND hWnd) {
 
 // uFlags: SWP_NOSIZE 1, SWP_NOMOVE 2, SWP_NOZORDER 4, SWP_NOREDRAW 8, SWP_NOACTIVATE 0x10,
 // SWP_FRAMECHANGED 0x20, SWP_SHOWWINDOW 0x40, SWP_HIDEWINDOW 0x80. The Z order is the
-// window manager's: HWND_TOP and the rest are taken as given.
+// window manager's: HWND_TOP and the rest are taken as given. The window procedure is asked first, as
+// on Windows, and may change the place and the size (WM_WINDOWPOSCHANGING; SWP_NOSENDCHANGING 0x400).
 BOOL SetWindowPos(HWND hWnd, HWND hWndInsertAfter, int X, int Y, int cx, int cy, UINT uFlags) {
-    (void)hWndInsertAfter;
     Wnd* pWnd = WndFromHandle(hWnd);
     if (!pWnd || HandleSlot(hWnd) == kDesktopSlot) {
         SetLastError(1400);  // ERROR_INVALID_WINDOW_HANDLE
         return FALSE;
+    }
+    if (!(uFlags & 0x400)) {
+        WINDOWPOS tPos = {hWnd, hWndInsertAfter, X, Y, cx, cy, uFlags};
+        CallProc(hWnd, kWmWindowPosChanging, 0, (LPARAM)&tPos);
+        X = tPos.x;
+        Y = tPos.y;
+        cx = tPos.cx;
+        cy = tPos.cy;
+        uFlags = tPos.flags;
+        pWnd = WndFromHandle(hWnd);
+        if (!pWnd) {
+            return FALSE;  // destroyed by its own procedure
+        }
     }
     bool bSized = false, bMoved = false;
     if (!(uFlags & 2)) {
