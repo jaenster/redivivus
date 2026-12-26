@@ -19,7 +19,8 @@
 #include "Source/StormMac/Win32Posix/Win32PosixHost.h"
 
 // glibc has strlcpy from 2.38 on; the BSDs and macOS always had it.
-#if defined(__GLIBC__) && !__GLIBC_PREREQ(2, 38)
+#if defined(__GLIBC__)
+#if !__GLIBC_PREREQ(2, 38)
 inline size_t strlcpy(char* szTo, const char* szFrom, size_t nSize) {
     const size_t nLen = strlen(szFrom);
     if (nSize) {
@@ -29,6 +30,7 @@ inline size_t strlcpy(char* szTo, const char* szFrom, size_t nSize) {
     }
     return nLen;
 }
+#endif
 #endif
 
 namespace Win32Posix {
