@@ -34,6 +34,7 @@ enum : UINT {
     kWmActivateApp = 0x001C,
     kWmSetCursor = 0x0020,
     kWmGetMinMaxInfo = 0x0024,
+    kWmWindowPosChanging = 0x0046,
     kWmWindowPosChanged = 0x0047,
     kWmDisplayChange = 0x007E,
     kWmNcCreate = 0x0081,

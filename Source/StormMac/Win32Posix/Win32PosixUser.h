@@ -271,4 +271,17 @@ bool Win32Posix_TakeShotRequest(char* szPath, size_t nSize);
 // The same for a "wshot" step: the whole window's drawable as presented, bars included.
 bool Win32Posix_TakeWindowShotRequest(char* szPath, size_t nSize);
 
+// What SetWindowPos asks the window procedure with WM_WINDOWPOSCHANGING: it may change the place and the size.
+struct tagWINDOWPOS {
+    HWND hwnd;
+    HWND hwndInsertAfter;
+    int x;
+    int y;
+    int cx;
+    int cy;
+    UINT flags;
+};
+typedef tagWINDOWPOS WINDOWPOS;
+WIN32POSIX_SIZE(WINDOWPOS, 0x1C, 0x28);
+
 #endif  // !defined(_WIN32) && D2_BACKEND_POSIX

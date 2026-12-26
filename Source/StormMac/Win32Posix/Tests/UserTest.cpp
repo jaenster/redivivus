@@ -44,6 +44,7 @@ static const char* MessageName(UINT uMsg) {
     case 0x0012: return "WM_QUIT";
     case 0x0018: return "WM_SHOWWINDOW";
     case 0x001C: return "WM_ACTIVATEAPP";
+    case 0x0046: return "WM_WINDOWPOSCHANGING";
     case 0x0081: return "WM_NCCREATE";
     case 0x0082: return "WM_NCDESTROY";
     case 0x0086: return "WM_NCACTIVATE";
@@ -83,6 +84,8 @@ static void Check(bool bOk, const char* szWhat) {
 }
 
 static bool s_bCloseDestroys;
+// A window procedure that turns each size asked for into its own, as a renderer that scales the game does.
+static int s_nOwnWidth, s_nOwnHeight;
 
 static LRESULT TestWndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam) {
     if (s_nLog < (int)SDL_arraysize(s_aLog)) {
@@ -103,6 +106,14 @@ static LRESULT TestWndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam) {
         return 0;
     case 0x0401:  // WM_USER+1
         return (LRESULT)(wParam * 2);
+    case 0x0046:  // WM_WINDOWPOSCHANGING
+        if (s_nOwnWidth) {
+            WINDOWPOS* pPos = (WINDOWPOS*)lParam;
+            pPos->x = pPos->y = 0;
+            pPos->cx = s_nOwnWidth;
+            pPos->cy = s_nOwnHeight;
+        }
+        return 0;
     }
     return DefWindowProcA(hWnd, uMsg, wParam, lParam);
 }
@@ -476,6 +487,22 @@ static int RunTests() {
     ExpectMsg(0x0005, 0, 0x01E00280, "WM_SIZE 640x480, sent");
     Drain();
 
+    Begin("resize: the window procedure changes the size it is asked for");
+    s_nOwnWidth = 1066;
+    s_nOwnHeight = 600;
+    SetWindowPos(hWnd, (HWND)(intptr_t)-2, 30, 40, 800, 600, 0x14);
+    Check(Find(0x0046) && Find(0x0005) && Find(0x0046) < Find(0x0005), "WM_WINDOWPOSCHANGING before WM_SIZE");
+    ExpectMsg(0x0005, 0, 0x0258042A, "WM_SIZE with the procedure's size");
+    GetClientRect(hWnd, &rc);
+    Check(rc.right == 1066 && rc.bottom == 600, "the client has the procedure's size, not the caller's");
+    s_nOwnWidth = s_nOwnHeight = 0;
+    s_nLog = 0;
+    SetWindowPos(hWnd, (HWND)(intptr_t)-2, 0, 0, 640, 480, 0x16 | 0x400);
+    Check(!Find(0x0046), "SWP_NOSENDCHANGING: the procedure is not asked");
+    GetClientRect(hWnd, &rc);
+    Check(rc.right == 640 && rc.bottom == 480, "and the caller's size holds");
+    Drain();
+
     Begin("scaling: a window without WS_THICKFRAME keeps its client");
     SetWindowLongA(hWnd, -16, (LONG)(GetWindowLongA(hWnd, -16) & ~0x40000));
     SDL_SetWindowSize(pWindow, 1280, 960);
@@ -620,9 +647,29 @@ static int RunTests() {
     Check(SDL_GetWindowFullscreenMode(pFull) == nullptr, "desktop fullscreen, no mode switch");
     GetClientRect(hFull, &rc);
     Check(rc.right == 800 && rc.bottom == 600, "its client stays 800x600");
+    // D2gfx asks for the same size again once the renderer is open.
+    SetWindowPos(hFull, (HWND)(intptr_t)-2, 0, 0, 800, 600, 2);
+    SDL_SyncWindow(pFull);
+    Check((SDL_GetWindowFlags(pFull) & SDL_WINDOW_FULLSCREEN) != 0, "and asked for again it stays full screen");
     DestroyWindow(hFull);
     ChangeDisplaySettingsA(nullptr, 0);
     Check(GetSystemMetrics(0) == nDesktopWidth, "ChangeDisplaySettingsA(NULL) restores");
+
+    Begin("fullscreen: the game asks for its own 800x600 over a window the size of the desktop");
+    s_nOwnWidth = GetSystemMetrics(0);
+    s_nOwnHeight = GetSystemMetrics(1);
+    Check(s_nOwnWidth != 800, "the desktop is not 800x600");
+    hFull = CreateWindowExA(0x40008, "Diablo II", "fullscreen", 0x80080000, 0, 0, s_nOwnWidth, s_nOwnHeight, nullptr,
+                            nullptr, nullptr, nullptr);
+    ShowWindow(hFull, 1);
+    pFull = Win32Posix_GetSdlWindow(hFull);
+    SetWindowPos(hFull, (HWND)(intptr_t)-2, 0, 0, 800, 600, 2);
+    SDL_SyncWindow(pFull);
+    GetClientRect(hFull, &rc);
+    Check(rc.right == s_nOwnWidth && rc.bottom == s_nOwnHeight, "the client stays the desktop's size");
+    Check((SDL_GetWindowFlags(pFull) & SDL_WINDOW_FULLSCREEN) != 0, "and the window stays full screen");
+    s_nOwnWidth = s_nOwnHeight = 0;
+    DestroyWindow(hFull);
     Check(MessageBoxA(hWnd, "a test message", "Win32Posix", 0x24) == 6, "MessageBoxA's default button, headless");
     Drain();
 
