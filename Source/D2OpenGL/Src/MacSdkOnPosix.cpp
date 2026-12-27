@@ -390,10 +390,12 @@ void MACDISPLAY_RestoreGammaRamp(CGDirectDisplayID)
 }
 
 // Mac 002ffe21: the Bink surface type for the display depth (8 -> 0, 16 -> 9, 32 -> 3). The
-// layer's screen is 32 bits.
+// layer's screen is 32 bits. The cutscene uploads the buffer as GL_RGBA (BinkCutscene.cpp), and
+// on the FFmpeg Bink 3 gives BGRA bytes (red and blue swapped, a blue picture), so the bytes
+// are asked for in RGBA order: BINKSURFACE32R (4).
 int MAC_GetBinkSurfaceType(CGDirectDisplayID)
 {
-    return 3;
+    return 4;
 }
 
 BOOL SPRITECACHE_EnsureSpriteLoaded(::D2TileLibraryEntryStrc *pTile)
