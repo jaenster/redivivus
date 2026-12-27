@@ -208,6 +208,8 @@ foreach(list D2_SOURCES D2_HEADERS)
     list(FILTER ${list} EXCLUDE REGEX "^${D2_ROOT}/Source/Launcher/")
     # The dedicated-server host (Redivivus/Server) is its own executable below.
     list(FILTER ${list} EXCLUDE REGEX "^${D2_ROOT}/Redivivus/Server/")
+    # The client's test program (Redivivus/Client/test) is its own executable below.
+    list(FILTER ${list} EXCLUDE REGEX "^${D2_ROOT}/Redivivus/Client/")
     # Our own tools (Redivivus/tools: scripts, and the difftest host with its trampoline,
     # which run.sh builds itself) belong to no build.
     list(FILTER ${list} EXCLUDE REGEX "^${D2_ROOT}/Redivivus/tools/")
@@ -708,6 +710,28 @@ elseif(NOT D2_ARCH_X64 AND EXISTS "${D2_IMPLIB_DEFS}")
     add_custom_target(d2_implibs DEPENDS ${D2_IMPLIBS})
     add_dependencies(d2 d2_implibs)
     target_link_libraries(d2 PRIVATE ${D2_IMPLIBS})
+endif()
+
+# ---------------------------------------------------------------------------
+# redivivus_client_test: the client's own code without a window or the game's files
+# (Redivivus/Client/test, docs/testing.md). The module libraries link as a rescanned group,
+# so only what the cases reach comes in; the test's own definitions replace the game's.
+#   cmake --build build --target redivivus_client_test && ctest --test-dir build
+# ---------------------------------------------------------------------------
+if(REDIVIVUS_MODULE_LIBRARIES AND NOT REDIVIVUS_SERVER AND NOT MSVC AND NOT D2_ARCH_X64)
+    include("${D2_ROOT}/cmake/tests.cmake")
+    add_executable(redivivus_client_test EXCLUDE_FROM_ALL
+        "${D2_SUPPORT}/Client/test/client_test.cpp" "${D2_SUPPORT}/Client/test/link_stubs.cpp")
+    target_include_directories(redivivus_client_test PRIVATE "${D2_ROOT}")
+    target_link_libraries(redivivus_client_test PRIVATE d2_flags)
+    target_compile_definitions(redivivus_client_test PRIVATE ${D2_ALL_MODULE_DEFS})
+    string(JOIN "," _client_test_group ${D2_MODULE_LIBRARIES_LINKED} libbacktrace)
+    target_link_libraries(redivivus_client_test PRIVATE "$<LINK_GROUP:RESCAN,${_client_test_group}>"
+        kernel32 user32 gdi32 advapi32 shell32 ole32 oleaut32 winmm ws2_32 version comctl32
+        comdlg32 imm32 uuid ddraw dsound dxguid wintrust crypt32)
+    target_link_options(redivivus_client_test PRIVATE -static -static-libgcc -static-libstdc++
+        -Wl,--allow-multiple-definition)
+    d2_add_test(redivivus_client_test redivivus_client_test)
 endif()
 
 # ---------------------------------------------------------------------------

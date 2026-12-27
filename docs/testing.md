@@ -10,6 +10,7 @@ environment at configure time. Without the MPQs those tests say they skipped.
 |-|-|-|-|
 |`redivivus_engine_test`|`redivivus_engine_test`|every server build (`REDIVIVUS_SERVER=ON`)|doctest cases on the engine's own tables: item rolling and map generation, below|
 |`redivivus_drlg_test`|`redivivus_drlg_test`|every server build|map generation next to the retail engine ([server-api.md](server-api.md))|
+|`redivivus_client_test`|`redivivus_client_test`|the i686 mingw game build|the client's own code without a window or the MPQs: how long rain and snow last|
 
 ```sh
 # arm64 macOS
