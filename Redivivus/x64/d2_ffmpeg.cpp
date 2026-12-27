@@ -30,7 +30,7 @@
 // its install names.
 // Linux: the same names as ELF sonames (libavcodec.so.<major>). The directories: D2_FFMPEG_DIR
 // alone when it is set; otherwise the executable's own directory (a portable folder), then the
-// system's dynamic loader search path (an empty directory means a bare soname for dlopen).
+// system's dynamic loader search path (a null directory: the bare soname for dlopen).
 #if defined(__APPLE__)
 #define D2_FFMPEG_LIB(name, major) "lib" name "." D2_STR(major) ".dylib"
 #else
@@ -75,11 +75,12 @@ static bool ExeDir(char* pszOut, size_t nOut) {
 }
 #endif
 
-// Opens every dylib from one directory, or none of them.
+// Opens every dylib from one directory, or none of them. A null directory hands dlopen the bare
+// names, for the system's own search (Linux).
 static bool LoadFrom(const char* pszDir, void** ahMod) {
     for (int i = 0; i < DLL_COUNT; ++i) {
         char szPath[PATH_MAX];
-        if (*pszDir) snprintf(szPath, sizeof szPath, "%s/%s", pszDir, g_aszDlls[i]);
+        if (pszDir) snprintf(szPath, sizeof szPath, "%s/%s", pszDir, g_aszDlls[i]);
         else snprintf(szPath, sizeof szPath, "%s", g_aszDlls[i]);
         ahMod[i] = dlopen(szPath, RTLD_NOW | RTLD_LOCAL);
         if (!ahMod[i]) {
@@ -106,12 +107,12 @@ static const D2FFmpeg* Load() {
         apszDirs[nDirs++] = "/usr/local/lib";
 #else
         if (ExeDir(szFrameworks, sizeof szFrameworks)) apszDirs[nDirs++] = szFrameworks;
-        apszDirs[nDirs++] = "";
+        apszDirs[nDirs++] = nullptr;
 #endif
     }
     const char* pszFound = nullptr;
     for (int i = 0; i < nDirs && !pszFound; ++i) {
-        if (LoadFrom(apszDirs[i], ahMod)) pszFound = apszDirs[i];
+        if (LoadFrom(apszDirs[i], ahMod)) pszFound = apszDirs[i] ? apszDirs[i] : "the system libraries";
     }
     if (!pszFound) {
         Note("Bink: FFmpeg (%s and the rest) not found (D2_FFMPEG_DIR, else the app's own folder "
@@ -129,7 +130,7 @@ static const D2FFmpeg* Load() {
 #undef D2_FFMPEG_RESOLVE
     if (!bOk) return nullptr;
     s_table.av_log_set_level(AV_LOG_ERROR);
-    Note("Bink: FFmpeg loaded from %s\n", *pszFound ? pszFound : "the system libraries");
+    Note("Bink: FFmpeg loaded from %s\n", pszFound);
     return &s_table;
 }
 #else
