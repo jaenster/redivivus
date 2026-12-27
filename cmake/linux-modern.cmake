@@ -205,6 +205,10 @@ if(SDL3_FOUND AND TARGET OpenGL::GL AND TARGET OpenGL::GLU)
             "${CMAKE_SOURCE_DIR}/Redivivus/x64/d2_ffmpeg.cpp"
             "${CMAKE_SOURCE_DIR}/Redivivus/x64/d2_pcmout.cpp")
         d2_win32posix_setup(d2_modern_media)
+        # d2_platform.h first: it reads glibc's u_long and fd_set under other names before
+        # FFmpeg's headers can pull them in, so the Win32 surface's own are the ones that count.
+        target_compile_options(d2_modern_media PRIVATE
+            "SHELL:-include ${CMAKE_SOURCE_DIR}/Source/D2Headers/d2_platform.h")
         target_include_directories(d2_modern_media SYSTEM PRIVATE "${REDIVIVUS_FFMPEG_INCLUDE}")
         target_link_libraries(d2_modern_media PRIVATE SDL3::SDL3)
         set(_media_objs $<TARGET_OBJECTS:d2_modern_media>)
