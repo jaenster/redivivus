@@ -48,6 +48,15 @@ static bool MousePoint(HWND hTarget, SDL_WindowID nId, float fX, float fY, POINT
     ClientOrigin(pTarget, &ptOrigin);
     pClient->x = g.ptCursor.x - ptOrigin.x;
     pClient->y = g.ptCursor.y - ptOrigin.y;
+    // Windows sends a window without the capture no WM_MOUSEMOVE outside its client, but SDL
+    // does (a letterbox bar, a compositor's motion past the edge on Wayland). The game reads the
+    // coordinates as unsigned words, so -1 became 65535 and the cursor jumped to the far edge:
+    // without the capture the point is held inside the client.
+    if (!g.hCapture && pTarget->nClientWidth > 0 && pTarget->nClientHeight > 0) {
+        pClient->x = pClient->x < 0 ? 0 : pClient->x >= pTarget->nClientWidth ? pTarget->nClientWidth - 1 : pClient->x;
+        pClient->y = pClient->y < 0 ? 0 : pClient->y >= pTarget->nClientHeight ? pTarget->nClientHeight - 1 : pClient->y;
+        g.ptCursor = {ptOrigin.x + pClient->x, ptOrigin.y + pClient->y};
+    }
     return true;
 }
 
