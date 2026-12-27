@@ -210,6 +210,10 @@ void ReadMacSettings() {
         WriteSetting(kMacSection, "CmdAsCtrl", nCmdAsCtrl);
     }
     g.bCmdAsCtrl = nCmdAsCtrl != 0;
+    // Off by default, as 1.14d on Windows lets the pointer leave its window. On, the pointer is
+    // confined to the game window while it has the focus (a compositor's pointer constraint on
+    // Wayland), and freed when the focus goes elsewhere.
+    g.bConfineMouse = ReadSetting(kWindowSection, "ConfineMouse", 0) != 0;
     int nFullscreen = ReadSetting(kWindowSection, "Fullscreen", -1);
     g.nFullscreenChoice = nFullscreen < 0 ? -1 : nFullscreen != 0;
     if (g.nFullscreenChoice >= 0) {

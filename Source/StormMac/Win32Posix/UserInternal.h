@@ -290,6 +290,7 @@ struct State {
     // event a menu item's command comes as.
     bool bMacSettingsRead;
     bool bCmdAsCtrl;
+    bool bConfineMouse;     // [Window] ConfineMouse: the pointer kept in the focused game window
     int nFullscreenChoice;  // the player's: -1 none yet, 0 a window, 1 full screen
     bool abCmdDown[2];      // left, right
     bool abShortcutKeys[SDL_SCANCODE_COUNT];
