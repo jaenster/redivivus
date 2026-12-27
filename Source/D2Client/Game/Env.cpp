@@ -30,7 +30,7 @@ static char gWeatherPaletteRain1Colors[12] = {}; D2_STATIC_GUARD(gWeatherPalette
 static int gnWeatherRainTimingMin[NUMBER_OF_RAIN_STATES] = {}; D2_STATIC_GUARD(gnWeatherRainTimingMin, "gnWeatherRainTimingMin");
 static int gnWeatherTransitionCountdown = 0; D2_STATIC_GUARD(gnWeatherTransitionCountdown, "gnWeatherTransitionCountdown");
 static int gnWeatherTransitionState = 0; D2_STATIC_GUARD(gnWeatherTransitionState, "gnWeatherTransitionState");
-static int gnWeatherRainParticleTimingMs[2] = {}; D2_STATIC_GUARD(gnWeatherRainParticleTimingMs, "gnWeatherRainParticleTimingMs");
+static int gnWeatherRainParticleTimingMs[4] = {}; D2_STATIC_GUARD(gnWeatherRainParticleTimingMs, "gnWeatherRainParticleTimingMs");
 static char gWeatherPaletteDayColors[12] = {}; D2_STATIC_GUARD(gWeatherPaletteDayColors, "gWeatherPaletteDayColors");
 static char gWeatherPaletteLightingNightColors[12] = {}; D2_STATIC_GUARD(gWeatherPaletteLightingNightColors, "gWeatherPaletteLightingNightColors");
 namespace D2Client::Draw::Weather {
@@ -270,8 +270,6 @@ static int __stdcall UpdateStateAct5(int bForceDisable) {
 // 1.14d mac: 0006c774
 void __fastcall PrepareWeatherOverlay(eD2LevelId eLevel) {
     // Static local variables (originally global data)
-    static int gnWeatherSplashSpawnIntervalMs; D2_STATIC_GUARD_BSS(gnWeatherSplashSpawnIntervalMs, "D2Client::Draw::Weather::PrepareWeatherOverlay::gnWeatherSplashSpawnIntervalMs");
-    static uint32_t gnWeatherSplashMaxCount; D2_STATIC_GUARD_BSS(gnWeatherSplashMaxCount, "D2Client::Draw::Weather::PrepareWeatherOverlay::gnWeatherSplashMaxCount");
     static int gbWeatherInitialized; D2_STATIC_GUARD_BSS(gbWeatherInitialized, "D2Client::Draw::Weather::PrepareWeatherOverlay::gbWeatherInitialized");
 
     UpdateStateAct5(1);
@@ -282,13 +280,15 @@ void __fastcall PrepareWeatherOverlay(eD2LevelId eLevel) {
 
     gnWeatherRainParticleTimingMs[0] = 0x1d4c;
     gnWeatherRainParticleTimingMs[1] = 0xfa;
-    gnWeatherSplashSpawnIntervalMs = 3000;
-    gnWeatherSplashMaxCount = 0x7d;
+    // [2] and [3], the full rain's and its fading's: 1.14d writes them as two globals of their own right behind the
+    // first two, and UpdateTransition reads all four as one table.
+    gnWeatherRainParticleTimingMs[2] = 3000;
+    gnWeatherRainParticleTimingMs[3] = 0x7d;
     if (D2Common::Drlg::DrlgGetActNum(eLevel) == ACT_III) {
-      gnWeatherSplashSpawnIntervalMs *= 3;
+      gnWeatherRainParticleTimingMs[2] *= 3;
     }
     if (D2Common::Drlg::DrlgGetActNum(eLevel) == ACT_V) {
-      gnWeatherSplashSpawnIntervalMs *= 3;
+      gnWeatherRainParticleTimingMs[2] *= 3;
     }
 
     gnWeatherRainTimingMin[0] = 0x1d4c;
