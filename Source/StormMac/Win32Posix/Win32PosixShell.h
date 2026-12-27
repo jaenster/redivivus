@@ -55,8 +55,9 @@ int POSIX_LocateGameData(void);
 // The Windows path of Win32Posix.ini in the install directory, the layer's own settings for
 // GetPrivateProfileStringA and WritePrivateProfileStringA: [Paths] MpqDir (the game folder the
 // player picked), [Mac] CmdAsCtrl (Command acts as the game's Ctrl, 1 by default), and [Window]
-// Display, X, Y (where the game's window was last, on which display) and Fullscreen (the
-// player's last Cmd-F choice; absent until there is one).
+// Display, X, Y (where the game's window was last, on which display), Fullscreen (the
+// player's last Cmd-F choice; absent until there is one) and ConfineMouse (1 keeps the pointer
+// inside the focused game window; 0, the default, lets it leave as on Windows).
 const char* POSIX_SettingsFile(void);
 
 // The process entry is Game/Main.cpp's main(), which hands the command line to

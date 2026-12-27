@@ -178,6 +178,9 @@ void TranslateSdlEvent(const SDL_Event& tEvent) {
         }
         if (Wnd* pWnd = WndFromHandle(hWnd)) {
             StartTextInput(pWnd->pSdlWindow);
+            if (g.bConfineMouse && pWnd->pSdlWindow) {
+                SDL_SetWindowMouseGrab(pWnd->pSdlWindow, true);
+            }
         }
         ApplyCursor();
         break;
@@ -193,6 +196,9 @@ void TranslateSdlEvent(const SDL_Event& tEvent) {
         if (g.bAppActive) {
             g.bAppActive = false;
             Post(hWnd, kWmActivateApp, FALSE, 0);
+        }
+        if (Wnd* pWnd = WndFromHandle(hWnd); pWnd && pWnd->pSdlWindow && g.bConfineMouse) {
+            SDL_SetWindowMouseGrab(pWnd->pSdlWindow, false);
         }
         ResetTouch();
         ResetKeys();
