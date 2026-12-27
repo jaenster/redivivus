@@ -32,6 +32,18 @@ carries forms chosen for the byte match (file-statics kept for their register co
 marked `codegen-chosen`). Leave those alone in an unrelated change; they are cleaned up on their
 own.
 
+## Commits
+
+Commits carry your own name only: no co-author line for Claude and no "generated with" line, in a
+message or in the pull request text. A check on every pull request looks for them. This takes them
+out of the commits on your branch, with `upstream` being this repository:
+
+```
+git fetch upstream
+git rebase --keep-base upstream/main -x 'git log -1 --format=%B | grep -viE "^co-authored-by:.*claude|generated with .*claude" | git commit --amend -F -'
+git push --force-with-lease
+```
+
 ## What is generated and what is not
 
 Files that came out of the generator start with the line:
