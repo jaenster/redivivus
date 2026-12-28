@@ -263,7 +263,19 @@ void CD2TEXTURES_ReleaseEntry(::CD2Textures * pThis, D2TextureNodeStrc * delItem
 D2TextureNodeStrc * CD2TEXTURES_AllocEntry(::CD2Textures * pThis) {
     D2TextureNodeStrc* pEntry = pThis->pFreeHead;
     if (!pEntry) {
-      CD2TEXTURES_GrowEntries(pThis);
+      // Redivivus: the owners keep the entry id in a signed 16-bit word (tile and subtile
+      // sCacheIndex), so ids must stay at or below 0x7fff. With today's video memory the budget
+      // never forces an eviction and the array would grow past it: the ids turn negative and the
+      // renderer halts (oglBlocks line 381/444) or corrupts the lists. At the cap, reuse the
+      // least recently used entry instead of growing.
+      if (pThis->nNodeCount + 0x400 <= 0x7fff || !pThis->pUsedHead) {
+        CD2TEXTURES_GrowEntries(pThis);
+      } else {
+        CD2TEXTURES_ReleaseEntry(pThis, nullptr);
+        if (!pThis->pFreeHead) {
+          CD2TEXTURES_GrowEntries(pThis);  // nothing could be evicted: better than no entry
+        }
+      }
       pEntry = pThis->pFreeHead;
     }
 
