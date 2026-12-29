@@ -11,19 +11,18 @@ not a remake or a lookalike engine: it is the shipped 1.14d program, reverse-eng
 by function and rebuilt, so the game logic is the original's. On top of that it runs on systems
 the original never did, and its game server can run on its own.
 
-It is a single-player project, made to study and preserve the game. Online play on
-Battle.net is outside its scope.
-
 **Bring your own game.** This repository contains no game data and no Blizzard binaries, and no
 builds are distributed. You need your own, legally owned Diablo II: Lord of Destruction (1.14);
 Redivivus reads the MPQ archives from your installation.
 
-At this commit (Ghidra database v2139):
+Need the game files? Look at [blizzard-legacy-dl](https://github.com/jaenster/blizzard-legacy-dl)
+
+Current state
 
 - Builds strict (`-std=c++17`, no `-fpermissive`) and links with no undefined symbol.
-- Single player works. A full playthrough has been completed on the Visual C++ 2005 build.
+- Single player works, multiplayer should work. A full playthrough has been completed on the Visual C++ 2005 build.
 - The byte-matched build, where every function compiles with Visual C++ 2005 SP1 to the same bytes as 1.14d (14,887 of 14,887), is the [`byte-match`](https://github.com/jaenster/redivivus/tree/byte-match) branch. Main is where the game is developed; it keeps 1.14d's behaviour, wire and save format, but no longer its exact bytes.
-- A 64-bit build links (mingw x86-64, strict); its dedicated server loads the game data and shuts down cleanly under Wine. 7 pointer-width casts left, from 7,955.
+- A 64-bit build links (mingw x86-64, strict); its dedicated server loads the game data and shuts down cleanly under Wine.
 - The game server is also a library with a C API (`redivivus_server`, [docs/server-api.md](docs/server-api.md)): a host brings its own realm through callbacks. Built for Linux, macOS and Windows (mingw); the Linux tarball ships the header, the libraries and a pkg-config file.
 
 ## What it does
