@@ -137,11 +137,21 @@ void OGLSPRITE_Init() {
 // 1.14d mac: 002e2c8c
 // Windows: D2CMP calls this callback __fastcall (argument in ECX); the Mac build has no fastcall.
 void __fastcall OGLSPRITE_ReleaseCelTextures(D2OGLSpriteTexSlotStrc * pSlots) {
+    // Redivivus: a slot's texture id can be stale - the entry was evicted and handed to another
+    // owner since (eviction clears the owner's slot only while that owner is still known), and the
+    // slots past the four draw modes are not texture slots at all. Releasing such an id freed some
+    // other sprite's or tile's texture and its owner later wrote into freed memory: sprites and floor
+    // tiles vanished, then crashes in the texture lists or elsewhere (seen in multiplayer at high
+    // frame rates, where sprite sets come and go fast). Release only textures this record owns,
+    // and clear the slot.
+    ::CD2Textures* pTextures = gpTextures;
     int nSlot = 0;
     do {
-      ::CD2Textures** ppTextures = (&gpTextures);
-      if (0 < pSlots[nSlot].nSizeClass && 0 < pSlots[nSlot].nTextureId) {
-        CD2Textures::CD2TEXTURES_ReleaseById(*ppTextures, pSlots[nSlot].nTextureId);
+      const int nId = pSlots[nSlot].nTextureId;
+      if (pTextures && 0 < pSlots[nSlot].nSizeClass && 0 < nId && nId <= pTextures->nNodeCount &&
+          pTextures->pNodes[nId - 1].gameData.pOwner == (void*)pSlots) {
+        CD2Textures::CD2TEXTURES_ReleaseById(pTextures, nId);
+        pSlots[nSlot].nTextureId = 0;
       }
 
       nSlot++;

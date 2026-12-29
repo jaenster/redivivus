@@ -61,7 +61,9 @@ void __thiscall UnlinkCacheEntry(D2GfxHashTableStrc * pHashTable, D2PoolManagerS
         }
 
         nErrAddress = (void*)((DC6Block*)lpbData)->nNextBlock;
-        nFrameByteOffset = 0;
+        // Redivivus: the frames start where sLoadAndCacheDC6 attached the records (and where
+        // SPRITECACHE_ReleaseRendererRecords looks for them), at the start direction's offset.
+        nFrameByteOffset = pCacheBlock->tGfxBlock.nOffsets[pCacheBlock->tGfxBlock.nStartDir];
         nFrameIdx = 0;
         if ((uint32_t)((uint32_t)pCacheBlock->tGfxBlock.bNumCelsPerDir * (uint32_t)pCacheBlock->tGfxBlock.nDirCount) > 0) {
           do {
